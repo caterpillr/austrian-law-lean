@@ -51,11 +51,24 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`BVG/Verfassungsgesetz.lean`](AustrianLawLean/BVG/Verfassungsgesetz.lean) | Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31 |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
+| [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG | Bundesland, Uhrzeit (Zeiträume über Mitternacht) |
+| [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
+| [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
+| [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
+| [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |
+| [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Auswahl nach Bundesland (bisher nur Wien) | `nur_wien` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
 netto 99 Cent weniger bedeuten. Mehr als einen Euro kostet die Rundung nie, auch das ist bewiesen.
+
+Befunde aus dem Wiener Jugendschutzgesetz, dem ersten Gesetz, das vollständig erfasst ist (alle 17
+Bestimmungen haben einen Status): Rauchen und Trinken in der Schule sind verboten, aber keine
+Verwaltungsübertretung. Eine Begleitperson kann selbst unter 18 sein, und dann passen auf sie zwei
+Strafrahmen zugleich; eine 13-jährige Begleitperson wäre nach dem Wortlaut mit bis zu 700 Euro strafbar,
+erst das Verwaltungsstrafgesetz schließt das aus. Ein Mittel zu Heilzwecken darf ein junger Mensch nehmen,
+aber nach dem Wortlaut niemand ihm geben.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
@@ -81,6 +94,8 @@ Anmeldung. [`tools/ris.py`](tools/ris.py) holt damit den geltenden Text einer Be
 python3 tools/ris.py "Allgemeines bürgerliches Gesetzbuch" § 380
 python3 tools/ris.py "Bundes-Verfassungsgesetz" Art 44
 python3 tools/ris.py "Staatsgrundgesetz" Art 5 --datum 2020-01-01
+python3 tools/ris.py "Wiener Jugendschutzgesetz 2002" § 11a --land Wien     # Landesrecht
+python3 tools/ris.py gesetz "Wiener Jugendschutzgesetz 2002" --land Wien     # alle Bestimmungen eines Gesetzes
 ```
 
 Rechtsprechung zu einer Norm (Rechtssätze mit RS-Nummer und ECLI; `--text` holt auch den Wortlaut):

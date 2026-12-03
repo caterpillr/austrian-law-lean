@@ -107,6 +107,135 @@
       "dateien": [
         "AustrianLawLean/NRWO/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094592",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Bundesland.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40034169",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40013965",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40005028",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40013307",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40017552",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40005034",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017553",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LWI40013310",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017554",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LWI40017556",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40192976",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -133,6 +262,60 @@
         "AustrianLawLean/EStG/Tarif.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "norm": "JSchG Wr",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
+        "AustrianLawLean/WrJSchG/Verbote.lean",
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "JSchG Wr 2002",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
+        "AustrianLawLean/WrJSchG/Verbote.lean",
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "gesichtet": []
+    }
+  ],
+  "abdeckung": [
+    {
+      "kurz": "WrJSchG 2002",
+      "land": "Wien",
+      "gesetzesnummer": "20000267",
+      "dateien": [
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
+        "AustrianLawLean/WrJSchG/Verbote.lean",
+        "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Promulgationsklausel",
+        "§ 1": "nicht modelliert: Zielbestimmung ohne Rechtsfolge",
+        "§ 2": "nicht modelliert: Informationspflicht des Landes",
+        "§ 3": "modelliert",
+        "§ 4": "modelliert",
+        "§ 5": "modelliert: nur als strafbewehrte Vorschrift, der Inhalt ist Wertung",
+        "§ 6": "modelliert: Abs 1 und 2 nur als strafbewehrte Vorschrift; Abs 3 nicht (Verordnungsermächtigung)",
+        "§ 7": "modelliert: nur als strafbewehrte Vorschrift, der Inhalt ist Wertung",
+        "§ 8": "modelliert",
+        "§ 9": "modelliert",
+        "§ 10": "modelliert: ohne USK-Übergangsregel und ohne die Vorkehrungen nach Abs 3 Satz 1",
+        "§ 11": "modelliert",
+        "§ 11a": "modelliert",
+        "§ 12": "modelliert: Abs 1 bis 4 und 6; Abs 5, 7 und 8 nicht",
+        "§ 12a": "modelliert: Abs 2; Abs 1 und 3 nicht",
+        "§ 13": "nicht modelliert: Zuständigkeit der Behörden",
+        "§ 14": "nicht modelliert: Inkrafttreten"
+      }
     }
   ]
 }

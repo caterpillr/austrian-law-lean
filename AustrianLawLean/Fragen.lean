@@ -3,6 +3,7 @@ import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.Jugendschutz
 
 /-!
 # Fragen an das Gesetz
@@ -122,6 +123,88 @@ theorem verfassungsgesetz_120_zu_63 : ¬ BVG.Verfassungsgesetz.beschlossen 183 1
 /-- **Frage:** Und mit 122 zu 61?
     **Antwort:** Ja. -/
 theorem verfassungsgesetz_122_zu_61 : BVG.Verfassungsgesetz.beschlossen 183 122 61 := by
+  decide
+
+/-! ## Jugendschutz -/
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Mein Sohn ist 16 und wir wohnen in Wien. Darf er im Supermarkt Bier kaufen?
+    **Antwort:** Ja. Bier und Wein sind in Wien ab 16 erlaubt (§ 11a WrJSchG 2002). -/
+theorem wien_16_bier : darf .wien 16 .bierWein .erwerben Ort.strasse = some true := by
+  decide
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Und eine Flasche Wodka?
+    **Antwort:** Nein. Getränke mit gebranntem Alkohol erst ab 18, und auch verkaufen darf man sie
+    ihm nicht. -/
+theorem wien_16_wodka :
+    darf .wien 16 .spirituose .erwerben Ort.strasse = some false ∧
+      darfAbgeben .wien 16 .spirituose Ort.strasse = some false := by
+  decide
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Darf ich meiner 15-jährigen Tochter zu Hause ein Glas Wein geben?
+    **Antwort:** Ja, das Wiener Jugendschutzgesetz verbietet Alkohol nur an allgemein zugänglichen
+    Orten, in öffentlichen Einrichtungen, bei öffentlichen Veranstaltungen und (das Trinken) in
+    Schulen. Offen bleibt nur die Generalklausel des § 7 (Gefahr der Verwahrlosung), eine Wertung. -/
+theorem wien_15_wein_zu_hause :
+    darfAbgeben .wien 15 .bierWein Ort.privat = some true ∧
+      darf .wien 15 .bierWein .konsumieren Ort.privat = some true := by
+  decide
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Mein Sohn ist 13. Darf er um 23:30 allein und ohne besonderen Grund auf der Straße
+    sein?
+    **Antwort:** Nein. Bis 14 nur von 5 bis 23 Uhr, sonst nur mit Begleitperson oder mit einem
+    rechtfertigenden Grund wie dem Heimweg (§ 8 WrJSchG 2002). -/
+theorem wien_13_um_2330 :
+    aufenthaltErlaubt .wien
+      { alter := 13, ort := Ort.strasse, zeit := Uhrzeit.um 23 30, begleitung := none,
+        rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some false := by
+  decide
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Und wenn er auf dem Heimweg ist?
+    **Antwort:** Ja, der Heimweg ist ein rechtfertigender Grund. -/
+theorem wien_13_heimweg :
+    aufenthaltErlaubt .wien
+      { alter := 13, ort := Ort.strasse, zeit := Uhrzeit.um 23 30, begleitung := none,
+        rechtfertigenderGrund := true, behoerdlichBeschraenkt := false } = some true := by
+  decide
+
+open Grundlagen WrJSchG Jugendschutz in
+/-- **Frage:** Meine Tochter ist 15. Darf sie um 0:30 allein unterwegs sein?
+    **Antwort:** Ja. Von 14 bis 16 gilt die Zeit von 5 bis 1 Uhr. -/
+theorem wien_15_um_0030 :
+    aufenthaltErlaubt .wien
+      { alter := 15, ort := Ort.strasse, zeit := Uhrzeit.um 0 30, begleitung := none,
+        rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some true := by
+  decide
+
+open WrJSchG Jugendschutz in
+/-- **Frage:** Ein 13-Jähriger kauft in Wien Zigaretten. Kann er dafür bestraft werden?
+    **Antwort:** Nein. Verboten ist es ihm, aber strafbar ist erst, wer 14 ist (§ 4 Abs 1 VStG). -/
+theorem wien_13_zigaretten_keine_strafe :
+    darf .wien 13 .nikotin .erwerben Ort.strasse = some false ∧
+      strafen .wien
+        { alter := 13, gewinnabsicht := false, erziehungsberechtigtOderBegleitperson := false }
+        = some [] := by
+  decide
+
+open WrJSchG in
+/-- **Frage:** Darf ein Geschäft einem 15-Jährigen ein Computerspiel mit PEGI 16 verkaufen?
+    **Antwort:** Nein (§ 10 Abs 3 WrJSchG 2002), auch wenn das Spiel nicht jugendgefährdend ist. -/
+theorem wien_15_pegi_16 :
+    Medium.abgabeErlaubt
+      { gefaehrdend := false, computerspiel := true, pegi := some 16, lehrprogramm := false }
+      15 true = false := by
+  decide
+
+open WrJSchG Jugendschutz in
+/-- **Frage:** Gilt das alles auch in Tirol?
+    **Antwort:** Das weiß das Modell noch nicht. Jugendschutz ist Landesrecht, bisher ist nur Wien
+    modelliert, und für die anderen Länder antwortet es mit `none` statt mit einer Vermutung. -/
+theorem tirol_offen : darf .tirol 16 .bierWein .erwerben Ort.strasse = none := by
   decide
 
 /-! ## Einkommensteuer -/

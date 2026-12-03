@@ -29,7 +29,7 @@ eines Modells.
 
 ```
 AustrianLawLean/
-  Grundlagen/      Gemeinsames (Betrag, Frist, Fassung), erst wenn zwei Gesetze es brauchen
+  Grundlagen/      Gemeinsames (Bundesland, Uhrzeit; später Betrag, Frist, Datum)
   EStG/
     Tarif.lean
     Absetzbetraege.lean
@@ -37,6 +37,8 @@ AustrianLawLean/
   ABGB/ …
   BVG/ …
   NRWO/ …
+  WrJSchG/ …       Landesgesetze ebenso: ein Ordner pro Gesetz
+  Jugendschutz.lean  wählt nach dem Bundesland das Gesetz aus (`none`, wo noch nicht modelliert)
 ```
 
 - **Ein Ordner pro Gesetz**, benannt nach der Abkürzung im RIS.
@@ -90,6 +92,9 @@ kennen:
   Fassung. Jede Fassung hat im RIS eine eigene Dokumentnummer. `bekannt` listet weitere Fassungen, die wir
   schon gesichtet haben (etwa eine angekündigte künftige Fassung), `notiz` was dabei herauskam.
 - `judikatur`: beobachtete Normen pro Gericht; `gesichtet` hält Dokumente fest, die schon angesehen wurden.
+- `abdeckung`: Gesetze, die vollständig bearbeitet werden. Jede Bestimmung hat einen Status: `modelliert`,
+  `modelliert: <Einschränkung>`, `nicht modelliert: <Grund>`. Der Abgleich zählt sie und meldet Bestimmungen,
+  die neu dazukommen oder wegfallen.
 - `stand`: bis zu diesem Tag ist alles aufgearbeitet. `geprueft` und `offen`: letzter Abgleich und was dabei
   liegen blieb.
 
@@ -109,7 +114,10 @@ unberührt) eintragen, gesichtete Rechtsprechung mit ihrem Schlüssel unter `ges
 `--speichern`. Die Quellenprüfung stellt sicher, dass jede in einer Lean-Datei zitierte Dokumentnummer in
 `stand.json` steht.
 
-Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der Abgleich bewusst nicht.
+Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der Abgleich nur für Gesetze unter
+`abdeckung`.
+
+Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lauf, keine Issues).
 
 ## Reihenfolge
 
@@ -117,14 +125,23 @@ Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der A
 2. ~~**EStG, Tarif (§ 33 Abs 1).**~~ Erledigt bis auf die Rechtsprechung als Satz: Der Progressionsvorbehalt
    (VwGH Ra 2024/15/0009) braucht die Progression des Durchschnittssteuersatzes. Das ist nichtlinear und
    ohne Mathlib mühsamer; Prüfstein für die Mathlib-Frage.
-3. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger
-   Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
+3. **Jugendschutz.** Zuerst ein Land vollständig, dann die anderen acht für den Vergleich.
+   ~~Wien (WrJSchG 2002)~~: alle 17 Bestimmungen mit Status (`abdeckung` in `stand.json`), dazu
+   `Grundlagen/` (Bundesland, Uhrzeit) und `ris.py` für Landesrecht. Rechtsprechung bisher nur als Quelle
+   zu § 3 Z 1; die Erkenntnisse des LVwG Wien zu §§ 6, 11 und 12 sind noch nicht als Fälle erfasst.
+   Danach die anderen acht Länder. Kommen sie dazu, wandern die gemeinsamen Begriffe (Ort, Stoff) nach
+   `Grundlagen/`, und Sätze über alle Länder zeigen, wo sie sich unterscheiden.
+4. **Altersgrenzen im Bundesrecht** (Geschäftsfähigkeit, Strafmündigkeit, Wahlalter, Führerschein …): Was
+   darf man mit wie vielen Jahren? Baut auf dem Lebensalter aus Schritt 3 auf.
+5. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie
+   weniger Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
-4. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
-5. Danach, offen: **Jugendschutz der neun Länder** (etwa: wer darf ab wann Alkohol kaufen; braucht
-   `Grundlagen/` mit Bundesland und Lebensalter und `ris.py` für Landesrecht), gesetzliche Erbfolge (ABGB),
-   Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB, § 32 AVG), Eigentum ausbauen.
-6. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
+6. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
+7. Danach, offen: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB,
+   § 32 AVG), Eigentum ausbauen. Dazu gehört Miteigentum (§ 361 ABGB) und als Sonderfall die
+   Eigentumswohnung zweier Personen: Partner einer Eigentümerpartnerschaft müssen je einen halben
+   Mindestanteil besitzen (§ 13 Abs 2 WEG 2002), also genau 50 : 50. Anteile als `Rat`.
+8. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
 
 Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),
 nur von Hand gestartet.

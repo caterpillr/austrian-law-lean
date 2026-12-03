@@ -5,6 +5,10 @@ Gesetzestext (geltende Fassung einer Bestimmung des Bundesrechts):
     python3 tools/ris.py "Allgemeines bürgerliches Gesetzbuch" § 367
     python3 tools/ris.py "Bundes-Verfassungsgesetz" Art 44
     python3 tools/ris.py "Staatsgrundgesetz" Art 5 --datum 2026-01-01
+    python3 tools/ris.py "Wiener Jugendschutzgesetz" § 11a --land Wien
+
+Ein ganzes Gesetz (Liste der geltenden Bestimmungen, mit --text samt Wortlaut):
+    python3 tools/ris.py gesetz "Wiener Jugendschutzgesetz" --land Wien
 
 Rechtsprechung zu einer Norm (Rechtssätze und Entscheidungstexte):
     python3 tools/ris.py judikatur "ABGB §367"
@@ -93,34 +97,115 @@ def abschnitte(url: str) -> dict[str, str]:
     return {rein(teile[i]): rein(teile[i + 1]) for i in range(1, len(teile) - 1, 2)}
 
 
-# --- Bundesrecht ------------------------------------------------------------------------------
+# --- Bundes- und Landesrecht ------------------------------------------------------------------
 
 
-def bundesrecht(titel: str, art: str, nummer: str, datum: str) -> int:
-    typ = "Paragraph" if art == "§" else "Artikel"
-    _, docs = abfrage("Bundesrecht", {
-        "Applikation": "BrKons",
+def konsolidiert(land: str | None) -> tuple[str, dict]:
+    """Endpunkt und Grundparameter: Bundesrecht oder das Landesrecht eines Landes."""
+    if land:
+        # Gesetzesnummern sind im Landesrecht nicht eindeutig (20000267 ist in Wien das Jugendschutzgesetz,
+        # in Tirol das Bergwachtgesetz); deshalb immer nach dem Land filtern.
+        schalter = "Bundesland.SucheIn" + land.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+        return "Landesrecht", {"Applikation": "LrKons", schalter: "true"}
+    return "Bundesrecht", {"Applikation": "BrKons"}
+
+
+def im_land(d: dict, land: str | None) -> bool:
+    return land is None or d["Data"]["Metadaten"].get("Landesrecht", {}).get("Bundesland") == land
+
+
+def meta(d: dict) -> tuple[dict, dict]:
+    """Die Metadaten eines Dokuments des Bundes- oder Landesrechts: (allgemein, konsolidiert)."""
+    m = d["Data"]["Metadaten"]
+    if "Bundesrecht" in m:
+        return m["Bundesrecht"], m["Bundesrecht"]["BrKons"]
+    return m["Landesrecht"], m["Landesrecht"]["LrKons"]
+
+
+def bezeichnung(d: dict) -> str:
+    """„§ 33“, „Art. 44“ usw."""
+    return meta(d)[1].get("ArtikelParagraphAnlage", "")
+
+
+def norm_nummer(s: str) -> str:
+    """„§ 11a“ → „11a“, „Art. 44“ → „44“: zum genauen Vergleich (die Suche nach 33 liefert auch 33a)."""
+    return re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(§|art\.?|artikel)", "", s.strip().lower()))
+
+
+def alle_seiten(endpunkt: str, params: dict) -> list[dict]:
+    """Alle Treffer einer Suche, Seite für Seite zu je 100."""
+    docs: list[dict] = []
+    seite = 1
+    while True:
+        hits, neu = abfrage(endpunkt, {**params, "DokumenteProSeite": "OneHundred", "Seitennummer": seite})
+        docs += neu
+        if not neu or len(docs) >= hits:
+            return docs
+        seite += 1
+
+
+def bestimmung(titel: str, art: str, nummer: str, datum: str, land: str | None) -> int:
+    endpunkt, params = konsolidiert(land)
+    _, docs = abfrage(endpunkt, {
+        **params,
         "Titel": titel,
         "Abschnitt.Von": nummer,
         "Abschnitt.Bis": nummer,
-        "Abschnitt.Typ": typ,
+        "Abschnitt.Typ": "Paragraph" if art == "§" else "Artikel",
         "Fassung.FassungVom": datum,
     })
-    # Die Suche nach 33 liefert auch § 33a; genau passende Treffer bevorzugen.
-    def bez(d: dict) -> str:
-        return d["Data"]["Metadaten"]["Bundesrecht"]["BrKons"].get("ArtikelParagraphAnlage", "")
-    genau = [d for d in docs if re.sub(r"[\s.]", "", bez(d)).lower().endswith(nummer.lower().replace(" ", ""))]
-    docs = genau or docs
+    docs = [d for d in docs if im_land(d, land)]
+    docs = [d for d in docs if norm_nummer(bezeichnung(d)) == norm_nummer(nummer)] or docs
     if not docs:
         print("Nichts gefunden.", file=sys.stderr)
         return 1
     for d in docs:
-        meta = d["Data"]["Metadaten"]["Bundesrecht"]
-        url = html_url(d)
-        a = abschnitte(url)
-        t = a.get("Text", " ".join(a.values()))
-        kopf = f'{meta.get("Kurztitel", "")} {bez(d)}'.strip()
-        print(f"== {kopf}\n{t}\nQuelle: {meta.get('Eli', url)} (RIS, CC BY 4.0, Fassung vom {datum})\n")
+        ausgeben(d, datum)
+    return 0
+
+
+def ausgeben(d: dict, datum: str) -> None:
+    m, _ = meta(d)
+    url = html_url(d)
+    a = abschnitte(url)
+    t = a.get("Text", " ".join(a.values()))
+    kopf = f'{m.get("Kurztitel", "")} {bezeichnung(d)}'.strip()
+    print(f"== {kopf} ({d['Data']['Metadaten']['Technisch']['ID']})\n{t}\n"
+          f"Quelle: {m.get('Eli', url)} (RIS, CC BY 4.0, Fassung vom {datum})\n")
+
+
+def geltende_bestimmungen(gesetzesnummer: str, datum: str, land: str | None) -> list[dict]:
+    """Alle an `datum` geltenden Bestimmungen eines Gesetzes, in der Reihenfolge des RIS."""
+    endpunkt, params = konsolidiert(land)
+    docs = alle_seiten(endpunkt, {**params, "Gesetzesnummer": gesetzesnummer, "Fassung.FassungVom": datum})
+    return [d for d in docs if meta(d)[1].get("Gesetzesnummer") == gesetzesnummer and im_land(d, land)]
+
+
+def gesetz(titel: str, gesetzesnummer: str | None, datum: str, land: str | None, mit_text: bool) -> int:
+    if not gesetzesnummer:
+        endpunkt, params = konsolidiert(land)
+        _, docs = abfrage(endpunkt, {**params, "Titel": titel, "Fassung.FassungVom": datum,
+                                     "DokumenteProSeite": "OneHundred"})
+        gesetze = {meta(d)[1].get("Gesetzesnummer"): meta(d)[0].get("Kurztitel") for d in docs if im_land(d, land)}
+        if len(gesetze) != 1:
+            print("Mehrere oder keine Gesetze passen; bitte mit --gesetzesnummer wählen:", file=sys.stderr)
+            for nr, kt in gesetze.items():
+                print(f"  {nr}  {kt}", file=sys.stderr)
+            return 1
+        gesetzesnummer = next(iter(gesetze))
+    docs = geltende_bestimmungen(gesetzesnummer, datum, land)
+    if not docs:
+        print("Nichts gefunden.", file=sys.stderr)
+        return 1
+    print(f"{meta(docs[0])[0].get('Kurztitel', '')}, Gesetzesnummer {gesetzesnummer}, "
+          f"{len(docs)} Bestimmungen, Fassung vom {datum}\n")
+    for d in docs:
+        if mit_text:
+            ausgeben(d, datum)
+        else:
+            k = meta(d)[1]
+            print(f"  {bezeichnung(d):10} {d['Data']['Metadaten']['Technisch']['ID']}  ab {k.get('Inkrafttretensdatum')}"
+                  f"{'  bis ' + k['Ausserkrafttretensdatum'] if k.get('Ausserkrafttretensdatum') else ''}")
     return 0
 
 
@@ -152,10 +237,11 @@ def judikatur(norm: str, gericht: str, anzahl: int, mit_text: bool) -> int:
 # --- Stand: was hat sich seit dem letzten Abgleich geändert? -----------------------------------
 
 
-def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str) -> dict | None:
+def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | None = None) -> dict | None:
     """Die Fassung einer Bestimmung, die an `datum` gilt (auch ein künftiges Datum), oder None."""
-    _, docs = abfrage("Bundesrecht", {
-        "Applikation": "BrKons",
+    endpunkt, params = konsolidiert(land)
+    _, docs = abfrage(endpunkt, {
+        **params,
         "Gesetzesnummer": gesetzesnummer,
         "Abschnitt.Von": nummer,
         "Abschnitt.Bis": nummer,
@@ -163,8 +249,8 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str) -> dict | No
         "Fassung.FassungVom": datum,
     })
     for d in docs:
-        k = d["Data"]["Metadaten"]["Bundesrecht"]["BrKons"]
-        if re.sub(r"[\s.]", "", k.get("ArtikelParagraphAnlage", "")).lower().endswith(nummer.lower()):
+        k = meta(d)[1]
+        if norm_nummer(bezeichnung(d)) == norm_nummer(nummer) and im_land(d, land):
             return {
                 "nor": d["Data"]["Metadaten"]["Technisch"]["ID"],
                 "ab": k.get("Inkrafttretensdatum"),
@@ -185,7 +271,8 @@ def stand(pfad: str, speichern: bool) -> int:
         name = f'{n["kurz"]} {n["art"]} {n["nummer"]}'
         bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
         meldungen = []
-        f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat())
+        land = n.get("land")
+        f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat(), land)
         if f_ is None:
             meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
         elif f_["nor"] not in bekannt:
@@ -195,7 +282,7 @@ def stand(pfad: str, speichern: bool) -> int:
             if f_ is None or not f_["bis"]:
                 break
             tag = (datetime.date.fromisoformat(f_["bis"]) + datetime.timedelta(days=1)).isoformat()
-            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag)
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land)
             if f_ is None:
                 meldungen.append(f"tritt mit Ablauf des {tag} außer Kraft, keine Folgefassung")
             elif f_["nor"] not in bekannt:
@@ -204,6 +291,26 @@ def stand(pfad: str, speichern: bool) -> int:
         for m in meldungen:
             print(f"        {m}")
             offen.append({"was": "norm", "norm": name, "meldung": m, "dateien": n.get("dateien", [])})
+
+    # Abdeckung: Gesetze, die vollständig bearbeitet werden. Jede geltende Bestimmung hat einen Status
+    # („modelliert“ oder „modelliert: Einschränkung“, „nicht modelliert: Grund“ oder „offen“); neue oder weggefallene Bestimmungen sind offen.
+    if cfg.get("abdeckung"):
+        print("\nAbdeckung:")
+    for g in cfg.get("abdeckung", []):
+        docs = geltende_bestimmungen(g["gesetzesnummer"], heute.isoformat(), g.get("land"))
+        geltend = [bezeichnung(d) for d in docs]
+        status: dict = g["bestimmungen"]
+        meldungen = [f"neue Bestimmung {b}, noch ohne Status" for b in geltend if b not in status]
+        meldungen += [f"{b} gilt nicht mehr" for b in status if b not in geltend]
+        zahl = {"modelliert": 0, "nicht": 0, "offen": 0}
+        for b in geltend:
+            s = status.get(b, "offen")
+            zahl["modelliert" if s.startswith("modelliert") else "nicht" if s.startswith("nicht modelliert") else "offen"] += 1
+        print(f"  {'OFFEN' if meldungen else 'ok   '} {g['kurz']}: {len(geltend)} Bestimmungen, "
+              f"{zahl['modelliert']} modelliert, {zahl['nicht']} bewusst nicht, {zahl['offen']} offen")
+        for m in meldungen:
+            print(f"        {m}")
+            offen.append({"was": "abdeckung", "norm": g["kurz"], "meldung": m, "dateien": g.get("dateien", [])})
 
     # Rechtsprechung: Dokumente, die seit dem Stand ins RIS kamen oder geändert wurden. Rechtssätze
     # tragen das Datum ihrer jüngsten Entscheidung; Entscheidungen erscheinen oft erst Monate später
@@ -268,13 +375,27 @@ def main(argv: list[str]) -> int:
         a = p.parse_args(argv[1:])
         return judikatur(a.norm, a.gericht, a.anzahl, a.text)
 
-    p = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog="Rechtsprechung: ris.py judikatur --help")
+    heute = datetime.date.today().isoformat()
+    if argv[:1] == ["gesetz"]:
+        p = argparse.ArgumentParser(prog="ris.py gesetz",
+                                    description="Alle geltenden Bestimmungen eines Gesetzes (Liste oder mit Text)")
+        p.add_argument("titel", help="Titel des Gesetzes (Teil genügt)")
+        p.add_argument("--gesetzesnummer", help="falls der Titel mehrere Gesetze trifft")
+        p.add_argument("--land", help="Bundesland für Landesrecht, z. B. Wien")
+        p.add_argument("--datum", default=heute, help="Fassung vom (JJJJ-MM-TT)")
+        p.add_argument("--text", action="store_true", help="auch den Text jeder Bestimmung holen (je eine Abfrage)")
+        a = p.parse_args(argv[1:])
+        return gesetz(a.titel, a.gesetzesnummer, a.datum, a.land, a.text)
+
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0],
+                                epilog="Weitere: ris.py gesetz --help, ris.py judikatur --help, ris.py stand --help")
     p.add_argument("titel", help="Titel des Gesetzes (Teil genügt), z. B. 'Bundes-Verfassungsgesetz'")
     p.add_argument("art", choices=["§", "Art"], help="§ für Paragraph, Art für Artikel")
     p.add_argument("nummer", help="z. B. 367, 44 oder 33a")
-    p.add_argument("--datum", default=datetime.date.today().isoformat(), help="Fassung vom (JJJJ-MM-TT)")
+    p.add_argument("--land", help="Bundesland für Landesrecht, z. B. Wien")
+    p.add_argument("--datum", default=heute, help="Fassung vom (JJJJ-MM-TT)")
     a = p.parse_args(argv)
-    return bundesrecht(a.titel, a.art, a.nummer, a.datum)
+    return bestimmung(a.titel, a.art, a.nummer, a.datum, a.land)
 
 
 if __name__ == "__main__":
