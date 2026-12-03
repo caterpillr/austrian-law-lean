@@ -50,8 +50,13 @@ Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nich
 Nur Lean-Core, ohne Mathlib. Die Lean-Version steht in [`lean-toolchain`](lean-toolchain).
 
 ```sh
-lake build
+lake build AustrianLawLean --wfail   # jede Warnung, auch `sorry`, lässt den Build scheitern
+verify/check_sources.sh              # jede Datei importiert, kein Umgehen des Kernels
+lake env lean verify/Axioms.lean     # nur die drei Standardaxiome propext, Classical.choice, Quot.sound
 ```
+
+Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle drei bei jedem Push aus.
+Kein `sorry`, kein `axiom`, kein `native_decide`.
 
 ## Gesetzestexte aus dem RIS holen
 

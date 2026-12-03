@@ -2,5 +2,9 @@ name = "austrian-law-lean"
 version = "0.1.0"
 defaultTargets = ["AustrianLawLean"]
 
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
 [[lean_lib]]
 name = "AustrianLawLean"
