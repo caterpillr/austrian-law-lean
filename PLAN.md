@@ -149,7 +149,8 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
 7. Danach, offen: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB,
    § 32 AVG), Eigentum ausbauen. Dazu gehört Miteigentum (§ 361 ABGB) und als Sonderfall die
    Eigentumswohnung zweier Personen: Partner einer Eigentümerpartnerschaft müssen je einen halben
-   Mindestanteil besitzen (§ 13 Abs 2 WEG 2002), also genau 50 : 50. Anteile als `Rat`.
+   Mindestanteil besitzen (§ 13 Abs 2 WEG 2002), also genau 50 : 50. Anteile als `Rat`. Schon erfasst:
+   ~~Beschlüsse der Eigentümergemeinschaft (§ 24 Abs 4 WEG 2002)~~.
 8. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
 9. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ (Jugendschutz, Geschäftsfähigkeit, Eigentum, vier
    Rechtssätze des OGH). Weitere Fälle, sobald neue Module sie tragen, etwa mit Schadenersatz, Gewährleistung

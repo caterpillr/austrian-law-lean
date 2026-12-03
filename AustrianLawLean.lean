@@ -6,6 +6,7 @@ import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Verbote

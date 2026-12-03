@@ -4,6 +4,7 @@ import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.Jugendschutz
+import AustrianLawLean.WEG.Beschluss
 
 /-!
 # Fragen an das Gesetz
@@ -205,6 +206,33 @@ open WrJSchG Jugendschutz in
     **Antwort:** Das weiß das Modell noch nicht. Jugendschutz ist Landesrecht, bisher ist nur Wien
     modelliert, und für die anderen Länder antwortet es mit `none` statt mit einer Vermutung. -/
 theorem tirol_offen : darf .tirol 16 .bierWein .erwerben Ort.strasse = none := by
+  decide
+
+/-! ## Wohnungseigentum -/
+
+/-- **Frage:** In unserem Haus gibt es 10 gleich große Wohnungen. Bei einer Abstimmung stimmen 4
+    Eigentümer mit Ja, einer mit Nein, die übrigen 5 stimmen nicht ab. Ist der Beschluss gefasst?
+    **Antwort:** Ja, über den zweiten Weg des § 24 Abs 4 WEG 2002: 4 von 5 abgegebenen Stimmen sind
+    mehr als zwei Drittel, und 4 von 10 Anteilen sind mehr als ein Drittel aller Anteile. -/
+theorem weg_vier_von_zehn : WEG.Beschluss.beschlossen 10 4 1 = true := by
+  decide
+
+/-- **Frage:** Ich bin gegen den Antrag. Reicht es, nicht abzustimmen?
+    **Antwort:** Nein. Hätten die 5, die nicht abgestimmt haben, mit Nein gestimmt, wäre der Antrag
+    abgelehnt: 4 von 10 Anteilen sind weder die Mehrheit aller Anteile noch zwei Drittel der
+    abgegebenen Stimmen. -/
+theorem weg_nicht_abstimmen_reicht_nicht :
+    WEG.Beschluss.beschlossen 10 4 1 = true ∧ WEG.Beschluss.beschlossen 10 4 6 = false := by
+  decide
+
+/-- **Frage:** Kann der Nationalrat ein Verfassungsgesetz mit einer einzigen Ja-Stimme beschließen,
+    wenn 92 Abgeordnete anwesend sind und alle anderen Anwesenden nicht abstimmen?
+    **Antwort:** Ja, im Modell des Art 44 Abs 1 B-VG: Es verlangt die Anwesenheit der Hälfte und zwei
+    Drittel der *abgegebenen* Stimmen, aber keine Mindestzahl an Ja-Stimmen. Ob sich Anwesende der
+    Stimme enthalten können, regelt nicht das B-VG; die Geschäftsordnung des Nationalrates ist nicht
+    modelliert. Das WEG schließt den entsprechenden Fall ausdrücklich aus (ein Drittel aller Anteile). -/
+theorem verfassungsgesetz_eine_stimme :
+    BVG.Verfassungsgesetz.beschlossen 92 1 0 ∧ WEG.Beschluss.beschlossen 183 1 0 = false := by
   decide
 
 /-! ## Einkommensteuer -/

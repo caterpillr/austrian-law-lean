@@ -272,6 +272,16 @@
         "AustrianLawLean/ABGB/Eigentum.lean",
         "AustrianLawLean/Faelle/EBike.lean"
       ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40240614",
+      "dateien": [
+        "AustrianLawLean/WEG/Beschluss.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -53,6 +53,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG | Bundesland, Uhrzeit (Zeiträume über Mitternacht) |
+| [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
 | [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
@@ -71,6 +72,12 @@ Verwaltungsübertretung. Eine Begleitperson kann selbst unter 18 sein, und dann 
 Strafrahmen zugleich; eine 13-jährige Begleitperson wäre nach dem Wortlaut mit bis zu 700 Euro strafbar,
 erst das Verwaltungsstrafgesetz schließt das aus. Ein Mittel zu Heilzwecken darf ein junger Mensch nehmen,
 aber nach dem Wortlaut niemand ihm geben.
+
+Befunde aus den Beschlüssen der Wohnungseigentümer (§ 24 Abs 4 WEG 2002): Es gibt zwei Wege zum Ja, die Mehrheit
+aller Anteile oder zwei Drittel der abgegebenen Stimmen mit mindestens einem Drittel aller Anteile, und keiner
+umfasst den anderen. Wer dagegen ist, muss Nein stimmen, Wegbleiben kann den Beschluss durchgehen lassen. Bei 45
+zu 44 ist ein Antrag abgelehnt, bei 45 zu 45 kann das Gericht entscheiden: eine Nein-Stimme mehr kann die Chance
+auf einen Beschluss erhöhen.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
