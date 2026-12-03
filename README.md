@@ -71,6 +71,14 @@ python3 tools/ris.py "Bundes-Verfassungsgesetz" Art 44
 python3 tools/ris.py "Staatsgrundgesetz" Art 5 --datum 2020-01-01
 ```
 
+Rechtsprechung zu einer Norm (Rechtssätze mit RS-Nummer und ECLI; `--text` holt auch den Wortlaut):
+
+```sh
+python3 tools/ris.py judikatur "ABGB §367"                           # OGH und andere ordentliche Gerichte
+python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
+python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh
+```
+
 Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu melden (siehe OGD-FAQ unten).
 
 ## Quellen und Lizenzen

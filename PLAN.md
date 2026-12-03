@@ -58,8 +58,9 @@ Rechtsprechung kommt an drei festen Stellen vor:
 3. **Als Testfall:** In `<Gesetz>/Faelle.lean`. Sachverhalt hinein, das Modell muss zum Ergebnis des Gerichts
    kommen. Die Datei gehört zur Bibliothek, die CI prüft sie mit.
 
-Auswahl: Höchstgerichte (OGH, VfGH, VwGH), im Steuerrecht auch das BFG. Zwei, drei gezielt gewählte Fälle pro
-Modul, abgefragt über die Judikatur-Schnittstelle des RIS, nicht als Massenabruf.
+Auswahl: Höchstgerichte (OGH, VfGH, VwGH). Zwei, drei gezielt gewählte Fälle pro Modul, abgefragt mit
+`tools/ris.py judikatur`, nicht als Massenabruf. Das BFG ist über die OGD-Schnittstelle des RIS nicht abrufbar;
+im Steuerrecht stützen wir uns daher auf VwGH und VfGH.
 
 ## Grundsätze der Modellierung
 
@@ -73,10 +74,10 @@ Modul, abgefragt über die Judikatur-Schnittstelle des RIS, nicht als Massenabru
 
 ## Reihenfolge
 
-1. **Werkzeuge:** `tools/ris.py` liefert manche Texte doppelt (Vorlesefassung, etwa bei § 33 EStG); beheben.
-   Unterbefehl `judikatur` für Rechtssätze zu einer Norm.
+1. ~~**Werkzeuge:** `tools/ris.py` ohne Doppeltext (Vorlesefassung), Unterbefehl `judikatur`.~~ Erledigt.
 2. **EStG, Tarif (§ 33 Abs 1).** Kandidaten für Sätze: Steuer null bis zum ersten Grenzbetrag, Monotonie,
-   keine Sprungstellen, Grenzsteuersatz unter 100 %.
+   keine Sprungstellen, Grenzsteuersatz unter 100 %. Zu beachten: Im Gesetzestext stehen die Grenzbeträge der
+   geltenden Fassung; die angepassten Werte des Folgejahres stehen nur in den Anmerkungen (Verordnung nach § 33a).
 3. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger
    Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
