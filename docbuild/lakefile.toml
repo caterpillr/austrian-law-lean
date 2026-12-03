@@ -1,0 +1,15 @@
+# Verschachteltes Lake-Projekt, das die API-Dokumentation mit doc-gen4 baut (siehe .github/workflows/docs.yml).
+# Der doc-gen4-Tag muss zu `lean-toolchain` passen; bei einem Toolchain-Wechsel `rev` anpassen.
+name = "docbuild"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "AustrianLawLean"
+path = "../"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.37.0-rc1"

@@ -87,6 +87,26 @@
       "dateien": [
         "AustrianLawLean/EStG/Tarif.lean"
       ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "26",
+      "dokumentnummer": "NOR40188240",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40245532",
+      "dateien": [
+        "AustrianLawLean/NRWO/Wahlrecht.lean"
+      ]
     }
   ],
   "judikatur": [

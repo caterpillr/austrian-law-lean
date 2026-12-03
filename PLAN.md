@@ -69,6 +69,15 @@ im Steuerrecht stützen wir uns daher auf VwGH und VfGH.
 - **Geld** in ganzen Cent als `Int`. `Rat` nur für Quoten und Anteile.
 - **Unbestimmte Rechtsbegriffe und Ermessen** sind Parameter und werden nicht ausdefiniert.
 - **Gemeinsame Bausteine** erst, wenn zwei Module dasselbe brauchen.
+- **Personen und Kontext.** Jedes Modul legt fest, was es über eine Person wissen muss (wie
+  `Wahlrecht.Person`), statt einer großen Person für alles. Gemeinsame Begriffe (Bundesland, Datum,
+  Lebensalter an einem Tag, Staatsbürgerschaft) kommen nach `Grundlagen/`. Für Fragen über mehrere Gesetze
+  gibt es einen allgemeinen Sachverhalt mit vielen Eigenschaften und pro Modul eine Übersetzung in dessen
+  Sicht. Welcher Zeitpunkt und welcher Ort zählt (Wahltag oder Stichtag, Wohnsitz oder Aufenthalt), steht im
+  jeweiligen Gesetz und wird nicht vorausgesetzt.
+- **Landesrecht** ist über das RIS genauso abrufbar (`LrKons`). Wo neun Landesgesetze dieselbe Frage regeln
+  (etwa der Jugendschutz), wird jedes einzeln modelliert; Sätze über alle Länder zeigen dann, ob und wo sie
+  sich unterscheiden.
 - **Kein Mathlib**, solange es ohne geht. Lean-Core hat `Int`, `Rat`, `omega` und `grind` (lineare Arithmetik).
   Neu bewerten, falls nichtlineare Beweise zu mühsam werden.
 
@@ -112,8 +121,9 @@ Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der A
    Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
 4. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
-5. Danach, offen: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB,
-   § 32 AVG), Eigentum ausbauen.
+5. Danach, offen: **Jugendschutz der neun Länder** (etwa: wer darf ab wann Alkohol kaufen; braucht
+   `Grundlagen/` mit Bundesland und Lebensalter und `ris.py` für Landesrecht), gesetzliche Erbfolge (ABGB),
+   Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB, § 32 AVG), Eigentum ausbauen.
 6. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
 
 Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),

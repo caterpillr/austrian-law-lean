@@ -1,0 +1,97 @@
+name: Webseite
+
+# Baut die API-Dokumentation mit doc-gen4, die Deklarationskarte mit LeanViz und die Webseite aus
+# site/ und PLAN.md und veröffentlicht alles auf GitHub Pages
+# (Settings > Pages > Source: GitHub Actions). Übernommen aus math-convex-analysis.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bibliothek bauen
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "AustrianLawLean"
+          test: false
+          lint: false
+      - name: doc-gen4-Build aus dem Cache holen
+        uses: actions/cache@v4
+        with:
+          path: |
+            docbuild/.lake
+            .lake/packages
+          key: docbuild-${{ hashFiles('lean-toolchain', 'docbuild/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            docbuild-${{ hashFiles('lean-toolchain', 'docbuild/lake-manifest.json') }}-
+      - name: API-Dokumentation bauen
+        run: |
+          cd docbuild
+          lake build AustrianLawLean:docs
+          du -sh .lake/build/doc
+      - name: .NET für die Deklarationskarte
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Deklarationskarte bauen (LeanViz)
+        env:
+          # feste Commits von https://github.com/keithadler/leanviz (MIT) und dem .olean-Leser aus
+          # https://github.com/keithadler/tenet (MIT oder Apache-2.0); gemeinsam anheben.
+          # Von Tenet wird nur der Leser für .olean-Dateien gebraucht, keine Nachprüfung durch den Tenet-Kernel.
+          LEANVIZ_REV: 1f80be49d0a8ee2210d62a86989f15035abcd083
+          TENET_REV: b35e92a31fd2988e8f0f6ded6f66a5248f7ad8d0
+          DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+        run: |
+          fetch() {
+            mkdir -p "$1" && git -C "$1" init -q
+            git -C "$1" fetch -q --depth 1 "https://github.com/keithadler/$1.git" "$2"
+            git -C "$1" checkout -q FETCH_HEAD
+          }
+          sysroot=$(lean --print-prefix)
+          cd "$RUNNER_TEMP"
+          fetch leanviz "$LEANVIZ_REV"
+          fetch tenet "$TENET_REV"
+          dotnet build tenet/src/Tenet.Olean -c Release -f net10.0
+          mkdir -p leanviz/lib
+          cp tenet/src/Tenet.Olean/bin/Release/net10.0/Tenet.Kernel.dll \
+             tenet/src/Tenet.Olean/bin/Release/net10.0/Tenet.Olean.dll leanviz/lib/
+          dotnet build leanviz/generator -c Release
+          LEAN_SYSROOT="$sysroot" dotnet leanviz/generator/bin/Release/net10.0/leanviz.dll "$GITHUB_WORKSPACE" \
+            --out leanviz/site/data --slug austrian-law-lean --title "Österreichisches Recht in Lean 4" --jobs 4 \
+            --repo https://github.com/haraldschilly/austrian-law-lean
+          cp leanviz/LICENSE leanviz/site/LICENSE
+          du -sh leanviz/site
+          echo "LEANVIZ_SITE=$RUNNER_TEMP/leanviz/site" >> "$GITHUB_ENV"
+      - name: Webseite bauen
+        run: |
+          python3 -m pip install --quiet markdown==3.7
+          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --leanviz "$LEANVIZ_SITE"
+          du -sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

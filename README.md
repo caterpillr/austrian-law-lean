@@ -17,6 +17,11 @@
 >
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Haftung (siehe auch [LICENSE](LICENSE), §§ 7 und 8).
 
+**Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit einer Einführung,
+[Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html),
+[API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4) und
+[Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz).
+
 ## Worum es geht
 
 Gesetze bestehen zum großen Teil aus Definitionen und Regeln, die aufeinander verweisen. Die Idee: diese
@@ -45,6 +50,8 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`BVG/Kompetenz.lean`](AustrianLawLean/BVG/Kompetenz.lean) | Art 15 Abs 1 B-VG | `lueckenlos`, `nicht_bund_dann_land` |
 | [`BVG/Verfassungsgesetz.lean`](AustrianLawLean/BVG/Verfassungsgesetz.lean) | Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31 |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
+| [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
+| [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
