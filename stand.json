@@ -11,7 +11,8 @@
       "nummer": "367",
       "dokumentnummer": "NOR40070091",
       "dateien": [
-        "AustrianLawLean/ABGB/Eigentum.lean"
+        "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
       ]
     },
     {
@@ -21,7 +22,8 @@
       "nummer": "380",
       "dokumentnummer": "NOR12018108",
       "dateien": [
-        "AustrianLawLean/ABGB/Eigentum.lean"
+        "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
       ]
     },
     {
@@ -234,7 +236,41 @@
       "nummer": "21",
       "dokumentnummer": "NOR40192976",
       "dateien": [
+        "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
         "AustrianLawLean/WrJSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40146782",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "865",
+      "dokumentnummer": "NOR40193077",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "366",
+      "dokumentnummer": "NOR12018094",
+      "dateien": [
+        "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
       ]
     }
   ],
@@ -243,7 +279,8 @@
       "norm": "ABGB §367",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/Eigentum.lean"
+        "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/Faelle/EBike.lean"
       ],
       "gesichtet": []
     },

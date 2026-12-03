@@ -39,6 +39,8 @@ AustrianLawLean/
   NRWO/ …
   WrJSchG/ …       Landesgesetze ebenso: ein Ordner pro Gesetz
   Jugendschutz.lean  wählt nach dem Bundesland das Gesetz aus (`none`, wo noch nicht modelliert)
+  Fragen.lean      einzelne Fragen an das Gesetz
+  Faelle/          Fälle über mehrere Gesetze, eine Datei pro Fall
 ```
 
 - **Ein Ordner pro Gesetz**, benannt nach der Abkürzung im RIS.
@@ -59,6 +61,13 @@ Rechtsprechung kommt an drei festen Stellen vor:
    ist das ein Befund und kommt auf die Liste dessen, was nicht modelliert ist.
 3. **Als Testfall:** In `<Gesetz>/Faelle.lean`. Sachverhalt hinein, das Modell muss zum Ergebnis des Gerichts
    kommen. Die Datei gehört zur Bibliothek, die CI prüft sie mit.
+
+Dazu kommen **Fälle** in `Faelle/`: ausgedachte Sachverhalte im Stil von Prüfungsfällen, deren Lösung mehrere
+Gesetze und Rechtssätze braucht. Ein Fall importiert die Module, die er braucht, und beweist seine Lösung, wie sie
+von offenen Umständen abhängt, und Sätze über alle Varianten. Echte Prüfungsangaben werden nicht übernommen;
+Sachverhalte aus Gerichtsentscheidungen dürfen verwendet werden (Entscheidungen sind nach § 7 Abs 1 UrhG frei).
+Jeder Fall nennt im Kopf die verwendeten Normen mit Dokumentnummer und was nicht modelliert ist. Auf der Webseite
+hat jeder Fall einen Abschnitt auf der Seite „Fälle“.
 
 Auswahl: Höchstgerichte (OGH, VfGH, VwGH). Zwei, drei gezielt gewählte Fälle pro Modul, abgefragt mit
 `tools/ris.py judikatur`, nicht als Massenabruf. Das BFG ist über die OGD-Schnittstelle des RIS nicht abrufbar;
@@ -142,6 +151,9 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    Eigentumswohnung zweier Personen: Partner einer Eigentümerpartnerschaft müssen je einen halben
    Mindestanteil besitzen (§ 13 Abs 2 WEG 2002), also genau 50 : 50. Anteile als `Rat`.
 8. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
+9. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ (Jugendschutz, Geschäftsfähigkeit, Eigentum, vier
+   Rechtssätze des OGH). Weitere Fälle, sobald neue Module sie tragen, etwa mit Schadenersatz, Gewährleistung
+   oder Miteigentum.
 
 Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),
 nur von Hand gestartet.

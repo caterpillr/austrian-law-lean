@@ -1,3 +1,5 @@
+import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
+
 /-!
 # Wiener Jugendschutzgesetz 2002: Begriffe und Altersnachweis (§§ 3, 4 WrJSchG 2002)
 
@@ -67,17 +69,13 @@ namespace AustrianLawLean.WrJSchG
 /-- § 3 Z 1: junge Menschen sind unter 18 (Alter in vollendeten Lebensjahren). -/
 def jung (alter : Nat) : Bool := alter < 18
 
-/-- § 21 Abs 2 ABGB: minderjährig. -/
-def minderjaehrig (alter : Nat) : Bool := alter < 18
-
-/-- § 21 Abs 2 ABGB: unmündig (minderjährig und unter 14). -/
-def unmuendig (alter : Nat) : Bool := alter < 14
-
+open ABGB.Geschaeftsfaehigkeit in
 /-- Der Rechtssatz des VwGH (Ra 2019/02/0107, RS 2): junge Menschen im Sinn des § 3 Z 1 sind genau die
     Minderjährigen des § 21 ABGB. -/
 theorem jung_gleich_minderjaehrig : jung = minderjaehrig := rfl
 
-/-- Wer unmündig ist, ist auch ein junger Mensch. -/
+open ABGB.Geschaeftsfaehigkeit in
+/-- Wer unmündig ist (§ 21 Abs 2 ABGB), ist auch ein junger Mensch. -/
 theorem unmuendig_dann_jung (alter : Nat) (h : unmuendig alter = true) : jung alter = true := by
   simp_all [unmuendig, jung]; omega
 

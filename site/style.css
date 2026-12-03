@@ -160,3 +160,5 @@ details[open] > summary h2::after { content: " ▾"; }
 .frage details pre, details.hilfen pre { font-size: 0.85rem; }
 .frage a.api { font-size: 0.85rem; margin-left: 0.6rem; }
 details.hilfen { margin: 0.6rem 0 0.6rem 0.2rem; }
+.fall-fragen { margin: 0.8rem 0 1.4rem; }
+.fall-fragen p.quelle { font-size: 0.9rem; color: var(--muted); }

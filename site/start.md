@@ -54,6 +54,15 @@ Mit den erfassten Regeln kann man Fragen stellen, etwa: „Meine Tochter ist am 
 Frage wird zu einer Aussage, die Antwort zu einem Beweis, den Lean prüft. Wie das geht und was dabei zu beachten
 ist, steht auf der Seite [Fragen an das Gesetz](fragen.html).
 
+## Fälle
+
+Ein Sachverhalt wie in einer Prüfung im Jusstudium, gelöst über mehrere Gesetze: Im ersten Fall leiht eine
+Großmutter ihrem 15-jährigen Enkel ein E-Bike, der verkauft es nachts als seines, die Käuferin verschenkt es
+weiter. Für die Lösung rechnen der Wiener Jugendschutz, die Geschäftsfähigkeit Minderjähriger und der
+Eigentumserwerb nach dem ABGB zusammen, und vier Rechtssätze des OGH sind als Sätze eingebaut. Bewiesen wird
+nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des
+Falls. Mehr auf der Seite [Fälle](faelle.html).
+
 ## Was bisher erfasst ist
 
 <!-- INHALT -->

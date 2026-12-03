@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.ABGB.Eigentum
+import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Tarif
@@ -11,3 +12,4 @@ import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.Fragen
+import AustrianLawLean.Faelle.EBike

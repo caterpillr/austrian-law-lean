@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Baut die Webseite des Projekts.
 
-Seiten: `site/start.md` (Startseite), `site/fragen.md` (Fragen an das Gesetz) und `PLAN.md`. Platzhalter
+Seiten: `site/start.md` (Startseite), `site/fragen.md` (Fragen an das Gesetz), `site/faelle.md` (Fälle)
+und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
 * `<!-- INHALT -->`: der Abschnitt „Inhalt“ der README (Tabelle der Module),
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean`, mit Lean-Code,
+* `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
+  Sachverhalt die Fragen mit Antwort und Lean-Code,
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
@@ -38,9 +41,10 @@ SEITEN = [
     # (Quelle, Ausgabe, Navigation)
     ("site/start.md", "index.html", "Start"),
     ("site/fragen.md", "fragen.html", "Fragen an das Gesetz"),
+    ("site/faelle.md", "faelle.html", "Fälle"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("fragen.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("fragen.html", "faelle.html", "plan.html")
 
 
 def link(href: str) -> str:
@@ -104,10 +108,14 @@ def md_zu_html(text: str, toc: bool = False) -> tuple[str, str]:
 DOC = re.compile(r"/--(.*?)-/", re.S)
 
 
-def fragen_html(hat_docs: bool) -> str:
-    """Zerlegt Fragen.lean in Abschnitte, Fragen und Hilfsdefinitionen und setzt sie als HTML."""
-    quelle = (ROOT / "AustrianLawLean" / "Fragen.lean").read_text(encoding="utf-8")
-    quelle = quelle.split("namespace AustrianLawLean.Fragen", 1)[1].rsplit("end AustrianLawLean.Fragen", 1)[0]
+def fragen_html(hat_docs: bool, datei: Path | None = None) -> str:
+    """Zerlegt eine Lean-Datei (Standard: Fragen.lean) in Abschnitte, Fragen und Hilfsdefinitionen und
+    setzt sie als HTML. Eine Frage ist eine Deklaration mit „**Frage:**“ und „**Antwort:**“ im Docstring."""
+    datei = datei or ROOT / "AustrianLawLean" / "Fragen.lean"
+    quelle = datei.read_text(encoding="utf-8")
+    ns = re.search(r"^namespace (\S+)", quelle, re.M).group(1)
+    quelle = quelle.split(f"namespace {ns}", 1)[1].rsplit(f"end {ns}", 1)[0]
+    modul = datei.relative_to(ROOT).with_suffix("").as_posix()
     teile = [t.strip() for t in re.split(r"\n\s*\n", quelle) if t.strip()]
     aus: list[str] = []
     hilfen: list[str] = []
@@ -136,7 +144,7 @@ def fragen_html(hat_docs: bool) -> str:
             code = re.sub(r"\n\s*\n", "\n", code)
             api = ""
             if hat_docs and name:
-                api = (f' <a class="api" href="docs/AustrianLawLean/Fragen.html#AustrianLawLean.Fragen.'
+                api = (f' <a class="api" href="docs/{modul}.html#{ns}.'
                        f'{html.escape(name.group(1))}">API</a>')
             hilfen_ausgeben()
             aus.append(
@@ -150,6 +158,25 @@ def fragen_html(hat_docs: bool) -> str:
     return "\n".join(aus)
 
 
+def faelle_md(hat_docs: bool) -> str:
+    """Alle Fälle als Markdown: der Dateikopf (Überschriften eine Ebene tiefer), nach dem Abschnitt
+    „Sachverhalt“ die Fragen als HTML-Block."""
+    teile = []
+    for datei in sorted((ROOT / "AustrianLawLean" / "Faelle").glob("*.lean")):
+        quelle = datei.read_text(encoding="utf-8")
+        kopf = re.search(r"/-!(.*?)-/", quelle, re.S).group(1).strip()
+        kopf = re.sub(r"^(#+) ", r"#\1 ", kopf, flags=re.M)
+        kopf = re.sub(r"^Keine Rechtsauskunft\. Siehe README\.$", "", kopf, flags=re.M).strip()
+        quelltext = f"{REPO}/blob/main/{datei.relative_to(ROOT).as_posix()}"
+        fragen = (f"### Fragen und Antworten\n\n<div class=\"fall-fragen\">\n{fragen_html(hat_docs, datei)}\n"
+                  f'<p class="quelle">Ganze Datei: <a href="{quelltext}">{datei.relative_to(ROOT).as_posix()}</a>'
+                  "</p>\n</div>\n\n")
+        m = re.search(r"^### Sachverhalt\n.*?(?=^### )", kopf, re.S | re.M)
+        kopf = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
+        teile.append(kopf)
+    return "\n\n".join(teile)
+
+
 def kursiv(text: str) -> str:
     """Text einer Frage oder Antwort als HTML; `*Wort*` wird kursiv."""
     return re.sub(r"\*(\w[^*]*?)\*", r"<i>\1</i>", html.escape(text))
@@ -160,7 +187,10 @@ def kursiv(text: str) -> str:
 
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     karten = ['<a class="entry-card" href="fragen.html"><b>Fragen an das Gesetz</b>'
-              '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>']
+              '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
+              '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
+              '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
+              'jeder Schritt bewiesen</span></a>']
     if hat_docs:
         karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
                       '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
@@ -235,6 +265,8 @@ def main() -> None:
         text = (ROOT / quelle).read_text(encoding="utf-8")
         text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
         text = text.replace("<!-- STAND -->", rechtsstand())
+        if "<!-- FAELLE -->" in text:
+            text = text.replace("<!-- FAELLE -->", faelle_md(hat_docs))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         body = body.replace("<!-- FRAGEN -->", fragen_html(hat_docs))

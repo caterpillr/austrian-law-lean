@@ -46,7 +46,8 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 
 | Datei | Bestimmungen | Beispiele für Sätze |
 |---|---|---|
-| [`ABGB/Eigentum.lean`](AustrianLawLean/ABGB/Eigentum.lean) | §§ 367, 380, 442 ABGB | `ohne_titel`, `nemo_plus`, `vom_dieb`, `ausnahme_nicht_leer` |
+| [`ABGB/Eigentum.lean`](AustrianLawLean/ABGB/Eigentum.lean) | §§ 366, 367, 380, 442 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb`, `gutglaeubig_braucht_titel`, `nachmann_wissen_schadet_nicht` |
+| [`ABGB/Geschaeftsfaehigkeit.lean`](AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean) | §§ 21, 170, 865 ABGB | `ohne_genehmigung_unwirksam`, `unter_7_hilft_keine_genehmigung`, `aelter_nie_weniger` |
 | [`BVG/Kompetenz.lean`](AustrianLawLean/BVG/Kompetenz.lean) | Art 15 Abs 1 B-VG | `lueckenlos`, `nicht_bund_dann_land` |
 | [`BVG/Verfassungsgesetz.lean`](AustrianLawLean/BVG/Verfassungsgesetz.lean) | Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31 |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
@@ -58,6 +59,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Auswahl nach Bundesland (bisher nur Wien) | `nur_wien` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
+| [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
