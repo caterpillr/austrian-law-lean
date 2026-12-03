@@ -1,0 +1,118 @@
+{
+  "hinweis": "Abgleich mit dem RIS: python3 tools/ris.py stand [--speichern]. Siehe PLAN.md, Abschnitt Aktualität.",
+  "stand": "2026-12-03",
+  "geprueft": "2026-12-03",
+  "offen": [],
+  "normen": [
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "367",
+      "dokumentnummer": "NOR40070091",
+      "dateien": [
+        "AustrianLawLean/ABGB/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "380",
+      "dokumentnummer": "NOR12018108",
+      "dateien": [
+        "AustrianLawLean/ABGB/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "442",
+      "dokumentnummer": "NOR12018169",
+      "dateien": [
+        "AustrianLawLean/ABGB/Eigentum.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR40277961",
+      "dateien": [
+        "AustrianLawLean/BVG/Kompetenz.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "44",
+      "dokumentnummer": "NOR40045767",
+      "dateien": [
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40166613",
+      "dateien": [
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40279893",
+      "bekannt": [
+        "NOR40279911"
+      ],
+      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert, auch die Grenzbeträge (2027-Werte nur in der VO). Neu: Aufteilung des Familienbonus Plus (Abs 3a). Für das Modul Absetzbeträge.",
+      "dateien": [
+        "AustrianLawLean/EStG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40263365",
+      "dateien": [
+        "AustrianLawLean/EStG/Tarif.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "norm": "ABGB §367",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Eigentum.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "B-VG Art44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "EStG 1988 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Tarif.lean"
+      ],
+      "gesichtet": []
+    }
+  ]
+}

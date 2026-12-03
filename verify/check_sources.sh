@@ -17,5 +17,13 @@ if grep -rnE "debug\.|#exit|native_decide|implemented_by|@\[extern" AustrianLawL
   echo "verbotene Option oder verbotener Befehl (siehe oben)"
   fail=1
 fi
+# 3. Jede zitierte RIS-Fassung (Dokumentnummer NOR…) steht in stand.json, damit `tools/ris.py stand`
+#    Änderungen an ihr bemerkt.
+for nor in $(grep -rhoE "NOR[0-9]+" AustrianLawLean | sort -u); do
+  if ! grep -q "\"$nor\"" stand.json; then
+    echo "zitierte Fassung $nor fehlt in stand.json"
+    fail=1
+  fi
+done
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

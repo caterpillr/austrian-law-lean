@@ -149,7 +149,115 @@ def judikatur(norm: str, gericht: str, anzahl: int, mit_text: bool) -> int:
     return 0
 
 
+# --- Stand: was hat sich seit dem letzten Abgleich geändert? -----------------------------------
+
+
+def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str) -> dict | None:
+    """Die Fassung einer Bestimmung, die an `datum` gilt (auch ein künftiges Datum), oder None."""
+    _, docs = abfrage("Bundesrecht", {
+        "Applikation": "BrKons",
+        "Gesetzesnummer": gesetzesnummer,
+        "Abschnitt.Von": nummer,
+        "Abschnitt.Bis": nummer,
+        "Abschnitt.Typ": "Paragraph" if art == "§" else "Artikel",
+        "Fassung.FassungVom": datum,
+    })
+    for d in docs:
+        k = d["Data"]["Metadaten"]["Bundesrecht"]["BrKons"]
+        if re.sub(r"[\s.]", "", k.get("ArtikelParagraphAnlage", "")).lower().endswith(nummer.lower()):
+            return {
+                "nor": d["Data"]["Metadaten"]["Technisch"]["ID"],
+                "ab": k.get("Inkrafttretensdatum"),
+                "bis": k.get("Ausserkrafttretensdatum"),
+                "kundmachung": k.get("Kundmachungsorgan", "").strip(),
+            }
+    return None
+
+
+def stand(pfad: str, speichern: bool) -> int:
+    with open(pfad, encoding="utf-8") as f:
+        cfg = json.load(f)
+    heute = datetime.date.today()
+    seit = cfg["stand"]
+    offen: list[dict] = []
+    print(f"Stand: {seit}, geprüft am {heute}\n\nNormen:")
+    for n in cfg["normen"]:
+        name = f'{n["kurz"]} {n["art"]} {n["nummer"]}'
+        bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
+        meldungen = []
+        f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat())
+        if f_ is None:
+            meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
+        elif f_["nor"] not in bekannt:
+            meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
+        # Angekündigte Fassungen: der Kette der Außerkrafttretensdaten folgen (höchstens fünf Schritte).
+        for _ in range(5):
+            if f_ is None or not f_["bis"]:
+                break
+            tag = (datetime.date.fromisoformat(f_["bis"]) + datetime.timedelta(days=1)).isoformat()
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag)
+            if f_ is None:
+                meldungen.append(f"tritt mit Ablauf des {tag} außer Kraft, keine Folgefassung")
+            elif f_["nor"] not in bekannt:
+                meldungen.append(f'angekündigte Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
+        print(f"  {'OFFEN' if meldungen else 'ok   '} {name} ({n['dokumentnummer']})")
+        for m in meldungen:
+            print(f"        {m}")
+            offen.append({"was": "norm", "norm": name, "meldung": m, "dateien": n.get("dateien", [])})
+
+    # Rechtsprechung: Dokumente, die seit dem Stand ins RIS kamen oder geändert wurden. Rechtssätze
+    # tragen das Datum ihrer jüngsten Entscheidung; Entscheidungen erscheinen oft erst Monate später
+    # im RIS. Deshalb ein Fenster von zwei Jahren vor dem Stand, gefiltert nach dem Änderungsdatum.
+    fenster = (datetime.date.fromisoformat(seit) - datetime.timedelta(days=730)).isoformat()
+    print("\nRechtsprechung:")
+    for j in cfg["judikatur"]:
+        hits, docs = abfrage("Judikatur", {"Applikation": j["gericht"], "Norm": j["norm"],
+                                           "EntscheidungsdatumVon": fenster, "DokumenteProSeite": "OneHundred"})
+        gesichtet = set(j.get("gesichtet", []))
+        neu = []
+        for d in docs:
+            allg = d["Data"]["Metadaten"]["Allgemein"]
+            geaendert = allg.get("Geaendert") or allg.get("Veroeffentlicht") or ""
+            schluessel = f'{d["Data"]["Metadaten"]["Technisch"]["ID"]}@{geaendert}'
+            if geaendert >= seit and schluessel not in gesichtet:
+                jd = d["Data"]["Metadaten"]["Judikatur"]
+                neu.append({"was": "judikatur", "norm": f'{j["norm"]} ({j["gericht"]})', "schluessel": schluessel,
+                            "meldung": f'{jd.get("Dokumenttyp", "")} {"; ".join(liste(jd.get("Geschaeftszahl")))}, '
+                                       f'{jd.get("Entscheidungsdatum", "")}, {jd.get("EuropeanCaseLawIdentifier", "")}',
+                            "dateien": j.get("dateien", [])})
+        print(f"  {'OFFEN' if neu else 'ok   '} {j['norm']} ({j['gericht']}): {len(neu)} neu oder geändert")
+        for x in neu:
+            print(f"        {x['meldung']}  [{x['schluessel']}]")
+        if hits > len(docs):
+            print(f"        Achtung: {hits} Treffer im Fenster, nur {len(docs)} geprüft")
+        offen += neu
+
+    print(f"\n{len(offen)} offen.")
+    if speichern:
+        cfg["geprueft"] = heute.isoformat()
+        cfg["offen"] = offen
+        if not offen:
+            cfg["stand"] = heute.isoformat()
+            # gesichtete Rechtsprechung vor dem neuen Stand wird nicht mehr gebraucht
+            for j in cfg["judikatur"]:
+                j["gesichtet"] = [s for s in j.get("gesichtet", []) if s.split("@")[1] >= cfg["stand"]]
+        with open(pfad, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"Gespeichert in {pfad}" + (f", Stand jetzt {cfg['stand']}." if not offen else "."))
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["stand"]:
+        p = argparse.ArgumentParser(prog="ris.py stand",
+                                    description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung")
+        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--speichern", action="store_true",
+                       help="Ergebnis in die Datei schreiben; ist nichts offen, rückt der Stand auf heute vor")
+        a = p.parse_args(argv[1:])
+        return stand(a.datei, a.speichern)
+
     if argv[:1] == ["judikatur"]:
         p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm")
         p.add_argument("norm", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")

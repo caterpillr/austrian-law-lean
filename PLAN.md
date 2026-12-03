@@ -72,6 +72,36 @@ im Steuerrecht stützen wir uns daher auf VwGH und VfGH.
 - **Kein Mathlib**, solange es ohne geht. Lean-Core hat `Int`, `Rat`, `omega` und `grind` (lineare Arithmetik).
   Neu bewerten, falls nichtlineare Beweise zu mühsam werden.
 
+## Aktualität
+
+Gesetze ändern sich laufend. [`stand.json`](stand.json) hält fest, was wir modellieren und welchen Stand wir
+kennen:
+
+- `normen`: jede modellierte Bestimmung mit Gesetzesnummer und der Dokumentnummer (`NOR…`) der zitierten
+  Fassung. Jede Fassung hat im RIS eine eigene Dokumentnummer. `bekannt` listet weitere Fassungen, die wir
+  schon gesichtet haben (etwa eine angekündigte künftige Fassung), `notiz` was dabei herauskam.
+- `judikatur`: beobachtete Normen pro Gericht; `gesichtet` hält Dokumente fest, die schon angesehen wurden.
+- `stand`: bis zu diesem Tag ist alles aufgearbeitet. `geprueft` und `offen`: letzter Abgleich und was dabei
+  liegen blieb.
+
+Abgleich: `python3 tools/ris.py stand` meldet
+1. eine neue **geltende Fassung** einer Bestimmung,
+2. **angekündigte Fassungen**, die schon kundgemacht sind, aber später in Kraft treten (über die Kette der
+   Außerkrafttretensdaten),
+3. **Rechtsprechung**, die seit dem Stand ins RIS kam oder geändert wurde (Rechtssätze ändern sich, wenn sich
+   eine neue Entscheidung auf sie stützt).
+
+Pro Norm sind das eine bis zwei Abfragen, kein Massenabruf. Mit `--speichern` landet das Ergebnis in
+`stand.json`; ist nichts offen, rückt `stand` auf heute vor.
+
+Aufarbeiten heißt: die Änderung lesen, das Modell anpassen oder begründen, warum es unberührt bleibt, dann
+die neue Dokumentnummer als `dokumentnummer` (Modell zitiert sie) oder unter `bekannt` (gesichtet, Modell
+unberührt) eintragen, gesichtete Rechtsprechung mit ihrem Schlüssel unter `gesichtet`. Dann erneut
+`--speichern`. Die Quellenprüfung stellt sicher, dass jede in einer Lean-Datei zitierte Dokumentnummer in
+`stand.json` steht.
+
+Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der Abgleich bewusst nicht.
+
 ## Reihenfolge
 
 1. ~~**Werkzeuge:** `tools/ris.py` ohne Doppeltext (Vorlesefassung), Unterbefehl `judikatur`.~~ Erledigt.

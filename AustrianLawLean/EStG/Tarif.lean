@@ -2,7 +2,9 @@
 # Einkommensteuertarif (§ 33 Abs 1 EStG 1988)
 
 Fassung: RIS, geltende Fassung am 3. Dezember 2026, <https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279893>.
-Abs 1 lautete am 1. Jänner 2026 gleich. Die Anmerkungen des RIS sind weggelassen.
+Abs 1 lautete am 1. Jänner 2026 gleich, und ebenso in der ab 1. Jänner 2027 geltenden Fassung
+(<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40279911>): Auch dort stehen die Grenzbeträge für
+2026. Die Anmerkungen des RIS sind weggelassen.
 
 § 33 Abs 1: „Die Einkommensteuer beträgt jährlich
     für die ersten 13 539 Euro                               0%
@@ -31,8 +33,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* Der Gesetzestext nennt die Grenzbeträge für 2026. Die Werte für 2027 stehen nicht im Gesetz,
-  sondern in einer Verordnung; im RIS erscheinen sie beim Paragraphen nur als Anmerkung.
+* Der Gesetzestext nennt die Grenzbeträge für 2026, auch in der Fassung, die ab 2027 gilt. Die Werte
+  für 2027 stehen nicht im Gesetz, sondern in einer Verordnung; im RIS erscheinen sie beim
+  Paragraphen nur als Anmerkung.
   Die Tabelle der Verordnung passt zu ihrer eigenen Rechenvorschrift (`tarif2027_nach_verordnung`).
 * Die Grenze von einer Million Euro wird nicht angepasst: Abs 1a erfasst nur die Grenzbeträge
   „bis eine Million Euro“.

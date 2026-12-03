@@ -84,6 +84,10 @@ python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
 python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh
 ```
 
+Ist das Modell noch aktuell? [`stand.json`](stand.json) hält fest, welche Fassungen wir zitieren und bis wann
+alles aufgearbeitet ist. `python3 tools/ris.py stand` meldet neue und schon angekündigte Fassungen sowie neue
+Rechtsprechung (Ablauf in [PLAN.md](PLAN.md), Abschnitt Aktualität).
+
 Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu melden (siehe OGD-FAQ unten).
 
 ## Quellen und Lizenzen
