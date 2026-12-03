@@ -281,10 +281,12 @@ def stand(pfad: str, speichern: bool) -> int:
         for _ in range(5):
             if f_ is None or not f_["bis"]:
                 break
-            tag = (datetime.date.fromisoformat(f_["bis"]) + datetime.timedelta(days=1)).isoformat()
+            bis = f_["bis"]
+            tag = (datetime.date.fromisoformat(bis) + datetime.timedelta(days=1)).isoformat()
             f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], tag, land)
             if f_ is None:
-                meldungen.append(f"tritt mit Ablauf des {tag} außer Kraft, keine Folgefassung")
+                if bis != n.get("befristet"):
+                    meldungen.append(f"tritt mit Ablauf des {bis} außer Kraft, keine Folgefassung")
             elif f_["nor"] not in bekannt:
                 meldungen.append(f'angekündigte Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
         print(f"  {'OFFEN' if meldungen else 'ok   '} {name} ({n['dokumentnummer']})")

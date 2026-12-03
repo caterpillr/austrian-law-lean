@@ -51,31 +51,21 @@ def erlaubteZeit (alter : Nat) (t : Uhrzeit) : Bool :=
   else if alter < 16 then Uhrzeit.zwischen (Uhrzeit.um 5 0) (Uhrzeit.um 1 0) t
   else true
 
-/-- Ein Aufenthalt eines jungen Menschen an einem Ort zu einer Uhrzeit. -/
-structure Aufenthalt where
-  alter : Nat
-  ort : Ort
-  zeit : Uhrzeit
-  /-- In Begleitung (§ 3 Z 3); `none`: allein. -/
-  begleitung : Option Begleitung
-  /-- § 8 Abs 2: rechtfertigender Grund, z. B. Heimweg. Parameter. -/
-  rechtfertigenderGrund : Bool
-  /-- § 8 Abs 3: Eine Verordnung oder ein Bescheid beschränkt den Besuch dieser Veranstaltung für dieses
-      Alter zu dieser Zeit. Parameter. -/
-  behoerdlichBeschraenkt : Bool
+/-- Gemeinsamer Typ `Aufenthalt` aus `Grundlagen.Jugendschutz`. -/
+abbrev Aufenthalt := Grundlagen.Aufenthalt
 
-/-- In Begleitung einer Begleitperson? -/
-def Aufenthalt.begleitet (a : Aufenthalt) : Bool :=
+/-- In Begleitung einer Begleitperson im Sinn des § 3 Z 3 WrJSchG? -/
+def begleitet (a : Aufenthalt) : Bool :=
   match a.begleitung with
-  | some b => b.istBegleitperson
+  | some b => istBegleitperson b
   | none => false
 
 /-- § 8: Ist der Aufenthalt erlaubt? Die Ausgehzeiten gelten nur an allgemein zugänglichen Orten und
     bei öffentlichen Veranstaltungen. -/
-def Aufenthalt.erlaubt (a : Aufenthalt) : Bool :=
+def aufenthaltErlaubt (a : Aufenthalt) : Bool :=
   if !(a.ort.allgemeinZugaenglich || a.ort.oeffentlicheVeranstaltung) then true
   else if jung a.alter && a.ort.oeffentlicheVeranstaltung && a.behoerdlichBeschraenkt then false
-  else erlaubteZeit a.alter a.zeit || a.begleitet || a.rechtfertigenderGrund
+  else erlaubteZeit a.alter a.zeit || begleitet a || a.rechtfertigenderGrund
 
 /-- Die Zeiträume des Abs 1, ausgerechnet in Minuten. -/
 theorem erlaubteZeit_minuten (alter : Nat) (t : Uhrzeit) :
@@ -94,20 +84,20 @@ theorem erlaubteZeit_monoton {a b : Nat} (t : Uhrzeit) (hab : a ≤ b) (h : erla
 
 /-- Ab 16 gibt es keine Ausgehzeiten mehr (vorbehaltlich einer Beschränkung nach Abs 3). -/
 theorem ab_16_keine_ausgehzeit (a : Aufenthalt) (h16 : 16 ≤ a.alter)
-    (hb : a.behoerdlichBeschraenkt = false) : a.erlaubt = true := by
+    (hb : a.behoerdlichBeschraenkt = false) : aufenthaltErlaubt a = true := by
   have : erlaubteZeit a.alter a.zeit = true := by rw [erlaubteZeit_minuten]; omega
-  simp [Aufenthalt.erlaubt, hb, this]
+  simp [aufenthaltErlaubt, hb, this]
 
 /-- Wer älter ist, darf nie weniger: Ist der Aufenthalt für ein Alter erlaubt, dann auch für jedes
     höhere, bei sonst gleichen Umständen. -/
-theorem aelter_nie_strenger (a : Aufenthalt) (b : Nat) (hab : a.alter ≤ b) (h : a.erlaubt = true) :
-    ({ a with alter := b } : Aufenthalt).erlaubt = true := by
+theorem aelter_nie_strenger (a : Aufenthalt) (b : Nat) (hab : a.alter ≤ b)
+    (h : aufenthaltErlaubt a = true) : aufenthaltErlaubt { a with alter := b } = true := by
   -- Was vom Alter abhängt: die erlaubte Zeit (monoton) und „junger Mensch“ (fällt mit dem Alter weg).
   have hz := erlaubteZeit_monoton a.zeit hab
   have hj : jung b = true → jung a.alter = true := by simp [jung]; omega
-  have hbeg : ({ a with alter := b } : Aufenthalt).begleitet = a.begleitet := rfl
+  have hbeg : begleitet { a with alter := b } = begleitet a := rfl
   revert h
-  simp only [Aufenthalt.erlaubt, hbeg]
+  simp only [aufenthaltErlaubt, hbeg]
   revert hz hj
   -- Der Rest ist reine Aussagenlogik über neun Wahrheitswerte; `decide` prüft alle 512 Fälle.
   generalize erlaubteZeit a.alter a.zeit = e1
@@ -117,19 +107,20 @@ theorem aelter_nie_strenger (a : Aufenthalt) (b : Nat) (hab : a.alter ≤ b) (h 
   generalize a.ort.allgemeinZugaenglich = x
   generalize a.ort.oeffentlicheVeranstaltung = v
   generalize a.behoerdlichBeschraenkt = be
-  generalize a.begleitet = m
+  generalize begleitet a = m
   generalize a.rechtfertigenderGrund = g
   revert e1 e2 j1 j2 x v be m g
   decide
 
 /-- Mit einer Begleitperson ist der Aufenthalt immer erlaubt (vorbehaltlich Abs 3). -/
-theorem begleitet_erlaubt (a : Aufenthalt) (hbeg : a.begleitet = true)
-    (hb : a.behoerdlichBeschraenkt = false) : a.erlaubt = true := by
-  simp [Aufenthalt.erlaubt, hbeg, hb]
+theorem begleitet_erlaubt (a : Aufenthalt) (hbeg : begleitet a = true)
+    (hb : a.behoerdlichBeschraenkt = false) : aufenthaltErlaubt a = true := by
+  simp [aufenthaltErlaubt, hbeg, hb]
 
 /-- Zu Hause gelten keine Ausgehzeiten. -/
-theorem privat_keine_ausgehzeit (a : Aufenthalt) (h : a.ort = Ort.privat) : a.erlaubt = true := by
-  simp [Aufenthalt.erlaubt, h, Ort.privat]
+theorem privat_keine_ausgehzeit (a : Aufenthalt) (h : a.ort = Ort.privat) :
+    aufenthaltErlaubt a = true := by
+  simp [aufenthaltErlaubt, h, Grundlagen.Ort.privat]
 
 /-- Grenzfälle: 13 Jahre, allein auf der Straße, um 23:00 erlaubt, um 23:01 nicht. -/
 example : erlaubteZeit 13 (Uhrzeit.um 23 0) = true ∧ erlaubteZeit 13 (Uhrzeit.um 23 1) = false := by

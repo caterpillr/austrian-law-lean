@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
+import AustrianLawLean.Grundlagen.Jugendschutz
 
 /-!
 # Wiener Jugendschutzgesetz 2002: Begriffe und Altersnachweis (§§ 3, 4 WrJSchG 2002)
@@ -79,43 +80,12 @@ open ABGB.Geschaeftsfaehigkeit in
 theorem unmuendig_dann_jung (alter : Nat) (h : unmuendig alter = true) : jung alter = true := by
   simp_all [unmuendig, jung]; omega
 
-/-- Wo etwas geschieht. Die Eigenschaften schließen einander nicht aus: Eine Schule kann zugleich eine
-    öffentliche Einrichtung sein. Alles `false` ist etwa eine Privatwohnung. -/
-structure Ort where
-  /-- § 3 Z 4: Straßen, Plätze, öffentliche Verkehrsmittel, Gaststätten, Lokale … -/
-  allgemeinZugaenglich : Bool
-  /-- In §§ 11 und 11a verwendet, im Gesetz nicht definiert. -/
-  oeffentlicheEinrichtung : Bool
-  /-- § 3 Z 5. -/
-  oeffentlicheVeranstaltung : Bool
-  /-- In § 11 Abs 1 Z 2 und § 11a Abs 1 Z 3 verwendet, im Gesetz nicht definiert. -/
-  schule : Bool
-  deriving DecidableEq, Repr
+/-- Gemeinsame Begriffe `Ort` und `Begleitung` aus `Grundlagen.Jugendschutz`. -/
+abbrev Ort := Grundlagen.Ort
+abbrev Begleitung := Grundlagen.Begleitung
 
-/-- „an allgemein zugänglichen Orten, in öffentlichen Einrichtungen und bei öffentlichen
-    Veranstaltungen“ (§§ 11, 11a). -/
-def Ort.oeffentlich (o : Ort) : Bool :=
-  o.allgemeinZugaenglich || o.oeffentlicheEinrichtung || o.oeffentlicheVeranstaltung
-
-/-- Eine Privatwohnung: keiner der Orte, an die das Gesetz anknüpft. -/
-def Ort.privat : Ort := ⟨false, false, false, false⟩
-
-/-- Ein Geschäft, ein Lokal oder die Straße: allgemein zugänglich. -/
-def Ort.strasse : Ort := ⟨true, false, false, false⟩
-
-/-- Eine Person, die einen jungen Menschen begleitet. -/
-structure Begleitung where
-  alter : Nat
-  /-- § 3 Z 2 (verweist auf das bürgerliche Recht). -/
-  erziehungsberechtigt : Bool
-  /-- Von den Erziehungsberechtigten fallweise mit der Aufsicht betraut. -/
-  aufsichtAnvertraut : Bool
-  /-- Im Rahmen einer Jugendorganisation mit jungen Menschen betraut. -/
-  jugendorganisation : Bool
-  deriving DecidableEq, Repr
-
-/-- § 3 Z 3: Begleitperson. -/
-def Begleitung.istBegleitperson (b : Begleitung) : Bool :=
+/-- § 3 Z 3: Begleitperson im Wiener Jugendschutzgesetz. -/
+def istBegleitperson (b : Begleitung) : Bool :=
   b.erziehungsberechtigt || (18 ≤ b.alter && b.aufsichtAnvertraut) || b.jugendorganisation
 
 /-- Jede Person ist entweder ein junger Mensch oder „über 18 Jahre“ (im Sinne des Modells). -/
@@ -124,14 +94,14 @@ theorem jung_oder_volljaehrig (alter : Nat) : jung alter = true ∨ 18 ≤ alter
 
 /-- Nach dem Wortlaut kann eine Begleitperson selbst unter 18 sein (etwa in einer Jugendorganisation). -/
 theorem begleitperson_unter_18 :
-    ∃ b : Begleitung, b.istBegleitperson = true ∧ jung b.alter = true :=
+    ∃ b : Begleitung, istBegleitperson b = true ∧ jung b.alter = true :=
   ⟨⟨16, false, false, true⟩, by decide⟩
 
 /-- Eine mit der Aufsicht betraute Person, die weder erziehungsberechtigt noch in einer
     Jugendorganisation tätig ist, ist nur ab 18 Begleitperson. -/
 theorem anvertraut_erst_ab_18 (b : Begleitung) (h1 : b.erziehungsberechtigt = false)
-    (h2 : b.jugendorganisation = false) (h : b.istBegleitperson = true) : 18 ≤ b.alter := by
-  simp_all [Begleitung.istBegleitperson]
+    (h2 : b.jugendorganisation = false) (h : istBegleitperson b = true) : 18 ≤ b.alter := by
+  simp_all [istBegleitperson]
 
 /-- § 4: Pflicht, das Alter mit Lichtbildausweis nachzuweisen. `nichtJedemAlterGestattet`: das Verhalten
     ist nach diesem Gesetz nicht jungen Menschen jeden Alters erlaubt; `zweifel`: „im Zweifelsfall“

@@ -57,13 +57,14 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
-| [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`, `lebensalter_charakterisierung`) |
+| [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
 | [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
 | [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |
-| [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Auswahl nach Bundesland (bisher nur Wien) | `nur_wien` |
+| [`BgldJSchG/`](AustrianLawLean/BgldJSchG/Querschnitt.lean), [`KJSG/`](AustrianLawLean/KJSG/Querschnitt.lean), [`NOeJG/`](AustrianLawLean/NOeJG/Querschnitt.lean), [`OoeJSchG/`](AustrianLawLean/OoeJSchG/Querschnitt.lean), [`SJG/`](AustrianLawLean/SJG/Querschnitt.lean), [`StJG/`](AustrianLawLean/StJG/Querschnitt.lean), [`TJG/`](AustrianLawLean/TJG/Querschnitt.lean), [`VbgKJG/`](AustrianLawLean/VbgKJG/Querschnitt.lean) | Jugendschutzgesetze der acht übrigen Bundesländer (Querschnitt: Ausgehzeiten, Alkohol, Tabak) | `promille_grenze_ab_16` (Ktn), `strenger_als_23_und_1` (OÖ), `kinder_unter_12_bis_21_uhr` (Sbg), `jugendorg_ab_16` (Vbg) |
+| [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
@@ -73,12 +74,16 @@ Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
 netto 99 Cent weniger bedeuten. Mehr als einen Euro kostet die Rundung nie, auch das ist bewiesen.
 
-Befunde aus dem Wiener Jugendschutzgesetz, dem ersten Gesetz, das vollständig erfasst ist (alle 17
-Bestimmungen haben einen Status): Rauchen und Trinken in der Schule sind verboten, aber keine
-Verwaltungsübertretung. Eine Begleitperson kann selbst unter 18 sein, und dann passen auf sie zwei
-Strafrahmen zugleich; eine 13-jährige Begleitperson wäre nach dem Wortlaut mit bis zu 700 Euro strafbar,
-erst das Verwaltungsstrafgesetz schließt das aus. Ein Mittel zu Heilzwecken darf ein junger Mensch nehmen,
-aber nach dem Wortlaut niemand ihm geben.
+Befunde aus dem Jugendschutz über alle neun Bundesländer (Wien vollständig mit 17 Bestimmungen, die acht
+übrigen Länder im Querschnitt für Ausgehzeiten, Alkohol und Tabak): Im öffentlichen Raum sind die
+Altersgrenzen für Alkohol (Bier/Wein 16, Spirituosen 18) und Tabak (18) in allen neun Ländern einheitlich.
+Zu Hause trennt das Recht aber Österreich in zwei Teile: Wien, Niederösterreich und das Burgenland
+beschränken diese Verbote auf öffentliche Orte; in den übrigen sechs Ländern gelten sie nach dem Wortlaut
+auch privat. Bei den Ausgehzeiten ist ab 16 überall frei, aber Salzburg kennt als einziges Land eine eigene
+Altersgrenze 12 Jahre (bis 21 Uhr) und Oberösterreich ist für 12–15-Jährige eine Stunde strenger (bis 22 bzw.
+24 Uhr) als alle anderen acht Länder. In Wien allein: Rauchen und Trinken in der Schule sind verboten, aber
+keine Verwaltungsübertretung; eine Begleitperson kann unter 18 sein, und eine medizinische Ausnahme fehlt
+bei der Abgabe.
 
 Befunde aus den Altersgrenzen im Bundesrecht: Ein Lebensjahr gilt im Zivilrecht mit **Beginn** des
 Geburtstages als vollendet (§ 903 Satz 1 ABGB; wer am 29. Februar geboren ist, wird im Nicht-Schaltjahr

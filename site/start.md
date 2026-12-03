@@ -48,6 +48,11 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   abgegebenen Stimmen, die zugleich ein Drittel aller Anteile sind (§ 24 Abs 4 WEG). Bewiesen ist: Keiner der
   Wege umfasst den anderen, ein Antrag und sein Gegenteil können nie beide durchgehen, und wer dagegen ist, muss
   Nein stimmen, denn Wegbleiben kann den Beschluss durchgehen lassen.
+- **Neun Länder, ein Querschnitt.** Im öffentlichen Raum sind Alkohol (Bier/Wein ab 16, Spirituosen ab 18) und
+  Tabak (ab 18) in allen neun Bundesländern gleich geregelt. Zu Hause aber verbieten Wien, Niederösterreich und
+  das Burgenland nach dem Jugendschutzgesetz nichts — die anderen sechs Länder kennen keine Ortsbeschränkung.
+  Bei den Ausgehzeiten ist Salzburg das einzige Land mit 21 Uhr unter 12, Oberösterreich als einziges eine
+  Stunde strenger (22 bzw. 24 Uhr).
 - **Geburtstag ist nicht gleich Geburtstag.** Im Zivilrecht wird man mit *Beginn* des Geburtstags älter (§ 903
   Satz 1 ABGB; wer am 29. Februar geboren ist, im Nicht-Schaltjahr am 28. Februar, § 902 Abs 2 ABGB). Die
   gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber erst mit *Ablauf* des 14. Geburtstages — also am

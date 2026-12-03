@@ -1,9 +1,11 @@
 import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.Testierfaehigkeit
+import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EheG.Ehefaehigkeit
@@ -11,7 +13,14 @@ import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
+import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.NOeJG.Querschnitt
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.OoeJSchG.Querschnitt
+import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.StJG.Querschnitt
+import AustrianLawLean.TJG.Querschnitt
+import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Ausgehzeiten

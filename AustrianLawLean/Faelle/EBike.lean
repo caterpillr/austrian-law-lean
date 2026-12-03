@@ -132,11 +132,11 @@ def olgaKannFordern (u : Umstaende) : Bool := eigentumsklage (amEnde u) .olga .d
     (§ 4 Abs 1 VStG). -/
 theorem frage_ausgehzeit :
     Jugendschutz.aufenthaltErlaubt .wien
-      { alter := 15, ort := WrJSchG.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 23 30,
+      { alter := 15, ort := Grundlagen.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 23 30,
         begleitung := none, rechtfertigenderGrund := false, behoerdlichBeschraenkt := false }
       = some true ∧
     Jugendschutz.aufenthaltErlaubt .wien
-      { alter := 13, ort := WrJSchG.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 23 30,
+      { alter := 13, ort := Grundlagen.Ort.strasse, zeit := Grundlagen.Uhrzeit.um 23 30,
         begleitung := none, rechtfertigenderGrund := false, behoerdlichBeschraenkt := false }
       = some false ∧
     Jugendschutz.strafen .wien

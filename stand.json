@@ -491,6 +491,309 @@
       "dateien": [
         "AustrianLawLean/KJBG/Altersgrenzen.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40007506",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020467",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40020469",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40007260",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12004772",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008519",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40012420",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40003768",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40037051",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40037054",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40027111",
+      "befristet": "2028-12-31",
+      "notiz": "Das gesamte Oö. JSchG 2001 ist nach § 15 Abs 4 bis 31. Dezember 2028 befristet (zuletzt verlängert durch LGBl.Nr. 102/2023).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40019668",
+      "befristet": "2028-12-31",
+      "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40024476",
+      "befristet": "2028-12-31",
+      "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40022313",
+      "dateien": [
+        "AustrianLawLean/SJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40022315",
+      "dateien": [
+        "AustrianLawLean/SJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40028159",
+      "dateien": [
+        "AustrianLawLean/SJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "StJG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000626",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40033022",
+      "dateien": [
+        "AustrianLawLean/StJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "StJG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000626",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40022866",
+      "dateien": [
+        "AustrianLawLean/StJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "StJG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000626",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40033031",
+      "dateien": [
+        "AustrianLawLean/StJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40054368",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40042152",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40054373",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LTI40054374",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40005999",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40028038",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40037290",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40043358",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -590,6 +893,330 @@
         "§ 12a": "modelliert: Abs 2; Abs 1 und 3 nicht",
         "§ 13": "nicht modelliert: Zuständigkeit der Behörden",
         "§ 14": "nicht modelliert: Inkrafttreten"
+      }
+    },
+    {
+      "kurz": "Bgld. JSchG 2002",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000152",
+      "dateien": [
+        "AustrianLawLean/BgldJSchG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Querschnitt (Z 1 und 3)",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "modelliert: Abs 1 bis 3",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen"
+      }
+    },
+    {
+      "kurz": "K-JSG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000260",
+      "dateien": [
+        "AustrianLawLean/KJSG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Abs 1 (Altersstufen)",
+        "§ 4": "modelliert",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert: Abs 1 und 2 (Ausgehzeiten)",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 10a": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 14a": "offen",
+        "§ 14b": "offen",
+        "§ 14c": "offen",
+        "§ 14d": "offen",
+        "§ 14e": "offen",
+        "§ 14f": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "Anl. 1": "offen",
+        "Anl. 2": "offen"
+      }
+    },
+    {
+      "kurz": "NÖ JG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000556",
+      "dateien": [
+        "AustrianLawLean/NOeJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 8a": "offen",
+        "§ 8b": "offen",
+        "§ 8c": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "modelliert",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "modelliert",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 31": "offen"
+      }
+    },
+    {
+      "kurz": "Oö. JSchG 2001",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000130",
+      "dateien": [
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "modelliert: Z 1 bis 4",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "modelliert: Abs 1 (Ausgehzeiten)",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen"
+      }
+    },
+    {
+      "kurz": "S.JG",
+      "land": "Salzburg",
+      "gesetzesnummer": "10001122",
+      "dateien": [
+        "AustrianLawLean/SJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "modelliert: Abs 1",
+        "§ 23": "offen",
+        "§ 24": "modelliert",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 31": "offen",
+        "§ 32": "offen",
+        "§ 33": "offen",
+        "§ 34": "offen",
+        "§ 35": "offen",
+        "§ 36": "modelliert: ohne Berauschungs- und Verschreibungsdetail",
+        "§ 37": "offen",
+        "§ 38": "offen",
+        "§ 39": "offen",
+        "§ 39a": "offen",
+        "§ 40": "offen",
+        "§ 41": "offen",
+        "§ 42": "offen",
+        "§ 43": "offen",
+        "§ 43a": "offen",
+        "§ 43b": "offen",
+        "§ 44": "offen",
+        "§ 45": "offen"
+      }
+    },
+    {
+      "kurz": "StJG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000626",
+      "dateien": [
+        "AustrianLawLean/StJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "modelliert: Z 1, 2, 4, 6",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 8a": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "modelliert: Abs 1 und 2 (Ausgehzeiten)",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "modelliert: Abs 1 bis 4",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 31": "offen",
+        "§ 31a": "offen",
+        "§ 31b": "offen",
+        "§ 32": "offen",
+        "§ 32a": "offen",
+        "§ 33": "offen"
+      }
+    },
+    {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 2a": "offen",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 10a": "offen",
+        "§ 11": "modelliert",
+        "§ 12": "offen",
+        "§ 13": "modelliert",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "modelliert: ohne alkoholische Zubereitungen",
+        "§ 18a": "modelliert",
+        "§ 18b": "offen",
+        "§ 18c": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 21a": "offen",
+        "§ 22": "offen",
+        "§ 22a": "offen",
+        "§ 22b": "offen",
+        "§ 22c": "offen",
+        "§ 23": "offen"
+      }
+    },
+    {
+      "kurz": "Vbg. KJG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000423",
+      "dateien": [
+        "AustrianLawLean/VbgKJG/Querschnitt.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "modelliert: Abs 1",
+        "§ 3": "offen",
+        "§ 4": "offen",
+        "§ 5": "offen",
+        "§ 6": "offen",
+        "§ 7": "offen",
+        "§ 8": "modelliert: Abs 1",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "modelliert",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "modelliert: ohne offensichtliche Alkoholisierung",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 20": "offen",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen"
       }
     }
   ]

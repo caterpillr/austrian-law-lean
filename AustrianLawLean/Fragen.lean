@@ -184,7 +184,7 @@ theorem wien_15_um_0030 :
         rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some true := by
   decide
 
-open WrJSchG Jugendschutz in
+open Grundlagen WrJSchG Jugendschutz in
 /-- **Frage:** Ein 13-Jähriger kauft in Wien Zigaretten. Kann er dafür bestraft werden?
     **Antwort:** Nein. Verboten ist es ihm, aber strafbar ist erst, wer 14 ist (§ 4 Abs 1 VStG). -/
 theorem wien_13_zigaretten_keine_strafe :
@@ -203,11 +203,58 @@ theorem wien_15_pegi_16 :
       15 true = false := by
   decide
 
+open Grundlagen Jugendschutz in
+/-- **Frage:** Mein Sohn ist 16. Darf er in Tirol Bier kaufen — und gilt das in ganz Österreich?
+    **Antwort:** Ja, in Tirol (§ 18 Abs 2 und 3 TJG) und in allen neun Bundesländern gleich: Im
+    öffentlichen Raum sind Bier und Wein überall ab 16 erlaubt, Spirituosen und Tabak erst ab 18. -/
+theorem tirol_und_ganz_oesterreich_16_bier :
+    darf .tirol 16 .bierWein .erwerben Ort.strasse = some true ∧
+    ∀ l : Bundesland, darf l 16 .bierWein .erwerben Ort.strasse = some true :=
+  ⟨by decide, fun l => by cases l <;> decide⟩
+
+open Grundlagen Jugendschutz in
+/-- **Frage:** Macht das Bundesland einen Unterschied, wenn ich meiner 15-jährigen Tochter zu Hause
+    ein Glas Wein gebe?
+    **Antwort:** Ja. In Wien, Niederösterreich und dem Burgenland beschränkt das Jugendschutzgesetz
+    das Alkoholverbot ausdrücklich auf öffentliche Orte und Veranstaltungen — zu Hause greift es
+    nicht. In den übrigen sechs Bundesländern enthält das Gesetz keine solche Ortsbeschränkung; nach
+    dem Wortlaut ist es dort auch privat verboten. -/
+theorem wein_zu_hause_bundesland_unterschied (land : Bundesland) :
+    darfAbgeben land 15 .bierWein Ort.privat = some (istOstregion land) :=
+  (privat_ostregion_vs_rest land).2.1
+
+open Grundlagen Jugendschutz in
+/-- **Frage:** Mein Kind ist 11 Jahre alt und um 21:30 allein auf der Straße. In welchem Bundesland
+    ist das verboten?
+    **Antwort:** Nur in Salzburg (§ 24 Abs 1 lit a S.JG): Dort gelten unter 12-Jährige als eigene
+    Altersgruppe mit Ausgehzeit nur bis 21 Uhr. In allen anderen acht Ländern ist 21:30 noch erlaubt. -/
+theorem elf_um_2130_nur_salzburg (land : Bundesland) :
+    aufenthaltErlaubt land
+      { alter := 11, ort := Ort.strasse, zeit := Uhrzeit.um 21 30, begleitung := none,
+        rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some false ↔
+      land = .salzburg :=
+  salzburg_einziges_land_ab_21_uhr land
+
+open Grundlagen Jugendschutz in
+/-- **Frage:** Meine Tochter ist 15 und um 0:30 allein auf der Straße. In welchem Bundesland ist
+    das verboten?
+    **Antwort:** Nur in Oberösterreich (§ 5 Abs 1 Z 1 lit b Oö. JSchG 2001): Dort endet die
+    Ausgehzeit für 14- bis 15-Jährige um 24 Uhr, in den anderen acht Bundesländern erst um 1 Uhr. -/
+theorem fuenfzehn_um_0030_nur_ooe (land : Bundesland) :
+    aufenthaltErlaubt land
+      { alter := 15, ort := Ort.strasse, zeit := Uhrzeit.um 0 30, begleitung := none,
+        rechtfertigenderGrund := false, behoerdlichBeschraenkt := false } = some false ↔
+      land = .oberoesterreich :=
+  oberoesterreich_einziges_land_15_um_0030 land
+
 open WrJSchG Jugendschutz in
-/-- **Frage:** Gilt das alles auch in Tirol?
-    **Antwort:** Das weiß das Modell noch nicht. Jugendschutz ist Landesrecht, bisher ist nur Wien
-    modelliert, und für die anderen Länder antwortet es mit `none` statt mit einer Vermutung. -/
-theorem tirol_offen : darf .tirol 16 .bierWein .erwerben Ort.strasse = none := by
+/-- **Frage:** Weiß das Modell auch schon die Strafrahmen für Jugendschutzverstöße in Tirol?
+    **Antwort:** Nein. Für die acht Länder außerhalb Wiens sind bisher Ausgehzeiten, Alkohol und Tabak
+    im Querschnitt erfasst; bei den Strafen antwortet das Modell dort weiter mit `none`. -/
+theorem strafen_tirol_noch_offen :
+    strafen .tirol
+      { alter := 16, gewinnabsicht := false, erziehungsberechtigtOderBegleitperson := false }
+      = none := by
   decide
 
 /-! ## Wohnungseigentum -/

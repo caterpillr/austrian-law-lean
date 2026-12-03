@@ -213,25 +213,9 @@ theorem pegi_nur_gewerblich :
 
 /-! ## §§ 11 und 11a: Tabak, Rauschmittel, Alkohol -/
 
-/-- Was ein junger Mensch erwirbt, besitzt oder konsumiert. -/
-inductive Stoff
-  | alkoholfrei
-  /-- Alkoholisches Getränk ohne gebrannten Alkohol (Bier, Wein, Sekt …). -/
-  | bierWein
-  /-- Alkoholisches Getränk, das gebrannten Alkohol enthält (Schnaps, Wodka, Alkopops mit Spirituosen). -/
-  | spirituose
-  /-- § 11 Abs 1 Z 1: Nikotinprodukte, Tabakwaren, E-Zigaretten, Wasserpfeifen, Liquids … -/
-  | nikotin
-  /-- § 11 Abs 1 Z 3: sonstige Rausch- und Suchtmittel, die nicht unter das Suchtmittelgesetz fallen. -/
-  | rauschmittel
-  deriving DecidableEq, Repr
-
-inductive Handlung
-  | erwerben
-  | besitzen
-  /-- Konsumieren oder „zu sich nehmen“. -/
-  | konsumieren
-  deriving DecidableEq, Repr
+/-- Gemeinsame Begriffe `Stoff` und `Handlung` aus `Grundlagen.Jugendschutz`. -/
+abbrev Stoff := Grundlagen.Stoff
+abbrev Handlung := Grundlagen.Handlung
 
 /-- § 11 Abs 1 und § 11a Abs 1: Ist dem jungen Menschen diese Handlung verboten? `medizinisch`:
     Anwendung zu medizinischen Behandlungs- und Heilzwecken (§ 11 Abs 1 Z 3 letzter Satz). -/
@@ -273,8 +257,9 @@ theorem nikotin_wie_spirituose (alter : Nat) (h : Handlung) (o : Ort) (m : Bool)
 /-- In einer Privatwohnung verbieten §§ 11 und 11a weder Tabak noch Alkohol, weder dem jungen Menschen
     noch dem, der ihm etwas gibt. -/
 theorem zu_hause_kein_verbot (alter : Nat) (s : Stoff) (hs : s ≠ .rauschmittel) (h : Handlung) (m : Bool) :
-    stoffVerboten alter s h Ort.privat m = false ∧ abgabeVerboten alter s Ort.privat = false := by
-  cases s <;> simp_all [stoffVerboten, abgabeVerboten, Ort.privat, Ort.oeffentlich]
+    stoffVerboten alter s h Grundlagen.Ort.privat m = false ∧
+      abgabeVerboten alter s Grundlagen.Ort.privat = false := by
+  cases s <;> simp_all [stoffVerboten, abgabeVerboten, Grundlagen.Ort.privat, Grundlagen.Ort.oeffentlich]
 
 /-- Die Weitergabe ist genau dort verboten, wo der Erwerb verboten ist (Lesart des Modells zu § 11a
     Abs 2, siehe Befunde). -/

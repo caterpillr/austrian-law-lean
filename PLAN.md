@@ -137,10 +137,11 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
 3. ~~**Altersgrenzen im Bundesrecht**~~: Erledigt (`Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit`
    inkl. § 171, `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
    `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fragen, Fall 2 `Faelle/Lehrling.lean`).
-4. **Jugendschutz (Querschnitt der anderen acht Länder).** ~~Wien (WrJSchG 2002)~~ ist vollständig erfasst
-   (alle 17 Bestimmungen mit Status in `stand.json`). Als Nächstes die übrigen acht Länder zunächst im
-   Querschnitt (Alkohol, Tabak, Ausgehzeiten; gemeinsame Begriffe nach `Grundlagen/`, Ländervergleich-Sätze,
-   Fragen), volle Abdeckung je Land später.
+4. ~~**Jugendschutz (Querschnitt der anderen acht Länder).**~~ Erledigt: ~~Wien (WrJSchG 2002)~~ vollständig
+   (alle 17 Bestimmungen), die übrigen acht Länder (`BgldJSchG`, `KJSG`, `NOeJG`, `OoeJSchG`, `SJG`, `StJG`,
+   `TJG`, `VbgKJG`) im Querschnitt für Ausgehzeiten, Alkohol und Tabak (übrige Bestimmungen in `stand.json`
+   als `offen`), gemeinsame Begriffe in `Grundlagen/Jugendschutz.lean`, Ländervergleich-Sätze in
+   `Jugendschutz.lean` und Fragen. Volle Abdeckung je Land (Strafen, Medien, Glücksspiel) später.
 5. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie
    weniger Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
