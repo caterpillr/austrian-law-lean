@@ -397,7 +397,8 @@
       "dokumentnummer": "NOR40093020",
       "dateien": [
         "AustrianLawLean/JGG/Strafmuendigkeit.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
       ]
     },
     {
@@ -407,7 +408,9 @@
       "nummer": "17",
       "dokumentnummer": "NOR12029558",
       "dateien": [
-        "AustrianLawLean/JGG/Strafmuendigkeit.lean"
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
       ]
     },
     {
@@ -1043,6 +1046,216 @@
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean"
       ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40194040",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12029548",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12029551",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12029556",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12029557",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40166555",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40217848",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40177255",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40177257",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40173627",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40173629",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12029668",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40177259",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12029671",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40177261",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40177262",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40114222",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR12029686",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR12029690",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40239799",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1189,6 +1402,33 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StGB §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StGB §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StGB §127",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
       ],
       "gesichtet": []
     }

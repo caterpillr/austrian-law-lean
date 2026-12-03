@@ -9,6 +9,7 @@ import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.WEG.Beschluss
 
@@ -531,6 +532,65 @@ theorem nrwo_immer_183_mandate (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
     NRWO.Mandatsverteilung.summe n
       (NRWO.Mandatsverteilung.dhondt n NRWO.Mandatsverteilung.mitglieder stimmen) = 183 :=
   NRWO.Mandatsverteilung.bundesMandate_summe_183 n hn stimmen
+
+/-! ## Strafrecht (StGB) -/
+
+/-- **Frage:** Darf ich mich gegen eine bloße Beleidigung (Angriff auf die Ehre) mit Notwehr
+    (§ 3 StGB) verteidigen?
+    **Antwort:** Nein. § 3 Abs 1 StGB zählt die notwehrfähigen Rechtsgüter abschließend auf
+    (Leben, Gesundheit, körperliche Unversehrtheit, sexuelle Integrität, Freiheit, Vermögen);
+    die Ehre gehört nicht dazu. -/
+theorem stgb_ehre_keine_notwehr (l : StGB.AllgemeinerTeil.NotwehrLage) (f : Bool)
+    (h : l.rechtsgut = .sonstiges) :
+    StGB.AllgemeinerTeil.pruefeNotwehr l f = .strafbarVorsaetzlich :=
+  StGB.AllgemeinerTeil.ehre_nicht_notwehrfaehig l f h
+
+/-- **Frage:** Jemand wird angegriffen und zerbricht in panischer Furcht (asthenischer Affekt)
+    über das notwendige Maß hinaus das Handy des Angreifers (§ 125 StGB). Macht er sich wegen
+    Sachbeschädigung strafbar?
+    **Antwort:** Nein. Bei einem asthenischen Notwehrexzess ist man nur wegen eines
+    Fahrlässigkeitsdelikts strafbar (§ 3 Abs 2 StGB, OGH RS0089266) — und fahrlässige
+    Sachbeschädigung ist nach § 7 Abs 1 StGB nicht mit Strafe bedroht. -/
+theorem stgb_notwehrexzess_sachbeschaedigung_straflos (l : StGB.AllgemeinerTeil.NotwehrLage)
+    (hlage : StGB.AllgemeinerTeil.istNotwehrfaehig l.rechtsgut = true ∧
+             l.angriffGegenwaertigOderUnmittelbar = true ∧
+             l.angriffRechtswidrig = true)
+    (hexzess : !(l.verteidigungNotwendig && !l.offensichtlichUnangemessen) = true)
+    (haff : l.affekt = .asthenisch) :
+    StGB.AllgemeinerTeil.pruefeNotwehr l false = .straflosExzess :=
+  StGB.AllgemeinerTeil.asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos l hlage hexzess haff
+
+/-- **Frage:** Ist ein Einbruch in ein Kellerabteil ein Verbrechen — und wie ist es bei einem
+    Einbruch in eine Wohnung?
+    **Antwort:** Ein Kellereinbruch (§ 129 Abs 1 StGB: bis 3 Jahre) ist ein **Vergehen** (§ 17 Abs 2);
+    ein Einbruch in eine **Wohnstätte** (§ 129 Abs 2 Z 1: 6 Monate bis 5 Jahre) ist hingegen bereits
+    ein **Verbrechen** (§ 17 Abs 1). -/
+theorem stgb_keller_vs_wohnungseinbruch :
+    let basis : StGB.Delikte.DiebstahlSachverhalt :=
+      { gewahrsamsbruch := true, bereicherungsvorsatz := true,
+        sachenWerteCent := [250000], sonstigeQualifikation128 := false,
+        einbruch := .einfach, entwendungMotivUndGeringerWert := false,
+        angehoerigerHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
+    StGB.AllgemeinerTeil.deliktsart true (StGB.Delikte.strafrahmenDiebstahl basis) = .vergehen ∧
+    StGB.AllgemeinerTeil.deliktsart true
+      (StGB.Delikte.strafrahmenDiebstahl { basis with einbruch := .wohnstaette }) = .verbrechen :=
+  StGB.Delikte.kellereinbruch_vergehen_wohnungseinbruch_verbrechen
+
+/-- **Frage:** Ich verursache durch leichte Fahrlässigkeit eine Verletzung eines Fremden. Wann ist
+    das nach § 88 StGB noch straflos, wann strafbar?
+    **Antwort:** Bis einschließlich 14 Tage Gesundheitsschädigung oder Berufsunfähigkeit ist leichte
+    Fahrlässigkeit straflos (§ 88 Abs 2 Z 2 StGB); ab 15 Tagen drohen bis zu 3 Monate oder
+    180 Tagessätze (§ 88 Abs 1). Bei grober Fahrlässigkeit schützt die 14-Tage-Grenze nicht. -/
+theorem stgb_fahrlaessige_kv_14_tage :
+    let basis : StGB.Delikte.Koerperverletzung :=
+      { schuld := .leichteFahrlaessigkeit, heilungsdauerTage := 14, anSichSchwer := false,
+        geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
+        qualifikation84Abs5 := false, opferAngehoeriger := false,
+        taeterGesundheitsberuf := false, groessereZahlMenschen := false }
+    StGB.Delikte.strafrahmenKv basis = .straflos ∧
+    StGB.Delikte.strafrahmenKv { basis with heilungsdauerTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
+    StGB.Delikte.strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 :=
+  StGB.Delikte.fahrlaessige_kv_14_vs_15_tage
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

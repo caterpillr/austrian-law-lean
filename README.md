@@ -61,6 +61,8 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`MRG/Mietvertrag.lean`](AustrianLawLean/MRG/Mietvertrag.lean) | §§ 1, 3, 16b, 21, 29, 30 MRG, §§ 879, 1096, 1109 ABGB, § 6 KSchG, sieben OGH-Rechtssätze | `unternehmer_fuenf_jahre_privat_drei_jahre`, `zinsminderungsverzicht_immer_unwirksam`, `pauschale_ausmalpflicht_im_formblatt_nichtig`, `einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam` |
 | [`NRWO/Mandatsverteilung.lean`](AustrianLawLean/NRWO/Mandatsverteilung.lean) | §§ 1, 96, 97, 100, 101, 107 NRWO 1992, VfGH VfSlg 18.036/2006 | `wahlzahl_immer_restmandate`, `wahlzahl_nicht_monoton`, `grundmandat_monoton`, `bundesMandate_summe_183`, `dhondt_monoton` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
+| [`StGB/AllgemeinerTeil.lean`](AustrianLawLean/StGB/AllgemeinerTeil.lean) | §§ 3, 7, 10, 15, 16, 17, 57 StGB, OGH RS0088842, RS0089266, RS0089390, RS0089877, RS0090216, RS0090338 | `verbrechen_verjaehrung_mindestens_5_jahre`, `ehre_nicht_notwehrfaehig`, `asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`, `sthenischer_exzess_bleibt_vorsaetzlich`, `fehlgeschlagen_kein_ruecktritt` |
+| [`StGB/Delikte.lean`](AustrianLawLean/StGB/Delikte.lean) | §§ 83, 84, 88, 105, 107, 125–129, 141, 142, 146, 147 StGB, OGH RS0143749, RS0093492, RS0118720 | `kv_misshandlung_vs_verletzungsvorsatz`, `fahrlaessige_kv_14_vs_15_tage`, `kellereinbruch_vergehen_wohnungseinbruch_verbrechen`, `entwendung_ausgeschlossen_bei_einbruch`, `raub_immer_verbrechen`, `wertgrenzen_symmetrie` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
 | [`VerG/Statuten.lean`](AustrianLawLean/VerG/Statuten.lean) | §§ 1, 3, 4, 5, 6, 8, 21 VerG 2002, OGH RS0134379, RS0094154, RS0121457, RS0122426 | `zulaessig_iff`, `ein_personen_vorstand_nie_zulaessig`, `mv_als_schlichtung_nie_zulaessig`, `obmann_schlichtung_nie_zulaessig`, `rechtsweg_nach_sechs_monaten` |
@@ -75,6 +77,7 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 | [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
+| [`Faelle/EinbruchUndNotwehr.lean`](AustrianLawLean/Faelle/EinbruchUndNotwehr.lean) | Fall 3: Kellereinbruch, Notwehr und der 15-jährige Komplize (StGB & JGG) | `felix_keller_vs_wohnung`, `anna_asthenischer_exzess`, `anna_sthenischer_exzess_vorsaetzlich`, `felix_ruecktritt_freiwillig_vs_entdeckt` |
 | [`Pruefungen/Vereinsstatuten.lean`](AustrianLawLean/Pruefungen/Vereinsstatuten.lean) | Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss` |
 | [`Pruefungen/Mietvertrag.lean`](AustrianLawLean/Pruefungen/Mietvertrag.lean) | Prüfung 2: Wohnungsmietvertrag (MRG, ABGB, KSchG & OGH-Klauselkontrolle) | `muster_mietvertrag_zulaessig`, `vier_jahre_unternehmer_vs_privat`, `klassiker_ausmalen_therme_errichtungskosten` |
 
@@ -143,6 +146,15 @@ und einer Partei dort Mandate kosten (während ihr das erste Grundmandat für di
 Im 3. Ermittlungsverfahren nach D'Hondt (§ 107 Abs 4–6) hingegen summieren sich die Sitze immer exakt auf 183
 und mehr Stimmen bringen niemals weniger Mandate (`dhondt_monoton`). Die Konstante `183` wanderte dafür aus
 `BVG/Verfassungsgesetz.lean` nach `NRWO/Mandatsverteilung.lean`.
+
+Befunde aus dem Strafrecht (StGB & JGG): Ehre ist nach der taxativen Aufzählung des § 3 Abs 1 StGB kein
+notwehrfähiges Rechtsgut. Bei einer Notwehrüberschreitung aus Furcht, Schrecken oder Bestürzung (§ 3 Abs 2,
+OGH RS0089266) führt das Zusammenspiel mit § 7 Abs 1 bei reinen Vorsatzdelikten wie Sachbeschädigung (§ 125)
+zwingend zur Straflosigkeit; bei Körperverletzung greift § 88 (samt 14-Tage-Straflosigkeitsgrenze des § 88
+Abs 2 Z 2, OGH RS0143749). Ein Einbruch in ein Kellerabteil (§ 129 Abs 1) ist ein Vergehen, ein Einbruch in
+eine Wohnstätte (§ 129 Abs 2) bereits ein Verbrechen — was bei einem 15-Jährigen über die Anwendbarkeit des
+§ 4 Abs 2 Z 2 JGG entscheidet (Fall 3). Selbst minder schwerer Raub (§ 142 Abs 2) ist immer ein Verbrechen,
+und jeder Einbruch schließt die Privilegierung als Entwendung (§ 141) vollständig aus.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 

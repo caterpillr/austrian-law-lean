@@ -71,6 +71,12 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   das dritte übrig — und eine zusätzliche Stimme kann dort Mandate kosten. Im dritten Ermittlungsverfahren nach
   D'Hondt (§ 107 NRWO) dagegen summieren sich die Sitze immer exakt auf 183, und mehr Stimmen bringen niemals
   weniger Mandate.
+- **Notwehr, Einbruch und Jugendstrafrecht.** Die Ehre ist kein notwehrfähiges Rechtsgut (§ 3 Abs 1 StGB).
+  Bei Notwehrüberschreitung aus Furcht oder Schrecken (§ 3 Abs 2, OGH RS0089266) bleibt eine
+  Sachbeschädigung mangels Fahrlässigkeitstatbestand zwingend straflos; bei leichter fahrlässiger
+  Körperverletzung zieht § 88 Abs 2 Z 2 die Grenze bei 14 Tagen (OGH RS0143749). Und zwischen
+  Kellereinbruch (Vergehen, § 129 Abs 1) und Wohnungseinbruch (Verbrechen, § 129 Abs 2) liegt bei einem
+  15-Jährigen genau die Grenze des Jugendprivilegs nach § 4 Abs 2 Z 2 JGG.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
@@ -86,9 +92,11 @@ ist, steht auf der Seite [Fragen an das Gesetz](fragen.html).
 Ein Sachverhalt wie in einer Prüfung im Jusstudium, gelöst über mehrere Gesetze: Im ersten Fall leiht eine
 Großmutter ihrem 15-jährigen Enkel ein E-Bike, der verkauft es nachts als seines, die Käuferin verschenkt es
 weiter. Im zweiten Fall will ein 16-Jähriger an seinem Geburtstag eine Lehre beginnen und sich vom eigenen
-Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule von Lebensalter und § 171 ABGB bis EheG, FSG,
-KJBG und JGG. Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und
-Aussagen über alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
+Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule. Im dritten Fall bricht ein 15-Jähriger ein
+und wird von der überraschten Bewohnerin im Schrecken mit einem Besen abgewehrt — zwischen StGB (Notwehr,
+Rücktritt, Körperverletzung, Sachbeschädigung, Einbruch) und § 4 JGG. Bewiesen wird nicht nur die Lösung,
+sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
+der Seite [Fälle](faelle.html).
 
 ## Dokumentenprüfungen
 

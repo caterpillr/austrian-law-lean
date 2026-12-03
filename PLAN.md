@@ -171,11 +171,10 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
 
 ### Ring 1 — Alltag natürlicher Personen (aktuelle Arbeitspakete)
 
-- **AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):** Verbrechen vs. Vergehen (§ 17 StGB),
-  Notwehr (§ 3), entschuldigender Notstand (§ 10), Versuch & Rücktritt (§§ 15–16), Verjährung (§ 57),
-  Alltagsdelikte gegen Leib/Leben und Vermögen (Körperverletzung §§ 83–88, Sachbeschädigung § 125,
-  Diebstahl/Einbruch §§ 127, 129, Raub § 142, Betrug § 146, Nötigung/gefährliche Drohung §§ 105, 107)
-  samt OGH-Rechtsprechung, strafrechtlichem Prüfungsfall (Fall 3) und Fragen.
+- ~~**AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):**~~ Erledigt (`StGB/AllgemeinerTeil.lean`
+  für §§ 3, 7, 10, 15, 16, 17, 57 StGB, `StGB/Delikte.lean` für §§ 83, 84, 88, 105, 107, 125–129, 141, 142,
+  146, 147 StGB samt neun OGH-Rechtssätzen, Fall 3 `Faelle/EinbruchUndNotwehr.lean` im Zusammenspiel mit
+  `JGG/Strafmuendigkeit` und vier neuen Fragen).
 - **AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**
   14-Tage-Rücktrittsrecht im Fernabsatz (samt 12-Monats-Verlängerung bei fehlender Belehrung, Ausnahmen
   § 18 FAGG), Gewährleistungsfristen & Beweislastumkehr (1 Jahr Vermutung, 2/3 Jahre Frist, Primat

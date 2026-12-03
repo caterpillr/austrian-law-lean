@@ -21,6 +21,8 @@ import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.StGB.AllgemeinerTeil
+import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.VbgKJG.Querschnitt
@@ -36,5 +38,6 @@ import AustrianLawLean.Aenderungen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
+import AustrianLawLean.Faelle.EinbruchUndNotwehr
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
