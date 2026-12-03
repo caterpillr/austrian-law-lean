@@ -76,9 +76,10 @@
       "bekannt": [
         "NOR40279911"
       ],
-      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert, auch die Grenzbeträge (2027-Werte nur in der VO). Neu: Aufteilung des Familienbonus Plus (Abs 3a). Für das Modul Absetzbeträge.",
+      "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
       "dateien": [
-        "AustrianLawLean/EStG/Tarif.lean"
+        "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/EStG/Absetzbetraege.lean"
       ]
     },
     {
@@ -1032,6 +1033,16 @@
       "dateien": [
         "AustrianLawLean/NRWO/Mandatsverteilung.lean"
       ]
+    },
+    {
+      "kurz": "Inflationsanpassungsverordnung 2027",
+      "gesetzesnummer": "20013291",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280617",
+      "dateien": [
+        "AustrianLawLean/EStG/Absetzbetraege.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1056,7 +1067,8 @@
       "norm": "EStG 1988 §33",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/EStG/Tarif.lean"
+        "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/EStG/Absetzbetraege.lean"
       ],
       "gesichtet": []
     },
@@ -1169,6 +1181,14 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "EStG 1988 §33",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Absetzbetraege.lean"
       ],
       "gesichtet": []
     }

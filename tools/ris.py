@@ -278,8 +278,9 @@ def stand(pfad: str, speichern: bool) -> int:
         elif f_["nor"] not in bekannt:
             meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
         # Angekündigte Fassungen: der Kette der Außerkrafttretensdaten folgen (höchstens fünf Schritte).
+        # Das RIS verwendet „9000-01-01“ (oder „9999-12-31“) als Platzhalter für unbefristete Normen.
         for _ in range(5):
-            if f_ is None or not f_["bis"]:
+            if f_ is None or not f_["bis"] or f_["bis"] >= "9000-01-01":
                 break
             bis = f_["bis"]
             tag = (datetime.date.fromisoformat(bis) + datetime.timedelta(days=1)).isoformat()

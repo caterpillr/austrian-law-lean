@@ -9,6 +9,7 @@ import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EheG.Ehefaehigkeit
+import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.JGG.Strafmuendigkeit

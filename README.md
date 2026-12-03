@@ -52,6 +52,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`BVG/Kompetenz.lean`](AustrianLawLean/BVG/Kompetenz.lean) | Art 15 Abs 1 B-VG | `lueckenlos`, `nicht_bund_dann_land` |
 | [`BVG/Verfassungsgesetz.lean`](AustrianLawLean/BVG/Verfassungsgesetz.lean) | Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31 |
 | [`EheG/Ehefaehigkeit.lean`](AustrianLawLean/EheG/Ehefaehigkeit.lean) | § 1 EheG (Fassung seit 1. August 2025), § 21 Abs 2 ABGB | `minderjaehrig_nie_ehefaehig`, `ehefaehig_iff` |
+| [`EStG/Absetzbetraege.lean`](AustrianLawLean/EStG/Absetzbetraege.lean) | § 33 Abs 2, 3a, 4–8 EStG 1988 (2026 & ab 2027), Inflationsanpassungsverordnung 2027 § 3, VwGH Ro 2023/13/0017, Ra 2022/15/0057, VfGH VfSlg 19.517/2011 | `gesetzliche_reihenfolge_nie_schlechter`, `reihenfolge_spart_volles_avab`, `ab2027_verlust_einverdiener_paar`, `sechs_monate_weder_avab_noch_aeab`, `erhoehter_vab_grenzbelastung_ueber_55`, `betraege2027_nach_verordnung` |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
 | [`FSG/Mindestalter.lean`](AustrianLawLean/FSG/Mindestalter.lean) | §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung` |
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
@@ -78,6 +79,19 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
 netto 99 Cent weniger bedeuten. Mehr als einen Euro kostet die Rundung nie, auch das ist bewiesen.
+
+Befunde aus den Steuerabsetzbeträgen (§ 33 Abs 2, 3a, 4–8 EStG 1988): Die Abzugsreihenfolge in § 33 Abs 2
+(zuerst Familienbonus Plus, gekappt bei 0, danach AVAB/AEAB, Verkehrs- oder Pensionistenabsetzbetrag mit
+Negativsteuer nach Abs 8) ist für jede Konstellation mindestens so günstig wie die umgekehrte Reihenfolge
+und rettet bei mittlerer Steuer den vollen AVAB/AEAB. Ab 1. Jänner 2027 entfällt bei zwei Anspruchsberechtigten
+ohne Kind unter 4 (oder erhöhte Familienbeihilfe) die 100-%-Aufteilung des Familienbonus Plus zugunsten von
+75 % / 25 % (`NOR40279911`) — bei einem Einverdiener-Paar verfallen dadurch 500,04 € pro Jahr, und bei
+Kindern ab 18 (58,34 €/Monat) entstehen in einzelnen Monaten halbe Cent (14,585 € / 43,755 €) ohne
+gesetzliche Rundungsregel. Wer genau sechs Monate in einer Partnerschaft lebt und sechs Monate allein,
+erhält weder AVAB noch AEAB. Beim erhöhten Verkehrsabsetzbetrag erzeugt das Einschleifen zwischen 15 069 €
+und 16 056 € (2026) zusammen mit der 20-%-Stufe eine effektive Grenzbelastung von ~56,2 % — höher als der
+55-%-Spitzensatz über einer Million Euro. Alle 22 valorisierten Beträge der Verordnung 2027 folgen exakt aus
+der 2,2666-%-Formel.
 
 Befunde aus dem Jugendschutz über alle neun Bundesländer (Wien vollständig mit 17 Bestimmungen, die acht
 übrigen Länder im Querschnitt für Ausgehzeiten, Alkohol und Tabak): Im öffentlichen Raum sind die

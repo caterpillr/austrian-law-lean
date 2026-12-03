@@ -5,6 +5,7 @@ import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
+import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
@@ -311,6 +312,64 @@ theorem nie_ein_euro_weniger :
   rintro ⟨t, x, y, h, hn⟩
   have := EStG.Tarif.rundung_kostet_weniger_als_einen_euro t h
   omega
+
+/-- **Frage:** Macht die gesetzliche Reihenfolge der Absetzbeträge in § 33 Abs 2 EStG (erst
+    Familienbonus Plus, dann Alleinverdiener- oder Verkehrsabsetzbetrag) tatsächlich einen
+    Unterschied?
+    **Antwort:** Ja, und sie ist immer mindestens so günstig wie die umgekehrte Reihenfolge. Weil
+    der Familienbonus Plus nicht negativ werden kann, die übrigen Absetzbeträge aber schon, rettet
+    die Reihenfolge bei 1 500 € Tarifsteuer, 2 000,16 € Familienbonus Plus und 612 €
+    Alleinverdienerabsetzbetrag volle 612 € Negativsteuer. -/
+theorem estg_reihenfolge_absetzbetraege (t f u : Nat) :
+    EStG.Absetzbetraege.steuerNachAbsetzbetraegen t f u ≤
+      EStG.Absetzbetraege.steuerUmgekehrteReihenfolge t f u ∧
+    EStG.Absetzbetraege.steuerNachAbsetzbetraegen 150000
+      (EStG.Absetzbetraege.fbpJahrAnteilCent false .ganz)
+      (100 * EStG.Absetzbetraege.betraege2026.avab1) = -61200 :=
+  ⟨EStG.Absetzbetraege.gesetzliche_reihenfolge_nie_schlechter t f u,
+   EStG.Absetzbetraege.reihenfolge_spart_volles_avab.1⟩
+
+/-- **Frage:** Ein Ehepaar hat ein 6-jähriges Kind; ein Partner verdient unter der Steuergrenze,
+    der andere voll. Kann der Alleinverdiener ab 2027 weiterhin 100 % des Familienbonus Plus
+    (2 000,16 €) beanspruchen?
+    **Antwort:** Nein. Ab 1. Jänner 2027 (§ 33 Abs 3a Z 2 lit b EStG, NOR40279911) ist 100 % / 0 %
+    bei zwei Anspruchsberechtigten nur noch möglich, solange ein Kind unter 4 Jahren oder mit
+    erhöhter Familienbeihilfe vorhanden ist. Sonst sind höchstens 75 % (1 500,12 €) möglich —
+    500,04 € gehen verloren. -/
+theorem fbp_2027_einverdiener_verlust :
+    EStG.Absetzbetraege.aufteilungZulaessig2026 false .ganz .null = true ∧
+    EStG.Absetzbetraege.aufteilungZulaessig2027 false false .ganz .null = false ∧
+    EStG.Absetzbetraege.fbpJahrAnteilCent false .ganz -
+      EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel = 50004 :=
+  ⟨EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.1,
+   EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.2.1,
+   EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.2.2.2⟩
+
+/-- **Frage:** Ich habe im Kalenderjahr genau sechs Monate mit meinem Partner zusammengelebt und
+    genau sechs Monate allein mit unserem Kind. Steht mir der Alleinverdiener- oder der
+    Alleinerzieherabsetzbetrag zu?
+    **Antwort:** Keiner von beiden. § 33 Abs 4 Z 1 und Z 2 EStG verlangen jeweils *mehr als* sechs
+    Monate (in bzw. außerhalb einer Partnerschaft). -/
+theorem genau_sechs_monate_kein_avab_oder_aeab (kinder partnerEink : Nat) :
+    EStG.Absetzbetraege.avabAnspruch EStG.Absetzbetraege.betraege2026 kinder 6 partnerEink = false ∧
+    EStG.Absetzbetraege.aeabAnspruch kinder 6 = false :=
+  EStG.Absetzbetraege.sechs_monate_weder_avab_noch_aeab EStG.Absetzbetraege.betraege2026 kinder partnerEink
+
+/-- **Frage:** Kann die effektive Grenzbelastung bei normalem Einkommen wegen des Einschleifens
+    eines Absetzbetrages höher sein als der 55-%-Spitzensatz für Millionäre?
+    **Antwort:** Ja. Bei Pendlern schmilzt 2026 zwischen 15 069 € und 16 056 € Einkommen (+987 €)
+    der erhöhte Verkehrsabsetzbetrag um 357 € ab; zusammen mit 20 % Tarifsteuer (197,40 €) ergibt
+    das 554,40 € Mehrbelastung auf 987 € Mehreinkommen (~56,2 % > 55 %). -/
+theorem pendler_einschleifen_ueber_55_prozent :
+    let x1 := 100 * EStG.Absetzbetraege.betraege2026.vabErhoehtUnter
+    let x2 := 100 * EStG.Absetzbetraege.betraege2026.vabErhoehtOber
+    let deltaEink := x2 - x1
+    let deltaSteuer :=
+      (EStG.Tarif.steuerGenau EStG.Tarif.tarif2026 x2 - EStG.Tarif.steuerGenau EStG.Tarif.tarif2026 x1) / 100 +
+      (EStG.Absetzbetraege.verkehrsabsetzbetragCent EStG.Absetzbetraege.betraege2026 true true x1 -
+       EStG.Absetzbetraege.verkehrsabsetzbetragCent EStG.Absetzbetraege.betraege2026 true true x2)
+    55 * deltaEink < 100 * deltaSteuer :=
+  EStG.Absetzbetraege.erhoehter_vab_grenzbelastung_ueber_55.2.2.1
 
 /-! ## Altersgrenzen im Bundesrecht -/
 

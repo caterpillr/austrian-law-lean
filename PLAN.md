@@ -157,7 +157,11 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    107 NRWO 1992 samt VfGH VfSlg 18.036/2006; `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean` hierher
    verlagert; bewiesen sind Restmandate in jedem Landeswahlkreis, Nicht-Monotonie im 1./2. Verfahren vs.
    Grundmandat-Monotonie, exakte Summe 183 und volle Stimmenmonotonie im D'Hondt-Verfahren).
-7. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
+7. ~~**EStG, Absetzbeträge**~~: Erledigt (`EStG/Absetzbetraege.lean` für § 33 Abs 2, 3a, 4–8 EStG 1988
+   samt Fassung ab 1. Jänner 2027 `NOR40279911`, Inflationsanpassungsverordnung 2027 § 3 `NOR40280617`
+   sowie VwGH Ro 2023/13/0017, Ra 2022/15/0057 und VfGH VfSlg 19.517/2011; bewiesen sind u. a. die
+   Vorteilhaftigkeit der Abzugsreihenfolge, der 2027er 75/25-Verlust von 500,04 €, die 6-Monats-Lücke
+   zwischen AVAB und AEAB, die Grenzbelastung > 55 % im Einschleifbereich und alle 22 VO-2027-Beträge).
 8. **Kleinere offene Punkte und weitere Gesetze / Dokumentenprüfungen:**
    - ~~**Mietvertrag-Prüfung (Prüfung 2):**~~ Erledigt (`MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`,
      Fragen: MRG §§ 1, 3, 16b, 21, 29, 30 inkl. 5-vs-3-Jahres-Befristung ab 2026, ABGB §§ 879, 1096, 1109,

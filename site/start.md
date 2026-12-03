@@ -42,8 +42,16 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto, das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten. Mehr als einen Euro kostet die Rundung nie, auch das ist bewiesen.
-- **Die Zahlen von 2027 stehen nicht im Gesetz.** Die Tarifstufen werden jährlich per Verordnung angepasst. Selbst
-  die Fassung des § 33 EStG, die ab 2027 gilt, nennt noch die Werte von 2026.
+- **Die Zahlen von 2027 stehen nicht im Gesetz.** Die Tarifstufen und Absetzbeträge werden jährlich per
+  Verordnung angepasst; alle 5 Tarifgrenzen und alle 22 Beträge der Verordnung 2027 folgen exakt aus der
+  2,2666-%-Formel. Selbst die Fassung des § 33 EStG, die ab 2027 gilt, nennt noch die Werte von 2026 —
+  ändert aber die Aufteilung des Familienbonus Plus auf höchstens 75 % / 25 % ab dem 4. Geburtstag
+  (500,04 € Verlust bei Einverdiener-Paaren; halbe Cent bei einzelnen Monaten ab 18).
+- **Reihenfolge und Einschleifen im Steuerrecht.** Die gesetzliche Abzugsreihenfolge in § 33 Abs 2 EStG
+  (erst Familienbonus Plus, dann AVAB/AEAB und Verkehrsabsetzbetrag) ist bewiesen niemals schlechter als
+  die umgekehrte und rettet bei mittlerer Steuer die volle Negativsteuer. Im Einschleifbereich des erhöhten
+  Verkehrsabsetzbetrags (2026: 15 069 € bis 16 056 €) übersteigt die effektive Grenzbelastung (~56,2 %)
+  sogar den 55-%-Spitzensatz über einer Million Euro.
 - **Zwei Wege zum Ja.** Wohnungseigentümer beschließen mit der Mehrheit aller Anteile oder mit zwei Dritteln der
   abgegebenen Stimmen, die zugleich ein Drittel aller Anteile sind (§ 24 Abs 4 WEG). Bewiesen ist: Keiner der
   Wege umfasst den anderen, ein Antrag und sein Gegenteil können nie beide durchgehen, und wer dagegen ist, muss
