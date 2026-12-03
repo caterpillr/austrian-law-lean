@@ -153,10 +153,10 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    `VerG/Statuten.lean` (§§ 1, 3, 4, 5, 6, 8, 21 VerG + vier OGH-Rechtssätze), `Pruefungen/Vereinsstatuten.lean`
    (erfundene Musterstatuten + sechs Gegenbeispiele), eigene Webseite `pruefungen.html`, Abdeckung in
    `stand.json` (Rest offen).
-6. **NRWO, Mandatsverteilung** (dreistufiges Ermittlungsverfahren §§ 95 ff NRWO 1992: wie aus abgegebenen
-   Stimmen die 183 Sitze im Nationalrat berechnet werden, inkl. 4-%-Sperrklausel / Grundmandat). Kandidaten:
-   Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger Mandate bringen, ist offen und wäre
-   selbst ein Befund. Dabei wandert die Zahl 183 aus `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
+6. ~~**NRWO, Mandatsverteilung**~~: Erledigt (`NRWO/Mandatsverteilung.lean` für §§ 1, 96, 97, 100, 101,
+   107 NRWO 1992 samt VfGH VfSlg 18.036/2006; `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean` hierher
+   verlagert; bewiesen sind Restmandate in jedem Landeswahlkreis, Nicht-Monotonie im 1./2. Verfahren vs.
+   Grundmandat-Monotonie, exakte Summe 183 und volle Stimmenmonotonie im D'Hondt-Verfahren).
 7. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
 8. **Kleinere offene Punkte und weitere Gesetze / Dokumentenprüfungen:**
    - ~~**Mietvertrag-Prüfung (Prüfung 2):**~~ Erledigt (`MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`,

@@ -16,6 +16,7 @@ import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.NOeJG.Querschnitt
+import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.SJG.Querschnitt

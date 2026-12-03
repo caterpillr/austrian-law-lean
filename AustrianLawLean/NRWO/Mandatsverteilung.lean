@@ -1,0 +1,510 @@
+/-!
+# Nationalratswahl: Mitgliederzahl und Mandatsverteilung (§§ 1, 96, 97, 100, 101, 107 NRWO 1992)
+
+Fassung: RIS, geltende Fassung am 3. Dezember 2026. § 1: NOR40166613, § 96: NOR40250866,
+§ 97: NOR12013994, § 100: NOR40177088, § 101: NOR12013998, § 107: NOR40250868.
+
+§ 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern, die nach den Bestimmungen dieses
+Bundesgesetzes gewählt werden.“
+
+§ 96 Abs 7 NRWO 1992: „Die Gesamtsumme der im Landeswahlkreis für die Parteien abgegebenen gültigen
+Stimmen wird anschließend durch die Anzahl der im Landeswahlkreis zu vergebenden Mandate geteilt. Die
+so gewonnene und in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhende Zahl ist die Wahlzahl.“
+
+§ 97 NRWO 1992 (Erstes Ermittlungsverfahren): „Jede Partei erhält so viele Mandate, wie die Wahlzahl
+in ihrer Parteisumme im Regionalwahlkreis enthalten ist.“
+
+§ 100 Abs 1 NRWO 1992 (Sperrklausel): „Im zweiten Ermittlungsverfahren nehmen Parteien teil, die im
+ersten Ermittlungsverfahren zumindest in einem der Regionalwahlkreise ein Mandat oder im gesamten
+Bundesgebiet mindestens 4% der abgegebenen gültigen Stimmen erzielt haben.“
+
+§ 101 NRWO 1992 (Zweites Ermittlungsverfahren): „Die im Landeswahlkreis zu vergebenden Mandate sind
+auf die gemäß § 100 Abs. 3 von der Bundeswahlbehörde bekanntgegebenen Parteien zu verteilen. Jede Partei
+erhält so viele Mandate, wie die Wahlzahl in ihrer Parteisumme im Landeswahlkreis enthalten ist,
+abzüglich allenfalls im ersten Ermittlungsverfahren erzielter Mandate.“
+
+§ 107 Abs 2 bis 6 NRWO 1992 (Drittes Ermittlungsverfahren, Auszug): „(2) Parteien, denen im ganzen
+Bundesgebiet kein Mandat in einem Regionalwahlkreis und weniger als 4% der abgegebenen gültigen Stimmen
+zugefallen sind, haben im dritten Ermittlungsverfahren auf die Zuweisung von Mandaten keinen Anspruch.
+(3) Auf die übrigen Parteien werden im dritten Ermittlungsverfahren alle 183 Mandate abzüglich der im
+ersten und im zweiten Ermittlungsverfahren jenen Parteien, die keinen Bundeswahlvorschlag eingebracht
+haben, zugefallenen Mandate mittels der Wahlzahl verteilt, die nach den Abs. 4 und 5 zu berechnen ist.
+(4) Die Summen der Parteistimmen werden, nach ihrer Größe geordnet, nebeneinander geschrieben; unter
+jede Summe wird die Hälfte geschrieben, darunter das Drittel, das Viertel und die weiterfolgenden
+Teilzahlen. (5) Als Wahlzahl gilt bei 183 zu vergebenden Mandaten die hundertdreiundachtziggrößte Zahl
+[…]. (6) Jede Partei erhält so viele Mandate, wie die Wahlzahl in ihrer Parteisumme enthalten ist. Wenn
+nach dieser Berechnung zwei oder mehrere Parteien auf ein Mandat den gleichen Anspruch haben,
+entscheidet das Los.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+* **VfGH VfSlg 18.036/2006** (WI-5/06, 12. Dezember 2006, `ECLI:AT:VFGH:2006:WI5.2006`): Keine
+  verfassungsrechtlichen Bedenken gegen die 4-%-Hürde des § 100 Abs 1 NRWO 1992 im Verhältniswahlrecht
+  (Art 26 B-VG), zumal sie durch die Alternative des Grundmandats im Regionalwahlkreis abgeschwächt ist.
+
+## Befunde
+
+* **Im 1. und 2. Ermittlungsverfahren bleiben immer Restmandate übrig (`wahlzahl_immer_restmandate`):**
+  Weil § 96 Abs 7 die Wahlzahl „in jedem Fall auf die nächstfolgende ganze Zahl“ erhöht
+  (`stimmen / mandate + 1`), ist `mandate * wahlzahl > stimmen`. Die Summe aller im Landeswahlkreis
+  vergebenen Mandate ist daher stets *echt kleiner* als die zu vergebenden Mandate des Landes — kein
+  Landeswahlkreis kann je im 1. und 2. Verfahren vollständig ausgeschöpft werden.
+* **Nicht-Monotonie im 1. und 2. Verfahren (`wahlzahl_nicht_monoton`):** Bekommt eine Partei eine
+  zusätzliche Stimme, kann die Wahlzahl `S / M + 1` um 1 springen, sodass die Partei im
+  Landeswahlkreis *weniger* Mandate erhält (etwa bei 10 Mandaten: mit 18 von 19 Stimmen 9 Mandate,
+  mit 19 von 20 Stimmen nur 6 Mandate). Das **erste Grundmandat** für die Sperrklausel kann sie durch
+  eigene Zusatzstimmen hingegen nie verlieren (`grundmandat_monoton`).
+* **Im 3. Ermittlungsverfahren (D'Hondt) gilt volle Monotonie und exakte Summe:** Die nach § 107
+  Abs 4–6 verteilten Sitze summieren sich immer exakt auf die zu vergebende Zahl, also auf **183**
+  (`dhondt_summe`, `bundesMandate_summe_183`). Und mehr Stimmen für eine Partei bringen ihr im
+  D'Hondt-Verfahren **niemals** weniger Mandate (`dhondt_monoton`) — bewiesen für alle
+  Stimmenverteilungen und Sitzzahlen, rein ganzzahlig ohne Rundungsfehler.
+* **Verweis zum B-VG:** Die Konstante `mitglieder := 183` aus § 1 Abs 1 NRWO steht nun hier;
+  `BVG.Verfassungsgesetz` importiert sie von hier.
+
+## Nicht modelliert
+
+* Losentscheid bei exaktem Gleichstand der D'Hondt-Quotienten (§ 107 Abs 6): Das Modell bricht
+  Gleichstände deterministisch nach dem kleineren Listenindex.
+* Wiederholung bei Überhangmandaten im 1. und 2. Verfahren (§ 107 Abs 7) sowie Parteien ohne
+  Bundeswahlvorschlag (§ 106 Abs 1).
+* Verteilung der 183 Mandate auf die neun Landes- und 39 Regionalwahlkreise nach der Volkszählung
+  (§ 4 NRWO) und Vorzugsstimmen (§§ 98, 102, 108 NRWO).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.NRWO.Mandatsverteilung
+
+/-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“. -/
+def mitglieder : Nat := 183
+
+/-! ## Erstes und zweites Ermittlungsverfahren (§§ 96 Abs 7, 97, 100, 101) -/
+
+/-- § 96 Abs 7 NRWO: Wahlzahl im Landeswahlkreis — Gesamtsumme der gültigen Stimmen geteilt durch
+    die Mandate des Landeswahlkreises, „in jedem Fall auf die nächstfolgende ganze Zahl zu erhöhen“. -/
+def wahlzahl (gesamtStimmen mandate : Nat) : Nat :=
+  gesamtStimmen / mandate + 1
+
+/-- § 97 NRWO: Mandate einer Partei im Regionalwahlkreis (1. Ermittlungsverfahren). -/
+def regionalMandate (parteiStimmen w : Nat) : Nat :=
+  parteiStimmen / w
+
+/-- § 100 Abs 1, § 107 Abs 2 NRWO: Erfüllt eine Partei die Eintrittsschwelle (mindestens 1
+    Grundmandat in einem Regionalwahlkreis oder mindestens 4 % der bundesweit gültigen Stimmen)?
+    Exakt ganzzahlig: `4 %` heißt `gesamtStimmen ≤ 25 * parteiStimmen` (und `0 < gesamtStimmen`). -/
+def ueberSperrklausel (parteiStimmen gesamtStimmen grundmandate : Nat) : Bool :=
+  0 < grundmandate || (0 < gesamtStimmen && gesamtStimmen ≤ 25 * parteiStimmen)
+
+/-- § 101 NRWO: Zusätzliche Mandate einer berechtigten Partei im Landeswahlkreis
+    (2. Ermittlungsverfahren). -/
+def landesRestmandate (landesParteiStimmen w ersteMandate : Nat) : Nat :=
+  landesParteiStimmen / w - ersteMandate
+
+/-- Summe der Quotienten einer Liste bei Division durch `w` ist höchstens der Quotient der Summe. -/
+theorem sum_div_le_div_sum (xs : List Nat) (w : Nat) (hw : 0 < w) :
+    (xs.map (· / w)).sum ≤ xs.sum / w := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hstep : x / w + xs.sum / w ≤ (x + xs.sum) / w := by
+      have h1 : w * (x / w) ≤ x := Nat.mul_div_le x w
+      have h2 : w * (xs.sum / w) ≤ xs.sum := Nat.mul_div_le xs.sum w
+      have h3 : w * (x / w + xs.sum / w) ≤ x + xs.sum := by
+        rw [Nat.mul_add]; omega
+      exact (Nat.le_div_iff_mul_le hw).mpr (by rw [Nat.mul_comm]; exact h3)
+    omega
+
+/-- Befund zu § 96 Abs 7 NRWO: Weil die Wahlzahl stets auf die nächstfolgende ganze Zahl erhöht wird
+    (`S / M + 1`), werden im 1. und 2. Ermittlungsverfahren zusammen immer *echt weniger* als `M`
+    Mandate vergeben — in jedem Landeswahlkreis bleiben Restmandate für das 3. Verfahren übrig. -/
+theorem wahlzahl_immer_restmandate (stimmen : List Nat) (M : Nat) (hM : 0 < M) :
+    (stimmen.map (· / wahlzahl stimmen.sum M)).sum < M := by
+  have hw : 0 < wahlzahl stimmen.sum M := by simp [wahlzahl]
+  have hle := sum_div_le_div_sum stimmen (wahlzahl stimmen.sum M) hw
+  have hlt : stimmen.sum / wahlzahl stimmen.sum M < M := by
+    apply (Nat.div_lt_iff_lt_mul hw).mpr
+    have hrem : stimmen.sum % M < M := Nat.mod_lt _ hM
+    have hdiv : M * (stimmen.sum / M) + stimmen.sum % M = stimmen.sum := Nat.div_add_mod _ _
+    have hmul : M * wahlzahl stimmen.sum M = M * (stimmen.sum / M) + M := by
+      simp only [wahlzahl, Nat.mul_add, Nat.mul_one]
+    omega
+  omega
+
+/-- Befund (Nicht-Monotonie im 1./2. Verfahren): Bei 10 zu vergebenden Mandaten erhält eine Partei
+    mit 18 von 19 Stimmen (Wahlzahl 2) 9 Mandate; bekommt sie eine Stimme dazu (19 von 20, Wahlzahl 3),
+    sinkt ihre Mandatszahl im Landeswahlkreis auf 6! -/
+theorem wahlzahl_nicht_monoton :
+    regionalMandate 18 (wahlzahl 19 10) = 9 ∧
+    regionalMandate 19 (wahlzahl 20 10) = 6 := by
+  decide
+
+/-- Das erste Grundmandat (§ 97, § 100 Abs 1 NRWO) kann eine Partei durch eine zusätzliche eigene
+    Stimme hingegen nie verlieren. -/
+theorem grundmandat_monoton (p S M : Nat) (hM : 0 < M)
+    (h : 1 ≤ regionalMandate p (wahlzahl S M)) :
+    1 ≤ regionalMandate (p + 1) (wahlzahl (S + 1) M) := by
+  simp only [regionalMandate, wahlzahl] at h ⊢
+  have hw1 : 0 < S / M + 1 := Nat.succ_pos _
+  have hw2 : 0 < (S + 1) / M + 1 := Nat.succ_pos _
+  have hp : S / M + 1 ≤ p := by
+    have := (Nat.le_div_iff_mul_le hw1).mp h
+    omega
+  apply (Nat.le_div_iff_mul_le hw2).mpr
+  simp only [Nat.one_mul]
+  have hstep : (S + 1) / M ≤ S / M + 1 := by
+    have : S + 1 ≤ M * (S / M + 1) + (M - 1) := by
+      have hdiv := Nat.div_add_mod S M
+      have hmod := Nat.mod_lt S hM
+      rw [Nat.mul_add, Nat.mul_one]
+      omega
+    have hlt : S + 1 < M * (S / M + 2) := by
+      have hdiv := Nat.div_add_mod S M
+      have hmod := Nat.mod_lt S hM
+      rw [Nat.mul_add]
+      omega
+    have := (Nat.div_lt_iff_lt_mul hM).mpr (by rw [Nat.mul_comm]; exact hlt)
+    omega
+  omega
+
+/-- Beispiele zur 4-%-Sperrklausel (§ 100 Abs 1, VfGH WI-5/06): 40 000 von 1 000 000 Stimmen (4 %)
+    reicht; 39 999 ohne Grundmandat reicht nicht; 30 000 (3 %) mit einem Grundmandat reicht. -/
+theorem sperrklausel_beispiele :
+    ueberSperrklausel 40000 1000000 0 = true ∧
+    ueberSperrklausel 39999 1000000 0 = false ∧
+    ueberSperrklausel 30000 1000000 1 = true := by
+  decide
+
+/-! ## Drittes Ermittlungsverfahren: D'Hondt-Höchstzahlverfahren (§ 107 Abs 3 bis 6) -/
+
+/-- Strenge Vorzugsordnung zweier D'Hondt-Quotienten `(s1 / d1)` vor `(s2 / d2)` mit deterministischem
+    Tie-Breaker nach kleinerem Parteiindex `i1 < i2` (bei positivem Nenner `d1, d2 > 0`).
+    Exakt ganzzahlig über Kreuzmultiplikation: `s1 * d2 > s2 * d1`. -/
+def besser (s1 d1 i1 s2 d2 i2 : Nat) : Bool :=
+  s2 * d1 < s1 * d2 || (s1 * d2 == s2 * d1 && i1 < i2)
+
+/-- `besser` ist irreflexiv. -/
+theorem besser_irrefl (s d i : Nat) : besser s d i s d i = false := by
+  simp [besser]
+
+/-- `besser` ist total für verschiedene Paare `(i1, d1) ≠ (i2, d2)` oder verschiedene Werte —
+    insbesondere für verschiedene Parteiindizes `i1 ≠ i2`. -/
+theorem besser_total (s1 d1 i1 s2 d2 i2 : Nat) (hne : i1 ≠ i2) :
+    besser s1 d1 i1 s2 d2 i2 = true ∨ besser s2 d2 i2 s1 d1 i1 = true := by
+  simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+  omega
+
+/-- `besser` ist transitiv (für positive Nenner `0 < d1, d2, d3`). -/
+theorem besser_trans {s1 d1 i1 s2 d2 i2 s3 d3 i3 : Nat}
+    (hd1 : 0 < d1) (hd2 : 0 < d2) (hd3 : 0 < d3)
+    (h12 : besser s1 d1 i1 s2 d2 i2 = true) (h23 : besser s2 d2 i2 s3 d3 i3 = true) :
+    besser s1 d1 i1 s3 d3 i3 = true := by
+  simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h12 h23 ⊢
+  rcases h12 with h12 | ⟨he12, hi12⟩
+  · rcases h23 with h23 | ⟨he23, _⟩
+    · left
+      have a : s3 * d2 * d1 < s2 * d3 * d1 := Nat.mul_lt_mul_of_pos_right h23 hd1
+      have b : s2 * d1 * d3 < s1 * d2 * d3 := Nat.mul_lt_mul_of_pos_right h12 hd3
+      have c : s3 * d1 * d2 < s1 * d3 * d2 := by
+        have e1 : s3 * d1 * d2 = s3 * d2 * d1 := by ac_rfl
+        have e2 : s2 * d3 * d1 = s2 * d1 * d3 := by ac_rfl
+        have e3 : s1 * d2 * d3 = s1 * d3 * d2 := by ac_rfl
+        omega
+      exact Nat.lt_of_mul_lt_mul_right c
+    · left
+      have a : s3 * d2 * d1 = s2 * d3 * d1 := by rw [he23]
+      have b : s2 * d1 * d3 < s1 * d2 * d3 := Nat.mul_lt_mul_of_pos_right h12 hd3
+      have c : s3 * d1 * d2 < s1 * d3 * d2 := by
+        have e1 : s3 * d1 * d2 = s3 * d2 * d1 := by ac_rfl
+        have e2 : s2 * d3 * d1 = s2 * d1 * d3 := by ac_rfl
+        have e3 : s1 * d2 * d3 = s1 * d3 * d2 := by ac_rfl
+        omega
+      exact Nat.lt_of_mul_lt_mul_right c
+  · rcases h23 with h23 | ⟨he23, hi23⟩
+    · left
+      have a : s3 * d2 * d1 < s2 * d3 * d1 := Nat.mul_lt_mul_of_pos_right h23 hd1
+      have b : s2 * d1 * d3 = s1 * d2 * d3 := by rw [← he12]
+      have c : s3 * d1 * d2 < s1 * d3 * d2 := by
+        have e1 : s3 * d1 * d2 = s3 * d2 * d1 := by ac_rfl
+        have e2 : s2 * d3 * d1 = s2 * d1 * d3 := by ac_rfl
+        have e3 : s1 * d2 * d3 = s1 * d3 * d2 := by ac_rfl
+        omega
+      exact Nat.lt_of_mul_lt_mul_right c
+    · right
+      refine ⟨?_, by omega⟩
+      have h : s1 * d3 * d2 = s3 * d1 * d2 := by
+        calc s1 * d3 * d2 = (s1 * d2) * d3 := by ac_rfl
+          _ = (s2 * d1) * d3 := by rw [he12]
+          _ = (s2 * d3) * d1 := by ac_rfl
+          _ = (s3 * d2) * d1 := by rw [he23]
+          _ = s3 * d1 * d2 := by ac_rfl
+      exact Nat.eq_of_mul_eq_mul_right hd2 h
+
+/-- Monotonie von `besser` in den Stimmen und umgekehrte Monotonie im Nenner (bei gleichem Index). -/
+theorem besser_mono_links {s1 s1' d1 d1' i1 s2 d2 i2 : Nat}
+    (hs : s1 ≤ s1') (hd : d1' ≤ d1)
+    (h : besser s1 d1 i1 s2 d2 i2 = true) :
+    besser s1' d1' i1 s2 d2 i2 = true := by
+  simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h ⊢
+  have h1 : s2 * d1' ≤ s2 * d1 := Nat.mul_le_mul_left s2 hd
+  have h2 : s1 * d2 ≤ s1' * d2 := Nat.mul_le_mul_right d2 hs
+  rcases h with hlt | ⟨heq, hi⟩
+  · left; omega
+  · by_cases heq' : s1' * d2 = s2 * d1'
+    · right; exact ⟨heq', hi⟩
+    · left; omega
+
+/-- Index der Partei mit dem besten nächsten D'Hondt-Quotienten unter `n` Parteien (`0 < n`). -/
+def besterIndex (n : Nat) (stimmen mandate : Nat → Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | m + 1 =>
+    if m = 0 then 0
+    else
+      let j := besterIndex m stimmen mandate
+      if besser (stimmen m) (mandate m + 1) m (stimmen j) (mandate j + 1) j then m else j
+
+theorem besterIndex_lt {n : Nat} (hn : 0 < n) (stimmen mandate : Nat → Nat) :
+    besterIndex n stimmen mandate < n := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    unfold besterIndex
+    by_cases hm : m = 0
+    · simp [hm]
+    · simp only [hm, ite_false]
+      have hpos : 0 < m := by omega
+      have hlt := ih hpos
+      split <;> omega
+
+/-- Der von `besterIndex` gewählte Index schlägt jeden anderen Index `< n`. -/
+theorem besterIndex_max {n : Nat} (hn : 0 < n) (stimmen mandate : Nat → Nat)
+    (i : Nat) (hi : i < n) (hne : i ≠ besterIndex n stimmen mandate) :
+    besser (stimmen (besterIndex n stimmen mandate)) (mandate (besterIndex n stimmen mandate) + 1)
+      (besterIndex n stimmen mandate) (stimmen i) (mandate i + 1) i = true := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    unfold besterIndex at hne ⊢
+    by_cases hm : m = 0
+    · simp only [hm, ite_true] at hne; omega
+    · simp only [hm, ite_false] at hne ⊢
+      have hpos : 0 < m := by omega
+      let j := besterIndex m stimmen mandate
+      have hj : j < m := besterIndex_lt hpos stimmen mandate
+      by_cases hb : besser (stimmen m) (mandate m + 1) m (stimmen j) (mandate j + 1) j = true
+      · simp only [j, hb, ite_true] at hne ⊢
+        have him : i < m := by omega
+        by_cases hij : i = j
+        · subst hij; exact hb
+        · exact besser_trans (Nat.succ_pos _) (Nat.succ_pos _) (Nat.succ_pos _)
+            hb (ih hpos him hij)
+      · simp only [j, hb, Bool.false_eq_true, ite_false] at hne ⊢
+        by_cases him : i = m
+        · rw [him]
+          rcases besser_total (stimmen m) (mandate m + 1) m (stimmen j) (mandate j + 1) j (by omega)
+            with h1 | h2
+          · exact absurd h1 hb
+          · exact h2
+        · exact ih hpos (by omega) hne
+
+/-- Iterative D'Hondt-Verteilung von `k` Mandaten auf `n` Parteien (`0 < n`), gibt die Mandatszahl
+    für jeden Parteiindex `i : Nat` zurück. -/
+def dhondt (n k : Nat) (stimmen : Nat → Nat) : Nat → Nat :=
+  match k with
+  | 0 => fun _ => 0
+  | k' + 1 =>
+    let m := dhondt n k' stimmen
+    let w := besterIndex n stimmen m
+    fun i => if i = w then m i + 1 else m i
+
+/-- Summe einer Funktion `f : Nat → Nat` über `0, …, n - 1`. -/
+def summe (n : Nat) (f : Nat → Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | m + 1 => summe m f + f m
+
+private theorem summe_inc (n w : Nat) (hw : w < n) (f : Nat → Nat) :
+    summe n (fun i => if i = w then f i + 1 else f i) = summe n f + 1 := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    simp only [summe]
+    by_cases hwm : m = w
+    · subst hwm
+      have hrest : summe m (fun i => if i = m then f i + 1 else f i) = summe m f := by
+        clear ih hw
+        suffices ∀ r, r ≤ m → summe r (fun i => if i = m then f i + 1 else f i) = summe r f from
+          this m (Nat.le_refl _)
+        intro r hr
+        induction r with
+        | zero => rfl
+        | succ r' ihr =>
+          have hne : r' ≠ m := by omega
+          simp [summe, hne, ihr (by omega)]
+      simp [hrest]
+      omega
+    · have hw' : w < m := by omega
+      simp [hwm, ih hw']
+      omega
+
+/-- Hauptsatz 1 (Mandatssumme): Das D'Hondt-Verfahren (§ 107 Abs 4–6 NRWO) verteilt für jede
+    nicht-leere Parteienzahl `0 < n` und jede Sitzzahl `k` immer exakt `k` Mandate. -/
+theorem dhondt_summe (n k : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
+    summe n (dhondt n k stimmen) = k := by
+  induction k with
+  | zero =>
+    suffices ∀ r, summe r (fun _ => 0) = 0 from this n
+    intro r; induction r with | zero => rfl | succ r' ih => simp [summe, ih]
+  | succ k' ih =>
+    simp only [dhondt]
+    rw [summe_inc n _ (besterIndex_lt hn _ _) _, ih]
+
+/-- Insbesondere: Bei der Nationalratswahl (`k = 183`) summieren sich die nach D'Hondt verteilten
+    Mandate immer exakt auf 183. -/
+theorem bundesMandate_summe_183 (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
+    summe n (dhondt n mitglieder stimmen) = 183 :=
+  dhondt_summe n mitglieder hn stimmen
+
+/-- Schrittweise Monotonie: Erhält Partei `i` im Schritt `k' + 1` ein Mandat, wächst ihre Zahl um 1. -/
+private theorem dhondt_step_le (n k : Nat) (stimmen : Nat → Nat) (i : Nat) :
+    dhondt n k stimmen i ≤ dhondt n (k + 1) stimmen i := by
+  simp only [dhondt]
+  split <;> omega
+
+private theorem dhondt_mono_k (n : Nat) {k1 k2 : Nat} (hk : k1 ≤ k2) (stimmen : Nat → Nat) (i : Nat) :
+    dhondt n k1 stimmen i ≤ dhondt n k2 stimmen i := by
+  induction hk with
+  | refl => exact Nat.le_refl _
+  | step _ ih => exact Nat.le_trans ih (dhondt_step_le n _ stimmen i)
+
+/-- Charakterisierung von D'Hondt: Hat Partei `a` am Ende mehr Mandate als `d` (`d < m a`), während
+    Partei `b` (`b ≠ a`) am Ende höchstens `e` Mandate hat (`m b ≤ e`), dann schlägt `(a, d + 1)` den
+    Quotienten `(b, e + 1)`. -/
+private theorem dhondt_gewinner_schlaegt_nichtgewonnen (n k : Nat) (hn : 0 < n)
+    (stimmen : Nat → Nat) {a b : Nat} (hb : b < n) (hne : a ≠ b)
+    (hwin : 0 < dhondt n k stimmen a) :
+    besser (stimmen a) (dhondt n k stimmen a) a (stimmen b) (dhondt n k stimmen b + 1) b = true := by
+  induction k with
+  | zero => simp [dhondt] at hwin
+  | succ k' ih =>
+    by_cases hwa : a = besterIndex n stimmen (dhondt n k' stimmen)
+    · have hm1 : dhondt n (k' + 1) stimmen a = dhondt n k' stimmen a + 1 := by
+        simp [dhondt, hwa]
+      have hmb : dhondt n (k' + 1) stimmen b = dhondt n k' stimmen b := by
+        have hbw : b ≠ besterIndex n stimmen (dhondt n k' stimmen) := by rw [← hwa]; exact Ne.symm hne
+        simp [dhondt, hbw]
+      rw [hm1, hmb, hwa]
+      have hne' : b ≠ besterIndex n stimmen (dhondt n k' stimmen) := by rw [← hwa]; exact Ne.symm hne
+      exact besterIndex_max hn stimmen (dhondt n k' stimmen) b hb hne'
+    · have hma : dhondt n (k' + 1) stimmen a = dhondt n k' stimmen a := by
+        simp [dhondt, hwa]
+      rw [hma] at hwin ⊢
+      have hprev := ih hwin
+      have hmb : dhondt n k' stimmen b ≤ dhondt n (k' + 1) stimmen b := dhondt_step_le n k' stimmen b
+      simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hprev ⊢
+      have hle : dhondt n k' stimmen b + 1 ≤ dhondt n (k' + 1) stimmen b + 1 := by omega
+      have hmul : stimmen a * (dhondt n k' stimmen b + 1) ≤ stimmen a * (dhondt n (k' + 1) stimmen b + 1) :=
+        Nat.mul_le_mul_left _ hle
+      rcases hprev with hlt | ⟨heq, hi⟩
+      · left; omega
+      · by_cases heq' : stimmen a * (dhondt n (k' + 1) stimmen b + 1) = stimmen b * dhondt n k' stimmen a
+        · right; exact ⟨heq', hi⟩
+        · left; omega
+
+/-- Schubfachprinzip für Summen: Haben zwei Funktionen dieselbe Summe über `0, …, n - 1` und ist
+    `f p < g p` für ein `p < n`, so gibt es ein `q < n` mit `q ≠ p` und `g q < f q`. -/
+private theorem schubfach_summe (n : Nat) (f g : Nat → Nat) (hsum : summe n f = summe n g)
+    (p : Nat) (hp : p < n) (hlt : f p < g p) :
+    ∃ q, q < n ∧ q ≠ p ∧ g q < f q := by
+  have haux : ∀ r, (∀ q, q < r → f q ≤ g q) → (p < r → f p < g p) →
+      if p < r then summe r f < summe r g else summe r f ≤ summe r g := by
+    intro r hall hplt
+    induction r with
+    | zero => simp [summe]
+    | succ r' ih =>
+      simp only [summe]
+      have hall' : ∀ q, q < r' → f q ≤ g q := fun q hq => hall q (by omega)
+      have hpr' := ih hall' (fun h => hplt (by omega))
+      by_cases hpr : p < r'
+      · simp only [hpr, ite_true] at hpr'
+        have hpr2 : p < r' + 1 := by omega
+        have hle := hall r' (by omega)
+        simp only [hpr2, ite_true]; omega
+      · simp only [hpr, ite_false] at hpr'
+        by_cases hpeq : p = r'
+        · subst hpeq
+          have hlt' := hplt (by omega)
+          have hpr2 : p < p + 1 := by omega
+          simp only [hpr2, ite_true]; omega
+        · have hpr2 : ¬ p < r' + 1 := by omega
+          have hle := hall r' (by omega)
+          simp only [hpr2, ite_false]; omega
+  -- Per Widerspruch: wenn für alle q < n (q ≠ p) gilt f q ≤ g q, dann gilt f q ≤ g q für alle q < n
+  -- und streng bei p, also summe n f < summe n g, Widerspruch zu hsum!
+  by_cases hex : ∃ q, q < n ∧ q ≠ p ∧ g q < f q
+  · exact hex
+  · exfalso
+    have hall : ∀ q, q < n → f q ≤ g q := by
+      intro q hq
+      by_cases hqp : q = p
+      · subst hqp; omega
+      · by_cases hgf : g q < f q
+        · exact absurd ⟨q, hq, hqp, hgf⟩ hex
+        · omega
+    have hstrict := haux n hall (fun _ => hlt)
+    simp only [hp, ite_true] at hstrict
+    omega
+
+/-- Hauptsatz 2 (Stimmenmonotonie im 3. Ermittlungsverfahren / D'Hondt, § 107 Abs 4–6 NRWO):
+    Erhält eine Partei `p` zusätzliche Stimmen (bei unveränderten Stimmen aller anderen Parteien),
+    verliert sie im D'Hondt-Verfahren **niemals** ein Mandat — für jede Parteienzahl `n`, jede
+    Sitzzahl `k` und jede Stimmenverteilung. -/
+theorem dhondt_monoton (n k p : Nat) (hn : 0 < n) (hp : p < n)
+    (s s' : Nat → Nat) (hsp : s p ≤ s' p) (hoth : ∀ i, i ≠ p → s' i = s i) :
+    dhondt n k s p ≤ dhondt n k s' p := by
+  by_cases hle : dhondt n k s p ≤ dhondt n k s' p
+  · exact hle
+  · exfalso
+    have hlt : dhondt n k s' p < dhondt n k s p := by omega
+    have hsum : summe n (dhondt n k s') = summe n (dhondt n k s) := by
+      rw [dhondt_summe n k hn s', dhondt_summe n k hn s]
+    obtain ⟨q, hqn, hqp, hqlt⟩ := schubfach_summe n (dhondt n k s') (dhondt n k s) hsum p hp hlt
+    have hp_pos : 0 < dhondt n k s p := by omega
+    have hq_pos : 0 < dhondt n k s' q := by omega
+    -- In s gewinnt p seinen (dhondt s p)-ten Sitz vor q's nächstem (dhondt s q + 1)-ten Sitz:
+    have h1 := dhondt_gewinner_schlaegt_nichtgewonnen n k hn s hqn (Ne.symm hqp) hp_pos
+    -- In s' gewinnt q seinen (dhondt s' q)-ten Sitz vor p's nächstem (dhondt s' p + 1)-ten Sitz:
+    have h2 := dhondt_gewinner_schlaegt_nichtgewonnen n k hn s' hp hqp hq_pos
+    -- Übertrage h1 auf (s' p, dhondt s' p + 1) ≥ (s p, dhondt s p) und (s' q, dhondt s' q) ≤ (s q, dhondt s q + 1):
+    have h1' : besser (s' p) (dhondt n k s' p + 1) p (s q) (dhondt n k s q + 1) q = true :=
+      besser_mono_links hsp (by omega) h1
+    have hsq : s' q = s q := hoth q hqp
+    rw [hsq] at h2
+    -- Aus h2 (q, dhondt s' q) ≻ (p, dhondt s' p + 1) und h1' (p, dhondt s' p + 1) ≻ (q, dhondt s q + 1)
+    -- folgt (q, dhondt s' q) ≻ (q, dhondt s q + 1), obwohl dhondt s q + 1 ≤ dhondt s' q!
+    have hcycle := besser_trans hq_pos (by omega : 0 < dhondt n k s' p + 1)
+      (by omega : 0 < dhondt n k s q + 1) h2 h1'
+    simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hcycle
+    have hle_d : dhondt n k s q + 1 ≤ dhondt n k s' q := by omega
+    have hmul : s q * (dhondt n k s q + 1) ≤ s q * dhondt n k s' q := Nat.mul_le_mul_left _ hle_d
+    omega
+
+/-- Konkretes Rechenbeispiel mit 183 Sitzen und fünf Parteien (etwa 29 %, 26 %, 21 %, 9 %, 8 %):
+    Summe der Mandate ist exakt 183. -/
+def beispielStimmen : Nat → Nat
+  | 0 => 1408512
+  | 1 => 1282734
+  | 2 => 1032233
+  | 3 => 446379
+  | 4 => 402109
+  | _ => 0
+
+theorem beispiel_183_mandate :
+    summe 5 (dhondt 5 mitglieder beispielStimmen) = 183 :=
+  bundesMandate_summe_183 5 (by decide) beispielStimmen
+
+end AustrianLawLean.NRWO.Mandatsverteilung

@@ -1,26 +1,38 @@
+import AustrianLawLean.NRWO.Mandatsverteilung
+
 /-!
 # Beschluss eines Verfassungsgesetzes im Nationalrat (Art 44 Abs 1 B-VG)
+
+Fassung: RIS, geltende Fassung am 3. Dezember 2026. Art 44 B-VG: NOR40045767, § 1 Abs 1 NRWO 1992:
+NOR40166613.
 
 „Verfassungsgesetze oder in einfachen Gesetzen enthaltene Verfassungsbestimmungen können vom
 Nationalrat nur in Anwesenheit von mindestens der Hälfte der Mitglieder und mit einer Mehrheit von
 zwei Dritteln der abgegebenen Stimmen beschlossen werden; …“
 
-Die Zahl der Mitglieder (183) steht nicht im B-VG, sondern in § 1 Abs 1 der
-Nationalrats-Wahlordnung 1992 (NRWO). Das Quorum des Art 44 hängt also von einer Zahl ab, die
-außerhalb des B-VG festgelegt ist. Hier ist sie deshalb eine eigene, benannte Konstante.
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Nicht modelliert: die ausdrückliche Bezeichnung als „Verfassungsgesetz“, die Zustimmung des
-Bundesrates (Art 44 Abs 2), die Volksabstimmung (Art 44 Abs 3), die Geschäftsordnung des
-Nationalrates. Offene Modellfrage: Was zählt als „abgegebene Stimme“, wenn Anwesende nicht abstimmen?
-Das regelt nicht das B-VG.
+## Befunde
+
+* Die Zahl der Mitglieder (183) steht nicht im B-VG, sondern in § 1 Abs 1 der Nationalrats-Wahlordnung
+  1992 (NRWO). Das Quorum des Art 44 hängt also von einem einfachen Bundesgesetz außerhalb des B-VG ab;
+  diese Datei importiert `mitglieder` deshalb direkt aus `NRWO.Mandatsverteilung`.
+* Wenn mehr als ein Drittel der abgegebenen Stimmen Nein ist, scheitert der Beschluss (`sperrminoritaet`).
+
+## Nicht modelliert
+
+* Die ausdrückliche Bezeichnung als „Verfassungsgesetz“, die Zustimmung des Bundesrates (Art 44 Abs 2),
+  die Volksabstimmung (Art 44 Abs 3), die Geschäftsordnung des Nationalrates.
+* Offene Modellfrage: Was zählt als „abgegebene Stimme“, wenn Anwesende nicht abstimmen? Das regelt
+  nicht das B-VG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.BVG.Verfassungsgesetz
 
-/-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“. -/
-def mitglieder : Nat := 183
+/-- § 1 Abs 1 NRWO 1992: „Der Nationalrat besteht aus 183 Mitgliedern“ (importiert aus `NRWO`). -/
+abbrev mitglieder : Nat := NRWO.Mandatsverteilung.mitglieder
 
 /-- Art 44 Abs 1: Präsenzquorum (mindestens die Hälfte) und Zweidrittelmehrheit
     der abgegebenen Stimmen. -/

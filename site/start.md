@@ -58,6 +58,11 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber erst mit *Ablauf* des 14. Geburtstages — also am
   Tag danach. Und mit 14 darf man nach § 171 ABGB selbst einen Dienstvertrag schließen, gilt aber nach § 2 KJBG
   noch als Kind.
+- **Wahlzahl vs. D'Hondt bei der Nationalratswahl.** Weil § 96 Abs 7 NRWO die Wahlzahl immer auf die
+  nächstfolgende ganze Zahl erhöht, bleiben im ersten und zweiten Ermittlungsverfahren stets Restmandate für
+  das dritte übrig — und eine zusätzliche Stimme kann dort Mandate kosten. Im dritten Ermittlungsverfahren nach
+  D'Hondt (§ 107 NRWO) dagegen summieren sich die Sitze immer exakt auf 183, und mehr Stimmen bringen niemals
+  weniger Mandate.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.

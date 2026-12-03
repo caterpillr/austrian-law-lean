@@ -57,6 +57,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
 | [`MRG/Mietvertrag.lean`](AustrianLawLean/MRG/Mietvertrag.lean) | §§ 1, 3, 16b, 21, 29, 30 MRG, §§ 879, 1096, 1109 ABGB, § 6 KSchG, sieben OGH-Rechtssätze | `unternehmer_fuenf_jahre_privat_drei_jahre`, `zinsminderungsverzicht_immer_unwirksam`, `pauschale_ausmalpflicht_im_formblatt_nichtig`, `einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam` |
+| [`NRWO/Mandatsverteilung.lean`](AustrianLawLean/NRWO/Mandatsverteilung.lean) | §§ 1, 96, 97, 100, 101, 107 NRWO 1992, VfGH VfSlg 18.036/2006 | `wahlzahl_immer_restmandate`, `wahlzahl_nicht_monoton`, `grundmandat_monoton`, `bundesMandate_summe_183`, `dhondt_monoton` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
@@ -117,6 +118,15 @@ privaten Vermietern weiterhin 3 Jahre (36 Monate) — ein 4-Jahres-Vertrag wird 
 unbefristet. Die Zweimonatsregel des § 6 Abs 2 Z 4 KSchG gilt für Mietverträge als Dauerschuldverhältnisse nicht
 mehr (OGH RS0135478 und Novelle 2026), wohl aber das Gebot zweiseitiger Wertsicherung (§ 6 Abs 1 Z 5 KSchG,
 RS0115215) sowie die OGH-Klauselgrenzen zu Ausmalpflicht, Thermenerhaltung und Vertragserrichtungskosten.
+
+Befunde aus der Nationalratswahl-Mandatsverteilung (NRWO 1992): Weil § 96 Abs 7 die Wahlzahl im
+Landeswahlkreis immer auf die nächstfolgende ganze Zahl erhöht (`Stimmen / Mandate + 1`), bleiben im 1. und 2.
+Ermittlungsverfahren stets Restmandate für das 3. Verfahren übrig (`wahlzahl_immer_restmandate`). Gleichzeitig
+sind das 1. und 2. Verfahren für sich nicht monoton: Eine zusätzliche Stimme kann die Wahlzahl kippen lassen
+und einer Partei dort Mandate kosten (während ihr das erste Grundmandat für die Sperrklausel nie entgleitet).
+Im 3. Ermittlungsverfahren nach D'Hondt (§ 107 Abs 4–6) hingegen summieren sich die Sitze immer exakt auf 183
+und mehr Stimmen bringen niemals weniger Mandate (`dhondt_monoton`). Die Konstante `183` wanderte dafür aus
+`BVG/Verfassungsgesetz.lean` nach `NRWO/Mandatsverteilung.lean`.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 

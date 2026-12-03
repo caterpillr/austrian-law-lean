@@ -6,6 +6,7 @@ import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.WEG.Beschluss
@@ -430,6 +431,47 @@ theorem miete_keine_einseitige_wertsicherung (v : MRG.Mietvertrag.Wohnungsmietve
     (hu : v.vermieterUnternehmer = true) (hv : v.mieterVerbraucher = true)
     (hw : v.wertsicherung = .nurNachOben) : MRG.Mietvertrag.zulaessig v = false :=
   (MRG.Mietvertrag.einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam v hu hv hw).2
+
+/-! ## Nationalratswahl: Mandatsverteilung -/
+
+/-- **Frage:** Eine Partei bekommt bei der Nationalratswahl bundesweit 3,5 % der Stimmen, holt aber
+    in einem Regionalwahlkreis ein Grundmandat. Zieht sie in den Nationalrat ein? Und was bei
+    3,9 % ohne Grundmandat?
+    **Antwort:** Mit einem Grundmandat ja, mit 3,9 % ohne Grundmandat nein (§ 100 Abs 1, § 107 Abs 2
+    NRWO 1992; vom VfGH in VfSlg 18.036/2006 als verfassungskonform bestätigt). -/
+theorem nrwo_sperrklausel_grundmandat :
+    NRWO.Mandatsverteilung.ueberSperrklausel 35000 1000000 1 = true ∧
+    NRWO.Mandatsverteilung.ueberSperrklausel 39000 1000000 0 = false := by
+  decide
+
+/-- **Frage:** Können im ersten und zweiten Ermittlungsverfahren jemals alle Mandate eines
+    Landeswahlkreises vollständig vergeben werden, sodass nichts für das dritte Verfahren bleibt?
+    **Antwort:** Nein. Weil die Wahlzahl nach § 96 Abs 7 NRWO immer auf die nächstfolgende ganze Zahl
+    erhöht wird (`Stimmen / Mandate + 1`), ist die Summe der vergebenen Mandate in jedem
+    Landeswahlkreis stets echt kleiner als die dort zu vergebende Zahl. -/
+theorem nrwo_immer_restmandate (stimmen : List Nat) (M : Nat) (hM : 0 < M) :
+    (stimmen.map (· / NRWO.Mandatsverteilung.wahlzahl stimmen.sum M)).sum < M :=
+  NRWO.Mandatsverteilung.wahlzahl_immer_restmandate stimmen M hM
+
+/-- **Frage:** Kann eine Partei durch eine zusätzliche Stimme ein Mandat verlieren?
+    **Antwort:** Im ersten und zweiten Ermittlungsverfahren ja (bei 10 Mandaten sinken 18 von 19
+    Stimmen = 9 Mandate bei 19 von 20 Stimmen auf 6 Mandate). Im dritten Ermittlungsverfahren nach
+    D'Hondt (§ 107 Abs 4–6 NRWO) hingegen niemals: mehr Stimmen bringen dort nie weniger Mandate. -/
+theorem nrwo_monotonie_unterschied (n k p : Nat) (hn : 0 < n) (hp : p < n)
+    (s s' : Nat → Nat) (hsp : s p ≤ s' p) (hoth : ∀ i, i ≠ p → s' i = s i) :
+    (NRWO.Mandatsverteilung.regionalMandate 18 (NRWO.Mandatsverteilung.wahlzahl 19 10) = 9 ∧
+     NRWO.Mandatsverteilung.regionalMandate 19 (NRWO.Mandatsverteilung.wahlzahl 20 10) = 6) ∧
+    NRWO.Mandatsverteilung.dhondt n k s p ≤ NRWO.Mandatsverteilung.dhondt n k s' p :=
+  ⟨NRWO.Mandatsverteilung.wahlzahl_nicht_monoton,
+   NRWO.Mandatsverteilung.dhondt_monoton n k p hn hp s s' hsp hoth⟩
+
+/-- **Frage:** Summieren sich die nach dem D'Hondt-Verfahren (§ 107 NRWO) auf Bundesebene
+    verteilten Mandate für jede beliebige Stimmenverteilung auf exakt 183 Sitze?
+    **Antwort:** Ja, für jede Parteienzahl `n > 0` und jede Stimmenverteilung. -/
+theorem nrwo_immer_183_mandate (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
+    NRWO.Mandatsverteilung.summe n
+      (NRWO.Mandatsverteilung.dhondt n NRWO.Mandatsverteilung.mitglieder stimmen) = 183 :=
+  NRWO.Mandatsverteilung.bundesMandate_summe_183 n hn stimmen
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

@@ -63,6 +63,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR40166613",
       "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean",
         "AustrianLawLean/BVG/Verfassungsgesetz.lean"
       ]
     },
@@ -981,6 +982,56 @@
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean"
       ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40250866",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12013994",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40177088",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12013998",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40250868",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1110,6 +1161,14 @@
       "dateien": [
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "NRWO §100",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NRWO/Mandatsverteilung.lean"
       ],
       "gesichtet": []
     }
