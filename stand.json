@@ -794,6 +794,83 @@
       "dateien": [
         "AustrianLawLean/VbgKJG/Querschnitt.lean"
       ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40029812",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40029814",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40029815",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40134922",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40029817",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40029819",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40029832",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -860,6 +937,33 @@
       "dateien": [
         "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
         "AustrianLawLean/Faelle/Lehrling.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "VerG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "VerG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "VerG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
       ],
       "gesichtet": []
     }
@@ -1217,6 +1321,53 @@
         "§ 23": "offen",
         "§ 24": "offen",
         "§ 25": "offen"
+      }
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "dateien": [
+        "AustrianLawLean/VerG/Statuten.lean",
+        "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "modelliert: Abs 1 und 2 (Verein, Mindestgründer, ideeller Zweck)",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Abs 2 (alle 11 Pflichtpunkte der Statuten)",
+        "§ 4": "modelliert",
+        "§ 5": "modelliert: Abs 1 bis 5 (ohne Arbeitnehmerbeteiligung > 300 AN)",
+        "§ 6": "modelliert: Abs 3 (Unbeschränkbarkeit der Außenvertretung)",
+        "§ 7": "offen",
+        "§ 8": "modelliert",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "offen",
+        "§ 12": "offen",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "offen",
+        "§ 17": "offen",
+        "§ 18": "offen",
+        "§ 19": "offen",
+        "§ 19a": "offen",
+        "§ 20": "offen",
+        "§ 21": "modelliert: Abs 1 Satz 4 (Rechnungsjahr höchstens 12 Monate)",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 30": "offen",
+        "§ 30a": "offen",
+        "§ 31": "offen",
+        "§ 32": "offen",
+        "§ 33": "offen",
+        "§ 34": "offen"
       }
     }
   ]

@@ -77,6 +77,14 @@ Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule von Lebensalte
 KJBG und JGG. Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und
 Aussagen über alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
 
+## Dokumentenprüfungen
+
+Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente als Datenstruktur erfassen und
+zweistufig prüfen — zuerst auf Vollständigkeit der gesetzlichen Pflichtinhalte, dann auf Rechtskonformität gegen
+zwingendes Recht und OGH-Rechtsprechung. Als erster Prototyp sind fiktive Vereinsstatuten gegen das
+Vereinsgesetz 2002 und vier OGH-Rechtssätze samt sechs fehlerhaften Gegenbeispielen umgesetzt. Mehr auf der
+Seite [Prüfungen](pruefungen.html).
+
 ## Was bisher erfasst ist
 
 <!-- INHALT -->

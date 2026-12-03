@@ -21,6 +21,7 @@ import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.VbgKJG.Querschnitt
+import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.WrJSchG.Begriffe
 import AustrianLawLean.WrJSchG.Ausgehzeiten
@@ -31,3 +32,4 @@ import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
+import AustrianLawLean.Pruefungen.Vereinsstatuten

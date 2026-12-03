@@ -1,5 +1,6 @@
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
@@ -365,6 +366,37 @@ theorem mit_18_nicht_alles_aber_mit_24 :
     Altersgrenzen.erreicht .fuehrerscheinD 21 = false ∧
     ∀ s : Altersgrenzen.Stellung, Altersgrenzen.erreicht s 24 = true :=
   ⟨by decide, by decide, fun s => Altersgrenzen.mit_24_alles_erreicht s 24 (Nat.le_refl 24)⟩
+
+/-! ## Vereinsrecht und Statutenprüfung -/
+
+/-- **Frage:** Kann ein österreichischer Verein nach dem Vereinsgesetz 2002 nur einen einzigen
+    Vorstand (Obmann) haben?
+    **Antwort:** Nein. Das Leitungsorgan muss aus mindestens zwei natürlichen Personen bestehen
+    (§ 5 Abs 3 VerG 2002). -/
+theorem verein_kein_ein_personen_vorstand (s : VerG.Statuten.Statuten)
+    (o : VerG.Statuten.Organregelung) (ho : s.organe = some o) (h : o.leitungsorganPersonen = 1) :
+    VerG.Statuten.zulaessig s = false :=
+  (VerG.Statuten.ein_personen_vorstand_nie_zulaessig s o ho (by omega)).2
+
+/-- **Frage:** Darf eine Vereinsstatute vorsehen, dass die Generalversammlung zugleich als
+    vereinsinterne Schlichtungseinrichtung fungiert?
+    **Antwort:** Nein. Nach ständiger Rechtsprechung des OGH (RS0134379) kann die
+    Mitgliederversammlung nicht als Schlichtungseinrichtung nach § 8 VerG vorgesehen werden. -/
+theorem verein_mv_nicht_schlichtung (s : VerG.Statuten.Statuten)
+    (sc : VerG.Statuten.Schlichtungsregelung) (hs : s.schlichtung = some sc)
+    (ha : sc.art = .mitgliederversammlung) :
+    VerG.Statuten.zulaessig s = false :=
+  (VerG.Statuten.mv_als_schlichtung_nie_zulaessig s sc hs ha).2
+
+/-- **Frage:** Ein Vereinsmitglied ruft wegen eines Ausschlusses die vereinsinterne
+    Schlichtungseinrichtung an. Nach vier Monaten ist noch nichts entschieden — darf es schon vor
+    das ordentliche Gericht ziehen? Und nach sechs Monaten?
+    **Antwort:** Nach vier Monaten noch nicht (Unzulässigkeit des Rechtswegs, OGH RS0122426); nach
+    sechs Monaten ab Anrufung steht der ordentliche Rechtsweg nach § 8 Abs 1 VerG jedenfalls offen. -/
+theorem verein_rechtsweg_vier_vs_sechs_monate :
+    VerG.Statuten.rechtswegOffen 4 false = false ∧
+    VerG.Statuten.rechtswegOffen 6 false = true := by
+  decide
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

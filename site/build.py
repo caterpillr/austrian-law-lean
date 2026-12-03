@@ -42,9 +42,10 @@ SEITEN = [
     ("site/start.md", "index.html", "Start"),
     ("site/fragen.md", "fragen.html", "Fragen an das Gesetz"),
     ("site/faelle.md", "faelle.html", "Fälle"),
+    ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("fragen.html", "faelle.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("fragen.html", "faelle.html", "pruefungen.html", "plan.html")
 
 
 def link(href: str) -> str:
@@ -158,11 +159,11 @@ def fragen_html(hat_docs: bool, datei: Path | None = None) -> str:
     return "\n".join(aus)
 
 
-def faelle_md(hat_docs: bool) -> str:
-    """Alle Fälle als Markdown: der Dateikopf (Überschriften eine Ebene tiefer), nach dem Abschnitt
-    „Sachverhalt“ die Fragen als HTML-Block."""
+def sammlung_md(hat_docs: bool, ordner: str, nach_abschnitt: str) -> str:
+    """Alle Dateien in `AustrianLawLean/<ordner>/` als Markdown: Dateikopf (Überschriften eine Ebene
+    tiefer), nach dem Abschnitt `nach_abschnitt` die Fragen/Prüfungen als HTML-Block."""
     teile = []
-    for datei in sorted((ROOT / "AustrianLawLean" / "Faelle").glob("*.lean")):
+    for datei in sorted((ROOT / "AustrianLawLean" / ordner).glob("*.lean")):
         quelle = datei.read_text(encoding="utf-8")
         kopf = re.search(r"/-!(.*?)-/", quelle, re.S).group(1).strip()
         kopf = re.sub(r"^(#+) ", r"#\1 ", kopf, flags=re.M)
@@ -171,10 +172,18 @@ def faelle_md(hat_docs: bool) -> str:
         fragen = (f"### Fragen und Antworten\n\n<div class=\"fall-fragen\">\n{fragen_html(hat_docs, datei)}\n"
                   f'<p class="quelle">Ganze Datei: <a href="{quelltext}">{datei.relative_to(ROOT).as_posix()}</a>'
                   "</p>\n</div>\n\n")
-        m = re.search(r"^### Sachverhalt\n.*?(?=^### )", kopf, re.S | re.M)
+        m = re.search(rf"^### {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^### )", kopf, re.S | re.M)
         kopf = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
         teile.append(kopf)
     return "\n\n".join(teile)
+
+
+def faelle_md(hat_docs: bool) -> str:
+    return sammlung_md(hat_docs, "Faelle", "Sachverhalt")
+
+
+def pruefungen_md(hat_docs: bool) -> str:
+    return sammlung_md(hat_docs, "Pruefungen", "Dokument")
 
 
 def kursiv(text: str) -> str:
@@ -190,7 +199,10 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
               '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
-              'jeder Schritt bewiesen</span></a>']
+              'jeder Schritt bewiesen</span></a>',
+              '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
+              '<span>ein Dokument (etwa Vereinsstatuten) als Datenstruktur auf Vollständigkeit und '
+              'Rechtskonformität geprüft</span></a>']
     if hat_docs:
         karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
                       '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
@@ -267,6 +279,8 @@ def main() -> None:
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- FAELLE -->" in text:
             text = text.replace("<!-- FAELLE -->", faelle_md(hat_docs))
+        if "<!-- PRUEFUNGEN -->" in text:
+            text = text.replace("<!-- PRUEFUNGEN -->", pruefungen_md(hat_docs))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         body = body.replace("<!-- FRAGEN -->", fragen_html(hat_docs))

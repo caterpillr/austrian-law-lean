@@ -41,6 +41,7 @@ AustrianLawLean/
   Jugendschutz.lean  wählt nach dem Bundesland das Gesetz aus (`none`, wo noch nicht modelliert)
   Fragen.lean      einzelne Fragen an das Gesetz
   Faelle/          Fälle über mehrere Gesetze, eine Datei pro Fall
+  Pruefungen/      Dokumentenprüfungen (Musterdokument + Gegenbeispiele gegen zwingendes Recht & OGH)
 ```
 
 - **Ein Ordner pro Gesetz**, benannt nach der Abkürzung im RIS.
@@ -68,6 +69,12 @@ von offenen Umständen abhängt, und Sätze über alle Varianten. Echte Prüfung
 Sachverhalte aus Gerichtsentscheidungen dürfen verwendet werden (Entscheidungen sind nach § 7 Abs 1 UrhG frei).
 Jeder Fall nennt im Kopf die verwendeten Normen mit Dokumentnummer und was nicht modelliert ist. Auf der Webseite
 hat jeder Fall einen Abschnitt auf der Seite „Fälle“.
+
+Dazu kommen **Dokumentenprüfungen** in `Pruefungen/`: konkrete (frei erfundene) Dokumente wie Vereinsstatuten
+oder Mietverträge, die als Datenstruktur abgebildet und zweistufig geprüft werden — zuerst auf Vollständigkeit
+der gesetzlichen Pflichtinhalte, dann auf Rechtskonformität gegen zwingendes Gesetzesrecht und
+OGH-Rechtsprechung, samt gezielten fehlerhaften Gegenbeispielen. Auf der Webseite hat jede Prüfung einen
+Abschnitt auf der Seite „Prüfungen“.
 
 Auswahl: Höchstgerichte (OGH, VfGH, VwGH). Zwei, drei gezielt gewählte Fälle pro Modul, abgefragt mit
 `tools/ris.py judikatur`, nicht als Massenabruf. Das BFG ist über die OGD-Schnittstelle des RIS nicht abrufbar;
@@ -142,11 +149,18 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    `TJG`, `VbgKJG`) im Querschnitt für Ausgehzeiten, Alkohol und Tabak (übrige Bestimmungen in `stand.json`
    als `offen`), gemeinsame Begriffe in `Grundlagen/Jugendschutz.lean`, Ländervergleich-Sätze in
    `Jugendschutz.lean` und Fragen. Volle Abdeckung je Land (Strafen, Medien, Glücksspiel) später.
-5. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie
-   weniger Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
-   `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
-6. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
-7. **Kleinere offene Punkte und weitere Gesetze:**
+5. ~~**Vereinsgesetz 2002 (VerG) und Dokumentenprüfung (Prüfung 1: Vereinsstatuten).**~~ Erledigt:
+   `VerG/Statuten.lean` (§§ 1, 3, 4, 5, 6, 8, 21 VerG + vier OGH-Rechtssätze), `Pruefungen/Vereinsstatuten.lean`
+   (erfundene Musterstatuten + sechs Gegenbeispiele), eigene Webseite `pruefungen.html`, Abdeckung in
+   `stand.json` (Rest offen).
+6. **NRWO, Mandatsverteilung** (dreistufiges Ermittlungsverfahren §§ 95 ff NRWO 1992: wie aus abgegebenen
+   Stimmen die 183 Sitze im Nationalrat berechnet werden, inkl. 4-%-Sperrklausel / Grundmandat). Kandidaten:
+   Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger Mandate bringen, ist offen und wäre
+   selbst ein Befund. Dabei wandert die Zahl 183 aus `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
+7. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
+8. **Kleinere offene Punkte und weitere Gesetze / Dokumentenprüfungen:**
+   - **Mietvertrag-Prüfung (Prüfung 2):** MRG + ABGB + KSchG + OGH-Klauseljudikatur (Befristung/Mindestdauer,
+     Kündigungsverzicht, Betriebskosten, Erhaltungspflichten, Endrenovierung, Wertsicherung).
    - LVwG-Wien-Erkenntnisse zum WrJSchG als Testfälle (VGW-001/047/26232/2014, VGW-001/010/10204/2015,
      VGW-001/027/14810/2015, VGW-001/101/10070/2023).
    - EStG-Progressionsvorbehalt (VwGH Ra 2024/15/0009) als Prüfstein für die Mathlib-Frage.
@@ -155,9 +169,9 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    - Eigentum ausbauen: Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft (§ 13 Abs 2 WEG 2002: je ein
      halber Mindestanteil, 50 : 50, Anteile als `Rat`). Schon erfasst: ~~Beschlüsse der Eigentümergemeinschaft
      (§ 24 Abs 4 WEG 2002)~~.
-   - **Vereinsgesetz** (VerG 2002, erst im RIS prüfen: Gründung, Organe, Haftung, Auflösung).
+   - VerG 2002 weiter vervollständigen (Gründungsverfahren §§ 2, 11–13, große Vereine § 22, Haftung §§ 23–26).
    - Danach: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB, § 32 AVG).
-8. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ und ~~Fall 2, Lukas' Lehre und sein 16. Geburtstag~~.
+9. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ und ~~Fall 2, Lukas' Lehre und sein 16. Geburtstag~~.
    Weitere Fälle, sobald neue Module sie tragen, etwa mit Jugendschutz-Ländervergleich, Vereinsrecht,
    Schadenersatz, Gewährleistung oder Miteigentum.
 

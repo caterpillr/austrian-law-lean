@@ -59,6 +59,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
+| [`VerG/Statuten.lean`](AustrianLawLean/VerG/Statuten.lean) | §§ 1, 3, 4, 5, 6, 8, 21 VerG 2002, OGH RS0134379, RS0094154, RS0121457, RS0122426 | `zulaessig_iff`, `ein_personen_vorstand_nie_zulaessig`, `mv_als_schlichtung_nie_zulaessig`, `obmann_schlichtung_nie_zulaessig`, `rechtsweg_nach_sechs_monaten` |
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
 | [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
@@ -69,6 +70,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 | [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
+| [`Pruefungen/Vereinsstatuten.lean`](AustrianLawLean/Pruefungen/Vereinsstatuten.lean) | Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
@@ -99,6 +101,13 @@ aller Anteile oder zwei Drittel der abgegebenen Stimmen mit mindestens einem Dri
 umfasst den anderen. Wer dagegen ist, muss Nein stimmen, Wegbleiben kann den Beschluss durchgehen lassen. Bei 45
 zu 44 ist ein Antrag abgelehnt, bei 45 zu 45 kann das Gericht entscheiden: eine Nein-Stimme mehr kann die Chance
 auf einen Beschluss erhöhen.
+
+Befunde aus der Vereinsstatuten-Prüfung (VerG 2002): Ein Statutenentwurf lässt sich zweistufig prüfen — erst
+auf Vollständigkeit aller elf Pflichtpunkte (§ 3 Abs 2 VerG), dann auf Rechtskonformität gegen zwingendes
+Gesetzesrecht und OGH-Rechtsprechung. Erst die Judikatur zeigt dabei verbreitete Fallstricke: Die
+Mitgliederversammlung kann nicht Schlichtungseinrichtung sein (OGH RS0134379), eine einseitige Bestellung der
+Schlichter durch den Obmann ist nach Art 6 EMRK nichtig (RS0094154), und eine bloße Statutenklausel schließt
+den ordentlichen Rechtsweg nicht aus (RS0121457).
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
