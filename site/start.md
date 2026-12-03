@@ -48,6 +48,11 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   abgegebenen Stimmen, die zugleich ein Drittel aller Anteile sind (§ 24 Abs 4 WEG). Bewiesen ist: Keiner der
   Wege umfasst den anderen, ein Antrag und sein Gegenteil können nie beide durchgehen, und wer dagegen ist, muss
   Nein stimmen, denn Wegbleiben kann den Beschluss durchgehen lassen.
+- **Geburtstag ist nicht gleich Geburtstag.** Im Zivilrecht wird man mit *Beginn* des Geburtstags älter (§ 903
+  Satz 1 ABGB; wer am 29. Februar geboren ist, im Nicht-Schaltjahr am 28. Februar, § 902 Abs 2 ABGB). Die
+  gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber erst mit *Ablauf* des 14. Geburtstages — also am
+  Tag danach. Und mit 14 darf man nach § 171 ABGB selbst einen Dienstvertrag schließen, gilt aber nach § 2 KJBG
+  noch als Kind.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
@@ -62,10 +67,10 @@ ist, steht auf der Seite [Fragen an das Gesetz](fragen.html).
 
 Ein Sachverhalt wie in einer Prüfung im Jusstudium, gelöst über mehrere Gesetze: Im ersten Fall leiht eine
 Großmutter ihrem 15-jährigen Enkel ein E-Bike, der verkauft es nachts als seines, die Käuferin verschenkt es
-weiter. Für die Lösung rechnen der Wiener Jugendschutz, die Geschäftsfähigkeit Minderjähriger und der
-Eigentumserwerb nach dem ABGB zusammen, und vier Rechtssätze des OGH sind als Sätze eingebaut. Bewiesen wird
-nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des
-Falls. Mehr auf der Seite [Fälle](faelle.html).
+weiter. Im zweiten Fall will ein 16-Jähriger an seinem Geburtstag eine Lehre beginnen und sich vom eigenen
+Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule von Lebensalter und § 171 ABGB bis EheG, FSG,
+KJBG und JGG. Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und
+Aussagen über alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
 
 ## Was bisher erfasst ist
 

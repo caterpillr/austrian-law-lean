@@ -1,3 +1,5 @@
+import AustrianLawLean.Altersgrenzen
+import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
@@ -259,6 +261,63 @@ theorem nie_ein_euro_weniger :
   rintro ⟨t, x, y, h, hn⟩
   have := EStG.Tarif.rundung_kostet_weniger_als_einen_euro t h
   omega
+
+/-! ## Altersgrenzen im Bundesrecht -/
+
+open Grundlagen in
+/-- **Frage:** Ich bin am 29. Februar 2008 geboren. Wann werde ich im Nicht-Schaltjahr 2026
+    volljährig — am 28. Februar oder erst am 1. März?
+    **Antwort:** Am 28. Februar 2026. Fehlt der entsprechende Tag im letzten Monat, fällt das
+    Fristende nach § 902 Abs 2 ABGB auf den letzten Tag dieses Monats. Am 27. Februar ist man noch 17,
+    am 28. Februar schon 18. -/
+theorem schaltjahr_volljaehrig_28_februar :
+    Datum.lebensalter ⟨2008, 2, 29⟩ ⟨2026, 2, 27⟩ = 17 ∧
+    Datum.lebensalter ⟨2008, 2, 29⟩ ⟨2026, 2, 28⟩ = 18 := by
+  decide
+
+open Grundlagen in
+/-- **Frage:** Ein Jugendlicher begeht genau an seinem 14. Geburtstag eine gerichtlich strafbare
+    Handlung. Ist er nach dem JGG schon strafmündig?
+    **Antwort:** Nein. Nach ständiger Rechtsprechung des OGH (RS0103987) beginnt die Strafmündigkeit
+    erst mit Ablauf des 14. Geburtstages — also am Tag danach. -/
+theorem strafmuendig_erst_tag_nach_14_geburtstag :
+    JGG.Strafmuendigkeit.strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
+    JGG.Strafmuendigkeit.strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = true := by
+  decide
+
+/-- **Frage:** Kann eine 16-Jährige in Österreich heiraten, wenn ihre Eltern und ein Gericht
+    zustimmen?
+    **Antwort:** Nein. Seit 1. August 2025 verlangt § 1 EheG ausnahmslos Volljährigkeit (ab 18) und
+    Entscheidungsfähigkeit. -/
+theorem sechzehn_keine_ehe : EheG.Ehefaehigkeit.ehefaehig 16 true = false := by
+  decide
+
+/-- **Frage:** Darf ein 16-Jähriger ein eigenhändiges Testament schreiben?
+    **Antwort:** Nein. Mündige Minderjährige (14 bis 17) können außerhalb eines Notfalls (§ 584) nur
+    mündlich vor einem Notar testieren (§ 569 ABGB). -/
+theorem sechzehn_kein_eigenhaendiges_testament :
+    ABGB.Testierfaehigkeit.Testament.wirksam ⟨16, true, .eigenhaendig, false, false⟩ = false ∧
+    ABGB.Testierfaehigkeit.Testament.wirksam ⟨16, true, .muendlichNotar, true, false⟩ = true := by
+  decide
+
+/-- **Frage:** Mein Sohn ist 15, hat aber die neunjährige Schulpflicht noch nicht beendet. Darf er
+    regulär als Jugendlicher arbeiten?
+    **Antwort:** Nein. Nach § 2 Abs 1 Z 2 KJBG gilt er bis zur Beendigung der Schulpflicht weiter als
+    Kind, selbst wenn er das 15. Lebensjahr schon vollendet hat. -/
+theorem fuenfzehn_in_schulpflicht_noch_kind :
+    KJBG.Altersgrenzen.status 15 false = .kind := by
+  decide
+
+/-- **Frage:** Ist mit der Volljährigkeit (18 Jahre) jede Altersgrenze im modellierten Bundesrecht
+    erreicht?
+    **Antwort:** Nein. Auch nach dem 18. Geburtstag gelten noch Grenzen mit 20 (Klasse A mit Vorbesitz
+    A2), 21 (Ende des Status „junger Erwachsener“ im JGG, C/CE, D1, dreirädrige Klasse A über 15 kW)
+    und 24 (Klasse A direkt, D/DE). Erst ab 24 sind alle modellierten Bundesgrenzen erreicht. -/
+theorem mit_18_nicht_alles_aber_mit_24 :
+    Altersgrenzen.erreicht .fuehrerscheinC 18 = false ∧
+    Altersgrenzen.erreicht .fuehrerscheinD 21 = false ∧
+    ∀ s : Altersgrenzen.Stellung, Altersgrenzen.erreicht s 24 = true :=
+  ⟨by decide, by decide, fun s => Altersgrenzen.mit_24_alles_erreicht s 24 (Nat.le_refl 24)⟩
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

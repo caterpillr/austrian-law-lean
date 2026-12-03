@@ -47,20 +47,27 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | Datei | Bestimmungen | Beispiele für Sätze |
 |---|---|---|
 | [`ABGB/Eigentum.lean`](AustrianLawLean/ABGB/Eigentum.lean) | §§ 366, 367, 380, 442 ABGB, vier Rechtssätze des OGH | `nemo_plus`, `vom_dieb`, `gutglaeubig_braucht_titel`, `nachmann_wissen_schadet_nicht` |
-| [`ABGB/Geschaeftsfaehigkeit.lean`](AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean) | §§ 21, 170, 865 ABGB | `ohne_genehmigung_unwirksam`, `unter_7_hilft_keine_genehmigung`, `aelter_nie_weniger` |
+| [`ABGB/Geschaeftsfaehigkeit.lean`](AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean) | §§ 21, 170, 171, 865 ABGB, OGH RS0048073, RS0111332 | `ohne_genehmigung_unwirksam`, `unter_7_hilft_keine_genehmigung`, `lehrvertrag_braucht_genehmigung`, `aelter_nie_weniger` |
+| [`ABGB/Testierfaehigkeit.lean`](AustrianLawLean/ABGB/Testierfaehigkeit.lean) | §§ 21 Abs 2, 566, 568, 569, 584 ABGB, OGH RS0021949 | `unmuendig_nie_testierfaehig`, `muendig_minderjaehrig_kein_privattestament`, `ohne_protokoll_ungueltig` |
 | [`BVG/Kompetenz.lean`](AustrianLawLean/BVG/Kompetenz.lean) | Art 15 Abs 1 B-VG | `lueckenlos`, `nicht_bund_dann_land` |
 | [`BVG/Verfassungsgesetz.lean`](AustrianLawLean/BVG/Verfassungsgesetz.lean) | Art 44 Abs 1 B-VG, § 1 NRWO 1992 | `sperrminoritaet`, Beispiele 62 : 30 und 61 : 31 |
+| [`EheG/Ehefaehigkeit.lean`](AustrianLawLean/EheG/Ehefaehigkeit.lean) | § 1 EheG (Fassung seit 1. August 2025), § 21 Abs 2 ABGB | `minderjaehrig_nie_ehefaehig`, `ehefaehig_iff` |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
+| [`FSG/Mindestalter.lean`](AustrianLawLean/FSG/Mindestalter.lean) | §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung` |
+| [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
+| [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
-| [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG | Bundesland, Uhrzeit (Zeiträume über Mitternacht) |
+| [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`, `lebensalter_charakterisierung`) |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
 | [`WrJSchG/Begriffe.lean`](AustrianLawLean/WrJSchG/Begriffe.lean) | §§ 3, 4 Wiener Jugendschutzgesetz 2002, § 21 Abs 2 ABGB | `jung_gleich_minderjaehrig`, `begleitperson_unter_18` |
 | [`WrJSchG/Ausgehzeiten.lean`](AustrianLawLean/WrJSchG/Ausgehzeiten.lean) | § 8 WrJSchG 2002 | `ab_16_keine_ausgehzeit`, `aelter_nie_strenger` |
 | [`WrJSchG/Verbote.lean`](AustrianLawLean/WrJSchG/Verbote.lean) | §§ 9, 10, 11, 11a WrJSchG 2002 | `nikotin_wie_spirituose`, `zu_hause_kein_verbot`, `medizinisch_nehmen_aber_nicht_bekommen`, `pegi_nur_gewerblich` |
 | [`WrJSchG/Strafen.lean`](AustrianLawLean/WrJSchG/Strafen.lean) | §§ 12, 12a WrJSchG 2002, § 4 Abs 1 VStG | `jede_tat_hat_folge`, `abs3_und_abs4`, `begleitperson_unter_14`, `testkauf` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Auswahl nach Bundesland (bisher nur Wien) | `nur_wien` |
+| [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
+| [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
@@ -72,6 +79,15 @@ Verwaltungsübertretung. Eine Begleitperson kann selbst unter 18 sein, und dann 
 Strafrahmen zugleich; eine 13-jährige Begleitperson wäre nach dem Wortlaut mit bis zu 700 Euro strafbar,
 erst das Verwaltungsstrafgesetz schließt das aus. Ein Mittel zu Heilzwecken darf ein junger Mensch nehmen,
 aber nach dem Wortlaut niemand ihm geben.
+
+Befunde aus den Altersgrenzen im Bundesrecht: Ein Lebensjahr gilt im Zivilrecht mit **Beginn** des
+Geburtstages als vollendet (§ 903 Satz 1 ABGB; wer am 29. Februar geboren ist, wird im Nicht-Schaltjahr
+am 28. Februar älter, § 902 Abs 2 ABGB), die gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber
+erst mit **Ablauf** des 14. Geburtstages — also am Tag danach. Mit 14 darf man nach § 171 ABGB selbst
+einen Dienstvertrag schließen, gilt aber nach § 2 KJBG noch als Kind; einen Lehrvertrag darf man nach § 171
+wiederum erst ab 18 ohne Eltern schließen. Seit 1. August 2025 ist die Ehefähigkeit ausnahmslos an 18 Jahre
+geknüpft (§ 1 EheG), und drei Bundesgrenzen liegen sogar über der Volljährigkeit (20, 21 und 24 Jahre im
+FSG und JGG).
 
 Befunde aus den Beschlüssen der Wohnungseigentümer (§ 24 Abs 4 WEG 2002): Es gibt zwei Wege zum Ja, die Mehrheit
 aller Anteile oder zwei Drittel der abgegebenen Stimmen mit mindestens einem Drittel aller Anteile, und keiner

@@ -1,8 +1,8 @@
 /-!
-# Geschäftsfähigkeit Minderjähriger (§§ 21, 170, 865 ABGB)
+# Geschäftsfähigkeit Minderjähriger (§§ 21, 170, 171, 865 ABGB)
 
 Fassung: RIS, geltende Fassung am 3. Dezember 2026. § 21: NOR40192976, § 170: NOR40146782,
-§ 865: NOR40193077.
+§ 171: NOR40146783, § 865: NOR40193077.
 
 § 21 Abs 2 ABGB: „Minderjährige sind Personen, die das achtzehnte Lebensjahr noch nicht vollendet
 haben; haben sie das vierzehnte Lebensjahr noch nicht vollendet, so sind sie unmündig.“
@@ -17,6 +17,11 @@ dadurch nicht die Befriedigung seiner Lebensbedürfnisse gefährdet wird.
 wird dieses Rechtsgeschäft, auch wenn die Voraussetzungen des Abs. 2 nicht vorliegen, mit der Erfüllung
 der das Kind treffenden Pflichten rückwirkend rechtswirksam.“
 
+§ 171 ABGB: „Soweit nicht anderes bestimmt ist, kann sich ein mündiges minderjähriges Kind selbständig
+durch Vertrag zu Dienstleistungen verpflichten, ausgenommen zu Dienstleistungen auf Grund eines Lehr-
+oder sonstigen Ausbildungsvertrags. Der gesetzliche Vertreter des Kindes kann das durch den Vertrag
+begründete Rechtsverhältnis aus wichtigen Gründen vorzeitig lösen.“
+
 § 865 ABGB, Abs 1, 2, 4 und 5: „(1) Geschäftsfähigkeit ist die Fähigkeit einer Person, sich durch
 eigenes Handeln rechtsgeschäftlich zu berechtigen und zu verpflichten. Sie setzt voraus, dass die Person
 entscheidungsfähig ist und wird bei Volljährigen vermutet; bei Minderjährigen sind die §§ 170 und 171,
@@ -30,12 +35,26 @@ Vertreter eine angemessene Frist setzen.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Rechtsprechung
+
+* **OGH RS0048073** (5Ob600/78; 8ObA68/04i u. a., `ECLI:AT:OGH0002:1978:RS0048073`, zur inhaltsgleichen
+  Vorgängerbestimmung §§ 151 Abs 2, 152 ABGB): Die Verfügungs- und Verpflichtungsbefugnisse der §§ 170
+  Abs 2 und 171 sind Ausnahmen von der beschränkten Geschäftsfähigkeit Minderjähriger und im Interesse
+  ihres Schutzes einschränkend auszulegen.
+* **OGH RS0111332** (10ObS202/98y; 7Ob186/99z, `ECLI:AT:OGH0002:1998:RS0111332`): Soweit die
+  Befriedigung der Lebensbedürfnisse gefährdet wird, kann ein mündiger Minderjähriger nicht wirksam
+  disponieren (und hat insoweit auch keine Prozessfähigkeit).
+
 ## Befunde
 
 * Drei Altersgrenzen wirken zusammen: unter 7 (§ 865 Abs 4), unter 14 (unmündig, § 21 Abs 2, und
-  damit ohne die Möglichkeit des § 170 Abs 2), unter 18 (minderjährig).
+  damit ohne die Möglichkeiten der §§ 170 Abs 2 und 171), unter 18 (minderjährig).
 * Das Alltagsgeschäft (§ 170 Abs 3) wird erst mit der Erfüllung wirksam, dann aber rückwirkend. Bis
   das Kind gezahlt hat, ist es nicht wirksam. Das Modell kennt nur den Zustand am Ende (`erfuellt`).
+* § 171 ABGB erlaubt mündigen Minderjährigen (ab 14) zwar den selbständigen Abschluss eines normalen
+  Dienstvertrags, nimmt **Lehr- und sonstige Ausbildungsverträge** aber ausdrücklich aus: Diese
+  brauchen bis zur Volljährigkeit die Genehmigung des gesetzlichen Vertreters (`lehrvertrag_braucht_genehmigung`).
+  Für das Einkommen *aus* einer genehmigten Lehre gilt dann wiederum die freie Verfügung nach § 170 Abs 2.
 * § 865 Abs 4 sagt für Kinder unter sieben „zur Gänze unwirksam“ und zugleich, dass „die §§ 170 und
   171 unberührt“ bleiben. Ob damit auch § 170 Abs 1 (Handeln mit Einwilligung) gemeint ist, sagt der
   Text nicht eindeutig. Das Modell lässt unter sieben nur § 865 Abs 2 und § 170 Abs 3 gelten
@@ -46,10 +65,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Die Entscheidungsfähigkeit und Volljährige mit Vorsorgebevollmächtigtem oder Erwachsenenvertreter
   (§ 865 Abs 1 und 3, § 242). Volljährige gelten im Modell als geschäftsfähig.
-* § 171 (Dienstverhältnisse), die Genehmigung durch das Gericht, der Schwebezustand bis zur
-  Genehmigung und die Frist nach § 865 Abs 5.
+* Das vorzeitige Lösungsrecht des gesetzlichen Vertreters aus wichtigen Gründen (§ 171 Satz 2), die
+  Genehmigung durch das Gericht, der Schwebezustand bis zur Genehmigung und die Frist nach § 865 Abs 5.
 * Ob Sachen „zur freien Verfügung überlassen“ sind und die Lebensbedürfnisse gefährdet werden (§ 170
   Abs 2), ob ein Geschäft altersüblich und geringfügig ist (Abs 3): Wertungen, daher Parameter.
+* Arbeitsrechtliche Schranken (insbesondere KJBG: Beschäftigung unter 15 oder vor Ende der Schulpflicht);
+  diese prüft `KJBG.Altersgrenzen`.
 * Verpflichtungs- und Verfügungsgeschäft werden nicht getrennt; die Wirksamkeit gilt für beide.
 
 Keine Rechtsauskunft. Siehe README.
@@ -130,5 +151,42 @@ theorem aelter_nie_weniger (g : Geschaeft) (b : Nat) (hab : g.alter ≤ b) (h : 
   generalize g.erfuellt = er
   revert m1 m2 u1 u2 s1 s2 ge nv fv al er
   decide
+
+/-! ## Dienst- und Ausbildungsverträge (§ 171 ABGB) -/
+
+/-- Art des Dienstverhältnisses für § 171 ABGB. -/
+inductive Vertragsart
+  /-- Gewöhnlicher Dienstvertrag. -/
+  | dienstvertrag
+  /-- Lehr- oder sonstiger Ausbildungsvertrag (§ 171 Satz 1 Halbsatz 2). -/
+  | lehrOderAusbildung
+  deriving DecidableEq, Repr
+
+/-- § 171 ABGB: Ist die Verpflichtung zu Dienstleistungen durch die Person selbst wirksam?
+    Arbeitsrechtliche Verbote (insbesondere das KJBG) sind davon getrennt zu prüfen. -/
+def dienstvertragWirksam (alter : Nat) (art : Vertragsart) (genehmigt : Bool) : Bool :=
+  !minderjaehrig alter ||
+    (7 ≤ alter && genehmigt) ||
+    (!unmuendig alter && decide (art = .dienstvertrag))
+
+/-- Ein mündiger Minderjähriger (ab 14) kann sich selbständig durch einen gewöhnlichen Dienstvertrag
+    verpflichten (§ 171 Satz 1 ABGB). -/
+theorem dienstvertrag_ab_14_selbststaendig (alter : Nat) (h14 : 14 ≤ alter) :
+    dienstvertragWirksam alter .dienstvertrag false = true := by
+  have hu : unmuendig alter = false := by simp [unmuendig]; omega
+  simp [dienstvertragWirksam, hu]
+
+/-- Einen Lehr- oder Ausbildungsvertrag kann auch ein mündiger Minderjähriger nicht ohne Genehmigung
+    seines gesetzlichen Vertreters schließen (§ 171 Satz 1 Halbsatz 2 ABGB). -/
+theorem lehrvertrag_braucht_genehmigung (alter : Nat) (h18 : alter < 18) :
+    dienstvertragWirksam alter .lehrOderAusbildung false = false := by
+  have hm : minderjaehrig alter = true := by simp [minderjaehrig]; omega
+  simp [dienstvertragWirksam, hm]
+
+/-- Mit Genehmigung des gesetzlichen Vertreters ist der Lehrvertrag ab 7 (praktisch ab Ende der
+    Schulpflicht, siehe KJBG) wirksam. -/
+theorem lehrvertrag_mit_genehmigung (alter : Nat) (h7 : 7 ≤ alter) :
+    dienstvertragWirksam alter .lehrOderAusbildung true = true := by
+  simp [dienstvertragWirksam, h7]
 
 end AustrianLawLean.ABGB.Geschaeftsfaehigkeit

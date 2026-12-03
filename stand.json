@@ -97,7 +97,8 @@
       "nummer": "26",
       "dokumentnummer": "NOR40188240",
       "dateien": [
-        "AustrianLawLean/NRWO/Wahlrecht.lean"
+        "AustrianLawLean/NRWO/Wahlrecht.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -107,7 +108,8 @@
       "nummer": "21",
       "dokumentnummer": "NOR40245532",
       "dateien": [
-        "AustrianLawLean/NRWO/Wahlrecht.lean"
+        "AustrianLawLean/NRWO/Wahlrecht.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -237,7 +239,10 @@
       "dokumentnummer": "NOR40192976",
       "dateien": [
         "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
-        "AustrianLawLean/WrJSchG/Begriffe.lean"
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
+        "AustrianLawLean/EheG/Ehefaehigkeit.lean",
+        "AustrianLawLean/WrJSchG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -248,7 +253,8 @@
       "dokumentnummer": "NOR40146782",
       "dateien": [
         "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
-        "AustrianLawLean/Faelle/EBike.lean"
+        "AustrianLawLean/Faelle/EBike.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -259,7 +265,8 @@
       "dokumentnummer": "NOR40193077",
       "dateien": [
         "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
-        "AustrianLawLean/Faelle/EBike.lean"
+        "AustrianLawLean/Faelle/EBike.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ]
     },
     {
@@ -281,6 +288,208 @@
       "dokumentnummer": "NOR40240614",
       "dateien": [
         "AustrianLawLean/WEG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40146783",
+      "dateien": [
+        "AustrianLawLean/ABGB/Geschaeftsfaehigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "566",
+      "dokumentnummer": "NOR40172845",
+      "dateien": [
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "568",
+      "dokumentnummer": "NOR40172847",
+      "dateien": [
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "569",
+      "dokumentnummer": "NOR40279765",
+      "dateien": [
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "584",
+      "dokumentnummer": "NOR40173035",
+      "dateien": [
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "902",
+      "dokumentnummer": "NOR12018626",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "903",
+      "dokumentnummer": "NOR12018627",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40270601",
+      "dateien": [
+        "AustrianLawLean/EheG/Ehefaehigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40221713",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40093020",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12029558",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40188561",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40277409",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40277410",
+      "dateien": [
+        "AustrianLawLean/FSG/Mindestalter.lean"
+      ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40044558",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12113234",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12103092",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12103093",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean"
+      ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40122532",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean"
       ]
     }
   ],
@@ -329,6 +538,25 @@
         "AustrianLawLean/WrJSchG/Ausgehzeiten.lean",
         "AustrianLawLean/WrJSchG/Verbote.lean",
         "AustrianLawLean/WrJSchG/Strafen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "JGG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JGG/Strafmuendigkeit.lean",
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §569",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean"
       ],
       "gesichtet": []
     }

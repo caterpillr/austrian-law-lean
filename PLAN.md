@@ -134,27 +134,31 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
 2. ~~**EStG, Tarif (§ 33 Abs 1).**~~ Erledigt bis auf die Rechtsprechung als Satz: Der Progressionsvorbehalt
    (VwGH Ra 2024/15/0009) braucht die Progression des Durchschnittssteuersatzes. Das ist nichtlinear und
    ohne Mathlib mühsamer; Prüfstein für die Mathlib-Frage.
-3. **Jugendschutz.** Zuerst ein Land vollständig, dann die anderen acht für den Vergleich.
-   ~~Wien (WrJSchG 2002)~~: alle 17 Bestimmungen mit Status (`abdeckung` in `stand.json`), dazu
-   `Grundlagen/` (Bundesland, Uhrzeit) und `ris.py` für Landesrecht. Rechtsprechung bisher nur als Quelle
-   zu § 3 Z 1; die Erkenntnisse des LVwG Wien zu §§ 6, 11 und 12 sind noch nicht als Fälle erfasst.
-   Danach die anderen acht Länder. Kommen sie dazu, wandern die gemeinsamen Begriffe (Ort, Stoff) nach
-   `Grundlagen/`, und Sätze über alle Länder zeigen, wo sie sich unterscheiden.
-4. **Altersgrenzen im Bundesrecht** (Geschäftsfähigkeit, Strafmündigkeit, Wahlalter, Führerschein …): Was
-   darf man mit wie vielen Jahren? Baut auf dem Lebensalter aus Schritt 3 auf.
+3. ~~**Altersgrenzen im Bundesrecht**~~: Erledigt (`Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit`
+   inkl. § 171, `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
+   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fragen, Fall 2 `Faelle/Lehrling.lean`).
+4. **Jugendschutz (Querschnitt der anderen acht Länder).** ~~Wien (WrJSchG 2002)~~ ist vollständig erfasst
+   (alle 17 Bestimmungen mit Status in `stand.json`). Als Nächstes die übrigen acht Länder zunächst im
+   Querschnitt (Alkohol, Tabak, Ausgehzeiten; gemeinsame Begriffe nach `Grundlagen/`, Ländervergleich-Sätze,
+   Fragen), volle Abdeckung je Land später.
 5. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie
    weniger Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
 6. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
-7. Danach, offen: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB,
-   § 32 AVG), Eigentum ausbauen. Dazu gehört Miteigentum (§ 361 ABGB) und als Sonderfall die
-   Eigentumswohnung zweier Personen: Partner einer Eigentümerpartnerschaft müssen je einen halben
-   Mindestanteil besitzen (§ 13 Abs 2 WEG 2002), also genau 50 : 50. Anteile als `Rat`. Schon erfasst:
-   ~~Beschlüsse der Eigentümergemeinschaft (§ 24 Abs 4 WEG 2002)~~.
-8. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
-9. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ (Jugendschutz, Geschäftsfähigkeit, Eigentum, vier
-   Rechtssätze des OGH). Weitere Fälle, sobald neue Module sie tragen, etwa mit Schadenersatz, Gewährleistung
-   oder Miteigentum.
+7. **Kleinere offene Punkte und weitere Gesetze:**
+   - LVwG-Wien-Erkenntnisse zum WrJSchG als Testfälle (VGW-001/047/26232/2014, VGW-001/010/10204/2015,
+     VGW-001/027/14810/2015, VGW-001/101/10070/2023).
+   - EStG-Progressionsvorbehalt (VwGH Ra 2024/15/0009) als Prüfstein für die Mathlib-Frage.
+   - Bestehende Module nachrüsten (Fassungsdatum, Rechtsprechung, Fallsammlung, Befund): `BVG/Kompetenz`,
+     `BVG/Verfassungsgesetz`, `NRWO/Wahlrecht`.
+   - Eigentum ausbauen: Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft (§ 13 Abs 2 WEG 2002: je ein
+     halber Mindestanteil, 50 : 50, Anteile als `Rat`). Schon erfasst: ~~Beschlüsse der Eigentümergemeinschaft
+     (§ 24 Abs 4 WEG 2002)~~.
+   - **Vereinsgesetz** (VerG 2002, erst im RIS prüfen: Gründung, Organe, Haftung, Auflösung).
+   - Danach: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB, § 32 AVG).
+8. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ und ~~Fall 2, Lukas' Lehre und sein 16. Geburtstag~~.
+   Weitere Fälle, sobald neue Module sie tragen, etwa mit Jugendschutz-Ländervergleich, Vereinsrecht,
+   Schadenersatz, Gewährleistung oder Miteigentum.
 
 Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),
 nur von Hand gestartet.
