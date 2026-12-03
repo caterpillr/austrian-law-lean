@@ -35,6 +35,8 @@ Grenzen, die bewusst in Kauf genommen werden: Unbestimmte Rechtsbegriffe („ang
 Ermessen und Auslegung durch Gerichte lassen sich nicht ausdefinieren. Sie werden, wo nötig, als Parameter
 modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung angewiesen ist.
 
+Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.md).
+
 ## Inhalt
 
 | Datei | Bestimmungen | Beispiele für Sätze |

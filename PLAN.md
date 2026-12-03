@@ -1,0 +1,89 @@
+# Plan
+
+Wohin dieses Projekt will und nach welchen Regeln es wächst. Haftungsausschluss: siehe [README](README.md).
+Alle rechtlichen Aussagen unten sind **Arbeitshypothesen**, bis sie gegen den RIS-Text geprüft und modelliert sind.
+
+## Zweck
+
+1. **Erklären (Hauptziel).** Zeigen, was beim Formalisieren über ein Gesetz sichtbar wird: Verweise, Lücken,
+   versteckte Annahmen, Stellen, an denen ein unbestimmter Begriff alles entscheidet.
+   Beispiel: Das Quorum des Art 44 B-VG hängt an der Zahl 183, die in der NRWO steht, nicht im B-VG.
+2. **Law as Code, wo das Recht rechnet.** Ausführbare Modelle mit bewiesenen Eigenschaften, etwa ein Steuertarif
+   mit dem Beweis, dass mehr Einkommen nie weniger netto bedeutet.
+
+Prüfen im großen Stil (Lücken und Widersprüche in ganzen Rechtsgebieten) und eine wiederverwendbare Methode
+ergeben sich nebenbei, sind aber nicht das Ziel.
+
+**Nicht-Ziele:** keine Rechtsauskunft, kein Rechner für Bürgerinnen und Bürger, kein Anspruch auf Vollständigkeit
+eines Modells.
+
+## Wann ein Modul fertig ist
+
+1. Zitierter Wortlaut aus dem RIS mit **Fassungsdatum** und eine Liste dessen, was **nicht** modelliert ist.
+2. Mindestens ein **nicht trivialer Satz**, nicht bloß das Ausrollen einer Definition.
+3. **Nicht-Leerheit:** Die Annahmen der Hauptsätze sind erfüllbar, gezeigt an einem konkreten Fall.
+4. Mindestens ein **Fall aus der Rechtsprechung** (siehe unten), mit ECLI.
+5. Ein **Befund** in zwei, drei Sätzen: Was hat das Formalisieren gezeigt? Er steht in der Tabelle der README.
+
+## Struktur
+
+```
+AustrianLawLean/
+  Grundlagen/      Gemeinsames (Betrag, Frist, Fassung), erst wenn zwei Gesetze es brauchen
+  EStG/
+    Tarif.lean
+    Absetzbetraege.lean
+    Faelle.lean    Testfälle aus der Rechtsprechung
+  ABGB/ …
+  BVG/ …
+  NRWO/ …
+```
+
+- **Ein Ordner pro Gesetz**, benannt nach der Abkürzung im RIS.
+- **Eine Datei pro Sinneinheit**, nicht pro Paragraph. Wird eine Datei zu groß, wird sie zu einem Unterordner.
+- **Verweise zwischen Gesetzen sind Imports.** Verweist das B-VG auf die NRWO, importiert `BVG/…` die Datei
+  `NRWO/…`. Ein fehlender Import ist ein fehlender Verweis.
+- Bezeichner deutsch, ohne Umlaute in Dateinamen (`Absetzbetraege.lean`).
+
+## Rechtsprechung
+
+Gerichte legen fest, wie unbestimmte Begriffe gemeint sind. Ohne sie wäre ein Modell nur unsere eigene Lesart.
+Rechtsprechung kommt an drei festen Stellen vor:
+
+1. **Als Quelle:** Im Dateikopf beim betroffenen Begriff, mit RS-Nummer und ECLI, wo ein Rechtssatz eine
+   Modellierungsentscheidung begründet.
+2. **Als Satz:** Ein Rechtssatz wird zu einem Lean-Satz, in derselben Datei wie die Regel, die er auslegt,
+   unter der Überschrift `## Rechtsprechung`, RS-Nummer im Docstring. Lässt er sich im Modell nicht beweisen,
+   ist das ein Befund und kommt auf die Liste dessen, was nicht modelliert ist.
+3. **Als Testfall:** In `<Gesetz>/Faelle.lean`. Sachverhalt hinein, das Modell muss zum Ergebnis des Gerichts
+   kommen. Die Datei gehört zur Bibliothek, die CI prüft sie mit.
+
+Auswahl: Höchstgerichte (OGH, VfGH, VwGH), im Steuerrecht auch das BFG. Zwei, drei gezielt gewählte Fälle pro
+Modul, abgefragt über die Judikatur-Schnittstelle des RIS, nicht als Massenabruf.
+
+## Grundsätze der Modellierung
+
+- **Fassung:** Jedes Modell gilt für eine Fassung, das Datum steht im Dateikopf. Jährlich angepasste Werte
+  (etwa Tarifstufen) sind Parameter, ein konkretes Jahr ist eine Instanz davon.
+- **Geld** in ganzen Cent als `Int`. `Rat` nur für Quoten und Anteile.
+- **Unbestimmte Rechtsbegriffe und Ermessen** sind Parameter und werden nicht ausdefiniert.
+- **Gemeinsame Bausteine** erst, wenn zwei Module dasselbe brauchen.
+- **Kein Mathlib**, solange es ohne geht. Lean-Core hat `Int`, `Rat`, `omega` und `grind` (lineare Arithmetik).
+  Neu bewerten, falls nichtlineare Beweise zu mühsam werden.
+
+## Reihenfolge
+
+1. **Werkzeuge:** `tools/ris.py` liefert manche Texte doppelt (Vorlesefassung, etwa bei § 33 EStG); beheben.
+   Unterbefehl `judikatur` für Rechtssätze zu einer Norm.
+2. **EStG, Tarif (§ 33 Abs 1).** Kandidaten für Sätze: Steuer null bis zum ersten Grenzbetrag, Monotonie,
+   keine Sprungstellen, Grenzsteuersatz unter 100 %.
+3. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger
+   Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
+   `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
+4. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
+5. Danach, offen: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB,
+   § 32 AVG), Eigentum ausbauen.
+6. Bestehende Module nachrüsten: Fassungsdatum, Rechtsprechung, Fallsammlung, Befund.
+
+Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),
+nur von Hand gestartet.
