@@ -103,8 +103,10 @@ der Seite [Fälle](faelle.html).
 Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente als Datenstruktur erfassen und
 zweistufig prüfen — zuerst auf Vollständigkeit der gesetzlichen Pflichtinhalte, dann auf Rechtskonformität gegen
 zwingendes Recht und OGH-Rechtsprechung. Umgesetzt sind bisher Vereinsstatuten (VerG 2002 samt vier
-OGH-Rechtssätzen) und Wohnungsmietverträge (MRG, ABGB, KSchG inkl. der 5-Jahres-Mindestbefristung für
-Unternehmer seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen). Mehr auf der Seite [Prüfungen](pruefungen.html).
+OGH-Rechtssätzen), Wohnungsmietverträge (MRG, ABGB, KSchG inkl. der 5-Jahres-Mindestbefristung für Unternehmer
+seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen) und Online-Shop-AGB (FAGG, VGG inkl. „Recht auf Reparatur“
+2026 mit 36 Monaten Gewährleistung bei Verbesserung, KSchG samt sechs OGH-Rechtssätzen). Mehr auf der Seite
+[Prüfungen](pruefungen.html).
 
 ## Was bisher erfasst ist
 

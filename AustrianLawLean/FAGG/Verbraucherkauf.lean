@@ -1,0 +1,361 @@
+/-!
+# Verbraucherkauf, Fernabsatz und Gewährleistung (FAGG, VGG, ABGB, KSchG)
+
+Fassung: RIS, geltende Fassung am 3. Dezember 2026.
+* FAGG (Gesetzesnummer `20008847`): § 11 (`NOR40162337`), § 12 (`NOR40162338`), § 14 (`NOR40245433`),
+  § 15 (`NOR40162341`), § 18 (`NOR40245435`)
+* VGG (Gesetzesnummer `20011654`): § 3 (`NOR40237864`), § 10 (`NOR40279639`, inkl. Abs 2a „Recht auf
+  Reparatur“ 2026), § 11 (`NOR40237872`), § 12 (`NOR40279640`, inkl. Abs 2a)
+* ABGB (Gesetzesnummer `10001622`): § 922 (`NOR40018128`), § 924 (`NOR40018129`), § 932 (`NOR40237219`),
+  § 933 (`NOR40237220`)
+* KSchG (Gesetzesnummer `10002462`): § 9 (`NOR40237225`)
+
+Zitate (gekürzt, vollständiger Wortlaut im RIS):
+* § 11 Abs 1 FAGG: „Der Verbraucher kann von einem Fernabsatzvertrag oder einem außerhalb von
+  Geschäftsräumen geschlossenen Vertrag binnen 14 Tagen ohne Angabe von Gründen zurücktreten.“
+* § 12 Abs 1 FAGG: „Ist der Unternehmer seiner Informationspflicht nach § 4 Abs. 1 Z 8 nicht
+  nachgekommen, so verlängert sich die in § 11 vorgesehene Rücktrittsfrist um zwölf Monate.“
+  Abs 2: Bei Nachholung innerhalb von zwölf Monaten endet die Frist 14 Tage ab Informationserhalt.
+* § 14 Abs 1 FAGG: Rückerstattung aller Zahlungen (inkl. Standard-Lieferkosten) binnen 14 Tagen
+  mit demselben Zahlungsmittel (anderes Zahlungsmittel, etwa Gutschein, nur bei ausdrücklicher
+  Vereinbarung ohne Kosten).
+* § 15 Abs 2, 4, 5 FAGG: Rücksendekosten trägt der Verbraucher nur bei vorheriger Unterrichtung;
+  ohne Belehrung nach § 4 Abs 1 Z 8 haftet der Verbraucher „in keinem Fall für einen Wertverlust der
+  Ware“; außer den gesetzlichen Zahlungen dürfen dem Verbraucher „keine sonstigen Lasten auferlegt
+  werden“.
+* § 18 FAGG: Ausnahmen vom Rücktrittsrecht (u. a. Maßanfertigung Z 3, entsiegelte Hygieneartikel
+  Z 5, entsiegelte Software Z 8, digitale Inhalte bei ausdrücklicher Zustimmung, Verlustbestätigung
+  und Bestätigung Z 11); nach Abs 4 gelten Z 1 lit a, Z 2, Z 3 und Z 5 nicht bei bestimmten
+  unerbetenen Hausbesuchen (z. B. Aufkleber, 20–7 Uhr, Sonn- oder Feiertag, Zahlung > 250 €).
+* § 3 VGG: Abweichungen zum Nachteil des Verbrauchers vor Mängelanzeige sind unwirksam.
+* § 10 VGG: Gewährleistungsfrist 2 Jahre (Abs 1); **Abs 2a (neu 2026):** „Kommt es nach § 12 Abs. 2
+  zu einer Verbesserung, um den mangelfreien Zustand der Ware herzustellen, so verlängert sich die
+  Gewährleistungsfrist einmal um ein Jahr.“ Abs 4: Verkürzung bei gebrauchten Waren auf 1 Jahr nur,
+  wenn „im Einzelnen ausgehandelt“ (bei Kfz zusätzlich > 1 Jahr seit Erstzulassung).
+* § 11 Abs 1 VGG vs. § 924 ABGB: Vermutung der Mangelhaftigkeit bei Übergabe gilt im VGG **1 Jahr**
+  (12 Monate), im ABGB (Privat- und B2B-Kauf) **6 Monate**.
+* § 12 VGG & § 932 ABGB: Primäre Behelfe (Verbesserung oder Austausch nach Wahl des Verbrauchers;
+  § 12 Abs 2a VGG: Informationspflicht über Wahlrecht und Verlängerung nach § 10 Abs 2a); sekundäre
+  Behelfe (Preisminderung oder Vertragsauflösung bei nicht geringfügigem Mangel).
+* § 933 Abs 1 und 3 ABGB: 2 Jahre beweglich, 3 Jahre unbeweglich, plus 3 Monate Verjährungsfrist.
+* § 9 KSchG: Gewährleistungsrechte des Verbrauchers können vor Kenntnis des Mangels nicht
+  ausgeschlossen oder eingeschränkt werden.
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+* **OGH RS0135514** (`5Ob168/24b`, 23.9.2025, `ECLI:AT:OGH0002:2025:RS0135514`): Ausreichende
+  vorvertragliche Kaufinformationen beseitigen das Rücktrittsrecht nach § 11 FAGG nicht.
+* **OGH RS0134625** (`3Ob191/23v`, 13.11.2023, `ECLI:AT:OGH0002:2023:RS0134625`): Das
+  Rücktrittsrecht nach § 11 Abs 1 FAGG besteht nur beim erstmaligen Vertragsabschluss, nicht bei
+  automatischer Verlängerung nach ordnungsgemäßer Information über die Kostenpflicht.
+* **OGH RS0131235** (`3Ob237/16y`, 26.1.2017, `ECLI:AT:OGH0002:2017:RS0131235`): Ein während der
+  Messedauer benützter Messestand ist ein Geschäftsraum (§ 3 Z 3 FAGG) — kein FAGG-Rücktrittsrecht.
+* **OGH RS0131792** (`8Ob122/17z`, `ECLI:AT:OGH0002:2017:RS0131792`): § 18 Abs 1 Z 1 FAGG schützt
+  den Unternehmer erst bei *vollständig* erbrachter Dienstleistung nach Zustimmung und Bestätigung.
+* **OGH RS0065562** (`ECLI:AT:OGH0002:1982:RS0065562`) und **OGH RS0122042**
+  (`ECLI:AT:OGH0002:2007:RS0122042`): § 9 KSchG ordnet die Unabdingbarkeit der
+  Verbrauchergewährleistung an und verbietet auch Umgehungen über einschränkende
+  Leistungsbeschreibungen.
+
+## Befunde
+
+* **Recht auf Reparatur (VGG § 10 Abs 2a, 2026) verlängert Gewährleistung von 24 auf 36 Monate
+  (`verbesserung_verlaengert_einmal_auf_36`):** Wählt der Verbraucher statt Austausch die
+  Verbesserung (Reparatur), verlängert sich die Gewährleistungsfrist einmalig um 12 Monate auf 3 Jahre
+  — eine zweite Reparatur verlängert sie aber nicht weiter auf 4 Jahre.
+* **Beweislast-Schere zwischen Monat 7 und 12 (`vermutungsfrist_vgg_vs_abgb`):** Im Verbraucherkauf
+  (§ 11 Abs 1 VGG) gilt die Mangelvermutung 12 Monate lang, im Privat- und B2B-Kauf (§ 924 ABGB) nur
+  6 Monate. Im 7. bis 12. Monat kehrt sich die Beweislast je nach Verkäuferstatus um.
+* **Fehlende Rücktrittsbelehrung schützt den Verbraucher dreifach (`ohne_belehrung_dreifacher_schutz`):**
+  Unterlässt der Online-Shop die Belehrung nach § 4 Abs 1 Z 8 FAGG, verlängert sich erstens die Frist
+  um 12 Monate (§ 12 Abs 1), entfallen zweitens die Rücksendekosten für den Verbraucher (§ 15 Abs 2)
+  und entfällt drittens *jede* Haftung für Wertverlust der Ware (§ 15 Abs 4 Satz 2).
+* **Gebrauchtwaren-Verkürzung nie per AGB (`gebraucht_verkuerzung_nie_in_agb`):** Eine Verkürzung
+  der Gewährleistungsfrist für gebrauchte Waren auf 1 Jahr (§ 10 Abs 4 VGG) ist in AGB ohne
+  Einzelaushandlung immer unwirksam — und bei Gebrauchtwagen, deren Erstzulassung höchstens 1 Jahr
+  zurückliegt, selbst im ausgehandelten Einzelvertrag unwirksam!
+* **Haustürgeschäft unter Druck bricht Ausnahmen (§ 18 Abs 4 FAGG, `unerbetener_besuch_bricht_ausnahme`):**
+  Bei unerbetenem Hausbesuch nach 20 Uhr, an Sonn- oder Feiertagen, trotz Aufkleber oder mit
+  Sofortzahlung > 250 € verliert der Unternehmer selbst die Ausnahmen für Maßanfertigung (Z 3) und
+  Hygieneartikel (Z 5).
+
+## Nicht modelliert
+
+* Detailregeln zu digitalen Leistungen mit fortlaufender Bereitstellung (§§ 10 Abs 2, 16–22 VGG) und
+  Aktualisierungspflicht (§ 7 VGG).
+* Allgemeine Rücktrittsrechte nach § 3 KSchG, Rücktrittsknopf-Detailtechnik und gerichtliche
+  Fristenberechnung nach Kalendertagen (§ 902 ABGB).
+* Schadenersatz statt Gewährleistung (§ 933a ABGB) und Händlerregress (§ 933b ABGB).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.FAGG.Verbraucherkauf
+
+/-! ## Rücktrittsrecht im Fernabsatz und bei Auswärtsgeschäften (§§ 11, 12, 14, 15, 18 FAGG) -/
+
+/-- Art des Vertragsabschlusses (FAGG § 11, OGH RS0131235). -/
+inductive AbschlussOrt where
+  /-- Online-Shop, Telefon, Brief (Fernabsatzvertrag). -/
+  | fernabsatz
+  /-- Außerhalb von Geschäftsräumen (z. B. Haustür, Werbefahrt). -/
+  | ausserhalbGeschaeftsraeume
+  /-- Im Geschäftslokal oder am Messestand (OGH RS0131235: kein FAGG-Rücktrittsrecht). -/
+  | geschaeftsraumOderMessestand
+  deriving DecidableEq, Repr
+
+/-- Mögliche Ausnahmetatbestände nach § 18 Abs 1 FAGG. -/
+inductive RuecktrittsAusnahme where
+  | keine
+  /-- Z 1: vollständig erbrachte Dienstleistung nach vorheriger Zustimmung & Verlustbestätigung. -/
+  | dienstleistungVollstaendig (zugestimmtUndBestaetigt : Bool)
+  /-- Z 3: Ware nach Kundenspezifikation / Maßanfertigung. -/
+  | massanfertigung
+  /-- Z 5: versiegelte Hygiene- oder Gesundheitsware nach Entfernung der Versiegelung. -/
+  | hygieneEntsiegelt
+  /-- Z 8: versiegelte Software / Ton- oder Videoaufnahmen nach Entsiegelung. -/
+  | softwareEntsiegelt
+  /-- Z 11: digitale Inhalte (Download/Stream) nach Zustimmung, Verlustbestätigung & Bestätigung. -/
+  | digitalerInhalt (voraussetzungenErfuellt : Bool)
+  deriving DecidableEq, Repr
+
+/-- Sachverhalt eines Fernabsatz- oder Auswärtsgeschäfts (§§ 11, 12, 15, 18 FAGG). -/
+structure FernabsatzKauf where
+  verbraucher : Bool
+  ort : AbschlussOrt
+  /-- OGH RS0134625: Erstabschluss (true) vs. bloße automatische Verlängerung nach Information (false). -/
+  erstabschluss : Bool
+  /-- § 18 Abs 4: Unerbetener Hausbesuch unter Druck (Aufkleber, 20–7 Uhr, Sonn- oder Feiertag oder > 250 €). -/
+  unerbetenerBesuchUnterDruck : Bool
+  ausnahme : RuecktrittsAusnahme
+  /-- § 4 Abs 1 Z 8, § 12: Wurde ordnungsgemäß über das Rücktrittsrecht belehrt? -/
+  ueberRuecktrittsrechtBelehrt : Bool
+  /-- § 15 Abs 2: Wurde der Verbraucher vorab über seine Rücksendekostenpflicht informiert? -/
+  ueberRuecksendekostenBelehrt : Bool
+  deriving DecidableEq, Repr
+
+/-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 und Abs 4 FAGG? -/
+def ausnahmeGreift (k : FernabsatzKauf) : Bool :=
+  match k.ausnahme with
+  | .keine => false
+  | .dienstleistungVollstaendig ok => ok && !k.unerbetenerBesuchUnterDruck
+  | .massanfertigung => !k.unerbetenerBesuchUnterDruck
+  | .hygieneEntsiegelt => !k.unerbetenerBesuchUnterDruck
+  | .softwareEntsiegelt => true
+  | .digitalerInhalt ok => ok
+
+/-- Besteht grundsätzlich ein FAGG-Rücktrittsrecht (§§ 11, 18 FAGG, OGH RS0131235, RS0134625)? -/
+def hatRuecktrittsrecht (k : FernabsatzKauf) : Bool :=
+  k.verbraucher &&
+  k.ort != .geschaeftsraumOderMessestand &&
+  k.erstabschluss &&
+  !ausnahmeGreift k
+
+/-- Rücktrittsfrist in Tagen (vereinfacht: 12 Monate = 365 Tage; § 11 Abs 1: 14 Tage, § 12 Abs 1:
+    +12 Monate bei fehlender Belehrung = 379 Tage; 0 wenn kein Rücktrittsrecht besteht). -/
+def ruecktrittsfristTage (k : FernabsatzKauf) : Nat :=
+  if !hatRuecktrittsrecht k then 0
+  else if k.ueberRuecktrittsrechtBelehrt then 14
+  else 365 + 14
+
+/-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)? -/
+def verbraucherTraegtRuecksendekosten (k : FernabsatzKauf) (unternehmerUebernimmt : Bool) : Bool :=
+  !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt && k.ueberRuecktrittsrechtBelehrt
+
+/-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 Satz 2 FAGG)? -/
+def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) : Bool :=
+  k.ueberRuecktrittsrechtBelehrt && ueberPruefungHinausGenutzt
+
+/-- Befund zu §§ 12 Abs 1, 15 Abs 2 und 15 Abs 4 FAGG: Unterlässt der Unternehmer die
+    Rücktrittsbelehrung, genießt der Verbraucher dreifachen Schutz: Fristverlängerung um 12 Monate
+    (379 Tage), keine Rücksendekosten und keine Wertersatzhaftung selbst bei Nutzung über die
+    Prüfung hinaus. -/
+theorem ohne_belehrung_dreifacher_schutz (k : FernabsatzKauf)
+    (hr : hatRuecktrittsrecht k = true) (hb : k.ueberRuecktrittsrechtBelehrt = false)
+    (u nutzen : Bool) :
+    ruecktrittsfristTage k = 379 ∧
+    verbraucherTraegtRuecksendekosten k u = false ∧
+    wertersatzMoeglich k nutzen = false := by
+  simp [ruecktrittsfristTage, verbraucherTraegtRuecksendekosten, wertersatzMoeglich, hr, hb]
+
+/-- Befund zu § 18 Abs 4 FAGG: Bei einem unerbetenen Hausbesuch unter Druck (etwa nach 20 Uhr oder
+    Sofortzahlung > 250 €) verliert der Unternehmer selbst die Ausnahmen für Maßanfertigung (Z 3)
+    und entsiegelte Hygieneartikel (Z 5). -/
+theorem unerbetener_besuch_bricht_ausnahme (k : FernabsatzKauf)
+    (hv : k.verbraucher = true) (ho : k.ort = .ausserhalbGeschaeftsraeume)
+    (he : k.erstabschluss = true) (hd : k.unerbetenerBesuchUnterDruck = true)
+    (ha : k.ausnahme = .massanfertigung ∨ k.ausnahme = .hygieneEntsiegelt) :
+    hatRuecktrittsrecht k = true := by
+  rcases ha with h | h <;> simp [hatRuecktrittsrecht, ausnahmeGreift, hv, ho, he, hd, h]
+
+/-- Rechtsprechung (OGH RS0131235, `ECLI:AT:OGH0002:2017:RS0131235`): Auf einem Messestand besteht
+    kein FAGG-Rücktrittsrecht. -/
+theorem messestand_kein_fagg_ruecktritt (k : FernabsatzKauf)
+    (h : k.ort = .geschaeftsraumOderMessestand) :
+    hatRuecktrittsrecht k = false := by
+  simp [hatRuecktrittsrecht, h]
+
+/-! ## Gewährleistung: VGG (inkl. Recht auf Reparatur 2026) vs. ABGB -/
+
+/-- Art der gekauften Sache (beweglich/unbeweglich, neu/gebraucht, Kfz-Erstzulassung). -/
+inductive Kaufgegenstand where
+  | beweglicheNeuware
+  | beweglicheGebrauchtware
+  | gebrauchtesKfz (monateSeitErstzulassung : Nat)
+  | unbeweglicheSache
+  deriving DecidableEq, Repr
+
+/-- Gewährleistungsfrist in Monaten nach § 10 Abs 1, 2a, 4 VGG bzw. § 933 Abs 1 ABGB.
+    `einmalVerbessert`: Gab es im Verbraucherkauf bereits eine Verbesserung nach § 12 Abs 2 VGG
+    (§ 10 Abs 2a VGG, Fassung 2026: einmalige Verlängerung um 12 Monate)? -/
+def gewaehrleistungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstand)
+    (einmalVerbessert : Bool) : Nat :=
+  let basis :=
+    match g with
+    | .unbeweglicheSache => 36
+    | _ => 24
+  if verbrauchergeschaeft && g != .unbeweglicheSache && einmalVerbessert then
+    basis + 12
+  else
+    basis
+
+/-- Vermutungsfrist (Beweislastumkehr) in Monaten: 12 Monate im Verbraucherkauf (§ 11 Abs 1 VGG)
+    vs. 6 Monate im Privat- und B2B-Kauf (§ 924 ABGB). -/
+def vermutungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstand) : Nat :=
+  if verbrauchergeschaeft && g != .unbeweglicheSache then 12 else 6
+
+/-- Ist eine vertragliche Verkürzung der Gewährleistungsfrist auf 1 Jahr (12 Monate) im
+    Verbraucherkauf zulässig (§ 10 Abs 4 VGG, § 3 VGG, § 9 KSchG)?
+    Nur bei gebrauchten Waren, nur wenn *im Einzelnen ausgehandelt* (nie per AGB!), und bei Kfz
+    zusätzlich nur, wenn mehr als 12 Monate seit Erstzulassung verstrichen sind. -/
+def verkuerzungAuf1JahrZulaessig (g : Kaufgegenstand) (imEinzelnenAusgehandelt : Bool) : Bool :=
+  if !imEinzelnenAusgehandelt then false
+  else match g with
+    | .beweglicheGebrauchtware => true
+    | .gebrauchtesKfz monate => 12 < monate
+    | _ => false
+
+/-- Befund („Recht auf Reparatur“, § 10 Abs 2a VGG, 2026): Im Verbraucherkauf beweglicher Waren
+    verlängert eine Verbesserung die Gewährleistungsfrist von 24 auf 36 Monate (aber nur einmal). -/
+theorem verbesserung_verlaengert_einmal_auf_36 :
+    gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
+    gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 ∧
+    gewaehrleistungsfristMonate false .beweglicheNeuware true = 24 := by
+  decide
+
+/-- Befund (§ 11 Abs 1 VGG vs. § 924 ABGB): Bei beweglichen Waren beträgt die Vermutungsfrist im
+    Verbraucherkauf genau das Doppelte (12 Monate) gegenüber dem Privat- oder B2B-Kauf (6 Monate). -/
+theorem vermutungsfrist_vgg_vs_abgb :
+    vermutungsfristMonate true .beweglicheNeuware = 12 ∧
+    vermutungsfristMonate false .beweglicheNeuware = 6 := by
+  decide
+
+/-- Befund (§ 10 Abs 4 VGG): In AGB (nicht im Einzelnen ausgehandelt) ist eine Verkürzung der
+    Gewährleistungsfrist auf 1 Jahr bei *keinem* Kaufgegenstand wirksam — und bei einem maximal
+    12 Monate alten Gebrauchtwagen nicht einmal im individuell ausgehandelten Einzelvertrag. -/
+theorem gebraucht_verkuerzung_nie_in_agb (g : Kaufgegenstand) :
+    verkuerzungAuf1JahrZulaessig g false = false ∧
+    verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 12) true = false ∧
+    verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 13) true = true := by
+  cases g <;> simp [verkuerzungAuf1JahrZulaessig]
+
+/-! ## Zweistufige Dokumentenprüfung: Online-Shop-AGB (FAGG, VGG, KSchG, OGH) -/
+
+/-- Strukturierte Darstellung der zentralen Klauseln von Online-Shop-AGB gegenüber Verbrauchern. -/
+structure OnlineShopAGB where
+  /-- Pflichtangabe 1 (§ 4 Abs 1 Z 8 FAGG): Enthält der Shop eine klare Rücktrittsbelehrung (14 Tage)? -/
+  hatRuecktrittsbelehrung : Bool
+  /-- Pflichtangabe 2 (§ 15 Abs 2 FAGG): Klare Information darüber, wer Rücksendekosten trägt? -/
+  regeltRuecksendekosten : Bool
+  /-- Pflichtangabe 3 (§ 12 Abs 2a VGG, 2026): Hinweis auf das Wahlrecht (Verbesserung/Austausch)
+      und die 1-Jahres-Verlängerung bei Verbesserung (§ 10 Abs 2a VGG)? -/
+  informiertUeberReparaturVerlaengerung : Bool
+  /-- Gewährte Rücktrittsfrist in Tagen (muss ≥ 14 sein, § 11 Abs 1 FAGG). -/
+  ruecktrittsfristTage : Nat
+  /-- Rückzahlungsfrist des Unternehmers in Tagen (muss ≤ 14 sein, § 14 Abs 1 FAGG). -/
+  rueckzahlungsfristTage : Nat
+  /-- Erstattet der Shop nur als Gutschein statt über dasselbe Zahlungsmittel (§ 14 Abs 1 FAGG)? -/
+  erstattungNurAlsGutschein : Bool
+  /-- Verlangt der Shop eine Bearbeitungs- oder Wiedereinlagerungsgebühr bei Rücktritt (§ 15 Abs 5)? -/
+  bearbeitungsgebuehrBeiRuecktritt : Bool
+  /-- Macht der Shop das Rücktrittsrecht von ungeöffneter Originalverpackung abhängig (unzulässig)? -/
+  originalverpackungZwingend : Bool
+  /-- Schließt der Shop die Gewährleistung aus oder verkürzt sie per AGB (z. B. auf 1 Jahr, § 3 VGG,
+      § 10 Abs 4 VGG, § 9 KSchG, OGH RS0065562)? -/
+  gewaehrleistungVerkuerztOderAusgeschlossen : Bool
+  /-- Beschränkt der Shop das Wahlrecht des Verbrauchers nach § 12 Abs 2 VGG (z. B. „nur Reparatur“)? -/
+  wahlrechtEingeschraenkt : Bool
+  /-- Schließt der Shop das Rücktrittsrecht pauschal mit der Begründung „ausreichende Produktinfos“
+      aus (OGH RS0135514)? -/
+  ruecktrittWegenProduktinfoAusgeschlossen : Bool
+  deriving DecidableEq, Repr
+
+/-- Konkreter Mangel in Online-Shop-AGB. -/
+inductive AgbMangel where
+  | fehltRuecktrittsbelehrung
+  | fehltRuecksendekostenRegelung
+  | fehltHinweisReparaturVerlaengerung
+  | ruecktrittsfristZuKurz
+  | rueckzahlungsfristZuLang
+  | gutscheinZwangUnzulaessig
+  | bearbeitungsgebuehrUnzulaessig
+  | originalverpackungUnzulaessig
+  | gewaehrleistungUnzulaessigBeschraenkt
+  | wahlrechtUnzulaessigEingeschraenkt
+  | ruecktrittAusschlussWegenInfoUnzulaessig
+  deriving DecidableEq, Repr
+
+/-- Stufe 1: Pflichtinhalte / Informationspflichten der Online-Shop-AGB. -/
+def fehlendePflichtinhalte (a : OnlineShopAGB) : List AgbMangel :=
+  (if !a.hatRuecktrittsbelehrung then [.fehltRuecktrittsbelehrung] else []) ++
+  (if !a.regeltRuecksendekosten then [.fehltRuecksendekostenRegelung] else []) ++
+  (if !a.informiertUeberReparaturVerlaengerung then [.fehltHinweisReparaturVerlaengerung] else [])
+
+/-- Stufe 2: Rechtskonformität gegen zwingendes FAGG, VGG, KSchG und OGH-Rechtsprechung. -/
+def rechtsverstoesse (a : OnlineShopAGB) : List AgbMangel :=
+  (if a.ruecktrittsfristTage < 14 then [.ruecktrittsfristZuKurz] else []) ++
+  (if 14 < a.rueckzahlungsfristTage then [.rueckzahlungsfristZuLang] else []) ++
+  (if a.erstattungNurAlsGutschein then [.gutscheinZwangUnzulaessig] else []) ++
+  (if a.bearbeitungsgebuehrBeiRuecktritt then [.bearbeitungsgebuehrUnzulaessig] else []) ++
+  (if a.originalverpackungZwingend then [.originalverpackungUnzulaessig] else []) ++
+  (if a.gewaehrleistungVerkuerztOderAusgeschlossen then [.gewaehrleistungUnzulaessigBeschraenkt] else []) ++
+  (if a.wahlrechtEingeschraenkt then [.wahlrechtUnzulaessigEingeschraenkt] else []) ++
+  (if a.ruecktrittWegenProduktinfoAusgeschlossen then [.ruecktrittAusschlussWegenInfoUnzulaessig] else [])
+
+/-- Gesamtprüfung: alle Mängel beider Stufen. -/
+def pruefeAGB (a : OnlineShopAGB) : List AgbMangel :=
+  fehlendePflichtinhalte a ++ rechtsverstoesse a
+
+/-- Sind die Online-Shop-AGB vollständig und rechtskonform? -/
+def zulaessig (a : OnlineShopAGB) : Bool :=
+  (pruefeAGB a).isEmpty
+
+/-- Rechtsprechung (OGH RS0065562, `ECLI:AT:OGH0002:1982:RS0065562` & § 3 VGG): Eine AGB-Klausel,
+    die Gewährleistungsrechte ausschließt oder verkürzt, ist nie zulässig. -/
+theorem gewaehrleistungsausschluss_nie_zulaessig (a : OnlineShopAGB)
+    (h : a.gewaehrleistungVerkuerztOderAusgeschlossen = true) :
+    .gewaehrleistungUnzulaessigBeschraenkt ∈ pruefeAGB a ∧ zulaessig a = false := by
+  have hmem : .gewaehrleistungUnzulaessigBeschraenkt ∈ pruefeAGB a := by
+    simp [pruefeAGB, rechtsverstoesse, h]
+  refine ⟨hmem, ?_⟩
+  unfold zulaessig
+  cases hp : pruefeAGB a with
+  | nil => simp [hp] at hmem
+  | cons _ _ => rfl
+
+/-- Rechtsprechung (OGH RS0135514, `ECLI:AT:OGH0002:2025:RS0135514`): Der pauschale Ausschluss des
+    Rücktrittsrechts wegen ausführlicher Produktinformationen ist nie zulässig. -/
+theorem produktinfo_schliesst_ruecktritt_nicht_aus (a : OnlineShopAGB)
+    (h : a.ruecktrittWegenProduktinfoAusgeschlossen = true) :
+    .ruecktrittAusschlussWegenInfoUnzulaessig ∈ pruefeAGB a ∧ zulaessig a = false := by
+  have hmem : .ruecktrittAusschlussWegenInfoUnzulaessig ∈ pruefeAGB a := by
+    simp [pruefeAGB, rechtsverstoesse, h]
+  refine ⟨hmem, ?_⟩
+  unfold zulaessig
+  cases hp : pruefeAGB a with
+  | nil => simp [hp] at hmem
+  | cons _ _ => rfl
+
+end AustrianLawLean.FAGG.Verbraucherkauf

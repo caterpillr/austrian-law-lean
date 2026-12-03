@@ -175,10 +175,10 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   für §§ 3, 7, 10, 15, 16, 17, 57 StGB, `StGB/Delikte.lean` für §§ 83, 84, 88, 105, 107, 125–129, 141, 142,
   146, 147 StGB samt neun OGH-Rechtssätzen, Fall 3 `Faelle/EinbruchUndNotwehr.lean` im Zusammenspiel mit
   `JGG/Strafmuendigkeit` und vier neuen Fragen).
-- **AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**
-  14-Tage-Rücktrittsrecht im Fernabsatz (samt 12-Monats-Verlängerung bei fehlender Belehrung, Ausnahmen
-  § 18 FAGG), Gewährleistungsfristen & Beweislastumkehr (1 Jahr Vermutung, 2/3 Jahre Frist, Primat
-  Verbesserung/Austausch) und **Prüfung 3: Online-Shop-AGB / Verbraucherkauf**.
+- ~~**AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**~~
+  Erledigt (`FAGG/Verbraucherkauf.lean` für FAGG §§ 11, 12, 14, 15, 18, VGG §§ 3, 10–12 inkl. „Recht auf
+  Reparatur“ 2026 § 10 Abs 2a, ABGB §§ 922, 924, 932, 933, KSchG § 9 samt sechs OGH-Rechtssätzen,
+  **Prüfung 3** `Pruefungen/OnlineShopAGB.lean`, Änderungstest 6 in `Aenderungen.lean` und vier Fragen).
 - **AP 3 — Gesetzliche Erbfolge & Pflichtteil (ABGB §§ 730–782):** Parentelsystem (1. bis 4. Linie),
   Ehegatten-Erbquote (§ 744 ABGB), Eintrittsrecht, Pflichtteil (genau die Hälfte der gesetzlichen Quote,
   exakte Bruchrechnung mit `Rat` / Kreuzmultiplikation) und Prüfungsfall (Fall 4).

@@ -55,6 +55,7 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`EheG/Ehefaehigkeit.lean`](AustrianLawLean/EheG/Ehefaehigkeit.lean) | § 1 EheG (Fassung seit 1. August 2025), § 21 Abs 2 ABGB | `minderjaehrig_nie_ehefaehig`, `ehefaehig_iff` |
 | [`EStG/Absetzbetraege.lean`](AustrianLawLean/EStG/Absetzbetraege.lean) | § 33 Abs 2, 3a, 4–8 EStG 1988 (2026 & ab 2027), Inflationsanpassungsverordnung 2027 § 3, VwGH Ro 2023/13/0017, Ra 2022/15/0057, VfGH VfSlg 19.517/2011 | `gesetzliche_reihenfolge_nie_schlechter`, `reihenfolge_spart_volles_avab`, `ab2027_verlust_einverdiener_paar`, `sechs_monate_weder_avab_noch_aeab`, `erhoehter_vab_grenzbelastung_ueber_55`, `betraege2027_nach_verordnung` |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
+| [`FAGG/Verbraucherkauf.lean`](AustrianLawLean/FAGG/Verbraucherkauf.lean) | §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ohne_belehrung_dreifacher_schutz`, `unerbetener_besuch_bricht_ausnahme`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb`, `gebraucht_verkuerzung_nie_in_agb` |
 | [`FSG/Mindestalter.lean`](AustrianLawLean/FSG/Mindestalter.lean) | §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung` |
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
@@ -80,6 +81,7 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`Faelle/EinbruchUndNotwehr.lean`](AustrianLawLean/Faelle/EinbruchUndNotwehr.lean) | Fall 3: Kellereinbruch, Notwehr und der 15-jährige Komplize (StGB & JGG) | `felix_keller_vs_wohnung`, `anna_asthenischer_exzess`, `anna_sthenischer_exzess_vorsaetzlich`, `felix_ruecktritt_freiwillig_vs_entdeckt` |
 | [`Pruefungen/Vereinsstatuten.lean`](AustrianLawLean/Pruefungen/Vereinsstatuten.lean) | Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss` |
 | [`Pruefungen/Mietvertrag.lean`](AustrianLawLean/Pruefungen/Mietvertrag.lean) | Prüfung 2: Wohnungsmietvertrag (MRG, ABGB, KSchG & OGH-Klauselkontrolle) | `muster_mietvertrag_zulaessig`, `vier_jahre_unternehmer_vs_privat`, `klassiker_ausmalen_therme_errichtungskosten` |
+| [`Pruefungen/OnlineShopAGB.lean`](AustrianLawLean/Pruefungen/OnlineShopAGB.lean) | Prüfung 3: Online-Shop-AGB (FAGG, VGG inkl. Recht auf Reparatur 2026, KSchG & OGH) | `muster_agb_zulaessig`, `gegenbeispiel_gutschein_und_gebuehr`, `gegenbeispiel_ohne_belehrung`, `gegenbeispiel_ohne_reparaturhinweis` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
@@ -155,6 +157,16 @@ Abs 2 Z 2, OGH RS0143749). Ein Einbruch in ein Kellerabteil (§ 129 Abs 1) ist e
 eine Wohnstätte (§ 129 Abs 2) bereits ein Verbrechen — was bei einem 15-Jährigen über die Anwendbarkeit des
 § 4 Abs 2 Z 2 JGG entscheidet (Fall 3). Selbst minder schwerer Raub (§ 142 Abs 2) ist immer ein Verbrechen,
 und jeder Einbruch schließt die Privilegierung als Entwendung (§ 141) vollständig aus.
+
+Befunde aus dem Verbraucherkauf, Fernabsatz und Gewährleistungsrecht (FAGG, VGG, ABGB, KSchG): Durch die
+2026er „Recht auf Reparatur“-Novelle (§ 10 Abs 2a VGG) verlängert eine Verbesserung (Reparatur) im
+Verbraucherkauf die Gewährleistungsfrist beweglicher Waren einmalig von 24 auf 36 Monate. Die
+Mangelvermutungsfrist beträgt im Verbraucherkauf 12 Monate (§ 11 Abs 1 VGG), im Privat- oder B2B-Kauf nur
+6 Monate (§ 924 ABGB). Unterlässt ein Online-Shop die Rücktrittsbelehrung, schützt das FAGG den Verbraucher
+dreifach: 12 Monate + 14 Tage Frist (§ 12 Abs 1), keine Rücksendekosten (§ 15 Abs 2) und keinerlei
+Wertersatzhaftung (§ 15 Abs 4). Eine Verkürzung auf 1 Jahr bei Gebrauchtwaren ist in AGB nie wirksam
+(§ 10 Abs 4 VGG), und bei Gebrauchtwagen mit höchstens 12 Monaten seit Erstzulassung nicht einmal im
+ausgehandelten Einzelvertrag.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 

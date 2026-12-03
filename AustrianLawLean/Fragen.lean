@@ -7,6 +7,7 @@ import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.StGB.Delikte
@@ -591,6 +592,53 @@ theorem stgb_fahrlaessige_kv_14_tage :
     StGB.Delikte.strafrahmenKv { basis with heilungsdauerTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
     StGB.Delikte.strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 :=
   StGB.Delikte.fahrlaessige_kv_14_vs_15_tage
+
+/-! ## Verbraucherkauf, Fernabsatz und Gewährleistung -/
+
+/-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht belehrt.
+    Wie lange kann ich zurücktreten — und muss ich Rücksendekosten oder Wertersatz zahlen?
+    **Antwort:** Die Frist verlängert sich um zwölf Monate auf 12 Monate + 14 Tage (§ 12 Abs 1 FAGG);
+    zudem entfallen sowohl die Rücksendekostenpflicht (§ 15 Abs 2) als auch jede Haftung für einen
+    Wertverlust der Ware (§ 15 Abs 4 Satz 2). -/
+theorem fagg_ohne_belehrung_folgen :
+    let k : FAGG.Verbraucherkauf.FernabsatzKauf :=
+      { verbraucher := true, ort := .fernabsatz, erstabschluss := true,
+        unerbetenerBesuchUnterDruck := false, ausnahme := .keine,
+        ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true }
+    FAGG.Verbraucherkauf.ruecktrittsfristTage k = 379 ∧
+    FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten k false = false ∧
+    FAGG.Verbraucherkauf.wertersatzMoeglich k true = false := by
+  decide
+
+/-- **Frage:** Mein neuer Laptop wird nach 10 Monaten defekt. Macht es für die Beweislast einen
+    Unterschied, ob ich ihn im Online-Shop oder von privat gekauft habe?
+    **Antwort:** Ja. Im Verbraucherkauf gilt die gesetzliche Mangelvermutung ein ganzes Jahr
+    (12 Monate, § 11 Abs 1 VGG), im Privat- oder B2B-Kauf nur 6 Monate (§ 924 ABGB). -/
+theorem gewaehrleistung_vermutung_12_vs_6_monate :
+    FAGG.Verbraucherkauf.vermutungsfristMonate true .beweglicheNeuware = 12 ∧
+    FAGG.Verbraucherkauf.vermutungsfristMonate false .beweglicheNeuware = 6 :=
+  FAGG.Verbraucherkauf.vermutungsfrist_vgg_vs_abgb
+
+/-- **Frage:** Ich lasse ein defektes Gerät im Rahmen der Gewährleistung reparieren statt
+    austauschen. Verlängert sich dadurch meine Gewährleistungsfrist?
+    **Antwort:** Ja, im Verbraucherkauf beweglicher Waren einmalig um ein ganzes Jahr — von 24 auf
+    36 Monate (§ 10 Abs 2a VGG, „Recht auf Reparatur“ 2026). -/
+theorem vgg_verbesserung_36_monate :
+    FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
+    FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 :=
+  ⟨FAGG.Verbraucherkauf.verbesserung_verlaengert_einmal_auf_36.1,
+   FAGG.Verbraucherkauf.verbesserung_verlaengert_einmal_auf_36.2.1⟩
+
+/-- **Frage:** Darf ein Gebrauchtwagenhändler die Gewährleistung in seinen AGB pauschal auf ein
+    Jahr verkürzen?
+    **Antwort:** Nein. Nach § 10 Abs 4 VGG muss die Verkürzung bei Gebrauchtwaren im Einzelnen
+    ausgehandelt werden (nie in AGB) — und bei Kraftfahrzeugen darf sie zudem erst greifen, wenn
+    seit der Erstzulassung mehr als ein Jahr vergangen ist. -/
+theorem gebrauchtwagen_verkuerzung_nicht_in_agb :
+    FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 24) false = false ∧
+    FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 12) true = false ∧
+    FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 13) true = true := by
+  decide
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

@@ -11,6 +11,7 @@ import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
@@ -41,3 +42,4 @@ import AustrianLawLean.Faelle.Lehrling
 import AustrianLawLean.Faelle.EinbruchUndNotwehr
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
+import AustrianLawLean.Pruefungen.OnlineShopAGB

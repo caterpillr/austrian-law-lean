@@ -380,6 +380,8 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "FSG": ["führerscheingesetz", "fsg"],
     "KJBG 1987": ["kinder- und jugendlichen-beschäftigungsgesetz", "kjbg"],
     "VStG": ["verwaltungsstrafgesetz", "vstg"],
+    "FAGG": ["fern- und auswärtsgeschäfte-gesetz", "fagg"],
+    "VGG": ["verbrauchergewährleistungsgesetz", "vgg"],
 }
 
 

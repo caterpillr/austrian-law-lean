@@ -1,6 +1,7 @@
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.EStG.Absetzbetraege
+import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Pruefungen.Mietvertrag
 
@@ -21,6 +22,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * KSchG § 6 (`NOR40274264`, ab 1. Jänner 2026)
 * EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40279911`, ab 1. Jänner 2027)
 * Inflationsanpassungsverordnung 2027 § 3 (`NOR40280617`, BGBl. II Nr. 260/2026)
+* VGG § 10 (`NOR40279639`) und § 12 (`NOR40279640`, „Recht auf Reparatur“ 2026)
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,6 +92,17 @@ theorem test_estg_2027_familienbonus_75_25 :
     EStG.Absetzbetraege.aufteilungZulaessig2027 false false .dreiViertel .einViertel = true ∧
     EStG.Absetzbetraege.fbpJahrAnteilCent false .ganz -
       EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel = 50004 := by
+  decide
+
+/-! ## VGG § 10 Abs 2a & § 12 Abs 2a („Recht auf Reparatur“ 2026) -/
+
+/-- Änderungstest 6 (VGG § 10 Abs 2a, 2026): Im Verbraucherkauf verlängert eine Verbesserung
+    (Reparatur) die Gewährleistungsfrist beweglicher Waren einmalig von 24 auf 36 Monate; im
+    Privat- oder B2B-Kauf (ABGB) bleibt es bei 24 Monaten. -/
+theorem test_vgg_2026_recht_auf_reparatur :
+    FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
+    FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 ∧
+    FAGG.Verbraucherkauf.gewaehrleistungsfristMonate false .beweglicheNeuware true = 24 := by
   decide
 
 end AustrianLawLean.Aenderungen
