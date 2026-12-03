@@ -159,8 +159,9 @@ Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lau
    selbst ein Befund. Dabei wandert die Zahl 183 aus `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
 7. **EStG, Absetzbeträge** (u. a. Familienbonus Plus nach § 33 Abs 2 und 3a).
 8. **Kleinere offene Punkte und weitere Gesetze / Dokumentenprüfungen:**
-   - **Mietvertrag-Prüfung (Prüfung 2):** MRG + ABGB + KSchG + OGH-Klauseljudikatur (Befristung/Mindestdauer,
-     Kündigungsverzicht, Betriebskosten, Erhaltungspflichten, Endrenovierung, Wertsicherung).
+   - ~~**Mietvertrag-Prüfung (Prüfung 2):**~~ Erledigt (`MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`,
+     Fragen: MRG §§ 1, 3, 16b, 21, 29, 30 inkl. 5-vs-3-Jahres-Befristung ab 2026, ABGB §§ 879, 1096, 1109,
+     KSchG § 6 inkl. Novelle 2026, sieben OGH-Rechtssätze).
    - LVwG-Wien-Erkenntnisse zum WrJSchG als Testfälle (VGW-001/047/26232/2014, VGW-001/010/10204/2015,
      VGW-001/027/14810/2015, VGW-001/101/10070/2023).
    - EStG-Progressionsvorbehalt (VwGH Ra 2024/15/0009) als Prüfstein für die Mathlib-Frage.

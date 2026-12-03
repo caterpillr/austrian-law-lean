@@ -56,6 +56,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`FSG/Mindestalter.lean`](AustrianLawLean/FSG/Mindestalter.lean) | §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung` |
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
+| [`MRG/Mietvertrag.lean`](AustrianLawLean/MRG/Mietvertrag.lean) | §§ 1, 3, 16b, 21, 29, 30 MRG, §§ 879, 1096, 1109 ABGB, § 6 KSchG, sieben OGH-Rechtssätze | `unternehmer_fuenf_jahre_privat_drei_jahre`, `zinsminderungsverzicht_immer_unwirksam`, `pauschale_ausmalpflicht_im_formblatt_nichtig`, `einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
@@ -71,6 +72,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 | [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
 | [`Pruefungen/Vereinsstatuten.lean`](AustrianLawLean/Pruefungen/Vereinsstatuten.lean) | Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss` |
+| [`Pruefungen/Mietvertrag.lean`](AustrianLawLean/Pruefungen/Mietvertrag.lean) | Prüfung 2: Wohnungsmietvertrag (MRG, ABGB, KSchG & OGH-Klauselkontrolle) | `muster_mietvertrag_zulaessig`, `vier_jahre_unternehmer_vs_privat`, `klassiker_ausmalen_therme_errichtungskosten` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
@@ -108,6 +110,13 @@ Gesetzesrecht und OGH-Rechtsprechung. Erst die Judikatur zeigt dabei verbreitete
 Mitgliederversammlung kann nicht Schlichtungseinrichtung sein (OGH RS0134379), eine einseitige Bestellung der
 Schlichter durch den Obmann ist nach Art 6 EMRK nichtig (RS0094154), und eine bloße Statutenklausel schließt
 den ordentlichen Rechtsweg nicht aus (RS0121457).
+
+Befunde aus der Mietvertrags-Prüfung (MRG, ABGB, KSchG, OGH): Seit 1. Jänner 2026 unterscheidet § 29 Abs 1 Z 3
+lit b MRG nach dem Vermieter: Bei Unternehmern gilt eine Mindestbefristung von 5 Jahren (60 Monate), bei
+privaten Vermietern weiterhin 3 Jahre (36 Monate) — ein 4-Jahres-Vertrag wird beim Unternehmer kraft Gesetzes
+unbefristet. Die Zweimonatsregel des § 6 Abs 2 Z 4 KSchG gilt für Mietverträge als Dauerschuldverhältnisse nicht
+mehr (OGH RS0135478 und Novelle 2026), wohl aber das Gebot zweiseitiger Wertsicherung (§ 6 Abs 1 Z 5 KSchG,
+RS0115215) sowie die OGH-Klauselgrenzen zu Ausmalpflicht, Thermenerhaltung und Vertragserrichtungskosten.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 

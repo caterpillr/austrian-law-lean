@@ -166,6 +166,7 @@ def sammlung_md(hat_docs: bool, ordner: str, nach_abschnitt: str) -> str:
     for datei in sorted((ROOT / "AustrianLawLean" / ordner).glob("*.lean")):
         quelle = datei.read_text(encoding="utf-8")
         kopf = re.search(r"/-!(.*?)-/", quelle, re.S).group(1).strip()
+        sort_key = kopf.splitlines()[0] if kopf else datei.name
         kopf = re.sub(r"^(#+) ", r"#\1 ", kopf, flags=re.M)
         kopf = re.sub(r"^Keine Rechtsauskunft\. Siehe README\.$", "", kopf, flags=re.M).strip()
         quelltext = f"{REPO}/blob/main/{datei.relative_to(ROOT).as_posix()}"
@@ -174,8 +175,8 @@ def sammlung_md(hat_docs: bool, ordner: str, nach_abschnitt: str) -> str:
                   "</p>\n</div>\n\n")
         m = re.search(rf"^### {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^### )", kopf, re.S | re.M)
         kopf = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
-        teile.append(kopf)
-    return "\n\n".join(teile)
+        teile.append((sort_key, kopf))
+    return "\n\n".join(kopf for _, kopf in sorted(teile, key=lambda x: x[0]))
 
 
 def faelle_md(hat_docs: bool) -> str:

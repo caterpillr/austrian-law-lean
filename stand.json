@@ -871,6 +871,116 @@
         "AustrianLawLean/VerG/Statuten.lean",
         "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
       ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40105099",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40167127",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "NOR40118719",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40008322",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40273695",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40026135",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40274264",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "879",
+      "dokumentnummer": "NOR12018602",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1096",
+      "dokumentnummer": "NOR12018825",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1109",
+      "dokumentnummer": "NOR12018838",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -964,6 +1074,42 @@
       "dateien": [
         "AustrianLawLean/VerG/Statuten.lean",
         "AustrianLawLean/Pruefungen/Vereinsstatuten.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "MRG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "KSchG §6 Abs2 Z4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "MRG §3 Abs2 Z2a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "MRG §16b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
       ],
       "gesichtet": []
     }

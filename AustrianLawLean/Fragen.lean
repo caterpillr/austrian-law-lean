@@ -1,5 +1,6 @@
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.BVG.Kompetenz
@@ -397,6 +398,38 @@ theorem verein_rechtsweg_vier_vs_sechs_monate :
     VerG.Statuten.rechtswegOffen 4 false = false ∧
     VerG.Statuten.rechtswegOffen 6 false = true := by
   decide
+
+/-! ## Mietrecht -/
+
+/-- **Frage:** Eine gewerbliche Vermieterin befristet eine Altbauwohnung im Jahr 2026 auf vier Jahre
+    (48 Monate). Ist diese Befristung wirksam?
+    **Antwort:** Nein. Seit 1. Jänner 2026 verlangt § 29 Abs 1 Z 3 lit b MRG bei einem
+    Unternehmer-Vermieter mindestens fünf Jahre (60 Monate); die Befristung ist zu kurz, und der
+    Vertrag gilt als unbefristet (§ 29 Abs 3 lit a). Bei einem privaten Vermieter reichen weiterhin
+    drei Jahre (36 Monate). -/
+theorem miete_vier_jahre_unternehmer_vs_privat :
+    MRG.Mietvertrag.mindestbefristungMonate true = 60 ∧
+    MRG.Mietvertrag.mindestbefristungMonate false = 36 := by
+  decide
+
+/-- **Frage:** Kann ein Vermieter im Mietvertrag wirksam vereinbaren, dass der Mieter bei Mängeln
+    der Wohnung im Voraus auf eine Mietzinsminderung verzichtet — wenigstens im Einfamilienhaus
+    außerhalb des MRG?
+    **Antwort:** Nein, in keinem Anwendungsbereich. § 1096 Abs 1 Satz 3 ABGB verbietet den
+    Vorausverzicht auf die Zinsminderung bei der Miete unbeweglicher Sachen zwingend. -/
+theorem miete_kein_zinsminderungsverzicht (v : MRG.Mietvertrag.Wohnungsmietvertrag)
+    (h : v.verzichtAufZinsminderung = true) : MRG.Mietvertrag.zulaessig v = false :=
+  (MRG.Mietvertrag.zinsminderungsverzicht_immer_unwirksam v h).2
+
+/-- **Frage:** Darf ein Unternehmer-Vermieter im Verbrauchermietvertrag eine Wertsicherungsklausel
+    vereinbaren, die den Mietzins bei steigender Inflation erhöht, bei sinkender Inflation aber nie
+    senkt?
+    **Antwort:** Nein. Eine einseitige Entgeltänderungsklausel ohne Senkungspflicht ist nach
+    § 6 Abs 1 Z 5 KSchG (OGH RS0115215) im Verbrauchergeschäft unwirksam. -/
+theorem miete_keine_einseitige_wertsicherung (v : MRG.Mietvertrag.Wohnungsmietvertrag)
+    (hu : v.vermieterUnternehmer = true) (hv : v.mieterVerbraucher = true)
+    (hw : v.wertsicherung = .nurNachOben) : MRG.Mietvertrag.zulaessig v = false :=
+  (MRG.Mietvertrag.einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam v hu hv hw).2
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

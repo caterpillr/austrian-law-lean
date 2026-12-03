@@ -14,6 +14,7 @@ import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.NOeJG.Querschnitt
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.OoeJSchG.Querschnitt
@@ -33,3 +34,4 @@ import AustrianLawLean.Fragen
 import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
 import AustrianLawLean.Pruefungen.Vereinsstatuten
+import AustrianLawLean.Pruefungen.Mietvertrag
