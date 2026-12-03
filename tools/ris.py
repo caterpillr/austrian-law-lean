@@ -15,6 +15,10 @@ Rechtsprechung zu einer Norm (Rechtssätze und Entscheidungstexte):
     python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
     python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh --anzahl 20
 
+Neue Bundesgesetze und Novellen im BGBl (Arbeitspaket-Vorschläge):
+    python3 tools/ris.py aenderungen --tage 30
+    python3 tools/ris.py aenderungen --seit 2026-10-01 --teil alle --pakete
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), https://www.ris.bka.gv.at,
 Lizenz CC BY 4.0. Die OGD-Daten sind nicht die authentische Fassung; authentisch ist das
 Bundesgesetzblatt. Bitte sparsam abfragen (siehe OGD-FAQ des RIS): Jede Suche ist eine Abfrage,
@@ -129,7 +133,7 @@ def bezeichnung(d: dict) -> str:
 
 def norm_nummer(s: str) -> str:
     """„§ 11a“ → „11a“, „Art. 44“ → „44“: zum genauen Vergleich (die Suche nach 33 liefert auch 33a)."""
-    return re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(§|art\.?|artikel)", "", s.strip().lower()))
+    return re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(§|artikel|art\.?)", "", s.strip().lower()))
 
 
 def alle_seiten(endpunkt: str, params: dict) -> list[dict]:
@@ -358,7 +362,151 @@ def stand(pfad: str, speichern: bool) -> int:
     return 0
 
 
+# --- Neue Gesetze und Änderungen im Bundesgesetzblatt (BgblAuth) ------------------------------
+
+# Kurztitel-Synonyme, damit Novellen im BGBl zuverlässig modellierten Gesetzen zugeordnet werden.
+GESETZ_SYNONYME: dict[str, list[str]] = {
+    "ABGB": ["allgemeines bürgerliches gesetzbuch", "abgb"],
+    "B-VG": ["bundes-verfassungsgesetz", "b-vg"],
+    "EStG 1988": ["einkommensteuergesetz", "estg"],
+    "NRWO": ["nationalrats-wahlordnung", "nrwo"],
+    "MRG": ["mietrechtsgesetz", "mrg"],
+    "KSchG": ["konsumentenschutzgesetz", "kschg"],
+    "WEG 2002": ["wohnungseigentumsgesetz", "weg 2002"],
+    "VerG 2002": ["vereinsgesetz", "verg"],
+    "EheG": ["ehegesetz", "eheg"],
+    "JGG 1988": ["jugendgerichtsgesetz", "jgg"],
+    "StGB": ["strafgesetzbuch", "stgb"],
+    "FSG": ["führerscheingesetz", "fsg"],
+    "KJBG 1987": ["kinder- und jugendlichen-beschäftigungsgesetz", "kjbg"],
+    "VStG": ["verwaltungsstrafgesetz", "vstg"],
+}
+
+
+def klassifiziere_bgbl(docs: list[dict], cfg: dict, teil: str = "1") -> list[dict]:
+    """Filtert BGBl-Dokumente nach Teil und ordnet sie als Aktualisierung oder Ergänzung ein."""
+    erlaubt = {"1": {"Teil1"}, "2": {"Teil2"}, "3": {"Teil3"}, "alle": {"Teil1", "Teil2", "Teil3"}}[teil]
+    modelliert: dict[str, list[str]] = {}
+    for n in cfg.get("normen", []):
+        if n.get("land"):
+            continue
+        kurz = n["kurz"]
+        modelliert.setdefault(kurz, [])
+        for d in n.get("dateien", []):
+            if d not in modelliert[kurz]:
+                modelliert[kurz].append(d)
+
+    ergebnis: list[dict] = []
+    for d in docs:
+        br = d["Data"]["Metadaten"].get("Bundesrecht", {})
+        bg = br.get("BgblAuth", {})
+        if bg.get("Teil") not in erlaubt:
+            continue
+        kurztitel = br.get("Kurztitel") or ""
+        titel = br.get("Titel") or kurztitel
+        suchtext = f"{kurztitel} {titel}".lower()
+        betroffene_gesetze: list[str] = []
+        betroffene_dateien: list[str] = []
+        for kurz, dateien in modelliert.items():
+            schluessel = GESETZ_SYNONYME.get(kurz, [kurz.lower()])
+            if any(re.search(rf"(?<![a-zäöüß]){re.escape(s)}(?![a-zäöüß])", suchtext) for s in schluessel):
+                betroffene_gesetze.append(kurz)
+                for df in dateien:
+                    if df not in betroffene_dateien:
+                        betroffene_dateien.append(df)
+        ist_novelle = any(w in suchtext for w in ("änderung", "aufhebung", "novelle", "anpassung"))
+        art = "aktualisierung" if betroffene_gesetze else ("novelle_unmodelliert" if ist_novelle else "neues_gesetz")
+        ergebnis.append({
+            "art": art,
+            "teil": bg.get("Teil", ""),
+            "bgbl": bg.get("Bgblnummer", ""),
+            "datum": bg.get("Ausgabedatum", ""),
+            "typ": bg.get("Typ", ""),
+            "kurztitel": kurztitel or titel[:120],
+            "titel": titel,
+            "eli": br.get("Eli") or d["Data"]["Metadaten"].get("Allgemein", {}).get("DokumentUrl", ""),
+            "betrifft": betroffene_gesetze,
+            "dateien": betroffene_dateien,
+        })
+    return ergebnis
+
+
+def aenderungen(pfad: str, seit: str | None, tage: int | None, teil: str, pakete: bool, als_json: bool) -> int:
+    with open(pfad, encoding="utf-8") as f:
+        cfg = json.load(f)
+    heute = datetime.date.today()
+    if seit:
+        von = seit
+    elif tage is not None:
+        von = (heute - datetime.timedelta(days=tage)).isoformat()
+    else:
+        von = cfg["stand"]
+
+    docs = alle_seiten("Bundesrecht", {"Applikation": "BgblAuth", "Kundmachungsdatum.Von": von})
+    eintraege = klassifiziere_bgbl(docs, cfg, teil=teil)
+
+    if als_json:
+        print(json.dumps({"seit": von, "teil": teil, "anzahl": len(eintraege), "eintraege": eintraege},
+                         ensure_ascii=False, indent=2))
+        return 0
+
+    akt = [e for e in eintraege if e["art"] == "aktualisierung"]
+    neu = [e for e in eintraege if e["art"] == "neues_gesetz"]
+    nov = [e for e in eintraege if e["art"] == "novelle_unmodelliert"]
+
+    if pakete:
+        print(f"# Arbeitspaket-Vorschläge aus BGBl (seit {von}, Teil: {teil})\n")
+        if akt:
+            print("## Aktualisierung bestehender Module\n")
+            for e in akt:
+                print(f"- **[AKTUALISIERUNG] {e['bgbl']} ({e['datum']})**: {e['kurztitel']}")
+                print(f"  - Betrifft: {', '.join(e['betrifft'])} ({', '.join(e['dateien'])})")
+                print(f"  - Quelle: {e['eli']}")
+                print("  - Aufgaben: Fassung prüfen, Modell und `stand.json` aktualisieren, "
+                      "Änderungstest in `AustrianLawLean/Aenderungen.lean` ergänzen.")
+            print()
+        if neu:
+            print("## Neue Bundesgesetze (Kandidaten für Ergänzung)\n")
+            for e in neu:
+                print(f"- **[NEU] {e['bgbl']} ({e['datum']})**: {e['kurztitel']}")
+                print(f"  - Quelle: {e['eli']}")
+            print()
+        if nov:
+            print("## Novellen noch nicht modellierter Gesetze\n")
+            for e in nov:
+                print(f"- **[NOVELLE] {e['bgbl']} ({e['datum']})**: {e['kurztitel']}")
+                print(f"  - Quelle: {e['eli']}")
+            print()
+        if not eintraege:
+            print("Keine Kundmachungen im Zeitraum gefunden.")
+        return 0
+
+    print(f"BGBl seit {von} (Teil: {teil}): {len(eintraege)} Treffer "
+          f"({len(akt)} Aktualisierung, {len(neu)} neues Gesetz, {len(nov)} sonstige Novelle)\n")
+    for e in eintraege:
+        tag = {"aktualisierung": "AKT ", "neues_gesetz": "NEU ", "novelle_unmodelliert": "NOV "}[e["art"]]
+        print(f"  {tag} {e['datum']}  {e['bgbl']:22}  {e['kurztitel']}")
+        if e["betrifft"]:
+            print(f"       -> betrifft {', '.join(e['betrifft'])}: {', '.join(e['dateien'])}")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["aenderungen"]:
+        p = argparse.ArgumentParser(
+            prog="ris.py aenderungen",
+            description="Sucht im BGBl (BgblAuth) nach neuen Gesetzen und Novellen für Arbeitspakete",
+        )
+        p.add_argument("--datei", default="stand.json")
+        p.add_argument("--seit", help="Kundmachungsdatum ab (JJJJ-MM-TT; Standard: stand aus stand.json)")
+        p.add_argument("--tage", type=int, help="statt --seit: letzte N Tage ab heute")
+        p.add_argument("--teil", choices=["1", "2", "3", "alle"], default="1",
+                       help="BGBl-Teil: 1 (Gesetze, Standard), 2 (Verordnungen), 3 (Staatsverträge) oder alle")
+        p.add_argument("--pakete", action="store_true", help="als Markdown-Arbeitspakete ausgeben")
+        p.add_argument("--json", dest="als_json", action="store_true", help="als JSON ausgeben")
+        a = p.parse_args(argv[1:])
+        return aenderungen(a.datei, a.seit, a.tage, a.teil, a.pakete, a.als_json)
+
     if argv[:1] == ["stand"]:
         p = argparse.ArgumentParser(prog="ris.py stand",
                                     description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung")

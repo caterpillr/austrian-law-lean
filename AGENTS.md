@@ -1,0 +1,108 @@
+# AGENTS.md — Arbeitsweise und Regeln für Agenten in `austrian-law-lean`
+
+Dieses Dokument legt verbindlich fest, wie autonome Agenten dieses Repository weiterentwickeln,
+neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jede Änderung prüfen.
+
+## 1. Vision und Priorisierung
+
+* **Leuchtturm-Ziel (Stretch Goal):** Langfristig 100 % der österreichischen Gesetze (Bundes- und
+  Landesrecht) in Lean 4 formalisieren — nicht als reine Abschrift, sondern samt bewiesener
+  Eigenschaften, Beispielfragen (`Fragen.lean`), Prüfungsfällen über mehrere Gesetze (`Faelle/`),
+  Dokumenten- und Vertragsprüfungen (`Pruefungen/`) sowie laufender Aktualisierung gegen das RIS.
+* **Priorisierung von innen nach außen (Ringe):**
+  1. **Ring 1 — Alltag natürlicher Personen (höchste Priorität):** Gesetze, mit denen Menschen im
+     Alltag unmittelbar zu tun haben — Eigentum, Geschäftsfähigkeit, Altersgrenzen, Jugendschutz,
+     Vereinsrecht, Wohnen/Miete, Einkommensteuer, Wahlrecht, **Strafrecht (allgemeine Lehren &
+     Alltagsdelikte)**, **Verbraucherrecht/Kauf/Gewährleistung/Fernabsatz**, **Erbrecht & Familie**,
+     **Arbeitsrecht (Arbeitnehmer)**, **Straßenverkehr & Kfz (StVO, FSG, KFG, KHVG)**, Nachbar- und
+     Miteigentumsrecht.
+  2. **Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem:** Verwaltungsverfahren (AVG,
+     VStG), Grundrechte (StGG, EMRK), Sozial- und Arbeitslosenversicherung (ASVG, AlVG),
+     Datenschutz (DSG/DSGVO), Melde- und Staatsbürgerschaftsrecht.
+  3. **Ring 3 — Juristische Personen, Unternehmen und Wirtschaftsrecht:** UGB, GmbHG, FlexKapGG,
+     AktG, KStG, UStG, Insolvenzordnung (IO, inkl. Privatkonkurs), Arbeitsverfassungsrecht,
+     Wettbewerbs- und Immaterialgüterrecht.
+* **Keine Rechtsauskunft:** Jede Datei weist ausdrücklich darauf hin („Keine Rechtsauskunft. Siehe
+  README.“).
+
+## 2. Wie neue Arbeitspakete (Milestones) definiert werden
+
+Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüft werden:
+
+### Quelle A: Aktualisierungs- und Änderungs-Check (immer zuerst!)
+
+1. `python3 tools/ris.py stand` ausführen → meldet neue geltende Fassungen, angekündigte künftige
+   Fassungen, geänderte Paragraphen in `abdeckung`-Gesetzen und neue/geänderte Höchstgerichts-
+   Rechtsprechung.
+2. `python3 tools/ris.py aenderungen --tage 30 --pakete` (bzw. `--seit <stand>` und ggf. `--teil alle`
+   für Verordnungen wie Inflationsanpassung) ausführen → meldet neue BGBl.-Kundmachungen und
+   ordnet sie automatisch in:
+   * **`[AKTUALISIERUNG]`** (betrifft bereits modellierte Gesetze) → hat Vorrang vor neuen Modulen!
+   * **`[NEU]` / `[NOVELLE]`** (neue Gesetze oder Novellen unmodellierter Materien) → wird nach
+     Ring-Priorität bewertet und bei hoher Alltagsrelevanz in `PLAN.md` eingereiht.
+3. Jedes **Aktualisierungs-Arbeitspaket** umfasst zwingend:
+   * RIS-Text der neuen Fassung abrufen, Änderungen in das Lean-Modell einpflegen, `stand.json`
+     aktualisieren (`dokumentnummer` / `bekannt` / `notiz`).
+   * **Änderungstest** in `AustrianLawLean/Aenderungen.lean` (Vorher/Nachher- oder Grenzfall-Satz),
+     damit die Gesetzesänderung dauerhaft von CI und Lean-Kernel abgesichert ist.
+
+### Quelle B: Roadmap-Arbeitspakete (in `PLAN.md`)
+
+Ein fachliches Arbeitspaket (Milestone) wird so geschnitten, dass es **in sich abgeschlossen,
+prüfbar und aussagekräftig** ist:
+
+1. **Abgrenzung:** Ein Gesetz oder ein eng zusammengehöriges Themenpaket (z. B. „StGB: Notwehr,
+   Versuch, Verjährung & Eigentums-/Körperverletzungsdelikte“ oder „FAGG & Gewährleistung +
+   Dokumentenprüfung Online-AGB“).
+2. **Mindestumfang eines fertigen Pakets:**
+   * Mindestens ein neues oder substanziell ausgebautes Modul mit wortgetreu aus dem RIS
+     verifizierten Zitaten, Fassungsdatum, Dokumentnummern (`NOR…`/`L??…`), `## Rechtsprechung`
+     (mit RS-Nummer / ECLI), `## Befunde` und `## Nicht modelliert`.
+   * Mindestens ein **nicht-trivialer Satz** (kein reines Ausrollen einer Definition) + mindestens
+     ein **Nicht-Leerheits-Beispiel** + mindestens ein **Rechtsprechungssatz** (mit ECLI).
+   * Passende Fragen in `AustrianLawLean/Fragen.lean` (2–4 prägnante Alltagsfragen).
+   * Wo sinnvoll: ein mehrgesetzlicher Prüfungsfall in `AustrianLawLean/Faelle/` oder eine
+     zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
+     `AustrianLawLean/Pruefungen/`.
+   * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
+     `README.md`, `PLAN.md` und `site/start.md`.
+
+## 3. Verbindliche Arbeitsweise pro Arbeitspaket
+
+1. **Erst im RIS prüfen, nie aus dem Gedächtnis:**
+   * Bundesrecht: `python3 tools/ris.py "<Gesetzestitel>" § <Nr>` (ggf. `--datum YYYY-MM-DD`).
+   * Landesrecht: `python3 tools/ris.py "<Titel>" § <Nr> --land <Bundesland>`.
+   * Ganzes Gesetz: `python3 tools/ris.py gesetz "<Titel>" [--land <Land>]`.
+   * Rechtsprechung: `python3 tools/ris.py judikatur "<Norm>" [--gericht Justiz|Vwgh|Vfgh|Lvwg] --text`.
+   * **Sparsam abfragen** (1–2 Aufrufe pro Norm, keine Massenabrufe; OGD-FAQ des RIS beachten).
+2. **Modellierungsregeln in Lean 4:**
+   * Reiner **Lean-4-Core ohne Mathlib** (`lean-toolchain` beachten; `autoImplicit = false`,
+     `relaxedAutoImplicit = false`).
+   * **Kein `sorry`, kein `axiom`, kein `native_decide`, kein `#exit`, kein `debug.*`.**
+   * Deutsche Bezeichner und Kommentare, keine Umlaute in Dateinamen.
+   * Geld in ganzen Cent (`Int`/`Nat`), Quoten als `Rat` oder ganzzahlige Kreuzmultiplikation.
+   * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden.
+   * Gesetzesverweise sind Lean-Imports.
+   * **Bekannte Lean-4-Kniffe in diesem Repo:**
+     * Vor jedem `lake`-Aufruf `source ~/scratch/lean/env.sh` (falls `lake` nicht im `PATH`).
+     * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
+       `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
+     * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
+       von Lean-Kommentaren `/-! … -/` oder `/-- … -/` schreiben — `-/` schließt den Kommentar!
+3. **Qualitätsprüfung (Pre-Commit-Gate — alle 6 Punkte müssen grün sein):**
+   ```sh
+   source ~/scratch/lean/env.sh
+   lake build AustrianLawLean --wfail
+   verify/check_sources.sh
+   lake env lean verify/Axioms.lean
+   python3 verify/test_ris.py
+   python3 tools/ris.py stand          # muss "0 offen." melden
+   uv run --no-project --with markdown==3.7 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
+   ```
+4. **Commit & Push:**
+   * Aussagekräftige deutsche Commit-Nachricht (was formalisiert, welche Befunde, welche Prüfungen)
+     mit `Co-Authored-By`-Zeile.
+   * Nach vollständig bestandenem Pre-Commit-Gate am Ende eines abgeschlossenen Arbeitspakets darf
+     direkt nach `origin/main` gepusht werden (vom Projektinhaber freigegeben).
+   * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
+     `markdown` ausschließlich `uv run --no-project --with …` verwenden.

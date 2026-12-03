@@ -40,7 +40,8 @@ Grenzen, die bewusst in Kauf genommen werden: Unbestimmte Rechtsbegriffe („ang
 Ermessen und Auslegung durch Gerichte lassen sich nicht ausdefinieren. Sie werden, wo nötig, als Parameter
 modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung angewiesen ist.
 
-Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.md).
+Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweise für Agenten in
+[AGENTS.md](AGENTS.md).
 
 ## Inhalt
 
@@ -70,6 +71,7 @@ Ziele, Struktur und Reihenfolge der nächsten Schritte stehen in [PLAN.md](PLAN.
 | [`BgldJSchG/`](AustrianLawLean/BgldJSchG/Querschnitt.lean), [`KJSG/`](AustrianLawLean/KJSG/Querschnitt.lean), [`NOeJG/`](AustrianLawLean/NOeJG/Querschnitt.lean), [`OoeJSchG/`](AustrianLawLean/OoeJSchG/Querschnitt.lean), [`SJG/`](AustrianLawLean/SJG/Querschnitt.lean), [`StJG/`](AustrianLawLean/StJG/Querschnitt.lean), [`TJG/`](AustrianLawLean/TJG/Querschnitt.lean), [`VbgKJG/`](AustrianLawLean/VbgKJG/Querschnitt.lean) | Jugendschutzgesetze der acht übrigen Bundesländer (Querschnitt: Ausgehzeiten, Alkohol, Tabak) | `promille_grenze_ab_16` (Ktn), `strenger_als_23_und_1` (OÖ), `kinder_unter_12_bis_21_uhr` (Sbg), `jugendorg_ab_16` (Vbg) |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
+| [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_estg_2027_familienbonus_75_25` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 | [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
@@ -152,6 +154,7 @@ Nur Lean-Core, ohne Mathlib. Die Lean-Version steht in [`lean-toolchain`](lean-t
 lake build AustrianLawLean --wfail   # jede Warnung, auch `sorry`, lässt den Build scheitern
 verify/check_sources.sh              # jede Datei importiert, kein Umgehen des Kernels
 lake env lean verify/Axioms.lean     # nur die drei Standardaxiome propext, Classical.choice, Quot.sound
+python3 verify/test_ris.py           # Offline-Tests für tools/ris.py und stand.json
 ```
 
 Die CI ([`.github/workflows/lean.yml`](.github/workflows/lean.yml)) führt alle drei bei jedem Push aus.
@@ -180,7 +183,9 @@ python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh
 
 Ist das Modell noch aktuell? [`stand.json`](stand.json) hält fest, welche Fassungen wir zitieren und bis wann
 alles aufgearbeitet ist. `python3 tools/ris.py stand` meldet neue und schon angekündigte Fassungen sowie neue
-Rechtsprechung (Ablauf in [PLAN.md](PLAN.md), Abschnitt Aktualität).
+Rechtsprechung, und `python3 tools/ris.py aenderungen --tage 30 --pakete` sucht im Bundesgesetzblatt (`BgblAuth`)
+nach neuen Bundesgesetzen und Novellen für künftige Arbeitspakete (Ablauf in [PLAN.md](PLAN.md) und
+[AGENTS.md](AGENTS.md)).
 
 Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu melden (siehe OGD-FAQ unten).
 

@@ -124,6 +124,13 @@ Abgleich: `python3 tools/ris.py stand` meldet
 Pro Norm sind das eine bis zwei Abfragen, kein Massenabruf. Mit `--speichern` landet das Ergebnis in
 `stand.json`; ist nichts offen, rückt `stand` auf heute vor.
 
+Zusätzlich sucht `python3 tools/ris.py aenderungen --tage 30 --pakete` im Bundesgesetzblatt (`BgblAuth`) nach
+neuen Bundesgesetzen und Novellen und ordnet sie direkt als Aktualisierungs- oder Ergänzungs-Arbeitspakete ein.
+Jede eingepflegte Gesetzesänderung erhält einen Vorher/Nachher- oder Grenzfall-Test in
+[`AustrianLawLean/Aenderungen.lean`](AustrianLawLean/Aenderungen.lean); die Werkzeug- und
+`stand.json`-Konsistenz prüft `python3 verify/test_ris.py`. Regeln für autonome Agenten stehen in
+[`AGENTS.md`](AGENTS.md).
+
 Aufarbeiten heißt: die Änderung lesen, das Modell anpassen oder begründen, warum es unberührt bleibt, dann
 die neue Dokumentnummer als `dokumentnummer` (Modell zitiert sie) oder unter `bekannt` (gesichtet, Modell
 unberührt) eintragen, gesichtete Rechtsprechung mit ihrem Schlüssel unter `gesichtet`. Dann erneut
@@ -135,50 +142,78 @@ Neue Bestimmungen in einem Gesetz, die wir noch nicht modellieren, erfasst der A
 
 Der Abgleich läuft von Hand, vorläufig nicht automatisiert (kein geplanter Lauf, keine Issues).
 
-## Reihenfolge
+## Reihenfolge und Langfrist-Plan (Ringe bis zum Leuchtturm-Ziel 100 %)
 
-1. ~~**Werkzeuge:** `tools/ris.py` ohne Doppeltext (Vorlesefassung), Unterbefehl `judikatur`.~~ Erledigt.
-2. ~~**EStG, Tarif (§ 33 Abs 1).**~~ Erledigt bis auf die Rechtsprechung als Satz: Der Progressionsvorbehalt
-   (VwGH Ra 2024/15/0009) braucht die Progression des Durchschnittssteuersatzes. Das ist nichtlinear und
-   ohne Mathlib mühsamer; Prüfstein für die Mathlib-Frage.
-3. ~~**Altersgrenzen im Bundesrecht**~~: Erledigt (`Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit`
-   inkl. § 171, `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
-   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fragen, Fall 2 `Faelle/Lehrling.lean`).
-4. ~~**Jugendschutz (Querschnitt der anderen acht Länder).**~~ Erledigt: ~~Wien (WrJSchG 2002)~~ vollständig
-   (alle 17 Bestimmungen), die übrigen acht Länder (`BgldJSchG`, `KJSG`, `NOeJG`, `OoeJSchG`, `SJG`, `StJG`,
-   `TJG`, `VbgKJG`) im Querschnitt für Ausgehzeiten, Alkohol und Tabak (übrige Bestimmungen in `stand.json`
-   als `offen`), gemeinsame Begriffe in `Grundlagen/Jugendschutz.lean`, Ländervergleich-Sätze in
-   `Jugendschutz.lean` und Fragen. Volle Abdeckung je Land (Strafen, Medien, Glücksspiel) später.
-5. ~~**Vereinsgesetz 2002 (VerG) und Dokumentenprüfung (Prüfung 1: Vereinsstatuten).**~~ Erledigt:
-   `VerG/Statuten.lean` (§§ 1, 3, 4, 5, 6, 8, 21 VerG + vier OGH-Rechtssätze), `Pruefungen/Vereinsstatuten.lean`
-   (erfundene Musterstatuten + sechs Gegenbeispiele), eigene Webseite `pruefungen.html`, Abdeckung in
-   `stand.json` (Rest offen).
-6. ~~**NRWO, Mandatsverteilung**~~: Erledigt (`NRWO/Mandatsverteilung.lean` für §§ 1, 96, 97, 100, 101,
-   107 NRWO 1992 samt VfGH VfSlg 18.036/2006; `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean` hierher
-   verlagert; bewiesen sind Restmandate in jedem Landeswahlkreis, Nicht-Monotonie im 1./2. Verfahren vs.
-   Grundmandat-Monotonie, exakte Summe 183 und volle Stimmenmonotonie im D'Hondt-Verfahren).
-7. ~~**EStG, Absetzbeträge**~~: Erledigt (`EStG/Absetzbetraege.lean` für § 33 Abs 2, 3a, 4–8 EStG 1988
-   samt Fassung ab 1. Jänner 2027 `NOR40279911`, Inflationsanpassungsverordnung 2027 § 3 `NOR40280617`
-   sowie VwGH Ro 2023/13/0017, Ra 2022/15/0057 und VfGH VfSlg 19.517/2011; bewiesen sind u. a. die
-   Vorteilhaftigkeit der Abzugsreihenfolge, der 2027er 75/25-Verlust von 500,04 €, die 6-Monats-Lücke
-   zwischen AVAB und AEAB, die Grenzbelastung > 55 % im Einschleifbereich und alle 22 VO-2027-Beträge).
-8. **Kleinere offene Punkte und weitere Gesetze / Dokumentenprüfungen:**
-   - ~~**Mietvertrag-Prüfung (Prüfung 2):**~~ Erledigt (`MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`,
-     Fragen: MRG §§ 1, 3, 16b, 21, 29, 30 inkl. 5-vs-3-Jahres-Befristung ab 2026, ABGB §§ 879, 1096, 1109,
-     KSchG § 6 inkl. Novelle 2026, sieben OGH-Rechtssätze).
-   - LVwG-Wien-Erkenntnisse zum WrJSchG als Testfälle (VGW-001/047/26232/2014, VGW-001/010/10204/2015,
-     VGW-001/027/14810/2015, VGW-001/101/10070/2023).
-   - EStG-Progressionsvorbehalt (VwGH Ra 2024/15/0009) als Prüfstein für die Mathlib-Frage.
-   - Bestehende Module nachrüsten (Fassungsdatum, Rechtsprechung, Fallsammlung, Befund): `BVG/Kompetenz`,
-     `BVG/Verfassungsgesetz`, `NRWO/Wahlrecht`.
-   - Eigentum ausbauen: Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft (§ 13 Abs 2 WEG 2002: je ein
-     halber Mindestanteil, 50 : 50, Anteile als `Rat`). Schon erfasst: ~~Beschlüsse der Eigentümergemeinschaft
-     (§ 24 Abs 4 WEG 2002)~~.
-   - VerG 2002 weiter vervollständigen (Gründungsverfahren §§ 2, 11–13, große Vereine § 22, Haftung §§ 23–26).
-   - Danach: gesetzliche Erbfolge (ABGB), Gesetzgebungsverfahren (Art 42 B-VG), Fristen (§ 902 ABGB, § 32 AVG).
-9. **Fälle**, laufend: ~~Fall 1, das E-Bike der Großmutter~~ und ~~Fall 2, Lukas' Lehre und sein 16. Geburtstag~~.
-   Weitere Fälle, sobald neue Module sie tragen, etwa mit Jugendschutz-Ländervergleich, Vereinsrecht,
-   Schadenersatz, Gewährleistung oder Miteigentum.
+**Leuchtturm-Ziel (Stretch Goal):** Langfristig 100 % der österreichischen Gesetze in Lean samt
+Beispielfragen, Prüfungsfällen, Dokumentenprüfungen und laufender Aktualisierung gegen das RIS.
+**Priorisierung:** Von den alltagsnächsten Gesetzen für **natürliche Personen** (Ring 1) über
+Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsrecht** (Ring 3).
 
-Später, bei Bedarf: ein Skript, das den zitierten Wortlaut mit dem aktuellen RIS-Text vergleicht (Fassungsdrift),
-nur von Hand gestartet.
+### Bisher erledigt (Basis)
+
+1. ~~**Werkzeuge & Änderungs-Check:**~~ `tools/ris.py` (`bestimmung`, `gesetz`, `judikatur`, `stand`,
+   `aenderungen` über `BgblAuth`), Offline-Tests `verify/test_ris.py`, Änderungstests `Aenderungen.lean`,
+   Agenten-Leitfaden `AGENTS.md`.
+2. ~~**EStG (§ 33 Abs 1, 2, 3a, 4–8, § 39 Abs 3):**~~ Tarif (`EStG/Tarif.lean`) und Absetzbeträge /
+   Familienbonus Plus 2026 & 2027 (`EStG/Absetzbetraege.lean`) samt VO 2027. *(Offen: Progressionsvorbehalt
+   als Mathlib-Prüfstein.)*
+3. ~~**Altersgrenzen im Bundesrecht:**~~ `Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit` inkl. § 171,
+   `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
+   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fall 2 `Faelle/Lehrling.lean`.
+4. ~~**Jugendschutz (alle neun Bundesländer):**~~ Wien vollständig (`WrJSchG`), übrige acht Länder im
+   Querschnitt (Ausgehzeiten, Alkohol, Tabak), Ländervergleich `Jugendschutz.lean`.
+5. ~~**Vereinsgesetz 2002 & Prüfung 1 (Vereinsstatuten):**~~ `VerG/Statuten.lean`, `Pruefungen/Vereinsstatuten.lean`,
+   Webseite `pruefungen.html`.
+6. ~~**Mietrecht & Prüfung 2 (Wohnungsmietvertrag):**~~ `MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`.
+7. ~~**NRWO (Wahlrecht & Mandatsverteilung):**~~ `NRWO/Wahlrecht.lean`, `NRWO/Mandatsverteilung.lean`
+   (inkl. Verlagerung von `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean`).
+8. ~~**Eigentum & Wohnungseigentum (Einstieg):**~~ `ABGB/Eigentum.lean`, `WEG/Beschluss.lean`, Fall 1 `Faelle/EBike.lean`.
+
+### Ring 1 — Alltag natürlicher Personen (aktuelle Arbeitspakete)
+
+- **AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):** Verbrechen vs. Vergehen (§ 17 StGB),
+  Notwehr (§ 3), entschuldigender Notstand (§ 10), Versuch & Rücktritt (§§ 15–16), Verjährung (§ 57),
+  Alltagsdelikte gegen Leib/Leben und Vermögen (Körperverletzung §§ 83–88, Sachbeschädigung § 125,
+  Diebstahl/Einbruch §§ 127, 129, Raub § 142, Betrug § 146, Nötigung/gefährliche Drohung §§ 105, 107)
+  samt OGH-Rechtsprechung, strafrechtlichem Prüfungsfall (Fall 3) und Fragen.
+- **AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**
+  14-Tage-Rücktrittsrecht im Fernabsatz (samt 12-Monats-Verlängerung bei fehlender Belehrung, Ausnahmen
+  § 18 FAGG), Gewährleistungsfristen & Beweislastumkehr (1 Jahr Vermutung, 2/3 Jahre Frist, Primat
+  Verbesserung/Austausch) und **Prüfung 3: Online-Shop-AGB / Verbraucherkauf**.
+- **AP 3 — Gesetzliche Erbfolge & Pflichtteil (ABGB §§ 730–782):** Parentelsystem (1. bis 4. Linie),
+  Ehegatten-Erbquote (§ 744 ABGB), Eintrittsrecht, Pflichtteil (genau die Hälfte der gesetzlichen Quote,
+  exakte Bruchrechnung mit `Rat` / Kreuzmultiplikation) und Prüfungsfall (Fall 4).
+- **AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):** Kündigungsfristen
+  und -termine, Urlaubsanspruch (30/36 Werktage, Verjährung), Arbeitszeit- und Ruhezeitgrenzen und
+  **Prüfung 4: Arbeitsvertrag / Dienstzettel (§ 2 AVRAG)**.
+- **AP 5 — Straßenverkehr & Kfz (StVO, FSG, KFG, KHVG):** Alkoholgrenzen (0,5 ‰ vs. 0,1 ‰ bei
+  Probeführerschein/LKW), Vorrangregeln (§ 19 StVO), Geschwindigkeitsgrenzen & Führerscheinentzug
+  (§ 20 StVO, § 26 & § 30a FSG Vormerksystem), § 57a KFG („Pickerl“: 3-2-1-Regel, Toleranzfrist) und
+  Prüfungsfall im Straßenverkehr.
+- **AP 6 — Wohnen, Eigentum & Alltag vertiefen:** Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft
+  (§ 13 WEG), Nachbarrecht (§ 364 ABGB), Schadenersatz-Grundstruktur (§§ 1295 ff ABGB), MeldeG,
+  Fristenberechnung (§ 902 ABGB), sowie Vervollständigung VerG 2002 und LVwG-Wien-Testfälle zum WrJSchG.
+
+### Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem
+
+- **AP 7 — Verwaltungsverfahren & Rechtsschutz (AVG, VStG, VwGVG):** Fristen (§§ 32–33 AVG),
+  Beschwerdefristen (4 Wochen), Säumnisbeschwerde (6 Monate), Rechtsmittelbelehrung.
+- **AP 8 — Staatsorganisation & Grundrechte (B-VG Art 42 Gesetzgebungsverfahren, StGG, EMRK):**
+  Gesetzgebungsweg im Nationalrat und Bundesrat (Einspruchs-/Zustimmungsrechte), Grundrechts-Eingriffsprüfung.
+- **AP 9 — Sozialversicherung, Arbeit & Datenschutz (ASVG, AlVG, DSG/DSGVO):** Geringfügigkeitsgrenze,
+  Arbeitslosengeld-Anwartschaft, DSGVO-Betroffenenrechte und Auskunftsfristen.
+
+### Ring 3 — Juristische Personen, Unternehmen und Wirtschaftsrecht
+
+- **AP 10 — Unternehmens- und Gesellschaftsrecht (UGB, GmbHG, FlexKapGG, AktG):** Unternehmerbegriff,
+  Mängelrüge (§ 377 UGB), GmbH-/FlexKapG-Gründung (Mindeststammkapital 10 000 €, Stammeinlagen) samt
+  **Dokumentenprüfung: Gesellschaftsvertrag**.
+- **AP 11 — Unternehmenssteuern & Insolvenzrecht (KStG, UStG, IO):** Körperschaftsteuer, USt-Sätze und
+  Kleinunternehmergrenze, Privatkonkurs / Schuldenregulierungsverfahren (IO).
+
+### Querschnitt (laufend)
+
+- Bestehende ältere Module nachrüsten (`BVG/Kompetenz`, `NRWO/Wahlrecht`), EStG-Progressionsvorbehalt
+  (VwGH Ra 2024/15/0009), weitere Prüfungsfälle (`Faelle/`) und Dokumentenprüfungen (`Pruefungen/`),
+  sowie fortlaufende Aufarbeitung neuer BGBl.-Kundmachungen über `tools/ris.py aenderungen` samt
+  Änderungstests in `Aenderungen.lean`.

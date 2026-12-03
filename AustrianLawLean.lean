@@ -32,6 +32,7 @@ import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrJSchG.Strafen
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.Altersgrenzen
+import AustrianLawLean.Aenderungen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
