@@ -75,9 +75,9 @@ im Steuerrecht stützen wir uns daher auf VwGH und VfGH.
 ## Reihenfolge
 
 1. ~~**Werkzeuge:** `tools/ris.py` ohne Doppeltext (Vorlesefassung), Unterbefehl `judikatur`.~~ Erledigt.
-2. **EStG, Tarif (§ 33 Abs 1).** Kandidaten für Sätze: Steuer null bis zum ersten Grenzbetrag, Monotonie,
-   keine Sprungstellen, Grenzsteuersatz unter 100 %. Zu beachten: Im Gesetzestext stehen die Grenzbeträge der
-   geltenden Fassung; die angepassten Werte des Folgejahres stehen nur in den Anmerkungen (Verordnung nach § 33a).
+2. ~~**EStG, Tarif (§ 33 Abs 1).**~~ Erledigt bis auf die Rechtsprechung als Satz: Der Progressionsvorbehalt
+   (VwGH Ra 2024/15/0009) braucht die Progression des Durchschnittssteuersatzes. Das ist nichtlinear und
+   ohne Mathlib mühsamer; Prüfstein für die Mathlib-Frage.
 3. **NRWO, Mandatsverteilung.** Kandidaten: Die Mandate summieren sich zur Gesamtzahl; ob mehr Stimmen nie weniger
    Mandate bringen, ist offen und wäre selbst ein Befund. Dabei wandert die Zahl 183 aus
    `BVG/Verfassungsgesetz.lean` nach `NRWO/`.
