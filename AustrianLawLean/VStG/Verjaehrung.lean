@@ -1,0 +1,242 @@
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Verjährung im Verwaltungsstrafverfahren (§§ 31, 32 VStG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. VStG § 31 (`NOR40205633`), § 32 (`NOR40205634`).
+Zu § 49a Abs 6 VStG (Anonymverfügung, keine Verfolgungshandlung) siehe `VStG/Strafverfahren.lean`.
+
+Zitate:
+* **§ 31 Abs 1 VStG:** „Die Verfolgung einer Person ist unzulässig, wenn gegen sie binnen einer Frist
+  von einem Jahr keine Verfolgungshandlung (§ 32 Abs. 2) vorgenommen worden ist. Diese Frist ist von dem
+  Zeitpunkt zu berechnen, an dem die strafbare Tätigkeit abgeschlossen worden ist oder das strafbare
+  Verhalten aufgehört hat; ist der zum Tatbestand gehörende Erfolg erst später eingetreten, so läuft die
+  Frist erst von diesem Zeitpunkt.“
+* **§ 31 Abs 2 VStG:** „Die Strafbarkeit einer Verwaltungsübertretung erlischt durch Verjährung. Die
+  Verjährungsfrist beträgt drei Jahre und beginnt in dem in Abs. 1 genannten Zeitpunkt. In die
+  Verjährungsfrist werden nicht eingerechnet: 1. die Zeit, während deren nach einer gesetzlichen
+  Vorschrift die Verfolgung nicht eingeleitet oder fortgesetzt werden kann; 2. die Zeit, während deren
+  wegen der Tat gegen den Täter ein Strafverfahren bei der Staatsanwaltschaft, beim Gericht oder bei
+  einer anderen Verwaltungsbehörde geführt wird; 3. die Zeit, während deren das Verfahren bis zur
+  rechtskräftigen Entscheidung einer Vorfrage ausgesetzt ist; 4. die Zeit eines Verfahrens vor dem
+  Verwaltungsgerichtshof, vor dem Verfassungsgerichtshof oder vor dem Gerichtshof der Europäischen
+  Union.“
+* **§ 31 Abs 3 VStG:** „Eine Strafe darf nicht mehr vollstreckt werden, wenn seit ihrer rechtskräftigen
+  Verhängung drei Jahre vergangen sind. In die Verjährungsfrist werden nicht eingerechnet: 1. die Zeit
+  eines Verfahrens vor dem Verwaltungsgerichtshof, vor dem Verfassungsgerichtshof oder vor dem
+  Gerichtshof der Europäischen Union; 2. Zeiten, in denen die Strafvollstreckung unzulässig, ausgesetzt,
+  aufgeschoben oder unterbrochen war; 3. Zeiten, in denen sich der Bestrafte im Ausland aufgehalten
+  hat.“
+* **§ 32 Abs 2 VStG:** „Verfolgungshandlung ist jede von einer Behörde gegen eine bestimmte Person als
+  Beschuldigten gerichtete Amtshandlung (Ladung, Vorführungsbefehl, Vernehmung, Ersuchen um Vernehmung,
+  Beratung, Strafverfügung u. dgl.), und zwar auch dann, wenn die Behörde zu dieser Amtshandlung nicht
+  zuständig war, die Amtshandlung ihr Ziel nicht erreicht oder der Beschuldigte davon keine Kenntnis
+  erlangt hat.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten zehn gelesen) und
+`ris.py judikatur "VStG §31 Abs1" / "VStG §32 Abs2" --gericht Vwgh` (nach „Samstag“, „Feiertag“,
+„§ 33“ durchsucht: keine Aussage zur Anwendung des § 33 Abs 2 AVG auf die Verjährungsfrist gefunden).
+* **VwGH Ro 2022/02/0026 (Stammrechtssatz Ra 2016/02/0150):** „Gemäß § 31 Abs. 2 VStG […] tritt
+  Strafbarkeitsverjährung ein, wenn das Straferkenntnis bzw. das dieses bestätigende Erkenntnis des VwG
+  erst nach Ablauf von drei Jahren, gerechnet ab dem in Abs. 1 genannten Zeitpunkt (Tatzeit), erlassen
+  wird. Die Frist des § 31 Abs. 2 VStG ist nur dann gewahrt, wenn das Straferkenntnis […] innerhalb der
+  dort genannten dreijährigen Frist gegenüber dem Beschuldigten rechtswirksam erlassen wurde […]“
+  (ECLI:AT:VWGH:2025:RO2022020026.J01). Als erlassen gilt die Entscheidung des Verwaltungsgerichts,
+  wenn sie dem Beschuldigten rechtswirksam zugestellt oder mündlich verkündet wird. Das Modell prüft
+  deshalb den Tag der rechtswirksamen Zustellung (`erlassen`) gegen das Ende der drei Jahre.
+* **VwGH Ra 2026/17/0013:** Bei einem Dauerdelikt deckt die Bestrafung alle bis zur Zustellung des
+  erstinstanzlichen Straferkenntnisses gesetzten Einzeltathandlungen ab; das gilt auch bei einer
+  unbekämpft gebliebenen Strafverfügung (ECLI:AT:VWGH:2026:RA2026170013.L02). Dauerdelikte sind nicht
+  modelliert (die Tat hat einen Beginn der Frist, den der Aufrufer angibt).
+
+## Befunde
+
+* **Ein Jahr für die erste Verfolgungshandlung, drei Jahre für das Straferkenntnis
+  (`jahr_und_drei_jahre`):** Wird gegen den Täter binnen eines Jahres keine Verfolgungshandlung gesetzt,
+  ist die Verfolgung unzulässig; auch bei rechtzeitiger Verfolgungshandlung erlischt die Strafbarkeit
+  nach drei Jahren.
+* **Spätere Handlungen retten nichts (`spaetere_handlung_ohne_wirkung`).** Eine Verfolgungshandlung nach
+  Ablauf des ersten Jahres ändert nichts.
+* **Zeiten nach § 31 Abs 2 verlängern nur die drei Jahre (`hemmung_nur_dritte_frist`):** Ruhen,
+  Strafverfahren bei einer anderen Stelle, Vorfrage und Höchstgerichtsverfahren gelten nach dem
+  Wortlaut für die „Verjährungsfrist“ des Abs 2 (drei Jahre), nicht für das eine Jahr des Abs 1.
+* **Wochenende am Fristende (`fristende_samstag`):** Das eine Jahr ab dem Freitag 4. Dezember 2026 endet
+  rechnerisch am Samstag 4. Dezember 2027. Ob § 33 Abs 2 AVG die Frist auf Montag verschiebt, ist **nicht
+  geprüft**; das Modell rechnet beide Wege (Parameter `kalender`, `none` heißt ohne Verschiebung). Mit
+  Verschiebung ist das Ende nie früher (`verschiebung_nie_frueher`).
+* **Anonymverfügung und Organstrafverfügung sind keine Verfolgungshandlung
+  (`anonymverfuegung_unterbricht_nicht`),** die Strafverfügung schon.
+
+**Annahmen:** Die Zeit der Tat ist ein Datum (Tag der Tat oder später eingetretener Erfolg). Die Nichteinrechnung
+nach Abs 2 und 3 wird als Zahl von Tagen eingegeben.
+
+## Nicht modelliert
+
+* Dauerdelikte, Tatzeit bei Unterlassung, Unterbrechung durch „taugliche“ Verfolgungshandlung (eine
+  Verfolgungshandlung wirkt nur, wenn sie die Tat ausreichend konkretisiert, § 44a VStG; hier Eingabe),
+  Sonderfristen in anderen Gesetzen, Verjährung von Ersatzfreiheitsstrafen.
+* Wann ein Verfahren „geführt wird“ (Abs 2 Z 2) oder die Strafvollstreckung unzulässig ist
+  (Abs 3 Z 2): Eingabe als Tage.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.VStG.Verjaehrung
+
+open AustrianLawLean.AVG.Fristen
+
+/-- Die Tat: der Zeitpunkt, von dem an die Fristen laufen (§ 31 Abs 1 Satz 2). -/
+structure Tat where
+  /-- Tag, an dem die strafbare Tätigkeit abgeschlossen wurde oder das strafbare Verhalten
+      aufgehört hat. -/
+  abgeschlossen : Datum
+  /-- Tag, an dem ein zum Tatbestand gehörender Erfolg erst später eingetreten ist. -/
+  erfolgSpaeter : Option Datum := none
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1 Satz 2 VStG: Beginn der Fristen. Ist der Erfolg erst später eingetreten, läuft die Frist
+    erst von diesem Zeitpunkt. -/
+def Tat.beginn (t : Tat) : Datum :=
+  match t.erfolgSpaeter with
+  | some e => e
+  | none => t.abgeschlossen
+
+/-- Amtshandlungen der Behörde gegen eine Person (Auswahl). -/
+inductive Amtshandlung where
+  /-- Ladung als Beschuldigter. -/
+  | ladung
+  /-- Vernehmung als Beschuldigter (auch Aufforderung zur Rechtfertigung u. dgl.). -/
+  | vernehmung
+  /-- Strafverfügung (§ 47). -/
+  | strafverfuegung
+  /-- Anonymverfügung (§ 49a): keine Verfolgungshandlung (§ 49a Abs 6 Satz 1). -/
+  | anonymverfuegung
+  deriving DecidableEq, Repr
+
+/-- § 32 Abs 2 VStG und § 49a Abs 6 Satz 1 VStG: Eine Amtshandlung ist eine Verfolgungshandlung, wenn sie
+    gegen eine bestimmte Person als Beschuldigten gerichtet ist; die Anonymverfügung ist keine. -/
+def istVerfolgungshandlung (a : Amtshandlung) (gegenBestimmtenBeschuldigten : Bool) : Bool :=
+  gegenBestimmtenBeschuldigten &&
+    match a with
+    | .anonymverfuegung => false
+    | _ => true
+
+/-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr. `kalender = none`: ohne Verschiebung nach
+    § 33 Abs 2 AVG (rein § 32 Abs 2 AVG); `some k`: mit Verschiebung. Welche Rechnung gilt, ist im Modell
+    offen. -/
+def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
+  match kalender with
+  | none => (plusJahre t.beginn 1).toTag
+  | some k => verschiebe k maxVerschiebung (plusJahre t.beginn 1).toTag
+
+/-- § 31 Abs 2 VStG: Letzter Tag der Frist von drei Jahren, verlängert um die nicht eingerechneten
+    Zeiten (Z 1 bis 4, als Zahl von Tagen). -/
+def strafbarkeitsfristEnde (t : Tat) (nichtEingerechnet : Nat) : Tag :=
+  (plusJahre t.beginn 3).toTag + nichtEingerechnet
+
+/-- § 31 Abs 1 VStG: Wurde binnen der Frist von einem Jahr eine Verfolgungshandlung gesetzt? Die Liste
+    enthält die Tage der Verfolgungshandlungen gegen den Beschuldigten. -/
+def verfolgungszeitig (kalender : Option Kalender) (t : Tat) (handlungen : List Tag) : Bool :=
+  handlungen.any fun h => decide (t.beginn.toTag ≤ h) && decide (h ≤ verfolgungsfristEnde kalender t)
+
+/-- Der Ausgang der Verjährungsprüfung. -/
+inductive Ausgang where
+  /-- Die Bestrafung ist nicht verjährt. -/
+  | nichtVerjaehrt
+  /-- Verfolgungsverjährung: binnen eines Jahres keine Verfolgungshandlung (§ 31 Abs 1). -/
+  | verfolgungsverjaehrt
+  /-- Strafbarkeitsverjährung: das Straferkenntnis wurde erst nach drei Jahren erlassen (§ 31 Abs 2). -/
+  | strafbarkeitsverjaehrt
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 1 und 2 VStG: Ist die Bestrafung zulässig? `erlassen` ist der Tag, an dem das
+    Straferkenntnis (oder die bestätigende Entscheidung des Verwaltungsgerichts) dem Beschuldigten
+    rechtswirksam zugestellt oder verkündet wurde (VwGH Ro 2022/02/0026). -/
+def pruefe (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) (handlungen : List Tag)
+    (erlassen : Tag) : Ausgang :=
+  if !verfolgungszeitig kalender t handlungen then .verfolgungsverjaehrt
+  else if strafbarkeitsfristEnde t nichtEingerechnet < erlassen then .strafbarkeitsverjaehrt
+  else .nichtVerjaehrt
+
+/-- § 31 Abs 3 VStG: Letzter Tag, an dem eine rechtskräftig verhängte Strafe noch vollstreckt werden darf
+    (drei Jahre ab rechtskräftiger Verhängung, verlängert um die nicht eingerechneten Zeiten). -/
+def vollstreckungsfristEnde (rechtskraft : Datum) (nichtEingerechnet : Nat) : Tag :=
+  (plusJahre rechtskraft 3).toTag + nichtEingerechnet
+
+/-- § 31 Abs 3 VStG: Darf am Tag `heute` noch vollstreckt werden? -/
+def vollstreckbar (rechtskraft : Datum) (nichtEingerechnet : Nat) (heute : Tag) : Bool :=
+  decide (heute ≤ vollstreckungsfristEnde rechtskraft nichtEingerechnet)
+
+/-- Die Tat vom Freitag 4. Dezember 2026 (Fall 8, Verkehrskontrolle). -/
+def tat20261204 : Tat := { abgeschlossen := ⟨2026, 12, 4⟩ }
+
+/-- Befund: Ein Jahr für die erste Verfolgungshandlung, drei Jahre für die Erlassung des Straferkenntnisses.
+    Strafverfügung am 14. Dezember 2026 (Verfolgungshandlung): Straferkenntnis am 15. April 2027 ist
+    zulässig. Erste Handlung erst am 20. Dezember 2027: Verfolgungsverjährung. Straferkenntnis erst am
+    10. Dezember 2029, obwohl die Verfolgungshandlung rechtzeitig war: Strafbarkeitsverjährung. -/
+theorem jahr_und_drei_jahre :
+    pruefe none tat20261204 0 [tagNr 2026 12 14] (tagNr 2027 4 15) = .nichtVerjaehrt ∧
+    pruefe none tat20261204 0 [tagNr 2027 12 20] (tagNr 2028 1 15) = .verfolgungsverjaehrt ∧
+    pruefe none tat20261204 0 [tagNr 2026 12 14] (tagNr 2029 12 10) = .strafbarkeitsverjaehrt ∧
+    pruefe none tat20261204 0 [tagNr 2026 12 14] (tagNr 2029 12 4) = .nichtVerjaehrt ∧
+    pruefe none tat20261204 0 [] (tagNr 2027 4 15) = .verfolgungsverjaehrt := by
+  decide
+
+/-- Befund: Eine Verfolgungshandlung nach Ablauf des ersten Jahres ändert nichts an der Frage, ob
+    rechtzeitig verfolgt wurde. -/
+theorem spaetere_handlung_ohne_wirkung (kal : Option Kalender) (t : Tat) (h : Tag) (hs : List Tag)
+    (hspaet : verfolgungsfristEnde kal t < h) :
+    verfolgungszeitig kal t (h :: hs) = verfolgungszeitig kal t hs := by
+  have : ¬ (h ≤ verfolgungsfristEnde kal t) := Nat.not_le.mpr hspaet
+  simp [verfolgungszeitig, List.any_cons, this]
+
+/-- Befund: Die nicht eingerechneten Zeiten verlängern nur die drei Jahre; mehr Tage machen die Frist
+    nie kürzer. -/
+theorem hemmung_nur_dritte_frist (t : Tat) (n m : Nat) (h : n ≤ m) :
+    strafbarkeitsfristEnde t n ≤ strafbarkeitsfristEnde t m := by
+  unfold strafbarkeitsfristEnde
+  exact Nat.add_le_add_left h _
+
+/-- Befund: Mit Verschiebung nach § 33 Abs 2 AVG ist das Ende der Jahresfrist nie früher als ohne. -/
+theorem verschiebung_nie_frueher (k : Kalender) (t : Tat) :
+    verfolgungsfristEnde none t ≤ verfolgungsfristEnde (some k) t := by
+  simp only [verfolgungsfristEnde]
+  exact verschiebe_nie_frueher k maxVerschiebung _
+
+/-- Befund: Das Jahr ab dem Freitag 4. Dezember 2026 endet am Samstag 4. Dezember 2027; mit Verschiebung
+    nach § 33 Abs 2 AVG am Montag 6. Dezember 2027. Eine Verfolgungshandlung am Montag 6. Dezember 2027
+    wäre also nur mit Verschiebung rechtzeitig. -/
+theorem fristende_samstag :
+    wtNr (verfolgungsfristEnde none tat20261204) = 5 ∧
+    verfolgungsfristEnde none tat20261204 = tagNr 2027 12 4 ∧
+    verfolgungsfristEnde (some kalender2026) tat20261204 = tagNr 2027 12 6 ∧
+    verfolgungszeitig none tat20261204 [tagNr 2027 12 6] = false ∧
+    verfolgungszeitig (some kalender2026) tat20261204 [tagNr 2027 12 6] = true := by
+  decide
+
+/-- Befund: Die Anonymverfügung unterbricht die Verjährung nicht, die Strafverfügung, Ladung und
+    Vernehmung schon (wenn sie gegen eine bestimmte Person als Beschuldigten gerichtet sind). -/
+theorem anonymverfuegung_unterbricht_nicht :
+    istVerfolgungshandlung .anonymverfuegung true = false ∧
+    istVerfolgungshandlung .strafverfuegung true = true ∧
+    istVerfolgungshandlung .ladung true = true ∧
+    istVerfolgungshandlung .vernehmung true = true ∧
+    istVerfolgungshandlung .strafverfuegung false = false := by
+  decide
+
+/-- Beispiel für spät eingetretenen Erfolg und die Vollstreckungsverjährung: Die Fristen laufen vom
+    späteren Erfolg (30. Juni 2027) an; eine am 15. Mai 2027 rechtskräftig verhängte Strafe darf bis zum
+    15. Mai 2030 vollstreckt werden, bei 100 Tagen Höchstgerichtsverfahren bis 23. August 2030. -/
+example :
+    ({ abgeschlossen := ⟨2026, 12, 4⟩, erfolgSpaeter := some ⟨2027, 6, 30⟩ } : Tat).beginn = ⟨2027, 6, 30⟩ ∧
+    vollstreckbar ⟨2027, 5, 15⟩ 0 (tagNr 2030 5 15) = true ∧
+    vollstreckbar ⟨2027, 5, 15⟩ 0 (tagNr 2030 5 16) = false ∧
+    vollstreckbar ⟨2027, 5, 15⟩ 100 (tagNr 2030 8 23) = true ∧
+    vollstreckbar ⟨2027, 5, 15⟩ 100 (tagNr 2030 8 24) = false := by
+  decide
+
+end AustrianLawLean.VStG.Verjaehrung

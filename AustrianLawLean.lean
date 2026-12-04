@@ -213,3 +213,11 @@ import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.AVG.Bescheid
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Faelle.Strafverfuegung
+import AustrianLawLean.Fragen.Verwaltungsverfahren
+import AustrianLawLean.VStG.Strafverfahren
+import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.VwGVG.Beschwerde
+import AustrianLawLean.ZustG.Zustellung

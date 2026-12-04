@@ -1,0 +1,283 @@
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Zustellung: Hinterlegung, Zustellnachweis, Zustellung ohne Nachweis (§§ 17, 21, 22, 26 ZustG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. ZustG § 17 (`NOR40096031`), § 21 (`NOR40096035`),
+§ 22 (`NOR40148260`), § 26 (`NOR40096041`).
+
+Zitate:
+* **§ 17 Abs 1 ZustG:** „Kann das Dokument an der Abgabestelle nicht zugestellt werden und hat der
+  Zusteller Grund zur Annahme, daß sich der Empfänger oder ein Vertreter im Sinne des § 13 Abs. 3
+  regelmäßig an der Abgabestelle aufhält, so ist das Dokument im Falle der Zustellung durch den
+  Zustelldienst bei seiner zuständigen Geschäftsstelle, in allen anderen Fällen aber beim zuständigen
+  Gemeindeamt oder bei der Behörde, wenn sie sich in derselben Gemeinde befindet, zu hinterlegen.“
+* **§ 17 Abs 2 ZustG:** „Von der Hinterlegung ist der Empfänger schriftlich zu verständigen. […] Sie hat
+  den Ort der Hinterlegung zu bezeichnen, den Beginn und die Dauer der Abholfrist anzugeben sowie auf die
+  Wirkung der Hinterlegung hinzuweisen.“
+* **§ 17 Abs 3 ZustG:** „Das hinterlegte Dokument ist mindestens zwei Wochen zur Abholung
+  bereitzuhalten. Der Lauf dieser Frist beginnt mit dem Tag, an dem das Dokument erstmals zur Abholung
+  bereitgehalten wird. Hinterlegte Dokumente gelten mit dem ersten Tag dieser Frist als zugestellt. Sie
+  gelten nicht als zugestellt, wenn sich ergibt, daß der Empfänger oder dessen Vertreter im Sinne des
+  § 13 Abs. 3 wegen Abwesenheit von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis
+  erlangen konnte, doch wird die Zustellung an dem der Rückkehr an die Abgabestelle folgenden Tag
+  innerhalb der Abholfrist wirksam, an dem das hinterlegte Dokument behoben werden könnte.“
+* **§ 17 Abs 4 ZustG:** „Die im Wege der Hinterlegung vorgenommene Zustellung ist auch dann gültig, wenn
+  die im Abs. 2 genannte Verständigung beschädigt oder entfernt wurde.“
+* **§ 21 ZustG:** „Dem Empfänger zu eigenen Handen zuzustellende Dokumente dürfen nicht an einen
+  Ersatzempfänger zugestellt werden.“
+* **§ 22 Abs 1 und 2 ZustG:** „Die Zustellung ist vom Zusteller auf dem Zustellnachweis (Zustellschein,
+  Rückschein) zu beurkunden. (2) Der Übernehmer des Dokuments hat die Übernahme auf dem Zustellnachweis
+  durch seine Unterschrift unter Beifügung des Datums und, wenn er nicht der Empfänger ist, seines
+  Naheverhältnisses zu diesem zu bestätigen. […]“
+* **§ 26 Abs 1 und 2 ZustG:** „Wurde die Zustellung ohne Zustellnachweis angeordnet, wird das Dokument
+  zugestellt, indem es in die für die Abgabestelle bestimmte Abgabeeinrichtung (§ 17 Abs. 2) eingelegt
+  oder an der Abgabestelle zurückgelassen wird. (2) Die Zustellung gilt als am dritten Werktag nach der
+  Übergabe an das Zustellorgan bewirkt. Im Zweifel hat die Behörde die Tatsache und den Zeitpunkt der
+  Zustellung von Amts wegen festzustellen. Die Zustellung wird nicht bewirkt, wenn sich ergibt, dass der
+  Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen
+  konnte, doch wird die Zustellung mit dem der Rückkehr an die Abgabestelle folgenden Tag wirksam.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten zehn gelesen) und
+`ris.py judikatur "ZustG §26" --gericht Vwgh` (nach „Werktag“ durchsucht).
+* **VwGH Ra 2026/19/0315:** „Die in § 17 Abs. 2 ZustG genannte Verständigung des Empfängers von
+  der Hinterlegung ist unabdingbare Voraussetzung einer Zustellung durch Hinterlegung gemäß § 17 Abs. 3
+  ZustG […]. Eine Hinterlegung ohne schriftliche Verständigung oder auf Grund einer fehlerhaften
+  Verständigung entfaltet keine Rechtswirkungen“ (ECLI:AT:VWGH:2026:RA2026190315.L02). Das Modell
+  bildet das als Parameter `verstaendigungOk` (`hinterlegung_ohne_verstaendigung_wirkungslos`).
+* **VwGH Ra 2015/21/0081:** Gegen eine Strafverfügung ist bei Zustellung durch Hinterlegung nicht
+  die Zustellfiktion des § 26 Abs 2 ZustG maßgeblich, sondern der amtswegig zu ermittelnde Beginn der
+  Frist zur Abholung nach § 17 Abs 3 Satz 1 bis 3; „es käme in diesem Fall nur auf den Beginn der
+  Abholfrist an“ (ECLI:AT:VWGH:2015:RA2015210081.L02). Dass dem Empfänger die Sendung vorerst ohne sein
+  Verschulden nicht ausgehändigt wurde, ändert daran nichts (dort nach E 2005/21/0344).
+* **VwGH Ro 2026/15/0002 (zu § 98 BAO, nach dessen Wortlaut gleich gebaut):** Die Wirkung des
+  § 17 Abs 3 Satz 3 wird nicht durch Abwesenheit schlechthin ausgeschlossen, „sondern nur durch eine
+  solche Abwesenheit von der Abgabestelle […], die bewirkt, dass der Empfänger wegen seiner Abwesenheit
+  von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte“
+  (ECLI:AT:VWGH:2026:RO2026150002.J01). Das Modell nimmt genau dies als Eingabe (`rueckkehr`).
+
+## Befunde
+
+* **Hinterlegt am Freitag, zugestellt am Freitag (`hinterlegung_beginnt_am_ersten_tag`):** Die
+  Zustellung gilt mit dem ersten Tag der Abholfrist, nicht erst bei der Abholung. Wer das Schriftstück
+  erst später holt, hat die Rechtsmittelfrist trotzdem schon laufen.
+* **Ohne Verständigung keine Zustellung (`hinterlegung_ohne_verstaendigung_wirkungslos`).**
+* **Wirkung nach der Abwesenheit (`rueckkehr_nie_frueher`):** Die Zustellung wird nie früher als am Tag
+  nach der Rückkehr wirksam und nie vor dem Beginn der Abholfrist; ist die Abholfrist schon vorbei,
+  bleibt es im Modell bei „nicht zugestellt“ (`abwesenheit_beispiele`).
+* **Zustellung ohne Nachweis (`ohne_nachweis_wochentage`):** Am dritten Werktag nach der Übergabe, wenn
+  Montag bis Freitag Werktage sind: Übergabe am Montag gilt am Donnerstag, am Dienstag am Freitag, am
+  Sonntag oder Samstag am Mittwoch, am Mittwoch am Montag, am Donnerstag am Dienstag und am Freitag am
+  Mittwoch der Folgewoche.
+* **Eigene Hände (`eigene_haende_kein_ersatzempfaenger`):** Kein Ersatzempfänger.
+
+**Annahmen:** (1) Ob der Samstag ein Werktag ist, ist ein Parameter (`werktag`). Die Beispiele und der
+Befund `ohne_nachweis_wochentage` zählen nur Montag bis Freitag (ohne Feiertage); das ist eine Annahme,
+nicht aus dem RIS geprüft. (2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
+Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier Tag des Kalenders ist
+(Annahme). (3) Liegt die Rückkehr nach dem Ende der Abholfrist, wird im Modell nicht zugestellt;
+das Gesetz sagt dazu nichts Ausdrückliches (Anwendung).
+
+## Nicht modelliert
+
+* Ersatzzustellung (§§ 13 bis 16), Zustellung durch Organe der Behörde, an Vertreter und
+  elektronische Zustellung (§§ 28 ff.), Verweigerung der Annahme (§ 20), Zustellmängel und Heilung (§ 7),
+  die Zustellung an Bevollmächtigte, Ort und Zeit der Zustellung (§ 12), Prüfung, ob der Zusteller „Grund
+  zur Annahme“ regelmäßigen Aufenthalts hatte (§ 17 Abs 1), die Abgabestelle.
+* Dass der Zusteller seine Beurkundung im Zustellnachweis (§ 22 Abs 1) falsch führen kann (Gegenbeweis).
+  Die Zustellung mit Nachweis ist hier auf das beurkundete Datum der Übernahme reduziert (Anwendung von
+  § 22 Abs 2).
+* Abs 4 (beschädigte oder entfernte Verständigung): Das Modell nimmt die Verständigung als richtig an;
+  die Beweisfrage, ob sie überhaupt eingelegt wurde, bleibt offen (VwGH Ra 2025/02/0065).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ZustG.Zustellung
+
+open AustrianLawLean.AVG.Fristen
+
+/-- Ergebnis einer Zustellung. „Nicht zugestellt“ heißt nicht „zugestellt zu einem späteren Zeitpunkt“. -/
+inductive Zustellung where
+  /-- Zugestellt am genannten Tag. -/
+  | zugestellt (tag : Tag)
+  /-- Nicht zugestellt (die Zustellung ist, soweit das Modell reicht, neu zu versuchen). -/
+  | nichtZugestellt
+  deriving DecidableEq, Repr
+
+/-- Die Zustellung durch Hinterlegung (§ 17 ZustG). -/
+structure Hinterlegung where
+  /-- Erster Tag, an dem das Dokument zur Abholung bereitgehalten wird (Beginn der Abholfrist, Abs 3). -/
+  beginn : Tag
+  /-- Ordnungsgemäße schriftliche Verständigung nach Abs 2 (nach der Rechtsprechung Voraussetzung). -/
+  verstaendigungOk : Bool := true
+  /-- Dauer der Abholfrist in Tagen (mindestens zwei Wochen, Abs 3 Satz 1). -/
+  abholfristTage : Nat := 14
+  /-- Abwesenheit von der Abgabestelle, aufgrund derer der Empfänger nicht rechtzeitig Kenntnis
+      erlangen konnte (Abs 3 Satz 4): der Tag der Rückkehr an die Abgabestelle. -/
+  rueckkehr : Option Tag := none
+  deriving Repr
+
+/-- Letzter Tag der Abholfrist. -/
+def Hinterlegung.abholfristEnde (h : Hinterlegung) : Tag := h.beginn + h.abholfristTage - 1
+
+/-- § 17 Abs 3 ZustG: Tag, an dem die Zustellung durch Hinterlegung wirksam wird. Ohne ordnungsgemäße
+    Verständigung keine Zustellung (Rechtsprechung zu Abs 2). Sonst gilt das Dokument mit dem ersten Tag
+    der Abholfrist als zugestellt; ist der Empfänger abwesend und konnte nicht rechtzeitig Kenntnis
+    erlangen, wird die Zustellung an dem der Rückkehr folgenden Tag innerhalb der Abholfrist wirksam, an
+    dem das Dokument behoben werden könnte (im Modell: kein freier Tag des Kalenders). -/
+def zustellungHinterlegung (k : Kalender) (h : Hinterlegung) : Zustellung :=
+  if h.verstaendigungOk = false then .nichtZugestellt
+  else match h.rueckkehr with
+    | none => .zugestellt h.beginn
+    | some r =>
+      let t := verschiebe k maxVerschiebung (max h.beginn (r + 1))
+      if t ≤ h.abholfristEnde then .zugestellt t else .nichtZugestellt
+
+/-- Befund (§ 17 Abs 3 Satz 3): Ohne Abwesenheit gilt die Zustellung mit dem ersten Tag der Abholfrist,
+    gleich wann das Dokument behoben wird. -/
+theorem hinterlegung_beginnt_am_ersten_tag (k : Kalender) (b : Tag) (n : Nat) :
+    zustellungHinterlegung k { beginn := b, abholfristTage := n } = .zugestellt b := by
+  simp [zustellungHinterlegung]
+
+/-- Befund (Rechtsprechung zu § 17 Abs 2): Ohne ordnungsgemäße Verständigung entfaltet die Hinterlegung
+    keine Wirkung. -/
+theorem hinterlegung_ohne_verstaendigung_wirkungslos (k : Kalender) (h : Hinterlegung)
+    (hv : h.verstaendigungOk = false) : zustellungHinterlegung k h = .nichtZugestellt := by
+  simp [zustellungHinterlegung, hv]
+
+/-- Befund: Auch nach einer Abwesenheit wirkt die Zustellung nie vor dem Beginn der Abholfrist und nie vor
+    dem Tag nach der Rückkehr. -/
+theorem rueckkehr_nie_frueher (k : Kalender) (h : Hinterlegung) (r t : Tag)
+    (hr : h.rueckkehr = some r) (hz : zustellungHinterlegung k h = .zugestellt t) :
+    h.beginn ≤ t ∧ r + 1 ≤ t := by
+  have hb := verschiebe_nie_frueher k maxVerschiebung (max h.beginn (r + 1))
+  unfold zustellungHinterlegung at hz
+  simp only [hr] at hz
+  split at hz
+  · cases hz
+  · split at hz
+    · simp only [Zustellung.zugestellt.injEq] at hz
+      subst hz
+      exact Nat.max_le.mp hb
+    · cases hz
+
+set_option maxRecDepth 20000 in
+/-- Beispiele: Hinterlegung am Freitag 18. Dezember 2026 (Abholfrist bis 31. Dezember). Ohne Abwesenheit
+    zugestellt am 18. Dezember. Rückkehr am Dienstag 22. Dezember: zugestellt am Mittwoch 23. Dezember.
+    Rückkehr am Donnerstag 24. Dezember (freier Tag): erster behebbarer Tag ist der Montag 28. Dezember.
+    Rückkehr am Samstag 2. Jänner 2027, also nach der Abholfrist: nicht zugestellt. Ohne Verständigung nie. -/
+theorem abwesenheit_beispiele :
+    let b := tagNr 2026 12 18
+    zustellungHinterlegung kalender2026 { beginn := b } = .zugestellt b ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 22) }
+      = .zugestellt (tagNr 2026 12 23) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 24) }
+      = .zugestellt (tagNr 2026 12 28) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2027 1 2) }
+      = .nichtZugestellt ∧
+    zustellungHinterlegung kalender2026 { beginn := b, verstaendigungOk := false }
+      = .nichtZugestellt := by
+  decide
+
+/-! ## Zustellung ohne Zustellnachweis (§ 26 ZustG) -/
+
+/-- Der `n`-te Werktag nach dem Tag `t` (Zählung ab dem Folgetag); `f` ist nur eine Obergrenze für die
+    Zahl der geprüften Tage. -/
+def werktagNach (werktag : Tag → Bool) : Nat → Nat → Tag → Tag
+  | 0, _, t => t
+  | _ + 1, 0, t => t
+  | f + 1, n + 1, t => werktagNach werktag f (if werktag (t + 1) then n else n + 1) (t + 1)
+
+/-- § 26 Abs 2 Satz 1 ZustG: Die Zustellung gilt als am dritten Werktag nach der Übergabe an das
+    Zustellorgan bewirkt. Wegen Abwesenheit ohne rechtzeitige Kenntnis (Satz 3) wird sie mit dem der
+    Rückkehr folgenden Tag wirksam, nie früher. -/
+def zustellungOhneNachweis (werktag : Tag → Bool) (uebergabe : Tag) (rueckkehr : Option Tag := none) :
+    Zustellung :=
+  let t := werktagNach werktag 60 3 uebergabe
+  match rueckkehr with
+  | none => .zugestellt t
+  | some r => .zugestellt (max t (r + 1))
+
+/-- Befund (§ 26 Abs 2): Die Zustellung gilt nie vor der Übergabe. -/
+theorem ohne_nachweis_nie_vor_uebergabe (w : Tag → Bool) (u : Tag) (t : Tag)
+    (h : zustellungOhneNachweis w u = .zugestellt t) : u ≤ t := by
+  have key : ∀ (f n x : Nat), x ≤ werktagNach w f n x := by
+    intro f
+    induction f with
+    | zero => intro n x; cases n <;> simp [werktagNach]
+    | succ f ih =>
+      intro n x
+      cases n with
+      | zero => simp [werktagNach]
+      | succ n =>
+        simp only [werktagNach]
+        have := ih (if w (x + 1) = true then n else n + 1) (x + 1)
+        omega
+  simp only [zustellungOhneNachweis, Zustellung.zugestellt.injEq] at h
+  have := key 60 3 u
+  rw [← h]
+  exact this
+
+/-- Befund: Wenn Montag bis Freitag Werktage sind (keine Feiertage), liegt die Zustellung ohne Nachweis
+    bei Übergabe am Montag, Dienstag oder Sonntag drei Tage, am Samstag vier Tage und am Mittwoch,
+    Donnerstag oder Freitag fünf Tage nach der Übergabe. Wochentage 0 bis 6 sind Montag bis Sonntag. -/
+theorem ohne_nachweis_wochentage :
+    ∀ t : Nat, t < 7 → zustellungOhneNachweis (werktagMoFr {}) t =
+      .zugestellt (t + (if wtNr t = 0 ∨ wtNr t = 1 ∨ wtNr t = 6 then 3
+                        else if wtNr t = 5 then 4 else 5)) := by
+  decide
+
+set_option maxRecDepth 20000 in
+/-- Beispiel: Die Strafverfügung wird am Freitag 11. Dezember 2026 der Post übergeben (ohne Nachweis):
+    zugestellt am Mittwoch 16. Dezember. Bei Abwesenheit bis zum 19. Dezember wirkt sie am 20. Dezember. -/
+example :
+    zustellungOhneNachweis (werktagMoFr kalender2026) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 16) ∧
+    zustellungOhneNachweis (werktagMoFr kalender2026) (tagNr 2026 12 11) (some (tagNr 2026 12 19))
+      = .zugestellt (tagNr 2026 12 20) := by
+  decide
+
+/-! ## Zustellung mit Zustellnachweis, zu eigenen Handen (§§ 21, 22 ZustG) -/
+
+/-- Die Art der Zustellung. -/
+inductive Art where
+  /-- Ohne Zustellnachweis (§ 26). -/
+  | ohneNachweis
+  /-- Mit Zustellnachweis (Rückschein, § 22). -/
+  | mitNachweis
+  /-- Zu eigenen Handen (§ 21). -/
+  | eigeneHaende
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 2 ZustG in Anwendung: Die Zustellung mit Zustellnachweis gilt im Modell an dem Tag als
+    bewirkt, den der Übernehmer auf dem Zustellnachweis als Datum der Übernahme bestätigt hat. Ohne
+    beurkundete Übernahme ist (hier) nicht zugestellt. -/
+def zustellungMitNachweis (beurkundeteUebernahme : Option Tag) : Zustellung :=
+  match beurkundeteUebernahme with
+  | some t => .zugestellt t
+  | none => .nichtZugestellt
+
+/-- § 21 ZustG: Dokumente, die zu eigenen Handen zuzustellen sind, dürfen nicht an einen Ersatzempfänger
+    zugestellt werden; sonst ist ein Ersatzempfänger im Rahmen der §§ 13 bis 16 (nicht modelliert) zulässig. -/
+def ersatzempfaengerZulaessig : Art → Bool
+  | .eigeneHaende => false
+  | _ => true
+
+/-- Befund (§ 21): Zu eigenen Handen kein Ersatzempfänger; bei den anderen Arten (im Modell) schon. -/
+theorem eigene_haende_kein_ersatzempfaenger :
+    ersatzempfaengerZulaessig .eigeneHaende = false ∧
+    ersatzempfaengerZulaessig .mitNachweis = true ∧
+    ersatzempfaengerZulaessig .ohneNachweis = true := by
+  decide
+
+/-- Beispiele für beide Ausgänge der Zustellung mit Nachweis. -/
+example :
+    zustellungMitNachweis (some (tagNr 2026 12 18)) = .zugestellt (tagNr 2026 12 18) ∧
+    zustellungMitNachweis none = .nichtZugestellt := by
+  decide
+
+end AustrianLawLean.ZustG.Zustellung

@@ -2321,6 +2321,7 @@
       "nummer": "99",
       "dokumentnummer": "NOR40280099",
       "dateien": [
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
@@ -7413,6 +7414,225 @@
       "dateien": [
         "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
       ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12062994",
+      "dateien": [
+        "AustrianLawLean/AVG/Bescheid.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12063019",
+      "dateien": [
+        "AustrianLawLean/AVG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40254631",
+      "dateien": [
+        "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12063048",
+      "dateien": [
+        "AustrianLawLean/AVG/Bescheid.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40148226",
+      "dateien": [
+        "AustrianLawLean/AVG/Bescheid.lean"
+      ]
+    },
+    {
+      "kurz": "AVG",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40254634",
+      "dateien": [
+        "AustrianLawLean/AVG/Bescheid.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40096031",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40096035",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40148260",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean"
+      ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40096041",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40235305",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40147921",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40235307",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40235311",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40147706",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40205633",
+      "dateien": [
+        "AustrianLawLean/VStG/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40205634",
+      "dateien": [
+        "AustrianLawLean/VStG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40280808",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40205647",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40280810",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40280811",
+      "dateien": [
+        "AustrianLawLean/VStG/Strafverfahren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -8493,6 +8713,50 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/AVG/Bescheid.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VwGVG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VStG/Verjaehrung.lean",
+        "AustrianLawLean/VStG/Strafverfahren.lean"
       ]
     }
   ],
