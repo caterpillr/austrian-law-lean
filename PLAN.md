@@ -185,9 +185,11 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   **Fall 5** `Faelle/ErbfallPatchwork.lean`, **Fall 6** `Faelle/GroberUndankUndEnterbung.lean`,
   **Fall 7** `Faelle/SchenkungVorDemTod.lean` und neun Fragen; Fall 4 `Faelle/Prothese.lean`
   ebenfalls umgesetzt).
-- **AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):** Kündigungsfristen
-  und -termine, Urlaubsanspruch (30/36 Werktage, Verjährung), Arbeitszeit- und Ruhezeitgrenzen und
-  **Prüfung 4: Arbeitsvertrag / Dienstzettel (§ 2 AVRAG)**.
+- ~~**AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):**~~ Erledigt
+  (`AngG/Arbeitsvertrag.lean` für AngG §§ 20, 22, 25–27, ABGB § 1159 inkl. Abs 6 für freie
+  Dienstnehmer ab 1. 1. 2026, UrlG §§ 2, 4, 5, 7, 12, AZG §§ 3, 9–12, AVRAG § 2 i. d. F. 2024
+  samt acht OGH-Rechtssätzen und expliziten Kollektivvertrags-Parametern; **Prüfung 4**
+  `Pruefungen/Arbeitsvertrag.lean`, Änderungstest 7 in `Aenderungen.lean` und vier Fragen).
 - **AP 5 — Straßenverkehr & Kfz (StVO, FSG, KFG, KHVG):** Alkoholgrenzen (0,5 ‰ vs. 0,1 ‰ bei
   Probeführerschein/LKW), Vorrangregeln (§ 19 StVO), Geschwindigkeitsgrenzen & Führerscheinentzug
   (§ 20 StVO, § 26 & § 30a FSG Vormerksystem), § 57a KFG („Pickerl“: 3-2-1-Regel, Toleranzfrist) und

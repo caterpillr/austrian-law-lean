@@ -6,6 +6,7 @@ import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.ABGB.Erbrecht
 import AustrianLawLean.ABGB.Erbunwuerdigkeit
 import AustrianLawLean.ABGB.Schenkungsanrechnung
+import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Absetzbetraege
@@ -901,6 +902,78 @@ theorem erbrecht_schenkung_dritte_zwei_jahre_fruchtgenuss :
     ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨120, true⟩ } false =
       .hinzuzurechnenFristgerecht782 :=
   ABGB.Schenkungsanrechnung.fruchtgenuss_vs_aenderungsvorbehalt_782
+
+/-! ## Arbeitsrecht -/
+
+/-- **Frage:** Welche gesetzlichen Arbeitgeber-Kündigungsfristen gelten für Angestellte, Arbeiter und
+    (neu seit 1. Jänner 2026) freie Dienstnehmer — und darf der Vertrag dem Arbeitnehmer eine
+    längere Kündigungsfrist auferlegen als dem Arbeitgeber?
+    **Antwort:** Für Angestellte (§ 20 Abs 2 AngG) und Arbeiter (§ 1159 Abs 2 ABGB) sind die
+    gesetzlichen Arbeitgeberfristen identisch (6 Wochen, nach dem 2./5./15./25. Dienstjahr 2/3/4/5
+    Monate; Stichtag ist nach OGH RS0134935 der letztmögliche Kündigungstag, nicht der
+    Erklärungstag). Für **freie Dienstnehmer** (§ 1159 Abs 6 ABGB, seit 1. 1. 2026) gelten zwingend
+    4 Wochen, nach dem 2. Dienstjahr 6 Wochen zum 15. oder Monatsletzten. Eine kürzere Arbeitgeber-
+    als Arbeitnehmerfrist ist immer unzulässig (§ 20 Abs 4 AngG, OGH RS0028854, RS0028265; vorbehaltlich
+    günstigerer Kollektivverträge). -/
+theorem arbeitsrecht_kuendigungsfristen_und_symmetrie (art : AngG.Arbeitsvertrag.DienstverhaeltnisArt)
+    (dj : Nat) (agF anF : AngG.Arbeitsvertrag.FristDauer) (t : AngG.Arbeitsvertrag.Kuendigungstermin)
+    (hlt : agF.inTagen < anF.inTagen) :
+    AngG.Arbeitsvertrag.gesetzlicheAgFrist .angestellter dj =
+      AngG.Arbeitsvertrag.gesetzlicheAgFrist .arbeiter dj ∧
+    AngG.Arbeitsvertrag.gesetzlicheAgFrist .freierDienstnehmer 0 = .wochen 4 ∧
+    AngG.Arbeitsvertrag.gesetzlicheAgFrist .freierDienstnehmer 2 = .wochen 6 ∧
+    AngG.Arbeitsvertrag.kuendigungsvereinbarungZulaessig art dj agF anF t false = false :=
+  ⟨AngG.Arbeitsvertrag.angg_und_abgb_kuendigungsfrist_identisch dj,
+   by decide, by decide,
+   (AngG.Arbeitsvertrag.kuendigungsfrist_symmetrie_und_erschwerungsverbot art dj agF anF t).1 hlt⟩
+
+/-- **Frage:** Verjährt mein alter Urlaubsanspruch nach zwei Jahren automatisch, auch wenn mich mein
+    Arbeitgeber nie aufgefordert oder auf den drohenden Verfall hingewiesen hat — und ist eine
+    Vertragsklausel „Resturlaub verfällt am 30. April“ wirksam?
+    **Antwort:** Nein zu beidem. Nach OGH RS0134421 (`8ObA23/23z`) kann der unionsrechtlich
+    gesicherte Urlaubsanspruch (4 Wochen nach RL 2003/88/EG) **nicht verjähren**, solange der
+    Arbeitgeber seiner Aufforderungs- und Hinweispflicht nicht nachgekommen ist. Eine
+    Arbeitsvertragsklausel über vorzeitigen Urlaubsverfall ist nach §§ 4 Abs 5, 12 UrlG und OGH
+    RS0077517 zwingend rechtsunwirksam. -/
+theorem arbeitsrecht_urlaub_keine_verjaehrung_ohne_hinweis (monate karenz dj wt : Nat) (ab : Bool) :
+    AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt monate karenz false = false ∧
+    AngG.Arbeitsvertrag.urlaubsklauselZulaessig dj wt true ab = false :=
+  ⟨AngG.Arbeitsvertrag.urlaub_verjaehrt_nicht_ohne_hinweispflicht monate karenz,
+   AngG.Arbeitsvertrag.urlaubsverfall_klausel_unwirksam dj wt ab⟩
+
+/-- **Frage:** Ich werde im Urlaub krank: Ab wie vielen Tagen werden die Krankheitstage nicht auf
+    meinen Urlaub angerechnet — und verlängert sich dadurch mein vereinbarter Urlaubszeitraum?
+    **Antwort:** Erst ab **mehr als drei Kalendertagen** (also ab dem 4. Kalendertag, § 5 Abs 1 UrlG,
+    ohne grobes Verschulden und bei ordnungsgemäßer Meldung und ärztlichem Nachweis nach Abs 3).
+    3 Kalendertage unterbrechen den Urlaub nicht. Auch bei Unterbrechung **verlängert** sich der
+    vereinbarte Urlaubszeitraum aber nicht (OGH RS0077534): die nicht verbrauchten Tage bleiben nur
+    als Resturlaub erhalten. -/
+theorem arbeitsrecht_krankheit_im_urlaub :
+    AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub 3 false false true = .keineUnterbrechung ∧
+    AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub 4 false false true = .unterbrochenKeineVerlaengerung ∧
+    AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub 5 false false false = .keineUnterbrechung :=
+  AngG.Arbeitsvertrag.urlaub_krankheit_3_vs_4_tage
+
+/-- **Frage:** Wann darf ich bei Überstunden einseitig zwischen Geld (samt 50 % Zuschlag) und
+    Zeitausgleich wählen — und genügt im Dienstzettel beim Grundgehalt ein bloßer Verweis auf den
+    Kollektivvertrag?
+    **Antwort:** Ab der **11. Tagesstunde** (> 10 h/Tag) oder **51. Wochenstunde** (> 50 h/Woche)
+    entscheidet nach § 10 Abs 4 AZG zwingend der Arbeitnehmer (bis 10 h / 50 h gilt ggf. der
+    Kollektivvertrag). Und beim Grundgehalt genügt ein bloßer Verweis im Dienstzettel **niemals**:
+    § 2 Abs 5 AVRAG (`NOR40260833`) schließt die Verweisung für das Grundgehalt oder den Grundlohn
+    ausdrücklich aus. -/
+theorem arbeitsrecht_ueberstunden_wahlrecht_und_dienstzettel
+    (d : AngG.Arbeitsvertrag.DienstzettelInhalt)
+    (h : d.z9GrundgehaltBetragsmaessig = false) :
+    AngG.Arbeitsvertrag.hatUeberstundenWahlrecht10Abs4 10 50 = false ∧
+    AngG.Arbeitsvertrag.hatUeberstundenWahlrecht10Abs4 11 45 = true ∧
+    AngG.Arbeitsvertrag.hatUeberstundenWahlrecht10Abs4 9 51 = true ∧
+    AngG.Arbeitsvertrag.DienstzettelMangel.z9GrundgehaltNichtBetragsmaessig ∈
+      AngG.Arbeitsvertrag.dienstzettelMaengel d :=
+  ⟨AngG.Arbeitsvertrag.ueberstunden_wahlrecht_ab_10_und_50.1,
+   AngG.Arbeitsvertrag.ueberstunden_wahlrecht_ab_10_und_50.2.1,
+   AngG.Arbeitsvertrag.ueberstunden_wahlrecht_ab_10_und_50.2.2,
+   AngG.Arbeitsvertrag.grundgehalt_nie_nur_verweis d h⟩
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

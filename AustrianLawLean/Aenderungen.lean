@@ -1,3 +1,4 @@
+import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.EStG.Absetzbetraege
@@ -27,6 +28,10 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * VGG § 10: Altfassung bis 30. September 2026 (`NOR40237871`) vs. Neufassung ab 1. Oktober 2026
   (`NOR40279639`, Warenreparaturrichtlinie-Umsetzungsgesetz, BGBl. I Nr. 60/2026) samt § 12
   (`NOR40279640`) und Übergangsbestimmung § 29 Abs 4 (`NOR40279642`) sowie ABGB § 933 (`NOR40237220`)
+* ABGB § 1159: Altfassung bis 30. Juni 2025 (`NOR40198684`, mit Saisonbranchen-KV-Ausnahme in Abs 2
+  und 4, ohne Abs 6), Zwischenfassung 1. Juli bis 31. Dezember 2025 (`NOR40273790`, ohne
+  Saisonbranchen-Ausnahme, ohne Abs 6) vs. Neufassung ab 1. Jänner 2026 (`NOR40273789`, mit neuem
+  Abs 6 für freie Dienstnehmer nach § 4 Abs 4 ASVG)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -179,6 +184,44 @@ theorem test_vgg_2026_recht_auf_reparatur :
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate false .beweglicheNeuware true = 24 := by
+  decide
+
+/-! ## ABGB § 1159 (Saisonbranchen-Wegfall 1. Juli 2025 & freie Dienstnehmer ab 1. Jänner 2026)
+
+Altfassung ABGB § 1159, in Kraft bis 30. Juni 2025 (`NOR40198684`, überprüft zum 1. Jänner 2024):
+Abs 2 Satz 3 und Abs 4 Satz 3 enthielten die Ausnahme:
+„Durch Kollektivvertrag können für Branchen, in denen Saisonbetriebe im Sinne des § 53 Abs. 6 des
+Arbeitsverfassungsgesetzes, BGBl. Nr. 22/1974 überwiegen, abweichende Regelungen festgelegt
+werden.“ Einen Abs 6 für freie Dienstnehmer gab es weder in `NOR40198684` noch in der
+Zwischenfassung vom 1. Juli bis 31. Dezember 2025 (`NOR40273790`, in der die Saisonbranchen-Ausnahme
+bereits entfallen war).
+
+Neufassung ABGB § 1159 ab 1. Jänner 2026 (`NOR40273789`):
+Neu eingefügt wurde Abs 6 für freie Dienstverhältnisse (§ 4 Abs 4 ASVG): zwingende Kündigungsfrist
+von vier Wochen, nach dem vollendeten zweiten Dienstjahr sechs Wochen, jeweils zum 15. oder Letzten
+eines Kalendermonats („Die Rechte, die dem freien Dienstnehmer auf Grund dieses Absatzes zustehen,
+können durch den freien Dienstvertrag weder aufgehoben noch beschränkt werden.“).
+-/
+
+/-- Kündigungsregelung für freie Dienstnehmer in § 1159 ABGB bis 31. Dezember 2025
+    (`NOR40198684` bzw. `NOR40273790`): § 1159 ABGB enthielt keinen Abs 6 mit zwingenden
+    Mindestkündigungsfristen für freie Dienstnehmer (`none`). -/
+def gesetzlicheFristFreierDienstnehmerVor2026 (_dienstjahre : Nat) :
+    Option AngG.Arbeitsvertrag.FristDauer :=
+  none
+
+/-- Änderungstest 7 (Vorher/Nachher ABGB § 1159 Abs 6 ab 1.1.2026, `NOR40273790` vs. `NOR40273789`):
+    Bis 31. Dezember 2025 sah § 1159 ABGB keine zwingende gesetzliche Kündigungsfrist für freie
+    Dienstnehmer vor; ab 1. Jänner 2026 gelten zwingend 4 Wochen (ab vollendetem 2. Dienstjahr
+    6 Wochen) zum 15. oder Letzten des Monats, sodass eine 1-Wochen-Frist unzulässig ist. -/
+theorem test_abgb_1159_2026_freie_dienstnehmer :
+    gesetzlicheFristFreierDienstnehmerVor2026 0 = none ∧
+    AngG.Arbeitsvertrag.gesetzlicheAgFrist .freierDienstnehmer 0 = .wochen 4 ∧
+    AngG.Arbeitsvertrag.gesetzlicheAgFrist .freierDienstnehmer 2 = .wochen 6 ∧
+    AngG.Arbeitsvertrag.kuendigungsvereinbarungZulaessig .freierDienstnehmer 0
+      (.wochen 1) (.wochen 1) .fuenfzehnterOderLetzter false = false ∧
+    AngG.Arbeitsvertrag.kuendigungsvereinbarungZulaessig .freierDienstnehmer 0
+      (.wochen 4) (.wochen 4) .fuenfzehnterOderLetzter false = true := by
   decide
 
 end AustrianLawLean.Aenderungen

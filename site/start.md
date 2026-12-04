@@ -87,6 +87,17 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   erhöht ein Pflichtteilsverzicht (§ 760 Abs 1) die Quote des anderen Kindes nicht, eine kinderlose
   Enterbung (§ 760 Abs 2) verdoppelt sie hingegen nach der gewählten Auslegung (Wegfall innerhalb der
   1. Linie) von `1/6` auf `1/3`.
+- **Arbeitsrecht: Gleichlauf, freie Dienstnehmer 2026 & Urlaubsverjährung.** Im geltenden Gesetzestext
+  sind die Arbeitgeber-Kündigungsfristen für Angestellte (§ 20 Abs 2 AngG) und Arbeiter (§ 1159 Abs 2
+  ABGB) vollständig identisch (6 Wochen → 2 → 3 → 4 → 5 Monate; die Saisonbranchen-Ausnahme in § 1159
+  ABGB ist seit 1. Juli 2025 entfallen), und seit 1. Jänner 2026 enthält § 1159 Abs 6 ABGB zwingende
+  Kündigungsfristen für **freie Dienstnehmer** (4 bzw. 6 Wochen zum 15. oder Monatsletzten). Der
+  unionsrechtlich gesicherte Urlaubsanspruch verjährt ohne Arbeitgeber-Hinweis gar nicht (OGH RS0134421),
+  Krankheit im Urlaub unterbricht erst ab dem 4. Kalendertag und verlängert den Urlaubszeitraum nicht
+  (§ 5 Abs 1 UrlG, OGH RS0077534), ab Stunde 11/Tag bzw. 51/Woche entscheidet der Arbeitnehmer über Geld
+  oder Zeitausgleich (§ 10 Abs 4 AZG), und im Dienstzettel darf das Grundgehalt niemals bloß per Verweis
+  auf den Kollektivvertrag angegeben werden (§ 2 Abs 5 AVRAG; vorbehaltlich günstigerer oder gesetzlich
+  ermächtigter Kollektivverträge).
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
@@ -127,8 +138,10 @@ Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente 
 zweistufig prüfen — zuerst auf Vollständigkeit der gesetzlichen Pflichtinhalte, dann auf Rechtskonformität gegen
 zwingendes Recht und OGH-Rechtsprechung. Umgesetzt sind bisher Vereinsstatuten (VerG 2002 samt vier
 OGH-Rechtssätzen), Wohnungsmietverträge (MRG, ABGB, KSchG inkl. der 5-Jahres-Mindestbefristung für Unternehmer
-seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen) und Online-Shop-AGB (FAGG, VGG inkl. „Recht auf Reparatur“
-2026 mit 36 Monaten Gewährleistung bei Verbesserung, KSchG samt sechs OGH-Rechtssätzen). Mehr auf der Seite
+seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen), Online-Shop-AGB (FAGG, VGG inkl. „Recht auf Reparatur“
+2026 mit 36 Monaten Gewährleistung bei Verbesserung, KSchG samt sechs OGH-Rechtssätzen) und Arbeitsverträge /
+Dienstzettel (AngG, ABGB § 1159 inkl. freie Dienstnehmer 2026, UrlG, AZG, AVRAG § 2 i. d. F. 2024 samt acht
+OGH-Rechtssätzen). Mehr auf der Seite
 [Prüfungen](pruefungen.html).
 
 ## Was bisher erfasst ist

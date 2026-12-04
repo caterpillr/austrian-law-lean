@@ -2016,6 +2016,199 @@
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
         "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
       ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40198599",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40210629",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12092394",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12092395",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12092396",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1159",
+      "dokumentnummer": "NOR40273789",
+      "bekannt": [
+        "NOR40198684",
+        "NOR40273790"
+      ],
+      "notiz": "Altfassung NOR40198684 (bis 30.6.2025, mit Saisonbranchen-KV-Ausnahme) und Zwischenfassung NOR40273790 (1.7.-31.12.2025) als Vorher-Vergleich in Aenderungen.lean dokumentiert; ab 1.1.2026 neu Abs 6 für freie Dienstnehmer (§ 4 Abs 4 ASVG).",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Aenderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40144614",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40137145",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12097974",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12097976",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12097982",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12095918",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40206201",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40206202",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40196082",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40206203",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260833",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2313,6 +2506,42 @@
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
         "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "AngG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UrlG §4 Abs5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "UrlG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "AVRAG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ],
       "gesichtet": []
     }

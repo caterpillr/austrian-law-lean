@@ -8,6 +8,7 @@ import AustrianLawLean.ABGB.Erbunwuerdigkeit
 import AustrianLawLean.ABGB.Schenkungsanrechnung
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.Testierfaehigkeit
+import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
@@ -50,3 +51,4 @@ import AustrianLawLean.Faelle.SchenkungVorDemTod
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.Pruefungen.OnlineShopAGB
+import AustrianLawLean.Pruefungen.Arbeitsvertrag

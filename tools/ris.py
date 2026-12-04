@@ -138,8 +138,13 @@ def bezeichnung(d: dict) -> str:
 
 
 def norm_nummer(s: str) -> str:
-    """„§ 11a“ → „11a“, „Art. 44“ → „44“: zum genauen Vergleich (die Suche nach 33 liefert auch 33a)."""
-    return re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(§|artikel|art\.?)", "", s.strip().lower()))
+    """„§ 11a“ → „11a“, „Art. 44“ → „44“, „Art. 1 § 20“ → „20“: zum genauen Vergleich."""
+    s = s.strip().lower()
+    if "§" in s:
+        s = s.split("§", 1)[1]
+    else:
+        s = re.sub(r"^\s*(artikel|art\.?)", "", s)
+    return re.sub(r"[^0-9a-z]", "", s)
 
 
 def alle_seiten(endpunkt: str, params: dict) -> list[dict]:
@@ -264,7 +269,7 @@ def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | N
     ist_art = art.lower().startswith("art")
     for d in docs:
         bez = bezeichnung(d).strip()
-        bez_ist_art = bez.lower().startswith("art")
+        bez_ist_art = bez.lower().startswith("art") and "§" not in bez
         if bez_ist_art == ist_art and norm_nummer(bez) == gesucht and im_land(d, land):
             return fassung_aus_dokument(d)
     return None
