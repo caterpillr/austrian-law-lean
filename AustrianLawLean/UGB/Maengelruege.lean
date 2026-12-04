@@ -45,7 +45,9 @@ Abgefragt: `ris.py judikatur "UGB §377" --gericht Justiz` (16 Treffer, 10 geles
 * **Unterlassene Rüge verliert alle drei Ansprüche (`unterlassene_ruege_verliert`):** Gewährleistung,
   Schadenersatz wegen des Mangels selbst und Irrtumsanfechtung (Abs 2); nicht aber andere Ansprüche
   (zum Beispiel Mangelfolgeschäden), die hier nicht berührt werden.
-* **Arglist und Vorsatz des Verkäufers heben die Obliegenheit auf (`arglist_keine_ruegeobliegenheit`).**
+* **Vorsatz und grobe Fahrlässigkeit des Verkäufers heben die Obliegenheit auf
+  (`arglist_keine_ruegeobliegenheit`):** Er kann sich auf § 377 nicht berufen, wenn der Käufer beweist,
+  dass der Verkäufer den Mangel vorsätzlich oder grob fahrlässig verursacht oder verschwiegen hat (Abs 5).
 
 ## Nicht modelliert
 

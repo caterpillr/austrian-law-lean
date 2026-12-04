@@ -124,7 +124,9 @@ def kuGewinn (b : Betriebsart) (e svBeitraege : Nat) : Int :=
 
 /-- § 17 Abs 3a Z 1 und 2: Die Kleinunternehmerpauschalierung ist anwendbar, wenn die Einkünfte unter
     § 22 oder § 23 fallen, keine Buchführung besteht und die Umsatzsteuerbefreiung für sämtliche
-    Umsätze des Jahres anwendbar ist oder auf sie verzichtet wurde. -/
+    Umsätze des Jahres anwendbar ist oder nur deswegen nicht anwendbar ist, weil auf sie verzichtet
+    wurde (`.steuerpflichtigWegenVerzicht` steht nur für Fälle, in denen die Umsatzgrenzen sonst
+    erfüllt wären). -/
 def kuMoeglich (einkunftsart2223 keineBuchfuehrung : Bool) (l : Kleinunternehmer.Lage) : Bool :=
   einkunftsart2223 && keineBuchfuehrung &&
     (l == .befreit || l == .befreitBisJahresende || l == .steuerpflichtigWegenVerzicht)
@@ -157,9 +159,10 @@ def basisMoeglich (keineBuchfuehrung : Bool) (vorjahresumsatzCent : Nat) : Bool 
   keineBuchfuehrung && decide (vorjahresumsatzCent ≤ 42000000)
 
 /-- Sperrfrist nach einem Wechsel: Basispauschalierung fünf Wirtschaftsjahre (Abs 3),
-    Kleinunternehmerpauschalierung drei (Abs 3a Z 9). `jahre` sind die seither vergangenen
-    Wirtschaftsjahre. -/
-def wiederEintritt (sperrfrist jahre : Nat) : Bool := decide (sperrfrist < jahre)
+    Kleinunternehmerpauschalierung drei (Abs 3a Z 9): „frühestens nach Ablauf von fünf (drei)
+    Wirtschaftsjahren“. `jahre` sind die seither abgelaufenen Wirtschaftsjahre; sind es mindestens
+    `sperrfrist`, ist die erneute Anwendung zulässig (nicht erst bei mehr). -/
+def wiederEintritt (sperrfrist jahre : Nat) : Bool := decide (sperrfrist ≤ jahre)
 
 /-- Bei Umsätzen bis zur Kleinunternehmergrenze (55 000 Euro) greift der Höchstbetrag nie: die
     Pauschale ist genau der Prozentsatz. -/
@@ -226,6 +229,14 @@ theorem unmoeglich_ab_ueberschreiten :
     kuMoeglich true true .steuerpflichtigAbUeberschreiten = false ∧
     kuMoeglich true true .steuerpflichtigWegenVorjahr = false := by decide
 
+/-- Der Verzicht auf die Umsatzsteuerbefreiung öffnet die Pauschalierung nur, wenn die Befreiung „nur
+    deswegen“ nicht anwendbar ist (§ 17 Abs 3a Z 2): 200 000 Euro Vorjahresumsatz und 300 000 Euro im
+    laufenden Jahr schließen sie auch mit Verzicht aus; bei 40 000 Euro Umsatz mit Verzicht geht sie. -/
+theorem verzicht_ohne_umsatzgrenzen_keine_pauschale :
+    kuMoeglich true true (Kleinunternehmer.lage true true 20000000 30000000) = false ∧
+    kuMoeglich true true (Kleinunternehmer.lage true true 0 30000000) = false ∧
+    kuMoeglich true true (Kleinunternehmer.lage true true 3800000 4000000) = true := by decide
+
 /-- Gemischter Betrieb: 30 000 Euro Dienstleistung, 10 000 Euro Handel: Dienstleistungsbetrieb;
     bei Gleichstand regelt das Gesetz nichts. -/
 theorem gemischter_betrieb :
@@ -244,10 +255,18 @@ theorem beispiel_basis :
     basisMoeglich true 42000000 = true ∧ basisMoeglich true 42000001 = false ∧
     basisMoeglich false 100 = false := by decide
 
-/-- Sperrfristen: Nach Wechsel Basispauschalierung erst nach fünf Wirtschaftsjahren wieder, die
-    Kleinunternehmerpauschalierung nach drei. -/
+/-- Sperrfristen: Nach Wechsel Basispauschalierung erst nach Ablauf von fünf Wirtschaftsjahren wieder
+    (nach vier noch nicht, nach fünf ja), die Kleinunternehmerpauschalierung nach drei (nach zwei
+    noch nicht, nach drei ja). -/
 theorem sperrfristen :
-    wiederEintritt 5 5 = false ∧ wiederEintritt 5 6 = true ∧
-    wiederEintritt 3 3 = false ∧ wiederEintritt 3 4 = true := by decide
+    wiederEintritt 5 4 = false ∧ wiederEintritt 5 5 = true ∧ wiederEintritt 5 6 = true ∧
+    wiederEintritt 3 2 = false ∧ wiederEintritt 3 3 = true ∧ wiederEintritt 3 4 = true := by decide
+
+/-- Wer die Sperrfrist abgewartet hat, bleibt zulässig: Mehr abgelaufene Jahre machen den Wiedereintritt
+    nie unzulässig. -/
+theorem wiederEintritt_monoton {s j k : Nat} (h : j ≤ k) (hj : wiederEintritt s j = true) :
+    wiederEintritt s k = true := by
+  simp only [wiederEintritt, decide_eq_true_eq] at *
+  omega
 
 end AustrianLawLean.EStG.Pauschalierung

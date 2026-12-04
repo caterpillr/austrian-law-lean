@@ -37,7 +37,10 @@ ob eine Tätigkeit eine „auf Dauer angelegte Organisation“ ist, bleibt ein P
 * **Kapitalgesellschaften sind immer Unternehmer (`kraftRechtsform_ist_unternehmer`).**
 * **Freiberufler und Landwirte brauchen den Firmenbucheintrag (`freiberufler_ohne_eintrag`,
   `freiberufler_mit_eintrag`):** Wer freiberuflich tätig ist, wird vom Ersten Buch nur erfasst, wenn
-  er sich freiwillig eintragen lässt (§ 4 Abs 2) und kein Berufsrecht entgegensteht.
+  er sich freiwillig eintragen lässt (§ 4 Abs 2) und kein Berufsrecht entgegensteht; steht Berufsrecht
+  entgegen, bleibt der freie Beruf ausgenommen, auch bei behaupteter Eintragung
+  (`berufsrecht_geht_vor`). Wer gar kein Unternehmen betreibt, ist kein Unternehmer und fällt nicht
+  unter das Erste Buch, auch wenn er freiberuflich tätig ist.
 * **Gewerbetreibende nebenberuflich:** Wer eine auf Dauer angelegte Organisation selbständiger
   wirtschaftlicher Tätigkeit betreibt, ist Unternehmer, auch ohne Gewinnabsicht
   (`dauerhaft_selbstaendig_ist_unternehmer`); wie viel Organisation „Dauer“ und „Organisation“
@@ -117,14 +120,16 @@ inductive ErstesBuch where
 
 /-- § 4 UGB: Das Erste Buch gilt für Unternehmer (Abs 1). Freie Berufe und Land- und Forstwirte
     sind von den folgenden Abschnitten ausgenommen (Abs 2, 3), außer sie tragen sich freiwillig
-    ein. Der Eintrag eines freien Berufs scheitert, wenn Berufsrecht entgegensteht. -/
+    ein. Der Eintrag eines freien Berufs scheitert, wenn Berufsrecht entgegensteht (Abs 2: „sofern
+    dem keine berufsrechtlichen Sonderbestimmungen entgegenstehen“); eine trotzdem behauptete
+    freiwillige Eintragung unterstellt ihn dann nicht dem Ersten Buch. Wer kein Unternehmer ist
+    (§§ 1 bis 3), fällt gar nicht unter Abs 1, auch wenn er freiberuflich oder land- und
+    forstwirtschaftlich tätig ist. -/
 def erstesBuch (s : Sachverhalt) : ErstesBuch :=
-  if !istUnternehmer s && !(s.freierBeruf || s.landUndForstwirt) then .nichtUnternehmer
+  if !istUnternehmer s then .nichtUnternehmer
+  else if s.freierBeruf && s.berufsrechtVerbietetEintrag then .ausgenommenEintragVerboten
   else if (s.freierBeruf || s.landUndForstwirt) && !s.freiwilligEingetragen then
-    if s.freierBeruf && s.berufsrechtVerbietetEintrag then .ausgenommenEintragVerboten
-    else .ausgenommenEintragMoeglich
-  else if s.freierBeruf && s.berufsrechtVerbietetEintrag && !s.freiwilligEingetragen then
-    .ausgenommenEintragVerboten
+    .ausgenommenEintragMoeglich
   else .anwendbar
 
 /-- Kapitalgesellschaften und die übrigen Formen des § 2 sind immer Unternehmer. -/
@@ -156,6 +161,15 @@ theorem freiberufler_mit_eintrag :
 theorem freiberufler_eintrag_verboten :
     erstesBuch { dauerhafteOrganisation := true, freierBeruf := true, berufsrechtVerbietetEintrag := true }
       = .ausgenommenEintragVerboten := by
+  decide
+
+/-- Behauptete Eintragung hilft nicht, wenn das Berufsrecht sie verbietet; ein freier Beruf ohne
+    Unternehmen ist gar kein Unternehmer. -/
+theorem berufsrecht_geht_vor :
+    erstesBuch { dauerhafteOrganisation := true, freierBeruf := true, freiwilligEingetragen := true,
+                 berufsrechtVerbietetEintrag := true } = .ausgenommenEintragVerboten ∧
+    erstesBuch { freierBeruf := true } = .nichtUnternehmer ∧
+    erstesBuch { landUndForstwirt := true, freiwilligEingetragen := true } = .nichtUnternehmer := by
   decide
 
 /-- Eine GmbH: Erstes Buch anwendbar. -/

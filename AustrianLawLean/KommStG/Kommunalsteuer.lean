@@ -50,7 +50,8 @@ Abfrage: `ris.py judikatur "KommStG 1993 §9" --gericht Vwgh` (3 Treffer).
   Geschäftsführerin ist nach § 2 lit a eine an Kapitalgesellschaften beteiligte Person im Sinne des
   § 22 Z 2 EStG und damit Dienstnehmerin im Sinne des KommStG, auch wenn sie Einkünfte aus sonstiger
   selbständiger Arbeit bezieht und GSVG-versichert ist. Ihr Bezug gehört zur Bemessungsgrundlage
-  (`bezug_gesellschafterin_in_bemessung`). Das schließt eine offene Frage in
+  (`bezug_gesellschafterin_in_bemessung`). Voraussetzung ist, dass ihre Beschäftigung
+  sonst alle Merkmale eines Dienstverhältnisses erfüllt (§ 22 Z 2 EStG; im Modell vorausgesetzt). Das schließt eine offene Frage in
   `GmbHG.GesellschafterGeschaeftsfuehrer` (dort „Nicht modelliert“).
 * **Der Freibetrag ist eine Freigrenze mit Sprung (`sprung_bei_1460`):** Bei 1 460 Euro Lohn im Monat
   beträgt die Steuer 10,95 Euro, bei 1 460,01 Euro 43,80 Euro. Die Steuer wächst trotzdem mit der
@@ -86,8 +87,10 @@ inductive Person where
   | dienstverhaeltnis
   /-- Freier Dienstnehmer im Sinne des § 4 Abs 4 ASVG. -/
   | freierDienstnehmer
-  /-- Eine an einer Kapitalgesellschaft beteiligte Person; der Anteil am Stammkapital in
-      Hundertstelprozent (10 000 sind 100 %). -/
+  /-- Eine an einer Kapitalgesellschaft beteiligte Person, die für die Gesellschaft tätig ist und
+      deren Beschäftigung sonst alle Merkmale eines Dienstverhältnisses erfüllt (so verlangt es
+      § 22 Z 2 EStG; das Beschäftigungsmerkmal wird hier vorausgesetzt, nicht geprüft). Der Anteil
+      am Stammkapital in Hundertstelprozent (10 000 sind 100 %). -/
   | beteiligt (anteil : Nat)
   /-- Selbständiger Werkunternehmer (kein Dienstnehmer). -/
   | werkunternehmer
@@ -114,13 +117,15 @@ def steuer (b : Nat) : Nat :=
 /-! ## Sätze -/
 
 /-- Eine wesentlich beteiligte Geschäftsführerin (über 25 %) ist Dienstnehmerin im Sinne des
-    KommStG. -/
+    KommStG, sofern ihre Beschäftigung die übrigen Merkmale eines Dienstverhältnisses erfüllt (§ 22
+    Z 2 EStG; im Modell vorausgesetzt, siehe `Person.beteiligt`). -/
 theorem wesentlich_beteiligte_ist_dienstnehmerin (anteil : Nat) (h : 2500 < anteil) :
     istDienstnehmer (.beteiligt anteil) = true := by
   simp [istDienstnehmer, wesentlichBeteiligt, h]
 
 /-- Bei 25 % und weniger Beteiligung ist die beteiligte Person als solche keine Dienstnehmerin nach
-    der ersten Alternative; sie kann es über ein Dienstverhältnis sein. -/
+    der dritten Alternative des § 2 lit a (§ 22 Z 2 EStG); sie kann es über ein Dienstverhältnis
+    (erste Alternative) sein. -/
 theorem bis_25_prozent_nicht_beteiligt_im_sinne_22 (anteil : Nat) (h : anteil ≤ 2500) :
     istDienstnehmer (.beteiligt anteil) = false := by
   simp [istDienstnehmer, wesentlichBeteiligt]; omega

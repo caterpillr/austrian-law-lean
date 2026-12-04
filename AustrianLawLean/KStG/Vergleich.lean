@@ -20,10 +20,12 @@ Fassung vom 4. Dezember 2026, CC BY 4.0) und in `EStG.Tarif` (§ 33 Abs 1 EStG, 
 
 ## Befunde
 
-* **Die GmbH mit voller Ausschüttung belastet höchstens mit 44,175 %
-  (`gesamtbelastung_hoechstens`):** 23 % Körperschaftsteuer, vom Rest 27,5 %, das sind
-  0,23 + 0,77 · 0,275 = 0,44175. Bei 100 000 Euro Gewinn bleiben 55 825 Euro
-  (`beispiel_100000_gmbh`).
+* **Die GmbH mit voller Ausschüttung belastet höchstens mit 44,175 %, solange die
+  Körperschaftsteuer über der Mindeststeuer liegt (`gesamtbelastung_hoechstens`):** 23 %
+  Körperschaftsteuer, vom Rest 27,5 %, das sind 0,23 + 0,77 · 0,275 = 0,44175. Bei kleinen Gewinnen
+  schlägt die Mindeststeuer von 500 Euro durch: Bei 1 000 Euro Gewinn sind es 63,75 %, und bei
+  Gewinnen unter 500 Euro klemmt der Rest der GmbH im Modell auf null (Nat-Subtraktion). Bei
+  100 000 Euro Gewinn bleiben 55 825 Euro (`beispiel_100000_gmbh`).
 * **Beim Einzelunternehmen bleiben bei 100 000 Euro 66 182 Euro übrig (`beispiel_100000_einzel`)**,
   beim Tarif 2026 und ohne Sozialversicherung, Gewinnfreibetrag und Absetzbeträge: Der Einzelunternehmer
   ist bei 100 000 Euro Gewinn besser dran, wenn die GmbH alles ausschüttet.
@@ -96,6 +98,11 @@ theorem gesamtbelastung_hoechstens (gewinn : Nat) (h : mindeststeuer 4 ≤ steue
   unfold steuer
   simp only [Int.toNat_natCast]
   omega
+
+/-- Grenzfall zu `gesamtbelastung_hoechstens`: Bei 1 000 Euro Gewinn greift die Mindeststeuer von
+    500 Euro; nach Kapitalertragsteuer bleiben 362,50 Euro, die Belastung ist 63,75 %. Bei 400 Euro
+    Gewinn bleibt der GmbH null. -/
+example : gmbhAusgeschuettet 23 100000 = 36250 ∧ gmbhBehalten 23 40000 = 0 := by decide
 
 /-- Bei kleinen Gewinnen bis zum ersten Grenzbetrag (13 539 Euro für 2026) bleibt dem
     Einzelunternehmer mindestens so viel wie der GmbH mit voller Ausschüttung: Die Einkommensteuer ist

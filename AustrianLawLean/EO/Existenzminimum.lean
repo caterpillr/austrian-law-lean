@@ -90,7 +90,9 @@ Sonderzahlungen im Jahr prüft der Aufrufer.
 des Richtsatzes bei täglicher oder wöchentlicher Leistung wird auf Cent abgerundet. (2) Der
 Unterhaltsgrundbetrag wird je Person auf volle Euro abgerundet (n mal der abgerundete Betrag), der
 allgemeine Grundbetrag einmal. (3) Der Unterhaltssteigerungsbetrag und der allgemeine Steigerungsbetrag
-werden zusammen (30 plus 10 je Person Prozent des Mehrbetrags) auf Cent abgerundet. (4) „Um 20 %“ und
+werden zusammen (30 plus 10 je Person Prozent des Mehrbetrags) auf Cent abgerundet; das Abrunden
+bleibt ohne Wirkung, weil der Mehrbetrag stets ein ganzer Eurobetrag ist (`steigerung_ohne_rest`),
+getrennte und gemeinsame Rechnung liefern dasselbe. (4) „Um 20 %“ und
 „um ein Sechstel“ in Abs 2 beziehen sich beide auf den Betrag nach Abs 1 (den Richtsatz), nicht
 aufeinander. Ein Abgleich mit den amtlichen Tabellen des laufenden Jahres ist nicht erfolgt;
 Abweichungen durch diese Rundungsannahmen sind möglich.
@@ -482,5 +484,66 @@ theorem sonderzahlung_mit_eigenem_freibetrag :
     pfaendbarSonderzahlung richtsatz2026 2 200000 < 200000 ∧
     pfaendbarImSonderzahlungsmonat richtsatz2026 2 240000 200000 = 28500 + 8500 := by
   decide
+
+/-! ### Rundung: der Mehrbetrag ist stets ein ganzer Eurobetrag -/
+
+/-- Wer auf ein Vielfaches von `k` abrundet, wo 100 den Schritt `k` teilt, landet auf ganzen Euro. -/
+theorem abrunden_ganze_euro {k : Nat} (h : 100 ∣ k) (x : Nat) : 100 ∣ abrunden k x :=
+  Nat.dvd_trans h (Nat.dvd_mul_left k _)
+
+theorem min_ganze_euro {a b : Nat} (ha : 100 ∣ a) (hb : 100 ∣ b) : 100 ∣ min a b := by
+  rw [Nat.min_def]; split <;> assumption
+
+/-- Die Berechnungsgrundlage ist stets ein ganzer Eurobetrag (§ 291 Abs 2: Vielfaches von 20, 5 oder
+    1 Euro). -/
+theorem berechnungsgrundlage_ganze_euro (z : Zeitraum) (gesamt abzuege : Nat) :
+    100 ∣ berechnungsgrundlage z gesamt abzuege := by
+  unfold berechnungsgrundlage
+  apply abrunden_ganze_euro
+  cases z <;> decide
+
+/-- Der Grundbetrag ist stets ein ganzer Eurobetrag (§ 291a Abs 5: auf volle Euro abgerundet). -/
+theorem grundbetrag_ganze_euro (b : Nat) (s : Bool) (n : Nat) : 100 ∣ grundbetrag b s n := by
+  unfold grundbetrag allgemeinerGrundbetrag unterhaltsgrundbetrag
+  exact Nat.dvd_add (abrunden_ganze_euro (Nat.dvd_refl 100) _)
+    (Nat.dvd_trans (abrunden_ganze_euro (Nat.dvd_refl 100) _) (Nat.dvd_mul_left _ _))
+
+/-- Befund zur Rundung: Der Mehrbetrag (Berechnungsgrundlage, höchstens die Höchstberechnungsgrundlage,
+    minus Grundbetrag) ist stets ein ganzer Eurobetrag. Deshalb ist 30 % plus je 10 % je Person davon
+    ein exaktes Vielfaches von 10 Cent: Beim Steigerungsbetrag bleibt nie ein Rest, es wird nichts
+    abgerundet, und allgemeiner und Unterhaltssteigerungsbetrag getrennt oder zusammen zu rechnen
+    ergibt dasselbe. Gerundet wird nur beim Richtsatz je Tag und Woche (Ein Dreißigstel) und in den
+    Grundbeträgen (§ 291a Abs 5). -/
+theorem steigerung_ohne_rest (z : Zeitraum) (b : Nat) (s : Bool) (n gesamt abzuege : Nat) :
+    100 ∣ min (berechnungsgrundlage z gesamt abzuege) (hoechstgrundlage z.schritt b) -
+      grundbetrag b s n ∧
+    (min (berechnungsgrundlage z gesamt abzuege) (hoechstgrundlage z.schritt b) -
+      grundbetrag b s n) * steigerungssatz n / 100 * 100 =
+    (min (berechnungsgrundlage z gesamt abzuege) (hoechstgrundlage z.schritt b) -
+      grundbetrag b s n) * steigerungssatz n := by
+  have hs : 100 ∣ z.schritt := by cases z <;> decide
+  have h1 : 100 ∣ min (berechnungsgrundlage z gesamt abzuege) (hoechstgrundlage z.schritt b) :=
+    min_ganze_euro (berechnungsgrundlage_ganze_euro z gesamt abzuege) (abrunden_ganze_euro hs _)
+  have h2 := Nat.dvd_sub h1 (grundbetrag_ganze_euro b s n)
+  exact ⟨h2, Nat.div_mul_cancel (Nat.dvd_trans h2 (Nat.dvd_mul_right _ _))⟩
+
+/-- Der unpfändbare Freibetrag ist stets ein Vielfaches von 10 Cent (Grundbetrag in ganzen Euro,
+    Steigerung in Zehn-Cent-Schritten). Das wird für die 75 % des § 291b EO gebraucht. -/
+theorem freibetrag_vielfaches_von_10_cent (z : Zeitraum) (r : Nat) (s : Bool) (n gesamt abzuege : Nat) :
+    10 ∣ freibetrag z r s n (berechnungsgrundlage z gesamt abzuege) := by
+  have hs : 100 ∣ z.schritt := by cases z <;> decide
+  have h1 : 100 ∣ min (berechnungsgrundlage z gesamt abzuege) (hoechstgrundlage z.schritt (z.basis r)) :=
+    min_ganze_euro (berechnungsgrundlage_ganze_euro z gesamt abzuege) (abrunden_ganze_euro hs _)
+  have hg := grundbetrag_ganze_euro (z.basis r) s n
+  have h2 := Nat.dvd_sub h1 hg
+  obtain ⟨k, hk⟩ := h2
+  have h10s : 10 ∣ steigerungssatz n := by unfold steigerungssatz; omega
+  unfold freibetrag freibetragAus
+  dsimp only
+  split
+  · omega
+  · rw [hk, Nat.mul_assoc, Nat.mul_div_cancel_left _ (by decide : 0 < 100)]
+    have : 10 ∣ k * steigerungssatz n := Nat.dvd_trans h10s (Nat.dvd_mul_left _ _)
+    omega
 
 end AustrianLawLean.EO.Existenzminimum

@@ -100,29 +100,37 @@ inductive Lage where
   | steuerpflichtigWegenVorjahr
   /-- Im laufenden Jahr um mehr als 10 % überschritten: ab diesem Zeitpunkt nicht mehr befreit. -/
   | steuerpflichtigAbUeberschreiten
-  /-- Verzicht nach § 6 Abs 3: Der Unternehmer behandelt seine Umsätze als steuerpflichtig. -/
+  /-- Verzicht nach § 6 Abs 3: Die Umsätze wären nach den Umsatzgrenzen befreit (Vorjahr höchstens
+      55 000 Euro, laufendes Jahr höchstens 60 500 Euro), der Unternehmer behandelt sie aber als
+      steuerpflichtig. Wer die Grenzen ohnehin überschreitet, ist `steuerpflichtigWegenVorjahr` bzw.
+      `steuerpflichtigAbUeberschreiten`, auch mit Verzicht. -/
   | steuerpflichtigWegenVerzicht
   /-- Das Unternehmen wird in einem anderen Mitgliedstaat betrieben: nicht modelliert. -/
   | auslandNichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 Z 27: Beurteilung bei Betrieb im Inland. `vorjahr` ist der anrechenbare Umsatz des
+/-- § 6 Abs 1 Z 27: Beurteilung bei Betrieb im Inland. Der Verzicht (Abs 3) ändert nur etwas, wenn die
+    Umsatzgrenzen sonst die Befreiung ergäben (`steuerpflichtigWegenVerzicht`); wer die Grenzen
+    überschreitet, ist aus diesem Grund steuerpflichtig, nicht „nur wegen des Verzichts“. `vorjahr` ist der anrechenbare Umsatz des
     vorangegangenen Kalenderjahres, `laufend` der bisher im laufenden Kalenderjahr erzielte
     anrechenbare Umsatz, jeweils in Cent. -/
 def lage (inland verzicht : Bool) (vorjahr laufend : Nat) : Lage :=
   if !inland then .auslandNichtModelliert
-  else if verzicht then .steuerpflichtigWegenVerzicht
   else if grenzeCent < vorjahr then .steuerpflichtigWegenVorjahr
-  else if laufend ≤ grenzeCent then .befreit
-  else if 10 * laufend ≤ 11 * grenzeCent then .befreitBisJahresende
+  else if laufend ≤ grenzeCent then (if verzicht then .steuerpflichtigWegenVerzicht else .befreit)
+  else if 10 * laufend ≤ 11 * grenzeCent then
+    (if verzicht then .steuerpflichtigWegenVerzicht else .befreitBisJahresende)
   else .steuerpflichtigAbUeberschreiten
 
 /-- Sind die Umsätze steuerfrei? -/
 def befreit (l : Lage) : Bool := l == .befreit || l == .befreitBisJahresende
 
 /-- § 12 Abs 3 Z 1: Vorsteuerabzug ist für Gegenstände, die zu steuerfreien Umsätzen verwendet
-    werden, ausgeschlossen. Hier vereinfacht: Wer befreit ist, hat keinen Vorsteuerabzug. -/
-def vorsteuerabzug (l : Lage) : Bool := !befreit l
+    werden, ausgeschlossen. Hier vereinfacht: Wer befreit ist, hat keinen Vorsteuerabzug. `none`: Das
+    Unternehmen wird in einem anderen Mitgliedstaat betrieben (`auslandNichtModelliert`), das Modell
+    weiß es nicht. -/
+def vorsteuerabzug (l : Lage) : Option Bool :=
+  if l == .auslandNichtModelliert then none else some (!befreit l)
 
 /-- § 6 Abs 3: Der Verzicht „bindet den Unternehmer mindestens für fünf Kalenderjahre“. Der Verzicht
     gilt ab dem Jahr `v`; gebunden ist er in den Jahren `v` bis `v + 4`. -/
@@ -136,16 +144,17 @@ def widerrufMoeglich (v j : Nat) : Bool := decide (v + 5 ≤ j)
 theorem befreit_monoton {verzicht : Bool} {vor l1 l2 : Nat} (h : l1 ≤ l2)
     (hb : befreit (lage true verzicht vor l2) = true) : befreit (lage true verzicht vor l1) = true := by
   unfold lage befreit at *
-  by_cases c1 : verzicht = true
-  · simp [c1] at hb
   by_cases c2 : grenzeCent < vor
-  · simp [c1, c2] at hb
+  · simp [c2] at hb
+  by_cases c1 : verzicht = true
+  · by_cases c3 : l2 ≤ grenzeCent <;> by_cases c4 : 10 * l2 ≤ 11 * grenzeCent <;>
+      simp [c1, c2, c3, c4] at hb
   by_cases c3 : l2 ≤ grenzeCent
   · have c3' : l1 ≤ grenzeCent := by omega
     simp [c1, c2, c3']
   by_cases c4 : 10 * l2 ≤ 11 * grenzeCent
   · by_cases c5 : l1 ≤ grenzeCent <;> simp [c1, c2, c5] <;> omega
-  · simp [c1, c2, c3, c4] at hb
+  · simp [c2, c3, c4] at hb
 
 /-- Die Toleranz gilt nur im laufenden Jahr: Wer im Jahr mehr als 55 000 Euro erzielt hat (auch bis
     60 500 Euro), ist im Folgejahr, ohne Verzicht, nie befreit. -/
@@ -153,10 +162,26 @@ theorem toleranz_nicht_im_folgejahr (vor laufend : Nat) (h : grenzeCent < vor) :
     lage true false vor laufend = .steuerpflichtigWegenVorjahr := by
   simp [lage, h]
 
+/-- Der Verzicht überschattet die Umsatzgrenzen nicht: Wer im Vorjahr über 55 000 Euro lag oder im
+    laufenden Jahr über 60 500 Euro, ist aus diesem Grund steuerpflichtig, auch wenn er zugleich auf
+    die Befreiung verzichtet hat. `steuerpflichtigWegenVerzicht` heißt: nur wegen des Verzichts. -/
+theorem verzicht_ueberschattet_grenzen_nicht (vor laufend : Nat) :
+    (grenzeCent < vor → lage true true vor laufend = .steuerpflichtigWegenVorjahr) ∧
+    (vor ≤ grenzeCent → 10 * laufend > 11 * grenzeCent →
+      lage true true vor laufend = .steuerpflichtigAbUeberschreiten) := by
+  constructor
+  · intro h; simp [lage, h]
+  · intro h1 h2
+    have h3 : ¬ laufend ≤ grenzeCent := by unfold grenzeCent at *; omega
+    simp [lage, Nat.not_lt.mpr h1, h3, Nat.not_le.mpr h2]
+
 /-- Wer befreit ist, hat keinen Vorsteuerabzug (und umgekehrt für alle anderen Lagen mit
     Verzicht oder Steuerpflicht). -/
-theorem befreit_kein_vorsteuerabzug (l : Lage) (h : befreit l = true) : vorsteuerabzug l = false := by
-  simp [vorsteuerabzug, h]
+theorem befreit_kein_vorsteuerabzug (l : Lage) (h : befreit l = true) :
+    vorsteuerabzug l = some false := by
+  have : l ≠ .auslandNichtModelliert := by
+    intro e; subst e; simp [befreit] at h
+  simp [vorsteuerabzug, h, this]
 
 /-- Der Verzicht bindet fünf Kalenderjahre: Verzicht ab 2027 bindet 2027 bis 2031, der Widerruf wirkt
     frühestens ab 2032. -/
@@ -168,7 +193,7 @@ theorem verzicht_bindet_fuenf_jahre :
 /-- 40 000 Euro Umsatz im Jahr bei 38 000 Euro im Vorjahr: befreit. -/
 theorem vierzigtausend :
     lage true false 3800000 4000000 = .befreit ∧ befreit (lage true false 3800000 4000000) = true ∧
-    vorsteuerabzug (lage true false 3800000 4000000) = false := by decide
+    vorsteuerabzug (lage true false 3800000 4000000) = some false := by decide
 
 /-- 58 000 Euro im Jahr: Toleranz bis zum Jahresende; im Folgejahr nicht mehr befreit. -/
 theorem toleranz_beispiel :
@@ -187,8 +212,12 @@ theorem ueber_toleranz :
 /-- Verzicht, Ausland und Steuerpflicht: die übrigen Ausgänge. -/
 theorem uebrige_lagen :
     lage true true 0 0 = .steuerpflichtigWegenVerzicht ∧
-    vorsteuerabzug (lage true true 0 0) = true ∧
-    lage false false 0 0 = .auslandNichtModelliert := by decide
+    vorsteuerabzug (lage true true 0 0) = some true ∧
+    lage false false 0 0 = .auslandNichtModelliert ∧
+    vorsteuerabzug (lage false false 0 0) = none ∧
+    lage true true 0 6050000 = .steuerpflichtigWegenVerzicht ∧
+    lage true true 20000000 30000000 = .steuerpflichtigWegenVorjahr ∧
+    lage true true 0 30000000 = .steuerpflichtigAbUeberschreiten := by decide
 
 /-- Anrechenbar sind nur Umsätze ohne Hilfsgeschäfte und die genannten steuerfreien Umsätze: 70 000
     Euro Gesamtumsatz, davon 20 000 Euro aus dem Verkauf einer Maschine (Hilfsgeschäft), sind 50 000

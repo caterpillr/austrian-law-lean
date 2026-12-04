@@ -64,7 +64,7 @@ open UStG.Rechnung in
     Name und Anschrift des Leistenden, Leistung, Leistungstag oder -zeitraum, Entgelt und Steuer in einer
     Summe, Steuersatz und Ausstellungsdatum. Über 400 Euro an einen Unternehmer wäre die UID des
     Leistenden Pflicht, wenn er zum Vorsteuerabzug berechtigende Leistungen erbringt (§ 11 Abs 1 Z 3
-    lit i), und ab 10 000 Euro die des Empfängers. -/
+    lit i), und über 10 000 Euro die des Empfängers. -/
 theorem frage_uid_300 :
     mangel { anUnternehmer := true, vorsteuerabzugsrecht := true }
       { gesamtbetrag := 30000, nummer := false, empfaenger := false, uidLeistender := false } = [] ∧

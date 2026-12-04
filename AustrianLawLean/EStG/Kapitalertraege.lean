@@ -68,9 +68,12 @@ GmbH. Keine Rechtsprechung zu dem hier Modellierten gefunden.
   (`geldeinlage_25`).
 * **Bei 100 000 Euro Ausschüttung bleiben 72 500 Euro (`beispiel_ausschuettung`)**, die Kapitalertragsteuer
   von 27 500 Euro ist durch den Abzug abgegolten (§ 97 Abs 1), außer bei der Regelbesteuerungsoption.
-* **Die Regelbesteuerungsoption lohnt nur bei niedrigem Gesamteinkommen
-  (`regelbesteuerung_bei_kleinem_einkommen`):** Bis zum ersten Grenzbetrag des Tarifs ist die Tarifsteuer
-  null.
+* **Die Regelbesteuerungsoption lohnt hinreichend dann, wenn das Gesamteinkommen höchstens den ersten
+  Grenzbetrag des Tarifs erreicht (`regelbesteuerung_bei_kleinem_einkommen`):** Bis dahin ist die
+  Tarifsteuer null. Das ist nur die bewiesene hinreichende Richtung: Wer sonst nichts verdient, für den
+  lohnt die Option im Modell (Tarif 2026) noch bei einer Dividende von 68 422 Euro, aber nicht bei
+  68 423 Euro (`option_grenze_ohne_anderes_einkommen`); bei 100 000 Euro sonstigem Einkommen lohnt sie
+  für 10 000 Euro Dividende nicht.
 * **Eine Mutter-Kapitalgesellschaft mit mindestens einem Zehntel Beteiligung bekommt ohne Abzug
   ausgeschüttet (`mutter_ohne_abzug`)**, eine Privatperson nie (`privatperson_immer_abzug`).
 
@@ -198,6 +201,12 @@ theorem regelbesteuerung_bei_kleinem_einkommen (t : Tarif.Tarif) {anderes d : Na
     Dividende nicht; wer sonst nichts verdient, bei dem lohnt sie. -/
 example : optionLohnt Tarif.tarif2026 10000000 1000000 = false ∧
     optionLohnt Tarif.tarif2026 0 1000000 = true := by decide
+
+/-- Grenze der Option ohne sonstiges Einkommen (Tarif 2026): bei 68 422 Euro Dividende lohnt sie, bei
+    68 423 Euro nicht. -/
+theorem option_grenze_ohne_anderes_einkommen :
+    optionLohnt Tarif.tarif2026 0 6842200 = true ∧ optionLohnt Tarif.tarif2026 0 6842300 = false := by
+  decide
 
 /-- Alle vier Ertragsarten und die Zuflusstage: jeder Ausgang kommt vor. -/
 example : kest .privatdarlehen 100 = none ∧ kest .stilleBeteiligung 100 = none ∧

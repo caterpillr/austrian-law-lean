@@ -36,8 +36,11 @@ acht Länder weiterhin `none`.
 * **Sonstige Rauschmittel (`tirol_rauschmittel_unmodelliert`, `rauschmittel_abgabe_unmodelliert`):**
   Weil sonstige Rauschmittel im Tiroler Querschnitt nicht modelliert sind, antworten `darf` und
   `darfAbgeben` dort ehrlich mit `none` („weiß das Modell nicht“) statt mit `some true`. Dasselbe gilt
-  für die Abgabe sonstiger Rauschmittel in Burgenland, Niederösterreich, Oberösterreich und Salzburg,
-  deren Querschnitte nur Besitz und Konsum erfassen.
+  für die Abgabe sonstiger Rauschmittel in Burgenland, Niederösterreich, Oberösterreich und Salzburg
+  (nicht modelliert). Den **Erwerb** sonstiger Rauschmittel regeln Burgenland (§ 11 Abs 2) und
+  Niederösterreich (§ 18 Abs 4) nach ihrem Wortlaut nicht (nur Besitz und Konsum); `darf` liefert
+  dort `none` (`rauschmittel_erwerb_ungeregelt`). Oberösterreich und Salzburg schließen den Erwerb
+  in ihr Verbot ein.
 * **Scharfer Unterschied zu Hause (`privat_ostregion_vs_rest`):** Die drei Gesetze der Ostregion
   (Wien, Niederösterreich, Burgenland) beschränken die Alkohol- und Tabakverbote ausdrücklich auf
   öffentliche Orte bzw. Veranstaltungen — zu Hause greifen diese Verbote nicht. Die übrigen sechs
@@ -62,9 +65,21 @@ namespace AustrianLawLean.Jugendschutz
 
 open Grundlagen
 
+/-- Regelt das Landesgesetz den **Erwerb** sonstiger Rauschmittel durch junge Menschen? Burgenland
+    (§ 11 Abs 2: „nicht besitzen oder zu sich nehmen“) und Niederösterreich (§ 18 Abs 4: „nicht
+    besitzen, verwenden oder zu sich nehmen“) nennen den Erwerb nicht; das Modell weiß es dort nicht
+    und antwortet mit `none`, nicht mit „erlaubt“. -/
+def erwerbRauschmittelUngeregelt (land : Bundesland) (s : Stoff) (h : Handlung) : Bool :=
+  match land, s, h with
+  | .burgenland, .rauschmittel, .erwerben | .niederoesterreich, .rauschmittel, .erwerben => true
+  | _, _, _ => false
+
 /-- Darf ein junger Mensch dieses Alters den Stoff an diesem Ort erwerben, besitzen oder
-    konsumieren? (Alle neun Länder im Querschnitt für Alkohol, Tabak und Rauschmittel.) -/
+    konsumieren? (Alle neun Länder im Querschnitt für Alkohol, Tabak und Rauschmittel.)
+    `none`: Das Modell weiß es nicht (sonstige Rauschmittel in Tirol, Erwerb sonstiger Rauschmittel
+    in Burgenland und Niederösterreich). -/
 def darf (land : Bundesland) (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) : Option Bool :=
+  if erwerbRauschmittelUngeregelt land s h then none else
   match land with
   | .burgenland       => some (!BgldJSchG.stoffVerboten alter s h o false)
   | .kaernten         => some (!KJSG.stoffVerboten alter s h o false)
@@ -83,7 +98,7 @@ def darf (land : Bundesland) (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) 
 def abgabeModelliert (land : Bundesland) (s : Stoff) : Bool :=
   match land, s with
   | .burgenland, .rauschmittel | .niederoesterreich, .rauschmittel
-  | .oberoesterreich, .rauschmittel | .salzburg, .rauschmittel => false
+  | .oberoesterreich, .rauschmittel | .salzburg, .rauschmittel | .tirol, .rauschmittel => false
   | _, _ => true
 
 /-- Darf man einem Menschen dieses Alters den Stoff an diesem Ort abgeben (verkaufen, schenken …)?
@@ -134,7 +149,7 @@ theorem alle_laender_erfasst (land : Bundesland) (alter : Nat) (s : Stoff) (hs :
     (darf land alter s h o).isSome = true ∧
     (darfAbgeben land alter s o).isSome = true ∧
     (aufenthaltErlaubt land a).isSome = true := by
-  cases land <;> cases s <;> simp_all [darf, darfAbgeben, abgabeModelliert, aufenthaltErlaubt,
+  cases land <;> cases s <;> simp_all [darf, darfAbgeben, abgabeModelliert, erwerbRauschmittelUngeregelt, aufenthaltErlaubt,
     TJG.stoffVerboten, TJG.abgabeVerboten]
 
 /-- Grundsatz „weiß das Modell nicht“ statt „erlaubt“: Für sonstige Rauschmittel in Tirol liefert
@@ -142,16 +157,29 @@ theorem alle_laender_erfasst (land : Bundesland) (alter : Nat) (s : Stoff) (hs :
 theorem tirol_rauschmittel_unmodelliert (alter : Nat) (h : Handlung) (o : Ort) :
     darf .tirol alter .rauschmittel h o = none ∧
     darfAbgeben .tirol alter .rauschmittel o = none := by
-  simp [darf, darfAbgeben, abgabeModelliert, TJG.stoffVerboten, TJG.abgabeVerboten]
+  simp [darf, darfAbgeben, abgabeModelliert, TJG.stoffVerboten]
 
-/-- Ebenso für die Abgabe sonstiger Rauschmittel in Burgenland, Niederösterreich, Oberösterreich und
-    Salzburg: nicht modelliert, also `none` statt „erlaubt“. Modelliert ist sie in Kärnten, der
+/-- Ebenso für die Abgabe sonstiger Rauschmittel in Burgenland, Niederösterreich, Oberösterreich,
+    Salzburg und Tirol: nicht modelliert, also `none` statt „erlaubt“. Modelliert ist sie in Kärnten, der
     Steiermark, Vorarlberg und Wien (dort jeweils mit Ergebnis). -/
 theorem rauschmittel_abgabe_unmodelliert (land : Bundesland) (alter : Nat) (o : Ort) :
     darfAbgeben land alter .rauschmittel o = none ↔
       land = .burgenland ∨ land = .niederoesterreich ∨ land = .oberoesterreich ∨
       land = .salzburg ∨ land = .tirol := by
-  cases land <;> simp [darfAbgeben, abgabeModelliert, TJG.abgabeVerboten]
+  cases land <;> simp [darfAbgeben, abgabeModelliert]
+
+/-- Den Erwerb sonstiger Rauschmittel regeln Burgenland und Niederösterreich nicht: `darf` liefert
+    dort `none` (nicht „erlaubt“), in Kärnten, Oberösterreich, Salzburg und Wien dagegen ein
+    Ergebnis (Verbot für unter 18, ohne ärztliche Anordnung). Besitz und Konsum bleiben in
+    Burgenland und Niederösterreich modelliert. -/
+theorem rauschmittel_erwerb_ungeregelt :
+    darf .burgenland 16 .rauschmittel .erwerben Ort.strasse = none ∧
+    darf .niederoesterreich 16 .rauschmittel .erwerben Ort.strasse = none ∧
+    darf .burgenland 16 .rauschmittel .besitzen Ort.strasse = some false ∧
+    darf .niederoesterreich 16 .rauschmittel .konsumieren Ort.strasse = some false ∧
+    darf .oberoesterreich 16 .rauschmittel .erwerben Ort.strasse = some false ∧
+    darf .salzburg 16 .rauschmittel .erwerben Ort.strasse = some false := by
+  decide
 
 /-- Strafen sind bisher nur für Wien modelliert; für die übrigen acht Länder antwortet das Modell
     ehrlich mit `none`. -/
@@ -168,7 +196,8 @@ theorem alkohol_tabak_oeffentlich_einheitlich (l1 l2 : Bundesland) (alter : Nat)
     darfAbgeben l1 alter s Ort.strasse = darfAbgeben l2 alter s Ort.strasse := by
   rcases hs with rfl | rfl | rfl <;>
     cases l1 <;> cases l2 <;>
-    simp [darf, darfAbgeben, abgabeModelliert, Ort.strasse, Ort.oeffentlich,
+    simp [darf, darfAbgeben, abgabeModelliert, erwerbRauschmittelUngeregelt, Ort.strasse,
+      Ort.oeffentlich,
       BgldJSchG.stoffVerboten, BgldJSchG.abgabeVerboten, BgldJSchG.jung,
       KJSG.stoffVerboten, KJSG.abgabeVerboten, KJSG.jung,
       NOeJG.stoffVerboten, NOeJG.abgabeVerboten, NOeJG.jung,

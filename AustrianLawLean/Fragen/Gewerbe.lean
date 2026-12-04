@@ -41,13 +41,13 @@ open UStG.Kleinunternehmer in
     Abs 3), sind dann aber fünf Kalenderjahre daran gebunden. -/
 theorem frage_umsatzsteuer_40000 :
     lage true false 3000000 4000000 = .befreit ∧
-    vorsteuerabzug (lage true false 3000000 4000000) = false := by
+    vorsteuerabzug (lage true false 3000000 4000000) = some false := by
   decide
 
 open UStG.Kleinunternehmer in
 /-- **Frage:** Ich war voriges Jahr mit 40 000 Euro Umsatz Kleinunternehmer und habe heuer schon 58 000
     Euro erreicht. Muss ich jetzt Umsatzsteuer verrechnen, und wie ist es im nächsten Jahr?
-    **Antwort:** Nein, nicht mehr in diesem Jahr: Wird die Kleinunternehmergrenze von 55 000 Euro um
+    **Antwort:** Nein, noch nicht in diesem Jahr: Wird die Kleinunternehmergrenze von 55 000 Euro um
     nicht mehr als 10 % überschritten (bis 60 500 Euro), gilt die Befreiung noch bis zum Ende des
     Kalenderjahres (§ 6 Abs 1 Z 27 UStG). Im nächsten Jahr sind Sie aber nicht mehr befreit, weil Ihr
     Umsatz im vorangegangenen Kalenderjahr über 55 000 Euro lag. Bei mehr als 60 500 Euro endet die

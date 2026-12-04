@@ -44,7 +44,7 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   mehr Einkommen 99 Cent weniger netto bedeuten. Mehr als einen Euro kostet die Rundung nie, auch das ist bewiesen.
 - **Die Zahlen von 2027 stehen nicht im Gesetz.** Die Tarifstufen und Absetzbeträge werden jährlich per
   Verordnung angepasst; alle 5 Tarifgrenzen und alle 22 Beträge der Verordnung 2027 folgen exakt aus der
-  2,2666-%-Formel. Selbst die Fassung des § 33 EStG, die ab 2027 gilt, nennt noch die Werte von 2026 —
+  Formel „2,2666 % periodisch“. Selbst die Fassung des § 33 EStG, die ab 2027 gilt, nennt noch die Werte von 2026 —
   ändert aber die Aufteilung des Familienbonus Plus auf höchstens 75 % / 25 % ab dem 4. Geburtstag
   (500,04 € Verlust bei Einverdiener-Paaren; halbe Cent bei einzelnen Monaten ab 18).
 - **Reihenfolge und Einschleifen im Steuerrecht.** Die gesetzliche Abzugsreihenfolge in § 33 Abs 2 EStG

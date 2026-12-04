@@ -115,11 +115,11 @@ theorem lena_unternehmerin :
     steuerpflichtig und hat Vorsteuerabzug, und der Verzicht bindet fünf Jahre. -/
 theorem lena_kleinunternehmerin :
     Kleinunternehmer.lage true false 0 4000000 = .befreit ∧
-    Kleinunternehmer.vorsteuerabzug (Kleinunternehmer.lage true false 0 4000000) = false ∧
+    Kleinunternehmer.vorsteuerabzug (Kleinunternehmer.lage true false 0 4000000) = some false ∧
     Kleinunternehmer.lage true false 4000000 5800000 = .befreitBisJahresende ∧
     Kleinunternehmer.lage true false 5800000 100000 = .steuerpflichtigWegenVorjahr ∧
     Kleinunternehmer.lage true false 4000000 6500000 = .steuerpflichtigAbUeberschreiten ∧
-    Kleinunternehmer.vorsteuerabzug (Kleinunternehmer.lage true true 0 4000000) = true ∧
+    Kleinunternehmer.vorsteuerabzug (Kleinunternehmer.lage true true 0 4000000) = some true ∧
     Kleinunternehmer.gebunden 2026 2030 = true ∧ Kleinunternehmer.gebunden 2026 2031 = false := by decide
 
 /-- Teil 4: Gewinn nach der Einnahmen-Ausgaben-Rechnung 31 000 Euro (40 000 minus 9 000), Grundfreibetrag
@@ -149,7 +149,8 @@ set_option maxRecDepth 4000 in
     Einnahmen-Ausgaben-Rechnung (Gewinn 31 000 Euro, Einkommen 58 350 Euro) 14 787 Euro. Die Mehrsteuer
     von 9 074 Euro ist weniger als der Gewinn von 28 000 Euro. Der Verkehrsabsetzbetrag ist in allen
     Fällen gleich (Dienstverhältnis, kein Pendlerpauschale, Einkommen über der Einschleifgrenze des
-    Zuschlags). Die Nebeneinkünfte übersteigen 730 Euro: Veranlagung. -/
+    Zuschlags). Die Nebeneinkünfte (Gewinn nach Grundfreibetrag, 23 800 Euro) übersteigen 730 Euro:
+    Veranlagung. -/
 theorem lena_steuer :
     einkommen 2800000 = 5580000 ∧ einkommen 3100000 = 5835000 ∧
     Tarif.festgesetzt Tarif.tarif2026 gehaltCent = 4693 ∧
@@ -162,14 +163,19 @@ theorem lena_steuer :
       Absetzbetraege.verkehrsabsetzbetragCent Absetzbetraege.betraege2026 true false (einkommen 2800000) ∧
     Absetzbetraege.verkehrsabsetzbetragCent Absetzbetraege.betraege2026 true false gehaltCent =
       Absetzbetraege.verkehrsabsetzbetragCent Absetzbetraege.betraege2026 true false (einkommen 3100000) ∧
-    Gewinnermittlung.veranlagungspflichtig 2800000 = true := by decide
+    Gewinnermittlung.veranlagungspflichtig (Gewinnermittlung.gewinnNachGrundfreibetrag 2800000) = true ∧
+    Gewinnermittlung.gewinnNachGrundfreibetrag 2800000 = 2380000 := by decide
 
-/-- Allgemein: Wer mehr Einkommen hat, hat nach der Tarifsteuer (exakt, vor der Rundung auf volle Euro)
-    nie weniger übrig (Tarif 2026). Die
-    Nebentätigkeit lohnt vor Sozialversicherung und anderen Abzügen also immer. -/
-theorem nebentaetigkeit_lohnt :
-    Tarif.nettoGenau Tarif.tarif2026 gehaltCent ≤ Tarif.nettoGenau Tarif.tarif2026 (einkommen 2800000) := by
-  have hle : gehaltCent ≤ einkommen 2800000 := Nat.le_add_right _ _
+/-- Allgemein, für jeden Gewinn `g` (auch Verlust): Wer neben dem Gehalt einen Gewinn hat, hat nach der
+    Tarifsteuer (exakt, vor der Rundung auf volle Euro) nie weniger übrig als mit dem Gehalt allein
+    (Tarif 2026). Die Nebentätigkeit lohnt vor Sozialversicherung und anderen Abzügen also immer. -/
+theorem nebentaetigkeit_lohnt (g : Int) :
+    Tarif.nettoGenau Tarif.tarif2026 gehaltCent ≤ Tarif.nettoGenau Tarif.tarif2026 (einkommen g) := by
+  have hle : gehaltCent ≤ einkommen g := Nat.le_add_right _ _
   exact Tarif.mehr_brutto_mehr_netto Tarif.tarif2026 hle
+
+/-- Der Fall aus Teil 5 als Beispiel zum allgemeinen Satz: bei 28 000 Euro Gewinn. -/
+example : Tarif.nettoGenau Tarif.tarif2026 gehaltCent ≤
+    Tarif.nettoGenau Tarif.tarif2026 (einkommen 2800000) := nebentaetigkeit_lohnt 2800000
 
 end AustrianLawLean.Faelle.Nebenberuflich

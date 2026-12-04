@@ -55,7 +55,9 @@ Abgefragt: `ris.py judikatur "EO §291a"`, Gericht `Justiz`.
   Modell.
 
 **Annahmen:** (1) Die Personen, die Exekution wegen Unterhalts führen, zählen bei den Unterhaltsberechtigten
-nicht mit (§ 291b Abs 2 Halbsatz 2); die übrigen schon. (2) Die 75 % werden auf Cent abgerundet. (3) Die
+nicht mit (§ 291b Abs 2 Halbsatz 2); die übrigen schon. (2) Die 75 % werden auf Cent abgerundet; das spielt nur eine Rolle, wenn 75 % eines Zehn-Cent-Betrags auf
+einen halben Cent fallen (`freibetrag291b_hoechstens_halber_cent`), im Fall (2 400 Euro, zwei Kinder, eines
+exekutiert) geht es exakt auf. (3) Die
 Aufteilung nach Abs 3 ist verhältnismäßig nach der laufenden monatlichen Unterhaltsleistung, auf Cent
 abgerundet.
 
@@ -108,6 +110,15 @@ def verteile (u l f : Nat) : Verteilung :=
     Höhe seiner laufenden monatlichen Unterhaltsleistung `m` im Verhältnis zur Summe `l` (§ 291b
     Abs 3 Satz 1), auf Cent abgerundet. -/
 def anteilLaufend (u l m : Nat) : Nat := (verteile u l 0).laufend * m / l
+
+/-- Rundung beim Freibetrag nach § 291b: Der Freibetrag nach § 291a ist stets ein Vielfaches von 10
+    Cent, 75 % davon fallen daher auf ganze oder halbe Cent. Abgerundet wird höchstens ein halber Cent
+    (`freibetrag291b` rundet auf Cent ab). -/
+theorem freibetrag291b_hoechstens_halber_cent (z : Zeitraum) (r : Nat) (s : Bool) (m gesamt abzuege : Nat) :
+    freibetrag z r s m (berechnungsgrundlage z gesamt abzuege) * 75 % 100 = 0 ∨
+    freibetrag z r s m (berechnungsgrundlage z gesamt abzuege) * 75 % 100 = 50 := by
+  have h := freibetrag_vielfaches_von_10_cent z r s m gesamt abzuege
+  omega
 
 /-- Hilfssatz: Das Existenzminimum bei Unterhaltsexekution ist nie größer als das allgemeine. -/
 theorem freibetrag291b_le (z : Zeitraum) (r : Nat) (s : Bool) (n k bg : Nat) :
@@ -167,8 +178,8 @@ theorem anteil_hoechstens_leistung (u l m : Nat) (h : m ≤ l) : anteilLaufend u
 /-! ### Beispiele (Monat, Richtsatz 2026, Cent) -/
 
 /-- Nettolohn 2 400 Euro, zwei Unterhaltspflichten, 13. und 14. Monatsbezug: gewöhnliche Gläubigerin
-    285 Euro pfändbar; ein Kind mit Unterhaltsexekution: Freibetrag 75 % von (1 308 + 261) Euro, also
-    1 426,05 Euro, pfändbar 973,95 Euro; der Unterschiedsbetrag ist 688,95 Euro. Bei 400 Euro laufendem
+    285 Euro pfändbar; ein Kind mit Unterhaltsexekution: Freibetrag 75 % von 1 901,40 Euro (Grundbetrag
+    1 569 Euro plus 40 % des Mehrbetrags von 831 Euro), also 1 426,05 Euro, pfändbar 973,95 Euro; der Unterschiedsbetrag ist 688,95 Euro. Bei 400 Euro laufendem
     Unterhalt gehen davon vorweg 400 Euro an das Kind, der Rest von 288,95 Euro an Rückstände. -/
 example :
     pfaendbar .monat richtsatz2026 true 2 240000 = 28500 ∧

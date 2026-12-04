@@ -91,7 +91,8 @@ def beitrag (jahr lohn : Nat) (alterBefreit : Bool) : Nat :=
 
 /-! ## Sätze -/
 
-/-- Der Beitragssatz sinkt nie von einem Jahr zum nächsten. -/
+/-- Der Beitragssatz steigt nie von einem Jahr zum nächsten: Er bleibt gleich oder sinkt (so wie
+    2017, 2018, 2025 und 2028). -/
 theorem satz_sinkt (jahr : Nat) : satz (jahr + 1) ≤ satz jahr := by
   unfold satz
   repeat' split
@@ -131,7 +132,8 @@ theorem wesentlich_beteiligt_beitragspflichtig (anteil : Nat) (h : 2500 < anteil
     istDienstnehmer (.beteiligt anteil) = true :=
   KommStG.Kommunalsteuer.wesentlich_beteiligte_ist_dienstnehmerin anteil h
 
-/-- Ein Beitrag bis zur Freigrenze von 1 095 Euro ist null. -/
+/-- Ein Monatslohn bis zum Freibetrag von 1 095 Euro (er mindert die Beitragsgrundlage) ergibt
+    Beitrag null; bei der Freigrenze von 1 460 Euro sind es 13,50 Euro. -/
 example : beitrag 2026 109500 false = 0 ∧ beitrag 2026 146000 false = 1350 := by decide
 
 end AustrianLawLean.FLAG.Dienstgeberbeitrag

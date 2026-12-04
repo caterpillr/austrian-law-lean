@@ -172,9 +172,13 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
   angegebene Gesetzesnummer (VwGVG) und eine selbst hochgerechnete Geringfügigkeitsgrenze 2026, die
   in der Kundmachung fehlt. Beim Einpflegen Gesetzesnummern mit `ris.py gesetz` und Jahresbeträge
   gegen die Kundmachung prüfen; steht jetzt auch in PAKET.md.
-* 2026-12-04 (Review, offen): `BgldJSchG/Querschnitt.lean:93` und `NOeJG/Querschnitt.lean:97` liefern
-  für den Erwerb von Rauschmitteln `false` („nicht verboten“), obwohl das Landesgesetz den Erwerb nicht
-  regelt; `Jugendschutz.darf` macht daraus `some true`. Ehrlich wäre `none` wie bei der Abgabe.
+* 2026-12-04 (Review, erledigt): `BgldJSchG/Querschnitt.lean` und `NOeJG/Querschnitt.lean` gaben für den
+  Erwerb sonstiger Rauschmittel `false` („nicht verboten“) zurück, obwohl § 11 Abs 2 Bgld. JSchG und
+  § 18 Abs 4 NÖ JG nur Besitz und Konsum nennen; `Jugendschutz.darf` machte daraus `some true`. Jetzt
+  liefert `darf` dort `none` (`erwerbRauschmittelUngeregelt`, `rauschmittel_erwerb_ungeregelt`).
+  Ebenso lieferte `abgabeModelliert` für Tirol/Rauschmittel `true`, obwohl der Docstring das Gegenteil
+  sagte. Lehre: Ein Platzhalter `false` in einer Bool-Funktion muss an der Stelle, die `some` daraus
+  macht, durch `none` abgefangen werden.
 * 2026-12-04 (AP 10): Eine Frage sprach vom „Ende des Schuljahres“, das Gesetz (§ 11 Abs 3 SchPflG)
   vom „Ende des Unterrichtsjahres“, zwei Monate früher. Die Antwort „Ja“ stimmte nur für das
   Unterrichtsjahr. Fragen müssen die Fachbegriffe des Gesetzes verwenden, auch wenn der Alltag sie

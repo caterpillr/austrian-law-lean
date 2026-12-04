@@ -40,12 +40,14 @@ gegeben (Parameter `Leistung`); die Abgrenzung von Haupt- und Nebenleistung nich
 
 * **Die Sätze sind gestaffelt (`vorrang_niedrigster`):** Abs 1a geht Abs 2 vor, Abs 2 geht Abs 3 vor,
   Abs 3 geht dem Normalsatz vor; ergibt sich also ein ermäßigter Satz, gilt der niedrigste der
-  zutreffenden („Ist der Steuersatz nach Abs. 1a nicht anzuwenden“).
+  zutreffenden („Ist der Steuersatz nach Abs. 1a nicht anzuwenden“); bewiesen ist, dass das Ergebnis
+  nie über dem Satz einer zutreffenden Ziffer und nie über 20 % liegt.
 * **Ein Wohnungsmietvertrag trägt 10 % (`miete_wohnzweck_10`), eine Beratungsleistung 20 %
   (`beratung_20`), ein Konzert 13 % (`kuenstler_13`).**
 * **Von brutto zu netto (`netto_plus_steuer_brutto`):** Das abgerundete Entgelt und die Steuer aus dem
   Bruttobetrag ergeben zusammen genau den Bruttobetrag. In Cent können Steuer aus dem Entgelt und Steuer
-  aus dem Brutto um einen Cent auseinanderfallen (Beispiel am Ende).
+  aus dem Brutto auseinanderfallen (Beispiel am Ende: 1 Cent brutto bei 20 % sind 1 Cent Steuer,
+  1 Cent Entgelt aber 0 Cent).
 * **Mehr Entgelt, nie weniger Steuer (`steuer_monoton`), niedrigerer Satz, nie mehr Steuer
   (`steuer_satz_monoton`).**
 
@@ -147,10 +149,14 @@ example : steuer .normal 100000 = 20000 ∧ steuer .dreizehn 100000 = 13000 ∧
     steuer .zehn 100000 = 10000 ∧ steuer .viereinhalbNeun 100000 = 4900 ∧
     steuer .jungholzMittelberg 100000 = 19000 ∧ brutto .normal 100000 = 120000 := by decide
 
-/-- Vorrang: Der Satz, der sich ergibt, ist nie höher als der Normalsatz, und trifft Abs 1a zu, gilt
-    4,9 % auch dann, wenn zugleich Abs 2 und 3 zutreffen. -/
+/-- Vorrang: Der Satz, der sich ergibt, ist nie höher als der Normalsatz und nie höher als der Satz
+    jeder zutreffenden Ziffer (4,9 % bei Abs 1a, 10 % bei Abs 2, 13 % bei Abs 3); trifft Abs 1a zu,
+    gilt 4,9 % auch dann, wenn zugleich Abs 2 und 3 zutreffen. -/
 theorem vorrang_niedrigster (a1a a2 a3 : Bool) :
     (anzuwenden a1a a2 a3).promille ≤ Satz.normal.promille ∧
+    (a1a = true → (anzuwenden a1a a2 a3).promille ≤ Satz.viereinhalbNeun.promille) ∧
+    (a2 = true → (anzuwenden a1a a2 a3).promille ≤ Satz.zehn.promille) ∧
+    (a3 = true → (anzuwenden a1a a2 a3).promille ≤ Satz.dreizehn.promille) ∧
     (a1a = true → anzuwenden a1a a2 a3 = .viereinhalbNeun) := by
   cases a1a <;> cases a2 <;> cases a3 <;> decide
 

@@ -45,7 +45,8 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 * **1,1 Prozent für das Eigentum, 1,2 Prozent für die Hypothek (`pfandrecht_teurer_als_eigentum`):**
   Bei gleichem Wert kostet die Eintragung des Pfandrechts nie weniger als die des Eigentums, ab einem
-  Wert von 10 Euro immer mehr (vorher gleichen sich die abgerundeten Cent-Beträge). Der Wert des
+  Wert von 9,17 Euro immer mehr. Darunter sind die abgerundeten Cent-Beträge oft gleich (zuletzt bei
+  9,16 Euro), manchmal schon mehr (bei 9,00 Euro: 9 gegen 10 Cent). Der Wert des
   Pfandrechts ist der Nennbetrag samt Nebengebührensicherstellung (§ 26 Abs 5), also oft mehr als der
   Kredit selbst.
 * **Familie zahlt nach dem dreifachen Einheitswert (`beguenstigt_nie_teurer`):** Bei begünstigten
@@ -141,12 +142,25 @@ theorem eigentumsgebuehr_monoton (w1 w2 : Nat) (h : w1 ≤ w2) :
   simp only [bemessung, Bool.false_eq_true, ite_false, eigentum]
   omega
 
+set_option maxRecDepth 100000 in
 /-- Befund (Tarifpost 9 lit b Z 1 gegen Z 4): Bei gleichem Wert kostet die Eintragung des
-    Pfandrechts nie weniger als die des Eigentums, ab einem Wert von 1 000 Cent (10 Euro) echt mehr. -/
+    Pfandrechts nie weniger als die des Eigentums, ab einem Wert von 917 Cent (9,17 Euro) echt
+    mehr. Bei 916 Cent sind beide 10 Cent, bei 900 Cent 9 gegen 10 Cent. -/
 theorem pfandrecht_teurer_als_eigentum (w : Nat) :
-    eigentum w ≤ pfandrecht w ∧ (1000 ≤ w → eigentum w < pfandrecht w) := by
+    eigentum w ≤ pfandrecht w ∧ (917 ≤ w → eigentum w < pfandrecht w) := by
   simp only [eigentum, pfandrecht]
-  omega
+  refine ⟨by omega, fun h => ?_⟩
+  by_cases h2 : 2000 ≤ w
+  · omega
+  · have key : ∀ v, v < 2000 → 917 ≤ v → v * 11 / 1000 < v * 12 / 1000 := by decide
+    exact key w (by omega) h
+
+/-- Grenzfälle zu `pfandrecht_teurer_als_eigentum`: bei 9,16 Euro gleich, bei 9,17 Euro erstmals
+    dauerhaft teurer; bei 9,00 Euro schon 9 gegen 10 Cent. -/
+theorem pfandrecht_grenzfaelle :
+    eigentum 916 = pfandrecht 916 ∧ eigentum 917 < pfandrecht 917 ∧
+    eigentum 900 = 9 ∧ pfandrecht 900 = 10 := by
+  decide
 
 /-- Nicht-Leerheit: Kauf um 300 000 Euro: 1,1 vH sind 3 300 Euro; Pfandrecht über 240 000 Euro
     plus 60 000 Euro Nebengebührensicherstellung: 1,2 vH sind 3 600 Euro; Anmerkung der

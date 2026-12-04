@@ -130,9 +130,13 @@ theorem kleinbetrag_genuegt :
 /-- **Frage:** Ein Kleinunternehmer stellt eine Rechnung über 5 000 Euro mit nur den Angaben des
     Abs 6 aus. Genügt das?
     **Antwort:** Ja. Unternehmer, die die Steuerbefreiung des § 6 Abs 1 Z 27 in Anspruch nehmen,
-    dürfen immer vereinfacht abrechnen (Abs 6 Satz 1). -/
+    dürfen bei jedem Betrag vereinfacht abrechnen (Abs 6 Satz 1), nur nicht bei Leistungen im übrigen
+    Gemeinschaftsgebiet mit Steuerschuld des Empfängers (Abs 6 letzter Satz; dort sind die vollen
+    Angaben nötig). -/
 theorem kleinunternehmer_vereinfacht :
-    mangel { kleinunternehmer := true } { klein with gesamtbetrag := 500000 } = [] := by decide
+    mangel { kleinunternehmer := true } { klein with gesamtbetrag := 500000 } = [] ∧
+    kleinbetrag { kleinunternehmer := true, reverseChargeEu := true } { klein with gesamtbetrag := 500000 } =
+      false := by decide
 
 /-! ## Reverse Charge -/
 

@@ -75,10 +75,12 @@ Abfrage: `ris.py judikatur "UStG 1994 §11" --gericht Vwgh` (192 Treffer, die er
   Ausstellungsdatum. Die Grenze liegt bei 400 Euro einschließlich (`grenze_400`).
 * **Jede vollständige Rechnung genügt auch der vereinfachten Form (`voll_genuegt_klein`).**
 * **Über 400 Euro an einen Unternehmer** braucht es Empfänger, Nummer, getrennt Entgelt, Satz und
-  Steuerbetrag, und die UID des Leistenden, wenn der Empfänger vorsteuerabzugsberechtigt ist; die UID
-  des Empfängers erst über 10 000 Euro (`uid_empfaenger_ab_10000`).
+  Steuerbetrag, und die UID des Leistenden, wenn dieser im Inland Leistungen mit Recht auf
+  Vorsteuerabzug erbringt (lit i); die UID des Empfängers erst über 10 000 Euro (`uid_empfaenger_ab_10000`).
 * **Reverse Charge (§ 11 Abs 1a):** Die Rechnung nennt die UID des Empfängers und weist auf die
-  Steuerschuldnerschaft hin, **ohne** Steuerbetrag (`reverse_charge_ohne_steuerausweis`).
+  Steuerschuldnerschaft hin, **ohne** Steuerbetrag (`reverse_charge_ohne_steuerausweis`). Das gilt
+  nach der Lesart des Modells auch unter 400 Euro (`reverse_charge_auch_klein`): Abs 6 nennt Abs 1a
+  nicht als Ausnahme, und Abs 1a schreibt UID und Hinweis ohne Betragsgrenze vor.
 * **Eine Kleinbetragsrechnung gibt es nicht für Leistungen im übrigen Gemeinschaftsgebiet mit
   Steuerschuld des Empfängers (`kein_klein_bei_reverse_charge_eu`).**
 
@@ -146,7 +148,9 @@ structure Umstaende where
   leistenderInland : Bool := true
   /-- lit b: Der Umsatz geht an einen anderen Unternehmer für dessen Unternehmen. -/
   anUnternehmer : Bool := false
-  /-- lit i: Der Umsatz ist im Inland und berechtigt (den Empfänger) zum Vorsteuerabzug. -/
+  /-- lit i: Der leistende Unternehmer erbringt im Inland Lieferungen oder sonstige Leistungen, für
+      die das Recht auf Vorsteuerabzug besteht (steuerpflichtige oder echt befreite Ausgangsumsätze);
+      es geht um sein eigenes Recht, nicht um das des Empfängers. -/
   vorsteuerabzugsrecht : Bool := false
   /-- Abs 6: Der Unternehmer nimmt die Steuerbefreiung des § 6 Abs 1 Z 27 in Anspruch
       (Kleinunternehmer). -/
@@ -182,7 +186,9 @@ inductive Mangel where
 def wenn (b : Bool) (m : Mangel) : List Mangel := if b then [m] else []
 
 /-- § 11 Abs 6: Ob die vereinfachte Rechnung genügt: Gesamtbetrag höchstens 400 Euro oder
-    Kleinunternehmer, und kein Fall des Ausschlusses. -/
+    Kleinunternehmer, und kein Fall des Ausschlusses (Abs 6 letzter Satz: Leistung im übrigen
+    Gemeinschaftsgebiet mit Steuerschuld des Empfängers). Die Pflichten des Abs 1a bleiben davon
+    unberührt (`mangelReverseCharge`). -/
 def kleinbetrag (u : Umstaende) (r : Rechnung) : Bool :=
   (decide (r.gesamtbetrag ≤ kleinGrenze) || u.kleinunternehmer) && !u.reverseChargeEu
 
@@ -190,7 +196,8 @@ def kleinbetrag (u : Umstaende) (r : Rechnung) : Bool :=
 def mangelVoll (u : Umstaende) (r : Rechnung) : List Mangel :=
   wenn (!r.leistender) .leistenderFehlt ++
   wenn (!r.empfaenger) .empfaengerFehlt ++
-  wenn (decide (uidGrenze < r.gesamtbetrag) && u.leistenderInland && u.anUnternehmer && !r.uidEmpfaenger)
+  wenn (((decide (uidGrenze < r.gesamtbetrag) && u.leistenderInland && u.anUnternehmer) ||
+      u.reverseCharge) && !r.uidEmpfaenger)
     .uidEmpfaengerFehlt ++
   wenn (!r.leistungsbeschreibung) .leistungsbeschreibungFehlt ++
   wenn (!r.leistungsdatum) .leistungsdatumFehlt ++
@@ -200,6 +207,13 @@ def mangelVoll (u : Umstaende) (r : Rechnung) : List Mangel :=
   wenn (!r.ausstellungsdatum) .ausstellungsdatumFehlt ++
   wenn (!r.nummer) .nummerFehlt ++
   wenn (u.vorsteuerabzugsrecht && !r.uidLeistender) .uidLeistenderFehlt ++
+  wenn (u.reverseCharge && !r.hinweisSteuerschuldnerschaft) .hinweisSteuerschuldnerschaftFehlt ++
+  wenn (u.reverseCharge && r.steuerbetrag) .steuerAusgewiesenTrotzReverseCharge
+
+/-- § 11 Abs 1a: Mängel, die bei Reverse Charge zusätzlich zur Kleinbetragsrechnung gelten (UID des
+    Empfängers, Hinweis auf die Steuerschuldnerschaft, kein Steuerausweis). Lesart des Modells: Abs 6
+    nimmt Abs 1a nicht aus, Abs 1a kennt keine Betragsgrenze. -/
+def mangelReverseCharge (u : Umstaende) (r : Rechnung) : List Mangel :=
   wenn (u.reverseCharge && !r.uidEmpfaenger) .uidEmpfaengerFehlt ++
   wenn (u.reverseCharge && !r.hinweisSteuerschuldnerschaft) .hinweisSteuerschuldnerschaftFehlt ++
   wenn (u.reverseCharge && r.steuerbetrag) .steuerAusgewiesenTrotzReverseCharge
@@ -215,9 +229,10 @@ def mangelKlein (r : Rechnung) : List Mangel :=
   wenn (!r.steuersatz) .steuersatzFehlt ++
   wenn (!r.ausstellungsdatum) .ausstellungsdatumFehlt
 
-/-- Die Mängel der Rechnung: bei Kleinbetrag nach Abs 6, sonst nach Abs 1 Z 3. -/
+/-- Die Mängel der Rechnung: bei Kleinbetrag nach Abs 6 (und den Pflichten des Abs 1a bei Reverse
+    Charge), sonst nach Abs 1 Z 3 und Abs 1a. -/
 def mangel (u : Umstaende) (r : Rechnung) : List Mangel :=
-  if kleinbetrag u r then mangelKlein r else mangelVoll u r
+  if kleinbetrag u r then mangelKlein r ++ mangelReverseCharge u r else mangelVoll u r
 
 /-- Die Rechnung erfüllt alle Pflichtangaben. -/
 def ordnungsgemaess (u : Umstaende) (r : Rechnung) : Bool := (mangel u r).isEmpty
@@ -265,8 +280,27 @@ theorem kein_klein_bei_reverse_charge_eu (r : Rechnung) :
     kleinbetrag { reverseChargeEu := true } r = false := by
   simp [kleinbetrag]
 
-/-- Ein Kleinunternehmer (§ 6 Abs 1 Z 27) darf bei jedem Betrag vereinfacht abrechnen. -/
-example : kleinbetrag { kleinunternehmer := true } { gesamtbetrag := 5000000 } = true := by decide
+/-- Ein Kleinunternehmer (§ 6 Abs 1 Z 27) darf bei jedem Betrag vereinfacht abrechnen, außer bei
+    Reverse Charge im übrigen Gemeinschaftsgebiet (Abs 6 letzter Satz). -/
+example : kleinbetrag { kleinunternehmer := true } { gesamtbetrag := 5000000 } = true ∧
+    kleinbetrag { kleinunternehmer := true, reverseChargeEu := true } { gesamtbetrag := 5000000 } =
+      false := by decide
+
+/-- Reverse Charge im Inland unter 400 Euro (etwa eine Bauleistung über 300 Euro): Auch die
+    Kleinbetragsrechnung braucht UID des Empfängers und Hinweis und darf keinen Steuerbetrag
+    ausweisen (Abs 1a). Mit diesen Angaben ist sie in Ordnung. -/
+theorem reverse_charge_auch_klein :
+    mangel { reverseCharge := true } { gesamtbetrag := 30000 } =
+      [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt,
+       .steuerAusgewiesenTrotzReverseCharge] ∧
+    mangel { reverseCharge := true }
+      { gesamtbetrag := 30000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
+        steuerbetrag := false } = [] := by decide
+
+/-- Bei Reverse Charge über 10 000 Euro erscheint die fehlende UID des Empfängers nur einmal. -/
+example : mangel { reverseCharge := true, anUnternehmer := true }
+    { gesamtbetrag := 1000001, hinweisSteuerschuldnerschaft := true, steuerbetrag := false } =
+      [.uidEmpfaengerFehlt] := by decide
 
 /-- Fehlt das Leistungsdatum, ist die Rechnung mangelhaft: bei der vollen wie bei der
     Kleinbetragsrechnung. -/

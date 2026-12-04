@@ -87,7 +87,8 @@ def aufenthaltErlaubt (a : Aufenthalt) : Bool :=
     let beg := match a.begleitung with | some b => istBegleitperson b | none => false
     erlaubteZeit a.alter a.zeit || beg || a.rechtfertigenderGrund
 
-/-- § 18 Abs 1, 2 und 4: Ist dem jungen Menschen die Handlung verboten? -/
+/-- § 18 Abs 1, 2 und 4: Ist dem jungen Menschen die Handlung verboten? Der Erwerb sonstiger Rauschmittel
+    ist in Abs 4 nicht genannt; `false` ist dort nur Platzhalter, `Jugendschutz.darf` gibt `none`. -/
 def stoffVerboten (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (medizinisch : Bool) : Bool :=
   let oeff := o.allgemeinZugaenglich || o.oeffentlicheVeranstaltung || o.schule
   jung alter && match s with

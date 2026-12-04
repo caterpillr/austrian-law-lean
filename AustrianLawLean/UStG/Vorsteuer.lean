@@ -73,11 +73,11 @@ Abfrage: `ris.py judikatur "UStG 1994 §12" --gericht Vwgh` (599 Treffer, die er
   Fehlt auf der Rechnung das Leistungsdatum, gibt es im Modell keinen Vorsteuerabzug, auch wenn der
   Steuerbetrag ausgewiesen und bezahlt ist. Ob eine nachträgliche Berichtigung den Abzug rettet, ist
   nicht modelliert.
-* **Pkw gibt keinen Vorsteuerabzug (`pkw_kein_abzug`)**, es sei denn, eine Ausnahme der Z 2 lit b
+* **Pkw (Fahrzeugart `.pkw`) gibt keinen Vorsteuerabzug (`pkw_kein_abzug`)**, es sei denn, eine Ausnahme der Z 2 lit b
   trifft zu (Fahrschule, Vorführwagen, gewerbliche Weiterveräußerung, Personenbeförderung oder
   Vermietung zu mindestens 80 %) oder das Fahrzeug stößt 0 Gramm CO2 je Kilometer aus (Z 2a, siehe die Beispiele am Ende).
-* **Abzug nur im unternehmerischen Ausmaß, und nur ab 10 % (`abzug_hoechstens_steuer`,
-  `unter_zehn_prozent`).**
+* **Abzug nur im unternehmerischen Ausmaß (`abzug_ist_anteil`, höchstens die ausgewiesene Steuer:
+  `abzug_hoechstens_steuer`), und nur ab 10 % (`unter_zehn_prozent`).**
 * **Reverse Charge ist bei vollem Abzugsrecht neutral (`reverse_charge_neutral`):** Der Empfänger
   schuldet die Steuer und zieht sie als Vorsteuer wieder ab.
 
@@ -241,6 +241,15 @@ theorem abzug_hoechstens_steuer (b : Bezug) (x : Nat) (h : abzug b = .abziehbar 
   unfold abzug at h
   repeat' (split at h)
   all_goals simp_all
+
+/-- Der abziehbare Betrag ist genau der unternehmerische Anteil der Steuer (abgerundet auf Cent):
+    30 % unternehmerisch ergibt 30 % der Steuer (Beispiel am Ende). -/
+theorem abzug_ist_anteil (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x) :
+    x = b.steuer * min b.unternehmerAnteil 100 / 100 := by
+  unfold abzug at h
+  repeat' (split at h)
+  all_goals simp_all
+  all_goals omega
 
 /-- Ohne Leistungsdatum gibt es (außer bei Reverse Charge) keinen Vorsteuerabzug, auch nicht bei
     ausgewiesener und bezahlter Steuer. Anwendung des Rechtssatzes VwGH Ra 2026/13/0071 auf § 12 Abs 1

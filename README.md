@@ -127,12 +127,12 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`KommStG/Kommunalsteuer.lean`](AustrianLawLean/KommStG/Kommunalsteuer.lean) | §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460` |
 | [`FLAG/Dienstgeberbeitrag.lean`](AustrianLawLean/FLAG/Dienstgeberbeitrag.lean) | § 41 FLAG 1967 | `satz_sinkt`, `beitrag_monoton`, `ab_60_kein_beitrag`, `wesentlich_beteiligt_beitragspflichtig` |
 | [`UGB/Unternehmer.lean`](AustrianLawLean/UGB/Unternehmer.lean) | §§ 1 bis 4 UGB | `kraftRechtsform_ist_unternehmer`, `dauerhaft_selbstaendig_ist_unternehmer`, `freiberufler_ohne_eintrag` |
-| [`UGB/Rechnungslegung.lean`](AustrianLawLean/UGB/Rechnungslegung.lean) | §§ 189, 221 UGB, UGB-Schwellenwerte-Verordnung, §§ 124, 125 BAO | `unter_schwelle_nie_pflicht`, `zwei_jahre_pflicht_im_dritten`, `klasse_monoton` |
+| [`UGB/Rechnungslegung.lean`](AustrianLawLean/UGB/Rechnungslegung.lean) | §§ 189, 221 UGB, UGB-Schwellenwerte-Verordnung, §§ 124, 125 BAO | `unter_schwelle_nie_pflicht`, `zwei_jahre_pflicht_im_vierten`, `klasse_monoton` |
 | [`UGB/Maengelruege.lean`](AustrianLawLean/UGB/Maengelruege.lean) | § 377 UGB, OGH RS0122080, RS0127766 | `spaeter_nie_besser`, `verbraucherkauf_keine_ruegepflicht` |
 | [`GewO/Gewerbe.lean`](AustrianLawLean/GewO/Gewerbe.lean) | §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate` |
-| [`UStG/Kleinunternehmer.lean`](AustrianLawLean/UStG/Kleinunternehmer.lean) | § 6 Abs 1 Z 27 und Abs 3, § 12 Abs 3 Z 1 UStG, VwGH Ro 2018/13/0007 | `befreit_monoton`, `toleranz_nicht_im_folgejahr`, `ueber_toleranz` |
+| [`UStG/Kleinunternehmer.lean`](AustrianLawLean/UStG/Kleinunternehmer.lean) | § 6 Abs 1 Z 27 und Abs 3, § 12 Abs 3 Z 1 UStG, VwGH Ro 2018/13/0007 | `befreit_monoton`, `toleranz_nicht_im_folgejahr`, `ueber_toleranz`, `verzicht_ueberschattet_grenzen_nicht` |
 | [`EStG/Gewinnermittlung.lean`](AustrianLawLean/EStG/Gewinnermittlung.lean) | § 4 Abs 3, § 10 Abs 1, § 41 Abs 1 Z 1 EStG | `grundfreibetrag_hoechstens`, `ust_durchlaufend_gleich_gewinn`, `veranlagung_grenze` |
-| [`EStG/Pauschalierung.lean`](AustrianLawLean/EStG/Pauschalierung.lean) | § 17 Abs 1 bis 3a EStG | `deckel_bei_kleinunternehmergrenze`, `pauschal_gdw`, `gewinn_monoton` |
+| [`EStG/Pauschalierung.lean`](AustrianLawLean/EStG/Pauschalierung.lean) | § 17 Abs 1 bis 3a EStG | `deckel_bei_kleinunternehmergrenze`, `pauschal_gdw`, `gewinn_monoton`, `sperrfristen` |
 | [`EheG/Scheidung.lean`](AustrianLawLean/EheG/Scheidung.lean) | §§ 49, 55, 55a, 57, 60 EheG, OGH RS0105944 | `einvernehmlich_braucht_beides`, `zerruettung_sechs_jahre_immer`, `verschuldensklage_nach_zehn_jahren_nie` |
 | [`EheG/Aufteilung.lean`](AustrianLawLean/EheG/Aufteilung.lean) | §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen` |
 | [`ABGB/Unterhalt.lean`](AustrianLawLean/ABGB/Unterhalt.lean) | §§ 94, 231 ABGB, OGH RS0057284, RS0047424 | `kindesunterhalt_monoton`, `eigene_einkuenfte_mindern`, `ehegattenunterhalt_sinkt_mit_eigenem_einkommen` |
@@ -141,7 +141,7 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`VKG/Karenz.lean`](AustrianLawLean/VKG/Karenz.lean) | §§ 2, 3, 4, 7 VKG (mit §§ 15, 15a MSchG) | `geteilt_hoechstens_24`, `allein_hoechstens_22`, `teile_mindestens_zwei_monate` |
 | [`KBGG/Kinderbetreuungsgeld.lean`](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) | §§ 2, 3, 5, 5b, 6, 24, 24a, 24b, 24d KBGG | `eae_nie_weniger_als_konto`, `bonus_beide_mindestens_124`, `zuverdienst_konto_groesser`, `laenger_weniger_taeglich` |
 | [`FLAG/Familienbeihilfe.lean`](AustrianLawLean/FLAG/Familienbeihilfe.lean) | §§ 2, 5, 8, 10 FLAG 1967, VwGH Ra 2023/16/0067 | `studium_ein_semester_toleranz`, `monatsbetrag_monoton`, `rueckwirkend_hoechstens_60_monate` |
-| [`EO/Existenzminimum.lean`](AustrianLawLean/EO/Existenzminimum.lean) | §§ 290, 290a, 290b, 291, 291a EO, § 293 ASVG (Richtsatz), OGH RS0106529, RS0013502 | `pfaendbar_monoton`, `freibetrag_monoton`, `pfaendbar_sinkt_mit_unterhaltspflichten`, `unter_richtsatz_nichts_pfaendbar`, `sonderzahlung_mit_eigenem_freibetrag`, `ueber_hoechstgrenze_ganz_pfaendbar` |
+| [`EO/Existenzminimum.lean`](AustrianLawLean/EO/Existenzminimum.lean) | §§ 290, 290a, 290b, 291, 291a EO, § 293 ASVG (Richtsatz), OGH RS0106529, RS0013502 | `pfaendbar_monoton`, `freibetrag_monoton`, `pfaendbar_sinkt_mit_unterhaltspflichten`, `unter_richtsatz_nichts_pfaendbar`, `sonderzahlung_mit_eigenem_freibetrag`, `ueber_hoechstgrenze_ganz_pfaendbar`, `steigerung_ohne_rest` |
 | [`EO/Unterhaltsexekution.lean`](AustrianLawLean/EO/Unterhaltsexekution.lean) | § 291b EO, OGH RS0128751, RS0125931 | `unterhaltsexekution_nie_weniger_pfaendbar`, `unterschied_plus_gewoehnlich`, `vorweg_laufender_unterhalt`, `verteilung_summe_hoechstens_unterschied` |
 | [`IO/Schuldenregulierung.lean`](AustrianLawLean/IO/Schuldenregulierung.lean) | §§ 181, 182, 193 bis 196, 147 IO, OGH RS0125930 | `zahlungsplan_zulaessig`, `annahme_braucht_beide_mehrheiten`, `weg_abschoepfung_nur_bei_ablehnung` |
 | [`IO/Abschoepfung.lean`](AustrianLawLean/IO/Abschoepfung.lean) | §§ 199 bis 203, 210, 211, 213 IO | `laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`, `abschoepfung_sperre_laenger_als_zahlungsplan_sperre`, `ohne_glaeubigerantrag_keine_abweisung`, `verteilung_summe_hoechstens_betrag` |
@@ -209,7 +209,7 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`APG/Pensionskonto.lean`](AustrianLawLean/APG/Pensionskonto.lean) | §§ 5, 11, 12 APG | `teilgutschrift_gedeckelt`, `korridor_zwei_jahre_10_2_prozent`, `zuschlag_ab_36_monaten` |
 | [`AlVG/Arbeitslosengeld.lean`](AustrianLawLean/AlVG/Arbeitslosengeld.lean) | §§ 1, 14, 18, 21 AlVG, VwGH Ra 2024/08/0124 | `jung_nie_schlechter`, `bezugsdauer_monoton`, `tagessatz_hoechstens_obergrenze`, `tagessatz_monoton` |
 | [`AlVG/Notstandshilfe.lean`](AustrianLawLean/AlVG/Notstandshilfe.lean) | §§ 33, 36 AlVG, VwGH Ra 2024/08/0048 | `notstandshilfe_nie_hoeher`, `notstandshilfe_beispiele` |
-| [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030` |
+| [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
@@ -265,7 +265,7 @@ gesetzliche Rundungsregel. Wer genau sechs Monate in einer Partnerschaft lebt un
 erhält weder AVAB noch AEAB. Beim erhöhten Verkehrsabsetzbetrag erzeugt das Einschleifen zwischen 15 069 €
 und 16 056 € (2026) zusammen mit der 20-%-Stufe eine effektive Grenzbelastung von ~56,2 % — höher als der
 55-%-Spitzensatz über einer Million Euro. Alle 22 valorisierten Beträge der Verordnung 2027 folgen exakt aus
-der 2,2666-%-Formel.
+der Formel „2,2666 % periodisch“.
 
 Befunde aus dem Jugendschutz über alle neun Bundesländer (Wien vollständig mit 17 Bestimmungen, die acht
 übrigen Länder im Querschnitt für Ausgehzeiten, Alkohol und Tabak): In den modellierten Grund-Altersgrenzen

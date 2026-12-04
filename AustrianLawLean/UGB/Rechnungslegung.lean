@@ -65,15 +65,20 @@ Wortlaut um.
 
 * **Ein starkes Jahr macht einen Einzelunternehmer nicht rechnungslegungspflichtig
   (`ein_jahr_ueber_schwelle_kein_pflicht`):** 800 000 Euro Umsatz in nur einem Geschäftsjahr lösen
-  die Pflicht nach § 189 Abs 1 Z 3 und Abs 2 Z 1 nicht aus; zwei Jahre in Folge schon
-  (`zwei_jahre_pflicht_im_dritten`), ein einziges Jahr mit mindestens 1 000 000 Euro ebenfalls, dann
-  schon im folgenden Jahr (`eine_million_pflicht_im_folgejahr`).
+  die Pflicht nach § 189 Abs 1 Z 3 und Abs 2 Z 1 nicht aus; zwei Jahre in Folge schon, aber erst „ab dem zweitfolgenden Geschäftsjahr“: Bei Überschreitung in den
+  Jahren 1 und 2 ist Jahr 3 ein Pufferjahr ohne Pflicht, die Pflicht beginnt im Jahr 4
+  (`zwei_jahre_pflicht_im_vierten`, Dauer und Entfall: `pflicht_dauer_und_entfall`). Ein einziges
+  Jahr mit mindestens 1 000 000 Euro löst sie schon im folgenden Jahr aus
+  (`eine_million_pflicht_im_folgejahr`).
 * **Wer nie über 700 000 Euro kommt, ist nie pflichtig (`unter_schwelle_nie_pflicht`).** Das gilt
   nur für Z 3 (also nicht für Kapitalgesellschaften).
 * **Größenklassen sind monoton (`klasse_monoton`):** Wächst bei gleichen Merkmalen Bilanzsumme,
   Umsatz oder Arbeitnehmerzahl, wird die Klasse nie kleiner.
-* **Eine Kapitalgesellschaft mit 800 000 Euro Umsatz ist keine Kleinstkapitalgesellschaft mehr,
-  wenn auch die Bilanzsumme über 450 000 Euro liegt (`beispiel_klein_statt_kleinst`).**
+* **Kleinstkapitalgesellschaft ab 2024 (`beispiel_klein_statt_kleinst`, `kleinst_umsatz_grenze_900000`):**
+  Die Umsatzschwelle liegt bei 900 000 Euro, die der Bilanzsumme bei 450 000 Euro. Eine
+  Gesellschaft mit 800 000 Euro Umsatz bleibt unter der Umsatzgrenze; sie ist nur dann keine
+  Kleinstkapitalgesellschaft mehr, wenn zwei andere Merkmale überschritten sind (im Beispiel
+  Bilanzsumme über 450 000 Euro und mehr als 10 Arbeitnehmer).
 
 ## Nicht modelliert
 
@@ -113,14 +118,17 @@ inductive Art where
 
 /-- § 189 Abs 2 Z 1 und 2 für Z 3: Pflicht im Geschäftsjahr `n + 1` bei Umsatzerlösen `u` je
     Geschäftsjahr in Cent (Geschäftsjahr 0 ist das erste). Die Pflicht beginnt, wenn
-    * der Schwellenwert in den zwei Jahren `n - 1` und `n` überschritten wurde (Z 1), oder
-    * er im Jahr `n` um mindestens 300 000 Euro überschritten wurde (Z 2);
+    * der Schwellenwert in den zwei aufeinanderfolgenden Jahren `n - 2` und `n - 1` überschritten
+      wurde (Z 1: „ab dem zweitfolgenden Geschäftsjahr“; das Jahr `n` dazwischen ist das
+      Pufferjahr, in dem die Pflicht noch nicht gilt), oder
+    * er im Jahr `n` um mindestens 300 000 Euro überschritten wurde (Z 2: schon ab dem folgenden
+      Geschäftsjahr);
     sie dauert, bis er in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird (Z 1,
     zweiter Halbsatz: Entfall ab dem folgenden Geschäftsjahr). -/
 def pflicht (u : Nat → Nat) : Nat → Bool
   | 0 => false
   | n + 1 =>
-    let trigger1 := decide (1 ≤ n) && decide (schwelleCent < u n) && decide (schwelleCent < u (n - 1))
+    let trigger1 := decide (2 ≤ n) && decide (schwelleCent < u (n - 1)) && decide (schwelleCent < u (n - 2))
     let trigger2 := decide (schwelleCent + ueberschreitungCent ≤ u n)
     let entfall := decide (1 ≤ n) && decide (u n ≤ schwelleCent) && decide (u (n - 1) ≤ schwelleCent)
     trigger1 || trigger2 || (pflicht u n && !entfall)
@@ -144,7 +152,7 @@ theorem unter_schwelle_nie_pflicht (u : Nat → Nat) (h : ∀ k, u k ≤ schwell
     have h1 := h n
     have h2 : ¬ schwelleCent + ueberschreitungCent ≤ u n := by
       unfold ueberschreitungCent schwelleCent at *; omega
-    have h3 : ¬ schwelleCent < u n := by omega
+    have h3 : ¬ schwelleCent < u (n - 1) := by have := h (n - 1); omega
     simp [pflicht, ih, h2, h3]
 
 /-- Umsatzerlöse 800 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
@@ -157,20 +165,35 @@ theorem ein_jahr_ueber_schwelle_kein_pflicht :
 /-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 und 2. -/
 def zweiJahre : Nat → Nat := fun k => if k = 1 ∨ k = 2 then 80000000 else 10000000
 
-/-- Zwei Jahre über der Schwelle (1 und 2): die Pflicht beginnt im zweitfolgenden Jahr 3, nicht
-    schon im Jahr 2; sie endet erst, wenn zwei Jahre in Folge nicht mehr überschritten werden
-    (Jahre 3 und 4 unter der Schwelle: keine Pflicht mehr im Jahr 5). -/
-theorem zwei_jahre_pflicht_im_dritten :
-    pflicht zweiJahre 2 = false ∧ pflicht zweiJahre 3 = true ∧ pflicht zweiJahre 4 = true ∧
+/-- Zwei Jahre über der Schwelle (1 und 2): Die Pflicht beginnt „ab dem zweitfolgenden
+    Geschäftsjahr“, also im Jahr 4. Jahr 3 ist das Pufferjahr: noch keine Pflicht. Sie endet, wenn
+    zwei Jahre in Folge nicht mehr überschritten werden (Jahre 3 und 4 unter der Schwelle: keine
+    Pflicht mehr im Jahr 5). -/
+theorem zwei_jahre_pflicht_im_vierten :
+    pflicht zweiJahre 2 = false ∧ pflicht zweiJahre 3 = false ∧ pflicht zweiJahre 4 = true ∧
     pflicht zweiJahre 5 = false := by decide
+
+/-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 bis 4 und danach 100 000 Euro. -/
+def langUeber : Nat → Nat := fun k => if 1 ≤ k ∧ k ≤ 4 then 80000000 else 10000000
+
+/-- Bleibt der Umsatz über der Schwelle, gilt die Pflicht ab dem Jahr 4 durchgehend. Mit Jahr 5
+    und 6 unter der Schwelle entfällt sie ab dem folgenden Jahr 7, nicht schon im Jahr 6. -/
+theorem pflicht_dauer_und_entfall :
+    pflicht langUeber 3 = false ∧ pflicht langUeber 4 = true ∧ pflicht langUeber 5 = true ∧
+    pflicht langUeber 6 = true ∧ pflicht langUeber 7 = false := by decide
 
 /-- Umsatzerlöse 1 000 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
 def eineMillion : Nat → Nat := fun k => if k = 1 then 100000000 else 10000000
 
+/-- Umsatzerlöse 999 999 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
+def knappUnterEineMillion : Nat → Nat := fun k => if k = 1 then 99999900 else 10000000
+
 /-- Ein Jahr mit mindestens 1 000 000 Euro (700 000 plus 300 000): die Pflicht gilt schon im
-    folgenden Jahr 2 (§ 189 Abs 2 Z 2); 999 999 Euro reichen dafür nicht. -/
+    folgenden Jahr 2 (§ 189 Abs 2 Z 2); 999 999 Euro reichen dafür nicht (auch 800 000 Euro in
+    einem Jahr nicht). -/
 theorem eine_million_pflicht_im_folgejahr :
-    pflicht eineMillion 2 = true ∧ pflicht einJahr 2 = false := by decide
+    pflicht eineMillion 2 = true ∧ pflicht knappUnterEineMillion 2 = false ∧
+    pflicht einJahr 2 = false := by decide
 
 /-- Alle vier Arten: Kapitalgesellschaft immer, Einzelunternehmer nach Schwelle, ausgenommene nie. -/
 theorem arten :
@@ -274,6 +297,15 @@ theorem beispiel_klein :
     Arbeitnehmer überschreiten zwei Merkmale der Kleinstgrenzen. -/
 theorem beispiel_klein_statt_kleinst :
     klasse { bilanzsumme := 500000, umsatz := 800000, arbeitnehmer := 12 } = .klein := by decide
+
+/-- Seit 2024 liegt die Umsatzgrenze der Kleinstkapitalgesellschaft bei 900 000 Euro: 800 000 Euro
+    Umsatz mit Bilanzsumme und Arbeitnehmerzahl unter den Grenzen bleibt kleinst, 900 001 Euro
+    Umsatz überschreitet nur ein Merkmal und genügt daher noch, mit zwei überschrittenen Merkmalen
+    ist die Gesellschaft klein. -/
+theorem kleinst_umsatz_grenze_900000 :
+    klasse { bilanzsumme := 300000, umsatz := 800000, arbeitnehmer := 5 } = .kleinst ∧
+    klasse { bilanzsumme := 300000, umsatz := 900001, arbeitnehmer := 5 } = .kleinst ∧
+    klasse { bilanzsumme := 300000, umsatz := 900001, arbeitnehmer := 11 } = .klein := by decide
 
 /-- Kleinstkapitalgesellschaft: unter allen drei Grenzen; mit Beteiligungsgesellschaft nur klein. -/
 theorem beispiel_kleinst :

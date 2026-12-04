@@ -140,10 +140,11 @@ theorem einnahmen_ausgaben_zulaessig :
     zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.einJahr 2) true = false ∧
     zulaessigFuer .kapitalgesellschaft false false = false := by decide
 
-/-- Nach zwei Jahren über 700 000 Euro (im Jahr 3) ist die Einnahmen-Ausgaben-Rechnung nicht mehr
-    zulässig. -/
+/-- Nach zwei Jahren über 700 000 Euro (Jahre 1 und 2) ist die Einnahmen-Ausgaben-Rechnung im
+    Pufferjahr 3 noch zulässig, ab dem zweitfolgenden Jahr 4 nicht mehr (§ 189 Abs 2 Z 1 UGB). -/
 theorem zwei_jahre_nicht_mehr :
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 3) false = false := by
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 3) false = true ∧
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 4) false = false := by
   decide
 
 /-- Alias für die Aussage im Befund. -/
@@ -158,8 +159,10 @@ theorem beispiel_gewinn :
     gewinnNachGrundfreibetrag 3100000 = 2635000 ∧
     gewinn 100000 300000 = -200000 ∧ grundfreibetragCent (gewinn 100000 300000) = 0 := by decide
 
-/-- Umsatzsteuer als Durchlaufposten oder nicht: ein Beispiel mit 1 200 Euro Umsatzsteuer und 200 Euro
-    Vorsteuer. -/
+/-- Umsatzsteuer als Durchlaufposten oder nicht: 60 000 Euro Einnahmen und 20 000 Euro Ausgaben (ohne
+    Umsatzsteuer) ergeben 40 000 Euro Gewinn; mit 12 000 Euro vereinnahmter Umsatzsteuer und 2 000 Euro
+    Vorsteuer bleibt es bei 40 000 Euro, wenn die Zahllast von 10 000 Euro im selben Jahr bezahlt wird,
+    sonst sind es 50 000 Euro (nur zeitliche Verschiebung). -/
 theorem beispiel_ust :
     gewinn 6000000 2000000 = 4000000 ∧
     gewinnOhneDurchlauf 6000000 2000000 1200000 200000 1000000 = 4000000 ∧
