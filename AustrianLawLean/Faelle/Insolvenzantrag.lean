@@ -10,10 +10,10 @@ import AustrianLawLean.EKEG.Eigenkapitalersatz
 ## Sachverhalt
 
 Der Fall schließt an Fall 5.2 an: die Nora & Selma Werkstatt FlexCo in Wien. Stammkapital 10 000 Euro;
-Nora und Selma halten je 50 % und sind die Geschäftsführerinnen, Ida hat einen Unternehmenswert-Anteil
-von 200 Euro (rund 2 %). Die Geschäfte laufen schlecht. Der Jahresabschluss zum 31. Dezember 2027
+Nora und Selma halten je 50 % des Stammkapitals und sind die Geschäftsführerinnen, Ida hat zusätzlich
+einen Unternehmenswert-Anteil von 200 Euro (zusätzlich zum Stammkapital, rund 2 % aller Anteile). Die Geschäfte laufen schlecht. Der Jahresabschluss zum 31. Dezember 2027
 (aufgestellt im März 2028) zeigt: Gesamtkapital 120 000 Euro, Eigenkapital minus 3 000 Euro,
-Rückstellungen und Verbindlichkeiten 123 000 Euro, davon 5 000 Euro als Bankguthaben; Jahresfehlbetrag
+Rückstellungen und Verbindlichkeiten 123 000 Euro, vermindert um 5 000 Euro Bankguthaben; Jahresfehlbetrag
 6 000 Euro, Abschreibungen 10 000 Euro. Die FlexCo ist klein, hat keinen Aufsichtsrat und ist nicht
 prüfpflichtig (Annahme).
 
@@ -28,8 +28,8 @@ November (Tag 62) noch rechtzeitig? Hätte die Geschäftsführerin schon im Frü
 Gesellschafter versammeln müssen? Welche der Darlehen sind Eigenkapital ersetzend und was ist mit der
 Rückzahlung an Nora? Und was braucht die Gesellschaft für ein Sanierungsverfahren mit Eigenverwaltung:
 wäre ein Plan mit 25 % genug? Die Gläubiger sind die Bank (40 000 Euro), zwei Lieferanten (30 000 und
-20 000 Euro), das Finanzamt (10 000 Euro) und Ben, Noras Bruder (Lieferant, 10 000 Euro; angenommen: er ist
-naher Angehöriger im Sinn des § 32 IO). Wie wirkt sich Bens Zustimmung aus?
+20 000 Euro), das Finanzamt (10 000 Euro) und Ben, Noras Bruder (Lieferant, 10 000 Euro; als Bruder der Geschäftsführerin Nora ist er nahe
+Angehöriger der FlexCo im Sinn des § 32 Abs 2 und 1 IO). Wie wirkt sich Bens Zustimmung aus?
 
 ## Was der Fall zeigt
 
@@ -211,6 +211,11 @@ def glaeubiger : List Sanierung.Glaeubiger :=
   [⟨4000000, true, false, false⟩, ⟨3000000, true, true, false⟩, ⟨2000000, true, true, false⟩,
    ⟨1000000, true, false, false⟩, ⟨1000000, true, true, true⟩]
 
+/-- Wie `glaeubiger`, aber Ben stimmt dagegen. -/
+def glaeubigerBenDagegen : List Sanierung.Glaeubiger :=
+  [⟨4000000, true, false, false⟩, ⟨3000000, true, true, false⟩, ⟨2000000, true, true, false⟩,
+   ⟨1000000, true, false, false⟩, ⟨1000000, true, false, true⟩]
+
 /-- Teil 5: Mit Ben, als wäre er ein beliebiger Gläubiger, wäre der Plan angenommen (drei von fünf Köpfen,
     6 Millionen Cent von 11 Millionen). Nach § 148 IO zählt Ben nicht, wenn er zustimmt: Das Ergebnis ist
     „abgelehnt“. Würde Ben dagegen stimmen, zählte er mit. -/
@@ -219,7 +224,12 @@ theorem abstimmung_mit_ben :
     Sanierung.abstimmung glaeubiger = .abgelehnt ∧
     Sanierung.abstimmung (glaeubiger.take 4) = .abgelehnt ∧
     Sanierung.summe (glaeubiger.filter Sanierung.zaehlt) = 10000000 ∧
-    Sanierung.summe (glaeubiger.filter Sanierung.zustimmungZaehlt) = 5000000 := by
+    Sanierung.summe (glaeubiger.filter Sanierung.zustimmungZaehlt) = 5000000 ∧
+    -- Stimmt Ben dagegen, zählt er mit (Köpfe und Summe), aber nicht als Zustimmung.
+    Sanierung.zaehlt ⟨1000000, true, false, true⟩ = true ∧
+    Sanierung.summe (glaeubigerBenDagegen.filter Sanierung.zaehlt) = 11000000 ∧
+    Sanierung.summe (glaeubigerBenDagegen.filter Sanierung.zustimmungZaehlt) = 5000000 ∧
+    Sanierung.abstimmung glaeubigerBenDagegen = .abgelehnt := by
   decide
 
 /-- Teil 5b: Wird der Plan nicht angenommen, ist die Eigenverwaltung ab dem 91. Tag nach Eröffnung zu

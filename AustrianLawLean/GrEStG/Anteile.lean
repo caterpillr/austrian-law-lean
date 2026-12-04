@@ -116,6 +116,9 @@ Rechtssätze betreffen größtenteils die Fassung bis 30. Juni 2025.
 * **Zusammenzählen über sieben Jahre (`stueckweise_innerhalb_sieben_jahre`):** 40 Prozent und 40
   Prozent der Anteile, die binnen 84 Monaten auf neue Gesellschafter übergehen, lösen § 1 Abs 3 Z 1
   aus; liegt der zweite Übergang außerhalb, nicht. Börsengehandelte Anteile zählen nicht mit.
+* **Eigene Anteile zählen nicht (`z1_eigene_anteile`, `eigene_anteile_erleichtern`):** Z 6 gilt für
+  Z 1 und Z 2: Hält die Gesellschaft 10 Prozent eigene Anteile, genügen in beiden Fällen 67,5 Prozent
+  (`z1` hat dafür den Parameter `eigene`).
 * **Mittelbare Beteiligung (`kette_multipliziert`):** 90 Prozent an einer Gesellschaft, die ihrerseits
   90 Prozent hält, sind 81 Prozent mittelbar und genügen; 80 Prozent mal 90 Prozent (72 Prozent)
   genügen nicht. Gerechnet wird exakt, ohne Rundung.
@@ -190,18 +193,21 @@ def summeImFenster (us : List Uebergang) (start : Nat) : Nat :=
   (us.filter (fun u => !u.boerse && start ≤ u.monat && u.monat ≤ start + zeitraumMonate)).foldl
     (fun a u => a + u.promille) 0
 
-/-- § 1 Abs 3 Z 1: Gehört ein inländisches Grundstück zum Vermögen der Gesellschaft, löst ein
+/-- § 1 Abs 3 Z 6 (gilt für Z 1 und Z 2): Erreicht der Anteil `anteil` (Promille aller Anteile) die
+    Schwelle von 75 Prozent, wenn eigene Anteile der Gesellschaft (`eigene`, Promille) außer Acht
+    gelassen werden? Kreuzmultiplikation: `anteil / (1000 - eigene) ≥ 75 %`. -/
+def erreicht (eigene anteil : Nat) : Bool := decide (750 * (1000 - eigene) ≤ anteil * 1000)
+
+/-- § 1 Abs 3 Z 1 und Z 6: Gehört ein inländisches Grundstück zum Vermögen der Gesellschaft, löst ein
     Gesellschafterwechsel aus, wenn in irgendeinem Fenster von sieben Jahren (das mit einem zählenden
-    Übergang beginnt) mindestens 75 Prozent der Anteile auf neue Gesellschafter übergehen. -/
-def z1 (grundstueck : Bool) (us : List Uebergang) : Bool :=
-  grundstueck && us.any (fun u => !u.boerse && decide (schwelle ≤ summeImFenster us u.monat))
+    Übergang beginnt) mindestens 75 Prozent der Anteile auf neue Gesellschafter übergehen; eigene
+    Anteile der Gesellschaft (`eigene`, Promille) bleiben bei der Schwelle außer Acht. Bei
+    `eigene ≥ 1000` gibt es keine maßgeblichen Anteile, die Antwort ist `false`. -/
+def z1 (grundstueck : Bool) (eigene : Nat) (us : List Uebergang) : Bool :=
+  grundstueck && decide (eigene < 1000) &&
+    us.any (fun u => !u.boerse && erreicht eigene (summeImFenster us u.monat))
 
 /-! ## Z 2: Anteilsvereinigung -/
-
-/-- § 1 Abs 3 Z 2 und Z 6: Erreicht der Anteil `anteil` (Promille aller Anteile) die Schwelle von
-    75 Prozent, wenn eigene Anteile der Gesellschaft (`eigene`, Promille) außer Acht gelassen werden?
-    Kreuzmultiplikation: `anteil / (1000 - eigene) ≥ 75 %`. -/
-def erreicht (eigene anteil : Nat) : Bool := decide (750 * (1000 - eigene) ≤ anteil * 1000)
 
 /-- Summe einer Liste von Anteilen. -/
 def summeAnteile (l : List Nat) : Nat := l.foldl (· + ·) 0
@@ -323,7 +329,7 @@ def nachtrag (frueher spaeter : Nat) : Nat := spaeter - frueher
 /-! ## Sätze -/
 
 /-- Befund (Fassungsvergleich): Was nach der Fassung bis 30. Juni 2025 (95 Prozent) schon ein
-    Vorgang war, ist es auch nach der geltenden (75 Prozent) – nie umgekehrt –; 80 Prozent sind erst
+    Vorgang war, ist es auch nach der geltenden (75 Prozent) – nicht umgekehrt –; 80 Prozent sind erst
     seit 1. Juli 2025 ein Vorgang. -/
 theorem schwelle_gesenkt :
     (∀ a : Nat, schwelleVor2025 ≤ a → schwelle ≤ a) ∧
@@ -373,13 +379,33 @@ theorem eigene_anteile_erleichtern :
     Gesellschafter über: Z 1 ist erfüllt. Liegt der zweite Übergang 85 Monate nach dem ersten, nicht.
     Börsengehandelte Anteile zählen nicht mit, ein einzelner Übergang von 70 Prozent genügt nicht. -/
 theorem stueckweise_innerhalb_sieben_jahre :
-    z1 true [⟨0, 400, false⟩, ⟨60, 400, false⟩] = true ∧
-    z1 true [⟨0, 400, false⟩, ⟨84, 400, false⟩] = true ∧
-    z1 true [⟨0, 400, false⟩, ⟨85, 400, false⟩] = false ∧
-    z1 true [⟨0, 400, true⟩, ⟨60, 400, false⟩] = false ∧
-    z1 true [⟨0, 700, false⟩] = false ∧
-    z1 false [⟨0, 1000, false⟩] = false := by
+    z1 true 0 [⟨0, 400, false⟩, ⟨60, 400, false⟩] = true ∧
+    z1 true 0 [⟨0, 400, false⟩, ⟨84, 400, false⟩] = true ∧
+    z1 true 0 [⟨0, 400, false⟩, ⟨85, 400, false⟩] = false ∧
+    z1 true 0 [⟨0, 400, true⟩, ⟨60, 400, false⟩] = false ∧
+    z1 true 0 [⟨0, 700, false⟩] = false ∧
+    z1 false 0 [⟨0, 1000, false⟩] = false := by
   decide
+
+/-- Befund (Z 6 gilt auch für Z 1): Hält die Gesellschaft 10 Prozent eigene Anteile, genügen 35 und
+    32,5 Prozent (zusammen 67,5 Prozent, 75 Prozent von 90) für Z 1; ohne eigene Anteile nicht. Das
+    stimmt mit `erreicht` für Z 2 überein. Bei 100 Prozent eigenen Anteilen gibt es keinen Vorgang. -/
+theorem z1_eigene_anteile :
+    z1 true 100 [⟨0, 350, false⟩, ⟨12, 325, false⟩] = true ∧
+    z1 true 0 [⟨0, 350, false⟩, ⟨12, 325, false⟩] = false ∧
+    erreicht 100 675 = true ∧
+    z1 true 1000 [⟨0, 1000, false⟩] = false ∧
+    (∀ (e e' : Nat) (us : List Uebergang), e ≤ e' → e' < 1000 → z1 true e us = true →
+      z1 true e' us = true) := by
+  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
+  intro e e' us h1 h2 h
+  simp only [z1, Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true] at h ⊢
+  obtain ⟨⟨hg, _⟩, u, hu, hh⟩ := h
+  refine ⟨⟨hg, h2⟩, u, hu, ?_⟩
+  revert hh
+  simp only [erreicht, decide_eq_true_eq]
+  intro hh
+  exact ⟨hh.1, by omega⟩
 
 /-- Befund (mittelbare Beteiligung, Z 2 Satz 2): 90 mal 90 Prozent sind 81 Prozent und genügen,
     80 mal 90 Prozent sind 72 Prozent und genügen nicht; bei einer Ebene gilt die Schwelle selbst. -/

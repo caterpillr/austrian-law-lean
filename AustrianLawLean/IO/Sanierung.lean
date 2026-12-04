@@ -296,10 +296,18 @@ def fuenfGlaeubiger (zD zE : Bool) : List Glaeubiger :=
   [⟨10000, true, true, false⟩, ⟨10000, true, true, false⟩, ⟨10000, true, true, false⟩,
    ⟨70000, true, zD, false⟩, ⟨70000, true, zE, false⟩]
 
-/-- Beispiele: Drei von fünf nach Köpfen, aber nur 300 von 1 600 nach Summen: nur eine Mehrheit, also
+/-- Befund (§ 148): Ein stimmberechtigter naher Angehöriger, der gegen den Vorschlag stimmt, wird
+    mitgezählt (Kopf und Summe), ein zustimmender nicht. -/
+theorem naher_angehoeriger_ablehnung_zaehlt (g : Glaeubiger) (h1 : g.naherAngehoeriger = true)
+    (h2 : g.zustimmend = false) (h3 : g.stimmberechtigt = true) :
+    zaehlt g = true ∧ zustimmungZaehlt g = false := by
+  simp [zaehlt, zustimmungZaehlt, h1, h2, h3]
+
+/-- Beispiele: Drei von fünf nach Köpfen, aber nur 300 von 1 700 nach Summen: nur eine Mehrheit, also
     neuerliche Tagsatzung; stimmen auch D und E zu: angenommen; stimmen nur D zu: 3 plus 1 Köpfe, 1 000
-    von 1 600: beide Mehrheiten; keine Mehrheit bei einer einzigen Zustimmung; Gläubiger ohne
-    Stimmrecht zählen nicht; ein naher Angehöriger zählt nur, wenn er dagegen stimmt. -/
+    von 1 700: beide Mehrheiten; keine Mehrheit bei einer einzigen Zustimmung; Gläubiger ohne
+    Stimmrecht zählen nicht; ein naher Angehöriger zählt nur, wenn er dagegen stimmt : im vorletzten Beispiel
+    verhindert der ablehnende Angehörige die Annahme, die zustimmenden Angehörigen zählen nicht. -/
 theorem beispiele_abstimmung :
     abstimmung (fuenfGlaeubiger false false) = .neuerlicheTagsatzungBegehrbar ∧
     abstimmung (fuenfGlaeubiger true true) = .angenommen ∧
@@ -308,7 +316,12 @@ theorem beispiele_abstimmung :
       ⟨10000, true, false, false⟩] = .abgelehnt ∧
     abstimmung [⟨10000, true, true, false⟩, ⟨90000, false, false, false⟩] = .angenommen ∧
     abstimmung [⟨10000, true, true, false⟩, ⟨10000, true, true, true⟩, ⟨10000, true, false, false⟩]
-      = .abgelehnt := by
+      = .abgelehnt ∧
+    abstimmung [⟨10000, true, true, false⟩, ⟨10000, true, true, true⟩, ⟨10000, true, true, true⟩]
+      = .angenommen ∧
+    abstimmung [⟨10000, true, true, false⟩, ⟨10000, true, false, true⟩, ⟨10000, true, true, true⟩]
+      = .abgelehnt ∧
+    zaehlt ⟨10000, true, false, true⟩ = true ∧ zaehlt ⟨10000, true, true, true⟩ = false := by
   decide
 
 /-! ## Sanierungsverfahren (§ 167) -/

@@ -61,8 +61,10 @@ Abfrage: `ris.py judikatur "EStG 1988 §28" --gericht Vwgh` (435 Treffer, die er
   Gebäudeanteil von 540 000 Euro sind es im ersten Jahr höchstens 24 300 Euro (das Dreifache,
   4,5 Prozent), im zweiten höchstens 16 200 Euro (3 Prozent) und ab dem dritten Jahr höchstens
   8 100 Euro (1,5 Prozent). Das sind Höchstbeträge, die Absetzung darf auch niedriger sein.
-* **Die AfA sinkt nie (`afa_sinkt`):** Vom ersten Jahr an ist der Höchstbetrag im folgenden Jahr nie
-  höher, bei sonst gleichen Angaben (das Dreifache, dann das Zweifache, dann der Normalsatz).
+* **Die AfA steigt nie (`afa_steigt_nie`):** Vom ersten Jahr an ist der Höchstbetrag im folgenden Jahr
+  nie höher, bei sonst gleichen Angaben (das Dreifache, dann das Zweifache, dann der Normalsatz; in den
+  ersten drei Jahren sinkt er also, danach bleibt er gleich). Bei einem vor dem 1. Juli 2020
+  angeschafften Gebäude gibt es keine Dreifach- und Zweifachregel (`afa_altbestand`).
 * **Wohnzweck bedeutet weniger (`wohnzweck_nie_mehr_als_sonst`):** Im Betriebsvermögen ist der
   Prozentsatz bei Gebäuden, die Wohnzwecken überlassen werden, nie höher als sonst (1,5 statt
   2,5 Prozent).
@@ -76,8 +78,9 @@ Abfrage: `ris.py judikatur "EStG 1988 §28" --gericht Vwgh` (435 Treffer, die er
 
 **Annahmen:** (1) Beträge in Cent, Prozentsätze in Promille (1,5 Prozent = 15), abgerundet. (2) Die
 Aufteilung 40 : 60 gilt, wenn kein anderes Verhältnis nachgewiesen ist; der Grundanteil wird
-abgerundet. (3) Die Dreifach- und Zweifachregel gilt für Gebäude, die nach dem 30. Juni 2020
-angeschafft oder hergestellt wurden (§ 124b Z 357); das ist Eingabe. (4) Ob ein Gebäude „für Wohnzwecke
+abgerundet. (3) Die Dreifach- und Zweifachregel gilt nur für Gebäude, die nach dem 30. Juni 2020
+angeschafft oder hergestellt wurden (§ 124b Z 357); das ist der Parameter `neuregel` von `jahresFaktor`
+und `afaHoechstbetrag` (`false`: immer der einfache Normalsatz). (4) Ob ein Gebäude „für Wohnzwecke
 überlassen“ wird (bei gemischt genutzten Gebäuden), ist Eingabe.
 
 ## Nicht modelliert
@@ -141,13 +144,16 @@ def normalsatz : Bestand → Nat
   | .betriebsvermoegen false => 25
 
 /-- § 16 Abs 1 Z 8 lit e und § 8 Abs 1a: Im ersten Jahr der AfA höchstens das Dreifache, im zweiten das
-    Zweifache, danach das Einfache des Normalsatzes (`n` zählt die Jahre ab 1). -/
-def jahresFaktor (n : Nat) : Nat := if n = 1 then 3 else if n = 2 then 2 else 1
+    Zweifache, danach das Einfache des Normalsatzes (`n` zählt die Jahre ab 1). `neuregel` ist
+    `true` für nach dem 30. Juni 2020 angeschaffte oder hergestellte Gebäude (§ 124b Z 357); sonst
+    gilt immer das Einfache. -/
+def jahresFaktor (neuregel : Bool) (n : Nat) : Nat :=
+  if neuregel then (if n = 1 then 3 else if n = 2 then 2 else 1) else 1
 
 /-- Höchstbetrag der AfA (Cent) im `n`-ten Jahr (`n ≥ 1`) bei der Bemessungsgrundlage `basis`, ohne
-    Nachweis der Nutzungsdauer. -/
-def afaHoechstbetrag (b : Bestand) (basis n : Nat) : Nat :=
-  basis * (normalsatz b * jahresFaktor n) / 1000
+    Nachweis der Nutzungsdauer; `neuregel` wie bei `jahresFaktor`. -/
+def afaHoechstbetrag (neuregel : Bool) (b : Bestand) (basis n : Nat) : Nat :=
+  basis * (normalsatz b * jahresFaktor neuregel n) / 1000
 
 /-- § 16 Abs 1 Z 8 lit d Satz 2: Ohne Nachweis sind 40 Prozent der Anschaffungskosten des bebauten
     Grundstücks als Grund und Boden auszuscheiden; das ist der Gebäudeanteil (Cent). -/
@@ -192,40 +198,45 @@ theorem gmbh_gewerbebetrieb :
     einkunftsart false false = .vermietungVerpachtung ∧ einkunftsart false true = .nichtGeklaert := by
   decide
 
-/-- Hilfssatz: Vom ersten Jahr an sinkt der Faktor nie (3, 2, 1, 1, …). -/
-theorem jahresFaktor_sinkt (n : Nat) (h : 1 ≤ n) : jahresFaktor (n + 1) ≤ jahresFaktor n := by
-  match n, h with
-  | 1, _ => decide
-  | 2, _ => decide
-  | n + 3, _ => simp [jahresFaktor]
+/-- Hilfssatz: Vom ersten Jahr an steigt der Faktor nie (3, 2, 1, 1, …; er sinkt anfangs). -/
+theorem jahresFaktor_steigt_nie (neuregel : Bool) (n : Nat) (h : 1 ≤ n) :
+    jahresFaktor neuregel (n + 1) ≤ jahresFaktor neuregel n := by
+  cases neuregel
+  · simp [jahresFaktor]
+  · match n, h with
+    | 1, _ => decide
+    | 2, _ => decide
+    | n + 3, _ => simp [jahresFaktor]
 
 /-- Hilfssatz: Der Faktor ist nie größer als 3. -/
-theorem jahresFaktor_le_drei (n : Nat) : jahresFaktor n ≤ 3 := by
-  unfold jahresFaktor
-  by_cases h1 : n = 1 <;> by_cases h2 : n = 2 <;> simp [h1, h2]
+theorem jahresFaktor_le_drei (neuregel : Bool) (n : Nat) : jahresFaktor neuregel n ≤ 3 := by
+  cases neuregel
+  · simp [jahresFaktor]
+  · unfold jahresFaktor
+    by_cases h1 : n = 1 <;> by_cases h2 : n = 2 <;> simp [h1, h2]
 
-/-- Befund: Der Höchstbetrag der AfA sinkt vom ersten Jahr an nie (er bleibt gleich oder wird
+/-- Befund: Der Höchstbetrag der AfA steigt vom ersten Jahr an nie (er bleibt gleich oder wird
     kleiner), bei gleicher Bemessungsgrundlage. -/
-theorem afa_sinkt (b : Bestand) (basis n : Nat) (h : 1 ≤ n) :
-    afaHoechstbetrag b basis (n + 1) ≤ afaHoechstbetrag b basis n := by
+theorem afa_steigt_nie (neuregel : Bool) (b : Bestand) (basis n : Nat) (h : 1 ≤ n) :
+    afaHoechstbetrag neuregel b basis (n + 1) ≤ afaHoechstbetrag neuregel b basis n := by
   unfold afaHoechstbetrag
   apply Nat.div_le_div_right
   apply Nat.mul_le_mul_left
   apply Nat.mul_le_mul_left
-  exact jahresFaktor_sinkt n h
+  exact jahresFaktor_steigt_nie neuregel n h
 
 /-- Befund: Bei Wohnzwecken im Betriebsvermögen ist der Normalsatz nie höher als sonst. -/
 theorem wohnzweck_nie_mehr_als_sonst :
     normalsatz (.betriebsvermoegen true) ≤ normalsatz (.betriebsvermoegen false) := by decide
 
 /-- Der Höchstbetrag ist nie höher als das Dreifache des Normalsatzes der Bemessungsgrundlage. -/
-theorem afa_hoechstens_dreifach (b : Bestand) (basis n : Nat) :
-    afaHoechstbetrag b basis n ≤ basis * (normalsatz b * 3) / 1000 := by
+theorem afa_hoechstens_dreifach (neuregel : Bool) (b : Bestand) (basis n : Nat) :
+    afaHoechstbetrag neuregel b basis n ≤ basis * (normalsatz b * 3) / 1000 := by
   unfold afaHoechstbetrag
   apply Nat.div_le_div_right
   apply Nat.mul_le_mul_left
   apply Nat.mul_le_mul_left
-  exact jahresFaktor_le_drei n
+  exact jahresFaktor_le_drei neuregel n
 
 /-- Befund (Beispiel zur Frage): Ein Zinshaus im Privatvermögen, Anschaffungskosten 900 000 Euro:
     540 000 Euro Gebäudeanteil, AfA höchstens 24 300 Euro im ersten, 16 200 Euro im zweiten, 8 100 Euro
@@ -233,11 +244,20 @@ theorem afa_hoechstens_dreifach (b : Bestand) (basis n : Nat) :
     dritten Jahr 13 500 Euro. -/
 theorem afa_drei_jahre :
     gebaeudeanteil 90000000 = 54000000 ∧
-    afaHoechstbetrag .privatvermoegen 54000000 1 = 2430000 ∧
-    afaHoechstbetrag .privatvermoegen 54000000 2 = 1620000 ∧
-    afaHoechstbetrag .privatvermoegen 54000000 3 = 810000 ∧
-    afaHoechstbetrag (.betriebsvermoegen true) 54000000 3 = 810000 ∧
-    afaHoechstbetrag (.betriebsvermoegen false) 54000000 3 = 1350000 := by
+    afaHoechstbetrag true .privatvermoegen 54000000 1 = 2430000 ∧
+    afaHoechstbetrag true .privatvermoegen 54000000 2 = 1620000 ∧
+    afaHoechstbetrag true .privatvermoegen 54000000 3 = 810000 ∧
+    afaHoechstbetrag true (.betriebsvermoegen true) 54000000 3 = 810000 ∧
+    afaHoechstbetrag true (.betriebsvermoegen false) 54000000 3 = 1350000 := by
+  decide
+
+/-- Befund: Bei einem vor dem 1. Juli 2020 angeschafften Gebäude (`neuregel = false`) gilt schon im
+    ersten und zweiten Jahr nur der Normalsatz: im Privatvermögen höchstens 8 100 Euro statt
+    24 300 Euro im ersten Jahr. -/
+theorem afa_altbestand :
+    afaHoechstbetrag false .privatvermoegen 54000000 1 = 810000 ∧
+    afaHoechstbetrag false .privatvermoegen 54000000 2 = 810000 ∧
+    afaHoechstbetrag false (.betriebsvermoegen false) 54000000 1 = 1350000 := by
   decide
 
 /-- Befund: Unentgeltlich erworben gilt die Bemessung des Rechtsvorgängers, unabhängig von den

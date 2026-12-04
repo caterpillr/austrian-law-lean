@@ -53,6 +53,9 @@ Abgefragt: `ris.py judikatur "URG §22"`, Gericht `Justiz`.
   als 100 000 Euro und nie für mehr als die durch die Masse nicht gedeckten Verbindlichkeiten.
 * **Wer im Gesamtvertretungsorgan zustimmt, haftet nicht (`gesamtvertretung_nur_ablehnende`):** Bei
   Gesamtvertretung haftet nur, wer die Einleitung eines Reorganisationsverfahrens abgelehnt hat.
+  Bei Einzelvertretung schränkt Abs 3 nicht ein. Das Modell wendet Abs 3 nach seinem Wortlaut („Die
+  Haftung“) auch auf Z 2 an, obwohl die Ablehnung eines Reorganisationsverfahrens dort inhaltlich
+  kaum eine Rolle spielt.
 * **Mehr Eigenkapital hilft nie nicht (`quote_monoton`):** Steigt das Eigenkapital bei gleichem
   Gesamtkapital, kann die Eigenmittelquote nicht erst unter 8 % rutschen.
 * **Zwei Jahre vor dem Antrag (`bericht_im_fenster`):** Ein Prüferbericht, der 24 Monate vor dem
@@ -139,7 +142,8 @@ def gesund : Kennzahlen :=
   ⟨3000000, 12000000, 0, 9000000, 500000, 600000, 1000000, 0, 0⟩
 
 /-- Beispielabschluss in der Krise: Eigenkapital minus 3 000 Euro bei 120 000 Euro Gesamtkapital;
-    Rückstellungen und Verbindlichkeiten 123 000 Euro, davon 5 000 Euro Guthaben; Jahresfehlbetrag
+    Rückstellungen und Verbindlichkeiten 123 000 Euro, vermindert um 5 000 Euro Bankguthaben
+    (verfügbare Aktiva, § 24 Abs 1), also 118 000 Euro; Jahresfehlbetrag
     6 000 Euro, Abschreibungen 10 000 Euro, also Mittelüberschuss 4 000 Euro. -/
 def krise : Kennzahlen :=
   ⟨-300000, 12000000, 0, 12300000, 500000, -600000, 1000000, 0, 0⟩
@@ -230,10 +234,16 @@ theorem haftung_gedeckelt (l : Lage) (g a b : Bool) (u : Nat) :
   split <;> simp [hoechstbetragCent] <;> omega
 
 /-- Befund (§ 22 Abs 3): Bei Gesamtvertretung haftet ein Mitglied, das die Einleitung des
-    Reorganisationsverfahrens nicht abgelehnt hat, nicht; bei Einzelvertretung haftet es. -/
+    Reorganisationsverfahrens nicht abgelehnt hat, nicht. Bei Einzelvertretung schränkt Abs 3 die
+    Haftung nicht ein (`haftetPerson false a = true`); ob das Mitglied haftet, hängt dann allein vom
+    Haftungsgrund und vom Kausalitätsgegenbeweis ab (siehe `beispiele_haftung`). Das Modell wendet
+    Abs 3 wörtlich auf die Haftung insgesamt an, also auch bei Z 2 (versäumter Jahresabschluss). -/
 theorem gesamtvertretung_nur_ablehnende (l : Lage) (b : Bool) (u : Nat) :
-    haftung l true false b u = 0 := by
-  simp [haftung, haftetPerson]
+    haftung l true false b u = 0 ∧ (∀ a : Bool, haftetPerson false a = true) ∧
+    haftetPerson true true = true := by
+  refine ⟨?_, ?_, rfl⟩
+  · simp [haftung, haftetPerson]
+  · intro a; simp [haftetPerson]
 
 /-- Befund (§ 22 Abs 1 Z 1): Ein Prüferbericht zählt, wenn er höchstens 24 Monate vor dem Antrag
     erstattet wurde, nicht aber bei 25 Monaten oder wenn er erst nach dem Antrag kommt. -/

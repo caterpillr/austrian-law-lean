@@ -31,7 +31,7 @@ open GrEStG.Anteile in
     (Z 1, ebenfalls 75 Prozent) ist erfüllt; es zählt aber jeder weitere Übergang binnen sieben Jahren
     mit. -/
 theorem frage_siebzig_prozent_der_anteile :
-    z2 true 0 [700] false = false ∧ z1 true [⟨0, 700, false⟩] = false := by
+    z2 true 0 [700] false = false ∧ z1 true 0 [⟨0, 700, false⟩] = false := by
   decide
 
 open GrEStG.Anteile in
@@ -60,9 +60,10 @@ open EStG.Vermietung in
 /-- **Frage:** Ein vermietetes Wohnhaus im Privatvermögen hat einen Gebäudeanteil von 540 000 Euro, ich
     kann die Nutzungsdauer nicht nachweisen. Darf ich im dritten Jahr mehr als 8 100 Euro abschreiben?
     **Antwort:** Nein, ohne Nachweis sind es höchstens 1,5 Prozent im Jahr (§ 16 Abs 1 Z 8 lit d EStG);
-    nur im ersten Jahr bis zum Dreifachen, im zweiten bis zum Zweifachen. -/
+    nur im ersten Jahr bis zum Dreifachen, im zweiten bis zum Zweifachen (bei nach dem 30. Juni 2020
+    angeschafften Gebäuden). -/
 theorem frage_afa_drittes_jahr :
-    afaHoechstbetrag .privatvermoegen 54000000 3 ≤ 810000 := by
+    afaHoechstbetrag true .privatvermoegen 54000000 3 ≤ 810000 := by
   decide
 
 /-! ## Privatstiftung -/

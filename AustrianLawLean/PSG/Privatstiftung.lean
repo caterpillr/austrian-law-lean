@@ -94,8 +94,9 @@ Abfragen: `ris.py judikatur "PSG §34" --gericht Justiz` (7 Treffer) und `"PSG �
   dessen Angehöriger, ist der Vorstand nie in Ordnung. Beispiele (`vorstand_beispiele`): mit nur zwei
   Mitgliedern, mit nur einem Mitglied aus der EU oder dem EWR oder mit einer juristischen Person im
   Vorstand fehlt es ebenfalls.
-* **Stelle geht vor Vorstand (`vorstand_nur_ohne_stelle`):** Ist eine Stelle zur Feststellung der
-  Begünstigten berufen, ist nie der Vorstand der Feststellende (Annahme: „sonst“ in § 5 Satz 2 heißt
+* **Stelle geht vor Vorstand (`feststellung_vorrang`):** Ist eine Stelle zur Feststellung der
+  Begünstigten berufen, ist nie der Vorstand der Feststellende; die Bezeichnung in der Erklärung geht
+  beiden vor (Annahme: „sonst“ in § 5 Satz 2 heißt
   „wenn keine Stelle berufen ist“; die Rechtssätze zu § 5 sagen dazu nichts).
 
 **Annahmen:** Beträge in Cent. Die Wirksamkeit der Stiftungserklärung im Übrigen (Name nach § 2,
@@ -105,6 +106,9 @@ Eingabe. Ob die Stifter nach der Stiftungsurkunde auch anders als gemeinsam hand
 
 ## Nicht modelliert
 
+* § 15 Abs 3 und 3a PSG (Ausschluss der an einem juristischen Begünstigten Beteiligten und der mit
+  der Wahrnehmung der Interessen Beauftragten): nicht eigens modelliert, der Aufrufer ordnet solche
+  Personen über `Mitglied.begunstigterOderAngehoeriger` ein.
 * Die Rechte und Pflichten der Organe im Einzelnen (Stiftungsprüfer, Aufsichtsrat, Stiftungskurator,
   §§ 8, 14, 20 ff PSG), Zuwendungen, Letztbegünstigte, Änderungsrechte (§ 33 Abs 2 Satz 1 nur
   zitiert), Auflösung außerhalb des Widerrufs (§ 35), Gläubigerzugriff (OGH RS0120752).
@@ -269,17 +273,19 @@ def aktuellBegunstigt (f : Feststellung) (aufschiebendBedingtOderBefristet : Boo
 structure Mitglied where
   /-- § 15 Abs 1: gewöhnlicher Aufenthalt in der EU oder im EWR. -/
   euEwr : Bool
-  /-- § 15 Abs 2 und 3: Begünstigter, Ehegatte, Lebensgefährte oder Verwandter in gerader Linie oder
-      bis zum dritten Grad der Seitenlinie eines Begünstigten. -/
+  /-- § 15 Abs 2: Begünstigter, Ehegatte, Lebensgefährte oder Verwandter in gerader Linie oder
+      bis zum dritten Grad der Seitenlinie eines Begünstigten. Die Fälle des Abs 3 (Beteiligte an einem
+      juristischen Begünstigten) und Abs 3a (Beauftragte) ordnet der Aufrufer selbst ein: Dann ist
+      auch hier `true` einzugeben. -/
   begunstigterOderAngehoeriger : Bool
   /-- § 15 Abs 2: juristische Person. -/
   juristischePerson : Bool
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 und 3: ausgeschlossen. -/
+/-- § 15 Abs 2 (und, soweit vom Aufrufer eingeordnet, Abs 3 und 3a): ausgeschlossen. -/
 def Mitglied.ausgeschlossen (m : Mitglied) : Bool := m.begunstigterOderAngehoeriger || m.juristischePerson
 
-/-- § 15 Abs 1 bis 3: wenigstens drei Mitglieder, davon wenigstens zwei mit gewöhnlichem Aufenthalt
+/-- § 15 Abs 1 und 2: wenigstens drei Mitglieder, davon wenigstens zwei mit gewöhnlichem Aufenthalt
     in der EU oder im EWR, und kein ausgeschlossenes Mitglied. -/
 def vorstandOk (ms : List Mitglied) : Bool :=
   decide (3 ≤ ms.length) && decide (2 ≤ (ms.filter (·.euEwr)).length) &&
@@ -362,11 +368,14 @@ theorem gemeinsame_ausuebung :
     ausuebungOk 2 0 true = false := by
   decide
 
-/-- Befund (§ 5): Bezeichnung in der Erklärung geht vor; ist eine Stelle berufen, ist nie der Vorstand
-    der Feststellende; fehlt die Stelle, kann es der Vorstand sein. -/
-theorem vorstand_nur_ohne_stelle (b h v : Bool) :
-    feststellung b true h v ≠ .durchVorstand := by
-  cases b <;> cases h <;> cases v <;> decide
+/-- Befund (§ 5): Bezeichnung in der Erklärung geht vor (jede Kombination der übrigen Angaben ergibt
+    `inErklaerungBezeichnet`); ist eine Stelle berufen, ist nie der Vorstand der Feststellende; fehlt
+    die Stelle (und ist nichts bezeichnet), stellt der Vorstand fest, wenn er festgestellt hat. -/
+theorem feststellung_vorrang (b s h v : Bool) :
+    (b = true → feststellung b s h v = .inErklaerungBezeichnet) ∧
+    (feststellung b true h v ≠ .durchVorstand) ∧
+    (b = false → feststellung b false h true = .durchVorstand) := by
+  cases b <;> cases s <;> cases h <;> cases v <;> decide
 
 /-- Nicht-Leerheit der Feststellung: Jeder Ausgang kommt vor. Ein aufschiebend bedingt Berufener ist
     noch kein Begünstigter (RS0119643). -/

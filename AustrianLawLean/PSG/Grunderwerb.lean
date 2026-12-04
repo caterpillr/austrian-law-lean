@@ -35,7 +35,8 @@ zur Norm gefunden.
   (`widmung_zinshaus`).
 * **Kein Zuschlag beim Kauf (`kauf_durch_stiftung_ohne_aequivalent`):** Ist der Erwerb entgeltlich
   (Gegenleistung über 70 Prozent des Grundstückswerts), bleibt es beim Normaltarif; der Zuschlag setzt
-  einen unentgeltlichen oder teilentgeltlichen Erwerb voraus.
+  einen unentgeltlichen oder teilentgeltlichen Erwerb voraus, gleichgültig, ob eine Steuer nach dem
+  Stiftungseingangssteuergesetz anfällt (bewiesen für jede Gegenleistung über 70 Prozent).
 
 **Annahmen:** (1) Die Stiftung gehört in keinen der begünstigten Personenkreise (§ 7 Abs 1 Z 1 lit c
 GrEStG; eine juristische Person ist nicht Angehörige), das Verhältnis ist im Modell `sonstige`.
@@ -95,13 +96,27 @@ theorem stiftung_zwischen_3_5_und_7_prozent (w v : Nat) (hw : 110000 < w) :
   unfold regelSteuer at h4
   constructor <;> omega
 
-/-- Befund: Beim Kauf (Gegenleistung über 70 Prozent des Grundstückswerts) gibt es keinen Zuschlag; auch
-    nicht, wenn eine Steuer nach dem Stiftungseingangssteuergesetz anfällt, und bei Erwerben ohne
-    Steuer (unter der Freigrenze) nicht. -/
-theorem kauf_durch_stiftung_ohne_aequivalent :
+/-- Befund: Beim Kauf (Gegenleistung über 70 Prozent des Grundstückswerts) gibt es keinen Zuschlag,
+    gleichgültig ob eine Steuer nach dem Stiftungseingangssteuergesetz anfällt (`stiftEGSteuer`) oder
+    nicht. -/
+theorem kauf_durch_stiftung_ohne_aequivalent (g w : Nat) (h : 70 * w < 100 * g) (s : Bool) :
+    steuerStiftung { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige } s =
+      steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige } := by
+  have h1 : einstufung { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige } =
+      .entgeltlich := by
+    have n1 : ¬ g * 100 ≤ 30 * w := by omega
+    have n2 : ¬ g * 100 ≤ 70 * w := by omega
+    simp [einstufung, entgeltlichkeit, GGG.Eintragungsgebuehr.beguenstigt, n1, n2]
+  simp [steuerStiftung, h1]
+
+/-- Beispiele zum Kauf: Ein Kauf um 800 000 Euro (Grundstückswert gleich hoch) kostet 28 000 Euro,
+    mit und ohne Steuer nach dem Stiftungseingangssteuergesetz; unter der Freigrenze (Grundstückswert
+    1 000 Euro ohne Gegenleistung) fällt keine Steuer und kein Äquivalent an. -/
+theorem kauf_durch_stiftung_beispiele :
     let kauf : Erwerb := { gegenleistung := 80000000, grundstueckswert := 80000000,
                            verhaeltnis := .sonstige }
-    steuerStiftung kauf false = steuer kauf ∧ steuer kauf = 2800000 ∧
+    steuerStiftung kauf false = steuer kauf ∧ steuerStiftung kauf true = steuer kauf ∧
+    steuer kauf = 2800000 ∧
     steuerStiftung { kauf with gegenleistung := 0, grundstueckswert := 100000 } false = 0 := by
   decide
 

@@ -36,7 +36,7 @@ das Haus (oder die Anteile) in eine Privatstiftung widmen statt an die Kinder zu
 
 ## Was der Fall zeigt
 
-Ein Zinshaus berührt sieben Module: GrEStG (Steuer, Anteile), EStG (Vermietung), UStG (Vermietung,
+Ein Zinshaus berührt neun Module aus sechs Gesetzen: GrEStG (Steuer, Anteile), EStG (Vermietung), UStG (Vermietung,
 Steuersatz), KStG (Körperschaftsteuer), PSG (Privatstiftung, Grunderwerb) und GmbHG (Gründung).
 
 * **Kauf durch die GmbH (`kauf_durch_gmbh`):** Die GmbH gehört nicht zum begünstigten Personenkreis
@@ -153,10 +153,10 @@ theorem vermietung_umsatzsteuer :
     7 590 Euro. Bei gewerblicher Nutzung des Gebäudes (nicht Wohnzwecke) wären es 2,5 Prozent. -/
 theorem vermietung_ertragsteuer :
     EStG.Vermietung.einkunftsart true true = .gewerbebetrieb ∧
-    EStG.Vermietung.afaHoechstbetrag (.betriebsvermoegen true) 60000000 1 = 2700000 ∧
-    EStG.Vermietung.afaHoechstbetrag (.betriebsvermoegen true) 60000000 2 = 1800000 ∧
-    EStG.Vermietung.afaHoechstbetrag (.betriebsvermoegen true) 60000000 3 = 900000 ∧
-    EStG.Vermietung.afaHoechstbetrag (.betriebsvermoegen false) 60000000 3 = 1500000 ∧
+    EStG.Vermietung.afaHoechstbetrag true (.betriebsvermoegen true) 60000000 1 = 2700000 ∧
+    EStG.Vermietung.afaHoechstbetrag true (.betriebsvermoegen true) 60000000 2 = 1800000 ∧
+    EStG.Vermietung.afaHoechstbetrag true (.betriebsvermoegen true) 60000000 3 = 900000 ∧
+    EStG.Vermietung.afaHoechstbetrag true (.betriebsvermoegen false) 60000000 3 = 1500000 ∧
     KStG.Koerperschaftsteuer.satz 2029 = some 23 ∧
     KStG.Koerperschaftsteuer.einkommen 7200000 (900000 + 3000000) = 3300000 ∧
     KStG.Koerperschaftsteuer.steuer 23 3300000 = 759000 := by
@@ -181,7 +181,7 @@ theorem berichtigung_buero :
     Prozent vom gemeinen Wert, 35 000 Euro. -/
 theorem anteile_an_kinder :
     Anteile.immobiliengesellschaft gmbh = true ∧
-    Anteile.z1 true [⟨0, 500, false⟩, ⟨0, 500, false⟩] = true ∧
+    Anteile.z1 true 0 [⟨0, 500, false⟩, ⟨0, 500, false⟩] = true ∧
     Anteile.z2 true 0 [500, 500] false = false ∧
     Anteile.tatbestand true false = .gesellschafterwechsel ∧
     Anteile.schuldner true false = .gesellschaft ∧
@@ -195,9 +195,9 @@ theorem anteile_an_kinder :
     60 Monate später führen die Summe der Übergänge binnen sieben Jahren auf 80 Prozent (Z 1); 85
     Monate später nicht. -/
 theorem etappen_innerhalb_sieben_jahre :
-    Anteile.z1 true [⟨0, 700, false⟩] = false ∧
-    Anteile.z1 true [⟨0, 700, false⟩, ⟨60, 100, false⟩] = true ∧
-    Anteile.z1 true [⟨0, 700, false⟩, ⟨85, 100, false⟩] = false := by
+    Anteile.z1 true 0 [⟨0, 700, false⟩] = false ∧
+    Anteile.z1 true 0 [⟨0, 700, false⟩, ⟨60, 100, false⟩] = true ∧
+    Anteile.z1 true 0 [⟨0, 700, false⟩, ⟨85, 100, false⟩] = false := by
   decide
 
 /-- Teil 4a: Das Haus unentgeltlich an die Privatstiftung gewidmet: Stufentarif 18 250 Euro plus
@@ -217,7 +217,7 @@ theorem variante_stiftung_haus :
     zum begünstigten Personenkreis (juristische Person), die Familienausnahme greift nicht: 3,5 Prozent
     vom gemeinen Wert, 35 000 Euro (ein möglicher Zuschlag nach § 7 Abs 2 GrEStG ist nicht modelliert). -/
 theorem variante_stiftung_anteile :
-    Anteile.z1 true [⟨0, 1000, false⟩] = true ∧ Anteile.z2 true 0 [1000] false = true ∧
+    Anteile.z1 true 0 [⟨0, 1000, false⟩] = true ∧ Anteile.z2 true 0 [1000] false = true ∧
     Anteile.schuldner true true = .erwerberDerVereinigung ∧
     Anteile.steuer vorgangFremde = 3500000 ∧
     Anteile.steuer { vorgangFremde with alleAngehoerige := true } < Anteile.steuer vorgangFremde := by

@@ -150,7 +150,7 @@ def grundbehandlung : Nutzung → Behandlung
   | .stellplatz => .steuerpflichtig .normal
   | .beherbergung => .steuerpflichtig .zehn
 
-/-- § 6 Abs 2 Satz 5 bis 7: Der Verzicht auf die Befreiung ist zulässig, wenn der Umsatz nach Z 16
+/-- § 6 Abs 2 Satz 7 bis 9: Der Verzicht auf die Befreiung ist zulässig, wenn der Umsatz nach Z 16
     steuerfrei ist, der Mieter das Grundstück nahezu ausschließlich für Umsätze verwendet, die den
     Vorsteuerabzug nicht ausschließen (`mieterVorsteuerberechtigt`, Eingabe), und es sich nicht um ein
     besonders repräsentatives Grundstück für Wohnzwecke handelt. -/

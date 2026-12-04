@@ -78,14 +78,20 @@ Abgefragt: `ris.py judikatur "EKEG §14"`, Gericht `Justiz`.
   Eigenkapital ersetzende Kredite werden nach einer echten Sanierung wieder rückzahlbar. Was dennoch
   gezahlt wurde, ist zurückzuerstatten (`rueckerstattung`).
 * **Kleine Beteiligungen sind frei (`beteiligung_unter_25_prozent_frei`):** Wer weder kontrolliert noch
-  beherrschenden Einfluss hat und unter 25 % hält, ist kein Gesellschafter im Sinn des § 5 Abs 1.
+  beherrschenden Einfluss hat und unter 25 % hält, ist kein Gesellschafter im Sinn des § 5 Abs 1; mit
+  genau 25 % schon (`beteiligung_25_prozent_erfasst`).
 
 **Annahmen:** (1) „Es sei denn, die Gesellschaft bedarf nicht der Reorganisation“ im § 2 Abs 1 Z 3 wird
 auf Z 3 bezogen (Parameter `keinReorganisationsbedarf`). (2) Zeiträume in Tagen und Monaten, Anteile in
 Promille. (3) Die Auslegung von § 14 Abs 1 („soweit der Rückzahlungsanspruch die Sanierungsplanquote
 übersteigt“) ist als Wortlautauslegung modelliert: Nach einem bestätigten Sanierungsplan bleibt der Teil
 über der Quote gesperrt, der Teil bis zur Quote ist rückforderbar. Rechtsprechung dazu fand sich in den
-abgefragten Rechtssätzen nicht. Der Quotenanteil wird abgerundet.
+abgefragten Rechtssätzen nicht (`ris.py judikatur "EKEG §14"`, drei Treffer, keiner zur Quote). Das
+Modell liest die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
+Quote) so, dass die Quote die Sperre im Zustand „nicht saniert“ auf den überschießenden Teil
+begrenzt und die Sperre mit der Sanierung ganz endet (`rueckforderbar true true (some q) f = f`,
+`saniert_hebt_sperre_auf`). Eine strengere Lesart, nach der die Quote auch nach der Sanierung
+begrenzt, ist nicht ausgeschlossen. Der Quotenanteil wird abgerundet.
 
 ## Nicht modelliert
 
@@ -185,12 +191,22 @@ def gesellschafterErfasst (b : Beteiligung) : Bool :=
   b.kontrollierend || decide (250 ≤ b.anteilPromille) || b.beherrschenderEinfluss
 
 /-- Befund (§ 5 Abs 1): Wer weder kontrolliert noch beherrschenden Einfluss hat und unter 25 % hält,
-    ist nicht erfasst; mit 25 % genau schon. -/
+    ist nicht erfasst. Siehe `beteiligung_25_prozent_erfasst` für die Grenze. -/
 theorem beteiligung_unter_25_prozent_frei (b : Beteiligung) (h1 : b.kontrollierend = false)
     (h2 : b.beherrschenderEinfluss = false) (h3 : b.anteilPromille < 250) :
     gesellschafterErfasst b = false := by
   simp [gesellschafterErfasst, h1, h2]
   omega
+
+/-- Grenze (§ 5 Abs 1 Z 2, „zumindest 25%“): Mit genau 25 % (250 Promille) und mit mehr ist der Kreditgeber
+    erfasst, mit 24,9 % (249 Promille) ohne Kontrolle und Einfluss nicht. -/
+theorem beteiligung_25_prozent_erfasst :
+    gesellschafterErfasst ⟨false, 250, false⟩ = true ∧
+    gesellschafterErfasst ⟨false, 249, false⟩ = false ∧
+    (∀ (b : Beteiligung), 250 ≤ b.anteilPromille → gesellschafterErfasst b = true) := by
+  refine ⟨by decide, by decide, ?_⟩
+  intro b h
+  simp [gesellschafterErfasst, h]
 
 /-- Art des Kredits (§ 3 Abs 1 Z 1 und 2). -/
 inductive Kreditart where
@@ -274,7 +290,9 @@ def saniert (zahlungsunfaehig ueberschuldet reorganisationsbedarf durchRueckzahl
 /-- § 14 Abs 1: Betrag (in Cent), den der Gesellschafter von seiner Forderung zurückfordern kann. Ein
     nicht Eigenkapital ersetzender Kredit und eine sanierte Gesellschaft: die ganze Forderung. Sonst
     nichts, außer nach einem bestätigten Sanierungsplan (`planQuotePromille`): der Teil bis zur
-    Sanierungsplanquote (abgerundet). -/
+    Sanierungsplanquote (abgerundet). Ist die Gesellschaft saniert, entfällt die Sperre ganz, auch
+    mit Sanierungsplan (Lesart, siehe Annahme 3 im Dateikopf); die Quote begrenzt nur im Zustand
+    „nicht saniert“. -/
 def rueckforderbar (ersetzend saniert : Bool) (planQuotePromille : Option Nat) (forderung : Nat) :
     Nat :=
   if !ersetzend || saniert then forderung
@@ -329,6 +347,14 @@ theorem beispiele_rueckzahlungssperre :
     saniert false false false false = true ∧ saniert false false false true = false ∧
     saniert true false false false = false := by
   decide
+
+/-- Lesart (Annahme 3): Ist die Gesellschaft saniert, ist die Forderung auch mit bestätigtem
+    Sanierungsplan voll rückforderbar; ist sie nicht saniert, kommt es bei Eigenkapital ersetzenden
+    Krediten auf die Quote an (ohne Plan nichts, mit Plan der Teil bis zur Quote). -/
+theorem saniert_hebt_sperre_auf (q : Option Nat) (f : Nat) :
+    rueckforderbar true true q f = f ∧ rueckforderbar true false none f = 0 ∧
+    rueckforderbar true false (some 300) 2000000 = 600000 := by
+  refine ⟨?_, ?_, by decide⟩ <;> simp [rueckforderbar]
 
 /-- Beispiele zur Verjährung: nach 60 Monaten verjährt, nach 59 nicht, bei bewiesener Kenntnis der
     Widerrechtlichkeit greift die kurze Frist nicht. -/
