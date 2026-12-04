@@ -124,6 +124,12 @@ prüfbar und aussagekräftig** ist:
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.
+   **Semantische Prüfung (Rechtstext ↔ Logik ↔ Lean):** Die obigen Skripte prüfen nur Wortlaut-Zitate
+   und den Lean-Kernel, nicht aber, ob ein Modell das Gesetz richtig übersetzt oder ein Satz wirklich
+   das beweist, was Docstring und `## Befunde` behaupten (z. B. Ungleichungsrichtungen, Rundung,
+   versteckte Defaults, fehlende Judikatur). Für Reviews neuer Pakete, „Lesarten“ oder Gesamtaudits
+   den Skill `.agents/skills/semantische-pruefung/SKILL.md` verwenden (ideal als Gegenprüfung durch
+   ein zweites Modell).
 4. **Arbeitsrhythmus, Commit & Push:**
    * **Ein Paket pro Sitzung**, sorgfältig gegen den RIS-Text geprüft (Äquivalenzprüfung pro
      Definition), statt vieler Pakete in Eile.
