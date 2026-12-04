@@ -5187,6 +5187,270 @@
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean"
       ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290",
+      "dokumentnummer": "NOR40233791",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290a",
+      "dokumentnummer": "NOR40234147",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "290b",
+      "dokumentnummer": "NOR40041590",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291",
+      "dokumentnummer": "NOR40041591",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291a",
+      "dokumentnummer": "NOR40233792",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "291b",
+      "dokumentnummer": "NOR40234151",
+      "dateien": [
+        "AustrianLawLean/EO/Unterhaltsexekution.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "293",
+      "dokumentnummer": "NOR40270820",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean"
+      ],
+      "notiz": "nur § 293 Abs 1 lit a sublit bb und Abs 2 (Richtsatz) zitiert"
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40117970",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40193996",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40193997",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40194014",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40236981",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40118016",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40118519",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40236984",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40118521",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40236985",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40236986",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40236987",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40236991",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40118531",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "213",
+      "dokumentnummer": "NOR40236994",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40278371",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40278374",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "kurz": "VKrG 2026",
+      "gesetzesnummer": "20013188",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40278375",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -5809,6 +6073,48 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EO §291a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/EO/Unterhaltsexekution.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EO §290b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Existenzminimum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §199",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
       ]
     }
   ],

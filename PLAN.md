@@ -291,7 +291,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Familienbeihilfe §§ 2, 8, 10). *Lieferung:* **Fall „Ein Kind kommt“** (Mutterschutz, Karenzteilung,
   Kinderbetreuungsgeld, Familienbeihilfe, mit dem vorhandenen Familienbonus Plus), Fragen zur
   einvernehmlichen Scheidung.
-- **AP 14 — Schulden, Pfändung & Privatkonkurs:** Exekutionsordnung (631: unpfändbarer Freibetrag
+- ~~**AP 14 — Schulden, Pfändung & Privatkonkurs:**~~ Erledigt (`EO/Existenzminimum.lean`, `EO/Unterhaltsexekution.lean`, `Faelle/Lohnpfaendung.lean`, `Fragen/Schulden.lean`, `IO/Abschoepfung.lean`, `IO/Schuldenregulierung.lean`, `VKrG/Verbraucherkredit.lean`). Offen: Abgleich der Rundungsannahmen mit der amtlichen Existenzminimum-Tabelle des Justizministeriums (je Person abgerundeter Unterhaltsgrundbetrag, Steigerungsbetrag gemeinsam gerundet). § 292 ff EO (Zusammenrechnung, Herabsetzung nach § 292b), § 206 IO (Exekutionssperre), Insolvenzverfahren selbst, § 214 ff IO (Wirkung der Restschuldbefreiung), Fristberechnung nach § 902 ABGB im VKrG, verbundene Kreditverträge (§ 26 VKrG), § 20 Informationspflichten. *Ursprünglicher Plan:* Exekutionsordnung (631: unpfändbarer Freibetrag
   §§ 290 ff, insbesondere § 291a, und die Besonderheiten bei Unterhaltsexekution), Insolvenzordnung (399:
   Schuldenregulierungsverfahren §§ 181 ff, Zahlungsplan §§ 193 ff, Abschöpfungsverfahren
   §§ 199 ff), Verbraucherkreditgesetz 2026 (50: Rücktritt, vorzeitige Rückzahlung). *Lieferung:*

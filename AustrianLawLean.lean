@@ -138,3 +138,10 @@ import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.VKG.Karenz
+import AustrianLawLean.EO.Existenzminimum
+import AustrianLawLean.EO.Unterhaltsexekution
+import AustrianLawLean.Faelle.Lohnpfaendung
+import AustrianLawLean.Fragen.Schulden
+import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.Schuldenregulierung
+import AustrianLawLean.VKrG.Verbraucherkredit
