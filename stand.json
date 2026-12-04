@@ -2819,7 +2819,9 @@
       "nummer": "25",
       "dokumentnummer": "NOR40173820",
       "dateien": [
-        "AustrianLawLean/GmbHG/Organe.lean"
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/GmbHG/Organe.lean",
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
       ]
     },
     {
@@ -2849,7 +2851,9 @@
       "nummer": "36",
       "dokumentnummer": "NOR40152069",
       "dateien": [
-        "AustrianLawLean/GmbHG/Gesellschafter.lean"
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/GmbHG/Gesellschafter.lean",
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
       ]
     },
     {
@@ -5279,8 +5283,10 @@
       "nummer": "147",
       "dokumentnummer": "NOR40117970",
       "dateien": [
-        "AustrianLawLean/IO/Schuldenregulierung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Sanierung.lean",
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
     {
@@ -5767,6 +5773,237 @@
         "AustrianLawLean/MRG/Wertsicherung.lean",
         "AustrianLawLean/Pruefungen/Mietzins.lean",
         "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40236929",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40236930",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40236931",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40117962",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40117963",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40236978",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40117971",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40118001",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40118003",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40118004",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12039428",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40119976",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ],
+      "bekannt": [
+        "NOR40280792"
+      ],
+      "notiz": "nur im Dateikopf erwähnt (Anwendungsbereich); ab 2028-01-05 kommen betriebliche Vorsorgekassen hinzu"
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40119981",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40181499",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "URG",
+      "gesetzesnummer": "10003479",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40181500",
+      "dateien": [
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40045357",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40118815",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40045359",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40045360",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean"
+      ]
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40045361",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EKEG",
+      "gesetzesnummer": "20002949",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40120153",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/Faelle/Insolvenzantrag.lean"
       ]
     }
   ],
@@ -6563,6 +6800,70 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/RichtWG/Richtwert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §66",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KO §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §141",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "URG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/URG/Reorganisation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EKEG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKEG/Eigenkapitalersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §25 Abs3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzGmbH.lean"
       ]
     }
   ],

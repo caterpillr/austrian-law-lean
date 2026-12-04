@@ -344,7 +344,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Anteilsvereinigung), Vermietung (EStG § 28, Umsatzsteuer-Option § 6 Abs 2 UStG),
   Privatstiftungsgesetz (47: Errichtung, Begünstigte, Widerruf). *Lieferung:* Fall „Das Zinshaus in
   der Familien-GmbH“ (anschließend an AP 7 und AP 20).
-- **AP 24 — Krise & Insolvenz der Gesellschaft:** Insolvenzordnung (Zahlungsunfähigkeit § 66,
+- ~~**AP 24 — Krise & Insolvenz der Gesellschaft:**~~ Erledigt (`EKEG/Eigenkapitalersatz.lean`, `Faelle/Insolvenzantrag.lean`, `Fragen/Insolvenz.lean`, `IO/InsolvenzGmbH.lean`, `IO/Insolvenzgruende.lean`, `IO/Sanierung.lean`, `URG/Reorganisation.lean`). Offen: Prüfpflicht (§ 268 UGB) und Bewertung der Aktiva; Sanierungsplan im Einzelnen (§§ 142, 149 bis 156), Stimmrechte (§ 93); Eigenverwaltung im Vierten Teil (§§ 171 ff); EKEG §§ 6 bis 13, 15 ff (Konzern, Treuhand, stille Gesellschaft, Sanierungsprivileg, Sicherheiten); URG Reorganisationsverfahren (§§ 4 ff); Haftung der Geschäftsführer gegenüber Gläubigern wegen Insolvenzverschleppung (OGH RS0122035) und die Lesart zum Beginn des Zahlungsverbots an einem Tag; Insolvenzverfahren natürlicher Personen siehe AP 14. *Ursprünglicher Plan:* Insolvenzordnung (Zahlungsunfähigkeit § 66,
   Überschuldung § 67, Antragspflicht § 69, Sanierungsplan §§ 140 ff, Sanierungsverfahren mit
   Eigenverwaltung §§ 169 ff), GmbHG § 25 Abs 3, Unternehmensreorganisationsgesetz (Eigenmittelquote und
   fiktive Schuldentilgungsdauer), Eigenkapitalersatz-Gesetz. *Lieferung:* Fall „Wann muss die
