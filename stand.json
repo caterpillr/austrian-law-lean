@@ -11484,6 +11484,184 @@
         "AustrianLawLean/VbVG/Ruecktritt.lean",
         "AustrianLawLean/Faelle/Geruest.lean"
       ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273921",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40273936",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273939",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40273940",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40274115",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40273943",
+      "dateien": [
+        "AustrianLawLean/ElWG/Lieferung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40273945",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40273946",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40273949",
+      "dateien": [
+        "AustrianLawLean/ElWG/Versorgung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40274122",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40273981",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40273983",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40273985",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40273992",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40273993",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40242346",
+      "dateien": [
+        "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Stromvertrag.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (über § 66 Abs 1 ElWG)"
     }
   ],
   "judikatur": [

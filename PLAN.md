@@ -438,7 +438,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   (§ 2), Zurechnung (§ 3 Abs 2 und 3), Verbandsgeldbuße in Tagessätzen (§ 4: Zahl nach Strafdrohung,
   Höhe nach Ertragslage, Höchstbetrag), Milderung und Erschwerung (§ 5), bedingte Nachsicht (§§ 6, 7),
   Diversion (§ 19). *Lieferung:* Fall 5.7.
-- **AP 41 — Energie & Strom (ElWOG bzw. ElWG, ggf. EAG):** im RIS prüfen, welches Gesetz gilt (das
+- ~~**AP 41 — Energie & Strom (ElWOG bzw. ElWG, ggf. EAG):**~~ Erledigt (`ElWG/Eigenerzeugung.lean`, `ElWG/Lieferung.lean`, `ElWG/Versorgung.lean`, `Faelle/Stromvertrag.lean`, `Fragen/Strom.lean`). Offen: ElWG: § 21 Abs 1 Satz 2, Abs 4, 7 und 8 (Preisgleitklauseln, Vertragsende nach Widerspruch, Berichte), §§ 22, 23 (dynamische Preise, Aggregierung), 27 (Vergleichsinstrument), 29 (Prepayment), 32, 33 (Auffangversorgung nach Lieferantenausfall), 35 bis 40 (Beratungsstellen, gestützter Preis), 49 bis 60 (intelligente Messgeräte, Daten), 67, 69, 71, 72 (Bürgerenergiegemeinschaft, Lieferantenverpflichtungen, Messung), 75a (Versorgungsinfrastrukturbeitrag), Netzzugang und Netzanschluss (§§ 84 ff), Netzentgelte; EAG: Förderungen (Marktprämie, Investitionszuschuss), Bürgerenergie im Einzelnen; ElWOG 2010 nicht mehr geltend, Übergangsrecht nicht modelliert. *Ursprünglicher Plan:* im RIS prüfen, welches Gesetz gilt (das
   neue Elektrizitätswirtschaftsgesetz löst das ElWOG 2010 ab); Grundversorgung, Abschaltung bei
   Zahlungsverzug (Mahnung, Fristen), Preisänderung und Kündigungsrecht, Wechsel des Lieferanten,
   Energiegemeinschaften, Netzbereitstellung und Eigenerzeugung (PV). *Lieferung:* Fall 3.5.
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
