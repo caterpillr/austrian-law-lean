@@ -200,8 +200,8 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>'
-                f'<details><summary>Als Lean-Satz{api}</summary>{lean_html(code)}'
-                f"</details></div>")
+                f'<div class="satz"><p class="satz-titel">Als Lean-Satz{api}</p>{lean_html(code)}'
+                f"</div></div>")
         else:
             hilfen.append(t)
     hilfen_ausgeben()

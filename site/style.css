@@ -157,8 +157,8 @@ details[open] > summary h2::after { content: " ▾"; }
 .frage.ja .a b { color: var(--ja); }
 .frage.nein .a b { color: var(--nein); }
 .frage.offen .a b { color: var(--offen); }
-.frage details summary { cursor: pointer; color: var(--accent); font-size: 0.92rem; }
-.frage details pre, .hilfen pre { font-size: 0.85rem; }
+.frage .satz pre, .hilfen pre { font-size: 0.85rem; }
+.frage p.satz-titel { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
 .frage a.api { font-size: 0.85rem; margin-left: 0.6rem; }
 .hilfen { margin: 0.6rem 0 1rem 0.2rem; }
 .hilfen p.hilfen-titel { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.92rem; }
