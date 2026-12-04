@@ -100,3 +100,12 @@ import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchZG.Schuljahr
+import AustrianLawLean.AngG.AbfertigungAlt
+import AustrianLawLean.AngG.Entgeltfortzahlung
+import AustrianLawLean.ArbVG.Kuendigungsanfechtung
+import AustrianLawLean.BAG.Aufloesung
+import AustrianLawLean.BMSVG.Abfertigung
+import AustrianLawLean.EFZG.Krankenstand
+import AustrianLawLean.Faelle.KrankenstandKuendigung
+import AustrianLawLean.Fragen.Krankenstand
+import AustrianLawLean.GlBG.Beendigung

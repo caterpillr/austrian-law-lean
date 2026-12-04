@@ -275,7 +275,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Hochschülerinnen- und Hochschülerschaftsgesetz 2014 (72) nur für den ÖH-Beitrag. *Lieferung:*
   `UG/Studium.lean`, `StudFG/Beihilfe.lean`, **Fall „Studienwechsel nach drei Semestern“**, Fragen:
   wie oft eine Prüfung wiederholt werden darf, wann Studienbeitrag fällig ist.
-- **AP 12 — Arbeit II: Krankenstand, Kündigungsschutz & Abfertigung:** Entgeltfortzahlungsgesetz (13:
+- ~~**AP 12 — Arbeit II: Krankenstand, Kündigungsschutz & Abfertigung:**~~ Erledigt (`AngG/AbfertigungAlt.lean`, `AngG/Entgeltfortzahlung.lean`, `ArbVG/Kuendigungsanfechtung.lean`, `BAG/Aufloesung.lean`, `BMSVG/Abfertigung.lean`, `EFZG/Krankenstand.lean`, `Faelle/KrankenstandKuendigung.lean`, `Fragen/Krankenstand.lean`, `GlBG/Beendigung.lean`). Offen: EFZG: Kur- und Rehabilitationsaufenthalte, Betriebsübergang, Kalenderjahr-Umstellung, Krankengeld (ASVG). AngG § 23a: Pension, Invalidität, Väter. BMSVG: Selbständigenvorsorge, Übertritt nach § 47, Kleinstanwartschaften. ArbVG: Entlassungsanfechtung (§ 106), ältere Arbeitnehmer (§ 105 Abs 3a, 3b), Klagsrücknahme, Rechtsfolgen der Anfechtung. GlBG: Behinderung (Schlichtung), Höhe des Schadenersatzes, Verhältnis zu ArbVG. BAG: Entlassungsfristen, Rechtsfolgen unberechtigter Auflösung, § 15a Abs 8, Behaltefrist (§ 18). Rechtsprechung des OGH zu §§ 8, 9 AngG und § 105 ArbVG nicht aufgenommen. *Ursprünglicher Plan:* Entgeltfortzahlungsgesetz (13:
   §§ 2, 4, 5) und AngG §§ 8, 9 (Angestellte), Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz
   (94: Beitrag § 6, Anspruch § 14, Verfügung § 17), Abfertigung alt (AngG § 23) für Altverträge,
   Arbeitsverfassungsgesetz (285: Kündigungsanfechtung §§ 105–107), Gleichbehandlungsgesetz

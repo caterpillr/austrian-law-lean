@@ -1,0 +1,327 @@
+/-!
+# Krankenstand: Dauer, Höhe und Beendigung (§§ 2 bis 5 EFZG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Entgeltfortzahlungsgesetz (EFZG) § 2
+(`NOR40198617`), § 3 (`NOR12097391`), § 4 (`NOR12097392`), § 5 (`NOR40198615`). Das EFZG gilt für
+Arbeiter; für Angestellte gilt § 8 und § 9 AngG (Modul `AngG.Entgeltfortzahlung`).
+
+Zitate:
+* **§ 2 Abs 1 EFZG:** „Ist ein Arbeitnehmer nach Antritt des Dienstes durch Krankheit (Unglücksfall)
+  an der Leistung seiner Arbeit verhindert, ohne dass er die Verhinderung vorsätzlich oder durch
+  grobe Fahrlässigkeit herbeigeführt hat, so behält er seinen Anspruch auf das Entgelt bis zur
+  Dauer von sechs Wochen. Der Anspruch auf das Entgelt erhöht sich auf die Dauer von acht Wochen,
+  wenn das Arbeitsverhältnis ein Jahr, von zehn Wochen, wenn es 15 Jahre und von zwölf Wochen, wenn
+  es 25 Jahre ununterbrochen gedauert hat. Durch jeweils weitere vier Wochen behält der Arbeitnehmer
+  den Anspruch auf das halbe Entgelt.“
+* **§ 2 Abs 3 Satz 1 und 2 EFZG:** „Für die Bemessung der Dauer des Anspruches gemäß Abs. 1 und 5
+  sind Dienstzeiten bei demselben Arbeitgeber, die keine längeren Unterbrechungen als jeweils 60 Tage
+  aufweisen, zusammenzurechnen. Diese Zusammenrechnung unterbleibt jedoch, wenn die Unterbrechung
+  durch eine Kündigung des Arbeitsverhältnisses seitens des Arbeitnehmers oder einen Austritt ohne
+  wichtigen Grund oder eine vom Arbeitnehmer verschuldete Entlassung eingetreten ist.“
+* **§ 2 Abs 4 EFZG:** „Bei wiederholter Arbeitsverhinderung durch Krankheit (Unglücksfall) innerhalb
+  eines Arbeitsjahres besteht ein Anspruch auf Fortzahlung des Entgelts nur insoweit, als die Dauer
+  des Anspruches gemäß Abs. 1 noch nicht erschöpft ist.“
+* **§ 2 Abs 5 Satz 1 und 2 EFZG:** „Wird ein Arbeitnehmer durch Arbeitsunfall oder Berufskrankheit im
+  Sinne der Vorschriften über die gesetzliche Unfallversicherung an der Leistung seiner Arbeit
+  verhindert, ohne daß er die Verhinderung vorsätzlich oder durch grobe Fahrlässigkeit herbeigeführt
+  hat, so behält er seinen Anspruch auf das Entgelt ohne Rücksicht auf andere Zeiten einer
+  Arbeitsverhinderung bis zur Dauer von acht Wochen. Der Anspruch auf das Entgelt erhöht sich auf die
+  Dauer von zehn Wochen, wenn das Arbeitsverhältnis 15 Jahre ununterbrochen gedauert hat.“
+* **§ 3 Abs 1 EFZG:** „Ein nach Wochen, Monaten oder längeren Zeiträumen bemessenes Entgelt darf
+  wegen einer Arbeitsverhinderung für die Anspruchsdauer gemäß § 2 nicht gemindert werden.“
+* **§ 3 Abs 4 EFZG:** „Bei Akkord-, Stück- oder Gedinglöhnen, akkordähnlichen oder sonstigen
+  leistungsbezogenen Prämien oder Entgelten bemißt sich das fortzuzahlende Entgelt nach dem
+  Durchschnitt der letzten 13 voll gearbeiteten Wochen unter Ausscheidung nur ausnahmsweise
+  geleisteter Arbeiten.“
+* **§ 4 Abs 1 Satz 1 EFZG:** „Der Arbeitnehmer ist verpflichtet, ohne Verzug die Arbeitsverhinderung
+  dem Arbeitgeber bekanntzugeben und auf Verlangen des Arbeitgebers, das nach angemessener Zeit
+  wiederholt werden kann, eine Bestätigung des zuständigen Krankenversicherungsträgers oder eines
+  Gemeindearztes über Beginn, voraussichtliche Dauer und Ursache der Arbeitsunfähigkeit
+  vorzulegen.“
+* **§ 4 Abs 4 EFZG:** „Kommt der Arbeitnehmer einer seiner Verpflichtungen nach Abs. 1 oder Abs. 3
+  nicht nach, so verliert er für die Dauer der Säumnis den Anspruch auf Entgelt. Das gleiche gilt,
+  wenn sich der Arbeitnehmer ohne Vorliegen eines wichtigen Grundes der für ihn vorgesehenen
+  ärztlichen Untersuchung beim zuständigen Krankenversicherungsträger nicht unterzieht.“
+* **§ 5 EFZG:** „Wird der Arbeitnehmer während einer Arbeitsverhinderung gemäß § 2 gekündigt, ohne
+  wichtigen Grund vorzeitig entlassen oder trifft den Arbeitgeber ein Verschulden an dem vorzeitigen
+  Austritt des Arbeitnehmers, so bleibt der Anspruch auf Fortzahlung des Entgelts für die nach
+  diesem Bundesgesetz vorgesehene Dauer bestehen, wenngleich das Arbeitsverhältnis früher endet. Der
+  Anspruch auf Entgeltfortzahlung bleibt auch bestehen, wenn das Arbeitsverhältnis während einer
+  Arbeitsverhinderung gemäß § 2 oder im Hinblick auf eine Arbeitsverhinderung gemäß § 2
+  einvernehmlich beendet wird.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: OGH zu § 5 EFZG (9 Treffer am 4. 12. 2026).
+* **OGH RS0109426** (zuletzt 8ObA52/25t, 2025-11-27): „Der auf dem Arbeitsvertrag beruhende Anspruch
+  auf Entgeltfortzahlung im Krankheitsfall, der nur besteht, so lange das Arbeitsverhältnis aufrecht
+  ist, soll auch über die rechtliche Dauer des Arbeitsverhältnisses hinaus gewahrt werden.“ Daraus
+  folgt (**Anwendung**): Wo § 5 nicht greift, etwa bei einer Kündigung vor dem Krankenstand, endet der
+  Anspruch mit dem Arbeitsverhältnis, wie es § 9 Abs 3 AngG für Angestellte ausdrücklich sagt. Das
+  Modell nennt diesen Fall beim EFZG `nichtGeregelt`, weil der Wortlaut ihn nicht regelt.
+* **OGH RS0119136** (zuletzt 8ObA4/23f, 2023-05-24): „Unter einer "Arbeitsverhinderung" im Sinne des
+  § 5 EFZG ist nur jene Arbeitsverhinderung zu verstehen, die zum Zeitpunkt des Ausspruches der
+  Kündigung bereits vorlag.“ Eine neue, unabhängige Erkrankung nach der Kündigung verlängert nichts.
+  Das Modell unterscheidet ebenso nach dem Zeitpunkt des Ausspruchs.
+
+## Befunde
+
+* **Dauer nach Dienstjahren (`volleWochen_staffel`):** 6 Wochen im ersten Jahr, 8 Wochen ab dem
+  vollendeten ersten, 10 ab dem 15., 12 ab dem 25. Dienstjahr. Die Dauer wächst nie mit weniger
+  Dienstjahren (`volleWochenKrankheit_monoton`).
+* **Der Anspruch läuft nur ab (`anspruch_nimmt_nicht_zu`):** Im Lauf eines Krankenstands wird der
+  Anspruch nie wieder höher (voll, dann halb, dann keiner). Wiederholte Krankenstände im selben
+  Arbeitsjahr verbrauchen denselben Vorrat (§ 2 Abs 4; `wiederholt_verbraucht_vorrat`).
+* **Arbeitsunfall (`unfall_nie_weniger_unter_25`):** Unter 25 Dienstjahren dauert der Anspruch bei
+  Arbeitsunfall oder Berufskrankheit nie kürzer als bei einer gewöhnlichen Krankheit; ab dem 25.
+  Dienstjahr ist es umgekehrt (12 gegen 10 Wochen).
+* **Kündigung im Krankenstand (`kuendigung_im_krankenstand_bleibt`):** Wird der Arbeitnehmer
+  während des Krankenstands gekündigt, entlassen oder tritt er mit Verschulden des Arbeitgebers
+  aus, bleibt der Anspruch über das Ende hinaus bestehen. Das Gesetz sagt in § 5 nicht, was bei
+  einer Kündigung *vor* dem Krankenstand gilt; das Modell lässt es offen
+  (`kuendigung_vor_krankenstand_nicht_in_para5`).
+
+**Annahmen:** Dienstjahre sind vollendete, ununterbrochene Dienstjahre am Beginn des Krankenstands
+(Zusammenrechnung nach Abs 3 ist als Entscheidung `zusammenrechnung` nachgebildet). Wochen werden
+ganz gezählt (Wochenmitte nicht modelliert). Ein Anspruch auf halbes Entgelt nach Abs 1 Satz 3 wird
+nur für den Krankheitsfall angesetzt; der Wortlaut von Abs 5 (Arbeitsunfall) enthält diesen Satz
+nicht.
+
+## Nicht modelliert
+
+* Kur- und Rehabilitationsaufenthalte (§ 2 Abs 2 und 6), Übergang des Unternehmens (§ 2 Abs 3a),
+  mehrere Arbeitgeber (§ 2 Abs 5 Satz 4), Umstellung auf das Kalenderjahr durch Kollektivvertrag oder
+  Betriebsvereinbarung (§ 2 Abs 8).
+* Verschulden (vorsätzlich oder grob fahrlässig) ist ein Parameter. Kollektivvertragliche Regeln
+  (§ 3 Abs 5) und die Höhe des „regelmäßigen Entgelts“ (§ 3 Abs 2 und 3) sind nicht ausgewertet.
+* Meldung und Nachweis (§ 4) nur als Zahl der Säumnistage.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EFZG.Krankenstand
+
+/-- Ursache der Arbeitsverhinderung: gewöhnliche Krankheit (§ 2 Abs 1) oder Arbeitsunfall und
+    Berufskrankheit im Sinn der Unfallversicherung (§ 2 Abs 5). -/
+inductive Ursache where
+  | krankheit
+  | arbeitsunfallOderBerufskrankheit
+  deriving DecidableEq, Repr
+
+/-- Dauer des Anspruchs auf volles Entgelt bei Krankheit in Wochen (§ 2 Abs 1 Satz 1 und 2): 6
+    Wochen, 8 Wochen ab einem vollendeten Jahr, 10 ab 15 Jahren, 12 ab 25 Jahren. -/
+def volleWochenKrankheit (dienstjahre : Nat) : Nat :=
+  if 25 ≤ dienstjahre then 12
+  else if 15 ≤ dienstjahre then 10
+  else if 1 ≤ dienstjahre then 8
+  else 6
+
+/-- Dauer des Anspruchs auf volles Entgelt bei Arbeitsunfall oder Berufskrankheit in Wochen
+    (§ 2 Abs 5 Satz 1 und 2): 8 Wochen, 10 Wochen ab 15 Jahren. -/
+def volleWochenUnfall (dienstjahre : Nat) : Nat :=
+  if 15 ≤ dienstjahre then 10 else 8
+
+/-- Wochen mit vollem Entgelt je nach Ursache (§ 2 Abs 1 und 5). -/
+def volleWochen (u : Ursache) (dienstjahre : Nat) : Nat :=
+  match u with
+  | .krankheit => volleWochenKrankheit dienstjahre
+  | .arbeitsunfallOderBerufskrankheit => volleWochenUnfall dienstjahre
+
+/-- Wochen mit halbem Entgelt im Anschluss (§ 2 Abs 1 Satz 3: „weitere vier Wochen“); nur für
+    Krankheit angesetzt, siehe Annahmen im Dateikopf. -/
+def halbeWochen (u : Ursache) : Nat :=
+  match u with
+  | .krankheit => 4
+  | .arbeitsunfallOderBerufskrankheit => 0
+
+/-- Ein Krankenstand. `bereitsVerbraucht` sind die Wochen derselben Ursache, für die im laufenden
+    Arbeitsjahr schon Entgelt fortgezahlt wurde (§ 2 Abs 4); `selbstverschuldet` heißt vorsätzlich
+    oder durch grobe Fahrlässigkeit herbeigeführt (§ 2 Abs 1). -/
+structure Krankenstand where
+  ursache : Ursache := .krankheit
+  dienstjahre : Nat
+  bereitsVerbraucht : Nat := 0
+  selbstverschuldet : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Höhe des Anspruchs in einer Woche des Krankenstands. -/
+inductive Anspruch where
+  | keiner
+  | halb
+  | voll
+  deriving DecidableEq, Repr
+
+/-- Rang zum Vergleichen: voll vor halb vor keiner. -/
+def Anspruch.rang : Anspruch → Nat
+  | .keiner => 0
+  | .halb => 1
+  | .voll => 2
+
+/-- Anspruch in der `n`-ten Woche (ab 1) des Krankenstands: Zählt man die schon verbrauchten Wochen
+    dazu, besteht voller Anspruch bis zur Dauer nach § 2 Abs 1 oder 5, dann halber für die
+    weiteren vier Wochen, danach keiner (§ 2 Abs 1 und 4). Bei Selbstverschulden besteht keiner. -/
+def anspruchInWoche (k : Krankenstand) (n : Nat) : Anspruch :=
+  if k.selbstverschuldet then .keiner
+  else if k.bereitsVerbraucht + n ≤ volleWochen k.ursache k.dienstjahre then .voll
+  else if k.bereitsVerbraucht + n ≤ volleWochen k.ursache k.dienstjahre + halbeWochen k.ursache
+  then .halb
+  else .keiner
+
+/-- § 2 Abs 3: Dienstzeiten beim selben Arbeitgeber werden zusammengerechnet, wenn die
+    Unterbrechung höchstens 60 Tage dauert und nicht durch Kündigung des Arbeitnehmers, Austritt
+    ohne wichtigen Grund oder vom Arbeitnehmer verschuldete Entlassung eingetreten ist. -/
+def zusammenrechnung (unterbrechungTage : Nat) (vomArbeitnehmerVerursacht : Bool) : Bool :=
+  decide (unterbrechungTage ≤ 60) && !vomArbeitnehmerVerursacht
+
+/-- § 3 Abs 4: Bei leistungsbezogenem Entgelt gilt der Durchschnitt der letzten 13 voll gearbeiteten
+    Wochen (Wochenentgelte in Cent, jüngste zuerst; ausnahmsweise geleistete Arbeiten sind vorher
+    auszuscheiden). Ganzzahlig abgerundet. -/
+def leistungsentgeltDurchschnitt (wochenentgelte : List Nat) : Nat :=
+  let w := wochenentgelte.take 13
+  if w.length = 0 then 0 else w.foldl (· + ·) 0 / w.length
+
+/-- Entgelt für eine Woche bei gegebenem Anspruch (§ 2 Abs 1: voll, halb oder keines). -/
+def entgeltFuerWoche (a : Anspruch) (wochenentgelt : Nat) : Nat :=
+  match a with
+  | .voll => wochenentgelt
+  | .halb => wochenentgelt / 2
+  | .keiner => 0
+
+/-- § 4 Abs 4: Für die Dauer der Säumnis (Meldung, Bestätigung, Kontrolluntersuchung) entfällt der
+    Anspruch; es bleiben die übrigen Krankenstandstage. -/
+def entgeltTageNachSaeumnis (krankenstandsTage saeumnisTage : Nat) : Nat :=
+  krankenstandsTage - saeumnisTage
+
+/-- Art der Beendigung des Arbeitsverhältnisses, soweit § 5 EFZG und § 9 AngG daran anknüpfen.
+    `waehrendVerhinderung` heißt: die Erklärung fällt in den Krankenstand bzw. geschieht im
+    Hinblick darauf. -/
+inductive Beendigung where
+  | kuendigungDurchArbeitgeber (waehrendVerhinderung : Bool)
+  | entlassungOhneWichtigenGrund
+  | entlassungMitWichtigemGrund
+  | austrittMitVerschuldenDesArbeitgebers
+  | austrittOhneWichtigenGrund
+  | kuendigungDurchArbeitnehmer
+  | einvernehmlich (waehrendOderImHinblickAufVerhinderung : Bool)
+  | zeitablauf
+  deriving DecidableEq, Repr
+
+/-- Was mit dem Entgeltanspruch bei Ende des Arbeitsverhältnisses geschieht. `nichtGeregelt`
+    heißt: die jeweilige Bestimmung sagt dazu nichts (kein Schluss auf „erlischt“ oder „bleibt“). -/
+inductive Fortzahlung where
+  | bleibtBestehen
+  | erlischtMitEnde
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 5 EFZG: Der Anspruch bleibt bestehen bei Kündigung durch den Arbeitgeber während der
+    Verhinderung, unberechtigter Entlassung, Austritt mit Verschulden des Arbeitgebers und
+    einvernehmlicher Beendigung während oder im Hinblick auf die Verhinderung. Alles andere regelt
+    § 5 nicht. -/
+def fortzahlungNachEfzg : Beendigung → Fortzahlung
+  | .kuendigungDurchArbeitgeber true => .bleibtBestehen
+  | .entlassungOhneWichtigenGrund => .bleibtBestehen
+  | .austrittMitVerschuldenDesArbeitgebers => .bleibtBestehen
+  | .einvernehmlich true => .bleibtBestehen
+  | _ => .nichtGeregelt
+
+/-- Beispiele für alle drei Hauptfälle der Dauer und die drei Ausgänge des Anspruchs. -/
+example :
+    volleWochenKrankheit 0 = 6 ∧ volleWochenKrankheit 3 = 8 ∧ volleWochenKrankheit 15 = 10 ∧
+    volleWochenKrankheit 25 = 12 ∧ volleWochenUnfall 3 = 8 ∧ volleWochenUnfall 15 = 10 ∧
+    anspruchInWoche { dienstjahre := 3 } 8 = .voll ∧
+    anspruchInWoche { dienstjahre := 3 } 9 = .halb ∧
+    anspruchInWoche { dienstjahre := 3 } 13 = .keiner := by
+  decide
+
+/-- Befund: Die Dauer wächst mit den Dienstjahren nie ab (§ 2 Abs 1). -/
+theorem volleWochenKrankheit_monoton (a b : Nat) (h : a ≤ b) :
+    volleWochenKrankheit a ≤ volleWochenKrankheit b := by
+  unfold volleWochenKrankheit
+  repeat' split
+  all_goals omega
+
+/-- Befund: Die Staffel nach Dienstjahren mit den Grenzen 1, 15 und 25 Jahren. -/
+theorem volleWochen_staffel :
+    volleWochenKrankheit 0 = 6 ∧ volleWochenKrankheit 1 = 8 ∧ volleWochenKrankheit 14 = 8 ∧
+    volleWochenKrankheit 15 = 10 ∧ volleWochenKrankheit 24 = 10 ∧ volleWochenKrankheit 25 = 12 := by
+  decide
+
+/-- Befund (§ 2 Abs 1 und 5): Unter 25 Dienstjahren dauert der Anspruch bei Arbeitsunfall nie
+    kürzer als bei Krankheit. Ab 25 Jahren ist es umgekehrt (12 gegen 10 Wochen). -/
+theorem unfall_nie_weniger_unter_25 (dj : Nat) (h : dj < 25) :
+    volleWochenKrankheit dj ≤ volleWochenUnfall dj := by
+  unfold volleWochenKrankheit volleWochenUnfall
+  repeat' split
+  all_goals omega
+
+/-- Gegenstück: Ab 25 Dienstjahren ist die Krankheitsdauer länger. -/
+theorem krankheit_laenger_ab_25 : volleWochenUnfall 25 < volleWochenKrankheit 25 := by decide
+
+/-- Befund: Im Lauf eines Krankenstands wird der Anspruch nie wieder höher: voll, dann halb, dann
+    keiner. -/
+theorem anspruch_nimmt_nicht_zu (k : Krankenstand) (n : Nat) :
+    (anspruchInWoche k (n + 1)).rang ≤ (anspruchInWoche k n).rang := by
+  unfold anspruchInWoche
+  split
+  · simp [Anspruch.rang]
+  · split <;> (try split) <;> (try split) <;> (try split) <;> (try simp [Anspruch.rang]) <;> omega
+
+/-- Befund (§ 2 Abs 4): Wer im Arbeitsjahr schon Wochen verbraucht hat, hat im neuen Krankenstand
+    nie einen höheren Anspruch in derselben Woche. -/
+theorem wiederholt_verbraucht_vorrat (k : Krankenstand) (v n : Nat) :
+    (anspruchInWoche { k with bereitsVerbraucht := k.bereitsVerbraucht + v } n).rang
+      ≤ (anspruchInWoche k n).rang := by
+  unfold anspruchInWoche
+  simp only
+  split
+  · simp [Anspruch.rang]
+  · split <;> (try split) <;> (try split) <;> (try split) <;> (try simp [Anspruch.rang]) <;> omega
+
+/-- Nach dem Ende des Vorrats besteht kein Anspruch mehr. -/
+theorem anspruch_endet (k : Krankenstand) (n : Nat)
+    (h : volleWochen k.ursache k.dienstjahre + halbeWochen k.ursache < k.bereitsVerbraucht + n) :
+    anspruchInWoche k n = .keiner := by
+  unfold anspruchInWoche
+  split
+  · rfl
+  · split
+    · omega
+    · split
+      · omega
+      · rfl
+
+/-- Befund (§ 5 EFZG): Wird der Arbeitnehmer im Krankenstand gekündigt, unberechtigt entlassen
+    oder tritt er mit Verschulden des Arbeitgebers aus, bleibt der Anspruch bestehen. -/
+theorem kuendigung_im_krankenstand_bleibt :
+    fortzahlungNachEfzg (.kuendigungDurchArbeitgeber true) = .bleibtBestehen ∧
+    fortzahlungNachEfzg .entlassungOhneWichtigenGrund = .bleibtBestehen ∧
+    fortzahlungNachEfzg .austrittMitVerschuldenDesArbeitgebers = .bleibtBestehen ∧
+    fortzahlungNachEfzg (.einvernehmlich true) = .bleibtBestehen := by
+  decide
+
+/-- Befund: § 5 regelt die Kündigung *vor* dem Krankenstand nicht; das Modell sagt dazu weder
+    „bleibt“ noch „erlischt“. Ebenso Entlassung mit wichtigem Grund und Zeitablauf. -/
+theorem kuendigung_vor_krankenstand_nicht_in_para5 :
+    fortzahlungNachEfzg (.kuendigungDurchArbeitgeber false) = .nichtGeregelt ∧
+    fortzahlungNachEfzg .entlassungMitWichtigemGrund = .nichtGeregelt ∧
+    fortzahlungNachEfzg .zeitablauf = .nichtGeregelt := by
+  decide
+
+/-- Beispiele zu Dienstzeiten, Akkord, Entgelt und Säumnis (§ 2 Abs 3, § 3 Abs 4, § 4 Abs 4). -/
+example :
+    zusammenrechnung 60 false = true ∧ zusammenrechnung 61 false = false ∧
+    zusammenrechnung 10 true = false ∧
+    leistungsentgeltDurchschnitt (List.replicate 20 90000) = 90000 ∧
+    entgeltFuerWoche .halb 90000 = 45000 ∧ entgeltFuerWoche .keiner 90000 = 0 ∧
+    entgeltTageNachSaeumnis 10 3 = 7 := by
+  decide
+
+/-- Die Säumnis kürzt nie über die Krankenstandstage hinaus. -/
+theorem saeumnis_hoechstens_krankenstand (t s : Nat) : entgeltTageNachSaeumnis t s ≤ t := by
+  unfold entgeltTageNachSaeumnis
+  omega
+
+end AustrianLawLean.EFZG.Krankenstand

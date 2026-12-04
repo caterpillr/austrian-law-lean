@@ -2028,6 +2028,7 @@
       "dokumentnummer": "NOR40198599",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -4009,6 +4010,249 @@
       "dateien": [
         "AustrianLawLean/SchZG/Schuljahr.lean"
       ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40198617",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12097391",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12097392",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    },
+    {
+      "kurz": "EFZG",
+      "gesetzesnummer": "10008308",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40198615",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216910",
+      "dateien": [
+        "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40198598",
+      "dateien": [
+        "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR40052739",
+      "dateien": [
+        "AustrianLawLean/AngG/AbfertigungAlt.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "Art. 1 §",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40210630",
+      "dateien": [
+        "AustrianLawLean/AngG/AbfertigungAlt.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 lit a und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268888",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40270655",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40168637",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "Abs 1, 2, 2a zitiert"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40094128",
+      "dateien": [
+        "AustrianLawLean/BMSVG/Abfertigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40245727",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40123098",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean"
+      ]
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40151372",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40151376",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "Abs 7 und 12 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40151377",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+      ],
+      "notiz": "Abs 1a, 2, 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40100140",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40151382",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean"
+      ],
+      "notiz": "nur Abs 7 Satz 1 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40100145",
+      "dateien": [
+        "AustrianLawLean/GlBG/Beendigung.lean"
+      ],
+      "notiz": "nur als inhaltsgleich mit § 15 Abs 1a erwähnt"
+    },
+    {
+      "kurz": "BAG",
+      "gesetzesnummer": "10006276",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40221636",
+      "dateien": [
+        "AustrianLawLean/BAG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "BAG",
+      "gesetzesnummer": "10006276",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40118827",
+      "dateien": [
+        "AustrianLawLean/BAG/Aufloesung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -4453,6 +4697,14 @@
       "dateien": [
         "AustrianLawLean/SchUG/Aufsteigen.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EFZG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EFZG/Krankenstand.lean"
       ]
     }
   ],

@@ -1,0 +1,290 @@
+/-!
+# Abfertigung neu: Beitrag, Anspruch und Verfügung (§§ 6, 14, 17, 46 BMSVG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. Betriebliches Mitarbeiter- und
+Selbständigenvorsorgegesetz (BMSVG) § 6 (`NOR40268888`), § 14 (`NOR40270655`), § 17
+(`NOR40168637`), § 46 (`NOR40094128`).
+
+Zitate:
+* **§ 6 Abs 1 BMSVG:** „Der Arbeitgeber hat für den Arbeitnehmer ab dem Beginn des
+  Arbeitsverhältnisses einen laufenden Beitrag in Höhe von 1,53 vH des monatlichen Entgelts sowie
+  allfälliger Sonderzahlungen an den für den Arbeitnehmer zuständigen Träger der Krankenversicherung
+  nach Maßgabe des § 58 Abs. 1 bis 6 des Allgemeinen Sozialversicherungsgesetzes (ASVG), BGBl. Nr.
+  189/1955, zur Weiterleitung an die BV-Kasse zu überweisen, sofern das Arbeitsverhältnis länger als
+  einen Monat dauert. Der erste Monat ist jedenfalls beitragsfrei. Wird innerhalb eines Zeitraumes von
+  zwölf Monaten ab dem Ende eines Arbeitsverhältnisses mit dem selben Arbeitgeber erneut ein
+  Arbeitsverhältnis geschlossen, setzt die Beitragspflicht mit dem ersten Tag dieses
+  Arbeitsverhältnisses ein.“
+* **§ 14 Abs 1 BMSVG:** „Der Anwartschaftsberechtigte hat bei Beendigung des Arbeitsverhältnisses
+  gegen die BV-Kasse Anspruch auf eine Abfertigung.“
+* **§ 14 Abs 2 Satz 1 BMSVG:** „Der Anspruch auf eine Verfügung nach § 17 Abs. 1 über die Abfertigung
+  besteht nicht bei Beendigung des Arbeitsverhältnisses 1. durch Kündigung durch den
+  Anwartschaftsberechtigten, ausgenommen bei Kündigung während einer Teilzeitbeschäftigung nach dem
+  MSchG oder dem Väter-Karenzgesetz (VKG), BGBl. Nr. 651/1989, 2. durch verschuldete Entlassung, 3.
+  durch unberechtigten vorzeitigen Austritt, oder 4. sofern noch keine drei Einzahlungsjahre (36
+  Beitragsmonate) seit der ersten Beitragszahlung gemäß § 6 oder § 7 nach der erstmaligen Aufnahme der
+  Erwerbstätigkeit im Rahmen eines Arbeitsverhältnisses oder der letztmaligen Verfügung (ausgenommen
+  Verfügungen nach § 17 Abs. 1 Z 2 oder Z 3 oder Abs. 2a) über eine Abfertigung vergangen sind.“
+* **§ 14 Abs 3 BMSVG:** „Die Verfügung über diese Abfertigung (Abs. 2) kann vom
+  Anwartschaftsberechtigten erst bei Anspruch auf Verfügung über eine Abfertigung bei Beendigung
+  eines oder mehrerer darauf folgender Arbeitsverhältnisse verlangt werden.“
+* **§ 14 Abs 4 BMSVG:** „Die Verfügung über die Abfertigung kann, sofern der Arbeitnehmer in keinem
+  Arbeitsverhältnis steht, jedenfalls verlangt werden 1. ab der Inanspruchnahme einer Eigenpension aus
+  der gesetzlichen Pensionsversicherung oder gleichartigen Rechtsvorschriften der Mitgliedstaaten des
+  Europäischen Wirtschaftsraumes (Zeitpunkt der Zustellung des rechtskräftigen Bescheides), oder 2.
+  nach Vollendung des Anfallsalters für die vorzeitige Alterspension aus der gesetzlichen
+  Pensionsversicherung oder nach Vollendung des Anfallsalters für die Korridorpension nach § 4 Abs. 2
+  des Allgemeinen Pensionsgesetzes – APG, BGBl. I Nr. 142/2004, wenn dieses Anfallsalter zum
+  Zeitpunkt der Beendigung des Arbeitsverhältnisses niedriger ist als das Anfallsalter für die
+  vorzeitige Alterspension aus der gesetzlichen Pensionsversicherung oder gleichartigen
+  Rechtsvorschriften der Mitgliedstaaten des Europäischen Wirtschaftsraumes oder 3. wenn für den
+  Arbeitnehmer seit mindestens fünf Jahren keine Beiträge nach diesem Bundesgesetz oder gleichartigen
+  österreichischen Rechtsvorschriften zu leisten sind.“
+* **§ 14 Abs 5 Satz 1 und 2 BMSVG:** „Bei Beendigung des Arbeitsverhältnisses durch den Tod des
+  Anwartschaftsberechtigten gebührt die Abfertigung unabhängig vom Vorliegen der Voraussetzungen nach
+  Abs. 2 dem Ehegatten oder dem eingetragenen Partner sowie den Kindern (Wahl-, Pflege- und
+  Stiefkinder) des Anwartschaftsberechtigten zu gleichen Teilen, sofern für diese Kinder zum
+  Zeitpunkt des Todes des Anwartschaftsberechtigten Familienbeihilfe gemäß § 2 des
+  Familienlastenausgleichsgesetzes (FLAG), BGBl. Nr. 376/1967 bezogen wird. Die anspruchsberechtigten
+  Personen können nur die Auszahlung der Abfertigung verlangen.“
+* **§ 17 Abs 1 BMSVG:** „Nach Beendigung des Arbeitsverhältnisses kann der Anwartschaftsberechtigte,
+  ausgenommen in den in § 14 Abs. 2 genannten Fällen, 1. die Auszahlung der gesamten Abfertigung als
+  Kapitalbetrag verlangen; 2. die Weiterveranlagung der gesamten Abfertigung bis zum Vorliegen der
+  Voraussetzungen des Abs. 3 weiterhin in der BV-Kasse verlangen; 3. die Übertragung der gesamten
+  Abfertigung in die BV-Kasse des neuen Arbeitgebers oder in eine für die Selbständigenvorsorge
+  ausgewählte BV-Kasse verlangen; 4. die Überweisung der gesamten Abfertigung a) an ein
+  Versicherungsunternehmen, bei dem der Arbeitnehmer bereits Versicherter im Rahmen einer
+  betrieblichen Kollektivversicherung […] oder b) an eine Pensionskasse oder an eine Einrichtung im
+  Sinne des § 5 Z 4 des Pensionskassengesetzes (PKG) […] verlangen.“
+* **§ 17 Abs 2 Satz 1 BMSVG:** „Gibt der Anwartschaftsberechtigte die Erklärung über die Verwendung
+  des Abfertigungsbetrages nicht binnen sechs Monaten nach Beendigung des Arbeitsverhältnisses oder
+  nach den sich aus § 14 Abs. 4 Z 2 oder 3 ergebenden Zeitpunkten ab, ist der Abfertigungsbetrag
+  weiter zu veranlagen.“
+* **§ 17 Abs 2a Satz 1 BMSVG:** „Der Anwartschaftsberechtigte kann, auch wenn die Voraussetzungen des
+  § 14 Abs. 2 für eine Verfügung über die Abfertigung nicht vorliegen, sowie nach einer Verfügung im
+  Sinne des Abs. 1 Z 2 (abweichend von Abs. 2) eine Verfügung über die gesamte Abfertigung in der
+  jeweiligen BV-Kasse im Sinne des Abs. 1 Z 3 verlangen, wenn die Abfertigungsanwartschaft seit der
+  Beendigung des Arbeitsverhältnisses mindestens drei Jahre beitragsfrei gestellt ist.“
+* **§ 46 Abs 1 Satz 1 BMSVG:** „Dieses Bundesgesetz tritt mit 1. Juli 2002 in Kraft und ist auf
+  Arbeitsverhältnisse anzuwenden, deren vertraglich vereinbarter Beginn nach dem 31. Dezember 2002
+  liegt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine eigene; das Modell setzt nur den Wortlaut um.
+
+## Befunde
+
+* **Selbstkündigung gibt keine Auszahlung (`selbstkuendigung_keine_verfuegung`):** Kündigt die
+  Arbeitnehmerin selbst, hat sie (außer bei Teilzeit nach MSchG oder VKG) keinen Anspruch auf eine
+  Verfügung nach § 17: Die Abfertigung bleibt veranlagt. Der Anspruch gegen die BV-Kasse (Abs 1) ist
+  nicht weg, nur die Verfügung. Es gibt Ausnahmen nach § 14 Abs 4 (Pension, Anfallsalter, fünf Jahre
+  ohne Beitrag) und § 17 Abs 2a (drei Jahre beitragsfrei, dann Übertragung).
+* **36 Beitragsmonate (`unter_36_monaten_keine_verfuegung`):** Wer noch keine drei Einzahlungsjahre
+  hat, kann auch nach Kündigung durch den Arbeitgeber nicht verfügen. Bei einer Beendigung durch
+  den Tod gilt das nicht (Abs 5).
+* **Erster Monat frei, Beitrag monoton (`erster_monat_beitragsfrei`, `beitrag_monoton`):** Der erste
+  Monat ist beitragsfrei, außer bei Wiedereintritt binnen zwölf Monaten; der Beitrag wächst nie mit
+  sinkendem Entgelt.
+* **Alt oder neu (`system_nach_beginn`):** Maßgeblich ist der vertraglich vereinbarte Beginn: ab 1.
+  Jänner 2003 gilt das BMSVG (Abfertigung neu), davor die Abfertigung alt (§ 23 AngG, Modul
+  `AngG.AbfertigungAlt`).
+
+**Annahmen:** Beträge in Cent, der Beitrag wird ganzzahlig abgerundet (Rundungsregeln der
+Sozialversicherung nicht modelliert). Die Zahl der Beitragsmonate ist ein Parameter, ebenso ob die
+Tatbestände von Abs 4 vorliegen. „Binnen sechs Monaten“ heißt im Modell: höchstens sechs ganze
+Monate nach dem Ende.
+
+## Nicht modelliert
+
+* Selbständigenvorsorge (§ 6a ff, § 40 ff), Beiträge bei Karenz, Präsenzdienst und Altersteilzeit
+  (§ 6 Abs 1a, 4; § 7), Nachzahlungen nach Prüfung (§ 6 Abs 3), Zuweisung von Kleinstanwartschaften
+  (§ 14 Abs 8 und 9), Verfügung bei verlängertem Verfahren (§ 17 Abs 2 Satz 2) und der
+  Zeitpunkt der Fälligkeit (§ 17 Abs 3).
+* Die Höhe der Abfertigung (Veranlagungserträge, Kosten der BV-Kasse), der Übertritt aus der
+  Abfertigung alt (§ 47) und die Einbeziehung durch Verordnung (§ 46 Abs 1 Satz 2).
+* Die Aufteilung der Abfertigung beim Tod (§ 14 Abs 5) und die Anzahl der Berechtigten.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.BMSVG.Abfertigung
+
+/-- Welches Abfertigungssystem für ein Arbeitsverhältnis gilt. -/
+inductive System where
+  | abfertigungAlt
+  | abfertigungNeu
+  deriving DecidableEq, Repr
+
+/-- § 46 Abs 1 Satz 1: Das BMSVG gilt für Arbeitsverhältnisse, deren vertraglich vereinbarter
+    Beginn nach dem 31. Dezember 2002 liegt, also ab dem Jahr 2003. Sonst gilt die Abfertigung alt.
+    (Übertritt nach § 47 und Einbeziehung durch Verordnung sind nicht modelliert.) -/
+def systemFuer (vereinbarterBeginnJahr : Nat) : System :=
+  if 2003 ≤ vereinbarterBeginnJahr then .abfertigungNeu else .abfertigungAlt
+
+/-- § 6 Abs 1: Ist für diesen Monat des Arbeitsverhältnisses (ab 1) ein Beitrag zu zahlen? Der
+    erste Monat ist beitragsfrei, außer bei Wiedereintritt beim selben Arbeitgeber binnen zwölf
+    Monaten (dann ab dem ersten Tag). Dauert das Arbeitsverhältnis nicht länger als einen Monat,
+    ist nie ein Beitrag zu zahlen. -/
+def beitragspflichtig (monat : Nat) (laenger1Monat wiedereintritt12Monate : Bool) : Bool :=
+  laenger1Monat && (decide (2 ≤ monat) || wiedereintritt12Monate)
+
+/-- § 6 Abs 1: Beitrag von 1,53 vH des monatlichen Entgelts samt Sonderzahlungen (Cent), ganzzahlig
+    abgerundet. -/
+def laufenderBeitrag (entgeltInklSonderzahlungen : Nat) : Nat :=
+  entgeltInklSonderzahlungen * 153 / 10000
+
+/-- Beitrag für einen Monat des Arbeitsverhältnisses (§ 6 Abs 1). -/
+def beitragFuerMonat (monat : Nat) (laenger1Monat wiedereintritt12Monate : Bool)
+    (entgeltInklSonderzahlungen : Nat) : Nat :=
+  if beitragspflichtig monat laenger1Monat wiedereintritt12Monate then
+    laufenderBeitrag entgeltInklSonderzahlungen
+  else 0
+
+/-- Art der Beendigung des Arbeitsverhältnisses (§ 14 Abs 2 und 5). -/
+inductive Beendigung where
+  | kuendigungDurchArbeitgeber
+  | kuendigungDurchArbeitnehmer
+  | kuendigungDurchArbeitnehmerTeilzeitMSchGVKG
+  | entlassungVerschuldet
+  | entlassungUnverschuldet
+  | austrittBerechtigt
+  | austrittUnberechtigt
+  | einvernehmlich
+  | zeitablauf
+  | tod
+  deriving DecidableEq, Repr
+
+/-- Die Lage bei Beendigung. `beitragsmonate`: Beitragsmonate seit der ersten Beitragszahlung oder
+    der letzten Verfügung (§ 14 Abs 2 Z 4). `inArbeitsverhaeltnis`: Der Arbeitnehmer steht in einem
+    neuen Arbeitsverhältnis (§ 14 Abs 4 Einleitung). `eigenpension`, `anfallsalter`,
+    `fuenfJahreOhneBeitraege`: Z 1, 2, 3 von § 14 Abs 4. `dreiJahreBeitragsfrei`: § 17 Abs 2a. -/
+structure Lage where
+  beendigung : Beendigung
+  beitragsmonate : Nat
+  inArbeitsverhaeltnis : Bool := false
+  eigenpension : Bool := false
+  anfallsalter : Bool := false
+  fuenfJahreOhneBeitraege : Bool := false
+  dreiJahreBeitragsfrei : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 2 Z 1 bis 4: Kein Anspruch auf eine Verfügung nach § 17 bei Kündigung durch den
+    Arbeitnehmer (außer Teilzeit nach MSchG oder VKG), verschuldeter Entlassung, unberechtigtem
+    Austritt oder weniger als 36 Beitragsmonaten. -/
+def ausschluss (l : Lage) : Bool :=
+  decide (l.beendigung = .kuendigungDurchArbeitnehmer) || decide (l.beendigung = .entlassungVerschuldet)
+    || decide (l.beendigung = .austrittUnberechtigt) || decide (l.beitragsmonate < 36)
+
+/-- § 14 Abs 4: Wer in keinem Arbeitsverhältnis steht, kann bei Eigenpension, Anfallsalter oder
+    fünf Jahren ohne Beitrag jedenfalls verfügen. -/
+def ausnahmeAbs4 (l : Lage) : Bool :=
+  !l.inArbeitsverhaeltnis && (l.eigenpension || l.anfallsalter || l.fuenfJahreOhneBeitraege)
+
+/-- Ergebnis der Prüfung. `nurWeiterveranlagung` heißt: kein Anspruch auf Verfügung nach § 17 Abs 1
+    (die Abfertigung bleibt bei der BV-Kasse veranlagt, § 14 Abs 3). -/
+inductive Ergebnis where
+  | verfuegungMoeglich
+  | nurWeiterveranlagung
+  | anAngehoerige
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 2 bis 5: Ergebnis bei Beendigung. Tod: Angehörige (Abs 5, ohne die Voraussetzungen von
+    Abs 2). Sonst Verfügung, wenn kein Ausschlussgrund besteht oder Abs 4 greift. -/
+def ergebnis (l : Lage) : Ergebnis :=
+  if l.beendigung = .tod then .anAngehoerige
+  else if ausschluss l && !ausnahmeAbs4 l then .nurWeiterveranlagung
+  else .verfuegungMoeglich
+
+/-- Die vier Verfügungen des § 17 Abs 1. -/
+inductive Verfuegung where
+  | auszahlung
+  | weiterveranlagung
+  | uebertragung
+  | ueberweisungAnVersicherungOderPensionskasse
+  deriving DecidableEq, Repr
+
+/-- Welche Verfügungen die Arbeitnehmerin verlangen kann: bei möglicher Verfügung alle vier
+    (§ 17 Abs 1); bei Ausschluss nur die Übertragung nach drei Jahren Beitragsfreiheit (§ 17
+    Abs 2a); bei Tod nur die Auszahlung an die Angehörigen (§ 14 Abs 5 Satz 2). -/
+def moeglicheVerfuegungen (l : Lage) : List Verfuegung :=
+  match ergebnis l with
+  | .verfuegungMoeglich =>
+    [.auszahlung, .weiterveranlagung, .uebertragung, .ueberweisungAnVersicherungOderPensionskasse]
+  | .nurWeiterveranlagung => if l.dreiJahreBeitragsfrei then [.uebertragung] else []
+  | .anAngehoerige => [.auszahlung]
+
+/-- § 17 Abs 2 Satz 1: Wird nicht binnen sechs Monaten nach der Beendigung erklärt, wie verfügt
+    wird, bleibt die Abfertigung weiter veranlagt. -/
+def weiterveranlagtWeilFristVersaeumt (monateSeitEnde : Nat) (erklaert : Bool) : Bool :=
+  decide (6 < monateSeitEnde) && !erklaert
+
+/-- Beispiele für jeden Ausgang von `systemFuer`, `beitragspflichtig` und `ergebnis`. -/
+example :
+    systemFuer 2002 = .abfertigungAlt ∧ systemFuer 2003 = .abfertigungNeu ∧
+    beitragspflichtig 1 true false = false ∧ beitragspflichtig 2 true false = true ∧
+    beitragspflichtig 1 true true = true ∧ beitragspflichtig 5 false false = false ∧
+    laufenderBeitrag 300000 = 4590 ∧ beitragFuerMonat 1 true false 300000 = 0 ∧
+    beitragFuerMonat 2 true false 300000 = 4590 ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72 }
+      = .verfuegungMoeglich ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72 }
+      = .nurWeiterveranlagung ∧
+    ergebnis { beendigung := .tod, beitragsmonate := 2 } = .anAngehoerige ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmerTeilzeitMSchGVKG, beitragsmonate := 40 }
+      = .verfuegungMoeglich ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+               eigenpension := true } = .verfuegungMoeglich ∧
+    ergebnis { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+               eigenpension := true, inArbeitsverhaeltnis := true } = .nurWeiterveranlagung ∧
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72 } = [] ∧
+    moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitnehmer, beitragsmonate := 72,
+                            dreiJahreBeitragsfrei := true } = [.uebertragung] ∧
+    (moeglicheVerfuegungen { beendigung := .kuendigungDurchArbeitgeber, beitragsmonate := 72 }).length = 4 ∧
+    weiterveranlagtWeilFristVersaeumt 7 false = true ∧
+    weiterveranlagtWeilFristVersaeumt 7 true = false ∧
+    weiterveranlagtWeilFristVersaeumt 6 false = false := by
+  decide
+
+/-- Befund: Vor 2003 gilt die Abfertigung alt, ab 2003 die Abfertigung neu. -/
+theorem system_nach_beginn (j : Nat) :
+    systemFuer j = .abfertigungNeu ↔ 2003 ≤ j := by
+  unfold systemFuer
+  split <;> simp_all
+
+/-- Befund: Kündigt die Arbeitnehmerin selbst, hat sie keinen Anspruch auf eine Verfügung nach
+    § 17, solange keine Ausnahme nach § 14 Abs 4 greift. Die Abfertigung bleibt veranlagt. -/
+theorem selbstkuendigung_keine_verfuegung (l : Lage)
+    (h : l.beendigung = .kuendigungDurchArbeitnehmer) (h4 : ausnahmeAbs4 l = false) :
+    ergebnis l = .nurWeiterveranlagung := by
+  simp [ergebnis, ausschluss, h, h4]
+
+/-- Befund: Mit weniger als 36 Beitragsmonaten gibt es außer bei Tod und der Ausnahme nach § 14
+    Abs 4 nie eine Verfügung. -/
+theorem unter_36_monaten_keine_verfuegung (l : Lage) (h : l.beitragsmonate < 36)
+    (ht : l.beendigung ≠ .tod) (h4 : ausnahmeAbs4 l = false) :
+    ergebnis l = .nurWeiterveranlagung := by
+  simp [ergebnis, ausschluss, ht, h4, h]
+
+/-- Befund: Beim Tod der Arbeitnehmerin zählen die Voraussetzungen von § 14 Abs 2 nicht; es kann nur
+    die Auszahlung an die Angehörigen verlangt werden. -/
+theorem tod_nur_auszahlung (l : Lage) (h : l.beendigung = .tod) :
+    moeglicheVerfuegungen l = [.auszahlung] := by
+  simp [moeglicheVerfuegungen, ergebnis, h]
+
+/-- Befund: Der erste Monat ist beitragsfrei, außer bei Wiedereintritt binnen zwölf Monaten. -/
+theorem erster_monat_beitragsfrei (l : Bool) (e : Nat) :
+    beitragFuerMonat 1 l false e = 0 := by
+  simp [beitragFuerMonat, beitragspflichtig]
+
+/-- Befund: Der Beitrag wächst nie mit sinkendem Entgelt. -/
+theorem beitrag_monoton (m : Nat) (l w : Bool) (a b : Nat) (h : a ≤ b) :
+    beitragFuerMonat m l w a ≤ beitragFuerMonat m l w b := by
+  unfold beitragFuerMonat laufenderBeitrag
+  split
+  · exact Nat.div_le_div_right (Nat.mul_le_mul_right 153 h)
+  · exact Nat.le_refl 0
+
+end AustrianLawLean.BMSVG.Abfertigung
