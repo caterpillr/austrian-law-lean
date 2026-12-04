@@ -414,7 +414,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Abs 3), Pendlerpauschale und Pendlereuro (§ 16 Abs 1 Z 6, § 33 Abs 5 Z 4), Sonderausgaben (§ 18),
   außergewöhnliche Belastung und Selbstbehalt (§§ 34, 35), Frist für die Antragsveranlagung (fünf
   Jahre). Nicht doppelt: `EStG/Tarif`, `EStG/Absetzbetraege`. *Lieferung:* Fall 2.6.
-- **AP 36 — Aufenthalt & Rot-Weiß-Rot-Karte (NAG, AuslBG):** Aufenthaltstitel (§ 8 NAG), allgemeine
+- ~~**AP 36 — Aufenthalt & Rot-Weiß-Rot-Karte (NAG, AuslBG):**~~ Erledigt (`AuslBG/Punkte.lean`, `Faelle/Elektrikerin.lean`, `Fragen/Aufenthalt.lean`, `NAG/DauerFamilie.lean`, `NAG/RWRKarte.lean`, `NAG/Titel.lean`, `NAG/Voraussetzungen.lean`). Offen: NAG: §§ 42 (Blaue Karte EU), 43, 43c, 47 ff., 58 ff. (Aufenthaltsbewilligungen), Quote (Niederlassungsverordnung), Integrationsvereinbarung (IntG Module 1 und 2), Rückstufung (§ 28), Erlöschen. AuslBG: Fachkräfteverordnung (Mangelberufe), §§ 4, 4b (Arbeitsmarktprüfung, § 4 Abs 1), § 20d/20e Verfahren, §§ 12d, 12e (Stammmitarbeiter, Grenzgänger), Beschäftigungsbewilligung, Kollektivvertrags-Mindestentgelte. Zu prüfen durch Fachleute: Auslegung der Anlage A (Berufserfahrung in Österreich 10 Punkte je Halbjahr; B1 bei Deutsch/Englisch), Altersgrenzen als vollendete Lebensjahre, Rundung der halben Anrechnung bei § 45 Abs 2. *Ursprünglicher Plan:* Aufenthaltstitel (§ 8 NAG), allgemeine
   Voraussetzungen (§ 11 NAG, Unterhaltsmittel nach ASVG-Richtsatz), Gültigkeitsdauer und Verlängerung
   (§§ 20, 24), Rot-Weiß-Rot-Karte und RWR-Karte plus (§§ 41, 41a NAG), Daueraufenthalt EU (§ 45),
   Familienzusammenführung (§ 46); AuslBG: Punktesystem für besonders Hochqualifizierte, Fachkräfte in
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

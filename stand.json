@@ -5347,6 +5347,8 @@
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/NAG/Voraussetzungen.lean",
         "AustrianLawLean/StbG/Lebensunterhalt.lean"
       ],
       "notiz": "nur § 293 Abs 1 lit a sublit bb und Abs 2 (Richtsatz) zitiert"
@@ -6863,9 +6865,10 @@
       "nummer": "10",
       "dokumentnummer": "NOR40278073",
       "dateien": [
-        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
         "AustrianLawLean/StbG/Lebensunterhalt.lean",
-        "AustrianLawLean/Faelle/Einbuergerung.lean"
+        "AustrianLawLean/StbG/Verleihung.lean"
       ]
     },
     {
@@ -7841,7 +7844,8 @@
       "nummer": "108",
       "dokumentnummer": "NOR40248131",
       "dateien": [
-        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/AuslBG/Punkte.lean"
       ]
     },
     {
@@ -10508,6 +10512,189 @@
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ]
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277972",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert, Z 9 bis 13 sinngemäß"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239020",
+      "dateien": [
+        "AustrianLawLean/NAG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 bis 5 Satz 3 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40277977",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean"
+      ],
+      "notiz": "Abs 1, 1a, 2, 3, 4, 4a zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40277983",
+      "dateien": [
+        "AustrianLawLean/NAG/Titel.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40277992",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40277993",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 4, 6, 7a zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40277996",
+      "dateien": [
+        "AustrianLawLean/NAG/DauerFamilie.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 2, 4 bis 7, 9 zitiert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40277997",
+      "dateien": [
+        "AustrianLawLean/NAG/DauerFamilie.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3 zitiert"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245601",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40257948",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40245602",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ]
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40245603",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Abs 1 und 5 zitiert"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40278051",
+      "dateien": [
+        "AustrianLawLean/NAG/RWRKarte.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 4 (Zuordnung der Ziffern) zitiert"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40252044",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Anlage A, in Zahlen wiedergegeben"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40252045",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean"
+      ],
+      "notiz": "Anlage B, in Zahlen wiedergegeben"
+    },
+    {
+      "kurz": "AuslBG",
+      "gesetzesnummer": "10008365",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40252046",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
+      ],
+      "notiz": "Anlage C, in Zahlen wiedergegeben"
     }
   ],
   "judikatur": [
@@ -12177,6 +12364,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/Belastung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NAG 2005 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AuslBG §12b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AuslBG/Punkte.lean"
       ]
     }
   ],
