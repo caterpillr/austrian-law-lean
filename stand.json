@@ -13008,6 +13008,90 @@
         "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40238576",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40238577",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40238587",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40238593",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean",
+        "AustrianLawLean/Faelle/Handyvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40238596",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40238600",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40238601",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "TKG 2021",
+      "gesetzesnummer": "20011678",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40238603",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -15041,6 +15125,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HeizKG/Verhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §135",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §135",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TKG 2021 §119",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TKG/Wechsel.lean"
       ]
     }
   ],

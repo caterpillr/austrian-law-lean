@@ -405,3 +405,8 @@ import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.HeizKG.Abrechnung
 import AustrianLawLean.HeizKG.Aufteilung
 import AustrianLawLean.HeizKG.Verhaeltnis
+import AustrianLawLean.Faelle.Handyvertrag
+import AustrianLawLean.Fragen.Telekom
+import AustrianLawLean.TKG.Entgelt
+import AustrianLawLean.TKG.Vertrag
+import AustrianLawLean.TKG.Wechsel
