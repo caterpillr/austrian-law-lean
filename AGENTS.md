@@ -157,6 +157,13 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
 
+* 2026-12-04 (AP 20): Der `befund` aus der Übergabe muss beim Einpflegen gegen die Sätze geprüft
+  werden. In AP 20 hätte eine verkürzte Fassung behauptet, „25,01 % kippt das“. Nach dem Modell gilt
+  das steuerlich immer, sozialversicherungsrechtlich aber nur mit Dreiviertelmehrheit im Vertrag.
+  Kurze Befunde neigen zur Übertreibung.
+* 2026-12-04 (AP 20): RIS-HTML (von `tools/zitate.py` gelesen) und API-Text (`tools/ris.py`) weichen
+  manchmal ab, etwa in WiEReG § 2 „natürliche“ gegenüber „natürlichen Personen“. `zitate.py` sollte
+  beide Fassungen versuchen oder den API-Text verwenden.
 * 2026-12-04: `tools/zitate.py` prüft bisher nur Normtexte (NOR…, L??…). Zitate aus Urteilen und
   Rechtssätzen (RS…, ECLI) ergeben Fehlalarme. Diese Dokumente sollten ebenfalls geholt und
   zwischengespeichert werden.
