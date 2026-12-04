@@ -469,7 +469,7 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   (§ 3), Rücktritt bei Nichteintritt von Umständen (§ 3a), Kostenvoranschlag (§ 5), unzulässige
   Vertragsbestandteile (§§ 6, 6a), Gewährleistung (§ 9), Dauerschuldverhältnisse (§ 15), Gerichtsstand
   (§ 14). Ohne §§ 27b ff (Heimvertrag, AP 52). Anschluss: `FAGG/`, `ABGB/Kauf`, `JN/`. *Lieferung:* Fall 4.6.
-- **AP 46 — ORF-Beitrag (ORF-Beitrags-Gesetz 2024):** Beitragspflicht je Hauptwohnsitz, Höhe,
+- ~~**AP 46 — ORF-Beitrag (ORF-Beitrags-Gesetz 2024):**~~ Erledigt (`BgldKFBG/Kulturfoerderungsbeitrag.lean`, `Faelle/OrfBeitragWG.lean`, `Fragen/ORFBeitrag.lean`, `ORFBeitrG/Befreiung.lean`, `ORFBeitrG/Beitragspflicht.lean`, `ORFBeitrG/Verfahren.lean`, `Rundfunkabgabe.lean`). Offen: Rundungsausgleich der Länder nach § 3 Abs 2 Z 2 lit b und c Bgld. KFBG; Landes-Rundfunkabgabe Salzburg (Gesetz knüpft noch an das RGG an, Weitergeltung unklar); Richtsatz 2027 (Ausgleichszulage); Befreiungsgrund im Einzelnen (vergleichbare Leistungen), unterjährige Einkommensminderung (§ 5 Abs 5), Gründungsjahr im betrieblichen Bereich (§ 8 Abs 3). *Ursprünglicher Plan:* Beitragspflicht je Hauptwohnsitz, Höhe,
   Befreiungen (Verweis auf Rundfunkgebühren- bzw. Fernmeldegebührenrecht), Landesabgaben, Unternehmen
   (Kommunalsteuer-Bezug), Zahlungsfristen. Anschluss: `MeldeG/`, `KommStG/`. *Lieferung:* Fall 7.6.
 - **AP 47 — Suchtmittel & Rauchverbot (SMG, TNRSG):** Erwerb und Besitz (§ 27 SMG), Grenzmenge
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

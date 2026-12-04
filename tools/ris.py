@@ -464,6 +464,8 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "ORF-G": ["orf-gesetz"],
+    "ORF-Beitrags-Gesetz 2024": ["orf-beitrags-gesetz"],
     "ARG": ["arbeitsruhegesetz"],
     "AZG": ["arbeitszeitgesetz", "azg"],
     "UrlG": ["urlaubsgesetz", "urlg"],

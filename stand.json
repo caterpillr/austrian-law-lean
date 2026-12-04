@@ -6837,6 +6837,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR40247577",
       "dateien": [
+        "AustrianLawLean/Faelle/OrfBeitragWG.lean",
         "AustrianLawLean/MeldeG/Meldepflicht.lean"
       ]
     },
@@ -12284,6 +12285,222 @@
         "AustrianLawLean/KSchG/Wiederkehrend.lean",
         "AustrianLawLean/Faelle/Kuechenkauf.lean"
       ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40255568",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40271872",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40271873",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40271874"
+      ],
+      "notiz": "Fassung bis 31.12.2027; ab 1.1.2028 NOR40271874 (je Gemeinde)"
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40271875",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Befreiung.lean"
+      ],
+      "bekannt": [
+        "NOR40271876"
+      ],
+      "notiz": "Fassung bis 31.12.2027; ab 1.1.2028 NOR40271876 (Abs 2a)"
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40255573",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean",
+        "AustrianLawLean/ORFBeitrG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40255574",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40271877",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40271879"
+      ],
+      "notiz": "ab 1.1.2028 NOR40271879"
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40271878",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40271881",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 7"
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40271882",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40271883",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Befreiung.lean"
+      ],
+      "notiz": "nur Abs 6 und 8a"
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40271884",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-Beitrags-Gesetz 2024",
+      "gesetzesnummer": "20012352",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40255586",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ORF-G",
+      "gesetzesnummer": "10000785",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40277103",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40279759"
+      ],
+      "notiz": "nur Abs 19 Z 2 zitiert; ab 1.1.2027 NOR40279759 (Abs 19 Z 1: 780 statt 710 Mio. Euro, Z 2 unverändert 15,3 Euro)"
+    },
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40026007",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026008",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KFBG 2024",
+      "gesetzesnummer": "20001438",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029592",
+      "dateien": [
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Sbg. Rundfunkabgabegesetz",
+      "gesetzesnummer": "20000046",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40001037",
+      "dateien": [
+        "AustrianLawLean/Rundfunkabgabe.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
+    },
+    {
+      "kurz": "Sbg. Rundfunkabgabegesetz",
+      "gesetzesnummer": "20000046",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40015637",
+      "dateien": [
+        "AustrianLawLean/Rundfunkabgabe.lean"
+      ],
+      "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
     }
   ],
   "judikatur": [
@@ -14219,6 +14436,32 @@
       "dateien": [
         "AustrianLawLean/KSchG/Wiederkehrend.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ORF-Beitrags-Gesetz 2024 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean",
+        "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ORF-Beitrags-Gesetz 2024 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ORF-Beitrags-Gesetz 2024 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ORFBeitrG/Befreiung.lean"
+      ],
+      "notiz": "0 Treffer"
     }
   ],
   "abdeckung": [
