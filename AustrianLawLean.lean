@@ -288,3 +288,10 @@ import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Verletzung
 import AustrianLawLean.UWG.Ansprueche
 import AustrianLawLean.UWG.Geschaeftspraktik
+import AustrianLawLean.ABGB.Erbantritt
+import AustrianLawLean.ABGB.TestamentForm
+import AustrianLawLean.ABGB.TestamentVermaechtnis
+import AustrianLawLean.ABGB.TestamentWiderruf
+import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
+import AustrianLawLean.Faelle.HermannsTestament
+import AustrianLawLean.Fragen.Testament

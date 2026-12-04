@@ -349,6 +349,7 @@
       "nummer": "584",
       "dokumentnummer": "NOR40173035",
       "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean",
         "AustrianLawLean/ABGB/Testierfaehigkeit.lean"
       ]
     },
@@ -9978,6 +9979,456 @@
         "AustrianLawLean/Faelle/Sonnenbrot.lean"
       ],
       "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "577",
+      "dokumentnummer": "NOR40279766",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "578",
+      "dokumentnummer": "NOR40172855",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "579",
+      "dokumentnummer": "NOR40172856",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "580",
+      "dokumentnummer": "NOR40172857",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "583",
+      "dokumentnummer": "NOR40172860",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "587",
+      "dokumentnummer": "NOR40172861",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "588",
+      "dokumentnummer": "NOR40204926",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "589",
+      "dokumentnummer": "NOR40279767",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "590",
+      "dokumentnummer": "NOR40172864",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "591",
+      "dokumentnummer": "NOR40172865",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "647",
+      "dokumentnummer": "NOR40172883",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "648",
+      "dokumentnummer": "NOR40172884",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "649",
+      "dokumentnummer": "NOR40172885",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "650",
+      "dokumentnummer": "NOR40172886",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "651",
+      "dokumentnummer": "NOR40172887",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "653",
+      "dokumentnummer": "NOR40172889",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "713",
+      "dokumentnummer": "NOR40172940",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "714",
+      "dokumentnummer": "NOR40172941",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "717",
+      "dokumentnummer": "NOR40172944",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "718",
+      "dokumentnummer": "NOR40172945",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "719",
+      "dokumentnummer": "NOR40172946",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "721",
+      "dokumentnummer": "NOR40172947",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "722",
+      "dokumentnummer": "NOR40172948",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "723",
+      "dokumentnummer": "NOR40279768",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "724",
+      "dokumentnummer": "NOR40172950",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "797",
+      "dokumentnummer": "NOR40173007",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "798",
+      "dokumentnummer": "NOR40173008",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "799",
+      "dokumentnummer": "NOR40173010",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "800",
+      "dokumentnummer": "NOR40173011",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "801",
+      "dokumentnummer": "NOR40173012",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "802",
+      "dokumentnummer": "NOR40173013",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "803",
+      "dokumentnummer": "NOR40173014",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "804",
+      "dokumentnummer": "NOR40173015",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "805",
+      "dokumentnummer": "NOR40173016",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40173146",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40173147",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40173153",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40214097",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40204947",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40173157",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40046789",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40046792",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40173168",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40046805",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40263294",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -11559,6 +12010,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BVergG/Zuschlag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §579",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §578",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentForm.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §713",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §648",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentVermaechtnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §800",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbantritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AußStrG §153",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
       ]
     }
   ],

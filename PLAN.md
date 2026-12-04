@@ -402,7 +402,7 @@ Sonnet-Subagent nach `PAKET.md`, seriell, nach jedem Paket Commit; danach Review
 Die Paragraphenlisten sind Kandidaten aus dem Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket
 prüfen, was schon modelliert ist, und nur Neues anlegen.
 
-- **AP 34 — Testament & Verlassenschaftsverfahren (ABGB, AußStrG):** Formen der letztwilligen
+- ~~**AP 34 — Testament & Verlassenschaftsverfahren (ABGB, AußStrG):**~~ Erledigt (`ABGB/Erbantritt.lean`, `ABGB/TestamentForm.lean`, `ABGB/TestamentVermaechtnis.lean`, `ABGB/TestamentWiderruf.lean`, `AussStrG/Verlassenschaftsverfahren.lean`, `Faelle/HermannsTestament.lean`, `Fragen/Testament.lean`). Offen: Nicht modelliert: § 713 Abs 1 Satz 2 und 3 und § 715 ABGB (Teilverfügung, unklare Reihenfolge), §§ 581, 582 gibt es im RIS nicht; Notariatsordnung (§§ 67, 70 bis 75 NO) nur als Parameter; AußStrG §§ 146 bis 152, 155, 156, 159, 160, 162, 163, 166 bis 176, 179 bis 189 (Gläubigerkonvokation, Erbteilungsübereinkommen, Absonderung, Rechtsmittel); Erbvertrag und Vermächtnisse jenseits §§ 647 bis 653; Kürzung von Vermächtnissen bei Überschuldung. *Ursprünglicher Plan:* Formen der letztwilligen
   Verfügung (§§ 577 bis 583 ABGB: eigenhändig, fremdhändig mit drei Zeugen, Nottestament, Zeugen),
   Widerruf (§§ 713 ff), Vermächtnis (§§ 647 ff), Erbantrittserklärung bedingt/unbedingt (§§ 799 ff),
   Einantwortung (§ 797), Verlassenschaftsverfahren (AußStrG §§ 143 ff: Todesfallaufnahme,
@@ -487,4 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

@@ -463,6 +463,8 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "PRG": ["pauschalreisegesetz"],
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
+    # Ring 5
+    "AußStrG": ["außerstreitgesetz", "ausserstreitgesetz", "außstrg"],
 }
 
 
