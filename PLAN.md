@@ -312,7 +312,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Geringfügigkeit § 5 Abs 2, Beitragsgrundlage § 49), Allgemeines Pensionsgesetz (49: Regelpension,
   Korridor, Pensionskonto), Arbeitslosenversicherungsgesetz 1977 (rund 90: Anwartschaft § 14, Höhe
   § 21, Notstandshilfe), Bundespflegegeldgesetz (79: Stufen nach Stundenwerten).
-- **AP 18 — Staatsorganisation & Grundrechte (B-VG Art 42 ff, StGG, EMRK):** Gesetzgebungsweg,
+- ~~**AP 18 — Staatsorganisation & Grundrechte (B-VG Art 42 ff, StGG, EMRK):**~~ Erledigt (`BVG/Bundesrat.lean`, `BVG/Gesetzgebung.lean`, `BVG/Verfassungsgesetz.lean`, `EMRK/Eingriff.lean`, `Faelle/Versammlung.lean`, `Fragen.lean`, `Fragen/Grundrechte.lean`, `StGG/Grundrechte.lean`). Offen: Art 42a (Zustimmung der Länder), Geschäftsordnung von Nationalrat und Bundesrat, Staatsverträge (Art 50), Art 49 Abs 2 bis 4, Mehrheitserfordernis beim Beharrungsbeschluss, Wechselwirkung Art 42 Abs 5 und Art 44 Abs 2; Grundrechte: Art 3, 4, 7, 9, 10, 10a, 14 bis 20 StGG, 1. ZP EMRK, Art 6 und 14 EMRK, Art 2 StGG mit Art 7 B-VG und Sachlichkeitsprüfung, Versammlungsgesetz im Ganzen (§§ 7, 13 Abs 2, 14 ff), Vereinsgesetz. *Ursprünglicher Plan:* Gesetzgebungsweg,
   Einspruchs- und Zustimmungsrechte des Bundesrats, Grundrechts-Eingriffsprüfung als Schema.
 - **AP 19 — Datenschutz, Meldung & Staatsbürgerschaft:** Datenschutzgesetz (77) und DSGVO (EU-Recht,
   Quelle EUR-Lex statt RIS: Auskunft Art 15, Löschung Art 17, Fristen Art 12),

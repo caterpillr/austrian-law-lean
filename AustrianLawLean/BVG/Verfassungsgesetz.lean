@@ -35,9 +35,10 @@ namespace AustrianLawLean.BVG.Verfassungsgesetz
 abbrev mitglieder : Nat := NRWO.Mandatsverteilung.mitglieder
 
 /-- Art 44 Abs 1: Präsenzquorum (mindestens die Hälfte) und Zweidrittelmehrheit
-    der abgegebenen Stimmen. -/
+    der abgegebenen Stimmen. Ohne eine einzige Ja-Stimme ist nichts beschlossen (sonst wäre die
+    Zweidrittelregel bei null abgegebenen Stimmen leer erfüllt). -/
 def beschlossen (anwesend ja nein : Nat) : Prop :=
-  2 * anwesend ≥ mitglieder ∧ 3 * ja ≥ 2 * (ja + nein) ∧ ja + nein ≤ anwesend
+  2 * anwesend ≥ mitglieder ∧ 0 < ja ∧ 3 * ja ≥ 2 * (ja + nein) ∧ ja + nein ≤ anwesend
 
 instance (a j n : Nat) : Decidable (beschlossen a j n) := by
   unfold beschlossen; infer_instance
@@ -50,6 +51,9 @@ example : ¬ beschlossen 92 61 31 := by decide
 
 /-- 91 Anwesende sind zu wenige, auch bei Einstimmigkeit. -/
 example : ¬ beschlossen 91 91 0 := by decide
+
+/-- Ohne abgegebene Stimmen ist nichts beschlossen. -/
+example : ¬ beschlossen 92 0 0 := by decide
 
 /-- Wenn mehr als ein Drittel der abgegebenen Stimmen Nein ist, scheitert der Beschluss. -/
 theorem sperrminoritaet (a j n : Nat) (h : 3 * n > j + n) : ¬ beschlossen a j n := by

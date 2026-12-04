@@ -439,6 +439,9 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "VStG": ["verwaltungsstrafgesetz", "vstg"],
     "FAGG": ["fern- und auswärtsgeschäfte-gesetz", "fagg"],
     "VGG": ["verbrauchergewährleistungsgesetz", "vgg"],
+    "MRK": ["menschenrechtskonvention", "konvention zum schutze der menschenrechte", "mrk", "emrk"],
+    "StGG": ["staatsgrundgesetz", "stgg"],
+    "VersG": ["versammlungsgesetz", "versg"],
 }
 
 

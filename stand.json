@@ -53,6 +53,8 @@
       "nummer": "44",
       "dokumentnummer": "NOR40045767",
       "dateien": [
+        "AustrianLawLean/BVG/Bundesrat.lean",
+        "AustrianLawLean/BVG/Gesetzgebung.lean",
         "AustrianLawLean/BVG/Verfassungsgesetz.lean"
       ]
     },
@@ -6506,6 +6508,219 @@
         "AustrianLawLean/Bauordnung.lean"
       ],
       "notiz": "Abs 1"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "31",
+      "dokumentnummer": "NOR40045758",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "NOR40045879",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesrat.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "41",
+      "dokumentnummer": "NOR40188242",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Satz 1"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "42",
+      "dokumentnummer": "NOR40094600",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesrat.lean",
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ],
+      "notiz": "Abs 2 bis 5"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "43",
+      "dokumentnummer": "NOR40139665",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "45",
+      "dokumentnummer": "NOR12002719",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "47",
+      "dokumentnummer": "NOR40045880",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "48",
+      "dokumentnummer": "NOR40045768",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "NOR40152501",
+      "dateien": [
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR12016939",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12016941",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean"
+      ]
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12016942",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12000059",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean"
+      ]
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12000061",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean"
+      ]
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12000062",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR12000052",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ]
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR12000053",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40193087",
+      "dateien": [
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40193088",
+      "dateien": [
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40193089",
+      "dateien": [
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -7454,6 +7669,32 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BgldBauG/Querschnitt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art42",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Bundesrat.lean",
+        "AustrianLawLean/BVG/Gesetzgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Grundrechte.lean"
       ]
     }
   ],

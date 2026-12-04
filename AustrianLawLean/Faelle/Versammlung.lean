@@ -1,0 +1,217 @@
+import AustrianLawLean.EMRK.Eingriff
+import AustrianLawLean.StGG.Grundrechte
+
+/-!
+# Fall 25: Die untersagte Versammlung
+
+## Sachverhalt
+
+Die Bürgerinitiative „Rettet den Dorfplatz“ zeigt der Bezirkshauptmannschaft eine friedliche
+Kundgebung mit 200 Teilnehmern auf dem Hauptplatz an. Die Anzeige langt 72 Stunden vor Beginn ein. Die
+Behörde untersagt die Versammlung, weil sie den Verkehr störe und die Anrainer belästige. Eine
+Gefährdung der öffentlichen Sicherheit oder ein Zweck gegen die Strafgesetze wird nicht behauptet. Die
+Veranstalterin, Frau Aigner, ist österreichische Staatsbürgerin und beschwert sich beim
+Landesverwaltungsgericht und dann beim VfGH.
+
+Varianten: (B) Die Behörde stützt sich auf eine konkrete Gefährdung der öffentlichen Sicherheit (zu
+erwartende Gewalt), eine Auflage reicht ihr nicht aus. (C) Die Anzeige langte nur 24 Stunden vor Beginn
+ein, sonst wie im Hauptfall. (D) Der Veranstalter ist ein Drittstaatsangehöriger.
+
+## Was der Fall zeigt
+
+Die Eingriffsprüfung aus `EMRK/Eingriff.lean` (Schutzbereich, Eingriff, gesetzliche Grundlage,
+legitimes Ziel, Verhältnismäßigkeit) trägt hier zwei Grundrechte: Art 11 EMRK („Alle Menschen“) und
+Art 12 StGG („Die österreichischen Staatsbürger“, `StGG/Grundrechte.lean`). Das Versammlungsgesetz
+1953 liefert nur die gesetzliche Grundlage.
+
+* **Hauptfall: Störung allein trägt keine Untersagung (`stoerung_allein_genuegt_nicht`,
+  `hauptfall_verletzt`):** § 6 Abs 1 VersG nennt zwei Gründe, nämlich Zweck gegen die Strafgesetze und
+  Gefährdung der öffentlichen Sicherheit oder des öffentlichen Wohls. Eine bloße Störung (Verkehr, Lärm)
+  ist keiner davon. Fehlt die gesetzliche Grundlage, ist der Eingriff verletzt, noch bevor eine
+  Abwägung stattfindet. Das Modell beantwortet damit nur, ob die Behörde einen der Gründe des § 6
+  angenommen hat. Ob eine Verkehrsstörung im Einzelfall das „öffentliche Wohl“ gefährdet, ist ein
+  unbestimmter Rechtsbegriff und ein Parameter.
+* **Variante B: Das Ergebnis hängt an der Verhältnismäßigkeit (`variante_b`,
+  `haengt_an_verhaeltnismaessigkeit`):** Mit Gesetzesgrundlage und legitimem Ziel (öffentliche
+  Sicherheit) entscheidet allein die Abwägung. Der VfGH sagt: „Die Untersagung einer Versammlung ist nur
+  zulässig, wenn sie zur Erreichung der in Art11 Abs2 EMRK genannten Ziele zwingend notwendig ist. Sie
+  kann stets nur ultima ratio sein.“ Ist ein gelinderes Mittel (Auflage) möglich, ist die Untersagung
+  unverhältnismäßig; das ist im Parameter enthalten.
+* **Variante C: Auch die verspätete Anzeige gibt eine Grundlage (`variante_c`):** § 2 Abs 1 verlangt
+  die Anzeige wenigstens 48 Stunden vorher. Wer sie versäumt, veranstaltet die Versammlung „gegen die
+  Vorschriften dieses Gesetzes“ (§ 13 Abs 1). Die Grundlage liegt vor, aber ob die Untersagung oder
+  Auflösung verhältnismäßig ist, bleibt offen. VfGH E941/2025 (Leitsatz): „Keine Verletzung im Recht
+  auf Versammlungsfreiheit durch Abweisung einer Maßnahmenbeschwerde gegen die Auflösung einer
+  unangemeldeten Versammlung gegen eine geplante Autobahn“ im Einzelfall wegen Gefährdung von
+  Teilnehmern und Dritten; daraus folgt nicht, dass jede verspätete Anzeige die Untersagung trägt.
+* **Variante D: Zwei Grundrechte, zwei Ergebnisse (`variante_d`):** Der Drittstaatsangehörige kann sich
+  nicht auf Art 12 StGG berufen (nur Staatsbürger), wohl aber auf Art 11 EMRK.
+* **Beide Grundrechte kommen hier zum gleichen Ergebnis (`staatsbuerger_beide_gleich`):** Für eine
+  Staatsbürgerin fällt die Prüfung nach Art 11 EMRK und Art 12 StGG im Modell gleich aus (Analogie:
+  das Modell wendet auf Art 12 StGG dasselbe Schema an).
+
+## Verwendete Normen
+
+RIS, 4. Dezember 2026, CC BY 4.0. Der Wortlaut der EMRK-Artikel und StGG-Artikel steht in
+`EMRK/Eingriff.lean` (Art 11 `NOR12016942`) und `StGG/Grundrechte.lean` (Art 12 `NOR12000052`).
+Versammlungsgesetz 1953 (Gesetzesnummer 10000249):
+
+* **§ 2 Abs 1 VersG** (`NOR40193087`): „Wer eine Volksversammlung oder überhaupt eine allgemein
+  zugängliche Versammlung ohne Beschränkung auf geladene Gäste veranstalten will, muß dies wenigstens
+  48 Stunden vor der beabsichtigten Abhaltung unter Angabe des Zweckes, des Ortes und der Zeit der
+  Versammlung der Behörde (§ 16) schriftlich anzeigen.“
+* **§ 6 Abs 1 VersG** (`NOR40193088`): „Versammlungen, deren Zweck den Strafgesetzen zuwiderläuft oder
+  deren Abhaltung die öffentliche Sicherheit oder das öffentliche Wohl gefährdet, sind von der Behörde
+  zu untersagen.“
+* **§ 13 Abs 1 VersG** (`NOR40193089`): „Wenn eine Versammlung gegen die Vorschriften dieses Gesetzes
+  veranstaltet wird, so ist sie von der Behörde (§§ 16 Abs. 1 und 17) zu untersagen und nach Umständen
+  aufzulösen.“
+
+Judikatur (VfGH, abgefragt mit `ris.py judikatur "EMRK Art11" --gericht Vfgh`): E1446/2025 ua
+(ECLI:AT:VFGH:2025:E1446.2025), E118/2025 (ECLI:AT:VFGH:2025:E118.2025, Untersagung bei Gefährdung der
+öffentlichen Sicherheit), E941/2025 (ECLI:AT:VFGH:2026:E941.2025).
+
+## Nicht modelliert
+
+* Der Aufbau der Behörden (§ 16 VersG), Anzeige in anderer Form, Auflagen und Auflösung (§ 13 Abs 2),
+  § 6 Abs 2 (politische Tätigkeit von Drittstaatsangehörigen), § 7 (Bannmeile), Spontanversammlungen,
+  Gegendemonstrationen, Rechtsmittel (Maßnahmenbeschwerde, Beschwerde nach Art 144 B-VG).
+* Die Abwägung selbst (Parameter `verhaeltnismaessig`); die Prognose, ob eine Gefährdung der
+  öffentlichen Sicherheit droht (Parameter `gefaehrdung`); die Frage, ob eine Versammlung „friedlich“
+  ist (Schutzbereich).
+* Der Fall behandelt die Untersagung vor Beginn. Die Beschränkung während der Versammlung und die
+  Auflösung sind ähnlich, hier aber nicht ausgeführt.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Faelle.Versammlung
+
+open EMRK.Eingriff StGG.Grundrechte
+
+/-- Die geplante Versammlung. -/
+structure Versammlung where
+  /-- Stunden zwischen dem Einlangen der Anzeige und dem Beginn (§ 2 Abs 1 VersG). -/
+  stundenVorherAngezeigt : Nat
+  /-- Der Zweck läuft den Strafgesetzen zuwider (§ 6 Abs 1 erster Fall VersG). -/
+  zweckStrafgesetzwidrig : Bool := false
+  /-- Die Abhaltung gefährdet die öffentliche Sicherheit oder das öffentliche Wohl (§ 6 Abs 1
+      zweiter Fall VersG): unbestimmter Rechtsbegriff, Parameter. -/
+  gefaehrdung : Bool := false
+  /-- Die Versammlung stört (Verkehr, Lärm, Belästigung), ohne dass dies eine Gefährdung im Sinn
+      von § 6 ist. Dieses Merkmal hat in § 6 VersG keine Entsprechung. -/
+  stoerung : Bool := false
+  /-- Die Versammlung ist friedlich (Art 11 Abs 1 EMRK): Schutzbereich. -/
+  friedlich : Bool := true
+  /-- Das Ziel, auf das die Behörde die Untersagung stützt. -/
+  genanntesZiel : Option Ziel := none
+  /-- Die Abwägung: die Untersagung ist zur Erreichung des Ziels zwingend notwendig (ultima ratio).
+      Parameter. -/
+  verhaeltnismaessig : Bool := false
+
+/-- § 2 Abs 1 VersG: die Anzeige langt wenigstens 48 Stunden vor der Abhaltung ein. -/
+def angezeigtRechtzeitig (v : Versammlung) : Bool := decide (48 ≤ v.stundenVorherAngezeigt)
+
+/-- § 6 Abs 1 VersG: Untersagungsgrund (Zweck gegen die Strafgesetze oder Gefährdung). -/
+def untersagungsgrundParagraph6 (v : Versammlung) : Bool :=
+  v.zweckStrafgesetzwidrig || v.gefaehrdung
+
+/-- § 13 Abs 1 VersG: die Versammlung wird gegen die Vorschriften des Gesetzes veranstaltet; im
+    Modell nur die versäumte Anzeige (§ 2 Abs 1). -/
+def untersagungsgrundParagraph13 (v : Versammlung) : Bool := !angezeigtRechtzeitig v
+
+/-- Die gesetzliche Grundlage der Untersagung: § 6 Abs 1 oder § 13 Abs 1 VersG. -/
+def gesetzlicheGrundlage (v : Versammlung) : Bool :=
+  untersagungsgrundParagraph6 v || untersagungsgrundParagraph13 v
+
+/-- Der Sachverhalt der Eingriffsprüfung: Die Untersagung ist der Eingriff. -/
+def sachverhaltEmrk (v : Versammlung) : Sachverhalt Ziel :=
+  { schutzbereich := v.friedlich, eingriff := true, gesetzlicheGrundlage := gesetzlicheGrundlage v,
+    ziel := v.genanntesZiel, verhaeltnismaessig := v.verhaeltnismaessig }
+
+/-- Dasselbe für Art 12 StGG: das Ziel ist im Modell ein öffentliches Interesse. -/
+def sachverhaltStGG (v : Versammlung) : Sachverhalt Interesse :=
+  { schutzbereich := v.friedlich, eingriff := true, gesetzlicheGrundlage := gesetzlicheGrundlage v,
+    ziel := v.genanntesZiel.map (fun _ => .oeffentlich), verhaeltnismaessig := v.verhaeltnismaessig }
+
+/-- Prüfung nach Art 11 EMRK. -/
+def pruefeArt11 (v : Versammlung) : Ergebnis := pruefe art11 (sachverhaltEmrk v)
+
+/-- Prüfung nach Art 12 StGG; `staatsbuerger`: der Veranstalter ist österreichischer Staatsbürger. -/
+def pruefeArt12 (staatsbuerger : Bool) (v : Versammlung) : Ergebnis :=
+  art12 staatsbuerger (sachverhaltStGG v)
+
+/-- Hauptfall: 72 Stunden vorher angezeigt, friedlich, nur Störung, Behörde nennt die Ordnung als
+    Ziel, Abwägung zugunsten der Versammlung (Untersagung nicht notwendig). -/
+def hauptfall : Versammlung :=
+  { stundenVorherAngezeigt := 72, stoerung := true, genanntesZiel := some .aufrechterhaltungDerOrdnung }
+
+/-- Variante B: konkrete Gefährdung der öffentlichen Sicherheit; Untersagung als letztes Mittel. -/
+def varianteB : Versammlung :=
+  { stundenVorherAngezeigt := 72, gefaehrdung := true, genanntesZiel := some .oeffentlicheSicherheit,
+    verhaeltnismaessig := true }
+
+/-- Variante C: nur 24 Stunden vorher angezeigt; Untersagung zur Aufrechterhaltung der Ordnung. -/
+def varianteC : Versammlung :=
+  { stundenVorherAngezeigt := 24, stoerung := true, genanntesZiel := some .aufrechterhaltungDerOrdnung,
+    verhaeltnismaessig := true }
+
+/-- Eine bloße Störung trägt die Untersagung nicht: Ist rechtzeitig angezeigt und liegt weder ein
+    strafgesetzwidriger Zweck noch eine Gefährdung vor, fehlt die gesetzliche Grundlage, gleich ob die
+    Versammlung stört, welches Ziel die Behörde nennt und wie die Abwägung ausfiele. Der Eingriff ist
+    dann nach Art 11 EMRK verletzt. -/
+theorem stoerung_allein_genuegt_nicht (v : Versammlung) (hz : v.zweckStrafgesetzwidrig = false)
+    (hg : v.gefaehrdung = false) (ha : 48 ≤ v.stundenVorherAngezeigt) (hf : v.friedlich = true) :
+    pruefeArt11 v = .verletzt .keineGesetzlicheGrundlage := by
+  simp [pruefeArt11, pruefe, sachverhaltEmrk, gesetzlicheGrundlage, untersagungsgrundParagraph6,
+    untersagungsgrundParagraph13, angezeigtRechtzeitig, hz, hg, ha, hf]
+
+/-- Hauptfall: verletzt, weil keine gesetzliche Grundlage besteht (beide Grundrechte). -/
+theorem hauptfall_verletzt :
+    pruefeArt11 hauptfall = .verletzt .keineGesetzlicheGrundlage ∧
+    pruefeArt12 true hauptfall = .verletzt .keineGesetzlicheGrundlage := by
+  decide
+
+/-- Bei Gefährdung der öffentlichen Sicherheit und Verhältnismäßigkeit (letztes Mittel):
+    gerechtfertigt; bei möglicher Auflage (nicht verhältnismäßig): verletzt. -/
+theorem variante_b :
+    pruefeArt11 varianteB = .gerechtfertigt ∧
+    pruefeArt11 { varianteB with verhaeltnismaessig := false } = .verletzt .unverhaeltnismaessig := by
+  decide
+
+/-- Bei sonst gleichem Sachverhalt (Gesetzesgrundlage, Schutzbereich, Eingriff, zulässiges Ziel der
+    öffentlichen Sicherheit) entscheidet allein die Verhältnismäßigkeit. -/
+theorem haengt_an_verhaeltnismaessigkeit (v : Versammlung) (hg : gesetzlicheGrundlage v = true)
+    (hf : v.friedlich = true) (hz : v.genanntesZiel = some .oeffentlicheSicherheit) :
+    pruefeArt11 v = .gerechtfertigt ↔ v.verhaeltnismaessig = true := by
+  apply entscheidet_verhaeltnismaessig art11 (sachverhaltEmrk v) .oeffentlicheSicherheit hf rfl hg hz
+  decide
+
+/-- Variante C: Die verspätete Anzeige gibt eine gesetzliche Grundlage (§ 13 Abs 1); mit
+    Verhältnismäßigkeit gerechtfertigt, ohne sie verletzt. -/
+theorem variante_c :
+    angezeigtRechtzeitig varianteC = false ∧ gesetzlicheGrundlage varianteC = true ∧
+    pruefeArt11 varianteC = .gerechtfertigt ∧
+    pruefeArt11 { varianteC with verhaeltnismaessig := false } = .verletzt .unverhaeltnismaessig := by
+  decide
+
+/-- Variante D: Art 12 StGG ist für den Drittstaatsangehörigen nicht einschlägig, Art 11 EMRK schon. -/
+theorem variante_d :
+    pruefeArt12 false varianteB = .nichtBetroffen ∧ pruefeArt11 varianteB = .gerechtfertigt := by
+  decide
+
+/-- Für einen Staatsbürger ergeben Art 11 EMRK und Art 12 StGG im Modell dasselbe Ergebnis. -/
+theorem staatsbuerger_beide_gleich :
+    pruefeArt12 true hauptfall = pruefeArt11 hauptfall ∧
+    pruefeArt12 true varianteB = pruefeArt11 varianteB ∧
+    pruefeArt12 true varianteC = pruefeArt11 varianteC := by
+  decide
+
+/-- Nichtleerheit: Schutzbereich nicht eröffnet (nicht friedlich) und kein Ziel genannt sind
+    erreichbar. -/
+example :
+    pruefeArt11 { varianteB with friedlich := false } = .nichtBetroffen ∧
+    pruefeArt11 { varianteB with genanntesZiel := none } = .verletzt .keinLegitimesZiel := by
+  decide
+
+end AustrianLawLean.Faelle.Versammlung
