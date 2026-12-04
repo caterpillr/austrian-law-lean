@@ -117,7 +117,7 @@ def abgabeVerboten (alter : Nat) (s : Stoff) (_o : Ort) : Bool :=
     | .alkoholfrei => false
     | .bierWein => alter < 16
     | .spirituose | .nikotin => true
-    | .rauschmittel => false
+    | .rauschmittel => false  -- nicht modelliert; `Jugendschutz.darfAbgeben` gibt `none`
 
 /-- Oberösterreich ist ab 22:01 (unter 14) und ab 0:01 (14–15) strenger als die 23-Uhr- und
     1-Uhr-Regel. -/

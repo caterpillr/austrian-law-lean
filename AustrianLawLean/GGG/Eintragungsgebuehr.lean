@@ -44,13 +44,15 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 ## Befunde
 
 * **1,1 Prozent für das Eigentum, 1,2 Prozent für die Hypothek (`pfandrecht_teurer_als_eigentum`):**
-  Bei gleichem Wert kostet die Eintragung des Pfandrechts mehr als die des Eigentums. Der Wert des
+  Bei gleichem Wert kostet die Eintragung des Pfandrechts nie weniger als die des Eigentums, ab einem
+  Wert von 10 Euro immer mehr (vorher gleichen sich die abgerundeten Cent-Beträge). Der Wert des
   Pfandrechts ist der Nennbetrag samt Nebengebührensicherstellung (§ 26 Abs 5), also oft mehr als der
   Kredit selbst.
 * **Familie zahlt nach dem dreifachen Einheitswert (`beguenstigt_nie_teurer`):** Bei begünstigten
   Erwerben nach § 26a Abs 1 Z 1 ist die Bemessungsgrundlage nie höher als im Normalfall; sie ist
-  höchstens 30 Prozent des Werts.
-* **Monotonie (`eigentumsgebuehr_monoton`):** Ein höherer Wert macht die Gebühr nie kleiner.
+  höchstens 30 Prozent des Werts (abgerundet auf ganze Cent).
+* **Monotonie (`eigentumsgebuehr_monoton`):** Ohne Begünstigung macht ein höherer Wert die Gebühr nie
+  kleiner.
 
 **Annahme:** Der Prozentsatz wird ganzzahlig berechnet (Cent mal 11 durch 1000); Beträge mit Rest
 werden im Modell abgerundet. Wie das Gesetz rundet, ist nicht modelliert; die Beispiele gehen ohne
@@ -122,9 +124,11 @@ def pfandrecht (wert : Nat) : Nat := wert * 12 / 1000
     (Cent). -/
 def rangordnungVerpfaendung (wert : Nat) : Nat := wert * 6 / 1000
 
-/-- Befund (§ 26a Abs 1): Bei begünstigtem Erwerb ist die Bemessungsgrundlage nie höher als der
-    Wert. -/
-theorem beguenstigt_nie_teurer (wert ew : Nat) (b : Bool) : bemessung wert ew b ≤ wert := by
+/-- Befund (§ 26a Abs 1): Die Bemessungsgrundlage ist nie höher als der Wert, und bei begünstigtem
+    Erwerb höchstens 30 Prozent des Werts (im Modell auf ganze Cent abgerundet). -/
+theorem beguenstigt_nie_teurer (wert ew : Nat) (b : Bool) :
+    bemessung wert ew b ≤ wert ∧ bemessung wert ew true ≤ wert * 30 / 100 := by
+  refine ⟨?_, Nat.min_le_right _ _⟩
   unfold bemessung
   split
   · have : wert * 30 / 100 ≤ wert := by omega
@@ -138,8 +142,9 @@ theorem eigentumsgebuehr_monoton (w1 w2 : Nat) (h : w1 ≤ w2) :
   omega
 
 /-- Befund (Tarifpost 9 lit b Z 1 gegen Z 4): Bei gleichem Wert kostet die Eintragung des
-    Pfandrechts nie weniger als die des Eigentums. -/
-theorem pfandrecht_teurer_als_eigentum (w : Nat) : eigentum w ≤ pfandrecht w := by
+    Pfandrechts nie weniger als die des Eigentums, ab einem Wert von 1 000 Cent (10 Euro) echt mehr. -/
+theorem pfandrecht_teurer_als_eigentum (w : Nat) :
+    eigentum w ≤ pfandrecht w ∧ (1000 ≤ w → eigentum w < pfandrecht w) := by
   simp only [eigentum, pfandrecht]
   omega
 

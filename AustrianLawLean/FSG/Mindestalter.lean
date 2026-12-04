@@ -141,10 +141,11 @@ theorem mit_24_alle_klassen (k : Klasse) (a : Ausnahmen) : alterGenuegt k 24 a =
   simp only [alterGenuegt, decide_eq_true_eq]
   cases k <;> simp [mindestalter] <;> split <;> omega
 
-/-- Auch ohne Ausnahmen gibt es Klassen, die erst nach der Volljährigkeit (mit 20, 21 oder 24)
-    erreichbar sind. -/
+/-- Es gibt Klassen, die erst nach der Volljährigkeit erreichbar sind: ohne Ausnahmen C mit 21, D und
+    A mit 24; Klasse A mit zweijährigem Vorbesitz der Klasse A2 mit 20. -/
 theorem ueber_volljaehrigkeit :
     mindestalter .A { vorbesitzA2ZweiJahre := true } = 20 ∧
+    mindestalter .A standard = 24 ∧
     mindestalter .C standard = 21 ∧
     mindestalter .D standard = 24 := by
   decide

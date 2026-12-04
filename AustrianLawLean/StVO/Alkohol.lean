@@ -71,9 +71,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Strafrahmen gestaffelt (`strafrahmen_gestaffelt`):** Untergrenzen 300 < 800 < 1200 < 1600 Euro,
   Obergrenzen 3700 = 3700 < 4400 < 5900 Euro. § 37a FSG und § 99 Abs 1b StVO haben dieselbe
   Obergrenze.
-* **0,1 ‰ in der Probezeit ist „nur“ Nachschulung (`probezeit_0_3_promille`):** Mit 0,3 ‰ (ohne
-  Beeinträchtigung) wird ein Probeführerscheinbesitzer nach § 4 Abs 7 Satz 3 FSG nicht bestraft,
-  sondern zur Nachschulung geschickt; ab 0,5 ‰ kommt die Geldstrafe nach § 37a FSG dazu.
+* **Mehr als 0,1 ‰ in der Probezeit ist „nur“ Nachschulung (`probezeit_0_3_promille`):** Mit 0,3 ‰
+  (ohne Beeinträchtigung) wird ein Probeführerscheinbesitzer nach § 4 Abs 7 Satz 3 FSG nicht
+  bestraft, sondern zur Nachschulung geschickt; ab 0,5 ‰ kommt die Geldstrafe nach § 37a FSG dazu.
+  Genau 0,1 ‰ ist noch kein Verstoß („nicht mehr als 0,1 g/l“).
 * **Wiederholung verschärft (`wiederholung_nie_kuerzer`):** Mit einer Vortat nach § 99 Abs 1 bis 1b
   StVO innerhalb von fünf Jahren ist die Mindestdauer der Entziehung nach § 26 FSG nie kürzer als
   beim ersten Mal (für dieselbe neue Tat und dieselben Begleitumstände). Gilt nur, soweit beide Fälle
@@ -297,7 +298,8 @@ theorem probezeit_0_3_promille :
   decide
 
 set_option synthInstance.maxSize 1024 in
-/-- Hilfssatz: Werden Schwellen nur zusätzlich erreicht, steigt der Rang nie. -/
+/-- Hilfssatz: Werden Schwellen nur zusätzlich erreicht, sinkt der Rang nie (er steigt oder bleibt
+    gleich). -/
 private theorem stufeAus_monoton : ∀ a b c d e a' b' c' d' e' s k g : Bool,
     (a = true → a' = true) → (b = true → b' = true) → (c = true → c' = true) →
     (d = true → d' = true) → (e = true → e' = true) →

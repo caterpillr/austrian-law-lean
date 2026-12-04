@@ -74,9 +74,12 @@ Abgefragt: OGH zu § 5 EFZG (9 Treffer am 4. 12. 2026).
 * **Der Anspruch läuft nur ab (`anspruch_nimmt_nicht_zu`):** Im Lauf eines Krankenstands wird der
   Anspruch nie wieder höher (voll, dann halb, dann keiner). Wiederholte Krankenstände im selben
   Arbeitsjahr verbrauchen denselben Vorrat (§ 2 Abs 4; `wiederholt_verbraucht_vorrat`).
-* **Arbeitsunfall (`unfall_nie_weniger_unter_25`):** Unter 25 Dienstjahren dauert der Anspruch bei
-  Arbeitsunfall oder Berufskrankheit nie kürzer als bei einer gewöhnlichen Krankheit; ab dem 25.
-  Dienstjahr ist es umgekehrt (12 gegen 10 Wochen).
+* **Arbeitsunfall (`unfall_nie_weniger_unter_25`, `krankheit_laenger_ab_25`,
+  `krankheit_insgesamt_laenger`):** Unter 25 Dienstjahren dauert der Anspruch auf **volles** Entgelt
+  bei Arbeitsunfall oder Berufskrankheit nie kürzer als bei einer gewöhnlichen Krankheit; ab dem 25.
+  Dienstjahr ist es umgekehrt (12 gegen 10 Wochen). Rechnet man die vier Wochen mit halbem Entgelt
+  dazu, die das Modell nur bei Krankheit ansetzt (siehe Annahmen), dauert der gesamte Anspruch bei
+  Krankheit immer länger (bei 0 Dienstjahren 6 + 4 = 10 gegen 8 Wochen).
 * **Kündigung im Krankenstand (`kuendigung_im_krankenstand_bleibt`):** Wird der Arbeitnehmer
   während des Krankenstands gekündigt, entlassen oder tritt er mit Verschulden des Arbeitgebers
   aus, bleibt der Anspruch über das Ende hinaus bestehen. Das Gesetz sagt in § 5 nicht, was bei
@@ -249,16 +252,33 @@ theorem volleWochen_staffel :
     volleWochenKrankheit 15 = 10 ∧ volleWochenKrankheit 24 = 10 ∧ volleWochenKrankheit 25 = 12 := by
   decide
 
-/-- Befund (§ 2 Abs 1 und 5): Unter 25 Dienstjahren dauert der Anspruch bei Arbeitsunfall nie
-    kürzer als bei Krankheit. Ab 25 Jahren ist es umgekehrt (12 gegen 10 Wochen). -/
+/-- Befund (§ 2 Abs 1 und 5): Unter 25 Dienstjahren dauert der Anspruch auf **volles** Entgelt bei
+    Arbeitsunfall nie kürzer als bei Krankheit. Ab 25 Jahren ist es umgekehrt (12 gegen 10 Wochen,
+    `krankheit_laenger_ab_25`). Die Wochen mit halbem Entgelt sind hier nicht mitgezählt (siehe
+    `krankheit_insgesamt_laenger`). -/
 theorem unfall_nie_weniger_unter_25 (dj : Nat) (h : dj < 25) :
     volleWochenKrankheit dj ≤ volleWochenUnfall dj := by
   unfold volleWochenKrankheit volleWochenUnfall
   repeat' split
   all_goals omega
 
-/-- Gegenstück: Ab 25 Dienstjahren ist die Krankheitsdauer länger. -/
-theorem krankheit_laenger_ab_25 : volleWochenUnfall 25 < volleWochenKrankheit 25 := by decide
+/-- Gegenstück: Ab 25 Dienstjahren ist die Dauer des vollen Entgelts bei Krankheit länger
+    (12 gegen 10 Wochen). -/
+theorem krankheit_laenger_ab_25 (dj : Nat) (h : 25 ≤ dj) :
+    volleWochenUnfall dj < volleWochenKrankheit dj := by
+  unfold volleWochenKrankheit volleWochenUnfall
+  repeat' split
+  all_goals omega
+
+/-- Befund: Mit den Wochen halben Entgelts (§ 2 Abs 1 Satz 3, im Modell nur bei Krankheit) dauert
+    der gesamte Anspruch bei Krankheit bei jeder Zahl von Dienstjahren länger als bei Arbeitsunfall
+    oder Berufskrankheit. -/
+theorem krankheit_insgesamt_laenger (dj : Nat) :
+    volleWochen .arbeitsunfallOderBerufskrankheit dj + halbeWochen .arbeitsunfallOderBerufskrankheit
+      < volleWochen .krankheit dj + halbeWochen .krankheit := by
+  simp only [volleWochen, halbeWochen, volleWochenKrankheit, volleWochenUnfall]
+  repeat' split
+  all_goals omega
 
 /-- Befund: Im Lauf eines Krankenstands wird der Anspruch nie wieder höher: voll, dann halb, dann
     keiner. -/

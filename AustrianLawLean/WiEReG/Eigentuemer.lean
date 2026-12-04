@@ -19,7 +19,9 @@ Zitate:
   Rechtsträger, die von derselben natürlichen Person oder denselben natürlichen Personen direkt oder
   indirekt kontrolliert werden, insgesamt einen Anteil von Aktien oder Stimmrechten von mehr als 25 vH
   oder eine Beteiligung von mehr als 25 vH an der Gesellschaft halten, so ist diese natürliche Person
-  oder sind diese natürlichen Personen wirtschaftliche Eigentümer.“
+  oder sind diese natürlichen Personen wirtschaftliche Eigentümer. Ein von der oder den vorgenannten
+  natürlichen Personen direkt gehaltener Anteil an Aktien oder Stimmrechten oder eine direkt gehaltene
+  Beteiligung ist jeweils hinzuzurechnen.“
 * **§ 2 Z 1 lit a (Kontrolle):** „Kontrolle liegt bei einem Aktienanteil von 50 vH zuzüglich einer
   Aktie oder einer Beteiligung von mehr als 50 vH, direkt oder indirekt gehalten, vor.“
 * **§ 2 Z 1 lit b WiEReG:** „die natürlichen Personen, die der obersten Führungsebene der Gesellschaft
@@ -46,11 +48,13 @@ Keine.
   genau 25 % nicht.
 * **Vier mal 25 % ergeben keinen wirtschaftlichen Eigentümer nach Anteilen
   (`vier_mal_25_niemand`):** Dann greift der Auffangtatbestand: die oberste Führungsebene
-  (§ 2 Z 1 lit b), das sind die Geschäftsführerinnen. Zwei mal 50 % sind beide wirtschaftliche Eigentümer
-  und zugleich Kontrolle ausübende (`zwei_mal_50_beide`: 50 % sind nicht mehr als 50 %, aber mehr als 25 %).
+  (§ 2 Z 1 lit b), das sind die Geschäftsführerinnen. Zwei mal 50 % sind beide wirtschaftliche Eigentümer,
+  weil 50 % mehr als 25 % sind; Kontrolle übt aber keine von beiden aus, denn 50 % sind nicht „mehr als
+  50 vH“ (`zwei_mal_50_beide`, `grenze_25_prozent`).
 * **Indirekt über eine Holding (`holding_beispiel`):** Hält eine Holding 40 % und gehört sie zu mehr
   als der Hälfte einer Person, ist diese wirtschaftliche Eigentümerin der GmbH; mehrere von ihr
-  kontrollierte Rechtsträger werden zusammengezählt.
+  kontrollierte Rechtsträger werden zusammengezählt, und ihr direkt gehaltener Anteil wird
+  hinzugerechnet (15 % direkt und 15 % über eine kontrollierte Holding genügen).
 * **Mehr Anteil macht nie weniger wirtschaftlich (`direkt_monoton`).**
 
 **Annahmen:** Anteile als ganze Zahlen (Anteil am Stammkapital oder an den Stimmen, mit Gesamtgröße),
@@ -60,10 +64,9 @@ und 3) ist ein Parameter (`andereKontrolle`). Die Meldefrist rechnet mit 28 Tage
 
 ## Nicht modelliert
 
-* Mehrstufige Beteiligungsketten über mehr als eine Ebene (eine Ebene reicht für das Modell), die
-  Zurechnung eines direkt gehaltenen Anteils zum indirekten Anteil (§ 2 Z 1 lit a sublit bb Satz 3,
-  im Modell nur als Summe; der direkte Anteil allein genügt bereits oder nicht), Treuhand
-  (§ 2a), Trusts und Stiftungen (§ 2 Z 2, 3).
+* Mehrstufige Beteiligungsketten über mehr als eine Ebene (eine Ebene reicht für das Modell), oberste
+  Rechtsträger (§ 2 Z 1 lit a sublit bb Satz 4 und 5), Treuhand (§ 2a), Trusts und Stiftungen
+  (§ 2 Z 2, 3).
 * Befreiungen von der Meldepflicht (§ 6), Compliance-Package (§ 5a), jährliche Überprüfung (§ 3 Abs 3),
   Sanktionen (§ 15), Einsichtnahme (§ 10 ff), der Inhalt der Meldung (Name, Geburtsdatum usw.).
 * Die Fassung ab 10. Juli 2027 (das RIS führt die jetzige Fassung nur bis 9. Juli 2027).
@@ -107,12 +110,14 @@ def personen : List Eigner → List Nat
   | .rechtstraeger k _ :: es => (match k with | some q => [q] | none => []) ++ personen es
 
 /-- § 2 Z 1 lit a sublit aa und bb: Die Person `p` ist wirtschaftliche Eigentümerin, wenn sie direkt mehr
-    als 25 % hält, oder wenn die von ihr kontrollierten Rechtsträger zusammen mehr als 25 % halten,
-    oder wenn sie auf andere Weise kontrolliert (`andereKontrolle`, Parameter). -/
+    als 25 % hält (sublit aa), wenn die von ihr kontrollierten Rechtsträger zusammen mehr als 25 %
+    halten (sublit bb Satz 1 und 2), wenn beides zusammen mehr als 25 % ergibt (sublit bb Satz 3: der
+    direkt gehaltene Anteil „ist jeweils hinzuzurechnen“), oder wenn sie auf andere Weise
+    kontrolliert (`andereKontrolle`, Parameter). Weil beide Anteile nicht negativ sind, deckt die
+    Summe alle drei Fälle ab (`direkt_genuegt`, `indirekt_genuegt`). -/
 def istWirtschaftlicherEigentuemer (gesamt : Nat) (es : List Eigner) (andereKontrolle : List Nat)
     (p : Nat) : Bool :=
-  mehrAlsViertel (direkterAnteil p es) gesamt ||
-  mehrAlsViertel (kontrollierterAnteil p es) gesamt ||
+  mehrAlsViertel (direkterAnteil p es + kontrollierterAnteil p es) gesamt ||
   decide (p ∈ andereKontrolle)
 
 /-- Ergebnis der Feststellung. -/
@@ -156,18 +161,42 @@ theorem vier_mal_25_niemand :
     feststellung 10000 [.person 1 2500, .person 2 2500, .person 3 2500, .person 4 2500] [] =
       .obersteFuehrungsebene := by decide
 
-/-- Befund: Zwei Gesellschafterinnen mit je 50 % sind beide wirtschaftliche Eigentümerinnen. -/
+/-- Befund: Zwei Gesellschafterinnen mit je 50 % sind beide wirtschaftliche Eigentümerinnen; Kontrolle
+    („mehr als 50 vH“) übt keine von beiden aus. -/
 theorem zwei_mal_50_beide :
-    feststellung 10000 [.person 1 5000, .person 2 5000] [] = .eigentuemer [1, 2] := by decide
+    feststellung 10000 [.person 1 5000, .person 2 5000] [] = .eigentuemer [1, 2] ∧
+    kontrolle 5000 10000 = false := by decide
 
-/-- Beispiel: Eine Holding hält 40 %, Person 7 kontrolliert die Holding; Person 8 hält 20 % direkt.
-    Wirtschaftliche Eigentümerin ist nur Person 7. Zwei Holdings mit je 15 %, beide von Person 9
-    kontrolliert, ergeben zusammen 30 %: Person 9 ist wirtschaftliche Eigentümerin. -/
+/-- Beispiel: Eine Holding hält 40 %, Person 7 kontrolliert die Holding; Person 8 hält 20 % direkt,
+    Person 10 hält 40 % direkt. Wirtschaftliche Eigentümer sind Person 7 (indirekt) und Person 10
+    (direkt), nicht Person 8. Zwei Holdings mit je 15 %, beide von Person 9 kontrolliert, ergeben
+    zusammen 30 %: Person 9 ist wirtschaftliche Eigentümerin (neben Person 10 mit 70 %). Hält
+    Person 11 15 % direkt und 15 % über eine von ihr kontrollierte Holding, wird der direkte Anteil
+    hinzugerechnet (sublit bb Satz 3): zusammen 30 %, also wirtschaftliche Eigentümerin. -/
 theorem holding_beispiel :
     feststellung 10000 [.rechtstraeger (some 7) 4000, .person 8 2000, .person 10 4000] [] =
       .eigentuemer [7, 10] ∧
     feststellung 10000 [.rechtstraeger (some 9) 1500, .rechtstraeger (some 9) 1500,
-      .person 10 7000] [] = .eigentuemer [9, 10] := by decide
+      .person 10 7000] [] = .eigentuemer [9, 10] ∧
+    feststellung 10000 [.person 11 1500, .rechtstraeger (some 11) 1500, .person 12 7000] [] =
+      .eigentuemer [11, 12] := by decide
+
+/-- § 2 Z 1 lit a sublit aa: Ein direkter Anteil von mehr als 25 % genügt allein. -/
+theorem direkt_genuegt (gesamt : Nat) (es : List Eigner) (ak : List Nat) (p : Nat)
+    (h : mehrAlsViertel (direkterAnteil p es) gesamt = true) :
+    istWirtschaftlicherEigentuemer gesamt es ak p = true := by
+  simp only [istWirtschaftlicherEigentuemer, mehrAlsViertel, decide_eq_true_eq, Bool.or_eq_true]
+    at h ⊢
+  left; omega
+
+/-- § 2 Z 1 lit a sublit bb Satz 1 und 2: Kontrollierte Rechtsträger mit zusammen mehr als 25 %
+    genügen allein. -/
+theorem indirekt_genuegt (gesamt : Nat) (es : List Eigner) (ak : List Nat) (p : Nat)
+    (h : mehrAlsViertel (kontrollierterAnteil p es) gesamt = true) :
+    istWirtschaftlicherEigentuemer gesamt es ak p = true := by
+  simp only [istWirtschaftlicherEigentuemer, mehrAlsViertel, decide_eq_true_eq, Bool.or_eq_true]
+    at h ⊢
+  left; omega
 
 /-- Befund: Wer direkt mehr als 25 % hält, ist wirtschaftlicher Eigentümer; mit größerem Anteil
     bleibt er es. -/

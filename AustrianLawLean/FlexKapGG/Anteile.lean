@@ -94,7 +94,8 @@ Keine eigene.
   genügt bei der FlexCo für schriftliche Beschlüsse, dass alle teilnehmen können; die
   Einverständnisgrenze des § 34 Abs 1 GmbHG fällt weg, die Textform genügt für die Stimmabgabe.
 * **Mitverkaufsrecht (`mitverkauf_preis_nie_unter_neupreis`):** Der anzubietende Preis ist nie
-  niedriger als der neue Kaufpreis; waren frühere Preise höher, ist es der volumengewichtete
+  niedriger als der neue Kaufpreis (im Modell vorausgesetzt: Beim neuen Verkauf werden überhaupt
+  Anteile verkauft, Volumen größer null); waren frühere Preise höher, ist es der volumengewichtete
   Durchschnitt.
 
 **Annahmen:** Das Stammkapital im Sinn der 25-%-Grenze umfasst auch die Stammeinlagen der
@@ -297,7 +298,7 @@ private theorem summeVP_ge (q : Nat) :
     omega
 
 /-- Befund (§ 10 Abs 2): Den Unternehmenswert-Beteiligten ist nie weniger als der neue Kaufpreis
-    anzubieten (bei positivem Gesamtvolumen). -/
+    anzubieten, sofern beim neuen Verkauf ein positives Volumen verkauft wird (`0 < neu.volumen`). -/
 theorem mitverkauf_preis_nie_unter_neupreis (neu : Verkauf) (frueher : List Verkauf)
     (hv : 0 < neu.volumen) : neu.preis ≤ angebotspreis neu frueher := by
   unfold angebotspreis

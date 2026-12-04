@@ -189,7 +189,8 @@ theorem nachschulung_verdraengt_massnahme (r : Register) (d : NeuesDelikt)
   simp [folge, folgeAus, h14, h15, hz, hn]
 
 set_option synthInstance.maxSize 1024 in
-/-- Hilfssatz: Werden Bedingungen nur zusätzlich erfüllt, steigt der Rang nie. -/
+/-- Hilfssatz: Werden Bedingungen nur zusätzlich erfüllt, sinkt der Rang nie (er steigt oder bleibt
+    gleich). -/
 private theorem folgeAus_monoton : ∀ a b c d a' d' e : Bool,
     (a = true → a' = true) → (d = true → d' = true) →
     (folgeAus a b c d e).rang ≤ (folgeAus a' b c d' e).rang := by

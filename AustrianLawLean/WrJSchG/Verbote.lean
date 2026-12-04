@@ -197,7 +197,9 @@ def Medium.abgabeErlaubt (m : Medium) (alter : Nat) (gewerblich : Bool) : Bool :
     (!m.gefaehrdend &&
       (!(gewerblich && m.computerspiel) || m.lehrprogramm || pegiErlaubt m.pegi alter))
 
-/-- Ein Spiel mit PEGI 18 darf gewerblich nie an junge Menschen abgegeben werden. -/
+/-- Ein Spiel mit PEGI 18 darf gewerblich nie an junge Menschen abgegeben werden, sofern es nicht als
+    Informations-, Instruktions- oder Lehrprogramm gekennzeichnet ist (solche Programme nimmt § 10
+    Abs 3 von der PEGI-Pflicht aus). -/
 theorem pegi18_nie_gewerblich (m : Medium) (alter : Nat) (hc : m.computerspiel = true)
     (hp : m.pegi = some 18) (hl : m.lehrprogramm = false) (hj : jung alter = true) :
     m.abgabeErlaubt alter true = false := by

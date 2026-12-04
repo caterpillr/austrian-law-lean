@@ -227,17 +227,38 @@ theorem entwurf_gewinn_und_auslandssitz :
     zulaessig entwurf = false := by
   decide
 
+/-- Fehlt in den Statuten der Pflichtpunkt `p` des § 3 Abs 2 VerG? -/
+def fehlt (s : Statuten) : Pflichtpunkt → Bool
+  | .name => s.name.isNone
+  | .sitz => s.sitz.isNone
+  | .zweck => s.zweck.isNone
+  | .taetigkeitenUndMittel => s.taetigkeitenUndMittel.isNone
+  | .mitgliedschaft => s.mitgliedschaft.isNone
+  | .rechteUndPflichten => s.rechteUndPflichten.isNone
+  | .organe => s.organe.isNone
+  | .bestellungUndFunktionsdauer => s.bestellungUndFunktionsdauer.isNone
+  | .beschlussfassung => s.beschlussfassung.isNone
+  | .schlichtung => s.schlichtung.isNone
+  | .aufloesungUndVermoegensverwertung => s.aufloesungUndVermoegensverwertung.isNone
+
 /-- **Frage:** Allgemeiner Satz: Kann man die Musterstatuten durch Weglassen des Namens, Sitzes,
     Zwecks oder der Schlichtung in irgendeiner Kombination noch „retten“?
-    **Antwort:** Nein — fehlt auch nur einer der Pflichtpunkte des § 3 Abs 2 VerG, ist jeder beliebige
-    Statutenentwurf unzulässig. -/
-theorem fehlender_name_nie_zulaessig (s : Statuten) (h : s.name = none) :
-    zulaessig s = false := by
-  have hm : Mangel.fehltPflichtinhalt .name ∈ pruefe s := by
-    simp [pruefe, vollstaendigkeitsMaengel, wenn, h]
+    **Antwort:** Nein — fehlt auch nur einer der elf Pflichtpunkte des § 3 Abs 2 VerG, meldet die
+    Prüfung genau diesen Mangel, und jeder beliebige Statutenentwurf ist unzulässig. -/
+theorem fehlender_pflichtpunkt_nie_zulaessig (s : Statuten) (p : Pflichtpunkt)
+    (h : fehlt s p = true) :
+    Mangel.fehltPflichtinhalt p ∈ pruefe s ∧ zulaessig s = false := by
+  have hm : Mangel.fehltPflichtinhalt p ∈ pruefe s := by
+    cases p <;> simp_all [fehlt, pruefe, vollstaendigkeitsMaengel, wenn]
+  refine ⟨hm, ?_⟩
   unfold zulaessig
   cases hp : pruefe s with
   | nil => rw [hp] at hm; contradiction
   | cons _ _ => rfl
+
+/-- Sonderfall von `fehlender_pflichtpunkt_nie_zulaessig`: ohne Vereinsnamen nie zulässig. -/
+theorem fehlender_name_nie_zulaessig (s : Statuten) (h : s.name = none) :
+    zulaessig s = false :=
+  (fehlender_pflichtpunkt_nie_zulaessig s .name (by simp [fehlt, h])).2
 
 end AustrianLawLean.Pruefungen.Vereinsstatuten

@@ -227,7 +227,7 @@ def betraege2027 : Betraege where
   svPensionMax := 740
 
 /-- Befund: Alle 22 Absetzbeträge und Einkommensgrenzen in § 3 der Inflationsanpassungsverordnung
-    2027 folgen exakt aus der Rechenvorschrift in § 2 (`Tarif.anheben2027`: +2,2666 %, auf volle
+    2027 folgen exakt aus der Rechenvorschrift in § 2 (`Tarif.anheben2027`: +2,2666 % periodisch, auf volle
     Euro aufgerundet). -/
 theorem betraege2027_nach_verordnung :
     betraege2027.avab1 = Tarif.anheben2027 betraege2026.avab1 ∧
@@ -474,11 +474,17 @@ theorem uab_teilzahlung_beispiel :
 /-! ## Verkehrsabsetzbetrag (§ 33 Abs 5) und Pensionistenabsetzbetrag (§ 33 Abs 6) -/
 
 /-- Gleichmäßiges lineares Einschleifen zwischen `unter` und `ober` von `hoch` hinunter auf `niedrig`
-    (alle Werte in Cent, abgerundet auf ganze Cent). -/
+    (§ 33 Abs 5 Z 2 und 3, Abs 6 Z 2 und 3: „gleichmäßig einschleifend“; alle Werte in Cent).
+    Die `Nat`-Division rundet den **Abzug** ab; der Absetzbetrag selbst wird dadurch auf ganze Cent
+    **aufgerundet** (z. B. `einschleifen 100 0 0 3 1 = 67` statt 66,67 abgerundet 66). § 33 regelt
+    die Rundung nicht; das Modell rundet zugunsten des Steuerpflichtigen. -/
 def einschleifen (hoch niedrig unter ober x : Nat) : Nat :=
   if x ≤ unter then hoch
   else if ober ≤ x then niedrig
   else hoch - (hoch - niedrig) * (x - unter) / (ober - unter)
+
+/-- Rundungsrichtung: Ein Drittel des Weges von 100 Cent auf 0 ergibt 67 Cent (aufgerundet). -/
+example : einschleifen 100 0 0 3 1 = 67 := by decide
 
 theorem einschleifen_unten (hoch niedrig unter ober x : Nat) (h : x ≤ unter) :
     einschleifen hoch niedrig unter ober x = hoch := by

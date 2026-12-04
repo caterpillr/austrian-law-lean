@@ -169,10 +169,12 @@ def abgemeldet (schulpflichtig mittlereOderHoehere : Bool) (f : Fehlzeit) : Bool
 theorem schulpflichtige_nie_abgemeldet (m : Bool) (f : Fehlzeit) : abgemeldet true m f = false := by
   simp [abgemeldet]
 
-/-- Befund: Eine Rechtfertigung oder eine rechtzeitige Mitteilung verhindert die Abmeldung. -/
-theorem mitteilung_verhindert_abmeldung (s m : Bool) (f : Fehlzeit) (h : f.mitteilungBinnenWoche = true) :
+/-- Befund: Eine Rechtfertigung oder eine rechtzeitige Mitteilung verhindert die Abmeldung, jede für
+    sich allein. -/
+theorem mitteilung_verhindert_abmeldung (s m : Bool) (f : Fehlzeit)
+    (h : f.gerechtfertigt = true ∨ f.mitteilungBinnenWoche = true) :
     abgemeldet s m f = false := by
-  simp [abgemeldet, h]
+  rcases h with h | h <;> simp [abgemeldet, h]
 
 /-- § 45 Abs 5 Satz 2: Voraussetzungen für die Wiederaufnahme: Das Fernbleiben wird nachträglich
     gerechtfertigt und die Unterlassung der Mitteilung beruht auf rücksichtswürdigen Gründen. Die

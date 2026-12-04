@@ -96,7 +96,8 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 * **Urlaub ist kein Rechtfertigungsgrund (`urlaub_braucht_erlaubnis`):** Ohne Verhinderung nach § 9
   Abs 3 ist ein Fernbleiben nur mit Erlaubnis zulässig. Für eine Woche vor den Ferien braucht es die
   Erlaubnis des Schulleiters (`woche_vor_den_ferien`); der Klassenvorstand allein reicht nur für einen
-  Tag (`schulleiter_vor_klassenvorstand`). Ob ein „begründeter Anlass“ vorliegt, entscheidet das
+  Tag (`klassenvorstand_nur_ein_tag`), und was er erlauben darf, darf auch der Schulleiter
+  (`schulleiter_vor_klassenvorstand`). Ob ein „begründeter Anlass“ vorliegt, entscheidet das
   Organ; die Entscheidung ist durch Widerspruch nicht anfechtbar.
 * **Arbeit im Haushalt rechtfertigt nie (`arbeit_rechtfertigt_nie`)** (§ 9 Abs 4).
 * **Häuslicher Unterricht (`haeuslich_lage`, `jeder_untersagungsgrund_wirkt`):** Jeder der sechs
@@ -336,6 +337,19 @@ theorem schulleiter_vor_klassenvorstand (f : Fernbleiben)
     generalize erforderlichesOrgan f.schultage = o at hz ⊢
     cases o <;> simp [Organ.rang] at hz ⊢
 
+/-- Befund (§ 9 Abs 6): Ohne Verhinderungsgrund reicht die Erlaubnis des Klassenvorstands genau für
+    ein Fernbleiben von höchstens einem Schultag. -/
+theorem klassenvorstand_nur_ein_tag (f : Fernbleiben) (hv : f.verhinderung = none)
+    (h : f.erlaubnis = some .klassenvorstand) : zulaessig f = true ↔ f.schultage ≤ 1 := by
+  simp only [zulaessig, hv, h, Bool.false_or, erforderlichesOrgan]
+  constructor
+  · intro hz
+    by_cases h1 : f.schultage ≤ 1
+    · exact h1
+    · by_cases h5 : f.schultage ≤ 5 <;> simp [h1, h5, Organ.rang] at hz
+  · intro h1
+    simp [h1, Organ.rang]
+
 /-- Beispiele für alle Ausgänge: Krankheit ist ohne Erlaubnis zulässig, Arbeit nicht; eine Woche
     Urlaub vor den Ferien nur mit Erlaubnis des Schulleiters, nicht mit der des Klassenvorstands; zwei
     Wochen nur mit der Schulbehörde. -/
@@ -479,9 +493,10 @@ def anzeige (ungerechtfertigteTage : Nat) (massnahmenGesetzt : Bool) : Anzeige :
   else if ungerechtfertigteTage > 3 then .jedenfalls
   else .jeNachSchwere
 
-/-- Befund: Mehr als drei ungerechtfertigte Tage nach Maßnahmen sind jedenfalls anzuzeigen; jeder
-    weitere Tag ändert daran nichts. -/
-theorem jedenfalls_bleibt (t : Nat) (h : t > 3) : anzeige (t + 1) true = .jedenfalls := by
+/-- Befund: Nach Maßnahmen sind mehr als drei, also ab vier ungerechtfertigte Tage jedenfalls
+    anzuzeigen, gleich wie viele es darüber hinaus sind; bei drei Tagen kommt es auf die Schwere an
+    (`anzeige_beispiele`). -/
+theorem jedenfalls_bleibt (t : Nat) (h : 4 ≤ t) : anzeige t true = .jedenfalls := by
   simp [anzeige]; omega
 
 /-- Beispiele für alle drei Ausgänge. -/

@@ -761,13 +761,32 @@ theorem erbrecht_halbgeschwister_drei_viertel_zu_ein_viertel :
 /-- **Frage:** Haben Eltern oder langjährige Lebensgefährten einen Pflichtteil — und kann die Summe
     aller Pflichtteile zusammen jemals mehr als die Hälfte der Verlassenschaft ausmachen?
     **Antwort:** Nein zu beidem. Nach § 757 ABGB sind nur Nachkommen sowie Ehegatte oder
-    eingetragener Partner pflichtteilsberechtigt (weder Eltern noch Lebensgefährten); und weil jeder
+    eingetragener Partner pflichtteilsberechtigt: Ein Lebensgefährte erhält in keinem Erbfall einen
+    Pflichtteil, und gibt es keine Nachkommen, erhält kein Verwandter (also auch kein Elternteil) einen
+    (gibt es Nachkommen, erben die Eltern nach §§ 730, 732 ABGB schon gesetzlich nicht). Weil jeder
     Pflichtteil die Hälfte der gesetzlichen Erbquote beträgt (§ 759 ABGB), bleibt in jedem Erbfall
     mindestens die Hälfte der Verlassenschaft testierfrei. -/
 theorem erbrecht_pflichtteil_grenze_und_eltern (f : ABGB.Erbrecht.Erbfall) :
     (ABGB.Erbrecht.Quote.summe ((ABGB.Erbrecht.basisPflichtteile f).map Prod.snd)).le
-      ABGB.Erbrecht.Quote.halb :=
-  ABGB.Erbrecht.pflichtteile_summe_hoechstens_halb f
+      ABGB.Erbrecht.Quote.halb ∧
+    (∀ q, (ABGB.Erbrecht.Erbe.lebensgefaehrte, q) ∉ ABGB.Erbrecht.basisPflichtteile f) ∧
+    (ABGB.Erbrecht.Stamm.hatErbenListe f.ersteLinie = false →
+      ∀ id q, (ABGB.Erbrecht.Erbe.verwandter id, q) ∉ ABGB.Erbrecht.basisPflichtteile f) := by
+  refine ⟨ABGB.Erbrecht.pflichtteile_summe_hoechstens_halb f, ?_, ?_⟩
+  · intro q
+    simp only [ABGB.Erbrecht.basisPflichtteile, List.mem_map, List.mem_filter, not_exists, not_and]
+    intro x hx he
+    simp only [Prod.mk.injEq] at he
+    have hb := hx.2
+    rw [he.1] at hb
+    simp [ABGB.Erbrecht.istAbstraktPflichtteilsberechtigt] at hb
+  · intro h id q
+    simp only [ABGB.Erbrecht.basisPflichtteile, List.mem_map, List.mem_filter, not_exists, not_and]
+    intro x hx he
+    simp only [Prod.mk.injEq] at he
+    have hb := hx.2
+    rw [he.1, h] at hb
+    simp [ABGB.Erbrecht.istAbstraktPflichtteilsberechtigt] at hb
 
 /-- **Frage:** Ein Vater hinterlässt Ehefrau und zwei Kinder. Macht es für den Pflichtteil von Kind B
     einen Unterschied, ob Kind A auf seinen Pflichtteil verzichtet oder ob Kind A kinderlos enterbt
@@ -821,11 +840,14 @@ theorem erbrecht_verzeihung_enterbung_vs_erbunwuerdigkeit :
       { grund := .schweresSeelischesLeid770Z4, letztwilligeVerfuegungFormgueltig := true,
         grundUrsaechlich772Abs2 := true, widerrufen773Abs1 := false, verziehen := true,
         widerrufUnmoeglichWegenTestierunfaehigkeit := false }
-    ABGB.Erbunwuerdigkeit.pruefeEnterbung e = .wirksamEnterbt770 ∧
+    (ABGB.Erbunwuerdigkeit.pruefeEnterbung e = .wirksamEnterbt770 ∧
     ABGB.Erbunwuerdigkeit.pruefeEnterbung
       { e with widerrufUnmoeglichWegenTestierunfaehigkeit := true } =
-      .unwirksamVerzeihungBeiTestierunfaehigkeit773Abs2 :=
-  ABGB.Erbunwuerdigkeit.verzeihung_enterbung_testierfaehig_vs_unfaehig
+      .unwirksamVerzeihungBeiTestierunfaehigkeit773Abs2) ∧
+    ∀ s : ABGB.Erbunwuerdigkeit.ErbunwuerdigkeitSachverhalt, s.verziehen = true →
+      ABGB.Erbunwuerdigkeit.istErbunwuerdig (ABGB.Erbunwuerdigkeit.pruefeErbunwuerdigkeit s) = false :=
+  ⟨ABGB.Erbunwuerdigkeit.verzeihung_enterbung_testierfaehig_vs_unfaehig,
+   ABGB.Erbunwuerdigkeit.verzeihung_heilt_erbunwuerdigkeit_immer⟩
 
 /-- **Frage:** Ein Sohn wird wegen einer schweren Straftat gegen seinen Vater erbunwürdig
     (§ 539 ABGB), lebt aber beim Tod des Vaters noch. Gehen seine eigenen Kinder (die Enkel) leer aus?

@@ -41,11 +41,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Zwischen 14 und 17 (mündige Minderjährige) ist Testieren möglich, aber streng formgebunden: kein
   eigenhändiges und kein gewöhnliches fremdhändiges Testament, sondern nur mündlich vor einem Notar
   (mit Protokollierung der Prüfung, RS0021949) oder als Nottestament nach § 584
-  (`muendig_minderjaehrig_nur_notar_oder_notfall`, `ohne_protokoll_ungueltig`).
+  (`muendig_minderjaehrig_kein_privattestament`, `muendig_minderjaehrig_moeglich`,
+  `ohne_protokoll_ungueltig`).
 * In der geltenden Fassung des § 569 ABGB (NOR40279765) ist nur noch der Notar genannt; das frühere
   mündliche gerichtliche Testament besteht hier nicht mehr.
-* Ab 18 (Volljährigkeit) stehen alle Testierformen offen, sofern die Einsichtsfähigkeit nach § 566
-  vorliegt (`ab_18_jede_form`).
+* Ab 18 (Volljährigkeit) stehen alle ordentlichen Testierformen offen (eigenhändig, fremdhändig,
+  mündlich vor dem Notar), sofern die Einsichtsfähigkeit nach § 566 vorliegt
+  (`ab_18_jede_ordentliche_form`). Das Nottestament nach § 584 bleibt in jedem Alter an die
+  unmittelbare Gefahr gebunden.
 * Was ein Jüngerer wirksam errichten kann, kann bei sonst gleichen Umständen auch ein Älterer
   (`aelter_nie_weniger`).
 

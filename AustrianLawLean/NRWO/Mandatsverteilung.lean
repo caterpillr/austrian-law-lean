@@ -207,12 +207,18 @@ def besser (s1 d1 i1 s2 d2 i2 : Nat) : Bool :=
 theorem besser_irrefl (s d i : Nat) : besser s d i s d i = false := by
   simp [besser]
 
-/-- `besser` ist total für verschiedene Paare `(i1, d1) ≠ (i2, d2)` oder verschiedene Werte —
-    insbesondere für verschiedene Parteiindizes `i1 ≠ i2`. -/
+/-- `besser` ist total für verschiedene Parteiindizes `i1 ≠ i2`: Bei gleich großem Quotienten
+    entscheidet der kleinere Index. Für denselben Index gilt das nicht: Gleich große Quotienten wie
+    10/1 und 20/2 sind dann in keiner Richtung `besser` (siehe das Beispiel darunter). Im Verfahren
+    werden nur Quotienten verschiedener Parteien verglichen. -/
 theorem besser_total (s1 d1 i1 s2 d2 i2 : Nat) (hne : i1 ≠ i2) :
     besser s1 d1 i1 s2 d2 i2 = true ∨ besser s2 d2 i2 s1 d1 i1 = true := by
   simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
   omega
+
+/-- Grenze von `besser_total`: Bei gleichem Index und gleich großem Quotienten (10/1 und 20/2) ist
+    keiner der beiden `besser`. -/
+example : besser 10 1 0 20 2 0 = false ∧ besser 20 2 0 10 1 0 = false := by decide
 
 /-- `besser` ist transitiv (für positive Nenner `0 < d1, d2, d3`). -/
 theorem besser_trans {s1 d1 i1 s2 d2 i2 s3 d3 i3 : Nat}

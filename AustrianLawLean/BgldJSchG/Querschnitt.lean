@@ -99,7 +99,7 @@ def abgabeVerboten (alter : Nat) (s : Stoff) (o : Ort) : Bool :=
     | .alkoholfrei => false
     | .bierWein => alter < 16 && oeff
     | .spirituose | .nikotin => oeff
-    | .rauschmittel => false
+    | .rauschmittel => false  -- nicht modelliert; `Jugendschutz.darfAbgeben` gibt `none`
 
 /-- In einer Privatwohnung verbietet § 11 weder Alkohol noch Tabak. -/
 theorem privat_kein_verbot (alter : Nat) (s : Stoff) (hs : s ≠ .rauschmittel) (h : Handlung)

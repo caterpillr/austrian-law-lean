@@ -100,9 +100,11 @@ Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn geles
 
 * **Ein Fünfer geht, zwei nicht (`zwei_nicht_genuegend_nie`):** Mit zwei oder mehr „Nicht genügend“ im
   Jahreszeugnis gibt es in den modellierten Schulformen nie eine Berechtigung zum Aufsteigen, was
-  immer die Klassenkonferenz feststellt. Mit genau einem gibt es sie nur über § 25 Abs 2 und nur,
-  wenn die Klassenkonferenz zustimmt (`ohne_konferenz_kein_abs2`); die Konferenz kann dabei nie
-  schaden (`konferenz_hilft_nur`).
+  immer die Klassenkonferenz feststellt. Mit genau einem gibt es sie auf zwei Wegen: über § 25 Abs 2,
+  wenn die Klassenkonferenz zustimmt (`ohne_konferenz_kein_abs2`), oder beim Wiederholen der
+  Schulstufe nach § 25 Abs 1 Satz 3, wenn der Gegenstand vor der Wiederholung mindestens
+  „Befriedigend“ war; dort braucht es keine Feststellung der Konferenz (`wiederholer_ohne_konferenz`).
+  Die Konferenz kann nie schaden (`konferenz_hilft_nur`).
 * **Dasselbe Fach zweimal (`vorjahr_nicht_genuegend_verhindert`):** Hatte die Schülerin im Vorjahr im
   selben Pflichtgegenstand schon ein „Nicht genügend“, hilft § 25 Abs 2 nicht, auch wenn die
   Klassenkonferenz zustimmen würde (ohne Wiederholen der Schulstufe).
@@ -113,8 +115,8 @@ Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn geles
   erfolgreich; besteht nur eine, bleibt ein „Nicht genügend“ und es kommt auf § 25 Abs 2 an
   (`aufsteigen_nach_wh`).
 * **Berechtigung bleibt (`berechtigung_bleibt`):** Wer nach § 25 Abs 1 letzter Satz oder Abs 2 schon mit
-  einem „Nicht genügend“ berechtigt ist, behält die Berechtigung, was immer die Wiederholungsprüfung
-  ergibt (§ 23 Abs 1d).
+  einem „Nicht genügend“ berechtigt ist, behält die Berechtigung (auf demselben Weg), was immer die
+  Wiederholungsprüfung ergibt (§ 23 Abs 1d).
 * **Frühwarnung ändert nichts (`fruehwarnung_ohne_einfluss`):** Die Verständigungen nach § 19 haben
   ausschließlich Informationscharakter (Abs 7); das Aufsteigen hängt im Modell nicht davon ab. Ob ein
   Unterlassen im Widerspruchsverfahren als Mangel zählt, ist nicht modelliert.
@@ -297,6 +299,16 @@ theorem ohne_konferenz_kein_abs2 (ctx : Kontext) (z : Zeugnis) :
   unfold aufsteigen
   split <;> (try split) <;> (try split) <;> (try split) <;> simp_all [abs2_ohne_konferenz]
 
+/-- Befund (§ 25 Abs 1 Satz 3): Wer die Schulstufe wiederholt und nur in einem Gegenstand ein „Nicht
+    genügend“ hat, der vor der Wiederholung mindestens „Befriedigend“ war, ist auch ohne
+    Feststellung der Klassenkonferenz berechtigt (in einer gedeckten Schulform, alle Gegenstände
+    beurteilt). -/
+theorem wiederholer_ohne_konferenz (ctx : Kontext) (z : Zeugnis) (g : Pflichtgegenstand)
+    (hf : ctx.form.gedeckt = true) (hw : ctx.wiederholt = true) (hb : alleBeurteilt z = true)
+    (hg : nichtGenuegend z = [g]) (hv : g.vorWiederholungMindestensBefriedigend = true) :
+    aufsteigen ctx z false = .berechtigtTrotzNGWiederholer := by
+  simp [aufsteigen, abs1Satz3, hf, hw, hb, hg, hv]
+
 /-- Befund: Mit zwei oder mehr „Nicht genügend“ im Jahreszeugnis gibt es keine Berechtigung, was immer
     die Klassenkonferenz feststellt. -/
 theorem zwei_nicht_genuegend_nie (ctx : Kontext) (z : Zeugnis) (k : Bool)
@@ -383,16 +395,18 @@ def aufsteigenNachWH (ctx : Kontext) (z : Zeugnis) (kVorher kNachher : Bool)
     | _ => aufsteigen ctx (nachPruefung z ergebnisse) kNachher
   else aufsteigen ctx z kVorher
 
-/-- Befund (§ 23 Abs 1d): Ist die Schülerin mit einem „Nicht genügend“ nach Abs 2 berechtigt, bleibt
-    die Berechtigung, was immer die Wiederholungsprüfung ergibt. -/
+/-- Befund (§ 23 Abs 1d): Ist die Schülerin mit einem „Nicht genügend“ nach § 25 Abs 1 letzter Satz
+    oder nach Abs 2 berechtigt, bleibt die Berechtigung (auf demselben Weg), was immer die
+    Wiederholungsprüfung ergibt. -/
 theorem berechtigung_bleibt (ctx : Kontext) (z : Zeugnis) (kVorher kNachher : Bool)
     (erg : List (String × Note))
-    (h : aufsteigen ctx z kVorher = .berechtigtMitEinemNG) :
-    aufsteigenNachWH ctx z kVorher kNachher erg = .berechtigtMitEinemNG := by
+    (h : aufsteigen ctx z kVorher = .berechtigtMitEinemNG ∨
+      aufsteigen ctx z kVorher = .berechtigtTrotzNGWiederholer) :
+    aufsteigenNachWH ctx z kVorher kNachher erg = aufsteigen ctx z kVorher := by
   unfold aufsteigenNachWH
   split
-  · simp [h]
-  · exact h
+  · rcases h with h | h <;> simp [h]
+  · rfl
 
 /-! ## Wiederholen (§ 27) -/
 

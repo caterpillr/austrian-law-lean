@@ -115,7 +115,7 @@ def abgabeVerboten (alter : Nat) (s : Stoff) (_o : Ort) : Bool :=
     | .alkoholfrei => false
     | .bierWein => alter < 16
     | .spirituose | .nikotin => true
-    | .rauschmittel => false
+    | .rauschmittel => false  -- nicht modelliert; `Jugendschutz.darfAbgeben` gibt `none`
 
 /-- Salzburger Besonderheit (§ 24 Abs 1 lit a): Ein 11-Jähriger darf um 21:30 nicht mehr allein
     draußen sein, ein 12-Jähriger schon (bis 23:00 Uhr). -/

@@ -46,8 +46,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Widerspruchsfrei (`vorrang_vertauscht`):** Vertauscht man die beiden Fahrzeuge (und damit
   rechts und links), vertauscht sich das Ergebnis. Die modellierten Regeln geben also nie beiden
   Fahrzeugen zugleich den Vorrang.
-* **Einsatzfahrzeug (`einsatzfahrzeug_immer_vorrang`):** gegenüber jedem anderen Fahrzeug, gleich
-  wie die übrigen Umstände sind (Abs 2).
+* **Einsatzfahrzeug (`einsatzfahrzeug_immer_vorrang`):** gegenüber jedem anderen Fahrzeug, das nicht
+  selbst ein Einsatzfahrzeug ist, gleich wie die übrigen Umstände sind (Abs 2). Treffen zwei
+  Einsatzfahrzeuge aufeinander, ist der Fall im Modell `nichtGeregelt`.
 * **Zirkel der Rechtsregel (`rechtsregel_zirkel`):** Kommen an einer Kreuzung ohne Zeichen vier
   gleichartige Fahrzeuge aus allen vier Richtungen, hat jedes ein Fahrzeug von rechts und muss
   warten. § 19 Abs 1 allein löst das nicht; erst der Verzicht nach Abs 8 (Stillstand gilt als
@@ -229,7 +230,8 @@ theorem nie_beide (a b : Fahrzeug) (l : Lage) (h : vorrang a b l = .erstes) :
   rw [vorrang_vertauscht, h]
   rfl
 
-/-- Befund (Abs 2): Ein Einsatzfahrzeug hat gegenüber jedem anderen Fahrzeug Vorrang. -/
+/-- Befund (Abs 2): Ein Einsatzfahrzeug hat gegenüber jedem anderen Fahrzeug Vorrang, das nicht
+    selbst ein Einsatzfahrzeug ist (zwei Einsatzfahrzeuge: `nichtGeregelt`). -/
 theorem einsatzfahrzeug_immer_vorrang (a b : Fahrzeug) (l : Lage) (ha : a.einsatzfahrzeug = true)
     (hb : b.einsatzfahrzeug = false) : vorrang a b l = .erstes := by
   simp [vorrang, regelAbs2, ha, hb]

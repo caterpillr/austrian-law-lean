@@ -106,7 +106,7 @@ Keine eigene in dieser Datei (zum Studienwechsel siehe `StudFG/Studienwechsel.le
   behinderte Studierende um je fünf Jahre; beim Master um weitere fünf, aber nur, wenn der Bachelor
   unter der Grenze (ohne Master) begonnen wurde.
 * **Beträge ab 1. September 2026 (`hoechstbetrag_beispiel`):** Der Grundbetrag beträgt 451 Euro
-  monatlich; Selbsterhalter bis 27 höchstens 1111 Euro, ab 27 höchstens 1151 Euro. Die Beträge stehen
+  monatlich; Selbsterhalter unter 27 höchstens 1111 Euro, ab 27 höchstens 1151 Euro. Die Beträge stehen
   in den Anmerkungen zur jeweiligen Bestimmung, nicht im Normtext selbst.
 * **Mehr Abzug, weniger Beihilfe (`mehr_abzug_nie_mehr`)** und die Bagatellgrenze von fünf Euro
   (§ 32 Abs 2).
@@ -226,13 +226,24 @@ example :
     altersgrenzeEingehalten {} 37 (some 34) = false := by
   decide
 
-/-- Befund: Die Altersgrenze erhöht sich für Eltern und behinderte Studierende; Selbsterhalt bringt
-    höchstens fünf Jahre. -/
-theorem grenze_erhoeht_sich (a : Alter) :
+/-- Befund: Die Altersgrenze erhöht sich für Eltern (lit b) und für behinderte Studierende (lit c)
+    um je fünf Jahre; Selbsterhalt (lit a) bringt höchstens fünf Jahre. Beim Master (lit d) gilt die
+    um fünf Jahre höhere Grenze genau dann, wenn auch der Bachelor unter der Grenze nach lit a bis c
+    begonnen wurde. -/
+theorem grenze_erhoeht_sich (a : Alter) (alterMaster alterBachelor : Nat) :
     grundgrenze { a with kind := true } = grundgrenze { a with kind := false } + 5 ∧
-    grundgrenze a ≤ 33 + 5 + 5 + 5 := by
-  obtain ⟨j, k, b⟩ := a
-  cases k <;> cases b <;> constructor <;> simp [grundgrenze] <;> omega
+    grundgrenze { a with behindert := true } = grundgrenze { a with behindert := false } + 5 ∧
+    grundgrenze a ≤ 33 + 5 + 5 + 5 ∧
+    (altersgrenzeEingehalten a alterMaster (some alterBachelor) = true ↔
+      alterMaster < grundgrenze a + 5 ∧ alterBachelor < grundgrenze a) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · obtain ⟨j, k, b⟩ := a
+    cases b <;> simp [grundgrenze] <;> omega
+  · obtain ⟨j, k, b⟩ := a
+    cases k <;> simp [grundgrenze] <;> omega
+  · obtain ⟨j, k, b⟩ := a
+    cases k <;> cases b <;> simp [grundgrenze] <;> omega
+  · simp [altersgrenzeEingehalten]
 
 /-! ## Anspruchsdauer und Studienerfolg (§§ 18, 20) -/
 
@@ -375,13 +386,6 @@ example :
     hoechstbetrag betraege2026 { alter := 27 } = 1151 := by
   decide
 
-/-- Befund: Mehrere Erhöhungstatbestände nach § 26 Abs 2 erhöhen nur einmal. -/
-theorem hoechstbetrag_beispiel :
-    hoechstbetrag betraege2026 { alter := 20, auswaertig := true, verheiratet := true,
-                                  vollwaise := true } =
-    hoechstbetrag betraege2026 { alter := 20, auswaertig := true } := by
-  decide
-
 /-- § 31 Abs 2: Selbsterhalt liegt vor, wenn mindestens vier Jahre lang das Jahreseinkommen
     (Euro, je Jahr ein Eintrag) mindestens 11 000 Euro erreicht hat. -/
 def selbsterhaltVorliegt (jahreseinkommen : List Nat) : Bool :=
@@ -390,6 +394,18 @@ def selbsterhaltVorliegt (jahreseinkommen : List Nat) : Bool :=
 /-- § 31 Abs 1 und 4: Höchstbetrag der Studienbeihilfe nach Selbsterhalt in Euro je Monat. -/
 def hoechstbetragSelbsterhalt (b : Betraege) (alter : Nat) : Nat :=
   if 27 ≤ alter then b.selbsterhaltAb27 else b.selbsterhalt
+
+/-- Befund (Beträge ab 1. September 2026): Grundbetrag 451 Euro; mehrere Erhöhungstatbestände nach
+    § 26 Abs 2 erhöhen nur einmal; Selbsterhalter unter 27 Jahren höchstens 1111 Euro, ab dem
+    vollendeten 27. Lebensjahr höchstens 1151 Euro (§ 31 Abs 1 und 4). -/
+theorem hoechstbetrag_beispiel :
+    hoechstbetrag betraege2026 { alter := 20 } = 451 ∧
+    hoechstbetrag betraege2026 { alter := 20, auswaertig := true, verheiratet := true,
+                                  vollwaise := true } =
+    hoechstbetrag betraege2026 { alter := 20, auswaertig := true } ∧
+    hoechstbetragSelbsterhalt betraege2026 26 = 1111 ∧
+    hoechstbetragSelbsterhalt betraege2026 27 = 1151 := by
+  decide
 
 /-- Ergebnis der Berechnung nach § 32. -/
 inductive Ergebnis where

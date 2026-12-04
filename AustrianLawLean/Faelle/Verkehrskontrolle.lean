@@ -33,8 +33,10 @@ und 15), Entziehung (FSG § 26 samt VwGH Ra 2025/11/0054) und Begutachtung (KFG 
   (bis 726 Euro). Entzogen wird die Lenkberechtigung nicht (`mara_alkohol_und_geschwindigkeit`).
 * **Die Nachschulung verdrängt die besondere Maßnahme:** Die Alkoholübertretung ist Maras zweites
   Vormerkdelikt binnen zwei Jahren; die besondere Maßnahme nach § 30b Abs 1 Z 2 entfällt aber, weil
-  eine Nachschulung angeordnet wird (§ 30b Abs 2 Z 2). Beim nächsten Vormerkdelikt in diesem Fenster
-  ist es dann eine bestimmte Tatsache nach § 7 Abs 3 Z 15 FSG (`mara_vormerksystem`).
+  eine Nachschulung angeordnet wird (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt bis drei Jahre nach
+  dem ersten ist eine bestimmte Tatsache nach § 7 Abs 3 Z 14 FSG (dort ist zugleich Z 15 erfüllt, das
+  Modell nennt Z 14); danach, solange das Delikt vom Dezember 2026 noch zu berücksichtigen ist, nach
+  Z 15, weil schon von einer Maßnahme Abstand genommen wurde (`mara_vormerksystem`).
 * **Pickerl:** Heute (drei Monate nach dem gelochten Monat) ist Mara noch in der Nachfrist; nach der
   Fassung ab 19. Mai 2027 gäbe es diese Nachfrist nicht mehr (`mara_pickerl`).
 * **Variante:** Mit 0,45 mg/l (0,9 ‰) und 45 km/h zu viel richtet sich die Entziehung nach der
@@ -97,15 +99,19 @@ def register : Vormerksystem.Register := { fruehere := [0] }
 
 /-- Teil 2: Die Alkoholübertretung ist ein Vormerkdelikt (§ 30a Abs 2 Z 1 FSG), das zweite binnen
     zwei Jahren. Wegen der Nachschulung wird von der besonderen Maßnahme Abstand genommen
-    (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt im Fenster wäre eine bestimmte Tatsache nach § 7
-    Abs 3 Z 14 FSG (drei Delikte) und zugleich Z 15 (Abstand von der Maßnahme). Ohne Nachschulung
-    (etwa nach Ende der Probezeit) gäbe es die besondere Maßnahme. -/
+    (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt im Fenster von drei Jahren (Monat 20) wäre eine
+    bestimmte Tatsache nach § 7 Abs 3 Z 14 FSG (drei Delikte) und zugleich nach Z 15 (Abstand von der
+    Maßnahme); das Modell nennt Z 14, die zuerst geprüft wird. Nach dem Fenster (Monat 37, nur noch
+    das Delikt aus Monat 14 zu berücksichtigen) bleibt Z 15. Ohne Nachschulung (etwa nach Ende der
+    Probezeit) gäbe es die besondere Maßnahme. -/
 theorem mara_vormerksystem :
     Vormerksystem.folge register { monat := 14, nachschulungAngeordnet := true }
       = .abstandVonMassnahme ∧
     Vormerksystem.folge register { monat := 14 } = .besondereMassnahme ∧
     Vormerksystem.folge { fruehere := [0, 14], massnahmeBereits := true } { monat := 20 }
-      = .bestimmteTatsacheZ14 := by
+      = .bestimmteTatsacheZ14 ∧
+    Vormerksystem.folge { fruehere := [14], massnahmeBereits := true } { monat := 37 }
+      = .bestimmteTatsacheZ15 := by
   decide
 
 /-- Teil 3: Der Pkw ist ein Fahrzeug nach § 57a Abs 3 Z 3 KFG. Fällig waren die Begutachtungen in den

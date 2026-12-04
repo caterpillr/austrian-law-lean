@@ -54,10 +54,13 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 * **30 Prozent des Gewinns (`steuer_hoechstens_dreissig_prozent_des_erloeses`):** Ohne Absetzungen
   für Abnutzung, die die Anschaffungskosten übersteigen, ist die Steuer nie höher als 30 Prozent des
   Erlöses (Modell, Neuvermögen).
-* **Altvermögen (`altvermoegen_pauschal`):** Bei Grundstücken, die am 31. März 2012 nicht mehr
-  steuerverfangen waren, sind es mit dem pauschalen Ansatz der Anschaffungskosten (80 Prozent des
-  Erlöses) 20 Prozent des Erlöses als Einkünfte, also 6 Prozent des Erlöses als Steuer (bei
-  Umwidmung nach dem 31. Dezember 1987: 21 Prozent).
+* **Altvermögen (`altvermoegen_pauschal`, `altvermoegen_umgewidmet`):** Bei Grundstücken, die am
+  31. März 2012 nicht mehr steuerverfangen waren, sind es mit dem pauschalen Ansatz der
+  Anschaffungskosten (80 Prozent des Erlöses) höchstens 20 Prozent des Erlöses als Einkünfte und
+  höchstens 6 Prozent des Erlöses als Steuer; bei Umwidmung nach dem 31. Dezember 1987 (Ansatz
+  30 Prozent) höchstens 70 Prozent als Einkünfte und 21 Prozent als Steuer. „Höchstens“ heißt hier:
+  auf ganze Cent aufgerundet, weil das Modell den pauschalen Ansatz abrundet (`altvermoegen_rundung`:
+  101 Cent Erlös ergeben 21 Cent Einkünfte); Mitteilungskosten mindern die Einkünfte zusätzlich.
 
 **Annahmen:** Zeiten in ganzen Monaten (zwei Jahre = 24, fünf Jahre = 60). Dass ein Gebäude zum
 „Eigenheim oder Eigentumswohnung“ im Sinne des § 18 Abs 1 Z 3 lit b zählt, ist ein Parameter, ebenso
@@ -190,12 +193,30 @@ theorem steuer_hoechstens_dreissig_prozent_des_erloeses (v : Veraeusserung)
   simp only [steuerbetrag, einkuenfte, h]
   split <;> omega
 
-/-- Befund (§ 30 Abs 4 Z 2): Beim pauschalen Altvermögen sind die Einkünfte (ohne Mitteilungskosten)
-    höchstens 20 Prozent des Erlöses. -/
+/-- Befund (§ 30 Abs 4 Z 2, § 30a Abs 1): Beim pauschalen Altvermögen sind die Einkünfte höchstens
+    20 Prozent des Erlöses und die Steuer höchstens 6 Prozent des Erlöses, jeweils **auf ganze Cent
+    aufgerundet**: Das Modell rundet die pauschalen Anschaffungskosten (80 Prozent) ab, dadurch
+    können die Einkünfte um einen Bruchteil eines Cents über 20 Prozent liegen (Erlös 101 Cent:
+    Einkünfte 21 Cent, siehe `altvermoegen_rundung`). Das Gesetz regelt diese Rundung nicht.
+    Mitteilungskosten mindern die Einkünfte zusätzlich. -/
 theorem altvermoegen_pauschal (v : Veraeusserung) (h : v.ermittlung = .altPauschal) :
-    einkuenfte v ≤ (v.erloes : Int) - ((v.erloes * 80 / 100 : Nat) : Int) := by
-  simp only [einkuenfte, h]
-  omega
+    einkuenfte v ≤ ((v.erloes * 20 + 99) / 100 : Nat) ∧
+    steuerbetrag (einkuenfte v) ≤ (v.erloes * 6 + 99) / 100 := by
+  simp only [steuerbetrag, einkuenfte, h]
+  constructor
+  · omega
+  · split <;> omega
+
+/-- Befund (§ 30 Abs 4 Z 1, § 30a Abs 1): Beim Altvermögen mit Umwidmung nach dem 31. Dezember 1987
+    sind die Einkünfte höchstens 70 Prozent des Erlöses und die Steuer höchstens 21 Prozent des
+    Erlöses, jeweils auf ganze Cent aufgerundet (wie bei `altvermoegen_pauschal`). -/
+theorem altvermoegen_umgewidmet (v : Veraeusserung) (h : v.ermittlung = .altUmgewidmet) :
+    einkuenfte v ≤ ((v.erloes * 70 + 99) / 100 : Nat) ∧
+    steuerbetrag (einkuenfte v) ≤ (v.erloes * 21 + 99) / 100 := by
+  simp only [steuerbetrag, einkuenfte, h]
+  constructor
+  · omega
+  · split <;> omega
 
 /-- Eine Wohnung: gekauft um 300 000 Euro, verkauft um 380 000 Euro, Mitteilungskosten null. -/
 def wohnung (hw : Hauptwohnsitz) : Veraeusserung :=
@@ -229,6 +250,22 @@ theorem beispiel_ergebnisse :
     beurteile { wohnung hwDreiJahre with
       hauptwohnsitz := { hwDreiJahre with aufgegeben := false } }
       = .steuerpflichtig 8000000 2400000 := by
+  decide
+
+/-- Rundung: Bei einem Erlös von 101 Cent setzt das Modell 80 Cent pauschale Anschaffungskosten an
+    (80,8 abgerundet); die Einkünfte sind 21 Cent, etwas mehr als 20 Prozent (20,2 Cent). Bei
+    1 000 000 Euro Erlös sind es genau 200 000 Euro Einkünfte und 60 000 Euro Steuer, bei Umwidmung
+    700 000 Euro Einkünfte und 210 000 Euro Steuer. -/
+theorem altvermoegen_rundung :
+    einkuenfte { wohnung hwEinJahr with erloes := 101, ermittlung := .altPauschal } = 21 ∧
+    einkuenfte { wohnung hwEinJahr with erloes := 100000000, ermittlung := .altPauschal }
+      = 20000000 ∧
+    steuerbetrag (einkuenfte
+      { wohnung hwEinJahr with erloes := 100000000, ermittlung := .altPauschal }) = 6000000 ∧
+    einkuenfte { wohnung hwEinJahr with erloes := 100000000, ermittlung := .altUmgewidmet }
+      = 70000000 ∧
+    steuerbetrag (einkuenfte
+      { wohnung hwEinJahr with erloes := 100000000, ermittlung := .altUmgewidmet }) = 21000000 := by
   decide
 
 end AustrianLawLean.EStG.Immobilienertragsteuer

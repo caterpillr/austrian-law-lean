@@ -73,14 +73,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Wechsel nach drei Semestern ist schädlich, nach zwei nicht (`wechsel_nach_drittem_schaedlich`,
   `wechsel_nach_zweitem_unschaedlich`):** Wer drei Semester studiert hat und dann das Studium
   wechselt, hat nach § 17 Abs 1 Z 2 keinen günstigen Studienerfolg und deshalb keine Studienbeihilfe
-  (§ 6 Z 3). Wer schon nach zwei Semestern wechselt, nicht (bei sonst unauffälligem Verlauf).
+  (§ 6 Z 3). Wer schon nach zwei Semestern wechselt, nicht, sofern es höchstens der zweite Wechsel
+  ist und ein günstiger Studienerfolg aus dem Vorstudium (oder schon aus dem neuen Studium) vorliegt
+  (Abs 1 Z 1 und 3).
   Maßstab ist die Auslegung des VwGH („nach dem dritten inskribierten Semester“); der Zusatz „nach
   dem zweiten Ausbildungsjahr“ im Gesetzestext wird dabei nicht modelliert.
 * **Die Sperre dauert so lange wie das verspätet gewechselte Studium (`wartezeit_drei_semester`):**
-  Nach drei Semestern im Vorstudium bleibt der Wechsel drei weitere Semester zu beachten; jede
-  anerkannte Prüfung verkürzt die Wartezeit um ein ganzes Semester
-  (`eine_pruefung_verkuerzt`). Bei 30 ECTS Anerkennung entfällt ein Semester, bei 90 ECTS die gesamte
-  Wartezeit.
+  Nach drei Semestern im Vorstudium bleibt der Wechsel drei weitere Semester zu beachten. Anerkannte
+  Prüfungen verkürzen die Wartezeit; ihr Umfang wird insgesamt auf ganze Semester aufgerundet, sodass
+  schon eine einzige anerkannte Prüfung ein ganzes Semester bringt (`eine_pruefung_verkuerzt`, VwGH
+  Ro 2023/10/0024). Aufgerundet wird die Summe, nicht jede Prüfung: Zwei Prüfungen zu je 5 ECTS
+  verkürzen zusammen um ein Semester, 31 ECTS um zwei, 90 ECTS um die gesamte Wartezeit
+  (`wartezeit_drei_semester`).
 * **Die Beihilfe erlischt, nicht die bisherige Auszahlung (`erloeschen_bei_schaedlichem_wechsel`):**
   Der Anspruch erlischt mit dem Ende des Semesters, in dem das andere Studium aufgenommen wurde; für
   die Semester davor muss nichts zurückgezahlt werden, wenn in den ersten beiden Semestern wenigstens
@@ -212,14 +216,20 @@ theorem wechsel_nach_drittem_schaedlich (n : Nat) (h : 3 ≤ n) :
     omega
   simp [gruende, h1, Ausnahmen.liegtVor]
 
-/-- Befund: Ein Wechsel nach höchstens zwei Semestern ist bei sonst unauffälligem Verlauf nicht
-    schädlich (kein früherer Wechsel, Erfolg im Vorstudium nicht erforderlich). -/
-theorem wechsel_nach_zweitem_unschaedlich (n : Nat) (h : n ≤ 2) :
-    gruende { semesterImVorstudium := n } = [] := by
-  have h1 : zuSpaetBeachtlich { semesterImVorstudium := n } = false := by
+/-- Befund: Ein Wechsel nach höchstens zwei Semestern ist nicht schädlich, wenn es höchstens der
+    zweite Wechsel ist (Abs 1 Z 1) und aus dem Vorstudium oder schon aus dem neuen Studium ein
+    günstiger Studienerfolg nachgewiesen ist (Abs 1 Z 3). Ohne diesen Nachweis bleibt der Grund
+    `.vorstudiumOhneErfolg` (siehe das Beispiel oben). -/
+theorem wechsel_nach_zweitem_unschaedlich (w : Wechsel) (h : w.semesterImVorstudium ≤ 2)
+    (hf : w.fruehere < 2) (he : w.vorstudiumErfolg = true ∨ w.neuesStudiumErfolg = true) :
+    gruende w = [] := by
+  have h1 : zuSpaetBeachtlich w = false := by
     simp [zuSpaetBeachtlich]
     omega
-  simp [gruende, h1, Ausnahmen.liegtVor]
+  have h2 : ¬ (2 ≤ w.fruehere) := by omega
+  have h3 : (!w.vorstudiumErfolg && !w.neuesStudiumErfolg) = false := by
+    rcases he with he | he <;> simp [he]
+  simp [gruende, h1, h2, h3]
 
 /-- Befund: Ein dritter Wechsel ist ohne Ausnahme immer schädlich (Abs 1 Z 1). -/
 theorem dritter_wechsel_schaedlich (n k : Nat) (h : 2 ≤ k) :
@@ -232,13 +242,16 @@ theorem ausnahme_macht_unschaedlich (w : Wechsel) (h : w.ausnahmen.liegtVor = tr
   simp [gruende, h]
 
 /-- Befund: Die Wartezeit beträgt nach drei Semestern im Vorstudium und ohne Anerkennung genau
-    drei Semester; mit 30 ECTS Anerkennung zwei, mit 90 ECTS null. -/
+    drei Semester; mit 5 ECTS (eine Prüfung) zwei, mit 10 ECTS (zwei Prüfungen zu je 5 ECTS) ebenfalls
+    nur zwei, mit 30 ECTS zwei, mit 31 ECTS eins, mit 90 ECTS null. Aufgerundet wird die Summe der
+    anerkannten ECTS, nicht jede einzelne Prüfung. -/
 theorem wartezeit_drei_semester :
-    wartezeit 3 0 = 3 ∧ wartezeit 3 30 = 2 ∧ wartezeit 3 31 = 1 ∧ wartezeit 3 90 = 0 := by
+    wartezeit 3 0 = 3 ∧ wartezeit 3 5 = 2 ∧ wartezeit 3 10 = 2 ∧ wartezeit 3 30 = 2 ∧
+    wartezeit 3 31 = 1 ∧ wartezeit 3 90 = 0 := by
   decide
 
 /-- Befund (VwGH Ro 2023/10/0024): Schon eine anerkannte Prüfung (also mindestens 1 ECTS) verkürzt
-    die Wartezeit um ein ganzes Semester. -/
+    die Wartezeit um mindestens ein ganzes Semester (solange sie nicht schon null ist). -/
 theorem eine_pruefung_verkuerzt (s e : Nat) (hs : 1 ≤ s) (he : 1 ≤ e) :
     wartezeit s e < wartezeit s 0 := by
   unfold wartezeit anerkannteSemester

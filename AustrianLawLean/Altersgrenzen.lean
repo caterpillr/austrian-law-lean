@@ -24,7 +24,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   einzige Rechtsstellung (`zwischen_7_und_12_unveraendert`, `mit_18_und_19_gleich`,
   `mit_21_bis_23_gleich`).
 * **Bündelung bei 14 Jahren (`vierzehn_buendel`):** Mit der Mündigkeit (§ 21 Abs 2 ABGB) ändern sich
-  sechs Rechtsstellungen zugleich: freie Verfügung über eigenes Einkommen (§ 170 Abs 2 ABGB),
+  fünf Rechtsstellungen zugleich: freie Verfügung über eigenes Einkommen (§ 170 Abs 2 ABGB),
   selbständiger Dienstvertrag (§ 171 ABGB), notarielles Testament (§ 569 ABGB), Strafmündigkeit im
   Verwaltungsstrafrecht (§ 4 Abs 1 VStG) und im gerichtlichen Strafrecht (§ 4 JGG — dort nach OGH
   RS0103987 aber erst ab Ablauf des 14. Geburtstages).

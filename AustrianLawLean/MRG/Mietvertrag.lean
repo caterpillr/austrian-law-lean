@@ -99,7 +99,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   **Zweiseitigkeit** nach § 6 Abs 1 Z 5 KSchG (RS0115215): Eine Wertsicherung nur nach oben ist im
   Verbrauchergeschäft unwirksam (`einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam`).
 * **Unwirksame Befristung vernichtet den Vertrag nicht:** Nach § 29 Abs 3 lit a MRG bleibt der Vertrag
-  aufrecht, gilt aber als **auf unbestimmte Zeit abgeschlossen** (`wirksameDauer`).
+  aufrecht, gilt aber als **auf unbestimmte Zeit abgeschlossen** (`giltAlsUnbefristet`,
+  `zu_kurze_befristung_wird_unbefristet`).
 
 ## Nicht modelliert
 

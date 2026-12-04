@@ -75,10 +75,12 @@ ist die Einordnung ein **Parameter** (`Massnahme`), die Beispiele treffen sie al
 
 ## Befunde
 
-* **Gewichtet, nicht nach Köpfen (`kopfmehrheit_nicht_anteilsmehrheit`):** Zwei von drei
-  Teilhabern zusammen können in der Minderheit sein, wenn sie zusammen weniger als die Hälfte der
-  Anteile halten; ein einzelner Teilhaber mit mehr als der Hälfte entscheidet die ordentliche
-  Verwaltung allein (§ 833).
+* **Gewichtet, nicht nach Köpfen (`zwei_von_drei_in_der_minderheit`,
+  `einzelner_mit_mehrheit_entscheidet_allein`, `kopfmehrheit_nicht_anteilsmehrheit`):** Zwei von
+  drei Teilhabern zusammen können in der Minderheit sein, wenn sie zusammen weniger als die Hälfte
+  der Anteile halten (7, 3 und 2 Zwölftel); ein einzelner Teilhaber mit mehr als der Hälfte
+  entscheidet die ordentliche Verwaltung allein (§ 833). Halten die beiden genau die Hälfte (6, 4
+  und 2 Zwölftel), steht es gleich.
 * **Genau die Hälfte ist keine Mehrheit (`halber_anteil_keine_mehrheit`):** Wer höchstens die
   Hälfte der Anteile hat, kann die ordentliche Verwaltung nie allein beschließen. Bei genau 50 zu 50
   entscheidet das Los, ein Schiedsmann oder der Richter (§ 835 Satz 2).
@@ -387,9 +389,10 @@ def drei (a b c : Bool) : List Teilhaber :=
   [⟨6, a⟩, ⟨4, b⟩, ⟨2, c⟩]
 
 /-- Kopfmehrheit ist nicht Anteilsmehrheit: Zwei der drei (4 und 2 von 12 Anteilen) sind kopfmäßig
-    in der Mehrheit, aber nur ein Drittel der Anteile; der Dritte (6 von 12) hat genau die Hälfte,
-    also Gleichstand. Mit 6 und 4 dafür (10 von 12) ist es beschlossen; mit 6 allein dagegen nicht
-    abgelehnt, sondern Gleichstand. -/
+    in der Mehrheit, haben aber zusammen nur die Hälfte der Anteile (6 von 12); der Dritte hat
+    ebenfalls 6 von 12, also Gleichstand. Mit 6 und 4 dafür (10 von 12) ist es beschlossen; nur 4
+    dafür (6 und 2 dagegen) ist abgelehnt. Dass zwei von dreien auch in der Minderheit sein können,
+    zeigt `zwei_von_drei_in_der_minderheit`. -/
 theorem kopfmehrheit_nicht_anteilsmehrheit :
     beschluss .ordentlich (drei false true true) = .losSchiedsmannOderRichter ∧
     beschluss .ordentlich (drei true true false) = .beschlossen ∧
@@ -397,6 +400,23 @@ theorem kopfmehrheit_nicht_anteilsmehrheit :
     beschluss .wichtigeVeraenderung (drei true true false)
       = .ueberstimmteKoennenSicherstellungOderAustritt ∧
     beschluss .wichtigeVeraenderung (drei true true true) = .beschlossen := by
+  decide
+
+/-- § 833: Ein einzelner Teilhaber, der für die Maßnahme stimmt und mehr als die Hälfte aller
+    Anteile hält, beschließt die ordentliche Verwaltung allein, gleich wie die übrigen stimmen. -/
+theorem einzelner_mit_mehrheit_entscheidet_allein (t : Teilhaber) (rest : List Teilhaber)
+    (ht : t.dafuer = true) (h : 2 * t.anteil > gesamt (t :: rest)) :
+    beschluss .ordentlich (t :: rest) = .beschlossen := by
+  apply anteilsmehrheit_beschliesst
+  simp only [stimmenDafuer, ht, ite_true]
+  omega
+
+/-- Zwei von drei in der Minderheit: Bei 7, 3 und 2 Zwölfteln sind die beiden Kleinen kopfmäßig in
+    der Mehrheit, haben aber nur 5 von 12 Anteilen; gegen den Großen ist die Maßnahme abgelehnt.
+    Umgekehrt beschließt der Große (7 von 12) gegen beide allein. -/
+theorem zwei_von_drei_in_der_minderheit :
+    beschluss .ordentlich [⟨7, false⟩, ⟨3, true⟩, ⟨2, true⟩] = .abgelehnt ∧
+    beschluss .ordentlich [⟨7, true⟩, ⟨3, false⟩, ⟨2, false⟩] = .beschlossen := by
   decide
 
 /-- Alle vier Ausgänge von `Ergebnis` und beide von `Bestellung`, `Aufhebung`, `Teilungsart`. -/

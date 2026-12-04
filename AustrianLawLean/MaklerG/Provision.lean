@@ -55,7 +55,9 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 * **Wer zuerst bestellt, zahlt (`vermieter_zuerst_dann_nie_der_suchende`):** Hat der Vermieter oder ein
   von ihm Berechtigter den Makler als Erster beauftragt, kann der Makler vom Wohnungssuchenden nie eine
-  Provision vereinbaren, was immer sonst gilt.
+  Provision vereinbaren, was immer sonst gilt. Ausgenommen sind Dienst-, Natural- und Werkswohnungen,
+  die ein Dienstgeber mietet (§ 17a Abs 4); für sie regelt § 17a nichts, das Modell sagt
+  `nichtGeregelt`.
 * **Auch als Erstauftraggeber nicht immer (`moeglich_nur_bei_erstauftrag_ohne_verflechtung`):** Mit dem
   Wohnungssuchenden ist eine Provision nur möglich, wenn er den Makler als Erster beauftragt hat
   und keine der drei Ausnahmen des Abs 3 vorliegt (Verflechtung, vermiedener Maklervertrag, Inserat

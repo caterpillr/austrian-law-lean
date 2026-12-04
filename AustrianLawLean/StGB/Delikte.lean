@@ -76,13 +76,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Unbesonnenheit oder Gelüste) schließt ein Einbruch (§ 129) die Privilegierung ausdrücklich aus.
   In § 141 Abs 3 gilt die Hausgemeinschaft nur für „andere Angehörige“, nicht für Ehegatten,
   eingetragene Partner, Verwandte in gerader Linie oder Geschwister
-  (`entwendung_naher_angehoeriger_ohne_hausgemeinschaft`). In Abs 4 (Bodenerzeugnisse geringen
+  (`entwendung_angehoerige_abs3`). In Abs 4 (Bodenerzeugnisse geringen
   Wertes) steht im Wortlaut keine Einbruchsausnahme; die Abgrenzung bei Einbruch ist Auslegung.
 * **Raub ist immer ein Verbrechen (`raub_immer_verbrechen`):** Selbst der minder schwere Raub
   (§ 142 Abs 2: 6 Monate bis 5 Jahre) überschreitet die 3-Jahres-Grenze des § 17 Abs 1 StGB.
-* **Wertgrenzen-Symmetrie (5 000 € / 300 000 €):** Sachbeschädigung (§ 126), Diebstahl (§ 128) und
-  Betrug (§ 147) verwenden dieselben zwei Wertgrenzen — ab > 300 000 € sind alle drei Verbrechen,
-  zwischen 5 000 € und 300 000 € bleiben alle drei Vergehen (mit 5 Jahren Verjährung).
+* **Wertgrenzen-Symmetrie (5 000 € / 300 000 €, `wertgrenzen_symmetrie`):** Sachbeschädigung
+  (§ 126), Diebstahl (§ 128) und Betrug (§ 147) verwenden dieselben zwei Wertgrenzen — ab > 300 000 €
+  sind alle drei Verbrechen, zwischen 5 000 € und 300 000 € bleiben alle drei Vergehen (mit 5 Jahren
+  Verjährung).
 
 ## Nicht modelliert
 
@@ -402,16 +403,39 @@ def strafrahmenBetrug (schadenCent : Nat) (qualifiziertAbs1 : Bool) : Strafdrohu
   else
     .freiheitsstrafeMonate 0 6                -- § 146: bis 6 Monate
 
-/-- Befund (Wertgrenzen-Symmetrie in §§ 126, 128, 147): Bei exakt 5 000 € Schaden gilt noch der
-    Grundtatbestand (Vergehen, 1 Jahr Verjährung); ab 5 000,01 € greift die erste Qualifikation
-    (weiterhin Vergehen, aber 5 Jahre Verjährung); ab 300 000,01 € werden alle drei Delikte zu
-    Verbrechen. -/
+/-- Ein einfacher Diebstahl einer einzigen Sache im Wert von `wert` Cent, ohne Einbruch, ohne
+    sonstige Qualifikation und ohne Privilegierung (für `wertgrenzen_symmetrie`). -/
+def einfacherDiebstahl (wert : Nat) : DiebstahlSachverhalt :=
+  { gewahrsamsbruch := true, bereicherungsvorsatz := true, sachenWerteCent := [wert],
+    sonstigeQualifikation128 := false, einbruch := .keinEinbruch,
+    entwendungMotivUndGeringerWert := false, naherAngehoeriger := false,
+    andererAngehoerigerInHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
+
+/-- Befund (Wertgrenzen-Symmetrie in §§ 126, 128, 147): Bei exakt 5 000 € Schaden gilt bei
+    Sachbeschädigung (§ 125), Diebstahl (§ 127) und Betrug (§ 146) noch der Grundtatbestand
+    (Vergehen, 1 Jahr Verjährung); ab 5 000,01 € greift jeweils die erste Qualifikation (§ 126 Abs 1
+    Z 7, § 128 Abs 1 Z 5, § 147 Abs 2; weiterhin Vergehen, aber 5 Jahre Verjährung); ab 300 000,01 €
+    werden alle drei Delikte zu Verbrechen (§ 126 Abs 2, § 128 Abs 2, § 147 Abs 3). -/
 theorem wertgrenzen_symmetrie :
     strafrahmenSachbeschaedigung 500000 false = .freiheitsstrafeMonate 0 6 ∧
+    verjaehrungsfrist false (strafrahmenSachbeschaedigung 500000 false) = some (.jahre 1) ∧
     strafrahmenSachbeschaedigung 500001 false = .freiheitsstrafeMonate 0 24 ∧
+    deliktsart true (strafrahmenSachbeschaedigung 500001 false) = .vergehen ∧
+    verjaehrungsfrist false (strafrahmenSachbeschaedigung 500001 false) = some (.jahre 5) ∧
+    deliktsart true (strafrahmenSachbeschaedigung 30000000 false) = .vergehen ∧
     deliktsart true (strafrahmenSachbeschaedigung 30000001 false) = .verbrechen ∧
+    pruefeDiebstahl (einfacherDiebstahl 500000) = .strafbar (.freiheitsstrafeMonate 0 6) ∧
+    verjaehrungsfrist false (.freiheitsstrafeMonate 0 6) = some (.jahre 1) ∧
+    pruefeDiebstahl (einfacherDiebstahl 500001) = .strafbar (.freiheitsstrafeMonate 0 36) ∧
+    deliktsart true (.freiheitsstrafeMonate 0 36) = .vergehen ∧
+    verjaehrungsfrist false (.freiheitsstrafeMonate 0 36) = some (.jahre 5) ∧
+    pruefeDiebstahl (einfacherDiebstahl 30000000) = .strafbar (.freiheitsstrafeMonate 0 36) ∧
+    pruefeDiebstahl (einfacherDiebstahl 30000001) = .strafbar (.freiheitsstrafeMonate 12 120) ∧
+    deliktsart true (.freiheitsstrafeMonate 12 120) = .verbrechen ∧
     strafrahmenBetrug 500000 false = .freiheitsstrafeMonate 0 6 ∧
     strafrahmenBetrug 500001 false = .freiheitsstrafeMonate 0 36 ∧
+    deliktsart true (strafrahmenBetrug 500001 false) = .vergehen ∧
+    deliktsart true (strafrahmenBetrug 30000000 false) = .vergehen ∧
     deliktsart true (strafrahmenBetrug 30000001 false) = .verbrechen ∧
     verjaehrungsfrist false (strafrahmenBetrug 500000 false) = some (.jahre 1) ∧
     verjaehrungsfrist false (strafrahmenBetrug 500001 false) = some (.jahre 5) ∧

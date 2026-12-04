@@ -119,8 +119,9 @@ theorem lena_nebenkosten :
     provision = 1080000 ∧ nebenkosten = 2820000 ∧ nebenkosten * 1000 / 30000000 = 94 := by
   decide
 
-/-- Der Anspruch der Käuferin auf Provision besteht (Geschäft durch verdienstliche Tätigkeit zustande
-    gekommen und rechtswirksam), wenn sie Auftraggeberin ist. -/
+/-- Der Provisionsanspruch des Maklers gegen die Käuferin besteht, wenn sie seine Auftraggeberin ist
+    und das Geschäft durch seine verdienstliche Tätigkeit rechtswirksam zustande gekommen ist (§ 6
+    Abs 1 MaklerG); ohne rechtswirksames Geschäft ist er noch nicht entstanden. -/
 theorem lena_provision_besteht :
     Provision.anspruch { geschaeftDurchTaetigkeit := true } = .besteht ∧
     Provision.anspruch { geschaeftDurchTaetigkeit := true, rechtswirksam := false }

@@ -134,8 +134,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   KV-Abweichungen mit mind. 1 Woche Frist unter engen Schranken fortgelten). Für **freie Dienstnehmer** (§ 1159 Abs 6 ABGB,
   `NOR40273789`, ab 1. 1. 2026) gelten zwingend 4 Wochen, nach dem vollendeten 2. Dienstjahr
   6 Wochen zum 15. oder Monatsletzten (Altvertrags-Bestandsschutz nach § 1503 Abs 29 ABGB).
-* **Kündigungs-Stufen sind streng monoton (`ag_kuendigungsfrist_monoton`):** Mit steigenden
-  vollendeten Dienstjahren sinkt die gesetzliche Arbeitgeber-Kündigungsfrist niemals.
+* **Kündigungs-Stufen sind schwach monoton (`ag_kuendigungsfrist_monoton`):** Mit steigenden
+  vollendeten Dienstjahren sinkt die gesetzliche Arbeitgeber-Kündigungsfrist niemals; innerhalb einer
+  Stufe bleibt sie gleich.
 * **3-zu-4-Kalendertage-Kante bei Krankheit im Urlaub (`urlaub_krankheit_3_vs_4_tage`):** Eine
   dreitägige Erkrankung unterbricht den Urlaub nach § 5 Abs 1 UrlG *nicht* (alle 3 Tage bleiben
   Urlaub); ab dem **vierten** Kalendertag unterbricht sie die Anrechnung aller auf Werktage

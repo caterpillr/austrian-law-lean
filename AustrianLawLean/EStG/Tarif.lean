@@ -137,8 +137,17 @@ def tarif2027 : Tarif where
   g5 := 107236
   geordnet := by decide
 
-/-- § 2 der Verordnung: um 2,2666 % anheben und auf volle Euro aufrunden. -/
-def anheben2027 (g : Nat) : Nat := (g * 1022666 + 999999) / 1000000
+/-- § 2 der Verordnung: um 2,2666 % **periodisch** anheben und auf volle Euro aufrunden. 2,2666… %
+    sind zwei Drittel der Inflationsrate von 3,4 % (= 17/750); der Faktor ist also exakt 767/750,
+    nicht die abgeschnittene Dezimalzahl 1,022666. -/
+def anheben2027 (g : Nat) : Nat := (g * 767 + 749) / 750
+
+/-- Der periodische Satz macht einen Unterschied: Bei 1 500 000 Euro ergibt der exakte Faktor genau
+    1 534 000 Euro; mit der abgeschnittenen Dezimalzahl 1,022666 wären es (aufgerundet) nur
+    1 533 999 Euro. Für die Beträge der Verordnung stimmen beide überein
+    (`tarif2027_nach_verordnung`). -/
+example : anheben2027 1500000 = 1534000 ∧ (1500000 * 1022666 + 999999) / 1000000 = 1533999 := by
+  decide
 
 /-- Die Tabelle in § 3 der Verordnung folgt aus der Rechenvorschrift in § 2. -/
 theorem tarif2027_nach_verordnung :

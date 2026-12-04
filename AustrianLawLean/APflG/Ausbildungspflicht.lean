@@ -149,13 +149,15 @@ theorem abschluss_beendet (geb stichtag : Datum) (l : Lage) (h : l.abschluss = t
   simp [ausbildungspflichtig, h]
 
 /-- Beispiele für beide Ausgänge: Eine Jugendliche, am 15. März 2011 geboren, ist am 1. Oktober 2026
-    (Schulpflicht seit 1. September 2026 erfüllt) ausbildungspflichtig, am 1. Oktober 2029 (mit 18)
-    nicht mehr; mit Lehrabschluss oder ohne Aufenthalt nie; am 31. August 2026 noch schulpflichtig. -/
+    (Schulpflicht seit 1. September 2026 erfüllt) ausbildungspflichtig, am 14. März 2029 noch, ab dem
+    15. März 2029 (18. Geburtstag) nicht mehr, also auch am 1. Oktober 2029 nicht; mit Lehrabschluss
+    oder ohne Aufenthalt nie; am 31. August 2026 noch schulpflichtig. -/
 theorem ausbildungspflichtig_beispiele :
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2026, 10, 1⟩ {} = true ∧
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2026, 8, 31⟩ {} = false ∧
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2029, 3, 14⟩ {} = true ∧
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2029, 3, 15⟩ {} = false ∧
+    ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2029, 10, 1⟩ {} = false ∧
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2027, 10, 1⟩ { abschluss := true } = false ∧
     ausbildungspflichtig ⟨2011, 3, 15⟩ ⟨2027, 10, 1⟩ { aufenthalt := false } = false := by
   decide

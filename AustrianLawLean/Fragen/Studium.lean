@@ -83,14 +83,22 @@ open StudFG.Studienwechsel in
 /-- **Frage:** Verliere ich die Studienbeihilfe, wenn ich nach drei Semestern das Studium wechsle?
     **Antwort:** Ja. Wer das Studium nach dem dritten Semester wechselt, hat nach § 17 Abs 1 Z 2 StudFG
     keinen günstigen Studienerfolg, und der Anspruch erlischt (§ 50 Abs 2 Z 3 StudFG). Die Sperre dauert so
-    viele Semester, wie man im alten Studium war (hier drei), und jede anerkannte Prüfung verkürzt sie um ein
-    Semester. Bei einem Wechsel nach dem zweiten Semester verliert man die Beihilfe dadurch nicht. Das
+    viele Semester, wie man im alten Studium war (hier drei). Anerkannte Prüfungen aus dem alten Studium
+    verkürzen sie; ihr Umfang wird insgesamt auf ganze Semester aufgerundet: Schon eine Prüfung (5 ECTS)
+    bringt ein Semester, zwei Prüfungen zu je 5 ECTS aber auch nur eines. Bei einem Wechsel nach dem
+    zweiten Semester verliert man die Beihilfe dadurch nicht, wenn es höchstens der zweite Wechsel ist und
+    man im alten Studium einen günstigen Studienerfolg nachgewiesen hat (§ 17 Abs 1 Z 1 und 3 StudFG). Das
     bisher Ausgezahlte muss man nicht zurückzahlen, wenn in den ersten beiden Semestern wenigstens die
-    Hälfte der Nachweise (15 ECTS) erbracht wurde. -/
+    Hälfte der Nachweise (15 ECTS im Bachelor) erbracht wurde. -/
 theorem frage_beihilfe_wechsel :
     gruende { semesterImVorstudium := 3 } = [.zuSpaet] ∧
+    erloeschenDurchWechsel
+      (beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true true) = true ∧
     gruende { semesterImVorstudium := 2 } = [] ∧
-    wartezeit 3 0 = 3 ∧ wartezeit 3 10 = 2 := by
+    erloeschenDurchWechsel
+      (beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true) = false ∧
+    wartezeit 3 0 = 3 ∧ wartezeit 3 5 = 2 ∧ wartezeit 3 10 = 2 ∧
+    rueckzahlungErsteSemester 30 15 false = false := by
   decide
 
 end AustrianLawLean.Fragen.Studium

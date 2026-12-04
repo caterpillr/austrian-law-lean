@@ -61,7 +61,9 @@ Keine eigene zitiert; das Modell setzt nur den Wortlaut um. Die Eigentumsklage (
   unzumutbar beeinträchtigt; Abs 2 verlangt nur eine wesentliche Beeinträchtigung der ortsüblichen
   Benutzung. Wo Abs 3 greift, greift auch das Maß des Abs 2 (`baum_untersagbar_impliziert_ueber_mass`).
 * **Genehmigte Anlage: nur Geld (`genehmigte_anlage_nur_schaden`):** Überschreitet eine behördlich
-  genehmigte Anlage das Maß, gibt es nach § 364a nur Schadenersatz, keinen Unterlassungsanspruch.
+  genehmigte Anlage das Maß, gibt es nach § 364a nur Schadenersatz, keinen Unterlassungsanspruch,
+  außer bei unmittelbarer Zuleitung ohne besonderen Rechtstitel: Die ist nach § 364 Abs 2 Satz 2
+  „unter allen Umständen“ zu untersagen (`zuleitung_immer_unterlassung`).
 * **Hälfte der Kosten (`kosten_summe`, `baumeigentuemer_hoechstens_haelfte`):** Beim Abschneiden trägt
   der Beeinträchtigte die Kosten; ist ein Schaden entstanden oder droht offenbar, zahlt der
   Baumeigentümer die Hälfte, nie mehr, und beide Anteile ergeben genau die Kosten.
