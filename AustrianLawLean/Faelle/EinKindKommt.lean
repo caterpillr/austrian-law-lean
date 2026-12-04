@@ -25,7 +25,8 @@ Vier Gesetze (MSchG, VKG, KBGG, FLAG) und das Einkommensteuergesetz greifen inei
 * **Kündigung (`anna_kuendigung`):** Wegen der bekannten Schwangerschaft ist die Kündigung ohne vorherige
   Zustimmung des Gerichts rechtsunwirksam (§ 10 Abs 1 und 6 MSchG); wusste der Arbeitgeber nichts, rettet
   die Bekanntgabe binnen fünf Arbeitstagen (Abs 2). Die Schutzfrist vor und nach der Geburt beträgt
-  zusammen 16 Wochen.
+  zusammen 16 Wochen, bei früherer Geburt wie bei Geburt zum Termin; kommt das Kind später, verlängert
+  sich die Frist davor, und die Gesamtfrist ist entsprechend länger (zwei Wochen später: 18 Wochen).
 * **Karenzteilung (`karenzteilung`):** Anna in Karenz vom 3. bis 12. Lebensmonat (zehn Monate), Ben vom
   13. bis 24. (zwölf Monate) ist ein zulässiger Plan: zwei Teile, jeder mindestens zwei Monate, Ende im
   24. Lebensmonat. Allein könnte Anna nur bis zum 22. Lebensmonat in Karenz bleiben.
@@ -81,7 +82,7 @@ open EStG.Absetzbetraege (Aufteilung fbpAnteilViertelCent aufteilungZulaessig202
     aber Anna meldet binnen fünf Arbeitstagen, ist sie ebenso unwirksam; ohne Meldung wäre sie wirksam.
     Fünf Monate nach der Geburt gäbe es keinen Sonderschutz nach § 10 mehr. Bei einer normalen Geburt
     ergeben die Schutzfristen vor und nach der Geburt zusammen 16 Wochen (hier: Geburt zwei Wochen
-    früher: sechs plus zehn). -/
+    früher: sechs plus zehn; käme das Kind zwei Wochen später, wären es 10 plus 8, zusammen 18). -/
 theorem anna_kuendigung :
     kuendigung .schwanger true false false = .rechtsunwirksam ∧
     kuendigung .schwanger true false true = .wirksamMitGerichtszustimmung ∧
@@ -90,7 +91,8 @@ theorem anna_kuendigung :
     kuendigung (.nachEntbindung 5) true false false = .keinSonderschutz ∧
     beschaeftigungsverbotVorGeburt 8 false = true ∧
     schutzfristNachWochen false 0 = some 8 ∧
-    fristVorWochen 2 + (schutzfristNachWochen false 2).getD 0 = 16 := by
+    fristVorWochen 2 + (schutzfristNachWochen false 2).getD 0 = 16 ∧
+    fristVorWochenSpaeter 2 + (schutzfristNachWochen false 0).getD 0 = 18 := by
   decide
 
 /-- Der Karenzplan der Eltern: Beginn nach zwei Lebensmonaten (Schutzfrist von acht Wochen), Anna zehn
@@ -111,8 +113,8 @@ theorem karenzteilung :
 
 /-- Beide Eltern erfüllen die Voraussetzungen (Annas maßgebliche Einkünfte 5 000 Euro, Bens 4 000 Euro im
     Jahr; beide waren die letzten 182 Tage vor der Geburt erwerbstätig). -/
-def anna : Voraussetzungen := ⟨true, true, true, 5000, true⟩
-def ben : Voraussetzungen := ⟨true, true, true, 4000, true⟩
+def anna : Voraussetzungen := ⟨true, true, true, 5000, true, false⟩
+def ben : Voraussetzungen := ⟨true, true, true, 4000, true, false⟩
 
 /-- Teil 3: Konto mit 365 gewählten Tagen. Anna 250, Ben 206 Tage (zusammen 456 = Höchstdauer mit Partner),
     ein Wechsel, kleinster Block 206 Tage. Beide haben Anspruch, der Plan ist gültig, der
@@ -159,14 +161,16 @@ theorem familienbeihilfe_lena :
 /-- Teil 6: Familienbonus Plus 2026 für drei Monate (Oktober bis Dezember), Kind unter 18: 100 % zu Ben
     ergibt 50 004 Cent (500,04 Euro), 50 zu 50 je 25 002 Cent (250,02 Euro). Die Aufteilung 100 zu 0 und
     50 zu 50 ist 2026 zulässig, 75 zu 25 nicht; ab 2027 bleiben für ein Kind unter vier Jahren 100 zu 0
-    und 50 zu 50 zulässig. -/
+    und 50 zu 50 zulässig (75 zu 25 nicht). -/
 theorem familienbonus_lena :
     fbpAnteilViertelCent false 3 .ganz / 4 = 50004 ∧
     fbpAnteilViertelCent false 3 .halb / 4 = 25002 ∧
     aufteilungZulaessig2026 false .ganz .null = true ∧
     aufteilungZulaessig2026 false .halb .halb = true ∧
     aufteilungZulaessig2026 false .dreiViertel .einViertel = false ∧
-    aufteilungZulaessig2027 false true .ganz .null = true := by
+    aufteilungZulaessig2027 false true .ganz .null = true ∧
+    aufteilungZulaessig2027 false true .halb .halb = true ∧
+    aufteilungZulaessig2027 false true .dreiViertel .einViertel = false := by
   decide
 
 end AustrianLawLean.Faelle.EinKindKommt

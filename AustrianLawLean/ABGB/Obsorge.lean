@@ -66,7 +66,7 @@ Modul rechnet mit dem Wortlaut; ob das Gericht die beiderseitige Obsorge anordne
 * **Ehe oder Erklärung (`unverheiratet_nur_mutter`):** Wer bei der Geburt nicht verheiratet ist, hat die
   alleinige Obsorge nur bei der Mutter; beide Eltern haben sie erst durch die Eheschließung
   (§ 177 Abs 1 Satz 2), eine wirksame, nicht widerrufene Erklärung vor dem Standesbeamten
-  (Abs 2) oder eine gerichtlich genehmigte Vereinbarung (Abs 3, hier als Parameter).
+  (Abs 2) oder eine dem Gericht vorgelegte Vereinbarung der Eltern (Abs 3: nach dem Wortlaut „vorlegen“, nicht „genehmigen“; hier als Parameter).
 * **Scheidung ändert die Obsorge nicht von selbst (`scheidung_aendert_obsorge_nicht`):** Nach Auflösung der
   Ehe oder der häuslichen Gemeinschaft bleibt die Obsorge beider Eltern aufrecht (§ 179 Abs 1), solange
   sie nicht vor Gericht (oder durch gerichtliche Entscheidung) etwas anderes regeln.
@@ -81,6 +81,7 @@ Modul rechnet mit dem Wortlaut; ob das Gericht die beiderseitige Obsorge anordne
 * Gerichtliche Verfahren (Antragsrecht, vorläufige elterliche Verantwortung nach § 180 im Einzelnen,
   Dauer sechs Monate nur als Konstante), Kindeswohlprüfung (§ 138: zwölf Kriterien), Entziehung der
   Obsorge (§ 181) als Wertung, Pflegeeltern (§§ 184, 185), Namensrecht, Vertretung des Kindes.
+* Wer die Obsorge hat, wenn beide Eltern verhindert sind (§ 178 Abs 1; Gericht, § 204 ff): `obsorgeNachVerhinderung true true = none`.
 * Der Widerruf der Erklärung vor dem Standesbeamten (§ 177 Abs 2 Satz 4, acht Wochen) ist nur als
   Parameter `erklaerungWirksam` (wirksam und nicht widerrufen) enthalten.
 
@@ -155,17 +156,28 @@ example : hauptbetreuungKorrekt true true = true ∧ hauptbetreuungKorrekt true 
 
 /-- § 178 Abs 1 ABGB: Ist ein Elternteil, der mit dem anderen gemeinsam betraut war, verhindert
     (gestorben, Aufenthalt seit mindestens sechs Monaten unbekannt, nicht erreichbar oder Obsorge
-    entzogen), so ist der andere insoweit allein mit der Obsorge betraut. -/
-def obsorgeNachVerhinderung (mutterVerhindert vaterVerhindert : Bool) : Obsorge :=
+    entzogen), so ist der andere insoweit allein mit der Obsorge betraut. Sind beide verhindert, ist
+    kein Elternteil betraut; wer dann die Obsorge hat (Gericht, § 204 ff), sagt das Modell nicht:
+    `none`. -/
+def obsorgeNachVerhinderung (mutterVerhindert vaterVerhindert : Bool) : Option Obsorge :=
   match mutterVerhindert, vaterVerhindert with
-  | true, false => .nurVater
-  | false, true => .nurMutter
-  | _, _ => .beide
+  | true, false => some .nurVater
+  | false, true => some .nurMutter
+  | false, false => some .beide
+  | true, true => none
 
 example :
-    obsorgeNachVerhinderung true false = .nurVater ∧ obsorgeNachVerhinderung false true = .nurMutter ∧
-    obsorgeNachVerhinderung false false = .beide := by
+    obsorgeNachVerhinderung true false = some .nurVater ∧
+    obsorgeNachVerhinderung false true = some .nurMutter ∧
+    obsorgeNachVerhinderung false false = some .beide ∧
+    obsorgeNachVerhinderung true true = none := by
   decide
+
+/-- Befund (§ 178 Abs 1): Sind beide Eltern verhindert, ist im Modell nie ein Elternteil mit der Obsorge
+    betraut (kein `some`); sonst ist stets jemand betraut. -/
+theorem beide_verhindert_niemand_betraut (m v : Bool) :
+    obsorgeNachVerhinderung m v = none ↔ (m = true ∧ v = true) := by
+  cases m <;> cases v <;> simp [obsorgeNachVerhinderung]
 
 /-! ## Persönliche Kontakte (§ 187) -/
 

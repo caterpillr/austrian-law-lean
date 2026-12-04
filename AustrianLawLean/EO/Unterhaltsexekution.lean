@@ -47,12 +47,15 @@ Abgefragt: `ris.py judikatur "EO §291a"`, Gericht `Justiz`.
 * **Vorrang der laufenden Unterhalte (`vorweg_laufender_unterhalt`):** Aus dem Unterschiedsbetrag werden
   zuerst die laufenden Unterhaltsansprüche befriedigt (höchstens in Höhe ihrer laufenden Leistungen), erst
   der Rest geht an Rückstände und die übrigen Forderungen nach Abs 1. Nie wird mehr verteilt als der
-  Unterschiedsbetrag (`verteilung_summe_hoechstens_unterschied`).
+  Unterschiedsbetrag (`verteilung_summe_hoechstens_unterschied`); die Anteile mehrerer laufender
+  Unterhaltsgläubiger übersteigen zusammen den vorweg verteilten Betrag nicht
+  (`anteile_summe_hoechstens_vorweg`) und einzeln nicht ihre Leistung (`anteil_hoechstens_leistung`).
 * **Zahlen des Falls:** Mit den Zahlen des Falls
   (`Faelle/Lohnpfaendung.lean`): Bei 2 400 Euro netto und zwei Unterhaltspflichten sind 285 Euro für eine
   gewöhnliche Gläubigerin pfändbar, 973,95 Euro für ein Kind, das seinen Unterhalt exekutiert. Dass der
   Unterschiedsbetrag trotz Insolvenzverfahren pfändbar bleibt, ist Rechtsprechung (RS0128751), nicht
-  Modell.
+  Modell (die Exekutionssperre des § 206 Abs 1 IO gilt im Abschöpfungsverfahren, die Wirkung der
+  Eröffnung steht in § 10 IO).
 
 **Annahmen:** (1) Die Personen, die Exekution wegen Unterhalts führen, zählen bei den Unterhaltsberechtigten
 nicht mit (§ 291b Abs 2 Halbsatz 2); die übrigen schon. (2) Die 75 % werden auf Cent abgerundet; das spielt nur eine Rolle, wenn 75 % eines Zehn-Cent-Betrags auf
@@ -163,9 +166,32 @@ theorem verteilung_summe_hoechstens_unterschied (u l f : Nat) :
   simp
   omega
 
-/-- Befund: Die Anteile der einzelnen laufenden Unterhaltsgläubiger übersteigen weder ihre laufende
-    monatliche Leistung noch zusammen den vorweg verteilten Betrag: Der Anteil eines Gläubigers mit der
-    Leistung `m ≤ l` ist höchstens `m`. -/
+/-- Hilfssatz: Die Summe der abgerundeten Anteile `x * m / l` ist höchstens `x * (Summe der m) / l`. -/
+theorem summe_anteile_le (x l : Nat) (ms : List Nat) :
+    (ms.map (fun m => x * m / l)).sum ≤ x * ms.sum / l := by
+  induction ms with
+  | nil => simp
+  | cons m ms ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have h1 : x * m / l + x * ms.sum / l ≤ (x * m + x * ms.sum) / l := Nat.div_add_div_le_add_div
+    have h2 : x * (m + ms.sum) = x * m + x * ms.sum := Nat.mul_add _ _ _
+    rw [h2]
+    omega
+
+/-- Befund: Die Anteile aller laufenden Unterhaltsgläubiger (mit den Leistungen `ms`, zusammen `l`)
+    übersteigen zusammen den vorweg verteilten Betrag nicht. -/
+theorem anteile_summe_hoechstens_vorweg (u : Nat) (ms : List Nat) :
+    (ms.map (fun m => anteilLaufend u ms.sum m)).sum ≤ (verteile u ms.sum 0).laufend := by
+  unfold anteilLaufend
+  have h := summe_anteile_le (verteile u ms.sum 0).laufend ms.sum ms
+  have h2 : (verteile u ms.sum 0).laufend * ms.sum / ms.sum ≤ (verteile u ms.sum 0).laufend := by
+    rcases Nat.eq_zero_or_pos ms.sum with h0 | h0
+    · rw [h0]; simp
+    · rw [Nat.mul_div_cancel _ h0]; exact Nat.le_refl _
+  omega
+
+/-- Befund: Der Anteil eines einzelnen laufenden Unterhaltsgläubigers übersteigt seine laufende
+    monatliche Leistung nicht: Der Anteil eines Gläubigers mit der Leistung `m ≤ l` ist höchstens `m`. -/
 theorem anteil_hoechstens_leistung (u l m : Nat) (h : m ≤ l) : anteilLaufend u l m ≤ m := by
   unfold anteilLaufend verteile
   simp only

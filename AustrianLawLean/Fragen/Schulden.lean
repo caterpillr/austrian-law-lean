@@ -38,8 +38,9 @@ theorem frage_sonderzahlung :
 open EO.Existenzminimum EO.Unterhaltsexekution in
 /-- **Frage:** Kann mein Kind, das seinen Unterhalt exekutiert, bei meinem Nettogehalt von 2 400 Euro
     (zwei Unterhaltspflichten) mehr pfänden als die Bank?
-    **Antwort:** Ja, bei der Exekution wegen Unterhalt bleiben mir nur 75 % des Freibetrags, im Modell sind
-    973,95 Euro statt 285 Euro pfändbar. -/
+    **Antwort:** Ja, bei der Exekution wegen Unterhalt bleiben mir nur 75 % des Freibetrags, und dieser wird
+    ohne den Unterhaltszuschlag für das exekutierende Kind berechnet; im Modell sind 973,95 Euro statt
+    285 Euro pfändbar (75 % des vollen Freibetrags von 2 115 Euro allein ergäben nur 813,75 Euro). -/
 theorem frage_kind_pfaendet_mehr :
     pfaendbar .monat richtsatz2026 true 2 240000 < pfaendbar291b .monat richtsatz2026 true 2 1 240000 ∧
     pfaendbar291b .monat richtsatz2026 true 2 1 240000 = 97395 := by
@@ -48,13 +49,15 @@ theorem frage_kind_pfaendet_mehr :
 /-! ## Privatkonkurs -/
 
 open IO.Abschoepfung in
-/-- **Frage:** Dauert die Abtretung des pfändbaren Einkommens im Abschöpfungsverfahren mit Tilgungsplan
-    drei Jahre und mit Abschöpfungsplan fünf Jahre?
-    **Antwort:** Ja, nach § 199 Abs 2 IO: drei Jahre beim Tilgungsplan, fünf Jahre beim Abschöpfungsplan, ab
-    Rechtskraft des Einleitungsbeschlusses; danach die Restschuldbefreiung. -/
+/-- **Frage:** Ich bin angestellt, betreibe kein Unternehmen und beantrage am 4. Dezember 2026 das
+    Abschöpfungsverfahren. Kann ich noch den dreijährigen Tilgungsplan wählen?
+    **Antwort:** Nein, nach § 283 Abs 9 IO ist der Tilgungsplan für Verbraucher mit Ablauf des 16. Juli 2026
+    außer Kraft getreten (er gilt nur für Anträge, die vor dem 17. Juli 2026 eingelangt sind, und für
+    Unternehmer); im Modell bleibt mir nur der Abschöpfungsplan mit fünf Jahren Abtretung. -/
 theorem frage_privatkonkurs_dauer :
-    Plan.laufzeitJahre .tilgungsplan = 3 ∧ Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
-    restschuldbefreiung .tilgungsplan 3 false false = true := by
+    offenePlaene true { jahr := 2026, monat := 12, tag := 4 } = [.abschoepfungsplan] ∧
+    Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
+    restschuldbefreiung .abschoepfungsplan 5 false false = true := by
   decide
 
 /-! ## Verbraucherkredit -/

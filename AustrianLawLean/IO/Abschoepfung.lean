@@ -1,11 +1,12 @@
 import AustrianLawLean.IO.Schuldenregulierung
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-# Abschöpfungsverfahren mit Restschuldbefreiung (§§ 199 bis 203, 210, 211, 213 IO)
+# Abschöpfungsverfahren mit Restschuldbefreiung (§§ 199 bis 203, 210, 211, 213, 283 IO)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. IO § 199 (`NOR40236984`), § 200 (`NOR40118521`),
 § 201 (`NOR40236985`), § 202 (`NOR40236986`), § 203 (`NOR40236987`), § 210 (`NOR40236991`), § 211
-(`NOR40118531`), § 213 (`NOR40236994`).
+(`NOR40118531`), § 213 (`NOR40236994`), § 283 (`NOR40237003`).
 
 Zitate:
 * **§ 199 Abs 1 IO:** „Der Schuldner kann im Lauf des Insolvenzverfahrens, spätestens mit dem Antrag auf
@@ -49,22 +50,38 @@ Zitate:
   ist, sich um eine solche zu bemühen und keine zumutbare Tätigkeit abzulehnen“ […] „8. keine neuen
   Schulden einzugehen, die er bei Fälligkeit nicht bezahlen kann.“
 * **§ 211 Abs 1 IO** (Auszug): „Das Gericht hat auf Antrag eines Insolvenzgläubigers das
-  Abschöpfungsverfahren vorzeitig einzustellen, wenn der Schuldner“ […] „2. eine seiner Obliegenheiten
-  verletzt und dadurch die Befriedigung der Insolvenzgläubiger beeinträchtigt; dies gilt nicht, wenn den
-  Schuldner kein Verschulden trifft.“
+  Abschöpfungsverfahren vorzeitig einzustellen, wenn der Schuldner 1. wegen einer Straftat nach den
+  §§ 156, 158, 162 oder 292a StGB rechtskräftig verurteilt wurde und diese Verurteilung weder getilgt ist
+  noch der beschränkten Auskunft aus dem Strafregister unterliegt oder die Obliegenheit nach § 210 Abs. 1
+  Z 8 verletzt oder 2. eine seiner Obliegenheiten verletzt und dadurch die Befriedigung der
+  Insolvenzgläubiger beeinträchtigt; dies gilt nicht, wenn den Schuldner kein Verschulden trifft.“
 * **§ 213 Abs 1 Satz 1 IO:** „Nach Ende der Laufzeit der Abtretungserklärung oder wenn die
   Insolvenzforderungen aller Gläubiger, die ihre Forderungen angemeldet haben, befriedigt wurden, hat das
   Gericht das Abschöpfungsverfahren, das nicht eingestellt wurde, für beendet zu erklären und
   gleichzeitig auszusprechen, dass der Schuldner von den im Verfahren nicht erfüllten Verbindlichkeiten
   gegenüber den Insolvenzgläubigern befreit ist (Restschuldbefreiung).“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+* **§ 283 Abs 9 IO:** „Die Bestimmungen über den Tilgungsplan (§§ 199, 201 Abs. 2, § 216 Abs. 1) treten,
+  soweit davon Verbraucher erfasst sind, mit Ablauf des 16. Juli 2026 außer Kraft; diese Bestimmungen
+  bleiben anwendbar, wenn der Antrag auf Durchführung des Abschöpfungsverfahrens mit Restschuldbefreiung
+  mit Tilgungsplan vor dem 17. Juli 2026 bei Gericht eingelangt ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Der Text des § 199 selbst nennt
+den Tilgungsplan unverändert; die Einschränkung für Verbraucher steht nur in § 283 Abs 9.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel; zum
-Unterhalt im Abschöpfungsverfahren siehe **OGH RS0125930** (`IO/Schuldenregulierung.lean`) und
-**RS0128751** (`EO/Unterhaltsexekution.lean`). Weitere Rechtssätze sind nicht eingearbeitet.
+Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel;
+`"IO §211"`, Gericht `Justiz`: drei Rechtssätze, davon einer hier eingearbeitet. Zum Unterhalt im
+Abschöpfungsverfahren siehe **OGH RS0125930** (`IO/Schuldenregulierung.lean`) und **RS0128751**
+(`EO/Unterhaltsexekution.lean`). Zur Frage, ob § 210 Abs 1 Z 8 unter § 211 Abs 1 Z 1 fällt, gibt es keinen
+Rechtssatz; das steht im Gesetzeswortlaut.
+* **OGH RS0135278** (ECLI:AT:OGH0002:2024:RS0135278, IO § 211, § 213 Abs 1), im Wortlaut: „Nur wenn bei
+  Ende der Laufzeit der Abtretungserklärung bereits ein (offener) Antrag eines Insolvenzgläubigers auf
+  vorzeitige Einstellung des Abschöpfungsverfahrens nach § 211 IO vorliegt, ist über diesen gemäß § 213
+  Abs 1 Satz 2 IO vorrangig zu entscheiden. Anderenfalls ist ohne weiteres nach § 213 Abs 1 Satz 1 IO
+  Beschluss zu fassen.“ (Nicht modelliert: Das Modell kennt den offenen Antrag am Laufzeitende nur als
+  Parameter `eingestellt` der `restschuldbefreiung`.)
 
 ## Befunde
 
@@ -73,18 +90,32 @@ Unterhalt im Abschöpfungsverfahren siehe **OGH RS0125930** (`IO/Schuldenregulie
   Rechtskraft des Einleitungsbeschlusses; danach folgt die Restschuldbefreiung (`restschuldbefreiung`).
   Das ist die Laufzeit der Abtretungserklärung; die Dauer des Insolvenzverfahrens davor kommt dazu und
   ist nicht modelliert.
+* **Tilgungsplan nicht mehr für Verbraucher (`verbraucher_nach_stichtag_nur_abschoepfungsplan`,
+  `unternehmer_immer_tilgungsplan`, `verbraucher_vor_stichtag_tilgungsplan`):** Nach § 283 Abs 9 IO ist
+  der dreijährige Tilgungsplan für Verbraucher mit Ablauf des 16. Juli 2026 außer Kraft getreten; er
+  bleibt nur für Anträge, die vor dem 17. Juli 2026 bei Gericht eingelangt sind. Ein Verbraucher, der
+  heute (Rechtsstand 4. Dezember 2026) den Antrag stellt, hat nur den fünfjährigen Abschöpfungsplan
+  (`verbraucher_heute_fuenf_jahre`). Für Unternehmer bleibt der Tilgungsplan. „Verbraucher“ ist ein
+  Parameter des Modells; wer es ist, steht nicht in § 283 Abs 9 und wird hier nicht geprüft.
 * **Nach 20 Jahren wieder (`abschoepfung_sperre_laenger_als_zahlungsplan_sperre`):** Ein neues
   Abschöpfungsverfahren ist erst 20 Jahre nach der Einleitung des früheren möglich (§ 201 Abs 1 Z 6), ein
   Zahlungsplan schon nach zehn (§ 194 Abs 2 Z 4).
 * **Abweisung nur auf Antrag eines Gläubigers (`ohne_glaeubigerantrag_keine_abweisung`):** Auch bei einem
   Einleitungshindernis weist das Gericht nur auf Antrag eines Insolvenzgläubigers ab (§ 201 Abs 4); ohne
   Hindernis und bei gedeckten Kosten wird eingeleitet.
-* **Reihenfolge der Verteilung (`verteilung_summe_hoechstens_betrag`):** Der Treuhänder verteilt erst
-  an die Masseforderungen, dann die Kosten, dann die Insolvenzgläubiger (§ 203 Abs 1); verteilt wird nie
-  mehr als eingegangen ist. Ab 10 % Quote wird schon vorher verteilt.
-* **Vorzeitiges Ende nur mit Verschulden (`einstellung_braucht_verschulden`):** Bei einer Obliegenheitsverletzung
-  nach § 211 Abs 1 Z 2 wird nicht eingestellt, wenn den Schuldner kein Verschulden trifft (ohne
-  Beeinträchtigung der Gläubigerbefriedigung oder ohne Antrag ebenfalls nicht, im Modell Konjunktion).
+* **Reihenfolge der Verteilung (`verteilung_summe_hoechstens_betrag`, `verteilung_vorrang`):** Der
+  Treuhänder verteilt erst an die Masseforderungen, dann die Kosten, dann die Insolvenzgläubiger
+  (§ 203 Abs 1); verteilt wird nie mehr als eingegangen ist, und die Kosten bekommen erst etwas, wenn die
+  Masseforderungen voll gedeckt sind, die Insolvenzgläubiger erst, wenn auch die Kosten voll gedeckt sind.
+  Ab 10 % Quote wird schon vorher verteilt.
+* **Vorzeitiges Ende, zwei Wege (`einstellung_z2_braucht_verschulden`,
+  `einstellung_z1_ohne_verschulden`):** Bei einer sonstigen Obliegenheitsverletzung (§ 211 Abs 1 Z 2)
+  wird nicht eingestellt, wenn den Schuldner kein Verschulden trifft; sie muss zudem die Befriedigung der
+  Gläubiger beeinträchtigen. Eine Verurteilung nach §§ 156, 158, 162, 292a StGB und neue Schulden, die der
+  Schuldner bei Fälligkeit nicht bezahlen kann (Verletzung des § 210 Abs 1 Z 8), stehen dagegen in Z 1:
+  Sie führen auf Antrag eines Insolvenzgläubigers ohne Beeinträchtigungs- und Verschuldensprüfung der Z 2
+  zur Einstellung. Der Antrag eines Insolvenzgläubigers ist immer Voraussetzung (nur Abs 3, Tod des
+  Schuldners, geschieht von Amts wegen, und ist nicht modelliert).
 
 **Annahmen:** (1) Laufzeit in ganzen Jahren, Monate = 12 mal Jahre. (2) Die Hindernisse sind als
 Wahrheitswerte vom Aufrufer zu liefern (Verurteilungen, Verletzung von Mitwirkungspflichten und
@@ -94,6 +125,8 @@ Erwerbsobliegenheit sind Tatfragen).
 
 * Die Hindernisse nach § 201 Abs 1 Z 3 und 4 und Abs 2 (nur summarisch im Parameter
   `sonstigesHindernis`), § 201 Abs 3 (Fristen bei Nichtunternehmern), Abtretung an Dritte.
+* Wer „Verbraucher“ im Sinn des § 283 Abs 9 ist (Parameter), Übergangsrecht darüber hinaus (§ 283
+  Abs 6), die Antragsfrist von einem Jahr (§ 211 Abs 1 Satz 2), Einstellung nach § 211 Abs 2 und Abs 3.
 * Die Obliegenheiten des § 210 im Einzelnen (hier ein Parameter), selbständige Tätigkeit (§ 210 Abs 2),
   Rechnungslegung, Treuhänderkosten, Widerruf der Restschuldbefreiung (§ 216), Wirkung der
   Restschuldbefreiung (§ 214) und Ausnahmen (Unterhalt, Strafen: nicht geprüft).
@@ -118,6 +151,22 @@ inductive Plan where
 def Plan.laufzeitJahre : Plan → Nat
   | .tilgungsplan => 3
   | .abschoepfungsplan => 5
+
+/-- Erster Tag ohne Tilgungsplan für Verbraucher: 17. Juli 2026 (§ 283 Abs 9: außer Kraft mit Ablauf des
+    16. Juli 2026). -/
+def stichtagTilgungsplan : Grundlagen.Datum := { jahr := 2026, monat := 7, tag := 17 }
+
+/-- Steht der Tilgungsplan offen? Für Verbraucher nur, wenn der Antrag auf Durchführung des
+    Abschöpfungsverfahrens vor dem 17. Juli 2026 bei Gericht eingelangt ist; für andere Schuldner
+    (Unternehmer) unverändert (§ 283 Abs 9 IO). -/
+def tilgungsplanOffen (verbraucher : Bool) (antragEingelangt : Grundlagen.Datum) : Bool :=
+  !verbraucher || Grundlagen.Datum.lt antragEingelangt stichtagTilgungsplan
+
+/-- Die Pläne, die dem Schuldner offenstehen: der Abschöpfungsplan immer, der Tilgungsplan nur nach
+    `tilgungsplanOffen` (§ 199 Abs 1 mit § 283 Abs 9 IO). -/
+def offenePlaene (verbraucher : Bool) (antragEingelangt : Grundlagen.Datum) : List Plan :=
+  if tilgungsplanOffen verbraucher antragEingelangt then [.tilgungsplan, .abschoepfungsplan]
+  else [.abschoepfungsplan]
 
 /-- Sperre für ein neues Abschöpfungsverfahren in Jahren (§ 201 Abs 1 Z 6). -/
 def sperreJahre : Nat := 20
@@ -173,11 +222,18 @@ def restschuldbefreiung (p : Plan) (jahreSeitEinleitung : Nat) (alleBefriedigt e
     Bool :=
   !eingestellt && (decide (p.laufzeitJahre ≤ jahreSeitEinleitung) || alleBefriedigt)
 
-/-- Vorzeitige Einstellung wegen Obliegenheitsverletzung (§ 211 Abs 1 Z 2): Verletzung und
+/-- Vorzeitige Einstellung wegen sonstiger Obliegenheitsverletzung (§ 211 Abs 1 Z 2): Verletzung und
     Beeinträchtigung der Gläubigerbefriedigung, außer den Schuldner trifft kein Verschulden. Voraussetzung
-    ist ein Antrag eines Insolvenzgläubigers. -/
+    ist ein Antrag eines Insolvenzgläubigers. Verurteilung und neue Schulden (Z 1) siehe `einstellung`. -/
 def einstellungNachObliegenheit (antrag verletzt beeintraechtigt verschuldet : Bool) : Bool :=
   antrag && verletzt && beeintraechtigt && verschuldet
+
+/-- Vorzeitige Einstellung nach § 211 Abs 1 auf Antrag eines Insolvenzgläubigers: Z 1 (`z1`: rechtskräftige
+    Verurteilung nach §§ 156, 158, 162, 292a StGB, nicht getilgt, oder Verletzung des § 210 Abs 1 Z 8:
+    neue Schulden, die bei Fälligkeit nicht bezahlt werden können) genügt allein; sonst gilt Z 2
+    (`einstellungNachObliegenheit`). -/
+def einstellung (antrag z1 verletzt beeintraechtigt verschuldet : Bool) : Bool :=
+  antrag && (z1 || (verletzt && beeintraechtigt && verschuldet))
 
 /-- Ergebnis der Verteilung durch den Treuhänder (§ 203 Abs 1). -/
 structure Verteilt where
@@ -227,6 +283,26 @@ example :
     verteile 250 100 200 = { masse := 100, kosten := 150, glaeubiger := 0 } := by
   decide
 
+/-- Beispiele für die vorzeitige Einstellung: Neue Schulden (Z 1) führen auf Antrag auch ohne Verschulden
+    und ohne Beeinträchtigung zur Einstellung; die sonstige Obliegenheitsverletzung (Z 2) nicht; ohne
+    Antrag nie. -/
+example :
+    einstellung true true false false false = true ∧
+    einstellung true false true true false = false ∧
+    einstellung true false true true true = true ∧
+    einstellung false true true true true = false := by
+  decide
+
+/-- Beispiele zu § 283 Abs 9: Ein Verbraucher mit Antrag am 4. Dezember 2026 hat nur den
+    Abschöpfungsplan; mit Antrag am 16. Juli 2026 noch den Tilgungsplan; am 17. Juli 2026 nicht mehr;
+    ein Unternehmer hat ihn auch nach dem Stichtag. -/
+example :
+    offenePlaene true { jahr := 2026, monat := 12, tag := 4 } = [.abschoepfungsplan] ∧
+    offenePlaene true { jahr := 2026, monat := 7, tag := 16 } = [.tilgungsplan, .abschoepfungsplan] ∧
+    offenePlaene true { jahr := 2026, monat := 7, tag := 17 } = [.abschoepfungsplan] ∧
+    offenePlaene false { jahr := 2026, monat := 12, tag := 4 } = [.tilgungsplan, .abschoepfungsplan] := by
+  decide
+
 /-- Befund (§ 199 Abs 2): Laufzeit drei Jahre beim Tilgungsplan, fünf Jahre beim Abschöpfungsplan;
     der Tilgungsplan ist also zwei Jahre kürzer. -/
 theorem laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan :
@@ -234,15 +310,47 @@ theorem laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan :
     Plan.laufzeitJahre .tilgungsplan < Plan.laufzeitJahre .abschoepfungsplan := by
   decide
 
+/-- Befund (§ 283 Abs 9): Ein Verbraucher, dessen Antrag am oder nach dem 17. Juli 2026 eingelangt ist,
+    hat nur den Abschöpfungsplan. -/
+theorem verbraucher_nach_stichtag_nur_abschoepfungsplan (d : Grundlagen.Datum)
+    (h : Grundlagen.Datum.lt d stichtagTilgungsplan = false) :
+    offenePlaene true d = [.abschoepfungsplan] := by
+  simp [offenePlaene, tilgungsplanOffen, h]
+
+/-- Befund (§ 283 Abs 9): Für Unternehmer bleibt der Tilgungsplan, ganz gleich, wann der Antrag eingelangt
+    ist. -/
+theorem unternehmer_immer_tilgungsplan (d : Grundlagen.Datum) :
+    Plan.tilgungsplan ∈ offenePlaene false d := by
+  simp [offenePlaene, tilgungsplanOffen]
+
+/-- Befund (§ 283 Abs 9): Für einen Verbraucher mit Antrag vor dem 17. Juli 2026 bleibt der Tilgungsplan
+    anwendbar. -/
+theorem verbraucher_vor_stichtag_tilgungsplan (d : Grundlagen.Datum)
+    (h : Grundlagen.Datum.lt d stichtagTilgungsplan = true) :
+    Plan.tilgungsplan ∈ offenePlaene true d := by
+  simp [offenePlaene, tilgungsplanOffen, h]
+
+/-- Befund: Ein Verbraucher, der am 4. Dezember 2026 den Antrag stellt, hat nur den fünfjährigen
+    Abschöpfungsplan: jede offene Laufzeit beträgt fünf Jahre. -/
+theorem verbraucher_heute_fuenf_jahre :
+    ∀ p ∈ offenePlaene true { jahr := 2026, monat := 12, tag := 4 }, p.laufzeitJahre = 5 := by
+  decide
+
 /-- Befund: Die Sperre für ein neues Abschöpfungsverfahren (20 Jahre, § 201 Abs 1 Z 6) ist länger als
     die Sperre für einen Zahlungsplan nach einem Abschöpfungsverfahren (10 Jahre, § 194 Abs 2 Z 4):
-    Liegt die Einleitung zwischen zehn und weniger als 20 Jahren zurück, ist ein Zahlungsplan wieder
-    zulässig, ein neues Abschöpfungsverfahren aber noch nicht. -/
+    Liegt die Einleitung mindestens zehn und weniger als 20 Jahre zurück (jedes solche `j`), ist ein
+    Zahlungsplan wieder zulässig, ein neues Abschöpfungsverfahren aber noch nicht. -/
 theorem abschoepfung_sperre_laenger_als_zahlungsplan_sperre :
     Schuldenregulierung.sperreNachAbschoepfungJahre < sperreJahre ∧
-    Schuldenregulierung.zahlungsplanZulaessig { fristJahre := 5, jahreSeitAbschoepfung := some 15 } = true ∧
-    innerhalbSperre { jahreSeitAbschoepfung := some 15 } = true := by
-  decide
+    ∀ j : Nat, 10 ≤ j → j < 20 →
+      Schuldenregulierung.zahlungsplanZulaessig { fristJahre := 5, jahreSeitAbschoepfung := some j } = true ∧
+      innerhalbSperre { jahreSeitAbschoepfung := some j } = true := by
+  refine ⟨by decide, fun j h1 h2 => ⟨?_, ?_⟩⟩
+  · have h3 : ¬ j < 10 := by omega
+    simp [Schuldenregulierung.zahlungsplanZulaessig, Schuldenregulierung.unzulaessig,
+      Schuldenregulierung.abschoepfungInSperre, Schuldenregulierung.sperreNachAbschoepfungJahre,
+      Schuldenregulierung.hoechstFristJahre, h3]
+  · simp [innerhalbSperre, sperreJahre, h2]
 
 /-- Befund (§ 201 Abs 4): Ohne glaubhaft gemachten Antrag eines Insolvenzgläubigers wird nie abgewiesen,
     auch nicht bei einem Einleitungshindernis. -/
@@ -262,17 +370,40 @@ theorem nach_laufzeit_restschuldbefreiung (p : Plan) (j : Nat) (b : Bool) (h : p
     restschuldbefreiung p j b false = true := by
   simp [restschuldbefreiung, h]
 
-/-- Befund (§ 211 Abs 1 Z 2): Ohne Verschulden keine Einstellung wegen Obliegenheitsverletzung. -/
-theorem einstellung_braucht_verschulden (a v b : Bool) :
+/-- Befund (§ 211 Abs 1 Z 2): Ohne Verschulden keine Einstellung wegen der sonstigen
+    Obliegenheitsverletzung. -/
+theorem einstellung_z2_braucht_verschulden (a v b : Bool) :
     einstellungNachObliegenheit a v b false = false := by
   simp [einstellungNachObliegenheit]
 
-/-- Befund (§ 203 Abs 1): Verteilt wird nie mehr als eingegangen ist, und die Insolvenzgläubiger
-    bekommen erst, was nach den Masseforderungen und den Kosten übrig ist. -/
+/-- Befund (§ 211 Abs 1 Z 1): Fällt der Fall unter Z 1 (Verurteilung oder neue Schulden nach § 210 Abs 1
+    Z 8), wird auf Antrag eingestellt, auch ohne Verschulden und ohne Beeinträchtigung. -/
+theorem einstellung_z1_ohne_verschulden (v b s : Bool) :
+    einstellung true true v b s = true := by
+  simp [einstellung]
+
+/-- Befund (§ 211 Abs 1): Ohne Antrag eines Insolvenzgläubigers keine Einstellung nach Abs 1, auch nicht
+    nach Z 1. -/
+theorem einstellung_braucht_antrag (z v b s : Bool) :
+    einstellung false z v b s = false := by
+  simp [einstellung]
+
+/-- Befund (§ 203 Abs 1): Es wird genau das Eingegangene verteilt (Masse, Kosten und Insolvenzgläubiger
+    zusammen sind der Betrag), und Masse und Kosten bekommen nie mehr als ihre Forderung. -/
 theorem verteilung_summe_hoechstens_betrag (betrag m k : Nat) :
     (verteile betrag m k).masse + (verteile betrag m k).kosten + (verteile betrag m k).glaeubiger
       = betrag ∧
     (verteile betrag m k).masse ≤ m ∧ (verteile betrag m k).kosten ≤ k := by
+  unfold verteile
+  simp
+  omega
+
+/-- Befund (§ 203 Abs 1, Vorrang): Die Kosten bekommen erst etwas, wenn die Masseforderungen voll gedeckt
+    sind; die Insolvenzgläubiger erst, wenn auch die Kosten voll gedeckt sind. -/
+theorem verteilung_vorrang (betrag m k : Nat) :
+    (0 < (verteile betrag m k).kosten → (verteile betrag m k).masse = m) ∧
+    (0 < (verteile betrag m k).glaeubiger →
+      (verteile betrag m k).masse = m ∧ (verteile betrag m k).kosten = k) := by
   unfold verteile
   simp
   omega

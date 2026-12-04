@@ -66,7 +66,9 @@ open VKG.Karenz in
 theorem frage_vater_karenz_24 :
     pruefung 2 ⟨.mutter, 2, [10, 12], false, false⟩ = .zulaessig ∧
     pruefung 2 ⟨.vater, 2, [21], false, false⟩ = .zuLang ∧
-    pruefung 2 ⟨.vater, 2, [20], false, false⟩ = .zulaessig := by
+    pruefung 2 ⟨.vater, 2, [20], false, false⟩ = .zulaessig ∧
+    pruefung 2 ⟨.vater, 2, [22], false, true⟩ = .zulaessig ∧
+    pruefung 2 ⟨.vater, 2, [23], false, true⟩ = .zuLang := by
   decide
 
 open KBGG.Kinderbetreuungsgeld in

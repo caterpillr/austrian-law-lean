@@ -3,11 +3,13 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. MSchG 1979 § 3 (`NOR40262510`), § 5 (`NOR40057689`),
 § 10 (`NOR40178133`), § 15 (`NOR40255811`), § 15a (`NOR40255812`), § 15h (`NOR40255815`),
-§ 15j (`NOR40178140`).
+§ 15i (`NOR40255816`), § 15j (`NOR40178140`).
 
 Zitate:
 * **§ 3 Abs 1 MSchG:** „Werdende Mütter dürfen in den letzten acht Wochen vor der voraussichtlichen
   Entbindung (Achtwochenfrist) nicht beschäftigt werden.“
+* **§ 3 Abs 2 Satz 2 MSchG:** „Erfolgt die Entbindung früher oder später als im Zeugnis angegeben, so
+  verkürzt oder verlängert sich diese Frist entsprechend.“
 * **§ 3 Abs 3 Satz 1 MSchG:** „Über die Achtwochenfrist (Abs. 1) hinaus darf eine werdende Mutter auch
   dann nicht beschäftigt werden, wenn nach einem von ihr vorgelegten fachärztlichen Zeugnis Leben oder
   Gesundheit von Mutter oder Kind bei Fortdauer der Beschäftigung gefährdet wäre.“
@@ -50,6 +52,11 @@ Zitate:
   Dienstnehmern und Dienstnehmerinnen beschäftigt ist und 3. die wöchentliche Normalarbeitszeit um
   mindestens 20 vH reduziert wird und zwölf Stunden nicht unterschreitet (Bandbreite). […] Dienstnehmerinnen
   haben während eines Lehrverhältnisses keinen Anspruch auf Teilzeitbeschäftigung.“
+* **§ 15i MSchG:** „Die Dienstnehmerin, die keinen Anspruch auf Teilzeitbeschäftigung nach § 15h Abs. 1
+  oder 4 oder diesen Anspruch bereits ausgeschöpft hat, kann mit dem Dienstgeber im Zeitraum bis zum
+  Ablauf des achten Lebensjahres des Kindes eine Teilzeitbeschäftigung einschließlich Beginn, Dauer,
+  Ausmaß und Lage vereinbaren, bei der die wöchentliche Normalarbeitszeit um mindestens 20 vH reduziert
+  wird und zwölf Stunden nicht unterschreitet (Bandbreite).“
 * **§ 15j Abs 1 MSchG:** „Voraussetzung für die Inanspruchnahme einer Teilzeitbeschäftigung nach den
   §§ 15h und 15i ist, dass die Dienstnehmerin mit dem Kind im gemeinsamen Haushalt lebt oder eine
   Obsorge nach den §§ 177 Abs. 4 oder 179 des Allgemeinen bürgerlichen Gesetzbuchs, JGS Nr. 946/1811,
@@ -59,27 +66,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "MSchG §10"`, `"MSchG 1979 §10"`, `"MSchG 1979 §5"` und `"MutterschutzG §10"`
-beim Gericht `Justiz`. Die Abkürzung „MSchG“ führt im RIS auch zum Markenschutzgesetz; die ersten 10
-Treffer zu „MSchG §10“ betrafen ausschließlich das Markenschutzgesetz, die übrigen Anfragen ergaben
-keine Treffer. Es ist daher **keine** Rechtsprechung zum Mutterschutzgesetz zitiert; Auslegungsfragen
+Abgefragt: `ris.py judikatur "MSchG §10"`, `"MSchG 1979 §10"`, `"MSchG 1979 §5"`, `"MutterschutzG §10"`,
+`"Mutterschutzgesetz §10"`, `"Mutterschutzgesetz §5"` und `"Mutterschutzgesetz 1979 §10"` beim Gericht
+`Justiz`. Die Abkürzung „MSchG“ führt im RIS auch zum Markenschutzgesetz; die ersten 10 Treffer zu
+„MSchG §10“ betrafen ausschließlich das Markenschutzgesetz, alle übrigen Anfragen (auch unter dem
+ausgeschriebenen Titel) ergaben keine Treffer. Es ist daher **keine** Rechtsprechung zum Mutterschutzgesetz zitiert; Auslegungsfragen
 (unten „Nicht modelliert“) sind offen.
 
 ## Befunde
 
-* **Kündigung in der Schwangerschaft (`kuendigung_schwangere_unwirksam`):** Ist dem Dienstgeber die
-  Schwangerschaft bekannt, ist eine Kündigung ohne vorherige Zustimmung des Gerichts rechtsunwirksam,
-  und zwar bis vier Monate nach der Entbindung.
+* **Kündigung in der Schwangerschaft (`kuendigung_schwangere_unwirksam`,
+  `kuendigung_nach_entbindung_unwirksam`):** Ist dem Dienstgeber die Schwangerschaft (oder die
+  Entbindung) bekannt, ist eine Kündigung ohne vorherige Zustimmung des Gerichts rechtsunwirksam, und
+  zwar in der Schwangerschaft und bis vier Monate nach der Entbindung (weniger als vier volle Monate,
+  `nach_vier_monaten_kein_schutz`).
 * **Nachmeldung rettet (`nachmeldung_rettet`):** Auch wenn der Dienstgeber nichts wusste, wird die
   Kündigung rechtsunwirksam, wenn die Schwangerschaft binnen fünf Arbeitstagen bekanntgegeben wird
   (§ 10 Abs 2).
-* **Gesamtschutzfrist 16 Wochen (`gesamtschutzfrist_normal`):** Bei einer normalen Geburt addieren sich die
-  Fristen vor und nach der Entbindung immer zu 16 Wochen: Kommt das Kind früher, verlängert sich die
-  Frist danach um die Verkürzung (höchstens 16 Wochen nach der Geburt).
-* **Elternteilzeit nur mit Voraussetzungen (`teilzeit_ohne_drei_jahre_nur_vereinbarung`):** Ohne drei Jahre
-  Dienstverhältnis, ohne mehr als 20 Dienstnehmer im Betrieb oder ohne Reduktion um mindestens 20 vH
-  (mit mindestens zwölf Stunden) gibt es nach § 15h keinen Rechtsanspruch; möglich bleibt die
-  Vereinbarung nach § 15i.
+* **Gesamtschutzfrist 16 Wochen und mehr (`gesamtschutzfrist_normal`, `gesamtschutzfrist_spaet`):** Bei
+  einer normalen Geburt zum Termin oder höchstens acht Wochen früher addieren sich die Fristen vor und
+  nach der Entbindung zu 16 Wochen: Kommt das Kind früher, verlängert sich die Frist danach um die
+  Verkürzung (höchstens 16 Wochen nach der Geburt). Kommt das Kind später (§ 3 Abs 2 Satz 2: die Frist
+  verlängert sich entsprechend), ist die Frist vor der Geburt länger und die Gesamtfrist wird um diese
+  Wochen länger als 16 (`gesamtschutzfrist_spaet`); eine Kürzung nach der Geburt sieht § 5 nicht vor.
+* **Elternteilzeit nur mit Voraussetzungen (`teilzeit_ohne_drei_jahre_kein_anspruch`,
+  `teilzeit_ohne_20_dn_kein_anspruch`, `teilzeit_ohne_bandbreite_ausgeschlossen`,
+  `teilzeit_ohne_drei_jahre_nur_vereinbarung`, `teilzeit_ohne_haushalt_ausgeschlossen`):** Ohne drei
+  Jahre Dienstverhältnis, ohne mehr als 20 Dienstnehmer im Betrieb (oder als Lehrling) gibt es nach § 15h
+  keinen Rechtsanspruch; möglich bleibt die Vereinbarung nach § 15i, sofern die Voraussetzungen von
+  § 15i und § 15j Abs 1 vorliegen. Fehlt der gemeinsame Haushalt oder die Obsorge, ist der Vater
+  gleichzeitig in Karenz (§ 15j Abs 1 gilt für §§ 15h und 15i), ist das Kind zu alt (acht Jahre vollendet)
+  oder wird die Bandbreite nicht eingehalten (§ 15i verlangt sie ebenso), gibt es weder Rechtsanspruch
+  noch Vereinbarung (`.ausgeschlossen`).
 * **Karenz länger bei Teilung (`karenz_geteilt_laenger`):** 22 Lebensmonate allein, 24 bei Teilung mit dem
   anderen Elternteil oder als Alleinerziehende.
 
@@ -89,14 +107,17 @@ Bekanntgabe rechtzeitig war, ist ein Parameter.
 
 ## Nicht modelliert
 
+* Die Betriebsstilllegung ohne Gerichtszustimmung (§ 10 Abs 3 Satz 4: nach der Stilllegung des Betriebes
+  ist eine Zustimmung des Gerichts nicht erforderlich) und die Verlängerung des Karenzanspruchs auf 24
+  Lebensmonate bei späterem Karenzantritt, wenn der andere Elternteil keinen Anspruch hat (§ 15 Abs 3a).
 * Entlassungsschutz (§ 12), Verwendungswechsel (§§ 4, 6), Wochengeld, Beschäftigungsverbote nach der
   Entbindung bei Arbeitsunfähigkeit (§ 5 Abs 2), Ruhezeiten und Stillzeit.
 * Die Auslegung der Verlängerung nach § 5 Abs 1 Satz 3 bei Früh-, Mehrlings- und Kaiserschnittgeburt mit
   zugleich verkürzter Achtwochenfrist: Der Wortlaut lässt offen, ob zu zwölf Wochen die Verkürzung
   dazukommt; das Modell gibt dafür `none` (ohne Rechtsprechung).
 * Meldefristen der Karenz (§ 15 Abs 3), aufgeschobene Karenz (§ 15b), Karenz der Adoptiv- und
-  Pflegemutter (§ 15c), Teilzeit bei Kinderbetreuung im Einzelnen (§ 15j Abs 2 bis 10), vereinbarte
-  Teilzeit (§ 15i), das Höchstausmaß bei Schuleintritt nach dem siebten Lebensjahr als Eingabe.
+  Pflegemutter (§ 15c), Teilzeit bei Kinderbetreuung im Einzelnen (§ 15j Abs 2 bis 10), die
+  Ausschöpfung des Anspruchs nach § 15h (§ 15i), das Höchstausmaß bei Schuleintritt nach dem siebten Lebensjahr als Eingabe.
 * Der Kündigungsschutz bei Karenz (§ 15 Abs 4) und Teilzeit (§ 15n) und die Kündigung im zweiten
   Lebensjahr (Abs 4 von § 10).
 
@@ -126,12 +147,24 @@ def schutzfristNachWochen (besonders : Bool) (verkuerzung : Nat) : Option Nat :=
   if besonders then (if verkuerzung = 0 then some 12 else none)
   else some (min 16 (8 + verkuerzung))
 
-/-- Befund: Bei einer normalen Geburt (keine Früh-, Mehrlings- oder Kaiserschnittgeburt) kommt das Kind
-    höchstens acht Wochen früher: Die Fristen vor und nach der Geburt ergeben immer 16 Wochen. -/
+/-- § 3 Abs 1 mit Abs 2 Satz 2: Dauer der Frist vor der Entbindung, wenn die Entbindung `wochenSpaeter`
+    Wochen nach dem im Zeugnis angegebenen Termin erfolgt (die Frist verlängert sich entsprechend). -/
+def fristVorWochenSpaeter (wochenSpaeter : Nat) : Nat := 8 + wochenSpaeter
+
+/-- Befund: Bei einer normalen Geburt (keine Früh-, Mehrlings- oder Kaiserschnittgeburt) zum Termin oder
+    höchstens acht Wochen früher ergeben die Fristen vor und nach der Geburt 16 Wochen. -/
 theorem gesamtschutzfrist_normal (frueher : Nat) (h : frueher ≤ 8) :
     fristVorWochen frueher + (schutzfristNachWochen false frueher).getD 0 = 16 := by
   unfold schutzfristNachWochen fristVorWochen
   simp only [Bool.false_eq_true, ite_false, Option.getD_some]
+  omega
+
+/-- Befund (§ 3 Abs 2 Satz 2, § 5 Abs 1): Kommt das Kind `s` Wochen nach dem Termin, verlängert sich die
+    Frist davor um `s`, die Frist danach bleibt bei acht Wochen: Insgesamt 16 plus `s` Wochen, mehr als
+    16. -/
+theorem gesamtschutzfrist_spaet (s : Nat) :
+    fristVorWochenSpaeter s + (schutzfristNachWochen false 0).getD 0 = 16 + s := by
+  simp [fristVorWochenSpaeter, schutzfristNachWochen]
   omega
 
 /-- Beispiele: jeder Zweig kommt vor. -/
@@ -140,7 +173,8 @@ example :
     beschaeftigungsverbotVorGeburt 20 true = true ∧
     schutzfristNachWochen false 0 = some 8 ∧ schutzfristNachWochen false 3 = some 11 ∧
     schutzfristNachWochen true 0 = some 12 ∧ schutzfristNachWochen true 3 = none ∧
-    schutzfristNachWochen false 12 = some 16 := by
+    schutzfristNachWochen false 12 = some 16 ∧
+    fristVorWochenSpaeter 2 + (schutzfristNachWochen false 0).getD 0 = 18 := by
   decide
 
 /-! ## Kündigungsschutz (§ 10) -/
@@ -193,6 +227,13 @@ def kuendigung (lage : Lage) (kenntnis nachgemeldet zustimmung : Bool) : Kuendig
     Zustimmung des Gerichts nicht wirksam gekündigt werden. -/
 theorem kuendigung_schwangere_unwirksam : kuendigung .schwanger true false false = .rechtsunwirksam := by
   decide
+
+/-- Befund (§ 10 Abs 1): Ebenso unwirksam ist die Kündigung in den ersten vier Monaten nach der
+    Entbindung (weniger als vier volle Monate seit der Entbindung), wenn dem Dienstgeber die Entbindung
+    bekannt ist und das Gericht nicht vorher zugestimmt hat. -/
+theorem kuendigung_nach_entbindung_unwirksam (m : Nat) (h : m < 4) :
+    kuendigung (.nachEntbindung m) true false false = .rechtsunwirksam := by
+  simp [kuendigung, inSchutzfrist, h]
 
 /-- Befund (§ 10 Abs 2): Wusste der Dienstgeber nichts, wird die Kündigung rechtsunwirksam, wenn die
     Schwangerschaft rechtzeitig nachgemeldet wird (ohne gerichtliche Zustimmung). -/
@@ -273,23 +314,73 @@ structure Teilzeit where
 inductive Anspruch where
   /-- Rechtsanspruch nach § 15h Abs 1. -/
   | rechtsanspruch
-  /-- Kein Rechtsanspruch nach § 15h; eine Vereinbarung nach § 15i bleibt möglich. -/
+  /-- Kein Rechtsanspruch nach § 15h (Dienstverhältnis, Betriebsgröße oder Lehrverhältnis); eine
+      Vereinbarung nach § 15i bleibt möglich. -/
   | nurVereinbarung
+  /-- Weder Rechtsanspruch nach § 15h noch Vereinbarung nach § 15i: Eine Voraussetzung fehlt, die beide
+      verlangen (§ 15j Abs 1: gemeinsamer Haushalt oder Obsorge, Vater nicht gleichzeitig in Karenz;
+      Alter des Kindes; Bandbreite). -/
+  | ausgeschlossen
   deriving DecidableEq, Repr
 
-/-- § 15h Abs 1 Z 1 bis 3 und § 15j Abs 1 MSchG. Die Reduktion um mindestens 20 vH heißt
-    `stundenNeu * 100 ≤ stundenAlt * 80`, die Untergrenze `12 ≤ stundenNeu`. -/
+/-- Voraussetzungen, die § 15h und § 15i gemeinsam verlangen: § 15j Abs 1 (gemeinsamer Haushalt oder
+    Obsorge, Vater nicht gleichzeitig in Karenz), Alter des Kindes (bis Ablauf des achten Lebensjahres:
+    `kindAlter < 8`) und Bandbreite (Reduktion um mindestens 20 vH, mindestens zwölf Stunden). -/
+def gemeinsameVoraussetzungen (t : Teilzeit) : Bool :=
+  t.haushaltOderObsorge && !t.vaterInKarenz && decide (t.kindAlter < 8) &&
+    decide (t.stundenNeu * 100 ≤ t.stundenAlt * 80) && decide (12 ≤ t.stundenNeu)
+
+/-- § 15h Abs 1 Z 1 bis 3, § 15i und § 15j Abs 1 MSchG. Die Reduktion um mindestens 20 vH heißt
+    `stundenNeu * 100 ≤ stundenAlt * 80`, die Untergrenze `12 ≤ stundenNeu`. Fehlt eine gemeinsame
+    Voraussetzung (`gemeinsameVoraussetzungen`), ist die Teilzeit ausgeschlossen; sonst Rechtsanspruch,
+    wenn auch die besonderen Voraussetzungen des § 15h vorliegen (drei Jahre, mehr als 20 Dienstnehmer,
+    kein Lehrverhältnis), sonst nur Vereinbarung. -/
 def teilzeit (t : Teilzeit) : Anspruch :=
-  if 36 ≤ t.dienstverhaeltnisMonate && 20 < t.dienstnehmerImBetrieb &&
-      decide (t.stundenNeu * 100 ≤ t.stundenAlt * 80) && decide (12 ≤ t.stundenNeu) &&
-      decide (t.kindAlter < 8) && !t.lehrling && t.haushaltOderObsorge && !t.vaterInKarenz
+  if !gemeinsameVoraussetzungen t then .ausgeschlossen
+  else if 36 ≤ t.dienstverhaeltnisMonate && 20 < t.dienstnehmerImBetrieb && !t.lehrling
   then .rechtsanspruch else .nurVereinbarung
 
-/-- Befund: Ohne drei Jahre ununterbrochenes Dienstverhältnis gibt es keinen Rechtsanspruch. -/
-theorem teilzeit_ohne_drei_jahre_nur_vereinbarung (t : Teilzeit) (h : t.dienstverhaeltnisMonate < 36) :
-    teilzeit t = .nurVereinbarung := by
+/-- Befund (§ 15h Abs 1 Z 1): Ohne drei Jahre ununterbrochenes Dienstverhältnis gibt es keinen
+    Rechtsanspruch. -/
+theorem teilzeit_ohne_drei_jahre_kein_anspruch (t : Teilzeit) (h : t.dienstverhaeltnisMonate < 36) :
+    teilzeit t ≠ .rechtsanspruch := by
   have : ¬ 36 ≤ t.dienstverhaeltnisMonate := by omega
-  simp [teilzeit, this]
+  unfold teilzeit
+  split <;> simp [this]
+
+/-- Befund (§ 15h Abs 1 Z 2): Ohne mehr als 20 Dienstnehmer im Betrieb gibt es keinen Rechtsanspruch. -/
+theorem teilzeit_ohne_20_dn_kein_anspruch (t : Teilzeit) (h : t.dienstnehmerImBetrieb ≤ 20) :
+    teilzeit t ≠ .rechtsanspruch := by
+  have : ¬ 20 < t.dienstnehmerImBetrieb := by omega
+  unfold teilzeit
+  split <;> simp [this]
+
+/-- Befund (§ 15h Abs 1 Z 3, § 15i): Wird die Bandbreite nicht eingehalten (Reduktion um weniger als
+    20 vH oder unter zwölf Stunden), gibt es weder Rechtsanspruch noch Vereinbarung. -/
+theorem teilzeit_ohne_bandbreite_ausgeschlossen (t : Teilzeit)
+    (h : ¬ (t.stundenNeu * 100 ≤ t.stundenAlt * 80 ∧ 12 ≤ t.stundenNeu)) :
+    teilzeit t = .ausgeschlossen := by
+  unfold teilzeit gemeinsameVoraussetzungen
+  by_cases h1 : t.stundenNeu * 100 ≤ t.stundenAlt * 80
+  · have h2 : ¬ 12 ≤ t.stundenNeu := fun h2 => h ⟨h1, h2⟩
+    simp [h2]
+  · simp [h1]
+
+/-- Befund (§ 15j Abs 1 für §§ 15h und 15i): Ohne gemeinsamen Haushalt oder Obsorge, oder wenn sich der
+    Vater gleichzeitig in Karenz befindet, ist die Teilzeit ausgeschlossen (nicht nur der
+    Rechtsanspruch). -/
+theorem teilzeit_ohne_haushalt_ausgeschlossen (t : Teilzeit)
+    (h : t.haushaltOderObsorge = false ∨ t.vaterInKarenz = true) : teilzeit t = .ausgeschlossen := by
+  unfold teilzeit gemeinsameVoraussetzungen
+  rcases h with h | h <;> simp [h]
+
+/-- Befund: Sind die gemeinsamen Voraussetzungen erfüllt, aber fehlen drei Jahre Dienstverhältnis, bleibt
+    die Vereinbarung nach § 15i. -/
+theorem teilzeit_ohne_drei_jahre_nur_vereinbarung (t : Teilzeit) (h : t.dienstverhaeltnisMonate < 36)
+    (hg : gemeinsameVoraussetzungen t = true) : teilzeit t = .nurVereinbarung := by
+  have : ¬ 36 ≤ t.dienstverhaeltnisMonate := by omega
+  unfold teilzeit
+  simp [hg, this]
 
 /-- § 15h Abs 1 Satz 1 bis 3: Höchstdauer der Teilzeit in Monaten: sieben Jahre (84 Monate) abzüglich
     Beschäftigungsverbot nach der Entbindung und der von beiden Elternteilen genommenen Karenz, zuzüglich
@@ -303,16 +394,18 @@ theorem mehr_karenz_nie_mehr_teilzeit (v k1 k2 z : Nat) (h : k1 ≤ k2) :
   unfold hoechstdauerMonate; omega
 
 /-- Beispiele: 30 Wochenstunden auf 24 (genau 20 vH weniger) sind zulässig, 30 auf 25 nicht; 12 Stunden
-    sind die Untergrenze. -/
+    sind die Untergrenze. Fehlende drei Jahre, Betriebsgröße oder ein Lehrverhältnis: nur Vereinbarung;
+    zu altes Kind, Vater in Karenz, kein Haushalt, Bandbreite verfehlt: ausgeschlossen. -/
 example :
     teilzeit ⟨40, 50, 40, 32, 2, false, true, false⟩ = .rechtsanspruch ∧
-    teilzeit ⟨40, 50, 30, 25, 2, false, true, false⟩ = .nurVereinbarung ∧
-    teilzeit ⟨40, 50, 20, 10, 2, false, true, false⟩ = .nurVereinbarung ∧
+    teilzeit ⟨40, 50, 30, 25, 2, false, true, false⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 20, 10, 2, false, true, false⟩ = .ausgeschlossen ∧
     teilzeit ⟨20, 50, 40, 32, 2, false, true, false⟩ = .nurVereinbarung ∧
     teilzeit ⟨40, 20, 40, 32, 2, false, true, false⟩ = .nurVereinbarung ∧
-    teilzeit ⟨40, 50, 40, 32, 8, false, true, false⟩ = .nurVereinbarung ∧
+    teilzeit ⟨40, 50, 40, 32, 8, false, true, false⟩ = .ausgeschlossen ∧
     teilzeit ⟨40, 50, 40, 32, 2, true, true, false⟩ = .nurVereinbarung ∧
-    teilzeit ⟨40, 50, 40, 32, 2, false, true, true⟩ = .nurVereinbarung ∧
+    teilzeit ⟨40, 50, 40, 32, 2, false, true, true⟩ = .ausgeschlossen ∧
+    teilzeit ⟨40, 50, 40, 32, 2, false, false, false⟩ = .ausgeschlossen ∧
     hoechstdauerMonate 2 22 0 = 60 ∧ hoechstdauerMonate 2 22 6 = 66 := by
   decide
 

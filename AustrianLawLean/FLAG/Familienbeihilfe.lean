@@ -64,10 +64,14 @@ nach Verlängerung); der Rechtssatz ist hier Quelle, nicht modelliert.
 
 ## Befunde
 
-* **Studiendauer plus ein Semester (`studium_ein_semester_toleranz`):** Für ein volljähriges Kind unter 24 im
+* **Studiendauer plus ein Semester (`studium_ein_semester_toleranz`, `studium_leistungsnachweis`,
+  `studium_anspruch_genau_wenn`):** Für ein volljähriges, nicht erheblich behindertes Kind unter 24 im
   Studium besteht Anspruch nur, wenn pro Studienabschnitt die vorgesehene Studienzeit um höchstens ein
-  Semester überschritten wird und (ab dem zweiten Studienjahr) die Studienleistung von 16 ECTS-Punkten
-  (oder acht Semesterwochenstunden) nachgewiesen ist.
+  Semester überschritten wird (`studium_ein_semester_toleranz`) und (ab dem zweiten Studienjahr) der
+  Leistungsnachweis (16 ECTS-Punkte oder acht Semesterwochenstunden) erbracht ist
+  (`studium_leistungsnachweis`); beides zusammen ist auch hinreichend
+  (`studium_anspruch_genau_wenn`). Der Leistungsnachweis ist im Modell nur ein Wahrheitswert; die 16 ECTS
+  und die acht Semesterwochenstunden werden nicht gerechnet.
 * **Erheblich Behinderte bis 25 (`behindert_bis_25_ohne_studienzeitgrenze`):** Für erheblich behinderte volljährige
   Kinder in Berufsausbildung reicht Alter unter 25; die Studienzeitgrenze entfällt (§ 2 Abs 1 lit h).
 * **Mehr Kinder, nie weniger Beihilfe (`monatsbetrag_monoton`):** Kommt ein Kind hinzu, sinkt der
@@ -83,8 +87,11 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 ## Nicht modelliert
 
 * Die Ausnahmen und Verlängerungen der Studienzeit (Studienbehinderung, Auslandsstudium, Mutterschutz,
-  Studienwechsel nach § 17 StudFG), die Überbrückungszeiten nach lit d, e, g, i, j (teilweise), k, l,
-  Kinder mit dauernder Erwerbsunfähigkeit (lit c), Einkommen des Kindes im Einzelnen (§ 5 Abs 1 Satz 4
+  Studienwechsel nach § 17 StudFG), die Überbrückungszeiten nach lit d und e, die Verlängerungen bis zur
+  Vollendung des 25. Lebensjahres nach lit g (Präsenz-, Ausbildungs- oder Zivildienst), lit i (Geburt oder
+  Schwangerschaft), lit j (Studium mit zehn oder mehr Semestern; lit j nur teilweise) und lit k (freiwillige
+  praktische Hilfstätigkeit), die Freiwilligenjahre nach lit l (Teilnahme vor Vollendung des 24.
+  Lebensjahres), Kinder mit dauernder Erwerbsunfähigkeit (lit c), Einkommen des Kindes im Einzelnen (§ 5 Abs 1 Satz 4
   mit den ausgenommenen Bezügen), Ausschluss nach § 5 Abs 2 bis 4 (Unterhalt vom Ehegatten, ständiger
   Auslandsaufenthalt, gleichartige ausländische Beihilfe), Wohnsitz im Bundesgebiet.
 * Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
@@ -224,6 +231,34 @@ theorem studium_ein_semester_toleranz (k : Kind) (a : Ausbildung) (h18 : 18 ≤ 
   have h2 : ¬ 24 ≤ k.alter := by omega
   simp [anspruch, this, hb, h2, hs, hue, Anspruch.besteht]
 
+/-- Befund: Ohne Leistungsnachweis ab dem zweiten Studienjahr besteht kein Anspruch (auch bei höchstens
+    einem Semester Überschreitung). -/
+theorem studium_leistungsnachweis (k : Kind) (a : Ausbildung) (h18 : 18 ≤ k.alter) (h24 : k.alter < 24)
+    (hb : k.erheblichBehindert = false) (hs : a.studium = true) (hue : a.ueberschreitungSemester ≤ 1)
+    (h2 : a.erstesStudienjahr = false) (hl : a.leistungsnachweis = false) :
+    (anspruch k (some a)).besteht = false := by
+  have : ¬ k.alter < 18 := by omega
+  have h2' : ¬ 24 ≤ k.alter := by omega
+  have hue' : ¬ 1 < a.ueberschreitungSemester := by omega
+  simp [anspruch, this, hb, h2', hs, hue', h2, hl, Anspruch.besteht]
+
+/-- Befund: Für ein volljähriges, nicht erheblich behindertes Kind unter 24 im Studium besteht Anspruch
+    genau dann, wenn die Studienzeit höchstens um ein Semester überschritten ist und im ersten
+    Studienjahr oder mit Leistungsnachweis. -/
+theorem studium_anspruch_genau_wenn (k : Kind) (a : Ausbildung) (h18 : 18 ≤ k.alter) (h24 : k.alter < 24)
+    (hb : k.erheblichBehindert = false) (hs : a.studium = true) :
+    (anspruch k (some a)).besteht = true ↔
+      (a.ueberschreitungSemester ≤ 1 ∧ (a.erstesStudienjahr = true ∨ a.leistungsnachweis = true)) := by
+  have : ¬ k.alter < 18 := by omega
+  have h2' : ¬ 24 ≤ k.alter := by omega
+  unfold anspruch
+  simp only [this, hb, h2', hs, Bool.false_eq_true, ite_false, Bool.true_and]
+  by_cases hu : 1 < a.ueberschreitungSemester
+  · simp [hu, Anspruch.besteht]; omega
+  · have hu' : a.ueberschreitungSemester ≤ 1 := by omega
+    cases he : a.erstesStudienjahr <;> cases hl : a.leistungsnachweis <;>
+      simp [hu, hu', Anspruch.besteht]
+
 /-- Befund: Für erheblich behinderte volljährige Kinder in Ausbildung genügt ein Alter unter 25; die
     Studienzeitgrenzen gelten nicht. -/
 theorem behindert_bis_25_ohne_studienzeitgrenze (k : Kind) (a : Ausbildung) (h18 : 18 ≤ k.alter)
@@ -278,13 +313,16 @@ example : ersterBezugsmonat 100 20 = 40 ∧ ersterBezugsmonat 100 90 = 90 := by 
 
 /-! ## Einkommen des Kindes (§ 5 Abs 1) -/
 
-/-- § 5 Abs 1 FLAG: Kürzung der Jahresbeihilfe in Euro. `einkommenEuro`: zu versteuerndes Einkommen des
+/-- § 5 Abs 1 FLAG: Kürzung der Jahresbeihilfe in Euro. Nach Satz 2 verringert sich nur die Beihilfe nach
+    § 8 Abs 2 einschließlich Abs 4; der Geschwisterzuschlag nach § 8 Abs 3 wird nicht gekürzt. `einkommenEuro`: zu versteuerndes Einkommen des
     Kindes im Kalenderjahr; `jahrNachNeunzehntem`: das Jahr liegt nach dem Kalenderjahr, in dem das Kind
     das 19. Lebensjahr vollendet hat. Die Kürzung ist der übersteigende Betrag über 17 212 €. -/
 def kuerzungEuro (einkommenEuro : Nat) (jahrNachNeunzehntem : Bool) : Nat :=
   if jahrNachNeunzehntem then einkommenEuro - 17212 else 0
 
-/-- Jahresbeihilfe in Cent nach Kürzung (nie unter null). -/
+/-- Jahresbeihilfe in Cent nach Kürzung (nie unter null). `jahresbeihilfeCent` ist nur der Teil nach
+    § 8 Abs 2 einschließlich Abs 4 (ohne Geschwisterzuschlag nach § 8 Abs 3), den der Aufrufer
+    bereitstellt (§ 5 Abs 1 Satz 2). -/
 def jahresbeihilfeNachKuerzungCent (jahresbeihilfeCent einkommenEuro : Nat) (jahrNachNeunzehntem : Bool) : Nat :=
   jahresbeihilfeCent - 100 * kuerzungEuro einkommenEuro jahrNachNeunzehntem
 

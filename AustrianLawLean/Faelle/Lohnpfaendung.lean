@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Fall 19: Lohnpfändung mit zwei Unterhaltspflichten
@@ -14,12 +15,14 @@ Dezember je eine Sonderzahlung (14. und 13. Monatsbezug) von netto 2 000 Euro. E
 Unterhalt für zwei Kinder: Lena (400 Euro im Monat) und Tim (350 Euro im Monat). Für den Konsumkredit
 einer Bank (Forderung 60 000 Euro) führt die Bank Exekution auf sein Gehalt. Lena führt Exekution
 wegen ihres laufenden Unterhalts (400 Euro) und eines Rückstands von 1 000 Euro. Richtsatz: 2026,
-1 308,39 Euro.
+1 308,39 Euro. Jonas betreibt kein Unternehmen, er ist Verbraucher.
 
 Wie viel darf die Bank pfänden, wie viel Lena, und wie ist es bei den Sonderzahlungen? Dann wird Jonas
-zahlungsunfähig und beantragt die Schuldenregulierung: Er bietet einen Zahlungsplan über sieben Jahre
-an. Die Bank (60 000 von 80 000 Euro der anwesenden Forderungen) stimmt nicht zu. Was folgt? Und wäre
-alles anders, wenn er vor zwölf Jahren schon einmal ein Abschöpfungsverfahren hatte?
+zahlungsunfähig und beantragt am 4. Dezember 2026 (Rechtsstand dieses Falls) die Schuldenregulierung: Er
+bietet einen Zahlungsplan über sieben Jahre an. Die Gesamtschulden betragen 80 000 Euro (Bank 60 000
+Euro, übrige Gläubiger 20 000 Euro); alle Gläubiger sind bei der Tagsatzung anwesend. Die Bank stimmt
+nicht zu. Was folgt, und welche Dauer steht ihm als Verbraucher offen? Wäre alles anders, wenn er vor
+zwölf Jahren schon einmal ein Abschöpfungsverfahren hatte?
 
 ## Was der Fall zeigt
 
@@ -35,12 +38,20 @@ alles anders, wenn er vor zwölf Jahren schon einmal ein Abschöpfungsverfahren 
   (`jonas_lena_verteilung`). Führen beide Kinder Exekution, sind es 1 173,30 Euro
   (`jonas_beide_kinder`).
 * **Schuldenregulierung (`jonas_zahlungsplan`):** Der Zahlungsplan über sieben Jahre ist zulässig. Als
-  Mindestquote setzt das Modell die pfändbaren Beträge von drei Jahren an (10 260 Euro, das sind 17,1 %
-  der Schulden; eine Anwendung, kein Gesetzeswortlaut). Die Bank hält mehr als die Hälfte der Summe der
-  Anwesenden; der Plan ist nicht angenommen, weiter geht es mit dem Abschöpfungsverfahren
-  (`jonas_abschoepfung`): Mit Tilgungsplan läuft die Abtretung drei Jahre, danach folgt die
-  Restschuldbefreiung; der Treuhänder verteilt 10 770 Euro, nach Kosten von 1 500 Euro bleiben 9 270 Euro
-  für die Gläubiger (über 15 % der Schulden).
+  Mindestquote setzt das Modell die pfändbaren Beträge von drei Jahren an, einschließlich der sechs
+  Sonderzahlungen: 36 mal 285 Euro plus 6 mal 85 Euro = 10 770 Euro, das sind 13,4 % der Gesamtschulden
+  von 80 000 Euro (eine Anwendung, kein Gesetzeswortlaut). Die Bank hält mehr als die Hälfte der Summe der
+  Anwesenden (60 000 von 80 000 Euro); der Plan ist nicht angenommen, weiter geht es mit dem
+  Abschöpfungsverfahren.
+* **Was Jonas als Verbraucher heute offensteht (`jonas_abschoepfung`):** Der Tilgungsplan mit drei Jahren
+  ist für Verbraucher mit Ablauf des 16. Juli 2026 außer Kraft getreten und bleibt nur für Anträge, die
+  vor dem 17. Juli 2026 eingelangt sind (§ 283 Abs 9 IO). Am 4. Dezember 2026 hat Jonas nur den
+  Abschöpfungsplan: Die Abtretung läuft fünf Jahre, der Treuhänder bekommt 60 mal 285 Euro plus 10 mal
+  85 Euro = 17 950 Euro; nach Kosten von 1 500 Euro bleiben 16 450 Euro für die Gläubiger (mehr als 20 %,
+  nämlich 20,6 % der 80 000 Euro). Nach fünf Jahren folgt die Restschuldbefreiung.
+* **Zum Vergleich (`jonas_altfall_tilgungsplan`):** Hätte er den Antrag vor dem 17. Juli 2026 gestellt
+  oder wäre er Unternehmer, stünde ihm der Tilgungsplan offen: drei Jahre, 10 770 Euro, nach Kosten
+  9 270 Euro (11,6 % der Gesamtschulden).
 * **Variante (`jonas_variante_sperre`):** Wurde vor zwölf Jahren ein Abschöpfungsverfahren eingeleitet,
   ist der Zahlungsplan wieder zulässig (Sperre zehn Jahre), das neue Abschöpfungsverfahren aber noch
   nicht (Sperre 20 Jahre, auf Antrag eines Gläubigers).
@@ -51,15 +62,17 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 EO § 290a (`NOR40234147`), § 290b (`NOR40041590`), § 291 (`NOR40041591`), § 291a (`NOR40233792`),
 § 291b (`NOR40234151`); ASVG § 293 (`NOR40270820`); IO § 194 (`NOR40236981`), § 147 (`NOR40117970`),
 § 199 (`NOR40236984`), § 201 (`NOR40236985`), § 202 (`NOR40236986`), § 203 (`NOR40236987`), § 213
-(`NOR40236994`).
+(`NOR40236994`), § 283 Abs 9 (`NOR40237003`).
 
 ## Nicht modelliert
 
+* Ob Jonas „Verbraucher“ im Sinn des § 283 Abs 9 IO ist, ist als Parameter (`true`) angenommen. Die
+  Treuhänderkosten von 1 500 Euro sind für drei und fünf Jahre gleich angesetzt.
 * Die Beträge der Sonderzahlungen sind nach Abzügen angenommen; die Grenzen „ein Monatsbezug“ und
   zwei Sonderzahlungen jährlich (OGH RS0106529) prüft der Aufrufer. Bei der Unterhaltsexekution
   nach § 291b Abs 2 für die Sonderzahlungen wird nicht gerechnet.
-* Die Wirkung der Eröffnung des Insolvenzverfahrens auf die Exekution (§ 206 IO) und dass der
-  Unterschiedsbetrag für den Unterhaltsrückstand trotzdem pfändbar bleibt (OGH RS0128751), sowie
+* Die Wirkung der Eröffnung des Insolvenzverfahrens auf die Exekution (§ 10 IO; im Abschöpfungsverfahren
+  § 206 Abs 1 IO) und dass der Unterschiedsbetrag für den Unterhaltsrückstand trotzdem pfändbar bleibt (OGH RS0128751), sowie
   Rangordnung und Verteilung unter mehreren gewöhnlichen Gläubigern.
 * Die Unterhaltsbemessung (Lenas und Tims Betrag sind angenommen), Herabsetzung nach § 292b EO,
   Insolvenzverfahren selbst (Eröffnung, Verwertung), Masseforderungen (hier null), Treuhänderkosten
@@ -72,6 +85,7 @@ namespace AustrianLawLean.Faelle.Lohnpfaendung
 
 open EO.Existenzminimum EO.Unterhaltsexekution
 open AustrianLawLean.IO
+open AustrianLawLean.IO.Abschoepfung (Plan)
 
 /-- Teil 1: Die Bank als gewöhnliche Gläubigerin. Jonas erhält 13. und 14. Monatsbezug, daher kein
     Sechstel-Zuschlag: allgemeiner Grundbetrag 1 308 Euro, Unterhaltsgrundbetrag zweimal 261 Euro,
@@ -119,32 +133,56 @@ theorem jonas_beide_kinder :
 /-- Der Zahlungsplan: sieben Jahre Zahlungsfrist, kein Hindernis. -/
 def zahlungsplan : Schuldenregulierung.Antrag := { fristJahre := 7 }
 
+/-- Jonas' Antrag auf Durchführung des Abschöpfungsverfahrens: 4. Dezember 2026. -/
+def antragsdatum : Grundlagen.Datum := { jahr := 2026, monat := 12, tag := 4 }
+
+/-- Gesamtschulden: Bank 60 000 Euro plus übrige Gläubiger 20 000 Euro, in Cent. -/
+def gesamtschulden : Nat := 8000000
+
 /-- Teil 4: Der Zahlungsplan ist zulässig (sieben Jahre, § 194 Abs 1). Mindestquote nach der
-    Anwendung drei Jahre pfändbares Einkommen: 36 mal 285 Euro = 10 260 Euro, das sind 17,1 % von
-    60 000 Euro (171 Promille). Köpfe und Summen: Die Bank mit 60 000 von 80 000 Euro der anwesenden
-    Forderungen lehnt ab (zustimmend: 2 von 4 Gläubigern, 20 000 von 80 000 Euro); nicht angenommen.
-    Weg: Abschöpfungsverfahren. -/
+    Anwendung drei Jahre pfändbares Einkommen: 36 mal 285 Euro plus sechs Sonderzahlungen zu 85 Euro
+    = 10 770 Euro, das sind 134 Promille (13,4 %) der Gesamtschulden von 80 000 Euro. Köpfe und Summen:
+    Die Bank mit 60 000 von 80 000 Euro der anwesenden Forderungen lehnt ab (zustimmend: 2 von 4
+    Gläubigern, 20 000 von 80 000 Euro); weder die Kopf- noch die Summenmehrheit ist erreicht, nicht
+    angenommen. Weg: Abschöpfungsverfahren. -/
 theorem jonas_zahlungsplan :
     Schuldenregulierung.zahlungsplanZulaessig zahlungsplan = true ∧
-    Schuldenregulierung.mindestquote 28500 = 1026000 ∧
-    Schuldenregulierung.mindestquote 28500 * 1000 / 6000000 = 171 ∧
-    Schuldenregulierung.angenommen 2 4 2000000 8000000 = false ∧
+    Schuldenregulierung.mindestquote 28500 + 6 * 8500 = 1077000 ∧
+    (Schuldenregulierung.mindestquote 28500 + 6 * 8500) * 1000 / gesamtschulden = 134 ∧
+    Schuldenregulierung.angenommen 2 4 2000000 gesamtschulden = false ∧
+    Schuldenregulierung.angenommen 2 4 8000000 8000000 = false ∧
     Schuldenregulierung.weg zahlungsplan false = .abschoepfungPruefen := by
   decide
 
-/-- Teil 5: Abschöpfungsverfahren mit Tilgungsplan: drei statt fünf Jahre Laufzeit; nach drei Jahren
-    Restschuldbefreiung; der Treuhänder erhält 36 mal 285 Euro und sechsmal 85 Euro, zusammen
-    10 770 Euro; nach Kosten von 1 500 Euro (ohne Masseforderungen) bleiben 9 270 Euro für die
-    Insolvenzgläubiger, mehr als 15 % der Schulden. -/
+/-- Teil 5: Was Jonas als Verbraucher am 4. Dezember 2026 offensteht (§ 283 Abs 9 IO): nur der
+    Abschöpfungsplan mit fünf Jahren; der Tilgungsplan ist für Verbraucher seit dem 17. Juli 2026 nicht
+    mehr möglich. Der Treuhänder erhält 60 mal 285 Euro und zehnmal 85 Euro, zusammen 17 950 Euro; nach
+    Kosten von 1 500 Euro (ohne Masseforderungen) bleiben 16 450 Euro für die Insolvenzgläubiger, mehr
+    als 20 % der Gesamtschulden. Nach drei Jahren gibt es noch keine Restschuldbefreiung, nach fünf ja. -/
 theorem jonas_abschoepfung :
+    Abschoepfung.offenePlaene true antragsdatum = [.abschoepfungsplan] ∧
     Abschoepfung.entscheide {} true true = .eingeleitet ∧
-    Abschoepfung.Plan.laufzeitJahre .tilgungsplan = 3 ∧
-    Abschoepfung.restschuldbefreiung .tilgungsplan 3 false false = true ∧
+    Abschoepfung.Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
     Abschoepfung.restschuldbefreiung .abschoepfungsplan 3 false false = false ∧
+    Abschoepfung.restschuldbefreiung .abschoepfungsplan 5 false false = true ∧
+    60 * 28500 + 10 * 8500 = 1795000 ∧
+    Abschoepfung.verteile 1795000 0 150000
+      = { masse := 0, kosten := 150000, glaeubiger := 1645000 } ∧
+    20 * gesamtschulden < 100 * 1645000 := by
+  decide
+
+/-- Zum Vergleich: Wäre der Antrag am 16. Juli 2026 eingelangt (oder wäre Jonas Unternehmer), stünde der
+    Tilgungsplan offen: drei Jahre, 36 mal 285 Euro plus sechsmal 85 Euro = 10 770 Euro; nach Kosten von
+    1 500 Euro bleiben 9 270 Euro, das sind 11,6 % der Gesamtschulden (nicht ganz 12 %). Der Verbraucher,
+    der heute beantragt, bekommt also zwei Jahre länger Abtretung, dafür mehr für die Gläubiger. -/
+theorem jonas_altfall_tilgungsplan :
+    Plan.tilgungsplan ∈ Abschoepfung.offenePlaene true { jahr := 2026, monat := 7, tag := 16 } ∧
+    Plan.tilgungsplan ∈ Abschoepfung.offenePlaene false antragsdatum ∧
+    Abschoepfung.restschuldbefreiung .tilgungsplan 3 false false = true ∧
     36 * 28500 + 6 * 8500 = 1077000 ∧
     Abschoepfung.verteile 1077000 0 150000
       = { masse := 0, kosten := 150000, glaeubiger := 927000 } ∧
-    15 * 6000000 < 100 * 927000 := by
+    11 * gesamtschulden < 100 * 927000 ∧ 100 * 927000 < 12 * gesamtschulden := by
   decide
 
 /-- Variante: Vor zwölf Jahren wurde ein Abschöpfungsverfahren eingeleitet. Der Zahlungsplan ist

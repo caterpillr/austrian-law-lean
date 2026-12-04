@@ -22,6 +22,8 @@ Zitate:
   dies vereinbart wurde, wenn der andere Ehegatte auf ihre Weiterbenützung zur Sicherung seiner
   Lebensbedürfnisse angewiesen ist oder wenn ein gemeinsames Kind an ihrer Weiterbenützung einen
   berücksichtigungswürdigen Bedarf hat.“
+* **§ 82 Abs 2 Satz 2 EheG:** „Gleiches gilt für den Hausrat, wenn der andere Ehegatte auf seine
+  Weiterbenützung zur Sicherung seiner Lebensbedürfnisse angewiesen ist.“
 * **§ 83 Abs 1 Satz 1 EheG:** „Die Aufteilung ist nach Billigkeit vorzunehmen.“
 * **§ 83 Abs 2 EheG:** „Als Beitrag sind auch die Leistung des Unterhalts, die Mitwirkung im Erwerb,
   soweit sie nicht anders abgegolten worden ist, die Führung des gemeinsamen Haushalts, die Pflege und
@@ -50,13 +52,17 @@ Aufteilungsquote ist ein Parameter (Ausdruck der Billigkeit nach § 83 Abs 1), k
 
 * **Erbstück und Geschenk bleiben draußen (`geschenkte_sache_nicht_aufteilbar`):** Was ein Ehegatte in die
   Ehe eingebracht, geerbt oder von Dritten geschenkt bekommen hat, wird nicht aufgeteilt (§ 82 Abs 1
-  Z 1), außer es ist die Ehewohnung und eine der drei Ausnahmen des § 82 Abs 2 liegt vor
-  (`geerbte_wohnung_mit_bedarf_aufteilbar`).
+  Z 1), außer es ist die Ehewohnung und eine der drei Ausnahmen des § 82 Abs 2 Satz 1 liegt vor
+  (Vereinbarung, Angewiesensein des anderen Ehegatten, Bedarf eines gemeinsamen Kindes;
+  `geerbte_wohnung_mit_ausnahme_aufteilbar`) oder es ist Hausrat und der andere Ehegatte ist auf seine
+  Weiterbenützung angewiesen (§ 82 Abs 2 Satz 2; `geerbter_hausrat_mit_bedarf_aufteilbar`). Die
+  Ausnahmen Z 2 bis 4 bleiben stets ausgenommen.
 * **Das Jahr (`aufteilung_nach_einem_jahr_erloschen`):** Wird der Anspruch nicht binnen einem Jahr nach
   Rechtskraft der Scheidung anerkannt oder geltend gemacht, erlischt er; dies gilt unabhängig vom Wert.
-* **Ausgleichszahlung erhält die Masse (`ausgleich_erhaelt_masse`):** Zahlt der eine Ehegatte dem anderen die
-  Ausgleichszahlung, bleibt die Summe der Werte gleich, und bei Quote 50 % und gleichen Zuteilungen ist
-  nichts zu zahlen.
+* **Ausgleichszahlung erhält die Masse (`ausgleich_erhaelt_masse`,
+  `keine_zahlung_bei_gleichheit`):** Zahlt der eine Ehegatte dem anderen die Ausgleichszahlung, bleibt die
+  Summe der Werte gleich (`ausgleich_erhaelt_masse`); bei Quote 50 % und gleichen Zuteilungen ist nichts
+  zu zahlen (`keine_zahlung_bei_gleichheit`).
 
 **Annahmen:** (1) Geld in Cent. (2) Der Wert der Aufteilungsmasse ist gegeben; die Bewertung ist nicht
 modelliert. (3) „Binnen einem Jahr“ heißt im Modell höchstens 12 Monate nach Rechtskraft; „frühestens
@@ -130,13 +136,34 @@ theorem geschenkte_sache_nicht_aufteilbar (s : Sache) (h : s.eingebrachtOderGeer
   unfold aufteilbar
   cases hart : s.art <;> simp_all
 
-/-- Befund: Eine geerbte Ehewohnung wird einbezogen, wenn der andere Ehegatte auf sie angewiesen ist
-    (und kein Ausschluss nach Z 2 bis 4 vorliegt). -/
-theorem geerbte_wohnung_mit_bedarf_aufteilbar (s : Sache) (_h : s.eingebrachtOderGeerbtOderGeschenkt = true)
-    (ha : s.art = .ehewohnung) (hb : s.anderer_angewiesen = true)
+/-- Befund (§ 82 Abs 2 Satz 1): Eine eingebrachte, geerbte oder geschenkte Ehewohnung wird einbezogen,
+    wenn dies vereinbart wurde, der andere Ehegatte auf sie angewiesen ist oder ein gemeinsames Kind einen
+    berücksichtigungswürdigen Bedarf hat, also bei jeder der drei Ausnahmen (und wenn kein Ausschluss
+    nach Z 2 bis 4 vorliegt). -/
+theorem geerbte_wohnung_mit_ausnahme_aufteilbar (s : Sache)
+    (ha : s.art = .ehewohnung)
+    (hx : s.einbeziehungVereinbart = true ∨ s.anderer_angewiesen = true ∨ s.kindBedarf = true)
     (h2 : s.persoenlichOderBeruf = false) (h3 : s.zuUnternehmen = false)
     (h4 : s.unternehmensanteil = false) : aufteilbar s = true := by
   unfold aufteilbar ausnahmeWohnung
+  rcases hx with h | h | h <;> simp [ha, h, h2, h3, h4]
+
+/-- Befund: Die geerbte Ehewohnung, auf die der andere Ehegatte angewiesen ist, wird einbezogen (ein
+    Fall der drei Ausnahmen). -/
+theorem geerbte_wohnung_mit_bedarf_aufteilbar (s : Sache) (ha : s.art = .ehewohnung)
+    (hb : s.anderer_angewiesen = true)
+    (h2 : s.persoenlichOderBeruf = false) (h3 : s.zuUnternehmen = false)
+    (h4 : s.unternehmensanteil = false) : aufteilbar s = true :=
+  geerbte_wohnung_mit_ausnahme_aufteilbar s ha (Or.inr (Or.inl hb)) h2 h3 h4
+
+/-- Befund (§ 82 Abs 2 Satz 2): Der eingebrachte, geerbte oder geschenkte Hausrat wird einbezogen, wenn
+    der andere Ehegatte auf seine Weiterbenützung angewiesen ist (und kein Ausschluss nach Z 2 bis 4
+    vorliegt). -/
+theorem geerbter_hausrat_mit_bedarf_aufteilbar (s : Sache) (ha : s.art = .hausrat)
+    (hb : s.anderer_angewiesen = true)
+    (h2 : s.persoenlichOderBeruf = false) (h3 : s.zuUnternehmen = false)
+    (h4 : s.unternehmensanteil = false) : aufteilbar s = true := by
+  unfold aufteilbar
   simp [ha, hb, h2, h3, h4]
 
 /-- Beispiele: gemeinsam angespartes Konto und gemeinsames Auto sind aufteilbar, das geschenkte Auto

@@ -44,9 +44,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "VKrG §25"` und `"VKrG §29"`, Gericht `Justiz`. Die Treffer betreffen das
+Abgefragt: `ris.py judikatur "VKrG §25"`, `"VKrG §29"`, `"VKrG §12"` und `"VKrG §16"`, Gericht `Justiz`
+(zu § 16 alt, vorzeitige Rückzahlung: nur RS0120824 zu Entgelten bei Hypothekarkrediten mit
+Kündigungsfrist nach § 33 Abs 8 BWG, nicht modelliert). Die Treffer betreffen das
 VKrG in der Fassung vor 2026 (andere Paragraphennummern, etwa „§ 12“ für den Rücktritt); sie sind nur
 **Analogie** für das neue Gesetz, soweit der Wortlaut gleich geblieben ist (nicht geprüft):
+* **OGH RS0129532** (ECLI:AT:OGH0002:2014:RS0129532, VKrG alt § 12), im Wortlaut: „Die Klausel "Ich kann
+  binnen einer Woche ab Erhalt der Bestätigung von dieser Ratenvereinbarung zurücktreten, ein Absenden der
+  Rücktrittserklärung innerhalb dieser Frist genügt." in einem Vertragsformblatt, mit dem ein
+  Inkassounternehmen Verbrauchern einen Zahlungsaufschub anbietet, verstößt gegen § 12 VKrG.“ (Analogie:
+  eine kürzere Frist als die gesetzliche, hier eine Woche, wird nicht anerkannt; das Modell kennt nur die
+  gesetzliche Frist.)
 * **OGH RS0130494** (ECLI:AT:OGH0002:2015:RS0130494, VKrG alt § 12 Abs 1, § 25 Abs 1): Rückabwicklung nach
   Rücktritt von einem unter entgeltlichem Zahlungsaufschub geschlossenen Rechtsgeschäft „in Anlehnung an
   die Bestimmungen des § 4 KSchG“, wenn der Verbraucher vor seinem Rücktritt eine Dienstleistung bereits
@@ -54,10 +62,14 @@ VKrG in der Fassung vor 2026 (andere Paragraphennummern, etwa „§ 12“ für d
 
 ## Befunde
 
-* **Vierzehn Tage, ab Information (`ruecktritt_nach_frist`):** Wer die Vertragsbedingungen samt § 20 erst
-  nach dem Vertragsabschluss erhält, hat die Frist erst ab diesem Tag; wer sie nie erhält, kann
-  höchstens 12 Monate und 14 Tage nach Abschluss zurücktreten, wenn er über das Rücktrittsrecht belehrt
-  wurde, sonst unbefristet (`ruecktritt_ohne_belehrung_unbefristet`).
+* **Vierzehn Tage, ab Information (`ruecktritt_nach_frist`, `spaetere_info_verlaengert`):** Wer die
+  Vertragsbedingungen samt § 20 erst nach dem Vertragsabschluss erhält, hat die Frist erst ab diesem Tag
+  (`spaetere_info_verlaengert`); wer sie nie erhält, kann höchstens 12 Monate und 14 Tage nach Abschluss
+  zurücktreten, wenn er über das Rücktrittsrecht belehrt wurde, sonst unbefristet
+  (`ruecktritt_ohne_belehrung_unbefristet`). Die Höchstfrist gilt bei Belehrung auch, wenn die
+  Information erst nach ihrem Ablauf kommt: Ein schon erloschenes Rücktrittsrecht lebt durch die späte
+  Information nicht wieder auf (`hoechstfrist_gilt_immer`; Auslegung des „in jedem Fall“ in § 25 Abs 2
+  Satz 1, Anwendung). Ein Rücktritt vor dem Vertragsabschluss ist im Modell nie wirksam.
 * **Fristwahrung durch Absenden:** Maßgeblich ist der Tag der Absendung der Rücktrittserklärung, nicht
   der Zugang (Modell: `absendetag`).
 * **Bis 10 000 Euro nichts für die vorzeitige Rückzahlung (`bis_10000_keine_entschaedigung`):** Beträgt
@@ -65,9 +77,10 @@ VKrG in der Fassung vor 2026 (andere Paragraphennummern, etwa „§ 12“ für d
   Kreditgeber keine Entschädigung verlangen (und auch bei Versicherungsleistung, variablem Zinssatz oder
   Überziehungsmöglichkeit nicht). Sonst höchstens 1 % (bei höchstens einem Jahr Restlaufzeit 0,5 %) des
   zurückgezahlten Betrags und nie mehr als die entgehenden Zinsen (`entschaedigung_hoechstens_ein_prozent`).
-* **Kündigung ohne lange Frist (`kuendigungsfrist_hoechstens_ein_monat`):** Bei unbefristeten
-  Kreditverträgen gilt eine Kündigungsfrist nur, wenn sie vereinbart ist und höchstens einen Monat
-  beträgt; sonst kündigt der Verbraucher sofort.
+* **Kündigung ohne lange Frist (`kuendigungsfrist_hoechstens_ein_monat`,
+  `kuendigungsfrist_ueber_ein_monat_unwirksam`):** Bei unbefristeten Kreditverträgen gilt eine
+  Kündigungsfrist nur, wenn sie vereinbart ist und höchstens einen Monat beträgt; ist mehr als ein Monat
+  vereinbart oder nichts, kündigt der Verbraucher sofort (Frist 0).
 
 **Annahmen:** (1) Tage als Zahl seit einem Bezugstag; „innerhalb von vierzehn Tagen“ heißt `Absendetag`
 höchstens `Fristbeginn + 14`. Die genaue Fristberechnung (ob der Tag des Abschlusses mitzählt, § 902
@@ -76,7 +89,8 @@ nicht berücksichtigt). (3) Zinsen auf Basis 365 Tage, Zinssatz in Promille je J
 
 ## Nicht modelliert
 
-* Was als Kreditvertrag gilt und wer Verbraucher ist (§ 2), die Informationspflichten (§ 20, hier nur
+* Das Übergangsrecht des VKrG 2026 (für welche Verträge die neuen Regeln gelten; nicht geprüft), was als
+  Kreditvertrag gilt und wer Verbraucher ist (§ 2), die Informationspflichten (§ 20, hier nur
   ob die Information erhalten wurde), die Angemessenheit der Entschädigung selbst (nur die Obergrenzen),
   verbundene Kreditverträge (§ 26), Rückgaberecht bei verbundenen Verträgen (§ 25 Abs 3).
 * Die Form der Rücktrittserklärung (§ 25 Abs 4), der Ersatz der Zahlungen an öffentliche Stellen
@@ -120,15 +134,17 @@ def fristbeginn (r : Rucktritt) : Option Nat :=
   | some t => some (max r.abschlusstag t)
   | none => none
 
-/-- Der Rücktritt ist rechtzeitig abgesandt: Mit Information innerhalb von vierzehn Tagen ab
-    Fristbeginn (§ 25 Abs 1); ohne Information spätestens 12 Monate und 14 Tage nach Abschluss
-    (§ 25 Abs 2 Satz 1), außer der Verbraucher wurde nicht über sein Rücktrittsrecht belehrt (dann
-    unbefristet, § 25 Abs 2 Satz 2). -/
+/-- Der Rücktritt ist rechtzeitig abgesandt: nicht vor dem Vertragsabschluss (Modellannahme); mit
+    Information innerhalb von vierzehn Tagen ab Fristbeginn (§ 25 Abs 1); und, außer der Verbraucher
+    wurde nicht über sein Rücktrittsrecht belehrt (§ 25 Abs 2 Satz 2: dann keine Höchstfrist), spätestens
+    12 Monate und 14 Tage nach Abschluss (§ 25 Abs 2 Satz 1: „in jedem Fall“), auch wenn die
+    Information erst später kommt. Ohne Information (`infoTag = none`) gilt nur die Höchstfrist. -/
 def rechtzeitig (r : Rucktritt) : Bool :=
-  match fristbeginn r with
-  | some b => decide (r.absendetag ≤ b + ruecktrittsfristTage)
-  | none =>
-    if r.belehrt then decide (r.absendetag ≤ r.abschlusstag + aeussersteFristTage) else true
+  decide (r.abschlusstag ≤ r.absendetag) &&
+    (match fristbeginn r with
+      | some b => decide (r.absendetag ≤ b + ruecktrittsfristTage)
+      | none => true) &&
+    (!r.belehrt || decide (r.absendetag ≤ r.abschlusstag + aeussersteFristTage))
 
 /-- Zinsen bei der Rückzahlung nach dem Rücktritt (§ 25 Abs 5): `kapital` in Cent, Sollzinssatz in
     Promille je Jahr, `tage` Tage ab Inanspruchnahme bis zur Rückzahlung, Basis 365 Tage (Annahme 3). -/
@@ -176,7 +192,9 @@ def hoechstEntschaedigung (q : Rueckzahlung) : Nat :=
 
 /-- Beispiele zum Rücktritt: Abschluss an Tag 0, Informationen am selben Tag. Absendung am Tag 14
     rechtzeitig, am Tag 15 nicht; Informationen erst am Tag 10: Frist bis Tag 24; nie erhalten und
-    belehrt: bis Tag 379; nie erhalten, nicht belehrt: unbefristet. -/
+    belehrt: bis Tag 379; nie erhalten, nicht belehrt: unbefristet. Kommt die Information erst am Tag 500
+    (nach Ablauf der Höchstfrist), lebt das Rücktrittsrecht bei Belehrung nicht wieder auf; ein Rücktritt
+    vor dem Abschluss ist nie rechtzeitig. -/
 example :
     rechtzeitig { abschlusstag := 0, infoTag := some 0, absendetag := 14 } = true ∧
     rechtzeitig { abschlusstag := 0, infoTag := some 0, absendetag := 15 } = false ∧
@@ -184,7 +202,10 @@ example :
     rechtzeitig { abschlusstag := 0, infoTag := some 10, absendetag := 25 } = false ∧
     rechtzeitig { abschlusstag := 0, infoTag := none, absendetag := 379 } = true ∧
     rechtzeitig { abschlusstag := 0, infoTag := none, absendetag := 380 } = false ∧
-    rechtzeitig { abschlusstag := 0, infoTag := none, belehrt := false, absendetag := 1000 } = true := by
+    rechtzeitig { abschlusstag := 0, infoTag := none, belehrt := false, absendetag := 1000 } = true ∧
+    rechtzeitig { abschlusstag := 0, infoTag := some 500, belehrt := true, absendetag := 510 } = false ∧
+    rechtzeitig { abschlusstag := 0, infoTag := some 500, belehrt := false, absendetag := 510 } = true ∧
+    rechtzeitig { abschlusstag := 10, infoTag := some 10, absendetag := 5 } = false := by
   decide
 
 /-- Beispiele zur vorzeitigen Rückzahlung: 8 000 Euro: nichts; 20 000 Euro mit zwei Jahren Rest und
@@ -205,17 +226,49 @@ example :
     zinsenNachRuecktritt 1_000_000 50 73 = 1_000_000 * 50 * 73 / 365000 := by
   decide
 
+/-- Hilfssatz: Wortlaut von `rechtzeitig` als Aussage über Zahlen: Absendung nicht vor dem Abschluss,
+    mit Information innerhalb von vierzehn Tagen ab Fristbeginn, und bei Belehrung innerhalb von 379
+    Tagen (12 Monate und 14 Tage, Annahme 2) nach Abschluss. -/
+theorem rechtzeitig_iff (r : Rucktritt) :
+    rechtzeitig r = true ↔
+      r.abschlusstag ≤ r.absendetag ∧ (∀ b, fristbeginn r = some b → r.absendetag ≤ b + 14) ∧
+        (r.belehrt = true → r.absendetag ≤ r.abschlusstag + 379) := by
+  unfold rechtzeitig ruecktrittsfristTage aeussersteFristTage
+  cases hf : fristbeginn r with
+  | none => cases r.belehrt <;> simp <;> omega
+  | some b => cases r.belehrt <;> simp <;> omega
+
 /-- Befund (§ 25 Abs 1): Hat der Verbraucher die Informationen am Abschlusstag erhalten, kann er
     innerhalb von vierzehn Tagen zurücktreten; maßgeblich ist der Tag der Absendung. -/
-theorem ruecktritt_nach_frist (a b : Nat) (h : b ≤ a + 14) :
+theorem ruecktritt_nach_frist (a b : Nat) (h0 : a ≤ b) (h : b ≤ a + 14) :
     rechtzeitig { abschlusstag := a, infoTag := some a, absendetag := b } = true := by
-  simp [rechtzeitig, fristbeginn, ruecktrittsfristTage, h]
+  rw [rechtzeitig_iff]
+  refine ⟨h0, ?_, ?_⟩
+  · intro c hc
+    simp [fristbeginn] at hc
+    show b ≤ c + 14
+    omega
+  · intro _
+    show b ≤ a + 379
+    omega
 
 /-- Befund (§ 25 Abs 2 Satz 2): Wer die Informationen nie erhalten hat und nicht über sein
-    Rücktrittsrecht belehrt wurde, kann unbefristet zurücktreten. -/
-theorem ruecktritt_ohne_belehrung_unbefristet (a t : Nat) :
+    Rücktrittsrecht belehrt wurde, kann unbefristet zurücktreten (nach dem Vertragsabschluss). -/
+theorem ruecktritt_ohne_belehrung_unbefristet (a t : Nat) (h : a ≤ t) :
     rechtzeitig { abschlusstag := a, infoTag := none, belehrt := false, absendetag := t } = true := by
-  simp [rechtzeitig, fristbeginn]
+  rw [rechtzeitig_iff]
+  refine ⟨h, ?_, ?_⟩
+  · intro c hc
+    simp [fristbeginn] at hc
+  · intro hb
+    simp at hb
+
+/-- Befund (§ 25 Abs 2 Satz 1): Bei ordnungsgemäßer Belehrung ist ein rechtzeitiger Rücktritt nie später
+    als 12 Monate und 14 Tage (im Modell 379 Tage) nach Abschluss abgesandt, auch wenn die Information
+    erst später kommt oder nie kommt. -/
+theorem hoechstfrist_gilt_immer (r : Rucktritt) (hb : r.belehrt = true)
+    (h : rechtzeitig r = true) : r.abschlusstag ≤ r.absendetag ∧ r.absendetag ≤ r.abschlusstag + 379 :=
+  ⟨((rechtzeitig_iff r).1 h).1, ((rechtzeitig_iff r).1 h).2.2 hb⟩
 
 /-- Befund (§ 25 Abs 1 Satz 3): Eine spätere Information schiebt das Fristende nie nach vorn. War ein
     Rücktritt (bei gleichem Abschluss und gleichem Absendetag) mit früherem Informationstag `t1`
@@ -223,9 +276,15 @@ theorem ruecktritt_ohne_belehrung_unbefristet (a t : Nat) :
 theorem spaetere_info_verlaengert (a t1 t2 b : Nat) (h : t1 ≤ t2)
     (h1 : rechtzeitig { abschlusstag := a, infoTag := some t1, absendetag := b } = true) :
     rechtzeitig { abschlusstag := a, infoTag := some t2, absendetag := b } = true := by
-  simp [rechtzeitig, fristbeginn, ruecktrittsfristTage] at h1 ⊢
-  have h1' := of_decide_eq_true h1
-  exact decide_eq_true (by omega)
+  rw [rechtzeitig_iff] at h1 ⊢
+  obtain ⟨h0, h2, h3⟩ := h1
+  refine ⟨h0, ?_, h3⟩
+  intro c hc
+  have := h2 (max a t1) (by simp [fristbeginn])
+  simp [fristbeginn] at hc
+  show b ≤ c + 14
+  have h4 : b ≤ max a t1 + 14 := this
+  omega
 
 /-- Befund (§ 29 Abs 3 Z 3): Bis einschließlich 10 000 Euro darf bei vorzeitiger Rückzahlung innerhalb
     von zwölf Monaten keine Entschädigung verlangt werden. -/
@@ -250,8 +309,14 @@ theorem entschaedigung_hoechstens_ein_prozent (q : Rueckzahlung) :
       omega
   · simp
 
-/-- Befund (§ 28): Eine Kündigungsfrist von mehr als einem Monat ist unwirksam; wirksam ist höchstens
-    ein Monat. -/
+/-- Befund (§ 28): Eine vereinbarte Kündigungsfrist von mehr als einem Monat ist unwirksam: Die
+    wirksame Frist ist null. -/
+theorem kuendigungsfrist_ueber_ein_monat_unwirksam (m : Nat) (h : 1 < m) :
+    kuendigungsfristMonate (some m) = 0 := by
+  simp [kuendigungsfristMonate]
+  omega
+
+/-- Befund (§ 28): Wirksam ist höchstens ein Monat Kündigungsfrist. -/
 theorem kuendigungsfrist_hoechstens_ein_monat (v : Option Nat) : kuendigungsfristMonate v ≤ 1 := by
   unfold kuendigungsfristMonate
   split

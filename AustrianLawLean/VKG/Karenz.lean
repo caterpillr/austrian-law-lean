@@ -59,9 +59,10 @@ nur den Wortlaut um.
   Karenzteil mindestens zwei Monate lang.
 * **Höchstens zwei Wechsel (`hoechstens_drei_teile`):** Ein zulässiger Plan hat höchstens drei Teile
   (zweimal geteilt).
-* **Gleichzeitig nur ein Monat (`ueberlapp_nur_bei_wechsel`):** Die gleichzeitige Karenz beider Eltern im
-  Monat des ersten Wechsels ist nur bei mindestens zwei Teilen zulässig und verkürzt das Karenzende um einen
-  Monat.
+* **Gleichzeitig nur ein Monat (`ueberlapp_nur_bei_wechsel`, `ueberlapp_hoechstens_23`):** Die
+  gleichzeitige Karenz beider Eltern im Monat des ersten Wechsels ist nur bei mindestens zwei Teilen
+  zulässig (`ueberlapp_nur_bei_wechsel`) und verkürzt das Karenzende um einen Monat: Ein zulässiger Plan
+  mit gleichzeitiger Karenz endet spätestens mit dem 23. Lebensmonat (`ueberlapp_hoechstens_23`).
 
 **Annahmen:** Der Plan zählt in Lebensmonaten des Kindes; „im Anschluss an das Beschäftigungsverbot“ heißt
 im Modell Beginn frühestens nach dem 2. Lebensmonat (acht Wochen, § 5 Abs 1 MSchG); bei Früh-, Mehrlings-
@@ -197,6 +198,17 @@ theorem hoechstens_drei_teile (f : Nat) (p : Plan) (h : pruefung f p = .zulaessi
 theorem ueberlapp_nur_bei_wechsel (f : Nat) (p : Plan) (h : pruefung f p = .zulaessig)
     (ho : p.ueberlapp = true) : 2 ≤ p.laengen.length :=
   (zulaessig_bedingungen f p h).2.2.2.2.1 ho
+
+/-- Befund (§ 3 Abs 2 VKG, § 15a Abs 2 MSchG): Bei gleichzeitiger Karenz im Wechselmonat endet ein
+    zulässiger Plan spätestens mit dem 23. Lebensmonat. -/
+theorem ueberlapp_hoechstens_23 (f : Nat) (p : Plan) (h : pruefung f p = .zulaessig)
+    (ho : p.ueberlapp = true) : p.ende ≤ 23 := by
+  have h1 := (zulaessig_bedingungen f p h).2.2.2.2.2
+  have h2 := ueberlapp_nur_bei_wechsel f p h ho
+  unfold Plan.hoechstesEnde Plan.ende at h1
+  unfold Plan.ende
+  simp [ho, h2] at h1 ⊢
+  omega
 
 /-- Beispiele, alle Ausgänge: Beginn nach zwei Monaten, Mutter zehn und Vater zwölf Monate enden mit dem
     24. Lebensmonat und sind zulässig; die Mutter allein höchstens 20 Monate (Ende 22), als

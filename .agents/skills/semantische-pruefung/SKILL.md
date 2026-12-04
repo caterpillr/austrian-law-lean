@@ -78,6 +78,7 @@ Prüfe für jedes `theorem` / `lemma` sowie jeden Punkt in `## Befunde`, `## Was
 
 ## Meldekriterien und Berichtsformat
 
+* **Ablage im Repository (Pflicht):** Schreibe jedes fertige Review in eine eigene Markdown-Datei unter `reviews/<YYYY-MM-DD>-<thema>.md` (z. B. `reviews/2026-12-04-ap13-ap14.md`). Im Chat gib danach nur den **relativen Pfad** dorthin aus (keine lange Kopie des Reviews im Chat).
 * **Keine falschen Alarme:** Melde nur Punkte, die direkt im Quelltext nachgeprüft wurden. Ignoriere reine Stilfragen und Vereinfachungen, die bereits ehrlich unter `## Annahmen` oder `## Nicht modelliert` deklariert sind.
 * **Konkreter Beleg je Fund:** Nenne immer Dateipfad mit Zeilennummern, Bezeichner, Behauptung im Docstring/Befund, tatsächliche Aussage im Lean-Code und — wo immer möglich — ein konkretes **Gegenbeispiel**.
 * **Nach Schweregrad gruppieren:**

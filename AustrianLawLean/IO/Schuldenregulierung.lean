@@ -30,12 +30,13 @@ Zitate:
   diese Mängel nachträglich behoben werden können oder nach der Sachlage nicht erheblich sind, oder 3.
   wenn der Zahlungsplan durch eine gegen § 150a verstoßende Begünstigung eines Gläubigers zustande
   gebracht worden ist.“
-* **§ 196 Abs 1 IO:** „Das Insolvenzverfahren ist mit Eintritt der Rechtskraft der Bestätigung des
+* **§ 196 Abs 1 Satz 1 IO:** „Das Insolvenzverfahren ist mit Eintritt der Rechtskraft der Bestätigung des
   Zahlungsplans aufgehoben.“
 * **§ 196 Abs 2 IO:** „Zahlt der Schuldner die Masseforderungen nicht binnen einer vom Gericht
   angemessen festzusetzenden Frist, die drei Jahre nicht übersteigen darf, so ist der Zahlungsplan
   nichtig. Die Nichtigkeit des Zahlungsplans tritt erst dann ein, wenn der Schuldner die Masseforderungen
-  trotz Aufforderung unter Einräumung einer mindestens vierwöchigen Nachfrist nicht gezahlt hat.“
+  trotz Aufforderung unter Einräumung einer mindestens vierwöchigen Nachfrist nicht gezahlt hat. Die
+  Aufforderung hat einen Hinweis auf diese Rechtsfolge zu enthalten.“
 * **§ 147 Abs 1 Satz 1 IO** (Annahme, anwendbar nach § 193 Abs 1): „Zur Annahme des Sanierungsplans ist
   erforderlich, dass die Mehrheit der bei der Tagsatzung anwesenden stimmberechtigten Insolvenzgläubiger
   dem Antrag zustimmt und dass die Gesamtsumme der Forderungen der zustimmenden Insolvenzgläubiger mehr
@@ -46,9 +47,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel. Für
-das Zusammenspiel mit dem Unterhalt: OGH RS0128751 und RS0125930 (siehe `EO/Unterhaltsexekution.lean`
-und unten). Zum Zahlungsplan selbst keine Rechtssätze eingearbeitet.
+Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel;
+`"IO §194"`, Gericht `Justiz`: zwei Rechtssätze (unten). Für das Zusammenspiel mit dem Unterhalt: OGH
+RS0128751 und RS0125930 (siehe `EO/Unterhaltsexekution.lean` und unten).
+* **OGH RS0126627** (ECLI:AT:OGH0002:2011:RS0126627, IO § 194, KO § 194), im Wortlaut: „Für die
+  Bestätigung eines Zahlungsplans können keine zusätzlichen Unzulässigkeits- oder Versagungsgründe
+  wirksam vereinbart werden. Die Unzulässigkeits- und Versagungsgründe sind in den §§ 194 und 195 KO
+  taxativ geregelt, sodass die voraussichtliche Nichterfüllbarkeit des Zahlungsplans keinen
+  Unzulässigkeitsgrund darstellt.“ Das deckt, dass `zahlungsplan_zulaessig` die Unzulässigkeitsgründe
+  abschließend aufzählt (Rechtssatz zur KO, wortgleiche Gründe: Analogie für die IO).
+* **OGH RS0130880** (ECLI:AT:OGH0002:2016:RS0130880, IO § 194), im Wortlaut: „Nach Abschluss des
+  Vorprüfungsverfahrens besteht keine amtswegige Überprüfungsmöglichkeit mehr, ob Einleitungshindernisse
+  vorlagen und ob der vorgelegte Zahlungsplan zulässig ist. Den Gläubigern steht es jedoch zu, ihre
+  Einwendungen über die Zulässigkeit des Zahlungsplans in der Prüfungstagsatzung zu erheben und
+  substanziiert vorzubringen, dass und warum der angebotene Zahlungsplan gegen gesetzliche Bestimmungen
+  verstößt.“ (Verfahrensfrage, nicht modelliert.) Zu den 13. und 14. Gehältern in der Einkommenslage des
+  § 194 Abs 1 gibt es keinen Rechtssatz; ihre Einbeziehung in die Mindestquote (Fall 19) ist
+  **Anwendung**.
 * **OGH RS0125930** (ECLI:AT:OGH0002:2010:RS0125930), im Wortlaut: „Der Umstand, dass dem
   Unterhaltspflichtigen sein Erwerbseinkommen aufgrund der Eröffnung des Konkurses über sein Vermögen
   oder daran anschließender insolvenzrechtlicher Konsequenzen (Abschöpfungsverfahren, Zahlungsplan,
@@ -79,10 +94,11 @@ und unten). Zum Zahlungsplan selbst keine Rechtssätze eingearbeitet.
 ## Nicht modelliert
 
 * Das Insolvenzverfahren selbst (Eröffnung, Insolvenzverwalter, Verwertung des Vermögens, § 193
-  Abs 2), die Ausnahme Ausnahme bei fehlendem oder nur geringfügig übersteigendem pfändbaren Einkommen im Betrag (Parameter),
+  Abs 2), die Ausnahme bei fehlendem oder nur geringfügig übersteigendem pfändbaren Einkommen (§ 194 Abs 1 Satz 3, nur als Betrag 0 der Mindestquote),
   die Gleichbehandlung nach §§ 149 bis 151 IO, begünstigte Gläubiger nach § 150a, Absonderungsgläubiger.
-* Die zweite Tagsatzung nach § 147 Abs 2, die Bestätigung selbst (§ 195 Z 2, Mängel), Nichtigkeit
-  und Wiederaufleben.
+* Die zweite Tagsatzung nach § 147 Abs 2, die Bestätigung selbst (§ 195 Z 2, Mängel), Wiederaufleben
+  der Forderungen. Die Nichtigkeit nach § 196 Abs 2 ist dagegen modelliert (`nichtig`), ohne die Höhe
+  der gerichtlichen Frist (höchstens drei Jahre) zu prüfen.
 * Zuständigkeit (§ 182): nur zitiert; ob der Schuldner ein Unternehmen betreibt, entscheidet der
   Aufrufer.
 
@@ -164,10 +180,12 @@ def weg (a : Antrag) (angenommenWurde : Bool) : Weg :=
 
 /-- § 196 Abs 2: Der Zahlungsplan ist nichtig, wenn die Masseforderungen nicht gezahlt wurden, die
     vom Gericht gesetzte Frist (höchstens drei Jahre) abgelaufen ist und der Schuldner trotz
-    Aufforderung mit Nachfrist von mindestens vier Wochen nicht gezahlt hat. -/
+    Aufforderung mit Nachfrist von mindestens vier Wochen nicht gezahlt hat; die Aufforderung muss einen
+    Hinweis auf die Rechtsfolge (Nichtigkeit) enthalten (Satz 3). -/
 def nichtig (masseGezahlt fristAbgelaufen aufgefordert : Bool) (nachfristWochen : Nat)
-    (nachfristAbgelaufen : Bool) : Bool :=
-  !masseGezahlt && fristAbgelaufen && aufgefordert && decide (4 ≤ nachfristWochen) && nachfristAbgelaufen
+    (nachfristAbgelaufen hinweisEnthalten : Bool) : Bool :=
+  !masseGezahlt && fristAbgelaufen && aufgefordert && decide (4 ≤ nachfristWochen) && nachfristAbgelaufen &&
+    hinweisEnthalten
 
 /-- Beispiel für einen zulässigen Antrag: sechs Jahre Zahlungsfrist, kein Hindernis. -/
 def antragOk : Antrag := { fristJahre := 6 }
@@ -198,9 +216,10 @@ example :
     weg antragOk true = .zahlungsplanBestaetigen ∧
     weg antragOk false = .abschoepfungPruefen ∧
     weg { fristJahre := 9 } true = .unzulaessig ∧
-    nichtig false true true 4 true = true ∧
-    nichtig false true true 3 true = false ∧
-    nichtig true true true 4 true = false ∧
+    nichtig false true true 4 true true = true ∧
+    nichtig false true true 4 true false = false ∧
+    nichtig false true true 3 true true = false ∧
+    nichtig true true true 4 true true = false ∧
     mindestquote 28500 = 1026000 ∧ mindestquote 0 = 0 := by
   decide
 

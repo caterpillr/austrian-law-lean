@@ -5028,6 +5028,16 @@
       "kurz": "MSchG",
       "gesetzesnummer": "10008464",
       "art": "§",
+      "nummer": "15i",
+      "dokumentnummer": "NOR40255816",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
       "nummer": "15j",
       "dokumentnummer": "NOR40178140",
       "dateien": [
@@ -5189,6 +5199,17 @@
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40280964",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Valorisierung 2026 bis 2028 ausgesetzt)"
     },
     {
       "kurz": "FLAG 1967",
@@ -5470,6 +5491,18 @@
         "AustrianLawLean/IO/Abschoepfung.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40237003",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+      ],
+      "notiz": "nur Abs 9 zitiert (Tilgungsplan für Verbraucher)"
     },
     {
       "kurz": "VKrG 2026",
@@ -8557,6 +8590,22 @@
     },
     {
       "gesichtet": [],
+      "norm": "IO §194",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §211",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "VKrG §25",
       "gericht": "Justiz",
       "dateien": [
@@ -8566,6 +8615,22 @@
     {
       "gesichtet": [],
       "norm": "VKrG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VKrG §16",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VKrG/Verbraucherkredit.lean"

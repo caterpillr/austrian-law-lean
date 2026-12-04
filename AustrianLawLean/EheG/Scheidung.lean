@@ -79,7 +79,9 @@ ist (Abwägung nach Abs 2 Satz 2), sind Wertungen und daher Parameter.
 
 ## Nicht modelliert
 
-* Die einzelnen Verschuldensgründe (§§ 47 und 48 EheG, Ehebruch, Verweigerung der Fortsetzung),
+* Die einzelnen schweren Eheverfehlungen (Beispiele wie Ehebruch, Verweigerung der Fortsetzung der
+  Gemeinschaft; sie stehen nicht mehr in eigenen Paragraphen, § 48 EheG ist im RIS nicht mehr vorhanden, und
+  § 47 EheG regelt heute nur die Entscheidungsfähigkeit beim Scheidungsbegehren),
   Zerrüttung nach § 49 Satz 2 (Beispiele), Widerklage und die Folgen des Schuldausspruchs (§§ 61 ff).
 * Die Fristberechnung im Einzelnen (§ 57 Abs 1 Satz 4, Abs 4 mit § 40 Abs 3 und 4); der Beginn des
   Fristlaufs mit Kenntnis wird als Parameter `monateMitGemeinschaftSeitKenntnis` gegeben.

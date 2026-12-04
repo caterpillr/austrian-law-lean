@@ -4,7 +4,7 @@
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. KBGG § 2 (`NOR40280960`, in Kraft vom 1. Juli 2026
 bis 3. März 2028), § 3 (`NOR40269655`), § 5 (`NOR40182277`), § 5a (`NOR40182278`), § 5b (`NOR40255886`),
 § 6 (`NOR40272467`), § 24 (`NOR40268783`), § 24a (`NOR40269656`), § 24b (`NOR40182289`),
-§ 24d (`NOR40269657`).
+§ 24d (`NOR40269657`), § 51 (`NOR40280964`).
 
 Zitate:
 * **§ 2 Abs 1 Z 1 bis 3 KBGG:** „Anspruch auf Kinderbetreuungsgeld hat ein Elternteil (Adoptivelternteil,
@@ -40,7 +40,8 @@ Zitate:
   Abs. 2 war sowie in diesem Zeitraum keine Leistungen aus der Arbeitslosenversicherung erhalten hat,
   wobei sich Unterbrechungen von insgesamt nicht mehr als 14 Kalendertagen nicht anspruchsschädigend
   auswirken, und 3. der Gesamtbetrag der maßgeblichen Einkünfte (§ 8 Abs. 1) dieses Elternteiles im
-  Kalenderjahr den absoluten Grenzbetrag von 8 600 Euro nicht übersteigt“
+  Kalenderjahr den absoluten Grenzbetrag von 8 600 Euro nicht übersteigt und dieser Elternteil während
+  des Bezuges keine Leistungen aus der Arbeitslosenversicherung erhält.“
 * **§ 24a Abs 1 Z 1 KBGG:** „Das Kinderbetreuungsgeld beträgt täglich 1. für eine Wochengeldbezieherin 80 %
   des auf den Kalendertag entfallenden Wochengeldes nach österreichischen Rechtsvorschriften, welches
   anlässlich der Geburt jenes Kindes, für welches Kinderbetreuungsgeld beantragt wird, gebührt“
@@ -56,6 +57,10 @@ Zitate:
   erfüllt der Elternteil die Anspruchsvoraussetzungen nach § 24 Abs. 1 Z 2 nicht, so gebührt bei
   Erfüllung sämtlicher anderer Anspruchsvoraussetzungen auf Antrag des Elternteiles ein
   Kinderbetreuungsgeld als Ersatz des Erwerbseinkommens in Höhe von 41,14 Euro täglich.“
+* **§ 51 Abs 1 KBGG:** „§ 3 Abs. 1a, § 24a Abs. 2a und § 33 Abs. 6 in der Fassung des Bundesgesetzes
+  BGBl. I Nr. 174/2022 sowie § 24d Abs. 1 zweiter bis vierter Satz in der Fassung des
+  Budgetbegleitgesetzes 2025, BGBl. I Nr. 25/2025, kommen für die Kalenderjahre 2026 bis 2028 nicht zur
+  Anwendung.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -79,13 +84,17 @@ Rechtsprechung im Modell; sie stützen sich auf den Wortlaut.
 * **Partnerschaftsbonus (`bonus_beide_mindestens_124`, `ein_elternteil_allein_kein_bonus`):** 500 Euro je Elternteil
   gibt es nur, wenn beide mindestens 124 Tage bezogen haben und keiner mehr als 60 % der gemeinsamen
   Tage; ein Elternteil allein bekommt nie den Bonus.
+* **Arbeitslosenversicherung (`eae_alv_bezug_kein_anspruch`):** Beim einkommensabhängigen Modell
+  schließt der Bezug von Leistungen aus der Arbeitslosenversicherung während des Bezuges den Anspruch aus
+  (§ 24 Abs 1 Z 3 zweiter Halbsatz); beim Konto gibt es diese Voraussetzung nicht.
 * **Dauer mit Partner (`dauer_mit_partner_beispiele`):** Die Höchstgrenzen 456 bzw. 1063 Tage folgen aus
   365 bzw. 851 plus 91 Tage (verhältnismäßig angepasst: 91 mal 851 durch 365, abgerundet, ergibt 212).
 
 **Annahmen:** (1) Beträge in Cent; der Tagesbetrag nach § 3 Abs 1 und § 24a Abs 2 ist der Wert im
-Gesetzestext (41,14 Euro bzw. 80,12 Euro); die jährliche Anpassung nach § 3 Abs 1a und § 24a Abs 2a mit
-dem Anpassungsfaktor (§ 108f ASVG) wird als Eingabe `anpassung` nicht modelliert, die Werte sind die des
-Gesetzestextes am 4. Dezember 2026. (2) Der Tagesbetrag bei verlängerter Dauer ist der Gesamtbetrag
+Gesetzestext (41,14 Euro bzw. 80,12 Euro); die jährliche Anpassung (Valorisierung) nach § 3 Abs 1a, § 24a Abs 2a und § 24d Abs 1 kommt nach
+§ 51 Abs 1 KBGG für die Kalenderjahre 2026 bis 2028 nicht zur Anwendung; die Werte sind daher die
+geltenden Beträge des Gesetzestextes am 4. Dezember 2026 (für spätere Jahre als 2028 wäre das zu
+prüfen, nicht modelliert). (2) Der Tagesbetrag bei verlängerter Dauer ist der Gesamtbetrag
 durch die Tage, abgerundet; die Rundungsvorschrift (§ 5 sagt nur „im gleichen Verhältnis“) ist offen.
 (3) Tage sind Kalendertage ab Geburt.
 
@@ -96,6 +105,9 @@ durch die Tage, abgerundet; die Rundungsvorschrift (§ 5 sagt nur „im gleichen
   der Wochengeld-Tagsatz selbst (Eingabe), die Einkommensabhängige Sonderleistung nach § 24d Abs 2 und 3,
   Zuschuss zum Kinderbetreuungsgeld (§ 9), Verzicht (§ 2 Abs 5), Härtefallverlängerung (§ 5c) und
   gleichzeitiger Bezug (§ 5d, bis 31 Tage zum erstmaligen Wechsel).
+* Der Bezug von Leistungen aus der Arbeitslosenversicherung vor der Geburt (§ 24 Abs 1 Z 2, hier mit der
+  Erwerbstätigkeit zusammengefasst); während des Bezuges ist er dagegen als Eingabe
+  `alvBezugWaehrendBezug` modelliert (§ 24 Abs 1 Z 3 zweiter Halbsatz).
 * Das Änderungsrecht der Anspruchsdauer (§ 5a Abs 2), Mehrlinge (§ 3a), Adoptiv- und Pflegekinder, der
   Eltern-Kind-Pass (§ 7) nur als Pauschalabzug von 1 300 Euro nach § 3 Abs 4.
 * Staatsangehörigkeit und Aufenthaltsrecht (§ 2 Abs 1 Z 5) und Mittelpunkt der Lebensinteressen als
@@ -164,10 +176,13 @@ structure Bezug where
 
 /-- § 3 Abs 2 und 5, § 5 Abs 2 KBGG: Ist der Bezug bei gewählter Dauer `d` zulässig? Jeder Elternteil
     höchstens `d` Tage, zusammen höchstens `kontoMaxMitPartner d`, höchstens zwei Wechsel, jeder Block
-    mindestens 61 Tage. -/
+    mindestens 61 Tage. Zusätzlich muss der Plan in sich stimmig sein: ohne Wechsel bezieht nur ein
+    Elternteil, mit Wechsel beziehen beide (gleichzeitiger Bezug nach § 5d ist nicht modelliert). -/
 def bezugGueltig (d : Nat) (b : Bezug) : Bool :=
   kontoDauerGueltig d && decide (b.e1 ≤ d) && decide (b.e2 ≤ d) &&
-  decide (b.e1 + b.e2 ≤ kontoMaxMitPartner d) && decide (b.wechsel ≤ 2) && decide (61 ≤ b.kleinsterBlock)
+  decide (b.e1 + b.e2 ≤ kontoMaxMitPartner d) && decide (b.wechsel ≤ 2) && decide (61 ≤ b.kleinsterBlock) &&
+  (decide (0 < b.wechsel) || decide (b.e1 = 0) || decide (b.e2 = 0)) &&
+  (decide (b.wechsel = 0) || (decide (0 < b.e1) && decide (0 < b.e2)))
 
 /-- Befund: Ein gültiger Bezug nutzt nie mehr als die Höchstdauer mit Partner. -/
 theorem gueltiger_bezug_hoechstens_max (d : Nat) (b : Bezug) (h : bezugGueltig d b = true) :
@@ -180,7 +195,9 @@ theorem gueltiger_bezug_hoechstens_max (d : Nat) (b : Bezug) (h : bezugGueltig d
 example :
     bezugGueltig 365 ⟨250, 206, 1, 206⟩ = true ∧ bezugGueltig 365 ⟨366, 0, 0, 366⟩ = false ∧
     bezugGueltig 365 ⟨250, 206, 3, 61⟩ = false ∧ bezugGueltig 365 ⟨250, 206, 1, 30⟩ = false ∧
-    bezugGueltig 365 ⟨250, 207, 1, 61⟩ = false ∧ bezugGueltig 300 ⟨250, 0, 0, 250⟩ = false := by
+    bezugGueltig 365 ⟨250, 207, 1, 61⟩ = false ∧ bezugGueltig 300 ⟨250, 0, 0, 250⟩ = false ∧
+    bezugGueltig 365 ⟨365, 0, 0, 365⟩ = true ∧ bezugGueltig 365 ⟨250, 206, 0, 206⟩ = false ∧
+    bezugGueltig 365 ⟨365, 0, 1, 365⟩ = false := by
   decide
 
 /-! ## Partnerschaftsbonus (§ 5b) -/
@@ -263,14 +280,21 @@ structure Voraussetzungen where
   /-- § 24 Abs 1 Z 2: in den letzten 182 Tagen vor der Geburt durchgehend erwerbstätig (Unterbrechungen
       bis 14 Tage unschädlich) ohne Arbeitslosenversicherung. -/
   erwerbstaetig182 : Bool
+  /-- § 24 Abs 1 Z 3 zweiter Halbsatz: Der Elternteil erhält während des Bezuges Leistungen aus der
+      Arbeitslosenversicherung (nur beim einkommensabhängigen Modell relevant). -/
+  alvBezugWaehrendBezug : Bool
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Prüfung. `nichtErfuellt` heißt: eine modellierte Voraussetzung fehlt. -/
+/-- Ergebnis der Prüfung. `nichtErfuelltAllgemein` heißt: eine der allgemeinen Voraussetzungen
+    (Familienbeihilfe, Haushalt, Inland und Aufenthalt) fehlt. -/
 inductive Pruefung where
   | anspruch
   | nichtErfuelltAllgemein
   | einkommenZuHoch
   | keineErwerbstaetigkeit
+  /-- Beim einkommensabhängigen Modell: Leistungen aus der Arbeitslosenversicherung während des Bezuges
+      (§ 24 Abs 1 Z 3 zweiter Halbsatz). -/
+  | alvBezug
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 Z 1 bis 5 und § 24 Abs 1 KBGG, soweit modelliert. Grenzbetrag: 18 000 Euro beim Konto
@@ -283,7 +307,8 @@ def pruefung (m : Modell) (v : Voraussetzungen) (individuell : Nat := 0) : Pruef
     | .konto => if v.einkuenfteEuro ≤ max 18000 individuell then .anspruch else .einkommenZuHoch
     | .einkommensabhaengig =>
       if 8600 < v.einkuenfteEuro then .einkommenZuHoch
-      else if v.erwerbstaetig182 then .anspruch else .keineErwerbstaetigkeit
+      else if !v.erwerbstaetig182 then .keineErwerbstaetigkeit
+      else if v.alvBezugWaehrendBezug then .alvBezug else .anspruch
 
 /-- Befund: Bei gleicher Lage ist der Zuverdienstspielraum beim Konto größer: Wer beim
     einkommensabhängigen Modell wegen zu hoher Einkünfte ausscheidet (über 8 600 Euro), kann im Konto
@@ -294,15 +319,27 @@ theorem zuverdienst_konto_groesser (v : Voraussetzungen) (h : v.familienbeihilfe
     pruefung .einkommensabhaengig v = .einkommenZuHoch ∧ pruefung .konto v = .anspruch := by
   constructor <;> simp [pruefung, h, hh, hi, h1] <;> omega
 
+/-- Befund (§ 24 Abs 1 Z 3 zweiter Halbsatz): Wer beim einkommensabhängigen Modell während des Bezuges
+    Leistungen aus der Arbeitslosenversicherung erhält, hat keinen Anspruch (auch bei sonst erfüllten
+    Voraussetzungen); das Konto kennt diese Voraussetzung nicht. -/
+theorem eae_alv_bezug_kein_anspruch (v : Voraussetzungen) (h : v.alvBezugWaehrendBezug = true) :
+    pruefung .einkommensabhaengig v ≠ .anspruch := by
+  unfold pruefung
+  split <;> try simp
+  split <;> try simp
+  split <;> simp
+
 /-- Beispiele, jeder Ausgang kommt vor. -/
 example :
-    pruefung .konto ⟨true, true, true, 5000, false⟩ = .anspruch ∧
-    pruefung .konto ⟨true, true, true, 19000, false⟩ = .einkommenZuHoch ∧
-    pruefung .konto ⟨true, true, true, 19000, false⟩ 20000 = .anspruch ∧
-    pruefung .konto ⟨false, true, true, 5000, false⟩ = .nichtErfuelltAllgemein ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 5000, true⟩ = .anspruch ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 12000, true⟩ = .einkommenZuHoch ∧
-    pruefung .einkommensabhaengig ⟨true, true, true, 5000, false⟩ = .keineErwerbstaetigkeit := by
+    pruefung .konto ⟨true, true, true, 5000, false, false⟩ = .anspruch ∧
+    pruefung .konto ⟨true, true, true, 19000, false, false⟩ = .einkommenZuHoch ∧
+    pruefung .konto ⟨true, true, true, 19000, false, false⟩ 20000 = .anspruch ∧
+    pruefung .konto ⟨false, true, true, 5000, false, false⟩ = .nichtErfuelltAllgemein ∧
+    pruefung .konto ⟨true, true, true, 5000, false, true⟩ = .anspruch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 5000, true, false⟩ = .anspruch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 12000, true, false⟩ = .einkommenZuHoch ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 5000, false, false⟩ = .keineErwerbstaetigkeit ∧
+    pruefung .einkommensabhaengig ⟨true, true, true, 5000, true, true⟩ = .alvBezug := by
   decide
 
 /-! ## Ruhen und Eltern-Kind-Pass -/
