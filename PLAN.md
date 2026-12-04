@@ -360,7 +360,7 @@ Sonnet-Subagent nach `PAKET.md`, seriell: ein Paket nach dem anderen, nach jedem
 Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket prüfen, was schon modelliert ist (`grep -rl`), und
 nur Neues anlegen.
 
-- **AP 26 — Schadenersatz & Haftung (ABGB, EKHG):** Verschulden und Rechtswidrigkeit (§§ 1293 bis
+- ~~**AP 26 — Schadenersatz & Haftung (ABGB, EKHG):**~~ Erledigt (`ABGB/HaftungDritte.lean`, `ABGB/Schadenersatz.lean`, `EKHG/Haftung.lean`, `Faelle/HundUndFahrrad.lean`, `Fragen/Schadenersatz.lean`). Offen: Nicht modelliert: § 1295 Abs 2, § 1323, § 1327 (Tötung), Schmerzengeldbemessung, Verjährungsunterbrechung (§§ 1494 ff), mehrere Schädiger (§ 1302), Deliktsfähigkeit (§ 1308), Dienstnehmerhaftung (DHG), Produkthaftung (PHG), EKHG §§ 6, 9a, 10 bis 14, § 11, Höchstbeträge für Busse, LKW und Gefahrgut (§ 15 Abs 3 Z 2 und 3, § 16 Abs 1 Z 2), Eisenbahn im Einzelnen, Reihenfolge Mitverschulden und Höchstbetrag. *Ursprünglicher Plan:* Verschulden und Rechtswidrigkeit (§§ 1293 bis
   1297), Beweislast (§ 1296, § 1298), Mitverschulden (§ 1304), Gehilfenhaftung (§§ 1313a, 1315),
   Tierhalter (§ 1320), Wegehalter (§ 1319a), Gebäude (§ 1319), Schmerzengeld (§ 1325), Verjährung
   (§ 1489). EKHG: Gefährdungshaftung (§§ 1, 5), Ausschluss bei unabwendbarem Ereignis (§ 9),
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4 (AP 26 ff):** jedes neue Paket nach der Integration.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

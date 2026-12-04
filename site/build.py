@@ -303,7 +303,7 @@ FRAGEN_GRUPPE = {
     # AustrianLawLean/Fragen/<Datei>.lean
     "Bauen": 3, "Datenschutz": 7, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
     "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
-    "Nachbarn": 3, "Schulden": 4, "Schule": 2, "Sozialversicherung": 2, "Studium": 2,
+    "Nachbarn": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3,
 }
 

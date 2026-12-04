@@ -1498,6 +1498,7 @@
       "nummer": "1295",
       "dokumentnummer": "NOR12019037",
       "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean",
         "AustrianLawLean/Faelle/Prothese.lean"
       ]
     },
@@ -1518,6 +1519,7 @@
       "nummer": "1325",
       "dokumentnummer": "NOR12019069",
       "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean",
         "AustrianLawLean/Faelle/Prothese.lean"
       ]
     },
@@ -2521,6 +2523,7 @@
       "nummer": "1319",
       "dokumentnummer": "NOR12019062",
       "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean",
         "AustrianLawLean/ABGB/Nachbarrecht.lean"
       ]
     },
@@ -7959,6 +7962,203 @@
       "dateien": [
         "AustrianLawLean/AlVG/Notstandshilfe.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1293",
+      "dokumentnummer": "NOR12019035",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1294",
+      "dokumentnummer": "NOR12019036",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1296",
+      "dokumentnummer": "NOR12019038",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1297",
+      "dokumentnummer": "NOR12019039",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1298",
+      "dokumentnummer": "NOR12039264",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1304",
+      "dokumentnummer": "NOR12019045",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1489",
+      "dokumentnummer": "NOR12019236",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1313a",
+      "dokumentnummer": "NOR12019056",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1315",
+      "dokumentnummer": "NOR12019058",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1319a",
+      "dokumentnummer": "NOR12019063",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1320",
+      "dokumentnummer": "NOR40216683",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean"
+      ],
+      "notiz": "Abs 1 zitiert, Abs 2 nur erwähnt"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12026251",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40055770",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12026255",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12026257",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12026258",
+      "dateien": [
+        "AustrianLawLean/Faelle/HundUndFahrrad.lean"
+      ],
+      "notiz": "nur im Fall erwähnt"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12026259",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40241345",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Z 1)"
+    },
+    {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40241346",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ],
+      "notiz": "Abs 1 Z 1, Abs 2"
     }
   ],
   "judikatur": [
@@ -9171,6 +9371,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AlVG/Notstandshilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1304",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1489",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1320",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/HaftungDritte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EKHG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
       ]
     }
   ],
