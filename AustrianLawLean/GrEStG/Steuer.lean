@@ -264,12 +264,21 @@ theorem beispiel_schenkung_tochter :
   decide
 
 /-- Befund (VwGH Ro 2023/16/0008 J01): Mit Zusammenrechnung lohnt es sich nicht, einen Erwerb auf
-    zwei Erwerbsvorgänge aufzuteilen; die Steuer ist nie niedriger als für den Erwerb in einem
-    Stück (bis auf die Rundung nach unten, die nur zu Lasten der Aufteilung wirkt). -/
+    zwei Erwerbsvorgänge aufzuteilen. Vor der Rundung (in Tausendstel Cent) ergeben beide Teile
+    zusammen genau den Betrag für den Erwerb in einem Stück. In Cent kann die Aufteilung höchstens
+    1 Cent günstiger sein, weil jeder Teil für sich abgerundet wird; teurer ist sie nie. -/
 theorem aufteilen_lohnt_nicht (a b : Nat) :
-    stufenSteuer 0 a + stufenSteuer a b ≤ stufenSteuer 0 (a + b) := by
+    stufenBetrag a + (stufenBetrag (a + b) - stufenBetrag a) = stufenBetrag (a + b) ∧
+    stufenSteuer 0 a + stufenSteuer a b ≤ stufenSteuer 0 (a + b) ∧
+    stufenSteuer 0 (a + b) ≤ stufenSteuer 0 a + stufenSteuer a b + 1 := by
   simp only [stufenSteuer, stufenBetrag]
   omega
+
+/-- Der Rundungscent ist echt: Zwei Erwerbe zu je 1 Euro kosten je 0 Cent, ein Erwerb von 2 Euro
+    1 Cent (die Freigrenze des § 3 ist hier nicht berücksichtigt, `stufenSteuer` ist nur der Tarif). -/
+theorem aufteilen_rundungscent :
+    stufenSteuer 0 100 + stufenSteuer 100 100 = 0 ∧ stufenSteuer 0 200 = 1 := by
+  decide
 
 /-- Gegenprobe: Ohne Zusammenrechnung würde die Aufteilung sparen. Zwei Hälften zu je 200 000 Euro
     kosten je 1 000 Euro, zusammen 2 000 Euro, ein Erwerb von 400 000 Euro in einem Stück aber

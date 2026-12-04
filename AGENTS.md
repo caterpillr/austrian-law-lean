@@ -157,6 +157,11 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
 
+* 2026-12-04 (GrEStG, wieder aus der Gegenprüfung): `aufteilen_lohnt_nicht` bewies zuerst die
+  falsche Richtung. Der Beweis ging durch, nur sagte der Docstring „nie niedriger“, während die
+  Ungleichung „nie höher“ hieß; auch die Rundung wirkte anders als behauptet. Ein grüner Beweis
+  sichert nur die Aussage im Lean-Code. Bei jedem Befund-Satz die Aussage in Worten nachlesen und mit
+  einem Zahlenbeispiel in beide Richtungen gegenprüfen.
 * 2026-12-04 (AP 7, Hinweis aus einer Gegenprüfung mit Gemini): `GrEStG/Steuer.lean` hatte
   „Rechtsprechung: keine eigene“ und nannte den Stufenverbrauch bei Vorerwerben eine „Lesart“. Dabei
   steht VwGH 21. 4. 2026, Ro 2023/16/0008 im RIS: Er trägt die Rechnung und zeigt zugleich, wo das
