@@ -1,0 +1,303 @@
+/-!
+# Familienbeihilfe (§§ 2, 5, 8, 10 FLAG 1967)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. FLAG 1967 § 2 (`NOR40280887`), § 5 (`NOR40269644`),
+§ 8 (`NOR40269646`), § 10 (`NOR40169865`).
+
+Zitate:
+* **§ 2 Abs 1 lit a und b Satz 1 und 2 FLAG:** „Anspruch auf Familienbeihilfe haben Personen, die im
+  Bundesgebiet einen Wohnsitz oder ihren gewöhnlichen Aufenthalt haben, a) für minderjährige Kinder,
+  b) für volljährige Kinder, die das 24. Lebensjahr noch nicht vollendet haben und die für einen Beruf
+  ausgebildet oder in einem erlernten Beruf in einer Fachschule fortgebildet werden, wenn ihnen durch den
+  Schulbesuch die Ausübung ihres Berufes nicht möglich ist. Bei volljährigen Kindern, die eine in § 3 des
+  Studienförderungsgesetzes 1992, BGBl. Nr. 305, genannte Einrichtung besuchen, ist eine
+  Berufsausbildung nur dann anzunehmen, wenn sie die vorgesehene Studienzeit pro Studienabschnitt um
+  nicht mehr als ein Semester oder die vorgesehene Ausbildungszeit um nicht mehr als ein Ausbildungsjahr
+  überschreiten.“
+* **§ 2 Abs 1 lit b (Leistungsnachweis):** „Die Aufnahme als ordentlicher Hörer gilt als
+  Anspruchsvoraussetzung für das erste Studienjahr. Anspruch ab dem zweiten Studienjahr besteht nur dann,
+  wenn für ein vorhergehendes Studienjahr die Ablegung einer Teilprüfung der ersten Diplomprüfung oder des
+  ersten Rigorosums oder von Prüfungen aus Pflicht- und Wahlfächern des betriebenen Studiums im
+  Gesamtumfang von acht Semesterwochenstunden oder im Ausmaß von 16 ECTS-Punkten nachgewiesen wird“
+* **§ 2 Abs 1 lit h FLAG (Auszug):** „für volljährige Kinder, die erheblich behindert sind (§ 8 Abs. 5),
+  das 25 Lebensjahr noch nicht vollendet haben und die für einen Beruf ausgebildet oder in einem erlernten
+  Beruf in einer Fachschule fortgebildet werden, wenn ihnen durch den Schulbesuch die Ausübung ihres
+  Berufes nicht möglich ist; § 2 Abs. 1 lit. b zweiter bis letzter Satz sind nicht anzuwenden“
+* **§ 2 Abs 2 FLAG:** „Anspruch auf Familienbeihilfe für ein im Abs. 1 genanntes Kind hat die Person, zu
+  deren Haushalt das Kind gehört. Eine Person, zu deren Haushalt das Kind nicht gehört, die jedoch die
+  Unterhaltskosten für das Kind überwiegend trägt, hat dann Anspruch auf Familienbeihilfe, wenn keine
+  andere Person nach dem ersten Satz anspruchsberechtigt ist.“
+* **§ 5 Abs 1 Satz 1 und 2 FLAG:** „Ein zu versteuerndes Einkommen (§ 33 Abs. 1 EStG 1988) eines Kindes
+  führt bis zu einem Betrag von 17 212 € in einem Kalenderjahr nicht zum Wegfall der Familienbeihilfe.
+  Übersteigt das zu versteuernde Einkommen (§ 33 Abs. 1 EStG 1988) eines Kindes in einem Kalenderjahr,
+  das nach dem Kalenderjahr liegt, in dem das Kind das 19. Lebensjahr vollendet hat, den Betrag von
+  17 212 €, so verringert sich die Familienbeihilfe, die für dieses Kind nach § 8 Abs. 2 einschließlich
+  § 8 Abs. 4 gewährt wird, für dieses Kalenderjahr um den 17 212 € übersteigenden Betrag.“
+* **§ 8 Abs 2 FLAG:** „Die Familienbeihilfe beträgt monatlich ab 1. Jänner 2026 a) 138,4 € für jedes Kind
+  ab Beginn des Kalendermonats der Geburt, b) 148 € für jedes Kind ab Beginn des Kalendermonats, in dem es
+  das 3. Lebensjahr vollendet, c) 171,8 € für jedes Kind ab Beginn des Kalendermonats, in dem es das
+  10. Lebensjahr vollendet, d) 200,4 € für jedes Kind ab Beginn des Kalendermonats, in dem es das
+  19. Lebensjahr vollendet.“
+* **§ 8 Abs 3 FLAG:** „Die Familienbeihilfe erhöht sich monatlich für jedes Kind ab 1. Jänner 2026, wenn
+  sie a) für zwei Kinder gewährt wird, um 8,6 €, b) für drei Kinder gewährt wird, um 21,1 €, c) für vier
+  Kinder gewährt wird, um 32,1 €, d) für fünf Kinder gewährt wird, um 38,9 €, e) für sechs Kinder gewährt
+  wird, um 43,4 €, f) für sieben und mehr Kinder gewährt wird, um 63,1 €.“
+* **§ 8 Abs 4 FLAG:** „Die Familienbeihilfe erhöht sich monatlich für jedes Kind, das erheblich behindert
+  ist, ab 1. Jänner 2026 um 189,2 €.“
+* **§ 8 Abs 8 FLAG:** „Für jedes Kind, das in einem Kalenderjahr das 6. Lebensjahr bereits vollendet hat
+  oder vollendet und das 16. Lebensjahr noch nicht vollendet hat, erhöht sich die Familienbeihilfe für
+  den August dieses Kalenderjahres um 121,4 €.“
+* **§ 10 Abs 3 Satz 1 FLAG:** „Die Familienbeihilfe und die erhöhte Familienbeihilfe für ein erheblich
+  behindertes Kind (§ 8 Abs. 4) werden höchstens für fünf Jahre rückwirkend vom Beginn des Monats der
+  Antragstellung gewährt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "FamLAG 1967 §2 Abs1 litb" --gericht Vwgh` (262 Treffer, 10 gezeigt).
+**VwGH Ra 2023/16/0067** (ECLI:AT:VWGH:2026:RA2023160067.L03), Rechtssatz im Wortlaut: „Eine
+Studienbehinderung bewirkt nur dann eine Verlängerung der Studienzeit, wenn die Studienbehinderung
+während der gesetzlich festgelegten Studiendauer, für die ein Anspruch auf Familienbeihilfe besteht,
+vorgelegen ist“. Das Modul behandelt Verlängerungen der Studienzeit nur als Eingabe (die Überschreitung
+nach Verlängerung); der Rechtssatz ist hier Quelle, nicht modelliert.
+
+## Befunde
+
+* **Studiendauer plus ein Semester (`studium_ein_semester_toleranz`):** Für ein volljähriges Kind unter 24 im
+  Studium besteht Anspruch nur, wenn pro Studienabschnitt die vorgesehene Studienzeit um höchstens ein
+  Semester überschritten wird und (ab dem zweiten Studienjahr) die Studienleistung von 16 ECTS-Punkten
+  (oder acht Semesterwochenstunden) nachgewiesen ist.
+* **Erheblich Behinderte bis 25 (`behindert_bis_25_ohne_studienzeitgrenze`):** Für erheblich behinderte volljährige
+  Kinder in Berufsausbildung reicht Alter unter 25; die Studienzeitgrenze entfällt (§ 2 Abs 1 lit h).
+* **Mehr Kinder, nie weniger Beihilfe (`monatsbetrag_monoton`):** Kommt ein Kind hinzu, sinkt der
+  monatliche Gesamtbetrag nie (die Geschwisterstaffel erhöht auch die Beträge der anderen Kinder).
+* **Rückwirkend höchstens fünf Jahre (`rueckwirkend_hoechstens_60_monate`):** Die Beihilfe wird höchstens
+  60 Monate vor dem Monat des Antrags gewährt.
+* **Einkommen des Kindes (`kuerzung_bis_grenze_null`):** Bis 17 212 € zu versteuerndes Einkommen im
+  Kalenderjahr tritt keine Kürzung ein; darüber verringert sich die Beihilfe um den übersteigenden Betrag
+  (nur in Kalenderjahren nach dem Jahr des 19. Geburtstags).
+
+Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
+
+## Nicht modelliert
+
+* Die Ausnahmen und Verlängerungen der Studienzeit (Studienbehinderung, Auslandsstudium, Mutterschutz,
+  Studienwechsel nach § 17 StudFG), die Überbrückungszeiten nach lit d, e, g, i, j (teilweise), k, l,
+  Kinder mit dauernder Erwerbsunfähigkeit (lit c), Einkommen des Kindes im Einzelnen (§ 5 Abs 1 Satz 4
+  mit den ausgenommenen Bezügen), Ausschluss nach § 5 Abs 2 bis 4 (Unterhalt vom Ehegatten, ständiger
+  Auslandsaufenthalt, gleichartige ausländische Beihilfe), Wohnsitz im Bundesgebiet.
+* Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
+  Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei
+  Kindern, die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3).
+* Kinderabsetzbetrag und Familienbonus Plus; letzterer steht in `EStG.Absetzbetraege`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.FLAG.Familienbeihilfe
+
+/-! ## Höhe (§ 8) -/
+
+/-- § 8 Abs 2 FLAG ab 1. Jänner 2026: Grundbetrag pro Kind und Monat in Cent nach vollendeten
+    Lebensjahren (unter 3: 138,40 €; 3 bis 9: 148,00 €; 10 bis 18: 171,80 €; ab 19: 200,40 €). -/
+def grundbetragCent (alter : Nat) : Nat :=
+  if alter < 3 then 13840 else if alter < 10 then 14800 else if alter < 19 then 17180 else 20040
+
+/-- § 8 Abs 3 FLAG ab 1. Jänner 2026: Geschwisterstaffel, Zuschlag pro Kind und Monat in Cent, wenn
+    die Beihilfe für `kinder` Kinder gewährt wird. -/
+def geschwisterzuschlagCent (kinder : Nat) : Nat :=
+  if kinder < 2 then 0 else if kinder = 2 then 860 else if kinder = 3 then 2110
+  else if kinder = 4 then 3210 else if kinder = 5 then 3890 else if kinder = 6 then 4340 else 6310
+
+/-- § 8 Abs 4 FLAG ab 1. Jänner 2026: Erhöhung für ein erheblich behindertes Kind in Cent. -/
+def behinderungszuschlagCent : Nat := 18920
+
+/-- § 8 Abs 8 FLAG: Erhöhung für August für Kinder von sechs bis fünfzehn (vollendetes Alter im
+    Kalenderjahr: 6 bis 15) in Cent. -/
+def augustzuschlagCent : Nat := 12140
+
+/-- Ein Kind, für das Familienbeihilfe gewährt wird. -/
+structure Kind where
+  /-- Vollendete Lebensjahre. -/
+  alter : Nat
+  erheblichBehindert : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Beihilfe für ein Kind ohne Geschwisterzuschlag, in Cent pro Monat. -/
+def Kind.basis (k : Kind) : Nat :=
+  grundbetragCent k.alter + (if k.erheblichBehindert then behinderungszuschlagCent else 0)
+
+/-- Monatliche Familienbeihilfe der Person für alle Kinder (§ 8 Abs 2 bis 4), in Cent. -/
+def monatsbetrag (kinder : List Kind) : Nat :=
+  (kinder.map Kind.basis).sum + kinder.length * geschwisterzuschlagCent kinder.length
+
+/-- Hilfssatz: Der Geschwisterzuschlag steigt mit der Kinderzahl nie nicht. -/
+theorem zuschlag_monoton (n m : Nat) (h : n ≤ m) : geschwisterzuschlagCent n ≤ geschwisterzuschlagCent m := by
+  unfold geschwisterzuschlagCent
+  repeat' split
+  all_goals omega
+
+/-- Befund: Kommt ein Kind hinzu, sinkt der monatliche Gesamtbetrag nie. -/
+theorem monatsbetrag_monoton (k : Kind) (ks : List Kind) : monatsbetrag ks ≤ monatsbetrag (k :: ks) := by
+  unfold monatsbetrag
+  have h1 := zuschlag_monoton ks.length (ks.length + 1) (by omega)
+  have h2 : ks.length * geschwisterzuschlagCent ks.length ≤
+      (k :: ks).length * geschwisterzuschlagCent (k :: ks).length := by
+    simp only [List.length_cons]
+    exact Nat.mul_le_mul (by omega) h1
+  simp only [List.map_cons, List.sum_cons]
+  omega
+
+/-- Beispiele (Beträge 2026): Ein Kind von 22 Jahren in Ausbildung: 200,40 €; zwei Kinder (8 und 4 Jahre):
+    148,00 + 148,00 + 2 · 8,60 = 313,20 €; ein erheblich behindertes Kind von 12 Jahren: 171,80 + 189,20. -/
+example :
+    monatsbetrag [⟨22, false⟩] = 20040 ∧
+    monatsbetrag [⟨8, false⟩, ⟨4, false⟩] = 31320 ∧
+    monatsbetrag [⟨12, true⟩] = 36100 ∧
+    monatsbetrag [] = 0 := by
+  decide
+
+/-! ## Anspruch (§ 2 Abs 1) -/
+
+/-- Die Ausbildung eines volljährigen Kindes. -/
+structure Ausbildung where
+  /-- Besuch einer in § 3 StudFG genannten Einrichtung (Studium); sonst andere Berufsausbildung. -/
+  studium : Bool
+  /-- Überschreitung der vorgesehenen Studienzeit pro Studienabschnitt in Semestern, nach allen
+      Verlängerungen (Parameter). -/
+  ueberschreitungSemester : Nat := 0
+  /-- Erstes Studienjahr (Aufnahme als ordentlicher Hörer genügt). -/
+  erstesStudienjahr : Bool := false
+  /-- Nachweis von 16 ECTS-Punkten (oder acht Semesterwochenstunden) für ein vorhergehendes Studienjahr
+      oder die Studieneingangs- und Orientierungsphase. -/
+  leistungsnachweis : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Grund des Anspruchs oder Grund, warum nach dem Modell kein Anspruch besteht. -/
+inductive Anspruch where
+  /-- § 2 Abs 1 lit a. -/
+  | minderjaehrig
+  /-- § 2 Abs 1 lit b: Berufsausbildung eines volljährigen Kindes unter 24. -/
+  | berufsausbildung
+  /-- § 2 Abs 1 lit h: erheblich behindert, unter 25, in Berufsausbildung. -/
+  | behinderteBerufsausbildung
+  /-- Volljährig, aber keine Berufsausbildung im Sinn des Gesetzes: Das Modell kennt keinen weiteren
+      Grund (andere Gründe, etwa lit c bis e, g bis l, sind nicht modelliert; das heißt nicht, dass kein
+      Anspruch besteht). -/
+  | keinGrundImModell
+  /-- Das Alter hat die Grenze des § 2 Abs 1 lit b überschritten. -/
+  | zuAlt
+  /-- Studienzeit um mehr als ein Semester überschritten (lit b Satz 2). -/
+  | studienzeitUeberschritten
+  /-- Kein Leistungsnachweis ab dem zweiten Studienjahr (lit b). -/
+  | leistungsnachweisFehlt
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 1 lit a, b und h FLAG (die übrigen Buchstaben sind nicht modelliert). `ausbildung = none`:
+    keine Berufsausbildung. -/
+def anspruch (k : Kind) (ausbildung : Option Ausbildung) : Anspruch :=
+  if k.alter < 18 then .minderjaehrig
+  else match ausbildung with
+    | none => .keinGrundImModell
+    | some a =>
+      if k.erheblichBehindert then
+        (if k.alter < 25 then .behinderteBerufsausbildung else .zuAlt)
+      else if 24 ≤ k.alter then .zuAlt
+      else if a.studium && 1 < a.ueberschreitungSemester then .studienzeitUeberschritten
+      else if a.studium && !a.erstesStudienjahr && !a.leistungsnachweis then .leistungsnachweisFehlt
+      else .berufsausbildung
+
+/-- Hat das Kind nach dem Modell Anspruch auf Familienbeihilfe (nur für die modellierten Gründe)? -/
+def Anspruch.besteht : Anspruch → Bool
+  | .minderjaehrig => true
+  | .berufsausbildung => true
+  | .behinderteBerufsausbildung => true
+  | _ => false
+
+/-- Befund: Ein volljähriges, nicht behindertes Kind im Studium hat nur Anspruch, wenn die Studienzeit pro
+    Abschnitt um höchstens ein Semester überschritten ist. -/
+theorem studium_ein_semester_toleranz (k : Kind) (a : Ausbildung) (h18 : 18 ≤ k.alter) (h24 : k.alter < 24)
+    (hb : k.erheblichBehindert = false) (hs : a.studium = true)
+    (hue : 1 < a.ueberschreitungSemester) : (anspruch k (some a)).besteht = false := by
+  have : ¬ k.alter < 18 := by omega
+  have h2 : ¬ 24 ≤ k.alter := by omega
+  simp [anspruch, this, hb, h2, hs, hue, Anspruch.besteht]
+
+/-- Befund: Für erheblich behinderte volljährige Kinder in Ausbildung genügt ein Alter unter 25; die
+    Studienzeitgrenzen gelten nicht. -/
+theorem behindert_bis_25_ohne_studienzeitgrenze (k : Kind) (a : Ausbildung) (h18 : 18 ≤ k.alter)
+    (h25 : k.alter < 25) (hb : k.erheblichBehindert = true) :
+    anspruch k (some a) = .behinderteBerufsausbildung := by
+  have : ¬ k.alter < 18 := by omega
+  simp [anspruch, this, hb, h25]
+
+/-- Beispiele (die 22-jährige Tochter im Studium): in der Studienzeit ja, mit zwei Semestern Überschreitung
+    nein, ohne Leistungsnachweis im zweiten Jahr nein; mit 24 nein; erheblich behindert mit 24 ja. -/
+example :
+    anspruch ⟨22, false⟩ (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧
+    anspruch ⟨22, false⟩ (some ⟨true, 1, false, true⟩) = .berufsausbildung ∧
+    anspruch ⟨22, false⟩ (some ⟨true, 2, false, true⟩) = .studienzeitUeberschritten ∧
+    anspruch ⟨22, false⟩ (some ⟨true, 0, false, false⟩) = .leistungsnachweisFehlt ∧
+    anspruch ⟨22, false⟩ (some ⟨true, 0, true, false⟩) = .berufsausbildung ∧
+    anspruch ⟨24, false⟩ (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    anspruch ⟨24, true⟩ (some ⟨true, 4, false, false⟩) = .behinderteBerufsausbildung ∧
+    anspruch ⟨25, true⟩ (some ⟨false, 0, false, false⟩) = .zuAlt ∧
+    anspruch ⟨20, false⟩ none = .keinGrundImModell ∧
+    anspruch ⟨12, false⟩ none = .minderjaehrig := by
+  decide
+
+/-! ## Wer hat den Anspruch? (§ 2 Abs 2) und Rückwirkung (§ 10 Abs 3) -/
+
+/-- § 2 Abs 2 FLAG: Hat eine Person Anspruch auf die Beihilfe für das Kind? Die Person, zu deren Haushalt
+    das Kind gehört; sonst eine Person, die die Unterhaltskosten überwiegend trägt, nur wenn keine andere
+    Person nach Satz 1 anspruchsberechtigt ist. -/
+def hatAnspruch (kindImHaushalt traegtUnterhaltUeberwiegend andereImHaushaltAnspruchsberechtigt : Bool) :
+    Bool :=
+  kindImHaushalt || (traegtUnterhaltUeberwiegend && !andereImHaushaltAnspruchsberechtigt)
+
+example :
+    hatAnspruch true false false = true ∧ hatAnspruch false true false = true ∧
+    hatAnspruch false true true = false ∧ hatAnspruch false false false = false := by
+  decide
+
+/-- § 10 Abs 3 FLAG: Erster Monat, für den rückwirkend Beihilfe gewährt wird. Monate sind fortlaufend
+    gezählt; die Beihilfe wird höchstens für fünf Jahre (60 Monate) rückwirkend vom Beginn des Monats der
+    Antragstellung gewährt. -/
+def ersterBezugsmonat (antragsmonat anspruchsbeginn : Nat) : Nat :=
+  max anspruchsbeginn (antragsmonat - 60)
+
+/-- Befund: Auch bei längerem früherem Anspruch reicht die Gewährung nie weiter als 60 Monate vor den
+    Antragsmonat zurück. -/
+theorem rueckwirkend_hoechstens_60_monate (antrag beginn : Nat) :
+    antrag - ersterBezugsmonat antrag beginn ≤ 60 := by
+  unfold ersterBezugsmonat
+  omega
+
+example : ersterBezugsmonat 100 20 = 40 ∧ ersterBezugsmonat 100 90 = 90 := by decide
+
+/-! ## Einkommen des Kindes (§ 5 Abs 1) -/
+
+/-- § 5 Abs 1 FLAG: Kürzung der Jahresbeihilfe in Euro. `einkommenEuro`: zu versteuerndes Einkommen des
+    Kindes im Kalenderjahr; `jahrNachNeunzehntem`: das Jahr liegt nach dem Kalenderjahr, in dem das Kind
+    das 19. Lebensjahr vollendet hat. Die Kürzung ist der übersteigende Betrag über 17 212 €. -/
+def kuerzungEuro (einkommenEuro : Nat) (jahrNachNeunzehntem : Bool) : Nat :=
+  if jahrNachNeunzehntem then einkommenEuro - 17212 else 0
+
+/-- Jahresbeihilfe in Cent nach Kürzung (nie unter null). -/
+def jahresbeihilfeNachKuerzungCent (jahresbeihilfeCent einkommenEuro : Nat) (jahrNachNeunzehntem : Bool) : Nat :=
+  jahresbeihilfeCent - 100 * kuerzungEuro einkommenEuro jahrNachNeunzehntem
+
+/-- Befund: Bis 17 212 € Einkommen des Kindes tritt keine Kürzung ein. -/
+theorem kuerzung_bis_grenze_null (e : Nat) (h : e ≤ 17212) (b : Bool) : kuerzungEuro e b = 0 := by
+  unfold kuerzungEuro
+  split <;> omega
+
+/-- Beispiele: ein 22-jähriges Kind mit 15 000 € zu versteuerndem Einkommen: keine Kürzung; mit 18 000 €:
+    788 € Kürzung von der Jahresbeihilfe von 2 404,80 € (12 mal 200,40 €), es bleiben 1 616,80 €. -/
+example :
+    kuerzungEuro 15000 true = 0 ∧ kuerzungEuro 18000 true = 788 ∧ kuerzungEuro 18000 false = 0 ∧
+    jahresbeihilfeNachKuerzungCent 240480 18000 true = 161680 := by
+  decide
+
+end AustrianLawLean.FLAG.Familienbeihilfe

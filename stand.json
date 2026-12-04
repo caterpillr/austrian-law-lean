@@ -4722,6 +4722,471 @@
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
       "notiz": "nur Abs 1 Z 1"
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12041166",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12024794",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "55a",
+      "dokumentnummer": "NOR40146894",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40013413",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40013415",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12024822",
+      "dateien": [
+        "AustrianLawLean/EheG/Aufteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40108870",
+      "dateien": [
+        "AustrianLawLean/EheG/Aufteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12024824",
+      "dateien": [
+        "AustrianLawLean/EheG/Aufteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12041172",
+      "dateien": [
+        "AustrianLawLean/EheG/Aufteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12024836",
+      "dateien": [
+        "AustrianLawLean/EheG/Aufteilung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40146694",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unterhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40146845",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unterhalt.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40146725",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40146789",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40251856",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40146791",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40146792",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40192990",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40146799",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40262510",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40057689",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40178133",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40255811",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40255812",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15h",
+      "dokumentnummer": "NOR40255815",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15j",
+      "dokumentnummer": "NOR40178140",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40255823",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40255824",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40255825",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "VKG",
+      "gesetzesnummer": "10008674",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40052586",
+      "dateien": [
+        "AustrianLawLean/VKG/Karenz.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280960",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ],
+      "bekannt": [
+        "NOR40280961"
+      ],
+      "notiz": "geltend vom 1. Juli 2026 bis 3. März 2028; ab 4. März 2028 NOR40280961 (nicht verglichen)"
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269655",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40182277",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40182278",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+      ],
+      "notiz": "nur im Kopf genannt, nicht zitiert"
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40255886",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40272467",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40268783",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40269656",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "NOR40182289",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "KBGG",
+      "gesetzesnummer": "20001474",
+      "art": "§",
+      "nummer": "24d",
+      "dokumentnummer": "NOR40269657",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280887",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269644",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40269646",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40169865",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -5288,6 +5753,62 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/Pauschalierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EheG §55a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EheG/Scheidung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §231",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Unterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §179",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Obsorge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Mutterschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KBGG §5b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litb",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
       ]
     }
   ],

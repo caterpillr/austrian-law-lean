@@ -282,7 +282,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   (Privatwirtschaft: Diskriminierungsverbot, Fristen), Berufsausbildungsgesetz (143: Auflösung des
   Lehrverhältnisses §§ 15, 15a). *Lieferung:* `EFZG/Krankenstand.lean`, `BMSVG/Abfertigung.lean`,
   **Fall „Krankenstand, dann Kündigung“** an Prüfung 4 anschließend.
-- **AP 13 — Familie & Familienleistungen:** Ehegesetz (142: Scheidungsgründe §§ 49, 55, einvernehmlich
+- ~~**AP 13 — Familie & Familienleistungen:**~~ Erledigt (`ABGB/Obsorge.lean`, `ABGB/Unterhalt.lean`, `EheG/Aufteilung.lean`, `EheG/Scheidung.lean`, `FLAG/Familienbeihilfe.lean`, `Faelle/EinKindKommt.lean`, `Fragen/Familie.lean`, `KBGG/Kinderbetreuungsgeld.lean`, `MSchG/Mutterschutz.lean`, `VKG/Karenz.lean`). Offen: Ehegesetz: Verschuldensgründe §§ 47, 48 im Einzelnen, Ehewohnung § 87, Unterhalt nach Scheidung (§§ 66 ff); ABGB: Doppelresidenz, Großeltern- und Elternunterhalt (§§ 232, 234), Unterhaltsvorschuss; MSchG: Entlassungsschutz § 12, Wochengeld, Karenz-Meldefristen, aufgeschobene Karenz § 15b, Teilzeit im Einzelnen; VKG: Vater ohne Anspruch der Mutter, Elternteilzeit § 8; KBGG: Einkünfte § 8 mit 30-Prozent-Zuschlag, § 8b, Z 5 der Höhe (Selbständige), Härtefälle, jährliche Anpassung nach § 108f ASVG; FLAG: weitere Gründe der Verlängerung (lit c bis e, g bis l), Studienbehinderung, § 2a, Waisen; Kinderabsetzbetrag. *Ursprünglicher Plan:* Ehegesetz (142: Scheidungsgründe §§ 49, 55, einvernehmlich
   § 55a, Aufteilung mit Ehewohnung §§ 81 ff), ABGB Unterhalt (§ 94 Ehegatten, § 231 Kinder; die
   Prozentsatzmethode der Rechtsprechung als Lehre/Parameter), Obsorge und Kontaktrecht (§§ 177–187),
   Mutterschutzgesetz 1979 (63: Beschäftigungsverbot § 3, Kündigungsschutz § 10, Karenz § 15,
