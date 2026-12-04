@@ -110,8 +110,11 @@ untauglicher Versuch, RS0031108: vermehrte Bedürfnisse). Im fünften Fall wird 
 360 000 € über gesetzliche Erbfolge, Pflichtteilsminderung (§ 776 ABGB, OGH RS0133874, RS0142811, RS0134105),
 Testierfähigkeit einer 16-Jährigen (§ 569 ABGB), die 5/6-Falle des § 744 Abs 1 Satz 2 ABGB und das
 außerordentliche Erbrecht des Lebensgefährten (§ 748 ABGB) exakt in Brüchen und Cent durchgerechnet.
-Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über
-alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
+Im sechsten Fall prallen **„grober Undank“ (§§ 948, 949 ABGB)**, **Erbunwürdigkeit (§§ 539–542)**,
+**Enterbung (§§ 770–773)** und **Familiendiebstahl (§ 166 StGB, OGH RS0134679)** aufeinander — samt
+Eintrittsrecht der Enkel (§ 542), Rücktritt vom Versuch (OGH RS0133137) und Asymmetrie der Verzeihung
+(§ 773 Abs 1 vs. Abs 2). Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen
+abhängt, und Aussagen über alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
 
 ## Dokumentenprüfungen
 

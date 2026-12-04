@@ -1764,6 +1764,127 @@
         "AustrianLawLean/ABGB/Erbrecht.lean",
         "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "539",
+      "dokumentnummer": "NOR40172824",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "540",
+      "dokumentnummer": "NOR40172825",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "541",
+      "dokumentnummer": "NOR40172826",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "542",
+      "dokumentnummer": "NOR40172827",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "770",
+      "dokumentnummer": "NOR40172983",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "771",
+      "dokumentnummer": "NOR40172984",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "772",
+      "dokumentnummer": "NOR40172985",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "773",
+      "dokumentnummer": "NOR40172986",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "948",
+      "dokumentnummer": "NOR12018674",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "949",
+      "dokumentnummer": "NOR12018675",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40177266",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2007,6 +2128,33 @@
       "dateien": [
         "AustrianLawLean/ABGB/Erbrecht.lean",
         "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §539",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §770",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §948",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
+        "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
       ],
       "gesichtet": []
     }

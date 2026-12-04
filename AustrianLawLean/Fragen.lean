@@ -4,6 +4,7 @@ import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.ABGB.Eigentum
 import AustrianLawLean.ABGB.Erbrecht
+import AustrianLawLean.ABGB.Erbunwuerdigkeit
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Absetzbetraege
@@ -774,6 +775,68 @@ theorem erbrecht_verzicht_vs_enterbung :
     (ABGB.Erbrecht.pflichtteilStamm true verzicht .berechtigt).gleich ABGB.Erbrecht.Quote.sechstel ∧
     (ABGB.Erbrecht.pflichtteilStamm true enterbt .berechtigt).gleich ABGB.Erbrecht.Quote.drittel :=
   ⟨ABGB.Erbrecht.verzicht_vs_enterbung_760.2.1, ABGB.Erbrecht.verzicht_vs_enterbung_760.2.2⟩
+
+/-- **Frage:** Ein Sohn stiehlt seiner Mutter 10 000 Euro (ohne Waffe). Wird er dadurch automatisch
+    erbunwürdig (§ 539 ABGB) — und kann die Mutter ihm eine früher geschenkte Wohnung wegen „groben
+    Undanks“ (§ 948 ABGB) wegnehmen?
+    **Antwort:** Überraschend: **Nein** zur Erbunwürdigkeit nach § 539 ABGB, **Ja** zum
+    Schenkungswiderruf wegen groben Undanks (§§ 948, 949 ABGB)! Weil § 166 Abs 1 StGB Diebstahl
+    zum Nachteil der Mutter auf höchstens 6 Monate Freiheitsstrafe herabsetzt, wird die
+    > 1-Jahres-Schwelle des § 539 ABGB nach OGH RS0134679 nicht erreicht. Für den Schenkungswiderruf
+    nach § 948 ABGB gilt diese 1-Jahres-Grenze hingegen nicht. -/
+theorem erbrecht_familiendiebstahl_vs_grober_undank :
+    let rahmen10k := ABGB.Erbunwuerdigkeit.strafrahmenImFamilienkreis166
+      (.freiheitsstrafeMonate 0 36) true .naherAngehoeriger false
+    let eu : ABGB.Erbunwuerdigkeit.ErbunwuerdigkeitSachverhalt :=
+      { tatGegenVerstorbenenOderNachlass := true, tatGegenNahenAngehoerigen541 := false,
+        deliktNurVorsaetzlich := true, versuch := .strafbarVollendet,
+        effektiveStrafdrohung := rahmen10k, vereitelungLetzterWille540 := false,
+        schweresSeelischesLeid541 := false, groeblichePflichtverletzungElternKind541 := false,
+        verstorbenerKonnteNichtEnterben541 := false, verziehen := false }
+    let undank : ABGB.Erbunwuerdigkeit.UndankSachverhalt :=
+      { strafrechtlichVerfolgbareVerletzung948 := true, schwerGenugFuerEntziehung := true,
+        bewusstseinKraenkung := true, verziehen := false,
+        schenkerLebtNoch := true, nochInNaturOderWertVorhanden949 := true }
+    ABGB.Erbunwuerdigkeit.pruefeErbunwuerdigkeit eu = .nichtErbunwuerdig ∧
+    ABGB.Erbunwuerdigkeit.pruefeSchenkungswiderrufUndank undank = .widerrufbarDurchSchenker948 := by
+  decide
+
+/-- **Frage:** Ein Vater hat seinen Sohn wirksam testamentarisch enterbt (§ 770 Z 4 ABGB). Später
+    versöhnen sie sich mündlich, das Testament wird aber nie geändert. Ist die Enterbung durch die
+    Verzeihung aufgehoben?
+    **Antwort:** Nur, wenn der Vater das Testament wegen **fehlender Testierfähigkeit** nicht mehr
+    widerrufen konnte (§ 773 Abs 2 ABGB). War er bis zum Tod testierfähig und hat nicht nach § 773
+    Abs 1 widerrufen, bleibt die Enterbung trotz mündlicher Verzeihung wirksam! (Anders bei
+    gesetzlicher Erbunwürdigkeit nach §§ 539–541 ABGB: dort heilt Verzeihung immer.) -/
+theorem erbrecht_verzeihung_enterbung_vs_erbunwuerdigkeit :
+    let e : ABGB.Erbunwuerdigkeit.EnterbungsSachverhalt :=
+      { grund := .schweresSeelischesLeid770Z4, letztwilligeVerfuegungFormgueltig := true,
+        grundUrsaechlich772Abs2 := true, widerrufen773Abs1 := false, verziehen := true,
+        widerrufUnmoeglichWegenTestierunfaehigkeit := false }
+    ABGB.Erbunwuerdigkeit.pruefeEnterbung e = .wirksamEnterbt770 ∧
+    ABGB.Erbunwuerdigkeit.pruefeEnterbung
+      { e with widerrufUnmoeglichWegenTestierunfaehigkeit := true } =
+      .unwirksamVerzeihungBeiTestierunfaehigkeit773Abs2 :=
+  ABGB.Erbunwuerdigkeit.verzeihung_enterbung_testierfaehig_vs_unfaehig
+
+/-- **Frage:** Ein Sohn wird wegen einer schweren Straftat gegen seinen Vater erbunwürdig
+    (§ 539 ABGB), lebt aber beim Tod des Vaters noch. Gehen seine eigenen Kinder (die Enkel) leer aus?
+    **Antwort:** Nein. Nach § 542 ABGB treten die Nachkommen der erbunwürdigen Person bei der
+    gesetzlichen Erbfolge an deren Stelle, auch wenn sie den Verstorbenen überlebt hat (ebenso beim
+    Pflichtteil nach § 758 Abs 2 ABGB). -/
+theorem erbrecht_enkel_bei_erbunwuerdigkeit :
+    let f : ABGB.Erbrecht.Erbfall :=
+      { ehegatte := none,
+        ersteLinie := [.lebend 1, .vorverstorben [.lebend 20, .lebend 21]],
+        zweiteLinie := ABGB.Erbrecht.leereZweiteLinie,
+        dritteLinie := ABGB.Erbrecht.leereDritteLinie,
+        vierteLinie := ABGB.Erbrecht.leereVierteLinie,
+        lebensgefaehrte := none }
+    let v := ABGB.Erbrecht.gesetzlicheErbfolge f
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 1) v).gleich ABGB.Erbrecht.Quote.halb ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 20) v).gleich ABGB.Erbrecht.Quote.viertel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 21) v).gleich ABGB.Erbrecht.Quote.viertel :=
+  ABGB.Erbunwuerdigkeit.enkel_treten_bei_erbunwuerdigkeit_ein
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 
