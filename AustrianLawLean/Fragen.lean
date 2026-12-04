@@ -884,10 +884,10 @@ theorem erbrecht_schenkung_an_sohn_unbefristet (nJahre : Nat) :
 /-- **Frage:** Wann gilt die 2-Jahres-Frist bei Schenkungen vor dem Tod — und verhindert ein
     vorbehaltenes Fruchtgenussrecht heute noch, dass die zwei Jahre zu laufen beginnen?
     **Antwort:** Die 2-Jahres-Frist (§ 782 Abs 1 ABGB) gilt für Schenkungen an **nicht
-    pflichtteilsberechtigte Personen** (z. B. Freunde, Vereine oder nach OGH RS0133335 auch einen
-    späteren Ehepartner *vor* der Heirat). Ein vorbehaltenes **Fruchtgenussrecht** verhindert seit
-    dem ErbRÄG 2015 den Fristbeginn **nicht mehr** (OGH RS0133711) — anders ein alle Punkte
-    umfassender Änderungsvorbehalt des Stifters (OGH RS0135236). -/
+    pflichtteilsberechtigte Personen** (z. B. Freunde, Vereine oder als Anwendungsbeispiel von OGH
+    RS0133335 auch einen erst später geheirateten Ehepartner). Ein vorbehaltenes
+    **Fruchtgenussrecht** verhindert seit dem ErbRÄG 2015 den Fristbeginn **nicht mehr** (OGH
+    RS0133711) — anders ein alle Punkte umfassender Änderungsvorbehalt des Stifters (OGH RS0135236). -/
 theorem erbrecht_schenkung_dritte_zwei_jahre_fruchtgenuss :
     let basis : ABGB.Schenkungsanrechnung.SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := false,
@@ -902,6 +902,29 @@ theorem erbrecht_schenkung_dritte_zwei_jahre_fruchtgenuss :
     ABGB.Schenkungsanrechnung.pruefeHinzurechnungPflichtteil { basis with opfer := ⟨120, true⟩ } false =
       .hinzuzurechnenFristgerecht782 :=
   ABGB.Schenkungsanrechnung.fruchtgenuss_vs_aenderungsvorbehalt_782
+
+/-- **Frage:** Eine Mutter überlässt Sohn 1 unentgeltlich den vollen Fruchtgenuss (§ 509 ABGB) an
+    ihrem Haus, sodass Sohn 1 jahrelang vermietet und die Mieten kassiert (Sohn 2 bekommt nichts).
+    Zählt das beim Tod der Mutter als Schenkung?
+    **Antwort:** Für die **Mieteinnahmen zu Lebzeiten der Mutter: Nein!** Nach **OGH RS0143694**
+    (`2Ob162/25z`, 20. Jänner 2026) findet eine Hinzurechnung eines eingeräumten Nutzungsrechts an
+    einer Liegenschaft des Erblassers für den der Lebenszeit des Erblassers entsprechenden Zeitraum
+    **nicht** statt. Anders, wenn das Fruchtgenussrecht **über den Tod der Mutter hinaus** weiterläuft
+    (z. B. lebenslang für Sohn 1): Dann mindert der kapitalisierte Wert der Restnutzungsdauer ab dem
+    Tod zwar den Nachlasswert des Hauses (OGH RS0133516), wird aber als unentgeltliche Zuwendung an
+    Sohn 1 (§ 781 Abs 2 Z 6, § 783) hinzugerechnet — sodass Sohn 2 seinen Pflichtteil wieder vom
+    vollen unbelasteten Hauswert erhält. -/
+theorem erbrecht_fruchtgenuss_an_sohn1_lebenszeit_vs_tod
+    (hausWert mieten1 mieten2 restWert : Nat) (bestehtFort : Bool) :
+    let r1 := ABGB.Schenkungsanrechnung.bewerteFruchtgenussFuerPflichtteil
+      ⟨hausWert, mieten1, bestehtFort, restWert⟩
+    let r2 := ABGB.Schenkungsanrechnung.bewerteFruchtgenussFuerPflichtteil
+      ⟨hausWert, mieten2, bestehtFort, restWert⟩
+    r1.hinzurechnungLebenszeitMietenCent = 0 ∧
+    r1 = r2 ∧
+    r1.bemessungsgrundlageCent = hausWert :=
+  ABGB.Schenkungsanrechnung.fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694
+    hausWert mieten1 mieten2 restWert bestehtFort
 
 /-! ## Arbeitsrecht -/
 

@@ -1729,7 +1729,9 @@
       "dokumentnummer": "NOR40193076",
       "dateien": [
         "AustrianLawLean/ABGB/Erbrecht.lean",
-        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean",
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
       ]
     },
     {
@@ -2209,6 +2211,39 @@
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "509",
+      "dokumentnummer": "NOR12018236",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "790",
+      "dokumentnummer": "NOR40173004",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "791",
+      "dokumentnummer": "NOR40173005",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2542,6 +2577,15 @@
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §781",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
       ],
       "gesichtet": []
     }

@@ -1,19 +1,25 @@
 import AustrianLawLean.ABGB.Erbrecht
 
 /-!
-# Hinzu- und Anrechnung von Schenkungen im Erbrecht (§§ 752–755, 781–785, 787–789 ABGB)
+# Hinzu- und Anrechnung von Schenkungen im Erbrecht (§§ 509, 752–755, 758, 781–785, 787–791 ABGB)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (i. d. F. des ErbRÄG 2015).
+* § 509 (`NOR12018236`): Begriff der Fruchtnießung (Fruchtgenussrecht)
 * §§ 752 (`NOR40193075`), 753 (`NOR40173047`), 754 (`NOR40173048`), 755 (`NOR40173049`):
   Anrechnung beim Erbteil (gewillkürte und gesetzliche Erbfolge der Kinder, VPI-Aufwertung,
-  Rechenmethode, keine Herausgabepflicht)
+  Rechenmethode, keine Herausgabepflicht im Rahmen der Erbteilung)
+* § 758 Abs 3 (`NOR40193076`): Pflichtteilsberechtigung auch bei gesetzlichem Erbrecht
 * §§ 781 (`NOR40172995`), 782 (`NOR40172996`), 783 (`NOR40172997`), 784 (`NOR40172998`),
-  785 (`NOR40172999`), 787 (`NOR40173001`), 788 (`NOR40173002`), 789 (`NOR40173003`):
+  785 (`NOR40172999`), 787 (`NOR40173001`), 788 (`NOR40173002`), 789 (`NOR40173003`),
+  790 (`NOR40173004`), 791 (`NOR40173005`):
   Hinzu- und Anrechnung von Schenkungen im Pflichtteilsrecht, Zweijahresfrist bei Dritten,
   unbefristete Hinzurechnung bei Pflichtteilsberechtigten, Ausnahmen, Erlass, Rechenmethode,
-  VPI-Bewertung und Haftung des Geschenknehmers
+  VPI-Bewertung, Sachhaftung des Geschenknehmers (§ 789 Abs 3), unredlicher Verlust (§ 790 Abs 1)
+  und Haftungsbeschränkung pflichtteilsberechtigter Geschenknehmer (§ 791 Abs 1)
 
 Zitate (gekürzt, vollständiger Wortlaut im RIS):
+* **ABGB § 509:** „Die Fruchtnießung ist das Recht, eine fremde Sache, mit Schonung der Substanz,
+  ohne alle Einschränkung zu genießen.“
 * **ABGB § 752:** „Bei der gewillkürten und bei der gesetzlichen Erbfolge muss sich der Erbe eine
   Schenkung unter Lebenden (§ 781) anrechnen lassen, wenn der Verstorbene das letztwillig angeordnet
   oder mit dem Geschenknehmer vereinbart hat.“
@@ -27,6 +33,12 @@ Zitate (gekürzt, vollständiger Wortlaut im RIS):
   aufzuwerten und der Verlassenschaft hinzuzurechnen. (2) Von dem Erbteil des anrechnungspflichtigen
   Erben ist das anzurechnende Vermögen abzuziehen. Der anrechnungspflichtige Erbe ist nicht zur
   Herausgabe seines Geschenks verpflichtet.“
+* **ABGB § 758 Abs 3:** „Eine in ihrem Pflichtteil verkürzte Person kann sich auch dann auf ihre
+  Pflichtteilsberechtigung stützen, wenn ihr ein Erbrecht aus einem Erbvertrag, einem letzten Willen
+  oder dem Gesetz gebührt.“
+* **ABGB § 781 Abs 2 Z 6:** „Als Schenkung in diesem Sinn gelten auch […] 6. jede andere Leistung,
+  die nach ihrem wirtschaftlichen Gehalt einem unentgeltlichen Rechtsgeschäft unter Lebenden
+  gleichkommt.“
 * **ABGB § 782:** „(1) Auf Verlangen eines Pflichtteilsberechtigten sind Schenkungen, die der
   Verstorbene in den letzten beiden Jahren vor seinem Tod an Personen, die nicht dem Kreis der
   Pflichtteilsberechtigten angehören (§ 757), wirklich gemacht hat, bei der Berechnung der
@@ -60,6 +72,12 @@ Zitate (gekürzt, vollständiger Wortlaut im RIS):
   kann der verkürzte Pflichtteilsberechtigte vom Geschenknehmer die Zahlung des Fehlbetrags
   verlangen. […] (3) Bezahlt der Geschenknehmer den Fehlbetrag oder den Anteil, für den er nach
   Abs. 2 einzustehen hat, nicht, so haftet er nur mit der zugewendeten Sache.“
+* **ABGB § 790 Abs 1:** „Besitzt der Geschenknehmer die zugewendete Sache oder ihren Wert nicht mehr
+  oder hat sich ihr Wert vermindert, so haftet er mit seinem gesamten Vermögen, wenn er diesen
+  Verlust unredlich zugelassen hat.“
+* **ABGB § 791 Abs 1:** „Ein pflichtteilsberechtigter Geschenknehmer (§ 758) haftet einem anderen
+  verkürzten Pflichtteilsberechtigten nur insoweit, als er infolge der Schenkung mehr als den ihm bei
+  Berücksichtigung der hinzuzurechnenden Schenkungen gebührenden Pflichtteil erhalten hat.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -69,7 +87,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `ECLI:AT:OGH0002:2020:RS0133335`, Normen: `ABGB §782; ABGB §783`): Eine Schenkung ist nach
   § 783 Abs 1 Satz 1 ABGB **nur dann unbefristet** hinzuzurechnen, wenn der Beschenkte **sowohl im
   Zeitpunkt der Schenkung als auch im Zeitpunkt des Todes** des Erblassers zum Kreis der
-  Pflichtteilsberechtigten gehörte (`unbefristet_nur_bei_beiden_zeitpunkten_rs0133335`).
+  Pflichtteilsberechtigten gehörte (`unbefristet_nur_bei_beiden_zeitpunkten_rs0133335`; ein
+  typisches Anwendungsbeispiel ist ein erst nach der Schenkung geheirateter Ehepartner).
 * **OGH RS0133712** (`2Ob119/20v; 2Ob111/21v; 2Ob210/23f; 2Ob51/25a`, 26. Juni 2025,
   `ECLI:AT:OGH0002:2021:RS0133712`, Norm: `ABGB §782`): Eine Schenkung ist „wirklich gemacht“ im
   Sinne des § 782 ABGB, wenn der Geschenkgeber das **Vermögensopfer** endgültig erbracht hat
@@ -89,6 +108,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `ABGB §782`): Vom Wert der Schenkung ist bei Berechnung des durch Schenkungen erhöhten
   Pflichtteils eine allenfalls zum Todeszeitpunkt bestandene **Überschuldung** des Nachlasses in
   Abzug zu bringen (`ueberschuldung_abzug_von_schenkung`).
+* **OGH RS0143694** (`2Ob162/25z`, 20. Jänner 2026, `ECLI:AT:OGH0002:2026:RS0143694`, Normen:
+  `ABGB §781; ABGB §788`): „Eine Hinzurechnung des einem Dritten vom Erblasser eingeräumten
+  Nutzungsrechts an einer hinzuzurechnenden (oder ohnehin in der Verlassenschaft verbliebenen)
+  Liegenschaft findet im Hinblick auf den der Lebenszeit des Erblassers entsprechenden Zeitraum
+  nicht statt.“ (`fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694`).
+* **OGH RS0133516** (`2Ob124/20d; 2Ob119/20v; 2Ob49/22b; 2Ob162/25z`, 20. Jänner 2026,
+  `ECLI:AT:OGH0002:2021:RS0133516`, Normen: `ABGB §781; ABGB §788`): Nutzungsrechte Dritter an
+  einer geschenkten Liegenschaft sind bei der Hinzurechnung nur insoweit zu berücksichtigen, als
+  sie beim Tod des Erblassers noch bestehen; sind sie bis dahin erloschen, bleiben sie ohne
+  Einfluss, sonst ist der nach der wahrscheinlichen Restnutzungsdauer ermittelte Wert abzuziehen
+  (`fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694`).
+* **OGH RS0133551** (`2Ob110/20w; 2Ob194/21z; 2Ob184/22f`, 13. Dezember 2022,
+  `ECLI:AT:OGH0002:2021:RS0133551`, Norm: `ABGB §781 Abs2 Z6`): § 781 Abs 2 Z 6 ABGB führt zu einem
+  weiten, wirtschaftlich geprägten Schenkungsbegriff für unentgeltliche Leistungen ohne
+  (nennenswerte) Gegenleistung.
 
 ## Befunde
 
@@ -99,27 +133,41 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   der Jahre `N` wirkt sich bei einem Kind nur mittelbar über die **VPI-Aufwertung** (§ 755 Abs 1,
   § 788 ABGB) aus.
 * **Die 2-Jahres-Frist (`N ≤ 2`) gilt nur für Nicht-Pflichtteilsberechtigte (§ 782 ABGB):**
-  Erst bei Schenkungen an Dritte (z. B. Freunde, Vereine, Lebensgefährten — oder nach OGH RS0133335
-  auch an einen späteren Ehepartner *vor* der Eheschließung) trennt die Zweijahresfrist ab
-  Vermögensopfer zwischen hinzurechnungspflichtig und verfristet.
-* **Wende beim Fruchtgenuss seit dem ErbRÄG 2015 (OGH RS0133711 vs. RS0135236):** Ein
-  vorbehaltenes Fruchtgenussrecht hindert das Vermögensopfer nach geltendem Recht *nicht mehr*
-  (die 2-Jahres-Frist läuft also trotzdem ab!); ein umfassender Änderungsvorbehalt des Stifters
-  hingegen verschiebt den Fristbeginn bis zum Tod.
-* **Krasser Unterschied bei Überempfang — § 755 Abs 2 Satz 2 vs. § 789 ABGB (`ueberempfang_gesetzlich_vs_pflichtteil`):**
-  Übersteigt das Geschenk den Nachlass, muss das beschenkte Kind bei **gesetzlicher Erbfolge**
-  nichts herausgeben (§ 755 Abs 2 Satz 2); im **Pflichtteilsrecht** haftet der Geschenknehmer
-  dagegen nach § 789 Abs 1 persönlich auf den Fehlbetrag (begrenzt durch die zugewendete Sache,
-  Abs 3).
+  Erst bei Schenkungen an Dritte (z. B. Freunde, Vereine, Lebensgefährten — oder als
+  Anwendungsbeispiel von OGH RS0133335 auch an einen späteren Ehepartner *vor* der Eheschließung)
+  trennt die Zweijahresfrist ab Vermögensopfer zwischen hinzurechnungspflichtig und verfristet.
+* **§ 755 Abs 2 Satz 2 („keine Herausgabe“) schützt den Beschenkten NICHT vor dem Pflichtteil
+  (`gesetzlicher_erbe_bekommt_maximum_aus_erbteilung_und_pflichtteil`):** Übersteigt das Geschenk
+  den Nachlass (z. B. 400 000-€-Haus vorab an Sohn 1, nur noch 20 000 € Nachlass), schließt § 755
+  Abs 2 Satz 2 zwar eine Herausgabe *im Rahmen der Erbteilung* aus (Sohn 2 erhält aus dem Nachlass
+  20 000 €). Nach **§ 758 Abs 3 ABGB** kann sich Sohn 2 als gesetzlicher Erbe aber auf seinen
+  Pflichtteil (105 000 €) stützen und von Sohn 1 den Fehlbetrag von **85 000 €** nach §§ 783, 789
+  verlangen — dasselbe Ergebnis wie bei Enterbung! Im Normalfall haftet Sohn 1 dabei aber **nur mit
+  der zugewendeten Sache** (§ 789 Abs 3), nicht mit seinem gesamten Vermögen (das erst bei
+  unredlichem Verlust nach § 790 Abs 1), und höchstens mit dem Überschuss über seinen eigenen
+  Pflichtteil (§ 791 Abs 1, `haftung_791_begrenzt_auf_ueberschuss`).
+* **Unentgeltlicher Fruchtgenuss an Sohn 1 (`fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694`):**
+  Überlässt die Mutter Sohn 1 das Haus unentgeltlich zum vollen Fruchtgenuss (§ 509 ABGB, samt
+  Vermietung), trennt der OGH scharf zwischen zwei Zeiträumen:
+  1. **Mieteinnahmen zu Lebzeiten der Mutter:** Werden nach **OGH RS0143694** (`2Ob162/25z`,
+     20. Jänner 2026) **nicht** hinzugerechnet!
+  2. **Fortbestand über den Tod der Mutter hinaus:** Endet der Fruchtgenuss mit dem Tod, fällt das
+     Haus unbelastet in die Verlassenschaft (keine Hinzurechnung). Läuft er darüber hinaus (z. B.
+     lebenslanger Fruchtgenuss des Sohnes 1 im Grundbuch), mindert der kapitalisierte Wert der
+     Restnutzungsdauer ab dem Tod zwar den Verkehrswert des Hauses im Nachlass (OGH RS0133516), ist
+     aber als unentgeltliche Zuwendung an Sohn 1 (§ 781 Abs 1 / Abs 2 Z 6, § 783 ABGB) in gleicher
+     Höhe hinzuzurechnen und auf Sohn 1 anzurechnen — sodass Sohn 2 seinen Pflichtteil wieder vom
+     **vollen unbelasteten Hauswert** erhält!
 
 ## Nicht modelliert
 
-* Hinzu- und Anrechnung von Schenkungen auf den Todesfall (§ 956 ABGB, OGH RS0103393) sowie
-  Ausstattungsanspruch nach § 1220 ABGB (§ 789 Abs 1 Satz 2).
-* Mehrere konkurrierende Geschenknehmer mit anteiliger Haftung (§ 789 Abs 2) und unredlicher
-  Verbrauch der geschenkten Sache (§ 791 ABGB).
-* Detailbewertung vorbehaltenen Wohnrechts Dritter nach Restnutzungsdauer (OGH RS0133516) und
-  Anerbenrecht (OGH RS0143715).
+* Schenkungen auf den Todesfall (§ 956 ABGB, OGH RS0103393) sowie Ausstattungsanspruch nach § 1220
+  ABGB (§ 789 Abs 1 Satz 2).
+* Mehrere konkurrierende Geschenknehmer mit anteiliger Haftung (§ 789 Abs 2) und Stundung des
+  Fehlbetrags (§ 790 Abs 2 iVm §§ 766–768 ABGB) sowie hypothetische Haftungsfreistellung nach
+  § 791 Abs 2–3 ABGB.
+* Versicherungsmathematische Kapitalisierung der Restnutzungsdauer eines Fruchtgenussrechts
+  (als Parameter `wertRestnutzungsdauerAbTodCent` geführt) und Anerbenrecht (OGH RS0143715).
 * Formvorschriften im Detail für Aufhebungsverträge (§ 752 Satz 2, § 785 Satz 3) — als Parameter
   geführt.
 
@@ -160,7 +208,10 @@ inductive SchenkungsAusnahme784 where
   deriving DecidableEq, Repr
 
 /-- Zeitpunkt der Erbringung des Vermögensopfers für § 782 Abs 1 ABGB (OGH RS0133712, RS0133711,
-    RS0135236). -/
+    RS0135236).
+    Hinweis zur Fristmodellierung: „in den letzten beiden Jahren“ wird im Modell in vollen Monaten
+    als `monateSeitUebergang ≤ 24` abgebildet; bei 24 Monaten und einigen Tagen ist die
+    taggenaue Zweijahresfrist des § 782 Abs 1 ABGB bereits abgelaufen. -/
 structure VermoegensopferLage where
   /-- Volle Monate seit dem endgültigen, unwiderruflichen Übergang der Rechtszuständigkeit
       (OGH RS0133712) — bzw. `0`, wenn noch gar kein Übergang stattfand.
@@ -250,49 +301,72 @@ def istHinzuzurechnen : HinzurechnungsBefund → Bool
   | .hinzuzurechnenFristgerecht782 => true
   | _ => false
 
-/-! ## Rechenmethoden für zwei Kinder: Gesetzliche Erbfolge (§§ 753, 755) vs. Pflichtteil (§§ 787, 789) -/
+/-! ## Rechenmethoden: Erbteilung (§§ 753, 755) & Pflichtteil mit Haftung (§§ 758 Abs 3, 787, 789–791) -/
 
-/-- Ergebnis der gesetzlichen Anrechnung bei zwei Kindern (§§ 753, 755 ABGB, kein Ehegatte),
-    wenn Kind 1 eine anzurechnende Schenkung `geschenkAufgewertetCent` erhalten hat und Kind 2
-    Anrechnung verlangt. -/
+/-- Ergebnis der gesetzlichen Anrechnung bei zwei Kindern (§§ 753, 755 ABGB, kein Ehegatte) —
+    isoliert für die **Erbteilung** selbst.
+    Wichtiger Hinweis (§ 758 Abs 3 ABGB): Ein im Pflichtteil verkürzter gesetzlicher Erbe kann
+    zusätzlich seinen Pflichtteilsanspruch samt Geschenknehmerhaftung (§§ 783, 789, 791 ABGB)
+    geltend machen; siehe `rechneGesetzlichMitPflichtteilsschutz`. -/
 structure GesetzlicheAnrechnungZweiKinder where
   /-- Auszahlung aus der Verlassenschaft an das beschenkte Kind 1 (nie negativ, § 755 Abs 2). -/
   auszahlungKind1Cent : Nat
   /-- Auszahlung aus der Verlassenschaft an das unbeschenkte Kind 2. -/
   auszahlungKind2Cent : Nat
-  /-- Herausgabepflicht von Kind 1 bei Überempfang (§ 755 Abs 2 Satz 2: immer `0`!). -/
-  herausgabeKind1Cent : Nat
+  /-- Herausgabepflicht von Kind 1 **im Rahmen der Erbteilung** (§ 755 Abs 2 Satz 2: immer `0`;
+      lässt Pflichtteilsergänzung nach § 758 Abs 3 iVm § 789 unberührt!). -/
+  herausgabeAusErbteilungKind1Cent : Nat
   deriving DecidableEq, Repr
 
 /-- Rechenmethode des § 755 ABGB bei gesetzlicher Erbfolge zweier Kinder (reiner Nachlass
     `nachlassCent`, aufgewertetes Geschenk `geschenkCent` an Kind 1):
     * Reicht der Nachlass (`geschenkCent ≤ nachlassCent`), erhält Kind 2 `(nachlass + geschenk)/2`
-      und Kind 1 den Rest `nachlass - auszahlungKind2` (also `(nachlass - geschenk)/2`), sodass
-      beide zusammen `nachlass` erhalten.
-    * Bei Überempfang (`nachlassCent < geschenkCent`) erhält Kind 2 den gesamten Nachlass, Kind 1
-      erhält `0` aus dem Nachlass und schuldet nach § 755 Abs 2 Satz 2 **keine Herausgabe**. -/
+      und Kind 1 den Rest `nachlass - auszahlungKind2` (also `(nachlass - geschenk)/2`).
+    * Bei Überempfang (`nachlassCent < geschenkCent`) erhält Kind 2 im Rahmen der Erbteilung den
+      gesamten Nachlass, Kind 1 erhält `0` aus dem Nachlass und schuldet *aus § 755 Abs 2 Satz 2*
+      keine Herausgabe — wohl aber ggf. Pflichtteilsergänzung nach § 758 Abs 3 iVm §§ 783, 789! -/
 def rechneGesetzlichZweiKinder (nachlassCent geschenkCent : Nat) (anrechnungAktiv : Bool) :
     GesetzlicheAnrechnungZweiKinder :=
   if !anrechnungAktiv then
     { auszahlungKind1Cent := nachlassCent / 2,
       auszahlungKind2Cent := nachlassCent - nachlassCent / 2,
-      herausgabeKind1Cent := 0 }
+      herausgabeAusErbteilungKind1Cent := 0 }
   else if geschenkCent ≤ nachlassCent then
     let kind2 := (nachlassCent + geschenkCent) / 2
     { auszahlungKind1Cent := nachlassCent - kind2,
       auszahlungKind2Cent := kind2,
-      herausgabeKind1Cent := 0 }
+      herausgabeAusErbteilungKind1Cent := 0 }
   else
-    -- § 755 Abs 2 Satz 2: Überempfang → Kind 1 bekommt 0 aus Nachlass, keine Herausgabepflicht!
     { auszahlungKind1Cent := 0,
       auszahlungKind2Cent := nachlassCent,
-      herausgabeKind1Cent := 0 }
+      herausgabeAusErbteilungKind1Cent := 0 }
 
-/-- Ergebnis der pflichtteilsrechtlichen Berechnung nach §§ 787, 789 ABGB und OGH RS0012960 für
-    einen Pflichtteilsberechtigten mit Quote `pflichtteilsQuote` (bei zwei Kindern ohne Ehegatte:
-    `1/4`). -/
+/-- Haftungsumfang des Geschenknehmers nach § 789 Abs 3 vs. § 790 Abs 1 ABGB. -/
+inductive GeschenknehmerHaftungsart where
+  /-- Kein Fehlbetrag → keine Haftung des Geschenknehmers. -/
+  | keineHaftung
+  /-- § 789 Abs 3 ABGB (Normalfall): Zahlt der Geschenknehmer den Fehlbetrag nicht, haftet er
+      **nur mit der zugewendeten Sache** (Sachhaftung, nicht mit dem gesamten Vermögen). -/
+  | sachhaftungMitGeschenk789Abs3
+  /-- § 790 Abs 1 ABGB (Ausnahme): Nur wenn der Geschenknehmer den Verlust oder die
+      Wertminderung der Sache **unredlich zugelassen** hat, haftet er mit seinem gesamten Vermögen. -/
+  | gesamtesVermoegenBeiUnredlichemVerlust790
+  deriving DecidableEq, Repr
+
+/-- Haftungsobergrenze eines **pflichtteilsberechtigten** Geschenknehmers nach § 791 Abs 1 ABGB:
+    Er haftet einem anderen verkürzten Pflichtteilsberechtigten nur insoweit, als er infolge der
+    Schenkung (`geschenkAnIhnCent`) mehr als den ihm bei Berücksichtigung aller hinzuzurechnenden
+    Schenkungen (`bemessungGesamtCent`) gebührenden eigenen Pflichtteil erhalten hat. -/
+def haftungsobergrenze791Cent (geschenkAnIhnCent bemessungGesamtCent : Nat)
+    (quoteGeschenknehmer : Option Quote) : Nat :=
+  match quoteGeschenknehmer with
+  | none => geschenkAnIhnCent
+  | some qG => geschenkAnIhnCent - qG.centAnteil bemessungGesamtCent
+
+/-- Ergebnis der pflichtteilsrechtlichen Berechnung nach §§ 787, 789, 790, 791 ABGB und OGH
+    RS0012960. -/
 structure PflichtteilMitSchenkung where
-  /-- Bereinigte Bemessungsgrundlage in Cent (Nachlass + hinzurechnungspflichtige Schenkung,
+  /-- Bereinigte Bemessungsgrundlage in Cent (Nachlass + hinzurechnungspflichtige Schenkungen,
       abzüglich allfälliger Überschuldung des Nachlasses nach OGH RS0012960). -/
   bemessungsgrundlageCent : Nat
   /-- Erhöhter Pflichtteil vor Abzug eigener Geschenke (§ 787 Abs 1 ABGB). -/
@@ -302,20 +376,31 @@ structure PflichtteilMitSchenkung where
   geldpflichtteilCent : Nat
   /-- Aus dem vorhandenen Nachlass deckbarer Teil. -/
   ausNachlassCent : Nat
-  /-- Fehlbetrag, für den der Geschenknehmer nach § 789 Abs 1 ABGB haftet (begrenzt durch den
-      Wert der zugewendeten Sache nach § 789 Abs 3 ABGB). -/
+  /-- Fehlbetrag, für den der Geschenknehmer nach §§ 789, 791 Abs 1 ABGB einsteht. -/
   haftungGeschenknehmer789Cent : Nat
+  /-- Haftungsart nach § 789 Abs 3 (Sachhaftung) vs. § 790 Abs 1 (gesamtes Vermögen). -/
+  haftungsart : GeschenknehmerHaftungsart
   deriving DecidableEq, Repr
 
-/-- Rechenmethode nach §§ 787, 789 ABGB samt OGH RS0012960:
-    * `reinerNachlassCent` (positiv) und `ueberschuldungCent` (`0` bei aktivem Nachlass, sonst
-      Betrag der Überschuldung, der nach OGH RS0012960 vom Schenkungswert abzuziehen ist).
-    * `hinzurechenbaresGeschenkCent`: aufgewerteter Wert des nach § 782/§ 783 hinzuzurechnenden
-      Geschenks (`0`, wenn nicht hinzuzurechnen).
-    * `eigenesAnzurechnendesGeschenkCent`: auf den eigenen Pflichtteil nach § 787 Abs 2 abzuziehen. -/
+/-- Rechenmethode nach §§ 787, 789, 790, 791 ABGB samt OGH RS0012960 (für einen Geschenknehmer;
+    bei mehreren konkurrierenden Geschenknehmern siehe § 789 Abs 2, nicht modelliert):
+    * `reinerNachlassCent` und `ueberschuldungCent` (Abzug nach OGH RS0012960).
+    * `hinzurechenbaresGeschenkCent`: Summe aller hinzuzurechnenden Schenkungen (im Ein-Schenkungs-
+      Fall zugleich der Wert der Sache des in Anspruch genommenen Geschenknehmers).
+    * `eigenesAnzurechnendesGeschenkCent`: Abzug nach § 787 Abs 2 ABGB.
+    * `pflichtteilsQuote`: Quote des Anspruchstellers (z. B. `1/4` bei zwei Kindern ohne Ehegatte).
+    * `quoteGeschenknehmer791`: Pflichtteilsquote des in Anspruch genommenen Geschenknehmers nach
+      § 791 Abs 1 ABGB (`none` bei nicht pflichtteilsberechtigtem Dritten).
+    * `geschenkAnDiesenCent`: Wert des konkret an *diesen* Geschenknehmer geflossenen Geschenks
+      (Standard im Ein-Schenkungs-Fall: `hinzurechenbaresGeschenkCent`).
+    * `unredlicherVerlust790`: Hat der Geschenknehmer den Verlust/die Wertminderung der Sache
+      unredlich zugelassen (§ 790 Abs 1 ABGB)? -/
 def rechnePflichtteilMitSchenkung (reinerNachlassCent ueberschuldungCent : Nat)
     (hinzurechenbaresGeschenkCent eigenesAnzurechnendesGeschenkCent : Nat)
-    (pflichtteilsQuote : Quote) : PflichtteilMitSchenkung :=
+    (pflichtteilsQuote : Quote)
+    (quoteGeschenknehmer791 : Option Quote := none)
+    (geschenkAnDiesenCent : Nat := hinzurechenbaresGeschenkCent)
+    (unredlicherVerlust790 : Bool := false) : PflichtteilMitSchenkung :=
   -- OGH RS0012960: Überschuldung des Nachlasses wird vom Wert der Schenkung abgezogen
   let geschenkNetto := hinzurechenbaresGeschenkCent - ueberschuldungCent
   let bemessung := reinerNachlassCent + geschenkNetto
@@ -323,12 +408,122 @@ def rechnePflichtteilMitSchenkung (reinerNachlassCent ueberschuldungCent : Nat)
   let verbleibend := erhoeht - eigenesAnzurechnendesGeschenkCent
   let ausNachlass := min reinerNachlassCent verbleibend
   let fehlbetrag := verbleibend - ausNachlass
-  let haftung789 := min fehlbetrag hinzurechenbaresGeschenkCent
+  -- § 789 Abs 3 + § 791 Abs 1: Kappung durch Sachwert bzw. Überschuss über eigenen Pflichtteil
+  let obergrenze := haftungsobergrenze791Cent geschenkAnDiesenCent bemessung quoteGeschenknehmer791
+  let haftung := min fehlbetrag obergrenze
+  let art : GeschenknehmerHaftungsart :=
+    if haftung == 0 then .keineHaftung
+    else if unredlicherVerlust790 then .gesamtesVermoegenBeiUnredlichemVerlust790
+    else .sachhaftungMitGeschenk789Abs3
   { bemessungsgrundlageCent := bemessung,
     erhoehterPflichtteilCent := erhoeht,
     geldpflichtteilCent := verbleibend,
     ausNachlassCent := ausNachlass,
-    haftungGeschenknehmer789Cent := haftung789 }
+    haftungGeschenknehmer789Cent := haftung,
+    haftungsart := art }
+
+/-- Gesamtergebnis für Kind 2 bei **gesetzlicher Erbfolge zweier Kinder (ohne Ehegatte)** unter
+    Einbeziehung von **§ 758 Abs 3 ABGB**: Reicht die Erbteilung nach § 755 Abs 2 (inkl. Ausschluss
+    der Herausgabe im Rahmen der Erbteilung) nicht aus, um den erhöhten Pflichtteil nach §§ 783,
+    787 zu decken, stützt sich Kind 2 auf seinen Pflichtteil und fordert den Fehlbetrag nach
+    §§ 789, 791 ABGB von Kind 1 (Sachhaftung nach § 789 Abs 3, unbeschränkt nur bei unredlichem
+    Verlust nach § 790 Abs 1). -/
+structure ErgebnisGesetzlicherErbeMitPflichtteil where
+  /-- Auszahlung an Kind 2 aus der Erbteilung (§ 755 ABGB). -/
+  ausErbteilung755Cent : Nat
+  /-- Herausgabe von Kind 1 allein aus der Erbteilung (§ 755 Abs 2 Satz 2: stets `0`). -/
+  herausgabeAusErbteilung755Cent : Nat
+  /-- Zusätzliche Pflichtteilsergänzung aus der Verlassenschaft nach § 758 Abs 3 (relevant, wenn
+      die Erbteilungsanrechnung nach § 753 erlassen wurde, die Verlassenschaft aber noch Mittel hat). -/
+  pflichtteilsergaenzungAusNachlassCent : Nat
+  /-- Pflichtteilsergänzung von Kind 1 als Geschenknehmer nach § 758 Abs 3 iVm §§ 783, 789, 791 ABGB. -/
+  pflichtteilsergaenzung758Abs3Cent : Nat
+  /-- Effektiver Gesamtanspruch von Kind 2 (Erbteilung + allfällige Pflichtteilsergänzung). -/
+  effektivGesamtKind2Cent : Nat
+  /-- Haftungsart von Kind 1 für die Geschenknehmerhaftung (§ 789 Abs 3 vs. § 790 Abs 1). -/
+  haftungsartKind1 : GeschenknehmerHaftungsart
+  deriving DecidableEq, Repr
+
+/-- Kombiniert § 755 ABGB (gesetzliche Erbteilung) mit § 758 Abs 3 iVm §§ 783, 787, 789–791 ABGB
+    für zwei Kinder ohne Ehegatte (Pflichtteilsquote jeweils `1/4`).
+    Reicht der Erbteil von Kind 2 nicht für seinen erhöhten Pflichtteil, deckt zuerst die noch
+    vorhandene Verlassenschaft (etwa bei Erlass nach § 753) die Differenz ab; erst für den darüber
+    hinausgehenden Fehlbetrag greift die Geschenknehmerhaftung nach §§ 789, 791 ABGB. -/
+def rechneGesetzlichMitPflichtteilsschutz (nachlassCent geschenkCent : Nat)
+    (anrechnung753Aktiv unredlicherVerlust790 : Bool) : ErgebnisGesetzlicherErbeMitPflichtteil :=
+  let g := rechneGesetzlichZweiKinder nachlassCent geschenkCent anrechnung753Aktiv
+  let p := rechnePflichtteilMitSchenkung nachlassCent 0 geschenkCent 0 Quote.viertel
+    (some Quote.viertel) geschenkCent unredlicherVerlust790
+  let ausNachlassErgaenzung := p.ausNachlassCent - g.auszahlungKind2Cent
+  let verkuerzungNachNachlass := p.geldpflichtteilCent - (g.auszahlungKind2Cent + ausNachlassErgaenzung)
+  let ergaenzung789 := min verkuerzungNachNachlass p.haftungGeschenknehmer789Cent
+  let art : GeschenknehmerHaftungsart :=
+    if ergaenzung789 == 0 then .keineHaftung
+    else if unredlicherVerlust790 then .gesamtesVermoegenBeiUnredlichemVerlust790
+    else .sachhaftungMitGeschenk789Abs3
+  { ausErbteilung755Cent := g.auszahlungKind2Cent,
+    herausgabeAusErbteilung755Cent := g.herausgabeAusErbteilungKind1Cent,
+    pflichtteilsergaenzungAusNachlassCent := ausNachlassErgaenzung,
+    pflichtteilsergaenzung758Abs3Cent := ergaenzung789,
+    effektivGesamtKind2Cent := g.auszahlungKind2Cent + ausNachlassErgaenzung + ergaenzung789,
+    haftungsartKind1 := art }
+
+/-! ## Unentgeltliche Einräumung eines Fruchtgenussrechts (§ 509, § 781 ABGB + OGH RS0143694, RS0133516) -/
+
+/-- Sachverhalt: Eine Eigentümerin (Mutter) räumt ihrem Kind (Sohn 1) unentgeltlich den vollen
+    Fruchtgenuss (§ 509 ABGB — inkl. Vermietung und Ziehung der Mieteinnahmen) an ihrem Haus samt
+    Grundstück ein; das Eigentum am Haus verbleibt bei der Mutter (fällt also beim Tod in die
+    Verlassenschaft). -/
+structure FruchtgenussUeberlassung where
+  /-- Verkehrswert des unbelasteten Hauses samt Grundstück beim Tod der Mutter in Cent. -/
+  hausWertUnbelastetCent : Nat
+  /-- Netto-Mieteinnahmen, die Sohn 1 *während der Lebenszeit der Mutter* gezogen hat, in Cent. -/
+  mieteinnahmenZuLebzeitenCent : Nat
+  /-- Besteht das Fruchtgenussrecht über den Tod der Mutter hinaus fort (z. B. auf Lebenszeit von
+      Sohn 1 im Grundbuch eingetragen)? Falls `false`, erlischt es mit dem Tod der Mutter. -/
+  bestehtUeberTodHinaus : Bool
+  /-- Kapitalisierter Wert des ab dem Todestag verbleibenden Nutzungsrechts (wahrscheinliche
+      Restnutzungsdauer ab Tod, OGH RS0133516) in Cent (nur relevant bei
+      `bestehtUeberTodHinaus = true`). -/
+  wertRestnutzungsdauerAbTodCent : Nat
+  deriving DecidableEq, Repr
+
+/-- Pflichtteilsrechtliche Bewertung einer unentgeltlichen Fruchtgenuss-Überlassung an Sohn 1
+    nach §§ 509, 781 Abs 1 & Abs 2 Z 6, 783, 787 ABGB sowie **OGH RS0143694** (`2Ob162/25z`,
+    20. Jänner 2026) und **OGH RS0133516** (`2Ob124/20d; …; 2Ob162/25z`). -/
+structure FruchtgenussPflichtteilsErgebnis where
+  /-- Hinzurechnung der zu Lebzeiten der Mutter gezogenen Mieteinnahmen (OGH RS0143694: stets `0`!). -/
+  hinzurechnungLebenszeitMietenCent : Nat
+  /-- Wert des (ggf. durch den fortbestehenden Fruchtgenuss belasteten) Hauses im Nachlass
+      (OGH RS0133516). -/
+  nachlasswertHausCent : Nat
+  /-- Hinzurechnung und Anrechnung des über den Tod hinaus fortbestehenden Fruchtgenussrechts
+      als unentgeltliche Zuwendung an Sohn 1 (§ 781 Abs 1 / Abs 2 Z 6, § 783 ABGB, OGH RS0133551). -/
+  hinzurechnungRestnutzungAbTodCent : Nat
+  /-- Gesamte Pflichtteils-Bemessungsgrundlage (`nachlasswertHausCent + hinzurechnungRestnutzungAbTodCent`). -/
+  bemessungsgrundlageCent : Nat
+  deriving DecidableEq, Repr
+
+/-- Berechnet die pflichtteilsrechtlichen Folgen einer unentgeltlichen Fruchtgenuss-Überlassung
+    an Sohn 1 nach OGH RS0143694 (`2Ob162/25z`), OGH RS0133516 und § 781 Abs 2 Z 6 ABGB:
+    * **Zeitraum bis zum Tod der Mutter (Mieteinnahmen zu Lebzeiten):** Keine Hinzurechnung (`0`,
+      OGH RS0143694).
+    * **Erlischt der Fruchtgenuss mit dem Tod (`bestehtUeberTodHinaus = false`):** Keine
+      Wertminderung des Hauses im Nachlass und keine Hinzurechnung (OGH RS0133516).
+    * **Läuft der Fruchtgenuss nach dem Tod weiter (`bestehtUeberTodHinaus = true`):** Der
+      kapitalisierte Wert der Restnutzungsdauer ab dem Tod mindert den Verkehrswert des Hauses im
+      Nachlass (OGH RS0133516), wird aber als unentgeltliche Zuwendung an Sohn 1 (§ 781 Abs 1 /
+      Abs 2 Z 6, § 783 ABGB) hinzugerechnet und auf Sohn 1 angerechnet (§ 787 Abs 2 ABGB). -/
+def bewerteFruchtgenussFuerPflichtteil (f : FruchtgenussUeberlassung) :
+    FruchtgenussPflichtteilsErgebnis :=
+  let restWert :=
+    if f.bestehtUeberTodHinaus then min f.hausWertUnbelastetCent f.wertRestnutzungsdauerAbTodCent
+    else 0
+  let nachlassHaus := f.hausWertUnbelastetCent - restWert
+  { hinzurechnungLebenszeitMietenCent := 0,
+    nachlasswertHausCent := nachlassHaus,
+    hinzurechnungRestnutzungAbTodCent := restWert,
+    bemessungsgrundlageCent := nachlassHaus + restWert }
 
 /-! ## Hauptsätze und Rechtsprechungssätze -/
 
@@ -352,9 +547,9 @@ theorem kind_schenkung_immer_unbefristet (monate : Nat) (aufgeschoben erlassen78
 
 /-- Rechtsprechungssatz (OGH RS0133335, `2Ob195/19v; …; 2Ob79/24t`,
     `ECLI:AT:OGH0002:2020:RS0133335`):
-    War der Beschenkte im Zeitpunkt der Schenkung noch *nicht* pflichtteilsberechtigt (z. B. ein
-    späterer Ehepartner vor der Heirat), gilt § 783 Abs 1 nicht — liegt das Vermögensopfer mehr als
-    24 Monate zurück, ist die Schenkung nach § 782 Abs 1 verfristet! -/
+    War der Beschenkte im Zeitpunkt der Schenkung noch *nicht* pflichtteilsberechtigt (typisches
+    Anwendungsbeispiel: ein erst später geheirateter Ehepartner), gilt § 783 Abs 1 nicht — liegt
+    das Vermögensopfer mehr als 24 Monate zurück, ist die Schenkung nach § 782 Abs 1 verfristet. -/
 theorem unbefristet_nur_bei_beiden_zeitpunkten_rs0133335 (monate : Nat) (hm : 24 < monate) :
     let s : SchenkungPflichtteil :=
       { empfaengerBeiSchenkungPflichtteilsberechtigt := false,
@@ -393,14 +588,15 @@ theorem fruchtgenuss_vs_aenderungsvorbehalt_782 :
       .hinzuzurechnenFristgerecht782 := by
   decide
 
-/-- Hauptsatz 2 (§ 755 ABGB — Vollständige Nachlassverteilung und keine Herausgabepflicht):
+/-- Hauptsatz 2 (§ 755 ABGB — Vollständige Nachlassverteilung in der Erbteilung):
     Bei gesetzlicher Erbfolge zweier Kinder summieren sich die Auszahlungen aus der Verlassenschaft
     für **alle** Nachlass- und Geschenkwerte exakt auf den gesamten Nachlass `nachlassCent`, und
-    das beschenkte Kind muss niemals etwas herausgeben (§ 755 Abs 2 Satz 2). -/
+    *im Rahmen der Erbteilung* (§ 755 Abs 2 Satz 2) fällt keine Herausgabepflicht an (vorbehaltlich
+    einer Pflichtteilsergänzung nach § 758 Abs 3 iVm §§ 783, 789!). -/
 theorem anrechnung_gesetzlich_summe_gleich_nachlass (nachlass geschenk : Nat) (aktiv : Bool) :
     let r := rechneGesetzlichZweiKinder nachlass geschenk aktiv
     r.auszahlungKind1Cent + r.auszahlungKind2Cent = nachlass ∧
-    r.herausgabeKind1Cent = 0 := by
+    r.herausgabeAusErbteilungKind1Cent = 0 := by
   unfold rechneGesetzlichZweiKinder
   cases aktiv
   · simp; omega
@@ -412,31 +608,94 @@ theorem anrechnung_gesetzlich_summe_gleich_nachlass (nachlass geschenk : Nat) (a
 
 /-- Rechtsprechungssatz (OGH RS0012960, `ECLI:AT:OGH0002:1992:RS0012960`):
     Ist der Nachlass zum Todeszeitpunkt mit 40 000 € überschuldet und betrug die hinzurechenbare
-    Schenkung 100 000 €, wird die Überschuldung abgezogen → Bemessungsgrundlage nur 60 000 €
-    (Pflichtteil bei Quote `1/4` = 15 000 € statt 25 000 €). -/
+    Schenkung 100 000 € (an einen nicht pflichtteilsberechtigten Dritten), wird die Überschuldung
+    abgezogen → Bemessungsgrundlage nur 60 000 € (Pflichtteil bei Quote `1/4` = 15 000 € statt
+    25 000 €, gedeckt durch Sachhaftung nach § 789 Abs 3). -/
 theorem ueberschuldung_abzug_von_schenkung :
-    let r := rechnePflichtteilMitSchenkung 0 4000000 10000000 0 Quote.viertel
+    let r := rechnePflichtteilMitSchenkung 0 4000000 10000000 0 Quote.viertel none 10000000 false
     r.bemessungsgrundlageCent = 6000000 ∧
     r.geldpflichtteilCent = 1500000 ∧
-    r.haftungGeschenknehmer789Cent = 1500000 := by
+    r.haftungGeschenknehmer789Cent = 1500000 ∧
+    r.haftungsart = .sachhaftungMitGeschenk789Abs3 := by
   decide
 
-/-- Hauptsatz 3 (Kontrast § 755 Abs 2 Satz 2 vs. § 789 Abs 1 ABGB bei Überempfang):
-    Hat eine Mutter ihr Haus (400 000 €) schon vor 15 Jahren an Sohn 1 verschenkt und sind beim Tod
-    nur noch 20 000 € im Nachlass:
-    * Bei gesetzlicher Erbfolge (§ 755 Abs 2 Satz 2): Sohn 2 erhält die 20 000 €, Sohn 1 gibt **0 €**
-      heraus.
-    * Im Pflichtteilsrecht (§ 789 Abs 1): Pflichtteil von Sohn 2 beträgt `1/4 * 420 000 = 105 000 €`,
-      sodass Sohn 1 persönlich auf den Fehlbetrag von **85 000 €** haftet! -/
-theorem ueberempfang_gesetzlich_vs_pflichtteil :
-    let g := rechneGesetzlichZweiKinder 2000000 40000000 true
-    let p := rechnePflichtteilMitSchenkung 2000000 0 40000000 0 Quote.viertel
-    g.auszahlungKind1Cent = 0 ∧
-    g.auszahlungKind2Cent = 2000000 ∧
-    g.herausgabeKind1Cent = 0 ∧
-    p.erhoehterPflichtteilCent = 10500000 ∧
-    p.ausNachlassCent = 2000000 ∧
-    p.haftungGeschenknehmer789Cent = 8500000 := by
+/-- Hauptsatz 3 (Verbindung § 755 Abs 2 Satz 2 + § 758 Abs 3 + §§ 783, 789, 790, 791 ABGB):
+    1. **Allgemein** für alle Nachlass- und Geschenkwerte (zwei Kinder, kein Ehegatte): Bei
+       gesetzlicher Erbfolge erhält Kind 2 effektiv exakt das **Maximum** aus seiner Erbteilung
+       nach § 755 und seinem erhöhten Pflichtteil nach §§ 758 Abs 3, 783, 787!
+    2. **Konkret im Überempfangsfall** (Haus 400 000 € vor 15 Jahren an Sohn 1 verschenkt, Nachlass
+       nur noch 20 000 €): Die Erbteilung nach § 755 Abs 2 allein gibt Sohn 2 nur 20 000 € (0 €
+       Herausgabe *aus der Erbteilung*), aber über **§ 758 Abs 3** fordert Sohn 2 dennoch die
+       fehlenden **85 000 €** Pflichtteilsergänzung nach § 789 von Sohn 1 — insgesamt 105 000 €,
+       genau wie bei Enterbung! Im Normalfall haftet Sohn 1 dabei **nur mit dem geschenkten Haus**
+       (§ 789 Abs 3), mit seinem gesamten Vermögen nur bei unredlichem Verlust (§ 790 Abs 1). -/
+theorem gesetzlicher_erbe_bekommt_maximum_aus_erbteilung_und_pflichtteil
+    (nachlass geschenk : Nat) (anrechnung753 unredlich : Bool) :
+    let e := rechneGesetzlichMitPflichtteilsschutz nachlass geschenk anrechnung753 unredlich
+    let g := rechneGesetzlichZweiKinder nachlass geschenk anrechnung753
+    let p := rechnePflichtteilMitSchenkung nachlass 0 geschenk 0 Quote.viertel
+      (some Quote.viertel) geschenk unredlich
+    e.effektivGesamtKind2Cent = max g.auszahlungKind2Cent p.geldpflichtteilCent := by
+  dsimp only [rechneGesetzlichMitPflichtteilsschutz, rechneGesetzlichZweiKinder,
+    rechnePflichtteilMitSchenkung, haftungsobergrenze791Cent, Quote.centAnteil, Quote.viertel]
+  cases anrechnung753 <;> simp only [Bool.not_false, Bool.not_true, Bool.false_eq_true,
+    ite_true, ite_false]
+  · omega
+  · by_cases h : geschenk ≤ nachlass <;> simp only [h, ite_true, ite_false] <;> omega
+
+/-- Konkretes Rechenbeispiel zum Überempfang (Haus 400 000 € vorab an Sohn 1, Nachlass 20 000 €):
+    § 755 Abs 2 Satz 2 schützt Sohn 1 **nicht** vor der Pflichtteilsergänzung von 85 000 € nach
+    § 758 Abs 3 iVm § 789 ABGB — wohl aber greift im Normalfall nur Sachhaftung mit dem Haus
+    (§ 789 Abs 3), und erst bei unredlichem Verlust Haftung mit dem gesamten Vermögen (§ 790 Abs 1). -/
+theorem ueberempfang_758_abs3_und_sachhaftung_789_abs3 :
+    let eRedlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false
+    let eUnredlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true true
+    let pTestament := rechnePflichtteilMitSchenkung 2000000 0 40000000 0 Quote.viertel
+      (some Quote.viertel) 40000000 false
+    eRedlich.ausErbteilung755Cent = 2000000 ∧
+    eRedlich.herausgabeAusErbteilung755Cent = 0 ∧
+    eRedlich.pflichtteilsergaenzung758Abs3Cent = 8500000 ∧
+    eRedlich.effektivGesamtKind2Cent = 10500000 ∧
+    eRedlich.haftungsartKind1 = .sachhaftungMitGeschenk789Abs3 ∧
+    eUnredlich.haftungsartKind1 = .gesamtesVermoegenBeiUnredlichemVerlust790 ∧
+    pTestament.haftungGeschenknehmer789Cent = 8500000 ∧
+    pTestament.haftungsart = .sachhaftungMitGeschenk789Abs3 := by
   decide
+
+/-- Hauptsatz 4 (§ 791 Abs 1 ABGB — Haftungsbeschränkung des pflichtteilsberechtigten
+    Geschenknehmers auf den Überschuss über seinen eigenen Pflichtteil):
+    Erhält Sohn 1 ein Geschenk von 120 000 € und ein Dritter innerhalb der 2-Jahres-Frist 280 000 €
+    (Nachlass 0 €, gesamte Bemessungsgrundlage 400 000 €), beträgt Sohn 1s eigener Pflichtteil
+    100 000 € (`1/4`). Sohn 1 haftet Sohn 2 (Pflichtteil ebenfalls 100 000 €) nach **§ 791 Abs 1
+    ABGB** nur auf den Überschuss von **20 000 €** — während ein nicht pflichtteilsberechtigter
+    Geschenknehmer mit demselben 120 000-€-Geschenk auf die vollen **100 000 €** haften würde! -/
+theorem haftung_791_begrenzt_auf_ueberschuss :
+    let kindHaftung := rechnePflichtteilMitSchenkung 0 0 40000000 0 Quote.viertel
+      (some Quote.viertel) 12000000 false
+    let dritterHaftung := rechnePflichtteilMitSchenkung 0 0 40000000 0 Quote.viertel
+      none 12000000 false
+    kindHaftung.geldpflichtteilCent = 10000000 ∧
+    kindHaftung.haftungGeschenknehmer789Cent = 2000000 ∧
+    dritterHaftung.haftungGeschenknehmer789Cent = 10000000 := by
+  decide
+
+/-- Rechtsprechungssatz (OGH RS0143694, `2Ob162/25z`, 20. Jänner 2026,
+    `ECLI:AT:OGH0002:2026:RS0143694` & OGH RS0133516, `ECLI:AT:OGH0002:2021:RS0133516`):
+    1. Für *jedes* Ausmaß an Mieteinnahmen zu Lebzeiten der Mutter (`mieten`) gilt: Sie werden
+       beim Pflichtteil **niemals** hinzugerechnet (`hinzurechnungLebenszeitMietenCent = 0`,
+       Bemessungsgrundlage unabhängig von `mieten`).
+    2. Die Bemessungsgrundlage entspricht sowohl bei Erlöschen mit dem Tod als auch bei Fortbestand
+       über den Tod hinaus (solange der Restwert den Hauswert nicht übersteigt) exakt dem vollen
+       unbelasteten Hauswert `hausWert` — im Fortbestandsfall muss sich Sohn 1 aber den
+       kapitalisierten Restwert ab dem Todestag auf seinen eigenen Pflichtteil anrechnen lassen! -/
+theorem fruchtgenuss_lebenszeit_nicht_hinzuzurechnen_rs0143694
+    (hausWert mieten1 mieten2 restWert : Nat) (bestehtFort : Bool) :
+    let r1 := bewerteFruchtgenussFuerPflichtteil ⟨hausWert, mieten1, bestehtFort, restWert⟩
+    let r2 := bewerteFruchtgenussFuerPflichtteil ⟨hausWert, mieten2, bestehtFort, restWert⟩
+    r1.hinzurechnungLebenszeitMietenCent = 0 ∧
+    r1 = r2 ∧
+    r1.bemessungsgrundlageCent = hausWert := by
+  unfold bewerteFruchtgenussFuerPflichtteil
+  cases bestehtFort <;> simp <;> omega
 
 end AustrianLawLean.ABGB.Schenkungsanrechnung
