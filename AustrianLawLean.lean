@@ -17,6 +17,9 @@ import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FSG.Mindestalter
+import AustrianLawLean.FSG.Entziehung
+import AustrianLawLean.FSG.Vormerksystem
+import AustrianLawLean.KFG.Begutachtung
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
@@ -28,6 +31,9 @@ import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Delikte
+import AustrianLawLean.StVO.Alkohol
+import AustrianLawLean.StVO.Geschwindigkeit
+import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.VbgKJG.Querschnitt
@@ -48,6 +54,7 @@ import AustrianLawLean.Faelle.Prothese
 import AustrianLawLean.Faelle.ErbfallPatchwork
 import AustrianLawLean.Faelle.GroberUndankUndEnterbung
 import AustrianLawLean.Faelle.SchenkungVorDemTod
+import AustrianLawLean.Faelle.Verkehrskontrolle
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.Pruefungen.OnlineShopAGB

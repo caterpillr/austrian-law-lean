@@ -98,6 +98,14 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   oder Zeitausgleich (§ 10 Abs 4 AZG), und im Dienstzettel darf das Grundgehalt niemals bloß per Verweis
   auf den Kollektivvertrag angegeben werden (§ 2 Abs 5 AVRAG; vorbehaltlich günstigerer oder gesetzlich
   ermächtigter Kollektivverträge).
+- **Straßenverkehr: Promille, Raser, Vorrang und Pickerl.** Alle fünf Alkoholgrenzwerte (0,1 / 0,5 /
+  0,8 / 1,2 / 1,6 ‰) entsprechen genau dem Doppelten des Atemluftwerts in mg/l. Mit 0,6 ‰ begeht der
+  Autofahrer eine Übertretung nach § 14 Abs 8 FSG, der Radfahrer keine, denn diese Grenze gilt nur für
+  Kraftfahrzeuge. 41 km/h zu schnell kosten im Ortsgebiet den Führerschein für einen Monat, auf der
+  Autobahn nicht. Die Vorrangregeln des § 19 StVO geben nie beiden Fahrzeugen den Vorrang, aber vier
+  Autos an einer Kreuzung ohne Zeichen blockieren sich nach der Rechtsregel gegenseitig. Und ab
+  19. Mai 2027 muss ein neuer Pkw in den ersten zehn Jahren viermal statt siebenmal zum Pickerl, die
+  Nachfrist von vier Monaten entfällt aber (§ 57a Abs 3 KFG, BGBl. I Nr. 79/2026).
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
@@ -130,7 +138,11 @@ Eintrittsrecht der Enkel (§ 542), Rücktritt vom Versuch (OGH RS0133137) und As
 781–791 ABGB): unbefristete Hinzurechnung bei Kindern (§ 783), VPI-Aufwertung (§ 788), 2-Jahres-Frist
 bei Dritten samt Fruchtgenuss-Wende (OGH RS0133711), Pflichtteilsschutz auch bei gesetzlicher Erbfolge
 (§ 758 Abs 3 iVm Sachhaftung § 789 Abs 3, §§ 790–791) sowie Mieteinnahmen zu Lebzeiten vs.
-fortbestehender Fruchtgenuss (OGH RS0143694, RS0133516). Bewiesen wird nicht nur die Lösung,
+fortbestehender Fruchtgenuss (OGH RS0143694, RS0133516). Im achten Fall gerät eine
+Probeführerscheinbesitzerin nach der Weihnachtsfeier in eine **Verkehrskontrolle**: 0,6 ‰, 23 km/h zu
+schnell im Ortsgebiet, ein zweites Vormerkdelikt und ein überfälliges Pickerl — Geldstrafen nach § 37a FSG
+und § 99 StVO, eine Nachschulung, die die besondere Maßnahme des Vormerksystems verdrängt (§ 30b Abs 2
+FSG), und die Nachfrist des § 57a KFG, die es ab 19. Mai 2027 nicht mehr gibt. Bewiesen wird nicht nur die Lösung,
 sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
 der Seite [Fälle](faelle.html).
 

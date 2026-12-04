@@ -5,6 +5,7 @@ import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Pruefungen.Mietvertrag
+import AustrianLawLean.KFG.Begutachtung
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -33,6 +34,9 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   Saisonbranchen-Ausnahme, ohne Abs 6) vs. Neufassung ab 1. Jänner 2026 (`NOR40273789`, mit neuem
   Abs 6 für freie Dienstnehmer nach § 4 Abs 4 ASVG) samt Übergangsbestimmungen **ABGB § 1503 Abs 29
   und 30** (`NOR40279769`)
+* KFG § 57a Abs 3: geltende Fassung bis 18. Mai 2027 (`NOR40279590`) vs. bereits kundgemachte
+  Fassung ab 19. Mai 2027 (`NOR40279608`, BGBl. I Nr. 79/2026) samt Übergangsbestimmung § 132
+  Abs 37 (`NOR40279611`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -233,6 +237,33 @@ theorem test_abgb_1159_2026_freie_dienstnehmer :
       (.wochen 1) (.wochen 1) .fuenfzehnterOderLetzter false = false ∧
     AngG.Arbeitsvertrag.kuendigungsvereinbarungZulaessig .freierDienstnehmer 0
       (.wochen 4) (.wochen 4) .fuenfzehnterOderLetzter false = true := by
+  decide
+
+/-! ## KFG § 57a Abs 3 („Pickerl“, ab 19. Mai 2027, BGBl. I Nr. 79/2026)
+
+Fassung bis 18. Mai 2027 (`NOR40279590`), Z 3 (u. a. Pkw und Motorräder): „drei Jahre nach der
+ersten Zulassung, zwei Jahre nach der ersten Begutachtung und ein Jahr nach der zweiten und nach jeder
+weiteren Begutachtung“; Fenster für Z 3 bis 5: „vom Beginn des dem vorgesehenen Zeitpunkt
+vorausgehenden Kalendermonates bis zum Ablauf des vierten darauffolgenden Kalendermonates“.
+
+Fassung ab 19. Mai 2027 (`NOR40279608`), Z 3: „vier Jahre nach der ersten Zulassung, jeweils zwei
+Jahre nach der ersten, zweiten und dritten Begutachtung und ein Jahr nach der vierten und nach jeder
+weiteren Begutachtung“; Fenster für alle: „in einem Zeitraum von vier Monaten vor dem vorgesehenen
+Begutachtungsmonat“. Nach § 132 Abs 37 Z 1 (`NOR40279611`) gelten die neuen Fristen auch für
+bereits zugelassene Fahrzeuge (Austauschplakette). Das Modell steht in `KFG/Begutachtung.lean`.
+-/
+
+/-- Änderungstest 8 (KFG § 57a Abs 3, `NOR40279590` vs. `NOR40279608`): Für Pkw ändert sich der
+    Takt von 3-2-1-1-… zu 4-2-2-2-1-…; die Nachfrist von vier Monaten nach dem Begutachtungsmonat
+    entfällt, dafür darf man bis zu vier Monate früher. Für Lkw (Z 1) bleibt es jährlich. -/
+theorem test_kfg_57a_2027 :
+    KFG.Begutachtung.begutachtungsjahre .bis18Mai2027 .z3PkwMotorrad 10 = [3, 5, 6, 7, 8, 9, 10] ∧
+    KFG.Begutachtung.begutachtungsjahre .ab19Mai2027 .z3PkwMotorrad 10 = [4, 6, 8, 10] ∧
+    KFG.Begutachtung.fristgerecht .bis18Mai2027 .z3PkwMotorrad 4 = true ∧
+    KFG.Begutachtung.fristgerecht .ab19Mai2027 .z3PkwMotorrad 4 = false ∧
+    KFG.Begutachtung.fristgerecht .ab19Mai2027 .z3PkwMotorrad (-4) = true ∧
+    KFG.Begutachtung.begutachtungsjahre .bis18Mai2027 .z1Kraftfahrzeug 3 = [1, 2, 3] ∧
+    KFG.Begutachtung.begutachtungsjahre .ab19Mai2027 .z1Kraftfahrzeug 3 = [1, 2, 3] := by
   decide
 
 end AustrianLawLean.Aenderungen

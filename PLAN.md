@@ -190,10 +190,14 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   Dienstnehmer ab 1. 1. 2026, UrlG §§ 2, 4, 5, 7, 12, AZG §§ 3, 9–12, AVRAG § 2 i. d. F. 2024
   samt acht OGH-Rechtssätzen und expliziten Kollektivvertrags-Parametern; **Prüfung 4**
   `Pruefungen/Arbeitsvertrag.lean`, Änderungstest 7 in `Aenderungen.lean` und vier Fragen).
-- **AP 5 — Straßenverkehr & Kfz (StVO, FSG, KFG, KHVG):** Alkoholgrenzen (0,5 ‰ vs. 0,1 ‰ bei
-  Probeführerschein/LKW), Vorrangregeln (§ 19 StVO), Geschwindigkeitsgrenzen & Führerscheinentzug
-  (§ 20 StVO, § 26 & § 30a FSG Vormerksystem), § 57a KFG („Pickerl“: 3-2-1-Regel, Toleranzfrist) und
-  Prüfungsfall im Straßenverkehr.
+- ~~**AP 5 — Straßenverkehr & Kfz (StVO, FSG, KFG):**~~ Erledigt (`StVO/Alkohol.lean` für StVO §§ 5,
+  99 Abs 1–1b und FSG §§ 4 Abs 7, 14 Abs 8, 20 Abs 4, 26, 37a; `StVO/Geschwindigkeit.lean` für StVO
+  §§ 20, 99 Abs 2d–2f und FSG §§ 4 Abs 6, 7 Abs 3, 26 Abs 2a–4; `StVO/Vorrang.lean` für § 19 StVO;
+  `FSG/Vormerksystem.lean` für §§ 30a, 30b FSG; `FSG/Entziehung.lean` samt VwGH Ra 2025/11/0054 und
+  Ra 2025/11/0097; `KFG/Begutachtung.lean` für § 57a Abs 3 KFG in der Fassung bis und ab 19. Mai 2027
+  samt § 132 Abs 37; **Fall 8** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
+  und vier Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
+  StVO, wiederholte Z-3-Übertretungen, Beschlagnahme und Verfall von Fahrzeugen.
 - **AP 6 — Wohnen, Eigentum & Alltag vertiefen:** Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft
   (§ 13 WEG), Nachbarrecht (§ 364 ABGB), Schadenersatz-Grundstruktur (§§ 1295 ff ABGB), MeldeG,
   Fristenberechnung (§ 902 ABGB), sowie Vervollständigung VerG 2002 und LVwG-Wien-Testfälle zum WrJSchG.

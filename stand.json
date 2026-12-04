@@ -447,7 +447,8 @@
       "nummer": "20",
       "dokumentnummer": "NOR40277410",
       "dateien": [
-        "AustrianLawLean/FSG/Mindestalter.lean"
+        "AustrianLawLean/FSG/Mindestalter.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
       ]
     },
     {
@@ -2268,6 +2269,177 @@
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
         "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
       ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40276965",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40245672",
+      "dateien": [
+        "AustrianLawLean/StVO/Vorrang.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40276968",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40280099",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40277333",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40236370",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40277402",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40277412",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40277414",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "30b",
+      "dokumentnummer": "NOR40277351",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40108946",
+      "dateien": [
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/StVO/Alkohol.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40279590",
+      "bekannt": [
+        "NOR40279608"
+      ],
+      "notiz": "NOR40279608 (ab 2027-05-19, BGBl. I Nr. 79/2026): neuer Takt 4-2-2-2-1 für Z 3 und Fenster nur noch vier Monate vorher; bereits in KFG/Begutachtung.lean (Fassung.ab19Mai2027) und Aenderungen.lean modelliert.",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40279604",
+      "bekannt": [
+        "NOR40279611"
+      ],
+      "notiz": "Nur Abs 37 in der Fassung ab 2027-05-19 (NOR40279611, Übergang zu § 57a Abs 3) ist zitiert und in KFG/Begutachtung.lean modelliert.",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40279606",
+      "notiz": "Nur Abs 51 Z 2 (Inkrafttreten § 57a Abs 3 am 19. Mai 2027) ist zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2610,6 +2782,24 @@
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
         "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "FSG 1997 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Entziehung.lean",
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StVO 1960 §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Vorrang.lean"
       ],
       "gesichtet": []
     }

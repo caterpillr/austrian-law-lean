@@ -18,6 +18,10 @@ import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.Faelle.Prothese
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.WEG.Beschluss
+import AustrianLawLean.StVO.Alkohol
+import AustrianLawLean.StVO.Geschwindigkeit
+import AustrianLawLean.StVO.Vorrang
+import AustrianLawLean.KFG.Begutachtung
 
 /-!
 # Fragen an das Gesetz
@@ -998,6 +1002,60 @@ theorem arbeitsrecht_ueberstunden_wahlrecht_und_dienstzettel
    AngG.Arbeitsvertrag.ueberstunden_wahlrecht_ab_10_und_50.2.1,
    AngG.Arbeitsvertrag.ueberstunden_wahlrecht_ab_10_und_50.2.2,
    AngG.Arbeitsvertrag.grundgehalt_nie_nur_verweis d h⟩
+
+/-! ## Straßenverkehr -/
+
+/-- **Frage:** Ich habe den Führerschein seit einem Jahr (Probezeit) und nach einem Glas Wein
+    0,2 Promille. Darf ich noch Auto fahren? Und meine Mutter mit demselben Wert?
+    **Antwort:** In der Probezeit nein: Über 0,1 ‰ ist das ein Verstoß gegen § 4 Abs 7 FSG; geahndet
+    wird das nur mit einer Nachschulung. Die Mutter verletzt mit 0,2 ‰ keinen der Grenzwerte (erst
+    ab 0,5 ‰ § 14 Abs 8 FSG), sofern sie nicht trotzdem beeinträchtigt ist (§ 5 Abs 1 Satz 1 StVO,
+    im Modell ein Parameter). -/
+theorem verkehr_probezeit_0_2_promille :
+    StVO.Alkohol.stufe { probezeit := true } (.blut 20) = .nullKommaEinsUeberschritten ∧
+    StVO.Alkohol.sanktion { probezeit := true } (.blut 20) = .nurNachschulung ∧
+    StVO.Alkohol.stufe {} (.blut 20) = .keinVerstoss ∧
+    StVO.Alkohol.stufe { sonstBeeintraechtigt := true } (.blut 20) = .stvo99Abs1b := by
+  decide
+
+/-- **Frage:** Ich wurde im Ortsgebiet mit 91 km/h gemessen, zum ersten Mal. Ist der Führerschein
+    weg? Und mit 171 km/h auf der Autobahn?
+    **Antwort:** Im Ortsgebiet ja, für einen Monat (41 km/h zu viel: § 7 Abs 3 Z 4 und § 26 Abs 3 Z 1
+    FSG), dazu eine Geldstrafe von 400 bis 6000 Euro (§ 99 Abs 2e StVO). Auf der Autobahn sind 41 km/h
+    zu viel „nur“ § 99 Abs 2d StVO (200 bis 5000 Euro); entzogen wird erst ab mehr als 50 km/h. -/
+theorem verkehr_91_im_ortsgebiet :
+    StVO.Geschwindigkeit.entziehung .ortsgebiet 41 {} = .dauer (.fix 1) ∧
+    StVO.Geschwindigkeit.strafrahmen (StVO.Geschwindigkeit.strafstufe .ortsgebiet 41)
+      = (400, 6000) ∧
+    StVO.Geschwindigkeit.entziehung .autobahn 41 {} = .keineBestimmteTatsache ∧
+    StVO.Geschwindigkeit.strafrahmen (StVO.Geschwindigkeit.strafstufe .autobahn 41)
+      = (200, 5000) :=
+  ⟨by decide, by decide, by decide, by decide⟩
+
+/-- **Frage:** Vier Autos kommen gleichzeitig aus allen vier Richtungen an eine Kreuzung ohne
+    Verkehrszeichen, alle wollen geradeaus. Wer darf zuerst fahren?
+    **Antwort:** Nach der Rechtsregel (§ 19 Abs 1 StVO) niemand: Jedes Auto hat eines von rechts.
+    Hat ein Fahrzeug gegenüber einem anderen Vorrang, hat das andere nie zugleich Vorrang (die Regeln
+    sind widerspruchsfrei); den Zirkel löst erst der Verzicht nach § 19 Abs 8 (Stillstand gilt als
+    Verzicht, OGH RS0074916). -/
+theorem verkehr_vier_autos_kreuzung :
+    StVO.Vorrang.vorrang StVO.Vorrang.auto StVO.Vorrang.auto .vonRechts = .zweites ∧
+    (∀ a b l, StVO.Vorrang.vorrang a b l = .erstes →
+      StVO.Vorrang.vorrang b a l.umgekehrt = .zweites) :=
+  ⟨by decide, StVO.Vorrang.nie_beide⟩
+
+/-- **Frage:** Auf dem Pickerl meines Pkw ist ein Monat gelocht, der zwei Monate vorbei ist. Bin ich
+    zu spät?
+    **Antwort:** Bis 18. Mai 2027 nein: Für Pkw darf die Begutachtung bis zum Ablauf des vierten Monats
+    nach dem gelochten Monat erfolgen (§ 57a Abs 3 KFG). Nach der Fassung ab 19. Mai 2027 ja: Dann
+    gibt es nur noch ein Fenster von vier Monaten **vor** dem Begutachtungsmonat (für 2027 gelten
+    Übergangsregeln, § 132 Abs 37 KFG). Dafür muss ein neuer Pkw erst nach vier Jahren zum ersten
+    Mal hin. -/
+theorem verkehr_pickerl_zwei_monate_ueber :
+    KFG.Begutachtung.fristgerecht .bis18Mai2027 .z3PkwMotorrad 2 = true ∧
+    KFG.Begutachtung.fristgerecht .ab19Mai2027 .z3PkwMotorrad 2 = false ∧
+    KFG.Begutachtung.faelligImJahr .ab19Mai2027 .z3PkwMotorrad 1 = 4 := by
+  decide
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 
