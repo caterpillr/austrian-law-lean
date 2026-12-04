@@ -301,7 +301,7 @@ FRAGEN_GRUPPE = {
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     # AustrianLawLean/Fragen/<Datei>.lean
-    "Bauen": 3, "Datenschutz": 7, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
+    "Bauen": 3, "Datenschutz": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
     "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
     "Nachbarn": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3,

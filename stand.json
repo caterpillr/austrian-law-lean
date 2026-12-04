@@ -7473,7 +7473,8 @@
       "nummer": "32",
       "dokumentnummer": "NOR12063019",
       "dateien": [
-        "AustrianLawLean/AVG/Fristen.lean"
+        "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
       ]
     },
     {
@@ -7484,7 +7485,8 @@
       "dokumentnummer": "NOR40254631",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
       ]
     },
     {
@@ -8744,6 +8746,122 @@
       "dateien": [
         "AustrianLawLean/StPO/Beendigung.lean",
         "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40235793",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean",
+        "AustrianLawLean/WaffG/Vorlaeufig.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40229126",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "SPG",
+      "gesetzesnummer": "10005792",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "NOR40185376",
+      "dateien": [
+        "AustrianLawLean/SPG/Normverdeutlichung.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382b",
+      "dokumentnummer": "NOR40233896",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382c",
+      "dokumentnummer": "NOR40233899",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382d",
+      "dokumentnummer": "NOR40233901",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382e",
+      "dokumentnummer": "NOR40233916",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "382f",
+      "dokumentnummer": "NOR40238965",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40271900",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenverbot.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40271901",
+      "dateien": [
+        "AustrianLawLean/WaffG/Vorlaeufig.lean",
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/Fragen/Gewaltschutz.lean"
       ]
     }
   ],
@@ -10061,6 +10179,46 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SPG §38a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SPG/Betretungsverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SPG §38b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SPG/Normverdeutlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EO §382b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Vorlaeufig.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenverbot.lean"
       ]
     }
   ],

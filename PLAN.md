@@ -376,7 +376,7 @@ nur Neues anlegen.
   Geldbetrag, gemeinnützige Leistungen, Probezeit), Festnahme und Untersuchungshaft (§§ 170, 173, 174,
   175: Haftgründe, Fristen), Einstellung (§§ 190, 191), Rechtsmittelfristen (§§ 284, 294, 466).
   *Lieferung:* Fall 6.5 (Gruppe 6).
-- **AP 29 — Gewaltschutz & Polizei (SPG, EO, WaffG):** Betretungs- und Annäherungsverbot (§ 38a SPG:
+- ~~**AP 29 — Gewaltschutz & Polizei (SPG, EO, WaffG):**~~ Erledigt (`EO/Gewaltschutz.lean`, `Faelle/StreitInDerWohnung.lean`, `Fragen/Gewaltschutz.lean`, `SPG/Betretungsverbot.lean`, `SPG/Normverdeutlichung.lean`, `WaffG/Vorlaeufig.lean`, `WaffG/Waffenverbot.lean`). Offen: Voraussetzungen im Einzelnen (gefährlicher Angriff § 16 SPG, bestimmte Tatsachen, Unzumutbarkeit) sind Parameter; nicht modelliert: Pflichten bei der Anordnung (§ 38a Abs 2 Z 1 bis 5, Abs 4, 6), Aufhebung nach Abs 7 Satz 2, Rechtsschutz (§ 88 SPG), § 382e Abs 3 EO (zusätzliche Befristung), § 382a, § 382g bis § 382i EO, § 391 EO, § 12 Abs 2, 6 und 8 WaffG, § 13 Abs 1 Z 1 und 2, Abs 3. Weitere Gewaltschutzbereiche (§ 107a StGB, § 38 SPG Wegweisung, § 49e SPG, Sicherheitsgebühren) fehlen. *Ursprünglicher Plan:* Betretungs- und Annäherungsverbot (§ 38a SPG:
   Dauer, Verlängerung, Gewaltpräventionsberatung), einstweilige Verfügungen zum Schutz vor Gewalt
   (§§ 382b bis 382e EO), vorläufiges Waffenverbot (§ 13 WaffG), Wegweisung, Meldepflichten.
 - **AP 30 — Urheber-, Bild- und Medienrecht (UrhG, MedienG, ECG):** Werk und Urheber (§§ 1, 10), Dauer
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

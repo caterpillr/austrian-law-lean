@@ -1,0 +1,192 @@
+import AustrianLawLean.SPG.Betretungsverbot
+
+/-!
+# Vorläufiges Waffenverbot (§ 13 WaffG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. WaffG 1996 § 13 (`NOR40271901`),
+Gesetzesnummer 10006016. Das Betretungs- und Annäherungsverbot (§ 38a SPG, `NOR40235793`) steht im
+Modul `SPG.Betretungsverbot`.
+
+Zitate:
+* **§ 13 Abs 1 Satz 1 und 2 WaffG:** „Die Organe der öffentlichen Aufsicht sind bei Gefahr im Verzug
+  ermächtigt, ein vorläufiges Waffenverbot auszusprechen, wenn sie Grund zur Annahme haben, dass der
+  Betroffene durch missbräuchliches Verwenden von Waffen Leben, Gesundheit oder Freiheit von Menschen
+  oder fremdes Eigentum gefährden könnte. Zudem gilt mit Anordnung eines Betretungs- und
+  Annäherungsverbotes gemäß § 38a SPG ein vorläufiges Waffenverbot als ausgesprochen.“
+* **§ 13 Abs 2 WaffG:** „Jene Behörde hat eine Vorprüfung vorzunehmen. Sind die Voraussetzungen für
+  die Erlassung eines Waffenverbotes offensichtlich nicht gegeben, so hat die Behörde das vorläufige
+  Waffenverbot aufzuheben, indem sie den Betroffenen darüber informiert und die allenfalls
+  sichergestellten Gegenstände dem Betroffenen sofort ausfolgt. Andernfalls hat sie das Verfahren zur
+  Erlassung des Verbotes (§ 12) durchzuführen“
+* **§ 13 Abs 4 WaffG:** „Gegen den Betroffenen gilt ab Aussprache des vorläufigen Waffenverbotes oder,
+  sofern die Sicherstellung zu einem früheren Zeitpunkt erfolgte, ab diesem ein mit vier Wochen
+  befristetes vorläufiges Waffenverbot, es sei denn, die Behörde hebt es gemäß Abs. 2 oder 3 früher
+  auf oder die sichergestellten Waffen, Munition oder Urkunden werden von der Behörde vorher
+  ausgefolgt.“
+* **§ 13 Abs 5 WaffG:** „Erfolgt eine Verständigung durch die Staatsanwaltschaft oder die
+  Kriminalpolizei (§ 56a Abs. 2 zweiter Satz) über den Beginn des Ermittlungsverfahrens wegen einer
+  vorsätzlichen gerichtlich strafbaren Handlung gegen Leib und Leben, die sexuelle Integrität und
+  Selbstbestimmung oder nach §§ 99, 105 bis 107c und 109 StGB, die im sozialen Nahraum begangen wurde,
+  ist von den Organen des öffentlichen Sicherheitsdienstes gegenüber dem Betroffenen ein vorläufiges
+  Waffenverbot auszusprechen. Dieses gilt bis zur rechtskräftigen Beendigung des Strafverfahrens, es
+  sei denn, es wird ein Waffenverbot nach § 12 erlassen.“
+* **§ 13 Abs 6 WaffG:** „Erfolgt durch das Gericht eine Verständigung gemäß § 382h Abs. 2 der
+  Exekutionsordnung (EO), RGBl. Nr. 79/1896, über die Erlassung einer einstweiligen Verfügung, ist von
+  den Organen des öffentlichen Sicherheitsdienstes gegenüber dem Betroffenen ein vorläufiges
+  Waffenverbot auszusprechen. Dieses gilt jedenfalls bis zur Aufhebung der einstweiligen Verfügung.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten zehn gesichtet).
+* **VwGH Ra 2023/01/0038** (ECLI:AT:VWGH:2023:RA2023010038.L05): Das mit dem Betretungs- und
+  Annäherungsverbot als ausgesprochen geltende vorläufige Waffenverbot ist „nur eine gesetzliche Folge
+  der Anordnung“ und „keine eigens verfügte und bekämpfbare Maßnahme“; es „teilt zwangsläufig das
+  rechtliche Schicksal des Betretungsverbotes“.
+* **VwGH Ro 2023/01/0009** (ECLI:AT:VWGH:2024:RO2023010009.J07): Auch das in § 13 Abs 1 zweiter Satz
+  WaffG vorgesehene vorläufige Waffenverbot ist von der Zurechnungsfähigkeit des Adressaten im
+  Zeitpunkt der Anordnung nicht abhängig.
+* **VwGH Ra 2023/03/0094** (ECLI:AT:VWGH:2023:RA2023030094.L03), zum Waffenverbot nach § 12 Abs 1
+  WaffG: Ob der Betroffene aktuell eine Waffe besitzt, ist für die Verhängung „nicht entscheidend“;
+  vorausgesetzt wird eine Prognose. Das Modell fragt deshalb nicht nach dem Waffenbesitz.
+
+## Befunde
+
+* **Das Waffenverbot überdauert das Betretungsverbot
+  (`waffenverbot_ueberdauert_betretungsverbot_ohne_antrag`, `betretungsverbot_nie_laenger_als_waffenverbot`):**
+  Wird am Tag der Anordnung nichts sichergestellt und nichts aufgehoben, gilt das vorläufige
+  Waffenverbot (§ 13 Abs 4) vier Wochen ab der Anordnung. Das Betretungs- und Annäherungsverbot endet
+  ohne Antrag auf einstweilige Verfügung schon nach zwei Wochen; mit rechtzeitig mitgeteiltem Antrag und
+  ohne Zurückziehung endet es spätestens zugleich mit dem Waffenverbot, nie danach.
+* **Vier Wochen höchstens (`befristet_hoechstens_vier_wochen_ab_aussprache`):** Das befristete
+  vorläufige Waffenverbot nach Abs 4 dauert höchstens vier Wochen ab der Aussprache; früher beginnt es
+  nur mit einer früheren Sicherstellung (`beginn_nicht_nach_aussprache`).
+* **Drei Ausgangspunkte (`dauer_je_anlass`):** Gefahr im Verzug und Betretungsverbot: vier Wochen;
+  Strafverfahren im sozialen Nahraum: bis zur rechtskräftigen Beendigung des Strafverfahrens;
+  einstweilige Verfügung: jedenfalls bis zu deren Aufhebung.
+
+**Annahme:** Zeiten sind ganze Tage; „vier Wochen“ heißt 28 Tage ab dem Beginn (§ 32 Abs 2 AVG).
+
+## Nicht modelliert
+
+* „Grund zur Annahme“ und „Gefahr im Verzug“ (Parameter), die Sicherstellung und ihre Durchführung
+  (Abs 1 Z 1 und 2, Abs 1a, § 50 SPG), die Bestätigung an den Betroffenen, die Information der Behörde
+  (Abs 2 Satz 1), die Ausfolgung nach Abs 3.
+* Ob das „im sozialen Nahraum“ in Abs 5 für alle drei Gruppen von Delikten gilt: das Modell nimmt als
+  Parameter, ob eine Verständigung über ein Katalogdelikt vorliegt.
+* Das Waffenverbot nach § 12 WaffG (siehe `WaffG.Waffenverbot`), die Verständigung des Gerichts
+  (§ 382h EO), der Rechtsschutz.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.WaffG.Vorlaeufig
+
+open AVG.Fristen
+
+/-- Der Anlass des vorläufigen Waffenverbots. -/
+inductive Anlass where
+  /-- § 13 Abs 1 Satz 1: Gefahr im Verzug, Grund zur Annahme der Gefährdung. -/
+  | gefahrImVerzug
+  /-- § 13 Abs 1 Satz 2: Mit der Anordnung eines Betretungs- und Annäherungsverbots nach § 38a SPG
+      gilt es als ausgesprochen. -/
+  | betretungsverbot
+  /-- § 13 Abs 5: Verständigung über den Beginn des Ermittlungsverfahrens (Katalogdelikt im sozialen
+      Nahraum). -/
+  | strafverfahrenNaheraum
+  /-- § 13 Abs 6: Verständigung des Gerichts über eine einstweilige Verfügung (§ 382h Abs 2 EO). -/
+  | einstweiligeVerfuegung
+  deriving DecidableEq, Repr
+
+/-- Die Dauer des vorläufigen Waffenverbots. -/
+inductive Dauer where
+  /-- Befristet: bis zum Ablauf dieses Tages (Abs 4). -/
+  | bisTag (t : Nat)
+  /-- Bis zur rechtskräftigen Beendigung des Strafverfahrens (Abs 5). -/
+  | bisEndeStrafverfahren
+  /-- Jedenfalls bis zur Aufhebung der einstweiligen Verfügung (Abs 6). -/
+  | bisAufhebungEV
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 4 WaffG: Beginn des befristeten Waffenverbots: die Aussprache oder, wenn die
+    Sicherstellung früher erfolgte, diese. -/
+def beginn (aussprache : Tag) : Option Tag → Nat
+  | none => aussprache
+  | some s => min aussprache s
+
+/-- § 13 Abs 4 WaffG: Ende des mit vier Wochen befristeten Waffenverbots, wenn die Behörde es nicht
+    früher am Tag `aufhebung` aufhebt oder die Gegenstände früher ausfolgt. -/
+def endeBefristet (b : Nat) : Option Tag → Nat
+  | none => b + 28
+  | some t => min t (b + 28)
+
+/-- § 13 Abs 4, 5 und 6 WaffG: Dauer je nach Anlass. Die Dauer nach Abs 4 gilt für Abs 1; Abs 5 und 6
+    nennen eigene Enden. -/
+def dauer (a : Anlass) (b : Nat) (aufhebung : Option Tag) : Dauer :=
+  match a with
+  | .gefahrImVerzug => .bisTag (endeBefristet b aufhebung)
+  | .betretungsverbot => .bisTag (endeBefristet b aufhebung)
+  | .strafverfahrenNaheraum => .bisEndeStrafverfahren
+  | .einstweiligeVerfuegung => .bisAufhebungEV
+
+/-- § 13 Abs 1 Satz 1 WaffG: Die Organe dürfen aussprechen, wenn Gefahr im Verzug ist und sie Grund
+    zur Annahme haben (beide Parameter). -/
+def darfAussprechen (gefahrImVerzug grundZurAnnahme : Bool) : Bool := gefahrImVerzug && grundZurAnnahme
+
+/-- § 13 Abs 2 WaffG: Ergebnis der Vorprüfung durch die Behörde. -/
+inductive Vorpruefung where
+  /-- Voraussetzungen offensichtlich nicht gegeben: aufheben und Gegenstände ausfolgen. -/
+  | aufheben
+  /-- Andernfalls: Verfahren zur Erlassung des Waffenverbots nach § 12. -/
+  | verfahrenNach12
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 2 WaffG. -/
+def vorpruefung (offensichtlichNichtGegeben : Bool) : Vorpruefung :=
+  if offensichtlichNichtGegeben then .aufheben else .verfahrenNach12
+
+/-- Beispiele: jede Dauer, jeder Anlass und jede Vorprüfung kommt vor. -/
+example :
+    dauer .gefahrImVerzug 10 none = .bisTag 38 ∧ dauer .betretungsverbot 10 (some 20) = .bisTag 20 ∧
+    dauer .betretungsverbot 10 (some 50) = .bisTag 38 ∧
+    dauer .strafverfahrenNaheraum 10 none = .bisEndeStrafverfahren ∧
+    dauer .einstweiligeVerfuegung 10 none = .bisAufhebungEV ∧
+    beginn 10 none = 10 ∧ beginn 10 (some 8) = 8 ∧ beginn 10 (some 12) = 10 ∧
+    darfAussprechen true true = true ∧ darfAussprechen true false = false ∧
+    darfAussprechen false true = false ∧
+    vorpruefung true = .aufheben ∧ vorpruefung false = .verfahrenNach12 := by
+  decide
+
+/-- Befund: Das befristete Waffenverbot dauert höchstens vier Wochen ab der Aussprache. -/
+theorem befristet_hoechstens_vier_wochen_ab_aussprache (aus : Nat) (s auf : Option Tag) :
+    endeBefristet (beginn aus s) auf ≤ aus + 28 := by
+  cases s <;> cases auf <;> simp [endeBefristet, beginn] <;> omega
+
+/-- Befund: Der Beginn liegt nie nach der Aussprache. -/
+theorem beginn_nicht_nach_aussprache (aus : Nat) (s : Option Tag) : beginn aus s ≤ aus := by
+  cases s <;> simp [beginn] <;> omega
+
+/-- Befund: Wird am Tag der Anordnung nichts sichergestellt und nicht aufgehoben, endet das
+    Betretungs- und Annäherungsverbot mit rechtzeitig mitgeteiltem Antrag auf einstweilige
+    Verfügung (ohne Zurückziehung) nie nach dem vorläufigen Waffenverbot. -/
+theorem betretungsverbot_nie_laenger_als_waffenverbot (a info z : Nat) :
+    SPG.Betretungsverbot.ende a (.antrag info z) ≤ endeBefristet (beginn a none) none := by
+  have h := SPG.Betretungsverbot.ende_hoechstens_vier_wochen a info z
+  simpa [endeBefristet, beginn] using h
+
+/-- Befund: Ohne Antrag auf einstweilige Verfügung endet das Betretungs- und Annäherungsverbot nach
+    zwei Wochen, das vorläufige Waffenverbot gilt aber vier Wochen: es überdauert das
+    Betretungsverbot um zwei Wochen. -/
+theorem waffenverbot_ueberdauert_betretungsverbot_ohne_antrag (a : Nat) :
+    SPG.Betretungsverbot.ende a .keinAntrag + 14 = endeBefristet (beginn a none) none := by
+  simp [SPG.Betretungsverbot.ende, endeBefristet, beginn]
+
+/-- Befund: Dauer je Anlass für ein konkretes Beispiel (Anordnung am Tag 10). -/
+theorem dauer_je_anlass :
+    dauer .betretungsverbot 10 none = .bisTag 38 ∧
+    dauer .strafverfahrenNaheraum 10 none ≠ .bisTag 38 ∧
+    dauer .einstweiligeVerfuegung 10 none ≠ .bisTag 38 := by
+  decide
+
+end AustrianLawLean.WaffG.Vorlaeufig
