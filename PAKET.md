@@ -164,6 +164,18 @@ die Fragen.
 * Niemals `-/` in einem Kommentar oder Docstring (etwa „EU-/EWR-“), es beendet den Kommentar.
 * Deutsche Bezeichner ohne Umlaute (`ae`, `oe`, `ue`, `ss`).
 
+## Häufige Fehler aus früheren Paketen
+
+* **Satz und Docstring sagen Verschiedenes.** Ein grüner Beweis sichert nur die Lean-Aussage. Lies
+  jede Ungleichung in Worten nach („aufgeteilt ≤ ganz“ heißt „Aufteilen ist nie teurer“) und prüfe sie
+  mit einem Zahlenbeispiel in beide Richtungen. Rundung (`/`) wirkt oft anders, als man denkt.
+* **Alltagswort statt Fachbegriff.** „Schuljahr“ und „Unterrichtsjahr“ liegen zwei Monate auseinander.
+  Fragen und Befunde verwenden die Begriffe des Gesetzes.
+* **Befund übertreibt.** Der `befund` für die Startseite darf nur sagen, was ein Satz beweist; die
+  Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
+* **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab;
+  oft hat der VwGH oder OGH die Frage schon entschieden.
+
 ## Abschlussbericht an den Hauptagenten
 
 Höchstens 15 Zeilen: angelegte Dateien, Zahl der Bestimmungen, wichtigste Sätze, Befunde, Ergebnis
