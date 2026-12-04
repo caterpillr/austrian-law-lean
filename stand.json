@@ -1885,6 +1885,137 @@
         "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
         "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "752",
+      "dokumentnummer": "NOR40193075",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "753",
+      "dokumentnummer": "NOR40173047",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "754",
+      "dokumentnummer": "NOR40173048",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "755",
+      "dokumentnummer": "NOR40173049",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "781",
+      "dokumentnummer": "NOR40172995",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "782",
+      "dokumentnummer": "NOR40172996",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "783",
+      "dokumentnummer": "NOR40172997",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "784",
+      "dokumentnummer": "NOR40172998",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "785",
+      "dokumentnummer": "NOR40172999",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "787",
+      "dokumentnummer": "NOR40173001",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "788",
+      "dokumentnummer": "NOR40173002",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "789",
+      "dokumentnummer": "NOR40173003",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2155,6 +2286,33 @@
       "dateien": [
         "AustrianLawLean/ABGB/Erbunwuerdigkeit.lean",
         "AustrianLawLean/Faelle/GroberUndankUndEnterbung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §782",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §783",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §788",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
       ],
       "gesichtet": []
     }

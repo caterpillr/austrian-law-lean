@@ -114,8 +114,12 @@ außerordentliche Erbrecht des Lebensgefährten (§ 748 ABGB) exakt in Brüchen 
 Im sechsten Fall prallen **„grober Undank“ (§§ 948, 949 ABGB)**, **Erbunwürdigkeit (§§ 539–542)**,
 **Enterbung (§§ 770–773)** und **Familiendiebstahl (§ 166 StGB, OGH RS0134679)** aufeinander — samt
 Eintrittsrecht der Enkel (§ 542), Rücktritt vom Versuch (OGH RS0133137) und Asymmetrie der Verzeihung
-(§ 773 Abs 1 vs. Abs 2). Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen
-abhängt, und Aussagen über alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
+(§ 773 Abs 1 vs. Abs 2). Im siebten Fall geht es um eine **100 000-€-Schenkung an einen von zwei Söhnen**
+`N` Jahre vor dem Tod (§§ 752–755, 781–789 ABGB): unbefristete Hinzurechnung bei Kindern (§ 783),
+VPI-Aufwertung (§ 788), 2-Jahres-Frist bei Dritten samt Fruchtgenuss-Wende (OGH RS0133711) und
+Geschenknehmerhaftung bei Überempfang (§ 789 vs. § 755 Abs 2). Bewiesen wird nicht nur die Lösung,
+sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
+der Seite [Fälle](faelle.html).
 
 ## Dokumentenprüfungen
 
