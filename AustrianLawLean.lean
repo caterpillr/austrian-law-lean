@@ -92,3 +92,11 @@ import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.APflG.Ausbildungspflicht
+import AustrianLawLean.Faelle.ZweiFuenfer
+import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.SchUG.Aufsteigen
+import AustrianLawLean.SchUG.Fernbleiben
+import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.SchZG.Schuljahr

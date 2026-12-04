@@ -1,0 +1,498 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+
+/-!
+# Allgemeine Schulpflicht: Beginn, Dauer, Fernbleiben, häuslicher Unterricht, Strafen (SchPflG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (CC BY 4.0). Schulpflichtgesetz 1985 (Gesetzesnummer
+10009576): § 1 (`NOR12121399`), § 2 (`NOR40197105`), § 3 (`NOR12121401`), § 5 (`NOR40212186`), § 9
+(`NOR40197109`), § 11 (`NOR40252108`), § 24 (`NOR40273740`, ab 1. September 2026; die Fassung davor ist
+`NOR40264651`), § 25 (`NOR40203802`).
+
+Zitate:
+* **§ 1 Abs 1 SchPflG:** „Für alle Kinder, die sich in Österreich dauernd aufhalten, besteht allgemeine
+  Schulpflicht nach Maßgabe dieses Abschnittes.“
+* **§ 2 Abs 1 SchPflG:** „Die allgemeine Schulpflicht beginnt mit dem auf die Vollendung des sechsten
+  Lebensjahres folgenden 1. September.“
+* **§ 2 Abs 2 Satz 1 SchPflG:** „Wenn die Geburt des Kindes vor dem gemäß dem Mutter-Kind-Pass als Tag
+  der Geburt festgestellten Tag erfolgte, dann tritt für die Bestimmung des Beginns der allgemeinen
+  Schulpflicht auf Wunsch der Erziehungsberechtigten dieser Tag an die Stelle des Tages der Geburt.“
+* **§ 3 SchPflG:** „Die allgemeine Schulpflicht dauert neun Schuljahre.“
+* **§ 5 Abs 1 SchPflG:** „Die allgemeine Schulpflicht ist durch den Besuch von allgemein bildenden
+  Pflichtschulen sowie von mittleren oder höheren Schulen (einschließlich der land- und
+  forstwirtschaftlichen Fachschulen und der höheren land- und forstwirtschaftlichen Lehranstalten) zu
+  erfüllen.“
+* **§ 9 Abs 2 SchPflG:** „Ein Fernbleiben von der Schule ist während der Schulzeit nur im Falle
+  gerechtfertigter Verhinderung des Schülers zulässig.“
+* **§ 9 Abs 3 SchPflG:** „Als Rechtfertigungsgründe für die Verhinderung gelten insbesondere: 1.
+  Erkrankung des Schülers, 2. mit der Gefahr der Übertragung verbundene Erkrankungen von Hausangehörigen
+  des Schülers, 3. Erkrankung der Eltern oder anderer Angehöriger, wenn sie der Hilfe des Schülers
+  bedürfen, 4. außergewöhnliche Ereignisse im Leben des Schülers, in der Familie oder im Hauswesen des
+  Schülers, 5. Ungangbarkeit des Schulweges oder schlechte Witterung, wenn die Gesundheit des Schülers
+  dadurch gefährdet ist.“
+* **§ 9 Abs 4 SchPflG:** „Die Verwendung von Schülern zu häuslichen, landwirtschaftlichen, gewerblichen
+  oder sonstigen Arbeiten sowie die Mitnahme von Schülern auf die Wanderschaft durch Personen, die eine
+  Wanderbeschäftigung ausüben, ist nicht als Rechtfertigungsgrund für eine Verhinderung anzusehen.“
+* **§ 9 Abs 6 SchPflG:** „Im übrigen kann die Erlaubnis zum Fernbleiben aus begründetem Anlaß für
+  einzelne Stunden bis zu einem Tag der Klassenlehrer (Klassenvorstand) und für mehrere Tage bis zu einer
+  Woche der Schulleiter erteilen. Die Entscheidung des Klassenlehrers (Klassenvorstandes) bzw. des
+  Schulleiters ist durch Widerspruch nicht anfechtbar. Für die Erlaubnis zu längerem Fernbleiben ist die
+  zuständige Schulbehörde, für die allgemeinbildenden Praxisschulen gemäß § 33a Abs. 1 des
+  Schulorganisationsgesetzes, BGBl. Nr. 242/1962, in der jeweils geltenden Fassung, jedoch die
+  Bildungsdirektion zuständig.“
+* **§ 11 Abs 2 SchPflG:** „Die allgemeine Schulpflicht kann ferner durch die Teilnahme an häuslichem
+  Unterricht erfüllt werden, sofern der Unterricht jenem an einer im § 5 genannten Schule – ausgenommen
+  die Polytechnische Schule – mindestens gleichwertig ist.“
+* **§ 11 Abs 2a Satz 1 SchPflG:** „Die Abs. 1 und 2 gelten nicht für Schülerinnen und Schüler, die eine
+  Deutschförderklasse gemäß § 8h Abs. 2 oder einen Deutschförderkurs gemäß § 8h Abs. 3 des
+  Schulorganisationsgesetzes zu besuchen haben.“
+* **§ 11 Abs 3 Satz 1 und 2 Z 1 SchPflG:** „Die Eltern oder sonstigen Erziehungsberechtigten haben die
+  Teilnahme ihres Kindes an einem im Abs. 1 oder 2 genannten Unterricht der Bildungsdirektion
+  anzuzeigen. Die Anzeige hat 1. jeweils bis eine Woche nach dem Ende des vorhergehenden
+  Unterrichtsjahres zu erfolgen […]“
+* **§ 11 Abs 4 SchPflG** (Auszug): „Der zureichende Erfolg eines im Abs. 1 oder 2 genannten Unterrichtes
+  ist jährlich zwischen dem 1. Juni und dem Ende des Unterrichtsjahres durch eine Prüfung an einer in § 5
+  genannten entsprechenden Schule nachzuweisen […] Bei Teilnahme am häuslichen Unterricht gemäß Abs. 2
+  hat ein Reflexionsgespräch über den Leistungsstand bis spätestens zwei Wochen nach Ende der
+  Semesterferien stattzufinden […]“
+* **§ 11 Abs 6 SchPflG:** „Die Bildungsdirektion hat die Teilnahme an einem solchen Unterricht zu
+  untersagen und anzuordnen, dass das Kind seine Schulpflicht im Sinne des § 5 zu erfüllen hat, wenn 1.
+  mit überwiegender Wahrscheinlichkeit anzunehmen ist, dass die im Abs. 1 oder 2 geforderte
+  Gleichwertigkeit des Unterrichtes nicht gegeben ist, oder 2. gemäß Abs. 2a eine öffentliche Schule
+  oder eine mit dem Öffentlichkeitsrecht ausgestattete Schule mit gesetzlich geregelter
+  Schulartbezeichnung zu besuchen ist, oder 3. das Reflexionsgespräch gemäß Abs. 4 nicht durchgeführt
+  wurde, oder 4. eine Prüfung aufgrund der Bestimmung gemäß § 42 Abs. 6 letzter Satz des
+  Schulunterrichtsgesetzes vor dem Ende des Unterrichtsjahres, für welche der häusliche Unterricht
+  angezeigt wurde, nicht möglich ist, oder 5. Umstände hervortreten, aufgrund welcher mit überwiegender
+  Wahrscheinlichkeit anzunehmen ist, dass die Teilnahme am häuslichen Unterricht gemäß Abs. 2 dem Besuch
+  einer öffentlichen Schule nicht mindestens gleichwertig ist, oder 6. der Nachweis des zureichenden
+  Erfolges vor dem Ende des Unterrichtsjahres nicht erbracht wurde.“
+* **§ 24 Abs 1 Satz 1 und 2 SchPflG:** „Die Eltern oder sonstigen Erziehungsberechtigten sind verpflichtet,
+  für die Erfüllung der Schulpflicht, insbesondere für den regelmäßigen Schulbesuch und die Einhaltung
+  der Schulordnung durch den Schüler bzw. in den Fällen der §§ 11, 13 und 22 Abs. 4 für die Ablegung der
+  dort vorgesehenen Prüfungen zu sorgen. Minderjährige Schulpflichtige treten, sofern sie das 14.
+  Lebensjahr vollendet haben, hinsichtlich dieser Pflichten neben die Eltern oder sonstigen
+  Erziehungsberechtigten.“
+* **§ 24 Abs 4 SchPflG** (ab 1. September 2026): „Die Nichterfüllung der in den Abs. 1 bis 3 angeführten
+  Pflichten stellt eine Verwaltungsübertretung dar, die nach Setzung geeigneter Maßnahmen gemäß § 25
+  Abs. 2 und je nach Schwere der Pflichtverletzung, jedenfalls aber bei ungerechtfertigtem Fernbleiben
+  der Schülerin oder des Schülers vom Unterricht an jeweils mehr als drei aufeinander- oder nicht
+  aufeinanderfolgenden Schultagen der neunjährigen allgemeinen Schulpflicht, bei der
+  Bezirksverwaltungsbehörde zur Anzeige zu bringen ist und von dieser jeweils mit einer Geldstrafe von
+  150 € bis zu 800 €, im Fall der Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu zwei Wochen zu
+  bestrafen ist.“ Bis 31. August 2026 lautete der Strafrahmen „110 € bis zu 440 €“.
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine eigene; das Modell setzt nur den Wortlaut um.
+
+## Befunde
+
+* **Neun Schuljahre, 15 bis 16 Jahre (`schulpflichtig_alter`):** Wer am Stichtag schulpflichtig ist, hat
+  das 6. Lebensjahr vollendet und noch nicht das 16. (Vollendung nach § 903 ABGB mit Beginn des
+  Geburtstags, Annahme siehe unten). Ein Kind, das am 1. September 6 wird, beginnt erst ein Jahr später
+  (`beginn_stichtag_september`), eines, das am 31. August 6 wird, im selben Jahr.
+* **Urlaub ist kein Rechtfertigungsgrund (`urlaub_braucht_erlaubnis`):** Ohne Verhinderung nach § 9
+  Abs 3 ist ein Fernbleiben nur mit Erlaubnis zulässig. Für eine Woche vor den Ferien braucht es die
+  Erlaubnis des Schulleiters (`woche_vor_den_ferien`); der Klassenvorstand allein reicht nur für einen
+  Tag (`schulleiter_vor_klassenvorstand`). Ob ein „begründeter Anlass“ vorliegt, entscheidet das
+  Organ; die Entscheidung ist durch Widerspruch nicht anfechtbar.
+* **Arbeit im Haushalt rechtfertigt nie (`arbeit_rechtfertigt_nie`)** (§ 9 Abs 4).
+* **Häuslicher Unterricht (`haeuslich_lage`, `jeder_untersagungsgrund_wirkt`):** Jeder der sechs
+  Gründe des § 11 Abs 6 führt für sich zur Untersagung. Eine zu späte oder fehlende Anzeige steht nicht
+  in dieser Liste (`anzeige_fehlt_ist_kein_untersagungsgrund`).
+* **Strafrahmen 2026 (`strafrahmen_erhoeht`):** Seit 1. September 2026 150 bis 800 Euro statt 110 bis 440
+  Euro. Die Anzeige bei der Bezirksverwaltungsbehörde ist erst nach geeigneten Maßnahmen nach § 25 Abs 2
+  vorgesehen; bei mehr als drei ungerechtfertigten Schultagen ist sie jedenfalls zu erstatten
+  (`anzeige_beispiele`).
+
+**Annahmen:** (1) Ein Schuljahr rechnet das Modell von 1. September bis 31. August; der echte Beginn ist
+nach § 2 Abs 1 SchZG der erste bzw. zweite Montag im September (Hauptferien gehören zum Schuljahr). (2)
+„Vollendung“ des sechsten Lebensjahres heißt mit Beginn des Geburtstags (§ 903 Satz 1 ABGB, siehe
+`Grundlagen/Lebensalter.lean`); „folgenden“ 1. September heißt strikt danach. (3) „Bis zu einer Woche“
+sind fünf Schultage. (4) Der Wunsch nach § 2 Abs 2 ist als Eingabe `some Tag` modelliert.
+
+## Nicht modelliert
+
+* Dauernder Aufenthalt (§ 1 Abs 1), Vorzeitiger Schuleintritt, Schulreife, Zurückstellung (§ 7), die
+  Pflichtschulsprengel (§ 5 ff), Berufsschulpflicht (§§ 20 ff), Schulbesuch in Privatschulen (§ 11 Abs 1)
+  und Externistenprüfung.
+* Ob Gleichwertigkeit „mit überwiegender Wahrscheinlichkeit“ fehlt (§ 11 Abs 6 Z 1 und 5): Parameter.
+  Auch Kindeswohlgefährdung (§ 11 Abs 6 Satz 2), Reflexionsgespräch und Prüfung selbst.
+* Die Rechtsfolgen der fehlenden Anzeige, die Prüfung der Strafbarkeit (Verschulden, Strafbemessung
+  nach VStG) und die Maßnahmen nach § 25 SchPflG im Einzelnen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.SchPflG.Schulpflicht
+
+open AustrianLawLean.Grundlagen
+
+/-! ## Beginn und Dauer (§§ 2, 3) -/
+
+/-- § 2 Abs 1: Beginn der Schulpflicht, der auf die Vollendung des sechsten Lebensjahres folgende
+    1. September. Fällt der sechste Geburtstag (Monat und Tag wie die Geburt, nur sechs Jahre später)
+    in einen Monat bis August, ist es der 1. September dieses Jahres, sonst der des Folgejahres. Wer am
+    1. September geboren ist, vollendet am 1. September das sechste Lebensjahr; der „folgende“ 1.
+    September ist dann der des nächsten Jahres. -/
+def beginn (geb : Datum) : Datum :=
+  if geb.monat ≤ 8 then ⟨geb.jahr + 6, 9, 1⟩ else ⟨geb.jahr + 7, 9, 1⟩
+
+/-- § 2 Abs 2: Auf Wunsch der Erziehungsberechtigten tritt der im Mutter-Kind-Pass festgestellte
+    Geburtstermin an die Stelle des Geburtstags, wenn das Kind davor geboren wurde. `mkpTag = none`
+    heißt: kein Wunsch oder kein früherer Geburtstag als der Termin. -/
+def beginnMitMKP (geb : Datum) (mkpTag : Option Datum) : Datum :=
+  match mkpTag with
+  | some t => if Datum.lt geb t then beginn t else beginn geb
+  | none => beginn geb
+
+/-- § 3 mit § 2: Die Schulpflicht dauert neun Schuljahre; ihr Ende ist der 1. September nach dem
+    neunten Schuljahr (Annahme: Schuljahr von 1. September bis 31. August). -/
+def ende (geb : Datum) : Datum :=
+  ⟨(beginn geb).jahr + 9, 9, 1⟩
+
+/-- § 1 Abs 1, §§ 2, 3: Ist ein Kind mit Geburtstag `geb` am `stichtag` allgemein schulpflichtig
+    (dauernder Aufenthalt in Österreich vorausgesetzt)? -/
+def schulpflichtig (geb stichtag : Datum) : Bool :=
+  Datum.le (beginn geb) stichtag && Datum.lt stichtag (ende geb)
+
+/-- § 3: Die Schulpflicht umfasst genau neun Schuljahre. -/
+theorem ende_neun_jahre (geb : Datum) : (ende geb).jahr = (beginn geb).jahr + 9 := rfl
+
+/-- Der Beginn ist immer ein 1. September. -/
+theorem beginn_ist_erster_september (geb : Datum) :
+    (beginn geb).monat = 9 ∧ (beginn geb).tag = 1 := by
+  unfold beginn
+  split <;> simp
+
+/-- Hilfssatz: Jeder Monat eines gültigen Datums hat mindestens einen Tag. -/
+private theorem tage_pos (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) : 1 ≤ Datum.tageImMonat j m := by
+  have : m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨
+      m = 12 := by omega
+  rcases this with h | h | h | h | h | h | h | h | h | h | h | h <;> subst h <;>
+    simp [Datum.tageImMonat] <;> split <;> omega
+
+/-- Aus einem gültigen Datum folgen Monat 1 bis 12 und Tag mindestens 1. -/
+private theorem gueltig_schranken (geb : Datum) (hg : geb.gueltig = true) :
+    1 ≤ geb.monat ∧ geb.monat ≤ 12 ∧ 1 ≤ geb.tag := by
+  unfold Datum.gueltig at hg
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hg
+  omega
+
+/-- Befund: Der Beginn ist der erste 1. September, der nach dem sechsten Geburtstag liegt (für ein
+    gültiges Geburtsdatum). -/
+theorem beginn_charakterisierung (geb : Datum) (hg : geb.gueltig = true) :
+    Datum.lt (Datum.geburtstag geb 6) (beginn geb) = true ∧
+    ∀ j : Nat, Datum.lt (Datum.geburtstag geb 6) ⟨j, 9, 1⟩ = true → (beginn geb).jahr ≤ j := by
+  obtain ⟨m1, m2, t1⟩ := gueltig_schranken geb hg
+  have hp := tage_pos (geb.jahr + 6) geb.monat m1 m2
+  constructor
+  · unfold Datum.lt Datum.geburtstag beginn
+    by_cases hm : geb.monat ≤ 8
+    · simp only [hm, ite_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, true_and]
+      omega
+    · simp only [hm, ite_false, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+      omega
+  · intro j h
+    unfold Datum.lt Datum.geburtstag at h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    unfold beginn
+    by_cases hm : geb.monat ≤ 8
+    · simp only [hm, ite_true]
+      omega
+    · simp only [hm, ite_false]
+      omega
+
+/-- Befund: Wer schulpflichtig ist, hat das 6. Lebensjahr vollendet und das 16. noch nicht (für ein
+    gültiges Geburtsdatum). -/
+theorem schulpflichtig_alter (geb stichtag : Datum) (hg : geb.gueltig = true)
+    (h : schulpflichtig geb stichtag = true) :
+    Datum.vollendetAmAnfang geb stichtag 6 = true ∧
+    Datum.vollendetAmAnfang geb stichtag 16 = false := by
+  obtain ⟨m1, m2, t1⟩ := gueltig_schranken geb hg
+  have hp := tage_pos (geb.jahr + 16) geb.monat m1 m2
+  have hp6 := tage_pos (geb.jahr + 6) geb.monat m1 m2
+  unfold schulpflichtig ende beginn Datum.le Datum.lt at h
+  unfold Datum.vollendetAmAnfang Datum.geburtstag Datum.le
+  by_cases hm : geb.monat ≤ 8
+  · simp only [hm, ite_true, Bool.and_eq_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.eq_false_iff, ne_eq]
+    constructor <;> omega
+  · simp only [hm, ite_false, Bool.and_eq_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.eq_false_iff, ne_eq]
+    constructor <;> omega
+
+example : schulpflichtig ⟨2019, 5, 10⟩ ⟨2026, 12, 4⟩ = true := by decide
+
+/-- Ein Kind, das am 31. August 2019 geboren ist, beginnt im September 2025; eines vom 1. September 2019
+    erst im September 2026. Die Schulpflicht endet nach neun Jahren. -/
+theorem beginn_stichtag_september :
+    beginn ⟨2019, 8, 31⟩ = ⟨2025, 9, 1⟩ ∧ beginn ⟨2019, 9, 1⟩ = ⟨2026, 9, 1⟩ ∧
+    ende ⟨2019, 8, 31⟩ = ⟨2034, 9, 1⟩ ∧
+    schulpflichtig ⟨2019, 9, 1⟩ ⟨2025, 12, 4⟩ = false ∧
+    schulpflichtig ⟨2019, 8, 31⟩ ⟨2025, 12, 4⟩ = true ∧
+    schulpflichtig ⟨2011, 3, 15⟩ ⟨2026, 10, 1⟩ = false ∧
+    schulpflichtig ⟨2011, 3, 15⟩ ⟨2026, 8, 31⟩ = true := by
+  decide
+
+/-- Beispiel zu § 2 Abs 2: Ein Kind, am 20. August 2019 geboren, hätte Geburtstermin 5. September 2019
+    gehabt. Auf Wunsch beginnt die Schulpflicht erst 2026 statt 2025. -/
+example : beginn ⟨2019, 8, 20⟩ = ⟨2025, 9, 1⟩ ∧
+    beginnMitMKP ⟨2019, 8, 20⟩ (some ⟨2019, 9, 5⟩) = ⟨2026, 9, 1⟩ ∧
+    beginnMitMKP ⟨2019, 8, 20⟩ none = ⟨2025, 9, 1⟩ := by
+  decide
+
+/-! ## Fernbleiben (§ 9) -/
+
+/-- Gründe für ein Fernbleiben nach § 9 Abs 3 und 4. -/
+inductive Verhinderung where
+  /-- Abs 3 Z 1: Erkrankung des Schülers. -/
+  | erkrankung
+  /-- Abs 3 Z 2: ansteckende Erkrankung von Hausangehörigen. -/
+  | ansteckendeKrankheitHausangehoeriger
+  /-- Abs 3 Z 3: Erkrankung der Eltern oder Angehöriger, die der Hilfe des Schülers bedürfen. -/
+  | erkrankungAngehoerigerHilfe
+  /-- Abs 3 Z 4: außergewöhnliche Ereignisse im Leben des Schülers, in der Familie oder im Hauswesen. -/
+  | aussergewoehnlichesEreignis
+  /-- Abs 3 Z 5: Ungangbarkeit des Schulweges oder schlechte Witterung bei Gesundheitsgefahr. -/
+  | schulwegOderWitterung
+  /-- Abs 4: Verwendung zu häuslichen, landwirtschaftlichen, gewerblichen oder sonstigen Arbeiten. -/
+  | arbeit
+  /-- Ein anderer Grund. Die Liste des Abs 3 ist nicht abschließend („insbesondere“); ob er
+      rechtfertigt, ist ein Parameter (`anerkannt`). -/
+  | sonstiger (anerkannt : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 3 und 4: Rechtfertigt der Grund das Fernbleiben? -/
+def Verhinderung.rechtfertigt : Verhinderung → Bool
+  | .arbeit => false
+  | .sonstiger a => a
+  | _ => true
+
+/-- Die Organe, die ein Fernbleiben erlauben können (§ 9 Abs 6). -/
+inductive Organ where
+  | klassenvorstand
+  | schulleiter
+  | schulbehoerde
+  deriving DecidableEq, Repr
+
+/-- Rang der Zuständigkeit: Je höher, desto weiter reicht die Erlaubnis. -/
+def Organ.rang : Organ → Nat
+  | .klassenvorstand => 0
+  | .schulleiter => 1
+  | .schulbehoerde => 2
+
+/-- § 9 Abs 6: Das mindestens erforderliche Organ für ein Fernbleiben von `schultage` Schultagen:
+    bis zu einem Tag der Klassenvorstand, bis zu einer Woche (Annahme: fünf Schultage) der
+    Schulleiter, darüber die Schulbehörde. -/
+def erforderlichesOrgan (schultage : Nat) : Organ :=
+  if schultage ≤ 1 then .klassenvorstand
+  else if schultage ≤ 5 then .schulleiter
+  else .schulbehoerde
+
+/-- Ein Fernbleiben vom Unterricht. -/
+structure Fernbleiben where
+  /-- Dauer in Schultagen. -/
+  schultage : Nat
+  /-- Der geltend gemachte Verhinderungsgrund, falls einer vorliegt (Abs 3). -/
+  verhinderung : Option Verhinderung := none
+  /-- Das Organ, das die Erlaubnis erteilt hat (Abs 6), falls eine erteilt wurde. Dass ein „begründeter
+      Anlass“ vorliegt, hat das Organ nach seinem Ermessen entschieden. -/
+  erlaubnis : Option Organ := none
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 2: Ein Fernbleiben ist zulässig bei gerechtfertigter Verhinderung (Abs 3, 4) oder mit
+    Erlaubnis des dafür zuständigen Organs (Abs 6), das mindestens so hoch stehen muss wie das nach
+    der Dauer erforderliche. -/
+def zulaessig (f : Fernbleiben) : Bool :=
+  (match f.verhinderung with
+    | some v => v.rechtfertigt
+    | none => false) ||
+  (match f.erlaubnis with
+    | some o => decide ((erforderlichesOrgan f.schultage).rang ≤ o.rang)
+    | none => false)
+
+/-- Befund: Ohne Verhinderungsgrund und ohne Erlaubnis ist ein Fernbleiben (etwa Urlaub) nie zulässig. -/
+theorem urlaub_braucht_erlaubnis (f : Fernbleiben) (hv : f.verhinderung = none)
+    (he : f.erlaubnis = none) : zulaessig f = false := by
+  simp [zulaessig, hv, he]
+
+/-- Befund (§ 9 Abs 4): Arbeit im Haushalt oder Betrieb rechtfertigt nie; zulässig wird das Fernbleiben
+    dann nur durch eine Erlaubnis. -/
+theorem arbeit_rechtfertigt_nie (f : Fernbleiben) (hv : f.verhinderung = some .arbeit)
+    (he : f.erlaubnis = none) : zulaessig f = false := by
+  simp [zulaessig, hv, he, Verhinderung.rechtfertigt]
+
+/-- Befund: Was der Klassenvorstand erlauben darf, darf auch der Schulleiter. -/
+theorem schulleiter_vor_klassenvorstand (f : Fernbleiben)
+    (h : f.erlaubnis = some .klassenvorstand) (hz : zulaessig f = true) :
+    zulaessig { f with erlaubnis := some .schulleiter } = true := by
+  simp only [zulaessig, h, Bool.or_eq_true, decide_eq_true_eq] at hz ⊢
+  rcases hz with hz | hz
+  · exact Or.inl hz
+  · right
+    generalize erforderlichesOrgan f.schultage = o at hz ⊢
+    cases o <;> simp [Organ.rang] at hz ⊢
+
+/-- Beispiele für alle Ausgänge: Krankheit ist ohne Erlaubnis zulässig, Arbeit nicht; eine Woche
+    Urlaub vor den Ferien nur mit Erlaubnis des Schulleiters, nicht mit der des Klassenvorstands; zwei
+    Wochen nur mit der Schulbehörde. -/
+theorem woche_vor_den_ferien :
+    zulaessig { schultage := 3, verhinderung := some .erkrankung } = true ∧
+    zulaessig { schultage := 1, verhinderung := some .arbeit } = false ∧
+    zulaessig { schultage := 5 } = false ∧
+    zulaessig { schultage := 5, erlaubnis := some .klassenvorstand } = false ∧
+    zulaessig { schultage := 5, erlaubnis := some .schulleiter } = true ∧
+    zulaessig { schultage := 10, erlaubnis := some .schulleiter } = false ∧
+    zulaessig { schultage := 10, erlaubnis := some .schulbehoerde } = true ∧
+    zulaessig { schultage := 1, verhinderung := some (.sonstiger true) } = true ∧
+    zulaessig { schultage := 1, verhinderung := some (.sonstiger false) } = false := by
+  decide
+
+/-! ## Häuslicher Unterricht (§ 11) -/
+
+/-- Sachverhalt zu häuslichem Unterricht nach § 11 Abs 2 bis 6. -/
+structure Haeuslich where
+  /-- Tage nach Ende des vorhergehenden Unterrichtsjahres, an denen die Teilnahme angezeigt wurde;
+      `none` heißt nicht angezeigt (Abs 3). -/
+  anzeigeTage : Option Nat := none
+  /-- Abs 6 Z 1 und 5: Es ist mit überwiegender Wahrscheinlichkeit anzunehmen, dass der Unterricht
+      nicht gleichwertig ist (Parameter, Beurteilung der Bildungsdirektion). -/
+  gleichwertigkeitUnwahrscheinlich : Bool := false
+  /-- Abs 6 Z 2 mit Abs 2a: Das Kind hat eine Deutschförderklasse oder einen Deutschförderkurs zu
+      besuchen. -/
+  deutschfoerderung : Bool := false
+  /-- Abs 6 Z 3: Das Reflexionsgespräch nach Abs 4 wurde nicht durchgeführt. -/
+  reflexionsgespraechVersaeumt : Bool := false
+  /-- Abs 6 Z 4: Die Prüfung ist vor dem Ende des Unterrichtsjahres nicht möglich. -/
+  pruefungVorJahresendeUnmoeglich : Bool := false
+  /-- Abs 6 Z 6: Der Nachweis des zureichenden Erfolges wurde vor dem Ende des Unterrichtsjahres
+      nicht erbracht (Abs 4, Prüfung zwischen 1. Juni und Jahresende). -/
+  nachweisFehlt : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Die Lage eines Kindes im häuslichen Unterricht. -/
+inductive Lage where
+  /-- Abs 2: Die Schulpflicht wird durch den häuslichen Unterricht erfüllt. -/
+  | erfuellt
+  /-- Abs 6: Die Bildungsdirektion hat den häuslichen Unterricht zu untersagen; das Kind hat die
+      Schulpflicht nach § 5 zu erfüllen. -/
+  | zuUntersagen
+  /-- Abs 3: Die Teilnahme ist nicht (rechtzeitig) angezeigt. Die Rechtsfolge ist in § 11 nicht
+      geregelt und hier nicht modelliert; erfüllt ist die Schulpflicht in diesem Fall nicht
+      gesichert. -/
+  | anzeigeFehlt
+  deriving DecidableEq, Repr
+
+/-- § 11 Abs 6: Liegt einer der sechs Untersagungsgründe vor? -/
+def untersagungsgrund (h : Haeuslich) : Bool :=
+  h.gleichwertigkeitUnwahrscheinlich || h.deutschfoerderung || h.reflexionsgespraechVersaeumt ||
+  h.pruefungVorJahresendeUnmoeglich || h.nachweisFehlt
+
+/-- Abs 3 Z 1: Die Anzeige erfolgt bis eine Woche (sieben Tage) nach Ende des Unterrichtsjahres. -/
+def anzeigeRechtzeitig (h : Haeuslich) : Bool :=
+  match h.anzeigeTage with
+  | some t => decide (t ≤ 7)
+  | none => false
+
+/-- Lage nach § 11 Abs 2, 3 und 6: Untersagungsgründe gehen vor; sonst muss die Anzeige vorliegen. -/
+def haeuslichLage (h : Haeuslich) : Lage :=
+  if untersagungsgrund h then .zuUntersagen
+  else if anzeigeRechtzeitig h then .erfuellt
+  else .anzeigeFehlt
+
+/-- Befund: Jeder der sechs Untersagungsgründe führt für sich zur Untersagung, auch bei rechtzeitiger
+    Anzeige. -/
+theorem jeder_untersagungsgrund_wirkt (h : Haeuslich) (hg : untersagungsgrund h = true) :
+    haeuslichLage h = .zuUntersagen := by
+  simp [haeuslichLage, hg]
+
+/-- Befund: Eine fehlende Anzeige ist kein Untersagungsgrund nach Abs 6 (sie steht nicht in der Liste). -/
+theorem anzeige_fehlt_ist_kein_untersagungsgrund :
+    untersagungsgrund { anzeigeTage := none } = false ∧
+    haeuslichLage { anzeigeTage := none } = .anzeigeFehlt ∧
+    haeuslichLage { anzeigeTage := some 10 } = .anzeigeFehlt := by
+  decide
+
+/-- Beispiele für alle drei Lagen. -/
+theorem haeuslich_lage :
+    haeuslichLage { anzeigeTage := some 3 } = .erfuellt ∧
+    haeuslichLage { anzeigeTage := some 3, nachweisFehlt := true } = .zuUntersagen ∧
+    haeuslichLage { anzeigeTage := some 3, deutschfoerderung := true } = .zuUntersagen ∧
+    haeuslichLage { anzeigeTage := some 3, reflexionsgespraechVersaeumt := true } = .zuUntersagen ∧
+    haeuslichLage { anzeigeTage := some 3, gleichwertigkeitUnwahrscheinlich := true } = .zuUntersagen ∧
+    haeuslichLage { anzeigeTage := some 3, pruefungVorJahresendeUnmoeglich := true } = .zuUntersagen ∧
+    haeuslichLage {} = .anzeigeFehlt := by
+  decide
+
+/-! ## Verantwortung und Strafen (§ 24) -/
+
+/-- Wer für die Erfüllung der Schulpflicht verantwortlich ist (§ 24 Abs 1). -/
+inductive Verantwortlich where
+  /-- Die Eltern oder sonstigen Erziehungsberechtigten allein. -/
+  | eltern
+  /-- Die Eltern und, ab 14, auch der minderjährige Schulpflichtige. -/
+  | elternUndSchueler
+  /-- Volljährige Berufsschulpflichtige selbst. -/
+  | schuelerSelbst
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 1: Verantwortlich sind die Eltern; ab dem vollendeten 14. Lebensjahr tritt der Schüler
+    daneben; volljährige (ab 18) Berufsschulpflichtige tragen die Pflichten selbst. -/
+def verantwortlich (alter : Nat) (berufsschulpflichtig : Bool) : Verantwortlich :=
+  if alter ≥ 18 && berufsschulpflichtig then .schuelerSelbst
+  else if alter ≥ 14 then .elternUndSchueler
+  else .eltern
+
+/-- Die Fassungen des Strafrahmens in § 24 Abs 4. -/
+inductive Fassung where
+  | bis31Aug2026
+  | ab1Sep2026
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 4: Strafrahmen in Cent (von, bis); Ersatzfreiheitsstrafe bis zu zwei Wochen. -/
+def strafrahmen : Fassung → Nat × Nat
+  | .bis31Aug2026 => (11000, 44000)
+  | .ab1Sep2026 => (15000, 80000)
+
+/-- Befund: Der Strafrahmen wurde mit 1. September 2026 in beiden Grenzen erhöht. -/
+theorem strafrahmen_erhoeht :
+    (strafrahmen .bis31Aug2026).1 < (strafrahmen .ab1Sep2026).1 ∧
+    (strafrahmen .bis31Aug2026).2 < (strafrahmen .ab1Sep2026).2 := by
+  decide
+
+/-- Ob die Verwaltungsübertretung anzuzeigen ist (§ 24 Abs 4). -/
+inductive Anzeige where
+  /-- Es wurden noch keine Maßnahmen nach § 25 Abs 2 gesetzt: noch nicht anzuzeigen. -/
+  | nochNicht
+  /-- Nach Maßnahmen und mehr als drei ungerechtfertigten Schultagen: jedenfalls anzuzeigen. -/
+  | jedenfalls
+  /-- Nach Maßnahmen, aber höchstens drei Tage: je nach Schwere der Pflichtverletzung (Ermessen). -/
+  | jeNachSchwere
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 4 mit § 25 Abs 2. -/
+def anzeige (ungerechtfertigteTage : Nat) (massnahmenGesetzt : Bool) : Anzeige :=
+  if !massnahmenGesetzt then .nochNicht
+  else if ungerechtfertigteTage > 3 then .jedenfalls
+  else .jeNachSchwere
+
+/-- Befund: Mehr als drei ungerechtfertigte Tage nach Maßnahmen sind jedenfalls anzuzeigen; jeder
+    weitere Tag ändert daran nichts. -/
+theorem jedenfalls_bleibt (t : Nat) (h : t > 3) : anzeige (t + 1) true = .jedenfalls := by
+  simp [anzeige]; omega
+
+/-- Beispiele für alle drei Ausgänge. -/
+theorem anzeige_beispiele :
+    anzeige 5 false = .nochNicht ∧ anzeige 4 true = .jedenfalls ∧ anzeige 3 true = .jeNachSchwere := by
+  decide
+
+/-- Die Verantwortlichen nach § 24 Abs 1 in allen drei Fällen. -/
+theorem verantwortlich_beispiele :
+    verantwortlich 12 false = .eltern ∧ verantwortlich 14 false = .elternUndSchueler ∧
+    verantwortlich 18 true = .schuelerSelbst := by
+  decide
+
+end AustrianLawLean.SchPflG.Schulpflicht

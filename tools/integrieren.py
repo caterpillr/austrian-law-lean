@@ -39,8 +39,18 @@ def stand_mergen(paket: dict) -> None:
         alt = next((x for x in s["normen"] if x.get("dokumentnummer") == n.get("dokumentnummer")
                     or (x.get("gesetzesnummer") == n.get("gesetzesnummer") and x.get("land") == n.get("land")
                         and x.get("art") == n.get("art") and x.get("nummer") == n.get("nummer"))), None)
+        if isinstance(n.get("bekannt"), str):
+            n["bekannt"] = [n["bekannt"]]
         if alt:
             alt["dateien"] = sorted(set(alt.get("dateien", [])) | set(n.get("dateien", [])))
+            for k in ("bekannt", "historisch"):
+                if n.get(k):
+                    alt[k] = sorted(set(alt.get(k, [])) | set(n[k]))
+            if n.get("dokumentnummer") and n["dokumentnummer"] != alt.get("dokumentnummer"):
+                # zweite Fassung derselben Norm (meist eine Altfassung zum Vergleich)
+                alt["historisch"] = sorted(set(alt.get("historisch", [])) | {n["dokumentnummer"]})
+                print(f"HINWEIS: {n['dokumentnummer']} als historisch zu {alt.get('dokumentnummer')} "
+                      f"({n.get('kurz')} {n.get('art')} {n.get('nummer')}) eingetragen; Notiz prüfen")
         else:
             s["normen"].append(n)
     for j in paket.get("judikatur", []):

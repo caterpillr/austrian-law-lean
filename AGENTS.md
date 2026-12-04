@@ -157,6 +157,12 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
 
+* 2026-12-04 (AP 10): Eine Frage sprach vom „Ende des Schuljahres“, das Gesetz (§ 11 Abs 3 SchPflG)
+  vom „Ende des Unterrichtsjahres“, zwei Monate früher. Die Antwort „Ja“ stimmte nur für das
+  Unterrichtsjahr. Fragen müssen die Fachbegriffe des Gesetzes verwenden, auch wenn der Alltag sie
+  vermischt. Außerdem: Ein Agent nannte eine Altfassung als zweiten `normen`-Eintrag derselben Norm und
+  gab `bekannt` als String an. `integrieren.py` trägt so etwas jetzt als `historisch` ein und macht
+  aus dem String eine Liste; `PAKET.md` beschreibt beide Felder.
 * 2026-12-04 (GrEStG, wieder aus der Gegenprüfung): `aufteilen_lohnt_nicht` bewies zuerst die
   falsche Richtung. Der Beweis ging durch, nur sagte der Docstring „nie niedriger“, während die
   Ungleichung „nie höher“ hieß; auch die Rundung wirkte anders als behauptet. Ein grüner Beweis

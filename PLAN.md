@@ -261,7 +261,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Verfahren (§ 33); Richtwertgesetz (13); Wertsicherung nach den Mietrechtsnovellen 2025/2026 (vorher mit
   `ris.py aenderungen` prüfen). *Lieferung:* `MRG/Mietzins.lean`, Erweiterung von Prüfung 2, Fall
   „Altbauwohnung in Wien, befristet“.
-- **AP 10 — Schule:** Schulpflichtgesetz 1985 (34: §§ 1–3, 5, 9 Fernbleiben, 11 häuslicher Unterricht,
+- ~~**AP 10 — Schule:**~~ Erledigt (`APflG/Ausbildungspflicht.lean`, `Faelle/ZweiFuenfer.lean`, `Fragen/Schule.lean`, `SchPflG/Schulpflicht.lean`, `SchUG/Aufsteigen.lean`, `SchUG/Fernbleiben.lean`, `SchUG/Widerspruch.lean`, `SchZG/Schuljahr.lean`). Offen: Semestrierte Oberstufe (§ 25 Abs 10 und 11, § 23 ab 10. Schulstufe), 1. und 2. Schulstufe, Sonderschulen, leistungsdifferenzierte Gegenstände, Wiederholungsprüfung beim Schulartwechsel (§ 23 Abs 2 und 3), Notenbildung (§ 18, § 20), Berufsschulpflicht (SchPflG §§ 20 ff), Schulorganisationsgesetz als Parameter, Strafverfahren, Höchstdauer des Schulbesuchs (§ 32). Neue Fassungen ab 1. September 2027 von SchUG §§ 18, 20, 45, 71 sind kundgemacht und noch nicht modelliert. *Ursprünglicher Plan:* Schulpflichtgesetz 1985 (34: §§ 1–3, 5, 9 Fernbleiben, 11 häuslicher Unterricht,
   24 Strafen), Ausbildungspflichtgesetz (22: Ausbildungspflicht bis 18), Schulunterrichtsgesetz (212:
   Leistungsbeurteilung § 18, Frühwarnung § 19, Zeugnis § 22, Wiederholungsprüfung § 23, Aufsteigen
   § 25, Wiederholen § 27, Fernbleiben § 45, Widerspruch §§ 70, 71), Schulorganisationsgesetz (122)

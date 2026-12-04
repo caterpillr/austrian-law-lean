@@ -144,8 +144,10 @@ die Fragen.
 * `normen`: **jede** Dokumentnummer, die in deinen Dateien vorkommt, genau ein Eintrag. `kurz` ist
   die Abkürzung aus dem RIS (Feld `Abkuerzung`, z. B. „GBG“; steht schon ein Eintrag desselben
   Gesetzes in `stand.json`, nimm dessen `kurz`), `gesetzesnummer` aus dem RIS, für Landesrecht
-  zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“) und `"bekannt"` (die
-  Dokumentnummer einer schon kundgemachten künftigen Fassung).
+  zusätzlich `"land": "Wien"`. Optional `"notiz"` (etwa „nur Abs 2 zitiert“), `"bekannt"` (Liste der
+  Dokumentnummern schon kundgemachter künftiger Fassungen) und `"historisch"` (Liste der
+  Dokumentnummern älterer Fassungen, die du zum Vergleich zitierst). Eine Norm steht nur einmal in
+  `normen`, mit der geltenden Fassung als `dokumentnummer`.
 * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
   `Vfgh`).
 * `readme`: eine Tabellenzeile pro neuem Modul, Fall oder Prüfung (Fragen-Dateien brauchen keine).
