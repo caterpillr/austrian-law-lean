@@ -128,7 +128,9 @@ seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen) und Online-Shop-AGB (FAGG, V
 
 ## Was bisher erfasst ist
 
-<!-- INHALT -->
+Aktuell umfasst das Projekt <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Die vollständige, laufend
+wachsende Tabelle aller formalisierten Gesetze, Paragraphen und wichtigsten Sätze steht auf der eigenen
+Übersichtsseite [Was bisher erfasst ist](inhalt.html).
 
 Jede Datei beginnt mit dem zitierten Wortlaut aus dem [RIS](https://www.ris.bka.gv.at) und einer Liste dessen, was
 **nicht** modelliert ist. Ziele und nächste Schritte stehen im [Plan](plan.html).

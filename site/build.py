@@ -40,6 +40,7 @@ TITEL = "Österreichisches Recht in Lean 4"
 SEITEN = [
     # (Quelle, Ausgabe, Navigation)
     ("site/start.md", "index.html", "Start"),
+    ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/fragen.md", "fragen.html", "Fragen an das Gesetz"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
@@ -222,7 +223,9 @@ def kursiv(text: str) -> str:
 
 
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
-    karten = ['<a class="entry-card" href="fragen.html"><b>Fragen an das Gesetz</b>'
+    karten = ['<a class="entry-card" href="inhalt.html"><b>Was bisher erfasst ist</b>'
+              '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
+              '<a class="entry-card" href="fragen.html"><b>Fragen an das Gesetz</b>'
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
               '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
@@ -239,6 +242,21 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
                       '<span>alle Definitionen und Sätze als Karte: was jede verwendet und was sie verwendet, '
                       'erzeugt mit LeanViz</span></a>')
     return f'<div class="entry">{"".join(karten)}</div>'
+
+
+def kennzahlen() -> str:
+    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    normen = stand.get("normen", [])
+    gesetze = {(n.get("land"), n["kurz"]) for n in normen}
+    lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
+    saetze = sum(
+        len(re.findall(r"^\s*theorem\s+", f.read_text(encoding="utf-8"), re.M))
+        for f in lean_dateien
+    )
+    return (
+        f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
+        f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze"
+    )
 
 
 def rechtsstand() -> str:
@@ -309,6 +327,7 @@ def main() -> None:
     for quelle, ausgabe, _ in SEITEN:
         text = (ROOT / quelle).read_text(encoding="utf-8")
         text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
+        text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
