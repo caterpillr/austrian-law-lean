@@ -906,14 +906,15 @@ theorem erbrecht_schenkung_dritte_zwei_jahre_fruchtgenuss :
 /-- **Frage:** Eine Mutter überlässt Sohn 1 unentgeltlich den vollen Fruchtgenuss (§ 509 ABGB) an
     ihrem Haus, sodass Sohn 1 jahrelang vermietet und die Mieten kassiert (Sohn 2 bekommt nichts).
     Zählt das beim Tod der Mutter als Schenkung?
-    **Antwort:** Für die **Mieteinnahmen zu Lebzeiten der Mutter: Nein!** Nach **OGH RS0143694**
-    (`2Ob162/25z`, 20. Jänner 2026) findet eine Hinzurechnung eines eingeräumten Nutzungsrechts an
+    **Antwort:** Für die **Mieteinnahmen zu Lebzeiten der Mutter: Nein!** In Anwendung von
+    **OGH RS0143694** (`2Ob162/25z`, 20. Jänner 2026 — der Rechtssatz spricht wörtlich von einem
+    Nutzungsrecht „eines Dritten“) findet eine Hinzurechnung eines eingeräumten Nutzungsrechts an
     einer Liegenschaft des Erblassers für den der Lebenszeit des Erblassers entsprechenden Zeitraum
     **nicht** statt. Anders, wenn das Fruchtgenussrecht **über den Tod der Mutter hinaus** weiterläuft
     (z. B. lebenslang für Sohn 1): Dann mindert der kapitalisierte Wert der Restnutzungsdauer ab dem
-    Tod zwar den Nachlasswert des Hauses (OGH RS0133516), wird aber als unentgeltliche Zuwendung an
-    Sohn 1 (§ 781 Abs 2 Z 6, § 783) hinzugerechnet — sodass Sohn 2 seinen Pflichtteil wieder vom
-    vollen unbelasteten Hauswert erhält. -/
+    Tod zwar den Nachlasswert des Hauses (Anwendung von OGH RS0133516), wird aber als Folgerung aus
+    dem weiten Schenkungsbegriff (§ 781 Abs 2 Z 6 ABGB, OGH RS0133551) iVm § 783 hinzugerechnet —
+    sodass Sohn 2 seinen Pflichtteil wieder vom vollen unbelasteten Hauswert erhält. -/
 theorem erbrecht_fruchtgenuss_an_sohn1_lebenszeit_vs_tod
     (hausWert mieten1 mieten2 restWert : Nat) (bestehtFort : Bool) :
     let r1 := ABGB.Schenkungsanrechnung.bewerteFruchtgenussFuerPflichtteil

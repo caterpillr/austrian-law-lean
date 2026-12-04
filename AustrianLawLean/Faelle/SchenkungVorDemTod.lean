@@ -59,10 +59,11 @@ Nutzungsrecht.
 
 ## Verwendete Normen
 
-* ABGB §§ 509 (`NOR12018236`), 752 (`NOR40193075`), 753 (`NOR40173047`), 755 (`NOR40173049`),
-  758 (`NOR40193076`), 781 (`NOR40172995`), 782 (`NOR40172996`), 783 (`NOR40172997`),
-  784 (`NOR40172998`), 785 (`NOR40172999`), 787 (`NOR40173001`), 788 (`NOR40173002`),
-  789 (`NOR40173003`), 790 (`NOR40173004`), 791 (`NOR40173005`)
+* ABGB §§ 509 (`NOR12018236`), 551 (`NOR40172833`), 752 (`NOR40193075`), 753 (`NOR40173047`),
+  755 (`NOR40173049`), 758 (`NOR40193076`), 776 (`NOR40172990`), 781 (`NOR40172995`),
+  782 (`NOR40172996`), 783 (`NOR40172997`), 784 (`NOR40172998`), 785 (`NOR40172999`),
+  787 (`NOR40173001`), 788 (`NOR40173002`), 789 (`NOR40173003`), 790 (`NOR40173004`),
+  791 (`NOR40173005`)
 * OGH RS0133335 (`ECLI:AT:OGH0002:2020:RS0133335`), RS0133712 (`ECLI:AT:OGH0002:2021:RS0133712`),
   RS0133711 (`ECLI:AT:OGH0002:2021:RS0133711`), RS0135236 (`ECLI:AT:OGH0002:2024:RS0135236`),
   RS0012960 (`ECLI:AT:OGH0002:1992:RS0012960`), RS0143694 (`ECLI:AT:OGH0002:2026:RS0143694`),
@@ -217,21 +218,34 @@ theorem ausnahme784_und_eigenes_geschenk_sohn2 :
   decide
 
 /-- Teil 6 (Extremfall Überempfang — Haus um 400 000 € schon vor 15 Jahren verschenkt, Nachlass
-    nur noch 20 000 €):
+    nur noch 20 000 € — samt Gegenfall Pflichtteils- und Erbverzicht nach § 551 ABGB):
     **Frage:** Die Mutter hat das 400 000-€-Haus schon 15 Jahre vor dem Tod an Sohn 1 verschenkt;
     im Nachlass sind nur noch 20 000 €. Schützt § 755 Abs 2 Satz 2 („keine Herausgabe“) Sohn 1
-    bei gesetzlicher Erbfolge vor einer Zahlung an Sohn 2 — und womit haftet Sohn 1?
-    **Antwort:** Nein, § 755 Abs 2 Satz 2 schützt Sohn 1 **nicht** vor dem Pflichtteilsanspruch!
-    Zwar erhält Sohn 2 *im Rahmen der Erbteilung* nach § 755 nur die 20 000 € (0 € Herausgabe aus
-    § 755). Nach **§ 758 Abs 3 ABGB** kann sich Sohn 2 aber auch als gesetzlicher Erbe auf seinen
-    erhöhten Pflichtteil (`1/4 × 420 000 = 105 000 €`) stützen und von Sohn 1 die fehlenden
-    **85 000 €** nach §§ 783, 789 ABGB verlangen — genau gleich wie bei einem Testament! Zahlt
-    Sohn 1 nicht, haftet er im Normalfall allerdings **nur mit dem geschenkten Haus** (§ 789 Abs 3,
-    Sachhaftung), nicht mit seinem gesamten Vermögen (das erst bei unredlichem Verlust nach § 790
-    Abs 1), und höchstens bis zum Überschuss über seinen eigenen Pflichtteil (§ 791 Abs 1). -/
+    bei gesetzlicher Erbfolge vor einer Zahlung an Sohn 2 — und was ändert ein Pflichtteilsverzicht,
+    ein Erbverzicht (§ 551) oder eine Pflichtteilsminderung (§ 776)?
+    **Antwort:** Das hängt vom erbrechtlichen Status von Sohn 2 ab:
+    * **Volle Pflichtteilsberechtigung (`.berechtigt`):** § 755 Abs 2 Satz 2 schützt Sohn 1
+      **nicht** vor dem Pflichtteilsanspruch! Zwar erhält Sohn 2 *aus der Erbteilung* nach § 755
+      nur die 20 000 € (0 € Herausgabe aus § 755), aber nach **§ 758 Abs 3 ABGB** kann er sich auch
+      als gesetzlicher Erbe auf seinen erhöhten Pflichtteil (`1/4 × 420 000 = 105 000 €`) stützen
+      und von Sohn 1 die fehlenden **85 000 €** nach §§ 783, 789 verlangen — genau gleich wie bei
+      Beschränkung auf den Pflichtteil durch Testament! Zahlt Sohn 1 nicht, haftet er im Normalfall
+      **nur mit dem geschenkten Haus** (§ 789 Abs 3), mit seinem gesamten Vermögen erst bei
+      unredlichem Verlust (§ 790 Abs 1), und höchstens bis zum Überschuss über seinen eigenen
+      Pflichtteil (§ 791 Abs 1).
+    * **Pflichtteilsverzicht (§ 551, `.pflichtteilsverzicht`):** Das gesetzliche Erbrecht bleibt,
+      der Pflichtteil entfällt (§ 758 Abs 1) → Sohn 2 bekommt nur die **20 000 €** aus dem Nachlass,
+      Sohn 1 zahlt **0 €** (hier schützt § 755 Abs 2 Satz 2 wirklich!).
+    * **Erbverzicht (§ 551 Abs 2, `.erbverzicht`):** Umfasst im Zweifel auch den Pflichtteil →
+      Sohn 2 erhält **0 €**.
+    * **Pflichtteilsminderung (§ 776, `.gemindert776`):** Geminderter Pflichtteil `1/8 × 420 000 =
+      52 500 €` → 20 000 € Nachlass + **32 500 €** Ergänzung von Sohn 1. -/
 theorem extremfall_haus_vorab_verschenkt_758_abs3_und_789 :
-    let eRedlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false
-    let eUnredlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true true
+    let eRedlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false .berechtigt
+    let eUnredlich := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true true .berechtigt
+    let ePfv := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false .pflichtteilsverzicht
+    let eEv := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false .erbverzicht
+    let eGemindert := rechneGesetzlichMitPflichtteilsschutz 2000000 40000000 true false .gemindert776
     let pTestament := rechnePflichtteilMitSchenkung 2000000 0 40000000 0 Quote.viertel
       (some Quote.viertel) 40000000 false
     eRedlich.ausErbteilung755Cent = 2000000 ∧
@@ -241,7 +255,13 @@ theorem extremfall_haus_vorab_verschenkt_758_abs3_und_789 :
     eRedlich.haftungsartKind1 = .sachhaftungMitGeschenk789Abs3 ∧
     eUnredlich.haftungsartKind1 = .gesamtesVermoegenBeiUnredlichemVerlust790 ∧
     pTestament.haftungGeschenknehmer789Cent = 8500000 ∧
-    pTestament.haftungsart = .sachhaftungMitGeschenk789Abs3 :=
+    pTestament.haftungsart = .sachhaftungMitGeschenk789Abs3 ∧
+    ePfv.effektivGesamtKind2Cent = 2000000 ∧
+    ePfv.pflichtteilsergaenzung758Abs3Cent = 0 ∧
+    ePfv.haftungsartKind1 = .keineHaftung ∧
+    eEv.effektivGesamtKind2Cent = 0 ∧
+    eGemindert.pflichtteilsergaenzung758Abs3Cent = 3250000 ∧
+    eGemindert.effektivGesamtKind2Cent = 5250000 :=
   ueberempfang_758_abs3_und_sachhaftung_789_abs3
 
 /-- Teil 7 (Unentgeltlicher Fruchtgenuss für Sohn 1 — Mieteinnahmen zu Lebzeiten vs. Fortbestand
@@ -251,8 +271,9 @@ theorem extremfall_haus_vorab_verschenkt_758_abs3_und_789 :
     Nettomieten kassiert (Sohn 2 bekommt davon nichts). Zählt dieser Fruchtgenuss im Erbfall als
     Schenkung?
     **Antwort:** Das hängt scharf von **zwei Zeiträumen** ab:
-    * **Die 120 000 € Mieteinnahmen zu Lebzeiten der Mutter zählen NICHT!** Nach **OGH RS0143694**
-      (`2Ob162/25z`, 20. Jänner 2026) findet eine Hinzurechnung eines vom Erblasser eingeräumten
+    * **Die 120 000 € Mieteinnahmen zu Lebzeiten der Mutter zählen NICHT!** In Anwendung von
+      **OGH RS0143694** (`2Ob162/25z`, 20. Jänner 2026 — der Rechtssatz spricht wörtlich von einem
+      Nutzungsrecht „eines Dritten“) findet eine Hinzurechnung eines vom Erblasser eingeräumten
       Nutzungsrechts an einer in der Verlassenschaft verbliebenen (oder hinzuzurechnenden)
       Liegenschaft für den **der Lebenszeit des Erblassers entsprechenden Zeitraum nicht statt**.
       Endet der Fruchtgenuss mit dem Tod der Mutter, fällt das Haus unbelastet (400 000 €) in den
@@ -260,12 +281,13 @@ theorem extremfall_haus_vorab_verschenkt_758_abs3_und_789 :
       520 000 €).
     * **Läuft der Fruchtgenuss über den Tod der Mutter hinaus weiter** (z. B. lebenslanger
       Fruchtgenuss des Sohnes 1 mit kapitalisiertem Restwert von **160 000 €** ab dem Todestag):
-      Das belastete Haus ist im Nachlass nur noch **240 000 €** wert (OGH RS0133516), aber der
-      weiterlaufende Fruchtgenuss (160 000 €) wird als unentgeltliche Zuwendung an Sohn 1
-      (§ 781 Abs 1 / Abs 2 Z 6, § 783 ABGB) hinzugerechnet → Bemessungsgrundlage wieder **400 000 €**
-      → Sohn 2 erhält seinen Pflichtteil vom **vollen unbelasteten Haus** (**100 000 €** statt nur
-      60 000 €), und Sohn 1 muss sich die 160 000 € auf seinen eigenen Pflichtteil (100 000 €)
-      anrechnen lassen (§ 787 Abs 2 → eigener Restpflichtteil **0 €**)! -/
+      Das belastete Haus ist im Nachlass nur noch **240 000 €** wert (Anwendung von OGH RS0133516),
+      aber der weiterlaufende Fruchtgenuss (160 000 €) wird als Folgerung aus dem weiten
+      Schenkungsbegriff des § 781 Abs 2 Z 6 ABGB (OGH RS0133551) iVm § 783 ABGB hinzugerechnet →
+      Bemessungsgrundlage wieder **400 000 €** → Sohn 2 erhält seinen Pflichtteil vom **vollen
+      unbelasteten Haus** (**100 000 €** statt nur 60 000 €), und Sohn 1 muss sich die 160 000 €
+      auf seinen eigenen Pflichtteil (100 000 €) anrechnen lassen (§ 787 Abs 2 → eigener
+      Restpflichtteil **0 €**). -/
 theorem fruchtgenuss_sohn1_lebenszeit_vs_fortbestand :
     let endetMitTod := bewerteFruchtgenussFuerPflichtteil ⟨hausNachlassCent, 12000000, false, 0⟩
     let laeuftFort := bewerteFruchtgenussFuerPflichtteil ⟨hausNachlassCent, 12000000, true, 16000000⟩

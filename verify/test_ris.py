@@ -44,7 +44,9 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(ris.norm_nummer("Art. 44"), "44")
         self.assertEqual(ris.norm_nummer("Artikel 15"), "15")
         self.assertEqual(ris.norm_nummer("§ 33"), "33")
-        self.assertEqual(ris.norm_nummer("Art. 1 § 20"), "20")
+        self.assertEqual(ris.norm_nummer("Art. 1 § 20"), "art1§20")
+        self.assertEqual(ris.norm_nummer("Art. 2 § 20"), "art2§20")
+        self.assertNotEqual(ris.norm_nummer("Art. 1 § 20"), ris.norm_nummer("Art. 2 § 20"))
 
     def test_klassifiziere_bgbl_erkennt_aktualisierung_und_neues_gesetz(self):
         cfg = {
@@ -176,10 +178,26 @@ class TestRisTools(unittest.TestCase):
                     }
                 }
             },
+            {
+                "Data": {
+                    "Metadaten": {
+                        "Technisch": {"ID": "NOR99999999"},
+                        "Bundesrecht": {
+                            "BrKons": {
+                                "ArtikelParagraphAnlage": "Art. 2 § 20",
+                                "Inkrafttretensdatum": "2018-01-01",
+                                "Kundmachungsorgan": "BGBl. I Nr. 153/2017",
+                            }
+                        },
+                    }
+                }
+            },
         ]
         self.assertEqual(ris.norm_in_gesetz_suchen(docs, "§", "3")["nor"], "NOR40194040")
         self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art", "44")["nor"], "NOR40045767")
-        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "§", "20")["nor"], "NOR40198599")
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art. 1 §", "20")["nor"], "NOR40198599")
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art. 2 §", "20")["nor"], "NOR99999999")
+        self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "§", "20"))
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "Art", "20"))
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "§", "44"))
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "Art", "3"))

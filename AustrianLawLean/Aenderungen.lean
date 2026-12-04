@@ -31,7 +31,8 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * ABGB § 1159: Altfassung bis 30. Juni 2025 (`NOR40198684`, mit Saisonbranchen-KV-Ausnahme in Abs 2
   und 4, ohne Abs 6), Zwischenfassung 1. Juli bis 31. Dezember 2025 (`NOR40273790`, ohne
   Saisonbranchen-Ausnahme, ohne Abs 6) vs. Neufassung ab 1. Jänner 2026 (`NOR40273789`, mit neuem
-  Abs 6 für freie Dienstnehmer nach § 4 Abs 4 ASVG)
+  Abs 6 für freie Dienstnehmer nach § 4 Abs 4 ASVG) samt Übergangsbestimmungen **ABGB § 1503 Abs 29
+  und 30** (`NOR40279769`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -201,6 +202,16 @@ Neu eingefügt wurde Abs 6 für freie Dienstverhältnisse (§ 4 Abs 4 ASVG): zwi
 von vier Wochen, nach dem vollendeten zweiten Dienstjahr sechs Wochen, jeweils zum 15. oder Letzten
 eines Kalendermonats („Die Rechte, die dem freien Dienstnehmer auf Grund dieses Absatzes zustehen,
 können durch den freien Dienstvertrag weder aufgehoben noch beschränkt werden.“).
+
+Übergangsbestimmungen in ABGB § 1503 (`NOR40279769`):
+* **Abs 29 (`BGBl. I Nr. 75/2025`):** „§ 1159 Abs. 6 in der Fassung des Bundesgesetzes BGBl. I Nr.
+  75/2025 gilt für zu diesem Zeitpunkt aufrechte freie Dienstverhältnisse mit der Maßgabe, dass eine
+  mit Ablauf des 31. Dezember 2025 bestehende, von § 1159 Abs. 6 in der Fassung des Bundesgesetzes
+  BGBl. I Nr. 75/2025 abweichende Vereinbarung aufrecht bleibt.“
+* **Abs 30 (`BGBl. I Nr. 111/2025`):** „§ 1159 Abs. 2 und 4 in der Fassung des Bundesgesetzes
+  BGBl. I Nr. 111/2025 tritt rückwirkend mit 1. Juli 2025 in Kraft.“ Zwischen 1. Jänner 2018 und
+  30. Juni 2025 neu in Kollektivverträge aufgenommene und kundgemachte abweichende Regelungen
+  bleiben unter den Schranken der Z 1–3 (mit mindestens einer Woche Frist) weiter aufrecht.
 -/
 
 /-- Kündigungsregelung für freie Dienstnehmer in § 1159 ABGB bis 31. Dezember 2025

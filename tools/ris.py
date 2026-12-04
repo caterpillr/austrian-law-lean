@@ -138,13 +138,14 @@ def bezeichnung(d: dict) -> str:
 
 
 def norm_nummer(s: str) -> str:
-    """„§ 11a“ → „11a“, „Art. 44“ → „44“, „Art. 1 § 20“ → „20“: zum genauen Vergleich."""
+    """„§ 11a“ → „11a“, „Art. 44“ → „44“, „Art. 1 § 20“ → „art1§20“: zum genauen Vergleich."""
     s = s.strip().lower()
     if "§" in s:
-        s = s.split("§", 1)[1]
-    else:
-        s = re.sub(r"^\s*(artikel|art\.?)", "", s)
-    return re.sub(r"[^0-9a-z]", "", s)
+        vor, nach = s.split("§", 1)
+        nach_clean = re.sub(r"[^0-9a-z]", "", nach)
+        vor_clean = re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(artikel|art\.?)", "", vor))
+        return f"art{vor_clean}§{nach_clean}" if vor_clean else nach_clean
+    return re.sub(r"[^0-9a-z]", "", re.sub(r"^\s*(artikel|art\.?)", "", s))
 
 
 def alle_seiten(endpunkt: str, params: dict) -> list[dict]:
@@ -265,8 +266,8 @@ def fassung_aus_dokument(d: dict) -> dict:
 
 def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | None = None) -> dict | None:
     """Sucht eine Bestimmung lokal in einer bereits abgerufenen Liste geltender Bestimmungen."""
-    gesucht = norm_nummer(nummer)
-    ist_art = art.lower().startswith("art")
+    gesucht = norm_nummer(f"{art} {nummer}")
+    ist_art = art.lower().startswith("art") and "§" not in art
     for d in docs:
         bez = bezeichnung(d).strip()
         bez_ist_art = bez.lower().startswith("art") and "§" not in bez
@@ -283,11 +284,12 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | 
         "Gesetzesnummer": gesetzesnummer,
         "Abschnitt.Von": nummer,
         "Abschnitt.Bis": nummer,
-        "Abschnitt.Typ": "Paragraph" if art == "§" else "Artikel",
+        "Abschnitt.Typ": "Paragraph" if "§" in art else "Artikel",
         "Fassung.FassungVom": datum,
     })
+    gesucht = norm_nummer(f"{art} {nummer}")
     for d in docs:
-        if norm_nummer(bezeichnung(d)) == norm_nummer(nummer) and im_land(d, land):
+        if norm_nummer(bezeichnung(d)) == gesucht and im_land(d, land):
             return fassung_aus_dokument(d)
     return None
 

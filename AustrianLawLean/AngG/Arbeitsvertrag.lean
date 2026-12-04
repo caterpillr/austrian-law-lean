@@ -9,7 +9,10 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026.
     wichtigem Grund (Austritt und Entlassung)
 * **ABGB § 1159 (`NOR40273789`):** Kündigung von Arbeitsverhältnissen (Abs 1–5, an § 20 AngG
   angeglichen) sowie zwingende Kündigungsfristen für **freie Dienstnehmer** nach § 4 Abs 4 ASVG
-  (Abs 6, Novelle 2026)
+  (Abs 6, Novelle 2026); Übergangsbestimmungen in **ABGB § 1503 Abs 29 und 30 (`NOR40279769`)**
+  (Bestandsschutz für vor 1. Jänner 2026 bestehende freie Dienstverträge sowie für zwischen
+  1. Jänner 2018 und 30. Juni 2025 kundgemachte Saisonbranchen-KV-Regelungen mit mindestens einer
+  Woche Frist).
 * **Urlaubsgesetz (UrlG):**
   * § 2 (`NOR40144614`): Urlaubsausmaß (30 bzw. 36 Werktage nach vollendetem 25. Dienstjahr)
   * § 4 (`NOR40137145`): Verbrauch und Verjährung (Abs 5: 2 Jahre ab Ende des Urlaubsjahres,
@@ -126,9 +129,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Im geltenden Gesetzestext (2026) sind die gesetzlichen Arbeitgeber-Kündigungsfristen für
   Angestellte und Arbeiter in allen fünf Dienstzeitstufen exakt identisch (6 Wochen → 2 → 3 → 4 →
   5 Monate); die frühere Saisonbranchen-KV-Ausnahme in § 1159 Abs 2 und 4 ABGB (`NOR40198684`,
-  bis 30. 6. 2025) ist seit 1. 7. 2025 entfallen (`NOR40273790`). Für **freie Dienstnehmer**
-  (§ 1159 Abs 6 ABGB, `NOR40273789`, ab 1. 1. 2026) gelten dagegen zwingend 4 Wochen, nach dem
-  vollendeten 2. Dienstjahr 6 Wochen zum 15. oder Monatsletzten.
+  bis 30. 6. 2025) ist seit 1. 7. 2025 entfallen (`NOR40273790`, wobei nach § 1503 Abs 30 ABGB
+  `NOR40279769` zwischen 1. 1. 2018 und 30. 6. 2025 kundgemachte KV-Abweichungen mit mind. 1 Woche
+  Frist unter engen Schranken fortgelten). Für **freie Dienstnehmer** (§ 1159 Abs 6 ABGB,
+  `NOR40273789`, ab 1. 1. 2026) gelten zwingend 4 Wochen, nach dem vollendeten 2. Dienstjahr
+  6 Wochen zum 15. oder Monatsletzten (Altvertrags-Bestandsschutz nach § 1503 Abs 29 ABGB).
 * **Kündigungs-Stufen sind streng monoton (`ag_kuendigungsfrist_monoton`):** Mit steigenden
   vollendeten Dienstjahren sinkt die gesetzliche Arbeitgeber-Kündigungsfrist niemals.
 * **3-zu-4-Kalendertage-Kante bei Krankheit im Urlaub (`urlaub_krankheit_3_vs_4_tage`):** Eine
@@ -508,8 +513,11 @@ structure ArbeitszeitModell where
   pausenverkuerzung11Abs5 : Bool
   /-- Ununterbrochene tägliche Ruhezeit in Stunden (§ 12 Abs 1: mind. 11 h). -/
   taeglicheRuhezeitStunden : Nat
-  /-- Erlaubt der Kollektivvertrag eine Verkürzung der täglichen Ruhezeit auf ≥ 8 h mit
-      Ausgleich nach § 12 Abs 2 AZG? -/
+  /-- Erlaubt der Kollektivvertrag eine Verkürzung der täglichen Ruhezeit auf ≥ 8 h mit Ausgleich
+      binnen 10 Kalendertagen nach § 12 Abs 2 AZG? Wichtig (§ 12 Abs 2 Satz 3 AZG): Eine Verkürzung
+      auf **weniger als 10 Stunden** ist nur zulässig, wenn der Kollektivvertrag zusätzlich weitere
+      Maßnahmen zur Sicherstellung der Erholung der Arbeitnehmer vorsieht (`true` setzt auch diese
+      Voraussetzung mit voraus). -/
   kvRuhezeitverkuerzung12Abs2 : Bool
   /-- Ununterbrochene Wochenruhe in Stunden (§ 12 Abs 3: mind. 36 h). -/
   wochenruheStunden : Nat
