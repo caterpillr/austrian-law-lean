@@ -4382,7 +4382,9 @@
       "nummer": "27",
       "dokumentnummer": "NOR40278425",
       "dateien": [
-        "AustrianLawLean/EStG/Kapitalertraege.lean"
+        "AustrianLawLean/EStG/Kapitalertraege.lean",
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
       ],
       "notiz": "nur Abs 2 Z 1 lit a zitiert"
     },
@@ -4393,7 +4395,9 @@
       "nummer": "27a",
       "dokumentnummer": "NOR40263362",
       "dateien": [
-        "AustrianLawLean/EStG/Kapitalertraege.lean"
+        "AustrianLawLean/EStG/Kapitalertraege.lean",
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
     },
     {
@@ -4403,7 +4407,10 @@
       "nummer": "93",
       "dokumentnummer": "NOR40254915",
       "dateien": [
-        "AustrianLawLean/EStG/Kapitalertraege.lean"
+        "AustrianLawLean/EStG/Kapitalertraege.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
     },
     {
@@ -4424,7 +4431,9 @@
       "nummer": "95",
       "dokumentnummer": "NOR40274900",
       "dateien": [
-        "AustrianLawLean/EStG/Kapitalertraege.lean"
+        "AustrianLawLean/EStG/Kapitalertraege.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
       ]
     },
     {
@@ -6188,6 +6197,8 @@
       "nummer": "124b",
       "dokumentnummer": "NOR40280839",
       "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
@@ -12703,6 +12714,106 @@
         "AustrianLawLean/Faelle/JointAmSchulhof.lean"
       ],
       "notiz": "Abs 1 Z 7, Abs 5, Abs 6 zitiert; Anm. 1: Novellenanweisung zu Abs 3 nicht eingearbeitet"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40254900",
+      "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40137548",
+      "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40248953",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40248954",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40248955",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40248956",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40248957",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40248958",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    },
+    {
+      "kurz": "KryptowährungsVO",
+      "gesetzesnummer": "20012106",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40248959",
+      "dateien": [
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -14687,6 +14798,31 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §27b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/KryptoAbzug.lean"
       ]
     }
   ],

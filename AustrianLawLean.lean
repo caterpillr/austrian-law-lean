@@ -395,3 +395,8 @@ import AustrianLawLean.SMG.Ruecktritt
 import AustrianLawLean.SMG.Suchtgift
 import AustrianLawLean.TNRSG.Jugendliche
 import AustrianLawLean.TNRSG.Rauchverbot
+import AustrianLawLean.EStG.Krypto
+import AustrianLawLean.EStG.KryptoAbzug
+import AustrianLawLean.Faelle.Kryptowaehrungen
+import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten

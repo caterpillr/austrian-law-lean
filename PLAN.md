@@ -476,7 +476,7 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   (§ 28b), Vorgehen bei Eigengebrauch (§§ 12 ff, 35 SMG: vorläufiger Rücktritt), gesundheitsbezogene
   Maßnahmen; TNRSG: Rauchverbote (§§ 12, 13), Abgabe an Jugendliche, Strafen. Anschluss:
   `Grundlagen/Jugendschutz`, `StPO/Diversion`, `StGB/`. *Lieferung:* Fall 6.9.
-- **AP 48 — Kryptowährungen (EStG):** Begriff (§ 27b Abs 4), laufende Einkünfte und Überschuss
+- ~~**AP 48 — Kryptowährungen (EStG):**~~ Erledigt (`EStG/Krypto.lean`, `EStG/KryptoAbzug.lean`, `Faelle/Kryptowaehrungen.lean`, `Fragen/Krypto.lean`, `KryptowaehrungsVO/Anschaffungskosten.lean`). Offen: Einstufung als Kryptowährung und Staking gegen Mining (Parameter), Betriebsvermögen jenseits des Schwerpunkts, Verlustausgleichsoption § 97 Abs 2, Einschränkung des Besteuerungsrechts (§ 27a Abs 3 Z 4 lit b), mehrere Wallets und Reihenfolge im Neubestand (§ 2 Abs 3 VO), tagesgenaue Fristen. Keine VwGH-Rechtsprechung zu Kryptowährungen gefunden. *Ursprünglicher Plan:* Begriff (§ 27b Abs 4), laufende Einkünfte und Überschuss
   (§ 27b Abs 2 und 3), Tausch Krypto gegen Krypto (§ 2 KryptowährungsVO), Altbestand vor 1. 3. 2021
   (§ 124b), Sondersteuersatz 27,5 % und Regelbesteuerungsoption (§ 27a), Verlustausgleich,
   KESt-Abzug durch inländische Dienstleister (§ 93). Anschluss: `EStG/Kapitalertraege`, `EStG/Tarif`.
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
