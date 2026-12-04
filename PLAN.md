@@ -371,7 +371,7 @@ nur Neues anlegen.
   Entscheidungsfähigkeit (§ 24), Wirkungsbereich und Dauer (§ 246, Erneuerung), medizinische Behandlung
   (§§ 252 ff), Registrierung im ÖZVV. PatVG: verbindliche und andere Patientenverfügung (§§ 4 ff,
   8), Errichtung, Geltungsdauer (§ 7). *Lieferung:* Fall 1.6 (Gruppe 1).
-- **AP 28 — Strafprozess für Beschuldigte und Opfer (StPO):** Beschuldigtenrechte (§§ 49, 50, 58, 59),
+- ~~**AP 28 — Strafprozess für Beschuldigte und Opfer (StPO):**~~ Erledigt (`Faelle/RaufereiDiversion.lean`, `Fragen/Strafprozess.lean`, `StPO/Beendigung.lean`, `StPO/Diversion.lean`, `StPO/Haft.lean`, `StPO/Rechte.lean`). Offen: Haftverhandlung und Höchstdauer der Untersuchungshaft (§§ 176, 178), Hausarrest (§ 173a), gelindere Mittel im Einzelnen, Tatbegehungs-Haftgründe lit a bis d, §§ 206 bis 209 im Einzelnen, Ermittlungsverfahren (§§ 193 bis 195), Nichtigkeitsbeschwerde und Berufung am Bezirksgericht im Übrigen, Fristberechnung der StPO (§ 84), Prozessbegleitung (§ 66b), Verfahrenshilfe (§§ 61 bis 63). *Ursprünglicher Plan:* Beschuldigtenrechte (§§ 49, 50, 58, 59),
   Opferrechte und Privatbeteiligung (§§ 65 bis 67), Diversion (§§ 198 bis 209: Voraussetzungen,
   Geldbetrag, gemeinnützige Leistungen, Probezeit), Festnahme und Untersuchungshaft (§§ 170, 173, 174,
   175: Haftgründe, Fristen), Einstellung (§§ 190, 191), Rechtsmittelfristen (§§ 284, 294, 466).
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

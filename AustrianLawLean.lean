@@ -240,3 +240,9 @@ import AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
 import AustrianLawLean.Faelle.Vorsorge
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.PatVG.Patientenverfuegung
+import AustrianLawLean.Faelle.RaufereiDiversion
+import AustrianLawLean.Fragen.Strafprozess
+import AustrianLawLean.StPO.Beendigung
+import AustrianLawLean.StPO.Diversion
+import AustrianLawLean.StPO.Haft
+import AustrianLawLean.StPO.Rechte

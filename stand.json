@@ -8481,6 +8481,270 @@
       "dateien": [
         "AustrianLawLean/PatVG/Patientenverfuegung.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40267158",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40181022",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40221668",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40261194",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40181026",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40267162",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40229378",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40258338",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40281254",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40267187",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40189439",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40267188",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40092941",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40189442",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40189463",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40092944",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40092945",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40050661",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40092946",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40173771",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40164029",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40267192",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "294",
+      "dokumentnummer": "NOR40267194",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "466",
+      "dokumentnummer": "NOR40267205",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -9749,6 +10013,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PatVG/Patientenverfuegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §198",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Diversion.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Haft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Rechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §191",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §284",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
       ]
     }
   ],
