@@ -1,0 +1,164 @@
+import AustrianLawLean.Grundlagen.Bauen
+
+/-!
+# Steiermärkisches Baugesetz (Querschnitt: Gartenhaus, Schwimmbecken, Photovoltaik, Carport, Einfriedung)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 19: LST40035774, § 20: LST40035775,
+§ 21: LST40035841. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
+
+§ 19 Stmk BauG: „Folgende Vorhaben sind baubewilligungspflichtig, sofern sich aus den §§ 20 und 21
+nichts anderes ergibt: 1. Neu-, Zu- oder Umbauten von baulichen Anlagen sowie größere Renovierungen
+(§ 4 Z 34a); […] 5. Photovoltaikanlagen auf Freiflächen mit einer installierten elektrischen
+Engpassleistung von mehr als 500 kW p […]“
+
+§ 20 Z 2 Stmk BauG (vereinfachtes Verfahren): „die Errichtung, Änderung oder Erweiterung von […]
+c) Schutzdächern (Flugdächern) mit einer überdeckten Fläche von mehr als 40 m², auch wenn diese als
+Zubau zu einem Gebäude ausgeführt werden; d) Nebengebäuden; […] g) Einfriedungen mit einer Höhe von
+mehr als 1,5 m […] k) Photovoltaikanlagen auf Freiflächen mit einer installierten elektrischen
+Engpassleistung von mehr als 100 kW p […] l) Photovoltaikanlagen und solarthermische Anlagen mit einer
+Höhe von mehr als 3,50 m;“
+
+§ 21 Abs 1 Z 2 Stmk BauG (meldepflichtig): „Zu den meldepflichtigen Vorhaben gehört die Errichtung,
+Änderung oder Erweiterung von: […] 2. kleineren baulichen Anlagen, wie insbesondere […] b) […]
+Schutzdächer (Flugdächer) mit einer überdeckten Fläche von insgesamt höchstens 40 m², auch wenn diese
+als Zubau zu einem Gebäude ausgeführt werden […] d) Wasserbecken bis zu insgesamt 100 m³ Rauminhalt,
+[…] g) Nebengebäude im Bauland bis zu einer Gesamtfläche von insgesamt 40 m²; […] n) Einfriedungen
+bis zu einer Höhe von 1,5 m jeweils über dem angrenzenden natürlichen Gelände; o) Photovoltaikanlagen
+und solarthermische Anlagen, die auf Dach- oder Fassadenflächen oder vorspringenden Bauteilen von
+baulichen Anlagen angebracht oder in diese integriert werden, sowie Photovoltaikanlagen auf
+Freiflächen mit einer installierten elektrischen Engpassleistung bis zu 100 kW p und solarthermische
+Anlagen auf Freiflächen bis zu einer Brutto-Fläche von insgesamt nicht mehr als 600 m²; dabei dürfen
+Anlagen und ihre Teile eine Höhe von 3,50 m nicht überschreiten;“
+
+§ 21 Abs 3 und 4 Stmk BauG: „Meldepflichtige Vorhaben sind vor ihrer Ausführung der Gemeinde schriftlich
+mitzuteilen. […] (4) Durch meldepflichtige Vorhaben dürfen Bau- und Raumordnungsvorschriften, wie
+insbesondere festgelegte Bauflucht-, Baugrenz- und Straßenfluchtlinien, sowie die Vorschriften über
+Abstände nicht verletzt werden.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+VwGH, Rechtssatz Ra 2016/06/0149 (ECLI:AT:VWGH:2017:RA2016060149.L01, zu § 21 Abs 1 Z 2 lit g und h
+in der damaligen Fassung): „Eine bauliche Anlage, die ihrer Zweckbestimmung nach auch dem Aufenthalt von
+Personen dient und die über eine Abortanlage verfügt, ist nicht als Gerätehütte oder Gewächshaus im Sinn
+des § 21 Abs. 1 Z 2 lit. g und h Stmk BauG 1995 zu betrachten […]“. Im selben Verfahren (Rechtssatz L02,
+ECLI:AT:VWGH:2017:RA2016060149.L02): Eine Anlage mit rund 54 m² übersteigt die Größe, von der der
+Landesgesetzgeber bei bewilligungsfreien (Neben-)Gebäuden (Flächenbegrenzung von 40 m²) ausgeht. Das
+Modell nimmt wie das Gesetz die 40-m²-Grenze; die Annahme, ein Gartenhaus sei ein Nebengebäude, gilt nur
+für Hütten ohne Aufenthaltsfunktion (Anwendung dieses Rechtssatzes, nicht dessen Wortlaut).
+
+## Befunde
+
+* **Meldung statt Bewilligung bis 40 m² (`gartenhaus_randfaelle`):** Ein Gartenhaus (Nebengebäude) im
+  Bauland ist bis einschließlich 40 m² nur meldepflichtig, darüber im vereinfachten Verfahren zu
+  bewilligen. Frei ist in der Steiermark kein Gartenhaus.
+* **Pool bis 100 m³ (`pool_randfaelle`):** Bis einschließlich 100 m³ Rauminhalt meldepflichtig, darüber
+  baubewilligungspflichtig.
+* **Photovoltaik in drei Stufen (`pv_randfaelle`):** Auf dem Dach oder an der Fassade meldepflichtig,
+  solange die Anlage höchstens 3,50 m hoch ist; auf Freiflächen bis einschließlich 100 kW p
+  meldepflichtig, darüber bis einschließlich 500 kW p im vereinfachten Verfahren, darüber
+  baubewilligungspflichtig. Genau 100 kW und genau 500 kW gehören zur jeweils milderen Stufe.
+* **Carport und Einfriedung (`carport_einfriedung_randfaelle`):** Schutzdach bis einschließlich 40 m²
+  meldepflichtig, Einfriedung bis einschließlich 1,5 m meldepflichtig; jeweils darüber vereinfachtes
+  Verfahren.
+* **Meldung und Abstände (`melden_nur_mit_abstaenden`):** Werden die Abstandsvorschriften nicht
+  eingehalten, ist die Meldung kein zulässiger Weg (Abs 4); das Modell antwortet dann `none`.
+
+## Nicht modelliert
+
+* Schutzzonen und Ortsbild (das Gesetz nennt sie bei diesen Vorhaben nicht; `schutzzone = true` ergibt
+  `none`), Kleingartenanlagen (§ 21 Abs 1 Z 2 lit m), Gewächshäuser, Pergolen.
+* Welches Verfahren gilt, wenn die Abstandsvorschriften verletzt werden (`none`).
+* „Gesamtfläche von insgesamt“: die Summe mehrerer Nebengebäude. Das Modell prüft das einzelne Gartenhaus.
+* Die Einordnung einer Hütte als Nebengebäude (Aufenthaltsfunktion, siehe Rechtsprechung).
+* Kleinhäuser (§ 20 Z 1), Garagen, Zufahrten, Batteriespeicher.
+* Engpassleistung gegenüber kW p: beide werden als `leistung` in Watt gelesen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.StmkBauG
+
+open Grundlagen.Bauen
+
+/-- § 21 Abs 4: Eine Meldung ist nur möglich, wenn die Abstandsvorschriften nicht verletzt werden;
+    sonst weiß das Modell das Verfahren nicht (`none`). -/
+def meldung (l : Lage) : Option Verfahren :=
+  if l.abstandsflaechenEingehalten then some .mitteilung else none
+
+/-- Was verlangt das Steiermärkische Baugesetz für das Vorhaben? -/
+def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
+  if l.schutzzone then none else
+  match v with
+  | .gartenhaus f _ _ _ =>
+      if l.widmung.istBauland && f ≤ qm 40 then meldung l else some .bewilligungVereinfacht
+  | .schwimmbecken vol _ _ _ => if vol ≤ kubikmeter 100 then meldung l else some .bewilligung
+  | .photovoltaik p =>
+      if p.aufBauwerk then
+        (if p.hoehe ≤ 350 then meldung l else some .bewilligungVereinfacht)
+      else if kilowatt 500 < p.leistung then some .bewilligung
+      else if kilowatt 100 < p.leistung || 350 < p.hoehe then some .bewilligungVereinfacht
+      else meldung l
+  | .carport f _ => if f ≤ qm 40 then meldung l else some .bewilligungVereinfacht
+  | .einfriedung h _ _ => if h ≤ 150 then meldung l else some .bewilligungVereinfacht
+
+/-- Randfälle beim Gartenhaus im Hausgarten: 40 m² meldepflichtig, 40 m² und 1 dm² vereinfachtes
+    Verfahren; im Grünland schon das kleine Häuschen im vereinfachten Verfahren. -/
+theorem gartenhaus_randfaelle :
+    verfahren (.gartenhaus (qm 40) 300 800 true) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.gartenhaus (qm 40 + 1) 300 800 true) Lage.hausgarten = some .bewilligungVereinfacht ∧
+    verfahren (.gartenhaus (qm 10) 250 400 true) { Lage.hausgarten with widmung := .gruenland }
+      = some .bewilligungVereinfacht := by
+  decide
+
+/-- Randfälle beim Schwimmbecken: 100 m³ meldepflichtig, 1 Liter mehr baubewilligungspflichtig. -/
+theorem pool_randfaelle :
+    verfahren (.schwimmbecken (kubikmeter 100) (qm 40) 150 0) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.schwimmbecken (kubikmeter 100 + 1) (qm 40) 150 0) Lage.hausgarten
+      = some .bewilligung ∧
+    verfahren (.schwimmbecken (kubikmeter 40) (qm 20) 150 0) Lage.hausgarten = some .mitteilung := by
+  decide
+
+/-- Die Stufen bei Photovoltaik: Dach bis 3,50 m Meldung, darüber vereinfachtes Verfahren; Freifläche
+    bis 100 kW p Meldung, über 100 bis 500 kW p vereinfachtes Verfahren, über 500 kW p
+    Baubewilligung. -/
+theorem pv_randfaelle :
+    verfahren (.photovoltaik ⟨kilowatt 15, true, 350, true⟩) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.photovoltaik ⟨kilowatt 15, true, 351, true⟩) Lage.hausgarten
+      = some .bewilligungVereinfacht ∧
+    verfahren (.photovoltaik ⟨kilowatt 100, false, 300, false⟩) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.photovoltaik ⟨kilowatt 100 + 1, false, 300, false⟩) Lage.hausgarten
+      = some .bewilligungVereinfacht ∧
+    verfahren (.photovoltaik ⟨kilowatt 500, false, 300, false⟩) Lage.hausgarten
+      = some .bewilligungVereinfacht ∧
+    verfahren (.photovoltaik ⟨kilowatt 500 + 1, false, 300, false⟩) Lage.hausgarten
+      = some .bewilligung := by
+  decide
+
+/-- Randfälle bei Carport (Schutzdach) und Einfriedung: 40 m² bzw. 1,5 m meldepflichtig, 1 dm² bzw.
+    1 cm mehr vereinfachtes Verfahren. -/
+theorem carport_einfriedung_randfaelle :
+    verfahren (.carport (qm 40) 250) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.carport (qm 40 + 1) 250) Lage.hausgarten = some .bewilligungVereinfacht ∧
+    verfahren (.einfriedung 150 30 false) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.einfriedung 151 30 false) Lage.hausgarten = some .bewilligungVereinfacht := by
+  decide
+
+/-- Eine Meldung (`mitteilung`) setzt voraus, dass die Abstandsvorschriften eingehalten werden
+    (§ 21 Abs 4). -/
+theorem melden_nur_mit_abstaenden (v : Vorhaben) (l : Lage)
+    (h : verfahren v l = some .mitteilung) : l.abstandsflaechenEingehalten = true := by
+  cases hc : l.abstandsflaechenEingehalten
+  · unfold verfahren at h
+    cases v <;> simp [meldung, hc] at h <;> split at h <;> simp_all <;> split at h <;> simp_all
+  · rfl
+
+/-- Ohne eingehaltene Abstände ist die Meldung gesperrt: das Modell antwortet `none`. -/
+theorem keine_meldung_ohne_abstaende :
+    verfahren (.einfriedung 100 30 false)
+      { Lage.hausgarten with abstandsflaechenEingehalten := false } = none ∧
+    verfahren (.einfriedung 100 30 false) { Lage.hausgarten with schutzzone := true } = none := by
+  decide
+
+end AustrianLawLean.StmkBauG

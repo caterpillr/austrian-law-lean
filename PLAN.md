@@ -300,7 +300,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
 
 ### Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem
 
-- **AP 15 — Bauen am eigenen Grund (Landesrecht, Ländervergleich):** Bewilligungspflicht,
+- ~~**AP 15 — Bauen am eigenen Grund (Landesrecht, Ländervergleich):**~~ Erledigt (`Bauordnung.lean`, `BgldBauG/Querschnitt.lean`, `Faelle/Gartenhaus.lean`, `Fragen/Bauen.lean`, `Grundlagen/Bauen.lean`, `KBO/Querschnitt.lean`, `NOeBO/Querschnitt.lean`, `OoeBauO/Querschnitt.lean`, `SbgBauPolG/Querschnitt.lean`, `StmkBauG/Querschnitt.lean`, `TBO/Querschnitt.lean`, `VbgBauG/Querschnitt.lean`, `WrBO/Querschnitt.lean`). Offen: Schutzzonen und Ortsbild sind nur für Wien, NÖ und Salzburg modelliert, in den übrigen Ländern ergibt Schutzzone none. Schwimmbecken (Salzburg, Tirol), Photovoltaik (Tirol, Burgenland), Carport (NÖ, Salzburg, Tirol, Vorarlberg) none. Weitere Vorhaben (Zu- und Umbauten, Abbruch, Wärmepumpen, Terrassen, Pergolen), Gartenhäuser außerhalb des Baulands, mehrere Vorhaben je Wohnung, Bauvorschriften (Abstände, Höhen), Strafen bei Schwarzbau, Bauführerpflicht. Kurzbezeichnungen für Judikaturabfrage in Wien und Kärnten ergaben keine Treffer: händisch nachprüfen. *Ursprünglicher Plan:* Bewilligungspflicht,
   Bauanzeige und bewilligungsfreie Vorhaben (Gartenhaus, Pool, Photovoltaik, Carport) in allen neun
   Bauordnungen, Wien vollständig, die übrigen Länder im Querschnitt wie beim Jugendschutz.
   *Lieferung:* `Bauordnung.lean` (Ländervergleich), Fragen „Brauche ich für das Gartenhaus eine

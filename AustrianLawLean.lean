@@ -179,3 +179,16 @@ import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.PSG.Grunderwerb
 import AustrianLawLean.PSG.Privatstiftung
 import AustrianLawLean.UStG.Vermietung
+import AustrianLawLean.Bauordnung
+import AustrianLawLean.BgldBauG.Querschnitt
+import AustrianLawLean.Faelle.Gartenhaus
+import AustrianLawLean.Fragen.Bauen
+import AustrianLawLean.Grundlagen.Bauen
+import AustrianLawLean.KBO.Querschnitt
+import AustrianLawLean.NOeBO.Querschnitt
+import AustrianLawLean.OoeBauO.Querschnitt
+import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.StmkBauG.Querschnitt
+import AustrianLawLean.TBO.Querschnitt
+import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.WrBO.Querschnitt
