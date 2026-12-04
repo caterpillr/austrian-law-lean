@@ -281,7 +281,9 @@ def ansprueche (unbefugt : Bool) (v : Verschulden) : Entgeltansprueche :=
 def hoechstesEntgelt (entgelt : Nat) (v : Verschulden) : Nat :=
   if grobOderVorsatz v then 2 * entgelt else entgelt
 
-/-- Befund: Mit schwererem Verschulden steigt das Entgelt ohne Schadensnachweis nie. -/
+/-- Befund: Mit schwererem Verschulden **sinkt** das Entgelt ohne Schadensnachweis nie (es steigt von
+    leichter zu grober Fahrlässigkeit auf das Doppelte, § 53 Abs 3; Gegenbeispiel zur umgekehrten
+    Richtung: `hoechstesEntgelt 1000 .leicht = 1000 < 2000 = hoechstesEntgelt 1000 .grob`). -/
 theorem entgelt_monoton_im_verschulden (e : Nat) :
     hoechstesEntgelt e .keines ≤ hoechstesEntgelt e .leicht ∧
     hoechstesEntgelt e .leicht ≤ hoechstesEntgelt e .grob ∧
@@ -303,6 +305,7 @@ example :
     ansprueche true .vorsatz = ⟨true, true, true⟩ ∧
     ansprueche false .vorsatz = ⟨false, false, false⟩ ∧
     hoechstesEntgelt 1000 .vorsatz = 2000 ∧ hoechstesEntgelt 1000 .leicht = 1000 ∧
+    hoechstesEntgelt 1000 .grob = 2000 ∧
     unterlassungsklage false true = true ∧ unterlassungsklage false false = false := by
   decide
 

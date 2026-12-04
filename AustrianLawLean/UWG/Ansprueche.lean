@@ -72,6 +72,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
+Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm § 7):
+* **RS0078856 (OGH, zuletzt 4 Ob 91/24x, 25.2.2025):** „§ 7 Abs 1 UWG gewährt dem durch die Behauptung oder
+  Verbreitung herabsetzender Tatsachen Verletzten einen Schadenersatzanspruch, sofern diese Tatsachen
+  nicht erweislich wahr sind. Das Gesetz normiert hier eine Verschuldenshaftung mit umgekehrter
+  Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.“ Das Modell gibt den
+  Schadenersatz bei „nicht erweislich wahr“ ohne Entlastungsbeweis (Parameter fehlt, offen).
+
 Abfrage `ris.py judikatur "UWG §14" --gericht Justiz` (OGH, nur Rechtssätze zu Fragen der Fassung des
 Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
 * **RS0037461 (OGH):** „Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
@@ -80,15 +87,22 @@ Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
 
 ## Befunde
 
-* **Die Klagebefugnis hängt an der Vorschrift (`vki_nur_verbraucherfaelle`, `kammern_nicht_bei_9`):**
-  Der Verein für Konsumenteninformation klagt nur bei aggressiven oder irreführenden Geschäftspraktiken
-  (§ 1 Abs 1 Z 2, Abs 2 bis 4, §§ 1a, 2), nicht wegen Kennzeichenmissbrauchs (§ 9, nicht in § 14 Abs 1
-  genannt); die Wirtschaftskammer und die anderen Kammern nur in den Fällen der §§ 1, 1a, 2, 2a.
-* **Verbraucherschadenersatz nur für Z 1 bis 31 (`verbraucherersatz_nicht_z32`):** § 16 Abs 1 nennt die
-  Ziffern 1 bis 31 des Anhangs. Die Z 32 (Preisparität der Buchungsplattform) begründet im Modell keinen
-  Verbraucherschadenersatz nach Abs 1.
-* **Herabsetzung: Schadenersatz ohne Verschulden (`herabsetzung_unbewiesen_alles`):** Nach § 7 Abs 1
-  genügt, dass die Tatsachen nicht erweislich wahr sind; Verschulden verlangt der Wortlaut nicht. Bei
+* **Die Klagebefugnis hängt an der Vorschrift (`vki_nur_verbraucherfaelle`, `p14_regelt_p7_p9_nicht`):**
+  Der Verein für Konsumenteninformation klagt nach § 14 nur bei aggressiven oder irreführenden
+  Geschäftspraktiken (§ 1 Abs 1 Z 2, Abs 2 bis 4, §§ 1a, 2); die Wirtschaftskammer und die anderen
+  Kammern nur in den Fällen der §§ 1, 1a, 2, 2a. Für §§ 7, 9 und 13 regelt § 14 die Klagebefugnis gar
+  nicht: Dort gibt die Vorschrift selbst den Unterlassungsanspruch (§ 7 Abs 1 Satz 2, § 9 Abs 1), und
+  `darfKlagen` liefert `none`, nicht „darf nicht klagen“.
+* **Verbraucherschadenersatz für Z 1 bis 31 und die allgemeinen Tatbestände (`verbraucherersatz_nicht_z32`,
+  `verbraucherersatz_faelle`):** § 16 Abs 1 nennt die Ziffern 1 bis 31 des Anhangs sowie die sonst nach
+  § 1 Abs 1 Z 2, § 1a Abs 1 bis 3, § 2 oder § 2a unlauteren Praktiken. Die Z 32 (Preisparität der
+  Buchungsplattform) allein begründet im Modell keinen Verbraucherschadenersatz, wohl aber, wenn die
+  Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a ist nicht modelliert.
+* **Herabsetzung: Schadenersatz bei nicht erweislich wahren Tatsachen (`herabsetzung_unbewiesen_alles`):**
+  Nach dem Wortlaut des § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind. Nach **OGH
+  RS0078856** ist das aber „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls
+  auch eine Haftung bei gutem Glauben“. Das Modell nimmt an, dass der Mitteilende den Entlastungsbeweis
+  nicht führt (er ist nicht modelliert; seine Reichweite ist offen). Bei
   vertraulichen Mitteilungen mit berechtigtem Interesse braucht es dagegen die erwiesene Unwahrheit
   (Unterlassung) und Kennen oder Kennenmüssen (Schadenersatz): `vertraulich_unbewiesen_reicht_nicht`.
 * **Abmahnung nur bei allen drei Merkmalen (`abmahnung_alle_drei`):** Fehlt eines der drei Merkmale des
@@ -183,30 +197,44 @@ def verbraucherVorschrift : Vorschrift → Bool
   | .p1Verbraucher | .p1a | .p2 => true
   | _ => false
 
+/-- Die Vorschriften, für die § 14 überhaupt die Klagebefugnis regelt. Bei §§ 7 und 9 gibt die
+    Vorschrift selbst den Unterlassungsanspruch (§ 7 Abs 1 Satz 2: „Der Verletzte kann auch den
+    Anspruch geltend machen“; § 9 Abs 1: „kann von diesem auf Unterlassung in Anspruch genommen
+    werden“), bei § 13 gilt eine eigene Regelung; in § 14 stehen sie nicht. -/
+def p14Regelt : Vorschrift → Bool
+  | .p7 | .p9 | .p13 => false
+  | _ => true
+
 /-- § 14 Abs 1 und 2: Darf diese Klägerin den Anspruch auf Unterlassung wegen dieser Vorschrift
-    geltend machen? -/
-def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Bool :=
-  match wer with
-  | .mitbewerber => mitbewerberVorschrift v && k.gleichartig
-  | .vereinigung => mitbewerberVorschrift v && k.interessenBeruehrt
-  | .kammerOderBehoerde => kammerVorschrift v
-  | .vki => verbraucherVorschrift v
-  | .auslaendischeStelle =>
-    verbraucherVorschrift v && k.ursprungInOesterreich && k.interessenImAnderenStaat &&
-      k.zweckRechtfertigt
+    geltend machen? `none`, wenn § 14 die Klagebefugnis für die Vorschrift nicht regelt (§§ 7, 9, 13:
+    die Vorschrift selbst gibt den Anspruch); das heißt nicht „darf nicht klagen“. -/
+def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Option Bool :=
+  if p14Regelt v then
+    some (match wer with
+      | .mitbewerber => mitbewerberVorschrift v && k.gleichartig
+      | .vereinigung => mitbewerberVorschrift v && k.interessenBeruehrt
+      | .kammerOderBehoerde => kammerVorschrift v
+      | .vki => verbraucherVorschrift v
+      | .auslaendischeStelle =>
+        verbraucherVorschrift v && k.ursprungInOesterreich && k.interessenImAnderenStaat &&
+          k.zweckRechtfertigt)
+  else none
 
-/-- Befund: Der VKI klagt nur bei Verbraucherpraktiken, nicht wegen Kennzeichenmissbrauchs. -/
+/-- Befund: Der VKI klagt nach § 14 nur bei Verbraucherpraktiken; bei § 9 (Kennzeichenmissbrauch) regelt
+    § 14 die Klagebefugnis nicht (`none`). -/
 theorem vki_nur_verbraucherfaelle (k : KlContext) :
-    darfKlagen k .vki .p2 = true ∧ darfKlagen k .vki .p1a = true ∧
-    darfKlagen k .vki .p1Wettbewerb = false ∧ darfKlagen k .vki .p9 = false := by
-  simp [darfKlagen, verbraucherVorschrift]
+    darfKlagen k .vki .p2 = some true ∧ darfKlagen k .vki .p1a = some true ∧
+    darfKlagen k .vki .p1Wettbewerb = some false ∧ darfKlagen k .vki .p9 = none := by
+  simp [darfKlagen, p14Regelt, verbraucherVorschrift]
 
-/-- Befund: Die Kammern, der ÖGB und die BWB sind bei Kennzeichenmissbrauch (§ 9) und bei § 10 nicht
-    klageberechtigt; § 14 Abs 1 Satz 1 nennt § 9 gar nicht. -/
-theorem kammern_nicht_bei_9 (k : KlContext) :
-    darfKlagen k .kammerOderBehoerde .p9 = false ∧ darfKlagen k .kammerOderBehoerde .p10 = false ∧
-    darfKlagen k .mitbewerber .p9 = false ∧ darfKlagen k .kammerOderBehoerde .p2 = true := by
-  simp [darfKlagen, kammerVorschrift, mitbewerberVorschrift]
+/-- Befund: Für §§ 7, 9 und 13 regelt § 14 die Klagebefugnis für keine Klägerin (`none`; die Vorschrift
+    gibt den Anspruch selbst). Die Kammern, der ÖGB und die BWB sind bei § 10 nach § 14 Abs 1 Satz 2
+    nicht klageberechtigt (`some false`), bei § 2 schon. -/
+theorem p14_regelt_p7_p9_nicht (k : KlContext) (wer : Kl) :
+    darfKlagen k wer .p9 = none ∧ darfKlagen k wer .p7 = none ∧
+    darfKlagen k .kammerOderBehoerde .p10 = some false ∧
+    darfKlagen k .kammerOderBehoerde .p2 = some true := by
+  simp [darfKlagen, p14Regelt, kammerVorschrift]
 
 /-- Wer nach § 14 Abs 1 Satz 2 klagen darf, darf auch als Mitbewerber klagen, wenn er diese Rolle hat:
     die Vorschriften der Kammern sind eine Teilmenge der Vorschriften des Satzes 1. -/
@@ -229,12 +257,43 @@ theorem verbraucherersatz_nicht_z32 :
   decide
 
 /-- § 16 Abs 1: Schadenersatz des Verbrauchers setzt voraus, dass er zu einer Entscheidung veranlasst
-    wurde, die er sonst nicht getroffen hätte (Parameter) und dass die Praktik unlauter war. -/
+    wurde, die er sonst nicht getroffen hätte (Parameter `verbraucherEntschieden`), und eine der drei
+    Gruppen der Norm: (a) eine nach Z 1 bis 31 des Anhangs aggressive oder irreführende Praktik, (b) eine
+    sonst nach § 1a Abs 1 bis 3 oder § 2 unlautere Praktik (aggressiv oder irreführend nach den
+    allgemeinen Tatbeständen; das gilt auch für eine Praktik der Z 32, die zugleich § 1a Abs 1 oder § 2
+    erfüllt), (c) eine sonst nach § 1 Abs 1 Z 2 unlautere Praktik (sorgfaltswidrig und geeignet, das
+    Verhalten des Durchschnittsverbrauchers wesentlich zu beeinflussen). Die Z 32 allein genügt nicht,
+    und eine Ziffer, die es im Anhang nicht gibt, zählt nicht als Anhang (wie in `einordnung`). -/
 def verbraucherersatz (p : Praktik) (verbraucherEntschieden : Bool) : Bool :=
   verbraucherEntschieden &&
-    (match p.anhangZiffer with
-     | some z => verbraucherersatzAnhang z
-     | none => einordnung p == .irrefuehrend || einordnung p == .aggressiv)
+    (match einordnung p with
+     | .schwarzeListeIrrefuehrend | .schwarzeListeAggressiv => true
+     | .schwarzeListeBuchungsplattform => aggressivNachAbs1 p || irrefuehrendNachAbs1Oder4 p
+     | .irrefuehrend | .aggressiv => true
+     | .sonstUnlauter => p.sorgfaltswidrig && p.beeinflusstVerbraucher
+     | .keinTatbestandErfuellt => false)
+
+/-- Eine Praktik der Z 32 (Preisparität der Buchungsplattform). -/
+def z32 : Praktik := { anhangZiffer := some ⟨32, 0⟩ }
+
+/-- Eine Praktik mit einer Ziffer, die es im Anhang nicht gibt. -/
+def z99 : Praktik := { anhangZiffer := some ⟨99, 0⟩ }
+
+/-- Befund (§ 16 Abs 1): Die Z 32 allein begründet keinen Verbraucherschadenersatz; erfüllt die Praktik
+    zugleich § 1a Abs 1 oder § 2, schon. Eine sonst nach § 1 Abs 1 Z 2 unlautere Praktik begründet ihn,
+    eine nur sonst unlautere ohne Sorgfaltswidrigkeit nicht; eine nicht vorhandene Ziffer ist
+    unbeachtlich. -/
+theorem verbraucherersatz_faelle :
+    verbraucherersatz z32 true = false ∧
+    verbraucherersatz { z32 with veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } true
+      = true ∧
+    verbraucherersatz
+      { sonstUnlauter := true, sorgfaltswidrig := true, beeinflusstVerbraucher := true,
+        veranlasstEntscheidung := true } true = true ∧
+    verbraucherersatz { sonstUnlauter := true } true = false ∧
+    verbraucherersatz { z99 with unrichtigeAngabe := true, veranlasstEntscheidung := true } true
+      = true := by
+  decide
 
 /-- § 16 Abs 2: Welche Zuwiderhandlungen einen Unternehmer berechtigen, Schadenersatz und den
     entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert). -/
@@ -269,7 +328,9 @@ structure Herabsetzung where
   widerruf : Bool
   deriving DecidableEq, Repr
 
-/-- § 7: Ansprüche bei der Behauptung oder Verbreitung kreditschädigender Tatsachen. `tatbestand`:
+/-- § 7: Ansprüche bei der Behauptung oder Verbreitung kreditschädigender Tatsachen. Der Schadenersatz
+    folgt dem Wortlaut („nicht erweislich wahr“); die Verschuldenshaftung mit umgekehrter Beweislast
+    nach OGH RS0078856 ist nur als Annahme „kein Entlastungsbeweis“ enthalten. `tatbestand`:
     zu Zwecken des Wettbewerbes über das Unternehmen eines anderen Tatsachen behauptet oder
     verbreitet, die geeignet sind, den Betrieb oder den Kredit zu schädigen (Parameter).
     `vertraulich`: vertrauliche Mitteilung, an der der Mitteilende oder der Empfänger ein berechtigtes
@@ -281,8 +342,10 @@ def herabsetzung (tatbestand : Bool) (w : Wahrheit) (vertraulich kannteOderMusst
   else if vertraulich then ⟨w == .unwahr, kannteOderMusste, true⟩
   else ⟨true, true, true⟩
 
-/-- Befund: Nach § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind: alle drei Ansprüche,
-    ohne Verschulden. -/
+/-- Befund: Nach dem Wortlaut des § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind: alle
+    drei Ansprüche. Beim Schadenersatz ist das nach OGH RS0078856 eine Verschuldenshaftung mit
+    umgekehrter Beweislast; das Modell nimmt an, dass der Mitteilende den Entlastungsbeweis nicht
+    führt (nicht modelliert). -/
 theorem herabsetzung_unbewiesen_alles :
     herabsetzung true .unbewiesen false false = ⟨true, true, true⟩ ∧
     herabsetzung true .unwahr false false = ⟨true, true, true⟩ := by

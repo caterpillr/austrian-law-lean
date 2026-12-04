@@ -64,10 +64,11 @@ Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
   und fahrlässige Verletzungen ohne vorherigen Zugang der Bedingungen sind folgenlos
   (`ohne_urkunde_keine_folge`).
 * **Bloße Meldungen:** Leistungsfreiheit nur bei Vorsatz (`meldung_nur_bei_vorsatz`).
-* **Ohne Kündigung binnen eines Monats keine Leistungsfreiheit** vor dem Versicherungsfall
-  (`ohne_kuendigung_keine_leistungsfreiheit`).
+* **Ohne Kündigung binnen eines Monats keine Leistungsfreiheit** vor dem Versicherungsfall, soweit die
+  Ausnahme des Kündigungszwangs nicht greift (`ohne_kuendigung_keine_leistungsfreiheit`; das Modell kennt
+  die Ausnahme nach RS0080523 nicht, siehe „Nicht modelliert“).
 * **Äquivalenz:** Die anteilige Leistung wächst mit der vereinbarten Prämie
-  (`anteilsleistung_monoton`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`).
+  (`anteilsleistung_monoton`), übersteigt die Entschädigung nie (`anteilsleistung_le`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`).
 * **Rücktrittsklauseln sind unwirksam** (`ruecktrittsklausel_unwirksam`).
 
 **Annahmen:** (1) Das Verschulden (Grad) ist Parameter; das Modell bewertet es nicht. (2) Ob eine
@@ -81,6 +82,14 @@ bestimmt der Aufrufer.
 ## Nicht modelliert
 
 * Die Beurteilung, ob Verschulden vorliegt, und der Beweis (Beweislast, Gegenbeweis).
+* **Ausnahme vom Kündigungszwang (offen):** Nach **OGH RS0080523** (Abfrage `VersVG §6 Abs1`) besteht der
+  Kündigungszwang des § 6 Abs 1 VersVG nicht, wenn der Versicherer erst nach dem Schadensfall davon
+  Kenntnis erlangt hat, dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter
+  Fahrer den Unfallwagen gelenkt hat. Das Modell liefert für eine solche Lage (Kenntnis nach dem
+  Versicherungsfall, keine Kündigung) `.keineLeistungsfreiheit`. Ob der Rechtssatz über die
+  Führerscheinklausel hinaus auch für andere Obliegenheiten vor dem Versicherungsfall gilt (etwa die
+  dauernde Sicherungsobliegenheit, Fall 4.4), ist eine offene Frage; deshalb gilt der Befund oben nur
+  mit dem Vorbehalt, dass die Ausnahme nicht greift.
 * Die Leistungsfreiheit bei Gefahrerhöhung und bei Verletzung vorvertraglicher Anzeigepflichten
   (eigene Abschnitte des VersVG), vorläufige Deckung, Sonderregeln einzelner Sparten (etwa der
   Haftpflichtversicherung).
@@ -262,6 +271,16 @@ example :
       ⟨2026, 1, 20⟩ = false := by
   decide
 
+/-- Beispiel (Nicht-Leerheit von `meldung_nur_bei_vorsatz`): Eine bloße Meldung, vorsätzlich verletzt
+    und rechtzeitig gekündigt, führt zur Leistungsfreiheit; bei grober Fahrlässigkeit nicht. -/
+example :
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
+            zweck := { bloesseMeldung := true }, kuendigung := some ⟨2026, 1, 31⟩ } = .leistungsfrei ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .groberFahrlaessigkeit,
+            zweck := { bloesseMeldung := true }, kuendigung := some ⟨2026, 1, 31⟩ }
+      = .keineLeistungsfreiheit := by
+  decide
+
 /-- Befund: Unverschuldete Verletzung einer Obliegenheit vor dem Versicherungsfall führt nie zur
     Leistungsfreiheit (§ 6 Abs 1 Satz 1). -/
 theorem unverschuldet_nie_leistungsfrei (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
@@ -280,8 +299,11 @@ theorem ohne_urkunde_keine_folge (v : Verletzung) (hf : v.verschulden.fahrlaessi
     (hu : v.urkundeZugegangen = false) : folge v = .keineLeistungsfreiheit := by
   simp [folge, hf, hu]
 
-/-- Befund (§ 6 Abs 1 Satz 3): Hat der Versicherer nicht innerhalb eines Monats gekündigt, kann er
-    sich vor dem Versicherungsfall auf die Leistungsfreiheit nicht berufen. -/
+/-- Befund (§ 6 Abs 1 Satz 3): Hat der Versicherer überhaupt nicht gekündigt (`kuendigung = none`), kann
+    er sich vor dem Versicherungsfall auf die Leistungsfreiheit nicht berufen. Die verspätete Kündigung
+    zeigt das Beispiel oben (`kuendigungRechtzeitig`). Die Ausnahme des Kündigungszwangs nach OGH
+    RS0080523 (Kenntnis erst nach dem Schadensfall, Führerscheinklausel) ist nicht modelliert, siehe
+    „Nicht modelliert“. -/
 theorem ohne_kuendigung_keine_leistungsfreiheit (v : Verletzung)
     (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none) :
     folge v = .keineLeistungsfreiheit := by
@@ -296,7 +318,8 @@ theorem meldung_nur_bei_vorsatz (v : Verletzung) (hz : v.zeitpunkt = .vorVersich
   simp [folge, hz, hm, hne]
 
 /-- Befund (§ 6 Abs 1a Satz 1): Je höher die vereinbarte Prämie im Verhältnis zur Tarifprämie, desto
-    mehr zahlt der Versicherer (monoton), ohne die Entschädigung je zu übersteigen. -/
+    mehr zahlt der Versicherer (monoton). Dass die Entschädigung nie überstiegen wird, beweist
+    `anteilsleistung_le`. -/
 theorem anteilsleistung_monoton (v1 v2 tarif e : Nat) (h : v1 ≤ v2) :
     anteilsleistung v1 tarif e ≤ anteilsleistung v2 tarif e := by
   unfold anteilsleistung
@@ -304,6 +327,13 @@ theorem anteilsleistung_monoton (v1 v2 tarif e : Nat) (h : v1 ≤ v2) :
   · exact Nat.le_refl _
   · exact Nat.le_min.2 ⟨Nat.min_le_left _ _, Nat.le_trans (Nat.min_le_right _ _)
       (Nat.div_le_div_right (Nat.mul_le_mul_left _ h))⟩
+
+/-- Befund (§ 6 Abs 1a Satz 1): Der Versicherer zahlt nie mehr als die Entschädigung. -/
+theorem anteilsleistung_le (v tarif e : Nat) : anteilsleistung v tarif e ≤ e := by
+  unfold anteilsleistung
+  split
+  · exact Nat.le_refl _
+  · exact Nat.min_le_left _ _
 
 /-- Befund: Entspricht die vereinbarte Prämie der Tarifprämie, zahlt der Versicherer die volle
     Entschädigung. -/

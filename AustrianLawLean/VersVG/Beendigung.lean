@@ -67,8 +67,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Versicherungsscheins samt (ordnungsgemäßer) Belehrung.
 * **Lebensversicherung 30, sonst 14 Tage** (`rucktritt_14_oder_30_tage`).
 * **Kündigungsfrist nur gleich und 1 bis 3 Monate** (`kuendigungsfrist_unsymmetrisch_unzulaessig`).
-* **Verbraucher können nach drei Jahren, aber nicht davor kündigen**
-  (`verbraucher_nicht_vor_drei_jahren`).
+* **Verbraucher können nach drei Jahren, aber nicht davor kündigen**: gezeigt an vier Terminen eines
+  Vertrags auf 5 Jahre ab dem 1. März 2026 (`verbraucher_nicht_vor_drei_jahren`), kein allgemeiner Satz.
 * **Kündigung nach dem Versicherungsfall ist früher möglich als später** (`kuendigung_fall_monoton`).
 
 **Annahmen:** (1) Tage und Datum nach `AVG.Fristen` (Jahr ab 2000); „innerhalb von 14 Tagen“ endet am

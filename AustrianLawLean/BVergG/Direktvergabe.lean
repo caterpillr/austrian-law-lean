@@ -157,6 +157,15 @@ theorem direktvergabe_nur_unterschwellig (s : Schwellen) (art : Leistung) (a : B
     cases art <;> cases a <;> simp [schwelle, direktvergabeZulaessig] at hd ⊢ <;> omega
   simp [bereich, hn]
 
+/-- Beispiel (Nicht-Leerheit von `direktvergabe_nur_unterschwellig`): `schwellen2026` erfüllt die
+    Hypothesen (140 000 ≤ 216 000, 140 000 ≤ 750 000, 200 000 ≤ 5 404 000), und die Folgerung tritt ein. -/
+example :
+    schwellen2026.anhangIIILD ≤ schwellen2026.uebrigeLD ∧
+    schwellen2026.anhangIIILD ≤ schwellen2026.anhangXVI ∧ 200000 ≤ schwellen2026.bau ∧
+    direktvergabeZulaessig schwellen2026 .lieferung 100000 = true ∧
+    bereich schwellen2026 .lieferung true 100000 = .unter := by
+  decide
+
 /-- Befund (Vergleich zweier Fassungen): Bauaufträge von 143 000 bis 199 999 Euro sind seit 1. März
     2026 direkt vergebbar (vorher nicht); Lieferaufträge von 140 000 bis 142 999 Euro nicht mehr
     (vorher schon); darunter und darüber ändert sich nichts. -/

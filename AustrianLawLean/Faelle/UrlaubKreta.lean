@@ -12,11 +12,12 @@ import AustrianLawLean.VersVG.Beendigung
 ## Sachverhalt
 
 Anna Berger bucht bei einem Reiseveranstalter für ihre Familie acht Tage Kreta: Flug und Hotel zu einem
-Gesamtpreis von 2 400 Euro. Der Vertrag erlaubt eine Preiserhöhung wegen der Treibstoffkosten, nennt die
+Gesamtpreis von 2 400 Euro, den sie schon voll gezahlt hat. Der Vertrag erlaubt eine Preiserhöhung
+wegen der Treibstoffkosten, nennt die
 Berechnung und weist auf den Anspruch auf Preissenkung hin; als Entschädigungspauschale für einen
 Rücktritt nennt er 25 Prozent des Preises. Achtzehn Tage vor Reisebeginn schreibt der Veranstalter, der
 Preis steige wegen des Kerosins um 6 Prozent (144 Euro). Anna ist verärgert; außerdem streicht ihr
-Arbeitgeber den Urlaub. Sie tritt (vierzig Tage vor Reisebeginn) zurück.
+Arbeitgeber den Urlaub. Sie tritt zwölf Tage vor Reisebeginn zurück.
 
 Annas Schwester hat dasselbe Paket gebucht und reist. Ihr Hotel ist an vier der acht Tage wegen einer
 Baustelle neben dem Haus sehr laut. Sie teilt das dem Veranstalter nicht mit. Eine Minderung von
@@ -27,7 +28,9 @@ Bedingungen, die ihr bei Vertragsabschluss zugegangen sind, ein zusätzliches Si
 (Gefahrminderung). Anna hat es aus Nachlässigkeit nicht angebracht (leichte Fahrlässigkeit). Der
 Einbrecher kam durch das Fenster, das Schloss hätte nichts geändert. Der Versicherer erfährt von der
 Obliegenheitsverletzung am 1. März 2027 und kündigt am 22. März. Die Verhandlungen über die
-Entschädigung sind am 10. März 2027 abgeschlossen; Anna will die Versicherung am 5. April 2027 kündigen.
+Entschädigung sind am 10. März 2027 abgeschlossen; Anna will die Versicherung am 5. April 2027 kündigen
+(für den Fall, dass der Vertrag dann noch besteht: Hat der Versicherer am 22. März nach § 6 Abs 1 VersVG
+„ohne Einhaltung einer Kündigungsfrist“ gekündigt, ist er schon beendet; Teil 7 prüft nur Annas Frist.)
 Außerdem hatte Anna die Folgeprämie nicht gezahlt; der Versicherer setzte ihr schriftlich eine
 Zahlungsfrist von zehn Tagen mit Angabe der Rechtsfolgen. Der Einbruch geschah nach Ablauf dieser Frist.
 
@@ -46,12 +49,17 @@ Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertrag
   werden 1 800 Euro binnen 14 Tagen (§ 10 Abs 1 und 4 PRG, `ruecktritt_mit_pauschale`). Ohne die Umstände
   nach § 10 Abs 2 (eine Wertung des Einzelfalls) gäbe es kein kostenloses Rücktrittsrecht.
 * **Preisminderung:** Vier von acht Tagen mit 30 Prozent gemindert vom Pauschalpreis: 360 Euro; die
-  entgangene Urlaubsfreude kommt bei erheblicher Vertragswidrigkeit dazu, und die unterlassene Mitteilung
-  kann als Mitverschulden angerechnet werden (§§ 11 Abs 2, 12 PRG, `laerm_preisminderung`).
+  entgangene Urlaubsfreude kommt beim Schadenersatz bei erheblicher Vertragswidrigkeit dazu. Die
+  unterlassene Mitteilung kann nach dem Wortlaut nur beim **Schadenersatz** als Mitverschulden angerechnet
+  werden (§ 12 Abs 2 Satz 3 PRG); ob auch die Preisminderung gekürzt wird, ist offen und hier nicht
+  entschieden (§§ 11 Abs 2, 12 PRG, `laerm_preisminderung`).
 * **Obliegenheit:** Die leicht fahrlässige Verletzung der Sicherungsobliegenheit (Gefahrminderung) hatte
   keinen Einfluss auf den Einbruch: keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das Schloss den
   Einbruch erschwert, wäre die Leistungsfreiheit nur „soweit“ eingetreten; und hätte der Versicherer
   nicht binnen eines Monats nach Kenntnis gekündigt, ganz entfallen (§ 6 Abs 1 Satz 3, `einbruch_obliegenheit`).
+  Das gilt im Modell, soweit der Kündigungszwang greift; **offen** ist, ob er hier greift, weil der
+  Versicherer erst nach dem Einbruch von der Verletzung erfährt (OGH RS0080523 verneint ihn für die
+  Führerscheinklausel; Reichweite offen).
 * **Folgeprämie:** Eine Zahlungsfrist von nur zehn Tagen ist keine wirksame Fristbestimmung (§ 39 Abs 1
   VersVG); die Leistungsfreiheit nach Abs 2 tritt nicht ein; mit 14 Tagen wäre sie eingetreten
   (`folgepraemie_zehn_tage`).
@@ -67,6 +75,10 @@ PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`N
 
 ## Nicht modelliert
 
+* Der Kündigungszwang des § 6 Abs 1 VersVG bei Kenntnis des Versicherers erst nach dem Versicherungsfall
+  (RS0080523, Reichweite offen); die Wirkung der Kündigung des Versicherers vom 22. März auf Annas
+  eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die unterlassene Mitteilung auch
+  die Preisminderung kürzt (§ 12 Abs 2 Satz 3 PRG spricht nur vom Schadenersatz).
 * Ob die Umstände am Reiseziel (Ausbuchung) „unvermeidbare und außergewöhnliche Umstände“ nach § 10
   Abs 2 PRG sind; hier angenommen: nein.
 * § 9 PRG (Rechte bei Preiserhöhung über 8 Prozent), die Höhe des Ersatzes der entgangenen Urlaubsfreude
@@ -119,8 +131,8 @@ theorem ruecktritt_mit_pauschale :
   decide
 
 /-- Teil 4: Lärm an vier von acht Tagen, 30 Prozent: 36 000 Cent Preisminderung; Schadenersatz mit
-    entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann als
-    Mitverschulden angerechnet werden. -/
+    entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann beim
+    Schadenersatz als Mitverschulden angerechnet werden (bei der Preisminderung offen). -/
 theorem laerm_preisminderung :
     PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
     PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
@@ -137,7 +149,8 @@ def verletzung (einfluss : Bool) (kuendigung : Option Datum) : VersVG.Obliegenhe
 /-- Teil 5: Ohne Einfluss auf den Einbruch keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das
     Schloss den Einbruch erschwert (Einfluss), wäre bei Kündigung binnen eines Monats die Leistungsfreiheit
     auf das beschränkt, was darauf beruht; kündigt der Versicherer erst am 12. April (nach 42 Tagen),
-    entfällt sie wegen § 6 Abs 1 Satz 3 ganz. -/
+    entfällt sie nach dem Modell wegen § 6 Abs 1 Satz 3 ganz (ob der Kündigungszwang bei Kenntnis erst
+    nach dem Versicherungsfall gilt, ist offen, siehe RS0080523). -/
 theorem einbruch_obliegenheit :
     VersVG.Obliegenheit.folge (verletzung false (some ⟨2027, 3, 22⟩)) = .keineLeistungsfreiheit ∧
     VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 3, 22⟩)) = .soweitKausal ∧
@@ -159,7 +172,7 @@ theorem folgepraemie_zehn_tage :
       = false := by
   decide
 
-/-- Teil 7: Die Kündigung am 5. April 2027 liegt innerhalb eines Monats seit dem Abschluss der
+/-- Teil 7 (nur falls der Vertrag noch besteht): Die Kündigung am 5. April 2027 liegt innerhalb eines Monats seit dem Abschluss der
     Verhandlungen am 10. März 2027, am 11. April wäre sie verspätet. -/
 theorem kuendigung_nach_versicherungsfall :
     VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 5⟩ = true ∧

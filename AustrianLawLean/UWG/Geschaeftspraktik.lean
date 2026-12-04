@@ -14,7 +14,13 @@ Zitate:
   richtet, wesentlich zu beeinflussen, kann auf Unterlassung und bei Verschulden auf Schadenersatz im
   Sinne des § 16 in Anspruch genommen werden.“
 * **§ 1 Abs 2 UWG:** „Wendet sich eine Geschäftspraktik an eine Gruppe von Verbrauchern, so ist
-  Durchschnittsverbraucher das durchschnittliche Mitglied dieser Gruppe.“
+  Durchschnittsverbraucher das durchschnittliche Mitglied dieser Gruppe. Geschäftspraktiken gegenüber
+  Verbrauchern, die voraussichtlich in einer für den Unternehmer vernünftigerweise vorhersehbaren Art
+  und Weise das wirtschaftliche Verhalten nur einer eindeutig identifizierbaren Gruppe von Verbrauchern
+  wesentlich beeinflussen, die auf Grund von geistigen oder körperlichen Gebrechen, Alter oder
+  Leichtgläubigkeit im Hinblick auf diese Praktiken oder die ihnen zugrundeliegenden Produkte besonders
+  schutzbedürftig sind, sind aus der Sicht eines durchschnittlichen Mitglieds dieser Gruppe zu
+  beurteilen.“
 * **§ 1 Abs 3 UWG:** „Unlautere Geschäftspraktiken sind insbesondere solche, die 1. aggressiv im Sinne
   des § 1a oder 2. irreführend im Sinne des § 2 sind.“
 * **§ 1 Abs 5 UWG:** „Der Unternehmer hat in Verfahren auf Unterlassung oder Schadenersatz nach Abs. 1
@@ -91,9 +97,12 @@ steht:
 
 ## Befunde
 
-* **Schwarze Liste geht vor (`schwarze_liste_geht_vor`):** Trifft eine Ziffer des Anhangs, steht die
-  Einordnung fest, was immer die Prüfung nach § 2 Abs 1 oder § 1a Abs 1 sonst ergäbe.
-* **Fehlende Preisangabe (`fehlende_pflichtangabe_irrefuehrend`):** Ein Angebot ohne Fracht- und
+* **Schwarze Liste geht vor (`schwarze_liste_geht_vor`):** Trifft eine Ziffer des Anhangs (Z 1 bis 23j
+  irreführend, Z 24 bis 31a aggressiv, Z 32), steht die Einordnung fest, was immer die Prüfung nach § 2
+  Abs 1 oder § 1a Abs 1 sonst ergäbe. Ob für einen Unterlassungsanspruch bei Anhangpraktiken zusätzlich
+  Sorgfaltswidrigkeit und wesentliche Beeinflussung (§ 1 Abs 1 Z 2) verlangt werden, ist offen: Das
+  Modell verlangt es (`anspruchZ2`), siehe Annahmen.
+* **Fehlende Fracht-, Liefer- und Zustellkosten (`fehlende_pflichtangabe_irrefuehrend`):** Ein Angebot ohne Fracht- und
   Zustellkosten (§ 2 Abs 6 Z 4) ist, wenn die Angabe dem Verbraucher fehlt und sie ihn zu einer
   Entscheidung veranlasst, irreführend; vollständige Angaben schließen die Auslassung aus
   (`vollstaendig_keine_auslassung`).
@@ -108,7 +117,8 @@ rechnet nur die Verknüpfung nach dem Wortlaut. (2) Die Voraussetzung „geeigne
 geschäftlichen Entscheidung zu veranlassen“ wird auch für § 2 Abs 4 Z 1 verlangt (der Wortlaut ordnet
 sie syntaktisch der Z 2 zu). (3) Ob die schwarze Liste die Voraussetzungen des § 1 Abs 1 Z 2 (berufliche
 Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht; das Modell verlangt sie für
-den Anspruch aus Z 2 stets und gibt sie als Parameter vor.
+den Anspruch aus Z 2 stets und gibt sie als Parameter vor (offene Frage; eine gezielte Judikaturabfrage
+zum Anhang fehlt).
 
 ## Nicht modelliert
 
@@ -170,7 +180,9 @@ inductive Massstab where
   | schutzbeduerftigeGruppe
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 2: Maßstab der Beurteilung. Die Gruppeneigenschaften sind Parameter. -/
+/-- § 1 Abs 2 Satz 1 und 2: Maßstab der Beurteilung. Die Gruppeneigenschaften sind Parameter.
+    Die Voraussetzungen des Satzes 2 (vorhersehbar, nur eine eindeutig identifizierbare Gruppe, besonders
+    schutzbedürftig) gibt der Aufrufer als Parameter vor. -/
 def massstab (wendetSichAnGruppe vorhersehbarSchutzbeduerftigeGruppe : Bool) : Massstab :=
   if vorhersehbarSchutzbeduerftigeGruppe then .schutzbeduerftigeGruppe
   else if wendetSichAnGruppe then .durchschnittlichesGruppenmitglied
@@ -322,11 +334,13 @@ theorem keine_ziffer_ausserhalb : anhangArt ⟨33, 0⟩ = none ∧ anhangArt ⟨
   decide
 
 /-- Befund: Ist eine Ziffer des Anhangs erfüllt, steht die Einordnung fest, unabhängig von den
-    übrigen Parametern (schwarze Liste geht vor). -/
-theorem schwarze_liste_geht_vor (p : Praktik) (z : Ziffer) (h : p.anhangZiffer = some z)
-    (hirr : anhangArt z = some .irrefuehrend) :
-    einordnung p = .schwarzeListeIrrefuehrend := by
-  simp [einordnung, h, hirr]
+    übrigen Parametern (schwarze Liste geht vor): Z 1 bis 23j irreführend, Z 24 bis 31a aggressiv, Z 32
+    jedenfalls aggressiv und nichtig. -/
+theorem schwarze_liste_geht_vor (p : Praktik) (z : Ziffer) (h : p.anhangZiffer = some z) :
+    (anhangArt z = some .irrefuehrend → einordnung p = .schwarzeListeIrrefuehrend) ∧
+    (anhangArt z = some .aggressiv → einordnung p = .schwarzeListeAggressiv) ∧
+    (anhangArt z = some .aggressivUndNichtig → einordnung p = .schwarzeListeBuchungsplattform) := by
+  refine ⟨fun hz => ?_, fun hz => ?_, fun hz => ?_⟩ <;> simp [einordnung, h, hz]
 
 /-- Befund: Ohne unlautere Geschäftspraktik gibt es keinen Unterlassungsanspruch nach § 1 Abs 1. -/
 theorem anspruch_setzt_unlauterkeit_voraus (p : Praktik) (h : unterlassungsanspruch p = true) :

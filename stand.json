@@ -9920,6 +9920,30 @@
       "kurz": "BVergG 2018",
       "gesetzesnummer": "20010295",
       "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40206715",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 3 und 4 (Lose bei Bauaufträgen) sinngemäß wiedergegeben"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40276039",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 3 bis 5 (Lose bei Lieferaufträgen) zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
       "nummer": "46",
       "dokumentnummer": "NOR40276048",
       "dateien": [

@@ -77,7 +77,7 @@ open BVergG.Schwellenwerte BVergG.Direktvergabe in
     Umsatzsteuer) direkt vergeben. Darf sie das? **Antwort:** Ja, nach § 46 Abs 2 Z 1 BVergG 2018 in
     der Fassung seit 1. März 2026 ist die Direktvergabe bei Bauaufträgen unter 200 000 Euro zulässig;
     bei einer Lieferung mit 150 000 Euro wäre das nicht mehr möglich (die Grenze ist der Betrag des
-    § 12 Abs 1 Z 1, ab 2026 140 000 Euro). Ab 50 000 Euro soll sie sich um drei Angebote bemühen. -/
+    § 12 Abs 1 Z 1, ab 2026 140 000 Euro). Übersteigt der Wert 50 000 Euro, soll sie sich um drei Angebote bemühen. -/
 theorem frage_direktvergabe_bau :
     form schwellen2026 .bau 180000 = .direktvergabe ∧
     form schwellen2026 .lieferung 150000 = .keineDirektvergabe ∧

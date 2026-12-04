@@ -28,6 +28,9 @@ Zitate:
   aufgrund unvermeidbarer und außergewöhnlicher Umstände nicht möglich, so hat der Reiseveranstalter die
   Kosten für die notwendige Unterbringung des Reisenden, nach Möglichkeit in einer gleichwertigen
   Kategorie, für einen Zeitraum von höchstens drei Nächten zu tragen.“
+* **§ 11 Abs 7 Satz 2 PRG:** „Sind in unionsrechtlichen Vorschriften über Passagierrechte für das die
+  Rückbeförderung des Reisenden betreffende Beförderungsmittel längere Unterbringungszeiträume
+  vorgesehen, so gelten diese Zeiträume.“
 * **§ 11 Abs 8 Satz 1 PRG:** „Die Kostenbeschränkung nach Abs. 7 gilt nicht für Personen mit
   eingeschränkter Mobilität gemäß Artikel 2 Buchstabe a der Verordnung (EG) Nr. 1107/2006 […] und deren
   Begleitpersonen, für Schwangere und unbegleitete Minderjährige sowie für Personen, die besondere
@@ -75,8 +78,10 @@ Abfrage `ris.py judikatur "PRG §12" --gericht Justiz` (ein Treffer):
   außergewöhnliche Umstände schließen Schadenersatz aus.
 * **Selbstabhilfe** (`selbstabhilfe_nur_bei_pflicht`): Der Reisende kann sich nur dann selbst helfen,
   wenn der Veranstalter zur Abhilfe verpflichtet ist.
-* **Unterbringungskosten** (`unterbringung_drei_naechte`): höchstens drei Nächte, außer bei den
-  Personengruppen des Abs 8 oder längeren unionsrechtlichen Zeiträumen.
+* **Unterbringungskosten** (`unterbringung_drei_naechte`): Die Obergrenze der zu tragenden Nächte ist
+  drei, außer bei den Personengruppen des Abs 8 (keine Obergrenze) oder bei längeren unionsrechtlichen
+  Zeiträumen (dann gilt der längere Zeitraum). Wie viele Nächte tatsächlich zu tragen sind, hängt von
+  der Notwendigkeit ab (ist die Rückbeförderung nur eine Nacht unmöglich, ist es eine Nacht).
 * **Klauseln** (`verjaehrung_unter_zwei_jahren_unwirksam`, `haftungsbeschraenkung_unwirksam`).
 
 **Annahmen:** (1) Die Angemessenheit der Preisminderung ist Parameter `prozent` je betroffenem Tag
@@ -88,7 +93,7 @@ heißt weniger als 24 Monate.
 ## Nicht modelliert
 
 * § 11 Abs 5 (andere Vorkehrungen und angemessene Preisminderung bei geringerer Qualität), Abs 6 Satz 2
-  und 3 (Rückbeförderung), Abs 8 Satz 2 (keine Berufung auf Umstände, wenn sich der Beförderer nach
+  (Ansprüche nach § 12 neben der Vertragsbeendigung) und Satz 3 (Rückbeförderung), Abs 8 Satz 2 (keine Berufung auf Umstände, wenn sich der Beförderer nach
   Unionsrecht nicht darauf berufen kann).
 * § 12 Abs 4 Satz 1 (völkerrechtliche Haftungsbeschränkungen) und Abs 5 (Verordnung (EG) Nr. 261/2004,
   Anrechnung); die Höhe des Schadenersatzes und der entgangenen Urlaubsfreude; das Mitverschulden nach
@@ -122,7 +127,9 @@ def ruecktrittWegenVertragswidrigkeit (erheblicheAuswirkung fristAbgelaufen : Bo
   erheblicheAuswirkung && fristAbgelaufen
 
 /-- § 11 Abs 7 und 8: Zahl der Nächte, deren Unterbringung der Veranstalter bei nicht möglicher
-    Rückbeförderung wegen unvermeidbarer und außergewöhnlicher Umstände zu tragen hat. `none` heißt
+    Rückbeförderung wegen unvermeidbarer und außergewöhnlicher Umstände höchstens zu tragen hat
+    (Obergrenze, nicht Mindestdauer: Abs 7 Satz 1 verlangt nur die Kosten der notwendigen Unterbringung
+    „für einen Zeitraum von höchstens drei Nächten“). `none` heißt
     keine Beschränkung (Personen nach Abs 8 Satz 1, wenn der Veranstalter mindestens 48 Stunden vor
     Beginn von den Bedürfnissen wusste). Sonst höchstens drei Nächte, oder der längere Zeitraum aus
     unionsrechtlichen Passagierrechten (Abs 7 Satz 2, `unionsNaechte`). -/
@@ -271,12 +278,13 @@ theorem ausschluss_z1_z2_z3 (v : Vertragswidrigkeit) :
 theorem selbstabhilfe_nur_bei_pflicht (a b c : Bool) : selbstabhilfe false a b c = false := by
   simp [selbstabhilfe]
 
-/-- Befund (§ 11 Abs 7 und 8): Die Unterbringung ist auf mindestens drei Nächte zu tragen und, außer bei
-    den Personen nach Abs 8 mit rechtzeitiger Mitteilung, nur auf die längere Dauer von drei Nächten und
-    dem unionsrechtlichen Zeitraum beschränkt. -/
+/-- Befund (§ 11 Abs 7 und 8): Außer bei den Personen nach Abs 8 mit rechtzeitiger Mitteilung ist die
+    **Obergrenze** der zu tragenden Nächte der größere Wert aus drei Nächten und dem unionsrechtlichen
+    Zeitraum (sie liegt also nie unter drei). Das ist keine Mindestpflicht: wie viele Nächte tatsächlich
+    zu tragen sind, hängt von der Notwendigkeit ab und liegt unter oder bei dieser Grenze. -/
 theorem unterbringung_drei_naechte (b m : Bool) (u : Nat) (h : ¬ (b = true ∧ m = true)) :
-    ∃ n, unterbringungNaechte b m u = some n ∧ 3 ≤ n := by
-  refine ⟨max 3 u, ?_, Nat.le_max_left _ _⟩
+    unterbringungNaechte b m u = some (max 3 u) ∧ 3 ≤ max 3 u := by
+  refine ⟨?_, Nat.le_max_left _ _⟩
   unfold unterbringungNaechte
   have : (b && m) = false := by
     cases b <;> cases m <;> simp_all

@@ -76,7 +76,10 @@ steht:
   (Z 3, 4, 5) schon (§ 4 Abs 2).
 * **Spät eingetragen heißt kürzer geschützt (`spaetere_eintragung_kuerzerer_schutz`):** Die Schutzdauer
   läuft ab der Anmeldung, das Markenrecht entsteht aber erst mit der Eintragung (§ 19 Abs 1): Jeder
-  Monat Verzögerung bei der Eintragung kürzt die verbleibende Schutzdauer um einen Monat.
+  Monat Verzögerung bei der Eintragung kürzt die verbleibende Schutzdauer der ersten Schutzdauer um
+  einen Monat, solange noch Schutz übrig ist (`spaetere_eintragung_ein_monat_weniger`); nach Ablauf der
+  ersten Schutzdauer ist der Rest null (`spaetere_eintragung_kuerzerer_schutz` sagt nur, dass er nie
+  länger wird).
 * **Verlängerung ohne Lücke (`erneuerung_schliesst_an`):** Die neue Schutzdauer schließt an das Ende der
   vorangegangenen an, egal wann die Erneuerungsgebühr gezahlt wird; die Endzeitpunkte hängen nur an der
   Zahl der Verlängerungen.
@@ -201,6 +204,18 @@ theorem spaetere_eintragung_kuerzerer_schutz (a e e' : Nat) (h : e ≤ e') :
   unfold restSchutz schutzende
   omega
 
+/-- Befund: Solange noch Schutz der ersten Schutzdauer übrig ist (Eintragung vor ihrem Ende), kürzt jeder
+    weitere Monat bis zur Eintragung den Rest um genau einen Monat; danach bleibt er null. -/
+theorem spaetere_eintragung_ein_monat_weniger (a e : Nat) (h : e < schutzende a 0) :
+    restSchutz a (e + 1) + 1 = restSchutz a e := by
+  unfold restSchutz schutzende at *
+  omega
+
+/-- Beispiel: Anmeldung im Monat 0 (Schutz bis Monat 120): Eintragung im Monat 10 lässt 110 Monate,
+    im Monat 11 noch 109; ab Ende der ersten Schutzdauer ist der Rest null. -/
+example : restSchutz 0 10 = 110 ∧ restSchutz 0 11 = 109 ∧ restSchutz 0 130 = 0 ∧
+    restSchutz 0 140 = 0 := by decide
+
 /-- Befund: Die neue Schutzdauer schließt an das Ende der vorangegangenen an. -/
 theorem erneuerung_schliesst_an (a n : Nat) : schutzende a (n + 1) = schutzende a n + 120 := by
   unfold schutzende
@@ -236,7 +251,7 @@ def loeschbarWegenNichtbenutzung (antrag : Nat) (benutzungen : List Benutzung)
   !gerechtfertigt && !(benutzungen.any (zaehlt antrag benutzungen))
 
 /-- § 34: Löschung wegen Bösgläubigkeit bei der Anmeldung (Parameter). -/
-def loeschbarWegenBoeswilligkeit (boeswillig : Bool) : Bool := boeswillig
+def loeschbarWegenBoesglaeubigkeit (boesglaeubig : Bool) : Bool := boesglaeubig
 
 /-- Hilfssatz: Kommt eine weitere Benutzung hinzu, zählt jede Benutzung, die vorher zählte, weiter
     (die Ausnahme des § 33a Abs 3 greift nur ohne frühere Benutzung). -/
@@ -292,8 +307,8 @@ theorem benutzung_unbewiesen :
     Waren oder Dienstleistungen) nicht mehr widersetzen, wenn er sie fünf aufeinanderfolgende Jahre
     (60 Monate) in Kenntnis geduldet hat, es sei denn, die Anmeldung der jüngeren Marke war
     bösgläubig. -/
-def kannSichWidersetzen (duldungsMonate : Nat) (inKenntnis boeswilligeAnmeldung : Bool) : Bool :=
-  !(60 ≤ duldungsMonate && inKenntnis) || boeswilligeAnmeldung
+def kannSichWidersetzen (duldungsMonate : Nat) (inKenntnis boesglaeubigeAnmeldung : Bool) : Bool :=
+  !(60 ≤ duldungsMonate && inKenntnis) || boesglaeubigeAnmeldung
 
 /-- Befund: Nach fünf Jahren Duldung in Kenntnis ist das Widersetzen verwirkt (außer bei
     Bösgläubigkeit); weniger Duldung oder Unkenntnis schadet nicht. -/

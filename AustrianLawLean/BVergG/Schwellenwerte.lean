@@ -1,8 +1,8 @@
 /-!
-# Schwellenwerte und geschätzter Auftragswert (§§ 12, 13 BVergG 2018)
+# Schwellenwerte und geschätzter Auftragswert (§§ 12, 13, 14, 15 BVergG 2018)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. BVergG 2018 § 12 (`NOR40206713`), § 13
-(`NOR40206714`). Das Gesetz heißt im RIS „BVergG 2018“ (Gesetzesnummer 20010295).
+(`NOR40206714`), § 14 (`NOR40206715`), § 15 (`NOR40276039`). Das Gesetz heißt im RIS „BVergG 2018“ (Gesetzesnummer 20010295).
 
 Zitate:
 * **§ 12 Abs 1 BVergG 2018:** „Verfahren von öffentlichen Auftraggebern zur Vergabe von Aufträgen
@@ -33,6 +33,25 @@ Zitate:
   verfolgen, die Anwendung der Vorschriften dieses Bundesgesetzes zu umgehen. Sofern nicht sachliche
   Gründe vorliegen, darf ein Auftrag nicht so unterteilt werden, dass er nicht den Vorschriften dieses
   Bundesgesetzes für den Oberschwellenbereich unterliegt.“
+* **§ 15 Abs 3 BVergG 2018 (Lieferaufträge):** „Besteht eine Lieferung aus der Beschaffung gleichartiger
+  Lieferleistungen in mehreren Losen, für die jeweils ein gesonderter Auftrag vergeben wird, so ist als
+  geschätzter Auftragswert der geschätzte Gesamtwert aller dieser Lose anzusetzen.“
+* **§ 15 Abs 4 BVergG 2018:** „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1
+  Z 1 oder 3 genannten Schwellenwerte, so gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe
+  von Lieferaufträgen im Oberschwellenbereich für die Vergabe aller Lose. Dies gilt nicht für jene Lose,
+  deren geschätzter Auftragswert weniger als 80 000 Euro beträgt, sofern der kumulierte Wert der vom
+  öffentlichen Auftraggeber ausgewählten Lose 20% des kumulierten Wertes aller Lose nicht übersteigt.
+  Für die Vergabe dieser Lose gelten die Bestimmungen dieses Bundesgesetzes für die Vergabe von
+  Lieferaufträgen im Unterschwellenbereich; für die Wahl des Verfahrens gilt als geschätzter
+  Auftragswert der Wert des einzelnen Loses.“
+* **§ 15 Abs 5 BVergG 2018:** „Erreicht oder übersteigt der kumulierte Wert der Lose die in § 12 Abs. 1
+  Z 1 oder 3 genannten Schwellenwerte nicht, so gelten die Bestimmungen dieses Bundesgesetzes für die
+  Vergabe von Lieferaufträgen im Unterschwellenbereich für die Vergabe aller Lose. Für die Wahl des
+  Verfahrens zur Vergabe von Aufträgen im Unterschwellenbereich gilt als geschätzter Auftragswert der
+  Wert des einzelnen Loses.“
+* **§ 14 Abs 3 und 4 BVergG 2018 (Bauaufträge):** ebenso, mit dem Schwellenwert des § 12 Abs 1 Z 4 und
+  der Kleinlosgrenze „weniger als 1 Million Euro“ (Abs 3 Satz 2, 20 % wie bei § 15 Abs 4); Abs 4 wie
+  § 15 Abs 5.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -56,22 +75,34 @@ Abfrage `ris.py judikatur "BVergG 2018 §12" --gericht Vwgh` (1 Treffer). Nur wa
   ein Auftrag nie vom Ober- in den Unterschwellenbereich zurückfallen.
 * **Bau hat die höchste Schwelle (`bau_schwelle_hoechste`):** Mit den Werten ab 2026 und mit denen ab 2024
   ist die Schwelle für Bauaufträge höher als jede andere.
-* **Teilen ohne sachlichen Grund hilft nicht (`teilung_ohne_grund_nie_niedriger`):** Ohne sachlichen Grund
-  zählt für jedes Los der Gesamtwert; ein Los kommt so nie in einen niedrigeren Bereich als der
-  Auftrag insgesamt.
+* **Lose werden zusammengerechnet (`kumuliert_unter_alle_unter`, `kumuliert_ober_alle_ober`,
+  `kleinlos_unter`):** Für den Bereich zählt der kumulierte Wert aller gleichartigen Lose (§ 15 Abs 3,
+  § 14 Abs 1 und 3). Erreicht er die Schwelle nicht, gilt der Unterschwellenbereich für alle Lose, und
+  für die Wahl des Verfahrens zählt der Wert des einzelnen Loses (§ 15 Abs 5). Erreicht er sie, gilt
+  der Oberschwellenbereich für alle Lose, außer für Kleinlose unter 80 000 Euro (Bau: 1 Million Euro)
+  bis zu 20 % des Gesamtwerts (§ 15 Abs 4). Ein „sachlicher Grund“ kommt in diesen Absätzen nicht vor.
+  Aus einem Los im Oberschwellenbereich folgt, dass auch der Gesamtwert die Schwelle erreicht
+  (`los_ober_dann_kumuliert_ober`).
 
 **Annahmen:** (1) Die Werte sind ganze Euro ohne Umsatzsteuer. (2) Für Dienstleistungsaufträge nach
 Anhang XVI gilt im Modell nur Z 2 (750 000 Euro), nicht zusätzlich Z 1; der Wortlaut der Z 1 nimmt sie
-nicht ausdrücklich aus. (3) Ob ein Auftraggeber in Anhang III genannt ist, ist ein Parameter. (4) Die
-Verteilung nach § 13 Abs 5 gilt im Modell für alle Lose eines Vorhabens; der Wortlaut spricht nur vom
-Oberschwellenbereich.
+nicht ausdrücklich aus. (3) Ob ein Auftraggeber in Anhang III genannt ist, ist ein Parameter. (4) Ob Lose „gleichartig“ sind
+(§ 15 Abs 3) und ob für jedes Los ein gesonderter Auftrag vergeben wird, entscheidet der Aufrufer; das
+Modell rechnet nur für Liefer- und Bauaufträge (für Dienstleistungen liefert `loseBereich` `none`, § 16
+ist nicht modelliert). (5) Die Summe der „vom öffentlichen Auftraggeber ausgewählten Lose“ (Kleinlosregel)
+gibt der Aufrufer vor.
 
 ## Nicht modelliert
 
 * Wettbewerbe (§ 12 Abs 2 und 3 Satz 2), die Sonderregel für Lieferaufträge des Bundesministeriums für
   Landesverteidigung (§ 12 Abs 1 Z 1 Halbsatz 2), die Anhänge III, IV und XVI selbst.
 * § 13 Abs 3 und 4 (sachkundige Ermittlung, maßgeblicher Zeitpunkt, mehrere Organisationseinheiten),
-  §§ 14 bis 19 (Sonderregeln der Berechnung, Rahmenvereinbarungen, wiederkehrende Aufträge).
+  §§ 14 und 15 nur für Lose (Abs 3 bis 5 und § 14 Abs 1 bis 4 Satz 1: Bau, Lieferung), nicht aber die
+  übrigen Absätze (Leasing, wiederkehrende Aufträge, Dienstleistungen nach § 16) und §§ 17 bis 19
+  (Rahmenvereinbarungen und weitere Sonderregeln).
+* § 13 Abs 5 Satz 2 (Teilung nur mit sachlichem Grund, wenn dadurch der Oberschwellenbereich
+  vermieden würde): Das Modell prüft keinen „sachlichen Grund“, weil §§ 14, 15 darauf nicht abstellen.
+  Ob § 13 Abs 5 neben §§ 14, 15 eine eigene Prüfung verlangt, ist eine offene Frage.
 * § 8 (Abgrenzung der Leistungsarten): ob ein gemischter Auftrag Bau, Lieferung oder Dienstleistung ist,
   gibt der Aufrufer als `Leistung` vor.
 
@@ -183,10 +214,32 @@ theorem optionen_nie_weniger (l : List Nat) (o v p : Nat) :
   unfold geschaetzterWert
   omega
 
-/-- § 13 Abs 5: Der für das Los maßgebliche Wert. Ohne sachlichen Grund für die Unterteilung zählt
-    der Gesamtwert aller Lose; mit sachlichem Grund der Wert des Loses (Annahme 4). -/
-def massgeblicherWert (sachlicherGrund : Bool) (lose : List Nat) (los : Nat) : Nat :=
-  if sachlicherGrund then los else lose.sum
+/-- § 15 Abs 4 Satz 2 und § 14 Abs 3 Satz 2: Los-Obergrenze der Kleinlosregel (Lieferung: weniger als
+    80 000 Euro, Bau: weniger als 1 Million Euro). `none` für Dienstleistungen (§ 16, nicht modelliert). -/
+def kleinlosGrenze : Leistung → Option Nat
+  | .lieferung => some 80000
+  | .bau => some 1000000
+  | _ => none
+
+/-- § 15 Abs 3 bis 5 und § 14 Abs 1, 3 und 4: Der Bereich eines Loses bei Beschaffung gleichartiger
+    Leistungen in mehreren Losen mit gesondertem Auftrag. Maßgeblich ist der kumulierte Wert aller Lose
+    (`lose`): Erreicht er die Schwelle, gilt der Oberschwellenbereich für alle Lose, außer das Los
+    ist ein Kleinlos (Wert unter der Grenze und `ausgewaehlteSumme`, die Summe der vom Auftraggeber
+    ausgewählten Kleinlose, höchstens 20 % des Gesamtwerts); erreicht er sie nicht, gilt der
+    Unterschwellenbereich für alle Lose. `none` für Leistungen, die das Modell nicht abdeckt. -/
+def loseBereich (s : Schwellen) (art : Leistung) (anhangIII : Bool) (lose : List Nat) (los : Nat)
+    (ausgewaehlteSumme : Nat) : Option Bereich :=
+  match kleinlosGrenze art with
+  | none => none
+  | some grenze =>
+    if bereich s art anhangIII lose.sum = .ober then
+      if decide (los < grenze) && decide (5 * ausgewaehlteSumme ≤ lose.sum) then some .unter
+      else some .ober
+    else some .unter
+
+/-- § 15 Abs 4 Satz 3 und Abs 5 Satz 2, § 14 Abs 3 Satz 3 und Abs 4 Satz 2: Für die Wahl des Verfahrens
+    im Unterschwellenbereich gilt als geschätzter Auftragswert der Wert des einzelnen Loses. -/
+def verfahrenswertLos (los : Nat) : Nat := los
 
 private theorem le_sum_of_mem (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ l.sum := by
   induction l with
@@ -199,22 +252,55 @@ private theorem le_sum_of_mem (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ l.s
     · have := ih h
       omega
 
-/-- Befund: Ohne sachlichen Grund kommt ein Los nie in einen niedrigeren Bereich als der Auftrag
-    insgesamt: wäre das Los im Oberschwellenbereich, ist es mit dem maßgeblichen Wert auch. -/
-theorem teilung_ohne_grund_nie_niedriger (s : Schwellen) (art : Leistung) (a : Bool)
+/-- Befund (§ 15 Abs 5, § 14 Abs 4): Erreicht der kumulierte Wert die Schwelle nicht, gilt der
+    Unterschwellenbereich für jedes Los (bei Lieferung und Bau). -/
+theorem kumuliert_unter_alle_unter (s : Schwellen) (art : Leistung) (a : Bool) (lose : List Nat)
+    (los au : Nat) (hart : art = .lieferung ∨ art = .bau)
+    (hu : bereich s art a lose.sum = .unter) : loseBereich s art a lose los au = some .unter := by
+  rcases hart with rfl | rfl <;> simp [loseBereich, kleinlosGrenze, hu]
+
+/-- Befund (§ 15 Abs 4, § 14 Abs 3): Erreicht der kumulierte Wert die Schwelle und ist das Los kein
+    Kleinlos (Wert nicht unter der Grenze), gilt der Oberschwellenbereich für das Los. -/
+theorem kumuliert_ober_alle_ober (s : Schwellen) (art : Leistung) (a : Bool) (lose : List Nat)
+    (los au g : Nat) (hg : kleinlosGrenze art = some g) (ho : bereich s art a lose.sum = .ober)
+    (hl : g ≤ los) : loseBereich s art a lose los au = some .ober := by
+  simp [loseBereich, hg, ho, Nat.not_lt.2 hl]
+
+/-- Befund (§ 15 Abs 4 Satz 2): Ein Kleinlos kommt trotz Oberschwelle des Gesamtwerts in den
+    Unterschwellenbereich, wenn es unter der Grenze liegt und die ausgewählten Lose höchstens 20 % des
+    Gesamtwerts ausmachen. -/
+theorem kleinlos_unter (s : Schwellen) (art : Leistung) (a : Bool) (lose : List Nat)
+    (los au g : Nat) (hg : kleinlosGrenze art = some g) (ho : bereich s art a lose.sum = .ober)
+    (hl : los < g) (h20 : 5 * au ≤ lose.sum) : loseBereich s art a lose los au = some .unter := by
+  simp [loseBereich, hg, ho, hl, h20]
+
+/-- Befund: Liegt ein Los allein im Oberschwellenbereich, so erreicht auch der kumulierte Wert aller
+    Lose die Schwelle. (Das ist nur die Monotonie; ob das Los selbst im Oberschwellenbereich vergeben
+    wird, sagt `loseBereich`.) -/
+theorem los_ober_dann_kumuliert_ober (s : Schwellen) (art : Leistung) (a : Bool)
     (lose : List Nat) (los : Nat) (hm : los ∈ lose)
     (ho : bereich s art a los = .ober) :
-    bereich s art a (massgeblicherWert false lose los) = .ober := by
+    bereich s art a lose.sum = .ober := by
   have h := le_sum_of_mem lose los hm
   exact oberschwelle_monoton s art a los _ h ho
 
-/-- Beispiele: zwei Lose zu je 120 000 Euro (Lieferung, Auftraggeber des Anhangs III): einzeln unter
-    der Schwelle; ohne sachlichen Grund zählt der Gesamtwert 240 000 Euro (ober); mit sachlichem Grund
-    bleibt das Los unter der Schwelle. Beispiel für § 13 Abs 1: 100 000 Euro Grundauftrag mit Option
-    von 50 000 Euro ergeben 150 000 Euro. -/
+/-- Beispiele zu den Losen (Lieferung, zwei Lose zu je 120 000 Euro, Gesamtwert 240 000 Euro):
+    Auftraggeber des Anhangs III (Schwelle 140 000 Euro): Oberschwellenbereich für beide Lose, auch ohne
+    „sachlichen Grund“ (die Kleinlosregel greift bei 120 000 Euro nicht); anderer Auftraggeber (Schwelle
+    216 000 Euro): ebenfalls ober. Zwei Lose zu 75 000 Euro (150 000 Euro): Anhang III ober, sonst
+    unter. Kleinlosregel: Bei Losen zu 60 000, 20 000 und 220 000 Euro (300 000 Euro, Anhang III) bleibt das
+    Los zu 20 000 Euro trotz Oberschwelle unter, wenn die ausgewählten Lose 20 000 Euro ausmachen (höchstens
+    20 % von 300 000 Euro); bei ausgewählten 75 000 Euro für das Los zu 75 000 Euro nicht. Dienstleistung: nicht modelliert. Beispiel für § 13 Abs 1:
+    100 000 Euro Grundauftrag mit Option von 50 000 Euro ergeben 150 000 Euro. -/
 example :
-    bereich schwellen2026 .lieferung true (massgeblicherWert true [120000, 120000] 120000) = .unter ∧
-    bereich schwellen2026 .lieferung true (massgeblicherWert false [120000, 120000] 120000) = .ober ∧
+    loseBereich schwellen2026 .lieferung true [120000, 120000] 120000 0 = some .ober ∧
+    loseBereich schwellen2026 .lieferung false [120000, 120000] 120000 0 = some .ober ∧
+    loseBereich schwellen2026 .lieferung true [75000, 75000] 75000 150000 = some .ober ∧
+    loseBereich schwellen2026 .lieferung false [75000, 75000] 75000 150000 = some .unter ∧
+    loseBereich schwellen2026 .lieferung true [75000, 75000, 150000] 75000 75000 = some .ober ∧
+    loseBereich schwellen2026 .lieferung true [60000, 20000, 220000] 20000 20000 = some .unter ∧
+    loseBereich schwellen2026 .dienstleistung true [75000, 75000] 75000 0 = none ∧
+    verfahrenswertLos 75000 = 75000 ∧
     geschaetzterWert [100000] 50000 0 0 = 150000 := by
   decide
 

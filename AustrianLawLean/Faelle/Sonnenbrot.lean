@@ -38,16 +38,24 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
   als irreführend; Eva klagt als Mitbewerberin auf Unterlassung, der VKI und die Wirtschaftskammer
   könnten es auch (§ 14 UWG); ein Kunde, der deshalb gekauft hat, hat Schadenersatz nach § 16 Abs 1;
   Eva als Unternehmerin nach § 16 Abs 2 (`leo_gratis_kaffee`).
-* **Hygienebehauptung:** Weil Leo die Tatsachen nicht beweisen kann, stehen Eva Unterlassung,
-  Widerruf und Schadenersatz zu, ohne dass es auf Leos Verschulden ankommt (§ 7 Abs 1 UWG); wäre es
-  eine vertrauliche Mitteilung mit berechtigtem Interesse, bräuchte es die erwiesene Unwahrheit
-  (`leo_hygiene`).
+* **Hygienebehauptung:** Weil Leo die Tatsachen nicht beweisen kann, stehen Eva nach dem Wortlaut des
+  § 7 Abs 1 UWG Unterlassung, Widerruf und Schadenersatz zu. Nach OGH RS0078856 ist das beim
+  Schadenersatz „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine
+  Haftung bei gutem Glauben“: Das Modell nimmt an, dass Leo keinen Entlastungsbeweis führt (offen,
+  wie weit dieser reicht). Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, bräuchte es
+  die erwiesene Unwahrheit (`leo_hygiene`).
 * **Vergabe:** Der geschätzte Wert zählt die Option mit (§ 13 Abs 1 BVergG): 135 000 Euro, unter der
-  Grenze von 140 000 Euro; das Frühstücksgebäck darf direkt vergeben werden, ab 50 000 Euro mit dem
-  Bemühen um drei Angebote. Würde die Stadt den Auftrag auf 150 000 Euro schätzen oder in zwei Lose
-  ohne sachlichen Grund teilen, wäre keine Direktvergabe mehr möglich. Der Bauauftrag (180 000 Euro)
-  darf direkt vergeben werden, weil die Baugrenze bei 200 000 Euro liegt (`linz_vergabe`). Teilte die
-  Stadt den Auftrag ohne sachlichen Grund auf, zählte der Gesamtwert (§ 13 Abs 5).
+  Grenze von 140 000 Euro; das Frühstücksgebäck darf direkt vergeben werden, ab mehr als 50 000 Euro mit
+  dem Bemühen um drei Angebote. Würde die Stadt den Auftrag auf 150 000 Euro schätzen, wäre keine
+  Direktvergabe mehr möglich. Teilte sie ihn in zwei gleichartige Lose zu je 75 000 Euro, zählt für den
+  Bereich der kumulierte Wert (§ 15 Abs 3). Ist Linz kein Auftraggeber des Anhangs III (Schwelle
+  216 000 Euro), liegen beide Lose im Unterschwellenbereich, und für die Wahl des Verfahrens zählt der
+  Wert des einzelnen Loses, 75 000 Euro: Direktvergabe zulässig (§ 15 Abs 5). Wäre Linz in Anhang III
+  genannt (Schwelle 140 000 Euro), erreichten die 150 000 Euro die Schwelle, der Oberschwellenbereich
+  gälte für alle Lose (die Kleinlosregel greift bei 75 000 Euro nur bis 20 % des Gesamtwerts), und
+  Direktvergabe wäre nicht möglich (§ 15 Abs 4). Der Bauauftrag (180 000 Euro) darf direkt vergeben
+  werden, weil die Baugrenze bei 200 000 Euro liegt (`linz_vergabe`). Ob § 13 Abs 5 Satz 2 darüber
+  hinaus eine Prüfung verlangt, ist offen (nicht modelliert).
 * **Zuschlag:** Wählt die Stadt ein Verfahren mit Mitteilung der Zuschlagsentscheidung (etwa weil
   keine Direktvergabe möglich ist), darf sie auf dem Postweg erst nach 15 Tagen, elektronisch nach
   10 Tagen zuschlagen, sonst ist der Zuschlag absolut nichtig (§ 144 Abs 1); bei einem Abruf aus einer
@@ -60,7 +68,7 @@ UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`), § 2 (`NOR40279748`), Anhang (`
 (`NOR40245450`), § 9 (`NOR40245451`), § 14 (`NOR40245453`), § 16 (`NOR40245455`); MSchG 1970 § 1
 (`NOR40209561`), § 4 (`NOR40209563`), § 10 (`NOR40209564`), § 10a (`NOR40209565`), § 10b
 (`NOR12041058`), § 19 (`NOR40194825`), § 33a (`NOR40209579`), § 53 (`NOR12041092`); BVergG 2018 § 12
-(`NOR40206713`), § 13 (`NOR40206714`), § 46 (`NOR40276048`), § 47 (`NOR40276049`), § 144
+(`NOR40206713`), § 13 (`NOR40206714`), § 15 (`NOR40276039`), § 46 (`NOR40276048`), § 47 (`NOR40276049`), § 144
 (`NOR40276077`).
 
 ## Nicht modelliert
@@ -69,11 +77,14 @@ UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`), § 2 (`NOR40279748`), Anhang (`
   Aussage „geeignet“ war, Evas Betrieb zu schädigen, und ob der Gratis-Kaffee Verbraucher zu einer
   Entscheidung veranlasste: Parameter, hier bejaht. Der Ort der Klage, das Verfahren, die
   Höhe des Schadenersatzes über das Entgelt hinaus, einstweilige Verfügung.
+* **Gratis-Kaffee (offen):** Ob ein an einen Kauf gekoppeltes „Gratis“-Angebot (Kaffee nur zum Menü um
+  12 Euro) unter Z 20 des Anhangs fällt oder nach § 2 Abs 1 und 4 zu prüfen wäre, ist eine Wertung; der
+  Fall setzt Z 20 hier als Tatsache (Parameter `anhangZiffer`).
 * Der Zusammenhang mit UWG § 9 (Kennzeichenmissbrauch) neben dem MSchG, die Bekanntmachung nach
   § 47 BVergG und die Eignungsprüfung des Bieters.
 * Die Wahl des Verfahrens, wenn keine Direktvergabe zulässig ist (§§ 31 ff. BVergG), und ob Linz zu
-  den in Anhang III genannten Auftraggebern gehört (Parameter, hier irrelevant für die Direktvergabe;
-  für den Bereich bei 150 000 Euro wird ein anderer Auftraggeber angenommen). Ob § 144 auch bei einer
+  den in Anhang III genannten Auftraggebern gehört (Parameter; für die Direktvergabe des Gesamtauftrags irrelevant, für die Lose entscheidet er über den
+  Bereich: beide Fälle sind in `linz_vergabe` gezeigt). Ob § 144 auch bei einer
   Direktvergabe gilt, regelt das Modell nicht (§ 46 Abs 1 und § 47 Abs 1 zählen die anwendbaren
   Vorschriften auf).
 
@@ -87,7 +98,7 @@ open UWG UWG.Geschaeftspraktik UWG.Ansprueche MarkSchG BVergG
 /-- Teil 1: Verbotsrecht nach § 10 Abs 1 Z 2 MSchG (ähnliches Zeichen, gleiche Waren, Verwechslungs-
     gefahr); ohne Verwechslungsgefahr gäbe es das Verbot nicht. Leo handelte grob fahrlässig: ohne
     Schadensnachweis das Doppelte des angemessenen Entgelts, 6 000 Euro (§ 53 Abs 3). „Sonnenkorn“
-    ist wegen fünf Jahren ohne Benutzung löschbar (Antrag im Monat 94, Dezember 2026), „Sonnenbrot“
+    ist wegen fünf Jahren ohne Benutzung löschbar (Antrag im Monat 95, Dezember 2026; Jänner 2019 ist Monat 0), „Sonnenbrot“
     wird laufend benutzt (zuletzt im Monat 93) und ist nicht löschbar (§ 33a Abs 1 MSchG). -/
 theorem eva_marke :
     Verletzung.verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := true }
@@ -96,8 +107,8 @@ theorem eva_marke :
       = .keinVerbotNachDiesenTatbestaenden ∧
     Verletzung.ansprueche true .grob = ⟨true, true, true⟩ ∧
     Verletzung.hoechstesEntgelt 300000 .grob = 600000 ∧
-    Schutz.loeschbarWegenNichtbenutzung 94 [] false = true ∧
-    Schutz.loeschbarWegenNichtbenutzung 94 [⟨93, false⟩] false = false := by
+    Schutz.loeschbarWegenNichtbenutzung 95 [] false = true ∧
+    Schutz.loeschbarWegenNichtbenutzung 95 [⟨93, false⟩] false = false := by
   decide
 
 /-- Der Gratis-Kaffee: Z 20 des Anhangs. -/
@@ -111,15 +122,17 @@ def gratisKaffee : Praktik :=
 theorem leo_gratis_kaffee :
     einordnung gratisKaffee = .schwarzeListeIrrefuehrend ∧
     unterlassungsanspruch gratisKaffee = true ∧
-    darfKlagen {} .mitbewerber .p2 = true ∧
-    darfKlagen {} .kammerOderBehoerde .p2 = true ∧
-    darfKlagen {} .vki .p2 = true ∧
+    darfKlagen {} .mitbewerber .p2 = some true ∧
+    darfKlagen {} .kammerOderBehoerde .p2 = some true ∧
+    darfKlagen {} .vki .p2 = some true ∧
     verbraucherersatz gratisKaffee true = true ∧
     unternehmerersatz .p2 = true := by
   decide
 
 /-- Teil 3: Leo kann die Hygienebehauptung nicht beweisen („unbewiesen“): Unterlassung, Schadenersatz
-    und Widerruf (§ 7 Abs 1). Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, gäbe es
+    und Widerruf (§ 7 Abs 1). Beim Schadenersatz handelt es sich nach OGH RS0078856 um eine
+    Verschuldenshaftung mit umgekehrter Beweislast; das Modell nimmt an, dass Leo den Entlastungsbeweis
+    nicht führt. Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, gäbe es
     für „nicht erweislich“ keine Unterlassung (§ 7 Abs 2). -/
 theorem leo_hygiene :
     herabsetzung true .unbewiesen false false = ⟨true, true, true⟩ ∧
@@ -130,7 +143,10 @@ theorem leo_hygiene :
     135 000 Euro (§ 13 Abs 1), unter 140 000 Euro: Direktvergabe, mit dem Bemühen um drei Angebote
     (§ 46 Abs 4, mehr als 50 000 Euro). Bei 150 000 Euro keine Direktvergabe (aber unter der EU-
     Schwelle von 216 000 Euro für „übrige“ Lieferungen, falls Linz nicht in Anhang III steht). In zwei
-    Lose zu 75 000 Euro ohne sachlichen Grund geteilt, zählt der Gesamtwert: keine Direktvergabe. Der
+    gleichartige Lose zu je 75 000 Euro geteilt (§ 15 Abs 3 bis 5): Ist Linz nicht in Anhang III, erreichen
+    die kumulierten 150 000 Euro die Schwelle von 216 000 Euro nicht, beide Lose liegen im
+    Unterschwellenbereich, für die Wahl des Verfahrens zählt der Wert des Loses (75 000 Euro): Direktvergabe.
+    Ist Linz in Anhang III genannt, gilt der Oberschwellenbereich für beide Lose. Der
     Bauauftrag mit 180 000 Euro ist direkt vergebbar, mit 1 500 000 Euro nur mit Bekanntmachung. -/
 theorem linz_vergabe :
     Schwellenwerte.geschaetzterWert [90000] 45000 0 0 = 135000 ∧
@@ -138,10 +154,12 @@ theorem linz_vergabe :
     Direktvergabe.dreiAngeboteEinholen 135000 false = true ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung 150000 = .keineDirektvergabe ∧
     Schwellenwerte.bereich Schwellenwerte.schwellen2026 .lieferung false 150000 = .unter ∧
+    Schwellenwerte.loseBereich Schwellenwerte.schwellen2026 .lieferung false [75000, 75000] 75000
+      150000 = some .unter ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung
-      (Schwellenwerte.massgeblicherWert false [75000, 75000] 75000) = .keineDirektvergabe ∧
-    Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung
-      (Schwellenwerte.massgeblicherWert true [75000, 75000] 75000) = .direktvergabe ∧
+      (Schwellenwerte.verfahrenswertLos 75000) = .direktvergabe ∧
+    Schwellenwerte.loseBereich Schwellenwerte.schwellen2026 .lieferung true [75000, 75000] 75000
+      150000 = some .ober ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .bau 180000 = .direktvergabe ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .bau 1500000 = .mitBekanntmachung := by
   decide

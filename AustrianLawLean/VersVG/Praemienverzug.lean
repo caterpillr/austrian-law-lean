@@ -72,8 +72,10 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
 
 * Die Beweislast für Zugang und Verschulden, das Verschulden an der Nichtzahlung („ohne sein
   Verschulden verhindert“ ist Parameter `unverschuldetVerhindert`).
-* Die Fiktion des Rücktritts nach § 38 Abs 1 Satz 2 (Anspruch nicht binnen drei Monaten gerichtlich
-  geltend gemacht) nur als Rechenhilfe `ruecktrittFiktion`; ihre Wirkung auf bestehende Deckung nicht.
+* Die wirksame Fiktion des Rücktritts nach § 38 Abs 1 Satz 2 (Anspruch nicht binnen drei Monaten
+  gerichtlich geltend gemacht) liefert `ruecktrittFiktion` nur, wenn der Anspruch auf die Prämie bei
+  Fristablauf noch bestand (Hinweis, Frist nach Abs 1, Prämie offen); ihre Wirkung auf bestehende
+  Deckung und eine Zahlung nach Ablauf der drei Monate sind nicht modelliert.
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
   Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
 * Die Verschiebung eines Fristendes auf einen Werktag (§ 903 ABGB).
@@ -114,13 +116,18 @@ def Erstpraemie.fristEnde (e : Erstpraemie) : Tag := max e.abschluss e.aufforder
 def ruecktrittsrecht (e : Erstpraemie) (heute : Tag) : Bool :=
   e.hingewiesen && decide (e.fristEnde < heute) && e.offenAm heute
 
-/-- § 38 Abs 1 Satz 2: Als Rücktritt gilt es, wenn der Anspruch auf die Prämie nicht innerhalb dreier
+/-- § 38 Abs 1 Satz 2: Als Rücktritt gilt es, wenn der **Anspruch auf die Prämie** nicht innerhalb dreier
     Monate vom Fälligkeitstag an gerichtlich geltend gemacht wird (Klage am Tag `klage`, falls schon
-    erhoben; `heute` ist der Prüftag). Die Fiktion setzt wie Abs 1 den Hinweis nach Abs 3 voraus. -/
+    erhoben; `heute` ist der Prüftag). Die Fiktion setzt voraus, dass es am Tag nach Ablauf der drei
+    Monate noch einen Anspruch gab, den der Versicherer hätte einklagen können: Das Rücktrittsrecht nach
+    Abs 1 Satz 1 mit dem Hinweis nach Abs 3 muss dann bestanden haben (`ruecktrittsrecht`, also Frist
+    nach Abs 1 abgelaufen und Prämie noch offen). Eine vor Ablauf der drei Monate gezahlte Prämie
+    löst die Fiktion daher nicht aus. Das Verschulden des Versicherungsnehmers (Abs 1 Satz 1) ist wie
+    dort nicht modelliert. -/
 def ruecktrittFiktion (e : Erstpraemie) (faelligkeit : Datum) (klage : Option Tag) (heute : Tag) :
     Bool :=
   let ende := (plusMonate faelligkeit 3).toTag
-  e.hingewiesen &&
+  ruecktrittsrecht e (ende + 1) &&
     (match klage with
      | none => decide (ende < heute)
      | some k => decide (ende < k))
@@ -206,8 +213,20 @@ example :
     let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
     ruecktrittFiktion e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 1)) 0 = false ∧
     ruecktrittFiktion e ⟨2026, 1, 1⟩ (some (tagNr 2026 4 2)) 0 = true ∧
-    ruecktrittFiktion e ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = true := by
+    ruecktrittFiktion e ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = true ∧
+    -- Prämie schon gezahlt: kein Anspruch, keine Fiktion
+    ruecktrittFiktion { e with gezahltAm := some 5 } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false ∧
+    ruecktrittFiktion { e with hingewiesen := false } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false := by
   decide
+
+/-- Befund (§ 38 Abs 1 Satz 2): Wer die Prämie vor Ablauf der drei Monate gezahlt hat, gilt nicht als
+    zurückgetreten. -/
+theorem fiktion_nicht_bei_gezahlter_praemie (e : Erstpraemie) (z : Tag) (f : Datum) (k : Option Tag)
+    (h : Tag) (hz : e.gezahltAm = some z) (hle : z ≤ (plusMonate f 3).toTag + 1) :
+    ruecktrittFiktion e f k h = false := by
+  have : e.offenAm ((plusMonate f 3).toTag + 1) = false := by
+    simp [Erstpraemie.offenAm, hz, Nat.not_lt.2 hle]
+  simp [ruecktrittFiktion, ruecktrittsrecht, this]
 
 /-- Beispiel Folgeprämie: Frist zugegangen am Tag 200, 14 Tage, schriftlich mit Rechtsfolgen; 13 Tage
     wären unwirksam. Der Versicherungsfall am Tag 220 ist leistungsfrei, Kündigung möglich; das

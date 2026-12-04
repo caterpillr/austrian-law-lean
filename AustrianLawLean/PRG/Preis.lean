@@ -46,7 +46,10 @@ Abfrage `ris.py judikatur "PRG §8" --gericht Justiz`: keine Treffer.
 `erhoehung * 100 > 8 * preis`. (2) Die Gründe des Abs 2 Z 2 sind als Aufzählung `Grund` abschließend; ob die
 Preiserhöhung sich „unmittelbar“ aus der Änderung ergibt, sagt der Aufrufer (`unmittelbar`).
 (3) „Spätestens 20 Tage vor Beginn“ heißt: mindestens 20 volle Tage zwischen Mitteilung und Beginn
-(`tageVorBeginn ≥ 20`).
+(`tageVorBeginn ≥ 20`). (4) **Offen:** `voraussetzungen` macht auch die Angabe der Berechnungsweise
+im Vertrag (`berechnungImVertrag`, § 8 Abs 1 Satz 2) zur Bedingung der Zulässigkeit; Satz 1 nennt als
+Bedingungen nur den Vorbehalt und den Hinweis auf die Preissenkung. Die Lesart ist vertretbar, aber
+nicht entschieden.
 
 ## Nicht modelliert
 

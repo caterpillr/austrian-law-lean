@@ -92,9 +92,11 @@ open PRG.Gewaehrleistung in
 /-- **Frage:** Bei meiner Pauschalreise (8 Tage, 2 400 Euro) hatten wir an 4 Tagen keinen Strom im Hotel
     und haben es dem Reiseleiter nicht gemeldet. Bekomme ich Geld zurück? **Antwort:** Ja, es gibt eine
     angemessene Preisminderung für jeden von der Vertragswidrigkeit betroffenen Zeitraum (§ 12 Abs 1 PRG);
-    bei einer als angemessen angenommenen Minderung von 30 Prozent je betroffenem Tag hier 360 Euro. Dass ich nichts gemeldet habe, kann mir als
-    Mitverschulden angerechnet werden (§ 11 Abs 2, § 12 Abs 2 PRG), und bei erheblichem Mangel kommt der
-    Ersatz der entgangenen Urlaubsfreude dazu. -/
+    bei einer als angemessen angenommenen Minderung von 30 Prozent je betroffenem Tag hier 360 Euro.
+    Dass ich nichts gemeldet habe, kann mir nach dem Wortlaut beim **Schadenersatz** als Mitverschulden
+    angerechnet werden (§ 11 Abs 2, § 12 Abs 2 Satz 3 PRG); ob auch die Preisminderung deswegen gekürzt
+    wird, sagt das Gesetz nicht (offen). Bei erheblichem Mangel kommt beim Schadenersatz der Ersatz der
+    entgangenen Urlaubsfreude dazu. -/
 theorem frage_preisminderung_pauschalreise :
     preisminderung 240000 8 4 30 false = 36000 ∧
     mitverschuldenAnrechenbar true = true ∧
