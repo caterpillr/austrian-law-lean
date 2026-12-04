@@ -1518,6 +1518,252 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "730",
+      "dokumentnummer": "NOR40172956",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "731",
+      "dokumentnummer": "NOR40172957",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "732",
+      "dokumentnummer": "NOR40172958",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "733",
+      "dokumentnummer": "NOR40172959",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "734",
+      "dokumentnummer": "NOR40172960",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "735",
+      "dokumentnummer": "NOR40172961",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "736",
+      "dokumentnummer": "NOR40172962",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "737",
+      "dokumentnummer": "NOR40172963",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "738",
+      "dokumentnummer": "NOR40172964",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "739",
+      "dokumentnummer": "NOR40172965",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "740",
+      "dokumentnummer": "NOR40172966",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "741",
+      "dokumentnummer": "NOR40172967",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "744",
+      "dokumentnummer": "NOR40173040",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "745",
+      "dokumentnummer": "NOR40173041",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "746",
+      "dokumentnummer": "NOR40173042",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "748",
+      "dokumentnummer": "NOR40173044",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "750",
+      "dokumentnummer": "NOR40173051",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "756",
+      "dokumentnummer": "NOR40173050",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "757",
+      "dokumentnummer": "NOR40172970",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "758",
+      "dokumentnummer": "NOR40193076",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "759",
+      "dokumentnummer": "NOR40172972",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "760",
+      "dokumentnummer": "NOR40172973",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "776",
+      "dokumentnummer": "NOR40172990",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1743,6 +1989,24 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/Faelle/Prothese.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §758",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §776",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erbrecht.lean",
+        "AustrianLawLean/Faelle/ErbfallPatchwork.lean"
       ],
       "gesichtet": []
     }

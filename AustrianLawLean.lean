@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.ABGB.Eigentum
+import AustrianLawLean.ABGB.Erbrecht
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.Testierfaehigkeit
 import AustrianLawLean.BgldJSchG.Querschnitt
@@ -41,6 +42,7 @@ import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
 import AustrianLawLean.Faelle.EinbruchUndNotwehr
 import AustrianLawLean.Faelle.Prothese
+import AustrianLawLean.Faelle.ErbfallPatchwork
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.Pruefungen.OnlineShopAGB

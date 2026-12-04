@@ -179,9 +179,11 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   Erledigt (`FAGG/Verbraucherkauf.lean` für FAGG §§ 11, 12, 14, 15, 18, VGG §§ 3, 10–12 inkl. „Recht auf
   Reparatur“ 2026 § 10 Abs 2a, ABGB §§ 922, 924, 932, 933, KSchG § 9 samt sechs OGH-Rechtssätzen,
   **Prüfung 3** `Pruefungen/OnlineShopAGB.lean`, Änderungstest 6 in `Aenderungen.lean` und vier Fragen).
-- **AP 3 — Gesetzliche Erbfolge & Pflichtteil (ABGB §§ 730–782):** Parentelsystem (1. bis 4. Linie),
-  Ehegatten-Erbquote (§ 744 ABGB), Eintrittsrecht, Pflichtteil (genau die Hälfte der gesetzlichen Quote,
-  exakte Bruchrechnung mit `Rat` / Kreuzmultiplikation) und Prüfungsfall (Fall 4).
+- ~~**AP 3 — Gesetzliche Erbfolge & Pflichtteil (ABGB §§ 730–776):**~~ Erledigt (`ABGB/Erbrecht.lean`
+  mit exakter Bruchrechnung `Quote` über alle vier Parentelen §§ 730–741, Ehegattenerbrecht § 744,
+  Vorausvermächtnis § 745, Lebensgefährte § 748, Heimfall § 750, Pflichtteil §§ 756–760 und Minderung
+  § 776 samt fünf OGH-Rechtssätzen, **Fall 5** `Faelle/ErbfallPatchwork.lean` im Zusammenspiel mit
+  `ABGB/Testierfaehigkeit` und vier Fragen; Fall 4 `Faelle/Prothese.lean` ebenfalls umgesetzt).
 - **AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):** Kündigungsfristen
   und -termine, Urlaubsanspruch (30/36 Werktage, Verjährung), Arbeitszeit- und Ruhezeitgrenzen und
   **Prüfung 4: Arbeitsvertrag / Dienstzettel (§ 2 AVRAG)**.

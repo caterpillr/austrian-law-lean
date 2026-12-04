@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.ABGB.Eigentum
+import AustrianLawLean.ABGB.Erbrecht
 import AustrianLawLean.BVG.Kompetenz
 import AustrianLawLean.BVG.Verfassungsgesetz
 import AustrianLawLean.EStG.Absetzbetraege
@@ -708,6 +709,71 @@ theorem gebrauchtwagen_verkuerzung_nicht_in_agb :
     FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 12) true = false ∧
     FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 13) true = true := by
   decide
+
+/-! ## Erbrecht und Pflichtteil -/
+
+/-- **Frage:** Mein kinderloser Bruder stirbt ohne Testament und hinterlässt seine Ehefrau, unsere
+    Mutter (unser Vater ist bereits vorverstorben) und mich als Schwester. Erbe ich über den Anteil
+    unseres Vaters mit?
+    **Antwort:** Nein, du erbst **nichts** (`0`). Nach § 744 Abs 1 Satz 2 ABGB fällt der Anteil eines
+    vorverstorbenen Elternteils (`1/6`) dem überlebenden Ehegatten zu — die Ehefrau erhält `5/6`,
+    die Mutter `1/6`, die Geschwister gehen leer aus. -/
+theorem erbrecht_geschwister_neben_ehegatte_und_elternteil :
+    let f : ABGB.Erbrecht.Erbfall :=
+      { ehegatte := some ⟨true, false, false, false⟩,
+        ersteLinie := [],
+        zweiteLinie := ⟨.lebend 1, .vorverstorben [.lebend 2]⟩,
+        dritteLinie := ABGB.Erbrecht.leereDritteLinie,
+        vierteLinie := ABGB.Erbrecht.leereVierteLinie,
+        lebensgefaehrte := none }
+    let v := ABGB.Erbrecht.gesetzlicheErbfolge f
+    (ABGB.Erbrecht.erbquoteVon .ehegatte v).gleich ABGB.Erbrecht.Quote.fuenfSechstel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 1) v).gleich ABGB.Erbrecht.Quote.sechstel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 2) v).gleich ABGB.Erbrecht.Quote.null := by
+  decide
+
+/-- **Frage:** Ein unverheirateter, kinderloser Mann stirbt nach dem Tod beider Eltern und
+    hinterlässt eine Vollschwester (gleiche Eltern) und einen Halbbruder (nur gleicher Vater).
+    Erben beide gleich viel?
+    **Antwort:** Nein. Nach § 736 ABGB wird die Verlassenschaft nach Elternhälften geteilt: Die
+    Vollschwester erbt aus beiden Hälften (`1/2 + 1/4 = 3/4`), der Halbbruder nur aus der Hälfte des
+    gemeinsamen Vaters (`1/4`). -/
+theorem erbrecht_halbgeschwister_drei_viertel_zu_ein_viertel :
+    let f : ABGB.Erbrecht.Erbfall :=
+      { ehegatte := none,
+        ersteLinie := [],
+        zweiteLinie := ⟨.vorverstorben [.lebend 10, .lebend 11], .vorverstorben [.lebend 10]⟩,
+        dritteLinie := ABGB.Erbrecht.leereDritteLinie,
+        vierteLinie := ABGB.Erbrecht.leereVierteLinie,
+        lebensgefaehrte := none }
+    let v := ABGB.Erbrecht.gesetzlicheErbfolge f
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 10) v).gleich ABGB.Erbrecht.Quote.dreiViertel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 11) v).gleich ABGB.Erbrecht.Quote.viertel :=
+  ABGB.Erbrecht.halbgeschwister_beispiel
+
+/-- **Frage:** Haben Eltern oder langjährige Lebensgefährten einen Pflichtteil — und kann die Summe
+    aller Pflichtteile zusammen jemals mehr als die Hälfte der Verlassenschaft ausmachen?
+    **Antwort:** Nein zu beidem. Nach § 757 ABGB sind nur Nachkommen sowie Ehegatte oder
+    eingetragener Partner pflichtteilsberechtigt (weder Eltern noch Lebensgefährten); und weil jeder
+    Pflichtteil die Hälfte der gesetzlichen Erbquote beträgt (§ 759 ABGB), bleibt in jedem Erbfall
+    mindestens die Hälfte der Verlassenschaft testierfrei. -/
+theorem erbrecht_pflichtteil_grenze_und_eltern (f : ABGB.Erbrecht.Erbfall) :
+    (ABGB.Erbrecht.Quote.summe ((ABGB.Erbrecht.basisPflichtteile f).map Prod.snd)).le
+      ABGB.Erbrecht.Quote.halb :=
+  ABGB.Erbrecht.pflichtteile_summe_hoechstens_halb f
+
+/-- **Frage:** Ein Vater hinterlässt Ehefrau und zwei Kinder. Macht es für den Pflichtteil von Kind B
+    einen Unterschied, ob Kind A auf seinen Pflichtteil verzichtet oder ob Kind A kinderlos enterbt
+    wird?
+    **Antwort:** Ja. Bei einem **Verzicht** von Kind A (§ 760 Abs 1 ABGB) bleibt Kind B bei `1/6`
+    (die Testierfreiheit wächst); wird Kind A hingegen kinderlos **enterbt** (§ 760 Abs 2 ABGB),
+    steigt der Pflichtteil von Kind B auf `1/3`! -/
+theorem erbrecht_verzicht_vs_enterbung :
+    let verzicht := [ABGB.Erbrecht.KindPflichtteilsStatus.verzichtOderAusschlagung760Abs1, .berechtigt]
+    let enterbt := [ABGB.Erbrecht.KindPflichtteilsStatus.enterbtOhneNachkommen760Abs2, .berechtigt]
+    (ABGB.Erbrecht.pflichtteilStamm true verzicht .berechtigt).gleich ABGB.Erbrecht.Quote.sechstel ∧
+    (ABGB.Erbrecht.pflichtteilStamm true enterbt .berechtigt).gleich ABGB.Erbrecht.Quote.drittel :=
+  ⟨ABGB.Erbrecht.verzicht_vs_enterbung_760.2.1, ABGB.Erbrecht.verzicht_vs_enterbung_760.2.2⟩
 
 /-! ## Zuständigkeit von Bund und Ländern -/
 

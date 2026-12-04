@@ -79,6 +79,13 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   Körperverletzung zieht § 88 Abs 2 Z 2 die Grenze bei 14 Tagen (OGH RS0143749). Und zwischen
   Kellereinbruch (Vergehen, § 129 Abs 1) und Wohnungseinbruch (Verbrechen, § 129 Abs 2) liegt bei einem
   15-Jährigen genau die Grenze des Jugendprivilegs nach § 4 Abs 2 Z 2 JGG.
+- **Exakte Quoten im Erbrecht.** Für jeden beliebigen Nachkommen-Stammbaum (1. bis 4. Linie, Ehegatte,
+  Lebensgefährte, Bund) ist bewiesen, dass sich alle gesetzlichen Erbquoten exakt zu 100 % summieren und die
+  Summe aller Pflichtteile niemals 50 % übersteigt. Hinterlässt ein kinderloser Verstorbener Ehegatten,
+  *einen* lebenden Elternteil und Geschwister, erben die Geschwister **0 %** — der Anteil des vorverstorbenen
+  Elternteils (`1/6`) fällt nach § 744 Abs 1 Satz 2 ABGB dem Ehegatten zu (`5/6`). Und bei zwei Kindern
+  erhöht ein Pflichtteilsverzicht (§ 760 Abs 1) die Quote des anderen Kindes nicht, eine kinderlose
+  Enterbung (§ 760 Abs 2) verdoppelt sie hingegen von `1/6` auf `1/3`.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
@@ -99,9 +106,12 @@ und wird von der überraschten Bewohnerin im Schrecken mit einem Besen abgewehrt
 Rücktritt, Körperverletzung, Sachbeschädigung, Einbruch) und § 4 JGG. Im vierten Fall wird das künstliche Bein
 (Prothese) einer Person zerstört — ein Entscheidungsbaum durch StGB (§§ 5–7, 15, 28, 83–88, 125–126), ABGB
 (§§ 1295, 1323, 1325) und OGH-Rechtsprechung (RS0092466: Implantat vs. abnehmbare Sache, RS0115363: relativ
-untauglicher Versuch, RS0031108: vermehrte Bedürfnisse). Bewiesen wird nicht nur die Lösung,
-sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
-der Seite [Fälle](faelle.html).
+untauglicher Versuch, RS0031108: vermehrte Bedürfnisse). Im fünften Fall wird ein Patchwork-Nachlass von
+360 000 € über gesetzliche Erbfolge, Pflichtteilsminderung (§ 776 ABGB, OGH RS0133874, RS0142811, RS0134105),
+Testierfähigkeit einer 16-Jährigen (§ 569 ABGB), die 5/6-Falle des § 744 Abs 1 Satz 2 ABGB und das
+außerordentliche Erbrecht des Lebensgefährten (§ 748 ABGB) exakt in Brüchen und Cent durchgerechnet.
+Bewiesen wird nicht nur die Lösung, sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über
+alle Varianten des Falls. Mehr auf der Seite [Fälle](faelle.html).
 
 ## Dokumentenprüfungen
 
