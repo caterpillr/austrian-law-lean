@@ -465,7 +465,7 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   Zuschlag (§§ 6, 10), Ruhepausen und tägliche Ruhezeit (§§ 11, 12); ARG: Wochenend- und Feiertagsruhe
   (§§ 3, 7), Feiertage (§ 7 Abs 2), Feiertagsentgelt (§ 9). Anschluss: `AngG/`, `EFZG/`, `KJBG/`.
   *Lieferung:* Fall 2.9.
-- **AP 45 — Konsumentenschutz (KSchG):** Verbraucherbegriff (§ 1), Rücktritt bei Haustürgeschäften
+- ~~**AP 45 — Konsumentenschutz (KSchG):**~~ Erledigt (`Faelle/Kuechenkauf.lean`, `Fragen/Konsumentenschutz.lean`, `KSchG/Geltungsbereich.lean`, `KSchG/Gerichtsstand.lean`, `KSchG/Klauseln.lean`, `KSchG/Ruecktritt.lean`, `KSchG/Wiederkehrend.lean`). Offen: KSchG § 6 Abs 1 Z 2, 3, 6, 8, 10 bis 12, 14 und Abs 2 Z 2, 5, 6; Rechtssätze zu § 6 Abs 3 und Abs 1 Z 5 nicht ausgewertet; §§ 4, 5a bis 5d, 6b, 6c, 7 bis 8, 9a bis 9d, 10 bis 13a (neu 2026), 25 ff, 28 ff; Abgrenzung zum FAGG (§ 3 Abs 3 Z 4) nur als Parameter; JN §§ 89, 93 Abs 2 fehlen im Modul JN/Zustaendigkeit; Kalenderfristen (Monate als 365 bzw. 30 Tage vereinfacht). *Ursprünglicher Plan:* Verbraucherbegriff (§ 1), Rücktritt bei Haustürgeschäften
   (§ 3), Rücktritt bei Nichteintritt von Umständen (§ 3a), Kostenvoranschlag (§ 5), unzulässige
   Vertragsbestandteile (§§ 6, 6a), Gewährleistung (§ 9), Dauerschuldverhältnisse (§ 15), Gerichtsstand
   (§ 14). Ohne §§ 27b ff (Heimvertrag, AP 52). Anschluss: `FAGG/`, `ABGB/Kauf`, `JN/`. *Lieferung:* Fall 4.6.
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
