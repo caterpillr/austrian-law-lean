@@ -52,8 +52,8 @@ bloßer Dienstzettel wäre nach OGH RS0027889 nur eine Wissenserklärung, keine 
 können günstigere (z. B. 38,5-Stunden-Woche, höhere Zuschläge) oder gesetzlich ermächtigte
 abweichende Regeln (z. B. Ruhezeitverkürzung nach § 12 Abs 2 AZG — unter 10 h nur bei zusätzlichen
 KV-Erholungsmaßnahmen) enthalten. Für Alt-Kollektivverträge zu § 1159 ABGB (Saisonbranchen) und vor
-dem 1. Jänner 2026 bestehende freie Dienstverträge gelten die Übergangsregeln des § 1503 Abs 29 und
-30 ABGB (`NOR40279769`).
+dem 1. Jänner 2026 bestehende freie Dienstverträge gelten die Übergangsregeln des § 1503 Abs 29
+(BGBl. I Nr. 75/2025) und Abs 30 (BGBl. I Nr. 111/2025) ABGB (`NOR40279769`).
 
 ## Verwendete Normen
 
@@ -61,7 +61,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 `AngG.Arbeitsvertrag`.
 
 * AngG Art 1 §§ 20 (`NOR40198599`), 22 (`NOR40210629`), 25–27 (`NOR12092394`–`NOR12092396`)
-* ABGB § 1159 (`NOR40273789`, inkl. Abs 6 für freie Dienstnehmer ab 1. Jänner 2026) und § 1503 Abs 29–30 (`NOR40279769`)
+* ABGB § 1159 (`NOR40273789`, inkl. Abs 6 für freie Dienstnehmer ab 1. Jänner 2026) und § 1503 Abs 29 (BGBl. I Nr. 75/2025) sowie Abs 30 (BGBl. I Nr. 111/2025, `NOR40279769`)
 * UrlG §§ 2 (`NOR40144614`), 4 (`NOR40137145`), 5 (`NOR12097974`), 7 (`NOR12097976`), 12 (`NOR12097982`)
 * AZG §§ 3 (`NOR12095918`), 9 (`NOR40206201`), 10 (`NOR40206202`), 11 (`NOR40196082`), 12 (`NOR40206203`)
 * AVRAG § 2 (`NOR40260833`, Fassung ab 28. März 2024)
