@@ -1044,6 +1044,39 @@ theorem verkehr_vier_autos_kreuzung :
       StVO.Vorrang.vorrang b a l.umgekehrt = .zweites) :=
   ⟨by decide, StVO.Vorrang.nie_beide⟩
 
+/-- **Frage:** Ich habe gehört, beim Pickerl gibt es eine Novelle und die Prüfintervalle haben sich
+    geändert. Wie oft muss mein Pkw jetzt zur Begutachtung, und gilt das auch für mein Auto, das seit
+    Herbst 2020 zugelassen ist und zuletzt 2026 (im sechsten Jahr) begutachtet wurde?
+    **Antwort:** Ja. Die Novelle BGBl. I Nr. 79/2026 ändert § 57a Abs 3 Z 3 KFG mit
+    **19. Mai 2027**. Z 3 erfasst vor allem Pkw (Klasse M1 ohne Taxis, Rettungs- und
+    Krankentransportfahrzeuge), Motorräder (Klasse L) und leichte Anhänger bis 3,5 t.
+    **Bisher gilt „3-2-1“:** erstmals drei Jahre nach der ersten Zulassung, dann nach zwei Jahren,
+    danach jährlich; in den ersten zehn Jahren sind das sieben Begutachtungen (Jahr 3, 5, 6, 7, 8, 9,
+    10). **Ab 19. Mai 2027 gilt „4-2-2-2-1“:** erstmals nach vier Jahren, dann dreimal im Abstand
+    von zwei Jahren, ab der vierten Begutachtung (Jahr 10) jährlich; in den ersten zehn Jahren sind
+    das vier (Jahr 4, 6, 8, 10). Lkw, Busse, Taxis und die anderen Kraftfahrzeuge nach Z 1 bleiben
+    jährlich, historische Fahrzeuge alle zwei Jahre.
+    **Auch schon zugelassene Autos** fallen unter die neuen Fristen (§ 132 Abs 37 KFG). Auf Verlangen
+    gibt es eine Austauschplakette ohne Begutachtung (Kostenersatz höchstens 10 Euro, nicht bei einem
+    schweren Mangel im letzten Gutachten). Wer noch nie begutachtet wurde, muss im vierten Jahr nach
+    der Erstzulassung hin; sonst zwei Jahre nach der letzten Begutachtung, spätestens im zehnten Jahr
+    und danach jährlich. Ohne Austauschplakette gilt die alte Lochung weiter. **Für dieses Auto**
+    heißt das: nach der alten Regel wieder im Jahr 7 (2027), mit Austauschplakette erst im Jahr 8
+    (2028), dann im Jahr 10 (2030) und danach jährlich.
+    **Achtung:** Gleichzeitig entfällt die Nachfrist von vier Monaten nach dem gelochten Monat (siehe
+    die nächste Frage). -/
+theorem verkehr_pickerl_novelle_2027 :
+    KFG.Begutachtung.begutachtungsjahre .bis18Mai2027 .z3PkwMotorrad 10 = [3, 5, 6, 7, 8, 9, 10] ∧
+    KFG.Begutachtung.begutachtungsjahre .ab19Mai2027 .z3PkwMotorrad 10 = [4, 6, 8, 10] ∧
+    KFG.Begutachtung.begutachtungsjahre .ab19Mai2027 .z1Kraftfahrzeug 10
+      = KFG.Begutachtung.begutachtungsjahre .bis18Mai2027 .z1Kraftfahrzeug 10 ∧
+    KFG.Begutachtung.naechsteMitAustauschplakette none = 4 ∧
+    KFG.Begutachtung.faelligImJahr .bis18Mai2027 .z3PkwMotorrad 4 = 7 ∧
+    KFG.Begutachtung.naechsteMitAustauschplakette (some 6) = 8 ∧
+    KFG.Begutachtung.naechsteMitAustauschplakette (some 8) = 10 ∧
+    KFG.Begutachtung.naechsteMitAustauschplakette (some 10) = 11 := by
+  decide
+
 /-- **Frage:** Auf dem Pickerl meines Pkw ist ein Monat gelocht, der zwei Monate vorbei ist. Bin ich
     zu spät?
     **Antwort:** Bis 18. Mai 2027 nein: Für Pkw darf die Begutachtung bis zum Ablauf des vierten Monats

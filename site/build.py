@@ -215,8 +215,9 @@ def uebersicht_karten_html(eintraege: list[dict]) -> str:
 
 
 def kursiv(text: str) -> str:
-    """Text einer Frage oder Antwort als HTML; `*Wort*` wird kursiv."""
-    return re.sub(r"\*(\w[^*]*?)\*", r"<i>\1</i>", html.escape(text))
+    """Text einer Frage oder Antwort als HTML; `**Wort**` wird fett, `*Wort*` kursiv."""
+    t = re.sub(r"\*\*([^*]+?)\*\*", r"<b>\1</b>", html.escape(text))
+    return re.sub(r"\*(\w[^*]*?)\*", r"<i>\1</i>", t)
 
 
 # --- Gerüst ----------------------------------------------------------------------------------------

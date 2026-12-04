@@ -41,7 +41,11 @@ danach, jährlich eine Begutachtung zu erfolgen hat.“ Z 2: „Bis zur Anbringu
 gilt die auf der Lochmarkierung der bisherigen Begutachtungsplakette ersichtliche
 Begutachtungsfrist.“ Z 3: Für Stichtage von Februar bis Juli gelten 2027 die bisherigen Fristen
 weiter; für Stichtage von August bis Oktober gilt 2027 „zusätzlich eine Fristverlängerung bis
-inklusive November 2027“.
+inklusive November 2027“. Z 4: „Eine Austauschplakette darf nicht ausgestellt werden, wenn das
+letzte in der Begutachtungsplakettendatenbank gespeicherte Gutachten gemäß § 57a oder § 56 einen
+schweren Mangel oder einen Mangel mit Gefahr im Verzug ausweist.“ Z 5: Für die Austauschplakette
+ohne Begutachtung dürfen die Stellen neben dem Plakettenpreis „einen Kostenersatz von maximal 10 Euro
+einheben“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

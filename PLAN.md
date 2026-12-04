@@ -196,7 +196,7 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   `FSG/Vormerksystem.lean` für §§ 30a, 30b FSG; `FSG/Entziehung.lean` samt VwGH Ra 2025/11/0054 und
   Ra 2025/11/0097; `KFG/Begutachtung.lean` für § 57a Abs 3 KFG in der Fassung bis und ab 19. Mai 2027
   samt § 132 Abs 37; **Fall 8** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
-  und vier Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
+  und fünf Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
   StVO, wiederholte Z-3-Übertretungen, Beschlagnahme und Verfall von Fahrzeugen.
 - **AP 6 — Wohnen, Eigentum & Alltag vertiefen:** Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft
   (§ 13 WEG), Nachbarrecht (§ 364 ABGB), Schadenersatz-Grundstruktur (§§ 1295 ff ABGB), MeldeG,
