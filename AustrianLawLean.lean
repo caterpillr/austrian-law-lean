@@ -145,3 +145,13 @@ import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.IO.Abschoepfung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.VKrG.Verbraucherkredit
+import AustrianLawLean.Faelle.Wallbox
+import AustrianLawLean.Fragen.Wohnungseigentum
+import AustrianLawLean.Pruefungen.Umlaufbeschluss
+import AustrianLawLean.WEG.Aenderung
+import AustrianLawLean.WEG.Ausschluss
+import AustrianLawLean.WEG.Begruendung
+import AustrianLawLean.WEG.Frist
+import AustrianLawLean.WEG.Minderheit
+import AustrianLawLean.WEG.Partnerschaft
+import AustrianLawLean.WEG.Verwaltung

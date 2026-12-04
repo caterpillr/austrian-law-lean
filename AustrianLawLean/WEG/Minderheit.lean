@@ -1,0 +1,365 @@
+import AustrianLawLean.WEG.Frist
+import AustrianLawLean.WEG.Beschluss
+
+/-!
+# Willensbildung und Minderheitsrechte (§§ 24 bis 25, 29, 30 WEG 2002)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0, alle in Kraft seit 1. Juli 2022. § 24
+(`NOR40240614`), § 25 (`NOR40240625`), § 29 (`NOR40240617`), § 30 (`NOR40240618`). Das Modul schließt an
+`WEG.Beschluss` an (Mehrheit nach § 24 Abs 4).
+
+Zitate:
+* **§ 24 Abs 1 Satz 2 WEG 2002:** „Ein Beschluss ist - mit der sich aus Abs. 6 ergebenden Einschränkung -
+  erst wirksam, nachdem allen Wohnungseigentümern Gelegenheit zur Äußerung gegeben worden ist; bis dahin
+  ist ein Wohnungseigentümer an seine bereits abgegebene Erklärung nicht gebunden.“
+* **§ 24 Abs 2 Satz 2 WEG 2002:** „Weist der für den Wohnungseigentümer Einschreitende seine
+  Vertretungsbefugnis nicht durch eine darauf gerichtete, höchstens drei Jahre alte, schriftliche
+  Vollmacht oder durch eine dieses Einschreiten umfassende Vorsorgevollmacht oder eine gewählte
+  Erwachsenenvertretung nach, so ist sein Handeln nur wirksam, wenn es vom Wohnungseigentümer nachträglich
+  binnen 14 Tagen schriftlich genehmigt wird.“
+* **§ 24 Abs 3 WEG 2002:** „Ist Gegenstand der beabsichtigten Beschlussfassung ein Rechtsgeschäft,
+  Rechtsverhältnis oder Rechtsstreit mit einem Wohnungseigentümer oder mit einer Person, mit der dieser
+  durch ein familiäres oder wirtschaftliches Naheverhältnis verbunden ist, so steht diesem
+  Wohnungseigentümer kein Stimmrecht zu.“
+* **§ 24 Abs 6 WEG 2002:** „Jeder Wohnungseigentümer kann innerhalb eines Monats ab Anschlag eines
+  Beschlusses der Eigentümergemeinschaft entsprechend Abs. 5 mit einem gegen die übrigen
+  Wohnungseigentümer zu richtenden Antrag verlangen, dass die Rechtsunwirksamkeit des Beschlusses wegen
+  formeller Mängel, Gesetzwidrigkeit oder Fehlens der erforderlichen Mehrheit gerichtlich festgestellt
+  wird. Beschlüsse in Angelegenheiten der außerordentlichen Verwaltung können überdies nach § 29
+  angefochten werden.“
+* **§ 24 Abs 7 WEG 2002:** „Die den Wohnungseigentümern zustehenden Befugnisse zur Mitwirkung an der
+  Entscheidungsfindung in der Eigentümergemeinschaft (Äußerungs- und Stimmrecht sowie Minderheitsrechte
+  bei der Willensbildung der Eigentümergemeinschaft) können nicht vertraglich abbedungen werden.“
+* **§ 25 Abs 1 Satz 3 WEG 2002:** „Darüber hinaus können mindestens drei Wohnungseigentümer, die
+  zusammen mindestens ein Viertel der Anteile haben, vom Verwalter schriftlich unter Angabe eines
+  wichtigen Grundes dafür die Einberufung der Eigentümerversammlung verlangen.“
+* **§ 25 Abs 2 WEG 2002:** „Die Einberufung der Eigentümerversammlung und die dabei zur Beschlussfassung
+  anstehenden Gegenstände sind jedem Wohnungseigentümer mindestens zwei Wochen vor dem Versammlungstermin
+  schriftlich auf die in § 24 Abs. 5 beschriebene Weise zur Kenntnis zu bringen.“
+* **§ 29 Abs 1 WEG 2002:** „Über Veränderungen an den allgemeinen Teilen der Liegenschaft, die über die in
+  § 28 genannten Angelegenheiten hinausgehen, wie etwa nützliche Verbesserungen oder sonstige über die
+  Erhaltung hinausgehende bauliche Veränderungen, entscheidet die Mehrheit der Wohnungseigentümer (§ 24
+  Abs. 4), doch kann jeder der Überstimmten mit einem gegen die übrigen Wohnungseigentümer zu richtenden
+  Antrag die gerichtliche Aufhebung des Mehrheitsbeschlusses verlangen. Die Antragsfrist beträgt drei
+  Monate, bei unterbliebener Verständigung des Wohnungseigentümers von der beabsichtigten Beschlussfassung
+  und von ihrem Gegenstand (§ 25 Abs. 2) hingegen sechs Monate und beginnt mit dem Anschlag des
+  Beschlusses im Haus gemäß § 24 Abs. 5.“
+* **§ 29 Abs 2 und 3 WEG 2002:** „Das Gericht hat den Mehrheitsbeschluss aufzuheben, wenn 1. die
+  Veränderung den Antragsteller übermäßig beeinträchtigen würde oder 2. die Kosten der Veränderung -
+  unter Berücksichtigung auch der in absehbarer Zeit anfallenden Erhaltungsarbeiten - nicht aus der
+  Rücklage gedeckt werden könnten.“ und „Eine Aufhebung des Mehrheitsbeschlusses aus dem Grund des Abs. 2
+  Z 2 hat nicht stattzufinden, wenn der nicht gedeckte Kostenanteil von der beschließenden Mehrheit
+  getragen wird oder wenn es sich um eine Verbesserung handelt, die auch unter Berücksichtigung der
+  fehlenden Kostendeckung in der Rücklage allen Wohnungseigentümern eindeutig zum Vorteil gereicht.“
+* **§ 29 Abs 4 WEG 2002:** „Würde die Veränderung nur zu einer Beeinträchtigung des Antragstellers
+  führen, die finanziell ausgeglichen werden kann, so hat das Gericht auszusprechen, dass die Veränderung
+  nur gegen Entrichtung einer ziffernmäßig festzusetzenden angemessenen Entschädigung vorgenommen werden
+  darf.“
+* **§ 30 Abs 1 Z 1, 2 und 5 WEG 2002 (Auszug):** „Jeder Wohnungseigentümer kann - über die Rechte zur
+  Anfechtung von Beschlüssen nach § 24 Abs. 6 und § 29 hinaus - mit einem gegen die übrigen
+  Wohnungseigentümer, im Fall der Z 5 aber gegen den Verwalter zu richtenden Antrag die Entscheidung des
+  Gerichts darüber verlangen, dass 1. Arbeiten im Sinne des § 28 Abs. 1 Z 1 binnen einer angemessenen
+  Frist durchgeführt werden, 2. eine angemessene Rücklage gebildet oder der bereits festgelegte Beitrag
+  zur Bildung der Rücklage angemessen erhöht oder gemindert wird, […] 5. dem Verwalter bei Verstößen
+  gegen § 20 Abs. 2 bis 7 die Einhaltung dieser Pflichten aufgetragen oder der Verwaltungsvertrag wegen
+  grober Verletzung der Pflichten des Verwalters aufgelöst wird (§ 21 Abs. 3), 6. ein Verwalter (§§ 19
+  ff.) oder ein vorläufiger Verwalter (§ 23) bestellt wird, […]“ (weiter Z 3, 4 und 7 bis 9: Raten bei
+  Erhaltungsarbeiten, Feuer- und Haftpflichtversicherung, Hausordnung, Gemeinschaftsordnung,
+  Stellplatzmiete).
+* **§ 30 Abs 2 Satz 1 WEG 2002:** „Wenn ein einzelner Wohnungseigentümer die Mehrheit der Stimmen (§ 24
+  Abs. 4) hat und zum unverhältnismäßigen Nachteil eines anderen Wohnungseigentümers Maßnahmen trifft
+  oder unterlässt beziehungsweise dem Verwalter aufträgt oder untersagt, kann der andere dagegen mit einem
+  gegen den Mehrheitseigentümer zu richtenden Antrag - im Fall einer bereits getroffenen oder
+  aufgetragenen Maßnahme innerhalb von drei Monaten ab deren Erkennbarkeit - das Gericht anrufen, auch
+  wenn es sich nur um eine Maßnahme der ordentlichen Verwaltung (§ 28 Abs. 1) handelt.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmung § 24.
+* **RS0108769** (ECLI:AT:OGH0002:1997:RS0108769, zu WEG 1975 § 13b Abs 3 und WEG 2002 § 24): „Beim
+  schriftlichen Umlaufbeschluss kommt die Entscheidung erst dann zustande, wenn auch dem letzten
+  Miteigentümer die Gelegenheit zur Äußerung geboten wurde, […]“ Eine getrennte schriftliche Verständigung
+  vorab sei nicht jedenfalls nötig. Das Modell macht nur die Gelegenheit zur Äußerung für alle zur
+  Voraussetzung (siehe `Pruefungen.Umlaufbeschluss`).
+* **RS0112201** (ECLI:AT:OGH0002:1999:RS0112201): „Ob ein Formfehler die Mitwirkungsbefugnisse einzelner
+  Miteigentümer beeinträchtigen konnte und damit den Mehrheitsbeschluss unwirksam macht, hängt von den
+  Umständen des Einzelfalls ab.“ Ein Formfehler führt also nicht stets zur Unwirksamkeit; das Modell sagt
+  deshalb nur, dass formelle Mängel ein Grund sind, die Rechtsunwirksamkeit feststellen zu lassen.
+* **RS0130029** (ECLI:AT:OGH0002:2015:RS0130029): Maßgeblich für den Gegenstand des Beschlusses ist „nur der
+  schriftlich zur Kenntnis gebrachte Text des Beschlusses“; ein vom Wortlaut abweichender subjektiver
+  Parteiwille ist irrelevant.
+* **RS0121904** (ECLI:AT:OGH0002:2007:RS0121904, zu § 30): Besteht die Willensbildung in einem Willensakt
+  des Mehrheitseigentümers und kommt es zu einer fristauslösenden Bekanntmachung, richtet sich die
+  Bekämpfung „formell nach Beschlussrecht (und zunächst nicht nach § 30 Abs 2 WEG)“. Das Modell prüft
+  deshalb die Frist von § 30 Abs 2 getrennt und nicht gegen die des § 24 Abs 6.
+
+## Befunde
+
+* **Anfechtungsfristen (`monatsfrist_ab_anschlag`, `frist_verlaengert_sich`):** Die Frist des § 24 Abs 6
+  (ein Monat) und die des § 29 (drei Monate, sechs bei unterbliebener Verständigung) laufen ab dem
+  Anschlag des Beschlusses im Haus, nicht ab der Übersendung oder Kenntnis. Der Anschlag am 31. Jänner
+  gibt Zeit bis zum letzten Februartag.
+* **Zwei Wege zum Gericht (`aufhebung_beispiele`):** Bei außerordentlicher Verwaltung kann auch noch nach
+  Ablauf des einen Monats nach § 24 Abs 6 binnen drei Monaten nach § 29 angefochten werden, aber nur aus
+  den Gründen des § 29 Abs 2. Die Rücklage entscheidet: Wird der nicht gedeckte Kostenanteil von der
+  Mehrheit getragen, bleibt der Beschluss, auch bei zu kleiner Rücklage.
+* **Viertel plus drei (`einberufung_verlangen`):** Auch ein Viertel der Anteile genügt nicht, wenn es nur
+  zwei Wohnungseigentümer sind; und drei Wohnungseigentümer genügen nicht, wenn sie weniger als ein
+  Viertel der Anteile haben.
+* **Zwei Wochen Vorlauf (`ladung_zwei_wochen`):** Die Einberufung muss mindestens 14 Tage vor dem Termin
+  zur Kenntnis gebracht sein (13 Tage genügen nicht).
+* **Kein Stimmrecht in eigener Sache (`kein_stimmrecht_in_eigener_sache`):** Der Betroffene und die ihm
+  Nahestehenden stimmen nicht mit. Ob dann ihre Anteile bei der „Mehrheit aller Miteigentumsanteile“ mitzählen, sagt
+  das Gesetz nicht (siehe `Beschluss`).
+* **Mehrheitseigentümer (`mehrheitseigentuemer_beispiele`):** Wer allein die Mehrheit der Stimmen hat,
+  muss sich wegen unverhältnismäßiger Nachteile nach § 30 Abs 2 vor Gericht verantworten, binnen drei
+  Monaten ab Erkennbarkeit einer getroffenen Maßnahme.
+
+## Nicht modelliert
+
+* Die Wertungen (übermäßige Beeinträchtigung, finanzielle Ausgleichbarkeit, Angemessenheit einer Rücklage
+  oder Frist, unverhältnismäßiger Nachteil, wichtiger Grund für die Einberufung) sind Parameter.
+* Die Eigentümerversammlung im Übrigen (§ 25 Abs 1 Satz 1 und 2: alle zwei Jahre; Abs 2a: Teilnahme
+  elektronisch; Abs 3: Niederschrift und Aufforderung zur Äußerung bei fehlender Mehrheit).
+* Die Befugnis zur Vertretung und der Stimmrechtsausschluss nur als Bedingungen, nicht ihre Rechtsfolgen
+  für die Berechnung der Mehrheit (§ 24 Abs 2 und 3); ob der Ausschluss nach Abs 3 Anteile aus der
+  Gesamtzahl herausnimmt.
+* Die Rechtsfolgen eines Beschlusses nach Ablauf der Anfechtungsfrist (Heilung formeller Mängel) und die
+  Zuständigkeit des Gerichts und das Verfahren (§ 52 Abs 1).
+* Die übrigen Minderheitsrechte in § 30 Abs 1 Z 3, 4, 7 bis 9 im Einzelnen (nur der Katalog, gegen wen
+  sich der Antrag richtet), die Frist des § 30 Abs 3 und die Anzeigepflicht (Abs 3).
+* Fristende an Samstagen, Sonntagen und Feiertagen (siehe `Frist`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.WEG.Minderheit
+
+open Frist
+
+/-! ## Fristen (§ 24 Abs 6, § 29 Abs 1, § 30 Abs 2) -/
+
+/-- § 24 Abs 6: Ein Monat ab dem Anschlag des Beschlusses im Haus. `heute` ist der Tag des Antrags. -/
+def anfechtungInFrist (anschlag heute : Tag) : Bool := innerhalb anschlag heute 1
+
+/-- § 29 Abs 1 Satz 2: Die Frist für den Antrag gegen einen Beschluss der außerordentlichen Verwaltung
+    beträgt drei Monate, bei unterbliebener Verständigung von der beabsichtigten Beschlussfassung und
+    ihrem Gegenstand (§ 25 Abs 2) sechs Monate. -/
+def fristMonateP29 (verstaendigt : Bool) : Nat := if verstaendigt then 3 else 6
+
+/-- § 29 Abs 1: Der Antrag auf Aufhebung des Mehrheitsbeschlusses liegt in der Frist. -/
+def aufhebungsantragInFrist (verstaendigt : Bool) (anschlag heute : Tag) : Bool :=
+  innerhalb anschlag heute (fristMonateP29 verstaendigt)
+
+/-- § 30 Abs 2 Satz 1: Drei Monate ab Erkennbarkeit der getroffenen oder aufgetragenen Maßnahme. -/
+def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) : Bool := innerhalb erkennbar heute 3
+
+/-- Anschlag am 31. Jänner 2027: Ein Antrag am 28. Februar ist rechtzeitig, am 1. März zu spät.
+    Anschlag am 15. März: 15. April ist noch rechtzeitig, 16. April nicht. -/
+theorem monatsfrist_ab_anschlag :
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = true ∧
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 15⟩ = true ∧
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 16⟩ = false := by decide
+
+/-- Wer von der Beschlussfassung nicht verständigt wurde, hat doppelt so lang: Anschlag am 1. März 2027,
+    Antrag am 1. August 2027 nur mit unterbliebener Verständigung rechtzeitig. -/
+theorem frist_verlaengert_sich :
+    aufhebungsantragInFrist true ⟨2027, 3, 1⟩ ⟨2027, 8, 1⟩ = false ∧
+    aufhebungsantragInFrist false ⟨2027, 3, 1⟩ ⟨2027, 8, 1⟩ = true ∧
+    aufhebungsantragInFrist true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = true := by decide
+
+/-- Eine Frist für Verständigte ist nie länger als für Nichtverständigte: Wer verständigt war und in der
+    Frist ist, wäre es auch unverständigt. -/
+theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (v : aufhebungsantragInFrist true a h = true) :
+    aufhebungsantragInFrist false a h = true := by
+  simp only [aufhebungsantragInFrist, fristMonateP29] at v ⊢
+  have := laengere_frist_umfasst a h 3 3 v
+  simpa using this
+
+/-! ## Aufhebung eines Beschlusses der außerordentlichen Verwaltung (§ 29 Abs 2 bis 4) -/
+
+/-- Wie das Gericht über den Antrag auf Aufhebung des Mehrheitsbeschlusses entscheidet. -/
+inductive Aufhebung where
+  /-- Das Gericht hebt den Beschluss auf (Abs 2). -/
+  | aufheben
+  /-- Der Beschluss besteht (kein Aufhebungsgrund oder Abs 3). -/
+  | bleibt
+  /-- Der Beschluss besteht, die Veränderung darf aber nur gegen angemessene Entschädigung des
+      Antragstellers vorgenommen werden (Abs 4). -/
+  | nurGegenEntschaedigung
+  deriving DecidableEq, Repr
+
+/-- Der Sachverhalt, über den das Gericht nach § 29 entscheidet. -/
+structure Antrag29 where
+  /-- Abs 2 Z 1: Die Veränderung beeinträchtigt den Antragsteller übermäßig. -/
+  uebermaessigBeeintraechtigt : Bool := false
+  /-- Abs 4: Die Beeinträchtigung kann finanziell ausgeglichen werden. -/
+  finanziellAusgleichbar : Bool := false
+  /-- Abs 2 Z 2: Die Kosten sind (auch unter Berücksichtigung der in absehbarer Zeit anfallenden
+      Erhaltungsarbeiten) aus der Rücklage nicht gedeckt. -/
+  nichtAusRuecklageGedeckt : Bool := false
+  /-- Abs 3: Der nicht gedeckte Kostenanteil wird von der beschließenden Mehrheit getragen. -/
+  mehrheitTraegtRest : Bool := false
+  /-- Abs 3: Die Verbesserung gereicht allen Wohnungseigentümern eindeutig zum Vorteil. -/
+  eindeutigerVorteil : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Die Entscheidung nach § 29 Abs 2 bis 4. Z 1 geht vor: Eine übermäßige Beeinträchtigung führt zur
+    Aufhebung, bei finanziellem Ausgleich nur zur Entschädigung. Z 2 (Kosten) führt nur zur Aufhebung,
+    wenn nicht Abs 3 eingreift. -/
+def entscheidung (a : Antrag29) : Aufhebung :=
+  if a.uebermaessigBeeintraechtigt then
+    (if a.finanziellAusgleichbar then .nurGegenEntschaedigung else .aufheben)
+  else if a.nichtAusRuecklageGedeckt && !(a.mehrheitTraegtRest || a.eindeutigerVorteil) then .aufheben
+  else .bleibt
+
+/-- Alle drei Ausgänge sind erreichbar: eine Verbesserung mit zu kleiner Rücklage wird aufgehoben, bleibt
+    aber, wenn die Mehrheit den Rest trägt oder der Vorteil eindeutig ist; ein ausgleichbarer
+    Nachteil wird nur entschädigt. -/
+theorem aufhebung_beispiele :
+    entscheidung { nichtAusRuecklageGedeckt := true } = .aufheben ∧
+    entscheidung { nichtAusRuecklageGedeckt := true, mehrheitTraegtRest := true } = .bleibt ∧
+    entscheidung { nichtAusRuecklageGedeckt := true, eindeutigerVorteil := true } = .bleibt ∧
+    entscheidung { uebermaessigBeeintraechtigt := true } = .aufheben ∧
+    entscheidung { uebermaessigBeeintraechtigt := true, finanziellAusgleichbar := true }
+      = .nurGegenEntschaedigung ∧
+    entscheidung {} = .bleibt := by decide
+
+/-- Wird der nicht gedeckte Kostenanteil von der Mehrheit getragen, hebt das Gericht den Beschluss nie
+    wegen der Kosten auf (Abs 3); nur Z 1 bleibt möglich. -/
+theorem mehrheit_traegt_rest_nie_kostengrund (a : Antrag29) (h : a.mehrheitTraegtRest = true)
+    (hz : a.uebermaessigBeeintraechtigt = false) : entscheidung a = .bleibt := by
+  simp [entscheidung, h, hz]
+
+/-! ## Eigentümerversammlung (§ 25) -/
+
+/-- § 25 Abs 1 Satz 3: Mindestens drei Wohnungseigentümer, die zusammen mindestens ein Viertel der
+    Anteile haben, können schriftlich unter Angabe eines wichtigen Grundes die Einberufung verlangen. -/
+def einberufungVerlangen (wohnungseigentuemer anteile gesamt : Nat) (schriftlich wichtigerGrund : Bool) :
+    Bool :=
+  3 ≤ wohnungseigentuemer && gesamt ≤ 4 * anteile && schriftlich && wichtigerGrund
+
+/-- Drei Wohnungseigentümer mit 25 von 100 Anteilen: ja; zwei mit 60 Anteilen: nein; drei mit 24
+    Anteilen: nein; ohne Schriftform oder wichtigen Grund: nein. -/
+theorem einberufung_verlangen :
+    einberufungVerlangen 3 25 100 true true = true ∧
+    einberufungVerlangen 2 60 100 true true = false ∧
+    einberufungVerlangen 3 24 100 true true = false ∧
+    einberufungVerlangen 3 25 100 false true = false ∧
+    einberufungVerlangen 3 25 100 true false = false := by decide
+
+/-- § 25 Abs 2: Die Einberufung samt den Gegenständen der Beschlussfassung ist mindestens zwei Wochen
+    (14 Tage) vor dem Versammlungstermin zur Kenntnis zu bringen. -/
+def ladungRechtzeitig (kenntnis versammlung : Tag) (mitGegenstaenden : Bool) : Bool :=
+  kenntnis.mindestensTageVor versammlung 14 && mitGegenstaenden
+
+/-- 14 Tage genügen, 13 nicht; ohne Gegenstände genügt auch das nicht. -/
+theorem ladung_zwei_wochen :
+    ladungRechtzeitig ⟨2027, 5, 1⟩ ⟨2027, 5, 15⟩ true = true ∧
+    ladungRechtzeitig ⟨2027, 5, 2⟩ ⟨2027, 5, 15⟩ true = false ∧
+    ladungRechtzeitig ⟨2027, 5, 1⟩ ⟨2027, 5, 15⟩ false = false := by decide
+
+/-! ## Stimmrecht und Vertretung (§ 24 Abs 2, 3) -/
+
+/-- § 24 Abs 3: Betrifft der Gegenstand der Beschlussfassung ein Rechtsgeschäft, Rechtsverhältnis oder
+    einen Rechtsstreit mit dem Wohnungseigentümer selbst oder einer Person mit familiärem oder
+    wirtschaftlichem Naheverhältnis zu ihm, hat er kein Stimmrecht. -/
+def stimmberechtigt (betroffenSelbst betroffenNahestehender : Bool) : Bool :=
+  !(betroffenSelbst || betroffenNahestehender)
+
+/-- In eigener Sache und bei Naheverhältnis nie, sonst immer. -/
+theorem kein_stimmrecht_in_eigener_sache :
+    stimmberechtigt true false = false ∧ stimmberechtigt false true = false ∧
+    stimmberechtigt false false = true := by decide
+
+/-- § 24 Abs 2 Satz 2: Wer für einen Wohnungseigentümer einschreitet, braucht eine schriftliche
+    Vollmacht, die höchstens drei Jahre (36 Monate) alt ist, oder eine Vorsorgevollmacht oder
+    Erwachsenenvertretung; sonst ist das Handeln nur wirksam, wenn der Wohnungseigentümer es nachträglich
+    binnen 14 Tagen schriftlich genehmigt. -/
+def vertretungWirksam (schriftlicheVollmacht : Bool) (vollmachtAlterMonate : Nat)
+    (vorsorgeOderErwachsenenvertretung nachtraeglichBinnen14TagenGenehmigt : Bool) : Bool :=
+  (schriftlicheVollmacht && vollmachtAlterMonate ≤ 36) || vorsorgeOderErwachsenenvertretung ||
+    nachtraeglichBinnen14TagenGenehmigt
+
+/-- Eine drei Jahre alte Vollmacht genügt, eine vier Jahre alte nur mit nachträglicher Genehmigung. -/
+theorem vollmacht_drei_jahre :
+    vertretungWirksam true 36 false false = true ∧ vertretungWirksam true 48 false false = false ∧
+    vertretungWirksam true 48 false true = true ∧ vertretungWirksam false 0 false false = false := by
+  decide
+
+/-! ## Minderheitsrechte (§ 30) -/
+
+/-- Die Anträge des § 30 Abs 1 (Auswahl nach Ziffern). -/
+inductive Antrag30 where
+  /-- Z 1: Arbeiten der ordentlichen Erhaltung binnen angemessener Frist durchführen. -/
+  | erhaltungsarbeiten
+  /-- Z 2: Rücklage bilden, erhöhen oder mindern. -/
+  | ruecklage
+  /-- Z 3: Ratenzahlung bei Erhaltungsarbeiten. -/
+  | raten
+  /-- Z 4: Feuer- und Haftpflichtversicherung. -/
+  | versicherung
+  /-- Z 5: Dem Verwalter die Einhaltung der Pflichten aus § 20 Abs 2 bis 7 auftragen oder den
+      Verwaltungsvertrag auflösen. -/
+  | verwalterPflichten
+  /-- Z 6: Einen Verwalter oder vorläufigen Verwalter bestellen. -/
+  | verwalterBestellen
+  /-- Z 7: Bestimmungen der Hausordnung aufheben oder ändern. -/
+  | hausordnung
+  /-- Z 8: Unwirksamkeit von Bestimmungen der Gemeinschaftsordnung feststellen, die § 26 widersprechen. -/
+  | gemeinschaftsordnung
+  /-- Z 9: Die Kündigung eines Stellplatz-Mietvertrags wegen eigenen Bedarfs (nur Eigentümer einer
+      Wohnung oder sonstigen selbständigen Räumlichkeit). -/
+  | stellplatzKuendigung
+  deriving DecidableEq, Repr
+
+/-- Gegen wen sich der Antrag richtet. -/
+inductive Gegner where
+  | uebrigeWohnungseigentuemer
+  | verwalter
+  deriving DecidableEq, Repr
+
+/-- § 30 Abs 1: Der Antrag richtet sich gegen die übrigen Wohnungseigentümer, im Fall der Z 5 aber gegen
+    den Verwalter. -/
+def gegner : Antrag30 → Gegner
+  | .verwalterPflichten => .verwalter
+  | _ => .uebrigeWohnungseigentuemer
+
+/-- § 30 Abs 1 Z 9: Nur ein Wohnungseigentümer einer Wohnung oder sonstigen selbständigen
+    Räumlichkeit kann diesen Antrag stellen; sonst kann jeder Wohnungseigentümer jeden Antrag stellen. -/
+def darfBeantragen (a : Antrag30) (eigentuemerWohnungOderRaeumlichkeit : Bool) : Bool :=
+  match a with
+  | .stellplatzKuendigung => eigentuemerWohnungOderRaeumlichkeit
+  | _ => true
+
+/-- Der Antrag gegen den Verwalter und der gegen die Übrigen, der Stellplatz-Antrag nicht für den bloßen
+    Stellplatzeigentümer. -/
+theorem minderheitsrechte_beispiele :
+    gegner .verwalterPflichten = .verwalter ∧ gegner .ruecklage = .uebrigeWohnungseigentuemer ∧
+    darfBeantragen .ruecklage false = true ∧ darfBeantragen .stellplatzKuendigung false = false ∧
+    darfBeantragen .stellplatzKuendigung true = true := by decide
+
+/-- § 30 Abs 2: Ein Wohnungseigentümer hat die Mehrheit der Stimmen, wenn er allein einen Beschluss nach
+    § 24 Abs 4 fassen könnte, auch wenn alle anderen dagegen stimmen (`anteile` von `gesamt`). -/
+def hatMehrheitAllein (gesamt anteile : Nat) : Bool :=
+  Beschluss.beschlossen gesamt anteile (gesamt - anteile)
+
+/-- Mit 51 von 100 Anteilen allein, mit 50 nicht; mit 34 nicht, weil die übrigen 66 dagegen die
+    zwei Drittel der abgegebenen Stimmen verhindern. Die Maßnahme am 5. April, erkennbar am 5. April:
+    Antrag am 5. Juli noch in der Frist, am 6. Juli nicht. -/
+theorem mehrheitseigentuemer_beispiele :
+    hatMehrheitAllein 100 51 = true ∧ hatMehrheitAllein 100 50 = false ∧
+    hatMehrheitAllein 100 34 = false ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 5⟩ = true ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 6⟩ = false := by decide
+
+/-- Ein Wohnungseigentümer mit höchstens der Hälfte der Anteile ist nie Mehrheitseigentümer (wenn es
+    überhaupt Anteile gibt). -/
+theorem hoechstens_haelfte_nie_mehrheit (g a : Nat) (hg : 0 < g) (h : 2 * a ≤ g) : hatMehrheitAllein g a = false := by
+  simp [hatMehrheitAllein, Beschluss.beschlossen, Beschluss.mehrheitAller, Beschluss.zweiDrittel]
+  omega
+
+end AustrianLawLean.WEG.Minderheit

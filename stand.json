@@ -291,7 +291,9 @@
       "nummer": "24",
       "dokumentnummer": "NOR40240614",
       "dateien": [
-        "AustrianLawLean/WEG/Beschluss.lean"
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
+        "AustrianLawLean/WEG/Beschluss.lean",
+        "AustrianLawLean/WEG/Minderheit.lean"
       ]
     },
     {
@@ -5451,6 +5453,162 @@
       "dateien": [
         "AustrianLawLean/VKrG/Verbraucherkredit.lean"
       ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40080349",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40138439",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40167131",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40080362",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40120311",
+      "dateien": [
+        "AustrianLawLean/WEG/Partnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40173260",
+      "dateien": [
+        "AustrianLawLean/WEG/Partnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40263403",
+      "dateien": [
+        "AustrianLawLean/WEG/Aenderung.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40240624",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40240625",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40240616",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40240617",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40240618",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40240619",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40240620",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean"
+      ]
+    },
+    {
+      "kurz": "WEG 2002",
+      "gesetzesnummer": "20001921",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40029921",
+      "dateien": [
+        "AustrianLawLean/WEG/Ausschluss.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -6115,6 +6273,63 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VKrG/Verbraucherkredit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Begruendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Aenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean",
+        "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Minderheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Verwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WEG 2002 §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WEG/Ausschluss.lean"
       ]
     }
   ],

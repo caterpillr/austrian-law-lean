@@ -1,0 +1,101 @@
+import AustrianLawLean.WEG.Begruendung
+import AustrianLawLean.WEG.Partnerschaft
+import AustrianLawLean.WEG.Aenderung
+import AustrianLawLean.WEG.Verwaltung
+import AustrianLawLean.WEG.Minderheit
+import AustrianLawLean.WEG.Ausschluss
+
+/-!
+# Fragen: Wohnungseigentum
+
+Beispielfragen an die Module von AP 8 (Wohnungseigentum vertiefen). Die Antworten gelten im Modell
+(siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Wohnungseigentum
+
+/-! ## Kosten und Rücklage der Eigentümergemeinschaft -/
+
+open WEG.Verwaltung in
+/-- **Frage:** In unserem Haus mit zwei Wohnungen kostet die Liegenschaft 1000 Euro im Monat. Meine
+    Wohnung hat 50 der 100 Quadratmeter, aber nur 40 der 100 Nutzwertpunkte. Muss ich die Hälfte, also 500
+    Euro, zahlen?
+    **Antwort:** Nein. Mangels einer Vereinbarung aller Wohnungseigentümer, eines Verbrauchsbeschlusses
+    oder eines weiterbestehenden Altmietverhältnisses werden die Aufwendungen nach dem Verhältnis der
+    Miteigentumsanteile getragen (§ 32 Abs 1 WEG), und die richten sich nach dem Nutzwert (§ 2 Abs 9), nicht
+    nach der Fläche. Sie zahlen 400 Euro. -/
+theorem betriebskosten_nach_nutzwert :
+    schluessel .uebrige .gesetzlich false = .miteigentumsanteile ∧
+    ABGB.Miteigentum.verteile 100000 [40, 60] = [40000, 60000] ∧
+    ABGB.Miteigentum.verteile 100000 [40, 60] ≠ [50000, 50000] := by decide
+
+open WEG.Beschluss WEG.Verwaltung in
+/-- **Frage:** Unser Haus hat 1000 Quadratmeter Nutzfläche. Die Mehrheit der Eigentümer (60 von 100
+    Anteilen, die übrigen 40 dagegen) will, dass künftig 1200 Euro im Monat in die Rücklage fließen. Ist
+    das beschlossen und zulässig, obwohl das Gesetz nur 0,90 Euro je Quadratmeter, also 900 Euro, verlangt?
+    **Antwort:** Ja. Die Bildung der Rücklage ist Sache der Mehrheit (§ 28 Abs 1 Z 2 WEG), und der
+    gesetzliche Betrag ist nur eine Untergrenze (§ 31 Abs 1 Satz 3), keine Obergrenze. Wer überstimmt ist,
+    kann beim Gericht eine Minderung beantragen (§ 30 Abs 1 Z 2); ob 1200 Euro angemessen sind, sagt das
+    Modell nicht. -/
+theorem hoehere_ruecklage :
+    beschlossen 100 60 40 = true ∧
+    ruecklageBefund 120000 100000 90 false = .mindestbetragErreicht ∧
+    ruecklageBefund 80000 100000 90 false = .unterMindestbetrag := by decide
+
+/-! ## Ladestation und Umbau auf dem Stellplatz -/
+
+open WEG.Aenderung in
+/-- **Frage:** Ich will auf meinem Tiefgaragenplatz eine Wallbox zum Langsamladen einbauen. Allen anderen
+    Wohnungseigentümern ist am 10. Jänner 2027 meine übersandte Verständigung zugegangen, die den Einbau
+    klar beschreibt und auf die Folgen eines unterbliebenen Widerspruchs hinweist. Niemand hat
+    widersprochen; heute ist der 11. März 2027. Gilt die Zustimmung aller als erteilt?
+    **Antwort:** Ja. Für die Anbringung einer Vorrichtung zum Langsamladen gilt die Zustimmung als erteilt,
+    wenn der Wohnungseigentümer ordnungsgemäß verständigt wurde und nicht binnen zwei Monaten nach Zugang
+    widerspricht (§ 16 Abs 5 WEG); die zwei Monate laufen ab dem Zugang, nicht ab der Absendung. Eine wesentliche und dauernde Beeinträchtigung seines Objekts muss
+    allerdings auch ein Schweigender nicht dulden. -/
+theorem wallbox_ohne_widerspruch :
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩ } none ⟨2027, 3, 11⟩ = .zustimmungFingiert := by
+  decide
+
+open WEG.Aenderung in
+/-- **Frage:** Ich habe im Stiegenhaus einen Aushang gemacht, dass ich eine Wallbox zum Langsamladen
+    einbauen will. Zwei Monate lang hat niemand etwas gesagt. Gilt die Zustimmung der anderen Eigentümer
+    damit als erteilt?
+    **Antwort:** Nein. Die Zustimmungsfiktion setzt voraus, dass jeder Wohnungseigentümer durch
+    Übersendung (an seine Anschrift oder bekannt gegebene Zustellanschrift) verständigt wurde (§ 16 Abs 5
+    WEG mit § 24 Abs 5); ein Aushang genügt nicht. Ohne ordnungsgemäße Verständigung beginnt die Frist
+    nicht. -/
+theorem wallbox_nur_aushang :
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false } none ⟨2027, 6, 1⟩
+      = .verstaendigungMangelhaft := by decide
+
+/-! ## Eigentümerpartnerschaft und Anfechtung -/
+
+open WEG.Partnerschaft in
+/-- **Frage:** Mein Mann und ich sind Eigentümerpartner unserer Wohnung, sie dient mir als dringend
+    benötigte Wohnung, und wir haben ein Kind. Mein Mann stirbt, der Verkehrswert des ganzen Mindestanteils
+    beträgt 300 000 Euro. Muss ich der Verlassenschaft 150 000 Euro für seinen Anteil zahlen?
+    **Antwort:** Nein. Sein Anteil geht ohne Vereinbarung von Gesetzes wegen auf Sie über (§ 14 Abs 1 Z 1
+    WEG). Als pflichtteilsberechtigte Ehefrau mit dringendem Wohnbedürfnis zahlen Sie nicht die Hälfte,
+    sondern wegen des Kindes als weiterem Pflichtteilsberechtigten nur ein Viertel des Verkehrswerts, also
+    75 000 Euro (§ 14 Abs 3). -/
+theorem partner_stirbt :
+    anteilKommtZu {} = .ueberlebender ∧
+    uebernahmspreis 30000000 { mitWohnbeduerfnis with andererPflichtteilsberechtigter := true } = 7500000 ∧
+    uebernahmspreis 30000000 {} = 15000000 := by decide
+
+open WEG.Minderheit in
+/-- **Frage:** Ein Beschluss unserer Eigentümergemeinschaft über den Umbau der Garage (außerordentliche
+    Verwaltung) wurde am 31. Jänner 2027 im Haus angeschlagen, und ich wurde von der Beschlussfassung
+    verständigt. Kann ich am 1. März 2027 noch beantragen, dass der Beschluss gerichtlich aufgehoben wird?
+    **Antwort:** Ja. Wegen formeller Mängel, Gesetzwidrigkeit oder fehlender Mehrheit gilt zwar nur ein
+    Monat ab Anschlag (§ 24 Abs 6 WEG), der am 28. Februar abgelaufen ist; die Aufhebung eines Beschlusses
+    der außerordentlichen Verwaltung kann aber binnen drei Monaten ab Anschlag beantragt werden (§ 29 Abs 1),
+    hier bis zum 30. April. -/
+theorem anfechtung_garagenumbau :
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
+    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = true ∧
+    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = true ∧
+    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = false := by decide
+
+end AustrianLawLean.Fragen.Wohnungseigentum
