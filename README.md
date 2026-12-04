@@ -55,15 +55,15 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`EheG/Ehefaehigkeit.lean`](AustrianLawLean/EheG/Ehefaehigkeit.lean) | § 1 EheG (Fassung seit 1. August 2025), § 21 Abs 2 ABGB | `minderjaehrig_nie_ehefaehig`, `ehefaehig_iff` |
 | [`EStG/Absetzbetraege.lean`](AustrianLawLean/EStG/Absetzbetraege.lean) | § 33 Abs 2, 3a, 4–8 EStG 1988 (2026 & ab 2027), Inflationsanpassungsverordnung 2027 § 3, VwGH Ro 2023/13/0017, Ra 2022/15/0057, VfGH VfSlg 19.517/2011 | `gesetzliche_reihenfolge_nie_schlechter`, `reihenfolge_spart_volles_avab`, `ab2027_verlust_einverdiener_paar`, `sechs_monate_weder_avab_noch_aeab`, `erhoehter_vab_grenzbelastung_ueber_55`, `betraege2027_nach_verordnung` |
 | [`EStG/Tarif.lean`](AustrianLawLean/EStG/Tarif.lean) | § 33 Abs 1 und § 39 Abs 3 EStG 1988, Inflationsanpassungsverordnung 2027 | `steuerfrei`, `monoton`, `grenzsteuersatz`, `mehr_brutto_mehr_netto`, `ein_cent_mehr`, `tarif2027_nach_verordnung` |
-| [`FAGG/Verbraucherkauf.lean`](AustrianLawLean/FAGG/Verbraucherkauf.lean) | §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ohne_belehrung_dreifacher_schutz`, `unerbetener_besuch_bricht_ausnahme`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb`, `gebraucht_verkuerzung_nie_in_agb` |
+| [`FAGG/Verbraucherkauf.lean`](AustrianLawLean/FAGG/Verbraucherkauf.lean) | §§ 11, 12, 14, 15, 18 FAGG, §§ 3, 10–12 VGG (inkl. Recht auf Reparatur 2026), §§ 922, 924, 932, 933 ABGB, § 9 KSchG, sechs OGH-Rechtssätze | `ohne_belehrung_zweifacher_schutz`, `ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`, `abhilfe_hinweis_im_mangelfall`, `verbesserung_verlaengert_einmal_auf_36`, `vermutungsfrist_vgg_vs_abgb` |
 | [`FSG/Mindestalter.lean`](AustrianLawLean/FSG/Mindestalter.lean) | §§ 6, 19, 20 FSG | `minimum_ist_15`, `stufen_a_aufsteigend`, `klasse_a_dreiraedrig_sonderregel`, `l17_spart_zwei_jahre_ausbildung` |
 | [`JGG/Strafmuendigkeit.lean`](AustrianLawLean/JGG/Strafmuendigkeit.lean) | §§ 1, 4 JGG 1988, § 17 StGB, OGH RS0103987, RS0120816, RS0127375 | `am_vierzehnten_geburtstag_noch_straflos`, `unmuendig_nie_strafbar`, `vierzehn_vergehen_vs_verbrechen`, `sechzehn_kein_z2_schutz` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a KJBG 1987 | `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
 | [`MRG/Mietvertrag.lean`](AustrianLawLean/MRG/Mietvertrag.lean) | §§ 1, 3, 16b, 21, 29, 30 MRG, §§ 879, 1096, 1109 ABGB, § 6 KSchG, sieben OGH-Rechtssätze | `unternehmer_fuenf_jahre_privat_drei_jahre`, `zinsminderungsverzicht_immer_unwirksam`, `pauschale_ausmalpflicht_im_formblatt_nichtig`, `einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam` |
-| [`NRWO/Mandatsverteilung.lean`](AustrianLawLean/NRWO/Mandatsverteilung.lean) | §§ 1, 96, 97, 100, 101, 107 NRWO 1992, VfGH VfSlg 18.036/2006 | `wahlzahl_immer_restmandate`, `wahlzahl_nicht_monoton`, `grundmandat_monoton`, `bundesMandate_summe_183`, `dhondt_monoton` |
+| [`NRWO/Mandatsverteilung.lean`](AustrianLawLean/NRWO/Mandatsverteilung.lean) | §§ 1, 96, 97, 100, 101, 107 NRWO 1992, VfGH VfSlg 18.036/2006 | `wahlzahl_immer_restmandate`, `wahlzahl_nicht_monoton`, `grundmandat_monoton`, `dhondt_aequivalent_wahlzahl`, `wahlzahl_gesetz_summe_183`, `dhondt_monoton` |
 | [`NRWO/Wahlrecht.lean`](AustrianLawLean/NRWO/Wahlrecht.lean) | Art 26 Abs 1 und 4 B-VG, § 21 NRWO 1992 | `waehlbar_dann_wahlberechtigt`, `unter_16`, `wahlalter_luecke` |
-| [`StGB/AllgemeinerTeil.lean`](AustrianLawLean/StGB/AllgemeinerTeil.lean) | §§ 3, 7, 10, 15, 16, 17, 57 StGB, OGH RS0088842, RS0089266, RS0089390, RS0089877, RS0090216, RS0090338 | `verbrechen_verjaehrung_mindestens_5_jahre`, `ehre_nicht_notwehrfaehig`, `asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`, `sthenischer_exzess_bleibt_vorsaetzlich`, `fehlgeschlagen_kein_ruecktritt` |
-| [`StGB/Delikte.lean`](AustrianLawLean/StGB/Delikte.lean) | §§ 83, 84, 88, 105, 107, 125–129, 141, 142, 146, 147 StGB, OGH RS0143749, RS0093492, RS0118720 | `kv_misshandlung_vs_verletzungsvorsatz`, `fahrlaessige_kv_14_vs_15_tage`, `kellereinbruch_vergehen_wohnungseinbruch_verbrechen`, `entwendung_ausgeschlossen_bei_einbruch`, `raub_immer_verbrechen`, `wertgrenzen_symmetrie` |
+| [`StGB/AllgemeinerTeil.lean`](AustrianLawLean/StGB/AllgemeinerTeil.lean) | §§ 3, 7, 10, 15, 16, 17, 57 StGB, OGH RS0088842, RS0089266, RS0089390, RS0089877, RS0090216, RS0090338 | `verbrechen_verjaehrung_mindestens_5_jahre`, `ehre_nicht_notwehrfaehig`, `asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`, `sthenischer_exzess_greift_nicht`, `fehlgeschlagen_kein_ruecktritt` |
+| [`StGB/Delikte.lean`](AustrianLawLean/StGB/Delikte.lean) | §§ 83, 84, 88, 105, 107, 125–129, 141, 142, 146, 147 StGB, OGH RS0143749, RS0093492, RS0118720 | `kv_misshandlung_vs_verletzungsvorsatz`, `fahrlaessige_kv_14_vs_15_tage`, `kellereinbruch_vergehen_wohnungseinbruch_verbrechen`, `entwendung_angehoerige_abs3`, `raub_immer_verbrechen`, `wertgrenzen_symmetrie` |
 | [`Grundlagen/`](AustrianLawLean/Grundlagen) | Art 2 Abs 2 B-VG, §§ 902, 903 ABGB, OGH RS0103987 | Bundesland, Uhrzeit, Lebensalter (`schaltjahr_29_februar`, `geburtstag_zivil_vs_jgg`), Jugendschutz-Grundbegriffe |
 | [`WEG/Beschluss.lean`](AustrianLawLean/WEG/Beschluss.lean) | § 24 Abs 4 WEG 2002 | `beide_wege_noetig`, `mindestens_ein_drittel`, `nein_statt_schweigen`, `nie_beides`, `ein_nein_mehr_oeffnet_gericht` |
 | [`VerG/Statuten.lean`](AustrianLawLean/VerG/Statuten.lean) | §§ 1, 3, 4, 5, 6, 8, 21 VerG 2002, OGH RS0134379, RS0094154, RS0121457, RS0122426 | `zulaessig_iff`, `ein_personen_vorstand_nie_zulaessig`, `mv_als_schlichtung_nie_zulaessig`, `obmann_schlichtung_nie_zulaessig`, `rechtsweg_nach_sechs_monaten` |
@@ -78,10 +78,10 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 | [`Fragen.lean`](AustrianLawLean/Fragen.lean) | Beispielfragen an alle Module | „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ und weitere |
 | [`Faelle/EBike.lean`](AustrianLawLean/Faelle/EBike.lean) | Fall 1: Jugendschutz, Geschäftsfähigkeit und Eigentum zusammen | `eltern_entscheiden`, `david_nur_ueber_carla` |
 | [`Faelle/Lehrling.lean`](AustrianLawLean/Faelle/Lehrling.lean) | Fall 2: Lukas' Lehre und sein 16. Geburtstag (acht Bundesrechtsmodule) | `mopedkauf_entscheidet_lebensbeduerfnisse`, `vierzehnter_geburtstag_strafrecht`, `kauf_ohne_eltern_charakterisierung` |
-| [`Faelle/EinbruchUndNotwehr.lean`](AustrianLawLean/Faelle/EinbruchUndNotwehr.lean) | Fall 3: Kellereinbruch, Notwehr und der 15-jährige Komplize (StGB & JGG) | `felix_keller_vs_wohnung`, `anna_asthenischer_exzess`, `anna_sthenischer_exzess_vorsaetzlich`, `felix_ruecktritt_freiwillig_vs_entdeckt` |
+| [`Faelle/EinbruchUndNotwehr.lean`](AustrianLawLean/Faelle/EinbruchUndNotwehr.lean) | Fall 3: Kellereinbruch, Notwehr und der 15-jährige Komplize (StGB & JGG) | `felix_keller_vs_wohnung`, `anna_asthenischer_exzess`, `anna_sthenischer_exzess_notwehr_greift_nicht`, `felix_ruecktritt_freiwillig_vs_entdeckt` |
 | [`Pruefungen/Vereinsstatuten.lean`](AustrianLawLean/Pruefungen/Vereinsstatuten.lean) | Prüfung 1: Vereinsstatuten-Prüfung (Musterstatuten + sechs Gegenbeispiele) | `wsdv_vollstaendig_und_rechtskonform`, `entwurf_ohne_aufloesung`, `entwurf_mv_schlichtung_und_rechtswegausschluss` |
 | [`Pruefungen/Mietvertrag.lean`](AustrianLawLean/Pruefungen/Mietvertrag.lean) | Prüfung 2: Wohnungsmietvertrag (MRG, ABGB, KSchG & OGH-Klauselkontrolle) | `muster_mietvertrag_zulaessig`, `vier_jahre_unternehmer_vs_privat`, `klassiker_ausmalen_therme_errichtungskosten` |
-| [`Pruefungen/OnlineShopAGB.lean`](AustrianLawLean/Pruefungen/OnlineShopAGB.lean) | Prüfung 3: Online-Shop-AGB (FAGG, VGG inkl. Recht auf Reparatur 2026, KSchG & OGH) | `muster_agb_zulaessig`, `gegenbeispiel_gutschein_und_gebuehr`, `gegenbeispiel_ohne_belehrung`, `gegenbeispiel_ohne_reparaturhinweis` |
+| [`Pruefungen/OnlineShopAGB.lean`](AustrianLawLean/Pruefungen/OnlineShopAGB.lean) | Prüfung 3: Online-Shop-AGB (FAGG, VGG, KSchG & OGH) | `muster_agb_zulaessig`, `gegenbeispiel_gutschein_und_gebuehr`, `gegenbeispiel_ohne_belehrung`, `gegenbeispiel_ohne_kosteninfo_und_spaete_rueckzahlung` |
 
 Ein Befund aus dem Steuertarif: Ohne Rundung bedeutet mehr Einkommen nie weniger netto. Weil aber die
 festgesetzte Steuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent mehr Einkommen
@@ -101,15 +101,16 @@ und 16 056 € (2026) zusammen mit der 20-%-Stufe eine effektive Grenzbelastung 
 der 2,2666-%-Formel.
 
 Befunde aus dem Jugendschutz über alle neun Bundesländer (Wien vollständig mit 17 Bestimmungen, die acht
-übrigen Länder im Querschnitt für Ausgehzeiten, Alkohol und Tabak): Im öffentlichen Raum sind die
-Altersgrenzen für Alkohol (Bier/Wein 16, Spirituosen 18) und Tabak (18) in allen neun Ländern einheitlich.
-Zu Hause trennt das Recht aber Österreich in zwei Teile: Wien, Niederösterreich und das Burgenland
-beschränken diese Verbote auf öffentliche Orte; in den übrigen sechs Ländern gelten sie nach dem Wortlaut
-auch privat. Bei den Ausgehzeiten ist ab 16 überall frei, aber Salzburg kennt als einziges Land eine eigene
-Altersgrenze 12 Jahre (bis 21 Uhr) und Oberösterreich ist für 12–15-Jährige eine Stunde strenger (bis 22 bzw.
-24 Uhr) als alle anderen acht Länder. In Wien allein: Rauchen und Trinken in der Schule sind verboten, aber
-keine Verwaltungsübertretung; eine Begleitperson kann unter 18 sein, und eine medizinische Ausnahme fehlt
-bei der Abgabe.
+übrigen Länder im Querschnitt für Ausgehzeiten, Alkohol und Tabak): In den modellierten Grund-Altersgrenzen
+im öffentlichen Raum stimmen alle neun Länder überein (Bier/Wein 16, Spirituosen 18, Tabak/Nikotin 18;
+daneben bestehen echte Landesunterschiede wie Kärntens 0,5-Promille-Grenze, Rauschverbote in Salzburg und
+der Steiermark sowie Berufsausbildungsausnahmen). Zu Hause trennt das Recht Österreich in zwei Teile: Wien,
+Niederösterreich und das Burgenland beschränken diese Verbote auf öffentliche Orte; in den übrigen sechs
+Ländern gelten sie nach dem Wortlaut auch privat. Bei den Ausgehzeiten ist ab 16 überall frei, aber Salzburg
+kennt als einziges Land eine eigene Altersgrenze 12 Jahre (bis 21 Uhr) und Oberösterreich ist für
+12–15-Jährige eine Stunde strenger (bis 22 bzw. 24 Uhr) als alle anderen acht Länder. In Wien allein: Rauchen
+und Trinken in der Schule sind verboten, aber keine Verwaltungsübertretung; eine Begleitperson kann unter 18
+sein, und eine medizinische Ausnahme fehlt bei der Abgabe.
 
 Befunde aus den Altersgrenzen im Bundesrecht: Ein Lebensjahr gilt im Zivilrecht mit **Beginn** des
 Geburtstages als vollendet (§ 903 Satz 1 ABGB; wer am 29. Februar geboren ist, wird im Nicht-Schaltjahr
@@ -142,11 +143,13 @@ RS0115215) sowie die OGH-Klauselgrenzen zu Ausmalpflicht, Thermenerhaltung und V
 
 Befunde aus der Nationalratswahl-Mandatsverteilung (NRWO 1992): Weil § 96 Abs 7 die Wahlzahl im
 Landeswahlkreis immer auf die nächstfolgende ganze Zahl erhöht (`Stimmen / Mandate + 1`), bleiben im 1. und 2.
-Ermittlungsverfahren stets Restmandate für das 3. Verfahren übrig (`wahlzahl_immer_restmandate`). Gleichzeitig
-sind das 1. und 2. Verfahren für sich nicht monoton: Eine zusätzliche Stimme kann die Wahlzahl kippen lassen
-und einer Partei dort Mandate kosten (während ihr das erste Grundmandat für die Sperrklausel nie entgleitet).
-Im 3. Ermittlungsverfahren nach D'Hondt (§ 107 Abs 4–6) hingegen summieren sich die Sitze immer exakt auf 183
-und mehr Stimmen bringen niemals weniger Mandate (`dhondt_monoton`). Die Konstante `183` wanderte dafür aus
+Ermittlungsverfahren stets Restmandate für das 3. Verfahren übrig (`wahlzahl_immer_restmandate`). Im 1. und 2.
+Verfahren allein kann eine zusätzliche Stimme die Wahlzahl kippen lassen und Mandate *in diesem Wahlkreis*
+kosten (während das erste Grundmandat für die Sperrklausel nie verloren geht); die **Gesamtzahl** der Mandate
+bestimmt aber das 3. Ermittlungsverfahren (§ 107 Abs 8, außer im Überhangfall des Abs 7). Dort ist bewiesen,
+dass die wörtliche Wahlzahl-Division `⌊s_i / w⌋` des § 107 Abs 4–6 ohne Gleichstand exakt dem schrittweisen
+D'Hondt entspricht (`dhondt_aequivalent_wahlzahl`), sich immer auf 183 summiert (`wahlzahl_gesetz_summe_183`)
+und voll stimmenmonoton ist (`dhondt_monoton`). Die Konstante `183` wanderte dafür aus
 `BVG/Verfassungsgesetz.lean` nach `NRWO/Mandatsverteilung.lean`.
 
 Befunde aus dem Strafrecht (StGB & JGG): Ehre ist nach der taxativen Aufzählung des § 3 Abs 1 StGB kein
@@ -160,11 +163,13 @@ und jeder Einbruch schließt die Privilegierung als Entwendung (§ 141) vollstä
 
 Befunde aus dem Verbraucherkauf, Fernabsatz und Gewährleistungsrecht (FAGG, VGG, ABGB, KSchG): Durch die
 2026er „Recht auf Reparatur“-Novelle (§ 10 Abs 2a VGG) verlängert eine Verbesserung (Reparatur) im
-Verbraucherkauf die Gewährleistungsfrist beweglicher Waren einmalig von 24 auf 36 Monate. Die
-Mangelvermutungsfrist beträgt im Verbraucherkauf 12 Monate (§ 11 Abs 1 VGG), im Privat- oder B2B-Kauf nur
-6 Monate (§ 924 ABGB). Unterlässt ein Online-Shop die Rücktrittsbelehrung, schützt das FAGG den Verbraucher
-dreifach: 12 Monate + 14 Tage Frist (§ 12 Abs 1), keine Rücksendekosten (§ 15 Abs 2) und keinerlei
-Wertersatzhaftung (§ 15 Abs 4). Eine Verkürzung auf 1 Jahr bei Gebrauchtwaren ist in AGB nie wirksam
+Verbraucherkauf die Gewährleistungsfrist beweglicher Waren einmalig von 24 auf 36 Monate; der Hinweis auf
+Wahlrecht und Verlängerung (§ 12 Abs 2a VGG) ist erst im konkreten Mangelfall vor Abhilfe fällig, nicht schon
+in den AGB. Die Mangelvermutungsfrist beträgt im Verbraucherkauf 12 Monate (§ 11 Abs 1 VGG), im Privat- oder
+B2B-Kauf nur 6 Monate (§ 924 ABGB). Unterlässt ein Online-Shop die Rücktrittsbelehrung (§ 4 Abs 1 Z 8),
+schützt das FAGG den Verbraucher zweifach: 12 Monate + 14 Tage Frist (§ 12 Abs 1) und keinerlei
+Wertersatzhaftung (§ 15 Abs 4); die Rücksendekosten (§ 15 Abs 2) entfallen dagegen nur bei fehlender
+Kosteninformation (§ 4 Abs 1 Z 9). Eine Verkürzung auf 1 Jahr bei Gebrauchtwaren ist in AGB nie wirksam
 (§ 10 Abs 4 VGG), und bei Gebrauchtwagen mit höchstens 12 Monaten seit Erstzulassung nicht einmal im
 ausgehandelten Einzelvertrag.
 

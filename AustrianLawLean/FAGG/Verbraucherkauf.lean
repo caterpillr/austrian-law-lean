@@ -68,10 +68,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Beweislast-Schere zwischen Monat 7 und 12 (`vermutungsfrist_vgg_vs_abgb`):** Im Verbraucherkauf
   (§ 11 Abs 1 VGG) gilt die Mangelvermutung 12 Monate lang, im Privat- und B2B-Kauf (§ 924 ABGB) nur
   6 Monate. Im 7. bis 12. Monat kehrt sich die Beweislast je nach Verkäuferstatus um.
-* **Fehlende Rücktrittsbelehrung schützt den Verbraucher dreifach (`ohne_belehrung_dreifacher_schutz`):**
+* **Fehlende Rücktrittsbelehrung schützt den Verbraucher zweifach (`ohne_belehrung_zweifacher_schutz`):**
   Unterlässt der Online-Shop die Belehrung nach § 4 Abs 1 Z 8 FAGG, verlängert sich erstens die Frist
-  um 12 Monate (§ 12 Abs 1), entfallen zweitens die Rücksendekosten für den Verbraucher (§ 15 Abs 2)
-  und entfällt drittens *jede* Haftung für Wertverlust der Ware (§ 15 Abs 4 Satz 2).
+  um 12 Monate (§ 12 Abs 1) und entfällt zweitens *jede* Haftung für Wertverlust der Ware (§ 15 Abs 4
+  Satz 2). Die Rücksendekosten (§ 15 Abs 2) hängen dagegen allein von der eigenen Kosteninformation
+  nach § 4 Abs 1 Z 9 ab (`ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`).
+* **Informationspflicht nach § 12 Abs 2a VGG erst im Mangelfall (`abhilfe_hinweis_im_mangelfall`):**
+  Der Unternehmer muss über Wahlrecht (Verbesserung/Austausch) und die 1-Jahres-Verlängerung nach
+  § 10 Abs 2a erst informieren, „bevor er die Abhilfe erbringt“ — es handelt sich nicht um eine
+  vorvertragliche AGB-Pflicht.
 * **Gebrauchtwaren-Verkürzung nie per AGB (`gebraucht_verkuerzung_nie_in_agb`):** Eine Verkürzung
   der Gewährleistungsfrist für gebrauchte Waren auf 1 Jahr (§ 10 Abs 4 VGG) ist in AGB ohne
   Einzelaushandlung immer unwirksam — und bei Gebrauchtwagen, deren Erstzulassung höchstens 1 Jahr
@@ -136,13 +141,16 @@ structure FernabsatzKauf where
   ueberRuecksendekostenBelehrt : Bool
   deriving DecidableEq, Repr
 
-/-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 und Abs 4 FAGG? -/
+/-- Greift eine wirksame Ausnahme vom Rücktrittsrecht nach § 18 Abs 1 und Abs 4 FAGG?
+    § 18 Abs 4 gilt nur bei außerhalb von Geschäftsräumen geschlossenen Verträgen (unerbetener
+    Besuch in der Wohnung oder Ausflug). -/
 def ausnahmeGreift (k : FernabsatzKauf) : Bool :=
+  let druckAusschluss := k.ort == .ausserhalbGeschaeftsraeume && k.unerbetenerBesuchUnterDruck
   match k.ausnahme with
   | .keine => false
-  | .dienstleistungVollstaendig ok => ok && !k.unerbetenerBesuchUnterDruck
-  | .massanfertigung => !k.unerbetenerBesuchUnterDruck
-  | .hygieneEntsiegelt => !k.unerbetenerBesuchUnterDruck
+  | .dienstleistungVollstaendig ok => ok && !druckAusschluss
+  | .massanfertigung => !druckAusschluss
+  | .hygieneEntsiegelt => !druckAusschluss
   | .softwareEntsiegelt => true
   | .digitalerInhalt ok => ok
 
@@ -160,25 +168,39 @@ def ruecktrittsfristTage (k : FernabsatzKauf) : Nat :=
   else if k.ueberRuecktrittsrechtBelehrt then 14
   else 365 + 14
 
-/-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)? -/
+/-- Muss der Verbraucher die Rücksendekosten tragen (§ 15 Abs 2 FAGG)?
+    Die Kosten entfallen nur, wenn der Unternehmer sie übernimmt oder die Unterrichtung über die
+    Kostentragungspflicht (§ 4 Abs 1 Z 9) unterlassen hat — nicht allein wegen fehlender
+    Rücktrittsbelehrung (§ 4 Abs 1 Z 8). -/
 def verbraucherTraegtRuecksendekosten (k : FernabsatzKauf) (unternehmerUebernimmt : Bool) : Bool :=
-  !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt && k.ueberRuecktrittsrechtBelehrt
+  !unternehmerUebernimmt && k.ueberRuecksendekostenBelehrt
 
 /-- Kann der Verbraucher überhaupt für einen Wertverlust der Ware haften (§ 15 Abs 4 Satz 2 FAGG)? -/
 def wertersatzMoeglich (k : FernabsatzKauf) (ueberPruefungHinausGenutzt : Bool) : Bool :=
   k.ueberRuecktrittsrechtBelehrt && ueberPruefungHinausGenutzt
 
-/-- Befund zu §§ 12 Abs 1, 15 Abs 2 und 15 Abs 4 FAGG: Unterlässt der Unternehmer die
-    Rücktrittsbelehrung, genießt der Verbraucher dreifachen Schutz: Fristverlängerung um 12 Monate
-    (379 Tage), keine Rücksendekosten und keine Wertersatzhaftung selbst bei Nutzung über die
-    Prüfung hinaus. -/
-theorem ohne_belehrung_dreifacher_schutz (k : FernabsatzKauf)
+/-- Befund zu §§ 12 Abs 1 und 15 Abs 4 Satz 2 FAGG: Unterlässt der Unternehmer die
+    Rücktrittsbelehrung (§ 4 Abs 1 Z 8), genießt der Verbraucher zweifachen Schutz:
+    Fristverlängerung um 12 Monate (im Modell vereinfacht 365 + 14 = 379 Tage) und keinerlei
+    Wertersatzhaftung selbst bei Nutzung über die Prüfung hinaus. -/
+theorem ohne_belehrung_zweifacher_schutz (k : FernabsatzKauf)
     (hr : hatRuecktrittsrecht k = true) (hb : k.ueberRuecktrittsrechtBelehrt = false)
-    (u nutzen : Bool) :
+    (nutzen : Bool) :
     ruecktrittsfristTage k = 379 ∧
-    verbraucherTraegtRuecksendekosten k u = false ∧
     wertersatzMoeglich k nutzen = false := by
-  simp [ruecktrittsfristTage, verbraucherTraegtRuecksendekosten, wertersatzMoeglich, hr, hb]
+  simp [ruecktrittsfristTage, wertersatzMoeglich, hr, hb]
+
+/-- Wortlaut von § 15 Abs 2 FAGG: Die Rücksendekosten hängen allein von der Kosteninformation
+    (§ 4 Abs 1 Z 9) ab, nicht von der Rücktrittsbelehrung (§ 4 Abs 1 Z 8).
+    * Ohne Kosteninformation, aber mit Rücktrittsbelehrung trägt der Verbraucher keine Rücksendekosten.
+    * Mit Kosteninformation, aber ohne Rücktrittsbelehrung trägt er sie (sofern der Unternehmer sie
+      nicht übernimmt). -/
+theorem ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung (k : FernabsatzKauf) :
+    verbraucherTraegtRuecksendekosten
+      { k with ueberRuecktrittsrechtBelehrt := true, ueberRuecksendekostenBelehrt := false } false = false ∧
+    verbraucherTraegtRuecksendekosten
+      { k with ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true } false = true := by
+  simp [verbraucherTraegtRuecksendekosten]
 
 /-- Befund zu § 18 Abs 4 FAGG: Bei einem unerbetenen Hausbesuch unter Druck (etwa nach 20 Uhr oder
     Sofortzahlung > 250 €) verliert der Unternehmer selbst die Ausnahmen für Maßanfertigung (Z 3)
@@ -261,17 +283,45 @@ theorem gebraucht_verkuerzung_nie_in_agb (g : Kaufgegenstand) :
     verkuerzungAuf1JahrZulaessig (.gebrauchtesKfz 13) true = true := by
   cases g <;> simp [verkuerzungAuf1JahrZulaessig]
 
+/-! ## Informationspflicht im Gewährleistungsfall (§ 12 Abs 2a VGG, 2026) -/
+
+/-- Ablauf einer Abhilfe im Mangelfall nach § 12 Abs 2a VGG: Bevor der Unternehmer Abhilfe
+    erbringt, hat er den Verbraucher über das Wahlrecht zwischen Verbesserung und Austausch sowie
+    über die mögliche 1-Jahres-Verlängerung nach § 10 Abs 2a zu informieren. -/
+structure AbhilfeAblauf where
+  mangelAngezeigt : Bool
+  vorAbhilfeUeberWahlrechtInformiert : Bool
+  vorAbhilfeUeberVerlaengerungInformiert : Bool
+  deriving DecidableEq, Repr
+
+/-- Erfüllt der Unternehmer im konkreten Mangelfall seine Informationspflicht nach § 12 Abs 2a VGG?
+    Vor Mängelanzeige entsteht diese Pflicht noch nicht. -/
+def abhilfeInformationspflichtErfuellt (a : AbhilfeAblauf) : Bool :=
+  !a.mangelAngezeigt ||
+  (a.vorAbhilfeUeberWahlrechtInformiert && a.vorAbhilfeUeberVerlaengerungInformiert)
+
+/-- Wortlaut von § 12 Abs 2a VGG: Die Informationspflicht über Wahlrecht und 1-Jahres-Verlängerung
+    entsteht erst im Mangelfall vor Erbringung der Abhilfe, nicht schon vorab. -/
+theorem abhilfe_hinweis_im_mangelfall :
+    abhilfeInformationspflichtErfuellt
+      { mangelAngezeigt := false, vorAbhilfeUeberWahlrechtInformiert := false,
+        vorAbhilfeUeberVerlaengerungInformiert := false } = true ∧
+    abhilfeInformationspflichtErfuellt
+      { mangelAngezeigt := true, vorAbhilfeUeberWahlrechtInformiert := true,
+        vorAbhilfeUeberVerlaengerungInformiert := false } = false ∧
+    abhilfeInformationspflichtErfuellt
+      { mangelAngezeigt := true, vorAbhilfeUeberWahlrechtInformiert := true,
+        vorAbhilfeUeberVerlaengerungInformiert := true } = true := by
+  decide
+
 /-! ## Zweistufige Dokumentenprüfung: Online-Shop-AGB (FAGG, VGG, KSchG, OGH) -/
 
 /-- Strukturierte Darstellung der zentralen Klauseln von Online-Shop-AGB gegenüber Verbrauchern. -/
 structure OnlineShopAGB where
   /-- Pflichtangabe 1 (§ 4 Abs 1 Z 8 FAGG): Enthält der Shop eine klare Rücktrittsbelehrung (14 Tage)? -/
   hatRuecktrittsbelehrung : Bool
-  /-- Pflichtangabe 2 (§ 15 Abs 2 FAGG): Klare Information darüber, wer Rücksendekosten trägt? -/
+  /-- Pflichtangabe 2 (§ 4 Abs 1 Z 9, § 15 Abs 2 FAGG): Klare Information darüber, wer Rücksendekosten trägt? -/
   regeltRuecksendekosten : Bool
-  /-- Pflichtangabe 3 (§ 12 Abs 2a VGG, 2026): Hinweis auf das Wahlrecht (Verbesserung/Austausch)
-      und die 1-Jahres-Verlängerung bei Verbesserung (§ 10 Abs 2a VGG)? -/
-  informiertUeberReparaturVerlaengerung : Bool
   /-- Gewährte Rücktrittsfrist in Tagen (muss ≥ 14 sein, § 11 Abs 1 FAGG). -/
   ruecktrittsfristTage : Nat
   /-- Rückzahlungsfrist des Unternehmers in Tagen (muss ≤ 14 sein, § 14 Abs 1 FAGG). -/
@@ -296,7 +346,6 @@ structure OnlineShopAGB where
 inductive AgbMangel where
   | fehltRuecktrittsbelehrung
   | fehltRuecksendekostenRegelung
-  | fehltHinweisReparaturVerlaengerung
   | ruecktrittsfristZuKurz
   | rueckzahlungsfristZuLang
   | gutscheinZwangUnzulaessig
@@ -307,11 +356,11 @@ inductive AgbMangel where
   | ruecktrittAusschlussWegenInfoUnzulaessig
   deriving DecidableEq, Repr
 
-/-- Stufe 1: Pflichtinhalte / Informationspflichten der Online-Shop-AGB. -/
+/-- Stufe 1: Pflichtinhalte / vorvertragliche Informationspflichten der Online-Shop-AGB (§ 4 Abs 1
+    Z 8 und Z 9 FAGG). Die Informationspflicht nach § 12 Abs 2a VGG entsteht erst im Mangelfall. -/
 def fehlendePflichtinhalte (a : OnlineShopAGB) : List AgbMangel :=
   (if !a.hatRuecktrittsbelehrung then [.fehltRuecktrittsbelehrung] else []) ++
-  (if !a.regeltRuecksendekosten then [.fehltRuecksendekostenRegelung] else []) ++
-  (if !a.informiertUeberReparaturVerlaengerung then [.fehltHinweisReparaturVerlaengerung] else [])
+  (if !a.regeltRuecksendekosten then [.fehltRuecksendekostenRegelung] else [])
 
 /-- Stufe 2: Rechtskonformität gegen zwingendes FAGG, VGG, KSchG und OGH-Rechtsprechung. -/
 def rechtsverstoesse (a : OnlineShopAGB) : List AgbMangel :=

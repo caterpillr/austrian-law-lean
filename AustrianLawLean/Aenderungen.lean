@@ -6,11 +6,12 @@ import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Pruefungen.Mietvertrag
 
 /-!
-# Änderungstests (Regressionssuite für Gesetzesnovellen)
+# Änderungs- und Regressionstests für Gesetzesnovellen
 
-Diese Datei hält konkrete Vorher/Nachher- und Grenzfall-Tests für Gesetzesänderungen fest, die
-über `tools/ris.py stand` oder `tools/ris.py aenderungen` aufgearbeitet wurden. Sie wird bei jedem
-Build (`lake build AustrianLawLean --wfail`) und in der CI mitgeprüft.
+Diese Datei hält konkrete Vorher/Nachher-Vergleiche (wo die frühere Regel explizit gegenübergestellt
+wird) und Regressionstests für Gesetzesänderungen fest, die über `tools/ris.py stand` oder
+`tools/ris.py aenderungen` aufgearbeitet wurden. Sie wird bei jedem Build
+(`lake build AustrianLawLean --wfail`) und in der CI mitgeprüft.
 
 Regel für neue Wartungs-Arbeitspakete (siehe `AGENTS.md`): Jede eingepflegte Gesetzesänderung
 erhält hier mindestens einen beweisbaren Satz, der die neue Rechtslage gegen die alte oder am
@@ -31,9 +32,15 @@ namespace AustrianLawLean.Aenderungen
 
 /-! ## EheG § 1 (ab 1. August 2025, BGBl. I Nr. 35/2025) -/
 
-/-- Änderungstest 1 (Ehefähigkeit ab 1.8.2025): Die frühere Ehemündigerklärung ab 16 existiert
-    nicht mehr; weder 16- noch 17-Jährige sind ehefähig (auch bei Entscheidungsfähigkeit), erst ab 18. -/
+/-- Vergleichsregel vor 1. August 2025: gerichtliche Ehemündigerklärung war ab 16 möglich. -/
+def ehefaehigVor2025 (alter : Nat) (entscheidungsfaehig gerichtlicheErklaerung : Bool) : Bool :=
+  entscheidungsfaehig && (18 ≤ alter || (16 ≤ alter && gerichtlicheErklaerung))
+
+/-- Änderungstest 1 (Vorher/Nachher Ehefähigkeit ab 1.8.2025): Mit 16 oder 17 war eine Ehe zuvor
+    bei gerichtlicher Ehemündigerklärung möglich (`true`); seit 1.8.2025 ist sie ausnahmslos
+    unmöglich (`false`), erst ab 18. -/
 theorem test_eheg_2025_keine_ausnahme_unter_18 :
+    ehefaehigVor2025 16 true true = true ∧
     EheG.Ehefaehigkeit.ehefaehig 16 true = false ∧
     EheG.Ehefaehigkeit.ehefaehig 17 true = false ∧
     EheG.Ehefaehigkeit.ehefaehig 18 true = true := by
@@ -41,10 +48,15 @@ theorem test_eheg_2025_keine_ausnahme_unter_18 :
 
 /-! ## MRG § 29 & KSchG § 6 (ab 1. Jänner 2026, 5. MILG / Wertsicherungsnovelle) -/
 
-/-- Änderungstest 2 (MRG § 29 Abs 1 Z 3 lit b ab 1.1.2026): Eine 4-Jahres-Befristung (48 Monate)
-    ist beim Unternehmer-Vermieter zu kurz (Mindestdauer 60 Monate), beim Privatvermieter aber
-    weiterhin zulässig (Mindestdauer 36 Monate). -/
+/-- Vergleichsregel vor 1. Jänner 2026: einheitlich 36 Monate Mindestbefristung im MRG. -/
+def mindestbefristungVor2026 (_vermieterUnternehmer : Bool) : Nat := 36
+
+/-- Änderungstest 2 (Vorher/Nachher MRG § 29 Abs 1 Z 3 lit b ab 1.1.2026): Vor 2026 genügten
+    36 Monate auch für Unternehmer-Vermieter; seit 1.1.2026 verlangt das Gesetz beim Unternehmer
+    60 Monate (eine 4-Jahres-Befristung von 48 Monaten ist dort unwirksam), beim Privatvermieter
+    weiterhin 36 Monate. -/
 theorem test_mrg_2026_befristung_unternehmer_vs_privat :
+    mindestbefristungVor2026 true = 36 ∧
     MRG.Mietvertrag.mindestbefristungMonate true = 60 ∧
     MRG.Mietvertrag.mindestbefristungMonate false = 36 ∧
     MRG.Mietvertrag.zulaessig
@@ -96,10 +108,18 @@ theorem test_estg_2027_familienbonus_75_25 :
 
 /-! ## VGG § 10 Abs 2a & § 12 Abs 2a („Recht auf Reparatur“ 2026) -/
 
-/-- Änderungstest 6 (VGG § 10 Abs 2a, 2026): Im Verbraucherkauf verlängert eine Verbesserung
-    (Reparatur) die Gewährleistungsfrist beweglicher Waren einmalig von 24 auf 36 Monate; im
-    Privat- oder B2B-Kauf (ABGB) bleibt es bei 24 Monaten. -/
+/-- Vergleichsregel vor der 2026er Novelle: keine 1-Jahres-Verlängerung bei Verbesserung. -/
+def gewaehrleistungsfristVor2026 (g : FAGG.Verbraucherkauf.Kaufgegenstand) : Nat :=
+  match g with
+  | .unbeweglicheSache => 36
+  | _ => 24
+
+/-- Änderungstest 6 (Vorher/Nachher VGG § 10 Abs 2a, 2026): Vor der Novelle blieb die
+    Gewährleistungsfrist beweglicher Waren auch nach Verbesserung bei 24 Monaten; seit 2026
+    verlängert eine Verbesserung sie im Verbraucherkauf einmalig auf 36 Monate (im Privat- oder
+    B2B-Kauf bleibt es bei 24 Monaten). -/
 theorem test_vgg_2026_recht_auf_reparatur :
+    gewaehrleistungsfristVor2026 .beweglicheNeuware = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate false .beweglicheNeuware true = 24 := by

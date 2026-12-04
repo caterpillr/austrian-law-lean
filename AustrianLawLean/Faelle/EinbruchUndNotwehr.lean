@@ -59,15 +59,18 @@ def felixDiebstahl (art : EinbruchsArt) : DiebstahlSachverhalt :=
   { gewahrsamsbruch := true, bereicherungsvorsatz := true,
     sachenWerteCent := [250000], sonstigeQualifikation128 := false,
     einbruch := art, entwendungMotivUndGeringerWert := false,
-    angehoerigerHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
+    naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+    bodenerzeugnisGeringerWert := false }
 
 /-- Prüfung der Strafmündigkeit des 15-jährigen Felix nach § 4 Abs 2 Z 2 JGG bei fehlendem
     schweren Verschulden und fehlendem spezialpräventivem Bedarf. -/
 def felixStrafbarNachJGG (art : EinbruchsArt) : Bool :=
-  let rahmen := strafrahmenDiebstahl (felixDiebstahl art)
-  let dart := zuJggDeliktsart (StGB.AllgemeinerTeil.deliktsart true rahmen)
-  ({ alter := 15, delikt := dart, reif := true,
-     schweresVerschulden := false, spezialpraeventionGeboten := false } : JGG.Strafmuendigkeit.Tat).strafbarNachJGG
+  match pruefeDiebstahl (felixDiebstahl art) with
+  | .strafbar rahmen =>
+    let dart := zuJggDeliktsart (StGB.AllgemeinerTeil.deliktsart true rahmen)
+    ({ alter := 15, delikt := dart, reif := true,
+       schweresVerschulden := false, spezialpraeventionGeboten := false } : JGG.Strafmuendigkeit.Tat).strafbarNachJGG
+  | _ => false
 
 /-- Teil 1 (Keller vs. Wohnstätte bei einem 15-Jährigen):
     * Kellereinbruch (§ 129 Abs 1: bis 3 Jahre) ist ein **Vergehen** → § 4 Abs 2 Z 2 JGG kann
@@ -77,8 +80,8 @@ def felixStrafbarNachJGG (art : EinbruchsArt) : Bool :=
 theorem felix_keller_vs_wohnung :
     felixStrafbarNachJGG .einfach = false ∧
     felixStrafbarNachJGG .wohnstaette = true ∧
-    verjaehrungsfrist false (strafrahmenDiebstahl (felixDiebstahl .einfach)) = .jahre 5 ∧
-    verjaehrungsfrist false (strafrahmenDiebstahl (felixDiebstahl .wohnstaette)) = .jahre 5 := by
+    verjaehrungsfrist false (.freiheitsstrafeMonate 0 36) = some (.jahre 5) ∧
+    verjaehrungsfrist false (.freiheitsstrafeMonate 6 60) = some (.jahre 5) := by
   decide
 
 /-- Annas Notwehrlage bei überschrittener Abwehr (Besenschlag) mit parametrisierbarem Affekt. -/
@@ -101,22 +104,22 @@ def annaKv (schuld : KvSchuldform) (tage : Nat) : Koerperverletzung :=
 /-- Teil 2a (Annas Besenschlag aus Furcht/Schrecken = asthenischer Affekt):
     * Beim zerbrochenen Handy (§ 125 StGB) gibt es kein Fahrlässigkeitsdelikt (§ 7 Abs 1) →
       **zwingend straflos** (§ 3 Abs 2, OGH RS0089266).
-    * Bei der Körperverletzung entfällt Vorsatz (§ 83); es greift Fahrlässigkeit (§ 88). Bei
-      leichter Fahrlässigkeit und 10 Tagen Heilungsdauer greift § 88 Abs 2 Z 2 (OGH RS0143749) →
-      **ebenfalls straflos**! Erst ab 15 Tagen droht § 88 Abs 1 (bis 3 Monate). -/
+    * Bei der Körperverletzung entfällt Vorsatz (§ 83); es ist nur Fahrlässigkeit (§ 88) zu prüfen.
+      Bei leichter Fahrlässigkeit und 10 Tagen Heilungsdauer greift § 88 Abs 2 Z 2 (vgl. OGH
+      RS0143749 zum Putativnotwehrexzess) → **ebenfalls straflos**! Erst ab 15 Tagen droht § 88 Abs 1. -/
 theorem anna_asthenischer_exzess :
     pruefeNotwehr (annaNotwehrLage .asthenisch) false = .straflosExzess ∧
-    pruefeNotwehr (annaNotwehrLage .asthenisch) true = .strafbarFahrlaessig ∧
+    pruefeNotwehr (annaNotwehrLage .asthenisch) true = .exzessNurFahrlaessigPruefen ∧
     strafrahmenKv (annaKv .leichteFahrlaessigkeit 10) = .straflos ∧
     strafrahmenKv (annaKv .leichteFahrlaessigkeit 15) = .freiheitsstrafeMonate 0 3 := by
   decide
 
 /-- Teil 2b (Gegenprobe sthenischer Affekt — Wut/Rache, OGH RS0089390):
-    Schlägt Anna aus Wut zu, hilft § 3 Abs 2 weder beim Handy noch bei der Körperverletzung — sie
-    haftet für beide Vorsatzdelikte (§ 125 und § 83 StGB). -/
-theorem anna_sthenischer_exzess_vorsaetzlich :
-    pruefeNotwehr (annaNotwehrLage .sthenisch) false = .strafbarVorsaetzlich ∧
-    pruefeNotwehr (annaNotwehrLage .sthenisch) true = .strafbarVorsaetzlich := by
+    Schlägt Anna aus Wut zu, greift § 3 StGB weder beim Handy noch bei der Körperverletzung — die
+    Strafbarkeit richtet sich nach den jeweiligen Vorsatzdelikten (§ 125 und § 83 StGB). -/
+theorem anna_sthenischer_exzess_notwehr_greift_nicht :
+    pruefeNotwehr (annaNotwehrLage .sthenisch) false = .notwehrGreiftNicht ∧
+    pruefeNotwehr (annaNotwehrLage .sthenisch) true = .notwehrGreiftNicht := by
   decide
 
 /-- Teil 3 (Rücktritt vom Versuch, § 16 StGB, OGH RS0090216):

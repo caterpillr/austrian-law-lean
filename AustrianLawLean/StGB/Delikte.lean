@@ -33,8 +33,10 @@ Zitate (gekürzt, vollständiger Text im RIS):
   > 300 000 € (1 bis 10 Jahre); § 129 Abs 1: Einbruch in Gebäude/Transportmittel/Behältnis/Sperre
   (bis 3 Jahre); Abs 2: Einbruch in Wohnstätte oder mit Waffe (6 Monate bis 5 Jahre).
 * § 141 Abs 1: Entwendung geringwertiger Sachen aus Not, Unbesonnenheit oder Gelüste (bis 1 Monat,
-  Ermächtigungsdelikt; ausgeschlossen u. a. bei § 129); Abs 3: Straflosigkeit bei Angehörigen in
-  Hausgemeinschaft; Abs 4: Bodenerzeugnisse geringen Wertes gerichtlich straflos.
+  Ermächtigungsdelikt; ausgeschlossen u. a. bei § 129); Abs 3: Straflosigkeit zum Nachteil von
+  Ehegatte, eingetragenem Partner, Verwandten in gerader Linie, Bruder oder Schwester (ohne
+  Hausgemeinschaft) sowie anderer Angehöriger, sofern Hausgemeinschaft besteht; Abs 4: rechtswidrige
+  Aneignung von Bodenerzeugnissen/Bodenbestandteilen geringen Wertes ist gerichtlich nicht strafbar.
 * § 142 Abs 1: Raub (1 bis 10 Jahre); Abs 2: minder schwerer Raub (6 Monate bis 5 Jahre).
 * § 146: Betrug (bis 6 Monate); § 147 Abs 1 Z 1/3 oder Abs 2 (Schaden > 5 000 €): bis 3 Jahre;
   Abs 3 (Schaden > 300 000 €): 1 bis 10 Jahre.
@@ -44,8 +46,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **OGH RS0143749** (`15Os23/26k`, 6. Mai 2026, `ECLI:AT:OGH0002:2026:RS0143749`): Eine Haftung nach
-  § 88 Abs 1 StGB infolge (Putativ-)Notwehrexzesses nach § 3 Abs 2 StGB setzt voraus, dass keiner der
-  Strafausschließungsgründe nach § 88 Abs 2 StGB vorliegt (`notwehrexzess_kv_mit_88_abs2_straflos`).
+  § 88 Abs 1 StGB infolge *Putativ*notwehrexzesses nach § 3 Abs 2 analog (iVm § 8) StGB setzt voraus,
+  dass keiner der Strafausschließungsgründe nach § 88 Abs 2 StGB vorliegt (Quelle für das
+  Zusammenspiel von § 3 Abs 2 und § 88 Abs 2 in `Faelle/EinbruchUndNotwehr.lean`).
 * **OGH RS0093492** (`ECLI:AT:OGH0002:1975:RS0093492`): Diebstahl (§ 127 StGB) setzt den Bruch fremden
   Gewahrsams voraus; befand sich die Sache bereits zulässigerweise im ausschließlichen Gewahrsam des
   Täters, liegt kein Diebstahl (sondern ggf. Veruntreuung nach § 133) vor (`ohne_gewahrsamsbruch_kein_diebstahl`).
@@ -68,10 +71,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **14-Tage-Kante bei fahrlässiger Körperverletzung (`fahrlaessige_kv_14_vs_15_tage`):** Bei leichter
   Fahrlässigkeit (ohne Angehörigeneigenschaft/Gesundheitsberuf) ist eine 14-tägige Gesundheitsschädigung
   nach § 88 Abs 2 Z 2 straflos, eine 15-tägige strafbar — bei grober Fahrlässigkeit greift Abs 2 nie.
-* **Einbruch schließt Entwendung immer aus (`entwendung_ausgeschlossen_bei_einbruch`):** Selbst beim
-  Wegnehmen einer geringwertigen Sache aus Hunger oder Unbesonnenheit schließt § 141 Abs 1 die
-  Privilegierung (bis 1 Monat, Angehörige straflos) vollständig aus, sobald eine Sperrvorrichtung oder
-  ein Behältnis aufgebrochen wird (§ 129).
+* **Einbruch schließt Entwendung nach § 141 Abs 1 immer aus (`entwendung_ausgeschlossen_bei_einbruch`),
+  nicht aber den Wortlaut des Abs 4 (`bodenerzeugnisse_abs4_wortlaut`):** Bei § 141 Abs 1 (Not,
+  Unbesonnenheit oder Gelüste) schließt ein Einbruch (§ 129) die Privilegierung ausdrücklich aus.
+  In § 141 Abs 3 gilt die Hausgemeinschaft nur für „andere Angehörige“, nicht für Ehegatten,
+  eingetragene Partner, Verwandte in gerader Linie oder Geschwister
+  (`entwendung_naher_angehoeriger_ohne_hausgemeinschaft`). In Abs 4 (Bodenerzeugnisse geringen
+  Wertes) steht im Wortlaut keine Einbruchsausnahme; die Abgrenzung bei Einbruch ist Auslegung.
 * **Raub ist immer ein Verbrechen (`raub_immer_verbrechen`):** Selbst der minder schwere Raub
   (§ 142 Abs 2: 6 Monate bis 5 Jahre) überschreitet die 3-Jahres-Grenze des § 17 Abs 1 StGB.
 * **Wertgrenzen-Symmetrie (5 000 € / 300 000 €):** Sachbeschädigung (§ 126), Diebstahl (§ 128) und
@@ -201,10 +207,10 @@ theorem fahrlaessige_kv_14_vs_15_tage :
     strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 := by
   decide
 
-/-- Rechtsprechung (OGH RS0143749, `15Os23/26k`, `ECLI:AT:OGH0002:2026:RS0143749`): Kommt nach einem
-    asthenischen Notwehrexzess (§ 3 Abs 2) nur eine Haftung wegen leichter fahrlässiger
-    Körperverletzung in Betracht, greift dennoch die Straflosigkeit des § 88 Abs 2 (etwa ≤ 14 Tage). -/
-theorem notwehrexzess_kv_mit_88_abs2_straflos (k : Koerperverletzung)
+/-- Gesetzessatz zu § 88 Abs 2 Z 2 StGB: Bei leichter Fahrlässigkeit ohne schwere Körperverletzung
+    (§ 84 Abs 1) führt eine Gesundheitsschädigung bis höchstens 14 Tage zur Straflosigkeit (was nach
+    OGH RS0143749 auch im Rahmen eines Putativnotwehrexzesses nach § 3 Abs 2 analog zu beachten ist). -/
+theorem leichte_fahrlaessige_kv_bis_14_tage_straflos (k : Koerperverletzung)
     (hl : k.schuld = .leichteFahrlaessigkeit) (hns : istSchwereKv k = false)
     (h14 : k.heilungsdauerTage ≤ 14) :
     strafrahmenKv k = .straflos := by
@@ -259,42 +265,54 @@ structure DiebstahlSachverhalt where
   /-- § 141 Abs 1: Handeln aus Not, Unbesonnenheit oder zur Befriedigung eines Gelüstes an einer
       Sache geringen Wertes. -/
   entwendungMotivUndGeringerWert : Bool
-  /-- § 141 Abs 3: Zum Nachteil eines Angehörigen in Hausgemeinschaft (→ straflos). -/
-  angehoerigerHausgemeinschaft : Bool
-  /-- § 141 Abs 4: Bodenerzeugnisse/Waldprodukte geringen Wertes (→ gerichtlich straflos). -/
+  /-- § 141 Abs 3 Fall 1: Ehegatte, eingetragener Partner, Verwandter in gerader Linie, Bruder oder
+      Schwester (keine Hausgemeinschaft erforderlich). -/
+  naherAngehoeriger : Bool
+  /-- § 141 Abs 3 Fall 2: Anderer Angehöriger, mit dem der Täter in Hausgemeinschaft lebt. -/
+  andererAngehoerigerInHausgemeinschaft : Bool
+  /-- § 141 Abs 4: Bodenerzeugnisse/Bodenbestandteile geringen Wertes (→ gerichtlich straflos). -/
   bodenerzeugnisGeringerWert : Bool
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Diebstahlsprüfung (§§ 127–129, 141 StGB): unterscheidet ausdrücklich zwischen
+    „kein Diebstahl“ (andere Delikte wie §§ 133, 134, 136 bleiben offen), gerichtlicher
+    Straflosigkeit nach § 141 Abs 3 oder 4 und einer Diebstahls- oder Entwendungsstrafdrohung. -/
+inductive DiebstahlErgebnis where
+  | keinDiebstahl
+  | straflosNach141
+  | strafbar (rahmen : Strafdrohung)
   deriving DecidableEq, Repr
 
 /-- Gesamtwert aller in einer tatbestandlichen Handlungseinheit gestohlenen Sachen (OGH RS0118720). -/
 def gesamtWertCent (d : DiebstahlSachverhalt) : Nat :=
   d.sachenWerteCent.sum
 
-/-- Strafdrohung nach §§ 127, 128, 129, 141 StGB (ohne gewerbsmäßige Qualifikation § 130). -/
-def strafrahmenDiebstahl (d : DiebstahlSachverhalt) : Strafdrohung :=
+/-- Prüfung nach §§ 127, 128, 129, 141 StGB (ohne gewerbsmäßige Qualifikation § 130). -/
+def pruefeDiebstahl (d : DiebstahlSachverhalt) : DiebstahlErgebnis :=
   if !d.gewahrsamsbruch || !d.bereicherungsvorsatz then
-    .straflos
-  else if d.bodenerzeugnisGeringerWert && d.einbruch == .keinEinbruch then
-    .straflos                                 -- § 141 Abs 4: gerichtlich nicht strafbar
+    .keinDiebstahl
+  else if d.bodenerzeugnisGeringerWert then
+    .straflosNach141                          -- § 141 Abs 4: gerichtlich nicht strafbar (Wortlaut)
   else if d.entwendungMotivUndGeringerWert && d.einbruch == .keinEinbruch then
-    if d.angehoerigerHausgemeinschaft then
-      .straflos                               -- § 141 Abs 3: nicht zu bestrafen
+    if d.naherAngehoeriger || d.andererAngehoerigerInHausgemeinschaft then
+      .straflosNach141                        -- § 141 Abs 3: nicht zu bestrafen
     else
-      .freiheitsstrafeMonate 0 1              -- § 141 Abs 1: bis 1 Monat (Ermächtigungsdelikt)
+      .strafbar (.freiheitsstrafeMonate 0 1)  -- § 141 Abs 1: bis 1 Monat (Ermächtigungsdelikt)
   else if wertgrenzeGrossCent < gesamtWertCent d then
-    .freiheitsstrafeMonate 12 120             -- § 128 Abs 2: > 300 000 € → 1 bis 10 Jahre
+    .strafbar (.freiheitsstrafeMonate 12 120) -- § 128 Abs 2: > 300 000 € → 1 bis 10 Jahre
   else if d.einbruch == .wohnstaette || d.einbruch == .mitWaffe then
-    .freiheitsstrafeMonate 6 60               -- § 129 Abs 2: 6 Monate bis 5 Jahre
+    .strafbar (.freiheitsstrafeMonate 6 60)   -- § 129 Abs 2: 6 Monate bis 5 Jahre
   else if d.einbruch == .einfach || wertgrenzeKleinCent < gesamtWertCent d || d.sonstigeQualifikation128 then
-    .freiheitsstrafeMonate 0 36               -- § 128 Abs 1 / § 129 Abs 1: bis 3 Jahre
+    .strafbar (.freiheitsstrafeMonate 0 36)   -- § 128 Abs 1 / § 129 Abs 1: bis 3 Jahre
   else
-    .freiheitsstrafeMonate 0 6                -- § 127: bis 6 Monate
+    .strafbar (.freiheitsstrafeMonate 0 6)    -- § 127: bis 6 Monate
 
 /-- Rechtsprechung (OGH RS0093492, `ECLI:AT:OGH0002:1975:RS0093492`): Ohne Bruch fremden Gewahrsams
-    liegt kein Diebstahl vor. -/
+    liegt kein Diebstahl vor (andere Delikte wie Veruntreuung § 133 bleiben unberührt). -/
 theorem ohne_gewahrsamsbruch_kein_diebstahl (d : DiebstahlSachverhalt)
     (h : d.gewahrsamsbruch = false) :
-    strafrahmenDiebstahl d = .straflos := by
-  simp [strafrahmenDiebstahl, h]
+    pruefeDiebstahl d = .keinDiebstahl := by
+  simp [pruefeDiebstahl, h]
 
 /-- Rechtsprechung (OGH RS0118720, `ECLI:AT:OGH0002:2004:RS0118720`): Zwei in einer Tat gestohlene
     Gegenstände zu je 3 000 € überschreiten zusammengerechnet die 5 000-€-Grenze (schwerer Diebstahl
@@ -304,9 +322,10 @@ theorem diebstahl_zusammenrechnung :
       { gewahrsamsbruch := true, bereicherungsvorsatz := true,
         sachenWerteCent := [300000, 300000], sonstigeQualifikation128 := false,
         einbruch := .keinEinbruch, entwendungMotivUndGeringerWert := false,
-        angehoerigerHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
+        naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+        bodenerzeugnisGeringerWert := false }
     gesamtWertCent d = 600000 ∧
-    strafrahmenDiebstahl d = .freiheitsstrafeMonate 0 36 := by
+    pruefeDiebstahl d = .strafbar (.freiheitsstrafeMonate 0 36) := by
   decide
 
 /-- Befund (§ 129 Abs 1 vs. Abs 2 und § 17): Einbruch in ein Kellerabteil oder Auto ist ein Vergehen
@@ -317,23 +336,50 @@ theorem kellereinbruch_vergehen_wohnungseinbruch_verbrechen :
       { gewahrsamsbruch := true, bereicherungsvorsatz := true,
         sachenWerteCent := [250000], sonstigeQualifikation128 := false,
         einbruch := .einfach, entwendungMotivUndGeringerWert := false,
-        angehoerigerHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
-    deliktsart true (strafrahmenDiebstahl basis) = .vergehen ∧
-    deliktsart true (strafrahmenDiebstahl { basis with einbruch := .wohnstaette }) = .verbrechen := by
+        naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+        bodenerzeugnisGeringerWert := false }
+    pruefeDiebstahl basis = .strafbar (.freiheitsstrafeMonate 0 36) ∧
+    deliktsart true (.freiheitsstrafeMonate 0 36) = .vergehen ∧
+    pruefeDiebstahl { basis with einbruch := .wohnstaette } = .strafbar (.freiheitsstrafeMonate 6 60) ∧
+    deliktsart true (.freiheitsstrafeMonate 6 60) = .verbrechen := by
   decide
 
-/-- Befund (§ 141 Abs 1 iVm § 129): Sobald ein Einbruch (auch nur das Aufbrechen einer
-    Sperrvorrichtung) hinzutritt, ist die Privilegierung als Entwendung (§ 141, bis 1 Monat bzw.
-    straflos bei Angehörigen) ausgeschlossen — es drohen mindestens bis zu 3 Jahre (§ 129 Abs 1). -/
+/-- Wortlaut von § 141 Abs 3 StGB: Bei Ehegatten, eingetragenen Partnern, Verwandten in gerader
+    Linie, Bruder oder Schwester ist Entwendung auch *ohne* Hausgemeinschaft straflos; bei anderen
+    Angehörigen ist Hausgemeinschaft erforderlich. -/
+theorem entwendung_angehoerige_abs3 :
+    let basis : DiebstahlSachverhalt :=
+      { gewahrsamsbruch := true, bereicherungsvorsatz := true,
+        sachenWerteCent := [2000], sonstigeQualifikation128 := false,
+        einbruch := .keinEinbruch, entwendungMotivUndGeringerWert := true,
+        naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+        bodenerzeugnisGeringerWert := false }
+    pruefeDiebstahl { basis with naherAngehoeriger := true } = .straflosNach141 ∧
+    pruefeDiebstahl { basis with andererAngehoerigerInHausgemeinschaft := true } = .straflosNach141 ∧
+    pruefeDiebstahl basis = .strafbar (.freiheitsstrafeMonate 0 1) := by
+  decide
+
+/-- Wortlaut von § 141 Abs 4 StGB: Die rechtswidrige Aneignung von Bodenerzeugnissen geringen
+    Wertes ist nach dem Gesetzestext ohne Einbruchsvorbehalt gerichtlich nicht strafbar. -/
+theorem bodenerzeugnisse_abs4_wortlaut (d : DiebstahlSachverhalt)
+    (hg : d.gewahrsamsbruch = true) (hb : d.bereicherungsvorsatz = true)
+    (hbo : d.bodenerzeugnisGeringerWert = true) :
+    pruefeDiebstahl d = .straflosNach141 := by
+  simp [pruefeDiebstahl, hg, hb, hbo]
+
+/-- Befund (§ 141 Abs 1 iVm § 129): Außerhalb von Abs 4 schließt ein Einbruch (§ 129) die
+    Entwendungsprivilegierung des § 141 Abs 1 und Abs 3 aus — es drohen mindestens bis zu 3 Jahre. -/
 theorem entwendung_ausgeschlossen_bei_einbruch (d : DiebstahlSachverhalt)
     (hg : d.gewahrsamsbruch = true) (hb : d.bereicherungsvorsatz = true)
-    (he : d.einbruch ≠ .keinEinbruch) :
-    strafrahmenDiebstahl d ≠ .straflos ∧ strafrahmenDiebstahl d ≠ .freiheitsstrafeMonate 0 1 := by
+    (hbo : d.bodenerzeugnisGeringerWert = false) (he : d.einbruch ≠ .keinEinbruch) :
+    pruefeDiebstahl d ≠ .keinDiebstahl ∧
+    pruefeDiebstahl d ≠ .straflosNach141 ∧
+    pruefeDiebstahl d ≠ .strafbar (.freiheitsstrafeMonate 0 1) := by
   cases h : d.einbruch
   · exact absurd h he
-  · simp [strafrahmenDiebstahl, hg, hb, h]; split <;> decide
-  · simp [strafrahmenDiebstahl, hg, hb, h]; split <;> decide
-  · simp [strafrahmenDiebstahl, hg, hb, h]; split <;> decide
+  · simp [pruefeDiebstahl, hg, hb, hbo, h]; split <;> decide
+  · simp [pruefeDiebstahl, hg, hb, hbo, h]; split <;> decide
+  · simp [pruefeDiebstahl, hg, hb, hbo, h]; split <;> decide
 
 /-- § 142 StGB: Raub (Abs 1: 1 bis 10 Jahre; Abs 2 minder schwerer Raub: 6 Monate bis 5 Jahre). -/
 def strafrahmenRaub (minderSchwerAbs2 : Bool) : Strafdrohung :=
@@ -367,9 +413,9 @@ theorem wertgrenzen_symmetrie :
     strafrahmenBetrug 500000 false = .freiheitsstrafeMonate 0 6 ∧
     strafrahmenBetrug 500001 false = .freiheitsstrafeMonate 0 36 ∧
     deliktsart true (strafrahmenBetrug 30000001 false) = .verbrechen ∧
-    verjaehrungsfrist false (strafrahmenBetrug 500000 false) = .jahre 1 ∧
-    verjaehrungsfrist false (strafrahmenBetrug 500001 false) = .jahre 5 ∧
-    verjaehrungsfrist false (strafrahmenBetrug 30000001 false) = .jahre 10 := by
+    verjaehrungsfrist false (strafrahmenBetrug 500000 false) = some (.jahre 1) ∧
+    verjaehrungsfrist false (strafrahmenBetrug 500001 false) = some (.jahre 5) ∧
+    verjaehrungsfrist false (strafrahmenBetrug 30000001 false) = some (.jahre 10) := by
   decide
 
 end AustrianLawLean.StGB.Delikte

@@ -208,10 +208,12 @@ inductive Mangel
   | fehltMietzins
   /-- Vertragsdauer fehlt. -/
   | fehltDauer
-  /-- § 29 Abs 1 Z 3 lit a MRG, OGH RS0112243: Befristung nicht schriftlich vereinbart (gilt unbefristet). -/
+  /-- § 29 Abs 1 Z 3 lit a MRG, OGH RS0112243: Befristung unwirksam (nicht schriftlich vereinbart);
+      der Mietvertrag bleibt gültig und gilt nach § 29 Abs 3 lit a als unbefristet. -/
   | befristungNichtSchriftlich
-  /-- § 29 Abs 1 Z 3 lit b MRG (Fassung seit 1.1.2026): Mindestbefristungsdauer unterschritten
-      (60 Monate bei Unternehmer-Vermieter, 36 Monate bei privatem Vermieter; gilt unbefristet). -/
+  /-- § 29 Abs 1 Z 3 lit b MRG (Fassung seit 1.1.2026): Befristung unwirksam (Mindestdauer von
+      60 Monaten bei Unternehmer-Vermieter bzw. 36 Monaten bei Privatvermieter unterschritten);
+      der Mietvertrag bleibt gültig und gilt nach § 29 Abs 3 lit a als unbefristet. -/
   | befristungZuKurz
   /-- § 29 Abs 2 MRG: Unverzichtbares Mieterkündigungsrecht bei Befristung (nach 1 Jahr mit 3 Monaten
       Frist) unzulässig eingeschränkt. -/

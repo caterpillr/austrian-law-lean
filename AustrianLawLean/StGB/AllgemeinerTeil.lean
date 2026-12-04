@@ -65,11 +65,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   stets nur das schonendste verfügbare Mittel zur sofortigen und endgültigen Abwehr des Angriffs.
 * **OGH RS0089266** (`ECLI:AT:OGH0002:1993:RS0089266`): Notwehrüberschreitung aus asthenischem Affekt
   (§ 3 Abs 2 StGB) schließt jedenfalls die Vorsatzstrafbarkeit aus; sie führt zur Straflosigkeit,
-  soweit kein entsprechendes Fahrlässigkeitsdelikt eingreift (`asthenischer_exzess_nie_vorsaetzlich`,
+  soweit kein entsprechendes Fahrlässigkeitsdelikt eingreift (`asthenischer_exzess_nie_notwehr_versagt`,
   `asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos`).
 * **OGH RS0089390** (`ECLI:AT:OGH0002:1983:RS0089390`): Notwehrüberschreitung aus sthenischen Affekten
-  (Wut, Zorn, Rache) macht den Täter für sein vorsätzliches Handeln verantwortlich
-  (`sthenischer_exzess_bleibt_vorsaetzlich`).
+  (Wut, Zorn, Rache) fällt nicht unter § 3 Abs 2 StGB (`sthenischer_exzess_greift_nicht`).
 * **OGH RS0089877** (`ECLI:AT:OGH0002:1975:RS0089877`) und **OGH RS0090216**
   (`ECLI:AT:OGH0002:1976:RS0090216`): Freiwilliger Rücktritt (§ 16 StGB) liegt vor, wenn der Täter sich
   sagt, er *könnte* die Tat planmäßig vollenden, aber er *wolle* nicht — nicht bei Aufgabe wegen
@@ -139,56 +138,58 @@ inductive Verjaehrung where
   | jahre (n : Nat)
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 1 und 3 StGB: Verjährungsfrist einer strafbaren Handlung. -/
-def verjaehrungsfrist (abschnitt25 : Bool) (s : Strafdrohung) : Verjaehrung :=
-  if abschnitt25 then .unverjaehrbar
-  else match s with
-    | .lebenslang => .unverjaehrbar
-    | .freiheitsstrafeMonate minM maxM =>
-      if 120 ≤ minM && maxM = 240 then .unverjaehrbar
-      else if 120 < maxM then .jahre 20
-      else if 60 < maxM then .jahre 10
-      else if 12 < maxM then .jahre 5
-      else if 6 < maxM then .jahre 3
-      else .jahre 1
-    | .nurGeldstrafe => .jahre 1
-    | .straflos => .jahre 0
+/-- § 57 Abs 1 und 3 StGB: Verjährungsfrist einer strafbaren Handlung (`none`, wenn gar keine
+    Strafdrohung besteht). -/
+def verjaehrungsfrist (abschnitt25 : Bool) (s : Strafdrohung) : Option Verjaehrung :=
+  match s with
+  | .straflos => none
+  | .nurGeldstrafe => some (if abschnitt25 then .unverjaehrbar else .jahre 1)
+  | .lebenslang => some .unverjaehrbar
+  | .freiheitsstrafeMonate minM maxM =>
+    if abschnitt25 || (120 ≤ minM && maxM = 240) then some .unverjaehrbar
+    else if 120 < maxM then some (.jahre 20)
+    else if 60 < maxM then some (.jahre 10)
+    else if 12 < maxM then some (.jahre 5)
+    else if 6 < maxM then some (.jahre 3)
+    else some (.jahre 1)
 
 /-- Befund zu §§ 17 und 57 StGB: Jedes Verbrechen ist entweder unverjährbar oder hat eine
     Verjährungsfrist von mindestens 5 Jahren. -/
 theorem verbrechen_verjaehrung_mindestens_5_jahre (vorsaetzlich abschnitt25 : Bool)
     (s : Strafdrohung) (hv : deliktsart vorsaetzlich s = .verbrechen) :
     match verjaehrungsfrist abschnitt25 s with
-    | .unverjaehrbar => True
-    | .jahre n => 5 ≤ n := by
+    | some .unverjaehrbar => True
+    | some (.jahre n) => 5 ≤ n
+    | none => False := by
   cases vorsaetzlich
   · simp [deliktsart] at hv
-  · cases abschnitt25
-    · cases s with
-      | straflos => simp [deliktsart] at hv
-      | nurGeldstrafe => simp [deliktsart] at hv
-      | lebenslang => simp [verjaehrungsfrist]
-      | freiheitsstrafeMonate minM maxM =>
-        simp only [deliktsart, Bool.not_true, Bool.false_eq_true, ite_false] at hv
-        have hgt : 36 < maxM := by
-          by_cases h : 36 < maxM
-          · exact h
-          · simp [h] at hv
-        by_cases h1 : 120 ≤ minM ∧ maxM = 240
-        · simp [verjaehrungsfrist, h1]
-        · by_cases h2 : 120 < maxM
-          · simp [verjaehrungsfrist, h1, h2]
-          · by_cases h3 : 60 < maxM
-            · simp [verjaehrungsfrist, h1, h2, h3]
-            · have h4 : 12 < maxM := by omega
-              simp [verjaehrungsfrist, h1, h2, h3, h4]
-    · simp [verjaehrungsfrist]
+  · cases s with
+    | straflos => simp [deliktsart] at hv
+    | nurGeldstrafe => simp [deliktsart] at hv
+    | lebenslang => simp [verjaehrungsfrist]
+    | freiheitsstrafeMonate minM maxM =>
+      simp only [deliktsart, Bool.not_true, Bool.false_eq_true, ite_false] at hv
+      have hgt : 36 < maxM := by
+        by_cases h : 36 < maxM
+        · exact h
+        · simp [h] at hv
+      by_cases h1 : abschnitt25 = true ∨ (120 ≤ minM ∧ maxM = 240)
+      · rcases h1 with h1 | h1 <;> simp [verjaehrungsfrist, h1]
+      · have hab : abschnitt25 = false := by
+          cases h : abschnitt25 <;> simp_all
+        have h1020 : ¬ (120 ≤ minM ∧ maxM = 240) := fun hx => h1 (Or.inr hx)
+        by_cases h2 : 120 < maxM
+        · simp [verjaehrungsfrist, hab, h1020, h2]
+        · by_cases h3 : 60 < maxM
+          · simp [verjaehrungsfrist, hab, h1020, h2, h3]
+          · have h4 : 12 < maxM := by omega
+            simp [verjaehrungsfrist, hab, h1020, h2, h3, h4]
 
 /-- Auch ein Vergehen (z. B. Freiheitsstrafe bis 3 Jahre = 36 Monate) kann eine 5-jährige
     Verjährungsfrist haben (§ 57 Abs 3: > 1 Jahr bis ≤ 5 Jahre). -/
 theorem vergehen_kann_5_jahre_verjaehren :
     deliktsart true (.freiheitsstrafeMonate 0 36) = .vergehen ∧
-    verjaehrungsfrist false (.freiheitsstrafeMonate 0 36) = .jahre 5 := by
+    verjaehrungsfrist false (.freiheitsstrafeMonate 0 36) = some (.jahre 5) := by
   decide
 
 /-! ## Notwehr und Notwehrexzess (§ 3 StGB) -/
@@ -235,48 +236,52 @@ structure NotwehrLage where
   ueberschreitungFahrlaessig : Bool
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Notwehrprüfung (§ 3 StGB). -/
+/-- Ergebnis der Notwehrprüfung (§ 3 StGB). Das Ergebnis sagt ausschließlich, ob § 3 StGB
+    rechtfertigt oder entschuldigt — nicht, ob ohne § 3 tatsächlich ein strafbarer Tatbestand
+    erfüllt ist. -/
 inductive NotwehrErgebnis where
   /-- § 3 Abs 1: gerechtfertigt (nicht rechtswidrig). -/
   | gerechtfertigt
   /-- § 3 Abs 2: entschuldigter / strafloser asthenischer Notwehrexzess. -/
   | straflosExzess
-  /-- § 3 Abs 2: fahrlässiger asthenischer Exzess bei strafbarem Fahrlässigkeitsdelikt. -/
-  | strafbarFahrlaessig
-  /-- Keine Rechtfertigung und kein privilegierter Exzess → Vorsatzstrafbarkeit bleibt. -/
-  | strafbarVorsaetzlich
+  /-- § 3 Abs 2: Vorsatzstrafbarkeit entfällt; nur ein entsprechendes Fahrlässigkeitsdelikt ist
+      zu prüfen (dort können z. B. noch Strafausschließungsgründe wie § 88 Abs 2 greifen). -/
+  | exzessNurFahrlaessigPruefen
+  /-- § 3 StGB greift nicht (keine Rechtfertigung und kein privilegierter Exzess); die
+      Strafbarkeit richtet sich nach dem jeweiligen Delikt. -/
+  | notwehrGreiftNicht
   deriving DecidableEq, Repr
 
 /-- Prüfung einer Notwehrlage nach § 3 Abs 1 und Abs 2 StGB (inkl. § 7 Abs 1: ob die fahrlässige
     Begehung mit Strafe bedroht ist). -/
 def pruefeNotwehr (l : NotwehrLage) (fahrlaessigStrafbar : Bool) : NotwehrErgebnis :=
   if !(istNotwehrfaehig l.rechtsgut && l.angriffGegenwaertigOderUnmittelbar && l.angriffRechtswidrig) then
-    .strafbarVorsaetzlich
+    .notwehrGreiftNicht
   else if l.verteidigungNotwendig && !l.offensichtlichUnangemessen then
     .gerechtfertigt
   else if l.affekt == .asthenisch then
     if l.ueberschreitungFahrlaessig && fahrlaessigStrafbar then
-      .strafbarFahrlaessig
+      .exzessNurFahrlaessigPruefen
     else
       .straflosExzess
   else
-    .strafbarVorsaetzlich
+    .notwehrGreiftNicht
 
-/-- Befund zu § 3 Abs 1 StGB: Ein Angriff auf ein nicht aufgezähltes Rechtsgut (z. B. bloße Ehre)
-    rechtfertigt niemals Notwehr. -/
+/-- Befund zu § 3 Abs 1 StGB: Bei einem Angriff auf ein nicht aufgezähltes Rechtsgut (z. B. bloße
+    Ehre) greift § 3 StGB niemals. -/
 theorem ehre_nicht_notwehrfaehig (l : NotwehrLage) (f : Bool) (h : l.rechtsgut = .sonstiges) :
-    pruefeNotwehr l f = .strafbarVorsaetzlich := by
+    pruefeNotwehr l f = .notwehrGreiftNicht := by
   simp [pruefeNotwehr, h, istNotwehrfaehig]
 
 /-- Rechtsprechung (OGH RS0089266, `ECLI:AT:OGH0002:1993:RS0089266`): Bei bestehender Notwehrlage
-    schließt ein asthenischer Affekt (Bestürzung, Furcht, Schrecken) die Vorsatzstrafbarkeit
-    ausnahmslos aus. -/
-theorem asthenischer_exzess_nie_vorsaetzlich (l : NotwehrLage) (f : Bool)
+    schließt ein asthenischer Affekt (Bestürzung, Furcht, Schrecken) aus, dass § 3 versagt — die
+    Vorsatzstrafbarkeit entfällt ausnahmslos. -/
+theorem asthenischer_exzess_nie_notwehr_versagt (l : NotwehrLage) (f : Bool)
     (hlage : istNotwehrfaehig l.rechtsgut = true ∧
              l.angriffGegenwaertigOderUnmittelbar = true ∧
              l.angriffRechtswidrig = true)
     (haff : l.affekt = .asthenisch) :
-    pruefeNotwehr l f ≠ .strafbarVorsaetzlich := by
+    pruefeNotwehr l f ≠ .notwehrGreiftNicht := by
   rcases hlage with ⟨h1, h2, h3⟩
   unfold pruefeNotwehr
   simp only [h1, h2, h3, Bool.and_self, Bool.not_true, Bool.false_eq_true, ite_false, haff,
@@ -304,11 +309,11 @@ theorem asthenischer_exzess_ohne_fahrlaessigkeitsdelikt_straflos (l : NotwehrLag
   simp [hnot]
 
 /-- Rechtsprechung (OGH RS0089390, `ECLI:AT:OGH0002:1983:RS0089390`): Überschreitet der Angegriffene
-    die Notwehr aus sthenischem Affekt (Wut, Zorn), bleibt er für vorsätzliches Handeln strafbar. -/
-theorem sthenischer_exzess_bleibt_vorsaetzlich (l : NotwehrLage) (f : Bool)
+    die Notwehr aus sthenischem Affekt (Wut, Zorn), greift § 3 StGB nicht. -/
+theorem sthenischer_exzess_greift_nicht (l : NotwehrLage) (f : Bool)
     (hexzess : !(l.verteidigungNotwendig && !l.offensichtlichUnangemessen) = true)
     (haff : l.affekt = .sthenisch) :
-    pruefeNotwehr l f = .strafbarVorsaetzlich := by
+    pruefeNotwehr l f = .notwehrGreiftNicht := by
   unfold pruefeNotwehr
   have hnot : (l.verteidigungNotwendig && !l.offensichtlichUnangemessen) = false := by
     cases h : (l.verteidigungNotwendig && !l.offensichtlichUnangemessen) <;> simp_all

@@ -36,6 +36,13 @@ Teilzahlen. (5) Als Wahlzahl gilt bei 183 zu vergebenden Mandaten die hundertdre
 nach dieser Berechnung zwei oder mehrere Parteien auf ein Mandat den gleichen Anspruch haben,
 entscheidet das Los.“
 
+§ 107 Abs 7 und 8 NRWO 1992: „(7) Unterschreitet die so für eine Partei ermittelte Gesamtmandatszahl
+die Summe der dieser Partei im ersten und im zweiten Ermittlungsverfahren zugefallenen Mandate, ist so
+vorzugehen, als hätte diese Partei keinen Bundeswahlvorschlag eingebracht, und der Ermittlungsvorgang
+nach den Abs. 3 bis 6 zu wiederholen. (8) Übersteigt die so für eine Partei ermittelte Gesamtmandatszahl
+die Summe der dieser Partei im ersten und im zweiten Ermittlungsverfahren zugefallenen Mandate, so erhält
+sie soviele weitere Mandate zugewiesen, wie dieser Differenz entspricht.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -52,15 +59,21 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   vergebenen Mandate ist daher stets *echt kleiner* als die zu vergebenden Mandate des Landes — kein
   Landeswahlkreis kann je im 1. und 2. Verfahren vollständig ausgeschöpft werden.
 * **Nicht-Monotonie im 1. und 2. Verfahren (`wahlzahl_nicht_monoton`):** Bekommt eine Partei eine
-  zusätzliche Stimme, kann die Wahlzahl `S / M + 1` um 1 springen, sodass die Partei im
-  Landeswahlkreis *weniger* Mandate erhält (etwa bei 10 Mandaten: mit 18 von 19 Stimmen 9 Mandate,
-  mit 19 von 20 Stimmen nur 6 Mandate). Das **erste Grundmandat** für die Sperrklausel kann sie durch
-  eigene Zusatzstimmen hingegen nie verlieren (`grundmandat_monoton`).
-* **Im 3. Ermittlungsverfahren (D'Hondt) gilt volle Monotonie und exakte Summe:** Die nach § 107
-  Abs 4–6 verteilten Sitze summieren sich immer exakt auf die zu vergebende Zahl, also auf **183**
-  (`dhondt_summe`, `bundesMandate_summe_183`). Und mehr Stimmen für eine Partei bringen ihr im
-  D'Hondt-Verfahren **niemals** weniger Mandate (`dhondt_monoton`) — bewiesen für alle
-  Stimmenverteilungen und Sitzzahlen, rein ganzzahlig ohne Rundungsfehler.
+  zusätzliche Stimme, kann die Wahlzahl `S / M + 1` um 1 springen, sodass die Partei *in diesem
+  Landeswahlkreis* weniger Mandate erhält (etwa bei 10 Mandaten: mit 18 von 19 Stimmen 9 Mandate,
+  mit 19 von 20 Stimmen nur 6 Mandate). Die **Gesamtzahl** der Mandate einer Partei bestimmt im
+  Normalfall aber das 3. Ermittlungsverfahren (§ 107 Abs 8: Zuweisung der Differenz; nur im
+  Überhangfall des Abs 7 wird neu gerechnet); das 1. und 2. Verfahren entscheiden daher meist nur,
+  aus welchen Wahlkreisen die Mandate kommen. Das **erste Grundmandat** für die Sperrklausel kann
+  eine Partei durch eigene Zusatzstimmen nie verlieren (`grundmandat_monoton`).
+* **Gleichwertigkeit von Wahlzahl-Text (§ 107 Abs 4–6) und schrittweisem D'Hondt, exakte Summe 183
+  und volle Monotonie:** Das Gesetz definiert D'Hondt über die `k`-größte Teilzahl (`w = wZ / wN`,
+  § 107 Abs 4–5) und Division `⌊s_i / w⌋` (§ 107 Abs 6). `dhondt_aequivalent_wahlzahl` beweist für
+  alle Stimmenverteilungen ohne Gleichstand auf der Wahlzahl, dass diese Gesetzesformel für jede
+  Partei exakt dieselbe Mandatszahl liefert wie das schrittweise Verfahren `dhondt`. Erst daraus
+  folgt als echte Aussage über § 107 Abs 6, dass sich die nach der Wahlzahlformel verteilten Mandate
+  immer auf exakt **183** summieren (`wahlzahl_gesetz_summe_183`), und dass mehr Stimmen im
+  3. Verfahren **niemals** weniger Mandate bringen (`dhondt_monoton`).
 * **Verweis zum B-VG:** Die Konstante `mitglieder := 183` aus § 1 Abs 1 NRWO steht nun hier;
   `BVG.Verfassungsgesetz` importiert sie von hier.
 
@@ -503,8 +516,129 @@ def beispielStimmen : Nat → Nat
   | 4 => 402109
   | _ => 0
 
-theorem beispiel_183_mandate :
-    summe 5 (dhondt 5 mitglieder beispielStimmen) = 183 :=
-  bundesMandate_summe_183 5 (by decide) beispielStimmen
+/-! ## Gesetzesformulierung des § 107 Abs 4 bis 6 NRWO (Wahlzahl) und Gleichwertigkeit -/
+
+/-- § 107 Abs 6 NRWO (Gesetzesformulierung): Jede Partei erhält so viele Mandate, wie die rationale
+    Wahlzahl `w = wZaehler / wNenner` in ihrer Parteisumme enthalten ist — rein ganzzahlig exakt
+    `⌊stimmen i / (wZaehler / wNenner)⌋ = (stimmen i * wNenner) / wZaehler`. -/
+def mandateNachWahlzahl (stimmen : Nat → Nat) (wZaehler wNenner : Nat) (i : Nat) : Nat :=
+  (stimmen i * wNenner) / wZaehler
+
+/-- Die `k`-größte Teilzahl im D'Hondt-Schema (§ 107 Abs 4–5 NRWO) als rationales Paar
+    `(Zähler, Nenner)` für `k = k' + 1`: genau der Quotient, der das letzte (`k`-te) Mandat gewinnt. -/
+def wahlzahlDhondt (n k' : Nat) (stimmen : Nat → Nat) : Nat × Nat :=
+  let w := besterIndex n stimmen (dhondt n k' stimmen)
+  (stimmen w, dhondt n k' stimmen w + 1)
+
+/-- Hauptsatz 3 (Gleichwertigkeit von Gesetzestext § 107 Abs 4–6 und schrittweisem D'Hondt):
+    Gibt es bei der `k`-größten Teilzahl `(wZ, wN)` (`k = k' + 1`, `0 < wZ`) keinen Gleichstand
+    (kein Losentscheid nach § 107 Abs 6 Satz 2 nötig), liefert die wörtliche Divisionsformel des
+    Gesetzes `mandateNachWahlzahl` für **jede** Partei `i < n` exakt dieselbe Mandatszahl wie das
+    schrittweise Verfahren `dhondt n (k' + 1) stimmen`. -/
+theorem dhondt_aequivalent_wahlzahl (n k' : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
+    (hwZ : 0 < (wahlzahlDhondt n k' stimmen).1)
+    (hKeinGleichstand : ∀ i, i < n → i ≠ besterIndex n stimmen (dhondt n k' stimmen) →
+      stimmen i * (wahlzahlDhondt n k' stimmen).2 ≠
+        (wahlzahlDhondt n k' stimmen).1 * (dhondt n (k' + 1) stimmen i + 1)) :
+    ∀ i, i < n →
+      mandateNachWahlzahl stimmen (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 i =
+        dhondt n (k' + 1) stimmen i := by
+  intro i hi
+  unfold mandateNachWahlzahl
+  unfold wahlzahlDhondt at hwZ hKeinGleichstand ⊢
+  dsimp only at hwZ hKeinGleichstand ⊢
+  by_cases hiw : i = besterIndex n stimmen (dhondt n k' stimmen)
+  · have hm : dhondt n (k' + 1) stimmen i = dhondt n k' stimmen i + 1 := by simp [dhondt, hiw]
+    rw [hm, hiw]
+    exact Nat.mul_div_right _ hwZ
+  · have hm : dhondt n (k' + 1) stimmen i = dhondt n k' stimmen i := by simp [dhondt, hiw]
+    -- Obere Schranke: Im (k'+1)-ten Schritt schlägt w den nächsten Quotienten (i, m i + 1).
+    have hmax := besterIndex_max hn stimmen (dhondt n k' stimmen) i hi hiw
+    simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hmax
+    have hneq := hKeinGleichstand i hi hiw
+    rw [hm] at hneq
+    have hlt : stimmen i * (dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1) <
+        stimmen (besterIndex n stimmen (dhondt n k' stimmen)) * (dhondt n k' stimmen i + 1) := by
+      rcases hmax with h | ⟨heq, _⟩
+      · exact h
+      · exact absurd heq.symm hneq
+    have hupper :
+        stimmen i * (dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1) /
+          stimmen (besterIndex n stimmen (dhondt n k' stimmen)) < dhondt n k' stimmen i + 1 := by
+      apply (Nat.div_lt_iff_lt_mul hwZ).mpr
+      rw [Nat.mul_comm (dhondt n k' stimmen i + 1) _]
+      exact hlt
+    -- Untere Schranke: Hat i mindestens 1 Mandat, hat es seinen m_i-ten Sitz vor w's nächstem gewonnen.
+    have hlower :
+        dhondt n k' stimmen i ≤
+          stimmen i * (dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1) /
+            stimmen (besterIndex n stimmen (dhondt n k' stimmen)) := by
+      by_cases h0 : dhondt n k' stimmen i = 0
+      · rw [h0]; exact Nat.zero_le _
+      · have hpos : 0 < dhondt n k' stimmen i := by omega
+        have hwlt : besterIndex n stimmen (dhondt n k' stimmen) < n := besterIndex_lt hn _ _
+        have hwin := dhondt_gewinner_schlaegt_nichtgewonnen n k' hn stimmen hwlt hiw hpos
+        simp only [besser, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hwin
+        have hle :
+            stimmen (besterIndex n stimmen (dhondt n k' stimmen)) * dhondt n k' stimmen i ≤
+              stimmen i * (dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1) := by
+          rcases hwin with h | ⟨heq, _⟩ <;> omega
+        apply (Nat.le_div_iff_mul_le hwZ).mpr
+        rw [Nat.mul_comm (dhondt n k' stimmen i) _]
+        exact hle
+    rw [hm]
+    omega
+
+/-- Folgerung für den Gesetzestext (§ 107 Abs 6 NRWO): Ohne Gleichstand auf der Wahlzahl summieren
+    sich die wörtlich nach der Wahlzahlformel `⌊s_i / w⌋` berechneten Mandate exakt auf `k' + 1`
+    (insbesondere für `k' = 182` auf 183 Mandate). -/
+theorem wahlzahl_gesetz_summe (n k' : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
+    (hwZ : 0 < (wahlzahlDhondt n k' stimmen).1)
+    (hKeinGleichstand : ∀ i, i < n → i ≠ besterIndex n stimmen (dhondt n k' stimmen) →
+      stimmen i * (wahlzahlDhondt n k' stimmen).2 ≠
+        (wahlzahlDhondt n k' stimmen).1 * (dhondt n (k' + 1) stimmen i + 1)) :
+    summe n (mandateNachWahlzahl stimmen (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2) =
+      k' + 1 := by
+  have heq := dhondt_aequivalent_wahlzahl n k' hn stimmen hwZ hKeinGleichstand
+  have hsum : ∀ r, r ≤ n →
+      summe r (mandateNachWahlzahl stimmen (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2) =
+        summe r (dhondt n (k' + 1) stimmen) := by
+    intro r hr
+    induction r with
+    | zero => rfl
+    | succ r' ih =>
+      simp only [summe, ih (by omega), heq r' (by omega)]
+  rw [hsum n (Nat.le_refl n)]
+  exact dhondt_summe n (k' + 1) hn stimmen
+
+/-- Insbesondere für die 183 Mandate des Nationalrates (`k' = 182`, `k' + 1 = 183`): Ohne Gleichstand
+    auf der 183.-größten Teilzahl summieren sich die wörtlich nach § 107 Abs 6 berechneten Mandate
+    immer exakt auf 183. -/
+theorem wahlzahl_gesetz_summe_183 (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
+    (hwZ : 0 < (wahlzahlDhondt n 182 stimmen).1)
+    (hKeinGleichstand : ∀ i, i < n → i ≠ besterIndex n stimmen (dhondt n 182 stimmen) →
+      stimmen i * (wahlzahlDhondt n 182 stimmen).2 ≠
+        (wahlzahlDhondt n 182 stimmen).1 * (dhondt n 183 stimmen i + 1)) :
+    summe n (mandateNachWahlzahl stimmen (wahlzahlDhondt n 182 stimmen).1
+      (wahlzahlDhondt n 182 stimmen).2) = 183 :=
+  wahlzahl_gesetz_summe n 182 hn stimmen hwZ hKeinGleichstand
+
+/-- Kleines Rechenbeispiel (3 Parteien mit 100, 70 und 41 Stimmen, 5 Mandate) für den direkten
+    `decide`-Vergleich zwischen schrittweisem D'Hondt und der Wahlzahl-Division nach § 107 Abs 6:
+    Teilzahlen 100, 70, 50, 41, 35 → Wahlzahl 35 (Partei 1, Divisor 2); Mandate 2, 2, 1 (Summe 5). -/
+def kleinStimmen : Nat → Nat
+  | 0 => 100
+  | 1 => 70
+  | 2 => 41
+  | _ => 0
+
+theorem beispiel_wahlzahl_und_dhondt :
+    summe 5 (dhondt 5 mitglieder beispielStimmen) = 183 ∧
+    (let w := wahlzahlDhondt 3 4 kleinStimmen
+     summe 3 (mandateNachWahlzahl kleinStimmen w.1 w.2) = 5 ∧
+     mandateNachWahlzahl kleinStimmen w.1 w.2 0 = dhondt 3 5 kleinStimmen 0 ∧
+     mandateNachWahlzahl kleinStimmen w.1 w.2 1 = dhondt 3 5 kleinStimmen 1 ∧
+     mandateNachWahlzahl kleinStimmen w.1 w.2 2 = dhondt 3 5 kleinStimmen 2) :=
+  ⟨bundesMandate_summe_183 5 (by decide) beispielStimmen, by decide⟩
 
 end AustrianLawLean.NRWO.Mandatsverteilung

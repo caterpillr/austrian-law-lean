@@ -15,10 +15,10 @@ Gegenbeispielen mit verbreiteten unzulässigen Shop-Klauseln.
 * **§ 2 Rückzahlung & Rücksendung (§§ 14, 15 FAGG):** Rückzahlung binnen 14 Tagen mit demselben
   Zahlungsmittel (inkl. Standardversandkosten), keine Bearbeitungsgebühr, kein Zwang zur
   ungeöffneten Originalverpackung; klare Information über Rücksendekosten.
-* **§ 3 Gewährleistung & Recht auf Reparatur (§§ 3, 10, 11, 12 VGG, § 9 KSchG):** 2 Jahre gesetzliche
-  Gewährleistung (1 Jahr Beweislastumkehr), freie Wahl zwischen Verbesserung und Austausch sowie
-  ausdrücklicher Hinweis, dass eine Verbesserung die Gewährleistungsfrist einmalig um ein Jahr auf
-  3 Jahre verlängert (§ 10 Abs 2a, § 12 Abs 2a VGG).
+* **§ 3 Gewährleistung (§§ 3, 10, 11, 12 VGG, § 9 KSchG):** 2 Jahre gesetzliche Gewährleistung
+  (1 Jahr Beweislastumkehr), freie Wahl zwischen Verbesserung und Austausch; im konkreten
+  Mangelfall informiert der Shop vor Abhilfe zusätzlich über Wahlrecht und die einmalige
+  1-Jahres-Verlängerung bei Verbesserung (§ 10 Abs 2a, § 12 Abs 2a VGG).
 
 ## Verwendete Normen
 
@@ -45,7 +45,6 @@ open FAGG.Verbraucherkauf
 def musterAGB : OnlineShopAGB where
   hatRuecktrittsbelehrung := true
   regeltRuecksendekosten := true
-  informiertUeberReparaturVerlaengerung := true
   ruecktrittsfristTage := 14
   rueckzahlungsfristTage := 14
   erstattungNurAlsGutschein := false
@@ -80,7 +79,8 @@ theorem gegenbeispiel_gutschein_und_gebuehr :
 
 /-- Gegenbeispiel 2 (Fehlende Rücktrittsbelehrung): Fällt in Stufe 1 durch — und verlängert die
     Rücktrittsfrist des Kunden von 14 auf 379 Tage (12 Monate + 14 Tage), bei gleichzeitigem
-    Wegfall von Rücksendekosten und Wertersatzhaftung (§§ 12 Abs 1, 15 Abs 2 und 4 FAGG). -/
+    Wegfall jeder Wertersatzhaftung (§§ 12 Abs 1 und 15 Abs 4 Satz 2 FAGG). Die Rücksendekosten
+    (§ 15 Abs 2) entfallen erst, wenn auch die Kosteninformation (§ 4 Abs 1 Z 9) fehlt. -/
 def entwurfOhneBelehrung : OnlineShopAGB :=
   { musterAGB with hatRuecktrittsbelehrung := false }
 
@@ -116,15 +116,18 @@ theorem gegenbeispiel_produktinfo_ausschluss :
     zulaessig entwurfProduktinfoAusschluss = false := by
   decide
 
-/-- Gegenbeispiel 5 (Veraltete AGB ohne Hinweis auf das „Recht auf Reparatur“ 2026):
-    Fehlt der Hinweis nach § 12 Abs 2a VGG auf die 1-Jahres-Verlängerung bei Verbesserung
-    (§ 10 Abs 2a VGG), scheitern die AGB bereits an Stufe 1. -/
-def entwurfOhneReparaturHinweis : OnlineShopAGB :=
-  { musterAGB with informiertUeberReparaturVerlaengerung := false }
+/-- Gegenbeispiel 5 (Fehlende Rücksendekosten-Information & 30 Tage Rückzahlungsfrist):
+    Verstößt gegen § 4 Abs 1 Z 9 / § 15 Abs 2 FAGG (Stufe 1) und gegen die 14-Tage-Rückzahlungsfrist
+    des § 14 Abs 1 FAGG (Stufe 2). -/
+def entwurfOhneKosteninfoUndSpaeteRueckzahlung : OnlineShopAGB :=
+  { musterAGB with
+    regeltRuecksendekosten := false,
+    rueckzahlungsfristTage := 30 }
 
-theorem gegenbeispiel_ohne_reparaturhinweis :
-    fehlendePflichtinhalte entwurfOhneReparaturHinweis = [.fehltHinweisReparaturVerlaengerung] ∧
-    zulaessig entwurfOhneReparaturHinweis = false := by
+theorem gegenbeispiel_ohne_kosteninfo_und_spaete_rueckzahlung :
+    fehlendePflichtinhalte entwurfOhneKosteninfoUndSpaeteRueckzahlung = [.fehltRuecksendekostenRegelung] ∧
+    rechtsverstoesse entwurfOhneKosteninfoUndSpaeteRueckzahlung = [.rueckzahlungsfristZuLang] ∧
+    zulaessig entwurfOhneKosteninfoUndSpaeteRueckzahlung = false := by
   decide
 
 end AustrianLawLean.Pruefungen.OnlineShopAGB

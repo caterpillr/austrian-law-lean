@@ -757,6 +757,17 @@
       ]
     },
     {
+      "kurz": "TJG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000174",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "LTI40054375",
+      "dateien": [
+        "AustrianLawLean/TJG/Querschnitt.lean"
+      ]
+    },
+    {
       "kurz": "Vbg. KJG",
       "land": "Vorarlberg",
       "gesetzesnummer": "20000423",
@@ -1922,7 +1933,7 @@
         "§ 17": "offen",
         "§ 18": "modelliert: ohne alkoholische Zubereitungen",
         "§ 18a": "modelliert",
-        "§ 18b": "offen",
+        "§ 18b": "modelliert",
         "§ 18c": "offen",
         "§ 19": "offen",
         "§ 20": "offen",

@@ -83,26 +83,46 @@ prüfbar und aussagekräftig** ist:
    * Geld in ganzen Cent (`Int`/`Nat`), Quoten als `Rat` oder ganzzahlige Kreuzmultiplikation.
    * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden.
    * Gesetzesverweise sind Lean-Imports.
+   * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
+     oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.
+     schrittweises D'Hondt statt Wahlzahl-Division, Einschleifen, vereinfachte Fristen), braucht es
+     einen Äquivalenzsatz oder `decide`-Beispiele, die beide Formulierungen vergleichen.
+   * **Ehrliche Ergebnistypen:** „nicht geregelt“, „nicht modelliert“ oder „Tatbestand nicht erfüllt“
+     darf **niemals** als „erlaubt“ (`true`) oder „straflos“ ausgegeben werden. Stattdessen eigene
+     Konstruktoren (z. B. `.notwehrGreiftNicht`, `.keinDiebstahl`) oder `Option` (`none` = „weiß das
+     Modell nicht“) verwenden.
+   * **Rechtsprechung vs. Gesetzessatz:** Ein Satz heißt nur dann **Rechtsprechungssatz**, wenn er
+     über den bloßen Gesetzestext hinausgeht (Auslegung, Schranke, Verknüpfung). Urteile, die den
+     Gesetzeswortlaut bloß bestätigen, gehören als Quelle in den Dateikopf, nicht als
+     „Rechtsprechungssatz“.
+   * **Befunde klar abgrenzen:** Ein Befund, der nur für die modellierten Grundregeln oder unter
+     zusätzlichen Annahmen gilt (und nicht unbeschränkt für das gesamte Gesetz), muss diese Annahme
+     ausdrücklich nennen.
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
      * Vor jedem `lake`-Aufruf `source ~/scratch/lean/env.sh` (falls `lake` nicht im `PATH`).
      * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
        von Lean-Kommentaren `/-! … -/` oder `/-- … -/` schreiben — `-/` schließt den Kommentar!
-3. **Qualitätsprüfung (Pre-Commit-Gate — alle 6 Punkte müssen grün sein):**
+3. **Qualitätsprüfung (Pre-Commit-Gate):**
+   Vor jedem Commit lokal (ohne RIS-Last):
    ```sh
    source ~/scratch/lean/env.sh
    lake build AustrianLawLean --wfail
    verify/check_sources.sh
    lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
-   python3 tools/ris.py stand          # muss "0 offen." melden
    uv run --no-project --with markdown==3.7 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
    ```
-4. **Commit & Push:**
+   **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
+   vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
+   und muss am Ende der Sitzung `0 offen.` melden.
+4. **Arbeitsrhythmus, Commit & Push:**
+   * **Ein Paket pro Sitzung**, sorgfältig gegen den RIS-Text geprüft (Äquivalenzprüfung pro
+     Definition), statt vieler Pakete in Eile.
    * Aussagekräftige deutsche Commit-Nachricht (was formalisiert, welche Befunde, welche Prüfungen)
      mit `Co-Authored-By`-Zeile.
-   * Nach vollständig bestandenem Pre-Commit-Gate am Ende eines abgeschlossenen Arbeitspakets darf
-     direkt nach `origin/main` gepusht werden (vom Projektinhaber freigegeben).
+   * **Push-Regel:** Vor dem Push ein Review durch einen zweiten Agenten oder durch Harald abwarten;
+     nur pushen, wenn die Freigabe für das Paket bzw. pauschal erneut bestätigt wurde.
    * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
      `markdown` ausschließlich `uv run --no-project --with …` verwenden.

@@ -23,10 +23,19 @@ acht Länder weiterhin `none`.
 
 ## Befunde über alle neun Länder
 
-* **Einheitliche Altersgrenzen bei Alkohol und Tabak im öffentlichen Raum (`alkohol_tabak_oeffentlich_einheitlich`):**
-  An allgemein zugänglichen Orten stimmen seit der Harmonisierung 2019 alle neun Bundesländer überein:
-  Bier und Wein ab 16, gebrannter Alkohol (Spirituosen) ab 18, Tabak und Nikotin ab 18 — für Erwerb,
-  Besitz, Konsum und Abgabe.
+* **Einheitliche Grund-Altersgrenzen bei Alkohol und Tabak im öffentlichen Raum
+  (`alkohol_tabak_oeffentlich_einheitlich`):** In den modellierten Grundregeln stimmen alle neun
+  Bundesländer an allgemein zugänglichen Orten überein (Bier/Wein ab 16, Spirituosen ab 18,
+  Tabak/Nikotin ab 18). **Im Gesetzestext bestehen aber darüber hinaus echte Landesunterschiede**,
+  die im Querschnitt nicht in den einheitlichen Typ `darf` einfließen: Kärnten kennt ab 16 eine
+  0,5-Promille-Grenze (§ 12 Abs 2 K-JSG), Salzburg verbietet offenkundige Berauschung (§ 36 Abs 1
+  S.JG), die Steiermark wesentliche Beeinträchtigung (§ 18 Abs 2 StJG), Vorarlberg die Abgabe an
+  offensichtlich Alkoholisierte (§ 16 Abs 2 lit b Vbg. KJG); Oberösterreich (§ 8 Abs 3) und die
+  Steiermark (§ 18 Abs 5) kennen Ausnahmen in der Berufsausbildung, und Burgenland, Kärnten und
+  Salzburg ziehen bei Spirituosen eine 0,5-Vol-%-Schwelle.
+* **Tirol und sonstige Rauschmittel (`tirol_rauschmittel_unmodelliert`):** Weil sonstige Rauschmittel
+  im Tiroler Querschnitt nicht modelliert sind, antworten `darf` und `darfAbgeben` dort ehrlich mit
+  `none` („weiß das Modell nicht“) statt mit `some true`.
 * **Scharfer Unterschied zu Hause (`privat_ostregion_vs_rest`):** Die drei Gesetze der Ostregion
   (Wien, Niederösterreich, Burgenland) beschränken die Alkohol- und Tabakverbote ausdrücklich auf
   öffentliche Orte bzw. Veranstaltungen — zu Hause greifen diese Verbote nicht. Die übrigen sechs
@@ -61,7 +70,7 @@ def darf (land : Bundesland) (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) 
   | .oberoesterreich  => some (!OoeJSchG.stoffVerboten alter s h o false)
   | .salzburg         => some (!SJG.stoffVerboten alter s h o false)
   | .steiermark       => some (!StJG.stoffVerboten alter s h o false)
-  | .tirol            => some (!TJG.stoffVerboten alter s h o false)
+  | .tirol            => (TJG.stoffVerboten alter s h o false).map (!·)
   | .vorarlberg       => some (!VbgKJG.stoffVerboten alter s h o false)
   | .wien             => some (!WrJSchG.stoffVerboten alter s h o false)
 
@@ -74,7 +83,7 @@ def darfAbgeben (land : Bundesland) (alter : Nat) (s : Stoff) (o : Ort) : Option
   | .oberoesterreich  => some (!OoeJSchG.abgabeVerboten alter s o)
   | .salzburg         => some (!SJG.abgabeVerboten alter s o)
   | .steiermark       => some (!StJG.abgabeVerboten alter s o)
-  | .tirol            => some (!TJG.abgabeVerboten alter s o)
+  | .tirol            => (TJG.abgabeVerboten alter s o).map (!·)
   | .vorarlberg       => some (!VbgKJG.abgabeVerboten alter s o)
   | .wien             => some (!WrJSchG.abgabeVerboten alter s o)
 
@@ -103,13 +112,22 @@ def istOstregion : Bundesland → Bool
   | .burgenland | .niederoesterreich | .wien => true
   | _ => false
 
-/-- Für alle neun Bundesländer liefern Ausgehzeiten sowie Alkohol- und Tabakregeln ein Ergebnis. -/
-theorem alle_laender_erfasst (land : Bundesland) (alter : Nat) (s : Stoff) (h : Handlung)
-    (o : Ort) (a : Aufenthalt) :
+/-- Für alle neun Bundesländer liefern Ausgehzeiten sowie Alkohol- und Tabakregeln ein Ergebnis
+    (nur sonstige Rauschmittel in Tirol sind im Querschnitt noch `none`). -/
+theorem alle_laender_erfasst (land : Bundesland) (alter : Nat) (s : Stoff) (hs : s ≠ .rauschmittel)
+    (h : Handlung) (o : Ort) (a : Aufenthalt) :
     (darf land alter s h o).isSome = true ∧
     (darfAbgeben land alter s o).isSome = true ∧
     (aufenthaltErlaubt land a).isSome = true := by
-  cases land <;> simp [darf, darfAbgeben, aufenthaltErlaubt]
+  cases land <;> cases s <;> simp_all [darf, darfAbgeben, aufenthaltErlaubt,
+    TJG.stoffVerboten, TJG.abgabeVerboten]
+
+/-- Grundsatz „weiß das Modell nicht“ statt „erlaubt“: Für sonstige Rauschmittel in Tirol liefert
+    das Modell ehrlich `none`. -/
+theorem tirol_rauschmittel_unmodelliert (alter : Nat) (h : Handlung) (o : Ort) :
+    darf .tirol alter .rauschmittel h o = none ∧
+    darfAbgeben .tirol alter .rauschmittel o = none := by
+  simp [darf, darfAbgeben, TJG.stoffVerboten, TJG.abgabeVerboten]
 
 /-- Strafen sind bisher nur für Wien modelliert; für die übrigen acht Länder antwortet das Modell
     ehrlich mit `none`. -/
@@ -117,9 +135,9 @@ theorem strafen_nur_wien (land : Bundesland) (h : land ≠ .wien) (t : WrJSchG.T
     strafen land t = none := by
   cases land <;> simp_all [strafen]
 
-/-- An allgemein zugänglichen Orten (`Ort.strasse`) stimmen alle neun Bundesländer bei Bier und Wein,
-    Spirituosen und Tabak/Nikotin vollständig überein — sowohl für junge Menschen als auch für die
-    Abgabe. -/
+/-- In den modellierten Grundregeln (Altersgrenzen 16/18 ohne Sonderregeln wie Promillegrenze,
+    Rauschverbot oder Berufsausbildungsausnahmen) stimmen alle neun Bundesländer an allgemein
+    zugänglichen Orten (`Ort.strasse`) bei Bier/Wein, Spirituosen und Tabak/Nikotin überein. -/
 theorem alkohol_tabak_oeffentlich_einheitlich (l1 l2 : Bundesland) (alter : Nat) (s : Stoff)
     (hs : s = .bierWein ∨ s = .spirituose ∨ s = .nikotin) (h : Handlung) :
     darf l1 alter s h Ort.strasse = darf l2 alter s h Ort.strasse ∧

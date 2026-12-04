@@ -115,6 +115,58 @@ class TestRisTools(unittest.TestCase):
                 voll = os.path.join(ROOT, df)
                 self.assertTrue(os.path.isfile(voll), f"Judikatur-Datei aus stand.json fehlt: {df}")
 
+    def test_gruppierte_gesetze_und_lokale_suche(self):
+        cfg = {
+            "normen": [
+                {"kurz": "StGB", "gesetzesnummer": "10002296", "art": "§", "nummer": "3"},
+                {"kurz": "StGB", "gesetzesnummer": "10002296", "art": "§", "nummer": "7"},
+                {"kurz": "StGB", "gesetzesnummer": "10002296", "art": "§", "nummer": "17"},
+                {"kurz": "EStG 1988", "gesetzesnummer": "10004570", "art": "§", "nummer": "33"},
+            ],
+            "abdeckung": [
+                {"kurz": "WrJSchG 2002", "land": "Wien", "gesetzesnummer": "20000267"},
+            ],
+        }
+        gr = ris.gruppierte_gesetze(cfg)
+        self.assertIn((None, "10002296"), gr)
+        self.assertIn(("Wien", "20000267"), gr)
+        self.assertNotIn((None, "10004570"), gr)
+
+        docs = [
+            {
+                "Data": {
+                    "Metadaten": {
+                        "Technisch": {"ID": "NOR40194040"},
+                        "Bundesrecht": {
+                            "BrKons": {
+                                "ArtikelParagraphAnlage": "§ 3",
+                                "Inkrafttretensdatum": "2018-01-01",
+                                "Kundmachungsorgan": "BGBl. I Nr. 117/2017",
+                            }
+                        },
+                    }
+                }
+            },
+            {
+                "Data": {
+                    "Metadaten": {
+                        "Technisch": {"ID": "NOR40045767"},
+                        "Bundesrecht": {
+                            "BrKons": {
+                                "ArtikelParagraphAnlage": "Art. 44",
+                                "Inkrafttretensdatum": "2004-01-01",
+                                "Kundmachungsorgan": "BGBl. I Nr. 100/2003",
+                            }
+                        },
+                    }
+                }
+            },
+        ]
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "§", "3")["nor"], "NOR40194040")
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art", "44")["nor"], "NOR40045767")
+        self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "§", "44"))
+        self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "Art", "3"))
+
 
 if __name__ == "__main__":
     unittest.main()

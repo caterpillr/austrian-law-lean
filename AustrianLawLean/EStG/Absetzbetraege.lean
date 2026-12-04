@@ -75,12 +75,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Familienbonus Plus ist mit dem Unterhaltsabsetzbetrag verknüpft; für einen Monat ohne
   Unterhaltsabsetzbetrag steht dem Unterhaltsverpflichteten kein Familienbonus Plus zu. Teilzahlungen
   beim Unterhalt werden in voll geleistete Monatsbeträge umgerechnet (`uabErfuellteMonate`).
-* **VwGH 26.4.2023, Ra 2022/15/0057** (`ECLI:AT:VWGH:2023:RA2022150057.L03`): Beantragen beide
-  Anspruchsberechtigten zusammen mehr als 100 % des Familienbonus Plus, steht jedem nur noch die
-  Hälfte zu (`ueberantragung_immer_halb`).
-* **VfGH VfSlg 19.517/2011** (G 27/11, 29.9.2011, `ECLI:AT:VFGH:2011:G27.2011`): Die Beschränkung des
-  Alleinverdienerabsetzbetrages auf Steuerpflichtige mit mindestens einem Kind (Entfall für kinderlose
-  Paare) verstößt nicht gegen den Gleichheitssatz (`kinderlos_kein_avab_aeab`).
+* **VwGH 26.4.2023, Ra 2022/15/0057** (`ECLI:AT:VWGH:2023:RA2022150057.L03`): Bestätigt als Quelle
+  die gesetzliche Kürzung bei konkurrierenden Anträgen über 100 % auf jeweils 50 % und erläutert die
+  verfahrensrechtliche Rückwirkung (§ 295a BAO).
+* **VfGH VfSlg 19.517/2011** (G 27/11, 29.9.2011, `ECLI:AT:VFGH:2011:G27.2011`): Bestätigt als Quelle
+  die Verfassungsmäßigkeit des gesetzlichen Ausschlusses kinderloser Paare vom AVAB.
 
 ## Befunde
 
@@ -93,8 +92,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Reform 2027 beim Familienbonus Plus (`ab2027_kein_voller_fbp_bei_kind_ab_4`,
   `ab2027_verlust_einverdiener_paar`):** Ab 1. Jänner 2027 fällt bei zwei Anspruchsberechtigten die
   100-%-Aufteilung weg, sobald kein Kind unter 4 (und keines mit erhöhter Familienbeihilfe) vorhanden
-  ist — erlaubt sind dann nur noch 75 % / 25 % oder 50 % / 50 %. Bei einem Einverdiener-Paar mit
-  einem Kind ab 4 Jahren (unter 18) verfallen dadurch zwingend 25 % = **500,04 €** pro Jahr.
+  ist — erlaubt sind dann nur noch 75 % / 25 % oder 50 % / 50 %. Bei einem Paar, bei dem ein Partner
+  unter der Steuergrenze bleibt (0 € Tarifsteuer, ohne Kindermehrbetrags-Ausgleich nach Abs 7) und der
+  andere genug Steuer zahlt, sinkt die gemeinsame Steuerentlastung bei einem Kind ab 4 (unter 18) um
+  **500,04 €** pro Jahr.
 * **Halbe Cent ab 2027 bei Kindern ab 18 (`fbp_cent_teilbarkeit`):** `166,68 €` ist durch 4 teilbar
   (`41,67 €` für 25 %), `58,34 €` aber nicht (`5834 % 4 = 2`): Bei einem einzelnen Monat entstehen
   `14,585 €` bzw. `43,755 €`, obwohl das Gesetz für die 75-%- oder 25-%-Aufteilung keine
@@ -105,10 +106,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (in bzw. außerhalb einer Partnerschaft). Wer im Kalenderjahr genau sechs Monate in einer
   Partnerschaft lebt und sechs Monate allein, erfüllt keinen der beiden Tatbestände.
 * **Effektive Grenzbelastung über 55 % durch Einschleifen (`erhoehter_vab_grenzbelastung_ueber_55`):**
-  Beim erhöhten Verkehrsabsetzbetrag für Pendler schmilzt 2026 der Vorteil von 357 € (853 € auf 496 €)
-  innerhalb von nur 987 € Einkommen (15 069 € bis 16 056 €) ab — das sind ~36,2 % zusätzlich zur
-  20-%-Tarifstufe, also **~56,2 % effektive Grenzbelastung**, höher als der 55-%-Millionärssatz
-  (aber unter 100 %, sodass mehr Brutto dennoch mehr Netto bringt).
+  Betrachtet man Tarifsteuer und erhöhten Verkehrsabsetzbetrag (ohne weitere Absetzbeträge; auch bei
+  Einbeziehung der SV-Rückerstattung nach Abs 8 bleibt der Anstieg im Einschleifbereich erhalten),
+  schmilzt 2026 der Vorteil von 357 € (853 € auf 496 €) innerhalb von nur 987 € Einkommen (15 069 €
+  bis 16 056 €) ab — das sind ~36,2 % zusätzlich zur 20-%-Tarifstufe, also **~56,2 % effektive
+  Grenzbelastung**, höher als der 55-%-Millionärssatz (aber unter 100 %).
 * **Alle 22 Beträge der Verordnung 2027 folgen aus der Formel (`betraege2027_nach_verordnung`):**
   Sämtliche 22 in § 3 der Inflationsanpassungsverordnung 2027 genannten Absetzbeträge und Grenzen
   erfüllen exakt `Tarif.anheben2027`. Familienbonus Plus (Abs 3a), Pendlereuro (Abs 5 Z 4) und
@@ -350,23 +352,27 @@ theorem ab2027_kein_voller_fbp_bei_kind_ab_4 (a b : Aufteilung)
     a.viertel ≤ 3 ∧ b.viertel ≤ 3 := by
   cases a <;> cases b <;> simp [aufteilungZulaessig2027] at h <;> decide
 
-/-- Konkreter Befund (Einverdiener-Paar mit einem Kind ≥ 4 unter 18): Verdient ein Partner unter der
-    Steuergrenze (0 € Tarifsteuer) und der andere genug Steuer, konnte das Paar 2026 volle 2 000,16 €
-    ausschöpfen; ab 2027 sind höchstens 75 % = 1 500,12 € nutzbar — exakt **500,04 €** gehen verloren. -/
+/-- Konkreter Befund (Paar mit einem Kind ≥ 4 unter 18, ein Partner ohne Steuer):
+    Hat Partner A 4 000 € Tarifsteuer und Partner B 0 € Tarifsteuer (z. B. Einkommen unter dem
+    Grundfreibetrag; Kindermehrbetrag nach Abs 7 gesondert zu prüfen), sinkt die gemeinsame
+    FBP-Entlastung beim Wechsel von 100 % / 0 % (2026) auf höchstens 75 % / 25 % (2027) um exakt
+    500,04 € (`50004 Cent`) pro Jahr. -/
 theorem ab2027_verlust_einverdiener_paar :
     aufteilungZulaessig2026 false .ganz .null = true ∧
     aufteilungZulaessig2027 false false .ganz .null = false ∧
     aufteilungZulaessig2027 false false .dreiViertel .einViertel = true ∧
-    fbpJahrAnteilCent false .ganz - fbpJahrAnteilCent false .dreiViertel = 50004 := by
+    (min 400000 (fbpJahrAnteilCent false .ganz) + min 0 (fbpJahrAnteilCent false .null)) -
+    (min 400000 (fbpJahrAnteilCent false .dreiViertel) + min 0 (fbpJahrAnteilCent false .einViertel)) =
+      50004 := by
   decide
 
-/-- § 33 Abs 3a Z 3 lit c (2026) bzw. Z 4 (2027) — Überantragung (VwGH 26.4.2023, Ra 2022/15/0057):
-    Beantragen beide Berechtigte zusammen mehr als 100 % (> 4 Viertel), erhält jeder genau die Hälfte. -/
+/-- § 33 Abs 3a Z 3 lit c (2026) bzw. Z 4 (2027): Beantragen beide Berechtigte zusammen mehr als
+    100 % (> 4 Viertel), erhält jeder genau die Hälfte. -/
 def bereinigeAntrag (a b : Aufteilung) : Aufteilung × Aufteilung :=
   if 4 < a.viertel + b.viertel then (.halb, .halb) else (a, b)
 
-/-- Rechtsprechung (VwGH Ra 2022/15/0057, `ECLI:AT:VWGH:2023:RA2022150057.L03`): Übersteigen die
-    beiden Anträge zusammen 100 %, werden beide zwingend auf 50 % / 50 % gesetzt. -/
+/-- Gesetzessatz zu § 33 Abs 3a Z 3 lit c (2026) bzw. Z 4 (2027): Übersteigen die beiden Anträge
+    zusammen 100 %, werden beide auf 50 % / 50 % gesetzt (vgl. VwGH Ra 2022/15/0057). -/
 theorem ueberantragung_immer_halb (a b : Aufteilung) (h : 4 < a.viertel + b.viertel) :
     bereinigeAntrag a b = (.halb, .halb) := by
   simp [bereinigeAntrag, h]
@@ -416,8 +422,8 @@ theorem sechs_monate_weder_avab_noch_aeab (b : Betraege) (kinder partnerEink : N
     avabAnspruch b kinder 6 partnerEink = false ∧ aeabAnspruch kinder 6 = false := by
   simp [avabAnspruch, aeabAnspruch]
 
-/-- Rechtsprechung (VfGH VfSlg 19.517/2011, `ECLI:AT:VFGH:2011:G27.2011`): Ohne Kind steht weder
-    AVAB noch AEAB zu. -/
+/-- Gesetzessatz zu § 33 Abs 4 Z 1 und Z 2 EStG: Ohne Kind steht weder AVAB noch AEAB zu
+    (verfassungsrechtlich bestätigt durch VfGH VfSlg 19.517/2011). -/
 theorem kinderlos_kein_avab_aeab (b : Betraege) (monate partnerEink : Nat) :
     avabAnspruch b 0 monate partnerEink = false ∧ aeabAnspruch 0 monate = false ∧
     avabEuro b 0 = 0 := by

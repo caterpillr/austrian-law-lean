@@ -114,7 +114,8 @@ def stoffVerboten (alter : Nat) (s : Stoff) (_h : Handlung) (_o : Ort) (medizini
     | .rauschmittel => !medizinisch
 
 /-- § 12 Abs 2 Satz 2: Konsum von Bier oder Wein für Jugendliche (16–17) mit Blutalkohol in
-    Hundertstel-Promille (`blutalkoholZehntelPromille < 5`, also unter 0,5 Promille). -/
+    Zehntel-Promille (`blutalkoholZehntelPromille < 5`, also unter 0,5 Promille; die alternative
+    Atemluft-Grenze von 0,25 mg/l ist nicht gesondert modelliert). -/
 def bierWeinKonsumMitPromilleErlaubt (alter : Nat) (blutalkoholZehntelPromille : Nat) : Bool :=
   18 ≤ alter || (16 ≤ alter && blutalkoholZehntelPromille < 5)
 

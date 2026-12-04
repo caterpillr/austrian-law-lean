@@ -104,8 +104,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   irreführend oder verwechselbar ist (§ 4 Abs 1) oder ob ein Zweck tatsächlich ideell ist (§ 1 Abs 1):
   Das sind Parameter, die beim Ausfüllen der Statutenstruktur angegeben werden.
 * Arbeitnehmerbeteiligung im Aufsichtsorgan bei mehr als 300 Arbeitnehmern (§ 5 Abs 4 Satz 5),
+  Delegiertenversammlung anstelle der Mitgliederversammlung (§ 5 Abs 2), vorläufige Bestellung von
+  Rechnungsprüfern durch Aufsichts- oder Leitungsorgan (§ 5 Abs 5 letzter Satz),
   große Vereine und Abschlussprüfer (§ 22), Gründungsverfahren und Behördenfristen (§§ 2, 11–13),
-  Haftung der Organwalter (§§ 23–26) und Auflösung (§§ 28–30).
+  Haftung der Organwalter (§§ 23–26) und Auflösung (§§ 28–30). Statuten, die eine zulässige
+  Delegiertenversammlung oder vorläufige Prüferbestellung vorsehen, erfasst das Modell nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -50,7 +50,13 @@ META_ABSCHNITTE = {
 }
 
 
+# Zähler für tatsächliche HTTP-Abfragen pro Lauf (Transparenz gegenüber OGD-FAQ des RIS)
+_ABFRAGEN = 0
+
+
 def get(url: str) -> bytes:
+    global _ABFRAGEN
+    _ABFRAGEN += 1
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read()
@@ -241,6 +247,29 @@ def judikatur(norm: str, gericht: str, anzahl: int, mit_text: bool) -> int:
 # --- Stand: was hat sich seit dem letzten Abgleich geändert? -----------------------------------
 
 
+def fassung_aus_dokument(d: dict) -> dict:
+    """Extrahiert die kompakten Fassungs-Metadaten aus einem einzelnen RIS-Dokument."""
+    k = meta(d)[1]
+    return {
+        "nor": d["Data"]["Metadaten"]["Technisch"]["ID"],
+        "ab": k.get("Inkrafttretensdatum"),
+        "bis": k.get("Ausserkrafttretensdatum"),
+        "kundmachung": k.get("Kundmachungsorgan", "").strip(),
+    }
+
+
+def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | None = None) -> dict | None:
+    """Sucht eine Bestimmung lokal in einer bereits abgerufenen Liste geltender Bestimmungen."""
+    gesucht = norm_nummer(nummer)
+    ist_art = art.lower().startswith("art")
+    for d in docs:
+        bez = bezeichnung(d).strip()
+        bez_ist_art = bez.lower().startswith("art")
+        if bez_ist_art == ist_art and norm_nummer(bez) == gesucht and im_land(d, land):
+            return fassung_aus_dokument(d)
+    return None
+
+
 def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | None = None) -> dict | None:
     """Die Fassung einer Bestimmung, die an `datum` gilt (auch ein künftiges Datum), oder None."""
     endpunkt, params = konsolidiert(land)
@@ -253,30 +282,51 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | 
         "Fassung.FassungVom": datum,
     })
     for d in docs:
-        k = meta(d)[1]
         if norm_nummer(bezeichnung(d)) == norm_nummer(nummer) and im_land(d, land):
-            return {
-                "nor": d["Data"]["Metadaten"]["Technisch"]["ID"],
-                "ab": k.get("Inkrafttretensdatum"),
-                "bis": k.get("Ausserkrafttretensdatum"),
-                "kundmachung": k.get("Kundmachungsorgan", "").strip(),
-            }
+            return fassung_aus_dokument(d)
     return None
 
 
+def gruppierte_gesetze(cfg: dict) -> set[tuple[str | None, str]]:
+    """Welche Gesetze (land, gesetzesnummer) werden für `stand` einmal als Ganzes geladen?
+
+    Alle `abdeckung`-Gesetze (werden ohnehin komplett benötigt) sowie alle Gesetze mit mindestens
+    3 beobachteten Normen. Bei Gesetzen mit nur 1–2 Normen (z. B. EStG) bleiben gezielte
+    Einzelabfragen sparsamer als der Abruf aller Paragraphen.
+    """
+    zaehler: dict[tuple[str | None, str], int] = {}
+    for n in cfg.get("normen", []):
+        key = (n.get("land"), n["gesetzesnummer"])
+        zaehler[key] = zaehler.get(key, 0) + 1
+    abdeckung_keys = {(g.get("land"), g["gesetzesnummer"]) for g in cfg.get("abdeckung", [])}
+    return abdeckung_keys | {k for k, c in zaehler.items() if c >= 3}
+
+
 def stand(pfad: str, speichern: bool) -> int:
+    global _ABFRAGEN
+    _ABFRAGEN = 0
     with open(pfad, encoding="utf-8") as f:
         cfg = json.load(f)
     heute = datetime.date.today()
     seit = cfg["stand"]
     offen: list[dict] = []
+
+    # Gesetze mit >= 3 Normen oder Abdeckung einmal pro Gesetz laden und lokal abgleichen
+    gesetz_cache: dict[tuple[str | None, str], list[dict]] = {}
+    for land, nr in sorted(gruppierte_gesetze(cfg), key=lambda x: (x[0] or "", x[1])):
+        gesetz_cache[(land, nr)] = geltende_bestimmungen(nr, heute.isoformat(), land)
+
     print(f"Stand: {seit}, geprüft am {heute}\n\nNormen:")
     for n in cfg["normen"]:
         name = f'{n["kurz"]} {n["art"]} {n["nummer"]}'
         bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
         meldungen = []
         land = n.get("land")
-        f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat(), land)
+        key = (land, n["gesetzesnummer"])
+        if key in gesetz_cache:
+            f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
+        else:
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat(), land)
         if f_ is None:
             meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
         elif f_["nor"] not in bekannt:
@@ -299,12 +349,12 @@ def stand(pfad: str, speichern: bool) -> int:
             print(f"        {m}")
             offen.append({"was": "norm", "norm": name, "meldung": m, "dateien": n.get("dateien", [])})
 
-    # Abdeckung: Gesetze, die vollständig bearbeitet werden. Jede geltende Bestimmung hat einen Status
-    # („modelliert“ oder „modelliert: Einschränkung“, „nicht modelliert: Grund“ oder „offen“); neue oder weggefallene Bestimmungen sind offen.
+    # Abdeckung: Gesetze, die vollständig bearbeitet werden (nutzt denselben Cache ohne neue Abfragen).
     if cfg.get("abdeckung"):
         print("\nAbdeckung:")
     for g in cfg.get("abdeckung", []):
-        docs = geltende_bestimmungen(g["gesetzesnummer"], heute.isoformat(), g.get("land"))
+        key = (g.get("land"), g["gesetzesnummer"])
+        docs = gesetz_cache.get(key) or geltende_bestimmungen(g["gesetzesnummer"], heute.isoformat(), g.get("land"))
         geltend = [bezeichnung(d) for d in docs]
         status: dict = g["bestimmungen"]
         meldungen = [f"neue Bestimmung {b}, noch ohne Status" for b in geltend if b not in status]
@@ -346,7 +396,7 @@ def stand(pfad: str, speichern: bool) -> int:
             print(f"        Achtung: {hits} Treffer im Fenster, nur {len(docs)} geprüft")
         offen += neu
 
-    print(f"\n{len(offen)} offen.")
+    print(f"\n{len(offen)} offen. ({_ABFRAGEN} RIS-Abfragen)")
     if speichern:
         cfg["geprueft"] = heute.isoformat()
         cfg["offen"] = offen

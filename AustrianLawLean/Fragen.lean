@@ -211,8 +211,10 @@ theorem wien_15_pegi_16 :
 
 open Grundlagen Jugendschutz in
 /-- **Frage:** Mein Sohn ist 16. Darf er in Tirol Bier kaufen — und gilt das in ganz Österreich?
-    **Antwort:** Ja, in Tirol (§ 18 Abs 2 und 3 TJG) und in allen neun Bundesländern gleich: Im
-    öffentlichen Raum sind Bier und Wein überall ab 16 erlaubt, Spirituosen und Tabak erst ab 18. -/
+    **Antwort:** Ja, in Tirol (§ 18 Abs 2 und 3 TJG) und bei den Grund-Altersgrenzen im öffentlichen
+    Raum in allen neun Bundesländern gleich: Bier und Wein ab 16, Spirituosen und Tabak ab 18.
+    (Einzelne Länder kennen daneben Sonderregeln wie Kärntens 0,5-Promille-Grenze oder
+    Rauschverbote in Salzburg und der Steiermark.) -/
 theorem tirol_und_ganz_oesterreich_16_bier :
     darf .tirol 16 .bierWein .erwerben Ort.strasse = some true ∧
     ∀ l : Bundesland, darf l 16 .bierWein .erwerben Ort.strasse = some true :=
@@ -331,18 +333,20 @@ theorem estg_reihenfolge_absetzbetraege (t f u : Nat) :
   ⟨EStG.Absetzbetraege.gesetzliche_reihenfolge_nie_schlechter t f u,
    EStG.Absetzbetraege.reihenfolge_spart_volles_avab.1⟩
 
-/-- **Frage:** Ein Ehepaar hat ein 6-jähriges Kind; ein Partner verdient unter der Steuergrenze,
-    der andere voll. Kann der Alleinverdiener ab 2027 weiterhin 100 % des Familienbonus Plus
-    (2 000,16 €) beanspruchen?
+/-- **Frage:** Ein Ehepaar hat ein 6-jähriges Kind; ein Partner hat 0 € Tarifsteuer (ohne
+    Kindermehrbetrags-Ausgleich nach Abs 7), der andere 4 000 € Tarifsteuer. Kann der
+    Alleinverdiener ab 2027 weiterhin 100 % des Familienbonus Plus (2 000,16 €) beanspruchen?
     **Antwort:** Nein. Ab 1. Jänner 2027 (§ 33 Abs 3a Z 2 lit b EStG, NOR40279911) ist 100 % / 0 %
     bei zwei Anspruchsberechtigten nur noch möglich, solange ein Kind unter 4 Jahren oder mit
     erhöhter Familienbeihilfe vorhanden ist. Sonst sind höchstens 75 % (1 500,12 €) möglich —
-    500,04 € gehen verloren. -/
+    die gemeinsame FBP-Entlastung sinkt um 500,04 €. -/
 theorem fbp_2027_einverdiener_verlust :
     EStG.Absetzbetraege.aufteilungZulaessig2026 false .ganz .null = true ∧
     EStG.Absetzbetraege.aufteilungZulaessig2027 false false .ganz .null = false ∧
-    EStG.Absetzbetraege.fbpJahrAnteilCent false .ganz -
-      EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel = 50004 :=
+    (min 400000 (EStG.Absetzbetraege.fbpJahrAnteilCent false .ganz) +
+     min 0 (EStG.Absetzbetraege.fbpJahrAnteilCent false .null)) -
+    (min 400000 (EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel) +
+     min 0 (EStG.Absetzbetraege.fbpJahrAnteilCent false .einViertel)) = 50004 :=
   ⟨EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.1,
    EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.2.1,
    EStG.Absetzbetraege.ab2027_verlust_einverdiener_paar.2.2.2⟩
@@ -515,9 +519,11 @@ theorem nrwo_immer_restmandate (stimmen : List Nat) (M : Nat) (hM : 0 < M) :
   NRWO.Mandatsverteilung.wahlzahl_immer_restmandate stimmen M hM
 
 /-- **Frage:** Kann eine Partei durch eine zusätzliche Stimme ein Mandat verlieren?
-    **Antwort:** Im ersten und zweiten Ermittlungsverfahren ja (bei 10 Mandaten sinken 18 von 19
-    Stimmen = 9 Mandate bei 19 von 20 Stimmen auf 6 Mandate). Im dritten Ermittlungsverfahren nach
-    D'Hondt (§ 107 Abs 4–6 NRWO) hingegen niemals: mehr Stimmen bringen dort nie weniger Mandate. -/
+    **Antwort:** Mandate *in einem einzelnen Landeswahlkreis* (1. und 2. Verfahren) ja — weil die
+    Wahlzahl `S / M + 1` springen kann (bei 10 Mandaten sinken 18 von 19 Stimmen = 9 Mandate bei
+    19 von 20 Stimmen auf 6). Die **Gesamtzahl** der Mandate einer Partei bestimmt aber im
+    Normalfall das 3. Ermittlungsverfahren nach D'Hondt (§ 107 Abs 4–6 und Abs 8 NRWO, außer im
+    Überhangfall des Abs 7) — und dort bringen mehr Stimmen **niemals** weniger Mandate. -/
 theorem nrwo_monotonie_unterschied (n k p : Nat) (hn : 0 < n) (hp : p < n)
     (s s' : Nat → Nat) (hsp : s p ≤ s' p) (hoth : ∀ i, i ≠ p → s' i = s i) :
     (NRWO.Mandatsverteilung.regionalMandate 18 (NRWO.Mandatsverteilung.wahlzahl 19 10) = 9 ∧
@@ -526,24 +532,34 @@ theorem nrwo_monotonie_unterschied (n k p : Nat) (hn : 0 < n) (hp : p < n)
   ⟨NRWO.Mandatsverteilung.wahlzahl_nicht_monoton,
    NRWO.Mandatsverteilung.dhondt_monoton n k p hn hp s s' hsp hoth⟩
 
-/-- **Frage:** Summieren sich die nach dem D'Hondt-Verfahren (§ 107 NRWO) auf Bundesebene
-    verteilten Mandate für jede beliebige Stimmenverteilung auf exakt 183 Sitze?
-    **Antwort:** Ja, für jede Parteienzahl `n > 0` und jede Stimmenverteilung. -/
-theorem nrwo_immer_183_mandate (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
+/-- **Frage:** Summieren sich die nach der Wahlzahlformel des § 107 Abs 4–6 NRWO auf Bundesebene
+    verteilten Mandate (ohne Gleichstand auf der 183.-größten Teilzahl) immer auf exakt 183 Sitze?
+    **Antwort:** Ja. Die wörtliche Wahlzahl-Division `⌊Stimmen / Wahlzahl⌋` des § 107 Abs 6 ist
+    ohne Gleichstand exakt gleichwertig zum schrittweisen D'Hondt-Verfahren und summiert sich für
+    jede Parteienzahl `n > 0` immer auf genau 183. -/
+theorem nrwo_immer_183_mandate (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
+    (hwZ : 0 < (NRWO.Mandatsverteilung.wahlzahlDhondt n 182 stimmen).1)
+    (hKeinGleichstand : ∀ i, i < n →
+      i ≠ NRWO.Mandatsverteilung.besterIndex n stimmen (NRWO.Mandatsverteilung.dhondt n 182 stimmen) →
+      stimmen i * (NRWO.Mandatsverteilung.wahlzahlDhondt n 182 stimmen).2 ≠
+        (NRWO.Mandatsverteilung.wahlzahlDhondt n 182 stimmen).1 *
+          (NRWO.Mandatsverteilung.dhondt n 183 stimmen i + 1)) :
     NRWO.Mandatsverteilung.summe n
-      (NRWO.Mandatsverteilung.dhondt n NRWO.Mandatsverteilung.mitglieder stimmen) = 183 :=
-  NRWO.Mandatsverteilung.bundesMandate_summe_183 n hn stimmen
+      (NRWO.Mandatsverteilung.mandateNachWahlzahl stimmen
+        (NRWO.Mandatsverteilung.wahlzahlDhondt n 182 stimmen).1
+        (NRWO.Mandatsverteilung.wahlzahlDhondt n 182 stimmen).2) = 183 :=
+  NRWO.Mandatsverteilung.wahlzahl_gesetz_summe_183 n hn stimmen hwZ hKeinGleichstand
 
 /-! ## Strafrecht (StGB) -/
 
 /-- **Frage:** Darf ich mich gegen eine bloße Beleidigung (Angriff auf die Ehre) mit Notwehr
     (§ 3 StGB) verteidigen?
-    **Antwort:** Nein. § 3 Abs 1 StGB zählt die notwehrfähigen Rechtsgüter abschließend auf
-    (Leben, Gesundheit, körperliche Unversehrtheit, sexuelle Integrität, Freiheit, Vermögen);
-    die Ehre gehört nicht dazu. -/
+    **Antwort:** Nein, § 3 StGB greift nicht. § 3 Abs 1 StGB zählt die notwehrfähigen Rechtsgüter
+    abschließend auf (Leben, Gesundheit, körperliche Unversehrtheit, sexuelle Integrität, Freiheit,
+    Vermögen); die Ehre gehört nicht dazu. -/
 theorem stgb_ehre_keine_notwehr (l : StGB.AllgemeinerTeil.NotwehrLage) (f : Bool)
     (h : l.rechtsgut = .sonstiges) :
-    StGB.AllgemeinerTeil.pruefeNotwehr l f = .strafbarVorsaetzlich :=
+    StGB.AllgemeinerTeil.pruefeNotwehr l f = .notwehrGreiftNicht :=
   StGB.AllgemeinerTeil.ehre_nicht_notwehrfaehig l f h
 
 /-- **Frage:** Jemand wird angegriffen und zerbricht in panischer Furcht (asthenischer Affekt)
@@ -571,10 +587,13 @@ theorem stgb_keller_vs_wohnungseinbruch :
       { gewahrsamsbruch := true, bereicherungsvorsatz := true,
         sachenWerteCent := [250000], sonstigeQualifikation128 := false,
         einbruch := .einfach, entwendungMotivUndGeringerWert := false,
-        angehoerigerHausgemeinschaft := false, bodenerzeugnisGeringerWert := false }
-    StGB.AllgemeinerTeil.deliktsart true (StGB.Delikte.strafrahmenDiebstahl basis) = .vergehen ∧
-    StGB.AllgemeinerTeil.deliktsart true
-      (StGB.Delikte.strafrahmenDiebstahl { basis with einbruch := .wohnstaette }) = .verbrechen :=
+        naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+        bodenerzeugnisGeringerWert := false }
+    StGB.Delikte.pruefeDiebstahl basis = .strafbar (.freiheitsstrafeMonate 0 36) ∧
+    StGB.AllgemeinerTeil.deliktsart true (.freiheitsstrafeMonate 0 36) = .vergehen ∧
+    StGB.Delikte.pruefeDiebstahl { basis with einbruch := .wohnstaette } =
+      .strafbar (.freiheitsstrafeMonate 6 60) ∧
+    StGB.AllgemeinerTeil.deliktsart true (.freiheitsstrafeMonate 6 60) = .verbrechen :=
   StGB.Delikte.kellereinbruch_vergehen_wohnungseinbruch_verbrechen
 
 /-- **Frage:** Ich verursache durch leichte Fahrlässigkeit eine Verletzung eines Fremden. Wann ist
@@ -595,19 +614,23 @@ theorem stgb_fahrlaessige_kv_14_tage :
 
 /-! ## Verbraucherkauf, Fernabsatz und Gewährleistung -/
 
-/-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht belehrt.
-    Wie lange kann ich zurücktreten — und muss ich Rücksendekosten oder Wertersatz zahlen?
-    **Antwort:** Die Frist verlängert sich um zwölf Monate auf 12 Monate + 14 Tage (§ 12 Abs 1 FAGG);
-    zudem entfallen sowohl die Rücksendekostenpflicht (§ 15 Abs 2) als auch jede Haftung für einen
-    Wertverlust der Ware (§ 15 Abs 4 Satz 2). -/
+/-- **Frage:** Ein Online-Shop hat mich bei der Bestellung nicht über mein Rücktrittsrecht
+    (§ 4 Abs 1 Z 8 FAGG) belehrt, wohl aber über die Rücksendekosten (§ 4 Abs 1 Z 9). Wie lange
+    kann ich zurücktreten — und muss ich Rücksendekosten oder Wertersatz zahlen?
+    **Antwort:** Die Frist verlängert sich um zwölf Monate auf 12 Monate + 14 Tage (§ 12 Abs 1 FAGG)
+    und es entfällt jede Haftung für Wertverlust (§ 15 Abs 4 Satz 2). Die Rücksendekosten
+    (§ 15 Abs 2) entfallen hingegen erst, wenn auch die eigene Kosteninformation (§ 4 Abs 1 Z 9)
+    unterblieben ist. -/
 theorem fagg_ohne_belehrung_folgen :
     let k : FAGG.Verbraucherkauf.FernabsatzKauf :=
       { verbraucher := true, ort := .fernabsatz, erstabschluss := true,
         unerbetenerBesuchUnterDruck := false, ausnahme := .keine,
         ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true }
     FAGG.Verbraucherkauf.ruecktrittsfristTage k = 379 ∧
-    FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten k false = false ∧
-    FAGG.Verbraucherkauf.wertersatzMoeglich k true = false := by
+    FAGG.Verbraucherkauf.wertersatzMoeglich k true = false ∧
+    FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten k false = true ∧
+    FAGG.Verbraucherkauf.verbraucherTraegtRuecksendekosten
+      { k with ueberRuecksendekostenBelehrt := false } false = false := by
   decide
 
 /-- **Frage:** Mein neuer Laptop wird nach 10 Monaten defekt. Macht es für die Beweislast einen

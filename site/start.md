@@ -56,11 +56,12 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   abgegebenen Stimmen, die zugleich ein Drittel aller Anteile sind (§ 24 Abs 4 WEG). Bewiesen ist: Keiner der
   Wege umfasst den anderen, ein Antrag und sein Gegenteil können nie beide durchgehen, und wer dagegen ist, muss
   Nein stimmen, denn Wegbleiben kann den Beschluss durchgehen lassen.
-- **Neun Länder, ein Querschnitt.** Im öffentlichen Raum sind Alkohol (Bier/Wein ab 16, Spirituosen ab 18) und
-  Tabak (ab 18) in allen neun Bundesländern gleich geregelt. Zu Hause aber verbieten Wien, Niederösterreich und
-  das Burgenland nach dem Jugendschutzgesetz nichts — die anderen sechs Länder kennen keine Ortsbeschränkung.
-  Bei den Ausgehzeiten ist Salzburg das einzige Land mit 21 Uhr unter 12, Oberösterreich als einziges eine
-  Stunde strenger (22 bzw. 24 Uhr).
+- **Neun Länder, ein Querschnitt.** Bei den modellierten Grund-Altersgrenzen im öffentlichen Raum stimmen alle
+  neun Bundesländer überein (Bier/Wein ab 16, Spirituosen und Tabak ab 18 — daneben gibt es echte
+  Landesunterschiede wie Kärntens 0,5-Promille-Grenze oder Rauschverbote in Salzburg und der Steiermark). Zu
+  Hause aber verbieten Wien, Niederösterreich und das Burgenland nach dem Jugendschutzgesetz nichts — die
+  anderen sechs Länder kennen keine Ortsbeschränkung. Bei den Ausgehzeiten ist Salzburg das einzige Land mit
+  21 Uhr unter 12, Oberösterreich als einziges eine Stunde strenger (22 bzw. 24 Uhr).
 - **Geburtstag ist nicht gleich Geburtstag.** Im Zivilrecht wird man mit *Beginn* des Geburtstags älter (§ 903
   Satz 1 ABGB; wer am 29. Februar geboren ist, im Nicht-Schaltjahr am 28. Februar, § 902 Abs 2 ABGB). Die
   gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber erst mit *Ablauf* des 14. Geburtstages — also am
@@ -68,9 +69,10 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   noch als Kind.
 - **Wahlzahl vs. D'Hondt bei der Nationalratswahl.** Weil § 96 Abs 7 NRWO die Wahlzahl immer auf die
   nächstfolgende ganze Zahl erhöht, bleiben im ersten und zweiten Ermittlungsverfahren stets Restmandate für
-  das dritte übrig — und eine zusätzliche Stimme kann dort Mandate kosten. Im dritten Ermittlungsverfahren nach
-  D'Hondt (§ 107 NRWO) dagegen summieren sich die Sitze immer exakt auf 183, und mehr Stimmen bringen niemals
-  weniger Mandate.
+  das dritte übrig — und eine zusätzliche Stimme kann dort Mandate *im jeweiligen Landeswahlkreis* kosten. Die
+  Gesamtmandatszahl bestimmt aber das dritte Ermittlungsverfahren (§ 107 NRWO): dort ist bewiesen, dass die
+  wörtliche Wahlzahl-Division `⌊Stimmen / Wahlzahl⌋` ohne Gleichstand exakt dem schrittweisen D'Hondt
+  entspricht, sich auf 183 summiert und voll stimmenmonoton ist.
 - **Notwehr, Einbruch und Jugendstrafrecht.** Die Ehre ist kein notwehrfähiges Rechtsgut (§ 3 Abs 1 StGB).
   Bei Notwehrüberschreitung aus Furcht oder Schrecken (§ 3 Abs 2, OGH RS0089266) bleibt eine
   Sachbeschädigung mangels Fahrlässigkeitstatbestand zwingend straflos; bei leichter fahrlässiger

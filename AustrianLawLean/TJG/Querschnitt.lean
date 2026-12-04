@@ -3,10 +3,10 @@ import AustrianLawLean.Grundlagen.Jugendschutz
 /-!
 # Tiroler Jugendgesetz (Querschnitt: Ausgehzeiten, Alkohol, Tabak)
 
-Fassung: RIS, geltende Fassung am 3. Dezember 2026. § 11: LTI40054368 (in Kraft seit 21. Mai 2026),
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 11: LTI40054368 (in Kraft seit 21. Mai 2026),
 § 13: LTI40042152, § 18: LTI40054373 (in Kraft seit 21. Mai 2026), § 18a: LTI40054374 (in Kraft seit
-21. Mai 2026). (Querschnitt: die übrigen Bestimmungen des Gesetzes sind in `stand.json` als `offen`
-vermerkt.)
+21. Mai 2026), § 18b: LTI40054375 (in Kraft seit 21. Mai 2026). (Querschnitt: die übrigen Bestimmungen
+des Gesetzes sind in `stand.json` als `offen` vermerkt.)
 
 § 11 TJG: „(1) Kinder sind Personen, die das 14. Lebensjahr noch nicht vollendet haben.
 (2) Jugendliche sind Personen zwischen dem vollendeten 14. und dem vollendeten 18. Lebensjahr.
@@ -38,25 +38,35 @@ Abs. 1 nicht erwerben oder verdünnt oder unverdünnt konsumieren.“
 Lutschtabak) nicht weitergegeben werden.
 (2) Kinder und Jugendliche dürfen Tabak im Sinn des Abs. 1 nicht erwerben, besitzen oder konsumieren.“
 
+§ 18b TJG: „(1) An Kinder und Jugendliche dürfen andere jugendgefährdende Waren, insbesondere
+Wasserpfeifen (Shishas), E-Shishas, elektronische Zigaretten, Nikotinbeutel, Vaporizer sowie die
+dafür verwendeten Tabake, Melasse-Mischungen, pflanzlichen Raucherzeugnisse, Liquids zur Verbrennung
+bzw. zur Verdampfung und dergleichen, nicht weitergegeben werden.
+(2) Kinder und Jugendliche dürfen Waren im Sinn des Abs. 1 nicht erwerben, besitzen oder konsumieren.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Keine Ortsbeschränkung bei Alkohol und Tabak (§§ 18, 18a):** Beide Verbote gelten nach dem
-  Wortlaut überall, auch in einer Privatwohnung (`privat_auch_verboten`).
+* **Keine Ortsbeschränkung bei Alkohol, Tabak und Nikotinwaren (§§ 18, 18a, 18b):** Alle drei Verbote
+  gelten nach dem Wortlaut überall, auch in einer Privatwohnung (`privat_auch_verboten`).
 * **Aufsichtspersonen in Jugendorganisationen erst ab 18 (§ 11 Abs 3 lit b Z 3):** Anders als in Wien
   und im Burgenland verlangt Tirol auch dort das vollendete 18. Lebensjahr.
-* **Ausgehzeiten wie im Großteil Österreichs (§ 13):** unter 14 bis 23 Uhr, 14–15 bis 1 Uhr, ab 16
-  frei; Ausnahme bei Begleitung oder „wichtigem Grund“.
-* **E-Zigaretten und andere Waren:** § 18a TJG (Fassung 21. Mai 2026) nennt nur Tabak (Kau-, Schnupf-,
-  Rauch- und Lutschtabak); sonstige jugendgefährdende Waren wie Nikotinbeutel, E-Zigaretten und
-  Rauschmittel stehen gesondert in § 18b (im Querschnitt noch offen).
+* **Ausgehzeiten und das „oder“ im Wortlaut des § 13:** § 13 sagt wörtlich, Kinder und Jugendliche
+  dürften sich zu den Sperrzeiten „ohne Begleitung einer Aufsichtsperson **oder** ohne wichtigen Grund
+  nicht aufhalten“. Wörtlich gelesen wäre der Aufenthalt schon verboten, sobald *eines* von beiden
+  fehlt (man bräuchte also Begleitung *und* wichtigen Grund). Das Modell wählt die vernünftige Lesart:
+  Begleitung *oder* wichtiger Grund genügt.
+* **Tabak (§ 18a) vs. E-Zigaretten/Nikotinbeutel (§ 18b) vs. sonstige Rauschmittel:** Tabak (§ 18a)
+  und Nikotinwaren wie E-Zigaretten/Nikotinbeutel (§ 18b) sind für unter 18-Jährige vollständig
+  verboten. Sonstige Rauschmittel (etwa § 18c / Suchtmittel) sind im Querschnitt nicht modelliert;
+  `stoffVerboten` und `abgabeVerboten` liefern dafür ehrlich `none` statt `false` („erlaubt“).
 
 ## Nicht modelliert
 
-* Öffentliche Veranstaltungen (§ 14), Betriebsanlagen und Nächtigung (§ 16), andere jugendgefährdende
-  Waren (§ 18b, u. a. sonstige Rauschmittel), alkoholische Zubereitungen (§ 18 Abs 1 und Abs 4 lit b)
-  und Strafen (§ 21).
+* Öffentliche Veranstaltungen (§ 14), Betriebsanlagen und Nächtigung (§ 16), sonstige Rauschmittel
+  außerhalb von §§ 18a und 18b, alkoholische Zubereitungen (§ 18 Abs 1 und Abs 4 lit b) und Strafen
+  (§ 21).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -85,35 +95,41 @@ def aufenthaltErlaubt (a : Aufenthalt) : Bool :=
     let beg := match a.begleitung with | some b => istAufsichtsperson b | none => false
     erlaubteZeit a.alter a.zeit || beg || a.rechtfertigenderGrund
 
-/-- §§ 18 Abs 3–4, 18a Abs 2: Ist die Handlung verboten (ohne Ortsbeschränkung)? -/
-def stoffVerboten (alter : Nat) (s : Stoff) (_h : Handlung) (_o : Ort) (_medizinisch : Bool) : Bool :=
-  jung alter && match s with
-    | .alkoholfrei => false
-    | .bierWein => alter < 16
-    | .spirituose | .nikotin => true
-    | .rauschmittel => false
+/-- §§ 18 Abs 3–4, 18a Abs 2, 18b Abs 2: Ist die Handlung verboten (ohne Ortsbeschränkung)?
+    Für `.rauschmittel` (nicht modelliert) gibt die Funktion ehrlich `none` zurück. -/
+def stoffVerboten (alter : Nat) (s : Stoff) (_h : Handlung) (_o : Ort) (_medizinisch : Bool) :
+    Option Bool :=
+  match s with
+  | .alkoholfrei => some false
+  | .bierWein => some (jung alter && alter < 16)
+  | .spirituose | .nikotin => some (jung alter)
+  | .rauschmittel => none
 
-/-- §§ 18 Abs 1–2, 18a Abs 1: Ist die Weitergabe verboten (ohne Ortsbeschränkung)? -/
-def abgabeVerboten (alter : Nat) (s : Stoff) (_o : Ort) : Bool :=
-  jung alter && match s with
-    | .alkoholfrei => false
-    | .bierWein => alter < 16
-    | .spirituose | .nikotin => true
-    | .rauschmittel => false
+/-- §§ 18 Abs 1–2, 18a Abs 1, 18b Abs 1: Ist die Weitergabe verboten (ohne Ortsbeschränkung)?
+    Für `.rauschmittel` (nicht modelliert) gibt die Funktion ehrlich `none` zurück. -/
+def abgabeVerboten (alter : Nat) (s : Stoff) (_o : Ort) : Option Bool :=
+  match s with
+  | .alkoholfrei => some false
+  | .bierWein => some (jung alter && alter < 16)
+  | .spirituose | .nikotin => some (jung alter)
+  | .rauschmittel => none
 
-/-- §§ 18 und 18a kennen keine Ortsbeschränkung: Alkohol unter 16 und Tabak unter 18 sind nach dem
-    Wortlaut auch in einer Privatwohnung verboten. -/
+/-- §§ 18, 18a und 18b kennen keine Ortsbeschränkung: Alkohol unter 16 und Tabak/Nikotin unter 18
+    sind nach dem Wortlaut auch in einer Privatwohnung verboten. -/
 theorem privat_auch_verboten :
-    stoffVerboten 15 .bierWein .konsumieren Ort.privat false = true ∧
-    abgabeVerboten 15 .bierWein Ort.privat = true := by
+    stoffVerboten 15 .bierWein .konsumieren Ort.privat false = some true ∧
+    abgabeVerboten 15 .bierWein Ort.privat = some true ∧
+    stoffVerboten 17 .nikotin .konsumieren Ort.privat false = some true := by
   decide
 
-/-- Mit 16 darf man in Tirol Bier und Wein kaufen, gebrannten Alkohol und Tabak erst ab 18. -/
+/-- Mit 16 darf man in Tirol Bier und Wein kaufen, gebrannten Alkohol und Tabak/Nikotin erst ab 18.
+    Sonstige Rauschmittel sind im Tiroler Querschnitt nicht modelliert (`none`). -/
 theorem tirol_16_bier_nicht_spirituose :
-    stoffVerboten 16 .bierWein .erwerben Ort.strasse false = false ∧
-    abgabeVerboten 16 .bierWein Ort.strasse = false ∧
-    stoffVerboten 16 .spirituose .erwerben Ort.strasse false = true ∧
-    stoffVerboten 16 .nikotin .erwerben Ort.strasse false = true := by
+    stoffVerboten 16 .bierWein .erwerben Ort.strasse false = some false ∧
+    abgabeVerboten 16 .bierWein Ort.strasse = some false ∧
+    stoffVerboten 16 .spirituose .erwerben Ort.strasse false = some true ∧
+    stoffVerboten 16 .nikotin .erwerben Ort.strasse false = some true ∧
+    stoffVerboten 16 .rauschmittel .konsumieren Ort.strasse false = none := by
   decide
 
 /-- Ab 16 gelten keine Ausgehzeiten mehr. -/

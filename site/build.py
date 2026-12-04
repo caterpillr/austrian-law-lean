@@ -45,23 +45,23 @@ SEITEN = [
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("fragen.html", "faelle.html", "pruefungen.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("fragen.html", "plan.html")
 
 
-def link(href: str) -> str:
+def link(href: str, basis: str = "") -> str:
     """Bildet einen Link der Markdown-Quellen auf einen Link der Webseite ab."""
     if re.match(r"^[a-z]+:", href) or href.startswith("#"):
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
-        return href
+        return (basis + href) if not href.startswith("../") else href
     for quelle, ausgabe, _ in SEITEN:
         if pfad in (quelle, Path(quelle).name):
-            return ausgabe + anker
+            return basis + ausgabe + anker
     m = re.fullmatch(r"(AustrianLawLean(?:/[A-Za-z0-9_]+)*)\.lean", pfad)
     if m:
-        return f"docs/{m.group(1)}.html{anker}"
+        return f"{basis}docs/{m.group(1)}.html{anker}"
     return f"{REPO}/blob/main/{pfad}{anker}"
 
 
@@ -90,14 +90,14 @@ def readme_abschnitt(titel: str) -> str:
     return m.group(1).strip() if m else ""
 
 
-def md_zu_html(text: str, toc: bool = False) -> tuple[str, str]:
+def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"],
                            extension_configs={"toc": {"toc_depth": "2-2"}})
     body = md.convert(listen_trennen(text))
     if toc and md.toc_tokens:
         body = re.sub(r"(</h1>)", r'\1<nav class="toc"><p>Auf dieser Seite</p>' + md.toc + "</nav>",
                       body, count=1)
-    body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1))))}"', body)
+    body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
@@ -109,7 +109,7 @@ def md_zu_html(text: str, toc: bool = False) -> tuple[str, str]:
 DOC = re.compile(r"/--(.*?)-/", re.S)
 
 
-def fragen_html(hat_docs: bool, datei: Path | None = None) -> str:
+def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
     """Zerlegt eine Lean-Datei (Standard: Fragen.lean) in Abschnitte, Fragen und Hilfsdefinitionen und
     setzt sie als HTML. Eine Frage ist eine Deklaration mit „**Frage:**“ und „**Antwort:**“ im Docstring."""
     datei = datei or ROOT / "AustrianLawLean" / "Fragen.lean"
@@ -145,7 +145,7 @@ def fragen_html(hat_docs: bool, datei: Path | None = None) -> str:
             code = re.sub(r"\n\s*\n", "\n", code)
             api = ""
             if hat_docs and name:
-                api = (f' <a class="api" href="docs/{modul}.html#{ns}.'
+                api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
                        f'{html.escape(name.group(1))}">API</a>')
             hilfen_ausgeben()
             aus.append(
@@ -159,32 +159,58 @@ def fragen_html(hat_docs: bool, datei: Path | None = None) -> str:
     return "\n".join(aus)
 
 
-def sammlung_md(hat_docs: bool, ordner: str, nach_abschnitt: str) -> str:
-    """Alle Dateien in `AustrianLawLean/<ordner>/` als Markdown: Dateikopf (Überschriften eine Ebene
-    tiefer), nach dem Abschnitt `nach_abschnitt` die Fragen/Prüfungen als HTML-Block."""
-    teile = []
+def datei_slug(datei: Path) -> str:
+    """Bildet einen Lean-Dateinamen auf eine sprechende URL ab (z. B. `EinbruchUndNotwehr` → `einbruch-und-notwehr`)."""
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", datei.stem)
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1-\2", s)
+    return s.lower()
+
+
+def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_abschnitt: str,
+                       uebersicht: str, uebersicht_titel: str) -> list[dict]:
+    """Bereitet alle Dateien in `AustrianLawLean/<ordner>/` für Übersichtskarten und eigene Unterseiten auf."""
+    eintraege = []
     for datei in sorted((ROOT / "AustrianLawLean" / ordner).glob("*.lean")):
         quelle = datei.read_text(encoding="utf-8")
         kopf = re.search(r"/-!(.*?)-/", quelle, re.S).group(1).strip()
-        sort_key = kopf.splitlines()[0] if kopf else datei.name
-        kopf = re.sub(r"^(#+) ", r"#\1 ", kopf, flags=re.M)
         kopf = re.sub(r"^Keine Rechtsauskunft\. Siehe README\.$", "", kopf, flags=re.M).strip()
+        zeilen = kopf.splitlines()
+        titel = re.sub(r"^#\s*", "", zeilen[0]).strip() if zeilen else datei.stem
+        # Kurzfassung für die Übersichtskarte: erster Absatz nach der Überschrift (bzw. im Sachverhalt)
+        kurz_match = re.search(r"(?:^##\s+[^\n]+\n\n|^#\s+[^\n]+\n\n)([^\n#][^\n]*(?:\n[^\n#][^\n]*)*)", kopf, re.M)
+        kurz = " ".join(kurz_match.group(1).split()) if kurz_match else ""
+        kurz = re.sub(r"\*\*([^*]+)\*\*", r"\1", kurz)
+        if len(kurz) > 220:
+            kurz = kurz[:217].rsplit(" ", 1)[0] + " …"
+        slug = datei_slug(datei)
+        rel_url = f"{unterordner}/{slug}.html"
         quelltext = f"{REPO}/blob/main/{datei.relative_to(ROOT).as_posix()}"
-        fragen = (f"### Fragen und Antworten\n\n<div class=\"fall-fragen\">\n{fragen_html(hat_docs, datei)}\n"
+        fragen = (f"## Fragen und Antworten\n\n<div class=\"fall-fragen\">\n"
+                  f"{fragen_html(hat_docs, datei, basis='../')}\n"
                   f'<p class="quelle">Ganze Datei: <a href="{quelltext}">{datei.relative_to(ROOT).as_posix()}</a>'
                   "</p>\n</div>\n\n")
-        m = re.search(rf"^### {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^### )", kopf, re.S | re.M)
-        kopf = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
-        teile.append((sort_key, kopf))
-    return "\n\n".join(kopf for _, kopf in sorted(teile, key=lambda x: x[0]))
+        m = re.search(rf"^## {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^## )", kopf, re.S | re.M)
+        seite_md = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
+        zurueck = f'<p class="quelle"><a href="../{uebersicht}">← Alle {uebersicht_titel}</a></p>\n\n'
+        seite_md = zurueck + seite_md + "\n\n" + zurueck
+        eintraege.append({
+            "sort_key": titel,
+            "titel": titel,
+            "kurz": kurz,
+            "rel_url": rel_url,
+            "md": seite_md,
+        })
+    return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
-def faelle_md(hat_docs: bool) -> str:
-    return sammlung_md(hat_docs, "Faelle", "Sachverhalt")
-
-
-def pruefungen_md(hat_docs: bool) -> str:
-    return sammlung_md(hat_docs, "Pruefungen", "Dokument")
+def uebersicht_karten_html(eintraege: list[dict]) -> str:
+    karten = [
+        f'<a class="entry-card" href="{html.escape(e["rel_url"])}">'
+        f'<b>{html.escape(e["titel"])}</b>'
+        f'<span>{html.escape(e["kurz"])}</span></a>'
+        for e in eintraege
+    ]
+    return f'<div class="entry">{"".join(karten)}</div>'
 
 
 def kursiv(text: str) -> str:
@@ -222,12 +248,13 @@ def rechtsstand() -> str:
     return f"{stand.day}. {monate[stand.month - 1]} {stand.year}"
 
 
-def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool) -> str:
-    nav = [f'<a href="{a}"{" class=current" if a == aktuell else ""}>{n}</a>' for _, a, n in SEITEN]
+def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool,
+          basis: str = "") -> str:
+    nav = [f'<a href="{basis}{a}"{" class=current" if a == aktuell else ""}>{n}</a>' for _, a, n in SEITEN]
     if hat_docs:
-        nav.append('<a href="docs/index.html">API-Dokumentation</a>')
+        nav.append(f'<a href="{basis}docs/index.html">API-Dokumentation</a>')
     if hat_leanviz:
-        nav.append('<a href="leanviz/">Deklarationskarte</a>')
+        nav.append(f'<a href="{basis}leanviz/">Deklarationskarte</a>')
     nav.append(f'<a href="{REPO}">GitHub</a>')
     kopf = TITEL if titel == TITEL else f"{titel} · {TITEL}"
     return f"""<!doctype html>
@@ -236,15 +263,15 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(kopf)}</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{basis}style.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html">{TITEL}</a>
+  <a class="brand" href="{basis}index.html">{TITEL}</a>
   <nav>{' '.join(nav)}</nav>
 </header>
 <div class="hinweis">Inoffizielles Hobbyprojekt, keine Rechtsauskunft.
-  <a href="index.html#haftungsausschluss">Haftungsausschluss</a></div>
+  <a href="{basis}index.html#haftungsausschluss">Haftungsausschluss</a></div>
 <main>
 {body}
 </main>
@@ -274,18 +301,30 @@ def main() -> None:
         shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
     shutil.copy(ROOT / "site" / "style.css", aus / "style.css")
     shutil.copy(ROOT / "stand.json", aus / "stand.json")
+
+    faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
+    pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
+                                    "pruefungen.html", "Prüfungen")
+
     for quelle, ausgabe, _ in SEITEN:
         text = (ROOT / quelle).read_text(encoding="utf-8")
         text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
         text = text.replace("<!-- STAND -->", rechtsstand())
-        if "<!-- FAELLE -->" in text:
-            text = text.replace("<!-- FAELLE -->", faelle_md(hat_docs))
-        if "<!-- PRUEFUNGEN -->" in text:
-            text = text.replace("<!-- PRUEFUNGEN -->", pruefungen_md(hat_docs))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         body = body.replace("<!-- FRAGEN -->", fragen_html(hat_docs))
+        body = body.replace("<!-- FAELLE -->", uebersicht_karten_html(faelle))
+        body = body.replace("<!-- PRUEFUNGEN -->", uebersicht_karten_html(pruefungen))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
+
+    # Eigene Unterseiten pro Fall und pro Prüfung
+    for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html")):
+        for e in sammlung:
+            ziel = aus / e["rel_url"]
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            titel, body = md_zu_html(e["md"], toc=True, basis="../")
+            ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+
     # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
     (aus / ".nojekyll").write_text("", encoding="utf-8")
 
