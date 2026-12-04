@@ -420,7 +420,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Familienzusammenführung (§ 46); AuslBG: Punktesystem für besonders Hochqualifizierte, Fachkräfte in
   Mangelberufen und sonstige Schlüsselkräfte (§§ 12 bis 12c, Anlagen A bis C), Mindestentgelt.
   *Lieferung:* Fall 7.5.
-- **AP 37 — Sozialhilfe & Wohnbeihilfe (SH-GG, Landesrecht):** Sozialhilfe-Grundsatzgesetz
+- ~~**AP 37 — Sozialhilfe & Wohnbeihilfe (SH-GG, Landesrecht):**~~ Erledigt (`Faelle/Alleinerziehend.lean`, `Fragen/Sozialhilfe.lean`, `SHGG/Anrechnung.lean`, `SHGG/Bezugsberechtigung.lean`, `SHGG/Hoechstsaetze.lean`, `SOHAG/Anrechnung.lean`, `SOHAG/Richtsaetze.lean`, `Sozialhilfe.lean`, `WMG/Anrechnung.lean`, `WMG/Mietbeihilfe.lean`, `WMG/Mindeststandards.lean`, `WWBG/Wohnbeihilfe.lean`). Offen: Sieben Länder (Bgld, Ktn, NÖ, Sbg, Stmk, Tirol, Vbg) und Wohnbeihilfe in anderen Ländern; Netto-Ausgleichszulagenrichtsatz als Basiswert des SH-GG aus der Kundmachung; Haushaltsgemeinschaft und Bedarfsgemeinschaft im Einzelnen; Einsatz der Arbeitskraft, Sanktionen (§ 9 SH-GG); Ausnahme von der Deckelung (20 Prozent je Person); Wohnbeihilfe bei Wohnungen über der angemessenen Fläche und der aktuelle Wiener Richtwert; Anrechnung von Vermögen über dem Freibetrag. *Ursprünglicher Plan:* Sozialhilfe-Grundsatzgesetz
   (Höchstsätze § 5, Anrechnung von Einkommen und Vermögen § 7, Schonvermögen), Ausführung in zwei
   Ländern (etwa Wien: WMG; Steiermark oder Oberösterreich: Sozialhilfegesetz), Wohnbeihilfe in Wien
   (WWFSG: zumutbarer Wohnungsaufwand, anrechenbare Fläche). Länderauswahl nach Muster
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

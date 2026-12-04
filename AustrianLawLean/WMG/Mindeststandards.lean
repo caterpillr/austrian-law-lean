@@ -1,0 +1,205 @@
+/-!
+# Wiener Mindestsicherung: Mindeststandards (§§ 4, 8 WMG, WMG-VO 2026)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wiener Mindestsicherungsgesetz (WMG,
+Gesetzesnummer 20000246) § 4 (`LWI40012397`), § 8 (`LWI40017903`); Verordnung „Mindestsicherung in Wien
+(WMG-VO 2026)“ (Gesetzesnummer 20000740) Art. 1 § 1 (`LWI40017914`). Wien führt das Sozialhilfe-Grundsatzgesetz
+im Wiener Mindestsicherungsgesetz aus.
+
+Zitate:
+* **§ 4 Abs 2 WMG:** „Ein Anspruch auf Mindestsicherung des Lebensunterhalts und Wohnbedarfs einschließlich
+  Mietbeihilfe besteht ab einem errechneten Mindestbetrag von fünf Euro monatlich.“
+* **§ 8 Abs 1 WMG:** „Die Bemessung der Leistungen zur Deckung des Lebensunterhalts und Wohnbedarfs erfolgt
+  auf Grund der Mindeststandards gemäß Abs. 2, die auch einen Grundbetrag zur Deckung des Wohnbedarfs im
+  Ausmaß von 25 vH des jeweiligen Mindeststandards enthalten.“
+* **§ 8 Abs 2 WMG** (Auszug): „Die Mindeststandards für den Bemessungszeitraum von einem Monat betragen: 1.
+  100 vH des Ausgleichszulagenrichtsatzes nach § 293 Abs. 1 lit. a sublit. bb ASVG abzüglich des Betrages
+  für die Krankenversicherung a) für volljährige Personen ab dem vollendeten 25. Lebensjahr, die alleine in
+  der Wohnung leben; […] 2. 70 vH des Wertes nach Z 1 a) für volljährige Personen ab dem vollendeten 25.
+  Lebensjahr, die mit anderen Personen in einer Ehe, eingetragenen Partnerschaft oder Lebensgemeinschaft
+  (Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 2) leben; b) für volljährige Personen ab dem vollendeten 25.
+  Lebensjahr, die mit anderen volljährigen Personen in einer Wohngemeinschaft im Sinne des § 7 Abs. 2 Z 1
+  leben. 2a. 75 vH des Wertes nach Z 1 für volljährige Personen, die die Voraussetzungen des § 8 Abs. 3 Z 1,
+  2 oder 3 erfüllen und die mit anderen Personen in einer Ehe, eingetragenen Partnerschaft oder
+  Lebensgemeinschaft (Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 2) leben. 3. 100 vH des Wertes nach Z 1 für
+  alleinstehende volljährige Personen bis zum vollendeten 25. Lebensjahr, die alleine in der Wohnung leben,
+  unter der Voraussetzung, dass sich diese Personen in diesem Monat in einer Schul- oder Erwerbsausbildung,
+  oder in einem die Geringfügigkeit übersteigenden Beschäftigungsverhältnis befinden oder befunden haben.
+  4. 75 vH des Wertes nach Z 1 für alleinstehende volljährige Personen bis zum vollendeten 25. Lebensjahr, die
+  alleine in der Wohnung leben, wenn sich diese Personen in diesem Monat zu keiner Zeit in einer Schul- oder
+  Erwerbsausbildung oder in einem die Geringfügigkeit übersteigenden Beschäftigungsverhältnis befinden oder
+  befunden haben und keine der Ausnahmen gemäß § 14 Abs. 4 zur Anwendung kommt. […] 7. 27 vH des Wertes nach
+  Z 1 für minderjährige Personen in einer Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 3.“
+* **§ 8 Abs 5 WMG:** „Für zu einer Bedarfsgemeinschaft gehörende minderjährige und volljährige Personen
+  gebührt zum monatlichen Mindeststandard ein Zuschlag in Höhe von 18 vH des Wertes nach Abs. 2 Z 1 pro
+  Monat, wenn ihnen ein Behindertenpass gemäß § 40 Abs. 1 und 2 Bundesbehindertengesetz – BBG ausgestellt
+  wurde.“
+* **§ 8 Abs 6 WMG:** „Die Beträge der Mindeststandards werden durch Verordnung der Landesregierung,
+  allenfalls auch rückwirkend, kundgemacht.“
+* **WMG-VO 2026 Art. 1 § 1 Abs 1:** „Für volljährige Personen ab dem vollendeten 25. Lebensjahr, die alleine
+  in der Wohnung leben, beträgt der Mindeststandard EUR 1.229,89. Dieser enthält einen Grundbetrag zur
+  Deckung des Wohnbedarfs in der Höhe von EUR 307,47.“
+* **WMG-VO 2026 Art. 1 § 1 Abs 5:** „Für volljährige Personen ab dem vollendeten 25. Lebensjahr, die mit
+  anderen Personen in einer Ehe, eingetragenen Partnerschaft oder Lebensgemeinschaft (Bedarfsgemeinschaft
+  gemäß § 7 Abs. 2 Z 2 WMG) leben, beträgt der Mindeststandard EUR 860,92. Dieser enthält einen Grundbetrag
+  zur Deckung des Wohnbedarfs in der Höhe von EUR 215,23.“
+* **WMG-VO 2026 Art. 1 § 1 Abs 12 und 13:** „Für minderjährige Personen gemäß § 7 Abs. 2 Z 3 WMG beträgt der
+  Mindeststandard EUR 332,07. Dieser enthält einen Grundbetrag zur Deckung des Wohnbedarfs in der Höhe von EUR
+  83,02. (13) Der Zuschlag gemäß § 8 Abs. 5 WMG für zu einer Bedarfsgemeinschaft gehörende minderjährige und
+  volljährige Personen, denen ein Behindertenpass gemäß § 40 Abs. 1 und 2 Bundesbehindertengesetz – BBG,
+  BGBl. Nr. 283/1990 in der Fassung BGBl. I Nr. 50/2025, ausgestellt wurde, beträgt EUR 221,38.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die übrigen Beträge der WMG-VO
+2026 (Abs 2 bis 4, 6 bis 11) stehen im Modell in `vo2026`, der Wortlaut ist dort nicht wiederholt.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "WMG §8" --gericht Lvwg`: 124 Treffer; die ersten zehn Rechtssätze betreffen die
+Grundversorgung und subsidiär Schutzberechtigte (§ 8 Abs 2 Z 5 in alter Fassung) und Einzelfälle der
+Bemessung; sie ändern an den hier modellierten Beträgen und Prozentsätzen nichts und sind nicht ausgewertet.
+
+## Befunde
+
+* **Verordnung und Prozentsätze stimmen überein (`vo2026_stimmt_mit_prozentsaetzen`):** Für alle neun
+  Konstellationen entspricht der Betrag der WMG-VO 2026 den Prozentsätzen des § 8 Abs 2 WMG vom Wert nach Z 1
+  (1 229,89 Euro), auf ganze Cent gerundet (kaufmännisch), ebenso der Grundbetrag mit 25 %
+  (`grundbetrag_ist_ein_viertel`) und der Zuschlag für Behinderung mit 18 % (`behindertenzuschlag_18_prozent`).
+* **Ein Kind kostet 27 % (`minderjaehrig_27_prozent`):** Der Mindeststandard einer minderjährigen Person in
+  der Bedarfsgemeinschaft beträgt 332,07 Euro. Das Grundsatzgesetz regelt Minderjährige nicht mehr (Z 3
+  aufgehoben); die Staffelung nach der Kinderzahl fehlt in Wien (Gegensatz: Oberösterreich, siehe
+  `Sozialhilfe.lean`).
+* **Unter fünf Euro gibt es nichts (`unter_fuenf_euro_nichts`):** Die Leistung beträgt entweder null oder
+  mindestens fünf Euro; sie sinkt nie, wenn das Einkommen steigt (`leistung_antiton`).
+
+**Annahmen:** (1) Die Konstellation der Person (Alter, Bedarfsgemeinschaft, Ausbildung) ist Parameter; die
+Zuordnung nach § 7 Abs 2 WMG wird nicht geprüft. (2) Die Beträge stammen aus der WMG-VO 2026 (gilt ab
+1. Jänner 2026); eine spätere Verordnung gibt es im RIS am 4. Dezember 2026 nicht.
+
+## Nicht modelliert
+
+* Zurechnung zur Bedarfsgemeinschaft (§ 7 Abs 2), Sonderzahlungen im April und Oktober (§ 8 Abs 4),
+  Mindeststandard bei stationärer Betreuung, Mindeststandards außerhalb des Abs 2 Z 1 bis 7 (etwa Z 1 lit b
+  bis d im Einzelnen), die Kürzungen bei Pflichtverletzung (§ 14), das Taschengeld (§ 17 Abs 3 mit WMG-VO
+  Art. 1 § 4).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.WMG.Mindeststandards
+
+/-- Konstellationen des § 8 Abs 2 WMG, soweit sie das Modell unterscheidet. -/
+inductive Konstellation where
+  /-- Z 1 lit a: volljährig, ab 25, allein in der Wohnung (auch lit b bis d, § 8 Abs 3 Z 1 bis 3 allein). -/
+  | alleinstehend
+  /-- Z 2 lit a: ab 25 in Ehe, eingetragener Partnerschaft oder Lebensgemeinschaft. -/
+  | paar
+  /-- Z 2 lit b: ab 25 in Wohngemeinschaft mit anderen Volljährigen. -/
+  | wohngemeinschaft
+  /-- Z 2a: dauerhaft arbeitsunfähig, Regelpensionsalter u. a. (§ 8 Abs 3) im Paar. -/
+  | paarDauerhaft
+  /-- Z 3: allein lebend unter 25, in Ausbildung oder Beschäftigung. -/
+  | unter25AlleinAusbildung
+  /-- Z 4: allein lebend unter 25, ohne Ausbildung oder Beschäftigung. -/
+  | unter25AlleinOhne
+  /-- Z 5: unter 25 in Gemeinschaft, in Ausbildung oder Beschäftigung. -/
+  | unter25GemeinschaftAusbildung
+  /-- Z 6: unter 25 in Gemeinschaft, ohne Ausbildung oder Beschäftigung. -/
+  | unter25GemeinschaftOhne
+  /-- Z 7: minderjährige Person in der Bedarfsgemeinschaft. -/
+  | minderjaehrig
+  deriving DecidableEq, Repr
+
+/-- Alle Konstellationen, für Aussagen über jede. -/
+def Konstellation.alle : List Konstellation :=
+  [.alleinstehend, .paar, .wohngemeinschaft, .paarDauerhaft, .unter25AlleinAusbildung,
+   .unter25AlleinOhne, .unter25GemeinschaftAusbildung, .unter25GemeinschaftOhne, .minderjaehrig]
+
+/-- § 8 Abs 2 WMG: Prozentsatz vom Wert nach Z 1 in Promille. -/
+def Konstellation.promille : Konstellation → Nat
+  | .alleinstehend => 1000
+  | .paar => 700
+  | .wohngemeinschaft => 700
+  | .paarDauerhaft => 750
+  | .unter25AlleinAusbildung => 1000
+  | .unter25AlleinOhne => 750
+  | .unter25GemeinschaftAusbildung => 750
+  | .unter25GemeinschaftOhne => 500
+  | .minderjaehrig => 270
+
+/-- WMG-VO 2026 Art. 1 § 1: Mindeststandard je Monat in Cent (Abs 1, 5, 6, 7, 8, 9, 10, 11, 12). -/
+def vo2026 : Konstellation → Nat
+  | .alleinstehend => 122989
+  | .paar => 86092
+  | .wohngemeinschaft => 86092
+  | .paarDauerhaft => 92242
+  | .unter25AlleinAusbildung => 122989
+  | .unter25AlleinOhne => 92242
+  | .unter25GemeinschaftAusbildung => 92242
+  | .unter25GemeinschaftOhne => 61495
+  | .minderjaehrig => 33207
+
+/-- WMG-VO 2026 Art. 1 § 1: Grundbetrag zur Deckung des Wohnbedarfs (25 % des Mindeststandards) in Cent. -/
+def grundbetrag2026 : Konstellation → Nat
+  | .alleinstehend => 30747
+  | .paar => 21523
+  | .wohngemeinschaft => 21523
+  | .paarDauerhaft => 23061
+  | .unter25AlleinAusbildung => 30747
+  | .unter25AlleinOhne => 23061
+  | .unter25GemeinschaftAusbildung => 23061
+  | .unter25GemeinschaftOhne => 15374
+  | .minderjaehrig => 8302
+
+/-- WMG-VO 2026 Art. 1 § 1 Abs 13: Zuschlag für Behindertenpass in Cent (18 % vom Wert nach Z 1). -/
+def behindertenzuschlag2026 : Nat := 22138
+
+/-- Der Wert nach § 8 Abs 2 Z 1 WMG 2026 in Cent (WMG-VO 2026 Art. 1 § 1 Abs 1). -/
+def wertZ1 : Nat := 122989
+
+/-- Kaufmännisch gerundeter Promilleanteil (halbe Cent aufwärts). -/
+def rund (basis promille : Nat) : Nat := (basis * promille + 500) / 1000
+
+/-- § 4 Abs 2 WMG: Monatsleistung in Cent bei Mindeststandard `ms` und anzurechnendem Einkommen `e`: der
+    Unterschied, wenn er mindestens fünf Euro beträgt, sonst nichts. -/
+def monatsleistung (ms e : Nat) : Nat := if 500 ≤ ms - e then ms - e else 0
+
+/-- Beispiele: Alleinstehende 1 229,89 Euro, Paar je 860,92 Euro, Kind 332,07 Euro; bei 1 000 Euro
+    Einkommen bleiben 229,89 Euro; bei 1 226 Euro Einkommen wären es nur 3,89 Euro, also nichts. -/
+example :
+    vo2026 .alleinstehend = 122989 ∧ vo2026 .paar = 86092 ∧ vo2026 .minderjaehrig = 33207 ∧
+    monatsleistung (vo2026 .alleinstehend) 100000 = 22989 ∧
+    monatsleistung (vo2026 .alleinstehend) 122600 = 0 ∧
+    monatsleistung (vo2026 .alleinstehend) 122400 = 589 := by
+  decide
+
+/-- Befund: Die Beträge der WMG-VO 2026 entsprechen den Prozentsätzen des § 8 Abs 2 WMG vom Wert nach Z 1,
+    kaufmännisch auf ganze Cent gerundet. -/
+theorem vo2026_stimmt_mit_prozentsaetzen :
+    Konstellation.alle.all (fun k => vo2026 k == rund wertZ1 k.promille) = true := by
+  decide
+
+/-- Befund: Der Grundbetrag zur Deckung des Wohnbedarfs ist 25 % des jeweiligen Mindeststandards (§ 8
+    Abs 1 WMG), kaufmännisch gerundet. -/
+theorem grundbetrag_ist_ein_viertel :
+    Konstellation.alle.all (fun k => grundbetrag2026 k == rund (vo2026 k) 250) = true := by
+  decide
+
+/-- Befund: Der Zuschlag für den Behindertenpass sind 18 % vom Wert nach Z 1 (§ 8 Abs 5 WMG). -/
+theorem behindertenzuschlag_18_prozent : behindertenzuschlag2026 = rund wertZ1 180 := by decide
+
+/-- Befund: Ein Kind in der Bedarfsgemeinschaft hat einen Mindeststandard von 27 % des Werts nach Z 1:
+    332,07 Euro (§ 8 Abs 2 Z 7 WMG). -/
+theorem minderjaehrig_27_prozent :
+    Konstellation.minderjaehrig.promille = 270 ∧ vo2026 .minderjaehrig = 33207 := by decide
+
+/-- Befund: Unter fünf Euro gibt es nichts: die Monatsleistung ist null oder mindestens 500 Cent. -/
+theorem unter_fuenf_euro_nichts (ms e : Nat) :
+    monatsleistung ms e = 0 ∨ 500 ≤ monatsleistung ms e := by
+  unfold monatsleistung; split <;> omega
+
+/-- Befund: Steigt das Einkommen, sinkt die Monatsleistung nie. -/
+theorem leistung_antiton (ms e e' : Nat) (h : e ≤ e') : monatsleistung ms e' ≤ monatsleistung ms e := by
+  unfold monatsleistung
+  split <;> split <;> omega
+
+end AustrianLawLean.WMG.Mindeststandards

@@ -10695,6 +10695,318 @@
         "AustrianLawLean/AuslBG/Punkte.lean"
       ],
       "notiz": "Anlage C, in Zahlen wiedergegeben"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40214601",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean"
+      ],
+      "notiz": "nur Abs 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40214602",
+      "dateien": [
+        "AustrianLawLean/SHGG/Anrechnung.lean"
+      ],
+      "notiz": "Abs 3 und Abs 6 Satz 2 zitiert"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214603",
+      "dateien": [
+        "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ]
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40269821",
+      "dateien": [
+        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40269822",
+      "dateien": [
+        "AustrianLawLean/SHGG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 Satz 1, 6 und 8 zitiert"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40012397",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017903",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7)"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40017912",
+      "dateien": [
+        "AustrianLawLean/WMG/Mietbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40017624",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 6 Z 1 zitiert"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012418",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017904",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Z 4 und 5 zitiert"
+    },
+    {
+      "kurz": "WMG-VO 2026",
+      "land": "Wien",
+      "gesetzesnummer": "20000740",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40017914",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Verordnung Mindestsicherung in Wien (WMG-VO 2026); Abs 1, 5, 12, 13 zitiert"
+    },
+    {
+      "kurz": "WMG-VO 2026",
+      "land": "Wien",
+      "gesetzesnummer": "20000740",
+      "art": "§",
+      "nummer": "Art. 1 § 2",
+      "dokumentnummer": "LWI40017915",
+      "dateien": [
+        "AustrianLawLean/WMG/Mietbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Mietbeihilfenobergrenzen; Abs 1 teilweise und Abs 4 zitiert"
+    },
+    {
+      "kurz": "WMG-VO 2026",
+      "land": "Wien",
+      "gesetzesnummer": "20000740",
+      "art": "§",
+      "nummer": "Art. 1 § 3",
+      "dokumentnummer": "LWI40017916",
+      "dateien": [
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Vermögensfreibetrag"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017897",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Wiener Wohnbeihilfegesetz; Abs 4 Satz 1 und Abs 5 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017898",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017471",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur im Fall genannt, Abs 1 im Modell als Voraussetzung"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40017472",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017899",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 7 zitiert"
+    },
+    {
+      "kurz": "WWBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017474",
+      "dateien": [
+        "AustrianLawLean/WWBG/Wohnbeihilfe.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40020507",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40026608",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 2 bis 5 und 9 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40020510",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Richtsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40023705",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "Abs 4 und 5 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40020518",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Anrechnung.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -12381,6 +12693,15 @@
       "dateien": [
         "AustrianLawLean/AuslBG/Punkte.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Mindeststandards.lean"
+      ],
+      "notiz": "124 Treffer, die ersten zehn Rechtssätze betreffen Grundversorgung und Einzelfälle, nicht ausgewertet"
     }
   ],
   "abdeckung": [
