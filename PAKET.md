@@ -175,6 +175,10 @@ die Fragen.
   Bedingungen (etwa „nur mit Dreiviertelmehrheit im Vertrag“) gehören hinein.
 * **„Lesart“ ohne Rechtsprechung.** Wer etwas als Lesart markiert, fragt zuerst `ris.py judikatur` ab;
   oft hat der VwGH oder OGH die Frage schon entschieden.
+* **Selbst hochgerechnete Beträge.** Einen valorisierten Betrag (Grenze mal Aufwertungszahl) nicht
+  ableiten, sondern in der Kundmachung des Jahres suchen; fehlt er dort, ist die Aufwertung vielleicht
+  ausgesetzt (AP 17: Geringfügigkeitsgrenze 2026). Gesetzesnummern nie aus dem Gedächtnis, sondern mit
+  `ris.py gesetz` bestätigen (AP 16: VwGVG).
 
 ## Abschlussbericht an den Hauptagenten
 

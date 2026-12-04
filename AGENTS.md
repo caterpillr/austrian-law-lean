@@ -166,6 +166,12 @@ Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit 
 * 2026-12-04 (Unterbrechung): Endet die Sitzung des Hauptagenten, stoppen auch die Subagenten im
   Hintergrund. Nach dem Neustart sofort prüfen, welche Pakete offen sind (`paket/tmp-AP*`, ungetrackte
   Dateien), und die Agenten per Nachricht fortsetzen, nicht neu starten; ihr Verlauf bleibt erhalten.
+  Dasselbe gilt, wenn das Nutzungslimit Agenten abbricht (Welle 6): nach dem Zurücksetzen per
+  Nachricht fortsetzen.
+* 2026-12-04 (Welle 6): Zwei Fehler hätte nur ein Blick ins RIS gefunden: eine aus dem Gedächtnis
+  angegebene Gesetzesnummer (VwGVG) und eine selbst hochgerechnete Geringfügigkeitsgrenze 2026, die
+  in der Kundmachung fehlt. Beim Einpflegen Gesetzesnummern mit `ris.py gesetz` und Jahresbeträge
+  gegen die Kundmachung prüfen; steht jetzt auch in PAKET.md.
 * 2026-12-04 (Review, offen): `BgldJSchG/Querschnitt.lean:93` und `NOeJG/Querschnitt.lean:97` liefern
   für den Erwerb von Rauschmitteln `false` („nicht verboten“), obwohl das Landesgesetz den Erwerb nicht
   regelt; `Jugendschutz.darf` macht daraus `some true`. Ehrlich wäre `none` wie bei der Abgabe.
