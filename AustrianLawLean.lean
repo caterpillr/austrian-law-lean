@@ -416,3 +416,8 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.Faelle.DaheimOderHeim
+import AustrianLawLean.Fragen.Pflege
+import AustrianLawLean.HBeG.Betreuung
+import AustrianLawLean.HBeG.Foerderung
+import AustrianLawLean.KSchG.Heimvertrag

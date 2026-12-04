@@ -13269,6 +13269,146 @@
         "AustrianLawLean/WrParkG/Parkometer.lean"
       ],
       "notiz": "Anlage (Tatbestände und Beträge) im RIS nur als PDF"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097466",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/HBeG/Foerderung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Art. 1 § 1; Abs 2 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40088231",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Art. 1 § 3; Abs 1 bis 4 und 6 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40097467",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Art. 1 § 4; Abs 1 zitiert"
+    },
+    {
+      "kurz": "HBeG",
+      "gesetzesnummer": "20005362",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40088233",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Art. 1 § 5; nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40172630",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40050342",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27d",
+      "dokumentnummer": "NOR40204975",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27e",
+      "dokumentnummer": "NOR40050345",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27f",
+      "dokumentnummer": "NOR40050346",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27g",
+      "dokumentnummer": "NOR40050347",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27h",
+      "dokumentnummer": "NOR40050348",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ]
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "27i",
+      "dokumentnummer": "NOR40050349",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
+        "AustrianLawLean/Faelle/DaheimOderHeim.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Satz 2 zitiert"
     }
   ],
   "judikatur": [
@@ -15376,6 +15516,31 @@
       "dateien": [
         "AustrianLawLean/WrParkG/Parkometer.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §27f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HBeG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer (auch Hausbetreuungsgesetz, HBeG §1)"
     }
   ],
   "abdeckung": [

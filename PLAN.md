@@ -491,7 +491,7 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   CO2-Ausstoß und Malus, Befreiungen (E-Autos), motorbezogene Versicherungssteuer nach kW und
   CO2, Kurzparkzonen und Parkometerabgabe in Wien (Gesetz und Verordnung). Anschluss: `KFG/`, `StVO/`.
   *Lieferung:* Fall 6.10.
-- **AP 52 — Pflege zu Hause und im Heim (HBeG, KSchG §§ 27b ff):** Hausbetreuungsgesetz
+- ~~**AP 52 — Pflege zu Hause und im Heim (HBeG, KSchG §§ 27b ff):**~~ Erledigt (`Faelle/DaheimOderHeim.lean`, `Fragen/Pflege.lean`, `HBeG/Betreuung.lean`, `HBeG/Foerderung.lean`, `KSchG/Heimvertrag.lean`). Offen: HGHAG (Arbeitsverhältnis zu Privathaushalten), Landes-Betreuungs- und Heimgesetze, HeimAufG (Freiheitsbeschränkungen), echte Beträge der Förderrichtlinie (nicht im RIS), KSchG § 27b Abs 2, § 27c, § 27g Abs 2 bis 5, § 27i Abs 2 und 3, Klauselkontrolle von Heimverträgen nach § 6 KSchG, GewO §§ 159 und 161 (Personenbetreuung als Gewerbe). *Ursprünglicher Plan:* Hausbetreuungsgesetz
   (Arbeitszeit, Ruhezeit, Betreuungsverhältnis), Förderung der 24-Stunden-Betreuung (Richtlinie nur als
   Parameter), Heimvertrag (§§ 27b bis 27i KSchG: Inhalt, Entgeltminderung bei Abwesenheit,
   Kündigung). Anschluss: `BPGG/`, `ABGB/Erwachsenenschutz`. *Lieferung:* Fall 2.10.
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO), AP 49 (HeizKG), AP 50 (TKG 2021), AP 51 (NoVAG, VersStG, Parkometergesetz Wien).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO), AP 49 (HeizKG), AP 50 (TKG 2021), AP 51 (NoVAG, VersStG, Parkometergesetz Wien), AP 52 (HBeG, KSchG Heimvertrag).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
