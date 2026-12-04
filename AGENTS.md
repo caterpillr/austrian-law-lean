@@ -133,3 +133,38 @@ prüfbar und aussagekräftig** ist:
      nur pushen, wenn die Freigabe für das Paket bzw. pauschal erneut bestätigt wurde.
    * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
      `markdown` ausschließlich `uv run --no-project --with …` verwenden.
+
+## 4. Breite vor Tiefe: Arbeitspakete mit Subagenten (seit 4. 12. 2026)
+
+Harald hat entschieden, zuerst alle Arbeitspakete aus `PLAN.md` in die Breite zu formalisieren und
+Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
+
+1. **Hauptagent (Opus)** plant die Welle: zwei bis drei Pakete gleichzeitig, mit getrennten
+   Verzeichnissen. Er vergibt im Auftrag die Nummern für Fälle und Prüfungen und nennt jedem
+   Subagenten die Dateien, die ihm gehören, und die Dateien der anderen Agenten.
+2. **Subagenten (Sonnet)**, einer pro Paket, lesen zuerst `PAKET.md` und arbeiten danach. Sie legen
+   nur eigene neue Dateien an (Module, `AustrianLawLean/Fragen/<Thema>.lean`, Fall, Prüfung). Alles
+   Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
+   mit `tools/zitate.py` und committen nicht.
+3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
+   (stand.json, Importe, README), PLAN abhaken, Befund auf die Startseite, ganzer Gate
+   (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
+4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
+   Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und
+   Fragen. Gepusht wird nur mit Haralds Freigabe.
+
+### Notizen zur Verbesserung der Arbeitsweise
+
+Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
+
+* 2026-12-04: `tools/zitate.py` prüft bisher nur Normtexte (NOR…, L??…). Zitate aus Urteilen und
+  Rechtssätzen (RS…, ECLI) ergeben Fehlalarme. Diese Dokumente sollten ebenfalls geholt und
+  zwischengespeichert werden.
+* 2026-12-04: Beim ersten Lauf über die vorhandenen Dateien wurde ein Zitat in
+  `FSG/Mindestalter.lean` (§ 19 Abs 1 FSG) nicht im RIS-Text gefunden. Wahrscheinlich ist es eine
+  ältere Fassung; das ist zu prüfen.
+* 2026-12-04: Der Absatz über die Fälle auf der Startseite (`site/start.md`) wächst mit jedem Fall.
+  Bei vielen Paketen sollten dort nur noch Karten stehen, die aus `Faelle/` erzeugt werden.
+* 2026-12-04: Mehrere `lake build` laufen gleichzeitig im selben Verzeichnis. Das geht, solange jeder
+  nur eigene Module baut und die gemeinsamen Abhängigkeiten schon gebaut sind. Bei seltsamen
+  Build-Fehlern zuerst daran denken.
