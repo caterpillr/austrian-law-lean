@@ -99,6 +99,9 @@ bleibt dem Aufrufer (OGH RS0110698).
 
 ## Nicht modelliert
 
+* Die Übertragung der Geschäftsführung auf einzelne Gesellschafter (§ 1189 Abs 2, die übrigen sind
+  ausgeschlossen): Das Modell (`zulaessig`) nimmt an, dass der Handelnde zur Geschäftsführung berechtigt
+  ist; die Pflichten nach § 1189 Abs 3 und 4 fehlen ebenso.
 * Die Verjährung der Nachhaftung (§ 1202 Abs 2 Satz 3) und die Entlassung aus der Haftung im Einzelnen;
   Haftung des eintretenden Gesellschafters (§ 1202 Abs 1) nur als Parameter `beigetreten`.
 * Gesellschaftsvermögen, Vermögensordnung und Rechte der Gesellschafter (§§ 1178, 1180, 1188, 1194),
@@ -217,10 +220,16 @@ inductive Verpflichtet where
   deriving DecidableEq, Repr
 
 /-- § 1199 Abs 2: Schließt ein Gesellschafter auf Rechnung der Gesellschaft, aber im eigenen Namen ab,
-    wird er allein dem Dritten gegenüber berechtigt und verpflichtet. Handelt er im Namen aller und mit
-    Vertretungsmacht, werden alle verpflichtet. -/
-def verpflichtet (imEigenenNamen : Bool) : Verpflichtet :=
-  if imEigenenNamen then .nurHandelnder else .alleGesellschafter
+    wird er allein dem Dritten gegenüber berechtigt und verpflichtet. Handelt er im Namen der Gesellschaft,
+    werden alle Gesellschafter nur verpflichtet, wenn er Vertretungsmacht hat oder § 1197 Abs 2 eingreift
+    (`bindetAlle`); sonst weiß das Modell nicht, wer verpflichtet wird (`none`: etwa Haftung des
+    Handelnden ohne Vertretungsmacht, nicht modelliert). -/
+def verpflichtet (imEigenenNamen vertretungsbefugt unternehmerischOderUnternehmerBeteiligt
+    dritterGutglaeubig : Bool) : Option Verpflichtet :=
+  if imEigenenNamen then some .nurHandelnder
+  else if bindetAlle vertretungsbefugt unternehmerischOderUnternehmerBeteiligt dritterGutglaeubig then
+    some .alleGesellschafter
+  else none
 
 /-- § 1202 Abs 1: Der eintretende Gesellschafter haftet für Verbindlichkeiten aus der Zeit vor seinem Eintritt
     nur, soweit er den Rechtsverhältnissen beitritt, auf denen sie beruhen. -/
@@ -335,7 +344,10 @@ theorem haftung_beispiele :
     bindetAlle false true true = true ∧ bindetAlle false true false = false ∧
     bindetAlle false false true = false ∧ bindetAlle true false false = true ∧
     haftung false = .gesamtschuldner ∧ haftung true = .wieVereinbart ∧
-    verpflichtet true = .nurHandelnder ∧ verpflichtet false = .alleGesellschafter ∧
+    verpflichtet true false false false = some .nurHandelnder ∧
+    verpflichtet false true false false = some .alleGesellschafter ∧
+    verpflichtet false false true true = some .alleGesellschafter ∧
+    verpflichtet false false false false = none ∧
     eintretenderHaftet false = false ∧ eintretenderHaftet true = true ∧
     ausscheidenderHaftet false 60 = true ∧ ausscheidenderHaftet false 61 = false ∧
     ausscheidenderHaftet true 12 = false := by

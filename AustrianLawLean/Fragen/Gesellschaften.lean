@@ -41,6 +41,7 @@ theorem frage_kommanditistin :
     let mara : Gesellschafter := { art := .kommanditist, haftsumme := 5000000, eingezahlt := 2000000 }
     haftung mara .nachEintragung = .hoechstens 3000000 ∧
     haftung { mara with eingezahlt := 5000000 } .nachEintragung = .hoechstens 0 ∧
+    haftung { mara with zurueckgezahlt := 500000 } .nachEintragung = .hoechstens 3500000 ∧
     haftung { art := .unbeschraenkt } .nachEintragung = .unbeschraenkt := by
   decide
 

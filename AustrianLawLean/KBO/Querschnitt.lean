@@ -40,15 +40,17 @@ Treffer unter diesen Kurzbezeichnungen. Es wird keine Rechtsprechung übernommen
   baubewilligungspflichtig (`zweiter_carport_bewilligung`).
 * **Photovoltaik (`pv_mitteilung`):** Jede Anlage, die erneuerbare Energie erzeugt, ist
   mitteilungspflichtig, unabhängig von der Größe (die Raumordnung kann daneben Grenzen setzen).
-* **Einfriedung (`einfriedung_randfaelle`):** Nur Leichtbauweise bis 2 m ist mitteilungspflichtig;
-  höhere Leichtbau-Einfriedungen sind baubewilligungspflichtig, Mauern ergeben `none`.
+* **Einfriedung (`einfriedung_randfaelle`):** Nur Leichtbauweise bis 2 m mit einer Sockelmauer bis
+  0,50 m (Z 3 mit Z 4) ist mitteilungspflichtig; höhere Leichtbau-Einfriedungen sind
+  baubewilligungspflichtig, Mauern und Sockel über 0,50 m ergeben `none` (`einfriedung_sockel_ueber_50`).
 
 ## Nicht modelliert
 
 * Schutzzonen und Ortsbild (§ 8 betrifft Auffassungsunterschiede im Verfahren; `schutzzone = true`
   ergibt `none`).
-* Einfriedungen als Mauer (Sockelmauern bis 0,50 m, Stützmauern bis 1 m: `none`, weil das Modell
-  Mauer und Sockel nicht trennt), Terrassenüberdachungen, Pergolen (Z 15, 16).
+* Einfriedungen als Mauer und Leichtbau-Einfriedungen mit einer Sockelhöhe über 0,50 m (Sockelmauern
+  bis 0,50 m und Stützmauern bis 1 m sind eigene Mitteilungsfälle, Z 4 und Z 5; Einfriedung samt
+  Stützmauer bis 2,50 m Gesamthöhe, Z 3: `none`), Terrassenüberdachungen, Pergolen (Z 15, 16).
 * Wasserbecken innerhalb von Gebäuden (das Modell nimmt ein Becken im Freien an), Abdeckungen.
 * Die Anforderungen des Abs 3 (etwa § 26 und § 27) und das Mitteilungsverfahren im Einzelnen (Abs 4).
 * Photovoltaik-Freiflächenanlagen nach dem Raumordnungsrecht (K-ROG 2021).
@@ -72,8 +74,8 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   | .carport f h =>
       some (if f ≤ qm 40 && h ≤ 350 && !l.erleichterungSchonGenutzt then .mitteilung
             else .bewilligung)
-  | .einfriedung h _ m =>
-      if m then none else some (if h ≤ meter 2 then .mitteilung else .bewilligung)
+  | .einfriedung h s m =>
+      if m || s > 50 then none else some (if h ≤ meter 2 then .mitteilung else .bewilligung)
 
 /-- Randfälle beim Gartenhaus im Hausgarten: 25 m² und 3,50 m mitteilungspflichtig, 1 dm² oder 1 cm
     mehr baubewilligungspflichtig. -/
@@ -116,6 +118,14 @@ theorem einfriedung_randfaelle :
     verfahren (.einfriedung 200 30 false) Lage.hausgarten = some .mitteilung ∧
     verfahren (.einfriedung 201 30 false) Lage.hausgarten = some .bewilligung ∧
     verfahren (.einfriedung 150 30 true) Lage.hausgarten = none := by
+  decide
+
+/-- Eine Leichtbau-Einfriedung mit einem Sockel über 0,50 m fällt nicht unter Z 3 mit Z 4: nicht
+    modelliert (`none`), nicht mehr Mitteilung; mit Sockel genau 0,50 m bleibt es bei der Mitteilung. -/
+theorem einfriedung_sockel_ueber_50 :
+    verfahren (.einfriedung 180 80 false) Lage.hausgarten = none ∧
+    verfahren (.einfriedung 180 51 false) Lage.hausgarten = none ∧
+    verfahren (.einfriedung 180 50 false) Lage.hausgarten = some .mitteilung := by
   decide
 
 /-- Kärnten kennt für diese Vorhaben nie ein „frei“ (Modell): jedes Ergebnis ist `none`, Mitteilung

@@ -70,7 +70,8 @@ structure Photovoltaik where
     (Flugdach) über einem Stellplatz. -/
 inductive Vorhaben
   /-- Gartenhaus: Grundfläche (dm²), Höhe (cm), längste Seite (cm), an mindestens drei Seiten von
-      außen zugänglich. -/
+      außen zugänglich (erreichbar: freistehend oder höchstens an einer Seite angebaut; auch ein
+      geschlossenes Häuschen ist zugänglich, es muss nicht offen gebaut sein). -/
   | gartenhaus (grundflaeche hoehe laengsteSeite : Nat) (dreiSeitenZugaenglich : Bool)
   /-- Schwimmbecken: Rauminhalt (Liter), Wasserfläche (dm²), Tiefe (cm), Höhe des obersten Abschlusses
       über dem angrenzenden Gelände (cm). -/
@@ -119,16 +120,21 @@ structure Lage where
   /-- Die Erleichterung für „ein“ Vorhaben dieser Art je Wohnung oder Wohngebäude wurde schon
       genutzt (Gartenhütte, Nebenanlage, überdachter Stellplatz). -/
   erleichterungSchonGenutzt : Bool
+  /-- Das Vorhaben (Gartenhaus, Carport) ist an ein Gebäude angebaut, nicht freistehend. Wo ein Land
+      nur „freistehende“ Bauten freistellt (Oberösterreich § 26 Z 11, Burgenland § 16 Abs 3 Z 3),
+      gilt die Freistellung dann nicht. -/
+  angebaut : Bool
   deriving DecidableEq, Repr
 
 /-- Beispielwert: gewöhnlicher Hausgarten im Bauland, ohne Schutzzone und Sonderfälle, 5 m von der
-    Nachbargrenze, einsehbar, Abstandsflächen eingehalten, Erleichterung noch nicht genutzt. -/
+    Nachbargrenze, einsehbar, Abstandsflächen eingehalten, Erleichterung noch nicht genutzt, freistehend
+    (nicht angebaut). -/
 def Lage.hausgarten : Lage :=
   { widmung := .bauland, schutzzone := false, gruenlandSchutzgebiet := false, bausperre := false,
     gelaendegleich := true, nachbarabstand := meter 5, unmittelbarBebaubar := true,
     vordererBauwich := false, gegenOeffentlicheFlaeche := false, einsehbar := true,
     elektrizitaetsrecht := false, sonstigesFachrecht := false,
-    abstandsflaechenEingehalten := true, erleichterungSchonGenutzt := false }
+    abstandsflaechenEingehalten := true, erleichterungSchonGenutzt := false, angebaut := false }
 
 /-- Was das Baurecht verlangt. -/
 inductive Verfahren

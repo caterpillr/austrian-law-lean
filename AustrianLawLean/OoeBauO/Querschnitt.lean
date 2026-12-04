@@ -55,8 +55,9 @@ nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
   Wasserfläche (höchstens 50 m²), nicht der Rauminhalt. Ein 40 m³ großes Becken kann daher frei sein
   (1,40 m tief, 28 m²) oder anzeigepflichtig (1,60 m tief). Frei ist die Anlage nur, wenn beide Grenzen
   eingehalten sind.
-* **Carport (`carport_randfaelle`):** Wie das Gartenhaus drei Stufen, aber die zweite reicht bis 50 m²
-  (§ 25 Z 9b), danach ist die Einordnung offen (`none`).
+* **Carport (`carport_randfaelle`, `angebaut_nicht_frei`):** Zwei Stufen und dann offen: freistehend bis
+  einschließlich 15 m² frei, bis 50 m² anzeigepflichtig (§ 25 Z 9b), darüber ist die Einordnung offen
+  (`none`). Ein an das Haus angebauter Carport ist auch bei 15 m² nicht frei, sondern anzeigepflichtig.
 * **Photovoltaik (`pv_ohne_elektrorecht_frei`):** Die Bauordnung verlangt bei Photovoltaik nichts, die
   Größe spielt keine Rolle; mit elektrizitätsrechtlicher Bewilligungspflicht antwortet das Modell
   `none`, weil dort das Elektrizitätsrecht entscheidet.
@@ -84,9 +85,10 @@ open Grundlagen.Bauen
 
 /-- § 26 Z 11: nicht Wohnzwecken dienende ebenerdige, eingeschossige, freistehende Gebäude oder
     Schutzdächer bis 15 m² bebauter Fläche im Bauland, die den bau- und raumordnungsrechtlichen
-    Bestimmungen entsprechen. -/
+    Bestimmungen entsprechen. „Freistehend“ ist `Lage.angebaut = false`; angebaute Bauten fallen
+    nicht unter Z 11 (§ 25 Abs 1 Z 9 und Z 9b nennen dagegen auch angebaute Schutzdächer). -/
 def kleinbauFrei (flaeche : Nat) (l : Lage) : Bool :=
-  flaeche ≤ qm 15 && l.widmung.istBauland && l.abstandsflaechenEingehalten
+  flaeche ≤ qm 15 && l.widmung.istBauland && l.abstandsflaechenEingehalten && !l.angebaut
 
 /-- § 26 Z 7 und § 25 Abs 1 Z 6: Wasserbecken mit Tiefe bis 1,50 m und Wasserfläche bis 50 m² sind
     frei, sonst anzeigepflichtig. -/
@@ -156,6 +158,14 @@ theorem carport_randfaelle :
     verfahren (.carport (qm 15 + 1) 250) Lage.hausgarten = some .anzeige ∧
     verfahren (.carport (qm 50) 250) Lage.hausgarten = some .anzeige ∧
     verfahren (.carport (qm 50 + 1) 250) Lage.hausgarten = none := by
+  decide
+
+/-- Angebaute Bauten sind nicht „freistehend“ im Sinn des § 26 Z 11: Ein angebauter Carport oder ein
+    angebautes Gartenhaus mit 15 m² ist anzeigepflichtig statt frei (§ 25 Abs 1 Z 9b und Z 9). -/
+theorem angebaut_nicht_frei :
+    verfahren (.carport (qm 15) 250) { Lage.hausgarten with angebaut := true } = some .anzeige ∧
+    verfahren (.gartenhaus (qm 15) 250 400 true) { Lage.hausgarten with angebaut := true }
+      = some .anzeige := by
   decide
 
 /-- Randfälle bei Einfriedungen: Mauern bis 1,50 m frei, 1,51 m anzeigepflichtig; ein 2-m-Zaun frei. -/

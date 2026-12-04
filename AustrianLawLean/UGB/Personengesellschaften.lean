@@ -87,17 +87,23 @@ zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §17
 * **Geleistete Einlage befreit (`einlage_befreit`):** Nach der Eintragung ist die Haftung des Kommanditisten
   ausgeschlossen, soweit die Einlage geleistet ist; hat er die Haftsumme voll eingezahlt, haftet er für
   neue Schulden gar nicht mehr persönlich. Hat er nichts eingezahlt, haftet er bis zur ganzen Haftsumme
-  (`kg_der_geschwister`).
+  (`beispiel_haftung`).
 * **Rückzahlung lässt die Haftung wieder aufleben (`rueckzahlung_laesst_haftung_wiederaufleben`):** Zahlt die
-  Gesellschaft dem Kommanditisten Einlage zurück, haftet er in Höhe des zurückgezahlten Betrags wieder.
+  Gesellschaft dem Kommanditisten Einlage zurück, haftet er in Höhe des zurückgezahlten Betrags wieder,
+  aber nie über die Haftsumme hinaus (die Haftung ist ein Betrag zwischen null und der Haftsumme; der
+  Satz zeigt die Monotonie, die Obergrenze folgt aus `kommanditist_nie_mehr_als_haftsumme`).
 * **Vor der Eintragung nie weniger Haftung als danach (`nach_eintragung_nie_mehr_als_vor`):** Für Schulden bis
   zur Eintragung haftet der Kommanditist bis zur Haftsumme (§ 176 Abs 1), nach der Eintragung nur noch,
-  soweit die Einlage nicht geleistet ist (§ 171 Abs 1). Im Modell gilt vor der Eintragung die volle
-  Haftsumme als Grenze; ob die geleistete Einlage dort angerechnet wird, sagt § 176 Abs 1 nicht
-  ausdrücklich (anders Abs 2, der auf § 171 Abs 1 verweist).
-* **Kommanditist weder Vertreter noch Geschäftsführer (`kommanditist_nie_vertretungsbefugt`):** Der
-  Kommanditist darf die KG nicht vertreten (§ 170) und kann Handlungen nur widersprechen, wenn sie über den
-  gewöhnlichen Betrieb hinausgehen (§ 164).
+  soweit die Einlage nicht geleistet ist (§ 171 Abs 1). Im Modell gilt für die Gründungsphase (Abs 1,
+  `Phase.vorEintragung`) die volle Haftsumme als Grenze; ob die geleistete Einlage dort angerechnet
+  wird, sagt Abs 1 nicht ausdrücklich. Beim Eintritt in eine bestehende Gesellschaft (Abs 2) verweist
+  Satz 2 dagegen auf § 171 Abs 1: Dort wird die geleistete Einlage angerechnet
+  (`zwischen_eintritt_und_eintragung_wie_nach_eintragung`).
+* **Kommanditist als solcher nie vertretungsbefugt (`kommanditist_nie_vertretungsbefugt`):** Der
+  Kommanditist ist „als solcher“ nicht befugt, die KG zu vertreten (§ 170); eine Vollmacht außerhalb der
+  Gesellschafterstellung bleibt davon unberührt (nicht modelliert). Das Widerspruchsrecht nach § 164
+  (nur bei Handlungen über den gewöhnlichen Betrieb) steht in `kommanditistKannWiderspruch` und in
+  `beispiel_rest`, nicht in diesem Satz.
 * **KG braucht beide Arten (`kg_braucht_beide_arten`):** Nur wenn mindestens ein Komplementär und mindestens
   ein Kommanditist beteiligt sind, ist es eine KG; sonst bei lauter unbeschränkt Haftenden eine OG, bei
   lauter Kommanditisten weder noch.
@@ -113,6 +119,8 @@ zur Kommanditistenhaftung großteils unter der Vorgängernorm läuft, `"HGB §17
   (§ 172 Abs 2: gegenüber Gläubigern wirkungslos; im Modell zählt dann einfach keine Leistung),
   Gewinnentnahme trotz Verlust (§ 172 Abs 3 Satz 2), gutgläubiger Gewinnbezug (§ 172 Abs 4).
 * Rechte der Gläubiger im Insolvenzverfahren (§ 171 Abs 2: der Masseverwalter übt das Recht aus).
+* Beginn der Nachhaftungsfrist: Sie beginnt mit dem Ende des Tages, an dem das Ausscheiden in das
+  Firmenbuch eingetragen wird (§ 160 Abs 2); das Modell zählt ab dem Ausscheiden in ganzen Monaten.
 * Ausnahmen der Nachhaftung (§ 160 Abs 3, 4), Verjährung, Eintritt in eine bestehende Gesellschaft als
   Komplementär, Geschäftsführung der Komplementäre, Gewinn und Verlust (§ 167), Auflösung und
   Ausscheiden, Anmeldung und Inhalt der Eintragung (§§ 106, 162), GmbH und Co KG, stille Gesellschaft.
@@ -210,15 +218,29 @@ def inanspruchnahme (h : Haftung) (forderung : Nat) : Nat :=
 def haftungAltschuldenEintretender (g : Gesellschafter) : Haftung := haftung g .nachEintragung
 
 /-- § 176 Abs 2: Für Verbindlichkeiten zwischen Eintritt und Eintragung des eintretenden Kommanditisten gilt
-    Abs 1 entsprechend (bis zur Haftsumme). Wegen des Verweises auf § 171 Abs 1 gilt dort „sinngemäß“ auch
-    die Befreiung durch geleistete Einlage; das Modell setzt hier die Obergrenze der Haftsumme an. -/
-def haftungZwischenEintrittUndEintragung (g : Gesellschafter) : Haftung := haftung g .vorEintragung
+    Abs 1 entsprechend (bis zur Haftsumme), und „§ 171 Abs. 1 gilt sinngemäß“: Die Haftung ist
+    ausgeschlossen, soweit die Einlage geleistet ist. Das Modell rechnet daher die wirksam geleistete
+    Einlage ab, wie nach der Eintragung. -/
+def haftungZwischenEintrittUndEintragung (g : Gesellschafter) : Haftung := haftung g .nachEintragung
+
+/-- § 176 Abs 2 Satz 2: Zwischen Eintritt und Eintragung haftet der eintretende Kommanditist wie nach der
+    Eintragung: höchstens die Haftsumme abzüglich der wirksam geleisteten Einlage; mit voll geleisteter
+    Einlage gar nicht mehr. -/
+theorem zwischen_eintritt_und_eintragung_wie_nach_eintragung (g : Gesellschafter)
+    (h : g.art = .kommanditist) :
+    haftungZwischenEintrittUndEintragung g = .hoechstens (g.haftsumme - wirksamGeleistet g) ∧
+    (g.haftsumme ≤ wirksamGeleistet g →
+      inanspruchnahme (haftungZwischenEintrittUndEintragung g) 1 = 0) := by
+  refine ⟨by simp [haftungZwischenEintrittUndEintragung, haftung, h], fun hl => ?_⟩
+  have : g.haftsumme - wirksamGeleistet g = 0 := by omega
+  simp [haftungZwischenEintrittUndEintragung, haftung, h, inanspruchnahme, this]
 
 /-- Die Nachhaftungsfrist des § 160 Abs 1 in Monaten (fünf Jahre). -/
 def nachhaftungMonate : Nat := 60
 
 /-- § 160 Abs 1: Der ausgeschiedene Gesellschafter haftet nur für Schulden, die innerhalb von fünf Jahren
-    nach dem Ausscheiden fällig werden (`faelligNachMonaten`, ganze Monate; nicht modelliert: Abs 3, 4). -/
+    nach dem Ausscheiden fällig werden (`faelligNachMonaten`, ganze Monate; nicht modelliert: Fristbeginn
+    mit dem Ende des Tages der Firmenbucheintragung des Ausscheidens nach Abs 2, sowie Abs 3, 4). -/
 def ausgeschiedenerHaftet (faelligNachMonaten : Nat) : Bool := decide (faelligNachMonaten ≤ nachhaftungMonate)
 
 /-- § 125 Abs 1, § 170: Zur Vertretung ist jeder unbeschränkt haftende Gesellschafter befugt, wenn ihn der
@@ -280,7 +302,7 @@ theorem nach_eintragung_nie_mehr_als_vor (g : Gesellschafter) (forderung : Nat) 
       inanspruchnahme (haftung g .vorEintragung) forderung := by
   cases hk : g.art <;> simp [haftung, hk, inanspruchnahme] <;> omega
 
-/-- § 170: Der Kommanditist ist als solcher nie vertretungsbefugt, auch nicht wenn der Vertrag ihn nicht
+/-- § 170: Der Kommanditist ist als solcher (in dieser Eigenschaft) nie vertretungsbefugt, auch nicht wenn der Vertrag ihn nicht
     ausschließt. -/
 theorem kommanditist_nie_vertretungsbefugt (g : Gesellschafter) (h : g.art = .kommanditist) (a : Bool) :
     vertretungsbefugt g a = false := by
@@ -332,7 +354,9 @@ theorem beispiel_haftung :
 theorem beispiel_rest :
     gesellschaftBesteht true = true ∧ gesellschaftBesteht false = false ∧
     haftungAltschuldenEintretender beispielKommanditistin = .hoechstens 3500000 ∧
-    haftungZwischenEintrittUndEintragung beispielKommanditistin = .hoechstens 5000000 ∧
+    haftungZwischenEintrittUndEintragung beispielKommanditistin = .hoechstens 3500000 ∧
+    haftungZwischenEintrittUndEintragung { beispielKommanditistin with eingezahlt := 0 } =
+      .hoechstens 5000000 ∧
     ausgeschiedenerHaftet 60 = true ∧ ausgeschiedenerHaftet 61 = false ∧
     vertretungsbefugt { art := .unbeschraenkt } false = true ∧
     vertretungsbefugt { art := .unbeschraenkt } true = false ∧

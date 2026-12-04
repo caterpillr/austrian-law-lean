@@ -54,7 +54,8 @@ Rechtsprechung übernommen.
   eine freistehende Anlage braucht dort die Baubewilligung (§ 2 Abs 1 Z 9).
 * **Einfriedung (`einfriedung_randfaelle`):** Gegen öffentliche Verkehrsflächen ist im Bauland nur
   eine Einfriedung mit höchstens 0,8 m Sockel und höchstens 1,5 m Gesamthöhe ohne Mauer über dem
-  Sockel frei; gegen Nachbarn nur Mauern und Holzwände über 1,5 m bedürfen der Baubewilligung.
+  Sockel frei (bis 0,8 m Gesamthöhe darf sie gemauert sein); außerhalb des Baulands `none`. Gegen
+  Nachbarn bedürfen nur Mauern und Holzwände über 1,5 m der Baubewilligung.
 
 ## Nicht modelliert
 
@@ -66,6 +67,9 @@ Rechtsprechung übernommen.
   45-Grad-Linie und 200 m², Kennzeichnung im Flächenwidmungsplan, Erhaltungsgebot) ergeben `none`.
 * Gartenhaus außerhalb des Baulands (Abs 2 Z 1 „oder auf Grundstücken, für die eine gleiche Verwendung
   im Einzelfall zulässig ist“) und Nebenanlagen im Zubehör-Wohnungseigentum (lit c).
+* Die Befreiung des § 2 Abs 3 Z 4 (Anlagen nach dem Landeselektrizitätsgesetz mit Sonderfläche) gilt
+  nach ihrem Wortlaut nicht für Photovoltaik- und Windkraftanlagen („ausgenommen Photovoltaik- und
+  Windkraftanlagen“); sie ändert daher das Ergebnis der freistehenden Photovoltaik im Schutzgebiet nicht.
 * Die Anzeigepflicht nach § 3 betrifft Z 17, 17a und 24a, nicht die fünf Vorhaben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -82,11 +86,15 @@ def nebenanlageFrei (flaeche hoehe seite : Nat) (l : Lage) : Bool :=
     !l.erleichterungSchonGenutzt
 
 /-- § 2 Abs 2 Z 24: Einfriedung gegen öffentliche Verkehrsflächen im Bauland, Sockel höchstens 0,8 m,
-    Gesamthöhe höchstens 1,5 m, der Teil über 0,8 m nicht als Mauer oder Holzwand ausgebildet. -/
+    Gesamthöhe höchstens 1,5 m, der Teil über 0,8 m nicht als Mauer oder Holzwand ausgebildet. Das Gesetz
+    beschränkt nur den Teil über 0,8 m: Eine Einfriedung bis 0,8 m Gesamthöhe hat keinen solchen Teil
+    und darf auch gemauert sein. -/
 def einfriedungOeffentlichFrei (hoehe sockel : Nat) (mauerartig : Bool) (l : Lage) : Bool :=
-  l.widmung.istBauland && sockel ≤ 80 && hoehe ≤ 150 && !mauerartig
+  l.widmung.istBauland && sockel ≤ 80 && hoehe ≤ 150 && !(mauerartig && 80 < hoehe)
 
-/-- Was verlangt das Salzburger Baupolizeigesetz 1997? `none`: nicht modelliert. -/
+/-- Was verlangt das Salzburger Baupolizeigesetz 1997? `none`: nicht modelliert (etwa die Einfriedung gegen öffentliche
+    Verkehrsflächen außerhalb des Baulands: Abs 2 Z 24 kennt dort Grundstücke mit gleicher Verwendung im
+    Einzelfall, die das Modell nicht prüft). -/
 def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   match v with
   | .gartenhaus f h seite _ =>
@@ -100,7 +108,8 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   | .carport .. => none
   | .einfriedung h sockel m =>
       if l.gegenOeffentlicheFlaeche then
-        some (if einfriedungOeffentlichFrei h sockel m l then .frei else .bewilligung)
+        if !l.widmung.istBauland then none
+        else some (if einfriedungOeffentlichFrei h sockel m l then .frei else .bewilligung)
       else some (if m && meter 1 + 50 < h then .bewilligung else .frei)
 
 /-- Randfälle beim Gartenhaus im Hausgarten (Seitenlänge 4 m): 12 m² und 2,5 m sind frei; 1 dm² mehr
@@ -154,6 +163,12 @@ theorem einfriedung_randfaelle :
       { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .bewilligung ∧
     verfahren (.einfriedung 150 80 true)
       { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .bewilligung ∧
+    verfahren (.einfriedung 80 80 true)
+      { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .frei ∧
+    verfahren (.einfriedung 81 80 true)
+      { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .bewilligung ∧
+    verfahren (.einfriedung 100 30 false)
+      { Lage.hausgarten with gegenOeffentlicheFlaeche := true, widmung := .gruenland } = none ∧
     verfahren (.einfriedung 200 30 false) Lage.hausgarten = some .frei ∧
     verfahren (.einfriedung 150 30 true) Lage.hausgarten = some .frei ∧
     verfahren (.einfriedung 151 30 true) Lage.hausgarten = some .bewilligung := by

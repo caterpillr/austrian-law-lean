@@ -7,7 +7,7 @@ import AustrianLawLean.Bauordnung
 
 Eine Familie hat ein Grundstück im Bauland, eben, mit einem Einfamilienhaus; die Nachbargrenze ist am
 nächsten Punkt 4 m entfernt. Sie plant im selben Sommer drei Vorhaben: ein Gartenhaus für Geräte und
-Gartenmöbel (11 m² Grundfläche, 2,40 m hoch, geschlossen, nicht zum Wohnen), ein Schwimmbecken
+Gartenmöbel (11 m² Grundfläche, 2,40 m hoch, freistehend und geschlossen, nicht zum Wohnen), ein Schwimmbecken
 (45 m³, 22 m² Wasserfläche, 1,40 m tief, geländegleich) und eine Photovoltaikanlage mit 12 kW, die
 parallel auf dem Dach angebracht wird (die Anlage unterliegt keiner elektrizitätsrechtlichen Anzeige-
 oder Bewilligungspflicht). Das Grundstück ist von der Straße aus einsehbar.
@@ -64,11 +64,12 @@ def grundstueck : Lage := { Lage.hausgarten with nachbarabstand := meter 4 }
 /-- Dasselbe Grundstück in einer Schutzzone. -/
 def inSchutzzone : Lage := { grundstueck with schutzzone := true }
 
-/-- Das Gartenhaus: 11 m², 2,40 m, 3 m längste Seite, geschlossen (nicht dreiseitig zugänglich). -/
-def gartenhaus : Vorhaben := .gartenhaus (qm 11) 240 300 false
+/-- Das Gartenhaus: 11 m², 2,40 m, 3 m längste Seite, freistehend im Garten (an allen Seiten von außen
+    zugänglich, wie Tirol es verlangt; die Wand ist geschlossen). -/
+def gartenhaus : Vorhaben := .gartenhaus (qm 11) 240 300 true
 
 /-- Dasselbe Gartenhaus mit 10 m². -/
-def gartenhaus10 : Vorhaben := .gartenhaus (qm 10) 240 300 false
+def gartenhaus10 : Vorhaben := .gartenhaus (qm 10) 240 300 true
 
 /-- Das Schwimmbecken: 45 m³, 22 m² Wasserfläche, 1,40 m tief, geländegleich. -/
 def pool : Vorhaben := .schwimmbecken (kubikmeter 45) (qm 22) 140 0

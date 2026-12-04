@@ -43,10 +43,13 @@ wurde nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
 
 ## Nicht modelliert
 
+* Das Feld `abstandsflaechenEingehalten` wird nicht ausgewertet; der Sockel (`sockelhoehe`, Z 4
+  erster Teil: Sockel bis 1 m) wird nicht ausgewertet: Das Modell nimmt die Einfriedung samt Sockel
+  als Einfriedung bis 2 m Höhe.
 * Photovoltaikanlagen (nicht in der Liste des § 16 Abs 3; `none`), Schutzzonen (`schutzzone = true`
   ergibt `none`).
-* Ob ein Carport ein „freistehender Bau“ nach Abs 3 Z 3 ist, ist Anwendung dieser Ziffer (unbestimmter
-  Begriff); über der Schwelle `none`.
+* Ob ein Carport ein „Bau“ nach Abs 3 Z 3 ist, ist Anwendung dieser Ziffer (unbestimmter Begriff);
+  er muss freistehend sein (`Lage.angebaut = false`), sonst und über der Schwelle `none`.
 * Die Feststellung der Behörde im Zweifelsfall (§ 16 Abs 2), die „durchschnittliche“ Tiefe (das Modell
   nimmt die `tiefe` des Vorhabens), die Vorschriften der Bauverfahren (§§ 17 ff).
 * Sockel bis 1 m (Z 4 erster Teil) als eigenes Vorhaben.
@@ -70,10 +73,11 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
   if l.schutzzone then none else
   match v with
   | .gartenhaus f _ _ _ =>
-      if widmungOk l.widmung && f ≤ qm 20 then some .mitteilung else none
+      if widmungOk l.widmung && f ≤ qm 20 && !l.angebaut then some .mitteilung else none
   | .schwimmbecken _ w t _ => if t ≤ 180 && w ≤ qm 50 then some .mitteilung else none
   | .photovoltaik _ => none
-  | .carport f _ => if widmungOk l.widmung && f ≤ qm 20 then some .mitteilung else none
+  | .carport f _ =>
+      if widmungOk l.widmung && f ≤ qm 20 && !l.angebaut then some .mitteilung else none
   | .einfriedung h _ _ => if h ≤ meter 2 then some .mitteilung else none
 
 /-- Randfälle beim Gartenhaus im Hausgarten: 20 m² mitteilungspflichtig, 1 dm² mehr `none`; in der
@@ -94,6 +98,14 @@ theorem pool_randfaelle :
     verfahren (.schwimmbecken (kubikmeter 90) (qm 50) 181 0) Lage.hausgarten = none ∧
     verfahren (.schwimmbecken (kubikmeter 90) (qm 50 + 1) 180 0) Lage.hausgarten = none ∧
     verfahren (.schwimmbecken (kubikmeter 40) (qm 20) 150 0) Lage.hausgarten = some .mitteilung := by
+  decide
+
+/-- Z 3 nennt nur „freistehende“ Bauten: Ein an das Haus angebauter Carport oder ein angebautes
+    Gartenhaus mit 15 m² ist nicht erfasst (`none`). -/
+theorem angebaut_none :
+    verfahren (.carport (qm 15) 250) Lage.hausgarten = some .mitteilung ∧
+    verfahren (.carport (qm 15) 250) { Lage.hausgarten with angebaut := true } = none ∧
+    verfahren (.gartenhaus (qm 15) 250 400 true) { Lage.hausgarten with angebaut := true } = none := by
   decide
 
 /-- Randfälle bei der Einfriedung: 2 m mitteilungspflichtig, 2,01 m `none`. -/

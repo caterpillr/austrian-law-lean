@@ -55,7 +55,7 @@ Sportgeräten“, Z 9) betreffen nicht die modellierten Vorhaben.
 * **Schwimmbecken (`pool_randfaelle`):** Bis einschließlich 50 m³ Fassungsvermögen frei, darüber
   Baubewilligung; die Schutzzone spielt bei Becken keine Rolle.
 * **Photovoltaik (`pv_nie_bewilligung`):** Eine Photovoltaikanlage ist in Niederösterreich
-  baurechtlich frei, außer in der Schutzzone, wenn sie einsehbar ist, und im Grünland als
+  baurechtlich frei, außer in der Schutzzone und im Bausperregebiet, wenn sie einsehbar ist, und im Grünland als
   Freiflächenanlage über 100 kW: dann vereinfachtes Verfahren (`pv_schutzzone_einsehbar`). Die
   ordentliche Baubewilligung ist nie nötig.
 * **Einfriedung (`einfriedung_nie_frei`, `einfriedung_randfaelle`):** Anders als in Wien ist eine
@@ -69,7 +69,9 @@ Sportgeräten“, Z 9) betreffen nicht die modellierten Vorhaben.
   eigenständiges Bauwerk ist, hängt von den Begriffsbestimmungen (§ 4) ab. Antwort `none`.
 * Schwimmteiche und Naturpools (§ 17 Z 2 erster Halbsatz), Gewächshäuser, Batteriespeicher,
   Windkraft, Wärmepumpen und Meldepflichten nach § 16.
-* Die Lage im Grünland bei PV auf Bauwerken (ausgenommen) und die Höhe von Schwimmbeckenabdeckungen.
+* Photovoltaik im Grünland: modelliert ist nur die Freiflächenanlage über 100 kW (§ 15 Z 8,
+  `pvGruenlandGross`); auf Bauwerken ist sie davon ausgenommen und folgt § 17 Z 14. Die Höhe von
+  Schwimmbeckenabdeckungen ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,8 +86,9 @@ def gartenhuetteFrei (grundflaeche hoehe : Nat) (l : Lage) : Bool :=
   grundflaeche ≤ qm 10 && hoehe ≤ meter 3 && !l.schutzzone && !l.vordererBauwich &&
     l.widmung != .baulandSondergebiet && !l.erleichterungSchonGenutzt
 
-/-- § 15 Z 13 lit b sublit aa: Photovoltaik in Schutzzonen auf einsehbaren Flächen (Ortsbild). -/
-def pvOrtsbild (l : Lage) : Bool := l.schutzzone && l.einsehbar
+/-- § 15 Z 13 lit b sublit aa: Photovoltaik in Schutzzonen, erhaltungswürdigen Altortgebieten und
+    Gebieten mit Bausperre zum Schutz des Ortsbildes auf einsehbaren Flächen. -/
+def pvOrtsbild (l : Lage) : Bool := (l.schutzzone || l.bausperre) && l.einsehbar
 
 /-- § 15 Z 8: Freiflächen-Photovoltaik mit mehr als 100 kW im Grünland, nicht auf Bauwerken. -/
 def pvGruenlandGross (p : Photovoltaik) (l : Lage) : Bool :=
@@ -163,6 +166,15 @@ theorem pv_schutzzone_einsehbar :
     verfahren (.photovoltaik ⟨kilowatt 100 + 1, false, 300, false⟩)
       { Lage.hausgarten with widmung := .gruenland } = some .bewilligungVereinfacht ∧
     verfahren (.photovoltaik ⟨kilowatt 15, true, 100, true⟩) Lage.hausgarten = some .frei := by
+  decide
+
+/-- Im Gebiet mit Bausperre (§ 15 Z 13) ist die einsehbare Photovoltaikanlage wie in der Schutzzone im
+    vereinfachten Verfahren zu bewilligen, die nicht einsehbare frei. -/
+theorem pv_bausperre :
+    verfahren (.photovoltaik ⟨kilowatt 8, true, 100, true⟩)
+      { Lage.hausgarten with bausperre := true, einsehbar := true } = some .bewilligungVereinfacht ∧
+    verfahren (.photovoltaik ⟨kilowatt 8, true, 100, true⟩)
+      { Lage.hausgarten with bausperre := true, einsehbar := false } = some .frei := by
   decide
 
 /-- Eine Einfriedung ist in Niederösterreich nie frei, wie niedrig sie auch ist. -/

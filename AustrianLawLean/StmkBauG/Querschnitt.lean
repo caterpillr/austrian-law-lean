@@ -72,6 +72,10 @@ für Hütten ohne Aufenthaltsfunktion (Anwendung dieses Rechtssatzes, nicht dess
 * Welches Verfahren gilt, wenn die Abstandsvorschriften verletzt werden (`none`).
 * „Gesamtfläche von insgesamt“: die Summe mehrerer Nebengebäude. Das Modell prüft das einzelne Gartenhaus.
 * Die Einordnung einer Hütte als Nebengebäude (Aufenthaltsfunktion, siehe Rechtsprechung).
+* Nebengebäude „im Rahmen der Land- und Forstwirtschaft“ bis 40 m² Gesamtfläche (§ 21 Abs 1 Z 1, auch
+  im Freiland, ohne Beschränkung auf Bauland): Das Modell nimmt ein Gartenhaus an, also kein
+  land- oder forstwirtschaftliches Gebäude; im Grünland antwortet es daher mit dem vereinfachten
+  Verfahren, was für ein solches Gebäude nicht stimmen müsste.
 * Kleinhäuser (§ 20 Z 1), Garagen, Zufahrten, Batteriespeicher.
 * Engpassleistung gegenüber kW p: beide werden als `leistung` in Watt gelesen.
 

@@ -241,9 +241,16 @@ theorem beschluss_entlastet (e p : Bool) (v : Verschulden) :
     haftetDemVerein e p v true false = false := by
   simp [haftetDemVerein]
 
-/-- § 24 Abs 3 Satz 2: Hat der Organwalter das Organ irregeführt, hilft der Beschluss nicht. -/
-theorem irrefuehrung_hebt_entlastung_auf :
-    haftetDemVerein true true .leicht true true = true := by decide
+/-- § 24 Abs 3 Satz 2: Hat der Organwalter das Organ irregeführt, hilft der Beschluss nicht: Die Haftung
+    ist dieselbe, als gäbe es keinen Beschluss (für jede Entgeltlichkeit, jede Verschuldensform und jede
+    Pflichtverletzung). -/
+theorem irrefuehrung_hebt_entlastung_auf (e p : Bool) (v : Verschulden) :
+    haftetDemVerein e p v true true = haftetDemVerein e p v false false := by
+  simp [haftetDemVerein]
+
+/-- Beispiel dazu: Der entgeltlich tätige Organwalter haftet bei leichter Fahrlässigkeit trotz Beschluss,
+    wenn er das Organ irregeführt hat. -/
+theorem irrefuehrung_beispiel : haftetDemVerein true true .leicht true true = true := by decide
 
 /-- § 24 Abs 5 Satz 2: Bei Vorsatz oder grober Fahrlässigkeit gibt es keinen Freistellungsanspruch. -/
 theorem freistellung_nie_bei_grober_fahrlaessigkeit (u : Bool) (v : Verschulden)

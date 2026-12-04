@@ -76,10 +76,13 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Kurzbezeichnungen „BO für Wien 
 
 ## Nicht modelliert
 
-* Die Lesart von § 60 Abs 1 lit j Z 3: Der Text verknüpft aa) und bb) mit „oder“, und bb) steht
-  verneint („nicht … unterliegen“). Das Modell setzt den Wortlaut wörtlich um: bewilligungspflichtig,
-  wenn die Anlage nicht beiden Rechtsgebieten (Elektrizitätsrecht und den übrigen Fachrechten) zugleich
-  unterliegt.
+* Die Lesart von § 60 Abs 1 lit j Z 3: Der Text verknüpft aa) und bb) mit „oder“, beide stehen
+  verneint („keiner … oder nicht … unterliegen“). Das Modell liest das als „weder noch“ (Lehre, keine
+  Rechtsprechung gefunden): bewilligungspflichtig ist die Anlage über 15 kW nur, wenn sie weder einer
+  elektrizitätsrechtlichen Pflicht noch den übrigen Fachrechten unterliegt. Die wörtliche Lesart
+  („nicht beiden zugleich“) würde eine nach dem Elektrizitätsrecht ohnehin genehmigungspflichtige Anlage
+  nur dann freistellen, wenn sie zugleich einem weiteren Fachrecht unterliegt; das widerspräche dem
+  Zweck der Ausnahme (keine Doppelgenehmigung) und der parallelen Z 2.
 * Engpassleistung gegenüber Spitzenleistung (kWp): Der Wert `leistung` wird als Engpassleistung gelesen.
 * Gartenhaus auf Grundflächen für Badehütten und im Erholungsgebiet – Sport- und Spielplätze (Z 5):
   Das Modell antwortet nur im Bauland; sonst `none`. Ebenso Schwimmbecken außerhalb des Baulands.
@@ -88,7 +91,11 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Kurzbezeichnungen „BO für Wien 
   Verstoß gegen Bauvorschriften (Abs 3), Ausnahmebewilligung (Abs 3a).
 * Ob ein Gartenhaus oder Flugdach über der Freigrenze ein „Gebäude“ nach § 60 Abs 1 lit a ist oder
   ein sonstiges Bauwerk nach lit b: Das Modell nimmt in beiden Fällen die Bewilligungspflicht an
-  (Anwendung von lit a und b; die Einordnung ist ein unbestimmter Rechtsbegriff).
+  (Anwendung von lit a und b; die Einordnung ist ein unbestimmter Rechtsbegriff). Dasselbe gilt für
+  Einfriedungen über 2,50 m, Schwimmbecken außerhalb der Freigrenze und Flugdächer außerhalb der
+  Freigrenze oder in Schutzzonen: Das Modell unterstellt, dass die Merkmale des § 60 Abs 1 lit b
+  vorliegen (wesentliches Maß bautechnischer Kenntnisse, kraftschlüssige Verbindung mit dem Boden,
+  Berührung öffentlicher Rücksichten), und prüft sie nicht.
 * Rankhilfen, Terrassen, Gartengriller (Z 14, 16) und alle übrigen Vorhaben des § 62a.
 
 Keine Rechtsauskunft. Siehe README.
@@ -123,13 +130,13 @@ def einfriedungFrei (hoehe : Nat) (l : Lage) : Bool :=
 /-- § 60 Abs 1 lit j: Ist die Fotovoltaikanlage bewilligungspflichtig? Z 1: im Grünland-Schutzgebiet
     oder in Gebieten mit Bausperre; Z 2: in Schutzzonen, wenn keine elektrizitätsrechtliche Anzeige-
     oder Bewilligungspflicht besteht; Z 3: sonst bei mehr als 15 kW Engpassleistung, wenn aa) keine
-    elektrizitätsrechtliche Pflicht besteht oder bb) nicht die übrigen Fachrechte gelten (wörtliche
-    Lesart, siehe „Nicht modelliert“). -/
+    elektrizitätsrechtliche Pflicht besteht und bb) nicht die übrigen Fachrechte gelten (Lesart
+    „weder noch“, siehe „Nicht modelliert“). -/
 def pvBewilligungspflichtig (p : Photovoltaik) (l : Lage) : Bool :=
   (l.gruenlandSchutzgebiet || l.bausperre) ||
   (l.schutzzone && !l.elektrizitaetsrecht) ||
   (!(l.gruenlandSchutzgebiet || l.bausperre) && kilowatt 15 < p.leistung &&
-    (!l.elektrizitaetsrecht || !l.sonstigesFachrecht))
+    (!l.elektrizitaetsrecht && !l.sonstigesFachrecht))
 
 /-- Was verlangt die Bauordnung für Wien für das Vorhaben (§§ 60, 62, 62a)? `none`: nicht
     modelliert (Gartenhaus und Schwimmbecken außerhalb des Baulands). -/
@@ -224,15 +231,27 @@ theorem pv_schutzzone_ohne_elektrorecht :
     verfahren (.photovoltaik ⟨kilowatt 15 + 1, true, 100, true⟩)
       { Lage.hausgarten with elektrizitaetsrecht := true, sonstigesFachrecht := true }
       = some .frei ∧
+    verfahren (.photovoltaik ⟨kilowatt 20, true, 100, true⟩)
+      { Lage.hausgarten with elektrizitaetsrecht := true } = some .frei ∧
+    verfahren (.photovoltaik ⟨kilowatt 20, true, 100, true⟩)
+      { Lage.hausgarten with sonstigesFachrecht := true } = some .frei ∧
     verfahren (.photovoltaik ⟨kilowatt 5, true, 100, true⟩)
       { Lage.hausgarten with bausperre := true } = some .bewilligung := by
   decide
 
-/-- Gegen öffentliche Verkehrsflächen ist jede Einfriedung bewilligungspflichtig, gleich wie niedrig;
-    sonst ist sie bis 2,50 m frei, darüber bewilligungspflichtig. -/
+/-- Gegen öffentliche Verkehrsflächen, Friedhöfe und Grundflächen für öffentliche Zwecke ist jede
+    Einfriedung bewilligungspflichtig, gleich wie niedrig (§ 60 Abs 1 lit b, soweit deren Merkmale
+    vorliegen; siehe „Nicht modelliert“). -/
 theorem einfriedung_gegen_oeffentlich_immer_bewilligung (h s : Nat) (m : Bool) (l : Lage)
     (hg : l.gegenOeffentlicheFlaeche = true) :
     verfahren (.einfriedung h s m) l = some .bewilligung := by
+  simp [verfahren, einfriedungFrei, hg]
+
+/-- Nicht gegen öffentliche Flächen gerichtet ist die Einfriedung bis 2,50 m frei, darüber
+    bewilligungspflichtig (§ 62a Abs 1 Z 21). -/
+theorem einfriedung_sonst_grenze_250 (h s : Nat) (m : Bool) (l : Lage)
+    (hg : l.gegenOeffentlicheFlaeche = false) :
+    verfahren (.einfriedung h s m) l = some (if h ≤ 250 then .frei else .bewilligung) := by
   simp [verfahren, einfriedungFrei, hg]
 
 /-- Randfälle bei Einfriedung und Carport (Flugdach): 2,50 m und 25 m² sind frei, darüber nicht; in der

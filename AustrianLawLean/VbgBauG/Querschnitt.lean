@@ -44,7 +44,9 @@ modellierten Schwellen betroffen ist. Es wird keine Rechtsprechung übernommen.
   gilt nur, „wenn die Abstandsflächen und Mindestabstände eingehalten werden“; sonst ergibt das Modell
   die Baubewilligung (Anwendung von § 18 Abs 1 lit f).
 * **Schwimmbecken (`pool_anzeige`):** Als Bauwerk, das kein Gebäude ist, anzeigepflichtig (Anwendung
-  von § 19 lit e), gleich wie groß.
+  von § 19 lit e), gleich wie groß; vorausgesetzt, es fällt nicht unter § 18 Abs 1 lit c
+  (Bauwerke, die Gefahren für eine große Anzahl von Menschen bergen können, etwa Tribünen): Das Modell
+  nimmt ein privates Becken an und prüft das nicht.
 * **Einfriedung (`einfriedung_randfaelle`):** Gegen öffentliche Verkehrsflächen immer anzeigepflichtig;
   gegen Nachbarn erst, wenn sie das Nachbargrundstück um mehr als 1,80 m überragt (genau 1,80 m ist frei).
 * **Photovoltaik (`pv_randfaelle`):** Dachparallel angebracht frei; sonst `none`.
@@ -57,6 +59,9 @@ modellierten Schwellen betroffen ist. Es wird keine Rechtsprechung übernommen.
 * Carport (ob Gebäude oder Bauwerk, offen: `none`), Solar- und Photovoltaikanlagen auf Flachdächern
   (Abs 2 lit b) und freistehende Anlagen (Anwendung von § 19 lit e ohne Gewähr: das Modell gibt
   `none`), Verordnungen der Gemeindevertretung (§ 17 Abs 4), Gartenanlagen (Abs 4).
+* Ortsübliche Einfriedungen für land- oder forstwirtschaftlich genutzte Grundstücke (§ 19 lit f
+  Ausnahme für Einfriedungen an öffentlichen Verkehrsflächen): Das Modell nimmt eine
+  nicht land- oder forstwirtschaftliche Einfriedung an; für eine solche wäre die Antwort „frei“.
 * Die Höhe der Einfriedung wird als Überragen des Nachbargrundstücks gelesen (Annahme: ebenes Gelände).
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,13 +100,16 @@ theorem ohne_abstaende_bewilligung (v : Vorhaben) (l : Lage) (hs : l.schutzzone 
     (ha : l.abstandsflaechenEingehalten = false) : verfahren v l = some .bewilligung := by
   simp [verfahren, hs, ha]
 
-/-- Das Schwimmbecken ist anzeigepflichtig, gleich wie groß (Abstände eingehalten). -/
+/-- Das Schwimmbecken ist anzeigepflichtig, gleich wie groß (Abstände eingehalten; Annahme: kein
+    Bauwerk nach § 18 Abs 1 lit c, also ein privates Becken ohne Gefahr für eine große Anzahl von
+    Menschen). -/
 theorem pool_anzeige (vol w t h : Nat) :
     verfahren (.schwimmbecken vol w t h) Lage.hausgarten = some .anzeige := by
   simp [verfahren, Lage.hausgarten]
 
-/-- Randfälle bei der Einfriedung: 1,80 m gegen Nachbarn frei, 1,81 m anzeigepflichtig; gegen
-    öffentliche Verkehrsflächen schon 0,5 m anzeigepflichtig. -/
+/-- Randfälle bei der Einfriedung (keine land- oder forstwirtschaftliche Einfriedung): 1,80 m gegen
+    Nachbarn frei, 1,81 m anzeigepflichtig; gegen öffentliche Verkehrsflächen schon 0,5 m
+    anzeigepflichtig. -/
 theorem einfriedung_randfaelle :
     verfahren (.einfriedung 180 30 false) Lage.hausgarten = some .frei ∧
     verfahren (.einfriedung 181 30 false) Lage.hausgarten = some .anzeige ∧

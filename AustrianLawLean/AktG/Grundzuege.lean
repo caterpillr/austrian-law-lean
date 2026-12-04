@@ -91,8 +91,8 @@ Abfragen (4. Dezember 2026), jeweils `--gericht Justiz`: `ris.py judikatur "AktG
 * **Vor der Eintragung haften die Handelnden (`vor_eintragung_haften_handelnde`):** Die AG besteht vor der
   Eintragung nicht; wer vorher in ihrem Namen handelt, haftet persönlich und zur ungeteilten Hand; Aktien
   dürfen vorher nicht ausgegeben werden (§ 34 Abs 4, `aktienausgabe_nur_nach_eintragung`).
-* **Satzungsänderung ist strenger als der einfache Beschluss (`satzungsaenderung_strenger_als_einfach`):** Jede
-  Satzungsänderung braucht die einfache Stimmenmehrheit und mindestens drei Viertel des bei der
+* **Satzungsänderung ist im Regelfall strenger als der einfache Beschluss (`satzungsaenderung_strenger_als_einfach`):** Eine
+  Satzungsänderung braucht, wenn die Satzung nichts anderes bestimmt, die einfache Stimmenmehrheit und mindestens drei Viertel des bei der
   Beschlussfassung vertretenen Grundkapitals (§ 146 Abs 1, ersetzbar durch die Satzung; Modell:
   Regelfall); 70 Prozent Ja-Kapital reichen nicht (`mehrheiten_beispiele`).
 * **Ein Vorstand allein, Aufsichtsrat zu dritt (`organe_beispiele`):** Der Vorstand kann aus einer Person
@@ -115,6 +115,8 @@ abgegeben. (3) Ja-Stimmen und Ja-Kapital sind getrennte Parameter, weil das Stim
   Arbeitnehmervertreter, Geschlechterquote und Höchstzahl der Mandate (§ 86 Abs 2 bis 9), Wahl und
   Abberufung (§ 87), Vergütung, Einberufung und Ablauf der Hauptversammlung (§§ 104 ff), Anfechtung und
   Nichtigkeit von Beschlüssen, Sonderprüfung, börsenotierte Gesellschaften.
+* Dass Aufsichtsratsmitglieder natürliche Personen sind (§ 86 Abs 1): `aufsichtsratGroesseOk` prüft nur
+  die Zahl.
 * Haftung des Aufsichtsrats, Haftung gegenüber Dritten, Beweislast im Einzelnen, unternehmerische
   Entscheidung (§ 84 Abs 1a), Ausschluss der Ersatzpflicht (§ 84 Abs 4).
 * Die Europäische Gesellschaft (SE) und die Unterschiede zur GmbH und FlexCo.
@@ -145,11 +147,18 @@ def aktieOk (art : Aktienart) (betrag : Nat) : Bool :=
   | .nennbetrag => decide (100 ≤ betrag) && decide (betrag % 100 = 0)
   | .stueck => decide (100 ≤ betrag)
 
-/-- § 8 Abs 1 Satz 2: Beide Aktienarten dürfen nicht nebeneinander bestehen; jede Aktie muss die
-    Mindestbeträge erfüllen. -/
+/-- § 8 Abs 1 Satz 2 und Abs 3 Satz 2: Beide Aktienarten dürfen nicht nebeneinander bestehen; jede Aktie
+    muss die Mindestbeträge erfüllen; bei Stückaktien ist jede Aktie „am Grundkapital in gleichem Umfang
+    beteiligt“, alle Stückaktien haben also denselben anteiligen Betrag. Das Grundkapital ist in Aktien
+    zerlegt (§ 1), die leere Liste ist daher keine zulässige Aktienstruktur. Die Beträge sind die
+    Nennbeträge bzw. die anteiligen Beträge des Grundkapitals in Cent. -/
 def aktienOk (as : List (Aktienart × Nat)) : Bool :=
-  as.all (fun a => aktieOk a.1 a.2) &&
-    (as.all (fun a => a.1 == Aktienart.nennbetrag) || as.all (fun a => a.1 == Aktienart.stueck))
+  match as with
+  | [] => false
+  | a :: _ =>
+    as.all (fun x => aktieOk x.1 x.2) &&
+      (as.all (fun x => x.1 == Aktienart.nennbetrag) ||
+        (as.all (fun x => x.1 == Aktienart.stueck) && as.all (fun x => x.2 == a.2)))
 
 /-- § 28a Abs 1: Der eingeforderte Betrag (hier bei Ausgabe zum geringsten Ausgabebetrag) muss mindestens
     ein Viertel des geringsten Ausgabebetrags umfassen. -/
@@ -184,8 +193,9 @@ def wirksameBestellungsdauer (vereinbarteJahre : Option Nat) : Nat :=
   | none => 5
   | some j => min j 5
 
-/-- § 86 Abs 1: Der Aufsichtsrat besteht aus mindestens drei natürlichen Personen; die Satzung kann eine
-    höhere Zahl festsetzen, höchstens 20. -/
+/-- § 86 Abs 1: Der Aufsichtsrat besteht aus drei (nach der Satzung bis zu 20) Mitgliedern. Das Gesetz
+    verlangt natürliche Personen; das prüft diese Funktion nicht (sie sieht nur die Zahl), die Eigenschaft
+    „natürliche Person“ ist nicht modelliert. -/
 def aufsichtsratGroesseOk (anzahl : Nat) : Bool := decide (3 ≤ anzahl) && decide (anzahl ≤ 20)
 
 /-- § 90 Abs 1 Satz 1: Aufsichtsratsmitglieder können nicht zugleich Vorstandsmitglieder sein (Regelfall;
@@ -197,9 +207,10 @@ def kannAufsichtsratSein (zugleichVorstand : Bool) : Bool := !zugleichVorstand
 def einfacheMehrheit (ja nein : Nat) : Bool := decide (nein < ja)
 
 /-- § 146 Abs 1: Das Ja-Kapital muss mindestens drei Viertel des bei der Beschlussfassung vertretenen
-    Grundkapitals umfassen (Regelfall, durch die Satzung abänderbar). -/
+    Grundkapitals umfassen (Regelfall, durch die Satzung abänderbar). Ist kein Kapital vertreten, gibt es
+    keinen Beschluss (0 von 0 genügt nicht). -/
 def dreiViertelKapital (jaKapital vertretenesKapital : Nat) : Bool :=
-  decide (3 * vertretenesKapital ≤ 4 * jaKapital)
+  decide (0 < vertretenesKapital) && decide (3 * vertretenesKapital ≤ 4 * jaKapital)
 
 /-- § 146 Abs 1 mit § 121 Abs 2: Eine Satzungsänderung ist beschlossen, wenn die einfache Stimmenmehrheit und
     drei Viertel des vertretenen Grundkapitals erreicht sind (Regelfall). -/
@@ -207,9 +218,10 @@ def satzungsaenderungBeschlossen (ja nein jaKapital vertretenesKapital : Nat) : 
   einfacheMehrheit ja nein && dreiViertelKapital jaKapital vertretenesKapital
 
 /-- § 105 Abs 3: Aktionäre können die Einberufung der Hauptversammlung verlangen, wenn ihre Anteile zusammen
-    fünf vom Hundert des Grundkapitals erreichen und sie die Aktien seit mindestens drei Monaten halten. -/
+    fünf vom Hundert des Grundkapitals erreichen und sie die Aktien seit mindestens drei Monaten halten.
+    Ein Grundkapital von null gibt es nicht (§ 7); damit genügt auch kein Anteil von null. -/
 def einberufungVerlangen (anteil grundkapital besitzMonate : Nat) : Bool :=
-  decide (grundkapital ≤ 20 * anteil) && decide (3 ≤ besitzMonate)
+  decide (0 < grundkapital) && decide (grundkapital ≤ 20 * anteil) && decide (3 ≤ besitzMonate)
 
 /-- § 84 Abs 2: Ein Vorstandsmitglied, das seine Obliegenheiten verletzt, haftet der Gesellschaft, es sei
     denn, es beweist, dass es die Sorgfalt eines ordentlichen und gewissenhaften Geschäftsleiters
@@ -230,24 +242,28 @@ theorem aktionaer_nie_mehr_als_ausgabebetrag (ausgabebetrag eingezahlt : Nat) :
     hoechstverpflichtung ausgabebetrag eingezahlt ≤ ausgabebetrag := by
   simp [hoechstverpflichtung]
 
-/-- § 34: Vor der Eintragung besteht die AG nicht, die Handelnden haften und Aktien dürfen nicht ausgegeben
-    werden; nach der Eintragung ist es umgekehrt. -/
+/-- § 34 Abs 1 und 4: Vor der Eintragung besteht die AG nicht, die Handelnden haften, und Aktien dürfen
+    nicht ausgegeben werden; nach der Eintragung ist es umgekehrt (die Handelnden haften nach § 34 nicht
+    mehr, Aktien dürfen ausgegeben werden). -/
 theorem vor_eintragung_haften_handelnde (e : Bool) :
-    handelndeHaften e = !gesellschaftBesteht e := by
-  simp [handelndeHaften, gesellschaftBesteht]
+    handelndeHaften e = !gesellschaftBesteht e ∧ aktienausgabeZulaessig e = gesellschaftBesteht e := by
+  simp [handelndeHaften, gesellschaftBesteht, aktienausgabeZulaessig]
 
 /-- § 34 Abs 4: Aktien dürfen nur ausgegeben werden, wenn die AG besteht. -/
 theorem aktienausgabe_nur_nach_eintragung (e : Bool) (h : aktienausgabeZulaessig e = true) :
     gesellschaftBesteht e = true := by
   simpa [aktienausgabeZulaessig, gesellschaftBesteht] using h
 
-/-- § 146 Abs 1: Eine Satzungsänderung braucht immer auch die einfache Stimmenmehrheit und die
-    Dreiviertel-Kapitalmehrheit, ist also nie leichter zu erreichen als ein einfacher Beschluss. -/
+/-- § 146 Abs 1 (Regelfall): Eine Satzungsänderung braucht, wenn die Satzung nichts anderes bestimmt, die
+    einfache Stimmenmehrheit und die Dreiviertel-Kapitalmehrheit, ist also im Regelfall nie leichter zu
+    erreichen als ein einfacher Beschluss. Die Satzung kann die Kapitalmehrheit nach § 146 Abs 1 Satz 2
+    durch eine andere ersetzen (hier nicht modelliert), für eine Änderung des Gegenstands des
+    Unternehmens nur durch eine größere. -/
 theorem satzungsaenderung_strenger_als_einfach (ja nein jaK vertreten : Nat)
     (h : satzungsaenderungBeschlossen ja nein jaK vertreten = true) :
     einfacheMehrheit ja nein = true ∧ 3 * vertreten ≤ 4 * jaK := by
   simp only [satzungsaenderungBeschlossen, dreiViertelKapital, Bool.and_eq_true, decide_eq_true_eq] at h
-  exact ⟨h.1, h.2⟩
+  exact ⟨h.1, h.2.2⟩
 
 /-- § 75 Abs 1: Die wirksame Bestellungsdauer ist nie länger als fünf Jahre. -/
 theorem bestellung_hoechstens_fuenf_jahre (v : Option Nat) : wirksameBestellungsdauer v ≤ 5 := by
@@ -263,7 +279,9 @@ theorem grundkapital_beispiele :
     aktieOk .nennbetrag 100 = true ∧ aktieOk .nennbetrag 150 = false ∧
     aktieOk .stueck 100 = true ∧ aktieOk .stueck 99 = false ∧
     aktienOk [(.nennbetrag, 100), (.nennbetrag, 500)] = true ∧
-    aktienOk [(.nennbetrag, 100), (.stueck, 100)] = false := by
+    aktienOk [(.nennbetrag, 100), (.stueck, 100)] = false ∧
+    aktienOk [(.stueck, 100), (.stueck, 100)] = true ∧
+    aktienOk [(.stueck, 100), (.stueck, 500)] = false ∧ aktienOk [] = false := by
   decide
 
 /-- Die Organe (§§ 70, 75, 86, 90): Ein Vorstand, drei bis 20 Aufsichtsräte; wer Vorstand ist, kann nicht
@@ -293,7 +311,9 @@ theorem mehrheiten_beispiele :
     einberufungVerlangen 350000 7000000 3 = true ∧ einberufungVerlangen 349900 7000000 3 = false ∧
     einberufungVerlangen 350000 7000000 2 = false ∧
     vorstandHaftet true false = true ∧ vorstandHaftet true true = false ∧
-    vorstandHaftet false false = false := by
+    vorstandHaftet false false = false ∧
+    satzungsaenderungBeschlossen 1 0 0 0 = false ∧ dreiViertelKapital 0 0 = false ∧
+    einberufungVerlangen 0 0 3 = false := by
   decide
 
 /-- Die AG ist als Rechtsform des § 2 UGB immer Unternehmer. -/

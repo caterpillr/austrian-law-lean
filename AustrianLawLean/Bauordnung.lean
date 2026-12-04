@@ -33,7 +33,9 @@ gelten auch bei „frei“ weiter. Schutzzonen und Ortsbild sind keine Rechenwer
   (`gartenhaus_10qm_nie_bewilligung`):** Frei ist es in Wien, Niederösterreich, Oberösterreich,
   Salzburg und Tirol; mitgeteilt wird es in der Steiermark, in Kärnten und im Burgenland, angezeigt in
   Vorarlberg (`gartenhaus_10qm_frei_nur_in`). Das gilt für die Annahmen des Modells: Hausgarten im
-  Bauland, ein einziges Häuschen, nicht Wohnzwecken dienend, dreiseitig zugänglich (Tirol), keine
+  Bauland, ein einziges Häuschen, nicht Wohnzwecken dienend, freistehend (also an mindestens drei Seiten
+  von außen zugänglich, Tirol), längste Seite höchstens 4 m (Salzburg: ein 5 m langes und 2 m breites
+  Häuschen mit 10 m² ist dort bewilligungspflichtig, `gartenhaus_sbg_laengste_seite`), keine
   Schutzzone, Abstände eingehalten.
 * **Die Grenzen liegen verschieden (`gartenhaus_wien_12_noe_10`, `gartenhaus_noe_3m_wien_2_5m`):**
   Wien befreit Gartenhäuser bis 12 m², aber nur bis 2,50 m Höhe; Niederösterreich nur bis 10 m², dafür bis
@@ -90,7 +92,7 @@ def verfahren (land : Bundesland) (v : Vorhaben) (l : Lage) : Option Verfahren :
   | .vorarlberg        => VbgBauG.verfahren v l
   | .wien              => WrBO.verfahren v l
 
-/-- Ein Gartenhaus mit 10 m², 2,50 m Höhe, 3 m längster Seite, dreiseitig zugänglich im Hausgarten. -/
+/-- Ein Gartenhaus mit 10 m², 2,50 m Höhe, 3 m längster Seite, freistehend (von außen an allen Seiten zugänglich) im Hausgarten. -/
 def gartenhaus10 : Vorhaben := .gartenhaus (qm 10) 250 300 true
 
 /-- In keinem der neun Länder braucht ein solches Gartenhaus eine Baubewilligung (auch keine im
@@ -110,6 +112,14 @@ theorem gartenhaus_10qm_frei_nur_in (land : Bundesland) :
 theorem gartenhaus_alle_laender_erfasst (land : Bundesland) :
     (verfahren land gartenhaus10 Lage.hausgarten).isSome = true := by
   cases land <;> decide
+
+/-- Salzburg begrenzt die Seitenlänge auf 4 m: Ein Gartenhaus mit 10 m² (5 m mal 2 m) und 2,50 m ist
+    dort bewilligungspflichtig, während es in Wien und Niederösterreich frei ist. -/
+theorem gartenhaus_sbg_laengste_seite :
+    verfahren .salzburg (.gartenhaus (qm 10) 250 500 true) Lage.hausgarten = some .bewilligung ∧
+    verfahren .wien (.gartenhaus (qm 10) 250 500 true) Lage.hausgarten = some .frei ∧
+    verfahren .niederoesterreich (.gartenhaus (qm 10) 250 500 true) Lage.hausgarten = some .frei := by
+  decide
 
 /-- Wien befreit Gartenhäuser bis 12 m² (2,50 m hoch), Niederösterreich nur bis 10 m²: Ein Häuschen mit
     11 m² und 2,40 m ist in Wien frei, in Niederösterreich bewilligungspflichtig. -/

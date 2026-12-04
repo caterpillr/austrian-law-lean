@@ -33,8 +33,11 @@ abzuschließen.“ Das Modell setzt voraus, dass das Vorhaben eine Einfriedung i
 ## Befunde
 
 * **Geräteschuppen oder Gebäude (`gartenhaus_randfaelle`):** Frei sind nur Schuppen bis 15 m² und 2,80 m,
-  die an mindestens drei Seiten von außen zugänglich sind. Ein geschlossenes Gartenhaus ist in dieser
-  Lesart auch bei 10 m² ein Gebäude und bewilligungspflichtig (Anwendung von Abs 1 lit a).
+  die an mindestens drei Seiten von außen zugänglich sind. „Zugänglich“ heißt hier erreichbar, nicht
+  offen gebaut: Ein freistehendes, geschlossenes Gartenhaus ist an allen vier Seiten von außen
+  zugänglich und bis 15 m² und 2,80 m frei (Anwendung). Ist es an zwei oder mehr Seiten angebaut oder
+  zugestellt, ist es in dieser Lesart ein Gebäude und bewilligungspflichtig (Anwendung von Abs 1
+  lit a).
 * **Einfriedung (`einfriedung_randfaelle`):** Bis 1,50 m frei, aber nicht gegenüber Verkehrsflächen;
   dort und bis 2 m anzeigepflichtig; darüber `none`.
 * **Carport (`carport_randfaelle`):** Bis einschließlich 15 m² überdeckter Fläche anzeigepflichtig als
@@ -59,7 +62,8 @@ namespace AustrianLawLean.TBO
 open Grundlagen.Bauen
 
 /-- § 28 Abs 3 lit f: Geräteschuppen bis 15 m² überdeckter Fläche und 2,80 m Höhe, an mindestens drei
-    Seiten von außen zugänglich. -/
+    Seiten von außen zugänglich (erreichbar; freistehend oder höchstens an einer Seite angebaut, nicht
+    „offen“ ohne Wände). -/
 def schuppenFrei (flaeche hoehe : Nat) (dreiSeiten : Bool) : Bool :=
   flaeche ≤ qm 15 && hoehe ≤ 280 && dreiSeiten
 
@@ -76,8 +80,9 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
       else if h ≤ 200 then some .anzeige
       else none
 
-/-- Randfälle beim Gartenhaus im Hausgarten: 15 m² und 2,80 m, dreiseitig zugänglich, sind frei;
-    1 dm², 1 cm mehr oder ein geschlossenes Häuschen (auch 10 m²) bewilligungspflichtig. -/
+/-- Randfälle beim Gartenhaus im Hausgarten: 15 m² und 2,80 m, an drei Seiten von außen zugänglich, sind
+    frei; 1 dm², 1 cm mehr oder ein an zwei Seiten angebautes Häuschen (auch 10 m²) sind
+    bewilligungspflichtig. -/
 theorem gartenhaus_randfaelle :
     verfahren (.gartenhaus (qm 15) 280 400 true) Lage.hausgarten = some .frei ∧
     verfahren (.gartenhaus (qm 15 + 1) 280 400 true) Lage.hausgarten = some .bewilligung ∧

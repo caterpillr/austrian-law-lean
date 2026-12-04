@@ -64,9 +64,13 @@ Abfragen (4. Dezember 2026), jeweils `--gericht Justiz`: `ris.py judikatur "GenG
 
 * **OGH RS0134481** (6Ob246/22b, `ECLI:AT:OGH0002:2023:RS0134481`), zu § 76 GenG: „Eine Reduktion der Haftung unter
   die Grenzen des § 76 GenG durch die Satzung kommt auch für (bloß) investierende Mitglieder iSd § 5a Abs 2
-  Z 1 GenG nicht in Betracht.“ Das Modell (`regelZulaessig`) liest „Grenzen des § 76“ als die Regelhaftung
-  (Nachschusspflicht in Höhe des Geschäftsanteils) und lässt für investierende Mitglieder nur Regeln zu, die
-  sie nicht unterschreiten. Diese Lesart des Wortes „Grenzen“ stammt vom Modell, nicht vom Rechtssatz.
+  Z 1 GenG nicht in Betracht.“ Dieser Rechtssatz ist 2023 ergangen und betrifft § 76 GenG in der Fassung bis
+  31. Dezember 2024 (RIS-Fassungsvergleich: Der Paragraph lautete bis dahin „haftet … nicht nur mit seinen
+  Geschäftsantheilen, sondern auch noch mit einem weiteren Betrage in der Höhe derselben“, ohne Ausschluss
+  der Nachschusspflicht). Die geltende Fassung (ab 1. Jänner 2025) erlaubt in Satz 2 und Satz 4, die
+  Nachschusspflicht einzuschränken oder auszuschließen. Das Modell übernimmt den Rechtssatz daher nicht
+  (kein Sonderrecht für investierende Mitglieder); ob und wie der OGH ihn zur neuen Fassung fortführt,
+  ist im RIS nicht abgefragt.
 * **OGH RS0119828** (9Ob77/04w, `ECLI:AT:OGH0002:2005:RS0119828`), zu § 1, § 3 Abs 2 GenG: „Ermöglicht die Satzung
   den Erwerb mehrerer Geschäftsanteile, ist zwischen der Mitgliedschaft als qualitativer Kategorie und der
   quantitativ abstufbaren Beteiligung zu unterscheiden.“ Das stützt, dass die Stimme an der Mitgliedschaft
@@ -87,10 +91,10 @@ Abfragen (4. Dezember 2026), jeweils `--gericht Justiz`: `ris.py judikatur "GenG
   im Genossenschaftsvertrag beträgt die Nachschusspflicht für jeden Geschäftsanteil einen weiteren Betrag in
   Höhe desselben. Ein Mitglied mit drei Anteilen zu je 100 Euro, voll eingezahlt, kann also im Konkurs bis zu
   300 Euro nachschusspflichtig sein.
-* **Investierende Mitglieder: keine Haftungsreduktion (`investierend_regelhaftung_nicht_unterschreitbar`):**
-  Nach OGH RS0134481 kann die Satzung die Haftung auch für investierende Mitglieder nicht unter die Grenzen
-  des § 76 senken; im Modell ist für sie ein Ausschluss der Nachschusspflicht unzulässig, obwohl § 76 Satz 4
-  den Ausschluss allgemein erlaubt.
+* **Ausschluss der Nachschusspflicht (`ausschluss_nur_einlage`):** Nach § 76 Satz 2 und 4 (geltende Fassung)
+  kann der Genossenschaftsvertrag die Nachschusspflicht einschränken oder ausschließen, für alle Mitglieder
+  gleich; dann bleibt nur die ausstehende Einlage. Die ältere Rechtsprechung RS0134481 (zur Fassung bis
+  2024) wird nicht mehr angewendet (siehe Rechtsprechung).
 * **Eine Stimme je Mitglied (`kopfstimmrecht_unabhaengig_von_anteilen`):** Mangels anderer Regelung hat jeder
   Genossenschafter eine Stimme, gleich wie viele Geschäftsanteile er hält (§ 27 Abs 2). Bei der AG zählt das
   Kapital.
@@ -167,14 +171,6 @@ def zahlungspflicht (imKonkursOderLiquidation : Bool) (bedarf ausstehendeEinlage
     (r : Regel) : Nat :=
   if imKonkursOderLiquidation then min bedarf (hoechstbetrag ausstehendeEinlage anteile anteilsbetrag r) else 0
 
-/-- OGH RS0134481 (Lesart des Modells: „Grenzen des § 76“ ist die Regelhaftung): Für investierende Mitglieder
-    (§ 5a Abs 2 Z 1) darf die Satzung die Nachschusspflicht nicht unter die Regelhaftung senken; für andere
-    Mitglieder ist jede Regel des § 76 Satz 4 zulässig. -/
-def regelZulaessig (investierend : Bool) (anteilsbetrag : Nat) : Regel → Bool
-  | .standard => true
-  | .ausgeschlossen => !investierend
-  | .betragJeAnteil b => !investierend || decide (anteilsbetrag ≤ b)
-
 /-- § 27 Abs 2: Jeder Genossenschafter hat eine Stimme, wenn nicht der Genossenschaftsvertrag etwas anderes
     festsetzt (hier als Funktion der Zahl der Geschäftsanteile). -/
 def stimmen (anteile : Nat) (vertrag : Option (Nat → Nat)) : Nat :=
@@ -195,12 +191,16 @@ inductive Beschlussart where
 
 /-- § 33 Abs 1 bis 3 (Regelfall ohne abweichenden Genossenschaftsvertrag): Ist der Beschluss angenommen?
     `vorsitzJa`: der Vorsitzende hat (bei Stimmengleichheit entscheidend) mit Ja gestimmt; `anwesend` und
-    `mitglieder`: anwesende oder vertretene und alle Mitglieder. -/
+    `mitglieder`: anwesende oder vertretene und alle Mitglieder. Ohne mindestens eine Ja-Stimme (und bei
+    Abs 3 ohne Mitglieder) ist kein Beschluss gefasst: Die Null-Stimmen-Fälle (0 von 0) sind nicht
+    angenommen. -/
 def angenommen (art : Beschlussart) (ja nein : Nat) (vorsitzJa : Bool) (anwesend mitglieder : Nat) : Bool :=
   match art with
-  | .einfach => decide (nein < ja) || (decide (ja = nein) && vorsitzJa)
-  | .zweiDrittel => decide (2 * (ja + nein) ≤ 3 * ja)
-  | .zweiDrittelMitAnwesenheit => decide (2 * (ja + nein) ≤ 3 * ja) && decide (mitglieder ≤ 3 * anwesend)
+  | .einfach => decide (0 < ja) && (decide (nein < ja) || (decide (ja = nein) && vorsitzJa))
+  | .zweiDrittel => decide (0 < ja) && decide (2 * (ja + nein) ≤ 3 * ja)
+  | .zweiDrittelMitAnwesenheit =>
+      decide (0 < ja) && decide (2 * (ja + nein) ≤ 3 * ja) && decide (0 < mitglieder) &&
+        decide (mitglieder ≤ 3 * anwesend)
 
 /-- § 24 Abs 1 Satz 1: Aufsichtsratspflicht bei dauernd mindestens vierzig Arbeitnehmern. -/
 def aufsichtsratspflicht (arbeitnehmerDauernd : Nat) : Bool := decide (40 ≤ arbeitnehmerDauernd)
@@ -230,25 +230,20 @@ theorem nie_mehr_als_hoechstbetrag (v : Bool) (bedarf ausstehend anteile betrag 
 /-- § 27 Abs 2: Ohne abweichende Regelung ist die Stimmenzahl von der Zahl der Geschäftsanteile unabhängig. -/
 theorem kopfstimmrecht_unabhaengig_von_anteilen (a b : Nat) : stimmen a none = stimmen b none := rfl
 
-/-- OGH RS0134481 (Lesart): Für investierende Mitglieder ist keine Regel zulässig, die die Nachschusspflicht
-    unter die Regelhaftung senkt. -/
-theorem investierend_regelhaftung_nicht_unterschreitbar (anteilsbetrag : Nat) (r : Regel)
-    (h : regelZulaessig true anteilsbetrag r = true) (anteile : Nat) :
-    nachschussHoechstbetrag anteile anteilsbetrag .standard ≤ nachschussHoechstbetrag anteile anteilsbetrag r := by
-  cases r with
-  | standard => exact Nat.le_refl _
-  | ausgeschlossen => simp [regelZulaessig] at h
-  | betragJeAnteil b =>
-    have hb : anteilsbetrag ≤ b := by simpa [regelZulaessig] using h
-    simp only [nachschussHoechstbetrag]
-    exact Nat.mul_le_mul_left _ hb
+/-- § 76 Satz 2 und 4: Ist die Nachschusspflicht ausgeschlossen, zahlt das Mitglied höchstens die
+    ausstehende Einlage, gleich wie viele Geschäftsanteile es hält. -/
+theorem ausschluss_nur_einlage (ausstehend anteile betrag : Nat) :
+    hoechstbetrag ausstehend anteile betrag .ausgeschlossen = ausstehend := by
+  simp [hoechstbetrag, nachschussHoechstbetrag]
 
-/-- § 33: Wer zwei Drittel der abgegebenen Stimmen hat (und mindestens eine Ja-Stimme), hat auch die
-    absolute Mehrheit: die Zweidrittelmehrheit ist nie leichter zu erreichen als die einfache. -/
-theorem zweidrittel_strenger_als_einfach (ja nein : Nat) (vj : Bool) (a m : Nat) (hj : 0 < ja)
+/-- § 33: Wer zwei Drittel der abgegebenen Stimmen hat (das schließt mindestens eine Ja-Stimme ein), hat
+    auch die absolute Mehrheit: die Zweidrittelmehrheit ist nie leichter zu erreichen als die einfache. -/
+theorem zweidrittel_strenger_als_einfach (ja nein : Nat) (vj : Bool) (a m : Nat)
     (h : angenommen .zweiDrittel ja nein vj a m = true) : angenommen .einfach ja nein vj a m = true := by
   simp only [angenommen, decide_eq_true_eq, Bool.or_eq_true, Bool.and_eq_true] at h ⊢
-  left
+  refine ⟨h.1, Or.inl ?_⟩
+  have := h.1
+  have := h.2
   omega
 
 /-- § 24 Abs 1 GenG und § 1 Abs 1 GenRevG: Wer dauernd mindestens vierzig Arbeitnehmer beschäftigt, muss
@@ -277,15 +272,12 @@ theorem regelhaftung_beispiel :
 
 /-- Zahlungspflicht im Verfahren: Fehlen den Gläubigern 100 Euro (10 000 Cent), zahlt das Mitglied
     höchstens 100 Euro, auch wenn es bis zu 350 Euro könnte; fehlen 1 000 Euro, zahlt es höchstens 350 Euro;
-    außerhalb des Verfahrens nichts. Investierende Mitglieder dürfen nicht ohne Nachschusspflicht sein,
-    andere schon; eine niedrigere Regel nur für Nichtinvestierende. -/
+    außerhalb des Verfahrens nichts. -/
 theorem zahlung_beispiele :
     zahlungspflicht true 10000 5000 3 10000 .standard = 10000 ∧
     zahlungspflicht true 100000 5000 3 10000 .standard = 35000 ∧
     zahlungspflicht false 100000 5000 3 10000 .standard = 0 ∧
-    regelZulaessig true 10000 .ausgeschlossen = false ∧ regelZulaessig false 10000 .ausgeschlossen = true ∧
-    regelZulaessig true 10000 (.betragJeAnteil 5000) = false ∧ regelZulaessig true 10000 (.betragJeAnteil 20000) = true ∧
-    regelZulaessig false 10000 (.betragJeAnteil 5000) = true ∧ regelZulaessig true 10000 .standard = true := by
+    zahlungspflicht true 100000 5000 3 10000 .ausgeschlossen = 5000 := by
   decide
 
 /-- Generalversammlung (§§ 27, 33): Mangels anderer Regelung eine Stimme, auch mit zehn Geschäftsanteilen;
@@ -300,6 +292,14 @@ theorem versammlung_beispiele :
     angenommen .zweiDrittel 20 10 false 0 0 = true ∧ angenommen .zweiDrittel 19 11 false 0 0 = false ∧
     angenommen .zweiDrittelMitAnwesenheit 20 10 false 30 90 = true ∧
     angenommen .zweiDrittelMitAnwesenheit 20 10 false 29 90 = false := by
+  decide
+
+/-- Null Stimmen sind kein Beschluss: 0 von 0 ist in keiner Art der Mehrheit angenommen, auch nicht,
+    wenn der Vorsitzende als „Ja“ geführt wird. -/
+theorem null_stimmen_kein_beschluss :
+    angenommen .zweiDrittel 0 0 false 0 0 = false ∧
+    angenommen .zweiDrittelMitAnwesenheit 0 0 false 0 0 = false ∧
+    angenommen .einfach 0 0 true 0 0 = false ∧ angenommen .einfach 0 3 false 0 0 = false := by
   decide
 
 /-- Aufsichtsrat und Revision (§ 24 GenG, § 1 GenRevG): Ab 40 dauernd Beschäftigten Aufsichtsratspflicht,
