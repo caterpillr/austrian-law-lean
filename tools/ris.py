@@ -445,6 +445,24 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "AktG": ["aktiengesetz", "aktg"],
     "GenG": ["genossenschaftsgesetz", "geng"],
     "GenRevG": ["genossenschaftsrevisionsgesetz", "genrevg"],
+    # MSchG steht in stand.json für zwei Gesetze (Mutterschutz, Markenschutz)
+    "MSchG": ["mutterschutzgesetz", "markenschutzgesetz", "mschg"],
+    "EKHG": ["eisenbahn- und kraftfahrzeughaftpflichtgesetz", "ekhg"],
+    "PatVG": ["patientenverfügungs-gesetz", "patientenverfügungsgesetz", "patvg"],
+    "StPO": ["strafprozeßordnung", "strafprozessordnung", "stpo"],
+    "SPG": ["sicherheitspolizeigesetz", "spg"],
+    "EO": ["exekutionsordnung"],
+    "WaffG": ["waffengesetz", "waffg"],
+    "UrhG": ["urheberrechtsgesetz", "urhg"],
+    "MedienG": ["mediengesetz", "medieng"],
+    "ECG": ["e-commerce-gesetz", "ecg"],
+    "JN": ["jurisdiktionsnorm"],
+    "ZPO": ["zivilprozeßordnung", "zivilprozessordnung", "zpo"],
+    "GGG": ["gerichtsgebührengesetz"],
+    "VersVG": ["versicherungsvertragsgesetz", "versvg"],
+    "PRG": ["pauschalreisegesetz"],
+    "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
+    "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
 }
 
 

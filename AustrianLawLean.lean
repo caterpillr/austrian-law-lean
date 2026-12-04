@@ -279,3 +279,12 @@ import AustrianLawLean.PRG.Ruecktritt
 import AustrianLawLean.VersVG.Beendigung
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.BVergG.Direktvergabe
+import AustrianLawLean.BVergG.Schwellenwerte
+import AustrianLawLean.BVergG.Zuschlag
+import AustrianLawLean.Faelle.Sonnenbrot
+import AustrianLawLean.Fragen.Wettbewerb
+import AustrianLawLean.MarkSchG.Schutz
+import AustrianLawLean.MarkSchG.Verletzung
+import AustrianLawLean.UWG.Ansprueche
+import AustrianLawLean.UWG.Geschaeftspraktik

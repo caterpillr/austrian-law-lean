@@ -1,0 +1,383 @@
+import AustrianLawLean.UWG.Geschaeftspraktik
+
+/-!
+# Ansprüche nach dem UWG (§§ 7, 7a, 9, 14, 15, 16 UWG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. UWG § 7 (`NOR40245450`), § 7a (`NOR40279753`), § 9
+(`NOR40245451`), § 14 (`NOR40245453`), § 15 (`NOR12033588`), § 16 (`NOR40245455`).
+
+Zitate:
+* **§ 7 Abs 1 UWG:** „Wer zu Zwecken des Wettbewerbes über das Unternehmen eines anderen, über die
+  Person des Inhabers oder Leiters des Unternehmens, über die Waren oder Leistungen eines anderen
+  Tatsachen behauptet oder verbreitet, die geeignet sind, den Betrieb des Unternehmens oder den Kredit
+  des Inhabers zu schädigen, ist, sofern die Tatsachen nicht erweislich wahr sind, dem Verletzten zum
+  Schadenersatz im Sinne des § 16 Abs. 2 verpflichtet. Der Verletzte kann auch den Anspruch geltend
+  machen, daß die Behauptung oder Verbreitung der Tatsachen unterbleibe. Er kann ferner den Widerruf und
+  dessen Veröffentlichung verlangen.“
+* **§ 7 Abs 2 UWG:** „Handelt es sich um vertrauliche Mitteilungen und hat der Mitteilende oder der
+  Empfänger der Mitteilung an ihr ein berechtigtes Interesse, so ist der Anspruch auf Unterlassung nur
+  zulässig, wenn die Tatsachen der Wahrheit zuwider behauptet oder verbreitet sind. Der Anspruch auf
+  Schadenersatz kann nur geltend gemacht werden, wenn der Mitteilende die Unrichtigkeit der Tatsachen
+  kannte oder kennen mußte.“
+* **§ 7a Abs 1 bis 3 UWG:** „Wer eine rechtsmissbräuchliche Abmahnung vornimmt, kann auf Unterlassung
+  und bei Verschulden auf Schadenersatz in Anspruch genommen werden.“ „Eine rechtsmissbräuchliche
+  Abmahnung liegt vor, wenn 1. eine größere Zahl von inhaltlich sehr ähnlichen Abmahnungen durchgeführt
+  wird, 2. keine oder im Verhältnis zu den Abmahnungen nur eine geringfügige Anzahl von Klagen erhoben
+  wird, wenn eine gütliche Lösung abgelehnt wird, und 3. die Abmahnung vorwiegend dazu dient,
+  wirtschaftliche Einnahmen zu erzielen, ohne die bewirkten Rechtsverletzungen konkret bekämpfen zu
+  wollen.“ „Bei einer rechtsmissbräuchlichen Abmahnung steht dem Abmahnenden kein Ersatz der Kosten für
+  die Abmahnung zu.“
+* **§ 7a Abs 5 UWG:** „Bei Abmahnung durch eine gemäß Abs. 4 oder gemäß § 29 des Konsumentenschutzgesetzes
+  (KSchG), BGBl. Nr. 140/1979, in der jeweils geltenden Fassung, klageberechtigte Einrichtung sowie eine
+  gemäß den § 1 bis 3 und § 5 Abs. 5 des Qualifizierte-Einrichtungen-Gesetzes (QEG), BGBl. I Nr. 85/2024,
+  klageberechtigte Qualifizierte Einrichtung liegt keine rechtsmissbräuchliche Abmahnung nach Abs. 2
+  vor.“
+* **§ 9 Abs 1 und 2 UWG:** „Wer im geschäftlichen Verkehr einen Namen, eine Firma, die besondere
+  Bezeichnung eines Unternehmens oder eines Druckwerkes, für das § 80 des Urheberrechtsgesetzes nicht
+  gilt, oder eine registrierte Marke in einer Weise benützt, die geeignet ist, Verwechslungen mit dem
+  Namen, der Firma oder der besonderen Bezeichnung hervorzurufen, deren sich ein anderer befugterweise
+  bedient, kann von diesem auf Unterlassung in Anspruch genommen werden.“ „Der Benützende ist dem
+  Verletzten zum Ersatz des Schadens im Sinne des § 16 Abs. 2 verpflichtet, wenn er wußte oder wissen
+  mußte, daß die mißbräuchliche Art der Benützung geeignet war, Verwechslungen hervorzurufen.“
+* **§ 14 Abs 1 UWG:** „In den Fällen der §§ 1, 1a, 2, 2a, 3 und 10 kann der Anspruch auf Unterlassung
+  von jedem Unternehmer, der Waren oder Leistungen gleicher oder verwandter Art herstellt oder in den
+  geschäftlichen Verkehr bringt (Mitbewerber), oder von Vereinigungen zur Förderung wirtschaftlicher
+  Interessen von Unternehmern geltend gemacht werden, soweit diese Vereinigungen Interessen vertreten,
+  die durch die Handlung berührt werden. In den Fällen der §§ 1, 1a, 2 und 2a kann der Anspruch auf
+  Unterlassung auch von der Bundeskammer für Arbeiter und Angestellte, der Wirtschaftskammer
+  Österreich, der Präsidentenkonferenz der Landwirtschaftskammern Österreichs, vom Österreichischen
+  Gewerkschaftsbund oder von der Bundeswettbewerbsbehörde geltend gemacht werden. In den Fällen
+  aggressiver oder irreführender Geschäftspraktiken nach § 1 Abs. 1 Z 2, Abs. 2 bis 4, §§ 1a oder 2 kann
+  der Unterlassungsanspruch auch vom Verein für Konsumenteninformation geltend gemacht werden.“
+* **§ 14 Abs 2 UWG:** „Liegt der Ursprung des Verstoßes in den Fällen aggressiver oder irreführender
+  Geschäftspraktiken nach § 1 Abs. 1 Z 2, Abs. 2 bis 4, §§ 1a oder 2 in Österreich, so kann der Anspruch
+  auf Unterlassung auch von jeder der im Amtsblatt der Europäischen Gemeinschaften von der Kommission
+  gemäß Art. 4 Abs. 3 der Richtlinie 98/27/EG über Unterlassungsklagen zum Schutz der
+  Verbraucherinteressen, ABl. Nr. L 166 vom 11. Juni 1998, S 51, veröffentlichten Stellen und
+  Organisationen eines anderen Mitgliedstaates der Europäischen Union geltend gemacht werden, sofern 1.
+  die von dieser Einrichtung geschützten Interessen in diesem Mitgliedstaat beeinträchtigt werden und 2.
+  der in der Veröffentlichung angegebene Zweck der Einrichtung diese Klagsführung rechtfertigt.“
+* **§ 15 UWG:** „Der Anspruch auf Unterlassung umfaßt auch das Recht, die Beseitigung des den
+  Vorschriften des Gesetzes widerstreitenden Zustandes vom Verpflichteten, soweit ihm die Verfügung
+  hierüber zusteht, zu verlangen.“
+* **§ 16 UWG:** „Wer eine nach Z 1 bis 31 des Anhangs aggressive oder irreführende Geschäftspraktik oder
+  eine sonst nach § 1 Abs. 1 Z 2, § 1a Abs. 1 bis 3, § 2 oder § 2a unlautere Geschäftspraktik anwendet
+  und hierdurch Verbraucher zu einer geschäftlichen Entscheidung veranlasst, die sie andernfalls nicht
+  getroffen hätten, ist den dadurch geschädigten Verbrauchern nach den allgemeinen Vorschriften zum
+  Ersatz des daraus entstehenden positiven Schadens verpflichtet.“ (Abs 1) „Wird ein Unternehmer durch
+  eine Zuwiderhandlung gegen §§ 1 bis 2a, 7, 9, 13, 21 Abs. 3 und 34 Abs. 3 geschädigt, ist er berechtigt,
+  Schadenersatz und den entgangenen Gewinn zu verlangen.“ (Abs 2)
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "UWG §14" --gericht Justiz` (OGH, nur Rechtssätze zu Fragen der Fassung des
+Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
+* **RS0037461 (OGH):** „Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
+  Unterlassungen verurteilt worden ist, zu denen er bei richtiger Auslegung des materiellen Rechtes nicht
+  verpflichtet wäre.“ Das Modell enthält keine Fassung des Gebots (nicht modelliert).
+
+## Befunde
+
+* **Die Klagebefugnis hängt an der Vorschrift (`vki_nur_verbraucherfaelle`, `kammern_nicht_bei_9`):**
+  Der Verein für Konsumenteninformation klagt nur bei aggressiven oder irreführenden Geschäftspraktiken
+  (§ 1 Abs 1 Z 2, Abs 2 bis 4, §§ 1a, 2), nicht wegen Kennzeichenmissbrauchs (§ 9, nicht in § 14 Abs 1
+  genannt); die Wirtschaftskammer und die anderen Kammern nur in den Fällen der §§ 1, 1a, 2, 2a.
+* **Verbraucherschadenersatz nur für Z 1 bis 31 (`verbraucherersatz_nicht_z32`):** § 16 Abs 1 nennt die
+  Ziffern 1 bis 31 des Anhangs. Die Z 32 (Preisparität der Buchungsplattform) begründet im Modell keinen
+  Verbraucherschadenersatz nach Abs 1.
+* **Herabsetzung: Schadenersatz ohne Verschulden (`herabsetzung_unbewiesen_alles`):** Nach § 7 Abs 1
+  genügt, dass die Tatsachen nicht erweislich wahr sind; Verschulden verlangt der Wortlaut nicht. Bei
+  vertraulichen Mitteilungen mit berechtigtem Interesse braucht es dagegen die erwiesene Unwahrheit
+  (Unterlassung) und Kennen oder Kennenmüssen (Schadenersatz): `vertraulich_unbewiesen_reicht_nicht`.
+* **Abmahnung nur bei allen drei Merkmalen (`abmahnung_alle_drei`):** Fehlt eines der drei Merkmale des
+  § 7a Abs 2 oder ist die Abmahnerin eine klageberechtigte Einrichtung (Abs 5), liegt keine
+  rechtsmissbräuchliche Abmahnung vor.
+
+**Annahmen:** (1) Ob die Tatsachen „geeignet sind, den Betrieb … zu schädigen“, ob eine Verwechslung zu
+befürchten ist und ob die Abmahnungen „sehr ähnlich“ sind, geben Parameter vor. (2) Ob § 7 Abs 2 den
+Widerrufsanspruch des Abs 1 einschränkt, sagt der Wortlaut nicht; das Modell lässt ihn unberührt.
+
+## Nicht modelliert
+
+* Die Anspruchsberechtigten nach § 7a Abs 4 (Verbände), die Unterlassung nach § 7a Abs 1 im Einzelnen,
+  § 9 Abs 3 bis 5 (Geschäftsabzeichen, Verweisungen auf PatG, Verjährung nach § 1489 ABGB).
+* Der Umfang des Schadens (positiver Schaden, entgangener Gewinn), das Verfahren, die Fassung des
+  Unterlassungsgebots, Urteilsveröffentlichung, Verjährung, Ausland (§ 14 Abs 3).
+* Wer „Mitbewerber“ ist, ist der Parameter `gleichartig` (Waren oder Leistungen gleicher oder verwandter
+  Art).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.UWG.Ansprueche
+
+open Geschaeftspraktik
+
+/-- Die Vorschriften des UWG, auf die sich Ansprüche stützen können (soweit hier modelliert). -/
+inductive Vorschrift where
+  /-- § 1 Abs 1 Z 1 (Wettbewerbsbeeinträchtigung). -/
+  | p1Wettbewerb
+  /-- § 1 Abs 1 Z 2, Abs 2 bis 4 (Verbraucherpraktiken). -/
+  | p1Verbraucher
+  /-- § 1a (aggressive Geschäftspraktiken). -/
+  | p1a
+  /-- § 2 (irreführende Geschäftspraktiken). -/
+  | p2
+  /-- § 2a. -/
+  | p2a
+  /-- § 3. -/
+  | p3
+  /-- § 7 (Herabsetzung eines Unternehmens). -/
+  | p7
+  /-- § 9 (Missbrauch von Kennzeichen). -/
+  | p9
+  /-- § 10. -/
+  | p10
+  /-- § 13. -/
+  | p13
+  deriving DecidableEq, Repr
+
+/-- Wer klagen will. -/
+inductive Kl where
+  /-- Mitbewerber (§ 14 Abs 1 Satz 1), siehe Parameter `gleichartig`. -/
+  | mitbewerber
+  /-- Vereinigung zur Förderung wirtschaftlicher Interessen von Unternehmern (§ 14 Abs 1 Satz 1). -/
+  | vereinigung
+  /-- Bundeskammer für Arbeiter und Angestellte, Wirtschaftskammer Österreich, Präsidentenkonferenz der
+      Landwirtschaftskammern, ÖGB oder Bundeswettbewerbsbehörde (§ 14 Abs 1 Satz 2). -/
+  | kammerOderBehoerde
+  /-- Verein für Konsumenteninformation (§ 14 Abs 1 Satz 3). -/
+  | vki
+  /-- Stelle eines anderen Mitgliedstaates (§ 14 Abs 2). -/
+  | auslaendischeStelle
+  deriving DecidableEq, Repr
+
+/-- Parameter der Klagebefugnis. -/
+structure KlContext where
+  /-- Mitbewerber stellt Waren oder Leistungen gleicher oder verwandter Art her oder bringt sie in
+      Verkehr (§ 14 Abs 1). -/
+  gleichartig : Bool := true
+  /-- Die Vereinigung vertritt Interessen, die durch die Handlung berührt werden (§ 14 Abs 1). -/
+  interessenBeruehrt : Bool := true
+  /-- Ursprung des Verstoßes in Österreich (§ 14 Abs 2). -/
+  ursprungInOesterreich : Bool := true
+  /-- Die geschützten Interessen werden im anderen Mitgliedstaat beeinträchtigt (§ 14 Abs 2 Z 1). -/
+  interessenImAnderenStaat : Bool := true
+  /-- Der veröffentlichte Zweck rechtfertigt die Klage (§ 14 Abs 2 Z 2). -/
+  zweckRechtfertigt : Bool := true
+
+/-- § 14 Abs 1 Satz 1: die Vorschriften, bei denen Mitbewerber und Vereinigungen klagen dürfen. -/
+def mitbewerberVorschrift : Vorschrift → Bool
+  | .p1Wettbewerb | .p1Verbraucher | .p1a | .p2 | .p2a | .p3 | .p10 => true
+  | _ => false
+
+/-- § 14 Abs 1 Satz 2: die Vorschriften, bei denen Kammern, ÖGB und BWB klagen dürfen. -/
+def kammerVorschrift : Vorschrift → Bool
+  | .p1Wettbewerb | .p1Verbraucher | .p1a | .p2 | .p2a => true
+  | _ => false
+
+/-- § 14 Abs 1 Satz 3 und Abs 2: die Verbraucherpraktiken (§ 1 Abs 1 Z 2, Abs 2 bis 4, §§ 1a, 2). -/
+def verbraucherVorschrift : Vorschrift → Bool
+  | .p1Verbraucher | .p1a | .p2 => true
+  | _ => false
+
+/-- § 14 Abs 1 und 2: Darf diese Klägerin den Anspruch auf Unterlassung wegen dieser Vorschrift
+    geltend machen? -/
+def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Bool :=
+  match wer with
+  | .mitbewerber => mitbewerberVorschrift v && k.gleichartig
+  | .vereinigung => mitbewerberVorschrift v && k.interessenBeruehrt
+  | .kammerOderBehoerde => kammerVorschrift v
+  | .vki => verbraucherVorschrift v
+  | .auslaendischeStelle =>
+    verbraucherVorschrift v && k.ursprungInOesterreich && k.interessenImAnderenStaat &&
+      k.zweckRechtfertigt
+
+/-- Befund: Der VKI klagt nur bei Verbraucherpraktiken, nicht wegen Kennzeichenmissbrauchs. -/
+theorem vki_nur_verbraucherfaelle (k : KlContext) :
+    darfKlagen k .vki .p2 = true ∧ darfKlagen k .vki .p1a = true ∧
+    darfKlagen k .vki .p1Wettbewerb = false ∧ darfKlagen k .vki .p9 = false := by
+  simp [darfKlagen, verbraucherVorschrift]
+
+/-- Befund: Die Kammern, der ÖGB und die BWB sind bei Kennzeichenmissbrauch (§ 9) und bei § 10 nicht
+    klageberechtigt; § 14 Abs 1 Satz 1 nennt § 9 gar nicht. -/
+theorem kammern_nicht_bei_9 (k : KlContext) :
+    darfKlagen k .kammerOderBehoerde .p9 = false ∧ darfKlagen k .kammerOderBehoerde .p10 = false ∧
+    darfKlagen k .mitbewerber .p9 = false ∧ darfKlagen k .kammerOderBehoerde .p2 = true := by
+  simp [darfKlagen, kammerVorschrift, mitbewerberVorschrift]
+
+/-- Wer nach § 14 Abs 1 Satz 2 klagen darf, darf auch als Mitbewerber klagen, wenn er diese Rolle hat:
+    die Vorschriften der Kammern sind eine Teilmenge der Vorschriften des Satzes 1. -/
+theorem kammer_teilmenge_mitbewerber (v : Vorschrift) (h : kammerVorschrift v = true) :
+    mitbewerberVorschrift v = true := by
+  cases v <;> simp_all [kammerVorschrift, mitbewerberVorschrift]
+
+/-- § 16 Abs 1: Verbraucherschadenersatz für Ziffer des Anhangs: nur Z 1 bis 31. -/
+def verbraucherersatzAnhang (z : Ziffer) : Bool :=
+  match anhangArt z with
+  | some .irrefuehrend => true
+  | some .aggressiv => true
+  | _ => false
+
+/-- Befund: Die Z 32 des Anhangs begründet keinen Verbraucherschadenersatz nach § 16 Abs 1; die Z 20 und
+    die Z 31a schon. -/
+theorem verbraucherersatz_nicht_z32 :
+    verbraucherersatzAnhang ⟨32, 0⟩ = false ∧ verbraucherersatzAnhang ⟨20, 0⟩ = true ∧
+    verbraucherersatzAnhang ⟨31, 1⟩ = true ∧ verbraucherersatzAnhang ⟨40, 0⟩ = false := by
+  decide
+
+/-- § 16 Abs 1: Schadenersatz des Verbrauchers setzt voraus, dass er zu einer Entscheidung veranlasst
+    wurde, die er sonst nicht getroffen hätte (Parameter) und dass die Praktik unlauter war. -/
+def verbraucherersatz (p : Praktik) (verbraucherEntschieden : Bool) : Bool :=
+  verbraucherEntschieden &&
+    (match p.anhangZiffer with
+     | some z => verbraucherersatzAnhang z
+     | none => einordnung p == .irrefuehrend || einordnung p == .aggressiv)
+
+/-- § 16 Abs 2: Welche Zuwiderhandlungen einen Unternehmer berechtigen, Schadenersatz und den
+    entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert). -/
+def unternehmerersatz : Vorschrift → Bool
+  | .p1Wettbewerb | .p1Verbraucher | .p1a | .p2 | .p2a | .p7 | .p9 | .p13 => true
+  | .p3 | .p10 => false
+
+/-- Befund: § 16 Abs 2 nennt § 3 und § 10 nicht, obwohl § 14 Abs 1 sie nennt. -/
+theorem p3_p10_nicht_in_16_abs2 :
+    unternehmerersatz .p3 = false ∧ unternehmerersatz .p10 = false ∧
+    mitbewerberVorschrift .p3 = true ∧ mitbewerberVorschrift .p10 = true ∧
+    unternehmerersatz .p7 = true ∧ mitbewerberVorschrift .p7 = false := by
+  decide
+
+/-- Wie sicher die behaupteten Tatsachen sind. -/
+inductive Wahrheit where
+  /-- Die Tatsachen sind erweislich wahr. -/
+  | erweislichWahr
+  /-- Die Tatsachen sind nicht erweislich wahr, aber auch nicht als unwahr erwiesen. -/
+  | unbewiesen
+  /-- Die Tatsachen sind der Wahrheit zuwider. -/
+  | unwahr
+  deriving DecidableEq, Repr
+
+/-- Die Ansprüche aus § 7. -/
+structure Herabsetzung where
+  /-- Unterlassung der Behauptung oder Verbreitung (Abs 1 Satz 2). -/
+  unterlassung : Bool
+  /-- Schadenersatz im Sinne des § 16 Abs 2 (Abs 1 Satz 1). -/
+  schadenersatz : Bool
+  /-- Widerruf und dessen Veröffentlichung (Abs 1 Satz 3). -/
+  widerruf : Bool
+  deriving DecidableEq, Repr
+
+/-- § 7: Ansprüche bei der Behauptung oder Verbreitung kreditschädigender Tatsachen. `tatbestand`:
+    zu Zwecken des Wettbewerbes über das Unternehmen eines anderen Tatsachen behauptet oder
+    verbreitet, die geeignet sind, den Betrieb oder den Kredit zu schädigen (Parameter).
+    `vertraulich`: vertrauliche Mitteilung, an der der Mitteilende oder der Empfänger ein berechtigtes
+    Interesse hat (Abs 2). `kannteOderMusste`: der Mitteilende kannte die Unrichtigkeit oder musste
+    sie kennen (Abs 2 Satz 2). -/
+def herabsetzung (tatbestand : Bool) (w : Wahrheit) (vertraulich kannteOderMusste : Bool) :
+    Herabsetzung :=
+  if !tatbestand || w == .erweislichWahr then ⟨false, false, false⟩
+  else if vertraulich then ⟨w == .unwahr, kannteOderMusste, true⟩
+  else ⟨true, true, true⟩
+
+/-- Befund: Nach § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind: alle drei Ansprüche,
+    ohne Verschulden. -/
+theorem herabsetzung_unbewiesen_alles :
+    herabsetzung true .unbewiesen false false = ⟨true, true, true⟩ ∧
+    herabsetzung true .unwahr false false = ⟨true, true, true⟩ := by
+  decide
+
+/-- Befund: Bei vertraulichen Mitteilungen mit berechtigtem Interesse genügt „nicht erweislich wahr“
+    nicht für die Unterlassung; der Schadenersatz setzt Kennen oder Kennenmüssen voraus. -/
+theorem vertraulich_unbewiesen_reicht_nicht :
+    (herabsetzung true .unbewiesen true true).unterlassung = false ∧
+    (herabsetzung true .unwahr true false).unterlassung = true ∧
+    (herabsetzung true .unwahr true false).schadenersatz = false ∧
+    (herabsetzung true .unwahr true true).schadenersatz = true := by
+  decide
+
+/-- Befund: Erweislich wahre Tatsachen lösen nie einen Anspruch aus § 7 aus. -/
+theorem wahre_tatsachen_kein_anspruch (t v k : Bool) :
+    herabsetzung t .erweislichWahr v k = ⟨false, false, false⟩ := by
+  simp [herabsetzung]
+
+/-- § 7a Abs 2 und 5: Rechtsmissbräuchliche Abmahnung. Alle drei Merkmale müssen zusammentreffen, und
+    eine klageberechtigte Einrichtung mahnt nie rechtsmissbräuchlich ab. -/
+def missbraeuchlicheAbmahnung (vieleAehnliche wenigKlagenBeiAblehnung vorwiegendEinnahmen
+    klageberechtigteEinrichtung : Bool) : Bool :=
+  vieleAehnliche && wenigKlagenBeiAblehnung && vorwiegendEinnahmen && !klageberechtigteEinrichtung
+
+/-- Folge für die Kosten der Abmahnung (§ 7a Abs 3). -/
+inductive Abmahnkosten where
+  /-- Rechtsmissbräuchliche Abmahnung: „kein Ersatz der Kosten für die Abmahnung“. -/
+  | keinErsatz
+  /-- Nicht rechtsmissbräuchlich: ob Kosten zu ersetzen sind, regelt § 7a nicht. -/
+  | hierNichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 7a Abs 3. -/
+def abmahnkosten (missbraeuchlich : Bool) : Abmahnkosten :=
+  if missbraeuchlich then .keinErsatz else .hierNichtGeregelt
+
+/-- Befund: Eine Abmahnung ist nur rechtsmissbräuchlich, wenn alle drei Merkmale des Abs 2 vorliegen
+    und die Abmahnerin keine klageberechtigte Einrichtung ist. -/
+theorem abmahnung_alle_drei (a b c e : Bool)
+    (h : missbraeuchlicheAbmahnung a b c e = true) :
+    a = true ∧ b = true ∧ c = true ∧ e = false := by
+  cases a <;> cases b <;> cases c <;> cases e <;> simp_all [missbraeuchlicheAbmahnung]
+
+/-- Beispiele für beide Ausgänge der Abmahnung und der Kosten. -/
+example :
+    missbraeuchlicheAbmahnung true true true false = true ∧
+    missbraeuchlicheAbmahnung true true false false = false ∧
+    missbraeuchlicheAbmahnung true true true true = false ∧
+    abmahnkosten true = .keinErsatz ∧ abmahnkosten false = .hierNichtGeregelt := by
+  decide
+
+/-- Die Folgen des § 9: Unterlassung und Schadenersatz. -/
+structure Kennzeichenfolgen where
+  /-- Unterlassung (Abs 1). -/
+  unterlassung : Bool
+  /-- Schadenersatz im Sinne des § 16 Abs 2 (Abs 2). -/
+  schadenersatz : Bool
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 1 und 2: Benützung eines Namens, einer Firma, besonderen Bezeichnung oder registrierten
+    Marke in einer Weise, die geeignet ist, Verwechslungen hervorzurufen (`verwechslungseignung`,
+    Parameter), mit dem Kennzeichen eines anderen, dessen er sich befugterweise bedient
+    (`andererBefugt`). Schadenersatz zusätzlich, wenn der Benützende wusste oder wissen musste, dass
+    die Art der Benützung geeignet war, Verwechslungen hervorzurufen (`wussteOderMusste`). -/
+def kennzeichenmissbrauch (geschaeftlicherVerkehr verwechslungseignung andererBefugt
+    wussteOderMusste : Bool) : Kennzeichenfolgen :=
+  let tb := geschaeftlicherVerkehr && verwechslungseignung && andererBefugt
+  ⟨tb, tb && wussteOderMusste⟩
+
+/-- Befund: Schadenersatz nach § 9 Abs 2 gibt es nur zusammen mit dem Unterlassungsanspruch. -/
+theorem kennzeichen_schadenersatz_setzt_unterlassung (g v b w : Bool)
+    (h : (kennzeichenmissbrauch g v b w).schadenersatz = true) :
+    (kennzeichenmissbrauch g v b w).unterlassung = true := by
+  cases g <;> cases v <;> cases b <;> cases w <;> simp_all [kennzeichenmissbrauch]
+
+/-- Beispiele (Nicht-Leerheit): jeder Ausgang des § 9. -/
+example :
+    kennzeichenmissbrauch true true true true = ⟨true, true⟩ ∧
+    kennzeichenmissbrauch true true true false = ⟨true, false⟩ ∧
+    kennzeichenmissbrauch true false true true = ⟨false, false⟩ := by
+  decide
+
+/-- § 15: Der Unterlassungsanspruch umfasst die Beseitigung, soweit dem Verpflichteten die Verfügung
+    über den Zustand zusteht (`verfuegungsgewalt`, Parameter). -/
+def beseitigung (unterlassungsanspruch verfuegungsgewalt : Bool) : Bool :=
+  unterlassungsanspruch && verfuegungsgewalt
+
+/-- Beispiele zu § 16 Abs 1 und § 15 (Nicht-Leerheit, `true` und `false`). -/
+example :
+    verbraucherersatz { anhangZiffer := some ⟨20, 0⟩ } true = true ∧
+    verbraucherersatz { anhangZiffer := some ⟨32, 0⟩ } true = false ∧
+    verbraucherersatz { unrichtigeAngabe := true, veranlasstEntscheidung := true } true = true ∧
+    verbraucherersatz { unrichtigeAngabe := true, veranlasstEntscheidung := true } false = false ∧
+    beseitigung true true = true ∧ beseitigung true false = false := by
+  decide
+
+end AustrianLawLean.UWG.Ansprueche

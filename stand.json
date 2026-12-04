@@ -9526,6 +9526,334 @@
         "AustrianLawLean/Faelle/UrlaubKreta.lean"
       ],
       "notiz": "Abs 1 bis 4 Satz 2 und 6 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279746",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026)"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40279747",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279748",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026); Abs 1, 2, 4, 6 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279754",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "Anhang; nur Auszug zitiert (Z 2a, 7, 20, 29), alle 49 Ziffern der Aufzählung modelliert; die Bestimmungsart „Anl.“ kennt tools/ris.py stand evtl. nicht"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245450",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40279753",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "Abs 1 bis 3 und 5 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40245451",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245453",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12033588",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40245455",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12033612",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40209561",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970, nicht das Mutterschutzgesetz; Modul unter MarkSchG/"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40209562",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40209563",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 Auszug und Abs 2 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40209564",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40209565",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "10b",
+      "dokumentnummer": "NOR12041058",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40194825",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "33a",
+      "dokumentnummer": "NOR40209579",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40209582",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40209584",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12041092",
+      "dateien": [
+        "AustrianLawLean/Faelle/Sonnenbrot.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10002180",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40209586",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ],
+      "notiz": "Markenschutzgesetz 1970; Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40206713",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1 und 3 und Anmerkungen zitiert (Kundmachung BGBl. II Nr. 214/2026)"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40206714",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1, 2 und 5 zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40276048",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "ab 1.3.2026 (BGBl. I Nr. 8/2026); Abs 2 bis 5 zitiert",
+      "historisch": [
+        "NOR40206747"
+      ]
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40276049",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "ab 1.3.2026; Abs 2, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "BVergG 2018",
+      "gesetzesnummer": "20010295",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40276077",
+      "dateien": [
+        "AustrianLawLean/BVergG/Zuschlag.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -10132,7 +10460,8 @@
       "norm": "MSchG §10",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/MSchG/Mutterschutz.lean"
+        "AustrianLawLean/MSchG/Mutterschutz.lean",
+        "AustrianLawLean/MarkSchG/Verletzung.lean"
       ]
     },
     {
@@ -11058,6 +11387,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PRG/Gewaehrleistung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §33a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVergG 2018 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Schwellenwerte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVergG 2018 §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Direktvergabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVergG 2018 §144",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVergG/Zuschlag.lean"
       ]
     }
   ],
