@@ -73,7 +73,9 @@ verfassungsmäßigen Zustandekommens durch den VfGH (Art 140).
   einer Verfassungsbestimmung, die die Zuständigkeit der Länder einschränkt, die Zustimmung des
   Bundesrates nach Art 44 Abs 2, ist der Beschluss nie beurkundbar, auch nicht nach Wiederholung.
 * **Eine Gesamtänderung braucht immer die Volksabstimmung (`gesamtaenderung_braucht_volksabstimmung`),
-  eine Teiländerung nur auf Verlangen eines Drittels (`teilaenderung_nur_auf_verlangen`).**
+  eine Teiländerung nur auf Verlangen eines Drittels der Mitglieder des Nationalrates oder des
+  Bundesrates (`teilaenderung_nur_auf_verlangen`), sonst nur, wenn der Nationalrat die Abstimmung nach
+  Art 43 selbst beschließt oder die Mehrheit seiner Mitglieder sie verlangt.**
 * **Das Gesetz gilt ab dem Tag nach der Kundmachung (`inkrafttreten_nach_kundmachung`):** „mit Ablauf
   des Tages ihrer Kundmachung“ heißt: erster Geltungstag ist der folgende Tag, es sei denn, das Gesetz
   bestimmt anderes.
@@ -175,7 +177,7 @@ theorem mindestanwesenheit :
     beschlussVerfassung 92 62 30 = true ∧ beschlussVerfassung 91 91 0 = false := by
   decide
 
-/-- Nichtleerheit: 61 zu 61 Stimmen ist keine Mehrheit; 92 Anwesende mit 61 zu 31 sind keine
+/-- Nichtleerheit: 50 zu 50 Stimmen ist keine Mehrheit; 92 Anwesende mit 61 zu 31 sind keine
     Zweidrittelmehrheit; ohne jede Stimme gibt es keinen Beschluss. -/
 example : beschlussEinfach 100 50 50 = false ∧ beschlussVerfassung 92 61 31 = false ∧
     beschlussVerfassung 92 0 0 = false ∧ beschlussEinfach 100 0 0 = false := by
@@ -230,14 +232,27 @@ theorem gesamtaenderung_braucht_volksabstimmung (m : Nat) (v : Volk) (h : v.aend
     volksabstimmungErforderlich m v = true := by
   simp [volksabstimmungErforderlich, h]
 
-/-- Art 44 Abs 3: Eine Teiländerung braucht die Volksabstimmung nur auf Verlangen: ohne Verlangen
-    und ohne Beschluss nach Art 43 keine. -/
+/-- Art 44 Abs 3: Eine Teiländerung braucht die Volksabstimmung nur auf Verlangen eines Drittels:
+    verlangt weniger als ein Drittel der Mitglieder des Nationalrates (`3 * verlangt < 183`) und
+    weniger als ein Drittel der Mitglieder des Bundesrates (oder hat der Bundesrat keine Mitglieder
+    im Modell) und beschließt der Nationalrat sie nicht nach Art 43, ist keine erforderlich. Das
+    gilt für jede Zahl unter der Schwelle, nicht nur für null. -/
 theorem teilaenderung_nur_auf_verlangen (m : Nat) (v : Volk) (h : v.aenderung = .teil)
-    (h1 : v.verlangtNationalrat = 0) (h2 : v.verlangtBundesrat = 0)
+    (h1 : 3 * v.verlangtNationalrat < mitglieder)
+    (h2 : m = 0 ∨ 3 * v.verlangtBundesrat < m)
     (h3 : v.nationalratBeschliesst = false) : volksabstimmungErforderlich m v = false := by
-  have : ¬ (mitglieder ≤ 3 * 0) := by simp [mitglieder, NRWO.Mandatsverteilung.mitglieder]
-  simp [volksabstimmungErforderlich, h, h1, h2, h3, this]
-  intro hm; omega
+  have hm : mitglieder = 183 := rfl
+  simp only [volksabstimmungErforderlich, h, h3, Bool.false_or, Bool.or_eq_false_iff,
+    Bool.and_eq_false_imp, decide_eq_false_iff_not, decide_eq_true_eq]
+  have hg : ¬ Aenderung.teil = Aenderung.gesamt := by decide
+  simp only [hg, not_false_eq_true, true_imp_iff, and_true]
+  omega
+
+/-- Gegenstück: Hat der Nationalrat die Volksabstimmung nach Art 43 beschlossen, ist sie auch bei
+    einer Teiländerung ohne jedes Verlangen erforderlich. -/
+theorem teilaenderung_nach_art43 (m : Nat) :
+    volksabstimmungErforderlich m { aenderung := .teil, nationalratBeschliesst := true } = true := by
+  simp [volksabstimmungErforderlich]
 
 /-- Nichtleerheit: Gesamtänderung, Teiländerung mit 61 verlangenden Nationalratsmitgliedern (ein
     Drittel von 183), mit 60 nicht, Mehrheit der Mitglieder (92), Beschluss, keine Änderung ohne

@@ -67,7 +67,8 @@ Abgefragt: `ris.py judikatur "MeldeG §1" --gericht Vwgh`.
   der Anmeldung (§ 3 Abs 3). Damit ist auch die Abmeldung spätestens drei Tage nach dem Einzug fällig.
 * **Zelt und Fahrzeug erst ab dem vierten Tag (`wohnwagen_vier_tage`):** Ein Wohnwagen in derselben
   Gemeinde ist erst nach mehr als drei Tagen eine Wohnung (und damit meldepflichtig); ein Hotelzimmer
-  nie (Beherbergungsbetrieb).
+  nie (Beherbergungsbetrieb: keine Wohnung, aber eine Anmeldung als Gast nach § 5 MeldeG binnen
+  24 Stunden und das Gästeverzeichnis nach § 10 bestehen; sie sind nicht modelliert).
 * **Hauptwohnsitz bei Gleichstand (`gleichstand_keine_eindeutige_antwort`):** Gibt es mehrere
   Wohnsitze mit Mittelpunkt der Lebensbeziehungen und gleichem Naheverhältnis, liefert das Gesetz
   keine eindeutige Antwort; das Modell gibt dann `gleichstand` zurück, nicht irgendeinen Wohnsitz.
@@ -84,6 +85,15 @@ eine natürliche Zahl, bei der eine größere Zahl ein überwiegendes Naheverhä
   zurück, keine Bewertung), Meldung bei Beherbergungsbetrieben (§ 5, Gästeverzeichnis § 10), Meldung
   Obdachloser (§ 6), Unterkunftgeberbestätigung, Meldezettel und Urkunden (§ 3 Abs 2, 3 Satz 1),
   E-ID-Meldung, Minderjährige (§ 3 Abs 1b, § 7).
+* Die Ausnahmen von der Meldepflicht nach § 2 Abs 2 bis 4 (etwa Menschen, denen in einer Wohnung nicht
+  länger als drei Tage Unterkunft gewährt wird, ausländische Staatsoberhäupter, Angehaltene, bereits
+  anderswo Gemeldete bei unentgeltlicher Unterkunft bis zu zwei Monaten, Pfleglinge, Minderjährige in
+  Heimen, Gemeinschaftsunterkünfte von Bundesheer und Polizei, Schutzeinrichtungen). Das Modell
+  nimmt für jede Unterkunftnahme in einer Wohnung die Meldepflicht an.
+* Die Strafausschließungsgründe des § 22: Abs 3 (Tat fällt in die Zuständigkeit der Gerichte), Abs 4
+  (Mitteilung des Unterkunftgebers bei nahen Angehörigen) und Abs 5 (Richtigstellung binnen eines
+  Monats nach Auskunft im Zusammenhang mit einer Wohnsitzerklärung). `hoechststrafeCent` sagt nur,
+  was bei einer Strafbarkeit der Höchstrahmen ist.
 * Weitere Strafbestimmungen (§ 22 Abs 2 und 2a), Reklamationsverfahren (§ 17), Datenänderungen
   (§ 11 Abs 1 bis 3), Verschulden, Verjährung und Anonymverfügung.
 
@@ -250,13 +260,19 @@ theorem ummeldung_abmeldung_mit_anmeldung (u : Umzug) (h : umzugErfuellt true u 
   exact ⟨h2, h2 ▸ anmeldung_hoechstens_drei_tage_nach_einzug _ _ h1⟩
 
 /-- Beispiele (jeder Ausgang): Einzug an Tag 10, Auszug an Tag 9. Ummeldung am Tag 12 für beide
-    Wohnungen erfüllt die Pflichten; Abmeldung der alten Wohnung erst an Tag 20 nicht; ohne
-    Ummeldung (etwa die alte Wohnung bleibt als weiterer Wohnsitz) zählt nur die Anmeldung, und
-    Anmeldung an Tag 14 ist verspätet. -/
+    Wohnungen erfüllt die Pflichten; Abmeldung der alten Wohnung erst an Tag 20 nicht. Ohne
+    Ummeldung gilt § 4 Abs 1 für die Abmeldung: sie liegt höchstens drei Tage vor oder nach dem
+    Auszug (Tag 11 ja, Tag 20 nein), und die Anmeldung an Tag 14 ist verspätet. Bei Ummeldung kommt es
+    auf den Auszugstag nicht an (§ 3 Abs 3 Satz 2 verlangt nur Gleichzeitigkeit mit der Anmeldung):
+    Auszug an Tag 1, Einzug an Tag 100, gemeinsame Meldung an Tag 102 genügt. -/
 example :
     umzugErfuellt true { einzug := 10, auszug := 9, anmeldungTag := 12, abmeldungTag := 12 } = true ∧
     umzugErfuellt true { einzug := 10, auszug := 9, anmeldungTag := 12, abmeldungTag := 20 } = false ∧
+    umzugErfuellt true { einzug := 100, auszug := 1, anmeldungTag := 102, abmeldungTag := 102 }
+      = true ∧
     umzugErfuellt false { einzug := 10, auszug := 9, anmeldungTag := 12, abmeldungTag := 11 } = true ∧
+    umzugErfuellt false { einzug := 10, auszug := 9, anmeldungTag := 12, abmeldungTag := 20 }
+      = false ∧
     umzugErfuellt false { einzug := 10, auszug := 9, anmeldungTag := 14, abmeldungTag := 11 }
       = false := by
   decide

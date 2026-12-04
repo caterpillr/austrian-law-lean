@@ -61,7 +61,7 @@ formuliert, wurde nicht herangezogen (**Lehre**).
   Verhältnismäßigkeit zusammentreffen.
 * **Ohne Gesetz nie gerechtfertigt (`ohne_grundlage_nie_gerechtfertigt`):** Fehlt die gesetzliche
   Grundlage, kann auch die beste Abwägung den Eingriff nicht retten.
-* **Die Abwägung entscheidet erst am Ende (`entscheidet_verhaeltnismaessigkeit`):** Sind die
+* **Die Abwägung entscheidet erst am Ende (`entscheidet_verhaeltnismaessig`):** Sind die
   vier anderen Stufen erfüllt, ist das Ergebnis genau dann „gerechtfertigt“, wenn die
   Verhältnismäßigkeit bejaht wird. Das Modell gibt sie nicht vor.
 * **Die Zielkataloge sind verschieden (`art8_kennt_keine_territoriale_unversehrtheit`,

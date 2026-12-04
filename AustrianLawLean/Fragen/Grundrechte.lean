@@ -18,12 +18,15 @@ open BVG.Gesetzgebung in
     Anwesenden seinen Beschluss wiederholt?
     **Antwort:** Nein, der Einspruch ist nur aufschiebend: Wiederholt der Nationalrat seinen Beschluss
     bei Anwesenheit von mindestens der Hälfte der Mitglieder (92 von 183), ist das Gesetz zu beurkunden
-    (Art 42 Abs 4 B-VG). Ohne Wiederholung bei 91 Anwesenden bliebe der Einspruch bestehen. -/
+    (Art 42 Abs 4 B-VG). Wiederholt er den Beschluss nicht oder nur bei 91 Anwesenden, bleibt der
+    Einspruch bestehen. -/
 theorem frage_bundesrat_einspruch :
     stand { anwesend := 100, ja := 60, nein := 40 }
       { haltung := .einspruch ⟨30, true⟩, beharrung := some 92 } {} = .beurkundbar ∧
     stand { anwesend := 100, ja := 60, nein := 40 }
-      { haltung := .einspruch ⟨30, true⟩, beharrung := some 91 } {} = .einspruchHindert := by
+      { haltung := .einspruch ⟨30, true⟩, beharrung := some 91 } {} = .einspruchHindert ∧
+    stand { anwesend := 100, ja := 60, nein := 40 }
+      { haltung := .einspruch ⟨30, true⟩ } {} = .einspruchHindert := by
   decide
 
 open BVG.Gesetzgebung in
@@ -32,11 +35,15 @@ open BVG.Gesetzgebung in
     verhindern, wenn er nicht mit Zweidrittelmehrheit zustimmt?
     **Antwort:** Ja, hier hilft keine Wiederholung durch den Nationalrat: Ohne Zustimmung des Bundesrates
     (Präsenz von mindestens der Hälfte, Zweidrittelmehrheit der abgegebenen Stimmen) ist der Beschluss
-    nicht beurkundbar (Art 44 Abs 2 B-VG). Im Modell mit 60 Mitgliedern des Bundesrates (Parameter)
-    genügen 40 Anwesende mit 30 zu 10. -/
+    nicht beurkundbar (Art 44 Abs 2 B-VG), gleich ob der Bundesrat gar nicht abstimmt oder die
+    Zweidrittelmehrheit verfehlt (hier 20 zu 20). Im Modell mit 60 Mitgliedern des Bundesrates
+    (Parameter) genügen 40 Anwesende mit 30 zu 10. -/
 theorem frage_bundesrat_zustimmung :
     stand { anwesend := 150, ja := 110, nein := 40, verfassungsrang := true }
       { laenderzustaendigkeitEingeschraenkt := true, beharrung := some 150 } {}
+        = .zustimmungBundesratFehlt ∧
+    stand { anwesend := 150, ja := 110, nein := 40, verfassungsrang := true }
+      { laenderzustaendigkeitEingeschraenkt := true, zustimmung := some (40, 20, 20) } {}
         = .zustimmungBundesratFehlt ∧
     stand { anwesend := 150, ja := 110, nein := 40, verfassungsrang := true }
       { laenderzustaendigkeitEingeschraenkt := true, zustimmung := some (40, 30, 10) } {}

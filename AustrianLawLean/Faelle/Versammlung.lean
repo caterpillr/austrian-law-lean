@@ -46,9 +46,13 @@ Art 12 StGG („Die österreichischen Staatsbürger“, `StGG/Grundrechte.lean`)
   Teilnehmern und Dritten; daraus folgt nicht, dass jede verspätete Anzeige die Untersagung trägt.
 * **Variante D: Zwei Grundrechte, zwei Ergebnisse (`variante_d`):** Der Drittstaatsangehörige kann sich
   nicht auf Art 12 StGG berufen (nur Staatsbürger), wohl aber auf Art 11 EMRK.
-* **Beide Grundrechte kommen hier zum gleichen Ergebnis (`staatsbuerger_beide_gleich`):** Für eine
-  Staatsbürgerin fällt die Prüfung nach Art 11 EMRK und Art 12 StGG im Modell gleich aus (Analogie:
-  das Modell wendet auf Art 12 StGG dasselbe Schema an).
+* **Beide Grundrechte kommen meist zum gleichen Ergebnis (`staatsbuerger_beide_gleich_allgemein`,
+  `staatsbuerger_beide_gleich`):** Für eine Staatsbürgerin fällt die Prüfung nach Art 11 EMRK und
+  Art 12 StGG im Modell gleich aus, wenn die Behörde kein Ziel oder ein Ziel aus dem Katalog des
+  Art 11 Abs 2 EMRK nennt (Analogie: das Modell wendet auf Art 12 StGG dasselbe Schema an). Nennt sie
+  ein Ziel außerhalb des Katalogs (etwa den guten Ruf), verletzt das Art 11 EMRK (`kein legitimes
+  Ziel`), im Modell aber nicht Art 12 StGG, weil dort jedes genannte Ziel als öffentliches Interesse
+  zählt (`artikel_koennen_abweichen`).
 
 ## Verwendete Normen
 
@@ -151,10 +155,10 @@ def varianteB : Versammlung :=
   { stundenVorherAngezeigt := 72, gefaehrdung := true, genanntesZiel := some .oeffentlicheSicherheit,
     verhaeltnismaessig := true }
 
-/-- Variante C: nur 24 Stunden vorher angezeigt; Untersagung zur Aufrechterhaltung der Ordnung. -/
+/-- Variante C: nur 24 Stunden vorher angezeigt, sonst wie der Hauptfall (nur Störung, Ziel Ordnung,
+    Abwägung zugunsten der Versammlung). -/
 def varianteC : Versammlung :=
-  { stundenVorherAngezeigt := 24, stoerung := true, genanntesZiel := some .aufrechterhaltungDerOrdnung,
-    verhaeltnismaessig := true }
+  { hauptfall with stundenVorherAngezeigt := 24 }
 
 /-- Eine bloße Störung trägt die Untersagung nicht: Ist rechtzeitig angezeigt und liegt weder ein
     strafgesetzwidriger Zweck noch eine Gefährdung vor, fehlt die gesetzliche Grundlage, gleich ob die
@@ -187,12 +191,14 @@ theorem haengt_an_verhaeltnismaessigkeit (v : Versammlung) (hg : gesetzlicheGrun
   apply entscheidet_verhaeltnismaessig art11 (sachverhaltEmrk v) .oeffentlicheSicherheit hf rfl hg hz
   decide
 
-/-- Variante C: Die verspätete Anzeige gibt eine gesetzliche Grundlage (§ 13 Abs 1); mit
-    Verhältnismäßigkeit gerechtfertigt, ohne sie verletzt. -/
+/-- Variante C: Die verspätete Anzeige gibt eine gesetzliche Grundlage (§ 13 Abs 1). Wie im Hauptfall
+    fällt die Abwägung zugunsten der Versammlung aus, daher ist die Untersagung unverhältnismäßig;
+    wäre sie notwendig, wäre sie gerechtfertigt. -/
 theorem variante_c :
     angezeigtRechtzeitig varianteC = false ∧ gesetzlicheGrundlage varianteC = true ∧
-    pruefeArt11 varianteC = .gerechtfertigt ∧
-    pruefeArt11 { varianteC with verhaeltnismaessig := false } = .verletzt .unverhaeltnismaessig := by
+    varianteC.gefaehrdung = false ∧
+    pruefeArt11 varianteC = .verletzt .unverhaeltnismaessig ∧
+    pruefeArt11 { varianteC with verhaeltnismaessig := true } = .gerechtfertigt := by
   decide
 
 /-- Variante D: Art 12 StGG ist für den Drittstaatsangehörigen nicht einschlägig, Art 11 EMRK schon. -/
@@ -200,7 +206,27 @@ theorem variante_d :
     pruefeArt12 false varianteB = .nichtBetroffen ∧ pruefeArt11 varianteB = .gerechtfertigt := by
   decide
 
-/-- Für einen Staatsbürger ergeben Art 11 EMRK und Art 12 StGG im Modell dasselbe Ergebnis. -/
+/-- Für einen Staatsbürger ergeben Art 11 EMRK und Art 12 StGG im Modell dasselbe Ergebnis, sofern
+    die Behörde kein Ziel oder ein Ziel aus dem Katalog des Art 11 Abs 2 EMRK nennt. -/
+theorem staatsbuerger_beide_gleich_allgemein (v : Versammlung)
+    (hz : v.genanntesZiel = none ∨ ∃ z, v.genanntesZiel = some z ∧ z ∈ art11.ziele) :
+    pruefeArt12 true v = pruefeArt11 v := by
+  unfold pruefeArt12 pruefeArt11 art12 pruefeStGG sachverhaltStGG sachverhaltEmrk
+  rcases hz with h | ⟨z, h, hm⟩
+  · simp [pruefe, h]
+  · simp only [h, Option.map_some]
+    have h1 : (Interesse.oeffentlich ∈ oeffentlichesInteresse.ziele) := by decide
+    simp [pruefe, h1, hm]
+
+/-- Gegenbeispiel zur Allgemeinheit: Nennt die Behörde ein Ziel außerhalb des Katalogs von Art 11
+    Abs 2 EMRK (guten Ruf schützen), verletzt das Art 11 EMRK, im Modell aber nicht Art 12 StGG. -/
+theorem artikel_koennen_abweichen :
+    pruefeArt11 { varianteB with genanntesZiel := some .gutenRufSchuetzen }
+      = .verletzt .keinLegitimesZiel ∧
+    pruefeArt12 true { varianteB with genanntesZiel := some .gutenRufSchuetzen } = .gerechtfertigt := by
+  decide
+
+/-- Die drei Fälle im Einzelnen. -/
 theorem staatsbuerger_beide_gleich :
     pruefeArt12 true hauptfall = pruefeArt11 hauptfall ∧
     pruefeArt12 true varianteB = pruefeArt11 varianteB ∧

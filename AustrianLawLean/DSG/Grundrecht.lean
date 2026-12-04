@@ -66,14 +66,23 @@ Abgefragt: `ris.py judikatur "DSG §24" --gericht Vwgh`.
 * **Eine Behörde braucht ein Gesetz (`behoerde_braucht_gesetz`):** Greift eine staatliche Behörde
   ohne Zustimmung und ohne lebenswichtiges Interesse ein, ist der Eingriff ohne Gesetz nach Art 8
   Abs 2 EMRK nie zulässig, auch nicht bei überwiegendem Interesse und gelindestem Mittel.
-* **Zustimmung rechtfertigt den Eingriff, aber nur im gelindesten Mittel (`zustimmung_genuegt`,
-  `zustimmung_ohne_gelindestes_mittel_nicht`):** Der letzte Satz von Abs 2 gilt „auch im Falle
-  zulässiger Beschränkungen“; das Modell wendet ihn auf jeden Rechtfertigungsweg an.
+* **Zustimmung und lebenswichtiges Interesse stehen außerhalb der Beschränkungen
+  (`zustimmung_genuegt`, `beschraenkung_ohne_gelindestes_mittel_unzulaessig`):** Abs 2 Satz 1 regelt
+  „Beschränkungen“ für den Fall, dass die Verwendung nicht im lebenswichtigen Interesse oder mit
+  Zustimmung erfolgt; Satz 3 („Auch im Falle zulässiger Beschränkungen“) knüpft an diese
+  Beschränkungen an. **Lesart (Wortlaut, keine Judikatur):** Das Modell verlangt das gelindeste Mittel
+  daher nur auf dem Weg der Beschränkung (überwiegendes Interesse eines anderen), nicht bei
+  Zustimmung oder lebenswichtigem Interesse. Die Abfragen `ris.py judikatur "DSG §1"` bei VfGH und
+  VwGH ergaben dazu keinen Rechtssatz. Ob Satz 3 auch bei Zustimmung gilt, ist offen; das Modell
+  sagt dazu nichts anderes als der Wortlaut.
 * **Beschwerdefrist: ein Jahr ab Kenntnis, höchstens drei Jahre ab Ereignis
   (`beschwerde_hoechstens_drei_jahre`, `spaete_kenntnis_hilft_nur_bis_zur_dreijahresfrist`):** Wer
-  erst 30 Monate nach dem Ereignis davon erfährt, hat nur mehr sechs Monate.
-* **Untätigkeit der Datenschutzbehörde (`bvwg_ab_vier_monaten_monoton`):** Je länger die Behörde
-  nicht unterrichtet, desto eher steht der Weg zum Bundesverwaltungsgericht offen; nie umgekehrt.
+  erst 30 Monate nach dem Ereignis davon erfährt, hat nur mehr sechs Monate. Ist die Zeitfolge
+  unmöglich (Kenntnis vor dem Ereignis, Einbringung vor der Kenntnis), liefert das Modell `none`
+  statt „rechtzeitig“ (`beschwerde_unmoegliche_zeitfolge`).
+* **Untätigkeit der Datenschutzbehörde (`bvwg_ab_vier_monaten`, `bvwg_ab_vier_monaten_monoton`):**
+  Ab dem vierten Monat ohne Unterrichtung steht der Weg zum Bundesverwaltungsgericht immer offen;
+  je länger die Behörde nicht unterrichtet, desto eher, nie umgekehrt.
 
 **Annahmen:** (1) Fristen zählen in ganzen Monaten, „ein Jahr“ sind 12, „drei Jahre“ 36 Monate;
 die tagesgenaue Berechnung (§ 32 AVG) ist nicht modelliert. (2) Das schutzwürdige Interesse, der
@@ -163,13 +172,13 @@ inductive Beurteilung where
     (a) die Verwendung im lebenswichtigen Interesse oder mit Zustimmung erfolgt, oder (b) sie zur
     Wahrung überwiegender berechtigter Interessen eines anderen erfolgt und, bei einer Behörde,
     ein Gesetz nach Art 8 Abs 2 EMRK besteht, das bei besonders schutzwürdigen Daten zusätzlich
-    wichtige öffentliche Interessen und Garantien vorsieht. In beiden Fällen muss der Eingriff
-    in der gelindesten Art erfolgen (Satz 3). -/
+    wichtige öffentliche Interessen und Garantien vorsieht. Satz 3 (gelindestes, zum Ziel
+    führendes Mittel) knüpft an „zulässige Beschränkungen“ an; das Modell wendet ihn deshalb nur auf
+    Fall (b) an (**Lesart** nach dem Wortlaut, keine Judikatur; siehe Befunde). -/
 def beurteile (d : Datum) (e : Eingriff) : Beurteilung :=
   if !interesseBesteht d then .keinGeheimhaltungsanspruch
-  else if !e.gelindestesMittel then .unzulaessig
   else if e.lebenswichtigesInteresse || e.zustimmung then .zulaessig
-  else if e.ueberwiegendesInteresseEinesAnderen
+  else if e.gelindestesMittel && e.ueberwiegendesInteresseEinesAnderen
       && (e.eingreifer == .privat
           || (e.gesetzNachArt8Emrk
               && (!e.besondersSchutzwuerdigeDaten || e.wichtigesOeffentlichesInteresseMitGarantien)))
@@ -189,19 +198,21 @@ theorem behoerde_braucht_gesetz (d : Datum) (e : Eingriff)
     (hg : e.gesetzNachArt8Emrk = false) : beurteile d e = .unzulaessig := by
   simp [beurteile, hd, hb, hl, hz, hg]
 
-/-- Befund: Mit Zustimmung des Betroffenen ist die Beschränkung zulässig, sofern der Eingriff in
-    der gelindesten Art erfolgt. -/
+/-- Befund: Mit Zustimmung des Betroffenen (oder bei lebenswichtigem Interesse) ist die Verwendung
+    zulässig, wenn ein Geheimhaltungsanspruch besteht; auf das gelindeste Mittel kommt es im Modell
+    dabei nicht an (**Lesart**, siehe Befunde). -/
 theorem zustimmung_genuegt (d : Datum) (e : Eingriff)
-    (hd : interesseBesteht d = true) (hz : e.zustimmung = true)
-    (hm : e.gelindestesMittel = true) : beurteile d e = .zulaessig := by
-  simp [beurteile, hd, hz, hm]
+    (hd : interesseBesteht d = true) (hz : e.zustimmung = true) : beurteile d e = .zulaessig := by
+  simp [beurteile, hd, hz]
 
-/-- Befund: Auch mit Zustimmung ist der Eingriff unzulässig, wenn er nicht in der gelindesten, zum
-    Ziel führenden Art erfolgt (Satz 3 gilt „auch im Falle zulässiger Beschränkungen“). -/
-theorem zustimmung_ohne_gelindestes_mittel_nicht (d : Datum) (e : Eingriff)
-    (hd : interesseBesteht d = true) (hm : e.gelindestesMittel = false) :
+/-- Befund: Eine Beschränkung (weder Zustimmung noch lebenswichtiges Interesse) ist unzulässig, wenn
+    der Eingriff nicht in der gelindesten, zum Ziel führenden Art erfolgt (Satz 3), auch bei
+    überwiegendem Interesse eines anderen. -/
+theorem beschraenkung_ohne_gelindestes_mittel_unzulaessig (d : Datum) (e : Eingriff)
+    (hd : interesseBesteht d = true) (hl : e.lebenswichtigesInteresse = false)
+    (hz : e.zustimmung = false) (hm : e.gelindestesMittel = false) :
     beurteile d e = .unzulaessig := by
-  simp [beurteile, hd, hm]
+  simp [beurteile, hd, hl, hz, hm]
 
 /-- Ein Datum mit schutzwürdigem Interesse (für die Beispiele). -/
 def beispielDatum : Datum :=
@@ -213,6 +224,17 @@ def beispielPrivat : Eingriff :=
     ueberwiegendesInteresseEinesAnderen := false, gesetzNachArt8Emrk := false,
     besondersSchutzwuerdigeDaten := false, wichtigesOeffentlichesInteresseMitGarantien := false,
     gelindestesMittel := true }
+
+/-- Beispiele zur Lesart: Eine Beschränkung wegen überwiegenden Interesses eines anderen scheitert
+    am gelindesten Mittel, die Zustimmung nicht. -/
+example :
+    beurteile beispielDatum { beispielPrivat with
+      zustimmung := false, ueberwiegendesInteresseEinesAnderen := true } = .zulaessig ∧
+    beurteile beispielDatum { beispielPrivat with
+      zustimmung := false, ueberwiegendesInteresseEinesAnderen := true,
+      gelindestesMittel := false } = .unzulaessig ∧
+    beurteile beispielDatum { beispielPrivat with gelindestesMittel := false } = .zulaessig := by
+  decide
 
 /-- Beispiele (Nicht-Leerheit, alle drei Ausgänge): Eine Firma verwendet die Telefonnummer eines
     Kunden mit dessen Zustimmung (zulässig); ohne Zustimmung und ohne überwiegendes Interesse
@@ -244,27 +266,37 @@ example :
 /-- § 24 Abs 4 DSG: Der Anspruch auf Behandlung einer Beschwerde besteht, wenn sie binnen eines
     Jahres (12 Monate) nach Kenntnis vom beschwerenden Ereignis und längstens binnen drei Jahren
     (36 Monate) nach dem Ereignis eingebracht wird. Alle Zeitpunkte sind Monate seit einem
-    beliebigen Bezugspunkt. -/
-def beschwerdeRechtzeitig (kenntnis ereignis einbringung : Nat) : Bool :=
-  einbringung ≤ kenntnis + 12 && einbringung ≤ ereignis + 36
+    beliebigen Bezugspunkt. Eine unmögliche Zeitfolge (Kenntnis vor dem Ereignis oder Einbringung
+    vor der Kenntnis) ist keine Frage der Rechtzeitigkeit: `none`. -/
+def beschwerdeRechtzeitig (kenntnis ereignis einbringung : Nat) : Option Bool :=
+  if kenntnis < ereignis || einbringung < kenntnis then none
+  else some (decide (einbringung ≤ kenntnis + 12 ∧ einbringung ≤ ereignis + 36))
 
 /-- Befund: Eine rechtzeitige Beschwerde ist nie später als drei Jahre nach dem Ereignis
     eingebracht. -/
 theorem beschwerde_hoechstens_drei_jahre (k e b : Nat)
-    (h : beschwerdeRechtzeitig k e b = true) : b ≤ e + 36 := by
-  simp [beschwerdeRechtzeitig] at h
-  omega
+    (h : beschwerdeRechtzeitig k e b = some true) : b ≤ e + 36 := by
+  unfold beschwerdeRechtzeitig at h
+  split at h
+  · cases h
+  · simp at h
+    omega
+
+/-- Befund: Bei unmöglicher Zeitfolge antwortet das Modell weder „rechtzeitig“ noch „verspätet“. -/
+theorem beschwerde_unmoegliche_zeitfolge :
+    beschwerdeRechtzeitig 10 10 0 = none ∧ beschwerdeRechtzeitig 0 5 3 = none := by
+  decide
 
 /-- Befund: Erfährt jemand erst 30 Monate nach dem Ereignis davon (sonst gilt das Jahr ab
     Kenntnis), bleiben ihm nur sechs Monate; im 7. Monat nach der Kenntnis ist es zu spät. -/
 theorem spaete_kenntnis_hilft_nur_bis_zur_dreijahresfrist :
-    beschwerdeRechtzeitig 30 0 36 = true ∧ beschwerdeRechtzeitig 30 0 37 = false := by
+    beschwerdeRechtzeitig 30 0 36 = some true ∧ beschwerdeRechtzeitig 30 0 37 = some false := by
   decide
 
 /-- Beispiele für beide Ausgänge: Ereignis und Kenntnis im Monat 0; im Monat 12 ist die
     Beschwerde rechtzeitig, im Monat 13 nicht. -/
 example :
-    beschwerdeRechtzeitig 0 0 12 = true ∧ beschwerdeRechtzeitig 0 0 13 = false := by
+    beschwerdeRechtzeitig 0 0 12 = some true ∧ beschwerdeRechtzeitig 0 0 13 = some false := by
   decide
 
 /-- § 24 Abs 7 und 8 DSG: Das Bundesverwaltungsgericht kann befasst werden, wenn sich die
@@ -273,6 +305,11 @@ example :
     Monate seit Einbringung der Beschwerde, in denen keine Unterrichtung erfolgt ist. -/
 def bvwgAnrufbar (behoerdeBefasstSich : Bool) (monateOhneUnterrichtung : Nat) : Bool :=
   !behoerdeBefasstSich || 3 < monateOhneUnterrichtung
+
+/-- Befund: Ab dem vierten Monat ohne Unterrichtung ist das Bundesverwaltungsgericht immer
+    anrufbar. -/
+theorem bvwg_ab_vier_monaten (b : Bool) (m : Nat) (h : 4 ≤ m) : bvwgAnrufbar b m = true := by
+  cases b <;> simp [bvwgAnrufbar] <;> omega
 
 /-- Befund: Je länger die Unterrichtung ausbleibt, desto eher ist das Bundesverwaltungsgericht
     anrufbar; nie umgekehrt. Ab dem vierten Monat ohne Unterrichtung steht der Weg offen. -/

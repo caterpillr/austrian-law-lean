@@ -20,11 +20,14 @@ open DSGVO.Betroffenenrechte in
     obwohl der Antrag einfach war und sie nichts von einer Verlängerung geschrieben hat. Ist sie zu
     spät?
     **Antwort:** Ja, die Regelfrist ist ein Monat; nur wenn Komplexität oder Anzahl der Anträge es
-    erfordern und sie das im ersten Monat mitteilt, kann sie auf höchstens drei Monate verlängern. -/
+    erfordern, kann sie auf höchstens drei Monate verlängern, und sie muss das im ersten Monat mit
+    Gründen mitteilen (Art 12 Abs 3 DSGVO). Teilt sie es nicht mit, obwohl die Verlängerung
+    erforderlich wäre, sagt das Modell nicht, ob die Verlängerung trotzdem wirkt. -/
 theorem frage_auskunft_frist :
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = false ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = true ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = false := by
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } 2 = none := by
   decide
 
 open DSGVO.Betroffenenrechte in
@@ -47,7 +50,7 @@ open DSG.Grundrecht in
     eines Jahres ab Kenntnis vom beschwerenden Ereignis (und längstens drei Jahren ab dem Ereignis)
     beschwert; nach zwölf Monaten ginge es noch. -/
 theorem frage_beschwerde_frist :
-    beschwerdeRechtzeitig 0 0 14 = false ∧ beschwerdeRechtzeitig 0 0 12 = true := by
+    beschwerdeRechtzeitig 0 0 14 = some false ∧ beschwerdeRechtzeitig 0 0 12 = some true := by
   decide
 
 /-! ## Umzug und Meldung -/

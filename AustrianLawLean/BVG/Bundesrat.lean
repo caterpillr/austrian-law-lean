@@ -220,7 +220,10 @@ example :
 
 /-- Art 44 Abs 2: Präsenz von mindestens der Hälfte der Mitglieder (`m` Mitglieder) und Mehrheit von
     zwei Dritteln der abgegebenen Stimmen. Die Mitgliederzahl `m` des Bundesrates ist Parameter.
-    Ohne eine Ja-Stimme ist nichts beschlossen (wie `Verfassungsgesetz.beschlossen`). -/
+    Ohne eine Ja-Stimme ist nichts beschlossen (wie `Verfassungsgesetz.beschlossen`). Dass `m`
+    größer als null ist und `anwesend ≤ m` gilt, setzt das Modell voraus und prüft es nicht (wie bei
+    `Verfassungsgesetz.beschlossen`); mit `0 < ja` und `ja + nein ≤ anwesend` ist wenigstens ein
+    Anwesender vorhanden. -/
 def zweidrittelBeschluss (m anwesend ja nein : Nat) : Prop :=
   2 * anwesend ≥ m ∧ 0 < ja ∧ 3 * ja ≥ 2 * (ja + nein) ∧ ja + nein ≤ anwesend
 

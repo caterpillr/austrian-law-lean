@@ -97,7 +97,9 @@ nach § 24 Abs 4 DSG (siehe `DSG/Grundrecht.lean`), nicht den Inhalt des Löschu
   Monats fällig; nur wenn Komplexität oder Anzahl der Anträge es erfordern, kommen zwei Monate dazu,
   nie mehr. Die Mitteilung der Verlängerung (innerhalb des ersten Monats, mit Gründen) ist eine
   eigene Pflicht (`verlaengerungMitteilungFehlt`); ob eine Verlängerung ohne diese Mitteilung
-  wirksam ist, entscheidet das Modell nicht.
+  wirksam ist, entscheidet das Modell nicht: `innerhalbFrist` liefert dann nach Ablauf des ersten
+  Monats `none` (`ohne_mitteilung_offen`), nicht `some true`. Die Abfrage `ris.py judikatur
+  "DSGVO Art12" --gericht Vwgh` ergab dazu keinen Rechtssatz.
 * **Bloßes Verlangen löst keine Löschpflicht aus (`ohne_grund_keine_loeschpflicht`):** Das Recht
   nach Art 17 Abs 1 besteht nur, wenn einer der sechs Gründe a bis f zutrifft.
 * **Ausnahmen gehen vor (`ausnahme_sperrt_loeschung`):** Trifft ein Ausnahmegrund nach Abs 3 zu (etwa
@@ -121,6 +123,9 @@ Parameter.
 * „Soweit“ in Art 17 Abs 3: die Ausnahmen wirken im Modell für die ganze Löschung, nicht nur für
   den Teil der Daten, für den sie zutreffen; ebenso Art 17 Abs 2 (Information weiterer Verantwortlicher)
   und Art 19 (Mitteilung an Empfänger).
+* Art 15 Abs 3 Satz 2 (angemessenes Entgelt auf der Grundlage der Verwaltungskosten für alle weiteren
+  Kopien): Das Modell kennt nur die erste Kopie (`Auskunftsteil.kopie`) und keine Kosten dafür;
+  Art 12 Abs 5 (Kosten bei offenkundig unbegründeten oder exzessiven Anträgen) ist modelliert.
 * Art 12 Abs 1, 2 und 6 (Form, Identitätsnachweis), Art 11, Art 15 Abs 2 und 4, Art 16, 18, 20, 21;
   Geldbußen (Art 83) und Schadenersatz (Art 82), Ausnahmen für nationales Recht (Art 23, DSG).
 * Die Frage, wann der Antrag „eingegangen“ ist, und wer „Verantwortlicher“ ist (Art 4 Z 7).
@@ -155,8 +160,13 @@ def hoechstfristMonate (a : Antrag) : Nat :=
   if a.verlaengerungErforderlich then regelfristMonate + verlaengerungMonate else regelfristMonate
 
 /-- Art 12 Abs 3: Ist eine Antwort, die `monate` Monate nach Eingang des Antrags erfolgt, noch
-    innerhalb der Höchstfrist? -/
-def innerhalbFrist (a : Antrag) (monate : Nat) : Bool := monate ≤ hoechstfristMonate a
+    innerhalb der Höchstfrist? Innerhalb des ersten Monats ist sie es immer. Wird eine erforderliche
+    Verlängerung beansprucht, aber nicht mitgeteilt (`verlaengerungMitteilungFehlt`), und liegt die
+    Antwort nach dem ersten Monat, ist offen, ob die Verlängerung wirkt: `none` („weiß das Modell
+    nicht“). Sonst entscheidet `hoechstfristMonate`. -/
+def innerhalbFrist (a : Antrag) (monate : Nat) : Option Bool :=
+  if a.verlaengerungErforderlich && !a.verlaengerungMitgeteilt && regelfristMonate < monate then none
+  else some (decide (monate ≤ hoechstfristMonate a))
 
 /-- Art 12 Abs 3 Satz 3: Die Pflicht, die Verlängerung innerhalb eines Monats mitzuteilen, ist
     verletzt, wenn eine erforderliche Verlängerung beansprucht, aber nicht mitgeteilt wurde. Ob die
@@ -165,10 +175,13 @@ def verlaengerungMitteilungFehlt (a : Antrag) : Bool :=
   a.verlaengerungErforderlich && !a.verlaengerungMitgeteilt
 
 /-- Befund: Mehr als drei Monate nach Eingang des Antrags ist die Antwort nie mehr fristgerecht. -/
-theorem frist_hoechstens_drei_monate (a : Antrag) (m : Nat) (h : innerhalbFrist a m = true) :
+theorem frist_hoechstens_drei_monate (a : Antrag) (m : Nat) (h : innerhalbFrist a m = some true) :
     m ≤ 3 := by
   unfold innerhalbFrist hoechstfristMonate regelfristMonate verlaengerungMonate at h
-  split at h <;> simp at h <;> omega
+  split at h
+  · simp at h
+  · simp at h
+    split at h <;> omega
 
 /-- Befund: Die Verlängerung macht die Frist nie kürzer als die Regelfrist von einem Monat. -/
 theorem verlaengerung_nie_kuerzer (a : Antrag) : regelfristMonate ≤ hoechstfristMonate a := by
@@ -176,18 +189,29 @@ theorem verlaengerung_nie_kuerzer (a : Antrag) : regelfristMonate ≤ hoechstfri
   split <;> omega
 
 /-- Beispiele (beide Ausgänge): Ohne Verlängerung ist eine Antwort nach zwei Monaten zu spät, mit
-    erforderlicher Verlängerung ist sie es nicht, nach vier Monaten aber in beiden Fällen. Fehlt die
-    Mitteilung, ist die Mitteilungspflicht verletzt. -/
+    erforderlicher und mitgeteilter Verlängerung ist sie es nicht, nach vier Monaten aber in beiden
+    Fällen. Fehlt die Mitteilung, ist die Mitteilungspflicht verletzt. -/
 example :
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 1 = true ∧
-    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = false ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = true ∧
-    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = false ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 1 = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := false, verlaengerungMitgeteilt := false } 2 = some false ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 2 = some true ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } 4 = some false ∧
     verlaengerungMitteilungFehlt
       { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } = true ∧
     verlaengerungMitteilungFehlt
       { verlaengerungErforderlich := true, verlaengerungMitgeteilt := true } = false := by
   decide
+
+/-- Ohne Mitteilung der erforderlichen Verlängerung ist nach dem ersten Monat offen (`none`), ob die
+    Antwort fristgerecht ist; im ersten Monat ist sie es in jedem Fall. Das Modell darf hier weder
+    „rechtzeitig“ noch „zu spät“ behaupten. -/
+theorem ohne_mitteilung_offen (m : Nat) (h : 1 < m) :
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } m = none ∧
+    innerhalbFrist { verlaengerungErforderlich := true, verlaengerungMitgeteilt := false } 1
+      = some true := by
+  constructor
+  · simp [innerhalbFrist, regelfristMonate, h]
+  · simp [innerhalbFrist, regelfristMonate, hoechstfristMonate, verlaengerungMonate]
 
 /-- Art 12 Abs 4: Wer nicht tätig wird, muss die betroffene Person spätestens innerhalb eines
     Monats nach Eingang über die Gründe und die Beschwerdemöglichkeit unterrichten (`monate` nach

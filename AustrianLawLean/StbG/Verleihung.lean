@@ -152,6 +152,12 @@ Sprachnachweis nach § 7 Abs 2 Z 2 IntG (Niveau nach dem IntG, hier nicht zitier
   zweite Ehe (§ 11a Abs 3), die Fälle des § 12 Abs 1 Z 2 und 3.
 * Inhalt der Prüfung (§ 10a Abs 5 bis 7), Minderjährige und Schule (§ 10a Abs 3), Zusicherung
   (§ 20), Gebühren, Verfahren, Widerruf und Entziehung (§§ 32 bis 34).
+* Die beiden Ausschlüsse sind getrennte Parameter, weil § 11a Abs 1 Z 3 nur die Entziehung nach
+  §§ 32 oder 33 nennt, § 12 Abs 1 Z 1 aber §§ 32 bis 34 und den Verzicht nach § 37 (`Person`);
+  dass der zweite Ausschluss den ersten umfasst, prüft das Modell nicht.
+* VwGH zu § 11a Abs 6 Z 1: Eine Abfrage (`ris.py judikatur "StbG §11a" --gericht Vwgh`) ergab keinen
+  Rechtssatz dazu, ob bei Muttersprache Deutsch der B2-Nachweis entbehrlich ist; das Modell folgt dem
+  Wortlaut (`deutschErbracht`: beim Weg `deutschB2` zählt nur der B2-Nachweis).
 * Der Wegfall der Unterbrechung nach § 15 Abs 2 und die frühere Z 4 (aufgehoben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -333,9 +339,12 @@ structure Person where
   gemeinsamerHaushalt : Bool
   /-- § 11a Abs 1 Z 2: Die eheliche Lebensgemeinschaft ist aufgehoben. -/
   lebensgemeinschaftAufgehoben : Bool
-  /-- § 11a Abs 1 Z 3 und § 12 Abs 1 Z 1: Er ist nicht infolge der Entziehung der Staatsbürgerschaft
-      (oder des Verzichts) Fremder. -/
-  nichtDurchEntziehungFremder : Bool
+  /-- § 11a Abs 1 Z 3: Er ist nicht infolge der Entziehung der Staatsbürgerschaft nach §§ 32 oder 33
+      Fremder (ein Verzicht nach § 37 schadet hier nicht). -/
+  nichtDurchEntziehung32Oder33Fremder : Bool
+  /-- § 12 Abs 1 Z 1: Er ist nicht infolge der Entziehung der Staatsbürgerschaft (§§ 32 bis 34) oder
+      des Verzichts auf die Staatsbürgerschaft (§ 37) Fremder. -/
+  nichtDurchEntziehungOderVerzichtFremder : Bool
   /-- § 11a Abs 4 Z 2: Staatsangehörigkeit eines EWR-Vertragsstaates. -/
   ewrStaatsangehoerig : Bool
   /-- § 11a Abs 4 Z 3: im Bundesgebiet geboren. -/
@@ -359,15 +368,15 @@ def Weg.verfuegbar (w : Weg) (p : Person) (n : Nachweise) : Bool :=
   | .regulaer => true
   | .ehegatte =>
       p.ehegatteStaatsbuerger && 5 ≤ p.eheJahre && p.gemeinsamerHaushalt
-        && !p.lebensgemeinschaftAufgehoben && p.nichtDurchEntziehungFremder
+        && !p.lebensgemeinschaftAufgehoben && p.nichtDurchEntziehung32Oder33Fremder
   | .ewrStaatsangehoerig => p.ewrStaatsangehoerig
   | .imInlandGeboren => p.imInlandGeboren
   | .aussergewoehnlicheLeistungen => p.aussergewoehnlicheLeistungen
   | .deutschB2 => n.deutschB2
   | .nachhaltigeIntegration => p.nachhaltigeIntegration
   | .fluechtling => p.fluechtlingOhneEntzug
-  | .hauptwohnsitz30Jahre => p.nichtDurchEntziehungFremder
-  | .aufenthalt15Jahre => p.nichtDurchEntziehungFremder && p.berufsIntegration
+  | .hauptwohnsitz30Jahre => p.nichtDurchEntziehungOderVerzichtFremder
+  | .aufenthalt15Jahre => p.nichtDurchEntziehungOderVerzichtFremder && p.berufsIntegration
 
 /-- Die Wege, die nicht länger sind als der reguläre (ohne § 12 Abs 1 Z 1). -/
 def kurzeWege : List Weg :=
@@ -412,7 +421,8 @@ theorem kuerzesteFrist_le (p : Person) (n : Nachweise) (w : Weg) (hw : w ∈ kur
 /-- Eine Person ohne besondere Merkmale (alle Parameter `false`, keine Ehe). -/
 def grundPerson : Person :=
   { ehegatteStaatsbuerger := false, eheJahre := 0, gemeinsamerHaushalt := false,
-    lebensgemeinschaftAufgehoben := false, nichtDurchEntziehungFremder := true,
+    lebensgemeinschaftAufgehoben := false, nichtDurchEntziehung32Oder33Fremder := true,
+    nichtDurchEntziehungOderVerzichtFremder := true,
     ewrStaatsangehoerig := false, imInlandGeboren := false, aussergewoehnlicheLeistungen := false,
     nachhaltigeIntegration := false, fluechtlingOhneEntzug := false, berufsIntegration := false }
 
@@ -535,5 +545,17 @@ theorem ohne_nachweise_keine_verleihung (w : Weg) (p : Person) (a : Aufenthalt) 
     (g : Allgemein) (hv : w.verfuegbar p n = true) (ha : aufenthaltErfuellt w a = true)
     (hn : nachweiseErfuellt w n = false) : pruefe w p a true n g = .fehlt .nachweise := by
   simp [pruefe, hv, ha, hn]
+
+/-- Die beiden Ausschlüsse sind verschieden: Ein Verzicht nach § 37 sperrt § 12 Abs 1 Z 1, nicht aber
+    § 11a Abs 1 Z 3; eine Entziehung nach §§ 32 oder 33 sperrt beide Wege. -/
+example :
+    let ehe : Person :=
+      { grundPerson with ehegatteStaatsbuerger := true, eheJahre := 5, gemeinsamerHaushalt := true }
+    let verzicht : Person := { ehe with nichtDurchEntziehungOderVerzichtFremder := false }
+    let entziehung : Person := { verzicht with nichtDurchEntziehung32Oder33Fremder := false }
+    Weg.ehegatte.verfuegbar verzicht keineNachweise = true ∧
+    Weg.hauptwohnsitz30Jahre.verfuegbar verzicht keineNachweise = false ∧
+    Weg.ehegatte.verfuegbar entziehung keineNachweise = false := by
+  decide
 
 end AustrianLawLean.StbG.Verleihung

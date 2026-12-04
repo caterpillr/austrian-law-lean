@@ -41,8 +41,11 @@ aus der Abfrage zu `EMRK Art11`):
 
 ## Befunde
 
-* **Staatsbürger-Rechte (`art12_gilt_nur_fuer_staatsbuerger`):** Art 12 StGG und Art 6 StGG sprechen
-  von „Staatsbürgern“; Art 11 EMRK („Alle Menschen“) und Art 13 StGG („Jedermann“) gelten für alle.
+* **Staatsbürger-Rechte (`staatsbuerger_rechte`, Beispiel `art12_gilt_nur_fuer_staatsbuerger`):**
+  Art 12 StGG und Art 6 StGG sprechen von „Staatsbürgern“; für jeden Sachverhalt mit eröffnetem
+  Schutzbereich ist ein Nicht-Staatsbürger bei beiden `nichtBetroffen`, bei Art 5 und Art 13 ändert
+  die Staatsbürgerschaft nichts; Art 11 EMRK („Alle Menschen“) und Art 13 StGG („Jedermann“) gelten
+  für alle.
   Ein Drittstaatsangehöriger ist bei einer Versammlungsuntersagung vom Schutzbereich des Art 12 StGG
   nicht erfasst (`nichtBetroffen`), wohl aber von Art 11 EMRK (`art12_und_art11_unterschied`).
 * **Gesetzesvorbehalt in allen vier Freiheitsrechten (`ohne_gesetz_nie_gerechtfertigt`):** Art 5
@@ -112,6 +115,16 @@ theorem art12_gilt_nur_fuer_staatsbuerger :
     art12 false vollstaendig = .nichtBetroffen ∧ art12 true vollstaendig = .gerechtfertigt ∧
     art13 false vollstaendig = .gerechtfertigt := by
   decide
+
+/-- Allgemein, für jeden Sachverhalt mit eröffnetem Schutzbereich: Art 6 und Art 12 StGG
+    („Staatsbürger“) sind für einen Nicht-Staatsbürger `nichtBetroffen`; Art 5 und Art 13 StGG
+    („Jedermann“, Eigentum ohne Personenkreis) kommen für ihn zum selben Ergebnis wie für einen
+    Staatsbürger, und Art 6 und Art 12 verhalten sich für einen Staatsbürger wie diese. -/
+theorem staatsbuerger_rechte (s : Sachverhalt Interesse) (h : s.schutzbereich = true) :
+    art6 false s = .nichtBetroffen ∧ art12 false s = .nichtBetroffen ∧
+    art5 false s = art5 true s ∧ art13 false s = art13 true s ∧
+    art6 true s = art13 false s ∧ art12 true s = art13 false s := by
+  simp [art5, art6, art12, art13, pruefeStGG, pruefe, h]
 
 /-- Art 12 StGG ist für den Drittstaatsangehörigen nicht einschlägig, Art 11 EMRK schon:
     derselbe Sachverhalt führt zu zwei Ergebnissen. -/
