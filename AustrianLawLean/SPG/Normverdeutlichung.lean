@@ -101,12 +101,15 @@ theorem wiederholung_nur_nach_stoerung (s n : Bool) (m : Nat) (h : wiederholteMe
     s = true ∨ n = true := by
   cases s <;> cases n <;> simp_all [wiederholteMeldung]
 
-/-- Befund: Vorführung nur bei Androhung im Bescheid. -/
-theorem vorfuehrung_nur_wenn_angedroht (h : Bool) : vorfuehrbar false h = false := by
-  simp [vorfuehrbar]
+/-- Befund: Vorführung nur bei Androhung im Bescheid und ohne begründetes Hindernis (beide Teile). -/
+theorem vorfuehrung_nur_wenn_angedroht (a h : Bool) (hv : vorfuehrbar a h = true) :
+    a = true ∧ h = false := by
+  cases a <;> cases h <;> simp_all [vorfuehrbar]
 
-/-- Befund: Wird der Betroffene ohnehin angehalten, braucht es keinen Bescheid. -/
-theorem bescheid_entfaellt_bei_anhaltung (v : Bool) : bescheidNoetig true v = false := by
+/-- Befund: Wird der Betroffene ohnehin angehalten oder ist er schon zur Vernehmung in der
+    Dienststelle, braucht es keinen Bescheid (beide Teile). -/
+theorem bescheid_entfaellt_bei_anhaltung (a v : Bool) :
+    bescheidNoetig true v = false ∧ bescheidNoetig a true = false := by
   simp [bescheidNoetig]
 
 end AustrianLawLean.SPG.Normverdeutlichung

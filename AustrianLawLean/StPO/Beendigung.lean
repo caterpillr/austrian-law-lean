@@ -4,8 +4,9 @@ import AustrianLawLean.StPO.Diversion
 # Einstellung und Rechtsmittelfristen (§§ 190, 191, 284, 294, 466 StPO)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Strafprozeßordnung 1975
-(Gesetzesnummer 10002326): § 190 (`NOR40267188`), § 191 (`NOR40092941`), § 284 (`NOR40267192`),
-§ 294 (`NOR40267194`), § 466 (`NOR40267205`).
+(Gesetzesnummer 10002326): § 31 (`NOR40279849`), § 190 (`NOR40267188`), § 191 (`NOR40092941`),
+§ 284 (`NOR40267192`), § 294 (`NOR40267194`), § 463 (`NOR40093569`), § 466 (`NOR40267205`),
+§ 467 (`NOR40166309`), § 489 (`NOR40181059`).
 
 Zitate:
 * **§ 190 StPO:** „Die Staatsanwaltschaft hat von der weiteren Verfolgung einer Straftat abzusehen
@@ -40,6 +41,23 @@ Zitate:
   anwesend, so ist die Berufung binnen drei Tagen anzumelden, nachdem er vom Urteile verständigt
   wurde. […] (4) Die Anmeldung der Berufung hat aufschiebende Wirkung.“
 
+* **§ 31 Abs 3 Z 1 und Abs 4 Z 1 StPO:** „Dem Landesgericht als Schöffengericht obliegt, soweit es nicht
+  als Geschworenengericht zuständig ist, das Hauptverfahren wegen 1. Straftaten, die mit einer fünf
+  Jahre übersteigenden Freiheitsstrafe bedroht sind“; „Dem Einzelrichter des Landesgerichts obliegt,
+  soweit nicht das Landesgericht als Geschworenen- oder Schöffengericht zuständig ist, das
+  Hauptverfahren wegen 1. Straftaten, die mit einer ein Jahr übersteigenden Freiheitsstrafe bedroht
+  sind“.
+* **§ 463 StPO:** „Gegen Urteile der Bezirksgerichte, die gegen einen Anwesenden ergangen sind, ist nur
+  das Rechtsmittel der Berufung zulässig“.
+* **§ 467 Abs 1 StPO:** „Der Beschwerdeführer hat das Recht, binnen vier Wochen nach der Anmeldung der
+  Berufung, wenn ihm eine Urteilsabschrift aber erst nach der Anmeldung des Rechtsmittels zugestellt
+  wurde, binnen vier Wochen nach der Zustellung eine Ausführung der Gründe seiner Berufung“.
+* **§ 489 Abs 1 StPO:** „Gegen die vom Landesgericht als Einzelrichter ausgesprochenen Urteile kann
+  außer dem Einspruch gemäß § 427 Abs. 3 nur das Rechtsmittel der Berufung wegen der in § 281 Abs. 1
+  Z 1a bis 5 und 6 bis 11 und § 468 Abs. 1 Z 1 und 2 aufgezählten Nichtigkeitsgründe oder gegen die im
+  § 464 Z 2 und 3 genannten Aussprüche ergriffen werden. Für das Verfahren gelten die §§ 281, 282
+  Abs. 2, 285 Abs. 2 bis Abs. 5, 465 bis 467, 469 bis 476 und 479 sinngemäß.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -58,15 +76,24 @@ Abfragen: `ris.py judikatur "StPO §191"` und `"StPO §284"`, je `--gericht Just
 
 ## Befunde
 
-* **Einstellung geht der Diversion vor (`einstellung_vor_diversion`, `diversion_nur_ohne_einstellung`):**
-  Greift ein Grund des § 190 oder die Geringfügigkeit des § 191, gibt es keine Diversion.
+* **Einstellung geht der Diversion vor (`einstellung_vor_diversion`, `diversion_nur_ohne_einstellung`,
+  `einstellung192_vor_diversion`):** Greift ein Grund des § 190, die Geringfügigkeit des § 191 oder
+  meldet der Aufrufer über `Diversion.Fall.einstellungKommtInBetracht` eine Einstellung nach § 192
+  (Voraussetzungen nicht modelliert), gibt es keine Diversion.
 * **Die Geringfügigkeit endet bei drei Jahren (`geringfuegig_nie_ueber_3_jahren`):** Bei mehr als
   36 Monaten Höchstmaß gibt es nie eine Einstellung nach § 191, auch bei geringem Störwert. Bei
   genau 36 Monaten noch.
-* **Drei Tage, gleich bei Berufung am Landes- und Bezirksgericht (`berufung_frist_gleich`):**
-  Die Berufung ist an beiden Gerichten binnen drei Tagen anzumelden (§ 294 Abs 1 verweist auf § 284).
-  Für die Nichtigkeitsbeschwerde gegen Urteile des Bezirksgerichts nennen §§ 284, 294, 466 keine
-  Frist; das Modell antwortet dort mit `none` (`nichtigkeit_bezirksgericht_ungeregelt`).
+* **Drei Tage, gleich bei Berufung an jedem Gericht (`berufung_frist_gleich`):**
+  Die Berufung ist am Kollegialgericht (§ 294 Abs 1 verweist auf § 284), am Einzelrichter (§ 489 Abs 1
+  verweist sinngemäß auf §§ 465 bis 467) und am Bezirksgericht (§ 466 Abs 1) binnen drei Tagen
+  anzumelden.
+* **Keine Nichtigkeitsbeschwerde gegen Urteile des Einzelrichters und des Bezirksgerichts
+  (`nichtigkeitsbeschwerde_nur_kollegialgericht`):** Gegen Urteile des Bezirksgerichts ist „nur das
+  Rechtsmittel der Berufung zulässig“ (§ 463, bei Anwesenheit des Angeklagten), gegen Urteile des
+  Landesgerichts als Einzelrichter nur die Berufung, auch wegen Nichtigkeitsgründen (§ 489 Abs 1).
+  Das Modell antwortet dort mit `none`: Das Rechtsmittel ist unzulässig, nicht „ungeregelt“. Welcher
+  Spruchkörper am Landesgericht entscheidet, folgt aus der Strafdrohung (`spruchkoerperLandesgericht`,
+  § 31 Abs 3, 4).
 * **Die Ausführungsfrist wartet auf die Urteilsabschrift (`ausfuehrungsfrist_mindestens_28_tage`):**
   Vier Wochen ab Anmeldung, bei späterer Zustellung der Urteilsabschrift ab dieser.
 
@@ -74,7 +101,9 @@ Abfragen: `ris.py judikatur "StPO §191"` und `"StPO §284"`, je `--gericht Just
 Anmeldung am dritten Tag danach ist rechtzeitig. Wochenenden, Feiertage und die Regeln der
 Fristberechnung der StPO sind nicht modelliert. (2) Vier Wochen sind 28 Tage. (3) Wann kein
 tatsächlicher Grund zur Verfolgung besteht, ob der Störwert gering ist und ob eine Bestrafung
-geboten ist, sind Parameter.
+geboten ist, sind Parameter. (4) Der Spruchkörper am Landesgericht folgt allein aus dem Höchstmaß der
+Strafdrohung (§ 31 Abs 3 Z 1, Abs 4 Z 1); die Zuständigkeiten nach Deliktskatalog (§ 31 Abs 2, Abs 3
+Z 2 bis 7, Abs 4 Z 2, 3) und die Zuständigkeit des Bezirksgerichts (§ 30) sind nicht modelliert.
 
 ## Nicht modelliert
 
@@ -85,7 +114,11 @@ geboten ist, sind Parameter.
   Freigesprochenen aus der Haft (§ 284 Abs 3 Satz 2, § 466 Abs 5), der vorzeitige Strafantritt
   (§ 466 Abs 6) und der Verzicht auf Rechtsmittel.
 * Die Berufung gegen Urteile des Bezirksgerichts im Übrigen (§§ 467, 468), Rechtsmittel gegen
-  Beschlüsse und Strafverfügung (siehe Fall 6.4).
+  Beschlüsse und Strafverfügung (siehe Fall 6.4), Urteile gegen einen abwesenden Angeklagten vor dem
+  Bezirksgericht (§ 463 gilt nur bei Anwesenheit), Einspruch nach § 427 Abs 3, Jugendstrafsachen.
+* Der vorzeitige Strafantritt (§ 466 Abs 6) dürfte beim Einzelrichter nach § 489 Abs 1 sinngemäß
+  gelten; für ihn ist wie beim Bezirksgericht nur die aufschiebende Wirkung nach § 466 Abs 4
+  modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -123,6 +156,9 @@ inductive Ausgang where
   | einstellung190
   /-- Einstellung wegen Geringfügigkeit nach § 191. -/
   | einstellung191
+  /-- Einstellung nach § 192 oder aus einem anderen vom Aufrufer gemeldeten Grund
+      (`Diversion.Fall.einstellungKommtInBetracht`); die Voraussetzungen sind nicht modelliert. -/
+  | einstellung192
   /-- Rücktritt von der Verfolgung (Diversion) nach §§ 198 ff. -/
   | diversion
   /-- Keine Einstellung und keine Diversion: Das Verfahren geht weiter (Anklage nicht modelliert). -/
@@ -131,13 +167,15 @@ inductive Ausgang where
 
 /-- Die Reihenfolge der Beendigungsarten: erst § 190, dann § 191, dann die Diversion nach § 198 (die
     voraussetzt, dass „eine Einstellung des Verfahrens nach den §§ 190 bis 192 nicht in Betracht
-    kommt“). Die Diversionsprüfung läuft über `Diversion.ergebnis`. -/
+    kommt“). Meldet der Aufrufer in `d.einstellungKommtInBetracht` eine Einstellung nach § 192, wird sie
+    nicht verworfen, sondern als `einstellung192` ausgegeben. Die Diversionsprüfung läuft über
+    `Diversion.ergebnis`. -/
 def ausgang (g : Einstellungsgruende) (stoerwertGering bestrafungOderDiversionGeboten : Bool)
     (d : Diversion.Fall) : Ausgang :=
   if einstellungGeboten g then .einstellung190
   else if geringfuegig d.drohung stoerwertGering bestrafungOderDiversionGeboten then .einstellung191
-  else if Diversion.ergebnis { d with einstellungKommtInBetracht := false } = .diversionGeboten
-    then .diversion
+  else if d.einstellungKommtInBetracht then .einstellung192
+  else if Diversion.ergebnis d = .diversionGeboten then .diversion
   else .weiterVerfolgung
 
 /-- Befund (§§ 190, 198): Ein Einstellungsgrund des § 190 geht jeder anderen Beendigung vor. -/
@@ -145,12 +183,22 @@ theorem einstellung_vor_diversion (g : Einstellungsgruende) (s b : Bool) (d : Di
     (h : einstellungGeboten g = true) : ausgang g s b d = .einstellung190 := by
   simp [ausgang, h]
 
-/-- Befund (§ 198 Abs 1): Eine Diversion gibt es nur, wenn weder § 190 noch § 191 greift. -/
+/-- Befund (§ 198 Abs 1): Eine Diversion gibt es nur, wenn weder § 190 noch § 191 noch eine vom
+    Aufrufer gemeldete Einstellung (§ 192) greift. -/
 theorem diversion_nur_ohne_einstellung (g : Einstellungsgruende) (s b : Bool) (d : Diversion.Fall)
     (h : ausgang g s b d = .diversion) :
-    einstellungGeboten g = false ∧ geringfuegig d.drohung s b = false := by
+    einstellungGeboten g = false ∧ geringfuegig d.drohung s b = false ∧
+      d.einstellungKommtInBetracht = false := by
   unfold ausgang at h
-  cases hg : einstellungGeboten g <;> cases hq : geringfuegig d.drohung s b <;> simp_all
+  cases hg : einstellungGeboten g <;> cases hq : geringfuegig d.drohung s b <;>
+    cases he : d.einstellungKommtInBetracht <;> simp_all
+
+/-- Befund (§ 198 Abs 1, § 192): Eine vom Aufrufer gemeldete Einstellung wird nicht stillschweigend
+    verworfen; ohne Grund des § 190 und ohne Geringfügigkeit ist sie der Ausgang. -/
+theorem einstellung192_vor_diversion (g : Einstellungsgruende) (s b : Bool) (d : Diversion.Fall)
+    (hg : einstellungGeboten g = false) (hq : geringfuegig d.drohung s b = false)
+    (h : d.einstellungKommtInBetracht = true) : ausgang g s b d = .einstellung192 := by
+  simp [ausgang, hg, hq, h]
 
 /-- Befund (§ 191 Abs 1): Bei mehr als drei Jahren Höchstmaß gibt es nie eine Einstellung wegen
     Geringfügigkeit. -/
@@ -158,7 +206,7 @@ theorem geringfuegig_nie_ueber_3_jahren (d : Strafdrohung) (s b : Bool)
     (h : hoechstmassUeber d 36 = true) : geringfuegig d s b = false := by
   simp [geringfuegig, h]
 
-/-- Nicht-Leerheit: Alle vier Ausgänge kommen vor. Ein Ladendiebstahl (bis 6 Monate) mit geringem
+/-- Nicht-Leerheit: Alle fünf Ausgänge kommen vor. Ein Ladendiebstahl (bis 6 Monate) mit geringem
     Störwert wird eingestellt; ohne geringen Störwert, aber ohne schwere Schuld, folgt die Diversion
     (ebenso bei 37 Monaten Höchstmaß, wo § 191 nicht mehr gilt, § 198 aber noch); bei schwerer Schuld
     oder über fünf Jahren geht das Verfahren weiter. -/
@@ -174,16 +222,36 @@ theorem beispiele_ausgang :
     ausgang {} true false { drohung := .freiheitsstrafeMonate 0 61 } = .weiterVerfolgung ∧
     ausgang {} true false { drohung := .freiheitsstrafeMonate 0 36 } = .einstellung191 ∧
     ausgang {} true false { drohung := .nurGeldstrafe } = .einstellung191 ∧
-    ausgang {} true false { drohung := .lebenslang } = .weiterVerfolgung := by
+    ausgang {} true false { drohung := .lebenslang } = .weiterVerfolgung ∧
+    ausgang {} false false { drohung := .freiheitsstrafeMonate 0 6, einstellungKommtInBetracht := true }
+      = .einstellung192 ∧
+    Diversion.ergebnis { drohung := .freiheitsstrafeMonate 0 6, einstellungKommtInBetracht := true }
+      = .einstellungVorrang := by
   decide
 
 /-! ## §§ 284, 294, 466: Rechtsmittelfristen -/
 
-/-- Das Gericht, das das Urteil verkündet hat. -/
+/-- Das Gericht (der Spruchkörper), das das Urteil verkündet hat. -/
 inductive Gericht where
-  | landesgericht
+  /-- Landesgericht als Einzelrichter (§ 31 Abs 4 StPO): Rechtsmittel nach § 489. -/
+  | landesgerichtEinzelrichter
+  /-- Landesgericht als Schöffen- oder Geschworenengericht (§ 31 Abs 2, 3 StPO): Rechtsmittel nach
+      §§ 284, 294. -/
+  | landesgerichtKollegial
+  /-- Bezirksgericht: Rechtsmittel nach §§ 463, 466 (Urteil gegen einen Anwesenden). -/
   | bezirksgericht
   deriving DecidableEq, Repr
+
+/-- § 31 Abs 3 Z 1 und Abs 4 Z 1 StPO: Welcher Spruchkörper des Landesgerichts entscheidet allein
+    nach der Strafdrohung? Über fünf Jahre Höchstmaß: Schöffengericht (oder Geschworenengericht,
+    beides hier `landesgerichtKollegial`); über ein Jahr bis fünf Jahre: Einzelrichter. `none`: bis zu
+    einem Jahr Höchstmaß ist die Zuständigkeit allein nach der Strafdrohung nicht zu bestimmen
+    (Bezirksgericht, § 30, oder Einzelrichter nach § 31 Abs 4 Z 2, 3; nicht modelliert). Die
+    Zuständigkeiten nach Deliktskatalog (§ 31 Abs 2, Abs 3 Z 2 bis 7) bleiben außer Betracht. -/
+def spruchkoerperLandesgericht (d : Strafdrohung) : Option Gericht :=
+  if hoechstmassUeber d 60 then some .landesgerichtKollegial
+  else if hoechstmassUeber d 12 then some .landesgerichtEinzelrichter
+  else none
 
 /-- Das Rechtsmittel gegen das Urteil. -/
 inductive Rechtsmittel where
@@ -191,12 +259,16 @@ inductive Rechtsmittel where
   | berufung
   deriving DecidableEq, Repr
 
-/-- Frist zur Anmeldung in Tagen: § 284 Abs 1 (Nichtigkeitsbeschwerde, Landesgericht), § 294 Abs 1
-    (Berufung, Landesgericht, „innerhalb der im § 284 bezeichneten Frist“), § 466 Abs 1 (Berufung,
-    Bezirksgericht). `none`: In diesen Bestimmungen nicht geregelt (Nichtigkeitsbeschwerde gegen
-    Urteile des Bezirksgerichts). -/
+/-- Frist zur Anmeldung in Tagen: § 284 Abs 1 (Nichtigkeitsbeschwerde, Kollegialgericht), § 294 Abs 1
+    (Berufung, Kollegialgericht, „innerhalb der im § 284 bezeichneten Frist“), § 489 Abs 1 mit § 466
+    Abs 1 sinngemäß (Berufung gegen das Urteil des Einzelrichters), § 466 Abs 1 (Berufung,
+    Bezirksgericht). `none`: Das Rechtsmittel ist gegen Urteile dieses Gerichts **nicht zulässig**
+    (Nichtigkeitsbeschwerde gegen Urteile des Einzelrichters, § 489 Abs 1, und des Bezirksgerichts,
+    § 463): nicht „ungeregelt“, sondern ausgeschlossen. -/
 def anmeldefristTage : Gericht → Rechtsmittel → Option Nat
-  | .landesgericht, _ => some 3
+  | .landesgerichtKollegial, _ => some 3
+  | .landesgerichtEinzelrichter, .berufung => some 3
+  | .landesgerichtEinzelrichter, .nichtigkeitsbeschwerde => none
   | .bezirksgericht, .berufung => some 3
   | .bezirksgericht, .nichtigkeitsbeschwerde => none
 
@@ -205,41 +277,51 @@ def anmeldefristTage : Gericht → Rechtsmittel → Option Nat
 def fristbeginn (anwesend : Bool) (verkuendungTag verstaendigungTag : Nat) : Nat :=
   if anwesend then verkuendungTag else verstaendigungTag
 
-/-- Wurde das Rechtsmittel am Tag `anmeldungTag` angemeldet, ist das rechtzeitig? `none`: das Modell
-    kennt die Frist nicht (siehe `anmeldefristTage`). -/
+/-- Wurde das Rechtsmittel am Tag `anmeldungTag` angemeldet, ist das rechtzeitig? `none`: Das
+    Rechtsmittel ist gegen Urteile dieses Gerichts unzulässig (siehe `anmeldefristTage`). -/
 def anmeldungRechtzeitig (g : Gericht) (r : Rechtsmittel) (anwesend : Bool)
     (verkuendungTag verstaendigungTag anmeldungTag : Nat) : Option Bool :=
   (anmeldefristTage g r).map fun f =>
     decide (anmeldungTag ≤ fristbeginn anwesend verkuendungTag verstaendigungTag + f)
 
-/-- § 294 Abs 2 Satz 2: Ende der Frist zur Ausführung der Berufung am Landesgericht: vier Wochen
-    (28 Tage) nach der Anmeldung, bei späterer Zustellung der Urteilsabschrift nach dieser. -/
+/-- § 294 Abs 2 Satz 2 (Kollegialgericht), § 467 Abs 1 (Bezirksgericht und, nach § 489 Abs 1
+    sinngemäß, Einzelrichter): Ende der Frist zur Ausführung der Berufung: vier Wochen (28 Tage) nach
+    der Anmeldung, bei späterer Zustellung der Urteilsabschrift nach dieser. -/
 def ausfuehrungsfristEnde (anmeldungTag : Nat) (zustellungAbschriftTag : Option Nat) : Nat :=
   match zustellungAbschriftTag with
   | some z => if anmeldungTag < z then z + 28 else anmeldungTag + 28
   | none => anmeldungTag + 28
 
 /-- Aufschiebende Wirkung der Anmeldung: § 284 Abs 3 (Nichtigkeitsbeschwerde, immer), § 294 Abs 1
-    (Berufung am Landesgericht, außer der Angeklagte erklärt, die Freiheitsstrafe einstweilen
-    antreten zu wollen), § 466 Abs 4 (Berufung am Bezirksgericht, immer). `none`: nicht geregelt. -/
+    (Berufung am Kollegialgericht, außer der Angeklagte erklärt, die Freiheitsstrafe einstweilen
+    antreten zu wollen), § 466 Abs 4 (Berufung am Bezirksgericht, immer, und nach § 489 Abs 1
+    sinngemäß am Einzelrichter). `none`: Das Rechtsmittel ist gegen Urteile dieses Gerichts
+    unzulässig. -/
 def aufschiebend (g : Gericht) (r : Rechtsmittel) (angeklagterWillStrafeAntreten : Bool) : Option Bool :=
   match g, r with
-  | .landesgericht, .nichtigkeitsbeschwerde => some true
-  | .landesgericht, .berufung => some !angeklagterWillStrafeAntreten
+  | .landesgerichtKollegial, .nichtigkeitsbeschwerde => some true
+  | .landesgerichtKollegial, .berufung => some !angeklagterWillStrafeAntreten
+  | .landesgerichtEinzelrichter, .berufung => some true
+  | .landesgerichtEinzelrichter, .nichtigkeitsbeschwerde => none
   | .bezirksgericht, .berufung => some true
   | .bezirksgericht, .nichtigkeitsbeschwerde => none
 
-/-- Befund (§ 294 Abs 1, § 466 Abs 1): Die Anmeldefrist der Berufung ist an beiden Gerichten gleich. -/
+/-- Befund (§ 294 Abs 1, § 489 Abs 1, § 466 Abs 1): Die Anmeldefrist der Berufung ist an jedem Gericht
+    gleich. -/
 theorem berufung_frist_gleich :
-    anmeldefristTage .landesgericht .berufung = anmeldefristTage .bezirksgericht .berufung := by
-  rfl
+    anmeldefristTage .landesgerichtKollegial .berufung =
+      anmeldefristTage .landesgerichtEinzelrichter .berufung ∧
+    anmeldefristTage .landesgerichtKollegial .berufung = anmeldefristTage .bezirksgericht .berufung := by
+  decide
 
-/-- Befund: Für die Nichtigkeitsbeschwerde gegen Urteile des Bezirksgerichts regeln §§ 284, 294, 466
-    keine Frist; das Modell sagt nicht „rechtzeitig“ oder „verspätet“, sondern nichts. -/
-theorem nichtigkeit_bezirksgericht_ungeregelt (a v n : Nat) (b : Bool) :
-    anmeldungRechtzeitig .bezirksgericht .nichtigkeitsbeschwerde b a v n = none ∧
-    aufschiebend .bezirksgericht .nichtigkeitsbeschwerde b = none := by
-  simp [anmeldungRechtzeitig, anmeldefristTage, aufschiebend]
+/-- Befund (§ 463, § 489 Abs 1): Gegen Urteile des Einzelrichters und des Bezirksgerichts gibt es
+    keine Nichtigkeitsbeschwerde; das Modell sagt weder „rechtzeitig“ noch „verspätet“, sondern
+    „Rechtsmittel unzulässig“ (`none`). -/
+theorem nichtigkeitsbeschwerde_nur_kollegialgericht (g : Gericht) (a v n : Nat) (b : Bool)
+    (h : g ≠ .landesgerichtKollegial) :
+    anmeldungRechtzeitig g .nichtigkeitsbeschwerde b a v n = none ∧
+    aufschiebend g .nichtigkeitsbeschwerde b = none := by
+  cases g <;> simp_all [anmeldungRechtzeitig, anmeldefristTage, aufschiebend]
 
 /-- Befund (§ 294 Abs 2): Zwischen Anmeldung und Ende der Ausführungsfrist liegen nie weniger als 28
     Tage. -/
@@ -253,23 +335,40 @@ theorem ausfuehrungsfrist_mindestens_28_tage (a : Nat) (z : Option Nat) :
 /-- Befund (§ 284 Abs 1 Satz 2): War der Angeklagte bei der Verkündung abwesend, läuft die Frist ab
     der Verständigung; die Anmeldung am dritten Tag danach ist rechtzeitig, am vierten nicht. -/
 theorem abwesend_frist_ab_verstaendigung :
-    anmeldungRechtzeitig .landesgericht .berufung false 0 10 13 = some true ∧
-    anmeldungRechtzeitig .landesgericht .berufung false 0 10 14 = some false := by
+    anmeldungRechtzeitig .landesgerichtKollegial .berufung false 0 10 13 = some true ∧
+    anmeldungRechtzeitig .landesgerichtKollegial .berufung false 0 10 14 = some false := by
+  decide
+
+/-- Nicht-Leerheit zum Spruchkörper (§ 31 Abs 3 Z 1, Abs 4 Z 1): Ein Jahr Höchstmaß ist nicht mehr
+    bestimmbar, 13 Monate Einzelrichter, fünf Jahre Einzelrichter, 61 Monate Schöffengericht,
+    lebenslang Kollegialgericht. -/
+theorem beispiele_spruchkoerper :
+    spruchkoerperLandesgericht (.freiheitsstrafeMonate 0 12) = none ∧
+    spruchkoerperLandesgericht (.freiheitsstrafeMonate 0 13) = some .landesgerichtEinzelrichter ∧
+    spruchkoerperLandesgericht (.freiheitsstrafeMonate 0 60) = some .landesgerichtEinzelrichter ∧
+    spruchkoerperLandesgericht (.freiheitsstrafeMonate 0 61) = some .landesgerichtKollegial ∧
+    spruchkoerperLandesgericht .lebenslang = some .landesgerichtKollegial ∧
+    spruchkoerperLandesgericht .nurGeldstrafe = none := by
   decide
 
 /-- Nicht-Leerheit: Beispiele für jede Entscheidung. Urteil am Tag 0 verkündet, anwesender
     Angeklagter. -/
 theorem beispiele_rechtsmittel :
-    anmeldungRechtzeitig .landesgericht .nichtigkeitsbeschwerde true 0 0 3 = some true ∧
-    anmeldungRechtzeitig .landesgericht .nichtigkeitsbeschwerde true 0 0 4 = some false ∧
+    anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 3 = some true ∧
+    anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 4 = some false ∧
     anmeldungRechtzeitig .bezirksgericht .berufung true 0 0 3 = some true ∧
     anmeldungRechtzeitig .bezirksgericht .berufung true 0 0 4 = some false ∧
     ausfuehrungsfristEnde 3 none = 31 ∧ ausfuehrungsfristEnde 3 (some 10) = 38 ∧
     ausfuehrungsfristEnde 3 (some 2) = 31 ∧
-    aufschiebend .landesgericht .nichtigkeitsbeschwerde false = some true ∧
-    aufschiebend .landesgericht .berufung false = some true ∧
-    aufschiebend .landesgericht .berufung true = some false ∧
-    aufschiebend .bezirksgericht .berufung true = some true := by
+    aufschiebend .landesgerichtKollegial .nichtigkeitsbeschwerde false = some true ∧
+    aufschiebend .landesgerichtKollegial .berufung false = some true ∧
+    aufschiebend .landesgerichtKollegial .berufung true = some false ∧
+    aufschiebend .bezirksgericht .berufung true = some true ∧
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3 = none ∧
+    anmeldungRechtzeitig .bezirksgericht .nichtigkeitsbeschwerde true 0 0 3 = none ∧
+    aufschiebend .landesgerichtEinzelrichter .berufung true = some true := by
   decide
 
 end AustrianLawLean.StPO.Beendigung

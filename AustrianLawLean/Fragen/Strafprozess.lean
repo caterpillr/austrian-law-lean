@@ -39,25 +39,27 @@ theorem frage_geldbetrag_grenze :
 /-! ## Festnahme und Untersuchungshaft -/
 
 open StGB.AllgemeinerTeil StPO.Haft in
-/-- **Frage:** Ein Beschuldigter, der eines Vergehens mit höchstens fünf Jahren Freiheitsstrafe
+/-- **Frage:** Ein Beschuldigter, der einer Straftat mit höchstens fünf Jahren Freiheitsstrafe
     verdächtig ist, lebt seit Jahren in geordneten Verhältnissen mit festem Wohnsitz in Wien und hat
-    keine Fluchtvorbereitungen getroffen. Die Staatsanwaltschaft fürchtet trotzdem, er könnte sich
-    absetzen. Darf sie Untersuchungshaft wegen Fluchtgefahr beantragen?
+    keine Fluchtvorbereitungen getroffen. Die Staatsanwaltschaft beantragt Untersuchungshaft, weil sie
+    fürchtet, er könnte sich absetzen. Ist die Untersuchungshaft wegen Fluchtgefahr zulässig?
     **Antwort:** Nein, in diesem Fall ist Fluchtgefahr „jedenfalls nicht anzunehmen“ (§ 173 Abs 3
-    StPO), es fehlt also der Haftgrund. Hätte er keinen festen Wohnsitz im Inland, wäre die
-    Untersuchungshaft bei den übrigen Voraussetzungen zulässig. -/
+    StPO), es fehlt also der Haftgrund (der Antrag liegt vor, das Modell setzt ihn hier ausdrücklich
+    mit `antrag := true` an). Hätte er keinen festen Wohnsitz im Inland, wäre die Untersuchungshaft bei
+    den übrigen Voraussetzungen zulässig. -/
 theorem frage_uhaft_fluchtgefahr :
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, fluchtgefahr := true,
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
                   geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
       = .unzulaessig .keinHaftgrund ∧
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, fluchtgefahr := true,
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
                   geordneteVerhaeltnisse := true } = .zulaessig := by
   decide
 
 open StPO.Haft in
-/-- **Frage:** Ein Haftbeschluss wird nach 14 Tagen Untersuchungshaft erstmals fortgesetzt. Wie lang
-    ist dann die nächste Haftfrist, und wie lang nach der Anklage?
-    **Antwort:** Nach der ersten Fortsetzung beträgt die Haftfrist einen Monat, nach weiteren
+/-- **Frage:** Ein Haftbeschluss wird nach 14 Tagen Untersuchungshaft erstmals fortgesetzt. Beträgt
+    die nächste Haftfrist dann einen Monat, nach weiteren Fortsetzungen zwei Monate, und ist die
+    Wirksamkeit des Beschlusses nach der Anklage nicht mehr durch die Haftfrist begrenzt?
+    **Antwort:** Ja, nach der ersten Fortsetzung beträgt die Haftfrist einen Monat, nach weiteren
     Fortsetzungen zwei Monate (§ 175 Abs 2 StPO). Nach dem Einbringen der Anklage ist die Wirksamkeit
     des Beschlusses nicht mehr durch die Haftfrist begrenzt (§ 175 Abs 5). -/
 theorem frage_haftfrist :
@@ -68,9 +70,8 @@ theorem frage_haftfrist :
 /-! ## Opfer und Privatbeteiligte -/
 
 open StPO.Rechte in
-/-- **Frage:** Ein Opfer einer Körperverletzung will im Strafverfahren Schmerzengeld verlangen und
-    gegen den Ausspruch über diese Ansprüche Berufung erheben. Geht das ohne Erklärung, sich dem
-    Verfahren anzuschließen?
+/-- **Frage:** Ein Opfer einer Körperverletzung will gegen den Ausspruch über seine privatrechtlichen
+    Ansprüche Berufung erheben. Geht das ohne Erklärung, sich dem Verfahren anzuschließen?
     **Antwort:** Nein, Akteneinsicht und die übrigen Opferrechte des § 66 StPO hat jedes Opfer, die
     Berufung wegen der privatrechtlichen Ansprüche (§ 67 Abs 6 Z 5) nur, wer durch Erklärung
     Privatbeteiligter geworden ist. -/
@@ -82,13 +83,15 @@ theorem frage_opfer_berufung :
   decide
 
 open StPO.Beendigung in
-/-- **Frage:** Das Landesgericht verkündet in Anwesenheit des Angeklagten ein Urteil. Am vierten Tag
-    danach will er Berufung anmelden. Ist das noch rechtzeitig?
-    **Antwort:** Nein, die Berufung ist binnen drei Tagen nach der Verkündung anzumelden (§ 294
-    Abs 1 mit § 284 Abs 1 StPO); am dritten Tag wäre sie noch rechtzeitig gewesen. -/
+/-- **Frage:** Der Einzelrichter des Landesgerichts verkündet in Anwesenheit des Angeklagten ein
+    Urteil. Am vierten Tag danach will er Berufung anmelden. Ist das noch rechtzeitig?
+    **Antwort:** Nein, die Berufung ist binnen drei Tagen nach der Verkündung anzumelden (§ 489 Abs 1
+    mit § 466 Abs 1 StPO); am dritten Tag wäre sie noch rechtzeitig gewesen. Eine
+    Nichtigkeitsbeschwerde gibt es gegen dieses Urteil nicht. -/
 theorem frage_berufung_anmelden :
-    anmeldungRechtzeitig .landesgericht .berufung true 0 0 4 = some false ∧
-    anmeldungRechtzeitig .landesgericht .berufung true 0 0 3 = some true := by
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
+    anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3 = none := by
   decide
 
 end AustrianLawLean.Fragen.Strafprozess

@@ -9,7 +9,7 @@ import AustrianLawLean.WaffG.Waffenverbot
 
 ## Sachverhalt
 
-Lisa und Tom wohnen in einer Mietwohnung in einer oberösterreichischen Stadt. Am Freitag, dem
+Lisa und Tom sind verheiratet und wohnen in einer Mietwohnung in einer oberösterreichischen Stadt. Am Freitag, dem
 4. Dezember 2026, kommt es spätabends zum Streit; Tom schlägt Lisa mehrfach, sie ruft die Polizei. Die
 Beamten nehmen an, dass Tom auch künftig gefährlich werden wird (bestimmte Tatsachen: der Vorfall und
 frühere Drohungen), sprechen ein Betretungs- und Annäherungsverbot aus, nehmen die Schlüssel ab und
@@ -18,8 +18,8 @@ Wohnung liegt ein Jagdgewehr.
 
 Am Montag, dem 7. Dezember, beantragt Lisa beim Bezirksgericht eine einstweilige Verfügung nach
 §§ 382b und 382c EO; sie hat keine andere Wohnung. Das Gericht verständigt die Sicherheitsbehörde am
-8. Dezember über den Antrag. Der Beschluss wird Tom am 16. Dezember zugestellt. Tom kontaktiert die
-Beratungsstelle am 8. Dezember.
+8. Dezember über den Antrag. Es gibt dem Antrag statt und erlässt die einstweilige Verfügung; der
+Beschluss wird Tom am 16. Dezember zugestellt. Tom kontaktiert die Beratungsstelle am 8. Dezember.
 
 Bis wann gilt das Betretungs- und Annäherungsverbot, und was wäre ohne Antrag? Gilt das
 Waffenverbot nur so lange? Wie lange kann das Gericht Tom aus der Wohnung weisen? Was hätte
@@ -33,11 +33,16 @@ passieren können, wenn Tom sich am 11. Dezember (erst am siebenten Tag) gemelde
   (`betretungsverbot_dauer`). Ein am Samstag angeordnetes Verbot endet ebenfalls an einem Samstag
   (`SPG.Betretungsverbot.samstag_endet_samstag`).
 * **Waffenverbot:** Das vorläufige Waffenverbot gilt mit dem Betretungsverbot als ausgesprochen und
-  dauert vier Wochen bis 1. Jänner 2027. Die Verständigung des Gerichts über die einstweilige
-  Verfügung löst ein neues vorläufiges Waffenverbot aus, das jedenfalls bis zu deren Aufhebung gilt
-  (`waffenverbot`).
+  dauert nach dem Wortlaut des § 13 Abs 4 WaffG vier Wochen bis 1. Jänner 2027, wenn nichts früher
+  sichergestellt und es nicht früher aufgehoben wird. Die Verständigung des Gerichts über die
+  **Erlassung** der einstweiligen Verfügung (hier: das Gericht gibt dem Antrag statt) löst ein neues
+  vorläufiges Waffenverbot aus, das jedenfalls bis zu deren Aufhebung gilt (§ 13 Abs 6 WaffG;
+  `waffenverbot`). Hätte das Gericht den Antrag abgewiesen, gäbe es diese Folge nicht. Ob das erste
+  Waffenverbot mit einer vorzeitigen Aufhebung des Betretungsverbots endet, ist offen.
 * **Einstweilige Verfügung:** § 382b EO (Wohnung, sechs Monate) und § 382c EO (Kontakt, ein Jahr) sind
-  hier erfüllt; Hauptverfahren wäre etwa die Scheidung (`einstweilige_verfuegung`).
+  hier erfüllt; Hauptverfahren wäre bei Verheirateten etwa die Scheidung (§ 382e Abs 4 EO;
+  `einstweilige_verfuegung`). Für Lebensgefährten käme nur das Verfahren zur Klärung der
+  Benützungsberechtigung an der Wohnung in Betracht.
 * **Beratung:** Kontakt am vierten Tag erfüllt die Pflicht; am siebenten Tag ist die Frist versäumt,
   der Wortlaut nennt hier keine ausdrückliche Folge; ohne jeden Kontakt folgt die Ladung
   (`gewaltpraeventionsberatung`).
@@ -99,8 +104,9 @@ theorem betretungsverbot_dauer :
 /-- Teil 2: Das vorläufige Waffenverbot gilt mit der Anordnung des Betretungsverbots als
     ausgesprochen und ist auf vier Wochen befristet (bis 1. Jänner 2027), wenn nichts sichergestellt
     oder aufgehoben wird; das Betretungsverbot endet schon am 16. Dezember. Mit der Verständigung des
-    Gerichts über die einstweilige Verfügung folgt ein neues vorläufiges Waffenverbot, das jedenfalls
-    bis zur Aufhebung der einstweiligen Verfügung gilt. Ohne Antrag überdauerte das Waffenverbot das
+    Gerichts über die Erlassung der einstweiligen Verfügung (Sachverhalt: das Gericht gibt dem Antrag
+    statt, § 13 Abs 6 WaffG) folgt ein neues vorläufiges Waffenverbot, das jedenfalls bis zur
+    Aufhebung der einstweiligen Verfügung gilt. Ohne Antrag überdauerte das Waffenverbot das
     Betretungsverbot um zwei Wochen. -/
 theorem waffenverbot :
     Vorlaeufig.dauer .betretungsverbot (Vorlaeufig.beginn anordnung none) none

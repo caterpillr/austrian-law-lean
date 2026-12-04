@@ -97,7 +97,8 @@ Abfrage: `ris.py judikatur "StPO §173" --gericht Justiz`.
 * **Ohne Antrag nie (`ohne_antrag_keine_uhaft`):** Ohne Antrag der Staatsanwaltschaft ist die
   Untersuchungshaft unzulässig, auch bei dringendem Tatverdacht und Haftgrund.
 * **Tatbegehungsgefahr nur ab mehr als 6 Monaten Höchstmaß (`kein_tathaftgrund_bei_geringer_drohung`).**
-* **Haftfristen wachsen (`haftfrist_waechst`):** 14 Tage, dann ein Monat, dann zwei Monate. Auch der
+* **Haftfristen sind nie kürzer als die vorige (`haftfrist_waechst`):** 14 Tage, dann ein Monat, dann
+  zwei Monate; ab der zweiten Fortsetzung bleibt die Frist gleich (zwei Monate). Auch der
   kürzeste Monat (28 Tage) ist länger als die erste Frist. Nach der Anklage gibt es keine
   Begrenzung mehr (`haftfrist_nach_anklage_unbegrenzt`).
 * **Beschwerde und Frist (`beschwerde_loest_monatsfrist_aus`):** Die Beschwerde gegen die Verhängung
@@ -217,7 +218,10 @@ theorem beispiele_festnahme :
 structure Haftlage where
   /-- Strafdrohung der angelasteten Tat. -/
   drohung : Strafdrohung
-  /-- § 173 Abs 1: Antrag der Staatsanwaltschaft. -/
+  /-- § 173 Abs 1: Antrag der Staatsanwaltschaft. Achtung, Default `true` (Antrag liegt vor): Wer
+      einen Fall ohne Antrag prüft, muss `antrag := false` ausdrücklich setzen (siehe
+      `Faelle.RaufereiDiversion`). Dasselbe gilt für die Defaults von `dringenderTatverdacht` und
+      `vernommen`. -/
   antrag : Bool := true
   /-- § 173 Abs 1: dringender Tatverdacht (Wertung, Parameter). -/
   dringenderTatverdacht : Bool := true
@@ -331,8 +335,9 @@ theorem kein_tathaftgrund_bei_geringer_drohung (l : Haftlage)
   unfold tatbegehungAnnehmbar
   simp [h]
 
-/-- Nicht-Leerheit: Die Untersuchungshaft wird in einem Beispiel verhängt (schwerer Raub ohne Bindung
-    im Inland, Höchstmaß über fünf Jahre), und jedes Hindernis kommt einmal vor. -/
+/-- Nicht-Leerheit: Die Untersuchungshaft wird in einem Beispiel verhängt (eine Tat mit ein bis zehn
+    Jahren Freiheitsstrafe, etwa Raub nach § 142 StGB, ohne Bindung im Inland, Höchstmaß über fünf
+    Jahre), und jedes Hindernis kommt einmal vor. -/
 theorem beispiele_uhaft :
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true } = .zulaessig ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false }

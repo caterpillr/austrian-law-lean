@@ -100,7 +100,10 @@ einschließlich dem Endtag.
   Information), die Verständigung von Jugendhilfe und Opferschutzeinrichtung (Abs 4), die Dokumentation
   (Abs 6), die Aufhebung durch die Sicherheitsbehörde (Abs 7 Satz 2 und 3), das Verfahren zur Ladung.
 * Die Obergrenze bei Zurückziehung: der Wortlaut des Abs 10 Satz 2 nennt keine (`ende` nimmt den
-  Wortlaut, das Modell gibt für diesen Fall keine Höchstgrenze).
+  Wortlaut, das Modell gibt für diesen Fall keine Höchstgrenze). **Offen:** Das Verbot kann im Modell
+  dann länger dauern als vier Wochen (`ende 0 (.zurueckgezogen 10 40) = 40`) und damit länger als das
+  vorläufige Waffenverbot (28 Tage, `WaffG.Vorlaeufig`); ob die Vierwochengrenze des Satzes 1 auch für
+  Satz 2 gilt, entscheidet der Wortlaut nicht (Issue-Entwurf).
 * Rechtsschutz (Maßnahmenbeschwerde, § 88 SPG) und Zuständigkeit.
 * Die Zählung „während der ersten drei Tage seiner Geltung“ (Abs 5 Satz 2) ist im Modell der Zeitraum
   vom Tag der Anordnung bis einschließlich drei Tage danach (großzügig; die genaue Zählung ist nicht
@@ -316,7 +319,7 @@ theorem ende_gleicher_wochentag (a : Nat) : wtNr (ende a .keinAntrag) = wtNr a :
 
 /-- Befund: Ein am Samstag, dem 5. Dezember 2026, angeordnetes Verbot endet am Samstag, dem
     19. Dezember 2026; eine Frist nach vollem AVG (§ 33 Abs 2) hätte erst am Montag, dem
-    21. Dezember 2026, geendet. Zugleich endet das Verbot am Freitag, dem 4. Dezember 2026, nach
+    21. Dezember 2026, geendet. Ein am Freitag, dem 4. Dezember 2026, angeordnetes Verbot endet nach
     zwei Wochen am Freitag, dem 18. Dezember 2026. -/
 theorem samstag_endet_samstag :
     ende (tagNr 2026 12 5) .keinAntrag = tagNr 2026 12 19 ∧

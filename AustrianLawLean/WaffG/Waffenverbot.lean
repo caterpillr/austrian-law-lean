@@ -67,8 +67,12 @@ Abfrage: `ris.py judikatur "WaffG §12" --gericht Vwgh` (die ersten zehn Treffer
   bestimmte Tatsache nur, wenn auf mindestens 18 Monate Freiheitsstrafe erkannt wurde.
 * **Z 2 nur im sozialen Nahraum (`z2_nur_im_naheraum`).**
 * **Einjahresfrist für die Entschädigung (`entschaedigung_ein_jahr`):** Der Antrag ist binnen einem Jahr
-  ab Rechtskraft zu stellen; die Frist folgt dem vollen AVG (§ 33 Abs 2 AVG, keine Ausnahme im
-  WaffG), im Modell mit einem Kalender als Parameter.
+  ab Rechtskraft zu stellen. Das WaffG enthält keine Sonderregel zur Fristberechnung; das Modell wendet
+  § 32 und § 33 Abs 2 AVG an (Fristende am Samstag verschiebt sich auf Montag; Kalender als
+  Parameter). **Offen:** § 33 Abs 2 AVG gilt nur für Fristen im Verwaltungsverfahren; ob die Jahresfrist
+  des Abs 4 und die Sechsmonatsfrist des Abs 5 Z 2 solche verfahrensrechtlichen Fristen sind oder
+  materiellrechtliche (dann ohne Verschiebung), ist ohne Rechtsprechung nicht belegt. Der Unterschied
+  zeigt sich nur, wenn das rechnerische Fristende auf einen Samstag, Sonntag oder Feiertag fällt.
 * **Verfall nur ohne Ausnahme (`verfall_nur_ohne_ausnahme`):** Waffen verfallen mit der Rechtskraft,
   außer das Gericht verfügt die Ausfolgung an den Eigentümer oder ein Dritter macht binnen sechs Monaten
   sein Eigentum glaubhaft und darf die Gegenstände besitzen.
@@ -141,12 +145,13 @@ def mussVerbieten (prognose : Bool) (vs : List Verurteilung) : Bool :=
   prognose || vs.any jedenfallsBestimmteTatsache
 
 /-- § 12 Abs 4 Satz 2 WaffG: Der Entschädigungsantrag ist binnen einem Jahr ab Rechtskraft zu
-    stellen (Frist nach AVG, Kalender als Parameter). -/
+    stellen (Frist nach AVG, Kalender als Parameter; **offen**, ob § 33 Abs 2 AVG hier gilt, siehe
+    Befunde). -/
 def entschaedigungRechtzeitig (k : Kalender) (rechtskraft : Datum) (antrag : Tag) : Bool :=
   decide (antrag ≤ fristEndeMonate k rechtskraft 12)
 
 /-- § 12 Abs 5 Z 2 WaffG: Frist für einen Dritten, sein Eigentum glaubhaft zu machen: sechs Monate
-    ab der Sicherstellung (Frist nach AVG). -/
+    ab der Sicherstellung (Frist nach AVG; **offen**, ob § 33 Abs 2 AVG hier gilt, siehe Befunde). -/
 def eigentumsfristEnde (k : Kalender) (sicherstellung : Datum) : Tag :=
   fristEndeMonate k sicherstellung 6
 
@@ -171,13 +176,19 @@ example :
     verfallen true true false = false ∧ verfallen true false true = false := by
   decide
 
-/-- Beispiel: Rechtskraft am 10. März 2026; der Antrag am 10. März 2027 (ein Jahr später, Mittwoch)
-    ist rechtzeitig, der am 11. März 2027 nicht. Sicherstellung am 4. Dezember 2026: Eigentumsfrist
-    bis 4. Juni 2027 (ein Freitag). -/
-example :
+/-- Beispiel (Annahme: § 33 Abs 2 AVG gilt, offen): Rechtskraft am 10. März 2026; der Antrag am
+    10. März 2027 (ein Jahr später, Mittwoch) ist rechtzeitig, der am 11. März 2027 nicht.
+    Sicherstellung am 4. Dezember 2026: Eigentumsfrist bis 4. Juni 2027 (ein Freitag). Bei Rechtskraft
+    am Freitag, dem 6. März 2026, fiele das rechnerische Fristende auf Samstag, den 6. März 2027; nach
+    § 33 Abs 2 AVG wäre der Antrag am Montag, dem 8. März 2027, noch rechtzeitig, ohne diese Regel
+    (materiellrechtliche Frist) nicht. -/
+theorem entschaedigung_ein_jahr :
     entschaedigungRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (tagNr 2027 3 10) = true ∧
     entschaedigungRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (tagNr 2027 3 11) = false ∧
-    eigentumsfristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 6 4 := by
+    eigentumsfristEnde kalender2026 ⟨2026, 12, 4⟩ = tagNr 2027 6 4 ∧
+    (plusMonate ⟨2026, 3, 6⟩ 12).toTag = tagNr 2027 3 6 ∧
+    wtNr (tagNr 2027 3 6) = 5 ∧
+    entschaedigungRechtzeitig kalender2026 ⟨2026, 3, 6⟩ (tagNr 2027 3 8) = true := by
   decide
 
 /-- Befund: Eine getilgte Verurteilung begründet die bestimmte Tatsache nur ab 18 Monaten

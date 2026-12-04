@@ -113,8 +113,11 @@ Abfragen: `ris.py judikatur "StPO §65"` und `"StPO §67"`, je `--gericht Justiz
 * **Verzicht endet mit der Einlieferung (`nach_einlieferung_immer_zu_ermoeglichen`):** Ein
   Verzicht auf die Beiziehung eines Verteidigers gilt nur für die Anhaltung durch die
   Kriminalpolizei; danach ist die Beiziehung wieder zu ermöglichen.
-* **Verspätet oder unbeziffert (`erklaerung_zurueckweisung`):** Die Erklärung der Privatbeteiligung
-  wird zurückgewiesen, wenn sie nach dem Schluss des Beweisverfahrens abgegeben wird.
+* **Verspätet oder unbeziffert (`erklaerung_zurueckweisung`,
+  `keine_zurueckweisung_wegen_bezifferung_vor_schluss`):** Die Erklärung der Privatbeteiligung wird
+  zurückgewiesen, wenn sie nach dem Schluss des Beweisverfahrens abgegeben wird. Wegen fehlender
+  Bezifferung kommt eine Zurückweisung erst nach dem Schluss des Beweisverfahrens in Betracht; davor
+  kann beziffert werden.
 
 **Annahmen:** Alle Wertungen („könnte“, „offensichtlich unberechtigt“, „besondere Umstände“,
 „unbedingt notwendig“) sind Parameter.
@@ -321,7 +324,7 @@ def Recht.nurPrivatbeteiligt : Recht → Bool
 def hatRecht (b : Betroffener) (r : Recht) : Bool :=
   if r.nurPrivatbeteiligt then istPrivatbeteiligter b else istOpfer b
 
-/-- § 67 Abs 3 Satz 2: Stand des Verfahrens bei Abgabe der Erklärung. -/
+/-- § 67 Abs 3 Satz 2: Stand des Verfahrens, in dem über die Erklärung entschieden wird. -/
 inductive Verfahrensstand where
   | ermittlungsverfahren
   | beweisverfahren
@@ -335,14 +338,18 @@ inductive Zurueckweisung where
   | nichtRechtzeitigBeziffert
   deriving DecidableEq, Repr
 
-/-- § 67 Abs 3 und 4: Die Erklärung wird zurückgewiesen, wenn sie offensichtlich unberechtigt ist, nach
-    dem Schluss des Beweisverfahrens abgegeben wurde oder die Höhe nicht bis dahin beziffert wurde.
-    `none`: keine Zurückweisung. -/
-def zurueckweisung (offensichtlichUnberechtigt : Bool) (stand : Verfahrensstand)
-    (rechtzeitigBeziffert : Bool) : Option Zurueckweisung :=
+/-- § 67 Abs 3 und 4: Die Erklärung wird zurückgewiesen, wenn sie offensichtlich unberechtigt ist (Z 1),
+    erst nach dem Schluss des Beweisverfahrens abgegeben wurde (Z 2, `erklaerungVorSchluss = false`)
+    oder die Höhe nicht rechtzeitig beziffert wurde (Z 3). „Rechtzeitig“ heißt „bis zum Schluss des
+    Beweisverfahrens“ (Abs 3 Satz 2): Solange das Beweisverfahren nicht geschlossen ist
+    (`stand ≠ .beweisverfahrenGeschlossen`), kann die Bezifferung noch nachgeholt werden und Z 3
+    greift nicht. `none`: keine Zurückweisung. -/
+def zurueckweisung (offensichtlichUnberechtigt erklaerungVorSchluss : Bool) (stand : Verfahrensstand)
+    (beziffert : Bool) : Option Zurueckweisung :=
   if offensichtlichUnberechtigt then some .offensichtlichUnberechtigt
-  else if decide (stand = .beweisverfahrenGeschlossen) then some .verspaetet
-  else if !rechtzeitigBeziffert then some .nichtRechtzeitigBeziffert
+  else if !erklaerungVorSchluss then some .verspaetet
+  else if decide (stand = .beweisverfahrenGeschlossen) && !beziffert then
+    some .nichtRechtzeitigBeziffert
   else none
 
 /-- Befund (OGH RS0130256): Privatbeteiligt ist nur, wer Opfer ist. -/
@@ -376,12 +383,21 @@ theorem opfer_ohne_erklaerung_ohne_zusatzrechte (b : Betroffener) (h : b.erklaer
     (r : Recht) (hr : r.nurPrivatbeteiligt = true) : hatRecht b r = false := by
   simp [hatRecht, hr, istPrivatbeteiligter, h]
 
-/-- Befund (§ 67 Abs 3, 4): Nach dem Schluss des Beweisverfahrens ist jede Erklärung, die nicht schon
-    offensichtlich unberechtigt ist, verspätet. -/
-theorem erklaerung_zurueckweisung (z : Bool) (bez : Bool) :
-    zurueckweisung z .beweisverfahrenGeschlossen bez ≠ none := by
+/-- Befund (§ 67 Abs 3, 4): Eine erst nach dem Schluss des Beweisverfahrens abgegebene Erklärung wird
+    immer zurückgewiesen (als offensichtlich unberechtigt oder als verspätet). -/
+theorem erklaerung_zurueckweisung (z : Bool) (st : Verfahrensstand) (bez : Bool) :
+    zurueckweisung z false st bez ≠ none := by
   unfold zurueckweisung
   cases z <;> simp
+
+/-- Befund (§ 67 Abs 3 Satz 2, Abs 4 Z 3): Vor dem Schluss des Beweisverfahrens (Ermittlungsverfahren,
+    laufendes Beweisverfahren) wird eine Erklärung nie wegen fehlender Bezifferung zurückgewiesen;
+    die Bezifferung kann noch nachgeholt werden. -/
+theorem keine_zurueckweisung_wegen_bezifferung_vor_schluss (z e : Bool) (st : Verfahrensstand)
+    (h : st ≠ .beweisverfahrenGeschlossen) (bez : Bool) :
+    zurueckweisung z e st bez ≠ some .nichtRechtzeitigBeziffert := by
+  unfold zurueckweisung
+  cases z <;> cases e <;> simp [h]
 
 /-- Nicht-Leerheit: Beispiele für Opfer, Privatbeteiligte und Zurückweisung. Eine Frau, die geschlagen
     wurde, ist Opfer (lit a); der Eigentümer eines beschädigten Autos Opfer nach lit c; wer nichts
@@ -399,11 +415,13 @@ theorem beispiele_opfer :
     hatRecht { schadenOderBeeintraechtigung := true } .berufungPrivatrechtlich = false ∧
     hatRecht { schadenOderBeeintraechtigung := true, erklaerungWirksam := true } .berufungPrivatrechtlich
       = true ∧
-    zurueckweisung true .ermittlungsverfahren true = some .offensichtlichUnberechtigt ∧
-    zurueckweisung false .beweisverfahrenGeschlossen true = some .verspaetet ∧
-    zurueckweisung false .beweisverfahren false = some .nichtRechtzeitigBeziffert ∧
-    zurueckweisung false .beweisverfahren true = none ∧
-    zurueckweisung false .ermittlungsverfahren true = none := by
+    zurueckweisung true true .ermittlungsverfahren true = some .offensichtlichUnberechtigt ∧
+    zurueckweisung false false .beweisverfahrenGeschlossen true = some .verspaetet ∧
+    zurueckweisung false true .beweisverfahrenGeschlossen false = some .nichtRechtzeitigBeziffert ∧
+    zurueckweisung false true .beweisverfahrenGeschlossen true = none ∧
+    zurueckweisung false true .beweisverfahren false = none ∧
+    zurueckweisung false true .ermittlungsverfahren false = none ∧
+    zurueckweisung false true .ermittlungsverfahren true = none := by
   decide
 
 end AustrianLawLean.StPO.Rechte

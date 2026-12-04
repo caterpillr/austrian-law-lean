@@ -34,10 +34,11 @@ Strafdrohung aus dem Strafgesetzbuch (`StGB.Delikte`).
   (`jonas_strafdrohung`): 30 Tage Heilungsdauer sind eine schwere Körperverletzung (§ 84 Abs 1), bei
   Misshandlungsvorsatz bis 3 Jahre.
 * **Festnahme ja, Untersuchungshaft nein:** Auf frischer Tat betreten ist die Festnahme zulässig
-  (§ 170 Abs 1 Z 1). Für die Untersuchungshaft fehlt der Haftgrund: Bei einem Höchstmaß bis fünf
-  Jahre, geordneten Lebensverhältnissen und festem Wohnsitz im Inland ist Fluchtgefahr nicht
-  anzunehmen (§ 173 Abs 3 Satz 1; `jonas_festnahme_und_haft`). Fehlte der Antrag der Staatsanwaltschaft,
-  wäre sie ohnehin unzulässig.
+  (§ 170 Abs 1 Z 1). Die Untersuchungshaft ist unzulässig, weil die Staatsanwaltschaft keinen Antrag
+  stellt (§ 173 Abs 1; `jonas_festnahme_und_haft`, `.keinAntrag`). Selbst bei einem Antrag fehlte der
+  Haftgrund: Bei einem Höchstmaß bis fünf Jahre, geordneten Lebensverhältnissen und festem Wohnsitz im
+  Inland ist Fluchtgefahr nicht anzunehmen (§ 173 Abs 3 Satz 1). Das Modell setzt den Antrag nicht
+  von selbst voraus; im Fall steht `antrag := false` ausdrücklich da.
 * **Verzicht auf den Verteidiger gilt nur bei der Polizei:** Der Verzicht des § 59 Abs 1 gilt für die
   Anhaltung durch die Kriminalpolizei; käme Jonas in eine Justizanstalt, wäre die Beiziehung wieder zu
   ermöglichen (`jonas_verteidiger`).
@@ -55,9 +56,14 @@ Strafdrohung aus dem Strafgesetzbuch (`StGB.Delikte`).
   Verfahren weiter. Zahlt Jonas nicht (rechtzeitig), ist das Verfahren fortzusetzen, außer aus
   besonderen Gründen vertretbar (§ 205 Abs 2 Z 1, Abs 3); nach dem endgültigen Rücktritt nur mehr
   unter den Voraussetzungen der ordentlichen Wiederaufnahme (`jonas_nichtzahlung`).
-* **Variante Urteil:** Käme es zu einem Urteil des Landesgerichts, wären Nichtigkeitsbeschwerde und
-  Berufung binnen drei Tagen anzumelden, die Ausführungsfrist beträgt dann vier Wochen
-  (`jonas_rechtsmittel`).
+* **Variante Urteil:** Für Jonas' Tat (Höchstmaß drei Jahre, also mehr als ein Jahr und nicht mehr als
+  fünf Jahre) wäre das Landesgericht als Einzelrichter zuständig (§ 31 Abs 4 Z 1;
+  `spruchkoerperLandesgericht`, `jonas_rechtsmittel`). Gegen dessen Urteil gibt es keine
+  Nichtigkeitsbeschwerde, nur die Berufung, auch wegen Nichtigkeitsgründen (§ 489 Abs 1). Sie ist
+  binnen drei Tagen anzumelden (§ 466 Abs 1 sinngemäß), die Anmeldung hat aufschiebende Wirkung
+  (§ 466 Abs 4), die Ausführungsfrist beträgt vier Wochen (§ 467 Abs 1). Erst bei einem Höchstmaß
+  über fünf Jahre entschiede das Schöffengericht, gegen dessen Urteil Nichtigkeitsbeschwerde und
+  Berufung binnen drei Tagen anzumelden sind (§§ 284, 294).
 
 ## Verwendete Normen
 
@@ -66,8 +72,9 @@ Modulen: StPO § 49 (`NOR40267158`), § 50 (`NOR40181022`), § 58 (`NOR40221668`
 (`NOR40261194`), § 65 (`NOR40181026`), § 66 (`NOR40267162`), § 67 (`NOR40229378`), § 170
 (`NOR40258338`), § 173 (`NOR40281254`), § 174 (`NOR40267187`), § 175 (`NOR40189439`), § 190
 (`NOR40267188`), § 191 (`NOR40092941`), §§ 198 bis 205 (`NOR40189442`, `NOR40189463`,
-`NOR40092944`, `NOR40092945`, `NOR40050661`, `NOR40092946`, `NOR40173771`, `NOR40164029`), § 284
-(`NOR40267192`), § 294 (`NOR40267194`), § 466 (`NOR40267205`).
+`NOR40092944`, `NOR40092945`, `NOR40050661`, `NOR40092946`, `NOR40173771`, `NOR40164029`), § 31
+(`NOR40279849`), § 284 (`NOR40267192`), § 294 (`NOR40267194`), § 466 (`NOR40267205`), § 467
+(`NOR40166309`), § 489 (`NOR40181059`).
 
 ## Nicht modelliert
 
@@ -76,8 +83,9 @@ Modulen: StPO § 49 (`NOR40267158`), § 50 (`NOR40181022`), § 58 (`NOR40221668`
 * Welche Diversionsvariante die Staatsanwaltschaft wählt (Ermessen), die Höhe des Geldbetrags im
   Einzelnen, der Pauschalkostenbeitrag (§ 388), die Information des Opfers und des Beschuldigten
   (§§ 206, 207) und die Zustimmung des Opfers beim Tatausgleich (§ 204 Abs 2).
-* Zuständigkeit (Bezirks- oder Landesgericht, Einzelrichter), Anklage, Hauptverhandlung, Höhe des
-  Schmerzengeldes, Wertung des „dringenden Tatverdachts“ und der Haftgründe im Einzelnen.
+* Zuständigkeit im Einzelnen (nur der Spruchkörper am Landesgericht nach der Strafdrohung ist
+  modelliert; Jugendgerichtshilfe und Jugendstrafsachen nicht, Jonas ist 19), Anklage,
+  Hauptverhandlung, Höhe des Schmerzengeldes, Wertung des „dringenden Tatverdachts“ und der Haftgründe im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,17 +110,22 @@ theorem jonas_strafdrohung :
     Diversion.hoechstmassUeber (strafrahmenKv jonasTat) 60 = false := by
   decide
 
-/-- Teil 1: Auf frischer Tat betreten, deshalb zulässige Festnahme (§ 170 Abs 1 Z 1). Die
-    Untersuchungshaft scheitert am Haftgrund: Die Staatsanwaltschaft „sieht“ Fluchtgefahr, aber bei
-    Höchstmaß bis fünf Jahre, geordneten Verhältnissen und festem Wohnsitz im Inland ist sie nicht
-    anzunehmen (§ 173 Abs 3). Wäre Jonas ohne Wohnsitz im Inland, bliebe die Fluchtgefahr (dann wäre die
-    Untersuchungshaft bei Antrag zulässig, wenn alle übrigen Voraussetzungen vorliegen). -/
+/-- Teil 1: Auf frischer Tat betreten, deshalb zulässige Festnahme (§ 170 Abs 1 Z 1). Nach dem
+    Sachverhalt beantragt die Staatsanwaltschaft keine Untersuchungshaft; sie ist unzulässig
+    (`.keinAntrag`, § 173 Abs 1). Hätte sie den Antrag gestellt, scheiterte die Haft am Haftgrund: Die
+    Staatsanwaltschaft „sieht“ Fluchtgefahr, aber bei Höchstmaß bis fünf Jahre, geordneten
+    Verhältnissen und festem Wohnsitz im Inland ist sie nicht anzunehmen (§ 173 Abs 3). Wäre Jonas
+    dann ohne Wohnsitz im Inland, bliebe die Fluchtgefahr (die Haft wäre bei Antrag zulässig, wenn alle
+    übrigen Voraussetzungen vorliegen). -/
 theorem jonas_festnahme_und_haft :
     Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true } = .zulaessig ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, fluchtgefahr := true,
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := false, fluchtgefahr := true,
+                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
+      = .unzulaessig .keinAntrag ∧
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
                        geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
       = .unzulaessig .keinHaftgrund ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, fluchtgefahr := true,
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
                        geordneteVerhaeltnisse := true }
       = .zulaessig := by
   decide
@@ -141,7 +154,7 @@ theorem lukas_rechte :
     Rechte.hatRecht lukas .berufungPrivatrechtlich = false ∧
     Rechte.istPrivatbeteiligter { lukas with erklaerungWirksam := true } = true ∧
     Rechte.hatRecht { lukas with erklaerungWirksam := true } .berufungPrivatrechtlich = true ∧
-    Rechte.zurueckweisung false .ermittlungsverfahren true = none := by
+    Rechte.zurueckweisung false true .ermittlungsverfahren true = none := by
   decide
 
 /-- Der Fall aus Sicht des § 198 StPO: Bestrafung nicht geboten, schwere Schuld nicht gegeben. -/
@@ -185,19 +198,28 @@ theorem jonas_nichtzahlung :
     Diversion.fortsetzung { neuesVerfahren := true, neueAnklage := true } = .fortsetzen := by
   decide
 
-/-- Teil 4: Variante mit Urteil des Landesgerichts am Tag 0 in Anwesenheit von Jonas: Anmeldung der
-    Berufung am dritten Tag ist rechtzeitig, am vierten nicht (§ 294 Abs 1 mit § 284 Abs 1); die
-    Anmeldung hat aufschiebende Wirkung, außer er erklärt, die Strafe antreten zu wollen. Die
-    Ausführung ist vier Wochen nach der Anmeldung fällig (§ 294 Abs 2), bei späterer Zustellung der
+/-- Teil 4: Für Jonas' Tat (Höchstmaß 36 Monate) entscheidet am Landesgericht der Einzelrichter
+    (§ 31 Abs 4 Z 1); erst über fünf Jahre Höchstmaß das Schöffengericht. Gegen das Urteil des
+    Einzelrichters gibt es keine Nichtigkeitsbeschwerde, nur die Berufung (§ 489 Abs 1). Variante mit
+    Urteil am Tag 0 in Anwesenheit von Jonas: Anmeldung der Berufung am dritten Tag ist rechtzeitig, am
+    vierten nicht (§ 489 Abs 1 mit § 466 Abs 1); die Anmeldung hat aufschiebende Wirkung (§ 466 Abs 4).
+    Die Ausführung ist vier Wochen nach der Anmeldung fällig (§ 467 Abs 1), bei späterer Zustellung der
     Urteilsabschrift (Tag 10) vier Wochen danach. Haftfristen gibt es nach der Anklage nicht mehr
-    (§ 175 Abs 5). -/
+    (§ 175 Abs 5). Am Schöffengericht (Vergleich) ist auch die Nichtigkeitsbeschwerde zulässig und die
+    Berufung nach § 294 Abs 1 aufschiebend, außer Jonas erklärt, die Strafe antreten zu wollen. -/
 theorem jonas_rechtsmittel :
-    Beendigung.anmeldungRechtzeitig .landesgericht .berufung true 0 0 3 = some true ∧
-    Beendigung.anmeldungRechtzeitig .landesgericht .berufung true 0 0 4 = some false ∧
-    Beendigung.aufschiebend .landesgericht .berufung false = some true ∧
-    Beendigung.aufschiebend .landesgericht .berufung true = some false ∧
+    Beendigung.spruchkoerperLandesgericht (strafrahmenKv jonasTat) =
+      some .landesgerichtEinzelrichter ∧
+    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .nichtigkeitsbeschwerde true 0 0 3
+      = none ∧
+    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 3 = some true ∧
+    Beendigung.anmeldungRechtzeitig .landesgerichtEinzelrichter .berufung true 0 0 4 = some false ∧
+    Beendigung.aufschiebend .landesgerichtEinzelrichter .berufung false = some true ∧
     Beendigung.ausfuehrungsfristEnde 3 none = 31 ∧
     Beendigung.ausfuehrungsfristEnde 3 (some 10) = 38 ∧
+    Beendigung.anmeldungRechtzeitig .landesgerichtKollegial .nichtigkeitsbeschwerde true 0 0 3
+      = some true ∧
+    Beendigung.aufschiebend .landesgerichtKollegial .berufung true = some false ∧
     Haft.wirksamkeit true 1 = .unbegrenztNachAnklage ∧
     Haft.wirksamkeit false 0 = .begrenzt (.tage 14) := by
   decide

@@ -8763,6 +8763,49 @@
       ]
     },
     {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40279849",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "463",
+      "dokumentnummer": "NOR40093569",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "467",
+      "dokumentnummer": "NOR40166309",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "489",
+      "dokumentnummer": "NOR40181059",
+      "dateien": [
+        "AustrianLawLean/StPO/Beendigung.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+      ]
+    },
+    {
       "kurz": "SPG",
       "gesetzesnummer": "10005792",
       "art": "§",

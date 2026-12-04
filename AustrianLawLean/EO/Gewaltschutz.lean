@@ -74,9 +74,13 @@ Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten
   zu verlassen, setzt voraus, dass sie dem dringenden Wohnbedürfnis des Antragstellers dient; der
   allgemeine Schutz (§ 382c) nicht.
 * **Nie ohne Antrag und Verhalten (`kann_382b_braucht_antrag`, `kann_382b_braucht_verhalten`).**
-* **Gleiche Fristen wie beim Betretungsverbot (`beratungsfristen_wie_spg`):** Der gerichtliche Auftrag
-  zur Gewaltpräventionsberatung nach § 382f Abs 4 EO verwendet dieselben Fristen (fünf Tage Kontakt,
-  14 Tage bis zur ersten Beratung) wie § 38a Abs 8 SPG.
+* **Fünf Tage für den Kontakt, gleich gerechnet wie beim Betretungsverbot (`beratungsfristen_wie_spg`):**
+  Der gerichtliche Auftrag zur Gewaltpräventionsberatung nach § 382f Abs 4 EO nennt dieselbe Frist zur
+  Kontaktaufnahme wie § 38a Abs 8 SPG (fünf Tage); das Modell rechnet beide gleich (`t + 5`, ohne
+  Verschiebung auf einen Werktag). **Offen:** Ob die Fünftagefrist im gerichtlichen Verfahren so zu
+  berechnen ist (nach EO/ZPO statt § 38a Abs 12 SPG, ohne Verschiebung bei einem Fristende am
+  Samstag), regelt der Wortlaut nicht. Die 14-Tage-Frist bis zur ersten Beratung (§ 382f Abs 4 Satz 2)
+  ist hier nicht modelliert.
 
 ## Nicht modelliert
 
@@ -117,7 +121,8 @@ structure Lage where
   verhalten : Verhalten
   /-- Das weitere Zusammenleben ist unzumutbar (§ 382b; Parameter, siehe OGH RS0110446). -/
   zusammenlebenUnzumutbar : Bool := false
-  /-- Das weitere Zusammentreffen ist unzumutbar (§ 382c; Parameter). -/
+  /-- Das weitere Zusammentreffen ist unzumutbar (§ 382c; Parameter). Achtung, Default `false`: ohne
+      ausdrückliche Angabe ist § 382c nicht erfüllt. -/
   zusammentreffenUnzumutbar : Bool := false
   /-- Die Wohnung dient der Befriedigung des dringenden Wohnbedürfnisses des Antragstellers. -/
   dringendesWohnbeduerfnis : Bool := false
@@ -204,7 +209,8 @@ def alleMittel382d : List Mittel382d :=
     der noch nicht daran teilgenommen hat. -/
 def beratungAuftragbar (schonTeilgenommen : Bool) : Bool := !schonTeilgenommen
 
-/-- § 382f Abs 4 EO: Ende der Frist zur Kontaktaufnahme: fünf Tage ab Erlassung. -/
+/-- § 382f Abs 4 EO: Ende der Frist zur Kontaktaufnahme: fünf Tage ab Erlassung. Angenommen (offen):
+    Berechnung wie nach § 38a Abs 12 SPG, ohne Verschiebung auf einen Werktag. -/
 def kontaktfristEnde (erlassung : AVG.Fristen.Tag) : Nat := erlassung + 5
 
 /-- Beispiele: jeder Ausgang kommt vor. -/
@@ -264,8 +270,10 @@ theorem verlaengerung_nur_382c_382d :
 /-- Befund: Es gibt acht Mittel nach § 382d. -/
 theorem acht_mittel_382d : alleMittel382d.length = 8 := by decide
 
-/-- Befund: Der gerichtliche Auftrag zur Gewaltpräventionsberatung verwendet dieselbe Frist zur
-    Kontaktaufnahme (fünf Tage) wie das Betretungs- und Annäherungsverbot nach § 38a Abs 8 SPG. -/
+/-- Befund: Der gerichtliche Auftrag zur Gewaltpräventionsberatung nennt dieselbe Frist zur
+    Kontaktaufnahme (fünf Tage) wie das Betretungs- und Annäherungsverbot nach § 38a Abs 8 SPG, und das
+    Modell rechnet sie gleich (`t + 5`). Ob die Berechnung im gerichtlichen Verfahren gleich ist, ist
+    offen (siehe Befunde); die 14 Tage bis zur ersten Beratung sind nicht modelliert. -/
 theorem beratungsfristen_wie_spg (t : AVG.Fristen.Tag) :
     kontaktfristEnde t = SPG.Betretungsverbot.kontaktfristEnde t := rfl
 

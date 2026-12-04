@@ -316,7 +316,8 @@ def probezeitZulaessig (monate : Nat) : Bool := decide (12 ≤ monate) && decide
 def tatausgleichMoeglich (opferStimmtZu verweigerungNichtBeruecksichtigungswuerdig : Bool) : Bool :=
   opferStimmtZu || verweigerungNichtBeruecksichtigungswuerdig
 
-/-- Befund (§ 200 Abs 2): Ein höherer Tagessatz erhöht die Obergrenze des Geldbetrags nie. -/
+/-- Befund (§ 200 Abs 2): Ein höherer Tagessatz senkt die Obergrenze des Geldbetrags nie (sie steigt
+    oder bleibt gleich). -/
 theorem geldbetrag_hoechst_monoton (t1 t2 k : Nat) (h : t1 ≤ t2) :
     geldbetragHoechstCent t1 k ≤ geldbetragHoechstCent t2 k := by
   unfold geldbetragHoechstCent
