@@ -442,7 +442,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   neue Elektrizitätswirtschaftsgesetz löst das ElWOG 2010 ab); Grundversorgung, Abschaltung bei
   Zahlungsverzug (Mahnung, Fristen), Preisänderung und Kündigungsrecht, Wechsel des Lieferanten,
   Energiegemeinschaften, Netzbereitstellung und Eigenerzeugung (PV). *Lieferung:* Fall 3.5.
-- **AP 42 — Waffenbesitzkarte & Waffenpass (WaffG):** Kategorien (§§ 17 bis 19, 30 ff), Verlässlichkeit
+- ~~**AP 42 — Waffenbesitzkarte & Waffenpass (WaffG):**~~ Erledigt (`Faelle/Jungjaeger.lean`, `Fragen/Waffen.lean`, `WaffG/Anzahl.lean`, `WaffG/Dokumente.lean`, `WaffG/Kategorien.lean`, `WaffG/Registrierung.lean`, `WaffG/Verlaesslichkeit.lean`). Offen: Prognose nach § 8 Abs 1 und Rechtfertigung/Bedarf sind Parameter; nicht modelliert: § 17 Abs 3a bis 3c, § 21 Abs 1a Satz 2 und Abs 3 Satz 2 (Vermerk bis 25), § 20 Abs 3 bis 5 (EU-Wohnsitz, Feuerwaffenpass), § 23 Abs 2c, § 41 (Gutachten), § 41b bis 41e, § 33 für juristische Personen, Munition in großem Umfang (§ 16), § 12 Abs 2, 6, 8 und § 13 (andere Pakete) und das Strafrecht der §§ 50 ff. *Ursprünglicher Plan:* Kategorien (§§ 17 bis 19, 30 ff), Verlässlichkeit
   (§ 8), Mindestalter (§ 11), Waffenbesitzkarte und Waffenpass (§§ 20, 21), Rechtfertigung und Bedarf
   (§ 22), Anzahl der Waffen (§ 23), Überprüfung der Verlässlichkeit (§ 25), Registrierung Kategorie C
   (§ 33), Führen und Verwahren (§§ 7, 16b). Nicht doppelt: `WaffG/Waffenverbot`, `WaffG/Vorlaeufig`.
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

@@ -11662,6 +11662,222 @@
         "AustrianLawLean/Faelle/Stromvertrag.lean"
       ],
       "notiz": "nur Abs 2 zitiert (über § 66 Abs 1 ElWG)"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12066044",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "nur Abs 1 bis 3"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40271898",
+      "dateien": [
+        "AustrianLawLean/WaffG/Verlaesslichkeit.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40271899",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40271903",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40271904",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40271905",
+      "dateien": [
+        "AustrianLawLean/WaffG/Kategorien.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1, 3 (Auszug)"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40271906",
+      "dateien": [
+        "AustrianLawLean/WaffG/Kategorien.lean"
+      ],
+      "notiz": "Abs 1, 2"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40119230",
+      "dateien": [
+        "AustrianLawLean/WaffG/Kategorien.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40271907",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1, 2"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40271908",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40271909",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean"
+      ],
+      "notiz": "Abs 1, 2"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40271910",
+      "dateien": [
+        "AustrianLawLean/WaffG/Anzahl.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40211251",
+      "dateien": [
+        "AustrianLawLean/WaffG/Kategorien.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean"
+      ]
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40271916",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean"
+      ],
+      "notiz": "Abs 1, 2"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40271914",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1, 3, 5, 7, 8"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40271922",
+      "dateien": [
+        "AustrianLawLean/WaffG/Verlaesslichkeit.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "41f",
+      "dokumentnummer": "NOR40271929",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean",
+        "AustrianLawLean/Faelle/Jungjaeger.lean"
+      ],
+      "notiz": "Abs 1, 2"
+    },
+    {
+      "kurz": "WaffG",
+      "gesetzesnummer": "10006016",
+      "art": "§",
+      "nummer": "44c",
+      "dokumentnummer": "NOR40271933",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean",
+        "AustrianLawLean/Fragen/Waffen.lean"
+      ],
+      "notiz": "Abs 1, 3, 4"
     }
   ],
   "judikatur": [
@@ -13460,6 +13676,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VbVG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Verlaesslichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Dokumente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Anzahl.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WaffG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WaffG/Registrierung.lean"
       ]
     }
   ],

@@ -351,3 +351,10 @@ import AustrianLawLean.ElWG.Lieferung
 import AustrianLawLean.ElWG.Versorgung
 import AustrianLawLean.Faelle.Stromvertrag
 import AustrianLawLean.Fragen.Strom
+import AustrianLawLean.Faelle.Jungjaeger
+import AustrianLawLean.Fragen.Waffen
+import AustrianLawLean.WaffG.Anzahl
+import AustrianLawLean.WaffG.Dokumente
+import AustrianLawLean.WaffG.Kategorien
+import AustrianLawLean.WaffG.Registrierung
+import AustrianLawLean.WaffG.Verlaesslichkeit
