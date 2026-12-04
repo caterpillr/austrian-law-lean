@@ -64,3 +64,12 @@ import AustrianLawLean.ABGB.Miteigentum
 import AustrianLawLean.ABGB.Nachbarrecht
 import AustrianLawLean.Faelle.GeerbtesHaus
 import AustrianLawLean.Fragen.Nachbarn
+import AustrianLawLean.Faelle.FlexCo
+import AustrianLawLean.FlexKapGG.Anteile
+import AustrianLawLean.Fragen.GmbH
+import AustrianLawLean.GmbHG.Gesellschafter
+import AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
+import AustrianLawLean.GmbHG.Gruendung
+import AustrianLawLean.GmbHG.Organe
+import AustrianLawLean.Pruefungen.Gesellschaftsvertrag
+import AustrianLawLean.WiEReG.Eigentuemer

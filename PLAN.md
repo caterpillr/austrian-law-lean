@@ -320,7 +320,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
 
 ### Ring 3 — Juristische Personen: Firmen, die Menschen gehören
 
-- **AP 20 — GmbH & FlexCo gründen und führen:** GmbH-Gesetz (154: Errichtung §§ 3, 4,
+- ~~**AP 20 — GmbH & FlexCo gründen und führen:**~~ Erledigt (`Faelle/FlexCo.lean`, `FlexKapGG/Anteile.lean`, `Fragen/GmbH.lean`, `GmbHG/Gesellschafter.lean`, `GmbHG/GesellschafterGeschaeftsfuehrer.lean`, `GmbHG/Gruendung.lean`, `GmbHG/Organe.lean`, `Pruefungen/Gesellschaftsvertrag.lean`, `WiEReG/Eigentuemer.lean`). Offen: FlexKapGG §§ 13 bis 26 (Stückanteile, eigene Anteile, Optionen, genehmigtes Kapital, Einziehung, Umwandlung), GmbHG Kapitalerhöhung und -herabsetzung, Nachschüsse, Auflösung, §§ 70 ff Haftung, §§ 16, 17 Abberufung; WiEReG §§ 2a, 6, 10 ff und mehrstufige Beteiligungsketten; Kommunalsteuer und Dienstgeberbeitrag bei Gesellschafter-Geschäftsführern; Fassung des WiEReG ab 10. Juli 2027. *Ursprünglicher Plan:* GmbH-Gesetz (154: Errichtung §§ 3, 4,
   Stammkapital und Einlagen §§ 6, 6a, 10, Geschäftsführer §§ 15, 18, 20, Haftung § 25,
   Gesellschafterbeschlüsse §§ 34–36, 39, Abtretung mit Notariatsakt § 76, Kapitalerhaltung § 82),
   Flexible-Kapitalgesellschafts-Gesetz (30: Unternehmenswert-Anteile, Übertragung, Beschlüsse in
