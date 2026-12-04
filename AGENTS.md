@@ -157,6 +157,12 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
 
+* 2026-12-04 (AP 7, Hinweis aus einer Gegenprüfung mit Gemini): `GrEStG/Steuer.lean` hatte
+  „Rechtsprechung: keine eigene“ und nannte den Stufenverbrauch bei Vorerwerben eine „Lesart“. Dabei
+  steht VwGH 21. 4. 2026, Ro 2023/16/0008 im RIS: Er trägt die Rechnung und zeigt zugleich, wo das
+  Modell zu grob ist (Zusammentreffen beider Formen der Zusammenrechnung). Seither verlangt
+  `PAKET.md` für die Kernbestimmung jeder Datei eine Judikatur-Abfrage. Gegenprüfungen durch ein
+  anderes Modell lohnen sich gerade bei Stellen, die ein Agent selbst als „Lesart“ markiert.
 * 2026-12-04 (AP 20): Der `befund` aus der Übergabe muss beim Einpflegen gegen die Sätze geprüft
   werden. In AP 20 hätte eine verkürzte Fassung behauptet, „25,01 % kippt das“. Nach dem Modell gilt
   das steuerlich immer, sozialversicherungsrechtlich aber nur mit Dreiviertelmehrheit im Vertrag.

@@ -33,14 +33,30 @@ Zitate:
   Grundstückswertes gemäß § 6 Abs. 1 Z 2. Dies gilt auch bei teilentgeltlichen Erwerben, insoweit
   keine Gegenleistung zu erbringen ist; insoweit eine Gegenleistung zu erbringen ist, gilt Z 3.
   Folgende Erwerbsvorgänge eines Erwerbers innerhalb der letzten fünf Jahre sind durch
-  Zusammenrechnung als Vorerwerbe für die Ermittlung des Steuersatzes zu berücksichtigen.“
+  Zusammenrechnung als Vorerwerbe für die Ermittlung des Steuersatzes zu berücksichtigen.“ und
+  weiter: „Erwerbe von derselben Person an den Erwerber (vertikale Zusammenrechnung) sowie Erwerbe
+  einer wirtschaftlichen Einheit oder Teile einer wirtschaftlichen Einheit – durch zwei oder mehrere
+  Erwerbsvorgänge – durch den Erwerber (horizontale Zusammenrechnung), jeweils soweit die Steuer
+  nach dieser Litera berechnet wurde. Dabei sind frühere Erwerbe mit ihrem früheren Wert anzusetzen.“
 * **§ 7 Abs 1 Z 3 GrEStG:** „In allen übrigen Fällen beträgt die Steuer 3,5%.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+VwGH 21. 4. 2026, Ro 2023/16/0008 (Rechtssätze ECLI:AT:VWGH:2026:RO2023160008.J01 bis J09, RIS):
+* **J01, Zweck:** Die Zusammenrechnung soll verhindern, dass ein Erwerb auf mehrere Erwerbsvorgänge
+  aufgeteilt wird, „indem innerhalb des definierten Zeitraums von fünf Jahren
+  (Zusammenrechnungszeitraum) der Stufentarif nur einmal zur Anwendung kommt, wenn von derselben
+  Person mehrfach erworben wird oder ein Grundstück (eine wirtschaftliche Einheit) sukzessive
+  erworben wird.“ Das trägt die Rechnung des Modells: Der neue Erwerb setzt im Stufentarif dort an,
+  wo die Vorerwerbe aufgehört haben (`aufteilen_lohnt_nicht`, `ohne_zusammenrechnung_lohnt_aufteilen`).
+* **J05:** Die Zusammenrechnung gilt auch für gleichzeitige Erwerbe.
+* **J07 und J09, Zusammentreffen beider Formen:** Werden etwa Hälfteanteile von zwei Personen
+  erworben, kommt der Stufentarif für das Grundstück nur einmal zur Anwendung; die Stufen sind „im
+  Verhältnis des als Bemessungsgrundlage heranzuziehenden Werts (Grundstückswert) der erworbenen
+  Grundstücksanteile“ aufzuteilen, und bei jedem Erwerb zählen nur Vorerwerbe von der jeweiligen
+  Person. Das bildet das Modell nicht ab (siehe unten). J08 betrifft die Fassung vor dem AbgÄG 2023.
 
 ## Befunde
 
@@ -61,9 +77,11 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 **Annahmen:** Alle Beträge in Cent, der Prozentsatz wird ganzzahlig gerechnet (Rest wird
 abgerundet; Beispiele gehen ohne Rest auf). Die Zusammenrechnung der Vorerwerbe ist im Modell
-ein Parameter (die Summe der früheren Werte), und der Steuersatz richtet sich nach der Stufe, in
-der der neue Erwerb beginnt, also hinter den Vorerwerben (Lesart: der Gesetzestext nennt die
-Zusammenrechnung „für die Ermittlung des Steuersatzes“). Der Grundstückswert nach § 6 Abs 4
+ein Parameter (die Summe der früheren Werte, soweit nach lit a besteuert, mit dem früheren Wert),
+und der neue Erwerb beginnt im Stufentarif hinter den Vorerwerben (Stufenverbrauch, gedeckt durch
+VwGH Ro 2023/16/0008 J01 und J03). Der eine Parameter passt nur, wenn alle Vorerwerbe derselben
+Zusammenrechnung angehören (alle von derselben Person oder Teile derselben wirtschaftlichen
+Einheit). Der Grundstückswert nach § 6 Abs 4
 (hochgerechneter Bodenwert, Gebäudewert oder Immobilienpreisspiegel) ist ein Parameter. Bei
 teilentgeltlichem Erwerb wird der unentgeltliche Teil als Grundstückswert minus Gegenleistung
 angesetzt (Lesart des Satzes „insoweit keine Gegenleistung zu erbringen ist“).
@@ -75,7 +93,11 @@ Betriebsübergabe (§ 3 Abs 1 Z 2 mit Freibetrag 900 000 Euro), Umgründungen un
 (§ 1 Abs 2 und 3, § 4 Abs 4, § 7 Abs 1 Z 2 lit b und c), Stiftungen (§ 7 Abs 2), Tausch (§ 4 Abs 5),
 die übrigen Befreiungen des § 3, die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
 (§ 6), Steuerschuld und Steuerschuldner (§§ 8, 9), Selbstberechnung und Fälligkeit, nicht zu
-ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d).
+ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d). Bei der Zusammenrechnung: welche Erwerbe in den
+Parameter `vorerwerbe` gehören (Fünfjahresfrist ab Entstehen der Steuerschuld, früherer Wert, nur der
+nach lit a besteuerte Teil eines teilentgeltlichen Vorerwerbs), die vom Steuerschuldner bekannt
+zu gebende Reihenfolge gleichzeitiger Erwerbe und das Zusammentreffen vertikaler und horizontaler
+Zusammenrechnung mit der Aufteilung der Stufen nach Grundstückswerten (VwGH Ro 2023/16/0008 J09).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -239,6 +261,23 @@ theorem beispiel_schenkung_tochter :
     steuer { s with vorerwerbe := 25000000 } = 1175000 ∧
     steuer { s with gegenleistung := 40000000, verhaeltnis := .sonstige } = 1400000 ∧
     steuer { s with gegenleistung := 40000000 } = 425000 := by
+  decide
+
+/-- Befund (VwGH Ro 2023/16/0008 J01): Mit Zusammenrechnung lohnt es sich nicht, einen Erwerb auf
+    zwei Erwerbsvorgänge aufzuteilen; die Steuer ist nie niedriger als für den Erwerb in einem
+    Stück (bis auf die Rundung nach unten, die nur zu Lasten der Aufteilung wirkt). -/
+theorem aufteilen_lohnt_nicht (a b : Nat) :
+    stufenSteuer 0 a + stufenSteuer a b ≤ stufenSteuer 0 (a + b) := by
+  simp only [stufenSteuer, stufenBetrag]
+  omega
+
+/-- Gegenprobe: Ohne Zusammenrechnung würde die Aufteilung sparen. Zwei Hälften zu je 200 000 Euro
+    kosten je 1 000 Euro, zusammen 2 000 Euro, ein Erwerb von 400 000 Euro in einem Stück aber
+    4 250 Euro. Genau das soll die Zusammenrechnung verhindern. -/
+theorem ohne_zusammenrechnung_lohnt_aufteilen :
+    stufenSteuer 0 20000000 + stufenSteuer 0 20000000 = 200000 ∧
+    stufenSteuer 0 40000000 = 425000 ∧
+    stufenSteuer 0 20000000 + stufenSteuer 20000000 20000000 = 425000 := by
   decide
 
 /-- Nicht-Leerheit, Freigrenze, Teilentgelt und Steuerbarkeit: Ein Grundstück im Wert von

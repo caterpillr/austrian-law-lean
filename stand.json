@@ -3914,6 +3914,14 @@
         "AustrianLawLean/GBG/Eintragung.lean",
         "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GrEStG 1987 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ]
     }
   ],
   "abdeckung": [

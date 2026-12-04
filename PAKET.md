@@ -39,6 +39,9 @@ die Fragen.
      (`NOR…`) jeder zitierten Bestimmung. Lange Bestimmungen dürfen mit „[…]“ gekürzt werden.
    * `## Rechtsprechung` (falls vorhanden): RS-Nummer oder ECLI, nur was im Wortlaut steht; alles
      Weitergehende als **Analogie**, **Lehre** oder **Anwendung** kennzeichnen.
+     Für die Kernbestimmung jeder Datei (die, an der die Befunde hängen) einmal `ris.py judikatur`
+     beim zuständigen Gericht abfragen (Steuer, Sozialversicherung, Verwaltung: `Vwgh`; Zivilrecht:
+     `Justiz`). „Keine Rechtsprechung“ nur nach dieser Abfrage, mit Angabe, was abgefragt wurde.
    * `## Befunde`: was die Formalisierung zeigt (mit Satznamen in Backticks).
    * `## Nicht modelliert`: ehrliche Liste.
    * Letzte Zeile des Kopfs: `Keine Rechtsauskunft. Siehe README.`
