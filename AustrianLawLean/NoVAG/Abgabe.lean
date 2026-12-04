@@ -1,0 +1,284 @@
+import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.UStG.Steuersatz
+
+/-!
+# NoVA: Vorgänge, Schuldner, Befreiungen und Vergütung (§§ 1 bis 5, § 6 Abs 9 NoVAG)
+
+Fassung: RIS, geltende Fassung vom 5. Dezember 2026, CC BY 4.0. NoVAG § 1 (`NOR40273764`), § 3 (`NOR40273766`; ab 1. Jänner 2027 `NOR40281985`, BGBl. I Nr. 104/2026), § 4
+(`NOR40273767`), § 5 (`NOR40273768`), § 6 (`NOR40279854`).
+
+Zitate:
+* **§ 1 Z 1 NoVAG:** „Der Normverbrauchsabgabe unterliegen die folgenden Vorgänge: 1. Die Lieferung
+  von bisher im Inland nicht zum Verkehr zugelassenen Kraftfahrzeugen, die ein Unternehmer (§ 2
+  UStG 1994) im Inland gegen Entgelt im Rahmen seines Unternehmens ausführt, ausgenommen die
+  Lieferung an einen anderen Unternehmer zur gewerblichen Weiterveräußerung. 2. Der
+  innergemeinschaftliche Erwerb (Art. 1 UStG 1994) von Kraftfahrzeugen, ausgenommen der Erwerb
+  durch Unternehmer zur gewerblichen Weiterveräußerung. 3. a) Die erstmalige Zulassung von
+  Kraftfahrzeugen zum Verkehr im Inland, sofern die Steuerpflicht nicht bereits nach Z 1 oder Z 2
+  eingetreten ist […]“
+* **§ 3 Abs 1 Z 1 und Z 2 Satz 1 NoVAG:** „Von der Normverbrauchsabgabe sind befreit 1. Vorgänge in
+  Bezug auf Kraftfahrzeuge, die auf Grund ihres Antriebes (insbesondere Elektro oder Wasserstoff)
+  einen CO2-Emissionswert von 0 g/km aufweisen. 2. Vorführkraftfahrzeuge von Fahrzeughändlern sowie
+  Kraftfahrzeuge, die auf den Fahrzeughändler zugelassen und nicht auf öffentlichen Straßen
+  verwendet werden (sogenannte „Tageszulassung“), wenn die Zulassung nicht länger als drei Monate
+  dauert.“
+* **§ 3 Abs 2 Z 2 Satz 1 NoVAG:** „Von der Normverbrauchsabgabe sind unter der Voraussetzung der
+  Bekanntgabe der Fahrzeugidentifizierungsnummer und der Sperre des Fahrzeuges in der
+  Genehmigungsdatenbank nach § 30a Kraftfahrgesetz 1967 befreit: […] 2. Vorgänge in Bezug auf
+  Kraftfahrzeuge, die von Menschen mit Behinderung zur persönlichen Fortbewegung verwendet werden,
+  sofern bescheinigt wird, dass der Mensch mit Behinderung für das Kraftfahrzeug die
+  Steuerbefreiung gemäß § 4 Abs. 3 Z 9 Versicherungssteuergesetz 1953, BGBl. Nr. 133/1953, in der
+  jeweils geltenden Fassung, in Anspruch nimmt.“
+* **§ 3 Abs 3 Satz 1 NoVAG:** „Vorgänge in Bezug auf folgende Kraftfahrzeuge sind von der
+  Normverbrauchsabgabe im Wege der Vergütung (§ 12) befreit, wenn die vorwiegende Verwendung (mehr
+  als 80%) für den begünstigten Zweck nachgewiesen wird: 1. Begleitfahrzeuge für Sondertransporte 2.
+  Fahrschulkraftfahrzeuge 3. Miet-, Taxi- und Gästewagen […]“
+* **§ 4 NoVAG:** „Abgabenschuldner ist 1. in den Fällen der Lieferung (§ 1 Z 1 und 4 lit. a), des
+  Eigenverbrauchs und der Nutzungsänderung (§ 1 Z 4 lit. b und c) der Unternehmer, der die Lieferung
+  ausführt oder einen der sonstigen Tatbestände des § 1 Z 4 lit. b und c setzt, 1a. im Falle des
+  innergemeinschaftlichen Erwerbes der Erwerber, 2. im Falle der erstmaligen Zulassung (§ 1 Z 3)
+  derjenige, für den das Kraftfahrzeug zugelassen wird. Wird das Kraftfahrzeug für mehrere
+  Personen zugelassen, so sind diese Gesamtschuldner (§ 6 Abs. 1 BAO) […]“
+* **§ 5 NoVAG:** „(1) Die Abgabe ist in den Fällen der Lieferung (§ 1 Z 1 und 4 lit. a) und in den
+  Fällen des innergemeinschaftlichen Erwerbes (§ 1 Z 2) nach dem Entgelt im Sinne des § 4 UStG 1994
+  zu bemessen. (2) Die Abgabe ist in allen anderen Fällen (§ 1 Z 3 und 4 lit. b und c) nach dem ohne
+  Umsatzsteuerkomponente ermittelten gemeinen Wert des Kraftfahrzeuges zu bemessen. […] (3) Die
+  Normverbrauchsabgabe gehört nicht zur Bemessungsgrundlage.“
+* **§ 6 Abs 9 NoVAG:** „Wird für ein Fahrzeug nach der Lieferung durch den Fahrzeughändler oder der
+  erstmaligen Zulassung beim unmittelbar folgenden umsatzsteuerpflichtigen Rechtsgeschäft über das
+  Kraftfahrzeug die Normverbrauchsabgabe für die Berechnung des Entgelts einbezogen, dann ist dem
+  Erwerber des Fahrzeuges ein Betrag von 16,67% der Normverbrauchsabgabe zu vergüten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "NoVAG 1991 §6" --gericht Vwgh` (14 Treffer, zehn gesichtet). Zu § 6 Abs 9
+(bis BGBl. I Nr. 26/2025: Abs 7) steht im Wortlaut der Rechtssätze zu VwGH Ro 2024/15/0031
+(18. Dezember 2025; `ECLI:AT:VWGH:2025:RO2024150031.J01` bis `.J11`, gleich VwGH Ro 2025/15/0026 vom
+20. Mai 2026): „Bei der Lieferung von Neufahrzeugen werden NoVA und Umsatzsteuer nebeneinander auf
+Basis des Nettoentgeltes bemessen.“ (`ECLI:AT:VWGH:2025:RO2024150031.J02`); „Erwerber ist daher
+jemand, der die Verfügungsmacht über ein Fahrzeug erlangt.“ (`ECLI:AT:VWGH:2025:RO2024150031.J01`);
+nach `.J10` hatte der Gesetzgeber nicht den Leasingnehmer als Erwerber vor Augen (Wortlaut: „spricht
+dafür“). Das Modell übernimmt den ersten Satz (NoVA ist nicht Teil der Umsatzsteuer-Bemessung bei der
+Lieferung des Händlers, `nova_nicht_in_ust`); der Erwerberbegriff ist als Eingabe `erwerberIstBerechtigt`
+modelliert (Anwendung: der Aufrufer entscheidet, ob der Erwerber die Verfügungsmacht erlangt hat).
+
+## Befunde
+
+* **Elektro ist nie steuerpflichtig (`elektro_nie_steuerpflichtig`):** Ein Fahrzeug mit CO2-Wert 0 g/km
+  ist nach § 3 Abs 1 Z 1 befreit, ganz gleich, welche Befreiungen sonst vorliegen oder welches Jahr
+  gilt. Umgekehrt (`steuerpflichtig_nur_mit_co2`) ist jedes steuerpflichtige Fahrzeug mit einem
+  CO2-Wert über null oder ohne CO2-Wert zu besteuern.
+* **Die Vergütung ist weniger als ein Fünftel (`verguetung_unter_einem_fuenftel`):** 16,67 % der NoVA
+  an den Erwerber; sie gleicht die Einbeziehung der NoVA in die Bemessung des Entgelts aus
+  (Zweck laut Rechtssatz `.J03`: „es wirtschaftlich zu keiner Mehrbelastung des Abnehmers kommt“).
+* **Bei der Lieferung des Händlers bemisst sich die Umsatzsteuer vom Nettoentgelt ohne NoVA
+  (`nova_nicht_in_ust`)** (§ 5 Abs 3; VwGH Ro 2024/15/0031 `.J02`).
+
+**Annahme:** Welches Entgelt die Bemessungsgrundlage ist, steht als Eingabe in `Fahrzeug`
+(Cent, ohne NoVA und ohne Umsatzsteuer).
+
+## Nicht modelliert
+
+* § 1 Z 3 lit b und Z 4 (Weiterlieferung befreit gewesener Fahrzeuge, Eigenverbrauch, Wegfall der
+  Befreiung), § 3 Abs 2 Z 1 und 3, Abs 4 (Ausfuhr, Einsatzfahrzeuge, Diplomaten), das Verfahren der
+  Bescheinigung (zwei Wochen, ab 1. Jänner 2027 teils drei Monate) und die Fassung ab 1. Jänner 2027
+  (`NOR40281985`), §§ 7 bis 16 (Entstehen der Steuerschuld, Fälligkeit, Vergütung nach §§ 12 ff,
+  Leasing nach Anlage 1), § 4 Gesamtschuld bei mehreren Zulassungsbesitzern.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.NoVAG.Abgabe
+
+open AustrianLawLean.NoVAG.Tarif
+
+/-- Die steuerbaren Vorgänge nach § 1 Z 1 bis 3. -/
+inductive Vorgang where
+  /-- § 1 Z 1: Lieferung eines bisher im Inland nicht zugelassenen Fahrzeugs durch einen
+      Unternehmer. -/
+  | lieferung
+  /-- § 1 Z 2: innergemeinschaftlicher Erwerb. -/
+  | innergemeinschaftlicherErwerb
+  /-- § 1 Z 3 lit a: erstmalige Zulassung im Inland. -/
+  | erstzulassung
+  /-- § 1 Z 3 lit b: Verwendung im Inland, wenn das Fahrzeug zuzulassen wäre. -/
+  | verwendung
+  deriving DecidableEq, Repr
+
+/-- Wer die NoVA schuldet (§ 4). -/
+inductive Schuldner where
+  /-- § 4 Z 1: der Unternehmer, der liefert. -/
+  | unternehmer
+  /-- § 4 Z 1a: der Erwerber beim innergemeinschaftlichen Erwerb. -/
+  | erwerber
+  /-- § 4 Z 2: derjenige, für den das Fahrzeug zugelassen wird. -/
+  | zulassungsbesitzer
+  /-- § 4 Z 3: Zulassungsbesitzer und Verwender als Gesamtschuldner. -/
+  | zulassungsbesitzerUndVerwender
+  deriving DecidableEq, Repr
+
+/-- § 4: der Abgabenschuldner je Vorgang. -/
+def schuldner : Vorgang → Schuldner
+  | .lieferung => .unternehmer
+  | .innergemeinschaftlicherErwerb => .erwerber
+  | .erstzulassung => .zulassungsbesitzer
+  | .verwendung => .zulassungsbesitzerUndVerwender
+
+/-- Die Art der Bemessungsgrundlage (§ 5 Abs 1 und 2). -/
+inductive Bemessung where
+  /-- § 5 Abs 1: Entgelt im Sinne des § 4 UStG 1994. -/
+  | entgelt
+  /-- § 5 Abs 2: gemeiner Wert ohne Umsatzsteuerkomponente. -/
+  | gemeinerWert
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 und 2: das Entgelt bei Lieferung und innergemeinschaftlichem Erwerb, sonst der
+    gemeine Wert. -/
+def bemessung : Vorgang → Bemessung
+  | .lieferung => .entgelt
+  | .innergemeinschaftlicherErwerb => .entgelt
+  | .erstzulassung => .gemeinerWert
+  | .verwendung => .gemeinerWert
+
+/-- Die Befreiungsgründe dieses Moduls. -/
+inductive Befreiungsgrund where
+  /-- § 3 Abs 1 Z 1: CO2-Emissionswert 0 g/km (Elektro, Wasserstoff). -/
+  | co2Null
+  /-- § 3 Abs 1 Z 2: Vorführ- oder Tageszulassung bis drei Monate. -/
+  | tageszulassung
+  /-- § 3 Abs 2 Z 2: Fahrzeug eines Menschen mit Behinderung (Bescheinigung vorgelegt). -/
+  | behinderung
+  deriving DecidableEq, Repr
+
+/-- Der Sachverhalt neben den Fahrzeugdaten. -/
+structure Sachverhalt where
+  /-- § 3 Abs 1 Z 2: Dauer der Tageszulassung in Monaten (`none`: keine Tageszulassung). -/
+  tageszulassungMonate : Option Nat := none
+  /-- § 3 Abs 2 Z 2: Bescheinigung über die Befreiung nach § 4 Abs 3 Z 9 VersStG rechtzeitig
+      vorgelegt. -/
+  behindertenBescheinigung : Bool := false
+  /-- § 3 Abs 3: Anteil der Verwendung für den begünstigten Zweck in Prozent (`none`: kein
+      begünstigter Zweck nach Z 1 bis 8). -/
+  beguenstigteVerwendungProzent : Option Nat := none
+  deriving DecidableEq, Repr
+
+/-- Der Ausgang der Prüfung. -/
+inductive Ergebnis where
+  /-- Die Abgabe ist in Cent zu entrichten. -/
+  | steuerpflichtig (cent : Nat)
+  /-- Befreit nach § 3 Abs 1 oder 2: es fällt keine NoVA an. -/
+  | befreit (grund : Befreiungsgrund)
+  /-- § 3 Abs 3: befreit im Wege der Vergütung (§ 12): der Betrag in Cent ist zunächst
+      zu entrichten und wird danach vergütet. -/
+  | befreitImWegeDerVerguetung (cent : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 1 Z 2: die Tageszulassung dauert nicht länger als drei Monate. -/
+def tageszulassungBefreit : Option Nat → Bool
+  | some m => decide (m ≤ 3)
+  | none => false
+
+/-- § 3 Abs 3: vorwiegende Verwendung („mehr als 80%“) für den begünstigten Zweck. -/
+def vorwiegendBeguenstigt : Option Nat → Bool
+  | some p => decide (80 < p)
+  | none => false
+
+/-- § 3 Abs 1 Z 1, Abs 1 Z 2, Abs 2 Z 2 und Abs 3, dann § 6: die Prüfung in der Reihenfolge des
+    Gesetzes. Die Steuer rechnet `Tarif.steuer` für das Jahr der Werte. -/
+def ergebnis (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt) : Ergebnis :=
+  if f.co2 = some 0 then .befreit .co2Null
+  else if tageszulassungBefreit s.tageszulassungMonate then .befreit .tageszulassung
+  else if s.behindertenBescheinigung then .befreit .behinderung
+  else if vorwiegendBeguenstigt s.beguenstigteVerwendungProzent then
+    .befreitImWegeDerVerguetung (Tarif.steuer jahr f)
+  else .steuerpflichtig (Tarif.steuer jahr f)
+
+/-- § 6 Abs 9: Vergütung an den Erwerber in Cent: 16,67 % der NoVA (abgerundet auf ganze Cent,
+    Annahme). -/
+def verguetung (nova : Nat) : Nat := nova * 1667 / 10000
+
+/-- Die Vergütung, wenn der Erwerber die Verfügungsmacht erlangt hat (VwGH Ro 2024/15/0031) und
+    die NoVA beim unmittelbar folgenden umsatzsteuerpflichtigen Rechtsgeschäft einbezogen wurde. -/
+def verguetungAnErwerber (erwerberIstBerechtigt noVAEinbezogen : Bool) (nova : Nat) : Nat :=
+  if erwerberIstBerechtigt && noVAEinbezogen then verguetung nova else 0
+
+/-- § 5 Abs 3 mit VwGH Ro 2024/15/0031: Bei der Lieferung eines Neufahrzeugs bemessen sich NoVA und
+    Umsatzsteuer nebeneinander vom Nettoentgelt: Brutto = Entgelt + Umsatzsteuer vom Entgelt (nach
+    `UStG.Steuersatz`) + NoVA. -/
+def bruttoPreis (s : UStG.Steuersatz.Satz) (entgelt nova : Nat) : Nat :=
+  UStG.Steuersatz.brutto s entgelt + nova
+
+/-! ## Beispiele (alle Ausgänge) -/
+
+/-- Ein Benziner (133 g/km, Bemessungsgrundlage 30 000 Euro) ist steuerpflichtig: 2 050 Euro. -/
+example : ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 } {}
+    = .steuerpflichtig 205000 := by decide
+
+/-- Ein Elektroauto ist befreit; die Tageszulassung bis drei Monate ebenfalls, über drei Monate
+    nicht; der Behinderten-Pkw ebenfalls; das Taxi (über 80 % Verwendung) wird im Wege der
+    Vergütung befreit, bei 80 % genau nicht. -/
+example :
+    ergebnis 2026 { klasse := .pkw, co2 := some 0, bemessungsgrundlage := 4000000 } {}
+      = .befreit .co2Null ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { tageszulassungMonate := some 3 } = .befreit .tageszulassung ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { tageszulassungMonate := some 4 } = .steuerpflichtig 205000 ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { behindertenBescheinigung := true } = .befreit .behinderung ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { beguenstigteVerwendungProzent := some 81 } = .befreitImWegeDerVerguetung 205000 ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { beguenstigteVerwendungProzent := some 80 } = .steuerpflichtig 205000 := by
+  decide
+
+/-- Schuldner und Bemessung je Vorgang. -/
+example : schuldner .lieferung = .unternehmer ∧ schuldner .innergemeinschaftlicherErwerb = .erwerber ∧
+    schuldner .erstzulassung = .zulassungsbesitzer ∧
+    schuldner .verwendung = .zulassungsbesitzerUndVerwender ∧
+    bemessung .lieferung = .entgelt ∧ bemessung .erstzulassung = .gemeinerWert := by
+  decide
+
+/-- Vergütung: 16,67 % von 2 050 Euro sind 341 Euro 73 Cent; ohne berechtigten Erwerber nichts. -/
+example : verguetung 205000 = 34173 ∧ verguetungAnErwerber true true 205000 = 34173 ∧
+    verguetungAnErwerber false true 205000 = 0 ∧ verguetungAnErwerber true false 205000 = 0 := by
+  decide
+
+/-! ## Sätze -/
+
+/-- Befund: Ein Fahrzeug mit CO2-Wert 0 g/km ist nie steuerpflichtig und nie nur im Wege der
+    Vergütung befreit, es ist nach § 3 Abs 1 Z 1 befreit, in jedem Jahr und bei jedem sonstigen
+    Sachverhalt. -/
+theorem elektro_nie_steuerpflichtig (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt)
+    (h : f.co2 = some 0) : ergebnis jahr f s = .befreit .co2Null := by
+  simp [ergebnis, h]
+
+/-- Befund: Steuerpflichtig oder nur im Wege der Vergütung befreit ist ein Fahrzeug nur, wenn es
+    nicht den CO2-Wert 0 g/km hat. -/
+theorem steuerpflichtig_nur_mit_co2 (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt) (n : Nat)
+    (h : ergebnis jahr f s = .steuerpflichtig n ∨ ergebnis jahr f s = .befreitImWegeDerVerguetung n) :
+    f.co2 ≠ some 0 := by
+  intro hc
+  rw [elektro_nie_steuerpflichtig jahr f s hc] at h
+  rcases h with h | h <;> cases h
+
+/-- Befund: Die Vergütung nach § 6 Abs 9 beträgt weniger als ein Fünftel der NoVA (der Umsatzsteuer
+    von 20 % auf die einbezogene NoVA wird nicht in voller Höhe, sondern nur zu 16,67 % der NoVA
+    erstattet; die Differenz zu 20 % bleibt als Belastung, Anwendung der Erwägung `.J10`). -/
+theorem verguetung_unter_einem_fuenftel (nova : Nat) : 5 * verguetung nova ≤ nova := by
+  unfold verguetung
+  omega
+
+/-- Befund: Die Umsatzsteuer der Lieferung wird nicht von der NoVA berechnet: Steigt die NoVA um
+    einen Betrag, steigt der Bruttopreis um genau diesen Betrag. -/
+theorem nova_nicht_in_ust (s : UStG.Steuersatz.Satz) (entgelt n m : Nat) :
+    bruttoPreis s entgelt (n + m) = bruttoPreis s entgelt n + m := by
+  unfold bruttoPreis
+  omega
+
+/-- Beispiel: Entgelt 30 000 Euro, Umsatzsteuer 20 %, NoVA 2 050 Euro: 38 050 Euro. -/
+example : bruttoPreis .normal 3000000 205000 = 3805000 := by decide
+
+end AustrianLawLean.NoVAG.Abgabe

@@ -410,3 +410,9 @@ import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
+import AustrianLawLean.Faelle.Autokauf
+import AustrianLawLean.Fragen.AutoAbgaben
+import AustrianLawLean.NoVAG.Abgabe
+import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.VersStG.Motorbezogen
+import AustrianLawLean.WrParkG.Parkometer

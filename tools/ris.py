@@ -464,6 +464,9 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "Parkometergesetz 2006": ["parkometergesetz"],
+    "VersStG 1953": ["versicherungssteuergesetz"],
+    "NoVAG 1991": ["normverbrauchsabgabegesetz", "novag"],
     "TKG 2021": ["telekommunikationsgesetz", "tkg"],
     "HeizKG": ["heiz- und kältekostenabrechnungsgesetz", "heizkostenabrechnungsgesetz", "heizkg"],
     "TNRSG": ["tabak- und nichtraucherinnen- bzw. nichtraucherschutzgesetz", "tnrsg"],

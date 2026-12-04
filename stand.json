@@ -13092,6 +13092,183 @@
         "AustrianLawLean/TKG/Entgelt.lean"
       ],
       "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273764",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "nur Z 1 bis Z 3 lit a zitiert"
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40273765",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Tarif.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 und 3 zitiert"
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40273766",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und 2, Abs 2 Z 2, Abs 3 zitiert; ab 1. Jänner 2027 neue Fassung (BGBl. I Nr. 104/2026)",
+      "bekannt": [
+        "NOR40281985"
+      ]
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40273767",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ]
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273768",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ]
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279854",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Tarif.lean",
+        "AustrianLawLean/NoVAG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40268815",
+      "dateien": [
+        "AustrianLawLean/VersStG/Motorbezogen.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "nur Abs 3 Z 4 bis 9 zitiert; ab 1. Jänner 2028 neue Fassung",
+      "bekannt": [
+        "NOR40280862"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268817",
+      "dateien": [
+        "AustrianLawLean/VersStG/Motorbezogen.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "Abs 1 Z 2 und Z 3 lit a, Abs 3, 5, 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
+      "bekannt": [
+        "NOR40273612"
+      ]
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017545",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "nur Abs 1a zitiert"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002577",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ]
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40018079",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "Fassung ab 1. Juli 2026"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40018080",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Parkometergesetz 2006",
+      "gesetzesnummer": "20000136",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LWI40017549",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "nur Abs 7 Satz 1 zitiert"
+    },
+    {
+      "kurz": "W-ANOP",
+      "gesetzesnummer": "20000731",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017767",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
+      ],
+      "notiz": "Anlage (Tatbestände und Beträge) im RIS nur als PDF"
     }
   ],
   "judikatur": [
@@ -15173,6 +15350,31 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TKG/Wechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NoVAG 1991 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoVAG/Tarif.lean",
+        "AustrianLawLean/NoVAG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ParkometerG Wr 2006 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrParkG/Parkometer.lean"
       ]
     }
   ],
