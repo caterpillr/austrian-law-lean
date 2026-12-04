@@ -1,0 +1,231 @@
+/-!
+# Verbot der Tierquälerei und Strafen (§§ 5, 38 TSchG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. TSchG § 5 (`NOR40263353`), § 38 (`NOR40263338`).
+
+Zitate:
+* **§ 5 Abs 1 TSchG:** „Es ist verboten, einem Tier ungerechtfertigt Schmerzen, Leiden oder Schäden
+  zuzufügen oder es in schwere Angst zu versetzen.“
+* **§ 5 Abs 2 TSchG** (Auszug): „Gegen Abs. 1 verstößt insbesondere, wer“ […] „a) Stachelhalsbänder,
+  Korallenhalsbänder oder elektrisierende oder chemische Dressurgeräte verwendet“ […] „13. die
+  Unterbringung, Ernährung und Betreuung eines von ihm gehaltenen Tieres in einer Weise vernachlässigt
+  oder gestaltet, dass für das Tier Schmerzen, Leiden oder Schäden verbunden sind oder es in schwere
+  Angst versetzt wird; 14. ein Heim- oder Haustier oder ein gehaltenes nicht heimisches Wildtier
+  aussetzt oder verlässt, um sich seiner zu entledigen“.
+* **§ 5 Abs 3 Z 1 TSchG:** „Nicht gegen Abs. 1 verstoßen 1. Maßnahmen, die auf Grund einer
+  veterinärmedizinischen Indikation erforderlich sind oder sonst zum Wohl des Tieres vorgenommen
+  werden“ (Z 2 bis 4: veterinärrechtliche oder sicherheitspolizeiliche Vorschriften, Schädlings- und
+  Seuchenbekämpfung, Diensthunde).
+* **§ 38 Abs 1 TSchG:** „Wer gegen die Bestimmungen der in der Anlage genannten unmittelbar anwendbaren
+  Rechtsakte der Europäischen Union oder gegen die Bestimmungen dieses Bundesgesetzes verstößt, indem er
+  1. einem Tier entgegen § 5 Schmerzen, Leiden, Schäden oder schwere Angst zufügt“ […] „begeht eine
+  Verwaltungsübertretung und ist von der Behörde mit einer Geldstrafe bis zu 7 500 Euro, im
+  Wiederholungsfall bis zu 15 000 Euro zu bestrafen.“
+* **§ 38 Abs 2 TSchG:** „In schweren Fällen der Tierquälerei ist eine Strafe von mindestens 2 000 Euro
+  zu verhängen.“
+* **§ 38 Abs 3 TSchG:** „Wer außer in den Fällen der Abs. 1 und 2 gegen §§ 5, 7, 8a, 9, 11 bis 32, 32c,
+  32d, 36 Abs. 2 oder 39 oder gegen auf diese Bestimmungen gegründete Verwaltungsakte“ […] „verstößt,
+  begeht eine Verwaltungsübertretung und ist von der Behörde mit einer Geldstrafe bis zu 3 750 Euro, im
+  Wiederholungsfall bis zu 7 500 Euro zu bestrafen.“
+* **§ 38 Abs 5 und 7 TSchG:** „Der Versuch ist strafbar.“ und „Eine Verwaltungsübertretung liegt nicht
+  vor, wenn eine in Abs. 1 bis 3 bezeichnete Tat den Tatbestand einer in die Zuständigkeit der Gerichte
+  fallenden strafbaren Handlung bildet.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und `"TierschutzG §38"`
+(59 Treffer), jeweils die ersten zehn Rechtssätze.
+* **VwGH Ra 2024/02/0211 (ECLI:AT:VWGH:2025:RA2024020211.L01):** „Der Straftatbestand der
+  Tierquälerei nach § 38 Abs. 1 Z 1 iVm § 5 Abs. 1 TSchG ist dem Tatbild nach ein Erfolgsdelikt.“
+* **VwGH Ra 2025/02/0044 (ECLI:AT:VWGH:2025:RA2025020044.L02):** Der Straftatbestand nach § 38
+  Abs 1 Z 1 iVm § 5 Abs 1 und Abs 2 Z 13 TSchG „ist dem Tatbild nach ein Erfolgsdelikt, weil zur
+  Vernachlässigung des Tieres noch Schmerzen, Leiden, Schäden oder schwere Angst des Tieres hinzukommen
+  müssen“.
+* **VwGH Ra 2024/02/0247 (ECLI:AT:VWGH:2026:RA2024020247.L01):** „Das TSchG stellt explizit auch den
+  Versuch jeder Übertretung des § 5 TSchG unter Strafe (§ 38 Abs. 5 TSchG).“
+* **VwGH Ra 2026/02/0083 (ECLI:AT:VWGH:2026:RA2026020083.L01):** Ob der Tatbestand einer Tierquälerei
+  erfüllt ist, „ist im jeweiligen Einzelfall“ zu beurteilen. Deshalb sind Erfolg und Rechtfertigung
+  Parameter des Modells.
+* **Anwendung (keine Rechtsprechung):** Dass die Regelbeispiele Z 3 lit a (Stachelhalsband) und Z 14
+  (Aussetzen) keinen Erfolg verlangen, liest das Modell aus dem Wortlaut („verstößt insbesondere“); zu
+  diesen beiden Ziffern wurde kein Rechtssatz abgefragt.
+
+## Befunde
+
+* **Erfolgsdelikt (`ohne_erfolg_kein_verstoss`):** Ohne eingetretenen Erfolg (Schmerzen, Leiden, Schäden
+  oder schwere Angst) ist Zufügen oder Vernachlässigen im Modell kein Verstoß gegen § 5 Abs 1 (VwGH);
+  der Versuch ist aber eigens strafbar (`versuch_ist_strafbar`).
+* **Regelbeispiel ohne Erfolg (`stachelhalsband_ohne_erfolg`):** Wer ein Stachelhalsband verwendet,
+  verstößt nach dem Wortlaut auch ohne Erfolg und wird nach § 38 Abs 3 gestraft (bis 3 750 Euro statt
+  bis 7 500 Euro nach Abs 1).
+* **Strafrahmen (`rahmen_geordnet`, `wiederholung_nie_milder`, `schwerer_fall_mindeststrafe`):** Der
+  Rahmen ist nie leer; die Wiederholung hebt die Obergrenze nie. In schweren Fällen (Abs 2) beträgt die
+  Mindeststrafe 2 000 Euro.
+* **Gerichtszuständigkeit (`gerichtlich_keine_verwaltungsstrafe`):** Bildet die Tat zugleich eine
+  gerichtlich strafbare Handlung (etwa § 222 StGB), gibt es keine Verwaltungsübertretung (Abs 7).
+
+**Annahmen:** „ungerechtfertigt“ (`gerechtfertigt`) und „schwerer Fall“ sind Parameter; Beträge in Cent.
+
+## Nicht modelliert
+
+* Die übrigen Regelbeispiele des Abs 2 (Z 1, 2, 4 bis 12, 15 bis 17), Abs 4 (Besitzverbot) und die
+  Tötung (§ 6).
+* Ob ein Fall „schwer“ ist (Abs 2, Ermessen), Abs 4 (Dulden), Abs 6 (Ermahnung bei Geringfügigkeit),
+  Tierhalteverbot (§ 39), Verfall, Strafbemessung im Rahmen (§ 19 VStG), Verjährung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.TSchG.Tierquaelerei
+
+/-- Das Verhalten, das geprüft wird. -/
+inductive Verhalten where
+  /-- § 5 Abs 1: Schmerzen, Leiden, Schäden zufügen oder in schwere Angst versetzen. -/
+  | zufuegen
+  /-- § 5 Abs 2 Z 13: Unterbringung, Ernährung und Betreuung vernachlässigen oder falsch gestalten. -/
+  | vernachlaessigen
+  /-- § 5 Abs 2 Z 3 lit a: Stachelhalsband, Korallenhalsband, elektrisierende Dressurgeräte. -/
+  | stachelhalsband
+  /-- § 5 Abs 2 Z 14: Heim- oder Haustier aussetzen oder verlassen, um sich seiner zu entledigen. -/
+  | aussetzen
+  /-- Jedes andere Verhalten (nicht modelliert). -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung nach § 5. `nichtModelliert` heißt nicht „erlaubt“. -/
+inductive Ergebnis where
+  /-- Verstoß gegen § 5 Abs 1. -/
+  | verstoss
+  /-- Strafbarer Versuch (§ 38 Abs 5). -/
+  | versuch
+  /-- Kein Verstoß gegen § 5 im Modell. -/
+  | keinVerstoss
+  /-- Das Modell kennt das Verhalten nicht. -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- Der Sachverhalt. -/
+structure Sachverhalt where
+  /-- Das geprüfte Verhalten. -/
+  verhalten : Verhalten
+  /-- Schmerzen, Leiden, Schäden oder schwere Angst sind eingetreten (Erfolg, § 5 Abs 1). -/
+  erfolg : Bool := false
+  /-- Parameter: Die Beeinträchtigung war gerechtfertigt (also nicht „ungerechtfertigt“, § 5 Abs 1). -/
+  gerechtfertigt : Bool := false
+  /-- § 5 Abs 3 Z 1 bis 4: Eine der dort genannten Maßnahmen liegt vor. -/
+  ausnahmeAbs3 : Bool := false
+  /-- Das Verhalten wurde versucht, der Erfolg blieb aus (§ 38 Abs 5). -/
+  versuch : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1, 2 und 3: Zufügen und Vernachlässigen verlangen den Erfolg und fehlende Rechtfertigung
+    (Erfolgsdelikt, VwGH Ra 2024/02/0211, Ra 2025/02/0044); Stachelhalsband (Z 3 lit a) und Aussetzen
+    (Z 14) verstoßen nach dem Wortlaut „insbesondere“ ohne Erfolgsprüfung; die Maßnahmen des Abs 3
+    verstoßen nie gegen Abs 1. Der Versuch ist strafbar (§ 38 Abs 5). -/
+def pruefen (s : Sachverhalt) : Ergebnis :=
+  if s.ausnahmeAbs3 then .keinVerstoss
+  else match s.verhalten with
+    | .zufuegen | .vernachlaessigen =>
+        if s.erfolg && !s.gerechtfertigt then .verstoss
+        else if s.versuch && !s.gerechtfertigt && !s.erfolg then .versuch
+        else .keinVerstoss
+    | .stachelhalsband => .verstoss
+    | .aussetzen => .verstoss
+    | .sonstiges => .nichtModelliert
+
+/-- Ein Strafrahmen in Cent. -/
+structure Strafrahmen where
+  /-- Mindeststrafe in Cent (0, wenn das Gesetz keine nennt). -/
+  mindest : Nat
+  /-- Höchststrafe in Cent. -/
+  hoechst : Nat
+  deriving DecidableEq, Repr
+
+/-- Die Sanktion. -/
+inductive Sanktion where
+  /-- Keine Verwaltungsstrafe (kein Verstoß). -/
+  | keine
+  /-- Das Modell kennt das Verhalten nicht. -/
+  | nichtModelliert
+  /-- § 38 Abs 7: gerichtlich strafbar, keine Verwaltungsübertretung. -/
+  | gerichtlich
+  /-- Geldstrafe der Verwaltungsbehörde. -/
+  | geldstrafe (r : Strafrahmen)
+  deriving DecidableEq, Repr
+
+/-- Der Rahmen: § 38 Abs 1 (bis 7 500 Euro, Wiederholung bis 15 000 Euro) und Abs 2 (schwerer Fall:
+    mindestens 2 000 Euro), wenn `abs1`; sonst § 38 Abs 3 (bis 3 750 Euro, Wiederholung bis
+    7 500 Euro). Ein Rahmen nach Abs 3 hat keine Mindeststrafe. -/
+def rahmen (abs1 wiederholung schwer : Bool) : Strafrahmen :=
+  if abs1 then
+    { mindest := if schwer then 200000 else 0, hoechst := if wiederholung then 1500000 else 750000 }
+  else
+    { mindest := 0, hoechst := if wiederholung then 750000 else 375000 }
+
+/-- § 38: Bei Verstoß oder Versuch gegen § 5 mit Erfolg (oder Versuch des Zufügens) gilt Abs 1 und 2,
+    sonst Abs 3; gerichtlich strafbare Taten sind keine Verwaltungsübertretung (Abs 7). -/
+def sanktion (s : Sachverhalt) (wiederholung schwer gerichtlichStrafbar : Bool) : Sanktion :=
+  match pruefen s with
+  | .keinVerstoss => .keine
+  | .nichtModelliert => .nichtModelliert
+  | e =>
+      if gerichtlichStrafbar then .gerichtlich
+      else .geldstrafe (rahmen (s.erfolg || decide (e = .versuch)) wiederholung schwer)
+
+/-- Befund: Ohne Erfolg und ohne Versuch ist Zufügen oder Vernachlässigen kein Verstoß (VwGH). -/
+theorem ohne_erfolg_kein_verstoss (v : Verhalten) (g a : Bool)
+    (h : v = .zufuegen ∨ v = .vernachlaessigen) :
+    pruefen { verhalten := v, erfolg := false, gerechtfertigt := g, ausnahmeAbs3 := a,
+              versuch := false } = .keinVerstoss := by
+  rcases h with rfl | rfl <;> cases g <;> cases a <;> decide
+
+/-- Befund: Der Versuch des Zufügens ist strafbar (§ 38 Abs 5), wenn nicht gerechtfertigt. -/
+theorem versuch_ist_strafbar :
+    pruefen { verhalten := .zufuegen, versuch := true } = .versuch ∧
+    pruefen { verhalten := .zufuegen, versuch := true, gerechtfertigt := true } = .keinVerstoss := by
+  decide
+
+/-- Befund: Ein Stachelhalsband verstößt auch ohne Erfolg und fällt unter § 38 Abs 3. -/
+theorem stachelhalsband_ohne_erfolg :
+    pruefen { verhalten := .stachelhalsband } = .verstoss ∧
+    sanktion { verhalten := .stachelhalsband } false false false
+      = .geldstrafe { mindest := 0, hoechst := 375000 } := by
+  decide
+
+/-- Befund: Jeder Rahmen ist geordnet (Mindest ≤ Höchststrafe). -/
+theorem rahmen_geordnet (a w s : Bool) : (rahmen a w s).mindest ≤ (rahmen a w s).hoechst := by
+  cases a <;> cases w <;> cases s <;> decide
+
+/-- Befund: Die Wiederholung macht die Obergrenze nie niedriger. -/
+theorem wiederholung_nie_milder (a s : Bool) :
+    (rahmen a false s).hoechst ≤ (rahmen a true s).hoechst := by
+  cases a <;> cases s <;> decide
+
+/-- Befund: Im schweren Fall der Tierquälerei mit Erfolg (Abs 2) beträgt die Mindeststrafe
+    2 000 Euro; ohne schweren Fall gibt es keine Mindeststrafe. -/
+theorem schwerer_fall_mindeststrafe (w : Bool) :
+    sanktion { verhalten := .zufuegen, erfolg := true } w true false
+      = .geldstrafe (rahmen true w true) ∧
+    (rahmen true w true).mindest = 200000 ∧ (rahmen true w false).mindest = 0 := by
+  cases w <;> decide
+
+/-- Befund: Ist die Tat gerichtlich strafbar, gibt es keine Verwaltungsstrafe (Abs 7). -/
+theorem gerichtlich_keine_verwaltungsstrafe (w sch : Bool) :
+    sanktion { verhalten := .zufuegen, erfolg := true } w sch true = .gerichtlich := by
+  cases w <;> cases sch <;> decide
+
+/-- Beispiele: Jeder Ausgang von `pruefen` und `sanktion` wird erreicht. -/
+example :
+    pruefen { verhalten := .zufuegen, erfolg := true } = .verstoss ∧
+    pruefen { verhalten := .zufuegen, erfolg := true, ausnahmeAbs3 := true } = .keinVerstoss ∧
+    pruefen { verhalten := .aussetzen } = .verstoss ∧
+    pruefen { verhalten := .sonstiges } = .nichtModelliert ∧
+    sanktion { verhalten := .zufuegen } false false false = .keine ∧
+    sanktion { verhalten := .sonstiges } false false false = .nichtModelliert ∧
+    sanktion { verhalten := .zufuegen, erfolg := true } true false false
+      = .geldstrafe { mindest := 0, hoechst := 1500000 } := by
+  decide
+
+end AustrianLawLean.TSchG.Tierquaelerei

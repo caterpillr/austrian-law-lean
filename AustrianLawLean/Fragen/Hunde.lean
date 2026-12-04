@@ -1,0 +1,105 @@
+import AustrianLawLean.Hundehaltung
+import AustrianLawLean.TSchG.Tierquaelerei
+
+/-!
+# Fragen: Hunde und Tierhaltung
+
+Beispielfragen an die Module von AP 38. Die Antworten gelten im Modell (siehe Dateikopf der Module).
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Hunde
+
+/-! ## Leine und Maulkorb in Wien -/
+
+open WrTHG.Leinenpflicht in
+/-- **Frage:** Ich gehe in Wien mit meinem gut erzogenen Mops in einer öffentlich zugänglichen Parkanlage
+    spazieren, ohne Leine und ohne Maulkorb, es ist keine Hundezone. Er hört aufs Wort. Ist das erlaubt?
+    **Antwort:** Nein, in öffentlich zugänglichen Parkanlagen müssen Hunde an der Leine geführt werden
+    (§ 5 Abs 2 Wiener Tierhaltegesetz); dass der Hund gehorcht, ändert daran nichts. An der Leine wäre es in
+    Ordnung, ebenso in einer Hundezone (nach Verordnung des Magistrats, § 6 Abs 1). -/
+theorem frage_wien_park_ohne_leine :
+    verletzt {} { oeffentlicherOrt := true, parkOderLagerwiese := true } ⟨false, false⟩ = [1, 2] ∧
+    verletzt {} { oeffentlicherOrt := true, parkOderLagerwiese := true } ⟨false, true⟩ = [] ∧
+    verletzt {} { oeffentlicherOrt := true, parkOderLagerwiese := true, hundezone := true }
+      ⟨false, false⟩ = [] := by
+  decide
+
+/-! ## Rottweiler in Niederösterreich -/
+
+open NOeHHG.Fuehren in
+/-- **Frage:** Ich wohne in Niederösterreich und gehe mit meinem Rottweiler im Ortsbereich nur an der
+    Leine spazieren, ohne Maulkorb. Reicht das?
+    **Antwort:** Nein, ein Rottweiler steht in der Rassenliste des § 2 Abs 2 NÖ Hundehaltegesetz und muss
+    im Ortsbereich an öffentlichen Orten immer mit Maulkorb und an der Leine geführt werden (§ 8 Abs 4);
+    das ist eine Verwaltungsübertretung (bis 10 000 Euro, § 10 Abs 1 Z 15 mit Abs 2). Ein gewöhnlicher Hund
+    braucht nur Maulkorb oder Leine (Abs 3). -/
+theorem frage_noe_rottweiler_nur_leine :
+    NOeHHG.Gefaehrlichkeit.einstufen [.rottweiler] false false false = .vermutet ∧
+    verletzt { listenhund := true } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [4] ∧
+    verletzt { listenhund := false } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [] ∧
+    hoechst .fuehrenAbs4Oder5 = 1000000 := by
+  decide
+
+/-! ## Wie viele Hunde sind erlaubt? -/
+
+open NOeHHG.Gefaehrlichkeit in
+/-- **Frage:** Wir sind eine Familie in Niederösterreich und haben sieben erwachsene Hunde in einem Haushalt,
+    keine Listenhunde. Ist das erlaubt?
+    **Antwort:** Nein, mehr als fünf Hunde in einem Haushalt sind verboten (§ 5 Abs 1 NÖ Hundehaltegesetz),
+    es sei denn, Sie weisen auf einer ausreichend großen Liegenschaft einen besonderen Bedarf nach (etwa für
+    Wachhunde oder Schlittenhunde) und niemand wird gefährdet oder unzumutbar belästigt (Abs 3 Z 1). Mit
+    fünf Hunden wären Sie im Rahmen. -/
+theorem frage_noe_sieben_hunde :
+    verstossAbs1 (haushalt 7 0) false = true ∧ verstossAbs1 (haushalt 7 0) true = false ∧
+    verstossAbs1 (haushalt 5 0) false = false := by
+  decide
+
+/-! ## Kurs für Hundehalter nach dem Tierschutzgesetz -/
+
+open TSchG.Hundehaltung in
+/-- **Frage:** Ich hole mir am 1. September 2026 meinen ersten Hund, einen Welpen von vier Monaten, und
+    habe noch keinen Kurs gemacht. Geht das so?
+    **Antwort:** Nein, wer die Haltung eines Hundes ab dem 1. Juli 2026 anstrebt, braucht vor der Aufnahme
+    der Haltung einen Kurs im Ausmaß von mindestens vier Unterrichtseinheiten zu je 60 Minuten
+    (§ 13 Abs 4 TSchG). Die zweistündige Praxiseinheit mit dem Hund entfällt bei einem Welpen unter sechs
+    Monaten, wäre er sechs Monate alt, wäre sie innerhalb eines Jahres nachzuweisen. -/
+theorem frage_erster_hund_ohne_kurs :
+    sachkunde 20260901 0 = .nichtErfuellt ∧ sachkunde 20260901 4 = .erfuellt ∧
+    praxiseinheit 20260901 4 20260901 none 0 = .nichtErforderlich ∧
+    praxiseinheit 20260901 6 20260901 none 0 = .erfuellt := by
+  decide
+
+/-! ## Hundeabgabe in Wien -/
+
+open HAG.Hundeabgabe in
+/-- **Frage:** Ich halte in Wien einen hundeführscheinpflichtigen Hund und zahle 2026 die Hundeabgabe. Darf
+    die Abgabe 2027 höher sein?
+    **Antwort:** Ja, die gesetzliche Obergrenze für die Hundeabgabe steigt von 72,67 Euro (bis
+    31. Dezember 2026) auf das Doppelte von 120 Euro, also 240 Euro, ab 1. Jänner 2027, weil der Hund
+    hundeführscheinpflichtig ist (§ 3 Abs 1 Hundeabgabegesetz). Was die Gemeinde tatsächlich festsetzt,
+    steht in ihrer Verordnung und ist hier nicht modelliert. -/
+theorem frage_hundeabgabe_wien_2027 :
+    hoechstbetrag .bis2026 1 true = 7267 ∧ hoechstbetrag .ab2027 1 true = 24000 ∧
+    hoechstbetrag .bis2026 1 true < hoechstbetrag .ab2027 1 true := by
+  decide
+
+/-! ## Tierquälerei -/
+
+open TSchG.Tierquaelerei in
+/-- **Frage:** Darf ich meinem Hund zum Training ein Stachelhalsband anlegen, auch wenn ihm dabei nichts
+    passiert?
+    **Antwort:** Nein, die Verwendung von Stachelhalsbändern verstößt gegen § 5 Abs 2 Z 3 lit a TSchG
+    („insbesondere“ gegen das Verbot der Tierquälerei). Ohne Verletzung droht eine Geldstrafe bis zu
+    3 750 Euro (§ 38 Abs 3 TSchG), bei Verletzung des Tieres bis zu 7 500 Euro (Abs 1), bei einem
+    schweren Fall mindestens 2 000 Euro (Abs 2). -/
+theorem frage_stachelhalsband :
+    pruefen { verhalten := .stachelhalsband } = .verstoss ∧
+    sanktion { verhalten := .stachelhalsband } false false false
+      = .geldstrafe { mindest := 0, hoechst := 375000 } ∧
+    sanktion { verhalten := .stachelhalsband, erfolg := true } false false false
+      = .geldstrafe { mindest := 0, hoechst := 750000 } ∧
+    (rahmen true false true).mindest = 200000 := by
+  decide
+
+end AustrianLawLean.Fragen.Hunde

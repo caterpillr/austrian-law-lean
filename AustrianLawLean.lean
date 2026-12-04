@@ -322,3 +322,14 @@ import AustrianLawLean.WMG.Anrechnung
 import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WWBG.Wohnbeihilfe
+import AustrianLawLean.Faelle.RottweilerImOrtsbereich
+import AustrianLawLean.Fragen.Hunde
+import AustrianLawLean.HAG.Hundeabgabe
+import AustrianLawLean.Hundehaltung
+import AustrianLawLean.NOeHHG.Fuehren
+import AustrianLawLean.NOeHHG.Gefaehrlichkeit
+import AustrianLawLean.TSchG.Hundehaltung
+import AustrianLawLean.TSchG.Tierquaelerei
+import AustrianLawLean.WrTHG.Hundefuehrschein
+import AustrianLawLean.WrTHG.Leinenpflicht
+import AustrianLawLean.WrTHG.Strafen

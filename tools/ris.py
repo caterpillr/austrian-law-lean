@@ -464,6 +464,10 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "NÖ Hundehaltegesetz": ["hundehaltegesetz"],
+    "HAG": ["hundeabgabegesetz"],
+    "Wiener Tierhaltegesetz": ["tierhaltegesetz"],
+    "TSchG": ["tierschutzgesetz", "tschg"],
     "Oö. SOHAG": ["oö. sozialhilfe-ausführungsgesetz", "sozialhilfe-ausführungsgesetz"],
     "WWBG": ["wiener wohnbeihilfegesetz"],
     "WMG": ["wiener mindestsicherungsgesetz"],

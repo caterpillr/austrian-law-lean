@@ -425,7 +425,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Ländern (etwa Wien: WMG; Steiermark oder Oberösterreich: Sozialhilfegesetz), Wohnbeihilfe in Wien
   (WWFSG: zumutbarer Wohnungsaufwand, anrechenbare Fläche). Länderauswahl nach Muster
   `Jugendschutz.lean` (`none`, wo nicht modelliert). *Lieferung:* Fall 2.7.
-- **AP 38 — Tierhaltung & Hunde (TSchG, Landesrecht):** Tierquälerei und Haltungspflichten (§§ 5, 13
+- ~~**AP 38 — Tierhaltung & Hunde (TSchG, Landesrecht):**~~ Erledigt (`Faelle/RottweilerImOrtsbereich.lean`, `Fragen/Hunde.lean`, `HAG/Hundeabgabe.lean`, `Hundehaltung.lean`, `NOeHHG/Fuehren.lean`, `NOeHHG/Gefaehrlichkeit.lean`, `TSchG/Hundehaltung.lean`, `TSchG/Tierquaelerei.lean`, `WrTHG/Hundefuehrschein.lean`, `WrTHG/Leinenpflicht.lean`, `WrTHG/Strafen.lean`). Offen: Weitere sieben Länder (Hundehaltung, Listenhunde); Wiener Hundeführschein-Verordnung (welche Hunde), Hundezonen-Verordnungen, Wiener Hundeabgabe-Verordnung (tatsächliche Beträge) und Valorisierung ab 2027 (§ 3 Abs 2 HAG); NÖ Hundehalte-Sachkundeverordnung und die authentischen Interpretationen; TSchG Verordnung zu § 13 Abs 4 (Ausnahmen, Anerkennung), §§ 6, 7, 39 (Tötung, Eingriffe, Tierhalteverbot), Zuchtkatzen; Auslegung der Verdoppelung der Hundeabgabe für Hunde nach § 5a (je Hund oder für alle, kein Beleg gefunden). *Ursprünglicher Plan:* Tierquälerei und Haltungspflichten (§§ 5, 13
   TSchG), Kennzeichnung und Registrierung von Hunden (§ 24a TSchG), Hundehaltung im Landesrecht
   (Wien: Tierhaltegesetz mit Hundeführschein für Listenhunde, Leinen- und Maulkorbpflicht;
   Niederösterreich: Hundehaltegesetz, auffällige Hunde), Hundeabgabe (Wien). Nicht doppelt:
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
