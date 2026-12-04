@@ -36,10 +36,10 @@ Zitat (§ 42f), Bildnisschutz (§ 78), Offenlegung (MedienG §§ 24, 25), Inform
   (eigentümliche geistige Schöpfung) des 1990 verstorbenen Großvaters gewesen, wäre es bis Ende 2060
   geschützt (§ 60). Ob die Eigentümlichkeit vorliegt, ist ein Parameter: ohne sie bleibt nur
   das Lichtbild nach § 74.
-* **Das Zitat ist zulässig, das bloß illustrierende Foto nicht (`rezension_zitat_wanderfuehrer`):** Der
-  Wanderführer ist veröffentlicht, Lena setzt sich mit ihm auseinander und der Umfang ist durch den
-  Zweck gerechtfertigt (§ 42f Abs 1). Das Foto, das nur der Illustration dient, hat keinen
-  Zitatzweck.
+* **Das Zitat ist zulässig (`rezension_zitat_wanderfuehrer`):** Der Wanderführer ist veröffentlicht,
+  Lena setzt sich mit ihm auseinander und der Umfang ist durch den Zweck gerechtfertigt (§ 42f Abs 1).
+  Der Satz zeigt zusätzlich als Gegenprobe, dass ein Zitat ohne Auseinandersetzung (etwa ein bloß
+  illustrierendes Foto, im Sachverhalt nicht vorkommend) keinen Zitatzweck hätte.
 * **Pauls Foto ist verboten (`pauls_foto`):** Es wird öffentlich gemacht, Paul lebt, hat nicht
   zugestimmt, und seine berechtigten Interessen würden verletzt (§ 78 Abs 1). Wer zugestimmt hat
   (und die Zustimmung deckt den Zweck), kann sich nicht berufen.
@@ -48,13 +48,16 @@ Zitat (§ 42f), Bildnisschutz (§ 78), Offenlegung (MedienG §§ 24, 25), Inform
   im Modell meinungsbildend, sie muss also die volle Offenlegung samt Blattlinie veröffentlichen (§ 25
   Abs 2 bis 4). Wegen der Werbeeinnahmen ist sie auch Diensteanbieterin nach § 3 Z 2 ECG
   (Annahme: Dienst der Informationsgesellschaft, § 3 Z 1 ECG) und schuldet nach § 5 Abs 1 Name, Anschrift
-  und zwei Kommunikationswege, hier fehlen Anschrift und ein weiterer Kommunikationsweg.
+  und zwei Kommunikationswege, hier fehlen Anschrift und ein weiterer Kommunikationsweg; weil Lena eine
+  UID-Nummer hat, fehlt außerdem diese (Z 3), zusammen drei fehlende Angaben.
 * **Gegendarstellung (`karl_gegendarstellung`):** Die Frist von zwei Monaten nach Ablauf des
-  Veröffentlichungstages endet für die Veröffentlichung vom 31. Dezember 2026 am 28. Februar 2027 (der
-  31. fehlt im Februar; § 902 Abs 2 ABGB). Karls Begehren vom 1. März 2027 ist um einen Tag zu spät,
+  Veröffentlichungstages endet für die Veröffentlichung vom 31. Dezember 2026 nach der Annahme des
+  Moduls am 28. Februar 2027 (der 31. fehlt im Februar; § 902 Abs 2 ABGB). Das ist **offen**: Liest
+  man „nach Ablauf des Tages“ als Fristbeginn am 1. Jänner, endet die Frist am 1. März 2027 und das
+  Begehren wäre rechtzeitig (siehe Issue-Entwurf). Karls Begehren vom 1. März 2027 ist um einen Tag zu spät,
   eines vom 28. Februar noch rechtzeitig. Für die Website gilt der Termin des § 13 Abs 1 Z 1: spätestens
-  am fünften Werktag. Der Fall bestätigt, dass Ausschlussgründe des § 11 den Anspruch nie begründen
-  (hier: Verspätung).
+  am fünften Werktag. Der Fall zeigt außerdem, dass ein Ausschlussgrund des § 11 den Anspruch stets
+  ausschließt (`ausschluss_nie_anspruch`; hier: Verspätung).
 
 ## Verwendete Normen
 

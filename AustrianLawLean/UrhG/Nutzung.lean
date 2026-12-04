@@ -65,8 +65,9 @@ Treffer):
   Wer eine offensichtlich rechtswidrig öffentlich zugänglich gemachte Vorlage kopiert, kann sich weder
   auf Abs 1 noch auf Abs 4 berufen (Abs 5 Satz 1). Das Gleiche gilt, wenn die Kopie dazu dient, das Werk
   öffentlich zugänglich zu machen.
-* **Ganzes Buch: privat nur mit Einwilligung, in der Schule schon (`ganzes_buch_privat_vs_schule`):**
-  Das ganze Buch darf nach Abs 8 Z 1 privat nur mit Einwilligung kopiert werden; die Schule darf ein
+* **Ganzes Buch: zum eigenen oder privaten Gebrauch nur mit Einwilligung, in der Schule schon
+  (`ganzes_buch_privat_vs_schule`):** Das ganze Buch darf nach Abs 8 Z 1 (auf Papier, Abs 1, auch bei
+  privatem Gebrauch) nur mit Einwilligung kopiert werden; die Schule darf ein
   ganzes Buch nach Abs 6 in der erforderlichen Anzahl kopieren (Abs 8 ist „unbeschadet des Abs 6“),
   nicht aber Schulbücher (`schulbuch_nie_schulgebrauch`), und auf anderen Trägern als Papier nur
   nicht kommerziell. Das Modell geht dabei vom Wortlaut des Abs 6 aus (Umfang „dadurch gerechtfertigt“
@@ -283,11 +284,14 @@ example :
       = .nurNichtKommerziellAufAnderenTraegern := by
   decide
 
-/-- Ein ganzes Buch: privat auf Papier nur mit Einwilligung (Abs 8 Z 1), in der Schule für die
+/-- Ein ganzes Buch: zum eigenen Gebrauch auf Papier (Abs 1, `seiteAufPapier` mit
+    `gebrauch := .beruflichEigen`, ebenso mit `.privat`) nur mit Einwilligung (Abs 8 Z 1), in der Schule für die
     Klasse nach Abs 6 aber zulässig (Abs 8 gilt „unbeschadet des Abs 6“), sofern es kein
     Schulbuch ist. -/
 theorem ganzes_buch_privat_vs_schule :
     pruefePrivatkopie { seiteAufPapier with ganzesBuchZeitschriftNoten := true }
+      = .nurMitEinwilligungAbs8 ∧
+    pruefePrivatkopie { seiteAufPapier with gebrauch := .privat, ganzesBuchZeitschriftNoten := true }
       = .nurMitEinwilligungAbs8 ∧
     pruefeSchulgebrauch klassensatz = .zulaessigAbs6 ∧
     pruefeSchulgebrauch { klassensatz with fuerSchulgebrauchBestimmt := true }

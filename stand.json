@@ -9291,6 +9291,42 @@
       "kurz": "ZPO",
       "gesetzesnummer": "10001699",
       "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12020258",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40138482",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "222",
+      "dokumentnummer": "NOR40124564",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
       "nummer": "244",
       "dokumentnummer": "NOR40106062",
       "dateien": [
@@ -9442,6 +9478,17 @@
         "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
       "notiz": "Art 1 § 18; Abs 1 und Abs 2 Z 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40177049",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 6; Abs 2 zitiert"
     },
     {
       "kurz": "VersVG",

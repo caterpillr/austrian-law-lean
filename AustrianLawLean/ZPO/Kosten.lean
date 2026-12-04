@@ -41,12 +41,15 @@ Abfrage `ris.py judikatur "ZPO §41" --gericht Justiz` (455 Treffer, die ersten 
 wurden Rechtssätze zum Nebenintervenienten, zur Revisionsbeantwortung und zum auswärtigen Anwalt, etwa:
 * **OGH RS0036203:** „Mehrkosten, welche durch die Bestellung eines nicht am Sitz des Prozessgerichtes
   ansässigen Rechtsanwaltes entstehen, sind nur dann zu ersetzen, wenn die Partei selbst nicht am
-  Gerichtsort wohnt, es sei denn, es liegen besondere Gründe für die Bestellung des auswärtigen
+  Gerichtsort wohnt, es sein denn [sic], es liegen besondere Gründe für die Bestellung des auswärtigen
   Rechtsanwaltes durch die am Gerichtsort wohnhafte Partei vor.“ Das ist ein Fall der Notwendigkeit
   (Parameter `notwendig`), nicht eigens modelliert.
 
-Für die Quotenteilung (§ 43 Abs 1) und das Anerkenntnis (§ 45) wurde keine Rechtsprechung
-abgefragt; das Modell setzt den Wortlaut um.
+Für die Quotenteilung (§ 43 Abs 1) wurde zusätzlich `ris.py judikatur "ZPO §43" --gericht Justiz --text`
+abgefragt: Die gezeigten Rechtssätze (etwa zur Kostengrundentscheidung ohne Ersatzquote und zur
+Bewertung des Obsiegens im Besitzstörungsverfahren) legen weder die Proportional- noch die
+Kompensationsmethode wörtlich fest. Für das Anerkenntnis (§ 45) wurde keine Rechtsprechung abgefragt.
+Das Modell setzt den Wortlaut um; die Methode der Quotenteilung ist **offen** (Issue-Entwurf).
 
 ## Befunde
 
@@ -62,7 +65,12 @@ abgefragt; das Modell setzt den Wortlaut um.
   notwendigen Wechsel nie die Kosten eines Anwalts.
 
 **Annahmen:** Die „verhältnismäßige“ Teilung ist der Anteil Obsiegen zu Streitwert, ganzzahlig
-abgerundet. Ob das Gericht aufhebt oder teilt (§ 43 Abs 1) und ob es § 43 Abs 2 anwendet, sind
+abgerundet; jede Partei erhält den Anteil ihrer Kosten, der ihrem Obsiegen entspricht, und beide
+Ansprüche werden saldiert (`netto`; Quotenmethode mit Saldierung). Die Gegenmeinung, nur die
+überwiegend obsiegende Partei erhalte einen Ersatz, und zwar nur in Höhe der Differenz der Quoten
+(Kompensation), ist nicht belegt und nicht modelliert; beide Methoden stimmen nur bei gleich hohen
+Kosten überein (offen). Die Gerichtsgebühren und die übrigen Kosten nach § 43 Abs 1 Satz 3 werden
+nicht von den anderen Kosten getrennt: `anteil` rechnet alle Kosten gleich. Ob das Gericht aufhebt oder teilt (§ 43 Abs 1) und ob es § 43 Abs 2 anwendet, sind
 Parameter (Ermessen). Der Streitwert ist der Klagebetrag, der Erfolg der zugesprochene Betrag, beides in
 Cent.
 
@@ -70,6 +78,10 @@ Cent.
 
 * Die Notwendigkeit einzelner Kosten (§ 41 Abs 1 Satz 2, Ermessen), Tarife (§ 41 Abs 2, RATG, AHK),
   Nebenintervenienten, Kostenentscheidung bei Vergleich (§ 69 ZPO), Verschulden und Mutwillen (§§ 44, 48).
+* § 43 Abs 2, zweiter Fall (Forderung von Ermessen, Sachverständigen oder Abrechnung abhängig): Das
+  Modell gibt bei `gesamtKosten` stets der überwiegend obsiegenden Partei alle Kosten; nach dem
+  Wortlaut begünstigt der zweite Fall den Gegner, dessen Forderung so ermittelt wurde, unabhängig von
+  der Hälfte (offen, Issue-Entwurf).
 * Die genaue Bestimmung, welche Partei bei § 43 Abs 2 „der Gegner“ ist: das Modell nimmt die
   überwiegend obsiegende Partei an.
 
@@ -119,7 +131,8 @@ def kostenfolge (klagebetrag zugesprochen : Nat) (e : Ermessen) : Kostenfolge :=
 def anteil (kosten obsiegen gesamt : Nat) : Nat := kosten * obsiegen / gesamt
 
 /-- Nettozahlung des Beklagten an den Kläger bei verhältnismäßiger Teilung (§ 43 Abs 1): Anteil der
-    Kosten des Klägers minus Anteil der Kosten des Beklagten, der dem Misserfolg des Klägers entspricht. -/
+    Kosten des Klägers minus Anteil der Kosten des Beklagten, der dem Misserfolg des Klägers entspricht
+    (Quotenmethode mit Saldierung; ob die Praxis stattdessen kompensiert, ist offen, siehe Annahmen). -/
 def netto (kostenKlaeger kostenBeklagter klagebetrag zugesprochen : Nat) : Int :=
   (anteil kostenKlaeger zugesprochen klagebetrag : Int)
     - (anteil kostenBeklagter (klagebetrag - zugesprochen) klagebetrag : Int)

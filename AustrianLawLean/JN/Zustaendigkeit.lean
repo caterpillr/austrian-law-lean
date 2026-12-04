@@ -82,7 +82,10 @@ selbst. Zu § 54 Abs 2 JN:
 * **Einlassung heilt nur mit Anwalt oder Belehrung (`einlassung_ohne_schutz_heilt_nie`):** Wer ohne
   Anwalt oder Notar und ohne protokollierte Belehrung zur Sache verhandelt, begründet damit die
   Zuständigkeit nicht (§ 104 Abs 3).
-* **Gerichtsstandsvereinbarung nur schriftlich und bestimmt (`prorogation_braucht_urkunde`).**
+* **Gerichtsstandsvereinbarung nur urkundlich nachgewiesen und bestimmt (`prorogation_braucht_urkunde`,
+  `prorogation_braucht_bestimmtheit`):** § 104 Abs 1 verlangt, dass die Vereinbarung „urkundlich
+  nachgewiesen“ wird (nicht „schriftlich“), Abs 2 Satz 1 die Beziehung auf einen bestimmten
+  Rechtsstreit oder ein bestimmtes Rechtsverhältnis.
 
 **Annahmen:** Geldbeträge in ganzen Cent; der Streitwert ist der Wert am Tag der Klage (§ 54 Abs 1, hier
 der Parameter). Bezirksgerichte und Gerichtssprengel sind natürliche Zahlen als Kennungen. Der Gerichtshof
@@ -243,6 +246,11 @@ theorem einlassung_ohne_schutz_heilt_nie (e r : Bool) :
 /-- § 104 Abs 1 Satz 2: Ohne Urkunde hat die Gerichtsstandsvereinbarung keine Wirkung. -/
 theorem prorogation_braucht_urkunde (l : Gerichtsstandslage) (a b : Gerichtsart) (x : Bool)
     (h : l.vereinbartUrkundlich = false) : prorogationWirksam l a b x = false := by
+  simp [prorogationWirksam, h]
+
+/-- § 104 Abs 2 Satz 1: Ohne Bestimmtheit hat die Vereinbarung keine rechtliche Wirkung. -/
+theorem prorogation_braucht_bestimmtheit (l : Gerichtsstandslage) (a b : Gerichtsart) (x : Bool)
+    (h : l.vereinbartBestimmt = false) : prorogationWirksam l a b x = false := by
   simp [prorogationWirksam, h]
 
 /-! ## Beispiele (jeder Ausgang) -/

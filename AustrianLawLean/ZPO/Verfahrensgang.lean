@@ -51,6 +51,16 @@ Zitate:
   5 000 Euro, nicht aber insgesamt 30 000 Euro übersteigt und das Berufungsgericht die ordentliche
   Revision nach § 500 Abs. 2 Z 3 für nicht zulässig erklärt hat.“
 
+* **§ 125 Abs 2 ZPO** (`NOR12020258`): „Nach Wochen, Monaten oder Jahren bestimmte Fristen enden mit
+  dem Ablaufe desjenigen Tages der letzten Woche oder des letzten Monates, welcher durch seine Benennung
+  oder Zahl dem Tage entspricht, an welchem die Frist begonnen hat.“
+* **§ 126 Abs 2 ZPO** (`NOR40138482`): „Fällt das Ende einer Frist auf einen Samstag, Sonntag, Feiertag
+  oder Karfreitag, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der
+  Frist anzusehen.“
+* **§ 222 Abs 1 Satz 1 ZPO** (`NOR40124564`): „Zwischen dem 15. Juli und dem 17. August sowie dem
+  24. Dezember und dem 6. Jänner werden die Notfristen im Berufungs- und Revisionsverfahren sowie im
+  Rekurs- und Revisionsrekursverfahren gehemmt.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -68,13 +78,21 @@ abgefragt). Ergebnis zu § 501:
 
 * **5 000 Euro sind die Schwelle der absoluten Anwaltspflicht vor dem Bezirksgericht
   (`anwaltspflicht_grenze`):** Bei 5 000,00 Euro Streitwert besteht sie nicht, bei 5 000,01 Euro besteht
-  sie. Vor allen höheren Gerichten besteht sie immer (`hoehere_gerichte_immer_anwalt`), und Erweiterung
-  des Klagebegehrens über 5 000 Euro in der Tagsatzung löst sie nicht aus (`erweiterung_ohne_anwalt`).
+  sie. Vor allen höheren Gerichten besteht sie, außer bei den Ausnahmen des Abs 2 (wertunabhängige
+  Bezirksgerichtssachen, Handlung in der Gerichtskanzlei; `hoehere_gerichte_ohne_ausnahme_anwalt`);
+  Vergleiche vor einem Bezirksgericht sind nach Abs 3 ausgenommen, vor höheren Gerichten nicht
+  (`vergleich_hoeheres_gericht_anwalt`). Erweiterung des Klagebegehrens über 5 000 Euro in der
+  Tagsatzung löst sie nicht aus (`erweiterung_ohne_anwalt`); das gilt nur für diese Tagsatzung, für
+  das weitere Verfahren über 5 000 Euro gilt wieder Abs 1.
 * **Mahnverfahren bis 75 000 Euro (`mahnverfahren_grenze`):** Der Zahlungsbefehl ergeht nur, wenn
   ausschließlich Zahlung begehrt wird; Auslandswohnsitz des Beklagten oder unschlüssige Klage
   verhindern ihn (`ausland_kein_zahlungsbefehl`).
 * **Vier Wochen für Einspruch und Berufung (`einspruch_und_berufung_gleich_lang`):** Beide Fristen
-  dauern 28 Tage und sind nicht verlängerbar. Mit Verfahrenshilfe-Antrag auf Beigebung eines
+  dauern nach § 125 Abs 2 28 Tage und sind nicht verlängerbar; das ist die Grundregel ohne § 126
+  Abs 2 (Ende an Samstag, Sonntag, Feiertag, Karfreitag) und ohne die Hemmung der Notfristen im
+  Berufungsverfahren nach § 222 Abs 1 (15. Juli bis 17. August, 24. Dezember bis 6. Jänner), die für
+  die Einspruchsfrist nicht gilt. Eine Berufungsfrist, die in diesen Zeitraum fällt, endet daher
+  nicht nach 28 Tagen. Mit Verfahrenshilfe-Antrag auf Beigebung eines
   Anwalts beginnt die Berufungsfrist später (`berufungsfrist_mit_beigabe`).
 * **Bagatellberufung bis 2 700 Euro (`bagatelle_nur_nichtigkeit_und_recht`):** Bei höchstens
   2 700,00 Euro Streitgegenstand ist die Berufung auf Nichtigkeit und unrichtige rechtliche
@@ -84,13 +102,14 @@ abgefragt). Ergebnis zu § 501:
 
 **Annahmen:** Wertgrenzen wörtlich aus der RIS-Fassung vom 4. Dezember 2026 (kein Text zur
 Valorisierung in diesen Absätzen). Zeitpunkte sind Tage seit einem beliebigen Bezugstag; die Frist von
-vier Wochen endet am 28. Tag nach der Zustellung (Zustellungstag nicht mitgezählt, Annahme nach dem
-Wochen-Wortlaut der Frist; § 123 ZPO nicht abgefragt).
+vier Wochen endet am 28. Tag nach der Zustellung (§ 125 Abs 2: Ablauf des Tages gleicher Benennung in
+der letzten Woche; der Beginntag zählt nach Abs 1 nicht mit). § 126 Abs 2 und § 222 sind nicht eingerechnet.
 
 ## Nicht modelliert
 
 * Relative Anwaltspflicht und die Vorbehalte des § 29 Abs 1 ZPO; die Fristhemmung durch Samstag,
-  Sonntag, Feiertag (§ 123 ZPO) und Postlauf; Wiedereinsetzung.
+  Sonntag, Feiertag und Karfreitag (§ 126 Abs 2 ZPO), die Hemmung der Notfristen nach § 222 ZPO
+  (ob die Berufungsfrist darunter fällt, ist nicht geprüft) und Postlauf; Wiedereinsetzung.
 * Zahlungsauftrag (§§ 555 bis 559, Bestandsachen); Mutwillensstrafe bei Erschleichen des
   Zahlungsbefehls (§ 245); der Inhalt des Einspruchs (§ 248 Abs 1 Satz 2).
 * Abs 4 des § 502 und die Zulassungsrevision (§ 502 Abs 1, § 508 Abs 3), § 473a (Neuerungen); der
@@ -133,17 +152,22 @@ structure Handlung where
   /-- Erklärung oder Handlung in der Gerichtskanzlei (§ 27 Abs 2). -/
   inGerichtskanzlei : Bool := false
   /-- Tagsatzung, in der ein Begehren bis 5 000 Euro auf mehr als 5 000 Euro erweitert wird, oder
-      Vergleich vor einem Bezirksgericht (§ 27 Abs 3). -/
+      Vergleich „vor einem Bezirksgericht“ (§ 27 Abs 3). Wirkt nur vor dem Bezirksgericht
+      (`Ebene.bezirksgericht`); vor höheren Gerichten bleibt die absolute Anwaltspflicht. -/
   erweiterungOderVergleich : Bool := false
   deriving DecidableEq, Repr
 
 /-- § 27 ZPO: Besteht absolute Anwaltspflicht? `false` heißt nur: keine absolute Anwaltspflicht (eine
-    relative nach § 29 ZPO ist nicht modelliert). -/
+    relative nach § 29 ZPO ist nicht modelliert). Die Ausnahmen des Abs 2 (wertunabhängige
+    Bezirksgerichtssachen, Gerichtskanzlei) gelten auf jeder Ebene (offen für das Rechtsmittelverfahren,
+    siehe Issue-Entwurf); die Ausnahme des Abs 3 (Erweiterung, Vergleich) nur vor dem Bezirksgericht. -/
 def absoluteAnwaltspflicht (e : Ebene) (h : Handlung) : Bool :=
-  if h.wertunabhaengigBezirksgericht || h.inGerichtskanzlei || h.erweiterungOderVergleich then false
+  if h.wertunabhaengigBezirksgericht || h.inGerichtskanzlei then false
   else match e with
     | .hoehereGerichte => true
-    | .bezirksgericht => decide (grenzeAnwaltspflicht < h.streitwert) || h.verbandsklage
+    | .bezirksgericht =>
+      if h.erweiterungOderVergleich then false
+      else decide (grenzeAnwaltspflicht < h.streitwert) || h.verbandsklage
 
 /-- Hindernisse gegen den Zahlungsbefehl (§ 244 Abs 1 und 2). -/
 inductive Hindernis where
@@ -186,7 +210,9 @@ structure Mahnklage where
   deriving DecidableEq, Repr
 
 /-- § 244 ZPO: Ausgang des Mahnverfahrens. Die Hindernisse werden in der Reihenfolge des Gesetzes
-    geprüft; der Zahlungsauftrag geht vor („sofern nicht“). -/
+    geprüft; ein Zahlungsauftrag verdrängt den Zahlungsbefehl („sofern nicht“), hier aber nur, wenn die Voraussetzungen
+    des Abs 1 (nur Zahlung, höchstens 75 000 Euro) erfüllt sind; ob ein Zahlungsauftrag auch darüber
+    zu erlassen wäre, ist nicht modelliert (die §§ 555 bis 559 sind es nicht). -/
 def mahnverfahren (k : Mahnklage) : Mahnausgang :=
   if !k.nurZahlung then .keinZahlungsbefehl .nichtNurZahlung
   else if grenzeMahnverfahren < k.betrag then .keinZahlungsbefehl .ueberGrenze
@@ -258,10 +284,17 @@ theorem anwaltspflicht_grenze :
     absoluteAnwaltspflicht .bezirksgericht { streitwert := 500001 } = true := by
   decide
 
-theorem hoehere_gerichte_immer_anwalt (h : Handlung) (a : h.wertunabhaengigBezirksgericht = false)
-    (b : h.inGerichtskanzlei = false) (c : h.erweiterungOderVergleich = false) :
+theorem hoehere_gerichte_ohne_ausnahme_anwalt (h : Handlung)
+    (a : h.wertunabhaengigBezirksgericht = false) (b : h.inGerichtskanzlei = false) :
     absoluteAnwaltspflicht .hoehereGerichte h = true := by
-  simp [absoluteAnwaltspflicht, a, b, c]
+  simp [absoluteAnwaltspflicht, a, b]
+
+/-- § 27 Abs 3: Der Vergleich ist nur „vor einem Bezirksgericht“ ausgenommen; ein Vergleich vor dem
+    Landesgericht (Ebene `hoehereGerichte`) unterliegt der absoluten Anwaltspflicht. -/
+theorem vergleich_hoeheres_gericht_anwalt :
+    absoluteAnwaltspflicht .hoehereGerichte
+      { streitwert := 2000000, erweiterungOderVergleich := true } = true := by
+  decide
 
 /-- § 27 Abs 3: Erweiterung von 4 800 auf 6 000 Euro in der Tagsatzung ohne Anwalt (Beispielwert). -/
 theorem erweiterung_ohne_anwalt :
@@ -289,6 +322,7 @@ theorem ausland_kein_zahlungsbefehl (k : Mahnklage) (h : k.ausland = true) :
   repeat' split
   all_goals simp_all
 
+/-- Grundregel des § 125 Abs 2 (28 Tage); ohne § 126 Abs 2 und § 222. -/
 theorem einspruch_und_berufung_gleich_lang (z : Nat) :
     fristEnde z = z + 28 ∧ berufungsfristBeginn z .keine = z := by
   simp [fristEnde, fristTage, berufungsfristBeginn]
@@ -323,6 +357,8 @@ example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 520000 } = true
 example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 90000000, wertunabhaengigBezirksgericht := true }
     = false := by decide
 example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100 } = true := by decide
+example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100, inGerichtskanzlei := true } = false := by
+  decide
 example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 100, verbandsklage := true } = true := by
   decide
 

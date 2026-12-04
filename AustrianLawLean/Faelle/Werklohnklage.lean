@@ -16,8 +16,9 @@ Anwalt auskommen. Wels liegt im Sprengel 2, Steyr im Sprengel 3 (im Modell: Kenn
 
 Das Gericht erlässt auf Tinas Klage (Zustellung des Zahlungsbefehls an Karl am Tag 100) einen
 Zahlungsbefehl, Karl erhebt rechtzeitig Einspruch. Die beiden schließen keinen
-Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (Anwalt, Gebühren) betragen
-1 500 Euro, Karls 1 200 Euro. Das Urteil wird Karl am Tag 200 zugestellt. Karl hat nach Abzug des
+Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (Gerichtsgebühren und
+sonstige Kosten, im Sachverhalt vorgegeben) betragen 1 500 Euro, Karls 1 200 Euro. Das Urteil wird Karl
+am Tag 200 zugestellt. Karl hat nach Abzug des
 Unterhalts nur 100 Euro frei (Mittel 1 000 Euro, notwendiger Unterhalt für ihn und seine Familie, hier
 angenommen, 900 Euro) und will berufen; er beantragt Verfahrenshilfe samt Beigebung eines Anwalts, der
 Bescheid über die Bestellung wird dem Anwalt am Tag 215 zugestellt. Die Berufungskosten schätzt er auf
@@ -36,11 +37,13 @@ Ein Zivilprozess von der Klage bis zur Berufung, mit allen Modulen von AP 31.
   (§§ 65, 66 JN); Steyr kommt nur bei einer urkundlichen Erfüllungsort- oder Gerichtsstandsvereinbarung in
   Betracht (§§ 88, 104 JN), die hier fehlt (`tina_zustaendigkeit`).
 * **Anwaltspflicht (§ 27 ZPO):** Bei 4 800 Euro keine absolute Anwaltspflicht; Erweitert Tina in der
-  Tagsatzung auf über 5 000 Euro, bleibt es dabei (§ 27 Abs 3), eine Klage über 5 200 Euro hätte sie nur
-  mit Anwalt führen können. Vor dem Berufungsgericht (höheres Gericht) besteht immer Anwaltspflicht
+  Tagsatzung auf über 5 000 Euro, braucht sie in dieser Tagsatzung keinen Anwalt (§ 27 Abs 3); für das
+  weitere Verfahren über 5 000 Euro gilt wieder Abs 1. Eine Klage über 5 200 Euro hätte sie nur mit
+  Anwalt führen können. Vor dem Berufungsgericht (höheres Gericht) besteht immer Anwaltspflicht
   (`tina_anwalt`).
 * **Mahnverfahren (§ 244 ZPO):** Ein Zahlungsbefehl ergeht (`tina_mahnverfahren`); der Einspruch muss
-  binnen vier Wochen eingebracht werden, also bis Tag 128 (§ 248 Abs 2, `karl_einspruch`).
+  binnen vier Wochen eingebracht werden, also bis Tag 128 (§ 248 Abs 2, § 125 Abs 2,
+  `karl_einspruch`; ohne § 126 Abs 2).
 * **Gerichtsgebühr (GGG TP 1):** 436 Euro Pauschalgebühr, bei Rückzug vor Zustellung ein Viertel
   (109 Euro) (`tina_gebuehr`).
 * **Kosten (§ 43 ZPO):** Tina obsiegt mit drei Vierteln; ihr Nettoanspruch gegen Karl sind 825 Euro
@@ -50,7 +53,8 @@ Ein Zivilprozess von der Klage bis zur Berufung, mit allen Modulen von AP 31.
 * **Verfahrenshilfe (§§ 63, 64, 464 Abs 3 ZPO):** Karl bekommt für die Berufungskosten teilweise
   Verfahrenshilfe (1 400 von 1 500 Euro befreit), der Anwalt kann beigegeben werden (die Berufung vor
   einem höheren Gericht erfordert einen), und die Berufungsfrist beginnt erst mit der Zustellung an den
-  Anwalt: Tag 215, Ende Tag 243 statt Tag 228 (`karl_verfahrenshilfe`).
+  Anwalt: Tag 215, Ende Tag 243 statt Tag 228, also 15 Tage später, nicht vier Wochen
+  (`karl_verfahrenshilfe`).
 
 ## Verwendete Normen
 
@@ -58,11 +62,12 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 JN §§ 49 (`NOR40229287`), 54 (`NOR12020833`), 65 (`NOR12020844`), 66 (`NOR12020845`), 88
 (`NOR40070368`), 104 (`NOR12039784`); ZPO §§ 27 (`NOR40106053`), 43 (`NOR12020174`), 63
 (`NOR40132674`), 64 (`NOR40243638`), 244 (`NOR40106062`), 248 (`NOR40030230`), 464 (`NOR12039811`), 501
-(`NOR40106070`); GGG Art 1 § 32 mit Tarifpost 1 (`NOR40280379`), § 2 (`NOR40279819`).
+(`NOR40106070`), 125 (`NOR12020258`), 126 (`NOR40138482`), 222 (`NOR40124564`); GGG Art 1 § 32 mit Tarifpost 1
+(`NOR40280379`), § 2 (`NOR40279819`).
 
 ## Nicht modelliert
 
-* Die Zustellung selbst, die Berechnung der Fristen nach Kalendertagen und Feiertagen (§ 123 ZPO), die
+* Die Zustellung selbst, die Berechnung der Fristen nach Samstag, Sonntag und Feiertag (§ 126 Abs 2 ZPO) und die Hemmung der Notfristen (§ 222 ZPO), die
   Pauschalgebühr der Berufung (Tarifpost 2) und die Gebührenbefreiung durch Verfahrenshilfe im Einzelnen.
 * Die Kostenentscheidung im Mahnverfahren, die Tarife (RATG, AHK) und welche Kosten „notwendig“ sind
   (§ 41 Abs 1 ZPO, Ermessen des Gerichts): die Beträge sind im Sachverhalt vorgegeben.

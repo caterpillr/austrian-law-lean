@@ -77,7 +77,7 @@ einfache Prüfschema des Modells. Keine Rechtssatzzitate in diesem Modul.
   veröffentlichte Tatsachenmitteilung kann bis 4. Februar 2027 beanstandet werden; bei einer
   Veröffentlichung am 31. Dezember 2026 endet die Frist am 28. Februar 2027 (§ 902 Abs 2 ABGB:
   fehlt der Tag im letzten Monat, gilt der letzte Tag des Monats). Annahme: Dieses Fristende, die
-  Zeichenregel des ABGB, gilt auch für § 11 Abs 1 Z 10 MedienG; das Mediengesetz regelt es selbst
+  Zählregel des ABGB (§ 902 Abs 2), gilt auch für § 11 Abs 1 Z 10 MedienG; das Mediengesetz regelt es selbst
   nicht (nicht geprüft, ob ein Rechtssatz es anders sieht).
 * **Fristende nie vor der Veröffentlichung (`fristEnde_nicht_vorher`):** Das berechnete Fristende liegt
   für jedes Datum am oder nach dem Tag der Veröffentlichung.

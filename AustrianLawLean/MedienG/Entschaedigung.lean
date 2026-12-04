@@ -30,8 +30,9 @@ Zitate:
   und darf den Betrag von 40 000 Euro, nach den §§ 6, 7 oder 7c bei besonders schwerwiegenden
   Auswirkungen der Veröffentlichung und grob fahrlässigem oder vorsätzlichem Verhalten des
   Medieninhabers oder seines Mitarbeiters jedoch den Betrag von 100 000 Euro nicht übersteigen.“
-* **§ 8 Abs 3 MedienG:** „Das Vorliegen der Ausschlußgründe nach § 6 Abs. 2, § 7 Abs. 2, § 7a Abs. 3
-  und § 7b Abs. 2 hat der Medieninhaber zu beweisen.“
+* **§ 8 Abs 3 MedienG** (Auszug): „Das Vorliegen der Ausschlußgründe nach § 6 Abs. 2, § 7 Abs. 2, § 7a
+  Abs. 3 und § 7b Abs. 2 hat der Medieninhaber zu beweisen. Beweise darüber sind nur aufzunehmen, wenn
+  sich der Medieninhaber auf einen solchen Ausschlußgrund beruft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,11 +42,12 @@ Abfrage `ris.py judikatur "MedienG §6" --gericht Justiz` (60 Treffer, zehn gesi
 * **RS0111733** (zu § 6 Abs 2 Z 4, auch ABGB § 1330): Unter der Voraussetzung, dass „das bekämpfte
   Zitat in einer wahrheitsgetreuen Wiedergabe der Äußerung des Dritten besteht und keine Identifikation
   des Verbreiters mit der veröffentlichten Meinung des Zitierten stattfand“, sei zu prüfen, ob sich aus
-  der gebotenen Interessenabwägung ein Rechtfertigungsgrund ergibt. Das Modell hat dafür den Parameter
-  `uebergewichtOeffentlichesInteresse` und nimmt die Abwägung nicht vor.
+  der gebotenen Interessenabwägung ein Rechtfertigungsgrund ergibt. Das Modell nimmt die
+  Abwägung nicht vor: Der Aufrufer übergibt den Grund `Grund.zitatDritter` in `gruende`, wenn die
+  Voraussetzungen (wahrheitsgetreue Wiedergabe, keine Identifikation, Interessenabwägung) vorliegen.
 * **RS0115694** (zu § 6 Abs 2 Z 2): „Unwahr ist eine Äußerung dann, wenn ihr sachlicher Kern im
-  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt.“ Im Modell: Parameter
-  `wahr` (beziehungsweise `wahrheitsbeweis`).
+  Zeitpunkt der Äußerung nicht mit der Wirklichkeit übereinstimmt.“ Im Modell: Der Aufrufer
+  übergibt `Grund.wahrheit` in `gruende`, wenn der Wahrheitsbeweis gelingt.
 
 ## Befunde
 

@@ -2,7 +2,7 @@
 # Pauschalgebühr im Zivilprozess erster Instanz (GGG Tarifpost 1, §§ 2, 18)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Gerichtsgebührengesetz (Gesetzesnummer 10002667).
-§ 2 (`NOR40279819`), § 18 (`NOR40279822`); der Tarif steht im RIS im Dokument zu Art 1 § 32
+§ 2 (`NOR40279819`), § 6 (`NOR40177049`), § 18 (`NOR40279822`); der Tarif steht im RIS im Dokument zu Art 1 § 32
 (`NOR40280379`, gültig ab 1. Oktober 2026 bis 31. Dezember 2033).
 
 Zitate:
@@ -39,6 +39,8 @@ Zitate:
   Aufkündigungen) bei einem Wert des Streitgegenstandes bis 2 500 Euro.“ „9. Für Verfahren erster Instanz,
   die sich auf die in § 49 Abs. 2 Z 2a bis 2d JN angeführten Streitigkeiten beziehen, betragen die
   Pauschalgebühren 410 Euro. Die Anmerkungen 1 bis 7 gelten auch für diese Verfahren.“
+* **§ 6 Abs 2 GGG** (`NOR40177049`): „Nicht in vollen Euro bestehende Bemessungsgrundlagen sowie die
+  Hundertsatz- und Tausendsatzgebühren sind auf den nächsthöheren Eurobetrag aufzurunden.“
 * **§ 2 Z 1 lit a GGG:** „Der Anspruch des Bundes auf die Gebühr wird, soweit im folgenden nichts anderes
   bestimmt wird, begründet: 1. hinsichtlich der Pauschalgebühren a) für das zivilgerichtliche Verfahren
   erster Instanz mit der Überreichung der Klage, […]“
@@ -63,20 +65,29 @@ betrifft die Vorschreibung einer unvorhersehbaren Gebühr und wird nicht verwend
 * **Ermäßigung: nie mehr als die volle Gebühr (`ermaessigt_nie_teurer`):** Rückzug oder Vergleich
   zahlen nie mehr als der volle Tarif; Rückzug der Klage vor Zustellung ein Viertel, nach Zustellung
   vor oder in der ersten Tagsatzung die Hälfte, ein Vergleich in der ersten Tagsatzung die Hälfte
-  (Anm. 3 und 4). Der Anspruch besteht schon mit Überreichung der Klage (`gebuehr_bei_rueckzug_positiv`).
+  (Anm. 3 und 4). Auch beim Rückzug vor Zustellung bleibt bei einem gewöhnlichen Zivilprozess eine Gebühr
+  (`gebuehr_bei_rueckzug_positiv`); dass der Anspruch schon mit Überreichung der Klage entsteht
+  (§ 2 Z 1 lit a), steht nur in `anspruchEntstanden`, ohne Satz.
 * **Klageausweitung: nur der Unterschied (`erweiterung_zahlt_nur_differenz`):** Wird das Begehren
-  erweitert, ist nur die Differenz zwischen der Gebühr für den höheren und den bisherigen Streitwert
-  nachzuzahlen (§ 18 Abs 2 Z 2). Beide zusammen ergeben genau die Gebühr nach dem höheren Streitwert.
+  erweitert, ist nur die Differenz zwischen der Gebühr für den höheren Streitwert und der bereits
+  entrichteten Gebühr nachzuzahlen (§ 18 Abs 2 Z 2). Das Modell nimmt als entrichtet die volle
+  Gebühr nach dem alten Streitwert in derselben Art des Verfahrens an (bei der gebührenfreien
+  Arbeitsrechtssache also 0, bei der Ehesache die Pauschale, daher nichts nachzuzahlen); eine
+  ermäßigte Vorzahlung (Anm 3 und 4) ist nicht gesondert modelliert. Beide Beträge zusammen ergeben
+  genau die Gebühr nach dem höheren Streitwert.
 * **Arbeitsrecht bis 2 500 Euro gebührenfrei (`arbeitsrecht_bis_2500_gratis`).**
-* **Ehesachen: pauschal 410 Euro (`ehesache_pauschal`).**
+* **Ehesachen: pauschal 410 Euro (`ehesache_pauschal`):** per Definition von `vollgebuehr` unabhängig
+  vom Streitwert; der Satz belegt den Wert nur an einem Streitwert, die Definition gilt für alle.
 
 **Annahmen:** (1) Die Beträge gelten ab 1. August 2026 (Fußnote des Tarifs, BGBl. II Nr. 227/2026, im
 RIS-Text); die Zuordnung der Fußnotenzahlen 1 bis 13 zu den Stufen folgt den Verweisen „(Anm. 1)“ bis
 „(Anm. 13)“ in der Tariftabelle. Die Stufen von 33 bis 10 123 Euro sind damit wörtlich aus dem RIS; die
 Fußnote nennt für die Zeile über 350 000 Euro nur den Zuschlag 7 908 Euro neben dem Prozentsatz 1,2. Der
-Prozentsatz ist im Tariftext genannt, die Rundung des Prozentbetrags (hier abgerundet auf ganze Cent) ist
-nicht geprüft. (2) Beträge der Stufen in Cent, Streitwert in Cent; „bis 150 Euro“ heißt höchstens
-15 000 Cent. (3) Ermäßigte Beträge werden abgerundet.
+Prozentsatz ist im Tariftext genannt. Die Bemessungsgrundlage wird nach § 6 Abs 2 auf volle Euro
+und die Hundertsatzgebühr auf den nächsthöheren Eurobetrag aufgerundet (`grundgebuehr`); offen
+ist, warum der Zuschlag der Anm. 13 stärker stieg als die Stufen (siehe Issue-Entwurf, kein Einfluss auf
+die Monotonie). (2) Beträge der Stufen in Cent, Streitwert in Cent; „bis 150 Euro“ heißt höchstens
+15 000 Cent. (3) Ermäßigte Beträge werden abgerundet (die Anmerkungen 3 und 4 sagen nichts zur Rundung; § 6 Abs 2 spricht von Hundertsatz- und Tausendsatzgebühren, nicht von Bruchteilen).
 
 ## Nicht modelliert
 
@@ -108,9 +119,12 @@ def stufenTarif (w : Nat) : Nat :=
     + stufe 14000000 202600 w + stufe 21000000 202400 w + stufe 28000000 202500 w
 
 /-- Grundgebühr nach Tarifpost 1 (Fußnote ab 1. August 2026) in Cent für einen Streitwert in Cent: bis
-    350 000 Euro die Stufen, darüber „1,2% vom jeweiligen Streitwert zuzüglich“ 7 908 Euro. -/
+    350 000 Euro die Stufen, darüber „1,2% vom jeweiligen Streitwert zuzüglich“ 7 908 Euro. Nach § 6 Abs 2
+    GGG wird die Bemessungsgrundlage auf volle Euro und die Hundertsatzgebühr auf den nächsthöheren
+    Eurobetrag aufgerundet: `(streitwert + 99) / 100` Euro, davon 1,2 % aufgerundet (`+ 999`), in Cent. -/
 def grundgebuehr (streitwert : Nat) : Nat :=
-  if 35000000 < streitwert then streitwert * 12 / 1000 + 790800 else stufenTarif streitwert
+  if 35000000 < streitwert then ((streitwert + 99) / 100 * 12 + 999) / 1000 * 100 + 790800
+  else stufenTarif streitwert
 
 /-- Art des Verfahrens. -/
 inductive Art where
@@ -152,9 +166,11 @@ def pauschalgebuehr (art : Art) (streitwert : Nat) (ende : Ende) : Nat :=
   | .vergleichErsteTagsatzung => vollgebuehr art streitwert / 2
 
 /-- § 18 Abs 2 Z 2: Bei Erweiterung des Klagebegehrens ist die Gebühr nach dem höheren Streitwert
-    zu berechnen und die bereits entrichtete einzurechnen (nur die Ergänzungsgebühr ist neu zu zahlen). -/
-def ergaenzungsgebuehr (alterStreitwert neuerStreitwert : Nat) : Nat :=
-  grundgebuehr neuerStreitwert - grundgebuehr alterStreitwert
+    zu berechnen und die „bereits entrichtete“ einzurechnen (nur die Ergänzungsgebühr ist neu zu zahlen).
+    Als entrichtet gilt hier die volle Gebühr der `art` nach dem alten Streitwert (`vollgebuehr`):
+    bei Anm 8 (gebührenfrei) ist nichts entrichtet, bei Anm 9 die Pauschale. -/
+def ergaenzungsgebuehr (art : Art) (alterStreitwert neuerStreitwert : Nat) : Nat :=
+  vollgebuehr art neuerStreitwert - vollgebuehr art alterStreitwert
 
 /-- § 2 Z 1 lit a: Der Anspruch des Bundes entsteht mit der Überreichung der Klage. -/
 def anspruchEntstanden (klageUeberreicht : Bool) : Bool := klageUeberreicht
@@ -223,9 +239,15 @@ theorem gebuehr_bei_rueckzug_positiv (w : Nat) :
   show 0 < grundgebuehr w / 4
   omega
 
-theorem erweiterung_zahlt_nur_differenz (w w' : Nat) (h : w ≤ w') :
-    grundgebuehr w + ergaenzungsgebuehr w w' = grundgebuehr w' := by
+theorem vollgebuehr_monoton (art : Art) (w w' : Nat) (h : w ≤ w') :
+    vollgebuehr art w ≤ vollgebuehr art w' := by
   have := gebuehr_monoton w w' h
+  cases art <;> simp only [vollgebuehr] <;> try omega
+  split <;> split <;> omega
+
+theorem erweiterung_zahlt_nur_differenz (art : Art) (w w' : Nat) (h : w ≤ w') :
+    vollgebuehr art w + ergaenzungsgebuehr art w w' = vollgebuehr art w' := by
+  have := vollgebuehr_monoton art w w' h
   unfold ergaenzungsgebuehr
   omega
 
@@ -256,6 +278,12 @@ example : grundgebuehr 28000000 = 809800 := by decide
 example : grundgebuehr 35000000 = 1012300 := by decide
 /-- 400 000 Euro: 1,2 Prozent = 4 800 Euro plus 7 908 Euro = 12 708 Euro. -/
 example : grundgebuehr 40000000 = 1270800 := by decide
+/-- 400 000,50 Euro: Bemessungsgrundlage 400 001 Euro, 1,2 % = 4 800,012 Euro, aufgerundet 4 801 Euro,
+    zusammen 12 709 Euro (§ 6 Abs 2). -/
+example : grundgebuehr 40000050 = 1270900 := by decide
+/-- 350 000,01 Euro: Bemessungsgrundlage 350 001 Euro, 1,2 % = 4 200,012 Euro, aufgerundet 4 201 Euro,
+    zusammen 12 109 Euro. -/
+example : grundgebuehr 35000001 = 1210900 := by decide
 
 example : pauschalgebuehr .streitig 480000 .normal = 43600 := by decide
 example : pauschalgebuehr .streitig 480000 .rueckzugVorZustellung = 10900 := by decide
@@ -263,8 +291,12 @@ example : pauschalgebuehr .streitig 480000 .rueckzugVorErsterTagsatzung = 21800 
 example : pauschalgebuehr .streitig 480000 .vergleichErsteTagsatzung = 21800 := by decide
 example : pauschalgebuehr .arbeitsrecht 200000 .normal = 0 := by decide
 example : pauschalgebuehr .arbeitsrecht 250001 .normal = 23700 := by decide
-example : ergaenzungsgebuehr 480000 600000 = 0 := by decide
-example : ergaenzungsgebuehr 480000 1000000 = 59400 := by decide
+example : ergaenzungsgebuehr .streitig 480000 600000 = 0 := by decide
+example : ergaenzungsgebuehr .streitig 480000 1000000 = 59400 := by decide
+/-- Arbeitsrecht, 2 000 auf 3 000 Euro: nichts entrichtet, also die volle Gebühr von 237 Euro. -/
+example : ergaenzungsgebuehr .arbeitsrecht 200000 300000 = 23700 := by decide
+/-- Ehesache: bereits die Pauschale entrichtet, nichts nachzuzahlen. -/
+example : ergaenzungsgebuehr .ehesache 200000 300000 = 0 := by decide
 example : anspruchEntstanden true = true := by decide
 example : anspruchEntstanden false = false := by decide
 

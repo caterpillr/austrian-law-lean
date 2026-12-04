@@ -45,8 +45,9 @@ Abfrage `ris.py judikatur "ECG §5" --gericht Justiz` (2 Treffer):
 
 ## Befunde
 
-* **Drei Angaben immer, vier je nach Lage (`fehlende_angaben_ohne_sonderlage`):** Name, Anschrift
-  und Kontaktmöglichkeit (samt E-Mail) schuldet jeder Diensteanbieter; Firmenbuchdaten, Aufsichtsbehörde,
+* **Vier Angaben immer, bis zu vier weitere je nach Lage (`geschuldet_ohne_sonderlage`):** Name,
+  Anschrift und Kontaktmöglichkeit (Z 1 bis 3; mit E-Mail und, nach RS0118401, einem zweiten
+  Kommunikationsweg, also vier Einträge) schuldet jeder Diensteanbieter; Firmenbuchdaten, Aufsichtsbehörde,
   Kammer und UID-Nummer nur, wenn sie vorhanden sind beziehungsweise die Sonderlage besteht.
 * **Mehr Sonderlagen, mehr Pflichten (`sonderlage_nie_weniger_geschuldet`):** Ein Anbieter, der
   zusätzlich im Firmenbuch steht, einer Aufsicht oder dem Berufsrecht unterliegt oder eine
@@ -119,8 +120,8 @@ def fehlend (l : Lage) (bereit : List Angabe) : List Angabe :=
 def erfuellt (l : Lage) (bereit : List Angabe) (staendigLeichtUnmittelbar : Bool) : Bool :=
   (fehlend l bereit).isEmpty && staendigLeichtUnmittelbar
 
-/-- Ohne Firmenbuch, Aufsicht, Berufsrecht und UID schuldet der Diensteanbieter vier Angaben. -/
-theorem fehlende_angaben_ohne_sonderlage :
+/-- Ohne Firmenbuch, Aufsicht, Berufsrecht und UID schuldet der Diensteanbieter vier Angaben (Z 1 bis 3, wobei Z 3 doppelt zählt, RS0118401). -/
+theorem geschuldet_ohne_sonderlage :
     geschuldet {} = [.namenOderFirma, .anschrift, .email, .weitererKommunikationsweg] := by
   decide
 
