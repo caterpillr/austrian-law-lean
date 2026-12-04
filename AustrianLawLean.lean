@@ -400,3 +400,8 @@ import AustrianLawLean.EStG.KryptoAbzug
 import AustrianLawLean.Faelle.Kryptowaehrungen
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
+import AustrianLawLean.Faelle.Heizkostenabrechnung
+import AustrianLawLean.Fragen.Heizkosten
+import AustrianLawLean.HeizKG.Abrechnung
+import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.HeizKG.Verhaeltnis

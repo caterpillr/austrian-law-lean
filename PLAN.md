@@ -481,7 +481,7 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   (§ 124b), Sondersteuersatz 27,5 % und Regelbesteuerungsoption (§ 27a), Verlustausgleich,
   KESt-Abzug durch inländische Dienstleister (§ 93). Anschluss: `EStG/Kapitalertraege`, `EStG/Tarif`.
   *Lieferung:* Fall 5.8.
-- **AP 49 — Heizkostenabrechnung (HeizKG):** Anwendungsbereich, Aufteilung Grund- und
+- ~~**AP 49 — Heizkostenabrechnung (HeizKG):**~~ Erledigt (`Faelle/Heizkostenabrechnung.lean`, `Fragen/Heizkosten.lean`, `HeizKG/Abrechnung.lean`, `HeizKG/Aufteilung.lean`, `HeizKG/Verhaeltnis.lean`). Offen: Bezugsgröße der Grenze "mehr als 10 vH" in § 21 Abs 4 (Wortlaut nennt keine; Modell: Vorauszahlungen, Parameter). Hemmung der Ausschlussfrist durch Verfahren (§ 25 Abs 4), Abrechnungsübersicht (§ 18), Zwischenermittlung (§ 23 Abs 1 bis 4), § 9 Abs 2, § 10 Abs 2 (Wärmelieferverträge, § 4 Abs 2), Rechtsprechung zu §§ 5, 6, 10 und 24 nicht ausgewertet (ris.py judikatur "HeizKG §10" und "HeizKG §24" ohne Treffer, "HeizKG" allgemein 32 Treffer, zehn gesichtet). Ob ein Mehrheitsbeschluss innerhalb des Rahmens des § 10 als Widerspruch nach § 4 Abs 1 gilt, ist nicht entschieden. *Ursprünglicher Plan:* Anwendungsbereich, Aufteilung Grund- und
   Verbrauchsanteil (§§ 9, 10), Abrechnung und Fristen (§§ 17, 18), Einwendungen, Verhältnis zu MRG
   und WEG. Anschluss: `MRG/`, `WEG/`. *Lieferung:* Fall 3.6.
 - **AP 50 — Telekom (TKG 2021):** Vertragsdauer und Bindung (höchstens 24 Monate), Kündigung,
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO), AP 49 (HeizKG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

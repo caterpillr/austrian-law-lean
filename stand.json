@@ -5729,8 +5729,10 @@
       "nummer": "32",
       "dokumentnummer": "NOR40240620",
       "dateien": [
-        "AustrianLawLean/WEG/Verwaltung.lean",
-        "AustrianLawLean/Faelle/Wallbox.lean"
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean",
+        "AustrianLawLean/Faelle/Wallbox.lean",
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/WEG/Verwaltung.lean"
       ]
     },
     {
@@ -12814,6 +12816,198 @@
       "dateien": [
         "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40234262",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40234263",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40234264",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40234265",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40234268",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40234269",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40234271",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40234272",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234275",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40234276",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40234278",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40234279",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40234280",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "Abs 3 bis 6 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40234281",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40234282",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40234283",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12040719",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean",
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -14823,6 +15017,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/KryptoAbzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §3 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Aufteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §17 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Abrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Verhaeltnis.lean"
       ]
     }
   ],

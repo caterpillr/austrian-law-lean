@@ -1,0 +1,121 @@
+import AustrianLawLean.HeizKG.Aufteilung
+import AustrianLawLean.WEG.Verwaltung
+
+/-!
+# Heizkosten: Verhältnis zu MRG und WEG (§ 4 Abs 1 HeizKG, § 24 Abs 1 MRG, § 32 WEG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026. HeizKG § 4 (`NOR40234263`), § 13 (`NOR40234272`),
+MRG § 24 (`NOR12040719`), WEG 2002 § 32 (`NOR40240620`, Wortlaut in `WEG.Verwaltung`).
+
+Zitate:
+* **§ 4 Abs 1 HeizKG:** „Sonstige bundesgesetzliche oder vertragliche Regelungen über die
+  Versorgungskosten sind nur anzuwenden, soweit sie nicht mit diesem Bundesgesetz in Widerspruch stehen.“
+* **§ 13 Abs 1 HeizKG (Eingang):** „Die Abnehmer und der Abgeber können einstimmig festlegen: […]“
+* **§ 24 Abs 1 MRG:** „Ist der Hauptmieter eines Mietgegenstandes auf Grund des Mietvertrags oder einer
+  anderen Vereinbarung berechtigt, eine der gemeinsamen Benützung der Bewohner dienende Anlage des
+  Hauses, wie einen Personenaufzug, eine gemeinsame Wärmeversorgungsanlage oder eine zentrale Waschküche
+  zu benützen, so bestimmt sich sein Anteil an den Gesamtkosten des Betriebes dieser Anlage – soweit nicht
+  das Heizkostenabrechnungsgesetz anzuwenden ist – nach den Grundsätzen des § 17.“
+* **§ 32 Abs 3 Satz 1 WEG 2002:** „Wenn einzelne Aufwendungen vom Verbrauch abhängig sind und die Anteile
+  der Wohnungseigentumsobjekte am Gesamtverbrauch mit wirtschaftlich vernünftigem Kostenaufwand durch
+  Messvorrichtungen ermittelt werden können, können die Wohnungseigentümer mit einer Mehrheit von zwei
+  Dritteln der Anteile eine Aufteilung dieser Aufwendungen nach den Verbrauchsanteilen festlegen; dieser
+  Beschluss wird frühestens für die ihm nachfolgende Abrechnungsperiode wirksam.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "HeizKG §4" --gericht Justiz --text`.
+* **RS0108142** (OGH 5 Ob 150/97p; 5 Ob 83/18v; 5 Ob 5/22d): „Durch § 4 HeizKG werden nur spezifische
+  Bestimmungen betreffend die Aufteilung und Abrechnung der Heizkosten und Warmwasserkosten verdrängt,
+  nicht jedoch sonstige Vorschriften, etwa des allgemeinen Zivilrechts, die auch für den Bereich der
+  Heizkosten und Warmwasserkosten von Bedeutung sein können.“ Das Modell verdrängt deshalb nur die
+  Regeln über den Aufteilungsschlüssel (Wortlaut MRG § 24 Abs 1: „soweit nicht das
+  Heizkostenabrechnungsgesetz anzuwenden ist“), nicht mehr.
+
+## Befunde
+
+* **Das HeizKG geht für den Schlüssel vor (`heizkg_geht_vor`):** Gilt das HeizKG nach § 3 Abs 1, ist es das
+  Regime für Heizkosten, egal ob Miete oder Wohnungseigentum. Gilt es nicht (etwa bei nur drei
+  Nutzungsobjekten), bestimmt sich der Anteil des Hauptmieters nach den Grundsätzen des § 17 MRG
+  (MRG § 24 Abs 1) und im Wohnungseigentum nach § 32 WEG.
+* **Zwei Drittel der Anteile ändern den Prozentsatz nicht (`wegbeschluss_aendert_heizkg_nicht`):** 67 von
+  100 Anteilen reichen für den Verbrauchsbeschluss nach § 32 Abs 3 WEG, aber für einen vom Standard
+  abweichenden Verbrauchsanteil nach dem HeizKG braucht es nach § 13 Abs 1 Einstimmigkeit. Im Modell
+  gilt ohne Einstimmigkeit der Standard 70 vH. Das ist eine Anwendung des § 4 Abs 1 (Anwendung,
+  nicht Rechtssatz): ein Mehrheitsbeschluss, der einen anderen Prozentsatz festlegt, steht „in Widerspruch“.
+* **Ohne HeizKG bleibt der Verbrauchsbeschluss (`weg_ohne_heizkg`):** Bei drei Nutzungsobjekten kann
+  die Gemeinschaft mit zwei Dritteln nach dem Verbrauch aufteilen (`WEG.Verwaltung.schluessel`).
+
+**Annahme:** Ob ein Mehrheitsbeschluss nach § 32 Abs 3 WEG, der innerhalb des Rahmens des § 10 bleibt, als
+„Widerspruch“ gilt, ist nicht entschieden; das Modell behandelt jeden Beschluss, der nicht einstimmig
+mit dem Abgeber getroffen wurde, als keine Festlegung nach § 13.
+
+## Nicht modelliert
+
+* Das Verhältnis zu § 17 MRG im Einzelnen (Aufteilung nach Nutzfläche), zum WGG und zu § 14 Abs 1 Z 5 WEG
+  (Verwalter), das Überprüfungsverfahren (§ 25 HeizKG, § 37 MRG), vertragliche Regelungen im Einzelnen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.HeizKG.Verhaeltnis
+
+open AustrianLawLean.HeizKG.Aufteilung
+
+/-- Das Rechtsverhältnis, in dem ein Abnehmer Wärme bezieht, soweit das HeizKG nicht gilt. -/
+inductive Rechtsverhaeltnis where
+  /-- Hauptmieter (MRG). -/
+  | hauptmiete
+  /-- Wohnungseigentümer (WEG 2002). -/
+  | wohnungseigentum
+  deriving DecidableEq, Repr
+
+/-- Welche Regelung die Aufteilung der Heizkosten bestimmt. -/
+inductive Regime where
+  /-- Die §§ 5 bis 13 HeizKG. -/
+  | heizKG
+  /-- § 24 Abs 1 MRG: die Grundsätze des § 17 MRG. -/
+  | mrgParagraph17
+  /-- § 32 WEG 2002 (Anteile, Altmieterschlüssel, Verbrauchsbeschluss). -/
+  | wegParagraph32
+  deriving DecidableEq, Repr
+
+/-- § 4 Abs 1 HeizKG, § 24 Abs 1 MRG („soweit nicht das Heizkostenabrechnungsgesetz anzuwenden ist“):
+    Gilt das HeizKG, bestimmt es den Schlüssel; sonst gilt das Regime des Rechtsverhältnisses. -/
+def kostenregime (g : Geltung) (r : Rechtsverhaeltnis) : Regime :=
+  match g, r with
+  | .gilt, _ => .heizKG
+  | _, .hauptmiete => .mrgParagraph17
+  | _, .wohnungseigentum => .wegParagraph32
+
+/-- Gilt das HeizKG, ist es das Regime, in Miete und Wohnungseigentum. -/
+theorem heizkg_geht_vor (r : Rechtsverhaeltnis) : kostenregime .gilt r = .heizKG := by
+  cases r <;> rfl
+
+/-- Gilt das HeizKG nicht, entscheidet das Rechtsverhältnis, nie das HeizKG. -/
+theorem ohne_heizkg_nie_heizkg (g : Geltung) (r : Rechtsverhaeltnis) (h : g ≠ .gilt) :
+    kostenregime g r ≠ .heizKG := by
+  cases g <;> cases r <;> simp_all [kostenregime]
+
+/-- Der Beschluss nach § 32 Abs 3 WEG: Zwei Drittel der Anteile (67 von 100) ändern den Verbrauchsanteil
+    des HeizKG nicht: Ohne Einstimmigkeit gilt der Standard von 70 vH, auch wenn ein anderer Wert
+    beschlossen wird. Einstimmig und schriftlich, für die nächste Periode, wird der Wert (hier 60 vH)
+    wirksam. -/
+theorem wegbeschluss_aendert_heizkg_nicht :
+    WEG.Verwaltung.verbrauchsbeschlussGueltig 100 67 = true ∧
+    verbrauchsprozent .heizungWarmwasser (some { prozent := 60, einstimmig := false }) = 70 ∧
+    verbrauchsprozent .heizungWarmwasser (some { prozent := 60 }) = 60 := by
+  decide
+
+/-- Bei nur drei Nutzungsobjekten gilt das HeizKG nicht (§ 3 Abs 1); im Wohnungseigentum bleibt der
+    Verbrauchsbeschluss mit zwei Dritteln der Anteile der Weg: Heizung nach Verbrauch. -/
+theorem weg_ohne_heizkg :
+    geltung 3 true true false = .wenigerAlsVierObjekte ∧
+    kostenregime (geltung 3 true true false) .wohnungseigentum = .wegParagraph32 ∧
+    kostenregime (geltung 3 true true false) .hauptmiete = .mrgParagraph17 ∧
+    WEG.Verwaltung.schluessel .uebrigeVerbrauchsabhaengig .verbrauchsbeschluss false = .verbrauch := by
+  decide
+
+end AustrianLawLean.HeizKG.Verhaeltnis
