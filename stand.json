@@ -1184,8 +1184,9 @@
       "nummer": "88",
       "dokumentnummer": "NOR40177257",
       "dateien": [
-        "AustrianLawLean/StGB/Delikte.lean",
-        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean",
+        "AustrianLawLean/Faelle/Geruest.lean",
+        "AustrianLawLean/StGB/Delikte.lean"
       ]
     },
     {
@@ -1288,6 +1289,7 @@
       "nummer": "146",
       "dokumentnummer": "NOR12029690",
       "dateien": [
+        "AustrianLawLean/Faelle/Geruest.lean",
         "AustrianLawLean/StGB/Delikte.lean"
       ]
     },
@@ -1298,6 +1300,7 @@
       "nummer": "147",
       "dokumentnummer": "NOR40239799",
       "dateien": [
+        "AustrianLawLean/Faelle/Geruest.lean",
         "AustrianLawLean/StGB/Delikte.lean"
       ]
     },
@@ -11393,6 +11396,94 @@
         "AustrianLawLean/AUeG/Grenzueberschreitend.lean",
         "AustrianLawLean/Faelle/Leiharbeit.lean"
       ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40095468",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verantwortlichkeit.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40071333",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verantwortlichkeit.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40071334",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verantwortlichkeit.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40254276",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40071336",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40071337",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40071338",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40095482",
+      "dateien": [
+        "AustrianLawLean/VbVG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Geruest.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -13159,6 +13250,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AUeG/Grenzueberschreitend.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbVG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verantwortlichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbVG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbVG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbVG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VbVG/Ruecktritt.lean"
       ]
     }
   ],

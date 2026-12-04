@@ -434,7 +434,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Beschäftigerbetrieb (§ 10), Vereinbarungen (§ 11), Mitteilungspflichten (§ 12), Fürsorgepflichten
   des Beschäftigers (§ 6), Haftung des Beschäftigers (§ 14), grenzüberschreitende Überlassung im
   Überblick. *Lieferung:* Fall 2.8.
-- **AP 40 — Verbandsverantwortlichkeit (VbVG):** Verband (§ 1), Entscheidungsträger und Mitarbeiter
+- ~~**AP 40 — Verbandsverantwortlichkeit (VbVG):**~~ Erledigt (`Faelle/Geruest.lean`, `Fragen/Verband.lean`, `VbVG/Geldbusse.lean`, `VbVG/Ruecktritt.lean`, `VbVG/Verantwortlichkeit.lean`). Offen: Finanzvergehen (§ 28a FinStrG, eigene Bemessung der Geldbuße), Rechtsnachfolge und Verjährung (§§ 10, 11 VbVG), Verfahren (§§ 12 ff, 22 VbVG), Weisungen und Maßnahmen (§ 8), Widerruf der Nachsicht (§ 9), Vorgehen nach § 18, Zusammenspiel mit Haftung der GmbH-Organe und mit Verwaltungsstrafen. *Ursprünglicher Plan:* Verband (§ 1), Entscheidungsträger und Mitarbeiter
   (§ 2), Zurechnung (§ 3 Abs 2 und 3), Verbandsgeldbuße in Tagessätzen (§ 4: Zahl nach Strafdrohung,
   Höhe nach Ertragslage, Höchstbetrag), Milderung und Erschwerung (§ 5), bedingte Nachsicht (§§ 6, 7),
   Diversion (§ 19). *Lieferung:* Fall 5.7.
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
