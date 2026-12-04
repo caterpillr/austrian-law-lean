@@ -198,9 +198,11 @@ def tagessatz (richtsatz netto : Nat) (familienzuschlag : Option Nat) : Nat :=
   min (max (grundbetrag netto) (mindestTag richtsatz) + familienzuschlag.getD 0)
       (obergrenze familienzuschlag.isSome netto)
 
-/-- Befund: Die Arbeitslosenversicherungspflicht setzt voraus, dass die Beschäftigung (mit weiteren)
-    die Geringfügigkeitsgrenze übersteigt: Wer arbeitslosenversichert ist, ist nicht geringfügig
-    beschäftigt (und kein Lehrling mit Ausnahme; Lehrlinge sind nie geringfügig). -/
+/-- Befund: Wer arbeitslosenversichert ist, ist im Sinn des Modells nicht geringfügig beschäftigt
+    (`ASVG.Pflichtversicherung.geringfuegig`). Das ist der Fall, wenn das Entgelt (mit weiteren
+    Beschäftigungen) die Geringfügigkeitsgrenze übersteigt; es gilt aber auch für Lehrlinge (nie
+    geringfügig) und bei Teilmonat oder Kurzarbeit nach § 5 Abs 3 Z 1 ASVG (dann gilt die Beschäftigung
+    nicht als geringfügig, auch wenn das Entgelt die Grenze nicht übersteigt). -/
 theorem alv_nur_ueber_grenze (grenze : Nat) (b : Beschaeftigung) (andere : Nat)
     (h : arbeitslosenversichert grenze b andere = true) :
     geringfuegig grenze b andere = false := by
@@ -262,7 +264,7 @@ theorem bezugsdauer_monoton (v v' : Vorzeiten) (h1 : v.wochenGesamt ≤ v'.woche
 
 /-- Befund (Frage „Wie lange bekomme ich Arbeitslosengeld nach 3 Jahren Arbeit?“): Nach 156 Wochen
     (drei Jahre mal 52) arbeitslosenversicherungspflichtiger Beschäftigung, mit 30 Jahren, sind es 30
-    Wochen; nach 155 Wochen nur 20; über 40 Jahren mit 312 Wochen in zehn Jahren 39. -/
+    Wochen; nach 155 Wochen nur 20; ab Vollendung des 40. Lebensjahres mit 312 Wochen in zehn Jahren 39 (mit 39 Jahren 30). -/
 theorem drei_jahre_30_wochen :
     bezugsdauer { wochenGesamt := 156, wochen10Jahre := 156, wochen15Jahre := 156, alter := 30 } = 30 ∧
     bezugsdauer { wochenGesamt := 155, wochen10Jahre := 155, wochen15Jahre := 155, alter := 30 } = 20 ∧

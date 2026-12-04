@@ -115,6 +115,16 @@ theorem notstandshilfe_beispiele :
     ausmass ASVG.Beitragsgrundlage.richtsatzAlleinstehend2026 4400 0 8000 none = 4143 := by
   decide
 
+/-- Befund: Mit Familienzuschlag (`fz = some ..`). Grundbetrag 50,00 Euro (92 % = 46,00 Euro), Netto
+    90,00 Euro täglich: mit Familienzuschlag 0,97 Euro gebühren 46,97 Euro, mit 20,00 Euro 66,00 Euro; ein
+    Familienzuschlag von 30,00 Euro wird durch die Obergrenze (hier 72,00 Euro) auf 72,00 Euro
+    begrenzt. -/
+theorem notstandshilfe_mit_familienzuschlag :
+    ausmass ASVG.Beitragsgrundlage.richtsatzAlleinstehend2026 5000 0 9000 (some 97) = 4697 ∧
+    ausmass ASVG.Beitragsgrundlage.richtsatzAlleinstehend2026 5000 0 9000 (some 2000) = 6600 ∧
+    ausmass ASVG.Beitragsgrundlage.richtsatzAlleinstehend2026 5000 0 9000 (some 3000) = 7200 := by
+  decide
+
 /-- Befund: Ohne eine der Voraussetzungen oder nach Fristablauf gibt es keine Notstandshilfe; mit allen
     ja (Frist 60 Monate, mit Verlängerung später). -/
 theorem notstandshilfe_braucht_alles :

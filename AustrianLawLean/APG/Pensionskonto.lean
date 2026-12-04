@@ -89,8 +89,8 @@ Monate zwischen Pensionsantritt (Monatserster) und Regelpensionsalter (siehe `AP
   Aufschub und Teilpension.
 * Der Steigerungsbetrag nach § 248 ASVG, die Pensionsanpassung (§ 108h ASVG), Ausgleichszulage.
 * Die Abschlagsregeln anderer Pensionsarten (Invaliditätspension, § 6, § 15 APG) und die Verminderung
-  bei „sonst“ (0,35 %) kommt nur dem Namen nach vor: ein Pensionsantritt vor dem Regelpensionsalter ist
-  im Modell nur Korridor oder Schwerarbeit.
+  bei „sonst“ (0,35 %) kommt nur als Abschlagsart `sonstige` vor: ein Pensionsantritt vor dem
+  Regelpensionsalter ist im Modell nur Korridor oder Schwerarbeit.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,15 +130,27 @@ def gesamtgutschrift (jahre : List Kontojahr) : Nat :=
 /-- Monatliche Bruttopension in Cent vor Abschlag: Gesamtgutschrift durch 14 (§ 5 Abs 1 APG). -/
 def pensionMonat (gesamt : Nat) : Nat := gesamt / 14
 
+/-- Die Art des Abschlags nach § 5 Abs 2 APG. Der Auffangtatbestand „sonst“ ist keine Regelpension (eine
+    Regelpension wird nicht vor dem Regelpensionsalter angetreten, also ohne Abschlag), sondern jeder
+    sonstige Antritt vor dem Regelpensionsalter. -/
+inductive Abschlagsart where
+  /-- Korridorpension (§ 4 Abs 2). -/
+  | korridor
+  /-- Schwerarbeitspension (§ 4 Abs 3). -/
+  | schwerarbeit
+  /-- Auffangtatbestand „sonst“ (0,35 % je Monat), im Modell nicht weiter ausgeführt. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
 /-- Abschlag je Monat des früheren Antritts in Hunderttausendsteln (§ 5 Abs 2 APG): Korridorpension
     0,425 % = 425, Schwerarbeitspension 0,15 % = 150, „sonst“ 0,35 % = 350. -/
-def abschlagProMonat : Pensionsart → Nat
+def abschlagProMonat : Abschlagsart → Nat
   | .korridor => 425
   | .schwerarbeit => 150
-  | .regel => 350
+  | .sonstige => 350
 
 /-- Pension nach dem Abschlag für `m` Monate früheren Antritts (§ 5 Abs 2 APG), in Cent. -/
-def mitAbschlag (a : Pensionsart) (m p : Nat) : Nat :=
+def mitAbschlag (a : Abschlagsart) (m p : Nat) : Nat :=
   p * (100000 - abschlagProMonat a * m) / 100000
 
 /-- Zuschlag je Monat späteren Antritts in Hunderttausendsteln (§ 5 Abs 4: 0,425 %), höchstens
@@ -184,8 +196,8 @@ theorem teilgutschrift_monoton (hbgTag s s' : Nat) (h : s ≤ s') :
 /-- Befund: Je Monat früheren Antritts gilt: Schwerarbeitspension (0,15 %) mildest, dann „sonst“
     (0,35 %), Korridor (0,425 %) am strengsten. -/
 theorem abschlag_reihenfolge :
-    abschlagProMonat .schwerarbeit < abschlagProMonat .regel ∧
-    abschlagProMonat .regel < abschlagProMonat .korridor := by
+    abschlagProMonat .schwerarbeit < abschlagProMonat .sonstige ∧
+    abschlagProMonat .sonstige < abschlagProMonat .korridor := by
   decide
 
 /-- Befund: Zwei Jahre (24 Monate) vor dem Regelpensionsalter in Korridorpension bedeuten 10,2 %
@@ -197,7 +209,7 @@ theorem korridor_zwei_jahre_10_2_prozent :
   decide
 
 /-- Befund: Ein Abschlag erhöht die Pension nie. -/
-theorem abschlag_nie_erhoeht (a : Pensionsart) (m p : Nat) : mitAbschlag a m p ≤ p := by
+theorem abschlag_nie_erhoeht (a : Abschlagsart) (m p : Nat) : mitAbschlag a m p ≤ p := by
   simp only [mitAbschlag]
   have h : p * (100000 - abschlagProMonat a * m) ≤ p * 100000 :=
     Nat.mul_le_mul_left _ (Nat.sub_le _ _)
@@ -206,7 +218,7 @@ theorem abschlag_nie_erhoeht (a : Pensionsart) (m p : Nat) : mitAbschlag a m p �
   exact this
 
 /-- Befund: Wer früher antritt, bekommt nie mehr: Mehr Monate früher ergeben nie eine höhere Pension. -/
-theorem frueher_nie_mehr (a : Pensionsart) (m m' p : Nat) (h : m ≤ m') :
+theorem frueher_nie_mehr (a : Abschlagsart) (m m' p : Nat) (h : m ≤ m') :
     mitAbschlag a m' p ≤ mitAbschlag a m p := by
   simp only [mitAbschlag]
   have h1 : 100000 - abschlagProMonat a * m' ≤ 100000 - abschlagProMonat a * m :=

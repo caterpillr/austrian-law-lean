@@ -69,18 +69,25 @@ Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten
 * **Wirkung nach der Abwesenheit (`rueckkehr_nie_frueher`):** Die Zustellung wird nie früher als am Tag
   nach der Rückkehr wirksam und nie vor dem Beginn der Abholfrist; ist die Abholfrist schon vorbei,
   bleibt es im Modell bei „nicht zugestellt“ (`abwesenheit_beispiele`).
-* **Zustellung ohne Nachweis (`ohne_nachweis_wochentage`):** Am dritten Werktag nach der Übergabe, wenn
-  Montag bis Freitag Werktage sind: Übergabe am Montag gilt am Donnerstag, am Dienstag am Freitag, am
-  Sonntag oder Samstag am Mittwoch, am Mittwoch am Montag, am Donnerstag am Dienstag und am Freitag am
-  Mittwoch der Folgewoche.
-* **Eigene Hände (`eigene_haende_kein_ersatzempfaenger`):** Kein Ersatzempfänger.
+* **Zustellung ohne Nachweis (`ohne_nachweis_wochentage`):** Am dritten Werktag nach der Übergabe; der
+  Samstag zählt als Werktag (`werktagMoSa`, Lesart nach stRsp, siehe Annahme 1). Ohne Feiertage: Übergabe
+  am Montag, Dienstag oder Mittwoch gilt am Donnerstag, Freitag bzw. Samstag, am Donnerstag am Montag,
+  am Freitag am Dienstag, am Samstag am Mittwoch, am Sonntag am Mittwoch. Übergabe am Freitag
+  11. Dezember 2026 gilt am Dienstag 15. Dezember (Samstag 12. Dezember zählt mit).
+* **Eigene Hände (`eigene_haende_kein_ersatzempfaenger`):** Kein Ersatzempfänger; bei der Zustellung ohne
+  Nachweis (§ 26) gibt es keine Ersatzzustellung, das Modell sagt `none`.
 
-**Annahmen:** (1) Ob der Samstag ein Werktag ist, ist ein Parameter (`werktag`). Die Beispiele und der
-Befund `ohne_nachweis_wochentage` zählen nur Montag bis Freitag (ohne Feiertage); das ist eine Annahme,
-nicht aus dem RIS geprüft. (2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
+**Annahmen:** (1) Werktag im Sinn des § 26 Abs 2 ist im Modell (`werktagMoSa`) jeder Tag außer Sonntag
+und gesetzlichen Feiertagen; Samstag, Karfreitag und 24. Dezember (kein Sonntag) sind Werktage. Das folgt
+der ständigen Rechtsprechung, wie sie das Review vom 4. Dezember 2026 angibt; eine Rechtsprechungsstelle
+dazu fand die Abfrage `ris.py judikatur "ZustG §26" --gericht Vwgh` (50 Treffer) nicht (nicht aus dem
+RIS geprüft). `zustellungOhneNachweis` nimmt den Werktagsbegriff als Parameter.
+(2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
 Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier Tag des Kalenders ist
 (Annahme). (3) Liegt die Rückkehr nach dem Ende der Abholfrist, wird im Modell nicht zugestellt;
-das Gesetz sagt dazu nichts Ausdrückliches (Anwendung).
+§ 17 Abs 3 Satz 4 sagt nur, die Zustellung werde am Tag nach der Rückkehr wirksam, „innerhalb der
+Abholfrist“, an dem das Dokument behoben werden könnte; fällt dieser Tag nach dem Ende der Abholfrist,
+lässt das Modell nicht zustellen (Anwendung).
 
 ## Nicht modelliert
 
@@ -122,7 +129,12 @@ structure Hinterlegung where
   rueckkehr : Option Tag := none
   deriving Repr
 
-/-- Letzter Tag der Abholfrist. -/
+/-- Letzter Tag der Abholfrist: Der Lauf beginnt mit dem Tag, an dem das Dokument erstmals bereitgehalten
+    wird (§ 17 Abs 3 Satz 2); dieser Tag zählt also mit, die zwei Wochen enden am 14. Tag. Ob das Ende
+    wegen eines Feiertags nach § 33 Abs 2 AVG hinausgeschoben wird (bei Hinterlegung am Freitag
+    18. Dezember 2026: Freitag 1. Jänner 2027, Montag 4. Jänner), ist nicht entschieden; eine
+    Rechtsprechungsstelle dazu fand die Abfrage `ris.py judikatur "ZustG §17" --gericht Vwgh` nicht. Das
+    Modell verschiebt nicht (offen). Das Ende dient nur als Obergrenze für den Tag nach einer Rückkehr. -/
 def Hinterlegung.abholfristEnde (h : Hinterlegung) : Tag := h.beginn + h.abholfristTage - 1
 
 /-- § 17 Abs 3 ZustG: Tag, an dem die Zustellung durch Hinterlegung wirksam wird. Ohne ordnungsgemäße
@@ -224,21 +236,28 @@ theorem ohne_nachweis_nie_vor_uebergabe (w : Tag → Bool) (u : Tag) (t : Tag)
   exact this
 
 /-- Befund: Wenn Montag bis Freitag Werktage sind (keine Feiertage), liegt die Zustellung ohne Nachweis
-    bei Übergabe am Montag, Dienstag oder Sonntag drei Tage, am Samstag vier Tage und am Mittwoch,
-    Donnerstag oder Freitag fünf Tage nach der Übergabe. Wochentage 0 bis 6 sind Montag bis Sonntag. -/
+    bei Übergabe am Montag, Dienstag, Mittwoch oder Sonntag drei Tage, am Donnerstag, Freitag oder Samstag
+    vier Tage nach der Übergabe. Wochentage 0 bis 6 sind Montag bis Sonntag. -/
 theorem ohne_nachweis_wochentage :
-    ∀ t : Nat, t < 7 → zustellungOhneNachweis (werktagMoFr {}) t =
-      .zugestellt (t + (if wtNr t = 0 ∨ wtNr t = 1 ∨ wtNr t = 6 then 3
-                        else if wtNr t = 5 then 4 else 5)) := by
+    ∀ t : Nat, t < 7 → zustellungOhneNachweis (werktagMoSa {}) t =
+      .zugestellt (t + (if wtNr t ≤ 2 ∨ wtNr t = 6 then 3 else 4)) := by
   decide
 
 set_option maxRecDepth 20000 in
 /-- Beispiel: Die Strafverfügung wird am Freitag 11. Dezember 2026 der Post übergeben (ohne Nachweis):
-    zugestellt am Mittwoch 16. Dezember. Bei Abwesenheit bis zum 19. Dezember wirkt sie am 20. Dezember. -/
+    Samstag 12. Dezember (1.), Montag 14. (2.), Dienstag 15. Dezember (3. Werktag): zugestellt am 15. Dezember.
+    Bei Abwesenheit bis zum 19. Dezember wirkt sie am 20. Dezember. Rund um Weihnachten: Übergabe am
+    Montag 21. Dezember: Dienstag 22., Mittwoch 23., Donnerstag 24. Dezember (Werktag): zugestellt
+    am 24. Dezember; Übergabe am Dienstag 22. Dezember: 23., 24. und (Freitag 25. Dezember Feiertag,
+    Samstag 26. Dezember Feiertag) Montag 28. Dezember. -/
 example :
-    zustellungOhneNachweis (werktagMoFr kalender2026) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 16) ∧
-    zustellungOhneNachweis (werktagMoFr kalender2026) (tagNr 2026 12 11) (some (tagNr 2026 12 19))
-      = .zugestellt (tagNr 2026 12 20) := by
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 11) (some (tagNr 2026 12 19))
+      = .zugestellt (tagNr 2026 12 20) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 21) = .zugestellt (tagNr 2026 12 24) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 22) = .zugestellt (tagNr 2026 12 28) ∧
+    zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 4 1) = .zugestellt (tagNr 2026 4 4) ∧
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) := by
   decide
 
 /-! ## Zustellung mit Zustellnachweis, zu eigenen Handen (§§ 21, 22 ZustG) -/
@@ -262,16 +281,21 @@ def zustellungMitNachweis (beurkundeteUebernahme : Option Tag) : Zustellung :=
   | none => .nichtZugestellt
 
 /-- § 21 ZustG: Dokumente, die zu eigenen Handen zuzustellen sind, dürfen nicht an einen Ersatzempfänger
-    zugestellt werden; sonst ist ein Ersatzempfänger im Rahmen der §§ 13 bis 16 (nicht modelliert) zulässig. -/
-def ersatzempfaengerZulaessig : Art → Bool
-  | .eigeneHaende => false
-  | _ => true
+    zugestellt werden. Bei der Zustellung mit Nachweis ist ein Ersatzempfänger im Rahmen der §§ 13 bis 16
+    (nicht modelliert) zulässig. Die Zustellung ohne Nachweis (§ 26) kennt keine Ersatzzustellung nach
+    § 16: das Dokument wird in die Abgabeeinrichtung eingelegt oder zurückgelassen; das Modell
+    antwortet dort `none` (nicht anwendbar). -/
+def ersatzempfaengerZulaessig : Art → Option Bool
+  | .eigeneHaende => some false
+  | .mitNachweis => some true
+  | .ohneNachweis => none
 
-/-- Befund (§ 21): Zu eigenen Handen kein Ersatzempfänger; bei den anderen Arten (im Modell) schon. -/
+/-- Befund (§ 21): Zu eigenen Handen kein Ersatzempfänger; bei der Zustellung mit Nachweis (im Modell)
+    schon; bei der Zustellung ohne Nachweis gibt es keinen Ersatzempfänger (`none`). -/
 theorem eigene_haende_kein_ersatzempfaenger :
-    ersatzempfaengerZulaessig .eigeneHaende = false ∧
-    ersatzempfaengerZulaessig .mitNachweis = true ∧
-    ersatzempfaengerZulaessig .ohneNachweis = true := by
+    ersatzempfaengerZulaessig .eigeneHaende = some false ∧
+    ersatzempfaengerZulaessig .mitNachweis = some true ∧
+    ersatzempfaengerZulaessig .ohneNachweis = none := by
   decide
 
 /-- Beispiele für beide Ausgänge der Zustellung mit Nachweis. -/

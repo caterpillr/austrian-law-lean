@@ -4,7 +4,8 @@ import AustrianLawLean.BPGG.Pflegegeld
 # Pflichtversicherung und Geringfügigkeit (§§ 4, 5, 7, 18b, 19a ASVG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. ASVG § 4 (`NOR40242654`), § 5
-(`NOR40264322`), § 7 (`NOR40276428`), § 18b (`NOR40250330`), § 19a (`NOR40088140`); Verordnung
+(`NOR40264322`), § 7 (`NOR40276428`), § 18b (`NOR40250330`), § 19a (`NOR40088140`), § 810
+(`NOR40269758`); Verordnung
 „Aufwertung und Anpassung nach dem ASVG, GSVG, BSVG, B-KUVG sowie dem Bundespflegegeldgesetz für das
 Kalenderjahr 2026“ (BGBl. II Nr. 263/2025), Art. 1 § 1 (`NOR40272988`).
 
@@ -39,6 +40,8 @@ Zitate:
   infolge Arbeitsmangels im Betrieb die sonst übliche Zahl von Arbeitsstunden nicht erreicht wird
   (Kurzarbeit) oder die für mindestens einen Monat oder auf unbestimmte Zeit vereinbarte Beschäftigung
   im Lauf des betreffenden Kalendermonates begonnen oder geendet hat oder unterbrochen wurde;“
+* **§ 810 Abs 3 ASVG (Schlussbestimmung zu BGBl. I Nr. 25/2025):** „Der Betrag nach § 5 Abs. 2 erster Satz
+  ist abweichend von § 5 Abs. 2 zweiter Satz für das Kalenderjahr 2026 nicht zu vervielfachen.“
 * **§ 7 Z 3 lit a ASVG:** „Nur in den nachstehend angeführten Versicherungen sind von den im § 4
   genannten Personen auf Grund dieses Bundesgesetzes versichert (teilversichert): […] 3. in der
   Unfallversicherung hinsichtlich der nachstehend bezeichneten Tätigkeiten (Beschäftigungsverhältnisse):
@@ -83,13 +86,15 @@ beitragspflichtigen Entgelts nach § 49 ASVG.“ (Modell: das Entgelt ist ein Ei
 
 ## Befunde
 
-* **Die Grenze 2026: im Modell unverändert 551,10 Euro (`grenze2026_wert`), Annahme.** Nach § 5 Abs 2
-  Satz 2 wäre der Betrag von 2025 (551,10 Euro, Anmerkung im RIS-Text) mit der Aufwertungszahl 2026
-  (1,073) zu vervielfachen, das ergäbe 591,33 Euro. Die Kundmachung für 2026 (BGBl. II Nr. 263/2025,
-  Art. 1 § 2: feste Beträge nach § 108 Abs 6) führt § 5 Abs 2 aber nicht an, und die Anmerkung zu § 5
-  Abs 2 im RIS nennt für 2026 keinen Betrag. Das deutet auf eine Aussetzung der Aufwertung für 2026; die
-  Bestimmung, die das anordnet, ist hier nicht abgefragt. Deshalb rechnet das Modell mit 551,10 Euro und
-  weist den aufgewerteten Betrag nur als Vergleich aus.
+* **Die Grenze 2026: unverändert 551,10 Euro (`grenze2026_wert`), nach § 810 Abs 3 ASVG.** Nach § 5
+  Abs 2 Satz 2 wäre der Betrag von 2025 (551,10 Euro, Anmerkung im RIS-Text) mit der Aufwertungszahl 2026
+  (1,073) zu vervielfachen, das ergäbe 591,33 Euro. § 810 Abs 3 ASVG (Schlussbestimmung zum
+  Budgetbegleitgesetz 2025, BGBl. I Nr. 25/2025) ordnet aber an, dass der Betrag nach § 5 Abs 2 erster
+  Satz für 2026 nicht zu vervielfachen ist; dazu passt, dass die Kundmachung für 2026 (BGBl. II
+  Nr. 263/2025) § 5 Abs 2 nicht anführt. Die Annahme, der Betrag 2026 sei der unveränderte Betrag
+  von 2025 (551,10 Euro), ist die Lesart dieses Wortlauts („nicht zu vervielfachen“); einen
+  ausdrücklich genannten Betrag 2026 gibt es nicht. Das Modell weist den aufgewerteten Betrag nur
+  als Vergleich aus. Für 2027 gilt Entsprechendes nach § 824 Abs 2a ASVG (nicht modelliert).
 * **Genau an der Grenze geringfügig, einen Cent darüber vollversichert (`grenze_genau`):** „kein höheres
   Entgelt als“ heißt `≤`. Wer mit 500 Euro im Monat bei einem Dienstgeber beschäftigt ist, ist
   geringfügig beschäftigt: nur unfallversichert, nicht kranken- und pensionsversichert
@@ -119,7 +124,8 @@ Parameter.
   die Frage, wer den Beitrag nach § 18b zahlt.
 * Die Ausschlussgründe des § 123 Abs 9 und 10 ASVG bei § 19a, die Selbstversicherung nach § 18a
   (behindertes Kind), die Weiterversicherung nach § 17.
-* Der Geringfügigkeitsbetrag 2027.
+* Der Geringfügigkeitsbetrag 2027 (§ 824 Abs 2a ASVG: für 2027 ebenfalls nicht zu vervielfachen;
+  nicht zitiert).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,9 +145,9 @@ def aufwertungszahl2026 : Nat := 1073
     gerundet (§ 5 Abs 2 Satz 2 mit § 108 Abs 6 ASVG; das Modell rundet kaufmännisch). -/
 def aufgewertet (betrag zahl : Nat) : Nat := (betrag * zahl + 500) / 1000
 
-/-- Die Geringfügigkeitsgrenze 2026 in Cent. **Annahme:** unverändert 551,10 Euro, weil die Kundmachung
-    BGBl. II Nr. 263/2025 (Art. 1 § 2) § 5 Abs 2 nicht unter den aufgewerteten festen Beträgen nennt und
-    die RIS-Anmerkung zu § 5 Abs 2 für 2026 keinen Betrag angibt (siehe Dateikopf). -/
+/-- Die Geringfügigkeitsgrenze 2026 in Cent: unverändert 551,10 Euro, weil der Betrag nach § 5 Abs 2
+    erster Satz nach § 810 Abs 3 ASVG für 2026 „nicht zu vervielfachen“ ist (die Gleichsetzung mit dem
+    Betrag 2025 ist Lesart, siehe Dateikopf). -/
 def grenze2026 : Nat := geringfuegigkeitsgrenze2025
 
 /-- Vergleichswert: die Grenze, wenn sie 2026 nach § 5 Abs 2 Satz 2 mit 1,073 aufgewertet worden wäre. -/
@@ -180,9 +186,11 @@ structure Beschaeftigung where
 
 /-- Geringfügig im Sinn des § 5 Abs 1 Z 2, Abs 2 und 3 Z 1 ASVG: Das gebührende Entgelt aus dieser und
     den `andere` Beschäftigungen (Summe in Cent, Personengruppe der Z 2) übersteigt die Grenze nicht,
-    und es greift weder Abs 3 Z 1 noch handelt es sich um einen Lehrling (Lehrlinge nennt Z 2 nicht). -/
+    und es greift weder Abs 3 Z 1 noch handelt es sich um einen Lehrling (Lehrlinge nennt Z 2 nicht).
+    Ohne Tatbestand des § 4 (`weder`) ist nichts „geringfügig beschäftigt“: die Frage stellt sich nicht. -/
 def geringfuegig (grenze : Nat) (b : Beschaeftigung) (andere : Nat) : Bool :=
-  decide (b.art ≠ .lehrling) && !b.nurTeilmonatOderKurzarbeit && decide (b.entgelt + andere ≤ grenze)
+  decide (b.art ≠ .lehrling) && decide (b.art ≠ .weder) && !b.nurTeilmonatOderKurzarbeit &&
+    decide (b.entgelt + andere ≤ grenze)
 
 /-- Ergebnis der Prüfung nach §§ 4, 5, 7. -/
 inductive Ergebnis where
@@ -267,8 +275,8 @@ theorem geringfuegig_antitoton (grenze : Nat) (b b' : Beschaeftigung) (andere : 
     (h : b.entgelt ≤ b'.entgelt) (hg : geringfuegig grenze b' andere = true) :
     geringfuegig grenze b andere = true := by
   simp only [geringfuegig, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at hg ⊢
-  obtain ⟨⟨h1, h2⟩, h3⟩ := hg
-  exact ⟨⟨by rw [hart]; exact h1, by rw [hteil]; exact h2⟩, by omega⟩
+  obtain ⟨⟨⟨h1, h0⟩, h2⟩, h3⟩ := hg
+  exact ⟨⟨⟨by rw [hart]; exact h1, by rw [hart]; exact h0⟩, by rw [hteil]; exact h2⟩, by omega⟩
 
 /-- Befund: Die Vollversicherung tritt (bei einer Beschäftigung ohne sonstige Ausnahme und mit einem
     Tatbestand des § 4) genau dann ein, wenn die Beschäftigung nicht geringfügig ist. -/
@@ -291,6 +299,7 @@ example :
     versicherung grenze2026 { art := .dienstnehmer, entgelt := 200000, sonstigeAusnahme := true } 0
       = .ausgenommen ∧
     versicherung grenze2026 { art := .weder, entgelt := 200000 } 0 = .keinTatbestand ∧
+    geringfuegig grenze2026 { art := .weder, entgelt := 100 } 0 = false ∧
     versicherung grenze2026 { art := .lehrling, entgelt := 10000 } 0 = .vollversichert ∧
     selbstversicherungGeringfuegig true true false false = true ∧
     selbstversicherungGeringfuegig true true true false = false ∧

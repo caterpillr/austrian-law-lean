@@ -65,9 +65,11 @@ Abfrage: `ris.py judikatur "AVG §33" --gericht Vwgh` und `ris.py judikatur "VwG
   zu kurz angegebene Frist; dort hilft schon § 61 Abs 2.
 * **Grobes Verschulden schließt Z 1 aus, nicht Z 2 (`grobes_verschulden_schliesst_z1_aus`,
   `z2_ohne_verschuldenspruefung`).**
-* **Wiedereinsetzung gegen die Versäumung der Wiedereinsetzungsfrist gibt es nicht
-  (`antrag_nach_frist_abgewiesen`);** der Antrag muss die Handlung nachholen
-  (`ohne_nachholen_keine_wiedereinsetzung`).
+* **Zwei Wochen ab Wegfall des Hindernisses (Abs 2, `antrag_nach_frist_abgewiesen`):** Ein Antrag nach
+  Ablauf der Frist wird nie bewilligt. **Gegen die Versäumung der Wiedereinsetzungsfrist selbst gibt es
+  keine Wiedereinsetzung (Abs 5, `keine_wiedereinsetzung_gegen_wiedereinsetzungsfrist`):** Das zeigt das
+  Feld `versaeumteFristIstWiedereinsetzungsfrist` des Antrags; der Antrag muss außerdem die Handlung
+  nachholen (`ohne_nachholen_keine_wiedereinsetzung`).
 * **Parteistellung (`partei_ist_beteiligter`):** Wer Partei ist, ist Beteiligter. Ohne Tätigkeit der
   Behörde, die den Menschen betrifft, gibt es keine Stellung.
 
@@ -266,15 +268,19 @@ structure Antrag where
   antragTag : Tag
   /-- Die versäumte Handlung wurde gleichzeitig nachgeholt (Abs 3). -/
   nachgeholt : Bool := true
+  /-- Die versäumte Frist ist die Frist zur Stellung des Wiedereinsetzungsantrags selbst (Abs 5). -/
+  versaeumteFristIstWiedereinsetzungsfrist : Bool := false
   deriving Repr
 
 /-- Entscheidung über den Antrag, soweit das Gesetz sie bindet. -/
 inductive Ausgang where
   /-- Alle Voraussetzungen erfüllt: die Wiedereinsetzung ist zu bewilligen. -/
   | zuBewilligen
-  /-- Der Antrag kam nach Ablauf der Frist von zwei Wochen (Abs 2); dagegen gibt es keine
-      Wiedereinsetzung (Abs 5). -/
+  /-- Der Antrag kam nach Ablauf der Frist von zwei Wochen (Abs 2). -/
   | verspaetet
+  /-- Die versäumte Frist war selbst die Frist zur Stellung eines Wiedereinsetzungsantrags: dagegen
+      findet keine Wiedereinsetzung statt (Abs 5). -/
+  | keineWiedereinsetzungGegenWiedereinsetzungsfrist
   /-- Kein Rechtsnachteil (Abs 1). -/
   | keinRechtsnachteil
   /-- Die versäumte Handlung wurde nicht nachgeholt (Abs 3). -/
@@ -283,27 +289,38 @@ inductive Ausgang where
   | keinGrund
   deriving DecidableEq, Repr
 
-/-- § 71 Abs 1, 2, 3 und 5 AVG: Entscheidung über den Antrag. Die Reihenfolge der Prüfung ist keine
+/-- § 71 Abs 1, 2, 3 und 5 AVG: Entscheidung über den Antrag (Abs 5: gegen die Versäumung der
+    Wiedereinsetzungsfrist selbst keine Wiedereinsetzung). Die Reihenfolge der Prüfung ist keine
     gesetzliche Vorgabe; sie bestimmt nur, welcher Mangel gemeldet wird. -/
 def entscheide (k : Kalender) (a : Antrag) : Ausgang :=
-  if a.antragTag > fristEndeWochen k a.wegfall 2 then .verspaetet
+  if a.versaeumteFristIstWiedereinsetzungsfrist then .keineWiedereinsetzungGegenWiedereinsetzungsfrist
+  else if a.antragTag > fristEndeWochen k a.wegfall 2 then .verspaetet
   else if !a.rechtsnachteil then .keinRechtsnachteil
   else if !a.nachgeholt then .nichtNachgeholt
   else if !grundTraegt a.grund then .keinGrund
   else .zuBewilligen
 
-/-- Befund (Abs 5): Ein Antrag nach Ablauf der zwei Wochen wird nie bewilligt, wie gut der Grund auch
-    sein mag. -/
+/-- Befund (Abs 2): Ein Antrag nach Ablauf der zwei Wochen wird nie bewilligt, wie gut der Grund auch
+    sein mag (bei einer anderen versäumten Frist als der Wiedereinsetzungsfrist; sonst gilt Abs 5). -/
 theorem antrag_nach_frist_abgewiesen (k : Kalender) (a : Antrag)
-    (h : fristEndeWochen k a.wegfall 2 < a.antragTag) : entscheide k a = .verspaetet := by
+    (h : fristEndeWochen k a.wegfall 2 < a.antragTag)
+    (h5 : a.versaeumteFristIstWiedereinsetzungsfrist = false) : entscheide k a = .verspaetet := by
+  simp [entscheide, h, h5]
+
+/-- Befund (Abs 5): Gegen die Versäumung der Frist zur Stellung des Wiedereinsetzungsantrags wird nie
+    bewilligt, wie gut der Grund auch sein mag. -/
+theorem keine_wiedereinsetzung_gegen_wiedereinsetzungsfrist (k : Kalender) (a : Antrag)
+    (h : a.versaeumteFristIstWiedereinsetzungsfrist = true) : entscheide k a ≠ .zuBewilligen := by
   simp [entscheide, h]
 
 /-- Befund (Abs 3): Ohne gleichzeitiges Nachholen der Handlung keine Wiedereinsetzung. -/
 theorem ohne_nachholen_keine_wiedereinsetzung (k : Kalender) (a : Antrag)
     (h : a.nachgeholt = false) : entscheide k a ≠ .zuBewilligen := by
   unfold entscheide
-  by_cases h1 : fristEndeWochen k a.wegfall 2 < a.antragTag <;>
-    by_cases h2 : a.rechtsnachteil = true <;> simp [h, h1, h2]
+  by_cases h0 : a.versaeumteFristIstWiedereinsetzungsfrist = true
+  · simp [h0]
+  · by_cases h1 : fristEndeWochen k a.wegfall 2 < a.antragTag <;>
+      by_cases h2 : a.rechtsnachteil = true <;> simp [h, h0, h1, h2]
 
 /-- Befund (Abs 1 Z 1): Bei grobem Verschulden trägt das Ereignis die Wiedereinsetzung nicht. -/
 theorem grobes_verschulden_schliesst_z1_aus (g u : Bool) :
@@ -332,6 +349,8 @@ example :
     entscheide kalender2026 a = .zuBewilligen ∧
     entscheide kalender2026 { a with antragTag := tagNr 2026 12 19 } = .verspaetet ∧
     entscheide kalender2026 { a with rechtsnachteil := false } = .keinRechtsnachteil ∧
+    entscheide kalender2026 { a with versaeumteFristIstWiedereinsetzungsfrist := true }
+      = .keineWiedereinsetzungGegenWiedereinsetzungsfrist ∧
     entscheide kalender2026 { a with nachgeholt := false } = .nichtNachgeholt ∧
     entscheide kalender2026 { a with grund := .ereignis true true .grob } = .keinGrund := by
   decide

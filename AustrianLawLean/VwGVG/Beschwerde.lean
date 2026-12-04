@@ -76,7 +76,9 @@ Abfrage: `ris.py judikatur "VwGVG §7" --gericht Vwgh` (256 Treffer, die ersten 
   Zustellung einbringt, ist rechtzeitig, wie auch immer Wochenenden und Feiertage fallen; die
   Verschiebung nach § 33 Abs 2 AVG kann das Fristende nur nach hinten rücken. Ein Beispiel mit dem
   Jahreswechsel steht in `beschwerde_beispiele`.
-* **Ohne Zustellung keine Verspätung (`ohne_zustellung_laeuft_die_frist_nicht`).**
+* **Ohne Zustellung keine Verspätung, aber auch keine zulässige Beschwerde
+  (`ohne_zustellung_laeuft_die_frist_nicht`):** Der Ausgang ist `nichtZugestellt`, nicht `zulaessig`; die
+  aufschiebende Wirkung ist dann `some false`.
 * **Säumnis erst nach sechs Monaten (`saeumnis_nicht_vor_fristende`):** Die Säumnisbeschwerde ist nicht
   erhebbar, solange der rechnerische Ablauf der sechs Monate nicht vorbei ist. Selbst wenn sie erhebbar
   ist, wird sie abgewiesen, wenn die Verzögerung nicht überwiegend auf Verschulden der Behörde beruht
@@ -140,6 +142,12 @@ inductive Zulaessigkeit where
   | verspaetet
   /-- Die Partei hat nach Zustellung oder Verkündung ausdrücklich verzichtet (§ 7 Abs 2). -/
   | verzichtet
+  /-- Der Bescheid wurde dem Beschwerdeführer weder zugestellt noch verkündet: es fehlt ein tauglicher
+      Anfechtungsgegenstand, die Frist läuft nicht. Die Beschwerde ist damit nicht als
+      zulässig zu behandeln (Anwendung: ohne Zustellung oder Verkündung ist der Bescheid nicht erlassen,
+      eine Rechtsprechungsstelle dazu wurde nicht geprüft); eine Wiedereinsetzung
+      scheidet mangels Fristversäumnis aus (VwGH Ra 2025/02/0242). -/
+  | nichtZugestellt
   deriving DecidableEq, Repr
 
 /-- Ende der Beschwerdefrist: § 7 Abs 4 VwGVG, § 32 Abs 2 und § 33 Abs 2 AVG (über § 17 VwGVG). -/
@@ -148,13 +156,14 @@ def beschwerdefristEnde (k : Kalender) (art : Art) (beginn : Tag) : Tag :=
 
 /-- § 7 Abs 2 und 4 VwGVG: Zulässigkeit der Beschwerde nach Frist und Verzicht. `beginn` ist der Tag
     der Zustellung (bzw. der Verkündung, des Wegfalls der Behinderung, der Kenntnis); `none` heißt: die
-    Frist läuft noch nicht (der Bescheid wurde dem Beschwerdeführer nicht zugestellt). `eingebracht`
+    Frist läuft noch nicht (der Bescheid wurde dem Beschwerdeführer nicht zugestellt oder verkündet);
+    dann ist die Beschwerde nicht zulässig (`nichtZugestellt`). `eingebracht`
     ist der Tag der Einbringung (Postlauf: Übergabe an den Zustelldienst, siehe `AVG/Fristen.lean`). -/
 def zulaessigkeit (k : Kalender) (art : Art) (verzicht : Bool) (beginn : Option Tag)
     (eingebracht : Tag) : Zulaessigkeit :=
   if verzicht then .verzichtet
   else match beginn with
-    | none => .zulaessig
+    | none => .nichtZugestellt
     | some b => if eingebracht ≤ beschwerdefristEnde k art b then .zulaessig else .verspaetet
 
 /-- Befund: Wer binnen 28 Tagen nach der Zustellung einbringt, ist bei einer vierwöchigen Frist stets
@@ -168,9 +177,10 @@ theorem binnen_28_tagen_rechtzeitig (k : Kalender) (b e : Nat) (art : Art)
   have : e ≤ verschiebe k maxVerschiebung (b + 7 * 4) := by omega
   simp [this]
 
-/-- Befund: Ohne Zustellung läuft die Frist nicht; die Beschwerde ist nie verspätet. -/
+/-- Befund: Ohne Zustellung läuft die Frist nicht; die Beschwerde ist nie verspätet, aber auch nicht
+    zulässig (`nichtZugestellt`). -/
 theorem ohne_zustellung_laeuft_die_frist_nicht (k : Kalender) (art : Art) (e : Tag) :
-    zulaessigkeit k art false none e = .zulaessig := by
+    zulaessigkeit k art false none e = .nichtZugestellt := by
   simp [zulaessigkeit]
 
 /-- Befund (§ 7 Abs 2): Der Verzicht schließt die Beschwerde stets aus. -/
@@ -188,6 +198,7 @@ theorem beschwerde_beispiele :
     zulaessigkeit kalender2026 .bescheid false (some z) (tagNr 2027 1 4) = .zulaessig ∧
     zulaessigkeit kalender2026 .bescheid false (some z) (tagNr 2027 1 5) = .verspaetet ∧
     zulaessigkeit kalender2026 .bescheid true (some z) (tagNr 2027 1 4) = .verzichtet ∧
+    zulaessigkeit kalender2026 .bescheid false none z = .nichtZugestellt ∧
     zulaessigkeit kalender2026 .zwangsgewalt false (some z) (tagNr 2027 1 15) = .zulaessig ∧
     zulaessigkeit kalender2026 .zwangsgewalt false (some z) (tagNr 2027 1 16) = .verspaetet := by
   decide
@@ -250,7 +261,7 @@ theorem saeumnis_beispiele :
 
 /-! ## Aufschiebende Wirkung (§ 13 VwGVG) -/
 
-/-- § 13 Abs 1, 2 und 4 VwGVG: Hat die Beschwerde aufschiebende Wirkung? Nur für die Beschwerde gegen
+/-- § 13 Abs 1 und 2 VwGVG (Abs 4 ist nicht modelliert): Hat die Beschwerde aufschiebende Wirkung? Nur für die Beschwerde gegen
     einen Bescheid (Art 130 Abs 1 Z 1 B-VG) regelt Abs 1 das: rechtzeitig und zulässig, und die Behörde
     hat die aufschiebende Wirkung nicht mit Bescheid ausgeschlossen (Abs 2). Für andere Beschwerden
     sagt § 13 Abs 1 nichts, das Modell antwortet `none` (nicht „nein“). -/
@@ -265,6 +276,7 @@ theorem aufschiebende_wirkung_beispiele :
     aufschiebendeWirkung .bescheid .zulaessig false = some true ∧
     aufschiebendeWirkung .bescheid .zulaessig true = some false ∧
     aufschiebendeWirkung .bescheid .verspaetet false = some false ∧
+    aufschiebendeWirkung .bescheid .nichtZugestellt false = some false ∧
     aufschiebendeWirkung .zwangsgewalt .zulaessig false = none := by
   decide
 
@@ -279,8 +291,8 @@ def wiedereinsetzung (k : Kalender) (a : Bescheid.Antrag) : Option Bescheid.Ausg
   | .belehrungsmangel _ => none
   | .ereignis .. => some (Bescheid.entscheide k a)
 
-/-- Beispiele: Der Bescheid wurde hinterlegt, ohne dass die Verständigung den Empfänger erreichte; die
-    Kenntnis fiel am 4. Dezember 2026 weg; der Antrag am 18. Dezember samt nachgeholter Beschwerde wird
+/-- Beispiele: Der Bescheid wurde hinterlegt, ohne dass die Verständigung den Empfänger erreichte; das
+    Hindernis (die Unkenntnis von der Zustellung) fiel am 4. Dezember 2026 weg; der Antrag am 18. Dezember samt nachgeholter Beschwerde wird
     bewilligt; ein Antrag auf den Belehrungsmangel allein bleibt offen. -/
 example :
     wiedereinsetzung kalender2026

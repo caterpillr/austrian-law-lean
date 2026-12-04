@@ -7834,6 +7834,17 @@
       "notiz": "Abs 1 zitiert"
     },
     {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "810",
+      "dokumentnummer": "NOR40269758",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Abs 3 zitiert"
+    },
+    {
       "kurz": "APG",
       "gesetzesnummer": "20003831",
       "art": "§",
@@ -7886,6 +7897,17 @@
         "AustrianLawLean/APG/Pensionskonto.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40269795",
+      "dateien": [
+        "AustrianLawLean/APG/Pension.lean"
+      ],
+      "notiz": "Abs 2 zitiert"
     },
     {
       "kurz": "AlVG 1977",

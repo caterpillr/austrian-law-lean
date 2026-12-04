@@ -39,7 +39,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "VStG §31 Abs1" / "VStG §32 Abs2" --gericht Vwgh` (nach „Samstag“, „Feiertag“,
-„§ 33“ durchsucht: keine Aussage zur Anwendung des § 33 Abs 2 AVG auf die Verjährungsfrist gefunden).
+„§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: keine Aussage zur
+Anwendung des § 33 Abs 2 AVG auf die Verjährungsfrist gefunden; die Frage bleibt Parameter).
 * **VwGH Ro 2022/02/0026 (Stammrechtssatz Ra 2016/02/0150):** „Gemäß § 31 Abs. 2 VStG […] tritt
   Strafbarkeitsverjährung ein, wenn das Straferkenntnis bzw. das dieses bestätigende Erkenntnis des VwG
   erst nach Ablauf von drei Jahren, gerechnet ab dem in Abs. 1 genannten Zeitpunkt (Tatzeit), erlassen
@@ -63,13 +64,17 @@ Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten
   Ablauf des ersten Jahres ändert nichts.
 * **Zeiten nach § 31 Abs 2 verlängern nur die drei Jahre (`hemmung_nur_dritte_frist`):** Ruhen,
   Strafverfahren bei einer anderen Stelle, Vorfrage und Höchstgerichtsverfahren gelten nach dem
-  Wortlaut für die „Verjährungsfrist“ des Abs 2 (drei Jahre), nicht für das eine Jahr des Abs 1.
+  Wortlaut für die „Verjährungsfrist“ des Abs 2 (drei Jahre), nicht für das eine Jahr des Abs 1. Der Satz
+  beweist beides: mehr nicht eingerechnete Tage rücken das Ende der drei Jahre nie nach vorn, und der
+  Ausgang „Verfolgungsverjährung“ hängt von den eingerechneten Tagen nicht ab (die Jahresfrist hat keinen
+  solchen Parameter).
 * **Wochenende am Fristende (`fristende_samstag`):** Das eine Jahr ab dem Freitag 4. Dezember 2026 endet
   rechnerisch am Samstag 4. Dezember 2027. Ob § 33 Abs 2 AVG die Frist auf Montag verschiebt, ist **nicht
   geprüft**; das Modell rechnet beide Wege (Parameter `kalender`, `none` heißt ohne Verschiebung). Mit
   Verschiebung ist das Ende nie früher (`verschiebung_nie_frueher`).
-* **Anonymverfügung und Organstrafverfügung sind keine Verfolgungshandlung
-  (`anonymverfuegung_unterbricht_nicht`),** die Strafverfügung schon.
+* **Die Anonymverfügung ist keine Verfolgungshandlung (`anonymverfuegung_unterbricht_nicht`),** die
+  Strafverfügung, Ladung und Vernehmung schon. Die Organstrafverfügung (§ 50 VStG) kennt das Modell nicht
+  (kein Konstruktor von `Amtshandlung`).
 
 **Annahmen:** Die Zeit der Tat ist ein Datum (Tag der Tat oder später eingetretener Erfolg). Die Nichteinrechnung
 nach Abs 2 und 3 wird als Zahl von Tagen eingegeben.
@@ -194,12 +199,23 @@ theorem spaetere_handlung_ohne_wirkung (kal : Option Kalender) (t : Tat) (h : Ta
   have : ¬ (h ≤ verfolgungsfristEnde kal t) := Nat.not_le.mpr hspaet
   simp [verfolgungszeitig, List.any_cons, this]
 
-/-- Befund: Die nicht eingerechneten Zeiten verlängern nur die drei Jahre; mehr Tage machen die Frist
-    nie kürzer. -/
+/-- Befund: Die nicht eingerechneten Zeiten verlängern nur die drei Jahre: mehr Tage machen die
+    Dreijahresfrist nie kürzer, und ob Verfolgungsverjährung (Jahresfrist) eingetreten ist, hängt von den
+    nicht eingerechneten Tagen nicht ab. -/
 theorem hemmung_nur_dritte_frist (t : Tat) (n m : Nat) (h : n ≤ m) :
-    strafbarkeitsfristEnde t n ≤ strafbarkeitsfristEnde t m := by
-  unfold strafbarkeitsfristEnde
-  exact Nat.add_le_add_left h _
+    strafbarkeitsfristEnde t n ≤ strafbarkeitsfristEnde t m ∧
+    ∀ (kal : Option Kalender) (hs : List Tag) (e : Tag),
+      (pruefe kal t n hs e = .verfolgungsverjaehrt ↔ pruefe kal t m hs e = .verfolgungsverjaehrt) := by
+  refine ⟨?_, ?_⟩
+  · unfold strafbarkeitsfristEnde
+    exact Nat.add_le_add_left h _
+  · intro kal hs e
+    unfold pruefe
+    by_cases h1 : verfolgungszeitig kal t hs = true
+    · simp only [h1]
+      simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      constructor <;> intro hh <;> exfalso <;> revert hh <;> split <;> simp
+    · simp [h1]
 
 /-- Befund: Mit Verschiebung nach § 33 Abs 2 AVG ist das Ende der Jahresfrist nie früher als ohne. -/
 theorem verschiebung_nie_frueher (k : Kalender) (t : Tat) :

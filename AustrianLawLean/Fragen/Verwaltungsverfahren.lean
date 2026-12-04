@@ -41,11 +41,15 @@ theorem frage_anonymverfuegung :
   decide
 
 open VStG.Verjaehrung AVG.Fristen in
-/-- **Frage:** Die Tat war am 4. Dezember 2026. Die Behörde meldet sich erstmals am 20. Dezember 2027.
-    Kann ich noch bestraft werden?
+/-- **Frage:** Die Tat war am 4. Dezember 2026. Die erste Verfolgungshandlung der Behörde gegen mich
+    (etwa eine Strafverfügung oder Aufforderung zur Rechtfertigung) wurde erst am 20. Dezember 2027
+    gesetzt. Kann ich noch bestraft werden?
     **Antwort:** Nein, die Verfolgung ist verjährt: Binnen eines Jahres nach der Tat (bis 4. Dezember 2027
     bzw. 6. Dezember 2027, wenn das Wochenende verschoben wird) wurde keine Verfolgungshandlung gesetzt
-    (§ 31 Abs 1 VStG). Auch nach einer rechtzeitigen Verfolgungshandlung erlischt die Strafbarkeit mit
+    (§ 31 Abs 1 VStG). Eine Verfolgungshandlung wirkt auch, wenn der Beschuldigte davon keine Kenntnis
+    erlangt hat (§ 32 Abs 2 VStG): hat die Behörde schon früher etwas gegen eine bestimmte Person
+    unternommen, kommt es auf den Zeitpunkt des Meldens nicht an; das Modell nimmt die Tage der
+    Verfolgungshandlungen als Eingabe. Auch nach einer rechtzeitigen Verfolgungshandlung erlischt die Strafbarkeit mit
     dem Ablauf von drei Jahren. -/
 theorem frage_verjaehrung :
     pruefe none tat20261204 0 [tagNr 2027 12 20] (tagNr 2028 1 15) = .verfolgungsverjaehrt ∧
@@ -71,7 +75,7 @@ open AVG.Fristen AVG.Bescheid in
     nachgeholten Handlung stelle, und wenn ich erst am 26. Jänner komme?
     **Antwort:** Ja, am 25. Jänner (zwei Wochen nach Wegfall des Hindernisses, unter der Annahme, dass das
     Ereignis glaubhaft ist und höchstens ein minderer Grad des Versehens vorliegt); nein, am 26. Jänner
-    ist der Antrag verspätet (§ 71 Abs 2 und 5 AVG). -/
+    ist der Antrag verspätet (§ 71 Abs 2 AVG). -/
 theorem frage_wiedereinsetzung :
     entscheide kalender2026 { grund := .ereignis true true .keines, wegfall := tagNr 2027 1 11,
                               antragTag := tagNr 2027 1 25 } = .zuBewilligen ∧

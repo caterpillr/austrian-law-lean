@@ -131,6 +131,9 @@ def wtNr (t : Tag) : Nat := (t + 5) % 7
 structure Kalender where
   /-- Gesetzliche Feiertage, Karfreitage und 24. Dezember als Tageszahlen. -/
   freieTage : List Tag := []
+  /-- Davon die Tage, die keine gesetzlichen Feiertage sind (Karfreitag, 24. Dezember): sie sind nach
+      § 33 Abs 2 AVG frei, aber sonst Werktage (siehe `werktagMoSa`). -/
+  keineFeiertage : List Tag := []
   deriving Repr
 
 /-- § 33 Abs 2 AVG: Samstag, Sonntag oder ein freier Tag der Liste. -/
@@ -138,6 +141,13 @@ def frei (k : Kalender) (t : Tag) : Bool := decide (5 ≤ wtNr t) || k.freieTage
 
 /-- Kein freier Tag im Sinn des § 33 Abs 2 AVG (Montag bis Freitag, nicht in der Liste). -/
 def werktagMoFr (k : Kalender) (t : Tag) : Bool := !frei k t
+
+/-- Werktag im Sinn des § 26 Abs 2 ZustG nach der Lesart, dass der Samstag ein Werktag ist: jeder Tag außer
+    Sonntag und gesetzlichen Feiertagen (Karfreitag und 24. Dezember sind, wenn sie keine Sonntage sind,
+    Werktage). Die Lesart folgt dem Review vom 4. Dezember 2026 (stRsp); eine Rechtsprechungsstelle dazu
+    wurde im RIS nicht gefunden (Anwendung, nicht geprüft). -/
+def werktagMoSa (k : Kalender) (t : Tag) : Bool :=
+  decide (wtNr t ≠ 6) && (!k.freieTage.contains t || k.keineFeiertage.contains t)
 
 /-- § 33 Abs 2 AVG: Ende einer Frist, wenn der rechnerische Endtag `t` frei ist: der nächste Tag, der
     keiner der genannten Tage ist. Die Zahl `n` ist nur eine obere Grenze für die Zahl der
@@ -177,6 +187,7 @@ def rechtzeitigOhnePostlauf (ende einlangen : Tag) : Bool := decide (einlangen �
     2026 fiel Ostern auf den 5. April, 2027 auf den 28. März; Karfreitag 3. April 2026 und 26. März
     2027). Berechnet aus dem Osterdatum, nicht aus dem Feiertagsruhegesetz geprüft. -/
 def kalender2026 : Kalender where
+  keineFeiertage := [tagNr 2026 4 3, tagNr 2026 12 24, tagNr 2027 3 26, tagNr 2027 12 24]
   freieTage :=
     [ tagNr 2026 1 1, tagNr 2026 1 6, tagNr 2026 4 3, tagNr 2026 4 6, tagNr 2026 5 1,
       tagNr 2026 5 14, tagNr 2026 5 25, tagNr 2026 6 4, tagNr 2026 8 15, tagNr 2026 10 26,

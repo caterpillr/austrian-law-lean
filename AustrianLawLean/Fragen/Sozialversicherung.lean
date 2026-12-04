@@ -22,7 +22,10 @@ open ASVG.Pflichtversicherung in
     Annahme: nicht aufgewertet; auch aufgewertet wären es nur 591,33 Euro); damit sind Sie nur unfallversichert
     (§ 5 Abs 1 Z 2, § 7 Z 3 lit a ASVG). Zusammen mit einer zweiten Beschäftigung zählt das Entgelt aber
     zusammen: Mit 300 Euro bei einem zweiten Dienstgeber (800 Euro insgesamt) wären Sie vollversichert.
-    Sie können sich in der Kranken- und Pensionsversicherung selbst versichern (§ 19a ASVG). -/
+    Sie können sich in der Kranken- und Pensionsversicherung selbst versichern (§ 19a Abs 1 ASVG), wenn
+    Sie sonst weder in der Kranken- noch in der Pensionsversicherung pflichtversichert sind, Ihren
+    Wohnsitz im Inland haben und keinen bescheidmäßig zuerkannten Anspruch auf eine laufende Leistung aus
+    einer eigenen gesetzlichen Pensionsversicherung haben; der Antrag ist Voraussetzung. -/
 theorem frage_500_euro :
     500_00 ≤ grenze2026 ∧
     versicherung grenze2026 { art := .dienstnehmer, entgelt := 500_00 } 0 = .nurUnfallversichert ∧
@@ -51,14 +54,19 @@ open APG.Pension APG.Pensionskonto in
 /-- **Frage:** Ich bin ein Mann, im März 1965 geboren, habe 45 Jahre (540 Versicherungsmonate)
     gearbeitet und arbeite nicht mehr. Kann ich mit 63 in Korridorpension gehen, und was kostet mich
     das an Pension?
-    **Antwort:** Ja. Ab Vollendung des 63. Lebensjahres (März 2028) mit mindestens 504
-    Versicherungsmonaten und ohne Erwerbstätigkeit (§ 4 Abs 2 APG). Das sind 24 Monate vor dem
-    Regelpensionsalter von 65 Jahren, also 24 mal 0,425 Prozent gleich 10,2 Prozent Abschlag
-    (§ 5 Abs 2 APG): von 1 000 Euro bleiben 898 Euro. -/
+    **Antwort:** Schon früher: Für im ersten Quartal 1965 Geborene gilt nach der Übergangsregel des
+    § 38 Abs 2 APG ein Korridorpensionsalter von 62 Jahren und 10 Monaten (Jänner 2028) und es genügen
+    490 Versicherungsmonate (statt 63 Jahre und 504 Monate ab Geburt am 1. April 1965; Stichtag nach dem
+    31. Dezember 2025 vorausgesetzt, ohne Altersteilzeit oder BUAG-Überbrückungsgeld, § 38 Abs 3 und 4).
+    Ohne Erwerbstätigkeit (§ 4 Abs 2 Z 2 APG) geht das. Das sind 26 Monate vor dem Regelpensionsalter von
+    65 Jahren, also 26 mal 0,425 Prozent gleich 11,05 Prozent Abschlag (§ 5 Abs 2 APG): von 1 000 Euro
+    bleiben 889,50 Euro. Wären Sie im April 1965 geboren, müssten Sie bis April 2028 (63 Jahre) warten. -/
 theorem frage_korridorpension :
-    anspruch .korridor .maennlich ⟨1965, 3⟩ 55110 ⟨540, 540, 0⟩ {} (datum 2028 3) = true ∧
-    monateVorRegel .maennlich ⟨1965, 3⟩ (datum 2028 3) = 24 ∧
-    mitAbschlag .korridor 24 100000 = 89800 := by
+    anspruch .korridor .maennlich ⟨1965, 3⟩ 55110 ⟨540, 540, 0⟩ {} (datum 2028 1) = true ∧
+    anspruch .korridor .maennlich ⟨1965, 3⟩ 55110 ⟨540, 540, 0⟩ {} (datum 2027 12) = false ∧
+    anspruch .korridor .maennlich ⟨1965, 4⟩ 55110 ⟨540, 540, 0⟩ {} (datum 2028 3) = false ∧
+    monateVorRegel .maennlich ⟨1965, 3⟩ (datum 2028 1) = 26 ∧
+    mitAbschlag .korridor 26 100000 = 88950 := by
   decide
 
 /-! ## Arbeitslosengeld -/

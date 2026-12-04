@@ -97,8 +97,9 @@ Abfrage: `ris.py judikatur "VwGVG §7" --gericht Vwgh` und `ris.py judikatur "Zu
   gegenstandslos, und die Behörde forscht nach dem Täter.
 * **Betragsgrenzen (`hoechstbetrag_nach_verfahrensart`):** Organstrafverfügung höchstens 90 Euro,
   Anonymverfügung höchstens 365 Euro, Strafverfügung höchstens 600 Euro, das Straferkenntnis nur durch
-  den Strafrahmen der Verwaltungsvorschrift begrenzt. Eine abgekürzte Erledigung ist nie teurer als der
-  Höchstbetrag ihrer Art (`abgekuerzt_unter_strafverfuegung`).
+  den Strafrahmen der Verwaltungsvorschrift begrenzt. Jede abgekürzte Erledigung mit Höchstbetrag
+  (Organstrafverfügung, Anonymverfügung, Strafverfügung) ist nie höher als der Höchstbetrag der
+  Strafverfügung, 600 Euro (`abgekuerzt_unter_strafverfuegung`).
 * **Einspruch gegen die Strafverfügung (`einspruch_wirkung_beispiele`):** Rechtzeitig und nicht
   zurückgezogen führt er zum ordentlichen Verfahren; richtet er sich ausdrücklich nur gegen das
   Ausmaß oder die Kosten, entscheidet dieselbe Behörde. Fristversäumung oder Zurückziehung: die
