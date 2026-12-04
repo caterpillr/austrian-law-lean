@@ -134,7 +134,7 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
 
 Mit den erfassten Regeln kann man Fragen stellen, etwa: „Meine Tochter ist am Wahltag 16. Darf sie wählen?“ Die
 Frage wird zu einer Aussage, die Antwort zu einem Beweis, den Lean prüft. Wie das geht und was dabei zu beachten
-ist, steht auf der Seite [Fragen an das Gesetz](fragen.html).
+ist, steht auf der Seite [Fragen](fragen.html).
 
 ## Fälle
 

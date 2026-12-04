@@ -1,4 +1,4 @@
-# Fragen an das Gesetz
+# Fragen
 
 Wer Regeln eines Gesetzes in Lean aufgeschrieben hat, kann ihnen Fragen stellen. Die Antwort kommt nicht aus einer
 Schätzung, sondern aus einem **Beweis**, den Lean prüft.

@@ -44,7 +44,7 @@ SEITEN = [
     # (Quelle, Ausgabe, Navigation)
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
-    ("site/fragen.md", "fragen.html", "Fragen an das Gesetz"),
+    ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
@@ -351,7 +351,7 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         rel_url = f"fragen/{slug}.html"
         quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
                             f'{q.relative_to(ROOT).as_posix()}</a>' for q in e["quellen"])
-        zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen an das Gesetz</a></p>\n\n'
+        zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen</a></p>\n\n'
         md = (zurueck + f"# Fragen: {e['titel']}\n\n"
               "Jede Antwort ist ein Lean-Satz, den Lean bei jedem Bau des Projekts prüft. Die Antworten "
               "gelten im Modell, keine Rechtsauskunft.\n\n"
@@ -399,7 +399,7 @@ def kursiv(text: str) -> str:
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     karten = ['<a class="entry-card" href="inhalt.html"><b>Was bisher erfasst ist</b>'
               '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
-              '<a class="entry-card" href="fragen.html"><b>Fragen an das Gesetz</b>'
+              '<a class="entry-card" href="fragen.html"><b>Fragen</b>'
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
               '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
