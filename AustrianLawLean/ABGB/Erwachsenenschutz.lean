@@ -139,7 +139,8 @@ mit `Abs1 Z6`.
 * **Die Frist ist je nach Art verschieden (`gesetzlich_endet_frueher`, `abgelaufen_monoton`):** Die
   gesetzliche Erwachsenenvertretung endet nach drei Jahren (36 Monate), die gerichtliche spätestens nach
   fünf Jahren (60 Monate), jeweils vom Beginn oder der Erneuerung an; Widerspruch gibt es nur bei der
-  gesetzlichen, Widerruf nur bei Vorsorgevollmacht und gewählter Vertretung (`widerspruch_nur_gesetzlich`).
+  gesetzlichen, Widerruf nur bei Vorsorgevollmacht und gewählter Vertretung (der Widerspruch ist durch
+  `widerspruch_nur_gesetzlich` bewiesen, der Widerruf nur durch Beispiele, siehe `beendetDurch`).
 * **Vertretung nimmt die Handlungsfähigkeit nicht (`vertretung_schraenkt_nicht_ein`):** Wer
   entscheidungsfähig ist, handelt wirksam, auch mit Erwachsenenvertreter; nur bei einem gerichtlich
   angeordneten Genehmigungsvorbehalt braucht es die Genehmigung. Wer nicht entscheidungsfähig ist und
@@ -203,7 +204,8 @@ inductive Bereich where
   deriving DecidableEq, Repr
 
 /-- § 269 Abs 2: Bei den Bereichen Z 3 bis 8 ist die Vertretung vor Gericht immer mitumfasst; Z 2 ist
-    sie selbst; bei Z 1 (Verwaltungsverfahren) ist sie es nicht. -/
+    sie selbst; bei Z 1 (Verwaltungsverfahren) ist sie nicht kraft Abs 2 mitumfasst (Abs 2 nennt Z 1
+    nicht; das Modell liest das als „nicht mitumfasst“). -/
 def Bereich.vertretungVorGericht : Bereich → Bool
   | .verwaltungsverfahren => false
   | _ => true
@@ -255,8 +257,11 @@ def gerichtlichMoeglich (l : Lage) : Bool :=
 
 /-- Die Art, die für die Person in Betracht kommt: gewählt vor gesetzlich vor gerichtlich. `none`
     heißt: Keine der drei Arten ist nach den Voraussetzungen vorgesehen (zum Beispiel weil die Person
-    schon einen Vertreter hat, noch selbst handeln kann oder eine Vorsorgevollmacht errichten könnte);
-    das Gesetz regelt das nicht als eigene Rechtsfolge. -/
+    schon einen Vertreter hat, noch selbst handeln kann oder will und kann wählen, aber keine nahestehende
+    Person da ist); das Gesetz regelt das nicht als eigene Rechtsfolge. Dass die Person noch eine
+    Vorsorgevollmacht errichten könnte, schließt nur die gewählte Vertretung aus
+    (`kannVorsorgevollmachtErrichten` steht nur in `gewaehltMoeglich`); die gesetzliche und die
+    gerichtliche bleiben im Modell möglich (§ 268 Abs 1 Z 3: „nicht mehr wählen kann oder will“). -/
 def welcheArt (l : Lage) : Option Art :=
   if gewaehltMoeglich l then some .gewaehlt
   else if gesetzlichMoeglich l then some .gesetzlich
@@ -634,7 +639,7 @@ def bestellung (verfuegbar : Kandidat → Bool) : Option Kandidat :=
   kandidatenfolge.find? verfuegbar
 
 /-- Befund (§ 274 Abs 1): Ist die Person aus Vorsorgevollmacht oder Vereinbarung verfügbar, wird sie
-    bestellt, was auf den anderen Stufen auch ist. -/
+    bestellt, auch wenn auf den anderen Stufen jemand verfügbar ist. -/
 theorem vorrang_der_vorsorge (v : Kandidat → Bool) (h : v .ausVorsorgeOderVereinbarung = true) :
     bestellung v = some .ausVorsorgeOderVereinbarung := by
   simp [bestellung, kandidatenfolge, h]

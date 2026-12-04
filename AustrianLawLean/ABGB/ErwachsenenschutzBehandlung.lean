@@ -77,14 +77,18 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
 * **Verbindliche Patientenverfügung geht vor (`patientenverfuegung_geht_vor`):** Hat die nicht
   entscheidungsfähige Person die Behandlung in einer verbindlichen Patientenverfügung abgelehnt (ohne
   Hinweise auf deren Unwirksamkeit), unterbleibt sie, auch bei Notfall, mit Zustimmung des Vertreters und
-  bei Ablehnung (§ 253 Abs 4). Eine nur „beachtliche“ Verfügung (etwa nach acht Jahren, § 7 PatVG) hat
+  bei Ablehnung (§ 253 Abs 4). **Annahme:** Die Verfügung ist bekannt oder wird ohne gefährliche
+  Verzögerung gefunden; nach § 12 PatVG bleibt die medizinische Notfallversorgung unberührt, wenn der mit
+  der Suche nach einer Patientenverfügung verbundene Zeitaufwand das Leben oder die Gesundheit ernstlich
+  gefährdet (nicht modelliert). Eine nur „beachtliche“ Verfügung (etwa nach acht Jahren, § 7 PatVG) hat
   diese Wirkung nicht (`beachtliche_verfuegung_bindet_nicht`).
 * **Ablehnung durch die Person braucht das Gericht (`ablehnung_braucht_gericht`):** Gibt die nicht
   entscheidungsfähige Person zu erkennen, dass sie die Behandlung ablehnt, genügt die Zustimmung des
   Vertreters nicht; es braucht die gerichtliche Genehmigung (§ 254 Abs 1), außer im Notfall (Abs 3).
 * **Notfall (`notfall_keine_zustimmung`):** Bei Gefährdung des Lebens, Gefahr schwerer Gesundheitsschäden
   oder starken Schmerzen ist weder die Zustimmung des Vertreters noch die Genehmigung des Gerichts
-  erforderlich (§ 253 Abs 3, § 254 Abs 3), aber nicht gegen eine verbindliche Patientenverfügung.
+  erforderlich (§ 253 Abs 3, § 254 Abs 3), aber nicht gegen eine bekannte verbindliche
+  Patientenverfügung (zum Vorbehalt des § 12 PatVG siehe oben).
 * **Ohne Vertreter fehlt die Zustimmung (`ohne_zustaendigen_vertreter_fehlt_zustimmung`):** Nur ein
   Vertreter, dessen Wirkungsbereich die medizinische Behandlung (§ 269 Abs 1 Z 5) umfasst, kann zustimmen.
 * **Sterilisation und Forschung (`sterilisation_immer_mit_gericht`, `forschung_ablehnung_geht_vor`):**
@@ -104,8 +108,8 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
   durch das Gericht (§ 254 Abs 2), die Behandlung nach dem Notfall nur als Pflicht (`nachNotfall`).
 * Die Gerichtsverfahren selbst, Beschaffenheit der Ethikkommission, die Einzelheiten des
   Wohnortwechsels (Heimvertrag, Rückkehrmöglichkeit als Tatsache), die Erforderlichkeit zur Wahrung des
-  Wohles (Parameter), die Sonderregel für die Vorsorgebevollmächtigten beim Wohnort im Inland
-  (§ 257 Abs 4: Gerichtsgenehmigung nur bei dauerhafter Verlegung ins Ausland).
+  Wohles (Parameter). Die Sonderregel für Vorsorgebevollmächtigte beim Wohnort (§ 257 Abs 4:
+  Gerichtsgenehmigung nur bei dauerhafter Verlegung ins Ausland) ist in `wohnort` abgebildet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -173,7 +177,8 @@ def Behandlung.zustimmung (b : Behandlung) : Zustimmung :=
 def verbindlicheAblehnung (s : PatVG.Patientenverfuegung.Status) : Bool :=
   decide (s = .verbindlich)
 
-/-- Befund (§ 252 Abs 1): Wer entscheidungsfähig ist, willigt nur selbst ein, was sonst gilt. -/
+/-- Befund (§ 252 Abs 1): Wer entscheidungsfähig ist, willigt nur selbst ein; ein Vertreter, eine
+    Patientenverfügung oder ein Notfall ändern daran nichts. -/
 theorem entscheidungsfaehig_nur_selbst (b : Behandlung) (h : b.entscheidungsfaehig = true) :
     b.zustimmung = .patientSelbst := by
   simp [Behandlung.zustimmung, h]
@@ -271,9 +276,12 @@ inductive SterilisationErg where
 def sterilisation (gefahrWegenLeidens : Bool) : SterilisationErg :=
   if gefahrWegenLeidens then .nurMitGerichtsgenehmigung else .unzulaessig
 
-/-- Befund (§ 255): Eine Zustimmung ohne gerichtliche Genehmigung gibt es nie. -/
+/-- Befund (§ 255): Eine Zustimmung ohne gerichtliche Genehmigung gibt es nie (der Ergebnistyp kennt
+    keine solche Möglichkeit); der Vertreter darf nur bei Gefahr wegen des Leidens zustimmen, und dann
+    nur mit Genehmigung. -/
 theorem sterilisation_immer_mit_gericht (g : Bool) :
-    sterilisation g = .unzulaessig ∨ sterilisation g = .nurMitGerichtsgenehmigung := by
+    (sterilisation g = .nurMitGerichtsgenehmigung ↔ g = true) ∧
+    (sterilisation g = .unzulaessig ↔ g = false) := by
   cases g <;> simp [sterilisation]
 
 /-- Ergebnis für Forschung (§ 256). -/

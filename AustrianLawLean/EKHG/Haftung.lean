@@ -84,27 +84,35 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
   Verhalten eines Tieres, so gilt er nach § 9 Abs 2 nur dann als unabwendbar, wenn außerdem alle
   gebotene Sorgfalt beachtet wurde und keine unmittelbar ausgelöste außergewöhnliche Betriebsgefahr
   vorliegt.
-* **Mitverschulden wie im ABGB (`mitverschulden_wie_abgb`):** § 7 verweist auf § 1304 ABGB; der
-  Ersatz ist derselbe wie dort, mit der Zurechnung nach Abs 2 (`zurechnung_bei_sachschaden`).
+* **Mitverschulden wie im ABGB (`mitverschulden_wie_abgb`):** § 7 verweist auf § 1304 ABGB; das Modell
+  verwendet dieselbe Teilung `ersatz`/`eigenanteil` wie dort. Der Satz selbst belegt nur, dass Ersatz und
+  Eigenanteil zusammen den Schaden ergeben. Die Zurechnung nach Abs 2 steht in `anrechenbaresVerschulden`
+  (`zurechnung_bei_sachschaden`, nur diese Funktion); sie ist mit `ersatz` nicht verdrahtet, den Anteil
+  übergibt der Aufrufer.
 * **Höchstbeträge (`kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`,
   `verringerung_summe_hoechstens_hoechstbetrag`):** Der Kapitalersatz für den einzelnen Verletzten
-  ist höchstens 2 130 000 Euro; je mehr Kapital, desto kleiner die Rentengrenze (bei vollem Kapital
-  null); bei mehreren Geschädigten sinkt die Summe der verringerten Ersätze nie über den
-  Höchstbetrag.
+  ist höchstens 2 130 000 Euro; je mehr Kapital, desto kleiner oder gleich die Rentengrenze (Treppenfunktion,
+  bei vollem Kapital null); bei mehreren Geschädigten steigt die Summe der verringerten Ersätze nie über
+  den Höchstbetrag.
 
 **Annahmen:** (1) Beträge in ganzen Cent. (2) Dass der Unfall „beim Betrieb“ geschah, dass ein
 Ereignis unabwendbar ist, Sorgfalt beachtet wurde und eine außergewöhnliche Betriebsgefahr
 vorliegt, sind Parameter (unbestimmte Begriffe, Einzelfall, RS0058444). (3) Für die Höhe wird zuerst
 das Mitverschulden berücksichtigt und dann der Höchstbetrag angewendet (`ersatzKapital`); die
-Reihenfolge ist im Gesetz nicht geregelt (**Annahme**). (4) Die Verringerung nach § 15 Abs 3 und
+Reihenfolge ist im Gesetz nicht geregelt (**Annahme, offen**, kein Rechtsprechungsbeleg gefunden;
+GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`). (4) Die Verringerung nach § 15 Abs 3 und
 § 16 Abs 2 rundet jeden Ersatz ab.
 
 ## Nicht modelliert
 
 * Die Eisenbahn im Einzelnen (§ 2 Abs 1), das Schadensumfang-Kapitel (§§ 12 bis 14: Rente,
   Kapitalabfindung, Mehrbedarf), § 9a (Beförderung), § 10 (Fahrzeuge in Betrieb gesetzt), § 11
-  (außergewöhnliche Betriebsgefahr und mehrere Beteiligte), § 6 (Schwarzfahrt), § 5 Abs 2 (mehrere
-  Halter zur ungeteilten Hand), § 8 (mehrere Beteiligte: Regress).
+  (Ausgleich unter mehreren Beteiligten), § 6 (Schwarzfahrt), § 5 Abs 2 (mehrere Halter zur
+  ungeteilten Hand), § 8 (mehrere Beteiligte: der Geschädigte kann sich an jeden halten, Haftung zur
+  ungeteilten Hand bis zu den Höchstbeträgen; der Regress unter ihnen steht in § 11).
+* § 3 (beförderte Personen): Das Gesetz gilt nicht für Personen, die ohne den Willen des Halters befördert
+  wurden oder beim Betrieb tätig waren (`NOR40055771`). Das Modell nimmt an, dass Insassen mit Willen des
+  Halters mitfahren und nicht beim Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
 * § 15 Abs 3 Z 2 und 3 (Omnibusse, Lastkraftwagen, Gefahrgut) und § 16 Abs 1 Z 2 (Gefahrgut); § 16
   Abs 3 (Liegenschaften bei Eisenbahnunfällen). Ob die Höchstbeträge bei Verschuldenshaftung
   nach dem ABGB gelten, ist nicht modelliert.

@@ -360,13 +360,13 @@ Sonnet-Subagent nach `PAKET.md`, seriell: ein Paket nach dem anderen, nach jedem
 Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket prüfen, was schon modelliert ist (`grep -rl`), und
 nur Neues anlegen.
 
-- ~~**AP 26 — Schadenersatz & Haftung (ABGB, EKHG):**~~ Erledigt (`ABGB/HaftungDritte.lean`, `ABGB/Schadenersatz.lean`, `EKHG/Haftung.lean`, `Faelle/HundUndFahrrad.lean`, `Fragen/Schadenersatz.lean`). Offen: Nicht modelliert: § 1295 Abs 2, § 1323, § 1327 (Tötung), Schmerzengeldbemessung, Verjährungsunterbrechung (§§ 1494 ff), mehrere Schädiger (§ 1302), Deliktsfähigkeit (§ 1308), Dienstnehmerhaftung (DHG), Produkthaftung (PHG), EKHG §§ 6, 9a, 10 bis 14, § 11, Höchstbeträge für Busse, LKW und Gefahrgut (§ 15 Abs 3 Z 2 und 3, § 16 Abs 1 Z 2), Eisenbahn im Einzelnen, Reihenfolge Mitverschulden und Höchstbetrag. *Ursprünglicher Plan:* Verschulden und Rechtswidrigkeit (§§ 1293 bis
+- ~~**AP 26 — Schadenersatz & Haftung (ABGB, EKHG):**~~ Erledigt (`ABGB/HaftungDritte.lean`, `ABGB/Schadenersatz.lean`, `EKHG/Haftung.lean`, `Faelle/HundUndFahrrad.lean`, `Fragen/Schadenersatz.lean`). Offen: Nicht modelliert: § 1295 Abs 2, § 1323, § 1327 (Tötung), Schmerzengeldbemessung, Verjährungsunterbrechung (§§ 1494 ff), mehrere Schädiger (§ 1302), Deliktsfähigkeit (§ 1308), Dienstnehmerhaftung (DHG), Produkthaftung (PHG), EKHG §§ 6, 9a, 10 bis 14, § 11, Höchstbeträge für Busse, LKW und Gefahrgut (§ 15 Abs 3 Z 2 und 3, § 16 Abs 1 Z 2), Eisenbahn im Einzelnen, Reihenfolge Mitverschulden und Höchstbetrag (offen, Issue-Entwurf), § 1489 Höchstfrist bei später Kenntnis (offen, Issue-Entwurf), § 9 Abs 2 EKHG Ausweichen vor Tieren (offen, Issue-Entwurf), § 3 EKHG (beförderte Personen). *Ursprünglicher Plan:* Verschulden und Rechtswidrigkeit (§§ 1293 bis
   1297), Beweislast (§ 1296, § 1298), Mitverschulden (§ 1304), Gehilfenhaftung (§§ 1313a, 1315),
   Tierhalter (§ 1320), Wegehalter (§ 1319a), Gebäude (§ 1319), Schmerzengeld (§ 1325), Verjährung
   (§ 1489). EKHG: Gefährdungshaftung (§§ 1, 5), Ausschluss bei unabwendbarem Ereignis (§ 9),
   Mitverschulden (§ 7), Haftungshöchstbeträge (§ 15). *Lieferung:* Fall 4.3 „Der Hund und das Fahrrad“
   oder ähnlich (Gruppe 4).
-- ~~**AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):**~~ Erledigt (`ABGB/Erwachsenenschutz.lean`, `ABGB/ErwachsenenschutzBehandlung.lean`, `Faelle/Vorsorge.lean`, `Fragen/Erwachsenenschutz.lean`, `PatVG/Patientenverfuegung.lean`). Offen: Nicht modelliert: Erwachsenenvertreter-Verfügung (§ 244), Gerichtsverfahren, Berichts- und Rechnungslegung (§ 259), Entschädigung (§ 276), Kuratel (§§ 277 ff), Vertretung vor Gericht bei gewählter Vertretung (§ 265), Registrierung im ÖZVV im Einzelnen (ErwSchVG), Ersetzung der Zustimmung durch das Gericht (§ 254 Abs 2), Übergangsrecht § 1503 Abs 27, PatVG §§ 12 bis 14d (Behandlungssituation, Register, ELGA). *Ursprünglicher Plan:* Vorsorgevollmacht (§§ 260 ff),
+- ~~**AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):**~~ Erledigt (`ABGB/Erwachsenenschutz.lean`, `ABGB/ErwachsenenschutzBehandlung.lean`, `Faelle/Vorsorge.lean`, `Fragen/Erwachsenenschutz.lean`, `PatVG/Patientenverfuegung.lean`). Offen: Nicht modelliert: Erwachsenenvertreter-Verfügung (§ 244), Gerichtsverfahren, Berichts- und Rechnungslegung (§ 259), Entschädigung (§ 276), Kuratel (§§ 277 ff), Vertretung vor Gericht bei gewählter Vertretung (§ 265), Registrierung im ÖZVV im Einzelnen (ErwSchVG), Ersetzung der Zustimmung durch das Gericht (§ 254 Abs 2), Übergangsrecht § 1503 Abs 27, PatVG §§ 12 bis 14d (Behandlungssituation, Register, ELGA), § 7 Abs 5 PatVG Zeitpunkt des Verlusts der Entscheidungsfähigkeit (offen, Issue-Entwurf). *Ursprünglicher Plan:* Vorsorgevollmacht (§§ 260 ff),
   gewählte, gesetzliche und gerichtliche Erwachsenenvertretung (§§ 264 ff, 268 ff, 271 ff),
   Entscheidungsfähigkeit (§ 24), Wirkungsbereich und Dauer (§ 246, Erneuerung), medizinische Behandlung
   (§§ 252 ff), Registrierung im ÖZVV. PatVG: verbindliche und andere Patientenverfügung (§§ 4 ff,
@@ -394,6 +394,63 @@ nur Neues anlegen.
   irreführende Geschäftspraktiken (§§ 1, 2 UWG), schwarze Liste (Anhang), Markenschutz und
   Verletzung (§§ 10, 10a MSchG), Schwellenwerte und Direktvergabe (§§ 12, 46 BVergG 2018).
   *Lieferung:* Fall 5.6 (Gruppe 5).
+
+### Ring 5 — Weitere Alltagsgebiete (seit 4. 12. 2026)
+
+Harald hat nach Ring 4 zehn weitere Gebiete genannt. Ablauf wie bei Ring 4: je Paket ein
+Sonnet-Subagent nach `PAKET.md`, seriell, nach jedem Paket Commit; danach Review aller Pakete.
+Die Paragraphenlisten sind Kandidaten aus dem Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket
+prüfen, was schon modelliert ist, und nur Neues anlegen.
+
+- **AP 34 — Testament & Verlassenschaftsverfahren (ABGB, AußStrG):** Formen der letztwilligen
+  Verfügung (§§ 577 bis 583 ABGB: eigenhändig, fremdhändig mit drei Zeugen, Nottestament, Zeugen),
+  Widerruf (§§ 713 ff), Vermächtnis (§§ 647 ff), Erbantrittserklärung bedingt/unbedingt (§§ 799 ff),
+  Einantwortung (§ 797), Verlassenschaftsverfahren (AußStrG §§ 143 ff: Todesfallaufnahme,
+  Verlassenschaft ohne Abhandlung bei geringem Wert § 153, Überlassung an Zahlungs statt § 154,
+  Inventar § 165). Nicht doppelt: `ABGB/Erbrecht`, `ABGB/Testierfaehigkeit`, `ABGB/Erbunwuerdigkeit`.
+  *Lieferung:* Fall 1.7.
+- **AP 35 — Lohnsteuer & Arbeitnehmerveranlagung (EStG):** Pflicht- und Antragsveranlagung (§ 41),
+  Sonderzahlungen und Jahressechstel (§ 67 Abs 1 und 2), Werbungskosten und Pauschale (§ 16, § 16
+  Abs 3), Pendlerpauschale und Pendlereuro (§ 16 Abs 1 Z 6, § 33 Abs 5 Z 4), Sonderausgaben (§ 18),
+  außergewöhnliche Belastung und Selbstbehalt (§§ 34, 35), Frist für die Antragsveranlagung (fünf
+  Jahre). Nicht doppelt: `EStG/Tarif`, `EStG/Absetzbetraege`. *Lieferung:* Fall 2.6.
+- **AP 36 — Aufenthalt & Rot-Weiß-Rot-Karte (NAG, AuslBG):** Aufenthaltstitel (§ 8 NAG), allgemeine
+  Voraussetzungen (§ 11 NAG, Unterhaltsmittel nach ASVG-Richtsatz), Gültigkeitsdauer und Verlängerung
+  (§§ 20, 24), Rot-Weiß-Rot-Karte und RWR-Karte plus (§§ 41, 41a NAG), Daueraufenthalt EU (§ 45),
+  Familienzusammenführung (§ 46); AuslBG: Punktesystem für besonders Hochqualifizierte, Fachkräfte in
+  Mangelberufen und sonstige Schlüsselkräfte (§§ 12 bis 12c, Anlagen A bis C), Mindestentgelt.
+  *Lieferung:* Fall 7.5.
+- **AP 37 — Sozialhilfe & Wohnbeihilfe (SH-GG, Landesrecht):** Sozialhilfe-Grundsatzgesetz
+  (Höchstsätze § 5, Anrechnung von Einkommen und Vermögen § 7, Schonvermögen), Ausführung in zwei
+  Ländern (etwa Wien: WMG; Steiermark oder Oberösterreich: Sozialhilfegesetz), Wohnbeihilfe in Wien
+  (WWFSG: zumutbarer Wohnungsaufwand, anrechenbare Fläche). Länderauswahl nach Muster
+  `Jugendschutz.lean` (`none`, wo nicht modelliert). *Lieferung:* Fall 2.7.
+- **AP 38 — Tierhaltung & Hunde (TSchG, Landesrecht):** Tierquälerei und Haltungspflichten (§§ 5, 13
+  TSchG), Kennzeichnung und Registrierung von Hunden (§ 24a TSchG), Hundehaltung im Landesrecht
+  (Wien: Tierhaltegesetz mit Hundeführschein für Listenhunde, Leinen- und Maulkorbpflicht;
+  Niederösterreich: Hundehaltegesetz, auffällige Hunde), Hundeabgabe (Wien). Nicht doppelt:
+  § 1320 ABGB in `ABGB/HaftungDritte`. *Lieferung:* Fall 6.7.
+- **AP 39 — Arbeitskräfteüberlassung (AÜG):** Begriff (§ 3), Entgelt und Vergleichbarkeit mit dem
+  Beschäftigerbetrieb (§ 10), Vereinbarungen (§ 11), Mitteilungspflichten (§ 12), Fürsorgepflichten
+  des Beschäftigers (§ 6), Haftung des Beschäftigers (§ 14), grenzüberschreitende Überlassung im
+  Überblick. *Lieferung:* Fall 2.8.
+- **AP 40 — Verbandsverantwortlichkeit (VbVG):** Verband (§ 1), Entscheidungsträger und Mitarbeiter
+  (§ 2), Zurechnung (§ 3 Abs 2 und 3), Verbandsgeldbuße in Tagessätzen (§ 4: Zahl nach Strafdrohung,
+  Höhe nach Ertragslage, Höchstbetrag), Milderung und Erschwerung (§ 5), bedingte Nachsicht (§§ 6, 7),
+  Diversion (§ 19). *Lieferung:* Fall 5.7.
+- **AP 41 — Energie & Strom (ElWOG bzw. ElWG, ggf. EAG):** im RIS prüfen, welches Gesetz gilt (das
+  neue Elektrizitätswirtschaftsgesetz löst das ElWOG 2010 ab); Grundversorgung, Abschaltung bei
+  Zahlungsverzug (Mahnung, Fristen), Preisänderung und Kündigungsrecht, Wechsel des Lieferanten,
+  Energiegemeinschaften, Netzbereitstellung und Eigenerzeugung (PV). *Lieferung:* Fall 3.5.
+- **AP 42 — Waffenbesitzkarte & Waffenpass (WaffG):** Kategorien (§§ 17 bis 19, 30 ff), Verlässlichkeit
+  (§ 8), Mindestalter (§ 11), Waffenbesitzkarte und Waffenpass (§§ 20, 21), Rechtfertigung und Bedarf
+  (§ 22), Anzahl der Waffen (§ 23), Überprüfung der Verlässlichkeit (§ 25), Registrierung Kategorie C
+  (§ 33), Führen und Verwahren (§§ 7, 16b). Nicht doppelt: `WaffG/Waffenverbot`, `WaffG/Vorlaeufig`.
+  *Lieferung:* Fall 6.8.
+- **AP 43 — Fischerei (Landesrecht):** Fischereigesetze zweier bis dreier Länder (etwa Niederösterreich,
+  Oberösterreich, Kärnten): Fischerkarte und Gastfischerkarte, Prüfung, Fischereirecht und
+  Fischereiberechtigter, Schonzeiten und Brittelmaße (meist Verordnung), Mindestalter. Länderauswahl
+  nach Muster `Jugendschutz.lean`. *Lieferung:* Fall 4.5.
 
 ### Empfohlene Reihenfolge
 
@@ -425,9 +482,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Ablage in `reviews/`
 (Ablauf: AGENTS.md Abschnitt 4 Punkt 5). Stand 4. 12. 2026:
 
-- **Geprüft und eingearbeitet:** AP 8, 9, 13 bis 19, 23 bis 25 (`reviews/2026-12-04-*.md`).
+- **Geprüft und eingearbeitet:** AP 8, 9, 13 bis 19, 23 bis 27 (`reviews/2026-12-04-*.md`).
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG), AP 31 (JN, ZPO, GGG; Zuordnung der GGG-Fußnotenbeträge prüfen), AP 32 (VersVG, PRG), AP 33 (UWG, MSchG, BVergG). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG), AP 31 (JN, ZPO, GGG; Zuordnung der GGG-Fußnotenbeträge prüfen), AP 32 (VersVG, PRG), AP 33 (UWG, MSchG, BVergG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

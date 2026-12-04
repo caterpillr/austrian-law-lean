@@ -59,15 +59,20 @@ Abgefragt: `ris.py judikatur "PatVG §6" --gericht Justiz` (1 Treffer).
   Grunde gelegt (`beachtlich`), solange sie nicht nach § 10 unwirksam ist.
 * **Acht Jahre (`verfristet_nur_beachtlich`):** Nach Ablauf der Frist (96 Monate, oder die kürzere,
   die der Patient bestimmt hat) ist die sonst vollständige Verfügung nicht mehr verbindlich, aber noch
-  beachtlich. Wer die Entscheidungsfähigkeit verloren hat und nicht mehr erneuern kann, behält die
-  Verbindlichkeit (`bleibt_ohne_erneuerungsmoeglichkeit_verbindlich`, § 7 Abs 5).
+  beachtlich. Wer mangels Entscheidungsfähigkeit nicht erneuern kann, behält die Verbindlichkeit
+  (`bleibt_ohne_erneuerungsmoeglichkeit_verbindlich`, § 7 Abs 5). **Offen:** Das Modell kennt keinen
+  Zeitpunkt für den Verlust der Entscheidungsfähigkeit. War die Frist schon vor diesem Verlust
+  abgelaufen, lebt die Verbindlichkeit im Modell wieder auf (`status { vollstaendig with
+  kannNichtErneuern := true } 200 = .verbindlich`); ob Abs 5 das trägt oder nur eine noch bestehende
+  Verbindlichkeit erhält („verliert nicht“), ist ungeklärt (GitHub-Issue-Entwurf in
+  `paket/tmp-review-ap26-ap27/issues.md`).
 * **Zeit macht nie verbindlicher (`verbindlich_frueher_auch`):** Ist die Verfügung nach `m` Monaten
   verbindlich, ist sie es auch nach weniger Monaten; die Erneuerung setzt die Zählung neu an (Parameter
   `monate` ist die Zeit seit Errichtung oder letzter Erneuerung).
 * **Widerruf und Unwirksamkeit gehen vor (`widerruf_geht_vor`):** Eine widerrufene oder nach § 10 Abs 1
   unwirksame Verfügung ist weder verbindlich noch beachtlich.
-* **Je mehr Voraussetzungen, desto mehr Gewicht (`gewicht_monoton`):** Im Zählmaß des Modells erhöht jede
-  zusätzlich erfüllte Voraussetzung das Gewicht nie (§ 9).
+* **Je mehr Voraussetzungen, desto mehr Gewicht (`gewicht_monoton`):** Im Zählmaß des Modells senkt jede
+  zusätzlich erfüllte Voraussetzung das Gewicht nie (§ 9); es steigt sogar immer um genau 1.
 
 **Annahmen:** Zeiten sind ganze Monate; „nach Ablauf von acht Jahren“ heißt „mindestens 96 Monate“. Eine
 vom Patienten bestimmte Frist gilt nur, wenn sie kürzer als acht Jahre ist (Minimum).
@@ -149,8 +154,9 @@ def Verfuegung.fristMonate (v : Verfuegung) : Nat :=
   | none => 96
   | some k => min 96 k
 
-/-- § 10: Die Verfügung ist unwirksam, widerrufen oder durch Zeit- oder Wissenschaftsänderung
-    überholt (Abs 1 Z 1 bis 3, Abs 2). -/
+/-- § 10: Die Verfügung ist unwirksam, widerrufen oder durch Wissenschaftsänderung überholt
+    (Abs 1 Z 1 bis 3, Abs 2). Der Zeitablauf macht nach § 7 nur unverbindlich (`fristOk`), nicht
+    unwirksam. -/
 def Verfuegung.unwirksam (v : Verfuegung) : Bool :=
   v.nichtFreiOderErnstlich || v.inhaltStrafrechtlichUnzulaessig || v.wissenschaftWesentlichGeaendert
     || v.widerrufen
@@ -165,7 +171,9 @@ def Verfuegung.formOk (v : Verfuegung) : Bool :=
   v.schriftlichMitDatum && v.vorBerufsperson && v.belehrt && v.belehrungDokumentiert
 
 /-- § 7 Abs 1 und 5: Die Verbindlichkeit besteht noch. `monate` ist die Zeit seit der Errichtung oder
-    der letzten Erneuerung. Wer nicht erneuern kann, behält sie. -/
+    der letzten Erneuerung. Wer nicht erneuern kann, behält sie (§ 7 Abs 5). **Offen:** Ein Zeitpunkt für
+    den Verlust der Entscheidungsfähigkeit fehlt; das Modell lässt eine schon abgelaufene Verfügung
+    wieder verbindlich werden, sobald `kannNichtErneuern` gilt. -/
 def Verfuegung.fristOk (v : Verfuegung) (monate : Nat) : Bool :=
   v.kannNichtErneuern || decide (monate < v.fristMonate)
 
@@ -206,8 +214,9 @@ theorem verfristet_nur_beachtlich (v : Verfuegung) (m : Nat)
   have : v.fristOk m = false := by simp [Verfuegung.fristOk, hn]; omega
   simp [status, he, hh, hu, hi, ha, hf, this]
 
-/-- Befund (§ 7 Abs 5): Wer mangels Entscheidungsfähigkeit nicht erneuern kann, behält die
-    Verbindlichkeit, auch nach Ablauf der Frist. -/
+/-- Befund (§ 7 Abs 5), im Modell: Wer mangels Entscheidungsfähigkeit nicht erneuern kann, behält die
+    Verbindlichkeit, auch nach Ablauf der Frist. **Offen:** ob auch dann, wenn die Frist abgelief, bevor
+    die Entscheidungsfähigkeit wegfiel (Wortlaut: „verliert nicht … solange“). -/
 theorem bleibt_ohne_erneuerungsmoeglichkeit_verbindlich (m : Nat) :
     status { vollstaendig with kannNichtErneuern := true } m = .verbindlich := by
   simp [status, vollstaendig, Verfuegung.unwirksam, Verfuegung.inhaltOk, Verfuegung.formOk,

@@ -36,7 +36,9 @@ zur Behandlung (`ABGB.ErwachsenenschutzBehandlung`) und Patientenverfügung (`Pa
   verbindlich (Frist 96 Monate, § 7 Abs 1 PatVG); die Beatmung unterbleibt, auch wenn Berta zustimmen
   würde (§ 253 Abs 4 ABGB) (`beatmung_unterbleibt`).
 * **Nach neun Jahren, aber nicht entscheidungsfähig:** Die Verbindlichkeit besteht fort, solange Anton
-  mangels Entscheidungsfähigkeit nicht erneuern kann (§ 7 Abs 5 PatVG). Hätte er erneuern können, wäre
+  mangels Entscheidungsfähigkeit nicht erneuern kann (§ 7 Abs 5 PatVG). **Offen:** Das Modell kennt den
+  Zeitpunkt nicht, zu dem Anton die Entscheidungsfähigkeit verlor; ob Abs 5 auch trägt, wenn die 96
+  Monate davor abliefen, ist ungeklärt (GitHub-Issue-Entwurf). Hätte er erneuern können, wäre
   die Verfügung nach 110 Monaten nur noch beachtlich (§ 8 PatVG); dann entscheidet Berta
   (`verfuegung_nach_neun_jahren`).
 * **Ablehnung und Notfall:** Lehnt Anton die Operation ab, braucht Berta die Genehmigung des Gerichts
@@ -112,7 +114,8 @@ theorem beatmung_unterbleibt :
 
 /-- Teil 3: Nach 110 Monaten wäre die Verfügung bei einem Patienten, der noch hätte erneuern können, nur
     noch beachtlich und bindet Berta nicht; dann ist ihre Zustimmung maßgeblich. Kann Anton wegen seiner
-    Demenz nicht erneuern, bleibt sie verbindlich (§ 7 Abs 5 PatVG). -/
+    Demenz nicht erneuern, bleibt sie im Modell verbindlich (§ 7 Abs 5 PatVG; **offen**, ob auch bei
+    Verlust der Entscheidungsfähigkeit erst nach Fristablauf). -/
 theorem verfuegung_nach_neun_jahren :
     status antonsVerfuegung 110 = .beachtlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,

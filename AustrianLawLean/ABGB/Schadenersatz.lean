@@ -73,7 +73,8 @@ es zahllose Rechtssätze, hier nicht ausgewertet; zu § 1325 siehe auch `Faelle/
   bei Vertrag Haftung, sonst keine.
 * **Mitverschulden zerlegt den Schaden exakt (`mitverschulden_summe`, `ersatz_monoton_im_anteil`):**
   Ersatz und eigener Anteil ergeben immer den ganzen Schaden; je größer der Anteil des Geschädigten
-  (bei gleichem Nenner), desto kleiner der Ersatz. Lässt sich das Verhältnis nicht bestimmen, ist es
+  (bei gleichem Nenner), desto kleiner oder gleich der Ersatz (schwache Monotonie, wegen der
+  Abrundung ganzer Cent kann der Ersatz bei zwei Anteilen gleich bleiben). Lässt sich das Verhältnis nicht bestimmen, ist es
   genau halb (`unbestimmt_ist_halbe_halbe`).
 * **Schmerzengeld nur auf Verlangen (`schmerzengeld_nur_auf_verlangen`):** Ohne Verlangen setzt sich
   der Ersatz bei Körperverletzung nur aus Heilungskosten und Verdienst zusammen; künftig entgehender
@@ -82,12 +83,17 @@ es zahllose Rechtssätze, hier nicht ausgewertet; zu § 1325 siehe auch `Faelle/
   oder Schädiger oder bei vorsätzlicher Straftat mit mehr als einjähriger Strafdrohung erlischt das
   Klagerecht erst nach 30 Jahren; je später die Kenntnis, desto später
   die Verjährung der kurzen Frist (`spaetere_kenntnis_nie_frueher_verjaehrt`, ohne Vorsatzstraftat).
+  **Offen:** Das Modell deckelt die kurze Frist bei später Kenntnis nicht auf 30 Jahre ab Schadenseintritt
+  (Kenntnis in Monat 340 ergibt `klagefrist ⟨0, some 340, false⟩ = 376`, ohne Kenntnis wäre schon nach 360
+  Schluss). Ob § 1489 Satz 2 eine absolute Höchstfrist auch bei später Kenntnis ist, ist ungeklärt
+  (GitHub-Issue-Entwurf, `paket/tmp-review-ap26-ap27/issues.md`).
 
 **Annahmen:** (1) Beträge in ganzen Cent; beim Mitverschulden trägt der Geschädigte den Rest der
 ganzzahligen Division mit (der Ersatz wird abgerundet). (2) Zeitpunkte sind ganze Monate; „drei Jahre“
 sind 36 Monate, „dreißig Jahre“ 360 Monate, und die Klage ist rechtzeitig, wenn sie spätestens im
 letzten Monat der Frist erhoben wird. Der Beginn der 30-Jahres-Frist ist im Gesetz nicht genannt; das
-Modell rechnet ab Schadenseintritt (Annahme, **Lehre**). (3) Ob jemand untüchtig, rechtswidrig,
+Modell rechnet ab Schadenseintritt (Annahme, **Lehre**, ohne Fundstelle, **offen**: ebenso ob die
+30 Jahre auch bei später Kenntnis als Höchstfrist gelten). (3) Ob jemand untüchtig, rechtswidrig,
 schuldhaft handelte, ist ein Parameter des Aufrufers, ebenso der Verschuldensgrad, die Höhe von
 Schmerzengeld und die Verschuldensteilung (Ermessen des Gerichts).
 
@@ -213,8 +219,10 @@ def verschuldenGilt (verbindlichkeitVerletzt : Bool) (verschuldenBewiesen entlas
   else verschuldenBewiesen                                -- § 1296
 
 /-- § 1298 Satz 2: Haftet der Schuldner vertraglich nur für grobe Fahrlässigkeit, muss er auch
-    beweisen, dass es an dieser Voraussetzung fehlt: Verschulden gilt, wenn nicht beides bewiesen
-    wurde (Entlastung vom Verschulden überhaupt und vom Vorwurf grober Fahrlässigkeit). -/
+    beweisen, dass es an dieser Voraussetzung fehlt: Verschulden gilt, wenn keiner der beiden Beweise
+    gelungen ist (weder die Entlastung vom Verschulden überhaupt noch der Beweis, dass keine grobe
+    Fahrlässigkeit vorliegt). Gelingt einer, gilt es nicht: Wer beweist, dass ihn gar kein Verschulden
+    trifft, hat auch grobe Fahrlässigkeit ausgeschlossen. -/
 def verschuldenGiltNurGrob (entlastungBewiesen keineGrobeFahrlaessigkeitBewiesen : Bool) : Bool :=
   !(entlastungBewiesen || keineGrobeFahrlaessigkeitBewiesen)
 
@@ -279,8 +287,9 @@ theorem mitverschulden_summe (schaden : Nat) (a : Anteil) :
   unfold eigenanteil
   omega
 
-/-- Befund (§ 1304): Bei gleichem Nenner ist der Ersatz umso kleiner, je größer der Anteil des
-    Geschädigten (mehr Mitverschulden, weniger Ersatz). -/
+/-- Befund (§ 1304): Bei gleichem Nenner ist der Ersatz bei größerem Anteil des Geschädigten nie größer
+    (schwache Monotonie `≤`: mehr Mitverschulden, nicht mehr Ersatz; wegen der Abrundung kann er
+    gleich bleiben). -/
 theorem ersatz_monoton_im_anteil (schaden z z' n : Nat) (hn : 0 < n) (hz : z ≤ z') :
     ersatz schaden (some (z', n)) ≤ ersatz schaden (some (z, n)) := by
   simp only [ersatz, Nat.ne_of_gt hn, ite_false]
@@ -363,7 +372,9 @@ structure Verjaehrungsfall where
 
 /-- Letzter Monat, in dem die Klage noch rechtzeitig erhoben werden kann: 36 Monate nach der Kenntnis
     (Satz 1), bei unbekanntem Schaden oder Schädiger oder bei Vorsatzstraftat 360 Monate nach dem
-    Schadenseintritt (Satz 2; der Beginn der 30 Jahre ist im Gesetz nicht genannt, Annahme: Schaden). -/
+    Schadenseintritt (Satz 2; der Beginn der 30 Jahre ist im Gesetz nicht genannt, Annahme: Schaden).
+    **Offen:** Bei Kenntnis (`some k`, keine Vorsatzstraftat) gibt es keine Obergrenze `schadenMonat + 360`;
+    ob die 30 Jahre auch dann eine Höchstfrist sind, ist ungeklärt. -/
 def klagefrist (f : Verjaehrungsfall) : Nat :=
   match f.kenntnisMonat with
   | some k => if f.vorsatzStraftat then f.schadenMonat + 360 else k + 36

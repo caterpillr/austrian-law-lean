@@ -110,17 +110,19 @@ inductive Haftung where
     gesetzlichen Vertreters und der Erfüllungsgehilfen wie für eigenes. `verpflichtet`: es besteht
     eine Verbindlichkeit gegenüber dem Geschädigten; `gehilfeVerschulden`: Grad des Verschuldens des
     Vertreters oder Gehilfen bei der Erfüllung. Gibt den zugerechneten Verschuldensgrad zurück
-    (`keines`, wenn § 1313a nicht greift). -/
+    (`keines` bedeutet hier: es wird nichts zugerechnet, weil § 1313a nicht greift; es heißt nicht, dass
+    der Gehilfe schuldlos gehandelt hat). -/
 def zugerechnetesVerschulden (verpflichtet : Bool) (gehilfeVerschulden : Verschuldensgrad) :
     Verschuldensgrad :=
   if verpflichtet then gehilfeVerschulden else .keines
 
 /-- § 1315: Haftung für untüchtige oder wissentlich gefährliche Personen, deren man sich zur
     Besorgung seiner Angelegenheiten bedient, für den Schaden, den sie „in dieser Eigenschaft“ einem
-    Dritten zufügen. Tüchtigkeit ist unbestimmt (Parameter). -/
+    Dritten zufügen. Tüchtigkeit ist unbestimmt (Parameter). Untüchtigkeit oder wissentliche
+    Gefährlichkeit gehört zum Tatbestand: Fehlt sie oder handelt die Person nicht „in dieser
+    Eigenschaft“, ist § 1315 nicht erfüllt (`.keinTatbestand`); andere Anspruchsgrundlagen bleiben offen. -/
 def haftungBesorgungsgehilfe (untuechtig wissentlichGefaehrlich inDieserEigenschaft : Bool) : Haftung :=
-  if inDieserEigenschaft then
-    if untuechtig || wissentlichGefaehrlich then .haftet else .entfaellt
+  if inDieserEigenschaft && (untuechtig || wissentlichGefaehrlich) then .haftet
   else .keinTatbestand
 
 /-- Befund (§ 1313a): Ohne Verbindlichkeit wird das Verschulden des Gehilfen nicht zugerechnet; mit
@@ -129,10 +131,10 @@ theorem gehilfe_ohne_schuldverhaeltnis (g : Verschuldensgrad) :
     zugerechnetesVerschulden false g = .keines ∧ zugerechnetesVerschulden true g = g := by
   simp [zugerechnetesVerschulden]
 
-/-- Beispiele zu § 1315: tüchtiger und nicht gefährlicher Gehilfe: keine Haftung; untüchtiger:
+/-- Beispiele zu § 1315: tüchtiger und nicht gefährlicher Gehilfe: Tatbestand nicht erfüllt; untüchtiger:
     Haftung; außerhalb der Eigenschaft: kein Tatbestand. -/
 example :
-    haftungBesorgungsgehilfe false false true = .entfaellt ∧
+    haftungBesorgungsgehilfe false false true = .keinTatbestand ∧
     haftungBesorgungsgehilfe true false true = .haftet ∧
     haftungBesorgungsgehilfe false true true = .haftet ∧
     haftungBesorgungsgehilfe true true false = .keinTatbestand := by

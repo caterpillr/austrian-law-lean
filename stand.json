@@ -8168,6 +8168,16 @@
       "notiz": "Abs 1 Z 1, Abs 2"
     },
     {
+      "kurz": "EKHG",
+      "gesetzesnummer": "10001981",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40055771",
+      "dateien": [
+        "AustrianLawLean/EKHG/Haftung.lean"
+      ]
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",

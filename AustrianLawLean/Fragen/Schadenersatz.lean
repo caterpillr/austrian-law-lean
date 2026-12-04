@@ -28,7 +28,7 @@ open ABGB.Schadenersatz in
 /-- **Frage:** Ich bin verletzt worden (12 800 Euro Schaden inklusive Schmerzengeld, das ich verlange),
     war aber zu einem Viertel selbst schuld. Wie viel bekomme ich, wenn das Gericht ein Viertel
     Mitverschulden annimmt, und wie viel, wenn sich das Verhältnis nicht bestimmen lässt?
-    **Antwort:** Ja, ein Viertel Mitverschulden bedeutet 9 600 Euro Ersatz; lässt sich das Verhältnis
+    **Antwort:** Ein Viertel Mitverschulden bedeutet 9 600 Euro Ersatz; lässt sich das Verhältnis
     nicht bestimmen, tragen beide den Schaden zu gleichen Teilen: 6 400 Euro (§ 1304 ABGB). -/
 theorem frage_mitverschulden :
     ersatz 1280000 (some (1, 4)) = 960000 ∧ ersatz 1280000 none = 640000 := by

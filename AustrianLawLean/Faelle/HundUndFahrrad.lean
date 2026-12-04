@@ -60,6 +60,11 @@ Modulen: ABGB § 1293 (`NOR12019035`), § 1294 (`NOR12019036`), § 1295 (`NOR120
 * Ob Leon mit Kopfhörern und Tempo ein Mitverschulden trifft, Kausalität, Regress zwischen Berta
   und Karl, die Haftung der Gemeinde bei Mauer, Betriebsgefahr des Fahrrads (kein Kraftfahrzeug, kein
   EKHG), Sozialversicherungsregress.
+* § 3 EKHG (beförderte Personen): Annahme in Variante A, dass Mia mit Karls Willen mitfährt und nicht
+  beim Betrieb tätig ist; sonst gälte das EKHG ihr gegenüber nicht.
+* **Offen:** Ob das Ausweichen vor dem Tier mit Anprall an die Mauer schon eine „außergewöhnliche
+  Betriebsgefahr“ (§ 9 Abs 2 EKHG, RS0058461) ist. Das Ergebnis „ausgeschlossen“ in Variante A hängt
+  ganz an diesem Parameter (GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
