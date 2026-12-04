@@ -356,7 +356,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
 ### Ring 4 — Weitere Gebiete (seit 4. 12. 2026)
 
 Harald will nach AP 25 weitere neue Gebiete in die Breite aufmachen, wieder je Paket ein
-Sonnet-Subagent nach `PAKET.md`, in kleinen Wellen. Die Paragraphenlisten sind Kandidaten aus dem
+Sonnet-Subagent nach `PAKET.md`, seriell: ein Paket nach dem anderen, nach jedem Paket Commit. Die Paragraphenlisten sind Kandidaten aus dem
 Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket prüfen, was schon modelliert ist (`grep -rl`), und
 nur Neues anlegen.
 
