@@ -1,0 +1,328 @@
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Obliegenheiten und Leistungsfreiheit (§§ 6, 61 VersVG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. VersVG § 6 (`NOR40138451`), § 61
+(`NOR12026480`).
+
+Zitate:
+* **§ 6 Abs 1 VersVG:** „Ist im Vertrag bestimmt, daß bei Verletzung einer Obliegenheit, die vor dem
+  Eintritt des Versicherungsfalles dem Versicherer gegenüber zu erfüllen ist, der Versicherer von der
+  Verpflichtung zur Leistung frei sein soll, so tritt die vereinbarte Rechtsfolge nicht ein, wenn die
+  Verletzung als eine unverschuldete anzusehen ist. Der Versicherer kann den Vertrag innerhalb eines
+  Monates, nachdem er von der Verletzung Kenntnis erlangt hat, ohne Einhaltung einer Kündigungsfrist
+  kündigen, es sei denn, daß die Verletzung als eine unverschuldete anzusehen ist. Kündigt der
+  Versicherer innerhalb eines Monates nicht, so kann er sich auf die vereinbarte Leistungsfreiheit nicht
+  berufen.“
+* **§ 6 Abs 1a VersVG:** „Bei der Verletzung einer Obliegenheit, die die dem Versicherungsvertrag
+  zugrundeliegende Äquivalenz zwischen Risiko und Prämie aufrechterhalten soll, tritt die vereinbarte
+  Leistungsfreiheit außerdem nur in dem Verhältnis ein, in dem die vereinbarte hinter der für das höhere
+  Risiko tarifmäßig vorgesehenen Prämie zurückbleibt. Bei der Verletzung von Obliegenheiten zu sonstigen
+  bloßen Meldungen und Anzeigen, die keinen Einfluß auf die Beurteilung des Risikos durch den Versicherer
+  haben, tritt Leistungsfreiheit nur ein, wenn die Obliegenheit vorsätzlich verletzt worden ist.“
+* **§ 6 Abs 2 VersVG:** „Ist eine Obliegenheit verletzt, die vom Versicherungsnehmer zum Zweck der
+  Verminderung der Gefahr oder der Verhütung einer Erhöhung der Gefahr dem Versicherer gegenüber -
+  unabhängig von der Anwendbarkeit des Abs. 1a - zu erfüllen ist, so kann sich der Versicherer auf die
+  vereinbarte Leistungsfreiheit nicht berufen, wenn die Verletzung keinen Einfluß auf den Eintritt des
+  Versicherungsfalls oder soweit sie keinen Einfluß auf den Umfang der dem Versicherer obliegenden
+  Leistung gehabt hat.“
+* **§ 6 Abs 3 VersVG:** „Ist die Leistungsfreiheit für den Fall vereinbart, daß eine Obliegenheit
+  verletzt wird, die nach dem Eintritt des Versicherungsfalles dem Versicherer gegenüber zu erfüllen ist,
+  so tritt die vereinbarte Rechtsfolge nicht ein, wenn die Verletzung weder auf Vorsatz noch auf grober
+  Fahrlässigkeit beruht. Wird die Obliegenheit nicht mit dem Vorsatz verletzt, die Leistungspflicht des
+  Versicherers zu beeinflussen oder die Feststellung solcher Umstände zu beeinträchtigen, die erkennbar
+  für die Leistungspflicht des Versicherers bedeutsam sind, so bleibt der Versicherer zur Leistung
+  verpflichtet, soweit die Verletzung weder auf die Feststellung des Versicherungsfalls noch auf die
+  Feststellung oder den Umfang der dem Versicherer obliegenden Leistung Einfluß gehabt hat.“
+* **§ 6 Abs 4 VersVG:** „Eine Vereinbarung, nach welcher der Versicherer bei Verletzung einer Obliegenheit
+  zum Rücktritt berechtigt sein soll, ist unwirksam.“
+* **§ 6 Abs 5 VersVG:** „Der Versicherer kann aus der fahrlässigen Verletzung einer vereinbarten
+  Obliegenheit Rechte nur ableiten, wenn dem Versicherungsnehmer vorher die Versicherungsbedingungen oder
+  eine andere Urkunde zugegangen sind, in der die Obliegenheit mitgeteilt wird.“
+* **§ 61 VersVG:** „Der Versicherer ist von der Verpflichtung zur Leistung frei, wenn der
+  Versicherungsnehmer den Versicherungsfall vorsätzlich oder durch grobe Fahrlässigkeit herbeiführt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
+* **RS0079993** (OGH, Rechtssatz zu § 6 Abs 3): „Der Versicherungsnehmer hat den Beweis der fehlenden
+  Kausalität seiner Obliegenheitsverletzung strikte zu führen; es ist nicht etwa nur die
+  Unwahrscheinlichkeit des ursächlichen Zusammenhanges darzutun.“ Das Modell setzt das um, indem
+  „kein Einfluss“ als feststehender Parameter (`einfluss = false`) eingeht; die Beweislast selbst ist
+  nicht modelliert.
+* **RS0086335** (OGH): Nach § 6 Abs 3 VersVG in der Fassung der VersVG-Nov 1994 steht dem
+  Versicherungsnehmer auch bei „schlicht vorsätzlichen Obliegenheitsverletzungen“ der
+  Kausalitätsgegenbeweis offen (Modell: Vorsatz ohne Beeinflussungsvorsatz, `einfluss = false`).
+
+## Befunde
+
+* **Unverschuldet: nie Leistungsfreiheit vor dem Versicherungsfall** (`unverschuldet_nie_leistungsfrei`).
+* **Nach dem Versicherungsfall schadet leichte Fahrlässigkeit nie** (`nach_leicht_nie_leistungsfrei`),
+  und fahrlässige Verletzungen ohne vorherigen Zugang der Bedingungen sind folgenlos
+  (`ohne_urkunde_keine_folge`).
+* **Bloße Meldungen:** Leistungsfreiheit nur bei Vorsatz (`meldung_nur_bei_vorsatz`).
+* **Ohne Kündigung binnen eines Monats keine Leistungsfreiheit** vor dem Versicherungsfall
+  (`ohne_kuendigung_keine_leistungsfreiheit`).
+* **Äquivalenz:** Die anteilige Leistung wächst mit der vereinbarten Prämie
+  (`anteilsleistung_monoton`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`).
+* **Rücktrittsklauseln sind unwirksam** (`ruecktrittsklausel_unwirksam`).
+
+**Annahmen:** (1) Das Verschulden (Grad) ist Parameter; das Modell bewertet es nicht. (2) Ob eine
+Obliegenheit der Äquivalenz, der Gefahrminderung oder einer bloßen Meldung dient, entscheidet der Aufrufer
+(`Zweck`). Trifft Äquivalenz und Gefahrminderung zusammen, gilt zuerst der Kausalitätsvorbehalt des
+Abs 2, dann der Verhältnisabzug des Abs 1a. (3) Die Monatsfrist rechnet kalendermonatsweise wie
+`AVG.Fristen.plusMonate`; die Verschiebung auf den nächsten Werktag (§ 903 ABGB) ist nicht modelliert.
+(4) Bei „soweit“ (Abs 2, Abs 3 Satz 2) liefert das Modell nur den Ausgang `soweitKausal`; den Umfang
+bestimmt der Aufrufer.
+
+## Nicht modelliert
+
+* Die Beurteilung, ob Verschulden vorliegt, und der Beweis (Beweislast, Gegenbeweis).
+* Die Leistungsfreiheit bei Gefahrerhöhung und bei Verletzung vorvertraglicher Anzeigepflichten
+  (eigene Abschnitte des VersVG), vorläufige Deckung, Sonderregeln einzelner Sparten (etwa der
+  Haftpflichtversicherung).
+* § 61 VersVG ist nur als Tatbestand umgesetzt (der Wortlaut kennt keine Quotelung bei grober
+  Fahrlässigkeit); vertragliche Abweichungen und Sonderregeln einzelner Sparten sind nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.VersVG.Obliegenheit
+
+open AVG.Fristen
+
+/-- Grad des Verschuldens an der Obliegenheitsverletzung (Parameter des Aufrufers; § 6 Abs 1, 3 und
+    § 61 VersVG unterscheiden unverschuldet, Fahrlässigkeit, grobe Fahrlässigkeit und Vorsatz). -/
+inductive Verschulden where
+  /-- „unverschuldete“ Verletzung (§ 6 Abs 1). -/
+  | unverschuldet
+  /-- Leichte Fahrlässigkeit: verschuldet, aber nicht grob. -/
+  | leichteFahrlaessigkeit
+  /-- Grobe Fahrlässigkeit (§ 6 Abs 3 Satz 1, § 61). -/
+  | groberFahrlaessigkeit
+  /-- Vorsatz. -/
+  | vorsatz
+  deriving DecidableEq, Repr
+
+/-- Fahrlässig im Sinn des § 6 Abs 5: leichte oder grobe Fahrlässigkeit. -/
+def Verschulden.fahrlaessig : Verschulden → Bool
+  | .leichteFahrlaessigkeit => true
+  | .groberFahrlaessigkeit => true
+  | _ => false
+
+/-- Zeitpunkt, zu dem die Obliegenheit zu erfüllen ist (§ 6 Abs 1 und 2 gegenüber Abs 3). -/
+inductive Zeitpunkt where
+  /-- Vor dem Eintritt des Versicherungsfalls (§ 6 Abs 1, 1a, 2). -/
+  | vorVersicherungsfall
+  /-- Nach dem Eintritt des Versicherungsfalls (§ 6 Abs 3). -/
+  | nachVersicherungsfall
+  deriving DecidableEq, Repr
+
+/-- Zweck der Obliegenheit (§ 6 Abs 1a Satz 1 und 2, Abs 2). Mehrere Zwecke können zusammentreffen. -/
+structure Zweck where
+  /-- § 6 Abs 1a Satz 1: erhält die Äquivalenz zwischen Risiko und Prämie aufrecht. -/
+  aequivalenz : Bool := false
+  /-- § 6 Abs 2: dient der Verminderung der Gefahr oder der Verhütung ihrer Erhöhung. -/
+  gefahrminderung : Bool := false
+  /-- § 6 Abs 1a Satz 2: bloße Meldung oder Anzeige ohne Einfluss auf die Risikobeurteilung. -/
+  bloesseMeldung : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Die verletzte Obliegenheit mit den Umständen der Verletzung. -/
+structure Verletzung where
+  /-- Zeitpunkt der Erfüllung. -/
+  zeitpunkt : Zeitpunkt
+  /-- Grad des Verschuldens (Parameter). -/
+  verschulden : Verschulden
+  /-- Zweck der Obliegenheit. -/
+  zweck : Zweck := {}
+  /-- Im Vertrag ist für die Verletzung Leistungsfreiheit vereinbart (§ 6 Abs 1 und 3 setzen das
+      voraus). -/
+  leistungsfreiheitVereinbart : Bool := true
+  /-- § 6 Abs 5: Die Versicherungsbedingungen oder eine andere Urkunde, die die Obliegenheit mitteilt,
+      sind dem Versicherungsnehmer vorher zugegangen. -/
+  urkundeZugegangen : Bool := true
+  /-- Tag, an dem der Versicherer von der Verletzung Kenntnis erlangt hat (§ 6 Abs 1 Satz 2). -/
+  kenntnis : Datum := ⟨2026, 1, 1⟩
+  /-- Tag der Kündigung durch den Versicherer, falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
+  kuendigung : Option Datum := none
+  /-- Die Verletzung hat Einfluss auf den Eintritt des Versicherungsfalls oder auf den Umfang der
+      Leistung (Abs 2) bzw. auf die Feststellung des Versicherungsfalls oder den Umfang der Leistung
+      (Abs 3 Satz 2). Parameter; hier steht der Beweis des Fehlens beim Versicherungsnehmer
+      (OGH RS0079993). -/
+  einfluss : Bool := true
+  /-- § 6 Abs 3 Satz 2: Die Obliegenheit wurde mit dem Vorsatz verletzt, die Leistungspflicht des
+      Versicherers zu beeinflussen oder die Feststellung erkennbar bedeutsamer Umstände zu
+      beeinträchtigen. -/
+  beeinflussungsvorsatz : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Folge der Verletzung für die Leistungspflicht des Versicherers. -/
+inductive Folge where
+  /-- Keine Leistungsfreiheit: Der Versicherer leistet. -/
+  | keineLeistungsfreiheit
+  /-- Der Versicherer ist von der Leistung frei, wie vereinbart. -/
+  | leistungsfrei
+  /-- Leistungsfreiheit nur im Verhältnis der Prämien (§ 6 Abs 1a Satz 1); Rechnung siehe
+      `anteilsleistung`. -/
+  | anteilig
+  /-- Leistungsfreiheit nur soweit die Verletzung Einfluss hatte (§ 6 Abs 2, Abs 3 Satz 2); der Umfang
+      ist nicht modelliert. -/
+  | soweitKausal
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 1 Satz 2 und 3: Der Versicherer hat innerhalb eines Monats nach Kenntnis gekündigt. -/
+def kuendigungRechtzeitig (kenntnis : Datum) (kuendigung : Option Datum) : Bool :=
+  match kuendigung with
+  | none => false
+  | some k => decide (k.toTag ≤ (plusMonate kenntnis 1).toTag)
+
+/-- § 6 Abs 1 Satz 2: Der Versicherer darf kündigen, wenn die Verletzung (vor dem Versicherungsfall)
+    nicht unverschuldet war und er es binnen eines Monats nach Kenntnis tut. -/
+def darfKuendigen (v : Verletzung) (heute : Datum) : Bool :=
+  decide (v.zeitpunkt = .vorVersicherungsfall) && decide (v.verschulden ≠ .unverschuldet)
+    && decide (heute.toTag ≤ (plusMonate v.kenntnis 1).toTag)
+
+/-- § 6 Abs 1, 1a, 2, 3 und 5 VersVG: Folge der Obliegenheitsverletzung. Zuerst die Voraussetzungen
+    für jede Leistungsfreiheit (Vereinbarung; bei Fahrlässigkeit Abs 5), dann je nach Zeitpunkt:
+    * vor dem Versicherungsfall: unverschuldet nie; ohne Kündigung binnen eines Monats nie (Abs 1);
+      bloße Meldungen nur bei Vorsatz (Abs 1a Satz 2); Gefahrminderung nur mit Einfluss (Abs 2); bei
+      Äquivalenz anteilig (Abs 1a Satz 1);
+    * nach dem Versicherungsfall: nur bei Vorsatz oder grober Fahrlässigkeit (Abs 3 Satz 1); ohne
+      Beeinflussungsvorsatz nur soweit Einfluss (Abs 3 Satz 2). -/
+def folge (v : Verletzung) : Folge :=
+  if !v.leistungsfreiheitVereinbart then .keineLeistungsfreiheit
+  else if v.verschulden.fahrlaessig && !v.urkundeZugegangen then .keineLeistungsfreiheit
+  else match v.zeitpunkt with
+  | .vorVersicherungsfall =>
+    if v.verschulden = .unverschuldet then .keineLeistungsfreiheit
+    else if !kuendigungRechtzeitig v.kenntnis v.kuendigung then .keineLeistungsfreiheit
+    else if v.zweck.bloesseMeldung && decide (v.verschulden ≠ .vorsatz) then .keineLeistungsfreiheit
+    else if v.zweck.gefahrminderung && !v.einfluss then .keineLeistungsfreiheit
+    else if v.zweck.aequivalenz then .anteilig
+    else if v.zweck.gefahrminderung then .soweitKausal
+    else .leistungsfrei
+  | .nachVersicherungsfall =>
+    if v.verschulden = .unverschuldet || v.verschulden = .leichteFahrlaessigkeit then
+      .keineLeistungsfreiheit
+    else if !v.beeinflussungsvorsatz then
+      (if v.einfluss then .soweitKausal else .keineLeistungsfreiheit)
+    else .leistungsfrei
+
+/-- § 6 Abs 1a Satz 1: Leistung des Versicherers bei Verletzung einer Äquivalenzobliegenheit, in Cent.
+    Leistungsfreiheit tritt nur im Verhältnis ein, in dem die vereinbarte hinter der tarifmäßigen
+    Prämie zurückbleibt; der Versicherer zahlt also `entschaedigung * vereinbart / tarif`, nie mehr als
+    die Entschädigung. Rundung nach unten (das Gesetz sagt dazu nichts). Bei Tarifprämie 0 ist keine
+    Kürzung bestimmt. -/
+def anteilsleistung (vereinbart tarif entschaedigung : Nat) : Nat :=
+  if tarif = 0 then entschaedigung else min entschaedigung (entschaedigung * vereinbart / tarif)
+
+/-- § 6 Abs 4 VersVG: Eine Vereinbarung, die dem Versicherer bei Verletzung einer Obliegenheit den
+    Rücktritt erlaubt, ist unwirksam. -/
+def ruecktrittsklauselWirksam : Bool := false
+
+/-- § 61 VersVG: Leistungsfreiheit, wenn der Versicherungsnehmer den Versicherungsfall vorsätzlich oder
+    durch grobe Fahrlässigkeit herbeiführt. -/
+def herbeifuehrung (g : Verschulden) : Bool :=
+  decide (g = .vorsatz) || decide (g = .groberFahrlaessigkeit)
+
+/-! ## Beispiele (Nicht-Leerheit: jeder Ausgang von `folge` kommt vor) -/
+
+/-- Beispiel: Alarmanlage vorgeschrieben (Gefahrminderung, vor dem Versicherungsfall), leicht
+    fahrlässig nicht eingeschaltet, Bedingungen zugegangen; der Versicherer kündigt am 20. Tag nach
+    Kenntnis. Der Einbruch geschah über das Fenster: kein Einfluss, also keine Leistungsfreiheit; mit
+    Einfluss nur soweit. -/
+example :
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit,
+            zweck := { gefahrminderung := true }, einfluss := false,
+            kuendigung := some ⟨2026, 1, 21⟩ } = .keineLeistungsfreiheit ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit,
+            zweck := { gefahrminderung := true }, einfluss := true,
+            kuendigung := some ⟨2026, 1, 21⟩ } = .soweitKausal ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
+            kuendigung := some ⟨2026, 1, 31⟩ } = .leistungsfrei ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit,
+            zweck := { aequivalenz := true }, kuendigung := some ⟨2026, 1, 31⟩ } = .anteilig ∧
+    folge { zeitpunkt := .nachVersicherungsfall, verschulden := .groberFahrlaessigkeit,
+            beeinflussungsvorsatz := true } = .leistungsfrei := by
+  decide
+
+/-- Beispiel: Kündigung nach Ablauf des Monats (Kenntnis 1. Jänner, Kündigung 2. Februar). -/
+example :
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
+            kuendigung := some ⟨2026, 2, 2⟩ } = .keineLeistungsfreiheit ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 1⟩) = true ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 2⟩) = false ∧
+    darfKuendigen { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit }
+      ⟨2026, 1, 20⟩ = true ∧
+    darfKuendigen { zeitpunkt := .vorVersicherungsfall, verschulden := .unverschuldet }
+      ⟨2026, 1, 20⟩ = false := by
+  decide
+
+/-- Befund: Unverschuldete Verletzung einer Obliegenheit vor dem Versicherungsfall führt nie zur
+    Leistungsfreiheit (§ 6 Abs 1 Satz 1). -/
+theorem unverschuldet_nie_leistungsfrei (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
+    (hv : v.verschulden = .unverschuldet) : folge v = .keineLeistungsfreiheit := by
+  simp [folge, hz, hv]
+
+/-- Befund: Nach dem Versicherungsfall bleibt eine leicht fahrlässige Verletzung folgenlos
+    (§ 6 Abs 3 Satz 1). -/
+theorem nach_leicht_nie_leistungsfrei (v : Verletzung) (hz : v.zeitpunkt = .nachVersicherungsfall)
+    (hv : v.verschulden = .leichteFahrlaessigkeit) : folge v = .keineLeistungsfreiheit := by
+  simp [folge, hz, hv, Verschulden.fahrlaessig]
+
+/-- Befund (§ 6 Abs 5): Ist die Obliegenheit fahrlässig verletzt und waren dem Versicherungsnehmer
+    die Bedingungen oder eine andere Urkunde mit der Obliegenheit nicht zugegangen, so folgt nichts. -/
+theorem ohne_urkunde_keine_folge (v : Verletzung) (hf : v.verschulden.fahrlaessig = true)
+    (hu : v.urkundeZugegangen = false) : folge v = .keineLeistungsfreiheit := by
+  simp [folge, hf, hu]
+
+/-- Befund (§ 6 Abs 1 Satz 3): Hat der Versicherer nicht innerhalb eines Monats gekündigt, kann er
+    sich vor dem Versicherungsfall auf die Leistungsfreiheit nicht berufen. -/
+theorem ohne_kuendigung_keine_leistungsfreiheit (v : Verletzung)
+    (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none) :
+    folge v = .keineLeistungsfreiheit := by
+  simp [folge, hz, hk, kuendigungRechtzeitig]
+
+/-- Befund (§ 6 Abs 1a Satz 2): Bei einer bloßen Meldung (vor dem Versicherungsfall) kann es nur dann zu
+    einer Folge kommen, wenn die Obliegenheit vorsätzlich verletzt wurde. -/
+theorem meldung_nur_bei_vorsatz (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
+    (hm : v.zweck.bloesseMeldung = true) (hf : folge v ≠ .keineLeistungsfreiheit) :
+    v.verschulden = .vorsatz := by
+  refine Classical.byContradiction fun hne => hf ?_
+  simp [folge, hz, hm, hne]
+
+/-- Befund (§ 6 Abs 1a Satz 1): Je höher die vereinbarte Prämie im Verhältnis zur Tarifprämie, desto
+    mehr zahlt der Versicherer (monoton), ohne die Entschädigung je zu übersteigen. -/
+theorem anteilsleistung_monoton (v1 v2 tarif e : Nat) (h : v1 ≤ v2) :
+    anteilsleistung v1 tarif e ≤ anteilsleistung v2 tarif e := by
+  unfold anteilsleistung
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_min.2 ⟨Nat.min_le_left _ _, Nat.le_trans (Nat.min_le_right _ _)
+      (Nat.div_le_div_right (Nat.mul_le_mul_left _ h))⟩
+
+/-- Befund: Entspricht die vereinbarte Prämie der Tarifprämie, zahlt der Versicherer die volle
+    Entschädigung. -/
+theorem anteilsleistung_voll (tarif e : Nat) : anteilsleistung tarif tarif e = e := by
+  unfold anteilsleistung
+  split
+  · rfl
+  · rename_i h
+    rw [Nat.mul_div_cancel e (Nat.pos_of_ne_zero h)]
+    exact Nat.min_self e
+
+/-- Beispiel: Vereinbart 600, Tarif 800, Schaden 10 000 Euro: 7 500 Euro. -/
+example : anteilsleistung 600 800 1000000 = 750000 := by decide
+
+/-- Befund (§ 6 Abs 4): Keine Rücktrittsklausel ist wirksam. -/
+theorem ruecktrittsklausel_unwirksam : ruecktrittsklauselWirksam = false := rfl
+
+/-- Beispiel zu § 61: Vorsatz und grobe Fahrlässigkeit, nicht aber leichte. -/
+example : herbeifuehrung .vorsatz = true ∧ herbeifuehrung .groberFahrlaessigkeit = true ∧
+    herbeifuehrung .leichteFahrlaessigkeit = false := by decide
+
+end AustrianLawLean.VersVG.Obliegenheit

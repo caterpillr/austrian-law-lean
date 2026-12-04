@@ -1,0 +1,169 @@
+import AustrianLawLean.PRG.Begriff
+import AustrianLawLean.PRG.Preis
+import AustrianLawLean.PRG.Ruecktritt
+import AustrianLawLean.PRG.Gewaehrleistung
+import AustrianLawLean.VersVG.Obliegenheit
+import AustrianLawLean.VersVG.Praemienverzug
+import AustrianLawLean.VersVG.Beendigung
+
+/-!
+# Fall 4.4: Der Urlaub auf Kreta und der Einbruch zu Hause
+
+## Sachverhalt
+
+Anna Berger bucht bei einem Reiseveranstalter für ihre Familie acht Tage Kreta: Flug und Hotel zu einem
+Gesamtpreis von 2 400 Euro. Der Vertrag erlaubt eine Preiserhöhung wegen der Treibstoffkosten, nennt die
+Berechnung und weist auf den Anspruch auf Preissenkung hin; als Entschädigungspauschale für einen
+Rücktritt nennt er 25 Prozent des Preises. Achtzehn Tage vor Reisebeginn schreibt der Veranstalter, der
+Preis steige wegen des Kerosins um 6 Prozent (144 Euro). Anna ist verärgert; außerdem streicht ihr
+Arbeitgeber den Urlaub. Sie tritt (vierzig Tage vor Reisebeginn) zurück.
+
+Annas Schwester hat dasselbe Paket gebucht und reist. Ihr Hotel ist an vier der acht Tage wegen einer
+Baustelle neben dem Haus sehr laut. Sie teilt das dem Veranstalter nicht mit. Eine Minderung von
+30 Prozent je betroffenem Tag hält sie für angemessen.
+
+Zu Hause in Wien wird bei Anna im Februar 2027 eingebrochen. Ihre Haushaltsversicherung verlangt in den
+Bedingungen, die ihr bei Vertragsabschluss zugegangen sind, ein zusätzliches Sicherheitsschloss
+(Gefahrminderung). Anna hat es aus Nachlässigkeit nicht angebracht (leichte Fahrlässigkeit). Der
+Einbrecher kam durch das Fenster, das Schloss hätte nichts geändert. Der Versicherer erfährt von der
+Obliegenheitsverletzung am 1. März 2027 und kündigt am 22. März. Die Verhandlungen über die
+Entschädigung sind am 10. März 2027 abgeschlossen; Anna will die Versicherung am 5. April 2027 kündigen.
+Außerdem hatte Anna die Folgeprämie nicht gezahlt; der Versicherer setzte ihr schriftlich eine
+Zahlungsfrist von zehn Tagen mit Angabe der Rechtsfolgen. Der Einbruch geschah nach Ablauf dieser Frist.
+
+Welche Rechte hat Anna aus der Reise, und zahlt die Versicherung?
+
+## Was der Fall zeigt
+
+Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertragsgesetz (VersVG).
+
+* **Pauschalreise:** Flug und Hotel zu einem Gesamtpreis sind eine Pauschalreise (§ 2 Abs 2 PRG); getrennt
+  und ohne Zusammenstellung gebucht wären sie es nicht (`reise_ist_pauschalreise`).
+* **Preiserhöhung:** Die Mitteilung achtzehn Tage vor Beginn kam zu spät (§ 8 Abs 2 Z 1 PRG: spätestens
+  20 Tage); mit 25 Tagen wäre sie zulässig gewesen, mit 12 Prozent kämen die Rechte des § 9 PRG dazu
+  (`preiserhoehung_zu_spaet`).
+* **Rücktritt:** Anna kann jederzeit zurücktreten, schuldet aber die vereinbarte Pauschale; erstattet
+  werden 1 800 Euro binnen 14 Tagen (§ 10 Abs 1 und 4 PRG, `ruecktritt_mit_pauschale`). Ohne die Umstände
+  nach § 10 Abs 2 (eine Wertung des Einzelfalls) gäbe es kein kostenloses Rücktrittsrecht.
+* **Preisminderung:** Vier von acht Tagen mit 30 Prozent gemindert vom Pauschalpreis: 360 Euro; die
+  entgangene Urlaubsfreude kommt bei erheblicher Vertragswidrigkeit dazu, und die unterlassene Mitteilung
+  kann als Mitverschulden angerechnet werden (§§ 11 Abs 2, 12 PRG, `laerm_preisminderung`).
+* **Obliegenheit:** Die leicht fahrlässige Verletzung der Sicherungsobliegenheit (Gefahrminderung) hatte
+  keinen Einfluss auf den Einbruch: keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das Schloss den
+  Einbruch erschwert, wäre die Leistungsfreiheit nur „soweit“ eingetreten; und hätte der Versicherer
+  nicht binnen eines Monats nach Kenntnis gekündigt, ganz entfallen (§ 6 Abs 1 Satz 3, `einbruch_obliegenheit`).
+* **Folgeprämie:** Eine Zahlungsfrist von nur zehn Tagen ist keine wirksame Fristbestimmung (§ 39 Abs 1
+  VersVG); die Leistungsfreiheit nach Abs 2 tritt nicht ein; mit 14 Tagen wäre sie eingetreten
+  (`folgepraemie_zehn_tage`).
+* **Kündigung nach dem Versicherungsfall:** Die Kündigung am 5. April 2027 liegt innerhalb eines Monats
+  seit dem Abschluss der Verhandlungen (§ 96 Abs 2 VersVG, `kuendigung_nach_versicherungsfall`).
+
+## Verwendete Normen
+
+RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
+PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`NOR40192816`), § 12
+(`NOR40192817`); VersVG § 6 (`NOR40138451`), § 38 (`NOR12037672`), § 39 (`NOR12037674`), § 96
+(`NOR12037690`).
+
+## Nicht modelliert
+
+* Ob die Umstände am Reiseziel (Ausbuchung) „unvermeidbare und außergewöhnliche Umstände“ nach § 10
+  Abs 2 PRG sind; hier angenommen: nein.
+* § 9 PRG (Rechte bei Preiserhöhung über 8 Prozent), die Höhe des Ersatzes der entgangenen Urlaubsfreude
+  und des Mitverschuldens, die Insolvenzabsicherung.
+* Die Höhe der Versicherungsleistung, die Beweislast für Einfluss und Verschulden (OGH RS0079993),
+  Rücktritt vom Versicherungsvertrag (§ 5c VersVG, Fernabsatz) und die Kündigung wegen Prämienverzugs
+  im Einzelnen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Faelle.UrlaubKreta
+
+open AVG.Fristen
+
+/-- Annas Reise: Flug und Hotel zu einem Gesamtpreis. -/
+def reise : PRG.Begriff.Kombination :=
+  { arten := [.befoerderung, .unterbringung], gesamtpreis := true }
+
+/-- Teil 1: Flug und Hotel zu einem Gesamtpreis sind eine Pauschalreise; getrennt und ohne
+    Zusammenstellung gebucht keines von beiden. -/
+theorem reise_ist_pauschalreise :
+    PRG.Begriff.einordnung reise = .pauschalreise ∧
+    PRG.Begriff.einordnung { arten := [.befoerderung, .unterbringung], separateVertraege := true }
+      = .keinesDerBeiden := by
+  decide
+
+/-- Die vom Veranstalter angekündigte Preiserhöhung: 6 Prozent von 2 400 Euro. -/
+def erhoehung (tage : Nat) (cent : Nat) : PRG.Preis.Preiserhoehung :=
+  { preis := 240000, erhoehung := cent, imVertragVorgesehen := true,
+    hinweisAufPreissenkung := true, berechnungImVertrag := true, tageVorBeginn := tage,
+    mitteilungFormgerecht := true, grund := .treibstoff, unmittelbar := true }
+
+/-- Teil 2: Achtzehn Tage vor Beginn ist zu spät (unzulässig); 25 Tage vorher wären 6 Prozent zulässig,
+    12 Prozent (28 800 Cent) zulässig mit den Rechten nach § 9 PRG. -/
+theorem preiserhoehung_zu_spaet :
+    PRG.Preis.pruefe (erhoehung 18 14400) = .unzulaessig ∧
+    PRG.Preis.pruefe (erhoehung 25 14400) = .zulaessig ∧
+    PRG.Preis.pruefe (erhoehung 25 28800) = .zulaessigMitP9 := by
+  decide
+
+/-- Teil 3: Anna tritt ohne Grund zurück. Die Pauschale von 25 Prozent (60 000 Cent) wird verlangt, die
+    Rückerstattung beträgt 180 000 Cent und ist binnen 14 Tagen fällig (Zugang am Tag 1000, Frist bis
+    Tag 1014). Nur mit Wertungen nach Abs 2 wäre es kostenlos; hier ohne diese Umstände nicht. -/
+theorem ruecktritt_mit_pauschale :
+    PRG.Ruecktritt.entschaedigung 240000 (some 60000) true 0 0 = some 60000 ∧
+    PRG.Ruecktritt.rueckerstattung .reisenderOhneGrund 240000 60000 = 180000 ∧
+    PRG.Ruecktritt.erstattungsfrist 1000 = 1014 ∧
+    PRG.Ruecktritt.abs2Erfuellt ⟨false, true⟩ = false := by
+  decide
+
+/-- Teil 4: Lärm an vier von acht Tagen, 30 Prozent: 36 000 Cent Preisminderung; Schadenersatz mit
+    entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann als
+    Mitverschulden angerechnet werden. -/
+theorem laerm_preisminderung :
+    PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
+    PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
+    PRG.Gewaehrleistung.mitverschuldenAnrechenbar true = true := by
+  decide
+
+/-- Die Obliegenheitsverletzung: leicht fahrlässig, Gefahrminderung, Bedingungen zugegangen, Kenntnis
+    am 1. März 2027, Kündigung am 22. März 2027; der Einbruch ging durch das Fenster. -/
+def verletzung (einfluss : Bool) (kuendigung : Option Datum) : VersVG.Obliegenheit.Verletzung :=
+  { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit,
+    zweck := { gefahrminderung := true }, einfluss := einfluss, kenntnis := ⟨2027, 3, 1⟩,
+    kuendigung := kuendigung }
+
+/-- Teil 5: Ohne Einfluss auf den Einbruch keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das
+    Schloss den Einbruch erschwert (Einfluss), wäre bei Kündigung binnen eines Monats die Leistungsfreiheit
+    auf das beschränkt, was darauf beruht; kündigt der Versicherer erst am 12. April (nach 42 Tagen),
+    entfällt sie wegen § 6 Abs 1 Satz 3 ganz. -/
+theorem einbruch_obliegenheit :
+    VersVG.Obliegenheit.folge (verletzung false (some ⟨2027, 3, 22⟩)) = .keineLeistungsfreiheit ∧
+    VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 3, 22⟩)) = .soweitKausal ∧
+    VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 4, 12⟩)) = .keineLeistungsfreiheit := by
+  decide
+
+/-- Teil 6: Zahlungsfrist von zehn Tagen: unwirksam, daher keine Leistungsfreiheit für den Einbruch (am
+    Tag 235, zugegangen am Tag 200); mit 14 Tagen wäre Anna leistungsfrei gewesen, wenn sie nicht
+    unverschuldet an der Zahlung verhindert war. -/
+theorem folgepraemie_zehn_tage :
+    VersVG.Praemienverzug.leistungsfreiFolge
+      { schriftlich := true, tage := 10, rechtsfolgenAngegeben := true, zugang := 200 } 235 false
+      = false ∧
+    VersVG.Praemienverzug.leistungsfreiFolge
+      { schriftlich := true, tage := 14, rechtsfolgenAngegeben := true, zugang := 200 } 235 false
+      = true ∧
+    VersVG.Praemienverzug.leistungsfreiFolge
+      { schriftlich := true, tage := 14, rechtsfolgenAngegeben := true, zugang := 200 } 235 true
+      = false := by
+  decide
+
+/-- Teil 7: Die Kündigung am 5. April 2027 liegt innerhalb eines Monats seit dem Abschluss der
+    Verhandlungen am 10. März 2027, am 11. April wäre sie verspätet. -/
+theorem kuendigung_nach_versicherungsfall :
+    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 5⟩ = true ∧
+    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ = false := by
+  decide
+
+end AustrianLawLean.Faelle.UrlaubKreta

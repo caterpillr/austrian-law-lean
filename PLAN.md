@@ -387,7 +387,7 @@ nur Neues anlegen.
   (§ 49 JN, Wertgrenze), Gerichtsstand (§§ 65 ff, 87 ff), Anwaltspflicht (§ 27 ZPO), Mahnverfahren
   (§§ 244 ff ZPO), Kostenersatz (§§ 41, 43 ZPO), Verfahrenshilfe (§§ 63 ff ZPO), Berufungsfrist und
   Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.4 (Gruppe 7).
-- **AP 32 — Versicherungsvertrag & Pauschalreise (VersVG, PRG):** Obliegenheiten (§ 6 VersVG),
+- ~~**AP 32 — Versicherungsvertrag & Pauschalreise (VersVG, PRG):**~~ Erledigt (`Faelle/UrlaubKreta.lean`, `Fragen/VersicherungReise.lean`, `PRG/Begriff.lean`, `PRG/Gewaehrleistung.lean`, `PRG/Preis.lean`, `PRG/Ruecktritt.lean`, `VersVG/Beendigung.lean`, `VersVG/Obliegenheit.lean`, `VersVG/Praemienverzug.lean`). Offen: Nicht modelliert: § 9 PRG (Rechte bei Preiserhöhung über 8 vH und erheblicher Änderung), § 11 Abs 5 und 6 Satz 2 und 3 (andere Vorkehrungen, Rückbeförderung), § 12 Abs 4 Satz 1 und Abs 5 (Haftungsgrenzen, Fluggastrechte-VO), Höhe des Schadenersatzes und der entgangenen Urlaubsfreude, Insolvenzabsicherung und Verbundene Reiseleistungen (§§ 15 ff PRG), VersVG: Anzeigepflicht und Gefahrerhöhung, Verjährung (§ 12 VersVG, ab 1. Juni 2027 neue Fassung), Fernabsatz-Versicherungen (FAGG §§ 13a, 18b, 18c), Sparten (Haftpflicht, Kfz, Rechtsschutz), Beweislast; § 902/903 ABGB (Fristende) nur als Rechenregel. *Ursprünglicher Plan:* Obliegenheiten (§ 6 VersVG),
   Prämienverzug (§§ 38, 39), Kündigung (§ 8, § 96), Rücktritt (§ 5c); PRG: Begriff (§ 2), Preisänderung
   (§ 8), Rücktritt vor Reisebeginn (§ 10), Gewährleistung und Preisminderung (§§ 11, 12).
 - **AP 33 — Unlauterer Wettbewerb, Marken & Vergabe (UWG, MSchG, BVergG):** Generalklausel und
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG), AP 31 (JN, ZPO, GGG; Zuordnung der GGG-Fußnotenbeträge prüfen). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG), AP 31 (JN, ZPO, GGG; Zuordnung der GGG-Fußnotenbeträge prüfen), AP 32 (VersVG, PRG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
