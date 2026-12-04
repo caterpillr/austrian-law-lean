@@ -131,7 +131,7 @@ die Fragen.
   "readme": [
     "| [`GBG/Eintragung.lean`](AustrianLawLean/GBG/Eintragung.lean) | §§ 4, 8, 9, 26, 31, 32 GBG, OGH RS… | `satz_a`, `satz_b` |"
   ],
-  "befund": "Ein Satz für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
+  "befund": "**Kurzer Titel.** Ein bis zwei Sätze für die Startseite: der interessanteste Befund des Pakets, verständlich formuliert.",
   "commit": "Commit-Nachricht auf Deutsch: erste Zeile ≤ 72 Zeichen, Leerzeile, dann was formalisiert ist und welche Befunde.",
   "offen": "Was vom Paket offen bleibt (für PLAN.md).",
   "hinweise": "Nötige Änderungen an fremden Dateien, Zweifel, Auffälligkeiten im RIS."

@@ -59,3 +59,8 @@ import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.Pruefungen.OnlineShopAGB
 import AustrianLawLean.Pruefungen.Arbeitsvertrag
+import AustrianLawLean.ABGB.Dienstbarkeiten
+import AustrianLawLean.ABGB.Miteigentum
+import AustrianLawLean.ABGB.Nachbarrecht
+import AustrianLawLean.Faelle.GeerbtesHaus
+import AustrianLawLean.Fragen.Nachbarn

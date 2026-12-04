@@ -232,7 +232,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
 
 ### Ring 1 — Menschen: Wohnen, Eigentum, Schule, Studium, Arbeit, Familie, Schulden (nächste Arbeitspakete)
 
-- **AP 6 — Eigentum, Miteigentum & Nachbarn (ABGB):** Eigentum und Eigentumsfreiheitsklage (§§ 353 ff,
+- ~~**AP 6 — Eigentum, Miteigentum & Nachbarn (ABGB):**~~ Erledigt (`ABGB/Dienstbarkeiten.lean`, `ABGB/Miteigentum.lean`, `ABGB/Nachbarrecht.lean`, `Faelle/GeerbtesHaus.lean`, `Fragen/Nachbarn.lean`). Offen: Eigentumsklage und Besitzschutz im Detail, Ersitzung, Grundbuch (AP 7), Fruchtgenuss und Gebrauchsrecht im Einzelnen, Erlöschen von Dienstbarkeiten, Vorkaufsrechte unter Miteigentümern, Kündigung durch die Mehrheit (RS0013440), Verwalter und Rechnungslegung (§ 837), Realteilung nach § 841, Wegehalterhaftung § 1319a, Baumschutzrecht der Länder, Wohnungseigentum (WEG). *Ursprünglicher Plan:* Eigentum und Eigentumsfreiheitsklage (§§ 353 ff,
   § 523), Nachbarrecht (§ 364 Abs 2 Immissionen, § 364 Abs 3 Entzug von Licht und Luft, § 422 Äste und
   Wurzeln), Miteigentum und Gemeinschaft (§§ 825 ff; Mehrheit nach Anteilen § 833, wichtige
   Veränderungen § 834, Teilungsanspruch § 830, Zivilteilung § 843), Dienstbarkeiten (§§ 472 ff,

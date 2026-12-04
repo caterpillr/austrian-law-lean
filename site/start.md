@@ -106,6 +106,7 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   Autos an einer Kreuzung ohne Zeichen blockieren sich nach der Rechtsregel gegenseitig. Und ab
   19. Mai 2027 muss ein neuer Pkw in den ersten zehn Jahren viermal statt siebenmal zum Pickerl, die
   Nachfrist von vier Monaten entfällt aber (§ 57a Abs 3 KFG, BGBl. I Nr. 79/2026).
+- **Anteile, nicht Köpfe.** Bei Miteigentum (§§ 833–835 ABGB) zählen die Anteile: Zwei von drei Geschwistern mit zusammen genau der Hälfte der Anteile haben keine Mehrheit, es entscheiden Los, Schiedsmann oder Richter; und wer überstimmt wird, kann bei wichtigen Veränderungen Sicherstellung oder Austritt verlangen.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.

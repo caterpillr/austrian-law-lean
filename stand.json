@@ -2440,6 +2440,276 @@
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "353",
+      "dokumentnummer": "NOR12018079",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "354",
+      "dokumentnummer": "NOR12018080",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "361",
+      "dokumentnummer": "NOR12018087",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "364",
+      "dokumentnummer": "NOR40045307",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "364a",
+      "dokumentnummer": "NOR12018091",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "422",
+      "dokumentnummer": "NOR40045308",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1319",
+      "dokumentnummer": "NOR12019062",
+      "dateien": [
+        "AustrianLawLean/ABGB/Nachbarrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "825",
+      "dokumentnummer": "NOR12018549",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "828",
+      "dokumentnummer": "NOR40030007",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "829",
+      "dokumentnummer": "NOR12018552",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "830",
+      "dokumentnummer": "NOR12018553",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "833",
+      "dokumentnummer": "NOR12018556",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "834",
+      "dokumentnummer": "NOR12018557",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "835",
+      "dokumentnummer": "NOR12018558",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "836",
+      "dokumentnummer": "NOR12018559",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "838a",
+      "dokumentnummer": "NOR40052793",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "839",
+      "dokumentnummer": "NOR12018562",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "841",
+      "dokumentnummer": "NOR12018564",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "843",
+      "dokumentnummer": "NOR12018566",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "472",
+      "dokumentnummer": "NOR12018200",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "482",
+      "dokumentnummer": "NOR12018210",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "484",
+      "dokumentnummer": "NOR12018212",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "485",
+      "dokumentnummer": "NOR12018213",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "504",
+      "dokumentnummer": "NOR12018231",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "520",
+      "dokumentnummer": "NOR12018247",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "521",
+      "dokumentnummer": "NOR12018248",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "523",
+      "dokumentnummer": "NOR12018250",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2802,6 +3072,31 @@
         "AustrianLawLean/StVO/Vorrang.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §828",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §833",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean",
+        "AustrianLawLean/ABGB/Miteigentum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §523",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Dienstbarkeiten.lean"
+      ]
     }
   ],
   "abdeckung": [
