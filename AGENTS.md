@@ -15,13 +15,16 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
      Vereinsrecht, Wohnen/Miete, Einkommensteuer, Wahlrecht, **Strafrecht (allgemeine Lehren &
      Alltagsdelikte)**, **Verbraucherrecht/Kauf/Gewährleistung/Fernabsatz**, **Erbrecht & Familie**,
      **Arbeitsrecht (Arbeitnehmer)**, **Straßenverkehr & Kfz (StVO, FSG, KFG, KHVG)**, Nachbar- und
-     Miteigentumsrecht.
+     Miteigentumsrecht, **Immobilienkauf & Grundbuch**, **Schule**, **Universität & Studienförderung**,
+     **Familienleistungen** sowie Schulden und Privatkonkurs.
   2. **Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem:** Verwaltungsverfahren (AVG,
      VStG), Grundrechte (StGG, EMRK), Sozial- und Arbeitslosenversicherung (ASVG, AlVG),
      Datenschutz (DSG/DSGVO), Melde- und Staatsbürgerschaftsrecht.
   3. **Ring 3 — Juristische Personen, Unternehmen und Wirtschaftsrecht:** UGB, GmbHG, FlexKapGG,
-     AktG, KStG, UStG, Insolvenzordnung (IO, inkl. Privatkonkurs), Arbeitsverfassungsrecht,
-     Wettbewerbs- und Immaterialgüterrecht.
+     AktG, KStG, UStG, Gewerbeordnung, Immobilien in Gesellschaften und Privatstiftungen,
+     Insolvenzordnung (Unternehmensinsolvenz), Wettbewerbs- und Immaterialgüterrecht.
+  Die konkreten Arbeitspakete samt Kandidaten-Paragraphen und empfohlener Reihenfolge stehen in
+  `PLAN.md` („Reihenfolge und Langfrist-Plan“).
 * **Keine Rechtsauskunft:** Jede Datei weist ausdrücklich darauf hin („Keine Rechtsauskunft. Siehe
   README.“).
 

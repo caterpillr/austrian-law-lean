@@ -169,7 +169,7 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
    (inkl. Verlagerung von `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean`).
 8. ~~**Eigentum & Wohnungseigentum (Einstieg):**~~ `ABGB/Eigentum.lean`, `WEG/Beschluss.lean`, Fall 1 `Faelle/EBike.lean`.
 
-### Ring 1 — Alltag natürlicher Personen (aktuelle Arbeitspakete)
+### Ring 1 — Alltag natürlicher Personen (erledigte Arbeitspakete 1–5)
 
 - ~~**AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):**~~ Erledigt (`StGB/AllgemeinerTeil.lean`
   für §§ 3, 7, 10, 15, 16, 17, 57 StGB, `StGB/Delikte.lean` für §§ 83, 84, 88, 105, 107, 125–129, 141, 142,
@@ -198,26 +198,170 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   samt § 132 Abs 37; **Fall 8** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
   und fünf Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
   StVO, wiederholte Z-3-Übertretungen, Beschlagnahme und Verfall von Fahrzeugen.
-- **AP 6 — Wohnen, Eigentum & Alltag vertiefen:** Miteigentum (§ 361 ABGB) und Eigentümerpartnerschaft
-  (§ 13 WEG), Nachbarrecht (§ 364 ABGB), Schadenersatz-Grundstruktur (§§ 1295 ff ABGB), MeldeG,
-  Fristenberechnung (§ 902 ABGB), sowie Vervollständigung VerG 2002 und LVwG-Wien-Testfälle zum WrJSchG.
+- Offene kleinere Reste aus Ring 1 (je bei passender Gelegenheit, kein eigenes AP): Meldegesetz
+  (39), Patientenverfügungs-Gesetz (25), Erwachsenenschutz (ABGB §§ 239 ff), Schadenersatz-Grundstruktur
+  (§§ 1295 ff ABGB über die vorhandenen §§ 1295, 1323, 1325 hinaus), VerG-Rest, LVwG-Wien-Testfälle zum
+  WrJSchG, KHVG 1994 (53) aus AP 5.
+
+### Wo wir stehen (RIS-Zählung vom 4. Dezember 2026)
+
+Im RIS gelten 158 977 konsolidierte Dokumente im Bundesrecht (57 607 in Bundesgesetzen, 38 985 in
+Verordnungen, 617 in Verfassungsgesetzen) und 110 533 im Landesrecht (Wien 8 809). Ein Dokument ist
+meist ein Paragraph oder Artikel. Mit 220 Bestimmungen in 32 Gesetzen deckt das Projekt also rund
+0,1 % des Ganzen ab, rund 0,4 % der Bundesgesetze.
+
+Die Paragraphenquote ist für das Projekt aber die falsche Messgröße: Wenige hundert Bestimmungen
+entscheiden die Fragen, die Menschen tatsächlich stellen (Wie lange Karenz? Darf mein Kind mit einem
+Fünfer aufsteigen? Was kostet der Wohnungskauf neben dem Kaufpreis?). Die Arbeitspakete unten
+nehmen aus jedem Gesetz die 10 bis 30 Bestimmungen, die solche Antworten rechnen, nicht das ganze
+Gesetz. Die Zahl in Klammern nach einem Gesetz ist sein Umfang in RIS-Dokumenten am 4. 12. 2026;
+sie zeigt, wie viel für spätere Vollständigkeit übrig bleibt.
+
+**Wichtig:** Die Paragraphenlisten unten sind Kandidaten aus der Planung, nicht geprüftes Recht. Zu
+Beginn jedes Arbeitspakets wird mit `tools/ris.py gesetz` und `bestimmung` geprüft, welche
+Bestimmungen gelten, wie sie nummeriert sind und welche Novellen anstehen (`ris.py aenderungen`).
+Ein AP ist so groß wie eine Sitzung; ist es zu groß, wird es geteilt (a/b), nicht verdichtet.
+
+### Ring 1 — Menschen: Wohnen, Eigentum, Schule, Studium, Arbeit, Familie, Schulden (nächste Arbeitspakete)
+
+- **AP 6 — Eigentum, Miteigentum & Nachbarn (ABGB):** Eigentum und Eigentumsfreiheitsklage (§§ 353 ff,
+  § 523), Nachbarrecht (§ 364 Abs 2 Immissionen, § 364 Abs 3 Entzug von Licht und Luft, § 422 Äste und
+  Wurzeln), Miteigentum und Gemeinschaft (§§ 825 ff; Mehrheit nach Anteilen § 833, wichtige
+  Veränderungen § 834, Teilungsanspruch § 830, Zivilteilung § 843), Dienstbarkeiten (§§ 472 ff,
+  Wohnungsrecht § 521), Gebäudehaftung § 1319. *Lieferung:* `ABGB/Miteigentum.lean`,
+  `ABGB/Nachbarrecht.lean`, **Fall „Das geerbte Haus zu dritt“** (anschließend an Fall 5), Fragen zum
+  Nachbarbaum und zum Vermieten durch einen Miteigentümer.
+- **AP 7 — Immobilienkauf, Grundbuch & Nebenkosten:** ABGB Kauf (§§ 1053 ff), Titel und Erwerbsart
+  (§§ 425, 431), Hypothek (§§ 447 ff); Allgemeines Grundbuchsgesetz 1955 (147: Eintragungsgrundsatz
+  § 4, Arten der Eintragung §§ 8 ff, Urkunden §§ 26 ff mit Aufsandungserklärung § 32, Rangordnung
+  §§ 53 ff); Grunderwerbsteuergesetz 1987 (21: §§ 1, 3, 4, 7 samt Stufentarif in der Familie);
+  Gerichtsgebührengesetz (68: Eintragungsgebühr TP 9); EStG § 30 (Immobilienertragsteuer,
+  Hauptwohnsitzbefreiung); Maklergesetz (46: §§ 6, 7, 17a Erstauftraggeberprinzip). *Lieferung:*
+  `GBG/Eintragung.lean`, `GrEStG/Steuer.lean`, **Prüfung „Kaufvertrag über eine
+  Eigentumswohnung“** (Aufsandungserklärung, Beglaubigung, Lastenfreistellung, Treuhand),
+  **Fall „Die erste Wohnung“** mit berechneten Nebenkosten (GrESt, Eintragungsgebühr, Provision).
+  Grundverkehrsgesetze der Länder als späterer Ländervergleich.
+- **AP 8 — Wohnungseigentum vertiefen (WEG 2002, 70):** Begriffe und Begründung (§§ 2, 3, 5),
+  Nutzwert (§ 9), Eigentümerpartnerschaft und Tod eines Partners (§§ 13, 14), Änderungen durch einen
+  Eigentümer (§ 16), Verwalter (§ 20), Willensbildung und Minderheitsrechte (§§ 24–30, an das
+  vorhandene `WEG/Beschluss.lean` anschließend), Rücklage (§ 31), Aufteilungsschlüssel (§ 32),
+  Ausschluss (§ 36). *Lieferung:* **Prüfung „Umlaufbeschluss der Eigentümergemeinschaft“**,
+  Fall „Wallbox in der Tiefgarage“, Fragen zur Betriebskostenaufteilung.
+- **AP 9 — Miete vertiefen & Makler (MRG, Richtwertgesetz):** Anwendungsbereich Voll-, Teil- und
+  Ausnahme (§ 1 Abs 2–5), Hauptmietzins (§ 16: Richtwert, Kategorie, Befristungsabschlag), Eintritt
+  nach dem Tod (§ 14), Abtretung (§ 12), verbotene Ablösen (§ 27), Kündigungsgründe (§ 30) und
+  Verfahren (§ 33); Richtwertgesetz (13); Wertsicherung nach den Mietrechtsnovellen 2025/2026 (vorher mit
+  `ris.py aenderungen` prüfen). *Lieferung:* `MRG/Mietzins.lean`, Erweiterung von Prüfung 2, Fall
+  „Altbauwohnung in Wien, befristet“.
+- **AP 10 — Schule:** Schulpflichtgesetz 1985 (34: §§ 1–3, 5, 9 Fernbleiben, 11 häuslicher Unterricht,
+  24 Strafen), Ausbildungspflichtgesetz (22: Ausbildungspflicht bis 18), Schulunterrichtsgesetz (212:
+  Leistungsbeurteilung § 18, Frühwarnung § 19, Zeugnis § 22, Wiederholungsprüfung § 23, Aufsteigen
+  § 25, Wiederholen § 27, Fernbleiben § 45, Widerspruch §§ 70, 71), Schulorganisationsgesetz (122)
+  nur als Parameter (Schularten, Dauer), Schulzeitgesetz (Ferien). Pädagogisches Ermessen bleibt
+  Parameter. *Lieferung:* `SchUG/Aufsteigen.lean`, `SchPflG/Schulpflicht.lean`, **Fall „Zwei Fünfer im
+  Juni“**, Fragen: Aufsteigen mit einem Nicht genügend, Dauer der Schulpflicht, häuslicher Unterricht.
+- **AP 11 — Universität & Studienförderung:** Universitätsgesetz 2002 (198: Begriffe § 51, ECTS § 54,
+  Mindeststudienleistung § 59a, Zulassung §§ 61–64, StEOP § 66, Erlöschen § 68, Prüfungen und
+  Wiederholungen §§ 76–79, Studienbeitrag und Erlass §§ 91, 92), Studienförderungsgesetz 1992 (88:
+  Voraussetzungen §§ 6, 7, Studienwechsel § 17, Studienerfolg §§ 18, 20, Höhe §§ 30–32, Rückforderung),
+  Hochschülerinnen- und Hochschülerschaftsgesetz 2014 (72) nur für den ÖH-Beitrag. *Lieferung:*
+  `UG/Studium.lean`, `StudFG/Beihilfe.lean`, **Fall „Studienwechsel nach drei Semestern“**, Fragen:
+  wie oft eine Prüfung wiederholt werden darf, wann Studienbeitrag fällig ist.
+- **AP 12 — Arbeit II: Krankenstand, Kündigungsschutz & Abfertigung:** Entgeltfortzahlungsgesetz (13:
+  §§ 2, 4, 5) und AngG §§ 8, 9 (Angestellte), Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz
+  (94: Beitrag § 6, Anspruch § 14, Verfügung § 17), Abfertigung alt (AngG § 23) für Altverträge,
+  Arbeitsverfassungsgesetz (285: Kündigungsanfechtung §§ 105–107), Gleichbehandlungsgesetz
+  (Privatwirtschaft: Diskriminierungsverbot, Fristen), Berufsausbildungsgesetz (143: Auflösung des
+  Lehrverhältnisses §§ 15, 15a). *Lieferung:* `EFZG/Krankenstand.lean`, `BMSVG/Abfertigung.lean`,
+  **Fall „Krankenstand, dann Kündigung“** an Prüfung 4 anschließend.
+- **AP 13 — Familie & Familienleistungen:** Ehegesetz (142: Scheidungsgründe §§ 49, 55, einvernehmlich
+  § 55a, Aufteilung mit Ehewohnung §§ 81 ff), ABGB Unterhalt (§ 94 Ehegatten, § 231 Kinder; die
+  Prozentsatzmethode der Rechtsprechung als Lehre/Parameter), Obsorge und Kontaktrecht (§§ 177–187),
+  Mutterschutzgesetz 1979 (63: Beschäftigungsverbot § 3, Kündigungsschutz § 10, Karenz § 15,
+  Elternteilzeit § 15h), Väter-Karenzgesetz (34), Kinderbetreuungsgeldgesetz (rund 60: Konto- und
+  einkommensabhängiges Modell, Partnerschaftsbonus), Familienlastenausgleichsgesetz 1967 (119:
+  Familienbeihilfe §§ 2, 8, 10). *Lieferung:* **Fall „Ein Kind kommt“** (Mutterschutz, Karenzteilung,
+  Kinderbetreuungsgeld, Familienbeihilfe, mit dem vorhandenen Familienbonus Plus), Fragen zur
+  einvernehmlichen Scheidung.
+- **AP 14 — Schulden, Pfändung & Privatkonkurs:** Exekutionsordnung (631: unpfändbarer Freibetrag
+  §§ 290 ff, insbesondere § 291a, und die Besonderheiten bei Unterhaltsexekution), Insolvenzordnung (399:
+  Schuldenregulierungsverfahren §§ 181 ff, Zahlungsplan §§ 193 ff, Abschöpfungsverfahren
+  §§ 199 ff), Verbraucherkreditgesetz 2026 (50: Rücktritt, vorzeitige Rückzahlung). *Lieferung:*
+  `EO/Existenzminimum.lean` (Tabellen als Parameter samt Kundmachung), **Fall „Lohnpfändung mit zwei
+  Unterhaltspflichten“**.
 
 ### Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem
 
-- **AP 7 — Verwaltungsverfahren & Rechtsschutz (AVG, VStG, VwGVG):** Fristen (§§ 32–33 AVG),
-  Beschwerdefristen (4 Wochen), Säumnisbeschwerde (6 Monate), Rechtsmittelbelehrung.
-- **AP 8 — Staatsorganisation & Grundrechte (B-VG Art 42 Gesetzgebungsverfahren, StGG, EMRK):**
-  Gesetzgebungsweg im Nationalrat und Bundesrat (Einspruchs-/Zustimmungsrechte), Grundrechts-Eingriffsprüfung.
-- **AP 9 — Sozialversicherung, Arbeit & Datenschutz (ASVG, AlVG, DSG/DSGVO):** Geringfügigkeitsgrenze,
-  Arbeitslosengeld-Anwartschaft, DSGVO-Betroffenenrechte und Auskunftsfristen.
+- **AP 15 — Bauen am eigenen Grund (Landesrecht, Ländervergleich):** Bewilligungspflicht,
+  Bauanzeige und bewilligungsfreie Vorhaben (Gartenhaus, Pool, Photovoltaik, Carport) in allen neun
+  Bauordnungen, Wien vollständig, die übrigen Länder im Querschnitt wie beim Jugendschutz.
+  *Lieferung:* `Bauordnung.lean` (Ländervergleich), Fragen „Brauche ich für das Gartenhaus eine
+  Bewilligung?“.
+- **AP 16 — Verwaltungsverfahren & Rechtsschutz (AVG 108, VStG 89, VwGVG):** Fristen (§§ 32, 33 AVG),
+  Zustellung, Beschwerdefrist (4 Wochen), Säumnisbeschwerde, Rechtsmittelbelehrung, Strafbemessung und
+  Verjährung im VStG (schließt die Lücken aus AP 5).
+- **AP 17 — Sozialversicherung, Pension & Pflege:** ASVG (1121: Pflichtversicherung § 4,
+  Geringfügigkeit § 5 Abs 2, Beitragsgrundlage § 49), Allgemeines Pensionsgesetz (49: Regelpension,
+  Korridor, Pensionskonto), Arbeitslosenversicherungsgesetz 1977 (rund 90: Anwartschaft § 14, Höhe
+  § 21, Notstandshilfe), Bundespflegegeldgesetz (79: Stufen nach Stundenwerten).
+- **AP 18 — Staatsorganisation & Grundrechte (B-VG Art 42 ff, StGG, EMRK):** Gesetzgebungsweg,
+  Einspruchs- und Zustimmungsrechte des Bundesrats, Grundrechts-Eingriffsprüfung als Schema.
+- **AP 19 — Datenschutz, Meldung & Staatsbürgerschaft:** Datenschutzgesetz (77) und DSGVO (EU-Recht,
+  Quelle EUR-Lex statt RIS: Auskunft Art 15, Löschung Art 17, Fristen Art 12),
+  Staatsbürgerschaftsgesetz 1985 (77: Verleihung §§ 10, 11a, 12).
 
-### Ring 3 — Juristische Personen, Unternehmen und Wirtschaftsrecht
+### Ring 3 — Juristische Personen: Firmen, die Menschen gehören
 
-- **AP 10 — Unternehmens- und Gesellschaftsrecht (UGB, GmbHG, FlexKapGG, AktG):** Unternehmerbegriff,
-  Mängelrüge (§ 377 UGB), GmbH-/FlexKapG-Gründung (Mindeststammkapital 10 000 €, Stammeinlagen) samt
-  **Dokumentenprüfung: Gesellschaftsvertrag**.
-- **AP 11 — Unternehmenssteuern & Insolvenzrecht (KStG, UStG, IO):** Körperschaftsteuer, USt-Sätze und
-  Kleinunternehmergrenze, Privatkonkurs / Schuldenregulierungsverfahren (IO).
+- **AP 20 — GmbH & FlexCo gründen und führen:** GmbH-Gesetz (154: Errichtung §§ 3, 4,
+  Stammkapital und Einlagen §§ 6, 6a, 10, Geschäftsführer §§ 15, 18, 20, Haftung § 25,
+  Gesellschafterbeschlüsse §§ 34–36, 39, Abtretung mit Notariatsakt § 76, Kapitalerhaltung § 82),
+  Flexible-Kapitalgesellschafts-Gesetz (30: Unternehmenswert-Anteile, Übertragung, Beschlüsse in
+  Textform), Wirtschaftliche Eigentümer Registergesetz (33: wer wirtschaftlicher Eigentümer ist).
+  *Lieferung:* `GmbHG/Gesellschaft.lean`, `FlexKapGG/Anteile.lean`, **Prüfung
+  „Gesellschaftsvertrag einer GmbH“**, **Fall „Zwei Freundinnen gründen eine FlexCo“** mit
+  Unternehmenswert-Anteilen für die erste Mitarbeiterin.
+- **AP 21 — Unternehmer, Gewerbe & Kleinunternehmer:** UGB (775: Unternehmer §§ 1–4,
+  Rechnungslegungspflicht § 189, Größenklassen § 221, Mängelrüge § 377), Gewerbeordnung 1994 (364:
+  Gewerbsmäßigkeit § 1, Ausnahmen § 2, freie und reglementierte Gewerbe §§ 5, 94, Ausschlussgründe
+  § 13), UStG Kleinunternehmerbefreiung (§ 6 Abs 1 Z 27), EStG Einnahmen-Ausgaben-Rechnung (§ 4
+  Abs 3) und Pauschalierung (§ 17). *Lieferung:* **Fall „Nebenberuflich selbständig“** (Gewerbe,
+  Umsatzsteuer, Einkommensteuer mit dem vorhandenen Tarif).
+- **AP 22 — Unternehmenssteuern & Rechnung:** Körperschaftsteuergesetz 1988 (52: Steuerpflicht § 1,
+  Einkommen § 7, Steuersatz § 22, Mindestkörperschaftsteuer § 24), KESt auf Ausschüttungen (EStG
+  §§ 27, 27a), Umsatzsteuergesetz 1994 (rund 70: Steuersätze § 10, Rechnung § 11, Vorsteuer § 12,
+  Reverse Charge § 19), Kommunalsteuergesetz 1993 (23), Dienstgeberbeitrag (FLAG § 41). *Lieferung:*
+  **Prüfung „Rechnung nach § 11 UStG“**, Satz „GmbH oder Einzelunternehmen: was bleibt vom Gewinn“
+  als bewiesener Vergleich KöSt + KESt gegen den EStG-Tarif.
+- **AP 23 — Immobilien in Gesellschaften & Privatstiftungen:** GrEStG § 1 Abs 2a, 3 (Share Deal,
+  Anteilsvereinigung), Vermietung (EStG § 28, Umsatzsteuer-Option § 6 Abs 2 UStG),
+  Privatstiftungsgesetz (47: Errichtung, Begünstigte, Widerruf). *Lieferung:* Fall „Das Zinshaus in
+  der Familien-GmbH“ (anschließend an AP 7 und AP 20).
+- **AP 24 — Krise & Insolvenz der Gesellschaft:** Insolvenzordnung (Zahlungsunfähigkeit § 66,
+  Überschuldung § 67, Antragspflicht § 69, Sanierungsplan §§ 140 ff, Sanierungsverfahren mit
+  Eigenverwaltung §§ 169 ff), GmbHG § 25 Abs 3, Unternehmensreorganisationsgesetz (Eigenmittelquote und
+  fiktive Schuldentilgungsdauer), Eigenkapitalersatz-Gesetz. *Lieferung:* Fall „Wann muss die
+  Geschäftsführerin zum Gericht?“.
+- **AP 25 — Personengesellschaften, Verein, Genossenschaft, AG:** ABGB-Gesellschaft (§§ 1175 ff),
+  OG und KG (UGB §§ 105 ff, 161 ff: Haftung des Kommanditisten), Vereinsgesetz-Rest, Kernstücke des
+  Aktiengesetzes (318) und des Genossenschaftsgesetzes.
+
+### Empfohlene Reihenfolge
+
+Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
+
+1. AP 6 Eigentum & Nachbarn → AP 7 Immobilienkauf & Grundbuch (Wohnen und Eigentum zuerst)
+2. AP 20 GmbH & FlexCo (erste juristische Person, mit Prüfung Gesellschaftsvertrag)
+3. AP 10 Schule → AP 11 Universität
+4. AP 12 Arbeit II → AP 13 Familie
+5. AP 22 Unternehmenssteuern & Rechnung → AP 21 Kleinunternehmer
+6. AP 8 WEG → AP 9 Miete → AP 14 Schulden
+7. AP 23 Immobilien in Gesellschaften → AP 24 Insolvenz der Gesellschaft
+8. Ring 2 (AP 15–19), dann AP 25
+
+Nach diesen zwanzig Paketen kämen rund 500 Bestimmungen dazu. Gemessen an allen Paragraphen bleibt
+das unter einem halben Prozent; gemessen an den Alltagsfragen aus Schule, Studium, Arbeit, Familie,
+Wohnen und eigener Firma wäre der Kern abgedeckt. Danach wächst das Projekt in die Breite: jedes
+Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigkeit.
 
 ### Querschnitt (laufend)
 
