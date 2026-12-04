@@ -3480,8 +3480,10 @@
       "nummer": "32",
       "dokumentnummer": "NOR40280379",
       "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
-        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
       "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31."
     },
@@ -9127,6 +9129,266 @@
         "AustrianLawLean/ECG/Informationspflichten.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean"
       ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40229287",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 und 2 (Auszug) zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12020829",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR12020833",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12020844",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12020845",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12020863",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40070368",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR12039784",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (Auszug) zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40106053",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean",
+        "AustrianLawLean/Fragen/Zivilprozess.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40106062",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40030230",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "464",
+      "dokumentnummer": "NOR12039811",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "501",
+      "dokumentnummer": "NOR40106070",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "502",
+      "dokumentnummer": "NOR40243637",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12020172",
+      "dateien": [
+        "AustrianLawLean/ZPO/Kosten.lean"
+      ],
+      "notiz": "Abs 1 und 3 Satz 2"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12020174",
+      "dateien": [
+        "AustrianLawLean/ZPO/Kosten.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40030163",
+      "dateien": [
+        "AustrianLawLean/ZPO/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40132674",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ]
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40243638",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR12020199",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 2 zitiert"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40243641",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279819",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean"
+      ],
+      "notiz": "Art 1 § 2; nur Z 1 lit a zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40279822",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 18; Abs 1 und Abs 2 Z 2 zitiert"
     }
   ],
   "judikatur": [
@@ -10571,6 +10833,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ECG/Informationspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JN §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "JN §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/JN/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZPO §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZPO/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZPO §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZPO §501",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GGG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ]
     }
   ],

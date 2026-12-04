@@ -383,7 +383,7 @@ nur Neues anlegen.
   (§§ 60 ff), Lichtbild (§ 74), Bildnisschutz (§ 78), Privatkopie (§ 42), Zitat (§ 42f), freie
   Werknutzungen im Unterricht; Impressum und Offenlegung (§§ 24, 25 MedienG), Informationspflichten des
   Diensteanbieters (§ 5 ECG), Gegendarstellung (§§ 9 ff MedienG).
-- **AP 31 — Zivilprozess & Gerichtskosten (JN, ZPO, GGG):** Zuständigkeit des Bezirksgerichts
+- ~~**AP 31 — Zivilprozess & Gerichtskosten (JN, ZPO, GGG):**~~ Erledigt (`Faelle/Werklohnklage.lean`, `Fragen/Zivilprozess.lean`, `GGG/Pauschalgebuehr.lean`, `JN/Zustaendigkeit.lean`, `ZPO/Kosten.lean`, `ZPO/Verfahrensgang.lean`, `ZPO/Verfahrenshilfe.lean`). Offen: Nicht modelliert: Tarifpost 2 und 3 (Rechtsmittelgebühren), relative Anwaltspflicht (§ 29 ZPO), Fristenberechnung nach § 123 ZPO, Handelsgerichte (§ 51 JN), Zahlungsauftrag, Gerichtsstandsklauseln mit Verbrauchern (KSchG § 14), § 55 JN Zusammenrechnung, Kostentarife (RATG, AHK), Verfahrenshilfe im Einzelnen (§§ 66 bis 70). *Ursprünglicher Plan:* Zuständigkeit des Bezirksgerichts
   (§ 49 JN, Wertgrenze), Gerichtsstand (§§ 65 ff, 87 ff), Anwaltspflicht (§ 27 ZPO), Mahnverfahren
   (§§ 244 ff ZPO), Kostenersatz (§§ 41, 43 ZPO), Verfahrenshilfe (§§ 63 ff ZPO), Berufungsfrist und
   Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.4 (Gruppe 7).
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG), AP 31 (JN, ZPO, GGG; Zuordnung der GGG-Fußnotenbeträge prüfen). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

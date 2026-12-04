@@ -1,0 +1,359 @@
+import AustrianLawLean.JN.Zustaendigkeit
+
+/-!
+# Anwaltspflicht, Mahnverfahren und Rechtsmittelfristen (§§ 27, 244, 248, 464, 501, 502 ZPO)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Zivilprozessordnung (Gesetzesnummer 10001699).
+§ 27 (`NOR40106053`), § 244 (`NOR40106062`), § 248 (`NOR40030230`), § 464 (`NOR12039811`), § 501
+(`NOR40106070`), § 502 (`NOR40243637`).
+
+Zitate:
+* **§ 27 Abs 1 ZPO:** „Vor den Bezirksgerichten in Sachen, deren Streitwert an Geld oder Geldeswert
+  5 000 Euro übersteigt, in Rechtsstreitigkeiten nach § 502 Abs. 5 Z 3 und vor allen höheren Gerichten
+  müssen sich die Parteien durch Rechtsanwälte vertreten lassen (absolute Anwaltspflicht).“
+* **§ 27 Abs 2 und 3 ZPO** (Auszug): „(2) Der Abs. 1 findet – vorbehaltlich des § 29 Abs. 1 – keine
+  Anwendung auf die Angelegenheiten, die von Gesetzes wegen ohne Rücksicht auf den Wert des
+  Streitgegenstandes vor die Bezirksgerichte gehören, und […] der Abs. 1 gilt auch nicht für die in der
+  Gerichtskanzlei vorzunehmenden Erklärungen und Handlungen. (3) Der Abs. 1 findet ferner keine Anwendung
+  auf eine Tagsatzung, in der ein Klagebegehren mit einem Streitwert bis 5 000 Euro auf einen solchen
+  über 5 000 Euro erweitert wird, und schließlich auch nicht auf Vergleiche vor einem Bezirksgericht,
+  selbst wenn deren Betrag oder Geldeswert 5 000 Euro übersteigt.“
+* **§ 244 Abs 1 und 2 ZPO:** „(1) In Rechtsstreitigkeiten über Klagen, mit denen ausschließlich die
+  Zahlung eines 75 000 Euro nicht übersteigenden Geldbetrags begehrt wird, hat das Gericht ohne
+  vorhergehende mündliche Verhandlung und ohne Vernehmung des Beklagten einen durch die Unterlassung des
+  Einspruchs bedingten Zahlungsbefehl zu erlassen, sofern nicht ein Zahlungsauftrag zu erlassen ist (§§
+  555 bis 559). (2) Ein Zahlungsbefehl darf nicht erlassen werden, wenn 1. die Klage zurückzuweisen ist;
+  2. die Forderung nach den Angaben in der Klage oder offenkundig (§ 269) nicht klagbar, noch nicht
+  fällig, von einer Gegenleistung abhängig oder der Beklagte unbekannten Aufenthalts ist; 3. der Beklagte
+  seinen Wohnsitz, gewöhnlichen Aufenthalt oder Sitz im Ausland hat; 4. die Klage unschlüssig ist.“
+* **§ 248 Abs 1 und 2 ZPO:** „(1) Gegen den Zahlungsbefehl steht dem Beklagten der Einspruch zu. Dieser
+  hat den Inhalt einer Klagebeantwortung zu haben. (2) Die Einspruchsfrist beträgt vier Wochen; sie kann
+  nicht verlängert werden. Sie beginnt mit der Zustellung der schriftlichen Ausfertigung des
+  Zahlungsbefehls an den Beklagten.“
+* **§ 464 Abs 1 bis 3 ZPO:** „(1) Die Berufungsfrist beträgt vier Wochen, sie kann nicht verlängert
+  werden. (2) Sie beginnt für jede Partei mit der an sie erfolgten Zustellung der schriftlichen
+  Ausfertigung des Urteils; § 416 Abs. 3 bleibt jedoch unberührt. (3) Hat eine die Verfahrenshilfe
+  genießende oder beantragende Partei innerhalb dieser Frist die Beigebung eines Rechtsanwalts
+  beantragt, so beginnt für sie die Berufungsfrist mit der Zustellung des Bescheides über die Bestellung
+  des Rechtsanwalts und einer schriftlichen Urteilsausfertigung an ihn; der Bescheid ist durch das
+  Gericht zuzustellen. Wird der rechtzeitig gestellte Antrag auf Beigebung eines Rechtsanwalts
+  abgewiesen, so beginnt die Berufungsfrist mit dem Eintritt der Rechtskraft des abweisenden
+  Beschlusses.“
+* **§ 501 Abs 1 und 2 ZPO:** „(1) Hat das Erstgericht über einen Streitgegenstand entschieden, der an
+  Geld oder Geldeswert 2 700 Euro nicht übersteigt, so kann das Urteil nur wegen Nichtigkeit und wegen
+  einer ihm zugrunde liegenden unrichtigen rechtlichen Beurteilung der Sache angefochten werden; der §
+  473a ist nicht anzuwenden. (2) Der Abs. 1 gilt nicht für die im § 502 Abs. 4 und 5 bezeichneten
+  Streitigkeiten.“
+* **§ 502 Abs 2 und 3 ZPO:** „(2) Die Revision ist jedoch jedenfalls unzulässig, wenn der
+  Streitgegenstand, über den das Berufungsgericht entschieden hat, (Entscheidungsgegenstand) an Geld oder
+  Geldeswert insgesamt 5 000 Euro nicht übersteigt. (3) Weiters ist die Revision – außer im Fall des §
+  508 Abs. 3 – jedenfalls unzulässig, wenn der Entscheidungsgegenstand an Geld oder Geldeswert zwar
+  5 000 Euro, nicht aber insgesamt 30 000 Euro übersteigt und das Berufungsgericht die ordentliche
+  Revision nach § 500 Abs. 2 Z 3 für nicht zulässig erklärt hat.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "ZPO §501" --gericht Justiz` (für § 27, 244, 248, 464 nicht gesondert
+abgefragt). Ergebnis zu § 501:
+* **OGH RS0111425:** „Es kommt nicht darauf an, wie die geltend gemachten Berufungsgründe bezeichnet
+  werden, sondern darauf, welchem Berufungsgrund die Ausführungen im Rechtsmittel zu zuzählen sind.“
+  Das Modell fragt deshalb nach dem Berufungsgrund selbst (`Berufungsgrund`), nicht nach der Bezeichnung.
+* Die übrigen gezeigten Rechtssätze betreffen Zusammenrechnung (§ 55 JN), Rekurse und die Bewertung des
+  Streitgegenstands; sie sind nicht modelliert. Zu § 54 Abs 2 JN siehe `JN/Zustaendigkeit.lean`
+  (RS0046466).
+
+## Befunde
+
+* **5 000 Euro sind die Schwelle der absoluten Anwaltspflicht vor dem Bezirksgericht
+  (`anwaltspflicht_grenze`):** Bei 5 000,00 Euro Streitwert besteht sie nicht, bei 5 000,01 Euro besteht
+  sie. Vor allen höheren Gerichten besteht sie immer (`hoehere_gerichte_immer_anwalt`), und Erweiterung
+  des Klagebegehrens über 5 000 Euro in der Tagsatzung löst sie nicht aus (`erweiterung_ohne_anwalt`).
+* **Mahnverfahren bis 75 000 Euro (`mahnverfahren_grenze`):** Der Zahlungsbefehl ergeht nur, wenn
+  ausschließlich Zahlung begehrt wird; Auslandswohnsitz des Beklagten oder unschlüssige Klage
+  verhindern ihn (`ausland_kein_zahlungsbefehl`).
+* **Vier Wochen für Einspruch und Berufung (`einspruch_und_berufung_gleich_lang`):** Beide Fristen
+  dauern 28 Tage und sind nicht verlängerbar. Mit Verfahrenshilfe-Antrag auf Beigebung eines
+  Anwalts beginnt die Berufungsfrist später (`berufungsfrist_mit_beigabe`).
+* **Bagatellberufung bis 2 700 Euro (`bagatelle_nur_nichtigkeit_und_recht`):** Bei höchstens
+  2 700,00 Euro Streitgegenstand ist die Berufung auf Nichtigkeit und unrichtige rechtliche
+  Beurteilung beschränkt; die Tatsachenrüge entfällt, außer in den Fällen des § 502 Abs 4 und 5.
+* **Revision (`revision_unter_5000_nie`):** Bis 5 000 Euro Entscheidungsgegenstand ist die Revision
+  jedenfalls unzulässig, sofern keine Ausnahme nach § 502 Abs 4 oder 5 vorliegt.
+
+**Annahmen:** Wertgrenzen wörtlich aus der RIS-Fassung vom 4. Dezember 2026 (kein Text zur
+Valorisierung in diesen Absätzen). Zeitpunkte sind Tage seit einem beliebigen Bezugstag; die Frist von
+vier Wochen endet am 28. Tag nach der Zustellung (Zustellungstag nicht mitgezählt, Annahme nach dem
+Wochen-Wortlaut der Frist; § 123 ZPO nicht abgefragt).
+
+## Nicht modelliert
+
+* Relative Anwaltspflicht und die Vorbehalte des § 29 Abs 1 ZPO; die Fristhemmung durch Samstag,
+  Sonntag, Feiertag (§ 123 ZPO) und Postlauf; Wiedereinsetzung.
+* Zahlungsauftrag (§§ 555 bis 559, Bestandsachen); Mutwillensstrafe bei Erschleichen des
+  Zahlungsbefehls (§ 245); der Inhalt des Einspruchs (§ 248 Abs 1 Satz 2).
+* Abs 4 des § 502 und die Zulassungsrevision (§ 502 Abs 1, § 508 Abs 3), § 473a (Neuerungen); der
+  Streitwert der Berufung, wenn nur ein Teil angefochten wird.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ZPO.Verfahrensgang
+
+open AustrianLawLean.JN.Zustaendigkeit
+
+/-- Grenze der absoluten Anwaltspflicht vor dem Bezirksgericht: 5 000 Euro in Cent (§ 27 Abs 1). -/
+def grenzeAnwaltspflicht : Nat := 500000
+
+/-- Wertgrenze des Mahnverfahrens: 75 000 Euro in Cent (§ 244 Abs 1). -/
+def grenzeMahnverfahren : Nat := 7500000
+
+/-- Wertgrenze der Bagatellberufung: 2 700 Euro in Cent (§ 501 Abs 1). -/
+def grenzeBagatelle : Nat := 270000
+
+/-- Grenze der absolut unzulässigen Revision: 5 000 Euro in Cent (§ 502 Abs 2). -/
+def grenzeRevision : Nat := 500000
+
+/-- Die Gerichtsebene, vor der die Prozesshandlung stattfindet (§ 27 Abs 1). -/
+inductive Ebene where
+  | bezirksgericht
+  | hoehereGerichte
+  deriving DecidableEq, Repr
+
+/-- Die Prozesshandlung und ihre Ausnahmen von der Anwaltspflicht. -/
+structure Handlung where
+  /-- Streitwert in Cent. -/
+  streitwert : Nat
+  /-- Die Sache gehört von Gesetzes wegen ohne Rücksicht auf den Wert vor die Bezirksgerichte
+      (§ 27 Abs 2, etwa die Fälle des § 49 Abs 2 JN). -/
+  wertunabhaengigBezirksgericht : Bool := false
+  /-- Rechtsstreitigkeit nach § 502 Abs 5 Z 3 ZPO (Verbandsklage mit abgetretenem Anspruch). -/
+  verbandsklage : Bool := false
+  /-- Erklärung oder Handlung in der Gerichtskanzlei (§ 27 Abs 2). -/
+  inGerichtskanzlei : Bool := false
+  /-- Tagsatzung, in der ein Begehren bis 5 000 Euro auf mehr als 5 000 Euro erweitert wird, oder
+      Vergleich vor einem Bezirksgericht (§ 27 Abs 3). -/
+  erweiterungOderVergleich : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 27 ZPO: Besteht absolute Anwaltspflicht? `false` heißt nur: keine absolute Anwaltspflicht (eine
+    relative nach § 29 ZPO ist nicht modelliert). -/
+def absoluteAnwaltspflicht (e : Ebene) (h : Handlung) : Bool :=
+  if h.wertunabhaengigBezirksgericht || h.inGerichtskanzlei || h.erweiterungOderVergleich then false
+  else match e with
+    | .hoehereGerichte => true
+    | .bezirksgericht => decide (grenzeAnwaltspflicht < h.streitwert) || h.verbandsklage
+
+/-- Hindernisse gegen den Zahlungsbefehl (§ 244 Abs 1 und 2). -/
+inductive Hindernis where
+  /-- Nicht ausschließlich Zahlung eines Geldbetrags begehrt (Abs 1). -/
+  | nichtNurZahlung
+  /-- Geldbetrag über 75 000 Euro (Abs 1). -/
+  | ueberGrenze
+  /-- Klage zurückzuweisen (Abs 2 Z 1). -/
+  | klageZurueckzuweisen
+  /-- Nicht klagbar, nicht fällig, von Gegenleistung abhängig oder unbekannten Aufenthalts
+      (Abs 2 Z 2). -/
+  | forderungNichtZahlbar
+  /-- Wohnsitz, gewöhnlicher Aufenthalt oder Sitz im Ausland (Abs 2 Z 3). -/
+  | ausland
+  /-- Klage unschlüssig (Abs 2 Z 4). -/
+  | unschluessig
+  deriving DecidableEq, Repr
+
+/-- Ausgang des Mahnverfahrens. -/
+inductive Mahnausgang where
+  /-- Bedingter Zahlungsbefehl (§ 244 Abs 1). -/
+  | zahlungsbefehl
+  /-- Statt dessen Zahlungsauftrag (§§ 555 bis 559, hier nur als Parameter). -/
+  | zahlungsauftrag
+  /-- Kein Zahlungsbefehl aus dem genannten Grund. -/
+  | keinZahlungsbefehl (grund : Hindernis)
+  deriving DecidableEq, Repr
+
+/-- Die Klage und ihre für § 244 maßgebenden Eigenschaften. -/
+structure Mahnklage where
+  /-- Geforderter Geldbetrag in Cent. -/
+  betrag : Nat
+  nurZahlung : Bool := true
+  zurueckzuweisen : Bool := false
+  nichtZahlbar : Bool := false
+  ausland : Bool := false
+  unschluessig : Bool := false
+  /-- Ein Zahlungsauftrag ist zu erlassen (§§ 555 bis 559). -/
+  zahlungsauftragVorrang : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 244 ZPO: Ausgang des Mahnverfahrens. Die Hindernisse werden in der Reihenfolge des Gesetzes
+    geprüft; der Zahlungsauftrag geht vor („sofern nicht“). -/
+def mahnverfahren (k : Mahnklage) : Mahnausgang :=
+  if !k.nurZahlung then .keinZahlungsbefehl .nichtNurZahlung
+  else if grenzeMahnverfahren < k.betrag then .keinZahlungsbefehl .ueberGrenze
+  else if k.zahlungsauftragVorrang then .zahlungsauftrag
+  else if k.zurueckzuweisen then .keinZahlungsbefehl .klageZurueckzuweisen
+  else if k.nichtZahlbar then .keinZahlungsbefehl .forderungNichtZahlbar
+  else if k.ausland then .keinZahlungsbefehl .ausland
+  else if k.unschluessig then .keinZahlungsbefehl .unschluessig
+  else .zahlungsbefehl
+
+/-- Dauer der Einspruchs- und der Berufungsfrist in Tagen: vier Wochen (§ 248 Abs 2, § 464 Abs 1). -/
+def fristTage : Nat := 28
+
+/-- Letzter Tag einer Frist von vier Wochen ab Beginn (Tag der Zustellung); Annahme: der Tag der
+    Zustellung zählt nicht mit. -/
+def fristEnde (beginn : Nat) : Nat := beginn + fristTage
+
+/-- Ist ein Schriftsatz, der am Tag `eingang` einlangt, innerhalb der Frist ab `beginn`? -/
+def rechtzeitig (beginn eingang : Nat) : Bool :=
+  decide (beginn ≤ eingang ∧ eingang ≤ fristEnde beginn)
+
+/-- Antrag der Partei auf Beigebung eines Rechtsanwalts (§ 464 Abs 3), rechtzeitig innerhalb der
+    Berufungsfrist gestellt. -/
+inductive Beigabe where
+  /-- Kein Antrag auf Beigebung. -/
+  | keine
+  /-- Rechtsanwalt bestellt; Tag der Zustellung des Bescheids über die Bestellung samt Urteilsausfertigung
+      an ihn (§ 464 Abs 3 Satz 1). -/
+  | bestellt (zustellungAnAnwalt : Nat)
+  /-- Antrag abgewiesen; Tag des Eintritts der Rechtskraft des abweisenden Beschlusses (Satz 2). -/
+  | abgewiesen (rechtskraft : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 464 Abs 2 und 3: Beginn der Berufungsfrist. -/
+def berufungsfristBeginn (urteilZugestellt : Nat) : Beigabe → Nat
+  | .keine => urteilZugestellt
+  | .bestellt z => z
+  | .abgewiesen r => r
+
+/-- § 501 Abs 1: Anfechtungsgründe der Berufung. -/
+inductive Berufungsgrund where
+  | nichtigkeit
+  | unrichtigeRechtlicheBeurteilung
+  /-- Alle übrigen Berufungsgründe (etwa Tatsachenfeststellung, Verfahrensmängel). -/
+  | uebrige
+  deriving DecidableEq, Repr
+
+/-- § 501 ZPO: Ist der Berufungsgrund zulässig? `ausnahme502` ist die Zuordnung zu den Streitigkeiten
+    des § 502 Abs 4 und 5 (§ 501 Abs 2). -/
+def berufungsgrundZulaessig (streitgegenstand : Nat) (ausnahme502 : Bool) : Berufungsgrund → Bool
+  | .nichtigkeit => true
+  | .unrichtigeRechtlicheBeurteilung => true
+  | .uebrige => ausnahme502 || decide (grenzeBagatelle < streitgegenstand)
+
+/-- § 502 Abs 2 und 3: Die Revision ist jedenfalls unzulässig. `ausnahme` bedeutet, dass die Abs 2 und 3
+    nicht gelten (§ 502 Abs 4 und 5, Parameter); `nichtZugelassen` heißt, dass das Berufungsgericht die
+    ordentliche Revision nicht für zulässig erklärt hat; die Zulassungsrevision (§ 508 Abs 3) ist
+    nicht modelliert. -/
+def revisionJedenfallsUnzulaessig (entscheidungsgegenstand : Nat) (nichtZugelassen ausnahme : Bool) :
+    Bool :=
+  !ausnahme &&
+    (decide (entscheidungsgegenstand ≤ grenzeRevision) ||
+      (nichtZugelassen && decide (entscheidungsgegenstand ≤ 3000000)))
+
+/-! ## Sätze -/
+
+theorem anwaltspflicht_grenze :
+    absoluteAnwaltspflicht .bezirksgericht { streitwert := 500000 } = false ∧
+    absoluteAnwaltspflicht .bezirksgericht { streitwert := 500001 } = true := by
+  decide
+
+theorem hoehere_gerichte_immer_anwalt (h : Handlung) (a : h.wertunabhaengigBezirksgericht = false)
+    (b : h.inGerichtskanzlei = false) (c : h.erweiterungOderVergleich = false) :
+    absoluteAnwaltspflicht .hoehereGerichte h = true := by
+  simp [absoluteAnwaltspflicht, a, b, c]
+
+/-- § 27 Abs 3: Erweiterung von 4 800 auf 6 000 Euro in der Tagsatzung ohne Anwalt (Beispielwert). -/
+theorem erweiterung_ohne_anwalt :
+    absoluteAnwaltspflicht .bezirksgericht
+      { streitwert := 600000, erweiterungOderVergleich := true } = false := by
+  decide
+
+/-- Je höher der Streitwert vor dem Bezirksgericht, desto eher Anwaltspflicht (Monotonie). -/
+theorem anwaltspflicht_monoton (h : Handlung) (w : Nat) (hw : h.streitwert ≤ w)
+    (ha : absoluteAnwaltspflicht .bezirksgericht h = true) :
+    absoluteAnwaltspflicht .bezirksgericht { h with streitwert := w } = true := by
+  unfold absoluteAnwaltspflicht at *
+  cases h1 : h.wertunabhaengigBezirksgericht <;> cases h2 : h.inGerichtskanzlei <;>
+    cases h3 : h.erweiterungOderVergleich <;> simp [h1, h2, h3] at * <;>
+    cases hv : h.verbandsklage <;> simp [hv] at * <;> omega
+
+theorem mahnverfahren_grenze :
+    mahnverfahren { betrag := 7500000 } = .zahlungsbefehl ∧
+    mahnverfahren { betrag := 7500001 } = .keinZahlungsbefehl .ueberGrenze := by
+  decide
+
+theorem ausland_kein_zahlungsbefehl (k : Mahnklage) (h : k.ausland = true) :
+    mahnverfahren k ≠ .zahlungsbefehl := by
+  unfold mahnverfahren
+  repeat' split
+  all_goals simp_all
+
+theorem einspruch_und_berufung_gleich_lang (z : Nat) :
+    fristEnde z = z + 28 ∧ berufungsfristBeginn z .keine = z := by
+  simp [fristEnde, fristTage, berufungsfristBeginn]
+
+/-- Ohne Antrag endet die Berufungsfrist 28 Tage nach Zustellung; wird ein Anwalt bestellt, beginnt sie
+    erst mit der Zustellung an ihn. -/
+theorem berufungsfrist_mit_beigabe (z a : Nat) :
+    fristEnde (berufungsfristBeginn z (.bestellt a)) = a + 28 := by
+  simp [fristEnde, fristTage, berufungsfristBeginn]
+
+/-- Wer rechtzeitig ist, war auch an jedem früheren Tag ab Fristbeginn rechtzeitig. -/
+theorem rechtzeitig_frueher (b e e' : Nat) (h : e' ≤ e) (hb : b ≤ e') (r : rechtzeitig b e = true) :
+    rechtzeitig b e' = true := by
+  unfold rechtzeitig fristEnde fristTage at *
+  have r' := of_decide_eq_true r
+  exact decide_eq_true (by omega)
+
+theorem bagatelle_nur_nichtigkeit_und_recht (g : Nat) (hg : g ≤ 270000) (b : Berufungsgrund) :
+    berufungsgrundZulaessig g false b = true ↔
+      (b = .nichtigkeit ∨ b = .unrichtigeRechtlicheBeurteilung) := by
+  cases b <;> simp [berufungsgrundZulaessig, grenzeBagatelle, Nat.not_lt.mpr hg]
+
+theorem revision_unter_5000_nie (g : Nat) (hg : g ≤ 500000) (z : Bool) :
+    revisionJedenfallsUnzulaessig g z false = true := by
+  simp [revisionJedenfallsUnzulaessig, grenzeRevision]
+  exact Or.inl (decide_eq_true hg)
+
+/-! ## Beispiele (jeder Ausgang) -/
+
+example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 480000 } = false := by decide
+example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 520000 } = true := by decide
+example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 90000000, wertunabhaengigBezirksgericht := true }
+    = false := by decide
+example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100 } = true := by decide
+example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 100, verbandsklage := true } = true := by
+  decide
+
+example : mahnverfahren { betrag := 480000 } = .zahlungsbefehl := by decide
+example : mahnverfahren { betrag := 480000, zahlungsauftragVorrang := true } = .zahlungsauftrag := by decide
+example : mahnverfahren { betrag := 480000, nurZahlung := false } = .keinZahlungsbefehl .nichtNurZahlung := by
+  decide
+example : mahnverfahren { betrag := 480000, zurueckzuweisen := true }
+    = .keinZahlungsbefehl .klageZurueckzuweisen := by decide
+example : mahnverfahren { betrag := 480000, nichtZahlbar := true }
+    = .keinZahlungsbefehl .forderungNichtZahlbar := by decide
+example : mahnverfahren { betrag := 480000, ausland := true } = .keinZahlungsbefehl .ausland := by decide
+example : mahnverfahren { betrag := 480000, unschluessig := true } = .keinZahlungsbefehl .unschluessig := by
+  decide
+
+/-- Zustellung am Tag 100: Einspruch am Tag 128 rechtzeitig, am Tag 129 verspätet. -/
+example : rechtzeitig 100 128 = true := by decide
+example : rechtzeitig 100 129 = false := by decide
+
+example : berufungsfristBeginn 200 .keine = 200 := by decide
+example : berufungsfristBeginn 200 (.bestellt 215) = 215 := by decide
+example : berufungsfristBeginn 200 (.abgewiesen 230) = 230 := by decide
+
+example : berufungsgrundZulaessig 480000 false .uebrige = true := by decide
+example : berufungsgrundZulaessig 250000 false .uebrige = false := by decide
+example : berufungsgrundZulaessig 250000 true .uebrige = true := by decide
+example : berufungsgrundZulaessig 250000 false .nichtigkeit = true := by decide
+
+example : revisionJedenfallsUnzulaessig 400000 false false = true := by decide
+example : revisionJedenfallsUnzulaessig 1000000 true false = true := by decide
+example : revisionJedenfallsUnzulaessig 1000000 false false = false := by decide
+example : revisionJedenfallsUnzulaessig 400000 false true = false := by decide
+
+end AustrianLawLean.ZPO.Verfahrensgang
