@@ -421,3 +421,10 @@ import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.KSchG.Heimvertrag
+import AustrianLawLean.Faelle.Jagdrevier
+import AustrianLawLean.Fragen.Jagd
+import AustrianLawLean.Jagd
+import AustrianLawLean.NOeJagdG.Jagdkarte
+import AustrianLawLean.NOeJagdG.Wild
+import AustrianLawLean.OoeJagdG.Jagdkarte
+import AustrianLawLean.OoeJagdG.Wild
