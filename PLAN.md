@@ -349,7 +349,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Eigenverwaltung §§ 169 ff), GmbHG § 25 Abs 3, Unternehmensreorganisationsgesetz (Eigenmittelquote und
   fiktive Schuldentilgungsdauer), Eigenkapitalersatz-Gesetz. *Lieferung:* Fall „Wann muss die
   Geschäftsführerin zum Gericht?“.
-- **AP 25 — Personengesellschaften, Verein, Genossenschaft, AG:** ABGB-Gesellschaft (§§ 1175 ff),
+- ~~**AP 25 — Personengesellschaften, Verein, Genossenschaft, AG:**~~ Erledigt (`ABGB/Gesellschaft.lean`, `AktG/Grundzuege.lean`, `Faelle/Kommanditgesellschaft.lean`, `Fragen/Gesellschaften.lean`, `GenG/Genossenschaft.lean`, `UGB/Personengesellschaften.lean`, `VerG/Organe.lean`). Offen: Vorstand und Aufsichtsrat der Genossenschaft, Gründung der AG im Einzelnen, Kapitalmaßnahmen, Hauptversammlungsablauf und Anfechtung, GmbH & Co KG, stille Gesellschaft, Auseinandersetzung der GesbR (§§ 1200 ff), Sondervertreter im Verein (§ 25). *Ursprünglicher Plan:* ABGB-Gesellschaft (§§ 1175 ff),
   OG und KG (UGB §§ 105 ff, 161 ff: Haftung des Kommanditisten), Vereinsgesetz-Rest, Kernstücke des
   Aktiengesetzes (318) und des Genossenschaftsgesetzes.
 

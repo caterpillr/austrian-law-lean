@@ -6875,6 +6875,544 @@
         "AustrianLawLean/StbG/Verlust.lean",
         "AustrianLawLean/Faelle/Einbuergerung.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1175",
+      "dokumentnummer": "NOR40165222",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1176",
+      "dokumentnummer": "NOR40165223",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1189",
+      "dokumentnummer": "NOR40165236",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1190",
+      "dokumentnummer": "NOR40165237",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1191",
+      "dokumentnummer": "NOR40165238",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1197",
+      "dokumentnummer": "NOR40165243",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1199",
+      "dokumentnummer": "NOR40165245",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1202",
+      "dokumentnummer": "NOR40165248",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40069821",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40069839",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40069841",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40069844",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40165292",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40069901",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40069904",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40069910",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40120183",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40069912",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40069913",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40069916",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean",
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40029813",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40154777",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40154778",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40029834",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40134925",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40029838",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40029839",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40029840",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109134",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12040509",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40130125",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR12040517",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40130132",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40109179",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40109204",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40258375",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40173818",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40277158",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40167752",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40130140",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40109258",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40109267",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40098041",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263645",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12019862",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40070225",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40194119",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40078739",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40263648",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenG",
+      "gesetzesnummer": "10001680",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40263651",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GenRevG",
+      "gesetzesnummer": "10003456",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40167768",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ],
+      "notiz": "Genossenschaftsrevisionsgesetz 1997, Art. 1 § 1 Abs 1"
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40070217",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12023062",
+      "dateien": [
+        "AustrianLawLean/Faelle/Kommanditgesellschaft.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -7891,6 +8429,70 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StbG/Verlust.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1175",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Gesellschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §171",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §128",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UGB/Personengesellschaften.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Organe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AktG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AktG §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AktG/Grundzuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenG/Genossenschaft.lean"
       ]
     }
   ],

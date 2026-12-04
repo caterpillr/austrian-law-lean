@@ -206,3 +206,10 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.ABGB.Gesellschaft
+import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.Faelle.Kommanditgesellschaft
+import AustrianLawLean.Fragen.Gesellschaften
+import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.UGB.Personengesellschaften
+import AustrianLawLean.VerG.Organe

@@ -442,6 +442,9 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "MRK": ["menschenrechtskonvention", "konvention zum schutze der menschenrechte", "mrk", "emrk"],
     "StGG": ["staatsgrundgesetz", "stgg"],
     "VersG": ["versammlungsgesetz", "versg"],
+    "AktG": ["aktiengesetz", "aktg"],
+    "GenG": ["genossenschaftsgesetz", "geng"],
+    "GenRevG": ["genossenschaftsrevisionsgesetz", "genrevg"],
 }
 
 
