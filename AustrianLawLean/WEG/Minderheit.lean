@@ -101,10 +101,14 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   (ein Monat) und die des § 29 (drei Monate, sechs bei unterbliebener Verständigung) laufen ab dem
   Anschlag des Beschlusses im Haus, nicht ab der Übersendung oder Kenntnis. Der Anschlag am 31. Jänner
   gibt Zeit bis zum letzten Februartag.
-* **Zwei Wege zum Gericht (`aufhebung_beispiele`):** Bei außerordentlicher Verwaltung kann auch noch nach
-  Ablauf des einen Monats nach § 24 Abs 6 binnen drei Monaten nach § 29 angefochten werden, aber nur aus
-  den Gründen des § 29 Abs 2. Die Rücklage entscheidet: Wird der nicht gedeckte Kostenanteil von der
-  Mehrheit getragen, bleibt der Beschluss, auch bei zu kleiner Rücklage.
+* **Zwei Wege zum Gericht (`zwei_fristen_zwei_wege`):** Bei außerordentlicher Verwaltung kann auch noch
+  nach Ablauf des einen Monats nach § 24 Abs 6 binnen drei Monaten nach § 29 angefochten werden, aber nur
+  aus den Gründen des § 29 Abs 2.
+* **Die Rücklage entscheidet (`aufhebung_beispiele`, `ruecklage_geht_vor_entschaedigung`):** Wird der nicht
+  gedeckte Kostenanteil von der Mehrheit getragen, bleibt der Beschluss, auch bei zu kleiner Rücklage.
+  Ist er nicht gedeckt und trägt ihn niemand, ist aufzuheben, auch wenn die Beeinträchtigung finanziell
+  ausgleichbar wäre (Abs 2 „oder“; Abs 4 gilt nur, wenn die Veränderung „nur“ zu einer ausgleichbaren
+  Beeinträchtigung führt).
 * **Viertel plus drei (`einberufung_verlangen`):** Auch ein Viertel der Anteile genügt nicht, wenn es nur
   zwei Wohnungseigentümer sind; und drei Wohnungseigentümer genügen nicht, wenn sie weniger als ein
   Viertel der Anteile haben.
@@ -130,6 +134,9 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   Zuständigkeit des Gerichts und das Verfahren (§ 52 Abs 1).
 * Die übrigen Minderheitsrechte in § 30 Abs 1 Z 3, 4, 7 bis 9 im Einzelnen (nur der Katalog, gegen wen
   sich der Antrag richtet), die Frist des § 30 Abs 3 und die Anzeigepflicht (Abs 3).
+* § 30 Abs 2 Satz 3: Der Stimmenmehrheit eines einzelnen Wohnungseigentümers ist es gleichzuhalten, wenn
+  mehrere durch ein familiäres oder wirtschaftliches Naheverhältnis verbundene Personen zusammen über die
+  Mehrheit verfügen. `hatMehrheitAllein` rechnet nur die Anteile eines einzelnen.
 * Fristende an Samstagen, Sonntagen und Feiertagen (siehe `Frist`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -163,6 +170,12 @@ theorem monatsfrist_ab_anschlag :
     anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
     anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 15⟩ = true ∧
     anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 16⟩ = false := by decide
+
+/-- Der Anschlag am 15. März 2027: Am 20. April ist die Monatsfrist des § 24 Abs 6 abgelaufen, die
+    Dreimonatsfrist des § 29 Abs 1 läuft noch. -/
+theorem zwei_fristen_zwei_wege :
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = false ∧
+    aufhebungsantragInFrist true ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = true := by decide
 
 /-- Wer von der Beschlussfassung nicht verständigt wurde, hat doppelt so lang: Anschlag am 1. März 2027,
     Antrag am 1. August 2027 nur mit unterbliebener Verständigung rechtzeitig. -/
@@ -207,13 +220,14 @@ structure Antrag29 where
   eindeutigerVorteil : Bool := false
   deriving DecidableEq, Repr
 
-/-- Die Entscheidung nach § 29 Abs 2 bis 4. Z 1 geht vor: Eine übermäßige Beeinträchtigung führt zur
-    Aufhebung, bei finanziellem Ausgleich nur zur Entschädigung. Z 2 (Kosten) führt nur zur Aufhebung,
-    wenn nicht Abs 3 eingreift. -/
+/-- Die Entscheidung nach § 29 Abs 2 bis 4. Liegt Z 2 vor (Kosten nicht aus der Rücklage gedeckt) und
+    greift nicht Abs 3 ein, ist aufzuheben, auch wenn die Beeinträchtigung finanziell ausgleichbar wäre
+    (Abs 2: „Z 1 oder Z 2“). Sonst führt eine übermäßige Beeinträchtigung (Z 1) zur Aufhebung, bei
+    finanziellem Ausgleich nach Abs 4 nur zur Entschädigung. -/
 def entscheidung (a : Antrag29) : Aufhebung :=
-  if a.uebermaessigBeeintraechtigt then
+  if a.nichtAusRuecklageGedeckt && !(a.mehrheitTraegtRest || a.eindeutigerVorteil) then .aufheben
+  else if a.uebermaessigBeeintraechtigt then
     (if a.finanziellAusgleichbar then .nurGegenEntschaedigung else .aufheben)
-  else if a.nichtAusRuecklageGedeckt && !(a.mehrheitTraegtRest || a.eindeutigerVorteil) then .aufheben
   else .bleibt
 
 /-- Alle drei Ausgänge sind erreichbar: eine Verbesserung mit zu kleiner Rücklage wird aufgehoben, bleibt
@@ -227,6 +241,15 @@ theorem aufhebung_beispiele :
     entscheidung { uebermaessigBeeintraechtigt := true, finanziellAusgleichbar := true }
       = .nurGegenEntschaedigung ∧
     entscheidung {} = .bleibt := by decide
+
+/-- Grenzfall: Ist die Beeinträchtigung ausgleichbar, aber die Rücklage nicht gedeckt (Z 2), hebt das
+    Gericht auf; trägt die Mehrheit den Rest (Abs 3), bleibt nur die Entschädigung nach Abs 4. -/
+theorem ruecklage_geht_vor_entschaedigung :
+    entscheidung { uebermaessigBeeintraechtigt := true, finanziellAusgleichbar := true,
+                   nichtAusRuecklageGedeckt := true } = .aufheben ∧
+    entscheidung { uebermaessigBeeintraechtigt := true, finanziellAusgleichbar := true,
+                   nichtAusRuecklageGedeckt := true, mehrheitTraegtRest := true }
+      = .nurGegenEntschaedigung := by decide
 
 /-- Wird der nicht gedeckte Kostenanteil von der Mehrheit getragen, hebt das Gericht den Beschluss nie
     wegen der Kosten auf (Abs 3); nur Z 1 bleibt möglich. -/

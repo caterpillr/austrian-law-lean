@@ -110,6 +110,10 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   `lagezuschlag_nie_ueber_grenze`).
 * **Ein höherer Richtwert ergibt nie einen niedrigeren Höchstzins:** bei gleichen Zu- und Abschlägen,
   gleicher Fläche und gleicher Befristung (`hoechstzins_monoton_im_richtwert`).
+* **Fehlt Wasser oder Klosett im Inneren, ist es Kategorie D, nicht A oder B (`beispiel_kategorien`):**
+  Eine Wohnung ohne brauchbare Wasserentnahmestelle oder Klosett im Inneren (etwa Gang-WC) hat nie die
+  Kategorie A, B oder C. Eine nicht brauchbare Wohnung, die kein Fall der Z 4 ist, hat keine Kategorie und
+  die Obergrenze `nichtEinstufbar`, nicht „angemessen“ (`beispiel_nicht_einstufbar`).
 * **Jede Mehrzahlung ist zurückzufordern, aber nur der Teil über dem Höchstzins:**
   `mehrzahlung_gdw_ueber_hoechstzins`.
 
@@ -165,12 +169,16 @@ structure Ausstattung where
   deriving DecidableEq, Repr
 
 /-- § 15a Abs 1 MRG: Ausstattungskategorie, `none` wenn kein Fall der Z 1 bis 4 zutrifft (etwa
-    nicht brauchbar, aber Wasser und Klosett vorhanden und brauchbar; der Wortlaut regelt es nicht). -/
+    nicht brauchbar, aber Wasser und Klosett vorhanden und brauchbar; der Wortlaut regelt es nicht).
+    Fehlt die Wasserentnahmestelle oder das Klosett im Inneren oder ist eine der beiden Einrichtungen
+    nicht brauchbar, ist es Kategorie D (Z 4) und nicht A, B oder C: Alle drei setzen Klosett (A, B)
+    beziehungsweise Wasser und Klosett im Inneren (C) voraus. Die Aufwiegungsregel des Abs 2 Satz 2
+    (ein fehlendes Merkmal wird durch Merkmale einer höheren Kategorie aufgewogen) ist nicht modelliert. -/
 def kategorie (a : Ausstattung) : Option Kategorie :=
-  if a.brauchbar && 30 ≤ a.nutzflaecheM2 && a.standardRaeume && a.heizung && a.warmwasser then some .a
+  if !a.wasserImInneren || !a.wcImInneren || !a.wasserWcBrauchbar then some .d
+  else if a.brauchbar && 30 ≤ a.nutzflaecheM2 && a.standardRaeume && a.heizung && a.warmwasser then some .a
   else if a.brauchbar && a.standardRaeume then some .b
-  else if a.brauchbar && a.wasserImInneren && a.wcImInneren then some .c
-  else if !a.wasserImInneren || !a.wcImInneren || !a.wasserWcBrauchbar then some .d
+  else if a.brauchbar then some .c
   else none
 
 /-- § 15a Abs 3 MRG, Anmerkungen 1 bis 4: Kategoriebeträge in Cent je Quadratmeter Nutzfläche und Monat
@@ -279,6 +287,10 @@ inductive Obergrenze
   | hoechstens (cent : Nat)
   /-- § 16 Abs 1: bis zum angemessenen Betrag, den das Modell nicht berechnet. -/
   | angemessenerBetrag
+  /-- Keine Ausstattungskategorie nach § 15a Abs 1 (etwa eine nicht brauchbare Wohnung mit
+      vorhandenem, brauchbarem Wasser und Klosett): Das Gesetz regelt die Obergrenze dafür nicht, das
+      Modell nennt keine. Es ist nicht der Fall des Abs 1. -/
+  | nichtEinstufbar
   deriving DecidableEq, Repr
 
 /-- § 16 MRG: Die Obergrenze für eine Wohnung im Vollanwendungsbereich. -/
@@ -288,14 +300,15 @@ def obergrenze (a : Ausstattung) (l : Abs1Lage) (richtwert : Nat) (z : Zuschlaeg
   else match kategorie a with
     | some k =>
         .hoechstens (hoechstzins k a.brauchbar (a.nutzflaecheM2 * 100) richtwert z d befristetMitAbschlag)
-    | none => .angemessenerBetrag
+    | none => .nichtEinstufbar
 
 /-- § 16 Abs 8 Satz 1 MRG: Überschreitet der vereinbarte Zins die Obergrenze? `none`: nicht berechenbar
-    (Abs 1, „angemessen“). -/
+    (Abs 1, „angemessen“, oder keine Kategorie). -/
 def ueberschreitet (o : Obergrenze) (vereinbart : Nat) : Option Bool :=
   match o with
   | .hoechstens h => some (decide (h < vereinbart))
   | .angemessenerBetrag => none
+  | .nichtEinstufbar => none
 
 /-- § 16 Abs 8 Satz 1 MRG: Der unwirksame Teil der monatlichen Miete in Cent. -/
 def mehrzahlungMonat (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
@@ -417,7 +430,20 @@ theorem beispiel_kategorien :
     kategorie { nutzflaecheM2 := 60, heizung := false } = some .b ∧
     kategorie { nutzflaecheM2 := 40, standardRaeume := false } = some .c ∧
     kategorie { nutzflaecheM2 := 40, standardRaeume := false, wcImInneren := false } = some .d ∧
-    kategorie { nutzflaecheM2 := 40, standardRaeume := false, brauchbar := false } = none := by
+    kategorie { nutzflaecheM2 := 40, standardRaeume := false, brauchbar := false } = none ∧
+    kategorie { nutzflaecheM2 := 40, wcImInneren := false } = some .d ∧
+    kategorie { nutzflaecheM2 := 40, standardRaeume := false, wasserWcBrauchbar := false } = some .d ∧
+    kategorie { nutzflaecheM2 := 40, wasserImInneren := false, brauchbar := false } = some .d := by
+  decide
+
+/-- Eine nicht brauchbare Wohnung ohne Kategorie bekommt keine Obergrenze und wird nicht als frei
+    vereinbar behandelt; eine Gang-WC-Wohnung ist Kategorie D mit Betrag je Quadratmeter. -/
+theorem beispiel_nicht_einstufbar :
+    obergrenze { nutzflaecheM2 := 40, standardRaeume := false, brauchbar := false } {} 667 {} {} false
+      = .nichtEinstufbar ∧
+    ueberschreitet .nichtEinstufbar 65000 = none ∧
+    obergrenze { nutzflaecheM2 := 40, wcImInneren := false } {} 667 {} {} false
+      = .hoechstens (hoechstzins .d true 4000 667 {} {} false) := by
   decide
 
 /-- Ein Altbau (60 m², Kategorie A, Wien, Richtwert 6,67 Euro): Zuschläge 1,50 Euro, Abschläge 0,60 Euro,

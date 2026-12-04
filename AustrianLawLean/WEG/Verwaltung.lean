@@ -106,7 +106,8 @@ Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmu
 * **Vereinbarung geht vor (`vereinbarung_geht_vor`):** Ein von allen Wohnungseigentümern schriftlich
   festgelegter Schlüssel verdrängt den gesetzlichen, auch bei Altmietern (RS0135279). Ein
   Verbrauchsbeschluss braucht nur zwei Drittel der Anteile (nicht der abgegebenen Stimmen,
-  `verbrauchsbeschluss_zwei_drittel`).
+  `verbrauchsbeschluss_zwei_drittel`). Er betrifft nur verbrauchsabhängige Aufwendungen
+  (`verbrauchsbeschluss_nur_verbrauch`), nicht etwa das Verwaltungshonorar.
 * **Altmieter: nur die übrigen Aufwendungen folgen dem Mietschlüssel (`altmieter_schluessel`):** Bei einem
   weiterbestehenden Altmietvertrag und ohne Vereinbarung richten sich Rücklage sowie Erhaltung und
   Verbesserung weiter nach den Anteilen.
@@ -116,7 +117,9 @@ Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmu
   im Gesetz genannten Ausnahmen zulässig. Ob ein Beitrag über dem Mindestbetrag „angemessen“ ist, sagt das
   Modell nicht. Jeder Überstimmte kann nach § 30 Abs 1 Z 2 das Gericht anrufen.
 * **Index (`indexierter_satz_monoton`, `satz_bei_basisindex`):** Der Mindestsatz steigt mit dem Index und
-  bleibt bei dem Basisindex 102,6 bei 90 Cent.
+  bleibt bei dem Basisindex 102,6 bei 90 Cent. Für 2026 und 2027 beträgt er nach der Verlautbarung der
+  Wirtschaftskammer (§ 31 Abs 5 Satz 4; nicht im RIS, nicht aus dem Index nachgerechnet) 1,12 Euro, also
+  112 Cent; Beispiele und Fragen rechnen für diese Jahre mit `satzCent = 112`.
 * **Die Verwalterpflichten (`verstoesse_beispiele`):** Jede der Pflichten ist ein eigener Verstoß;
   einen Ausnahmefall gibt es nur für den Energieausweis („soweit nichts anderes vereinbart“).
 * **Weisungen der Mehrheit (`weisung_bindet`):** Der Verwalter folgt der Mehrheit, nicht der Gesetzwidrigkeit.
@@ -279,7 +282,7 @@ inductive RuecklageBefund where
 
 /-- § 31 Abs 1: `beitragCent` ist die Summe der monatlichen Beiträge zur Rücklage in Cent,
     `nutzflaecheHundertstel` die Nutzfläche aller Wohnungseigentumsobjekte in Hundertstel
-    Quadratmetern (6550 sind 65,50 m²), `satzCent` der Mindestsatz in Cent je Quadratmeter (zunächst 90). -/
+    Quadratmetern (6550 sind 65,50 m²), `satzCent` der Mindestsatz in Cent je Quadratmeter (Grundwert 90, für 2026 und 2027 laut Verlautbarung 112). -/
 def ruecklageBefund (beitragCent nutzflaecheHundertstel satzCent : Nat) (ausnahme : Bool) :
     RuecklageBefund :=
   if nutzflaecheHundertstel * satzCent ≤ 100 * beitragCent then .mindestbetragErreicht
@@ -334,8 +337,12 @@ inductive Kostenart where
   | ruecklage
   /-- Kosten der Erhaltung und Verbesserung. -/
   | erhaltungVerbesserung
-  /-- Die übrigen Aufwendungen (zum Beispiel Betriebskosten, Verwaltungshonorar). -/
+  /-- Die übrigen Aufwendungen, die nicht vom Verbrauch abhängen (zum Beispiel Verwaltungshonorar,
+      Versicherung). -/
   | uebrige
+  /-- Die übrigen Aufwendungen, die vom Verbrauch abhängen und deren Anteile durch Messvorrichtungen
+      ermittelt werden können (zum Beispiel Wasser, Heizung; Abs 3). -/
+  | uebrigeVerbrauchsabhaengig
   deriving DecidableEq, Repr
 
 /-- Woher die Abweichung vom gesetzlichen Schlüssel kommt. -/
@@ -353,12 +360,17 @@ inductive Grundlage where
 /-- Der Schlüssel für eine Kostenart. `altmieter`: Ein vor Begründung des Wohnungseigentums über ein
     wohnungseigentumstaugliches Objekt geschlossener Hauptmiet- oder Nutzungsvertrag besteht weiter. Die
     Vereinbarung nach Abs 2 geht allem anderen vor (RS0135279); der Verbrauchsbeschluss betrifft nur die
-    übrigen Aufwendungen. -/
+    verbrauchsabhängigen Aufwendungen (Abs 3), nicht andere übrige wie das Verwaltungshonorar. Der
+    Altmieter-Schlüssel gilt für alle übrigen Aufwendungen. -/
 def schluessel (k : Kostenart) (g : Grundlage) (altmieter : Bool) : Schluessel :=
   match g with
   | .alleVereinbart => .vereinbart
-  | .verbrauchsbeschluss => if k = .uebrige then .verbrauch else .miteigentumsanteile
-  | .gesetzlich => if altmieter && k = .uebrige then .mietrechtlich else .miteigentumsanteile
+  | .verbrauchsbeschluss =>
+      if k = .uebrigeVerbrauchsabhaengig then .verbrauch
+      else if altmieter && k = .uebrige then .mietrechtlich else .miteigentumsanteile
+  | .gesetzlich =>
+      if altmieter && (k = .uebrige || k = .uebrigeVerbrauchsabhaengig) then .mietrechtlich
+      else .miteigentumsanteile
 
 /-- Ohne Vereinbarung, ohne Verbrauchsbeschluss und ohne Altmieter gilt für jede Kostenart der Schlüssel
     der Miteigentumsanteile. Der entspricht dem Nutzwert (§ 2 Abs 9), nicht der Fläche: Zwei Wohnungen mit
@@ -375,8 +387,16 @@ theorem ohne_abweichung_anteile (k : Kostenart) : schluessel k .gesetzlich false
     Rücklage und die Erhaltung und Verbesserung folgen weiter den Anteilen. -/
 theorem altmieter_schluessel :
     schluessel .uebrige .gesetzlich true = .mietrechtlich ∧
+    schluessel .uebrigeVerbrauchsabhaengig .gesetzlich true = .mietrechtlich ∧
     schluessel .ruecklage .gesetzlich true = .miteigentumsanteile ∧
     schluessel .erhaltungVerbesserung .gesetzlich true = .miteigentumsanteile := by decide
+
+/-- Der Verbrauchsbeschluss nach Abs 3 gilt nur für verbrauchsabhängige Aufwendungen: Wasser nach dem
+    Verbrauch, das Verwaltungshonorar weiter nach den Anteilen. -/
+theorem verbrauchsbeschluss_nur_verbrauch :
+    schluessel .uebrigeVerbrauchsabhaengig .verbrauchsbeschluss false = .verbrauch ∧
+    schluessel .uebrige .verbrauchsbeschluss false = .miteigentumsanteile ∧
+    schluessel .ruecklage .verbrauchsbeschluss false = .miteigentumsanteile := by decide
 
 /-- Eine Vereinbarung aller Wohnungseigentümer geht dem gesetzlichen Schlüssel immer vor, auch bei
     Altmietern und für jede Kostenart. -/

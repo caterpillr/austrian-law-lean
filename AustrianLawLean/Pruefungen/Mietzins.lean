@@ -23,7 +23,7 @@ MRG), Top 12, 60 m² Nutzfläche, Ausstattungskategorie A. Mietzinsklausel des V
 * **Hauptmietzins:** 475,00 Euro monatlich (47 500 Cent), befristet. Der Vertrag weist ziffernmäßig den
   Zins für ein unbefristetes Mietverhältnis (634,20 Euro) aus (§ 16 Abs 7 Satz 2 MRG).
 * **Wertsicherung:** „wertgesichert gemäß § 1 Abs. 2 und 3 des Mieten-Wertsicherungsgesetzes“ (§ 2
-  MietWertG: Verweisklausel, bei Verträgen vor dem 1. Dezember 2026).
+  MieWeG: Verweisklausel, bei Verträgen vor dem 1. Dezember 2026).
 
 Derselbe Prüfer wird anschließend auf acht Gegenbeispiele (A bis H) losgelassen: zu hoher Zins, vergessener
 Befristungsabschlag, Lagezuschlag ohne Schriftform, einseitige Wertsicherung, abweichende vertragliche
@@ -37,7 +37,7 @@ Wertsicherung, Kategorie D, Neubau (freie Vereinbarung), Teilanwendungsbereich u
 * **Ein Mangel ist hier teilweise Unwirksamkeit, nicht Nichtigkeit:** Nach § 16 Abs 8 Satz 1 MRG ist die
   Vereinbarung nur insoweit unwirksam, als sie den Höchstbetrag überschreitet; der Vertrag und der
   zulässige Teil des Zinses bleiben (`MRG.Mietzins.mehrzahlungMonat`). Eine Wertsicherung, die vom Modell
-  des Mieten-Wertsicherungsgesetzes abweicht, wird auf dessen Modell begrenzt (§ 1 Abs 4 MietWertG).
+  des Mieten-Wertsicherungsgesetzes abweicht, wird auf dessen Modell begrenzt (§ 1 Abs 4 MieWeG).
 * **Die Prüfung sagt nicht „zulässig“, wo sie es nicht weiß:** Bei freier Vereinbarung (§ 16 Abs 1,
   „angemessen“) und außerhalb des Vollanwendungsbereichs rechnet sie nichts nach und weist einen Hinweis
   aus (`gegenbeispiel_neubau_frei`, `gegenbeispiel_teilanwendung`).
@@ -72,7 +72,7 @@ open MRG.Mietzins MRG.Anwendungsbereich
 inductive Wertsicherungsklausel
   /-- Keine Wertsicherung. -/
   | keine
-  /-- Verweis auf das Berechnungsmodell des § 1 Abs 2 (und 3) MietWertG (§ 2 MietWertG). -/
+  /-- Verweis auf das Berechnungsmodell des § 1 Abs 2 (und 3) MieWeG (§ 2 MieWeG). -/
   | gesetzlichesModell
   /-- Eigener Index oder eigene Termine (etwa vierteljährlich, Schwellenwert), die vom Modell abweichen. -/
   | vertraglichAbweichend
@@ -126,7 +126,7 @@ inductive Mangel
   /-- § 6 Abs 1 Z 5 KSchG, OGH RS0115215: Wertsicherung nur nach oben im Verbrauchergeschäft
       unwirksam. -/
   | einseitigeWertsicherungUnwirksam
-  /-- § 1 Abs 4 MietWertG: Die Klausel weicht zum Nachteil der Mieterin oder des Mieters vom Modell des
+  /-- § 1 Abs 4 MieWeG: Die Klausel weicht zum Nachteil der Mieterin oder des Mieters vom Modell des
       Abs 2 und 3 ab; die Erhöhung wird auf das Modell begrenzt. -/
   | wertsicherungWeichtAb
   deriving DecidableEq, Repr
@@ -197,10 +197,19 @@ def hoehenMaengel (k : Klausel) : List Mangel :=
         zinsMangel m hb hu k.befristet
   | _, _, _, _ => []
 
-/-- Mängel der Wertsicherung. -/
+/-- Gilt das Berechnungsmodell des § 1 MieWeG für die Klausel? Es gilt für Wohnungsmietverträge im
+    Anwendungsbereich des MRG einschließlich der Mietgegenstände des § 1 Abs 4 MRG (§ 1 Abs 1 Satz 2
+    MieWeG), nicht für Geschäftsräumlichkeiten (`abs1.nichtWohnzweck`). -/
+def gesetzlichesModellGilt (k : Klausel) : Bool :=
+  (k.bereich == .voll || k.bereich == .teil) && !k.abs1.nichtWohnzweck
+
+/-- Mängel der Wertsicherung. Eine Klausel, die nur Erhöhungen vorsieht, sieht keine Verminderung bei
+    fallendem Index vor, wie § 1 Abs 2 Z 1 MieWeG sie vorsieht („erhöht oder vermindert“): Sie weicht
+    zum Nachteil der Mieterin oder des Mieters ab (§ 1 Abs 4 MieWeG), auch beim privaten Vermieter. Beim
+    Verbrauchergeschäft kommt die Unwirksamkeit nach § 6 Abs 1 Z 5 KSchG dazu. -/
 def wertsicherungsMaengel (k : Klausel) : List Mangel :=
   (if k.wertsicherung == .nurNachOben && k.verbrauchergeschaeft then [.einseitigeWertsicherungUnwirksam] else []) ++
-  (if k.wertsicherung == .vertraglichAbweichend && (k.bereich == .voll || k.bereich == .teil)
+  (if gesetzlichesModellGilt k && (k.wertsicherung == .vertraglichAbweichend || k.wertsicherung == .nurNachOben)
    then [.wertsicherungWeichtAb] else [])
 
 /-- Stufe 2: Rechtskonformität. -/
@@ -217,7 +226,8 @@ def hinweise (k : Klausel) : List Hinweis :=
    | some false => [.mietzinsgrenzeGiltNicht]
    | none => [.mietzinsgrenzeUnbekannt]
    | some true => if freiVereinbart k.ausstattung k.abs1 then [.angemessenerBetragNichtGeprueft] else []) ++
-  (if k.befristet && k.unbefristeterZinsAusgewiesenCent.isNone then [.abschlagWegfallNichtAusgewiesen] else [])
+  (if k.befristet && k.unbefristeterZinsAusgewiesenCent.isNone && hoeheWirdGeprueft k
+   then [.abschlagWegfallNichtAusgewiesen] else [])
 
 /-- Ist die Klausel vollständig und frei von Mängeln? -/
 def zulaessig (k : Klausel) : Bool :=
@@ -332,12 +342,20 @@ theorem gegenbeispiel_lagezuschlag_formfehler :
 
 /-- **Frage:** Gegenbeispiel D: Die Wertsicherung soll nur bei steigendem Index gelten (Verbrauchergeschäft),
     oder sie soll vierteljährlich und nach einem eigenen Schwellenwert erhöhen. Was meldet der Prüfer?
-    **Antwort:** Nein, so geht es nicht: Die einseitige Klausel ist unwirksam (§ 6 Abs 1 Z 5 KSchG); die
-    abweichende Klausel bleibt, wird aber auf das Modell des Mieten-Wertsicherungsgesetzes begrenzt
-    (§ 1 Abs 4): Erhöhung nur am 1. April und nur im dortigen Umfang. -/
+    **Antwort:** Nein, so geht es nicht: Die einseitige Klausel ist im Verbrauchergeschäft unwirksam
+    (§ 6 Abs 1 Z 5 KSchG) und weicht außerdem vom Modell des Mieten-Wertsicherungsgesetzes ab, das
+    Erhöhung und Verminderung vorsieht; die abweichende Klausel bleibt, wird aber auf dieses Modell
+    begrenzt (§ 1 Abs 4): Erhöhung nur am 1. April und nur im dortigen Umfang. Bei einem privaten
+    Vermieter entfällt nur der KSchG-Mangel; der Mangel nach § 1 Abs 4 MieWeG bleibt. Für
+    Geschäftsräumlichkeiten gilt das Mieten-Wertsicherungsgesetz nicht. -/
 theorem gegenbeispiel_wertsicherung :
-    pruefe { musterKlausel with wertsicherung := .nurNachOben } = [.einseitigeWertsicherungUnwirksam] ∧
+    pruefe { musterKlausel with wertsicherung := .nurNachOben } =
+      [.einseitigeWertsicherungUnwirksam, .wertsicherungWeichtAb] ∧
+    pruefe { musterKlausel with wertsicherung := .nurNachOben, verbrauchergeschaeft := false } =
+      [.wertsicherungWeichtAb] ∧
     pruefe { musterKlausel with wertsicherung := .vertraglichAbweichend } = [.wertsicherungWeichtAb] ∧
+    pruefe { musterKlausel with wertsicherung := .nurNachOben, verbrauchergeschaeft := false,
+                                abs1 := { nichtWohnzweck := true } } = [] ∧
     pruefe { musterKlausel with wertsicherung := .keine } = [] := by
   decide
 
@@ -382,7 +400,9 @@ theorem gegenbeispiel_unvollstaendig :
     vollstaendigkeitsMaengel
       { ausstattung := { nutzflaecheM2 := 40, standardRaeume := false, brauchbar := false }
         mietzinsCent := some 10000 } = [.pruefungNichtMoeglich] ∧
-    hinweise { musterKlausel with unbefristeterZinsAusgewiesenCent := none } = [.abschlagWegfallNichtAusgewiesen] := by
+    hinweise { musterKlausel with unbefristeterZinsAusgewiesenCent := none } = [.abschlagWegfallNichtAusgewiesen] ∧
+    hinweise { musterKlausel with bereich := .teil, unbefristeterZinsAusgewiesenCent := none } =
+      [.mietzinsgrenzeGiltNicht] := by
   decide
 
 end AustrianLawLean.Pruefungen.Mietzins

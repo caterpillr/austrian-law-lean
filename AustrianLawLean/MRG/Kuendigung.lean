@@ -239,13 +239,14 @@ inductive Ausgang
   /-- Die Kündigung ist begründet und wirksam. -/
   | kuendigungWirksam
   /-- § 33 Abs 2: Die Kündigung ist aufzuheben, weil der Mieter den Zinsrückstand rechtzeitig
-      bezahlt hat (der Mieter ersetzt Kosten). -/
+      bezahlt hat (der Mieter ersetzt die Kosten, soweit ihn ohne Zahlung eine Kostenersatzpflicht
+      getroffen hätte; die Kosten selbst sind nicht modelliert). -/
   | aufgehobenWegenZahlung
   /-- Kein angeführter Grund liegt vor: Die Kündigung ist aufzuheben. -/
   | nichtBegruendet
   deriving DecidableEq, Repr
 
-/-- §§ 30, 33 MRG: Ausgang einer gerichtlichen Vermieterkündigung. `groberVerschulden` ist grobes
+/-- §§ 30, 33 MRG: Ausgang einer gerichtlichen Vermieterkündigung. `grobesVerschulden` ist grobes
     Verschulden am Zahlungsrückstand, `zahltVorSchluss` die Zahlung des geschuldeten Betrags vor Schluss
     der der Entscheidung erster Instanz unmittelbar vorangehenden Verhandlung. -/
 def ausgang (l : Lage) (angefuehrt : List Grund) (grobesVerschulden zahltVorSchluss : Bool) : Ausgang :=

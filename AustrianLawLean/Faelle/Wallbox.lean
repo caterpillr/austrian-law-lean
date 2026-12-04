@@ -94,7 +94,8 @@ def verstaendigung : Verstaendigung := { zugang := ⟨2027, 1, 10⟩ }
 def heute : WEG.Frist.Tag := ⟨2027, 3, 11⟩
 
 /-- Wenn niemand widerspricht: Alle 19 anderen schweigen, die Fiktion greift für jeden. Am 10. März läuft
-    die Frist noch, ab 11. März gilt die Zustimmung als erteilt. -/
+    die Frist noch, die Zustimmung gilt noch nicht als erteilt (es bleibt bei der gerichtlichen
+    Ersetzungsmöglichkeit); ab 11. März gilt sie als erteilt. -/
 theorem ohne_widerspruch :
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) heute = .zugestimmt ∧
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) ⟨2027, 3, 10⟩

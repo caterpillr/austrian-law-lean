@@ -108,6 +108,9 @@ nicht zitiert.
 * Die Vereinbarung nach Abs 5 in allen Einzelheiten: Anmeldefrist, Aussonderung in der Insolvenz,
   Erlöschen bei Tod des Begünstigten nach dem Erbfall (Abs 5 Z 2 letzter Satz). Modelliert ist nur, ob der
   Begünstigte den Erbfall erlebt und seinen Anspruch fristgerecht verfolgt.
+* § 13 Abs 6 Satz 4 (unter Ehegatten ist während der Ehe die Aufhebungsklage des anderen unzulässig,
+  wenn das Objekt wenigstens einem von ihnen zur Befriedigung des dringenden Wohnbedürfnisses dient):
+  zitiert, aber nicht modelliert; `aufhebungsausschlussWirksam` betrifft nur den vertraglichen Ausschluss.
 * Aufhebung der Partnerschaft (§ 13 Abs 6 Satz 3: wiederholbare Ausschlussvereinbarung; Satz 6:
   Minderjährigkeit), Exekution und Insolvenz (§ 13 Abs 3 im Einzelnen), die Haftung (Abs 4) und die
   Gesamtrechtsnachfolge in anderen Fällen als dem Tod.
@@ -128,7 +131,8 @@ def kannBegruenden (natuerlich gleichBelastet : Bool) (anteilZ anteilN nutzwert 
     gleichBelastet
 
 /-- Eine Partnerschaft mit je 15 von 100 bei Nutzwerten 60 von 200 ist möglich; verschiedene
-    Belastungen oder ungleiche Anteile verhindern sie. -/
+    Belastungen oder ein zu großer Anteil (16 statt 15 von 100) verhindern sie. Ungleiche Anteile der beiden
+    Partner lässt `kannBegruenden` nicht zu, weil es nur einen Anteil für beide nimmt. -/
 theorem partnerschaft_begruenden_beispiele :
     kannBegruenden true true 15 100 60 200 = true ∧
     kannBegruenden true false 15 100 60 200 = false ∧

@@ -25,7 +25,7 @@ an den Mangel knüpft:
 
 **Beschlussvorschlag Nr. 1/2027 vom 20. Jänner 2027 (Abstimmung bis 5. Februar 2027).** Die Hausverwaltung
 (Verwalterin) schlägt allen Wohnungseigentümern schriftlich vor: „Die monatlichen Beiträge zur Rücklage
-werden ab 1. April 2027 auf insgesamt 1,10 Euro je Quadratmeter Nutzfläche erhöht (bisher 0,90 Euro).“
+werden ab 1. April 2027 auf insgesamt 1,15 Euro je Quadratmeter Nutzfläche erhöht (bisher 1,12 Euro).“
 * **Stimmzettel an alle (§ 24 Abs 1):** Jeder der 20 Wohnungseigentümer (bei Eigentümerpartnerschaften
   beide Partner) erhält ein Unterschriftsformular an seine Anschrift; es gibt eine Rückmeldefrist.
 * **Information über die Mehrheit (§ 24 Abs 4 Satz 4):** Im Vorschlag steht, dass für die Mehrheit
@@ -60,7 +60,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 * **§ 24 Abs 1 Satz 2, Abs 2 Satz 2, Abs 3, Abs 4 Satz 1 und 2, Abs 6 Satz 1 WEG 2002:** im Wortlaut in
   `WEG.Minderheit` und `WEG.Beschluss`.
 * **§ 28 Abs 1 Z 2 WEG 2002** (NOR40240616) und **§ 31 Abs 1 WEG 2002** (NOR40240619): Bildung der
-  Rücklage durch die Mehrheit; Untergrenze 0,90 Euro je Quadratmeter Nutzfläche (Wortlaut in
+  Rücklage durch die Mehrheit; Untergrenze 0,90 Euro je Quadratmeter Nutzfläche, valorisiert nach Abs 5, 2027 laut Verlautbarung 1,12 Euro (Wortlaut in
   `WEG.Verwaltung`).
 * OGH RS0108769, RS0112201, RS0130029 (Wortlaut in `WEG.Minderheit`).
 
@@ -213,13 +213,13 @@ def musterUmlaufbeschluss : UmlaufEntwurf where
     (Gelegenheit zur Äußerung, Information über die Mehrheit, Vertretungen, Mehrheit, Anschlag und
     Übersendung mit Fristhinweis)?
     **Antwort:** Ja. Es ist `.ordnungsgemaess`; die Anfechtungsfrist endet am 10. März 2027. Der
-    Rücklagenbeitrag von 1,10 Euro je Quadratmeter erreicht den Mindestbetrag. Die Prüfung sagt nichts über
+    Rücklagenbeitrag von 1,15 Euro je Quadratmeter erreicht den Mindestbetrag. Die Prüfung sagt nichts über
     die Angemessenheit der Rücklage. -/
 theorem muster_umlaufbeschluss_zulaessig :
     pruefe musterUmlaufbeschluss = .ordnungsgemaess ∧
     anfechtungsfristEnde musterUmlaufbeschluss = some ⟨2027, 3, 10⟩ ∧
     Beschluss.beschlossen 1000 620 80 = true ∧
-    Verwaltung.ruecklageBefund (110 * 100000 / 100) 100000 90 false = .mindestbetragErreicht ∧
+    Verwaltung.ruecklageBefund (115 * 100000 / 100) 100000 112 false = .mindestbetragErreicht ∧
     anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 10⟩ = true ∧
     anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = false := by
   decide
@@ -227,7 +227,7 @@ theorem muster_umlaufbeschluss_zulaessig :
 /-! ## Gegenbeispiele: verbreitete Mängel und ihre konkreten Rechtsfolgen -/
 
 /-- **Frage:** Gegenbeispiel 1 (der „knappe“ Vorschlag): Die Hausverwaltung schickt nur den Satz „Die
-    Rücklage wird auf 1,10 Euro erhöht, bitte ankreuzen“, ohne Hinweis auf die Mehrheitsregeln und darauf,
+    Rücklage wird auf 1,15 Euro erhöht, bitte ankreuzen“, ohne Hinweis auf die Mehrheitsregeln und darauf,
     dass auch Schweigen nicht jedenfalls verhindert. Was ist die Rechtsfolge?
     **Antwort:** Der Beschluss ist anfechtbar (`.anfechtbar`) wegen beider Mängel nach § 24 Abs 4 Satz 4
     WEG. Fehlt nur einer der beiden Hinweise, ist es der entsprechende einzelne Mangel. Das Gesetz knüpft

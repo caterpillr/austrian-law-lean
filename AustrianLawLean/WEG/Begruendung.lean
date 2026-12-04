@@ -97,7 +97,8 @@ Abgefragt: `ris.py judikatur "WEG §5"` und `"WEG §9"` (Justiz), Kernbestimmung
 * Die Ermittlung des Nutzwerts selbst (Gutachten, Zuschläge und Abstriche, § 9 Abs 1; § 2 Abs 8), die
   Fälle des § 9 Abs 2 Z 1, 4 und 5, die Fristen des § 10 und die Verteilung des Wohnungseigentums auf
   Miteigentümer, die keinen vollen Mindestanteil haben.
-* Bei der Abstellplatz-Regel: Berechnung der überzähligen Abstellplätze samt Verzicht eines
+* Bei der Abstellplatz-Regel: ob andere Wohnungseigentümer den Überschuss schon verbraucht haben, und die
+  Berechnung der überzähligen Abstellplätze samt Verzicht eines
   Wohnungseigentümers (der Aufrufer liefert die Zahl).
 
 Keine Rechtsauskunft. Siehe README.
@@ -108,13 +109,15 @@ namespace AustrianLawLean.WEG.Begruendung
 /-! ## Mindestanteil (§ 2 Abs 9, § 5 Abs 1) -/
 
 /-- Der Miteigentumsanteil `anteilZ / anteilN` entspricht dem Mindestanteil, also dem Verhältnis
-    `nutzwert / summe` (§ 2 Abs 9). Verglichen wird ohne Bruchrechnung durch Kreuzmultiplikation. -/
+    `nutzwert / summe` (§ 2 Abs 9). Verglichen wird ohne Bruchrechnung durch Kreuzmultiplikation; ein
+    Nenner 0 (Anteil oder Summe) ist kein Bruch und nie ein Mindestanteil. -/
 def istMindestanteil (anteilZ anteilN nutzwert summe : Nat) : Bool :=
-  anteilZ * summe == nutzwert * anteilN
+  0 < anteilN && 0 < summe && anteilZ * summe == nutzwert * anteilN
 
-/-- Der Miteigentumsanteil `anteilZ / anteilN` entspricht dem halben Mindestanteil (§ 5 Abs 1 Satz 2). -/
+/-- Der Miteigentumsanteil `anteilZ / anteilN` entspricht dem halben Mindestanteil (§ 5 Abs 1 Satz 2);
+    Nenner 0 ist ausgeschlossen. -/
 def istHalberMindestanteil (anteilZ anteilN nutzwert summe : Nat) : Bool :=
-  2 * anteilZ * summe == nutzwert * anteilN
+  0 < anteilN && 0 < summe && 2 * anteilZ * summe == nutzwert * anteilN
 
 /-- § 5 Abs 1 Satz 1: Wohnungseigentum erwerben kann (im Modell nur im Hinblick auf den Anteil) jeder
     Miteigentümer, dessen Anteil dem Mindestanteil entspricht. -/
@@ -132,7 +135,9 @@ def kannPartnerschaftErwerben (natuerlich : Bool) (a1Z a2Z anteilN nutzwert summ
 theorem mindestanteil_noetig :
     kannWohnungseigentumErwerben 30 100 60 200 = true ∧
     kannWohnungseigentumErwerben 29 100 60 200 = false ∧
-    kannWohnungseigentumErwerben 31 100 60 200 = false := by decide
+    kannWohnungseigentumErwerben 31 100 60 200 = false ∧
+    kannWohnungseigentumErwerben 0 0 60 200 = false ∧
+    kannWohnungseigentumErwerben 0 100 0 0 = false := by decide
 
 /-- Zwei Personen mit je dem halben Mindestanteil können zu zweit Wohnungseigentum erwerben; ihre
     Anteile ergeben zusammen genau den Mindestanteil. Je 15 Prozent bei einem Mindestanteil von 30
@@ -141,9 +146,9 @@ theorem zwei_halbe_sind_ein_mindestanteil (a1 a2 n w s : Nat)
     (h : kannPartnerschaftErwerben true a1 a2 n w s = true) :
     kannWohnungseigentumErwerben (a1 + a2) n w s = true := by
   simp only [kannPartnerschaftErwerben, istHalberMindestanteil, kannWohnungseigentumErwerben,
-    istMindestanteil, Bool.true_and, Bool.and_eq_true, beq_iff_eq] at h ⊢
-  have h1 := h.1
-  have h2 := h.2
+    istMindestanteil, Bool.true_and, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h ⊢
+  obtain ⟨⟨⟨hn, hs⟩, h1⟩, ⟨_, h2⟩⟩ := h
+  refine ⟨⟨hn, hs⟩, ?_⟩
   rw [Nat.add_mul]
   rw [Nat.mul_assoc] at h1 h2
   omega
@@ -229,8 +234,11 @@ theorem begruendung_alle_objekte (v : Vorhaben) (h : v.alleObjekte = false) : zu
     * `bedarfsobjekte`: Zahl der Wohnungen und selbständigen Geschäftsräume des Erwerbers (Wohnungseigentum
       oder Eigentümerpartnerschaft).
     * `bereits`: Zahl der Abstellplätze, die der Erwerber schon hat.
-    * `ueberzaehlige`: Zahl der noch nicht erworbenen überzähligen Abstellplätze der Liegenschaft
-      (Abstellplätze minus Bedarfsobjekte, nach Verzichten; der Aufrufer rechnet).
+    * `ueberzaehlige`: Zahl der überzähligen Abstellplätze der Liegenschaft insgesamt, also der
+      als Wohnungseigentumsobjekte gewidmeten Abstellplätze minus der Bedarfsobjekte, nach Verzichten (der
+      Aufrufer rechnet). Gezählt wird nicht, wie viele davon schon andere erworben haben; der Erwerber
+      darf nur so viele Plätze über die Zahl seiner Bedarfsobjekte hinaus haben (`bereits + 1 -
+      bedarfsobjekte ≤ ueberzaehlige`).
     * `hauptverantwortlicher`: Der Erwerber ist der im Wohnungseigentumsvertrag bezeichnete
       Hauptverantwortliche (Ausnahme am Ende von Abs 2). -/
 def darfAbstellplatzErwerben (innerhalbDreiJahre : Bool) (bedarfsobjekte bereits ueberzaehlige : Nat)
@@ -255,6 +263,13 @@ theorem abstellplatz_zweiter_nur_ueberzaehlig :
     darfAbstellplatzErwerben true 1 1 0 false = false ∧
     darfAbstellplatzErwerben true 1 1 1 false = true ∧
     darfAbstellplatzErwerben true 2 1 0 false = true := by decide
+
+/-- Der Überschuss gilt je Liegenschaft insgesamt und wird nicht doppelt gezählt: Wer mit einem
+    Bedarfsobjekt schon zwei Plätze hat (einen davon aus dem Überschuss), darf bei einem überzähligen
+    Platz keinen dritten erwerben; bei zwei überzähligen Plätzen schon. -/
+theorem abstellplatz_ueberschuss_nicht_doppelt :
+    darfAbstellplatzErwerben true 1 2 1 false = false ∧
+    darfAbstellplatzErwerben true 1 2 2 false = true := by decide
 
 /-- Ein Wohnungseigentümer mit mehr Bedarfsobjekten darf nie weniger Abstellplätze erwerben:
     Wer mit `b` Bedarfsobjekten darf, darf auch mit `b + 1`. -/

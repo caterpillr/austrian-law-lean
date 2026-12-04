@@ -63,17 +63,21 @@ Abgefragt: `ris.py judikatur "WEG §36"` (Justiz).
 
 * **Zahlen rettet vor der Ausschließung (`zahlung_rettet`):** Wer nur wegen Zahlungsrückstands geklagt
   ist und vor Schluss der erstinstanzlichen Verhandlung zahlt, wird nicht ausgeschlossen; die Klage wird
-  abgewiesen, und er ersetzt die Kosten. Bei Verhalten nach Z 2 und 3 rettet Zahlen nicht.
+  abgewiesen, und er ersetzt die Kosten, soweit ihn ohne Zahlung eine Kostenersatzpflicht getroffen hätte
+  (§ 36 Abs 2 Satz 2; die Höhe der Kosten ist nicht modelliert). Bei Verhalten nach Z 2 und 3 rettet Zahlen nicht.
 * **Mehrheit der übrigen, ohne den Beklagten (`mehrheit_ohne_beklagten`):** Bei 100 Anteilen und einem
   Beklagten mit 10 Anteilen reichen 46 Anteile der Kläger (mehr als die Hälfte der übrigen 90); 45 genügen
   nicht, obwohl sie fast die Hälfte aller Anteile sind. Ohne Mehrheit der übrigen wird die Klage der
   Mehrheit abgewiesen (`ohne_mehrheit_kein_ausschluss`).
 * **Wer sich nicht um die Familie kümmert (`familie_zugerechnet`):** Das Verhalten von Ehegatten,
   Familienangehörigen und Gästen wird zugerechnet, wenn der Eigentümer nicht Abhilfe schafft; schafft er
-  sie, nicht.
+  sie, nicht. Der Geringfügigkeitsvorbehalt der Z 3 gilt auch für das zugerechnete Verhalten
+  (`zugerechnet_geringfuegig`).
 * **Der einzelne Betroffene kann erst spät selbst ausschließen (`beeintraechtigter_weg`):** Findet der
   unmittelbar Beeinträchtigte keine Mehrheit, kann er zuerst nur auf Unterlassung klagen; die Ausschließung
   steht ihm erst zu, wenn das Verhalten trotz Urteil und Zwangsvollstreckung beharrlich fortgesetzt wird.
+  Der Weg besteht nur bei Verhalten nach Z 2 und 3; beim Zahlungsrückstand (Z 1) gibt es ihn nicht
+  (`none`).
 * **Versteigerung erst nach drei Monaten (`versteigerung_nach_drei_monaten`):** Nach dem Eintritt der
   Rechtskraft muss die Frist von drei Monaten abgelaufen sein.
 
@@ -127,22 +131,27 @@ structure Sachlage where
   ungehoerigesVerhalten : Bool := false
   /-- Z 3 Nachsatz: Es handelt sich um geringfügige Fälle. -/
   geringfuegig : Bool := false
-  /-- Abs 3: Der Wohnungseigentümer unterlässt Abhilfe gegenüber dem Verhalten von Ehegatten,
-      Familienangehörigen oder Personen, die mit seiner Zustimmung oder Duldung das Objekt benützen. -/
-  zurechenbaresVerhaltenAndererOhneAbhilfe : Bool := false
+  /-- Abs 3 mit Z 2: Der Wohnungseigentümer unterlässt Abhilfe gegenüber einem empfindlich schädigenden
+      Gebrauch durch Ehegatten, Familienangehörige oder Personen, die mit seiner Zustimmung oder Duldung
+      das Objekt benützen. -/
+  zurechenbarerSchaedigenderGebrauchOhneAbhilfe : Bool := false
+  /-- Abs 3 mit Z 3: Der Wohnungseigentümer unterlässt Abhilfe gegenüber grob ungehörigem Verhalten oder
+      einer strafbaren Handlung dieser Personen. Auch hier gilt der Nachsatz der Z 3 (`geringfuegig`). -/
+  zurechenbaresUngehoerigesVerhaltenOhneAbhilfe : Bool := false
   deriving DecidableEq, Repr
 
 /-- Abs 1 Eingang: Die Mehrheit der übrigen Wohnungseigentümer, berechnet nach Anteilen ohne den Anteil des
     Beklagten (RS0113758): mehr als die Hälfte der Anteile aller übrigen. -/
 def klaegerMehrheit (gesamt beklagter klaeger : Nat) : Bool := (gesamt - beklagter) < 2 * klaeger
 
-/-- Liegt der Grund Z 2 oder Z 3 vor, einschließlich Zurechnung nach Abs 3? -/
+/-- Z 2: eigener oder nach Abs 3 zugerechneter schädigender Gebrauch (ohne Geringfügigkeitsvorbehalt,
+    der nur in Z 3 steht). -/
 def grundZ2 (s : Sachlage) : Bool :=
-  s.schaedigenderGebrauch || s.zurechenbaresVerhaltenAndererOhneAbhilfe
+  s.schaedigenderGebrauch || s.zurechenbarerSchaedigenderGebrauchOhneAbhilfe
 
-/-- Z 3: eigenes oder zugerechnetes ungehöriges Verhalten, nicht geringfügig. -/
+/-- Z 3: eigenes oder nach Abs 3 zugerechnetes ungehöriges Verhalten, nicht geringfügig. -/
 def grundZ3 (s : Sachlage) : Bool :=
-  (s.ungehoerigesVerhalten || s.zurechenbaresVerhaltenAndererOhneAbhilfe) && !s.geringfuegig
+  (s.ungehoerigesVerhalten || s.zurechenbaresUngehoerigesVerhaltenOhneAbhilfe) && !s.geringfuegig
 
 /-- Wie die Klage ausgeht. -/
 inductive Ausgang where
@@ -200,16 +209,27 @@ theorem ohne_mehrheit_kein_ausschluss (s : Sachlage) (h : klaegerMehrheit s.gesa
 /-- Dem Beklagten wird das Verhalten von Familienangehörigen nur zugerechnet, wenn er keine Abhilfe
     schafft: ohne Abhilfe wird ausgeschlossen, bei Abhilfe (der Parameter ist dann `false`) nicht. -/
 theorem familie_zugerechnet :
-    ausgang { klageBasis with zurechenbaresVerhaltenAndererOhneAbhilfe := true } = .ausschluss ∧
-    ausgang { klageBasis with zurechenbaresVerhaltenAndererOhneAbhilfe := false } = .abgewiesenKeinGrund := by
+    ausgang { klageBasis with zurechenbaresUngehoerigesVerhaltenOhneAbhilfe := true } = .ausschluss ∧
+    ausgang { klageBasis with zurechenbarerSchaedigenderGebrauchOhneAbhilfe := true } = .ausschluss ∧
+    ausgang { klageBasis with zurechenbaresUngehoerigesVerhaltenOhneAbhilfe := false } =
+      .abgewiesenKeinGrund := by
   decide
+
+/-- Der Geringfügigkeitsvorbehalt der Z 3 gilt auch für zugerechnetes Verhalten (Abs 3); der
+    zugerechnete schädigende Gebrauch der Z 2 kennt ihn nicht. -/
+theorem zugerechnet_geringfuegig :
+    ausgang { klageBasis with zurechenbaresUngehoerigesVerhaltenOhneAbhilfe := true, geringfuegig := true }
+      = .abgewiesenKeinGrund ∧
+    ausgang { klageBasis with zurechenbarerSchaedigenderGebrauchOhneAbhilfe := true, geringfuegig := true }
+      = .ausschluss := by decide
 
 /-- Ohne Zahlungsrückstand und ohne schädigenden Gebrauch oder ungehöriges Verhalten (auch ohne
     zurechenbares Verhalten anderer) wird nie ausgeschlossen. -/
 theorem ohne_grund_kein_ausschluss (s : Sachlage) (h1 : s.zahlungsrueckstand = false)
     (h2 : s.schaedigenderGebrauch = false) (h3 : s.ungehoerigesVerhalten = false)
-    (h4 : s.zurechenbaresVerhaltenAndererOhneAbhilfe = false) : ausgang s ≠ .ausschluss := by
-  simp only [ausgang, grundZ2, grundZ3, h1, h2, h3, h4]
+    (h4 : s.zurechenbarerSchaedigenderGebrauchOhneAbhilfe = false)
+    (h5 : s.zurechenbaresUngehoerigesVerhaltenOhneAbhilfe = false) : ausgang s ≠ .ausschluss := by
+  simp only [ausgang, grundZ2, grundZ3, h1, h2, h3, h4, h5]
   split <;> simp
 
 /-- Welcher Weg einem unmittelbar beeinträchtigten Wohnungseigentümer offensteht (Abs 5), der für das
@@ -224,20 +244,23 @@ inductive Weg where
   | eigeneAusschlussklage
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 5. -/
-def beeintraechtigterWeg (mehrheitUnterstuetzt unterlassungsurteilUndVollstreckung beharrlichFortgesetzt : Bool) :
-    Weg :=
-  if mehrheitUnterstuetzt then .ausschlussklageDerMehrheit
-  else if unterlassungsurteilUndVollstreckung && beharrlichFortgesetzt then .eigeneAusschlussklage
-  else .unterlassungsklage
+/-- § 36 Abs 5: gilt nur für ein Verhalten nach Abs 1 Z 2 oder 3. Beim Zahlungsrückstand (Z 1) gibt es
+    diesen Weg nicht (`none`). -/
+def beeintraechtigterWeg (grund : Grund)
+    (mehrheitUnterstuetzt unterlassungsurteilUndVollstreckung beharrlichFortgesetzt : Bool) : Option Weg :=
+  if grund = .zahlung then none
+  else if mehrheitUnterstuetzt then some .ausschlussklageDerMehrheit
+  else if unterlassungsurteilUndVollstreckung && beharrlichFortgesetzt then some .eigeneAusschlussklage
+  else some .unterlassungsklage
 
 /-- Ohne Mehrheit zuerst nur Unterlassung; Ausschließung erst nach Urteil, Zwangsvollstreckung und
     beharrlicher Fortsetzung. -/
 theorem beeintraechtigter_weg :
-    beeintraechtigterWeg true false false = .ausschlussklageDerMehrheit ∧
-    beeintraechtigterWeg false false false = .unterlassungsklage ∧
-    beeintraechtigterWeg false true false = .unterlassungsklage ∧
-    beeintraechtigterWeg false true true = .eigeneAusschlussklage := by decide
+    beeintraechtigterWeg .ungehoerigesVerhalten true false false = some .ausschlussklageDerMehrheit ∧
+    beeintraechtigterWeg .ungehoerigesVerhalten false false false = some .unterlassungsklage ∧
+    beeintraechtigterWeg .schaedigenderGebrauch false true false = some .unterlassungsklage ∧
+    beeintraechtigterWeg .schaedigenderGebrauch false true true = some .eigeneAusschlussklage ∧
+    beeintraechtigterWeg .zahlung false true true = none := by decide
 
 /-- § 36 Abs 4 Satz 2: Die Versteigerung ist erst nach Ablauf von drei Monaten nach Eintritt der
     Rechtskraft möglich: `heute` liegt nach dem Fristende. -/

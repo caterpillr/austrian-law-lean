@@ -160,10 +160,12 @@ def verjaehrungJahre (gegenAbs1 : Bool) : Nat :=
 
 /-- § 27 Abs 5 Satz 1 und 2 MRG: Obergrenze der Geldstrafe in Cent. Das Höchstmaß beträgt 15 000 Euro;
     soll die Strafe den Wert der Leistung (bei zweimaliger Vorstrafe das Zweifache) übersteigen und
-    reicht das Höchstmaß nicht aus, darf es um die Hälfte überschritten werden (22 500 Euro). -/
+    reicht das Höchstmaß nicht aus, darf es um die Hälfte überschritten werden (22 500 Euro). Die Strafe
+    soll den Wert *übersteigen*: Bei einem Wert (oder Zweifachen) von genau 15 000 Euro kann das Höchstmaß
+    von 15 000 Euro ihn nicht übersteigen, deshalb gilt die erhöhte Obergrenze. -/
 def strafeObergrenze (wertDerLeistung : Nat) (zweimalVorbestraft : Bool) : Nat :=
   let soll := if zweimalVorbestraft then 2 * wertDerLeistung else wertDerLeistung
-  if soll ≤ 1500000 then 1500000 else 2250000
+  if soll < 1500000 then 1500000 else 2250000
 
 /-! ## Sätze -/
 
@@ -197,7 +199,7 @@ theorem verjaehrung_abs1_zehn_jahre :
 theorem strafe_nie_ueber_22500 (w : Nat) (b : Bool) :
     1500000 ≤ strafeObergrenze w b ∧ strafeObergrenze w b ≤ 2250000 := by
   unfold strafeObergrenze
-  by_cases h : (if b then 2 * w else w) ≤ 1500000 <;> simp [h]
+  by_cases h : (if b then 2 * w else w) < 1500000 <;> simp [h]
 
 /-- § 27 Abs 1 Z 2 und Abs 2 lit b MRG: Der Verzicht auf einen Kündigungsgrund darf nur bei Abschluss, für
     Z 4 oder Z 6, mit nachgewiesenen Umständen und bis zum Zehnjahresbetrag bezahlt werden; sonst ist die
@@ -245,7 +247,9 @@ theorem beispiel_weitere_arten :
     Vorstrafe (Soll 24 000 Euro) 22 500 Euro. -/
 theorem beispiel_strafe :
     strafeObergrenze 1200000 false = 1500000 ∧ strafeObergrenze 1200000 true = 2250000 ∧
-    strafeObergrenze 1600000 false = 2250000 := by
+    strafeObergrenze 1600000 false = 2250000 ∧
+    strafeObergrenze 1499999 false = 1500000 ∧ strafeObergrenze 1500000 false = 2250000 ∧
+    strafeObergrenze 750000 true = 2250000 ∧ strafeObergrenze 749999 true = 1500000 := by
   decide
 
 end AustrianLawLean.MRG.Abloese

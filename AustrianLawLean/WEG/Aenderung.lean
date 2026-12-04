@@ -169,13 +169,16 @@ def fiktionsfaehig : Art → Bool
 
 /-- § 16 Abs 2 Z 2 Satz 2: Für diese Änderungen darf die Zustimmung wegen der Inanspruchnahme
     allgemeiner Teile „jedenfalls“ nicht verweigert werden. Beim Rundfunkempfang nur, wenn der Anschluss
-    an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist (`anschlussUnmoeglich`). -/
+    an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist (`anschlussUnmoeglich`).
+    Die steckerfertige Kleinsterzeugungsanlage am Balkon ist eine Photovoltaikanlage am Balkon im Sinn
+    des Satzes; das ist Anwendung (Lehre), der Wortlaut nennt sie in Abs 2 nicht eigens. -/
 def jedenfallsNichtVerweigerbar (a : Art) (anschlussUnmoeglich : Bool) : Bool :=
   match a with
   | .barrierefrei => true
   | .leitungenOderHeizung => true
   | .ladestation langsam => langsam
   | .pvAnlageBalkon => true
+  | .pvSteckerfertig => true
   | .rundfunkEmpfang => anschlussUnmoeglich
   | _ => false
 
@@ -248,6 +251,11 @@ theorem wallbox_ersetzbar :
       = .erforderlichErsetzbar ∧
     zustimmung { art := .sonstige, beeintraechtigungMoeglich := false } = .nichtErforderlich := by decide
 
+/-- Die steckerfertige Balkon-PV nimmt allgemeine Teile in Anspruch (Balkon, Außenwand): Die Zustimmung
+    ist trotzdem ersetzbar, weil sie eine Photovoltaikanlage am Balkon ist (Abs 2 Z 2). -/
+theorem pv_steckerfertig_ersetzbar :
+    zustimmung { art := .pvSteckerfertig, allgemeineTeile := true } = .erforderlichErsetzbar := by decide
+
 /-- Die „jedenfalls“-Änderungen bringen nur den Vorteil bei Z 2: Eine Schädigung (Z 1) hebt die
     Ersetzbarkeit trotzdem auf. -/
 theorem schaedigung_blockiert_immer (a : Aenderung) (h : a.keineSchaedigung = false) :
@@ -309,8 +317,9 @@ inductive Fiktion where
   | zustimmungFingiert
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 5 Satz 1 bis 3: `heute` ist der Tag der Beurteilung. Ein verspäteter oder formloser
-    Widerspruch zählt nicht. -/
+/-- § 16 Abs 5 Satz 1 bis 3: `heute` ist der Tag der Beurteilung (nicht vor dem Zugang; für `heute` vor
+    `v.zugang` meldet das Modell ebenfalls `.fristLaeuft`). Ein verspäteter oder formloser Widerspruch
+    zählt nicht. -/
 def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag) : Fiktion :=
   if !fiktionsfaehig art then .nichtAnwendbar
   else if !(v.uebersandt && v.beschreibungKlar && v.rechtsfolgenGenannt) then .verstaendigungMangelhaft
@@ -327,7 +336,7 @@ def zugangJaenner : Verstaendigung := { zugang := ⟨2027, 1, 10⟩ }
 
 /-- Wallbox (Langsamladen) und Verständigung am 10. Jänner 2027: Ohne Widerspruch läuft die Frist bis
     zum 10. März 2027; danach gilt die Zustimmung als erteilt. Ein Widerspruch am 9. März ist
-    rechtzeitig, einer am 11. März zu spät. -/
+    rechtzeitig (der verspätete am 11. März steht in `widerspruch_zu_spaet`). -/
 theorem wallbox_fiktion :
     fiktion (.ladestation true) zugangJaenner none ⟨2027, 3, 10⟩ = .fristLaeuft ∧
     fiktion (.ladestation true) zugangJaenner none ⟨2027, 3, 11⟩ = .zustimmungFingiert ∧

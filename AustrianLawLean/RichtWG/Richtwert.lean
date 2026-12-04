@@ -59,11 +59,14 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 
 ## Befunde
 
-* **Das RIS kennt nur die Richtwerte bis 1. April 2023.** Die Richtwerte ab 1. April 2024 (und die
-  Valorisierung des 1. April 2026) verlautbart nach § 5 Abs 2 letzter Satz RichtWG die Statistik
-  Österreich auf ihrer Website, nicht das Bundesgesetzblatt. Das Modell hat deshalb `richtwertAb2023`
-  als letzte im RIS stehende Kundmachung und rechnet die Valorisierung nach Gesetz als Funktion
-  (`richtwertNeu`); der aktuelle Wert bleibt Parameter.
+* **Das RIS kennt nur die Richtwerte bis 1. April 2023.** § 5 Abs 2 RichtWG nennt Änderungen am 1. April
+  2022 und 2023 und dann erst wieder am 1. April 2026 („Am 1. April 2026 und sodann jährlich“); für den
+  1. April 2024 und 2025 sieht der Wortlaut keine Änderung vor. Die Richtwerte von 2023 gelten daher bis
+  31. März 2026 (`veraenderung 2024 _ = 0`, `veraenderung 2025 _ = 0`). Die geänderten Richtwerte ab
+  1. April 2026 verlautbart nach § 5 Abs 2 letzter Satz RichtWG die Statistik Österreich auf ihrer
+  Website, nicht das Bundesgesetzblatt. Das Modell hat deshalb `richtwertAb2023` als letzte im RIS
+  stehende Kundmachung und rechnet die Valorisierung nach Gesetz als Funktion (`richtwertNeu`); der
+  aktuelle Wert bleibt Parameter.
 * **Die Valorisierung steigt 2026 und 2027 begrenzt, ab 2028 mit Halbierung über drei Prozent:**
   `richtwert_2026_hoechstens_ein_prozent`, `richtwert_2027_hoechstens_zwei_prozent` (jeweils für jede
   Indexveränderung, die Obergrenze „gegenüber dem jeweils letzten Änderungszeitpunkt“ gilt für den
@@ -75,8 +78,8 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 
 * Die Ermittlung der Richtwerte aus Grund- und Baukosten (§ 3 RichtWG, Kostenanteile der Kundmachung),
   die Kundmachung durch Verordnung (§§ 1 Abs 2, 4) und der Beirat (§ 7).
-* Die Richtwerte für den Zeitraum 1. April 2024 bis 31. März 2026 und die Werte ab 1. April 2026
-  (nicht im RIS; Statistik Österreich).
+* Die Werte ab 1. April 2026 (nicht im RIS; Statistik Österreich). Für 2024 und 2025 gibt es keine
+  Änderung (siehe Befunde).
 * Die Wendung „zwischen 30 Quadratmeter und 130 Quadratmeter“ ist im Modell einschließlich der Grenzen gelesen
   (`30 ≤ m² ≤ 130`); der Wortlaut sagt nichts zu den Randwerten.
 * Die Umstände der Lage (§ 2 Abs 3 RichtWG, Gründerzeitviertel) und des Erhaltungszustands (§ 2 Abs 2)
@@ -172,9 +175,11 @@ def abweichungen (w : Wohnung) : List Abweichung :=
 /-- § 5 Abs 2 RichtWG: Veränderung des Richtwerts am 1. April `jahr` bei einer durchschnittlichen
     Veränderung des Verbraucherpreisindex im Vorjahr um `bp` Hundertstel Prozent. Am 1. April 2026
     höchstens plus 1 Prozent, am 1. April 2027 höchstens plus 2 Prozent, ab 1. April 2028 wird der
-    drei Prozent übersteigende Teil nur zur Hälfte berücksichtigt. -/
+    drei Prozent übersteigende Teil nur zur Hälfte berücksichtigt. Am 1. April 2024 und 2025 sieht § 5
+    Abs 2 keine Änderung vor (Veränderung 0). -/
 def veraenderung (jahr : Nat) (bp : Int) : Int :=
-  if jahr == 2026 then min bp 100
+  if jahr == 2024 || jahr == 2025 then 0
+  else if jahr == 2026 then min bp 100
   else if jahr == 2027 then min bp 200
   else if 2028 ≤ jahr then halbierung bp
   else bp
@@ -230,7 +235,8 @@ theorem beispiel_normwohnung :
     1,5 Prozent plus 1,5 Prozent, ab 2028 bei 5 Prozent nur 4 Prozent (3 plus die Hälfte von 2). -/
 theorem beispiel_valorisierung :
     richtwertNeu 667 2026 360 = 674 ∧ veraenderung 2027 150 = 150 ∧ veraenderung 2027 450 = 200 ∧
-    veraenderung 2028 500 = 400 ∧ richtwertNeu 667 2026 (-200) = 654 := by
+    veraenderung 2028 500 = 400 ∧ richtwertNeu 667 2026 (-200) = 654 ∧
+    veraenderung 2024 400 = 0 ∧ veraenderung 2025 (-100) = 0 ∧ richtwertNeu 667 2025 360 = 667 := by
   decide
 
 end AustrianLawLean.RichtWG.Richtwert

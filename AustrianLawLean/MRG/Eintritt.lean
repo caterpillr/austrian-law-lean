@@ -146,6 +146,7 @@ def absteigendeAusgeschlossen (w : Wohnung) : Bool :=
     Beziehen der Wohnung, beim Ehegatten das Wohnen seit der Verehelichung, bei Kindern das Wohnen seit
     der Geburt. -/
 def wohndauerAbtretung (p : Person) : Bool :=
+  p.gemeinsamerHaushalt &&
   match p.verhaeltnis with
   | .ehegatte => 2 ≤ p.haushaltJahre || p.gemeinsamBezogen || p.seitVerehelichung
   | .verwandterAufsteigend => 2 ≤ p.haushaltJahre || p.gemeinsamBezogen
@@ -155,7 +156,9 @@ def wohndauerAbtretung (p : Person) : Bool :=
 
 /-- § 12 Abs 1 und 3 MRG: Darf der Hauptmieter, der die Wohnung verlässt, sein Hauptmietrecht an diese
     Person abtreten? Nur Ehegatte, Verwandte in gerader Linie (einschließlich Wahlkinder) und Geschwister;
-    der Lebensgefährte ist nicht genannt. -/
+    der Lebensgefährte ist nicht genannt. Die Person muss im gemeinsamen Haushalt in der Wohnung
+    gewohnt haben und wohnen (`gemeinsamerHaushalt`, Satz 1 und 2: „im gemeinsamen Haushalt in der Wohnung
+    gewohnt haben“, auch beim gemeinsamen Beziehen). -/
 def abtretungBerechtigt (w : Wohnung) (p : Person) : Bool :=
   match p.verhaeltnis with
   | .ehegatte => wohndauerAbtretung p
@@ -253,7 +256,9 @@ theorem beispiel_abtretung :
     abtretungBerechtigt {} { verhaeltnis := .geschwister, haushaltJahre := 4 } = false ∧
     abtretungBerechtigt {} { verhaeltnis := .geschwister, haushaltJahre := 5 } = true ∧
     abtretungBerechtigt {} { verhaeltnis := .ehegatte, seitVerehelichung := true } = true ∧
-    abtretungBerechtigt {} { verhaeltnis := .sonstige, haushaltJahre := 20 } = false := by
+    abtretungBerechtigt {} { verhaeltnis := .sonstige, haushaltJahre := 20 } = false ∧
+    abtretungBerechtigt {}
+      { verhaeltnis := .verwandterAbsteigend, haushaltJahre := 2, gemeinsamerHaushalt := false } = false := by
   decide
 
 /-- Seniorenwohnung: Das Kind tritt nicht ein; die Mutter als Verwandte in aufsteigender Linie schon. -/

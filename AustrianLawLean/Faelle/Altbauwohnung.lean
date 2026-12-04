@@ -42,9 +42,11 @@ Vier Module greifen ineinander: Anwendungsbereich (`MRG.Anwendungsbereich`), Hau
   zehn Jahre (`mia_zuviel`).
 * **Die Ablöse ist nur bis 1 400 Euro gültig:** Der Wert der Küche und die Übersiedlungskosten decken
   1 400 Euro; 1 600 Euro sind verboten und zurückzufordern (`mia_abloese`).
-* **Die Wertsicherung wird gedeckelt, der Höchstzins bleibt die Grenze:** Bei angenommenen 3,6 Prozent
-  Indexveränderung 2025 bleibt nach § 1 Abs 3 MietWertG ein Prozent; § 16 Abs 9 MRG schneidet außerdem
-  alles über dem Höchstzins ab (`mia_wertsicherung`).
+* **Die Wertsicherung wirkt nur auf den wirksamen Zins und wird gedeckelt, der Höchstzins bleibt die
+  Grenze:** Bei angenommenen 3,6 Prozent Indexveränderung 2025 bleibt nach § 1 Abs 3 MieWeG ein Prozent;
+  es wird nicht der vereinbarte Zins von 650 Euro, sondern der wirksame von 475,65 Euro erhöht (480,41
+  Euro), und § 16 Abs 9 MRG schneidet alles über dem Höchstzins am 1. April 2026 (478,80 Euro) ab
+  (`mia_wertsicherung`).
 * **Prüfung 9 findet den Fehler im Vertrag:** `mia_pruefung`.
 
 ## Verwendete Normen
@@ -56,10 +58,11 @@ MRG § 1 (`NOR40105099`), § 15a (`NOR40268862`), § 16 (`NOR40273694`), § 27 (
 
 ## Nicht modelliert
 
-* Der Richtwert am 1. April 2026 steht nicht im RIS. Der Fall rechnet die Wertsicherung mit einem
-  angenommenen Wert von 7,00 Euro für den Wiener Richtwert (erfunden) und die Indexveränderung 2025 mit
-  3,6 Prozent (angenommen, keine amtliche Zahl).
-* Die zeitanteilige erste Valorisierung und die Übergangsregel für Verträge vor 2026 (§ 4 Abs 2 MietWertG)
+* Der Richtwert am 1. April 2026 steht nicht im RIS. Der Fall rechnet ihn nach § 5 Abs 2 RichtWG aus dem
+  Wert von 2023 mit der angenommenen Indexveränderung 2025 von 3,6 Prozent (keine amtliche Zahl); wegen
+  des Deckels von einem Prozent ergibt das 6,74 Euro. Die amtliche Verlautbarung der Statistik Österreich
+  ist nicht abgefragt.
+* Die zeitanteilige erste Valorisierung und die Übergangsregel für Verträge vor 2026 (§ 4 Abs 2 MieWeG)
   werden nicht gerechnet; mögliche Anpassungen am 1. April 2024 und 2025 bleiben außen vor.
 * Gesetzliche Zinsen, Verfahren bei der Schlichtungsstelle oder dem Bezirksgericht (§ 37 MRG), der Beginn
   der Dreijahresfrist im Einzelnen, Betriebskosten und Umsatzsteuer, die Höhe der Zuschläge (hier
@@ -123,13 +126,19 @@ theorem mia_abloese :
     MRG.Abloese.verjaehrungJahre true = 10 ∧ strafeObergrenze 160000 false = 1500000 := by
   decide
 
-/-- Teil 5: Bei 3,6 Prozent Indexveränderung 2025 ergibt die Halbierung über drei Prozent 3,3 Prozent und der
-    Deckel für 2025 ein Prozent; 650 Euro werden auf 656,50 Euro erhöht. Der Höchstzins am 1. April 2026
-    (angenommen Richtwert 7,00 Euro) beträgt 490,50 Euro, und das ist die Grenze nach § 16 Abs 9 MRG. -/
+/-- Teil 5: Die Wertsicherung wirkt nur auf den wirksamen Teil des Zinses (§ 16 Abs 8: der Überschuss über
+    475,65 Euro ist unwirksam), nicht auf die vereinbarten 650 Euro. Bei 3,6 Prozent Indexveränderung 2025
+    ergibt die Halbierung über drei Prozent 3,3 Prozent und der Deckel für 2025 ein Prozent: 475,65 Euro
+    werden auf 480,41 Euro erhöht (Anwendung; die vertraglichen Termine des Falls sind nicht gerechnet).
+    Der Richtwert Wien am 1. April 2026 ergibt sich nach dem Gesetz aus 6,67 Euro mit höchstens einem
+    Prozent als 6,74 Euro (`richtwertNeu`, angenommene Indexveränderung 3,6 Prozent); der Höchstzins
+    beträgt dann 478,80 Euro, und nach § 16 Abs 9 MRG gilt der erhöhte Zins nur bis dahin (480,41 Euro
+    werden auf 478,80 Euro gekappt). -/
 theorem mia_wertsicherung :
-    halbierung 360 = 330 ∧ wirksameVeraenderung 2025 360 true = 100 ∧ valorisiere 65000 100 = 65650 ∧
-    hoechstzins .a true 6000 700 zuschlaege {} true = 49050 ∧
-    wirksamerZins 65650 49050 = 49050 := by
+    halbierung 360 = 330 ∧ wirksameVeraenderung 2025 360 true = 100 ∧
+    valorisiere 47565 100 = 48041 ∧ richtwertNeu 667 2026 360 = 674 ∧
+    hoechstzins .a true 6000 674 zuschlaege {} true = 47880 ∧
+    wirksamerZins 48041 47880 = 47880 ∧ wirksamerZins 47565 47565 = 47565 := by
   decide
 
 /-- Der Vertrag als Mietzinsklausel für Prüfung 9. -/

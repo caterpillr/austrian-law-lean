@@ -32,15 +32,16 @@ theorem betriebskosten_nach_nutzwert :
 open WEG.Beschluss WEG.Verwaltung in
 /-- **Frage:** Unser Haus hat 1000 Quadratmeter Nutzfläche. Die Mehrheit der Eigentümer (60 von 100
     Anteilen, die übrigen 40 dagegen) will, dass künftig 1200 Euro im Monat in die Rücklage fließen. Ist
-    das beschlossen und zulässig, obwohl das Gesetz nur 0,90 Euro je Quadratmeter, also 900 Euro, verlangt?
+    das beschlossen und zulässig, obwohl das Gesetz 2026 und 2027 nur 1,12 Euro je Quadratmeter, also 1120 Euro, verlangt?
     **Antwort:** Ja. Die Bildung der Rücklage ist Sache der Mehrheit (§ 28 Abs 1 Z 2 WEG), und der
-    gesetzliche Betrag ist nur eine Untergrenze (§ 31 Abs 1 Satz 3), keine Obergrenze. Wer überstimmt ist,
+    gesetzliche Betrag (seit der Anpassung nach § 31 Abs 5 für 2026 und 2027 1,12 Euro je Quadratmeter
+    nach der Verlautbarung der Wirtschaftskammer) ist nur eine Untergrenze (§ 31 Abs 1 Satz 3), keine Obergrenze. Wer überstimmt ist,
     kann beim Gericht eine Minderung beantragen (§ 30 Abs 1 Z 2); ob 1200 Euro angemessen sind, sagt das
     Modell nicht. -/
 theorem hoehere_ruecklage :
     beschlossen 100 60 40 = true ∧
-    ruecklageBefund 120000 100000 90 false = .mindestbetragErreicht ∧
-    ruecklageBefund 80000 100000 90 false = .unterMindestbetrag := by decide
+    ruecklageBefund 120000 100000 112 false = .mindestbetragErreicht ∧
+    ruecklageBefund 80000 100000 112 false = .unterMindestbetrag := by decide
 
 /-! ## Ladestation und Umbau auf dem Stellplatz -/
 

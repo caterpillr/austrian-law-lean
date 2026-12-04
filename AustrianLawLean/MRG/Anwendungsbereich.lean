@@ -70,7 +70,9 @@ Abgefragt: `ris.py judikatur "MRG §1"` (Justiz).
   auch dann ausgenommen, wenn es nach 1953 gebaut wurde (`vollausnahme_geht_vor`): dann gelten weder
   Kündigungsschutz noch Befristungsregeln des MRG (`ausnahme_ohne_mrg_schutz`).
 * **Der Wirtschaftspark ist ein kleinerer Teilanwendungsbereich:** Es gelten nur §§ 14 und 29 bis 36,
-  also keine Kaution nach § 16b (`wirtschaftspark_ohne_kaution`).
+  also keine Kaution nach § 16b (`wirtschaftspark_ohne_kaution`). Liegt zugleich ein Fall des Abs 4 vor,
+  gelten beide Absätze nebeneinander und das Ergebnis ist `.teil` (`beispiel_grenzfaelle`). Ein
+  Wirtschaftspark hat nur Geschäftsräumlichkeiten; Wohnungen darin gibt es im Modell nicht.
 * **Gemeinnützige Bauvereinigungen:** § 1 Abs 3 verweist auf § 20 WGG; das Modell sagt dazu nichts und
   liefert `none` (`gemeinnuetzig_unbestimmt`).
 
@@ -196,10 +198,11 @@ def ausnahmeZ3 (o : Objekt) : Bool :=
   | some m => m ≤ 6 && (!o.wohnung || (o.kategorieAB && o.berufszweitwohnung &&
       o.gewoehnlicherAufenthaltAnderswo))
 
-/-- Abs 2: Liegt eine der Vollausnahmen Z 1, 1a, 2, 3, 4, 5 vor? -/
+/-- Abs 2: Liegt eine der Vollausnahmen Z 1, 1a, 2, 3, 4, 5 vor? Z 1a, 2 und 4 nennen „Wohnungen“ (oder
+    Wohnräume) und gelten daher nur für Wohnungen, nicht für Geschäftsräumlichkeiten. -/
 def vollausnahmeGilt (o : Objekt) : Bool :=
-  o.betriebsRaum || o.karitativ || o.dienstwohnung || ausnahmeZ3 o ||
-    (o.freizeitzweitwohnung && o.gewoehnlicherAufenthaltAnderswo) ||
+  o.betriebsRaum || (o.wohnung && o.karitativ) || (o.wohnung && o.dienstwohnung) || ausnahmeZ3 o ||
+    (o.wohnung && o.freizeitzweitwohnung && o.gewoehnlicherAufenthaltAnderswo) ||
     o.selbstaendigeObjekte ≤ 2
 
 /-- Datum der Baubewilligung liegt nach dem Stichtag. -/
@@ -219,13 +222,18 @@ def teilanwendung (o : Objekt) : Bool :=
 
 /-- § 1 MRG: Einordnung eines Mietgegenstands. Reihenfolge nach dem Wortlaut: Abs 1 (Raummiete), Abs 2
     (Vollausnahme), Abs 3 (gemeinnützige Bauvereinigung), Abs 4 (Teilanwendung), Abs 5
-    (Wirtschaftspark), sonst Vollanwendung. -/
+    (Wirtschaftspark: nur Geschäftsräumlichkeiten, „ausschließlich zu Geschäftszwecken genutzt“), sonst
+    Vollanwendung. Trifft Abs 4 und Abs 5 zugleich zu (ein Geschäftsraum im Wirtschaftspark, dessen
+    Gebäude nach 1953 ohne öffentliche Mittel neu errichtet wurde), gelten die Vorschriften beider
+    Absätze nebeneinander; da der Katalog des Abs 4 den des Abs 5 umfasst, ist das der
+    Teilanwendungsbereich (`.teil`, mit § 16b, der nach Abs 5 allein nicht gälte). Das ist Anwendung
+    des Wortlauts („gelten für“ in beiden Absätzen), keine Aussage des Gesetzes. -/
 def bereich (o : Objekt) : Bereich :=
   if !o.raummiete then .nichtImMRG
   else if vollausnahmeGilt o then .vollausnahme
   else if o.gemeinnuetzigeBauvereinigung then .gemeinnuetzig
   else if teilanwendung o then .teil
-  else if o.wirtschaftspark then .wirtschaftspark
+  else if o.wirtschaftspark && !o.wohnung then .wirtschaftspark
   else .voll
 
 /-- Gilt die Vorschrift im Bereich? `none` heißt: das Modell weiß es nicht (Abs 3 verweist auf § 20
@@ -338,6 +346,21 @@ theorem beispiel_restliche_bereiche :
     bereich { wohnung := false, wirtschaftspark := true } = .wirtschaftspark ∧
     bereich { gemeinnuetzigeBauvereinigung := true } = .gemeinnuetzig ∧
     bereich { raummiete := false } = .nichtImMRG := by
+  decide
+
+/-- Grenzfälle: Ein Geschäftsraum im Wirtschaftspark, dessen Gebäude 2010 ohne öffentliche Mittel neu
+    errichtet wurde, fällt zugleich unter Abs 4 und Abs 5 und ist `.teil` (mit § 16b). Ein
+    Wirtschaftspark mit Wohnung ist keiner (`.voll`). Karitativ, Dienstwohnung und Freizeit-Zweitwohnung
+    sind Wohnungsausnahmen: Für einen Geschäftsraum gelten sie nicht. -/
+theorem beispiel_grenzfaelle :
+    bereich { wohnung := false, wirtschaftspark := true, baubewilligungGebaeude := ⟨2010, 1, 1⟩ } = .teil ∧
+    gilt (bereich { wohnung := false, wirtschaftspark := true, baubewilligungGebaeude := ⟨2010, 1, 1⟩ })
+      .kaution16b = some true ∧
+    bereich { wohnung := true, wirtschaftspark := true } = .voll ∧
+    bereich { wohnung := false, karitativ := true } = .voll ∧
+    bereich { wohnung := false, dienstwohnung := true } = .voll ∧
+    bereich { wohnung := false, freizeitzweitwohnung := true, gewoehnlicherAufenthaltAnderswo := true }
+      = .voll := by
   decide
 
 /-- Die Einordnung kann für Prüfung 2 übersetzt werden; wo es keine Entsprechung gibt, bleibt `none`. -/
