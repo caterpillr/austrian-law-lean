@@ -85,29 +85,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Norm: `ABGB §948`): Grober Undank setzt eine strafrechtlich verfolgbare Tat voraus (eine
   strafgerichtliche Verurteilung ist nicht erforderlich; das Zivilgericht prüft sie als Vorfrage),
   muss aber schwer genug für die Entziehung des Geschenks sein und das Bewusstsein der Kränkung
-  umfassen (`undank_ohne_verurteilung_aber_mit_kraenkungsbewusstsein`).
+  umfassen (`undank_braucht_kraenkungsbewusstsein`).
 
 ## Befunde
 
-* **„Grober Undank“ gehört ins Schenkungsrecht (§ 948 ABGB), nicht direkt ins Erbrecht:**
-  Ein bloßer „Undank“ ohne strafbare Handlung rechtfertigt weder Schenkungswiderruf noch Enterbung.
+* **Grober Undank gehört ins Schenkungsrecht (§ 948 ABGB), nicht direkt ins Erbrecht:**
+  Ein bloßer Undank ohne strafbare Handlung rechtfertigt weder Schenkungswiderruf noch Enterbung.
   Und selbst ein wirklicher grober Undank nach § 948 ABGB (z. B. einfache Körperverletzung § 83
   Abs 1 StGB oder Familiendiebstahl nach § 166 StGB) begründet noch keine Erbunwürdigkeit nach
-  § 539 ABGB, weil dort die strenge Schwelle „nur vorsätzlich und > 1 Jahr Freiheitsstrafe“ gilt!
+  § 539 ABGB, weil dort eine Handlung vorausgesetzt wird, „die nur vorsätzlich begangen werden
+  kann und mit mehr als einjähriger Freiheitsstrafe bedroht ist“!
 * **Die §-166-StGB-Überraschung im Erbrecht (`familiendiebstahl_166_keine_erbunwuerdigkeit_539`):**
   Stiehlt ein Sohn seiner Mutter 10 000 € (sonst schwerer Diebstahl § 128 Abs 1 Z 5: bis 3 Jahre),
   drückt § 166 Abs 1 StGB die Strafdrohung für Verwandte in gerader Linie auf höchstens **6 Monate** —
   damit entfällt nach OGH RS0134679 die Erbunwürdigkeit nach § 539 ABGB! Eine frühere Schenkung
   bleibt dagegen nach §§ 948, 949 ABGB wegen groben Undanks widerrufbar. Erst bei einem von § 166
-  ausgenommenen Delikt (etwa Einbruch mit Waffe § 129 Abs 2 Z 2) greift § 539 ABGB.
-* **Asymmetrie der Verzeihung (`verzeihung_heilt_erbunwuerdigkeit_vs_enterbung`):** Bei
-  Erbunwürdigkeit (§§ 539–541 ABGB) heilt jede zu erkennen gegebene Verzeihung sofort. Bei einer
-  testamentarischen Enterbung (§ 773 ABGB) hebt eine bloße Verzeihung die Enterbung dagegen **nur**
-  auf, wenn der Verstorbene sie wegen **fehlender Testierfähigkeit** nicht mehr widerrufen konnte
-  (§ 773 Abs 2); war er noch testierfähig, bleibt sie ohne Widerruf nach Abs 1 wirksam!
+  ausgenommenen Delikt (etwa Diebstahl mit Waffe nach § 129 Abs 2 Z 2) greift § 539 ABGB.
+* **Asymmetrie der Verzeihung (`verzeihung_heilt_erbunwuerdigkeit_immer`,
+  `verzeihung_enterbung_testierfaehig_vs_unfaehig`):** Bei Erbunwürdigkeit (§§ 539–541 ABGB) heilt
+  jede zu erkennen gegebene Verzeihung sofort. Bei einer testamentarischen Enterbung (§ 773 ABGB)
+  hebt eine bloße Verzeihung die Enterbung dagegen **nur** auf, wenn der Verstorbene sie wegen
+  **fehlender Testierfähigkeit** nicht mehr widerrufen konnte (§ 773 Abs 2); war er noch
+  testierfähig, bleibt sie ohne Widerruf nach Abs 1 wirksam!
 * **Enkel haften nicht für die Erbunwürdigkeit des Vaters (§ 542 ABGB,
-  `enkel_treten_bei_erbunwuerdigkeit_ein`):** Wird ein lebender Sohn erbunwürdig, treten seine
-  Kinder bei gesetzlicher Erbfolge an seine Stelle (ebenso beim Pflichtteil nach § 758 Abs 2).
+  `erbunwuerdigkeit_leitet_auf_enkel_um`, `enkel_treten_bei_erbunwuerdigkeit_ein`):** Über
+  `stammNachErbunwuerdigkeit` ist `pruefeErbunwuerdigkeit` direkt mit `gesetzlicheErbfolge`
+  verbunden: Wird ein lebender Sohn erbunwürdig, treten seine Kinder kraft § 542 ABGB
+  (`.erbunwuerdigLebend`) an seine Stelle, während er selbst nichts erhält.
 
 ## Nicht modelliert
 
@@ -252,6 +256,26 @@ def istErbunwuerdig : ErbunwuerdigkeitErgebnis → Bool
   | .erbunwuerdig540 => true
   | .erbunwuerdig541 => true
   | _ => false
+
+/-- Wendet das Ergebnis von `pruefeErbunwuerdigkeit` (§§ 539–541 ABGB) nach § 542 ABGB auf den
+    Stamm einer lebenden Person `id` mit Nachkommen `kinder` an: Ist sie erbunwürdig, entsteht
+    `.erbunwuerdigLebend id kinder` (sodass ihre Nachkommen eintreten); andernfalls bleibt sie
+    selbst als `.lebend id` Erbe. -/
+def stammNachErbunwuerdigkeit (id : Nat) (kinder : List Stamm)
+    (s : ErbunwuerdigkeitSachverhalt) : Stamm :=
+  if istErbunwuerdig (pruefeErbunwuerdigkeit s) then
+    .erbunwuerdigLebend id kinder
+  else
+    .lebend id
+
+/-- Allgemeiner Satz zu § 542 ABGB: Sobald `pruefeErbunwuerdigkeit s` Erbunwürdigkeit ergibt,
+    verteilt `verteileStamm` den Stamm der lebenden Person `id` exakt so wie bei einem
+    vorverstorbenen Elternteil an ihre Nachkommen `kinder`. -/
+theorem erbunwuerdigkeit_leitet_auf_enkel_um (anteil : Quote) (id : Nat) (kinder : List Stamm)
+    (s : ErbunwuerdigkeitSachverhalt) (he : istErbunwuerdig (pruefeErbunwuerdigkeit s) = true) :
+    verteileStamm anteil (stammNachErbunwuerdigkeit id kinder s) =
+    verteileStamm anteil (.vorverstorben kinder) := by
+  simp [stammNachErbunwuerdigkeit, he, stamm_erbunwuerdig_wie_vorverstorben]
 
 /-! ## Enterbung / Pflichtteilsentziehung (§§ 770–773 ABGB, OGH RS0012838, RS0014984) -/
 
@@ -401,7 +425,7 @@ theorem strafbefreiender_ruecktritt_verhindert_539 (s : ErbunwuerdigkeitSachverh
     * Stiehlt ein Sohn seiner Mutter 10 000 € (ohne Waffe/Raub), sinkt die Strafdrohung wegen
       § 166 Abs 1 StGB von 3 Jahren auf 6 Monate → **keine** Erbunwürdigkeit nach § 539 ABGB,
       wohl aber möglicher **Schenkungswiderruf wegen groben Undanks** (§§ 948, 949 ABGB)!
-    * Begeht derselbe Sohn hingegen einen Einbruch mit Waffe (§ 129 Abs 2 Z 2 StGB, von § 166
+    * Begeht derselbe Sohn hingegen einen Diebstahl mit Waffe (§ 129 Abs 2 Z 2 StGB, von § 166
       ausgenommen: 6 Monate bis 5 Jahre), greift **Erbunwürdigkeit nach § 539 ABGB**! -/
 theorem familiendiebstahl_166_keine_erbunwuerdigkeit_539 :
     let rahmen10k := strafrahmenImFamilienkreis166 (.freiheitsstrafeMonate 0 36) true .naherAngehoeriger false
@@ -476,9 +500,9 @@ theorem ohne_testament_keine_enterbung (e : EnterbungsSachverhalt)
   simp only [hf, Bool.not_false, ite_true]
   split <;> exact ⟨by split <;> decide, by split <;> decide⟩
 
-/-- Rechtsprechungssatz (OGH RS0014984, `6Ob182/64`, `ECLI:AT:OGH0002:1964:RS0014984`):
-    Die Erstattung einer begründeten Strafanzeige gegen den Erblasser stellt niemals einen
-    Enterbungsgrund dar. -/
+/-- Modellierung von OGH RS0014984 (`6Ob182/64`, `ECLI:AT:OGH0002:1964:RS0014984`):
+    Die Erstattung einer begründeten Strafanzeige gegen den Erblasser stellt keinen Enterbungsgrund
+    dar (im Modell unmittelbar über den eigenen Konstruktor `.begruendeteStrafanzeige` festgehalten). -/
 theorem begruendete_strafanzeige_kein_enterbungsgrund (e : EnterbungsSachverhalt)
     (hg : e.grund = .begruendeteStrafanzeige) :
     pruefeEnterbung e = .keinEnterbungsgrund := by
@@ -494,10 +518,14 @@ theorem undank_braucht_kraenkungsbewusstsein (u : UndankSachverhalt)
 
 /-- Befund (StGB § 83 Abs 1 vs. § 84 Abs 4 im Zusammenspiel mit ABGB § 539 und § 948):
     * Eine einfache vorsätzliche Körperverletzung am Erblasser (§ 83 Abs 1: bis 1 Jahr = 12 Monate)
-      überschreitet *nicht* die Schwelle „mehr als einjährige Freiheitsstrafe“ (> 12 Monate) des
-      § 539 ABGB — wohl aber kann sie groben Undank nach § 948 ABGB begründen!
+      überschreitet *nicht* die Schwelle „mit mehr als einjähriger Freiheitsstrafe bedroht ist“
+      (> 12 Monate) des § 539 ABGB — wohl aber kann sie groben Undank nach § 948 ABGB begründen!
     * Eine schwere vorsätzliche Körperverletzung (§ 84 Abs 4: 6 Monate bis 5 Jahre) überschreitet
-      die Schwelle und begründet sowohl Erbunwürdigkeit (§ 539) als auch Enterbung (§ 770 Z 1). -/
+      die Schwelle und begründet sowohl Erbunwürdigkeit (§ 539) als auch Enterbung (§ 770 Z 1).
+      Hinweis zur Auslegung: `deliktNurVorsaetzlich := true` beruht darauf, dass § 84 Abs 4 ein
+      vorsätzliches Grunddelikt (§ 83 Abs 1: Verletzungsvorsatz) voraussetzt und kein bloßes
+      Fahrlässigkeitsdelikt (§ 88) ist, auch wenn für die schwere Folge nach § 7 Abs 2 StGB
+      Fahrlässigkeit genügt. -/
 theorem einfache_vs_schwere_kv_erbunwuerdigkeit :
     let kvEinfach : Koerperverletzung :=
       { schuld := .verletzungsvorsatz, heilungsdauerTage := 10, anSichSchwer := false,
@@ -509,23 +537,37 @@ theorem einfache_vs_schwere_kv_erbunwuerdigkeit :
     erfuelltStraftatSchwelle539 true .strafbarVollendet (strafrahmenKv kvSchwer) = true := by
   decide
 
-/-- Gesetzessatz zu § 542 ABGB (Eintrittsrecht der Nachkommen bei Erbunwürdigkeit):
-    Wird ein lebender Sohn (mit zwei eigenen Kindern, id = 20, 21) erbunwürdig, wird sein Stamm
-    bei der gesetzlichen Erbfolge so behandelt, als wäre er vorverstorben (`.vorverstorben`),
-    sodass seine Kinder neben seiner Schwester (id = 1) exakt seinen halben Nachlassanteil
-    (je `1/4`) erhalten — auch wenn der erbunwürdige Sohn noch lebt. -/
+/-- Konkreter Satz zu § 542 ABGB (echte Verbindung von `pruefeErbunwuerdigkeit` und
+    `gesetzlicheErbfolge` über `stammNachErbunwuerdigkeit`):
+    * Bei schwerer vorsätzlicher Körperverletzung (§ 84 Abs 4) wird der lebende Sohn (id = 2)
+      erbunwürdig → er selbst erhält `0`, seine beiden Kinder (id = 20, 21) treten an seine Stelle
+      und erhalten je `1/4`, seine Schwester (id = 1) erhält `1/2`.
+    * Bei bloß einfacher Körperverletzung (§ 83 Abs 1) tritt keine Erbunwürdigkeit ein → der Sohn
+      erbt selbst `1/2`, seine Kinder erhalten `0`. -/
 theorem enkel_treten_bei_erbunwuerdigkeit_ein :
-    let f : Erbfall :=
+    let euBasis : ErbunwuerdigkeitSachverhalt :=
+      { tatGegenVerstorbenenOderNachlass := true, tatGegenNahenAngehoerigen541 := false,
+        deliktNurVorsaetzlich := true, versuch := .strafbarVollendet,
+        effektiveStrafdrohung := .freiheitsstrafeMonate 0 12,
+        vereitelungLetzterWille540 := false, schweresSeelischesLeid541 := false,
+        groeblichePflichtverletzungElternKind541 := false,
+        verstorbenerKonnteNichtEnterben541 := false, verziehen := false }
+    let euSchwer := { euBasis with effektiveStrafdrohung := .freiheitsstrafeMonate 6 60 }
+    let fall (s : ErbunwuerdigkeitSachverhalt) : Erbfall :=
       { ehegatte := none,
-        ersteLinie := [.lebend 1, .vorverstorben [.lebend 20, .lebend 21]],
+        ersteLinie := [.lebend 1, stammNachErbunwuerdigkeit 2 [.lebend 20, .lebend 21] s],
         zweiteLinie := leereZweiteLinie,
         dritteLinie := leereDritteLinie,
         vierteLinie := leereVierteLinie,
         lebensgefaehrte := none }
-    let v := gesetzlicheErbfolge f
-    (erbquoteVon (.verwandter 1) v).gleich Quote.halb ∧
-    (erbquoteVon (.verwandter 20) v).gleich Quote.viertel ∧
-    (erbquoteVon (.verwandter 21) v).gleich Quote.viertel := by
+    let vSchwer := gesetzlicheErbfolge (fall euSchwer)
+    let vLeicht := gesetzlicheErbfolge (fall euBasis)
+    (erbquoteVon (.verwandter 1) vSchwer).gleich Quote.halb ∧
+    (erbquoteVon (.verwandter 2) vSchwer).gleich Quote.null ∧
+    (erbquoteVon (.verwandter 20) vSchwer).gleich Quote.viertel ∧
+    (erbquoteVon (.verwandter 21) vSchwer).gleich Quote.viertel ∧
+    (erbquoteVon (.verwandter 2) vLeicht).gleich Quote.halb ∧
+    (erbquoteVon (.verwandter 20) vLeicht).gleich Quote.null := by
   decide
 
 end AustrianLawLean.ABGB.Erbunwuerdigkeit

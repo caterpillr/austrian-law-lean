@@ -49,8 +49,8 @@ Zitate (gekürzt, vollständiger Wortlaut im RIS):
 * § 748 Abs 1–2: Gelangt kein gesetzlicher Erbe zur Verlassenschaft, fällt sie dem Lebensgefährten
   zu (mind. 3 Jahre gemeinsamer Haushalt oder erhebliche Gründe bei besonderer Verbundenheit).
 * § 750 Abs 1: Ist kein zur Erbfolge Berechtigter vorhanden, hat der Bund das Recht zur Aneignung.
-* § 757: „Pflichtteilsberechtigt sind die Nachkommen sowie der Ehegatte oder eingetragener Partner
-  des Verstorbenen.“ (Wörtlich: „oder eingetragene Partner“.)
+* § 757: „Pflichtteilsberechtigt sind die Nachkommen sowie der Ehegatte oder eingetragene Partner
+  des Verstorbenen.“
 * § 759: „Als Pflichtteil gebührt jeder pflichtteilsberechtigten Person die Hälfte dessen, was ihr
   nach der gesetzlichen Erbfolge zustünde.“
 * § 760 Abs 1–2: Pflichtteilsverzicht oder Ausschlagung erhöht die Pflichtteile der anderen im
@@ -76,7 +76,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0133874** (`2Ob83/21a; 2Ob2/26x`, 20. Jänner 2026, `ECLI:AT:OGH0002:2021:RS0133874`,
   Norm: `ABGB §776 Abs1`): Für den „längeren Zeitraum“ der Pflichtteilsminderung nach § 776 Abs 1
   ABGB bedarf es im Eltern-Kind-Verhältnis im Regelfall des Verstreichens von mindestens **zwanzig
-  Jahren** (`minderung_regelfall_20_jahre`).
+  Jahren** (notwendige Mindestdauer im Regelfall; die Wertung des fehlenden Naheverhältnisses
+  bleibt Einzelfallparameter, `minderung_regelfall_20_jahre_und_passivitaet`).
 * **OGH RS0142811** (`2Ob2/26x`, 20. Jänner 2026, `ECLI:AT:OGH0002:2026:RS0142811`, Norm:
   `ABGB §776`): Eine Pflichtteilsminderung nach § 776 ABGB ist nur möglich, wenn das Fehlen eines
   Naheverhältnisses **bis zum Tod** andauerte (`minderung_bis_zum_tod_erforderlich`).
@@ -84,7 +85,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `ECLI:AT:OGH0002:2022:RS0134105`, Norm: `ABGB §776 Abs2`): Bloße beiderseitige Passivität ohne
   Kontaktinteresse (wobei weder Erblasser noch erwachsener Pflichtteilsberechtigter dem anderen
   Anlass für den fehlenden Kontakt gegeben haben) stellt noch kein „Meiden“ iSd § 776 Abs 2 ABGB dar
-  (`passivitaet_kein_meiden_776`).
+  (`minderung_regelfall_20_jahre_und_passivitaet`).
 
 ## Befunde
 
@@ -108,8 +109,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   immer testierfrei; Eltern und Lebensgefährten haben nie einen Pflichtteil (§ 757 ABGB).
 * **Verzicht vs. Enterbung (§ 760 Abs 1 vs. Abs 2, `verzicht_vs_enterbung_760`):** Verzichtet eines
   von zwei Kindern auf den Pflichtteil, bleibt das andere bei `1/6` (neben Ehegatte `1/6`,
-  Testierfreiheit wächst auf `2/3`). Wird es hingegen kinderlos enterbt, wächst das andere Kind auf
-  `1/3` an (Gesamtpflichtteil bleibt `1/2`).
+  Testierfreiheit wächst auf `2/3`). Wird es hingegen kinderlos enterbt, wächst das andere Kind
+  nach der im Modell gewählten Auslegung des § 760 Abs 2 (Wegfall innerhalb der 1. Linie gemäß dem
+  Verweis auf §§ 733, 734; andere vertretbare Lesart: verhältnismäßige Erhöhung auch des Ehegatten
+  auf je `1/4`) auf `1/3` an (Gesamtpflichtteil bleibt `1/2`).
 
 ## Nicht modelliert
 
@@ -345,21 +348,26 @@ end Quote
 
 /-! ## Parentelensystem (1. bis 4. Linie, §§ 731–741 ABGB) -/
 
-/-- Nachkommen-Stamm (§§ 732–734 ABGB):
-    * `.lebend id`: lebender Nachkomme (schließt eigene Kinder nach § 732 Satz 3 aus).
-    * `.vorverstorben kinder`: vorverstorbener Nachkomme; dessen Kinder treten nach § 733 ein. -/
+/-- Nachkommen-Stamm (§§ 732–734, 542 ABGB):
+    * `.lebend id`: lebender, erbwürdiger Nachkomme (schließt eigene Kinder nach § 732 Satz 3 aus).
+    * `.vorverstorben kinder`: vorverstorbener Nachkomme; dessen Kinder treten nach § 733 ein.
+    * `.erbunwuerdigLebend id kinder`: lebender, aber erbunwürdiger Nachkomme; nach § 542 ABGB treten
+      seine Nachkommen bei gesetzlicher Erbfolge an seine Stelle, auch wenn er den Verstorbenen
+      überlebt hat. -/
 inductive Stamm where
   | lebend (id : Nat)
   | vorverstorben (kinder : List Stamm)
+  | erbunwuerdigLebend (id : Nat) (kinder : List Stamm)
   deriving Repr
 
 mutual
-  /-- Enthält ein Stamm mindestens einen lebenden Nachkommen? -/
+  /-- Enthält ein Stamm mindestens einen lebenden erbberechtigten Nachkommen? -/
   def Stamm.hatErben : Stamm → Bool
     | .lebend _ => true
     | .vorverstorben ks => Stamm.hatErbenListe ks
+    | .erbunwuerdigLebend _ ks => Stamm.hatErbenListe ks
 
-  /-- Enthält mindestens ein Stamm in der Liste einen lebenden Nachkommen? -/
+  /-- Enthält mindestens ein Stamm in der Liste einen lebenden erbberechtigten Nachkommen? -/
   def Stamm.hatErbenListe : List Stamm → Bool
     | [] => false
     | s :: ss => s.hatErben || Stamm.hatErbenListe ss
@@ -381,11 +389,16 @@ theorem anzahlAktive_pos_iff (ks : List Stamm) :
     · simp; omega
 
 mutual
-  /-- Verteilt einen Quotenanteil `anteil` rein strukturell-rekursiv nach §§ 732–734 ABGB auf
-      einen Stamm. -/
+  /-- Verteilt einen Quotenanteil `anteil` rein strukturell-rekursiv nach §§ 732–734 und § 542
+      ABGB auf einen Stamm. -/
   def verteileStamm (anteil : Quote) : Stamm → List (Nat × Quote)
     | .lebend id => [(id, anteil)]
     | .vorverstorben ks =>
+      if h : 0 < anzahlAktive ks then
+        verteileListe (anteil.teileDurch (anzahlAktive ks) h) ks
+      else
+        []
+    | .erbunwuerdigLebend _ ks =>
       if h : 0 < anzahlAktive ks then
         verteileListe (anteil.teileDurch (anzahlAktive ks) h) ks
       else
@@ -398,6 +411,14 @@ mutual
     | s :: ss =>
       (if s.hatErben then verteileStamm proStamm s else []) ++ verteileListe proStamm ss
 end
+
+/-- Gesetzessatz zu § 542 ABGB: Ein lebender, erbunwürdiger Nachkomme (`.erbunwuerdigLebend id ks`)
+    wird bei der gesetzlichen Erbfolge exakt so verteilt wie ein vorverstorbener
+    (`.vorverstorben ks`) — er selbst fällt aus, seine Nachkommen treten an seine Stelle. -/
+theorem stamm_erbunwuerdig_wie_vorverstorben (anteil : Quote) (id : Nat) (ks : List Stamm) :
+    verteileStamm anteil (.erbunwuerdigLebend id ks) =
+    verteileStamm anteil (.vorverstorben ks) :=
+  rfl
 
 /-- Verteilt einen Quotenanteil `anteil` zu gleichen Teilen auf alle aktiven Stämme einer Liste
     (§ 732 Satz 2, § 733 ABGB). -/
@@ -434,6 +455,14 @@ theorem stamm_summe_gleich_anteil_aux :
         simp only [verteileStamm, List.map, Quote.summe]
         exact Quote.add_null_right anteil
       | vorverstorben ks =>
+        simp only [Stamm.hatErben] at hs
+        simp only [verteileStamm]
+        have hpos : 0 < anzahlAktive ks := (anzahlAktive_pos_iff ks).mpr hs
+        simp only [hpos, dite_true]
+        have hsz_ks : sizeOf ks ≤ n' := by simp at hsz; omega
+        have h2 := ih.2 ks (anteil.teileDurch (anzahlAktive ks) hpos) hsz_ks
+        exact Quote.gleich_trans h2 (Quote.summe_replicate_teileDurch anteil (anzahlAktive ks) hpos)
+      | erbunwuerdigLebend _ ks =>
         simp only [Stamm.hatErben] at hs
         simp only [verteileStamm]
         have hpos : 0 < anzahlAktive ks := (anzahlAktive_pos_iff ks).mpr hs
@@ -1062,13 +1091,18 @@ theorem eltern_und_lebensgefaehrte_kein_pflichtteil (f : Erbfall)
 
 /-- Sachverhalt einer Pflichtteilsminderung auf die Hälfte (§ 776 ABGB) im Eltern-Kind-Verhältnis. -/
 structure MinderungsLage where
+  /-- Einzelfallwertung nach § 776 Abs 1 ABGB: Bestand tatsächlich kein gewöhnliches familiäres
+      Naheverhältnis und genügt der konkrete Zeitraum nach den Umständen des Einzelfalls?
+      (Nach OGH RS0133874 sind 20 Jahre im Regelfall eine *notwendige* Mindestdauer, für sich allein
+      aber noch nicht hinreichend.) -/
+  naheverhaeltnisFehlteWertung : Bool
   /-- Bestand zu *keiner Zeit* ein familiäres Naheverhältnis (§ 776 Abs 1 Fall 1)? -/
   zuKeinerZeitNaheverhaeltnis : Bool
   /-- Dauer des fehlenden Naheverhältnisses vor dem Tod in Jahren (§ 776 Abs 1 Fall 2; im
-      Eltern-Kind-Verhältnis im Regelfall mind. 20 Jahre, OGH RS0133874). -/
+      Eltern-Kind-Verhältnis im Regelfall mind. 20 Jahre erforderlich, OGH RS0133874). -/
   jahreOhneNaheverhaeltnis : Nat
   /-- Liegen besondere Umstände vor, die ausnahmsweise einen kürzeren Zeitraum genügen lassen
-      (OGH RS0133874: 20 Jahre gelten „im Regelfall“)? -/
+      (OGH RS0133874: mindestens 20 Jahre gelten „im Regelfall“)? -/
   ausnahmeKuerzererZeitraum : Bool
   /-- Dauerte das Fehlen des Naheverhältnisses **bis zum Tod** an (OGH RS0142811)? -/
   bisZumTodAngedauert : Bool
@@ -1083,12 +1117,15 @@ structure MinderungsLage where
   deriving DecidableEq, Repr
 
 /-- Prüfung der Zulässigkeit einer Pflichtteilsminderung auf die Hälfte (§ 776 Abs 1–3 ABGB,
-    OGH RS0133874, RS0142811, RS0134105). -/
+    OGH RS0133874, RS0142811, RS0134105): Die 20-Jahres-Grenze (RS0133874) wirkt im Regelfall als
+    notwendige Mindestdauer; zusätzlich ist die Einzelfallwertung `naheverhaeltnisFehlteWertung`
+    erforderlich. -/
 def pflichtteilsminderungZulaessig (m : MinderungsLage) : Bool :=
-  let zeitraumErfuellt :=
+  let mindestdauerErfuellt :=
     m.zuKeinerZeitNaheverhaeltnis || 20 ≤ m.jahreOhneNaheverhaeltnis || m.ausnahmeKuerzererZeitraum
   let keinAusschlussAbs2 := !m.verstorbenerGrundlosGemieden && !m.verstorbenerBerechtigterAnlass
-  m.letztwilligAngeordnet && zeitraumErfuellt && m.bisZumTodAngedauert && keinAusschlussAbs2
+  m.letztwilligAngeordnet && m.naheverhaeltnisFehlteWertung && mindestdauerErfuellt &&
+  m.bisZumTodAngedauert && keinAusschlussAbs2
 
 /-- Rechtsprechungssatz (OGH RS0142811, `2Ob2/26x`, `ECLI:AT:OGH0002:2026:RS0142811`):
     Dauerte das Fehlen des Naheverhältnisses nicht bis zum Tod an (z. B. Wiederannäherung vor dem
@@ -1099,13 +1136,15 @@ theorem minderung_bis_zum_tod_erforderlich (m : MinderungsLage) (h : m.bisZumTod
 
 /-- Rechtsprechungssatz (OGH RS0133874, `2Ob83/21a; 2Ob2/26x`, `ECLI:AT:OGH0002:2021:RS0133874` und
     OGH RS0134105, `2Ob116/22f`, `ECLI:AT:OGH0002:2022:RS0134105`):
-    * Im Eltern-Kind-Verhältnis genügen im Regelfall 19 Jahre ohne Kontakt noch nicht, 20 Jahre
-      bis zum Tod hingegen schon.
+    * Im Eltern-Kind-Verhältnis sind im Regelfall *mindestens* 20 Jahre erforderlich (19 Jahre
+      scheitern trotz bejahter Wertung); ab 20 Jahren bis zum Tod ist die Minderung zulässig,
+      sofern die Einzelfallwertung das Fehlen des Naheverhältnisses bejaht.
     * Bloße beiderseitige Passivität eines erwachsenen Kindes und des Erblassers ohne Anlassgeben
       schließt die Minderung nach § 776 Abs 2 nicht aus. -/
 theorem minderung_regelfall_20_jahre_und_passivitaet :
     let basis : MinderungsLage :=
-      { zuKeinerZeitNaheverhaeltnis := false,
+      { naheverhaeltnisFehlteWertung := true,
+        zuKeinerZeitNaheverhaeltnis := false,
         jahreOhneNaheverhaeltnis := 19,
         ausnahmeKuerzererZeitraum := false,
         bisZumTodAngedauert := true,
@@ -1114,6 +1153,8 @@ theorem minderung_regelfall_20_jahre_und_passivitaet :
         letztwilligAngeordnet := true }
     pflichtteilsminderungZulaessig basis = false ∧
     pflichtteilsminderungZulaessig { basis with jahreOhneNaheverhaeltnis := 20 } = true ∧
+    pflichtteilsminderungZulaessig { basis with jahreOhneNaheverhaeltnis := 20,
+                                                naheverhaeltnisFehlteWertung := false } = false ∧
     pflichtteilsminderungZulaessig { basis with jahreOhneNaheverhaeltnis := 25,
                                                 verstorbenerGrundlosGemieden := true } = false := by
   decide
@@ -1140,8 +1181,12 @@ inductive KindPflichtteilsStatus where
 /-- Berechnet in der Standardkonstellation (mit/ohne Ehegatte + Liste der Kinderstati) die konkrete
     Pflichtteilsquote jedes Kindes-Stamms nach §§ 757–760, 776 ABGB und OGH RS0134583:
     * Bei vorhandenem Ehegatten beträgt der Kinder-Gesamtanteil `2/3`, sonst `1`.
-    * Kinder mit `.enterbtOhneNachkommen760Abs2` scheiden aus dem Nenner aus (§ 760 Abs 2: ihre
-      Quote erhöht die anderen Kinder anteilig!).
+    * **Gewählte Auslegung zu § 760 Abs 2 ABGB:** Kinder mit `.enterbtOhneNachkommen760Abs2` scheiden
+      aus dem Nenner der 1. Linie aus (entsprechend dem Verweis auf §§ 733, 734 ABGB — ihre Quote
+      wächst den übrigen Kindern zu, während der Ehegatte bei `1/6` bleibt). Eine andere vertretbare
+      Lesart von „erhöhen sich … anteilig“ verteilt den Ausfall verhältnismäßig auf *alle* übrigen
+      Pflichtteilsberechtigten einschließlich des Ehegatten (bei Ehegatte + 2 Kindern erhielten
+      Ehegatte und Kind B dann je `1/4`).
     * Kinder mit `.verzichtOderAusschlagung760Abs1` bleiben im Nenner (§ 760 Abs 1: ihr Wegfall
       erhöht die anderen Pflichtteile im Zweifel *nicht* — der freiwerdende Teil erweitert die
       Testierfreiheit!).
@@ -1155,7 +1200,8 @@ def zaehleNennerKinder (ks : List KindPflichtteilsStatus) : Nat :=
   (ks.filter (fun s => s != .enterbtOhneNachkommen760Abs2)).length
 
 /-- Konkrete Pflichtteilsquote eines einzelnen Kindes-Stamms (als Anteil an der Gesamtverlassenschaft)
-    nach §§ 758, 759, 760, 776 ABGB und OGH RS0134583. -/
+    nach §§ 758, 759, 760, 776 ABGB und OGH RS0134583 (unter der oben dokumentierten Auslegung von
+    § 760 Abs 2 ABGB). -/
 def pflichtteilStamm (mitEhegatte : Bool) (alleKinder : List KindPflichtteilsStatus)
     (status : KindPflichtteilsStatus) : Quote :=
   let kinderGesamt := if mitEhegatte then Quote.zweiDrittel else Quote.eins
@@ -1172,10 +1218,12 @@ def pflichtteilStamm (mitEhegatte : Bool) (alleKinder : List KindPflichtteilsSta
   else
     Quote.null
 
-/-- Befund zu § 760 Abs 1 vs. Abs 2 ABGB (Verzicht vs. Enterbung bei Ehegatte und zwei Kindern):
+/-- Befund zu § 760 Abs 1 vs. Abs 2 ABGB (Verzicht vs. Enterbung bei Ehegatte und zwei Kindern;
+    Auslegung von Abs 2 als Wegfall innerhalb der 1. Linie gemäß §§ 733, 734 ABGB):
     * Regulär (2 Kinder + Ehegatte): Ehegatte `1/6`, Kind A `1/6`, Kind B `1/6`.
     * Verzichtet Kind A (§ 760 Abs 1): Kind B bleibt bei **`1/6`** (keine Erhöhung!).
-    * Wird Kind A hingegen kinderlos **enterbt** (§ 760 Abs 2): Kind B steigt auf **`1/3`**! -/
+    * Wird Kind A hingegen kinderlos **enterbt** (§ 760 Abs 2): Kind B steigt nach der gewählten
+      Auslegung auf **`1/3`** (bei verhältnismäßiger Erhöhung auch des Ehegatten wären es je `1/4`). -/
 theorem verzicht_vs_enterbung_760 :
     let normal := [KindPflichtteilsStatus.berechtigt, .berechtigt]
     let verzicht := [KindPflichtteilsStatus.verzichtOderAusschlagung760Abs1, .berechtigt]

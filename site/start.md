@@ -85,7 +85,8 @@ Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen. Einige Bef
   *einen* lebenden Elternteil und Geschwister, erben die Geschwister **0 %** — der Anteil des vorverstorbenen
   Elternteils (`1/6`) fällt nach § 744 Abs 1 Satz 2 ABGB dem Ehegatten zu (`5/6`). Und bei zwei Kindern
   erhöht ein Pflichtteilsverzicht (§ 760 Abs 1) die Quote des anderen Kindes nicht, eine kinderlose
-  Enterbung (§ 760 Abs 2) verdoppelt sie hingegen von `1/6` auf `1/3`.
+  Enterbung (§ 760 Abs 2) verdoppelt sie hingegen nach der gewählten Auslegung (Wegfall innerhalb der
+  1. Linie) von `1/6` auf `1/3`.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.

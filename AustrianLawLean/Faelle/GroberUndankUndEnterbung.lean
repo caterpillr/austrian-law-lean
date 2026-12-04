@@ -30,7 +30,7 @@ Der Fall spielt sechs Zuspitzungen exakt durch:
    Eintrittsrecht der Enkel (§ 542 ABGB):** Was passiert, wenn Markus erbunwürdig wird — erben
    dann seine eigenen Kinder Tim und Sofie trotzdem?
 4. **Freiwilliger Rücktritt vom Versuch (§ 16 StGB, OGH RS0133137):** Markus versucht einen
-   Einbruch mit Waffe (§ 129 Abs 2 Z 2 StGB) beim Vater, bricht aber rechtzeitig aus freien Stücken ab.
+   Diebstahl mit Waffe (§ 129 Abs 2 Z 2 StGB) beim Vater, bricht aber rechtzeitig aus freien Stücken ab.
 5. **Testamentarische Enterbung & spätere mündliche Versöhnung (§ 773 Abs 1 vs. Abs 2 ABGB):**
    Der Vater enterbt Markus testamentarisch wegen § 770 Z 4 (schweres seelisches Leid), verzeiht ihm
    später mündlich, ändert aber das Testament nicht — einmal bei voller Testierfähigkeit, einmal
@@ -109,14 +109,21 @@ theorem blosser_undank_weder_widerruf_noch_enterbung :
     gerader Linie ist, senkt § 166 Abs 1 StGB die Strafdrohung des schweren Diebstahls (§ 128 Abs 1
     Z 5: sonst bis 3 Jahre) auf höchstens **6 Monate** — damit ist die > 1-Jahres-Schwelle des
     § 539 ABGB nach OGH RS0134679 nicht erreicht. Für den Schenkungswiderruf (§ 948 ABGB) gilt die
-    1-Jahres-Grenze dagegen nicht: selbst nach dem Tod des Vaters kann Schwester Anna als Erbin die
-    Wohnung nach § 949 ABGB zurückfordern, sofern der Vater nicht verziehen hat! -/
+    1-Jahres-Grenze dagegen nicht: selbst nach dem Tod des Vaters geht das Widerrufsrecht nach § 949
+    ABGB auf die Erben des Vaters über (sofern der Vater nicht verziehen hat und noch etwas in Natur
+    oder Wert vorhanden ist — zu beachten ist, dass Markus hier selbst Miterbe bleibt, das
+    Widerrufsrecht also der Verlassenschaft bzw. Erbengemeinschaft zukommt).
+    Hinweis zum Modell: Im `DiebstahlSachverhalt` ist `naherAngehoeriger := true` ehrlich gesetzt;
+    dieses Feld wirkt in `pruefeDiebstahl` aber nur bei der Entwendung geringwertiger Sachen
+    (§ 141 Abs 3 StGB, hier wegen 10 000 € nicht einschlägig), sodass die allgemeine
+    Familienprivilegierung anschließend über `strafrahmenImFamilienkreis166` (§ 166 Abs 1 StGB)
+    angewendet wird. -/
 theorem familiendiebstahl_10000_erbunwuerdigkeit_vs_schenkungswiderruf :
     let diebstahl10k : DiebstahlSachverhalt :=
       { gewahrsamsbruch := true, bereicherungsvorsatz := true,
         sachenWerteCent := [1000000], sonstigeQualifikation128 := false,
         einbruch := .keinEinbruch, entwendungMotivUndGeringerWert := false,
-        naherAngehoeriger := false, andererAngehoerigerInHausgemeinschaft := false,
+        naherAngehoeriger := true, andererAngehoerigerInHausgemeinschaft := false,
         bodenerzeugnisGeringerWert := false }
     let basisRahmen :=
       match pruefeDiebstahl diebstahl10k with
@@ -147,17 +154,18 @@ theorem familiendiebstahl_10000_erbunwuerdigkeit_vs_schenkungswiderruf :
     pruefeSchenkungswiderrufUndank undank = .widerrufbarDurchErben949 := by
   decide
 
-/-- Teil 3 (Einfache vs. schwere Körperverletzung am Vater und Eintrittsrecht der Enkel nach
-    § 542 ABGB):
+/-- Teil 3 (Einfache vs. schwere Körperverletzung am Vater und echtes Eintrittsrecht der Enkel
+    über `stammNachErbunwuerdigkeit` nach § 542 ABGB):
     **Frage:** Im Streit verletzt Markus den Vater vorsätzlich. Macht es für § 539 ABGB einen
     Unterschied, ob die Verletzung leicht (§ 83 Abs 1: 10 Tage) oder schwer (§ 84 Abs 4: 30 Tage)
     ist — und erben bei Erbunwürdigkeit des lebenden Markus seine Kinder Tim und Sofie trotzdem?
     **Antwort:** Ja zu beidem! Eine einfache Körperverletzung (§ 83 Abs 1: bis 1 Jahr = 12 Monate)
-    reicht **nicht** für § 539 ABGB („mehr als einjährige Freiheitsstrafe“); eine schwere
-    vorsätzliche Körperverletzung (§ 84 Abs 4: 6 Monate bis 5 Jahre) macht Markus dagegen
-    **erbunwürdig** (und begründet § 770 Z 1). Dennoch treffen seine Taten nicht seine Kinder:
-    Nach **§ 542 ABGB** treten die Enkel Tim und Sofie auch bei lebendem Markus an seine Stelle
-    und erhalten je `1/4` (**75 000 €**), während Anna ihre Hälfte (**150 000 €**) behält! -/
+    reicht **nicht** für § 539 ABGB (Markus bleibt erbberechtigt und erhält 150 000 €, seine Kinder
+    erhalten 0 €); eine schwere vorsätzliche Körperverletzung (§ 84 Abs 4: 6 Monate bis 5 Jahre —
+    nach der im Modul begründeten Auslegung als vorsätzliches Grunddelikt iSd § 539) macht Markus
+    dagegen **erbunwürdig**. Über `stammNachErbunwuerdigkeit` (§ 542 ABGB) fällt der lebende Markus
+    auf 0 € und seine Kinder Tim und Sofie treten an seine Stelle (je `1/4` = **75 000 €**),
+    während Anna ihre Hälfte (**150 000 €**) behält! -/
 theorem kv_schwelle_und_enkel_eintrittsrecht :
     let kvLeicht : Koerperverletzung :=
       { schuld := .verletzungsvorsatz, heilungsdauerTage := 10, anSichSchwer := false,
@@ -165,7 +173,7 @@ theorem kv_schwelle_und_enkel_eintrittsrecht :
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
     let kvSchwer := { kvLeicht with heilungsdauerTage := 30 }
-    let euBasis : ErbunwuerdigkeitSachverhalt :=
+    let euLeicht : ErbunwuerdigkeitSachverhalt :=
       { tatGegenVerstorbenenOderNachlass := true,
         tatGegenNahenAngehoerigen541 := false,
         deliktNurVorsaetzlich := true,
@@ -176,24 +184,29 @@ theorem kv_schwelle_und_enkel_eintrittsrecht :
         groeblichePflichtverletzungElternKind541 := false,
         verstorbenerKonnteNichtEnterben541 := false,
         verziehen := false }
-    let erbfallNach542 : Erbfall :=
+    let euSchwer := { euLeicht with effektiveStrafdrohung := strafrahmenKv kvSchwer }
+    let erbfallMit (s : ErbunwuerdigkeitSachverhalt) : Erbfall :=
       { ehegatte := none,
-        ersteLinie := [.lebend 1, .vorverstorben [.lebend 20, .lebend 21]],
+        ersteLinie := [.lebend 1, stammNachErbunwuerdigkeit 2 [.lebend 20, .lebend 21] s],
         zweiteLinie := leereZweiteLinie,
         dritteLinie := leereDritteLinie,
         vierteLinie := leereVierteLinie,
         lebensgefaehrte := none }
-    let v := gesetzlicheErbfolge erbfallNach542
-    pruefeErbunwuerdigkeit euBasis = .nichtErbunwuerdig ∧
-    pruefeErbunwuerdigkeit { euBasis with effektiveStrafdrohung := strafrahmenKv kvSchwer } = .erbunwuerdig539 ∧
-    (erbquoteVon (.verwandter 1) v).centAnteil nachlassVaterCent = 15000000 ∧
-    (erbquoteVon (.verwandter 20) v).centAnteil nachlassVaterCent = 7500000 ∧
-    (erbquoteVon (.verwandter 21) v).centAnteil nachlassVaterCent = 7500000 := by
+    let vSchwer := gesetzlicheErbfolge (erbfallMit euSchwer)
+    let vLeicht := gesetzlicheErbfolge (erbfallMit euLeicht)
+    pruefeErbunwuerdigkeit euLeicht = .nichtErbunwuerdig ∧
+    pruefeErbunwuerdigkeit euSchwer = .erbunwuerdig539 ∧
+    (erbquoteVon (.verwandter 1) vSchwer).centAnteil nachlassVaterCent = 15000000 ∧
+    (erbquoteVon (.verwandter 2) vSchwer).centAnteil nachlassVaterCent = 0 ∧
+    (erbquoteVon (.verwandter 20) vSchwer).centAnteil nachlassVaterCent = 7500000 ∧
+    (erbquoteVon (.verwandter 21) vSchwer).centAnteil nachlassVaterCent = 7500000 ∧
+    (erbquoteVon (.verwandter 2) vLeicht).centAnteil nachlassVaterCent = 15000000 ∧
+    (erbquoteVon (.verwandter 20) vLeicht).centAnteil nachlassVaterCent = 0 := by
   decide
 
 /-- Teil 4 (Freiwilliger Rücktritt vom Versuch verhindert Erbunwürdigkeit — § 16 StGB &
     OGH RS0133137):
-    **Frage:** Markus plant einen Einbruch mit Waffe (§ 129 Abs 2 Z 2 StGB, von § 166 ausgenommen:
+    **Frage:** Markus plant einen Diebstahl mit Waffe (§ 129 Abs 2 Z 2 StGB, von § 166 ausgenommen:
     6 Monate bis 5 Jahre) beim Vater, gibt die Ausführung aber aus freien Stücken rechtzeitig auf.
     Ist er dennoch erbunwürdig?
     **Antwort:** Nein. Weil der freiwillige Rücktritt (§ 16 StGB) die Versuchsstrafbarkeit aufhebt

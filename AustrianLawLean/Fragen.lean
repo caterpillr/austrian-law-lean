@@ -768,7 +768,9 @@ theorem erbrecht_pflichtteil_grenze_und_eltern (f : ABGB.Erbrecht.Erbfall) :
     wird?
     **Antwort:** Ja. Bei einem **Verzicht** von Kind A (§ 760 Abs 1 ABGB) bleibt Kind B bei `1/6`
     (die Testierfreiheit wächst); wird Kind A hingegen kinderlos **enterbt** (§ 760 Abs 2 ABGB),
-    steigt der Pflichtteil von Kind B auf `1/3`! -/
+    steigt der Pflichtteil von Kind B nach der im Modell gewählten Auslegung (Wegfall innerhalb der
+    1. Linie gemäß dem Verweis auf §§ 733, 734 ABGB) auf `1/3` (bei verhältnismäßiger Erhöhung auch
+    des Ehegatten erhielten beide `1/4`). -/
 theorem erbrecht_verzicht_vs_enterbung :
     let verzicht := [ABGB.Erbrecht.KindPflichtteilsStatus.verzichtOderAusschlagung760Abs1, .berechtigt]
     let enterbt := [ABGB.Erbrecht.KindPflichtteilsStatus.enterbtOhneNachkommen760Abs2, .berechtigt]
@@ -823,19 +825,33 @@ theorem erbrecht_verzeihung_enterbung_vs_erbunwuerdigkeit :
     (§ 539 ABGB), lebt aber beim Tod des Vaters noch. Gehen seine eigenen Kinder (die Enkel) leer aus?
     **Antwort:** Nein. Nach § 542 ABGB treten die Nachkommen der erbunwürdigen Person bei der
     gesetzlichen Erbfolge an deren Stelle, auch wenn sie den Verstorbenen überlebt hat (ebenso beim
-    Pflichtteil nach § 758 Abs 2 ABGB). -/
+    Pflichtteil nach § 758 Abs 2 ABGB): Über `stammNachErbunwuerdigkeit` fällt der lebende
+    erbunwürdige Sohn auf `0`, und seine beiden Kinder erhalten je `1/4` (bei einfacher
+    Körperverletzung ohne Erbunwürdigkeit erbt hingegen er selbst `1/2`). -/
 theorem erbrecht_enkel_bei_erbunwuerdigkeit :
-    let f : ABGB.Erbrecht.Erbfall :=
+    let euBasis : ABGB.Erbunwuerdigkeit.ErbunwuerdigkeitSachverhalt :=
+      { tatGegenVerstorbenenOderNachlass := true, tatGegenNahenAngehoerigen541 := false,
+        deliktNurVorsaetzlich := true, versuch := .strafbarVollendet,
+        effektiveStrafdrohung := .freiheitsstrafeMonate 0 12,
+        vereitelungLetzterWille540 := false, schweresSeelischesLeid541 := false,
+        groeblichePflichtverletzungElternKind541 := false,
+        verstorbenerKonnteNichtEnterben541 := false, verziehen := false }
+    let euSchwer := { euBasis with effektiveStrafdrohung := .freiheitsstrafeMonate 6 60 }
+    let fall (s : ABGB.Erbunwuerdigkeit.ErbunwuerdigkeitSachverhalt) : ABGB.Erbrecht.Erbfall :=
       { ehegatte := none,
-        ersteLinie := [.lebend 1, .vorverstorben [.lebend 20, .lebend 21]],
+        ersteLinie := [.lebend 1, ABGB.Erbunwuerdigkeit.stammNachErbunwuerdigkeit 2 [.lebend 20, .lebend 21] s],
         zweiteLinie := ABGB.Erbrecht.leereZweiteLinie,
         dritteLinie := ABGB.Erbrecht.leereDritteLinie,
         vierteLinie := ABGB.Erbrecht.leereVierteLinie,
         lebensgefaehrte := none }
-    let v := ABGB.Erbrecht.gesetzlicheErbfolge f
-    (ABGB.Erbrecht.erbquoteVon (.verwandter 1) v).gleich ABGB.Erbrecht.Quote.halb ∧
-    (ABGB.Erbrecht.erbquoteVon (.verwandter 20) v).gleich ABGB.Erbrecht.Quote.viertel ∧
-    (ABGB.Erbrecht.erbquoteVon (.verwandter 21) v).gleich ABGB.Erbrecht.Quote.viertel :=
+    let vSchwer := ABGB.Erbrecht.gesetzlicheErbfolge (fall euSchwer)
+    let vLeicht := ABGB.Erbrecht.gesetzlicheErbfolge (fall euBasis)
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 1) vSchwer).gleich ABGB.Erbrecht.Quote.halb ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 2) vSchwer).gleich ABGB.Erbrecht.Quote.null ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 20) vSchwer).gleich ABGB.Erbrecht.Quote.viertel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 21) vSchwer).gleich ABGB.Erbrecht.Quote.viertel ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 2) vLeicht).gleich ABGB.Erbrecht.Quote.halb ∧
+    (ABGB.Erbrecht.erbquoteVon (.verwandter 20) vLeicht).gleich ABGB.Erbrecht.Quote.null :=
   ABGB.Erbunwuerdigkeit.enkel_treten_bei_erbunwuerdigkeit_ein
 
 /-! ## Zuständigkeit von Bund und Ländern -/

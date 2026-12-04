@@ -98,14 +98,17 @@ theorem martin_gesetzliche_erbfolge :
     **Frage:** Martin setzt Klara als Alleinerbin ein und mindert Pauls Pflichtteil wegen 22 Jahren
     beiderseitiger Funkstille bis zum Tod. Ist die Minderung zulässig — und was wäre, wenn sich
     beide ein Jahr vor dem Tod wieder angenähert hätten?
-    **Antwort:** Ja, bei 22 Jahren bis zum Tod und bloßer Passivität ohne Anlassgeben (OGH
-    RS0133874: ≥ 20 Jahre im Regelfall; OGH RS0134105: bloße Passivität ist kein „Meiden“) ist die
-    Minderung zulässig: Pauls Pflichtteil halbiert sich von `1/9` (**40 000 €**) auf `1/18`
-    (**20 000 €**). Hätte das Fehlen des Naheverhältnisses nicht bis zum Tod angedauert, wäre die
-    Minderung nach OGH RS0142811 ausgeschlossen. -/
+    **Antwort:** Ja, sofern die Einzelfallwertung das Fehlen eines familiären Naheverhältnisses
+    bejaht (`naheverhaeltnisFehlteWertung = true`): Die nach OGH RS0133874 im Regelfall
+    erforderliche Mindestdauer von 20 Jahren ist mit 22 Jahren bis zum Tod erreicht, und bloße
+    beiderseitige Passivität ohne Anlassgeben ist nach OGH RS0134105 kein „Meiden“ iSd § 776 Abs 2.
+    Pauls Pflichtteil halbiert sich dann von `1/9` (**40 000 €**) auf `1/18` (**20 000 €**). Hätte
+    das Fehlen des Naheverhältnisses nicht bis zum Tod angedauert, wäre die Minderung nach OGH
+    RS0142811 ausgeschlossen. -/
 theorem paul_pflichtteilsminderung :
     let m : MinderungsLage :=
-      { zuKeinerZeitNaheverhaeltnis := false,
+      { naheverhaeltnisFehlteWertung := true,
+        zuKeinerZeitNaheverhaeltnis := false,
         jahreOhneNaheverhaeltnis := 22,
         ausnahmeKuerzererZeitraum := false,
         bisZumTodAngedauert := true,
@@ -117,6 +120,7 @@ theorem paul_pflichtteilsminderung :
     let ptPaulGemindert := pflichtteilStamm true kinder .gemindert776
     pflichtteilsminderungZulaessig m = true ∧
     pflichtteilsminderungZulaessig { m with bisZumTodAngedauert := false } = false ∧
+    pflichtteilsminderungZulaessig { m with naheverhaeltnisFehlteWertung := false } = false ∧
     ptLena.gleich ⟨1, 9, by omega⟩ ∧
     ptPaulGemindert.gleich ⟨1, 18, by omega⟩ ∧
     ptLena.centAnteil nachlassCent = 4000000 ∧
@@ -126,9 +130,9 @@ theorem paul_pflichtteilsminderung :
 /-- Teil 3 (Testierfähigkeit der 16-jährigen Lena, §§ 566, 569 ABGB):
     **Frage:** Kann die 16-jährige Lena über ihr Erbe von 80 000 Euro ein eigenhändiges Testament
     schreiben?
-    **Antwort:** Nein. Als mündige Minderjährige (14–17 Jahre) kann Lena nach § 569 ABGB außerhalb
-    eines Notfalls (§ 584) nur **mündlich vor einem Notar** (oder Gericht) testieren — ein
-    eigenhändiges Privattestament ist unwirksam. -/
+    **Antwort:** Nein. Als mündige Minderjährige (14–17 Jahre) kann Lena nach § 569 ABGB (in der
+    Fassung ab 1. August 2026, `NOR40279765`) außerhalb eines Notfalls (§ 584) nur **mündlich vor
+    einem Notar** testieren — ein eigenhändiges Privattestament ist unwirksam. -/
 theorem lena_16_testierfaehigkeit :
     ABGB.Testierfaehigkeit.Testament.wirksam ⟨16, true, .eigenhaendig, false, false⟩ = false ∧
     ABGB.Testierfaehigkeit.Testament.wirksam ⟨16, true, .muendlichNotar, true, false⟩ = true := by
