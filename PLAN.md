@@ -366,7 +366,7 @@ nur Neues anlegen.
   (§ 1489). EKHG: Gefährdungshaftung (§§ 1, 5), Ausschluss bei unabwendbarem Ereignis (§ 9),
   Mitverschulden (§ 7), Haftungshöchstbeträge (§ 15). *Lieferung:* Fall 4.3 „Der Hund und das Fahrrad“
   oder ähnlich (Gruppe 4).
-- **AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):** Vorsorgevollmacht (§§ 260 ff),
+- ~~**AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):**~~ Erledigt (`ABGB/Erwachsenenschutz.lean`, `ABGB/ErwachsenenschutzBehandlung.lean`, `Faelle/Vorsorge.lean`, `Fragen/Erwachsenenschutz.lean`, `PatVG/Patientenverfuegung.lean`). Offen: Nicht modelliert: Erwachsenenvertreter-Verfügung (§ 244), Gerichtsverfahren, Berichts- und Rechnungslegung (§ 259), Entschädigung (§ 276), Kuratel (§§ 277 ff), Vertretung vor Gericht bei gewählter Vertretung (§ 265), Registrierung im ÖZVV im Einzelnen (ErwSchVG), Ersetzung der Zustimmung durch das Gericht (§ 254 Abs 2), Übergangsrecht § 1503 Abs 27, PatVG §§ 12 bis 14d (Behandlungssituation, Register, ELGA). *Ursprünglicher Plan:* Vorsorgevollmacht (§§ 260 ff),
   gewählte, gesetzliche und gerichtliche Erwachsenenvertretung (§§ 264 ff, 268 ff, 271 ff),
   Entscheidungsfähigkeit (§ 24), Wirkungsbereich und Dauer (§ 246, Erneuerung), medizinische Behandlung
   (§§ 252 ff), Registrierung im ÖZVV. PatVG: verbindliche und andere Patientenverfügung (§§ 4 ff,
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

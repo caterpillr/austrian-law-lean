@@ -1,0 +1,157 @@
+import AustrianLawLean.ABGB.Erwachsenenschutz
+import AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
+import AustrianLawLean.PatVG.Patientenverfuegung
+
+/-!
+# Fall 1.6: Vorsorgevollmacht, Patientenverfügung und die Demenz des Vaters
+
+## Sachverhalt
+
+Anton ist 81 und leidet an fortgeschrittener Demenz. Im Mai 2019 hat er zwei Dinge geregelt: Vor einem
+Rechtsanwalt errichtete er höchstpersönlich und schriftlich eine Vorsorgevollmacht für seine Tochter
+Berta (Vermögen und medizinische Behandlung), nach persönlicher Belehrung, die in der Urkunde
+dokumentiert ist. Vor einem Notar errichtete er, nach umfassender Aufklärung durch seine Hausärztin, eine
+Patientenverfügung, in der er künstliche Beatmung konkret ablehnt und zutreffend begründet, warum. Es ist
+Dezember 2026, das sind 91 Monate seit der Errichtung; erneuert hat er die Verfügung nie.
+
+Die Anwältin hat den Vorsorgefall noch nicht ins Zentrale Vertretungsverzeichnis eintragen lassen. Darf
+Berta schon handeln? Anton kauft beim Hausierer ein teures Zeitschriftenabo und beim Bäcker drei Semmeln;
+was gilt? Anton bekommt eine Lungenentzündung, und die Ärzte erwägen die künstliche Beatmung: Berta
+würde zustimmen. Gilt die Verfügung noch, wenn er vor neun Jahren (110 Monate) errichtet hätte, und
+macht es einen Unterschied, ob er sie zu einem Zeitpunkt, als er noch entscheidungsfähig war, hätte
+erneuern können? Später soll der Blinddarm raus; Anton sagt, er wolle nicht. Und: Antons Bruder Karl
+hat gar nichts geregelt; sein Neffe Nils möchte ihn vertreten. Wie lange?
+
+## Was der Fall zeigt
+
+Drei Module wirken zusammen: Vertretungsarten, Beginn und Ende (`ABGB.Erwachsenenschutz`), Zustimmung
+zur Behandlung (`ABGB.ErwachsenenschutzBehandlung`) und Patientenverfügung (`PatVG.Patientenverfuegung`).
+
+* **Eintragung entscheidet:** Die Vorsorgevollmacht ist erst mit der Eintragung des Vorsorgefalls
+  wirksam (§ 245 Abs 1 ABGB). Bis dahin ist Antons Handeln ohne wirksamen Vertreter zur Gänze
+  unwirksam, außer beim Alltagsgeschäft, das mit der Erfüllung rückwirkend wirksam wird
+  (`vorsorgevollmacht_und_alltag`). Nach der Eintragung ist das Zeitschriftenabo schwebend, bis Berta
+  genehmigt.
+* **Die verbindliche Verfügung geht Berta vor:** Nach 91 Monaten ist die vollständige Verfügung noch
+  verbindlich (Frist 96 Monate, § 7 Abs 1 PatVG); die Beatmung unterbleibt, auch wenn Berta zustimmen
+  würde (§ 253 Abs 4 ABGB) (`beatmung_unterbleibt`).
+* **Nach neun Jahren, aber nicht entscheidungsfähig:** Die Verbindlichkeit besteht fort, solange Anton
+  mangels Entscheidungsfähigkeit nicht erneuern kann (§ 7 Abs 5 PatVG). Hätte er erneuern können, wäre
+  die Verfügung nach 110 Monaten nur noch beachtlich (§ 8 PatVG); dann entscheidet Berta
+  (`verfuegung_nach_neun_jahren`).
+* **Ablehnung und Notfall:** Lehnt Anton die Operation ab, braucht Berta die Genehmigung des Gerichts
+  (§ 254 Abs 1); droht mit der Verzögerung Lebensgefahr, ist weder ihre Zustimmung noch die des Gerichts
+  nötig (§ 253 Abs 3, § 254 Abs 3) (`blinddarm`).
+* **Ohne Vorsorge:** Für Karl ist der Neffe als nächster Angehöriger (§ 268 Abs 2) gesetzlicher
+  Erwachsenenvertreter, wenn Karl keinen Vertreter hat, nicht mehr wählen kann und nicht widersprochen
+  hat; die gesetzliche Vertretung entsteht mit der Eintragung und endet nach drei Jahren, sofern sie nicht
+  erneut eingetragen wird (§ 246 Abs 1 Z 5), die gerichtliche erst nach fünf (`karl_ohne_vorsorge`).
+
+## Verwendete Normen
+
+RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
+ABGB § 242 (`NOR40193048`), § 245 (`NOR40193051`), § 246 (`NOR40269688`), § 252 (`NOR40193058`), § 253
+(`NOR40193059`), § 254 (`NOR40193060`), § 257 (`NOR40193063`), § 262 (`NOR40193068`), § 268
+(`NOR40193023`), § 271 (`NOR40193026`), § 865 (`NOR40193077`); PatVG § 4 (`NOR40077276`), § 5
+(`NOR40205086`), § 6 (`NOR40211861`), § 7 (`NOR40211862`), § 8 (`NOR40211863`), § 10 (`NOR40077282`).
+
+## Nicht modelliert
+
+* Ob Anton entscheidungsfähig ist (hier angenommen: nein), ob die Verfügung die Lungenentzündung und die
+  Beatmung konkret erfasst und die Folgen zutreffend einschätzt (angenommen), ob es Hinweise auf ihre
+  Unwirksamkeit gibt (angenommen: nein).
+* Das Verfahren der Eintragung, die Erwachsenenvertreter-Verfügung, Gerichtsverfahren, Pflichten des
+  Vertreters, Entschädigung. Die Abfolge nach dem Notfall (§ 253 Abs 3 Satz 2) nur als Pflicht.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Faelle.Vorsorge
+
+open ABGB.Erwachsenenschutz ABGB.ErwachsenenschutzBehandlung PatVG.Patientenverfuegung
+
+/-- Die Form der Vorsorgevollmacht: höchstpersönlich, schriftlich, vor einem Rechtsanwalt,
+    belehrt und dokumentiert (§ 262). -/
+def vollmachtForm : Form :=
+  { hoechstpersoenlich := true, schriftlich := true, vorBerufsperson := true, belehrt := true,
+    belehrungDokumentiert := true }
+
+/-- Antons Patientenverfügung: vor dem Notar, mit Aufklärung, konkret, Folgen eingeschätzt. -/
+def antonsVerfuegung : Verfuegung := vollstaendig
+
+/-- Berta ist für Vermögen und medizinische Behandlung vertretungsbefugt. -/
+def bertaBereiche : List Bereich := [.vermoegen, .medizin]
+
+/-- Teil 1: Die Form ist gewahrt. Solange der Vorsorgefall nicht eingetragen ist, ist die Vollmacht nicht
+    wirksam; Antons Zeitschriftenabo (kein Alltagsgeschäft) ist ohne wirksamen Vertreter unwirksam, die
+    drei Semmeln werden mit der Bezahlung rückwirkend wirksam (§ 242 Abs 3). Nach der Eintragung ist
+    das Abo schwebend, bis Berta genehmigt, und dann wirksam. -/
+theorem vorsorgevollmacht_und_alltag :
+    vollmachtForm.erfuellt = true ∧
+    entstanden .vorsorgevollmacht false false = false ∧
+    ({ entscheidungsfaehig := false } : Handeln).wirkung = .unwirksam ∧
+    ({ entscheidungsfaehig := false, alltagsgeschaeft := true } : Handeln).wirkung
+      = .wirksamErstMitErfuellung ∧
+    ({ entscheidungsfaehig := false, alltagsgeschaeft := true, erfuellt := true } : Handeln).wirkung
+      = .wirksam ∧
+    entstanden .vorsorgevollmacht true false = true ∧
+    ({ entscheidungsfaehig := false, vertretungsbefugt := true } : Handeln).wirkung
+      = .schwebendBisGenehmigung ∧
+    ({ entscheidungsfaehig := false, vertretungsbefugt := true, vertreterGenehmigt := true } :
+      Handeln).wirkung = .wirksam := by
+  decide
+
+/-- Teil 2: Nach 91 Monaten ist die Verfügung verbindlich; die Beatmung unterbleibt, obwohl die
+    zustimmungsbefugte Berta zustimmen würde. -/
+theorem beatmung_unterbleibt :
+    status antonsVerfuegung 91 = .verbindlich ∧
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
+       verbindlichAbgelehnt := verbindlicheAblehnung (status antonsVerfuegung 91) } : Behandlung).zustimmung
+      = .unterbleibt := by
+  decide
+
+/-- Teil 3: Nach 110 Monaten wäre die Verfügung bei einem Patienten, der noch hätte erneuern können, nur
+    noch beachtlich und bindet Berta nicht; dann ist ihre Zustimmung maßgeblich. Kann Anton wegen seiner
+    Demenz nicht erneuern, bleibt sie verbindlich (§ 7 Abs 5 PatVG). -/
+theorem verfuegung_nach_neun_jahren :
+    status antonsVerfuegung 110 = .beachtlich ∧
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
+       verbindlichAbgelehnt := verbindlicheAblehnung (status antonsVerfuegung 110) } : Behandlung).zustimmung
+      = .vertreter ∧
+    status { antonsVerfuegung with kannNichtErneuern := true } 110 = .verbindlich ∧
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
+       verbindlichAbgelehnt :=
+         verbindlicheAblehnung (status { antonsVerfuegung with kannNichtErneuern := true } 110) } :
+        Behandlung).zustimmung = .unterbleibt := by
+  decide
+
+/-- Teil 4: Blinddarm. Ohne Ablehnung stimmt Berta zu. Lehnt Anton ab, braucht sie die Genehmigung des
+    Gerichts. Droht mit der Verzögerung Lebensgefahr, ist nichts davon nötig. -/
+theorem blinddarm :
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche } : Behandlung).zustimmung
+      = .vertreter ∧
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche, lehntAb := true } :
+      Behandlung).zustimmung = .vertreterMitGericht ∧
+    ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche, lehntAb := true,
+       notfall := true } : Behandlung).zustimmung = .keineZustimmungNoetigNotfall ∧
+    nachNotfall true = .beginnenUndZustimmungEinholen := by
+  decide
+
+/-- Karl: volljährig, beeinträchtigt, ohne Vertreter, kann nicht mehr wählen, Neffe Nils ist nächster
+    Angehöriger, kein Widerspruch. -/
+def karl : Lage := { naechsterAngehoeriger := true }
+
+/-- Teil 5: Für Karl kommt die gesetzliche Erwachsenenvertretung durch Nils in Betracht. Sie entsteht
+    mit der Eintragung, nicht schon mit der Absprache; nach 36 Monaten endet sie ohne erneute Eintragung,
+    die gerichtliche (die einträte, wenn Karl vorab widersprochen hätte) erst nach 60 Monaten. Mit
+    Widerspruch endet die gesetzliche früher. -/
+theorem karl_ohne_vorsorge :
+    welcheArt karl = some .gesetzlich ∧
+    entstanden .gesetzlich false false = false ∧ entstanden .gesetzlich true false = true ∧
+    abgelaufen .gesetzlich 35 = false ∧ abgelaufen .gesetzlich 36 = true ∧
+    welcheArt { karl with widerspruchRegistriert := true } = some .gerichtlich ∧
+    abgelaufen .gerichtlich 36 = false ∧ abgelaufen .gerichtlich 60 = true ∧
+    beendetDurch .gesetzlich .widerspruchEingetragen = true := by
+  decide
+
+end AustrianLawLean.Faelle.Vorsorge

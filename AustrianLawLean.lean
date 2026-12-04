@@ -235,3 +235,8 @@ import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.EKHG.Haftung
 import AustrianLawLean.Faelle.HundUndFahrrad
 import AustrianLawLean.Fragen.Schadenersatz
+import AustrianLawLean.ABGB.Erwachsenenschutz
+import AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
+import AustrianLawLean.Faelle.Vorsorge
+import AustrianLawLean.Fragen.Erwachsenenschutz
+import AustrianLawLean.PatVG.Patientenverfuegung
