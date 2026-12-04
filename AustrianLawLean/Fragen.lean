@@ -616,10 +616,12 @@ theorem stgb_fahrlaessige_kv_14_tage :
 /-- **Frage:** Jemand zerstört vorsätzlich das künstliche Bein einer anderen Person (ohne weitere
     Begleitverletzung). Ist das Körperverletzung oder Sachbeschädigung?
     **Antwort:** Das hängt davon ab, ob die Prothese fest implantiert oder abnehmbar ist (OGH
-    RS0092466): Eine *fest implantierte* Prothese ist Teil des Körpers — niemals Sachbeschädigung,
-    sondern Körperverletzung (§§ 83 ff StGB). Eine *abnehmbare* Prothese ist hingegen eine fremde
-    Sache — bei 20 000 € Wert liegt schwere Sachbeschädigung (§ 126 Abs 1 Z 7 StGB: bis 2 Jahre,
-    doppelt so streng wie eine einfache Körperverletzung nach § 83 Abs 1) vor. -/
+    RS0092466 für einen implantierten Knochenspan; nach Analogie bzw. hL auf Implantate und im
+    Umkehrschluss auf abnehmbare Exoprothesen übertragen): Eine *fest implantierte* Prothese zählt
+    als Teil des Körpers — niemals Sachbeschädigung, sondern Körperverletzung (§§ 83 ff StGB). Eine
+    *abnehmbare* Prothese ist hingegen eine fremde Sache — bei 20 000 € Wert liegt schwere
+    Sachbeschädigung (§ 126 Abs 1 Z 7 StGB: bis 2 Jahre, doppelt so streng wie eine einfache
+    Körperverletzung nach § 83 Abs 1) vor. -/
 theorem stgb_prothese_implantat_vs_abnehmbar :
     let impl : Faelle.Prothese.ProtheseFall :=
       { Faelle.Prothese.basisAbnehmbar with
@@ -638,21 +640,23 @@ theorem stgb_prothese_implantat_vs_abnehmbar :
     abnehmbare 20 000-€-Prothese ist, und verletzt das Opfer körperlich nicht. Ist das
     Sachbeschädigung oder Körperverletzung — und muss er die Prothese trotzdem bezahlen?
     **Antwort:** Keine Sachbeschädigung (kein Vorsatz auf eine Sache, und fahrlässige
-    Sachbeschädigung ist nach § 7 Abs 1 StGB straflos), aber **strafbarer Versuch der
-    Körperverletzung** (§§ 15, 83 Abs 1 StGB: bis 1 Jahr, bloß relativ untauglicher Versuch nach
-    OGH RS0115363 und RS0098852) — und zivilrechtlich schuldet er dennoch den vollen Ersatz von
-    20 000 € (§§ 1295, 1323 ABGB), aber kein Schmerzengeld (§ 1325 ABGB). -/
+    Sachbeschädigung ist nach § 7 Abs 1 StGB straflos). Ein strafbarer **Versuch der
+    Körperverletzung** (§§ 15, 83 Abs 1 StGB: bis 1 Jahr) liegt vor, sofern der Angriff im Einzelfall
+    nach dem Maßstab von OGH RS0115363 und RS0098852 (ex ante in Kenntnis der Prothese) bloß relativ
+    untauglich war (etwa wegen Stumpf- oder Sturzrisikos); bei absoluter Untauglichkeit (§ 15 Abs 3)
+    entfällt auch der Versuch. Zivilrechtlich schuldet er in jedem Fall die vollen 20 000 €
+    (§§ 1295, 1323 ABGB), aber kein Schmerzengeld (§ 1325 ABGB). -/
 theorem stgb_prothese_unwissenheits_paradoxon :
-    let fall := { Faelle.Prothese.basisAbnehmbar with schuld := .gezieltAufBeinOhneKenntnis }
+    let fall := { Faelle.Prothese.basisAbnehmbar with
+      schuld := .gezieltAufBeinOhneKenntnis, versuchAbsolutUntauglich := false }
     (Faelle.Prothese.pruefeStrafrecht fall).sachbeschaedigung = .keinTatbestandKeinVorsatz ∧
     (Faelle.Prothese.pruefeStrafrecht fall).koerperverletzung =
       .versuch83 (.freiheitsstrafeMonate 0 12) ∧
+    (Faelle.Prothese.pruefeStrafrecht { fall with versuchAbsolutUntauglich := true }).koerperverletzung =
+      .straflosAbsolutUntauglicherVersuch ∧
     (Faelle.Prothese.pruefeZivilrecht fall).gesamtErsatzCent = 2000000 ∧
-    (Faelle.Prothese.pruefeZivilrecht fall).schmerzengeldZulaessig = false :=
-  ⟨Faelle.Prothese.unwissenheits_paradoxon.1,
-   Faelle.Prothese.unwissenheits_paradoxon.2.1,
-   Faelle.Prothese.unwissenheits_paradoxon.2.2.2.2.1,
-   Faelle.Prothese.unwissenheits_paradoxon.2.2.2.2.2⟩
+    (Faelle.Prothese.pruefeZivilrecht fall).schmerzengeldZulaessig = false := by
+  decide
 
 /-! ## Verbraucherkauf, Fernabsatz und Gewährleistung -/
 

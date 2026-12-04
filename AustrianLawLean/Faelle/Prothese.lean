@@ -10,14 +10,14 @@ Eine Person beschädigt oder zerstört das künstliche Bein (Prothese) einer and
 ersten Blick klingt die Frage simpel — **Körperverletzung oder Sachbeschädigung?** —, aber sie
 verzweigt in einen ganzen Entscheidungsbaum durch das österreichische Straf- und Schadenersatzrecht:
 
-1. **Art der Prothese:** Ist sie **fest in den Körper implantiert** (z. B. Knie- oder Hüft-Endoprothese,
-   Knochennagel) oder **abnehmbar** (Exoprothese)?
+1. **Art der Prothese:** Ist sie **fest in den Körper implantiert** (z. B. ein eingesetzter
+   Knochenspan oder analog eine Knie- oder Hüft-Endoprothese) oder **abnehmbar** (Exoprothese)?
 2. **Kenntnis und Vorsatz des Täters:** Hat er von der Prothese gewusst und sie **gezielt**
    zerstört? Wollte er das Opfer am Bein verletzen, **ohne zu wissen**, dass es eine abnehmbare
    Prothese ist? Ging die Prothese im **Streit oder Gerangel** zu Bruch (mit oder ohne
    Eventualvorsatz auf die Prothese)? Oder war es ein **rein fahrlässiger Unfall**?
 3. **Folgen:** Blieb das Opfer körperlich unverletzt, kam es zu einer **Begleitverletzung** (etwa
-   durch Sturz oder am Stumpf) oder gar zu einer **schweren Dauerfolge**?
+   durch Sturz oder am Stumpf — leicht oder grob fahrlässig) oder gar zu einer **schweren Dauerfolge**?
 4. **Strafrecht vs. Zivilrecht:** Welche Paragraphen des StGB greifen (samt Versuch § 15 und
    echter Konkurrenz § 28), und was gilt daneben für den **Schadenersatz** nach ABGB (Ersatz der
    Prothese, Heilungskosten, vermehrte Bedürfnisse, Schmerzengeld)?
@@ -25,24 +25,31 @@ verzweigt in einen ganzen Entscheidungsbaum durch das österreichische Straf- un
 ## Was der Fall zeigt
 
 Der Fall führt quer durch das Strafgesetzbuch (§§ 5, 6, 7, 15, 17, 28, 57, 83, 84, 85, 88, 125,
-126 StGB), das Schadenersatzrecht des ABGB (§§ 1295, 1323, 1325 ABGB) und vier zentrale
+126 StGB), das Schadenersatzrecht des ABGB (§§ 1295, 1323, 1325 ABGB) und fünf zentrale
 Rechtssätze des Obersten Gerichtshofs (RS0092466, RS0115363, RS0098852, RS0093212, RS0031108).
 Dabei deckt das Modell mehrere juristische Überraschungen auf:
 
-* **Fest implantiert = Körperteil, abnehmbar = fremde Sache (OGH RS0092466):** Ein Implantat fällt
-  nicht unter den Sachbegriff des § 125 StGB, sondern ist Teil des Körpers (§§ 83 ff StGB). Eine
-  abnehmbare Prothese ist umgekehrt eine fremde bewegliche Sache (§§ 125, 126 StGB).
+* **Fest implantiert = Körperteil, abnehmbar = fremde Sache (Analogie bzw. Umkehrschluss zu OGH
+  RS0092466):** Unmittelbar hat der OGH in RS0092466 für einen implantierten *Knochenspan*
+  entschieden, dass dieser „keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers
+  des Verletzten“ ist. Nach hL und vertretbarer Analogie gilt dieselbe Trennung auch für künstliche
+  Implantate (z. B. Endoprothesen) als Körperteil (§§ 83 ff StGB) gegenüber abnehmbaren
+  Exoprothesen als fremden beweglichen Sachen (§§ 125, 126 StGB).
 * **Das Unwissenheits-Paradoxon (`unwissenheits_paradoxon`):** Schlägt ein Angreifer gezielt auf
   das Bein, ohne zu wissen, dass es eine abnehmbare 20 000-€-Prothese ist, und verletzt das Opfer
   körperlich nicht, macht er sich **nicht wegen Sachbeschädigung** strafbar (kein Vorsatz auf eine
-  Sache, und fahrlässige Sachbeschädigung ist nach § 7 Abs 1 StGB straflos!), wohl aber wegen
-  **versuchter Körperverletzung** (§§ 15, 83 Abs 1 StGB, bloß relativ untauglicher Versuch nach
-  OGH RS0115363 und RS0098852) — und muss zivilrechtlich dennoch die vollen 20 000 € ersetzen!
+  Sache, und fahrlässige Sachbeschädigung ist nach § 7 Abs 1 StGB straflos!). Ob ein strafbarer
+  **Körperverletzungsversuch** (§§ 15, 83 Abs 1 StGB) vorliegt, hängt nach dem Maßstab von OGH
+  RS0115363 und RS0098852 davon ab, ob die Vollendung bei ex-ante-Betrachtung (in Kenntnis der
+  Prothese) geradezu denkunmöglich war (`versuchAbsolutUntauglich` als Parameter): Hält man einen
+  Schlag gegen die Person trotz abnehmbarer Prothese (etwa wegen Stumpf- oder Sturzrisiko) für bloß
+  *relativ* untauglich, greift §§ 15, 83 Abs 1 StGB — und zivilrechtlich schuldet der Täter in jedem
+  Fall die vollen 20 000 €!
 * **Teure Prothese strenger bedroht als einfache Körperverletzung (`abnehmbar_gezielt_teure_prothese`):**
   Die gezielte Zerstörung einer abnehmbaren Prothese über 5 000 € ist schwere Sachbeschädigung
   (§ 126 Abs 1 Z 7 StGB: bis **2 Jahre**) — doppelt so hoch wie die einfache vorsätzliche
   Körperverletzung (§ 83 Abs 1 StGB: bis **1 Jahr**).
-* **Strafrechtlich straflos, zivilrechtlich voll haftbar (`fahrlassiger_unfall_strafrecht_vs_zivilrecht`):**
+* **Strafrechtlich straflos, zivilrechtlich voll haftbar (`fahrlaessiger_unfall_strafrecht_vs_zivilrecht`):**
   Wer eine abnehmbare Prothese leicht fahrlässig zerstört, ohne den Träger zu verletzen, begeht
   überhaupt keine Straftat (§ 7 Abs 1 StGB), haftet aber zivilrechtlich auf vollen Wertersatz
   (§§ 1295 Abs 1, 1323 ABGB) — ohne Schmerzengeld (§ 1325 ABGB).
@@ -93,13 +100,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0092466** (`12Os106/88`, 6. Oktober 1988, `SSt 59/73`, Normen: `StGB §83; StGB §84 Abs1;
   StGB §125`): „Ein (hier zwecks Stabilisierung des Nasenrückens vor längerer Zeit) implantierter
   Knochenspan ist keine unter den Sachbegriff fallende Prothese, sondern Teil des Körpers des
-  Verletzten.“ (Umkehrschluss: eine nicht fest implantierte, abnehmbare Prothese fällt unter den
-  Sachbegriff des § 125 StGB.)
+  Verletzten.“ — **Abgrenzung (Analogie / Lehre):** Der Rechtssatz betrifft unmittelbar einen
+  implantierten Knochenspan; die Übertragung auf künstliche Implantate (Endoprothese, Knochennagel)
+  und der Umkehrschluss für abnehmbare Exoprothesen als fremde Sachen nach § 125 StGB folgen als
+  Analogie bzw. herrschende Lehre.
 * **OGH RS0115363** (`ECLI:AT:OGH0002:2001:RS0115363`) und **OGH RS0098852**
-  (`ECLI:AT:OGH0002:1982:RS0098852`, Norm: `StGB §15 Abs3`): Die Versuchstauglichkeit ist nach
-  generalisierender ex-ante-Betrachtung am Tatplan zu prüfen; scheitert die Tatvollendung nur an
-  zufälligen Umständen des konkreten Einzelfalls (hier: dass das getroffene Bein eine Prothese ist),
-  liegt ein bloß *relativ* untauglicher — und damit strafbarer — Versuch vor.
+  (`ECLI:AT:OGH0002:1982:RS0098852`, Norm: `StGB §15 Abs3`): Beide Rechtssätze legen den **Maßstab**
+  für § 15 Abs 3 StGB fest: Die Versuchstauglichkeit ist generalisierend ex ante anhand des
+  Tatplans zu beurteilen — nach RS0098852 aus Sicht eines durchschnittskundigen Dritten, der den
+  Tatplan **und** die objektiven Umstände des Tatobjekts kennt (also auch, dass das Bein eine
+  Prothese ist). Ob die Vollendung danach „geradezu denkunmöglich“ (absolut untauglich, straflos)
+  oder an sich möglich (bloß relativ untauglich, strafbar — etwa weil der Schlag gegen die Person
+  weiterhin Stumpf- oder Sturzverletzungen auslösen kann) ist, ist eine Wertung des Einzelfalls
+  und im Modell daher ausdrücklich als Parameter `versuchAbsolutUntauglich` geführt.
 * **OGH RS0093212** (`ECLI:AT:OGH0002:1978:RS0093212`, Norm: `StGB §125`): Die Sachbeschädigung
   verlangt nur den bedingten Vorsatz (Eventualvorsatz) nach § 5 Abs 1 StGB.
 * **OGH RS0031108** (`2Ob257/64` bis `7Ob170/25p`, zuletzt 15. April 2026, Norm: `ABGB §1325`):
@@ -132,12 +145,15 @@ open StGB.AllgemeinerTeil StGB.Delikte
 
 /-! ## Entscheidungsbaum: Sachverhaltsmodell -/
 
-/-- Abgrenzung des Tatobjekts nach OGH RS0092466 (`12Os106/88`): fest in den Körper eingegliedertes
-    Implantat (= Körperteil) vs. abnehmbare Exoprothese (= fremde bewegliche Sache). -/
+/-- Abgrenzung des Tatobjekts (unmittelbar für einen implantierten Knochenspan in OGH RS0092466,
+    `12Os106/88`; für künstliche Implantate bzw. abnehmbare Exoprothesen als Analogie / herrschende
+    Lehre auf Basis dieses Rechtssatzes). -/
 inductive ProthesenArt where
-  /-- Fest implantiert (z. B. Endoprothese, Knochennagel): Teil des Körpers, keine Sache (RS0092466). -/
+  /-- Fest in den Körper eingegliedertes Implantat (Knochenspan unmittelbar nach OGH RS0092466;
+      künstliche Endoprothese oder Knochennagel als Analogie / hL): Körperteil, keine Sache. -/
   | festImplantiert
-  /-- Abnehmbare Prothese (Exoprothese): fremde bewegliche Sache iSd § 125 StGB (RS0092466). -/
+  /-- Abnehmbare Prothese (Exoprothese; Umkehrschluss zu OGH RS0092466 / hL): fremde bewegliche
+      Sache iSd § 125 StGB. -/
   | abnehmbar
   deriving DecidableEq, Repr
 
@@ -159,11 +175,16 @@ inductive SchuldRichtung where
   | fahrlaessigGrob
   deriving DecidableEq, Repr
 
-/-- Vollständiger Sachverhalt eines Prothesenfalls (Straf- und Zivilrecht). -/
+/-- Vollständiger Sachverhalt eines Prothesenfalls (Straf- und Zivilrecht). Unbestimmte
+    Wertungsfragen (absolute Versuchsuntauglichkeit nach § 15 Abs 3 StGB, grobe Fahrlässigkeit
+    einer Begleitverletzung nach § 6 Abs 3 StGB, angemessenes Schmerzengeld nach § 1325 ABGB)
+    werden ausdrücklich als Parameter geführt. -/
 structure ProtheseFall where
   art : ProthesenArt
   schuld : SchuldRichtung
-  /-- Schaden an der Prothese in Cent (relevant für §§ 125, 126 Abs 1 Z 7 StGB und §§ 1295, 1323 ABGB). -/
+  /-- Schaden an der Prothese in Cent (relevant für §§ 125, 126 Abs 1 Z 7 StGB und §§ 1295, 1323
+      ABGB; bei fest implantierten Prothesen sind die Implantatkosten hier erfasst und nicht
+      zusätzlich noch einmal in `heilungskostenCent` einzurechnen). -/
   protheseWertCent : Nat
   /-- Ist tatsächlich eine Körperverletzung oder Gesundheitsschädigung eingetreten (bei Implantat
       durch dessen Zerstörung, bei abnehmbarer Prothese etwa am Stumpf oder durch Sturz)? -/
@@ -176,9 +197,19 @@ structure ProtheseFall where
   /-- Schwere Dauerfolge im Sinn des § 85 Abs 1 StGB (z. B. dauerhafte Gehunfähigkeit / Siechtum). -/
   schwereDauerfolge : Bool
   /-- War eine eingetretene Körperverletzung vom Verletzungsvorsatz (§ 5 Abs 1) umfasst?
-      (Bei `false` ist eine Begleitverletzung, z. B. durch unerwarteten Sturz, fahrlässig nach § 88.) -/
+      (Bei `false` ist eine Begleitverletzung, z. B. durch Sturz, fahrlässig nach § 88.) -/
   begleitverletzungVorsatz : Bool
-  /-- Heilungskosten in Cent (§ 1325 ABGB). -/
+  /-- War eine fahrlässige Begleitverletzung (z. B. Sturz nach gezieltem Zerstören einer getragenen
+      Prothese) *grob* fahrlässig im Sinn des § 6 Abs 3 StGB? Bei `true` entfällt § 88 Abs 2. -/
+  begleitverletzungGrobFahrlaessig : Bool
+  /-- Einzelfallwertung nach § 15 Abs 3 StGB am Maßstab von OGH RS0115363 und RS0098852: War die
+      Vollendung einer Körperverletzung bei ex-ante-Betrachtung in Kenntnis der Prothese geradezu
+      denkunmöglich (`true` → absolut untauglich, straflos) oder an sich möglich (`false` → bloß
+      relativ untauglich, strafbar, etwa wegen Stumpf- oder Sturzrisikos)? -/
+  versuchAbsolutUntauglich : Bool
+  /-- Übrige Heilungskosten in Cent (§ 1325 ABGB, z. B. Operation, Spital, Reha — bei Implantaten
+      ohne den bereits in `protheseWertCent` enthaltenen Implantatersatz, um Doppelzählung zu
+      vermeiden). -/
   heilungskostenCent : Nat
   /-- Entgangener Verdienst in Cent (§ 1325 ABGB). -/
   verdienstentgangCent : Nat
@@ -191,10 +222,10 @@ structure ProtheseFall where
 /-! ## Strafrechtliche Prüfung (§§ 5, 6, 7, 15, 28, 83, 84, 85, 88, 125, 126 StGB) -/
 
 /-- Ehrliches Ergebnis der Sachbeschädigungsprüfung (§§ 125, 126 StGB): unterscheidet ausdrücklich
-    zwischen fehlendem Sachobjekt (OGH RS0092466), fehlendem Vorsatz (§ 7 Abs 1 StGB) und den
-    Strafdrohungen der §§ 125 und 126 StGB. -/
+    zwischen fehlendem Sachobjekt (OGH RS0092466 / Analogie), fehlendem Vorsatz (§ 7 Abs 1 StGB)
+    und den Strafdrohungen der §§ 125 und 126 StGB. -/
 inductive SachbeschaedigungBefund where
-  /-- Implantat ist Körperteil, keine fremde Sache (OGH RS0092466). -/
+  /-- Implantat ist Körperteil, keine fremde Sache (OGH RS0092466 / Analogie). -/
   | keinTatbestandKeinSachobjekt
   /-- Kein Vorsatz auf Beschädigung einer Sache (§ 5 Abs 1, § 7 Abs 1 StGB: fahrlässige
       Sachbeschädigung ist nicht strafbar). -/
@@ -224,8 +255,8 @@ def hatKoerperverletzungsvorsatz (f : ProtheseFall) : Bool :=
   | .fahrlaessigLeicht => false
   | .fahrlaessigGrob => false
 
-/-- Prüfung der Sachbeschädigung (§§ 125, 126 StGB iVm § 5 Abs 1, § 7 Abs 1 StGB, OGH RS0092466 und
-    OGH RS0093212). -/
+/-- Prüfung der Sachbeschädigung (§§ 125, 126 StGB iVm § 5 Abs 1, § 7 Abs 1 StGB, OGH RS0092466 /
+    Analogie und OGH RS0093212). -/
 def pruefeSachbeschaedigung (f : ProtheseFall) : SachbeschaedigungBefund :=
   match f.art with
   | .festImplantiert => .keinTatbestandKeinSachobjekt
@@ -249,8 +280,10 @@ def rahmenSachbeschaedigung : SachbeschaedigungBefund → Strafdrohung
 inductive KoerperverletzungBefund where
   /-- Kein Körperverletzungstatbestand (weder Verletzung noch vorsätzlicher Verletzungsversuch). -/
   | keinTatbestand
+  /-- § 15 Abs 3 StGB: absolut untauglicher Versuch der Körperverletzung → straflos. -/
+  | straflosAbsolutUntauglicherVersuch
   /-- §§ 15, 83 Abs 1 StGB: strafbarer (bloß relativ untauglicher) Versuch der Körperverletzung
-      (OGH RS0115363, RS0098852). -/
+      (Maßstab: OGH RS0115363, RS0098852). -/
   | versuch83 (rahmen : Strafdrohung)
   /-- § 88 Abs 2 Z 2 StGB: leichte Fahrlässigkeit mit ≤ 14 Tagen Heilungsdauer (nicht schwer) →
       Strafausschließungsgrund. -/
@@ -278,10 +311,14 @@ def zuDeliktKv (schuld : KvSchuldform) (f : ProtheseFall) : Koerperverletzung :=
     taeterGesundheitsberuf := false,
     groessereZahlMenschen := false }
 
-/-- Prüfung der Körperverletzungsdelikte (§§ 83, 84, 85, 88, 15 StGB iVm OGH RS0092466, RS0115363,
-    RS0098852). Bei `art = .abnehmbar` ohne körperliche Begleitverletzung, aber mit
-    Verletzungsvorsatz prüft `pruefeVersuch` aus `StGB.AllgemeinerTeil` den relativ untauglichen
-    Versuch (`absolutUntauglich := false`). -/
+/-- Prüfung der Körperverletzungsdelikte (§§ 83, 84, 85, 88, 15 StGB iVm OGH RS0092466 / Analogie,
+    RS0115363 und RS0098852).
+    * Bei fahrlässiger Körperverletzung (Unfall oder fahrlässige Begleitverletzung) bestimmt
+      `f.schuld == .fahrlaessigGrob || f.begleitverletzungGrobFahrlaessig` den Fahrlässigkeitsgrad
+      (§ 6 Abs 3 vs. Abs 1–2 StGB) und damit, ob § 88 Abs 2 überhaupt in Betracht kommt.
+    * Bei fehlender Körperverletzung und vorhandenem Verletzungsvorsatz prüft `pruefeVersuch` aus
+      `StGB.AllgemeinerTeil` den Versuch mit dem ausdrücklichen Parameter
+      `f.versuchAbsolutUntauglich` (§ 15 Abs 3 StGB). -/
 def pruefeKoerperverletzung (f : ProtheseFall) : KoerperverletzungBefund :=
   if f.koerperverletzungEingetreten then
     if hatKoerperverletzungsvorsatz f && (f.art == .festImplantiert || f.begleitverletzungVorsatz) then
@@ -294,27 +331,30 @@ def pruefeKoerperverletzung (f : ProtheseFall) : KoerperverletzungBefund :=
         if istSchwereKv kv then .vollendetSchwer84 rahmen
         else .vollendetVorsatz83 rahmen
     else
-      -- Fahrlässige Körperverletzung (§ 88 StGB) — entweder Unfall oder fahrlässige Begleitverletzung
+      -- Fahrlässige Körperverletzung (§ 88 StGB): Grad richtet sich ausdrücklich nach
+      -- `fahrlaessigGrob` bzw. `begleitverletzungGrobFahrlaessig` (§ 6 Abs 3 StGB).
       let fschuld : KvSchuldform :=
-        match f.schuld with
-        | .fahrlaessigGrob => .grobeFahrlaessigkeit
-        | _ => .leichteFahrlaessigkeit
+        if f.schuld == .fahrlaessigGrob || f.begleitverletzungGrobFahrlaessig then
+          .grobeFahrlaessigkeit
+        else
+          .leichteFahrlaessigkeit
       let rahmen := strafrahmenKv (zuDeliktKv fschuld f)
       match rahmen with
       | .straflos => .straflosNach88Abs2
       | r => .vollendetFahrlaessig88 r
   else
-    -- Keine körperliche Verletzung eingetreten: Versuchsprüfung nach § 15 StGB (OGH RS0115363, RS0098852)
+    -- Keine körperliche Verletzung eingetreten: Versuchsprüfung nach § 15 StGB (Parameter
+    -- `versuchAbsolutUntauglich` für die Wertung nach OGH RS0115363 und RS0098852).
     let v : VersuchsLage :=
       { vorsaetzlich := hatKoerperverletzungsvorsatz f,
         ausfuehrungsnah := true,
         vollendet := false,
-        -- Schlag auf ein vermeintlich echtes Bein ist nur relativ untauglich (RS0115363, RS0098852)
-        absolutUntauglich := false,
+        absolutUntauglich := f.versuchAbsolutUntauglich,
         fehlgeschlagen := true,
         freiwilligerRuecktritt := false }
     match pruefeVersuch v with
     | .strafbarVersuch => .versuch83 (.freiheitsstrafeMonate 0 12)
+    | .straflosAbsolutUntauglich => .straflosAbsolutUntauglicherVersuch
     | _ => .keinTatbestand
 
 /-- Strafdrohung eines Körperverletzungsbefunds (`.straflos`, wenn kein strafbarer Tatbestand). -/
@@ -370,20 +410,25 @@ structure ZivilrechtBefund where
       abnehmbarer Prothese bzw. als Teil der Heilungskosten nach § 1325 ABGB bei Implantat):
       greift bei jedem Verschulden, auch leichter Fahrlässigkeit. -/
   protheseErsatzCent : Nat
-  /-- Körperverletzungsersatz (§ 1325 ABGB + OGH RS0031108): Heilungskosten, Verdienstentgang,
-      vermehrte Bedürfnisse und angemessenes Schmerzengeld — nur bei Körperverletzung. -/
+  /-- Übriger Körperverletzungsersatz (§ 1325 ABGB + OGH RS0031108): übrige Heilungskosten (bei
+      Implantaten ohne den bereits in `protheseErsatzCent` erfassten Implantatersatz),
+      Verdienstentgang, vermehrte Bedürfnisse und angemessenes Schmerzengeld — nur bei
+      Körperverletzung. -/
   koerperschadenErsatzCent : Nat
   /-- Steht Schmerzengeld (§ 1325 ABGB) grundsätzlich zu? (Nur bei Verletzung am Körper.) -/
   schmerzengeldZulaessig : Bool
-  /-- Gesamter zivilrechtlicher Ersatzbetrag in Cent. -/
+  /-- Gesamter zivilrechtlicher Ersatzbetrag in Cent (`protheseErsatzCent + koerperschadenErsatzCent`;
+      setzt voraus, dass bei Implantaten der Implantatersatz nicht zusätzlich in
+      `heilungskostenCent` doppelt eingerechnet wird). -/
   gesamtErsatzCent : Nat
   deriving DecidableEq, Repr
 
 /-- Zivilrechtliche Prüfung nach ABGB §§ 1295 Abs 1, 1323, 1325 und OGH RS0031108:
     Alle modellierten `SchuldRichtung`-Fälle begründen zumindest leichtes Verschulden (§ 1295 Abs 1
-    ABGB), sodass der Prothesenschaden (§ 1323 ABGB) stets zu ersetzen ist. Ansprüche nach § 1325
-    ABGB (inkl. vermehrter Bedürfnisse nach OGH RS0031108 und Schmerzengeld) setzen dagegen eine
-    eingetretene Körperverletzung voraus. -/
+    ABGB), sodass der Prothesenschaden (§ 1323 ABGB bzw. bei Implantat als Teil der Heilungskosten
+    nach § 1325 ABGB) stets zu ersetzen ist. Die übrigen Ansprüche nach § 1325 ABGB (übrige
+    Heilungskosten, Verdienstentgang, vermehrte Bedürfnisse nach OGH RS0031108 und Schmerzengeld)
+    setzen eine eingetretene Körperverletzung voraus. -/
 def pruefeZivilrecht (f : ProtheseFall) : ZivilrechtBefund :=
   let prothese := f.protheseWertCent
   let koerper :=
@@ -398,13 +443,16 @@ def pruefeZivilrecht (f : ProtheseFall) : ZivilrechtBefund :=
 
 /-! ## Allgemeine Struktursätze -/
 
-/-- Rechtsprechungssatz (OGH RS0092466, `12Os106/88`, `SSt 59/73`):
-    **Frage:** Ist das Zerstören oder Beschädigen einer *fest implantierten* Prothese (z. B. einer
-    Endoprothese oder eines eingesetzten Knochenspans) Sachbeschädigung oder Körperverletzung?
-    **Antwort:** Nein zu Sachbeschädigung, Ja zu Körperverletzung. Nach OGH RS0092466 ist ein fest
-    in den Körper eingegliedertes Implantat *keine* fremde Sache im Sinn des § 125 StGB, sondern
-    Teil des menschlichen Körpers — es greifen ausschließlich die Körperverletzungsdelikte
-    (§§ 83, 84, 85 bzw. bei Fahrlässigkeit § 88 StGB), unabhängig von Vorsatz oder Wert. -/
+/-- Rechtsprechungssatz mit Analogie-Kennzeichnung (OGH RS0092466, `12Os106/88`, `SSt 59/73`):
+    **Frage:** Ist das Zerstören oder Beschädigen einer *fest implantierten* Prothese (wie eines
+    implantierten Knochenspans oder analog einer Endoprothese) Sachbeschädigung oder
+    Körperverletzung?
+    **Antwort:** Nein zu Sachbeschädigung, Ja zu Körperverletzung. Unmittelbar hat der OGH in
+    RS0092466 für einen implantierten Knochenspan ausgesprochen, dass dieser keine unter den
+    Sachbegriff fallende Prothese, sondern Teil des Körpers des Verletzten ist; im Modell wird
+    dies analog (herrschende Lehre) auf alle fest implantierten Prothesen angewendet — es greifen
+    dann ausschließlich die Körperverletzungsdelikte (§§ 83, 84, 85 bzw. § 88 StGB), niemals
+    §§ 125, 126 StGB. -/
 theorem implantat_ist_koerperteil_keine_sachbeschaedigung (f : ProtheseFall)
     (h : f.art = .festImplantiert) :
     (pruefeStrafrecht f).sachbeschaedigung = .keinTatbestandKeinSachobjekt ∧
@@ -433,7 +481,8 @@ theorem zivilrecht_ersetzt_prothese_immer (f : ProtheseFall) :
 /-! ## Durchgerechnete Zweige des Entscheidungsbaums -/
 
 /-- Basiswerte für die Vergleichsfälle: eine hochwertige abnehmbare Beinprothese um 20 000 €
-    (`2 000 000` Cent), zunächst ohne eingetretene Körperverletzung. -/
+    (`2 000 000` Cent), zunächst ohne eingetretene Körperverletzung und unter den Basisparametern
+    `begleitverletzungGrobFahrlaessig := false` und `versuchAbsolutUntauglich := false`. -/
 def basisAbnehmbar : ProtheseFall :=
   { art := .abnehmbar,
     schuld := .gezieltAufProthese,
@@ -443,6 +492,8 @@ def basisAbnehmbar : ProtheseFall :=
     anSichSchwer := false,
     schwereDauerfolge := false,
     begleitverletzungVorsatz := false,
+    begleitverletzungGrobFahrlaessig := false,
+    versuchAbsolutUntauglich := false,
     heilungskostenCent := 0,
     verdienstentgangCent := 0,
     vermehrteBeduerfnisseCent := 0,
@@ -452,11 +503,12 @@ def basisAbnehmbar : ProtheseFall :=
     **Frage:** Jemand weiß, dass eine Person eine *abnehmbare* Hightech-Beinprothese (Wert 20 000 €)
     trägt, und schlägt sie gezielt kaputt, ohne den Menschen selbst zu verletzen. Körperverletzung
     oder Sachbeschädigung — und wie streng ist die Strafdrohung?
-    **Antwort:** Schwere Sachbeschädigung (§ 126 Abs 1 Z 7 StGB, Schaden > 5 000 €), keine
-    Körperverletzung. Überraschend: Die Strafdrohung beträgt bis zu **2 Jahre** (24 Monate) —
-    doppelt so viel wie die einfache vorsätzliche Körperverletzung (§ 83 Abs 1 StGB: bis 1 Jahr)!
-    Zivilrechtlich sind die 20 000 € zu ersetzen (§§ 1295, 1323 ABGB), Schmerzengeld (§ 1325 ABGB)
-    steht mangels Körperverletzung nicht zu. -/
+    **Antwort:** Schwere Sachbeschädigung (§ 126 Abs 1 Z 7 StGB, Schaden > 5 000 €; abnehmbare
+    Prothese als fremde Sache im Umkehrschluss zu OGH RS0092466 / hL), keine Körperverletzung.
+    Überraschend: Die Strafdrohung beträgt bis zu **2 Jahre** (24 Monate) — doppelt so viel wie die
+    einfache vorsätzliche Körperverletzung (§ 83 Abs 1 StGB: bis 1 Jahr)! Zivilrechtlich sind die
+    20 000 € zu ersetzen (§§ 1295, 1323 ABGB), Schmerzengeld (§ 1325 ABGB) steht mangels
+    Körperverletzung nicht zu. -/
 theorem abnehmbar_gezielt_teure_prothese :
     let st := pruefeStrafrecht basisAbnehmbar
     let zr := pruefeZivilrecht basisAbnehmbar
@@ -469,25 +521,36 @@ theorem abnehmbar_gezielt_teure_prothese :
     zr.schmerzengeldZulaessig = false := by
   decide
 
-/-- Zweig 2 — Das Unwissenheits-Paradoxon (Rechtsprechungssatz zu OGH RS0115363 und RS0098852):
+/-- Zweig 2 — Das Unwissenheits-Paradoxon (§§ 7 Abs 1, 15, 83 StGB; Maßstab: OGH RS0115363 und
+    RS0098852):
     **Frage:** Ein Angreifer will jemanden am Bein verletzen, weiß aber *nicht*, dass es eine
     abnehmbare Prothese (20 000 €) ist, und schlägt nur die Prothese kaputt (das Opfer bleibt
     körperlich unverletzt). Macht er sich wegen Sachbeschädigung oder wegen Körperverletzung
     strafbar — und muss er die Prothese trotzdem bezahlen?
-    **Antwort:** Keine Sachbeschädigung, aber **strafbarer Versuch der Körperverletzung**
-    (§§ 15, 83 Abs 1 StGB: bis 1 Jahr) und **voller zivilrechtlicher Ersatz** (20 000 €).
-    Weil dem Täter der Sachbeschädigungsvorsatz fehlte und fahrlässige Sachbeschädigung nach
-    § 7 Abs 1 StGB straflos ist, entfallen §§ 125 und 126 komplett; nach OGH RS0115363 und
-    RS0098852 ist der Schlag auf das vermeintlich echte Bein aber ein bloß *relativ* untauglicher
-    (strafbarer) Körperverletzungsversuch. -/
+    **Antwort:** Keine Sachbeschädigung, weil dem Täter der Sachbeschädigungsvorsatz fehlte und
+    fahrlässige Sachbeschädigung nach § 7 Abs 1 StGB straflos ist. Ob ein strafbarer
+    **Körperverletzungsversuch** (§§ 15, 83 Abs 1 StGB: bis 1 Jahr) vorliegt, hängt nach dem
+    Maßstab von OGH RS0115363 und RS0098852 (ex-ante-Beobachter in Kenntnis der Prothese) von der
+    Einzelfallwertung `versuchAbsolutUntauglich` ab: Ist eine Verletzung der Person selbst trotz
+    Prothese (etwa am Stumpf oder durch Sturz) an sich möglich (`versuchAbsolutUntauglich = false`,
+    relativ untauglich), ist der Versuch strafbar; war eine Körperverletzung unter keinen Umständen
+    möglich (`versuchAbsolutUntauglich = true`, § 15 Abs 3), bleibt der Täter strafrechtlich ganz
+    straflos. Zivilrechtlich schuldet er in beiden Fällen die vollen 20 000 € (§§ 1295, 1323 ABGB). -/
 theorem unwissenheits_paradoxon :
-    let fall := { basisAbnehmbar with schuld := .gezieltAufBeinOhneKenntnis }
-    let st := pruefeStrafrecht fall
-    let zr := pruefeZivilrecht fall
-    st.sachbeschaedigung = .keinTatbestandKeinVorsatz ∧
-    st.koerperverletzung = .versuch83 (.freiheitsstrafeMonate 0 12) ∧
-    st.echteKonkurrenz28 = false ∧
-    st.gesamtrahmen = .freiheitsstrafeMonate 0 12 ∧
+    let fallRelativ := { basisAbnehmbar with
+      schuld := .gezieltAufBeinOhneKenntnis,
+      versuchAbsolutUntauglich := false }
+    let fallAbsolut := { fallRelativ with versuchAbsolutUntauglich := true }
+    let stRel := pruefeStrafrecht fallRelativ
+    let stAbs := pruefeStrafrecht fallAbsolut
+    let zr := pruefeZivilrecht fallRelativ
+    stRel.sachbeschaedigung = .keinTatbestandKeinVorsatz ∧
+    stRel.koerperverletzung = .versuch83 (.freiheitsstrafeMonate 0 12) ∧
+    stRel.echteKonkurrenz28 = false ∧
+    stRel.gesamtrahmen = .freiheitsstrafeMonate 0 12 ∧
+    stAbs.sachbeschaedigung = .keinTatbestandKeinVorsatz ∧
+    stAbs.koerperverletzung = .straflosAbsolutUntauglicherVersuch ∧
+    stAbs.gesamtrahmen = .straflos ∧
     zr.gesamtErsatzCent = 2000000 ∧
     zr.schmerzengeldZulaessig = false := by
   decide
@@ -526,31 +589,38 @@ theorem streit_eventualvorsatz_konkurrenz :
     (pruefeZivilrecht fallOhneEv).schmerzengeldZulaessig = true := by
   decide
 
-/-- Zweig 4 — Gezielter Angriff auf günstige Prothese mit unvorhergesehener Sturzverletzung:
+/-- Zweig 4 — Gezielter Angriff auf günstige Prothese mit fahrlässiger Sturzverletzung (leicht
+    vs. grob fahrlässig nach §§ 6 Abs 3, 88 Abs 2 und 3 StGB):
     **Frage:** Ein Täter schlägt gezielt nur die abnehmbare Prothese (3 000 €) kaputt, das Opfer
-    stürzt dadurch aber unvorhergesehen und verletzt sich leicht fahrlässig. Wann kommt zur
+    stürzt dadurch und verletzt sich (ohne Verletzungsvorsatz des Täters). Wann kommt zur
     Sachbeschädigung (§ 125) eine fahrlässige Körperverletzung (§ 88) hinzu?
-    **Antwort:** Erst ab dem 15. Tag Heilungsdauer (oder bei schwerer Verletzung). Bei 10 Tagen
-    greift der Strafausschließungsgrund des § 88 Abs 2 Z 2 StGB, sodass es strafrechtlich allein bei
-    § 125 (bis 6 Monate) bleibt; bei 15 Tagen konkurrieren § 125 (bis 6 Monate) und § 88 Abs 1
-    (bis 3 Monate) echt nach § 28 Abs 1 StGB (Gesamtstrafrahmen bis 6 Monate). Zivilrechtlich steht
-    in beiden Fällen neben dem Prothesenersatz auch Schmerzengeld (§ 1325 ABGB) zu. -/
+    **Antwort:** Das hängt vom Fahrlässigkeitsgrad (`begleitverletzungGrobFahrlaessig`) und der
+    Heilungsdauer ab. Ist der Sturz nur *leicht* fahrlässig, greift bei 10 Tagen § 88 Abs 2 Z 2
+    StGB (strafrechtlich bleibt es allein bei § 125, bis 6 Monate) und erst ab 15 Tagen konkurriert
+    § 88 Abs 1 (bis 3 Monate) echt nach § 28 Abs 1. Wird das Zerstören einer getragenen Prothese
+    hingegen als *grob* fahrlässig hinsichtlich des Sturzes gewertet (`true`), entfällt § 88 Abs 2
+    sofort — schon bei 10 Tagen greift § 88 Abs 3 (bis 6 Monate) in echter Konkurrenz zu § 125!
+    Zivilrechtlich steht in allen Varianten Schmerzengeld (§ 1325 ABGB) zu. -/
 theorem sturz_mit_begleitverletzung_88_abs2 :
-    let fall10 : ProtheseFall :=
+    let fallLeicht10 : ProtheseFall :=
       { basisAbnehmbar with
         protheseWertCent := 300000,
         koerperverletzungEingetreten := true,
         heilungsdauerTage := 10,
         begleitverletzungVorsatz := false,
+        begleitverletzungGrobFahrlaessig := false,
         schmerzengeldAngemessenCent := 100000 }
-    let fall15 := { fall10 with heilungsdauerTage := 15 }
-    (pruefeStrafrecht fall10).sachbeschaedigung = .strafbar125 (.freiheitsstrafeMonate 0 6) ∧
-    (pruefeStrafrecht fall10).koerperverletzung = .straflosNach88Abs2 ∧
-    (pruefeStrafrecht fall10).echteKonkurrenz28 = false ∧
-    (pruefeStrafrecht fall15).koerperverletzung = .vollendetFahrlaessig88 (.freiheitsstrafeMonate 0 3) ∧
-    (pruefeStrafrecht fall15).echteKonkurrenz28 = true ∧
-    (pruefeStrafrecht fall15).gesamtrahmen = .freiheitsstrafeMonate 0 6 ∧
-    (pruefeZivilrecht fall10).schmerzengeldZulaessig = true := by
+    let fallLeicht15 := { fallLeicht10 with heilungsdauerTage := 15 }
+    let fallGrob10 := { fallLeicht10 with begleitverletzungGrobFahrlaessig := true }
+    (pruefeStrafrecht fallLeicht10).sachbeschaedigung = .strafbar125 (.freiheitsstrafeMonate 0 6) ∧
+    (pruefeStrafrecht fallLeicht10).koerperverletzung = .straflosNach88Abs2 ∧
+    (pruefeStrafrecht fallLeicht10).echteKonkurrenz28 = false ∧
+    (pruefeStrafrecht fallLeicht15).koerperverletzung = .vollendetFahrlaessig88 (.freiheitsstrafeMonate 0 3) ∧
+    (pruefeStrafrecht fallLeicht15).echteKonkurrenz28 = true ∧
+    (pruefeStrafrecht fallGrob10).koerperverletzung = .vollendetFahrlaessig88 (.freiheitsstrafeMonate 0 6) ∧
+    (pruefeStrafrecht fallGrob10).echteKonkurrenz28 = true ∧
+    (pruefeStrafrecht fallGrob10).gesamtrahmen = .freiheitsstrafeMonate 0 6 ∧
+    (pruefeZivilrecht fallLeicht10).schmerzengeldZulaessig = true := by
   decide
 
 /-- Zweig 5 — Rein fahrlässiger Unfall an einer abnehmbaren Prothese:
@@ -560,7 +630,7 @@ theorem sturz_mit_begleitverletzung_88_abs2 :
     fahrlässige Beschädigung einer Sache überhaupt nicht strafbar; zivilrechtlich schuldet der
     Radfahrer nach §§ 1295 Abs 1, 1323 ABGB dennoch die vollen 12 000 €, mangels Körperverletzung
     aber kein Schmerzengeld (§ 1325 ABGB). -/
-theorem fahrlassiger_unfall_strafrecht_vs_zivilrecht :
+theorem fahrlaessiger_unfall_strafrecht_vs_zivilrecht :
     let fall : ProtheseFall :=
       { basisAbnehmbar with
         schuld := .fahrlaessigLeicht,
@@ -575,14 +645,15 @@ theorem fahrlassiger_unfall_strafrecht_vs_zivilrecht :
     zr.schmerzengeldZulaessig = false := by
   decide
 
-/-- Zweig 6 — Fest implantierte Prothese mit schwerer Dauerfolge (Rechtsprechungssatz zu OGH
-    RS0092466 und OGH RS0031108):
+/-- Zweig 6 — Fest implantierte Prothese mit schwerer Dauerfolge (Analogie zu OGH RS0092466 und
+    Rechtsprechungssatz zu OGH RS0031108):
     **Frage:** Was gilt, wenn ein vorsätzlicher Tritt eine *fest implantierte* Knie-Endoprothese
     zerstört und dadurch eine schwere Dauerfolge entsteht (z. B. dauerhafte Gehunfähigkeit)?
-    **Antwort:** Keine Sachbeschädigung (OGH RS0092466), sondern ein **Verbrechen** nach § 85 Abs 2
-    StGB (Freiheitsstrafe 1 bis 10 Jahre, 10 Jahre Verjährung nach § 57 Abs 3 StGB). Zivilrechtlich
-    umfasst § 1325 ABGB nach ständiger Rechtsprechung (OGH RS0031108) neben Implantat-, Heilungs-
-    und Verdienstentgangskosten sowie Schmerzengeld auch den Ersatz **vermehrter Bedürfnisse**. -/
+    **Antwort:** Keine Sachbeschädigung (Analogie / hL zu OGH RS0092466), sondern ein **Verbrechen**
+    nach § 85 Abs 2 StGB (Freiheitsstrafe 1 bis 10 Jahre, 10 Jahre Verjährung nach § 57 Abs 3 StGB).
+    Zivilrechtlich umfasst § 1325 ABGB nach ständiger Rechtsprechung (OGH RS0031108) neben
+    Implantat- und übrigen Heilungskosten (getrennt erfasst, keine Doppelzählung), Verdienstentgang
+    und Schmerzengeld auch den Ersatz **vermehrter Bedürfnisse**. -/
 theorem implantat_dauerfolge_verbrechen_und_vermehrte_beduerfnisse :
     let fall : ProtheseFall :=
       { art := .festImplantiert,
@@ -593,6 +664,8 @@ theorem implantat_dauerfolge_verbrechen_und_vermehrte_beduerfnisse :
         anSichSchwer := true,
         schwereDauerfolge := true,
         begleitverletzungVorsatz := true,
+        begleitverletzungGrobFahrlaessig := false,
+        versuchAbsolutUntauglich := false,
         heilungskostenCent := 800000,
         verdienstentgangCent := 1200000,
         vermehrteBeduerfnisseCent := 500000,

@@ -95,6 +95,10 @@ prüfbar und aussagekräftig** ist:
      über den bloßen Gesetzestext hinausgeht (Auslegung, Schranke, Verknüpfung). Urteile, die den
      Gesetzeswortlaut bloß bestätigen, gehören als Quelle in den Dateikopf, nicht als
      „Rechtsprechungssatz“.
+   * **Wortlauttreue bei Rechtssätzen:** Jede Aussage, die einem Rechtssatz (RS-Nummer) zugeschrieben
+     wird, muss tatsächlich in dessen Wortlaut stehen. Weitergehende Schlüsse (etwa Übertragung auf
+     ähnliche Gegenstände oder Umkehrschlüsse) sind ausdrücklich als **Analogie** oder **Lehrmeinung**
+     zu kennzeichnen.
    * **Befunde klar abgrenzen:** Ein Befund, der nur für die modellierten Grundregeln oder unter
      zusätzlichen Annahmen gilt (und nicht unbeschränkt für das gesamte Gesetz), muss diese Annahme
      ausdrücklich nennen.

@@ -926,12 +926,16 @@ theorem dhondtListe_eq_dhondt (n k : Nat) (hn : 0 < n) (stimmen : Nat → Nat) (
 
 set_option maxRecDepth 2000 in
 /-- Konkretes Rechenbeispiel mit allen **183 Mandaten** (`beispielStimmen`, 5 Parteien):
-    * Die Teilzahl `(1 408 512, 57)` erfüllt die unabhängige Zählbedingung des § 107 Abs 4–5 NRWO:
-      exakt 182 Teilzahlen sind echt größer, exakt 183 sind größer oder gleich. -/
+    * Die Teilzahl `(1 408 512, 57)` erfüllt die gesamte unabhängige Zähl-Definition
+      `istKGroessteTeilzahl` nach § 107 Abs 4–5 NRWO (Tabellenzugehörigkeit `i = 0, d = 57`,
+      exakt 182 Teilzahlen echt größer, exakt 183 größer oder gleich). -/
 theorem beispiel_183_wahlzahl_unabhaengig :
+    istKGroessteTeilzahl 5 183 beispielStimmen 1408512 57 ∧
     anzahlTeilzahlenGroesser 5 183 beispielStimmen 1408512 57 = 182 ∧
     anzahlTeilzahlenGroesserGleich 5 183 beispielStimmen 1408512 57 = 183 := by
-  decide
+  have h1 : anzahlTeilzahlenGroesser 5 183 beispielStimmen 1408512 57 = 182 := by decide
+  have h2 : anzahlTeilzahlenGroesserGleich 5 183 beispielStimmen 1408512 57 = 183 := by decide
+  exact ⟨⟨⟨0, 57, by omega, by omega, by omega, rfl, rfl⟩, by omega, by omega⟩, h1, h2⟩
 
 set_option maxRecDepth 2000 in
 /-- Im selben 183-Mandate-Beispiel liefern die wörtliche Wahlzahl-Division (§ 107 Abs 6) und das

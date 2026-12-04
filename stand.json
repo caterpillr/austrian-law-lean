@@ -1353,7 +1353,7 @@
       "historisch": [
         "NOR40237871"
       ],
-      "notiz": "Altfassung NOR40237871 (bis 2025-12-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
+      "notiz": "Altfassung NOR40237871 (bis 2026-09-30) als Vorher-Vergleich in Aenderungen.lean zitiert; Neufassung NOR40279639 ab 2026-10-01 (§ 29 Abs 4 VGG, NOR40279642).",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
@@ -1507,6 +1507,16 @@
       "dokumentnummer": "NOR12019069",
       "dateien": [
         "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40279642",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean"
       ]
     }
   ],

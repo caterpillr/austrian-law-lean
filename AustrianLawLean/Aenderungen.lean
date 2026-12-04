@@ -24,8 +24,9 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * KSchG § 6 (`NOR40274264`, ab 1. Jänner 2026)
 * EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40279911`, ab 1. Jänner 2027)
 * Inflationsanpassungsverordnung 2027 § 3 (`NOR40280617`, BGBl. II Nr. 260/2026)
-* VGG § 10: Altfassung bis 31. Dezember 2025 (`NOR40237871`) vs. Neufassung 2026 (`NOR40279639`) und
-  § 12 (`NOR40279640`, „Recht auf Reparatur“ 2026) sowie ABGB § 933 (`NOR40237220`)
+* VGG § 10: Altfassung bis 30. September 2026 (`NOR40237871`) vs. Neufassung ab 1. Oktober 2026
+  (`NOR40279639`, Warenreparaturrichtlinie-Umsetzungsgesetz, BGBl. I Nr. 60/2026) samt § 12
+  (`NOR40279640`) und Übergangsbestimmung § 29 Abs 4 (`NOR40279642`) sowie ABGB § 933 (`NOR40237220`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -142,28 +143,37 @@ theorem test_estg_2027_familienbonus_75_25 :
       EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel = 50004 := by
   decide
 
-/-! ## VGG § 10 Abs 2a & § 12 Abs 2a („Recht auf Reparatur“ 2026)
+/-! ## VGG § 10 Abs 2a & § 12 Abs 2a (ab 1. Oktober 2026, BGBl. I Nr. 60/2026)
 
-Altfassung VGG § 10 Abs 1 vom 31. Dezember 2025 (`NOR40237871`):
+Altfassung VGG § 10 Abs 1, in Kraft bis 30. September 2026 (`NOR40237871`, Wortlaut am 31. Dezember
+2025 und am 30. September 2026 identisch):
 „(1) Der Unternehmer leistet Gewähr für jeden Mangel, der bei Übergabe der Ware vorliegt und
 innerhalb von zwei Jahren nach diesem Zeitpunkt hervorkommt.“ — Abs 2a (einjährige Verlängerung
-bei Verbesserung) existierte vor der 2026er Novelle nicht. Für unbewegliche Sachen galt wie
-weiterhin ABGB § 933 Abs 1 (`NOR40237220`) mit drei Jahren.
+bei Verbesserung) existierte vor dem 1. Oktober 2026 nicht.
+
+Übergangsbestimmung VGG § 29 Abs 4 (`NOR40279642`):
+„§ 6 Abs. 2 Z 5, § 10 Abs. 2a, § 12 Abs. 2a, § 13 Abs. 1a und 2 sowie § 31 in der Fassung des
+Warenreparaturrichtlinie-Umsetzungsgesetzes, BGBl. I Nr. 60/2026, treten mit 1. Oktober 2026 in
+Kraft und sind auf Verträge anzuwenden, die nach dem 30. September 2026 geschlossen werden.“
+
+Für unbewegliche Sachen galt wie weiterhin ABGB § 933 Abs 1 (`NOR40237220`) mit drei Jahren.
 -/
 
-/-- Gewährleistungsfrist nach VGG § 10 Abs 1 in der Fassung vom 31. Dezember 2025 (`NOR40237871`,
-    24 Monate für bewegliche Waren ohne Verlängerung bei Verbesserung) bzw. ABGB § 933 Abs 1
-    (`NOR40237220`, 36 Monate für unbewegliche Sachen). -/
+/-- Gewährleistungsfrist nach VGG § 10 Abs 1 in der Fassung bis 30. September 2026 (`NOR40237871`,
+    24 Monate für bewegliche Waren ohne Verlängerung bei Verbesserung; weiter anwendbar auf bis
+    30. September 2026 geschlossene Verträge nach § 29 Abs 4 VGG, `NOR40279642`) bzw. ABGB § 933
+    Abs 1 (`NOR40237220`, 36 Monate für unbewegliche Sachen). -/
 def gewaehrleistungsfristVor2026 (g : FAGG.Verbraucherkauf.Kaufgegenstand)
     (_verbessert : Bool) : Nat :=
   match g with
   | .unbeweglicheSache => 36
   | _ => 24
 
-/-- Änderungstest 6 (Vorher/Nachher VGG § 10 Abs 2a, `NOR40237871` vs. `NOR40279639`): Vor der
-    Novelle 2026 blieb die Gewährleistungsfrist beweglicher Waren auch nach Verbesserung bei
-    24 Monaten; seit 2026 verlängert eine Verbesserung sie im Verbraucherkauf einmalig auf
-    36 Monate (im Privat- oder B2B-Kauf bleibt es bei 24 Monaten). -/
+/-- Änderungstest 6 (Vorher/Nachher VGG § 10 Abs 2a ab 1.10.2026, `NOR40237871` vs. `NOR40279639`,
+    Übergangsregel § 29 Abs 4 `NOR40279642`): Für Verträge bis 30. September 2026 blieb die
+    Gewährleistungsfrist beweglicher Waren auch nach Verbesserung bei 24 Monaten; für ab 1. Oktober
+    2026 geschlossene Verbraucherkäufe verlängert eine Verbesserung sie einmalig auf 36 Monate
+    (im Privat- oder B2B-Kauf bleibt es bei 24 Monaten). -/
 theorem test_vgg_2026_recht_auf_reparatur :
     gewaehrleistungsfristVor2026 .beweglicheNeuware true = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
