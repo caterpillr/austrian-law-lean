@@ -253,3 +253,13 @@ import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.SPG.Normverdeutlichung
 import AustrianLawLean.WaffG.Vorlaeufig
 import AustrianLawLean.WaffG.Waffenverbot
+import AustrianLawLean.ECG.Informationspflichten
+import AustrianLawLean.Faelle.Wanderblog
+import AustrianLawLean.Fragen.Urheberrecht
+import AustrianLawLean.MedienG.Entschaedigung
+import AustrianLawLean.MedienG.Gegendarstellung
+import AustrianLawLean.MedienG.Impressum
+import AustrianLawLean.UrhG.Bildnis
+import AustrianLawLean.UrhG.Nutzung
+import AustrianLawLean.UrhG.Schutzdauer
+import AustrianLawLean.UrhG.Werk

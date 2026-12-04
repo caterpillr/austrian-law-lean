@@ -379,14 +379,14 @@ nur Neues anlegen.
 - ~~**AP 29 — Gewaltschutz & Polizei (SPG, EO, WaffG):**~~ Erledigt (`EO/Gewaltschutz.lean`, `Faelle/StreitInDerWohnung.lean`, `Fragen/Gewaltschutz.lean`, `SPG/Betretungsverbot.lean`, `SPG/Normverdeutlichung.lean`, `WaffG/Vorlaeufig.lean`, `WaffG/Waffenverbot.lean`). Offen: Voraussetzungen im Einzelnen (gefährlicher Angriff § 16 SPG, bestimmte Tatsachen, Unzumutbarkeit) sind Parameter; nicht modelliert: Pflichten bei der Anordnung (§ 38a Abs 2 Z 1 bis 5, Abs 4, 6), Aufhebung nach Abs 7 Satz 2, Rechtsschutz (§ 88 SPG), § 382e Abs 3 EO (zusätzliche Befristung), § 382a, § 382g bis § 382i EO, § 391 EO, § 12 Abs 2, 6 und 8 WaffG, § 13 Abs 1 Z 1 und 2, Abs 3. Weitere Gewaltschutzbereiche (§ 107a StGB, § 38 SPG Wegweisung, § 49e SPG, Sicherheitsgebühren) fehlen. *Ursprünglicher Plan:* Betretungs- und Annäherungsverbot (§ 38a SPG:
   Dauer, Verlängerung, Gewaltpräventionsberatung), einstweilige Verfügungen zum Schutz vor Gewalt
   (§§ 382b bis 382e EO), vorläufiges Waffenverbot (§ 13 WaffG), Wegweisung, Meldepflichten.
-- **AP 30 — Urheber-, Bild- und Medienrecht (UrhG, MedienG, ECG):** Werk und Urheber (§§ 1, 10), Dauer
+- ~~**AP 30 — Urheber-, Bild- und Medienrecht (UrhG, MedienG, ECG):**~~ Erledigt (`ECG/Informationspflichten.lean`, `Faelle/Wanderblog.lean`, `Fragen/Urheberrecht.lean`, `MedienG/Entschaedigung.lean`, `MedienG/Gegendarstellung.lean`, `MedienG/Impressum.lean`, `UrhG/Bildnis.lean`, `UrhG/Nutzung.lean`, `UrhG/Schutzdauer.lean`, `UrhG/Werk.lean`). Offen: Nicht modelliert: Verwertungsrechte und Urheberpersönlichkeitsrecht (§§ 14 ff, 19 ff UrhG), Werke zweiter Hand und Miturheber (§§ 5, 11), Film- und Lieferungswerke (§§ 62, 63), Übergangsrecht der Schutzfristen (§ 66), Vergütungen (§ 42b), freie Werknutzungen für Forschung, Kulturerbe und weitere Unterrichtszwecke (§ 42 Abs 2, 3, 7, § 42g), Regelbeispiele und Parodie in § 42f, Rechtsfolgen und Ansprüche (§§ 81 ff UrhG), Impressum Art und Weise der Veröffentlichung (§ 24 Abs 2 bis 5, § 25 Abs 1), Form der Gegendarstellung (§ 13 Abs 2 bis 8) und gerichtliches Verfahren (§§ 14 ff MedienG), weitere Entschädigungstatbestände (§§ 7 bis 7c), ECG §§ 6 ff, §§ 13 ff (Verantwortlichkeit), DSGVO beim Bildnis. Offene Rechtsfrage: Fristende der Zweimonatsfrist des § 11 Abs 1 Z 10 MedienG nach § 902 ABGB (Annahme, kein Rechtssatz gesucht). *Ursprünglicher Plan:* Werk und Urheber (§§ 1, 10), Dauer
   (§§ 60 ff), Lichtbild (§ 74), Bildnisschutz (§ 78), Privatkopie (§ 42), Zitat (§ 42f), freie
   Werknutzungen im Unterricht; Impressum und Offenlegung (§§ 24, 25 MedienG), Informationspflichten des
   Diensteanbieters (§ 5 ECG), Gegendarstellung (§§ 9 ff MedienG).
 - **AP 31 — Zivilprozess & Gerichtskosten (JN, ZPO, GGG):** Zuständigkeit des Bezirksgerichts
   (§ 49 JN, Wertgrenze), Gerichtsstand (§§ 65 ff, 87 ff), Anwaltspflicht (§ 27 ZPO), Mahnverfahren
   (§§ 244 ff ZPO), Kostenersatz (§§ 41, 43 ZPO), Verfahrenshilfe (§§ 63 ff ZPO), Berufungsfrist und
-  Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.3 (Gruppe 7).
+  Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.4 (Gruppe 7).
 - **AP 32 — Versicherungsvertrag & Pauschalreise (VersVG, PRG):** Obliegenheiten (§ 6 VersVG),
   Prämienverzug (§§ 38, 39), Kündigung (§ 8, § 96), Rücktritt (§ 5c); PRG: Begriff (§ 2), Preisänderung
   (§ 8), Rücktritt vor Reisebeginn (§ 10), Gewährleistung und Preisminderung (§§ 11, 12).
@@ -429,5 +429,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG). Jedes weitere neue Paket kommt nach der Integration dazu.
+- **Ring 4, noch nicht geprüft:** AP 26 (Schadenersatz, EKHG), AP 27 (Erwachsenenschutz, PatVG), AP 28 (StPO), AP 29 (SPG, EO, WaffG), AP 30 (UrhG, MedienG, ECG). Jedes weitere neue Paket kommt nach der Integration dazu.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

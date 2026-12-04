@@ -359,8 +359,10 @@
       "nummer": "902",
       "dokumentnummer": "NOR12018626",
       "dateien": [
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {
@@ -8863,6 +8865,268 @@
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Fragen/Gewaltschutz.lean"
       ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12024402",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12038391",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12024411",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40041607",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40241392",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "42f",
+      "dokumentnummer": "NOR40241393",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40173325",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40173326",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12024470",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40241416",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "UrhG",
+      "gesetzesnummer": "10001848",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12024485",
+      "dateien": [
+        "AustrianLawLean/UrhG/Bildnis.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40104327",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40229339",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40229344",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40229346",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40229347",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40229348",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40258273",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40064969",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40134353",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Fragen/Urheberrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40277087",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "ECG",
+      "gesetzesnummer": "20001703",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40258259",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
+    },
+    {
+      "kurz": "ECG",
+      "gesetzesnummer": "20001703",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40025801",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -10219,6 +10483,94 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WaffG/Waffenverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Werk.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §42f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Nutzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrhG §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrhG/Bildnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Impressum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ECG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ECG/Informationspflichten.lean"
       ]
     }
   ],

@@ -1,0 +1,360 @@
+/-!
+# Freie Werknutzung: Privatkopie, Schulgebrauch, Zitat und Parodie (§§ 42, 42f UrhG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 42 (`NOR40241392`), § 42f
+(`NOR40241393`).
+
+Zitate:
+* **§ 42 Abs 1 UrhG:** „Jedermann darf von einem Werk einzelne Vervielfältigungsstücke auf Papier oder
+  einem ähnlichen Träger zum eigenen Gebrauch herstellen.“
+* **§ 42 Abs 4 UrhG:** „Jede natürliche Person darf von einem Werk einzelne Vervielfältigungsstücke auf
+  anderen als den in Abs. 1 genannten Trägern zum privaten Gebrauch und weder für unmittelbare noch
+  mittelbare kommerzielle Zwecke herstellen.“
+* **§ 42 Abs 5 UrhG:** „Eine Vervielfältigung zum eigenen oder privaten Gebrauch liegt vorbehaltlich
+  der Abs. 6 und 7 nicht vor, wenn sie zu dem Zweck vorgenommen wird, das Werk mit Hilfe des
+  Vervielfältigungsstückes der Öffentlichkeit zugänglich zu machen, oder wenn hiefür eine
+  offensichtlich rechtswidrig hergestellte oder öffentlich zugänglich gemachte Vorlage verwendet
+  wird.“
+* **§ 42 Abs 6 UrhG:** „Schulen, Universitäten und andere Bildungseinrichtungen dürfen für Zwecke des
+  Unterrichts beziehungsweise der Lehre in dem dadurch gerechtfertigten Umfang
+  Vervielfältigungsstücke in der für eine bestimmte Schulklasse beziehungsweise Lehrveranstaltung
+  erforderlichen Anzahl herstellen (Vervielfältigung zum eigenen Schulgebrauch) und verbreiten; dies
+  gilt auch für Musiknoten. Auf anderen als den im Abs. 1 genannten Trägern ist dies aber nur zur
+  Verfolgung nicht kommerzieller Zwecke zulässig. Die Befugnis zur Vervielfältigung zum eigenen
+  Schulgebrauch gilt nicht für Werke, die ihrer Beschaffenheit und Bezeichnung nach zum Schul- oder
+  Unterrichtsgebrauch bestimmt sind.“
+* **§ 42 Abs 8 UrhG:** „Die folgenden Vervielfältigungen sind – unbeschadet des Abs. 6 – jedoch stets
+  nur mit Einwilligung des Berechtigten zulässig: 1. die Vervielfältigung ganzer Bücher, ganzer
+  Zeitschriften oder von Musiknoten; […] jedoch ist auch in diesen Fällen die Vervielfältigung durch
+  Abschreiben, die Vervielfältigung nicht erschienener oder vergriffener Werke sowie die
+  Vervielfältigung unter den Voraussetzungen des Abs. 7 zulässig; 2. die Ausführung eines Werkes der
+  Baukunst nach einem Plan oder Entwurf oder der Nachbau eines solchen Werkes.“
+* **§ 42f Abs 1 Satz 1 UrhG:** „Ein veröffentlichtes Werk darf zum Zweck des Zitats vervielfältigt,
+  verbreitet, durch Rundfunk gesendet, der Öffentlichkeit zur Verfügung gestellt und zu öffentlichen
+  Vorträgen, Aufführungen und Vorführungen benutzt werden, sofern die Nutzung in ihrem Umfang durch
+  den besonderen Zweck gerechtfertigt ist.“
+* **§ 42f Abs 2 UrhG:** „Ein veröffentlichtes Werk darf überdies für die Nutzung zum Zweck von
+  Karikaturen, Parodien oder Pastiches über eine große Online-Plattform gesendet oder der
+  Öffentlichkeit zur Verfügung gestellt (§ 18c) und für diese Zwecke vervielfältigt werden.“
+* **§ 42f Abs 3 UrhG:** „Für die Zwecke dieser Bestimmung ist einem erschienenen Werk ein Werk
+  gleichzuhalten, das mit Zustimmung des Urhebers der Öffentlichkeit in einer Weise zur Verfügung
+  gestellt wurde, dass es für die Allgemeinheit zugänglich ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfragen `ris.py judikatur "UrhG §42"` (34 Treffer, Justiz, zehn gesichtet) und `"UrhG §42f"` (5
+Treffer):
+* **RS0142726:** Die freie Werknutzung nach § 42 Abs 4 iVm Abs 1 UrhG „umfasst auch das Abspeichern
+  urheberrechtlich geschützter Inhalte in einer Cloud“ (einzelne Vervielfältigungsstücke von
+  natürlichen Personen zum privaten Gebrauch, nicht gewerblich). Das Modell macht keinen Unterschied
+  nach der Speichertechnik; die Cloud ist ein „anderer Träger“.
+* **RS0131705:** „Ein nach § 42f UrhG zulässiges Bildzitat muss erkennbar der Auseinandersetzung mit
+  dem übernommenen Werk dienen, etwa als Beleg oder Hilfsmittel der eigenen Darstellung. Es muss eine
+  innere Verbindung zwischen dem eigenen und dem fremden Werk hergestellt werden.“ Im Modell ist das
+  der Parameter `zitatzweck`; eine bloße Illustration erfüllt ihn nicht (RS0124069: das Bild
+  „nicht nur dazu diente, die Berichterstattung zu illustrieren“).
+* **RS0076725** (Sprachwerke, Zitat): „Das Zitat darf kein Ersatz und keine Konkurrenz der
+  unmittelbaren Verwertung des benutzten fremden Werkes sein.“ Das ist ein Gesichtspunkt für
+  `umfangGerechtfertigt` (Parameter), nicht eigens modelliert.
+
+## Befunde
+
+* **Privatkopie nur auf Vorlagen ohne offensichtlichen Rechtsbruch (`rechtswidrige_vorlage_keine_privatkopie`):**
+  Wer eine offensichtlich rechtswidrig öffentlich zugänglich gemachte Vorlage kopiert, kann sich weder
+  auf Abs 1 noch auf Abs 4 berufen (Abs 5 Satz 1). Das Gleiche gilt, wenn die Kopie dazu dient, das Werk
+  öffentlich zugänglich zu machen.
+* **Ganzes Buch: privat nur mit Einwilligung, in der Schule schon (`ganzes_buch_privat_vs_schule`):**
+  Das ganze Buch darf nach Abs 8 Z 1 privat nur mit Einwilligung kopiert werden; die Schule darf ein
+  ganzes Buch nach Abs 6 in der erforderlichen Anzahl kopieren (Abs 8 ist „unbeschadet des Abs 6“),
+  nicht aber Schulbücher (`schulbuch_nie_schulgebrauch`), und auf anderen Trägern als Papier nur
+  nicht kommerziell. Das Modell geht dabei vom Wortlaut des Abs 6 aus (Umfang „dadurch gerechtfertigt“
+  als Parameter).
+* **Zitat braucht Veröffentlichung (`unveroeffentlichtes_werk_kein_zitat`):** Ein unveröffentlichtes
+  Werk fällt nie unter § 42f Abs 1; Umfang und Zweck sind unbestimmte Begriffe (Parameter).
+
+## Nicht modelliert
+
+* Abs 2 und 3 des § 42 (Forschung, Tagesereignisse), Abs 7 (Einrichtungen des Kulturerbes), die
+  Speichermedienvergütung (§ 42b), die Rechtmäßigkeit des erworbenen Werkstücks (vgl. RS0109510:
+  „Das Gesetz setzt als selbstverständlich voraus, dass die Vervielfältigung mittels eines
+  rechtmäßig erworbenen Werkstückes geschieht“), freie Werknutzungen im Unterricht außerhalb des
+  Vervielfältigens (§ 42g), Computerprogramme (§ 40d), Lichtbilder (§ 74 Abs 7 verweist auf § 42 und
+  § 42f).
+* Die Regelbeispiele des § 42f Abs 1 Z 1 bis 5 und die Erläuterungsgrenze für Werke der bildenden
+  Künste (§ 42f Abs 1 Z 1), die Karikatur, Parodie und das Pastiche in der Sache (§ 42f Abs 2; im
+  Modell nur die Plattformfrage), Quellenangabe (§ 57), Wirkungen auf das Urheberpersönlichkeitsrecht.
+* Nicht von der Schranke gedeckt ist nicht verboten: Die Ergebnistypen sagen nur, ob die
+  jeweilige Bestimmung greift. Ob eine Nutzung sonst erlaubt ist (Einwilligung, Lizenz, andere
+  Schranken), regelt das Modell nicht.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.UrhG.Nutzung
+
+/-- Träger einer Vervielfältigung: Papier oder ähnlicher Träger (§ 42 Abs 1) oder ein anderer. -/
+inductive Traeger where
+  | papier
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Zweck der Kopie. -/
+inductive Gebrauch where
+  /-- „privater Gebrauch“ (§ 42 Abs 4). -/
+  | privat
+  /-- „eigener Gebrauch“, aber nicht privat, zum Beispiel beruflich (§ 42 Abs 1). -/
+  | beruflichEigen
+  deriving DecidableEq, Repr
+
+/-- Eine Vervielfältigung. -/
+structure Kopie where
+  traeger : Traeger
+  gebrauch : Gebrauch
+  natuerlichePerson : Bool := true
+  /-- „einzelne“ Vervielfältigungsstücke (unbestimmt, Parameter) -/
+  einzelne : Bool := true
+  /-- unmittelbar oder mittelbar kommerzielle Zwecke (§ 42 Abs 4) -/
+  kommerziell : Bool := false
+  /-- Zweck, das Werk damit der Öffentlichkeit zugänglich zu machen (§ 42 Abs 5 Satz 1). -/
+  zumZugaenglichmachen : Bool := false
+  /-- Offensichtlich rechtswidrig hergestellte oder öffentlich zugänglich gemachte Vorlage
+      (§ 42 Abs 5 Satz 1). -/
+  vorlageOffensichtlichRechtswidrig : Bool := false
+  /-- Ganzes Buch, ganze Zeitschrift oder Musiknoten (§ 42 Abs 8 Z 1). -/
+  ganzesBuchZeitschriftNoten : Bool := false
+  /-- Vervielfältigung durch Abschreiben (§ 42 Abs 8 Z 1 Halbsatz 2). -/
+  abschreiben : Bool := false
+  /-- Nicht erschienenes oder vergriffenes Werk (§ 42 Abs 8 Z 1 Halbsatz 2). -/
+  nichtErschienenOderVergriffen : Bool := false
+  /-- Ausführung oder Nachbau eines Werkes der Baukunst (§ 42 Abs 8 Z 2). -/
+  baukunstNachbau : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung von § 42 Abs 1, 4, 5, 8. „Keine Schranke“ heißt nicht „verboten“. -/
+inductive Privatkopie where
+  /-- Zulässig nach § 42 Abs 1 (eigener Gebrauch auf Papier). -/
+  | zulaessigAbs1
+  /-- Zulässig nach § 42 Abs 4 (privater Gebrauch auf anderen Trägern). -/
+  | zulaessigAbs4
+  /-- Abs 5 Satz 1: keine Vervielfältigung zum eigenen oder privaten Gebrauch. -/
+  | keineSchrankeAbs5
+  /-- Abs 8: nur mit Einwilligung des Berechtigten zulässig. -/
+  | nurMitEinwilligungAbs8
+  /-- Weder Abs 1 noch Abs 4 treffen zu (zum Beispiel juristische Person auf Datenträger, kommerziell,
+      mehr als einzelne Stücke). -/
+  | keineSchrankeImModell
+  deriving DecidableEq, Repr
+
+/-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch. -/
+def abs1 (k : Kopie) : Bool :=
+  k.traeger == .papier && k.einzelne
+
+/-- § 42 Abs 4: natürliche Person, einzelne Stücke, andere Träger, privater Gebrauch, nicht
+    kommerziell. -/
+def abs4 (k : Kopie) : Bool :=
+  k.natuerlichePerson && k.einzelne && k.traeger == .andere && k.gebrauch == .privat &&
+    !k.kommerziell
+
+/-- § 42 Abs 5 Satz 1: Zugänglichmachen oder offensichtlich rechtswidrige Vorlage. -/
+def abs5Ausschluss (k : Kopie) : Bool :=
+  k.zumZugaenglichmachen || k.vorlageOffensichtlichRechtswidrig
+
+/-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die drei Ausnahmen; Nachbau von Baukunst).
+    Die Ausnahme „Abs 7“ (Kulturerbe) ist nicht modelliert. -/
+def abs8Einwilligung (k : Kopie) : Bool :=
+  (k.ganzesBuchZeitschriftNoten && !k.abschreiben && !k.nichtErschienenOderVergriffen) ||
+    k.baukunstNachbau
+
+/-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7). -/
+def pruefePrivatkopie (k : Kopie) : Privatkopie :=
+  if abs5Ausschluss k then .keineSchrankeAbs5
+  else if abs1 k || abs4 k then
+    (if abs8Einwilligung k then .nurMitEinwilligungAbs8
+     else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
+  else .keineSchrankeImModell
+
+/-- Eine offensichtlich rechtswidrige Vorlage schließt Abs 1 und Abs 4 immer aus. -/
+theorem rechtswidrige_vorlage_keine_privatkopie (k : Kopie)
+    (h : k.vorlageOffensichtlichRechtswidrig = true) :
+    pruefePrivatkopie k = .keineSchrankeAbs5 := by
+  simp [pruefePrivatkopie, abs5Ausschluss, h]
+
+/-- Dasselbe gilt für Kopien, die das Werk öffentlich zugänglich machen sollen. -/
+theorem zugaenglichmachen_keine_privatkopie (k : Kopie)
+    (h : k.zumZugaenglichmachen = true) :
+    pruefePrivatkopie k = .keineSchrankeAbs5 := by
+  simp [pruefePrivatkopie, abs5Ausschluss, h]
+
+/-- Kopie einer Seite auf Papier zum eigenen Gebrauch. -/
+def seiteAufPapier : Kopie := { traeger := .papier, gebrauch := .beruflichEigen }
+
+/-- Digitale Privatkopie einer Datei durch eine natürliche Person. -/
+def digitaleKopie : Kopie := { traeger := .andere, gebrauch := .privat }
+
+/-- Nicht-Leerheit: jeder Ausgang kommt vor. -/
+example :
+    pruefePrivatkopie seiteAufPapier = .zulaessigAbs1 ∧
+    pruefePrivatkopie digitaleKopie = .zulaessigAbs4 ∧
+    pruefePrivatkopie { digitaleKopie with vorlageOffensichtlichRechtswidrig := true }
+      = .keineSchrankeAbs5 ∧
+    pruefePrivatkopie { digitaleKopie with ganzesBuchZeitschriftNoten := true }
+      = .nurMitEinwilligungAbs8 ∧
+    pruefePrivatkopie { digitaleKopie with ganzesBuchZeitschriftNoten := true, abschreiben := true }
+      = .zulaessigAbs4 ∧
+    pruefePrivatkopie { digitaleKopie with kommerziell := true } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { digitaleKopie with natuerlichePerson := false } = .keineSchrankeImModell := by
+  decide
+
+/-- Eine Kopie zu kommerziellen Zwecken auf anderen Trägern ist nie nach Abs 4 zulässig. -/
+theorem kommerziell_nie_abs4 (k : Kopie) (h : k.kommerziell = true) :
+    pruefePrivatkopie k ≠ .zulaessigAbs4 := by
+  have h4 : abs4 k = false := by simp [abs4, h]
+  unfold pruefePrivatkopie
+  simp only [h4, Bool.or_false]
+  by_cases a5 : abs5Ausschluss k = true <;> by_cases a1 : abs1 k = true <;>
+    by_cases a8 : abs8Einwilligung k = true <;> simp [a5, a1, a8]
+
+/-- Vervielfältigung für den Schulgebrauch nach § 42 Abs 6. -/
+structure Schulkopie where
+  /-- Schule, Universität oder andere Bildungseinrichtung. -/
+  bildungseinrichtung : Bool
+  /-- Zweck des Unterrichts beziehungsweise der Lehre. -/
+  zweckUnterricht : Bool
+  /-- Zahl der hergestellten Stücke. -/
+  anzahl : Nat
+  /-- Für die Schulklasse beziehungsweise Lehrveranstaltung erforderliche Anzahl. -/
+  erforderlicheAnzahl : Nat
+  /-- „in dem dadurch gerechtfertigten Umfang“ (unbestimmt, Parameter). -/
+  umfangGerechtfertigt : Bool
+  traeger : Traeger
+  kommerziell : Bool := false
+  /-- Werk, das der Beschaffenheit und Bezeichnung nach zum Schul- oder Unterrichtsgebrauch
+      bestimmt ist (zum Beispiel Schulbuch, Arbeitsheft). -/
+  fuerSchulgebrauchBestimmt : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ergebnis von § 42 Abs 6. -/
+inductive Schulgebrauch where
+  | zulaessigAbs6
+  | keineBildungseinrichtungOderZweck
+  | schulgebrauchswerkAusgenommen
+  | mehrAlsErforderlich
+  | umfangNichtGerechtfertigt
+  | nurNichtKommerziellAufAnderenTraegern
+  deriving DecidableEq, Repr
+
+/-- § 42 Abs 6 UrhG in der Reihenfolge der Sätze: Einrichtung und Zweck, Ausnahme für
+    Schulgebrauchswerke (Satz 3), Anzahl und Umfang (Satz 1), nicht kommerziell auf anderen Trägern
+    (Satz 2). -/
+def pruefeSchulgebrauch (s : Schulkopie) : Schulgebrauch :=
+  if !(s.bildungseinrichtung && s.zweckUnterricht) then .keineBildungseinrichtungOderZweck
+  else if s.fuerSchulgebrauchBestimmt then .schulgebrauchswerkAusgenommen
+  else if s.erforderlicheAnzahl < s.anzahl then .mehrAlsErforderlich
+  else if !s.umfangGerechtfertigt then .umfangNichtGerechtfertigt
+  else if s.traeger == .andere && s.kommerziell then .nurNichtKommerziellAufAnderenTraegern
+  else .zulaessigAbs6
+
+/-- Ein Werk, das zum Schul- oder Unterrichtsgebrauch bestimmt ist, darf nie nach Abs 6 kopiert
+    werden. -/
+theorem schulbuch_nie_schulgebrauch (s : Schulkopie) (h : s.fuerSchulgebrauchBestimmt = true) :
+    pruefeSchulgebrauch s ≠ .zulaessigAbs6 := by
+  unfold pruefeSchulgebrauch
+  intro hk
+  split at hk <;> simp_all
+
+/-- 25 Kopien eines Aufsatzes für eine Klasse mit 25 Schülern. -/
+def klassensatz : Schulkopie :=
+  { bildungseinrichtung := true, zweckUnterricht := true, anzahl := 25, erforderlicheAnzahl := 25,
+    umfangGerechtfertigt := true, traeger := .papier }
+
+/-- Nicht-Leerheit von Abs 6: alle Ausgänge kommen vor. -/
+example :
+    pruefeSchulgebrauch klassensatz = .zulaessigAbs6 ∧
+    pruefeSchulgebrauch { klassensatz with bildungseinrichtung := false }
+      = .keineBildungseinrichtungOderZweck ∧
+    pruefeSchulgebrauch { klassensatz with fuerSchulgebrauchBestimmt := true }
+      = .schulgebrauchswerkAusgenommen ∧
+    pruefeSchulgebrauch { klassensatz with anzahl := 30 } = .mehrAlsErforderlich ∧
+    pruefeSchulgebrauch { klassensatz with umfangGerechtfertigt := false }
+      = .umfangNichtGerechtfertigt ∧
+    pruefeSchulgebrauch { klassensatz with traeger := .andere, kommerziell := true }
+      = .nurNichtKommerziellAufAnderenTraegern := by
+  decide
+
+/-- Ein ganzes Buch: privat auf Papier nur mit Einwilligung (Abs 8 Z 1), in der Schule für die
+    Klasse nach Abs 6 aber zulässig (Abs 8 gilt „unbeschadet des Abs 6“), sofern es kein
+    Schulbuch ist. -/
+theorem ganzes_buch_privat_vs_schule :
+    pruefePrivatkopie { seiteAufPapier with ganzesBuchZeitschriftNoten := true }
+      = .nurMitEinwilligungAbs8 ∧
+    pruefeSchulgebrauch klassensatz = .zulaessigAbs6 ∧
+    pruefeSchulgebrauch { klassensatz with fuerSchulgebrauchBestimmt := true }
+      = .schulgebrauchswerkAusgenommen := by
+  decide
+
+/-- Eine Werknutzung zum Zitat nach § 42f Abs 1 und 3. -/
+structure Zitat where
+  /-- Das Werk ist veröffentlicht. -/
+  veroeffentlicht : Bool
+  /-- Zweck des Zitats (Auseinandersetzung mit dem Werk, RS0131705; Parameter). -/
+  zitatzweck : Bool
+  /-- „in ihrem Umfang durch den besonderen Zweck gerechtfertigt“ (Parameter). -/
+  umfangGerechtfertigt : Bool
+  deriving DecidableEq, Repr
+
+/-- Ergebnis von § 42f Abs 1. „Nicht gedeckt“ ist nicht „verboten“ (Einwilligung bleibt möglich). -/
+inductive ZitatErgebnis where
+  | zulaessigAbs1
+  | werkNichtVeroeffentlicht
+  | keinZitatzweck
+  | umfangNichtGerechtfertigt
+  deriving DecidableEq, Repr
+
+/-- § 42f Abs 1 Satz 1 UrhG. -/
+def pruefeZitat (z : Zitat) : ZitatErgebnis :=
+  if !z.veroeffentlicht then .werkNichtVeroeffentlicht
+  else if !z.zitatzweck then .keinZitatzweck
+  else if !z.umfangGerechtfertigt then .umfangNichtGerechtfertigt
+  else .zulaessigAbs1
+
+/-- Ein unveröffentlichtes Werk ist nie nach § 42f Abs 1 zitierbar. -/
+theorem unveroeffentlichtes_werk_kein_zitat (z : Zitat) (h : z.veroeffentlicht = false) :
+    pruefeZitat z = .werkNichtVeroeffentlicht := by
+  simp [pruefeZitat, h]
+
+/-- Zulässig ist ein Zitat genau dann, wenn alle drei Voraussetzungen vorliegen. -/
+theorem zitat_gdw (z : Zitat) :
+    pruefeZitat z = .zulaessigAbs1 ↔
+      z.veroeffentlicht = true ∧ z.zitatzweck = true ∧ z.umfangGerechtfertigt = true := by
+  cases z with
+  | mk a b c => cases a <;> cases b <;> cases c <;> simp [pruefeZitat]
+
+/-- Nicht-Leerheit von § 42f: alle Ausgänge kommen vor. -/
+example :
+    pruefeZitat ⟨true, true, true⟩ = .zulaessigAbs1 ∧
+    pruefeZitat ⟨false, true, true⟩ = .werkNichtVeroeffentlicht ∧
+    pruefeZitat ⟨true, false, true⟩ = .keinZitatzweck ∧
+    pruefeZitat ⟨true, true, false⟩ = .umfangNichtGerechtfertigt := by
+  decide
+
+/-- § 42f Abs 3 UrhG: einem erschienenen Werk gleichgehalten ist ein mit Zustimmung des Urhebers
+    allgemein zugänglich gemachtes Werk. -/
+def alsErschienenGleichgehalten (erschienen mitZustimmungAllgemeinZugaenglich : Bool) : Bool :=
+  erschienen || mitZustimmungAllgemeinZugaenglich
+
+/-- § 42f Abs 2 UrhG: Karikatur, Parodie oder Pastiche über eine große Online-Plattform; das Werk
+    muss veröffentlicht sein. -/
+def parodieAufPlattform (veroeffentlicht grosseOnlinePlattform zweckKarikaturParodiePastiche : Bool) :
+    Bool :=
+  veroeffentlicht && grosseOnlinePlattform && zweckKarikaturParodiePastiche
+
+/-- Nicht-Leerheit: ein im Internet mit Zustimmung des Urhebers frei abrufbares Werk gilt als
+    erschienen; Parodie auf einer großen Plattform ist nur bei Veröffentlichung erfasst. -/
+example :
+    alsErschienenGleichgehalten false true = true ∧ alsErschienenGleichgehalten false false = false ∧
+    parodieAufPlattform true true true = true ∧ parodieAufPlattform false true true = false := by
+  decide
+
+end AustrianLawLean.UrhG.Nutzung
