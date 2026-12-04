@@ -8690,8 +8690,9 @@
       "nummer": "198",
       "dokumentnummer": "NOR40189442",
       "dateien": [
-        "AustrianLawLean/StPO/Diversion.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean",
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/StPO/Diversion.lean"
       ]
     },
     {
@@ -12501,6 +12502,207 @@
         "AustrianLawLean/Rundfunkabgabe.lean"
       ],
       "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12141020",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40203911",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40244887",
+      "dateien": [
+        "AustrianLawLean/SMG/Gesundheit.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 bis 3, Abs 2a, Abs 2b zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40180743",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40176833",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40093185",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "NOR40176834",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40180744",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 Z 2, 4, 6, 8 Satz 4 und 5 zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40093196",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40173757",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "SGV",
+      "gesetzesnummer": "10011056",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40122602",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ],
+      "notiz": "Suchtgift-Grenzmengenverordnung; Werte im Anhang nicht zitiert"
+    },
+    {
+      "kurz": "SGV",
+      "gesetzesnummer": "10011056",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12141499",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ],
+      "notiz": "Suchtgift-Grenzmengenverordnung"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279770",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Jugendliche.lean"
+      ],
+      "notiz": "nur Z 1e zitiert"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40279792",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Jugendliche.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279784",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ]
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40279785",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40279786",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNRSG",
+      "gesetzesnummer": "10010907",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40279787",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean",
+        "AustrianLawLean/TNRSG/Jugendliche.lean",
+        "AustrianLawLean/Faelle/JointAmSchulhof.lean"
+      ],
+      "notiz": "Abs 1 Z 7, Abs 5, Abs 6 zitiert; Anm. 1: Novellenanweisung zu Abs 3 nicht eingearbeitet"
     }
   ],
   "judikatur": [
@@ -14462,6 +14664,30 @@
         "AustrianLawLean/ORFBeitrG/Befreiung.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SMG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SMG/Suchtgift.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SMG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SMG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TNRSG 1995 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TNRSG/Rauchverbot.lean"
+      ]
     }
   ],
   "abdeckung": [
