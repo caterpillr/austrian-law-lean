@@ -73,3 +73,14 @@ import AustrianLawLean.GmbHG.Gruendung
 import AustrianLawLean.GmbHG.Organe
 import AustrianLawLean.Pruefungen.Gesellschaftsvertrag
 import AustrianLawLean.WiEReG.Eigentuemer
+import AustrianLawLean.ABGB.Kauf
+import AustrianLawLean.ABGB.Pfandrecht
+import AustrianLawLean.EStG.Immobilienertragsteuer
+import AustrianLawLean.Faelle.ErsteWohnung
+import AustrianLawLean.Fragen.Wohnungskauf
+import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.MaklerG.Provision
+import AustrianLawLean.Pruefungen.Wohnungskaufvertrag

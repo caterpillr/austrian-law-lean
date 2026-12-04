@@ -3060,6 +3060,440 @@
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
       "notiz": "Abs 1"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "425",
+      "dokumentnummer": "NOR12018152",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "431",
+      "dokumentnummer": "NOR12018158",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "432",
+      "dokumentnummer": "NOR12018159",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "440",
+      "dokumentnummer": "NOR12018167",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandrecht.lean",
+        "AustrianLawLean/GBG/Rangordnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "447",
+      "dokumentnummer": "NOR12018174",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "448",
+      "dokumentnummer": "NOR12018175",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "449",
+      "dokumentnummer": "NOR12018176",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "451",
+      "dokumentnummer": "NOR12018178",
+      "dateien": [
+        "AustrianLawLean/ABGB/Pfandrecht.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1053",
+      "dokumentnummer": "NOR12018782",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1054",
+      "dokumentnummer": "NOR12018783",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1055",
+      "dokumentnummer": "NOR12018784",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1062",
+      "dokumentnummer": "NOR12018791",
+      "dateien": [
+        "AustrianLawLean/ABGB/Kauf.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12025520",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12025524",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12025525",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12025542",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40138273",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12025545",
+      "dateien": [
+        "AustrianLawLean/GBG/Rangordnung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40204928",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12025548",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40173191",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
+      ],
+      "notiz": "nur Abs 1 lit a zitiert"
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40138274",
+      "dateien": [
+        "AustrianLawLean/GBG/Rangordnung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12025570",
+      "dateien": [
+        "AustrianLawLean/GBG/Rangordnung.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40138276",
+      "dateien": [
+        "AustrianLawLean/GBG/Rangordnung.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40138277",
+      "dateien": [
+        "AustrianLawLean/GBG/Rangordnung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269926",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269927",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 lit a zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40273537",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12049301",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40269929",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273540",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40232522",
+      "dateien": [
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "Art 1 § 26; Abs 1, 3 Z 1 und 5 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40243698",
+      "dateien": [
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "Art 1 § 26a; nur Abs 1 Z 1 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40280379",
+      "dateien": [
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+      ],
+      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40279891",
+      "dateien": [
+        "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+      ],
+      "notiz": "Abs 1, 2 Z 1, 3, 4 Z 1 und 2, 5 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40174041",
+      "dateien": [
+        "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12038518",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12038519",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ]
+    },
+    {
+      "kurz": "MaklerG",
+      "gesetzesnummer": "10003415",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40251274",
+      "dateien": [
+        "AustrianLawLean/MaklerG/Provision.lean"
+      ],
+      "notiz": "Abs 1 bis 3 und 6 zitiert"
     }
   ],
   "judikatur": [
@@ -3470,6 +3904,15 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GBG 1955 §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GBG/Eintragung.lean",
+        "AustrianLawLean/Pruefungen/Wohnungskaufvertrag.lean"
       ]
     }
   ],

@@ -1,0 +1,99 @@
+import AustrianLawLean.ABGB.Kauf
+import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.EStG.Immobilienertragsteuer
+import AustrianLawLean.MaklerG.Provision
+
+/-!
+# Fragen: Wohnungskauf
+
+Beispielfragen an die Module von AP 7 (Immobilienkauf, Grundbuch und Nebenkosten). Die Antworten
+gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Wohnungskauf
+
+/-! ## Wohnung kaufen: Grundbuch und Nebenkosten -/
+
+open ABGB.Kauf in
+/-- **Frage:** Ich habe den Kaufvertrag über meine Wohnung unterschrieben, den Kaufpreis bezahlt
+    und die Schlüssel bekommen. Im Grundbuch stehe ich aber noch nicht. Bin ich schon Eigentümerin?
+    **Antwort:** Nein. Der Kaufvertrag ist ein gültiger Titel, aber das Eigentum an einer Liegenschaft
+    geht erst mit der Einverleibung im Grundbuch über (§ 425 und § 431 ABGB). Bis dahin haben Sie nur
+    den Anspruch darauf. -/
+theorem wohnung_ohne_grundbuch :
+    let k : Kaufvertrag :=
+      { sachart := .unbeweglich, preis := ⟨30000000, true, true, true⟩, allgemeineGueltigkeit := true }
+    stand k ⟨true, false⟩ = .nurAnspruch ∧ stand k ⟨true, false⟩ ≠ .eigentuemer := by
+  decide
+
+open GrEStG.Steuer GGG.Eintragungsgebuehr in
+/-- **Frage:** Ich kaufe von einem Fremden eine Eigentumswohnung um 300 000 Euro (Grundstückswert
+    250 000 Euro) und nehme einen Kredit über 240 000 Euro mit 60 000 Euro Nebengebührensicherstellung
+    auf. Machen Grunderwerbsteuer und die beiden Grundbuchsgebühren (Eigentum und Hypothek) zusammen
+    17 400 Euro aus?
+    **Antwort:** Ja. Die Grunderwerbsteuer beträgt 3,5 Prozent des Kaufpreises, also 10 500 Euro, die
+    Eintragung des Eigentums kostet 1,1 Prozent (3 300 Euro) und die der Hypothek 1,2 Prozent von
+    300 000 Euro (3 600 Euro). Provision und Honorare kommen dazu. -/
+theorem nebenkosten_wohnung_300000 :
+    steuer { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
+      = 1050000 ∧
+    eigentum (bemessung (wertKauf 30000000 0 0) 0 false) = 330000 ∧
+    pfandrecht (wertPfandrecht 24000000 6000000) = 360000 ∧
+    steuer { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
+      + eigentum (bemessung (wertKauf 30000000 0 0) 0 false)
+      + pfandrecht (wertPfandrecht 24000000 6000000) = 1740000 := by
+  decide
+
+/-! ## Schenkung in der Familie -/
+
+open GrEStG.Steuer in
+/-- **Frage:** Ich schenke meiner Tochter ein Haus mit einem Grundstückswert von 400 000 Euro. Muss
+    sie dafür die üblichen 3,5 Prozent Grunderwerbsteuer (14 000 Euro) zahlen?
+    **Antwort:** Nein. Die Schenkung ist ein unentgeltlicher Erwerb, dafür gilt der Stufentarif: 0,5
+    Prozent für die ersten 250 000 Euro, 2 Prozent für die nächsten 150 000 Euro, zusammen 4 250
+    Euro (§ 7 Abs 1 Z 2 lit a GrEStG), vorausgesetzt, die Tochter hat in den letzten fünf Jahren nichts
+    von Ihnen erhalten. -/
+theorem schenkung_haus_an_tochter :
+    let s : Erwerb :=
+      { gegenleistung := 0, grundstueckswert := 40000000, verhaeltnis := .geradeLinie }
+    steuer s = 425000 ∧ steuer s ≠ 1400000 := by
+  decide
+
+/-! ## Verkauf der eigenen Wohnung: Immobilienertragsteuer -/
+
+open EStG.Immobilienertragsteuer in
+/-- **Frage:** Ich habe meine Eigentumswohnung 2023 um 300 000 Euro gekauft, seither dort durchgehend
+    mit Hauptwohnsitz gewohnt und ziehe nun aus. Verkaufe ich sie um 380 000 Euro, muss ich
+    Immobilienertragsteuer auf den Gewinn von 80 000 Euro zahlen?
+    **Antwort:** Nein. Wer die Wohnung ab der Anschaffung mindestens zwei Jahre durchgehend als
+    Hauptwohnsitz hatte und den Hauptwohnsitz aufgibt, ist von der Besteuerung ausgenommen (§ 30
+    Abs 2 Z 1 lit a EStG), gleich wie hoch der Gewinn ist. -/
+theorem immoest_hauptwohnsitz_drei_jahre :
+    beurteile (wohnung hwDreiJahre) = .befreit := by
+  decide
+
+open EStG.Immobilienertragsteuer in
+/-- **Frage:** Und wenn ich in der Wohnung nur ein Jahr mit Hauptwohnsitz gewohnt habe und sie dann
+    mit demselben Gewinn von 80 000 Euro verkaufe: Muss ich 24 000 Euro Immobilienertragsteuer zahlen?
+    **Antwort:** Ja. Bei weniger als zwei Jahren Hauptwohnsitz (und auch nicht fünf der letzten zehn
+    Jahre) gilt die Befreiung nicht; der besondere Steuersatz von 30 Prozent ergibt 24 000 Euro
+    (§ 30 Abs 3, § 30a Abs 1 EStG). -/
+theorem immoest_hauptwohnsitz_ein_jahr :
+    beurteile (wohnung hwEinJahr) = .steuerpflichtig 8000000 2400000 := by
+  decide
+
+/-! ## Makler bei der Mietwohnung -/
+
+open MaklerG.Provision in
+/-- **Frage:** Der Vermieter hat einen Makler beauftragt, eine Wohnung zu vermieten und zu
+    inserieren. Darf mir der Makler als Wohnungssuchendem eine Provision verrechnen?
+    **Antwort:** Nein. Hat der Vermieter den Makler als Erster beauftragt, kann der Makler nur mit dem
+    Vermieter eine Provision vereinbaren (§ 17a Abs 1 MaklerG); eine Vereinbarung mit dem
+    Wohnungssuchenden ist unwirksam (Erstauftraggeberprinzip). -/
+theorem makler_mietwohnung_vermieter_beauftragt :
+    vomWohnungssuchenden { erster := .vermieter, inseriertMitEinverstaendnis := true }
+      = .ausgeschlossen .vermieterWarErster := by
+  decide
+
+end AustrianLawLean.Fragen.Wohnungskauf

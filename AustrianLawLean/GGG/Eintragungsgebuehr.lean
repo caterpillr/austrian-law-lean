@@ -1,0 +1,170 @@
+import AustrianLawLean.GBG.Eintragung
+
+/-!
+# Eintragungsgebühr im Grundbuch (GGG Tarifpost 9 lit b, §§ 26, 26a)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Gerichtsgebührengesetz (Gesetzesnummer
+10002667). § 26 Art 1 (`NOR40232522`), § 26a Art 1 (`NOR40243698`); die Tarifposten stehen im RIS im
+Dokument zu Art 1 § 32 (`NOR40280379`, gültig ab 1. Oktober 2026 bis 31. Dezember 2033).
+
+Zitate:
+* **Tarifpost 9 lit b GGG:** „b) Eintragungen in das Grundbuch (Landtafel, Eisenbahnbuch, Bergbuch),
+  und zwar: 1. Eintragungen (Einverleibungen) zum Erwerb des Eigentums und des Baurechtes, vom Wert
+  des Rechtes 1,1 vH“; „4. Eintragungen zum Erwerb des Pfandrechtes (Ausnahme Z 6), vom Wert des
+  Rechtes 1,2 vH 5. Anmerkungen der Rangordnung der beabsichtigten Verpfändung, vom Wert des Rechtes
+  6 vT“.
+* **§ 26 Abs 1 GGG:** „Die Eintragungsgebühr ist bei der Eintragung des Eigentumsrechts und des
+  Baurechts – ausgenommen in den Fällen der Vormerkung – sowie bei der Anmerkung der Rechtfertigung
+  der Vormerkung zum Erwerb des Eigentums und des Baurechts vom Wert des jeweils einzutragenden
+  Rechts zu berechnen. Der Wert wird durch den Preis bestimmt, der im gewöhnlichen Geschäftsverkehr
+  bei einer Veräußerung üblicherweise zu erzielen wäre.“
+* **§ 26 Abs 3 Z 1 GGG:** „Soweit keine außergewöhnlichen Verhältnisse vorliegen, die offensichtlich
+  Einfluss auf die Gegenleistung gehabt haben, ist bei den nachstehend angeführten Erwerbsvorgängen
+  der Wert der Gegenleistung als Bemessungsgrundlage heranzuziehen, 1. bei einem Kauf der Kaufpreis
+  zuzüglich der vom Käufer übernommenen sonstigen Leistungen und der dem Verkäufer vorbehaltenen
+  Nutzungen,“
+* **§ 26 Abs 5 GGG:** „Bei der Eintragung zum Erwerb eines Pfandrechtes und bei der Anmerkung der
+  Rangordnung für eine beabsichtigte Verpfändung bestimmt sich der Wert nach dem Nennbetrag
+  (Höchstbetrag, § 14 Abs. 2 GBG 1955) der Forderung einschließlich der Nebengebührensicherstellung.“
+* **§ 26a Abs 1 Z 1 GGG:** „Abweichend von § 26 ist für die Bemessung der Eintragungsgebühr bei den
+  nachstehend angeführten begünstigten Erwerbsvorgängen der dreifache Einheitswert, maximal jedoch
+  30% des Werts des einzutragenden Rechts (§ 26 Abs. 1), heranzuziehen: 1. bei Übertragung einer
+  Liegenschaft an den Ehegatten oder eingetragenen Partner während aufrechter Ehe (Partnerschaft)
+  oder im Zusammenhang mit der Auflösung der Ehe (Partnerschaft), an den Lebensgefährten, sofern die
+  Lebensgefährten einen gemeinsamen Hauptwohnsitz haben oder hatten, an einen Verwandten oder
+  Verschwägerten in gerader Linie, an ein Stief-, Wahl- oder Pflegekind oder deren Kinder, Ehegatten
+  oder eingetragenen Partner, oder an Geschwister, Nichten oder Neffen des Überträgers;“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine eigene; das Modell setzt nur den Wortlaut um.
+
+## Befunde
+
+* **1,1 Prozent für das Eigentum, 1,2 Prozent für die Hypothek (`pfandrecht_teurer_als_eigentum`):**
+  Bei gleichem Wert kostet die Eintragung des Pfandrechts mehr als die des Eigentums. Der Wert des
+  Pfandrechts ist der Nennbetrag samt Nebengebührensicherstellung (§ 26 Abs 5), also oft mehr als der
+  Kredit selbst.
+* **Familie zahlt nach dem dreifachen Einheitswert (`beguenstigt_nie_teurer`):** Bei begünstigten
+  Erwerben nach § 26a Abs 1 Z 1 ist die Bemessungsgrundlage nie höher als im Normalfall; sie ist
+  höchstens 30 Prozent des Werts.
+* **Monotonie (`eigentumsgebuehr_monoton`):** Ein höherer Wert macht die Gebühr nie kleiner.
+
+**Annahme:** Der Prozentsatz wird ganzzahlig berechnet (Cent mal 11 durch 1000); Beträge mit Rest
+werden im Modell abgerundet. Wie das Gesetz rundet, ist nicht modelliert; die Beispiele gehen ohne
+Rest auf. Die Gebühr nach Z 1 ist die einzige Eintragungsgebühr, die der Käufer für das Eigentum
+zahlt; Eingabengebühr (lit a) und Abfragegebühren (lit d, e) sind nicht modelliert.
+
+## Nicht modelliert
+
+Vormerkung des Eigentums (Z 2, fester Betrag), Rechtfertigung (Z 3 ist wie Z 1 zu berechnen, aber
+hier nicht eigens aufgeführt), Eingabengebühr (lit a), Abfragen (lit d, e), Ermäßigung bei
+Abbuchung und Einziehung (Anm 6), Simultanhypothek (Anm 7), Gebührenbefreiungen (Anm 12), die
+Begünstigung für Umgründungen (§ 26a Abs 1 Z 2), Wertbegründung durch die Partei und Ordnungsstrafe
+(§ 26 Abs 2 und 4), mehrere Berechtigte (§ 26 Abs 6 und 7), Baurecht.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GGG.Eintragungsgebuehr
+
+/-- Das Verhältnis zwischen dem Vorberechtigten und dem Erwerber nach § 26a Abs 1 Z 1 (der
+    „Personenkreis“, auf den auch das GrEStG verweist). -/
+inductive Verhaeltnis where
+  /-- Ehegatte oder eingetragener Partner; `true`: während aufrechter Ehe (Partnerschaft) oder
+      im Zusammenhang mit deren Auflösung. -/
+  | ehegatte (aufrechtOderAufloesung : Bool)
+  /-- Lebensgefährte; `true`: sie haben oder hatten einen gemeinsamen Hauptwohnsitz. -/
+  | lebensgefaehrte (gemeinsamerHauptwohnsitz : Bool)
+  /-- Verwandter oder Verschwägerter in gerader Linie (Eltern, Kinder, Enkel, Schwiegerkinder u. a.). -/
+  | geradeLinie
+  /-- Stief-, Wahl- oder Pflegekind oder deren Kinder, Ehegatten oder eingetragene Partner. -/
+  | stiefWahlPflegekind
+  /-- Geschwister, Nichten oder Neffen des Überträgers. -/
+  | geschwisterNichteNeffe
+  /-- Alle anderen Personen. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 26a Abs 1 Z 1: Gehört der Erwerber zum begünstigten Personenkreis? -/
+def beguenstigt : Verhaeltnis → Bool
+  | .ehegatte b => b
+  | .lebensgefaehrte b => b
+  | .geradeLinie => true
+  | .stiefWahlPflegekind => true
+  | .geschwisterNichteNeffe => true
+  | .sonstige => false
+
+/-- § 26 Abs 3 Z 1: Wert bei einem Kauf (in Cent): Kaufpreis zuzüglich der vom Käufer übernommenen
+    sonstigen Leistungen und der dem Verkäufer vorbehaltenen Nutzungen. -/
+def wertKauf (kaufpreis uebernommeneLeistungen vorbehalteneNutzungen : Nat) : Nat :=
+  kaufpreis + uebernommeneLeistungen + vorbehalteneNutzungen
+
+/-- § 26 Abs 5: Wert beim Pfandrecht: Nennbetrag der Forderung einschließlich der
+    Nebengebührensicherstellung (Cent). -/
+def wertPfandrecht (nennbetrag nebengebuehrensicherstellung : Nat) : Nat :=
+  nennbetrag + nebengebuehrensicherstellung
+
+/-- Bemessungsgrundlage (Cent) für das Eigentum: der Wert des Rechts (§ 26 Abs 1); bei begünstigtem
+    Erwerb der dreifache Einheitswert, höchstens aber 30 Prozent des Werts (§ 26a Abs 1). -/
+def bemessung (wert dreifacherEinheitswert : Nat) (beguenstigt : Bool) : Nat :=
+  if beguenstigt then min dreifacherEinheitswert (wert * 30 / 100) else wert
+
+/-- Tarifpost 9 lit b Z 1: Einverleibung des Eigentums, 1,1 vH der Bemessungsgrundlage (Cent). -/
+def eigentum (bemessungsgrundlage : Nat) : Nat := bemessungsgrundlage * 11 / 1000
+
+/-- Tarifpost 9 lit b Z 4: Einverleibung eines Pfandrechts, 1,2 vH des Werts (Cent). -/
+def pfandrecht (wert : Nat) : Nat := wert * 12 / 1000
+
+/-- Tarifpost 9 lit b Z 5: Anmerkung der Rangordnung der beabsichtigten Verpfändung, 6 vT des Werts
+    (Cent). -/
+def rangordnungVerpfaendung (wert : Nat) : Nat := wert * 6 / 1000
+
+/-- Befund (§ 26a Abs 1): Bei begünstigtem Erwerb ist die Bemessungsgrundlage nie höher als der
+    Wert. -/
+theorem beguenstigt_nie_teurer (wert ew : Nat) (b : Bool) : bemessung wert ew b ≤ wert := by
+  unfold bemessung
+  split
+  · have : wert * 30 / 100 ≤ wert := by omega
+    exact Nat.le_trans (Nat.min_le_right _ _) this
+  · exact Nat.le_refl _
+
+/-- Befund: Ein höherer Wert macht die Eigentumsgebühr nie kleiner (ohne Begünstigung). -/
+theorem eigentumsgebuehr_monoton (w1 w2 : Nat) (h : w1 ≤ w2) :
+    eigentum (bemessung w1 0 false) ≤ eigentum (bemessung w2 0 false) := by
+  simp only [bemessung, Bool.false_eq_true, ite_false, eigentum]
+  omega
+
+/-- Befund (Tarifpost 9 lit b Z 1 gegen Z 4): Bei gleichem Wert kostet die Eintragung des
+    Pfandrechts nie weniger als die des Eigentums. -/
+theorem pfandrecht_teurer_als_eigentum (w : Nat) : eigentum w ≤ pfandrecht w := by
+  simp only [eigentum, pfandrecht]
+  omega
+
+/-- Nicht-Leerheit: Kauf um 300 000 Euro: 1,1 vH sind 3 300 Euro; Pfandrecht über 240 000 Euro
+    plus 60 000 Euro Nebengebührensicherstellung: 1,2 vH sind 3 600 Euro; Anmerkung der
+    Rangordnung für dieselbe Pfandsumme: 6 vT sind 1 800 Euro. Schenkung eines Hauses im Wert
+    von 400 000 Euro an die Tochter (Einheitswert 30 000 Euro): Bemessung 90 000 Euro statt
+    400 000 Euro (30 vH wären 120 000), Gebühr 990 Euro. Der Käufer als Fremder zahlt 1,1 vH
+    des vollen Werts. -/
+theorem beispiel_gebuehren :
+    eigentum (bemessung (wertKauf 30000000 0 0) 0 false) = 330000 ∧
+    pfandrecht (wertPfandrecht 24000000 6000000) = 360000 ∧
+    rangordnungVerpfaendung (wertPfandrecht 24000000 6000000) = 180000 ∧
+    beguenstigt .geradeLinie = true ∧ beguenstigt .sonstige = false ∧
+    bemessung 40000000 9000000 (beguenstigt .geradeLinie) = 9000000 ∧
+    eigentum (bemessung 40000000 9000000 (beguenstigt .geradeLinie)) = 99000 ∧
+    eigentum (bemessung 40000000 9000000 (beguenstigt .sonstige)) = 440000 := by
+  decide
+
+/-- Beispiele zum Personenkreis: Ehegatten nur während aufrechter Ehe oder bei Auflösung, Lebensgefährten
+    nur mit gemeinsamem Hauptwohnsitz; die Wertgrenze von 30 vH greift bei kleinem Wert. -/
+example : beguenstigt (.ehegatte true) = true ∧ beguenstigt (.ehegatte false) = false ∧
+    beguenstigt (.lebensgefaehrte true) = true ∧ beguenstigt (.lebensgefaehrte false) = false ∧
+    beguenstigt .stiefWahlPflegekind = true ∧ beguenstigt .geschwisterNichteNeffe = true ∧
+    bemessung 10000000 9000000 true = 3000000 := by
+  decide
+
+end AustrianLawLean.GGG.Eintragungsgebuehr
