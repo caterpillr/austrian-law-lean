@@ -66,14 +66,18 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Überhangfall des Abs 7 wird neu gerechnet); das 1. und 2. Verfahren entscheiden daher meist nur,
   aus welchen Wahlkreisen die Mandate kommen. Das **erste Grundmandat** für die Sperrklausel kann
   eine Partei durch eigene Zusatzstimmen nie verlieren (`grundmandat_monoton`).
-* **Gleichwertigkeit von Wahlzahl-Text (§ 107 Abs 4–6) und schrittweisem D'Hondt, exakte Summe 183
-  und volle Monotonie:** Das Gesetz definiert D'Hondt über die `k`-größte Teilzahl (`w = wZ / wN`,
-  § 107 Abs 4–5) und Division `⌊s_i / w⌋` (§ 107 Abs 6). `dhondt_aequivalent_wahlzahl` beweist für
-  alle Stimmenverteilungen ohne Gleichstand auf der Wahlzahl, dass diese Gesetzesformel für jede
-  Partei exakt dieselbe Mandatszahl liefert wie das schrittweise Verfahren `dhondt`. Erst daraus
-  folgt als echte Aussage über § 107 Abs 6, dass sich die nach der Wahlzahlformel verteilten Mandate
-  immer auf exakt **183** summieren (`wahlzahl_gesetz_summe_183`), und dass mehr Stimmen im
-  3. Verfahren **niemals** weniger Mandate bringen (`dhondt_monoton`).
+* **Gleichwertigkeit von Gesetzestext (§ 107 Abs 4–6) und schrittweisem D'Hondt, exakte Summe 183
+  und volle Monotonie:** Das Gesetz bestimmt die Wahlzahl über das Zählen der Teilzahlen `s_i / d`
+  (§ 107 Abs 4–5: weniger als `k` Teilzahlen echt größer, mindestens `k` größer oder gleich,
+  `istKGroessteTeilzahl`) und teilt dann `⌊s_i / w⌋` (§ 107 Abs 6, `mandateNachWahlzahl`).
+  Bewiesen ist beides allgemein ohne Gleichstand: Die Wahlzahl des letzten D'Hondt-Schritts erfüllt
+  die unabhängige Zählbedingung des § 107 Abs 4–5 (`dhondt_wahlzahl_ist_k_groesste`), die
+  Divisionsformel des § 107 Abs 6 liefert für jede Partei exakt dieselben Mandate
+  (`dhondt_aequivalent_wahlzahl`), ihre Summe ist exakt **183** (`wahlzahl_gesetz_summe_183`), und
+  mehr Stimmen bringen im 3. Verfahren **niemals** weniger Mandate (`dhondt_monoton`). Am konkreten
+  5-Parteien-Beispiel mit 183 Sitzen prüfen `beispiel_183_wahlzahl_unabhaengig` und
+  `beispiel_183_unabhaengig` Zählbedingung, Wahlzahl-Division und schrittweises D'Hondt
+  (nach `dhondtListe_eq_dhondt` identisch zu `dhondt`) direkt mit `decide`.
 * **Verweis zum B-VG:** Die Konstante `mitglieder := 183` aus § 1 Abs 1 NRWO steht nun hier;
   `BVG.Verfassungsgesetz` importiert sie von hier.
 
@@ -623,9 +627,324 @@ theorem wahlzahl_gesetz_summe_183 (n : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
       (wahlzahlDhondt n 182 stimmen).2) = 183 :=
   wahlzahl_gesetz_summe n 182 hn stimmen hwZ hKeinGleichstand
 
+/-! ## Unabhängige Zähl-Definition der `k`-größten Teilzahl (§ 107 Abs 4 und 5 NRWO) -/
+
+/-- Zählt für eine Partei mit `s` Stimmen, wie viele ihrer Teilzahlen `s / d` (`1 ≤ d ≤ k`) echt
+    größer als die rationale Vergleichszahl `wZ / wN` sind (`wZ * d < s * wN`). -/
+def teilzahlenProParteiGroesser (k s wZ wN : Nat) : Nat :=
+  match k with
+  | 0 => 0
+  | k' + 1 => teilzahlenProParteiGroesser k' s wZ wN + if wZ * (k' + 1) < s * wN then 1 else 0
+
+/-- Zählt für eine Partei mit `s` Stimmen, wie viele ihrer Teilzahlen `s / d` (`1 ≤ d ≤ k`) größer
+    oder gleich der rationalen Vergleichszahl `wZ / wN` sind (`wZ * d ≤ s * wN`). -/
+def teilzahlenProParteiGroesserGleich (k s wZ wN : Nat) : Nat :=
+  match k with
+  | 0 => 0
+  | k' + 1 => teilzahlenProParteiGroesserGleich k' s wZ wN + if wZ * (k' + 1) ≤ s * wN then 1 else 0
+
+/-- Gesamtzahl der Teilzahlen `s_i / d` (`i < n`, `1 ≤ d ≤ k`) echt größer als `wZ / wN` (§ 107 Abs 4–5). -/
+def anzahlTeilzahlenGroesser (n k : Nat) (stimmen : Nat → Nat) (wZ wN : Nat) : Nat :=
+  summe n (fun i => teilzahlenProParteiGroesser k (stimmen i) wZ wN)
+
+/-- Gesamtzahl der Teilzahlen `s_i / d` (`i < n`, `1 ≤ d ≤ k`) größer oder gleich `wZ / wN` (§ 107 Abs 4–5). -/
+def anzahlTeilzahlenGroesserGleich (n k : Nat) (stimmen : Nat → Nat) (wZ wN : Nat) : Nat :=
+  summe n (fun i => teilzahlenProParteiGroesserGleich k (stimmen i) wZ wN)
+
+/-- Unabhängige Charakterisierung der `k`-größten Teilzahl nach § 107 Abs 4 und 5 NRWO (ohne
+    Verwendung von `dhondt`): `(wZ, wN)` steht in der Teilzahlentabelle, weniger als `k` Teilzahlen
+    sind echt größer als `wZ / wN`, und mindestens `k` Teilzahlen sind größer oder gleich `wZ / wN`. -/
+def istKGroessteTeilzahl (n k : Nat) (stimmen : Nat → Nat) (wZ wN : Nat) : Prop :=
+  (∃ i d, i < n ∧ 1 ≤ d ∧ d ≤ k ∧ stimmen i = wZ ∧ d = wN) ∧
+  anzahlTeilzahlenGroesser n k stimmen wZ wN < k ∧
+  k ≤ anzahlTeilzahlenGroesserGleich n k stimmen wZ wN
+
+private theorem teilzahlenProParteiGroesserGleich_eq (k s wZ wN : Nat) (hwZ : 0 < wZ) :
+    teilzahlenProParteiGroesserGleich k s wZ wN = min k ((s * wN) / wZ) := by
+  induction k with
+  | zero => simp [teilzahlenProParteiGroesserGleich]
+  | succ k' ih =>
+    simp only [teilzahlenProParteiGroesserGleich, ih]
+    have hiff : wZ * (k' + 1) ≤ s * wN ↔ k' + 1 ≤ (s * wN) / wZ := by
+      rw [Nat.le_div_iff_mul_le hwZ, Nat.mul_comm]
+    by_cases h : wZ * (k' + 1) ≤ s * wN
+    · have h' : k' + 1 ≤ (s * wN) / wZ := hiff.mp h
+      simp [h]; omega
+    · have h' : ¬ (k' + 1 ≤ (s * wN) / wZ) := fun hx => h (hiff.mpr hx)
+      simp [h]; omega
+
+private theorem teilzahlenProParteiGroesser_eq_of_no_tie (k s wZ wN : Nat)
+    (hno : ∀ d, 1 ≤ d → d ≤ k → wZ * d ≠ s * wN) :
+    teilzahlenProParteiGroesser k s wZ wN = teilzahlenProParteiGroesserGleich k s wZ wN := by
+  induction k with
+  | zero => rfl
+  | succ k' ih =>
+    simp only [teilzahlenProParteiGroesser, teilzahlenProParteiGroesserGleich]
+    have h1 := ih (fun d h1 h2 => hno d h1 (by omega))
+    have hne := hno (k' + 1) (by omega) (Nat.le_refl _)
+    rw [h1]
+    by_cases hlt : wZ * (k' + 1) < s * wN
+    · have hle : wZ * (k' + 1) ≤ s * wN := by omega
+      simp [hlt, hle]
+    · have hnle : ¬ wZ * (k' + 1) ≤ s * wN := by omega
+      simp [hlt, hnle]
+
+private theorem teilzahlenProParteiGroesser_self (k wZ wN : Nat) (hwZ : 0 < wZ) (h1 : 1 ≤ wN)
+    (hk : wN ≤ k) :
+    teilzahlenProParteiGroesser k wZ wZ wN = wN - 1 := by
+  have haux : ∀ r, teilzahlenProParteiGroesser r wZ wZ wN = min r (wN - 1) := by
+    intro r
+    induction r with
+    | zero => simp [teilzahlenProParteiGroesser]
+    | succ r' ih =>
+      simp only [teilzahlenProParteiGroesser, ih]
+      have hiff : wZ * (r' + 1) < wZ * wN ↔ r' + 1 < wN := Nat.mul_lt_mul_left hwZ
+      by_cases h : wZ * (r' + 1) < wZ * wN
+      · have h' : r' + 1 < wN := hiff.mp h
+        simp [h]; omega
+      · have h' : ¬ r' + 1 < wN := fun hx => h (hiff.mpr hx)
+        simp [h]; omega
+  rw [haux k]
+  omega
+
+private theorem le_summe {n i : Nat} (hi : i < n) (f : Nat → Nat) : f i ≤ summe n f := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    simp only [summe]
+    by_cases him : i = m
+    · subst him; omega
+    · have := ih (by omega); omega
+
+private theorem summe_dec_at (n w : Nat) (hw : w < n) (f g : Nat → Nat)
+    (hgw : g w + 1 = f w) (hoth : ∀ i, i < n → i ≠ w → g i = f i) :
+    summe n g + 1 = summe n f := by
+  induction n with
+  | zero => omega
+  | succ m ih =>
+    simp only [summe]
+    by_cases hwm : m = w
+    · subst hwm
+      have hrest : ∀ r, r ≤ m → summe r g = summe r f := by
+        intro r hr
+        induction r with
+        | zero => rfl
+        | succ r' ihr =>
+          simp only [summe, ihr (by omega), hoth r' (by omega) (by omega)]
+      rw [hrest m (Nat.le_refl _)]
+      omega
+    · have := ih (by omega) (fun i hi hne => hoth i (by omega) hne)
+      have hm := hoth m (by omega) hwm
+      omega
+
+/-- Hauptsatz 4 (Vollständige Gleichwertigkeit zu § 107 Abs 4 und 5 NRWO):
+    Ohne Gleichstand auf der Wahlzahl (`wZ / wN`) erfüllt `wahlzahlDhondt n k' stimmen` die
+    unabhängige Zählbedingung `istKGroessteTeilzahl` — ist also im exakten Sinn des Gesetzes die
+    `(k' + 1)`-größte Teilzahl der Tabelle aller `s_i / d` (`i < n`, `1 ≤ d ≤ k' + 1`). -/
+theorem dhondt_wahlzahl_ist_k_groesste (n k' : Nat) (hn : 0 < n) (stimmen : Nat → Nat)
+    (hwZ : 0 < (wahlzahlDhondt n k' stimmen).1)
+    (hKeinGleichstand : ∀ i, i < n → i ≠ besterIndex n stimmen (dhondt n k' stimmen) →
+      ∀ d, 1 ≤ d → d ≤ k' + 1 →
+        (wahlzahlDhondt n k' stimmen).1 * d ≠ stimmen i * (wahlzahlDhondt n k' stimmen).2) :
+    istKGroessteTeilzahl n (k' + 1) stimmen
+      (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 := by
+  have hwlt : besterIndex n stimmen (dhondt n k' stimmen) < n := besterIndex_lt hn _ _
+  have hmlt : ∀ i, i < n → dhondt n (k' + 1) stimmen i ≤ k' + 1 := by
+    intro i hi
+    have h1 := le_summe hi (dhondt n (k' + 1) stimmen)
+    have h2 := dhondt_summe n (k' + 1) hn stimmen
+    omega
+  have hwk : dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1 ≤ k' + 1 := by
+    have h1 := hmlt (besterIndex n stimmen (dhondt n k' stimmen)) hwlt
+    have h2 : dhondt n (k' + 1) stimmen (besterIndex n stimmen (dhondt n k' stimmen)) =
+        dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1 := by
+      simp [dhondt]
+    omega
+  have hkg : ∀ i, i < n → i ≠ besterIndex n stimmen (dhondt n k' stimmen) →
+      stimmen i * (wahlzahlDhondt n k' stimmen).2 ≠
+        (wahlzahlDhondt n k' stimmen).1 * (dhondt n (k' + 1) stimmen i + 1) := by
+    intro i hi hne heq
+    have hmle := hmlt i hi
+    -- Falls dhondt (k'+1) i = k'+1, hätte i schon alle k'+1 Sitze und w hätte 0, Widerspruch zu w ≥ 1
+    have hmlt' : dhondt n (k' + 1) stimmen i < k' + 1 := by
+      have hne_k : dhondt n (k' + 1) stimmen i ≠ k' + 1 := by
+        intro heq_k
+        have hsum := dhondt_summe n (k' + 1) hn stimmen
+        have hwi : 1 ≤ dhondt n (k' + 1) stimmen (besterIndex n stimmen (dhondt n k' stimmen)) := by
+          simp [dhondt]
+        have hsum2 : ∀ r, r ≤ n →
+            (if i < r then dhondt n (k' + 1) stimmen i else 0) +
+            (if besterIndex n stimmen (dhondt n k' stimmen) < r then
+              dhondt n (k' + 1) stimmen (besterIndex n stimmen (dhondt n k' stimmen)) else 0) ≤
+            summe r (dhondt n (k' + 1) stimmen) := by
+          intro r hr
+          induction r with
+          | zero => simp [summe]
+          | succ r' ih =>
+            have ih' := ih (by omega)
+            simp only [summe]
+            by_cases h1 : r' = i
+            · subst h1
+              have h2 : r' ≠ besterIndex n stimmen (dhondt n k' stimmen) := hne
+              split at ih' <;> split at ih' <;> split <;> split <;> omega
+            · by_cases h2 : r' = besterIndex n stimmen (dhondt n k' stimmen)
+              · subst h2
+                split at ih' <;> split at ih' <;> split <;> split <;> omega
+              · split at ih' <;> split at ih' <;> split <;> split <;> omega
+        have hbound := hsum2 n (Nat.le_refl n)
+        simp only [hi, hwlt, ite_true] at hbound
+        omega
+      omega
+    exact hKeinGleichstand i hi hne (dhondt n (k' + 1) stimmen i + 1) (by omega) (by omega) heq.symm
+  have haeq := dhondt_aequivalent_wahlzahl n k' hn stimmen hwZ hkg
+  have hge_eq : ∀ i, i < n →
+      teilzahlenProParteiGroesserGleich (k' + 1) (stimmen i)
+        (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 =
+      dhondt n (k' + 1) stimmen i := by
+    intro i hi
+    rw [teilzahlenProParteiGroesserGleich_eq (k' + 1) (stimmen i) _ _ hwZ]
+    have hmeq : (stimmen i * (wahlzahlDhondt n k' stimmen).2) / (wahlzahlDhondt n k' stimmen).1 =
+        dhondt n (k' + 1) stimmen i := haeq i hi
+    rw [hmeq]
+    have := hmlt i hi
+    omega
+  have hsum_ge : anzahlTeilzahlenGroesserGleich n (k' + 1) stimmen
+      (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 = k' + 1 := by
+    unfold anzahlTeilzahlenGroesserGleich
+    have haux : ∀ r, r ≤ n →
+        summe r (fun i => teilzahlenProParteiGroesserGleich (k' + 1) (stimmen i)
+          (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2) =
+        summe r (dhondt n (k' + 1) stimmen) := by
+      intro r hr
+      induction r with
+      | zero => rfl
+      | succ r' ih => simp only [summe, ih (by omega), hge_eq r' (by omega)]
+    rw [haux n (Nat.le_refl _)]
+    exact dhondt_summe n (k' + 1) hn stimmen
+  have hsum_gt : anzahlTeilzahlenGroesser n (k' + 1) stimmen
+      (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 + 1 =
+      anzahlTeilzahlenGroesserGleich n (k' + 1) stimmen
+      (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 := by
+    unfold anzahlTeilzahlenGroesser anzahlTeilzahlenGroesserGleich
+    apply summe_dec_at n (besterIndex n stimmen (dhondt n k' stimmen)) hwlt
+    · have hgtw : teilzahlenProParteiGroesser (k' + 1)
+          (stimmen (besterIndex n stimmen (dhondt n k' stimmen)))
+          (wahlzahlDhondt n k' stimmen).1 (wahlzahlDhondt n k' stimmen).2 =
+          (wahlzahlDhondt n k' stimmen).2 - 1 := by
+        unfold wahlzahlDhondt at hwZ ⊢
+        dsimp only at hwZ ⊢
+        exact teilzahlenProParteiGroesser_self (k' + 1) _ _ hwZ (by omega) hwk
+      have hgew := hge_eq (besterIndex n stimmen (dhondt n k' stimmen)) hwlt
+      have hdw : dhondt n (k' + 1) stimmen (besterIndex n stimmen (dhondt n k' stimmen)) =
+          (wahlzahlDhondt n k' stimmen).2 := by
+        simp [dhondt, wahlzahlDhondt]
+      have hpos : 1 ≤ (wahlzahlDhondt n k' stimmen).2 := by
+        simp [wahlzahlDhondt]
+      omega
+    · intro i hi hne
+      exact teilzahlenProParteiGroesser_eq_of_no_tie (k' + 1) (stimmen i) _ _ (hKeinGleichstand i hi hne)
+  refine ⟨⟨besterIndex n stimmen (dhondt n k' stimmen),
+           dhondt n k' stimmen (besterIndex n stimmen (dhondt n k' stimmen)) + 1,
+           hwlt, by omega, hwk, rfl, rfl⟩,
+          by omega, by omega⟩
+
+private def dhondtListeStep (n : Nat) (stimmen : Nat → Nat) (acc : List Nat) : List Nat :=
+  let m := fun i => acc.getD i 0
+  let w := besterIndex n stimmen m
+  acc.set w (m w + 1)
+
+private def dhondtListeGo (n : Nat) (stimmen : Nat → Nat) : Nat → List Nat → List Nat
+  | 0, acc => acc
+  | r + 1, acc => dhondtListeGo n stimmen r (dhondtListeStep n stimmen acc)
+
+/-- Schnelle lineare (O(n·k)) Berechnung der schrittweisen D'Hondt-Mandate als Liste für `decide`
+    bei großen Sitzzahlen wie `k = 183`. -/
+def dhondtListe (n k : Nat) (stimmen : Nat → Nat) : List Nat :=
+  dhondtListeGo n stimmen k (List.replicate n 0)
+
+private theorem besterIndex_congr (n : Nat) (stimmen m₁ m₂ : Nat → Nat)
+    (h : ∀ i, i < n → m₁ i = m₂ i) :
+    besterIndex n stimmen m₁ = besterIndex n stimmen m₂ := by
+  induction n with
+  | zero => rfl
+  | succ m ih =>
+    unfold besterIndex
+    by_cases hm : m = 0
+    · simp [hm]
+    · simp only [hm, ite_false]
+      have hpos : 0 < m := by omega
+      have hprev := ih (fun i hi => h i (by omega))
+      rw [hprev]
+      have hj : besterIndex m stimmen m₂ < m := besterIndex_lt hpos stimmen m₂
+      rw [h m (by omega), h (besterIndex m stimmen m₂) (by omega)]
+
+/-- Beweis, dass die schnelle lineare Listen-Implementierung `dhondtListe` für jede Partei exakt
+    dasselbe Ergebnis liefert wie die rekursive Definition `dhondt`. -/
+theorem dhondtListe_eq_dhondt (n k : Nat) (hn : 0 < n) (stimmen : Nat → Nat) (i : Nat) (hi : i < n) :
+    (dhondtListe n k stimmen).getD i 0 = dhondt n k stimmen i := by
+  have hgo : ∀ r s (acc : List Nat), acc.length = n →
+      (∀ j, j < n → acc.getD j 0 = dhondt n s stimmen j) →
+      ∀ j, j < n → (dhondtListeGo n stimmen r acc).getD j 0 = dhondt n (s + r) stimmen j := by
+    intro r
+    induction r with
+    | zero =>
+      intro s acc _ hacc j hj
+      simpa [dhondtListeGo] using hacc j hj
+    | succ r' ih =>
+      intro s acc hlen hacc j hj
+      simp only [dhondtListeGo]
+      have hlen' : (dhondtListeStep n stimmen acc).length = n := by
+        simp [dhondtListeStep, hlen]
+      have hstep : ∀ u, u < n →
+          (dhondtListeStep n stimmen acc).getD u 0 = dhondt n (s + 1) stimmen u := by
+        intro u hu
+        simp only [dhondtListeStep, dhondt]
+        have hw_eq : besterIndex n stimmen (fun j => acc.getD j 0) =
+            besterIndex n stimmen (dhondt n s stimmen) :=
+          besterIndex_congr n stimmen _ _ hacc
+        rw [hw_eq]
+        have hw_lt : besterIndex n stimmen (dhondt n s stimmen) < acc.length := by
+          rw [hlen]; exact besterIndex_lt hn _ _
+        have hu_lt : u < acc.length := by rw [hlen]; exact hu
+        simp only [List.getD_eq_getElem?_getD, List.getElem?_set]
+        by_cases hwu : besterIndex n stimmen (dhondt n s stimmen) = u
+        · subst hwu
+          have hacc_u := hacc _ hu
+          simp only [List.getD_eq_getElem?_getD, hw_lt, getElem?_pos, Option.getD_some] at hacc_u
+          simp [hw_lt, hacc_u]
+        · have hne : u ≠ besterIndex n stimmen (dhondt n s stimmen) := Ne.symm hwu
+          simp [hwu, hne, ← List.getD_eq_getElem?_getD, hacc u hu]
+      have hres := ih (s + 1) (dhondtListeStep n stimmen acc) hlen' hstep j hj
+      have hsr : s + 1 + r' = s + (r' + 1) := by omega
+      rw [← hsr]
+      exact hres
+  have hinit : ∀ j, j < n → (List.replicate n 0).getD j 0 = dhondt n 0 stimmen j := by
+    intro j hj
+    simp [dhondt, List.getD_eq_getElem?_getD, hj]
+  have := hgo k 0 (List.replicate n 0) (List.length_replicate) hinit i hi
+  simpa [dhondtListe] using this
+
+set_option maxRecDepth 2000 in
+/-- Konkretes Rechenbeispiel mit allen **183 Mandaten** (`beispielStimmen`, 5 Parteien):
+    * Die Teilzahl `(1 408 512, 57)` erfüllt die unabhängige Zählbedingung des § 107 Abs 4–5 NRWO:
+      exakt 182 Teilzahlen sind echt größer, exakt 183 sind größer oder gleich. -/
+theorem beispiel_183_wahlzahl_unabhaengig :
+    anzahlTeilzahlenGroesser 5 183 beispielStimmen 1408512 57 = 182 ∧
+    anzahlTeilzahlenGroesserGleich 5 183 beispielStimmen 1408512 57 = 183 := by
+  decide
+
+set_option maxRecDepth 2000 in
+/-- Im selben 183-Mandate-Beispiel liefern die wörtliche Wahlzahl-Division (§ 107 Abs 6) und das
+    schrittweise D'Hondt-Verfahren (`dhondtListe 5 183`, nach `dhondtListe_eq_dhondt` gleich `dhondt`)
+    für alle fünf Parteien exakt dieselben Sitzzahlen `[57, 51, 41, 18, 16]` mit Summe 183. -/
+theorem beispiel_183_unabhaengig :
+    [0, 1, 2, 3, 4].map (mandateNachWahlzahl beispielStimmen 1408512 57) = [57, 51, 41, 18, 16] ∧
+    dhondtListe 5 183 beispielStimmen = [57, 51, 41, 18, 16] ∧
+    summe 5 (mandateNachWahlzahl beispielStimmen 1408512 57) = 183 := by
+  decide
+
 /-- Kleines Rechenbeispiel (3 Parteien mit 100, 70 und 41 Stimmen, 5 Mandate) für den direkten
-    `decide`-Vergleich zwischen schrittweisem D'Hondt und der Wahlzahl-Division nach § 107 Abs 6:
-    Teilzahlen 100, 70, 50, 41, 35 → Wahlzahl 35 (Partei 1, Divisor 2); Mandate 2, 2, 1 (Summe 5). -/
+    `decide`-Vergleich mit `dhondt` selbst. -/
 def kleinStimmen : Nat → Nat
   | 0 => 100
   | 1 => 70
@@ -633,12 +952,14 @@ def kleinStimmen : Nat → Nat
   | _ => 0
 
 theorem beispiel_wahlzahl_und_dhondt :
-    summe 5 (dhondt 5 mitglieder beispielStimmen) = 183 ∧
+    anzahlTeilzahlenGroesser 3 5 kleinStimmen 70 2 = 4 ∧
+    anzahlTeilzahlenGroesserGleich 3 5 kleinStimmen 70 2 = 5 ∧
     (let w := wahlzahlDhondt 3 4 kleinStimmen
+     w = (70, 2) ∧
      summe 3 (mandateNachWahlzahl kleinStimmen w.1 w.2) = 5 ∧
      mandateNachWahlzahl kleinStimmen w.1 w.2 0 = dhondt 3 5 kleinStimmen 0 ∧
      mandateNachWahlzahl kleinStimmen w.1 w.2 1 = dhondt 3 5 kleinStimmen 1 ∧
-     mandateNachWahlzahl kleinStimmen w.1 w.2 2 = dhondt 3 5 kleinStimmen 2) :=
-  ⟨bundesMandate_summe_183 5 (by decide) beispielStimmen, by decide⟩
+     mandateNachWahlzahl kleinStimmen w.1 w.2 2 = dhondt 3 5 kleinStimmen 2) := by
+  decide
 
 end AustrianLawLean.NRWO.Mandatsverteilung

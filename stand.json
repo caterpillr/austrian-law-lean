@@ -373,9 +373,14 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40270601",
+      "historisch": [
+        "NOR40192558"
+      ],
+      "notiz": "Altfassung NOR40192558 (bis 2025-07-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
         "AustrianLawLean/EheG/Ehefaehigkeit.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Aenderungen.lean"
       ]
     },
     {
@@ -938,9 +943,14 @@
       "art": "§",
       "nummer": "29",
       "dokumentnummer": "NOR40273695",
+      "historisch": [
+        "NOR40105102"
+      ],
+      "notiz": "Altfassung NOR40105102 (bis 2025-12-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Aenderungen.lean"
       ]
     },
     {
@@ -1340,6 +1350,10 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "NOR40279639",
+      "historisch": [
+        "NOR40237871"
+      ],
+      "notiz": "Altfassung NOR40237871 (bis 2025-12-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
@@ -1410,7 +1424,8 @@
       "dokumentnummer": "NOR40237220",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/Aenderungen.lean"
       ]
     },
     {

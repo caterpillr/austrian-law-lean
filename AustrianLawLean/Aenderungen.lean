@@ -15,46 +15,82 @@ wird) und Regressionstests für Gesetzesänderungen fest, die über `tools/ris.p
 
 Regel für neue Wartungs-Arbeitspakete (siehe `AGENTS.md`): Jede eingepflegte Gesetzesänderung
 erhält hier mindestens einen beweisbaren Satz, der die neue Rechtslage gegen die alte oder am
-kritischen Grenzfall festnagelt.
+kritischen Grenzfall festnagelt. Jede herangezogene Altfassung wird mit `--datum` aus dem RIS
+abgerufen und mit Dokumentnummer und Wortlaut zitiert.
 
 Zitierte Fassungen (alle in `stand.json` erfasst):
-* EheG § 1 (`NOR40270601`, ab 1. August 2025)
-* MRG § 29 (`NOR40273695`, ab 1. Jänner 2026)
+* EheG § 1: Altfassung bis 31. Juli 2025 (`NOR40192558`) vs. Neufassung ab 1. August 2025 (`NOR40270601`)
+* MRG § 29: Altfassung bis 31. Dezember 2025 (`NOR40105102`) vs. Neufassung ab 1. Jänner 2026 (`NOR40273695`)
 * KSchG § 6 (`NOR40274264`, ab 1. Jänner 2026)
 * EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40279911`, ab 1. Jänner 2027)
 * Inflationsanpassungsverordnung 2027 § 3 (`NOR40280617`, BGBl. II Nr. 260/2026)
-* VGG § 10 (`NOR40279639`) und § 12 (`NOR40279640`, „Recht auf Reparatur“ 2026)
+* VGG § 10: Altfassung bis 31. Dezember 2025 (`NOR40237871`) vs. Neufassung 2026 (`NOR40279639`) und
+  § 12 (`NOR40279640`, „Recht auf Reparatur“ 2026) sowie ABGB § 933 (`NOR40237220`)
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Aenderungen
 
-/-! ## EheG § 1 (ab 1. August 2025, BGBl. I Nr. 35/2025) -/
+/-! ## EheG § 1 (ab 1. August 2025, BGBl. I Nr. 35/2025)
 
-/-- Vergleichsregel vor 1. August 2025: gerichtliche Ehemündigerklärung war ab 16 möglich. -/
-def ehefaehigVor2025 (alter : Nat) (entscheidungsfaehig gerichtlicheErklaerung : Bool) : Bool :=
-  entscheidungsfaehig && (18 ≤ alter || (16 ≤ alter && gerichtlicheErklaerung))
+Altfassung vom 31. Juli 2025 (`NOR40192558`):
+„(1) Ehefähig ist, wer volljährig und entscheidungsfähig ist.
+(2) Das Gericht hat eine Person, die das 16. Lebensjahr vollendet hat, auf ihren Antrag für
+ehefähig zu erklären, wenn der künftige Ehegatte volljährig ist und sie für diese Ehe reif
+erscheint; die minderjährige Person bedarf zur Eingehung der Ehe der Zustimmung des gesetzlichen
+Vertreters. Verweigert dieser die Zustimmung, so hat das Gericht sie auf Antrag der minderjährigen
+Person, die ihrer bedarf, zu ersetzen, wenn keine gerechtfertigten Gründe für die Weigerung
+vorliegen.“
+-/
 
-/-- Änderungstest 1 (Vorher/Nachher Ehefähigkeit ab 1.8.2025): Mit 16 oder 17 war eine Ehe zuvor
-    bei gerichtlicher Ehemündigerklärung möglich (`true`); seit 1.8.2025 ist sie ausnahmslos
-    unmöglich (`false`), erst ab 18. -/
+/-- EheG § 1 Abs 1 und 2 in der Fassung vom 31. Juli 2025 (`NOR40192558`):
+    Volljährig und entscheidungsfähig (Abs 1), oder ab dem vollendeten 16. Lebensjahr mit
+    volljährigem künftigem Ehegatten, Ehereife, gerichtlicher Ehemündigerklärung und Zustimmung des
+    gesetzlichen Vertreters bzw. deren gerichtlicher Ersetzung (Abs 2). -/
+def ehefaehigVor2025 (alter : Nat)
+    (entscheidungsfaehig partnerVolljaehrig reifFuerEhe gerichtlicheErklaerung
+     zustimmungVertreterOderGericht : Bool) : Bool :=
+  if 18 ≤ alter then
+    entscheidungsfaehig
+  else
+    16 ≤ alter && entscheidungsfaehig && partnerVolljaehrig && reifFuerEhe &&
+    gerichtlicheErklaerung && zustimmungVertreterOderGericht
+
+/-- Änderungstest 1 (Vorher/Nachher Ehefähigkeit ab 1.8.2025, `NOR40192558` vs. `NOR40270601`):
+    * Vor 1.8.2025 war die Ehe ab 16 möglich, aber nur kumulativ mit volljährigem Partner, Reife,
+      gerichtlicher Erklärung und Zustimmung des gesetzlichen Vertreters (bzw. gerichtlicher
+      Ersetzung); fehlte etwa die Volljährigkeit des Partners oder die Zustimmung, war sie auch
+      schon damals ausgeschlossen.
+    * Seit 1.8.2025 ist die Ehe unter 18 ausnahmslos unmöglich (`false`), erst ab 18. -/
 theorem test_eheg_2025_keine_ausnahme_unter_18 :
-    ehefaehigVor2025 16 true true = true ∧
+    ehefaehigVor2025 16 true true true true true = true ∧
+    ehefaehigVor2025 16 true false true true true = false ∧
+    ehefaehigVor2025 16 true true true true false = false ∧
     EheG.Ehefaehigkeit.ehefaehig 16 true = false ∧
     EheG.Ehefaehigkeit.ehefaehig 17 true = false ∧
     EheG.Ehefaehigkeit.ehefaehig 18 true = true := by
   decide
 
-/-! ## MRG § 29 & KSchG § 6 (ab 1. Jänner 2026, 5. MILG / Wertsicherungsnovelle) -/
+/-! ## MRG § 29 & KSchG § 6 (ab 1. Jänner 2026, 5. MILG / Wertsicherungsnovelle)
 
-/-- Vergleichsregel vor 1. Jänner 2026: einheitlich 36 Monate Mindestbefristung im MRG. -/
+Altfassung MRG § 29 Abs 1 Z 3 lit b vom 31. Dezember 2025 (`NOR40105102`):
+„b) bei Wohnungen die ursprünglich vereinbarte Vertragsdauer oder die Verlängerung der
+Vertragsdauer (Abs. 4) jeweils mindestens drei Jahre beträgt“ — noch ohne Unterscheidung zwischen
+Unternehmer- und Privatvermieter.
+-/
+
+/-- MRG § 29 Abs 1 Z 3 lit b in der Fassung vom 31. Dezember 2025 (`NOR40105102`): einheitlich
+    36 Monate (drei Jahre) Mindestbefristung bei Wohnungen, unabhängig von der Unternehmereigenschaft
+    des Vermieters. -/
 def mindestbefristungVor2026 (_vermieterUnternehmer : Bool) : Nat := 36
 
-/-- Änderungstest 2 (Vorher/Nachher MRG § 29 Abs 1 Z 3 lit b ab 1.1.2026): Vor 2026 genügten
-    36 Monate auch für Unternehmer-Vermieter; seit 1.1.2026 verlangt das Gesetz beim Unternehmer
-    60 Monate (eine 4-Jahres-Befristung von 48 Monaten ist dort unwirksam), beim Privatvermieter
-    weiterhin 36 Monate. -/
+/-- Änderungstest 2 (Vorher/Nachher MRG § 29 Abs 1 Z 3 lit b ab 1.1.2026, `NOR40105102` vs.
+    `NOR40273695`): Vor 2026 genügten 36 Monate auch für Unternehmer-Vermieter; seit 1.1.2026
+    verlangt das Gesetz beim Unternehmer 60 Monate (eine 4-Jahres-Befristung von 48 Monaten ist dort
+    unwirksam), beim Privatvermieter weiterhin 36 Monate. -/
 theorem test_mrg_2026_befristung_unternehmer_vs_privat :
     mindestbefristungVor2026 true = 36 ∧
     MRG.Mietvertrag.mindestbefristungMonate true = 60 ∧
@@ -106,20 +142,30 @@ theorem test_estg_2027_familienbonus_75_25 :
       EStG.Absetzbetraege.fbpJahrAnteilCent false .dreiViertel = 50004 := by
   decide
 
-/-! ## VGG § 10 Abs 2a & § 12 Abs 2a („Recht auf Reparatur“ 2026) -/
+/-! ## VGG § 10 Abs 2a & § 12 Abs 2a („Recht auf Reparatur“ 2026)
 
-/-- Vergleichsregel vor der 2026er Novelle: keine 1-Jahres-Verlängerung bei Verbesserung. -/
-def gewaehrleistungsfristVor2026 (g : FAGG.Verbraucherkauf.Kaufgegenstand) : Nat :=
+Altfassung VGG § 10 Abs 1 vom 31. Dezember 2025 (`NOR40237871`):
+„(1) Der Unternehmer leistet Gewähr für jeden Mangel, der bei Übergabe der Ware vorliegt und
+innerhalb von zwei Jahren nach diesem Zeitpunkt hervorkommt.“ — Abs 2a (einjährige Verlängerung
+bei Verbesserung) existierte vor der 2026er Novelle nicht. Für unbewegliche Sachen galt wie
+weiterhin ABGB § 933 Abs 1 (`NOR40237220`) mit drei Jahren.
+-/
+
+/-- Gewährleistungsfrist nach VGG § 10 Abs 1 in der Fassung vom 31. Dezember 2025 (`NOR40237871`,
+    24 Monate für bewegliche Waren ohne Verlängerung bei Verbesserung) bzw. ABGB § 933 Abs 1
+    (`NOR40237220`, 36 Monate für unbewegliche Sachen). -/
+def gewaehrleistungsfristVor2026 (g : FAGG.Verbraucherkauf.Kaufgegenstand)
+    (_verbessert : Bool) : Nat :=
   match g with
   | .unbeweglicheSache => 36
   | _ => 24
 
-/-- Änderungstest 6 (Vorher/Nachher VGG § 10 Abs 2a, 2026): Vor der Novelle blieb die
-    Gewährleistungsfrist beweglicher Waren auch nach Verbesserung bei 24 Monaten; seit 2026
-    verlängert eine Verbesserung sie im Verbraucherkauf einmalig auf 36 Monate (im Privat- oder
-    B2B-Kauf bleibt es bei 24 Monaten). -/
+/-- Änderungstest 6 (Vorher/Nachher VGG § 10 Abs 2a, `NOR40237871` vs. `NOR40279639`): Vor der
+    Novelle 2026 blieb die Gewährleistungsfrist beweglicher Waren auch nach Verbesserung bei
+    24 Monaten; seit 2026 verlängert eine Verbesserung sie im Verbraucherkauf einmalig auf
+    36 Monate (im Privat- oder B2B-Kauf bleibt es bei 24 Monaten). -/
 theorem test_vgg_2026_recht_auf_reparatur :
-    gewaehrleistungsfristVor2026 .beweglicheNeuware = 24 ∧
+    gewaehrleistungsfristVor2026 .beweglicheNeuware true = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware true = 36 ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate false .beweglicheNeuware true = 24 := by
