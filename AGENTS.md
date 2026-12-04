@@ -163,6 +163,12 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
 
+* 2026-12-04 (Unterbrechung): Endet die Sitzung des Hauptagenten, stoppen auch die Subagenten im
+  Hintergrund. Nach dem Neustart sofort prüfen, welche Pakete offen sind (`paket/tmp-AP*`, ungetrackte
+  Dateien), und die Agenten per Nachricht fortsetzen, nicht neu starten; ihr Verlauf bleibt erhalten.
+* 2026-12-04 (Review, offen): `BgldJSchG/Querschnitt.lean:93` und `NOeJG/Querschnitt.lean:97` liefern
+  für den Erwerb von Rauschmitteln `false` („nicht verboten“), obwohl das Landesgesetz den Erwerb nicht
+  regelt; `Jugendschutz.darf` macht daraus `some true`. Ehrlich wäre `none` wie bei der Abgabe.
 * 2026-12-04 (AP 10): Eine Frage sprach vom „Ende des Schuljahres“, das Gesetz (§ 11 Abs 3 SchPflG)
   vom „Ende des Unterrichtsjahres“, zwei Monate früher. Die Antwort „Ja“ stimmte nur für das
   Unterrichtsjahr. Fragen müssen die Fachbegriffe des Gesetzes verwenden, auch wenn der Alltag sie
