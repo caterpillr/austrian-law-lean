@@ -5301,7 +5301,9 @@
       "nummer": "293",
       "dokumentnummer": "NOR40270820",
       "dateien": [
-        "AustrianLawLean/EO/Existenzminimum.lean"
+        "AustrianLawLean/EO/Existenzminimum.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
       ],
       "notiz": "nur § 293 Abs 1 lit a sublit bb und Abs 2 (Richtsatz) zitiert"
     },
@@ -6721,6 +6723,158 @@
         "AustrianLawLean/Faelle/Versammlung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40139563",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean"
+      ],
+      "notiz": "Art. 1 § 1"
+    },
+    {
+      "kurz": "DSG",
+      "gesetzesnummer": "10001597",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40262693",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean"
+      ],
+      "notiz": "Art. 2 § 24, Abs 1, 4, 7, 8 zitiert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247577",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40257117",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40257118",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40257120",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40257125",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40278073",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40193317",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40112630",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40278074",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40205575",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40278075",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40205578",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -7695,6 +7849,48 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/StGG/Grundrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DSG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/DSGVO/Betroffenenrechte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MeldeG 1991 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG 1985 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean",
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG 1985 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verleihung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StbG 1985 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StbG/Verlust.lean"
       ]
     }
   ],

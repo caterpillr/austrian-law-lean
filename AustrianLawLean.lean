@@ -198,3 +198,11 @@ import AustrianLawLean.EMRK.Eingriff
 import AustrianLawLean.Faelle.Versammlung
 import AustrianLawLean.Fragen.Grundrechte
 import AustrianLawLean.StGG.Grundrechte
+import AustrianLawLean.DSG.Grundrecht
+import AustrianLawLean.DSGVO.Betroffenenrechte
+import AustrianLawLean.Faelle.Einbuergerung
+import AustrianLawLean.Fragen.Datenschutz
+import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.StbG.Lebensunterhalt
+import AustrianLawLean.StbG.Verleihung
+import AustrianLawLean.StbG.Verlust

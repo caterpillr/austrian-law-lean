@@ -1,0 +1,205 @@
+import AustrianLawLean.StbG.Verleihung
+import AustrianLawLean.StbG.Lebensunterhalt
+import AustrianLawLean.StbG.Verlust
+
+/-!
+# Fall 26: Der Weg zur Staatsbürgerschaft
+
+## Sachverhalt
+
+Dilara, Staatsangehörige eines Drittstaats, kam am 1. Jänner 2016 nach Österreich und hat seither
+einen Aufenthaltstitel; niedergelassen (§ 2 Abs 2 NAG) ist sie seit dem ersten Tag. Bis zum 4.
+Dezember 2026 sind das 131 volle Monate. In dieser Zeit war sie zusammen 14 Monate im Ausland
+(Besuche bei der Familie und acht Monate Pflege ihrer Mutter). Sie arbeitet in Teilzeit: In den
+letzten zwölf Monaten vor dem Antrag verdiente sie 2 100 Euro monatlich, davor 1 900 Euro. Miete
+(520 Euro) und eine Kreditrate (130 Euro) belasten sie regelmäßig mit 650 Euro. Sie hat ein
+Deutschzeugnis und die Staatsbürgerschaftsprüfung der Landesregierung bestanden; Vorstrafen und
+andere Hindernisse gibt es nicht, und sie hat ihre frühere Staatsangehörigkeit aufgegeben.
+
+Kann Dilara eingebürgert werden? Was ändert sich, wenn sie 26 statt 14 Monate im Ausland war, wenn
+sie im Lebensunterhaltszeitraum ein Jahr nur Arbeitslosengeld hatte, wenn sie die Prüfung nicht
+bestanden hat, wenn sie seit fünf Jahren mit einem Staatsbürger verheiratet ist (und nur sechs
+Jahre da ist) oder Deutsch auf B2 nachweist, wenn sie die alte Staatsangehörigkeit behält, und was
+passiert, wenn sie als Staatsbürgerin später auf Antrag eine andere Staatsangehörigkeit annimmt?
+
+## Was der Fall zeigt
+
+Der Fall führt durch die Module `StbG/Verleihung.lean`, `StbG/Lebensunterhalt.lean` und
+`StbG/Verlust.lean`.
+
+* **Regulärer Weg:** 131 Monate rechtmäßiger Aufenthalt, 131 davon niedergelassen und 14 Monate Ausland
+  (weniger als 20 v.H. von 120) erfüllen § 10 Abs 1 Z 1; mit Lebensunterhalt, Nachweisen und
+  allgemeinen Voraussetzungen ist die Verleihung zulässig, aber kein Anspruch
+  (`dilara_regulaer`).
+* **Auslandsaufenthalt über 20 v.H.:** Bei 26 Monaten Ausland (mehr als 24) wird der Fristenlauf
+  unterbrochen (§ 15 Abs 1 Z 3); die Aufenthaltsvoraussetzung ist nicht erfüllt, das Ergebnis ist
+  `fehlt .aufenthalt` (`dilara_zu_lange_im_ausland`).
+* **Lebensunterhalt über 36 Monate:** Das Nettoeinkommen (Einkünfte abzüglich Miete und Kredit)
+  muss im Durchschnitt dem Durchschnitt der Richtsätze der letzten drei Jahre entsprechen. Mit einem
+  Jahr Arbeitslosengeld in diesem Zeitraum reicht es nicht; Dilara kann aber einen anderen
+  36-Monats-Zeitraum der letzten sechs Jahre geltend machen, in dem es reicht, solange die letzten
+  sechs Monate dabei sind (`dilara_lebensunterhalt`, `dilara_lebensunterhalt_luecke`).
+* **Deutschnachweis und Prüfung:** Ohne bestandene Prüfung und ohne Schulabschluss in Geschichte und
+  Sozialkunde fehlen die Nachweise nach § 10a, auch wenn alles andere stimmt
+  (`dilara_ohne_pruefung`).
+* **Kürzere Fristen (§ 11a):** Als Ehegattin eines Staatsbürgers (fünf Jahre Ehe im gemeinsamen
+  Haushalt) hat sie nach sechs Jahren einen Anspruch; derselbe Aufenthalt genügt für den regulären
+  Weg nicht (`dilara_ehe`). Mit Deutsch auf B2 gilt der Weg des § 11a Abs 6 Z 1, ohne den Nachweis nicht
+  (`dilara_b2`).
+* **Doppelte Staatsangehörigkeit:** Wer die Handlungen zum Ausscheiden aus dem bisherigen Staatsverband
+  unterlässt, obwohl sie möglich und zumutbar sind, darf nicht eingebürgert werden (§ 10 Abs 3;
+  `dilara_alte_staatsangehoerigkeit`).
+* **Verlust:** Nimmt Dilara als Staatsbürgerin auf Antrag eine fremde Staatsangehörigkeit an,
+  verliert sie die österreichische, wenn ihr die Beibehaltung nicht vorher bewilligt wurde
+  (`dilara_verlust`).
+
+## Verwendete Normen
+
+RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten
+Modulen: StbG 1985 § 10 (`NOR40278073`), § 10a (`NOR40193317`), § 11 (`NOR40112630`), § 11a
+(`NOR40278074`), § 12 (`NOR40205575`), § 15 (`NOR40278075`), § 27 (`NOR40205578`); ASVG § 293
+(`NOR40270820`, Richtsätze, in `StbG/Lebensunterhalt.lean`). Rechtsprechung: VwGH Ro 2025/01/0003
+(Aufenthaltsfristen, Anwesenheit vier Fünftel), Ra 2025/01/0217 und Ra 2025/01/0244 (Verlust).
+
+## Nicht modelliert
+
+* Die genaue Fristberechnung (Tage, Monate, Zeitpunkt der Entscheidung), die Neuberechnung der Frist
+  nach einer Unterbrechung (Aufrufer liefert die Monate seit der letzten rechtmäßigen Einreise) und
+  die Frage, ob der Fremde „niedergelassen“ war.
+* Die Abwägung des Gesamtverhaltens nach § 11, die Beibehaltung (§ 28), Gebühren, Verfahren und die
+  Staatsbürgerschaftsprüfung selbst. Lebensunterhalt: der einmalige Freibetrag nach § 292 Abs 3 ASVG
+  und das Kinderbetreuungsgeld. Der Fall verwendet den Richtsatz für Alleinstehende.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Faelle.Einbuergerung
+
+open StbG.Verleihung StbG.Lebensunterhalt
+
+/-- Dilara: kein Ehegatte, nicht durch Entziehung Fremde geworden, sonst keine Besonderheiten. -/
+def dilara : Person := grundPerson
+
+/-- Dilara hat ein Deutschzeugnis und die Staatsbürgerschaftsprüfung bestanden. -/
+def nachweise : Nachweise :=
+  { keineNachweise with deutschNachweis := true, pruefungBestanden := true }
+
+/-- Keine Hindernisse; die alte Staatsangehörigkeit wurde aufgegeben (§ 10 Abs 3). -/
+def allgemeinOk : Allgemein :=
+  { keineVerurteilungenOderVerfahren := true, internationaleBeziehungenUnberuehrt := true,
+    bejahendEingestellt := true, keineSchaedlichenBeziehungen := true,
+    verleihungshindernisAbs2 := false, ausscheidenUnterlassenAbs3 := false }
+
+/-- Dilaras Aufenthalt: 131 Monate, alle niedergelassen, 14 Monate im Ausland. -/
+def aufenthalt : Aufenthalt :=
+  { rechtmaessigMonate := 131, niedergelassenMonate := 131, auslandMonate := 14 }
+
+/-- Die geltend gemachten 36 Monate: in den letzten zwölf Monaten 2 100 Euro, davor 1 900 Euro,
+    jeweils 650 Euro regelmäßige Aufwendungen. -/
+def monate : List Monat :=
+  (List.range 36).map fun i =>
+    { vorAntrag := i + 1, einkuenfte := if i < 12 then 210000 else 190000, aufwendungen := 65000 }
+
+/-- Ein ungünstiger Zeitraum: nach zehn guten Monaten zwölf Monate nur 900 Euro Arbeitslosengeld
+    (bei unveränderten Aufwendungen), dann 14 Monate mit 1 900 Euro. Die letzten sechs Monate sind
+    wieder 1 900 Euro. -/
+def monateLuecke : List Monat :=
+  (List.range 36).map fun i =>
+    { vorAntrag := i + 1,
+      einkuenfte := if i < 10 then 210000 else if i < 22 then 90000 else 190000,
+      aufwendungen := 65000 }
+
+/-- Der Lebensunterhalt nach § 10 Abs 1 Z 7 für einen Zeitraum, ohne Sozialhilfe und ohne
+    Ausnahme nach Abs 1b. -/
+def lebensunterhalt (ms : List Monat) : Bool :=
+  lebensunterhaltGesichert richtsaetze2024bis2026 ms true false
+
+/-- Befund: Dilara erfüllt auf dem regulären Weg alle Voraussetzungen; die Verleihung ist zulässig,
+    ein Anspruch besteht auf diesem Weg nicht. -/
+theorem dilara_regulaer :
+    lebensunterhalt monate = true ∧
+    pruefe .regulaer dilara aufenthalt (lebensunterhalt monate) nachweise allgemeinOk
+      = .verleihungZulaessig := by
+  decide
+
+/-- Befund: Mit 26 statt 14 Monaten im Ausland (mehr als 20 v.H. von 120 Monaten) ist die
+    Aufenthaltsvoraussetzung nicht erfüllt; die Frist beginnt mit der letzten rechtmäßigen Einreise
+    neu zu laufen. -/
+theorem dilara_zu_lange_im_ausland :
+    pruefe .regulaer dilara { aufenthalt with auslandMonate := 26 } (lebensunterhalt monate)
+      nachweise allgemeinOk = .fehlt .aufenthalt ∧
+    pruefe .regulaer dilara { aufenthalt with auslandMonate := 24 } (lebensunterhalt monate)
+      nachweise allgemeinOk = .verleihungZulaessig := by
+  decide
+
+/-- Befund: Mit einem Jahr Arbeitslosengeld im geltend gemachten Zeitraum reicht das Einkommen
+    nicht; mit dem früheren Zeitraum schon (Dilara wählt den Zeitraum der letzten sechs Jahre). -/
+theorem dilara_lebensunterhalt_luecke :
+    lebensunterhalt monateLuecke = false ∧
+    pruefe .regulaer dilara aufenthalt (lebensunterhalt monateLuecke) nachweise allgemeinOk
+      = .fehlt .lebensunterhalt ∧
+    pruefe .regulaer dilara aufenthalt (lebensunterhalt monate) nachweise allgemeinOk
+      = .verleihungZulaessig := by
+  decide
+
+/-- Befund: Der Lebensunterhaltszeitraum muss die letzten sechs Monate vor dem Antrag enthalten;
+    ein Zeitraum, in dem der Monat unmittelbar vor dem Antrag fehlt (stattdessen ein Monat davor),
+    ist unzulässig. -/
+theorem dilara_lebensunterhalt :
+    zeitraumZulaessig monate = true ∧
+    zeitraumZulaessig ({ vorAntrag := 40, einkuenfte := 210000, aufwendungen := 65000 } :: monate.tail)
+      = false := by
+  decide
+
+/-- Befund: Ohne bestandene Prüfung (und ohne Schulabschluss) fehlen die Nachweise nach § 10a. -/
+theorem dilara_ohne_pruefung :
+    pruefe .regulaer dilara aufenthalt (lebensunterhalt monate)
+      { nachweise with pruefungBestanden := false } allgemeinOk = .fehlt .nachweise := by
+  decide
+
+/-- Befund: Dilara ist seit fünf Jahren mit einem Staatsbürger verheiratet (gemeinsamer Haushalt)
+    und hat 72 Monate Aufenthalt: Auf dem Weg nach § 11a Abs 1 besteht ein Anspruch, auf dem
+    regulären Weg fehlt die Aufenthaltsdauer. -/
+theorem dilara_ehe :
+    let ehefrau : Person :=
+      { dilara with ehegatteStaatsbuerger := true, eheJahre := 5, gemeinsamerHaushalt := true }
+    let sechsJahre : Aufenthalt :=
+      { rechtmaessigMonate := 72, niedergelassenMonate := 72, auslandMonate := 5 }
+    pruefe .ehegatte ehefrau sechsJahre (lebensunterhalt monate) nachweise allgemeinOk = .anspruch ∧
+    pruefe .regulaer ehefrau sechsJahre (lebensunterhalt monate) nachweise allgemeinOk
+      = .fehlt .aufenthalt ∧
+    pruefe .ehegatte dilara sechsJahre (lebensunterhalt monate) nachweise allgemeinOk
+      = .fehlt .weg := by
+  decide
+
+/-- Befund: Mit Deutsch auf B2 und 80 Monaten Aufenthalt gilt der Weg des § 11a Abs 6 Z 1 (Anspruch);
+    ohne den B2-Nachweis steht dieser Weg nicht offen. Das B2-Zeugnis ersetzt den Nachweis nach
+    § 10a Abs 1 Z 1, die Prüfung bleibt verlangt. -/
+theorem dilara_b2 :
+    let achtzigMonate : Aufenthalt :=
+      { rechtmaessigMonate := 80, niedergelassenMonate := 80, auslandMonate := 0 }
+    let b2 : Nachweise := { nachweise with deutschB2 := true }
+    pruefe .deutschB2 dilara achtzigMonate (lebensunterhalt monate) b2 allgemeinOk = .anspruch ∧
+    pruefe .deutschB2 dilara achtzigMonate (lebensunterhalt monate) nachweise allgemeinOk
+      = .fehlt .weg := by
+  decide
+
+/-- Befund: Hat Dilara die Handlungen für das Ausscheiden aus ihrem bisherigen Staatsverband
+    unterlassen, obwohl sie möglich und zumutbar wären (§ 10 Abs 3 Z 1), fehlt eine allgemeine
+    Voraussetzung. -/
+theorem dilara_alte_staatsangehoerigkeit :
+    pruefe .regulaer dilara aufenthalt (lebensunterhalt monate) nachweise
+      { allgemeinOk with ausscheidenUnterlassenAbs3 := true }
+      = .fehlt .allgemeineVoraussetzungen := by
+  decide
+
+/-- Befund: Als Staatsbürgerin verliert Dilara die Staatsbürgerschaft, wenn sie auf Antrag eine
+    fremde Staatsangehörigkeit erwirbt, ohne dass ihr die Beibehaltung bewilligt wurde (§ 27 Abs 1);
+    mit Bewilligung nicht. -/
+theorem dilara_verlust :
+    StbG.Verlust.verliert StbG.Verlust.erwachsenerAntrag = true ∧
+    StbG.Verlust.verliert { StbG.Verlust.erwachsenerAntrag with beibehaltungBewilligt := true }
+      = false := by
+  decide
+
+end AustrianLawLean.Faelle.Einbuergerung
