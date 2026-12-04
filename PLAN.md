@@ -452,6 +452,64 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Fischereiberechtigter, Schonzeiten und Brittelmaße (meist Verordnung), Mindestalter. Länderauswahl
   nach Muster `Jugendschutz.lean`. *Lieferung:* Fall 4.5.
 
+### Ring 6 — Lücken im Alltag und Anschlüsse (seit 4. 12. 2026)
+
+Harald will nach Ring 5 weiter in die Breite, immer an Vorhandenes anschließend: je Paket ein
+Sonnet-Subagent nach `PAKET.md`, seriell, nach jedem Paket Commit. Reviews kommen gesammelt, wenn die
+Breite steht und quer verknüpft werden kann (Liste unter „Review-Stand“). Paragraphen sind Kandidaten
+aus dem Gedächtnis; maßgeblich ist das RIS.
+
+- **AP 44 — Urlaub & Arbeitszeit (UrlG, AZG, ARG):** Urlaubsausmaß und Steigerung (§ 2 UrlG),
+  Verbrauch und Vereinbarung (§ 4), Verjährung (§ 4 Abs 5), Erkrankung im Urlaub (§ 5), Urlaubsentgelt
+  (§ 6), Ersatzleistung (§ 10); AZG: Normalarbeitszeit (§ 3), Höchstgrenzen (§ 9), Überstunden und
+  Zuschlag (§§ 6, 10), Ruhepausen und tägliche Ruhezeit (§§ 11, 12); ARG: Wochenend- und Feiertagsruhe
+  (§§ 3, 7), Feiertage (§ 7 Abs 2), Feiertagsentgelt (§ 9). Anschluss: `AngG/`, `EFZG/`, `KJBG/`.
+  *Lieferung:* Fall 2.9.
+- **AP 45 — Konsumentenschutz (KSchG):** Verbraucherbegriff (§ 1), Rücktritt bei Haustürgeschäften
+  (§ 3), Rücktritt bei Nichteintritt von Umständen (§ 3a), Kostenvoranschlag (§ 5), unzulässige
+  Vertragsbestandteile (§§ 6, 6a), Gewährleistung (§ 9), Dauerschuldverhältnisse (§ 15), Gerichtsstand
+  (§ 14). Ohne §§ 27b ff (Heimvertrag, AP 52). Anschluss: `FAGG/`, `ABGB/Kauf`, `JN/`. *Lieferung:* Fall 4.6.
+- **AP 46 — ORF-Beitrag (ORF-Beitrags-Gesetz 2024):** Beitragspflicht je Hauptwohnsitz, Höhe,
+  Befreiungen (Verweis auf Rundfunkgebühren- bzw. Fernmeldegebührenrecht), Landesabgaben, Unternehmen
+  (Kommunalsteuer-Bezug), Zahlungsfristen. Anschluss: `MeldeG/`, `KommStG/`. *Lieferung:* Fall 7.6.
+- **AP 47 — Suchtmittel & Rauchverbot (SMG, TNRSG):** Erwerb und Besitz (§ 27 SMG), Grenzmenge
+  (§ 28b), Vorgehen bei Eigengebrauch (§§ 12 ff, 35 SMG: vorläufiger Rücktritt), gesundheitsbezogene
+  Maßnahmen; TNRSG: Rauchverbote (§§ 12, 13), Abgabe an Jugendliche, Strafen. Anschluss:
+  `Grundlagen/Jugendschutz`, `StPO/Diversion`, `StGB/`. *Lieferung:* Fall 6.9.
+- **AP 48 — Kryptowährungen (EStG):** Begriff (§ 27b Abs 4), laufende Einkünfte und Überschuss
+  (§ 27b Abs 2 und 3), Tausch Krypto gegen Krypto (§ 2 KryptowährungsVO), Altbestand vor 1. 3. 2021
+  (§ 124b), Sondersteuersatz 27,5 % und Regelbesteuerungsoption (§ 27a), Verlustausgleich,
+  KESt-Abzug durch inländische Dienstleister (§ 93). Anschluss: `EStG/Kapitalertraege`, `EStG/Tarif`.
+  *Lieferung:* Fall 5.8.
+- **AP 49 — Heizkostenabrechnung (HeizKG):** Anwendungsbereich, Aufteilung Grund- und
+  Verbrauchsanteil (§§ 9, 10), Abrechnung und Fristen (§§ 17, 18), Einwendungen, Verhältnis zu MRG
+  und WEG. Anschluss: `MRG/`, `WEG/`. *Lieferung:* Fall 3.6.
+- **AP 50 — Telekom (TKG 2021):** Vertragsdauer und Bindung (höchstens 24 Monate), Kündigung,
+  einseitige Vertragsänderungen und Widerspruchsrecht, Rechnung und Einspruch, Sperre bei
+  Zahlungsverzug, Rufnummernmitnahme. Anschluss: `KSchG` (AP 45), `FAGG/`. *Lieferung:* Fall 4.7.
+- **AP 51 — Auto-Abgaben (NoVAG, VersStG, Wiener Parkometerabgabe):** NoVA-Steuersatz nach
+  CO2-Ausstoß und Malus, Befreiungen (E-Autos), motorbezogene Versicherungssteuer nach kW und
+  CO2, Kurzparkzonen und Parkometerabgabe in Wien (Gesetz und Verordnung). Anschluss: `KFG/`, `StVO/`.
+  *Lieferung:* Fall 6.10.
+- **AP 52 — Pflege zu Hause und im Heim (HBeG, KSchG §§ 27b ff):** Hausbetreuungsgesetz
+  (Arbeitszeit, Ruhezeit, Betreuungsverhältnis), Förderung der 24-Stunden-Betreuung (Richtlinie nur als
+  Parameter), Heimvertrag (§§ 27b bis 27i KSchG: Inhalt, Entgeltminderung bei Abwesenheit,
+  Kündigung). Anschluss: `BPGG/`, `ABGB/Erwachsenenschutz`. *Lieferung:* Fall 2.10.
+- **AP 53 — Jagd (Landesrecht):** Jagdgesetze zweier bis dreier Länder: Jagdkarte (Voraussetzungen,
+  Verweigerung, Verlässlichkeit), Jagdgastkarte, Schonzeiten (meist Verordnung), Wildschaden.
+  Länderauswahl nach Muster `Hundehaltung.lean`. Anschluss: Fischerei (AP 43), Waffen (AP 42),
+  `ABGB/HaftungDritte`. *Lieferung:* Fall 4.8.
+- **AP 54 — Reisepass & Personalausweis (PassG):** Ausstellung, Gültigkeitsdauer (Kinder,
+  Erwachsene), Versagung und Entziehung, Gebühren (Gebührengesetz), Personalausweis als Reisedokument.
+  Anschluss: `StbG/`, `MeldeG/`. *Lieferung:* Fall 7.7.
+- **AP 55 — Abgabenverfahren (BAO):** Fristen (§§ 108 ff), Bescheid und Bescheidbeschwerde
+  (§§ 243 ff, Frist § 245), Beschwerdevorentscheidung und Vorlageantrag (§§ 262, 264), Wiederaufnahme
+  (§ 303), Verjährung (§§ 207 ff), Säumniszuschlag (§ 217), Stundung und Raten (§ 212). Anschluss:
+  `EStG/Veranlagung`, `AVG/`. *Lieferung:* Fall 5.9.
+- **AP 56 — Finanzstrafrecht (FinStrG):** Abgabenhinterziehung (§ 33), fahrlässige Verkürzung
+  (§ 34), Selbstanzeige (§ 29), Zuständigkeit Gericht/Finanzstrafbehörde (§ 53), Strafrahmen,
+  Verbandsverantwortlichkeit (§ 28a). Anschluss: `VbVG/`, `BAO` (AP 55). *Lieferung:* Fall 5.10.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
@@ -486,6 +544,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
-- Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
+- Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
