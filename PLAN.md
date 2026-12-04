@@ -340,7 +340,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Reverse Charge § 19), Kommunalsteuergesetz 1993 (23), Dienstgeberbeitrag (FLAG § 41). *Lieferung:*
   **Prüfung „Rechnung nach § 11 UStG“**, Satz „GmbH oder Einzelunternehmen: was bleibt vom Gewinn“
   als bewiesener Vergleich KöSt + KESt gegen den EStG-Tarif.
-- **AP 23 — Immobilien in Gesellschaften & Privatstiftungen:** GrEStG § 1 Abs 2a, 3 (Share Deal,
+- ~~**AP 23 — Immobilien in Gesellschaften & Privatstiftungen:**~~ Erledigt (`EStG/Vermietung.lean`, `Faelle/Zinshaus.lean`, `Fragen/Immobiliengesellschaft.lean`, `GrEStG/Anteile.lean`, `PSG/Grunderwerb.lean`, `PSG/Privatstiftung.lean`, `UStG/Vermietung.lean`). Offen: Umgründungen nach dem UmgrStG (Einbringung des Zinshauses in die GmbH, § 4 Abs 3 Z 2 und Abs 4, § 7 Abs 1 Z 2 lit c); Zuschlag nach § 7 Abs 2 GrEStG bei Widmung von Anteilen an eine Stiftung (Bemessung unklar); Erwerbergruppe und Personenkreis des § 26a GGG als Einzelfallbegriffe; Liebhaberei bei der Vermietung; Stiftungs-Körperschaftsteuer (Zwischenbesteuerung); gemischt genutzte Gebäude bei AfA und Immobiliengesellschaft; Landesrecht und Grundbuchseintragung beim Share Deal. *Ursprünglicher Plan:* GrEStG § 1 Abs 2a, 3 (Share Deal,
   Anteilsvereinigung), Vermietung (EStG § 28, Umsatzsteuer-Option § 6 Abs 2 UStG),
   Privatstiftungsgesetz (47: Errichtung, Begünstigte, Widerruf). *Lieferung:* Fall „Das Zinshaus in
   der Familien-GmbH“ (anschließend an AP 7 und AP 20).

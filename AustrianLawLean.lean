@@ -172,3 +172,10 @@ import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.IO.Insolvenzgruende
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.URG.Reorganisation
+import AustrianLawLean.EStG.Vermietung
+import AustrianLawLean.Faelle.Zinshaus
+import AustrianLawLean.Fragen.Immobiliengesellschaft
+import AustrianLawLean.GrEStG.Anteile
+import AustrianLawLean.PSG.Grunderwerb
+import AustrianLawLean.PSG.Privatstiftung
+import AustrianLawLean.UStG.Vermietung

@@ -2738,6 +2738,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40208405",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean",
         "AustrianLawLean/Pruefungen/Gesellschaftsvertrag.lean"
       ]
@@ -2749,6 +2750,7 @@
       "nummer": "6",
       "dokumentnummer": "NOR40258368",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean"
       ]
     },
@@ -2759,6 +2761,7 @@
       "nummer": "6a",
       "dokumentnummer": "NOR40098230",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean"
       ]
     },
@@ -2779,6 +2782,7 @@
       "nummer": "10",
       "dokumentnummer": "NOR40258370",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GmbHG/Gruendung.lean"
       ]
     },
@@ -3359,9 +3363,14 @@
       "nummer": "1",
       "dokumentnummer": "NOR40269926",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
-      "notiz": "nur Abs 1 Z 1 und 2 zitiert"
+      "notiz": "nur Abs 1 Z 1 und 2 zitiert",
+      "historisch": [
+        "NOR40205216"
+      ]
     },
     {
       "kurz": "GrEStG 1987",
@@ -3370,6 +3379,7 @@
       "nummer": "3",
       "dokumentnummer": "NOR40269927",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 Z 1 lit a zitiert"
@@ -3381,8 +3391,10 @@
       "nummer": "4",
       "dokumentnummer": "NOR40273537",
       "dateien": [
-        "AustrianLawLean/GrEStG/Steuer.lean",
-        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert"
     },
@@ -3393,6 +3405,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR12049301",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 Z 1 zitiert"
@@ -3404,6 +3417,7 @@
       "nummer": "6",
       "dokumentnummer": "NOR40269929",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 Z 2 zitiert"
@@ -3415,8 +3429,11 @@
       "nummer": "7",
       "dokumentnummer": "NOR40273540",
       "dateien": [
+        "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
-        "AustrianLawLean/Faelle/ErsteWohnung.lean"
+        "AustrianLawLean/PSG/Grunderwerb.lean"
       ],
       "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert"
     },
@@ -4284,6 +4301,8 @@
       "nummer": "7",
       "dokumentnummer": "NOR40254334",
       "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ]
     },
@@ -4294,6 +4313,7 @@
       "nummer": "22",
       "dokumentnummer": "NOR40269396",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ]
     },
@@ -4304,6 +4324,7 @@
       "nummer": "24",
       "dokumentnummer": "NOR40269397",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
       "notiz": "nur Abs 4 zitiert"
@@ -4378,7 +4399,9 @@
       "nummer": "10",
       "dokumentnummer": "NOR40278068",
       "dateien": [
-        "AustrianLawLean/UStG/Steuersatz.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/UStG/Steuersatz.lean",
+        "AustrianLawLean/UStG/Vermietung.lean"
       ]
     },
     {
@@ -4400,8 +4423,10 @@
       "nummer": "12",
       "dokumentnummer": "NOR40263528",
       "dateien": [
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/Vermietung.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
@@ -4681,8 +4706,10 @@
       "nummer": "6",
       "dokumentnummer": "NOR40273856",
       "dateien": [
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+        "AustrianLawLean/UStG/Vermietung.lean"
       ],
       "notiz": "Abs 1 Z 27 und Abs 3"
     },
@@ -6005,6 +6032,203 @@
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/Faelle/Insolvenzantrag.lean"
       ]
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40273543",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Z 3"
+    },
+    {
+      "kurz": "GrEStG 1987",
+      "gesetzesnummer": "10004531",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40273550",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 2w (Inkrafttreten und Übergang)"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40225594",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 und 1a"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40274823",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 Z 8 lit b, d, e"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40261067",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und Abs 2"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "124b",
+      "dokumentnummer": "NOR40280839",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude)"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40070515",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12037009",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40022047",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40217654",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12037013",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12037015",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Z 8"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12037016",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40124537",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12037039",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 Satz 1"
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12037040",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ]
+    },
+    {
+      "kurz": "PSG",
+      "gesetzesnummer": "10003154",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40119948",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean",
+        "AustrianLawLean/Faelle/Zinshaus.lean"
+      ],
+      "notiz": "Abs 2 Z 1"
     }
   ],
   "judikatur": [
@@ -6554,7 +6778,8 @@
       "norm": "UStG 1994 §6",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/UStG/Kleinunternehmer.lean"
+        "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/Vermietung.lean"
       ]
     },
     {
@@ -6864,6 +7089,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzGmbH.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GrEStG 1987 §1 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GrEStG/Anteile.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Vermietung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PSG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PSG/Privatstiftung.lean"
       ]
     }
   ],
