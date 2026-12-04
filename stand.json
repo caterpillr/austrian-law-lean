@@ -1438,6 +1438,76 @@
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12029546",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40173602",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR12029570",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40217849",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1295",
+      "dokumentnummer": "NOR12019037",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1323",
+      "dokumentnummer": "NOR12019067",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1325",
+      "dokumentnummer": "NOR12019069",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -1638,6 +1708,31 @@
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StGB §15 Abs3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "StGB §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/Faelle/Prothese.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ABGB §1325",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/Prothese.lean"
       ],
       "gesichtet": []
     }

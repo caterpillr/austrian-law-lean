@@ -96,7 +96,10 @@ Großmutter ihrem 15-jährigen Enkel ein E-Bike, der verkauft es nachts als sein
 weiter. Im zweiten Fall will ein 16-Jähriger an seinem Geburtstag eine Lehre beginnen und sich vom eigenen
 Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule. Im dritten Fall bricht ein 15-Jähriger ein
 und wird von der überraschten Bewohnerin im Schrecken mit einem Besen abgewehrt — zwischen StGB (Notwehr,
-Rücktritt, Körperverletzung, Sachbeschädigung, Einbruch) und § 4 JGG. Bewiesen wird nicht nur die Lösung,
+Rücktritt, Körperverletzung, Sachbeschädigung, Einbruch) und § 4 JGG. Im vierten Fall wird das künstliche Bein
+(Prothese) einer Person zerstört — ein Entscheidungsbaum durch StGB (§§ 5–7, 15, 28, 83–88, 125–126), ABGB
+(§§ 1295, 1323, 1325) und OGH-Rechtsprechung (RS0092466: Implantat vs. abnehmbare Sache, RS0115363: relativ
+untauglicher Versuch, RS0031108: vermehrte Bedürfnisse). Bewiesen wird nicht nur die Lösung,
 sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
 der Seite [Fälle](faelle.html).
 

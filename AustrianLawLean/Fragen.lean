@@ -11,6 +11,7 @@ import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.StGB.Delikte
+import AustrianLawLean.Faelle.Prothese
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.WEG.Beschluss
 
@@ -611,6 +612,47 @@ theorem stgb_fahrlaessige_kv_14_tage :
     StGB.Delikte.strafrahmenKv { basis with heilungsdauerTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
     StGB.Delikte.strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 :=
   StGB.Delikte.fahrlaessige_kv_14_vs_15_tage
+
+/-- **Frage:** Jemand zerstört vorsätzlich das künstliche Bein einer anderen Person (ohne weitere
+    Begleitverletzung). Ist das Körperverletzung oder Sachbeschädigung?
+    **Antwort:** Das hängt davon ab, ob die Prothese fest implantiert oder abnehmbar ist (OGH
+    RS0092466): Eine *fest implantierte* Prothese ist Teil des Körpers — niemals Sachbeschädigung,
+    sondern Körperverletzung (§§ 83 ff StGB). Eine *abnehmbare* Prothese ist hingegen eine fremde
+    Sache — bei 20 000 € Wert liegt schwere Sachbeschädigung (§ 126 Abs 1 Z 7 StGB: bis 2 Jahre,
+    doppelt so streng wie eine einfache Körperverletzung nach § 83 Abs 1) vor. -/
+theorem stgb_prothese_implantat_vs_abnehmbar :
+    let impl : Faelle.Prothese.ProtheseFall :=
+      { Faelle.Prothese.basisAbnehmbar with
+        art := .festImplantiert, koerperverletzungEingetreten := true,
+        heilungsdauerTage := 10, begleitverletzungVorsatz := true }
+    (Faelle.Prothese.pruefeStrafrecht impl).sachbeschaedigung = .keinTatbestandKeinSachobjekt ∧
+    (Faelle.Prothese.pruefeStrafrecht impl).koerperverletzung =
+      .vollendetVorsatz83 (.freiheitsstrafeMonate 0 12) ∧
+    (Faelle.Prothese.pruefeStrafrecht Faelle.Prothese.basisAbnehmbar).sachbeschaedigung =
+      .strafbar126 (.freiheitsstrafeMonate 0 24) ∧
+    (Faelle.Prothese.pruefeStrafrecht Faelle.Prothese.basisAbnehmbar).koerperverletzung =
+      .keinTatbestand := by
+  decide
+
+/-- **Frage:** Ein Angreifer schlägt jemandem gezielt aufs Bein, weiß aber *nicht*, dass es eine
+    abnehmbare 20 000-€-Prothese ist, und verletzt das Opfer körperlich nicht. Ist das
+    Sachbeschädigung oder Körperverletzung — und muss er die Prothese trotzdem bezahlen?
+    **Antwort:** Keine Sachbeschädigung (kein Vorsatz auf eine Sache, und fahrlässige
+    Sachbeschädigung ist nach § 7 Abs 1 StGB straflos), aber **strafbarer Versuch der
+    Körperverletzung** (§§ 15, 83 Abs 1 StGB: bis 1 Jahr, bloß relativ untauglicher Versuch nach
+    OGH RS0115363 und RS0098852) — und zivilrechtlich schuldet er dennoch den vollen Ersatz von
+    20 000 € (§§ 1295, 1323 ABGB), aber kein Schmerzengeld (§ 1325 ABGB). -/
+theorem stgb_prothese_unwissenheits_paradoxon :
+    let fall := { Faelle.Prothese.basisAbnehmbar with schuld := .gezieltAufBeinOhneKenntnis }
+    (Faelle.Prothese.pruefeStrafrecht fall).sachbeschaedigung = .keinTatbestandKeinVorsatz ∧
+    (Faelle.Prothese.pruefeStrafrecht fall).koerperverletzung =
+      .versuch83 (.freiheitsstrafeMonate 0 12) ∧
+    (Faelle.Prothese.pruefeZivilrecht fall).gesamtErsatzCent = 2000000 ∧
+    (Faelle.Prothese.pruefeZivilrecht fall).schmerzengeldZulaessig = false :=
+  ⟨Faelle.Prothese.unwissenheits_paradoxon.1,
+   Faelle.Prothese.unwissenheits_paradoxon.2.1,
+   Faelle.Prothese.unwissenheits_paradoxon.2.2.2.2.1,
+   Faelle.Prothese.unwissenheits_paradoxon.2.2.2.2.2⟩
 
 /-! ## Verbraucherkauf, Fernabsatz und Gewährleistung -/
 

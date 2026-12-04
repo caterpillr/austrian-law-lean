@@ -40,6 +40,7 @@ import AustrianLawLean.Fragen
 import AustrianLawLean.Faelle.EBike
 import AustrianLawLean.Faelle.Lehrling
 import AustrianLawLean.Faelle.EinbruchUndNotwehr
+import AustrianLawLean.Faelle.Prothese
 import AustrianLawLean.Pruefungen.Vereinsstatuten
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.Pruefungen.OnlineShopAGB
