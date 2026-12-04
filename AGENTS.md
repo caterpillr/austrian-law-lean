@@ -158,6 +158,13 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und
    Fragen. Gepusht wird nur mit Haralds Freigabe.
+5. **Reviews** (seit 4. 12. 2026): Ein Reviewer prüft die Pakete nach
+   `.agents/skills/semantische-pruefung/SKILL.md` und legt jedes Review als
+   `reviews/<YYYY-MM-DD>-<thema>.md` ab. Der Hauptagent gibt jedes neue Review an einen Subagenten
+   (Sonnet). Der prüft jeden Fund zuerst gegen Code und RIS, denn auch Reviews irren (etwa falsch
+   zugeschriebene Rechtssätze). Erst dann behebt er den Fund an der Wurzel oder begründet, warum er
+   nichts ändert. Der Hauptagent sieht die Änderungen durch, lässt das ganze Gate laufen und
+   committet die Review-Datei zusammen mit den Korrekturen („Review: …“, Pfad im Commit).
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
