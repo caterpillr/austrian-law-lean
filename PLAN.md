@@ -430,7 +430,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   (Wien: Tierhaltegesetz mit Hundeführschein für Listenhunde, Leinen- und Maulkorbpflicht;
   Niederösterreich: Hundehaltegesetz, auffällige Hunde), Hundeabgabe (Wien). Nicht doppelt:
   § 1320 ABGB in `ABGB/HaftungDritte`. *Lieferung:* Fall 6.7.
-- **AP 39 — Arbeitskräfteüberlassung (AÜG):** Begriff (§ 3), Entgelt und Vergleichbarkeit mit dem
+- ~~**AP 39 — Arbeitskräfteüberlassung (AÜG):**~~ Erledigt (`AUeG/Begriff.lean`, `AUeG/Entgelt.lean`, `AUeG/Grenzueberschreitend.lean`, `AUeG/Haftung.lean`, `AUeG/Pflichten.lean`, `AUeG/Vereinbarung.lean`, `Faelle/Leiharbeit.lean`, `Fragen/Leiharbeit.lean`). Offen: Verwaltungsstrafen (§ 22 AÜG), Gewerbe und Meldepflichten (§ 17), Aufzeichnungen (§ 13), Verordnungen nach § 15 (Höchstanteile, Höchstdauer, Staaten), Überlasserverpflichtungen zur Weiterbildung (§ 12 Abs 5), Arbeitnehmerschutz im Einzelnen (§ 6a), Betriebspensionen im Einzelnen (§ 10 Abs 1a Satz 2 bis 5), Vergleichbarkeit nach § 10 Abs 4, Subüberlassung, Konzernprivileg (§ 1), Entsendung (LSD-BG), kollektivvertragliche Entgelte der Zeitarbeit. *Ursprünglicher Plan:* Begriff (§ 3), Entgelt und Vergleichbarkeit mit dem
   Beschäftigerbetrieb (§ 10), Vereinbarungen (§ 11), Mitteilungspflichten (§ 12), Fürsorgepflichten
   des Beschäftigers (§ 6), Haftung des Beschäftigers (§ 14), grenzüberschreitende Überlassung im
   Überblick. *Lieferung:* Fall 2.8.
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
