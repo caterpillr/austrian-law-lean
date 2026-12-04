@@ -459,7 +459,7 @@ Sonnet-Subagent nach `PAKET.md`, seriell, nach jedem Paket Commit. Reviews komme
 Breite steht und quer verknüpft werden kann (Liste unter „Review-Stand“). Paragraphen sind Kandidaten
 aus dem Gedächtnis; maßgeblich ist das RIS.
 
-- **AP 44 — Urlaub & Arbeitszeit (UrlG, AZG, ARG):** Urlaubsausmaß und Steigerung (§ 2 UrlG),
+- ~~**AP 44 — Urlaub & Arbeitszeit (UrlG, AZG, ARG):**~~ Erledigt (`ARG/Feiertage.lean`, `ARG/Wochenruhe.lean`, `AZG/Arbeitszeit.lean`, `AZG/Ruhezeiten.lean`, `Faelle/UrlaubUeberstunden.lean`, `Fragen/Urlaub.lean`, `UrlG/Anspruch.lean`, `UrlG/Ersatzleistung.lean`, `UrlG/Urlaubsentgelt.lean`). Offen: Teilzeit und Karenz bei der Ersatzleistung (§ 10 Abs 4), Zusatzurlaub (§ 10a), Umstellung auf Kalenderjahr (§ 2 Abs 4), Gleitzeit und Durchrechnung der Normalarbeitszeit (§§ 4 bis 5a AZG), Sonderbranchen (§§ 13b, 18, 19a AZG), Kurzpausen und Nachtschwerarbeit, durchlaufende Mehrschichtarbeit und Ausnahmen der Wochenend- und Feiertagsruhe (§§ 10 bis 18 ARG), Strafen (§ 28 AZG, § 27 ARG), Fristen und Verjährung der Ersatzleistung. *Ursprünglicher Plan:* Urlaubsausmaß und Steigerung (§ 2 UrlG),
   Verbrauch und Vereinbarung (§ 4), Verjährung (§ 4 Abs 5), Erkrankung im Urlaub (§ 5), Urlaubsentgelt
   (§ 6), Ersatzleistung (§ 10); AZG: Normalarbeitszeit (§ 3), Höchstgrenzen (§ 9), Überstunden und
   Zuschlag (§§ 6, 10), Ruhepausen und tägliche Ruhezeit (§§ 11, 12); ARG: Wochenend- und Feiertagsruhe
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ).
+- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

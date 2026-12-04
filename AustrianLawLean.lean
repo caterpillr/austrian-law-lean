@@ -365,3 +365,12 @@ import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
+import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.ARG.Wochenruhe
+import AustrianLawLean.AZG.Arbeitszeit
+import AustrianLawLean.AZG.Ruhezeiten
+import AustrianLawLean.Faelle.UrlaubUeberstunden
+import AustrianLawLean.Fragen.Urlaub
+import AustrianLawLean.UrlG.Anspruch
+import AustrianLawLean.UrlG.Ersatzleistung
+import AustrianLawLean.UrlG.Urlaubsentgelt

@@ -2129,7 +2129,9 @@
       "dokumentnummer": "NOR40144614",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
     {
@@ -2140,7 +2142,9 @@
       "dokumentnummer": "NOR40137145",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
     {
@@ -2151,7 +2155,9 @@
       "dokumentnummer": "NOR12097974",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
     {
@@ -2183,7 +2189,9 @@
       "nummer": "3",
       "dokumentnummer": "NOR12095918",
       "dateien": [
+        "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -2194,7 +2202,9 @@
       "nummer": "9",
       "dokumentnummer": "NOR40206201",
       "dateien": [
+        "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -2205,7 +2215,9 @@
       "nummer": "10",
       "dokumentnummer": "NOR40206202",
       "dateien": [
+        "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -2216,7 +2228,9 @@
       "nummer": "11",
       "dokumentnummer": "NOR40196082",
       "dateien": [
+        "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -2227,7 +2241,9 @@
       "nummer": "12",
       "dokumentnummer": "NOR40206203",
       "dateien": [
+        "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -12071,6 +12087,109 @@
         "AustrianLawLean/OoeFischG/Schonzeit.lean",
         "AustrianLawLean/Faelle/Angelurlaub.lean"
       ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40028855",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12097975",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Urlaubsentgelt.lean"
+      ]
+    },
+    {
+      "kurz": "UrlG",
+      "gesetzesnummer": "10008376",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40247600",
+      "dateien": [
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/UrlG/Ersatzleistung.lean"
+      ],
+      "historisch": [
+        "NOR40031557"
+      ],
+      "notiz": "historisch: Fassung bis 31.10.2022 (Abs 2) zum Vergleich in UrlG/Ersatzleistung.lean"
+    },
+    {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40090336",
+      "dateien": [
+        "AustrianLawLean/AZG/Arbeitszeit.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40090346",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12099991",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12099993",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40213419",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40243257",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -13901,6 +14020,70 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/WaffG/Registrierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrlG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrlG/Urlaubsentgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UrlG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UrlG/Ersatzleistung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AZG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AZG/Ruhezeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AZG/Ruhezeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ARG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ARG/Wochenruhe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ARG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ARG/Feiertage.lean"
       ]
     }
   ],
