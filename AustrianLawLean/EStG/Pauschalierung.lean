@@ -1,0 +1,253 @@
+import AustrianLawLean.EStG.Gewinnermittlung
+import AustrianLawLean.UStG.Kleinunternehmer
+
+/-!
+# Pauschalierung: Basispauschalierung und Kleinunternehmerpauschalierung (§ 17 EStG 1988)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40279889`);
+§ 10 (`NOR40279887`) steht im Modul `EStG.Gewinnermittlung`.
+
+Zitate:
+* **§ 17 Abs 1 EStG** (gekürzt): „Bei den Einkünften aus einer Tätigkeit im Sinne des § 22 oder des
+  § 23 können die Betriebsausgaben im Rahmen der Gewinnermittlung gemäß § 4 Abs. 3 mit einem
+  Durchschnittssatz ermittelt werden. Der Durchschnittssatz beträgt – bei freiberuflichen oder
+  gewerblichen Einkünften aus einer kaufmännischen oder technischen Beratung, einer Tätigkeit im Sinne
+  des § 22 Z 2 sowie aus einer schriftstellerischen, vortragenden, wissenschaftlichen, unterrichtenden
+  oder erzieherischen Tätigkeit 6%, ab der Veranlagung 2026 höchstens jedoch 25 200 €, – sonst ab der
+  Veranlagung 2026 15%, höchstens jedoch 63 000 €, der Umsätze im Sinne des § 125 Abs. 1 der
+  Bundesabgabenordnung. Daneben dürfen nur folgende Ausgaben als Betriebsausgaben abgesetzt werden:
+  Ausgaben für den Eingang an Waren, Rohstoffen, Halberzeugnissen, Hilfsstoffen und Zutaten, […] sowie
+  Ausgaben für Löhne (einschließlich Lohnnebenkosten) und für Fremdlöhne, soweit diese unmittelbar in
+  Leistungen eingehen, die den Betriebsgegenstand des Unternehmens bilden, weiters Beiträge im Sinne
+  des § 4 Abs. 4 Z 1, […]“
+* **§ 17 Abs 2 EStG:** „Die Anwendung des Durchschnittssatzes gemäß Abs. 1 setzt voraus, daß 1. keine
+  Buchführungspflicht besteht und auch nicht freiwillig Bücher geführt werden, die eine
+  Gewinnermittlung nach § 4 Abs. 1 ermöglichen und 2. die Umsätze im Sinne des § 125 Abs. 1 der
+  Bundesabgabenordnung des vorangegangenen Wirtschaftsjahres ab der Veranlagung 2026 nicht mehr als
+  420 000 Euro betragen.“
+* **§ 17 Abs 3 EStG:** „[…] so ist eine erneute Ermittlung der Betriebsausgaben mittels des
+  Durchschnittssatzes gemäß Abs. 1 frühestens nach Ablauf von fünf Wirtschaftsjahren zulässig.“
+* **§ 17 Abs 3a Z 1 EStG:** „Die pauschale Gewinnermittlung betrifft Einkünfte gemäß § 22 oder § 23
+  mit Ausnahme von Einkünften aus einer Tätigkeit eines Gesellschafters gemäß § 22 Z 2 zweiter
+  Teilstrich, als Aufsichtsratsmitglied oder als Stiftungsvorstand.“
+* **§ 17 Abs 3a Z 2 EStG** (gekürzt): „Die Pauschalierung kann angewendet werden, wenn die
+  Umsatzsteuerbefreiung gemäß § 6 Abs. 1 Z 27 UStG 1994 für Kleinunternehmer auf sämtliche Umsätze des
+  Veranlagungsjahres anwendbar ist oder nur deswegen nicht anwendbar ist, weil – auch Umsätze erzielt
+  wurden, die zu Einkünften führen, die gemäß Z 1 von der Pauschalierung nicht betroffen sind, oder –
+  auf die Anwendung der Umsatzsteuerbefreiung gemäß § 6 Abs. 3 UStG 1994 verzichtet wurde.“
+* **§ 17 Abs 3a Z 3 lit a und b EStG** (gekürzt): „Gewinn ist der Unterschiedsbetrag zwischen den
+  Betriebseinnahmen (ohne Umsatzsteuer) und den gemäß Z 4 pauschal ermittelten Betriebsausgaben. […]
+  a) Neben den pauschalen Betriebsausgaben sind Beiträge gemäß § 4 Abs. 4 Z 1, […] zu berücksichtigen;
+  […] b) Weitere Betriebsausgaben und Entnahmen sind nicht zu berücksichtigen.“
+* **§ 17 Abs 3a Z 4 EStG:** „Die pauschalen Betriebsausgaben betragen 45% der Betriebseinnahmen gemäß
+  Z 3, höchstens aber 24 750 Euro. Abweichend davon betragen die pauschalen Betriebsausgaben bei einem
+  Dienstleistungsbetrieb 20% der Betriebseinnahmen gemäß Z 3, höchstens aber 11 000 Euro.“
+* **§ 17 Abs 3a Z 5 Satz 2 EStG:** „Bei einem Betrieb, der nicht ausschließlich Dienstleistungen
+  erbringt, ist für die Anwendung des Pauschalsatzes die Tätigkeit maßgeblich, aus der die höheren
+  Betriebseinnahmen stammen.“
+* **§ 17 Abs 3a Z 9 EStG:** „Wird von der Ermittlung des Gewinnes gemäß Z 1 bis Z 8 freiwillig auf
+  eine andere Form der Gewinnermittlung übergegangen, ist eine erneute Ermittlung des Gewinnes gemäß
+  Z 1 bis Z 8 frühestens nach Ablauf von drei Wirtschaftsjahren zulässig.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 gelesen).
+* **VwGH Ra 2025/15/0103** (Rechtssatz, 3. Juni 2026, Stammrechtssatz): „Führt ein Steuerpflichtiger
+  mehrere Betriebe, kann er für jeden Betrieb gesondert entscheiden, ob er die Pauschalierung in
+  Anspruch nimmt“. Das Modell betrachtet nur einen Betrieb.
+* Die übrigen Treffer betreffen § 17 Abs 6 (Werbungskostenpauschalen) und ältere Fassungen.
+
+## Befunde
+
+* **Der Deckel greift nie bei der Kleinunternehmergrenze (`deckel_bei_kleinunternehmergrenze`):**
+  45 % von 55 000 Euro sind genau 24 750 Euro und 20 % genau 11 000 Euro. Wer die
+  Kleinunternehmergrenze einhält, kommt also nie an die Höchstbeträge; sie wirken erst darüber
+  (etwa 60 500 Euro in der Toleranz, `deckel_wirkt_darueber`). Ebenso die Basispauschalierung: 6 % von
+  420 000 Euro sind genau 25 200 Euro, 15 % genau 63 000 Euro (`deckel_bei_basispauschale`).
+* **Pauschalierung bringt den niedrigeren Gewinn genau dann, wenn die tatsächlichen Ausgaben nicht
+  über der Pauschale liegen (`pauschal_gdw`):** Bei der Kleinunternehmerpauschalierung gelten nur der
+  Pauschalbetrag und die Sozialversicherungsbeiträge, nicht die tatsächlichen Ausgaben. Liegen diese
+  über der Pauschale, ist die Einnahmen-Ausgaben-Rechnung steuerlich günstiger (niedrigerer Gewinn),
+  sonst die Pauschalierung (`beispiel_pauschale_vs_tatsaechlich`).
+* **Mehr Einnahmen, nie weniger Gewinn (`gewinn_monoton`).**
+* **Kleinunternehmerpauschalierung kommt mit Umsatzsteuerbefreiung oder Verzicht
+  (`moeglich_befreit`, `moeglich_verzicht`):** Wer die Grenze um mehr als 10 % überschreitet, kann sie für
+  dieses Jahr nicht mehr anwenden (`unmoeglich_ab_ueberschreiten`).
+
+## Nicht modelliert
+
+* Die Basispauschalierung nur für ein Jahr (Veranlagung 2026 ff), die Pauschalierungsverordnungen
+  (§ 17 Abs 4 ff, etwa Gaststätten und Lebensmitteleinzelhandel), die Abgrenzung des Dienstleistungsbetriebs
+  durch Verordnung (Z 5 Satz 1; Parameter `Betriebsart`), Mitunternehmerschaften (Z 7), Entnahmen von
+  Anlagevermögen (Z 6), die Befreiung von Wareneingangsbuch und Anlagenkartei (Z 8).
+* Der Wechsel zurück: Die Sperrfristen nach Abs 3 (fünf) und Abs 3a Z 9 (drei Wirtschaftsjahre) sind
+  nur als Zahl `sperrfrist` mit einer Prüffunktion modelliert, nicht das Wirtschaftsjahr selbst.
+* Der Betrag der Umsätze „im Sinne des § 125 Abs. 1 der Bundesabgabenordnung“ ist Eingabe.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EStG.Pauschalierung
+
+open AustrianLawLean.UStG
+
+/-- Art des Betriebs für die Kleinunternehmerpauschalierung (§ 17 Abs 3a Z 4 und 5). -/
+inductive Betriebsart where
+  /-- Dienstleistungsbetrieb: 20 % der Betriebseinnahmen, höchstens 11 000 Euro. -/
+  | dienstleistung
+  /-- Alle anderen Betriebe: 45 %, höchstens 24 750 Euro. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 17 Abs 3a Z 5 Satz 2: Bei gemischten Betrieben zählt die Tätigkeit mit den höheren
+    Betriebseinnahmen. Bei Gleichstand regelt das Gesetz nichts: `none`. -/
+def massgeblich (dienstleistungCent andereCent : Nat) : Option Betriebsart :=
+  if andereCent < dienstleistungCent then some .dienstleistung
+  else if dienstleistungCent < andereCent then some .andere
+  else none
+
+/-- § 17 Abs 3a Z 4: Prozentsatz und Höchstbetrag in Cent. -/
+def kuSatz : Betriebsart → Nat × Nat
+  | .dienstleistung => (20, 1100000)
+  | .andere => (45, 2475000)
+
+/-- § 17 Abs 3a Z 4: pauschale Betriebsausgaben in Cent bei Betriebseinnahmen `e` (ohne
+    Umsatzsteuer). -/
+def kuPauschaleCent (b : Betriebsart) (e : Nat) : Nat := min (e * (kuSatz b).1 / 100) (kuSatz b).2
+
+/-- § 17 Abs 3a Z 3: Gewinn in Cent: Betriebseinnahmen minus pauschale Betriebsausgaben minus die
+    Beiträge nach § 4 Abs 4 Z 1 (Sozialversicherung), die zusätzlich abgesetzt werden. -/
+def kuGewinn (b : Betriebsart) (e svBeitraege : Nat) : Int :=
+  (e : Int) - (kuPauschaleCent b e : Int) - (svBeitraege : Int)
+
+/-- § 17 Abs 3a Z 1 und 2: Die Kleinunternehmerpauschalierung ist anwendbar, wenn die Einkünfte unter
+    § 22 oder § 23 fallen, keine Buchführung besteht und die Umsatzsteuerbefreiung für sämtliche
+    Umsätze des Jahres anwendbar ist oder auf sie verzichtet wurde. -/
+def kuMoeglich (einkunftsart2223 keineBuchfuehrung : Bool) (l : Kleinunternehmer.Lage) : Bool :=
+  einkunftsart2223 && keineBuchfuehrung &&
+    (l == .befreit || l == .befreitBisJahresende || l == .steuerpflichtigWegenVerzicht)
+
+/-- Art der Tätigkeit für die Basispauschalierung (§ 17 Abs 1). -/
+inductive Taetigkeit where
+  /-- Beratung, § 22 Z 2, schriftstellerische, vortragende, wissenschaftliche, unterrichtende oder
+      erzieherische Tätigkeit: 6 %, höchstens 25 200 Euro. -/
+  | beratungUndAehnliche
+  /-- Sonst: 15 %, höchstens 63 000 Euro. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 17 Abs 1: Prozentsatz und Höchstbetrag in Cent ab der Veranlagung 2026. -/
+def basisSatz : Taetigkeit → Nat × Nat
+  | .beratungUndAehnliche => (6, 2520000)
+  | .sonstige => (15, 6300000)
+
+/-- § 17 Abs 1: Betriebsausgabenpauschale in Cent bei Umsätzen `u` (im Sinn des § 125 Abs 1 BAO). -/
+def basisPauschaleCent (t : Taetigkeit) (u : Nat) : Nat := min (u * (basisSatz t).1 / 100) (basisSatz t).2
+
+/-- § 17 Abs 1: Gewinn in Cent: Umsätze minus Pauschale minus die daneben abziehbaren Ausgaben
+    (Wareneingang, Löhne, Beiträge nach § 4 Abs 4 Z 1). -/
+def basisGewinn (t : Taetigkeit) (u zusaetzlich : Nat) : Int :=
+  (u : Int) - (basisPauschaleCent t u : Int) - (zusaetzlich : Int)
+
+/-- § 17 Abs 2: Voraussetzungen für die Basispauschalierung: keine Buchführung und Vorjahresumsatz
+    höchstens 420 000 Euro (42 000 000 Cent). -/
+def basisMoeglich (keineBuchfuehrung : Bool) (vorjahresumsatzCent : Nat) : Bool :=
+  keineBuchfuehrung && decide (vorjahresumsatzCent ≤ 42000000)
+
+/-- Sperrfrist nach einem Wechsel: Basispauschalierung fünf Wirtschaftsjahre (Abs 3),
+    Kleinunternehmerpauschalierung drei (Abs 3a Z 9). `jahre` sind die seither vergangenen
+    Wirtschaftsjahre. -/
+def wiederEintritt (sperrfrist jahre : Nat) : Bool := decide (sperrfrist < jahre)
+
+/-- Bei Umsätzen bis zur Kleinunternehmergrenze (55 000 Euro) greift der Höchstbetrag nie: die
+    Pauschale ist genau der Prozentsatz. -/
+theorem deckel_bei_kleinunternehmergrenze (b : Betriebsart) (e : Nat) (h : e ≤ Kleinunternehmer.grenzeCent) :
+    kuPauschaleCent b e = e * (kuSatz b).1 / 100 := by
+  unfold Kleinunternehmer.grenzeCent at h
+  cases b <;> simp [kuPauschaleCent, kuSatz] <;> omega
+
+/-- Und bei 55 000 Euro Umsatz erreicht die Pauschale den Höchstbetrag genau. -/
+theorem deckel_genau_an_der_grenze :
+    kuPauschaleCent .andere Kleinunternehmer.grenzeCent = 2475000 ∧
+    kuPauschaleCent .dienstleistung Kleinunternehmer.grenzeCent = 1100000 := by decide
+
+/-- Über der Grenze wirkt der Deckel: bei 60 500 Euro (Toleranz) wären es 45 % von 60 500 Euro, also
+    27 225 Euro, aber nur 24 750 Euro zählen. -/
+theorem deckel_wirkt_darueber :
+    kuPauschaleCent .andere 6050000 = 2475000 ∧ kuPauschaleCent .dienstleistung 6050000 = 1100000 := by
+  decide
+
+/-- Bei Umsätzen bis 420 000 Euro greift der Höchstbetrag der Basispauschalierung nie. -/
+theorem deckel_bei_basispauschale (t : Taetigkeit) (u : Nat) (h : u ≤ 42000000) :
+    basisPauschaleCent t u = u * (basisSatz t).1 / 100 := by
+  cases t <;> simp [basisPauschaleCent, basisSatz] <;> omega
+
+/-- Mehr Betriebseinnahmen, nie weniger Gewinn (bei gleichen Sozialversicherungsbeiträgen). -/
+theorem gewinn_monoton (b : Betriebsart) {e1 e2 : Nat} (sv : Nat) (h : e1 ≤ e2) :
+    kuGewinn b e1 sv ≤ kuGewinn b e2 sv := by
+  cases b <;> simp [kuGewinn, kuPauschaleCent, kuSatz] <;> omega
+
+/-- Der Gewinn nach der Pauschale ist nicht höher als nach der Einnahmen-Ausgaben-Rechnung genau dann,
+    wenn die tatsächlichen Ausgaben nicht über der Pauschale liegen. Beide Wege setzen die
+    Sozialversicherungsbeiträge ab (bei den tatsächlichen Ausgaben sind sie darin nicht enthalten). -/
+theorem pauschal_gdw (b : Betriebsart) (e tatsaechlich sv : Nat) :
+    kuGewinn b e sv ≤ Gewinnermittlung.gewinn e tatsaechlich - (sv : Int) ↔ tatsaechlich ≤ kuPauschaleCent b e := by
+  unfold kuGewinn Gewinnermittlung.gewinn; omega
+
+/-- Dienstleistung, 40 000 Euro Einnahmen: 20 % = 8 000 Euro Pauschale, Gewinn 32 000 Euro; mit 5 000
+    Euro Sozialversicherung 27 000 Euro. Anderer Betrieb: 45 % = 18 000 Euro, Gewinn 22 000 Euro. -/
+theorem beispiel_pauschale :
+    kuPauschaleCent .dienstleistung 4000000 = 800000 ∧
+    kuGewinn .dienstleistung 4000000 500000 = 2700000 ∧
+    kuPauschaleCent .andere 4000000 = 1800000 ∧ kuGewinn .andere 4000000 0 = 2200000 := by decide
+
+/-- Bei 9 000 Euro tatsächlichen Ausgaben (über der Pauschale von 8 000 Euro eines
+    Dienstleistungsbetriebs bei 40 000 Euro Einnahmen) ergibt die Einnahmen-Ausgaben-Rechnung 31 000
+    Euro Gewinn, die Pauschale 32 000 Euro: die Pauschale ist hier nicht günstiger. Bei 5 000 Euro
+    tatsächlichen Ausgaben wäre sie es. -/
+theorem beispiel_pauschale_vs_tatsaechlich :
+    Gewinnermittlung.gewinn 4000000 900000 = 3100000 ∧ kuGewinn .dienstleistung 4000000 0 = 3200000 ∧
+    ¬ (kuGewinn .dienstleistung 4000000 0 ≤ Gewinnermittlung.gewinn 4000000 900000 - (0 : Nat)) ∧
+    kuGewinn .dienstleistung 4000000 0 ≤ Gewinnermittlung.gewinn 4000000 500000 - (0 : Nat) := by decide
+
+/-- Pauschalierung mit befreiter Umsatzsteuer, mit Verzicht, ohne Buchführung-Voraussetzung. -/
+theorem moeglich_befreit :
+    kuMoeglich true true .befreit = true ∧ kuMoeglich true true .befreitBisJahresende = true ∧
+    kuMoeglich false true .befreit = false ∧ kuMoeglich true false .befreit = false := by decide
+
+theorem moeglich_verzicht :
+    kuMoeglich true true .steuerpflichtigWegenVerzicht = true := by decide
+
+/-- Wer die Kleinunternehmergrenze um mehr als 10 % überschreitet, kann die Pauschale in diesem Jahr
+    nicht anwenden (die Umsatzsteuerbefreiung gilt dann nicht für sämtliche Umsätze). -/
+theorem unmoeglich_ab_ueberschreiten :
+    kuMoeglich true true .steuerpflichtigAbUeberschreiten = false ∧
+    kuMoeglich true true .steuerpflichtigWegenVorjahr = false := by decide
+
+/-- Gemischter Betrieb: 30 000 Euro Dienstleistung, 10 000 Euro Handel: Dienstleistungsbetrieb;
+    bei Gleichstand regelt das Gesetz nichts. -/
+theorem gemischter_betrieb :
+    massgeblich 3000000 1000000 = some .dienstleistung ∧ massgeblich 1000000 3000000 = some .andere ∧
+    massgeblich 1000000 1000000 = none := by decide
+
+/-- Basispauschalierung: Beratung 100 000 Euro Umsatz: 6 % = 6 000 Euro; sonst 15 % = 15 000 Euro; bei
+    500 000 Euro Umsatz ist der Vorjahresumsatz zu hoch, und bei 420 000 Euro Beratung ist der Deckel
+    25 200 Euro genau erreicht. -/
+theorem beispiel_basis :
+    basisPauschaleCent .beratungUndAehnliche 10000000 = 600000 ∧
+    basisPauschaleCent .sonstige 10000000 = 1500000 ∧
+    basisPauschaleCent .beratungUndAehnliche 42000000 = 2520000 ∧
+    basisPauschaleCent .beratungUndAehnliche 60000000 = 2520000 ∧
+    basisGewinn .beratungUndAehnliche 10000000 1000000 = 8400000 ∧
+    basisMoeglich true 42000000 = true ∧ basisMoeglich true 42000001 = false ∧
+    basisMoeglich false 100 = false := by decide
+
+/-- Sperrfristen: Nach Wechsel Basispauschalierung erst nach fünf Wirtschaftsjahren wieder, die
+    Kleinunternehmerpauschalierung nach drei. -/
+theorem sperrfristen :
+    wiederEintritt 5 5 = false ∧ wiederEintritt 5 6 = true ∧
+    wiederEintritt 3 3 = false ∧ wiederEintritt 3 4 = true := by decide
+
+end AustrianLawLean.EStG.Pauschalierung

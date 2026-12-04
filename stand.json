@@ -80,6 +80,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/KStG/Vergleich.lean"
       ]
     },
@@ -4388,8 +4389,9 @@
       "nummer": "12",
       "dokumentnummer": "NOR40263528",
       "dateien": [
-        "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
     {
@@ -4473,6 +4475,253 @@
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
       ],
       "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text"
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40069773",
+      "dateien": [
+        "AustrianLawLean/UGB/Unternehmer.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40069774",
+      "dateien": [
+        "AustrianLawLean/UGB/Unternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40069775",
+      "dateien": [
+        "AustrianLawLean/UGB/Unternehmer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40069776",
+      "dateien": [
+        "AustrianLawLean/UGB/Unternehmer.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40275554",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40275559",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "377",
+      "dokumentnummer": "NOR40069982",
+      "dateien": [
+        "AustrianLawLean/UGB/Maengelruege.lean"
+      ]
+    },
+    {
+      "kurz": "UGB-Schwellenwerte-Verordnung",
+      "gesetzesnummer": "20012736",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40266328",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
+      ],
+      "notiz": "BGBl. II Nr. 318/2024, nur § 1"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40173915",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean",
+        "AustrianLawLean/EStG/Gewinnermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40225602",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 als Hinweis"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40204188",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281307",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1, 2, 7, 8, 12 zitiert"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40194266",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40263411",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40058312",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40194282",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "339",
+      "dokumentnummer": "NOR40263417",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273856",
+      "dateien": [
+        "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "Abs 1 Z 27 und Abs 3"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279886",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnermittlung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 3"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279887",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnermittlung.lean",
+        "AustrianLawLean/EStG/Pauschalierung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1 (Grundfreibetrag)"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40279889",
+      "dateien": [
+        "AustrianLawLean/EStG/Pauschalierung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40274881",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnermittlung.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1"
     }
   ],
   "judikatur": [
@@ -4983,6 +5232,62 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UGB/Unternehmer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §189",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §377",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UGB/Maengelruege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GewO 1994 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Kleinunternehmer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Gewinnermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Pauschalierung.lean"
       ]
     }
   ],

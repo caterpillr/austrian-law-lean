@@ -1,0 +1,403 @@
+/-!
+# Gewerbe: Gewerbsmäßigkeit, freie und reglementierte Gewerbe, Anmeldung, Ausschlussgründe
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Gewerbeordnung 1994: § 1
+(`NOR40204188`), § 2 (`NOR40281307`), § 5 (`NOR40194266`), § 13 (`NOR40263411`), § 16
+(`NOR40058312`), § 94 (`NOR40194282`), § 339 (`NOR40263417`).
+
+Zitate:
+* **§ 1 Abs 1 GewO:** „Dieses Bundesgesetz gilt, soweit nicht die §§ 2 bis 4 anderes bestimmen, für
+  alle gewerbsmäßig ausgeübten und nicht gesetzlich verbotenen Tätigkeiten.“
+* **§ 1 Abs 2 GewO:** „Eine Tätigkeit wird gewerbsmäßig ausgeübt, wenn sie selbständig, regelmäßig
+  und in der Absicht betrieben wird, einen Ertrag oder sonstigen wirtschaftlichen Vorteil zu
+  erzielen, gleichgültig für welche Zwecke dieser bestimmt ist; […]“
+* **§ 1 Abs 3 GewO:** „Selbständigkeit im Sinne dieses Bundesgesetzes liegt vor, wenn die Tätigkeit
+  auf eigene Rechnung und Gefahr ausgeübt wird.“
+* **§ 1 Abs 4 Satz 1 GewO:** „Auch eine einmalige Handlung gilt als regelmäßige Tätigkeit, wenn nach
+  den Umständen des Falles auf die Absicht der Wiederholung geschlossen werden kann oder wenn sie
+  längere Zeit erfordert.“
+* **§ 2 Abs 1 GewO** (Auszug): „Dieses Bundesgesetz ist – unbeschadet weiterer ausdrücklich
+  angeordneter Ausnahmen durch besondere bundesgesetzliche Vorschriften – auf die in den
+  nachfolgenden Bestimmungen angeführten Tätigkeiten nicht anzuwenden: 1. die Land- und Forstwirtschaft
+  (Abs. 2 und 3); 2. die Nebengewerbe der Land- und Forstwirtschaft (Abs. 4); […] 7. die literarische
+  Tätigkeit, die Ausübung der schönen Künste (Abs. 11) sowie die Ausübung des Selbstverlages der
+  Urheber; 8. die gegen Stunden- oder Taglohn oder gegen Werksentgelt zu leistenden Verrichtungen
+  einfachster Art; […] 12. die Ausübung der Erwerbszweige des Privatunterrichtes und der Erziehung
+  […]“ (weiter Z 3 bis 6, 9 bis 11 und 13 bis 15 ff.: Vereinsvermittlung, Genossenschaften,
+  Buschenschank, Bergbau, häusliche Nebenbeschäftigungen, Berufe der Rechtsanwälte, Notare und
+  anderer, Heilkunde, Wohlfahrtsanstalten, Bank- und Versicherungsgeschäfte, Eisenbahn und
+  Schifffahrt und weitere).
+* **§ 5 Abs 1 GewO:** „Soweit dieses Bundesgesetz hinsichtlich einzelner Gewerbe nicht anderes
+  bestimmt, dürfen Gewerbe bei Erfüllung der allgemeinen und der bei einzelnen Gewerben
+  vorgeschriebenen besonderen Voraussetzungen auf Grund der Anmeldung des betreffenden Gewerbes
+  (§ 339) ausgeübt werden.“
+* **§ 5 Abs 2 GewO:** „Freie Gewerbe sind Tätigkeiten im Sinne des § 1 Abs. 1, die nicht als
+  reglementierte Gewerbe (§ 94) oder Teilgewerbe (§ 31) ausdrücklich angeführt sind. Unbeschadet
+  allfälliger Ausübungsvorschriften ist für freie Gewerbe kein Befähigungsnachweis zu erbringen.“
+* **§ 94 GewO** (Einleitung und Auszug): „Folgende Gewerbe sind reglementierte Gewerbe: […] 22. Friseur
+  und Perückenmacher (Stylist) (Handwerk) […] 26. Gastgewerbe […] 35. Immobilientreuhänder
+  (Immobilienmakler, Immobilienverwalter, Bauträger) […] 46. Lebens- und Sozialberatung […] 74.
+  Unternehmensberatung einschließlich der Unternehmensorganisation […] 82. Holzbau-Meister“.
+* **§ 16 Abs 1 Satz 1 GewO:** „Voraussetzung für die Ausübung von reglementierten Gewerben und von
+  Teilgewerben ist ferner der Nachweis der Befähigung.“ (Satz 2: ohne Nachweis ist ein Geschäftsführer
+  zu bestellen.)
+* **§ 339 Abs 1 GewO:** „Wer ein Gewerbe ausüben will, hat die Gewerbeanmeldung bei der
+  Bezirksverwaltungsbehörde des Standortes zu erstatten.“
+* **§ 13 Abs 1 Z 1 und 2 GewO** (gekürzt): „Natürliche Personen sind von der Ausübung eines Gewerbes
+  ausgeschlossen, wenn sie 1. von einem Gericht verurteilt worden sind a) wegen betrügerischen
+  Vorenthaltens von Sozialversicherungsbeiträgen […], organisierter Schwarzarbeit […], betrügerischer
+  Krida, Schädigung fremder Gläubiger, Begünstigung eines Gläubigers oder grob fahrlässiger
+  Beeinträchtigung von Gläubigerinteressen […] oder b) wegen einer sonstigen strafbaren Handlung zu
+  einer drei Monate übersteigenden Freiheitsstrafe oder zu einer Geldstrafe von mehr als 180
+  Tagessätzen und 2. die Verurteilung nicht getilgt ist.“ Weiter: „Bei Geldstrafen, die nicht in
+  Tagessätzen bemessen sind, ist die Ersatzfreiheitsstrafe maßgebend. Bei Verhängung einer
+  Freiheitsstrafe und einer Geldstrafe sind Freiheitsstrafe und Ersatzfreiheitsstrafe
+  zusammenzuzählen. Dabei ist ein Monat dreißig Tagen gleichzuhalten.“
+* **§ 13 Abs 2 GewO** (gekürzt): „Wer wegen der Finanzvergehen des Schmuggels, der Hinterziehung von
+  Eingangs- oder Ausgangsabgaben, […] von einer Finanzstrafbehörde bestraft worden ist, ist von der
+  Ausübung des Gewerbes ausgeschlossen, wenn über ihn wegen eines solchen Finanzvergehens eine
+  Geldstrafe von mehr als 726 € oder neben einer Geldstrafe eine Freiheitsstrafe verhängt wurde und
+  wenn seit der Bestrafung noch nicht fünf Jahre vergangen sind.“
+* **§ 13 Abs 3 GewO** (gekürzt): „Rechtsträger sind von der Gewerbeausübung als Gewerbetreibende
+  (§ 38 Abs. 2) ausgeschlossen, wenn 1. das Insolvenzverfahren mangels kostendeckenden Vermögens
+  rechtskräftig nicht eröffnet oder aufgehoben wurde und 2. der Zeitraum, in dem in der
+  Insolvenzdatei Einsicht in den genannten Insolvenzfall gewährt wird, noch nicht abgelaufen ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die ersten 10 gelesen) und
+`"GewO 1994 §1 Abs2"`.
+* **VwGH Ra 2024/04/0338** (Rechtssatz, 4. Februar 2026, zu § 1 Abs 2 GewO; Verein): Es kommt auf die
+  Ertragsabsicht der in Rede stehenden Tätigkeit an, nicht auf die Gesamtgebarung; entscheidend ist,
+  „ob jene Vereinstätigkeit, in deren Rahmen Einkünfte erzielt werden, in der Absicht betrieben wird,
+  einen Ertrag zu erzielen, der den mit dieser Tätigkeit im Zusammenhang stehenden Aufwand
+  übersteigt“. **Anwendung** auf natürliche Personen: Die Ertragsabsicht wird je Tätigkeit
+  beurteilt, nicht nach dem Hauptberuf (Analogie; der Rechtssatz betrifft einen Verein).
+* **VwGH Ra 2025/11/0065** (28. April 2026, zu § 1 Abs 2 und 4): im Stammrechtssatz heißt es, jede im
+  Rahmen eines Gewerbebetriebes ausgeübte Tätigkeit trage „schon hiedurch allein den Charakter der
+  Gewerbsmäßigkeit“; nicht modelliert.
+* Rechtssätze zu § 1 Abs 4 und § 52 (Anbieten, z. B. Ra 2026/04/0102): nicht gelesen, das Anbieten an
+  einen größeren Kreis (Abs 4 Satz 2) ist nicht modelliert.
+
+## Befunde
+
+* **Nebenberuflich ist nicht gewerbefrei (`nebenberuf_websites`):** Wer neben einer Anstellung
+  selbständig, regelmäßig und mit Ertragsabsicht Websites erstellt, übt eine gewerbsmäßige Tätigkeit
+  aus. Ob sie ein freies oder reglementiertes Gewerbe ist, hängt davon ab, ob sie in § 94 (oder § 31)
+  ausdrücklich angeführt ist; das ist im Modell ein Parameter (hier: nicht angeführt, also frei).
+* **Freie Gewerbe brauchen keinen Befähigungsnachweis, aber die Anmeldung
+  (`freies_gewerbe_nur_anmeldung`):** Erst mit der Gewerbeanmeldung darf ausgeübt werden.
+* **Ausschlussgründe gehen vor (`ausschluss_geht_vor`):** Wer ausgeschlossen ist, darf nie ausüben,
+  auch nicht nach Anmeldung und mit Befähigungsnachweis.
+* **Schwelle bei Verurteilungen (`grenze_drei_monate`):** Genau 90 Tage Freiheitsstrafe schließen
+  nicht aus, 91 Tage ja; ebenso 180 und 181 Tagessätze.
+* **Die Liste der reglementierten Gewerbe** (`reglementiertZiffern`) hat im Modell die Ziffern 2 bis 82
+  abzüglich der aufgehobenen Ziffern 9, 17, 20, 44, 57, 60, also 75 Ziffern.
+
+## Nicht modelliert
+
+* Die Einordnung einer konkreten Tätigkeit unter eine Ziffer des § 94 oder unter ein freies Gewerbe
+  (Parameter `angefuehrt`), die Teilgewerbe des § 31 (nur als Wert), die Ausnahmen des § 2 im Einzelnen
+  (Abs 2 bis 11) und die weiteren Ausnahmen der §§ 3 und 4; die Aufzählung der Ausnahmen in
+  `Ausnahme` ist eine Auswahl.
+* Das Anbieten an einen größeren Kreis (§ 1 Abs 4 Satz 2) und die Vermutung bei Vereinen
+  (§ 1 Abs 6), Nebenrechte und Gewerbeberechtigungsumfang (§§ 32, 33), Geschäftsführer (§§ 9, 39),
+  Standort und Betriebsanlage, Entziehung (§ 87), weitere Ausschlussgründe (§ 13 Abs 4 bis 8, z. B.
+  Versicherungsvermittlung, Verlust durch Gerichtsurteil) sowie die Fristen der Tilgung und der
+  Einsicht in die Insolvenzdatei (Parameter).
+* Die Umrechnung von Tagessätzen in die Ersatzfreiheitsstrafe: Ist die Geldstrafe in Tagessätzen
+  bemessen, zählt nur im Zusammentreffen mit einer Freiheitsstrafe auch ihre Ersatzfreiheitsstrafe
+  mit (**Lesart** des Satzes „Bei Verhängung einer Freiheitsstrafe und einer Geldstrafe sind
+  Freiheitsstrafe und Ersatzfreiheitsstrafe zusammenzuzählen“; dazu wurde keine Rechtsprechung
+  abgefragt, die Abfrage zu § 1 betraf § 13 nicht).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GewO.Gewerbe
+
+/-! ## Gewerbsmäßigkeit (§ 1) -/
+
+/-- Eine Tätigkeit. -/
+structure Taetigkeit where
+  /-- § 1 Abs 3: auf eigene Rechnung und Gefahr (nicht als Dienstnehmer). -/
+  selbstaendig : Bool
+  /-- § 1 Abs 2: regelmäßig betrieben. -/
+  regelmaessig : Bool := false
+  /-- § 1 Abs 4 Satz 1: einmalige Handlung, aus den Umständen auf die Absicht der Wiederholung
+      zu schließen, oder die längere Zeit erfordert. -/
+  einmaligMitWiederholungOderLaenger : Bool := false
+  /-- § 1 Abs 2: Absicht, einen Ertrag oder sonstigen wirtschaftlichen Vorteil zu erzielen. -/
+  ertragsabsicht : Bool
+  /-- § 1 Abs 1: gesetzlich verboten. -/
+  gesetzlichVerboten : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 1 Abs 2 bis 4: gewerbsmäßig ausgeübt. -/
+def gewerbsmaessig (t : Taetigkeit) : Bool :=
+  t.selbstaendig && (t.regelmaessig || t.einmaligMitWiederholungOderLaenger) && t.ertragsabsicht
+
+/-! ## Ausnahmen (§ 2) und Einteilung (§§ 5, 94) -/
+
+/-- Eine Auswahl der Ausnahmen des § 2 Abs 1 (nach Ziffer). -/
+inductive Ausnahme where
+  /-- Z 1: Land- und Forstwirtschaft. -/
+  | landUndForstwirtschaft
+  /-- Z 2: Nebengewerbe der Land- und Forstwirtschaft. -/
+  | nebengewerbeLandForst
+  /-- Z 7: literarische Tätigkeit, schöne Künste, Selbstverlag der Urheber. -/
+  | kunstUndLiteratur
+  /-- Z 8: Verrichtungen einfachster Art gegen Stunden- oder Taglohn oder Werksentgelt. -/
+  | einfachsteVerrichtungen
+  /-- Z 12: Privatunterricht und Erziehung. -/
+  | privatunterricht
+  /-- Eine andere Ziffer des § 2 Abs 1 (Z 3 bis 6, 9 bis 11, 13 ff.). -/
+  | sonstigeZiffer
+  deriving DecidableEq, Repr
+
+/-- Ausdrücklich angeführt: als reglementiertes Gewerbe (Ziffer von § 94) oder Teilgewerbe (§ 31). -/
+inductive Angefuehrt where
+  | reglementiert (ziffer : Nat)
+  | teilgewerbe
+  deriving DecidableEq, Repr
+
+/-- Die Ziffern, die in § 94 GewO stehen: 2 bis 82 ohne die aufgehobenen Ziffern 9, 17, 20, 44, 57
+    und 60 (Ziffer 1 ist ebenfalls aufgehoben). Stand 4. Dezember 2026. -/
+def reglementiertZiffern : List Nat :=
+  (List.range 83).filter fun z => 2 ≤ z && ![9, 17, 20, 44, 57, 60].contains z
+
+/-- Einige Ziffern zum Wiedererkennen (§ 94 Z 22, 26, 35, 46, 74). -/
+def zFriseur : Nat := 22
+def zGastgewerbe : Nat := 26
+def zImmobilientreuhaender : Nat := 35
+def zLebensUndSozialberatung : Nat := 46
+def zUnternehmensberatung : Nat := 74
+
+/-- Einordnung nach §§ 1, 2, 5. -/
+inductive Einordnung where
+  /-- § 1 Abs 1 und 2: nicht gewerbsmäßig, die GewO gilt nicht. -/
+  | nichtGewerbsmaessig
+  /-- § 1 Abs 1: gesetzlich verboten, die GewO gilt nicht. -/
+  | gesetzlichVerboten
+  /-- § 2 Abs 1: von der GewO ausgenommen. -/
+  | ausgenommen (a : Ausnahme)
+  /-- § 5 Abs 2: freies Gewerbe. -/
+  | freiesGewerbe
+  /-- § 94: reglementiertes Gewerbe mit der Ziffer. -/
+  | reglementiertesGewerbe (ziffer : Nat)
+  /-- § 31: Teilgewerbe. -/
+  | teilgewerbe
+  /-- Eine Ziffer, die nicht (mehr) in § 94 steht, wird als nicht angeführt angesehen: Ergebnis
+      „nicht modelliert“ statt „frei“. -/
+  | ziffernichtImModell (ziffer : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 1, § 2, § 5 Abs 2: Einordnung einer Tätigkeit. Die Ausnahme (`ausnahme`) und die ausdrückliche
+    Nennung (`angefuehrt`) sind Parameter des Sachverhalts. -/
+def einordnung (t : Taetigkeit) (ausnahme : Option Ausnahme) (angefuehrt : Option Angefuehrt) :
+    Einordnung :=
+  if !gewerbsmaessig t then .nichtGewerbsmaessig
+  else if t.gesetzlichVerboten then .gesetzlichVerboten
+  else match ausnahme with
+    | some a => .ausgenommen a
+    | none => match angefuehrt with
+      | none => .freiesGewerbe
+      | some .teilgewerbe => .teilgewerbe
+      | some (.reglementiert z) =>
+        if reglementiertZiffern.contains z then .reglementiertesGewerbe z else .ziffernichtImModell z
+
+/-- § 5 Abs 2 und § 16 Abs 1: ob ein Befähigungsnachweis nötig ist (`none`: die GewO gilt nicht,
+    die Frage stellt sich nicht oder das Modell weiß es nicht). -/
+def befaehigungsnachweis : Einordnung → Option Bool
+  | .freiesGewerbe => some false
+  | .reglementiertesGewerbe _ => some true
+  | .teilgewerbe => some true
+  | _ => none
+
+/-! ## Ausschlussgründe (§ 13) -/
+
+/-- Eine Geldstrafe: nicht verhängt, in Tagessätzen oder nicht in Tagessätzen bemessen. Die
+    Ersatzfreiheitsstrafe in Tagen. -/
+inductive Geldstrafe where
+  | keine
+  | inTagessaetzen (tagessaetze ersatzfreiheitsstrafeTage : Nat)
+  | nichtInTagessaetzen (ersatzfreiheitsstrafeTage : Nat)
+  deriving DecidableEq, Repr
+
+/-- Eine gerichtliche Verurteilung (§ 13 Abs 1). -/
+structure Verurteilung where
+  /-- Z 1 lit a: wegen eines der aufgezählten Delikte (§§ 153d, 153e, 156 bis 159 StGB). -/
+  listendelikt : Bool := false
+  freiheitsstrafeTage : Nat := 0
+  geldstrafe : Geldstrafe := .keine
+  /-- Z 2: Die Verurteilung ist getilgt. -/
+  getilgt : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 1 Z 1 lit b: Die Tage, die für „mehr als drei Monate Freiheitsstrafe“ zählen: die
+    Freiheitsstrafe, dazu die Ersatzfreiheitsstrafe einer nicht in Tagessätzen bemessenen Geldstrafe,
+    und bei einer Geldstrafe in Tagessätzen nur dann, wenn auch eine Freiheitsstrafe verhängt wurde. -/
+def freiheitTage (v : Verurteilung) : Nat :=
+  v.freiheitsstrafeTage +
+  match v.geldstrafe with
+  | .keine => 0
+  | .inTagessaetzen _ e => if v.freiheitsstrafeTage > 0 then e else 0
+  | .nichtInTagessaetzen e => e
+
+/-- § 13 Abs 1: Die Verurteilung schließt von der Gewerbeausübung aus. Ein Monat gilt als dreißig
+    Tage: „drei Monate übersteigenden“ heißt mehr als 90 Tage. -/
+def schliesstAus (v : Verurteilung) : Bool :=
+  !v.getilgt &&
+  (v.listendelikt || decide (90 < freiheitTage v) ||
+    match v.geldstrafe with
+    | .inTagessaetzen n _ => decide (180 < n)
+    | _ => false)
+
+/-- § 13 Abs 2: Bestrafung durch eine Finanzstrafbehörde wegen Schmuggels, Abgabenhinterziehung und
+    ähnlicher Vergehen. Geldstrafe in Cent. -/
+structure Finanzvergehen where
+  geldstrafeCent : Nat
+  zusaetzlichFreiheitsstrafe : Bool := false
+  jahreSeitBestrafung : Nat
+
+/-- § 13 Abs 2: „Geldstrafe von mehr als 726 €“ (72 600 Cent) oder neben einer Geldstrafe eine
+    Freiheitsstrafe, und „noch nicht fünf Jahre vergangen“. -/
+def finanzAusschluss (f : Finanzvergehen) : Bool :=
+  (decide (72600 < f.geldstrafeCent) || f.zusaetzlichFreiheitsstrafe) && decide (f.jahreSeitBestrafung < 5)
+
+/-- Alle Ausschlussgründe, die das Modell kennt. -/
+structure Ausschluss where
+  verurteilungen : List Verurteilung := []
+  finanzvergehen : List Finanzvergehen := []
+  /-- § 13 Abs 3: Insolvenzverfahren mangels Vermögens nicht eröffnet, und die Einsichtsfrist der
+      Insolvenzdatei läuft noch. -/
+  insolvenzMangelsVermoegenUndEinsichtLaeuft : Bool := false
+
+/-- Ob ein Ausschlussgrund nach § 13 Abs 1 bis 3 vorliegt. -/
+def ausgeschlossen (a : Ausschluss) : Bool :=
+  a.verurteilungen.any schliesstAus || a.finanzvergehen.any finanzAusschluss ||
+  a.insolvenzMangelsVermoegenUndEinsichtLaeuft
+
+/-! ## Ausübung -/
+
+/-- Ergebnis: Darf die Tätigkeit ausgeübt werden? -/
+inductive Ausuebung where
+  /-- Die GewO gilt nicht (nicht gewerbsmäßig, verboten, ausgenommen) oder das Modell weiß es nicht. -/
+  | gewerbeordnungGiltNicht
+  | ausgeschlossen
+  | befaehigungsnachweisFehlt
+  | anmeldungFehlt
+  | darfAusueben
+  deriving DecidableEq, Repr
+
+/-- §§ 5, 13, 16, 339: Bei freien und reglementierten Gewerbe darf ausgeübt werden, wenn kein
+    Ausschlussgrund vorliegt, der Befähigungsnachweis (falls nötig; oder ein Geschäftsführer) erbracht
+    und das Gewerbe angemeldet ist. -/
+def ausuebung (e : Einordnung) (a : Ausschluss) (befaehigung angemeldet : Bool) : Ausuebung :=
+  match befaehigungsnachweis e with
+  | none => .gewerbeordnungGiltNicht
+  | some noetig =>
+    if ausgeschlossen a then .ausgeschlossen
+    else if noetig && !befaehigung then .befaehigungsnachweisFehlt
+    else if !angemeldet then .anmeldungFehlt
+    else .darfAusueben
+
+/-- Wer ausgeschlossen ist, darf nie ausüben. -/
+theorem ausschluss_geht_vor (e : Einordnung) (a : Ausschluss) (h : ausgeschlossen a = true)
+    (b m : Bool) : ausuebung e a b m ≠ .darfAusueben := by
+  unfold ausuebung
+  split <;> simp [h]
+
+/-- Beim freien Gewerbe zählt nur Anmeldung und Ausschlussgrund, nie der Befähigungsnachweis. -/
+theorem freies_gewerbe_nur_anmeldung (a : Ausschluss) (b m : Bool) :
+    ausuebung .freiesGewerbe a b m =
+      (if ausgeschlossen a then .ausgeschlossen else if !m then .anmeldungFehlt else .darfAusueben) := by
+  simp [ausuebung, befaehigungsnachweis]
+
+/-- Der Befähigungsnachweis fehlt nie bei einem freien Gewerbe. -/
+theorem frei_nie_befaehigungsnachweis_fehlt (a : Ausschluss) (b m : Bool) :
+    ausuebung .freiesGewerbe a b m ≠ .befaehigungsnachweisFehlt := by
+  unfold ausuebung
+  simp only [befaehigungsnachweis]
+  cases b <;> cases m <;> cases ausgeschlossen a <;> simp
+
+/-- Selbständig, regelmäßig, mit Ertragsabsicht: gewerbsmäßig. Das gilt unabhängig davon, ob daneben
+    ein Dienstverhältnis besteht (ein solches Merkmal kennt § 1 nicht). -/
+theorem nebenberuf_websites :
+    gewerbsmaessig { selbstaendig := true, regelmaessig := true, ertragsabsicht := true } = true ∧
+    einordnung { selbstaendig := true, regelmaessig := true, ertragsabsicht := true } none none
+      = .freiesGewerbe := by decide
+
+/-- Einmalige Handlung: gewerbsmäßig nur bei Wiederholungsabsicht oder längerer Dauer (Abs 4). -/
+theorem einmalige_handlung :
+    gewerbsmaessig { selbstaendig := true, ertragsabsicht := true } = false ∧
+    gewerbsmaessig { selbstaendig := true, einmaligMitWiederholungOderLaenger := true,
+                     ertragsabsicht := true } = true := by decide
+
+/-- Ohne Ertragsabsicht, ohne Selbständigkeit oder ohne Regelmäßigkeit: nicht gewerbsmäßig. -/
+theorem nicht_gewerbsmaessig :
+    gewerbsmaessig { selbstaendig := true, regelmaessig := true, ertragsabsicht := false } = false ∧
+    gewerbsmaessig { selbstaendig := false, regelmaessig := true, ertragsabsicht := true } = false := by
+  decide
+
+/-- Alle Einordnungen. -/
+theorem einordnungen :
+    let t : Taetigkeit := { selbstaendig := true, regelmaessig := true, ertragsabsicht := true }
+    einordnung { t with ertragsabsicht := false } none none = .nichtGewerbsmaessig ∧
+    einordnung { t with gesetzlichVerboten := true } none none = .gesetzlichVerboten ∧
+    einordnung t (some .kunstUndLiteratur) none = .ausgenommen .kunstUndLiteratur ∧
+    einordnung t none none = .freiesGewerbe ∧
+    einordnung t none (some (.reglementiert zUnternehmensberatung))
+      = .reglementiertesGewerbe 74 ∧
+    einordnung t none (some .teilgewerbe) = .teilgewerbe ∧
+    einordnung t none (some (.reglementiert 9)) = .ziffernichtImModell 9 := by decide
+
+/-- Aufgehobene Ziffern stehen nicht in der Liste, Ziffer 74 schon; es sind 75 Ziffern. -/
+theorem ziffern :
+    reglementiertZiffern.contains 74 = true ∧ reglementiertZiffern.contains 44 = false ∧
+    reglementiertZiffern.length = 75 := by decide
+
+/-- Befähigungsnachweis nach Einordnung. -/
+theorem befaehigung_beispiele :
+    befaehigungsnachweis .freiesGewerbe = some false ∧
+    befaehigungsnachweis (.reglementiertesGewerbe 26) = some true ∧
+    befaehigungsnachweis .nichtGewerbsmaessig = none := by decide
+
+/-- Die Ausübung in allen Ausgängen. -/
+theorem ausuebung_ausgaenge :
+    ausuebung .freiesGewerbe {} false true = .darfAusueben ∧
+    ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
+    ausuebung (.reglementiertesGewerbe 74) {} false true = .befaehigungsnachweisFehlt ∧
+    ausuebung (.reglementiertesGewerbe 74) {} true true = .darfAusueben ∧
+    ausuebung .freiesGewerbe { insolvenzMangelsVermoegenUndEinsichtLaeuft := true } true true
+      = .ausgeschlossen ∧
+    ausuebung .nichtGewerbsmaessig {} true true = .gewerbeordnungGiltNicht := by decide
+
+/-- § 13 Abs 1 Z 1 lit b: 90 Tage Freiheitsstrafe schließen nicht aus, 91 Tage ja; 180
+    Tagessätze nicht, 181 ja. -/
+theorem grenze_drei_monate :
+    schliesstAus { freiheitsstrafeTage := 90 } = false ∧
+    schliesstAus { freiheitsstrafeTage := 91 } = true ∧
+    schliesstAus { geldstrafe := .inTagessaetzen 180 90 } = false ∧
+    schliesstAus { geldstrafe := .inTagessaetzen 181 91 } = true ∧
+    schliesstAus { listendelikt := true, freiheitsstrafeTage := 1 } = true ∧
+    schliesstAus { freiheitsstrafeTage := 365, getilgt := true } = false := by decide
+
+/-- Freiheitsstrafe und Ersatzfreiheitsstrafe werden zusammengezählt: 60 Tage Freiheitsstrafe und 40
+    Tage Ersatzfreiheitsstrafe schließen aus, 60 allein nicht. -/
+theorem zusammenzaehlen :
+    schliesstAus { freiheitsstrafeTage := 60, geldstrafe := .inTagessaetzen 80 40 } = true ∧
+    schliesstAus { freiheitsstrafeTage := 60 } = false ∧
+    schliesstAus { geldstrafe := .nichtInTagessaetzen 91 } = true := by decide
+
+/-- § 13 Abs 2: genau 726 Euro schließen nicht aus, 726,01 Euro ja; nach fünf Jahren nicht mehr. -/
+theorem finanzvergehen_grenzen :
+    finanzAusschluss { geldstrafeCent := 72600, jahreSeitBestrafung := 1 } = false ∧
+    finanzAusschluss { geldstrafeCent := 72601, jahreSeitBestrafung := 1 } = true ∧
+    finanzAusschluss { geldstrafeCent := 72601, jahreSeitBestrafung := 5 } = false ∧
+    finanzAusschluss { geldstrafeCent := 100, zusaetzlichFreiheitsstrafe := true,
+                       jahreSeitBestrafung := 0 } = true := by decide
+
+end AustrianLawLean.GewO.Gewerbe

@@ -1,0 +1,93 @@
+import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.UStG.Kleinunternehmer
+import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UGB.Maengelruege
+import AustrianLawLean.EStG.Gewinnermittlung
+
+/-!
+# Fragen: Unternehmer, Gewerbe und Kleinunternehmer
+
+Beispielfragen an die Module von AP 21. Die Antworten gelten im Modell (siehe Dateikopf der
+Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Gewerbe
+
+/-! ## Gewerbe nebenbei -/
+
+open GewO.Gewerbe in
+/-- **Frage:** Ich bin angestellt und möchte nebenbei regelmäßig Websites für kleine Betriebe
+    gestalten, um Geld zu verdienen. Brauche ich dafür einen Gewerbeschein?
+    **Antwort:** Ja. Wer selbständig, regelmäßig und in der Absicht, einen Ertrag zu erzielen, tätig
+    ist, übt nach § 1 Abs 2 GewO gewerbsmäßig eine Tätigkeit aus; dass daneben ein Dienstverhältnis
+    besteht, spielt dafür keine Rolle. Das Gewerbe muss bei der Bezirksverwaltungsbehörde angemeldet
+    werden (§ 339 GewO), erst dann darf es ausgeübt werden. Ist die Tätigkeit nicht in § 94 GewO
+    ausdrücklich angeführt, ist es ein freies Gewerbe ohne Befähigungsnachweis (§ 5 Abs 2 GewO);
+    ob das für Websites zutrifft, setzt das Modell voraus. -/
+theorem frage_gewerbeschein_nebenbei :
+    gewerbsmaessig { selbstaendig := true, regelmaessig := true, ertragsabsicht := true } = true ∧
+    ausuebung .freiesGewerbe {} false false = .anmeldungFehlt ∧
+    ausuebung .freiesGewerbe {} false true = .darfAusueben := by
+  decide
+
+/-! ## Umsatzsteuer und Kleinunternehmer -/
+
+open UStG.Kleinunternehmer in
+/-- **Frage:** Ich habe im Vorjahr 30 000 Euro Umsatz gemacht und komme heuer auf 40 000 Euro. Muss ich
+    Umsatzsteuer verrechnen?
+    **Antwort:** Nein. Bei höchstens 55 000 Euro Umsatz im vorangegangenen Kalenderjahr und im
+    laufenden Jahr bisher sind die Umsätze als Kleinunternehmer steuerfrei (§ 6 Abs 1 Z 27 UStG). Dafür
+    haben Sie keinen Vorsteuerabzug; wollen Sie ihn, können Sie auf die Befreiung verzichten (§ 6
+    Abs 3), sind dann aber fünf Kalenderjahre daran gebunden. -/
+theorem frage_umsatzsteuer_40000 :
+    lage true false 3000000 4000000 = .befreit ∧
+    vorsteuerabzug (lage true false 3000000 4000000) = false := by
+  decide
+
+open UStG.Kleinunternehmer in
+/-- **Frage:** Ich war voriges Jahr mit 40 000 Euro Umsatz Kleinunternehmer und habe heuer schon 58 000
+    Euro erreicht. Muss ich jetzt Umsatzsteuer verrechnen, und wie ist es im nächsten Jahr?
+    **Antwort:** Nein, nicht mehr in diesem Jahr: Wird die Kleinunternehmergrenze von 55 000 Euro um
+    nicht mehr als 10 % überschritten (bis 60 500 Euro), gilt die Befreiung noch bis zum Ende des
+    Kalenderjahres (§ 6 Abs 1 Z 27 UStG). Im nächsten Jahr sind Sie aber nicht mehr befreit, weil Ihr
+    Umsatz im vorangegangenen Kalenderjahr über 55 000 Euro lag. Bei mehr als 60 500 Euro endet die
+    Befreiung schon ab dem Zeitpunkt der Überschreitung. -/
+theorem frage_ueberschreiten_grenze :
+    lage true false 4000000 5800000 = .befreitBisJahresende ∧
+    lage true false 5800000 0 = .steuerpflichtigWegenVorjahr ∧
+    lage true false 4000000 6100000 = .steuerpflichtigAbUeberschreiten := by
+  decide
+
+/-! ## Bilanzieren -/
+
+open UGB.Rechnungslegung EStG.Gewinnermittlung in
+/-- **Frage:** Ich bin Einzelunternehmer und mache 500 000 Euro Umsatz im Jahr. Muss ich bilanzieren?
+    **Antwort:** Nein. Einzelunternehmer sind nach § 189 Abs 1 Z 3 UGB erst rechnungslegungspflichtig,
+    wenn sie mehr als 700 000 Euro Umsatzerlöse im Geschäftsjahr erzielen, und zwar erst nach zwei
+    Jahren in Folge (ab dem zweitfolgenden Geschäftsjahr) oder schon im Folgejahr bei mindestens
+    1 000 000 Euro. Bei 500 000 Euro Umsatz dürfen Sie die Einnahmen-Ausgaben-Rechnung nach § 4
+    Abs 3 EStG verwenden, solange Sie nicht freiwillig Bücher führen. -/
+theorem frage_bilanzieren :
+    pflicht (fun _ => 50000000) 5 = false ∧
+    pflicht (fun _ => 80000000) 5 = true ∧
+    zulaessigFuer .sonstigerUnternehmer (pflicht (fun _ => 50000000) 5) false = true := by
+  decide
+
+/-! ## Mängelrüge -/
+
+open UGB.Maengelruege in
+/-- **Frage:** Ich habe als Unternehmer bei einem anderen Unternehmer Waren für meinen Betrieb gekauft
+    und einen Mangel entdeckt. Muss ich ihn sofort rügen?
+    **Antwort:** Nein, nicht sofort, aber binnen angemessener Frist (§ 377 Abs 1 UGB). Wer die Anzeige
+    unterlässt, kann Gewährleistung, Schadenersatz wegen des Mangels selbst und die Irrtumsanfechtung
+    nicht mehr geltend machen (Abs 2). Es genügt die rechtzeitige Absendung (Abs 4). Als Verbraucher
+    müssen Sie nicht rügen, ebenso wenig, wenn der Verkäufer den Mangel vorsätzlich oder grob
+    fahrlässig verursacht oder verschwiegen hat (Abs 5). Das Modell verwendet 14 Tage als angemessene
+    Frist; das ist im Zweifel nach dem OGH (RS0122080, zu Abs 3) eine angemessene Frist. -/
+theorem frage_maengelruege :
+    folge { beideUnternehmer := true } 10 14 = .ansprueche_erhalten ∧
+    folge { beideUnternehmer := true } 20 14 = .ansprueche_verloren ∧
+    folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit := by
+  decide
+
+end AustrianLawLean.Fragen.Gewerbe

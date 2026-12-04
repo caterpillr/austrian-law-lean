@@ -328,7 +328,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   *Lieferung:* `GmbHG/Gesellschaft.lean`, `FlexKapGG/Anteile.lean`, **Prüfung
   „Gesellschaftsvertrag einer GmbH“**, **Fall „Zwei Freundinnen gründen eine FlexCo“** mit
   Unternehmenswert-Anteilen für die erste Mitarbeiterin.
-- **AP 21 — Unternehmer, Gewerbe & Kleinunternehmer:** UGB (775: Unternehmer §§ 1–4,
+- ~~**AP 21 — Unternehmer, Gewerbe & Kleinunternehmer:**~~ Erledigt (`EStG/Gewinnermittlung.lean`, `EStG/Pauschalierung.lean`, `Faelle/Nebenberuflich.lean`, `Fragen/Gewerbe.lean`, `GewO/Gewerbe.lean`, `UGB/Maengelruege.lean`, `UGB/Rechnungslegung.lean`, `UGB/Unternehmer.lean`, `UStG/Kleinunternehmer.lean`). Offen: Kleinunternehmer mit Betrieb in einem anderen Mitgliedstaat (100 000 Euro unionsweit), Teilgewerbe und die Ausnahmen des § 2 GewO im Einzelnen, Anbieten an einen größeren Kreis (§ 1 Abs 4 Satz 2), Wirtschaftsjahr und Sperrfristen bei der Pauschalierung, Basispauschalierung für Jahre vor 2026 und Pauschalierungsverordnungen, investitionsbedingter Gewinnfreibetrag, GSVG-Beiträge, Rechnungsangaben des Kleinunternehmers (AP 22), Mängelrüge im Einzelnen (Untersuchung, Beweislast). *Ursprünglicher Plan:* UGB (775: Unternehmer §§ 1–4,
   Rechnungslegungspflicht § 189, Größenklassen § 221, Mängelrüge § 377), Gewerbeordnung 1994 (364:
   Gewerbsmäßigkeit § 1, Ausnahmen § 2, freie und reglementierte Gewerbe §§ 5, 94, Ausschlussgründe
   § 13), UStG Kleinunternehmerbefreiung (§ 6 Abs 1 Z 27), EStG Einnahmen-Ausgaben-Rechnung (§ 4

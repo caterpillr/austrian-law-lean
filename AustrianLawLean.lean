@@ -119,3 +119,12 @@ import AustrianLawLean.Pruefungen.Rechnung
 import AustrianLawLean.UStG.Rechnung
 import AustrianLawLean.UStG.Steuersatz
 import AustrianLawLean.UStG.Vorsteuer
+import AustrianLawLean.EStG.Gewinnermittlung
+import AustrianLawLean.EStG.Pauschalierung
+import AustrianLawLean.Faelle.Nebenberuflich
+import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.UGB.Maengelruege
+import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UGB.Unternehmer
+import AustrianLawLean.UStG.Kleinunternehmer
