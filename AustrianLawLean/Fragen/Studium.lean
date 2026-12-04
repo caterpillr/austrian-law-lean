@@ -1,0 +1,96 @@
+import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Pruefungen
+import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.HSG.Beitrag
+
+/-!
+# Fragen: Studium und Studienförderung
+
+Beispielfragen an die Module von AP 11. Die Antworten gelten im Modell (siehe Dateikopf der
+Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Studium
+
+/-! ## Prüfungen und Zulassung -/
+
+open UG.Pruefungen in
+/-- **Frage:** Ich bin schon dreimal bei derselben Prüfung durchgefallen. Darf ich noch einmal antreten?
+    **Antwort:** Ja. Nach § 77 Abs 2 UG darf man negativ beurteilte Prüfungen dreimal wiederholen, das sind
+    vier Antritte. Nach dem dritten negativen Antritt ist also noch eine Wiederholung erlaubt; die ist
+    bei einer Prüfung in einem einzigen Prüfungsvorgang kommissionell abzuhalten. Fällt man auch im vierten
+    Antritt durch, erlischt die Zulassung zum Studium (§ 68 Abs 1 Z 3 UG). Die Satzung der Universität kann
+    mehr Wiederholungen erlauben, das ist im Modell ein Parameter. -/
+theorem frage_pruefung_wiederholen :
+    nachNegativ {} false true false 3 = .wiederholungMoeglich .zwingend ∧
+    nachNegativ {} false true false 4 = .zulassungErloschen := by
+  decide
+
+open UG.Studium in
+/-- **Frage:** Wird meine Zulassung gelöscht, wenn ich in den ersten zwei Jahren keine 16 ECTS schaffe?
+    **Antwort:** Ja. Nach § 59a UG müssen Studierende in Bachelor- und Diplomstudien in den ersten vier
+    Semestern mindestens 16 ECTS erbringen, sonst erlischt die Zulassung mit dem 1. November bzw.
+    1. April (§ 68 Abs 1 Z 2a UG). Beurlaubte Semester zählen nicht mit, und Studierende mit einer
+    Behinderung sind ausgenommen. Mit 15 ECTS nach vier Semestern ist die Zulassung weg, mit 16 nicht. -/
+theorem frage_mindeststudienleistung :
+    mindestStatus 4 15 false = .zulassungErloschen ∧
+    mindestStatus 4 16 false = .erfuellt ∧
+    mindestStatus 4 15 true = .ausgenommen := by
+  decide
+
+open UG.Studium in
+/-- **Frage:** Zählt eine anerkannte Prüfung aus einem früheren Studium für die 16 ECTS?
+    **Antwort:** Nein. Anerkennungen zählen für die Mindeststudienleistung nur dann, wenn die Prüfung
+    während der betreffenden Semester erbracht wurde (§ 59a Abs 1 Satz 2 UG). Eine Prüfung, die du
+    vor dem Studienbeginn oder in einem anderen Studium davor abgelegt hast, zählt nicht mit. -/
+theorem frage_anerkennung_zaehlt :
+    anrechenbareEcts [{ ects := 8, anerkannt := true, waehrendDerSemester := false }] = 0 := by
+  decide
+
+/-! ## Studienbeitrag -/
+
+open UG.Studienbeitrag in
+/-- **Frage:** Ich bin österreichischer Staatsbürger und studiere ein Bachelorstudium mit sechs Semestern
+    vorgesehener Studienzeit. Muss ich im achten Semester Studienbeitrag zahlen?
+    **Antwort:** Nein. Nach § 91 Abs 1 UG fällt der Studienbeitrag von 363,36 Euro erst an, wenn die
+    vorgesehene Studienzeit um mehr als zwei Semester überschritten ist, also ab dem neunten Semester.
+    Auch dann wird er erlassen, wenn man im vorigen oder im laufenden Semester Studienbeihilfe bezogen hat
+    (§ 92 Abs 1 Z 7 UG). Wer aus einem Drittstaat mit Studierenden-Aufenthaltstitel kommt, zahlt dagegen ab
+    dem ersten Semester 726,72 Euro. -/
+theorem frage_studienbeitrag :
+    studienbeitrag .euEwrGleichgestellt 6 8 false {} = .keineBeitragspflicht ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false {} = .zuZahlen 36336 ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false { beihilfe := true } = .erlassAufAntrag ∧
+    studienbeitrag .drittstaatStudierende 6 1 false {} = .zuZahlen 72672 := by
+  decide
+
+open UG.Studienbeitrag HSG.Beitrag in
+/-- **Frage:** Mir wurde der Studienbeitrag erlassen. Muss ich trotzdem den ÖH-Beitrag zahlen?
+    **Antwort:** Ja. Der Erlass nach § 92 UG betrifft nur den Studienbeitrag. Den Studierendenbeitrag
+    nach § 38 HSG 2014 zahlen alle ordentlichen Mitglieder der ÖH, solange die Hochschulvertretung ihn
+    nicht ermäßigt oder erlassen hat. Ohne ihn ist die Meldung der Fortsetzung des Studiums unwirksam
+    (§ 62 Abs 2 UG). -/
+theorem frage_oeh_beitrag (betrag : Nat) :
+    meldungWirksam .erlassAufAntrag true false false (pflicht betrag false) = false ∧
+    meldungWirksam .erlassAufAntrag true true false (pflicht betrag false) = true := by
+  simp [meldungWirksam, pflicht, vorausgesetztErfuellt]
+
+/-! ## Studienbeihilfe und Studienwechsel -/
+
+open StudFG.Studienwechsel in
+/-- **Frage:** Verliere ich die Studienbeihilfe, wenn ich nach drei Semestern das Studium wechsle?
+    **Antwort:** Ja. Wer das Studium nach dem dritten Semester wechselt, hat nach § 17 Abs 1 Z 2 StudFG
+    keinen günstigen Studienerfolg, und der Anspruch erlischt (§ 50 Abs 2 Z 3 StudFG). Die Sperre dauert so
+    viele Semester, wie man im alten Studium war (hier drei), und jede anerkannte Prüfung verkürzt sie um ein
+    Semester. Bei einem Wechsel nach dem zweiten Semester verliert man die Beihilfe dadurch nicht. Das
+    bisher Ausgezahlte muss man nicht zurückzahlen, wenn in den ersten beiden Semestern wenigstens die
+    Hälfte der Nachweise (15 ECTS) erbracht wurde. -/
+theorem frage_beihilfe_wechsel :
+    gruende { semesterImVorstudium := 3 } = [.zuSpaet] ∧
+    gruende { semesterImVorstudium := 2 } = [] ∧
+    wartezeit 3 0 = 3 ∧ wartezeit 3 10 = 2 := by
+  decide
+
+end AustrianLawLean.Fragen.Studium

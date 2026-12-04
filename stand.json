@@ -3494,6 +3494,257 @@
         "AustrianLawLean/MaklerG/Provision.lean"
       ],
       "notiz": "Abs 1 bis 3 und 6 zitiert"
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40261555",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40261561",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40232349",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40269710",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40261568",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40261569",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean",
+        "AustrianLawLean/UG/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40237382",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40232368",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Pruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40269698",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40269699",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40244259",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40113349",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40244263",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40244264",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40244266",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40244267",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40244271",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40247564",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40244273",
+      "dateien": [
+        "AustrianLawLean/StudFG/Beihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40244308",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40244309",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40244283",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "kurz": "HSG 2014",
+      "gesetzesnummer": "20008892",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40256629",
+      "dateien": [
+        "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -3921,6 +4172,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GrEStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StudFG 1992 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
     }
   ],

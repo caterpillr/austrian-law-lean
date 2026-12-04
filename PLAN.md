@@ -268,7 +268,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   nur als Parameter (Schularten, Dauer), Schulzeitgesetz (Ferien). Pädagogisches Ermessen bleibt
   Parameter. *Lieferung:* `SchUG/Aufsteigen.lean`, `SchPflG/Schulpflicht.lean`, **Fall „Zwei Fünfer im
   Juni“**, Fragen: Aufsteigen mit einem Nicht genügend, Dauer der Schulpflicht, häuslicher Unterricht.
-- **AP 11 — Universität & Studienförderung:** Universitätsgesetz 2002 (198: Begriffe § 51, ECTS § 54,
+- ~~**AP 11 — Universität & Studienförderung:**~~ Erledigt (`Faelle/Studienwechsel.lean`, `Fragen/Studium.lean`, `HSG/Beitrag.lean`, `StudFG/Beihilfe.lean`, `StudFG/Studienwechsel.lean`, `UG/Pruefungen.lean`, `UG/Studienbeitrag.lean`, `UG/Studium.lean`). Offen: UG § 51 (Begriffe), §§ 63, 64 (Zulassung), § 67 (Beurlaubung), §§ 59b, 78, 79; Studienbeitragsverordnung (Semesterzählung bei Wechsel, Erweiterungsstudien); StudFG §§ 8 bis 15, 19, 21 bis 25, 27 bis 29 (Einkommen, Bemessung, Eltern), § 26 Abs 8, Fahrtkostenzuschuss; Familienbeihilfe nach § 17 StudFG (FLAG); Studiengebühren der Fachhochschulen und Pädagogischen Hochschulen; Höhe des ÖH-Beitrags 2026/27 (nicht im Gesetzestext). *Ursprünglicher Plan:* Universitätsgesetz 2002 (198: Begriffe § 51, ECTS § 54,
   Mindeststudienleistung § 59a, Zulassung §§ 61–64, StEOP § 66, Erlöschen § 68, Prüfungen und
   Wiederholungen §§ 76–79, Studienbeitrag und Erlass §§ 91, 92), Studienförderungsgesetz 1992 (88:
   Voraussetzungen §§ 6, 7, Studienwechsel § 17, Studienerfolg §§ 18, 20, Höhe §§ 30–32, Rückforderung),

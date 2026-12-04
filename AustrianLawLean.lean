@@ -84,3 +84,11 @@ import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.MaklerG.Provision
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
+import AustrianLawLean.Faelle.Studienwechsel
+import AustrianLawLean.Fragen.Studium
+import AustrianLawLean.HSG.Beitrag
+import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.UG.Pruefungen
+import AustrianLawLean.UG.Studienbeitrag
+import AustrianLawLean.UG.Studium
