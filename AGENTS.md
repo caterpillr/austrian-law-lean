@@ -165,6 +165,20 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    zugeschriebene Rechtssätze). Erst dann behebt er den Fund an der Wurzel oder begründet, warum er
    nichts ändert. Der Hauptagent sieht die Änderungen durch, lässt das ganze Gate laufen und
    committet die Review-Datei zusammen mit den Korrekturen („Review: …“, Pfad im Commit).
+6. **Offene Fragen werden öffentliche GitHub-Issues** (seit 4. 12. 2026). Kann ein Fund nicht
+   entschieden werden (Auslegungsfrage, fehlender Rechtsprechungsbeleg, Wert nur aus Sekundärquelle,
+   bewusst nicht Modelliertes), bleibt er im Code als Parameter oder „offen“ markiert und bekommt ein
+   eigenes Issue in `haraldschilly/austrian-law-lean`. Eine Frage pro Issue, auf Deutsch, mit Label
+   `question` oder `enhancement` und `help wanted`. Das Issue enthält:
+   * die Frage und ein Beispiel,
+   * was das Modell annimmt,
+   * Datei und Deklaration,
+   * was im RIS schon gesucht wurde,
+   * welche Fundstelle helfen würde.
+   Am Ende steht der Hinweis, dass das Projekt inoffiziell und keine Rechtsauskunft ist. So ist
+   sichtbar, was unklar ist, und andere können mithelfen. Ist eine Frage beantwortet, kommt die
+   Fundstelle in den Code, und der Commit schließt das Issue („Fixes #N“). Keine privaten Daten in
+   Issues.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
