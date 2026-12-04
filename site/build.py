@@ -32,6 +32,9 @@ import shutil
 from pathlib import Path
 
 import markdown
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import Lean4Lexer
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
@@ -91,6 +94,50 @@ def readme_abschnitt(titel: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+# --- Lean-Code mit Syntaxhervorhebung und Links ins RIS ----------------------------------------
+
+LEAN_LEXER = Lean4Lexer()
+LEAN_FORMAT = HtmlFormatter(cssclass="highlight", nobackground=True)
+
+
+def lean_html(code: str) -> str:
+    """Lean-Quelltext als hervorgehobenes HTML (`<div class="highlight"><pre>…</pre></div>`)."""
+    return highlight(code, LEAN_LEXER, LEAN_FORMAT)
+
+
+def highlight_css() -> str:
+    """Farben für die Hervorhebung, hell und (bei dunklem Farbschema) dunkel."""
+    hell = HtmlFormatter(style="default", nobackground=True).get_style_defs(".highlight")
+    dunkel = HtmlFormatter(style="github-dark", nobackground=True).get_style_defs(".highlight")
+    return ("\n/* Syntaxhervorhebung (Pygments) */\n" + hell
+            + "\n@media (prefers-color-scheme: dark) {\n" + dunkel + "\n}\n")
+
+
+# RIS-Dokumentnummern: NOR… (Bundesrecht) und L??… (Landesrecht), wie in tools/zitate.py
+RIS_LAND = {"LWI": "LrW", "LNO": "LrNO", "LOO": "LrOO", "LSB": "LrSbg", "LST": "LrStmk", "LTI": "LrT",
+            "LVB": "LrVbg", "LKT": "LrK", "LBG": "LrBgld"}
+RIS_NR = re.compile(r"\b(NOR\d{8}|(?:" + "|".join(RIS_LAND) + r")\d{8})\b")
+
+
+def ris_url(nr: str) -> str:
+    if nr.startswith("NOR"):
+        return f"https://www.ris.bka.gv.at/Dokumente/Bundesnormen/{nr}/{nr}.html"
+    return f"https://www.ris.bka.gv.at/Dokumente/{RIS_LAND[nr[:3]]}/{nr}/{nr}.html"
+
+
+def ris_links(body: str) -> str:
+    """Macht Dokumentnummern im Fließtext (auch in `<code>`) zu Links auf den RIS-Text; Codeblöcke
+    (`<pre>`) und bestehende Links bleiben unberührt."""
+    teile = re.split(r"(<pre\b.*?</pre>|<a\b.*?</a>)", body, flags=re.S)
+    for i in range(0, len(teile), 2):
+        teile[i] = re.sub(r"<code>(" + RIS_NR.pattern + r")</code>",
+                          lambda m: f'<a class="ris" href="{ris_url(m.group(1))}"><code>{m.group(1)}</code></a>',
+                          teile[i])
+        teile[i] = re.sub(r"(?<![\w>/=\"])" + RIS_NR.pattern + r"(?![\w<])",
+                          lambda m: f'<a class="ris" href="{ris_url(m.group(1))}">{m.group(1)}</a>', teile[i])
+    return "".join(teile)
+
+
 def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"],
                            extension_configs={"toc": {"toc_depth": "2-2"}})
@@ -100,6 +147,7 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]
                       body, count=1)
     body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    body = ris_links(body)
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
     return titel, body
@@ -124,8 +172,8 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
 
     def hilfen_ausgeben() -> None:
         if hilfen:
-            aus.append('<details class="hilfen"><summary>Dazu im Modell definiert</summary><pre><code>'
-                       + html.escape("\n\n".join(hilfen)) + "</code></pre></details>")
+            aus.append('<div class="hilfen"><p class="hilfen-titel">Dazu im Modell definiert</p>'
+                       + lean_html("\n\n".join(hilfen)) + "</div>")
             hilfen.clear()
 
     for t in teile:
@@ -152,7 +200,7 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>'
-                f'<details><summary>Als Lean-Satz{api}</summary><pre><code>{html.escape(code)}</code></pre>'
+                f'<details><summary>Als Lean-Satz{api}</summary>{lean_html(code)}'
                 f"</details></div>")
         else:
             hilfen.append(t)
@@ -195,13 +243,47 @@ def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_absch
         zurueck = f'<p class="quelle"><a href="../{uebersicht}">← Alle {uebersicht_titel}</a></p>\n\n'
         seite_md = zurueck + seite_md + "\n\n" + zurueck
         eintraege.append({
-            "sort_key": titel,
+            "sort_key": sortier_schluessel(titel),
             "titel": titel,
             "kurz": kurz,
             "rel_url": rel_url,
             "md": seite_md,
         })
     return sorted(eintraege, key=lambda x: x["sort_key"])
+
+
+# Themengruppen der Fälle: Ein Fall heißt „Fall N.M“, N ist die Gruppe, M die Nummer darin.
+# Ein neuer Fall bekommt die Gruppe, zu der er gehört, und die nächste freie Nummer darin.
+FALL_GRUPPEN = {
+    1: "Familie und Erbe",
+    2: "Ausbildung, Arbeit und Soziales",
+    3: "Wohnen und Bauen",
+    4: "Kauf, Eigentum und Schulden",
+    5: "Unternehmen und Steuern",
+    6: "Strafe und Verwaltung",
+    7: "Staat und Bürger",
+}
+
+
+def sortier_schluessel(titel: str) -> tuple:
+    """„Fall 2.10: …“ vor „Fall 10.1: …“: nach den Zahlen im Titel, nicht nach dem Text."""
+    m = re.match(r"^\S+ (\d+)(?:\.(\d+))?\b", titel)
+    if m:
+        return (int(m.group(1)), int(m.group(2) or 0), titel)
+    return (10**6, 0, titel)
+
+
+def gruppierte_karten_html(eintraege: list[dict], gruppen: dict[int, str]) -> str:
+    """Übersichtskarten mit einer Zwischenüberschrift je Themengruppe."""
+    teile = []
+    for nr, name in gruppen.items():
+        drin = [e for e in eintraege if e["sort_key"][0] == nr]
+        if drin:
+            teile.append(f'<h2 id="gruppe-{nr}">{nr}. {html.escape(name)}</h2>\n' + uebersicht_karten_html(drin))
+    rest = [e for e in eintraege if e["sort_key"][0] not in gruppen]
+    if rest:
+        teile.append("<h2>Weitere Fälle</h2>\n" + uebersicht_karten_html(rest))
+    return "\n".join(teile)
 
 
 def uebersicht_karten_html(eintraege: list[dict]) -> str:
@@ -318,7 +400,8 @@ def main() -> None:
     hat_leanviz = a.leanviz is not None
     if hat_leanviz:
         shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
-    shutil.copy(ROOT / "site" / "style.css", aus / "style.css")
+    (aus / "style.css").write_text((ROOT / "site" / "style.css").read_text(encoding="utf-8") + highlight_css(),
+                                   encoding="utf-8")
     shutil.copy(ROOT / "stand.json", aus / "stand.json")
 
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -335,7 +418,7 @@ def main() -> None:
         body = body.replace("<!-- FRAGEN -->", "\n".join(
             [fragen_html(hat_docs)] + [fragen_html(hat_docs, d) for d in
                                        sorted((ROOT / "AustrianLawLean" / "Fragen").glob("*.lean"))]))
-        body = body.replace("<!-- FAELLE -->", uebersicht_karten_html(faelle))
+        body = body.replace("<!-- FAELLE -->", gruppierte_karten_html(faelle, FALL_GRUPPEN))
         body = body.replace("<!-- PRUEFUNGEN -->", uebersicht_karten_html(pruefungen))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 

@@ -119,7 +119,7 @@ prüfbar und aussagekräftig** ist:
    verify/check_sources.sh
    lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
-   uv run --no-project --with markdown==3.7 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
+   uv run --no-project --with markdown==3.7 --with pygments==2.21.0 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
    ```
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
