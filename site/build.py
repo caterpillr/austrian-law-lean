@@ -7,7 +7,7 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
 * `<!-- INHALT -->`: der Abschnitt „Inhalt“ der README (Tabelle der Module),
-* `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean`, mit Lean-Code,
+* `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
   Sachverhalt die Fragen mit Antwort und Lean-Code,
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
@@ -332,7 +332,9 @@ def main() -> None:
         text = text.replace("<!-- STAND -->", rechtsstand())
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-        body = body.replace("<!-- FRAGEN -->", fragen_html(hat_docs))
+        body = body.replace("<!-- FRAGEN -->", "\n".join(
+            [fragen_html(hat_docs)] + [fragen_html(hat_docs, d) for d in
+                                       sorted((ROOT / "AustrianLawLean" / "Fragen").glob("*.lean"))]))
         body = body.replace("<!-- FAELLE -->", uebersicht_karten_html(faelle))
         body = body.replace("<!-- PRUEFUNGEN -->", uebersicht_karten_html(pruefungen))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")

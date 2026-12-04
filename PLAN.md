@@ -222,6 +222,14 @@ Beginn jedes Arbeitspakets wird mit `tools/ris.py gesetz` und `bestimmung` gepr�
 Bestimmungen gelten, wie sie nummeriert sind und welche Novellen anstehen (`ris.py aenderungen`).
 Ein AP ist so groß wie eine Sitzung; ist es zu groß, wird es geteilt (a/b), nicht verdichtet.
 
+**Arbeitsweise ab 4. 12. 2026 (Entscheidung Harald): Breite vor Tiefe.** Alle Pakete unten werden
+formalisiert, schlicht und ehrlich statt vollständig im Detail; Reviews und Vertiefung folgen später,
+die fachliche Kontrolle ist Sache von Fachleuten. Die Pakete bearbeiten Subagenten nach `PAKET.md`,
+mehrere gleichzeitig; jeder legt nur eigene Dateien an und übergibt das Gemeinsame in
+`paket/APnn.json`. Der Hauptagent pflegt es mit `tools/integrieren.py` ein, prüft mit dem ganzen
+Gate und committet je Paket. Pflicht bleiben RIS-Zitate (`tools/zitate.py`), Nicht-Leerheit und
+Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
+
 ### Ring 1 — Menschen: Wohnen, Eigentum, Schule, Studium, Arbeit, Familie, Schulden (nächste Arbeitspakete)
 
 - **AP 6 — Eigentum, Miteigentum & Nachbarn (ABGB):** Eigentum und Eigentumsfreiheitsklage (§§ 353 ff,

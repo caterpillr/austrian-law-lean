@@ -1,3 +1,5 @@
 .lake
 __pycache__/
 _site
+.ris-cache/
+paket/
