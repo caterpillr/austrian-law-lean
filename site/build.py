@@ -159,15 +159,24 @@ DOC = re.compile(r"/--(.*?)-/", re.S)
 
 
 def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> str:
-    """Zerlegt eine Lean-Datei (Standard: Fragen.lean) in Abschnitte, Fragen und Hilfsdefinitionen und
-    setzt sie als HTML. Eine Frage ist eine Deklaration mit „**Frage:**“ und „**Antwort:**“ im Docstring."""
+    """Alle Fragen einer Lean-Datei (Standard: Fragen.lean) als HTML, mit Zwischenüberschriften."""
+    return "\n".join((f"<h3>{html.escape(a['titel'])}</h3>\n" if a["titel"] else "") + a["html"]
+                     for a in fragen_abschnitte(hat_docs, datei, basis))
+
+
+def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = "") -> list[dict]:
+    """Zerlegt eine Lean-Datei (Standard: Fragen.lean) in Abschnitte (`/-! ## … -/`), Fragen und
+    Hilfsdefinitionen und setzt jeden Abschnitt als HTML: `{"titel", "html", "anzahl"}`. Eine Frage ist
+    eine Deklaration mit „**Frage:**“ und „**Antwort:**“ im Docstring. Was vor dem ersten Abschnitt
+    steht, hat den Titel `None`."""
     datei = datei or ROOT / "AustrianLawLean" / "Fragen.lean"
     quelle = datei.read_text(encoding="utf-8")
     ns = re.search(r"^namespace (\S+)", quelle, re.M).group(1)
     quelle = quelle.split(f"namespace {ns}", 1)[1].rsplit(f"end {ns}", 1)[0]
     modul = datei.relative_to(ROOT).with_suffix("").as_posix()
     teile = [t.strip() for t in re.split(r"\n\s*\n", quelle) if t.strip()]
-    aus: list[str] = []
+    abschnitte: list[dict] = [{"titel": None, "teile": [], "anzahl": 0}]
+    aus: list[str] = abschnitte[0]["teile"]
     hilfen: list[str] = []
 
     def hilfen_ausgeben() -> None:
@@ -180,7 +189,8 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
         m = re.match(r"/-!\s*##\s*(.*?)\s*-/", t, re.S)
         if m:
             hilfen_ausgeben()
-            aus.append(f"<h3>{html.escape(m.group(1))}</h3>")
+            abschnitte.append({"titel": m.group(1), "teile": [], "anzahl": 0})
+            aus = abschnitte[-1]["teile"]
             continue
         doc = DOC.search(t)
         name = re.search(r"\b(?:theorem|def|inductive|example)\s+([^\s:({]+)", t)
@@ -197,6 +207,7 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
                 api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
                        f'{html.escape(name.group(1))}">API</a>')
             hilfen_ausgeben()
+            abschnitte[-1]["anzahl"] += 1
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>'
@@ -205,7 +216,12 @@ def fragen_html(hat_docs: bool, datei: Path | None = None, basis: str = "") -> s
         else:
             hilfen.append(t)
     hilfen_ausgeben()
-    return "\n".join(aus)
+    # Was vor dem ersten Abschnitt steht (meist `open …`), gehört zum ersten Abschnitt.
+    if len(abschnitte) > 1 and abschnitte[0]["anzahl"] == 0:
+        abschnitte[1]["teile"][:0] = abschnitte[0]["teile"]
+        abschnitte.pop(0)
+    return [{"titel": a["titel"], "html": "\n".join(a["teile"]), "anzahl": a["anzahl"]}
+            for a in abschnitte if a["teile"]]
 
 
 def datei_slug(datei: Path) -> str:
@@ -273,6 +289,81 @@ def sortier_schluessel(titel: str) -> tuple:
     return (10**6, 0, titel)
 
 
+# Fragen: jede Datei unter AustrianLawLean/Fragen/ und jeder Abschnitt von Fragen.lean wird eine
+# Unterseite. Abschnitte von Fragen.lean zu einem Thema, das schon eine eigene Datei hat, kommen auf
+# deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
+FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
+FRAGEN_GRUPPE = {
+    # Fragen.lean (Abschnitte)
+    "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
+    "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,
+    "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
+    "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
+    "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
+    # AustrianLawLean/Fragen/<Datei>.lean
+    "Bauen": 3, "Datenschutz": 7, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
+    "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
+    "Nachbarn": 3, "Schulden": 4, "Schule": 2, "Sozialversicherung": 2, "Studium": 2,
+    "Unternehmenssteuern": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3,
+}
+
+
+def slugify(text: str) -> str:
+    t = text.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def fragen_seiten(hat_docs: bool) -> list[dict]:
+    """Unterseiten für die Fragen: eine je Datei in AustrianLawLean/Fragen/ und eine je Abschnitt von
+    Fragen.lean. Einträge wie bei `sammlung_eintraege`, dazu `gruppe`."""
+    seiten: dict[str, dict] = {}
+
+    def seite_fuer(schluessel: str, titel: str) -> dict:
+        if schluessel not in seiten:
+            seiten[schluessel] = {"titel": titel, "teile": [], "abschnitte": [], "anzahl": 0, "quellen": [],
+                                  "gruppe": FRAGEN_GRUPPE.get(schluessel, 10**6)}
+        return seiten[schluessel]
+
+    for datei in sorted((ROOT / "AustrianLawLean" / "Fragen").glob("*.lean")):
+        kopf = re.search(r"^# (?:Fragen:\s*)?(.+)$", datei.read_text(encoding="utf-8"), re.M)
+        e = seite_fuer(datei.stem, kopf.group(1).strip() if kopf else datei.stem)
+        e["quellen"].append(datei)
+        for a in fragen_abschnitte(hat_docs, datei, basis="../"):
+            e["teile"].append((f"<h2>{html.escape(a['titel'])}</h2>\n" if a["titel"] else "") + a["html"])
+            e["anzahl"] += a["anzahl"]
+            if a["titel"]:
+                e["abschnitte"].append(a["titel"])
+    haupt = ROOT / "AustrianLawLean" / "Fragen.lean"
+    for a in fragen_abschnitte(hat_docs, haupt, basis="../"):
+        titel = a["titel"] or "Weitere Fragen"
+        e = seite_fuer(FRAGEN_ZU_DATEI.get(titel, titel), titel)
+        if haupt not in e["quellen"]:
+            e["quellen"].append(haupt)
+        e["teile"].append(f"<h2>{html.escape(titel)}</h2>\n" + a["html"])
+        e["anzahl"] += a["anzahl"]
+        e["abschnitte"].append(titel)
+
+    eintraege = []
+    for e in seiten.values():
+        slug = slugify(e["titel"])
+        rel_url = f"fragen/{slug}.html"
+        quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
+                            f'{q.relative_to(ROOT).as_posix()}</a>' for q in e["quellen"])
+        zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen an das Gesetz</a></p>\n\n'
+        md = (zurueck + f"# Fragen: {e['titel']}\n\n"
+              "Jede Antwort ist ein Lean-Satz, den Lean bei jedem Bau des Projekts prüft. Die Antworten "
+              "gelten im Modell, keine Rechtsauskunft.\n\n"
+              f'<div class="fall-fragen">\n' + "\n".join(e["teile"]) + "\n"
+              f'<p class="quelle">Quelle: {quellen}</p>\n</div>\n\n' + zurueck)
+        themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
+        kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
+        eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
+                          "rel_url": rel_url, "md": md})
+    return sorted(eintraege, key=lambda x: x["sort_key"])
+
+
 def gruppierte_karten_html(eintraege: list[dict], gruppen: dict[int, str]) -> str:
     """Übersichtskarten mit einer Zwischenüberschrift je Themengruppe."""
     teile = []
@@ -282,7 +373,7 @@ def gruppierte_karten_html(eintraege: list[dict], gruppen: dict[int, str]) -> st
             teile.append(f'<h2 id="gruppe-{nr}">{nr}. {html.escape(name)}</h2>\n' + uebersicht_karten_html(drin))
     rest = [e for e in eintraege if e["sort_key"][0] not in gruppen]
     if rest:
-        teile.append("<h2>Weitere Fälle</h2>\n" + uebersicht_karten_html(rest))
+        teile.append("<h2>Weitere</h2>\n" + uebersicht_karten_html(rest))
     return "\n".join(teile)
 
 
@@ -404,6 +495,7 @@ def main() -> None:
                                    encoding="utf-8")
     shutil.copy(ROOT / "stand.json", aus / "stand.json")
 
+    fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
@@ -415,15 +507,14 @@ def main() -> None:
         text = text.replace("<!-- STAND -->", rechtsstand())
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-        body = body.replace("<!-- FRAGEN -->", "\n".join(
-            [fragen_html(hat_docs)] + [fragen_html(hat_docs, d) for d in
-                                       sorted((ROOT / "AustrianLawLean" / "Fragen").glob("*.lean"))]))
+        body = body.replace("<!-- FRAGEN -->", gruppierte_karten_html(fragen, FALL_GRUPPEN))
         body = body.replace("<!-- FAELLE -->", gruppierte_karten_html(faelle, FALL_GRUPPEN))
         body = body.replace("<!-- PRUEFUNGEN -->", uebersicht_karten_html(pruefungen))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
     # Eigene Unterseiten pro Fall und pro Prüfung
-    for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html")):
+    for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html"),
+                              (fragen, "fragen.html")):
         for e in sammlung:
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)

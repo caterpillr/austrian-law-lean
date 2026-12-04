@@ -38,8 +38,9 @@ Frage, die man nicht genau stellen kann, kann auch das Gesetz nicht beantworten.
 
 ## Beispiele
 
-Alle Beispiele stammen aus der Datei [`Fragen.lean`](AustrianLawLean/Fragen.lean) und werden bei jeder Änderung des
-Projekts neu geprüft. Die Antworten gelten im Modell. Keine Rechtsauskunft.
+Die Fragen sind nach Themen geordnet, jedes Thema hat eine eigene Seite. Sie stammen aus
+[`Fragen.lean`](AustrianLawLean/Fragen.lean) und den Dateien unter `AustrianLawLean/Fragen/` und werden bei jeder
+Änderung des Projekts neu geprüft. Die Antworten gelten im Modell. Keine Rechtsauskunft.
 
 <!-- FRAGEN -->
 
