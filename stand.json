@@ -905,6 +905,9 @@
       "nummer": "1",
       "dokumentnummer": "NOR40105099",
       "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Miete.lean",
+        "AustrianLawLean/MRG/Anwendungsbereich.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean"
       ]
@@ -965,6 +968,7 @@
       "nummer": "30",
       "dokumentnummer": "NOR40026135",
       "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean"
       ]
@@ -977,7 +981,8 @@
       "dokumentnummer": "NOR40274264",
       "dateien": [
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
       ]
     },
     {
@@ -5609,6 +5614,160 @@
       "dateien": [
         "AustrianLawLean/WEG/Ausschluss.lean"
       ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40080533",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40080536",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40268862",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40273694",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ],
+      "notiz": "geltend seit 1.1.2026 (5. MILG)"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40021888",
+      "dateien": [
+        "AustrianLawLean/MRG/Abloese.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40105103",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40022132",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12037194",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "RichtWG",
+      "gesetzesnummer": "10003166",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273703",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ],
+      "notiz": "Richtwerte ab 1.4.2024 und Valorisierung 1.4.2026 nur auf der Website der Statistik Österreich, nicht im RIS"
+    },
+    {
+      "kurz": "Richtwerte 1.4.2023",
+      "gesetzesnummer": "20012215",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40251861",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ],
+      "notiz": "BGBl. II Nr. 81/2023, Art. 1; letzte im RIS kundgemachte Richtwerte"
+    },
+    {
+      "kurz": "MietWertG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274266",
+      "dateien": [
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Miete.lean"
+      ],
+      "notiz": "Mieten-Wertsicherungsgesetz, BGBl. I Nr. 114/2025, in Kraft seit 1.1.2026"
+    },
+    {
+      "kurz": "MietWertG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274267",
+      "dateien": [
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
+      ]
+    },
+    {
+      "kurz": "MietWertG",
+      "gesetzesnummer": "20013068",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40274269",
+      "dateien": [
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean",
+        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -6330,6 +6489,80 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/WEG/Ausschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Anwendungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Eintritt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16 Abs8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Mietzins.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Abloese.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MRG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RichtWG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RichtWG/Richtwert.lean"
       ]
     }
   ],

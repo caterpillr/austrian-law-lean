@@ -1,0 +1,350 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.MRG.Mietvertrag
+
+/-!
+# Anwendungsbereich des MRG: Voll-, Teil- und Ausnahmebereich (§ 1 Abs 1 bis 5 MRG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. MRG § 1 (`NOR40105099`), Gesetzesnummer 10002531.
+
+Zitate:
+* **§ 1 Abs 1 MRG (Auszug):** „Dieses Bundesgesetz gilt für die Miete von Wohnungen, einzelnen
+  Wohnungsteilen oder Geschäftsräumlichkeiten aller Art […] samt den etwa mitgemieteten (§ 1091 ABGB)
+  Haus- oder Grundflächen“
+* **§ 1 Abs 2 MRG:** „In den Anwendungsbereich dieses Bundesgesetzes fallen nicht 1. Mietgegenstände, die
+  im Rahmen des Betriebes eines Beherbergungs-, Garagierungs-, Verkehrs-, Flughafenbetriebs-,
+  Speditions- oder Lagerhausunternehmens oder eines hiefür besonders eingerichteten Heimes für ledige oder betagte
+  Menschen, Lehrlinge, jugendliche Arbeitnehmer, Schüler oder Studenten vermietet werden, 1a. Wohnungen
+  oder Wohnräume, die von einer karitativen oder humanitären Organisation im Rahmen sozialpädagogisch
+  betreuten Wohnens vermietet werden, 2. Wohnungen, die auf Grund eines Dienstverhältnisses oder im
+  Zusammenhang mit einem solchen als Dienst-, Natural- oder Werkswohnung überlassen werden, 3.
+  Mietverträge, die durch Ablauf der Zeit ohne Kündigung erlöschen, sofern die ursprüngliche oder
+  verlängerte vertragsmäßige Dauer ein halbes Jahr nicht übersteigt und der Mietgegenstand a) eine
+  Geschäftsräumlichkeit oder b) eine Wohnung der Ausstattungskategorie A oder B (§ 15a Abs. 1 Z 1 und 2)
+  ist und der Mieter diese nur zum schriftlich vereinbarten Zweck der Nutzung als Zweitwohnung wegen
+  eines durch Erwerbstätigkeit verursachten vorübergehenden Ortswechsels mietet, 4. Wohnungen oder
+  Wohnräume, die vom Mieter bloß als Zweitwohnung zu Zwecken der Erholung oder der Freizeitgestaltung
+  gemietet werden; eine Zweitwohnung im Sinne der Z 3 und 4 liegt vor, wenn daneben ein gewöhnlicher
+  Aufenthalt im Sinne des § 66 JN besteht, 5. Mietgegenstände in einem Gebäude mit nicht mehr als zwei
+  selbständigen Wohnungen oder Geschäftsräumlichkeiten, wobei Räume, die nachträglich durch einen Ausbau
+  des Dachbodens neu geschaffen wurden oder werden, nicht zählen.“
+* **§ 1 Abs 3 MRG:** „Für Mietgegenstände in Gebäuden, die von einer gemeinnützigen Bauvereinigung im
+  eigenen Namen errichtet worden sind, gelten die Bestimmungen dieses Bundesgesetzes nach Maßgabe des
+  § 20 des Wohnungsgemeinnützigkeitsgesetzes.“
+* **§ 1 Abs 4 MRG:** „Die §§ 14, 16b, 29 bis 36, 45, 46 und 49, nicht jedoch die übrigen Bestimmungen
+  des I. und II. Hauptstückes, gelten für 1. Mietgegenstände, die in Gebäuden gelegen sind, die ohne
+  Zuhilfenahme öffentlicher Mittel auf Grund einer nach dem 30. Juni 1953 erteilten Baubewilligung neu
+  errichtet worden sind, 2. Mietgegenstände, die durch den Ausbau eines Dachbodens oder einen Aufbau auf
+  Grund einer nach dem 31. Dezember 2001 erteilten Baubewilligung neu errichtet worden sind, sowie
+  unausgebaute Dachbodenräumlichkeiten, die mit der Abrede vermietet werden, dass – wenn auch zum Teil
+  oder zur Gänze durch den Hauptmieter – entweder in ihnen oder in einem an ihrer Stelle durchgeführten
+  Aufbau eine Wohnung oder Geschäftsräumlichkeit errichtet werde, 2a. Mietgegenstände, die durch einen
+  Zubau auf Grund einer nach dem 30. September 2006 erteilten Baubewilligung neu errichtet worden sind,
+  3. Mietgegenstände, die im Wohnungseigentum stehen, sofern der Mietgegenstand in einem Gebäude gelegen
+  ist, das auf Grund einer nach dem 8. Mai 1945 erteilten Baubewilligung neu errichtet worden ist.“
+* **§ 1 Abs 5 MRG:** „Die §§ 14 und 29 bis 36, nicht jedoch die übrigen Bestimmungen des I. und II.
+  Hauptstückes, gelten für Mietgegenstände in einem Wirtschaftspark, das ist eine wirtschaftliche Einheit
+  von ausschließlich zu Geschäftszwecken genutzten Gebäuden und Liegenschaften in (auf) denen jedoch nicht
+  überwiegend Handelsgewerbe im Sinne der Gewerbeordnung 1973 betrieben werden.“
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "MRG §1"` (Justiz).
+* **OGH RS0066883** (`ECLI:AT:OGH0002:1984:RS0066883`): „Das MRG umfasst auf Grund des Wortlautes seines
+  § 1 Abs 1 nur mehr "Raummiete".“ Die Miete bloßer Grundflächen fällt also nicht darunter (Parameter
+  `raummiete`).
+* **OGH RS0069666** (`ECLI:AT:OGH0002:1983:RS0069666`): „Bei der Frage ob eine Zweitwohnung im Sinne des
+  § 1 Abs 2 Z 4 MRG vorliegt, kommt es nicht auf die Verwendung, sondern auf den Vertragszweck an.“
+* **OGH RS0133596** (`ECLI:AT:OGH0002:2021:RS0133596`): War bei Vertragsabschluss schon klar, dass beim
+  vereinbarten Mietbeginn mehr als zwei selbständige Wohnungen oder Geschäftsräumlichkeiten vorhanden
+  sein werden, ist nicht auf den baulichen Zustand beim Abschluss, sondern auf jenen beim Mietbeginn
+  abzustellen (zu Abs 2 Z 5; im Modell ist `selbstaendigeObjekte` der Wert zum Mietbeginn).
+
+## Befunde
+
+* **Ein Gebäude mit Baubewilligung nach dem 30. Juni 1953 ohne öffentliche Mittel liegt nie im
+  Vollanwendungsbereich:** Je nach Fall ist es Teilanwendung (Abs 4), Vollausnahme (Abs 2), Gebäude einer
+  gemeinnützigen Bauvereinigung (Abs 3) oder nicht im MRG (`neubau_nach_1953_nie_voll`). In der
+  Teilanwendung gelten nur §§ 14, 16b, 29 bis 36, 45, 46 und 49, also nicht die Mietzinsgrenze des § 16
+  (`teil_gilt_kein_richtwert`).
+* **Die Vollausnahme geht dem Teilanwendungsbereich vor:** Ein Haus mit höchstens zwei Wohnungen ist
+  auch dann ausgenommen, wenn es nach 1953 gebaut wurde (`vollausnahme_geht_vor`): dann gelten weder
+  Kündigungsschutz noch Befristungsregeln des MRG (`ausnahme_ohne_mrg_schutz`).
+* **Der Wirtschaftspark ist ein kleinerer Teilanwendungsbereich:** Es gelten nur §§ 14 und 29 bis 36,
+  also keine Kaution nach § 16b (`wirtschaftspark_ohne_kaution`).
+* **Gemeinnützige Bauvereinigungen:** § 1 Abs 3 verweist auf § 20 WGG; das Modell sagt dazu nichts und
+  liefert `none` (`gemeinnuetzig_unbestimmt`).
+
+## Nicht modelliert
+
+* Die Einordnung, was „Wohnung“, „Geschäftsräumlichkeit“, „Gebäude“, „Dachbodenausbau“, „öffentliche
+  Mittel“, „Zubau“ oder „Wirtschaftspark“ ist, und der Nachweis der Baubewilligung (Parameter).
+* Gemischte Objekte und mitgemietete Grundflächen als Nebensache (Hauptsache entscheidet; OGH
+  RS0069482, im Modell durch `raummiete` zusammengefasst).
+* Die Bestimmungen des WGG nach § 1 Abs 3 und die Frage, ob die Einzelvorschriften des I. und II.
+  Hauptstückes auch im Teilanwendungsbereich teilweise gelten (Modell: nur die in Abs 4 und 5
+  genannten, so wie der Wortlaut es sagt).
+* Das Gebäude nach Abs 4 Z 1 „neu errichtet“ im Sinn der Rechtsprechung (Wiederaufbau, Aufstockung).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.MRG.Anwendungsbereich
+
+open Grundlagen
+
+/-- Wie der Mietgegenstand entstanden ist (§ 1 Abs 4 Z 2, 2a MRG). -/
+inductive Entstehung
+  /-- Im Gebäude selbst, ohne Ausbau, Aufbau oder Zubau (Abs 4 Z 1, Z 3 zählen auf das Gebäude). -/
+  | imGebaeude
+  /-- Durch Ausbau eines Dachbodens oder einen Aufbau (Abs 4 Z 2 Satz 1). -/
+  | dachbodenausbauOderAufbau
+  /-- Unausgebauter Dachboden mit der Abrede, dass dort eine Wohnung oder Geschäftsräumlichkeit
+      errichtet wird (Abs 4 Z 2 zweiter Teil). -/
+  | dachbodenMitAusbauabrede
+  /-- Durch einen Zubau (Abs 4 Z 2a). -/
+  | zubau
+  deriving DecidableEq, Repr
+
+/-- Die für § 1 MRG erheblichen Tatsachen eines Mietgegenstands. Die Voreinstellung beschreibt eine
+    Altbauwohnung (Baubewilligung 1890, zehn Wohnungen im Gebäude, keine Ausnahme). Ausnahmegründe
+    sind standardmäßig nicht erfüllt; wer sich auf Abs 2 Z 3 oder Z 4 beruft, muss die Merkmale
+    (`kategorieAB`, `berufszweitwohnung`, `gewoehnlicherAufenthaltAnderswo`) ausdrücklich setzen. -/
+structure Objekt where
+  /-- Abs 1: Miete von Räumen (Wohnung, Wohnungsteile, Geschäftsräumlichkeit), nicht bloßer Flächen. -/
+  raummiete : Bool := true
+  /-- Abs 1 und Abs 4 Z 1: Mietgegenstand ist eine Wohnung (sonst Geschäftsräumlichkeit). -/
+  wohnung : Bool := true
+  /-- Abs 2 Z 1: im Betrieb eines Beherbergungs-, Garagierungs-, Verkehrs-, Flughafenbetriebs-,
+      Speditions- oder Lagerhausunternehmens oder besonderen Heims vermietet. -/
+  betriebsRaum : Bool := false
+  /-- Abs 2 Z 1a: sozialpädagogisch betreutes Wohnen einer karitativen oder humanitären Organisation. -/
+  karitativ : Bool := false
+  /-- Abs 2 Z 2: Dienst-, Natural- oder Werkswohnung. -/
+  dienstwohnung : Bool := false
+  /-- Abs 2 Z 3: Dauer des durch Zeitablauf erlöschenden Mietvertrags in Monaten (nur bei Befristung). -/
+  befristetMonate : Option Nat := none
+  /-- Abs 2 Z 3 lit b: Wohnung der Ausstattungskategorie A oder B. -/
+  kategorieAB : Bool := false
+  /-- Abs 2 Z 3 lit b: nur schriftlich vereinbarte Zweitwohnung wegen berufsbedingten Ortswechsels. -/
+  berufszweitwohnung : Bool := false
+  /-- Abs 2 Z 4: bloß als Zweitwohnung zu Zwecken der Erholung oder Freizeitgestaltung gemietet. -/
+  freizeitzweitwohnung : Bool := false
+  /-- Abs 2 letzter Halbsatz der Z 4: daneben besteht ein gewöhnlicher Aufenthalt (§ 66 JN). -/
+  gewoehnlicherAufenthaltAnderswo : Bool := false
+  /-- Abs 2 Z 5: Zahl der selbständigen Wohnungen oder Geschäftsräumlichkeiten im Gebäude zum
+      Mietbeginn, ohne nachträglich durch Dachbodenausbau geschaffene Räume. -/
+  selbstaendigeObjekte : Nat := 10
+  /-- Abs 3: Gebäude von einer gemeinnützigen Bauvereinigung im eigenen Namen errichtet. -/
+  gemeinnuetzigeBauvereinigung : Bool := false
+  /-- Abs 4 Z 1, Z 3: Datum der Baubewilligung des Gebäudes. -/
+  baubewilligungGebaeude : Datum := ⟨1890, 1, 1⟩
+  /-- Abs 4 Z 1: Gebäude unter Zuhilfenahme öffentlicher Mittel errichtet. -/
+  oeffentlicheMittel : Bool := false
+  /-- Abs 4 Z 2, Z 2a: Wie der Mietgegenstand entstanden ist. -/
+  entstehung : Entstehung := .imGebaeude
+  /-- Abs 4 Z 2, Z 2a: Datum der Baubewilligung für Ausbau, Aufbau oder Zubau. -/
+  baubewilligungAusbau : Datum := ⟨1890, 1, 1⟩
+  /-- Abs 4 Z 3: Mietgegenstand steht im Wohnungseigentum. -/
+  wohnungseigentum : Bool := false
+  /-- Abs 5: Mietgegenstand in einem Wirtschaftspark. -/
+  wirtschaftspark : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Das Ergebnis der Einordnung nach § 1 MRG. -/
+inductive Bereich
+  /-- Abs 1 nicht erfüllt (keine Raummiete): das MRG gilt nicht. -/
+  | nichtImMRG
+  /-- Abs 2: Vollausnahme (es gelten ABGB und ggf. KSchG). -/
+  | vollausnahme
+  /-- Abs 3: gemeinnützige Bauvereinigung, es gilt das MRG nach Maßgabe des § 20 WGG. -/
+  | gemeinnuetzig
+  /-- Abs 4: Teilanwendungsbereich (§§ 14, 16b, 29 bis 36, 45, 46, 49). -/
+  | teil
+  /-- Abs 5: Wirtschaftspark (§§ 14, 29 bis 36). -/
+  | wirtschaftspark
+  /-- Vollanwendungsbereich (Abs 1, keine Ausnahme, kein Teilbereich). -/
+  | voll
+  deriving DecidableEq, Repr
+
+/-- Eine Vorschrift des MRG, deren Geltung je Bereich verschieden ist. -/
+inductive Vorschrift
+  /-- § 12 (Abtretung des Mietrechts), I. Hauptstück. -/
+  | abtretung12
+  /-- § 14 (Mietrecht im Todesfall). -/
+  | eintritt14
+  /-- § 16 (Vereinbarungen über die Höhe des Hauptmietzinses), II. Hauptstück. -/
+  | mietzins16
+  /-- § 16b (Kaution). -/
+  | kaution16b
+  /-- § 27 (verbotene Vereinbarungen), II. Hauptstück. -/
+  | verboteneAbloese27
+  /-- §§ 29 bis 36 (Befristung, Kündigung, Verfahren). -/
+  | befristungKuendigung29bis36
+  /-- § 45 (Erhöhung nach Wertsicherung, Erhaltungsbeitrag). -/
+  | p45
+  /-- § 46. -/
+  | p46
+  /-- § 49. -/
+  | p49
+  deriving DecidableEq, Repr
+
+/-- Abs 2 Z 3: Zweitwohnung wegen Erwerbstätigkeit oder Geschäftsräumlichkeit, befristet höchstens ein
+    halbes Jahr (sechs Monate). -/
+def ausnahmeZ3 (o : Objekt) : Bool :=
+  match o.befristetMonate with
+  | none => false
+  | some m => m ≤ 6 && (!o.wohnung || (o.kategorieAB && o.berufszweitwohnung &&
+      o.gewoehnlicherAufenthaltAnderswo))
+
+/-- Abs 2: Liegt eine der Vollausnahmen Z 1, 1a, 2, 3, 4, 5 vor? -/
+def vollausnahmeGilt (o : Objekt) : Bool :=
+  o.betriebsRaum || o.karitativ || o.dienstwohnung || ausnahmeZ3 o ||
+    (o.freizeitzweitwohnung && o.gewoehnlicherAufenthaltAnderswo) ||
+    o.selbstaendigeObjekte ≤ 2
+
+/-- Datum der Baubewilligung liegt nach dem Stichtag. -/
+def nach (d stichtag : Datum) : Bool := Datum.lt stichtag d
+
+/-- Abs 4: Liegt einer der Fälle Z 1, 2, 2a oder 3 vor? -/
+def teilanwendung (o : Objekt) : Bool :=
+  -- Z 1: Neubau nach dem 30. Juni 1953 ohne öffentliche Mittel
+  (nach o.baubewilligungGebaeude ⟨1953, 6, 30⟩ && !o.oeffentlicheMittel) ||
+  -- Z 2: Dachbodenausbau oder Aufbau nach dem 31. Dezember 2001, unausgebauter Dachboden mit Abrede
+  (o.entstehung == .dachbodenausbauOderAufbau && nach o.baubewilligungAusbau ⟨2001, 12, 31⟩) ||
+  o.entstehung == .dachbodenMitAusbauabrede ||
+  -- Z 2a: Zubau nach dem 30. September 2006
+  (o.entstehung == .zubau && nach o.baubewilligungAusbau ⟨2006, 9, 30⟩) ||
+  -- Z 3: Wohnungseigentum in einem Gebäude mit Baubewilligung nach dem 8. Mai 1945
+  (o.wohnungseigentum && nach o.baubewilligungGebaeude ⟨1945, 5, 8⟩)
+
+/-- § 1 MRG: Einordnung eines Mietgegenstands. Reihenfolge nach dem Wortlaut: Abs 1 (Raummiete), Abs 2
+    (Vollausnahme), Abs 3 (gemeinnützige Bauvereinigung), Abs 4 (Teilanwendung), Abs 5
+    (Wirtschaftspark), sonst Vollanwendung. -/
+def bereich (o : Objekt) : Bereich :=
+  if !o.raummiete then .nichtImMRG
+  else if vollausnahmeGilt o then .vollausnahme
+  else if o.gemeinnuetzigeBauvereinigung then .gemeinnuetzig
+  else if teilanwendung o then .teil
+  else if o.wirtschaftspark then .wirtschaftspark
+  else .voll
+
+/-- Gilt die Vorschrift im Bereich? `none` heißt: das Modell weiß es nicht (Abs 3 verweist auf § 20
+    WGG). Im Teilanwendungsbereich gelten nur §§ 14, 16b, 29 bis 36, 45, 46 und 49 (Abs 4), im
+    Wirtschaftspark nur §§ 14 und 29 bis 36 (Abs 5). -/
+def gilt : Bereich → Vorschrift → Option Bool
+  | .voll, _ => some true
+  | .teil, .eintritt14 => some true
+  | .teil, .kaution16b => some true
+  | .teil, .befristungKuendigung29bis36 => some true
+  | .teil, .p45 => some true
+  | .teil, .p46 => some true
+  | .teil, .p49 => some true
+  | .teil, _ => some false
+  | .wirtschaftspark, .eintritt14 => some true
+  | .wirtschaftspark, .befristungKuendigung29bis36 => some true
+  | .wirtschaftspark, _ => some false
+  | .gemeinnuetzig, _ => none
+  | .vollausnahme, _ => some false
+  | .nichtImMRG, _ => some false
+
+/-- Zuordnung zu der Einteilung in `MRG.Mietvertrag` (Prüfung 2). Für Fälle ohne Entsprechung `none`. -/
+def fuerMietvertragPruefung : Bereich → Option Mietvertrag.Anwendungsbereich
+  | .voll => some .voll
+  | .teil => some .teil
+  | .vollausnahme => some .ausnahme
+  | _ => none
+
+/-! ## Sätze -/
+
+/-- Abs 4 Z 1: Ein Gebäude mit Baubewilligung nach dem 30. Juni 1953 ohne öffentliche Mittel liegt nie
+    im Vollanwendungsbereich (je nach Vollausnahme oder Sonderregel des Abs 3: Teil, Vollausnahme,
+    gemeinnützig oder außerhalb). -/
+theorem neubau_nach_1953_nie_voll (o : Objekt)
+    (h1 : Datum.lt ⟨1953, 6, 30⟩ o.baubewilligungGebaeude = true) (h2 : o.oeffentlicheMittel = false) :
+    bereich o ≠ .voll := by
+  have ht : teilanwendung o = true := by
+    simp [teilanwendung, nach, h1, h2]
+  intro h
+  unfold bereich at h
+  by_cases a : (!o.raummiete) = true <;> by_cases b : vollausnahmeGilt o = true <;>
+    by_cases c : o.gemeinnuetzigeBauvereinigung = true <;> simp_all
+
+/-- Abs 4 und Abs 2: Im Teilanwendungsbereich gelten § 16 (also der Richtwertmietzins) und § 27 nicht. -/
+theorem teil_gilt_kein_richtwert :
+    gilt .teil .mietzins16 = some false ∧ gilt .teil .verboteneAbloese27 = some false ∧
+    gilt .teil .kaution16b = some true ∧ gilt .teil .eintritt14 = some true := by
+  decide
+
+/-- Abs 2 vor Abs 4: Ein Objekt in einem Gebäude mit höchstens zwei selbständigen Objekten ist
+    Vollausnahme, auch wenn ein Fall des Abs 4 vorläge. -/
+theorem vollausnahme_geht_vor (o : Objekt) (hr : o.raummiete = true) (h : o.selbstaendigeObjekte ≤ 2) :
+    bereich o = .vollausnahme := by
+  simp [bereich, vollausnahmeGilt, hr, h]
+
+/-- In der Vollausnahme (und außerhalb des MRG) gilt keine einzige der Vorschriften des MRG. -/
+theorem ausnahme_ohne_mrg_schutz (v : Vorschrift) :
+    gilt .vollausnahme v = some false ∧ gilt .nichtImMRG v = some false := by
+  cases v <;> decide
+
+/-- Abs 5: Im Wirtschaftspark gibt es keine Kaution nach § 16b, aber den Kündigungsschutz. -/
+theorem wirtschaftspark_ohne_kaution :
+    gilt .wirtschaftspark .kaution16b = some false ∧
+    gilt .wirtschaftspark .befristungKuendigung29bis36 = some true := by
+  decide
+
+/-- Abs 3: Für gemeinnützige Bauvereinigungen verweist das MRG auf § 20 WGG, das Modell sagt `none`. -/
+theorem gemeinnuetzig_unbestimmt (v : Vorschrift) : gilt .gemeinnuetzig v = none := by
+  cases v <;> rfl
+
+/-! ## Beispiele (Nicht-Leerheit, jeder Bereich) -/
+
+/-- Altbau in Wien (Baubewilligung 1890, zehn Wohnungen): Vollanwendungsbereich. -/
+theorem beispiel_altbau_voll : bereich {} = .voll := by decide
+
+/-- Neubau von 2010 mit Baubewilligung 2008, ohne Förderung, mehrere Wohnungen: Teilanwendung. -/
+theorem beispiel_neubau_2010_teil :
+    bereich { baubewilligungGebaeude := ⟨2008, 3, 1⟩ } = .teil := by decide
+
+/-- Einfamilienhaus (ein Objekt): Vollausnahme nach Abs 2 Z 5, auch wenn 2008 gebaut. -/
+theorem beispiel_einfamilienhaus_ausnahme :
+    bereich { baubewilligungGebaeude := ⟨2008, 3, 1⟩, selbstaendigeObjekte := 1 } = .vollausnahme := by
+  decide
+
+/-- Dienstwohnung, Zweitwohnung zur Erholung (mit Wohnsitz anderswo) und befristete Berufs-
+    Zweitwohnung (6 Monate, Kategorie A, schriftlich): Vollausnahme. Mit 7 Monaten nicht mehr. -/
+theorem beispiel_weitere_ausnahmen :
+    bereich { dienstwohnung := true } = .vollausnahme ∧
+    bereich { freizeitzweitwohnung := true, gewoehnlicherAufenthaltAnderswo := true } = .vollausnahme ∧
+    bereich { freizeitzweitwohnung := true } = .voll ∧
+    bereich { befristetMonate := some 6, kategorieAB := true, berufszweitwohnung := true
+              gewoehnlicherAufenthaltAnderswo := true } = .vollausnahme ∧
+    bereich { befristetMonate := some 7, kategorieAB := true, berufszweitwohnung := true
+              gewoehnlicherAufenthaltAnderswo := true } = .voll := by
+  decide
+
+/-- Wohnungseigentum im Haus von 1960 (Abs 4 Z 3), Dachbodenausbau 2003 (Z 2) und Zubau 2007 (Z 2a):
+    je Teilanwendung; ein Dachbodenausbau von 2001 und ein Zubau von 2006 sind noch Vollanwendung. -/
+theorem beispiel_teilanwendungsfaelle :
+    bereich { wohnungseigentum := true, baubewilligungGebaeude := ⟨1960, 1, 1⟩ } = .teil ∧
+    bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2003, 5, 1⟩ } = .teil ∧
+    bereich { entstehung := .zubau, baubewilligungAusbau := ⟨2007, 5, 1⟩ } = .teil ∧
+    bereich { entstehung := .dachbodenausbauOderAufbau, baubewilligungAusbau := ⟨2001, 12, 31⟩ } = .voll ∧
+    bereich { entstehung := .zubau, baubewilligungAusbau := ⟨2006, 9, 30⟩ } = .voll ∧
+    bereich { wohnungseigentum := true, baubewilligungGebaeude := ⟨1940, 1, 1⟩ } = .voll := by
+  decide
+
+/-- Wirtschaftspark (Geschäftsräume), gemeinnützige Bauvereinigung, bloße Grundfläche. -/
+theorem beispiel_restliche_bereiche :
+    bereich { wohnung := false, wirtschaftspark := true } = .wirtschaftspark ∧
+    bereich { gemeinnuetzigeBauvereinigung := true } = .gemeinnuetzig ∧
+    bereich { raummiete := false } = .nichtImMRG := by
+  decide
+
+/-- Die Einordnung kann für Prüfung 2 übersetzt werden; wo es keine Entsprechung gibt, bleibt `none`. -/
+theorem beispiel_uebersetzung :
+    fuerMietvertragPruefung (bereich {}) = some .voll ∧
+    fuerMietvertragPruefung (bereich { selbstaendigeObjekte := 2 }) = some .ausnahme ∧
+    fuerMietvertragPruefung .gemeinnuetzig = none := by
+  decide
+
+end AustrianLawLean.MRG.Anwendungsbereich

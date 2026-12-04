@@ -1,0 +1,111 @@
+import AustrianLawLean.MRG.Anwendungsbereich
+import AustrianLawLean.MRG.Mietzins
+import AustrianLawLean.MRG.Eintritt
+import AustrianLawLean.MRG.Kuendigung
+import AustrianLawLean.MRG.Abloese
+import AustrianLawLean.MRG.Wertsicherung
+
+/-!
+# Fragen: Miete
+
+Beispielfragen an die Module von AP 9 (Mietrechtsgesetz, Richtwertgesetz, Mieten-Wertsicherungsgesetz).
+Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Miete
+
+/-! ## Mietzinsobergrenze im Neubau -/
+
+open MRG.Anwendungsbereich in
+/-- **Frage:** Das Haus mit zwölf Wohnungen, in dem meine Wohnung liegt, wurde aufgrund einer
+    Baubewilligung vom März 2008 ohne öffentliche Mittel errichtet, ich habe 2010 gemietet. Gilt für meine
+    Wohnung die Mietzinsobergrenze nach dem Richtwert (§ 16 MRG)?
+    **Antwort:** Nein, das Haus liegt im Teilanwendungsbereich des MRG (§ 1 Abs 4 Z 1 MRG), dort gilt § 16
+    nicht und der Mietzins ist frei vereinbar. Kündigungsschutz und Befristungsregeln (§§ 29 bis 36 MRG)
+    gelten aber auch dort. -/
+theorem neubau_2010_keine_mietzinsobergrenze :
+    bereich { baubewilligungGebaeude := ⟨2008, 3, 1⟩, selbstaendigeObjekte := 12 } = .teil ∧
+    gilt .teil .mietzins16 = some false ∧
+    gilt .teil .befristungKuendigung29bis36 = some true := by
+  decide
+
+/-! ## Befristungsabschlag -/
+
+open MRG.Mietzins in
+/-- **Frage:** Der höchstzulässige Hauptmietzins meiner Altbauwohnung beträgt bei einem unbefristeten
+    Vertrag 634,20 Euro im Monat. Mein Vertrag ist auf fünf Jahre befristet. Darf der Vermieter trotzdem
+    die vollen 634,20 Euro verlangen?
+    **Antwort:** Nein, bei einem befristeten Hauptmietvertrag vermindert sich der höchstzulässige
+    Hauptmietzins um 25 vH (§ 16 Abs 7 MRG), also auf höchstens 475,65 Euro; den Mehrbetrag von
+    158,55 Euro im Monat muss der Mieter nicht zahlen (§ 16 Abs 8 MRG). -/
+theorem befristung_viertel_abschlag :
+    befristungsabschlag 63420 = 47565 ∧ mehrzahlungMonat 63420 47565 = 15855 := by
+  decide
+
+/-! ## Eintritt nach dem Tod -/
+
+open MRG.Eintritt in
+/-- **Frage:** Meine Mutter, Hauptmieterin ihrer Wohnung (keine Seniorenwohnung), ist gestorben. Ich wohne
+    seit meiner Geburt mit ihr in der Wohnung und habe ein dringendes Wohnbedürfnis. Trete ich in den
+    Mietvertrag ein?
+    **Antwort:** Ja, als Verwandte in absteigender Linie nach § 14 Abs 2 und 3 MRG, außer ich gebe dem
+    Vermieter binnen 14 Tagen nach ihrem Tod bekannt, das Mietverhältnis nicht fortsetzen zu wollen. -/
+theorem eintritt_nach_tod_der_mutter :
+    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true } = true ∧
+    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true, verzichtetBinnen14Tagen := true }
+      = false := by
+  decide
+
+/-! ## Kündigung wegen Eigenbedarf -/
+
+open MRG.Kuendigung in
+/-- **Frage:** Mein Vermieter hat das Miethaus vor sechs Jahren gekauft und will meine Wohnung jetzt für
+    seine Tochter, die sie dringend braucht und für die der Nachteil aus dem Fortbestand des Mietvertrags
+    unverhältnismäßig größer wäre als meiner. Eine Ersatzwohnung bietet er mir nicht an. Darf er wegen
+    Eigenbedarf kündigen?
+    **Antwort:** Nein, noch nicht: Wer ein Miethaus durch Rechtsgeschäft unter Lebenden erworben hat, kann
+    sich auf diesen Kündigungsgrund (§ 30 Abs 2 Z 8 MRG) erst zehn Jahre nach dem Erwerb berufen
+    (§ 30 Abs 3 MRG). Nach zehn Jahren wäre es möglich, und schon jetzt, wenn er mir eine Ersatzwohnung
+    beschafft (Z 9); jedenfalls kann er nur gerichtlich kündigen (§ 33 Abs 1 MRG). -/
+theorem eigenbedarf_nach_kauf :
+    let e : Eigenbedarf :=
+      { person := .verwandteAbsteigend, dringend := true
+        unverhaeltnismaessigGroessererNachteil := true, jahreSeitErwerbUnterLebenden := some 6 }
+    wichtigerGrund { eigenbedarf := e } = false ∧
+    wichtigerGrund { eigenbedarf := { e with jahreSeitErwerbUnterLebenden := some 10 } } = true ∧
+    wichtigerGrund { eigenbedarf := { e with ersatzWirdBeschafft := true } } = true ∧
+    formWirksam .vermieter .schriftlich = false := by
+  decide
+
+/-! ## Ablöse für die Küche -/
+
+open MRG.Abloese in
+/-- **Frage:** Der Vormieter verlangt von mir als neuem Mieter 2 500 Euro für seine Küche, die 1 500 Euro
+    wert ist, dazu 200 Euro tatsächliche Übersiedlungskosten. Darf er 2 500 Euro verlangen?
+    **Antwort:** Nein, er darf höchstens 1 700 Euro verlangen. Eine Ablöse ist nur bis zur gleichwertigen
+    Gegenleistung (Wert der Küche) zuzüglich tatsächlicher Übersiedlungskosten zulässig (§ 27 Abs 1 Z 1
+    MRG); die 800 Euro darüber sind ungültig und können samt Zinsen zurückgefordert werden (§ 27 Abs 3
+    MRG), der Anspruch verjährt erst nach zehn Jahren. -/
+theorem abloese_kueche :
+    let v : Vereinbarung :=
+      { art := .uebernahmeAbloese, leistung := 250000, gegenleistung := 150000
+        uebersiedlungskosten := 20000 }
+    zulaessigerBetrag v = 170000 ∧ verbotenerBetrag v = 80000 ∧ verjaehrungJahre true = 10 := by
+  decide
+
+/-! ## Wertsicherung -/
+
+open MRG.Wertsicherung in
+/-- **Frage:** Mein Altbau-Wohnungsmietvertrag (Mietzinsbeschränkungen des MRG) ist an den Verbraucherpreis-
+    index gebunden. Dessen durchschnittliche Veränderung im Jahr 2025 betrug (angenommen) 3,6 Prozent.
+    Darf der Vermieter meine Miete von 475 Euro am 1. April 2026 um mehr als 1 Prozent erhöhen?
+    **Antwort:** Nein, bei Mietzinsbeschränkungen des MRG ist die Veränderung für das Jahr 2025 nur mit
+    höchstens einem Prozent zu berücksichtigen (§ 1 Abs 3 Mieten-Wertsicherungsgesetz); die Miete steigt
+    auf höchstens 479,75 Euro. Ohne diese Beschränkung blieben nach der Halbierung über drei Prozent
+    3,3 Prozent. -/
+theorem wertsicherung_2026_hoechstens_ein_prozent :
+    wirksameVeraenderung 2025 360 true = 100 ∧ valorisiere 47500 100 = 47975 ∧
+    wirksameVeraenderung 2025 360 false = 330 := by
+  decide
+
+end AustrianLawLean.Fragen.Miete

@@ -155,3 +155,13 @@ import AustrianLawLean.WEG.Frist
 import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.Partnerschaft
 import AustrianLawLean.WEG.Verwaltung
+import AustrianLawLean.Faelle.Altbauwohnung
+import AustrianLawLean.Fragen.Miete
+import AustrianLawLean.MRG.Abloese
+import AustrianLawLean.MRG.Anwendungsbereich
+import AustrianLawLean.MRG.Eintritt
+import AustrianLawLean.MRG.Kuendigung
+import AustrianLawLean.MRG.Mietzins
+import AustrianLawLean.MRG.Wertsicherung
+import AustrianLawLean.Pruefungen.Mietzins
+import AustrianLawLean.RichtWG.Richtwert
