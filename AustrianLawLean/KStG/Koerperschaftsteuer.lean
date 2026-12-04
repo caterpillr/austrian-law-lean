@@ -1,0 +1,224 @@
+import AustrianLawLean.GmbHG.Gruendung
+
+/-!
+# Körperschaftsteuer: Steuerpflicht, Einkommen, Steuersatz, Mindeststeuer (§§ 1, 7, 22, 24 KStG 1988)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. KStG 1988 § 1 (`NOR40254333`), § 7
+(`NOR40254334`), § 22 (`NOR40269396`), § 24 (`NOR40269397`).
+
+Zitate:
+* **§ 1 Abs 1 und Abs 2 KStG:** „Körperschaftsteuerpflichtig sind nur Körperschaften.“ „Unbeschränkt
+  steuerpflichtig sind Körperschaften, die im Inland ihre Geschäftsleitung oder ihren Sitz (§ 27 der
+  Bundesabgabenordnung) haben. Als Körperschaften gelten: 1. Inländische juristische Personen des
+  privaten Rechts und diesen vergleichbare ausländische Rechtsgebilde.“ „Die unbeschränkte
+  Steuerpflicht erstreckt sich auf alle in- und ausländischen Einkünfte im Sinne des § 2 des
+  Einkommensteuergesetzes 1988.“
+* **§ 7 Abs 1 KStG:** „Der Körperschaftsteuer ist das Einkommen zugrunde zu legen, das der
+  unbeschränkt Steuerpflichtige innerhalb eines Kalenderjahres bezogen hat.“
+* **§ 7 Abs 2 Satz 1 KStG:** „Einkommen ist der Gesamtbetrag der Einkünfte aus den im § 2 Abs. 3 des
+  Einkommensteuergesetzes 1988 aufgezählten Einkunftsarten nach Ausgleich mit Verlusten, die sich aus
+  den einzelnen Einkunftsarten ergeben, und nach Abzug der Sonderausgaben (§ 8 Abs. 4) und des
+  Freibetrages für begünstigte Zwecke (§ 23).“
+* **§ 7 Abs 3 Satz 1 KStG:** „Bei Steuerpflichtigen, die auf Grund der Rechtsform nach
+  unternehmensrechtlichen Vorschriften zur Rechnungslegung verpflichtet sind, […] sind alle Einkünfte
+  (§ 2 Abs. 3 des Einkommensteuergesetzes 1988) den Einkünften aus Gewerbebetrieb (§ 23 Z 1 des
+  Einkommensteuergesetzes 1988) zuzurechnen.“
+* **§ 22 Abs 1 KStG:** „Die Körperschaftsteuer vom Einkommen (§ 7 Abs. 2) oder vom Gesamtbetrag der
+  Einkünfte beschränkt Steuerpflichtiger im Sinne des § 21 beträgt für das Kalenderjahr 2023 24% und
+  für die Kalenderjahre ab 2024 23%.“
+* **§ 24 Abs 4 Z 1 KStG:** „Für unbeschränkt steuerpflichtige inländische Kapitalgesellschaften und
+  diesen vergleichbaren unbeschränkt steuerpflichtigen ausländischen Körperschaften gilt Folgendes: 1.
+  Es ist für jedes volle Kalendervierteljahr des Bestehens der unbeschränkten Steuerpflicht eine
+  Mindeststeuer in Höhe von 5% eines Viertels der gesetzlichen Mindesthöhe des Grund- oder
+  Stammkapitals (§ 7 des Aktiengesetzes 1965, § 6 des GmbH-Gesetzes und Art. 4 der Verordnung (EG) Nr.
+  2157/2001 über das Statut der Europäischen Gesellschaft (SE), ABl. Nr. L 294 vom 10.11.2001 S. 1) zu
+  entrichten.“
+* **§ 24 Abs 4 Z 2 KStG:** „Abweichend von Z 1 beträgt die Mindeststeuer für unbeschränkt
+  steuerpflichtige Kreditinstitute und Versicherungsunternehmen in der Rechtsform einer
+  Kapitalgesellschaft für jedes volle Kalendervierteljahr 1 363 Euro.“
+* **§ 24 Abs 4 Z 4 KStG:** „Die Mindeststeuer ist in dem Umfang, in dem sie die tatsächliche
+  Körperschaftsteuerschuld übersteigt, wie eine Vorauszahlung im Sinne des § 45 des
+  Einkommensteuergesetzes 1988 anzurechnen. Die Anrechnung ist mit jenem Betrag begrenzt, mit dem die
+  im Veranlagungsjahr oder in den folgenden Veranlagungszeiträumen entstehende tatsächliche
+  Körperschaftsteuerschuld den sich aus den Z 1 und 2 für diesen Veranlagungszeitraum ergebenden
+  Betrag übersteigt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage: `ris.py judikatur "KStG 1988 §24 Abs4" --gericht Vwgh` (26 Treffer, die ersten zehn
+gesehen) und `"KStG 1988 §22"`.
+* VwGH 22.4.2022, Ro 2021/13/0015, ECLI:AT:VWGH:2022:RO2021130015.J03: „Der VwGH teil die
+  Rechtsansicht, wonach die bisher noch nicht verrechneten Mindeststeuern iSd § 24 Abs. 4 KStG 1988 im
+  Zuge einer dem UmgrStG 1991 unterliegenden Verschmelzung auf den Rechtsnachfolger übergehen.“ (Das
+  Modell kennt den Vortrag der Mindeststeuer; Umgründungen sind nicht modelliert.)
+* VwGH 20.10.2016, Ro 2014/13/0007, ECLI:AT:VWGH:2016:RO2014130007.J01: Vorauszahlungen beruhen auf
+  § 24 Abs 3 KStG iVm § 45 EStG; bei der Berechnung gilt die Mindeststeuer nach § 24 Abs 4 Z 1 und 3.
+
+## Befunde
+
+* **Auch im Verlustjahr gibt es eine Steuer (`verlustjahr_zahlt_mindeststeuer`):** Ist das Einkommen
+  null oder negativ, beträgt die Körperschaftsteuer null, die GmbH zahlt aber trotzdem die Mindeststeuer
+  von 125 Euro je Kalendervierteljahr, das sind 500 Euro im Jahr.
+* **Mindeststeuer ist ein Vorschuss, keine Zusatzsteuer (`zahlung_plus_vortrag`):** Was in einem Jahr
+  über die tatsächliche Körperschaftsteuer hinaus gezahlt wird, kommt in den Vortrag und wird in
+  späteren Jahren angerechnet, soweit die tatsächliche Steuer die Mindeststeuer übersteigt. Über die
+  Jahre zahlt die GmbH so nie mehr als die tatsächliche Steuer plus offenen Vortrag.
+* **Nie weniger als die Mindeststeuer (`zahlung_mindestens_mindeststeuer`).**
+* **Der Satz ist ab 2024 gleich 23 % (`satz_ab_2024`)**, 2023 waren es 24 %.
+
+**Annahmen:** Beträge in Cent, Steuer auf volle Cent abgerundet (das Gesetz nennt hier keine Rundung;
+der Bescheid rundet nach § 39 Abs 3 EStG auf volle Euro, nicht modelliert). Das Einkommen ist eine
+ganze Zahl; ein Verlust ist negativ. Das Verlustjahr bringt keinen Verlustvortrag (§ 8 Abs 4 KStG
+nicht modelliert). Das GmbH-Mindeststammkapital ist das aus `GmbHG.Gruendung`.
+
+## Nicht modelliert
+
+* Beschränkte Steuerpflicht (§ 1 Abs 3, § 21), Befreiungen (§ 5), Betriebe gewerblicher Art (§ 2),
+  Privatstiftungen (§ 22 Abs 2: 27,5 % ab 2026, § 24 Abs 5), der Zuschlag nach § 22 Abs 3 (25 % von
+  Beträgen, deren Empfänger nicht genannt werden), Gruppenbesteuerung (§ 9), Beteiligungserträge
+  (§ 10), Verlustvortrag, die Ermittlung des Einkommens selbst (hier eine Eingabe), Vorauszahlungen im
+  Einzelnen, Vierteljahre bei Gründung und Rechtsformwechsel (Anzahl der vollen Vierteljahre ist ein
+  Parameter), Umgründungen.
+* Die Mindeststeuer für Kreditinstitute und Versicherungen steht als Konstante (`mindestKredit`),
+  ohne Satz.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KStG.Koerperschaftsteuer
+
+/-! ## Steuerpflicht (§ 1) -/
+
+/-- Die Merkmale einer Körperschaft für § 1 Abs 2. -/
+structure Koerperschaft where
+  /-- § 1 Abs 2 Z 1: eine inländische juristische Person des privaten Rechts (etwa GmbH, AG,
+      Verein). -/
+  juristischePersonPrivat : Bool
+  /-- § 1 Abs 2: Geschäftsleitung oder Sitz im Inland (§ 27 BAO). -/
+  inlandSitzOderLeitung : Bool
+  deriving DecidableEq, Repr
+
+/-- Art der Steuerpflicht. Was das Modell nicht einordnet, ist nicht „steuerfrei“, sondern
+    `nichtGeklaert` bzw. `beschraenktNichtModelliert`. -/
+inductive Pflicht where
+  /-- § 1 Abs 2: unbeschränkt, alle in- und ausländischen Einkünfte. -/
+  | unbeschraenkt
+  /-- § 1 Abs 3 Z 1: Sitz und Geschäftsleitung im Ausland; nicht modelliert (Inlandseinkünfte
+      nach § 21). -/
+  | beschraenktNichtModelliert
+  /-- Keine juristische Person des privaten Rechts: andere Körperschaftsarten (§ 1 Abs 2 Z 2 und 3)
+      sind nicht modelliert. -/
+  | nichtGeklaert
+  deriving DecidableEq, Repr
+
+/-- § 1 Abs 2 und 3: Art der Steuerpflicht einer Körperschaft. -/
+def pflicht (k : Koerperschaft) : Pflicht :=
+  if k.juristischePersonPrivat then
+    if k.inlandSitzOderLeitung then .unbeschraenkt else .beschraenktNichtModelliert
+  else .nichtGeklaert
+
+/-! ## Einkommen (§ 7) -/
+
+/-- § 7 Abs 2 Satz 1: Einkommen ist der Gesamtbetrag der Einkünfte nach Verlustausgleich und nach
+    Abzug von Sonderausgaben und Freibetrag. Hier: Einkünfte minus Abzüge, in Cent, ein Verlust ist
+    negativ. -/
+def einkommen (einkuenfte abzuege : Int) : Int := einkuenfte - abzuege
+
+/-! ## Steuersatz (§ 22) -/
+
+/-- § 22 Abs 1: der Satz in Prozent. 2023: 24 %, ab 2024: 23 %. Für frühere Jahre gibt das Modell
+    `none` (nicht modelliert). -/
+def satz (jahr : Nat) : Option Nat :=
+  if jahr = 2023 then some 24 else if 2024 ≤ jahr then some 23 else none
+
+/-- § 22 Abs 1: die Körperschaftsteuer in Cent bei einem Satz von `s` Prozent. Ein negatives oder
+    verschwindendes Einkommen ergibt keine Steuer. -/
+def steuer (s : Nat) (einkommen : Int) : Nat := (einkommen.toNat * s) / 100
+
+/-! ## Mindeststeuer (§ 24 Abs 4) -/
+
+/-- § 24 Abs 4 Z 1: Mindeststeuer je volles Kalendervierteljahr in Cent: 5 % eines Viertels des
+    gesetzlichen Mindeststammkapitals (§ 6 GmbHG: 10 000 Euro, in Cent). -/
+def mindeststeuerViertel : Nat := GmbHG.Gruendung.mindestStammkapital / 4 * 5 / 100
+
+/-- § 24 Abs 4 Z 2: Mindeststeuer je volles Vierteljahr für Kreditinstitute und
+    Versicherungsunternehmen (1 363 Euro, in Cent). -/
+def mindestKredit : Nat := 136300
+
+/-- Die Mindeststeuer für `n` volle Kalendervierteljahre des Bestehens der unbeschränkten
+    Steuerpflicht. -/
+def mindeststeuer (n : Nat) : Nat := n * mindeststeuerViertel
+
+/-- Eine GmbH mit dem Mindeststammkapital zahlt je Vierteljahr 125 Euro, im vollen Jahr 500 Euro. -/
+example : mindeststeuerViertel = 12500 ∧ mindeststeuer 4 = 50000 := by decide
+
+/-! ## Jahresabrechnung mit Anrechnung (§ 24 Abs 4 Z 4) -/
+
+/-- Ergebnis eines Jahres: Zahlung in diesem Jahr und Vortrag der noch nicht angerechneten
+    Mindeststeuer. -/
+structure Jahr where
+  /-- Gezahlte Körperschaftsteuer (inklusive Mindeststeuer) nach Anrechnung, in Cent. -/
+  zahlung : Nat
+  /-- Noch anrechenbarer Vortrag am Jahresende, in Cent. -/
+  vortrag : Nat
+  deriving DecidableEq, Repr
+
+/-- § 24 Abs 4 Z 4: Anrechnung. `ist` ist die tatsächliche Körperschaftsteuer, `mind` die
+    Mindeststeuer, `vor` der Vortrag. Angerechnet wird höchstens der Betrag, um den `ist` die
+    Mindeststeuer übersteigt, und höchstens der Vortrag. Die Zahlung ist das Größere von `ist` und
+    `mind`, abzüglich der Anrechnung; was die Mindeststeuer über `ist` hinaus kostet, geht in den
+    Vortrag. -/
+def abrechnung (ist mind vor : Nat) : Jahr where
+  zahlung := max ist mind - min vor (ist - mind)
+  vortrag := vor - min vor (ist - mind) + (mind - ist)
+
+/-- Das Verlustjahr: Die tatsächliche Körperschaftsteuer ist null, es bleibt die Mindeststeuer,
+    gleichgültig, wie hoch der Vortrag ist. -/
+theorem verlustjahr_zahlt_mindeststeuer (mind vor : Nat) :
+    (abrechnung 0 mind vor).zahlung = mind := by
+  unfold abrechnung; simp
+
+/-- Die Zahlung ist nie niedriger als die Mindeststeuer. -/
+theorem zahlung_mindestens_mindeststeuer (ist mind vor : Nat) :
+    mind ≤ (abrechnung ist mind vor).zahlung := by
+  unfold abrechnung; simp only; omega
+
+/-- Erhaltung: Zahlung plus bisheriger Vortrag sind die tatsächliche Steuer plus der neue Vortrag.
+    Die Mindeststeuer ist also nur ein Vorschuss: Aus ihr entsteht keine zusätzliche Belastung, die
+    nicht als Vortrag wieder anrechenbar wäre. -/
+theorem zahlung_plus_vortrag (ist mind vor : Nat) :
+    (abrechnung ist mind vor).zahlung + vor = ist + (abrechnung ist mind vor).vortrag := by
+  unfold abrechnung; simp only; omega
+
+/-- Der Satz ist ab 2024 gleich 23 %. -/
+theorem satz_ab_2024 (jahr : Nat) (h : 2024 ≤ jahr) : satz jahr = some 23 := by
+  have h1 : jahr ≠ 2023 := by omega
+  simp [satz, h1, h]
+
+/-! ## Beispiele -/
+
+/-- Eine GmbH mit Sitz in Wien ist unbeschränkt steuerpflichtig; mit Sitz und Geschäftsleitung im
+    Ausland gilt § 1 Abs 3 Z 1 (nicht modelliert); ein Nicht-Rechtsträger ist offen. -/
+example : pflicht ⟨true, true⟩ = .unbeschraenkt ∧ pflicht ⟨true, false⟩ = .beschraenktNichtModelliert ∧
+    pflicht ⟨false, true⟩ = .nichtGeklaert := by decide
+
+example : satz 2023 = some 24 ∧ satz 2026 = some 23 ∧ satz 2022 = none := by decide
+
+/-- 100 000 Euro Einkommen im Jahr 2026: 23 000 Euro Körperschaftsteuer. Verlust: null. -/
+example : steuer 23 (einkommen 10000000 0) = 2300000 ∧ steuer 23 (einkommen 0 500000) = 0 := by
+  decide
+
+/-- Gewinnjahr nach Verlustjahr: Mindeststeuer 500 Euro, tatsächliche Steuer 3 000 Euro, Vortrag
+    von 500 Euro: 500 Euro werden angerechnet, es sind 2 500 Euro zu zahlen. -/
+example : abrechnung 300000 50000 50000 = ⟨250000, 0⟩ := by decide
+
+/-- Verlustjahr, Vortrag 0: 500 Euro zahlen, 500 Euro Vortrag. -/
+example : abrechnung 0 50000 0 = ⟨50000, 50000⟩ := by decide
+
+/-- Die Anrechnung ist auf den Betrag über der Mindeststeuer begrenzt: Steuer 600 Euro, Mindeststeuer
+    500 Euro, Vortrag 1 000 Euro: angerechnet werden nur 100 Euro; zu zahlen sind 500 Euro. -/
+example : abrechnung 60000 50000 100000 = ⟨50000, 90000⟩ := by decide
+
+end AustrianLawLean.KStG.Koerperschaftsteuer

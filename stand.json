@@ -78,8 +78,9 @@
       ],
       "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
       "dateien": [
+        "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/Tarif.lean",
-        "AustrianLawLean/EStG/Absetzbetraege.lean"
+        "AustrianLawLean/KStG/Vergleich.lean"
       ]
     },
     {
@@ -4253,6 +4254,225 @@
       "dateien": [
         "AustrianLawLean/BAG/Aufloesung.lean"
       ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254333",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254334",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40269396",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40269397",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40278425",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ],
+      "notiz": "nur Abs 2 Z 1 lit a zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40263362",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40254915",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40274899",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ],
+      "notiz": "nur Z 2 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40274900",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40254919",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40278068",
+      "dateien": [
+        "AustrianLawLean/UStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273699",
+      "dateien": [
+        "AustrianLawLean/UStG/Rechnung.lean",
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40263528",
+      "dateien": [
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40273700",
+      "dateien": [
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12052697",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40105890",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40259170",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40062126",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40025065",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40178486",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40279689",
+      "dateien": [
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+      ],
+      "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text"
     }
   ],
   "judikatur": [
@@ -4705,6 +4925,64 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/EFZG/Krankenstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KStG 1988 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §27a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Kapitalertraege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Rechnung.lean",
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/Pruefungen/Rechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UStG/Vorsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KommStG 1993 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
       ]
     }
   ],

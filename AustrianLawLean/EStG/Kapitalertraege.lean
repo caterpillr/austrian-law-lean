@@ -1,0 +1,210 @@
+import AustrianLawLean.EStG.Tarif
+import AustrianLawLean.KStG.Koerperschaftsteuer
+
+/-!
+# Kapitalertragsteuer auf Ausschüttungen (§§ 27, 27a, 93, 94, 95, 97 EStG 1988)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 27 (`NOR40278425`), § 27a
+(`NOR40263362`), § 93 (`NOR40254915`), § 94 (`NOR40274899`), § 95 (`NOR40274900`), § 97
+(`NOR40254919`).
+
+Zitate:
+* **§ 27 Abs 2 Z 1 lit a EStG:** „Zu den Einkünften aus der Überlassung von Kapital gehören: 1. a)
+  Gewinnanteile (Dividenden) und sonstige Bezüge aus Aktien, Anteilen an Gesellschaften mit
+  beschränkter Haftung oder Flexiblen Kapitalgesellschaften;“
+* **§ 27a Abs 1 EStG:** „Einkünfte aus Kapitalvermögen unterliegen 1. im Fall von Geldeinlagen und
+  nicht verbrieften sonstigen Geldforderungen bei Kreditinstituten, ausgenommen Ausgleichzahlungen und
+  Leihgebühren gemäß § 27 Abs. 5 Z 4, einem besonderen Steuersatz von 25%, 2. in allen anderen Fällen
+  einem besonderen Steuersatz von 27,5% und sind bei der Berechnung der Einkommensteuer des
+  Steuerpflichtigen weder beim Gesamtbetrag der Einkünfte noch beim Einkommen (§ 2 Abs. 2) zu
+  berücksichtigen, sofern nicht die Regelbesteuerung (Abs. 5) anzuwenden ist.“
+* **§ 27a Abs 2 Z 1 und 3 EStG:** „Abs. 1 gilt nicht für 1. Einkünfte aus Darlehen und nicht
+  verbrieften sonstigen Forderungen, denen kein Bankgeschäft zu Grunde liegt;“ und „3. Einkünfte aus
+  der Beteiligung an einem Unternehmen als stiller Gesellschafter sowie aus der Beteiligung nach Art
+  eines stillen Gesellschafters;“
+* **§ 27a Abs 5 Satz 1 EStG:** „Anstelle der besonderen Steuersätze gemäß Abs. 1 kann auf Antrag der
+  allgemeine Steuertarif angewendet werden (Regelbesteuerungsoption).“
+* **§ 93 Abs 1 Satz 1 EStG:** „Bei inländischen Einkünften aus Kapitalvermögen wird die
+  Einkommensteuer durch Steuerabzug erhoben (Kapitalertragsteuer).“
+* **§ 93 Abs 1a EStG:** „Der Abzugsverpflichtete (§ 95 Abs. 2) kann bei inländischen Einkünften aus
+  Kapitalvermögen stets Kapitalertragsteuer in Höhe von 24% für im Kalenderjahr 2023 zugeflossene
+  Einkünfte und in Höhe von 23% für ab dem Kalenderjahr 2024 zugeflossene Einkünfte einbehalten, wenn
+  der Schuldner der Kapitalertragsteuer (§ 95 Abs. 1) eine Körperschaft im Sinne des § 1 Abs. 1 des
+  Körperschaftsteuergesetzes 1988 ist.“
+* **§ 94 Z 2 EStG:** „Der Abzugsverpflichtete (§ 95 Abs. 2) hat keine Kapitalertragsteuer abzuziehen:
+  […] 2. Unter folgenden Voraussetzungen bei den Kapitalerträgen von Körperschaften im Sinne des § 1
+  Abs. 2 des Körperschaftsteuergesetzes 1988: – Es handelt sich um Gewinnanteile (Dividenden) und
+  sonstige Bezüge aus Aktien, Anteilen an Gesellschaften mit beschränkter Haftung, Flexiblen
+  Kapitalgesellschaften oder an Erwerbs- und Wirtschaftsgenossenschaften und – die Körperschaft ist
+  mindestens zu einem Zehntel mittel- oder unmittelbar am Grund- oder Stammkapital beteiligt.“
+* **§ 95 Abs 1 Satz 1 und 2 EStG:** „Schuldner der Kapitalertragsteuer ist der Empfänger der
+  Kapitalerträge. Der Abzugsverpflichtete (Abs. 2) haftet dem Bund für die Einbehaltung und Abfuhr der
+  Kapitalertragsteuer.“
+* **§ 95 Abs 3 Z 1 EStG:** „Der Abzugsverpflichtete hat die Kapitalertragsteuer im Zeitpunkt des
+  Zufließens der Kapitalerträge abzuziehen. Die Kapitalerträge gelten für Zwecke der Einbehaltung der
+  Kapitalertragsteuer als zugeflossen: 1. Bei Kapitalerträgen, deren Ausschüttung von einer
+  Körperschaft oder deren Zuwendung durch eine nicht unter § 5 Z 6 des Körperschaftsteuergesetzes 1988
+  fallende Privatstiftung beschlossen wird, an jenem Tag, der im Beschluss als Tag der Auszahlung
+  bestimmt ist. Wird im Beschluss kein Tag der Auszahlung bestimmt, gilt der Tag nach der
+  Beschlussfassung als Zeitpunkt des Zufließens.“
+* **§ 97 Abs 1 Satz 1 EStG:** „Für natürliche Personen und für nicht unter § 7 Abs. 3 des
+  Körperschaftsteuergesetzes 1988 fallende Körperschaften gilt die Einkommensteuer
+  (Körperschaftsteuer) für Einkünfte aus Kapitalvermögen, auf deren Erträge ein besonderer Steuersatz
+  gemäß § 27a Abs. 1 anwendbar ist, durch die Kapitalertragsteuer als abgegolten, ausgenommen in den
+  Fällen der Regelbesteuerungsoption (§ 27a Abs. 5) und der Verlustausgleichsoption (Abs. 2).“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage: `ris.py judikatur "EStG 1988 §27a" --gericht Vwgh` (12 Treffer, zehn gesehen): Die Rechtssätze
+betreffen Derivate und Stillhalter (VwGH 20.10.2022, Ra 2022/13/0017), nicht die Ausschüttung einer
+GmbH. Keine Rechtsprechung zu dem hier Modellierten gefunden.
+
+## Befunde
+
+* **Die Kapitalertragsteuer auf die Ausschüttung einer GmbH an eine Privatperson beträgt 27,5 %
+  (`dividende_gmbh_27_5`)**, nicht 25 %: Der Satz von 25 % gilt nur für Geldeinlagen bei Kreditinstituten
+  (`geldeinlage_25`).
+* **Bei 100 000 Euro Ausschüttung bleiben 72 500 Euro (`beispiel_ausschuettung`)**, die Kapitalertragsteuer
+  von 27 500 Euro ist durch den Abzug abgegolten (§ 97 Abs 1), außer bei der Regelbesteuerungsoption.
+* **Die Regelbesteuerungsoption lohnt nur bei niedrigem Gesamteinkommen
+  (`regelbesteuerung_bei_kleinem_einkommen`):** Bis zum ersten Grenzbetrag des Tarifs ist die Tarifsteuer
+  null.
+* **Eine Mutter-Kapitalgesellschaft mit mindestens einem Zehntel Beteiligung bekommt ohne Abzug
+  ausgeschüttet (`mutter_ohne_abzug`)**, eine Privatperson nie (`privatperson_immer_abzug`).
+
+**Annahmen:** Beträge in Cent, die Steuer wird auf volle Cent abgerundet (Rundung ist im Gesetz hier
+nicht geregelt). Die Regelbesteuerungsoption vergleicht den Tarif mit der Kapitalertragsteuer nur dann
+sinnvoll, wenn das Einkommen aus den übrigen Einkünften plus Ausschüttung gegeben ist; die Anrechnung
+der einbehaltenen Steuer und Absetzbeträge (§ 27a Abs 5 Satz 2) sind nicht modelliert. Anteile an der
+Beteiligung in Hundertstelprozent (10 000 sind 100 %).
+
+## Nicht modelliert
+
+* Veräußerungsgewinne, Derivate, Kryptowährungen, Verlustausgleich (§ 27 Abs 8, § 93 Abs 6, § 97
+  Abs 2), Anschaffungskosten (§ 27a Abs 4), die weiteren Ausnahmen des § 94, Missbrauchsvorbehalt
+  des § 94 Z 2 (Parameter wäre nötig), die Befreiung ausländischer Mutterkörperschaften, Doppelbesteuerungsabkommen,
+  Rückzahlung von Einlagen nach § 4 Abs 12 EStG (gesellschaftsrechtliche Einlagenrückzahlung), verdeckte Ausschüttungen.
+* Die Kapitalertragsteuer des § 93 Abs 1a (23 %) ist nur der Satz, kein eigener Fall.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EStG.Kapitalertraege
+
+/-- Art des Kapitalertrags einer natürlichen Person (Ausschnitt). -/
+inductive Ertrag where
+  /-- § 27a Abs 1 Z 1: Geldeinlage oder nicht verbriefte Geldforderung bei einem Kreditinstitut. -/
+  | geldeinlageKreditinstitut
+  /-- § 27 Abs 2 Z 1 lit a: Gewinnanteil (Dividende, Ausschüttung) aus einer GmbH oder FlexCo. -/
+  | dividende
+  /-- § 27a Abs 2 Z 1: Darlehen ohne Bankgeschäft, etwa von Privat. -/
+  | privatdarlehen
+  /-- § 27a Abs 2 Z 3: Beteiligung als stiller Gesellschafter. -/
+  | stilleBeteiligung
+  deriving DecidableEq, Repr
+
+/-- Besteuerung nach § 27a. -/
+inductive Besteuerung where
+  /-- Besonderer Steuersatz in Promille (250 oder 275), durch den Abzug abgegolten. -/
+  | besonderer (promille : Nat)
+  /-- § 27a Abs 2: der besondere Steuersatz gilt nicht, der allgemeine Tarif ist anzuwenden. -/
+  | tarif
+  deriving DecidableEq, Repr
+
+/-- § 27a Abs 1 und 2: Welche Besteuerung für einen Kapitalertrag gilt. -/
+def besteuerung : Ertrag → Besteuerung
+  | .geldeinlageKreditinstitut => .besonderer 250
+  | .dividende => .besonderer 275
+  | .privatdarlehen => .tarif
+  | .stilleBeteiligung => .tarif
+
+/-- § 27a Abs 1 und § 93: die Kapitalertragsteuer auf einen Betrag in Cent, auf volle Cent
+    abgerundet. `none`: Der Ertrag unterliegt dem Tarif, nicht dem besonderen Satz. -/
+def kest (e : Ertrag) (betrag : Nat) : Option Nat :=
+  match besteuerung e with
+  | .besonderer p => some (betrag * p / 1000)
+  | .tarif => none
+
+/-- Was von einer Ausschüttung an eine Privatperson nach Abzug der Kapitalertragsteuer bleibt. -/
+def nettoDividende (betrag : Nat) : Nat := betrag - betrag * 275 / 1000
+
+/-- § 93 Abs 1a: Satz in Prozent für Körperschaften als Schuldner, wenn der Abzugsverpflichtete den
+    Körperschaftsteuersatz einbehält: 24 % (2023), 23 % ab 2024. Für frühere Jahre `none`. -/
+def kestKoerperschaft (jahr : Nat) : Option Nat := KStG.Koerperschaftsteuer.satz jahr
+
+/-- § 94 Z 2: Keine Kapitalertragsteuer, wenn der Empfänger eine Körperschaft (§ 1 Abs 2 KStG) ist,
+    es um Gewinnanteile aus Anteilen an einer GmbH oder AG geht und die Beteiligung mindestens ein
+    Zehntel beträgt (`anteil` in Hundertstelprozent; mindestens 1 000). Der Missbrauchsvorbehalt am
+    Ende der Z 2 ist nicht modelliert. -/
+def ohneAbzug (empfaengerKoerperschaft : Bool) (anteil : Nat) : Bool :=
+  empfaengerKoerperschaft && decide (1000 ≤ anteil)
+
+/-- § 95 Abs 3 Z 1: Zeitpunkt des Zufließens einer beschlossenen Ausschüttung. Im Beschluss ist ein
+    Auszahlungstag bestimmt (`some t`) oder nicht (`none`); dann gilt der Tag nach dem Beschluss.
+    Tage als Zahlen. -/
+def zufluss (beschlussTag : Nat) (auszahlungstag : Option Nat) : Nat :=
+  match auszahlungstag with
+  | some t => t
+  | none => beschlussTag + 1
+
+/-- § 27a Abs 5: Die Regelbesteuerungsoption lohnt, wenn die Tarifsteuer, die durch die Ausschüttung
+    `d` (Cent) zu den anderen Einkünften `anderes` (Cent) hinzukommt, kleiner ist als die
+    Kapitalertragsteuer von 27,5 % auf `d`. Verglichen wird in Hundertstel Cent; Absetzbeträge und
+    die Anrechnung sind nicht modelliert. -/
+def optionLohnt (t : Tarif.Tarif) (anderes d : Nat) : Bool :=
+  decide (Tarif.steuerGenau t (anderes + d) - Tarif.steuerGenau t anderes < 100 * (d * 275 / 1000))
+
+/-! ## Sätze -/
+
+/-- Die Ausschüttung einer GmbH an eine Privatperson unterliegt 27,5 %. -/
+theorem dividende_gmbh_27_5 : besteuerung .dividende = .besonderer 275 := rfl
+
+/-- Geldeinlagen bei Kreditinstituten: 25 %. -/
+theorem geldeinlage_25 : besteuerung .geldeinlageKreditinstitut = .besonderer 250 := rfl
+
+/-- Von 100 000 Euro Ausschüttung bleiben 72 500 Euro. -/
+theorem beispiel_ausschuettung :
+    kest .dividende 10000000 = some 2750000 ∧ nettoDividende 10000000 = 7250000 := by decide
+
+/-- Eine Mutter-Kapitalgesellschaft mit einem Zehntel bekommt ohne Abzug ausgeschüttet; mit 9,99 %
+    nicht. -/
+theorem mutter_ohne_abzug : ohneAbzug true 1000 = true ∧ ohneAbzug true 999 = false := by decide
+
+/-- Eine Privatperson erhält nie ohne Abzug, gleich wie hoch ihr Anteil ist. -/
+theorem privatperson_immer_abzug (anteil : Nat) : ohneAbzug false anteil = false := by
+  simp [ohneAbzug]
+
+/-- Die Kapitalertragsteuer auf eine Dividende ist nie niedriger als die auf Sparzinsen im selben
+    Betrag. -/
+theorem dividende_nie_niedriger_als_zinsen (b : Nat) :
+    (kest .geldeinlageKreditinstitut b).get! ≤ (kest .dividende b).get! := by
+  simp only [kest, besteuerung, Option.get!_some]
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left b (by decide))
+
+/-- Die Regelbesteuerungsoption: Bis zum ersten Grenzbetrag des Tarifs (13 539 Euro für 2026) ist die
+    Tarifsteuer auf das gesamte Einkommen null, die Option erspart dann die ganze Kapitalertragsteuer. -/
+theorem regelbesteuerung_bei_kleinem_einkommen (t : Tarif.Tarif) {anderes d : Nat}
+    (h : anderes + d ≤ 100 * t.g1) (hd : 4 ≤ d) : optionLohnt t anderes d = true := by
+  have h0 : Tarif.steuerGenau t (anderes + d) = 0 := Tarif.steuerfrei t h
+  have h1 : Tarif.steuerGenau t anderes = 0 := Tarif.steuerfrei t (by omega)
+  unfold optionLohnt
+  rw [h0, h1]
+  simp
+  omega
+
+/-- Gegenbeispiel: Wer sonst schon 100 000 Euro verdient, bei dem lohnt die Option für 10 000 Euro
+    Dividende nicht; wer sonst nichts verdient, bei dem lohnt sie. -/
+example : optionLohnt Tarif.tarif2026 10000000 1000000 = false ∧
+    optionLohnt Tarif.tarif2026 0 1000000 = true := by decide
+
+/-- Alle vier Ertragsarten und die Zuflusstage: jeder Ausgang kommt vor. -/
+example : kest .privatdarlehen 100 = none ∧ kest .stilleBeteiligung 100 = none ∧
+    kest .geldeinlageKreditinstitut 1000 = some 250 ∧ kest .dividende 1000 = some 275 := by decide
+
+example : zufluss 10 (some 20) = 20 ∧ zufluss 10 none = 11 := by decide
+
+example : kestKoerperschaft 2026 = some 23 ∧ kestKoerperschaft 2023 = some 24 := by decide
+
+end AustrianLawLean.EStG.Kapitalertraege
