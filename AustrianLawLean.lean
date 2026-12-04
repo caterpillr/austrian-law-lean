@@ -358,3 +358,10 @@ import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
+import AustrianLawLean.Faelle.Angelurlaub
+import AustrianLawLean.Fischerei
+import AustrianLawLean.Fragen.Fischerei
+import AustrianLawLean.NOeFischG.Fischereirecht
+import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.OoeFischG.Legitimation
+import AustrianLawLean.OoeFischG.Schonzeit

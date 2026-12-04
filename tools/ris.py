@@ -464,6 +464,8 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "Oö. Fischereigesetz 2020": ["fischereigesetz"],
+    "NÖ Fischereigesetz 2001": ["fischereigesetz"],
     "EAG": ["erneuerbaren-ausbau-gesetz"],
     "ElWG": ["elektrizitätswirtschaftsgesetz", "elwg"],
     "VbVG": ["verbandsverantwortlichkeitsgesetz", "vbvg"],

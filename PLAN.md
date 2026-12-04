@@ -447,7 +447,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   (§ 22), Anzahl der Waffen (§ 23), Überprüfung der Verlässlichkeit (§ 25), Registrierung Kategorie C
   (§ 33), Führen und Verwahren (§§ 7, 16b). Nicht doppelt: `WaffG/Waffenverbot`, `WaffG/Vorlaeufig`.
   *Lieferung:* Fall 6.8.
-- **AP 43 — Fischerei (Landesrecht):** Fischereigesetze zweier bis dreier Länder (etwa Niederösterreich,
+- ~~**AP 43 — Fischerei (Landesrecht):**~~ Erledigt (`Faelle/Angelurlaub.lean`, `Fischerei.lean`, `Fragen/Fischerei.lean`, `NOeFischG/Fischereirecht.lean`, `NOeFischG/Fischerkarte.lean`, `OoeFischG/Legitimation.lean`, `OoeFischG/Schonzeit.lean`). Offen: Kärnten (K-FG) und die übrigen sieben Länder; Verordnungen zu Schonzeiten und Brittelmaßen (NÖ: Verordnung der Landesregierung, OÖ: Fischereiordnungen/Verordnung nach § 30); Abgabenhöhen; Pacht und Reviere (NÖ §§ 19 bis 24, OÖ §§ 5 bis 9); Fischereischutzorgane. Mindestalter der NÖ-Fischerkarte ist im Gesetz nicht geregelt (Frage an Fachleute: Unmündige und eigene Fischerkarte, § 9 Abs 4 mit § 11 Abs 1). *Ursprünglicher Plan:* Fischereigesetze zweier bis dreier Länder (etwa Niederösterreich,
   Oberösterreich, Kärnten): Fischerkarte und Gastfischerkarte, Prüfung, Fischereirecht und
   Fischereiberechtigter, Schonzeiten und Brittelmaße (meist Verordnung), Mindestalter. Länderauswahl
   nach Muster `Jugendschutz.lean`. *Lieferung:* Fall 4.5.
@@ -545,5 +545,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
