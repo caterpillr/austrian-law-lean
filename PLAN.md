@@ -353,6 +353,48 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   OG und KG (UGB §§ 105 ff, 161 ff: Haftung des Kommanditisten), Vereinsgesetz-Rest, Kernstücke des
   Aktiengesetzes (318) und des Genossenschaftsgesetzes.
 
+### Ring 4 — Weitere Gebiete (seit 4. 12. 2026)
+
+Harald will nach AP 25 weitere neue Gebiete in die Breite aufmachen, wieder je Paket ein
+Sonnet-Subagent nach `PAKET.md`, in kleinen Wellen. Die Paragraphenlisten sind Kandidaten aus dem
+Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket prüfen, was schon modelliert ist (`grep -rl`), und
+nur Neues anlegen.
+
+- **AP 26 — Schadenersatz & Haftung (ABGB, EKHG):** Verschulden und Rechtswidrigkeit (§§ 1293 bis
+  1297), Beweislast (§ 1296, § 1298), Mitverschulden (§ 1304), Gehilfenhaftung (§§ 1313a, 1315),
+  Tierhalter (§ 1320), Wegehalter (§ 1319a), Gebäude (§ 1319), Schmerzengeld (§ 1325), Verjährung
+  (§ 1489). EKHG: Gefährdungshaftung (§§ 1, 5), Ausschluss bei unabwendbarem Ereignis (§ 9),
+  Mitverschulden (§ 7), Haftungshöchstbeträge (§ 15). *Lieferung:* Fall 4.3 „Der Hund und das Fahrrad“
+  oder ähnlich (Gruppe 4).
+- **AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):** Vorsorgevollmacht (§§ 260 ff),
+  gewählte, gesetzliche und gerichtliche Erwachsenenvertretung (§§ 264 ff, 268 ff, 271 ff),
+  Entscheidungsfähigkeit (§ 24), Wirkungsbereich und Dauer (§ 246, Erneuerung), medizinische Behandlung
+  (§§ 252 ff), Registrierung im ÖZVV. PatVG: verbindliche und andere Patientenverfügung (§§ 4 ff,
+  8), Errichtung, Geltungsdauer (§ 7). *Lieferung:* Fall 1.6 (Gruppe 1).
+- **AP 28 — Strafprozess für Beschuldigte und Opfer (StPO):** Beschuldigtenrechte (§§ 49, 50, 58, 59),
+  Opferrechte und Privatbeteiligung (§§ 65 bis 67), Diversion (§§ 198 bis 209: Voraussetzungen,
+  Geldbetrag, gemeinnützige Leistungen, Probezeit), Festnahme und Untersuchungshaft (§§ 170, 173, 174,
+  175: Haftgründe, Fristen), Einstellung (§§ 190, 191), Rechtsmittelfristen (§§ 284, 294, 466).
+  *Lieferung:* Fall 6.5 (Gruppe 6).
+- **AP 29 — Gewaltschutz & Polizei (SPG, EO, WaffG):** Betretungs- und Annäherungsverbot (§ 38a SPG:
+  Dauer, Verlängerung, Gewaltpräventionsberatung), einstweilige Verfügungen zum Schutz vor Gewalt
+  (§§ 382b bis 382e EO), vorläufiges Waffenverbot (§ 13 WaffG), Wegweisung, Meldepflichten.
+- **AP 30 — Urheber-, Bild- und Medienrecht (UrhG, MedienG, ECG):** Werk und Urheber (§§ 1, 10), Dauer
+  (§§ 60 ff), Lichtbild (§ 74), Bildnisschutz (§ 78), Privatkopie (§ 42), Zitat (§ 42f), freie
+  Werknutzungen im Unterricht; Impressum und Offenlegung (§§ 24, 25 MedienG), Informationspflichten des
+  Diensteanbieters (§ 5 ECG), Gegendarstellung (§§ 9 ff MedienG).
+- **AP 31 — Zivilprozess & Gerichtskosten (JN, ZPO, GGG):** Zuständigkeit des Bezirksgerichts
+  (§ 49 JN, Wertgrenze), Gerichtsstand (§§ 65 ff, 87 ff), Anwaltspflicht (§ 27 ZPO), Mahnverfahren
+  (§§ 244 ff ZPO), Kostenersatz (§§ 41, 43 ZPO), Verfahrenshilfe (§§ 63 ff ZPO), Berufungsfrist und
+  Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.3 (Gruppe 7).
+- **AP 32 — Versicherungsvertrag & Pauschalreise (VersVG, PRG):** Obliegenheiten (§ 6 VersVG),
+  Prämienverzug (§§ 38, 39), Kündigung (§ 8, § 96), Rücktritt (§ 5c); PRG: Begriff (§ 2), Preisänderung
+  (§ 8), Rücktritt vor Reisebeginn (§ 10), Gewährleistung und Preisminderung (§§ 11, 12).
+- **AP 33 — Unlauterer Wettbewerb, Marken & Vergabe (UWG, MSchG, BVergG):** Generalklausel und
+  irreführende Geschäftspraktiken (§§ 1, 2 UWG), schwarze Liste (Anhang), Markenschutz und
+  Verletzung (§§ 10, 10a MSchG), Schwellenwerte und Direktvergabe (§§ 12, 46 BVergG 2018).
+  *Lieferung:* Fall 5.6 (Gruppe 5).
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
@@ -377,3 +419,15 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   (VwGH Ra 2024/15/0009), weitere Prüfungsfälle (`Faelle/`) und Dokumentenprüfungen (`Pruefungen/`),
   sowie fortlaufende Aufarbeitung neuer BGBl.-Kundmachungen über `tools/ris.py aenderungen` samt
   Änderungstests in `Aenderungen.lean`.
+
+### Review-Stand (für den Reviewer)
+
+Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Ablage in `reviews/`
+(Ablauf: AGENTS.md Abschnitt 4 Punkt 5). Stand 4. 12. 2026:
+
+- **Geprüft und eingearbeitet:** AP 8, 9, 13 bis 19, 23 bis 25 (`reviews/2026-12-04-*.md`).
+- **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
+  (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
+  (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
+- **Ring 4 (AP 26 ff):** jedes neue Paket nach der Integration.
+- Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
