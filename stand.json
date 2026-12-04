@@ -82,6 +82,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/KStG/Vergleich.lean"
       ]
@@ -93,7 +94,9 @@
       "nummer": "39",
       "dokumentnummer": "NOR40263365",
       "dateien": [
-        "AustrianLawLean/EStG/Tarif.lean"
+        "AustrianLawLean/EStG/Lohnsteuer.lean",
+        "AustrianLawLean/EStG/Tarif.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ]
     },
     {
@@ -1081,7 +1084,11 @@
       "nummer": "3",
       "dokumentnummer": "NOR40280617",
       "dateien": [
-        "AustrianLawLean/EStG/Absetzbetraege.lean"
+        "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/Belastung.lean",
+        "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/EStG/Veranlagung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ]
     },
     {
@@ -4772,6 +4779,8 @@
       "dokumentnummer": "NOR40274881",
       "dateien": [
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
+        "AustrianLawLean/EStG/Veranlagung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
       "notiz": "nur Abs 1 Z 1"
@@ -6128,6 +6137,8 @@
       "dokumentnummer": "NOR40274823",
       "dateien": [
         "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/EStG/Werbungskosten.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
       "notiz": "Abs 1 Z 8 lit b, d, e"
@@ -10429,6 +10440,74 @@
       "dateien": [
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
       ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40246516",
+      "dateien": [
+        "AustrianLawLean/EStG/Lohnsteuer.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40263359",
+      "dateien": [
+        "AustrianLawLean/EStG/Sonderausgaben.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ],
+      "notiz": "Abs 1 Z 2 bis 7, Abs 2, Abs 3 Z 2 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40274869",
+      "dateien": [
+        "AustrianLawLean/EStG/Belastung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40274878",
+      "dateien": [
+        "AustrianLawLean/EStG/Belastung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40274892",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagung.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40280879",
+      "dateien": [
+        "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -12058,6 +12137,46 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Veranlagung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Sonderzahlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Werbungskosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Sonderausgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §34",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Belastung.lean"
       ]
     }
   ],

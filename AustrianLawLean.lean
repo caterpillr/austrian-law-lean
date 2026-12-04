@@ -295,3 +295,11 @@ import AustrianLawLean.ABGB.TestamentWiderruf
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.Faelle.HermannsTestament
 import AustrianLawLean.Fragen.Testament
+import AustrianLawLean.EStG.Belastung
+import AustrianLawLean.EStG.Lohnsteuer
+import AustrianLawLean.EStG.Sonderausgaben
+import AustrianLawLean.EStG.Sonderzahlungen
+import AustrianLawLean.EStG.Veranlagung
+import AustrianLawLean.EStG.Werbungskosten
+import AustrianLawLean.Faelle.Arbeitnehmerveranlagung
+import AustrianLawLean.Fragen.Lohnsteuer

@@ -409,7 +409,7 @@ prüfen, was schon modelliert ist, und nur Neues anlegen.
   Verlassenschaft ohne Abhandlung bei geringem Wert § 153, Überlassung an Zahlungs statt § 154,
   Inventar § 165). Nicht doppelt: `ABGB/Erbrecht`, `ABGB/Testierfaehigkeit`, `ABGB/Erbunwuerdigkeit`.
   *Lieferung:* Fall 1.7.
-- **AP 35 — Lohnsteuer & Arbeitnehmerveranlagung (EStG):** Pflicht- und Antragsveranlagung (§ 41),
+- ~~**AP 35 — Lohnsteuer & Arbeitnehmerveranlagung (EStG):**~~ Erledigt (`EStG/Belastung.lean`, `EStG/Lohnsteuer.lean`, `EStG/Sonderausgaben.lean`, `EStG/Sonderzahlungen.lean`, `EStG/Veranlagung.lean`, `EStG/Werbungskosten.lean`, `Faelle/Arbeitnehmerveranlagung.lean`, `Fragen/Lohnsteuer.lean`). Offen: Lohnsteuertarif des Arbeitgebers (§ 66) und Lohnzettel; Verlustausgleich; Abs 4 bis 8 des § 67 im Einzelnen (BUAG, Vergleichssummen, Nachzahlungen); § 18 Abs 1 Z 1 bis 4 und Z 8 bis 11 im Einzelnen; Pendlerverordnung (Zumutbarkeit, Entfernung); Telearbeitspauschale (§ 26 Z 9); Durchschnittssätze (§ 17); Behinderung: Grad und Bescheinigung; Fristberechnung nach der BAO. *Ursprünglicher Plan:* Pflicht- und Antragsveranlagung (§ 41),
   Sonderzahlungen und Jahressechstel (§ 67 Abs 1 und 2), Werbungskosten und Pauschale (§ 16, § 16
   Abs 3), Pendlerpauschale und Pendlereuro (§ 16 Abs 1 Z 6, § 33 Abs 5 Z 4), Sonderausgaben (§ 18),
   außergewöhnliche Belastung und Selbstbehalt (§§ 34, 35), Frist für die Antragsveranlagung (fünf
@@ -487,5 +487,5 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“.
-- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG).
+- **Ring 5, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung).
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
