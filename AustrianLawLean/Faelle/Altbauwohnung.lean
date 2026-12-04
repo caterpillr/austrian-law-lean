@@ -6,7 +6,7 @@ import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.Pruefungen.Mietzins
 
 /-!
-# Fall 18: Altbauwohnung in Wien, befristet
+# Fall 3.2: Altbauwohnung in Wien, befristet
 
 ## Sachverhalt
 

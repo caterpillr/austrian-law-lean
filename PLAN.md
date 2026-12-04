@@ -159,7 +159,7 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
    als Mathlib-Prüfstein.)*
 3. ~~**Altersgrenzen im Bundesrecht:**~~ `Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit` inkl. § 171,
    `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
-   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fall 2 `Faelle/Lehrling.lean`.
+   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fall 2.3 `Faelle/Lehrling.lean`.
 4. ~~**Jugendschutz (alle neun Bundesländer):**~~ Wien vollständig (`WrJSchG`), übrige acht Länder im
    Querschnitt (Ausgehzeiten, Alkohol, Tabak), Ländervergleich `Jugendschutz.lean`.
 5. ~~**Vereinsgesetz 2002 & Prüfung 1 (Vereinsstatuten):**~~ `VerG/Statuten.lean`, `Pruefungen/Vereinsstatuten.lean`,
@@ -167,13 +167,13 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
 6. ~~**Mietrecht & Prüfung 2 (Wohnungsmietvertrag):**~~ `MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`.
 7. ~~**NRWO (Wahlrecht & Mandatsverteilung):**~~ `NRWO/Wahlrecht.lean`, `NRWO/Mandatsverteilung.lean`
    (inkl. Verlagerung von `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean`).
-8. ~~**Eigentum & Wohnungseigentum (Einstieg):**~~ `ABGB/Eigentum.lean`, `WEG/Beschluss.lean`, Fall 1 `Faelle/EBike.lean`.
+8. ~~**Eigentum & Wohnungseigentum (Einstieg):**~~ `ABGB/Eigentum.lean`, `WEG/Beschluss.lean`, Fall 4.1 `Faelle/EBike.lean`.
 
 ### Ring 1 — Alltag natürlicher Personen (erledigte Arbeitspakete 1–5)
 
 - ~~**AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):**~~ Erledigt (`StGB/AllgemeinerTeil.lean`
   für §§ 3, 7, 10, 15, 16, 17, 57 StGB, `StGB/Delikte.lean` für §§ 83, 84, 88, 105, 107, 125–129, 141, 142,
-  146, 147 StGB samt neun OGH-Rechtssätzen, Fall 3 `Faelle/EinbruchUndNotwehr.lean` im Zusammenspiel mit
+  146, 147 StGB samt neun OGH-Rechtssätzen, Fall 6.1 `Faelle/EinbruchUndNotwehr.lean` im Zusammenspiel mit
   `JGG/Strafmuendigkeit` und vier neuen Fragen).
 - ~~**AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**~~
   Erledigt (`FAGG/Verbraucherkauf.lean` für FAGG §§ 11, 12, 14, 15, 18, VGG §§ 3, 10–12 inkl. „Recht auf
@@ -182,8 +182,8 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
 - ~~**AP 3 — Gesetzliche Erbfolge, Pflichtteil, Erbunwürdigkeit, grober Undank & Schenkungsanrechnung
   (ABGB §§ 539–542, 730–789, 948–949; StGB § 166):**~~ Erledigt (`ABGB/Erbrecht.lean`,
   `ABGB/Erbunwuerdigkeit.lean`, `ABGB/Schenkungsanrechnung.lean` samt siebzehn OGH-Rechtssätzen;
-  **Fall 5** `Faelle/ErbfallPatchwork.lean`, **Fall 6** `Faelle/GroberUndankUndEnterbung.lean`,
-  **Fall 7** `Faelle/SchenkungVorDemTod.lean` und neun Fragen; Fall 4 `Faelle/Prothese.lean`
+  **Fall 1.2** `Faelle/ErbfallPatchwork.lean`, **Fall 1.3** `Faelle/GroberUndankUndEnterbung.lean`,
+  **Fall 1.4** `Faelle/SchenkungVorDemTod.lean` und neun Fragen; Fall 6.2 `Faelle/Prothese.lean`
   ebenfalls umgesetzt).
 - ~~**AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):**~~ Erledigt
   (`AngG/Arbeitsvertrag.lean` für AngG §§ 20, 22, 25–27, ABGB § 1159 inkl. Abs 6 für freie
@@ -195,7 +195,7 @@ Verwaltung und Soziales (Ring 2) bis zu **juristischen Personen und Wirtschaftsr
   §§ 20, 99 Abs 2d–2f und FSG §§ 4 Abs 6, 7 Abs 3, 26 Abs 2a–4; `StVO/Vorrang.lean` für § 19 StVO;
   `FSG/Vormerksystem.lean` für §§ 30a, 30b FSG; `FSG/Entziehung.lean` samt VwGH Ra 2025/11/0054 und
   Ra 2025/11/0097; `KFG/Begutachtung.lean` für § 57a Abs 3 KFG in der Fassung bis und ab 19. Mai 2027
-  samt § 132 Abs 37; **Fall 8** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
+  samt § 132 Abs 37; **Fall 6.3** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
   und fünf Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
   StVO, wiederholte Z-3-Übertretungen, Beschlagnahme und Verfall von Fahrzeugen.
 - Offene kleinere Reste aus Ring 1 (je bei passender Gelegenheit, kein eigenes AP): Meldegesetz
@@ -237,7 +237,7 @@ Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
   Wurzeln), Miteigentum und Gemeinschaft (§§ 825 ff; Mehrheit nach Anteilen § 833, wichtige
   Veränderungen § 834, Teilungsanspruch § 830, Zivilteilung § 843), Dienstbarkeiten (§§ 472 ff,
   Wohnungsrecht § 521), Gebäudehaftung § 1319. *Lieferung:* `ABGB/Miteigentum.lean`,
-  `ABGB/Nachbarrecht.lean`, **Fall „Das geerbte Haus zu dritt“** (anschließend an Fall 5), Fragen zum
+  `ABGB/Nachbarrecht.lean`, **Fall „Das geerbte Haus zu dritt“** (anschließend an Fall 1.2), Fragen zum
   Nachbarbaum und zum Vermieten durch einen Miteigentümer.
 - ~~**AP 7 — Immobilienkauf, Grundbuch & Nebenkosten:**~~ Erledigt (`ABGB/Kauf.lean`, `ABGB/Pfandrecht.lean`, `EStG/Immobilienertragsteuer.lean`, `Faelle/ErsteWohnung.lean`, `Fragen/Wohnungskauf.lean`, `GBG/Eintragung.lean`, `GBG/Rangordnung.lean`, `GGG/Eintragungsgebuehr.lean`, `GrEStG/Steuer.lean`, `MaklerG/Provision.lean`, `Pruefungen/Wohnungskaufvertrag.lean`). Offen: GrEStG: Zusammentreffen vertikaler und horizontaler Zusammenrechnung (Aufteilung der Stufen nach Grundstückswerten, VwGH Ro 2023/16/0008), land- und forstwirtschaftliche Grundstücke (Einheitswert), Betriebsübergabe-Freibetrag (§ 3 Abs 1 Z 2), Umgründungen, Anteilsvereinigung, Stiftungen, Wertermittlung (§ 6 Abs 4), Gegenleistung im Einzelnen (§ 5 Abs 2, 3). GGG: Eingabengebühr (TP 9 lit a), Vormerkung (Z 2), Anmerkungen und Ermäßigungen, Rundung. GBG: Verfahren (§§ 94 ff), Vormerkung und Rechtfertigung, Löschung, Aufsandungserklärung in besonderer Urkunde (§ 32 Abs 2), Rangordnungserklärung (§ 53 Abs 4). EStG: Verluste (§ 30 Abs 7), Regelbesteuerungsoption, betriebliche Veräußerung, Umwidmungszuschlag, § 30c. MaklerG: Höchstsätze der Immobilienmaklerverordnung, Doppelmakler (§ 6 Abs 5), Verwaltungsstrafen. Lastenfreistellung, Treuhand und Wohnungseigentum (WEG) im Kaufvertrag. *Ursprünglicher Plan:* ABGB Kauf (§§ 1053 ff), Titel und Erwerbsart
   (§§ 425, 431), Hypothek (§§ 447 ff); Allgemeines Grundbuchsgesetz 1955 (147: Eintragungsgrundsatz

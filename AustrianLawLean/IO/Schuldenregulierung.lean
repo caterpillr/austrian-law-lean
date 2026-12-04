@@ -62,7 +62,7 @@ RS0128751 und RS0125930 (siehe `EO/Unterhaltsexekution.lean` und unten).
   Einwendungen über die Zulässigkeit des Zahlungsplans in der Prüfungstagsatzung zu erheben und
   substanziiert vorzubringen, dass und warum der angebotene Zahlungsplan gegen gesetzliche Bestimmungen
   verstößt.“ (Verfahrensfrage, nicht modelliert.) Zu den 13. und 14. Gehältern in der Einkommenslage des
-  § 194 Abs 1 gibt es keinen Rechtssatz; ihre Einbeziehung in die Mindestquote (Fall 19) ist
+  § 194 Abs 1 gibt es keinen Rechtssatz; ihre Einbeziehung in die Mindestquote (Fall 4.2) ist
   **Anwendung**.
 * **OGH RS0125930** (ECLI:AT:OGH0002:2010:RS0125930), im Wortlaut: „Der Umstand, dass dem
   Unterhaltspflichtigen sein Erwerbseinkommen aufgrund der Eröffnung des Konkurses über sein Vermögen

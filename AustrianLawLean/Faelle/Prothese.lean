@@ -2,7 +2,7 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Delikte
 
 /-!
-# Fall 4: Das künstliche Bein — Körperverletzung oder Sachbeschädigung?
+# Fall 6.2: Das künstliche Bein — Körperverletzung oder Sachbeschädigung?
 
 ## Sachverhalt
 

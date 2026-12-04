@@ -7,7 +7,7 @@ import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.MaklerG.Provision
 
 /-!
-# Fall 10: Die erste Wohnung
+# Fall 3.1: Die erste Wohnung
 
 ## Sachverhalt
 

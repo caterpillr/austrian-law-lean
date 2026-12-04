@@ -4,7 +4,7 @@ import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.APflG.Ausbildungspflicht
 
 /-!
-# Fall 12: Zwei Fünfer im Juni
+# Fall 2.1: Zwei Fünfer im Juni
 
 ## Sachverhalt
 

@@ -5,11 +5,11 @@ import AustrianLawLean.URG.Reorganisation
 import AustrianLawLean.EKEG.Eigenkapitalersatz
 
 /-!
-# Fall 21: Wann muss die Geschäftsführerin zum Gericht?
+# Fall 5.5: Wann muss die Geschäftsführerin zum Gericht?
 
 ## Sachverhalt
 
-Der Fall schließt an Fall 11 an: die Nora & Selma Werkstatt FlexCo in Wien. Stammkapital 10 000 Euro;
+Der Fall schließt an Fall 5.2 an: die Nora & Selma Werkstatt FlexCo in Wien. Stammkapital 10 000 Euro;
 Nora und Selma halten je 50 % und sind die Geschäftsführerinnen, Ida hat einen Unternehmenswert-Anteil
 von 200 Euro (rund 2 %). Die Geschäfte laufen schlecht. Der Jahresabschluss zum 31. Dezember 2027
 (aufgestellt im März 2028) zeigt: Gesamtkapital 120 000 Euro, Eigenkapital minus 3 000 Euro,

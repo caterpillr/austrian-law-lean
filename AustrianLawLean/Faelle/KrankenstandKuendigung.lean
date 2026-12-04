@@ -7,7 +7,7 @@ import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.GlBG.Beendigung
 
 /-!
-# Fall 14: Krankenstand, dann Kündigung
+# Fall 2.4: Krankenstand, dann Kündigung
 
 ## Sachverhalt
 

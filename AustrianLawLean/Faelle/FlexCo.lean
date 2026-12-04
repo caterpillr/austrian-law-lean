@@ -5,7 +5,7 @@ import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.WiEReG.Eigentuemer
 
 /-!
-# Fall 11: Zwei Freundinnen gründen eine FlexCo
+# Fall 5.2: Zwei Freundinnen gründen eine FlexCo
 
 ## Sachverhalt
 

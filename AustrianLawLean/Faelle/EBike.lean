@@ -3,7 +3,7 @@ import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.Jugendschutz
 
 /-!
-# Fall 1: Das E-Bike der Großmutter
+# Fall 4.1: Das E-Bike der Großmutter
 
 ## Sachverhalt
 

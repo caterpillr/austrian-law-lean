@@ -4,7 +4,7 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Delikte
 
 /-!
-# Fall 6: „Grober Undank“, Familiendiebstahl und Enterbung im Erbrecht
+# Fall 1.3: „Grober Undank“, Familiendiebstahl und Enterbung im Erbrecht
 
 ## Sachverhalt
 
@@ -61,7 +61,7 @@ Schenkungswiderruf wegen groben Undanks nach §§ 948, 949 ABGB ermöglicht.
 
 * Schenkungsanrechnung auf den Pflichtteil (§§ 781–791 ABGB), 3-Jahres-Verjährung der
   Schenkungswiderrufsklage (§ 1487 ABGB, OGH RS0018928) und Pflichtteilsminderung (§ 776 ABGB,
-  siehe Fall 5).
+  siehe Fall 1.2).
 
 Keine Rechtsauskunft. Siehe README.
 -/

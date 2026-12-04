@@ -3,7 +3,7 @@ import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.Verwaltung
 
 /-!
-# Fall 17: Wallbox in der Tiefgarage
+# Fall 3.3: Wallbox in der Tiefgarage
 
 ## Sachverhalt
 

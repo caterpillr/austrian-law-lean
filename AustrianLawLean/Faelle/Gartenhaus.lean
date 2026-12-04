@@ -1,7 +1,7 @@
 import AustrianLawLean.Bauordnung
 
 /-!
-# Fall 22: Gartenhaus, Pool und PV-Anlage
+# Fall 3.4: Gartenhaus, Pool und PV-Anlage
 
 ## Sachverhalt
 

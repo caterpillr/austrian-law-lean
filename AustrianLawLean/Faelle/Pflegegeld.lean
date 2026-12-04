@@ -4,7 +4,7 @@ import AustrianLawLean.APG.Pensionskonto
 import AustrianLawLean.AlVG.Arbeitslosengeld
 
 /-!
-# Fall 24: Pflegegeld für die Mutter
+# Fall 2.5: Pflegegeld für die Mutter
 
 ## Sachverhalt
 

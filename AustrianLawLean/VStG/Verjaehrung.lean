@@ -171,7 +171,7 @@ def vollstreckungsfristEnde (rechtskraft : Datum) (nichtEingerechnet : Nat) : Ta
 def vollstreckbar (rechtskraft : Datum) (nichtEingerechnet : Nat) (heute : Tag) : Bool :=
   decide (heute ≤ vollstreckungsfristEnde rechtskraft nichtEingerechnet)
 
-/-- Die Tat vom Freitag 4. Dezember 2026 (Fall 8, Verkehrskontrolle). -/
+/-- Die Tat vom Freitag 4. Dezember 2026 (Fall 6.3, Verkehrskontrolle). -/
 def tat20261204 : Tat := { abgeschlossen := ⟨2026, 12, 4⟩ }
 
 /-- Befund: Ein Jahr für die erste Verfolgungshandlung, drei Jahre für die Erlassung des Straferkenntnisses.

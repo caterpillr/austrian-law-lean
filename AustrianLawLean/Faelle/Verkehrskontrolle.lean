@@ -4,7 +4,7 @@ import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.KFG.Begutachtung
 
 /-!
-# Fall 8: Die Verkehrskontrolle nach der Weihnachtsfeier
+# Fall 6.3: Die Verkehrskontrolle nach der Weihnachtsfeier
 
 ## Sachverhalt
 

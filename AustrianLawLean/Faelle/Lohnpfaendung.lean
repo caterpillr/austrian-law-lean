@@ -5,7 +5,7 @@ import AustrianLawLean.IO.Abschoepfung
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-# Fall 19: Lohnpfändung mit zwei Unterhaltspflichten
+# Fall 4.2: Lohnpfändung mit zwei Unterhaltspflichten
 
 ## Sachverhalt
 

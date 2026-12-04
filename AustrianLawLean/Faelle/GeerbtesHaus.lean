@@ -3,7 +3,7 @@ import AustrianLawLean.ABGB.Nachbarrecht
 import AustrianLawLean.ABGB.Dienstbarkeiten
 
 /-!
-# Fall 9: Das geerbte Haus zu dritt
+# Fall 1.5: Das geerbte Haus zu dritt
 
 ## Sachverhalt
 
@@ -32,7 +32,7 @@ Gemeinschaft (§ 825 ABGB, Grund: letzte Willenserklärung). Es folgt ein Jahr v
 ## Was der Fall zeigt
 
 Der Fall verbindet die drei neuen Module von AP 6 (`ABGB/Miteigentum.lean`,
-`ABGB/Nachbarrecht.lean`, `ABGB/Dienstbarkeiten.lean`) mit dem Erbfall im Hintergrund (Fall 5,
+`ABGB/Nachbarrecht.lean`, `ABGB/Dienstbarkeiten.lean`) mit dem Erbfall im Hintergrund (Fall 1.2,
 `Faelle/ErbfallPatchwork.lean`, behandelt die Verteilung der Verlassenschaft selbst).
 
 * **Anteile, nicht Köpfe:** Ben und Cora (zwei von drei Köpfen) halten nur die Hälfte der Anteile;
@@ -64,7 +64,7 @@ Modulen: ABGB § 825 (`NOR12018549`), § 828 (`NOR40030007`), § 829 (`NOR120185
 ## Nicht modelliert
 
 * Die Erbquoten und die Annahme der Erbschaft, die Einantwortung und die Grundbuchseintragung
-  (Fall 5 und AP 7). Der Wert des Hauses ist angenommen.
+  (Fall 1.2 und AP 7). Der Wert des Hauses ist angenommen.
 * Ob Vermietung, Dachsanierung und Zubau ordentliche Verwaltung oder wichtige Veränderung sind: im
   Fall angenommen (Dach und Vermietung ordentlich, Zubau wichtig); das Gesetz sagt es nicht.
 * Sicherstellung im Einzelnen, Vorkaufsrechte, die Durchführung der Versteigerung (EO), Steuern

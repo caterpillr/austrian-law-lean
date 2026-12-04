@@ -3,7 +3,7 @@ import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verlust
 
 /-!
-# Fall 26: Der Weg zur Staatsbürgerschaft
+# Fall 7.1: Der Weg zur Staatsbürgerschaft
 
 ## Sachverhalt
 

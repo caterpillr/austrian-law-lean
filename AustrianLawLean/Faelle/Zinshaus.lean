@@ -8,15 +8,15 @@ import AustrianLawLean.PSG.Privatstiftung
 import AustrianLawLean.PSG.Grunderwerb
 
 /-!
-# Fall 20: Das Zinshaus in der Familien-GmbH
+# Fall 5.4: Das Zinshaus in der Familien-GmbH
 
 ## Sachverhalt
 
 Karin und Peter Berger (frei erfunden) besitzen ein Zinshaus in Wien mit acht Wohnungen und einem
 Büro. Der Grundstückswert nach § 6 Abs 4 GrEStG beträgt 800 000 Euro, der gemeine Wert 1 000 000 Euro.
-Ihre Tochter Lena (die ihre erste Wohnung in Fall 10 gekauft hat) und ihr Sohn Jonas sollen das Haus
+Ihre Tochter Lena (die ihre erste Wohnung in Fall 3.1 gekauft hat) und ihr Sohn Jonas sollen das Haus
 einmal bekommen. Karin und Peter gründen deshalb Ende 2026 die „Berger Immobilien GmbH“, zwei
-Gründer wie in Fall 11: 10 000 Euro Stammkapital, je 5 000 Euro Stammeinlage, je 2 500 Euro eingezahlt,
+Gründer wie in Fall 5.2: 10 000 Euro Stammkapital, je 5 000 Euro Stammeinlage, je 2 500 Euro eingezahlt,
 Notariatsakt. Im Jänner 2027 kauft die GmbH das Zinshaus von den beiden um 900 000 Euro; davon entfallen
 nach einem Gutachten 600 000 Euro auf das Gebäude. Die acht Wohnungen bringen 60 000 Euro Miete im
 Jahr (netto), das Büro, das an eine Steuerberatungs-GmbH (zum vollen Vorsteuerabzug berechtigt)
@@ -90,7 +90,7 @@ GrEStG § 1 (`NOR40269926`), § 3 (`NOR40269927`), § 4 (`NOR40273537`), § 5 (`
 ## Nicht modelliert
 
 * Die Einbringung des Hauses in die GmbH nach dem Umgründungssteuergesetz (stattdessen der Kauf);
-  Grundbuchseintragung und Eintragungsgebühr (siehe Fall 10), Notarkosten, Immobilienertragsteuer der
+  Grundbuchseintragung und Eintragungsgebühr (siehe Fall 3.1), Notarkosten, Immobilienertragsteuer der
   Verkäufer (siehe `EStG.Immobilienertragsteuer`, 30 Prozent auf den Veräußerungsgewinn), Grundsteuer.
 * Dass Eltern und Kinder alle zum „Personenkreis des § 26a Abs 1 Z 1 GGG“ gehören, wird angenommen
   (`Anteile.Vorgang.alleAngehoerige`); die Schenkungsmeldung. Ob Lena und Jonas eine Erwerbergruppe
@@ -117,7 +117,7 @@ def vorgangFremde : Anteile.Vorgang := ⟨80000000, 100000000, gmbh, false⟩
 /-- Teil 1: Der Kauf durch die GmbH um 900 000 Euro (Grundstückswert 800 000 Euro) ist entgeltlich und
     kostet 3,5 Prozent von 900 000 Euro: 31 500 Euro. Käme Lena als Tochter statt der GmbH, wäre der
     Erwerb unentgeltlich: 18 250 Euro (Stufentarif vom Grundstückswert). Die Gründung der GmbH wie in
-    Fall 11 ist in Ordnung. -/
+    Fall 5.2 ist in Ordnung. -/
 theorem kauf_durch_gmbh :
     let kauf : Steuer.Erwerb := { gegenleistung := 90000000, grundstueckswert := 80000000,
                                   verhaeltnis := .sonstige }

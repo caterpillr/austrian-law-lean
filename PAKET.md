@@ -82,7 +82,9 @@ die Fragen.
 5. **Fall oder Prüfung**, wenn dein Auftrag einen nennt: `AustrianLawLean/Faelle/<Name>.lean` mit
    `# Fall <Nr>: <Titel>`, `## Sachverhalt`, `## Was der Fall zeigt`, `## Verwendete Normen`,
    `## Nicht modelliert`; bzw. `AustrianLawLean/Pruefungen/<Name>.lean` mit `# Prüfung <Nr>: …`
-   (Musterdokument, Vollständigkeit, Rechtskonformität, Gegenbeispiele).
+   (Musterdokument, Vollständigkeit, Rechtskonformität, Gegenbeispiele). Fälle sind nach Themen
+   nummeriert: `Fall N.M` mit der Themengruppe `N` aus `FALL_GRUPPEN` in `site/build.py` und der
+   nächsten freien Nummer `M` darin; im Text auf andere Fälle ebenso verweisen („siehe Fall 6.3“).
 6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten).
 
 ## Regeln für paralleles Arbeiten

@@ -3,7 +3,7 @@ import AustrianLawLean.GmbHG.Gruendung
 import AustrianLawLean.Faelle.FlexCo
 
 /-!
-# Fall 27: Die KG der Geschwister
+# Fall 5.3: Die KG der Geschwister
 
 ## Sachverhalt
 
@@ -14,7 +14,7 @@ Maschinen um 80 000 Euro. Nach der Eintragung bestellt die KG Holz um 120 000 Eu
 10 000 Euro ihrer Einlage zurück.
 
 Fragen: Wer haftet dem Maschinenlieferanten, wer dem Holzlieferanten, mit welchem Betrag? Was ändert sich,
-wenn Mara die Einlage ganz oder gar nicht geleistet hätte? Wie wäre es bei einer GmbH wie in Fall 11
+wenn Mara die Einlage ganz oder gar nicht geleistet hätte? Wie wäre es bei einer GmbH wie in Fall 5.2
 (`Faelle.FlexCo`: Stammkapital 10 000 Euro, je 5 000 Euro Stammeinlage, je 2 500 Euro eingezahlt)?
 
 ## Was der Fall zeigt
@@ -32,7 +32,7 @@ wenn Mara die Einlage ganz oder gar nicht geleistet hätte? Wie wäre es bei ein
   50 000 Euro.
 * **Rückzahlung (`rueckzahlung`):** Nach der Rückzahlung von 10 000 Euro gilt die Einlage insoweit als nicht
   geleistet; Maras Haftung steigt auf 40 000 Euro.
-* **Vergleich mit der GmbH (`vergleich_gmbh`):** Die Gesellschafter der GmbH von Fall 11 haften den Gläubigern
+* **Vergleich mit der GmbH (`vergleich_gmbh`):** Die Gesellschafter der GmbH von Fall 5.2 haften den Gläubigern
   persönlich gar nicht (§ 61 Abs 2 GmbHG: nur das Gesellschaftsvermögen); sie schulden der Gesellschaft nur
   die noch offene Einlage von je 2 500 Euro (§ 63 GmbHG). Der Komplementär der KG haftet dagegen
   unbeschränkt, die Kommanditistin bis zur Haftsumme abzüglich der geleisteten Einlage, und jeder von ihnen
@@ -94,7 +94,7 @@ theorem rueckzahlung :
       inanspruchnahme (haftung { mara with zurueckgezahlt := 1000000 } .nachEintragung) 12000000 :=
   ⟨by decide, rueckzahlung_laesst_haftung_wiederaufleben mara rfl 0 1000000 (by decide) 12000000⟩
 
-/-- Teil 5 (Vergleich mit Fall 11): Die Gesellschafter der GmbH haften den Gläubigern persönlich nicht
+/-- Teil 5 (Vergleich mit Fall 5.2): Die Gesellschafter der GmbH haften den Gläubigern persönlich nicht
     (§ 61 Abs 2 GmbHG); sie schulden der GmbH nur die offene Einlage. Hier: Stammkapital 10 000 Euro, offen
     je 2 500 Euro. -/
 def gmbhGlaeubigerzugriff (_ : GmbHG.Gruendung.Einlage) : Nat := 0

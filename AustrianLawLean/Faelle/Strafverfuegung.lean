@@ -6,11 +6,11 @@ import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VStG.Strafverfahren
 
 /-!
-# Fall 23: Strafverfügung nach der Verkehrskontrolle
+# Fall 6.4: Strafverfügung nach der Verkehrskontrolle
 
 ## Sachverhalt
 
-Anschluss an Fall 8 (`Faelle/Verkehrskontrolle.lean`): Mara wurde am Freitag, dem 4. Dezember 2026,
+Anschluss an Fall 6.3 (`Faelle/Verkehrskontrolle.lean`): Mara wurde am Freitag, dem 4. Dezember 2026,
 mit 73 statt 50 km/h im Ortsgebiet angehalten (23 km/h zu viel, § 99 Abs 3 lit a StVO, Strafrahmen bis
 726 Euro). Die Behörde erlässt auf Grund der dienstlichen Wahrnehmung des Organs am Montag, dem
 14. Dezember 2026, eine Strafverfügung über 150 Euro (die Höhe ist hier angenommen). Der Postbote trifft
@@ -53,7 +53,7 @@ RIS, geltende Fassung am 4. Dezember 2026. Der Wortlaut steht in den importierte
 
 * Die Höhe der Strafe (Ermessen nach § 19 VStG; 150 Euro angenommen), die Ersatzfreiheitsstrafe, Kosten.
 * Die Vormerkung im Führerscheinregister und die Nachschulung (Rechtskraft der Strafverfügung ist
-  Voraussetzung der Vormerkung, siehe Fall 8), der Alkoholvorfall (Strafrahmen mindestens 300 Euro,
+  Voraussetzung der Vormerkung, siehe Fall 6.3), der Alkoholvorfall (Strafrahmen mindestens 300 Euro,
   getrennt zu behandeln), Kumulation.
 * Revision an den Verwaltungsgerichtshof, Zuständigkeit des Landesverwaltungsgerichts, Inhalt von
   Einspruch und Beschwerde.

@@ -2,7 +2,7 @@ import AustrianLawLean.EMRK.Eingriff
 import AustrianLawLean.StGG.Grundrechte
 
 /-!
-# Fall 25: Die untersagte Versammlung
+# Fall 7.2: Die untersagte Versammlung
 
 ## Sachverhalt
 

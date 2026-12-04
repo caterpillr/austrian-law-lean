@@ -62,7 +62,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   lassen“ (der VwGH nennt das „eine Art von "Teilrechtskraft"“). **Anwendung:** Wer im Juni genau ein
   „Nicht genügend“ hat und die Klassenkonferenz das Aufsteigen nach § 25 Abs 2 verneint, sollte schon
   diese Entscheidung bekämpfen und nicht nur auf die Wiederholungsprüfung setzen. Das Modell bildet
-  diese Bindung nicht ab; in Fall 12 (zwei „Nicht genügend“ im Juni) stellt sich die Frage nicht,
+  diese Bindung nicht ab; in Fall 2.1 (zwei „Nicht genügend“ im Juni) stellt sich die Frage nicht,
   weil § 25 Abs 2 dort im Juni nicht greift.
 
 ## Befunde

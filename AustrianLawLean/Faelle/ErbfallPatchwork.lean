@@ -2,7 +2,7 @@ import AustrianLawLean.ABGB.Erbrecht
 import AustrianLawLean.ABGB.Testierfaehigkeit
 
 /-!
-# Fall 5: Patchwork-Nachlass, Pflichtteilsminderung und der kinderlose Onkel
+# Fall 1.2: Patchwork-Nachlass, Pflichtteilsminderung und der kinderlose Onkel
 
 ## Sachverhalt
 

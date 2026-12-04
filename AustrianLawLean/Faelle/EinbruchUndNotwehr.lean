@@ -3,7 +3,7 @@ import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.JGG.Strafmuendigkeit
 
 /-!
-# Fall 3: Kellereinbruch, Notwehr und der 15-jährige Komplize
+# Fall 6.1: Kellereinbruch, Notwehr und der 15-jährige Komplize
 
 ## Sachverhalt
 

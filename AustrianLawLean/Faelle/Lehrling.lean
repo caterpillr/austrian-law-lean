@@ -8,7 +8,7 @@ import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.NRWO.Wahlrecht
 
 /-!
-# Fall 2: Lukas' Lehre und sein 16. Geburtstag
+# Fall 2.3: Lukas' Lehre und sein 16. Geburtstag
 
 ## Sachverhalt
 

@@ -6,7 +6,7 @@ import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.HSG.Beitrag
 
 /-!
-# Fall 13: Studienwechsel nach drei Semestern
+# Fall 2.2: Studienwechsel nach drei Semestern
 
 ## Sachverhalt
 

@@ -2,7 +2,7 @@ import AustrianLawLean.ABGB.Erbrecht
 import AustrianLawLean.ABGB.Schenkungsanrechnung
 
 /-!
-# Fall 7: Haus, zwei Söhne, das 100 000-€-Geschenk vor `N` Jahren & Fruchtgenuss
+# Fall 1.4: Haus, zwei Söhne, das 100 000-€-Geschenk vor `N` Jahren & Fruchtgenuss
 
 ## Sachverhalt
 
