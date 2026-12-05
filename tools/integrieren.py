@@ -17,7 +17,7 @@ Dieses Skript übernimmt daraus:
   Prüfungen jeweils ans Ende ihres Blocks).
 
 * im PLAN die Zeile des Pakets als erledigt markieren (mit `offen`),
-* `befund` als Punkt in „Was dabei herauskommt“ auf der Startseite (`site/start.md`).
+* `befund` als Punkt auf der Seite „Befunde“ (`site/befunde.md`, Abschnitt „Neu, noch nicht eingeordnet“).
 
 Danach meldet es zitierte Dokumentnummern, die noch in `stand.json` fehlen.
 """
@@ -111,14 +111,19 @@ def plan(paket: dict, dateien: list[str]) -> None:
 
 
 def befund(text: str) -> None:
+    """Hängt einen Befund an `site/befunde.md` an, unter „Neu, noch nicht eingeordnet“ (zum späteren
+    Einordnen in die Themengruppen)."""
     if not text:
         return
-    p = ROOT / "site" / "start.md"
+    p = ROOT / "site" / "befunde.md"
     t = p.read_text(encoding="utf-8")
-    anker = "- **Ermessen wird sichtbar.**"
-    if text in t or anker not in t:
+    if text in t:
         return
-    p.write_text(t.replace(anker, f"- {text}\n{anker}", 1), encoding="utf-8")
+    kopf = "## Neu, noch nicht eingeordnet"
+    if kopf not in t:
+        t = t.rstrip() + f"\n\n{kopf}\n\n"
+    p.write_text(t.rstrip() + f"\n- {text}\n" if not t.endswith("\n\n") else t + f"- {text}\n",
+                 encoding="utf-8")
 
 
 def fehlende_nummern(dateien: list[str]) -> list[str]:

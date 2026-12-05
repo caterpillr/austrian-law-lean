@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die Webseite des Projekts.
 
-Seiten: `site/start.md` (Startseite), `site/fragen.md` (Fragen an das Gesetz), `site/faelle.md` (Fälle)
+Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen), `site/fragen.md` (Fragen an
+das Gesetz), `site/faelle.md` (Fälle)
 und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
@@ -44,12 +45,13 @@ SEITEN = [
     # (Quelle, Ausgabe, Navigation)
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
+    ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("fragen.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("befunde.html", "fragen.html", "plan.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -399,6 +401,9 @@ def kursiv(text: str) -> str:
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
     karten = ['<a class="entry-card" href="inhalt.html"><b>Was bisher erfasst ist</b>'
               '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
+              '<a class="entry-card" href="befunde.html"><b>Befunde</b>'
+              '<span>was beim Formalisieren sichtbar wird: Stichtage, Rundungen, Grenzfälle, nach Themen '
+              'geordnet</span></a>',
               '<a class="entry-card" href="fragen.html"><b>Fragen</b>'
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'

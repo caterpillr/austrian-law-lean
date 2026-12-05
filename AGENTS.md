@@ -68,7 +68,7 @@ prüfbar und aussagekräftig** ist:
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
      `AustrianLawLean/Pruefungen/`.
    * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
-     `README.md`, `PLAN.md` und `site/start.md`.
+     `README.md`, `PLAN.md` und `site/befunde.md`.
 
 ## 3. Verbindliche Arbeitsweise pro Arbeitspaket
 
