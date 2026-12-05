@@ -14258,6 +14258,201 @@
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
         "AustrianLawLean/Faelle/Werkstattverkauf.lean"
       ]
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12116769",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40149374",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40066767",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ]
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40066768",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR12096100",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR12096102",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7b",
+      "dokumentnummer": "NOR40151328",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1 (Z 1 und 7) und Abs 4 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7e",
+      "dokumentnummer": "NOR40097802",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7f",
+      "dokumentnummer": "NOR40151330",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7i",
+      "dokumentnummer": "NOR40126131",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7k",
+      "dokumentnummer": "NOR40157306",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1, 2, 4, 5 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "7p",
+      "dokumentnummer": "NOR40066785",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean"
+      ],
+      "notiz": "Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40232282",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Kuendigung.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ]
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40124735",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Beträge je Jahr aus den Anmerkungen des RIS (2024 bis 2026)"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40124736",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40124738",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Kuendigung.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 2 zitiert"
+    },
+    {
+      "kurz": "Feststellung der Ausgleichstaxe 2026",
+      "gesetzesnummer": "20013040",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273186",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean",
+        "AustrianLawLean/Faelle/Behindertenquote.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 280/2025, gilt bis 2026-12-31; Beträge für 2027 noch nicht kundgemacht, nie hochgerechnet"
     }
   ],
   "judikatur": [
@@ -16577,6 +16772,55 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Beschaeftigungspflicht.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §7f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BEinstG §7b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Diskriminierung.lean"
       ]
     }
   ],

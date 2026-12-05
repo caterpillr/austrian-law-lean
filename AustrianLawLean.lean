@@ -453,3 +453,8 @@ import AustrianLawLean.AVRAG.Betriebsuebergang
 import AustrianLawLean.AVRAG.Konkurrenzklausel
 import AustrianLawLean.Faelle.Werkstattverkauf
 import AustrianLawLean.Fragen.AVRAG
+import AustrianLawLean.BEinstG.Beschaeftigungspflicht
+import AustrianLawLean.BEinstG.Diskriminierung
+import AustrianLawLean.BEinstG.Kuendigung
+import AustrianLawLean.Faelle.Behindertenquote
+import AustrianLawLean.Fragen.Behinderung
