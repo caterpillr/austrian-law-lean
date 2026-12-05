@@ -39,7 +39,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+* **Erwerb durch Einantwortung (VwGH 28. 9. 2016, Ro 2015/16/0036; VwGH 11. 9. 2018, Ro 2018/16/0019):**
+  Der Erwerb des Eigentums durch eine nach § 26a Abs 1 Z 1 begünstigte Person durch Einantwortung, „ohne
+  Dazwischentreten der Verlassenschaft“, ist ein begünstigter Erwerbsvorgang; „mit der Einantwortung tritt
+  der Erbe eo ipso die Universalsukzession nach dem Erblasser (Verstorbenen) und nicht nach der
+  Verlassenschaft an“ (Ro 2018/16/0019, Rz 15). Überträgt dagegen die Verlassenschaft vor der Einantwortung
+  selbst (etwa in eine von den Erben gegründete Gesellschaft), ist schon der erste Schritt vom Verstorbenen
+  auf die Verlassenschaft nicht begünstigt und mit ihm die ganze Kette nicht (Rz 16; ebenso die
+  GGG-Richtlinie TP 9 des BMJ, GZ 2024-0.840.936, Rz 54). In einer Kette muss jeder Erwerbsvorgang für sich
+  begünstigt sein (VwGH Ro 2015/16/0036, Rechtssatz).
+* **Erwerb unmittelbar durch den Tod (GGG-Richtlinie TP 9, Rz 30 und 31, Erlass, keine Rechtsprechung):**
+  „Liegenschaftsübertragungen, die unmittelbar durch den Tod des Stiefelternteils bewirkt werden (Erbschaft,
+  Vermächtnis und Schenkung auf den Todesfall), erfolgen noch im Familienverband des § 26a GGG.“ Erwirbt das
+  Stiefkind dagegen ein Grundstück aus der Verlassenschaft (Rz 31), war das Verhältnis schon aufgelöst. Für
+  den überlebenden Ehegatten („während aufrechter Ehe“) sagt die Richtlinie das nicht ausdrücklich; das
+  Modell überträgt die Überlegung (Ehe und Schwägerschaft enden beide mit dem Tod) und nimmt ihn beim Erbfall
+  als begünstigt an.
 
 ## Befunde
 

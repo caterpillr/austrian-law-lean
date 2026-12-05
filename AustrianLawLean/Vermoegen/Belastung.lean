@@ -89,9 +89,12 @@ Erwerbers zum Verstorbenen (Review 5. 12. 2026: § 26a Abs 1 spricht von „Erwe
 „Übertragung einer Liegenschaft“, beschränkt sie anders als § 7 Abs 1 Z 1 lit c GrEStG nicht auf Erwerbe
 „unter Lebenden“ und stellt auf das Verhältnis zwischen dem eingetragenen Vorberechtigten und dem
 Erwerber ab; § 4 Abs 2 Z 2 GrEStG wendet den Personenkreis des § 26a Abs 1 Z 1 GGG ausdrücklich auf den
-Erbanfall an. Die Anwendung auf Erbfälle ist daher vom Wortlaut getragen; Rechtsprechung dazu fand sich
-nicht. Offen bleibt, ob der überlebende Ehegatte beim Erbfall noch „während aufrechter Ehe“ erwirbt;
-das Modell lässt das den Parameter `ehegatte` entscheiden). Der Erbanfall gilt nach § 7 Abs 1 Z 1 lit b
+Erbanfall an. Die Anwendung auf Erbfälle ist vom Wortlaut getragen und von der Rechtsprechung bestätigt:
+VwGH Ro 2015/16/0036 und Ro 2018/16/0019 behandeln den Erwerb durch Einantwortung ohne Dazwischentreten
+der Verlassenschaft als begünstigt, siehe `GGG/Eintragungsgebuehr`. Den überlebenden Ehegatten nimmt das
+Modell nach der Überlegung der GGG-Richtlinie TP 9, Rz 30 (Erwerb „unmittelbar durch den Tod“ noch im
+Familienverband) als begünstigt an; überträgt die Verlassenschaft vor der Einantwortung selbst, ist der
+Erwerb nicht begünstigt, das bildet das Modell nicht ab). Der Erbanfall gilt nach § 7 Abs 1 Z 1 lit b
 GrEStG als unentgeltlich; das Modell bildet das über die Gegenleistung 0 ab. Die Anschaffungskosten beim Verkauf nach einem Erbe sind eine Eingabe.
 
 ## Nicht modelliert
