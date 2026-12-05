@@ -4104,6 +4104,7 @@
       "dokumentnummer": "NOR40198617",
       "dateien": [
         "AustrianLawLean/EFZG/Krankenstand.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ]
     },
@@ -4146,6 +4147,7 @@
       "dokumentnummer": "NOR40216910",
       "dateien": [
         "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ]
     },
@@ -17228,6 +17230,73 @@
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/BStMG/Mautprellerei.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40276435",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40276436",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40188781",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40206228",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40211065",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kostenerstattung.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40269464",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ],
+      "notiz": "Betrag 2026 steht nicht im RIS-Text, Parameter"
     }
   ],
   "judikatur": [
@@ -20203,6 +20272,46 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BStMG/Mautprellerei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §138",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §139",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §143",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Krankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §131",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Kostenerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §136",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean"
       ]
     }
   ],

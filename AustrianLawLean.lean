@@ -570,3 +570,8 @@ import AustrianLawLean.BStMG.Mautprellerei
 import AustrianLawLean.BStMG.Vignette
 import AustrianLawLean.Faelle.Vignette
 import AustrianLawLean.Fragen.Maut
+import AustrianLawLean.ASVG.Kostenerstattung
+import AustrianLawLean.ASVG.Krankengeld
+import AustrianLawLean.ASVG.Rezeptgebuehr
+import AustrianLawLean.Faelle.Krankengeldbezug
+import AustrianLawLean.Fragen.Krankenversicherung

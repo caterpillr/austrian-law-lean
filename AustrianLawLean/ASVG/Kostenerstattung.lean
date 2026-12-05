@@ -1,0 +1,197 @@
+/-!
+# Kostenerstattung bei Wahlärzten (§ 131 ASVG)
+
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Abfrage am 5. Dezember 2026; mit `--datum
+2027-07-01` derselbe Text). Allgemeines Sozialversicherungsgesetz (ASVG, Gesetzesnummer
+10008147) § 131 (`NOR40211065`).
+
+Zitate:
+* **§ 131 Abs 1 Satz 1 ASVG:** „Nimmt der/die Anspruchsberechtigte nicht die Vertragspartner (§ 338),
+  die eigenen Einrichtungen oder Vertragseinrichtungen des Versicherungsträgers zur Erbringung der
+  Sachleistungen der Krankenbehandlung (ärztliche Hilfe, Heilmittel, Heilbehelfe) in Anspruch, so
+  gebührt ihm der Ersatz der Kosten dieser Krankenbehandlung im Ausmaß von 80% des Betrages, der
+  bei Inanspruchnahme der entsprechenden Vertragspartner des Versicherungsträgers von diesem
+  aufzuwenden gewesen wäre.“
+* **§ 131 Abs 1 Satz 2 ASVG:** „Abweichend davon ist zur Gewährleistung einer bundesweit einheitlichen
+  Kostenerstattung bei ärztlicher Hilfe in der Satzung die Höhe der Kostenerstattung unter
+  Bedachtnahme auf die in den Honorarordnungen festgelegten Grundvergütungen und Zuschläge
+  festzusetzen.“
+* **§ 131 Abs 3 Satz 1 und 2 ASVG** (gekürzt): „Bei im Inland eingetretenen Unfällen, plötzlichen
+  Erkrankungen und ähnlichen Ereignissen kann die/der nächsterreichbare Ärztin/Arzt, […] in Anspruch
+  genommen werden, falls eine/ein Vertragsärztin/Vertragsarzt, […] nicht rechtzeitig die notwendige
+  Hilfe leisten kann. Der Versicherungsträger hat in solchen Fällen für die dem Versicherten
+  tatsächlich erwachsenen Kosten (Arztkosten, Heilmittelkosten, Kosten der Anstaltspflege und
+  Transportkosten) den in der Satzung festgesetzten Ersatz zu leisten.“
+* **§ 131 Abs 4 ASVG:** „Bergungskosten und die Kosten der Beförderung bis ins Tal werden bei
+  Unfällen in Ausübung von Sport und Touristik nicht ersetzt.“
+* **§ 131 Abs 5 ASVG:** „Für Leistungen eines approbierten Arztes (§ 44 Abs. 1 des Ärztegesetzes
+  1998) besteht nur dann Anspruch auf Kostenerstattung, wenn der Arzt gemäß Artikel 29 der
+  Richtlinie 2005/36/EG, das Recht erworben hat, den ärztlichen Beruf als Arzt für Allgemeinmedizin
+  im Rahmen eines Sozialversicherungssystems auszuüben.“
+* **§ 131 Abs 6 ASVG:** „Wenn die flächendeckende Versorgung der Versicherten durch Verträge nicht in
+  ausreichendem Maße gesichert ist, so kann in der Satzung des Versicherungsträgers das Ausmaß des
+  Ersatzes der Kosten der Krankenbehandlung gemäß Abs. 1 mit mehr als 80 vH, höchstens jedoch mit
+  100 vH des Betrages, der bei Inanspruchnahme der entsprechenden Vertragspartner des
+  Versicherungsträgers von diesem aufzuwenden gewesen wäre, festgesetzt werden.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: OGH (Justiz) zu ASVG § 131 am 5. Dezember 2026 (48 Treffer, zehn gezeigt).
+* **OGH RS0113972** (10ObS28/26d u. a.): „Kostenzuschüsse für Leistungen, hinsichtlich derer ein Tarif
+  mangels Zustandekommens entsprechender vertraglicher Vereinbarungen nicht vorgesehen ist, haben
+  sich an den für vergleichbare Pflichtleistungen festgelegten Tarifen zu orientieren […] Kein
+  Kostenersatz nach "Marktpreisen" in der gesetzlichen Krankenversicherung.“ Das Modell rechnet
+  deshalb vom Kassentarif, nie vom Honorar des Wahlarztes.
+* **OGH RS0084811** (10ObS101/24m u. a.): „Es besteht für den Versicherten keine Verpflichtung, in
+  erster Linie vom System der Vertragsärzte (Vertragseinrichtungen) Gebrauch zu machen.“
+* **OGH RS0135344** (10ObS101/24m): Die Höhe der Kostenerstattung richte sich „grundsätzlich nach
+  § 131 Abs 1 ASVG und nur in akuten Notfällen nach § 131 Abs 3 ASVG.“
+
+## Befunde
+
+* **80 Prozent des Kassentarifs, nicht des Honorars (`erstattung_unabhaengig_vom_honorar`,
+  `selbstbehalt_mindestens_20_prozent`):** Die Erstattung hängt nur vom Tarif ab. Der Wahlarzt kann
+  also beliebig mehr verlangen, die Erstattung steigt nicht. Der Versicherte trägt mindestens 20
+  Prozent des Tarifs selbst, wenn das Honorar mindestens den Tarif erreicht (`selbstbehalt_ab_tarif`).
+* **Notfall und Satzung (`notfall_nach_satzung`):** Bei Notfall bemisst sich der Ersatz nach der
+  Satzung (Abs 3); das Modell gibt keinen Betrag an (`erstattungNachSatzung`), denn die Satzung ist
+  nicht Teil des Modells. Ebenso, wenn die Satzung einen Pauschbetrag festlegt (Abs 1 Satz 2, 3).
+* **Kein Anspruch ohne Berechtigung des Arztes (`ohne_berechtigung_keine_erstattung`):** Ein
+  approbierter Arzt ohne das Recht nach Art 29 der RL 2005/36/EG löst keine Erstattung aus (Abs 5).
+* **Mehr als 80 Prozent nur bei Versorgungslücke (`prozent_nur_mit_luecke`):** Die Satzung darf bis
+  100 Prozent erhöhen, wenn die flächendeckende Versorgung durch Verträge nicht gesichert ist
+  (Abs 6). Das Modell erlaubt daher die Prozente nur zwischen 80 und 100, und über 80 nur bei
+  Versorgungslücke.
+
+**Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Der Tarif „der
+entsprechenden Vertragspartner“ ist ein Parameter (Honorarordnung nicht abgebildet). Die
+Erstattung wird nicht auf das tatsächliche Honorar begrenzt; der Wortlaut sagt „Ersatz der Kosten dieser
+Krankenbehandlung im Ausmaß von 80%“; eine Deckelung mit den tatsächlichen Kosten wäre eine
+**Lehre**, die nicht geprüft ist.
+
+## Nicht modelliert
+
+* Die Satzungsbeträge der Kassen (Abs 1 Satz 2, Pauschbeträge; Notfall nach Abs 3), die
+  Honorarordnungen, Reisekosten (Abs 3 Satz 3), Verfahren und Krankenordnung (Abs 2), Kosten bei
+  Auslandsbehandlung und Sachleistungsaushilfe, Genehmigungspflicht und Regelungen für Heilmittel
+  und Heilbehelfe im Einzelnen, Antragsfrist und Verjährung.
+* Ob der Notfall „nicht rechtzeitig“ durch Vertragspartner behandelbar war (Parameter).
+* Die Zusatzversicherung (privat) und die Anrechnung auf die Rezeptgebühr.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ASVG.Kostenerstattung
+
+/-- Wie die Krankenbehandlung in Anspruch genommen wurde. -/
+inductive Inanspruchnahme where
+  /-- Vertragspartner, eigene Einrichtung oder Vertragseinrichtung: Sachleistung (§ 131 Abs 1
+      Halbsatz 1 verneint). -/
+  | vertragspartner
+  /-- Wahlarzt (kein Vertragspartner), ohne Notfall. -/
+  | wahlarzt
+  /-- Notfall im Inland, nächsterreichbarer Arzt (Abs 3). -/
+  | notfallNaechsterreichbarer
+  deriving DecidableEq, Repr
+
+/-- Ergebnis. `nachSatzung` heißt: Der Betrag richtet sich nach der Satzung, die das Modell nicht
+    kennt; `keineErstattung` heißt: Der Tatbestand des Anspruchs nach § 131 ist nicht erfüllt. -/
+inductive Ergebnis where
+  /-- Sachleistung statt Erstattung (Vertragspartner). -/
+  | sachleistung
+  /-- Ersatz in Cent nach Abs 1 oder Abs 6. -/
+  | erstattung (cent : Nat)
+  /-- Ersatz nach der Satzung (Abs 3). -/
+  | erstattungNachSatzung
+  /-- Kein Anspruch nach § 131 (Abs 5, Abs 4). -/
+  | keineErstattung
+  deriving DecidableEq, Repr
+
+/-- Der Prozentsatz der Erstattung: 80 (Abs 1); die Satzung kann ihn bei nicht gesicherter
+    flächendeckender Versorgung bis 100 erhöhen (Abs 6). `satzungProzent` ist der von der Satzung
+    gewählte Satz, er wird nur berücksichtigt, wenn eine Versorgungslücke besteht und er zwischen
+    80 und 100 liegt. -/
+def prozent (versorgungsluecke : Bool) (satzungProzent : Nat) : Nat :=
+  if versorgungsluecke && 80 ≤ satzungProzent && satzungProzent ≤ 100 then satzungProzent else 80
+
+/-- Erstattung in Cent bei Tarif `tarif` der Vertragspartner und `p` Prozent (§ 131 Abs 1),
+    abgerundet. -/
+def erstattungBetrag (tarif p : Nat) : Nat := tarif * p / 100
+
+/-- Ergebnis der Krankenbehandlung: Sachleistung bei Vertragspartner; beim Wahlarzt 80 bis 100
+    Prozent des Tarifs (Abs 1 und 6), aber nur, wenn der Arzt nach Abs 5 berechtigt ist; bei
+    Notfall der Ersatz nach der Satzung (Abs 3). -/
+def erstattung (a : Inanspruchnahme) (arztBerechtigt versorgungsluecke : Bool)
+    (satzungProzent tarif : Nat) : Ergebnis :=
+  match a with
+  | .vertragspartner => .sachleistung
+  | .wahlarzt =>
+    if arztBerechtigt then .erstattung (erstattungBetrag tarif (prozent versorgungsluecke satzungProzent))
+    else .keineErstattung
+  | .notfallNaechsterreichbarer => .erstattungNachSatzung
+
+/-- Was der Versicherte beim Wahlarzt selbst trägt: Honorar minus Erstattung, nie negativ gezählt
+    (Honorar unter der Erstattung bleibt unberücksichtigt, siehe Annahmen). -/
+def selbstbehalt (honorar erstattungCent : Nat) : Nat := honorar - erstattungCent
+
+/-- Alle vier Ausgänge von `erstattung` kommen vor. -/
+example :
+    erstattung .vertragspartner true false 80 6000 = .sachleistung ∧
+    erstattung .wahlarzt true false 80 6000 = .erstattung 4800 ∧
+    erstattung .wahlarzt false false 80 6000 = .keineErstattung ∧
+    erstattung .notfallNaechsterreichbarer true false 80 6000 = .erstattungNachSatzung := by
+  decide
+
+/-- Befund (Abs 1 und Abs 6): Beim Wahlarzt hängt die Erstattung nicht vom Honorar ab, sondern nur
+    vom Tarif; das Honorar kommt im Ergebnis nicht vor. -/
+theorem erstattung_unabhaengig_vom_honorar (honorar honorar' tarif : Nat) :
+    selbstbehalt honorar (erstattungBetrag tarif 80) + erstattungBetrag tarif 80 =
+      max honorar (erstattungBetrag tarif 80) ∧
+    selbstbehalt honorar' (erstattungBetrag tarif 80) + erstattungBetrag tarif 80 =
+      max honorar' (erstattungBetrag tarif 80) := by
+  unfold selbstbehalt
+  omega
+
+/-- Befund (Abs 1): Erreicht das Honorar mindestens den Tarif, trägt der Versicherte mindestens 20
+    Prozent des Tarifs selbst (bei 80 Prozent Erstattung, abgerundet: mindestens der Rest). -/
+theorem selbstbehalt_mindestens_20_prozent (honorar tarif : Nat) (h : tarif ≤ honorar) :
+    tarif - erstattungBetrag tarif 80 ≤ selbstbehalt honorar (erstattungBetrag tarif 80) ∧
+    tarif / 5 ≤ tarif - erstattungBetrag tarif 80 := by
+  unfold selbstbehalt erstattungBetrag
+  omega
+
+/-- Beispiel zum Selbstbehalt: Tarif 60 Euro, Honorar 120 Euro: 48 Euro Erstattung, 72 Euro selbst. -/
+theorem selbstbehalt_ab_tarif :
+    erstattungBetrag 6000 80 = 4800 ∧ selbstbehalt 12000 4800 = 7200 := by
+  decide
+
+/-- Befund (Abs 3): Bei Notfall im Inland gibt das Modell keinen Betrag an, unabhängig vom Tarif. -/
+theorem notfall_nach_satzung (b v : Bool) (s t : Nat) :
+    erstattung .notfallNaechsterreichbarer b v s t = .erstattungNachSatzung := rfl
+
+/-- Befund (Abs 5): Ohne Berechtigung des Arztes gibt es beim Wahlarzt keine Erstattung. -/
+theorem ohne_berechtigung_keine_erstattung (v : Bool) (s t : Nat) :
+    erstattung .wahlarzt false v s t = .keineErstattung := rfl
+
+/-- Befund (Abs 6): Der Satz liegt immer zwischen 80 und 100 Prozent, und über 80 nur bei
+    Versorgungslücke. -/
+theorem prozent_nur_mit_luecke (l : Bool) (s : Nat) :
+    80 ≤ prozent l s ∧ prozent l s ≤ 100 ∧ (prozent l s ≠ 80 → l = true) := by
+  unfold prozent
+  cases l <;> simp <;> split <;> omega
+
+/-- Mehr Prozent erstatten nie weniger. -/
+theorem erstattung_monoton (tarif p p' : Nat) (h : p ≤ p') :
+    erstattungBetrag tarif p ≤ erstattungBetrag tarif p' := by
+  unfold erstattungBetrag
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left tarif h)
+
+/-- Nicht-Leerheit für Abs 6: bei Versorgungslücke und Satzungssatz 100 gibt es den vollen Tarif;
+    ohne Lücke bleibt es bei 80. -/
+example : erstattung .wahlarzt true true 100 6000 = .erstattung 6000 ∧
+    erstattung .wahlarzt true false 100 6000 = .erstattung 4800 ∧
+    erstattung .wahlarzt true true 70 6000 = .erstattung 4800 := by decide
+
+end AustrianLawLean.ASVG.Kostenerstattung
