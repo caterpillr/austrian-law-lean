@@ -13801,6 +13801,7 @@
       "dokumentnummer": "NOR40161286",
       "dateien": [
         "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean"
       ],
       "notiz": "nur Abs 2 und 5 zitiert"
@@ -13948,6 +13949,210 @@
         "AustrianLawLean/BAO/Wiederaufnahme.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40173948",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12043044",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40273557",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Selbstanzeige.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40123208",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40093319",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40123210",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 3 modelliert"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40216012",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 4 modelliert"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "NOR40123215",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verband.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40218770",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Selbstanzeige.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40264216",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 bis 5"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40273559",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 (ohne Verluste, Abs 3a)"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40273560",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40216016",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verband.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 3 (Strafrahmen)"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40123233",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "Abs 1 lit a und Abs 2"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40173953",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 2 (Strafrahmen)"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40273562",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zustaendigkeit.lean",
+        "AustrianLawLean/FinStrG/Verband.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40218773",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zustaendigkeit.lean",
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
     }
   ],
   "judikatur": [
@@ -16177,6 +16382,72 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BAO/Wiederaufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Selbstanzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Selbstanzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §53",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §28a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verband.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §28a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verband.lean"
       ]
     }
   ],
