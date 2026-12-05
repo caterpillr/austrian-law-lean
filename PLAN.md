@@ -617,7 +617,7 @@ gesammelt später). Paragraphen sind Kandidaten aus dem Gedächtnis; maßgeblich
 Pakete, die vorhandene Module zu einem Gebiet abrunden. Ablauf: Sonnet-Paket, danach gleich ein
 Review (Skill), dann Push.
 
-- **AP 87 — Kapitalvermögen: Wertpapiere, Altbestand, Verlustausgleich (EStG, InvFG):**
+- ~~**AP 87 — Kapitalvermögen: Wertpapiere, Altbestand, Verlustausgleich (EStG, InvFG):**~~ Erledigt (`EStG/Altbestand.lean`, `EStG/Verlustausgleich.lean`, `EStG/Wegzug.lean`, `EStG/Wertpapiere.lean`, `Faelle/Wertpapierdepot.lean`, `Fragen/Wertpapiere.lean`, `InvFG/Ausschuettungsgleich.lean`). Offen: Forderungswertpapiere vor dem 1. 4. 2012 (Z 185 lit c, altes Recht), wesentliche Beteiligung nach § 31 alt (Wortlaut nicht abrufbar), Z 185 lit a zweiter Halbsatz, Nachweis ausschüttungsgleicher Erträge und Meldung, ausländische Fonds (§ 188 InvFG), Immobilienfonds, Verlustausgleich zwischen mehreren Banken ohne Option im Detail, Wegzug im Einzelnen (AP 88), DBA-Anrechnung. *Ursprünglicher Plan:*
   Veräußerungsgewinne aus Aktien und Fonds (§ 27 Abs 3), Derivate (§ 27 Abs 4), Altbestand vor
   2011 und Spekulationsfrist alt (§ 124b Z 185, § 30 alt), gleitender Durchschnittspreis (§ 27a Abs 4),
   Verlustausgleich und Depot-Verlustausgleich (§ 27 Abs 8, § 93 Abs 6), Wegzug und Depotübertrag

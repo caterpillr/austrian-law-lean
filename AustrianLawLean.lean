@@ -601,3 +601,10 @@ import AustrianLawLean.DMSG.Unterschutzstellung
 import AustrianLawLean.DMSG.Veraenderung
 import AustrianLawLean.Faelle.Denkmalbauernhaus
 import AustrianLawLean.Fragen.Denkmalschutz
+import AustrianLawLean.EStG.Altbestand
+import AustrianLawLean.EStG.Verlustausgleich
+import AustrianLawLean.EStG.Wegzug
+import AustrianLawLean.EStG.Wertpapiere
+import AustrianLawLean.Faelle.Wertpapierdepot
+import AustrianLawLean.Fragen.Wertpapiere
+import AustrianLawLean.InvFG.Ausschuettungsgleich

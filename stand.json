@@ -3541,6 +3541,7 @@
         "NOR40124303"
       ],
       "dateien": [
+        "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Immobilienertragsteuer.lean",
         "AustrianLawLean/EStG/Unentgeltlich.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean"
@@ -4402,9 +4403,14 @@
       "nummer": "27",
       "dokumentnummer": "NOR40278425",
       "dateien": [
+        "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/Krypto.lean",
-        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+        "AustrianLawLean/EStG/Verlustausgleich.lean",
+        "AustrianLawLean/EStG/Wegzug.lean",
+        "AustrianLawLean/EStG/Wertpapiere.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean"
       ],
       "notiz": "nur Abs 2 Z 1 lit a zitiert"
     },
@@ -4417,6 +4423,10 @@
       "dateien": [
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/Krypto.lean",
+        "AustrianLawLean/EStG/Wegzug.lean",
+        "AustrianLawLean/EStG/Wertpapiere.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean",
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean",
         "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
     },
@@ -4429,7 +4439,9 @@
       "dateien": [
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/EStG/Verlustausgleich.lean",
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
     },
@@ -4463,7 +4475,9 @@
       "nummer": "97",
       "dokumentnummer": "NOR40254919",
       "dateien": [
-        "AustrianLawLean/EStG/Kapitalertraege.lean"
+        "AustrianLawLean/EStG/Kapitalertraege.lean",
+        "AustrianLawLean/EStG/Verlustausgleich.lean",
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 zitiert"
     },
@@ -6221,9 +6235,11 @@
       "nummer": "124b",
       "dokumentnummer": "NOR40280839",
       "dateien": [
+        "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
       "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude)"
@@ -12796,6 +12812,7 @@
       "nummer": "31",
       "dokumentnummer": "NOR40137548",
       "dateien": [
+        "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
       ]
@@ -18201,6 +18218,17 @@
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
       ]
+    },
+    {
+      "kurz": "InvFG 2011",
+      "gesetzesnummer": "20007389",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40263477",
+      "dateien": [
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean",
+        "AustrianLawLean/Faelle/Wertpapierdepot.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -21401,6 +21429,31 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VOG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Wertpapiere.lean",
+        "AustrianLawLean/EStG/Wegzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §124b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Altbestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "InvFG 2011 §186",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/InvFG/Ausschuettungsgleich.lean"
       ]
     }
   ],
