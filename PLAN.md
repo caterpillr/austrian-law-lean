@@ -576,6 +576,42 @@ Reviews gesammelt später).
 - ~~**AP 76 — Verbrechensopfer (VOG):**~~ Erledigt (`Faelle/Konzertueberfall.lean`, `Fragen/Verbrechensopfer.lean`, `VOG/Anspruch.lean`, `VOG/Antrag.lean`, `VOG/Ausschluss.lean`, `VOG/Leistungen.lean`). Offen: Beweismaß und Verfahren (§ 9), Höhe der übrigen Leistungen (§§ 3 bis 7, Verdienstentgang, Pflegezulage, Zusatzleistung), Krisenintervention (§§ 4 Abs 5, 4a), Minderung nach § 8 Abs 5, Menschenhandel (§ 1 Abs 7 Satz 2), Hilfsmittel (§ 1 Abs 8), Einbruchsdiebstahl (§ 1 Abs 9), Handlungen vor dem 1. April 2013 (§ 16), Rückersatz (§ 11); Lesart zu § 10 Abs 1 Satz 2 (Pauschale, Krisenintervention und Bestattungskosten bei verspätetem Antrag); § 85 StGB (schwere Dauerfolgen) im StGB-Modul nicht vorhanden (hier Parameter). *Ursprünglicher Plan:* Anspruchsberechtigte, Leistungen (Pauschalentschädigung für
   Schmerzengeld), Fristen. Anschluss: `StPO/` (Opferrechte), `ABGB/Schadenersatz`. *Lieferung:* Fall 6.13.
 
+### Ring 9 — Haftung, Sozialversicherung und Mitbestimmung (seit 5. 12. 2026)
+
+Fortsetzung der Breite (Harald, 5. 12. 2026), Ablauf wie Ring 7 und 8 (Sonnet seriell, Reviews
+gesammelt später). Paragraphen sind Kandidaten aus dem Gedächtnis; maßgeblich ist das RIS.
+
+- **AP 77 — Zahlungsdienste und Phishing (ZaDiG 2018):** Nicht autorisierte Zahlungen, Erstattung,
+  Haftung des Zahlers (Selbstbehalt, grobe Fahrlässigkeit, Betrug), starke Kundenauthentifizierung,
+  Anzeigefrist. Anschluss: `VZKG/`, `KSchG/`, `StGB/` (Betrug). *Lieferung:* Fall 4.11.
+- **AP 78 — Produkthaftung (PHG):** Hersteller, Importeur, Händler als Haftende, Fehlerbegriff,
+  Selbstbehalt bei Sachschäden, Haftungsausschlüsse, Verjährung. Anschluss: `ABGB/Schadenersatz`,
+  `KSchG/`. *Lieferung:* Fall 4.12.
+- **AP 79 — Amtshaftung (AHG):** Haftung des Rechtsträgers für Organe, Verschulden, Rettungspflicht
+  (Rechtsmittel), Aufforderungsverfahren, Verjährung, Regress. Anschluss: `ABGB/Schadenersatz`,
+  `SPG/`, `VwGVG/`. *Lieferung:* Fall 7.11.
+- **AP 80 — Maut und Vignette (BStMG 2002):** Mautpflicht, Vignette und digitale Vignette,
+  Streckenmaut, Ersatzmaut, Verwaltungsstrafen. Anschluss: `VStG/`, `KFG/`, `StVO/`.
+  *Lieferung:* Fall 6.14.
+- **AP 81 — Krankenversicherung (ASVG, Leistungen):** Krankengeld (Höhe, Dauer, Ruhen bei
+  Entgeltfortzahlung), Kostenerstattung bei Wahlärzten, Rezeptgebühr als Parameter. Anschluss:
+  `ASVG/`, `EFZG/`, `AngG/`. *Lieferung:* Fall 2.16.
+- **AP 82 — Unfallversicherung (ASVG, Arbeits- und Wegunfall):** Arbeitsunfall und Wegunfall
+  (§§ 175, 176), Berufskrankheit, Versehrtenrente ab Minderung der Erwerbsfähigkeit, Dienstgeberhaftungs-
+  privileg (§ 333). Anschluss: `ASVG/`, `ASchG/`, `ABGB/Schadenersatz`. *Lieferung:* Fall 2.17.
+- **AP 83 — Adoption (ABGB §§ 191 ff):** Voraussetzungen (Alter, Altersabstand), Zustimmungen und
+  Anhörungen, Wirkungen (Name, Unterhalt, Erbrecht), Widerruf und Aufhebung. Anschluss:
+  `ABGB/Obsorge`, `ABGB/Name`, `ABGB/Erbrecht`, `AussStrG/`. *Lieferung:* Fall 1.12.
+- **AP 84 — Fund und Verjährung (ABGB):** Fund (§§ 388 ff: Anzeige, Finderlohn, Eigentumserwerb),
+  Verjährung (§§ 1478 ff: lange und kurze Fristen, Beginn, Hemmung und Unterbrechung). Anschluss:
+  `ABGB/Eigentum`, `ABGB/Schadenersatz`, `ZPO/`. *Lieferung:* Fall 4.13.
+- **AP 85 — Volksbegehren und direkte Demokratie (VoBG 2018, Art 41 ff B-VG):** Unterstützung,
+  Eintragung, 100 000 Stimmen, Behandlung im Nationalrat, Volksabstimmung und Volksbefragung.
+  Anschluss: `NRWO/`, `BVG/`. *Lieferung:* Fall 7.12.
+- **AP 86 — Denkmalschutz (DMSG):** Unterschutzstellung (öffentliches Interesse), Veränderungs- und
+  Zerstörungsverbot, Bewilligung, Fundmeldung bei Bodenfunden, Strafen. Anschluss: Bauordnungen,
+  `ABGB/Eigentum`, AP 84 (Fund). *Lieferung:* Fall 3.9.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
