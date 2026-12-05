@@ -47,8 +47,9 @@ EStG (Immobilienertragsteuer, Wertpapiere, Altbestand, Krypto, Kapitalertrag), v
   von einem Fremden (`erbe_billiger_als_kauf`).
 * **Halten (`halten_pro_jahr`):** Das Einfamilienhaus kostet 216,10 Euro Grundsteuer im Jahr (Hebesatz
   500 Prozent) und keine Bodenwertabgabe; das unbebaute Baugrundstück 161,75 Euro Grundsteuer
-  **und** 180 Euro Bodenwertabgabe (1 Prozent vom Einheitswert 18 000 Euro, weil über 14 600 Euro,
-  im Modell in der Lesart „ganzer Einheitswert“). Eine Vermögensteuer berechnet das Modell nicht
+  **und** 34 Euro Bodenwertabgabe (1 Prozent von 3 400 Euro, dem Teil des Einheitswerts von 18 000 Euro
+  über 14 600 Euro; Lesart „soweit dieser 14 600 Euro übersteigt“, bei der Gegenlesart „ganzer
+  Einheitswert“ wären es 180 Euro). Eine Vermögensteuer berechnet das Modell nicht
   (`keine_vermoegensteuer_im_modell`): im RIS ist kein Vermögensteuergesetz zu finden, die Aufhebung ist
   hier nicht belegt, sondern offen.
 * **Verkauf nach Erbe (`verkauf_nach_erbe`):** Immobilienertragsteuer 30 Prozent des Gewinns von
@@ -157,17 +158,17 @@ theorem erbe_billiger_als_kauf : summeBekannt erbeBaugrund < summeBekannt kaufBa
   decide
 
 /-- Teil 3: Halten pro Jahr (Hebesatz 500 Prozent): Einfamilienhaus 216,10 Euro Grundsteuer, keine
-    Bodenwertabgabe; Baugrundstück 161,75 Euro Grundsteuer und 180 Euro Bodenwertabgabe. Das unbebaute
-    Baugrundstück kostet im Jahr mit 341,75 Euro mehr als doppelt so viel wie dasselbe Grundstück
-    bebaut (161,75 Euro; in Cent 34 175 gegen 16 175, gleiche Art und gleicher Einheitswert). -/
+    Bodenwertabgabe; Baugrundstück 161,75 Euro Grundsteuer und 34 Euro Bodenwertabgabe. Das unbebaute
+    Baugrundstück kostet im Jahr mit 195,75 Euro mehr als dasselbe Grundstück bebaut (161,75 Euro; in
+    Cent 19 575 gegen 16 175, gleiche Art und gleicher Einheitswert); die Gegenlesart ergäbe 341,75 Euro. -/
 theorem halten_pro_jahr :
     betragVon .grundsteuer (haltenJahr haus 500) = some (some 21610) ∧
     betragVon .bodenwertabgabe (haltenJahr haus 500) = some (some 0) ∧
     betragVon .grundsteuer (haltenJahr baugrund 500) = some (some 16175) ∧
-    betragVon .bodenwertabgabe (haltenJahr baugrund 500) = some (some 18000) ∧
-    summeBekannt (haltenJahr baugrund 500) = 34175 ∧
+    betragVon .bodenwertabgabe (haltenJahr baugrund 500) = some (some 3400) ∧
+    summeBekannt (haltenJahr baugrund 500) = 19575 ∧
     summeBekannt (haltenJahr { baugrund with unbebaut := false } 500) = 16175 ∧
-    16175 * 2 < 34175 := by
+    16175 < 19575 ∧ BWAG.Abgabe.betragGanz 1800000 = 18000 := by
   decide
 
 /-- Die Vermögensteuer berechnet das Modell nicht: `none` heißt offen, nicht null. -/
@@ -269,8 +270,8 @@ def alle : List Posten :=
   depotVerkaufen .koerperschaftsanteil ⟨2019, 6, 1⟩ ⟨2026, 11, 20⟩ false 1500000 1000000 ++
   kryptoVerkaufen 2022 6 52 900000 500000 ++ stiftungGeld { vermoegenCent := 100000000 }
 
-/-- Gesamtüberblick: Die Summe aller Posten ist vollständig berechnet und beträgt in Cent `11405185`. -/
-theorem gesamt : vollstaendig alle = true ∧ summeBekannt alle = 11405185 := by
+/-- Gesamtüberblick: Die Summe aller Posten ist vollständig berechnet und beträgt in Cent `11390585`. -/
+theorem gesamt : vollstaendig alle = true ∧ summeBekannt alle = 11390585 := by
   decide
 
 end AustrianLawLean.Faelle.Vermoegensbelastung

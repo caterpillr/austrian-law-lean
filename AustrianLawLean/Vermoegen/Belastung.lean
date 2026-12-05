@@ -50,13 +50,18 @@ G23/07 in `ErbStG/Rest`).
   steht in der Liste die Erbschaftssteuer mit `some 0` (nach `ErbStG/Rest`, Steuerschuld nach dem 31. Juli
   2008), daneben Grunderwerbsteuer (Stufentarif vom Grundstückswert) und Eintragungsgebühr (1,1 Prozent).
 * **Unbebaut kostet jährlich mehr (`unbebaut_kostet_mehr`):** Bei gleichem Einheitswert ist die
-  Bodenwertabgabe des unbebauten Grundstücks (ohne Befreiung, über 14 600 Euro Einheitswert) positiv, die
+  Bodenwertabgabe des unbebauten Grundstücks (ohne Befreiung, Einheitswert mindestens 14 601 Euro, also
+  mindestens ein Euro über der Grenze, Lesart „nur der Überschuss“ nach `BWAG/Abgabe`) positiv, die
   des bebauten null; die Grundsteuer-Zeile ist in beiden Fällen dieselbe (im Modell hängt sie nicht vom
   Merkmal `unbebaut` ab, nur von Art, Einheitswert und Hebesatz).
 * **Stiftung nie billiger als Kind (`stiftung_haus_nie_billiger_als_kind`):** Dasselbe Haus unentgeltlich
   an die Stiftung statt an die Tochter kostet nie weniger Grunderwerbsteuer und nie weniger Eintragungsgebühr.
-* **Verkauf höchstens 30 Prozent (`verkauf_hoechstens_30_prozent`):** Die Immobilienertragsteuer ist im
-  Neuvermögen nie höher als 30 Prozent des Erlöses.
+* **Verkauf höchstens 30 Prozent (`verkauf_hoechstens_30_prozent`):** Die Immobilienertragsteuer ist bei
+  Ermittlung nach den tatsächlichen Anschaffungskosten (nicht bei pauschaler Ermittlung) und mit
+  Absetzungen bis zu den Anschaffungs- und Herstellungskosten nie höher als 30 Prozent des Erlöses.
+* **Erbe wie Schenkung (`erbe_wie_schenkung`):** Der Erbanfall gilt als unentgeltlich (§ 7 Abs 1 Z 1
+  lit b GrEStG, Gegenleistung 0); Grunderwerbsteuer und Eintragungsgebühr sind bei gleichem Verhältnis
+  dieselben wie bei der Schenkung.
 * **Ehrliche Lücken (`vollstaendig_iff`):** Ein Posten ist `none`, wenn das Modul den Betrag nicht
   berechnet (Grundsteuer unter 15 Cent Messbetrag, Altbestand mit alter Spekulationsfrist,
   betriebliche Grundstücksveräußerung, Tarifbesteuerung). Eine Summe ist nur vollständig, wenn kein Posten
@@ -68,8 +73,14 @@ G23/07 in `ErbStG/Rest`).
 **Annahmen:** Alle Eingaben (Werte, Hebesatz, Kaufpreis, Anschaffungskosten) sind Cent und Parameter; der
 Gemeine Wert, der Grundstückswert (§ 6 Abs 4 GrEStG) und der Einheitswert werden nicht berechnet.
 Eintragungsgebühr beim Erwerb von Todes wegen folgt `GGG/Eintragungsgebuehr` mit dem Verhältnis des
-Erwerbers zum Verstorbenen (§ 26a Abs 1 spricht von „Übertragung“; die Anwendung auf Erbfälle ist nicht
-neu geprüft). Die Anschaffungskosten beim Verkauf nach einem Erbe sind eine Eingabe.
+Erwerbers zum Verstorbenen (Review 5. 12. 2026: § 26a Abs 1 spricht von „Erwerbsvorgängen“ und
+„Übertragung einer Liegenschaft“, beschränkt sie anders als § 7 Abs 1 Z 1 lit c GrEStG nicht auf Erwerbe
+„unter Lebenden“ und stellt auf das Verhältnis zwischen dem eingetragenen Vorberechtigten und dem
+Erwerber ab; § 4 Abs 2 Z 2 GrEStG wendet den Personenkreis des § 26a Abs 1 Z 1 GGG ausdrücklich auf den
+Erbanfall an. Die Anwendung auf Erbfälle ist daher vom Wortlaut getragen; Rechtsprechung dazu fand sich
+nicht. Offen bleibt, ob der überlebende Ehegatte beim Erbfall noch „während aufrechter Ehe“ erwirbt;
+das Modell lässt das den Parameter `ehegatte` entscheiden). Der Erbanfall gilt nach § 7 Abs 1 Z 1 lit b
+GrEStG als unentgeltlich; das Modell bildet das über die Gegenleistung 0 ab. Die Anschaffungskosten beim Verkauf nach einem Erbe sind eine Eingabe.
 
 ## Nicht modelliert
 
@@ -82,6 +93,10 @@ neu geprüft). Die Anschaffungskosten beim Verkauf nach einem Erbe sind eine Ein
   Vermögen und Anteile ab Betragsgrenzen): keine Abgabe, nur Pflicht, hier nicht als Posten geführt.
 * Umsatzsteuer auf Bauland, Normverbrauchsabgabe und andere Verkehrsteuern; Landesabgaben und
   Gemeindeabgaben außer der Grundsteuer (Leerstandsabgaben, Aufschließungsabgaben, Baulandmobilisierung).
+* Land- und forstwirtschaftliche Grundstücke (Einheitswert als Bemessung, 2 Prozent, § 4 Abs 2 und
+  § 7 Abs 1 Z 2 lit d GrEStG), Betriebsübergabe (§ 3 Abs 1 Z 2 GrEStG), Ehegattenbefreiung (§ 3 Abs 1
+  Z 7 GrEStG, nur Erwerbe unter Lebenden), Übernahme von Schulden beim Erbe oder bei der Schenkung
+  (Gegenleistung ist hier 0).
 * Hebesatz je Gemeinde (Parameter), Stiftungseingangssteuer-Äquivalent bei Teilentgelt (`PSG/Grunderwerb`
   rechnet es, hier nur über `steuerStiftung`).
 
@@ -164,7 +179,9 @@ def gegenleistung : Erwerbsart → Nat
   | .schenkung => 0
   | .erbschaft _ => 0
 
-/-- Der Grunderwerb (§ 7 GrEStG) für `GrEStG/Steuer`. -/
+/-- Der Grunderwerb (§ 7 GrEStG) für `GrEStG/Steuer`. Erbschaft und Schenkung haben Gegenleistung 0
+    (Erbanfall: unentgeltlich nach § 7 Abs 1 Z 1 lit b; Schenkung: höchstens 30 Prozent Gegenleistung,
+    lit a). -/
 def erwerb (g : Grundstueck) (a : Erwerbsart) (v : GGG.Eintragungsgebuehr.Verhaeltnis)
     (vorerwerbe : Nat) : GrEStG.Steuer.Erwerb :=
   { gegenleistung := gegenleistung a, grundstueckswert := g.grundstueckswertCent, verhaeltnis := v,
@@ -354,11 +371,11 @@ theorem familie_nie_mehr_eintragung (wert ew : Nat) :
   simp
   omega
 
-/-- Befund (§ 1 BWAG): Bei gleichem Einheitswert über 14 600 Euro und ohne Befreiungen ist die
+/-- Befund (§ 1 BWAG): Bei gleichem Einheitswert von mindestens 14 601 Euro und ohne Befreiungen ist die
     Bodenwertabgabe des unbebauten Grundstücks positiv und die des bebauten null; die Zeile der
     Grundsteuer ist dieselbe. -/
-theorem unbebaut_kostet_mehr (g : Grundstueck) (hs : Nat) (h : BWAG.Abgabe.grenze < g.einheitswertCent)
-    (hg : 100 ≤ g.einheitswertCent) (hb : g.befreitVonGrundsteuer = false)
+theorem unbebaut_kostet_mehr (g : Grundstueck) (hs : Nat)
+    (h : BWAG.Abgabe.grenze + 100 ≤ g.einheitswertCent) (hb : g.befreitVonGrundsteuer = false)
     (hbw : g.bwagBefreiung = none) :
     betragVon .bodenwertabgabe (haltenJahr { g with unbebaut := false } hs) = some (some 0) ∧
     (∃ c, 0 < c ∧ betragVon .bodenwertabgabe (haltenJahr { g with unbebaut := true } hs) =
@@ -366,10 +383,10 @@ theorem unbebaut_kostet_mehr (g : Grundstueck) (hs : Nat) (h : BWAG.Abgabe.grenz
     betragVon .grundsteuer (haltenJahr { g with unbebaut := true } hs) =
       betragVon .grundsteuer (haltenJahr { g with unbebaut := false } hs) := by
   have hn : ¬ g.einheitswertCent ≤ BWAG.Abgabe.grenze := by omega
-  refine ⟨?_, ⟨g.einheitswertCent / 100, by omega, ?_⟩, ?_⟩
+  refine ⟨?_, ⟨(g.einheitswertCent - BWAG.Abgabe.grenze) / 100, by omega, ?_⟩, ?_⟩
   · simp [betragVon, haltenJahr, BWAG.Abgabe.betrag, BWAG.Abgabe.beurteile]
   · simp [betragVon, haltenJahr, BWAG.Abgabe.betrag, BWAG.Abgabe.beurteile, hb, hbw, hn,
-      BWAG.Abgabe.betragGanz]
+      BWAG.Abgabe.betragNurUeberschuss]
   · simp [betragVon, haltenJahr]
 
 /-- Befund (§ 7 Abs 1 GrEStG, § 26a GGG): Dasselbe Haus unentgeltlich an die Stiftung statt an die Tochter
@@ -390,8 +407,17 @@ theorem stiftung_haus_nie_billiger_als_kind (g : Grundstueck) (v : Nat) :
     have := familie_nie_mehr_eintragung g.verkehrswertCent (3 * g.einheitswertCent)
     simpa [GGG.Eintragungsgebuehr.beguenstigt] using this
 
-/-- Befund (§ 30a Abs 1 EStG): Die Immobilienertragsteuer eines Verkaufs im Neuvermögen ist nie höher
-    als 30 Prozent des Erlöses. -/
+/-- Befund (§ 7 Abs 1 Z 1 lit b GrEStG, § 26a GGG): Erbe und Schenkung desselben Grundstücks an
+    dieselbe Person kosten gleich viel Grunderwerbsteuer und Eintragungsgebühr. Das stützt die Anwendung
+    der Begünstigung des § 26a GGG auch auf den Erbfall (siehe Annahmen). -/
+theorem erbe_wie_schenkung (g : Grundstueck) (t : Datum) (v : GGG.Eintragungsgebuehr.Verhaeltnis)
+    (vor : Nat) :
+    GrEStG.Steuer.steuer (erwerb g (.erbschaft t) v vor) = GrEStG.Steuer.steuer (erwerb g .schenkung v vor) ∧
+    eintragungEigentum g (.erbschaft t) v = eintragungEigentum g .schenkung v := by
+  constructor <;> rfl
+
+/-- Befund (§ 30a Abs 1 EStG): Die Immobilienertragsteuer eines Verkaufs bei Ermittlung nach den
+    tatsächlichen Anschaffungskosten ist nie höher als 30 Prozent des Erlöses. -/
 theorem verkauf_hoechstens_30_prozent (v : EStG.Immobilienertragsteuer.Veraeusserung)
     (h : v.ermittlung = .tatsaechlich) (hab : v.absetzungen ≤ v.anschaffungskosten + v.herstellung)
     (s : Nat) (hs : immoPosten (EStG.Immobilienertragsteuer.beurteile v) = some s) :

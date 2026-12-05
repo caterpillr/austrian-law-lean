@@ -328,9 +328,10 @@ def nachtrag (frueher spaeter : Nat) : Nat := spaeter - frueher
 
 /-! ## Sätze -/
 
-/-- Befund (Fassungsvergleich): Was nach der Fassung bis 30. Juni 2025 (95 Prozent) schon ein
-    Vorgang war, ist es auch nach der geltenden (75 Prozent) – nicht umgekehrt –; 80 Prozent sind erst
-    seit 1. Juli 2025 ein Vorgang. -/
+/-- Befund (Fassungsvergleich, nur die Schwelle): Wer nach der Fassung bis 30. Juni 2025 mindestens
+    95 Prozent erreicht, erreicht auch die geltende Schwelle von 75 Prozent, nicht umgekehrt; 80
+    Prozent genügen erst seit 1. Juli 2025. Nicht bewiesen ist, dass jeder frühere Vorgang auch heute
+    einer wäre (andere Gruppenbegriffe, Fristen von fünf statt sieben Jahren). -/
 theorem schwelle_gesenkt :
     (∀ a : Nat, schwelleVor2025 ≤ a → schwelle ≤ a) ∧
     erreicht 0 800 = true ∧ decide (schwelleVor2025 ≤ 800) = false := by

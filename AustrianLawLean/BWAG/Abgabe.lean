@@ -48,19 +48,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt wurde `ris.py judikatur` beim VwGH zu „Bodenwertabgabegesetz“, „BWAbgG“ und „BWAG“ (auch
 mit § 4): jeweils 0 Treffer. Es gibt im RIS keinen VwGH-Rechtssatz zum BWAG; die Lesart zu § 4 Abs 2
-unten ist deshalb ohne Rechtsprechung und als Lesart gekennzeichnet.
+unten ist deshalb ohne Rechtsprechung und als Lesart gekennzeichnet (Review 5. 12. 2026: Modelllesart
+auf „nur der Überschuss“ umgestellt, siehe `reviews/2026-12-05-ap89.md`).
 
 ## Befunde
 
 * **Unter 14 600 Euro nichts (`unter_grenze_befreit`):** Bei einem Einheitswert bis einschließlich
   14 600 Euro (1 460 000 Cent) entfällt die Abgabe (§ 3 Abs 2 Z 1).
-* **Ein Prozent vom ganzen Einheitswert (Lesart, `betrag_ueber_grenze`):** § 4 Abs 2 sagt „1 vH des
-  maßgebenden Einheitswertes, soweit dieser 14 600 Euro übersteigt“. Weil nach § 3 Abs 2 Z 1 bis
-  einschließlich 14 600 Euro die Entrichtung ganz entfällt (und nicht nur ein Freibetrag abgezogen wird),
-  liest das Modell: Ab 14 600 Euro und einem Cent gilt 1 Prozent des **gesamten** Einheitswerts. Die
-  andere Lesart (1 Prozent nur des übersteigenden Teils, also ein Freibetrag) ist als
-  `betragNurUeberschuss` mitgeführt; sie ist nie höher (`ueberschuss_nie_mehr`). Mangels Rechtsprechung
-  ist das eine Zweifelsfrage.
+* **Ein Prozent nur vom Überschuss (Lesart, `betrag_ueber_grenze`):** § 4 Abs 2 sagt „1 vH des
+  maßgebenden Einheitswertes, soweit dieser 14 600 Euro übersteigt“. „Soweit“ begrenzt die Bemessung auf
+  den Teil über 14 600 Euro: Das Modell liest einen Freibetrag, also 1 Prozent von Einheitswert minus
+  14 600 Euro. § 3 Abs 2 Z 1 (bis einschließlich 14 600 Euro entfällt die Entrichtung) steht dazu nicht im
+  Widerspruch, er stellt nur klar, dass unterhalb der Grenze nichts anfällt. Die andere Lesart (1 Prozent des
+  **gesamten** Einheitswerts ab 14 600 Euro und einem Cent, dann wäre § 4 Abs 2 „soweit“ gleich „wenn“) ist
+  als `betragGanz` mitgeführt; sie ist nie niedriger (`ueberschuss_nie_mehr`). Mangels Rechtsprechung ist
+  das eine Zweifelsfrage (Issue-Kandidat im Review).
 * **Befreit, wo keine Grundsteuer anfällt (`ohne_grundsteuer_befreit`):** Wer keine Grundsteuer
   schuldet, schuldet auch keine Bodenwertabgabe (§ 3 Abs 1).
 * **Nur unbebaut (`bebaut_kein_gegenstand`):** Ein bebautes Grundstück ist kein Abgabegegenstand.
@@ -147,11 +149,12 @@ inductive Ergebnis where
   | abgabe (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 in der Lesart des Modells: 1 vH des gesamten Einheitswertes (Cent, abgerundet; das
-    Gesetz regelt die Rundung nicht). -/
+/-- § 4 Abs 2 in der Gegenlesart: 1 vH des gesamten Einheitswertes (Cent, abgerundet; das Gesetz regelt
+    die Rundung nicht). Das Modell verwendet sie nicht (siehe `betragNurUeberschuss`). -/
 def betragGanz (ew : Nat) : Nat := ew / 100
 
-/-- § 4 Abs 2 in der anderen Lesart: 1 vH nur des Teils des Einheitswertes über 14 600 Euro. -/
+/-- § 4 Abs 2 in der Lesart des Modells („soweit dieser 14 600 Euro übersteigt“): 1 vH nur des Teils des
+    Einheitswertes über 14 600 Euro (Cent, abgerundet; das Gesetz regelt die Rundung nicht). -/
 def betragNurUeberschuss (ew : Nat) : Nat := (ew - grenze) / 100
 
 /-- §§ 1 bis 4: Die Bodenwertabgabe eines Kalenderjahres. Reihenfolge der Prüfung: Gegenstand (§ 1),
@@ -164,7 +167,7 @@ def beurteile (g : Grundstueck) : Ergebnis :=
     | some b => .entfaellt (.befreiung b)
     | none =>
       if g.einheitswertCent ≤ grenze then .entfaellt .untereGrenze
-      else .abgabe (betragGanz g.einheitswertCent)
+      else .abgabe (betragNurUeberschuss g.einheitswertCent)
 
 /-- Der zu zahlende Betrag in Cent (0, wenn nichts zu entrichten ist). -/
 def betrag (g : Grundstueck) : Nat :=
@@ -187,12 +190,12 @@ theorem unter_grenze_befreit (ew : Nat) (h : ew ≤ grenze) :
     beurteile { unbebaut := true, einheitswertCent := ew } = .entfaellt .untereGrenze := by
   simp [beurteile, h]
 
-/-- Befund (§ 4 Abs 2, Lesart): Über der Grenze, unbebaut und ohne Befreiung: 1 Prozent des ganzen
-    Einheitswerts. -/
+/-- Befund (§ 4 Abs 2, Lesart): Über der Grenze, unbebaut und ohne Befreiung: 1 Prozent des
+    Einheitswerts, soweit er 14 600 Euro übersteigt. -/
 theorem betrag_ueber_grenze (ew : Nat) (h : grenze < ew) :
-    beurteile { unbebaut := true, einheitswertCent := ew } = .abgabe (ew / 100) := by
+    beurteile { unbebaut := true, einheitswertCent := ew } = .abgabe ((ew - grenze) / 100) := by
   have : ¬ ew ≤ grenze := by omega
-  simp [beurteile, this, betragGanz]
+  simp [beurteile, this, betragNurUeberschuss]
 
 /-- Befund (§ 3 Abs 1): Ohne Grundsteuer keine Bodenwertabgabe, gleichgültig wie hoch der
     Einheitswert ist. -/
@@ -212,10 +215,10 @@ theorem betrag_monoton (a b : Nat) (h : a ≤ b) :
     betrag { unbebaut := true, einheitswertCent := a } ≤
       betrag { unbebaut := true, einheitswertCent := b } := by
   unfold betrag beurteile
-  by_cases ha : a ≤ grenze <;> by_cases hb : b ≤ grenze <;> simp [ha, hb, betragGanz] <;> omega
+  by_cases ha : a ≤ grenze <;> by_cases hb : b ≤ grenze <;> simp [ha, hb, betragNurUeberschuss] <;> omega
 
-/-- Befund (zwei Lesarten): Die Lesart „nur der Überschuss“ ist nie höher als die Lesart „ganzer
-    Einheitswert“. -/
+/-- Befund (zwei Lesarten): Die Lesart des Modells („nur der Überschuss“) ist nie höher als die
+    Gegenlesart „ganzer Einheitswert“. -/
 theorem ueberschuss_nie_mehr (ew : Nat) : betragNurUeberschuss ew ≤ betragGanz ew := by
   simp only [betragNurUeberschuss, betragGanz]
   omega
@@ -232,18 +235,18 @@ theorem bebauung_hebt_auf (e s a : Bool) :
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Ein Baugrundstück, unbebaut, Einheitswert 40 000 Euro, keine Befreiung: 400 Euro im Jahr. Bei
-    14 600 Euro (genau die Grenze) nichts, bei 14 601 Euro 146,01 Euro (ganzer Einheitswert), bei Bauverbot
-    nichts, bei Bebauung nichts; die andere Lesart ergäbe 254 Euro. -/
+/-- Ein Baugrundstück, unbebaut, Einheitswert 40 000 Euro, keine Befreiung: 254 Euro im Jahr (1 Prozent
+    von 25 400 Euro). Bei 14 600 Euro (genau die Grenze) nichts, bei 14 601 Euro 1 Cent (1 Prozent von einem
+    Euro), bei Bauverbot nichts, bei Bebauung nichts; die Gegenlesart (ganzer Einheitswert) ergäbe 400 Euro. -/
 theorem baugrund_beispiele :
     let g : Grundstueck := { unbebaut := true, einheitswertCent := 4000000 }
-    beurteile g = .abgabe 40000 ∧ betrag g = 40000 ∧
+    beurteile g = .abgabe 25400 ∧ betrag g = 25400 ∧
     beurteile { g with einheitswertCent := 1460000 } = .entfaellt .untereGrenze ∧
-    beurteile { g with einheitswertCent := 1460100 } = .abgabe 14601 ∧
+    beurteile { g with einheitswertCent := 1460100 } = .abgabe 1 ∧
     beurteile { g with befreiungsgrund := some .bauverbot } = .entfaellt (.befreiung .bauverbot) ∧
     beurteile { g with unbebaut := false } = .entfaellt .keinGegenstand ∧
     beurteile { g with ohneGrundsteuer := true } = .entfaellt .ohneGrundsteuer ∧
-    betragNurUeberschuss 4000000 = 25400 ∧
+    betragGanz 4000000 = 40000 ∧
     aufzuhebendeJahre true true true = 5 ∧ aufzuhebendeJahre true false true = 0 := by
   decide
 

@@ -68,7 +68,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   25 vH. Ein Mangel erhöht den Satz auf mehr als das Siebenfache (`erhoeht_siebenfach`: 25 : 3,5 ist 50 : 7).
   Der Satz hängt am Zeitpunkt, in dem die Steuerschuld entsteht: § 2 Abs 1 in der Fassung des
   BGBl. I Nr. 25/2025 gilt ab 1. 1. 2026 für Steuerschulden nach dem 31. 12. 2025 (§ 5 Z 10). Die
-  Fassung davor ist nicht abgefragt (der VwGH nannte für die Fassung von 2009 den Satz 2,5 vH).
+  Fassung davor (RIS-Fassung vom 31. 12. 2025) nennt 2,5 vH; das Modell rechnet sie nicht.
 * **Grundstücke nie (`grundstueck_keine_stiftungseingangssteuer`):** Zuwendungen von Grundstücken sind
   steuerfrei (§ 1 Abs 6 Z 5); dafür fällt Grunderwerbsteuer mit dem Stiftungseingangssteueräquivalent an
   (`PSG/Grunderwerb`). Die Zuwendung eines Grundstücks und von Bargeld an dieselbe Stiftung läuft also

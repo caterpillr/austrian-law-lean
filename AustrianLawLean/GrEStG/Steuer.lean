@@ -93,7 +93,7 @@ Betriebsübergabe (§ 3 Abs 1 Z 2 mit Freibetrag 900 000 Euro), Umgründungen un
 (§ 1 Abs 2 und 3, § 4 Abs 4, § 7 Abs 1 Z 2 lit b und c), Stiftungen (§ 7 Abs 2), Tausch (§ 4 Abs 5),
 die übrigen Befreiungen des § 3, die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
 (§ 6), Steuerschuld und Steuerschuldner (§§ 8, 9), Selbstberechnung und Fälligkeit, nicht zu
-ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d). Bei der Zusammenrechnung: welche Erwerbe in den
+ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d), der Erbanfall als unentgeltlicher Erwerb (§ 7 Abs 1 Z 1 lit b; hier über Gegenleistung 0, siehe `Vermoegen/Belastung`). Bei der Zusammenrechnung: welche Erwerbe in den
 Parameter `vorerwerbe` gehören (Fünfjahresfrist ab Entstehen der Steuerschuld, früherer Wert, nur der
 nach lit a besteuerte Teil eines teilentgeltlichen Vorerwerbs), die vom Steuerschuldner bekannt
 zu gebende Reihenfolge gleichzeitiger Erwerbe und das Zusammentreffen vertikaler und horizontaler

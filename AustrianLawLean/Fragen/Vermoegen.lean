@@ -55,17 +55,18 @@ theorem frage_erbe :
 open Vermoegen.Belastung in
 /-- **Frage:** Kostet mich ein unbebautes Baugrundstück mit Einheitswert 18 000 Euro im Jahr mehr als
     dasselbe Grundstück mit Haus (Hebesatz 500 Prozent)?
-    **Antwort:** Ja, die Bodenwertabgabe von 180 Euro (1 Prozent vom Einheitswert, weil er über 14 600 Euro
-    liegt) kommt zur Grundsteuer von 161,75 Euro dazu; mit Haus entfällt sie. Die Auslegung von § 4 Abs 2
-    BWAG („soweit dieser 14 600 Euro übersteigt“) ist zweifelhaft: 1 Prozent des ganzen Einheitswerts
-    (Modell) oder nur des Überschusses (nur 34 Euro). -/
+    **Antwort:** Ja, die Bodenwertabgabe von 34 Euro (1 Prozent des Teils des Einheitswerts über 14 600
+    Euro, also von 3 400 Euro) kommt zur Grundsteuer von 161,75 Euro dazu; mit Haus entfällt sie. Die
+    Auslegung von § 4 Abs 2 BWAG („soweit dieser 14 600 Euro übersteigt“) ist ohne Rechtsprechung: Das
+    Modell liest nur den Überschuss; nähme man 1 Prozent des ganzen Einheitswerts, wären es 180 Euro
+    (Gegenlesart). -/
 theorem frage_unbebaut_jaehrlich :
     let g : Grundstueck :=
       { verkehrswertCent := 15000000, grundstueckswertCent := 12000000, einheitswertCent := 1800000,
         art := .uebrige, unbebaut := true }
-    summeBekannt (haltenJahr g 500) = 34175 ∧
+    summeBekannt (haltenJahr g 500) = 19575 ∧
     summeBekannt (haltenJahr { g with unbebaut := false } 500) = 16175 ∧
-    BWAG.Abgabe.betragNurUeberschuss 1800000 = 3400 := by
+    BWAG.Abgabe.betragGanz 1800000 = 18000 := by
   decide
 
 open Vermoegen.Belastung in
