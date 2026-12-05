@@ -5382,10 +5382,12 @@
         "AustrianLawLean/EO/Existenzminimum.lean",
         "AustrianLawLean/Faelle/Einbuergerung.lean",
         "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
         "AustrianLawLean/NAG/Voraussetzungen.lean",
-        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+        "AustrianLawLean/StbG/Lebensunterhalt.lean",
+        "AustrianLawLean/UVG/Hoehe.lean"
       ],
-      "notiz": "nur § 293 Abs 1 lit a sublit bb und Abs 2 (Richtsatz) zitiert"
+      "notiz": "zitiert: § 293 Abs 1 lit a sublit bb, Abs 1 lit c (Halbwaisen, für § 6 UVG) und Abs 2 (Richtsatz) samt Anmerkung zum Richtsatz 2026"
     },
     {
       "kurz": "IO",
@@ -14538,6 +14540,178 @@
         "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
       ],
       "notiz": "nur Abs 19 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047133",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40108897",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "Auslandsfall nur als Auslassung zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40108912",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40047135",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40108913",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40108914",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40108915",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Satz 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40108921",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ]
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40047142",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40108924",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40177070",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ],
+      "notiz": "nur Satz 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40108926",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40108927",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40108928",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "UVG",
+      "gesetzesnummer": "10002710",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40013434",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -16934,6 +17108,30 @@
         "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
       ],
       "notiz": "0 Treffer, auch Justiz 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UVG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UVG/Hoehe.lean"
+      ]
     }
   ],
   "abdeckung": [
