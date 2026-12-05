@@ -2259,6 +2259,7 @@
       "dokumentnummer": "NOR40260833",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
@@ -7852,7 +7853,9 @@
       "nummer": "45",
       "dokumentnummer": "NOR12113450",
       "dateien": [
-        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
       ]
     },
     {
@@ -14153,6 +14156,108 @@
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2c",
+      "dokumentnummer": "NOR40177160",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2d",
+      "dokumentnummer": "NOR40177161",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Ausbildungskosten.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2e",
+      "dokumentnummer": "NOR40177163",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean"
+      ],
+      "notiz": "nur zitiert (Mäßigungsrecht), nicht modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40118123",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert, Abs 6 nicht modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12107362",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40062845",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert und modelliert"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40033069",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40177169",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40177170",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -16448,6 +16553,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Verband.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §2d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Ausbildungskosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Betriebsuebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean"
       ]
     }
   ],
