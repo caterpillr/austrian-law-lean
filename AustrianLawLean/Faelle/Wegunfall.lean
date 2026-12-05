@@ -7,8 +7,8 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 
 ## Sachverhalt
 
-Selma Gruber ist Angestellte in einem Linzer Büro, krankenversichert und damit in der
-Unfallversicherung pflichtversichert. Ihre Bemessungsgrundlage für die Unfallversicherung beträgt
+Selma Gruber ist Angestellte in einem Linzer Büro, damit Dienstnehmerin und in der Kranken-, Unfall-
+und Pensionsversicherung pflichtversichert (§ 4 Abs 1 Z 1 ASVG). Ihre Bemessungsgrundlage für die Unfallversicherung beträgt
 36 000 Euro im Jahr (3 600 000 Cent; die Höchstgrenze nach § 178 Abs 2 ASVG liegt darüber). Am
 Montag früh bringt sie ihren vierjährigen Sohn Jonas, für den sie die Aufsichtspflicht hat, mit dem
 Rad zum Kindergarten, einen kleinen Umweg abseits des direkten Wegs, und will von dort ins Büro
@@ -25,7 +25,9 @@ und dabei auch ihre Brille (300 Euro) zerbricht?
 
 * **Kinderweg (`selma_kindergarten`):** Der Weg zum Kindergarten ist als Teil des Wegs zur
   Arbeitsstätte nach § 175 Abs 2 Z 10 ASVG versichert, weil Selma die Aufsichtspflicht für Jonas
-  hat. Der Umweg ist in der Z 10 mitgedacht (der Weg dient dem Bringen des Kindes).
+  hat. Dass der kleine Umweg das nicht beseitigt, ist eine **Lesart**: Z 10 schützt den Weg „mit dem Zweck“,
+  das Kind zu bringen, und der Umweg dient diesem Zweck; im Modell ist die Einordnung (`stueck :=
+  .kinderbringen`) Eingabe; ein Rechtssatz speziell zum Umweg bei Z 10 ist hier nicht belegt.
   Nach RS0085024 ist auch das Abholen vor dem Arbeitsantritt und die Fahrt vom Kindergarten zur
   Wohnung geschützt.
 * **Varianten, in denen der Schutz entfällt (`variante_einkauf`, `variante_nichte`,
@@ -48,6 +50,9 @@ und dabei auch ihre Brille (300 Euro) zerbricht?
   (Monatsrente, Vierzehnmal) ist nicht modelliert.
 * **Krankengeld (Hinweis zu Fall 2.16):** Wie das Krankengeld der Krankenversicherung bei einem
   Arbeitsunfall mit den Leistungen der Unfallversicherung zusammenspielt, ist nicht modelliert.
+  `ASVG/Krankengeld.lean` setzt Arbeitsunfähigkeit „infolge Krankheit“ voraus (§ 138 Abs 1); die
+  Entgeltfortzahlung bei Arbeitsunfall (§ 2 Abs 5 EFZG, § 8 Abs 2a AngG: acht Wochen, nach 15 Jahren
+  zehn, keine halben Wochen) ist in `EFZG/Krankenstand.lean` abgebildet.
 * **Chef grob fahrlässig (`selma_chef_grob`, `selma_chef_vorsatz`):** Verursacht der Dienstgeber
   einen Arbeitsunfall mit Verletzung grob fahrlässig, haftet er nicht auf Schmerzengeld (§ 333
   Abs 1 ASVG, RS0031306); nur bei Vorsatz, dann mit Abzug der Unfallversicherungsleistungen (hier

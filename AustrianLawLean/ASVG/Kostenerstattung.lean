@@ -51,13 +51,21 @@ Abgefragt: OGH (Justiz) zu ASVG § 131 am 5. Dezember 2026 (48 Treffer, zehn gez
 
 ## Befunde
 
-* **80 Prozent des Kassentarifs, nicht des Honorars (`erstattung_unabhaengig_vom_honorar`,
+* **80 Prozent des Kassentarifs, nicht des Honorars (`mehrhonorar_traegt_versicherter`,
   `selbstbehalt_mindestens_20_prozent`):** Die Erstattung hängt nur vom Tarif ab. Der Wahlarzt kann
-  also beliebig mehr verlangen, die Erstattung steigt nicht. Der Versicherte trägt mindestens 20
-  Prozent des Tarifs selbst, wenn das Honorar mindestens den Tarif erreicht (`selbstbehalt_ab_tarif`).
+  also beliebig mehr verlangen, die Erstattung steigt nicht, jeder Euro Mehrhonorar geht voll zu
+  Lasten des Versicherten. Der Versicherte trägt mindestens 20 Prozent des Tarifs selbst, wenn das
+  Honorar mindestens den Tarif erreicht (`selbstbehalt_ab_tarif`).
+* **Ärztliche Hilfe: Höhe durch die Satzung (Abs 1 Satz 2):** Für ärztliche Hilfe ist „abweichend
+  davon“ die Höhe in der Satzung „unter Bedachtnahme auf die in den Honorarordnungen festgelegten
+  Grundvergütungen und Zuschläge festzusetzen“. Die 80 Prozent des Satzes 1 gelten gesetzlich also
+  unmittelbar für Heilmittel und Heilbehelfe; für den Wahlarzt rechnet das Modell mit 80 Prozent als
+  Annahme der Regelhöhe der Satzungen (nicht im Gesetzestext, Satzungen nicht geprüft). Ebenso steht
+  Satz 3 (Pauschbeträge, wenn der Vertragspartner nicht nach Einzelleistungen vergütet wird) nicht im
+  Modell.
 * **Notfall und Satzung (`notfall_nach_satzung`):** Bei Notfall bemisst sich der Ersatz nach der
   Satzung (Abs 3); das Modell gibt keinen Betrag an (`erstattungNachSatzung`), denn die Satzung ist
-  nicht Teil des Modells. Ebenso, wenn die Satzung einen Pauschbetrag festlegt (Abs 1 Satz 2, 3).
+  nicht Teil des Modells.
 * **Kein Anspruch ohne Berechtigung des Arztes (`ohne_berechtigung_keine_erstattung`):** Ein
   approbierter Arzt ohne das Recht nach Art 29 der RL 2005/36/EG löst keine Erstattung aus (Abs 5).
 * **Mehr als 80 Prozent nur bei Versorgungslücke (`prozent_nur_mit_luecke`):** Die Satzung darf bis
@@ -65,7 +73,8 @@ Abgefragt: OGH (Justiz) zu ASVG § 131 am 5. Dezember 2026 (48 Treffer, zehn gez
   (Abs 6). Das Modell erlaubt daher die Prozente nur zwischen 80 und 100, und über 80 nur bei
   Versorgungslücke.
 
-**Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Der Tarif „der
+**Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Beim Wahlarzt gilt für
+ärztliche Hilfe der Satz von 80 Prozent nur als Annahme (Satzung, siehe Befunde). Der Tarif „der
 entsprechenden Vertragspartner“ ist ein Parameter (Honorarordnung nicht abgebildet). Die
 Erstattung wird nicht auf das tatsächliche Honorar begrenzt; der Wortlaut sagt „Ersatz der Kosten dieser
 Krankenbehandlung im Ausmaß von 80%“; eine Deckelung mit den tatsächlichen Kosten wäre eine
@@ -145,13 +154,14 @@ example :
   decide
 
 /-- Befund (Abs 1 und Abs 6): Beim Wahlarzt hängt die Erstattung nicht vom Honorar ab, sondern nur
-    vom Tarif; das Honorar kommt im Ergebnis nicht vor. -/
-theorem erstattung_unabhaengig_vom_honorar (honorar honorar' tarif : Nat) :
-    selbstbehalt honorar (erstattungBetrag tarif 80) + erstattungBetrag tarif 80 =
-      max honorar (erstattungBetrag tarif 80) ∧
-    selbstbehalt honorar' (erstattungBetrag tarif 80) + erstattungBetrag tarif 80 =
-      max honorar' (erstattungBetrag tarif 80) := by
-  unfold selbstbehalt
+    vom Tarif (das Honorar ist kein Argument von `erstattung`). Jeder Euro Honorar über der
+    Erstattung geht deshalb voll zu Lasten des Versicherten: Steigt das Honorar um `d`, steigt sein
+    Selbstbehalt um genau `d`. -/
+theorem mehrhonorar_traegt_versicherter (honorar d tarif : Nat)
+    (h : erstattungBetrag tarif 80 ≤ honorar) :
+    selbstbehalt (honorar + d) (erstattungBetrag tarif 80) =
+      selbstbehalt honorar (erstattungBetrag tarif 80) + d := by
+  unfold selbstbehalt at *
   omega
 
 /-- Befund (Abs 1): Erreicht das Honorar mindestens den Tarif, trägt der Versicherte mindestens 20

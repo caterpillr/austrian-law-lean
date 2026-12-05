@@ -1,6 +1,7 @@
 import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.AngG.Entgeltfortzahlung
 import AustrianLawLean.AngG.AbfertigungAlt
+import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.EFZG.Krankenstand
@@ -35,8 +36,12 @@ Anfechtung (§ 105 ArbVG), Diskriminierungsschutz (§§ 3, 12, 15 GlBG) und Abfe
 
 * **Acht Wochen voll, vier Wochen halb (`anna_entgelt`):** Mit sechs Dienstjahren hat Anna 8 Wochen
   Anspruch auf volles und 4 Wochen auf halbes Entgelt, danach keinen. Von den 16 Wochen Krankenstand
-  bekommt sie 692 300 Cent (6 923 Euro) vom Arbeitgeber, den Rest deckt das Krankengeld (nicht
-  modelliert). Für Angestellte (§ 8 AngG) und Arbeiter (§ 2 EFZG) ist das gleich (`anna_angleichung`).
+  bekommt sie 692 300 Cent (6 923 Euro) vom Arbeitgeber. Das Krankengeld der Kasse gibt es seit dem
+  vierten Tag, es ruht aber in den acht vollen Wochen ganz und in den vier halben Wochen zur Hälfte;
+  voll (60 Prozent der Bemessungsgrundlage) läuft es erst ab der 13. Woche, also für die Wochen 13
+  bis 16 (`anna_krankengeld`, nach `ASVG/Krankengeld.lean`, mit der Bemessungsgrundlage als Annahme
+  9 890 Cent je Kalendertag, das ist das laufende Wochenentgelt durch sieben; siehe Fall 2.16).
+  Für Angestellte (§ 8 AngG) und Arbeiter (§ 2 EFZG) ist die Dauer gleich (`anna_angleichung`).
 * **Die Kündigung im Krankenstand beendet den Anspruch nicht (`anna_kuendigung_im_krankenstand`):**
   Wer während des Krankenstands gekündigt wird, behält den Anspruch für die volle Dauer. Hier endet
   das Dienstverhältnis erst nach drei Monaten, die Fortzahlung läuft ohnehin im Dienstverhältnis. Der
@@ -73,8 +78,9 @@ Modulen: EFZG § 2 (`NOR40198617`), § 5 (`NOR40198615`); AngG § 8 (`NOR4021691
 
 ## Nicht modelliert
 
-* Krankengeld der Krankenkasse nach dem ASVG (ab der 13. Woche), Anrechnung von Leistungen (§ 8
-  Abs 7 AngG), Meldung und Nachweis des Krankenstands (§ 4 EFZG, § 8 Abs 8 AngG).
+* Das Krankengeld nach der Kündigung (Ende des Dienstverhältnisses, Anspruchsberechtigung nach § 122
+  ASVG) und seine Bemessungsgrundlage im Einzelnen (§§ 125, 126 ASVG), Anrechnung von Leistungen
+  (§ 8 Abs 7 AngG), Meldung und Nachweis des Krankenstands (§ 4 EFZG, § 8 Abs 8 AngG).
 * Das genaue Ende der Kündigungsfrist (Termin nach § 20 AngG und Vertrag) und die Berechnung der
   Fristen nach Kalender; die Tage sind ab Zugang gezählt.
 * Ob die Kündigung sozialwidrig ist, entscheidet das Gericht: „wesentliche Interessen“, der
@@ -116,6 +122,18 @@ theorem anna_entgelt :
     EFZG.Krankenstand.anspruchInWoche anna 12 = .halb ∧
     EFZG.Krankenstand.anspruchInWoche anna 13 = .keiner ∧
     entgeltUeber anna 16 = 692300 := by
+  decide
+
+/-- Teil 1: Das Krankengeld nach dem ASVG neben dem Entgelt: Tage 1 bis 3 Wartetage, bis Tag 56 ruht
+    es ganz, Tag 57 bis 84 zur Hälfte (2 967 Cent), ab Tag 85 voll (5 934 Cent), auch noch am Tag
+    112, dem Ende der 16. Woche. Bemessungsgrundlage 9 890 Cent je Kalendertag (Annahme). -/
+theorem anna_krankengeld :
+    let v : ASVG.Krankengeld.Versicherter := { bemessungsgrundlage := 9890 }
+    let e := fun t => ASVG.Krankengeld.tagesErgebnis v
+      (ASVG.Krankengeld.fortzahlungProzentEfzg anna t) t
+    e 3 = .wartetag ∧ e 4 = .ruhtGanz ∧ e 56 = .ruhtGanz ∧
+    e 57 = .gebuehrtZurHaelfte 2967 ∧ e 84 = .gebuehrtZurHaelfte 2967 ∧
+    e 85 = .gebuehrt 5934 ∧ e 112 = .gebuehrt 5934 := by
   decide
 
 /-- Teil 1: Die Dauer für Angestellte (§ 8 AngG) ist für sechs Dienstjahre und alle anderen gleich

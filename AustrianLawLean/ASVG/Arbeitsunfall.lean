@@ -111,17 +111,26 @@ ist als Anwendung gekennzeichnet.
   auf der geringfügig unterbrochenen oder nicht trennbaren Strecke bleibt er.
 * **Kinderwege (`kinderWeg_ohne_aufsicht`, `kinderWeg_kindergarten`):** Z 10 schützt nur, wenn dem
   Versicherten für das Kind eine Aufsichtspflicht zukommt und der Weg Teil des Arbeitswegs ist.
-* **Telearbeit (`weites_telearbeit_ohne_wegschutz`, `telearbeit_eng_wie_arbeitsstaette`):** Bei
-  Telearbeit im engeren Sinn gelten Wohnung und Coworking-Space als Arbeitsstätte, bei Telearbeit
-  im weiteren Sinn ist Abs 2 nicht anzuwenden.
+* **Telearbeit (`weites_telearbeit_ohne_wegschutz`, `telearbeit_eng_wie_arbeitsstaette`,
+  `telearbeit_weit_kein_wegschutz`, `telearbeit_wohnung_wegschutz`):** Bei Telearbeit im engeren Sinn
+  gelten Wohnung und Coworking-Space als Arbeitsstätte, bei Telearbeit im weiteren Sinn ist Abs 2
+  nicht anzuwenden. `wegGeschuetztTelearbeit` verknüpft das mit der Wegprüfung. Das ist eine **Lesart**
+  (keine Rechtsprechung zu Abs 1b gefunden): Weil Abs 1b die Wohnung ausdrücklich zur Arbeitsstätte
+  im Sinn des Abs 2 Z 1, 2 und 5 bis 10 erklärt, wird RS0084866 (Wohnung und Arbeitsstätte im selben
+  Gebäude: kein Arbeitsweg) bei Telearbeit im engeren Sinn nicht angewendet; sonst liefe Z 10 für
+  Wege vom Homeoffice zum Kindergarten leer. Die zwei Maßstäbe der Handlungstendenz (Telearbeit:
+  „ausschließlich dienstlich“, RS0133633; gemischte Tätigkeit im Betrieb: „wesentlich“, RS0084271)
+  folgen den jeweiligen Rechtssätzen.
 * **Rettung (`rettung_nur_ohne_vorsatz_und_anspruch`):** Die Gleichstellung nach § 176 Abs 1 Z 2
   entfällt bei vorsätzlicher Herbeiführung des Unglücksfalls und bei Leistungsanspruch nach anderen
   Bestimmungen.
 
 **Annahmen:** Die Einordnung eines Wegstücks (direkter Weg, geringfügige Unterbrechung, trennbar
 oder nicht) und die Frage, ob ein Zusammenhang besteht, sind unbestimmte Rechtsbegriffe und Eingabe
-des Aufrufers; das Modell ordnet nicht selbst zu. Es gilt für Unselbständige in der Unfallversicherung
-nach § 8 Abs 1 Z 1 ASVG, nicht für Schüler und Studierende (§ 175 Abs 4 und 5).
+des Aufrufers; das Modell ordnet nicht selbst zu. Es gilt für Beschäftigte, die auf Grund der
+Beschäftigung unfallversichert sind (Dienstnehmer nach § 4 Abs 1 Z 1 ASVG, auch geringfügig
+Beschäftigte als Teilversicherte nach § 7 Z 3 lit a; siehe `ASVG/Pflichtversicherung.lean`), nicht für
+Schüler und Studierende (§ 175 Abs 4 und 5).
 
 ## Nicht modelliert
 
@@ -237,6 +246,13 @@ def wegGeschuetzt (w : Weg) : Bool :=
   | .geringfuegigeUnterbrechung => true
   | .eigenwirtschaftlich => false
 
+/-- Lesart zu § 175 Abs 1a, 1b und Abs 2: Wegschutz für einen Weg, der von einem Telearbeitsort
+    ausgeht oder dorthin führt. Bei Telearbeit im weiteren Sinn ist Abs 2 nicht anzuwenden (kein
+    Schutz); bei Telearbeit im engeren Sinn gilt der Ort als Arbeitsstätte, das Hindernis der gemeinsamen
+    Gebäude von Wohnung und Arbeitsstätte (RS0084866) entfällt dann (Lesart, siehe Befunde). -/
+def wegGeschuetztTelearbeit (o : Telearbeitsort) (naheOderUeblich : Bool) (w : Weg) : Bool :=
+  wegregelnBeiTelearbeit o naheOderUeblich && wegGeschuetzt { w with wohnungImArbeitsgebaeude := false }
+
 /-- § 175 Abs 6: Verbotswidriges Handeln ändert die Wegprüfung nicht. -/
 theorem verbotswidrig_egal (w : Weg) (b : Bool) :
     wegGeschuetzt { w with verbotswidrig := b } = wegGeschuetzt w := by
@@ -320,6 +336,18 @@ theorem weites_telearbeit_ohne_wegschutz (n : Bool) :
     wegregelnBeiTelearbeit .sonstiger n = false := by
   rfl
 
+/-- Telearbeit im weiteren Sinn: Auf keinem Weg gibt es Schutz, welches Wegstück es auch ist. -/
+theorem telearbeit_weit_kein_wegschutz (n : Bool) (w : Weg) :
+    wegGeschuetztTelearbeit .sonstiger n w = false := by
+  simp [wegGeschuetztTelearbeit, wegregelnBeiTelearbeit, engerenSinn]
+
+/-- Homeoffice (eigene Wohnung): Der Wegschutz folgt der gewöhnlichen Wegprüfung ohne das Hindernis
+    „selbes Gebäude“ (Lesart zu Abs 1b). -/
+theorem telearbeit_wohnung_wegschutz (n : Bool) (w : Weg) :
+    wegGeschuetztTelearbeit .eigeneWohnung n w
+      = wegGeschuetzt { w with wohnungImArbeitsgebaeude := false } := by
+  simp [wegGeschuetztTelearbeit, wegregelnBeiTelearbeit, engerenSinn]
+
 /-- Telearbeit im engeren Sinn: Die eigene Wohnung gilt immer als Arbeitsstätte (Abs 1b). -/
 theorem telearbeit_eng_wie_arbeitsstaette (n : Bool) :
     wegregelnBeiTelearbeit .eigeneWohnung n = true := by
@@ -362,6 +390,17 @@ example : wegGeschuetzt { stueck := .arbeitsweg, wohnungImArbeitsgebaeude := tru
 
 /-- Beispiel Telearbeit: Homeoffice, nur dienstlich, zeitlich: Arbeitsunfall nach Abs 1a. -/
 example : telearbeitUnfall true true = true ∧ telearbeitUnfall true false = false := by decide
+
+/-- Beispiel Wegschutz bei Telearbeit: Vom Homeoffice zum Kindergarten (Aufsichtspflicht) geschützt,
+    obwohl Wohnung und Arbeitsstätte im selben Gebäude liegen; bei Telearbeit im weiteren Sinn nicht;
+    ein Einkaufsumweg bleibt auch vom Homeoffice aus ungeschützt. -/
+example :
+    wegGeschuetztTelearbeit .eigeneWohnung false
+      { stueck := .kinderbringen, aufsichtspflicht := true, wohnungImArbeitsgebaeude := true } = true ∧
+    wegGeschuetztTelearbeit .sonstiger false
+      { stueck := .kinderbringen, aufsichtspflicht := true } = false ∧
+    wegGeschuetztTelearbeit .eigeneWohnung false { stueck := .eigenwirtschaftlich } = false := by
+  decide
 
 /-- Beispiel Telearbeitsorte: Coworking nur in der Nähe im engeren Sinn. -/
 example : engerenSinn .coworking true = true ∧ engerenSinn .coworking false = false ∧

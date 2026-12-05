@@ -66,7 +66,8 @@ open ASVG.Kostenerstattung in
 /-- **Frage:** Ich war bei einem Wahlarzt und habe 120 Euro bezahlt. Die Kasse zahlt für dieselbe
     Leistung ihrem Vertragspartner 60 Euro. Bekomme ich 96 Euro (80 Prozent von 120 Euro) zurück?
     **Antwort:** Nein. Die Kasse ersetzt 80 Prozent des Betrags, den sie einem Vertragspartner
-    gezahlt hätte (§ 131 Abs 1 ASVG), hier 48 Euro. Die restlichen 72 Euro tragen Sie selbst. -/
+    gezahlt hätte (§ 131 Abs 1 ASVG; für ärztliche Hilfe legt die Satzung die Höhe fest, im Modell
+    mit diesen 80 Prozent angenommen), hier 48 Euro. Die restlichen 72 Euro tragen Sie selbst. -/
 theorem frage_wahlarzt :
     erstattung .wahlarzt true false 80 6000 = .erstattung 4800 ∧
     erstattung .wahlarzt true false 80 6000 ≠ .erstattung 9600 := by
@@ -79,8 +80,8 @@ open ASVG.Rezeptgebuehr in
     **Antwort:** Nein. Der Versicherungsträger hat dann von der Einhebung der Rezeptgebühr
     abzusehen (§ 136 Abs 5 ASVG). Die Höhe der Gebühr ändert nichts daran. -/
 theorem frage_rezeptgebuehr_befreit :
-    einzuheben gebuehr2025 1500 true { schutzbeduerftig := true } = 0 ∧
-    einzuheben gebuehr2025 1500 true {} = 755 := by
+    einzuheben gebuehr2025 1500 true true { schutzbeduerftig := true } = 0 ∧
+    einzuheben gebuehr2025 1500 true true {} = 755 := by
   decide
 
 end AustrianLawLean.Fragen.Krankenversicherung

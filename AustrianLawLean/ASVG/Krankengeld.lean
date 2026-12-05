@@ -36,8 +36,11 @@ Zitate:
   H. der vollen Geld- und Sachbezüge (§ 49 Abs. 1) vor dem Eintritt der Arbeitsunfähigkeit hat;
   besteht ein Anspruch auf Weiterleistung von 50 v. H. dieser Bezüge, so ruht das Krankengeld zur
   Hälfte; Folgeprovisionen gelten nicht als weitergeleistete Bezüge;“
-* **§ 143 Abs 2 Satz 1 ASVG:** „Das Ruhen nach Abs. 1 Z. 1 tritt nicht ein, wenn die
-  Arbeitsunfähigkeit innerhalb einer Woche nach Beginn gemeldet wird.“
+* **§ 143 Abs 2 ASVG:** „Das Ruhen nach Abs. 1 Z. 1 tritt nicht ein, wenn die
+  Arbeitsunfähigkeit innerhalb einer Woche nach Beginn gemeldet wird. In Fällen, in denen die
+  persönlichen Verhältnisse des Anspruchsberechtigten oder das Vorliegen besonderer Gründe für die
+  nicht rechtzeitige Meldung der Arbeitsunfähigkeit es gerechtfertigt erscheinen lassen, ist das
+  Krankengeld auch für die zurückliegende Zeit zu gewähren.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -71,22 +74,35 @@ Abgefragt: OGH (Justiz) zu ASVG § 138 (17 Treffer), § 139 (12 Treffer) und § 
   (`krankengeld_antiton_in_fortzahlung`).
 * **Langer Krankenstand (`krankengeld_nach_ende_der_fortzahlung`):** Ist die Fortzahlung nach § 2
   EFZG zu Ende (nach 6 plus 4 Wochen oder mehr, je nach Dienstjahren), steht das Krankengeld mit 60
-  Prozent der Bemessungsgrundlage zu, solange die Höchstdauer nach § 139 nicht erreicht ist. Der
+  Prozent der Bemessungsgrundlage (der gesetzlichen Mindestleistung) zu, solange die Höchstdauer
+  nach § 139 nicht erreicht ist. Der
   Satz von 60 Prozent gilt dann immer schon, weil der 43. Tag vor dem Ende der kürzesten Fortzahlung
   liegt (`satz_ab_43`, `fortzahlung_endet_nach_wochen`).
 * **26 oder 52 Wochen (`hoechstdauer_52_iff`, `hoechstdauer_monoton`):** 52 Wochen bei mindestens sechs
   Versicherungsmonaten in den letzten zwölf und keiner Ausnahme nach § 122 Abs 2 Z 2 und 3, sonst 26.
 * **Wartezeit:** Das Krankengeld beginnt erst am 4. Tag (`wartetage_kein_krankengeld`). Die
   Fortzahlung deckt diese Tage in der Regel; das Krankengeld ruht dann ohnehin.
-* **Angestellte wie Arbeiter (`angestellte_gleiche_fortzahlungsdauer`):** Die Dauer der Fortzahlung
-  nach § 8 AngG ist die nach § 2 EFZG; das Ruhen folgt daher denselben Wochen.
+* **Angestellte wie Arbeiter (`angestellte_gleiche_fortzahlungsdauer`,
+  `angestellte_gleiche_fortzahlungsdauer_unfall`):** Die Dauer des vollen Entgelts nach § 8 AngG
+  (Abs 1 bei Krankheit, Abs 2a bei Arbeitsunfall) ist die nach § 2 EFZG (Abs 1, Abs 5); das Ruhen
+  folgt daher denselben Wochen. Das Modell rechnet nur mit dem EFZG-Krankenstand, der AngG-Weg ist
+  über diese Gleichheit angeschlossen.
+* **Verspätete Meldung ruht nur bis zur Meldung (`meldung_ruht_nur_bis_zur_meldung`,
+  `rechtzeitige_meldung_ruht_nie`):** § 143 Abs 1 Z 1 lässt den Anspruch nur ruhen, „solange“ die
+  Arbeitsunfähigkeit nicht gemeldet ist. Wird sie später als eine Woche nach Beginn gemeldet, ruht das
+  Krankengeld bis zum Tag der Meldung und läuft danach (die rückwirkende Gewährung nach Abs 2 Satz 2
+  ist Ermessen und nicht modelliert).
 
 **Annahmen:** Der Krankenstand wird in Kalendertagen ab 1 gezählt; Woche `n` der Fortzahlung
 umfasst die Tage `7 (n - 1) + 1` bis `7 n`. Die Bemessungsgrundlage für den Kalendertag
 (§§ 125, 126 ASVG) ist ein Parameter in Cent; der Tagessatz wird auf ganze Cent abgerundet (das
 Gesetz sagt nichts zur Rundung). „Weiterleistung von mehr als 50 v. H.“ ist ein Prozentsatz je Tag;
 eine Fortzahlung des Entgelts nach EFZG oder AngG wird als 100, 50 oder 0 Prozent angesetzt.
-Die Höchstdauer wird in vollen Wochen (7 Tage) gezählt.
+Die Höchstdauer wird in vollen Wochen (7 Tage) gezählt. „Innerhalb einer Woche nach Beginn“ (§ 143
+Abs 2) ist als: Meldung spätestens am 8. Tag des Krankenstands (Beginn = Tag 1) angesetzt, der Tag
+des Beginns zählt nicht mit (Annahme; das Gesetz nennt keine Berechnungsregel). Das Modell rechnet die
+gesetzliche Mindestleistung (§ 141 Abs 1 und 2); Satzungsmehrleistungen (Abs 3 und 4) sind nicht
+modelliert.
 
 ## Nicht modelliert
 
@@ -154,6 +170,12 @@ def anspruchProzent : Anspruch → Nat
 def fortzahlungProzentEfzg (k : Krankenstand) (tag : Nat) : Nat :=
   anspruchProzent (anspruchInWoche k ((tag - 1) / 7 + 1))
 
+/-- § 143 Abs 1 Z 1 und Abs 2 Satz 1: Das Krankengeld ruht am `tag`, solange die Arbeitsunfähigkeit
+    nicht gemeldet ist, es sei denn, sie wird innerhalb einer Woche nach Beginn (bis Tag 8)
+    gemeldet. Wird später gemeldet (`meldetag` > 8), ruht es an den Tagen vor dem Meldetag. -/
+def ruhtWegenMeldungAm (meldetag tag : Nat) : Bool :=
+  decide (8 < meldetag) && decide (tag < meldetag)
+
 /-- Die Person und ihr Versicherungsfall (Parameter). -/
 structure Versicherter where
   /-- Bemessungsgrundlage für den Kalendertag in Cent (§§ 125, 126 ASVG; nicht berechnet). -/
@@ -167,9 +189,9 @@ structure Versicherter where
   monateVersichert12 : Nat := 12
   /-- § 139 Abs 1 Satz 2: nach § 122 Abs 2 Z 2 oder 3 anspruchsberechtigt. -/
   ausgenommenZ2Z3 : Bool := false
-  /-- § 143 Abs 1 Z 1, Abs 2: die Arbeitsunfähigkeit wurde innerhalb einer Woche nach Beginn
-      gemeldet. -/
-  rechtzeitigGemeldet : Bool := true
+  /-- § 143 Abs 1 Z 1, Abs 2: Tag, an dem die Arbeitsunfähigkeit dem Versicherungsträger gemeldet
+      wurde (gezählt wie die Krankenstandstage, Beginn = Tag 1). -/
+  meldetag : Nat := 1
 
 /-- Ergebnis für einen Tag. Jeder Nicht-Anspruch hat einen eigenen Grund. -/
 inductive Ergebnis where
@@ -179,7 +201,7 @@ inductive Ergebnis where
   | wartetag
   /-- Höchstdauer nach § 139 Abs 1 erreicht. -/
   | hoechstdauerErreicht
-  /-- Ruht, weil die Arbeitsunfähigkeit nicht gemeldet ist (§ 143 Abs 1 Z 1). -/
+  /-- Ruht, weil die Arbeitsunfähigkeit noch nicht gemeldet ist (§ 143 Abs 1 Z 1). -/
   | ruhtWegenMeldung
   /-- Ruht ganz wegen Weiterleistung von mehr als 50 Prozent (§ 143 Abs 1 Z 3). -/
   | ruhtGanz
@@ -196,7 +218,7 @@ def tagesErgebnis (v : Versicherter) (fortzahlungProzent tag : Nat) : Ergebnis :
   else if tag ≤ wartetage then .wartetag
   else if 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3 < tag then
     .hoechstdauerErreicht
-  else if !v.rechtzeitigGemeldet then .ruhtWegenMeldung
+  else if ruhtWegenMeldungAm v.meldetag tag then .ruhtWegenMeldung
   else match ruhen fortzahlungProzent with
     | .ganz => .ruhtGanz
     | .zurHaelfte => .gebuehrtZurHaelfte (tagessatz v.bemessungsgrundlage tag / 2)
@@ -219,11 +241,19 @@ example :
       = .keinAnspruch ∧
     tagesErgebnis { bemessungsgrundlage := 8000 } 0 3 = .wartetag ∧
     tagesErgebnis { bemessungsgrundlage := 8000 } 0 365 = .hoechstdauerErreicht ∧
-    tagesErgebnis { bemessungsgrundlage := 8000, rechtzeitigGemeldet := false } 0 10
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 20 } 0 10
       = .ruhtWegenMeldung ∧
     tagesErgebnis { bemessungsgrundlage := 8000 } 100 10 = .ruhtGanz ∧
     tagesErgebnis { bemessungsgrundlage := 8000 } 0 10 = .gebuehrt 4000 ∧
     tagesErgebnis { bemessungsgrundlage := 8000 } 50 10 = .gebuehrtZurHaelfte 2000 := by
+  decide
+
+/-- Nach der verspäteten Meldung (Meldetag 20) läuft das Krankengeld: an Tag 19 ruht es, an Tag 20
+    und danach nicht mehr. -/
+example :
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 20 } 0 19 = .ruhtWegenMeldung ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 20 } 0 20 = .gebuehrt 4000 ∧
+    tagesErgebnis { bemessungsgrundlage := 8000, meldetag := 8 } 0 4 = .gebuehrt 4000 := by
   decide
 
 /-- Der Satz springt am 43. Tag von 50 auf 60 Prozent (§ 141 Abs 1 und 2). -/
@@ -253,6 +283,21 @@ theorem hoechstdauer_monoton (m m' : Nat) (a : Bool) (h : m ≤ m') :
 example : hoechstdauerWochen 5 false = 26 ∧ hoechstdauerWochen 6 false = 52 ∧
     hoechstdauerWochen 12 true = 26 := by decide
 
+/-- Befund (§ 143 Abs 1 Z 1, Abs 2): Das Ruhen wegen fehlender Meldung endet mit dem Meldetag. -/
+theorem meldung_ruht_nur_bis_zur_meldung (m tag : Nat) (h : m ≤ tag) :
+    ruhtWegenMeldungAm m tag = false := by
+  unfold ruhtWegenMeldungAm
+  simp
+  omega
+
+/-- Befund (§ 143 Abs 2 Satz 1): Bei Meldung innerhalb einer Woche (bis Tag 8) tritt das Ruhen nie
+    ein. -/
+theorem rechtzeitige_meldung_ruht_nie (m tag : Nat) (h : m ≤ 8) :
+    ruhtWegenMeldungAm m tag = false := by
+  unfold ruhtWegenMeldungAm
+  simp
+  omega
+
 /-- Befund (§ 138 Abs 1): An den ersten drei Tagen gebührt nie Krankengeld. -/
 theorem wartetage_kein_krankengeld (v : Versicherter) (p tag : Nat) (h : tag ≤ wartetage) :
     betrag (tagesErgebnis v p tag) = 0 := by
@@ -273,7 +318,7 @@ theorem efzg_voll_ruht_ganz (v : Versicherter) (tag : Nat) :
 theorem efzg_halb_ruht_haelfte (v : Versicherter) (tag : Nat)
     (hb : v.anspruchsberechtigt = true) (ha : v.ausgeschlossen = false) (hw : wartetage < tag)
     (hd : tag ≤ 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3)
-    (hm : v.rechtzeitigGemeldet = true) :
+    (hm : ruhtWegenMeldungAm v.meldetag tag = false) :
     tagesErgebnis v (anspruchProzent .halb) tag
       = .gebuehrtZurHaelfte (tagessatz v.bemessungsgrundlage tag / 2) := by
   unfold tagesErgebnis
@@ -286,7 +331,7 @@ theorem efzg_halb_ruht_haelfte (v : Versicherter) (tag : Nat)
 theorem efzg_keiner_kein_ruhen (v : Versicherter) (tag : Nat)
     (hb : v.anspruchsberechtigt = true) (ha : v.ausgeschlossen = false) (hw : wartetage < tag)
     (hd : tag ≤ 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3)
-    (hm : v.rechtzeitigGemeldet = true) :
+    (hm : ruhtWegenMeldungAm v.meldetag tag = false) :
     tagesErgebnis v (anspruchProzent .keiner) tag
       = .gebuehrt (tagessatz v.bemessungsgrundlage tag) := by
   unfold tagesErgebnis
@@ -347,7 +392,7 @@ theorem krankengeld_nach_ende_der_fortzahlung (v : Versicherter) (k : Krankensta
     (ht : 7 * (EFZG.Krankenstand.volleWochenKrankheit k.dienstjahre + 4) < tag)
     (hb : v.anspruchsberechtigt = true) (ha : v.ausgeschlossen = false)
     (hd : tag ≤ 7 * hoechstdauerWochen v.monateVersichert12 v.ausgenommenZ2Z3)
-    (hm : v.rechtzeitigGemeldet = true) :
+    (hm : ruhtWegenMeldungAm v.meldetag tag = false) :
     tagesErgebnis v (fortzahlungProzentEfzg k tag) tag = .gebuehrt (v.bemessungsgrundlage * 60 / 100) := by
   have h6 := volleWochenKrankheit_ge_6 k.dienstjahre
   have h0 := fortzahlung_endet_nach_wochen k tag hu hs hv ht
@@ -358,10 +403,15 @@ theorem krankengeld_nach_ende_der_fortzahlung (v : Versicherter) (k : Krankensta
   rw [← e, this]
   simp [tagessatz, prozentsatz, h43]
 
-/-- Befund: Die Fortzahlungsdauer der Angestellten (§ 8 AngG) ist die der Arbeiter (§ 2 EFZG), das
-    Ruhen des Krankengeldes folgt daher für beide denselben Wochen. -/
+/-- Befund: Die Dauer des vollen Entgelts bei Krankheit nach § 8 Abs 1 AngG ist die der Arbeiter
+    (§ 2 Abs 1 EFZG), das Ruhen des Krankengeldes folgt daher für beide denselben Wochen. -/
 theorem angestellte_gleiche_fortzahlungsdauer (dj : Nat) :
     AngG.Entgeltfortzahlung.volleWochenKrankheit dj = EFZG.Krankenstand.volleWochenKrankheit dj :=
   AngG.Entgeltfortzahlung.angleichung_krankheit dj
+
+/-- Dasselbe bei Arbeitsunfall oder Berufskrankheit (§ 8 Abs 2a AngG gegen § 2 Abs 5 EFZG). -/
+theorem angestellte_gleiche_fortzahlungsdauer_unfall (dj : Nat) :
+    AngG.Entgeltfortzahlung.volleWochenUnfall dj = EFZG.Krankenstand.volleWochenUnfall dj :=
+  AngG.Entgeltfortzahlung.angleichung_unfall dj
 
 end AustrianLawLean.ASVG.Krankengeld

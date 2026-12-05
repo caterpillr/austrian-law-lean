@@ -46,19 +46,24 @@ Entgelts weitergezahlt wird.
   ist, hat nur 26 Wochen (182 Tage) Krankengeld; ab Tag 183 gebührt nichts mehr, auch wenn die
   Krankheit weitergeht (§ 139 Abs 1 Satz 1). Der Arbeitgeber zahlt dann nur sechs Wochen voll und
   vier halb.
-* **Meldung (`bernd_meldung`):** Wäre die Arbeitsunfähigkeit nicht innerhalb einer Woche gemeldet
-  worden, ruhte das Krankengeld (§ 143 Abs 1 Z 1, Abs 2). Das wirkt hier nur im Modell; die
-  rückwirkende Gewährung aus besonderen Gründen (Abs 2 Satz 2) ist nicht modelliert.
+* **Meldung (`bernd_meldung`):** Wäre die Arbeitsunfähigkeit erst am 20. Tag gemeldet worden (nicht
+  innerhalb einer Woche), ruhte das Krankengeld bis dahin (§ 143 Abs 1 Z 1, Abs 2); ab dem Meldetag
+  läuft es. Die rückwirkende Gewährung aus besonderen Gründen (Abs 2 Satz 2) ist nicht modelliert.
 * **Wahlarzt (`bernd_wahlarzt`):** Die Kasse ersetzt 80 Prozent des Kassentarifs, also 4 800 Cent;
   die restlichen 7 200 Cent bleiben bei Bernd. Das Honorar ändert die Erstattung
-  nicht.
-* **Rezeptgebühr (`bernd_rezept`):** Die Höhe für 2026 steht nicht im RIS-Text; der Fall rechnet mit
-  dem kundgemachten Betrag von 2025 (755 Cent) als Beispiel. Mit besonderer sozialer
-  Schutzbedürftigkeit wäre sie 0.
+  nicht (das Mehr an Honorar trägt Bernd allein). Für ärztliche Hilfe legt § 131 Abs 1 Satz 2 die
+  Höhe der Satzung auf; die 80 Prozent sind hier die Annahme der Regelhöhe, die Satzung ist nicht
+  geprüft.
+* **Rezeptgebühr (`bernd_rezept`):** Die Höhe für 2026 steht nicht im RIS-Text (Anmerkung 1 zu § 136
+  nennt Beträge bis 2025, die Kundmachung BGBl. II Nr. 263/2025 enthält sie nicht); der Fall rechnet
+  mit dem kundgemachten Betrag von 2025 (755 Cent) als Beispiel. Mit besonderer sozialer
+  Schutzbedürftigkeit wäre sie 0, ebenso bei einem Heilmittel, das die Kasse nicht auf ihre Rechnung
+  übernimmt.
 
-Hinweis zu Fall 2.4: Dort steht, das Krankengeld decke den Rest ab der 13. Woche. Genauer: Der
+Hinweis zu Fall 2.4: Dort stand früher, das Krankengeld gebe es erst ab der 13. Woche. Genauer: Der
 Anspruch besteht ab dem vierten Tag und ruht während der Fortzahlung ganz oder zur Hälfte; voll wird
-er erst ab der 13. Woche ausbezahlt.
+er erst ab der 13. Woche ausbezahlt. Fall 2.4 schließt jetzt an `ASVG/Krankengeld.lean` an
+(`anna_krankengeld`).
 
 ## Verwendete Normen
 
@@ -143,11 +148,13 @@ theorem variante_neu_im_betrieb :
     summeEfzg v k 200 = 604800 := by
   decide
 
-/-- Meldung: Ohne Meldung binnen einer Woche ruht das Krankengeld auch nach dem Ende der
-    Fortzahlung. -/
+/-- Meldung erst am 20. Tag: Das Krankengeld ruht nach dem Ende der Fortzahlung nur, solange nicht
+    gemeldet ist (Tag 19 ja, Tag 100 nicht mehr); auch bei der Meldung am 8. Tag ruht nichts. -/
 theorem bernd_meldung :
-    tagesErgebnis { berndV with rechtzeitigGemeldet := false }
-      (fortzahlungProzentEfzg bernd 100) 100 = .ruhtWegenMeldung := by
+    tagesErgebnis { berndV with meldetag := 20 } 0 19 = .ruhtWegenMeldung ∧
+    tagesErgebnis { berndV with meldetag := 20 } (fortzahlungProzentEfzg bernd 100) 100
+      = .gebuehrt 4800 ∧
+    tagesErgebnis { berndV with meldetag := 8 } 0 4 = .gebuehrt 4000 := by
   decide
 
 /-- Wahlarzt: Tarif 60 Euro, Honorar 120 Euro: 48 Euro Erstattung, 72 Euro bleiben bei Bernd. -/
@@ -158,8 +165,8 @@ theorem bernd_wahlarzt :
 
 /-- Rezeptgebühr: 755 Cent (Betrag 2025), 0 bei besonderer sozialer Schutzbedürftigkeit. -/
 theorem bernd_rezept :
-    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true {} = 755 ∧
-    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true
+    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true true {} = 755 ∧
+    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true true
       { schutzbeduerftig := true } = 0 := by
   decide
 

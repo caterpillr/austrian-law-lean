@@ -62,7 +62,8 @@ Abfrage `ris.py judikatur "ASVG §333" / "§333 Abs1" / "§333 Abs3" --gericht J
   sich der Anspruch um die Leistungen der Unfallversicherung; er wird nie größer als der Schaden.
 * **Verkehrsmittel (`verkehrsmittel_ohne_privileg`, `verkehrsmittel_begrenzt_ohne_vorsatz`):** Bei
   einem Verkehrsmittel mit erhöhter Haftpflicht gilt Abs 1 nicht; der Dienstgeber haftet bis zur
-  Versicherungssumme, bei Vorsatz unbegrenzt.
+  Versicherungssumme, bei Vorsatz unbegrenzt. Satz 2 spricht nur vom Dienstgeber; für Vertreter und
+  Aufseher gibt das Modell in diesem Fall keine Antwort (`verkehrsmittel_vertreter_nicht_geregelt`).
 * **Kollegen nicht geregelt (`kollege_nicht_geregelt`):** § 333 Abs 4 nennt nur gesetzliche oder
   bevollmächtigte Vertreter und Aufseher; für andere Schädiger gibt das Modell keine Antwort.
 
@@ -138,13 +139,15 @@ inductive Ergebnis where
     Unfallversicherung und einer Versicherungssumme `versicherungssumme` Cent der Haftpflicht-
     versicherung (nur für Abs 3). Reihenfolge: (1) Sachschaden oder kein Arbeitsunfall: § 333 greift
     nicht. (2) Anderer Schädiger: nicht geregelt. (3) Verkehrsmittel mit erhöhter Haftpflicht:
-    Abs 1 und 2 nicht anzuwenden, Haftung bis zur Versicherungssumme, bei Vorsatz unbegrenzt.
+    Abs 1 und 2 nicht anzuwenden, Haftung des Dienstgebers bis zur Versicherungssumme, bei Vorsatz
+    unbegrenzt; für Vertreter und Aufseher keine Regel im Modell (Satz 2 nennt nur den Dienstgeber).
     (4) Sonst Abs 1 und 2: nur bei Vorsatz Ersatz, gemindert um die Leistungen der Unfallversicherung. -/
 def ergebnis (f : Fall) (schaden uvLeistung versicherungssumme : Nat) : Ergebnis :=
   if f.schaden = .sache || !f.arbeitsunfallOderBK then .allgemeineRegeln none
   else if f.schaediger = .anderer then .nichtGeregelt
   else if f.verkehrsmittelErhoehteHaftpflicht then
-    (if f.verschulden = .vorsatz then .allgemeineRegeln none
+    (if f.schaediger ≠ .dienstgeber then .nichtGeregelt
+     else if f.verschulden = .vorsatz then .allgemeineRegeln none
      else .allgemeineRegeln (some versicherungssumme))
   else if f.verschulden = .vorsatz then .ersatzNachAbzugUV (schaden - uvLeistung)
   else .keinErsatz
@@ -190,7 +193,9 @@ theorem vorsatz_abzug_nie_mehr (f : Fall) (s u v b : Nat)
   split at h
   · simp at h
   split at h
-  · split at h <;> simp at h
+  · split at h
+    · simp at h
+    · split at h <;> simp at h
   split at h
   · simp at h
     omega
@@ -201,11 +206,9 @@ theorem verkehrsmittel_ohne_privileg (f : Fall) (h : f.verkehrsmittelErhoehteHaf
     (s u v : Nat) : ergebnis f s u v ≠ .keinErsatz := by
   intro hk
   unfold ergebnis at hk
-  split at hk
-  · simp at hk
-  split at hk
-  · simp at hk
-  split at hk <;> simp_all
+  simp only [h] at hk
+  repeat' split at hk
+  all_goals simp_all
 
 /-- Verkehrsmittel ohne Vorsatz: Haftung nur bis zur Versicherungssumme (Abs 3 Satz 2), bei
     Personenschaden aus Arbeitsunfall und Dienstgeber. -/
@@ -215,6 +218,14 @@ theorem verkehrsmittel_begrenzt_ohne_vorsatz (g : Verschuldensgrad) (hg : g ≠ 
                verschulden := g, verkehrsmittelErhoehteHaftpflicht := true } s u v
       = .allgemeineRegeln (some v) := by
   cases g <;> simp [ergebnis] at hg ⊢
+
+/-- Verkehrsmittel mit erhöhter Haftpflicht und Vertreter oder Aufseher als Schädiger: § 333 Abs 3
+    Satz 2 begrenzt nur die Haftung des Dienstgebers; das Modell gibt keine Antwort. -/
+theorem verkehrsmittel_vertreter_nicht_geregelt (g : Verschuldensgrad) (s u v : Nat) :
+    ergebnis { schaden := .koerper, arbeitsunfallOderBK := true, schaediger := .vertreterOderAufseher,
+               verschulden := g, verkehrsmittelErhoehteHaftpflicht := true } s u v
+      = .nichtGeregelt := by
+  simp [ergebnis]
 
 /-- Kollegen und andere Schädiger: nicht geregelt (nur bei Personenschaden aus Arbeitsunfall). -/
 theorem kollege_nicht_geregelt (g : Verschuldensgrad) (s u v : Nat) :

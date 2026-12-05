@@ -1,8 +1,13 @@
+import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.Grundlagen.Lebensalter
+
 /-!
 # Versehrtenrente (§§ 203, 205 ASVG; Bemessungsgrundlage § 178 Abs 2)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
-§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`).
+§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`); § 8 Abs 1 Z 3 lit h, i, l
+ASVG wird nur als Verweis des § 203 Abs 2 genannt.
 
 Zitate:
 * **§ 203 Abs 1 ASVG:** „Anspruch auf Versehrtenrente besteht, wenn die Erwerbsfähigkeit des
@@ -52,19 +57,29 @@ Abfrage `ris.py judikatur "ASVG §203 Abs1" --gericht Justiz --text`.
 
 * **Schwelle 20 und drei Monate (`anspruch_gdw`):** Ohne Minderung um mindestens 20 v. H. über drei
   Monate nach dem Versicherungsfall gibt es keine Versehrtenrente (`zu_kurz_kein_anspruch`,
-  `unter_20_kein_anspruch`). Für Teilversicherte (Schüler, Studierende) und Berufskrankheiten nach
-  § 177 Abs 2 und 3 liegt die Schwelle bei 50 (`strenge_schwelle_nie_leichter`).
+  `unter_20_kein_anspruch`). Für die Teilversicherten nach § 8 Abs 1 Z 3 lit h, i und l (Schüler,
+  Studierende, Kinder im letzten Kindergartenjahr) und für Berufskrankheiten nach § 177 Abs 2 und 3
+  liegt die Schwelle bei 50 (`strenge_schwelle_nie_leichter`, `einzelfall_bk_strenge_schwelle`).
+* **„Über drei Monate“ tagesgenau (`anspruchTage`, `anspruchTage_gdw`, `ganze_monate_zu_eng`):** Das Gesetz sagt „über drei Monate nach dem Eintritt des
+  Versicherungsfalles hinaus“. Mit ganzen Monaten (`anspruch`) fällt ein Anspruch weg, wenn die
+  Minderung nur wenige Tage über drei Monate hinaus dauert: Unfall am 15. Jänner, Minderung bis zum
+  16. April: ganze Monate 3, also kein Anspruch (`anspruch`), aber nach dem Kalender besteht sie über
+  die Frist hinaus (`anspruchTage`). Die Frist wird dabei wie die Monatsfristen des § 32 Abs 2 AVG
+  gerechnet (Lesart, das ASVG nennt keine eigene Regel); sie endet am gleichnamigen Tag des dritten
+  Folgemonats.
 * **Rente als Bruchteil (`teilrente_le_vollrente`, `rente_monoton`):** Die Teilrente beträgt den
   Teil der Vollrente (66⅔ v. H. der Bemessungsgrundlage), der dem Grad entspricht; sie wächst mit
   dem Grad und übersteigt die Vollrente nie. Bei 20 v. H. und 3 600 000 Cent Bemessungsgrundlage
   (36 000 Euro) beträgt sie 480 000 Cent (4 800 Euro) im Jahr (`rente_beispiel`).
 * **Schwerversehrt (`schwerversehrt_gdw_summe`):** Ab 50 v. H. in Summe der Renten.
 
-**Annahmen:** (1) „Über drei Monate“ ist im Modell eine Dauer in ganzen Monaten, größer als 3; die
-tagesgenaue Fristberechnung ist nicht modelliert. (2) Die Bemessungsgrundlage ist ein Betrag in Cent
-je Jahr, vom Aufrufer aus §§ 178 ff ermittelt; das Modell kappt sie nur nach § 178 Abs 2 (die
-Höchstbeitragsgrundlage ist Parameter). (3) Die Rente ist ein ganzzahlig abgerundeter
-Jahresbetrag (Cent).
+**Annahmen:** (1) `anspruch` rechnet „über drei Monate“ als vollendete Monate, größer als 3; das ist
+eine Unterschätzung (siehe oben), die tagesgenaue Prüfung ist `anspruchTage`. (2) Die
+Bemessungsgrundlage ist ein Betrag in Cent je Jahr, vom Aufrufer aus §§ 178 ff ermittelt (laufendes
+Entgelt, Sonderzahlungen getrennt); das Modell kappt sie nur nach § 178 Abs 2. Die tägliche
+Höchstbeitragsgrundlage ist Parameter und gilt nach dem Gesetz für das letzte Kalenderjahr **vor**
+dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Euro, siehe
+`ASVG/Beitragsgrundlage.lean`). (3) Die Rente ist ein ganzzahlig abgerundeter Jahresbetrag (Cent).
 
 ## Nicht modelliert
 
@@ -81,26 +96,60 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ASVG.Versehrtenrente
 
-/-- Mindestgrad der Minderung der Erwerbsfähigkeit in v. H.: 20 (§ 203 Abs 1), 50 für
-    Teilversicherte nach § 8 Abs 1 Z 3 lit h, i, l sowie Berufskrankheiten nach § 177 Abs 2 und 3
-    (§ 203 Abs 2). -/
+open AustrianLawLean.Grundlagen
+
+/-- Mindestgrad der Minderung der Erwerbsfähigkeit in v. H.: 20 (§ 203 Abs 1), 50 für die
+    Teilversicherten nach § 8 Abs 1 Z 3 lit h (Schüler), i (Studierende), l (Kinder im letzten
+    Kindergartenjahr) sowie für Berufskrankheiten nach § 177 Abs 2 und 3 (§ 203 Abs 2). -/
 def mindestgrad (strengeSchwelle : Bool) : Nat :=
   if strengeSchwelle then 50 else 20
 
 /-- § 203 Abs 1 und 2: Anspruch auf Versehrtenrente, wenn die Minderung der Erwerbsfähigkeit
     (`grad` in v. H.) über drei Monate nach dem Eintritt des Versicherungsfalles hinaus
-    (`dauerMonate` > 3) mindestens den Mindestgrad beträgt. -/
+    (`dauerMonate` > 3, vollendete Monate; Näherung, die tagesgenaue Prüfung ist `anspruchTage`)
+    mindestens den Mindestgrad beträgt. -/
 def anspruch (strengeSchwelle : Bool) (grad dauerMonate : Nat) : Bool :=
   decide (3 < dauerMonate) && decide (mindestgrad strengeSchwelle ≤ grad)
+
+/-- § 203 Abs 2: Eine Berufskrankheit nach § 177 Abs 2 (Einzelfallfeststellung) löst die strenge
+    Schwelle von 50 v. H. aus; die Anlagen-Berufskrankheit (Abs 1) und Nicht-Berufskrankheiten
+    nicht (Teilversicherte nach § 8 Abs 1 Z 3 lit h, i, l und § 177 Abs 3 sind nicht Teil dieser
+    Eingabe). -/
+def strengeSchwelleBK : Arbeitsunfall.Berufskrankheit → Bool
+  | .einzelfall => true
+  | .nachAnlage1 => false
+  | .keine => false
+
+/-- Ende der Drei-Monats-Frist nach dem Eintritt `d` des Versicherungsfalles: der gleichnamige Tag
+    des dritten Folgemonats, fehlt er, der letzte Tag dieses Monats (Lesart nach § 32 Abs 2 AVG, das
+    ASVG nennt keine Regel). -/
+def dreiMonateNach (d : Datum) : Datum :=
+  let gm := d.monat - 1 + 3
+  let j := d.jahr + gm / 12
+  let m := gm % 12 + 1
+  { jahr := j, monat := m, tag := min d.tag (Datum.tageImMonat j m) }
+
+/-- § 203 Abs 1 und 2 tagesgenau: Die Minderung (`grad` v. H.) besteht noch am `letzterTag`; Anspruch,
+    wenn sie über drei Monate nach dem Eintritt `unfall` des Versicherungsfalles hinaus besteht
+    (`letzterTag` liegt nach dem Ende der Frist) und den Mindestgrad erreicht. -/
+def anspruchTage (strengeSchwelle : Bool) (grad : Nat) (unfall letzterTag : Datum) : Bool :=
+  decide (mindestgrad strengeSchwelle ≤ grad) && Datum.lt (dreiMonateNach unfall) letzterTag
 
 /-- § 178 Abs 2: Die Bemessungsgrundlage beträgt jährlich höchstens das 360fache der täglichen
     Höchstbeitragsgrundlage in der Unfallversicherung im letzten Kalenderjahr vor dem Versicherungs-
     fall (Sonderzahlungen bis zum 60fachen nach § 179 hier nicht). Ergebnis in Cent. -/
 def hoechstBemessungsgrundlage (hbgTag : Nat) : Nat := 360 * hbgTag
 
-/-- Bemessungsgrundlage nach der Kappung des § 178 Abs 2 (ohne Sonderzahlungen). -/
+/-- Bemessungsgrundlage nach der Kappung des § 178 Abs 2 (laufendes Jahresentgelt ohne
+    Sonderzahlungen). -/
 def bemessungsgrundlage (hbgTag verdienstJahr : Nat) : Nat :=
   min verdienstJahr (hoechstBemessungsgrundlage hbgTag)
+
+/-- Bemessungsgrundlage nach § 178 Abs 2 mit Sonderzahlungen: laufendes Entgelt höchstens das
+    360fache, die nach § 179 zu berücksichtigenden Sonderzahlungen zusätzlich höchstens das 60fache
+    der täglichen Höchstbeitragsgrundlage. -/
+def bemessungsgrundlageMitSonderzahlung (hbgTag laufendJahr sonderzahlung : Nat) : Nat :=
+  min laufendJahr (360 * hbgTag) + min sonderzahlung (60 * hbgTag)
 
 /-- § 205 Abs 2 Z 2: Teilrente je Jahr in Cent. Die Vollrente beträgt 66⅔ v. H. der
     Bemessungsgrundlage `bgl`, die Teilrente den Teil davon, der dem Grad `grad` (v. H.)
@@ -154,6 +203,29 @@ theorem vollrente_zwei_drittel (bgl : Nat) :
   unfold vollrente jahresrente
   omega
 
+/-- Eine Berufskrankheit nach § 177 Abs 2 braucht mindestens 50 v. H.; eine nach Anlage 1 nur 20. -/
+theorem einzelfall_bk_strenge_schwelle :
+    mindestgrad (strengeSchwelleBK .einzelfall) = 50 ∧
+    mindestgrad (strengeSchwelleBK .nachAnlage1) = 20 := by
+  decide
+
+/-- Tagesgenau: genau dann Anspruch, wenn der Grad den Mindestgrad erreicht und der letzte Tag der
+    Minderung nach dem Ende der Drei-Monats-Frist liegt. -/
+theorem anspruchTage_gdw (s : Bool) (g : Nat) (u l : Datum) :
+    anspruchTage s g u l = true ↔ mindestgrad s ≤ g ∧ Datum.lt (dreiMonateNach u) l = true := by
+  simp [anspruchTage]
+
+/-- Die Rechnung in ganzen Monaten ist enger als das Gesetz: Unfall am 15. Jänner 2026, Minderung von
+    30 v. H. bis zum 16. April 2026 (drei vollendete Monate plus ein Tag): `anspruch` verneint,
+    `anspruchTage` bejaht; bis zum 15. April (genau drei Monate) beide nicht. Die Frist endet am
+    gleichnamigen Tag, bei fehlendem Tag am Monatsletzten. -/
+theorem ganze_monate_zu_eng :
+    anspruch false 30 3 = false ∧
+    anspruchTage false 30 ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = true ∧
+    anspruchTage false 30 ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = false ∧
+    dreiMonateNach ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧ dreiMonateNach ⟨2026, 1, 31⟩ = ⟨2026, 4, 30⟩ := by
+  decide
+
 /-- Die Kappung nach § 178 Abs 2 erhöht nie. -/
 theorem bemessungsgrundlage_le (hbg v : Nat) : bemessungsgrundlage hbg v ≤ v := by
   exact Nat.min_le_left _ _
@@ -180,6 +252,16 @@ theorem rente_beispiel :
 /-- Beispiel Kappung: Verdienst über dem Höchstbetrag wird gekappt (hier mit angenommener
     Höchstbeitragsgrundlage von 20 000 Cent je Tag, nur als Rechenbeispiel). -/
 example : bemessungsgrundlage 20000 9000000 = 7200000 ∧ bemessungsgrundlage 20000 3600000 = 3600000 := by
+  decide
+
+/-- Beispiel Kappung mit der Höchstbeitragsgrundlage 2026 (231 Euro je Tag, `hbgTag2026`; maßgeblich für
+    Unfälle im Jahr 2027): 360fach 83 160 Euro, bei 100 000 Euro Jahresverdienst gekappt; mit
+    Sonderzahlungen von 40 000 Euro (über dem 60fachen, das sind 13 860 Euro, daher gekappt auf diesen
+    Betrag). -/
+example :
+    bemessungsgrundlage Beitragsgrundlage.hbgTag2026 10000000 = 8316000 ∧
+    bemessungsgrundlageMitSonderzahlung Beitragsgrundlage.hbgTag2026 10000000 4000000
+      = 8316000 + 1386000 := by
   decide
 
 /-- Beispiel Schwerversehrte: 30 und 20 v. H. zusammen 50; 30 und 10 nicht. -/
