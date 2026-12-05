@@ -612,3 +612,9 @@ import AustrianLawLean.EStG.WegzugBetrieb
 import AustrianLawLean.EStG.WegzugFolgen
 import AustrianLawLean.Faelle.Wegzugsbesteuerung
 import AustrianLawLean.Fragen.Wegzug
+import AustrianLawLean.BWAG.Abgabe
+import AustrianLawLean.ErbStG.Rest
+import AustrianLawLean.Faelle.Vermoegensbelastung
+import AustrianLawLean.Fragen.Vermoegen
+import AustrianLawLean.StiftEG.Eingangssteuer
+import AustrianLawLean.Vermoegen.Belastung

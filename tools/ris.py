@@ -464,6 +464,10 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "ErbStG 1955": ["erbschafts- und schenkungssteuergesetz", "erbstg"],
+    "StiftEG 2008": ["stiftungseingangssteuergesetz", "stifteg"],
+    "BWAG": ["bodenwertabgabegesetz", "bwag"],
+    "BewG 1955": ["bewertungsgesetz 1955", "bewg"],
     "InvFG 2011": ["investmentfondsgesetz 2011", "invfg"],
     "DMSG 1923": ["denkmalschutzgesetz", "dmsg"],
     "WEviG": ["wählerevidenzgesetz 2018", "wevig"],
