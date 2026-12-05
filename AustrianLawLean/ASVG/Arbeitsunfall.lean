@@ -1,0 +1,383 @@
+/-!
+# Arbeitsunfall, Wegunfall, gleichgestellte Unfälle, Berufskrankheit (§§ 175, 176, 177 ASVG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
+§ 175 (`NOR40264390`), § 176 (`NOR40264349`), § 177 (`NOR40260727`). Eine Abfrage mit `--datum
+2027-07-01` liefert für § 175 dieselbe Dokumentnummer; eine künftige Fassung ist nicht bekannt.
+
+Zitate:
+* **§ 175 Abs 1 ASVG:** „Arbeitsunfälle sind Unfälle, die sich im örtlichen, zeitlichen und
+  ursächlichen Zusammenhang mit der die Versicherung begründenden Beschäftigung ereignen.“
+* **§ 175 Abs 1a ASVG** (Satz 1): „Arbeitsunfälle sind auch Unfälle, die sich im zeitlichen und
+  ursächlichen Zusammenhang mit der die Versicherung begründenden Beschäftigung bei Telearbeit im
+  engeren Sinn oder bei Telearbeit im weiteren Sinn ereignen.“
+* **§ 175 Abs 1a Z 1 lit a und c ASVG:** „Als Örtlichkeiten von Telearbeit im engeren Sinn gelten:
+  a) eine Wohnung, an der ein Haupt- oder Nebenwohnsitz des/der Versicherten besteht (Homeoffice),
+  […] c) Räumlichkeiten eines Coworking-Spaces; […]“ (lit b: Wohnung naher Angehöriger). „Wohnungen
+  und Räumlichkeiten nach lit. b und c gelten nur als Örtlichkeiten von Telearbeit im engeren Sinn,
+  sofern sich diese in der Nähe zur Wohnung nach lit. a oder Arbeitsstätte befinden oder die
+  Entfernung von der Wohnung nach lit. a zu Wohnungen und Räumlichkeiten nach lit. b und c dem sonst
+  üblichen Arbeitsweg entspricht.“
+* **§ 175 Abs 1a Z 2 ASVG:** „Als Örtlichkeiten von Telearbeit im weiteren Sinn gelten alle von der
+  Z 1 verschiedenen Örtlichkeiten, an denen Telearbeit ausgeübt wird und die vom/von der Versicherten
+  selbst gewählt werden.“
+* **§ 175 Abs 1b ASVG:** „Örtlichkeiten im Sinne des Abs. 1a Z 1 gelten für den Anwendungsbereich
+  dieses Bundesgesetzes als Arbeitsstätte im Sinne des Abs. 2 Z 1 und 2 sowie 5 bis 10. Für
+  Örtlichkeiten im Sinne des Abs. 1a Z 2 ist Abs. 2 nicht anzuwenden.“
+* **§ 175 Abs 2 Z 1 ASVG:** „Arbeitsunfälle sind auch Unfälle, die sich ereignen: 1. auf einem mit
+  der Beschäftigung nach Abs. 1 zusammenhängenden Weg zur oder von der Arbeits- oder
+  Ausbildungsstätte; […]“
+* **§ 175 Abs 2 Z 10 ASVG:** „auf einem Weg eines (einer) Versicherten zur oder von der Arbeits- oder
+  Ausbildungsstätte (Z 1) mit dem Zweck, ein Kind zu einer Kinderbetreuungseinrichtung, zur
+  Tagesbetreuung, in fremde Obhut oder zu einer Schule zu bringen oder von dort abzuholen, sofern
+  ihm/ihr für das Kind eine Aufsichtspflicht zukommt.“
+* **§ 175 Abs 6 ASVG:** „Verbotswidriges Handeln schließt die Annahme eines Arbeitsunfalles nicht
+  aus.“
+* **§ 176 Abs 1 Z 1 ASVG** (Anfang): „Den Arbeitsunfällen sind Unfälle gleichgestellt, die sich bei
+  nachstehenden Tätigkeiten ereignen: 1. als Teilnehmer der Betriebs(Gruppen-, Betriebshaupt)versammlung
+  sowie der Jugendversammlung oder als Mitglied des Betriebsrates […]“
+* **§ 176 Abs 1 Z 2 ASVG** (Auszug): „bei der Rettung eines Menschen aus tatsächlicher oder
+  vermuteter Lebensgefahr oder dem Versuch einer solchen Rettung, […] bei der Blutspende oder der
+  Organspende nach dem OTPG […], in allen diesen Fällen jedoch nur, wenn der Unglücksfall nicht
+  durch den Retter/die Retterin vorsätzlich herbeigeführt wurde und wenn nicht nach anderen
+  unfallversicherungs- oder unfallfürsorgerechtlichen Bestimmungen ein Leistungsanspruch besteht;“
+* **§ 177 Abs 1 ASVG:** „Als Berufskrankheiten gelten die in der Anlage 1 zu diesem Bundesgesetz
+  bezeichneten Krankheiten unter den dort angeführten Voraussetzungen, wenn sie durch Ausübung der die
+  Versicherung begründenden Beschäftigung in einem in Spalte 3 der Anlage bezeichneten Unternehmen
+  verursacht sind.“
+* **§ 177 Abs 2 ASVG:** „Eine Krankheit, die ihrer Art nach nicht in Anlage 1 zu diesem Bundesgesetz
+  enthalten ist, gilt im Einzelfall als Berufskrankheit, wenn der Träger der Unfallversicherung auf
+  Grund gesicherter wissenschaftlicher Erkenntnisse feststellt, daß diese Krankheit ausschließlich
+  oder überwiegend durch die Verwendung schädigender Stoffe oder Strahlen bei einer vom Versicherten
+  ausgeübten Beschäftigung entstanden ist; diese Feststellung bedarf zu ihrer Wirksamkeit der
+  Zustimmung des Bundesministers für soziale Verwaltung.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "ASVG §175 …" --gericht Justiz --text` (§ 175, § 175 Abs 2 Z 1, Abs 2 Z 10).
+Als Rechtssatz-Inhalt wird nur der Wortlaut des Rechtssatzes wiedergegeben; was darüber hinausgeht,
+ist als Anwendung gekennzeichnet.
+* **RS0084229 (OGH):** „Ein Arbeitsunfall liegt nur dann vor, wenn sich der Unfall im örtlichen,
+  zeitlichen und ursächlichen Zusammenhang mit der die Versicherung begründenden Beschäftigung
+  ereignet hat. Der örtliche Zusammenhang allein […] genügt nicht.“ Umgesetzt in `arbeitsunfall`.
+* **RS0084838 (OGH):** „Grundsätzlich ist nur der direkte Weg zur oder von der Arbeitsstätte nach
+  § 175 Abs 2 Z 1 ASVG versichert. Das wird in der Regel die streckenmäßig oder zeitlich kürzeste
+  Verbindung […] sein, wobei der Versicherte zwischen diesbezüglich im wesentlichen gleichen
+  Verbindungen frei wählen kann.“ Umgesetzt als `Wegstueck.arbeitsweg`.
+* **RS0114906 (OGH):** „Der Rückweg von einer eigenwirtschaftlichen Tätigkeit zur Arbeitsstätte ist
+  ebensowenig geschützt wie der Hinweg. Beide Wege sind als Einheit zu betrachten.“ Umgesetzt als
+  `Wegstueck.eigenwirtschaftlich` (Hin- und Rückweg zum privaten Ziel).
+* **RS0084858 (OGH):** Dient der Weg sowohl der versicherten Tätigkeit als auch eigenwirtschaftlichen
+  Interessen, hängt der Schutz davon ab, ob sich der Weg „eindeutig in den verschiedenen Zwecken
+  dienende Abschnitte teilen lässt“; dann ist ein Unfall auf dem privaten Wegstück kein
+  Arbeitsunfall; „Ist eine eindeutige Aufteilung des Weges nicht möglich, dann besteht der innere
+  Zusammenhang mit der versicherten Tätigkeit auf dem gesamten Weg“. Umgesetzt als
+  `Wegstueck.eigenwirtschaftlich` und `Wegstueck.gemischtNichtTrennbar`.
+* **RS0124749 (OGH):** Der Versicherungsschutz entfällt nicht, wenn eine private Besorgung „vor allem
+  hinsichtlich ihrer Dauer und Art nach natürlicher Betrachtungsweise in die geschützte Tätigkeit
+  ‚eingeschoben‘ ist und diese nur geringfügig unterbricht“ („quasi im Vorübergehen“ und „ganz
+  nebenher“). Umgesetzt als `Wegstueck.geringfuegigeUnterbrechung`; ob die Unterbrechung
+  geringfügig ist, ist „nur einzelfallbezogen“ zu beurteilen und daher Eingabe des Aufrufers.
+* **RS0084866 (OGH):** „Liegen die Wohnung des Versicherten und seine Arbeitsstätte im selben
+  Gebäude, so ist ein Arbeitsweg im Sinne des § 175 Abs 2 Z1 ASVG begrifflich nicht möglich.“
+  Umgesetzt als Feld `wohnungImArbeitsgebaeude`.
+* **RS0085020 (OGH):** „Der Weg zur Kinderbetreuung oder Schule muß ähnlich des Weges zur oder von
+  der Arbeit erfolgen, (dh daß die Begleitperson dann weiter zu ihrer Arbeitsstätte (Ausbildungsstätte)
+  geht oder fährt oder von dort kommt), um unter Versicherungsschutz zu stehen.“ Umgesetzt als Feld
+  `teilDesArbeitswegs`.
+* **RS0085024 (OGH):** Wer vor dem geplanten Arbeitsantritt den Sohn vom Kindergarten abholt, um ihn
+  in der Wohnung von der Großmutter betreuen zu lassen, hat auf dem Weg vom Kindergarten zur Wohnung
+  einen Arbeitsunfall nach § 175 Abs 2 Z 10. Beispiel in `kinderWeg_kindergarten`.
+* **RS0133633 (OGH):** Bei dienstlicher Tätigkeit in den eigenen Wohnräumlichkeiten ist
+  „entscheidendes Kriterium“, „ob die objektivierte Handlungstendenz des Versicherten ausschließlich
+  in Richtung einer dienstlichen Tätigkeit gerichtet ist“. Umgesetzt in `telearbeitUnfall`
+  (Anwendung auf Abs 1a; der Rechtssatz nennt Abs 1a nicht ausdrücklich).
+* **RS0084271 (OGH):** Bei gemischten Tätigkeiten besteht Schutz, wenn die Verrichtung „dazu bestimmt
+  war, auch betrieblichen Interessen wesentlich zu dienen“; dienen im Wesentlichen allein private
+  Interessen, ist es kein Arbeitsunfall. Umgesetzt in `ursaechlichGemischt`.
+
+## Befunde
+
+* **Nur alle drei zusammen (`arbeitsunfall_gdw`, `ort_allein_genuegt_nicht`):** Der Arbeitsunfall
+  nach Abs 1 verlangt örtlichen, zeitlichen und ursächlichen Zusammenhang gleichzeitig; ein
+  einzelner Zusammenhang reicht nie.
+* **Verbotswidrig ist egal (`verbotswidrig_egal`):** Ob der Versicherte verbotswidrig handelte,
+  ändert das Ergebnis der Wegprüfung nicht (Abs 6, nur für diese Prüfung; ob die Verbotswidrigkeit
+  den ursächlichen Zusammenhang aufhebt, ist eine Tatfrage, die das Modell nicht entscheidet).
+* **Privates Wegstück ohne Schutz (`privates_wegstueck_ungeschuetzt`):** Auf einem eindeutig
+  abtrennbaren privaten Wegstück (Einkauf, Umweg zu einem privaten Ziel) gibt es keinen Schutz,
+  auf der geringfügig unterbrochenen oder nicht trennbaren Strecke bleibt er.
+* **Kinderwege (`kinderWeg_ohne_aufsicht`, `kinderWeg_kindergarten`):** Z 10 schützt nur, wenn dem
+  Versicherten für das Kind eine Aufsichtspflicht zukommt und der Weg Teil des Arbeitswegs ist.
+* **Telearbeit (`weites_telearbeit_ohne_wegschutz`, `telearbeit_eng_wie_arbeitsstaette`):** Bei
+  Telearbeit im engeren Sinn gelten Wohnung und Coworking-Space als Arbeitsstätte, bei Telearbeit
+  im weiteren Sinn ist Abs 2 nicht anzuwenden.
+* **Rettung (`rettung_nur_ohne_vorsatz_und_anspruch`):** Die Gleichstellung nach § 176 Abs 1 Z 2
+  entfällt bei vorsätzlicher Herbeiführung des Unglücksfalls und bei Leistungsanspruch nach anderen
+  Bestimmungen.
+
+**Annahmen:** Die Einordnung eines Wegstücks (direkter Weg, geringfügige Unterbrechung, trennbar
+oder nicht) und die Frage, ob ein Zusammenhang besteht, sind unbestimmte Rechtsbegriffe und Eingabe
+des Aufrufers; das Modell ordnet nicht selbst zu. Es gilt für Unselbständige in der Unfallversicherung
+nach § 8 Abs 1 Z 1 ASVG, nicht für Schüler und Studierende (§ 175 Abs 4 und 5).
+
+## Nicht modelliert
+
+* Die übrigen Wegetatbestände des § 175 Abs 2 (Z 2 Arztweg, Z 3 bis 9 insbesondere Z 7 Wege für
+  lebenswichtige Bedürfnisse in der Arbeitspause, Z 8 Bankweg, Z 9 Fahrgemeinschaft), die Abs 3
+  (Land- und Forstwirtschaft), Abs 4 und 5 (Schüler, Studierende, Kinder), die übrigen Fälle des
+  § 176 Abs 1 (Z 3 bis 15), § 176 Abs 2 und Folgendes.
+* Die Anlage 1 zu § 177 (Liste der Berufskrankheiten): Sie ist Parameter (`inAnlage1`); ebenso die
+  Feststellung nach § 177 Abs 2 und die Zustimmung des Ministers. § 177 Abs 3 (Schüler,
+  Kinder).
+* Beweislast, Unfallanzeige, Zuständigkeit (AUVA), Leistungen der Unfallversicherung außer der
+  Versehrtenrente (siehe `ASVG/Versehrtenrente.lean`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ASVG.Arbeitsunfall
+
+/-! ## Arbeitsunfall (§ 175 Abs 1, 1a, 1b) -/
+
+/-- § 175 Abs 1: Arbeitsunfall nur bei örtlichem, zeitlichem und ursächlichem Zusammenhang mit der
+    die Versicherung begründenden Beschäftigung (alle drei zugleich). -/
+def arbeitsunfall (oertlich zeitlich ursaechlich : Bool) : Bool :=
+  oertlich && zeitlich && ursaechlich
+
+/-- RS0084271 (Anwendung auf § 175 Abs 1): Bei gemischter Tätigkeit ist der Zusammenhang
+    ursächlich, wenn die Verrichtung auch betrieblichen Interessen wesentlich dienen sollte; nur
+    private Interessen (betriebliche bloß Nebenzweck) genügen nicht. -/
+def ursaechlichGemischt (dientAuchBetrieblichWesentlich : Bool) : Bool :=
+  dientAuchBetrieblichWesentlich
+
+/-- Ort der Telearbeit (§ 175 Abs 1a Z 1 und 2). -/
+inductive Telearbeitsort where
+  /-- Z 1 lit a: Wohnung mit Haupt- oder Nebenwohnsitz (Homeoffice). -/
+  | eigeneWohnung
+  /-- Z 1 lit b: Wohnung eines nahen Angehörigen. -/
+  | wohnungAngehoeriger
+  /-- Z 1 lit c: Coworking-Space. -/
+  | coworking
+  /-- Z 2: sonst selbst gewählter Ort (Telearbeit im weiteren Sinn). -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 1a Z 1 letzter Satz: Ort ist Telearbeit im engeren Sinn. Wohnung des Angehörigen und
+    Coworking-Space nur, wenn sie in der Nähe der Wohnung oder Arbeitsstätte liegen oder die
+    Entfernung dem üblichen Arbeitsweg entspricht (`naheOderUeblich`). Sonst ist der Ort Telearbeit
+    im weiteren Sinn. -/
+def engerenSinn (o : Telearbeitsort) (naheOderUeblich : Bool) : Bool :=
+  match o with
+  | .eigeneWohnung => true
+  | .wohnungAngehoeriger => naheOderUeblich
+  | .coworking => naheOderUeblich
+  | .sonstiger => false
+
+/-- § 175 Abs 1a: Unfall bei Telearbeit (eng oder weit) braucht zeitlichen und ursächlichen
+    Zusammenhang; ein örtlicher entfällt. Ursächlich heißt nach RS0133633, dass die objektivierte
+    Handlungstendenz ausschließlich dienstlich war (`nurDienstlich`). -/
+def telearbeitUnfall (zeitlich nurDienstlich : Bool) : Bool :=
+  zeitlich && nurDienstlich
+
+/-- § 175 Abs 1b: Die Wegregeln des Abs 2 Z 1, 2 und 5 bis 10 gelten nur, wenn der Ort Telearbeit im
+    engeren Sinn ist (er gilt dann als Arbeitsstätte); bei Telearbeit im weiteren Sinn ist Abs 2
+    nicht anzuwenden. -/
+def wegregelnBeiTelearbeit (o : Telearbeitsort) (naheOderUeblich : Bool) : Bool :=
+  engerenSinn o naheOderUeblich
+
+/-! ## Wegunfall (§ 175 Abs 2 Z 1 und Z 10, Abs 6) -/
+
+/-- Art des Wegstücks, auf dem sich der Unfall ereignete (Einordnung durch den Aufrufer). -/
+inductive Wegstueck where
+  /-- Direkter Weg oder im Wesentlichen gleichwertige Verbindung (RS0084838). -/
+  | arbeitsweg
+  /-- Weg zum Bringen oder Abholen eines Kindes nach Z 10. -/
+  | kinderbringen
+  /-- Eindeutig abtrennbares eigenwirtschaftliches Wegstück, etwa Einkauf oder Umweg zu einem
+      privaten Ziel samt Rückweg (RS0084858, RS0114906). -/
+  | eigenwirtschaftlich
+  /-- Weg dient auch privaten Zwecken, lässt sich aber nicht eindeutig aufteilen (RS0084858). -/
+  | gemischtNichtTrennbar
+  /-- Private Besorgung nur geringfügig eingeschoben, „quasi im Vorübergehen“ (RS0124749). -/
+  | geringfuegigeUnterbrechung
+  deriving DecidableEq, Repr
+
+/-- Sachverhalt eines Unfalls auf einem Weg. -/
+structure Weg where
+  /-- Der Verletzte ist aufgrund einer Beschäftigung versichert (§ 175 Abs 1). -/
+  versichert : Bool := true
+  /-- Wegstück, auf dem sich der Unfall ereignete. -/
+  stueck : Wegstueck
+  /-- Ausgangs- oder Zielpunkt des Weges ist die Arbeitsstätte; bei Z 10 ist der Weg Teil des Weges
+      zur oder von der Arbeit (RS0084884, RS0085020). -/
+  teilDesArbeitswegs : Bool := true
+  /-- Wohnung und Arbeitsstätte liegen im selben Gebäude (RS0084866: kein Arbeitsweg möglich). -/
+  wohnungImArbeitsgebaeude : Bool := false
+  /-- Z 10: Dem Versicherten kommt für das Kind eine Aufsichtspflicht zu. -/
+  aufsichtspflicht : Bool := false
+  /-- Der Versicherte handelte verbotswidrig (§ 175 Abs 6; ohne Einfluss auf die Prüfung). -/
+  verbotswidrig : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 175 Abs 2 Z 1 und Z 10: Der Unfall auf dem Weg ist ein Arbeitsunfall, wenn der Verletzte
+    versichert ist, der Weg Teil des Arbeitswegs ist (Arbeitsstätte als Ausgangs- oder Zielpunkt),
+    Wohnung und Arbeitsstätte nicht im selben Gebäude liegen und das Wegstück geschützt ist: direkter
+    Weg, nicht trennbar gemischter Weg und geringfügige Unterbrechung ja; abtrennbares privates
+    Wegstück nein; Kinderweg nur mit Aufsichtspflicht (Z 10). `verbotswidrig` bleibt unbeachtet
+    (Abs 6). -/
+def wegGeschuetzt (w : Weg) : Bool :=
+  w.versichert && w.teilDesArbeitswegs && !w.wohnungImArbeitsgebaeude &&
+  match w.stueck with
+  | .arbeitsweg => true
+  | .kinderbringen => w.aufsichtspflicht
+  | .gemischtNichtTrennbar => true
+  | .geringfuegigeUnterbrechung => true
+  | .eigenwirtschaftlich => false
+
+/-- § 175 Abs 6: Verbotswidriges Handeln ändert die Wegprüfung nicht. -/
+theorem verbotswidrig_egal (w : Weg) (b : Bool) :
+    wegGeschuetzt { w with verbotswidrig := b } = wegGeschuetzt w := by
+  rfl
+
+/-! ## Gleichgestellte Unfälle (§ 176 Abs 1 Z 1 und 2) -/
+
+/-- Auswahl der Tätigkeiten des § 176 Abs 1. -/
+inductive Taetigkeit where
+  /-- Z 1: Betriebsversammlung, Mitglied des Betriebsrates und Ähnliches. -/
+  | betriebsratsarbeit
+  /-- Z 2: Rettung, Blutspende, Hilfeleistung in Unglücksfällen und Ähnliches. -/
+  | rettungOderBlutspende
+  deriving DecidableEq, Repr
+
+/-- § 176 Abs 1: Unfall bei der Tätigkeit ist einem Arbeitsunfall gleichgestellt. Z 2 gilt nur,
+    wenn der Unglücksfall nicht durch den Retter vorsätzlich herbeigeführt wurde und wenn nicht nach
+    anderen unfallversicherungs- oder unfallfürsorgerechtlichen Bestimmungen ein Leistungsanspruch
+    besteht. -/
+def gleichgestellt (t : Taetigkeit) (vorsaetzlichHerbeigefuehrt anderweitigerAnspruch : Bool) : Bool :=
+  match t with
+  | .betriebsratsarbeit => true
+  | .rettungOderBlutspende => !vorsaetzlichHerbeigefuehrt && !anderweitigerAnspruch
+
+/-! ## Berufskrankheit (§ 177 Abs 1 und 2) -/
+
+/-- Wie eine Krankheit als Berufskrankheit gilt. -/
+inductive Berufskrankheit where
+  /-- Abs 1: Krankheit der Anlage 1 unter den dort genannten Voraussetzungen. -/
+  | nachAnlage1
+  /-- Abs 2: Einzelfallfeststellung für eine Krankheit außerhalb der Anlage 1. -/
+  | einzelfall
+  /-- Keine Berufskrankheit im Sinn des § 177 Abs 1 und 2. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 177 Abs 1 und 2. Abs 1: Die Krankheit steht in Anlage 1 (Parameter `inAnlage1`), die dort
+    genannten Voraussetzungen sind erfüllt, und sie ist durch die versicherte Beschäftigung in einem
+    Unternehmen der Spalte 3 verursacht. Abs 2: Sie steht nicht in der Anlage, der Träger stellt auf
+    Grund gesicherter wissenschaftlicher Erkenntnisse fest, dass sie ausschließlich oder überwiegend
+    durch schädigende Stoffe oder Strahlen bei der Beschäftigung entstand, und der Bundesminister
+    stimmt zu. -/
+def berufskrankheit (inAnlage1 voraussetzungenErfuellt verursachtDurchBeschaeftigung
+    traegerFeststellung ministerZustimmung : Bool) : Berufskrankheit :=
+  if inAnlage1 then
+    (if voraussetzungenErfuellt && verursachtDurchBeschaeftigung then .nachAnlage1 else .keine)
+  else if traegerFeststellung && ministerZustimmung then .einzelfall
+  else .keine
+
+/-! ## Sätze -/
+
+/-- § 175 Abs 1 genau dann, wenn alle drei Zusammenhänge bestehen. -/
+theorem arbeitsunfall_gdw (o z u : Bool) :
+    arbeitsunfall o z u = true ↔ o = true ∧ z = true ∧ u = true := by
+  cases o <;> cases z <;> cases u <;> simp [arbeitsunfall]
+
+/-- RS0084229: Der örtliche Zusammenhang allein genügt nicht (und ebenso nicht der zeitliche oder
+    ursächliche allein). -/
+theorem ort_allein_genuegt_nicht :
+    arbeitsunfall true false false = false ∧ arbeitsunfall false true false = false ∧
+    arbeitsunfall false false true = false := by
+  decide
+
+/-- Ein abtrennbares privates Wegstück (Einkauf, Umweg) ist nie geschützt (RS0084858, RS0114906). -/
+theorem privates_wegstueck_ungeschuetzt (w : Weg) (h : w.stueck = .eigenwirtschaftlich) :
+    wegGeschuetzt w = false := by
+  simp [wegGeschuetzt, h]
+
+/-- Ein Kinderweg ohne Aufsichtspflicht ist nie geschützt (Z 10). -/
+theorem kinderWeg_ohne_aufsicht (w : Weg) (h : w.stueck = .kinderbringen)
+    (h2 : w.aufsichtspflicht = false) : wegGeschuetzt w = false := by
+  simp [wegGeschuetzt, h, h2]
+
+/-- Ein Weg, der nicht Teil des Arbeitswegs ist, ist nie geschützt (RS0084884, RS0085020). -/
+theorem kein_arbeitsweg_kein_schutz (w : Weg) (h : w.teilDesArbeitswegs = false) :
+    wegGeschuetzt w = false := by
+  simp [wegGeschuetzt, h]
+
+/-- Telearbeit im weiteren Sinn: Abs 2 ist nicht anzuwenden, also kein Wegschutz. -/
+theorem weites_telearbeit_ohne_wegschutz (n : Bool) :
+    wegregelnBeiTelearbeit .sonstiger n = false := by
+  rfl
+
+/-- Telearbeit im engeren Sinn: Die eigene Wohnung gilt immer als Arbeitsstätte (Abs 1b). -/
+theorem telearbeit_eng_wie_arbeitsstaette (n : Bool) :
+    wegregelnBeiTelearbeit .eigeneWohnung n = true := by
+  rfl
+
+/-- Rettung: gleichgestellt nur ohne Vorsatz des Retters und ohne anderen Leistungsanspruch. -/
+theorem rettung_nur_ohne_vorsatz_und_anspruch (v a : Bool) :
+    gleichgestellt .rettungOderBlutspende v a = true ↔ v = false ∧ a = false := by
+  cases v <;> cases a <;> simp [gleichgestellt]
+
+/-- Eine Berufskrankheit nach Abs 2 gibt es nur für Krankheiten außerhalb der Anlage 1. -/
+theorem einzelfall_nur_ausserhalb_anlage (a b c d e : Bool)
+    (h : berufskrankheit a b c d e = .einzelfall) : a = false := by
+  cases a <;> simp [berufskrankheit] at h ⊢
+  split at h <;> simp at h
+
+/-! ## Beispiele (Nicht-Leerheit, alle Ausgänge) -/
+
+/-- Beispiel: Sturz am Arbeitsplatz während der Arbeitszeit bei der Arbeit. -/
+example : arbeitsunfall true true true = true := by decide
+
+/-- Beispiel Wegstück: direkter Heimweg geschützt, Einkaufsumweg nicht, Unterbrechung im
+    Vorübergehen geschützt. -/
+example :
+    wegGeschuetzt { stueck := .arbeitsweg } = true ∧
+    wegGeschuetzt { stueck := .eigenwirtschaftlich } = false ∧
+    wegGeschuetzt { stueck := .geringfuegigeUnterbrechung } = true ∧
+    wegGeschuetzt { stueck := .gemischtNichtTrennbar } = true := by
+  decide
+
+/-- RS0085024: Kind aus dem Kindergarten abgeholt, danach zur Wohnung (Weg von der Arbeitsstätte
+    unbeeinträchtigt, Aufsichtspflicht): geschützt. -/
+theorem kinderWeg_kindergarten :
+    wegGeschuetzt { stueck := .kinderbringen, aufsichtspflicht := true } = true := by
+  decide
+
+/-- Beispiel Wohnung im Arbeitsgebäude (RS0084866): nicht geschützt. -/
+example : wegGeschuetzt { stueck := .arbeitsweg, wohnungImArbeitsgebaeude := true } = false := by
+  decide
+
+/-- Beispiel Telearbeit: Homeoffice, nur dienstlich, zeitlich: Arbeitsunfall nach Abs 1a. -/
+example : telearbeitUnfall true true = true ∧ telearbeitUnfall true false = false := by decide
+
+/-- Beispiel Telearbeitsorte: Coworking nur in der Nähe im engeren Sinn. -/
+example : engerenSinn .coworking true = true ∧ engerenSinn .coworking false = false ∧
+    engerenSinn .sonstiger true = false ∧ engerenSinn .eigeneWohnung false = true ∧
+    engerenSinn .wohnungAngehoeriger true = true := by decide
+
+/-- Beispiel Gleichstellung: Betriebsrat ja, Rettung ja, Rettung mit anderem Anspruch nein. -/
+example : gleichgestellt .betriebsratsarbeit true true = true ∧
+    gleichgestellt .rettungOderBlutspende false false = true ∧
+    gleichgestellt .rettungOderBlutspende false true = false ∧
+    gleichgestellt .rettungOderBlutspende true false = false := by decide
+
+/-- Beispiel Berufskrankheit: alle drei Ausgänge. -/
+example : berufskrankheit true true true false false = .nachAnlage1 ∧
+    berufskrankheit false false false true true = .einzelfall ∧
+    berufskrankheit true true false true true = .keine ∧
+    berufskrankheit false false false true false = .keine := by decide
+
+end AustrianLawLean.ASVG.Arbeitsunfall

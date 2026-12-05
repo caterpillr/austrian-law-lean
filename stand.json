@@ -17297,6 +17297,83 @@
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ],
       "notiz": "Betrag 2026 steht nicht im RIS-Text, Parameter"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40264390",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40264349",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40260727",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40190891",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40121022",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR12093698",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "333",
+      "dokumentnummer": "NOR12093871",
+      "dateien": [
+        "AustrianLawLean/ASVG/Dienstgeberhaftung.lean",
+        "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -20312,6 +20389,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ASVG/Rezeptgebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §175",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Arbeitsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §203",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Versehrtenrente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §333",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Dienstgeberhaftung.lean"
       ]
     }
   ],

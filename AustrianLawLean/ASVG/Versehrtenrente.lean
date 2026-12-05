@@ -1,0 +1,189 @@
+/-!
+# Versehrtenrente (§§ 203, 205 ASVG; Bemessungsgrundlage § 178 Abs 2)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ASVG (Gesetzesnummer 10008147):
+§ 203 (`NOR40121022`), § 205 (`NOR12093698`), § 178 (`NOR40190891`).
+
+Zitate:
+* **§ 203 Abs 1 ASVG:** „Anspruch auf Versehrtenrente besteht, wenn die Erwerbsfähigkeit des
+  Versehrten durch die Folgen eines Arbeitsunfalles oder eine Berufskrankheit über drei Monate nach
+  dem Eintritt des Versicherungsfalles hinaus um mindestens 20 v. H. vermindert ist; die
+  Versehrtenrente gebührt für die Dauer der Minderung der Erwerbsfähigkeit um mindestens 20 v. H.“
+* **§ 203 Abs 2 ASVG:** „Wegen Arbeitsunfällen der nach § 8 Abs. 1 Z 3 lit. h, i und l in der
+  Unfallversicherung Teilversicherten sowie wegen einer Berufskrankheit im Sinne des § 177 Abs. 2 und
+  3 besteht, außer in den Fällen des § 175 Abs. 5 Z 2, nur dann Anspruch auf Versehrtenrente, wenn die
+  dadurch bewirkte Minderung der Erwerbsfähigkeit über drei Monate nach dem Eintritt des
+  Versicherungsfalles hinaus mindestens 50 v. H. beträgt; die Versehrtenrente gebührt für die Dauer
+  der Minderung der Erwerbsfähigkeit um mindestens 50 vH.“
+* **§ 205 Abs 1 ASVG:** „Die Versehrtenrente wird nach dem Grade der durch den Arbeitsunfall oder die
+  Berufskrankheit herbeigeführten Minderung der Erwerbsfähigkeit bemessen.“
+* **§ 205 Abs 2 ASVG:** „Die Rente beträgt jährlich, solange der Versehrte infolge des Arbeitsunfalles
+  oder der Berufskrankheit 1. völlig erwerbsunfähig ist, 66⅔ v. H. der Bemessungsgrundlage
+  (Vollrente); 2. teilweise erwerbsunfähig ist, den Teil der Vollrente, der dem Grade der Minderung
+  der Erwerbsfähigkeit entspricht (Teilrente).“
+* **§ 205 Abs 4 ASVG:** „Versehrte, die Anspruch auf eine Versehrtenrente von mindestens 50 vH oder
+  auf mehrere Versehrtenrenten nach diesem oder einem anderen Bundesgesetz haben, deren Hundertsätze
+  zusammen die Zahl 50 erreichen, gelten als Schwerversehrte.“
+* **§ 178 Abs 2 ASVG:** „Die Bemessungsgrundlage beträgt jährlich höchstens das 360fache der im
+  letzten Kalenderjahr vor dem Eintritt des Versicherungsfalles geltenden täglichen
+  Höchstbeitragsgrundlage in der Unfallversicherung (§ 45 Abs. 1) zuzüglich allfälliger nach § 179
+  zu berücksichtigender Sonderzahlungen bis zum 60fachen dieser täglichen Höchstbeitragsgrundlage
+  (§ 54 Abs. 1).“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "ASVG §203 Abs1" --gericht Justiz --text`.
+* **RS0084203 (OGH):** „In den Fällen, in denen durch die Änderung der Verhältnisse ein
+  Rentenanspruch erst entsteht, muß der Grad der Minderung der Erwerbsfähigkeit des Versehrten durch
+  mehr als drei Monate geändert werden.“ Das Modell prüft nur den Regelfall (Dauer ab dem
+  Versicherungsfall), nicht die Änderung der Verhältnisse.
+* **RS0106723 (OGH):** Für die Bewertung des Ausmaßes des unfallbedingten Schadens kommt es „auf die
+  Verhältnisse im Zeitpunkt des Eintrittes der Schädigung“ an. Der Grad der Minderung der
+  Erwerbsfähigkeit ist daher Eingabe des Aufrufers (Stand zum Zeitpunkt des Versicherungsfalls).
+* **RS0106725 und RS0106722 (OGH):** Eine Verschlimmerung ohne ursächlichen Zusammenhang mit dem
+  Unfall (Nachschaden) führt nicht zu einer höheren Unfallrente. Anwendung: Der eingegebene Grad
+  muss die Unfallfolgen allein betreffen.
+* **RS0108289 (OGH):** Eine Änderung auf ein höheres Maß muss bei durchgehend mindestens 20 v. H.
+  nicht ebenfalls über drei Monate hinausreichen, um berücksichtigt zu werden.
+
+## Befunde
+
+* **Schwelle 20 und drei Monate (`anspruch_gdw`):** Ohne Minderung um mindestens 20 v. H. über drei
+  Monate nach dem Versicherungsfall gibt es keine Versehrtenrente (`zu_kurz_kein_anspruch`,
+  `unter_20_kein_anspruch`). Für Teilversicherte (Schüler, Studierende) und Berufskrankheiten nach
+  § 177 Abs 2 und 3 liegt die Schwelle bei 50 (`strenge_schwelle_nie_leichter`).
+* **Rente als Bruchteil (`teilrente_le_vollrente`, `rente_monoton`):** Die Teilrente beträgt den
+  Teil der Vollrente (66⅔ v. H. der Bemessungsgrundlage), der dem Grad entspricht; sie wächst mit
+  dem Grad und übersteigt die Vollrente nie. Bei 20 v. H. und 3 600 000 Cent Bemessungsgrundlage
+  (36 000 Euro) beträgt sie 480 000 Cent (4 800 Euro) im Jahr (`rente_beispiel`).
+* **Schwerversehrt (`schwerversehrt_gdw_summe`):** Ab 50 v. H. in Summe der Renten.
+
+**Annahmen:** (1) „Über drei Monate“ ist im Modell eine Dauer in ganzen Monaten, größer als 3; die
+tagesgenaue Fristberechnung ist nicht modelliert. (2) Die Bemessungsgrundlage ist ein Betrag in Cent
+je Jahr, vom Aufrufer aus §§ 178 ff ermittelt; das Modell kappt sie nur nach § 178 Abs 2 (die
+Höchstbeitragsgrundlage ist Parameter). (3) Die Rente ist ein ganzzahlig abgerundeter
+Jahresbetrag (Cent).
+
+## Nicht modelliert
+
+* Ermittlung der Bemessungsgrundlage im Einzelnen (§§ 178 bis 182, 179 Sonderzahlungen,
+  Mindestbemessungsgrundlagen), Wert der täglichen Höchstbeitragsgrundlage in der Unfallversicherung.
+* Wer den Grad der Minderung festlegt (Gutachten, Ermessen der Bewertung nach RS0087649), Erhöhung der
+  Teilrente bis zur Vollrente bei unverschuldeter Arbeitslosigkeit (§ 205 Abs 3, „kann“), Gesamt- und
+  Dauerrente, Rentenänderung (§ 183), Integritätsabgeltung (§ 213a), Witwen- und Waisenrente,
+  Unfallheilbehandlung und Rehabilitation, Valorisierung (Anpassung nach § 108 ASVG).
+* Mehrere Renten nach anderen Bundesgesetzen im Einzelnen (Abs 4 nimmt sie als Zahlen).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ASVG.Versehrtenrente
+
+/-- Mindestgrad der Minderung der Erwerbsfähigkeit in v. H.: 20 (§ 203 Abs 1), 50 für
+    Teilversicherte nach § 8 Abs 1 Z 3 lit h, i, l sowie Berufskrankheiten nach § 177 Abs 2 und 3
+    (§ 203 Abs 2). -/
+def mindestgrad (strengeSchwelle : Bool) : Nat :=
+  if strengeSchwelle then 50 else 20
+
+/-- § 203 Abs 1 und 2: Anspruch auf Versehrtenrente, wenn die Minderung der Erwerbsfähigkeit
+    (`grad` in v. H.) über drei Monate nach dem Eintritt des Versicherungsfalles hinaus
+    (`dauerMonate` > 3) mindestens den Mindestgrad beträgt. -/
+def anspruch (strengeSchwelle : Bool) (grad dauerMonate : Nat) : Bool :=
+  decide (3 < dauerMonate) && decide (mindestgrad strengeSchwelle ≤ grad)
+
+/-- § 178 Abs 2: Die Bemessungsgrundlage beträgt jährlich höchstens das 360fache der täglichen
+    Höchstbeitragsgrundlage in der Unfallversicherung im letzten Kalenderjahr vor dem Versicherungs-
+    fall (Sonderzahlungen bis zum 60fachen nach § 179 hier nicht). Ergebnis in Cent. -/
+def hoechstBemessungsgrundlage (hbgTag : Nat) : Nat := 360 * hbgTag
+
+/-- Bemessungsgrundlage nach der Kappung des § 178 Abs 2 (ohne Sonderzahlungen). -/
+def bemessungsgrundlage (hbgTag verdienstJahr : Nat) : Nat :=
+  min verdienstJahr (hoechstBemessungsgrundlage hbgTag)
+
+/-- § 205 Abs 2 Z 2: Teilrente je Jahr in Cent. Die Vollrente beträgt 66⅔ v. H. der
+    Bemessungsgrundlage `bgl`, die Teilrente den Teil davon, der dem Grad `grad` (v. H.)
+    entspricht: `bgl * (200/3)/100 * grad/100 = bgl * grad / 150` (abgerundet). -/
+def jahresrente (bgl grad : Nat) : Nat := bgl * grad / 150
+
+/-- § 205 Abs 2 Z 1: Vollrente (völlige Erwerbsunfähigkeit, 100 v. H.). -/
+def vollrente (bgl : Nat) : Nat := jahresrente bgl 100
+
+/-- § 205 Abs 4: Schwerversehrt ist, wer eine Versehrtenrente von mindestens 50 v. H. hat oder
+    dessen Hundertsätze mehrerer Renten zusammen 50 erreichen (die Summe deckt auch den Fall einer
+    einzigen Rente von mindestens 50 ab). -/
+def schwerversehrt (grade : List Nat) : Bool :=
+  decide (50 ≤ grade.foldl (· + ·) 0)
+
+/-! ## Sätze -/
+
+/-- Anspruch genau dann, wenn Dauer über drei Monate und Grad mindestens der Mindestgrad. -/
+theorem anspruch_gdw (s : Bool) (g d : Nat) :
+    anspruch s g d = true ↔ 3 < d ∧ mindestgrad s ≤ g := by
+  simp [anspruch]
+
+/-- Dauert die Minderung höchstens drei Monate, gibt es keinen Anspruch (auch bei Grad 100). -/
+theorem zu_kurz_kein_anspruch (s : Bool) (g d : Nat) (h : d ≤ 3) : anspruch s g d = false := by
+  simp [anspruch]
+  omega
+
+/-- Unter 20 v. H. gibt es nie einen Anspruch. -/
+theorem unter_20_kein_anspruch (s : Bool) (g d : Nat) (h : g < 20) : anspruch s g d = false := by
+  cases s <;> simp [anspruch, mindestgrad] <;> omega
+
+/-- Die strenge Schwelle (50) macht den Anspruch nie leichter als die allgemeine (20). -/
+theorem strenge_schwelle_nie_leichter (g d : Nat) (h : anspruch true g d = true) :
+    anspruch false g d = true := by
+  simp [anspruch, mindestgrad] at h ⊢
+  omega
+
+/-- Die Rente wächst mit dem Grad der Minderung. -/
+theorem rente_monoton (bgl g g' : Nat) (h : g ≤ g') : jahresrente bgl g ≤ jahresrente bgl g' := by
+  unfold jahresrente
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left bgl h)
+
+/-- Die Teilrente übersteigt die Vollrente nie (Grad höchstens 100 v. H.). -/
+theorem teilrente_le_vollrente (bgl g : Nat) (h : g ≤ 100) : jahresrente bgl g ≤ vollrente bgl :=
+  rente_monoton bgl g 100 h
+
+/-- Die Vollrente sind 66⅔ v. H. der Bemessungsgrundlage, abgerundet: Dreimal die Vollrente ist
+    höchstens zweimal die Bemessungsgrundlage und liegt um weniger als 3 darunter. -/
+theorem vollrente_zwei_drittel (bgl : Nat) :
+    3 * vollrente bgl ≤ 2 * bgl ∧ 2 * bgl < 3 * vollrente bgl + 3 := by
+  unfold vollrente jahresrente
+  omega
+
+/-- Die Kappung nach § 178 Abs 2 erhöht nie. -/
+theorem bemessungsgrundlage_le (hbg v : Nat) : bemessungsgrundlage hbg v ≤ v := by
+  exact Nat.min_le_left _ _
+
+/-- Schwerversehrt genau dann, wenn die Summe der Grade mindestens 50 beträgt. -/
+theorem schwerversehrt_gdw_summe (gs : List Nat) :
+    schwerversehrt gs = true ↔ 50 ≤ gs.foldl (· + ·) 0 := by
+  simp [schwerversehrt]
+
+/-! ## Beispiele (Nicht-Leerheit) -/
+
+/-- Beispiel: 20 v. H. über vier Monate: Anspruch; 19 v. H. oder nur drei Monate: keiner. -/
+example : anspruch false 20 4 = true ∧ anspruch false 19 12 = false ∧
+    anspruch false 40 3 = false := by decide
+
+/-- Beispiel Teilversicherte: bei 40 v. H. kein Anspruch, bei 50 v. H. ja. -/
+example : anspruch true 40 12 = false ∧ anspruch true 50 12 = true := by decide
+
+/-- Rente: Bemessungsgrundlage 36 000 Euro (3 600 000 Cent). Bei 20 v. H. 480 000 Cent, bei 100 v. H.
+    (Vollrente) 2 400 000 Cent, das sind 66⅔ v. H. -/
+theorem rente_beispiel :
+    jahresrente 3600000 20 = 480000 ∧ vollrente 3600000 = 2400000 := by decide
+
+/-- Beispiel Kappung: Verdienst über dem Höchstbetrag wird gekappt (hier mit angenommener
+    Höchstbeitragsgrundlage von 20 000 Cent je Tag, nur als Rechenbeispiel). -/
+example : bemessungsgrundlage 20000 9000000 = 7200000 ∧ bemessungsgrundlage 20000 3600000 = 3600000 := by
+  decide
+
+/-- Beispiel Schwerversehrte: 30 und 20 v. H. zusammen 50; 30 und 10 nicht. -/
+example : schwerversehrt [30, 20] = true ∧ schwerversehrt [30, 10] = false ∧
+    schwerversehrt [60] = true := by decide
+
+end AustrianLawLean.ASVG.Versehrtenrente

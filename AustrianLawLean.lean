@@ -575,3 +575,8 @@ import AustrianLawLean.ASVG.Krankengeld
 import AustrianLawLean.ASVG.Rezeptgebuehr
 import AustrianLawLean.Faelle.Krankengeldbezug
 import AustrianLawLean.Fragen.Krankenversicherung
+import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.ASVG.Dienstgeberhaftung
+import AustrianLawLean.ASVG.Versehrtenrente
+import AustrianLawLean.Faelle.Wegunfall
+import AustrianLawLean.Fragen.Unfallversicherung
