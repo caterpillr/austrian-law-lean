@@ -77,6 +77,7 @@ namespace AustrianLawLean.Faelle.Reisepaesse
 
 open PassG.Versagung PassG.Ausstellung GebG.Reisedokumente
 open Grundlagen (Datum)
+open AVG.Fristen (tagNr)
 
 /-- Der Antragstag: 4. Dezember 2026. -/
 def antragstag : Datum := ⟨2026, 12, 4⟩
@@ -106,9 +107,9 @@ theorem sabine_pass :
       .gewoehnlicherReisepass false antragstag = false ∧
     gebuehrCent (.reisepass .express false) = 14800 ∧
     anteilLandGemeinde (.reisepass .express false) true = some 8700 ∧
-    fristEnde ⟨2026, 12, 4⟩ = ⟨2027, 3, 4⟩ ∧
-    saeumig ⟨2026, 12, 4⟩ ⟨2027, 3, 4⟩ = false ∧
-    saeumig ⟨2026, 12, 4⟩ ⟨2027, 3, 5⟩ = true ∧
+    fristEnde ⟨2026, 12, 4⟩ = tagNr 2027 3 4 ∧
+    saeumig ⟨2026, 12, 4⟩ (tagNr 2027 3 4) = false ∧
+    saeumig ⟨2026, 12, 4⟩ (tagNr 2027 3 5) = true ∧
     ablaufdatum ⟨2026, 12, 4⟩ .gewoehnlicherReisepass {} = ⟨2036, 12, 4⟩ := by
   decide
 

@@ -97,7 +97,7 @@ VfGH (abgefragt: `ris.py judikatur "B-VG Art41"`, `"VolksbegehrenG 2018 §7"`, `
   Eintragung nicht.
 * **Eine Person, eine Stimme (`doppelt_zaehlt_einmal`):** Unterstützungserklärung und Eintragung zählen
   zusammen nur einmal (§ 5 Abs 4, § 8 Abs 2 VoBG).
-* **Zwei Wege, aber praktisch einer (`laender_alternative_ueberfluessig`):** Reicht in drei Ländern je ein
+* **Der zweite Weg greift nur bei kleinen Ländern (`laender_alternative_ueberfluessig`):** Reicht in drei Ländern je ein
   Sechstel, und haben diese drei Länder zusammen mindestens 600 000 Stimmberechtigte, dann sind auch die
   100 000 Eintragungen erreicht. Die Sechstel-Alternative des Art 41 Abs 2 kann das Ergebnis also nur
   ändern, wenn drei Länder zusammen weniger als 600 000 Stimmberechtigte haben (Annahme: gültige
@@ -369,9 +369,11 @@ theorem vorliegt_mono (s e e' : List Nat) (hle : punktweiseLe e e' = true)
   simp only [decide_eq_true_eq] at h ⊢
   omega
 
-/-- Die Länder-Alternative des Art 41 Abs 2 ist praktisch überflüssig: Haben drei Länder zusammen
-    mindestens 600 000 Stimmberechtigte (`s1 + s2 + s3`) und reicht in jedem ein Sechstel
-    (`s_i ≤ 6 * e_i`), so haben die drei Länder zusammen schon 100 000 Eintragungen. -/
+/-- Die Länder-Alternative des Art 41 Abs 2 ändert nur etwas, wenn drei Länder zusammen weniger als
+    600 000 Stimmberechtigte haben: Bei mindestens 600 000 (`s1 + s2 + s3`) und einem Sechstel in jedem
+    (`s_i ≤ 6 * e_i`) sind schon 100 000 Eintragungen erreicht. Ob es solche Länderdrillinge gibt, folgt
+    aus dem Theorem nicht (die Zahlen sind Eingabe); der Name `…_ueberfluessig` gilt nur unter
+    dieser Voraussetzung. -/
 theorem laender_alternative_ueberfluessig (s1 s2 s3 e1 e2 e3 : Nat)
     (h1 : s1 ≤ 6 * e1) (h2 : s2 ≤ 6 * e2) (h3 : s3 ≤ 6 * e3) (hs : 600000 ≤ s1 + s2 + s3) :
     100000 ≤ e1 + e2 + e3 := by

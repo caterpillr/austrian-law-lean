@@ -61,7 +61,9 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   besteht nach dieser grundsätzlichen Entscheidung des Verfassungsgesetzgebers sohin nur gegenüber diesen
   mit der Besorgung von Geschäften der Bundesverwaltung oder der Landesverwaltung betrauten Organen bzw
   gegenüber bestimmten Stiftungen, Fonds, Anstalten und Unternehmungen, nicht aber gegenüber Organen der
-  Gerichtsbarkeit.“ Das Modell setzt das als `keinRechtGerichtsbarkeit` um.
+  Gerichtsbarkeit.“ Das Modell setzt das als `keinRechtGerichtsbarkeit` um. Die Entscheidung betraf die Akteneinsicht eines
+  Journalisten in ein VfGH-Verfahren (Rechtsprechung); ob auch die Justizverwaltung (Geschäfte der
+  Bundesverwaltung bei Gerichten) ausgenommen ist, sagt sie nicht (siehe „Nicht modelliert“).
 * **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: „Ein öffentliches Interesse
   an der abgefragten Information ist nach dem gemäß Art. 22a Abs. 2 B-VG jedermann eingeräumten Recht
   auf Zugang zu Informationen (Informationsbegehren nach §§ 7 ff IFG) grundsätzlich nicht
@@ -82,7 +84,7 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   glaubhaft gemacht werden (§ 13 Abs 4).
 * **Börsennotierte und Gerichte (`boersennotierte_kein_zugang`, `gericht_kein_zugang`):** Gegen
   börsennotierte Unternehmungen gibt es keinen Anspruch; gegen Organe der Gerichtsbarkeit auch nicht
-  (VfGH G136/2025), sie sind nur zur proaktiven Veröffentlichung verpflichtet.
+  (VfGH G136/2025, entschieden für ein Verfahren vor dem VfGH), sie sind nur zur proaktiven Veröffentlichung verpflichtet.
 * **Selbstverwaltungskörper (`selbstverwaltung_nur_mitglieder`):** In ihrem eigenen Wirkungsbereich
   nur gegenüber Mitgliedern.
 * **Anhörung (`anhoerung_unterbleibt_nur_bei_grundrecht`):** Eine betroffene Person ist zu hören, wenn
@@ -103,6 +105,15 @@ Parameter. Die Reihenfolge der Prüfung ist keine gesetzliche Vorgabe.
   `schriftlicheAusfuehrungAuftragbar`).
 * Was „besondere Informationszugangsregelungen“ nach § 16 sind (Parameter `sonderregelung`); die VwGH-
   Rechtsprechung zum Verhältnis zu Auskunftspflichtgesetzen und zur Akteneinsicht (etwa nach AVG § 17).
+* Die Justizverwaltung (Geschäfte der Bundesverwaltung bei Gerichten, etwa Gebäude, Personal, Vergaben):
+  VfGH G136/2025 entschied nur zur Akteneinsicht in ein VfGH-Verfahren; ob ein Anspruch nach Art 22a Abs 2
+  B-VG gegen Gerichte als Verwaltungsorgane besteht, ist im Modell offen (`Stelle.gericht` deckt sie nicht
+  verlässlich ab).
+* Organe der Gesetzgebung: Art 22a Abs 2 B-VG nennt nur Organe der Bundes- und Landesverwaltung. Das BVwG hat
+  eine Säumnisbeschwerde gegen den Rechnungshof, soweit er Aufgaben nach § 3a Unv-Transparenz-G als Organ der
+  Gesetzgebung wahrnimmt, zurückgewiesen (BVwG W227 2342039-1/3E vom 30. 9. 2026, Revision zulässig; nur den
+  Spruch und die Normenliste im RIS gelesen, nicht die Begründung ausgewertet). Im Modell gibt es dafür keine
+  `Stelle`; jede Stelle ist Verwaltung, Gericht oder Selbstverwaltung.
 * Die Frist (siehe `Verfahren.lean`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -157,7 +168,7 @@ inductive Recht where
   /-- Besondere Zugangsregelung in anderem Gesetz: das IFG ist nicht anzuwenden (§ 16). -/
   | andereRegelung
   /-- Gegenüber Organen der Gerichtsbarkeit besteht kein Recht auf Zugang nach Art 22a B-VG
-      (VfGH G136/2025). -/
+      (VfGH G136/2025, zur Rechtsprechung; die Justizverwaltung ist damit nicht entschieden). -/
   | keinRechtGerichtsbarkeit
   deriving DecidableEq, Repr
 
@@ -250,7 +261,8 @@ theorem boersennotierte_kein_zugang (p : Privat) (b : Begehren) (hp : p.boersenn
   have : p.informationspflichtig = false := boersennotiert_nie_informationspflichtig p hp
   simp [entscheide, recht, this, h1]
 
-/-- Befund (VfGH G136/2025): Gegenüber Organen der Gerichtsbarkeit besteht kein Recht auf Zugang. -/
+/-- Befund (VfGH G136/2025): Gegenüber Organen der Gerichtsbarkeit (Rechtsprechung) besteht kein Recht auf
+    Zugang. `Stelle.gericht` steht im Modell für diese Organe, nicht für Justizverwaltungsgeschäfte. -/
 theorem gericht_kein_zugang (b : Begehren) (h1 : b.sonderregelung = false) :
     entscheide .gericht b = .keinRecht .keinRechtGerichtsbarkeit := by
   simp [entscheide, recht, h1]

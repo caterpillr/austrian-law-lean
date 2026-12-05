@@ -117,6 +117,7 @@ Gemeinde und Jahr; ob Kommunalsteuer entrichtet werden musste, ergibt sich aus `
 * Der betriebliche Beitrag im Gründungsjahr (§ 8 Abs 3 Satz 2 bis 4) und die Befreiung nach § 8 Z 2 KommStG
   (Parameter `befreit`), Prüfung der Kommunalsteuer (§ 14 Abs 5 und 6), Körperschaften öffentlichen Rechts
   (§ 3 Abs 5 nur als Schalter), Übergangsrecht (§ 21).
+* Die Aufteilung des Abzugs nach § 9 KommStG auf mehrere Gemeinden (§ 10 KommStG) bei der Prüfung nach § 4 Abs 1.
 * Die Festsetzung der Höhe durch den Stiftungsrat und die Genehmigung durch die Regulierungsbehörde (§ 31
   Abs 1 bis 10 ORF-G) sowie die Mittelgrenze von 710 bzw. 780 Millionen Euro (§ 31 Abs 19 Z 1, Abs 20 ff).
 
@@ -280,8 +281,10 @@ def betriebMonat (f : Fassung) (loehne : List Nat) (befreit : Bool) : Nat :=
   beitraege f loehne befreit * beitragMonat
 
 /-- § 4 Abs 1: Musste der Unternehmer im Vorjahr Kommunalsteuer entrichten? Eingabe: die
-    Bemessungsgrundlagen der zwölf Kalendermonate je Betriebsstätte in Cent; Steuer fällt an, wenn in
-    mindestens einem Monat die Kommunalsteuer nach § 9 KommStG größer als null ist. -/
+    Bemessungsgrundlagen der zwölf Kalendermonate **des Unternehmens** (alle Betriebsstätten zusammen) in
+    Cent; § 9 Satz 2 KommStG gibt den Abzug „bei einem Unternehmen“, nicht je Betriebsstätte. Steuer fällt an,
+    wenn in mindestens einem Monat die Kommunalsteuer nach § 9 KommStG größer als null ist. Die Aufteilung
+    des Abzugs auf mehrere Gemeinden (§ 10 KommStG) ist nicht modelliert. -/
 def musstKommunalsteuerEntrichten (monate : List Nat) : Bool :=
   monate.any fun b => decide (0 < KommStG.Kommunalsteuer.steuer b)
 

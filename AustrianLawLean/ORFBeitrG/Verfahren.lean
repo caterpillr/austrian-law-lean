@@ -52,8 +52,9 @@ ORF-Beitrags-Gesetz 2024)“. Das Modell zählt daher den Beitrag je Monat und d
   sechs Monate gilt nach § 17 Abs 5 im privaten Bereich.
 * **Säumniszuschlag höchstens ein Zehntel (`saeumniszuschlag_hoechstens_zehntel`):** Zehn Prozent des
   Rückstands sind die Obergrenze; „kann“ heißt, die Gesellschaft muss nicht.
-* **Nachholen schützt vor Strafe (`nachholen_schuetzt`):** Wer die Meldung unterlassen hat, aber die Angaben
-  auf Verlangen fristgerecht wahrheitsgemäß macht, ist nicht zu bestrafen (§ 18 Abs 2).
+* **Nachholen schützt vor Strafe (`nachholen_schuetzt`):** Wer die Meldung unterlassen hat (nicht gemeldet), aber
+  die Angaben auf Verlangen fristgerecht wahrheitsgemäß macht, ist nicht zu bestrafen (§ 18 Abs 2). Wer
+  unrichtig gemeldet hat, wird durch Nachholen nicht straffrei (`unrichtige_meldung_bleibt_strafbar`).
 * **Frist (`frist_14_tage`):** Der Beitrag ist am vierzehnten Tag nach der Zustellung der
   Zahlungsaufforderung noch rechtzeitig, am fünfzehnten nicht.
 
@@ -163,15 +164,23 @@ def betrieblicheMeldungRechtzeitig (m t : Nat) : Bool := decide (m < 4 ∨ (m = 
 
 /-- § 18 Abs 1 Z 1 und Abs 2: Die Meldung wurde erstattet (`gemeldet`) und war richtig (`richtig`), oder
     sie wurde unterlassen, aber die Angaben nach § 14 auf Verlangen der Gesellschaft fristgerecht und
-    wahrheitsgemäß gemacht (`nachgeholt`). Strafbar ist, wer weder rechtzeitig meldet noch nachholt. -/
+    wahrheitsgemäß gemacht (`nachgeholt`). § 18 Abs 2 nimmt nur den aus, der die Meldung „unterlassen“
+    hat: Wer unrichtig gemeldet hat (`gemeldet` und nicht `richtig`), bleibt auch bei Nachholen strafbar. -/
 def strafbarMeldung (gemeldet richtig nachgeholt : Bool) : Bool :=
-  (!gemeldet || !richtig) && !nachgeholt
+  (gemeldet && !richtig) || (!gemeldet && !nachgeholt)
 
 /-- § 18 Abs 1: Höchststrafe in Cent (2 180 Euro). -/
 def hoechststrafe : Nat := 218000
 
-/-- Befund: Wer die Angaben auf Verlangen fristgerecht nachholt, ist nicht zu bestrafen (§ 18 Abs 2). -/
-theorem nachholen_schuetzt (gemeldet richtig : Bool) : strafbarMeldung gemeldet richtig true = false := by
+/-- Befund: Wer die Meldung unterlassen hat und die Angaben auf Verlangen fristgerecht nachholt, ist nicht zu
+    bestrafen (§ 18 Abs 2). -/
+theorem nachholen_schuetzt (richtig : Bool) : strafbarMeldung false richtig true = false := by
+  simp [strafbarMeldung]
+
+/-- Gegenstück: Wer unrichtig gemeldet hat, bleibt auch bei Nachholen strafbar (§ 18 Abs 2 gilt nur für die
+    unterlassene Meldung; Wortlaut, keine Rechtsprechung gefunden). -/
+theorem unrichtige_meldung_bleibt_strafbar (nachgeholt : Bool) :
+    strafbarMeldung true false nachgeholt = true := by
   simp [strafbarMeldung]
 
 /-- Befund: Eine rechtzeitige, richtige Meldung ist nie strafbar. -/
@@ -195,7 +204,7 @@ theorem beispiel_zahlweisen :
     nicht nachgeholte Meldung und die unrichtige Meldung. -/
 theorem beispiel_meldung :
     betrieblicheMeldungRechtzeitig 4 15 = true ∧ betrieblicheMeldungRechtzeitig 4 16 = false ∧
-    strafbarMeldung false true false = true ∧ strafbarMeldung true false false = true ∧
+    strafbarMeldung false true false = true ∧ strafbarMeldung true false true = true ∧
     strafbarMeldung false true true = false := by
   decide
 

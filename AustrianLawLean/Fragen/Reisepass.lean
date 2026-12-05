@@ -76,11 +76,12 @@ theorem frage_zweite_staatsangehoerigkeit :
 open PassG.Ausstellung in
 /-- **Frage:** Ich habe am 30. November 2026 meinen Reisepass beantragt. Bis wann muss die Behörde
     entscheiden?
-    **Antwort:** Ja, es gibt eine Frist: nach § 17 Abs 1 PassG binnen drei Monaten, hier bis zum
-    28. Februar 2027; danach kann Säumnisbeschwerde nach § 8 VwGVG erhoben werden. -/
+    **Antwort:** Ja, es gibt eine Frist: nach § 17 Abs 1 PassG binnen drei Monaten. Der 28. Februar 2027
+    ist ein Sonntag, die Frist endet daher (§ 33 Abs 2 AVG, im Modell angewandt) am Montag, 1. März 2027;
+    danach, ab 2. März, kann Säumnisbeschwerde nach § 8 VwGVG erhoben werden. -/
 theorem frage_entscheidungsfrist :
-    fristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ ∧
-    saeumig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = true := by
+    fristEnde ⟨2026, 11, 30⟩ = AVG.Fristen.tagNr 2027 3 1 ∧
+    saeumig ⟨2026, 11, 30⟩ (AVG.Fristen.tagNr 2027 3 2) = true := by
   decide
 
 end AustrianLawLean.Fragen.Reisepass

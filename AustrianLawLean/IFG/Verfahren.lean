@@ -111,7 +111,11 @@ Abgefragt: `ris.py judikatur "IFG §11"` beim VwGH (8 Rechtssätze), `"IFG §6"`
 Monate zum gleichen Datum, Verschiebung nach § 33 Abs 2 AVG bei freiem Tag). Dass § 33 Abs 2 AVG auch die
 Frist des § 8 Abs 1 IFG und die Entscheidungsfrist des § 11 verschiebt, ist eine Anwendung (das IFG
 verweist in § 7 Abs 4 auf das EGVG, also auf das AVG), keine Aussage des IFG selbst und nicht durch
-Rechtsprechung geprüft. Der Zeitpunkt der „Nichtgewährung“ als Voraussetzung des Bescheidantrags ist
+Rechtsprechung geprüft. Dasselbe gilt für die Fristen gegenüber Privaten (§ 14 Abs 2: vier Wochen für den
+Antrag an das Verwaltungsgericht; § 14 Abs 8: zwei Monate Entscheidungsfrist des Gerichts): Das Modell
+verschiebt sie nach § 33 Abs 2 AVG (für das Gericht über § 17 VwGVG), ohne dass das IFG oder eine Entscheidung
+es sagt. Die verlängerte Frist nach § 8 Abs 2 rechnet das Modell vom bereits verschobenen Ende der ersten
+Frist aus (Wortlaut: „weitere vier Wochen“), auch das ist eine Lesart. Der Zeitpunkt der „Nichtgewährung“ als Voraussetzung des Bescheidantrags ist
 ein Parameter.
 
 ## Nicht modelliert

@@ -97,9 +97,10 @@ nur die Frist.
 * **Zehn Jahre, bei Dienstpässen fünf (`gueltigkeit_hoechstens_zehn_jahre`,
   `dienstpass_hoechstens_fuenf_jahre`):** Keine Kürzung gibt zehn Jahre; jede Kürzung macht die Dauer
   nie länger. Eine Verlängerung gibt es nie (`verlaengerung_nie`).
-* **Entscheidungsfrist (`frist_ende_februar`, `saeumig_erst_nach_fristende`):** Wer am 30. November
-  2026 beantragt, hat die Frist bis zum 28. Februar 2027 (das Modell rechnet wie § 32 Abs 2 AVG:
-  fehlt der Tag im letzten Monat, gilt dessen letzter Tag).
+* **Entscheidungsfrist (`frist_ende_marz`, `saeumig_erst_nach_fristende`):** Wer am 30. November
+  2026 beantragt, hat die Frist bis zum Montag, 1. März 2027: Das Modell rechnet nach § 32 Abs 2 AVG (fehlt
+  der Tag im letzten Monat, gilt dessen letzter Tag, hier Sonntag der 28. Februar) und verschiebt nach
+  § 33 Abs 2 AVG auf den nächsten Werktag (Analogie, siehe `VwGVG.Beschwerde`).
 
 **Annahmen:** (1) Alter in vollendeten Lebensjahren nach der zivilrechtlichen Regel (Stichtag:
 Antragstag), mündig ab 14, volljährig ab 18 (ABGB § 21 Abs 2). (2) Die Obsorge wird nur als beide, nur
@@ -130,7 +131,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.PassG.Ausstellung
 
 open PassG.Versagung ABGB.Obsorge ABGB.Geschaeftsfaehigkeit
-open AVG.Fristen (Datum Datum.toTag plusMonate)
+open AVG.Fristen (Datum Datum.toTag plusMonate Tag tagNr fristEndeMonate kalender2026)
 
 /-! ## Staatsbürgerschaft (§ 4) -/
 
@@ -465,20 +466,23 @@ theorem oertliche_zustaendigkeit_beispiele :
 
 /-! ## Entscheidungsfrist (§ 17 Abs 1) -/
 
-/-- § 17 Abs 1: Entscheidungsfrist drei Monate (Ende nach § 32 Abs 2 AVG, ohne Werktagsverschiebung). -/
-def fristEnde (antrag : Datum) : Datum := plusMonate antrag 3
+/-- § 17 Abs 1: Entscheidungsfrist drei Monate. Ende nach § 32 Abs 2 AVG, bei freiem Endtag (Samstag,
+    Sonntag, Feiertag) nach § 33 Abs 2 AVG am nächsten Werktag (Kalender 2026/27; die Verschiebung auf die
+    Entscheidungsfrist ist Analogie zu VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`). -/
+def fristEnde (antrag : Datum) : Tag := fristEndeMonate kalender2026 antrag 3
 
 /-- Säumig ist die Behörde, wenn der Stichtag nach dem Fristende liegt; dann gilt § 8 VwGVG
     (Säumnisbeschwerde). -/
-def saeumig (antrag stichtag : Datum) : Bool := decide ((fristEnde antrag).toTag < stichtag.toTag)
+def saeumig (antrag : Datum) (stichtag : Tag) : Bool := decide (fristEnde antrag < stichtag)
 
-/-- Befund: Beantragt am 30. November 2026, endet die Frist am 28. Februar 2027. -/
-theorem frist_ende_februar : fristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ := by decide
+/-- Befund: Beantragt am 30. November 2026, wäre der rechnerische Endtag Sonntag, der 28. Februar 2027;
+    die Frist endet daher erst am Montag, dem 1. März 2027. -/
+theorem frist_ende_marz : fristEnde ⟨2026, 11, 30⟩ = tagNr 2027 3 1 := by decide
 
-/-- Befund: Säumig ist die Behörde erst am Tag nach dem Fristende. -/
+/-- Befund: Säumig ist die Behörde erst am Tag nach dem (verschobenen) Fristende. -/
 theorem saeumig_erst_nach_fristende :
-    saeumig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = false ∧
-    saeumig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = true := by
+    saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 1) = false ∧
+    saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 2) = true := by
   decide
 
 end AustrianLawLean.PassG.Ausstellung
