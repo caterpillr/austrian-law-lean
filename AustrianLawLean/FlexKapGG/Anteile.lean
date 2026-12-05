@@ -162,8 +162,13 @@ def hatStimmrecht : Anteilsart → Bool
   | .geschaeftsanteil => true
   | .unternehmenswertAnteil => false
 
-/-- § 9 Abs 5 Satz 1: Beschlüsse über die Änderung ihrer Gewinn- und Liquidationsrechte oder die
-    Umwandlung brauchen die Zustimmung aller betroffenen Unternehmenswert-Beteiligten. -/
+/-- § 9 Abs 5 Satz 1: Beschlüsse über die Änderung ihrer Rechte (Abs 3) oder die Umwandlung in
+    Geschäftsanteile (Abs 9) brauchen die Zustimmung aller betroffenen Unternehmenswert-Beteiligten.
+    Nicht modelliert: Satz 3 (keine Zustimmung nötig, wenn der Gesellschaftsvertrag die
+    Gleichbehandlung mit den Gründungsgesellschafterinnen vorsieht und bei Einräumung ausdrücklich
+    vorbehalten wurde, dass später ausgegebene Anteile besser gestellt sein dürfen), und weitere Fälle
+    nach dem Gesellschaftsvertrag. Der Parameter ist darum nur im Regelfall ohne Gleichbehandlungsklausel
+    die Antwort. -/
 def zustimmungUwaNoetig (aenderungRechteOderUmwandlung : Bool) : Bool := aenderungRechteOderUmwandlung
 
 /-- § 12 Abs 1 und § 9 Abs 6: Formgerecht ist bei Geschäftsanteilen der Notariatsakt oder die Urkunde

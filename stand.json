@@ -3048,10 +3048,13 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40254708",
+      "bekannt": [
+        "NOR40281605"
+      ],
       "dateien": [
         "AustrianLawLean/WiEReG/Eigentuemer.lean"
       ],
-      "notiz": "Z 1 lit a und b; RIS-Fassung ab 2024-12-10, im RIS bis 2027-07-09 geführt"
+      "notiz": "Z 1 lit a und b; RIS-Fassung ab 2024-12-10, im RIS bis 2027-07-09 geführt; NOR40281605 (WiEReG 2027, BGBl. I Nr. 94/2026, ab 2027-07-10) verweist auf VO (EU) 2024/1624 (25 % oder mehr), als Spannung und Vergleich mindestensViertel vermerkt"
     },
     {
       "kurz": "WiEReG",
@@ -3059,6 +3062,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40281497",
+      "bekannt": [
+        "NOR40281609"
+      ],
       "dateien": [
         "AustrianLawLean/WiEReG/Eigentuemer.lean"
       ],
@@ -4384,6 +4390,10 @@
       "art": "§",
       "nummer": "22",
       "dokumentnummer": "NOR40269396",
+      "bekannt": [
+        "NOR40279875"
+      ],
+      "notiz": "NOR40279875 (ab Wirtschaftsjahren nach 31.12.2027, BGBl. I Nr. 62/2026): Abs 1 Satz 2, 24 % für Einkommensteile über 1 000 000 Euro; in KStG/Koerperschaftsteuer.lean (satzObere, steuerJahr) modelliert.",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"

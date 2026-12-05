@@ -22,6 +22,17 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Spannungen
+
+### Das Zahlungsverbot beginnt mit der materiellen Insolvenz, nicht erst mit Ablauf der Antragsfrist
+**Art:** Höchstgericht
+
+**Wortlaut:** § 25 Abs 3 Z 2 GmbHG: „2. nach dem Zeitpunkte, in dem sie die Eröffnung des Insolvenzverfahrens zu begehren verpflichtet waren, Zahlungen geleistet werden.“ (`NOR40173820`)
+
+**Rechtsprechung:** OGH RS0131905 (ECLI:AT:OGH0002:2017:RS0131905): „Sowohl bei der AG als auch bei der GmbH beginnt das Zahlungsverbot grundsätzlich mit dem Eintritt der materiellen Insolvenz und nicht unter Umständen erst 60 Tage nach Eintritt der Zahlungsunfähigkeit oder Überschuldung.“ Die Ausnahme sorgfaltsgemäßer Zahlungen (RS0131906) steht im Gesetz nicht.
+
+**Modell:** Folgt der Rechtsprechung (`zahlungErsatzpflichtig`, Parameter `ausnahme` für RS0131906). Der Unterschied am Beispiel: `zahlung_in_der_frist` (Zahlung am 10. Tag: `zahlungErsatzpflichtig 0 10 false = true`, `zahlungErsatzpflichtigWortlaut 0 10 false = false`).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GmbHG §25 Abs3"` und `"GmbHG §36"`, Gericht `Justiz`.

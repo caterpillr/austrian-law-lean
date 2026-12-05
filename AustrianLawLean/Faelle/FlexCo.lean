@@ -48,7 +48,8 @@ Ein Gründungsabend berührt vier Module: GmbHG (Gründung, Beschlüsse), FlexKa
   des Stammkapitals und sind wirtschaftliche Eigentümerinnen; Ida (unter 2 %) nicht. Die Meldung ist
   binnen vier Wochen nach der Eintragung fällig.
 * **Variante vier mal 25 % statt zwei mal 50 % (`variante_vier_mal_25`):** Vier Gründerinnen mit je 25 %
-  sind nach Anteilen niemand wirtschaftlicher Eigentümer (es gilt die oberste Führungsebene), keine ist
+  sind nach Anteilen niemand wirtschaftlicher Eigentümer (es gilt die oberste Führungsebene; so nur
+  bis 9. Juli 2027, danach genügen 25 %, siehe `WiEReG.Eigentuemer` `## Spannungen`), keine ist
   wesentlich beteiligt und keine kann eine Dreiviertelmehrheit sperren: jede ist als Geschäftsführerin
   ASVG-Dienstnehmerin mit Lohnsteuer, Arbeitslosenversicherung und Abfertigung neu. Nora und Selma mit
   je 50 % beziehen dagegen Einkünfte aus sonstiger selbständiger Arbeit und sind nach dem GSVG

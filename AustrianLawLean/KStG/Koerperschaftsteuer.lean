@@ -66,7 +66,11 @@ gesehen) und `"KStG 1988 §22"`.
   späteren Jahren angerechnet, soweit die tatsächliche Steuer die Mindeststeuer übersteigt. Über die
   Jahre zahlt die GmbH so nie mehr als die tatsächliche Steuer plus offenen Vortrag.
 * **Nie weniger als die Mindeststeuer (`zahlung_mindestens_mindeststeuer`).**
-* **Der Satz ist ab 2024 gleich 23 % (`satz_ab_2024`)**, 2023 waren es 24 %.
+* **Der Grundsatz ist ab 2024 gleich 23 % (`satz_ab_2024`)**, 2023 waren es 24 %. **Ab dem
+  Veranlagungsjahr 2028 (BGBl. I Nr. 62/2026) gilt das nur noch bis 1 000 000 Euro Einkommen**, für
+  Einkommensteile darüber 24 % (`satzObere`, `steuerJahr`); diese Fassung (`NOR40279875`) ist am
+  6. Dezember 2026 noch nicht in Kraft (§ 26c: Wirtschaftsjahre, die nach dem 31. Dezember 2027
+  beginnen).
 
 **Annahmen:** Beträge in Cent, Steuer auf volle Cent abgerundet (das Gesetz nennt hier keine Rundung;
 der Bescheid rundet nach § 39 Abs 3 EStG auf volle Euro, nicht modelliert). Das Einkommen ist eine
@@ -128,10 +132,32 @@ def einkommen (einkuenfte abzuege : Int) : Int := einkuenfte - abzuege
 
 /-! ## Steuersatz (§ 22) -/
 
-/-- § 22 Abs 1: der Satz in Prozent. 2023: 24 %, ab 2024: 23 %. Für frühere Jahre gibt das Modell
-    `none` (nicht modelliert). -/
+/-- § 22 Abs 1 Satz 1: der Grundsatz in Prozent. 2023: 24 %, ab 2024: 23 %. Für frühere Jahre gibt das
+    Modell `none` (nicht modelliert). Für Wirtschaftsjahre, die nach dem 31. Dezember 2027 beginnen,
+    gilt dieser Satz nur noch bis 1 000 000 Euro Einkommen (`satzObere`, BGBl. I Nr. 62/2026). -/
 def satz (jahr : Nat) : Option Nat :=
   if jahr = 2023 then some 24 else if 2024 ≤ jahr then some 23 else none
+
+/-- § 22 Abs 1 Satz 2 idF BGBl. I Nr. 62/2026 (ab dem Veranlagungsjahr 2028): Für Einkommensteile über
+    1 000 000 Euro erhöht sich der Satz auf 24 %. Vorher gibt es nur den Grundsatz. -/
+def satzObere (jahr : Nat) : Option Nat :=
+  if 2028 ≤ jahr then some 24 else satz jahr
+
+/-- Die Grenze des Grundsatzes ab 2028: 1 000 000 Euro, in Cent. -/
+def obergrenze : Nat := 100000000
+
+/-- Die Körperschaftsteuer in Cent im Jahr `jahr` mit der Staffel ab 2028 (23 % bis 1 000 000 Euro,
+    darüber 24 %); `none` für Jahre vor 2023. Ein negatives Einkommen ergibt null. -/
+def steuerJahr (jahr : Nat) (einkommen : Int) : Option Nat :=
+  match satz jahr, satzObere jahr with
+  | some a, some b =>
+      some ((min einkommen.toNat obergrenze) * a / 100 + (einkommen.toNat - obergrenze) * b / 100)
+  | _, _ => none
+
+/-- Ab 2028 sind bei 2 000 000 Euro Einkommen 470 000 Euro Steuer fällig (230 000 Euro auf die ersten
+    Millionen, 240 000 Euro auf die zweite), 2027 waren es 460 000 Euro. -/
+example : steuerJahr 2028 200000000 = some 47000000 ∧ steuerJahr 2027 200000000 = some 46000000 := by
+  decide
 
 /-- § 22 Abs 1: die Körperschaftsteuer in Cent bei einem Satz von `s` Prozent. Ein negatives oder
     verschwindendes Einkommen ergibt keine Steuer. -/

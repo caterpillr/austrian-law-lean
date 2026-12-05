@@ -62,6 +62,9 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Wortlaut in den importiert
 
 ## Nicht modelliert
 
+* Dass die Websitegestaltung ein „Dienstleistungsbetrieb“ mit 20 % Pauschale ist, ist eine Annahme: Das
+  hängt von der Branchenkennzahl nach § 1 Abs 1 Dienstleistungsbetriebe-Verordnung ab
+  und ist hier nicht geprüft; sonst gilt der Satz von 45 %.
 * Sozialversicherung (GSVG): Die Beiträge sind eine Annahme im Sachverhalt (4 000 Euro). Nicht
   abgebildet sind Mindestbeitragsgrundlage, Beitragsgrundlage nach dem Gewinn, Kleinunternehmergrenze
   der Sozialversicherung und die Pflichtversicherung als Angestellte neben der Gewerbeversicherung.

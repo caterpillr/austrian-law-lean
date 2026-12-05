@@ -126,7 +126,11 @@ def kuGewinn (b : Betriebsart) (e svBeitraege : Nat) : Int :=
     § 22 oder § 23 fallen, keine Buchführung besteht und die Umsatzsteuerbefreiung für sämtliche
     Umsätze des Jahres anwendbar ist oder nur deswegen nicht anwendbar ist, weil auf sie verzichtet
     wurde (`.steuerpflichtigWegenVerzicht` steht nur für Fälle, in denen die Umsatzgrenzen sonst
-    erfüllt wären). -/
+    erfüllt wären). Nicht modelliert: Z 1 nimmt Gesellschafter nach § 22 Z 2 zweiter Teilstrich,
+    Aufsichtsratsmitglieder und Stiftungsvorstände aus; Z 2 erster Spiegelstrich (die Befreiung ist nur
+    deshalb nicht anwendbar, weil auch Umsätze aus nicht pauschalierbaren Einkünften erzielt wurden)
+    und Satz 2 (eine andere Befreiung ohne Vorsteuerabzug geht vor). Das Modell kann die Pauschalierung
+    daher in diesen Fällen zu Unrecht verneinen (Z 2) bzw. bejahen (Z 1). -/
 def kuMoeglich (einkunftsart2223 keineBuchfuehrung : Bool) (l : Kleinunternehmer.Lage) : Bool :=
   einkunftsart2223 && keineBuchfuehrung &&
     (l == .befreit || l == .befreitBisJahresende || l == .steuerpflichtigWegenVerzicht)

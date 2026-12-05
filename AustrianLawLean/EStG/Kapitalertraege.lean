@@ -134,7 +134,9 @@ def kest (e : Ertrag) (betrag : Nat) : Option Nat :=
 def nettoDividende (betrag : Nat) : Nat := betrag - betrag * 275 / 1000
 
 /-- § 93 Abs 1a: Satz in Prozent für Körperschaften als Schuldner, wenn der Abzugsverpflichtete den
-    Körperschaftsteuersatz einbehält: 24 % (2023), 23 % ab 2024. Für frühere Jahre `none`. -/
+    Körperschaftsteuersatz einbehält: 24 % (2023), 23 % ab 2024 (der Grundsatz; der erhöhte Satz von
+    24 % über 1 000 000 Euro ab 2028, `KStG.Koerperschaftsteuer.satzObere`, ist hier nicht
+    übernommen). Für frühere Jahre `none`. -/
 def kestKoerperschaft (jahr : Nat) : Option Nat := KStG.Koerperschaftsteuer.satz jahr
 
 /-- § 94 Z 2: Keine Kapitalertragsteuer, wenn der Empfänger eine Körperschaft (§ 1 Abs 2 KStG) ist,

@@ -55,7 +55,9 @@ Keine eigene zitiert.
   gegenüber der Gesellschaft (§ 20 Abs 1 und 2).
 * **Der sichere Hafen schützt nicht bei Ausschüttung und Zahlung nach Insolvenzreife
   (`ausschuettung_nie_sorgfaltsgemaess`):** § 25 Abs 3 Z 1 und 2 führen zur Ersatzpflicht, die
-  Business Judgment Rule des Abs 1a greift dann nicht.
+  Business Judgment Rule des Abs 1a greift dann nicht. Bei der Zahlung nach Insolvenzreife gilt das
+  nach OGH RS0131906 nicht für sorgfaltsgemäße Zahlungen (`zahlungNachInsolvenzreife true`); siehe
+  `IO.InsolvenzGmbH` und dort `## Spannungen`.
 
 **Annahmen:** Die Disqualifikation endet im Modell nach 36 ganzen Monaten ab Rechtskraft; ob eine
 konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Ob eine Entscheidung auf
@@ -63,6 +65,8 @@ konkrete Straftat zum Katalog des § 15 Abs 1a gehört, ist ein Parameter. Ob ei
 
 ## Nicht modelliert
 
+* Verurteilung durch ein ausländisches Gericht wegen einer vergleichbaren Tat (§ 15 Abs 1b: gilt wie
+  Abs 1a; im Modell nur über den Parameter `katalogtat`, den der Aufrufer setzt).
 * Bestellung im Gesellschaftsvertrag (§ 15 Abs 1 Satz 4, Abs 2, 3), Abberufung (§ 16), Eintragung, die
   Vertretung bei Insichgeschäften (§ 18 Abs 5), passive Vertretung (§ 18 Abs 4).
 * Verjährung (§ 25 Abs 6), Verzicht und Vergleich (§ 25 Abs 7 mit § 10 Abs 6), Haftung nach § 25
@@ -137,8 +141,11 @@ inductive Handlung where
   | unternehmerischeEntscheidung (sachfremd angemesseneInfo : Bool)
   /-- Vermögensverteilung entgegen Gesetz oder Gesellschaftsvertrag (§ 25 Abs 3 Z 1). -/
   | ausschuettungEntgegenGesetz
-  /-- Zahlung nach dem Zeitpunkt der Insolvenzantragspflicht (§ 25 Abs 3 Z 2). -/
-  | zahlungNachInsolvenzreife
+  /-- Zahlung nach Eintritt der materiellen Insolvenz (§ 25 Abs 3 Z 2 mit OGH RS0131905);
+      `sorgfaltsgemaess`: Zahlung, die auch danach mit der Sorgfalt eines ordentlichen Geschäftsleiters
+      vereinbar ist (OGH RS0131906, etwa Zahlung an Aussonderungsberechtigte oder zur
+      Fortführung notwendig; siehe `IO.InsolvenzGmbH`). -/
+  | zahlungNachInsolvenzreife (sorgfaltsgemaess : Bool)
   deriving DecidableEq, Repr
 
 /-- Sorgfaltsbefund. -/
@@ -149,6 +156,8 @@ inductive Sorgfalt where
   | offenNachAbs1
   /-- § 25 Abs 3: Ersatzpflicht (zur ungeteilten Hand, Abs 2). -/
   | ersatzpflichtig
+  /-- Keine Ersatzpflicht nach Abs 3 Z 2, weil die Zahlung sorgfaltsgemäß war (RS0131906). -/
+  | nichtErsatzpflichtig
   deriving DecidableEq, Repr
 
 /-- Sorgfaltsbefund nach § 25. Der sichere Hafen des Abs 1a sagt nie „pflichtwidrig“, sondern nur
@@ -157,7 +166,7 @@ def sorgfalt : Handlung → Sorgfalt
   | .unternehmerischeEntscheidung sachfremd info =>
       if !sachfremd && info then .jedenfallsSorgfaltsgemaess else .offenNachAbs1
   | .ausschuettungEntgegenGesetz => .ersatzpflichtig
-  | .zahlungNachInsolvenzreife => .ersatzpflichtig
+  | .zahlungNachInsolvenzreife ausnahme => if ausnahme then .nichtErsatzpflichtig else .ersatzpflichtig
 
 /-! ## Sätze und Beispiele -/
 
@@ -197,12 +206,13 @@ theorem beschraenkung_nur_innen :
     ueberschreitung false = .keineVerletzung := by
   exact ⟨fun _ => rfl, rfl, rfl⟩
 
-/-- Befund (§ 25): Ausschüttung entgegen dem Gesetz und Zahlung nach Insolvenzreife sind nie
-    „jedenfalls sorgfaltsgemäß“; bei unternehmerischen Entscheidungen gibt es sowohl den sicheren Hafen
+/-- Befund (§ 25): Ausschüttung entgegen dem Gesetz und Zahlung nach Insolvenzreife (außer der
+    sorgfaltsgemäßen nach RS0131906) sind nie „jedenfalls sorgfaltsgemäß“; bei unternehmerischen Entscheidungen gibt es sowohl den sicheren Hafen
     als auch die offene Beurteilung. -/
 theorem ausschuettung_nie_sorgfaltsgemaess :
     sorgfalt .ausschuettungEntgegenGesetz = .ersatzpflichtig ∧
-    sorgfalt .zahlungNachInsolvenzreife = .ersatzpflichtig ∧
+    sorgfalt (.zahlungNachInsolvenzreife false) = .ersatzpflichtig ∧
+    sorgfalt (.zahlungNachInsolvenzreife true) = .nichtErsatzpflichtig ∧
     sorgfalt (.unternehmerischeEntscheidung false true) = .jedenfallsSorgfaltsgemaess ∧
     sorgfalt (.unternehmerischeEntscheidung true true) = .offenNachAbs1 ∧
     sorgfalt (.unternehmerischeEntscheidung false false) = .offenNachAbs1 := by

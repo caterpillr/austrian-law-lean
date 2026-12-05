@@ -63,8 +63,8 @@ theorem frage_abtretung_form :
 open WiEReG.Eigentuemer in
 /-- **Frage:** Ich halte 30 % an einer GmbH, mein Partner 70 %. Bin ich wirtschaftliche Eigentümerin, die
     ins Register gemeldet werden muss, und was gilt bei genau 25 %?
-    **Antwort:** Ja. Wirtschaftlicher Eigentümer ist nach § 2 Z 1 lit a WiEReG, wer mehr als 25 % hält. Mit
-    genau 25 % ist man es nicht, mit 25,01 % schon. Die Gesellschaft muss die Daten binnen vier Wochen
+    **Antwort:** Ja. Wirtschaftlicher Eigentümer ist nach § 2 Z 1 lit a WiEReG (bis 9. Juli 2027; danach genügen 25 %), wer mehr als 25 % hält. Mit
+    genau 25 % ist man es bis dahin nicht, mit 25,01 % schon. Die Gesellschaft muss die Daten binnen vier Wochen
     nach der Eintragung ins Firmenbuch melden (§ 5 WiEReG). -/
 theorem frage_wirtschaftliche_eigentuemerin :
     feststellung 10000 [.person 1 3000, .person 2 7000] [] = .eigentuemer [1, 2] ∧
@@ -92,7 +92,8 @@ open GmbHG.GesellschafterGeschaeftsfuehrer in
     25,01 %?
     **Antwort:** Nein. Mit 50 % ist man wesentlich beteiligt (Einkünfte aus sonstiger selbständiger Arbeit
     nach § 22 Z 2 EStG) und kann Weisungen blockieren; damit ist man nach dem VwGH nicht
-    ASVG-Dienstnehmerin, sondern nach dem GSVG versichert, ohne Arbeitslosenversicherung und
+    ASVG-Dienstnehmerin, sondern regelmäßig (bei Überschreiten der Versicherungsgrenze oder auf Antrag
+    nach § 2 Abs 1 Z 4 GSVG) nach dem GSVG versichert, ohne Arbeitslosenversicherung und
     Abfertigung neu. Die steuerliche Grenze liegt bei mehr als 25 %: schon mit 25,01 % ist man
     wesentlich beteiligt, bei einfacher Weisungsmehrheit aber weiter ASVG-Dienstnehmerin. -/
 theorem frage_zwei_mal_50 :

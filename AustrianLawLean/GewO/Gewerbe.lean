@@ -90,7 +90,9 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 * **Freie Gewerbe brauchen keinen Befähigungsnachweis, aber die Anmeldung
   (`freies_gewerbe_nur_anmeldung`):** Erst mit der Gewerbeanmeldung darf ausgeübt werden.
 * **Ausschlussgründe gehen vor (`ausschluss_geht_vor`):** Wer ausgeschlossen ist, darf nie ausüben,
-  auch nicht nach Anmeldung und mit Befähigungsnachweis.
+  auch nicht nach Anmeldung und mit Befähigungsnachweis, solange keine Nachsicht nach § 26 GewO
+  erteilt ist (die Behörde „hat“ sie zu erteilen, wenn die Gefahr der Wiederholung bzw. die
+  Zahlungsunfähigkeit nicht mehr zu befürchten ist; Bescheid, nicht modelliert).
 * **Schwelle bei Verurteilungen (`grenze_drei_monate`):** Genau 90 Tage Freiheitsstrafe schließen
   nicht aus, 91 Tage ja; ebenso 180 und 181 Tagessätze.
 * **Die Liste der reglementierten Gewerbe** (`reglementiertZiffern`) hat im Modell die Ziffern 2 bis 82
@@ -98,6 +100,7 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 
 ## Nicht modelliert
 
+* Die Nachsicht von den Ausschlussgründen (§ 26 GewO, Bescheid der Behörde).
 * § 13 Abs 1 Satz 2 (Gastgewerbe: Verurteilung nach §§ 28 bis 31a SMG) und die Gleichstellung ausländischer
   Verurteilungen im Auslandssatz des § 13 Abs 1.
 * Die Einordnung einer konkreten Tätigkeit unter eine Ziffer des § 94 oder unter ein freies Gewerbe
@@ -306,7 +309,7 @@ def ausuebung (e : Einordnung) (a : Ausschluss) (befaehigung angemeldet : Bool) 
     else if !angemeldet then .anmeldungFehlt
     else .darfAusueben
 
-/-- Wer ausgeschlossen ist, darf nie ausüben. -/
+/-- Wer ausgeschlossen ist, darf nie ausüben (ohne Nachsicht nach § 26 GewO, die das Modell nicht kennt). -/
 theorem ausschluss_geht_vor (e : Einordnung) (a : Ausschluss) (h : ausgeschlossen a = true)
     (b m : Bool) : ausuebung e a b m ≠ .darfAusueben := by
   unfold ausuebung

@@ -3,7 +3,10 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. WiEReG § 2 (`NOR40254708`, gültig ab
 10. Dezember 2024), § 5 (`NOR40281497`, gültig ab 5. November 2026). Das RIS führt beide Fassungen mit
-dem Vermerk „bis 2027-07-09“; eine Folgefassung war am 4. Dezember 2026 nicht abrufbar.
+dem Vermerk „bis 2027-07-09“. Ab 10. Juli 2027 gilt das WiEReG 2027 (BGBl. I Nr. 94/2026, im RIS
+abrufbar mit `--datum`, § 2 `NOR40281605`, § 6 `NOR40281609`): Es verweist für das wirtschaftliche
+Eigentum auf die Verordnung (EU) 2024/1624 (siehe `## Spannungen`). Alles unten gilt nur bis
+9. Juli 2027.
 
 Zitate:
 * **§ 2 Z 1 lit a sublit aa WiEReG:** „Direkter wirtschaftlicher Eigentümer: wenn eine natürliche
@@ -41,13 +44,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine.
 
+## Spannungen
+
+### Ab 10. Juli 2027 genügen 25 %, nicht erst „mehr als 25 vH“
+**Art:** Novelle
+
+**Wortlaut:** § 2 Z 1 lit a sublit aa WiEReG (gilt bis 9. Juli 2027): „wenn eine natürliche Person einen Anteil von Aktien oder Stimmrechten von mehr als 25 vH oder eine Beteiligung von mehr als 25 vH an der Gesellschaft hält“ (`NOR40254708`).
+
+**Rechtsprechung:** Keine; Novelle. Das WiEReG 2027 (BGBl. I Nr. 94/2026, § 6 Abs 1 Z 1 `NOR40281609`) knüpft an Art. 62 und 66 der Verordnung (EU) 2024/1624 an. Art. 52 Abs 1 der Verordnung (EU) 2024/1624 (EUR-Lex, Fassung de, Abruf 6. 12. 2026): „Für die Zwecke des Artikels 51 Absatz 1 Buchstabe a bezeichnet der Ausdruck „Eigentumsbeteiligung an der Gesellschaft“ das direkte oder indirekte Eigentum von 25 % oder mehr der Anteile oder Stimmrechte oder sonstiger Eigentumsbeteiligungen an der Gesellschaft“. Die Verordnung gilt unmittelbar.
+
+**Modell:** `mehrAlsViertel` bildet das bis 9. Juli 2027 geltende Recht ab. Der Unterschied am Beispiel: `viertel_vor_nach_2027` (genau 25 % sind bis dahin keine wirtschaftliche Eigentümerin, nach der Verordnung schon `mindestensViertel`). Vier Gesellschafter mit je 25 % haben dann einen wirtschaftlichen Eigentümer je Kopf, nicht die oberste Führungsebene. Die Meldefrist von vier Wochen (`meldungRechtzeitig`) ist im WiEReG 2027 durch die jährliche Überprüfung und andere Fristen ersetzt (§ 3 Abs 4 und 5 WiEReG 2027).
+
 ## Befunde
 
 * **Genau 25 % ist noch kein wirtschaftliches Eigentum (`grenze_25_prozent`):** Es heißt „mehr als
   25 vH“. Ein Gesellschafter mit 30 % ist wirtschaftlicher Eigentümer (`dreissig_prozent`), einer mit
   genau 25 % nicht.
 * **Vier mal 25 % ergeben keinen wirtschaftlichen Eigentümer nach Anteilen
-  (`vier_mal_25_niemand`):** Dann greift der Auffangtatbestand: die oberste Führungsebene
+  (`vier_mal_25_niemand`), aber nur bis 9. Juli 2027 (ab dann „25 % oder mehr“, siehe
+  `## Spannungen`):** Dann greift der Auffangtatbestand: die oberste Führungsebene
   (§ 2 Z 1 lit b), das sind die Geschäftsführerinnen. Zwei mal 50 % sind beide wirtschaftliche Eigentümer,
   weil 50 % mehr als 25 % sind; Kontrolle übt aber keine von beiden aus, denn 50 % sind nicht „mehr als
   50 vH“ (`zwei_mal_50_beide`, `grenze_25_prozent`).
@@ -69,7 +84,8 @@ und 3) ist ein Parameter (`andereKontrolle`). Die Meldefrist rechnet mit 28 Tage
   (§ 2 Z 2, 3).
 * Befreiungen von der Meldepflicht (§ 6), Compliance-Package (§ 5a), jährliche Überprüfung (§ 3 Abs 3),
   Sanktionen (§ 15), Einsichtnahme (§ 10 ff), der Inhalt der Meldung (Name, Geburtsdatum usw.).
-* Die Fassung ab 10. Juli 2027 (das RIS führt die jetzige Fassung nur bis 9. Juli 2027).
+* Die Fassung ab 10. Juli 2027 (WiEReG 2027, Verordnung (EU) 2024/1624), außer dem Vergleich
+  `mindestensViertel`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,6 +103,14 @@ inductive Eigner where
 
 /-- § 2 Z 1 lit a: „mehr als 25 vH“ bei der Gesamtgröße `gesamt` (Stammkapital oder Stimmen). -/
 def mehrAlsViertel (anteil gesamt : Nat) : Bool := decide (gesamt < 4 * anteil)
+
+/-- Ab 10. Juli 2027 (Art. 52 Abs 1 der Verordnung (EU) 2024/1624): „25 % oder mehr“. Nur zum
+    Vergleich; das Modell rechnet sonst mit dem bis 9. Juli 2027 geltenden „mehr als 25 vH“. -/
+def mindestensViertel (anteil gesamt : Nat) : Bool := decide (gesamt ≤ 4 * anteil)
+
+/-- Spannung: genau 25 % sind bis 9. Juli 2027 keine, danach schon wirtschaftliches Eigentum. -/
+theorem viertel_vor_nach_2027 :
+    mehrAlsViertel 2500 10000 = false ∧ mindestensViertel 2500 10000 = true := by decide
 
 /-- § 2 Z 1 lit a: Kontrolle bei „mehr als 50 vH“. -/
 def kontrolle (anteil gesamt : Nat) : Bool := decide (gesamt < 2 * anteil)
