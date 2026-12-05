@@ -612,6 +612,19 @@ gesammelt später). Paragraphen sind Kandidaten aus dem Gedächtnis; maßgeblich
   Zerstörungsverbot, Bewilligung, Fundmeldung bei Bodenfunden, Strafen. Anschluss: Bauordnungen,
   `ABGB/Eigentum`, AP 84 (Fund). *Lieferung:* Fall 3.9.
 
+### Ring 10 — Vertiefung an Vorhandenem (seit 5. 12. 2026)
+
+Pakete, die vorhandene Module zu einem Gebiet abrunden. Ablauf: Sonnet-Paket, danach gleich ein
+Review (Skill), dann Push.
+
+- **AP 87 — Kapitalvermögen: Wertpapiere, Altbestand, Verlustausgleich (EStG, InvFG):**
+  Veräußerungsgewinne aus Aktien und Fonds (§ 27 Abs 3), Derivate (§ 27 Abs 4), Altbestand vor
+  2011 und Spekulationsfrist alt (§ 124b Z 185, § 30 alt), gleitender Durchschnittspreis (§ 27a Abs 4),
+  Verlustausgleich und Depot-Verlustausgleich (§ 27 Abs 8, § 93 Abs 6), Wegzug und Depotübertrag
+  (§ 27 Abs 6), ausschüttungsgleiche Erträge (InvFG 2011 § 186), Quellensteuer und Anrechnung als
+  Parameter; prüfen, ob eine neue Behaltefrist im RIS kundgemacht ist. Anschluss: `EStG/Kapitalertraege`,
+  `EStG/Krypto`, `EStG/KryptoAbzug`, `EStG/Tarif`, `EStG/Unentgeltlich`. *Lieferung:* Fall 5.12.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
