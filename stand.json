@@ -12213,7 +12213,9 @@
       "dokumentnummer": "NOR40213419",
       "dateien": [
         "AustrianLawLean/ARG/Feiertage.lean",
-        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean"
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
+        "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ]
     },
     {
@@ -16107,6 +16109,153 @@
         "AustrianLawLean/VZKG/Basiskonto.lean"
       ],
       "notiz": "nur Abs 2 (Auszug) zitiert"
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40042358",
+      "dateien": [
+        "AustrianLawLean/OeZG/Geltung.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40090390",
+      "dateien": [
+        "AustrianLawLean/OeZG/Geltung.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40090391",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40090392",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40090393",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 und Abs 2 modelliert (Z 4 nur gekürzt zitiert)"
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40090394",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Abs 3 und 4 nicht modelliert"
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40090395",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40042364",
+      "dateien": [
+        "AustrianLawLean/OeZG/Geltung.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "Z 1, 4, 5 modelliert, Z 2 und 3 nicht"
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40042365",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40042366",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40042367",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "Öffnungszeitengesetz 2003",
+      "gesetzesnummer": "20002816",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40090396",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ]
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40243262",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "nur Abs 1 (Auszug) zitiert"
     }
   ],
   "judikatur": [
@@ -18829,6 +18978,24 @@
       "dateien": [
         "AustrianLawLean/VZKG/Basiskonto.lean",
         "AustrianLawLean/VZKG/Kontowechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Öffnungszeitengesetz 2003 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OeZG/Geltung.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Öffnungszeitengesetz 2003",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/OeZG/Geltung.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ]
     }
   ],

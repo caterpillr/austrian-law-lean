@@ -524,3 +524,7 @@ import AustrianLawLean.Faelle.Basiskonto
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.VZKG.Basiskonto
 import AustrianLawLean.VZKG.Kontowechsel
+import AustrianLawLean.Faelle.Adventsgeschaeft
+import AustrianLawLean.Fragen.Oeffnungszeiten
+import AustrianLawLean.OeZG.Geltung
+import AustrianLawLean.OeZG.Offenhaltezeiten
