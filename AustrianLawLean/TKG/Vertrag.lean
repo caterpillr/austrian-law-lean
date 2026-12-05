@@ -105,7 +105,16 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
   siebenten Monat, soweit die Restentgelte reichen). Das ist eine Lesart von Abs 13 („nach diesem Wert“ als
   Ausgangswert, nicht als die 50-Prozent-Pauschale); der Wortlaut ist nicht eindeutig, und es gibt keine
   Rechtsprechung, ob der Gesetzgeber das so wollte. Ab dem siebenten Monat sinkt der Abschlag mit
-  jedem Monat (`abschlag_sinkt_nach_monat_sechs`).
+  jedem Monat (`abschlag_sinkt_nach_monat_sechs`). Die ErläutRV 1043 BlgNR XXVII. GP (S 51, „Zu § 135
+  Abs. 12 und 13“) sagen nur, die Bestimmungen setzten Art. 105 Abs. 6 der Richtlinie (EU) 2018/1972 um und
+  legten fest, „wie der zum Vertragszeitpunkt vereinbarte zeitanteilige Wert zu berechnen ist“; „Die
+  Berechnung der Abschlagszahlung kann jedoch nicht zu einem negativen Ergebnis führen.“ Zu „nach diesem
+  Wert“ äußern sie sich nicht. Art. 105 Abs. 6 UAbs. 2 der Richtlinie verbietet nur eine Entschädigung, die
+  höher ist als „der zum Zeitpunkt des Vertragsabschlusses vereinbarte zeitanteilige Wert der Geräte oder
+  als die bis Vertragsende anfallenden Restentgelte für den Dienst, je nachdem, welcher niedriger ist“.
+  Das Beispiel (510 Euro im siebenten Monat = 720 · 17/24) liegt genau auf diesem Zeitanteilswert, die
+  Lesart „Ausgangswert“ verstößt also nicht gegen die Obergrenze; die Lesart „Pauschale“ (150 Euro) bleibt
+  darunter. Beide Lesarten sind damit mit der Richtlinie vereinbar; entschieden ist die Frage nicht.
 * **Obergrenze und Gerät (`abschlag_hoechstens_restentgelte`, `abschlag_ohne_endgeraet`):** Der Abschlag
   überschreitet nie die restlichen Monatsentgelte bis zum Ende der Mindestvertragsdauer, und ohne
   behaltenes Endgerät gibt es keinen (Abs 12 und 13).

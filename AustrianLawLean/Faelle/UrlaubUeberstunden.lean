@@ -62,8 +62,10 @@ Urlaubsentgelt (`UrlG.Urlaubsentgelt`), Ersatzleistung (`UrlG.Ersatzleistung`), 
   der unionsrechtlich gesicherte Teil (vier Wochen) aber nach OGH RS0134421 nicht
   (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`). Bei Ende im März 2027 ist der Rest von 2025/26
   (6 Monate) auf jeden Fall noch nicht verjährt; der von 2023/24 (30 Monate) nach § 4 Abs 5 schon, im Modell
-  mit 4 Werktagen Ersatzleistung für Vorjahre (`nora_ersatzleistung`; ob der ältere Rest unionsrechtlich noch
-  zählt, bleibt offen).
+  mit 4 Werktagen Ersatzleistung für Vorjahre. Weil der Arbeitgeber nie hingewiesen hat, gebührt aber auch der
+  unionsrechtlich gesicherte ältere Rest als Ersatzleistung nach § 10 Abs 3 (OGH 8 ObA 23/23z, Rz 10 und 15;
+  Annahme: alle 8 Werktage liegen innerhalb der vier Wochen Mindesturlaub): zusammen 12 Werktage Vorjahre
+  (`nora_ersatzleistung`).
 * **Die Ersatzleistung (`nora_ersatzleistung`):** Nach 182 von 365 Tagen sind 36 mal 182/365 = 17,95 Werktage
   aliquot; sieben als verbraucht angerechnete Tage abgezogen sind es 10,95 Werktage, also 1 533,09 Euro bei
   140 Euro Tagessatz. Beim unberechtigten vorzeitigen Austritt wäre die Basis nur 24 Werktage (§ 10 Abs 2
@@ -157,13 +159,17 @@ def urlaubsjahr : UrlG.Ersatzleistung.Urlaubsjahr := ⟨36, 182, 365, 7⟩
 
 /-- Teil 5: Ersatzleistung bei Kündigung durch Nora: (36 mal 182 minus 7 mal 365) mal 14 000 durch 365 =
     153 309 Cent (1 533,09 Euro); beim unberechtigten vorzeitigen Austritt (Basis 24 Werktage):
-    69 539 Cent (695,39 Euro). Dazu gebühren 4 Werktage für den nicht verjährten Rest aus 2025/26 (der Rest
-    von 2023/24 ist nach 30 Monaten nach § 4 Abs 5 verjährt). Eine Rückzahlung gibt es nicht, und nach dem
+    69 539 Cent (695,39 Euro). Dazu gebühren 4 Werktage für den nicht verjährten Rest aus 2025/26 und,
+    weil der Arbeitgeber nie auf die Verjährung hingewiesen hat, auch die 8 Werktage des nach § 4 Abs 5 verjährten
+    Rests von 2023/24, soweit unionsrechtlich gesichert (OGH 8 ObA 23/23z; Annahme: alle 8), zusammen 12;
+    mit Hinweis wären es nur 4. Eine Rückzahlung gibt es nicht, und nach dem
     Gesetz bis 31. Oktober 2022 hätte der unberechtigte Austritt nichts gegeben. -/
 theorem nora_ersatzleistung :
     UrlG.Ersatzleistung.ersatzCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 153309 ∧
     UrlG.Ersatzleistung.ersatzCent .unberechtigterAustritt urlaubsjahr 14000 = 69539 ∧
     UrlG.Ersatzleistung.vorjahreWerktage [(6, 4), (30, 8)] 0 = 4 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 false = 12 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 true = 4 ∧
     UrlG.Ersatzleistung.rueckzahlungCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 0 ∧
     UrlG.Ersatzleistung.ersatzZaehlerAlt .unberechtigterAustritt urlaubsjahr = 0 := by
   decide

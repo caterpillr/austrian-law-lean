@@ -17493,9 +17493,22 @@
       "dokumentnummer": "NOR40269464",
       "dateien": [
         "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/Faelle/Krankengeldbezug.lean",
+        "AustrianLawLean/Fragen/Krankenversicherung.lean"
+      ],
+      "notiz": "Betrag 2026: § 809 Abs 3 (keine Vervielfachung), 7,55 Euro; andere Jahre Parameter"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "809",
+      "dokumentnummer": "NOR40269470",
+      "dateien": [
+        "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ],
-      "notiz": "Betrag 2026 steht nicht im RIS-Text, Parameter"
+      "notiz": "Abs 3: Rezeptgebühr 2026 nicht zu vervielfachen"
     },
     {
       "kurz": "ASVG",

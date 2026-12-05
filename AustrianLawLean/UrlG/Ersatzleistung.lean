@@ -41,6 +41,20 @@ Abgefragt: OGH zu § 10 UrlG (38 Treffer am 4. 12. 2026).
   Entscheidungen stammen aus dem Jahr 2022 und betreffen die damals noch geltende Fassung des Abs 2
   (kein Ersatz bei Austritt ohne wichtigen Grund); die geltende Fassung nimmt nur die fünfte und sechste
   Woche aus, und das passt zu den vier Wochen des Unionsrechts.
+* **OGH 8 ObA 23/23z (27. 6. 2023, Entscheidungstext, Rz 6, 10, 15; RS0134421):** Rz 10: „Bei Beendigung
+  des Arbeitsverhältnisses gebührt dem Arbeitnehmer nach § 10 Abs 3 UrlG für den nicht verbrauchten Urlaub aus
+  vorangegangenen Urlaubsjahren eine Ersatzleistung in der Höhe des noch ausständigen Urlaubsentgelts, soweit
+  der Urlaubsanspruch noch nicht verjährt ist.“ Rz 15: Die Erstbeklagte habe den Kläger weder zum Verbrauch
+  aufgefordert noch auf die drohende Verjährung hingewiesen und damit gegen ihre vom EuGH festgelegte
+  Verpflichtung verstoßen, „was einer Verjährung des Urlaubsanspruchs nach Art 7 Abs 1 der
+  Arbeitszeit-Richtlinie 2003/88/EG entgegensteht“; der Revision der Arbeitgeberin wurde nicht Folge gegeben
+  (nach der Wiedergabe in Rz 6 hatte das Berufungsgericht dem Arbeitnehmer wegen des Anwendungsvorrangs des
+  Unionsrechts eine Entschädigung für 180 nicht verbrauchte Urlaubstage zugesprochen; der über den Jahresurlaub
+  von vier Wochen hinausgehende Anspruch sei verjährt). Das
+  ist der Fall dieses Dateikopfs: Ersatzleistung für alten, nach § 4 Abs 5 UrlG verjährten, unionsrechtlich
+  aber gesicherten Rest ohne Hinweis des Arbeitgebers. Das Modell zählt ihn daher mit
+  (`vorjahreWerktageUnion`); die Höhe des gesicherten Teils (höchstens vier Wochen je Urlaubsjahr) bleibt
+  Parameter.
 * **OGH RS0077943** (`ECLI:AT:OGH0002:1995:RS0077943`): „Ansprüche auf Urlaubsentschädigung verjähren nicht
   im Sinne des § 4 Abs 5 UrlG in zwei Jahren, sondern gemäß § 1486 Z 5 ABGB in drei Jahren ab Fälligkeit
   (= Ende des Arbeitsverhältnisses).“ (Nicht modelliert.)
@@ -77,8 +91,9 @@ des Verbrauchs und die Tagessätze liefert der Aufrufer.
 ## Nicht modelliert
 
 * Teilzeit nach VKG, MSchG und §§ 14a, 14b AVRAG (Abs 4), Zusatzurlaub bei Nachtschwerarbeit (Abs 6, § 10a),
-  Zeitausgleich statt Geld, Sonderzahlungen und Abfertigung, die unionsrechtliche Hinweispflicht und der
-  Verfall bei fehlendem Hinweis (siehe `AngG.Arbeitsvertrag`).
+  Zeitausgleich statt Geld, Sonderzahlungen und Abfertigung, die Einzelheiten der unionsrechtlichen
+  Hinweispflicht (Form und Zeitpunkt des Hinweises; siehe `AngG.Arbeitsvertrag`) und welcher Teil eines
+  Urlaubsjahres als der unionsrechtlich gesicherte verbraucht gilt.
 * Die Verjährung der Ersatzleistung selbst (drei Jahre ab Beendigung, RS0077943) und ihre Fälligkeit.
 
 Keine Rechtsauskunft. Siehe README.
@@ -154,6 +169,17 @@ def rueckzahlungCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat 
 def vorjahreWerktage (reste : List (Nat × Nat)) (karenzMonate : Nat) : Nat :=
   summe ((reste.filter (fun r => !verjaehrt r.1 karenzMonate)).map (·.2))
 
+/-- § 10 Abs 3 mit OGH 8 ObA 23/23z (RS0134421): Ersatzleistung für Vorjahre in Werktagen, wenn der
+    unionsrechtlich gesicherte Teil eines nach § 4 Abs 5 verjährten Rests zählt, solange der Arbeitgeber nicht
+    zum Verbrauch aufgefordert und auf die drohende Verjährung hingewiesen hat (`hinweisErfolgt = false`).
+    Je Rest: Monate seit dem Ende des Urlaubsjahres, offene Werktage, davon unionsrechtlich gesichert (höchstens
+    vier Wochen je Jahr; Parameter des Aufrufers). Nicht verjährte Reste zählen voll; verjährte Reste nur mit dem
+    gesicherten Teil und nur ohne Hinweis. Ein einziger Hinweis-Schalter gilt für alle Reste. -/
+def vorjahreWerktageUnion (reste : List (Nat × Nat × Nat)) (karenzMonate : Nat) (hinweisErfolgt : Bool) : Nat :=
+  summe (reste.map (fun r =>
+    if !verjaehrt r.1 karenzMonate then r.2.1
+    else if hinweisErfolgt then 0 else min r.2.2 r.2.1))
+
 /-- § 10 Abs 5: Die Ersatzleistung gebührt den Erben, wenn das Arbeitsverhältnis durch Tod endet. -/
 def gebuehrtErben (b : Beendigung) : Bool := decide (b = .tod)
 
@@ -187,6 +213,15 @@ example :
     vorjahreWerktage [(6, 8), (30, 12)] 0 = 8 ∧
     vorjahreWerktage [(6, 8), (30, 12)] 12 = 20 ∧
     gebuehrtErben .tod = true ∧ gebuehrtErben .kuendigungArbeitgeber = false := by
+  decide
+
+/-- Beispiele zu OGH 8 ObA 23/23z: Ein 30 Monate alter Rest von 8 Werktagen (davon 8 unionsrechtlich
+    gesichert) zählt ohne Hinweis des Arbeitgebers mit (12 Werktage zusammen mit einem Rest von 4), mit Hinweis
+    nicht (4). Ein nicht verjährter Rest zählt in jedem Fall voll. -/
+example :
+    vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 false = 12 ∧
+    vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 true = 4 ∧
+    vorjahreWerktageUnion [(30, 8, 5)] 0 false = 5 := by
   decide
 
 /-! ### Sätze -/

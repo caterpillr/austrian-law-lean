@@ -93,6 +93,18 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
   jedenfalls nach Ablauf der ersten sechs Monate des Dienstverhältnisses - nur mit vorheriger Zustimmung
   des Behindertenausschusses rechtswirksam gekündigt werden.“ Das Modell setzt das um: die Wartezeit von
   vier Jahren nur für Dienstverhältnisse ab 2011 (`begruendetVor2011`), sonst sechs Monate.
+* **ErläutRV 981 BlgNR XXIV. GP, S 179 (Budgetbegleitgesetz 2011, „Zu Z 5 [§ 8 Abs. 2 BEinstG], 6 [§ 8 Abs.
+  6 lit. b BEinstG] und 28 [§ 27 Abs. 8 BEinstG]“):** „Nunmehr soll für Dienstverhältnisse, die ab dem 1.
+  Jänner 2011 neu begründet werden, für einen Zeitraum von achtundvierzig Monaten – abgesehen von den taxativ
+  aufgezählten Ausnahmefällen – der besondere Kündigungsschutz nicht zur Anwendung gelangen. Dabei sind
+  Sachverhalte, die unter die Bestimmungen des Arbeitsvertragsrechts-Anpassungsgesetzes zu subsumieren sind,
+  nicht als Begründung eines neuen Dienstverhältnisses zu werten.“ Danach ist eine Neubegründung ab 2011
+  grundsätzlich ein neues Dienstverhältnis (Auslegung; ausgenommen sind nur Sachverhalte nach dem AVRAG). Ein 2009 begründetes, 2012
+  beendetes und 2013 beim selben Dienstgeber neu begründetes Dienstverhältnis ist daher im Modell mit
+  `begruendetVor2011 := false` anzusetzen (vier Jahre ab 2013); Rechtsprechung zur Unterbrechung oder zur
+  Aneinanderreihung (Kettenverträge, Umgehung) wurde nicht gefunden (OGH 9 ObA 26/22x, Rz 11, rechnet eine
+  frühere Überlassung als Leiharbeitskraft nicht zusammen: dort kommt „eine Ausnahme allenfalls bei einem
+  Arbeitsplatzwechsel innerhalb eines Konzerns“ in Betracht).
 * **OGH RS0107830** (ECLI:AT:OGH0002:1997:RS0107830): „Es besteht eine Pflicht des Dienstnehmers, die
   ihm bekannte Eigenschaft als begünstigter Behinderter dem Dienstgeber mitzuteilen, weil es sich
   dabei um eine Angelegenheit handelt, die infolge gesetzlicher Bestimmungen unmittelbar Einfluss auf
@@ -190,7 +202,9 @@ structure Dienstverhaeltnis where
       Jugendvertrauensrat) oder als Personalvertreter. -/
   betriebsratsmitglied : Bool := false
   /-- § 27 Abs 8: Das Dienstverhältnis wurde vor dem 1. Jänner 2011 begründet; dann gilt § 8 Abs 6 lit b
-      in der Fassung bis 2010 (sechs Monate statt vier Jahre). -/
+      in der Fassung bis 2010 (sechs Monate statt vier Jahre). Eine Neubegründung nach 2010 nach früherer
+      Beendigung ist ein neues Dienstverhältnis (`false`), außer es liegt ein Fall des AVRAG vor (ErläutRV 981
+      BlgNR XXIV. GP, S 179). -/
   begruendetVor2011 : Bool := false
   deriving DecidableEq, Repr
 

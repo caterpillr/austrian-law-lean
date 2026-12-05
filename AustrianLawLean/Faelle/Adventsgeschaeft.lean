@@ -36,14 +36,15 @@ des Arbeitsruhegesetzes (`ARG.Feiertage`).
   mehr als das Höchstmaß von 72 Stunden nach § 4 Abs 3; erst eine Verordnung nach § 4a Abs 2 (hier: 90
   Stunden, Parameter) erlaubt das bei Blumen, nicht aber im Modegeschäft (`anita_wochenstunden`). Der
   Samstag reicht ohne Verordnung nur bis 18 Uhr (§ 4 Abs 1, § 3); auch das Modell der Verordnung `verordnung90`
-  setzt kein `samstagEnde`.
+  setzt kein `samstagEnde`. Eine Öffnung, die erst eine Verordnung nach § 4a Abs 1 (ab 5 Uhr, nach 21 Uhr)
+  eröffnet, zählt für die 72 Stunden nicht mit (ErläutRV 140 BlgNR XXIII. GP zu § 4; `anrechenbar`).
 * **Bernd (Bäckerei):** Die Bäckerei darf ab 5.30 Uhr aufsperren (§ 4 Abs 2), mit einer Festlegung nach § 4a
   Abs 1 Z 1 Montag bis Freitag ab 5 Uhr, am Samstag weiter ab 5.30 Uhr (Annahme 4 in `Offenhaltezeiten`,
   `bernd_baeckerei`).
 * **Automat:** Die Warenabgabe aus dem Automaten ist nach § 2 Z 1 ausgenommen; das Gesetz sagt dazu nichts über
   „erlaubt“, das Modell liefert `none` (`anita_automat`).
-* **Strafe:** Das Offenhalten am Feiertag ohne Verordnung ist nach der GewO zu bestrafen (§ 11 Satz 1); den Rahmen
-  nennt das Modell nicht (`anita_strafe`).
+* **Strafe:** Das Offenhalten am Feiertag ohne Verordnung ist nach der GewO zu bestrafen (§ 11 Satz 1): nach § 376 Z 39 mit § 368 GewO
+  mit Geldstrafe bis zu 1 090 Euro (`anita_strafe`).
 
 ## Verwendete Normen
 
@@ -145,10 +146,10 @@ theorem anita_automat :
   decide
 
 /-- Teil 6: Wer am Feiertag ohne Verordnung offen hält, wird nach der GewO bestraft (§ 11 Satz 1); der
-    Strafrahmen ist im Modell offen. Würde gegen eine Verordnung nach § 5 Abs 3 (Beschäftigung von
-    Arbeitnehmern) verstoßen, gälte § 27 ARG (72 bis 2 180 Euro). -/
+    Strafrahmen ist bis 1 090 Euro (§ 376 Z 39 mit § 368 GewO). Würde gegen eine Verordnung nach § 5 Abs 3
+    (Beschäftigung von Arbeitnehmern) verstoßen, gälte § 27 ARG (72 bis 2 180 Euro). -/
 theorem anita_strafe :
-    strafnorm false = .gewO ∧ strafrahmen .gewO false = none ∧
+    strafnorm false = .gewO ∧ strafrahmen .gewO false = some (0, 109000) ∧
     strafnorm true = .arg27 ∧ strafrahmen .arg27 false = some (7200, 218000) := by
   decide
 

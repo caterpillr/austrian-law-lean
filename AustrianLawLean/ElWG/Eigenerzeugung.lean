@@ -94,8 +94,20 @@ seit 1. Oktober 2026). Die Aussagen dieses Moduls folgen dem Wortlaut.
   Annahme, dass der übrige Verbrauch aus dem Netz kommt.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Kalendermonate (`monat`), „ab dem 1. Juni 2026“ heißt im
-Modell Monat Juni 2026 oder später; maßgeblich ist der Zeitpunkt der Errichtung bzw. Änderung (das
-Gesetz sagt nicht, ob Errichtung oder Inbetriebnahme: Parameter). (2) Die netzwirksame Leistung wird
+Modell Monat Juni 2026 oder später; maßgeblich ist der Zeitpunkt, den der Aufrufer angibt (Parameter
+`zeitpunkt`). Der Gesetzestext sagt nicht, ob Errichtung, Netzanschluss oder Inbetriebnahme gemeint ist.
+Die ErläutRV 312 BlgNR XXVIII. GP (S 28 f, „Zu § 76“) knüpfen an den Netzzugang an: „Von dieser Regelung sind
+sowohl neue als auch wesentlich geänderte Netzzugänge iSd technischen und organisatorischen Regeln für
+Betreiber und Benutzer von Netzen umfasst […]. Im Fall von wesentlichen Änderungen erstreckt sich die
+Anwendbarkeit der Bestimmung jeweils auf die gesamte Leistung und nicht nur eine allfällige Erweiterung.“
+und: „Während die technische Steuereinrichtung kosteneffizient unmittelbar bei Herstellung des
+Netzanschlusses installiert werden soll […]“. Deshalb ist der Zeitpunkt am besten als die Herstellung des
+Netzanschlusses bzw. der wesentlich geänderten Netzzugänge zu lesen (Auslegung nach den Materialien, keine
+Entscheidung; eine im Mai 2026 errichtete, im Juli 2026 angeschlossene Anlage wäre danach betroffen). Was
+„wesentlich geändert“ heißt, sagen die Materialien nicht; sie verweisen auf die TOR (nicht gelesen). Zu
+§ 101 (Spitzenkappung, gleiche Formel „neue als auch wesentlich geänderte Netzzugänge“) steht dort: „Nicht
+umfasst sind rein administrative Änderungen ohne Auswirkung auf den Umfang oder die technischen Parameter
+des Netzzugangs.“ (S 33; für § 76 nicht ausdrücklich gesagt). (2) Die netzwirksame Leistung wird
 mit der Leistung der Anlage gleichgesetzt (`Photovoltaik.leistung` in Watt). (3) „Große Unternehmen“
 und „kleine und mittlere Unternehmen“ sind Parameter (`Mitglied`).
 
@@ -111,8 +123,8 @@ und „kleine und mittlere Unternehmen“ sind Parameter (`Mitglied`).
 * Der Versorgungsinfrastrukturbeitrag für Einspeiser (§ 75a) und Bagatellgrenzen dazu; Netzanschluss
   und Netzzugang (§§ 84 ff), Einspeisung und Netzentgelt, Einspeisetarife.
 * Bauliche Genehmigung der PV-Anlage: siehe `Grundlagen/Bauen.lean` und Fall 3.4 (Gartenhaus).
-* Was „wesentlich geändert“ heißt; Verbindlichkeit der Technischen und Organisatorischen Regeln
-  (TOR) für die Schnittstelle.
+* Was „wesentlich geändert“ heißt (die ErläutRV verweisen auf die Technischen und Organisatorischen
+  Regeln, TOR); Verbindlichkeit der TOR für die Schnittstelle.
 * Die Größe der Erneuerbare-Energie-Gemeinschaft im Einzelnen (Anlagen bis 6 MW u. ä.) und das
   Verbot, dass Mitglieder aus einem Nachbarnetz kommen.
 
@@ -225,7 +237,7 @@ def monat (jahr m : Nat) : Nat := 12 * jahr + m
 
 /-- § 76 Abs 1 Satz 1: Neue oder wesentlich geänderte Stromerzeugungsanlagen mit einer netzwirksamen
     Leistung ab 3,68 kW (3680 W) müssen ab dem 1. Juni 2026 mit einer technischen Einrichtung zur
-    Steuerbarkeit ausgestattet werden. `zeitpunkt`: Errichtung bzw. wesentliche Änderung. -/
+    Steuerbarkeit ausgestattet werden. `zeitpunkt`: nach den ErläutRV die Herstellung des Netzanschlusses bzw. die wesentliche Änderung des Netzzugangs (siehe Dateikopf). -/
 def steuerbarkeitPflicht (leistungW : Nat) (neuOderGeaendert : Bool) (zeitpunkt : Nat) : Bool :=
   neuOderGeaendert && decide (3680 ≤ leistungW) && decide (monat 2026 6 ≤ zeitpunkt)
 

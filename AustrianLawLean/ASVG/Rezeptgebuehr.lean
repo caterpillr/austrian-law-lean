@@ -3,7 +3,7 @@
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Abfrage am 5. Dezember 2026; mit `--datum
 2027-07-01` derselbe Text). Allgemeines Sozialversicherungsgesetz (ASVG, Gesetzesnummer 10008147)
-§ 136 (`NOR40269464`).
+§ 136 (`NOR40269464`), § 809 (`NOR40269470`).
 
 Zitate:
 * **§ 136 Abs 3 ASVG:** „Für jedes auf einem Rezept verordnete und auf Rechnung des Versicherungsträgers
@@ -22,13 +22,18 @@ Zitate:
   Krankenversicherung, weil der Kassenverkaufspreis inklusive Umsatzsteuer niedriger ist als die
   Rezeptgebühr, […]“
 
+* **§ 809 Abs 3 ASVG** (Schlussbestimmungen zu Art. 8 des Bundesgesetzes BGBl. I Nr. 20/2025): „Abweichend
+  von § 136 Abs. 3 ist die Rezeptgebühr für das Jahr 2026 nicht zu vervielfachen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Der Betrag von 4,35 Euro im Gesetz ist der Ausgangswert; die geltende Höhe wird jährlich
-kundgemacht (Anmerkung 1 des RIS-Textes nennt Beträge bis 2025: 7,55 Euro). Der Betrag für 2026
-steht im RIS-Text nicht; auch die Kundmachung BGBl. II Nr. 263/2025 (Aufwertungszahl 2026: 1,073)
-nennt ihn nicht (Prüfung am 5. Dezember 2026). Er ist darum **Parameter** (`gebuehr`), kein Gesetzeswert im Modell;
-`gebuehr2025` ist nur der kundgemachte Wert von 2025 (BGBl. II Nr. 417/2024).
+kundgemacht (Anmerkung 1 des RIS-Textes nennt Beträge bis 2025: 7,55 Euro, BGBl. II Nr. 417/2024). Für 2026
+wurde keine neue Höhe kundgemacht (die Kundmachung BGBl. II Nr. 263/2025 mit der Aufwertungszahl 2026 von
+1,073 nennt die Rezeptgebühr nicht; Prüfung am 5. Dezember 2026), und § 809 Abs 3 sagt, warum: **Für 2026
+gilt der Betrag von 2025 weiter, 7,55 Euro** (`gebuehr2026`; die Aufwertung nach § 136 Abs 3 Satz 2 findet für
+dieses Jahr nicht statt). Für andere Jahre ist die Höhe weiter **Parameter** (`gebuehr`), kein Gesetzeswert im
+Modell; `gebuehr2025` ist der kundgemachte Wert von 2025.
 
 ## Rechtsprechung
 
@@ -58,7 +63,7 @@ des Abs 2 Satz 2 ist nur ein zusätzlicher Grund, nicht auf Rechnung abzugeben.
 
 ## Nicht modelliert
 
-* Die Höhe für das laufende Jahr (Parameter), die Rundung auf fünf Cent (Abs 3 Satz 3), die
+* Die Höhe für andere Jahre als 2026 (Parameter), die Rundung auf fünf Cent (Abs 3 Satz 3), die
   Aufwertungszahl, die Richtlinien des Dachverbands (Schutzbedürftigkeit, Obergrenze 2 Prozent des
   Jahresnettoeinkommens, § 30a Abs 1 Z 15), Datenübermittlung (Abs 2), Rezeptgebühr bei Heilbehelfen.
 * Ob eine Krankheit anzeigepflichtig und übertragbar ist, und ob eine besondere soziale
@@ -70,8 +75,15 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ASVG.Rezeptgebuehr
 
 /-- Der kundgemachte Betrag für 2025 in Cent (RIS-Text § 136, Anmerkung 1, BGBl. II Nr. 417/2024:
-    7,55 Euro). Nur ein Beispielwert, kein Wert für 2026. -/
+    7,55 Euro). -/
 def gebuehr2025 : Nat := 755
+
+/-- Die Rezeptgebühr für 2026 in Cent: Nach § 809 Abs 3 ASVG ist sie für 2026 „nicht zu vervielfachen“, bleibt
+    also der Betrag von 2025 (7,55 Euro). -/
+def gebuehr2026 : Nat := gebuehr2025
+
+/-- Für 2026 gilt der Betrag von 2025 (§ 809 Abs 3 ASVG): 7,55 Euro. -/
+theorem gebuehr2026_gleich_2025 : gebuehr2026 = gebuehr2025 ∧ gebuehr2026 = 755 := ⟨rfl, rfl⟩
 
 /-- Befreiungsgründe (Abs 4 bis 6), jeweils als Parameter. -/
 structure Befreiung where

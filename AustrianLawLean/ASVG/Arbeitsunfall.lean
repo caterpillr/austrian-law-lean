@@ -114,13 +114,27 @@ ist als Anwendung gekennzeichnet.
 * **Telearbeit (`weites_telearbeit_ohne_wegschutz`, `telearbeit_eng_wie_arbeitsstaette`,
   `telearbeit_weit_kein_wegschutz`, `telearbeit_wohnung_wegschutz`):** Bei Telearbeit im engeren Sinn
   gelten Wohnung und Coworking-Space als Arbeitsstätte, bei Telearbeit im weiteren Sinn ist Abs 2
-  nicht anzuwenden. `wegGeschuetztTelearbeit` verknüpft das mit der Wegprüfung. Das ist eine **Lesart**
-  (keine Rechtsprechung zu Abs 1b gefunden): Weil Abs 1b die Wohnung ausdrücklich zur Arbeitsstätte
-  im Sinn des Abs 2 Z 1, 2 und 5 bis 10 erklärt, wird RS0084866 (Wohnung und Arbeitsstätte im selben
-  Gebäude: kein Arbeitsweg) bei Telearbeit im engeren Sinn nicht angewendet; sonst liefe Z 10 für
-  Wege vom Homeoffice zum Kindergarten leer. Die zwei Maßstäbe der Handlungstendenz (Telearbeit:
+  nicht anzuwenden. `wegGeschuetztTelearbeit` verknüpft das mit der Wegprüfung. Dass Z 10 für den
+  Kindergartenweg vom Homeoffice gilt, folgt aus dem Wortlaut: Abs 1b erklärt die Örtlichkeiten nach Abs 1a Z 1 (lit a:
+  Wohnung mit Haupt- oder Nebenwohnsitz, „Homeoffice“) ausdrücklich zur Arbeitsstätte „im Sinne des Abs. 2 Z
+  1 und 2 sowie 5 bis 10“, also auch der Z 10 (Weg „zur oder von der Arbeits- oder Ausbildungsstätte (Z 1)“, um
+  ein Kind zu einer Kinderbetreuungseinrichtung zu bringen oder abzuholen, bei Aufsichtspflicht). Die
+  ErläutRV 2597 BlgNR XXVII. GP (zu § 175 Abs. 1b ASVG) sagen: „Der Wegeschutz im Zusammenhang mit der
+  Arbeitsausübung in Form von Telearbeit wird – wie bisher im Zusammenhang mit Homeoffice – in § 175 Abs. 1b
+  ASVG […] geregelt. Dieser folgt der bestehenden Systematik der Risikoverteilung beim Wegeschutz, nach
+  welcher gemischte Wege (d.h. sowohl betrieblich als auch eigenwirtschaftlich bedingte Wege) geschützt sind,
+  wenn das betriebliche Interesse überwiegt.“ und erwähnen den Wegeschutz bei Telearbeit mit der Z 10
+  („Kinderbetreuungswegen im Zusammenhang mit Arbeitswegen (vgl. § 175 Abs. 2 Z 10 ASVG)“, dort im
+  Zusammenhang mit dem NVG 2020). Rechtsprechung zu Abs 1b wurde nicht gefunden. Abs 1b sagt zu RS0084866
+  (Wohnung und Arbeitsstätte im selben Gebäude: kein Arbeitsweg) nichts. Das Modell liest ihn so (Lesart),
+  dass RS0084866 bei Telearbeit im engeren Sinn nicht angewendet wird; sonst liefe Z 10 für Wege vom
+  Homeoffice zum Kindergarten leer. Die zwei Maßstäbe der Handlungstendenz (Telearbeit:
   „ausschließlich dienstlich“, RS0133633; gemischte Tätigkeit im Betrieb: „wesentlich“, RS0084271)
   folgen den jeweiligen Rechtssätzen.
+* **Abweichung bei gemischten Wegen (`gemischtNichtTrennbar`):** Die ErläutRV 2597 BlgNR XXVII. GP sagen
+  „betriebliches Interesse überwiegt“. Das Modell folgt dem Rechtssatz RS0084858: Der Weg, der „zwar nicht
+  ausschließlich, aber doch wesentlich auch der versicherten Tätigkeit zu dienen bestimmt war“, ist auf dem
+  gesamten Weg geschützt, wenn er sich nicht eindeutig aufteilen lässt.
 * **Rettung (`rettung_nur_ohne_vorsatz_und_anspruch`):** Die Gleichstellung nach § 176 Abs 1 Z 2
   entfällt bei vorsätzlicher Herbeiführung des Unglücksfalls und bei Leistungsanspruch nach anderen
   Bestimmungen.
@@ -208,7 +222,10 @@ inductive Wegstueck where
   /-- Eindeutig abtrennbares eigenwirtschaftliches Wegstück, etwa Einkauf oder Umweg zu einem
       privaten Ziel samt Rückweg (RS0084858, RS0114906). -/
   | eigenwirtschaftlich
-  /-- Weg dient auch privaten Zwecken, lässt sich aber nicht eindeutig aufteilen (RS0084858). -/
+  /-- Weg dient auch privaten Zwecken, lässt sich aber nicht eindeutig aufteilen und dient wesentlich auch
+      der versicherten Tätigkeit (RS0084858: „zwar nicht ausschließlich, aber doch wesentlich auch“). Die
+      ErläutRV 2597 BlgNR XXVII. GP sagen „betriebliches Interesse überwiegt“; das Modell folgt dem
+      Rechtssatz. -/
   | gemischtNichtTrennbar
   /-- Private Besorgung nur geringfügig eingeschoben, „quasi im Vorübergehen“ (RS0124749). -/
   | geringfuegigeUnterbrechung

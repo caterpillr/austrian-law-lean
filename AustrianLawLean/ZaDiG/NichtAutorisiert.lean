@@ -116,12 +116,30 @@ Abfragen (Justiz): `ZaDiG 2018 §68` und `ZaDiG §68`: keine Treffer; `ZaDiG 201
 `ZaDiG 2018` insgesamt (16 Treffer, davon die Rechtssätze zu §§ 55 bis 66 gesichtet); `ZaDiG §44` (die
 Vorgängerbestimmung zu § 68 im ZaDiG 2009). **Zur groben Fahrlässigkeit beim Phishing steht im RIS
 unter diesen Normen kein Rechtssatz**; sie bleibt deshalb Parameter (`Verschuldensgrad`). Volltextsuche
-(Entscheidungstexte, Suchworte ZaDiG, Phishing, grob fahrlässig) fand Einzelentscheidungen: OGH 8 Ob 108/21x
-(grobe Fahrlässigkeit beim Phishing ist Einzelfallfrage) und OGH 8 Ob 115/25g; der EuGH hat am 15.10.2026
-(C-70/25) entschieden, dass die Erstattungspflicht des Zahlungsdienstleisters (Art 73 PSD2, hier § 67) auch
-bei grober Fahrlässigkeit des Nutzers sofort besteht und der Verschuldenseinwand nur nachgelagert geltend
-gemacht werden kann; das bestätigt den Befund zur Erstattung vor dem Streit. Inhalt aus Sekundärquellen,
-nicht im Wortlaut geprüft.
+(Entscheidungstexte, Suchworte ZaDiG, Phishing, grob fahrlässig) fand Einzelentscheidungen, im
+Wortlaut gelesen:
+* **OGH 8 Ob 108/21x (22.10.2021, Verbandsverfahren, Klauselkontrolle):** Der OGH hielt die Klausel einer
+  Bank zu einer Zusatzversicherung für intransparent. Zum Beispielssatz der Klausel („die vollständige
+  Weitergabe von PIN und TAN am Telefon oder die Eingabe von Verfügernummer und persönlichen Daten auf
+  einer Phising Website“ sei grob fahrlässig) sagt Rz 25 nur: „ist missverständlich, weil darin nicht
+  unbedingt eine grob fahrlässige Verletzung einer Pflicht nach § 63 ZaDiG 2018 zu erblicken sein muss.“
+  Das ist eine Begründung der Intransparenz, kein Spruch zur Haftung eines Zahlers; ein Prüfmaßstab für die
+  grobe Fahrlässigkeit steht dort nicht. Rz 15 gibt § 68 inhaltlich wieder (Abs 3 gesamter Schaden bei
+  Vorsatz oder grober Fahrlässigkeit, Abs 1 höchstens 50 Euro bei leichter).
+* **OGH 8 Ob 115/25g (19.08.2026):** Beschluss, mit dem das Verfahren bis zur Entscheidung des EuGH in
+  C-70/25 unterbrochen wird (Rz 24 bis 26). Zur groben Fahrlässigkeit enthält er nichts; das Berufungsgericht
+  hatte laut Rz 15 (Berufungsurteil) von einem Anspruch nach § 68 als Gegenrecht gegen § 67 gesprochen.
+* **EuGH C-70/25 (Urteil vom 15.10.2026, Erste Kammer, CELEX 62025CJ0070):** Tenor: Art. 73 Abs. 1 und Art. 74
+  Abs. 1 der RL (EU) 2015/2366 sind dahin auszulegen, dass ein Zahlungsdienstleister „die unverzügliche
+  Erstattung des Betrags eines nicht autorisierten Zahlungsvorgangs an einen Zahler nicht mit der Begründung
+  verweigern darf, dass dieser Zahler diesen Zahlungsvorgang durch eine grob fahrlässige Verletzung seiner
+  Pflichten aus Art. 69 der Richtlinie 2015/2366 ermöglicht habe“. Rn 38: Der Zahlungsdienstleister erstattet
+  „in einem ersten Schritt“ und kann „gegebenenfalls in einem zweiten Schritt“ vom Zahler Erstattung der
+  Verluste verlangen. Rn 40: „Art. 72 Abs. 2 der Richtlinie 2015/2366 [erlegt] im Rahmen der Beweislastverteilung
+  dem Zahlungsdienstleister die Beweislast für die grobe Fahrlässigkeit des Zahlers“ auf. Das bestätigt die
+  Trennung von § 67 und § 68 im Modell. Einen Maßstab, wann Phishing grob fahrlässig ist, gibt auch das
+  nicht.
+Für Phishing ist die Frage damit nicht entschieden und bleibt Parameter (`Verschuldensgrad`).
 * **RS0133685** (OGH 8 Ob 106/20a): „Die Bestimmungen des 4. Hauptstücks sind einseitig zwingendes
   Recht, das den typischerweise wirtschaftlich unterlegenen und schlechter informierten Verbraucher
   davor schützt, Zahlungsdienste nur zu Vertragsbedingungen in Anspruch nehmen zu können, die für ihn

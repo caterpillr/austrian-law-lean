@@ -122,7 +122,13 @@ kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nut
 liefert der Aufrufer. Die Beträge sind Parameter (`Obergrenzen`); die Vorgabe `gesetzlich` enthält
 **nur die Beträge des Gesetzestextes (80 und 40 Euro)**. Ob und wie § 26 Abs 3 valorisiert wurde, ist
 hier nicht festgestellt: Die Kundmachungen im Bundesgesetzblatt sind über die RIS-Abfrage nicht
-auffindbar gewesen (Suche in `BgblAuth`, keine Treffer), und hochgerechnet wird nicht. Die
+auffindbar gewesen (Suche in `BgblAuth`, keine Treffer; am 5. 12. 2026 wurden die Titel aller Bundesgesetzblätter
+vom 1. 1. 2018 bis 5. 12. 2026 nach „Konto“, „Zahlungs“, „Entgelt“ und „VZKG“ durchsucht: mit „Verbraucherzahlungskonto“ nur BGBl. I Nr. 72/2018, Aufhebung
+des § 4a durch den VfGH, und BGBl. II Nr. 60/2018, Verbraucherzahlungskonto-Diensteverordnung, keine
+Kundmachung der Beträge nach § 26 Abs 3), und hochgerechnet wird nicht. Der Gesetzestext sieht Änderungen mit
+1. Jänner 2019 und dann alle zwei Jahre vor (2021, 2023, 2025), nach dem VPI 2015 für August des Vorjahres im
+Vergleich zu August 2016; die Beträge sind „kaufmännisch auf ganze Cent zu runden und […] im
+Bundesgesetzblatt kundzumachen“. Die
 Verordnung nach § 26 Abs 2 (Gruppen schutzbedürftiger Verbraucher) liegt ebenfalls nicht vor; ob
 jemand schutzbedürftig ist, ist ein Parameter.
 

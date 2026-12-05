@@ -65,8 +65,18 @@ Abgefragt: `ris.py judikatur "ASchG §10" --gericht Justiz` (keine Treffer) und 
   gelesen: Nur Z 12 nennt die Bestellung von Sicherheitsvertrauenspersonen. Z 11 betrifft Information,
   Anhörung, Beteiligung und Unterweisung (§§ 12 bis 14) und erfasst die Bestellung nicht; sie erfasst aber
   die Folge, dass ohne Sicherheitsvertrauenspersonen alle Arbeitnehmer anzuhören und zu beteiligen sind
-  (§ 13 Abs 2). Die Lücke betrifft nur die Nichtbestellung. Abs 2 (Verpflichtung aus einem Bescheid) käme
-  erst nach einem Bescheid in Betracht, den das Modell nicht abbildet.
+  (§ 13 Abs 2). Die Lücke betrifft nur die Nichtbestellung. § 130 Abs 2 ASchG („Eine Verwaltungsübertretung, die mit
+  Geldstrafe von 166 bis 8 324 €, im Wiederholungsfall mit Geldstrafe von 333 bis 16 659 € zu bestrafen ist,
+  begeht, wer als Arbeitgeber Verpflichtungen, die ihm nach einem aufgrund dieses Bundesgesetzes erlassenen
+  Bescheid oder verwaltungsgerichtlichen Erkenntnis obliegen, nicht einhält.“; der Absatz hat keine Ziffern)
+  straft nur das Nichteinhalten einer Pflicht aus einem Bescheid oder Erkenntnis. Ob ein solcher Bescheid zur
+  Bestellung von Sicherheitsvertrauenspersonen bei 11 bis 50 Arbeitnehmern überhaupt ergehen kann, regelt das
+  ASchG nach dem, was gelesen wurde, nicht: § 10 enthält keine Bescheidbefugnis; § 96 ASchG ermächtigt zu
+  Bescheiden nur zur Abwehr einer Gefahr für Leben oder Gesundheit (Beschäftigungsverbot, Sicherungsmaßnahmen);
+  nach § 9 Abs 1 und 2 ArbIG 1993 fordert das Arbeitsinspektorat bei einer Übertretung formlos zur Herstellung
+  des rechtmäßigen Zustands auf und erstattet bei Nichtentsprechen Anzeige wegen der Übertretung der
+  Vorschrift, die hier nach Z 12 nicht strafbar ist. Ob jemals nach Abs 2 gestraft werden kann, bleibt daher
+  offen (kein Bescheid im Modell; keine Rechtsprechung gefunden).
 * **Das Drittel (`einwand_bei_genau_einem_drittel`):** Genau ein Drittel der Arbeitnehmer genügt für
   den Einwand (mindestens ein Drittel); ein Arbeitnehmer weniger nicht.
 * **Gesonderte Bestellung (`gesondert_pflicht_iff`):** Nur im Betrieb mit Belegschaftsorgan muss für

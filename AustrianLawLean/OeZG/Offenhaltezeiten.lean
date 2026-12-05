@@ -77,8 +77,11 @@ Abkürzung (Feld `Abkuerzung` leer); als `kurz` dient der Kurztitel „Öffnungs
 ## Rechtsprechung
 
 Abgefragt am 5. 12. 2026: VwGH zu „Öffnungszeitengesetz“, „Öffnungszeitengesetz 2003“, „ÖZG §4“ und
-„Öffnungszeitengesetz §11“, OGH (Justiz) zu „Öffnungszeitengesetz“: jeweils 0 Treffer. Keine Rechtsprechung
-im RIS-Rechtssatzbestand gefunden; das Modell setzt nur den Wortlaut um.
+„Öffnungszeitengesetz §11“, OGH (Justiz) zu „Öffnungszeitengesetz“: jeweils 0 Treffer. Keine Rechtssätze
+im RIS gefunden; in Entscheidungstexten kommt das Gesetz vor (Volltextsuche): VwGH Ra 2020/11/0077 (5. 10.
+2021), Ra 2018/11/0139 (2. 8. 2019) und 2013/11/0189 (17. 10. 2013) betreffen Übertretungen des
+Öffnungszeitengesetzes (Sonntagsöffnung, Gastgewerbe-Nebenrecht), nicht die Zählung der 72 Stunden und nicht den
+Samstag der Bäckereien; sie belegen nur die Strafnorm (siehe Befund). Sonst setzt das Modell den Wortlaut um.
 
 ## Befunde
 
@@ -86,6 +89,20 @@ im RIS-Rechtssatzbestand gefunden; das Modell setzt nur den Wortlaut um.
   Stunden (6 bis 21 Uhr) und Samstag 12 Stunden (6 bis 18 Uhr) sind 87 Stunden. Die Grenze des § 4 Abs 3 (72
   Stunden) bindet also immer; `zwoelf_stunden_sechs_tage` zeigt eine Aufteilung (sechs Tage zu zwölf
   Stunden), die genau 72 Stunden ausschöpft.
+* **Strafrahmen nach § 11 Satz 1 (`strafrahmenGewO`):** § 376 Z 39 GewO („Wenn Rechtsvorschriften auf die
+  Strafbestimmungen der Gewerbeordnung verweisen, sind für Übertretungen dieser Rechtsvorschriften, sofern
+  keine Übertretung gemäß §§ 366 bis 368 dieses Bundesgesetzes vorliegt, die im § 368 Z 14 vorgesehenen Strafen
+  zu verhängen.“) macht daraus die Strafe des § 368 GewO: „Geldstrafe bis zu 1 090 Euro“. Die Verweisung auf
+  „§ 368 Z 14“ ist die alte Gliederung; § 368 Z 14 in der Fassung vom 1. 1. 1996 („andere als im § 366, § 367 und
+  in Z 1 bis 13 genannte Gebote oder Verbote dieses Bundesgesetzes […]“) entspricht dem heutigen Wortlaut des
+  ganzen § 368 („andere als in den §§ 366, 367 und 367a genannte Gebote oder Verbote dieses Bundesgesetzes
+  […]“). Die Verwaltungsbehörden strafen so: VwGH 5. 10. 2021, Ra 2020/11/0077 (Straferkenntnis wegen § 11
+  ÖZG „gemäß § 368 GewO 1994“, 175 Euro) und VwGH 17. 10. 2013, 2013/11/0189 (UVS-Bescheid: „§ 368 GewO 1994
+  (zu ergänzen: in Verbindung mit § 376 Z. 39 leg. cit.)“, 105 Euro); der VwGH hat den Strafrahmen dort nicht
+  zu prüfen gehabt (Sachverhaltswiedergabe, kein Spruch dazu).
+* **Verordnungszeiten zählen nicht mit (`anrechenbar`, `verordnungszeit_zaehlt_nicht`):** Auf die 72 Stunden
+  werden nur Zeiten „gemäß Abs. 1 und 2“ angerechnet (ErläutRV 140, siehe Annahme 5); eine Öffnung ab 5 Uhr oder
+  nach 21 Uhr nach einer Verordnung nach § 4a Abs 1 mindert den Rahmen nicht.
 * **Das Höchstmaß liegt nie unter 72 Stunden (`hoechstmass_mindestens_72`, `hoechstmass_sonst_72`):** Nur
   für Bäckereien, Naturblumen, Süßwaren sowie Obst und Gemüse kann die Verordnung nach § 4a Abs 2 mehr
   zulassen; für alle anderen Waren bleibt es bei 72 Stunden. Der Landeshauptmann kann das Höchstmaß nicht
@@ -110,9 +127,17 @@ spricht von „Werktagen ausgenommen Samstag“, rechnet den Samstag also zu den
 2, § 5 Abs 2) sind **Parameter** (`Verordnung`); ihr Inhalt (Orte, Zeiträume, Waren) wurde nicht aus dem
 Landesrecht entnommen, auch Tourismuszonen sind nur das Kennzeichen `imTourismusgebiet`. (4) § 4 Abs 2 mit
 § 4a Abs 1 Z 1 gelesen als: Gibt es die Festlegung ab 5 Uhr (die Samstage ausnimmt), entfällt 5.30 Uhr nur an
-Montag bis Freitag; am Samstag bleibt Abs 2. Rechtsprechung dazu gibt es im RIS nicht. (5) Die Gesamtoffenhaltezeit
-des Abs 3 zählt im Modell alle Zeitfenster der Woche, auch die nach Verordnung; der Wortlaut nennt nur „Abs. 1 und
-2“. (6) Der Strafrahmen nach § 11 Satz 1 ist offen (siehe unten), nach Satz 2 der des § 27 Abs 1 ARG.
+Montag bis Freitag; am Samstag bleibt Abs 2. Das stützt der Wortlaut („soweit der Landeshauptmann keine Festlegung […] trifft“;
+die Festlegung nach Z 1 gilt nur „an Werktagen ausgenommen Samstag“); die ErläutRV 140 sagen zu dieser Frage
+nur, die Regelung zu den Bäckereien ab 5.30 Uhr werde „wieder ins Gesetz übernommen (Abs. 2)“. Rechtsprechung
+dazu gibt es im RIS nicht; entschieden ist die Frage nicht. (5) Die Gesamtoffenhaltezeit
+des Abs 3 zählt nur Zeiten „gemäß Abs. 1 und 2“ (`anrechenbar`): Nach den ErläutRV 140 BlgNR XXIII. GP (zu Z 4,
+§ 4) sind „die tatsächlichen Öffnungszeiten gemäß Abs. 1 und 2 einzurechnen. Legt der Landeshauptmann besondere
+Öffnungszeiten gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.“ Zeiten, die erst eine
+Verordnung nach § 4a Abs 1 eröffnet (ab 5 Uhr, nach 21 Uhr in Tourismusorten oder bei Festen), zählen daher
+nicht. Für die Samstagszeit nach 18 Uhr nach § 4a Abs 2 (nur die vier Waren) rechnet das Modell sie mit, weil
+diese Verordnung gerade die Gesamtoffenhaltezeit über 72 Stunden anhebt (Vermutung; die Materialien sagen dazu
+nichts). Sonn- und Feiertage zählen im Modell nicht (kein Abs 1 oder 2). (6) Der Strafrahmen nach § 11 Satz 1 ist der des § 368 GewO (bis 1 090 Euro; siehe Befund), nach Satz 2 der des § 27 Abs 1 ARG.
 
 ## Nicht modelliert
 
@@ -126,9 +151,7 @@ des Abs 3 zählt im Modell alle Zeitfenster der Woche, auch die nach Verordnung;
   ist im RIS-Text der §§ 12 bis 16 ARG nicht zu finden und hier nicht modelliert.
 * Der Inhalt der Landes-Verordnungen, § 4a Abs 1 Z 4 (Marktnähe), § 5 Abs 3 und 4 (Beschäftigung von Arbeitnehmern
   an Sonn- und Feiertagen durch Verordnung), § 7 (siehe `Geltung`), § 12 und § 13.
-* Der Strafrahmen nach § 11 Satz 1: Er verweist auf die GewO; im RIS-Text der §§ 366 bis 368 GewO steht das
-  Öffnungszeitengesetz nicht; § 368 GewO (bis 1 090 Euro) betrifft „dieses Bundesgesetz“ (die GewO) und passt
-  nicht ohne Weiteres. Das Modell liefert hier `none` (Strafrahmen unbekannt), nie eine erfundene Zahl.
+* Eine Mindeststrafe und allgemeine Strafbemessungsregeln (VStG): § 368 GewO nennt nur die Höchstgrenze.
 * Die Frage, wer als Täter haftet (Gewerbeinhaber, Geschäftsführer, § 9 VStG), Kumulation, Verjährung (VStG,
   siehe `VStG`) und das Verhältnis der Strafen zueinander.
 * Wiederholungsfall nach § 27 ARG nur als Parameter; die Voraussetzungen der Wiederholung sind nicht modelliert.
@@ -356,9 +379,38 @@ def hoechstMass (v : Verordnung) (w : Ware) : Nat :=
     | none => 72 * 60
   else 72 * 60
 
-/-- § 4 Abs 3: Eine Woche mit diesen Offenhaltezeiten hält das Höchstmaß ein. -/
+/-- § 4 Abs 3: Eine Woche mit diesen Offenhaltezeiten hält das Höchstmaß ein. Die Zeiten müssen schon die
+    angerechneten sein (§ 4 Abs 3: nur Zeiten „gemäß Abs. 1 und 2“); für tatsächliche Öffnungszeiten siehe
+    `gesamtOkTage`. -/
 def gesamtOk (v : Verordnung) (w : Ware) (tage : List (Nat × Nat)) : Bool :=
   decide (wochenGesamt tage ≤ hoechstMass v w)
+
+/-- Länge der Überschneidung der tatsächlichen Öffnungszeit `[b, e]` mit dem Fenster `[lo, hi]`. -/
+def ueberschneidung (lo hi b e : Nat) : Nat := min e hi - max b lo
+
+/-- § 4 Abs 3 mit ErläutRV 140 BlgNR XXIII. GP (zu § 4): Die Minuten einer tatsächlichen Öffnungszeit `[b, e]`
+    an einem Tag der Art `art`, die auf die Gesamtoffenhaltezeit „gemäß Abs. 1 und 2“ angerechnet werden:
+    nur die Überschneidung mit dem Fenster des Gesetzes selbst (Montag bis Freitag 6 bis 21 Uhr, Samstag 6 bis
+    18 Uhr, Bäckereien ab 5.30 Uhr; Bäckereien Montag bis Freitag nur 6 Uhr, wenn die Festlegung nach § 4a
+    Abs 1 Z 1 besteht). Zeiten, die erst eine Verordnung nach § 4a Abs 1 eröffnet, zählen nicht. Samstag nach
+    18 Uhr nach § 4a Abs 2 (vier Waren) zählt (Vermutung, siehe Dateikopf), Sonn- und Feiertage zählen nicht;
+    den 24. und 31. Dezember rechnet das Modell wie einen Montag bis Freitag. -/
+def anrechenbar (v : Verordnung) (s : Verkaufsstelle) (art : Tagesart) (b e : Nat) : Nat :=
+  match art with
+  | .montagBisFreitag | .heiligabend | .silvester =>
+      ueberschneidung (if s.ware = .baeckerei ∧ v.ab5Uhr = false then 5 * 60 + 30 else 6 * 60) werktagEnde b e
+  | .samstag => ueberschneidung (beginnSamstag s) (endeSamstag v s) b e
+  | .sonntag | .feiertag => 0
+
+/-- Die angerechneten Minuten einer Kalenderwoche aus den tatsächlichen Öffnungszeiten je Tag. -/
+def wochenAnrechenbar (v : Verordnung) (s : Verkaufsstelle) : List (Tagesart × Nat × Nat) → Nat
+  | [] => 0
+  | t :: ts => anrechenbar v s t.1 t.2.1 t.2.2 + wochenAnrechenbar v s ts
+
+/-- § 4 Abs 3 aus den tatsächlichen Öffnungszeiten: Die angerechnete Gesamtoffenhaltezeit der Woche hält das
+    Höchstmaß ein. -/
+def gesamtOkTage (v : Verordnung) (s : Verkaufsstelle) (tage : List (Tagesart × Nat × Nat)) : Bool :=
+  decide (wochenAnrechenbar v s tage ≤ hoechstMass v s.ware)
 
 /-! ## Kundmachung (§ 8) und Strafe (§ 11) -/
 
@@ -393,11 +445,18 @@ def strafnorm (verordnungNachParagraph5Abs3 : Bool) : Strafnorm :=
 def strafrahmenArg27 (wiederholung : Bool) : Nat × Nat :=
   if wiederholung then (14500, 218000) else (7200, 218000)
 
-/-- Strafrahmen in Cent nach § 11: `none` (unbekannt) bei Bestrafung nach der GewO, weil der RIS-Text der
-    GewO das Öffnungszeitengesetz nicht nennt (siehe `Nicht modelliert`). -/
+/-- Strafrahmen in Cent bei Bestrafung nach der GewO (§ 11 Satz 1 ÖZG): Nach § 376 Z 39 GewO sind, wenn
+    Rechtsvorschriften auf die Strafbestimmungen der GewO verweisen, „die im § 368 Z 14 vorgesehenen Strafen zu
+    verhängen“; das ist der Auffangtatbestand, der heute den ganzen § 368 GewO bildet: Geldstrafe bis zu 1 090
+    Euro. Eine Mindeststrafe nennt § 368 nicht; die Untergrenze 0 bedeutet nur „im GewO-Text keine“ (allgemeine
+    Mindestgrenzen des VStG sind nicht geprüft). -/
+def strafrahmenGewO : Nat × Nat := (0, 109000)
+
+/-- Strafrahmen in Cent nach § 11: bei Bestrafung nach der GewO bis 1 090 Euro (§ 376 Z 39 mit § 368 GewO,
+    siehe `strafrahmenGewO`), bei § 27 ARG je nach Wiederholung. -/
 def strafrahmen (n : Strafnorm) (wiederholung : Bool) : Option (Nat × Nat) :=
   match n with
-  | .gewO => none
+  | .gewO => some strafrahmenGewO
   | .arg27 => some (strafrahmenArg27 wiederholung)
 
 /-- § 8: Die Kundmachung der Ladenöffnungszeiten fehlt oder ist nicht ersichtlich; ausgenommen sind
@@ -435,6 +494,19 @@ theorem gesamtOk_mit_verordnung (v : Verordnung) (w : Ware) (tage : List (Nat ×
       · exact Nat.le_refl _
     · exact Nat.le_refl _
   exact decide_eq_true (Nat.le_trans h1 h2)
+
+/-- Angerechnet wird nie mehr, als tatsächlich offen gehalten wurde. -/
+theorem anrechenbar_le (v : Verordnung) (s : Verkaufsstelle) (art : Tagesart) (b e : Nat) :
+    anrechenbar v s art b e ≤ e - b := by
+  unfold anrechenbar ueberschneidung
+  cases art <;> simp only [Nat.zero_le] <;> omega
+
+/-- ErläutRV 140 (zu § 4): Eine Öffnung vor dem Fenster des Gesetzes, die erst die Verordnung nach § 4a Abs 1 Z 1
+    (ab 5 Uhr) eröffnet, wird nicht angerechnet: Montag bis Freitag zählt eine Nicht-Bäckerei von 5 bis 21 Uhr
+    gleich viel wie von 6 bis 21 Uhr. -/
+theorem verordnungszeit_zaehlt_nicht (v : Verordnung) (s : Verkaufsstelle) (h : s.ware ≠ .baeckerei) :
+    anrechenbar v s .montagBisFreitag (5 * 60) werktagEnde = anrechenbar v s .montagBisFreitag (6 * 60) werktagEnde := by
+  simp [anrechenbar, ueberschneidung, h, werktagEnde]
 
 /-- Ohne Verordnung nach § 5 sind die Verkaufsstellen an jedem Tag mit Wochenend- oder Feiertagsruhe nach dem
     Arbeitsruhegesetz (`ARG.Feiertage.ruhe`) geschlossen zu halten (§ 3 mit § 7 Abs 2 ARG), sofern das Gesetz
@@ -615,13 +687,29 @@ theorem zwoelf_stunden_sechs_tage :
       = false := by
   decide
 
+/-- Beispiel zur Anrechnung (ErläutRV 140): Mit einer Verordnung nach § 4a Abs 1 Z 1 (ab 5 Uhr) öffnet ein
+    Modegeschäft Montag bis Donnerstag von 5 bis 21 Uhr (16 Stunden) und Samstag von 6 bis 18 Uhr. Tatsächlich
+    sind das 76 Stunden, angerechnet werden nur 4 mal 15 plus 12 gleich 72 Stunden: zulässig. Ohne die
+    Anrechnungsregel (alle 76 Stunden gezählt, zweites Beispiel) wäre es unzulässig; ein fünfter Wochentag von
+    6 bis 21 Uhr (15 Stunden) überschreitet auch angerechnet das Höchstmaß (drittes Beispiel). -/
+example :
+    gesamtOkTage { ab5Uhr := true } mode
+      [(.montagBisFreitag, 300, 1260), (.montagBisFreitag, 300, 1260), (.montagBisFreitag, 300, 1260),
+       (.montagBisFreitag, 300, 1260), (.samstag, 360, 1080)] = true ∧
+    gesamtOk keine .allgemein
+      [(300, 1260), (300, 1260), (300, 1260), (300, 1260), (360, 1080)] = false ∧
+    gesamtOkTage { ab5Uhr := true } mode
+      [(.montagBisFreitag, 300, 1260), (.montagBisFreitag, 300, 1260), (.montagBisFreitag, 300, 1260),
+       (.montagBisFreitag, 300, 1260), (.montagBisFreitag, 360, 1260), (.samstag, 360, 1080)] = false := by
+  decide
+
 /-- Beispiele zu Strafnorm und Kundmachung: Verstöße gegen Verordnungen nach § 5 Abs 3 werden nach § 27 ARG
     bestraft (72 bis 2 180 Euro, im Wiederholungsfall 145 bis 2 180 Euro), alle anderen nach der GewO
     (Strafrahmen im Modell unbekannt); Messen müssen nicht kundmachen. -/
 example :
     strafnorm true = .arg27 ∧ strafnorm false = .gewO ∧
     strafrahmen .arg27 false = some (7200, 218000) ∧ strafrahmen .arg27 true = some (14500, 218000) ∧
-    strafrahmen .gewO false = none ∧
+    strafrahmen .gewO false = some (0, 109000) ∧
     kundmachungVerletzt false false = true ∧ kundmachungVerletzt false true = false ∧
     kundmachungVerletzt true false = false := by
   decide

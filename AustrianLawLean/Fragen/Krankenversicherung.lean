@@ -67,10 +67,12 @@ open ASVG.Kostenerstattung in
     Leistung ihrem Vertragspartner 60 Euro. Bekomme ich 96 Euro (80 Prozent von 120 Euro) zurück?
     **Antwort:** Nein. Die Kasse ersetzt 80 Prozent des Betrags, den sie einem Vertragspartner
     gezahlt hätte (§ 131 Abs 1 ASVG; für ärztliche Hilfe legt die Satzung die Höhe fest, im Modell
-    mit diesen 80 Prozent angenommen), hier 48 Euro. Die restlichen 72 Euro tragen Sie selbst. -/
+    mit diesen 80 Prozent angenommen), hier 48 Euro; die Satzungen deckeln die Erstattung außerdem mit dem
+    tatsächlich bezahlten Honorar (hier 120 Euro, also kein Einfluss). Die restlichen 72 Euro tragen Sie
+    selbst. -/
 theorem frage_wahlarzt :
-    erstattung .wahlarzt true false 80 6000 = .erstattung 4800 ∧
-    erstattung .wahlarzt true false 80 6000 ≠ .erstattung 9600 := by
+    erstattung .wahlarzt true false 80 6000 12000 = .erstattung 4800 ∧
+    erstattung .wahlarzt true false 80 6000 12000 ≠ .erstattung 9600 := by
   decide
 
 open ASVG.Rezeptgebuehr in
@@ -78,10 +80,11 @@ open ASVG.Rezeptgebuehr in
     festgestellt bekommen. Muss ich für ein verordnetes Medikament, das 15 Euro kostet, die
     Rezeptgebühr zahlen?
     **Antwort:** Nein. Der Versicherungsträger hat dann von der Einhebung der Rezeptgebühr
-    abzusehen (§ 136 Abs 5 ASVG). Die Höhe der Gebühr ändert nichts daran. -/
+    abzusehen (§ 136 Abs 5 ASVG). Die Höhe der Gebühr ändert nichts daran; ohne Befreiung wären es 2026
+    7,55 Euro (§ 136 Abs 3 mit § 809 Abs 3 ASVG: 2026 nicht vervielfacht). -/
 theorem frage_rezeptgebuehr_befreit :
-    einzuheben gebuehr2025 1500 true true { schutzbeduerftig := true } = 0 ∧
-    einzuheben gebuehr2025 1500 true true {} = 755 := by
+    einzuheben gebuehr2026 1500 true true { schutzbeduerftig := true } = 0 ∧
+    einzuheben gebuehr2026 1500 true true {} = 755 := by
   decide
 
 end AustrianLawLean.Fragen.Krankenversicherung

@@ -51,14 +51,14 @@ Entgelts weitergezahlt wird.
   läuft es. Die rückwirkende Gewährung aus besonderen Gründen (Abs 2 Satz 2) ist nicht modelliert.
 * **Wahlarzt (`bernd_wahlarzt`):** Die Kasse ersetzt 80 Prozent des Kassentarifs, also 4 800 Cent;
   die restlichen 7 200 Cent bleiben bei Bernd. Das Honorar ändert die Erstattung
-  nicht (das Mehr an Honorar trägt Bernd allein). Für ärztliche Hilfe legt § 131 Abs 1 Satz 2 die
-  Höhe der Satzung auf; die 80 Prozent sind hier die Annahme der Regelhöhe, die Satzung ist nicht
-  geprüft.
-* **Rezeptgebühr (`bernd_rezept`):** Die Höhe für 2026 steht nicht im RIS-Text (Anmerkung 1 zu § 136
-  nennt Beträge bis 2025, die Kundmachung BGBl. II Nr. 263/2025 enthält sie nicht); der Fall rechnet
-  mit dem kundgemachten Betrag von 2025 (755 Cent) als Beispiel. Mit besonderer sozialer
-  Schutzbedürftigkeit wäre sie 0, ebenso bei einem Heilmittel, das die Kasse nicht auf ihre Rechnung
-  übernimmt.
+  nicht, solange es nicht darunter liegt (das Mehr an Honorar trägt Bernd allein; die Satzungen deckeln die
+  Erstattung mit dem tatsächlichen Honorar, hier 120 Euro). Für ärztliche Hilfe legt § 131 Abs 1 Satz 2 die
+  Höhe der Satzung auf; die 80 Prozent sind die Regelhöhe der gelesenen Satzungen (Mustersatzung 2016,
+  Satzung der Wiener Gebietskrankenkasse 2016), die Satzung der Kasse von Bernd ist nicht geprüft.
+* **Rezeptgebühr (`bernd_rezept`):** Für 2026 ist die Rezeptgebühr nach § 809 Abs 3 ASVG „nicht zu
+  vervielfachen“ und bleibt bei 7,55 Euro (755 Cent; Betrag von 2025 nach BGBl. II Nr. 417/2024); eine neue
+  Kundmachung gibt es für 2026 nicht. Mit besonderer sozialer Schutzbedürftigkeit wäre sie 0, ebenso bei
+  einem Heilmittel, das die Kasse nicht auf ihre Rechnung übernimmt.
 
 Hinweis zu Fall 2.4: Dort stand früher, das Krankengeld gebe es erst ab der 13. Woche. Genauer: Der
 Anspruch besteht ab dem vierten Tag und ruht während der Fortzahlung ganz oder zur Hälfte; voll wird
@@ -159,14 +159,15 @@ theorem bernd_meldung :
 
 /-- Wahlarzt: Tarif 60 Euro, Honorar 120 Euro: 48 Euro Erstattung, 72 Euro bleiben bei Bernd. -/
 theorem bernd_wahlarzt :
-    ASVG.Kostenerstattung.erstattung .wahlarzt true false 80 6000 = .erstattung 4800 ∧
+    ASVG.Kostenerstattung.erstattung .wahlarzt true false 80 6000 12000 = .erstattung 4800 ∧
     ASVG.Kostenerstattung.selbstbehalt 12000 4800 = 7200 := by
   decide
 
-/-- Rezeptgebühr: 755 Cent (Betrag 2025), 0 bei besonderer sozialer Schutzbedürftigkeit. -/
+/-- Rezeptgebühr 2026: 755 Cent (§ 809 Abs 3 ASVG: nicht vervielfacht), 0 bei besonderer sozialer
+    Schutzbedürftigkeit. -/
 theorem bernd_rezept :
-    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true true {} = 755 ∧
-    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2025 1500 true true
+    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2026 1500 true true {} = 755 ∧
+    ASVG.Rezeptgebuehr.einzuheben ASVG.Rezeptgebuehr.gebuehr2026 1500 true true
       { schutzbeduerftig := true } = 0 := by
   decide
 
