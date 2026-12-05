@@ -97,6 +97,12 @@ Abgefragt: `ris.py judikatur "KSchG §1" --gericht Justiz` (67 Treffer, 10 gesic
   ist nur eine Lesart (das Gesetz sagt es nicht ausdrücklich); beim Warenkauf gilt zusätzlich § 3 VGG.
 * § 2 Abs 1 (Fälle außerhalb des Verbrauchergeschäfts mit gleichen Rechtsfolgen) und die Verbandsklage
   (§§ 28 ff).
+* Die 2026 neu gefassten oder eingefügten Bestimmungen: § 5a (allgemeine Informationspflichten, seit
+  27. 9. 2026), § 5d (Reparaturinformationsformular), §§ 9b bis 9d (Reparaturverpflichtung des Herstellers
+  und weitere, seit 1. 10. 2026), § 13a (Verbraucherverträge mit Auslandsbezug, seit 20. 11. 2026) und § 28a.
+* Das Entgelt für einen Kostenvoranschlag setzt außer dem Hinweis eine Entgeltvereinbarung voraus
+  (§ 1170a ABGB: im Zweifel unentgeltlich); `kostenvoranschlagEntgelt` gibt bei Hinweis das vereinbarte
+  Entgelt als Obergrenze an.
 * Verkehrsübliches Bankkonto (nur als Ja/Nein), Rechtzeitigkeit bei anderen Zahlungswegen, Einziehung und
   Kreditkarte (nur als Ausnahme von Abs 1).
 
@@ -147,7 +153,8 @@ def vereinsbeitrittErfasst (verlangtGeldleistungen eingeschraenkteRechte geschae
 /-! ## Kostenvoranschlag (§ 5 KSchG) -/
 
 /-- § 5 Abs 1: Das Entgelt für die Erstellung eines Kostenvoranschlags (in Cent) schuldet der
-    Verbraucher nur, wenn er vorher auf die Zahlungspflicht hingewiesen wurde. -/
+    Verbraucher nur, wenn er vorher auf die Zahlungspflicht hingewiesen wurde. Mit Hinweis ist
+    `vereinbartCent` die Obergrenze (die Vereinbarung selbst ist Voraussetzung, § 1170a ABGB). -/
 def kostenvoranschlagEntgelt (vorherHingewiesen : Bool) (vereinbartCent : Nat) : Nat :=
   if vorherHingewiesen then vereinbartCent else 0
 

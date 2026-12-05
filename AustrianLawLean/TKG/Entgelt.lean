@@ -71,8 +71,9 @@ braucht eine Vertragsgrundlage (Parameter `vertragsgrundlage` in `sperreZulaessi
 
 ## Befunde
 
-* **Eine Mahnung genügt (`tkg_eine_mahnung_elwg_zwei`):** Nach § 143 TKG reicht eine erfolglose Mahnung
-  mit Androhung und zwei Wochen Nachfrist; die Stromabschaltung nach § 34 ElWG verlangt zumindest zwei
+* **Eine Mahnung genügt als Mahnverfahren (`tkg_eine_mahnung_elwg_zwei`):** Nach § 143 TKG verlangt das
+  Gesetz als Voraussetzung nur eine erfolglose Mahnung mit Androhung und zwei Wochen Nachfrist (die Sperre
+  braucht darüber hinaus eine Vertragsgrundlage); die Stromabschaltung nach § 34 ElWG verlangt zumindest zwei
   Mahnungen, eine eingeschrieben. Die Nachfrist ist beidseitig mindestens 14 Tage.
 * **Notruf nie, Universaldienst nur wegen eigener Schuld (`notruf_nie_gesperrt`,
   `universaldienst_nur_bei_eigenem_verzug`):** Der Zugang zu Notrufen darf nie unterbrochen werden;
@@ -174,7 +175,8 @@ def sperreZulaessig (m : Mahnung) (u : Umfang) (vertragsgrundlage universaldiens
 
 /-- § 142 Abs 2: Das Recht auf dauerhafte, kostenfreie Sperre von Diensten von Drittanbietern besteht,
     wenn der Endnutzer Entgelte dafür in zumindest zwei aufeinanderfolgenden Rechnungsperioden
-    bestreitet. -/
+    bestreitet (`aufeinanderfolgendBestritten` zählt die Perioden in Folge, in denen Entgelte für
+    Dienste von Drittanbietern bestritten wurden). -/
 def drittanbietersperreRecht (aufeinanderfolgendBestritten : Nat) : Bool :=
   decide (2 ≤ aufeinanderfolgendBestritten)
 

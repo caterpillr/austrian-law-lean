@@ -20,7 +20,7 @@ open KSchG.Ruecktritt in
     Kontakt nicht gesucht, und es gab keine Urkunde mit Rücktrittsbelehrung. Kann ich auch nach einem halben
     Jahr noch zurücktreten, wenn der Vertrag nicht unter das Fern- und Auswärtsgeschäfte-Gesetz fällt?
     **Antwort:** Ja, im Modell nach § 3 Abs 1 KSchG: Ohne ausgefolgte Urkunde läuft die Frist zwölf Monate
-    und 14 Tage (im Modell 379 Tage ab Vertragsabschluss); nach 180 Tagen ist der Rücktritt noch rechtzeitig. Mit
+    und 14 Tage (im Modell 379 Tage ab Vertragsabschluss, bei Waren ab der Besitzerlangung); nach 180 Tagen ist der Rücktritt noch rechtzeitig. Mit
     einer Urkunde am Vertragstag wäre die Frist nach 14 Tagen abgelaufen. -/
 theorem frage_haustuer_nach_halbem_jahr :
     hatRuecktrittsrecht { verbrauchergeschaeft := true, ort := .ausserhalb, entgeltCent := 80000 } = true ∧

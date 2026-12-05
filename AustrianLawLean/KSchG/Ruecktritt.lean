@@ -1,4 +1,5 @@
 import AustrianLawLean.KSchG.Geltungsbereich
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Rücktritt bei Haustürgeschäften und bei Nichteintritt von Umständen (§§ 3, 3a KSchG)
@@ -84,7 +85,10 @@ Text gelesen).
 * **Die Fristen des § 3 sind nie länger als zwölf Monate und 14 Tage (`fristende_hoechstens_379`):** Mit
   oder ohne Urkunde, mit oder ohne Nachholung endet die Rücktrittsfrist spätestens 365 + 14 Tage nach
   Vertragsabschluss beziehungsweise Warenlieferung, und nie vor Ablauf von 14 Tagen
-  (`fristende_mindestens_14`). Kalendermonate sind dabei vereinfacht als 365 Tage gerechnet.
+  (`fristende_mindestens_14`). Kalendermonate sind dabei vereinfacht als 365 Tage gerechnet. Im Kalender
+  (Monatsende nach der Regel des § 32 Abs 2 AVG, `AVG.Fristen.plusMonate`) ist die Frist bei einem
+  dazwischenliegenden 29. Februar einen Tag länger: 380 statt 379 Tage (`fristendeAbDatum`,
+  `schaltjahr_380_tage`). Die Zahl 379 gilt also nur im Tagesmodell.
 * **Ohne Urkunde läuft die lange Frist (`ohne_urkunde_379_tage`)**; wird die Urkunde mit der Belehrung am
   Anfang übergeben, sind es 14 Tage (`urkunde_am_anker_14_tage`); wird sie innerhalb der zwölf Monate
   nachgeholt, endet die Frist 14 Tage danach (`nachholung_14_tage_danach`). Eine spätere Urkunde bringt nie
@@ -105,7 +109,12 @@ Text gelesen).
 
 ## Nicht modelliert
 
-* Kalenderrechnung (Monate, Fristenhemmung, Ablauf an Sonn- und Feiertagen), der Inhalt der Urkunde im
+* Die Auslegung des Abs 5 Satz 2 („die Bestimmungen des Abs. 1 … sind auch auf dieses Rücktrittsrecht
+  anzuwenden“): Das Modell liest Abs 5 so, dass das Recht auch bei Abgabe der Vertragserklärung in den
+  Geschäftsräumen entsteht (Lesart; ob der Verweis auch den Ort aus Abs 1 Satz 1 umfasst, ist nicht
+  entschieden).
+* Kalenderrechnung im Übrigen (Fristenhemmung, Ablauf an Sonn- und Feiertagen; Monate nur in
+  `fristendeAbDatum`), der Inhalt der Urkunde im
   Einzelnen (Parameter: Urkunde ausgefolgt ja oder nein) und die Zuordnung „Besitz an der Ware“.
 * Die Abgrenzung zum FAGG (§ 3 Abs 3 Z 4): ob ein Vertrag dem FAGG unterliegt, ist Parameter
   `unterFaggOderVersVG`; `FAGG/Verbraucherkauf.lean` regelt die Folgen dort.
@@ -215,6 +224,15 @@ def fristendeAb (a : Nat) (urkunde : Option Nat) : Nat :=
   match urkunde with
   | none => a + jahrTage + 14
   | some u => if u ≤ a + jahrTage then max u a + 14 else a + jahrTage + 14
+
+/-- Kalendergenaue Fassung von `fristendeAb` (Tageszahlen ab 1. 1. 2000 nach `AVG.Fristen`): zwölf Monate
+    enden am gleichen Kalendertag des letzten Monats (`plusMonate`, fehlender Tag: Monatsletzter), dazu 14
+    Tage. Das Datum der Urkunde zählt nur, wenn sie innerhalb der zwölf Monate ausgefolgt wird. -/
+def fristendeAbDatum (a : AVG.Fristen.Datum) (urkunde : Option AVG.Fristen.Datum) : Nat :=
+  let langEnde := (AVG.Fristen.plusMonate a 12).toTag
+  match urkunde with
+  | none => langEnde + 14
+  | some u => if u.toTag ≤ langEnde then max u.toTag a.toTag + 14 else langEnde + 14
 
 /-- Fristende einer Fristlage (siehe `fristendeAb`). -/
 def fristende (f : Fristlage) : Nat := fristendeAb (anker f) f.urkundeTag
@@ -349,6 +367,14 @@ theorem spaetere_urkunde_nie_frueheres_ende (f : Fristlage) (u v : Nat) (huv : u
 theorem rechtzeitig_gdw (f : Fristlage) (t : Nat) :
     rechtzeitig f t = true ↔ t ≤ fristende f := by
   simp [rechtzeitig]
+
+/-- Im Kalender ist die lange Frist ohne Urkunde bei Vertrag am 1. 3. 2027 (Schaltjahr 2028 dazwischen)
+    380 Tage, bei Vertrag am 1. 3. 2026 nur 379 Tage: das Tagesmodell (`fristendeAb`: 379) ist die
+    untere der beiden Zahlen. -/
+theorem schaltjahr_380_tage :
+    AVG.Fristen.tagNr 2027 3 1 + 380 = fristendeAbDatum ⟨2027, 3, 1⟩ none ∧
+    AVG.Fristen.tagNr 2026 3 1 + 379 = fristendeAbDatum ⟨2026, 3, 1⟩ none := by
+  decide
 
 /-- Im Geschäftsraum (ohne Gewerbeordnungsverstoß) besteht nach Abs 1 und 2 kein Rücktrittsrecht. -/
 theorem geschaeftsraum_kein_ruecktritt_abs1 (g : Geschaeft) (h : g.ort = .geschaeftsraeume)

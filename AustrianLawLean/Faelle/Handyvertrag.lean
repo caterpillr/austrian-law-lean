@@ -13,7 +13,7 @@ Verkaufspreis 800 Euro) hat sie ohne Anzahlung bekommen; Raten oder einen reduzi
 nicht bezahlt. Angeboten hat ihr der Anbieter nur die Variante mit 24 Monaten. Am 4. Dezember 2026,
 im zwölften Monat, schreibt der Anbieter, das Monatsentgelt steige ab 1. Februar 2027. Lena will
 kündigen. Außerdem hat sie in der Rechnung für November ein Abo eines Drittanbieters (90 Euro)
-bestritten und den Einspruch der Regulierungsbehörde zur Kenntnis gebracht; auch die Rechnung für Oktober
+bestritten und den Einspruch der Regulierungsbehörde zur Kenntnis gebracht; auch die Rechnung für Oktober (Entgelte für Dienste von Drittanbietern)
 hat sie bestritten. Der Anbieter droht ihr mit der Sperre: Mahnung per E-Mail mit sieben Tagen Nachfrist.
 Im Sommer 2027 zieht Lena in ein Dorf, in dem der Anbieter keinen Anschluss anbietet, und will ihre
 Nummer zu einem anderen Anbieter mitnehmen.
@@ -31,8 +31,8 @@ Entgelt, Wechsel) und vergleicht sie mit dem Stromvertrag (ElWG, Fall 3.5) und d
 * **Bindung und Angebot (`bindung_und_angebot`):** Die Mindestvertragsdauer von 24 Monaten ist
   zulässig (§ 135 Abs 1 Satz 1), 25 wären es nicht. Dass der Anbieter nur die 24-Monats-Variante
   anbietet, verstößt aber gegen Abs 1 Satz 2: Jedem Verbraucher ist je Dienst auch ein Vertrag mit
-  höchstens zwölf Monaten anzubieten. Der Stromkunde wäre bei gleicher Bindung schon nach zwölf Monaten
-  frei (`bindung_laenger_als_elwg` im Modul `TKG.Vertrag`).
+  höchstens zwölf Monaten anzubieten. Der Stromkunde könnte bei gleicher Bindung nach § 24 ElWG spätestens zum Ende des
+  ersten Vertragsjahres ordentlich kündigen (`bindung_laenger_als_elwg` im Modul `TKG.Vertrag`).
 * **Erhöhung mit zu kurzer Frist (`erhoehung`):** Die Mitteilung am 4. Dezember für den 1. Februar liegt
   nur einen vollen Monat davor; § 135 Abs 8 verlangt drei Monate. Wirkt die Erhöhung erst ab 1. April
   2027, passt die Frist. Lena hat in beiden Fällen das Recht auf Kündigung nach Abs 12, weil die Erhöhung
@@ -41,13 +41,13 @@ Entgelt, Wechsel) und vergleicht sie mit dem Stromvertrag (ElWG, Fall 3.5) und d
   Handy behält. Wirkt die Kündigung im 14. Monat (1. Februar 2027, Inkrafttreten der Erhöhung), beträgt der Abschlag
   300 Euro: 90 vH des Verkaufspreises (720 Euro) minus Abschreibung von 14 24stel (420 Euro). Gibt sie das Handy
   zurück, schuldet sie keinen Abschlag. Zugleich zeigt `abschlag_sprung_nach_monat_sechs`, dass nach
-  dem Wortlaut des Abs 13 der Abschlag nach dem sechsten Monat zunächst steigen kann (360 gegen
-  510 Euro).
+  einer Lesart des Abs 13 der Abschlag nach dem sechsten Monat zunächst steigen kann (360 gegen
+  510 Euro); ob das gewollt ist, ist offen.
 * **Einspruch bei der Regulierungsbehörde (`einspruch`):** Die Fälligkeit des bestrittenen Betrags ist
   aufgeschoben; der Anbieter kann höchstens den Durchschnitt der letzten drei Abrechnungsperioden
   (hier 40 Euro) sofort fällig stellen (§ 145 Abs 2). Der Aufschub endet drei Monate nach der Antwort
-  des Anbieters, wenn kein Schlichtungsantrag nach § 205 gestellt wird. Weil Lena zwei aufeinanderfolgende
-  Rechnungsperioden bestritten hat, darf der Anbieter den Anschluss für Dienste von Drittanbietern
+  des Anbieters, wenn kein Schlichtungsantrag nach § 205 gestellt wird. Weil Lena Entgelte für Drittanbieterdienste in zwei
+  aufeinanderfolgenden Rechnungsperioden bestritten hat, darf der Anbieter den Anschluss für Dienste von Drittanbietern
   sperren (§ 142 Abs 2).
 * **Die Mahnung (`mahnung_und_sperre`):** Sieben Tage Nachfrist sind zu kurz (§ 143 verlangt zwei
   Wochen); mit 14 Tagen genügte eine Mahnung, anders als im Strom, wo § 34 ElWG zwei Mahnungen

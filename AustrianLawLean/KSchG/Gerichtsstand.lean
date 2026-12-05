@@ -98,9 +98,10 @@ def moeglicheGerichteGegenVerbraucher (l : Gerichtsstandslage) (v : Verbraucherl
   moeglicheGerichte (lageGegenVerbraucher l v) dinglich vertragsklage prorogationOk
 
 /-- § 14 Abs 3: Eine Vereinbarung, die für eine Klage des Verbrauchers gegen den Unternehmer einen
-    gesetzlichen Gerichtsstand ausschließt, ist dem Verbraucher gegenüber wirksam nur, wenn der Kläger kein
-    Verbraucher ist. -/
-def ausschlussWirksam (klaegerIstVerbraucher : Bool) : Bool := !klaegerIstVerbraucher
+    gesetzlichen Gerichtsstand ausschließt, ist dem Verbraucher gegenüber rechtsunwirksam. `true` heißt
+    unwirksam; `false` (Kläger ist kein Verbraucher) heißt nur: Abs 3 greift nicht, nicht „wirksam“
+    (für Klagen gegen den Verbraucher gilt Abs 1). -/
+def ausschlussUnwirksam (klaegerIstVerbraucher : Bool) : Bool := klaegerIstVerbraucher
 
 /-! ## Sätze -/
 
@@ -150,9 +151,9 @@ theorem entstandener_streit_nicht_beschraenkt (l : Gerichtsstandslage) (v : Verb
     (h : v.streitSchonEntstanden = true) : lageGegenVerbraucher l v = l := by
   simp [lageGegenVerbraucher, beschraenkt, h]
 
-/-- Abs 3: Der Ausschluss eines gesetzlichen Gerichtsstands für die Klage eines Verbrauchers ist nie
-    wirksam. -/
-theorem verbraucherklage_nicht_ausschliessbar : ausschlussWirksam true = false := rfl
+/-- Abs 3: Der Ausschluss eines gesetzlichen Gerichtsstands für die Klage eines Verbrauchers ist dem
+    Verbraucher gegenüber immer unwirksam. -/
+theorem verbraucherklage_nicht_ausschliessbar : ausschlussUnwirksam true = true := rfl
 
 /-! ## Nicht-Leerheit: Beispiele -/
 
@@ -186,7 +187,7 @@ example : moeglicheGerichteGegenVerbraucher annaGraz { beschaeftigungsorte := [1
 example : moeglicheGerichteGegenVerbraucher { annaGraz with liegenschaft := some 4020 } {} true true true =
     [4020] := by decide
 
-example : ausschlussWirksam false = true := by decide
+example : ausschlussUnwirksam false = false := by decide
 example : beschraenkt annaGraz {} = true := by decide
 example : beschraenkt {} {} = false := by decide
 

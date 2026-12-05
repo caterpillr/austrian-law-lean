@@ -39,7 +39,10 @@ Er verbindet die Bausteine des ZaDiG 2018 mit Schadenersatz- und Strafrecht (`Za
 * **Frist:** Die Rüge ist 13 Monate nach der Belastung möglich, im 14. Monat nicht mehr, wenn die Bank
   die Angaben mitgeteilt hat (`lena_ruege`).
 * **Der Täter:** Ob und wie er bestraft wird, hängt vom Tatbestand ab; als Betrug (§ 146 StGB)
-  wären es bis zu sechs Monate, weil 4 800 Euro nicht über 5 000 Euro liegen (`taeter_strafrahmen`).
+  wären es bis zu sechs Monate, weil 4 800 Euro nicht über 5 000 Euro liegen; werden die ausgespähten Daten
+  eines unbaren Zahlungsmittels verwendet, trägt aber § 147 Abs 1 Z 1 StGB (bis zu drei Jahre) unabhängig
+  vom Betrag (`taeter_strafrahmen`); der betrügerische Datenverarbeitungsmissbrauch (§ 148a Abs 3 StGB)
+  reicht ebenfalls bis zu drei Jahre.
 
 ## Verwendete Normen
 
@@ -54,7 +57,7 @@ StGB § 146 (`NOR12029690`), § 147 (`NOR40239799`); ABGB § 1304 (Teilung, `ABG
   Schadensteilung nach § 68 Abs 4 (das Beispiel nimmt halbe-halbe an, nur zur Veranschaulichung) und
   das Mitverschulden der Bank nach § 1304 ABGB.
 * Die strafrechtliche Einordnung des Täters (Betrug nach § 146 StGB oder betrügerischer
-  Datenverarbeitungsmissbrauch nach § 148a StGB; hier nur der Strafrahmen des § 146 als Annahme), die
+  Datenverarbeitungsmissbrauch nach § 148a StGB; hier nur der Strafrahmen des § 146 als Annahme, mit und ohne § 147 Abs 1 Z 1), die
   Rückholung des Geldes beim Empfänger und die Pflichten der Empfängerbank.
 * Dass die Zusendung der SMS und die Preisgabe der Daten das Zahlungsinstrument im Sinn des § 4 Z 14
   ZaDiG betrifft (hier angenommen: missbräuchliche Verwendung nach § 68 Abs 1) und die Unabhängigkeit
@@ -134,9 +137,11 @@ theorem lena_ruege :
   decide
 
 /-- Teil 7: Für den Täter nur als Annahme: Bei Betrug (§ 146 StGB) mit 4 800 Euro Schaden bis zu
-    sechs Monate; ab 5 000,01 Euro bis zu drei Jahre (§ 147). -/
+    sechs Monate; ab 5 000,01 Euro bis zu drei Jahre (§ 147); mit ausgespähten Daten eines unbaren
+    Zahlungsmittels (§ 147 Abs 1 Z 1, zweites Argument `true`) schon bei 4 800 Euro bis zu drei Jahre. -/
 theorem taeter_strafrahmen :
     Delikte.strafrahmenBetrug 480000 false = .freiheitsstrafeMonate 0 6 ∧
+    Delikte.strafrahmenBetrug 480000 true = .freiheitsstrafeMonate 0 36 ∧
     Delikte.strafrahmenBetrug 500001 false = .freiheitsstrafeMonate 0 36 := by
   decide
 

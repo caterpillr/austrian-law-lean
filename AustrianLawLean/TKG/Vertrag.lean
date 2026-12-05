@@ -87,9 +87,11 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
 ## Befunde
 
 * **Bindung länger als im Strom (`bindung_laenger_als_elwg`):** Eine Mindestvertragsdauer bis 24 Monate
-  ist zulässig (Abs 1), der Stromkunde kann sich nach § 24 ElWG dagegen höchstens ein Jahr binden. Zu
-  jeder Mindestvertragsdauer zwischen 13 und 24 Monaten ist die Bindung im Telekom-Vertrag zulässig,
-  im Stromvertrag endet sie für den Kunden früher (`ElWG.Lieferung.fruehesteKuendigungMonate`).
+  ist zulässig (Abs 1); beim Strom ist nach § 24 ElWG bei vereinbarter Bindung die ordentliche Kündigung
+  (Frist zwei Wochen) spätestens zum Ende des ersten Vertragsjahres möglich. Zu jeder Mindestvertragsdauer
+  zwischen 13 und 24 Monaten ist die Bindung im Telekom-Vertrag zulässig, im Stromvertrag kann der Kunde
+  früher ordentlich kündigen (`ElWG.Lieferung.fruehesteKuendigungMonate`). Das vergleicht nur die
+  ordentliche Kündigung, nicht andere Beendigungsrechte.
 * **Frist von einem Monat, aber nicht vor Ende der Mindestdauer (`kuendigung_nie_vor_mindestdauer`,
   `kuendigung_nie_vor_fristablauf`):** Die früheste Beendigung ist das Maximum aus Ende der
   Mindestvertragsdauer und Kündigung plus einem Monat (Abs 5). Wäre § 15 KSchG anwendbar (Lehrfrage, ob
@@ -100,7 +102,8 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
   Bis zum sechsten Monat gilt pauschal die Hälfte des Ausgangswerts, danach Ausgangswert minus
   anteilige Abschreibung. Bei 24 Monaten Mindestvertragsdauer ist der Abschlag im siebenten Monat
   daher höher als im sechsten (Beispiel: Ausgangswert 720 Euro, 360 Euro im sechsten, 510 Euro im
-  siebenten Monat, soweit die Restentgelte reichen). Das ist die wörtliche Lesart von Abs 13; keine
+  siebenten Monat, soweit die Restentgelte reichen). Das ist eine Lesart von Abs 13 („nach diesem Wert“ als
+  Ausgangswert, nicht als die 50-Prozent-Pauschale); der Wortlaut ist nicht eindeutig, und es gibt keine
   Rechtsprechung, ob der Gesetzgeber das so wollte. Ab dem siebenten Monat sinkt der Abschlag mit
   jedem Monat (`abschlag_sinkt_nach_monat_sechs`).
 * **Obergrenze und Gerät (`abschlag_hoechstens_restentgelte`, `abschlag_ohne_endgeraet`):** Der Abschlag
@@ -113,8 +116,10 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate seit Vertragsbeginn, Fristen werden als ganze Monate
 gezählt (Kalenderfristen sind nicht modelliert). (2) Der Abschreibungsbetrag wird in ganzen Cent nach
-unten gerundet (das Gesetz sagt nichts zur Rundung); der Ausgangswert als 90 vH des Kaufpreises
-ebenso. Ist der Ausgangswert negativ, ist er im Modell 0. (3) Ob ein Endnutzer Kleinstunternehmen,
+unten gerundet (das Gesetz sagt nichts zur Rundung; der Abschlag fällt dadurch um bis zu einen Cent höher
+aus, zugunsten des Anbieters); der Ausgangswert als 90 vH des Kaufpreises
+ebenso. Ist der Ausgangswert negativ, ist er im Modell 0. (3) Verbraucher im Sinn des TKG ist nur eine natürliche Person (`natuerlichePerson`, § 4 Z 15 TKG).
+(4) Ob ein Endnutzer Kleinstunternehmen,
 kleines Unternehmen oder Organisation ohne Gewinnerzielungsabsicht ist, ist ein Parameter (Definitionen
 im TKG, § 4, nicht modelliert).
 
@@ -154,6 +159,10 @@ structure Endnutzer where
   /-- Die Partei im Sinn des KSchG (Verbraucher oder Unternehmer), § 135 Abs 1 verwendet den
       Verbraucherbegriff. -/
   partei : Partei := {}
+  /-- § 4 Z 15 TKG 2021: Verbraucher ist nur eine natürliche Person (Verbraucher gemäß § 1 KSchG). Eine
+      juristische Person, die nach dem KSchG Verbraucher wäre (etwa eine Eigentümergemeinschaft), ist
+      im TKG kein Verbraucher. -/
+  natuerlichePerson : Bool := true
   /-- § 135 Abs 4: Kleinstunternehmen, kleines Unternehmen oder Organisation ohne
       Gewinnerzielungsabsicht (Parameter). -/
   kleinbetrieb : Bool := false
@@ -161,10 +170,20 @@ structure Endnutzer where
   verzichtet : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 135 Abs 1 und 4: Geschützt ist der Verbraucher (im Sinn von § 1 Abs 1 Z 2 KSchG) und ein
-    Kleinbetrieb, der nicht ausdrücklich verzichtet hat. -/
+/-- § 4 Z 15 TKG 2021: Verbraucher ist eine natürliche Person, die einen Kommunikationsdienst zu anderen
+    als gewerblichen, geschäftlichen, handwerklichen oder beruflichen Zwecken nutzt (Verbraucher gemäß
+    § 1 KSchG). -/
+def verbraucherTkg (e : Endnutzer) : Bool := e.natuerlichePerson && istVerbraucher e.partei
+
+/-- § 135 Abs 1 und 4: Geschützt ist der Verbraucher (§ 4 Z 15 TKG) und ein Kleinbetrieb, der nicht
+    ausdrücklich verzichtet hat. -/
 def geschuetzt (e : Endnutzer) : Bool :=
-  istVerbraucher e.partei || (e.kleinbetrieb && !e.verzichtet)
+  verbraucherTkg e || (e.kleinbetrieb && !e.verzichtet)
+
+/-- § 135 Abs 15: Bei M2M-Übertragungsdiensten kommen die Rechte nach Abs 8 und 12 nur Verbrauchern,
+    Kleinstunternehmen, kleinen Unternehmen und Organisationen ohne Gewinnerzielungsabsicht zu; anders als
+    in Abs 4 ist ein Verzicht dort nicht vorgesehen. -/
+def geschuetztAbs15 (e : Endnutzer) : Bool := verbraucherTkg e || e.kleinbetrieb
 
 /-- Ergebnis der Prüfung einer Mindestvertragsdauer. `absGreiftNicht` heißt: § 135 Abs 1 regelt
     diesen Fall nicht; das ist nicht „zulässig“ (andere Vorschriften, etwa § 879 ABGB, bleiben). -/
@@ -220,7 +239,7 @@ def mitteilungRechtzeitig (monateVorInkrafttreten : Nat) : Bool :=
     Endnutzer (Abs 15). -/
 def kuendigungBeiAenderung (d : Dienst) (e : Endnutzer) (ausschliesslichBeguenstigend
     administrativOderRechtslage : Bool) : Bool :=
-  d != .nummernunabhaengig && (d != .m2m || geschuetzt e) &&
+  d != .nummernunabhaengig && (d != .m2m || geschuetztAbs15 e) &&
     !ausschliesslichBeguenstigend && !administrativOderRechtslage
 
 /-- Das überlassene Endgerät samt Preisen (§ 135 Abs 13), Beträge in Cent. -/
@@ -266,7 +285,7 @@ inductive Umzug where
 /-- § 135 Abs 11 Satz 1 und 3: Folge des Umzugs; `none`, wenn Abs 11 nicht gilt (kein Verbraucher oder
     Vertrag ohne Internetzugangsdienst). -/
 def umzugFolge (e : Endnutzer) (internetzugang angebotenAmNeuenWohnsitz : Bool) : Option Umzug :=
-  if istVerbraucher e.partei && internetzugang then
+  if verbraucherTkg e && internetzugang then
     some (if angebotenAmNeuenWohnsitz then .weiterErbringen else .kuendigungZweiMonate)
   else none
 
@@ -432,6 +451,12 @@ example : mitteilungRechtzeitig 2 = false := by decide
 
 example : kuendigungBeiAenderung .m2m grossunternehmen false false = false := by decide
 example : kuendigungBeiAenderung .m2m kleinunternehmen false false = true := by decide
+/-- Abs 15 kennt keinen Verzicht (anders als Abs 4). -/
+example : kuendigungBeiAenderung .m2m { kleinunternehmen with verzichtet := true } false false = true := by
+  decide
+/-- Eine juristische Person, die nach dem KSchG Verbraucher wäre, ist es im TKG nicht. -/
+example : verbraucherTkg { natuerlichePerson := false } = false ∧ geschuetzt { natuerlichePerson := false } = false ∧
+    umzugFolge { natuerlichePerson := false } true true = none := by decide
 
 example : abschlag .sonstiger false ⟨80000, 0⟩ 24 6 5000 = 0 := by decide
 example : abschlag .nummernunabhaengig true ⟨80000, 0⟩ 24 6 5000 = 0 := by decide

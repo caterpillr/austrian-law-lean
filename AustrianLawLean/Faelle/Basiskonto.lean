@@ -11,7 +11,7 @@ Bank A. Weil sie Schulden hat, hat ein Gläubiger dieses Konto gepfändet; sie k
 Überweisungen mehr ausführen. Am Montag stellt sie bei der Bank B einen vollständigen Antrag auf ein
 Zahlungskonto mit grundlegenden Funktionen (Basiskonto). Die Bank B lehnt ab: Dragana habe ja schon ein
 Konto. Sie antwortet außerdem erst am zwölften Geschäftstag nach dem Eingang des Antrags und nennt für
-das Konto ein Jahresentgelt von 95 Euro.
+das Konto ein Jahresentgelt von 150 Euro.
 
 Später, nachdem die Bank B das Konto doch eröffnet hat, über das Konto aber 26 Monate lang keine
 Zahlung gelaufen ist, kündigt sie im Monat 30. Draganas Bruder Goran, der Asylwerber ist, möchte auch
@@ -27,10 +27,12 @@ Kündigung? Und wann darf der Kontowechsel frühestens wirken?
   ermöglicht, hindert das Basiskonto nicht (§ 24 Abs 1 Z 1 VZKG, OGH RS0132480). Die Bank B hätte
   eröffnen müssen (`dragana_basiskonto`); ihre Antwort nach zwölf Geschäftstagen war außerdem zu spät
   (§ 23 Abs 5 VZKG, `dragana_basiskonto`).
-* **Entgelt:** 95 Euro liegen über den 80 Euro des Gesetzestextes (§ 26 Abs 1 VZKG); selbst die 80 Euro
-  wären zulässig, für schutzbedürftige Verbraucher aber nur 40 Euro (`dragana_entgelt`). Ob die
-  Beträge seit 2019 nach § 26 Abs 3 VZKG valorisiert wurden, ist nicht festgestellt (siehe
-  `VZKG/Basiskonto.lean`).
+* **Entgelt:** 150 Euro liegen über den 80 Euro des Gesetzestextes (§ 26 Abs 1 VZKG); 80 Euro
+  wären zulässig, für schutzbedürftige Verbraucher aber nur 40 Euro (`dragana_entgelt`). Die
+  Beträge des Gesetzestextes sind nach § 26 Abs 3 VZKG kraft Gesetzes alle zwei Jahre mit dem VPI 2015 zu
+  valorisieren; die heutigen Grenzen sind daher höher und im Modell nicht festgestellt (siehe
+  `VZKG/Basiskonto.lean`). Das Beispiel wählt 150 Euro, damit es auch bei einer Valorisierung von rund einem
+  Drittel zu viel bliebe.
 * **Kündigung:** Mehr als 24 Monate ohne Zahlungsvorgang ist ein Kündigungsgrund (§ 27 Abs 2 Z 2); die
   Kündigung im Monat 30 wirkt frühestens im Monat 32 (§ 27 Abs 3). Ohne Grund wäre sie unzulässig
   (`dragana_kuendigung`). Hat Dragana das Konto wiederholt für den Betrieb ihres Unternehmens genutzt,
@@ -81,12 +83,12 @@ theorem dragana_basiskonto :
     Basiskonto.ergebnis dragana { bestehendesKonto := true } = .darfAblehnen := by
   decide
 
-/-- Teil 2: 95 Euro sind zu viel, 80 Euro zulässig; für Schutzbedürftige sind 50 Euro zu viel, 40 Euro
-    zulässig (Beträge des Gesetzestextes). -/
+/-- Teil 2: 150 Euro sind zu viel, 80 Euro zulässig; für Schutzbedürftige sind 90 Euro zu viel, 40 Euro
+    zulässig (Beträge des Gesetzestextes, nicht valorisiert). -/
 theorem dragana_entgelt :
-    Basiskonto.entgeltZulaessig Basiskonto.gesetzlich false 9500 = false ∧
+    Basiskonto.entgeltZulaessig Basiskonto.gesetzlich false 15000 = false ∧
     Basiskonto.entgeltZulaessig Basiskonto.gesetzlich false 8000 = true ∧
-    Basiskonto.entgeltZulaessig Basiskonto.gesetzlich true 5000 = false ∧
+    Basiskonto.entgeltZulaessig Basiskonto.gesetzlich true 9000 = false ∧
     Basiskonto.entgeltZulaessig Basiskonto.gesetzlich true 4000 = true := by
   decide
 

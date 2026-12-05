@@ -115,7 +115,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (Justiz): `ZaDiG 2018 §68` und `ZaDiG §68`: keine Treffer; `ZaDiG 2018 §63`: ein Rechtssatz;
 `ZaDiG 2018` insgesamt (16 Treffer, davon die Rechtssätze zu §§ 55 bis 66 gesichtet); `ZaDiG §44` (die
 Vorgängerbestimmung zu § 68 im ZaDiG 2009). **Zur groben Fahrlässigkeit beim Phishing steht im RIS
-unter diesen Normen kein Rechtssatz**; sie bleibt deshalb Parameter (`Verschuldensgrad`).
+unter diesen Normen kein Rechtssatz**; sie bleibt deshalb Parameter (`Verschuldensgrad`). Volltextsuche
+(Entscheidungstexte, Suchworte ZaDiG, Phishing, grob fahrlässig) fand Einzelentscheidungen: OGH 8 Ob 108/21x
+(grobe Fahrlässigkeit beim Phishing ist Einzelfallfrage) und OGH 8 Ob 115/25g; der EuGH hat am 15.10.2026
+(C-70/25) entschieden, dass die Erstattungspflicht des Zahlungsdienstleisters (Art 73 PSD2, hier § 67) auch
+bei grober Fahrlässigkeit des Nutzers sofort besteht und der Verschuldenseinwand nur nachgelagert geltend
+gemacht werden kann; das bestätigt den Befund zur Erstattung vor dem Streit. Inhalt aus Sekundärquellen,
+nicht im Wortlaut geprüft.
 * **RS0133685** (OGH 8 Ob 106/20a): „Die Bestimmungen des 4. Hauptstücks sind einseitig zwingendes
   Recht, das den typischerweise wirtschaftlich unterlegenen und schlechter informierten Verbraucher
   davor schützt, Zahlungsdienste nur zu Vertragsbedingungen in Anspruch nehmen zu können, die für ihn
@@ -168,8 +174,8 @@ beruhen (Parameter `instrumentMissbraucht`).
 
 ## Nicht modelliert
 
-* Die Beurteilung der groben Fahrlässigkeit im Einzelfall (Rechtsprechung dazu fehlt im RIS unter den
-  abgefragten Normen) und die Höhe der Schadensteilung nach § 68 Abs 4 und § 1304 ABGB (Ermessen).
+* Die Beurteilung der groben Fahrlässigkeit im Einzelfall (kein Rechtssatz unter den abgefragten Normen,
+  nur Einzelentscheidungen, siehe Rechtsprechung) und die Höhe der Schadensteilung nach § 68 Abs 4 und § 1304 ABGB (Ermessen).
 * Die Unabhängigkeit der Elemente der starken Kundenauthentifizierung und ihre Ausnahmen (§ 4 Z 28),
   Zahlungsauslösedienste (§ 65 Abs 2, § 67 Abs 3, § 66 Abs 2), Kleinbetragszahlungsinstrumente
   (§ 57, andere Beträge), die Pflichten nach § 63 Abs 1 (Bedingungen) und § 64 im Einzelnen, die
@@ -192,8 +198,9 @@ open ABGB.Schadenersatz
 def starkeKundenauthentifizierung (wissen besitz inhaerenz : Bool) : Bool :=
   decide (2 ≤ ([wissen, besitz, inhaerenz].filter id).length)
 
-/-- § 55 Abs 1 Satz 1 und Abs 2: Die Haftungsregeln des § 68 (und weitere Bestimmungen) sind nur
-    abdingbar, wenn der Zahlungsdienstnutzer kein Verbraucher ist (§ 4 Z 20). -/
+/-- § 55 Abs 1 Satz 1 und Abs 2: Die in Abs 1 genannten Bestimmungen (darunter die Haftung nach § 68,
+    nicht aber die Erstattung nach § 67) sind nur abdingbar, wenn der Zahlungsdienstnutzer kein
+    Verbraucher ist (§ 4 Z 20). -/
 def abdingbar (verbraucher : Bool) : Bool := !verbraucher
 
 /-- Nachweise des Zahlungsdienstleisters (§ 66). -/

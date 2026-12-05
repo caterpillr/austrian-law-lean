@@ -41,11 +41,11 @@ theorem frage_basiskonto_frist : entscheidungRechtzeitig 11 = false := by
 /-! ## Basiskonto: Entgelt und Kündigung -/
 
 open VZKG.Basiskonto in
-/-- **Frage:** Meine Bank verlangt für das Basiskonto 95 Euro im Jahr. Ist das erlaubt, wenn ich nicht
+/-- **Frage:** Meine Bank verlangt für das Basiskonto 150 Euro im Jahr. Ist das erlaubt, wenn ich nicht
     zu den besonders schutzbedürftigen Verbrauchern zähle? **Antwort:** Nein, im Gesetzestext liegt die
-    Grenze bei 80 Euro pro Jahr (§ 26 Abs 1 VZKG; ob die Beträge seit 2019 nach § 26 Abs 3 valorisiert
-    wurden, ist im Modell nicht festgestellt). -/
-theorem frage_basiskonto_entgelt : entgeltZulaessig gesetzlich false 9500 = false := by
+    Grenze bei 80 Euro pro Jahr (§ 26 Abs 1 VZKG); die Beträge sind nach § 26 Abs 3 kraft Gesetzes alle
+    zwei Jahre valorisiert worden, die heutige Grenze liegt höher und ist im Modell nicht festgestellt. -/
+theorem frage_basiskonto_entgelt : entgeltZulaessig gesetzlich false 15000 = false := by
   decide
 
 open VZKG.Basiskonto in

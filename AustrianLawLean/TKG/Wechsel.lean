@@ -97,10 +97,12 @@ def aktivierungOk (arbeitstageNachVereinbarung : Nat) : Bool :=
   decide (arbeitstageNachVereinbarung ≤ 1)
 
 /-- § 118 Abs 2 Satz 2 und § 119 Abs 2 Satz 2: Der Wechsel bzw. die Nummernübertragung braucht die
-    ausdrückliche Zustimmung des Endnutzers; bei der Nummernübertragung muss sie zumindest elektronisch
-    erteilt sein. -/
-def uebertragungZulaessig (ausdruecklicheZustimmung inElektronischerForm : Bool) : Bool :=
-  ausdruecklicheZustimmung && inElektronischerForm
+    ausdrückliche Zustimmung des Endnutzers; nur bei der Nummernübertragung (`nummernuebertragung`, § 119)
+    muss sie zumindest in elektronischer Form erteilt sein, beim Anbieterwechsel nach § 118 genügt die
+    ausdrückliche Zustimmung in beliebiger Form. -/
+def uebertragungZulaessig (nummernuebertragung ausdruecklicheZustimmung inElektronischerForm : Bool) :
+    Bool :=
+  ausdruecklicheZustimmung && (!nummernuebertragung || inElektronischerForm)
 
 /-- § 119 Abs 2 Satz 3: Der Vertrag mit dem abgebenden Anbieter endet mit erfolgreichem Abschluss der
     Nummernübertragung automatisch, es sei denn, der Endnutzer verlangt ausdrücklich die Fortsetzung. -/
@@ -152,9 +154,15 @@ theorem aktivierung_hoechstens_ein_arbeitstag (t : Nat) :
   simp [aktivierungOk]
 
 /-- Ohne Zustimmung oder ohne elektronische Form ist die Übertragung nie zulässig. -/
-theorem keine_uebertragung_ohne_zustimmung (b : Bool) :
-    uebertragungZulaessig false b = false ∧ uebertragungZulaessig b false = false := by
-  cases b <;> simp [uebertragungZulaessig]
+theorem keine_uebertragung_ohne_zustimmung (n b : Bool) :
+    uebertragungZulaessig n false b = false := by
+  simp [uebertragungZulaessig]
+
+/-- Bei der Nummernübertragung (nicht beim Anbieterwechsel) genügt eine Zustimmung ohne elektronische
+    Form nie. -/
+theorem nummernuebertragung_braucht_elektronische_form (z : Bool) :
+    uebertragungZulaessig true z false = false := by
+  cases z <;> simp [uebertragungZulaessig]
 
 /-- Wer binnen eines Monats nach Vertragsende die Mitnahme beantragt, dessen Nummer wird nie
     rückübertragen (§ 119 Abs 4). -/
@@ -198,8 +206,10 @@ example : unterbrechungOk 1 = true := by decide
 example : unterbrechungOk 2 = false := by decide
 example : aktivierungOk 0 = true := by decide
 example : aktivierungOk 3 = false := by decide
-example : uebertragungZulaessig true true = true := by decide
-example : uebertragungZulaessig true false = false := by decide
+example : uebertragungZulaessig true true true = true := by decide
+example : uebertragungZulaessig true true false = false := by decide
+example : uebertragungZulaessig false true false = true := by decide
+example : uebertragungZulaessig false false true = false := by decide
 example : vertragEndetMitUebertragung true false = true := by decide
 example : vertragEndetMitUebertragung true true = false := by decide
 example : vertragEndetMitUebertragung false false = false := by decide
