@@ -60,8 +60,8 @@ open EStG.Krypto in
     Kreditinstituten ausgeglichen werden (§ 27 Abs 8 Z 1 EStG); mit Gewinnen aus anderen Kryptowährungen
     oder mit Dividenden geht es. -/
 theorem frage_verlust_sparzinsen :
-    ausgleichbar .krypto (.ertrag .geldeinlageKreditinstitut) = false ∧
-      ausgleichbar .krypto (.ertrag .dividende) = true := by
+    ausgleichbar .realisierung (.ertrag .geldeinlageKreditinstitut) = false ∧
+      ausgleichbar .realisierung (.ertrag .dividende) = true := by
   decide
 
 end AustrianLawLean.Fragen.Krypto

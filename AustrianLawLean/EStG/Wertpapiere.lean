@@ -79,10 +79,12 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   § 124b Z 185 nicht erfasst); wie ein Verkauf auf Alt- und Neubestand aufgeteilt wird, regeln die
   §§ 27, 27a nicht (anders als § 3 KryptowährungsVO bei Krypto). Das Modell lässt die Zuordnung als
   Parameter (`verkaufteAusAltbestand` im Fall 5.12).
-* **Anleihen und Fonds haben im Modell denselben Satz von 27,5 %, wenn sie einem unbestimmten
+* **Aktien und Investmentfonds haben 27,5 %, Anleihen und Immobilienfonds nur, wenn sie einem unbestimmten
   Personenkreis angeboten wurden (`satz_oeffentlich_27_5`)**; sonst gilt der Tarif
-  (`satz_privat_platziert_tarif`, nach § 27a Abs 2 Z 2 und Abs 2a). Was ein unbestimmter Personenkreis
-  ist, ist Parameter.
+  (`satz_privat_platziert_tarif`, nach § 27a Abs 2 Z 2 und Abs 2a). Der Wortlaut nennt als Fondsanteile in
+  Abs 2 Z 2 nur die nach § 40 und § 42 ImmoInvFG; die Bedingung „keinem unbestimmten Personenkreis angeboten“
+  steht am Ende der drei Teilstriche (Forderungswertpapiere, Immobilienfonds, Krypto) und gilt für alle drei.
+  Was ein unbestimmter Personenkreis ist, ist Parameter.
 * **Der Verlust bei einem Derivat kommt zustande, wenn der Differenzausgleich kleiner als die
   Anschaffungskosten ist (`derivat_differenzausgleich_verlust`)**, die Prämie beim Verfall des
   Optionsrechts ist voller Ertrag des Stillhalters (`derivat_stillhalter_verfall`).
@@ -138,12 +140,15 @@ def einkuenfteNachRegime (b : Behandlung) (erloes ak : Nat) : Option Int :=
 /-! ## Besteuerung und Steuersatz -/
 
 /-- § 27a Abs 1 und 2 Z 2: Satz für Einkünfte aus Wertpapieren und Fonds: 27,5 %. Bei einem
-    Forderungswertpapier oder Anteil, der keinem unbestimmten Personenkreis angeboten wurde
-    (Parameter), gilt der besondere Satz nicht, sondern der Tarif. -/
+    Forderungswertpapier oder Immobilienfondsanteil, der keinem unbestimmten Personenkreis angeboten
+    wurde (Parameter), gilt der besondere Satz nicht, sondern der Tarif. Anteile an Investmentfonds nach
+    InvFG (§§ 186, 188) nennt Abs 2 Z 2 zweiter Teilstrich nicht (nur § 40 und § 42 ImmoInvFG), für sie
+    gilt im Wortlaut immer 27,5 % (zu Abs 2a siehe die Frage im Review). -/
 def satz (g : Gegenstand) (unbestimmterPersonenkreis : Bool) : Besteuerung :=
   match g with
   | .forderungswertpapier => if unbestimmterPersonenkreis then .besonderer 275 else .tarif
-  | .fondsanteil => if unbestimmterPersonenkreis then .besonderer 275 else .tarif
+  | .fondsanteil => .besonderer 275
+  | .immobilienfondsanteil => if unbestimmterPersonenkreis then .besonderer 275 else .tarif
   | .koerperschaftsanteil => .besonderer 275
   | .derivat => .besonderer 275
 
@@ -261,15 +266,18 @@ theorem beispiel_durchschnitt :
     verkauf (kauf (kauf (kauf ⟨0, 0⟩ 10 100000) 10 80000) 10 120000) 10
       = some (100000, ⟨20, 200000⟩) := by decide
 
-/-- 27,5 % für Aktien, öffentlich angebotene Anleihen und Fonds. -/
+/-- 27,5 % für Aktien, Investmentfonds (auch ohne öffentliches Angebot) und öffentlich angebotene Anleihen
+    und Immobilienfonds. -/
 theorem satz_oeffentlich_27_5 :
     satz .koerperschaftsanteil false = .besonderer 275 ∧
-    satz .forderungswertpapier true = .besonderer 275 ∧ satz .fondsanteil true = .besonderer 275 := by
+    satz .fondsanteil false = .besonderer 275 ∧
+    satz .forderungswertpapier true = .besonderer 275 ∧
+    satz .immobilienfondsanteil true = .besonderer 275 := by
   decide
 
-/-- Nicht öffentlich angebotene Anleihen und Anteile unterliegen dem Tarif. -/
+/-- Nicht öffentlich angebotene Anleihen und Immobilienfonds unterliegen dem Tarif. -/
 theorem satz_privat_platziert_tarif :
-    satz .forderungswertpapier false = .tarif ∧ satz .fondsanteil false = .tarif := by decide
+    satz .forderungswertpapier false = .tarif ∧ satz .immobilienfondsanteil false = .tarif := by decide
 
 /-- Ein Verlust ergibt keine Steuer. -/
 theorem verlust_keine_steuer (e : Int) (h : e ≤ 0) :

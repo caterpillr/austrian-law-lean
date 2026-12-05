@@ -269,8 +269,9 @@ def veraeusserungEinkuenfte (jahr monat haltemonate : Nat) (erloes ak : Nat) : I
 inductive Quelle where
   /-- Einer der Erträge aus `EStG/Kapitalertraege`. -/
   | ertrag (e : Ertrag)
-  /-- Einkünfte aus Kryptowährungen (§ 27 Abs 4a), mit besonderem Steuersatz. -/
-  | krypto
+  /-- Einkünfte aus realisierten Wertsteigerungen, Derivaten und Kryptowährungen (§ 27 Abs 3, 4 und 4a;
+      Wertpapiere und Krypto werden in § 27 Abs 8 gleich behandelt), mit besonderem Steuersatz. -/
+  | realisierung
   /-- Einkünfte aus anderen Einkunftsarten. -/
   | andereEinkunftsart
   deriving DecidableEq, Repr
@@ -278,19 +279,19 @@ inductive Quelle where
 /-- Gilt der besondere Steuersatz des § 27a Abs 1 (Abs 8 Z 3)? -/
 def besonderer : Quelle → Bool
   | .ertrag e => match besteuerung e with | .besonderer _ => true | .tarif => false
-  | .krypto => true
+  | .realisierung => true
   | .andereEinkunftsart => false
 
 /-- § 27 Abs 8: Darf ein Verlust aus `verlust` mit Einkünften aus `gewinn` ausgeglichen werden?
     Z 4: nie mit anderen Einkunftsarten; Z 2: Verlust aus stiller Beteiligung nicht; Z 1: Verlust aus
-    Kryptowährungen nicht mit Zinsen aus Geldeinlagen bei Kreditinstituten; Z 3: besonderer Satz nur
+    Abs 3, 4 und 4a (Wertpapiere, Derivate, Krypto) nicht mit Zinsen aus Geldeinlagen bei Kreditinstituten; Z 3: besonderer Satz nur
     mit besonderem Satz. -/
 def ausgleichbar (verlust gewinn : Quelle) : Bool :=
   match verlust, gewinn with
   | .andereEinkunftsart, _ => false
   | _, .andereEinkunftsart => false
   | .ertrag .stilleBeteiligung, _ => false
-  | .krypto, .ertrag .geldeinlageKreditinstitut => false
+  | .realisierung, .ertrag .geldeinlageKreditinstitut => false
   | v, g => besonderer v == besonderer g
 
 /-- § 27 Abs 8 Z 4: Aus Verlust und Gewinn (Cent) werden der steuerpflichtige Gewinnrest und der
@@ -349,13 +350,13 @@ theorem neubestand_haltedauer_egal (jahr monat h h' erloes ak : Nat)
   simp [veraeusserungEinkuenfte, regime, ha]
 
 /-- Ein Verlust aus Kryptowährungen darf mit Dividenden (besonderer Steuersatz) ausgeglichen werden. -/
-theorem krypto_verlust_gegen_dividende : ausgleichbar .krypto (.ertrag .dividende) = true := by decide
+theorem krypto_verlust_gegen_dividende : ausgleichbar .realisierung (.ertrag .dividende) = true := by decide
 
 /-- Er darf nicht mit Sparzinsen bei Kreditinstituten (§ 27 Abs 8 Z 1) und nicht mit Einkünften
     ausgeglichen werden, auf die der besondere Satz nicht anwendbar ist (Z 3). -/
 theorem krypto_verlust_nicht_gegen_sparzinsen :
-    ausgleichbar .krypto (.ertrag .geldeinlageKreditinstitut) = false ∧
-      ausgleichbar .krypto (.ertrag .privatdarlehen) = false := by decide
+    ausgleichbar .realisierung (.ertrag .geldeinlageKreditinstitut) = false ∧
+      ausgleichbar .realisierung (.ertrag .privatdarlehen) = false := by decide
 
 /-- Nie mit Einkünften aus anderen Einkunftsarten, in keine Richtung. -/
 theorem nie_gegen_andere_einkunftsart (q : Quelle) :
@@ -410,8 +411,8 @@ example : regime 2021 2 = .spekulationsgeschaeft ∧ regime 2021 3 = .kapitalver
 example : optionLohnt Tarif.tarif2026 0 1000000 = true ∧
     optionLohnt Tarif.tarif2026 10000000 1000000 = false := by decide
 
-example : ausgleichbar .krypto .krypto = true ∧
-    ausgleichbar (.ertrag .stilleBeteiligung) .krypto = false ∧
+example : ausgleichbar .realisierung .realisierung = true ∧
+    ausgleichbar (.ertrag .stilleBeteiligung) .realisierung = false ∧
     ausgleich 300 1000 = (700, 0) ∧ ausgleich 1000 300 = (0, 700) := by decide
 
 end AustrianLawLean.EStG.Krypto

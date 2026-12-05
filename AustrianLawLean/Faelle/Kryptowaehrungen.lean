@@ -114,8 +114,8 @@ theorem lena_tausch :
 
 /-- Teil 9: Verlustausgleich: Ein Krypto-Verlust gegen Krypto-Gewinn ja, gegen Sparzinsen nein. -/
 theorem lena_verlust :
-    ausgleichbar .krypto .krypto = true ∧
-      ausgleichbar .krypto (.ertrag .geldeinlageKreditinstitut) = false := by decide
+    ausgleichbar .realisierung .realisierung = true ∧
+      ausgleichbar .realisierung (.ertrag .geldeinlageKreditinstitut) = false := by decide
 
 /-- Teil 10: 8 000 Euro Verlust neben 20 000 Euro Gewinn: 12 000 Euro bleiben steuerpflichtig.
     Kommt der Verlust erst nach dem Gewinn, gibt es statt des Ausgleichs die Gutschrift der bereits

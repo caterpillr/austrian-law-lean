@@ -148,9 +148,9 @@ theorem marianne_uebertrag :
 /-- Teil 10: Wegzug nach Deutschland: Beta-Anteile (30 Stück, Kosten 5 600 Euro mal 3/5 = 3 360 Euro, Wert
     4 200 Euro): 840 Euro Einkünfte, Festsetzung auf Antrag nicht; Altbestand ohne Einkünfte. -/
 theorem marianne_wegzug :
-    Wegzug.einkuenfteBeiBehandlung .kapitalvermoegen (.wegzug true) 420000 (560000 * 30 / 50) = 84000 ∧
+    Wegzug.einkuenfteBeiBehandlung .kapitalvermoegen (.wegzug true) 420000 (560000 * 30 / 50) = some 84000 ∧
     Wegzug.nichtFestgesetzt (.wegzug true) true = true ∧
-    Wegzug.einkuenfteBeiBehandlung .steuerfreiAltbestand (.wegzug true) 500000 200000 = 0 := by decide
+    Wegzug.einkuenfteBeiBehandlung .steuerfreiAltbestand (.wegzug true) 500000 200000 = some 0 := by decide
 
 /-- Teil 11: Ausländische Dividende von 1 000 Euro, 150 Euro Quellensteuer, Höchstanrechnung 150 Euro
     (Parameter): Rest 125 Euro. -/

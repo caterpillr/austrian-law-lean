@@ -54,7 +54,11 @@ Abfrage: `ris.py judikatur "EStG 1988 §124b Z185" --gericht Vwgh` (2 Treffer).
   besteuert (`neubestand_aktie`). Für Anleihen, Zertifikate und Derivate gilt der spätere Stichtag
   31. März 2012 (`anleihe_stichtag_2012`).
   Annahme: Die Beteiligung ist keine wesentliche im Sinn von § 31 alt, und die Veräußerung liegt
-  nach dem 31. März 2012.
+  nach dem 31. März 2012. Das betrifft nur die Veräußerung: Dividenden und ausschüttungsgleiche Erträge
+  aus Altbestand bleiben steuerpflichtig (Z 185 erfasst nur § 27 Abs 3 und 4).
+* **Die alte Ein-Jahres-Frist hat heute keinen Anwendungsfall:** Sie traf nur Veräußerungen bis 31. März
+  2012; jede heutige Veräußerung liegt danach (`nach_maerz_2012_nie_spekulation`), und was vor 2011
+  gekauft wurde, ist längst über ein Jahr gehalten. Das Modell zeigt sie nur als Geschichte.
 * **Die Veräußerung bis 31. März 2012 war noch ein Spekulationsgeschäft, wenn sie binnen eines Jahres
   nach der Anschaffung erfolgte (`alte_frist_ein_jahr`)**; § 31 gilt „letztmalig für Veräußerungen vor
   dem 1. April 2012“, danach ist der Altbestand steuerfrei (`nach_maerz_2012_nie_spekulation`).
@@ -116,8 +120,10 @@ def ende31 : Datum := ⟨2012, 4, 1⟩
 inductive Gegenstand where
   /-- Anteile an Körperschaften (zweiter Teilstrich), etwa Aktien. -/
   | koerperschaftsanteil
-  /-- Anteilscheine an Investmentfonds und Immobilienfonds (dritter Teilstrich). -/
+  /-- Anteilscheine an Investmentfonds im Sinn des InvFG (dritter Teilstrich). -/
   | fondsanteil
+  /-- Anteilscheine an Immobilienfonds im Sinn des ImmoInvFG (dritter Teilstrich). -/
+  | immobilienfondsanteil
   /-- Forderungswertpapier im Sinn von lit c (Anleihe, Nullkupon, Indexzertifikat). -/
   | forderungswertpapier
   /-- Derivat oder anderes Wirtschaftsgut des § 27 Abs 3 und 4 (vierter Teilstrich). -/
@@ -128,6 +134,7 @@ inductive Gegenstand where
 def stichtag : Gegenstand → Datum
   | .koerperschaftsanteil => stichtagAnteile
   | .fondsanteil => stichtagAnteile
+  | .immobilienfondsanteil => stichtagAnteile
   | .forderungswertpapier => stichtagSonstige
   | .derivat => stichtagSonstige
 
@@ -188,8 +195,9 @@ theorem anleihe_stichtag_2012 :
     behandlung .forderungswertpapier ⟨2012, 4, 1⟩ ⟨2026, 3, 10⟩ false = .kapitalvermoegen := by
   decide
 
-/-- Altbestand, am 3. Mai 2011 binnen eines Jahres (Jänner 2012) veräußert: Spekulationsgeschäft;
-    nach mehr als einem Jahr (Dezember 2011 bei Kauf Mai 2010) steuerfrei. -/
+/-- Historisch (Veräußerungen bis 31. März 2012, heute ohne Anwendungsfall): Am 3. Mai 2010 gekauft und am
+    20. Dezember 2010 oder am 3. Mai 2011 (genau ein Jahr) veräußert: Spekulationsgeschäft; am 4. Mai 2011
+    (mehr als ein Jahr) steuerfrei. -/
 theorem alte_frist_ein_jahr :
     behandlung .koerperschaftsanteil ⟨2010, 5, 3⟩ ⟨2010, 12, 20⟩ false = .spekulationsgeschaeftAlt ∧
     behandlung .koerperschaftsanteil ⟨2010, 5, 3⟩ ⟨2011, 5, 3⟩ false = .spekulationsgeschaeftAlt ∧

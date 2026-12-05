@@ -69,6 +69,10 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/We
   Schuld höchstens im Umfang der Bemessungsgrundlage berücksichtigt (§ 27a Abs 3 Z 2 lit b Satz 2): Das
   Modell kennt die Obergrenze nur als `min`, die Voraussetzung (nicht in einem anderen Staat berücksichtigt)
   ist Parameter.
+* **Nach einem steuerpflichtigen Ausscheiden gilt im Modell der gemeine Wert als neuer Ausgangswert, bei
+  nicht festgesetzter Schuld bleiben die ursprünglichen Kosten (`nicht_festgesetzt_kosten_bleiben`)**:
+  Das ist **Annahme**, angelehnt an Z 1 lit e (dort nur für die Entstehung des Besteuerungsrechts und
+  den Wiedereintritt geregelt), kein Wortlaut für Entnahme und Drittstaatswegzug.
 * **Bei Altbestand (steuerfrei nach § 124b Z 185) gibt es im Modell keine Einkünfte aus Wegzug oder
   Entnahme (`altbestand_kein_wegzugstatbestand`)**. **Anwendung** (nicht im Wortlaut): Die Z 1 und Z 2
   des § 27 Abs 6 verweisen auf Veräußerungen „im Sinne der Abs. 3 und 4“; Altbestand fällt nach
@@ -80,6 +84,8 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/We
   Ratenzahlung, § 6 Z 6 lit c und d, Rückwirkungsregeln, Wegzug nicht natürlicher Personen.
 * Weitere Ausnahmen der Z 2 (Auslandsdepots, Umgründungen, Erbschaft), Mitteilung an das Finanzamt
   innerhalb eines Monats; im Modell reicht `meldungErfolgt`.
+* Unentgeltliche Übertragung an eine in der EU/EWR ansässige Person (Z 1 lit a Satz 2, ebenfalls
+  Nichtfestsetzung auf Antrag), Abzug nachgewiesener Wertsteigerungen im EU/EWR-Raum (lit e letzter Satz).
 * Z 3 (Untergang von Anteilen bei Liquidation), Z 4 (Dividendenscheine), Z 5 (Stückzinsen).
 * Bestimmung des gemeinen Werts.
 
@@ -128,17 +134,14 @@ def einkuenfte (a : Ausscheiden) (gemeinerWert ak : Nat) : Int :=
   if istVeraeusserung a then wert gemeinerWert ak else 0
 
 /-- Einkünfte mit Berücksichtigung des Altbestands: nur Neubestand ist Veräußerungsgegenstand im Sinn
-    von § 27 Abs 3 und 4 (Anwendung, siehe Dateikopf). -/
-def einkuenfteBeiBehandlung (b : Behandlung) (a : Ausscheiden) (gemeinerWert ak : Nat) : Int :=
+    von § 27 Abs 3 und 4 (Anwendung, siehe Dateikopf); steuerfreier Altbestand hat keine. `none`: Das
+    Modell rechnet es nicht aus (alte Spekulationsfrist, Forderungswertpapiere nach altem Recht). -/
+def einkuenfteBeiBehandlung (b : Behandlung) (a : Ausscheiden) (gemeinerWert ak : Nat) : Option Int :=
   match b with
-  | .kapitalvermoegen => einkuenfte a gemeinerWert ak
-  | _ => 0
-
-/-- Anschaffungskosten nach dem Ausscheiden (Annahme des Modells, angelehnt an § 27 Abs 6 Z 1 lit e):
-    Wurde das Ausscheiden als Veräußerung zum gemeinen Wert besteuert, ist der gemeine Wert der neue
-    Ausgangswert; sonst gelten die bisherigen Kosten fort. -/
-def neueAnschaffungskosten (a : Ausscheiden) (gemeinerWert ak : Nat) : Nat :=
-  if istVeraeusserung a then gemeinerWert else ak
+  | .kapitalvermoegen => some (einkuenfte a gemeinerWert ak)
+  | .steuerfreiAltbestand => some 0
+  | .spekulationsgeschaeftAlt => none
+  | .altForderungswertpapier => none
 
 /-- Bei einem Wegzug in einen EU/EWR-Staat kann die Abgabenschuld auf Antrag nicht festgesetzt
     werden (Z 1 lit a). Mehr ist hier nicht modelliert (AP 88). -/
@@ -146,6 +149,16 @@ def nichtFestgesetzt (a : Ausscheiden) (antrag : Bool) : Bool :=
   match a with
   | .wegzug true => antrag
   | _ => false
+
+/-- Anschaffungskosten nach dem Ausscheiden (Annahme des Modells, angelehnt an § 27 Abs 6 Z 1 lit e):
+    Wurde das Ausscheiden als Veräußerung zum gemeinen Wert besteuert, ist der gemeine Wert der neue
+    Ausgangswert; sonst gelten die bisherigen Kosten fort. Bei nicht festgesetzter Schuld bleiben die
+    ursprünglichen Anschaffungskosten maßgeblich (lit e Satz 2, „höchstens aber die gemeinen Werte“; im
+    Modell vereinfacht: die ursprünglichen Kosten, weil die Schuld erst bei der tatsächlichen
+    Veräußerung festgesetzt wird). -/
+def neueAnschaffungskosten (a : Ausscheiden) (antrag : Bool) (gemeinerWert ak : Nat) : Nat :=
+  if nichtFestgesetzt a antrag then ak
+  else if istVeraeusserung a then gemeinerWert else ak
 
 /-- § 27a Abs 3 Z 2 lit b Satz 2: Eine später eingetretene Wertminderung wird bei nicht festgesetzter
     Schuld höchstens im Umfang der Bemessungsgrundlage berücksichtigt (`wertminderung`,
@@ -181,17 +194,23 @@ theorem wegzug_eu_antrag_nicht_festgesetzt :
 
 /-- Altbestand: keine Einkünfte aus Wegzug oder Entnahme. -/
 theorem altbestand_kein_wegzugstatbestand (a : Ausscheiden) (w ak : Nat) :
-    einkuenfteBeiBehandlung .steuerfreiAltbestand a w ak = 0 := rfl
+    einkuenfteBeiBehandlung .steuerfreiAltbestand a w ak = some 0 := rfl
 
 /-- Nach der Besteuerung des Ausscheidens sind die Anschaffungskosten der gemeine Wert; die Fortführung
     ändert die Einkünfte aus dem Ausscheiden nicht (Veräußerung zum selben Wert ergibt null). -/
-theorem neue_kosten_neutral (a : Ausscheiden) (w ak : Nat) (h : istVeraeusserung a = true) :
-    wert w (neueAnschaffungskosten a w ak) = 0 := by
-  simp [neueAnschaffungskosten, h, wert]
+theorem neue_kosten_neutral (a : Ausscheiden) (antrag : Bool) (w ak : Nat)
+    (h : istVeraeusserung a = true) (hn : nichtFestgesetzt a antrag = false) :
+    wert w (neueAnschaffungskosten a antrag w ak) = 0 := by
+  simp [neueAnschaffungskosten, h, hn, wert]
+
+/-- Bei nicht festgesetzter Schuld (EU/EWR-Wegzug auf Antrag) bleiben die ursprünglichen Kosten. -/
+theorem nicht_festgesetzt_kosten_bleiben (w ak : Nat) :
+    neueAnschaffungskosten (.wegzug true) true w ak = ak := by
+  simp [neueAnschaffungskosten, nichtFestgesetzt]
 
 /-- Wird nicht veräußert, bleiben die Anschaffungskosten erhalten. -/
-theorem uebertrag_fuehrt_kosten_fort (a : Ausscheiden) (w ak : Nat) (h : istVeraeusserung a = false) :
-    neueAnschaffungskosten a w ak = ak := by
+theorem uebertrag_fuehrt_kosten_fort (a : Ausscheiden) (antrag : Bool) (w ak : Nat)
+    (h : istVeraeusserung a = false) : neueAnschaffungskosten a antrag w ak = ak := by
   simp [neueAnschaffungskosten, h]
 
 /-- Die Wertminderung wird nie über die Bemessungsgrundlage hinaus berücksichtigt. -/

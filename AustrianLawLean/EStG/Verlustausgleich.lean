@@ -47,13 +47,11 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (siehe `EStG/We
 
 ## Anschluss an `EStG/Krypto` und `EStG/KryptoAbzug`
 
-Die Regel des § 27 Abs 8 Z 1 gilt gleich für Verluste aus Abs 3, 4 und 4a, nur Krypto hat in
-`Krypto.ausgleichbar` einen Konstruktor (`Quelle.krypto`). Dieses Modul **verwendet diese Funktion
-mit demselben Konstruktor für Verluste aus Wertpapieren** (`ausgleichbar_wie_krypto`), statt eine
-zweite zu schreiben, und `Krypto.ausgleich` für den Jahresausgleich. Die Gutschrift
-(`KryptoAbzug.gutschrift`) ist dieselbe Funktion für § 93 Abs 6 Z 2 und Abs 7. Vorschlag für
-`paket/AP87.json` unter `hinweise`: `Krypto.Quelle.krypto` bei Gelegenheit in `Quelle.realisierung`
-umbenennen (gilt für Abs 3, 4 und 4a).
+Die Regel des § 27 Abs 8 Z 1 gilt gleich für Verluste aus Abs 3, 4 und 4a. `Krypto.Quelle.realisierung`
+steht deshalb für alle drei (Wertpapiere, Derivate, Kryptowährungen), und dieses Modul **verwendet
+`Krypto.ausgleichbar .realisierung` für Verluste aus Wertpapieren** (`ausgleichbar_wie_krypto`), statt eine
+zweite Funktion zu schreiben, ebenso `Krypto.ausgleich` für den Jahresausgleich. Die Gutschrift
+(`KryptoAbzug.gutschrift`) ist dieselbe Funktion für § 93 Abs 6 Z 2 und Abs 7.
 
 ## Befunde
 
@@ -76,9 +74,14 @@ umbenennen (gilt für Abs 3, 4 und 4a).
   (`option_nie_mehr_steuer`, `beispiel_option_zwei_banken`).
 
 **Annahmen:** Das Kontomodell (`Konto`, `schritt`) bildet § 93 Abs 6 Z 1 bis 3 in Grundzügen nach:
-Es verarbeitet die Einkünfte in der Reihenfolge ihres Anfalls und nimmt bei teilweise gedecktem Verlust
-(zu wenig einbehaltene Steuer) an, dass der Rest des Verlusts für spätere Gewinne offen bleibt. Der
-Wortlaut sagt dazu nichts. „Zeitgleich“ ist als „vor dem nächsten Geschäft“ behandelt. Alle Beträge
+Es verarbeitet die Einkünfte **eines Kalenderjahres** in der Reihenfolge ihres Anfalls (`lauf`) und nimmt bei
+teilweise gedecktem Verlust (zu wenig einbehaltene Steuer) an, dass der Rest des Verlusts für spätere
+Gewinne desselben Jahres offen bleibt (Z 1: „zunächst negative und zeitgleich oder später positive“ Einkünfte, Z 3: nur
+einmal). Der Wortlaut des § 93 Abs 6 sagt weder dazu noch zum Kalenderjahr etwas; dass das Jahr die Grenze
+ist, folgt aus dem Jahresprinzip der Einkommensteuer und der Bescheinigung je Kalenderjahr (§ 96 Abs 5), und
+ein Vortrag ins Folgejahr steht nirgends. Jedes Jahr beginnt daher mit leerem Konto (`lauf` je Jahr
+aufrufen, `neues_jahr_leeres_konto`); ein am Jahresende offener Verlust bleibt nur für die Veranlagung
+(§ 97 Abs 2) übrig. „Zeitgleich“ ist als „vor dem nächsten Geschäft“ behandelt. Alle Beträge
 in Cent.
 
 ## Nicht modelliert
@@ -100,8 +103,8 @@ open Kapitalertraege Krypto KryptoAbzug
 
 /-- § 27 Abs 8 Z 1, 3 und 4: Darf ein Verlust aus der Veräußerung von Wertpapieren (§ 27 Abs 3 und 4)
     mit Einkünften aus `gewinn` ausgeglichen werden? Dieselbe Regel wie für Kryptowährungen
-    (Abs 4a), `Krypto.ausgleichbar` mit dem Konstruktor `Quelle.krypto`. -/
-def ausgleichbar (gewinn : Quelle) : Bool := Krypto.ausgleichbar .krypto gewinn
+    (Abs 4a), `Krypto.ausgleichbar` mit dem Konstruktor `Quelle.realisierung`. -/
+def ausgleichbar (gewinn : Quelle) : Bool := Krypto.ausgleichbar .realisierung gewinn
 
 /-- § 27 Abs 8 Z 4: Steuerpflichtiger Gewinnrest und Verlustrest (Cent), der nicht mit anderen
     Einkunftsarten ausgeglichen werden darf (`Krypto.ausgleich`). -/
@@ -174,7 +177,7 @@ theorem aktienverlust_nicht_gegen_tarifeinkuenfte :
     ausgleichbar (.ertrag .privatdarlehen) = false := by decide
 
 /-- Wertpapierverluste verhalten sich im Ausgleich wie Krypto-Verluste (gleiche Regel in Abs 8 Z 1). -/
-theorem ausgleichbar_wie_krypto (g : Quelle) : ausgleichbar g = Krypto.ausgleichbar .krypto g := rfl
+theorem ausgleichbar_wie_krypto (g : Quelle) : ausgleichbar g = Krypto.ausgleichbar .realisierung g := rfl
 
 /-- Nie gegen andere Einkunftsarten (Z 4). -/
 theorem verlustrest_nie_andere_einkunftsart : ausgleichbar .andereEinkunftsart = false := by decide
@@ -225,12 +228,18 @@ theorem verlust_zuerst_dann_gewinn (v g : Nat) (hv : 0 < v) (hg : v ≤ g) :
   have h0 : (0 : Int) ≤ g := by omega
   simp [schritt, h0, Nat.min_eq_left hg]
 
-/-- Beispiel: 1 000 Euro Gewinn und 700 Euro Verlust: in beiden Reihenfolgen 99 Euro Steuer
+/-- Beispiel: 1 000 Euro Gewinn und 700 Euro Verlust: in beiden Reihenfolgen 82,50 Euro Steuer
     (Gewinn zuerst: 275 Euro einbehalten, 192,50 Euro gutgeschrieben; Verlust zuerst: 27,5 % von
     300 Euro). Alle Werte in Cent. -/
 theorem beispiel_beide_reihenfolgen :
     (lauf [100000, -70000]).kest = 8250 ∧ (lauf [100000, -70000]).gutschrift = 19250 ∧
     (lauf [-70000, 100000]).kest = 8250 ∧ (lauf [-70000, 100000]).gutschrift = 0 := by decide
+
+/-- Kein Vortrag im Kontomodell: Der Verlust eines Jahres (700 Euro, offen am Jahresende) wird im Folgejahr
+    nicht verrechnet, weil `lauf` für das Folgejahr mit leerem Konto beginnt: 1 000 Euro Gewinn im Folgejahr
+    bringen 275 Euro Steuer. -/
+theorem neues_jahr_leeres_konto :
+    (lauf [-70000]).verlustOffen = 70000 ∧ (lauf [100000]).kest = 27500 := by decide
 
 /-- Beispiel Verlust übersteigt Gewinn: 300 Euro Gewinn, dann 2 000 Euro Verlust: Gutschrift 82,50 Euro
     (die ganze Steuer), der Rest des Verlusts bleibt offen für spätere Gewinne. -/
