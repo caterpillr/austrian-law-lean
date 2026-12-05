@@ -1,0 +1,93 @@
+import AustrianLawLean.ABGB.Adoption
+import AustrianLawLean.ABGB.AdoptionWirkung
+import AustrianLawLean.ABGB.AdoptionEnde
+
+/-!
+# Fragen: Adoption
+
+Beispielfragen an die Module von AP 83. Die Antworten gelten im Modell (siehe Dateikopf der
+Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Adoption
+
+/-! ## Annahme an Kindesstatt: Voraussetzungen -/
+
+open AustrianLawLean.Grundlagen ABGB.Adoption in
+/-- **Frage:** Anna ist am 6. Dezember 2001 geboren und möchte am 5. Dezember 2026 ihren Neffen an
+    Kindesstatt annehmen. Darf sie das?
+    **Antwort:** Nein. Wahleltern müssen das 25. Lebensjahr vollendet haben (§ 193 Abs 1 ABGB). Anna
+    vollendet es erst mit dem Beginn ihres 25. Geburtstags am 6. Dezember 2026, also einen Tag nach
+    dem Vertrag. Am 6. Dezember 2026 wäre sie alt genug. -/
+theorem frage_zu_jung :
+    Annehmender.mindestalter { geburt := ⟨2001, 12, 6⟩ } ⟨2026, 12, 5⟩ = false ∧
+    Annehmender.mindestalter { geburt := ⟨2001, 12, 6⟩ } ⟨2026, 12, 6⟩ = true := by
+  decide
+
+open ABGB.Adoption in
+/-- **Frage:** Der leibliche Vater meines Stiefsohns will einer Adoption durch mich nicht zustimmen,
+    nennt aber keinen Grund. Ist die Adoption damit gescheitert?
+    **Antwort:** Nein. Verweigert ein Elternteil die Zustimmung ohne gerechtfertigte Gründe, hat das
+    Gericht sie auf Antrag eines Vertragsteils zu ersetzen (§ 195 Abs 3 ABGB). Bis dahin ist die
+    Annahme nicht bewilligbar; liegt ein gerechtfertigter Grund vor, ist die Zustimmung nicht ersetzbar. -/
+theorem frage_vater_verweigert :
+    ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbar ∧
+    ({ art := .eltern } : Zustimmungsberechtigter).stand.genuegt = false ∧
+    ({ art := .eltern, weigerungGerechtfertigt := true } : Zustimmungsberechtigter).stand = .fehlt := by
+  decide
+
+open ABGB.Adoption in
+/-- **Frage:** Ich will einen 40-jährigen Mann, den ich seit Jahren pflege, an Kindesstatt annehmen.
+    Müssen seine Eltern zustimmen?
+    **Antwort:** Nein. Bei einem volljährigen, entscheidungsfähigen Wahlkind haben die Eltern nur ein
+    Recht auf Anhörung (§ 196 Abs 1 Z 2 ABGB), kein Zustimmungsrecht (§ 195 Abs 1 Z 1 gilt nur für
+    minderjährige Wahlkinder). Nötig ist aber der Nachweis eines engen Verhältnisses (§ 194 Abs 1
+    Satz 2), etwa fünf Jahre häusliche Gemeinschaft. -/
+theorem frage_erwachsener_eltern :
+    AnhoerungsArt.elternVolljaehrigesWahlkind ∈
+      anhoerungsArten { geburt := ⟨1986, 7, 1⟩ } ⟨2026, 12, 5⟩ ∧
+    ({ antrag := { erster := { geburt := ⟨1950, 1, 1⟩ } }
+       wahlkind := { geburt := ⟨1986, 7, 1⟩ }
+       stichtag := ⟨2026, 12, 5⟩
+       engesVerhaeltnisNachgewiesen := true } : Lage).bewilligbar = true := by
+  decide
+
+/-! ## Wirkungen: Erbrecht und Familie -/
+
+open AustrianLawLean.ABGB.Erbrecht ABGB.AdoptionWirkung in
+/-- **Frage:** Mein Stiefvater hat mich adoptiert. Erbe ich nach meinem leiblichen Vater weiter, wenn
+    er stirbt und noch ein leibliches Kind hinterlässt?
+    **Antwort:** Ja. Die im Erbrecht begründeten Rechte zwischen dem Wahlkind und den leiblichen
+    Eltern bleiben aufrecht (§ 199 Abs 1 ABGB); im Modell teilen Sie sich mit Ihrem Geschwister die
+    Verlassenschaft je zur Hälfte, und nach Ihrem Stiefvater erben Sie wie ein leibliches Kind. -/
+theorem frage_erbe_vater :
+    (erbquoteVon (.verwandter 10) (gesetzlicheErbfolge (erbfallNachElternteil 10 12))).gleich Quote.halb ∧
+    (erbquoteVon (.verwandter 10) (gesetzlicheErbfolge (erbfallNachElternteil 10 11))).gleich Quote.halb := by
+  decide
+
+open ABGB.AdoptionWirkung in
+/-- **Frage:** Wenn mein Stiefvater mich adoptiert, ist dann auch meine Mutter nicht mehr meine
+    rechtliche Mutter?
+    **Antwort:** Nein. Nimmt ein Ehegatte das Kind seines Ehegatten an, erlöschen die familienrechtlichen
+    Beziehungen nur zum anderen Elternteil und dessen Verwandten (§ 197 Abs 4 ABGB); die Beziehung zur
+    Mutter bleibt. Ihr leiblicher Vater schuldet Unterhalt weiter, aber im Nachrang hinter dem
+    Wahlvater (§ 198 Abs 3). -/
+theorem frage_mutter_bleibt :
+    (erloschen (.partnerKind .vater)).mutter = false ∧ (erloschen (.partnerKind .vater)).vater = true ∧
+    rang .wahleltern < rang .leiblicheEltern := by
+  decide
+
+/-! ## Widerruf -/
+
+open ABGB.AdoptionEnde in
+/-- **Frage:** Wir haben den Adoptionsvertrag vor sechs Jahren nur mündlich geschlossen, das Gericht hat
+    bewilligt. Kann die Bewilligung noch widerrufen werden, weil der Vertrag nicht schriftlich war?
+    **Antwort:** Nein. Ein Widerruf wegen fehlender Schriftform ist nur auf Antrag und nur bis fünf
+    Jahre nach der Rechtskraft des Bewilligungsbeschlusses möglich (§ 200 Abs 1 Z 5 ABGB). Nach sechs
+    Jahren (72 Monaten) gibt es diesen Grund nicht mehr; vier Jahre davor gab es ihn noch. -/
+theorem frage_muendlich_widerruf :
+    widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 72 } = [] ∧
+    widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 48 } = [.nichtSchriftlich] := by
+  decide
+
+end AustrianLawLean.Fragen.Adoption

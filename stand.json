@@ -14812,8 +14812,10 @@
       "nummer": "157",
       "dokumentnummer": "NOR40146752",
       "dateien": [
+        "AustrianLawLean/ABGB/AdoptionWirkung.lean",
         "AustrianLawLean/ABGB/Name.lean",
         "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean",
         "AustrianLawLean/Fragen/Namensrecht.lean"
       ]
     },
@@ -17373,6 +17375,149 @@
       "dateien": [
         "AustrianLawLean/ASVG/Dienstgeberhaftung.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40192993",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40192994",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40168299",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40192995",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40192968",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40193043",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40154952",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionWirkung.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40146810",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionWirkung.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "199",
+      "dokumentnummer": "NOR40172811",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionWirkung.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "200",
+      "dokumentnummer": "NOR40192997",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "201",
+      "dokumentnummer": "NOR40192998",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "202",
+      "dokumentnummer": "NOR40192999",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "203",
+      "dokumentnummer": "NOR40146818",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/Faelle/Stiefkindadoption.lean"
       ]
     }
   ],
@@ -20413,6 +20558,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ASVG/Dienstgeberhaftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §193",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §194",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §195",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Adoption.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §199",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionWirkung.lean"
       ]
     }
   ],

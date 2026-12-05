@@ -580,3 +580,8 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.Faelle.Wegunfall
 import AustrianLawLean.Fragen.Unfallversicherung
+import AustrianLawLean.ABGB.Adoption
+import AustrianLawLean.ABGB.AdoptionEnde
+import AustrianLawLean.ABGB.AdoptionWirkung
+import AustrianLawLean.Faelle.Stiefkindadoption
+import AustrianLawLean.Fragen.Adoption
