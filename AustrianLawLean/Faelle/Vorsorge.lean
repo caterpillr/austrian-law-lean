@@ -35,12 +35,12 @@ zur Behandlung (`ABGB.ErwachsenenschutzBehandlung`) und Patientenverfügung (`Pa
 * **Die verbindliche Verfügung geht Berta vor:** Nach 91 Monaten ist die vollständige Verfügung noch
   verbindlich (Frist 96 Monate, § 7 Abs 1 PatVG); die Beatmung unterbleibt, auch wenn Berta zustimmen
   würde (§ 253 Abs 4 ABGB) (`beatmung_unterbleibt`).
-* **Nach neun Jahren, aber nicht entscheidungsfähig:** Die Verbindlichkeit besteht fort, solange Anton
-  mangels Entscheidungsfähigkeit nicht erneuern kann (§ 7 Abs 5 PatVG). **Offen:** Das Modell kennt den
-  Zeitpunkt nicht, zu dem Anton die Entscheidungsfähigkeit verlor; ob Abs 5 auch trägt, wenn die 96
-  Monate davor abliefen, ist ungeklärt (GitHub-Issue-Entwurf). Hätte er erneuern können, wäre
-  die Verfügung nach 110 Monaten nur noch beachtlich (§ 8 PatVG); dann entscheidet Berta
-  (`verfuegung_nach_neun_jahren`).
+* **Nach neun Jahren, aber nicht entscheidungsfähig:** Die Verbindlichkeit besteht fort, wenn Anton die
+  Entscheidungsfähigkeit innerhalb der 96 Monate verloren hat und deshalb nicht erneuern konnte (§ 7 Abs 5
+  PatVG); verlor er sie erst nach Ablauf der Frist, ist die Verfügung nur noch beachtlich (§ 8 PatVG), denn
+  nach den Erläuterungen zur Regierungsvorlage (1299 der Beilagen XXII. GP, zu § 7) zählt nur, dass eine
+  „zeitgerechte Erneuerung nicht stattfinden kann“. Hätte er erneuern können, wäre die Verfügung nach
+  110 Monaten ebenfalls nur noch beachtlich; dann entscheidet Berta (`verfuegung_nach_neun_jahren`).
 * **Ablehnung und Notfall:** Lehnt Anton die Operation ab, braucht Berta die Genehmigung des Gerichts
   (§ 254 Abs 1); droht mit der Verzögerung Lebensgefahr, ist weder ihre Zustimmung noch die des Gerichts
   nötig (§ 253 Abs 3, § 254 Abs 3) (`blinddarm`).
@@ -113,18 +113,19 @@ theorem beatmung_unterbleibt :
   decide
 
 /-- Teil 3: Nach 110 Monaten wäre die Verfügung bei einem Patienten, der noch hätte erneuern können, nur
-    noch beachtlich und bindet Berta nicht; dann ist ihre Zustimmung maßgeblich. Kann Anton wegen seiner
-    Demenz nicht erneuern, bleibt sie im Modell verbindlich (§ 7 Abs 5 PatVG; **offen**, ob auch bei
-    Verlust der Entscheidungsfähigkeit erst nach Fristablauf). -/
+    noch beachtlich und bindet Berta nicht; dann ist ihre Zustimmung maßgeblich. Hat Anton die
+    Entscheidungsfähigkeit schon im Monat 80 verloren (innerhalb der 96 Monate), bleibt sie verbindlich
+    (§ 7 Abs 5 PatVG); verlor er sie erst im Monat 100, ist sie nur beachtlich. -/
 theorem verfuegung_nach_neun_jahren :
     status antonsVerfuegung 110 = .beachtlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
        verbindlichAbgelehnt := verbindlicheAblehnung (status antonsVerfuegung 110) } : Behandlung).zustimmung
       = .vertreter ∧
-    status { antonsVerfuegung with kannNichtErneuern := true } 110 = .verbindlich ∧
+    status { antonsVerfuegung with verlustMonat := some 80 } 110 = .verbindlich ∧
+    status { antonsVerfuegung with verlustMonat := some 100 } 110 = .beachtlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
        verbindlichAbgelehnt :=
-         verbindlicheAblehnung (status { antonsVerfuegung with kannNichtErneuern := true } 110) } :
+         verbindlicheAblehnung (status { antonsVerfuegung with verlustMonat := some 80 } 110) } :
         Behandlung).zustimmung = .unterbleibt := by
   decide
 

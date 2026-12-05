@@ -4,7 +4,7 @@ import AustrianLawLean.AVG.Fristen
 # Zustellung: Hinterlegung, Zustellnachweis, Zustellung ohne Nachweis (§§ 17, 21, 22, 26 ZustG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. ZustG § 17 (`NOR40096031`), § 21 (`NOR40096035`),
-§ 22 (`NOR40148260`), § 26 (`NOR40096041`).
+§ 22 (`NOR40148260`), § 26 (`NOR40096041`), § 35 (`NOR40211388`).
 
 Zitate:
 * **§ 17 Abs 1 ZustG:** „Kann das Dokument an der Abgabestelle nicht zugestellt werden und hat der
@@ -70,7 +70,7 @@ Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten
   nach der Rückkehr wirksam und nie vor dem Beginn der Abholfrist; ist die Abholfrist schon vorbei,
   bleibt es im Modell bei „nicht zugestellt“ (`abwesenheit_beispiele`).
 * **Zustellung ohne Nachweis (`ohne_nachweis_wochentage`):** Am dritten Werktag nach der Übergabe; der
-  Samstag zählt als Werktag (`werktagMoSa`, Lesart nach stRsp, siehe Annahme 1). Ohne Feiertage: Übergabe
+  Samstag zählt als Werktag (`werktagMoSa`, Lesart, offen, siehe Annahme 1). Ohne Feiertage: Übergabe
   am Montag, Dienstag oder Mittwoch gilt am Donnerstag, Freitag bzw. Samstag, am Donnerstag am Montag,
   am Freitag am Dienstag, am Samstag am Mittwoch, am Sonntag am Mittwoch. Übergabe am Freitag
   11. Dezember 2026 gilt am Dienstag 15. Dezember (Samstag 12. Dezember zählt mit).
@@ -78,10 +78,15 @@ Abfrage: `ris.py judikatur "ZustG §17" --gericht Vwgh` (730 Treffer, die ersten
   Nachweis (§ 26) gibt es keine Ersatzzustellung, das Modell sagt `none`.
 
 **Annahmen:** (1) Werktag im Sinn des § 26 Abs 2 ist im Modell (`werktagMoSa`) jeder Tag außer Sonntag
-und gesetzlichen Feiertagen; Samstag, Karfreitag und 24. Dezember (kein Sonntag) sind Werktage. Das folgt
-der ständigen Rechtsprechung, wie sie das Review vom 4. Dezember 2026 angibt; eine Rechtsprechungsstelle
-dazu fand die Abfrage `ris.py judikatur "ZustG §26" --gericht Vwgh` (50 Treffer) nicht (nicht aus dem
-RIS geprüft). `zustellungOhneNachweis` nimmt den Werktagsbegriff als Parameter.
+und gesetzlichen Feiertagen; Samstag, Karfreitag und 24. Dezember (kein Sonntag) sind Werktage. Eine
+VwGH-Entscheidung dazu fand sich nicht (`ris.py judikatur "ZustG §26" --gericht Vwgh` und eine Suche in den
+Entscheidungstexten nach „Samstag“ und „Werktag“). Für die Lesart spricht die Systematik: § 35 Abs 6 ZustG
+(Zustellung durch elektronische Verständigung, NOR40211388) bestimmt ausdrücklich „Die Zustellung gilt als
+am ersten Werktag nach der Versendung der ersten elektronischen Verständigung bewirkt, wobei Samstage nicht
+als Werktage gelten.“; § 26 Abs 2 enthält diesen Zusatz nicht (Gegenschluss, kein Beleg der Rechtsprechung).
+Dagegen rechnet das BVwG in W218 2289675-1 (17. 7. 2024, Zustellung ohne Nachweis, Übergabe Freitag
+15. Dezember 2023) „unter Ausklammerung des Wochenendes“ mit dem 20. Dezember 2023, also ohne Samstag. Die
+Frage bleibt offen; `zustellungOhneNachweis` nimmt den Werktagsbegriff als Parameter.
 (2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
 Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier Tag des Kalenders ist
 (Annahme). (3) Liegt die Rückkehr nach dem Ende der Abholfrist, wird im Modell nicht zugestellt;

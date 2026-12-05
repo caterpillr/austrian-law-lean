@@ -71,18 +71,26 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Kurzbezeichnungen „BO für Wien 
   Bis einschließlich 15 kW Engpassleistung ist eine Anlage außerhalb von Grünland-Schutzgebiet und
   Bausperre baurechtlich frei, in der Schutzzone aber nur, wenn sie ohnehin elektrizitätsrechtlich
   anzeige- oder bewilligungspflichtig ist.
+* **Photovoltaik über 15 kW: „weder noch“ (`pvBewilligungspflichtig`, Verwaltungspraxis):** Der Text von
+  § 60 Abs 1 lit j Z 3 verknüpft aa) und bb) mit „oder“, beide stehen verneint („keiner … oder nicht …
+  unterliegen“). Das Modell liest das als „weder noch“: bewilligungspflichtig ist die Anlage über 15 kW
+  außerhalb von Grünland-Schutzgebiet und Bausperre nur, wenn sie weder einer elektrizitätsrechtlichen Pflicht
+  noch den übrigen Fachrechten unterliegt. Das ist die Lesart der Baubehörde: Die Richtlinie der MA 37
+  (Magistrat der Stadt Wien, „Errichtung von Fotovoltaikanlagen (PV-Anlagen)“, MA 37 - 138420-2024, Wien,
+  10. Juli 2026, Punkt 1.3, „subsidiäre Bewilligungspflicht“) sagt: „Unterliegt eine PV-Anlage einer Anzeige-
+  oder Bewilligungspflicht gemäß WElWG 2005 […], so ist diese bewilligungsfrei gemäß BO. - Unterliegt eine
+  PV-Anlage eisenbahnrechtlichen, gewerberechtlichen, bergbaurechtlichen, luftfahrtrechtlichen,
+  schifffahrtrechtlichen oder abfallrechtlichen Bestimmungen, so ist diese bewilligungsfrei gemäß BO.“ Es
+  genügt also eines von beiden. Die Richtlinie ist eine Verwaltungsrichtlinie und bindet die Gerichte nicht;
+  Rechtsprechung (VwGH, LVwG Wien) und Materialien dazu fanden sich nicht. Die wörtliche Lesart („nicht beiden
+  zugleich“) würde eine nach dem Elektrizitätsrecht ohnehin genehmigungspflichtige Anlage nur dann freistellen,
+  wenn sie zugleich einem weiteren Fachrecht unterliegt; das widerspräche dem Zweck der Ausnahme (keine
+  Doppelgenehmigung) und der parallelen Z 2.
 * **Einfriedung (`einfriedung_gegen_oeffentlich_immer_bewilligung`):** Gegen öffentliche
   Verkehrsflächen ist jede Einfriedung bewilligungspflichtig, gleich wie niedrig.
 
 ## Nicht modelliert
 
-* Die Lesart von § 60 Abs 1 lit j Z 3: Der Text verknüpft aa) und bb) mit „oder“, beide stehen
-  verneint („keiner … oder nicht … unterliegen“). Das Modell liest das als „weder noch“ (Lehre, keine
-  Rechtsprechung gefunden): bewilligungspflichtig ist die Anlage über 15 kW nur, wenn sie weder einer
-  elektrizitätsrechtlichen Pflicht noch den übrigen Fachrechten unterliegt. Die wörtliche Lesart
-  („nicht beiden zugleich“) würde eine nach dem Elektrizitätsrecht ohnehin genehmigungspflichtige Anlage
-  nur dann freistellen, wenn sie zugleich einem weiteren Fachrecht unterliegt; das widerspräche dem
-  Zweck der Ausnahme (keine Doppelgenehmigung) und der parallelen Z 2.
 * Engpassleistung gegenüber Spitzenleistung (kWp): Der Wert `leistung` wird als Engpassleistung gelesen.
 * Gartenhaus auf Grundflächen für Badehütten und im Erholungsgebiet – Sport- und Spielplätze (Z 5):
   Das Modell antwortet nur im Bauland; sonst `none`. Ebenso Schwimmbecken außerhalb des Baulands.
@@ -131,7 +139,7 @@ def einfriedungFrei (hoehe : Nat) (l : Lage) : Bool :=
     oder in Gebieten mit Bausperre; Z 2: in Schutzzonen, wenn keine elektrizitätsrechtliche Anzeige-
     oder Bewilligungspflicht besteht; Z 3: sonst bei mehr als 15 kW Engpassleistung, wenn aa) keine
     elektrizitätsrechtliche Pflicht besteht und bb) nicht die übrigen Fachrechte gelten (Lesart
-    „weder noch“, siehe „Nicht modelliert“). -/
+    „weder noch“, so die Richtlinie der MA 37, siehe „Befunde“). -/
 def pvBewilligungspflichtig (p : Photovoltaik) (l : Lage) : Bool :=
   (l.gruenlandSchutzgebiet || l.bausperre) ||
   (l.schutzzone && !l.elektrizitaetsrecht) ||

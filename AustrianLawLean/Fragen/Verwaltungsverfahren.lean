@@ -44,17 +44,17 @@ open VStG.Verjaehrung AVG.Fristen in
 /-- **Frage:** Die Tat war am 4. Dezember 2026. Die erste Verfolgungshandlung der Behörde gegen mich
     (etwa eine Strafverfügung oder Aufforderung zur Rechtfertigung) wurde erst am 20. Dezember 2027
     gesetzt. Kann ich noch bestraft werden?
-    **Antwort:** Nein, die Verfolgung ist verjährt: Binnen eines Jahres nach der Tat (bis 4. Dezember 2027
-    bzw. 6. Dezember 2027, wenn das Wochenende verschoben wird) wurde keine Verfolgungshandlung gesetzt
-    (§ 31 Abs 1 VStG). Eine Verfolgungshandlung wirkt auch, wenn der Beschuldigte davon keine Kenntnis
+    **Antwort:** Nein, die Verfolgung ist verjährt: Binnen eines Jahres nach der Tat (bis Montag, 6. Dezember 2027:
+    der 4. Dezember 2027 ist ein Samstag, das Fristende verschiebt sich nach § 33 Abs 2 AVG, so der VwGH)
+    wurde keine Verfolgungshandlung gesetzt (§ 31 Abs 1 VStG). Eine Verfolgungshandlung wirkt auch, wenn der Beschuldigte davon keine Kenntnis
     erlangt hat (§ 32 Abs 2 VStG): hat die Behörde schon früher etwas gegen eine bestimmte Person
     unternommen, kommt es auf den Zeitpunkt des Meldens nicht an; das Modell nimmt die Tage der
     Verfolgungshandlungen als Eingabe. Auch nach einer rechtzeitigen Verfolgungshandlung erlischt die Strafbarkeit mit
     dem Ablauf von drei Jahren. -/
 theorem frage_verjaehrung :
-    pruefe none tat20261204 0 [tagNr 2027 12 20] (tagNr 2028 1 15) = .verfolgungsverjaehrt ∧
     pruefe (some kalender2026) tat20261204 0 [tagNr 2027 12 20] (tagNr 2028 1 15) = .verfolgungsverjaehrt ∧
-    pruefe none tat20261204 0 [tagNr 2026 12 14] (tagNr 2029 12 10) = .strafbarkeitsverjaehrt := by
+    pruefe (some kalender2026) tat20261204 0 [tagNr 2027 12 6] (tagNr 2028 1 15) ≠ .verfolgungsverjaehrt ∧
+    pruefe (some kalender2026) tat20261204 0 [tagNr 2026 12 14] (tagNr 2029 12 10) = .strafbarkeitsverjaehrt := by
   decide
 
 open VwGVG.Beschwerde AVG.Fristen in

@@ -59,13 +59,15 @@ Abgefragt: `ris.py judikatur "PatVG §6" --gericht Justiz` (1 Treffer).
   Grunde gelegt (`beachtlich`), solange sie nicht nach § 10 unwirksam ist.
 * **Acht Jahre (`verfristet_nur_beachtlich`):** Nach Ablauf der Frist (96 Monate, oder die kürzere,
   die der Patient bestimmt hat) ist die sonst vollständige Verfügung nicht mehr verbindlich, aber noch
-  beachtlich. Wer mangels Entscheidungsfähigkeit nicht erneuern kann, behält die Verbindlichkeit
-  (`bleibt_ohne_erneuerungsmoeglichkeit_verbindlich`, § 7 Abs 5). **Offen:** Das Modell kennt keinen
-  Zeitpunkt für den Verlust der Entscheidungsfähigkeit. War die Frist schon vor diesem Verlust
-  abgelaufen, lebt die Verbindlichkeit im Modell wieder auf (`status { vollstaendig with
-  kannNichtErneuern := true } 200 = .verbindlich`); ob Abs 5 das trägt oder nur eine noch bestehende
-  Verbindlichkeit erhält („verliert nicht“), ist ungeklärt (GitHub-Issue-Entwurf in
-  `paket/tmp-review-ap26-ap27/issues.md`).
+  beachtlich. Wer die Entscheidungsfähigkeit innerhalb der Frist verliert und deshalb nicht erneuern kann,
+  behält die Verbindlichkeit (`bleibt_ohne_erneuerungsmoeglichkeit_verbindlich`, § 7 Abs 5). Wer sie erst
+  nach Ablauf der Frist verliert, hat nur noch eine beachtliche Verfügung
+  (`verlust_nach_fristablauf_nur_beachtlich`): Die Erläuterungen zur Regierungsvorlage (1299 der Beilagen
+  XXII. GP, zu § 7) nehmen vom Erneuerungserfordernis die Fälle aus, „in denen der Patient nach Errichtung
+  der Patientenverfügung innerhalb der Gültigkeitsdauer die Einsichts- Urteils- oder Äußerungsfähigkeit
+  verliert und deshalb eine zeitgerechte Erneuerung nicht stattfinden kann“ (damals Abs 3, der heutige
+  Abs 5; die Frist betrug damals fünf Jahre). Das ist Materialie, keine Rechtsprechung; Rechtsprechung
+  fand sich nicht.
 * **Zeit macht nie verbindlicher (`verbindlich_frueher_auch`):** Ist die Verfügung nach `m` Monaten
   verbindlich, ist sie es auch nach weniger Monaten; die Erneuerung setzt die Zählung neu an (Parameter
   `monate` ist die Zeit seit Errichtung oder letzter Erneuerung).
@@ -120,8 +122,9 @@ structure Verfuegung where
   belehrungDokumentiert : Bool := false
   /-- § 7 Abs 1: Vom Patienten bestimmte kürzere Frist in Monaten, wenn es sie gibt. -/
   kuerzereFristMonate : Option Nat := none
-  /-- § 7 Abs 5: Der Patient kann mangels Entscheidungsfähigkeit nicht erneuern. -/
-  kannNichtErneuern : Bool := false
+  /-- § 7 Abs 5: Monat, gezählt seit der Errichtung oder letzten Erneuerung, in dem der Patient die
+      Entscheidungsfähigkeit verloren hat und deshalb nicht mehr erneuern kann; `none`: nicht verloren. -/
+  verlustMonat : Option Nat := none
   /-- § 10 Abs 1 Z 1: Nicht frei und ernstlich erklärt oder durch Irrtum, List, Täuschung oder Zwang
       veranlasst. -/
   nichtFreiOderErnstlich : Bool := false
@@ -171,11 +174,14 @@ def Verfuegung.formOk (v : Verfuegung) : Bool :=
   v.schriftlichMitDatum && v.vorBerufsperson && v.belehrt && v.belehrungDokumentiert
 
 /-- § 7 Abs 1 und 5: Die Verbindlichkeit besteht noch. `monate` ist die Zeit seit der Errichtung oder
-    der letzten Erneuerung. Wer nicht erneuern kann, behält sie (§ 7 Abs 5). **Offen:** Ein Zeitpunkt für
-    den Verlust der Entscheidungsfähigkeit fehlt; das Modell lässt eine schon abgelaufene Verfügung
-    wieder verbindlich werden, sobald `kannNichtErneuern` gilt. -/
+    der letzten Erneuerung. Sie besteht innerhalb der Frist, und danach nur, wenn der Patient die
+    Entscheidungsfähigkeit innerhalb der Frist verloren hat (`verlustMonat < fristMonate`) und deshalb nicht
+    erneuern kann (§ 7 Abs 5; ErläutRV 1299 BlgNR 22. GP, zu § 7: „zeitgerechte Erneuerung“). -/
 def Verfuegung.fristOk (v : Verfuegung) (monate : Nat) : Bool :=
-  v.kannNichtErneuern || decide (monate < v.fristMonate)
+  decide (monate < v.fristMonate) ||
+    (match v.verlustMonat with
+     | some x => decide (x < v.fristMonate)
+     | none => false)
 
 /-- Status nach §§ 3 bis 10: zuerst § 3 (sonst keine Patientenverfügung), dann § 10 (unwirksam),
     dann verbindlich, wenn alle Voraussetzungen der §§ 4 bis 7 vorliegen, sonst beachtlich nach § 8. -/
@@ -205,22 +211,36 @@ def vollstaendig : Verfuegung :=
     belehrungDokumentiert := true }
 
 /-- Befund (§ 7 Abs 1, § 8): Eine sonst vollständige Verfügung ist nach Ablauf der Frist nicht mehr
-    verbindlich, aber noch beachtlich, wenn der Patient noch erneuern könnte. -/
+    verbindlich, aber noch beachtlich, wenn der Patient noch erneuern konnte, also die Entscheidungsfähigkeit
+    gar nicht oder erst nach Ablauf der Frist verloren hat (`hn`). -/
 theorem verfristet_nur_beachtlich (v : Verfuegung) (m : Nat)
     (hi : v.inhaltOk = true) (ha : v.aufklaerungDokumentiert = true) (hf : v.formOk = true)
     (he : v.entscheidungsfaehigBeiErrichtung = true) (hh : v.hoechstpersoenlich = true)
-    (hu : v.unwirksam = false) (hn : v.kannNichtErneuern = false) (hm : v.fristMonate ≤ m) :
+    (hu : v.unwirksam = false) (hn : ∀ x, v.verlustMonat = some x → v.fristMonate ≤ x)
+    (hm : v.fristMonate ≤ m) :
     status v m = .beachtlich := by
-  have : v.fristOk m = false := by simp [Verfuegung.fristOk, hn]; omega
+  have : v.fristOk m = false := by
+    unfold Verfuegung.fristOk
+    cases h : v.verlustMonat with
+    | none => simp; omega
+    | some x => have := hn x h; simp; omega
   simp [status, he, hh, hu, hi, ha, hf, this]
 
-/-- Befund (§ 7 Abs 5), im Modell: Wer mangels Entscheidungsfähigkeit nicht erneuern kann, behält die
-    Verbindlichkeit, auch nach Ablauf der Frist. **Offen:** ob auch dann, wenn die Frist abgelief, bevor
-    die Entscheidungsfähigkeit wegfiel (Wortlaut: „verliert nicht … solange“). -/
-theorem bleibt_ohne_erneuerungsmoeglichkeit_verbindlich (m : Nat) :
-    status { vollstaendig with kannNichtErneuern := true } m = .verbindlich := by
+/-- Befund (§ 7 Abs 5): Wer innerhalb der Frist (vor dem 96. Monat) die Entscheidungsfähigkeit verliert und
+    deshalb nicht erneuern kann, behält die Verbindlichkeit, auch nach Ablauf der Frist. -/
+theorem bleibt_ohne_erneuerungsmoeglichkeit_verbindlich (m x : Nat) (hx : x < 96) :
+    status { vollstaendig with verlustMonat := some x } m = .verbindlich := by
   simp [status, vollstaendig, Verfuegung.unwirksam, Verfuegung.inhaltOk, Verfuegung.formOk,
-    Verfuegung.fristOk]
+    Verfuegung.fristOk, Verfuegung.fristMonate, hx]
+
+/-- Befund (§ 7 Abs 5): Verliert der Patient die Entscheidungsfähigkeit erst nach Ablauf der Frist, lebt die
+    Verbindlichkeit nicht wieder auf: Die sonst vollständige Verfügung ist nur noch beachtlich
+    (Erläuterungen zur Regierungsvorlage 1299 der Beilagen XXII. GP, zu § 7: nur wenn die zeitgerechte
+    Erneuerung nicht stattfinden kann). -/
+theorem verlust_nach_fristablauf_nur_beachtlich (m x : Nat) (hx : 96 ≤ x) (hm : 96 ≤ m) :
+    status { vollstaendig with verlustMonat := some x } m = .beachtlich := by
+  exact verfristet_nur_beachtlich _ m rfl rfl rfl rfl rfl rfl
+    (by intro y hy; cases hy; exact hx) hm
 
 /-- Befund (§ 7 Abs 1): Ist die Verfügung nach `m` Monaten verbindlich, ist sie es auch nach weniger
     Monaten. -/
@@ -230,8 +250,8 @@ theorem verbindlich_frueher_auch (v : Verfuegung) (m m' : Nat) (h : m' ≤ m)
     simp only [Verfuegung.fristOk, Bool.or_eq_true, decide_eq_true_eq]
     intro hx
     rcases hx with hx | hx
-    · exact Or.inl hx
-    · exact Or.inr (by omega)
+    · exact Or.inl (by omega)
+    · exact Or.inr hx
   unfold status at hv ⊢
   split at hv
   · simp at hv
@@ -283,7 +303,8 @@ example :
     status { vollstaendig with hoechstpersoenlich := false } 1 = .keinePatientenverfuegung ∧
     status { vollstaendig with entscheidungsfaehigBeiErrichtung := false } 1
       = .keinePatientenverfuegung ∧
-    status { vollstaendig with kannNichtErneuern := true } 200 = .verbindlich ∧
+    status { vollstaendig with verlustMonat := some 50 } 200 = .verbindlich ∧
+    status { vollstaendig with verlustMonat := some 100 } 200 = .beachtlich ∧
     ({} : Verfuegung).gewicht = 0 ∧ vollstaendig.gewicht = 4 := by
   decide
 

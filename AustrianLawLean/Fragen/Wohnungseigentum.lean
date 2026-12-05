@@ -35,7 +35,7 @@ open WEG.Beschluss WEG.Verwaltung in
     das beschlossen und zulässig, obwohl das Gesetz 2026 und 2027 nur 1,12 Euro je Quadratmeter, also 1120 Euro, verlangt?
     **Antwort:** Ja. Die Bildung der Rücklage ist Sache der Mehrheit (§ 28 Abs 1 Z 2 WEG), und der
     gesetzliche Betrag (seit der Anpassung nach § 31 Abs 5 für 2026 und 2027 1,12 Euro je Quadratmeter
-    nach der Verlautbarung der Wirtschaftskammer) ist nur eine Untergrenze (§ 31 Abs 1 Satz 3), keine Obergrenze. Wer überstimmt ist,
+    nach der Veröffentlichung der Wirtschaftskammer) ist nur eine Untergrenze (§ 31 Abs 1 Satz 3), keine Obergrenze. Wer überstimmt ist,
     kann beim Gericht eine Minderung beantragen (§ 30 Abs 1 Z 2); ob 1200 Euro angemessen sind, sagt das
     Modell nicht. -/
 theorem hoehere_ruecklage :

@@ -61,6 +61,20 @@ es zahllose Rechtssätze, hier nicht ausgewertet; zu § 1325 siehe auch `Faelle/
   Schadensursache bekannt geworden ist.“ Das Modell fasst „Kenntnis“ in einem Parameter zusammen.
 * **OGH RS0083144** (Norm § 1489): „Die kurze Verjährung von Ersatzansprüchen (§ 1489 erster Satz
   ABGB) beginnt nicht vor dem tatsächlichen Eintritt des Schadens zu laufen.“
+* **OGH RS0034502** (Norm § 1489 III; 4 Ob 57/78 und weitere, ECLI:AT:OGH0002:1979:RS0034502): „Der Beginn
+  des Ablaufs der dreißigjährigen Verjährungsfrist ist unabhängig davon, wann der Schaden selbst eingetreten
+  ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat.“
+* **OGH RS0034504** (ECLI:AT:OGH0002:1979:RS0034504): „Die dreißigjährige Verjährung beginnt bereits von dem
+  Zeitpunkt an zu laufen, zu dem die Handlung begangen ist, die den Schaden herbeigeführt hat, mag der
+  Eintritt des Schadens auch später erfolgt sein; der Eintritt des Schadens kann demnach später liegen, als
+  der Ablauf der Verjährungsfrist.“
+* **OGH 4 Ob 57/78 (16. 1. 1979, Entscheidungstext):** Die kurze Frist des Satzes 1 war bei Kenntnis des
+  Schadens im Jahr 1968 und Klage 1970 nicht abgelaufen, dennoch war der Ersatzanspruch verjährt, soweit er
+  auf Unterlassungen vor dem 25. Februar 1940 (30 Jahre vor der Klage) beruhte: „Die Verjährungsfrist beginnt
+  hier also immer schon mit dem schädigenden Ereignis zu laufen, ohne dass es darauf ankäme, wann der Schaden
+  selbst eingetreten ist sowie ob und wann der Geschädigte davon Kenntnis erlangt hat; selbst ein Ablauf der
+  Verjährungsfrist noch vor dem Eintritt der schädigenden Folgen ist danach durchaus denkbar“. Daraus folgt
+  die absolute Höchstfrist (Anwendung des Entscheidungstextes, nicht der Wortlaut eines Rechtssatzes).
 * **Anwendung (keine Rechtsprechung):** Dass das Mitverschulden auch das Schmerzengeld kürzt, ist
   Lehre und Praxis; das Modell kürzt die Gesamtsumme.
 
@@ -83,17 +97,16 @@ es zahllose Rechtssätze, hier nicht ausgewertet; zu § 1325 siehe auch `Faelle/
   oder Schädiger oder bei vorsätzlicher Straftat mit mehr als einjähriger Strafdrohung erlischt das
   Klagerecht erst nach 30 Jahren; je später die Kenntnis, desto später
   die Verjährung der kurzen Frist (`spaetere_kenntnis_nie_frueher_verjaehrt`, ohne Vorsatzstraftat).
-  **Offen:** Das Modell deckelt die kurze Frist bei später Kenntnis nicht auf 30 Jahre ab Schadenseintritt
-  (Kenntnis in Monat 340 ergibt `klagefrist ⟨0, some 340, false⟩ = 376`, ohne Kenntnis wäre schon nach 360
-  Schluss). Ob § 1489 Satz 2 eine absolute Höchstfrist auch bei später Kenntnis ist, ist ungeklärt
-  (GitHub-Issue-Entwurf, `paket/tmp-review-ap26-ap27/issues.md`).
+  **Die 30 Jahre sind eine absolute Höchstfrist (`hoechstfrist_30_jahre`):** Sie läuft ab dem schädigenden
+  Ereignis, unabhängig von Schadenseintritt und Kenntnis; auch bei später Kenntnis erlischt das Klagerecht
+  spätestens 30 Jahre nach dem Ereignis (Kenntnis in Monat 340 ergibt `klagefrist ⟨0, some 340, false⟩ = 360`,
+  nicht 376; OGH 4 Ob 57/78, RS0034502, RS0034504, siehe Rechtsprechung).
 
 **Annahmen:** (1) Beträge in ganzen Cent; beim Mitverschulden trägt der Geschädigte den Rest der
 ganzzahligen Division mit (der Ersatz wird abgerundet). (2) Zeitpunkte sind ganze Monate; „drei Jahre“
 sind 36 Monate, „dreißig Jahre“ 360 Monate, und die Klage ist rechtzeitig, wenn sie spätestens im
 letzten Monat der Frist erhoben wird. Der Beginn der 30-Jahres-Frist ist im Gesetz nicht genannt; das
-Modell rechnet ab Schadenseintritt (Annahme, **Lehre**, ohne Fundstelle, **offen**: ebenso ob die
-30 Jahre auch bei später Kenntnis als Höchstfrist gelten). (3) Ob jemand untüchtig, rechtswidrig,
+Modell rechnet ab dem schädigenden Ereignis (OGH RS0034502, RS0034504), nicht ab Schadenseintritt. (3) Ob jemand untüchtig, rechtswidrig,
 schuldhaft handelte, ist ein Parameter des Aufrufers, ebenso der Verschuldensgrad, die Höhe von
 Schmerzengeld und die Verschuldensteilung (Ermessen des Gerichts).
 
@@ -360,8 +373,10 @@ example :
 
 /-- Sachverhalt der Verjährung, Zeitpunkte in ganzen Monaten seit einem Bezugspunkt. -/
 structure Verjaehrungsfall where
-  /-- Monat, in dem der Schaden eingetreten ist (RS0083144: nicht davor). -/
-  schadenMonat : Nat
+  /-- Monat des schädigenden Ereignisses (der Handlung, die den Schaden herbeigeführt hat); von hier laufen
+      die 30 Jahre (RS0034502, RS0034504). Der Schaden kann später eintreten (RS0083144: die kurze Frist
+      beginnt nicht vor dem Schadenseintritt, das steckt in `kenntnisMonat`). -/
+  ereignisMonat : Nat
   /-- Monat, in dem dem Geschädigten Schaden und Person des Beschädigers (und die Ursache,
       RS0034951) bekannt wurden; `none`: bisher nicht bekannt. -/
   kenntnisMonat : Option Nat
@@ -371,14 +386,14 @@ structure Verjaehrungsfall where
   deriving DecidableEq, Repr
 
 /-- Letzter Monat, in dem die Klage noch rechtzeitig erhoben werden kann: 36 Monate nach der Kenntnis
-    (Satz 1), bei unbekanntem Schaden oder Schädiger oder bei Vorsatzstraftat 360 Monate nach dem
-    Schadenseintritt (Satz 2; der Beginn der 30 Jahre ist im Gesetz nicht genannt, Annahme: Schaden).
-    **Offen:** Bei Kenntnis (`some k`, keine Vorsatzstraftat) gibt es keine Obergrenze `schadenMonat + 360`;
-    ob die 30 Jahre auch dann eine Höchstfrist sind, ist ungeklärt. -/
+    (Satz 1), höchstens aber 360 Monate nach dem schädigenden Ereignis; bei unbekanntem Schaden oder
+    Schädiger oder bei Vorsatzstraftat 360 Monate nach dem Ereignis (Satz 2). Die 30 Jahre sind eine
+    absolute Höchstfrist, die ab dem schädigenden Ereignis läuft, unabhängig von Schadenseintritt und Kenntnis
+    (OGH 4 Ob 57/78, RS0034502, RS0034504). -/
 def klagefrist (f : Verjaehrungsfall) : Nat :=
   match f.kenntnisMonat with
-  | some k => if f.vorsatzStraftat then f.schadenMonat + 360 else k + 36
-  | none => f.schadenMonat + 360
+  | some k => if f.vorsatzStraftat then f.ereignisMonat + 360 else min (k + 36) (f.ereignisMonat + 360)
+  | none => f.ereignisMonat + 360
 
 /-- Ob die Klage im Monat `klage` bereits verjährt bzw. erloschen ist. -/
 def verjaehrt (f : Verjaehrungsfall) (klage : Nat) : Bool :=
@@ -389,6 +404,21 @@ def verjaehrt (f : Verjaehrungsfall) (klage : Nat) : Bool :=
 theorem dreissig_jahre_bei_unbekanntem_schaeden (m : Nat) :
     verjaehrt ⟨m, none, false⟩ (m + 48) = false ∧ verjaehrt ⟨m, none, false⟩ (m + 361) = true := by
   simp [verjaehrt, klagefrist]
+
+/-- Befund (§ 1489 Satz 2, absolute Höchstfrist): Das Klagerecht erlischt in jedem Fall spätestens 30 Jahre
+    (360 Monate) nach dem schädigenden Ereignis, auch wenn der Geschädigte erst kurz vor deren Ende Kenntnis
+    erlangt (OGH 4 Ob 57/78, RS0034502). Beispiel: Ereignis in Monat 0, Kenntnis in Monat 340: Eine Klage in
+    Monat 361 ist verjährt, obwohl 36 Monate ab Kenntnis noch nicht verstrichen sind. -/
+theorem hoechstfrist_30_jahre (f : Verjaehrungsfall) : klagefrist f ≤ f.ereignisMonat + 360 := by
+  simp only [klagefrist]
+  split <;> (try split) <;> omega
+
+/-- Beispiel zur Höchstfrist: Kenntnis in Monat 340, Klage in Monat 361 (zu spät), in Monat 360 noch recht-
+    zeitig; ohne die Höchstfrist wäre die Klage bis Monat 376 möglich. -/
+example :
+    verjaehrt ⟨0, some 340, false⟩ 360 = false ∧ verjaehrt ⟨0, some 340, false⟩ 361 = true ∧
+    klagefrist ⟨0, some 340, false⟩ = 360 := by
+  decide
 
 /-- Befund (§ 1489 Satz 1): Ohne Vorsatzstraftat verjährt die Klage bei späterer Kenntnis nie früher:
     Ist sie bei Kenntnis im Monat `k'` verjährt und war `k ≤ k'`, so auch bei Kenntnis im Monat `k`. -/

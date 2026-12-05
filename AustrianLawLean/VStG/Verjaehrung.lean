@@ -39,8 +39,27 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten zehn gelesen) und
 `ris.py judikatur "VStG §31 Abs1" / "VStG §32 Abs2" --gericht Vwgh` (nach „Samstag“, „Feiertag“,
-„§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: keine Aussage zur
-Anwendung des § 33 Abs 2 AVG auf die Verjährungsfrist gefunden; die Frage bleibt Parameter).
+„§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: in den Rechtssätzen
+keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die vier folgenden Erkenntnisse).
+* **VwGH Ra 2017/17/0456 (6. 9. 2018, Entscheidungstext, Strafbarkeitsverjährung nach § 31 Abs 2 VStG):**
+  „Unter Hinzurechnung des Hemmungszeitraumes von 114 Tagen endete die Frist daher am Samstag, dem
+  23. April 2017. Gemäß § 33 Abs. 2 AVG ist jedoch, wenn das Ende der Frist auf einen Samstag fällt, der
+  nächste Tag, der kein Samstag, Sonntag oder gesetzlicher Feiertag, Karfreitag oder 24. Dezember ist, als
+  letzter Tag der Frist anzusehen. Dies ist im vorliegenden Fall Montag, der 24. April 2017“
+  (ECLI:AT:VWGH:2018:RA2017170456.L00).
+* **VwGH Ra 2021/17/0092 (15. 9. 2021, Entscheidungstext):** „Die Frist für die Strafbarkeitsverjährung
+  endete somit - aufgrund des Fristablaufes am Sonntag, dem 11. April 2021, - am Montag, dem 12. April 2021
+  (vgl. zur Berechnung der Fristen VwSlg. 12.570 A/1987; vgl. zur Anwendbarkeit des § 33 Abs. 2 AVG auf die
+  Verjährungsfristen des § 31 VStG VwSlg. 9758 A/1979 […])“ (ECLI:AT:VWGH:2021:RA2021170092.L00); ebenso
+  VwGH Ro 2022/02/0026 (8. 5. 2025: Fristablauf am Sonntag, Fristende am Montag).
+* **VwGH 2007/02/0271 (30. 11. 2007, Entscheidungstext, Frist des Abs 1, damals sechs Monate):** Die erste
+  Verfolgungshandlung „hätte im Hinblick auf den Tattag 29. Juli 2004 somit spätestens am 31. Jänner 2005
+  erfolgen müssen, weil der 29. Jänner 2005 ein Samstag war (vgl. § 32 Abs. 2 iVm 33 Abs. 2 AVG).“
+* **VwGH 94/17/0162 (22. 2. 1999, Entscheidungstext, Verfolgungsverjährung):** „Nach § 32 AVG hätte demnach
+  die Frist am 28. August 1993 geendet. Der 28. August 1993 war jedoch ein Samstag, sodaß gemäß § 33 Abs. 2
+  AVG die Frist an diesem Tag nicht endete, sondern erst am folgenden Montag, dem 30. August 1993.“
+  Dass dies auch bei einem Fristende an einem Feiertag, Karfreitag oder 24. Dezember gilt, folgt aus dem
+  Wortlaut des § 33 Abs 2 AVG (Anwendung, keine eigene Aussage der Erkenntnisse).
 * **VwGH Ro 2022/02/0026 (Stammrechtssatz Ra 2016/02/0150):** „Gemäß § 31 Abs. 2 VStG […] tritt
   Strafbarkeitsverjährung ein, wenn das Straferkenntnis bzw. das dieses bestätigende Erkenntnis des VwG
   erst nach Ablauf von drei Jahren, gerechnet ab dem in Abs. 1 genannten Zeitpunkt (Tatzeit), erlassen
@@ -69,9 +88,11 @@ Anwendung des § 33 Abs 2 AVG auf die Verjährungsfrist gefunden; die Frage blei
   Ausgang „Verfolgungsverjährung“ hängt von den eingerechneten Tagen nicht ab (die Jahresfrist hat keinen
   solchen Parameter).
 * **Wochenende am Fristende (`fristende_samstag`):** Das eine Jahr ab dem Freitag 4. Dezember 2026 endet
-  rechnerisch am Samstag 4. Dezember 2027. Ob § 33 Abs 2 AVG die Frist auf Montag verschiebt, ist **nicht
-  geprüft**; das Modell rechnet beide Wege (Parameter `kalender`, `none` heißt ohne Verschiebung). Mit
-  Verschiebung ist das Ende nie früher (`verschiebung_nie_frueher`).
+  rechnerisch am Samstag 4. Dezember 2027. **§ 33 Abs 2 AVG verschiebt die Frist auf Montag**, den
+  6. Dezember 2027 (VwGH 2007/02/0271, 94/17/0162 zur Verfolgungsverjährung; Ra 2017/17/0456, Ra 2021/17/0092
+  zur Strafbarkeitsverjährung); die Verfolgungshandlung am Montag ist also rechtzeitig (`fristende_samstag`).
+  Die Rechnung ohne Verschiebung (`kalender = none`) bleibt als Vergleich im Modell; mit Verschiebung ist das
+  Ende nie früher (`verschiebung_nie_frueher`). Maßgeblich ist `some kalender`.
 * **Die Anonymverfügung ist keine Verfolgungshandlung (`anonymverfuegung_unterbricht_nicht`),** die
   Strafverfügung, Ladung und Vernehmung schon. Die Organstrafverfügung (§ 50 VStG) kennt das Modell nicht
   (kein Konstruktor von `Amtshandlung`).
@@ -130,9 +151,9 @@ def istVerfolgungshandlung (a : Amtshandlung) (gegenBestimmtenBeschuldigten : Bo
     | .anonymverfuegung => false
     | _ => true
 
-/-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr. `kalender = none`: ohne Verschiebung nach
-    § 33 Abs 2 AVG (rein § 32 Abs 2 AVG); `some k`: mit Verschiebung. Welche Rechnung gilt, ist im Modell
-    offen. -/
+/-- § 31 Abs 1 VStG: Letzter Tag der Frist von einem Jahr. `some k`: mit Verschiebung nach § 33 Abs 2 AVG,
+    wenn das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt (so rechnet der
+    VwGH, siehe Dateikopf); `kalender = none`: ohne Verschiebung (rein § 32 Abs 2 AVG), nur noch Vergleichswert. -/
 def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
   match kalender with
   | none => (plusJahre t.beginn 1).toTag
@@ -223,9 +244,9 @@ theorem verschiebung_nie_frueher (k : Kalender) (t : Tat) :
   simp only [verfolgungsfristEnde]
   exact verschiebe_nie_frueher k maxVerschiebung _
 
-/-- Befund: Das Jahr ab dem Freitag 4. Dezember 2026 endet am Samstag 4. Dezember 2027; mit Verschiebung
-    nach § 33 Abs 2 AVG am Montag 6. Dezember 2027. Eine Verfolgungshandlung am Montag 6. Dezember 2027
-    wäre also nur mit Verschiebung rechtzeitig. -/
+/-- Befund: Das Jahr ab dem Freitag 4. Dezember 2026 endet am Samstag 4. Dezember 2027; nach § 33 Abs 2 AVG
+    (so der VwGH, siehe Dateikopf) am Montag 6. Dezember 2027. Eine Verfolgungshandlung am Montag
+    6. Dezember 2027 ist also rechtzeitig; ohne die Verschiebung (reine Vergleichsrechnung) wäre sie es nicht. -/
 theorem fristende_samstag :
     wtNr (verfolgungsfristEnde none tat20261204) = 5 ∧
     verfolgungsfristEnde none tat20261204 = tagNr 2027 12 4 ∧

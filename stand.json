@@ -7676,6 +7676,17 @@
       ]
     },
     {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40211388",
+      "dateien": [
+        "AustrianLawLean/ZustG/Zustellung.lean"
+      ],
+      "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)"
+    },
+    {
       "kurz": "VwGVG",
       "gesetzesnummer": "20008255",
       "art": "§",
@@ -7970,11 +7981,26 @@
       "notiz": "Abs 3 zitiert"
     },
     {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "824",
+      "dokumentnummer": "NOR40279637",
+      "dateien": [
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Abs 2a zitiert"
+    },
+    {
       "kurz": "APG",
       "gesetzesnummer": "20003831",
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40269794",
+      "historisch": [
+        "NOR40264435"
+      ],
+      "notiz": "Fassung vom 31.12.2025 (NOR40264435) für die Fortgeltung nach § 38 Abs 3 und 4 APG zitiert.",
       "dateien": [
         "AustrianLawLean/APG/Pension.lean"
       ]

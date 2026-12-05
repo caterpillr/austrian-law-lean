@@ -5,7 +5,7 @@ import AustrianLawLean.BPGG.Pflegegeld
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. ASVG § 4 (`NOR40242654`), § 5
 (`NOR40264322`), § 7 (`NOR40276428`), § 18b (`NOR40250330`), § 19a (`NOR40088140`), § 810
-(`NOR40269758`); Verordnung
+(`NOR40269758`), § 824 (`NOR40279637`); Verordnung
 „Aufwertung und Anpassung nach dem ASVG, GSVG, BSVG, B-KUVG sowie dem Bundespflegegeldgesetz für das
 Kalenderjahr 2026“ (BGBl. II Nr. 263/2025), Art. 1 § 1 (`NOR40272988`).
 
@@ -42,6 +42,9 @@ Zitate:
   im Lauf des betreffenden Kalendermonates begonnen oder geendet hat oder unterbrochen wurde;“
 * **§ 810 Abs 3 ASVG (Schlussbestimmung zu BGBl. I Nr. 25/2025):** „Der Betrag nach § 5 Abs. 2 erster Satz
   ist abweichend von § 5 Abs. 2 zweiter Satz für das Kalenderjahr 2026 nicht zu vervielfachen.“
+* **§ 824 Abs 2a ASVG (Schlussbestimmung zu BGBl. I Nr. 62/2026, Budgetbegleitgesetz 2027-2028):** „Der
+  Betrag nach § 5 Abs. 2 erster Satz ist abweichend von § 5 Abs. 2 zweiter Satz für das Kalenderjahr 2027
+  nicht zu vervielfachen.“
 * **§ 7 Z 3 lit a ASVG:** „Nur in den nachstehend angeführten Versicherungen sind von den im § 4
   genannten Personen auf Grund dieses Bundesgesetzes versichert (teilversichert): […] 3. in der
   Unfallversicherung hinsichtlich der nachstehend bezeichneten Tätigkeiten (Beschäftigungsverhältnisse):
@@ -94,7 +97,8 @@ beitragspflichtigen Entgelts nach § 49 ASVG.“ (Modell: das Entgelt ist ein Ei
   Nr. 263/2025) § 5 Abs 2 nicht anführt. Die Annahme, der Betrag 2026 sei der unveränderte Betrag
   von 2025 (551,10 Euro), ist die Lesart dieses Wortlauts („nicht zu vervielfachen“); einen
   ausdrücklich genannten Betrag 2026 gibt es nicht. Das Modell weist den aufgewerteten Betrag nur
-  als Vergleich aus. Für 2027 gilt Entsprechendes nach § 824 Abs 2a ASVG (nicht modelliert).
+  als Vergleich aus. Für 2027 gilt Entsprechendes nach § 824 Abs 2a ASVG (`grenze2027_wert`): Der Betrag
+  bleibt auch 2027 bei 551,10 Euro; einen ausdrücklich genannten Betrag 2027 gibt es ebenfalls nicht.
 * **Genau an der Grenze geringfügig, einen Cent darüber vollversichert (`grenze_genau`):** „kein höheres
   Entgelt als“ heißt `≤`. Wer mit 500 Euro im Monat bei einem Dienstgeber beschäftigt ist, ist
   geringfügig beschäftigt: nur unfallversichert, nicht kranken- und pensionsversichert
@@ -124,8 +128,7 @@ Parameter.
   die Frage, wer den Beitrag nach § 18b zahlt.
 * Die Ausschlussgründe des § 123 Abs 9 und 10 ASVG bei § 19a, die Selbstversicherung nach § 18a
   (behindertes Kind), die Weiterversicherung nach § 17.
-* Der Geringfügigkeitsbetrag 2027 (§ 824 Abs 2a ASVG: für 2027 ebenfalls nicht zu vervielfachen;
-  nicht zitiert).
+* Die Grenze ab 2028: § 5 Abs 2 Satz 2 gilt dann wieder; die Aufwertung 2028 steht noch nicht fest.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -155,6 +158,15 @@ def grenze2026Aufgewertet : Nat := aufgewertet geringfuegigkeitsgrenze2025 aufwe
 
 /-- Die Grenze 2026 im Modell (551,10 Euro) und der Vergleichswert bei Aufwertung (591,33 Euro). -/
 theorem grenze2026_wert : grenze2026 = 55110 ∧ grenze2026Aufgewertet = 59133 := by
+  decide
+
+/-- Die Geringfügigkeitsgrenze 2027 in Cent: unverändert 551,10 Euro, weil der Betrag nach § 5 Abs 2
+    erster Satz nach § 824 Abs 2a ASVG für 2027 „nicht zu vervielfachen“ ist (Gleichsetzung mit dem
+    Betrag 2026, siehe Dateikopf). -/
+def grenze2027 : Nat := grenze2026
+
+/-- Die Grenze 2027 gleicht der Grenze 2026 und 2025: 551,10 Euro (§ 810 Abs 3 und § 824 Abs 2a ASVG). -/
+theorem grenze2027_wert : grenze2027 = 55110 ∧ grenze2027 = grenze2026 := by
   decide
 
 /-- Wie die Person beschäftigt ist (Eingabe des Aufrufers nach § 4 Abs 1, 2 und 4). -/

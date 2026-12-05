@@ -3,7 +3,8 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 /-!
 # Alterspension: Regelpension, Korridorpension, Schwerarbeitspension (§ 4, § 16 Abs 6 APG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. APG § 4 (`NOR40269794`), § 16
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. APG § 4 (`NOR40269794`; Fassung vom 31. Dezember 2025
+`NOR40264435`), § 16
 (`NOR40274909`), § 38 (`NOR40269795`); ASVG § 253 (`NOR40043193`).
 
 Zitate:
@@ -55,6 +56,24 @@ Zitate:
   1. Oktober 1965 bis 31. Dezember 1965 496 Versicherungsmonate 1. Jänner 1966 bis 31. März 1966 498
   Versicherungsmonate 1. April 1966 bis 30. Juni 1966 500 Versicherungsmonate 1. Juli 1966 bis
   30. September 1966 502 Versicherungsmonate“
+* **§ 38 Abs 3 APG:** „Für Arbeitnehmerinnen und Arbeitnehmer, die eine Altersteilzeitvereinbarung im Sinne
+  des § 27 AlVG, BGBl. Nr. 609/1977, in der Fassung des Bundesgesetzes BGBl. I Nr. 189/2023 oder einer
+  früheren Fassung abgeschlossen haben, die vor dem 16. Juni 2025 wirksam geworden ist, gilt § 4 Abs. 2 in
+  der am 31. Dezember 2025 in Kraft stehenden Fassung weiter. Dies gilt auch dann, wenn die Arbeitgeberin
+  bzw. der Arbeitgeber nur deshalb kein Altersteilzeitgeld nach § 27 AlVG erhalten hat, weil das der
+  verringerten Arbeitszeit entsprechende Entgelt die Höchstbeitragsgrundlage überschritten hat.“
+* **§ 38 Abs 4 APG:** „Für Arbeitnehmerinnen und Arbeitnehmer, die zum 16. Juni 2025 bereits
+  Überbrückungsgeld nach § 13l Bauarbeiter-Urlaubs- und Abfertigungsgesetz (BUAG), BGBl. Nr. 414/1972,
+  beziehen und für Arbeitnehmerinnen und Arbeitnehmer, deren Gewährung von Überbrückungsgeld bereits vor
+  dem 16. Juni 2025 durch die Urlaubs- und Abfertigungskasse gemäß § 13n Abs. 2 BUAG zuerkannt wurde, gilt
+  § 4 Abs. 2 in der am 31. Dezember 2025 in Kraft stehenden Fassung weiter.“
+* **§ 4 Abs 2 APG in der Fassung vom 31. Dezember 2025:** „Abweichend von Abs. 1 kann die Alterspension
+  bereits nach Vollendung des 62. Lebensjahres beansprucht werden (Korridorpension), wenn die versicherte
+  Person 1. mindestens 480 für die Leistung zu berücksichtigende Versicherungsmonate nach diesem oder
+  einem anderen Bundesgesetz erworben hat und 2. am Stichtag (§ 223 Abs. 2 ASVG) weder einer
+  Pflichtversicherung in der Pensionsversicherung auf Grund einer Erwerbstätigkeit unterliegt noch ein
+  Erwerbseinkommen bezieht, welches das nach § 5 Abs. 2 ASVG jeweils in Betracht kommende
+  Monatseinkommen übersteigt.“
 * **§ 253 Abs 1 ASVG:** „Anspruch auf Alterspension hat der Versicherte nach Vollendung des 65.
   Lebensjahres (Regelpensionsalter), die Versicherte nach Vollendung des 60. Lebensjahres
   (Regelpensionsalter), wenn die Wartezeit (§ 236) erfüllt ist.“
@@ -98,6 +117,11 @@ Rechtssatz, die Aussage selbst ist zu § 130 GSVG getroffen).
   Anspruch vor Vollendung des 62. (Korridor, ab Geburt 1. April 1965 des 63.) bzw. 60. Lebensjahres, und wer am Stichtag erwerbstätig
   pflichtversichert ist, hat keinen Anspruch auf Korridor- oder Schwerarbeitspension
   (`korridor_braucht_erwerbsende`); die Mindestzeiten zeigt das Beispiel am Ende.
+* **Altes Korridorrecht (`altes_recht_nie_strenger`, `korridor_altes_recht_beispiele`):** Bei einem Stichtag bis
+  31. Dezember 2025 (§ 38 Abs 2), bei einer vor dem 16. Juni 2025 wirksam gewordenen Altersteilzeitvereinbarung
+  (Abs 3) und bei Überbrückungsgeld nach BUAG (Abs 4) gilt § 4 Abs 2 in der Fassung vom 31. Dezember 2025
+  weiter: Korridorpension mit 62 Jahren und 480 Versicherungsmonaten, auch für nach März 1965 Geborene. Das
+  alte Recht ist nie strenger als die Tabelle: Wer nach der Tabelle Anspruch hat, hat ihn auch dann.
 * **Der Korridor lohnt nur bei Regelpensionsalter über 63 (`korridor_nur_vorteil_fuer_hohes_regelalter`):**
   Wer ein Regelpensionsalter von höchstens 63 Jahren hat (Frauen, die bis zum 31. Dezember 1966 geboren
   sind), kommt mit der Korridorpension nie früher in Pension als mit der Regelpension. Frauen ab Jahrgang
@@ -114,16 +138,18 @@ nennt nur Z 1 und 2). (3) Geburten von Frauen vor 1964 haben nach § 253 Abs 1 A
 ab 1. 1. 2026); § 38 Abs 2 APG regelt für Geburtsjahrgänge bis 1966 ein stufenweises Übergangsrecht
 (Quartale, je zwei Monate), das das Modell abbildet (`korridoralter`, `korridorMonate`).** Die Tabelle
 gilt nach Abs 2 nur für Stichtage nach dem 31. Dezember 2025 (für frühere Stichtage galten 62 Jahre und
-480 Monate, so wie die Tabelle für vor 1964 Geborene; das Modell trennt nicht nach dem Stichtag). Die
-Fortgeltung des alten Rechts für Altersteilzeit (§ 38 Abs 3) und Überbrückungsgeld nach BUAG (§ 38 Abs 4)
-ist nicht modelliert. (5) Das Erwerbseinkommen am Stichtag ist
+480 Monate, so wie die Tabelle für vor 1964 Geborene). Das Modell nimmt als Stichtag den Monat des
+Anspruchs (`altesKorridorrecht`); die Fortgeltung des alten Rechts nach § 38 Abs 3 und 4 APG ist über zwei
+Eingaben der `Stichtagslage` abgebildet, ob die Altersteilzeitvereinbarung vor dem 16. Juni 2025 wirksam
+geworden ist und ob Überbrückungsgeld nach BUAG zum 16. Juni 2025 bezogen oder vor diesem Tag zuerkannt wurde.
+Ob diese Voraussetzungen vorliegen (etwa Altersteilzeit im Sinn des § 27 AlVG), prüft der Aufrufer. (5) Das Erwerbseinkommen am Stichtag ist
 ein Monatsbetrag in Cent; die Grenze ist ein Parameter (§ 5 Abs 2 ASVG, im Modell 2026 aus
 `ASVG.Pflichtversicherung.grenze2026`).
 
 ## Nicht modelliert
 
-* Die Fortgeltung des bis 31. Dezember 2025 geltenden § 4 Abs 2 bei Altersteilzeitvereinbarung
-  (§ 38 Abs 3 APG) und bei Überbrückungsgeld nach BUAG (§ 38 Abs 4 APG).
+* Die Voraussetzungen des § 38 Abs 3 und 4 APG im Einzelnen (Altersteilzeit nach § 27 AlVG, Überbrückungsgeld
+  nach §§ 13l, 13n BUAG): Sie sind Eingaben.
 * Stichtag (§ 223 Abs 2 ASVG), Antragstellung, Wartezeiten nach § 236 ASVG und die Günstigkeitsregel
   des § 16 Abs 3 APG (ASVG-Voraussetzungen, wenn günstiger; für nach 1954 Geborene mit Versicherungsmonat
   vor 2005), die Übergangsregeln für Geborene vor 1955 (§ 16 Abs 4, 4a, 5).
@@ -194,11 +220,12 @@ def korridorMonate (b : Geburt) : Nat :=
   if b.jahr < 1964 then 480 else min 504 (480 + 2 + 2 * quartaleSeit1964 b)
 
 /-- Das Mindestalter in Monaten für die Pensionsart (§ 4 Abs 1 bis 3 APG): Regelpensionsalter,
-    Korridorpensionsalter nach § 38 Abs 2 APG (62 bis 63 Jahre), 60 Jahre (Schwerarbeit). -/
-def mindestalter (a : Pensionsart) (g : Geschlecht) (b : Geburt) : Nat :=
+    Korridorpensionsalter nach § 38 Abs 2 APG (62 bis 63 Jahre; bei altem Recht `alt` 62 Jahre), 60 Jahre
+    (Schwerarbeit). -/
+def mindestalter (a : Pensionsart) (g : Geschlecht) (b : Geburt) (alt : Bool := false) : Nat :=
   match a with
   | .regel => regelalter g b
-  | .korridor => korridoralter b
+  | .korridor => if alt then 62 * 12 else korridoralter b
   | .schwerarbeit => 60 * 12
 
 /-- Versicherungszeiten der Person (Eingabe, in Monaten). -/
@@ -217,16 +244,30 @@ structure Stichtagslage where
   erwerbstaetigPflichtversichert : Bool := false
   /-- Monatliches Erwerbseinkommen in Cent. -/
   erwerbseinkommen : Nat := 0
+  /-- § 38 Abs 3 APG: Altersteilzeitvereinbarung (§ 27 AlVG), die vor dem 16. Juni 2025 wirksam geworden
+      ist. -/
+  altersteilzeitVor2025 : Bool := false
+  /-- § 38 Abs 4 APG: Überbrückungsgeld nach § 13l BUAG zum 16. Juni 2025 bezogen oder vor diesem Tag
+      zuerkannt (§ 13n Abs 2 BUAG). -/
+  buagUebergangVor2025 : Bool := false
   deriving DecidableEq, Repr
+
+/-- Gilt für die Korridorpension das bis 31. Dezember 2025 geltende Recht (62 Jahre, 480 Versicherungsmonate)?
+    Ja, wenn der Stichtag (im Modell der Monat des Anspruchs) nicht nach dem 31. Dezember 2025 liegt
+    (§ 38 Abs 2 APG), bei einer Altersteilzeitvereinbarung nach § 38 Abs 3 APG oder bei Überbrückungsgeld
+    nach BUAG nach § 38 Abs 4 APG. -/
+def altesKorridorrecht (l : Stichtagslage) (stichtag : Nat) : Bool :=
+  decide (stichtag < datum 2026 1) || l.altersteilzeitVor2025 || l.buagUebergangVor2025
 
 /-- Die Voraussetzungen der Pensionsart bis auf das Alter: Mindestversicherungszeit (Abs 1),
     Versicherungsmonate nach § 38 Abs 2 Z 2 APG (480 bis 504, `korridorMonate`) und Ausscheiden aus der Erwerbstätigkeit (Abs 2), 540 Versicherungsmonate mit
     120 Schwerarbeitsmonaten und Ausscheiden (Abs 3). `grenze` ist das nach § 5 Abs 2 ASVG in Betracht
     kommende Monatseinkommen in Cent. -/
-def zeitenErfuellt (a : Pensionsart) (b : Geburt) (grenze : Nat) (z : Zeiten) (l : Stichtagslage) : Bool :=
+def zeitenErfuellt (a : Pensionsart) (b : Geburt) (grenze : Nat) (z : Zeiten) (l : Stichtagslage)
+    (alt : Bool := false) : Bool :=
   match a with
   | .regel => decide (180 ≤ z.versicherungsmonate) && decide (84 ≤ z.erwerbsmonate)
-  | .korridor => decide (korridorMonate b ≤ z.versicherungsmonate) && !l.erwerbstaetigPflichtversichert &&
+  | .korridor => decide ((if alt then 480 else korridorMonate b) ≤ z.versicherungsmonate) && !l.erwerbstaetigPflichtversichert &&
       decide (l.erwerbseinkommen ≤ grenze)
   | .schwerarbeit => decide (540 ≤ z.versicherungsmonate) && decide (120 ≤ z.schwerarbeitsmonate) &&
       !l.erwerbstaetigPflichtversichert && decide (l.erwerbseinkommen ≤ grenze)
@@ -235,7 +276,8 @@ def zeitenErfuellt (a : Pensionsart) (b : Geburt) (grenze : Nat) (z : Zeiten) (l
     erreicht und die übrigen Voraussetzungen sind erfüllt. -/
 def anspruch (a : Pensionsart) (g : Geschlecht) (b : Geburt) (grenze : Nat) (z : Zeiten)
     (l : Stichtagslage) (stichtag : Nat) : Bool :=
-  decide (b.idx + mindestalter a g b ≤ stichtag) && zeitenErfuellt a b grenze z l
+  decide (b.idx + mindestalter a g b (altesKorridorrecht l stichtag) ≤ stichtag) &&
+    zeitenErfuellt a b grenze z l (altesKorridorrecht l stichtag)
 
 /-- Der früheste Monat, in dem das Alter für die Pensionsart erreicht ist. -/
 def fruehesterMonat (a : Pensionsart) (g : Geschlecht) (b : Geburt) : Nat :=
@@ -271,7 +313,7 @@ theorem korridor_nie_vor_62 (g : Geschlecht) (b : Geburt) (grenze : Nat) (z : Ze
     b.idx + 62 * 12 ≤ st := by
   simp only [anspruch, mindestalter, korridoralter, Bool.and_eq_true] at h
   have := of_decide_eq_true h.1
-  split at this <;> omega
+  split at this <;> (try split at this) <;> omega
 
 /-- Befund (§ 38 Abs 2 APG): Das Korridorpensionsalter liegt nie unter 62 und nie über 63 Jahren und
     steigt mit dem Geburtstag nie; die nötigen Versicherungsmonate liegen nie unter 480 und nie über 504. -/
@@ -309,6 +351,46 @@ theorem korridor_tabelle :
     korridorMonate ⟨1966, 9⟩ = 502 ∧ korridorMonate ⟨1966, 10⟩ = 504 := by
   decide
 
+/-- Befund (§ 38 Abs 3 und 4 APG): Das alte Recht ist nie strenger als die Tabelle des § 38 Abs 2. Wer die
+    Korridorpension nach der Tabelle bekommt, bekommt sie auch bei einer Altersteilzeitvereinbarung
+    nach § 38 Abs 3 (bzw. bei Überbrückungsgeld nach Abs 4), denn 62 Jahre und 480 Monate sind nie mehr als
+    die Werte der Tabelle. -/
+theorem altes_recht_nie_strenger (g : Geschlecht) (b : Geburt) (grenze : Nat) (z : Zeiten)
+    (l : Stichtagslage) (st : Nat) (h : anspruch .korridor g b grenze z l st = true) :
+    anspruch .korridor g b grenze z { l with altersteilzeitVor2025 := true } st = true := by
+  have hk := korridoralter_nie_unter_62 b
+  have h' : altesKorridorrecht { l with altersteilzeitVor2025 := true } st = true := by
+    simp [altesKorridorrecht]
+  simp only [anspruch, zeitenErfuellt, mindestalter, h', ite_true, Bool.and_eq_true, decide_eq_true_eq,
+    Bool.not_eq_true'] at ⊢
+  simp only [anspruch, zeitenErfuellt, mindestalter, Bool.and_eq_true, decide_eq_true_eq,
+    Bool.not_eq_true'] at h
+  obtain ⟨h1, ⟨h2, h3⟩, h4⟩ := h
+  have hX : 62 * 12 ≤ (if altesKorridorrecht l st = true then 62 * 12 else korridoralter b) := by
+    split <;> omega
+  have hY : 480 ≤ (if altesKorridorrecht l st = true then 480 else korridorMonate b) := by
+    split <;> omega
+  have h1' := of_decide_eq_true h1
+  exact ⟨by omega, ⟨by omega, h3⟩, h4⟩
+
+/-- Beispiele (Nicht-Leerheit, § 38 Abs 2 bis 4 APG): Ein im Oktober 1966 geborener Mann (Tabelle: 63 Jahre und
+    504 Monate) hat mit 62 Jahren (Oktober 2028) und 480 Versicherungsmonaten Anspruch auf Korridorpension
+    bei einer Altersteilzeitvereinbarung (Abs 3) oder bei Überbrückungsgeld nach BUAG (Abs 4), sonst nicht.
+    Ein im Dezember 1963 geborener Mann hat im Dezember 2025 (Stichtag vor 2026, altes Recht) mit 62 Jahren
+    Anspruch; ein im April 1965 geborener ohne Sonderfall mit 480 Monaten im Dezember 2027 (62 Jahre und
+    8 Monate) nicht. -/
+theorem korridor_altes_recht_beispiele :
+    anspruch .korridor .maennlich ⟨1966, 10⟩ 55110 ⟨480, 480, 0⟩ { altersteilzeitVor2025 := true }
+      (datum 2028 10) = true ∧
+    anspruch .korridor .maennlich ⟨1966, 10⟩ 55110 ⟨480, 480, 0⟩ { buagUebergangVor2025 := true }
+      (datum 2028 10) = true ∧
+    anspruch .korridor .maennlich ⟨1966, 10⟩ 55110 ⟨480, 480, 0⟩ {} (datum 2028 10) = false ∧
+    anspruch .korridor .maennlich ⟨1966, 10⟩ 55110 ⟨480, 480, 0⟩ { altersteilzeitVor2025 := true }
+      (datum 2028 9) = false ∧
+    anspruch .korridor .maennlich ⟨1963, 12⟩ 55110 ⟨480, 480, 0⟩ {} (datum 2025 12) = true ∧
+    anspruch .korridor .maennlich ⟨1965, 4⟩ 55110 ⟨480, 480, 0⟩ {} (datum 2027 12) = false := by
+  decide
+
 theorem schwerarbeit_nie_vor_60 (g : Geschlecht) (b : Geburt) (grenze : Nat) (z : Zeiten)
     (l : Stichtagslage) (st : Nat) (h : anspruch .schwerarbeit g b grenze z l st = true) :
     b.idx + 60 * 12 ≤ st := by
@@ -328,7 +410,7 @@ theorem korridor_braucht_erwerbsende (g : Geschlecht) (b : Geburt) (grenze : Nat
 theorem korridor_nur_vorteil_fuer_hohes_regelalter (g : Geschlecht) (b : Geburt)
     (h : regelalter g b ≤ korridoralter b) :
     fruehesterMonat .regel g b ≤ fruehesterMonat .korridor g b := by
-  simp only [fruehesterMonat, mindestalter]
+  simp only [fruehesterMonat, mindestalter, Bool.false_eq_true, ite_false]
   omega
 
 /-- Befund (Frage „Wann kann ich in Pension gehen, wenn ich 1965 geboren bin?“): Im Modell erreicht

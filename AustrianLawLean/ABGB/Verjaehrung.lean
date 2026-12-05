@@ -299,9 +299,11 @@ def vereinbarung (gesetzlich vereinbart : Nat) (verzichtImVoraus : Bool) : Verei
 /-! ## Sätze -/
 
 /-- Befund (§ 1489 mit `ABGB.Schadenersatz`): Die Fristen des Schadenersatzmoduls sind 12 mal die Jahre von
-    `Frist.schadenersatz` (bei Kenntnis) und `Frist.dreissig` (ohne Kenntnis). -/
+    `Frist.schadenersatz` (bei Kenntnis, höchstens aber die 30 Jahre ab dem Ereignis) und `Frist.dreissig`
+    (ohne Kenntnis). -/
 theorem schadenersatz_klagefrist_ist_frist (s k : Nat) :
-    ABGB.Schadenersatz.klagefrist ⟨s, some k, false⟩ = k + 12 * Frist.schadenersatz.jahre ∧
+    ABGB.Schadenersatz.klagefrist ⟨s, some k, false⟩ =
+      min (k + 12 * Frist.schadenersatz.jahre) (s + 12 * Frist.dreissig.jahre) ∧
     ABGB.Schadenersatz.klagefrist ⟨s, none, false⟩ = s + 12 * Frist.dreissig.jahre ∧
     ABGB.Schadenersatz.klagefrist ⟨s, some k, true⟩ = s + 12 * Frist.dreissig.jahre := by
   simp [ABGB.Schadenersatz.klagefrist, Frist.jahre]

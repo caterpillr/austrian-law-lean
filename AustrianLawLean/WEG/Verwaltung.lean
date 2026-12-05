@@ -43,13 +43,23 @@ Zitate:
   Gebäudes – zur Bildung einer angemessenen Rücklage nicht erforderlich ist oder wenn im Fall einer
   Reihen- oder Einzelhausanlage die Wohnungseigentümer die Erhaltungspflicht nach § 28 Abs. 1 Z 1 vertraglich
   übernommen haben.“
-* **§ 31 Abs 5 Satz 1 und 2 WEG 2002:** „Ab dem 1. Jänner 2024 vermindert oder erhöht sich der in Abs. 1
+* **§ 31 Abs 5 Satz 1 bis 4 WEG 2002:** „Ab dem 1. Jänner 2024 vermindert oder erhöht sich der in Abs. 1
   angeführte Betrag von 0,90 Euro jedes zweite Jahr in dem Maß, das sich aus der Veränderung des von der
   Bundesanstalt Statistik Österreich verlautbarten Indexwerts des Verbraucherpreisindex 2020 für den Monat
   Juni des jeweiligen Vorjahrs gegenüber dem Indexwert 102,6 (Indexwert für den Monat Juni 2021) ergibt.
   Bei der Berechnung des neuen Betrags sind Beträge, die einen halben Cent nicht übersteigen, auf den
   nächstniedrigeren ganzen Cent abzurunden und Beträge, die einen halben Cent übersteigen, auf den
-  nächsthöheren ganzen Cent aufzurunden.“
+  nächsthöheren ganzen Cent aufzurunden. Der neue Betrag gilt jeweils ab dem 1. Jänner des betreffenden
+  Jahres. Die Wirtschaftskammer Österreich hat den neuen Betrag bis spätestens Ende November des jeweiligen
+  Vorjahrs auf der Homepage des Fachverbandes der Immobilien- und Vermögenstreuhänder zu veröffentlichen.“
+* **Der Betrag 2026 und 2027 (außerhalb des RIS):** Statistik Austria, Pressemitteilung vom 17. Juli 2025
+  („Inflation im Juni 2025 bei 3,3 %“): „Im Juni 2025 lag der Verbraucherpreisindex laut Statistik Austria bei
+  128,1 Punkten“ (VPI 2020). Veröffentlichung des Fachverbandes der Immobilien- und Vermögenstreuhänder der
+  Wirtschaftskammer Österreich nach § 31 Abs 5 Satz 4 WEG, Wien, 10. September 2025 (wko.at, Seite
+  „Mindestrücklage Wohnungseigentumsgesetz“): „Auf Basis des Indexwerts 102,6 (VPI 2020) für den Monat Juni
+  2021 und dem Wert für den Monat Juni 2025 mit dem Indexwert 128,1 (VPI 2020) ergibt die Berechnung eine
+  Veränderung des Ausgangswertes von € 0,90 auf € 1,12368421. Die Mindestrücklage beträgt ab 1. Jänner 2026
+  € 1,12.“
 * **§ 32 Abs 1 WEG 2002:** „Die Aufwendungen für die Liegenschaft einschließlich der Beiträge zur
   Rücklage sind von den Wohnungseigentümern nach dem Verhältnis ihrer Miteigentumsanteile bei Ende der
   Abrechnungsperiode zu tragen. Besteht aber ein vor Wohnungseigentumsbegründung über ein
@@ -117,9 +127,11 @@ Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmu
   im Gesetz genannten Ausnahmen zulässig. Ob ein Beitrag über dem Mindestbetrag „angemessen“ ist, sagt das
   Modell nicht. Jeder Überstimmte kann nach § 30 Abs 1 Z 2 das Gericht anrufen.
 * **Index (`indexierter_satz_monoton`, `satz_bei_basisindex`):** Der Mindestsatz steigt mit dem Index und
-  bleibt bei dem Basisindex 102,6 bei 90 Cent. Für 2026 und 2027 beträgt er nach der Verlautbarung der
-  Wirtschaftskammer (§ 31 Abs 5 Satz 4; nicht im RIS, nicht aus dem Index nachgerechnet) 1,12 Euro, also
-  112 Cent; Beispiele und Fragen rechnen für diese Jahre mit `satzCent = 112`.
+  bleibt bei dem Basisindex 102,6 bei 90 Cent. Für 2026 und 2027 beträgt er 1,12 Euro, also 112 Cent
+  (`satz_2026_2027`): Nach § 31 Abs 5 Satz 4 veröffentlicht die Wirtschaftskammer den neuen Betrag (nicht im
+  RIS); die Veröffentlichung vom 10. September 2025 nennt 1,12 Euro, und die Rechnung aus dem VPI-2020-Wert
+  Juni 2025 (128,1, Statistik Austria) ergibt 1,1237 Euro, gerundet 1,12. Beispiele und Fragen rechnen für
+  diese Jahre mit `satzCent = 112`.
 * **Die Verwalterpflichten (`verstoesse_beispiele`):** Jede der Pflichten ist ein eigener Verstoß;
   einen Ausnahmefall gibt es nur für den Energieausweis („soweit nichts anderes vereinbart“).
 * **Weisungen der Mehrheit (`weisung_bindet`):** Der Verwalter folgt der Mehrheit, nicht der Gesetzwidrigkeit.
@@ -130,8 +142,7 @@ Abgefragt: `ris.py judikatur "WEG §32"` und `"WEG §31"` (Justiz); Kernbestimmu
   die Abrechnung (§ 20 Abs 3, § 34), Auskunftspflichten (Abs 7, 8), die Bestellung und Auflösung des
   Verwaltungsvertrags (§§ 19, 21, 22), die vorläufige Verwaltung (§ 23).
 * Die Angemessenheit der Rücklage, die Anlage und Herausgabe der Rücklage (§ 31 Abs 2, 3), gesonderte
-  Rücklagen (Abs 4), der tatsächlich geltende Betrag nach der Indexierung (Parameter, den der Fachverband
-  der Immobilien- und Vermögenstreuhänder veröffentlicht, nicht im RIS), die Abwägung der Ausnahmen des
+  Rücklagen (Abs 4), der Betrag ab 2028 (Index Juni 2027, noch nicht veröffentlicht), die Abwägung der Ausnahmen des
   § 31 Abs 1 Satz 3 (Parameter `ausnahme`).
 * Vom Aufteilungsschlüssel: die Kostenanteile bei Gemeinschaftsanlagen (§ 32 Abs 5 und 6: Gericht nach
   billigem Ermessen, objektive Nutzungsmöglichkeit), Wirksamkeit erst ab der nächsten Abrechnungsperiode
@@ -253,6 +264,10 @@ def indexierterSatz (indexZehntel : Nat) : Nat :=
 
 /-- Beim Basisindex 102,6 bleibt es bei 90 Cent. -/
 theorem satz_bei_basisindex : indexierterSatz 1026 = 90 := by decide
+
+/-- Der Mindestsatz 2026 und 2027: VPI 2020 für Juni 2025 gleich 128,1 (Zehntel: 1281) ergibt nach § 31 Abs 5
+    Satz 1 und 2 WEG 112 Cent, also 1,12 Euro je Quadratmeter und Monat. -/
+theorem satz_2026_2027 : indexierterSatz 1281 = 112 := by decide
 
 /-- Ein höherer Index ergibt nie einen niedrigeren Satz. -/
 theorem indexierter_satz_monoton (a b : Nat) (h : a ≤ b) : indexierterSatz a ≤ indexierterSatz b := by
