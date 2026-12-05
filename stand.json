@@ -14844,6 +14844,107 @@
         "AustrianLawLean/Faelle/Namensrecht.lean",
         "AustrianLawLean/Fragen/Namensrecht.lean"
       ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40270719",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/TilgG/Anschluss.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12029049",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40270720",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40270721",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40270718",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40105172",
+      "dateien": [
+        "AustrianLawLean/TilgG/Tilgungsfrist.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "TilgG 1972",
+      "gesetzesnummer": "10002226",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40272233",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217827",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40270701",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean",
+        "AustrianLawLean/Faelle/AltesUrteil.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -17295,6 +17396,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NAeG/Namensaenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TilgG 1972 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TilgG/Anschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TilgG 1972 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TilgG/Auskunft.lean"
       ]
     }
   ],

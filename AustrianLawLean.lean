@@ -471,3 +471,8 @@ import AustrianLawLean.ABGB.Name
 import AustrianLawLean.Faelle.Namensrecht
 import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.NAeG.Namensaenderung
+import AustrianLawLean.Faelle.AltesUrteil
+import AustrianLawLean.Fragen.Tilgung
+import AustrianLawLean.TilgG.Anschluss
+import AustrianLawLean.TilgG.Auskunft
+import AustrianLawLean.TilgG.Tilgungsfrist
