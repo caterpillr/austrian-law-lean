@@ -13,11 +13,11 @@ namespace AustrianLawLean.Fragen.Vermoegen
 
 open Vermoegen.Belastung in
 /-- **Frage:** Gibt es in Österreich eine Vermögensteuer auf Haus, Depot und Ersparnisse?
-    **Antwort:** Offen. Im RIS ist kein Vermögensteuergesetz zu finden (die Abfrage ergab „Nichts gefunden“),
-    das Modell rechnet deshalb keine Vermögensteuer, behauptet aber auch keine Aufhebung (nur das
-    Bewertungsgesetz nennt sie noch in § 1 Abs 2). Was im Modell jährlich anfällt, sind die Grundsteuer, die
-    Bodenwertabgabe und die Kapitalertragsteuer auf Erträge. -/
-theorem frage_vermoegensteuer : vermoegensteuer = none := by
+    **Antwort:** Nein, seit 1994 nicht mehr. Das Vermögensteuergesetz 1954 ist auf Sachverhalte nach dem
+    31. Dezember 1993 nicht mehr anzuwenden (§ 25a, eingefügt durch Art. XII Steuerreformgesetz 1993,
+    BGBl. Nr. 818/1993); für den Stichtag 1. Jänner 2026 ist sie im Modell null. Was jährlich anfällt, sind
+    die Grundsteuer, die Bodenwertabgabe auf unbebaute Grundstücke und die Kapitalertragsteuer auf Erträge. -/
+theorem frage_vermoegensteuer : vermoegensteuer ⟨2026, 1, 1⟩ = some 0 := by
   decide
 
 open Vermoegen.Belastung in

@@ -26,15 +26,25 @@ Zitat (Rest der Vermögensteuer im RIS, wörtlich):
 * **§ 1 Abs 2 BewG 1955** (`NOR12042634`): „Die Bestimmungen des zweiten Teiles dieses Bundesgesetzes
   (§§ 18 bis 79) gelten für die Vermögensteuer und für die Stempel- und Rechtsgebühren;“. Das
   Bewertungsgesetz nennt die Vermögensteuer also noch, ein Vermögensteuergesetz ist aber im RIS
-  nicht zu finden.
+  nicht zu finden (nicht mehr konsolidiert).
+
+Zitat (Außerkrafttreten der Vermögensteuer, wörtlich aus dem Bundesgesetzblatt im RIS):
+* **Art. XII Steuerreformgesetz 1993, BGBl. Nr. 818/1993** (ausgegeben am 30. November 1993,
+  https://www.ris.bka.gv.at/Dokumente/BgblPdf/1993_818_0/1993_818_0.pdf, S. 6935): „Das
+  Vermögensteuergesetz 1954, zuletzt geändert durch BGBl. Nr. 253/1993, wird wie folgt geändert: Nach
+  § 25 wird als § 25 a eingefügt: „Außerkrafttreten § 25 a. Dieses Gesetz ist auf Sachverhalte nicht mehr
+  anzuwenden, die nach dem 31. Dezember 1993 liegen.““ Art. XIII fügt in das
+  Erbschaftssteueräquivalentgesetz (§ 12 Abs 2) dieselbe Regel ein.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0, Fassung vom 5. Dezember 2026.
 
 ## Rechtsprechung
 
 Keine eigene. Zur Vermögensteuer: `ris.py "Vermögensteuergesetz"` und `ris.py gesetz "Vermögensteuergesetz"`
-fanden kein Gesetz (Meldung „Nichts gefunden“ beziehungsweise keine passenden Gesetze); `ris.py "Steuerreformgesetz
-1993" § 1` ebenfalls nichts; die VfGH-Abfrage nach „VStG 1954“ 0 Treffer. Die Rechtsprechung zu den
+fanden kein Gesetz (Meldung „Nichts gefunden“ beziehungsweise keine passenden Gesetze), weil das Gesetz im
+RIS nicht mehr konsolidiert geführt wird; die VfGH-Abfrage nach „VStG 1954“ 0 Treffer. Die Fundstelle des
+Außerkrafttretens (BGBl. Nr. 818/1993, Art. XII) fand eine Websuche (Hinweis von Harald, 5. 12. 2026);
+der Text oben ist aus dem PDF des Bundesgesetzblatts im RIS gelesen. Die Rechtsprechung zu den
 einzelnen Abgaben steht in den Modulen (VwGH 2012/17/0055 in `StiftEG/Eingangssteuer`, VfGH G54/06 und
 G23/07 in `ErbStG/Rest`).
 
@@ -66,9 +76,11 @@ G23/07 in `ErbStG/Rest`).
   berechnet (Grundsteuer unter 15 Cent Messbetrag, Altbestand mit alter Spekulationsfrist,
   betriebliche Grundstücksveräußerung, Tarifbesteuerung). Eine Summe ist nur vollständig, wenn kein Posten
   `none` ist. Die Summe der bekannten Posten (`summeBekannt`) zählt `none` nicht als 0.
-* **Vermögensteuer (`vermoegensteuer`):** Offen. Im RIS ist kein Vermögensteuergesetz zu finden; deshalb
-  modelliert das Modul keine und behauptet nichts über das Jahr der Aufhebung. `vermoegensteuer` ist
-  `none` (Betrag unbekannt, nicht 0) und steht bewusst nicht in den Posten-Listen.
+* **Keine Vermögensteuer seit 1994 (`keine_vermoegensteuer_ab_1994`):** Das Vermögensteuergesetz 1954 ist
+  nach seinem § 25a (eingefügt durch Art. XII Steuerreformgesetz 1993) auf Sachverhalte nach dem
+  31. Dezember 1993 nicht mehr anzuwenden. `vermoegensteuer d` ist für jeden Stichtag `d` nach dem
+  31. 12. 1993 `some 0`; für frühere Stichtage `none` (altes Recht, Betrag nicht gerechnet, nicht 0). Sie steht
+  nicht in den Posten-Listen, weil sie heute für keinen Vorgang anfällt.
 
 **Annahmen:** Alle Eingaben (Werte, Hebesatz, Kaufpreis, Anschaffungskosten) sind Cent und Parameter; der
 Gemeine Wert, der Grundstückswert (§ 6 Abs 4 GrEStG) und der Einheitswert werden nicht berechnet.
@@ -139,9 +151,25 @@ def vollstaendig (ps : List Posten) : Bool := ps.all fun p => p.betrag.isSome
 def betragVon (a : Abgabe) (ps : List Posten) : Option (Option Nat) :=
   (ps.find? fun p => p.abgabe == a).map (·.betrag)
 
-/-- Die Vermögensteuer: im RIS ist kein Vermögensteuergesetz zu finden; das Modell kennt keine
-    Berechnung. `none` heißt „offen“, nicht „null“. -/
-def vermoegensteuer : Option Nat := none
+/-- Letzter Tag, auf dessen Sachverhalte das Vermögensteuergesetz 1954 noch anzuwenden ist
+    (§ 25a VStG 1954 idF Art. XII Steuerreformgesetz 1993, BGBl. Nr. 818/1993): 31. Dezember 1993. -/
+def vermoegensteuerLetzterTag : Datum := ⟨1993, 12, 31⟩
+
+/-- Die Vermögensteuer für einen Sachverhalt (Stichtag) `d`: nach dem 31. Dezember 1993 null, weil das
+    Gesetz nicht mehr anzuwenden ist (§ 25a VStG 1954); davor `none` (altes Recht, vom Modell nicht
+    gerechnet; nicht „null“). -/
+def vermoegensteuer (d : Datum) : Option Nat :=
+  if Datum.lt vermoegensteuerLetzterTag d then some 0 else none
+
+/-- Für jeden Sachverhalt nach dem 31. Dezember 1993 ist die Vermögensteuer null. -/
+theorem keine_vermoegensteuer_ab_1994 (d : Datum) (h : Datum.lt vermoegensteuerLetzterTag d = true) :
+    vermoegensteuer d = some 0 := by
+  simp [vermoegensteuer, h]
+
+/-- Für Sachverhalte bis zum 31. Dezember 1993 rechnet das Modell nicht (altes Recht). -/
+theorem vermoegensteuer_altrecht (d : Datum) (h : Datum.lt vermoegensteuerLetzterTag d = false) :
+    vermoegensteuer d = none := by
+  simp [vermoegensteuer, h]
 
 /-! ## Haus und Grundstück -/
 

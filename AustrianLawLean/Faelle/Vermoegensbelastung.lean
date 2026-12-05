@@ -49,9 +49,9 @@ EStG (Immobilienertragsteuer, Wertpapiere, Altbestand, Krypto, Kapitalertrag), v
   500 Prozent) und keine Bodenwertabgabe; das unbebaute Baugrundstück 161,75 Euro Grundsteuer
   **und** 34 Euro Bodenwertabgabe (1 Prozent von 3 400 Euro, dem Teil des Einheitswerts von 18 000 Euro
   über 14 600 Euro; Lesart „soweit dieser 14 600 Euro übersteigt“, bei der Gegenlesart „ganzer
-  Einheitswert“ wären es 180 Euro). Eine Vermögensteuer berechnet das Modell nicht
-  (`keine_vermoegensteuer_im_modell`): im RIS ist kein Vermögensteuergesetz zu finden, die Aufhebung ist
-  hier nicht belegt, sondern offen.
+  Einheitswert“ wären es 180 Euro). Vermögensteuer fällt keine an
+  (`keine_vermoegensteuer_im_modell`): das Vermögensteuergesetz 1954 ist auf Sachverhalte nach dem
+  31. 12. 1993 nicht mehr anzuwenden (§ 25a idF BGBl. Nr. 818/1993).
 * **Verkauf nach Erbe (`verkauf_nach_erbe`):** Immobilienertragsteuer 30 Prozent des Gewinns von
   160 000 Euro: 48 000 Euro; als Neuvermögen ohne Altvermögensregel (Modell: Eingabe des Rechtsvorgängers).
 * **Schenkung (`schenkung_ferienhaus`):** Erbschafts- und Schenkungssteuer null (Z 2 aufgehoben).
@@ -89,7 +89,7 @@ GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273540`); GGG Tarifpost 9 lit b (`NOR40
 * Wertansatz der Bitcoin bei Tausch, Verlustausgleich, Anrechnung ausländischer Quellensteuer, Wegzug.
 * Die Meldung der Stiftungszuwendung (§ 3 StiftEG, Steuererklärung) und die Mindestausstattung der
   Stiftung (`PSG/Privatstiftung`: 70 000 Euro) außer dem Größenvergleich.
-* Eine Vermögensteuer (offen, siehe oben), Landes- und Gemeindeabgaben außer Grundsteuer.
+* Landes- und Gemeindeabgaben außer Grundsteuer und Bodenwertabgabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -171,8 +171,9 @@ theorem halten_pro_jahr :
     16175 < 19575 ∧ BWAG.Abgabe.betragGanz 1800000 = 18000 := by
   decide
 
-/-- Die Vermögensteuer berechnet das Modell nicht: `none` heißt offen, nicht null. -/
-theorem keine_vermoegensteuer_im_modell : vermoegensteuer = none := rfl
+/-- Vermögensteuer fällt für das Jahr 2026 nicht an (Sachverhalt nach dem 31. 12. 1993). -/
+theorem keine_vermoegensteuer_im_modell : vermoegensteuer ⟨2026, 1, 1⟩ = some 0 := by
+  decide
 
 /-- Teil 4: Der Sohn verkauft das geerbte Baugrundstück um 200 000 Euro; die Mutter zahlte 40 000
     Euro. Immobilienertragsteuer: 30 Prozent von 160 000 Euro, 48 000 Euro. -/
