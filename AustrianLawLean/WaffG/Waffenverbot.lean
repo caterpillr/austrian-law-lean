@@ -69,10 +69,17 @@ Abfrage: `ris.py judikatur "WaffG §12" --gericht Vwgh` (die ersten zehn Treffer
 * **Einjahresfrist für die Entschädigung (`entschaedigung_ein_jahr`):** Der Antrag ist binnen einem Jahr
   ab Rechtskraft zu stellen. Das WaffG enthält keine Sonderregel zur Fristberechnung; das Modell wendet
   § 32 und § 33 Abs 2 AVG an (Fristende am Samstag verschiebt sich auf Montag; Kalender als
-  Parameter). **Offen:** § 33 Abs 2 AVG gilt nur für Fristen im Verwaltungsverfahren; ob die Jahresfrist
-  des Abs 4 und die Sechsmonatsfrist des Abs 5 Z 2 solche verfahrensrechtlichen Fristen sind oder
-  materiellrechtliche (dann ohne Verschiebung), ist ohne Rechtsprechung nicht belegt. Der Unterschied
-  zeigt sich nur, wenn das rechnerische Fristende auf einen Samstag, Sonntag oder Feiertag fällt.
+  Parameter). § 33 Abs 2 AVG gilt nur für verfahrensrechtliche Fristen. Für **materiellrechtliche**
+  Fristen wendet der VwGH stattdessen Art 5 des Europäischen Übereinkommens über die Berechnung von
+  Fristen (BGBl. Nr. 254/1983, `NOR12010626`) an: „Fällt jedoch der dies ad quem einer Frist, vor
+  deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder
+  einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß
+  sie den nächstfolgenden Werktag einschließt“ (VwGH 18. 5. 1995, 95/18/0850 und 14. 12. 1995,
+  95/18/0786, jeweils zu einer Antragsfrist des Aufenthaltsgesetzes; VwGH 4. 7. 1989, 88/08/0089:
+  Übereinkommen „unmittelbar anwendbar“). Beide Wege führen zur Verschiebung auf den nächsten Werktag.
+  Ob die Fristen des Abs 4 und des Abs 5 Z 2 verfahrensrechtlich oder materiellrechtlich sind, wurde
+  nicht entschieden und ist für das Ergebnis egal. (Analogie: Die Entscheidungen betreffen andere
+  Gesetze; zu § 12 WaffG selbst gibt es keine Entscheidung.)
 * **Verfall nur ohne Ausnahme (`verfall_nur_ohne_ausnahme`):** Waffen verfallen mit der Rechtskraft,
   außer das Gericht verfügt die Ausfolgung an den Eigentümer oder ein Dritter macht binnen sechs Monaten
   sein Eigentum glaubhaft und darf die Gegenstände besitzen.
@@ -145,13 +152,14 @@ def mussVerbieten (prognose : Bool) (vs : List Verurteilung) : Bool :=
   prognose || vs.any jedenfallsBestimmteTatsache
 
 /-- § 12 Abs 4 Satz 2 WaffG: Der Entschädigungsantrag ist binnen einem Jahr ab Rechtskraft zu
-    stellen (Frist nach AVG, Kalender als Parameter; **offen**, ob § 33 Abs 2 AVG hier gilt, siehe
-    Befunde). -/
+    stellen (Frist nach AVG, Kalender als Parameter; ob § 33 Abs 2 AVG oder Art 5 des Europäischen
+    Übereinkommens über die Berechnung von Fristen gilt, das Ergebnis ist dasselbe, siehe Befunde). -/
 def entschaedigungRechtzeitig (k : Kalender) (rechtskraft : Datum) (antrag : Tag) : Bool :=
   decide (antrag ≤ fristEndeMonate k rechtskraft 12)
 
 /-- § 12 Abs 5 Z 2 WaffG: Frist für einen Dritten, sein Eigentum glaubhaft zu machen: sechs Monate
-    ab der Sicherstellung (Frist nach AVG; **offen**, ob § 33 Abs 2 AVG hier gilt, siehe Befunde). -/
+    ab der Sicherstellung (Frist nach AVG; ob § 33 Abs 2 AVG oder Art 5 des Europäischen Übereinkommens
+    über die Berechnung von Fristen gilt, das Ergebnis ist dasselbe, siehe Befunde). -/
 def eigentumsfristEnde (k : Kalender) (sicherstellung : Datum) : Tag :=
   fristEndeMonate k sicherstellung 6
 
@@ -176,12 +184,12 @@ example :
     verfallen true true false = false ∧ verfallen true false true = false := by
   decide
 
-/-- Beispiel (Annahme: § 33 Abs 2 AVG gilt, offen): Rechtskraft am 10. März 2026; der Antrag am
+/-- Beispiel (§ 33 Abs 2 AVG oder Art 5 des Übereinkommens: gleiches Ergebnis): Rechtskraft am 10. März 2026; der Antrag am
     10. März 2027 (ein Jahr später, Mittwoch) ist rechtzeitig, der am 11. März 2027 nicht.
     Sicherstellung am 4. Dezember 2026: Eigentumsfrist bis 4. Juni 2027 (ein Freitag). Bei Rechtskraft
     am Freitag, dem 6. März 2026, fiele das rechnerische Fristende auf Samstag, den 6. März 2027; nach
-    § 33 Abs 2 AVG wäre der Antrag am Montag, dem 8. März 2027, noch rechtzeitig, ohne diese Regel
-    (materiellrechtliche Frist) nicht. -/
+    § 33 Abs 2 AVG (verfahrensrechtliche Frist) und ebenso nach Art 5 des Übereinkommens
+    (materiellrechtliche Frist) ist der Antrag am Montag, dem 8. März 2027, noch rechtzeitig. -/
 theorem entschaedigung_ein_jahr :
     entschaedigungRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (tagNr 2027 3 10) = true ∧
     entschaedigungRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (tagNr 2027 3 11) = false ∧

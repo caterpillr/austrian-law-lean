@@ -50,16 +50,16 @@ Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertrag
   nach § 10 Abs 2 (eine Wertung des Einzelfalls) gäbe es kein kostenloses Rücktrittsrecht.
 * **Preisminderung:** Vier von acht Tagen mit 30 Prozent gemindert vom Pauschalpreis: 360 Euro; die
   entgangene Urlaubsfreude kommt beim Schadenersatz bei erheblicher Vertragswidrigkeit dazu. Die
-  unterlassene Mitteilung kann nach dem Wortlaut nur beim **Schadenersatz** als Mitverschulden angerechnet
-  werden (§ 12 Abs 2 Satz 3 PRG); ob auch die Preisminderung gekürzt wird, ist offen und hier nicht
-  entschieden (§§ 11 Abs 2, 12 PRG, `laerm_preisminderung`).
+  unterlassene Mitteilung kann beim **Schadenersatz** als Mitverschulden angerechnet werden (§ 12 Abs 2
+  Satz 3 PRG; so auch ErläutRV 1513 BlgNR XXV. GP zu § 11); die Preisminderung bleibt im Modell
+  ungekürzt, die Materialien nennen keine Kürzung. Ob die Rechtsprechung die Nichtmitteilung als Ursache
+  in der Sphäre des Reisenden wertet (Abs 1 Satz 2), ist offen (`laerm_preisminderung`).
 * **Obliegenheit:** Die leicht fahrlässige Verletzung der Sicherungsobliegenheit (Gefahrminderung) hatte
   keinen Einfluss auf den Einbruch: keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das Schloss den
-  Einbruch erschwert, wäre die Leistungsfreiheit nur „soweit“ eingetreten; und hätte der Versicherer
-  nicht binnen eines Monats nach Kenntnis gekündigt, ganz entfallen (§ 6 Abs 1 Satz 3, `einbruch_obliegenheit`).
-  Das gilt im Modell, soweit der Kündigungszwang greift; **offen** ist, ob er hier greift, weil der
-  Versicherer erst nach dem Einbruch von der Verletzung erfährt (OGH RS0080523 verneint ihn für die
-  Führerscheinklausel; Reichweite offen).
+  Einbruch erschwert, wäre die Leistungsfreiheit nur „soweit“ eingetreten (§ 6 Abs 1 Satz 3,
+  `einbruch_obliegenheit`). Weil der Versicherer erst nach dem Einbruch von der Verletzung erfährt, gilt
+  der Kündigungszwang nicht (OGH RS0080523, 7 Ob 33/09t): auch eine Kündigung erst am 12. April ändert
+  daran nichts (`kenntnisErstNachFall`).
 * **Folgeprämie:** Eine Zahlungsfrist von nur zehn Tagen ist keine wirksame Fristbestimmung (§ 39 Abs 1
   VersVG); die Leistungsfreiheit nach Abs 2 tritt nicht ein; mit 14 Tagen wäre sie eingetreten
   (`folgepraemie_zehn_tage`).
@@ -75,10 +75,10 @@ PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`N
 
 ## Nicht modelliert
 
-* Der Kündigungszwang des § 6 Abs 1 VersVG bei Kenntnis des Versicherers erst nach dem Versicherungsfall
-  (RS0080523, Reichweite offen); die Wirkung der Kündigung des Versicherers vom 22. März auf Annas
-  eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die unterlassene Mitteilung auch
-  die Preisminderung kürzt (§ 12 Abs 2 Satz 3 PRG spricht nur vom Schadenersatz).
+* Die Wirkung der Kündigung des Versicherers vom 22. März auf Annas
+  eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die Rechtsprechung die unterlassene
+  Mitteilung als Ursache in der Sphäre des Reisenden (§ 12 Abs 1 Satz 2 PRG) wertet und die
+  Preisminderung deshalb kürzt (die Materialien sehen nur den Schadenersatz).
 * Ob die Umstände am Reiseziel (Ausbuchung) „unvermeidbare und außergewöhnliche Umstände“ nach § 10
   Abs 2 PRG sind; hier angenommen: nein.
 * § 9 PRG (Rechte bei Preiserhöhung über 8 Prozent), die Höhe des Ersatzes der entgangenen Urlaubsfreude
@@ -132,7 +132,7 @@ theorem ruecktritt_mit_pauschale :
 
 /-- Teil 4: Lärm an vier von acht Tagen, 30 Prozent: 36 000 Cent Preisminderung; Schadenersatz mit
     entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann beim
-    Schadenersatz als Mitverschulden angerechnet werden (bei der Preisminderung offen). -/
+    Schadenersatz als Mitverschulden angerechnet werden (die Preisminderung bleibt im Modell ungekürzt, Issue #24). -/
 theorem laerm_preisminderung :
     PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
     PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
@@ -141,20 +141,21 @@ theorem laerm_preisminderung :
 
 /-- Die Obliegenheitsverletzung: leicht fahrlässig, Gefahrminderung, Bedingungen zugegangen, Kenntnis
     am 1. März 2027, Kündigung am 22. März 2027; der Einbruch ging durch das Fenster. -/
-def verletzung (einfluss : Bool) (kuendigung : Option Datum) : VersVG.Obliegenheit.Verletzung :=
+def verletzung (einfluss : Bool) (kuendigung : Option Datum) (erstNachFall : Bool := true) : VersVG.Obliegenheit.Verletzung :=
   { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit,
     zweck := { gefahrminderung := true }, einfluss := einfluss, kenntnis := ⟨2027, 3, 1⟩,
-    kuendigung := kuendigung }
+    kuendigung := kuendigung, kenntnisErstNachFall := erstNachFall }
 
 /-- Teil 5: Ohne Einfluss auf den Einbruch keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das
     Schloss den Einbruch erschwert (Einfluss), wäre bei Kündigung binnen eines Monats die Leistungsfreiheit
     auf das beschränkt, was darauf beruht; kündigt der Versicherer erst am 12. April (nach 42 Tagen),
-    entfällt sie nach dem Modell wegen § 6 Abs 1 Satz 3 ganz (ob der Kündigungszwang bei Kenntnis erst
-    nach dem Versicherungsfall gilt, ist offen, siehe RS0080523). -/
+    bleibt es dabei, weil er von der Verletzung erst nach dem Einbruch erfuhr (RS0080523); hätte er schon
+    vorher davon gewusst, entfiele die Leistungsfreiheit ganz (§ 6 Abs 1 Satz 3). -/
 theorem einbruch_obliegenheit :
     VersVG.Obliegenheit.folge (verletzung false (some ⟨2027, 3, 22⟩)) = .keineLeistungsfreiheit ∧
     VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 3, 22⟩)) = .soweitKausal ∧
-    VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 4, 12⟩)) = .keineLeistungsfreiheit := by
+    VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 4, 12⟩)) = .soweitKausal ∧
+    VersVG.Obliegenheit.folge (verletzung true (some ⟨2027, 4, 12⟩) false) = .keineLeistungsfreiheit := by
   decide
 
 /-- Teil 6: Zahlungsfrist von zehn Tagen: unwirksam, daher keine Leistungsfreiheit für den Einbruch (am

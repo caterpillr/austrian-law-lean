@@ -38,7 +38,16 @@ einem Schlagloch?
   war in Ordnung und gab es keine außergewöhnliche Betriebsgefahr, so haftet der Halter nach § 9
   Abs 2 EKHG nicht; Mia kann sich an Berta halten (§ 1320 ABGB). Hat Karl nicht alle Sorgfalt
   beachtet, haftet er nach dem EKHG (`variante_a_ekhg`). Ob das Ausweichmanöver eine außergewöhnliche
-  Betriebsgefahr war, ist Parameter (RS0058444).
+  Betriebsgefahr war, ist Parameter, weil es nur an den Umständen des Einzelfalls hängt (RS0058444).
+  Rechtsprechung (Anhaltspunkte, **Analogie**, keine Entscheidung zum Anprall an eine Mauer): OGH
+  2 Ob 252/03b (Mitfahrerin auf dem Motorrad, auf die Fahrbahn laufendes Wildschwein): Der Lenker
+  hatte „ein Ausweichen versucht“, die Kollision aber nicht mehr vermeiden können; der OGH bejahte die
+  außergewöhnliche Betriebsgefahr („In beiden Fällen verwirklicht sich für die Mitfahrerin die
+  außergewöhnliche Betriebsgefahr eines mit (zulässiger) hoher Geschwindigkeit fahrenden einspurigen
+  Kraftfahrzeuges“); ebenso 2 Ob 25/78 (Hase, scharfes Gegenlenken). Dagegen verneinte 2 Ob 112/11a
+  die Betriebsgefahr beim Pkw, der ohne Schleudern ein Reh anfuhr („in keine, eine außergewöhnliche
+  Betriebsgefahr auslösende Fahrsituation“ geraten). Bei einem Pkw, der ausweicht und gegen eine
+  Mauer prallt, spricht das eher für „außergewöhnlich“, entschieden ist es nicht.
 * **Wegehalter:** Variante B: Bei leichter Fahrlässigkeit haftet die Gemeinde als Wegehalter nach
   § 1319a ABGB nicht; erst bei grober Fahrlässigkeit (`variante_b_wegehalter`).
 
@@ -62,9 +71,10 @@ Modulen: ABGB § 1293 (`NOR12019035`), § 1294 (`NOR12019036`), § 1295 (`NOR120
   EKHG), Sozialversicherungsregress.
 * § 3 EKHG (beförderte Personen): Annahme in Variante A, dass Mia mit Karls Willen mitfährt und nicht
   beim Betrieb tätig ist; sonst gälte das EKHG ihr gegenüber nicht.
-* **Offen:** Ob das Ausweichen vor dem Tier mit Anprall an die Mauer schon eine „außergewöhnliche
-  Betriebsgefahr“ (§ 9 Abs 2 EKHG, RS0058461) ist. Das Ergebnis „ausgeschlossen“ in Variante A hängt
-  ganz an diesem Parameter (GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`).
+* **Offen (Issue #13, teilweise beantwortet):** Ob das Ausweichen vor dem Tier mit Anprall an die Mauer
+  eine „außergewöhnliche Betriebsgefahr“ (§ 9 Abs 2 EKHG, RS0058461) ist. Das Ergebnis „ausgeschlossen“
+  in Variante A hängt ganz an diesem Parameter; die oben genannten Entscheidungen betreffen
+  Kollisionen mit dem Tier, nicht den Anprall an ein Hindernis nach dem Ausweichen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

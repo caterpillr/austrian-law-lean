@@ -67,10 +67,23 @@ Abfrage `ris.py judikatur "PRG §12" --gericht Justiz` (ein Treffer):
   Pauschalpreis (`preisminderung`); wie hoch die Minderung für einen betroffenen Tag ist, bleibt
   Wertung (`prozent`).
 
+Materialien (ErläutRV 1513 BlgNR XXV. GP, Zu § 11 Z 3, Zu § 12 Z 2; Abfrage am 5. Dezember 2026,
+parlament.gv.at): „Wenn der Reisende gegen diese Rügeobliegenheit verstößt, kann dies nach § 12 Abs. 2
+dritter Satz bei dem dem Reisenden wegen einer Vertragswidrigkeit zustehenden Schadenersatz als
+Mitverschulden des Reisenden berücksichtigt werden.“ Zur Preisminderung heißt es nur: „Dies gilt nicht
+für Vertragswidrigkeiten, die ihre Ursache in der Sphäre des Reisenden haben.“ Eine Kürzung der
+Preisminderung wegen unterlassener Mitteilung nennen die Materialien nicht. Rechtsprechung dazu ist im RIS
+nicht vorhanden (Issue #24).
+
 ## Befunde
 
 * **Preisminderung nie über dem Pauschalpreis** (`preisminderung_hoechstens_preis`) und **monoton** in
   der Zahl der betroffenen Tage und im Prozentsatz (`preisminderung_monoton`).
+* **Unterlassene Mitteilung** (`mitverschuldenAnrechenbar`): Nach den Materialien wirkt sie als
+  Mitverschulden beim Schadenersatz; die Preisminderung (`preisminderung`) wird im Modell deswegen nicht
+  gekürzt. Offen bleibt, ob die Rechtsprechung die Nichtmitteilung als Ursache „in der Sphäre des
+  Reisenden“ wertet, die das Gesetz im letzten Halbsatz des Abs 1 als „dem Reisenden
+  zuzurechnen“ fasst.
 * **Schadenersatz und Urlaubsfreude** (`ersatz_urlaubsfreude_nur_bei_erheblichkeit`): Entgangene
   Urlaubsfreude gibt es nur bei erheblicher Vertragswidrigkeit und wenn nichts nach Abs 3 ausschließt.
 * **Ausschlussgründe nach Abs 3** (`ausschluss_z1_z2_z3`): Zurechnung an den Reisenden, an einen nicht

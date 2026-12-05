@@ -77,10 +77,20 @@ Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten
 * **Fünf Tage für den Kontakt, gleich gerechnet wie beim Betretungsverbot (`beratungsfristen_wie_spg`):**
   Der gerichtliche Auftrag zur Gewaltpräventionsberatung nach § 382f Abs 4 EO nennt dieselbe Frist zur
   Kontaktaufnahme wie § 38a Abs 8 SPG (fünf Tage); das Modell rechnet beide gleich (`t + 5`, ohne
-  Verschiebung auf einen Werktag). **Offen:** Ob die Fünftagefrist im gerichtlichen Verfahren so zu
-  berechnen ist (nach EO/ZPO statt § 38a Abs 12 SPG, ohne Verschiebung bei einem Fristende am
-  Samstag), regelt der Wortlaut nicht. Die 14-Tage-Frist bis zur ersten Beratung (§ 382f Abs 4 Satz 2)
-  ist hier nicht modelliert.
+  Verschiebung auf einen Werktag); `kontaktfristEnde` ist also nur das **rechnerische** Fristende.
+  Für das gerichtliche Verfahren gilt nicht § 38a Abs 12 SPG, sondern nach § 78 Abs 1 EO („Soweit in
+  diesem Bundesgesetz nichts anderes angeordnet ist, sind auf das Verfahren die Jurisdiktionsnorm, die
+  Zivilprozessordnung und ihre Einführungsgesetze sinngemäß anzuwenden“) die ZPO: Bei einer nach Tagen
+  bestimmten Frist wird der Tag der Erlassung nicht mitgerechnet (§ 125 Abs 1 ZPO; das Modell rechnet
+  so), und „Fällt das Ende einer Frist auf einen Samstag, Sonntag, Feiertag oder Karfreitag, so ist der
+  nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen“ (§ 126
+  Abs 2 ZPO). Nach dem Wortlaut verschiebt sich das Fristende am Samstag also auf den Montag
+  (**Anwendung**, keine Entscheidung zu § 382f Abs 4 EO und keine zur Frage, ob § 126 ZPO auch für
+  diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist; für eine
+  Handlung vor Fristablauf sähe auch Art 5 des Europäischen Übereinkommens über die Berechnung von
+  Fristen, BGBl. Nr. 254/1983, die Verschiebung vor). Die Gleichsetzung mit dem Betretungsverbot
+  (ohne Verschiebung) ist demnach nur für das rechnerische Ende richtig. Die 14-Tage-Frist bis zur
+  ersten Beratung (§ 382f Abs 4 Satz 2) ist hier nicht modelliert.
 
 ## Nicht modelliert
 
@@ -209,8 +219,10 @@ def alleMittel382d : List Mittel382d :=
     der noch nicht daran teilgenommen hat. -/
 def beratungAuftragbar (schonTeilgenommen : Bool) : Bool := !schonTeilgenommen
 
-/-- § 382f Abs 4 EO: Ende der Frist zur Kontaktaufnahme: fünf Tage ab Erlassung. Angenommen (offen):
-    Berechnung wie nach § 38a Abs 12 SPG, ohne Verschiebung auf einen Werktag. -/
+/-- § 382f Abs 4 EO: Ende der Frist zur Kontaktaufnahme: fünf Tage ab Erlassung. Rechnerisches
+    Fristende ohne Verschiebung auf einen Werktag (wie nach § 38a Abs 12 SPG); im gerichtlichen
+    Verfahren käme nach § 78 Abs 1 EO iVm § 126 Abs 2 ZPO bei einem Fristende am Samstag, Sonntag oder
+    Feiertag die Verschiebung hinzu (siehe Befunde). -/
 def kontaktfristEnde (erlassung : AVG.Fristen.Tag) : Nat := erlassung + 5
 
 /-- Beispiele: jeder Ausgang kommt vor. -/
@@ -272,8 +284,8 @@ theorem acht_mittel_382d : alleMittel382d.length = 8 := by decide
 
 /-- Befund: Der gerichtliche Auftrag zur Gewaltpräventionsberatung nennt dieselbe Frist zur
     Kontaktaufnahme (fünf Tage) wie das Betretungs- und Annäherungsverbot nach § 38a Abs 8 SPG, und das
-    Modell rechnet sie gleich (`t + 5`). Ob die Berechnung im gerichtlichen Verfahren gleich ist, ist
-    offen (siehe Befunde); die 14 Tage bis zur ersten Beratung sind nicht modelliert. -/
+    Modell rechnet sie gleich (`t + 5`). Die Verschiebung auf den nächsten Werktag nach § 126 Abs 2 ZPO ist
+    hier nicht modelliert (siehe Befunde); die 14 Tage bis zur ersten Beratung sind nicht modelliert. -/
 theorem beratungsfristen_wie_spg (t : AVG.Fristen.Tag) :
     kontaktfristEnde t = SPG.Betretungsverbot.kontaktfristEnde t := rfl
 

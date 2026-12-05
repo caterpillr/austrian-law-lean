@@ -22,6 +22,12 @@ Zitate:
   Euro ab 1.8.2026: 4 048 Euro Anm. 10: ab 1.4.2025: 5 746 Euro ab 1.8.2026: 6 074 Euro Anm. 11: ab 1.4.2025:
   7 661 Euro ab 1.8.2026: 8 098 Euro Anm. 12: ab 1.4.2025: 9 576 Euro ab 1.8.2026: 10 123 Euro Anm. 13: ab
   1.4.2025: 6 964 Euro ab 1.8.2026: 7 908 Euro“. Das Modell rechnet mit den Beträgen ab 1. August 2026.
+* **§ 31a Abs 2 GGG:** „Die festen Gebührenbeträge in den Tarifposten 1, 2 und 3 für die Gebührenstufe
+  über 350 000 Euro sind bei der Neufestsetzung der Gebühren – zusätzlich zu den Änderungen nach Abs. 1 –
+  jeweils auch um die Beträge zu erhöhen bzw. zu vermindern, um die die in der vorangehenden Gebührenstufe
+  angeführten Beträge gegenüber den Beträgen dieses Bundesgesetzes geändert werden.“ (RIS, NOR40279824).
+  Die Verordnungen BGBl. II Nr. 51/2025 (Art I Z 4 lit a) und Nr. 227/2026 ändern nur Beträge, nicht den
+  Hundertsatz: „von „4 203 Euro“ auf „6 964 Euro““ bzw. „von „6 964 Euro“ auf „7 908 Euro““.
 * **Anmerkungen zu Tarifpost 1** (Auszug): „1. Der Pauschalgebühr nach Tarifpost 1 unterliegen alle mittels
   Klage einzuleitenden gerichtlichen Verfahren in bürgerlichen Rechtssachen, […]“ „2. Die Pauschalgebühr
   nach Tarifpost 1 ist auch für prätorische Vergleiche (§ 433 ZPO), Mediationsvergleiche und Vergleiche
@@ -83,10 +89,12 @@ betrifft die Vorschreibung einer unvorhersehbaren Gebühr und wird nicht verwend
 RIS-Text); die Zuordnung der Fußnotenzahlen 1 bis 13 zu den Stufen folgt den Verweisen „(Anm. 1)“ bis
 „(Anm. 13)“ in der Tariftabelle. Die Stufen von 33 bis 10 123 Euro sind damit wörtlich aus dem RIS; die
 Fußnote nennt für die Zeile über 350 000 Euro nur den Zuschlag 7 908 Euro neben dem Prozentsatz 1,2. Der
-Prozentsatz ist im Tariftext genannt. Die Bemessungsgrundlage wird nach § 6 Abs 2 auf volle Euro
-und die Hundertsatzgebühr auf den nächsthöheren Eurobetrag aufgerundet (`grundgebuehr`); offen
-ist, warum der Zuschlag der Anm. 13 stärker stieg als die Stufen (siehe Issue-Entwurf, kein Einfluss auf
-die Monotonie). (2) Beträge der Stufen in Cent, Streitwert in Cent; „bis 150 Euro“ heißt höchstens
+Prozentsatz 1,2 ist im Tariftext genannt und wurde nicht geändert. Der stärkere Anstieg des Zuschlags folgt
+aus § 31a Abs 2: Der Zuschlag wird zusätzlich zur Indexierung um den Betrag erhöht, um den die
+Vorstufe (über 280 000 bis 350 000 Euro) steigt (Nachrechnung 2025: 4 203 mal 9 576/7 783 ergibt etwa
+5 171, plus 1 793 ergibt 6 964; 2026: 6 964 mal 10 123/9 576 ergibt etwa 7 362, plus 547 ergibt etwa 7 909,
+Verordnung 7 908; die Abweichung von 1 Euro beruht auf der Rundung der Indexzahl). Die Bemessungsgrundlage wird nach § 6 Abs 2 auf volle Euro
+und die Hundertsatzgebühr auf den nächsthöheren Eurobetrag aufgerundet (`grundgebuehr`). (2) Beträge der Stufen in Cent, Streitwert in Cent; „bis 150 Euro“ heißt höchstens
 15 000 Cent. (3) Ermäßigte Beträge werden abgerundet (die Anmerkungen 3 und 4 sagen nichts zur Rundung; § 6 Abs 2 spricht von Hundertsatz- und Tausendsatzgebühren, nicht von Bruchteilen).
 
 ## Nicht modelliert

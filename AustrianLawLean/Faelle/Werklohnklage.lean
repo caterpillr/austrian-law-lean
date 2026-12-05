@@ -16,8 +16,8 @@ Anwalt auskommen. Wels liegt im Sprengel 2, Steyr im Sprengel 3 (im Modell: Kenn
 
 Das Gericht erlässt auf Tinas Klage (Zustellung des Zahlungsbefehls an Karl am Tag 100) einen
 Zahlungsbefehl, Karl erhebt rechtzeitig Einspruch. Die beiden schließen keinen
-Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (Gerichtsgebühren und
-sonstige Kosten, im Sachverhalt vorgegeben) betragen 1 500 Euro, Karls 1 200 Euro. Das Urteil wird Karl
+Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (im Sachverhalt vorgegeben)
+betragen 1 500 Euro, davon 436 Euro Pauschalgebühr, Karls sonstige Kosten 1 200 Euro. Das Urteil wird Karl
 am Tag 200 zugestellt. Karl hat nach Abzug des
 Unterhalts nur 100 Euro frei (Mittel 1 000 Euro, notwendiger Unterhalt für ihn und seine Familie, hier
 angenommen, 900 Euro) und will berufen; er beantragt Verfahrenshilfe samt Beigebung eines Anwalts, der
@@ -46,8 +46,10 @@ Ein Zivilprozess von der Klage bis zur Berufung, mit allen Modulen von AP 31.
   `karl_einspruch`; ohne § 126 Abs 2).
 * **Gerichtsgebühr (GGG TP 1):** 436 Euro Pauschalgebühr, bei Rückzug vor Zustellung ein Viertel
   (109 Euro) (`tina_gebuehr`).
-* **Kosten (§ 43 ZPO):** Tina obsiegt mit drei Vierteln; ihr Nettoanspruch gegen Karl sind 825 Euro
-  (`kosten_netto`).
+* **Kosten (§ 43 ZPO):** Tina obsiegt mit drei Vierteln (Quote 75 gegen 25). Nach der Quotenkompensation
+  des OGH (6 Ob 78/25a) erhält sie für ihre sonstigen Kosten (1 064 Euro) nur den Überhang von 50 %
+  (532 Euro), für die Pauschalgebühr drei Viertel (327 Euro), und Karl bekommt für seine Kosten nichts;
+  ihr Nettoanspruch gegen Karl sind 859 Euro (`kosten_netto`).
 * **Bagatellberufung (§ 501 ZPO):** Der Streitgegenstand 4 800 Euro liegt über 2 700 Euro; Karl kann die
   Tatsachenrüge erheben. Bei 2 500 Euro wäre sie ausgeschlossen (`karl_berufung`).
 * **Verfahrenshilfe (§§ 63, 64, 464 Abs 3 ZPO):** Karl bekommt für die Berufungskosten teilweise
@@ -126,12 +128,13 @@ theorem tina_gebuehr :
     pauschalgebuehr .streitig 480000 .vergleichErsteTagsatzung = 21800 := by
   decide
 
-/-- Teil 6: Tina erhält 3 600 von 4 800 Euro: Teilung nach dem Obsiegen; netto zahlt Karl 825 Euro
-    (3/4 von 1 500 Euro minus 1/4 von 1 200 Euro). Bei Aufheben gäbe es keine Verrechnung. -/
+/-- Teil 6: Tina erhält 3 600 von 4 800 Euro: Teilung nach dem Obsiegen; netto zahlt Karl 859 Euro
+    (Überhang 50 % von 1 064 Euro plus 3/4 von 436 Euro Pauschalgebühr; Karl bekommt für seine Kosten
+    nichts, weil er nur zu 25 % obsiegt). Bei Aufheben gäbe es keine Verrechnung. -/
 theorem kosten_netto :
     kostenfolge 480000 360000 {} = .geteilt 360000 480000 ∧
     kostenfolge 480000 360000 { aufheben := true } = .aufgehoben ∧
-    netto 150000 120000 480000 360000 = 82500 := by
+    netto 106400 120000 43600 0 480000 360000 = 85900 := by
   decide
 
 /-- Teil 7: Berufung. Beim Streitgegenstand 4 800 Euro ist die Tatsachenrüge zulässig, bei 2 500 Euro

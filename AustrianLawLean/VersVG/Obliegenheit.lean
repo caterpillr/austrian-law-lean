@@ -57,6 +57,24 @@ Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
   Versicherungsnehmer auch bei „schlicht vorsätzlichen Obliegenheitsverletzungen“ der
   Kausalitätsgegenbeweis offen (Modell: Vorsatz ohne Beeinflussungsvorsatz, `einfluss = false`).
 
+**Ausnahme vom Kündigungszwang (Issue #23):** Nach **OGH RS0080523** besteht der Kündigungszwang des
+§ 6 Abs 1 VersVG „nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis davon erlangt hat“,
+dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter Fahrer den Unfallwagen
+gelenkt hat. Der OGH wendet das auch auf andere Obliegenheiten an: **OGH 3. 6. 2009, 7 Ob 33/09t**
+(Schneedruck, Obliegenheit vor dem Schadensfall, „versicherte Sachen, bei versicherten Gebäuden vor allem
+das Dachwerk, ordnungsgemäß in Stand zu halten“, vereinbarte Sicherheitsvorschrift): „Im Übrigen besteht
+der Kündigungszwang dann nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis von der
+Obliegenheitsverletzung erlangt hat (RIS-Justiz RS0080523). Der Zweck der Kündigungsvorschrift wird
+nämlich darin erblickt, dass der Versicherer ihm bekannte Obliegenheiten nicht ‚auf Eis legen‘ und
+trotzdem Versicherungsprämien kassieren dürfe. Dieser Zweck ist bei erst nachträglicher Kenntnis der
+Obliegenheitsverletzung für den betreffenden Versicherungsfall nicht gefährdet (7 Ob 60/87).“ Ebenso
+**OGH 17. 3. 2010, 7 Ob 25/10t** (Meldeobliegenheit): Die Kenntnis von der Verletzung könne „denklogisch
+erst nach Schadenseintritt“ erlangt werden, „dies schließt aber nach ständiger Rechtsprechung jedenfalls
+(etwa bei Verletzung vorvertraglicher Anzeigepflichten) den Kündigungszwang des § 6 Abs 1 VersVG aus“.
+Eine Entscheidung zu einem fehlenden Sicherheitsschloss wurde nicht gefunden; die dauernde
+Sicherheitsvorschrift in 7 Ob 33/09t ist aber dieselbe Art von Obliegenheit (Übertragung auf das
+Schloss: **Analogie**).
+
 ## Befunde
 
 * **Unverschuldet: nie Leistungsfreiheit vor dem Versicherungsfall** (`unverschuldet_nie_leistungsfrei`).
@@ -65,8 +83,9 @@ Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
   (`ohne_urkunde_keine_folge`).
 * **Bloße Meldungen:** Leistungsfreiheit nur bei Vorsatz (`meldung_nur_bei_vorsatz`).
 * **Ohne Kündigung binnen eines Monats keine Leistungsfreiheit** vor dem Versicherungsfall, soweit die
-  Ausnahme des Kündigungszwangs nicht greift (`ohne_kuendigung_keine_leistungsfreiheit`; das Modell kennt
-  die Ausnahme nach RS0080523 nicht, siehe „Nicht modelliert“).
+  Versicherer nicht erst nach dem Versicherungsfall von der Verletzung erfährt
+  (`ohne_kuendigung_keine_leistungsfreiheit`, `kenntnis_nach_fall_kein_kuendigungszwang`; Ausnahme nach
+  RS0080523 und 7 Ob 33/09t, siehe Rechtsprechung unten).
 * **Äquivalenz:** Die anteilige Leistung wächst mit der vereinbarten Prämie
   (`anteilsleistung_monoton`), übersteigt die Entschädigung nie (`anteilsleistung_le`) und ist bei gleicher Prämie die volle (`anteilsleistung_voll`).
 * **Rücktrittsklauseln sind unwirksam** (`ruecktrittsklausel_unwirksam`).
@@ -82,14 +101,6 @@ bestimmt der Aufrufer.
 ## Nicht modelliert
 
 * Die Beurteilung, ob Verschulden vorliegt, und der Beweis (Beweislast, Gegenbeweis).
-* **Ausnahme vom Kündigungszwang (offen):** Nach **OGH RS0080523** (Abfrage `VersVG §6 Abs1`) besteht der
-  Kündigungszwang des § 6 Abs 1 VersVG nicht, wenn der Versicherer erst nach dem Schadensfall davon
-  Kenntnis erlangt hat, dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter
-  Fahrer den Unfallwagen gelenkt hat. Das Modell liefert für eine solche Lage (Kenntnis nach dem
-  Versicherungsfall, keine Kündigung) `.keineLeistungsfreiheit`. Ob der Rechtssatz über die
-  Führerscheinklausel hinaus auch für andere Obliegenheiten vor dem Versicherungsfall gilt (etwa die
-  dauernde Sicherungsobliegenheit, Fall 4.4), ist eine offene Frage; deshalb gilt der Befund oben nur
-  mit dem Vorbehalt, dass die Ausnahme nicht greift.
 * Die Leistungsfreiheit bei Gefahrerhöhung und bei Verletzung vorvertraglicher Anzeigepflichten
   (eigene Abschnitte des VersVG), vorläufige Deckung, Sonderregeln einzelner Sparten (etwa der
   Haftpflichtversicherung).
@@ -158,6 +169,9 @@ structure Verletzung where
   kenntnis : Datum := ⟨2026, 1, 1⟩
   /-- Tag der Kündigung durch den Versicherer, falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
   kuendigung : Option Datum := none
+  /-- Der Versicherer hat von der Verletzung erst nach dem Versicherungsfall Kenntnis erlangt: Dann
+      besteht der Kündigungszwang des § 6 Abs 1 Satz 3 nicht (OGH RS0080523, 7 Ob 33/09t). -/
+  kenntnisErstNachFall : Bool := false
   /-- Die Verletzung hat Einfluss auf den Eintritt des Versicherungsfalls oder auf den Umfang der
       Leistung (Abs 2) bzw. auf die Feststellung des Versicherungsfalls oder den Umfang der Leistung
       (Abs 3 Satz 2). Parameter; hier steht der Beweis des Fehlens beim Versicherungsnehmer
@@ -197,7 +211,8 @@ def darfKuendigen (v : Verletzung) (heute : Datum) : Bool :=
 
 /-- § 6 Abs 1, 1a, 2, 3 und 5 VersVG: Folge der Obliegenheitsverletzung. Zuerst die Voraussetzungen
     für jede Leistungsfreiheit (Vereinbarung; bei Fahrlässigkeit Abs 5), dann je nach Zeitpunkt:
-    * vor dem Versicherungsfall: unverschuldet nie; ohne Kündigung binnen eines Monats nie (Abs 1);
+    * vor dem Versicherungsfall: unverschuldet nie; ohne Kündigung binnen eines Monats nie (Abs 1),
+      außer der Versicherer erfuhr erst nach dem Versicherungsfall davon (`kenntnisErstNachFall`);
       bloße Meldungen nur bei Vorsatz (Abs 1a Satz 2); Gefahrminderung nur mit Einfluss (Abs 2); bei
       Äquivalenz anteilig (Abs 1a Satz 1);
     * nach dem Versicherungsfall: nur bei Vorsatz oder grober Fahrlässigkeit (Abs 3 Satz 1); ohne
@@ -208,7 +223,8 @@ def folge (v : Verletzung) : Folge :=
   else match v.zeitpunkt with
   | .vorVersicherungsfall =>
     if v.verschulden = .unverschuldet then .keineLeistungsfreiheit
-    else if !kuendigungRechtzeitig v.kenntnis v.kuendigung then .keineLeistungsfreiheit
+    else if !v.kenntnisErstNachFall && !kuendigungRechtzeitig v.kenntnis v.kuendigung then
+      .keineLeistungsfreiheit
     else if v.zweck.bloesseMeldung && decide (v.verschulden ≠ .vorsatz) then .keineLeistungsfreiheit
     else if v.zweck.gefahrminderung && !v.einfluss then .keineLeistungsfreiheit
     else if v.zweck.aequivalenz then .anteilig
@@ -259,8 +275,13 @@ example :
             beeinflussungsvorsatz := true } = .leistungsfrei := by
   decide
 
-/-- Beispiel: Kündigung nach Ablauf des Monats (Kenntnis 1. Jänner, Kündigung 2. Februar). -/
+/-- Beispiel: Kündigung nach Ablauf des Monats (Kenntnis 1. Jänner, Kündigung 2. Februar); erfährt der
+    Versicherer erst nach dem Versicherungsfall davon, ändert die späte Kündigung nichts. -/
 example :
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnisErstNachFall := true,
+            kuendigung := some ⟨2026, 2, 2⟩ } = .leistungsfrei ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnisErstNachFall := true }
+      = .leistungsfrei ∧
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
             kuendigung := some ⟨2026, 2, 2⟩ } = .keineLeistungsfreiheit ∧
     kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 1⟩) = true ∧
@@ -300,14 +321,27 @@ theorem ohne_urkunde_keine_folge (v : Verletzung) (hf : v.verschulden.fahrlaessi
   simp [folge, hf, hu]
 
 /-- Befund (§ 6 Abs 1 Satz 3): Hat der Versicherer überhaupt nicht gekündigt (`kuendigung = none`), kann
-    er sich vor dem Versicherungsfall auf die Leistungsfreiheit nicht berufen. Die verspätete Kündigung
-    zeigt das Beispiel oben (`kuendigungRechtzeitig`). Die Ausnahme des Kündigungszwangs nach OGH
-    RS0080523 (Kenntnis erst nach dem Schadensfall, Führerscheinklausel) ist nicht modelliert, siehe
-    „Nicht modelliert“. -/
+    er sich vor dem Versicherungsfall auf die Leistungsfreiheit nicht berufen, außer er erfuhr erst nach
+    dem Versicherungsfall von der Verletzung (`kenntnisErstNachFall`, OGH RS0080523, 7 Ob 33/09t; siehe
+    `kenntnis_nach_fall_kein_kuendigungszwang`). Die verspätete Kündigung zeigt das Beispiel oben
+    (`kuendigungRechtzeitig`). -/
 theorem ohne_kuendigung_keine_leistungsfreiheit (v : Verletzung)
-    (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none) :
+    (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none)
+    (hn : v.kenntnisErstNachFall = false) :
     folge v = .keineLeistungsfreiheit := by
-  simp [folge, hz, hk, kuendigungRechtzeitig]
+  simp [folge, hz, hk, hn, kuendigungRechtzeitig]
+
+/-- Befund (OGH RS0080523, 7 Ob 33/09t): Erfährt der Versicherer erst nach dem Versicherungsfall von der
+    Verletzung, hängt die Leistungsfreiheit nicht von einer Kündigung ab; ohne Kündigung bleibt sie
+    erhalten, wenn die übrigen Voraussetzungen vorliegen (hier: vorsätzliche Verletzung, Bedingungen
+    zugegangen). -/
+theorem kenntnis_nach_fall_kein_kuendigungszwang (v : Verletzung)
+    (hz : v.zeitpunkt = .vorVersicherungsfall) (hv : v.verschulden = .vorsatz)
+    (hk : v.kuendigung = none) (hn : v.kenntnisErstNachFall = true)
+    (hz1 : v.leistungsfreiheitVereinbart = true) (hm : v.zweck.bloesseMeldung = false)
+    (hg : v.zweck.gefahrminderung = false) (ha : v.zweck.aequivalenz = false) :
+    folge v = .leistungsfrei := by
+  simp [folge, hz, hv, hk, hn, hz1, hm, hg, ha, Verschulden.fahrlaessig]
 
 /-- Befund (§ 6 Abs 1a Satz 2): Bei einer bloßen Meldung (vor dem Versicherungsfall) kann es nur dann zu
     einer Folge kommen, wenn die Obliegenheit vorsätzlich verletzt wurde. -/

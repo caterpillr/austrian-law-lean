@@ -100,10 +100,23 @@ einschließlich dem Endtag.
   Information), die Verständigung von Jugendhilfe und Opferschutzeinrichtung (Abs 4), die Dokumentation
   (Abs 6), die Aufhebung durch die Sicherheitsbehörde (Abs 7 Satz 2 und 3), das Verfahren zur Ladung.
 * Die Obergrenze bei Zurückziehung: der Wortlaut des Abs 10 Satz 2 nennt keine (`ende` nimmt den
-  Wortlaut, das Modell gibt für diesen Fall keine Höchstgrenze). **Offen:** Das Verbot kann im Modell
-  dann länger dauern als vier Wochen (`ende 0 (.zurueckgezogen 10 40) = 40`) und damit länger als das
-  vorläufige Waffenverbot (28 Tage, `WaffG.Vorlaeufig`); ob die Vierwochengrenze des Satzes 1 auch für
-  Satz 2 gilt, entscheidet der Wortlaut nicht (Issue-Entwurf).
+  Wortlaut, das Modell gibt für diesen Fall keine Höchstgrenze). Das Verbot kann im Modell dann länger
+  dauern als vier Wochen (`ende 0 (.zurueckgezogen 10 40) = 40`) und damit länger als das vorläufige
+  Waffenverbot (28 Tage, `WaffG.Vorlaeufig`). Die Entstehung stützt den Wortlaut, entscheidet die
+  Frage aber nicht (Issue #17, teilweise beantwortet): Vor BGBl. I Nr. 105/2019 (RIS, Fassung vom
+  1. Juni 2019, § 38a Abs 8) stand die Vierwochengrenze nur beim Satz über die Verlängerung („so
+  verlängert sich das Betretungsverbot bis zum Zeitpunkt der Zustellung der Entscheidung des
+  ordentlichen Gerichts an den Antragsgegner, längstens jedoch auf vier Wochen ab Anordnung“); für die
+  Zurückziehung hieß es: „bei Zurückziehung des Antrags nach Eintritt der Verlängerung des
+  Betretungsverbotes, sobald die Sicherheitsbehörde von der Zurückziehung durch Mitteilung des
+  ordentlichen Gerichts Kenntnis erlangt“. Weil dort schon die Verlängerung selbst auf vier Wochen
+  begrenzt war, konnte die Kenntnis von der Zurückziehung das Verbot nur verkürzen, nicht über vier
+  Wochen hinaus verlängern; das spricht für die Vierwochengrenze auch bei Zurückziehung. Die Erläuterungen zum
+  Initiativantrag 970/A XXVI. GP (Besonderer Teil zu Abs 10) sagen, Abs 10 entspreche „grundsätzlich
+  dem geltenden Abs. 8 zweiter bis letzter Satz, wobei lediglich sprachliche Überarbeitungen ohne
+  inhaltliche Änderungen vorgenommen wurden“; allerdings ist „frühestens jedoch zwei Wochen“ in Satz 2
+  neu, die Fassung ist also nicht ganz unverändert. Eine Entscheidung oder Äußerung zur Höchstdauer bei
+  Zurückziehung wurde nicht gefunden.
 * Rechtsschutz (Maßnahmenbeschwerde, § 88 SPG) und Zuständigkeit.
 * Die Zählung „während der ersten drei Tage seiner Geltung“ (Abs 5 Satz 2) ist im Modell der Zeitraum
   vom Tag der Anordnung bis einschließlich drei Tage danach (großzügig; die genaue Zählung ist nicht

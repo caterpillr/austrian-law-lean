@@ -315,12 +315,14 @@ theorem unverschuldet_kein_regress (a : Art) (b : Bool) (v : VersVG.Obliegenheit
   · rw [h]
 
 /-- Befund (§ 6 Abs 1 Satz 3 VersVG): Hat der Versicherer überhaupt nicht gekündigt, gibt es vor dem
-    Versicherungsfall keine Leistungsfreiheit (Ausnahme nach RS0080523 siehe `VersVG/Obliegenheit`). -/
+    Versicherungsfall keine Leistungsfreiheit, es sei denn, der Versicherer erfuhr erst nach dem
+    Versicherungsfall davon (RS0080523, `kenntnisErstNachFall`, siehe `VersVG/Obliegenheit`). -/
 theorem kein_regress_ohne_kuendigung (a : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
-    (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none) (e : Nat) :
+    (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none)
+    (hn : v.kenntnisErstNachFall = false) (e : Nat) :
     pruefe a b v e = .keineLeistungsfreiheit := by
   have h : VersVG.Obliegenheit.folge v = .keineLeistungsfreiheit :=
-    VersVG.Obliegenheit.ohne_kuendigung_keine_leistungsfreiheit v hz hk
+    VersVG.Obliegenheit.ohne_kuendigung_keine_leistungsfreiheit v hz hk hn
   unfold pruefe
   split
   · rfl

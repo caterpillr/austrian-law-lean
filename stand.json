@@ -5352,6 +5352,16 @@
       "kurz": "EO",
       "gesetzesnummer": "10001700",
       "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40233593",
+      "dateien": [
+        "AustrianLawLean/EO/Gewaltschutz.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
       "nummer": "290",
       "dokumentnummer": "NOR40233791",
       "dateien": [
@@ -9043,6 +9053,17 @@
       ]
     },
     {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12010626",
+      "dateien": [
+        "AustrianLawLean/WaffG/Waffenverbot.lean"
+      ],
+      "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
+    },
+    {
       "kurz": "WaffG",
       "gesetzesnummer": "10006016",
       "art": "§",
@@ -9442,6 +9463,7 @@
       "dokumentnummer": "NOR12020258",
       "dateien": [
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean"
       ],
       "notiz": "Abs 2 zitiert"
@@ -9454,6 +9476,7 @@
       "dokumentnummer": "NOR40138482",
       "dateien": [
         "AustrianLawLean/ZPO/Verfahrensgang.lean",
+        "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean"
       ],
       "notiz": "Abs 2 zitiert"
@@ -9636,6 +9659,17 @@
         "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
       "notiz": "Art 1 § 6; Abs 2 zitiert"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40279824",
+      "dateien": [
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+      ],
+      "notiz": "Art 1 § 31a; Abs 2 zitiert"
     },
     {
       "kurz": "VersVG",

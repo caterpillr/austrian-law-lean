@@ -46,8 +46,14 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
   rechtliche Schicksal des Betretungsverbotes“. Der Rechtssatz betrifft die **Bekämpfbarkeit** (kein
   eigener Bescheid und keine eigene Maßnahme, gegen die man sich wehren könnte), nicht die Dauer. Er
   sagt nicht, dass das Waffenverbot mit dem Betretungsverbot endet oder aufgehoben wird; das Modell
-  folgt für das Ende allein dem Wortlaut des § 13 Abs 4. Ob eine frühere Aufhebung des
-  Betretungsverbots (§ 38a Abs 7 SPG) auch das Waffenverbot beseitigt, ist offen (siehe unten).
+  folgt für das Ende dem Wortlaut des § 13 Abs 4, den die Materialien bestätigen (siehe unten).
+* **ErläutRV 1101 BlgNR XXVII. GP** (Regierungsvorlage zu BGBl. I Nr. 211/2021, Besonderer Teil zu § 13
+  Abs 1; parlament.gv.at, Dokument `fname_1002355`, Materialien, keine Rechtsprechung): „Das mit
+  Anordnung eines Betretungs- und Annäherungsverbotes gemäß § 38a SPG als ausgesprochen geltende
+  vorläufige Waffenverbot soll auch in diesen Fällen vier Wochen andauern, es sei denn die Behörde hebt
+  es früher auf oder die sichergestellten Gegenstände werden zu einem früheren Zeitpunkt wieder
+  ausgefolgt (§ 13 Abs. 4).“ Als Beendigungsgründe nennen die Materialien nur die Aufhebung durch die
+  Behörde (Abs 2, 3) und die Ausfolgung, nicht die Aufhebung des Betretungsverbots.
 * **VwGH Ro 2023/01/0009** (ECLI:AT:VWGH:2024:RO2023010009.J07): Auch das in § 13 Abs 1 zweiter Satz
   WaffG vorgesehene vorläufige Waffenverbot ist von der Zurechnungsfähigkeit des Adressaten im
   Zeitpunkt der Anordnung nicht abhängig.
@@ -66,9 +72,11 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
   rechtzeitig mitgeteiltem Antrag und ohne Zurückziehung endet es spätestens zugleich mit dem
   Waffenverbot, nie danach. Bei früherer Sicherstellung oder Aufhebung gilt das nicht (Beispiel:
   Sicherstellung zwei Tage vor der Anordnung am Tag 10 beendet das Waffenverbot am Tag 36, ein Verbot
-  mit Antrag am Tag 38). **Offen:** Ob das Waffenverbot auch dann vier Wochen läuft, wenn das
-  Betretungsverbot vorher aufgehoben wird (§ 38a Abs 7 SPG), sagt der Wortlaut nicht; VwGH Ra
-  2023/01/0038 betrifft nur die Bekämpfbarkeit.
+  mit Antrag am Tag 38). Wird das Betretungsverbot vorher aufgehoben (§ 38a Abs 7 SPG), läuft das
+  Waffenverbot nach Wortlaut und Materialien (ErläutRV 1101 BlgNR XXVII. GP, siehe oben) trotzdem
+  vier Wochen, weil nur die Aufhebung durch die Behörde nach Abs 2 oder 3 und die Ausfolgung es früher
+  beenden; eine Entscheidung dazu gibt es nicht (VwGH Ra 2023/01/0038 betrifft nur die
+  Bekämpfbarkeit). Das Modell setzt das so um.
 * **Vier Wochen höchstens (`befristet_hoechstens_vier_wochen_ab_aussprache`):** Das befristete
   vorläufige Waffenverbot nach Abs 4 dauert höchstens vier Wochen ab der Aussprache; sein Beginn liegt
   nie nach der Aussprache (`beginn_nicht_nach_aussprache`) und fällt auf den Tag der Sicherstellung,
@@ -84,8 +92,9 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
 * „Grund zur Annahme“ und „Gefahr im Verzug“ (Parameter), die Sicherstellung und ihre Durchführung
   (Abs 1 Z 1 und 2, Abs 1a, § 50 SPG), die Bestätigung an den Betroffenen, die Information der Behörde
   (Abs 2 Satz 1), die Ausfolgung nach Abs 3.
-* Ob das mit dem Betretungsverbot als ausgesprochen geltende vorläufige Waffenverbot mit dessen
-  vorzeitiger Aufhebung (§ 38a Abs 7 SPG) endet (offen, Issue-Entwurf).
+* Eine Entscheidung dazu, ob das mit dem Betretungsverbot als ausgesprochen geltende vorläufige
+  Waffenverbot mit dessen vorzeitiger Aufhebung (§ 38a Abs 7 SPG) endet (Issue #14): Wortlaut und
+  Materialien sprechen dagegen, Rechtsprechung fehlt.
 * Ob das „im sozialen Nahraum“ in Abs 5 für alle drei Gruppen von Delikten gilt: das Modell nimmt als
   Parameter, ob eine Verständigung über ein Katalogdelikt vorliegt.
 * Das Waffenverbot nach § 12 WaffG (siehe `WaffG.Waffenverbot`), die Verständigung des Gerichts

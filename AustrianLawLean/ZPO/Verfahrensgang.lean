@@ -65,7 +65,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "ZPO §501" --gericht Justiz` (für § 27, 244, 248, 464 nicht gesondert
+Zu § 27 Abs 2 (Issue #21): **OGH 16. 2. 2005, 7 Ob 10/05d** (RS0119921): „Gemäß § 27 Abs 2 ZPO sind
+streitige Ehescheidungssachen nach § 49 Abs 2 Z 2a JN […] vor den Bezirksgerichten von der (absoluten)
+Anwaltspflicht nach § 27 Abs 1 ZPO nur für das Verfahren erster Instanz ausgenommen; im
+Rechtsmittelverfahren herrscht indes volle Anwaltspflicht“ (mit Hinweis auf Zib in Fasching/Konecny);
+ebenso für einstweilige Verfügungen im Zusammenhang damit: Ausnahmen „nur vor den Bezirksgerichten und
+den Gerichtshöfen erster Instanz (§ 52 Satz 2 EO), nicht also auch vor dem Obersten Gerichtshof“, und
+Rechtsmittel „unterliegen auch der absoluten Anwaltspflicht“ (RS0119921). Die Entscheidung betrifft
+Ehescheidungssachen; dass dasselbe für die übrigen wertunabhängigen Bezirksgerichtssachen des § 49 Abs 2
+JN (etwa Besitzstörung) gilt, ist eine **Analogie** aus demselben Text des Abs 2 (keine Entscheidung
+gefunden). RS0120327 (OGH): Eine Rechtssache, die in die Zuständigkeit des Landesgerichts fällt, ist
+nicht befreit, wenn sie fälschlich vor dem Bezirksgericht verhandelt wird.
+
+Abfrage `ris.py judikatur "ZPO §501" --gericht Justiz` (für § 244, 248, 464 nicht gesondert
 abgefragt). Ergebnis zu § 501:
 * **OGH RS0111425:** „Es kommt nicht darauf an, wie die geltend gemachten Berufungsgründe bezeichnet
   werden, sondern darauf, welchem Berufungsgrund die Ausführungen im Rechtsmittel zu zuzählen sind.“
@@ -78,8 +90,10 @@ abgefragt). Ergebnis zu § 501:
 
 * **5 000 Euro sind die Schwelle der absoluten Anwaltspflicht vor dem Bezirksgericht
   (`anwaltspflicht_grenze`):** Bei 5 000,00 Euro Streitwert besteht sie nicht, bei 5 000,01 Euro besteht
-  sie. Vor allen höheren Gerichten besteht sie, außer bei den Ausnahmen des Abs 2 (wertunabhängige
-  Bezirksgerichtssachen, Handlung in der Gerichtskanzlei; `hoehere_gerichte_ohne_ausnahme_anwalt`);
+  sie. Vor allen höheren Gerichten besteht sie, auch in wertunabhängigen Bezirksgerichtssachen (Abs 2:
+  nur das Verfahren vor dem Bezirksgericht ist ausgenommen, OGH 7 Ob 10/05d; im Rechtsmittelverfahren
+  volle Anwaltspflicht), außer für Erklärungen in der Gerichtskanzlei
+  (`hoehere_gerichte_nur_kanzlei_ausgenommen`);
   Vergleiche vor einem Bezirksgericht sind nach Abs 3 ausgenommen, vor höheren Gerichten nicht
   (`vergleich_hoeheres_gericht_anwalt`). Erweiterung des Klagebegehrens über 5 000 Euro in der
   Tagsatzung löst sie nicht aus (`erweiterung_ohne_anwalt`); das gilt nur für diese Tagsatzung, für
@@ -145,7 +159,9 @@ structure Handlung where
   /-- Streitwert in Cent. -/
   streitwert : Nat
   /-- Die Sache gehört von Gesetzes wegen ohne Rücksicht auf den Wert vor die Bezirksgerichte
-      (§ 27 Abs 2, etwa die Fälle des § 49 Abs 2 JN). -/
+      (§ 27 Abs 2, etwa die Fälle des § 49 Abs 2 JN). Wirkt nur vor dem Bezirksgericht
+      (`Ebene.bezirksgericht`); im Rechtsmittelverfahren vor höheren Gerichten besteht die absolute
+      Anwaltspflicht (OGH 7 Ob 10/05d). -/
   wertunabhaengigBezirksgericht : Bool := false
   /-- Rechtsstreitigkeit nach § 502 Abs 5 Z 3 ZPO (Verbandsklage mit abgetretenem Anspruch). -/
   verbandsklage : Bool := false
@@ -158,15 +174,16 @@ structure Handlung where
   deriving DecidableEq, Repr
 
 /-- § 27 ZPO: Besteht absolute Anwaltspflicht? `false` heißt nur: keine absolute Anwaltspflicht (eine
-    relative nach § 29 ZPO ist nicht modelliert). Die Ausnahmen des Abs 2 (wertunabhängige
-    Bezirksgerichtssachen, Gerichtskanzlei) gelten auf jeder Ebene (offen für das Rechtsmittelverfahren,
-    siehe Issue-Entwurf); die Ausnahme des Abs 3 (Erweiterung, Vergleich) nur vor dem Bezirksgericht. -/
+    relative nach § 29 ZPO ist nicht modelliert). Die Ausnahme des Abs 2 für Erklärungen in der
+    Gerichtskanzlei gilt auf jeder Ebene; die Ausnahmen für wertunabhängige Bezirksgerichtssachen
+    (Abs 2) und für Erweiterung und Vergleich (Abs 3) nur vor dem Bezirksgericht, nicht im
+    Rechtsmittelverfahren (OGH 7 Ob 10/05d, siehe Rechtsprechung). -/
 def absoluteAnwaltspflicht (e : Ebene) (h : Handlung) : Bool :=
-  if h.wertunabhaengigBezirksgericht || h.inGerichtskanzlei then false
+  if h.inGerichtskanzlei then false
   else match e with
     | .hoehereGerichte => true
     | .bezirksgericht =>
-      if h.erweiterungOderVergleich then false
+      if h.wertunabhaengigBezirksgericht || h.erweiterungOderVergleich then false
       else decide (grenzeAnwaltspflicht < h.streitwert) || h.verbandsklage
 
 /-- Hindernisse gegen den Zahlungsbefehl (§ 244 Abs 1 und 2). -/
@@ -284,10 +301,12 @@ theorem anwaltspflicht_grenze :
     absoluteAnwaltspflicht .bezirksgericht { streitwert := 500001 } = true := by
   decide
 
-theorem hoehere_gerichte_ohne_ausnahme_anwalt (h : Handlung)
-    (a : h.wertunabhaengigBezirksgericht = false) (b : h.inGerichtskanzlei = false) :
+/-- Vor höheren Gerichten besteht die absolute Anwaltspflicht immer, auch in wertunabhängigen
+    Bezirksgerichtssachen; ausgenommen sind nur Erklärungen in der Gerichtskanzlei (§ 27 Abs 2). -/
+theorem hoehere_gerichte_nur_kanzlei_ausgenommen (h : Handlung)
+    (b : h.inGerichtskanzlei = false) :
     absoluteAnwaltspflicht .hoehereGerichte h = true := by
-  simp [absoluteAnwaltspflicht, a, b]
+  simp [absoluteAnwaltspflicht, b]
 
 /-- § 27 Abs 3: Der Vergleich ist nur „vor einem Bezirksgericht“ ausgenommen; ein Vergleich vor dem
     Landesgericht (Ebene `hoehereGerichte`) unterliegt der absoluten Anwaltspflicht. -/
@@ -357,6 +376,10 @@ example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 520000 } = true
 example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 90000000, wertunabhaengigBezirksgericht := true }
     = false := by decide
 example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100 } = true := by decide
+/-- Berufung in einer Besitzstörungssache (wertunabhängige Bezirksgerichtssache) vor dem Landesgericht:
+    Anwaltspflicht; erste Instanz vor dem Bezirksgericht: keine. -/
+example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100, wertunabhaengigBezirksgericht := true }
+    = true := by decide
 example : absoluteAnwaltspflicht .hoehereGerichte { streitwert := 100, inGerichtskanzlei := true } = false := by
   decide
 example : absoluteAnwaltspflicht .bezirksgericht { streitwert := 100, verbandsklage := true } = true := by
