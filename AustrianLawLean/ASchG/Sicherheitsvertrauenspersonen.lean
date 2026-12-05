@@ -1,0 +1,210 @@
+/-!
+# Sicherheitsvertrauenspersonen nach der Betriebsgröße (§ 10 ASchG, § 130 Abs 1 Z 12 ASchG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ArbeitnehmerInnenschutzgesetz (ASchG)
+§ 10 (`NOR40166425`), § 130 (`NOR40196065`). Künftige Fassungen: keine angekündigt (abgefragt mit
+`--datum 2027-07-01`).
+
+Zitate:
+* **§ 10 Abs 1 Satz 3 ASchG:** „Sicherheitsvertrauenspersonen sind Arbeitnehmervertreter/innen mit einer
+  besonderen Funktion bei der Sicherheit und beim Gesundheitsschutz der Arbeitnehmer/innen.“
+* **§ 10 Abs 2 Z 1 ASchG:** „Sicherheitsvertrauenspersonen sind zu bestellen, wenn in einem Betrieb
+  regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden.“
+* **§ 10 Abs 2 Z 3 ASchG:** „Die Bestellung bedarf der Zustimmung der zuständigen Belegschaftsorgane.“
+* **§ 10 Abs 2 Z 4 Satz 2 ASchG:** „Für jene Arbeitsstätten des Betriebes, in denen regelmäßig mehr als
+  50 Arbeitnehmer beschäftigt werden, muß eine gesonderte Bestellung von Sicherheitsvertrauenspersonen
+  erfolgen.“
+* **§ 10 Abs 3 ASchG:** „Abs. 2 gilt sinngemäß für jene nicht unter den II. Teil des
+  Arbeitsverfassungsgesetzes fallenden Betriebe, in denen Organe der Personalvertretung nach bundes- oder
+  landesgesetzlichen Vorschriften bestehen.“
+* **§ 10 Abs 4 Z 1 und 2 ASchG:** „Für Arbeitsstätten, in denen regelmäßig mehr als 10 Arbeitnehmer
+  beschäftigt werden, sind Sicherheitsvertrauenspersonen zu bestellen. Die auf Baustellen und
+  auswärtigen Arbeitsstellen beschäftigten Arbeitnehmer sind einzurechnen. 2. Über die beabsichtigte
+  Bestellung sind alle Arbeitnehmer schriftlich zu informieren. Wenn mindestens ein Drittel der
+  Arbeitnehmer binnen vier Wochen gegen die beabsichtigte Bestellung schriftlich Einwände erhebt, muß
+  eine andere Person bestellt werden.“
+* **§ 10 Abs 5 ASchG:** „Die Bestellung von Sicherheitsvertrauenspersonen hat auf die Dauer von vier
+  Jahren zu erfolgen. Eine vorzeitige Abberufung von Sicherheitsvertrauenspersonen hat bei Betrieben im
+  Sinne der Abs. 2 und 3 auf Verlangen der zuständigen Belegschaftsorgane, im Fall des Abs. 4 auf
+  Verlangen von mindestens einem Drittel der Arbeitnehmer zu erfolgen.“
+* **§ 10 Abs 6 Satz 1 ASchG:** „Als Sicherheitsvertrauenspersonen dürfen nur Arbeitnehmer/innen bestellt
+  werden.“
+* **§ 10 Abs 9 Satz 2 ASchG:** „Den Sicherheitsvertrauenspersonen kann die Verantwortlichkeit für die
+  Einhaltung von Arbeitnehmerschutzvorschriften nicht rechtswirksam übertragen werden.“
+* **§ 130 Abs 1 Eingang und Z 12 ASchG:** „Eine Verwaltungsübertretung, die mit Geldstrafe von 166 bis
+  8 324 €, im Wiederholungsfall mit Geldstrafe von 333 bis 16 659 € zu bestrafen ist, begeht, wer als
+  Arbeitgeber entgegen diesem Bundesgesetz oder den dazu erlassenen Verordnungen […] 12. die
+  Verpflichtung zur Bestellung von Sicherheitsvertrauenspersonen in Betrieben gemäß § 10 Abs. 2 und 3,
+  in denen regelmäßig mehr als 50 Arbeitnehmer beschäftigt werden, oder in Arbeitsstätten gemäß § 10
+  Abs. 4, in denen regelmäßig mehr als 50 Arbeitnehmer beschäftigt werden, oder die Pflichten
+  gegenüber den Sicherheitsvertrauenspersonen verletzt,“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "ASchG §10" --gericht Justiz` (keine Treffer) und `--gericht Vwgh`
+(6 Rechtssätze).
+* **VwGH 2005/02/0198** (23. 5. 2006, ECLI:AT:VWGH:2006:2005020198.X01): § 10 Abs 9 Satz 2 „regelt zwar
+  ausdrücklich nur, dass (bereits bestellte) Sicherheitsvertrauenspersonen nicht rechtswirksam zu
+  verantwortlichen Beauftragten […] bestellt werden können“; aus der „Unvereinbarkeit“ dieser beiden
+  Funktionen ist der Schluss zu ziehen, dass „umgekehrt auch die Bestellung eines solchen
+  verantwortlichen Beauftragten zur Sicherheitsvertrauensperson nicht rechtswirksam erfolgen kann“. Das
+  Modell setzt das in `bestellbar` um (Rechtsprechungssatz über den Wortlaut hinaus).
+
+## Befunde
+
+* **Pflicht ab dem elften Arbeitnehmer (`pflicht_iff`):** Sicherheitsvertrauenspersonen sind zu
+  bestellen, wenn regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden, im Betrieb mit
+  Belegschaftsorgan (Abs 2, 3) wie in der Arbeitsstätte ohne (Abs 4); nur das Verfahren unterscheidet
+  sich (`bestellung_mit_organ_ohne_einwandsrecht`, `bestellung_ohne_organ_ohne_zustimmungsrecht`).
+* **Die Pflicht ist zwischen 11 und 50 Arbeitnehmern nach Z 12 nicht strafbar (`luecke_11_bis_50`):**
+  Wer in einer Arbeitsstätte mit 11 bis 50 Arbeitnehmern keine Sicherheitsvertrauensperson bestellt,
+  verletzt Abs 2 oder 4, begeht aber nach dem Wortlaut der Z 12 des § 130 Abs 1 keine
+  Verwaltungsübertretung; die Strafbarkeit der Nichtbestellung beginnt dort erst bei mehr als 50. Ob
+  eine andere Ziffer des § 130 greift, ist im Modell nicht entschieden (nur Z 12 ist modelliert).
+* **Das Drittel (`einwand_bei_genau_einem_drittel`):** Genau ein Drittel der Arbeitnehmer genügt für
+  den Einwand (mindestens ein Drittel); ein Arbeitnehmer weniger nicht.
+* **Gesonderte Bestellung (`gesondert_pflicht_iff`):** Nur im Betrieb mit Belegschaftsorgan muss für
+  eine Arbeitsstätte mit mehr als 50 Arbeitnehmern gesondert bestellt werden.
+
+**Annahmen:** Die Arbeitnehmerzahl ist die regelmäßig beschäftigte (ganze Köpfe); ob jemand
+„Arbeitnehmer“ ist oder „regelmäßig“ beschäftigt wird, ist ein Parameter. Die Viermonatsfrist ist nicht
+tagegenau, die Einwände sind als in der Frist erhoben gezählt. Betrieb und Arbeitsstätte werden mit
+derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbeitsstätte).
+
+## Nicht modelliert
+
+* Die Mindestanzahl der Sicherheitsvertrauenspersonen (Abs 1 Satz 2; nach der Arbeitnehmerzahl durch
+  Verordnung festgelegt, nicht im Modell), Bestellung für Baustellen (Abs 2 Z 4, Abs 4 Z 3), Mitteilung
+  an das Arbeitsinspektorat (Abs 8), Ausbildung und Zeit (Abs 6, 7), Aufgaben und Rechte
+  (§§ 11 ff, 13), Kündigungsschutz (siehe `ArbVG/Kuendigungsanfechtung`, Motiv lit g).
+* Die weiteren Fälle der Z 12 („Pflichten gegenüber den Sicherheitsvertrauenspersonen“) und alle
+  anderen Strafziffern; die Strafhöhe steht in `ASchG/Strafbestimmungen`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen
+
+/-- Betrieb oder Arbeitsstätte. -/
+structure Stelle where
+  /-- Regelmäßig beschäftigte Arbeitnehmer (§ 10 Abs 2 Z 1, Abs 4 Z 1; Baustellen und auswärtige
+      Arbeitsstellen eingerechnet). -/
+  arbeitnehmer : Nat
+  /-- Es bestehen Belegschaftsorgane (Betriebsrat, § 10 Abs 2) oder Organe der Personalvertretung
+      (Abs 3). -/
+  belegschaftsorgan : Bool
+  deriving DecidableEq, Repr
+
+/-- § 10 Abs 2 Z 1, Abs 3 und Abs 4 Z 1: Sicherheitsvertrauenspersonen sind zu bestellen, wenn
+    regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden. -/
+def pflicht (s : Stelle) : Bool := decide (10 < s.arbeitnehmer)
+
+/-- § 10 Abs 2 Z 4 Satz 2 (mit Abs 3): Für eine Arbeitsstätte mit mehr als 50 Arbeitnehmern muss in
+    einem Betrieb mit Belegschaftsorgan gesondert bestellt werden. Im Fall des Abs 4 Z 3 ist die
+    gesonderte Bestellung nur für Baustellen und auswärtige Arbeitsstellen vorgesehen. -/
+def gesondertPflicht (s : Stelle) : Bool := s.belegschaftsorgan && decide (50 < s.arbeitnehmer)
+
+/-- Mindestens ein Drittel: § 10 Abs 4 Z 2 Satz 2 und Abs 5 Satz 2 (`n` Arbeitnehmer, `k` davon). -/
+def mindestensEinDrittel (n k : Nat) : Bool := decide (0 < n) && decide (n ≤ 3 * k)
+
+/-- § 10 Abs 2 Z 3 und Abs 4 Z 2: Ist die Bestellung wirksam? Mit Belegschaftsorgan bedarf sie dessen
+    Zustimmung (`organStimmtZu`). Ohne Belegschaftsorgan sind alle Arbeitnehmer zu informieren; erhebt
+    mindestens ein Drittel (`einwendende`) binnen vier Wochen schriftlich Einwände, muss eine andere
+    Person bestellt werden. -/
+def bestellungWirksam (s : Stelle) (organStimmtZu : Bool) (einwendende : Nat) : Bool :=
+  if s.belegschaftsorgan then organStimmtZu
+  else !(mindestensEinDrittel s.arbeitnehmer einwendende)
+
+/-- § 10 Abs 5 Satz 2: Eine vorzeitige Abberufung hat zu erfolgen auf Verlangen der Belegschaftsorgane
+    (`organVerlangt`), ohne Belegschaftsorgan auf Verlangen von mindestens einem Drittel der
+    Arbeitnehmer (`verlangende`). -/
+def abberufungMuss (s : Stelle) (organVerlangt : Bool) (verlangende : Nat) : Bool :=
+  if s.belegschaftsorgan then organVerlangt else mindestensEinDrittel s.arbeitnehmer verlangende
+
+/-- § 10 Abs 5 Satz 1: Dauer der Bestellung in Jahren. -/
+def bestellungsdauerJahre : Nat := 4
+
+/-- § 10 Abs 6 Satz 1, Abs 9 Satz 2 und VwGH 2005/02/0198: Bestellbar ist nur, wer Arbeitnehmer ist, die
+    persönlichen und fachlichen Voraussetzungen erfüllt (Abs 6 Satz 2, Parameter) und nicht
+    verantwortlicher Beauftragter für die Einhaltung der Arbeitnehmerschutzvorschriften ist. Der letzte
+    Punkt steht nicht im Wortlaut, sondern im Rechtssatz des VwGH. -/
+def bestellbar (istArbeitnehmer voraussetzungenErfuellt verantwortlicherBeauftragter : Bool) : Bool :=
+  istArbeitnehmer && voraussetzungenErfuellt && !verantwortlicherBeauftragter
+
+/-- § 130 Abs 1 Z 12 (erster Fall): Die Nichtbestellung ist als Verwaltungsübertretung nach dieser
+    Ziffer nur strafbar, wenn die Pflicht besteht und regelmäßig mehr als 50 Arbeitnehmer beschäftigt
+    werden. Andere Ziffern sind nicht berücksichtigt. -/
+def strafbarNachZ12 (s : Stelle) (bestellt : Bool) : Bool :=
+  pflicht s && !bestellt && decide (50 < s.arbeitnehmer)
+
+/-- Die Pflicht besteht genau ab dem elften Arbeitnehmer. -/
+theorem pflicht_iff (s : Stelle) : pflicht s = true ↔ 11 ≤ s.arbeitnehmer := by
+  simp [pflicht]; omega
+
+/-- Mehr Arbeitnehmer lassen die Pflicht nie wegfallen. -/
+theorem pflicht_monoton (s t : Stelle) (h : s.arbeitnehmer ≤ t.arbeitnehmer)
+    (hp : pflicht s = true) : pflicht t = true := by
+  simp [pflicht] at *; omega
+
+/-- Zwischen 11 und 50 Arbeitnehmern besteht die Pflicht, die Nichtbestellung ist aber nach Z 12 nicht
+    strafbar. -/
+theorem luecke_11_bis_50 (s : Stelle) (h1 : 11 ≤ s.arbeitnehmer) (h2 : s.arbeitnehmer ≤ 50) :
+    pflicht s = true ∧ strafbarNachZ12 s false = false := by
+  simp [pflicht, strafbarNachZ12]; omega
+
+/-- Strafbar nach Z 12 ist die Nichtbestellung nur bei bestehender Pflicht und mehr als 50
+    Arbeitnehmern. -/
+theorem strafbar_nur_wenn (s : Stelle) (b : Bool) (h : strafbarNachZ12 s b = true) :
+    pflicht s = true ∧ 50 < s.arbeitnehmer ∧ b = false := by
+  cases b <;> simp [strafbarNachZ12, pflicht] at * <;> omega
+
+/-- Wer bestellt hat, ist nach Z 12 (erster Fall) nie strafbar. -/
+theorem bestellt_nie_strafbar (s : Stelle) : strafbarNachZ12 s true = false := by
+  simp [strafbarNachZ12]
+
+/-- Mit Belegschaftsorgan entscheiden dessen Zustimmung, nicht die Einwände der Arbeitnehmer. -/
+theorem bestellung_mit_organ_ohne_einwandsrecht (n : Nat) (z : Bool) (e e' : Nat) :
+    bestellungWirksam { arbeitnehmer := n, belegschaftsorgan := true } z e
+      = bestellungWirksam { arbeitnehmer := n, belegschaftsorgan := true } z e' := by
+  simp [bestellungWirksam]
+
+/-- Ohne Belegschaftsorgan hat eine Zustimmung nichts zu sagen; es zählen allein die Einwände. -/
+theorem bestellung_ohne_organ_ohne_zustimmungsrecht (n : Nat) (z z' : Bool) (e : Nat) :
+    bestellungWirksam { arbeitnehmer := n, belegschaftsorgan := false } z e
+      = bestellungWirksam { arbeitnehmer := n, belegschaftsorgan := false } z' e := by
+  simp [bestellungWirksam]
+
+/-- Genau ein Drittel genügt für den Einwand, ein Arbeitnehmer weniger nicht (bei 30 Arbeitnehmern:
+    10 ja, 9 nein). -/
+theorem einwand_bei_genau_einem_drittel :
+    mindestensEinDrittel 30 10 = true ∧ mindestensEinDrittel 30 9 = false := by
+  decide
+
+/-- Die gesonderte Bestellung ist Pflicht genau dann, wenn Belegschaftsorgane bestehen und mehr als
+    50 Arbeitnehmer beschäftigt sind. -/
+theorem gesondert_pflicht_iff (s : Stelle) :
+    gesondertPflicht s = true ↔ s.belegschaftsorgan = true ∧ 51 ≤ s.arbeitnehmer := by
+  simp [gesondertPflicht]; omega
+
+/-- Beispiele, damit beide Ausgänge jeder Entscheidung vorkommen. -/
+example :
+    pflicht { arbeitnehmer := 10, belegschaftsorgan := false } = false ∧
+    pflicht { arbeitnehmer := 11, belegschaftsorgan := false } = true ∧
+    gesondertPflicht { arbeitnehmer := 60, belegschaftsorgan := true } = true ∧
+    gesondertPflicht { arbeitnehmer := 60, belegschaftsorgan := false } = false ∧
+    bestellungWirksam { arbeitnehmer := 30, belegschaftsorgan := false } false 9 = true ∧
+    bestellungWirksam { arbeitnehmer := 30, belegschaftsorgan := false } false 10 = false ∧
+    bestellungWirksam { arbeitnehmer := 30, belegschaftsorgan := true } true 30 = true ∧
+    bestellungWirksam { arbeitnehmer := 30, belegschaftsorgan := true } false 0 = false ∧
+    abberufungMuss { arbeitnehmer := 30, belegschaftsorgan := true } true 0 = true ∧
+    abberufungMuss { arbeitnehmer := 30, belegschaftsorgan := false } false 10 = true ∧
+    abberufungMuss { arbeitnehmer := 30, belegschaftsorgan := false } true 9 = false ∧
+    bestellbar true true false = true ∧ bestellbar true true true = false ∧
+    bestellbar false true false = false ∧
+    strafbarNachZ12 { arbeitnehmer := 51, belegschaftsorgan := true } false = true ∧
+    strafbarNachZ12 { arbeitnehmer := 50, belegschaftsorgan := true } false = false := by
+  decide
+
+end AustrianLawLean.ASchG.Sicherheitsvertrauenspersonen

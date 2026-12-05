@@ -4236,7 +4236,8 @@
       "dokumentnummer": "NOR40245727",
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
-        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
       ]
     },
     {
@@ -16256,6 +16257,119 @@
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
       ],
       "notiz": "nur Abs 1 (Auszug) zitiert"
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40144391",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gefahrenermittlung.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12108902",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gefahrenermittlung.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40166425",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sicherheitsvertrauenspersonen.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40144429",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40026465",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40079667",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivdienste.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40245746",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivdienste.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40245747",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivdienste.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40144433",
+      "dateien": [
+        "AustrianLawLean/ASchG/Praeventivdienste.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ]
+    },
+    {
+      "kurz": "ASchG",
+      "gesetzesnummer": "10008910",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40196065",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gefahrenermittlung.lean",
+        "AustrianLawLean/ASchG/Sicherheitsvertrauenspersonen.lean",
+        "AustrianLawLean/ASchG/Strafbestimmungen.lean",
+        "AustrianLawLean/Faelle/Planungsbuero.lean"
+      ],
+      "notiz": "Abs 1 (Z 5, 6, 7, 12, 25, 27, 27c), Abs 2 und Abs 4 zitiert; Rahmen modelliert"
     }
   ],
   "judikatur": [
@@ -18996,6 +19110,39 @@
       "dateien": [
         "AustrianLawLean/OeZG/Geltung.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Gefahrenermittlung.lean",
+        "AustrianLawLean/ASchG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Sicherheitsvertrauenspersonen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §68",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Bildschirmarbeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASchG §130",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASchG/Strafbestimmungen.lean"
       ]
     }
   ],
