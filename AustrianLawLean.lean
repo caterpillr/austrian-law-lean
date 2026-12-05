@@ -493,3 +493,8 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.EStG.Unentgeltlich
+import AustrianLawLean.Faelle.HertasSchenkungen
+import AustrianLawLean.FinStrG.Schenkungsmeldung
+import AustrianLawLean.Fragen.Schenkung

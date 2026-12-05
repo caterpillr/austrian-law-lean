@@ -1,0 +1,193 @@
+import AustrianLawLean.EStG.Immobilienertragsteuer
+
+/-!
+# Unentgeltlicher Erwerb: Buchwertfortführung und Rechtsvorgänger beim Grundstück (§ 6 Z 9, § 30 Abs 1 EStG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, Einkommensteuergesetz 1988 (Gesetzesnummer
+10004570). § 6 (`NOR40254928`), § 30 (`NOR40279891`). Für § 6 und § 30 ist keine künftige Fassung
+kundgemacht (`ris.py … --datum 2028-01-01` liefert dieselben Dokumentnummern).
+
+Zitate:
+* **§ 6 Z 9 lit a EStG:** „Wird ein Betrieb, ein Teilbetrieb oder der Anteil eines Gesellschafters, der
+  als Unternehmer (Mitunternehmer) eines Betriebes anzusehen ist, unentgeltlich übernommen, so hat der
+  Rechtsnachfolger die Buchwerte des bisherigen Betriebsinhabers (Anteilsinhabers) zu übernehmen
+  (Buchwertfortführung).“
+* **§ 6 Z 9 lit b EStG:** „Werden aus betrieblichem Anlaß einzelne Wirtschaftsgüter unentgeltlich in das
+  Betriebsvermögen eines anderen Steuerpflichtigen übertragen, so gilt für den Empfänger als
+  Anschaffungskosten der Betrag, den er für das einzelne Wirtschaftsgut im Zeitpunkt des Empfanges hätte
+  aufwenden müssen (fiktive Anschaffungskosten). Liegt ein betrieblicher Anlaß nicht vor, dann gilt dies
+  als Einlage (Z 5).“
+* **§ 30 Abs 1 Satz 3 EStG:** „Bei unentgeltlich erworbenen Grundstücken ist auf den
+  Anschaffungszeitpunkt des Rechtsvorgängers abzustellen.“
+* **§ 30 Abs 4 Eingang EStG:** „Soweit Grundstücke am 31. März 2012 ohne Berücksichtigung von
+  Steuerbefreiungen nicht steuerverfangen waren, sind als Einkünfte anzusetzen: […]“ (die Ansätze der Z 1
+  und 2 stehen in `EStG/Immobilienertragsteuer`).
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim `Vwgh`:
+* **VwGH Ra 2022/13/0086 (ECLI:AT:VWGH:2024:RA2022130086.L03):** Die Altvermögenseigenschaft eines
+  Grundstücks ist grundstücksbezogen zu sehen, weil die Beurteilung „unter Einbeziehung der Umstände des
+  Rechtsvorgängers zu beurteilen ist und unentgeltliche Übertragungsvorgänge zwischen der erstmaligen
+  entgeltlichen Anschaffung und der Veräußerung unbeachtlich sind. Bei unentgeltlicher Übertragung
+  übernimmt der Rechtsnachfolger daher die Altvermögenseigenschaft des Grundstückes.“ Das trägt
+  `erbe_wie_vorgaenger` und `kette_egal`.
+* **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L03):** Ein unentgeltlicher Erwerb ist nicht nur
+  bei einer reinen, sondern auch bei einer gemischten Schenkung anzunehmen (subjektives Element des
+  Bereichernwollens, bei nahen Angehörigen im Zweifel vermutet). Das Modell nimmt die Unentgeltlichkeit
+  als Parameter.
+* **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L04):** Bei unentgeltlicher Betriebsübergabe führt
+  der Rechtsnachfolger nach § 6 Z 9 lit a die Buchwerte fort und übernimmt „mit den Buchwerten die aus
+  diesen stillen Reserven resultierende Nachversteuerungslatenz“; die Behaltefrist des Rechtsvorgängers
+  läuft weiter (nicht modelliert).
+
+## Befunde
+
+* **Der Erbe erbt die Altvermögenseigenschaft (`erbe_wie_vorgaenger`):** Wer ein Grundstück unentgeltlich
+  (Erbe, Schenkung) erwirbt, wird für die Ermittlung der Einkünfte nach § 30 Abs 3 oder 4 so behandelt, als
+  wäre er der Rechtsvorgänger: War das Grundstück beim Vorgänger Altvermögen, ist es das beim Erben auch,
+  gleichgültig, wie oft unentgeltlich weitergegeben wurde (`kette_egal`).
+* **Eine entgeltliche Anschaffung unterbricht die Kette (`entgeltlich_neuanfang`):** Kauft jemand das
+  Grundstück, zählt sein eigener Anschaffungszeitpunkt.
+* **Buchwert statt Verkehrswert (`betrieb_buchwert_unabhaengig_vom_wert`):** Beim unentgeltlich
+  übernommenen Betrieb zählt der Buchwert des Vorgängers, nicht der gemeine Wert; ohne betrieblichen
+  Anlass ist die Übertragung einzelner Wirtschaftsgüter eine Einlage (`ohne_anlass_einlage`).
+
+**Annahmen:** Ob ein Grundstück am 31. März 2012 steuerverfangen war, ist ein Parameter
+(`steuerverfangen`, Monatszahl der Anschaffung → Bool); die Fristen und Stichtage, aus denen sich das
+ergibt (Spekulationsfrist alten Rechts), sind nicht modelliert und wurden nicht im RIS geprüft. Dass der
+Erbfall (Erbanfall) eine unentgeltliche Übernahme im Sinn des § 6 Z 9 lit a ist, entspricht der
+Verwaltungspraxis und der Lehre, der Wortlaut sagt nur „unentgeltlich übernommen“.
+
+## Nicht modelliert
+
+* Die Höhe der Anschaffungskosten beim unentgeltlich erworbenen Grundstück (der Wortlaut des § 30 Abs 3
+  sagt nur „Anschaffungskosten“; auch dazu gilt nach der Lehre der Rechtsvorgänger),
+  die Hauptwohnsitzbefreiung des Erben (§ 30 Abs 2 Z 1; ob und wie Zeiten des Vorgängers zählen).
+* Der Wert der Einlage (§ 6 Z 5), Behaltefristen (§ 12 Abs 3), Mitunternehmeranteile im Einzelnen,
+  Einkünfte aus Betriebsaufgabe, gemischte Schenkung und Teilentgelt (Aufteilung in entgeltlichen und
+  unentgeltlichen Teil), Erbschaftsteuer (abgeschafft; GrESt siehe `GrEStG/Steuer`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EStG.Unentgeltlich
+
+open AustrianLawLean.EStG.Immobilienertragsteuer (Ermittlung)
+
+/-! ## Betrieb und einzelne Wirtschaftsgüter (§ 6 Z 9) -/
+
+/-- Wie ein Betrieb oder ein Wirtschaftsgut unentgeltlich an den Empfänger kommt (§ 6 Z 9). -/
+inductive Uebernahme where
+  /-- Lit a: Betrieb, Teilbetrieb oder Mitunternehmeranteil wird unentgeltlich übernommen. -/
+  | betrieb
+  /-- Lit b Satz 1: einzelnes Wirtschaftsgut aus betrieblichem Anlass in ein Betriebsvermögen. -/
+  | einzelnesAusBetrieblichemAnlass
+  /-- Lit b Satz 2: einzelnes Wirtschaftsgut ohne betrieblichen Anlass. -/
+  | einzelnesOhneAnlass
+  deriving DecidableEq, Repr
+
+/-- Wertansatz beim Empfänger (Cent). -/
+inductive Wertansatz where
+  /-- Lit a: Buchwert des bisherigen Betriebsinhabers wird fortgeführt. -/
+  | buchwert (cent : Nat)
+  /-- Lit b Satz 1: fiktive Anschaffungskosten (Betrag, den der Empfänger hätte aufwenden müssen). -/
+  | fiktiveAnschaffungskosten (cent : Nat)
+  /-- Lit b Satz 2: gilt als Einlage (§ 6 Z 5); der Wert der Einlage ist nicht modelliert. -/
+  | einlage
+  deriving DecidableEq, Repr
+
+/-- § 6 Z 9: Wertansatz beim Empfänger. `buchwertVorgaenger`: Buchwert beim bisherigen Betriebsinhaber
+    (nur lit a); `aufwand`: was der Empfänger für das Wirtschaftsgut hätte aufwenden müssen (nur lit b). -/
+def wertansatz (u : Uebernahme) (buchwertVorgaenger aufwand : Nat) : Wertansatz :=
+  match u with
+  | .betrieb => .buchwert buchwertVorgaenger
+  | .einzelnesAusBetrieblichemAnlass => .fiktiveAnschaffungskosten aufwand
+  | .einzelnesOhneAnlass => .einlage
+
+/-- Befund (§ 6 Z 9 lit a): Beim Betrieb gilt der Buchwert des Vorgängers, welcher Betrag auch immer
+    aufzuwenden wäre. -/
+theorem betrieb_buchwert_unabhaengig_vom_wert (b a a' : Nat) :
+    wertansatz .betrieb b a = wertansatz .betrieb b a' ∧ wertansatz .betrieb b a = .buchwert b := by
+  simp [wertansatz]
+
+/-- Befund (§ 6 Z 9 lit b Satz 2): Ohne betrieblichen Anlass kommt es auf Buchwert und Aufwand nicht an;
+    die Übertragung gilt als Einlage. -/
+theorem ohne_anlass_einlage (b a : Nat) : wertansatz .einzelnesOhneAnlass b a = .einlage := rfl
+
+/-! ## Grundstück: der Anschaffungszeitpunkt des Rechtsvorgängers (§ 30 Abs 1) -/
+
+/-- Wie ein Grundstück an den heutigen Eigentümer kam: entgeltlich (Monatszahl der Anschaffung) oder
+    unentgeltlich vom Rechtsvorgänger (mit dessen eigenem Erwerb). -/
+inductive Anschaffung where
+  /-- Entgeltliche Anschaffung (Kauf), Monatszahl. -/
+  | entgeltlich (monat : Nat)
+  /-- Unentgeltlicher Erwerb (Erbe, Schenkung) in der Monatszahl, vom Rechtsvorgänger. -/
+  | unentgeltlich (monat : Nat) (rechtsvorgaenger : Anschaffung)
+  deriving DecidableEq, Repr
+
+/-- § 30 Abs 1 Satz 3: Maßgebender Anschaffungszeitpunkt (Monatszahl): bei unentgeltlichem Erwerb der des
+    Rechtsvorgängers, über beliebig viele unentgeltliche Erwerbe hinweg bis zur letzten entgeltlichen
+    Anschaffung. -/
+def Anschaffung.massgebend : Anschaffung → Nat
+  | .entgeltlich m => m
+  | .unentgeltlich _ r => r.massgebend
+
+/-- Ermittlungsart der Einkünfte (§ 30 Abs 3, 4): Nicht steuerverfangene Grundstücke am 31. März 2012
+    (Altvermögen) mit pauschalem Ansatz, bei Umwidmung nach dem 31. Dezember 1987 mit 30 Prozent, sonst
+    mit 80 Prozent des Erlöses; steuerverfangene nach Abs 3. Die Frage, ob ein Anschaffungsmonat
+    „steuerverfangen“ war, beantwortet der Parameter `steuerverfangen`; maßgebend ist der
+    Anschaffungszeitpunkt nach § 30 Abs 1 Satz 3. -/
+def ermittlung (steuerverfangen : Nat → Bool) (umgewidmet : Bool) (a : Anschaffung) : Ermittlung :=
+  if steuerverfangen a.massgebend then .tatsaechlich
+  else if umgewidmet then .altUmgewidmet
+  else .altPauschal
+
+/-- Befund (§ 30 Abs 1 Satz 3, VwGH Ra 2022/13/0086): Der unentgeltliche Erwerber wird wie sein
+    Rechtsvorgänger behandelt. -/
+theorem erbe_wie_vorgaenger (sv : Nat → Bool) (u : Bool) (m : Nat) (a : Anschaffung) :
+    ermittlung sv u (.unentgeltlich m a) = ermittlung sv u a := rfl
+
+/-- Befund: Wie oft ein Grundstück unentgeltlich weitergegeben wurde, ändert weder den maßgebenden
+    Zeitpunkt noch die Ermittlungsart. -/
+theorem kette_egal (sv : Nat → Bool) (u : Bool) (m1 m2 m3 m : Nat) :
+    (Anschaffung.unentgeltlich m1 (.unentgeltlich m2 (.unentgeltlich m3 (.entgeltlich m)))).massgebend = m ∧
+    ermittlung sv u (.unentgeltlich m1 (.unentgeltlich m2 (.unentgeltlich m3 (.entgeltlich m))))
+      = ermittlung sv u (.entgeltlich m) := by
+  exact ⟨rfl, rfl⟩
+
+/-- Befund: Eine entgeltliche Anschaffung beginnt neu; der Zeitpunkt des Vorgängers zählt dann nicht. -/
+theorem entgeltlich_neuanfang (m : Nat) : (Anschaffung.entgeltlich m).massgebend = m := rfl
+
+/-! ## Beispiele (Nicht-Leerheit) -/
+
+/-- Monatszahl für Jahr und Monat (Jänner = 1). -/
+def monatNr (j m : Nat) : Nat := j * 12 + (m - 1)
+
+/-- Annahme des Beispiels (kein Gesetzeswortlaut): Anschaffungen ab Jänner 2005 waren am 31. März 2012
+    steuerverfangen, frühere nicht. -/
+def beispielStichtag : Nat → Bool := fun m => decide (monatNr 2005 1 ≤ m)
+
+/-- Nicht-Leerheit: Hat der Vorgänger 1995 gekauft, ist das Grundstück beim Erben (2026) Altvermögen
+    (pauschal, 80 Prozent); bei Umwidmung 30 Prozent. Hat der Vorgänger 2010 gekauft, ermittelt der Erbe
+    nach Abs 3. Kauft der Erbe selbst 2026 das Grundstück vom Vorgänger aus 1995, zählt sein eigener Kauf. -/
+theorem beispiel_erbe :
+    ermittlung beispielStichtag false (.unentgeltlich (monatNr 2026 3) (.entgeltlich (monatNr 1995 6)))
+      = .altPauschal ∧
+    ermittlung beispielStichtag true (.unentgeltlich (monatNr 2026 3) (.entgeltlich (monatNr 1995 6)))
+      = .altUmgewidmet ∧
+    ermittlung beispielStichtag false (.unentgeltlich (monatNr 2026 3) (.entgeltlich (monatNr 2010 6)))
+      = .tatsaechlich ∧
+    ermittlung beispielStichtag false (.entgeltlich (monatNr 2026 3)) = .tatsaechlich := by
+  decide
+
+/-- Nicht-Leerheit: Betrieb, einzelnes Wirtschaftsgut aus betrieblichem Anlass, ohne Anlass. -/
+theorem beispiel_uebernahme :
+    wertansatz .betrieb 8000000 20000000 = .buchwert 8000000 ∧
+    wertansatz .einzelnesAusBetrieblichemAnlass 8000000 20000000 = .fiktiveAnschaffungskosten 20000000 ∧
+    wertansatz .einzelnesOhneAnlass 8000000 20000000 = .einlage := by
+  decide
+
+end AustrianLawLean.EStG.Unentgeltlich

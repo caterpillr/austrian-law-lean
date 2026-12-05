@@ -3410,6 +3410,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR40269926",
       "dateien": [
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
@@ -3477,6 +3478,7 @@
       "dokumentnummer": "NOR40273540",
       "dateien": [
         "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
@@ -3529,7 +3531,9 @@
       "nummer": "30",
       "dokumentnummer": "NOR40279891",
       "dateien": [
-        "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+        "AustrianLawLean/EStG/Immobilienertragsteuer.lean",
+        "AustrianLawLean/EStG/Unentgeltlich.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
       ],
       "notiz": "Abs 1, 2 Z 1, 3, 4 Z 1 und 2, 5 zitiert"
     },
@@ -15407,6 +15411,55 @@
         "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "121a",
+      "dokumentnummer": "NOR40217477",
+      "bekannt": [
+        "NOR40274641"
+      ],
+      "notiz": "künftige Fassung (ab 2028, Inkrafttreten nicht geprüft): Abs 5 FinanzOnline-Formular, Abs 6 aufgehoben",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40112945",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40123234",
+      "notiz": "nur Abs 1 und 2 modelliert",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Schenkungsmeldung.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40254928",
+      "notiz": "nur Z 9 zitiert",
+      "dateien": [
+        "AustrianLawLean/EStG/Unentgeltlich.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -17957,6 +18010,38 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/NOeKGG/Anschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §121a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §49a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §30 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Unentgeltlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §6 Z9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Unentgeltlich.lean"
       ]
     }
   ],
