@@ -510,3 +510,13 @@ import AustrianLawLean.IFG.Geheimhaltung
 import AustrianLawLean.IFG.Pflicht
 import AustrianLawLean.IFG.Verfahren
 import AustrianLawLean.IFG.Zugang
+import AustrianLawLean.APSG.Fristen
+import AustrianLawLean.APSG.Kuendigungsschutz
+import AustrianLawLean.Faelle.Zivildienst
+import AustrianLawLean.Fragen.Wehrpflicht
+import AustrianLawLean.WG.Aufschub
+import AustrianLawLean.WG.Stellung
+import AustrianLawLean.WG.Wehrpflicht
+import AustrianLawLean.WG.Zeit
+import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Zivildiensterklaerung

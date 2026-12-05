@@ -15770,6 +15770,190 @@
         "AustrianLawLean/Faelle/Informationsbegehren.lean"
       ],
       "notiz": "nur als Verweis"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40218180",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40155280",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40218184",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40155277",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40155278",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ],
+      "notiz": "Abs 1, 1b, 3 zitiert"
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40218189",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40249159",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean",
+        "AustrianLawLean/ZDG/Dauer.lean"
+      ],
+      "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263248",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ],
+      "notiz": "Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40211678",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263249",
+      "dateien": [
+        "AustrianLawLean/ZDG/Dauer.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40232287",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40065150",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40047443",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40047448",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40065151",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40047444",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "APSG",
+      "gesetzesnummer": "10008788",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12115415",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -18419,6 +18603,70 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IFG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Wehrpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Stellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WehrG 2001 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG 1986 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "APSG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APSG/Kuendigungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "APSG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/APSG/Fristen.lean"
       ]
     }
   ],

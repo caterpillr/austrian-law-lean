@@ -1,0 +1,187 @@
+import AustrianLawLean.ZDG.Zivildiensterklaerung
+
+/-!
+# Dauer und Altersgrenze des ordentlichen Zivildienstes (§ 1 Abs 5, § 7 ZDG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ZDG § 1 (`NOR40249159`), § 7
+(`NOR40263249`). Die künftige Fassung wurde für § 1 mit `--datum 2028-01-01` geprüft: unverändert.
+
+Zitate:
+* **§ 1 Abs 5 Z 1 bis 3 ZDG** (so im RIS an Abs 5 angefügt): „1. Für Zivildienstpflichtige, die nach dem
+  31. Dezember 2005 ihren Zivildienst antreten, dauert der ordentliche Zivildienst, sofern keine
+  Präsenzdienstzeit anzurechnen ist, neun Monate; 2. für Zivildienstpflichtige, die vor dem 1. Jänner
+  2006 ihren Zivildienst angetreten haben, dauert der ordentliche Zivildienst, sofern keine
+  Präsenzdienstzeit anzurechnen ist, zwölf Monate; 3. Zivildienstpflichtige, deren Zivildienstpflicht
+  durch die Zivildienstkommission oder Zivildienstoberkommission verfügt wurde, haben unbeschadet der
+  Anrechnungsbestimmungen des § 7 Abs. 2 eine Dienstzeit von acht Monaten zu leisten.“
+* **§ 7 Abs 1 ZDG:** „Zum ordentlichen Zivildienst sind alle Zivildienstpflichtigen verpflichtet, die das
+  35. Lebensjahr noch nicht vollendet haben. Zivildienstflichtige, bei denen sich die Dauer des
+  ordentlichen Zivildienstes vom Tag der Zuweisung an über die Vollendung des 35. Lebensjahres hinaus
+  erstreckt, sind verpflichtet, diesen Zivildienst noch zur Gänze zu leisten.“
+* **§ 7 Abs 2 ZDG:** „Zeiten des geleisteten Präsenzdienstes sind in den ordentlichen Zivildienst
+  einzurechnen. Von Zivildienstpflichtigen, die bereits Präsenzdienst geleistet haben, ist jedoch ein
+  ordentlicher Zivildienst in der Dauer von mindestens vier Monaten zu leisten, von
+  Zivildienstpflichtigen, die den Grundwehrdienst bereits vollständig geleistet haben, ist ein
+  ordentlicher Zivildienst zu leisten, der zwei Monate länger dauert, als sie noch Truppen- oder
+  Kaderübungen zu leisten hätten; in diesen Fällen ist ordentlicher Zivildienst auch nach Vollendung
+  des 35. Lebensjahres zu leisten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 und 7 Treffer).
+* **VwGH Ra 2024/11/0124** (Rechtssatz, `ECLI:AT:VWGH:2024:RA2024110124.L03`): Aus dem ZDG könne nicht
+  abgeleitet werden, „eine Zuweisung zur Ableistung des ordentlichen Zivildienstes sei ausschließlich
+  innerhalb von fünf Jahren ab Einbringung einer mängelfreien Zivildiensterklärung und danach nicht
+  mehr zulässig“; vielmehr erlösche die Verpflichtung zum ordentlichen Zivildienst „mangels dafür
+  erfolgter Zuweisung – erst mit Vollendung des 35. Lebensjahres“ (umgesetzt in
+  `ordentlicherZivildienstPflicht`).
+
+## Befunde
+
+* **Neun Monate, mit Präsenzdienst nie länger (`neun_monate_ohne_praesenzdienst`,
+  `praesenzdienst_nie_laenger`).** Geleisteter Präsenzdienst kürzt den ordentlichen Zivildienst, aber
+  nicht unter vier Monate (`mindestens_vier_monate`).
+* **Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen
+  (`nach_gwd_restuebungen_plus_zwei`).** Das Modell nimmt dabei das Minimum von vier Monaten aus dem
+  vorangehenden Halbsatz mit (Annahme, siehe unten).
+* **Grenze von 35 Jahren (`ab_35_nur_nach_gwd`):** Wer am Tag der Zuweisung das 35. Lebensjahr
+  vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er den Grundwehrdienst
+  bereits vollständig geleistet hat. Ohne Zuweisung erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
+
+**Annahmen:** (1) Dauer in ganzen Monaten, Anrechnung in ganzen Monaten. (2) Wer den Grundwehrdienst
+vollständig geleistet hat, hat mindestens vier Monate zu leisten (`max 4 (Restübungen + 2)`): das
+Gesetz nennt beide Halbsätze nebeneinander und sagt nichts über ihr Verhältnis. (3) Die Altersgrenze
+nach 35 Jahren bei bereits geleistetem Präsenzdienst („in diesen Fällen“) wird nur für den
+vollständig geleisteten Grundwehrdienst angewendet; ob auch Teilleistungen erfasst sind, lässt der
+Wortlaut offen. (4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
+
+## Nicht modelliert
+
+* Teilung der Dienstleistung (§ 7 Abs 3), Unterbrechungen (Abs 4), Verlängerung nach § 13, Dauer des
+  außerordentlichen Zivildienstes (§ 21) und Einberufung dazu.
+* Wie die Zivildienstkommission entscheidet (§ 1 Abs 5 Z 3 verlangt nur die Dauer von acht Monaten),
+  Zuweisung und Einrichtungen (§§ 4, 8).
+* Die Anrechnung nur teilweise geleisteter Monate und der Zeitpunkt der Zuweisung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ZDG.Dauer
+
+open Grundlagen
+open Grundlagen.Datum
+
+/-- Was die Dauer des ordentlichen Zivildienstes bestimmt. -/
+structure Dienst where
+  /-- Tag des Antritts des Zivildienstes (§ 1 Abs 5 Z 1 und 2). -/
+  antritt : Datum
+  /-- § 1 Abs 5 Z 3: Die Zivildienstpflicht wurde durch die Zivildienstkommission oder
+      Zivildienstoberkommission verfügt. -/
+  verfuegtDurchKommission : Bool := false
+  /-- § 7 Abs 2 Satz 1: geleisteter Präsenzdienst in ganzen Monaten. -/
+  praesenzMonate : Nat := 0
+  /-- § 7 Abs 2 Satz 2: Der Grundwehrdienst wurde bereits vollständig geleistet. -/
+  gwdVollstaendig : Bool := false
+  /-- § 7 Abs 2 Satz 2: Monate an Truppen- oder Kaderübungen, die noch zu leisten wären. -/
+  restuebungenMonate : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- § 1 Abs 5 Z 1 bis 3: Dauer des ordentlichen Zivildienstes ohne Anrechnung von Präsenzdienst:
+    acht Monate bei Verfügung durch die Kommission, sonst neun Monate bei Antritt nach dem
+    31. Dezember 2005, zwölf davor. -/
+def grunddauer (d : Dienst) : Nat :=
+  if d.verfuegtDurchKommission then 8
+  else if 2006 ≤ d.antritt.jahr then 9 else 12
+
+/-- § 7 Abs 2: Dauer des ordentlichen Zivildienstes in Monaten. Ohne Präsenzdienst die Grunddauer. Mit
+    teilweise geleistetem Präsenzdienst die Grunddauer abzüglich des Präsenzdienstes, mindestens vier
+    Monate. Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen, mindestens vier. -/
+def dauerMonate (d : Dienst) : Nat :=
+  if d.gwdVollstaendig then max 4 (d.restuebungenMonate + 2)
+  else if d.praesenzMonate = 0 then grunddauer d
+  else max 4 (grunddauer d - d.praesenzMonate)
+
+/-- § 7 Abs 1 und 2 letzter Halbsatz: Ist der Zivildienstpflichtige am Tag der Zuweisung noch zum
+    ordentlichen Zivildienst verpflichtet? Unter 35 Jahren ja, danach nur nach vollständig geleistetem
+    Grundwehrdienst (Annahme zu „in diesen Fällen“). -/
+def ordentlicherZivildienstPflicht (geburt zuweisung : Datum) (gwdVollstaendig : Bool) : Bool :=
+  gwdVollstaendig || !vollendetAmAnfang geburt zuweisung 35
+
+/-- Beispiele: neun Monate heute, zwölf vor 2006, acht bei Verfügung der Kommission; mit drei Monaten
+    Präsenzdienst noch sechs; mit vollständigem Grundwehrdienst und zwei Monaten Restübungen vier. -/
+example :
+    dauerMonate { antritt := ⟨2027, 1, 1⟩ } = 9 ∧
+    dauerMonate { antritt := ⟨2005, 6, 1⟩ } = 12 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, verfuegtDurchKommission := true } = 8 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 3 } = 6 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 8 } = 4 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 6, gwdVollstaendig := true,
+                  restuebungenMonate := 2 } = 4 ∧
+    dauerMonate { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 6, gwdVollstaendig := true,
+                  restuebungenMonate := 5 } = 7 := by
+  decide
+
+/-- Befund: Ohne Präsenzdienst dauert der ordentliche Zivildienst bei Antritt nach dem 31. Dezember
+    2005 neun Monate (ohne Verfügung der Kommission). -/
+theorem neun_monate_ohne_praesenzdienst (d : Dienst) (h1 : d.verfuegtDurchKommission = false)
+    (h2 : 2006 ≤ d.antritt.jahr) (h3 : d.praesenzMonate = 0) (h4 : d.gwdVollstaendig = false) :
+    dauerMonate d = 9 := by
+  simp [dauerMonate, grunddauer, h1, h2, h3, h4]
+
+/-- Befund: Teilweise geleisteter Präsenzdienst macht den ordentlichen Zivildienst nie länger als ohne
+    ihn. -/
+theorem praesenzdienst_nie_laenger (d : Dienst) (h : d.gwdVollstaendig = false) :
+    dauerMonate d ≤ dauerMonate { d with praesenzMonate := 0 } := by
+  have hb : 4 ≤ grunddauer d := by
+    unfold grunddauer
+    split
+    · omega
+    · split <;> omega
+  have h0 : dauerMonate { d with praesenzMonate := 0 } = grunddauer d := by
+    simp only [dauerMonate, h, Bool.false_eq_true, ite_false, ite_true]
+    rfl
+  rw [h0]
+  simp only [dauerMonate, h, Bool.false_eq_true, ite_false]
+  split
+  · exact Nat.le_refl _
+  · omega
+
+/-- Befund: Wer schon Präsenzdienst geleistet hat, leistet mindestens vier Monate Zivildienst. -/
+theorem mindestens_vier_monate (d : Dienst) (h : 0 < d.praesenzMonate ∨ d.gwdVollstaendig = true) :
+    4 ≤ dauerMonate d := by
+  unfold dauerMonate
+  split
+  · omega
+  · rename_i hg
+    split
+    · rename_i h0
+      rcases h with h | h
+      · omega
+      · exact absurd h hg
+    · omega
+
+/-- Befund: Nach vollständigem Grundwehrdienst dauert der Zivildienst mindestens zwei Monate mehr als
+    die Restübungen. -/
+theorem nach_gwd_restuebungen_plus_zwei (d : Dienst) (h : d.gwdVollstaendig = true) :
+    d.restuebungenMonate + 2 ≤ dauerMonate d := by
+  simp only [dauerMonate, h, ite_true]
+  omega
+
+/-- Befund: Ab dem 35. Lebensjahr besteht die Pflicht zum ordentlichen Zivildienst nur noch nach
+    vollständig geleistetem Grundwehrdienst. -/
+theorem ab_35_nur_nach_gwd (geburt zuweisung : Datum) (g : Bool)
+    (h : vollendetAmAnfang geburt zuweisung 35 = true) :
+    ordentlicherZivildienstPflicht geburt zuweisung g = g := by
+  simp [ordentlicherZivildienstPflicht, h]
+
+/-- Beispiele: Mit 34 Jahren und 11 Monaten zugewiesen: Pflicht; am 35. Geburtstag nicht mehr, außer
+    nach vollständig geleistetem Grundwehrdienst. -/
+example :
+    ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 9⟩ false = true ∧
+    ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ false = false ∧
+    ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ true = true := by
+  decide
+
+end AustrianLawLean.ZDG.Dauer
