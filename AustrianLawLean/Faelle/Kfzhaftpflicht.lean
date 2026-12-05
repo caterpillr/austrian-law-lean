@@ -52,7 +52,8 @@ allgemeinen Versicherungsvertragsrecht (VersVG § 6).
   danach nicht mehr (Lesart zum Tagesende in `KHVG/Direktanspruch.lean`).
 * **Hannas Kündigung (`fall_laufzeit`):** Ohne die Kündigung des Versicherers liefe der Vertrag vom
   15. März 2026 bis zum 1. April 2027; Hanna müsste bis zum 1. März 2027 schriftlich kündigen, sonst
-  verlängert er sich um ein Jahr.
+  verlängert er sich um ein Jahr (Lesart zu „spätestens einen Monat vor Ablauf“, siehe
+  `KHVG/Laufzeit.lean`, Annahme 2: ob schon der 28. Februar gemeint ist, ist offen).
 
 ## Verwendete Normen
 

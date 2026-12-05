@@ -80,6 +80,14 @@ Abgefragt: `ris.py judikatur "GSpG §52"` (Vwgh: 692 Treffer, Justiz: 2, Vfgh: 0
 * **VwGH Ra 2025/12/0008 (ECLI:AT:VWGH:2026:RA2025120008.L01):** Es kommt nicht darauf an, dass der
   Empfänger der Unterstützungsleistung der Veranstalter ist; ausschlaggebend ist die unternehmerische
   Beteiligung im Sinn des § 2 Abs 2.
+* **VwGH Ra 2017/17/0313 (ECLI:AT:VWGH:2017:RA2017170313.L03):** Seit der Neufassung des § 52 Abs 3 durch
+  BGBl I Nr 13/2014 (ab 1. März 2014) kommt Feststellungen über mögliche Einsatzhöhen für spätere
+  Deliktszeiträume in der Regel keine Bedeutung mehr zu; der Vorrang der Verwaltungsstrafe gilt also
+  unabhängig von der Einsatzhöhe.
+* **VwGH Ra 2015/09/0068 (ECLI:AT:VWGH:2016:RA2015090068.L01; abgefragt `ris.py judikatur "GSpG §52 Abs3"`,
+  16 Treffer, gelesen):** Für Taten vor dem 1. März 2014 war bei möglichen Höchsteinsätzen über 10 Euro nur
+  § 168 StGB gegeben, keine Verwaltungsübertretung; § 52 Abs 1 und 3 idF BGBl I Nr 13/2014 ist auch nicht
+  über das Günstigkeitsprinzip (§ 1 Abs 2 VStG) anwendbar. Das Modell gilt nur für Taten ab dieser Fassung.
 * **OGH RS0135233 (ECLI:AT:OGH0002:2024:RS0135233, 1 Ob 77/24s):** „Strafbestimmungen des
   Glücksspielgesetzes, die die Einhaltung der Regelungen dieses Gesetzes absichern sollen, bezwecken
   nicht den Schutz der (Vermögens-)Interessen einzelner Spieler.“ (Amtshaftung; hier nur Quelle, das

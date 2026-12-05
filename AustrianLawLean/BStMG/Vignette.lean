@@ -68,6 +68,11 @@ Zitate:
   Statistik Österreich verlautbarten Harmonisierten Verbraucherpreisindex oder des an seine Stelle
   tretenden Index die Preise der Jahres-, Zweimonats-, Zehntages- und Eintagesvignetten mit
   Verordnung anzupassen […]“
+* **Vignettenpreisverordnung 2025, BGBl. II Nr. 225/2025, §§ 1 bis 4** (`NOR40272304` bis `NOR40272307`; §§ 1 bis 4
+  gelten nach § 6 Abs 2 für Vignetten, die ab dem 1. Dezember 2025 berechtigen; abgefragt
+  `ris.py gesetz "Vignettenpreisverordnung" --text`, keine Verordnung für 2026 kundgemacht): Jahresvignette
+  einspurig 42,70 Euro, mehrspurig 106,80 Euro; Zweimonatsvignette 12,80 und 32 Euro; Zehntagesvignette 5,10
+  und 12,80 Euro; Eintagesvignette 3,80 und 9,60 Euro.
 * **§ 13 Abs 2 Satz 1 BStMG** (kostenlose digitale Jahresvignette): „Menschen mit Behinderungen, die im
   Inland ihren Wohnsitz oder gewöhnlichen Aufenthalt haben und im Besitz eines Behindertenpasses gemäß
   den §§ 40 bis 47 Bundesbehindertengesetz, BGBl. Nr. 283/1990, sind, in dem die Unzumutbarkeit der
@@ -109,21 +114,29 @@ Vignette).
   Vignette. Wer leichter ist, bleibt bei der Vignette.
 * **Die Preise sind aus § 12 abgeleitet (`preise_2024`, `preis_monoton`, `kuerzere_vignette_nie_teurer`):**
   Aus dem Jahrespreis 96,40 Euro folgen mit Abs 3 und 4 genau die Preise der übrigen Vignetten; je
-  kürzer die Vignette, desto billiger, und ein höherer Jahrespreis macht keine Vignette billiger. Die
-  Preise für 2027 stehen nur in der Verordnung nach § 12 Abs 5 und sind deshalb ein Parameter
-  (`Preise`).
+  kürzer die Vignette, desto billiger, und ein höherer Jahrespreis macht keine Vignette billiger. Dies
+  sind die gesetzlichen Preise für 2024. Die geltenden Preise stehen in der Verordnung nach § 12 Abs 5
+  (Vignettenpreisverordnung 2025: 106,80 Euro, `preise2025`, `preise_vpv_2025`); weitere stehen erst nach
+  Kundmachung fest und sind ein Parameter (`Preise`).
 * **Zweimonatsvignette (`zweimonats_ende`):** Beginnt sie am 1. Oktober, gilt sie bis Ablauf des 1.
-  Dezember; beginnt sie am 31. Dezember, endet sie mit Ablauf des 28. Februar (29. im Schaltjahr).
+  Dezember; beginnt sie am 31. Dezember, endet sie mit Ablauf des 28. Februar (29. im Schaltjahr). Das folgt dem
+  Wortlaut („Ablauf jenes Tages, der durch sein Tagesdatum dem ersten Gültigkeitstag entspricht“); eine
+  Rechtsprechung dazu gibt es im RIS nicht, es ist eine Lesart.
 * **Nur noch digital (`klebevignette_nur_vor_dezember_2026`):** Wer ab dem 1. Dezember 2026 gültig sein
   soll (auch die Jahresvignette 2027, die schon ab 1. Dezember 2026 gilt), kann keine Klebevignette
-  mehr verwenden.
+  mehr verwenden. **Lesart:** „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“ wird als
+  Beginn der Gültigkeit gelesen; wörtlich könnte es auch jede Vignette erfassen, die an einem Tag ab dem
+  1. Dezember 2026 berechtigt (die Jahresvignette 2026 gilt noch bis 31. Jänner 2027), dann gäbe es für sie
+  keine Klebevignette mehr. Keine Rechtsprechung im RIS, offen.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 
 **Annahmen:** (1) „Technisch zulässige Gesamtmasse“ in ganzen Kilogramm; die Sonderregel für noch nie
 zugelassene Fahrzeuge mit Probefahrt- oder Überstellungskennzeichen (§ 6 Satz 2 und 3, § 10 Abs 3) ist
 nicht modelliert. (2) Die Vignettenpreise aus § 12 Abs 2 gelten für 2024; die jährliche Anpassung
-(Abs 5) und die Preise für 2027 sind Parameter. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
+(Abs 5) ist ein Parameter; die Preise der Vignettenpreisverordnung 2025 (Jahr 106,80 Euro, für Vignetten ab
+1. Dezember 2025) stehen als `preise2025`. Eine Verordnung für Vignetten ab 1. Dezember 2026 ist im RIS nicht
+kundgemacht (Stand 5. Dezember 2026); die Preise der Jahresvignette 2027 sind daher offen. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
 Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt).
 
 ## Nicht modelliert
@@ -363,6 +376,19 @@ theorem preise_2024 :
     preis preise2024 .mehrspurig .jahres = 9640 ∧ preis preise2024 .einspurig .jahres = 3850 ∧
     preis preise2024 .mehrspurig .zweimonats = 2890 ∧ preis preise2024 .mehrspurig .zehntages = 1150 ∧
     preis preise2024 .mehrspurig .eintages = 860 ∧ preis preise2024 .einspurig .zweimonats = 1150 := by
+  decide
+
+/-- Die Preise der Vignettenpreisverordnung 2025 (BGBl. II Nr. 225/2025, § 1: 106,80 Euro mehrspurig, für
+    Vignetten ab 1. Dezember 2025; eine Verordnung für 2026 ist nicht kundgemacht). -/
+def preise2025 : Preise := ⟨10680⟩
+
+/-- Befund: Aus den 106,80 Euro folgen mit Abs 3 und 4 genau die Preise der §§ 1 bis 4 der Verordnung:
+    mehrspurig 106,80 / 32,00 / 12,80 / 9,60 Euro, einspurig 42,70 / 12,80 / 5,10 / 3,80 Euro. -/
+theorem preise_vpv_2025 :
+    preis preise2025 .mehrspurig .jahres = 10680 ∧ preis preise2025 .mehrspurig .zweimonats = 3200 ∧
+    preis preise2025 .mehrspurig .zehntages = 1280 ∧ preis preise2025 .mehrspurig .eintages = 960 ∧
+    preis preise2025 .einspurig .jahres = 4270 ∧ preis preise2025 .einspurig .zweimonats = 1280 ∧
+    preis preise2025 .einspurig .zehntages = 510 ∧ preis preise2025 .einspurig .eintages = 380 := by
   decide
 
 /-- Befund: Ein höherer Jahrespreis macht keine Vignette billiger. -/

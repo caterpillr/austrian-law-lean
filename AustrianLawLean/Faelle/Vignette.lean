@@ -163,12 +163,12 @@ theorem variante_unwirksam :
   decide
 
 /-- Variante: Eine Jahresvignette 2027 (gilt ab 1. Dezember 2026) hätte am 3. Dezember 2026 gereicht, die
-    Jahresvignette 2026 (bis 31. Jänner 2027) auch; beide Preise (Grundlage § 12 Abs 2: 96,40 Euro,
-    Stand 2024) liegen unter der Mindeststrafe von 300 Euro. -/
+    Jahresvignette 2026 (bis 31. Jänner 2027) auch; beide Preise (Vignettenpreisverordnung 2025:
+    106,80 Euro, für Vignetten ab 1. Dezember 2025) liegen unter der Mindeststrafe von 300 Euro. -/
 theorem jahresvignette_haette_gereicht :
     (Vignette.jahresvignette 2027).gueltigAm fahrt = true ∧
     (Vignette.jahresvignette 2026).gueltigAm fahrt = true ∧
-    Vignette.preis Vignette.preise2024 .mehrspurig .jahres < (Mautprellerei.strafrahmenEuro .abs1).1 * 100 := by
+    Vignette.preis Vignette.preise2025 .mehrspurig .jahres < (Mautprellerei.strafrahmenEuro .abs1).1 * 100 := by
   decide
 
 end AustrianLawLean.Faelle.Vignette

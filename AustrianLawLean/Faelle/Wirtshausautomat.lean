@@ -33,8 +33,9 @@ GSpG, § 168 StGB), Spielbank (§ 25 GSpG) und Jugendschutz (§ 9 WrJSchG).
   unternehmerisch (VwGH Ra 2024/12/0057), wenn er subjektiv vorwerfbar handelt
   (`automaten_und_strafen`).
 * **Ein Turnier ja, zwei im Monat nein:** Das einzelne Kartenturnier erfüllt alle Bedingungen des § 4
-  Abs 6 und ist vom Monopol ausgenommen. Das zweite Turnier im selben Monat am selben Ort verletzt die
-  Monatsgrenze; dann entfällt die Ausnahme, und es ist wie die Automaten eine verbotene Ausspielung
+  Abs 6 und ist vom Monopol ausgenommen. Das zweite Turnier im selben Monat am selben Ort verletzt zugleich
+  die Quartalsgrenze (Z 4: höchstens einmal im Quartal pro Gastgewerbeberechtigung) und die Monatsgrenze
+  (Satz 2); dann entfällt die Ausnahme, und es ist wie die Automaten eine verbotene Ausspielung
   (`turnier_und_zweites_turnier`).
 * **Lena darf nirgends:** Der Besuch der Spielbank ist nur Volljährigen gestattet (§ 25 Abs 1 GSpG),
   und für junge Menschen sind Ausspielungen nach § 9 WrJSchG verboten (Anschluss: `WrJSchG.Verbote`) (`lena`).
@@ -95,9 +96,10 @@ theorem automaten_und_strafen :
 /-- Das Kartenturnier im Gasthaus, einmal im Quartal und einmal im Monat. -/
 def turnier : Spiel := kartenturnier
 
-/-- Das zweite Turnier im selben Monat am selben Ort. -/
+/-- Das zweite Turnier im selben Monat am selben Ort (und damit im selben Quartal wie das erste). -/
 def zweitesTurnier : Spiel :=
-  { turnier with angaben := { (turnier.angaben) with hoechstensEineImMonatAmOrt := false } }
+  { turnier with angaben := { (turnier.angaben) with hoechstensEinmalImQuartal := false,
+                                                      hoechstensEineImMonatAmOrt := false } }
 
 /-- Teil 2: Das erste Turnier ist nach § 4 Abs 6 vom Monopol ausgenommen; das zweite im selben Monat
     am selben Ort ist es nicht mehr und damit eine verbotene Ausspielung. -/

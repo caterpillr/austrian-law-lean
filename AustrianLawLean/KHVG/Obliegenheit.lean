@@ -83,9 +83,11 @@ Abgefragt: `ris.py judikatur "KHVG §7" --gericht Justiz` (OGH, 5 Treffer).
 * **Nach § 6 VersVG, dann gedeckelt (`unverschuldet_kein_regress`, `kein_regress_ohne_kuendigung`):** Das
   Modell prüft die Verletzung zuerst nach `VersVG.Obliegenheit.folge` (§ 6 VersVG) und wendet dann den
   Deckel des § 7 KHVG an. Eine unverschuldete Verletzung hat nie Leistungsfreiheit zur Folge.
-* **Aliquotierung (`aliquot_nie_mehr_als_entschaedigung`):** Bei Überladung des Fahrzeugs (§ 5 Abs 1 Z 1
-  oder 6) ist die Leistungsfreiheit höchstens der Teil der Entschädigung, der dem Anteil der zu
-  Unrecht beförderten Personen entspricht, und wie jede Leistungsfreiheit nach § 7 gedeckelt.
+* **Aliquotierung (`aliquot_nie_mehr_als_entschaedigung`, `ueberladung_aliquot`):** Bei Überladung des
+  Fahrzeugs (§ 5 Abs 1 Z 1 oder 6) ist die Leistungsfreiheit höchstens der Teil der Entschädigung, der
+  dem Anteil der zu Unrecht beförderten Personen entspricht, und danach wie jede Leistungsfreiheit nach
+  § 7 gedeckelt (OGH RS0114800: zuerst aliquotieren, dann deckeln). `pruefe` wendet das an, wenn der
+  Aufrufer die Zahlen zur Überladung angibt; das Ergebnis ist bei Z 1 und 6 stets `teilweiseBis`.
 * **Mitversicherte (`beifahrer_alkohol_bleibt_gedeckt`):** Gegenüber anderen Versicherten als dem Lenker
   bleibt die Leistungspflicht bei Alkohol und fehlender Berechtigung bestehen, wenn die Verletzung für
   sie ohne Verschulden nicht erkennbar war.
@@ -101,6 +103,9 @@ Summe auf 22 000 Euro (§ 7 Abs 1: „je“ und „insgesamt“). (5) Die Aliquo
 
 ## Nicht modelliert
 
+* Suchtgift (§ 5 Abs 1 Z 5 zweiter Teil): `alkoholVerletzt` prüft nur Alkohol nach der StVO; ein
+  Suchtgiftzustand ist hier nicht abgebildet (bei `Art.alkoholSuchtgift` entscheidet nur
+  `alkoholFestgestellt`, das der Aufrufer für Alkohol oder Suchtgift setzt).
 * Die Gefahrerhöhung (§ 7 Abs 1 nennt sie neben den Obliegenheiten; ihre Voraussetzungen stehen im
   VersVG, nicht modelliert), vertragliche Obliegenheiten nach § 2 Abs 3 und Abs 5 Satz 2 (Hinweis
   vor Vertragsabschluss).
@@ -237,24 +242,55 @@ inductive Ergebnis where
   | keineLeistungsfreiheit
   /-- Leistungsfreiheit bis zu dem Betrag (Cent). -/
   | leistungsfreiBis (betrag : Nat)
-  /-- Leistungsfreiheit nur teilweise (anteilig oder soweit ursächlich nach § 6 VersVG), höchstens bis
-      zu dem Betrag (Cent); den Umfang bestimmt der Aufrufer. -/
+  /-- Leistungsfreiheit nur teilweise (anteilig, soweit ursächlich nach § 6 VersVG oder aliquot nach
+      § 5 Abs 2), höchstens bis zu dem Betrag (Cent); den Umfang bestimmt der Aufrufer. -/
   | teilweiseBis (hoechstens : Nat)
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 und 5 mit § 6 VersVG und § 7 Abs 1 KHVG, für eine einzige Verletzung: Steht die Art nicht
-    im Katalog oder liegt bei Alkohol keine Verletzung vor, keine Leistungsfreiheit. Sonst gilt die
-    Folge nach `VersVG.Obliegenheit.folge`, gedeckelt auf 11 000 Euro und die Entschädigung. -/
+/-- Die Überladungs-Obliegenheiten, bei denen die Leistungsfreiheit nach § 5 Abs 2 aliquot begrenzt ist
+    (Z 1 und Z 6). -/
+def istUeberladung : Art → Bool
+  | .hoechstanzahl => true
+  | .zulaessigePersonenzahl => true
+  | _ => false
+
+/-- Die Obergrenze der Leistungsfreiheit für eine Verletzung in Cent: höchstens die Entschädigung und
+    11 000 Euro (§ 7 Abs 1); bei Überladung (Z 1 und 6) zuerst die Aliquotierung nach § 5 Abs 2 auf die
+    konkrete Entschädigung (`ueberladung = some (zuUnrecht, gesamt)`) und dann der Deckel
+    (OGH RS0114800). Ohne Zahlen zur Überladung bleibt es bei der Obergrenze. -/
+def grenzeJeVerletzung (art : Art) (entschaedigung : Nat) (ueberladung : Option (Nat × Nat)) : Nat :=
+  let deckel := min entschaedigung hoechstJeVerletzung
+  if istUeberladung art then
+    match ueberladung with
+    | some (z, g) => min deckel (aliquot entschaedigung z g)
+    | none => deckel
+  else deckel
+
+/-- Die Grenze liegt nie über 11 000 Euro und nie über der Entschädigung. -/
+theorem grenze_gedeckelt (art : Art) (e : Nat) (u : Option (Nat × Nat)) :
+    grenzeJeVerletzung art e u ≤ 1100000 ∧ grenzeJeVerletzung art e u ≤ e := by
+  unfold grenzeJeVerletzung hoechstJeVerletzung
+  cases hu : istUeberladung art <;> simp <;> try (cases u <;> simp)
+  all_goals omega
+
+/-- § 5 Abs 1 und 5 mit § 6 VersVG, § 5 Abs 2 und § 7 Abs 1 KHVG, für eine einzige Verletzung: Steht die
+    Art nicht im Katalog oder liegt bei Alkohol keine Verletzung vor, keine Leistungsfreiheit. Sonst gilt
+    die Folge nach `VersVG.Obliegenheit.folge`, begrenzt durch `grenzeJeVerletzung` (11 000 Euro, die
+    Entschädigung und bei Überladung die Aliquotierung). Bei Überladung (Z 1 und 6) umfasst die
+    Leistungsfreiheit „höchstens“ den aliquoten Teil (§ 5 Abs 2); das Ergebnis ist dort stets
+    `teilweiseBis`. -/
 def pruefe (art : Art) (alkoholFestgestellt : Bool) (v : VersVG.Obliegenheit.Verletzung)
-    (entschaedigung : Nat) : Ergebnis :=
+    (entschaedigung : Nat) (ueberladung : Option (Nat × Nat) := none) : Ergebnis :=
   if !beruftSich art || (decide (art = .alkoholSuchtgift) && !alkoholFestgestellt) then
     .keineLeistungsfreiheit
   else
     match VersVG.Obliegenheit.folge v with
     | .keineLeistungsfreiheit => .keineLeistungsfreiheit
-    | .leistungsfrei => .leistungsfreiBis (min entschaedigung hoechstJeVerletzung)
-    | .anteilig => .teilweiseBis (min entschaedigung hoechstJeVerletzung)
-    | .soweitKausal => .teilweiseBis (min entschaedigung hoechstJeVerletzung)
+    | .leistungsfrei =>
+      if istUeberladung art then .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
+      else .leistungsfreiBis (grenzeJeVerletzung art entschaedigung ueberladung)
+    | .anteilig => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
+    | .soweitKausal => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
 
 /-- Befund (§ 5 Abs 5): Eine Obliegenheit außerhalb des Katalogs führt nie zur Leistungsfreiheit. -/
 theorem sonstige_obliegenheit_nie_leistungsfrei (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
@@ -292,14 +328,35 @@ theorem kein_regress_ohne_kuendigung (a : Art) (b : Bool) (v : VersVG.Obliegenhe
 
 /-- Befund (§ 7 Abs 1): Die Leistungsfreiheit nach `pruefe` übersteigt nie 11 000 Euro und nie die
     Entschädigung. -/
-theorem pruefe_gedeckelt (a : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung) (e n : Nat)
-    (h : pruefe a b v e = .leistungsfreiBis n ∨ pruefe a b v e = .teilweiseBis n) :
+theorem pruefe_gedeckelt (a : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung) (e : Nat)
+    (u : Option (Nat × Nat)) (n : Nat)
+    (h : pruefe a b v e u = .leistungsfreiBis n ∨ pruefe a b v e u = .teilweiseBis n) :
     n ≤ 1100000 ∧ n ≤ e := by
+  have hg := grenze_gedeckelt a e u
   unfold pruefe at h
+  generalize grenzeJeVerletzung a e u = x at hg h
   split at h
   · rcases h with h | h <;> cases h
   · revert h
-    cases VersVG.Obliegenheit.folge v <;> simp [hoechstJeVerletzung] <;> omega
+    cases VersVG.Obliegenheit.folge v <;> cases istUeberladung a <;> simp <;> omega
+
+/-- Befund (§ 5 Abs 2, OGH RS0114800): Bei Überladung (Z 1 und 6) ist die Leistungsfreiheit nie höher
+    als der aliquote Teil der Entschädigung und nie höher als 11 000 Euro. -/
+theorem ueberladung_aliquot (a : Art) (ha : istUeberladung a = true) (b : Bool)
+    (v : VersVG.Obliegenheit.Verletzung) (e z g n : Nat)
+    (h : pruefe a b v e (some (z, g)) = .leistungsfreiBis n ∨ pruefe a b v e (some (z, g)) = .teilweiseBis n) :
+    n ≤ aliquot e z g ∧ n ≤ 1100000 := by
+  have hg : grenzeJeVerletzung a e (some (z, g)) ≤ aliquot e z g := by
+    unfold grenzeJeVerletzung
+    simp only [ha, ite_true]
+    omega
+  have hg2 := (grenze_gedeckelt a e (some (z, g))).1
+  unfold pruefe at h
+  generalize grenzeJeVerletzung a e (some (z, g)) = x at hg hg2 h
+  split at h
+  · rcases h with h | h <;> cases h
+  · revert h
+    cases VersVG.Obliegenheit.folge v <;> simp <;> omega
 
 /-! ## Wer bleibt gedeckt (§ 5 Abs 3, § 11 Abs 3) -/
 
@@ -378,6 +435,16 @@ example : rahmen 1100000 (some 300000) none = 1400000 ∧
 
 /-- Überladung: fünf von sechs Insassen zu viel, Entschädigung 30 000 Euro: höchstens 25 000 Euro. -/
 example : aliquot 3000000 5 6 = 2500000 ∧ aliquot 3000000 0 6 = 0 ∧ aliquot 3000000 1 0 = 0 := by
+  decide
+
+/-- Überladung in `pruefe`: Ein Fahrgast von sechs zu viel, Entschädigung 30 000 Euro: höchstens 5 000 Euro
+    (aliquot, nicht 11 000); fünf von sechs zu viel: der Deckel von 11 000 Euro (aliquot wären 25 000);
+    ohne Angaben zur Zahl der Personen: höchstens der Deckel; ohne Kündigung keine Leistungsfreiheit. -/
+example :
+    pruefe .hoechstanzahl false verletzungGekuendigt 3000000 (some (1, 6)) = .teilweiseBis 500000 ∧
+    pruefe .hoechstanzahl false verletzungGekuendigt 3000000 (some (5, 6)) = .teilweiseBis 1100000 ∧
+    pruefe .zulaessigePersonenzahl false verletzungGekuendigt 3000000 = .teilweiseBis 1100000 ∧
+    pruefe .hoechstanzahl false verletzungOhneKuendigung 3000000 (some (1, 6)) = .keineLeistungsfreiheit := by
   decide
 
 /-- Anzeige: Kenntnis am Tag 100, Anzeige am Tag 107 rechtzeitig, am Tag 108 nicht. -/

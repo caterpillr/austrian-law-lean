@@ -103,6 +103,15 @@ nicht modelliert; das Modell rechnet mit dem angenommenen Sachverhalt. (3) Alter
   mit Krankheitswert liegt vor), die Beziehung der Hinterbliebenen im Einzelnen (wer nach dem Gesetz
   Unterhalt beanspruchen konnte: Parameter), Studienförderung und Familienlastenausgleich bei Kindern im
   Studium (Abs 5 Z 1 Satz 2), Dauer von Gebrechen im Einzelnen.
+* Die Klausel „und ihnen dadurch Heilungskosten erwachsen sind oder ihre Erwerbsfähigkeit gemindert ist“
+  steht nach Z 3, bezieht sich nach dem OGH aber auf alle drei Ziffern (OGH RS0032805, 5Ob527/94: der
+  Anspruchswerber muss mit Wahrscheinlichkeit durch die Handlung verletzt sein „und ihm dadurch
+  Heilungskosten oder eine Minderung der Erwerbsfähigkeit entstanden sind“). **Lesart:** Das Modell prüft
+  die Klausel nur bei `unbeteiligter`; bei Z 1 und Z 2 steckt sie in den Leistungen (Heilfürsorge,
+  Verdienstentgang setzen konkrete Kosten oder Minderung voraus), nicht in `Betroffenheit.erfuellt`.
+* Körperverletzung mit schweren Dauerfolgen (§ 85 StGB, 1 bis 10 Jahre) ist in `strafrahmenKv` nicht
+  abgebildet (nur §§ 83, 84, 88); `Betroffenheit` und `istVogTat` unterschätzen dort die Strafdrohung,
+  die Schwelle von mehr als sechs Monaten wäre aber ohnehin überschritten.
 * Die Vorstufe: dass die Handlung zum Entscheidungszeitpunkt (nicht zum Tatzeitpunkt) mit der Strafe bedroht
   sein muss, wird nur dadurch abgebildet, dass das Modell die heutige Strafdrohung aus dem StGB nimmt.
 
@@ -337,8 +346,9 @@ structure Kind where
   alter : Nat
   /-- § 1 Abs 5 Z 1: regelmäßige Schul- oder Berufsausbildung, noch nicht selbsterhaltungsfähig. -/
   inAusbildung : Bool := false
-  /-- § 1 Abs 5 Z 2: wegen Gebrechens dauernd außerstande, sich selbst zu erhalten, Gebrechen vor dem
-      18. Geburtstag eingetreten. -/
+  /-- § 1 Abs 5 Z 2: wegen Gebrechens dauernd außerstande, sich selbst zu erhalten; das Gebrechen ist vor
+      Vollendung des 18. Lebensjahres oder während des Ausbildungszeitraums nach Z 1 eingetreten (das
+      Modell nimmt das als gegeben, wenn das Feld `true` ist). -/
   dauerndAusserstande : Bool := false
   deriving DecidableEq, Repr
 
@@ -356,8 +366,9 @@ def hinterbliebeneHilfe (h : Handlung) (todDurchHandlung oesterreichischerStaats
   h.istVogTat && todDurchHandlung && oesterreichischerStaatsbuerger && unterhaltspflichtGegeben &&
     unterhaltEntgangen
 
-/-- Befund (§ 1 Abs 5): Ein Kind in Ausbildung bekommt Hilfe bis zum 26. Lebensjahr, im Modell nicht
-    mit 27; ein Kind ohne Ausbildung nur bis zur Volljährigkeit. -/
+/-- Befund (§ 1 Abs 5): Ein Kind in Ausbildung bekommt Hilfe längstens bis zur Vollendung des 27.
+    Lebensjahres (mit 26 Jahren ja, mit vollendeten 27 nein); ein Kind ohne Ausbildung nur bis zur
+    Vollendung des 18. Lebensjahres. -/
 theorem kinder_altersgrenzen :
     ({ alter := 17 } : Kind).hilfeNachAbs5 = true ∧ ({ alter := 18 } : Kind).hilfeNachAbs5 = false ∧
     ({ alter := 26, inAusbildung := true } : Kind).hilfeNachAbs5 = true ∧

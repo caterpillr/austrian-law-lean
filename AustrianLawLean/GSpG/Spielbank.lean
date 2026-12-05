@@ -46,6 +46,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "GSpG §25"` (Vwgh, 1 Treffer), 5. Dezember 2026.
 * **VwGH 2010/17/0055 (ECLI:AT:VWGH:2011:2010170055.X01):** nur eine Vorlage an den EuGH zur Werbung
   für Spielbanken im Ausland und den dortigen Spielerschutzbestimmungen; keine Aussage zum Modell.
+Weitere Rechtssätze zu § 25 Abs 3 (`ris.py judikatur "GSpG §25" --gericht Justiz`, 15 Treffer, die ersten 10
+gelesen):
+* **OGH RS0111940 (u.a. 1Ob214/98x):** Abs 3 schützt zumindest auch die Vermögensinteressen des einzelnen
+  Spielers; deshalb ist die Haftung nach Abs 3 ein zivilrechtlicher Schadenersatzanspruch (Schutzgesetz).
+* **OGH RS0117007 (1Ob175/02w):** Dass der Spieler weiter spielt und sich nicht selbst sperren lässt, fällt
+  beim Mitverschulden nicht entscheidend ins Gewicht; das Modell kennt kein Mitverschulden.
+* **OGH RS0127849 (2Ob186/11h):** Der Kontrahierungszwang schließt das Vorgehen nach Abs 3 nicht aus.
+* **OGH RS0125821 (2Ob252/09m):** Der Schutz erstreckt sich über den Wortlaut hinaus auf Unionsbürger;
+  `drittstaat_keine_haftung` folgt dagegen dem Wortlaut (EU- und EWR-Bürger sind im Modell erfasst).
 Der VfGH hat Teile des Abs 3 aufgehoben (BGBl. I Nr. 3/2023); der Wortlaut ist oben mit den
 Auslassungen zitiert. Das Modell setzt nur den verbliebenen Text um.
 
@@ -59,14 +68,22 @@ Auslassungen zitiert. Das Modell setzt nur den verbliebenen Text um.
   Ohne Staatsbürgerschaft eines EU- oder EWR-Staates gilt Abs 3 nicht (`drittstaat_keine_haftung`):
   nach dem Wortlaut trifft die Pflicht nur die genannten Staatsbürger. Ob das mit dem Unionsrecht
   vereinbar ist, ist nicht untersucht.
-* **Klagefrist (`klage_nach_36_monaten_zu_spaet`):** Die Haftung ist innerhalb von drei Jahren nach dem
+* **Klagefrist (`klagefrist_36_monate`):** Die Haftung ist innerhalb von drei Jahren nach dem
   jeweiligen Verlust geltend zu machen; im Modell ganze Monate (36).
 
 **Annahmen:** Die Wertungen (begründete Annahme der Gefährdung, offensichtlich unrichtige Angaben,
 begründete Anhaltspunkte) sind Parameter. Die Frist ist auf ganze Monate vereinfacht.
+Lesart zum letzten Satz des Abs 3 („Die Spielbankleitung haftet nicht, sofern der Spielteilnehmer bei seiner
+Befragung nicht offensichtlich unrichtige oder unvollständige Angaben macht“): Das Modell liest ihn so, dass
+offensichtlich unrichtige oder unvollständige Angaben die Haftung ausschließen (`haftet … true = false`).
+Wörtlich steht dort „haftet nicht, sofern … nicht offensichtlich unrichtig“, was sich auch umgekehrt lesen
+ließe; die Rechtsprechung dazu wurde in den gelesenen Rechtssätzen nicht gefunden, offen.
 
 ## Nicht modelliert
 
+* Abs 2 Satz 2 („Die Spielbankleitung hat ihre Mitarbeiter in Zusammenarbeit mit zumindest einer
+  Spielerschutzeinrichtung im Umgang mit Spielsucht zu schulen.“, im Zitat oben nicht enthalten), das
+  Mitverschulden des Spielers (RS0117007), die Haftungshöhe, der Kontrahierungszwang (RS0127849).
 * Weitere Pflichten der Spielbank (§§ 21 ff, Zutrittsregister, Identitätsfeststellung, Spielbanken-
   abgabe), die Einholung der Bonitätsauskunft nach Abs 3 Z 1 als Verfahrensschritt, das Existenzminimum
   nach der Exekutionsordnung (allgemeiner monatlicher Grundbetrag), die Höhe des Verlustes.
@@ -188,8 +205,8 @@ theorem haftung_beispiel :
                      bestaetigtOderVerweigert := false } = false := by
   decide
 
-/-- Befund: Die Klage nach 36 Monaten ist zu spät, nach 36 Monaten noch nicht. -/
-theorem klage_nach_36_monaten_zu_spaet :
+/-- Befund: Nach 36 Monaten ist die Klagefrist noch gewahrt, nach 37 Monaten nicht mehr. -/
+theorem klagefrist_36_monate :
     klagefristGewahrt 36 = true ∧ klagefristGewahrt 37 = false := by
   decide
 

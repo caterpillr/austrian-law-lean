@@ -43,7 +43,9 @@ theorem frage_regress_alkohol :
     pruefe .alkoholSuchtgift false
       { zeitpunkt := .vorVersicherungsfall, verschulden := .groberFahrlaessigkeit,
         kenntnis := ⟨2026, 12, 10⟩, kuendigung := some ⟨2026, 12, 20⟩ } 5000000
-      = .keineLeistungsfreiheit := by
+      = .keineLeistungsfreiheit ∧
+    KHVG.Direktanspruch.regress 5000000 1100000 true = 1100000 ∧
+    KHVG.Direktanspruch.regress 5000000 1100000 false = 0 := by
   decide
 
 open KHVG.Obliegenheit in

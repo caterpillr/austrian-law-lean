@@ -17280,6 +17280,50 @@
       ]
     },
     {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272304",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40272305",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40272306",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40272307",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Vignette.lean"
+      ]
+    },
+    {
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
@@ -21333,6 +21377,30 @@
         "AustrianLawLean/Sozialhilfe.lean"
       ],
       "notiz": "5 Rechtssätze (G 164/2019, G 270/2022, G 134/2025, G 76/2025, G 158/2025); die Abfragen unter 'SH-GG', 'SHG-G' und dem ausgeschriebenen Titel waren leer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VOG 1972 §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VOG/Anspruch.lean"
+      ]
     }
   ],
   "abdeckung": [

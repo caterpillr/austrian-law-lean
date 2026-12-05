@@ -82,9 +82,10 @@ Abgefragt: `ris.py judikatur "KHVG §26" --gericht Justiz` (OGH, 7 Treffer) und 
   immer der Versicherer im Innenverhältnis von der Leistung frei ist, der Geschädigte erhält vom
   Versicherer dasselbe: den Schaden, höchstens bis zur Versicherungssumme (§ 24 Abs 1, Abs 3).
 * **Beendigung wirkt gegenüber dem Geschädigten erst drei Monate nach der Anzeige
-  (`schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`):** Die Nachfrist beginnt nicht vor der
-  Beendigung; ohne Anzeige nach § 61 Abs 4 KFG läuft sie nicht und der Versicherer bleibt dem Dritten
-  gegenüber verpflichtet.
+  (`schaden_in_nachfrist_gedeckt`, `frist_beginnt_nicht_vor_beendigung`, `ohne_anzeige_bleibt_deckung`):**
+  Die Dreimonatsfrist beginnt mit der Anzeige, aber nicht vor der Beendigung (liegt die Beendigung nach
+  der Anzeige, laufen die drei Monate erst ab ihr); ohne Anzeige nach § 61 Abs 4 KFG läuft sie nicht und
+  der Versicherer bleibt dem Dritten gegenüber verpflichtet.
 * **Der Versicherer zahlt nie über die Summe (`zahlung_hoechstens_summe_und_schaden`) und der Rest bleibt
   beim Ersatzpflichtigen (`rest_beim_versicherten`):** Wegen der Gesamtschuld (§ 26 Satz 2) kann der
   Geschädigte den Rest über der Versicherungssumme vom Versicherten verlangen.
@@ -157,13 +158,19 @@ inductive Anspruch where
   | keinVersicherungsschutz
   deriving DecidableEq, Repr
 
+/-- § 24 Abs 2 Satz 1 und 3: Der Beginn der Dreimonatsfrist ist der spätere der beiden Zeitpunkte:
+    die Anzeige nach § 61 Abs 4 KFG und die Beendigung („Der Lauf der Frist beginnt nicht vor der
+    Beendigung des Versicherungsverhältnisses“). -/
+def fristBeginn (beendetAm anzeige : Datum) : Datum :=
+  if beendetAm.toTag ≤ anzeige.toTag then anzeige else beendetAm
+
 /-- § 24 Abs 2: Der Tag, bis zu dem eine Beendigung des Versicherungsverhältnisses dem Dritten
-    gegenüber noch nicht wirkt: nicht vor der Beendigung, und bis drei Monate nach der Anzeige nach
-    § 61 Abs 4 KFG. Ohne Anzeige (`none`) wirkt die Beendigung nie. -/
+    gegenüber noch nicht wirkt: drei Monate ab dem Beginn der Frist (`fristBeginn`: Anzeige nach
+    § 61 Abs 4 KFG, aber nicht vor der Beendigung). Ohne Anzeige (`none`) wirkt die Beendigung nie. -/
 def nachfristEnde (beendetAm : Datum) (anzeige : Option Datum) : Option Tag :=
   match anzeige with
   | none => none
-  | some a => some (max beendetAm.toTag (plusMonate a 3).toTag)
+  | some a => some (plusMonate (fristBeginn beendetAm a) 3).toTag
 
 /-- Besteht dem Dritten gegenüber am Schadenstag noch Versicherungsschutz? Das ist der Fall, wenn das
     Versicherungsverhältnis nicht beendet ist (`beendetAm = none`), vor der Beendigung oder in der
@@ -208,15 +215,23 @@ theorem rest_beim_versicherten (schaden summe : Nat) :
   unfold restBeimVersicherten
   omega
 
-/-- Befund (§ 24 Abs 2): Ein Schaden innerhalb der Nachfrist (bis drei Monate nach der Anzeige, nicht vor
-    der Beendigung) ist dem Dritten gegenüber gedeckt. -/
-theorem schaden_in_nachfrist_gedeckt (b a : Datum) (t : Tag) (h : t ≤ (plusMonate a 3).toTag) :
+/-- Befund (§ 24 Abs 2): Ein Schaden innerhalb der Nachfrist (bis drei Monate nach der Anzeige, aber
+    gerechnet erst ab der Beendigung, wenn diese später liegt) ist dem Dritten gegenüber gedeckt. -/
+theorem schaden_in_nachfrist_gedeckt (b a : Datum) (t : Tag)
+    (h : t ≤ (plusMonate (fristBeginn b a) 3).toTag) :
     deckungGegenueberDrittem (some b) (some a) t = true := by
   simp only [deckungGegenueberDrittem, nachfristEnde]
   by_cases hb : t < b.toTag
   · simp [hb]
-  · have : t ≤ max b.toTag (plusMonate a 3).toTag := Nat.le_trans h (Nat.le_max_right _ _)
-    simp [this]
+  · simp [hb, h]
+
+/-- Befund (§ 24 Abs 2 Satz 3): Die Frist beginnt nicht vor der Beendigung und nicht vor der Anzeige. -/
+theorem frist_beginnt_nicht_vor_beendigung (b a : Datum) :
+    b.toTag ≤ (fristBeginn b a).toTag ∧ a.toTag ≤ (fristBeginn b a).toTag := by
+  by_cases h : b.toTag ≤ a.toTag
+  · simp [fristBeginn, h]
+  · have h' : a.toTag ≤ b.toTag := Nat.le_of_lt (Nat.lt_of_not_le h)
+    simp [fristBeginn, h, h']
 
 /-- Befund (§ 24 Abs 2 Satz 3): Ohne Anzeige beginnt die Frist nicht zu laufen: Der Versicherer bleibt dem
     Dritten gegenüber verpflichtet, wie lange die Beendigung auch zurückliegt. -/
@@ -305,6 +320,14 @@ example :
     deckungGegenueberDrittem (some ⟨2026, 9, 30⟩) none (tagNr 2030 1 1) = true ∧
     deckungGegenueberDrittem (some ⟨2026, 9, 30⟩) (some ⟨2026, 10, 1⟩) (tagNr 2026 9 1) = true ∧
     deckungGegenueberDrittem none none (tagNr 2026 12 15) = true := by decide
+
+/-- Anzeige vor der Beendigung (Anzeige am 1. Jänner 2027, Beendigung am 1. März 2027): Die Frist beginnt
+    erst mit der Beendigung und endet am 1. Juni 2027; ein Schaden am 15. Mai ist noch gedeckt, einer am
+    2. Juni nicht. -/
+example :
+    deckungGegenueberDrittem (some ⟨2027, 3, 1⟩) (some ⟨2027, 1, 1⟩) (tagNr 2027 5 15) = true ∧
+    deckungGegenueberDrittem (some ⟨2027, 3, 1⟩) (some ⟨2027, 1, 1⟩) (tagNr 2027 6 1) = true ∧
+    deckungGegenueberDrittem (some ⟨2027, 3, 1⟩) (some ⟨2027, 1, 1⟩) (tagNr 2027 6 2) = false := by decide
 
 /-- Regress: bezahlt 183 000 Euro, Grenze 11 000 Euro: Regress 11 000 Euro; bezahlt nur 5000 Euro: 5000
     Euro; gegen einen Versicherten ohne Verursachung null. -/

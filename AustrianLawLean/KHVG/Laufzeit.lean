@@ -55,7 +55,10 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
 
 **Annahmen:** (1) Zeitpunkte als Datum, Fristen kalendermonatsweise wie `AVG.Fristen.plusMonate`.
 (2) „spätestens einen Monat vor Ablauf“ heißt: `plusMonate erklaerung 1 ≤ ende` (Lesart; das Ende
-ist Monatserster 0 Uhr, die Erklärung wird am Erklärungstag gezählt, keine Werktagsverschiebung).
+ist Monatserster 0 Uhr, die Erklärung wird am Erklärungstag gezählt, keine Werktagsverschiebung). Liest man
+„einen Monat vor Ablauf“ strenger (Ablauf 1. April 0 Uhr, also Kündigung bis 28. Februar), wäre die
+Kündigung am 1. März schon zu spät; dazu keine Rechtsprechung im RIS (`ris.py judikatur "KHVG §14"`:
+0 Treffer), offen.
 (3) **Lesart zu § 14a Abs 1 Satz 3:** „Ablauf eines Monats“ wird als Ablauf der Monatsfrist ab
 Mitteilung gelesen (nicht ab der Kündigungserklärung); dazu keine Rechtsprechung gefunden, offen.
 (4) Dass der Versicherer ein Recht zur einseitigen Erhöhung hat, ist Parameter (nicht modelliert).

@@ -38,7 +38,7 @@ Abfrage `ris.py judikatur "VOG §10" --gericht Vwgh` (5. 12. 2026): 3 Treffer, a
   drei Jahren beantragt, bekommt ihn ab dem Monat, in dem die Voraussetzungen erfüllt sind; wer später
   beantragt, erst ab dem Monat nach dem Antrag. Ein fristgerechter Antrag beginnt nie später als ein
   verspäteter (wenn die Voraussetzungen schon vor dem Antrag vorlagen).
-* **Heilfürsorge und Verdienstentgang ja, Pauschale und Bestattungskosten nein
+* **Heilfürsorge und Verdienstentgang geregelt, Pauschale und Bestattungskosten nicht geregelt
   (`verspaeteter_antrag_pauschale_nicht_geregelt`):** Satz 2 nennt § 2 Z 1, 2, 3 bis 7 und 9. Für Z 2a
   (Krisenintervention), Z 8 (Bestattungskosten) und Z 10 (Pauschalentschädigung) sagt er nichts; das
   Modell gibt dort bei verspätetem Antrag `nichtGeregelt` aus und nicht „kein Anspruch“. **Lesart** (ohne
