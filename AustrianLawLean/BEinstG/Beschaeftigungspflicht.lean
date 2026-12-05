@@ -91,9 +91,26 @@ Abgefragt: `ris.py judikatur "BEinstG §2"` bei `Justiz` und `Vwgh`, `"BEinstG �
   bescheidmäßig festzustellen ist.“ Passt zum Modell: unter 50 vH gibt es keine Begünstigung und
   keine Anrechnung (`unter_50_nie_beguenstigt`).
 * Zu § 9 Ausgleichstaxe: keine Rechtsprechung des OGH im RIS gefunden (Abfrage `Justiz`, 0 Treffer).
+* Abfrage `ris.py judikatur "BEinstG §1"` und `"BEinstG §4"` bei `Vwgh`:
+  **VwGH 2013/11/0130** (ECLI:AT:VWGH:2015:2013110130.X01): „erfolgt die Berechnung der Pflichtzahl und
+  damit in weiterer Folge auch die Berechnung der Ausgleichstaxe nach der Anzahl der Dienstnehmer und
+  nicht nach dem jeweiligen Ausmaß des Beschäftigungsverhältnisses oder der zu verrichtenden Arbeitszeit;
+  teilzeitbeschäftigte Dienstnehmer sind sowohl bei der Berechnung der Pflichtzahl einzubeziehen als auch
+  auf die Erfüllung der Beschäftigungspflicht anzurechnen“. Das Modell zählt Köpfe (`zaehle`,
+  `Beschaeftigter.anrechnung`), nicht Stunden. Die Pflichtzahl als abgerundete Division durch 25
+  (Annahme 1) ist durch diese Entscheidung nicht belegt, nur durch den Wortlaut „auf je 25“.
+  **VwGH Ra 2019/11/0137** (ECLI:AT:VWGH:2020:RA2019110137.L01): Die Bildungskarenz gemäß § 11 AVRAG 1993
+  „lässt den Fortbestand des Beschäftigungsverhältnisses unberührt“ und ist „eine der Sphäre des
+  Dienstnehmers zuzurechnende Dienstverhinderung“; im entschiedenen Fall war der Entgeltanspruch im
+  Arbeitsvertrag gesichert, die Anrechnung nach § 5 Abs 1 blieb bestehen. Folge im Modell (**Anwendung**): Der Parameter `entlohnt` meint die
+  Entlohnung nach § 7 (nicht wegen der Behinderung gemindert), nicht die tatsächliche Auszahlung in
+  jedem Monat; ein begünstigter Behinderter in Bildungskarenz bleibt angerechnet (siehe
+  `AVRAG.Weiterbildung`).
 
 ## Befunde
 
+* **Lehrlinge zählen nicht mit, werden aber angerechnet (`lehrling_nicht_in_gesamtzahl`):** Ein
+  begünstigter Lehrling verändert die Pflichtzahl nicht, mindert aber die fehlenden Personen.
 * **Wer mitzählt (`unter_50_nie_beguenstigt`, `ausbildung_ausser_abs3_nie_beguenstigt`):** Unter einem
   Grad der Behinderung von 50 vH ist niemand begünstigt, ebenso wenig, wer sich in Schul- oder
   Berufsausbildung befindet, ausgenommen die Gruppen des § 2 Abs 3 (etwa Lehrlinge).
@@ -115,7 +132,9 @@ die übliche Lesart des Wortlauts, nicht Rechtsprechung. (2) Die Stufe der Taxe 
 Gesamtzahl der Dienstnehmer nach § 4 Abs 2 (einschließlich der begünstigten). (3) „Vollendung des 50.
 Lebensjahres“ heißt im Modell: vollendete Lebensjahre mindestens 50 (entsprechend 19 und 55).
 (4) Die Zahl der beschäftigten Personen wird je Monat angegeben; die Ausgleichstaxe gilt je fehlender
-Person und Monat.
+Person und Monat. (5) Die Gesamtzahl (`Betrieb.gesamt`) ist die der Dienstnehmer nach § 4 Abs 1, also ohne
+Lehrlinge; begünstigte Lehrlinge (`Person.lehrling`) werden deshalb bei der Berechnung der Pflichtzahl
+nicht abgezogen, wohl aber auf die Pflichtzahl angerechnet (§ 5 Abs 1 mit § 2 Abs 3).
 
 ## Nicht modelliert
 
@@ -157,6 +176,10 @@ structure Person where
   /-- § 2 Abs 3: Ausnahme von lit a (Lehrling, gehobener Dienst für Gesundheits- und Krankenpflege,
       Hebammenausbildung, Ausbildung nach Abschluss der Hochschulbildung). -/
   ausbildungAbs3 : Bool := false
+  /-- Lehrling (Fall des § 2 Abs 3, daher zusammen mit `ausbildung` und `ausbildungAbs3`): Lehrlinge sind
+      nach § 4 Abs 1 lit a keine Dienstnehmer im Sinn der Berechnung der Pflichtzahl und zählen nicht zur
+      Gesamtzahl. Auf die Pflichtzahl werden begünstigte Lehrlinge dennoch angerechnet (§ 5 Abs 1). -/
+  lehrling : Bool := false
   /-- § 2 Abs 2 lit b: Das 65. Lebensjahr überschritten. -/
   ueber65 : Bool := false
   /-- § 2 Abs 2 lit c: Bezieht Geldleistungen wegen dauernder Erwerbsunfähigkeit oder Pension. -/
@@ -212,17 +235,19 @@ def Beschaeftigter.anrechnung (b : Beschaeftigter) : Nat :=
   if b.beguenstigt && b.entlohnt then (if b.doppelt then 2 else 1) else 0
 
 /-- Ein Dienstgeber in einem Monat: Gesamtzahl der Dienstnehmer (§ 4 Abs 2, einschließlich der
-    begünstigten) und die beschäftigten behinderten Personen. -/
+    begünstigten, aber ohne Lehrlinge, § 4 Abs 1 lit a) und die beschäftigten behinderten Personen. -/
 structure Betrieb where
-  /-- § 4 Abs 2: alle Dienstnehmer im Bundesgebiet. -/
+  /-- § 4 Abs 1 und 2: alle Dienstnehmer im Bundesgebiet, ohne Lehrlinge. -/
   gesamt : Nat
   /-- Beschäftigte behinderte Personen (ob begünstigt, prüft `Person.beguenstigt`). -/
   behinderte : List Beschaeftigter
 
-/-- Zahl der beschäftigten begünstigten Behinderten (Köpfe), § 4 Abs 3. -/
+/-- Zahl der beschäftigten begünstigten Behinderten (Köpfe), die in der Gesamtzahl der Dienstnehmer
+    enthalten sind und daher nach § 4 Abs 3 abzuziehen sind. Begünstigte Lehrlinge werden nicht gezählt:
+    Sie sind nach § 4 Abs 1 lit a nicht in der Gesamtzahl. -/
 def zaehle : List Beschaeftigter → Nat
   | [] => 0
-  | b :: bs => (if b.beguenstigt then 1 else 0) + zaehle bs
+  | b :: bs => (if b.beguenstigt && !b.lehrling then 1 else 0) + zaehle bs
 
 /-- Summe der Anrechnungen, § 5. -/
 def angerechnet : List Beschaeftigter → Nat
@@ -230,7 +255,8 @@ def angerechnet : List Beschaeftigter → Nat
   | b :: bs => b.anrechnung + angerechnet bs
 
 /-- § 1 Abs 1 mit § 4 Abs 3: Pflichtzahl, je volle 25 Dienstnehmer eine Person, wobei die
-    beschäftigten begünstigten Behinderten bei der Gesamtzahl nicht eingerechnet werden. -/
+    beschäftigten begünstigten Behinderten bei der Gesamtzahl nicht eingerechnet werden (Lehrlinge sind
+    gar nicht in der Gesamtzahl). -/
 def Betrieb.pflichtzahl (b : Betrieb) : Nat := (b.gesamt - zaehle b.behinderte) / 25
 
 /-- Fehlende Personen: Pflichtzahl abzüglich Anrechnung (§ 9 Abs 2: „jede einzelne Person, die zu
@@ -326,6 +352,14 @@ theorem pflicht_erst_ab_25 (b : Betrieb) (h : 1 ≤ b.pflichtzahl) : 25 ≤ b.ge
   unfold Betrieb.pflichtzahl at h
   omega
 
+/-- Befund (§ 4 Abs 1 lit a, Abs 3): Ein begünstigter Lehrling verändert die Pflichtzahl nicht (Lehrlinge
+    sind nicht in der Gesamtzahl der Dienstnehmer), wird aber auf sie angerechnet; ein begünstigter
+    anderer Dienstnehmer wird von der Gesamtzahl abgezogen. -/
+theorem lehrling_nicht_in_gesamtzahl (g : Nat) (b : Beschaeftigter) (hb : b.beguenstigt = true)
+    (hl : b.lehrling = true) (l : List Beschaeftigter) :
+    Betrieb.pflichtzahl ⟨g, b :: l⟩ = Betrieb.pflichtzahl ⟨g, l⟩ := by
+  simp [Betrieb.pflichtzahl, zaehle, hb, hl]
+
 /-- Befund: Ist die Pflichtzahl erreicht, beträgt die monatliche Taxe 0. -/
 theorem erfuellt_keine_taxe (jahr : Nat) (b : Betrieb) (h : b.pflichtzahl ≤ angerechnet b.behinderte)
     (n : Nat) (hn : taxeMonatCent jahr b = some n) : n = 0 := by
@@ -382,6 +416,17 @@ example :
     ({ grad := 60, alter := 40, blind := true } : Beschaeftigter).anrechnung = 2 ∧
     ({ grad := 60, alter := 40, entlohnt := false } : Beschaeftigter).anrechnung = 0 ∧
     ({ grad := 40, alter := 40 } : Beschaeftigter).anrechnung = 0 := by
+  decide
+
+/-- Beispiel zum Lehrling: 75 Dienstnehmer ohne Lehrlinge, dazu ein begünstigter Lehrling (17 Jahre, 50 vH,
+    zählt doppelt): Pflichtzahl 3 (nicht 2), angerechnet 2, es fehlt eine Person: 2026 monatlich 344 Euro.
+    Mit einem begünstigten Dienstnehmer statt des Lehrlings (ebenfalls doppelt, Rollstuhl): Pflichtzahl 2. -/
+example :
+    let lehrling : Beschaeftigter :=
+      { grad := 50, alter := 17, ausbildung := true, ausbildungAbs3 := true, lehrling := true }
+    (⟨75, [lehrling]⟩ : Betrieb).pflichtzahl = 3 ∧ (⟨75, [lehrling]⟩ : Betrieb).fehlend = 1 ∧
+    taxeMonatCent 2026 ⟨75, [lehrling]⟩ = some 34400 ∧
+    (⟨75, [{ grad := 50, alter := 40, rollstuhl := true }]⟩ : Betrieb).pflichtzahl = 2 := by
   decide
 
 /-- Beispiele zur Taxe: 120 Dienstnehmer, keine begünstigte Person: Pflichtzahl 4, vier fehlen,

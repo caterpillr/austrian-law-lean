@@ -56,12 +56,15 @@ theorem frage_begehung_52_mit_lehrlingen :
 
 open ASchG.Praeventivdienste in
 /-- **Frage:** Unser Betrieb hat 60 Beschäftigte, alle in Vollzeit an Büroarbeitsplätzen, keine
-    Nachtarbeit. Müssen Sicherheitsfachkräfte und Arbeitsmediziner zusammen mindestens 72 Stunden im
-    Jahr beschäftigt werden? **Antwort:** Ja, die Präventionszeit beträgt 1,2 Stunden je Arbeitnehmer
-    an Büroarbeitsplätzen, das sind 72 Stunden (§ 82a Abs 2 Z 1 ASchG); davon mindestens 40 vH
-    Sicherheitsfachkräfte und 35 vH Arbeitsmediziner. -/
+    Nachtarbeit. Muss die jährliche Präventionszeit insgesamt 72 Stunden betragen?
+    **Antwort:** Ja, die Präventionszeit beträgt 1,2 Stunden je Arbeitnehmer an Büroarbeitsplätzen, das
+    sind 72 Stunden (§ 82a Abs 2 Z 1 ASchG). Davon müssen mindestens 40 vH (28,8 Stunden) auf
+    Sicherheitsfachkräfte und 35 vH (25,2 Stunden) auf Arbeitsmediziner entfallen; die restlichen 25 vH
+    (18 Stunden) dürfen auch sonstige Fachleute leisten (§ 82a Abs 5 ASchG). -/
 theorem frage_praeventionszeit_60_buero :
-    praeventionszeit { bueroH := 6000, sonstigeH := 0 } = 720 := by
+    praeventionszeit { bueroH := 6000, sonstigeH := 0 } = 720 ∧
+    anteileErfuellt 720 288 252 180 = true ∧ anteileErfuellt 720 287 252 181 = false ∧
+    anteileErfuellt 720 288 251 181 = false := by
   decide
 
 /-! ## Bildschirmarbeit und Strafen -/

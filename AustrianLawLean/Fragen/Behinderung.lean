@@ -54,11 +54,12 @@ theorem frage_kuendigung_ohne_zustimmung :
   decide
 
 open AustrianLawLean.BEinstG.Kuendigung in
-/-- **Frage:** Ich bin seit zwei Jahren im Betrieb, schon bei der Einstellung als begünstigter Behinderter
-    festgestellt. Muss mein Chef für die Kündigung den Behindertenausschuss fragen?
-    **Antwort:** Nein, in den ersten vier Jahren des Dienstverhältnisses gilt der besondere Kündigungsschutz
-    nicht, wenn die Begünstigung nicht erst im Dienstverhältnis festgestellt wurde und kein Konzernwechsel
-    vorliegt (§ 8 Abs 6 lit b BEinstG). Die Kündigung richtet sich dann nach dem übrigen Recht. -/
+/-- **Frage:** Ich bin seit zwei Jahren im Betrieb (eingetreten 2024), schon bei der Einstellung als
+    begünstigter Behinderter festgestellt. Muss mein Chef für die Kündigung den Behindertenausschuss fragen?
+    **Antwort:** Nein, in den ersten vier Jahren eines nach dem 31. Dezember 2010 begründeten
+    Dienstverhältnisses gilt der besondere Kündigungsschutz nicht, wenn die Begünstigung nicht erst im
+    Dienstverhältnis festgestellt wurde und kein Konzernwechsel vorliegt (§ 8 Abs 6 lit b, § 27 Abs 8
+    BEinstG). Die Kündigung richtet sich dann nach dem übrigen Recht. -/
 theorem frage_zwei_jahre :
     wirkung { dauerMonate := 24, beguenstigt := true, feststellung := .vorDienstbeginn } .keine false
       = .keinBesondererSchutz := by

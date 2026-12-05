@@ -75,9 +75,11 @@ VwGH, Abfrage `ris.py judikatur "AMSG §37e" --gericht Vwgh`: keine einschlägig
 * **Höhe zwischen 40,40 und 67,94 Euro (`karenz_hoehe_in_grenzen`):** Bei Bildungskarenz liegt die
   Beihilfe zwischen den gesetzlichen Grenzen; bei Bildungsteilzeit nennt das Gesetz keine Grenzen,
   nur die Richtlinie.
-* **Der Arbeitgeber zahlt 15 Prozent (`ams_anteil_hoechstens_beihilfe`):** Bei Bruttoentgelt ab der
-  Hälfte der Höchstbeitragsgrundlage zahlt das AMS nur 85 Prozent, der Arbeitgeber 15 Prozent; die
-  Summe bleibt die Beihilfe.
+* **Der Arbeitgeber zahlt 15 Prozent, nur bei Bildungskarenz (`ams_anteil_hoechstens_beihilfe`,
+  `teilzeit_kein_ag_anteil`):** Vereinbart ein Arbeitgeber eine Bildungskarenz mit einem Beschäftigten, dessen
+  Bruttoentgelt mindestens die Hälfte der Höchstbeitragsgrundlage beträgt, zahlt das AMS nur 85 Prozent,
+  der Arbeitgeber 15 Prozent; die Summe bleibt die Beihilfe. Bei Bildungsteilzeit nennt Abs 7 Satz 1 keinen
+  Arbeitgeberanteil.
 
 **Annahmen:** (1) Beträge in Cent. Die Grenzen 40,40 und 67,94 Euro sind die Gesetzesbeträge; ab 2026
 sind sie mit dem Anpassungsfaktor zu vervielfachen. Der Aufwertungsfaktor steht nicht im Gesetz und
@@ -157,6 +159,9 @@ structure Antrag where
   hbgMonat : Nat := 0
   /-- Teilnahme an einer Bildungsberatung (Abs 7 Satz 6). -/
   bildungsberatung : Bool := false
+  /-- Es ist eine Bildungskarenz (nicht Bildungsteilzeit) vereinbart: Nur dann gelten die Grenzen des
+      Abs 6 Satz 2 und der Arbeitgeberanteil des Abs 7 Satz 1. -/
+  karenz : Bool := true
   deriving Repr
 
 /-- Abs 7: Bruttoentgelt mindestens die Hälfte der Höchstbeitragsgrundlage. -/
@@ -188,10 +193,12 @@ def studiumNachweis (betreuung : Bool) (ects : Nat) : Bool := decide (ectsJeSeme
     die (aufgewerteten) Grenzen; die Gesetzesbeträge sind 4040 und 6794. -/
 def karenzHoehe (stufe mini maxi : Nat) : Nat := min maxi (max mini stufe)
 
-/-- § 37e Abs 7 Satz 1: Der Arbeitgeber zahlt 15 Prozent der Beihilfe (abgerundet), wenn das
-    Bruttoentgelt mindestens die Hälfte der Höchstbeitragsgrundlage ist. -/
+/-- § 37e Abs 7 Satz 1: Der Arbeitgeber, der mit einem Beschäftigten eine Bildungskarenz vereinbart, zahlt
+    15 Prozent der Beihilfe (abgerundet, **Annahme**: das Gesetz nennt keine Rundung), wenn das
+    Bruttoentgelt mindestens die Hälfte der Höchstbeitragsgrundlage ist. Bei Bildungsteilzeit gibt es
+    nach dem Wortlaut keinen Arbeitgeberanteil. -/
 def agAnteil (a : Antrag) (beihilfe : Nat) : Nat :=
-  if mindestensHaelfteHbg a then beihilfe * 15 / 100 else 0
+  if a.karenz && mindestensHaelfteHbg a then beihilfe * 15 / 100 else 0
 
 /-- § 37e Abs 7 Satz 2: Die Beihilfe des AMS reduziert sich um den Arbeitgeberanteil. -/
 def amsAnteil (a : Antrag) (beihilfe : Nat) : Nat := beihilfe - agAnteil a beihilfe
@@ -223,6 +230,11 @@ theorem karenz_hoehe_monoton (s s' mini maxi : Nat) (h : s ≤ s') :
 theorem anteile_summe (a : Antrag) (b : Nat) : agAnteil a b + amsAnteil a b = b := by
   unfold amsAnteil agAnteil
   split <;> omega
+
+/-- Abs 7 Satz 1: Bei Bildungsteilzeit zahlt der Arbeitgeber nichts und das AMS die ganze Beihilfe. -/
+theorem teilzeit_kein_ag_anteil (a : Antrag) (h : a.karenz = false) (b : Nat) :
+    agAnteil a b = 0 ∧ amsAnteil a b = b := by
+  simp [agAnteil, amsAnteil, h]
 
 /-- Abs 7: Das AMS zahlt nie mehr als die Beihilfe. -/
 theorem ams_anteil_hoechstens_beihilfe (a : Antrag) (b : Nat) : amsAnteil a b ≤ b := by
@@ -276,13 +288,15 @@ theorem studium_beispiele :
     studiumNachweis true 16 = true ∧ studiumNachweis true 15 = false := by decide
 
 /-- Arbeitgeberanteil: 15 Prozent von 50 Euro sind 7,50 Euro; das AMS zahlt 42,50 Euro; bei geringem
-    Entgelt zahlt der Arbeitgeber nichts. -/
+    Entgelt oder bei Bildungsteilzeit zahlt der Arbeitgeber nichts. -/
 theorem anteil_beispiele :
     agAnteil { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000,
                hbgMonat := 900000 } 5000 = 750 ∧
     amsAnteil { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000,
                 hbgMonat := 900000 } 5000 = 4250 ∧
     agAnteil { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 200000,
-               hbgMonat := 900000 } 5000 = 0 := by decide
+               hbgMonat := 900000 } 5000 = 0 ∧
+    agAnteil { wochenstunden := 20, monateBeschaeftigt := 24, bruttoMonat := 600000,
+               hbgMonat := 900000, karenz := false } 5000 = 0 := by decide
 
 end AustrianLawLean.AMSG.Weiterbildungsbeihilfe

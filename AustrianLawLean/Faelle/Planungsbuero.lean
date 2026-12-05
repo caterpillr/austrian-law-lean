@@ -71,8 +71,9 @@ ASchG § 4 (`NOR40144391`), § 5 (`NOR12108902`), § 10 (`NOR40166425`), § 67 (
 * Die Mindestanzahl der Sicherheitsvertrauenspersonen nach der Verordnung, Der Weg der Bestellung der
   Sicherheitsfachkräfte (§ 73), der Inhalt der Dokumente und die Wahl des Präventionszentrums.
 * Wer bestraft wird (Arbeitgeber, verantwortliche Beauftragte nach § 9 VStG), Verschulden und
-  Strafbemessung im Rahmen; weitere Strafziffern, die bei Nichtbestellung unter 51 Arbeitnehmern
-  greifen könnten.
+  Strafbemessung im Rahmen. Eine andere Ziffer des § 130 Abs 1, die die Nichtbestellung unter 51
+  Arbeitnehmern erfasste, gibt es nicht (alle 31 Ziffern gelesen, siehe
+  `ASchG/Sicherheitsvertrauenspersonen`); denkbar ist eine Strafe erst nach einem Bescheid (Abs 2).
 * Dass die Zustimmung des Betriebsrats nur Sozialwidrigkeit, nicht aber das verpönte Motiv ausschließt,
   wird nicht neu begründet, sondern aus `ArbVG/Kuendigungsanfechtung` übernommen; ob das Motiv
   tatsächlich glaubhaft gemacht ist, ist hier angenommen.

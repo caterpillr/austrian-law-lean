@@ -135,6 +135,8 @@ prüft nur die genannten Prüfungsumfänge, nicht den anderen Nachweis.
 ## Nicht modelliert
 
 * Die Weiterbildungsbeihilfe nach § 37e AMSG (eigenes Modul).
+* Dass § 81 Abs 19 Satz 1 nur „für die verbleibende, zuerkannte Bezugsdauer“ gilt: `rechtslage` sagt nur,
+  ob die §§ 26, 26a anwendbar sind, nicht, wie lange der Bezug noch läuft (dafür `wbgRest`, `btzRest`).
 * Die Freistellung gegen Entfall des Arbeitsentgeltes nach § 12 AVRAG samt Ersatzarbeitskraft
   (§ 26 Abs 1 Z 2), die Voraussetzungen der Praxisausbildung (Z 1 Satz 4), die Nachsicht bei
   Anspruchsverlust (Z 5 Satz 5), § 26 Abs 2 (Doppelverwertung von Zeiten), Abs 4 bis 8 (Lösung des
@@ -538,7 +540,7 @@ theorem btz_gebuehrt_beispiel :
       = .gebuehrt 1140 := by decide
 
 /-- Jeder Grund bei Bildungsteilzeitgeld, auch die Betriebsgrenze (vier andere im Betrieb mit 30
-    Beschäftigten, 5 von 50 sind 10 vH im Betrieb mit 60: mehr als 8 vH) und Zustimmung. -/
+    Beschäftigten; die Schwelle über 50 Beschäftigten siehe `schwelle_beispiele`) und Zustimmung. -/
 theorem btz_gruende :
     bildungsteilzeitgeld .nurBeihilfe
       { alter := 34, zeiten := ⟨100, 52⟩, wochenstunden := 10, gleicheArbeitszeitMonate := 12,

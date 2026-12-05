@@ -14500,6 +14500,17 @@
       "notiz": "nur Abs 1 Satz 2 zitiert"
     },
     {
+      "kurz": "BEinstG",
+      "gesetzesnummer": "10008253",
+      "art": "Art. 2 §",
+      "nummer": "27",
+      "dokumentnummer": "NOR40124745",
+      "dateien": [
+        "AustrianLawLean/BEinstG/Kuendigung.lean"
+      ],
+      "notiz": "nur Abs 8 zitiert (Übergangsrecht zu § 8 Abs 6)"
+    },
+    {
       "kurz": "Feststellung der Ausgleichstaxe 2026",
       "gesetzesnummer": "20013040",
       "art": "Art.",

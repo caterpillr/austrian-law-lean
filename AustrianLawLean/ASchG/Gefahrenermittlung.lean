@@ -52,8 +52,10 @@ Abgefragt: `ris.py judikatur "ASchG §4" --gericht Vwgh` (8 Rechtssätze).
   sonst alles in Ordnung, macht jeder der sieben Anlässe des Abs 5 (Z 1, 2, 2a, 3, 4, 5, 6) die
   Evaluierung zu einer, die zu überprüfen ist; der Mangel ist dann genau `ueberpruefung`.
 * **Strafziffern (`strafziffern_nur_5_6_7`):** Nur drei der fünf Mängel ordnet das Modell einer
-  Ziffer des § 130 Abs 1 zu (Z 5 Ermittlung, Z 6 Maßnahmen, Z 7 Dokumente); Abs 2 und Abs 4 und 5 des
-  § 4 bleiben ohne Ziffer, weil der Wortlaut des § 130 sie nicht nennt.
+  Ziffer des § 130 Abs 1 zu (Z 5 Ermittlung, Z 6 Maßnahmen, Z 7 Dokumente). Für die Schutzbedürftigen
+  (Abs 2) und die Überprüfung (Abs 4 und 5) ordnet es keine Ziffer zu (`none`: nicht entschieden); sie
+  nennt der Wortlaut des § 130 nicht eigens, sie können aber als Teil der „Verpflichtung zur Ermittlung
+  und Beurteilung der Gefahren“ (Z 5) gelten. Das heißt nicht, dass sie straflos wären.
 
 **Annahmen:** Die Gefahrenermittlung, Maßnahmen und Dokumentation sind je ein Ja oder Nein; ob sie
 inhaltlich genügen („der Anzahl der Beschäftigten und den Gefahren entsprechenden Weise“, § 5), ist

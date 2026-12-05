@@ -104,7 +104,8 @@ theorem eva_uebergangsrecht :
       eva 76 = .gebuehrt 1140 := by decide
 
 /-- Teil 3: Jonas vereinbarte am 10. 3. 2025, die Maßnahme begann am 1. April 2025: kein
-    Übergangsrecht, kein Geld. -/
+    Übergangsrecht, also kein Bildungsteilzeitgeld nach § 26a AlVG (möglich bleibt nur die
+    Weiterbildungsbeihilfe nach § 37e AMSG als Ermessensleistung). -/
 theorem jonas_nur_beihilfe :
     rechtslage 20250401 { vereinbart := some 20250310, massnahmeBeginn := some 20250401 }
       = .nurBeihilfe ∧
@@ -117,7 +118,8 @@ theorem variante_zu_weit :
     teilzeit vereinbarung { vorher := 400, nachher := 150 } true = .herabsetzungZuGross := by decide
 
 /-- Teil 4: Bildungskarenz von drei Monaten ist arbeitsrechtlich möglich, aber ohne Weiterbildungsgeld
-    (Anwartschaft vorhanden, trotzdem kein Geld nach § 26 AlVG). -/
+    (Anwartschaft vorhanden, trotzdem kein Weiterbildungsgeld nach § 26 AlVG; gefördert werden kann nur
+    mit der Weiterbildungsbeihilfe nach § 37e AMSG). -/
 theorem variante_karenz :
     karenz { dauer := 3, arbeitsverhaeltnis := 48 } = .zulaessig ∧
     weiterbildungsgeld (rechtslage 20270101 {})
@@ -137,7 +139,8 @@ theorem sonderzahlung_katharina : sonderzahlung 480000 0 12 625 = 300000 := by d
     Abs 3. -/
 theorem katharina_beihilfe_kurs_zu_klein :
     AMSG.Weiterbildungsbeihilfe.pruefe
-      { wochenstunden := 12, monateBeschaeftigt := 48, bruttoMonat := 400000, hbgMonat := 900000 }
+      { wochenstunden := 12, monateBeschaeftigt := 48, bruttoMonat := 400000, hbgMonat := 900000,
+        karenz := false }
       = .nichtMoeglich .kursZuKlein := by decide
 
 /-- Teil 2 (Variante): Mit 20 Wochenstunden, 48 Monaten Beschäftigung und Bildungsberatung (Entgelt
@@ -146,10 +149,10 @@ theorem katharina_beihilfe_kurs_zu_klein :
 theorem katharina_beihilfe_variante :
     AMSG.Weiterbildungsbeihilfe.pruefe
       { wochenstunden := 20, monateBeschaeftigt := 48, bruttoMonat := 400000, hbgMonat := 900000,
-        bildungsberatung := true } = .moeglich ∧
+        bildungsberatung := true, karenz := false } = .moeglich ∧
     AMSG.Weiterbildungsbeihilfe.pruefe
-      { wochenstunden := 20, monateBeschaeftigt := 48, bruttoMonat := 400000, hbgMonat := 900000 }
-      = .nichtMoeglich .bildungsberatungFehlt := by decide
+      { wochenstunden := 20, monateBeschaeftigt := 48, bruttoMonat := 400000, hbgMonat := 900000,
+        karenz := false } = .nichtMoeglich .bildungsberatungFehlt := by decide
 
 /-- Teil 1: Die Vereinbarung wird frühestens am Tag nach der Zustellung der Zuerkennung wirksam
     (§ 11 Abs 1 Satz 6, § 11a Abs 1 letzter Satz AVRAG). Wird sie am Tag 100 zugestellt, geht der Beginn

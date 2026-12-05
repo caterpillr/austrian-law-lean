@@ -9,11 +9,13 @@ import AustrianLawLean.EStG.Belastung
 
 ## Sachverhalt
 
-Die Metallbau Hofer GmbH beschäftigt im Dezember 2026 im Bundesgebiet 130 Dienstnehmer, darunter vier
+Die Metallbau Hofer GmbH beschäftigt im Dezember 2026 im Bundesgebiet 130 Dienstnehmer, darunter drei
 behinderte Personen mit einem Grad der Behinderung von mindestens 50 vH, alle österreichische
 Staatsbürger und nach dem Kollektivvertrag entlohnt: Sepp Aigner (52 Jahre, Grad 60 vH, seit sechs
-Jahren im Betrieb, Angestellter), Maria Bauer (53 Jahre, Grad 70 vH), Cem Yilmaz (30 Jahre, Grad 80 vH,
-überwiegend auf den Rollstuhl angewiesen) und der Lehrling Dora Lang (17 Jahre, Grad 50 vH).
+Jahren im Betrieb, Angestellter), Maria Bauer (53 Jahre, Grad 70 vH) und Cem Yilmaz (30 Jahre, Grad
+80 vH, überwiegend auf den Rollstuhl angewiesen). Dazu kommt der Lehrling Dora Lang (17 Jahre, Grad
+50 vH, ebenfalls nach dem Kollektivvertrag entlohnt); Lehrlinge zählen nach § 4 Abs 1 lit a BEinstG nicht
+zu den 130 Dienstnehmern.
 
 Muss die Firma eine Ausgleichstaxe zahlen? Und was, wenn Cem und Dora gar nicht im Betrieb wären?
 Dann soll Aigner wegen einer Umstrukturierung gekündigt werden: Was braucht die Firma dazu, und gilt
@@ -30,16 +32,19 @@ begünstigter Behinderter festgestellt wird und gekündigt werden soll?
 Das Behinderteneinstellungsgesetz hat drei Teile, die hier zusammenkommen: die Beschäftigungspflicht
 (§§ 1 bis 5, 9 BEinstG), den Kündigungsschutz (§ 8) und das Diskriminierungsverbot (§§ 7b ff).
 
-* **Quote übererfüllt (`quote_uebererfuellt`):** Von 130 Dienstnehmern werden die vier begünstigten
-  nicht eingerechnet (§ 4 Abs 3): (130 − 4) / 25 ergibt die Pflichtzahl 5. Aigner zählt einfach (mit
-  52 Jahren nur bei mindestens 70 vH doppelt), Bauer doppelt (über 50 Jahre und 70 vH), Cem doppelt
-  (Rollstuhl) und Dora doppelt (unter 19 Jahren): zusammen 7 für 5. Keine Ausgleichstaxe.
-* **Ohne Cem und Dora (`variante_ohne_cem_und_dora`):** Es bleiben 128 Dienstnehmer, zwei begünstigte, die
-  Pflichtzahl ist (128 − 2) / 25 = 5, angerechnet werden 3, es fehlen 2 Personen. Für 2026 sind das
+* **Quote übererfüllt (`quote_uebererfuellt`):** Von 130 Dienstnehmern werden die drei begünstigten
+  nicht eingerechnet (§ 4 Abs 3): (130 − 3) / 25 ergibt die Pflichtzahl 5. Der Lehrling Dora gehört nicht
+  zu den 130 und wird nicht abgezogen. Aigner zählt einfach (mit 52 Jahren nur bei mindestens 70 vH
+  doppelt), Bauer doppelt (über 50 Jahre und 70 vH), Cem doppelt (Rollstuhl) und Dora doppelt (unter
+  19 Jahren, auch als begünstigter Lehrling nach § 5 Abs 1 mit § 2 Abs 3 anzurechnen): zusammen 7 für 5.
+  Keine Ausgleichstaxe.
+* **Ohne Cem und Dora (`variante_ohne_cem_und_dora`):** Es bleiben 129 Dienstnehmer, zwei begünstigte, die
+  Pflichtzahl ist (129 − 2) / 25 = 5, angerechnet werden 3, es fehlen 2 Personen. Für 2026 sind das
   mit 485 Euro (Stufe 100 bis 399 Dienstnehmer) 970 Euro im Monat, über zwölf Monate 11 640 Euro.
   Für 2027 steht im Gesetz noch kein Betrag; das Modell rechnet nichts hoch (`none`).
-* **Aigner ist geschützt (`aigner_kuendigung`):** Er ist seit mehr als vier Jahren im Betrieb, begünstigt
-  und kein Betriebsratsmitglied, § 8 Abs 2 bis 4 gelten. Ohne vorherige Zustimmung des
+* **Aigner ist geschützt (`aigner_kuendigung`):** Er ist seit mehr als vier Jahren im Betrieb (das
+  Dienstverhältnis wurde nach 2010 begründet, sonst gälten nur sechs Monate, § 27 Abs 8), begünstigt und
+  kein Betriebsratsmitglied, § 8 Abs 2 bis 4 gelten. Ohne vorherige Zustimmung des
   Behindertenausschusses ist die Kündigung rechtsunwirksam; § 105 ArbVG gilt für ihn nicht (§ 8 Abs 5).
   Die gesetzliche Kündigungsfrist von drei Monaten (§ 20 AngG) liegt über den vier Wochen des § 8 Abs 1.
 * **Evi ist kein Fall für § 8, aber für § 7b (`evi_diskriminierung`):** Mit 30 vH ist Evi nicht begünstigt,
@@ -90,18 +95,19 @@ def bauer : Beschaeftigter := { grad := 70, alter := 53 }
 /-- Cem Yilmaz: 30 Jahre, Grad 80 vH, Rollstuhl. -/
 def cem : Beschaeftigter := { grad := 80, alter := 30, rollstuhl := true }
 
-/-- Dora Lang: 17 Jahre, Grad 50 vH, Lehrling (§ 2 Abs 3). -/
+/-- Dora Lang: 17 Jahre, Grad 50 vH, Lehrling (§ 2 Abs 3, nach § 4 Abs 1 lit a kein Dienstnehmer im Sinn
+    der Pflichtzahl). -/
 def dora : Beschaeftigter :=
-  { grad := 50, alter := 17, ausbildung := true, ausbildungAbs3 := true }
+  { grad := 50, alter := 17, ausbildung := true, ausbildungAbs3 := true, lehrling := true }
 
-/-- Die Firma mit allen vier. -/
+/-- Die Firma mit allen vieren: 130 Dienstnehmer ohne den Lehrling. -/
 def firma : Betrieb := ⟨130, [aigner, bauer, cem, dora]⟩
 
-/-- Die Firma ohne Cem und Dora: 128 Dienstnehmer. -/
-def firmaOhneCemUndDora : Betrieb := ⟨128, [aigner, bauer]⟩
+/-- Die Firma ohne Cem und Dora: 129 Dienstnehmer (130 ohne Cem). -/
+def firmaOhneCemUndDora : Betrieb := ⟨129, [aigner, bauer]⟩
 
-/-- Teil 1: Von den 130 werden die vier begünstigten nicht eingerechnet, Pflichtzahl 5. Angerechnet
-    werden 1 + 2 + 2 + 2 = 7, es fehlt niemand, die Taxe 2026 ist 0. -/
+/-- Teil 1: Von den 130 werden die drei begünstigten Dienstnehmer nicht eingerechnet (Dora ist nicht in
+    den 130), Pflichtzahl 5. Angerechnet werden 1 + 2 + 2 + 2 = 7, es fehlt niemand, die Taxe 2026 ist 0. -/
 theorem quote_uebererfuellt :
     aigner.beguenstigt = true ∧ bauer.beguenstigt = true ∧ cem.beguenstigt = true ∧
     dora.beguenstigt = true ∧
@@ -110,7 +116,7 @@ theorem quote_uebererfuellt :
     firma.stufe = .von100 ∧ taxeMonatCent 2026 firma = some 0 := by
   decide
 
-/-- Teil 2: Ohne Cem und Dora: Pflichtzahl (128 − 2) / 25 = 5, angerechnet 3, es fehlen 2, Stufe 100
+/-- Teil 2: Ohne Cem und Dora: Pflichtzahl (129 − 2) / 25 = 5, angerechnet 3, es fehlen 2, Stufe 100
     bis 399, 2026 je 485 Euro: 970 Euro (97 000 Cent) im Monat, 11 640 Euro (1 164 000 Cent) im Jahr.
     Für 2027 gibt das Modell keine Zahl. -/
 theorem variante_ohne_cem_und_dora :

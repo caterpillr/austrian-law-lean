@@ -1,11 +1,12 @@
 import AustrianLawLean.AngG.Arbeitsvertrag
+import AustrianLawLean.ASVG.Arbeitsunfall
 
 /-!
 # Besonderer Kündigungsschutz begünstigter Behinderter (§ 8 BEinstG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. BEinstG § 8 (`NOR40232282`),
-§ 12 (`NOR40124738`, nur Abs 1 Satz 2 zitiert). Die Fassung gilt seit 1. Juli 2021 unverändert; eine
-künftige Fassung gibt es im RIS nicht.
+§ 12 (`NOR40124738`, nur Abs 1 Satz 2 zitiert), § 27 Abs 8 (`NOR40124745`, Übergangsrecht). Die Fassung
+gilt seit 1. Juli 2021 unverändert; eine künftige Fassung gibt es im RIS nicht.
 
 Zitate:
 * **§ 8 Abs 1 BEinstG:** „Das Dienstverhältnis eines begünstigten Behinderten darf vom Dienstgeber,
@@ -51,6 +52,13 @@ Zitate:
   Feststellung der Begünstigteneigenschaft erfolgt innerhalb dieses Zeitraumes, wobei während der
   ersten sechs Monate nur die Feststellung der Begünstigteneigenschaft infolge eines Arbeitsunfalles
   diese Rechtsfolge auslöst, oder es erfolgt ein Arbeitsplatzwechsel innerhalb eines Konzerns.“
+* **§ 27 Abs 8 BEinstG:** „§ 8 Abs. 6 lit. b in der Fassung dieses Bundesgesetzes findet auf jene
+  Dienstverhältnisse Anwendung, die nach dem 31. Dezember 2010 neu begründet werden.“ Für davor begründete
+  Dienstverhältnisse gilt § 8 Abs 6 lit b in der Fassung vom 31. Dezember 2010 (Abfrage mit
+  `--datum 2010-12-31`): „[…] b) wenn das Dienstverhältnis zum Zeitpunkt des Ausspruches der Kündigung noch
+  nicht länger als sechs Monate bestanden hat, es sei denn, die Feststellung der Begünstigteneigenschaft
+  erfolgt innerhalb dieses Zeitraumes infolge eines Arbeitsunfalles im Sinne des § 14 Abs. 1 lit. b oder es
+  erfolgt ein Arbeitsplatzwechsel innerhalb eines Konzerns.“
 * **§ 12 Abs 1 Satz 2 BEinstG:** „Der Dienstgeber ist verpflichtet, vor Einleitung eines
   Kündigungsverfahrens gemäß § 8 dieses Bundesgesetzes den Betriebsrat bzw. die Personalvertretung und
   die Behindertenvertrauensperson zu verständigen, der/die innerhalb einer Woche hiezu Stellung nehmen
@@ -79,6 +87,12 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
   „Feststellung“ und nicht darauf abgestellt, auf welchen Zeitpunkt diese zurückwirkt.“ Das Modell
   stellt deshalb auf den Monat der Feststellung ab (`Feststellung.imDienstverhaeltnis`), nicht auf
   den Zeitpunkt, auf den sie zurückwirkt.
+* **OGH RS0129177** (ECLI:AT:OGH0002:2013:RS0129177): „Begünstigte Behinderte, die nach dem 31. 12. 2010
+  neu eingestellt werden, haben nunmehr vier Jahre lang keinen besonderen Kündigungsschutz.
+  Arbeitnehmer, die im Zeitpunkt der Einstellung (noch) nicht begünstigte Behinderte sind, können -
+  jedenfalls nach Ablauf der ersten sechs Monate des Dienstverhältnisses - nur mit vorheriger Zustimmung
+  des Behindertenausschusses rechtswirksam gekündigt werden.“ Das Modell setzt das um: die Wartezeit von
+  vier Jahren nur für Dienstverhältnisse ab 2011 (`begruendetVor2011`), sonst sechs Monate.
 * **OGH RS0107830** (ECLI:AT:OGH0002:1997:RS0107830): „Es besteht eine Pflicht des Dienstnehmers, die
   ihm bekannte Eigenschaft als begünstigter Behinderter dem Dienstgeber mitzuteilen, weil es sich
   dabei um eine Angelegenheit handelt, die infolge gesetzlicher Bestimmungen unmittelbar Einfluss auf
@@ -97,9 +111,11 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
 * **Ohne Zustimmung nie wirksam (`ohne_zustimmung_nie_wirksam`):** Gilt der Schutz und fehlt die
   Zustimmung des Behindertenausschusses, ist die Kündigung im Modell rechtsunwirksam (oder die
   Zustimmung ist ausgeschlossen); sie wird nie als wirksam ausgegeben.
-* **Vier Jahre Wartezeit (`nach_vier_jahren_geschuetzt`, `schutz_monoton_in_dauer`):** Wer begünstigt
-  ist, keinem besonderen Kündigungsschutz nach dem ArbVG unterliegt (Betriebsrat) und länger als vier
-  Jahre beschäftigt ist, ist immer geschützt; mehr Dienstzeit nimmt den Schutz nie.
+* **Vier Jahre Wartezeit, aber nur für neue Dienstverhältnisse (`nach_vier_jahren_geschuetzt`,
+  `schutz_monoton_in_dauer`, `vor_2011_nur_sechs_monate`):** Wer begünstigt ist, kein Betriebsratsmitglied
+  ist und länger als vier Jahre beschäftigt ist, ist immer geschützt; mehr Dienstzeit nimmt den Schutz
+  nie. Die vier Jahre gelten nur für Dienstverhältnisse, die nach dem 31. Dezember 2010 begründet wurden
+  (§ 27 Abs 8); für ältere gilt die Wartezeit von sechs Monaten.
 * **Feststellung im Dienstverhältnis (`beispiele_wartezeit`):** Wird die Begünstigteneigenschaft erst im
   Dienstverhältnis festgestellt, gilt der Schutz ab der Feststellung, in den ersten sechs Monaten aber
   nur bei Folge eines Arbeitsunfalls.
@@ -112,7 +128,9 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
   nie kürzer als vier Wochen; § 8 Abs 1 wirkt nur gegenüber kürzeren Fristen aus anderen Quellen.
 
 **Annahmen:** (1) Zeiten sind ganze Monate seit Beginn des Dienstverhältnisses; „nicht länger als vier
-Jahre“ heißt höchstens 48 Monate, „während der ersten sechs Monate“ heißt Monat 0 bis 5. (2) Die
+Jahre“ heißt höchstens 48 Monate, „während der ersten sechs Monate“ heißt Monat 0 bis 5; in der Fassung
+bis 2010 heißt „nicht länger als sechs Monate“ höchstens 6 Monate und „innerhalb dieses Zeitraumes“ die
+Monate 0 bis 6. (2) Die
 Begünstigteneigenschaft zum Zeitpunkt der Kündigung ist ein Parameter (`beguenstigt`), der Nachweis
 nach § 14 ist nicht modelliert. (3) „Innerhalb dieses Zeitraumes“ heißt: Feststellung spätestens im
 Monat 48; ob sie vor dem Ausspruch der Kündigung liegen muss, sagt der Wortlaut nicht und ist nicht
@@ -129,6 +147,13 @@ entschieden.
 * Kollektivvertragliche oder branchenübliche Kündigungsfristen: Sie sind der Eingabewert der
   Hilfsfunktion `fristBeiBegruenstigten`.
 * Die Sonderregeln für land- und forstwirtschaftliche Arbeiter und den Bundesdienst.
+* Dienstverhältnisse, die vor dem 1. Juli 2001 begründet wurden (§ 27 Abs 4 und 5 BEinstG, frühere
+  Fassungen des § 8 Abs 6 lit b): Das Modell wendet auf alle Dienstverhältnisse vor 2011 die
+  Sechs-Monats-Regel der Fassung bis 2010 an.
+* Der Bezug des Arbeitsunfalls: § 8 Abs 2 nennt „§ 175f“ ASVG; diesen Paragraphen gibt es im RIS nicht
+  (Abfrage `ris.py ASVG § 175f`: „Nichts gefunden“), gemeint ist wohl § 175 ASVG (Arbeitsunfall,
+  `ASVG.Arbeitsunfall`; **Annahme**). Das Modell nimmt den Arbeitsunfall als Parameter; `arbeitsunfallNachAsvg`
+  verbindet ihn mit § 175 Abs 1 ASVG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -164,23 +189,34 @@ structure Dienstverhaeltnis where
   /-- § 8 Abs 6 lit a: besonderer Kündigungsschutz nach §§ 120, 121 ArbVG (Betriebsrat,
       Jugendvertrauensrat) oder als Personalvertreter. -/
   betriebsratsmitglied : Bool := false
+  /-- § 27 Abs 8: Das Dienstverhältnis wurde vor dem 1. Jänner 2011 begründet; dann gilt § 8 Abs 6 lit b
+      in der Fassung bis 2010 (sechs Monate statt vier Jahre). -/
+  begruendetVor2011 : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 6 lit b: Feststellung innerhalb der vier Jahre; in den ersten sechs Monaten nur bei Folge
-    eines Arbeitsunfalls. -/
+/-- Wartezeit des § 8 Abs 6 lit b in Monaten: vier Jahre für Dienstverhältnisse, die nach dem 31. Dezember
+    2010 begründet wurden, sonst sechs Monate (§ 27 Abs 8, Fassung bis 2010). -/
+def Dienstverhaeltnis.wartezeitMonate (d : Dienstverhaeltnis) : Nat :=
+  if d.begruendetVor2011 then 6 else 48
+
+/-- § 8 Abs 6 lit b: Feststellung innerhalb der Wartezeit. Neue Fassung: innerhalb der vier Jahre, in den
+    ersten sechs Monaten aber nur infolge eines Arbeitsunfalls. Fassung bis 2010 (Dienstverhältnisse vor
+    2011): innerhalb der sechs Monate nur infolge eines Arbeitsunfalls. -/
 def Dienstverhaeltnis.feststellungImZeitraum (d : Dienstverhaeltnis) : Bool :=
   match d.feststellung with
-  | .imDienstverhaeltnis m => decide (m ≤ 48) && (decide (6 ≤ m) || d.arbeitsunfall)
+  | .imDienstverhaeltnis m =>
+    decide (m ≤ d.wartezeitMonate) && (d.arbeitsunfall || (!d.begruendetVor2011 && decide (6 ≤ m)))
   | _ => false
 
-/-- § 8 Abs 6 lit b: Ausnahme von Abs 2 bis 4, wenn das Dienstverhältnis noch nicht länger als vier
-    Jahre bestanden hat, es sei denn Feststellung im Zeitraum oder Konzernwechsel. -/
-def Dienstverhaeltnis.ausnahmeVierJahre (d : Dienstverhaeltnis) : Bool :=
-  decide (d.dauerMonate ≤ 48) && !d.feststellungImZeitraum && !d.konzernwechsel
+/-- § 8 Abs 6 lit b: Ausnahme von Abs 2 bis 4, wenn das Dienstverhältnis noch nicht länger als die Wartezeit
+    (vier Jahre, für Dienstverhältnisse vor 2011 sechs Monate) bestanden hat, es sei denn Feststellung im
+    Zeitraum oder Konzernwechsel. -/
+def Dienstverhaeltnis.ausnahmeWartezeit (d : Dienstverhaeltnis) : Bool :=
+  decide (d.dauerMonate ≤ d.wartezeitMonate) && !d.feststellungImZeitraum && !d.konzernwechsel
 
 /-- § 8 Abs 2 bis 4 gelten: begünstigt, kein Ausschluss nach Abs 6 lit a oder lit b. -/
 def Dienstverhaeltnis.schutz (d : Dienstverhaeltnis) : Bool :=
-  d.beguenstigt && !d.betriebsratsmitglied && !d.ausnahmeVierJahre
+  d.beguenstigt && !d.betriebsratsmitglied && !d.ausnahmeWartezeit
 
 /-- Zustimmung des Behindertenausschusses (§ 8 Abs 2). -/
 inductive Zustimmung where
@@ -216,6 +252,12 @@ def wirkung (d : Dienstverhaeltnis) (z : Zustimmung) (unbekanntUndNichtErkennbar
     | .nachtraeglich => if unbekanntUndNichtErkennbar then .nachtraeglichZugestimmt else .rechtsunwirksam
     | .keine => .rechtsunwirksam
 
+/-- Der Arbeitsunfall im Sinn des § 8 Abs 2 Satz 3 (dort „§ 175f ASVG“, gemeint wohl § 175 ASVG, **Annahme**):
+    örtlicher, zeitlicher und ursächlicher Zusammenhang nach § 175 Abs 1 ASVG, siehe
+    `ASVG.Arbeitsunfall.arbeitsunfall`. -/
+def arbeitsunfallNachAsvg (oertlich zeitlich ursaechlich : Bool) : Bool :=
+  ASVG.Arbeitsunfall.arbeitsunfall oertlich zeitlich ursaechlich
+
 /-- § 8 Abs 5 Satz 2: § 105 Abs 2 bis 6 ArbVG gelten nur, wenn Abs 2 bis 4 nicht anzuwenden sind. -/
 def arbVG105Anwendbar (d : Dienstverhaeltnis) : Bool := !d.schutz
 
@@ -247,10 +289,14 @@ theorem betriebsrat_schliesst_aus (d : Dienstverhaeltnis) (z : Zustimmung) (u : 
   simp [wirkung, Dienstverhaeltnis.schutz, h]
 
 /-- Befund: Nach mehr als vier Jahren ist ein begünstigter Behinderter ohne Betriebsratsschutz immer
-    geschützt, gleich wann die Eigenschaft festgestellt wurde. -/
+    geschützt, gleich wann die Eigenschaft festgestellt wurde und ob das Dienstverhältnis vor oder nach
+    2010 begründet wurde. -/
 theorem nach_vier_jahren_geschuetzt (d : Dienstverhaeltnis) (hb : d.beguenstigt = true)
     (hr : d.betriebsratsmitglied = false) (hd : 48 < d.dauerMonate) : d.schutz = true := by
-  simp [Dienstverhaeltnis.schutz, Dienstverhaeltnis.ausnahmeVierJahre, hb, hr]
+  have hw : d.wartezeitMonate ≤ 48 := by
+    unfold Dienstverhaeltnis.wartezeitMonate
+    split <;> omega
+  simp [Dienstverhaeltnis.schutz, Dienstverhaeltnis.ausnahmeWartezeit, hb, hr]
   omega
 
 /-- Befund: Mehr Dienstzeit nimmt den Schutz nie. -/
@@ -258,11 +304,26 @@ theorem schutz_monoton_in_dauer (d : Dienstverhaeltnis) (m : Nat) (hm : d.dauerM
     (h : d.schutz = true) : { d with dauerMonate := m }.schutz = true := by
   have hf : ({ d with dauerMonate := m } : Dienstverhaeltnis).feststellungImZeitraum
       = d.feststellungImZeitraum := rfl
-  simp only [Dienstverhaeltnis.schutz, Dienstverhaeltnis.ausnahmeVierJahre, hf] at h ⊢
+  have hw : ({ d with dauerMonate := m } : Dienstverhaeltnis).wartezeitMonate = d.wartezeitMonate := rfl
+  simp only [Dienstverhaeltnis.schutz, Dienstverhaeltnis.ausnahmeWartezeit, hf, hw] at h ⊢
   cases hb : d.beguenstigt <;> cases hr : d.betriebsratsmitglied <;>
     cases hz : d.feststellungImZeitraum <;> cases hk : d.konzernwechsel <;>
     simp [hb, hr, hz, hk] at h ⊢
   · omega
+
+/-- Befund (§ 27 Abs 8): Für ein Dienstverhältnis, das vor 2011 begründet wurde, gilt die Wartezeit von
+    sechs Monaten: Nach sieben Monaten ist der begünstigte Behinderte geschützt, bei einem gleich langen
+    Dienstverhältnis nach 2010 noch nicht. -/
+theorem vor_2011_nur_sechs_monate :
+    ({ dauerMonate := 7, beguenstigt := true, feststellung := .vorDienstbeginn,
+       begruendetVor2011 := true } : Dienstverhaeltnis).schutz = true ∧
+    ({ dauerMonate := 7, beguenstigt := true, feststellung := .vorDienstbeginn } : Dienstverhaeltnis).schutz
+      = false ∧
+    ({ dauerMonate := 6, beguenstigt := true, feststellung := .vorDienstbeginn,
+       begruendetVor2011 := true } : Dienstverhaeltnis).schutz = false ∧
+    ({ dauerMonate := 24, beguenstigt := true, feststellung := .imDienstverhaeltnis 3,
+       arbeitsunfall := true, begruendetVor2011 := true } : Dienstverhaeltnis).schutz = true := by
+  decide
 
 /-- Befund: § 8 Abs 2 bis 4 und § 105 Abs 2 bis 6 ArbVG gelten nie zugleich. -/
 theorem entweder_beinstg_oder_arbvg (d : Dienstverhaeltnis) :
@@ -302,6 +363,15 @@ theorem beispiele_wartezeit :
     ({ dauerMonate := 60, beguenstigt := true, betriebsratsmitglied := true } : Dienstverhaeltnis).schutz
       = false ∧
     ({ dauerMonate := 60, beguenstigt := false } : Dienstverhaeltnis).schutz = false := by
+  decide
+
+/-- Beispiel zum Arbeitsunfall: Nur mit örtlichem, zeitlichem und ursächlichem Zusammenhang nach § 175
+    ASVG ist die Zustimmung ausgeschlossen (Feststellung im Monat 3, Dienstverhältnis ab 2011). -/
+example :
+    let franz (u : Bool) : Dienstverhaeltnis :=
+      { dauerMonate := 3, beguenstigt := true, feststellung := .imDienstverhaeltnis 2, arbeitsunfall := u }
+    wirkung (franz (arbeitsunfallNachAsvg true true true)) .vorher false = .zustimmungAusgeschlossen ∧
+    wirkung (franz (arbeitsunfallNachAsvg true true false)) .vorher false = .keinBesondererSchutz := by
   decide
 
 /-- Beispiele für alle Ausgänge von `wirkung`: Schutz mit vorheriger Zustimmung, ohne, nachträglich

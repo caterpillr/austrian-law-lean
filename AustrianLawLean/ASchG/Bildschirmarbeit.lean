@@ -68,8 +68,9 @@ Parameter `nichtUnwesentlicherTeil`.
   anschließend regelmäßig und bei Sehbeschwerden, die auf die Bildschirmarbeit zurückgeführt werden
   können.
 * **Keine Kosten für Arbeitnehmer (`kosten_nie_beim_arbeitnehmer`):** Untersuchung, augenärztliche
-  Untersuchung und Sehhilfe dürfen nie zu einer finanziellen Mehrbelastung der Arbeitnehmer führen;
-  der Arbeitgeber trägt den vollen Betrag.
+  Untersuchung und Sehhilfe dürfen nie zu einer finanziellen Mehrbelastung der Arbeitnehmer führen. Das
+  Gesetz sagt nicht, wer sonst zahlt; im Modell trägt vereinfachend der Arbeitgeber den vollen Betrag
+  (`kosten`), Kostenträger wie ein Sozialversicherungsträger sind nicht modelliert.
 * **Homeoffice (`homeoffice_kein_tischanspruch`):** Für Bildschirmgeräte außerhalb der Arbeitsstätte
   gilt die Ergonomievorgabe, nicht aber die Pflicht, Arbeitstische und Sitzgelegenheiten zur Verfügung
   zu stellen (Abs 6 nimmt den letzten Satz des Abs 2 aus); was der Arbeitgeber zur Verfügung stellt,
@@ -177,7 +178,8 @@ def sehhilfeAnspruch (nichtUnwesentlicherTeil ergebnisSagtNotwendig : Bool) : Bo
 def pausenOrganisationPflicht (nichtUnwesentlicherTeil : Bool) : Bool := nichtUnwesentlicherTeil
 
 /-- § 68 Abs 4: Aufteilung der Kosten von Maßnahmen nach Abs 3 Z 2 bis 4 (Cent): Arbeitgeber, Arbeitnehmer.
-    Der Arbeitnehmer trägt nie etwas. -/
+    Der Arbeitnehmer trägt nie etwas; der Rest wird hier vereinfachend dem Arbeitgeber zugerechnet (das
+    Gesetz sagt nur, der Arbeitnehmer dürfe nicht mehr belastet werden). -/
 def kosten (gesamt : Nat) : Nat × Nat := (gesamt, 0)
 
 /-- Ohne nicht unwesentliche Bildschirmarbeit hat niemand diese Rechte aus § 68 Abs 3. -/

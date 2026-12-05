@@ -58,18 +58,22 @@ Abgefragt: `ris.py judikatur "ASchG §10" --gericht Justiz` (keine Treffer) und 
   bestellen, wenn regelmäßig mehr als 10 Arbeitnehmer beschäftigt werden, im Betrieb mit
   Belegschaftsorgan (Abs 2, 3) wie in der Arbeitsstätte ohne (Abs 4); nur das Verfahren unterscheidet
   sich (`bestellung_mit_organ_ohne_einwandsrecht`, `bestellung_ohne_organ_ohne_zustimmungsrecht`).
-* **Die Pflicht ist zwischen 11 und 50 Arbeitnehmern nach Z 12 nicht strafbar (`luecke_11_bis_50`):**
+* **Die Pflicht ist zwischen 11 und 50 Arbeitnehmern nach § 130 Abs 1 nicht strafbar (`luecke_11_bis_50`):**
   Wer in einer Arbeitsstätte mit 11 bis 50 Arbeitnehmern keine Sicherheitsvertrauensperson bestellt,
-  verletzt Abs 2 oder 4, begeht aber nach dem Wortlaut der Z 12 des § 130 Abs 1 keine
-  Verwaltungsübertretung; die Strafbarkeit der Nichtbestellung beginnt dort erst bei mehr als 50. Ob
-  eine andere Ziffer des § 130 greift, ist im Modell nicht entschieden (nur Z 12 ist modelliert).
+  verletzt Abs 2 oder 4, begeht aber nach dem Wortlaut der Z 12 des § 130 Abs 1 keine Verwaltungsübertretung;
+  die Strafbarkeit der Nichtbestellung beginnt dort erst bei mehr als 50. Alle 31 Ziffern des Abs 1 sind
+  gelesen: Nur Z 12 nennt die Bestellung von Sicherheitsvertrauenspersonen. Z 11 betrifft Information,
+  Anhörung, Beteiligung und Unterweisung (§§ 12 bis 14) und erfasst die Bestellung nicht; sie erfasst aber
+  die Folge, dass ohne Sicherheitsvertrauenspersonen alle Arbeitnehmer anzuhören und zu beteiligen sind
+  (§ 13 Abs 2). Die Lücke betrifft nur die Nichtbestellung. Abs 2 (Verpflichtung aus einem Bescheid) käme
+  erst nach einem Bescheid in Betracht, den das Modell nicht abbildet.
 * **Das Drittel (`einwand_bei_genau_einem_drittel`):** Genau ein Drittel der Arbeitnehmer genügt für
   den Einwand (mindestens ein Drittel); ein Arbeitnehmer weniger nicht.
 * **Gesonderte Bestellung (`gesondert_pflicht_iff`):** Nur im Betrieb mit Belegschaftsorgan muss für
   eine Arbeitsstätte mit mehr als 50 Arbeitnehmern gesondert bestellt werden.
 
 **Annahmen:** Die Arbeitnehmerzahl ist die regelmäßig beschäftigte (ganze Köpfe); ob jemand
-„Arbeitnehmer“ ist oder „regelmäßig“ beschäftigt wird, ist ein Parameter. Die Viermonatsfrist ist nicht
+„Arbeitnehmer“ ist oder „regelmäßig“ beschäftigt wird, ist ein Parameter. Die Vierwochenfrist ist nicht
 tagegenau, die Einwände sind als in der Frist erhoben gezählt. Betrieb und Arbeitsstätte werden mit
 derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbeitsstätte).
 
@@ -79,8 +83,9 @@ derselben Zahl behandelt (Abs 2 Z 1 spricht vom Betrieb, Abs 4 Z 1 von der Arbei
   Verordnung festgelegt, nicht im Modell), Bestellung für Baustellen (Abs 2 Z 4, Abs 4 Z 3), Mitteilung
   an das Arbeitsinspektorat (Abs 8), Ausbildung und Zeit (Abs 6, 7), Aufgaben und Rechte
   (§§ 11 ff, 13), Kündigungsschutz (siehe `ArbVG/Kuendigungsanfechtung`, Motiv lit g).
-* Die weiteren Fälle der Z 12 („Pflichten gegenüber den Sicherheitsvertrauenspersonen“) und alle
-  anderen Strafziffern; die Strafhöhe steht in `ASchG/Strafbestimmungen`.
+* Die weiteren Fälle der Z 12 („Pflichten gegenüber den Sicherheitsvertrauenspersonen“), die auch bei
+  weniger als 51 Arbeitnehmern gelten, und alle anderen Strafziffern; die Strafhöhe steht in
+  `ASchG/Strafbestimmungen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -149,7 +154,7 @@ theorem pflicht_monoton (s t : Stelle) (h : s.arbeitnehmer ≤ t.arbeitnehmer)
   simp [pflicht] at *; omega
 
 /-- Zwischen 11 und 50 Arbeitnehmern besteht die Pflicht, die Nichtbestellung ist aber nach Z 12 nicht
-    strafbar. -/
+    strafbar; eine andere Ziffer des § 130 Abs 1 nennt die Bestellung nicht (Befund im Dateikopf). -/
 theorem luecke_11_bis_50 (s : Stelle) (h1 : 11 ≤ s.arbeitnehmer) (h2 : s.arbeitnehmer ≤ 50) :
     pflicht s = true ∧ strafbarNachZ12 s false = false := by
   simp [pflicht, strafbarNachZ12]; omega

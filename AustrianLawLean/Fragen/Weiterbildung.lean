@@ -62,15 +62,16 @@ open AustrianLawLean.AMSG.Weiterbildungsbeihilfe in
     haben, bei Betreuungspflichten für Kinder bis sieben Jahre mindestens 16. Und auch bei erfüllten
     Voraussetzungen „kann“ das AMS die Beihilfe nur gewähren, ein Anspruch besteht nicht. -/
 theorem frage_beihilfe_kurs :
-    pruefe { wochenstunden := 12, monateBeschaeftigt := 36 } = .nichtMoeglich .kursZuKlein := by
+    pruefe { wochenstunden := 12, monateBeschaeftigt := 36, karenz := false } = .nichtMoeglich .kursZuKlein := by
   decide
 
 open AustrianLawLean.AlVG.Weiterbildungsgeld in
 /-- **Frage:** Ich habe meine Bildungskarenz am 28. Februar 2025 vereinbart, der Lehrgang beginnt am 31.
     Mai 2025. Bekomme ich noch Weiterbildungsgeld?
-    **Antwort:** Ja, nach dem Übergangsrecht des § 81 Abs 19 AlVG gelten die alten Regeln weiter, wenn die
-    Vereinbarung spätestens am 28. Februar 2025 geschlossen wurde und die Maßnahme spätestens am 31. Mai
-    2025 beginnt. -/
+    **Antwort:** Ja, dem Grunde nach: Nach dem Übergangsrecht des § 81 Abs 19 AlVG gelten die alten Regeln
+    weiter, wenn die Vereinbarung spätestens am 28. Februar 2025 geschlossen wurde und die Maßnahme
+    spätestens am 31. Mai 2025 beginnt. Ob das Weiterbildungsgeld gebührt, hängt dann noch von den übrigen
+    Voraussetzungen des § 26 AlVG ab (Anwartschaft, 20 Wochenstunden Weiterbildung und anderes). -/
 theorem frage_uebergang_2025 :
     rechtslage 20250601 { vereinbart := some 20250228, massnahmeBeginn := some 20250531 }
       = .uebergangsrecht := by
