@@ -624,6 +624,16 @@ Review (Skill), dann Push.
   (§ 27 Abs 6), ausschüttungsgleiche Erträge (InvFG 2011 § 186), Quellensteuer und Anrechnung als
   Parameter; prüfen, ob eine neue Behaltefrist im RIS kundgemacht ist. Anschluss: `EStG/Kapitalertraege`,
   `EStG/Krypto`, `EStG/KryptoAbzug`, `EStG/Tarif`, `EStG/Unentgeltlich`. *Lieferung:* Fall 5.12.
+- **AP 88 — Wegzugsbesteuerung (EStG):** Einschränkung des Besteuerungsrechts bei Kapitalvermögen
+  und Kryptowährungen (§ 27 Abs 6 Z 1), Betriebsvermögen (§ 6 Z 6), Beteiligungen und Wegzug in
+  EU/EWR-Staaten mit Nichtfestsetzung oder Ratenzahlung, Wiedereinreise und Verlustberücksichtigung.
+  Anschluss: AP 87 (`EStG/Wegzug.lean`), `EStG/Krypto`, `BAO/`, `NAG/`/`MeldeG/` (Wohnsitz).
+  *Lieferung:* Fall 5.13.
+- **AP 89 — Vermögensbezogene Steuern (BWAbgG, StiftEG, ErbStG-Rest, GrStG):** Bodenwertabgabe auf
+  unbebaute Grundstücke, Stiftungseingangssteuer, was vom Erbschafts- und Schenkungssteuergesetz nach
+  den VfGH-Aufhebungen geblieben ist (Zweckzuwendungen), und dass es keine Vermögensteuer mehr gibt
+  (Aufhebung im RIS belegen oder als offen benennen). Anschluss: `GrStG/` (AP 64), `GrEStG/`, `PSG/`,
+  `BAO/Schenkungsmeldung` (AP 66). *Lieferung:* Fall 3.10.
 
 ### Empfohlene Reihenfolge
 
