@@ -364,6 +364,8 @@
       "nummer": "902",
       "dokumentnummer": "NOR12018626",
       "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
@@ -377,8 +379,10 @@
       "nummer": "903",
       "dokumentnummer": "NOR12018627",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Grundlagen/Lebensalter.lean"
       ]
     },
     {
@@ -8111,7 +8115,9 @@
       "nummer": "1489",
       "dokumentnummer": "NOR12019236",
       "dateien": [
-        "AustrianLawLean/ABGB/Schadenersatz.lean"
+        "AustrianLawLean/ABGB/Schadenersatz.lean",
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
     {
@@ -17519,6 +17525,262 @@
         "AustrianLawLean/ABGB/AdoptionEnde.lean",
         "AustrianLawLean/Faelle/Stiefkindadoption.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "388",
+      "dokumentnummer": "NOR40032794",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "389",
+      "dokumentnummer": "NOR40032795",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "390",
+      "dokumentnummer": "NOR40032796",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "391",
+      "dokumentnummer": "NOR40032797",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "392",
+      "dokumentnummer": "NOR40032798",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "393",
+      "dokumentnummer": "NOR40032799",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "394",
+      "dokumentnummer": "NOR40032800",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "395",
+      "dokumentnummer": "NOR40252007",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "396",
+      "dokumentnummer": "NOR40032802",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "397",
+      "dokumentnummer": "NOR40032803",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "398",
+      "dokumentnummer": "NOR12018126",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "399",
+      "dokumentnummer": "NOR40032804",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "400",
+      "dokumentnummer": "NOR12018128",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1451",
+      "dokumentnummer": "NOR12019197",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1478",
+      "dokumentnummer": "NOR12019224",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1479",
+      "dokumentnummer": "NOR12019225",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1480",
+      "dokumentnummer": "NOR12019226",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1486",
+      "dokumentnummer": "NOR40108842",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ],
+      "notiz": "Z 1 zitiert, Z 2 bis 7 genannt"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1487",
+      "dokumentnummer": "NOR40173066",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ],
+      "notiz": "Auszug"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1494",
+      "dokumentnummer": "NOR40217803",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ],
+      "notiz": "Abs 3 zitiert, Abs 1 und 2 sinngemäß"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1497",
+      "dokumentnummer": "NOR12019245",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1501",
+      "dokumentnummer": "NOR12019253",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1502",
+      "dokumentnummer": "NOR12019255",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -20590,6 +20852,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionWirkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §388",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §393",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Fund.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1486",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1497",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verjaehrung.lean"
       ]
     }
   ],

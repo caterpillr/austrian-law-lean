@@ -585,3 +585,7 @@ import AustrianLawLean.ABGB.AdoptionEnde
 import AustrianLawLean.ABGB.AdoptionWirkung
 import AustrianLawLean.Faelle.Stiefkindadoption
 import AustrianLawLean.Fragen.Adoption
+import AustrianLawLean.ABGB.Fund
+import AustrianLawLean.ABGB.Verjaehrung
+import AustrianLawLean.Faelle.Geldboerse
+import AustrianLawLean.Fragen.FundUndVerjaehrung
