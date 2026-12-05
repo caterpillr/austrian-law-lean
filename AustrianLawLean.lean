@@ -540,3 +540,9 @@ import AustrianLawLean.AsylG.Familienverfahren
 import AustrianLawLean.AsylG.Schutzstatus
 import AustrianLawLean.Faelle.Bleiberecht
 import AustrianLawLean.Fragen.Asyl
+import AustrianLawLean.Faelle.Spenderniere
+import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.OTPG.Grundsaetze
+import AustrianLawLean.OTPG.Lebendspende
+import AustrianLawLean.OTPG.Strafbestimmungen
+import AustrianLawLean.OTPG.Verstorbene

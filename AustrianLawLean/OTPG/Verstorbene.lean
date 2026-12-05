@@ -1,0 +1,245 @@
+/-!
+# Entnahme von Organen Verstorbener: Widerspruchslösung und Widerspruchsregister (§§ 5 bis 7 OTPG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Organtransplantationsgesetz (OTPG,
+Gesetzesnummer 20008119): § 5 (`NOR40144654`), § 6 (`NOR40203870`), § 7 (`NOR40203871`). Spätere
+Fassungen: `ris.py --datum 2028-01-01` liefert für § 5 dieselbe Dokumentnummer.
+
+Zitate:
+* **§ 5 Abs 1 OTPG:** „Es ist zulässig, Verstorbenen einzelne Organe zu entnehmen, um durch deren
+  Transplantation das Leben eines anderen Menschen zu retten oder dessen Gesundheit wiederherzustellen.
+  Die Beurteilung und Auswahl der Organe haben entsprechend dem Stand der medizinischen Wissenschaft zu
+  erfolgen. Die Entnahme ist unzulässig, wenn den Ärztinnen/Ärzten eine Erklärung vorliegt, mit der
+  die/der Verstorbene oder, vor deren/dessen Tod, ihr/sein gesetzlicher Vertreter eine Organspende
+  ausdrücklich abgelehnt hat. Eine Erklärung liegt auch vor, wenn sie in dem bei der Gesundheit
+  Österreich GmbH geführten Widerspruchsregister eingetragen ist. Die Entnahme darf nicht zu einer die
+  Pietät verletzenden Verunstaltung der Leiche führen.“
+* **§ 5 Abs 2 OTPG:** „Die Entnahme darf erst durchgeführt werden, wenn eine/ein zur selbständigen
+  Berufsausübung berechtigte/berechtigter Ärztin/Arzt den eingetretenen Tod festgestellt hat. Diese
+  Ärztin/Dieser Arzt darf weder die Entnahme noch die Transplantation durchführen. Sie/Er darf an diesen
+  Eingriffen auch sonst nicht beteiligt oder durch sie betroffen sein.“
+* **§ 5 Abs 3 OTPG:** „Die Entnahme darf nur in oder durch Entnahmeeinheiten vorgenommen werden, die die
+  Voraussetzungen des § 16 Abs. 1 lit. a und c bis g des Bundesgesetzes über Krankenanstalten und
+  Kuranstalten (KAKuG), BGBl. Nr. 1/1957, erfüllen.“
+* **§ 6 Abs 1 OTPG:** „Das durch die Gesundheit Österreich GmbH geführte Widerspruchsregister (§ 5 Abs.
+  1) dient dem Zweck, auf Verlangen von Personen, die eine Organspende ausdrücklich ablehnen, den
+  Widerspruch gesichert zu dokumentieren, um eine Organentnahme wirksam zu verhindern.“
+* **§ 6 Abs 2 Satz 2 OTPG:** „Die Erklärung ist von der Person, die eine Organspende ausdrücklich
+  ablehnt, zu unterfertigen.“
+* **§ 6 Abs 3 OTPG:** „Im Widerspruchsregister können folgende Daten der Person, die einen Widerspruch
+  erklärt hat oder für die ein Widerspruch erklärt wurde, verarbeitet werden: Name, Geburtsdatum,
+  Geschlecht, Sozialversicherungsnummer, Adresse, gegebenenfalls Name des gesetzlichen Vertreters.“
+* **§ 6 Abs 4 OTPG:** „Über die erfolgte Eintragung wird durch die Gesundheit Österreich GmbH eine
+  Eintragungsbestätigung ausgestellt. Der Widerspruch gegen eine Organentnahme und die damit verbundene
+  Zustimmung zur Verarbeitung der Daten im Widerspruchsregister kann jederzeit schriftlich widerrufen
+  werden. In diesem Fall ist die Eintragung unverzüglich zu löschen.“
+* **§ 7 Abs 1 OTPG:** „Jede Entnahmeeinheit ist verpflichtet, vor einer Entnahme von Organen bei
+  Verstorbenen durch eine Anfrage bei der Gesundheit Österreich GmbH sicherzustellen, dass keine
+  Eintragung eines Widerspruchs im Widerspruchsregister vorliegt.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "OTPG §5"` und `ris.py judikatur
+"Organtransplantationsgesetz"` bei `Justiz`, `Vwgh` und `Vfgh`: jeweils 0 Treffer. Keine
+Rechtsprechung im RIS; die Anwendungen unten sind **Anwendung des Wortlauts**, nicht Rechtsprechung.
+
+## Befunde
+
+* **Widerspruch geht vor (`widerspruch_geht_vor`):** Liegt ein wirksamer Widerspruch vor, ist die
+  Entnahme unzulässig, was immer sonst erfüllt ist.
+* **Angehörige können nach dem Tod nicht widersprechen (`angehoerige_ohne_wirkung`):** § 5 Abs 1 Satz 3
+  nennt nur die Erklärung der oder des Verstorbenen und die des gesetzlichen Vertreters **vor** dem
+  Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. (Anwendung des
+  Wortlauts: Der Wortlaut sagt nicht ausdrücklich, dass Angehörige keine Rolle spielen; er nennt sie
+  nur nicht.)
+* **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter. Der
+  gesetzliche Vertreter einer minderjährigen Person kann vor deren Tod widersprechen; liegt die
+  Erklärung vor, ist die Entnahme unzulässig.
+* **Das Register ersetzt nicht die Erklärung (`register_allein_kein_widerspruch`):** Eingetragen wird
+  die Erklärung; ein Eintrag ohne Erklärung der oder des Verstorbenen oder des Vertreters macht im
+  Modell keinen Widerspruch. Ist die Eintragung nach einem Widerruf gelöscht und liegt sonst nichts
+  vor, gibt es keinen Widerspruch (`geloeschter_eintrag_kein_widerspruch`).
+* **Zulässig nur mit allem (`zulaessig_nur_wenn`):** Das Modell nennt die Entnahme nur dann zulässig,
+  wenn der Tod von einer unbeteiligten Ärztin festgestellt, die Registerabfrage erfolgt, die
+  Entnahmeeinheit geeignet und der Zweck gegeben ist und es keinen Widerspruch gibt.
+* **Patientenverfügung und Widerspruch:** Eine Patientenverfügung lehnt eine medizinische Behandlung ab
+  (§ 2 Abs 1 PatVG, `PatVG/Patientenverfuegung.lean`); eine Organentnahme beim Verstorbenen ist keine
+  Behandlung des Patienten. Das OTPG nennt die Patientenverfügung nicht. Anwendung des Wortlauts:
+  Lehnt ein Schriftstück die Organspende **ausdrücklich** ab und liegt es den Ärzten vor, ist es eine
+  „Erklärung“ im Sinn des § 5 Abs 1 Satz 3, gleich in welcher Form und ob die Patientenverfügung im
+  Übrigen verbindlich oder nur beachtlich ist. Das Modell trennt beide: `Widerspruch` hat keinen Parameter für
+  den Status nach PatVG (`PatVG.Patientenverfuegung.Status`); eine Patientenverfügung zählt nur, wenn
+  man sie als Erklärung in `vomVerstorbenen` und `liegtAerztenVor` einträgt.
+
+**Annahmen:** Alle Fragen der Tatsachen (Tod festgestellt, Erklärung liegt vor, Entnahmeeinheit
+geeignet) sind Parameter. `zulaessig` heißt nur, dass keine der hier modellierten Hürden besteht, nicht,
+dass das Organ medizinisch geeignet ist.
+
+## Nicht modelliert
+
+* Die Todesfeststellung selbst (Kriterien, etwa Hirntod): § 5 Abs 2 sagt nur, dass eine Ärztin oder
+  ein Arzt „den eingetretenen Tod festgestellt hat“. Die Kriterien stehen nicht im OTPG.
+* Wie dem Arzt bekannt werden muss, dass eine Erklärung „vorliegt“ (etwa mündliche Mitteilung von
+  Angehörigen über einen früheren Willen der Verstorbenen).
+* Wer „gesetzlicher Vertreter“ ist (Eltern, Erwachsenenvertreter) und ob dessen Widerspruch bei
+  Volljährigen ohne Entscheidungsfähigkeit gilt; wer das Register-Formular unterfertigt, wenn ein
+  Vertreter handelt (§ 6 Abs 2 Satz 2).
+* Der übrige Inhalt von § 6 (Datensicherheit, Zugriffsrechte, Protokollierung), § 7 Abs 2 und 3,
+  § 5 Abs 4 (Vorrang vor Gewebe), Beurteilung und Auswahl der Organe (§ 5 Abs 1 Satz 2), Organ- und
+  Spendercharakterisierung (§ 11), Zuteilung (§ 10).
+* Verwaltungsstrafen: `OTPG/Strafbestimmungen.lean`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.OTPG.Verstorbene
+
+/-- Die Erklärungen zur Organspende, soweit sie nach § 5 Abs 1 und § 6 zählen können. -/
+structure Widerspruch where
+  /-- § 5 Abs 1 Satz 3: Die oder der Verstorbene hat eine Organspende ausdrücklich abgelehnt. -/
+  vomVerstorbenen : Bool := false
+  /-- § 5 Abs 1 Satz 3: Der gesetzliche Vertreter hat **vor** dem Tod eine Organspende ausdrücklich
+      abgelehnt (etwa für ein minderjähriges Kind). -/
+  vomVertreterVorTod : Bool := false
+  /-- Angehörige lehnen nach dem Tod ab. Der Wortlaut des § 5 Abs 1 Satz 3 nennt das nicht. -/
+  vonAngehoerigen : Bool := false
+  /-- § 5 Abs 1 Satz 3: Die Erklärung liegt den Ärztinnen und Ärzten vor (in jeder Form). -/
+  liegtAerztenVor : Bool := false
+  /-- § 5 Abs 1 Satz 4, § 6: Die Erklärung ist im Widerspruchsregister eingetragen (nach einem
+      Widerruf nach § 6 Abs 4 ist die Eintragung gelöscht, also `false`). -/
+  imRegister : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 1 Satz 3 und 4: Ein Widerspruch wirkt, wenn ihn die oder der Verstorbene oder ihr oder
+    sein gesetzlicher Vertreter vor dem Tod erklärt hat **und** die Erklärung den Ärzten vorliegt oder
+    im Register eingetragen ist. -/
+def Widerspruch.wirksam (w : Widerspruch) : Bool :=
+  (w.vomVerstorbenen || w.vomVertreterVorTod) && (w.liegtAerztenVor || w.imRegister)
+
+/-- Die Umstände einer geplanten Entnahme bei einer verstorbenen Person. -/
+structure Entnahme where
+  /-- Die Erklärungen zur Organspende. -/
+  widerspruch : Widerspruch := {}
+  /-- § 5 Abs 1 Satz 1: Zweck ist, das Leben eines anderen Menschen zu retten oder dessen
+      Gesundheit wiederherzustellen. -/
+  zweckRettung : Bool := true
+  /-- § 5 Abs 2 Satz 1: Eine zur selbständigen Berufsausübung berechtigte Ärztin oder ein solcher
+      Arzt hat den eingetretenen Tod festgestellt. -/
+  todFestgestellt : Bool := false
+  /-- § 5 Abs 2 Satz 2 und 3: Die feststellende Person führt weder Entnahme noch Transplantation
+      durch und ist an diesen Eingriffen nicht beteiligt oder durch sie betroffen. -/
+  feststellerUnbeteiligt : Bool := true
+  /-- § 5 Abs 3: Die Entnahmeeinheit erfüllt die Voraussetzungen des § 16 Abs 1 lit a und c bis g
+      KAKuG. -/
+  entnahmeeinheitGeeignet : Bool := true
+  /-- § 7 Abs 1: Die Entnahmeeinheit hat bei der Gesundheit Österreich GmbH angefragt. -/
+  registerAbgefragt : Bool := false
+  /-- § 5 Abs 1 Satz 5: Die Entnahme führt zu einer die Pietät verletzenden Verunstaltung. -/
+  verunstaltung : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung einer Entnahme. -/
+inductive Ergebnis where
+  /-- Keine der modellierten Hürden besteht (nicht: das Organ ist medizinisch geeignet). -/
+  | zulaessig
+  /-- § 5 Abs 1 Satz 3 und 4: Ein wirksamer Widerspruch liegt vor. -/
+  | unzulaessigWiderspruch
+  /-- § 5 Abs 2 Satz 1: Der Tod ist nicht festgestellt. -/
+  | unzulaessigTodNichtFestgestellt
+  /-- § 5 Abs 2 Satz 2 und 3: Die feststellende Ärztin oder der Arzt ist beteiligt oder betroffen. -/
+  | unzulaessigFeststellerBeteiligt
+  /-- § 5 Abs 3: Die Entnahmeeinheit erfüllt die Voraussetzungen nicht. -/
+  | unzulaessigEntnahmeeinheit
+  /-- § 5 Abs 1 Satz 1: Es fehlt der Zweck der Lebensrettung oder Gesundheitswiederherstellung. -/
+  | unzulaessigKeinZweck
+  /-- § 5 Abs 1 Satz 5: Pietätverletzende Verunstaltung. -/
+  | unzulaessigVerunstaltung
+  /-- § 7 Abs 1: Die Registerabfrage fehlt; die Entnahmeeinheit verletzt ihre Pflicht. -/
+  | registerNichtAbgefragt
+  deriving DecidableEq, Repr
+
+/-- Prüfung in der Reihenfolge: Widerspruch, Todesfeststellung, Feststeller, Entnahmeeinheit, Zweck,
+    Verunstaltung, Registerabfrage (§§ 5, 7). Die Reihenfolge ist eine Wahl des Modells; für
+    `zulaessig` kommt es darauf nicht an (`zulaessig_nur_wenn`). -/
+def Entnahme.ergebnis (e : Entnahme) : Ergebnis :=
+  if e.widerspruch.wirksam then .unzulaessigWiderspruch
+  else if !e.todFestgestellt then .unzulaessigTodNichtFestgestellt
+  else if !e.feststellerUnbeteiligt then .unzulaessigFeststellerBeteiligt
+  else if !e.entnahmeeinheitGeeignet then .unzulaessigEntnahmeeinheit
+  else if !e.zweckRettung then .unzulaessigKeinZweck
+  else if e.verunstaltung then .unzulaessigVerunstaltung
+  else if !e.registerAbgefragt then .registerNichtAbgefragt
+  else .zulaessig
+
+/-- Befund (§ 5 Abs 1 Satz 3): Ein wirksamer Widerspruch macht die Entnahme unzulässig. -/
+theorem widerspruch_geht_vor (e : Entnahme) (h : e.widerspruch.wirksam = true) :
+    e.ergebnis = .unzulaessigWiderspruch := by
+  simp [Entnahme.ergebnis, h]
+
+/-- Befund (Anwendung des Wortlauts): Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert am
+    Ergebnis nichts. -/
+theorem angehoerige_ohne_wirkung (e : Entnahme) (b : Bool) :
+    { e with widerspruch := { e.widerspruch with vonAngehoerigen := b } }.ergebnis = e.ergebnis := by
+  simp [Entnahme.ergebnis, Widerspruch.wirksam]
+
+/-- Befund: Auch bei einer minderjährigen Person wirkt die Erklärung des gesetzlichen Vertreters vor
+    dem Tod, wenn sie im Register eingetragen ist. Der Wortlaut nennt kein Mindestalter. -/
+theorem vertreter_widerspruch_wirkt (w : Widerspruch) (hv : w.vomVertreterVorTod = true)
+    (hr : w.imRegister = true) : w.wirksam = true := by
+  simp [Widerspruch.wirksam, hv, hr]
+
+/-- Befund: Ein Registereintrag ohne Erklärung der oder des Verstorbenen oder des Vertreters vor dem
+    Tod ist im Modell kein Widerspruch. -/
+theorem register_allein_kein_widerspruch (w : Widerspruch) (h1 : w.vomVerstorbenen = false)
+    (h2 : w.vomVertreterVorTod = false) : w.wirksam = false := by
+  simp [Widerspruch.wirksam, h1, h2]
+
+/-- Befund (§ 6 Abs 4): Nach dem Widerruf ist die Eintragung gelöscht. Liegt die Erklärung den Ärzten
+    auch sonst nicht vor, gibt es keinen Widerspruch. -/
+theorem geloeschter_eintrag_kein_widerspruch :
+    ({ vomVerstorbenen := true, liegtAerztenVor := false, imRegister := false } : Widerspruch).wirksam
+      = false := by
+  decide
+
+/-- Befund: Das Modell nennt die Entnahme nur dann zulässig, wenn es keinen Widerspruch gibt, der Tod
+    von einer unbeteiligten Ärztin festgestellt ist, die Entnahmeeinheit geeignet ist, der Zweck
+    gegeben ist, keine Verunstaltung eintritt und die Registerabfrage erfolgt ist. -/
+theorem zulaessig_nur_wenn (e : Entnahme) (h : e.ergebnis = .zulaessig) :
+    e.widerspruch.wirksam = false ∧ e.todFestgestellt = true ∧ e.feststellerUnbeteiligt = true ∧
+    e.entnahmeeinheitGeeignet = true ∧ e.zweckRettung = true ∧ e.verunstaltung = false ∧
+    e.registerAbgefragt = true := by
+  unfold Entnahme.ergebnis at h
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  split at h <;> try contradiction
+  rename_i h1 h2 h3 h4 h5 h6 h7
+  simp_all
+
+/-- Ein Fall, in dem alle Annahmen erfüllt sind: Der Tod ist festgestellt, die Registerabfrage ist
+    erfolgt und es gibt keinen Widerspruch. -/
+def ohneWiderspruch : Entnahme := { todFestgestellt := true, registerAbgefragt := true }
+
+/-- Nicht-Leerheit: Jeder Ausgang kommt vor. Angehörige allein hindern die Entnahme nicht; der
+    Registereintrag und die Erklärung des Vertreters vor dem Tod hindern sie. -/
+example :
+    ohneWiderspruch.ergebnis = .zulaessig ∧
+    { ohneWiderspruch with widerspruch := { vonAngehoerigen := true } }.ergebnis = .zulaessig ∧
+    { ohneWiderspruch with widerspruch := { vomVerstorbenen := true, imRegister := true } }.ergebnis
+      = .unzulaessigWiderspruch ∧
+    { ohneWiderspruch with widerspruch := { vomVertreterVorTod := true, imRegister := true } }.ergebnis
+      = .unzulaessigWiderspruch ∧
+    { ohneWiderspruch with todFestgestellt := false }.ergebnis = .unzulaessigTodNichtFestgestellt ∧
+    { ohneWiderspruch with feststellerUnbeteiligt := false }.ergebnis = .unzulaessigFeststellerBeteiligt ∧
+    { ohneWiderspruch with entnahmeeinheitGeeignet := false }.ergebnis = .unzulaessigEntnahmeeinheit ∧
+    { ohneWiderspruch with zweckRettung := false }.ergebnis = .unzulaessigKeinZweck ∧
+    { ohneWiderspruch with verunstaltung := true }.ergebnis = .unzulaessigVerunstaltung ∧
+    { ohneWiderspruch with registerAbgefragt := false }.ergebnis = .registerNichtAbgefragt := by
+  decide
+
+end AustrianLawLean.OTPG.Verstorbene

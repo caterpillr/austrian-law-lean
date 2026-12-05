@@ -16512,6 +16512,87 @@
         "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
       ],
       "notiz": "Abs 1 bis 4 teils zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40277942",
+      "dateien": [
+        "AustrianLawLean/OTPG/Grundsaetze.lean",
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40144654",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40203870",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40203871",
+      "dateien": [
+        "AustrianLawLean/OTPG/Verstorbene.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40144657",
+      "dateien": [
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ],
+      "notiz": "Abs 1, 3 bis 5 zitiert"
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40144658",
+      "dateien": [
+        "AustrianLawLean/OTPG/Lebendspende.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
+    },
+    {
+      "kurz": "OTPG",
+      "gesetzesnummer": "20008119",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40277947",
+      "dateien": [
+        "AustrianLawLean/OTPG/Strafbestimmungen.lean",
+        "AustrianLawLean/Faelle/Spenderniere.lean"
+      ]
     }
   ],
   "judikatur": [
