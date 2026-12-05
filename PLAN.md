@@ -624,7 +624,7 @@ Review (Skill), dann Push.
   (§ 27 Abs 6), ausschüttungsgleiche Erträge (InvFG 2011 § 186), Quellensteuer und Anrechnung als
   Parameter; prüfen, ob eine neue Behaltefrist im RIS kundgemacht ist. Anschluss: `EStG/Kapitalertraege`,
   `EStG/Krypto`, `EStG/KryptoAbzug`, `EStG/Tarif`, `EStG/Unentgeltlich`. *Lieferung:* Fall 5.12.
-- **AP 88 — Wegzugsbesteuerung (EStG):** Einschränkung des Besteuerungsrechts bei Kapitalvermögen
+- ~~**AP 88 — Wegzugsbesteuerung (EStG):**~~ Erledigt (`EStG/WegzugBetrieb.lean`, `EStG/WegzugFolgen.lean`, `Faelle/Wegzugsbesteuerung.lean`, `Fragen/Wegzug.lean`). Offen: Wegzug einer Körperschaft, Doppelbesteuerungsabkommen und ausländische Wegzugsbesteuerung, Verlustausgleich der Wegzugsverluste im Einzelnen, Raten für natürliche Personen ohne Antrag bei EU-Wegzug (Zweifelsfrage), Umgründungen (§ 16 Abs 1a UmgrStG), lit f und g des § 6 Z 6 (Zuzug) im Einzelnen, Derivate, Anspruchszinsen und Verjährung. *Ursprünglicher Plan:* Einschränkung des Besteuerungsrechts bei Kapitalvermögen
   und Kryptowährungen (§ 27 Abs 6 Z 1), Betriebsvermögen (§ 6 Z 6), Beteiligungen und Wegzug in
   EU/EWR-Staaten mit Nichtfestsetzung oder Ratenzahlung, Wiedereinreise und Verlustberücksichtigung.
   Anschluss: AP 87 (`EStG/Wegzug.lean`), `EStG/Krypto`, `BAO/`, `NAG/`/`MeldeG/` (Wohnsitz).

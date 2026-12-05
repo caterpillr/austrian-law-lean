@@ -4408,8 +4408,11 @@
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean",
         "AustrianLawLean/EStG/Wegzug.lean",
+        "AustrianLawLean/EStG/WegzugBetrieb.lean",
+        "AustrianLawLean/EStG/WegzugFolgen.lean",
         "AustrianLawLean/EStG/Wertpapiere.lean",
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean"
       ],
       "notiz": "nur Abs 2 Z 1 lit a zitiert"
@@ -4424,7 +4427,9 @@
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/Wegzug.lean",
+        "AustrianLawLean/EStG/WegzugFolgen.lean",
         "AustrianLawLean/EStG/Wertpapiere.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/InvFG/Ausschuettungsgleich.lean",
         "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
@@ -6239,6 +6244,7 @@
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
@@ -12792,7 +12798,8 @@
       "dokumentnummer": "NOR40254900",
       "dateien": [
         "AustrianLawLean/EStG/Krypto.lean",
-        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
       ]
     },
     {
@@ -12814,7 +12821,9 @@
       "dateien": [
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/Krypto.lean",
-        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+        "AustrianLawLean/EStG/WegzugFolgen.lean",
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
       ]
     },
     {
@@ -15537,7 +15546,9 @@
       "notiz": "nur Z 9 zitiert",
       "dateien": [
         "AustrianLawLean/EStG/Unentgeltlich.lean",
-        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+        "AustrianLawLean/EStG/WegzugBetrieb.lean",
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
       ]
     },
     {
@@ -18229,6 +18240,29 @@
         "AustrianLawLean/InvFG/Ausschuettungsgleich.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean"
       ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274820",
+      "dateien": [
+        "AustrianLawLean/EStG/WegzugFolgen.lean"
+      ],
+      "notiz": "nur Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40205210",
+      "dateien": [
+        "AustrianLawLean/EStG/WegzugBetrieb.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 3"
     }
   ],
   "judikatur": [
@@ -21454,6 +21488,23 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/InvFG/Ausschuettungsgleich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §27 Abs6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/WegzugFolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §6 Z6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/WegzugBetrieb.lean",
+        "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
       ]
     }
   ],

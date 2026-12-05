@@ -608,3 +608,7 @@ import AustrianLawLean.EStG.Wertpapiere
 import AustrianLawLean.Faelle.Wertpapierdepot
 import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.InvFG.Ausschuettungsgleich
+import AustrianLawLean.EStG.WegzugBetrieb
+import AustrianLawLean.EStG.WegzugFolgen
+import AustrianLawLean.Faelle.Wegzugsbesteuerung
+import AustrianLawLean.Fragen.Wegzug
