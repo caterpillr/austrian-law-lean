@@ -551,3 +551,9 @@ import AustrianLawLean.Fragen.Gluecksspiel
 import AustrianLawLean.GSpG.Begriffe
 import AustrianLawLean.GSpG.Spielbank
 import AustrianLawLean.GSpG.Strafen
+import AustrianLawLean.Faelle.Konzertueberfall
+import AustrianLawLean.Fragen.Verbrechensopfer
+import AustrianLawLean.VOG.Anspruch
+import AustrianLawLean.VOG.Antrag
+import AustrianLawLean.VOG.Ausschluss
+import AustrianLawLean.VOG.Leistungen
