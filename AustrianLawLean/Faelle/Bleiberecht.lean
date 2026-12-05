@@ -1,0 +1,167 @@
+import AustrianLawLean.AsylG.Schutzstatus
+import AustrianLawLean.AsylG.Aufenthaltsberechtigung
+import AustrianLawLean.AsylG.Familienverfahren
+import AustrianLawLean.StbG.Verleihung
+import AustrianLawLean.NAG.DauerFamilie
+
+/-!
+# Fall 7.10: Asyl, subsidiärer Schutz und Bleiberecht in einer Familie
+
+## Sachverhalt
+
+Amira kam im Dezember 2019 nach Österreich. Im Dezember 2021 wurde ihr die Flüchtlingseigenschaft
+zuerkannt; der erste Aufenthaltstitel galt, so nehmen wir an, 36 Monate (die Dauer steht in Art 24
+Statusverordnung, nicht im AsylG), im Dezember 2024 wurde er verlängert. Heute ist der 5. Dezember 2026.
+Sie fragt, wie lange ihr Titel jetzt gilt, wann sie Staatsbürgerin werden kann und ob ihr Mann Samir, der
+im Herbst 2026 einreiste und einen Antrag auf internationalen Schutz stellt, dasselbe bekommt.
+
+Ihr Bruder Karim hat nur den Status des subsidiär Schutzberechtigten (Titel seit Dezember 2024). Gegen ihn
+wurde Anklage wegen einer Vorsatztat erhoben. Droht ihm der Entzug, und wie ist das Verfahren?
+
+Bojana, eine Nachbarin, wurde im Asylverfahren zweimal abgelehnt und lebt seit sechs Jahren (72 Monate)
+durchgängig in Österreich, davon 40 Monate rechtmäßig. Eine Rückkehrentscheidung wäre wegen ihres
+Familien- und Privatlebens unverhältnismäßig. Sie hat das Modul 1 der Integrationsvereinbarung erfüllt.
+Dragan lebt seit fünf Jahren durchgängig im Bundesgebiet, davon 36 Monate rechtmäßig, hat aber weder
+Modul 1 noch ein Einkommen über der Geringfügigkeitsgrenze.
+
+## Was der Fall zeigt
+
+Das AsylG ist seit 12. Juni 2026 weitgehend ein Durchführungsgesetz zur EU-Statusverordnung; die
+Voraussetzungen des Schutzes sind Parameter. Geregelt sind im AsylG die Dauer der Titel, die Entzugs- und
+Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
+
+* **Titelkette:** Der Titel nach Asyl wird bei der ersten Verlängerung um drei Jahre, dann jeweils um fünf
+  Jahre verlängert: Amiras Titel läuft insgesamt 72 Monate bis Dezember 2027, danach 60 Monate länger. Der
+  subsidiäre Titel (Karim) hat 12 + 36 Monate und danach je 60 (`amira_und_karim_titel`).
+* **Staatsbürgerschaft:** Für Flüchtlinge verlangt § 11a Abs 7 StbG zehn Jahre rechtmäßigen Aufenthalt.
+  Amira hat 84 Monate; in 36 Monaten (Dezember 2029) wären es 120, sofern sie nicht zu lange im Ausland
+  war (`amira_staatsbuergerschaft`). Wie weit die Asylverfahrenszeit zählt, ist nicht modelliert.
+* **Familienverfahren:** Samirs Antrag gilt als Antrag auf denselben Schutz wie Amira (§ 34 Abs 1); er
+  bekommt Asyl, wenn die Voraussetzungen des Art 23 Statusverordnung vorliegen und gegen Amira kein
+  Entzugsverfahren läuft. Bei einem Verfahren gegen sie wird sein eigener Antrag geprüft
+  (`samir_familienverfahren`).
+* **Karims Entzugsverfahren:** Die Anklage macht das Verfahren nur vordringlich (§ 9 Abs 2 Z 2); über den
+  Entzug entscheidet die Statusverordnung. Wird ihm der subsidiäre Schutz entzogen, prüft das Bundesamt von
+  Amts wegen einen Titel nach § 54a (§ 58 Abs 1 Z 3), und die Duldung ist mit dem Ausschluss verbunden, wenn
+  die Abschiebung unzulässig ist (`karim_entzug`).
+* **Art 8 EMRK und Bleiberecht:** Bojanas Fall zeigt den Anschluss an die EMRK: weil die
+  Rückkehrentscheidung nach dem Schema des Art 8 EMRK unverhältnismäßig wäre, ist ein Titel nach § 55
+  geboten, wegen Modul 1 die „Aufenthaltsberechtigung plus“. Sie gilt zwölf Monate, hat freien
+  Arbeitsmarktzugang wie die „Rot-Weiß-Rot – Karte plus“, ist aber nicht verlängerbar; eine Zeit auf ihr
+  zählt bei einem späteren Titel nach dem NAG zur Gänze auf die Fünfjahresfrist des § 45 NAG
+  (`bojana_art8_titel`, `bojana_daueraufenthalt`).
+* **Dragan:** Nach § 56 kommen nur die Zeiten der Z 1 und 2 zusammen; ohne Modul 1 und ohne Einkommen gibt es
+  die „Aufenthaltsberechtigung“ ohne freien Arbeitsmarktzugang (`dragan_paragraph_56`).
+
+## Verwendete Normen
+
+RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
+AsylG 2005 § 3 (`NOR40278090`), § 7 (`NOR40278095`), § 8 (`NOR40278096`), § 9 (`NOR40278098`), § 34
+(`NOR40278124`), § 54 (`NOR40278135`), § 54a (`NOR40278139`), § 55 (`NOR40205461`), § 56
+(`NOR40278136`), § 58 (`NOR40278137`); StbG § 11a (`NOR40278074`); NAG § 45 (`NOR40277996`); Art 8
+EMRK über `EMRK.Eingriff`.
+
+## Nicht modelliert
+
+* Alle Voraussetzungen der Statusverordnung und der Verfahrensverordnung (Verfolgung, Ausschluss, Entzug,
+  Folgeanträge, Rechtsmittel), die Versagungsgründe des § 60 AsylG, § 9 BFA-VG und das FPG.
+* Wie viel der Asylverfahrenszeit auf die zehn Jahre nach § 11a Abs 7 StbG zählt, die übrigen
+  Voraussetzungen des StbG (Deutsch, Lebensunterhalt, Mitteilung des Bundesamts nach § 11a Abs 7).
+* Der Arbeitsmarktzugang im Einzelnen (AuslBG), die Grundversorgung (Grundversorgungsvereinbarung nach
+  Art 15a B-VG und GVG-B 2005), Gebühren und Fristen im Verfahren.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Faelle.Bleiberecht
+
+open AsylG Schutzstatus Aufenthaltsberechtigung Familienverfahren
+
+/-- Teil 1: Amiras Titel (Asyl): nach der ersten Verlängerung um 36 Monate dann je 60; insgesamt bis
+    Dezember 2027 (36 + 36 = 72 Monate ab Dezember 2021) und mit der nächsten Verlängerung 132 Monate.
+    Karims subsidiärer Titel: 12 Monate, dann 36, dann 60. -/
+theorem amira_und_karim_titel :
+    gueltigkeitMonate .asyl 1 = some 36 ∧ gesamtMonate 36 1 = 72 ∧ gesamtMonate 36 2 = 132 ∧
+    gueltigkeitMonate .subsidiaer 0 = some 12 ∧ gueltigkeitMonate .subsidiaer 1 = some 36 ∧
+    gueltigkeitMonate .subsidiaer 2 = some 60 ∧ gesamtMonate 12 1 = 48 := by
+  decide
+
+/-- Teil 2: Für Asylberechtigte verlangt § 11a Abs 7 StbG zehn Jahre rechtmäßigen Aufenthalt, ohne
+    Niedergelassenheit. Mit 84 Monaten fehlt Amira die Frist, nach 36 weiteren Monaten (120) nicht;
+    mit zu viel Auslandszeit (25 von 120 Monaten) wäre auch das nicht genug. -/
+theorem amira_staatsbuergerschaft :
+    StbG.Verleihung.Weg.fluechtling.frist = 120 ∧
+    StbG.Verleihung.aufenthaltErfuellt .fluechtling
+      { rechtmaessigMonate := 84, niedergelassenMonate := 0, auslandMonate := 0 } = false ∧
+    StbG.Verleihung.aufenthaltErfuellt .fluechtling
+      { rechtmaessigMonate := 120, niedergelassenMonate := 0, auslandMonate := 0 } = true ∧
+    StbG.Verleihung.aufenthaltErfuellt .fluechtling
+      { rechtmaessigMonate := 120, niedergelassenMonate := 0, auslandMonate := 25 } = false := by
+  decide
+
+/-- Teil 3: Samirs Antrag gilt als Antrag auf denselben Schutz. Er erhält Asyl wie Amira, solange gegen
+    Amira kein Entzugsverfahren anhängig ist; sonst ist sein eigener Antrag zu prüfen. Wäre Amira nur
+    subsidiär geschützt (wie Karim) und Samir selbst Flüchtling, bekäme er Asyl. -/
+theorem samir_familienverfahren :
+    familienverfahren .asyl true false false = .gleicherSchutz ∧
+    (familienverfahren .asyl true false false).status .asyl = some .asyl ∧
+    familienverfahren .asyl true true false = .eigenerAntrag ∧
+    familienverfahren .subsidiaer true false true = .asylStattSubsidiaer := by
+  decide
+
+/-- Teil 4: Die Anklage gegen Karim (Vorsatztat) macht das Entzugsverfahren vordringlich. Wird ihm der
+    Schutz wegen eines Ausschlussgrundes entzogen, aber seine Abschiebung ist unzulässig, ist der Entzug
+    mit einer Duldung zu verbinden; das Bundesamt prüft dann von Amts wegen einen Titel nach § 54a, der
+    (ohne Ausschluss nach Art 17 Statusverordnung) zur „Aufenthaltsberechtigung plus“ führt. Die
+    Rückkehrschranke des § 7 Abs 2 gilt nur nach Asyl und fünf Jahren: bei 24 Monaten Schutz nicht. -/
+theorem karim_entzug :
+    vordringlich { anklage := true } = true ∧
+    mitDuldung true true = true ∧
+    amtswegig54a .subsidiaerEntzogen = true ∧
+    titel54a (amtswegig54a .subsidiaerEntzogen) true false = some .plus ∧
+    titel54a (amtswegig54a .subsidiaerEntzogen) true true = none ∧
+    schrankeNachFuenfJahren 24 false true = false ∧
+    schrankeNachFuenfJahren 60 false true = true := by
+  decide
+
+/-- Bojana: Eingriff in Art 8 EMRK durch eine Rückkehrentscheidung, unverhältnismäßig. -/
+def bojanaSachverhalt : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel := rueckkehr true false
+
+/-- Teil 5: Bojanas Rückkehrentscheidung wäre eine Verletzung von Art 8 EMRK, ein Titel nach § 55 ist
+    geboten; mit Modul 1 ist es die „Aufenthaltsberechtigung plus“ (12 Monate, freier Arbeitsmarkt wie
+    die „Rot-Weiß-Rot – Karte plus“, nicht verlängerbar). Ohne Modul 1 und ohne Einkommen wäre es die
+    „Aufenthaltsberechtigung“. -/
+theorem bojana_art8_titel :
+    gebotenNachArt8 bojanaSachverhalt = true ∧
+    titel55 (gebotenNachArt8 bojanaSachverhalt) true = some .plus ∧
+    titel55 (gebotenNachArt8 bojanaSachverhalt) false = some .normal ∧
+    Titel.plus.dauerMonate = 12 ∧
+    NAG.Titel.Titel.rwrKartePlus.erwerb = some Titel.plus.erwerb ∧
+    Grundlage.art8.verlaengerbar = false ∧
+    antragsart .art8 .rechtzeitig 0 false false = .nichtVerlaengerbar := by
+  decide
+
+/-- Teil 5b: Nach dem Titel kann Bojana einen Titel nach dem NAG erhalten; die 24 Monate auf der
+    „Aufenthaltsberechtigung plus“ zählen zur Gänze auf die Fünfjahresfrist für den „Daueraufenthalt –
+    EU“ (§ 45 Abs 2 NAG). Mit 36 Monaten Niederlassung nach dem NAG ergibt das 60; ohne die Anrechnung
+    fehlte die Zeit. -/
+theorem bojana_daueraufenthalt :
+    NAG.DauerFamilie.daueraufenthaltPruefen .erteilbar { gesamtMonate := 1, laengsteMonate := 1 }
+      { niederlassung := 36, aufenthaltsberechtigung := 24 } true false = .kannErteilt ∧
+    NAG.DauerFamilie.daueraufenthaltPruefen .erteilbar { gesamtMonate := 1, laengsteMonate := 1 }
+      { niederlassung := 36 } true false = .zeitFehlt := by
+  decide
+
+/-- Teil 6: Dragans Zeiten genügen für § 56 Abs 1 Z 1 und 2 (60 und 36 Monate, 36 ≤ 60 ≤ 72); ohne Modul 1
+    und Einkommen (Z 3) ist es die „Aufenthaltsberechtigung“, die nur die unselbständige Erwerbstätigkeit mit
+    AuslBG-Berechtigung erlaubt. Mit nur 35 rechtmäßigen Monaten gäbe es keinen Titel. -/
+theorem dragan_paragraph_56 :
+    titel56 { durchgaengigMonate := 60, rechtmaessigMonate := 36, modul1OderErwerb := false }
+      = some .normal ∧
+    Titel.normal.erwerb.unselbstaendig = .gebunden ∧
+    titel56 { durchgaengigMonate := 60, rechtmaessigMonate := 35, modul1OderErwerb := false } = none ∧
+    titel56 { durchgaengigMonate := 60, rechtmaessigMonate := 36, modul1OderErwerb := true }
+      = some .plus := by
+  decide
+
+end AustrianLawLean.Faelle.Bleiberecht

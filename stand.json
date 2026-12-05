@@ -6949,8 +6949,9 @@
       "nummer": "11a",
       "dokumentnummer": "NOR40278074",
       "dateien": [
-        "AustrianLawLean/StbG/Verleihung.lean",
-        "AustrianLawLean/Faelle/Einbuergerung.lean"
+        "AustrianLawLean/Faelle/Bleiberecht.lean",
+        "AustrianLawLean/Faelle/Einbuergerung.lean",
+        "AustrianLawLean/StbG/Verleihung.lean"
       ]
     },
     {
@@ -10649,8 +10650,9 @@
       "nummer": "45",
       "dokumentnummer": "NOR40277996",
       "dateien": [
-        "AustrianLawLean/NAG/DauerFamilie.lean",
-        "AustrianLawLean/Faelle/Elektrikerin.lean"
+        "AustrianLawLean/Faelle/Bleiberecht.lean",
+        "AustrianLawLean/Faelle/Elektrikerin.lean",
+        "AustrianLawLean/NAG/DauerFamilie.lean"
       ],
       "notiz": "Abs 1, 2, 4 bis 7, 9 zitiert"
     },
@@ -16370,6 +16372,146 @@
         "AustrianLawLean/Faelle/Planungsbuero.lean"
       ],
       "notiz": "Abs 1 (Z 5, 6, 7, 12, 25, 27, 27c), Abs 2 und Abs 4 zitiert; Rahmen modelliert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278090",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40278094",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ]
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40278095",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40278096",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278098",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ],
+      "notiz": "Abs 2 bis 4 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40278124",
+      "dateien": [
+        "AustrianLawLean/AsylG/Familienverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40278135",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40278139",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40205461",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40278136",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40233261",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 (Z 1 gekürzt) und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40278137",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "Abs 1, 9 und 10 zitiert"
+    },
+    {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40278138",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 teils zitiert"
     }
   ],
   "judikatur": [
@@ -19143,6 +19285,23 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ASchG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AsylG 2005 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean",
+        "AustrianLawLean/AsylG/Familienverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AsylG 2005 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
       ]
     }
   ],
