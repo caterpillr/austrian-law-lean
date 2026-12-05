@@ -1,0 +1,486 @@
+import AustrianLawLean.ABGB.Schadenersatz
+
+/-!
+# Nicht autorisierte Zahlungen: Zustimmung, Erstattung und Haftung des Zahlers (§§ 55, 58, 63, 65 bis 68 ZaDiG 2018)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (Gesetzesnummer `20010182`, Kurzbezeichnung
+ZaDiG 2018). § 4 (`NOR40201147`), § 55 (`NOR40201198`), § 58 (`NOR40201201`), § 63
+(`NOR40201206`), § 64 (`NOR40201207`), § 65 (`NOR40201208`), § 66 (`NOR40201209`), § 67
+(`NOR40201210`), § 68 (`NOR40201211`). Eine künftige Fassung gibt es nicht (Abfrage mit
+`--datum 2028-01-01` liefert für §§ 58, 63, 65, 66, 67, 68 dieselben Dokumentnummern).
+
+Zitate:
+* **§ 4 Z 28 ZaDiG 2018:** „starke Kundenauthentifizierung: eine Authentifizierung unter Heranziehung
+  von mindestens zwei Elementen der Kategorien Wissen (etwas, das nur der Nutzer weiß), Besitz (etwas,
+  das nur der Nutzer besitzt) oder Inhärenz (etwas, das nur der Nutzer ist), die insofern voneinander
+  unabhängig sind, als die Nichterfüllung eines Kriteriums die Zuverlässigkeit der anderen nicht in
+  Frage stellt, und die so konzipiert ist, dass die Vertraulichkeit der Authentifizierungsdaten
+  geschützt ist;“
+* **§ 4 Z 20 ZaDiG 2018:** „Verbraucher: eine natürliche Person, die bei den von diesem Bundesgesetz
+  erfassten Zahlungsdienstverträgen zu Zwecken handelt, die nicht ihrer gewerblichen oder beruflichen
+  Tätigkeit zugerechnet werden können;“
+* **§ 55 Abs 1 Satz 1 ZaDiG 2018:** „Handelt es sich bei dem Zahlungsdienstnutzer nicht um einen
+  Verbraucher, können der Zahlungsdienstnutzer und der Zahlungsdienstleister vereinbaren, dass § 56
+  Abs. 1, § 58 Abs. 3 sowie die §§ 66, 68, 70, 71, 74 und 80 ganz oder teilweise abbedungen werden.“
+* **§ 55 Abs 1 Satz 2 ZaDiG 2018:** „Der Zahlungsdienstnutzer und der Zahlungsdienstleister können
+  auch andere als die in § 65 vorgesehenen Fristen vereinbaren (Rügeobliegenheit).“
+* **§ 55 Abs 2 ZaDiG 2018:** „Soweit in Vereinbarungen zum Nachteil eines Verbrauchers von den Rechten
+  und Pflichten bei der Erbringung und Nutzung von Zahlungsdiensten gemäß diesem Hauptstücks
+  abgewichen wird, sind diese abweichenden Bestimmungen unwirksam.“
+* **§ 58 Abs 1 Satz 1 und 2 ZaDiG 2018:** „Ein Zahlungsvorgang gilt nur dann als autorisiert, wenn
+  der Zahler der Ausführung des Zahlungsvorgangs zugestimmt hat. Die Zustimmung hat vor der
+  Ausführung zu erfolgen.“
+* **§ 58 Abs 1 Satz 4 ZaDiG 2018:** „Gerichtliche oder verwaltungsbehördliche Aufträge ersetzen die
+  Zustimmung des Zahlers.“
+* **§ 58 Abs 2 Satz 3 ZaDiG 2018:** „Fehlt die Zustimmung zur Ausführung eines Zahlungsvorgangs, gilt
+  er nicht als autorisiert.“
+* **§ 63 Abs 1 Satz 1 ZaDiG 2018:** „Der berechtigte Zahlungsdienstnutzer hat bei der Nutzung eines
+  Zahlungsinstruments die Bedingungen für dessen Ausgabe und Nutzung einzuhalten.“
+* **§ 63 Abs 2 ZaDiG 2018:** „Den Verlust, Diebstahl, die missbräuchliche Verwendung oder die
+  sonstige nicht autorisierte Nutzung des Zahlungsinstruments hat der Zahlungsdienstnutzer
+  unverzüglich, sobald er davon Kenntnis hat, dem Zahlungsdienstleister oder der von diesem benannten
+  Stelle anzuzeigen.“
+* **§ 63 Abs 3 ZaDiG 2018:** „Unmittelbar nachdem der berechtigte Zahlungsdienstnutzer das
+  Zahlungsinstrument erhält, hat er alle zumutbaren Vorkehrungen zu treffen, um die personalisierten
+  Sicherheitsmerkmale vor unbefugtem Zugriff zu schützen.“
+* **§ 64 Abs 1 Z 2 und 3 ZaDiG 2018:** „Der Zahlungsdienstleister, der ein Zahlungsinstrument
+  ausgibt, hat unbeschadet der Sorgfaltspflichten des Zahlungsdienstnutzers (§ 63) sicherzustellen,
+  dass […] 2. der Zahlungsdienstnutzer durch geeignete Mittel jederzeit die Möglichkeit hat, die
+  Anzeige gemäß § 63 Abs. 2 kostenfrei vorzunehmen oder die Aufhebung der Sperrung gemäß § 62 Abs. 4
+  zu beantragen; 3. jedwede Nutzung des Zahlungsinstruments ausgeschlossen ist, sobald eine Anzeige
+  gemäß § 63 Abs. 2 erfolgt ist […]“
+* **§ 65 Abs 1 Satz 1 und 2 ZaDiG 2018:** „Zur Erwirkung einer Berichtigung durch den
+  Zahlungsdienstleister hat der Zahlungsdienstnutzer den Zahlungsdienstleister unverzüglich nach
+  Feststellung eines nicht autorisierten oder fehlerhaft ausgeführten Zahlungsvorgangs, der zur
+  Entstehung eines Anspruches einschließlich eines solchen nach § 80 geführt hat, zu unterrichten
+  (Rügeobliegenheit). Hat der Zahlungsdienstleister die Angaben gemäß dem 3. Hauptstück mitgeteilt
+  oder zugänglich gemacht, endet die Frist für den Zahlungsdienstnutzer, um beim
+  Zahlungsdienstleister eine Berichtigung zu erwirken, spätestens 13 Monate nach dem Tag der
+  Belastung oder Gutschrift.“
+* **§ 66 Abs 1 ZaDiG 2018:** „Wenn ein Zahlungsdienstnutzer bestreitet, einen ausgeführten
+  Zahlungsvorgang autorisiert zu haben, oder geltend macht, dass der Zahlungsvorgang nicht
+  ordnungsgemäß ausgeführt wurde, hat dessen Zahlungsdienstleister nachzuweisen, dass 1. der
+  Zahlungsvorgang authentifiziert war, 2. ordnungsgemäß aufgezeichnet und verbucht wurde und 3. nicht
+  durch einen technischen Fehler oder eine andere Störung des von dem Zahlungsdienstleister
+  erbrachten Dienstes beeinträchtigt wurde.“
+* **§ 66 Abs 3 ZaDiG 2018:** „Der Nachweis der Nutzung eines Zahlungsinstrumentes reicht für sich
+  allein genommen für den Nachweis der Autorisierung des Zahlungsvorgangs durch den Zahler, einer
+  vorsätzlichen oder grob fahrlässigen Verletzung der Sorgfaltspflichten gemäß § 63 oder eines
+  Handelns des Zahlers in betrügerischer Absicht nicht notwendigerweise aus. Der
+  Zahlungsdienstleister, gegebenenfalls einschließlich des Zahlungsauslösedienstleisters, muss
+  unterstützende Beweismittel vorlegen, um Betrug oder grobe Fahrlässigkeit des Zahlungsdienstnutzers
+  nachzuweisen.“
+* **§ 67 Abs 1 Satz 1 ZaDiG 2018:** „Im Fall eines nicht autorisierten Zahlungsvorgangs hat der
+  Zahlungsdienstleister des Zahlers unbeschadet des § 65 diesem den Betrag des nicht autorisierten
+  Zahlungsvorgangs unverzüglich, auf jeden Fall spätestens bis zum Ende des folgenden Geschäftstags
+  zu erstatten, nachdem er von dem Zahlungsvorgang Kenntnis erhalten hat oder dieser ihm angezeigt
+  wurde.“
+* **§ 67 Abs 2 ZaDiG 2018:** „Der Zahlungsdienstleister muss nicht gemäß Abs. 1 erstatten, wenn
+  berechtigte Gründe einen Betrugsverdacht stützen. In diesem Fall hat der Zahlungsdienstleister der
+  FMA unverzüglich eine schriftliche Meldung über den Betrugsverdacht zu erstatten.“
+* **§ 68 Abs 1 ZaDiG 2018:** „Beruhen nicht autorisierte Zahlungsvorgänge auf der Nutzung eines
+  verlorenen oder gestohlenen Zahlungsinstruments oder auf der missbräuchlichen Verwendung eines
+  Zahlungsinstruments, so kann der Zahlungsdienstleister des Zahlers von diesem den Ersatz des
+  hierdurch entstandenen Schadens bis zu einem Betrag von 50 Euro verlangen, wenn der Zahler den
+  Schaden durch leicht fahrlässige Verletzung einer Pflicht gemäß § 63 herbeigeführt hat.“
+* **§ 68 Abs 2 ZaDiG 2018:** „Der Zahler haftet jedenfalls dann nicht nach Abs. 1, wenn 1. der
+  Verlust, der Diebstahl oder die missbräuchliche Verwendung des Zahlungsinstruments für den Zahler
+  vor einer Zahlung nicht bemerkbar war oder 2. der Verlust durch Handlungen oder Unterlassungen
+  eines Angestellten oder eines Agenten, einer Zweigstelle des Zahlungsdienstleisters oder einer
+  Stelle, an die Tätigkeiten ausgelagert werden, verursacht wurde.“
+* **§ 68 Abs 3 ZaDiG 2018:** „Abweichend von Abs. 1 und 2 ist der Zahler seinem Zahlungsdienstleister
+  zum Ersatz des gesamten Schadens verpflichtet, der infolge eines nicht autorisierten
+  Zahlungsvorgangs entstanden ist, wenn der Zahler den Schaden in betrügerischer Absicht oder durch
+  vorsätzliche oder grob fahrlässige Verletzung einer Pflicht gemäß § 63 herbeigeführt hat.“
+* **§ 68 Abs 4 ZaDiG 2018:** „Wenn der Zahler den Schaden weder in betrügerischer Absicht noch durch
+  vorsätzliche Verletzung einer Pflicht gemäß § 63 herbeigeführt hat, sind bei einer allfälligen
+  Schadensteilung insbesondere die Art der personalisierten Sicherheitsmerkmale sowie die besonderen
+  Umstände, unter denen der Verlust, der Diebstahl oder die missbräuchliche Verwendung des
+  Zahlungsinstruments stattgefunden hat, zu berücksichtigen.“
+* **§ 68 Abs 5 Satz 1 ZaDiG 2018:** „Abweichend von Abs. 1 und 3 ist der Zahler seinem
+  Zahlungsdienstleister nicht zum Schadenersatz verpflichtet, wenn der Zahlungsdienstleister des
+  Zahlers keine starke Kundenauthentifizierung verlangt, es sei denn, der Zahler hat in
+  betrügerischer Absicht gehandelt.“
+* **§ 68 Abs 6 ZaDiG 2018:** „Abweichend von Abs. 1 und 3 ist der Zahler nicht zum Ersatz von
+  Schäden verpflichtet, die aus der Nutzung eines nach der Anzeige gemäß § 63 Abs. 2 (Verlust,
+  Diebstahl, Missbrauch) verwendeten Zahlungsinstruments entstanden sind, es sei denn, der Zahler hat
+  in betrügerischer Absicht gehandelt. Außer im Fall einer solchen betrügerischen Absicht ist der
+  Zahler ist auch nicht zum Ersatz von Schäden verpflichtet, wenn der Zahlungsdienstleister seinen
+  Pflichten gemäß § 64 Abs. 1 Z 2 oder Z 3 nicht nachgekommen ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfragen (Justiz): `ZaDiG 2018 §68` und `ZaDiG §68`: keine Treffer; `ZaDiG 2018 §63`: ein Rechtssatz;
+`ZaDiG 2018` insgesamt (16 Treffer, davon die Rechtssätze zu §§ 55 bis 66 gesichtet); `ZaDiG §44` (die
+Vorgängerbestimmung zu § 68 im ZaDiG 2009). **Zur groben Fahrlässigkeit beim Phishing steht im RIS
+unter diesen Normen kein Rechtssatz**; sie bleibt deshalb Parameter (`Verschuldensgrad`).
+* **RS0133685** (OGH 8 Ob 106/20a): „Die Bestimmungen des 4. Hauptstücks sind einseitig zwingendes
+  Recht, das den typischerweise wirtschaftlich unterlegenen und schlechter informierten Verbraucher
+  davor schützt, Zahlungsdienste nur zu Vertragsbedingungen in Anspruch nehmen zu können, die für ihn
+  gegenüber dem Gesetz nachteilig sind.“ (Normen: §§ 55, 63 Abs 1 bis 3, 67.) Das stützt `abdingbar`.
+* **RS0128543** (OGH 1 Ob 244/11f u. a.), zu § 36 Abs 3 ZaDiG 2009 und § 65 Abs 1 ZaDiG 2018: „§ 36 Abs 3
+  ZaDiG sieht nur eine Rügeobliegenheit, nicht jedoch eine Prüfpflicht vor.“ Der Zahlungsdienstnutzer
+  ist „nur zur unverzüglichen Rüge nach Feststellung der Fehlerhaftigkeit verpflichtet“.
+* **RS0132540** (OGH 8 Ob 24/18i): Der Zahlungsdienstleister hat nach der Anzeige „eine
+  Erfolgsverbindlichkeit“: Er muss dafür sorgen, dass eine Nutzung im selben Moment ausgeschlossen
+  ist, in dem die Anzeige erfolgt (§ 64 Abs 1 Z 3).
+* **RS0128542** (OGH 1 Ob 244/11f u. a., zuletzt 5 Ob 191/24k), zu § 44 Abs 2 ZaDiG 2009, der
+  Vorgängerbestimmung des § 68: Die Haftung des Verbrauchers gegenüber der Bank ist „zwingend und
+  abschließend geregelt“; eine Haftung wegen Verletzung einer vertraglich auferlegten Prüfpflicht ist
+  darin nicht vorgesehen. **Analogie** auf § 68 ZaDiG 2018 (Lehre: gleicher Regelungsgehalt; der
+  Rechtssatz nennt § 68 nicht).
+* **RS0131357** (OGH 9 Ob 46/16d), ebenfalls zu § 44 Abs 2 ZaDiG 2009: „Aus § 44 Abs 2 ZaDiG geht
+  keine gegenüber § 1304 ABGB vorrangige Regelung zu einem möglichen Mitverschulden der Beklagten
+  hervor.“ **Analogie** auf § 68 Abs 4; die Schadensteilung kann sich daher auch nach § 1304 ABGB
+  (siehe `ABGB/Schadenersatz`) richten. Das Modell lässt sie offen (`mitTeilung`).
+
+## Befunde
+
+* **Erstattung vor Haftung (`erstattung_unabhaengig_von_verschulden`):** Die Pflicht des
+  Zahlungsdienstleisters nach § 67 Abs 1, binnen eines Geschäftstags zu erstatten, hängt im Modell
+  nicht vom Grad des Verschuldens des Zahlers ab; der Zahler haftet danach (§ 68) auf Rückzahlung, wenn
+  dessen Voraussetzungen vorliegen. Ausgenommen ist nur der Fall des § 67 Abs 2 (Betrugsverdacht).
+* **Ohne starke Kundenauthentifizierung nie Haftung (`ohne_ska_keine_haftung`):** Verlangt der
+  Zahlungsdienstleister des Zahlers keine starke Kundenauthentifizierung, haftet der Zahler nach dem
+  Modell auch bei grober Fahrlässigkeit oder Vorsatz nicht (`.keine`); nur bei betrügerischer Absicht
+  bleibt es bei der Haftung (§ 68 Abs 5), und auch das nur, wenn der Zahlungsdienstleister Betrug
+  nachweist. Ebenso nach der Anzeige (`nach_anzeige_keine_haftung`).
+* **Leichte Fahrlässigkeit kostet höchstens 50 Euro (`leicht_hoechstens_50_euro`):** Ohne Betrug,
+  mit leichter Fahrlässigkeit und bei nicht ausgeschlossener Haftung ist die Obergrenze 50 Euro
+  (5000 Cent), und nie mehr als der Schaden (`haftung_nie_ueber_schaden`).
+* **Beweislast (`ohne_unterstuetzende_beweismittel_keine_schwere_haftung`):** Ohne unterstützende
+  Beweismittel (§ 66 Abs 3) kann dem Zahler grobe Fahrlässigkeit oder Betrug nicht angelastet werden
+  (`.nachweisFehlt`); der bloße Nachweis der Nutzung des Zahlungsinstruments genügt nicht.
+* **Verbraucher können nichts abbedingen (`verbraucher_nicht_abdingbar`):** Nur Nichtverbraucher
+  dürfen die Haftungsregeln des § 68 und die Rügefrist abändern (§ 55 Abs 1); für Verbraucher bleibt
+  die Frist 13 Monate (`verbraucher_ruegefrist_13_monate`).
+
+**Annahmen:** (1) Der Grad der Verletzung einer Pflicht nach § 63 (leicht, grob, Vorsatz) ist ein
+Parameter des Aufrufers; ob etwa die Preisgabe von PIN und TAN auf einer gefälschten Bankseite grob
+fahrlässig ist, ist Beurteilung des Einzelfalls und nicht modelliert. (2) Zeitpunkte sind ganze
+Monate, Geschäftstage ganze Zahlen; „13 Monate nach dem Tag der Belastung“ heißt im Modell „höchstens
+13 Monate später“. (3) Die Wirkung eines Verschuldens, das bei der Verletzung keiner Pflicht nach § 63
+vorliegt, ist `.keines`. (4) Der Selbstbehalt von 50 Euro gilt nur, wenn die nicht autorisierten
+Zahlungsvorgänge auf einem verlorenen, gestohlenen oder missbräuchlich verwendeten Zahlungsinstrument
+beruhen (Parameter `instrumentMissbraucht`).
+
+## Nicht modelliert
+
+* Die Beurteilung der groben Fahrlässigkeit im Einzelfall (Rechtsprechung dazu fehlt im RIS unter den
+  abgefragten Normen) und die Höhe der Schadensteilung nach § 68 Abs 4 und § 1304 ABGB (Ermessen).
+* Die Unabhängigkeit der Elemente der starken Kundenauthentifizierung und ihre Ausnahmen (§ 4 Z 28),
+  Zahlungsauslösedienste (§ 65 Abs 2, § 67 Abs 3, § 66 Abs 2), Kleinbetragszahlungsinstrumente
+  (§ 57, andere Beträge), die Pflichten nach § 63 Abs 1 (Bedingungen) und § 64 im Einzelnen, die
+  Verjährung der Ansprüche (§ 65 Abs 1 Satz 3), weitergehende Ansprüche (§ 67 Abs 4), der Widerruf der
+  Zustimmung (§ 58 Abs 3), die Zustimmung nach der Ausführung (§ 58 Abs 1 Satz 3), fehlerhaft
+  ausgeführte Zahlungen (§§ 79, 80), Ansprüche gegen den Zahlungsempfänger (§ 68 Abs 5 Satz 2).
+* Die Einordnung des Phishings im Strafrecht (siehe Fall 4.11).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.ZaDiG.NichtAutorisiert
+
+open ABGB.Schadenersatz
+
+/-! ## Starke Kundenauthentifizierung und Zustimmung -/
+
+/-- § 4 Z 28: starke Kundenauthentifizierung heißt mindestens zwei Elemente aus Wissen, Besitz und
+    Inhärenz (Unabhängigkeit der Elemente ist nicht modelliert). -/
+def starkeKundenauthentifizierung (wissen besitz inhaerenz : Bool) : Bool :=
+  decide (2 ≤ ([wissen, besitz, inhaerenz].filter id).length)
+
+/-- § 55 Abs 1 Satz 1 und Abs 2: Die Haftungsregeln des § 68 (und weitere Bestimmungen) sind nur
+    abdingbar, wenn der Zahlungsdienstnutzer kein Verbraucher ist (§ 4 Z 20). -/
+def abdingbar (verbraucher : Bool) : Bool := !verbraucher
+
+/-- Nachweise des Zahlungsdienstleisters (§ 66). -/
+structure Nachweis where
+  /-- § 66 Abs 1 Z 1: Der Zahlungsvorgang war authentifiziert. -/
+  authentifiziert : Bool := true
+  /-- § 66 Abs 1 Z 2: ordnungsgemäß aufgezeichnet und verbucht. -/
+  aufgezeichnet : Bool := true
+  /-- § 66 Abs 1 Z 3: nicht durch technischen Fehler oder Störung beeinträchtigt. -/
+  ohneStoerung : Bool := true
+  /-- § 66 Abs 3 Satz 2: unterstützende Beweismittel für Betrug oder grobe Fahrlässigkeit
+      (über die bloße Nutzung des Zahlungsinstruments hinaus). -/
+  unterstuetzendeBeweismittel : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ein nicht autorisierter oder strittiger Zahlungsvorgang, soweit § 68 ihn abfragt. -/
+structure Sachverhalt where
+  /-- § 58 Abs 1 Satz 1: Der Zahler hat der Ausführung zugestimmt. -/
+  zustimmung : Bool := false
+  /-- § 58 Abs 1 Satz 4: Ein gerichtlicher oder verwaltungsbehördlicher Auftrag liegt vor. -/
+  behoerdlicherAuftrag : Bool := false
+  /-- Schaden aus dem Zahlungsvorgang in Cent. -/
+  schadenCent : Nat := 0
+  /-- Grad der Verletzung einer Pflicht nach § 63 durch den Zahler (`.keines`: keine Verletzung;
+      ob grob, ist Parameter, siehe Dateikopf). -/
+  verletzung63 : Verschuldensgrad := .keines
+  /-- § 68 Abs 3, 5, 6: Der Zahler hat in betrügerischer Absicht gehandelt. -/
+  betruegerischeAbsicht : Bool := false
+  /-- § 68 Abs 1: Die Vorgänge beruhen auf einem verlorenen, gestohlenen oder missbräuchlich
+      verwendeten Zahlungsinstrument. -/
+  instrumentMissbraucht : Bool := true
+  /-- § 68 Abs 2 Z 1: Verlust, Diebstahl oder Missbrauch war für den Zahler vor der Zahlung nicht
+      bemerkbar. -/
+  nichtBemerkbar : Bool := false
+  /-- § 68 Abs 2 Z 2: Verursacht durch Angestellte, Agenten, Zweigstelle oder ausgelagerte Stelle
+      des Zahlungsdienstleisters. -/
+  vomZahlungsdienstleisterVerursacht : Bool := false
+  /-- § 68 Abs 5 Satz 1: Der Zahlungsdienstleister des Zahlers verlangte eine starke
+      Kundenauthentifizierung. -/
+  starkeKundenauthentifizierungVerlangt : Bool := true
+  /-- § 68 Abs 6 Satz 1: Der Schaden entstand aus einer Nutzung nach der Anzeige nach § 63 Abs 2. -/
+  nachAnzeige : Bool := false
+  /-- § 68 Abs 6 Satz 2: Der Zahlungsdienstleister hat § 64 Abs 1 Z 2 oder Z 3 nicht erfüllt. -/
+  pdlPflichtNach64Verletzt : Bool := false
+  /-- Die Nachweise des Zahlungsdienstleisters (§ 66). -/
+  nachweis : Nachweis := {}
+  deriving DecidableEq, Repr
+
+/-- § 58 Abs 1 und Abs 2 Satz 3: Der Zahlungsvorgang ist autorisiert, wenn der Zahler zugestimmt hat
+    oder ein gerichtlicher oder verwaltungsbehördlicher Auftrag die Zustimmung ersetzt. -/
+def autorisiert (s : Sachverhalt) : Bool := s.zustimmung || s.behoerdlicherAuftrag
+
+/-- § 66 Abs 1 und 3: Der Zahlungsdienstleister hat Authentifizierung, Aufzeichnung und Störungsfreiheit
+    nachgewiesen; wird dem Zahler Betrug oder mindestens grobe Fahrlässigkeit vorgeworfen, auch
+    unterstützende Beweismittel. -/
+def beweisErbracht (s : Sachverhalt) : Bool :=
+  s.nachweis.authentifiziert && s.nachweis.aufgezeichnet && s.nachweis.ohneStoerung &&
+    (!(s.betruegerischeAbsicht || s.verletzung63.mindestensGrob) || s.nachweis.unterstuetzendeBeweismittel)
+
+/-! ## Erstattung (§ 67) -/
+
+/-- Pflicht des Zahlungsdienstleisters des Zahlers zur Erstattung. -/
+inductive Erstattung where
+  /-- Der Vorgang ist autorisiert: § 67 Abs 1 greift nicht. -/
+  | autorisiert
+  /-- § 67 Abs 1: erstatten bis zum Ende dieses Geschäftstags (Zählung der Geschäftstage). -/
+  | erstattenBis (geschaeftstag : Nat)
+  /-- § 67 Abs 2: berechtigte Gründe stützen einen Betrugsverdacht; keine Erstattung, aber
+      unverzügliche schriftliche Meldung an die FMA. -/
+  | ausgesetztBetrugsverdacht
+  deriving DecidableEq, Repr
+
+/-- § 67 Abs 1 Satz 1 und Abs 2: Wer zum Vorgang nicht zugestimmt hat, bekommt den Betrag bis zum Ende
+    des folgenden Geschäftstags erstattet, gezählt ab dem Geschäftstag, an dem der Zahlungsdienstleister
+    Kenntnis erhielt oder die Anzeige einging; bei berechtigtem Betrugsverdacht entfällt die Pflicht. -/
+def erstattung (autorisiert betrugsverdacht : Bool) (kenntnisGeschaeftstag : Nat) : Erstattung :=
+  if autorisiert then .autorisiert
+  else if betrugsverdacht then .ausgesetztBetrugsverdacht
+  else .erstattenBis (kenntnisGeschaeftstag + 1)
+
+/-- § 67 für einen Sachverhalt: Der Grad des Verschuldens des Zahlers kommt nicht vor. -/
+def erstattungFuer (s : Sachverhalt) (betrugsverdacht : Bool) (kenntnisGeschaeftstag : Nat) :
+    Erstattung :=
+  erstattung (autorisiert s) betrugsverdacht kenntnisGeschaeftstag
+
+/-! ## Haftung des Zahlers (§ 68) -/
+
+/-- Ergebnis der Haftungsprüfung nach § 68, aus der Sicht des Zahlers. -/
+inductive Haftung where
+  /-- Der Zahlungsvorgang ist autorisiert; § 68 ist nicht einschlägig (der Zahler trägt ihn). -/
+  | autorisiert
+  /-- Keine Haftung des Zahlers gegenüber dem Zahlungsdienstleister. -/
+  | keine
+  /-- § 68 Abs 1: Ersatz des Schadens bis zu diesem Betrag (Cent). -/
+  | bis (cent : Nat)
+  /-- § 68 Abs 3: Ersatz des gesamten Schadens (Betrug oder Vorsatz; keine Schadensteilung nach
+      Abs 4, weil dort „weder in betrügerischer Absicht noch durch vorsätzliche“ Verletzung steht). -/
+  | gesamterSchaden
+  /-- § 68 Abs 3 und 4: gesamter Schaden bei grober Fahrlässigkeit; eine Schadensteilung nach den
+      Umständen des Abs 4 (Art der Sicherheitsmerkmale, besondere Umstände) ist möglich (Ermessen,
+      nicht modelliert). -/
+  | mitTeilung
+  /-- § 66 Abs 1 und 3: Der Zahlungsdienstleister hat den nötigen Nachweis nicht erbracht; im Modell
+      kann dem Zahler die Haftung nicht angelastet werden. -/
+  | nachweisFehlt
+  deriving DecidableEq, Repr
+
+/-- Gründe, die die Haftung nach Abs 1 und 3 ausschließen, außer bei betrügerischer Absicht:
+    § 68 Abs 5 Satz 1 (keine starke Kundenauthentifizierung), Abs 6 Satz 1 (nach der Anzeige) und
+    Abs 6 Satz 2 (Pflichtverletzung nach § 64 Abs 1 Z 2 oder Z 3). -/
+def ausschlussAbs56 (s : Sachverhalt) : Bool :=
+  !s.starkeKundenauthentifizierungVerlangt || s.nachAnzeige || s.pdlPflichtNach64Verletzt
+
+/-- § 68 Abs 2: Haftung nach Abs 1 entfällt jedenfalls bei Unbemerkbarkeit (Z 1) oder Verursachung
+    durch den Zahlungsdienstleister (Z 2). -/
+def ausschlussAbs2 (s : Sachverhalt) : Bool :=
+  s.nichtBemerkbar || s.vomZahlungsdienstleisterVerursacht
+
+/-- Haftung des Zahlers nach § 68 ZaDiG 2018 (mit § 58 Abs 1, § 66). Reihenfolge: Autorisierte
+    Vorgänge scheiden aus; die Ausschlüsse nach Abs 5 und 6 gelten außer bei betrügerischer Absicht;
+    dann Beweislast (§ 66); dann Abs 3 (Betrug, Vorsatz: gesamter Schaden; grobe Fahrlässigkeit:
+    gesamter Schaden, Schadensteilung nach Abs 4 möglich); bei leichter Fahrlässigkeit höchstens
+    50 Euro (Abs 1), außer nach Abs 2 oder wenn kein missbrauchtes Zahlungsinstrument vorliegt. -/
+def haftung (s : Sachverhalt) : Haftung :=
+  if autorisiert s then .autorisiert
+  else if ausschlussAbs56 s && !s.betruegerischeAbsicht then .keine
+  else if !beweisErbracht s then .nachweisFehlt
+  else if ausschlussAbs56 s then .gesamterSchaden
+  else if s.betruegerischeAbsicht || s.verletzung63 == .vorsatz then .gesamterSchaden
+  else if s.verletzung63 == .grob then .mitTeilung
+  else if s.verletzung63 == .leicht then
+    (if ausschlussAbs2 s || !s.instrumentMissbraucht then .keine else .bis 5000)
+  else .keine
+
+/-- Obergrenze des Ersatzes in Cent bei Schaden `schaden` (bei `.mitTeilung` ist die Teilung
+    offen; die Obergrenze ist der gesamte Schaden). -/
+def Haftung.obergrenze (schaden : Nat) : Haftung → Nat
+  | .autorisiert => 0
+  | .keine => 0
+  | .bis c => min c schaden
+  | .gesamterSchaden => schaden
+  | .mitTeilung => schaden
+  | .nachweisFehlt => 0
+
+/-! ## Anzeige und Berichtigung (§ 65) -/
+
+/-- § 65 Abs 1 Satz 2 mit § 55 Abs 1 Satz 2 und Abs 2: Frist zur Rüge in Monaten. Für Verbraucher
+    13 Monate (kürzere Abreden sind unwirksam, längere sind nicht modelliert); Nichtverbraucher
+    können eine andere Frist vereinbaren. -/
+def ruegefristMonate (verbraucher : Bool) (vereinbart : Option Nat) : Nat :=
+  if verbraucher then 13 else vereinbart.getD 13
+
+/-- § 65 Abs 1 Satz 2: Hat der Zahlungsdienstleister die Angaben nach dem 3. Hauptstück mitgeteilt
+    oder zugänglich gemacht, ist die Berichtigung versäumt, wenn die Rüge später als die Frist nach
+    der Belastung erfolgt (Monate seit einem Bezugspunkt). Ohne Mitteilung der Angaben gibt es diese
+    Frist nicht. Die Unverzüglichkeit der Rüge (Satz 1) ist nicht modelliert. -/
+def ruegeVersaeumt (angabenMitgeteilt : Bool) (fristMonate belastungMonat ruegeMonat : Nat) : Bool :=
+  angabenMitgeteilt && decide (belastungMonat + fristMonate < ruegeMonat)
+
+/-! ## Beispiele -/
+
+/-- Beispiele: ein starker Zugang (PIN und TAN-App, Wissen und Besitz) ist eine starke
+    Kundenauthentifizierung, ein einziges Element nicht; bei Zustimmung oder behördlichem Auftrag ist
+    der Vorgang autorisiert, sonst nicht. -/
+example :
+    starkeKundenauthentifizierung true true false = true ∧
+    starkeKundenauthentifizierung true false false = false ∧
+    starkeKundenauthentifizierung false true true = true ∧
+    starkeKundenauthentifizierung false false false = false ∧
+    autorisiert { zustimmung := true } = true ∧
+    autorisiert { behoerdlicherAuftrag := true } = true ∧
+    autorisiert {} = false := by
+  decide
+
+/-- Beispiele für jeden Ausgang von `haftung`: autorisiert; keine (leichte Fahrlässigkeit mit
+    Unbemerkbarkeit; ohne Fahrlässigkeit); bis 50 Euro; gesamter Schaden (Vorsatz); mit Teilung (grobe
+    Fahrlässigkeit mit Beweismitteln); Nachweis fehlt (grobe Fahrlässigkeit ohne Beweismittel). -/
+example :
+    haftung { zustimmung := true, schadenCent := 1000 } = .autorisiert ∧
+    haftung { schadenCent := 1000, verletzung63 := .leicht, nichtBemerkbar := true } = .keine ∧
+    haftung { schadenCent := 1000 } = .keine ∧
+    haftung { schadenCent := 100000, verletzung63 := .leicht } = .bis 5000 ∧
+    haftung { schadenCent := 100000, verletzung63 := .vorsatz,
+              nachweis := { unterstuetzendeBeweismittel := true } } = .gesamterSchaden ∧
+    haftung { schadenCent := 100000, verletzung63 := .grob,
+              nachweis := { unterstuetzendeBeweismittel := true } } = .mitTeilung ∧
+    haftung { schadenCent := 100000, verletzung63 := .grob } = .nachweisFehlt := by
+  decide
+
+/-- Beispiele für `erstattung`: autorisiert, Erstattung bis zum folgenden Geschäftstag,
+    Betrugsverdacht. -/
+example :
+    erstattung true false 10 = .autorisiert ∧
+    erstattung false false 10 = .erstattenBis 11 ∧
+    erstattung false true 10 = .ausgesetztBetrugsverdacht := by
+  decide
+
+/-- Beispiele für die Rügefrist: 13 Monate nach der Belastung noch rechtzeitig, im 14. Monat nicht
+    mehr, wenn die Angaben mitgeteilt wurden; ohne Mitteilung nie versäumt; Nichtverbraucher können
+    eine andere Frist vereinbaren. -/
+example :
+    ruegeVersaeumt true 13 0 13 = false ∧
+    ruegeVersaeumt true 13 0 14 = true ∧
+    ruegeVersaeumt false 13 0 40 = false ∧
+    ruegefristMonate true (some 3) = 13 ∧
+    ruegefristMonate false (some 3) = 3 ∧
+    ruegefristMonate false none = 13 := by
+  decide
+
+/-! ## Sätze -/
+
+/-- Befund (§ 67): Die Erstattung hängt nicht vom Verschulden des Zahlers ab. -/
+theorem erstattung_unabhaengig_von_verschulden (s : Sachverhalt) (v w : Verschuldensgrad)
+    (b : Bool) (n : Nat) :
+    erstattungFuer { s with verletzung63 := v } b n = erstattungFuer { s with verletzung63 := w } b n :=
+  rfl
+
+/-- Befund: Wer nicht zugestimmt hat und keinen Betrugsverdacht gegen sich hat, bekommt bis zum Ende
+    des folgenden Geschäftstags den Betrag erstattet. -/
+theorem erstattung_folgender_geschaeftstag (s : Sachverhalt) (h : autorisiert s = false) (n : Nat) :
+    erstattungFuer s false n = .erstattenBis (n + 1) := by
+  simp [erstattungFuer, erstattung, h]
+
+/-- Befund (§ 68 Abs 5 Satz 1): Verlangt der Zahlungsdienstleister keine starke
+    Kundenauthentifizierung, haftet der Zahler nicht, auch nicht bei Vorsatz oder grober
+    Fahrlässigkeit, außer er handelte in betrügerischer Absicht. -/
+theorem ohne_ska_keine_haftung (s : Sachverhalt) (ha : autorisiert s = false)
+    (hs : s.starkeKundenauthentifizierungVerlangt = false) (hb : s.betruegerischeAbsicht = false) :
+    haftung s = .keine := by
+  simp [haftung, ausschlussAbs56, ha, hs, hb]
+
+/-- Befund (§ 68 Abs 6 Satz 1): Für Schäden aus einer Nutzung nach der Anzeige haftet der Zahler
+    nicht, außer er handelte in betrügerischer Absicht. -/
+theorem nach_anzeige_keine_haftung (s : Sachverhalt) (ha : autorisiert s = false)
+    (hs : s.nachAnzeige = true) (hb : s.betruegerischeAbsicht = false) :
+    haftung s = .keine := by
+  simp [haftung, ausschlussAbs56, ha, hs, hb]
+
+/-- Befund (§ 68 Abs 6 Satz 2): Erfüllt der Zahlungsdienstleister seine Pflichten nach § 64 Abs 1
+    Z 2 oder 3 nicht (etwa die Sperre nach der Anzeige), haftet der Zahler nicht, außer er handelte
+    in betrügerischer Absicht. -/
+theorem pdl_pflichtverletzung_keine_haftung (s : Sachverhalt) (ha : autorisiert s = false)
+    (hs : s.pdlPflichtNach64Verletzt = true) (hb : s.betruegerischeAbsicht = false) :
+    haftung s = .keine := by
+  simp [haftung, ausschlussAbs56, ha, hs, hb]
+
+/-- Befund (§ 66 Abs 3 mit § 68 Abs 3): Ohne unterstützende Beweismittel des
+    Zahlungsdienstleisters kann dem Zahler, wenn kein Ausschluss nach Abs 5 oder 6 vorliegt,
+    grobe Fahrlässigkeit, Vorsatz oder Betrug nicht angelastet werden: Ergebnis ist `.nachweisFehlt`. -/
+theorem ohne_unterstuetzende_beweismittel_keine_schwere_haftung (s : Sachverhalt)
+    (ha : autorisiert s = false) (hx : ausschlussAbs56 s = false)
+    (hg : s.betruegerischeAbsicht = true ∨ s.verletzung63.mindestensGrob = true)
+    (hu : s.nachweis.unterstuetzendeBeweismittel = false) :
+    haftung s = .nachweisFehlt := by
+  have hb : beweisErbracht s = false := by
+    simp [beweisErbracht, hu]
+    rcases hg with h | h <;> simp [h]
+  simp [haftung, ha, hx, hb]
+
+/-- Befund (§ 68 Abs 1): Ohne betrügerische Absicht, bei höchstens leichter Fahrlässigkeit ist die
+    Haftung höchstens 50 Euro (5000 Cent). -/
+theorem leicht_hoechstens_50_euro (s : Sachverhalt) (hv : s.verletzung63 = .leicht ∨ s.verletzung63 = .keines)
+    (hb : s.betruegerischeAbsicht = false) :
+    (haftung s).obergrenze s.schadenCent ≤ 5000 := by
+  by_cases ha : autorisiert s = true
+  · simp [haftung, ha, Haftung.obergrenze]
+  by_cases hx : ausschlussAbs56 s = true
+  · simp [haftung, ha, hx, hb, Haftung.obergrenze]
+  by_cases hw : beweisErbracht s = true
+  · rcases hv with h | h <;>
+    · by_cases hm : (ausschlussAbs2 s = true ∨ s.instrumentMissbraucht = false) <;>
+      simp [haftung, ha, hx, hb, hw, h, hm, Haftung.obergrenze, Nat.min_le_left]
+  · simp [haftung, ha, hx, hb, hw, Haftung.obergrenze]
+
+/-- Befund: Der Zahler haftet nie auf mehr als den Schaden. -/
+theorem haftung_nie_ueber_schaden (s : Sachverhalt) :
+    (haftung s).obergrenze s.schadenCent ≤ s.schadenCent := by
+  unfold haftung
+  repeat' split
+  all_goals simp [Haftung.obergrenze]
+  all_goals omega
+
+/-- Befund (§ 55 Abs 1 und 2): Für Verbraucher ist nichts abdingbar. -/
+theorem verbraucher_nicht_abdingbar : abdingbar true = false := rfl
+
+/-- Befund (§ 65 Abs 1 Satz 2, § 55 Abs 2): Für Verbraucher beträgt die Rügefrist 13 Monate, was
+    immer vereinbart wird. -/
+theorem verbraucher_ruegefrist_13_monate (v : Option Nat) : ruegefristMonate true v = 13 := rfl
+
+end AustrianLawLean.ZaDiG.NichtAutorisiert

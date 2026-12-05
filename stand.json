@@ -1295,6 +1295,7 @@
       "dokumentnummer": "NOR12029690",
       "dateien": [
         "AustrianLawLean/Faelle/Geruest.lean",
+        "AustrianLawLean/Faelle/Phishing.lean",
         "AustrianLawLean/StGB/Delikte.lean"
       ]
     },
@@ -1306,6 +1307,7 @@
       "dokumentnummer": "NOR40239799",
       "dateien": [
         "AustrianLawLean/Faelle/Geruest.lean",
+        "AustrianLawLean/Faelle/Phishing.lean",
         "AustrianLawLean/StGB/Delikte.lean"
       ]
     },
@@ -16771,6 +16773,112 @@
         "AustrianLawLean/Faelle/Konzertueberfall.lean"
       ],
       "notiz": "nur Abs 13 Satz 2 zitiert (Übergangsrecht zu § 6a)"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40201147",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Z 20 und Z 28 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40201198",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ]
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40201201",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 Satz 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40201206",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ]
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40201207",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 Z 2 und 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40201208",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40201209",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40201210",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 2 zitiert"
+    },
+    {
+      "kurz": "ZaDiG 2018",
+      "gesetzesnummer": "20010182",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40201211",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean",
+        "AustrianLawLean/Faelle/Phishing.lean"
+      ],
+      "notiz": "Abs 1 bis 6"
     }
   ],
   "judikatur": [
@@ -19642,6 +19750,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VOG/Antrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG 2018 §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG 2018 §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZaDiG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
       ]
     }
   ],
