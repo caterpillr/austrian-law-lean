@@ -64,8 +64,8 @@ wurde keine eigene Abfrage gemacht und keine Rechtsprechung zitiert.
 * **Schule: erst Untersuchung, dann Verständigung (`schule_meldet_nur_bei_luecke`):** Der Leiter
   einer Schule führt den Schüler bei Verdacht auf Suchtgiftmissbrauch zuerst einer schulärztlichen
   Untersuchung zu; die Bezirksverwaltungsbehörde wird nur verständigt, wenn die notwendige Maßnahme
-  nicht sichergestellt ist oder die Untersuchung verweigert wird. Der Wortlaut ordnet an dieser
-  Stelle keine Strafanzeige an; auch das Modell sagt nichts dazu.
+  nicht sichergestellt ist oder die Untersuchung verweigert wird. Der Wortlaut dieser
+  Stelle (§ 13 Abs 1 Satz 3) nennt keine Strafanzeige; ob eine daneben zulässig bleibt, sagt das Modell nicht.
 * **Auch Eltern sind in der Pflicht (`minderjaehrig_eltern_sorgen`):** Bei Minderjährigen sorgen die
   Erziehungsberechtigten dafür, dass sich das Kind der Maßnahme unterzieht (§ 11 Abs 1 Satz 2).
 * **Die Pflicht nach § 11 Abs 1 hat vier Bedingungen (`pflicht_braucht_alle_bedingungen`):** Sie

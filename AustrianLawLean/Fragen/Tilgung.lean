@@ -33,7 +33,7 @@ open TilgG.Tilgungsfrist in
     werden beide nur gemeinsam getilgt (§ 4 Abs 1 TilgG). Die Geldstrafe mit höchstens einem Monat
     Ersatzfreiheitsstrafe verlängert die Frist nicht (§ 4 Abs 3), sie endet im Monat 101, im Juni 2026. -/
 theorem frage_zweite_verurteilung :
-    getilgt 62 [{ rechtskraft := 0, freiheitTage := 120 },
+    getilgt 61 [{ rechtskraft := 0, freiheitTage := 120 },
                 { rechtskraft := 40, tagessaetze := 60, ersatzTage := 30, vollzug := .beendetIm 41 }]
       { rechtskraft := 0, freiheitTage := 120 } = false ∧
     tilgungsende [{ rechtskraft := 0, freiheitTage := 120 },
@@ -62,19 +62,21 @@ open TilgG.Auskunft TilgG.Tilgungsfrist in
     ist aber nicht getilgt, die Waffenbehörde erfährt sie (§ 6 Abs 1 Z 3). -/
 theorem frage_bescheinigung_beschraenkt :
     bescheinigung 45 .normal true false
-      [⟨{ rechtskraft := 40, tagessaetze := 60, ersatzTage := 50 }, false⟩] = .keineVerurteilung ∧
-    inAuskunft 45 [{ rechtskraft := 40, tagessaetze := 60, ersatzTage := 50 }]
-      { rechtskraft := 40, tagessaetze := 60, ersatzTage := 50 } .waffenZ3 = true := by
+      [⟨{ rechtskraft := 40, tagessaetze := 100, ersatzTage := 50 }, false⟩] = .keineVerurteilung ∧
+    inAuskunft 45 [{ rechtskraft := 40, tagessaetze := 100, ersatzTage := 50 }]
+      { rechtskraft := 40, tagessaetze := 100, ersatzTage := 50 } .waffenZ3 = true := by
   decide
 
 open TilgG.Auskunft in
 /-- **Frage:** Ich bin vor vier Jahren zu 120 Tagen bedingter Freiheitsstrafe verurteilt worden. Muss ich
     das im Gespräch mit einem privaten Arbeitgeber angeben, wenn er danach fragt? Und im
     Verfahren der Waffenbehörde?
-    **Antwort:** Nein, gegenüber einem privaten Arbeitgeber nicht (§ 6 Abs 5 TilgG; eine Auskunft bekäme er
+    **Antwort:** Nein, die Verurteilung ist nach drei Jahren (§ 6 Abs 3) beschränkt auskunftspflichtig;
+    gegenüber einem privaten Arbeitgeber muss ich sie nicht angeben (§ 6 Abs 5 TilgG; eine Auskunft bekäme er
     aus dem Strafregister ohnehin nicht, § 6 Abs 4); ja im Verfahren der Waffenbehörde nach § 6 Abs 1
     Z 3, dort müsste ich es angeben. -/
 theorem frage_angabepflicht :
+    beschraenkungsbeginn { rechtskraft := 0, freiheitTage := 120, bedingtAb := some 0 } = .ab 36 ∧
     Empfaenger.mussAngeben .sonstige = some false ∧ Empfaenger.mussAngeben .waffenZ3 = some true := by
   decide
 

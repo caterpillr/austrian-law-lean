@@ -127,6 +127,9 @@ das nicht.
 
 * „Vorschriftswidrig“ ist ein Parameter; die Verbotsnormen (§ 6 ff, Suchtgiftverordnung, Arzneimittel
   nach § 30 Abs 3) fehlen. Es gibt keine Aussage, was erlaubt ist, nur `nichtVorschriftswidrig`.
+* Der Ausschluss vom Gastgewerbe nach § 13 Abs 1 Satz 2 GewO bei Verurteilungen nach §§ 28 bis 31a SMG
+  (siehe `GewO/Gewerbe.lean`) und die Gewerbsmäßigkeit bei Handlungen außerhalb von § 27 Abs 1 Z 1, 2
+  und Abs 2a (Abs 3 nennt nur diese).
 * Der Anbau (§ 27 Abs 1 Z 2 und 3, § 28 Abs 1 Satz 2), psychotrope Stoffe (§§ 30, 31, 31a SMG mit
   der Grenzmenge nach § 31b), Vorläuferstoffe und Neue psychoaktive Substanzen (NPSG).
 * Die Grenzmengenwerte im Anhang, die Berechnung der Reinsubstanz aus Rohgewicht und Reinheit,
@@ -162,6 +165,11 @@ def Handlung.nachAbs28a : Handlung → Bool
 /-- § 28 Abs 1 SMG nennt: erwerben, besitzen, befördern (mit Vorsatz des Inverkehrsetzens). -/
 def Handlung.nachAbs28 : Handlung → Bool
   | .erwerben | .besitzen | .befoerdern => true
+  | _ => false
+
+/-- § 27 Abs 2a SMG nennt nur: anbieten, überlassen, verschaffen („einem anderen gegen Entgelt“). -/
+def Handlung.nachAbs2a : Handlung → Bool
+  | .anbieten | .ueberlassen | .verschaffen => true
   | _ => false
 
 /-- Jede Handlung des § 27 Abs 1 Z 1 steht in genau einer der Listen der §§ 28 und 28a. -/
@@ -205,8 +213,8 @@ structure Tat where
   mitgliedVerbindung : Bool := false
   /-- § 28a Abs 5: in einer solchen Verbindung führend tätig. -/
   fuehrendInVerbindung : Bool := false
-  /-- § 27 Abs 2a: öffentlich (oder Ärgernis erregend), gegen Entgelt anbieten, überlassen,
-      verschaffen. -/
+  /-- § 27 Abs 2a: öffentlich (oder Ärgernis erregend) und gegen Entgelt; wirkt nur bei den
+      Handlungen anbieten, überlassen, verschaffen (`Tat.abs2a`). -/
   oeffentlichGegenEntgelt : Bool := false
   /-- § 27 Abs 5: an Suchtmittel gewöhnt und vorwiegend zur Beschaffung für den eigenen Gebrauch. -/
   gewoehntBeschaffung : Bool := false
@@ -215,6 +223,10 @@ structure Tat where
   /-- Alter des Täters in Jahren (für § 27 Abs 4 Z 1). -/
   alterTaeter : Nat := 30
   deriving DecidableEq, Repr
+
+/-- § 27 Abs 2a: öffentlich und gegen Entgelt, und zwar anbieten, überlassen oder verschaffen. Beim
+    Besitzen, Erwerben usw. ändert die Öffentlichkeit die Drohung nicht. -/
+def Tat.abs2a (t : Tat) : Bool := t.oeffentlichGegenEntgelt && t.handlung.nachAbs2a
 
 /-- § 27 Abs 4 Z 1: Gebrauch einem Minderjährigen ermöglicht, Täter volljährig und mehr als zwei
     Jahre älter (in ganzen Lebensjahren gerechnet). -/
@@ -229,7 +241,7 @@ def drohung27 (t : Tat) : Strafdrohung :=
   else if t.gewerbsmaessig || t.kriminelleVereinigung then            -- Abs 3, Abs 4 Z 2
     (if t.gewoehntBeschaffung then .freiheitsstrafeMonate 0 12        -- Abs 5: ein Jahr
      else .freiheitsstrafeMonate 0 36)                                -- drei Jahre
-  else if t.oeffentlichGegenEntgelt then .freiheitsstrafeMonate 0 24  -- Abs 2a: zwei Jahre
+  else if t.abs2a then .freiheitsstrafeMonate 0 24              -- Abs 2a: zwei Jahre
   else if t.persoenlicherGebrauch then .freiheitsstrafeMonate 0 6     -- Abs 2: sechs Monate
   else .freiheitsstrafeMonate 0 12                                    -- Abs 1: ein Jahr
 
@@ -335,7 +347,7 @@ theorem ueber_grenzmenge_weitergabe_ist_28a (t : Tat) (hv : t.vorschriftswidrig 
 theorem persoenlicher_gebrauch_hoechstens_sechs_monate (t : Tat)
     (hv : t.vorschriftswidrig = true) (hm : t.menge.uebersteigt = false)
     (hp : t.persoenlicherGebrauch = true) (hg : t.gewerbsmaessig = false)
-    (hk : t.kriminelleVereinigung = false) (he : t.oeffentlichGegenEntgelt = false)
+    (hk : t.kriminelleVereinigung = false) (he : t.abs2a = false)
     (hn : t.ermoeglichtMinderjaehrigem = none) :
     ergebnis t = .strafbar .s27 (.freiheitsstrafeMonate 0 6) := by
   unfold ergebnis drohung27 Tat.abs4Z1
@@ -346,10 +358,11 @@ theorem gewoehnung_mildert_27 (t : Tat) :
     hoechstMonate (drohung27 { t with gewoehntBeschaffung := true }) ≤
       hoechstMonate (drohung27 { t with gewoehntBeschaffung := false }) := by
   have e : ∀ b, ({ t with gewoehntBeschaffung := b } : Tat).abs4Z1 = t.abs4Z1 := fun _ => rfl
+  have e2 : ∀ b, ({ t with gewoehntBeschaffung := b } : Tat).abs2a = t.abs2a := fun _ => rfl
   unfold drohung27
-  simp only [e]
+  simp only [e, e2]
   cases t.abs4Z1 <;> cases t.gewerbsmaessig <;> cases t.kriminelleVereinigung <;>
-    cases t.oeffentlichGegenEntgelt <;> cases t.persoenlicherGebrauch <;>
+    cases t.abs2a <;> cases t.persoenlicherGebrauch <;>
     simp [hoechstMonate]
 
 /-- Ebenso nach § 28a Abs 3 (Verweis auf § 27 Abs 5). -/
@@ -417,6 +430,8 @@ theorem beispiele_absaetze :
       = .strafbar .s27 (.freiheitsstrafeMonate 0 12) ∧
     ergebnis { handlung := .anbieten, menge := kleineMenge, oeffentlichGegenEntgelt := true }
       = .strafbar .s27 (.freiheitsstrafeMonate 0 24) ∧
+    ergebnis { handlung := .besitzen, menge := kleineMenge, oeffentlichGegenEntgelt := true }
+      = .strafbar .s27 (.freiheitsstrafeMonate 0 12) ∧
     ergebnis { handlung := .ueberlassen, menge := kleineMenge, alterTaeter := 21,
                ermoeglichtMinderjaehrigem := some 16 }
       = .strafbar .s27 (.freiheitsstrafeMonate 0 36) ∧

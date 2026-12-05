@@ -98,6 +98,8 @@ Abgefragt: `ris.py judikatur "GewO 1994 §1" --gericht Vwgh` (165 Treffer, die e
 
 ## Nicht modelliert
 
+* § 13 Abs 1 Satz 2 (Gastgewerbe: Verurteilung nach §§ 28 bis 31a SMG) und die Gleichstellung ausländischer
+  Verurteilungen im Auslandssatz des § 13 Abs 1.
 * Die Einordnung einer konkreten Tätigkeit unter eine Ziffer des § 94 oder unter ein freies Gewerbe
   (Parameter `angefuehrt`), die Teilgewerbe des § 31 (nur als Wert), die Ausnahmen des § 2 im Einzelnen
   (Abs 2 bis 11) und die weiteren Ausnahmen der §§ 3 und 4; die Aufzählung der Ausnahmen in

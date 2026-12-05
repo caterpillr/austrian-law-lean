@@ -67,7 +67,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "TNRSG §12"` und `"TNRSG §12 Abs1 Z4"` beim Vwgh. Im Wortlaut der
+Abgefragt: `ris.py judikatur "TNRSG §12"` und `"TNRSG §12 Abs1 Z4"` beim Vwgh; zu `"TNRSG §12 Abs4"`
+(Verkehrsmittel mit Minderjährigem) und `"TNRSG §12 Abs6"` gibt es beim Vwgh keine Treffer (Review vom
+5. Dezember 2026). Im Wortlaut der
 Rechtssätze:
 * **VwGH Ra 2024/11/0021, 28. Jänner 2025** (ECLI:AT:VWGH:2025:RA2024110021.L01, Stammrechtssatz wie
   Ra 2023/11/0122): Das Rauchverbot nach § 12 Abs 1 Z 4 TNRSG „herrscht in den betreffenden

@@ -165,7 +165,7 @@ def deliktVon (t : Suchtgift.Tat) : Option Delikt :=
   | .strafbar .s28 _ => some .s28Oder28a
   | .strafbar .s28a _ => some .s28Oder28a
   | .strafbar .s27 _ =>
-      if t.abs4Z1 || t.gewerbsmaessig || t.kriminelleVereinigung || t.oeffentlichGegenEntgelt
+      if t.abs4Z1 || t.gewerbsmaessig || t.kriminelleVereinigung || t.abs2a
       then some .andere27 else some .s27Abs1Oder2
 
 /-- Sachverhalt für § 35 SMG. Wertungen sind Parameter. -/
@@ -398,7 +398,7 @@ theorem eigengebrauch_unter_fuenf_jahren (t : Suchtgift.Tat)
       revert h
       unfold Suchtgift.drohung27
       cases t.abs4Z1 <;> cases t.gewerbsmaessig <;> cases t.kriminelleVereinigung <;>
-        cases t.oeffentlichGegenEntgelt <;> cases t.persoenlicherGebrauch <;>
+        cases t.abs2a <;> cases t.persoenlicherGebrauch <;>
         cases t.gewoehntBeschaffung <;>
         simp [Suchtgift.hoechstMonate, StPO.Diversion.hoechstmassUeber]
 
@@ -407,7 +407,7 @@ theorem eigengebrauch_unter_fuenf_jahren (t : Suchtgift.Tat)
 theorem eigengebrauch_ist_abs1_fall (t : Suchtgift.Tat)
     (hv : t.vorschriftswidrig = true) (hm : t.menge.uebersteigt = false)
     (hg : t.gewerbsmaessig = false) (hk : t.kriminelleVereinigung = false)
-    (he : t.oeffentlichGegenEntgelt = false) (hn : t.ermoeglichtMinderjaehrigem = none) :
+    (he : t.abs2a = false) (hn : t.ermoeglichtMinderjaehrigem = none) :
     deliktVon t = some .s27Abs1Oder2 := by
   have h27 := Suchtgift.unter_grenzmenge_nur_27 t hv hm
   obtain ⟨d, hd⟩ := h27

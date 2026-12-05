@@ -67,17 +67,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "TilgG §3"` und `"TilgG 1972 §3"`, `"TilgG 1972 §4"` bei `Justiz`
-sowie `"Tilgungsgesetz §4"` bei `Vwgh`. Beim OGH gibt es zu §§ 3 und 4 TilgG 1972 keine
-Rechtssätze; die gefundenen (RS0075942, RS0075944, RS0075946 u. a.) betreffen das Tilgungsgesetz 1951
-und werden hier nicht verwendet. Beim VwGH keine Treffer zu § 4 unter dieser Schreibweise. Zu § 1
-(Folgen der Tilgung) siehe `TilgG/Anschluss.lean`.
+sowie `"TilgG 1972 §4"` bei `Vwgh` (11 Treffer, Staatsbürgerschaft und Fremdenrecht; im Review vom
+5. Dezember 2026 nachgetragen). Beim OGH gibt es zu §§ 3 und 4 TilgG 1972 keine Rechtssätze; die
+gefundenen (RS0075942, RS0075944, RS0075946 u. a.) betreffen das Tilgungsgesetz 1951 und werden hier
+nicht verwendet. Beim VwGH steht im Wortlaut des Rechtssatzes (VwGH 19. 2. 2004, 2000/20/0396,
+ECLI:AT:VWGH:2004:2000200396.X03, Waffenpass, mehrere Verurteilungen): „die gemeinsame Tilgung all
+dieser Verurteilungen zufolge § 4 Abs. 2 Tilgungsgesetz jedenfalls nicht vor dem Ablauf jener
+Einzelfrist eintritt, die am spätesten enden würde“; maßgeblich sei der Ablauf der Tilgungsfrist der
+jüngsten Verurteilung, die „mit dem Vollzug dieser Verurteilung […] begann“. Das stützt
+`fristLange_ueber_einzel` und die Annahme 4 (Anwendung auf einen Einzelfall; keine Aussage zum
+Beginn, wenn eine frühere Verurteilung später vollzogen ist). Zu § 1 (Folgen der Tilgung) siehe
+`TilgG/Anschluss.lean`.
 
 ## Befunde
 
 * **Gemeinsame Tilgung (`zweite_verurteilung_verschiebt_tilgung`):** Eine zweite Verurteilung, die
-  rechtskräftig wird, bevor die erste getilgt ist, verschiebt die Tilgung beider: Im Beispiel (Anton,
-  Fall 6.11) wäre die erste Verurteilung allein nach 60 Monaten getilgt, durch die zweite erst nach 125
-  Monaten, gerechnet ab der Rechtskraft der ersten.
+  rechtskräftig wird, bevor die erste getilgt ist, verschiebt die Tilgung beider: Im Beispiel (nach dem
+  Muster von Anton, Fall 6.11, aber mit 50 statt 30 Tagen Ersatzfreiheitsstrafe, also nicht
+  geringfügig) wäre die erste Verurteilung allein nach 60 Monaten getilgt, durch die zweite erst nach
+  125 Monaten, gerechnet ab der Rechtskraft der ersten.
 * **Mindestens so viele Jahre mehr (`fristLange_ueber_einzel`):** Bei mindestens zwei nicht
   geringfügigen Verurteilungen übersteigt die gemeinsame Frist die späteste Einzelfrist stets um
   mindestens so viele Jahre, wie Verurteilungen vorliegen (§ 4 Abs 2).
@@ -87,7 +95,9 @@ und werden hier nicht verwendet. Beim VwGH keine Treffer zu § 4 unter dieser Sc
 * **Untilgbares blockiert die Gruppe (`untilgbar_blockiert_gruppe`):** Eine lebenslange Freiheitsstrafe
   schließt die Tilgung aller anderen Verurteilungen aus (§ 5 Abs 1). Dasselbe gilt im Modell für eine
   untilgbare Verurteilung nach § 5 Abs 2, weil alle Verurteilungen „nur gemeinsam“ getilgt werden
-  (Anwendung von § 4 Abs 1, kein Wortlaut des § 5 Abs 2).
+  (Anwendung von § 4 Abs 1, kein Wortlaut des § 5 Abs 2; offene Frage, siehe Issue-Kandidat im Review).
+  Das gilt auch, wenn die untilgbare Verurteilung zugleich unbedingt und nach § 4a verlängert ist
+  (dann ist sie nicht „eigenständig“ im Sinn von § 4a Abs 4a).
 * **Zeit tilgt nur vorwärts (`getilgt_monoton`):** Was getilgt ist, bleibt es.
 * **Unbescholten erst, wenn alles getilgt ist (`ungetilgte_verhindert_unbescholtenheit`):** § 1 Abs 4.
 
@@ -98,7 +108,10 @@ ein Monat hat 30 Tage (§ 3 Abs 3), ein Jahr 360 Tage. (3) Die Liste der gleichz
 (`vs`) enthält alle Verurteilungen, die noch nicht getilgt waren, als die letzte rechtskräftig wurde;
 `vorherUngetilgt` hilft beim Aufstellen. (4) Der gemeinsame Beginn ist der späteste Beginn der
 Einzelverurteilungen (Auslegung von § 2 Abs 1 „alle … Strafen“, kein Wortlaut für mehrere
-Verurteilungen).
+Verurteilungen; vgl. VwGH 2000/20/0396 oben). (5) Die „Summe der … verhängten Strafen“ (§ 4 Abs 2)
+zählt je Verurteilung die Freiheitsstrafe samt Ersatzfreiheitsstrafe nur, wenn beide nebeneinander
+verhängt wurden (§ 3 Abs 2); die Ersatzfreiheitsstrafe einer allein verhängten Geldstrafe zählt in der
+Summe nicht (Lesart, keine Rechtsprechung gefunden).
 
 ## Nicht modelliert
 
@@ -111,6 +124,9 @@ Verurteilungen).
   Verlängerungsantrags nach § 4a Abs 3 und § 5 Abs 2 (Gericht entscheidet; im Modell ein Parameter).
 * Ob eine Verurteilung im Einzelnen Vollzug braucht oder wann „als vollzogen gelten“ (§ 2 Abs 1):
   `Vollzug` ist ein Parameter. Löschung durch das Strafregisteramt (§ 1 Abs 1 und Strafregistergesetz).
+* Diversion (`StPO/Diversion.lean`, § 35 SMG in `SMG/Ruecktritt.lean`) und die Verbandsgeldbuße
+  (`VbVG/`) sind keine Verurteilung einer Person im Sinn dieses Gesetzes (kein Schuldspruch); sie
+  erzeugen im Modell keine `Verurteilung` und damit keine Tilgungsfrist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -240,8 +256,10 @@ def einzelEnde (v : Verurteilung) : Ende :=
     | some b => .am (b + einzelfristMonate v)
 
 /-- § 4 Abs 4 und 4a: Diese Verurteilung wird unabhängig von anderen getilgt (Unterbringung, wirksame
-    Verlängerung nach § 4a). -/
-def eigenstaendig (v : Verurteilung) : Bool := v.unterbringung || verlaengerungAktiv v
+    Verlängerung nach § 4a). Eine untilgbare Verurteilung (§ 5) ist nie eigenständig: Sie blockiert die
+    Gruppe (§ 5 Abs 1 ausdrücklich, Abs 2 als Anwendung von § 4 Abs 1), auch wenn sie zugleich
+    unbedingt verhängt und nach § 4a verlängert wäre. -/
+def eigenstaendig (v : Verurteilung) : Bool := (v.unterbringung || verlaengerungAktiv v) && !untilgbar v
 
 /-- § 4 Abs 3: höchstens ein Monat (30 Tage) Freiheits- oder Ersatzfreiheitsstrafe oder deren Summe. -/
 def geringfuegig (v : Verurteilung) : Bool := decide (freiheitUndErsatz v ≤ 30)
@@ -361,14 +379,15 @@ example :
     einzelEnde { rechtskraft := 0, lebenslang := true } = .nie := by
   decide
 
-/-- Beispiel zu § 4: Erste Verurteilung (acht Monate bedingt, Monat 0), zweite (Geldstrafe mit 50 Tagen
-    Ersatz, Monat 40, vollzogen im Monat 41). Allein wäre die erste im Monat 60 getilgt. Weil die
+/-- Beispiel zu § 4: Erste Verurteilung (acht Monate bedingt, Monat 0), zweite (Geldstrafe mit 100
+    Tagessätzen und 50 Tagen Ersatz, Monat 40, vollzogen im Monat 41; ein Tag Ersatzfreiheitsstrafe
+    entspricht zwei Tagessätzen, § 19 Abs 3 StGB). Allein wäre die erste im Monat 60 getilgt. Weil die
     zweite vor Monat 60 rechtskräftig wird, tilgen beide gemeinsam: Summe 240 Tage, also fünf Jahre,
     aber die späteste Einzelfrist (Monat 101) um zwei Jahre überschritten (84 Monate) ab dem
     gemeinsamen Beginn 41, also Monat 125. -/
 def v1 : Verurteilung := { rechtskraft := 0, freiheitTage := 240 }
 /-- Zweite Verurteilung des Beispiels. -/
-def v2 : Verurteilung := { rechtskraft := 40, tagessaetze := 60, ersatzTage := 50,
+def v2 : Verurteilung := { rechtskraft := 40, tagessaetze := 100, ersatzTage := 50,
                            vollzug := .beendetIm 41 }
 
 /-- Befund: Die zweite Verurteilung verschiebt die Tilgung der ersten von Monat 60 auf Monat 125 und
@@ -390,8 +409,16 @@ example :
   decide
 
 /-- Untilgbare Verurteilungen und eigenständige: Die lebenslange Strafe blockiert die gemeinsame
-    Gruppe; die Unterbringung (§ 4 Abs 4) läuft für sich. -/
+    Gruppe, auch wenn sie zugleich eine verlängerte Verurteilung nach § 4a ist (§ 201 Abs 3 StGB, lebenslang,
+    unbedingt) oder eine unbedingte Strafe von mehr als fünf Jahren im 10. Abschnitt (§ 5 Abs 2); die
+    Unterbringung (§ 4 Abs 4) läuft für sich. -/
 example :
+    tilgungsende [v1, { rechtskraft := 5, lebenslang := true, unbedingt := true,
+                        gruppe := .sexualliste }] v1 = .nie ∧
+    tilgungsende [v1, { rechtskraft := 5, freiheitTage := 2160, unbedingt := true,
+                        gruppe := .sexualliste }] v1 = .nie ∧
+    tilgungsende [v1, { rechtskraft := 5, freiheitTage := 2160, unbedingt := true,
+                        gruppe := .sexualliste, tilgbarkeitAusgesprochen := true }] v1 = .am 60 ∧
     tilgungsende [v1, { rechtskraft := 5, lebenslang := true }] v1 = .nie ∧
     tilgungsende [v1, { rechtskraft := 5, unterbringung := true }] v1 = .am 60 ∧
     tilgungsende [v1, { rechtskraft := 5, unterbringung := true }]
@@ -447,9 +474,10 @@ theorem fristLange_ueber_einzel (a b : Verurteilung) (rest : List Verurteilung) 
 /-- § 5 Abs 1 und § 4 Abs 1: Eine untilgbare Verurteilung in der gemeinsamen Gruppe schließt die
     Tilgung aller anderen gemeinsam getilgten Verurteilungen aus. -/
 theorem untilgbar_blockiert_gruppe (vs : List Verurteilung) (u v : Verurteilung)
-    (hu : u ∈ vs) (hun : untilgbar u = true) (hue : eigenstaendig u = false)
+    (hu : u ∈ vs) (hun : untilgbar u = true)
     (hve : eigenstaendig v = false) : tilgungsende vs v = .nie := by
   unfold tilgungsende gemeinsamesEnde
+  have hue : eigenstaendig u = false := by simp [eigenstaendig, hun]
   have hmem : u ∈ vs.filter (fun w => !eigenstaendig w) := by
     simp [List.mem_filter, hu, hue]
   have hany : (vs.filter (fun w => !eigenstaendig w)).any untilgbar = true := by

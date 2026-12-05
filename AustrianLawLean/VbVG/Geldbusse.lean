@@ -85,8 +85,9 @@ Abgefragt: `ris.py judikatur "VbVG §4"` und `"VbVG §6"` (Justiz, 4. Dezember 2
 * **Teilnachsicht lässt nie alles nach (`teilnachsicht_nie_ganz`):** Nach § 7 bleiben immer mindestens
   ein Sechstel der Buße zu zahlen und mindestens ein Drittel wird nachgesehen.
 * **Ab 71 Tagessätzen nur Teilnachsicht (`ueber_70_nie_ganz_nachgesehen`):** Eine gänzlich bedingte
-  Nachsicht gibt es nur bis 70 Tagessätze (§ 6 Abs 1), was nach § 4 Abs 3 einer Strafdrohung bis zu
-  zwei Jahren entspricht, wenn die höchste Zahl ausgeschöpft wird.
+  Nachsicht gibt es nur bis 70 Tagessätze (§ 6 Abs 1). Mehr als 70 Tagessätze sind nach § 4 Abs 3 erst
+  bei einer Strafdrohung von mehr als zwei Jahren Höchstmaß zulässig (`hoechstzahl_bis_zwei_jahre`);
+  bei geringerer Drohung ist eine gänzliche Nachsicht also immer möglich, auch bei voller Ausschöpfung.
 
 **Annahmen:** (1) Beträge in Cent, Brüche ganzzahlig: Die Spanne des Tagessatzes ist
 `2 * Jahresertrag / 1080` bis `4 * Jahresertrag / 1080` (ein Drittel unter und über `Jahresertrag / 360`),
@@ -97,8 +98,8 @@ Höchstmaß der Strafdrohung ab; Mindeststrafen bleiben unberücksichtigt.
 
 ## Nicht modelliert
 
-* Wie der „Jahresertrag“ zu ermitteln ist (Parameter in Cent) und die „sonstige wirtschaftliche
-  Leistungsfähigkeit“; ob ein Verband gemeinnützig oder „nicht auf Gewinn gerichtet“ ist (Parameter).
+* Wie der „Jahresertrag“ zu ermitteln ist (Parameter in Cent) und die sonstige wirtschaftliche
+  Leistungsfähigkeit des Verbandes; ob ein Verband gemeinnützig oder „nicht auf Gewinn gerichtet“ ist (Parameter).
 * Die Abwägung nach § 5 (Ermessen): das Modell bestimmt nur die Richtung, wenn nur eine Seite Gründe
   hat; § 5 Abs 2 und 3 sind Beispiele („insbesondere“), nicht erschöpfend.
 * Die Wertung der Prognose nach § 6 Abs 1 (Parameter), Weisungen (§ 8), Widerruf der Nachsicht
@@ -141,6 +142,14 @@ def anzahlZulaessig (n : Nat) (d : Strafdrohung) : Bool :=
 /-- Befund (§ 4 Abs 3): Mit dem Höchstmaß wächst die Höchstzahl der Tagessätze nie ab. -/
 theorem hoechstzahl_monoton (a b : Nat) (h : a ≤ b) :
     hoechstzahlNachMonaten a ≤ hoechstzahlNachMonaten b := by
+  unfold hoechstzahlNachMonaten
+  repeat' split
+  all_goals omega
+
+/-- Befund (§ 4 Abs 3): Bis zu zwei Jahren Höchstmaß sind höchstens 70 Tagessätze zulässig, bei mehr
+    als zwei Jahren mehr als 70. -/
+theorem hoechstzahl_bis_zwei_jahre (m : Nat) :
+    hoechstzahlNachMonaten m ≤ 70 ↔ m ≤ 24 := by
   unfold hoechstzahlNachMonaten
   repeat' split
   all_goals omega

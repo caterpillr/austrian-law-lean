@@ -191,7 +191,7 @@ def Empfaenger.beschraenktErlaubt (e : Empfaenger) (gefaehrdung : Bool) : Bool :
   | _ => true
 
 /-- § 6 Abs 5: Muss der Verurteilte eine beschränkt auskunftspflichtige Verurteilung in diesem
-    Verfahren angeben? Ja nur in den Verfahren der Z 1 bis 3, 5 und 6a; `none`, wo die Zahl mit
+    Verfahren angeben? Ja nur in den Verfahren der Z 1 bis 3 und 5 (Z 6: Wortlaut nicht eindeutig, `none`); `none`, wo die Zahl mit
     Buchstaben („1 bis 3“ umfasst Z 1a, 1b, 2a?) im Wortlaut nicht eindeutig zuordenbar ist; sonst
     nein. -/
 def Empfaenger.mussAngeben (e : Empfaenger) : Option Bool :=
@@ -200,7 +200,7 @@ def Empfaenger.mussAngeben (e : Empfaenger) : Option Bool :=
   | .gnadeZ2 => some true
   | .waffenZ3 => some true
   | .sicherheitsueberpruefungZ5 => some true
-  | .abwehrZ6 => some true
+  | .abwehrZ6 => none
   | .finanzstrafZ1a => none
   | .schutzberechtigteZ1b => none
   | .vollzugZ2a => none
@@ -324,11 +324,11 @@ def bescheinigung (jetzt : Nat) (art : Art) (ausgewiesen gefahndet : Bool) (es :
 
 /-! ## Beispiele und Sätze -/
 
-/-- Beispiel Anton (siehe Fall 6.11): vier Monate bedingt (Monat 0), Geldstrafe 60 Tagessätze mit
+/-- Beispiel Anton (siehe Fall 6.11): vier Monate bedingt (Monat 0), Geldstrafe 100 Tagessätze mit
     50 Tagen Ersatzfreiheitsstrafe (Monat 40, vollzogen im Monat 41). -/
 def a1 : Verurteilung := { rechtskraft := 0, freiheitTage := 120, bedingtAb := some 0 }
 /-- Zweite Verurteilung Antons. -/
-def a2 : Verurteilung := { rechtskraft := 40, tagessaetze := 60, ersatzTage := 50,
+def a2 : Verurteilung := { rechtskraft := 40, tagessaetze := 100, ersatzTage := 50,
                            vollzug := .beendetIm 41 }
 
 /-- Beschränkungsbeginn: 120 Tage (mehr als drei, höchstens sechs Monate) erst drei Jahre nach der
@@ -377,7 +377,7 @@ theorem bescheinigung_beispiele :
 /-- Beispiele zur Beschränkung bei mehreren Verurteilungen: fünf kleine Verurteilungen heben die
     Beschränkung auf (mehr als vier), eine dritte große auch. -/
 example :
-    let k : Verurteilung := { rechtskraft := 0, tagessaetze := 10, ersatzTage := 10 }
+    let k : Verurteilung := { rechtskraft := 0, tagessaetze := 20, ersatzTage := 10 }
     beschraenktImRegister 1 [k, k, k, k] k = true ∧
     beschraenktImRegister 1 [k, k, k, k, k] k = false ∧
     beschraenktImRegister 1 [{ k with ersatzTage := 80 }, { k with ersatzTage := 80 },

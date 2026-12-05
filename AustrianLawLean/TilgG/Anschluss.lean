@@ -65,7 +65,8 @@ Einzelfall Auslegung und steht nicht im Modell.
 **Annahmen:** Die Übersetzung in die Typen von `GewO.Gewerbe` und `WaffG.Verlaesslichkeit` bildet nur
 Strafmaß und Tilgungsstand ab; Gewerbe: Ersatzfreiheitsstrafe nur zusammen mit einer Geldstrafe, das
 Listendelikt und Tagessatzzahl sind Parameter; Waffen: Freiheitsstrafe in Monaten und Tagen mit 30 Tagen
-je Monat, Geldstrafe in Tagessätzen.
+je Monat, Geldstrafe in Tagessätzen; verhängt eine Verurteilung Freiheits- und Geldstrafe nebeneinander,
+übersetzt `zuWaffG` nur die Freiheitsstrafe (die Geldstrafe über 120 Tagessätze neben ihr geht verloren).
 
 ## Nicht modelliert
 
@@ -95,7 +96,7 @@ def zuGewerbe (jetzt : Nat) (vs : List Verurteilung) (v : Verurteilung) (listend
     getilgt := getilgt jetzt vs v }
 
 /-- Übersetzung für § 8 Abs 3 WaffG: Strafe aus dem Tilgungsmodell (Freiheitsstrafe, sonst
-    Tagessätze), Delikt und Nachsicht als Parameter, `getilgt` aus der Tilgungsrechnung. -/
+    Tagessätze; bei Freiheits- und Geldstrafe nebeneinander geht die Geldstrafe verloren), Delikt und Nachsicht als Parameter, `getilgt` aus der Tilgungsrechnung. -/
 def zuWaffG (jetzt : Nat) (vs : List Verurteilung) (v : Verurteilung)
     (delikt : WaffG.Verlaesslichkeit.Delikt) (nachsicht : WaffG.Verlaesslichkeit.Nachsicht) :
     WaffG.Verlaesslichkeit.Verurteilung :=

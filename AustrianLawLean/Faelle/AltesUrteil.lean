@@ -38,10 +38,10 @@ Zeitrechnung des Modells: Monat 0 ist der Jänner 2018, der Dezember 2026 der Mo
 * **Strafregisterbescheinigung und Angabepflicht:** 2024 sind beide Verurteilungen ungetilgt, aber beschränkt
   auskunftspflichtig: die erste, weil mehr als drei, aber nicht mehr als sechs Monate drei Jahre nach der
   bedingten Nachsicht (Monat 36), die zweite sofort (höchstens drei Monate Ersatzfreiheitsstrafe), und es sind
-  weniger als vier Verurteilungen mit weniger als neun Monaten (§ 6 Abs 2, 3 und 6). Die allgemeine
+  höchstens vier Verurteilungen mit zusammen nicht mehr als neun Monaten (§ 6 Abs 2, 3 und 6). Die allgemeine
   Bescheinigung für den Arbeitgeber ist leer, und Anton musste die Verurteilungen dort nicht angeben (§ 6 Abs 5);
   die Waffenbehörde (§ 6 Abs 1 Z 3) hätte sie gesehen (`anton_auskunft`). Nach der Tilgung gilt § 1 Abs 5:
-  nirgends mehr.
+  grundsätzlich nirgends mehr (Ausnahmen etwa §§ 9b, 10a StRegG, nicht modelliert).
 * **Wissen ist nicht Tatbestand:** Die Beschränkung der Auskunft beendet den Gewerbeausschluss nicht; die
   Gewerbebehörde ist im Modell nicht unter den Empfängern des § 6 Abs 1 (Z 4 nennt nur bestimmte Gewerbe) und
   Anton ist ihr gegenüber nach § 6 Abs 5 nicht zur Angabe verpflichtet. Ob und wie die Behörde den
