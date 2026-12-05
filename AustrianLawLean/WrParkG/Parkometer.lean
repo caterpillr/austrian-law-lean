@@ -86,9 +86,9 @@ Abgefragt: `ris.py judikatur "ParkometerG Wr 2006 §2" --gericht Vwgh` (8 Treffe
 * **Organstrafverfügung nie für die Auskunftsverletzung (`organ_nicht_fuer_auskunft`):** § 4 Abs 4
   erlaubt sie nur bei Übertretungen nach Abs 1 und 3, nicht nach Abs 2, auch wenn der Betrag unter
   90 Euro läge.
-* **Der Organmandatsbetrag liegt immer unter den Höchststrafen (`organ_unter_hoechststrafe`):** Was
-  mit Organstrafverfügung möglich ist, ist höchstens 90 Euro, also nie mehr als die niedrigste
-  Höchststrafe des Gesetzes (240 Euro).
+* **Der Organmandatsbetrag liegt nie über den Höchststrafen (`organ_unter_hoechststrafe`):** Was
+  mit Organstrafverfügung möglich ist, ist höchstens 90 Euro (der Satz beweist `≤ 90` und
+  `≤ hoechststrafe`), also nie mehr als die niedrigste Höchststrafe des Gesetzes (240 Euro).
 * **Technische Sperre nur bei beiden Voraussetzungen (`sperre_nur_mit_beiden`):** Wer bloß eine der
   zwei Voraussetzungen des Abs 5 erfüllt (Strafverfolgung erschwert, mehrfache Übertretungen im
   zeitlichen Zusammenhang), wird nicht gesperrt.
@@ -116,6 +116,8 @@ Anonymverfügung stehen in der Anlage zu W-ANOP (im RIS nur als PDF); sie sind P
 * § 1 Abs 1 (Ermächtigung zur Abgabe für kurzes Halten), Abs 3 (formlose Zahlungsaufforderung), § 3
   (Kontrolleinrichtungen), § 5a Abs 1 bis 6 und 8 bis 13 (Datenschutz der Kennzeichenerfassung,
   Löschfristen, Evaluierung, Test), § 5 Abs 2, §§ 6 bis 10, die Pauschalierungsrichtlinien.
+* Die Fristberechnung der Auskunftsfrist: „zwei Wochen“ sind 14 Tage; eine Verschiebung bei Fristende
+  am Samstag, Sonntag oder Feiertag (AVG § 33 Abs 2, ZustG) ist nicht modelliert.
 * Verschulden und Ungehorsamsdelikt, Strafbemessung im Rahmen, Verjährung, das ordentliche Verfahren
   (siehe `VStG/Strafverfahren.lean`), Kurzparkzonen nach § 25 StVO (kein StVO-Modul dazu).
 

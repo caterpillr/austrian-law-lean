@@ -38,8 +38,9 @@ Treffer, die ersten zwei gesichtet).
   strafbestimmenden Wertbeträge aller strafbaren Beteiligten, sondern nur der einfache Verkürzungsbetrag
   zugrunde zu legen ist.“ (`verbandsgeldbusseHoechst` nimmt den einfachen Verkürzungsbetrag)
 * **OGH RS0134213:** „Ob ‚Finanzvergehen von Verbänden‘ vom Gericht zu ahnden (§ 28a Abs 1 FinStrG) sind, bestimmt
-  sich nach § 53 FinStrG“ (die Fundstelle nennt § 53 Abs 4 und stammt von 2022; der geltende § 53 Abs 4a
-  regelt die Zuständigkeit für Verbände ausdrücklich, sein Inkrafttreten wurde nicht geprüft).
+  sich nach § 53 FinStrG“ (die Fundstelle nennt § 53 Abs 4 und beschreibt das frühere Recht, sie stammt von 2022; im RIS
+  enthalten die Fassungen von § 53 bis 31. 12. 2025 keinen Abs 4a, er gilt erst seit der Fassung ab
+  1. 1. 2026 und regelt die Zuständigkeit des Gerichts für Verbände ausdrücklich).
 * **OGH RS0142724:** „Demzufolge sind bei Ausspruch der Verantwortlichkeit für Finanzvergehen und für strafbare
   Handlungen anderer Art gesonderte Geldbußen zu verhängen.“ (nicht modelliert)
 * **VwGH Ra 2024/13/0008** (ECLI:AT:VWGH:2024:RA2024130008.L05): § 28a regelt die finanzstrafrechtliche

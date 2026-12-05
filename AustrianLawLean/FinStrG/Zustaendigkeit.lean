@@ -61,8 +61,9 @@ Wertbeträge).
 * **Zusammenrechnung (`zusammenrechnung_beispiel`, `gruppe_monoton`):** Zwei vorsätzliche Hinterziehungen mit je
   100 000 Euro sind einzeln Sache der Finanzstrafbehörde, gemeinsam (Summe 200 000 Euro, dieselbe Finanzstrafbehörde)
   Sache des Gerichts; ein weiteres Finanzvergehen macht die Gruppe nie „milder“.
-* **Zeitpunkt (`rechtskraeftig_zaehlt_nicht`):** Ein schon rechtskräftig entschiedenes Finanzvergehen zählt
-  nicht mit.
+* **Zeitpunkt (`rechtskraeftig_zaehlt_nicht`, `rechtskraeftig_zieht_nicht_mit`):** Ein schon rechtskräftig
+  entschiedenes Finanzvergehen zählt weder für die Summe noch zieht es nach Abs 3 andere Vergehen zum
+  Gericht mit (§ 53 Abs 1 letzter Satz: nur noch nicht rechtskräftig entschiedene Finanzvergehen „zusammentreffen“).
 * **Fahrlässigkeit allein nie Gericht (`fahrlaessig_allein_nie_gericht`);** außer es greift § 53 Abs 3 mit einem
   anderen, vorsätzlichen Vergehen (`abs3_zieht_fahrlaessiges_mit`).
 * **Finanzordnungswidrigkeiten nie Gericht (`finanzordnungswidrigkeit_nie_gericht`),** auch nicht nach Abs 3.
@@ -157,9 +158,12 @@ def summeUeberGrenze (vs : List Vergehen) : Bool :=
   decide (gerichtsGrenzeCent .sonstige < summeArt .sonstige vs) ||
   decide (gerichtsGrenzeCent .eingangsAusgangsabgaben < summeArt .eingangsAusgangsabgaben vs)
 
-/-- Gibt es in der Gruppe ein Vergehen, das für sich zur gerichtlichen Zuständigkeit führt (Abs 1, 1a, 2)? -/
+/-- Gibt es in der Gruppe ein Vergehen, das für sich zur gerichtlichen Zuständigkeit führt (Abs 1, 1a, 2)?
+    Nur Vergehen, über die noch nicht rechtskräftig entschieden wurde, „treffen zusammen“ (Abs 1
+    letzter Satz) und können daher andere nach Abs 3 mitziehen. -/
 def gruppeHatGerichtsfall (vs : List Vergehen) : Bool :=
-  vs.any fun v => !v.finanzordnungswidrigkeit && (einzelnGericht v || v.ustBetrug)
+  vs.any fun v =>
+    !v.finanzordnungswidrigkeit && v.nochNichtRechtskraeftig && (einzelnGericht v || v.ustBetrug)
 
 /-- Ist das Gericht für die Gruppe zuständig (Abs 1, 1a, 2 und die Summenregel; für die Mitglieder
     zusammen mit Abs 3)? `dieselbe`: Alle Vergehen fielen in die sachliche Zuständigkeit derselben
@@ -212,6 +216,14 @@ theorem rechtskraeftig_zaehlt_nicht :
     let a : Vergehen := { wertCent := 10000000, vorsaetzlich := true }
     let b : Vergehen := { a with nochNichtRechtskraeftig := false }
     organ a [a, b] true false = .spruchsenatWertbetrag := by
+  decide
+
+/-- Befund (§ 53 Abs 1 letzter Satz, Abs 3): Ein schon rechtskräftig entschiedenes großes Vergehen zieht
+    ein zusammentreffendes kleines vorsätzliches nicht zum Gericht. -/
+theorem rechtskraeftig_zieht_nicht_mit :
+    let gross : Vergehen := { wertCent := 20000000, vorsaetzlich := true, nochNichtRechtskraeftig := false }
+    let klein : Vergehen := { wertCent := 100000, vorsaetzlich := true }
+    organ klein [gross, klein] true false = .finanzstrafbehoerde := by
   decide
 
 /-- Hilfssatz: Die Summe je Art wächst nie, wenn man ein Vergehen hinzufügt. -/

@@ -65,9 +65,19 @@ Abfrage: `ris.py judikatur "BAO §245 Abs1" --gericht Vwgh` (43 Treffer, die ers
 * **VwGH Ra 2024/13/0082** (ECLI:AT:VWGH:2025:RA2024130082.L02): § 245 Abs 1 BAO stellt „auf einen
   konkreten einzelnen Bescheid“ ab; die Frist läuft für jeden Bescheid gesondert (das Modell rechnet
   je Bescheid).
-* **Anwendung, nicht aus der Rechtsprechung:** Dass „Tag der Einbringung“ und „Tag der Zustellung“ beide
-  zu den gehemmten Tagen zählen (`Hemmung.tage`), ist die Lesart des Wortlauts von Abs 4 Satz 1; ein
-  Rechtssatz dazu wurde nicht gefunden.
+* **VwGH Ro 2019/15/0008** (ECLI:AT:VWGH:2020:RO2019150008.J00): „Mit Ablauf des Tages, an dem die
+  Hemmung des Fristenlaufes endet, beginnt schließlich noch jener Teil der Beschwerdefrist weiterzulaufen,
+  der mit Ablauf des Tages, der dem Tag der Einbringung des Fristverlängerungsantrags vorangegangen ist,
+  noch unverbraucht war, hat die Hemmung des Fristenlaufes doch gemäß § 245 Abs. 4 BAO bereits mit dem
+  Tag der Einbringung des Antrages auf Fristverlängerung begonnen“. Der Tag der Einbringung ist also
+  schon gehemmt, die Restfrist läuft am Tag nach der Zustellung wieder (`Hemmung.tage` zählt beide Tage;
+  zum Tag der Zustellung sagt der Rechtssatz nur „mit Ablauf des Tages, an dem die Hemmung endet“).
+* **VwGH Ra 2021/15/0019** (ECLI:AT:VWGH:2021:RA2021150019.L02): „§ 245 Abs. 4 BAO regelt die Hemmung
+  der Beschwerdefrist durch einen Fristverlängerungsantrag, die mit dem Tag endet, an dem die
+  Entscheidung über den Antrag dem Antragsteller zugestellt wird. Die Hemmung endet somit auch in Fällen
+  einer Stattgabe des Fristverlängerungsansuchens mit dem Tag der Zustellung dieser Stattgabe an den
+  Antragsteller. Die noch offene Restfrist geht in der vom Finanzamt gewährten verlängerten Frist auf.“
+  Deshalb gibt es `HemmungArt.fristverlaengerungGewaehrt`.
 
 ## Befunde
 
@@ -101,6 +111,9 @@ Die Frist der Behörde nach § 262 Abs 2 lit b und § 264 Abs 6 (Monate) wird wi
   Bescheide anderer Behörden, § 262 Abs 5 (EU-BStbG), § 264 Abs 4 lit b bis f, Abs 7.
 * Das Ermessen und die „berücksichtigungswürdigen Gründe“ der Fristverlängerung (§ 245 Abs 3): das
   Modell rechnet nur die Folgen eines gestellten Antrags.
+* Mehrere Anträge nacheinander: Ein neuer Antrag nach einer Abweisung hemmt nach VwGH 2009/13/0153
+  nicht erneut (gefunden in der Judikaturabfrage, nicht im Modell); bei wiederholter Stattgabe ist nur
+  der letzte Antrag maßgebend (Ra 2021/15/0019, letzter Satz). Das Modell kennt je Frist einen Antrag.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -114,8 +127,10 @@ open AustrianLawLean.BAO.Fristen
 
 /-- § 245 Abs 1 Satz 2 und 3 BAO: Beginn der Beschwerdefrist. Enthält der Bescheid die Ankündigung einer
     Begründung (oder verweist er auf einen Bericht nach § 150), beginnt die Frist erst mit der
-    Bekanntgabe der Begründung, nicht vor der Bekanntgabe des Bescheids; solange sie fehlt, läuft keine
-    Frist (`none`). Sonst beginnt sie mit der Bekanntgabe des Bescheids (§ 109). -/
+    Bekanntgabe der Begründung oder der Mitteilung, dass die Ankündigung als gegenstandslos zu
+    betrachten ist (`begruendungBekanntgegeben` steht für beides), nicht vor der Bekanntgabe des
+    Bescheids; solange beides fehlt, läuft keine Frist (`none`). Sonst beginnt sie mit der Bekanntgabe
+    des Bescheids (§ 109). -/
 def fristbeginn (bekanntgabe : Tag) (begruendungAngekuendigt : Bool) (begruendungBekanntgegeben : Option Tag) :
     Option Tag :=
   if begruendungAngekuendigt then
@@ -138,9 +153,15 @@ theorem fristbeginn_nie_vor_bescheid (b t s : Tag) (h : fristbeginn b true (some
 inductive HemmungArt where
   /-- Antrag auf Mitteilung der fehlenden Begründung (Abs 2). -/
   | begruendungsmitteilung
-  /-- Antrag auf Fristverlängerung (Abs 3); `bis` ist der Tag, bis zu dem zuletzt die Verlängerung
-      beantragt wurde (Abs 4 Satz 2). -/
+  /-- Antrag auf Fristverlängerung (Abs 3), der abgewiesen oder noch nicht entschieden wurde; `bis` ist
+      der Tag, bis zu dem zuletzt die Verlängerung beantragt wurde (Abs 4 Satz 2). Die Hemmung endet
+      mit der Zustellung der Abweisung; die Restfrist läuft weiter. -/
   | fristverlaengerung (bis : Tag)
+  /-- Antrag auf Fristverlängerung (Abs 3), dem stattgegeben wurde; `bis` ist das gewährte Fristende.
+      Nach VwGH Ra 2021/15/0019 (`.L02`) endet die Hemmung auch hier mit der Zustellung der
+      Stattgabe, die offene Restfrist geht aber in der gewährten Frist auf: Die Frist endet am
+      gewährten Tag (nicht am Ende der Restfrist nach der Hemmung). -/
+  | fristverlaengerungGewaehrt (bis : Tag)
   deriving DecidableEq, Repr
 
 /-- Ein hemmender Antrag nach § 245 Abs 2 oder 3, auch für Vorlageanträge (§ 264 Abs 4 lit a). -/
@@ -159,8 +180,9 @@ def Hemmung.tage (h : Hemmung) : Nat := if h.beantragt ≤ h.beendet then h.been
 
 /-- § 245 Abs 1, 2 und 4 BAO, rechnerisches Ende (vor dem Verschieben nach § 108 Abs 3): ein Monat ab dem
     Fristbeginn, um die gehemmten Tage verlängert; bei einem Verlängerungsantrag höchstens bis zum
-    Zeitpunkt, bis zu dem zuletzt verlängert werden sollte (Abs 4 Satz 2). Ein Antrag nach dem
-    Fristende (`ende0`) hemmt nichts. -/
+    Zeitpunkt, bis zu dem zuletzt verlängert werden sollte (Abs 4 Satz 2); wurde stattgegeben
+    (`fristverlaengerungGewaehrt`), gilt das gewährte Fristende (VwGH Ra 2021/15/0019). Ein Antrag nach
+    dem Fristende (`ende0`) hemmt nichts. -/
 def rohEndeGehemmt (k : Kalender) (beginn : Tag) (h : Option Hemmung) : Tag :=
   let roh := rohEnde (.monate 1) (Datum.ofTag beginn)
   match h with
@@ -170,6 +192,7 @@ def rohEndeGehemmt (k : Kalender) (beginn : Tag) (h : Option Hemmung) : Tag :=
       match h.art with
       | .begruendungsmitteilung => roh + h.tage
       | .fristverlaengerung bis => min (roh + h.tage) (max roh bis)
+      | .fristverlaengerungGewaehrt bis => max roh bis
     else roh
 
 /-- Letzter Tag der Beschwerdefrist (oder, über § 264 Abs 4 lit a, der Vorlageantragsfrist, Abs 1: ebenfalls
@@ -194,6 +217,7 @@ theorem hemmung_nie_verkuerzt (k : Kalender) (beginn : Tag) (h : Option Hemmung)
         simp only
         have := Nat.le_max_left (rohEnde (.monate 1) (Datum.ofTag beginn)) bis
         omega
+      | fristverlaengerungGewaehrt bis => exact Nat.le_max_left _ _
     · simp
 
 /-- Ergebnis der Prüfung einer Einbringung (Beschwerde, Vorlageantrag). -/
@@ -273,6 +297,24 @@ theorem verlaengerung_gedeckelt_beispiel :
     monatsfristEnde kalender2026 z
       (some { beantragt := tagNr 2026 12 20, beendet := tagNr 2027 1 7,
               art := .fristverlaengerung (tagNr 2027 1 31) }) = tagNr 2027 1 25 := by
+  decide
+
+/-- Beispiel zu VwGH Ra 2021/15/0019: Antrag am 20. Dezember 2026 auf Verlängerung bis 31. Jänner 2027,
+    am 7. Jänner 2027 zugestellte Stattgabe: Frist bis 31. Jänner (Sonntag, verschoben auf Montag 1.
+    Februar 2027); bei Abweisung bliebe es bei der Restfrist (23. Jänner, Samstag, verschoben auf Montag 25.
+    Jänner). Wurde nur bis 10. Jänner gewährt, endet sie am 10. Jänner (Sonntag, verschoben auf Montag 11.
+    Jänner), nicht erst nach Ablauf der Restfrist. -/
+theorem verlaengerung_gewaehrt_beispiel :
+    let z := tagNr 2026 12 4
+    monatsfristEnde kalender2026 z
+      (some { beantragt := tagNr 2026 12 20, beendet := tagNr 2027 1 7,
+              art := .fristverlaengerungGewaehrt (tagNr 2027 1 31) }) = tagNr 2027 2 1 ∧
+    monatsfristEnde kalender2026 z
+      (some { beantragt := tagNr 2026 12 20, beendet := tagNr 2027 1 7,
+              art := .fristverlaengerung (tagNr 2027 1 31) }) = tagNr 2027 1 25 ∧
+    monatsfristEnde kalender2026 z
+      (some { beantragt := tagNr 2026 12 20, beendet := tagNr 2027 1 7,
+              art := .fristverlaengerungGewaehrt (tagNr 2027 1 10) }) = tagNr 2027 1 11 := by
   decide
 
 /-- Beispiele zu `pruefe`, alle vier Ausgänge: Beginn 4. Dezember 2026, Frist bis 4. Jänner 2027. -/

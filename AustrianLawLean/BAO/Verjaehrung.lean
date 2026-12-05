@@ -98,6 +98,11 @@ Entstehungstag zehn Jahre später entspricht (ohne Verschieben auf einen Werktag
   rückwirkendes Ereignis), § 209 Abs 2 (Hemmung bei höherer Gewalt), Abs 3 Satz 2, Abs 4 und 5
   (Erbschaftsteuer, vorläufige Festsetzung, Umgründungen), § 209a Abs 3, 5, 6, § 238 Abs 3 bis 6
   (Hemmung, Handpfand, Löschung und Nachsicht).
+* **§ 209 Abs 3 Satz 2:** Beim Erwerb von Todes wegen (und der Zweckzuwendung von Todes wegen) endet die
+  absolute Frist erst zehn Jahre nach dem Zeitpunkt der Anzeige. Mit gesetztem `kenntnisJahr` rechnet
+  `festsetzungsrecht` die absolute Grenze trotzdem ab der Entstehung: Erwerb am 1. 3. 2010, Anzeige
+  2022, Beurteilung am 5. 12. 2026 ergibt `verjaehrtAbsolut`, nach Satz 2 besteht das Recht bis 2032
+  (relativ bis Ende 2027).
 * Welche Handlungen „nach außen erkennbare Amtshandlungen“ sind (Aufrufer), die Verfolgungshandlungen
   nach § 209 Abs 1 Satz 3, und ob eine Abgabe „hinterzogen“ ist (Parameter; die Entscheidung trifft das
   Finanzstrafverfahren, siehe AP 56).
@@ -213,7 +218,10 @@ structure Anspruch where
   hinterzogen : Bool := false
   /-- Tag der Entstehung des Abgabenanspruchs (§ 4 BAO). -/
   entstehung : Datum
-  /-- Nur bei Erbschafts- und Schenkungssteuer: Jahr der Kenntnis der Behörde (§ 208 Abs 2). -/
+  /-- Nur bei Erbschafts- und Schenkungssteuer: Jahr der Kenntnis der Behörde (§ 208 Abs 2).
+      **Achtung:** Wird es gesetzt, kann `absoluteGrenze` zu früh enden: Bei einem Erwerb von Todes
+      wegen verjährt das Recht auf Festsetzung nach § 209 Abs 3 Satz 2 BAO spätestens zehn Jahre nach dem
+      Zeitpunkt der Anzeige, das Modell rechnet immer ab der Entstehung (Satz 1). -/
   kenntnisJahr : Option Nat := none
   /-- Jahre der nach außen erkennbaren Amtshandlungen (§ 209 Abs 1). -/
   amtshandlungen : List Nat := []
@@ -225,7 +233,10 @@ def Anspruch.relativesEndeJahr (a : Anspruch) : Nat :=
     a.amtshandlungen
 
 /-- § 209 Abs 3 Satz 1 BAO: der letzte Tag, an dem das Recht auf Festsetzung besteht (zehn Jahre nach der
-    Entstehung, gerechnet vom Entstehungstag, nicht erst vom Ablauf des Jahres: VwGH Ro 2022/16/0020). -/
+    Entstehung, gerechnet vom Entstehungstag, nicht erst vom Ablauf des Jahres: VwGH Ro 2022/16/0020).
+    Nicht modelliert ist Satz 2 (Erwerb von Todes wegen oder Zweckzuwendung von Todes wegen: spätestens
+    zehn Jahre nach dem Zeitpunkt der Anzeige): Für solche Fälle ist das Ergebnis `verjaehrtAbsolut` nicht
+    verlässlich, wenn die Anzeige später als die Entstehung erfolgte. -/
 def Anspruch.absoluteGrenze (a : Anspruch) : Tag := (plusJahre a.entstehung 10).toTag
 
 /-- Ergebnis: Besteht das Recht auf Festsetzung noch? -/

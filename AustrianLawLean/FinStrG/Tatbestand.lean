@@ -92,8 +92,11 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   vollendet, es sei denn, die Behörde setzt später richtig fest; dann bleibt es beim Versuch (OGH RS0126994).
 * **Fünf-Tage-Grenze (`fuenf_tage_grenze`):** Die Zahlung am fünften Tag nach Fälligkeit ist noch keine
   Finanzordnungswidrigkeit nach § 49 Abs 1 lit a; am sechsten Tag schon, außer die Höhe wurde bis zum fünften
-  Tag bekanntgegeben (`bekanntgabe_verhindert_49`). Gerechnet werden Kalendertage, nicht Werktage (Wortlaut;
-  anders als bei der Säumnis nach § 217 BAO, siehe `BAO/Saeumnis.lean`).
+  Tag bekanntgegeben (`bekanntgabe_verhindert_49`). Gerechnet werden Kalendertage, ohne Verschiebung auf
+  einen Werktag (Lesart des Wortlauts: „über den fünften Tag nach Fälligkeit hinaus“ ist kein
+  Fristende, das § 108 Abs 3 BAO verschöbe; § 56 Abs 2 FinStrG verweist für „Fristen“ nur im
+  verwaltungsbehördlichen Verfahren auf die BAO; kein Rechtssatz gefunden; die Säumnis nach § 217 BAO
+  rechnet dagegen in Werktagen, siehe `BAO/Saeumnis.lean`).
 
 **Annahmen:** Alle Merkmale (Pflichtverletzung, Verkürzung bewirkt, unmittelbares Ansetzen, Schuldform) sind
 Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat.

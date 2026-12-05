@@ -129,7 +129,7 @@ structure Tat where
   art : Tatart := .uebrige
   /-- § 31 Abs 1 Satz 2: Tag, an dem die Tätigkeit abgeschlossen ist oder das Verhalten aufhört. -/
   tatEnde : Datum
-  /-- § 31 Abs 1 Satz 3: Nat des Erfolgseintritts, wenn zum Tatbestand ein Erfolg gehört und er eingetreten ist
+  /-- § 31 Abs 1 Satz 3: Tag des Erfolgseintritts, wenn zum Tatbestand ein Erfolg gehört und er eingetreten ist
       (bei der Abgabenhinterziehung: Bewirken der Verkürzung, § 33 Abs 3). Beim Versuch `none`. -/
   erfolgEintritt : Option Datum := none
   /-- § 31 Abs 1 Satz 4: Jahr der Entstehung des Abgabenanspruchs der Abgabe, gegen die sich die Tat richtet

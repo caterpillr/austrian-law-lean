@@ -63,14 +63,14 @@ Tarif nach Abs 1, 2 und 7 steht in diesen zehn Treffern nichts. Das Modell setzt
   Krafträder: Abzugsbetrag 53, 53, 51, 51 für 2024 bis 2027 (`kraftrad_jahreswerte`). **Annahme:**
   Der in Abs 2 genannte Ausgangswert gilt vor dem ersten Schritt am 1. Jänner 2022. Die Werte sind
   gegen eine amtliche Jahrestabelle (BMF) zu prüfen, die im RIS nicht steht.
-* **Steuer steigt mit dem CO2-Ausstoß (`steuerPkw_monoton_co2`)** und, für denselben Wagen, **von Jahr
-  zu Jahr** ab 2025 (`steuerPkw_monoton_jahr`): Der Abzugsbetrag sinkt, alle übrigen Werte bleiben
-  gleich.
+* **Steuer sinkt nie mit dem CO2-Ausstoß (`steuerPkw_monoton_co2`)** und, für denselben Wagen, **nie
+  von Jahr zu Jahr** ab 2025 (`steuerPkw_monoton_jahr`; beides nur schwach monoton, nicht streng):
+  Der Abzugsbetrag sinkt, alle übrigen Werte bleiben gleich.
 * **Altwerte nie teurer (`altwerte_nie_teurer`):** Wer vor dem 1. Dezember den Kaufvertrag
   unwiderruflich schriftlich abgeschlossen hat und vor dem 1. April des Folgejahres geliefert bekommt,
   darf die Werte des Vorjahres anwenden. Die Steuer nach Vorjahreswerten ist nie höher.
 * **Der Abzugsposten wirkt nur bei Pkw:** Bei Krafträdern gibt es ihn nicht; bei Pkw führt er zur
-  Steuer null, wenn Satz und Malus zusammen unter 350 Euro bleiben (`kleiner_pkw_steuerfrei`).
+  Steuer null, wenn Satz und Malus zusammen höchstens 350 Euro ergeben (`kleiner_pkw_steuerfrei`).
 
 ## Nicht modelliert
 
@@ -296,7 +296,7 @@ theorem steuerPkw_monoton_jahr (co2 bmg : Nat) {j k : Nat} (hj : 2025 ≤ j) (hj
   omega
 
 /-- Befund: Die Steuer nach den Werten des Vorjahres ist nie höher als die nach den Werten des
-    laufenden Jahres (ab 2026; für 2025 und 2026 und 2027 gilt der Satz damit auch). -/
+    laufenden Jahres (der Satz fordert `2026 ≤ j`; für frühere Jahre sagt er nichts). -/
 theorem altwerte_nie_teurer (co2 bmg : Nat) {j : Nat} (hj : 2026 ≤ j) :
     steuerPkw (werteJahr j true) co2 bmg ≤ steuerPkw (werteJahr j false) co2 bmg := by
   unfold werteJahr

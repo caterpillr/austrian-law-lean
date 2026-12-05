@@ -106,9 +106,10 @@ in den gesichteten Treffern nichts. Das Modell setzt den Wortlaut um.
   200 kg). Eine Ausnahme wegen des Elektroantriebs gibt es nach § 4 Abs 3 Z 6 nur für elektrische
   Krafträder bis 4 kW (`motorrad_e_befreit`); andere Ausnahmen (Taxi, Invalidenfahrzeug,
   Hinterlegung) hängen nicht vom Antrieb ab.
-* **Nur ein Deckel für Transporter:** Bei den übrigen Kraftfahrzeugen bis 3,5 t (Z 3 lit a) beträgt
-  die Steuer höchstens 76 Euro im Monat (`z3_elektro_deckel`); für Pkw nach Z 2 gibt es keinen
-  Höchstbetrag.
+* **Unter den modellierten Fällen nur ein Deckel (Transporter):** Bei den übrigen Kraftfahrzeugen bis
+  3,5 t mit rein elektrischem Antrieb (Z 3 lit a) beträgt die Steuer höchstens 76 Euro im Monat
+  (`z3_elektro_deckel`); für Pkw nach Z 2 gibt es keinen Höchstbetrag. Die nicht modellierten Fälle
+  Z 3 lit b und c haben ebenfalls Höchstbeträge (72 bzw. 76 Euro).
 * **Elektro-Pkw: mehr kW und mehr kg kosten nie weniger (`elektro_pkw_monoton`).**
 * **Wechselkennzeichen: höchstens die höchste Steuer (`wechsel_hoechstens_summe`,
   `wechsel_mindestens_jede`):** Die Steuer für zwei oder drei Fahrzeuge mit Wechselkennzeichen ist
@@ -443,8 +444,9 @@ private theorem foldl_max_le (xs : List Nat) (a : Nat) : xs.foldl max a ≤ a + 
     have := ih (max a y)
     omega
 
-/-- Befund: Die Steuer bei Wechselkennzeichen ist nie mehr als die Summe der Einzelsteuern; bei zwei
-    Fahrzeugen mit positiver Steuer ist sie echt weniger. -/
+/-- Befund: Die Steuer bei Wechselkennzeichen ist nie mehr als die Summe der Einzelsteuern. (Dass sie bei
+    zwei Fahrzeugen mit positiver Steuer echt weniger ist, beweist dieser Satz nicht; siehe das
+    Beispiel am Ende des Abschnitts.) -/
 theorem wechsel_hoechstens_summe (steuern : List Nat) : wechselkennzeichen steuern ≤ steuern.sum := by
   have := foldl_max_le steuern 0
   unfold wechselkennzeichen

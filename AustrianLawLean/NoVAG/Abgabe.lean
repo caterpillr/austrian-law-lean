@@ -57,7 +57,7 @@ Abgefragt: `ris.py judikatur "NoVAG 1991 §6" --gericht Vwgh` (14 Treffer, zehn 
 (bis BGBl. I Nr. 26/2025: Abs 7) steht im Wortlaut der Rechtssätze zu VwGH Ro 2024/15/0031
 (18. Dezember 2025; `ECLI:AT:VWGH:2025:RO2024150031.J01` bis `.J11`, gleich VwGH Ro 2025/15/0026 vom
 20. Mai 2026): „Bei der Lieferung von Neufahrzeugen werden NoVA und Umsatzsteuer nebeneinander auf
-Basis des Nettoentgeltes bemessen.“ (`ECLI:AT:VWGH:2025:RO2024150031.J02`); „Erwerber ist daher
+Basis des Nettoentgeltes bemessen.“ (`ECLI:AT:VWGH:2025:RO2024150031.J03`); „Erwerber ist daher
 jemand, der die Verfügungsmacht über ein Fahrzeug erlangt.“ (`ECLI:AT:VWGH:2025:RO2024150031.J01`);
 nach `.J10` hatte der Gesetzgeber nicht den Leasingnehmer als Erwerber vor Augen (Wortlaut: „spricht
 dafür“). Das Modell übernimmt den ersten Satz (NoVA ist nicht Teil der Umsatzsteuer-Bemessung bei der
@@ -70,17 +70,23 @@ modelliert (Anwendung: der Aufrufer entscheidet, ob der Erwerber die Verfügungs
   ist nach § 3 Abs 1 Z 1 befreit, ganz gleich, welche Befreiungen sonst vorliegen oder welches Jahr
   gilt. Umgekehrt (`steuerpflichtig_nur_mit_co2`) ist jedes steuerpflichtige Fahrzeug mit einem
   CO2-Wert über null oder ohne CO2-Wert zu besteuern.
-* **Die Vergütung ist weniger als ein Fünftel (`verguetung_unter_einem_fuenftel`):** 16,67 % der NoVA
-  an den Erwerber; sie gleicht die Einbeziehung der NoVA in die Bemessung des Entgelts aus
-  (Zweck laut Rechtssatz `.J03`: „es wirtschaftlich zu keiner Mehrbelastung des Abnehmers kommt“).
+* **Die Vergütung ist höchstens ein Fünftel (`verguetung_unter_einem_fuenftel`):** 16,67 % der NoVA
+  an den Erwerber (den Zwischenhändler); der Satz beweist nur `5 * verguetung nova ≤ nova`. Nach dem
+  Rechtssatz `.J10` beseitigen 16,67 % die Mehrbelastung durch die Einbeziehung der NoVA in die
+  Bemessung der Umsatzsteuer vollständig, wenn die Vergütung dem Leasinggeber gewährt wird und dieser
+  die Umsatzsteuer unter Einbeziehung der verbleibenden NoVA bemisst (20 % wären nur beim Leasingnehmer
+  nötig); der Zweck laut Rechtssatz `.J03` ist, dass „es wirtschaftlich zu keiner Mehrbelastung des
+  Abnehmers kommt“. Ob die Mehrbelastung im Einzelfall wegfällt, rechnet das Modell nicht.
 * **Bei der Lieferung des Händlers bemisst sich die Umsatzsteuer vom Nettoentgelt ohne NoVA
-  (`nova_nicht_in_ust`)** (§ 5 Abs 3; VwGH Ro 2024/15/0031 `.J02`).
+  (`nova_nicht_in_ust`)** (§ 5 Abs 3; VwGH Ro 2024/15/0031 `.J03`).
 
 **Annahme:** Welches Entgelt die Bemessungsgrundlage ist, steht als Eingabe in `Fahrzeug`
 (Cent, ohne NoVA und ohne Umsatzsteuer).
 
 ## Nicht modelliert
 
+* § 3 Abs 1 Z 2 Satz 2: Wird die Tageszulassung von drei Monaten überschritten, entsteht die Steuerpflicht
+  „mit dem Tag der Überschreitung“; das Modell kennt nur die Dauer in Monaten.
 * § 1 Z 3 lit b und Z 4 (Weiterlieferung befreit gewesener Fahrzeuge, Eigenverbrauch, Wegfall der
   Befreiung), § 3 Abs 2 Z 1 und 3, Abs 4 (Ausfuhr, Einsatzfahrzeuge, Diplomaten), das Verfahren der
   Bescheinigung (zwei Wochen, ab 1. Jänner 2027 teils drei Monate) und die Fassung ab 1. Jänner 2027
@@ -264,9 +270,10 @@ theorem steuerpflichtig_nur_mit_co2 (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachv
   rw [elektro_nie_steuerpflichtig jahr f s hc] at h
   rcases h with h | h <;> cases h
 
-/-- Befund: Die Vergütung nach § 6 Abs 9 beträgt weniger als ein Fünftel der NoVA (der Umsatzsteuer
-    von 20 % auf die einbezogene NoVA wird nicht in voller Höhe, sondern nur zu 16,67 % der NoVA
-    erstattet; die Differenz zu 20 % bleibt als Belastung, Anwendung der Erwägung `.J10`). -/
+/-- Befund: Die Vergütung nach § 6 Abs 9 beträgt höchstens ein Fünftel der NoVA (16,67 % der NoVA, nicht
+    20 %). Das Modell beweist nur diese Obergrenze; dass 16,67 % die Mehrbelastung beim Zwischenhändler
+    vollständig beseitigen, wenn dieser die Umsatzsteuer unter Einbeziehung der verbleibenden NoVA
+    bemisst, ist Aussage des Rechtssatzes `.J10`, nicht Gegenstand des Satzes. -/
 theorem verguetung_unter_einem_fuenftel (nova : Nat) : 5 * verguetung nova ≤ nova := by
   unfold verguetung
   omega
