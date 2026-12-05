@@ -105,7 +105,8 @@ im RIS-Rechtssatzbestand gefunden; das Modell setzt nur den Wortlaut um.
   darf noch bedient werden (§ 10); ohne anwesenden Kunden endet das Verkaufen um das Ende der Zeit.
 
 **Annahmen:** (1) Zeiten sind Minuten ab 0 Uhr; „bis 21 Uhr“ heißt Ende bei 1260. (2) „Werktag“ in § 6 umfasst den
-Samstag (nur Sonn- und Feiertage sind keine Werktage). (3) Die Verordnungen des Landeshauptmanns (§ 4a Abs 1 und
+Samstag (nur Sonn- und Feiertage sind keine Werktage); Beleg für diese Lesart im Gesetz selbst: § 4a Abs 1
+spricht von „Werktagen ausgenommen Samstag“, rechnet den Samstag also zu den Werktagen. (3) Die Verordnungen des Landeshauptmanns (§ 4a Abs 1 und
 2, § 5 Abs 2) sind **Parameter** (`Verordnung`); ihr Inhalt (Orte, Zeiträume, Waren) wurde nicht aus dem
 Landesrecht entnommen, auch Tourismuszonen sind nur das Kennzeichen `imTourismusgebiet`. (4) § 4 Abs 2 mit
 § 4a Abs 1 Z 1 gelesen als: Gibt es die Festlegung ab 5 Uhr (die Samstage ausnimmt), entfällt 5.30 Uhr nur an
@@ -115,6 +116,14 @@ des Abs 3 zählt im Modell alle Zeitfenster der Woche, auch die nach Verordnung;
 
 ## Nicht modelliert
 
+* **Verordnungen nach § 4a Abs 3 und § 5 Abs 2 sind nur grob abgebildet:** `ab5Uhr`, `tourismusEnde`,
+  `festEnde` und `samstagEnde` gelten im Modell für alle Waren, die Beschränkung auf bestimmte Tage,
+  Teilgebiete oder Waren (§ 4a Abs 3) fehlt. `sonnFeiertag` erfasst nur Sonn- und Feiertage; ein Fenster
+  für Samstag nach 18 Uhr (außer den vier Waren in `samstagEnde`) oder Montag bis 6 Uhr nach § 5 Abs 2
+  lässt sich nicht ausdrücken.
+* **Verhältnis zum ARG:** Das ÖZG regelt das Offenhalten, nicht die Beschäftigung (`ARG.Wochenruhe`:
+  Wochenendruhe ab Samstag 13 Uhr, § 3 Abs 2 ARG). Eine Verknüpfung beider Regelwerke für Verkaufsstellen
+  ist im RIS-Text der §§ 12 bis 16 ARG nicht zu finden und hier nicht modelliert.
 * Der Inhalt der Landes-Verordnungen, § 4a Abs 1 Z 4 (Marktnähe), § 5 Abs 3 und 4 (Beschäftigung von Arbeitnehmern
   an Sonn- und Feiertagen durch Verordnung), § 7 (siehe `Geltung`), § 12 und § 13.
 * Der Strafrahmen nach § 11 Satz 1: Er verweist auf die GewO; im RIS-Text der §§ 366 bis 368 GewO steht das
@@ -177,7 +186,9 @@ structure Verordnung where
   gesamtStunden : Option Nat := none
   /-- § 4a Abs 2 zweiter Halbsatz: Ende am Samstag nach 18 Uhr für die vier genannten Waren. -/
   samstagEnde : Option Nat := none
-  /-- § 5 Abs 2: Zeitfenster (Beginn, Ende in Minuten) an Sonntagen, Feiertagen und so fort je Ware. -/
+  /-- § 5 Abs 2: Zeitfenster (Beginn, Ende in Minuten) an Sonntagen und Feiertagen je Ware. Samstag nach
+      18 Uhr und Montag bis 6 Uhr, die § 5 Abs 2 auch nennt, sind **nicht** ausdrückbar (siehe „Nicht
+      modelliert“). -/
   sonnFeiertag : Ware → Option (Nat × Nat) := fun _ => none
 
 /-- § 4a Abs 2: die vier Waren, für die eine längere Gesamtoffenhaltezeit festgelegt werden kann. -/

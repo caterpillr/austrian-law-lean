@@ -21,12 +21,13 @@ unterschrieb Daniel schriftlich, mit Betrag, dass er bei eigener Kündigung die 
 ab Ende der Ausbildung (31. Dezember 2025) zurückzahlt. Daniel kündigt zum 31. Dezember 2026 selbst,
 also zwölf Monate nach dem Ende der Ausbildung.
 
-**Sabine** ist Werkstattleiterin und Angestellte, seit 20 Jahren im Betrieb, 5 200 Euro brutto, netto
+**Sabine** ist Werkstattleiterin und Angestellte, seit 24 Jahren im Betrieb (Eintritt 2002, also noch Abfertigung alt), 5 200 Euro brutto, netto
 3 300 Euro. Auch sie hat eine Konkurrenzklausel (sechs Monate, Konventionalstrafe 20 000 Euro) und eine
 betriebliche Pensionszusage von Huber. Berger lehnt die Pensionszusage durch rechtzeitigen Vorbehalt ab.
 Berger kündigt Sabine zum 31. Dezember 2026 ohne eine Erklärung zur Entgeltzahlung während der Beschränkung;
 sie selbst hat dazu keinen Anlass gegeben. Später würde eine Abfertigung fällig: Der fiktive Anspruch am
-Übergangsstichtag betrug 15 600 Euro, entstanden sind 18 000 Euro; das geschieht 20 Monate nach dem Übergang.
+Übergangsstichtag betrug 15 600 Euro, entstanden sind 18 000 Euro; das geschieht zwei Monate nach dem Übergang. Die
+Beträge sind frei gewählt.
 
 Berger hat Daniel einen neuen Dienstzettel ausgestellt, der aber nur Hubers alte Anschrift als Arbeitgeber
 nennt (also nicht Berger).
@@ -80,6 +81,9 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
 * Die Höchstbeitragsgrundlage für das Jahr der Beendigung ist die von 2026 (231 Euro je Kalendertag); das
   Nettomonatsentgelt wird eingesetzt, nicht berechnet. Das Mäßigungsrecht (§ 2e AVRAG) und die Auslegung
   der Klauseln.
+* Die Kündigungsfrist von Berger gegenüber Sabine (§ 20 AngG: bei 24 Dienstjahren vier Monate) und die
+  Lage der Daten (Kündigung zum 31. Dezember 2026, Übergang am 1. November 2026) werden nicht geprüft;
+  die Daten sind frei gewählt.
 * Berechnung der Abfertigung, Lohn- und Sozialdumping (LSD-BG), Weiterbildungszeit und Bildungsteilzeit
   (AVRAG §§ 11 ff, AP 59).
 
@@ -171,10 +175,10 @@ theorem daniel_ausbildung :
       .kuendigungDurchAN 12 = .keiner .nichtAliquot := by
   decide
 
-/-- Teil 6: Huber haftet für Sabines später entstehende Abfertigung 20 Monate nach dem Übergang nur mit
+/-- Teil 6: Huber haftet für Sabines später entstehende Abfertigung zwei Monate nach dem Übergang nur mit
     dem fiktiven Anspruch von 15 600 Euro (entstanden sind 18 000 Euro); nach sechs Jahren gar nicht. -/
 theorem haftung_abfertigung :
-    Betriebsuebergang.veraeussererHaftungAbfertigung 20 1560000 1800000 = 1560000 ∧
+    Betriebsuebergang.veraeussererHaftungAbfertigung 2 1560000 1800000 = 1560000 ∧
     Betriebsuebergang.veraeussererHaftungAbfertigung 72 1560000 1800000 = 0 := by
   decide
 

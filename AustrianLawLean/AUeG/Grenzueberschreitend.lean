@@ -43,9 +43,10 @@ Abfrage `ris.py judikatur "AÜG §16" --gericht Justiz` am 4. Dezember 2026 (1 T
 
 ## Befunde
 
-* **Innerhalb des EWR gilt § 16 nicht (`ewr_keine_bewilligung`):** Überlassungen innerhalb des EWR
-  brauchen keine Verordnung und keine Bewilligung nach § 16 (§ 16a). Das heißt nicht, dass sonst nichts
-  gilt: Entgelt, Dienstzettel (§ 11 Abs 6) und Information (§ 12 Abs 3) bleiben.
+* **Innerhalb des EWR gilt § 16 nicht (`ewr_nicht_anwendbar`):** Überlassungen innerhalb des EWR
+  brauchen keine Verordnung und keine Bewilligung nach § 16 (§ 16a). Das Ergebnis ist `.nichtAnwendbar`,
+  nicht „zulässig“: ob die Überlassung sonst zulässig ist, sagt § 16 nicht. Es heißt auch nicht, dass
+  sonst nichts gilt: Entgelt, Dienstzettel (§ 11 Abs 6) und Information (§ 12 Abs 3) bleiben.
 * **Hinein nur mit Bewilligung (`ins_inland_nur_mit_bewilligung`):** Außerhalb des EWR ist die
   Überlassung nach Österreich ohne Bewilligung nach Abs 4 nie zulässig.
 * **Bewilligung ausgeschlossen (`bewilligung_ausgeschlossen_bei_verstoss`):** Hat der Beschäftiger gegen
@@ -86,38 +87,48 @@ structure Lage where
   bewilligungErteilt : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 16 und § 16a AÜG: Ist die Überlassung unter dem Gesichtspunkt dieser Bestimmungen zulässig?
-    Innerhalb des EWR ist § 16 nicht anzuwenden (dann bleibt die Zulässigkeit hier nicht geprüft und
-    ist `true`: keine Beschränkung nach § 16). Ins Ausland: Verordnung oder Bewilligung. Ins Inland:
-    nur mit Bewilligung. -/
-def zulaessig (l : Lage) : Bool :=
-  l.innerhalbEwr ||
-  match l.richtung with
-  | .insAusland => l.verordnungFuerZielstaat || l.bewilligungErteilt
-  | .insInland => l.bewilligungErteilt
+/-- Ergebnis der Prüfung nach § 16 und § 16a AÜG. -/
+inductive Pruefung16 where
+  /-- § 16a: Innerhalb des EWR ist § 16 nicht anzuwenden. Das ist keine Aussage „zulässig“: § 16 sagt
+      dazu nichts, ob die Überlassung sonst zulässig ist, bleibt offen. -/
+  | nichtAnwendbar
+  /-- Nach § 16 zulässig (Verordnung oder Bewilligung liegt vor). -/
+  | zulaessig
+  /-- Nach § 16 nicht zulässig (weder Verordnung noch Bewilligung, soweit erforderlich). -/
+  | unzulaessig
+  deriving DecidableEq, Repr
 
-/-- Satz zu § 16a: Innerhalb des EWR gibt es keine Beschränkung nach § 16. -/
-theorem ewr_keine_bewilligung (l : Lage) (h : l.innerhalbEwr = true) : zulaessig l = true := by
-  simp [zulaessig, h]
+/-- § 16 und § 16a AÜG. Innerhalb des EWR ist § 16 nicht anzuwenden (`.nichtAnwendbar`). Ins Ausland:
+    Verordnung oder Bewilligung. Ins Inland: nur mit Bewilligung. -/
+def pruefe16 (l : Lage) : Pruefung16 :=
+  if l.innerhalbEwr then .nichtAnwendbar
+  else
+    match l.richtung with
+    | .insAusland => if l.verordnungFuerZielstaat || l.bewilligungErteilt then .zulaessig else .unzulaessig
+    | .insInland => if l.bewilligungErteilt then .zulaessig else .unzulaessig
+
+/-- Satz zu § 16a: Innerhalb des EWR ist § 16 nicht anzuwenden. -/
+theorem ewr_nicht_anwendbar (l : Lage) (h : l.innerhalbEwr = true) : pruefe16 l = .nichtAnwendbar := by
+  simp [pruefe16, h]
 
 /-- Satz zu § 16 Abs 3: Außerhalb des EWR ist die Überlassung nach Österreich ohne Bewilligung nie
     zulässig (auch nicht mit einer Verordnung nach § 15 Abs 1 Z 3, die nur Überlassungen von Österreich
     ins Ausland betrifft). -/
 theorem ins_inland_nur_mit_bewilligung (v : Bool) :
-    zulaessig { richtung := .insInland, innerhalbEwr := false, verordnungFuerZielstaat := v,
-                bewilligungErteilt := false } = false := by
+    pruefe16 { richtung := .insInland, innerhalbEwr := false, verordnungFuerZielstaat := v,
+               bewilligungErteilt := false } = .unzulaessig := by
   cases v <;> decide
 
 /-- Nicht-Leerheit: Alle Ausgänge. Ins Ausland außerhalb des EWR mit Verordnung zulässig, ohne
     Verordnung und Bewilligung nicht, mit Bewilligung ja; ins Inland nur mit Bewilligung; im EWR
-    immer. -/
+    ist § 16 nicht anzuwenden. -/
 example :
-    zulaessig { richtung := .insAusland, verordnungFuerZielstaat := true } = true ∧
-    zulaessig { richtung := .insAusland } = false ∧
-    zulaessig { richtung := .insAusland, bewilligungErteilt := true } = true ∧
-    zulaessig { richtung := .insInland, bewilligungErteilt := true } = true ∧
-    zulaessig { richtung := .insInland } = false ∧
-    zulaessig { richtung := .insInland, innerhalbEwr := true } = true := by decide
+    pruefe16 { richtung := .insAusland, verordnungFuerZielstaat := true } = .zulaessig ∧
+    pruefe16 { richtung := .insAusland } = .unzulaessig ∧
+    pruefe16 { richtung := .insAusland, bewilligungErteilt := true } = .zulaessig ∧
+    pruefe16 { richtung := .insInland, bewilligungErteilt := true } = .zulaessig ∧
+    pruefe16 { richtung := .insInland } = .unzulaessig ∧
+    pruefe16 { richtung := .insInland, innerhalbEwr := true } = .nichtAnwendbar := by decide
 
 /-- Ergebnis der Prüfung, ob eine Bewilligung nach § 16 Abs 4 und 5 AÜG in Frage kommt. -/
 inductive Bewilligung where

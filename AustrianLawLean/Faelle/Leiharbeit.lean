@@ -130,13 +130,13 @@ theorem montage_kg :
     Begriff.beurteilung ⟨true, false, true, false⟩ = .ueberlassung [2, 3, 4] := by
   decide
 
-/-- Variante: Die Überlassung innerhalb des EWR braucht keine Bewilligung nach § 16; in einen
-    Drittstaat ohne Verordnung wäre sie ohne Bewilligung nicht zulässig; aus dem Drittstaat nach
+/-- Variante: Innerhalb des EWR ist § 16 nicht anzuwenden (keine Bewilligung nach § 16 nötig, ob sonst
+    zulässig, sagt § 16 nicht); in einen Drittstaat ohne Verordnung wäre sie ohne Bewilligung nicht zulässig; aus dem Drittstaat nach
     Österreich nur mit Bewilligung, und nicht bei einem Verstoß gegen das AÜG. -/
 theorem variante_ausland :
-    Grenzueberschreitend.zulaessig { richtung := .insAusland, innerhalbEwr := true } = true ∧
-    Grenzueberschreitend.zulaessig { richtung := .insAusland } = false ∧
-    Grenzueberschreitend.zulaessig { richtung := .insInland } = false ∧
+    Grenzueberschreitend.pruefe16 { richtung := .insAusland, innerhalbEwr := true } = .nichtAnwendbar ∧
+    Grenzueberschreitend.pruefe16 { richtung := .insAusland } = .unzulaessig ∧
+    Grenzueberschreitend.pruefe16 { richtung := .insInland } = .unzulaessig ∧
     Grenzueberschreitend.pruefeBewilligung ⟨true, true, true, true, false, false⟩ = .ausgeschlossen := by
   decide
 

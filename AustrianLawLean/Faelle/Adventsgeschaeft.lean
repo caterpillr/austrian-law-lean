@@ -12,8 +12,8 @@ Im Dezember 2026 fragt sich Anita, wann sie aufsperren darf. Am Dienstag, dem 8.
 Empfängnis), möchte sie wegen des Adventsgeschäfts aufmachen. Am Montag, dem 7. Dezember, sieht sie, dass ein
 Kunde um 21.10 Uhr noch im Laden ist. Am Donnerstag, dem 24. Dezember (Heiligabend), will sie die Blumen bis 17
 Uhr verkaufen und das Modegeschäft ebenfalls so lange offenhalten. Am Samstag, dem 26. Dezember
-(Stephanstag), möchte sie ebenfalls öffnen. Dazu möchte sie ihr Blumengeschäft sechs Tage die Woche von 6 bis
-21 Uhr offenhalten. Und im Warenautomaten vor dem Laden gibt es Blumen und Geschenkkarten, auch nachts.
+(Stephanstag), möchte sie ebenfalls öffnen. Dazu möchte sie ihr Blumengeschäft so lange offenhalten, wie das Gesetz je Tag erlaubt: Montag bis Freitag
+von 6 bis 21 Uhr und am Samstag von 6 bis 18 Uhr (zusammen 87 Stunden). Und im Warenautomaten vor dem Laden gibt es Blumen und Geschenkkarten, auch nachts.
 
 Welche Zeiten gelten, und was ändert sich, wenn der Landeshauptmann eine Verordnung nach § 4a oder § 5
 erlassen hat (deren Inhalt hier nur als Parameter angenommen wird)?
@@ -32,9 +32,14 @@ des Arbeitsruhegesetzes (`ARG.Feiertage`).
 * **Heiligabend und Stephanstag:** Am 24. Dezember darf die Blumenhandlung bis 18 Uhr offenhalten (§ 6 Abs 1),
   das Modegeschäft nur bis 14 Uhr; der 26. Dezember ist ein Feiertag und ein Samstag, also geschlossen zu halten
   (`anita_weihnachten`).
-* **72 Stunden:** Sechs Tage von 6 bis 21 Uhr sind 90 Stunden und damit mehr als das Höchstmaß von 72 Stunden
-  nach § 4 Abs 3; erst eine Verordnung nach § 4a Abs 2 (hier: 90 Stunden, Parameter) erlaubt das bei Blumen,
-  nicht aber im Modegeschäft (`anita_wochenstunden`).
+* **72 Stunden:** Montag bis Freitag von 6 bis 21 Uhr und Samstag von 6 bis 18 Uhr sind 87 Stunden und damit
+  mehr als das Höchstmaß von 72 Stunden nach § 4 Abs 3; erst eine Verordnung nach § 4a Abs 2 (hier: 90
+  Stunden, Parameter) erlaubt das bei Blumen, nicht aber im Modegeschäft (`anita_wochenstunden`). Der
+  Samstag reicht ohne Verordnung nur bis 18 Uhr (§ 4 Abs 1, § 3); auch das Modell der Verordnung `verordnung90`
+  setzt kein `samstagEnde`.
+* **Bernd (Bäckerei):** Die Bäckerei darf ab 5.30 Uhr aufsperren (§ 4 Abs 2), mit einer Festlegung nach § 4a
+  Abs 1 Z 1 Montag bis Freitag ab 5 Uhr, am Samstag weiter ab 5.30 Uhr (Annahme 4 in `Offenhaltezeiten`,
+  `bernd_baeckerei`).
 * **Automat:** Die Warenabgabe aus dem Automaten ist nach § 2 Z 1 ausgenommen; das Gesetz sagt dazu nichts über
   „erlaubt“, das Modell liefert `none` (`anita_automat`).
 * **Strafe:** Das Offenhalten am Feiertag ohne Verordnung ist nach der GewO zu bestrafen (§ 11 Satz 1); den Rahmen
@@ -108,16 +113,29 @@ theorem anita_weihnachten :
     fenster keine blumenhandlung ⟨2026, 12, 26⟩ = .geschlossen := by
   decide
 
-/-- Teil 4: Sechs Tage zu 15 Stunden (6 bis 21 Uhr) sind 90 Stunden: mehr als 72 Stunden; mit der angenommenen
-    Verordnung (90 Stunden) zulässig bei Blumen, nicht im Modegeschäft. -/
+/-- Teil 4: Fünf Tage zu 15 Stunden (6 bis 21 Uhr) und der Samstag zu 12 Stunden (6 bis 18 Uhr) sind 87 Stunden:
+    mehr als 72 Stunden; mit der angenommenen Verordnung (90 Stunden) zulässig bei Blumen, nicht im
+    Modegeschäft. -/
 theorem anita_wochenstunden :
-    wochenGesamt [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260)] = 90 * 60 ∧
+    wochenGesamt [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = 87 * 60 ∧
     gesamtOk keine .naturblumen
-      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260)] = false ∧
+      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = false ∧
     gesamtOk verordnung90 .naturblumen
-      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260)] = true ∧
+      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = true ∧
     gesamtOk verordnung90 .allgemein
-      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260)] = false := by
+      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = false := by
+  decide
+
+/-- Bernds Bäckerei-Filiale. -/
+def baeckerei : Verkaufsstelle := { betrieb := blumenladen, ware := .baeckerei }
+
+/-- Teil 4a: Die Bäckerei darf Montag, 7. Dezember ab 5.30 Uhr (330) bis 21 Uhr offen halten, mit einer
+    Festlegung nach § 4a Abs 1 Z 1 ab 5 Uhr (300); am Samstag, 5. Dezember, ab 5.30 Uhr bis 18 Uhr. -/
+theorem bernd_baeckerei :
+    fenster keine baeckerei ⟨2026, 12, 7⟩ = .offen 330 1260 ∧
+    fenster { ab5Uhr := true } baeckerei ⟨2026, 12, 7⟩ = .offen 300 1260 ∧
+    fenster keine baeckerei ⟨2026, 12, 5⟩ = .offen 330 1080 ∧
+    fenster { ab5Uhr := true } baeckerei ⟨2026, 12, 5⟩ = .offen 330 1080 := by
   decide
 
 /-- Teil 5: Der Automat ist nach § 2 Z 1 ausgenommen: das Gesetz regelt ihn nicht (`none`, nicht „erlaubt“). -/

@@ -178,7 +178,7 @@ example :
 
 /-- Beispiel zu § 6: Sonntag von 8 bis 12 Uhr gearbeitet (Minuten 1 920 bis 2 160) und Samstag von 14 bis 16
     Uhr (840 bis 960); der nächste Arbeitsbeginn ist Montag 6 Uhr (Minute 2 880 + 360 = 3 240). Das Fenster der
-    36 Stunden davor beginnt bei Minute 1 080 (Sonntag 6 Uhr): vom Samstag zählt nichts, vom Sonntag
+    36 Stunden davor beginnt bei Minute 1 080 (Samstag 18 Uhr): vom Samstag zählt nichts, vom Sonntag
     240 Minuten (4 Stunden). Wäre Beginn Montag 0 Uhr (Minute 2 880), begänne das Fenster bei 720 und beide
     Abschnitte zählten ganz. -/
 example :

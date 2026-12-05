@@ -68,7 +68,7 @@ Abfrage `ris.py judikatur "AÜG §6" --gericht Justiz` am 4. Dezember 2026 (6 Tr
 * **Beendigungspflicht (`ueberlasser_beendet_nur_bei_wissen_und_aufforderung`):** Der Überlasser muss
   die Überlassung nur beenden, wenn er weiß oder wissen muss, dass der Beschäftiger trotz Aufforderung
   die Pflichten nicht einhält; ohne Aufforderung oder bei Einhaltung besteht diese Pflicht nicht.
-* **14 Tage und drei Monate (`ende_mitteilung_rechtzeitig`):** Die Mitteilung vom Ende der Überlassung
+* **14 Tage und drei Monate (`ende_mitteilung_nur_ab_drei_monaten`):** Die Mitteilung vom Ende der Überlassung
   ist bei Überlassungen unter drei Monaten und bei unvorhersehbarem Ende nie vorgeschrieben; sie ist
   rechtzeitig, wenn sie mindestens 14 Tage vor dem Ende erfolgt (`endeMitteilungRechtzeitig`). Modell:
   die Dauer in ganzen Monaten, die Frist in Tagen.
@@ -157,7 +157,7 @@ def endeMitteilungspflichtig (dauerMonate : Nat) (unvorhersehbar : Bool) : Bool 
 def endeMitteilungRechtzeitig (tageVorEnde : Nat) : Bool := decide (14 ≤ tageVorEnde)
 
 /-- Satz: Unter drei Monaten oder bei unvorhersehbarem Ereignis keine Mitteilungspflicht. -/
-theorem ende_mitteilung_rechtzeitig (m : Nat) (u : Bool) :
+theorem ende_mitteilung_nur_ab_drei_monaten (m : Nat) (u : Bool) :
     (m < 3 → endeMitteilungspflichtig m u = false) ∧
     endeMitteilungspflichtig m true = false := by
   refine ⟨fun h => ?_, by simp [endeMitteilungspflichtig]⟩

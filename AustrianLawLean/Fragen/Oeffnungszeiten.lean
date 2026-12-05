@@ -51,12 +51,14 @@ theorem frage_kunde_bei_ende :
   decide
 
 open OeZG.Geltung OeZG.Offenhaltezeiten in
-/-- **Frage:** Darf ich mein Modegeschäft sechs Tage die Woche von 6 bis 21 Uhr offen halten (ohne Verordnung)?
-    **Antwort:** Nein, die Gesamtoffenhaltezeit darf in einer Kalenderwoche 72 Stunden nicht überschreiten
-    (§ 4 Abs 3 ÖZG); sechs Tage zu 15 Stunden sind 90 Stunden. -/
+/-- **Frage:** Darf ich mein Modegeschäft Montag bis Freitag von 6 bis 21 Uhr und am Samstag von 6 bis 18 Uhr
+    (also so lang, wie § 4 Abs 1 es je Tag erlaubt) offen halten (ohne Verordnung)? **Antwort:** Nein, die
+    Gesamtoffenhaltezeit darf in einer Kalenderwoche 72 Stunden nicht überschreiten (§ 4 Abs 3 ÖZG); fünf
+    Tage zu 15 Stunden und ein Tag zu 12 Stunden sind 87 Stunden. Länger als bis 18 Uhr am Samstag geht
+    ohnehin nicht (§ 4 Abs 1, § 3). -/
 theorem frage_72_stunden :
     gesamtOk keine .allgemein
-      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260)] = false := by
+      [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = false := by
   decide
 
 end AustrianLawLean.Fragen.Oeffnungszeiten

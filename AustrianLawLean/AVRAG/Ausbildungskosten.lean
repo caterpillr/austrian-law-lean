@@ -72,12 +72,14 @@ Wortlaut der Rechtssätze.
   der Betrag nach einem späteren Austritt nie höher als nach einem früheren.
 * **Nie mehr als die Kosten (`rueckersatz_hoechstens_kosten`):** Der Rückersatz übersteigt nie die
   tatsächlich aufgewendeten Ausbildungskosten samt (freigestellt fortgezahltem) Entgelt.
-* **Nach der Bindungsdauer nichts mehr (`nach_bindung_nichts`):** Wer erst nach vier Jahren (in
-  besonderen Fällen acht Jahren) nach dem Ende der Ausbildung ausscheidet, schuldet nichts.
+* **Nach der Bindungsdauer nichts mehr (`nach_bindung_nichts`, `nach_bindung_besonderer_fall_nichts`):**
+  Wer erst nach vier Jahren (48 Monate) nach dem Ende der Ausbildung ausscheidet, schuldet nichts; im
+  „besonderen Fall“ gilt dasselbe nach acht Jahren (96 Monate).
 * **Nicht aliquot heißt gar nichts (`nicht_aliquot_nichts`):** Eine Vereinbarung ohne Aliquotierung
   ist nach RS0124682 zur Gänze unwirksam, nicht bloß gekürzt.
-* **Der Arbeitgeber schadet sich selbst (`ag_kuendigung_kein_rueckersatz`,
-  `probezeit_kein_rueckersatz`):** Nach Probezeit, unbegründeter Entlassung, begründetem Austritt,
+* **Der Arbeitgeber schadet sich selbst (`ende_schliesst_aus_kein_rueckersatz`,
+  `ag_kuendigung_kein_rueckersatz`, `probezeit_kein_rueckersatz`):** Bei Auflösung in der Probezeit,
+  unbegründeter Entlassung, begründetem Austritt,
   Entlassung wegen dauernder Arbeitsunfähigkeit oder Arbeitgeberkündigung ohne Verschulden des
   Arbeitnehmers gibt es nichts zurück.
 
@@ -290,6 +292,30 @@ theorem nach_bindung_nichts (v : Vereinbarung) (ende : Ende) (m : Nat)
     simp [hoechstBindung, hb]; omega
   have h2 : hoechstBindung v.besondererFall < m := by simp [hoechstBindung, hb]; omega
   simp [rueckersatz, hs, hv, hk, hm, ha, h1, hn, he, h2]
+
+/-- Wie `nach_bindung_nichts` im besonderen Fall: nach 96 Monaten ist nichts mehr zu ersetzen. -/
+theorem nach_bindung_besonderer_fall_nichts (v : Vereinbarung) (ende : Ende) (m : Nat)
+    (hs : v.schriftlich = true) (hv : v.vorAusbildungMitHoehe = true)
+    (hk : v.ausbildungskosten = true) (hm : (v.minderjaehrig && !v.zustimmungVertreter) = false)
+    (ha : v.aliquotVereinbart = true) (hb : v.besondererFall = true)
+    (hd : 96 < m) (hbm : v.bindungMonate ≤ 96) (hn : v.bindungMonate ≠ 0)
+    (he : endeSchliesstAus ende = false) :
+    rueckersatz v ende m = .keiner .nachBindungOderBefristung := by
+  have h1 : ¬ (hoechstBindung v.besondererFall < v.bindungMonate) := by
+    simp [hoechstBindung, hb]; omega
+  have h2 : hoechstBindung v.besondererFall < m := by simp [hoechstBindung, hb]; omega
+  simp [rueckersatz, hs, hv, hk, hm, ha, h1, hn, he, h2]
+
+/-- Schließt das Ende des Arbeitsverhältnisses den Rückersatz aus (Abs 4 Z 1 bis 5), ist nichts zu
+    ersetzen, sofern die vorherigen Hürden genommen sind. -/
+theorem ende_schliesst_aus_kein_rueckersatz (v : Vereinbarung) (ende : Ende) (m : Nat)
+    (hs : v.schriftlich = true) (hv : v.vorAusbildungMitHoehe = true)
+    (hk : v.ausbildungskosten = true) (hm : (v.minderjaehrig && !v.zustimmungVertreter) = false)
+    (ha : v.aliquotVereinbart = true) (hb : v.bindungMonate ≤ hoechstBindung v.besondererFall)
+    (hn : v.bindungMonate ≠ 0) (he : endeSchliesstAus ende = true) :
+    rueckersatz v ende m = .keiner .endeSchliesstAus := by
+  have h1 : ¬ (hoechstBindung v.besondererFall < v.bindungMonate) := by omega
+  simp [rueckersatz, hs, hv, hk, hm, ha, h1, hn, he]
 
 /-- In der Probezeit ist nie etwas zu ersetzen, sofern die vorherigen Hürden genommen sind. -/
 theorem probezeit_kein_rueckersatz (v : Vereinbarung) (m : Nat)

@@ -20,7 +20,8 @@ Urlaub 140 Euro. Vereinbart sind 8 Stunden täglich und 40 Stunden wöchentlich.
 *Urlaub.* Im Oktober 2026 teilt Nora dem Arbeitgeber mit, dass sie im Jänner 2027 zwölf Werktage Urlaub
 antreten will. Der Arbeitgeber ist nicht einverstanden; auch die Verhandlungen mit dem Betriebsrat bringen
 nichts. Er klagt nicht. Nora möchte ihren Urlaub lieber in drei Blöcken zu je zwölf Werktagen nehmen. Im
-Jänner erkrankt sie im Urlaub: sieben Kalendertage mit fünf Werktagen, sie meldet das rechtzeitig und legt
+Jänner erkrankt sie im Urlaub: sieben Kalendertage mit fünf Werktagen (ein Feiertag liegt dabei; sieben
+Kalendertage ohne Feiertag enthalten sechs Werktage), sie meldet das rechtzeitig und legt
 ein ärztliches Zeugnis vor. Aus dem Urlaubsjahr 2023/24 hat sie noch 8 Werktage Resturlaub, aus 2025/26 noch
 4 Werktage; im Dezember 2026 hat ihr der Arbeitgeber nie ein Schreiben zum Verfall geschickt.
 
@@ -75,10 +76,12 @@ Urlaubsentgelt (`UrlG.Urlaubsentgelt`), Ersatzleistung (`UrlG.Ersatzleistung`), 
 * **Ruhezeit, Pause, Wochenendruhe (`nora_ruhe`):** Die Ruhezeit von acht Stunden zwischen Freitag 22 Uhr und
   Samstag 6 Uhr ist unzulässig; selbst mit einer Kollektivvertragsklausel zur Verkürzung auf acht Stunden
   braucht es weitere Maßnahmen im Kollektivvertrag (§ 12 Abs 2 AZG). Die Pause von 20 Minuten bei acht Stunden
-  genügt nur mit einer Verkürzung durch Betriebsvereinbarung (§ 11 Abs 5 AZG). Die Wochenendruhe (Samstag 10
-  Uhr bis Montag 6 Uhr, 44 Stunden) ist in Ordnung, Arbeit bis 14 Uhr am Samstag wäre es nicht (§ 3 ARG). Die
-  zwei Stunden am Sonntag fallen in die Wochenendruhe und begründen 120 Minuten Ersatzruhe in der folgenden
-  Woche (§ 6 ARG).
+  genügt nur mit einer Verkürzung durch Betriebsvereinbarung (§ 11 Abs 5 AZG). Das Fenster von
+  Samstag 10 Uhr bis Montag 6 Uhr (44 Stunden) wäre als Wochenendruhe lang genug, Arbeit bis 14 Uhr am
+  Samstag wäre es nicht (§ 3 ARG; `wochenendruheOk` prüft nur dieses Fenster). Doch Nora arbeitet am Sonntag von
+  10 bis 12 Uhr und unterbricht die Ruhe damit: Das ist nur zulässig, wenn eine Ausnahme nach §§ 10 bis 18 ARG
+  greift (nicht modelliert), und begründet dann 120 Minuten Ersatzruhe in der folgenden Woche (§ 6 ARG).
+  Ohne Ausnahme wäre die Sonntagsarbeit selbst ein Verstoß.
 * **Der 8. Dezember (`nora_feiertag`):** Mariä Empfängnis ist ein Feiertag nach § 7 Abs 2 ARG; wer arbeitet,
   bekommt Feiertagsentgelt und Arbeitsentgelt: bei 140 Euro Tagesentgelt 280 Euro (§ 9 Abs 1 und 5 ARG), mit
   Zeitausgleich nur 140 Euro.
@@ -124,7 +127,7 @@ theorem nora_urlaub :
     UrlG.Anspruch.teilungZulaessig [12, 24] = true := by
   decide
 
-/-- Teil 2: Sieben Kalendertage Krankheit mit fünf Werktagen im zwölftägigen Urlaub: Nur sieben Tage gelten als
+/-- Teil 2: Sieben Kalendertage Krankheit mit fünf Werktagen (Feiertag dabei) im zwölftägigen Urlaub: Nur sieben Tage gelten als
     verbraucht, fünf bleiben. Ohne Meldung und Zeugnis blieben alle zwölf angerechnet. -/
 theorem nora_erkrankung :
     UrlG.Anspruch.urlaubstageAngerechnet 12 5 7 false false true = 7 ∧
@@ -154,7 +157,7 @@ def urlaubsjahr : UrlG.Ersatzleistung.Urlaubsjahr := ⟨36, 182, 365, 7⟩
 
 /-- Teil 5: Ersatzleistung bei Kündigung durch Nora: (36 mal 182 minus 7 mal 365) mal 14 000 durch 365 =
     153 309 Cent (1 533,09 Euro); beim unberechtigten vorzeitigen Austritt (Basis 24 Werktage):
-    69 538 Cent (695,39 Euro). Dazu gebühren 4 Werktage für den nicht verjährten Rest aus 2025/26 (der Rest
+    69 539 Cent (695,39 Euro). Dazu gebühren 4 Werktage für den nicht verjährten Rest aus 2025/26 (der Rest
     von 2023/24 ist nach 30 Monaten nach § 4 Abs 5 verjährt). Eine Rückzahlung gibt es nicht, und nach dem
     Gesetz bis 31. Oktober 2022 hätte der unberechtigte Austritt nichts gegeben. -/
 theorem nora_ersatzleistung :
@@ -182,10 +185,11 @@ theorem nora_woche :
 
 /-- Teil 7: Die Ruhezeit von 8 Stunden ist unzulässig, auch bei Verkürzungsklausel ohne weitere Maßnahmen; mit
     weiteren Maßnahmen im Kollektivvertrag wäre sie verkürzt mit Ausgleich zulässig (drei Stunden Ausgleich binnen
-    zehn Tagen). Die Pause von 20 Minuten genügt bei acht Stunden nur mit Verkürzung. Die Wochenendruhe (Samstag
-    10 Uhr, Minute 600, bis Montag 6 Uhr, Minute 3 240: 2 640 Minuten) ist in Ordnung, mit Dienstende Samstag
-    14 Uhr (Minute 840) nicht. Die Sonntagsarbeit von 10 bis 12 Uhr (Minute 2 040 bis 2 160) gibt 120 Minuten
-    Ersatzruhe. -/
+    zehn Tagen). Die Pause von 20 Minuten genügt bei acht Stunden nur mit Verkürzung. Das Fenster der
+    Wochenendruhe (Samstag 10 Uhr, Minute 600, bis Montag 6 Uhr, Minute 3 240: 2 640 Minuten) ist lang genug,
+    mit Dienstende Samstag 14 Uhr (Minute 840) nicht. Die Sonntagsarbeit von 10 bis 12 Uhr (Minute 2 040 bis
+    2 160) unterbricht diese Ruhe, ist also nur mit einer Ausnahme nach §§ 10 bis 18 ARG zulässig (nicht
+    modelliert), und gibt dann 120 Minuten Ersatzruhe. -/
 theorem nora_ruhe :
     AZG.Ruhezeiten.taeglicheRuhezeit 8 false false = .unzulaessig ∧
     AZG.Ruhezeiten.taeglicheRuhezeit 8 true false = .unzulaessig ∧

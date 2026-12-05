@@ -168,7 +168,9 @@ example :
     entgeltstunden 20 30 10 true true = 20 ∧
     entgeltstunden 20 30 10 false false = 20 := by decide
 
-/-- § 10 Abs 5 AÜG: Kündigungsfrist des Überlassers in Tagen. Mindestens 14 Tage; länger, wenn Gesetz,
+/-- § 10 Abs 5 AÜG: Kündigungsfrist in Tagen für die Kündigung des Vertrags zwischen Arbeitskraft und
+    Überlasser (der Wortlaut nennt keine Partei; das Modell rechnet mit der Arbeitgeberfrist des
+    Überlassers). Mindestens 14 Tage; länger, wenn Gesetz,
     Kollektivvertrag oder Arbeitsvertrag es verlangen. `gesetzlich` ist die Frist nach Gesetz; sie ist
     0 zu setzen, wenn ein Kollektivvertrag nach Satz 2 vom ABGB abweicht (der Kollektivvertrag
     ersetzt sie dann durch `kollektivvertrag`). -/

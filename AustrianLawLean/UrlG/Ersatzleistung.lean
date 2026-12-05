@@ -51,8 +51,12 @@ Abgefragt: OGH zu § 10 UrlG (38 Treffer am 4. 12. 2026).
 
 * **Austritt ohne wichtigen Grund (`austritt_neu_nie_weniger_als_alt`, `austritt_neu_gegenueber_alt`):** Nach
   der geltenden Fassung gibt es auch beim unberechtigten Austritt eine Ersatzleistung für die ersten vier
-  Wochen des laufenden Urlaubsjahres; nach der früheren Fassung gab es nichts. Die neue Fassung ist nie
-  schlechter für den Arbeitnehmer, und bei Ausmaß 30 und halbem Urlaubsjahr gibt es 12 statt 0 Werktage.
+  Wochen des laufenden Urlaubsjahres; nach dem **Wortlaut** der früheren Fassung gab es nichts. Nach
+  RS0133974 (oben; sie betrifft die alte Fassung) war § 10 Abs 2 UrlG alt für den unionsrechtlichen
+  Mindesturlaub von vier Wochen schon vorher unanwendbar; der Unterschied zwischen alt und neu gilt
+  daher nur für den Wortlaut, nicht für die Rechtslage (`ersatzZaehlerAlt` modelliert den Wortlaut). Die
+  neue Fassung ist nie schlechter für den Arbeitnehmer, und bei Ausmaß 30 und halbem Urlaubsjahr gibt es
+  12 statt 0 Werktage.
 * **Austritt nie besser als sonst (`austritt_nie_mehr`):** Beim unberechtigten Austritt gebührt nie mehr
   als bei jeder anderen Beendigung.
 * **Ersatzleistung oder Rückzahlung, nie beides (`nie_beides`):** Wer Ersatzleistung für das laufende Jahr
@@ -153,8 +157,10 @@ def vorjahreWerktage (reste : List (Nat × Nat)) (karenzMonate : Nat) : Nat :=
 /-- § 10 Abs 5: Die Ersatzleistung gebührt den Erben, wenn das Arbeitsverhältnis durch Tod endet. -/
 def gebuehrtErben (b : Beendigung) : Bool := decide (b = .tod)
 
-/-- Frühere Fassung des § 10 Abs 2 (bis 31. Oktober 2022): Bei Austritt ohne wichtigen Grund gebührt keine
-    Ersatzleistung für das laufende Urlaubsjahr. -/
+/-- Frühere Fassung des § 10 Abs 2 (bis 31. Oktober 2022), nur ihr **Wortlaut**: Bei Austritt ohne wichtigen
+    Grund gebührt keine Ersatzleistung für das laufende Urlaubsjahr. Nach RS0133974 (OGH, EuGH C-233/20)
+    war diese Regel für den Mindesturlaub von vier Wochen schon damals unanwendbar; die Funktion bildet den
+    Wortlaut ab, nicht die damalige Rechtslage. -/
 def ersatzZaehlerAlt (b : Beendigung) (u : Urlaubsjahr) : Nat :=
   if b = .unberechtigterAustritt then 0 else u.ausmass * u.dienstTage - u.verbraucht * u.jahrestage
 

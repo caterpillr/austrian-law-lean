@@ -33,7 +33,7 @@ open UrlG.Anspruch in
     gutgeschrieben?
     **Antwort:** Nein, erst wenn die Erkrankung länger als drei Kalendertage dauert (§ 5 Abs 1 UrlG), und
     nur, wenn ich sie rechtzeitig melde und danach ein ärztliches Zeugnis vorlege (§ 5 Abs 3 UrlG). Dauert sie
-    sieben Kalendertage mit fünf Werktagen, gelten nur sieben der zwölf Urlaubstage als verbraucht. -/
+    sieben Kalendertage mit fünf Werktagen (ein Feiertag ist dabei; sonst wären es sechs), gelten nur sieben der zwölf Urlaubstage als verbraucht. -/
 theorem frage_krankheit_im_urlaub :
     urlaubstageAngerechnet 12 3 3 false false true = 12 ∧
     urlaubstageAngerechnet 12 5 7 false false true = 7 ∧

@@ -272,9 +272,12 @@ theorem zeitausgleich_mindestens (k : Bool) (h : Nat) (hh : h < 36)
   · omega
 
 /-- Befund (RS0101803): Der Feiertag im Krankenstand zählt nicht für den Anspruch nach § 2 EFZG: Mit einem
-    Feiertag im Krankenstand sind es einen Tag weniger verbraucht; mehr als verbraucht wird nie abgezogen. -/
+    Feiertag im Krankenstand sind es einen Tag weniger verbraucht; die Feiertage (höchstens alle
+    Krankenstandstage) werden vollständig abgezogen, ohne Feiertag ändert sich nichts. -/
 theorem krankenstand_feiertag_zaehlt_nicht (k f : Nat) :
-    krankenstandstageVerbraucht k f ≤ k ∧ krankenstandstageVerbraucht k 0 = k := by
+    (f ≤ k → krankenstandstageVerbraucht k f + f = k) ∧
+    (0 < f → f ≤ k → krankenstandstageVerbraucht k f < k) ∧
+    krankenstandstageVerbraucht k 0 = k := by
   unfold krankenstandstageVerbraucht
   omega
 

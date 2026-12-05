@@ -92,10 +92,13 @@ OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die er
   (Abs 2). Das Modell sagt dann `abs1GiltNicht`, nicht „kein Eintritt“, weil die Folge außerhalb von
   Abs 1 liegt (Insolvenzrecht, nicht modelliert). Ohne Betriebsübergang gibt es hier keine Aussage
   (`keinBetriebsuebergang`).
-* **Zwei Gründe für den Widerspruch, ein Monat (`widerspruch_nur_bei_nichtuebernahme`):** Widerspruch
-  gibt es nur, wenn der Erwerber den kollektivvertraglichen Bestandschutz oder die betrieblichen
-  Pensionszusagen nicht übernimmt (Abs 4), und nur binnen eines Monats ab Ablehnung. Übernimmt er beides, gibt es
-  im Modell keinen Widerspruch.
+* **Zwei Gründe für den Widerspruch, ein Monat (`widerspruch_nur_bei_nichtuebernahme`):** Nach dem
+  Wortlaut des § 3 Abs 4 gibt es den Widerspruch, wenn der Erwerber den kollektivvertraglichen
+  Bestandschutz oder die betrieblichen Pensionszusagen nicht übernimmt, und zwar binnen eines Monats ab
+  Ablehnung. Übernimmt er beides, gibt es **im Modell** keinen Widerspruch. Das ist nicht das ganze
+  Recht: Nach RS0126635 (voller Wortlaut: kein *allgemeines* Widerspruchsrecht) kann der OGH einen
+  Widerspruch auch aus gleichgewichtigen Gründen, bei der Person des Arbeitgebers als Vertragsinhalt oder
+  bei Rechtsmissbrauch zulassen; das ist nicht modelliert (siehe unten).
 * **Ein Jahr Sperre für den Einzelvertrag (`sperre_ein_jahr`):** Eine Verschlechterung der
   kollektivvertraglichen Arbeitsbedingungen durch Einzelvertrag ist innerhalb eines Jahres nach dem
   Betriebsübergang gesperrt (§ 4 Abs 1 Satz 2). Danach sagt § 4 dazu nichts mehr; das ist keine Erlaubnis
@@ -112,7 +115,8 @@ OGH, Abfrage `ris.py judikatur "AVRAG §3" --gericht Justiz` (71 Treffer, die er
 * **Lösungsrecht bei Verschlechterung (`loesung_nur_binnen_eines_monats`):** Binnen eines Monats ab
   Erkennen, mit den Ansprüchen wie bei Arbeitgeberkündigung (§ 3 Abs 5).
 
-**Annahmen:** (1) Fristen „innerhalb eines Monats“ sind ganze Monate seit dem Ereignis (höchstens 1);
+**Annahmen:** (1) Fristen „innerhalb eines Monats“ sind die auf ganze, begonnene Monate **aufgerundeten**
+Monate seit dem Ereignis (höchstens 1; mit abgerundeten Monaten ließe `≤ 1` bis unter zwei Monate zu);
 tagesgenaue Fristenberechnung und Fristbeginn (Ablehnung, Erkennenmüssen, Fristsetzung) sind
 Eingabewerte. (2) Beträge in Cent. (3) Ob wesentlich verschlechtert wurde, ist ein unbestimmter
 Begriff und Parameter. (4) Fehlt bei § 5 Abs 1 der Vorbehalt, nimmt das Modell die Übernahme an
@@ -121,6 +125,13 @@ Wortlaut von § 5**).
 
 ## Nicht modelliert
 
+* **Haftung nach § 6 Abs 1** (Veräußerer und Erwerber haften zur ungeteilten Hand für Verpflichtungen aus
+  der Zeit vor dem Übergang; Grenze der Haftung nach RS0112978) ist zitiert, aber nicht modelliert;
+  ebenso § 6 Abs 2 Satz 2 (Betriebspension, fünf Jahre).
+* **Konkurs und Betriebsrat:** Die Ausnahme des § 3 Abs 2 gilt nach RS0108285 nur bei gerichtlich
+  eröffnetem Konkurs; nach RS0120564 gehen Betriebsratsmitglieder auch im Konkurs über (Abfrage am
+  5. Dezember 2026, hier nicht modelliert; das Modell kennt `konkurs` als Parameter ohne diese
+  Unterscheidung).
 * Ob ein Betriebsübergang vorliegt (RS0082749, Gesamtwürdigung); Kündigungsverbot wegen des Übergangs
   und Unionsrecht (Richtlinie 2001/23/EG); Informationspflichten über die Mitteilung nach Abs 3 hinaus
   (Frist, Form), Betriebsvereinbarungen (§§ 31, 32 ArbVG) und Rechtsfolge des Abs 5 Satz 2 im

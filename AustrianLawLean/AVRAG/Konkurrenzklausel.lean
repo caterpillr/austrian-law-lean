@@ -124,6 +124,9 @@ das Modell zuerst und gibt dann gegebenenfalls ihre Unwirksamkeit aus.
 
 * Das richterliche Mäßigungsrecht für Konventionalstrafen (§ 2e AVRAG, § 1336 Abs 2 ABGB): Die
   Höchstgrenze nach Abs 5 ist eine Obergrenze, die das Gericht weiter senken kann.
+* § 2c Abs 5 Satz 3 und 4: Hat der Arbeitnehmer eine Konventionalstrafe versprochen, kann der
+  Arbeitgeber nur die verwirkte Strafe verlangen; ein Anspruch auf Erfüllung oder auf Ersatz eines
+  weiteren Schadens ist ausgeschlossen. Das Modul prüft nur die Höchstgrenze der Strafe.
 * Das Nettomonatsentgelt wird vom Aufrufer eingesetzt; die Berechnung (Lohnsteuer, Sozialversicherung)
   ist nicht Teil des Moduls. Die Sonderzahlungen bleiben nach Abs 2 und 5 jeweils außer Acht und
   sind daher kein Eingabewert.
