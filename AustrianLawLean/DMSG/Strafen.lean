@@ -1,0 +1,220 @@
+import AustrianLawLean.DMSG.Veraenderung
+import AustrianLawLean.DMSG.Bodenfunde
+
+/-!
+# Strafbestimmungen (§ 37 DMSG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (BGBl. I Nr. 41/2024). DMSG § 37 (`NOR40261044`). Eine
+Abfrage mit `--datum 2030-01-01` liefert dieselbe Dokumentnummer; eine angekündigte Änderung gibt es im RIS
+nicht. Die Beträge stehen nur hier im Wortlaut des RIS; es gibt keine Valorisierung im Text.
+
+Zitate (Auszüge, Delikte und Strafrahmen wörtlich):
+* **§ 37 Abs 1 DMSG:** „Wer entgegen § 4 Abs. 2 und Abs. 3 ein Einzeldenkmal oder ein als Einheit unter
+  Denkmalschutz gestelltes Ensemble oder eine als Einheit unter Denkmalschutz gestellte Sammlung zerstört,
+  ist, wenn die Tat nicht nach einer anderen Bestimmung mit strengerer gerichtlicher Strafe bedroht ist, vom
+  Einzelrichter des Landesgerichts mit einer Geldstrafe bis zu 360 Tagessätzen zu bestrafen.“
+* **§ 37 Abs 2 DMSG:** „Wer vorsätzlich 1. entgegen § 4 Abs. 1 ein Denkmal nicht in einem ordnungsgemäßen
+  Zustand hält oder entgegen § 4 Abs. 2und Abs. 3 ein Denkmal verändert, [...] ist von der
+  Bezirksverwaltungsbehörde mit Geldstrafe bis 50 800 Euro zu bestrafen.“
+* **§ 37 Abs 3 DMSG:** „Wer vorsätzlich 1. entgegen § 6 Abs. 5 ein Denkmal aus einer Sammlung veräußert,
+  belastet oder erwirbt oder 2. entgegen § 10 Abs. 1 Nachforschungen ohne die hiefür vorgesehene Bewilligung
+  durchführt, ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis 25 400 Euro zu bestrafen. Auch können
+  die aus einer Sammlung ohne Bewilligung gemäß § 6 Abs. 5 veräußerten Gegenstände sowie die aus einer
+  Nachforschung stammenden Gegenstände für verfallen erklärt werden.“
+* **§ 37 Abs 4 DMSG** (Auszug): „Wer vorsätzlich 1. Fundmeldungen gemäß § 8 unterlässt oder unrichtig
+  erstattet, 2. den Zustand einer Fundstelle oder der Fundgegenstände entgegen den Bestimmungen des § 9
+  Abs. 1 und 2 verändert, [...] 5. Metallsuchgeräte entgegen der Bestimmung des § 10 Abs. 2 verwendet, [...]
+  ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis 5 000 Euro zu bestrafen.“
+* **§ 37 Abs 5 DMSG:** „Wer vorsätzlich 1. ohne Bewilligung gemäß § 6 Abs. 1 ein Denkmal veräußert oder 2. die
+  gemäß § 6 Abs. 4 vorgesehene Verständigung des Bundesdenkmalamtes von der Veräußerung eines Denkmals
+  unterlässt, ist von der Bezirksverwaltungsbehörde mit Geldstrafe bis 2 100 Euro zu bestrafen.“
+* **§ 37 Abs 7 DMSG:** „Bei den Entscheidungen gemäß den Abs. 2 bis 5 sind Kriterien der Verhältnismäßigkeit
+  und Zumutbarkeit zu berücksichtigende Umstände.“
+* **§ 37 Abs 9 DMSG** (Ende): „die Frist endet jedenfalls fünf Jahre nach Beendigung der Tat.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt wurden die Kernnormen des Pakets beim VwGH (`ris.py judikatur "DMSG §1"`, `"DMSG §3"`, `"DMSG §5"`
+und `"DMSG §8"`, `"DMSG §10"`); zu § 37 wurde nicht eigens abgefragt, keine Rechtsprechung verwendet.
+
+## Befunde
+
+Annahme: Beträge in Cent (Euro mal 100); Tagessätze sind eigene Einheit. Die Höhe der tatsächlichen Strafe
+ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
+* **Zerstörung vor das Gericht, alles andere zur Bezirksverwaltungsbehörde (`nur_zerstoerung_gerichtlich`):**
+  Nur die Zerstörung nach Abs 1 ist gerichtlich strafbar (Landesgericht, bis 360 Tagessätze); alle anderen
+  Delikte sind Verwaltungsübertretungen mit Höchstbeträgen von 2 100 bis 50 800 Euro.
+* **Rangfolge der Verwaltungsstrafen (`rangfolge_hoechstbetraege`):** Verändern oder Nichterhalten (50 800
+  Euro) vor Nachforschung ohne Bewilligung (25 400 Euro) vor Fundmeldung, Fundstelle und Metallsuchgerät
+  nach § 10 Abs 2 (5 000 Euro) vor Veräußerung ohne Bewilligung (2 100 Euro).
+* **Ohne Vorsatz keine Verwaltungsstrafe nach § 37 (`fahrlaessig_nicht_nach_37`):** Abs 2 bis 5 verlangen
+  Vorsatz; wer fahrlässig verändert oder nicht meldet, ist nach § 37 nicht strafbar (das heißt nicht, dass
+  keine Wiederherstellung nach § 36 angeordnet werden kann, nicht modelliert).
+* **Sondengänger (`fund_delikte_beispiel`):** Der Sondengänger ohne Bewilligung auf einem Acker (Nachforschung
+  nach § 10 Abs 1) riskiert bis 25 400 Euro und den Verfall der gefundenen Gegenstände; wer das Gerät auf
+  geschütztem Grund zu einem anderen Zweck benutzt (§ 10 Abs 2), bis 5 000 Euro.
+* **Absolute Grenze (`nach_fuenf_jahren_nicht_mehr`):** Nach fünf Jahren (60 Monate) seit Beendigung der Tat
+  ist die Verfolgung nach Abs 9 jedenfalls ausgeschlossen; der Beginn der Frist ab Kenntnis des
+  Bundesdenkmalamtes ist nicht modelliert.
+
+## Nicht modelliert
+
+* Die Zuständigkeit im Einzelnen, das Verfahren nach dem VStG, die Strafbemessung und die Berücksichtigung
+  von Verhältnismäßigkeit und Zumutbarkeit (§ 37 Abs 7; Ermessen), Äußerung des Bundesdenkmalamtes (Abs 8).
+* Ob Abs 1 Vorsatz verlangt (der Wortlaut sagt es nicht ausdrücklich; das Modell beurteilt die Zerstörung
+  unabhängig vom Parameter `vorsatz`), die Subsidiarität gegenüber strengeren gerichtlichen Strafen (etwa
+  schwere Sachbeschädigung, StGB).
+* Weitere Delikte des § 37 (Abs 2 Z 2 und 3, Abs 3 Z 1, Abs 4 Z 3, 4, 6 bis 8), Wertersatzstrafe (Abs 6),
+  Verjährungsbeginn (Abs 9 Satz 1), Verfall (Abs 3 Satz 2; ob er den Eigentumsanteil nach § 399 ABGB
+  verdrängt, ist offen), Verbleib der Gelder (Abs 10).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.DMSG.Strafen
+
+open Bodenfunde (sondengaenger)
+
+/-- Delikte des § 37, die das Paket modelliert. -/
+inductive Delikt where
+  /-- Abs 1: Zerstörung eines Einzeldenkmals, geschützten Ensembles oder einer geschützten Sammlung. -/
+  | zerstoerung
+  /-- Abs 2 Z 1: Veränderung entgegen § 4 Abs 2 und 3. -/
+  | veraenderung
+  /-- Abs 2 Z 1: Denkmal nicht in ordnungsgemäßem Zustand gehalten (§ 4 Abs 1). -/
+  | erhaltungspflichtVerletzt
+  /-- Abs 3 Z 2: Nachforschung ohne Bewilligung (§ 10 Abs 1). -/
+  | nachforschungOhneBewilligung
+  /-- Abs 4 Z 1: Fundmeldung nach § 8 unterlassen oder unrichtig erstattet. -/
+  | fundmeldungUnterlassen
+  /-- Abs 4 Z 2: Fundstelle oder Fundgegenstände entgegen § 9 Abs 1 und 2 verändert. -/
+  | fundstelleVerandert
+  /-- Abs 4 Z 5: Metallsuchgerät entgegen § 10 Abs 2 verwendet. -/
+  | metallsuchgeraetAufGeschuetztemGrund
+  /-- Abs 5 Z 1: ohne Bewilligung gemäß § 6 Abs 1 ein Denkmal veräußert. -/
+  | veraeusserungOhneBewilligung
+  deriving DecidableEq, Repr
+
+/-- Zuständige Behörde. -/
+inductive Behoerde where
+  /-- Abs 1: Einzelrichter des Landesgerichts. -/
+  | landesgericht
+  /-- Abs 2 bis 5: Bezirksverwaltungsbehörde. -/
+  | bezirksverwaltungsbehoerde
+  deriving DecidableEq, Repr
+
+/-- Höchststrafe: Tagessätze (Abs 1) oder Euro-Cent (Abs 2 bis 5). -/
+inductive Hoechststrafe where
+  | tagessaetze (n : Nat)
+  | geldCent (cent : Nat)
+  deriving DecidableEq, Repr
+
+/-- Strafrahmen. -/
+structure Rahmen where
+  behoerde : Behoerde
+  hoechst : Hoechststrafe
+  deriving DecidableEq, Repr
+
+/-- § 37: Der Strafrahmen, falls das Delikt nach § 37 strafbar ist (`none`: nicht nach § 37 strafbar, weil
+    der Vorsatz fehlt). Für die Zerstörung (Abs 1) liest die Funktion den Vorsatz nicht (siehe
+    **Nicht modelliert**). -/
+def rahmen (d : Delikt) (vorsatz : Bool) : Option Rahmen :=
+  match d with
+  | .zerstoerung => some ⟨.landesgericht, .tagessaetze 360⟩
+  | .veraenderung | .erhaltungspflichtVerletzt =>
+    if vorsatz then some ⟨.bezirksverwaltungsbehoerde, .geldCent 5080000⟩ else none
+  | .nachforschungOhneBewilligung =>
+    if vorsatz then some ⟨.bezirksverwaltungsbehoerde, .geldCent 2540000⟩ else none
+  | .fundmeldungUnterlassen | .fundstelleVerandert | .metallsuchgeraetAufGeschuetztemGrund =>
+    if vorsatz then some ⟨.bezirksverwaltungsbehoerde, .geldCent 500000⟩ else none
+  | .veraeusserungOhneBewilligung =>
+    if vorsatz then some ⟨.bezirksverwaltungsbehoerde, .geldCent 210000⟩ else none
+
+/-- Höchstbetrag in Cent für die Verwaltungsstrafen (`none` bei Tagessätzen oder ohne Strafbarkeit). -/
+def hoechstCent (d : Delikt) (vorsatz : Bool) : Option Nat :=
+  match rahmen d vorsatz with
+  | some ⟨_, .geldCent c⟩ => some c
+  | _ => none
+
+/-- Welches Delikt verwirklicht die verbotene Suche aus dem Bodenfund-Modell? Die Nachforschung ohne
+    Bewilligung nach § 10 Abs 1 oder die Verwendung des Metallsuchgeräts nach § 10 Abs 2. -/
+def deliktFuerSuche (n : Bodenfunde.Nachforschung) : Option Delikt :=
+  if Bodenfunde.verbotenAbs1 n then some .nachforschungOhneBewilligung
+  else if Bodenfunde.verbotenAbs2 n then some .metallsuchgeraetAufGeschuetztemGrund
+  else none
+
+/-- § 37 Abs 3 Satz 2: Die aus einer Nachforschung ohne Bewilligung stammenden Gegenstände können für
+    verfallen erklärt werden (Ermessen der Behörde, hier nur die Möglichkeit). -/
+def verfallMoeglich (d : Delikt) : Bool :=
+  match d with
+  | .nachforschungOhneBewilligung => true
+  | _ => false
+
+/-- Befund (§ 37): Nur die Zerstörung ist gerichtlich strafbar; alle anderen Delikte sind
+    Verwaltungsübertretungen der Bezirksverwaltungsbehörde. -/
+theorem nur_zerstoerung_gerichtlich (d : Delikt) (v : Bool) (r : Rahmen) (h : rahmen d v = some r) :
+    r.behoerde = .landesgericht ↔ d = .zerstoerung := by
+  cases d <;> cases v <;> simp [rahmen] at h <;> subst h <;> simp
+
+/-- Befund (§ 37 Abs 2 bis 5): Ohne Vorsatz ist keines der Verwaltungsdelikte nach § 37 strafbar. -/
+theorem fahrlaessig_nicht_nach_37 (d : Delikt) (h : d ≠ .zerstoerung) : rahmen d false = none := by
+  cases d <;> simp_all [rahmen]
+
+/-- Befund (§ 37 Abs 2 bis 5): Rangfolge der Höchstbeträge (vorsätzlich), in Cent: Veränderung 50 800 Euro,
+    Nachforschung 25 400 Euro, Fund- und Metallsuchgerät-Delikte 5 000 Euro, Veräußerung 2 100 Euro. -/
+theorem rangfolge_hoechstbetraege :
+    hoechstCent .veraenderung true = some 5080000 ∧
+    hoechstCent .erhaltungspflichtVerletzt true = some 5080000 ∧
+    hoechstCent .nachforschungOhneBewilligung true = some 2540000 ∧
+    hoechstCent .fundmeldungUnterlassen true = some 500000 ∧
+    hoechstCent .fundstelleVerandert true = some 500000 ∧
+    hoechstCent .metallsuchgeraetAufGeschuetztemGrund true = some 500000 ∧
+    hoechstCent .veraeusserungOhneBewilligung true = some 210000 ∧
+    hoechstCent .zerstoerung true = none := by
+  decide
+
+/-- Befund (§ 10 Abs 1 und 2, § 37 Abs 3 und 4): Der Sondengänger ohne Bewilligung auf dem Acker verwirklicht
+    die Nachforschung ohne Bewilligung (bis 25 400 Euro, Verfall möglich); suchte er nicht nach Denkmalen,
+    benutzte aber das Gerät auf geschütztem Grund, die Metallsuchgerät-Übertretung (bis 5 000 Euro);
+    bei Bewilligung oder bei der Ringsuche auf einer gewöhnlichen Wiese nichts. -/
+theorem fund_delikte_beispiel :
+    deliktFuerSuche sondengaenger = some .nachforschungOhneBewilligung ∧
+    verfallMoeglich .nachforschungOhneBewilligung = true ∧
+    deliktFuerSuche { sondengaenger with suchtDenkmale := false, grundstueckMitGeschuetztemDenkmal := true }
+      = some .metallsuchgeraetAufGeschuetztemGrund ∧
+    verfallMoeglich .metallsuchgeraetAufGeschuetztemGrund = false ∧
+    deliktFuerSuche { sondengaenger with bewilligt := true } = none ∧
+    deliktFuerSuche { sondengaenger with suchtDenkmale := false } = none := by
+  decide
+
+/-- Befund: Wo das Modell der Suche ein Delikt feststellt, hat es bei Vorsatz einen Strafrahmen nach § 37. -/
+theorem suche_delikt_hat_rahmen (n : Bodenfunde.Nachforschung) (d : Delikt)
+    (h : deliktFuerSuche n = some d) : (rahmen d true).isSome = true := by
+  unfold deliktFuerSuche at h
+  split at h <;> try split at h
+  all_goals simp_all [rahmen]
+  all_goals subst h; rfl
+
+/-- § 37 Abs 9: Nach fünf Jahren (60 Monaten) seit Beendigung der Tat ist die Verfolgung jedenfalls
+    ausgeschlossen. -/
+def verfolgbarNachAbs9 (monateSeitBeendigung : Nat) : Bool := decide (monateSeitBeendigung ≤ 60)
+
+/-- Befund (§ 37 Abs 9): Die absolute Grenze fällt mit dem Ablauf von 60 Monaten. -/
+theorem nach_fuenf_jahren_nicht_mehr (m : Nat) : verfolgbarNachAbs9 m = false ↔ 60 < m := by
+  simp [verfolgbarNachAbs9]
+
+/-- Beispiele: Mit Vorsatz erhält die Veränderung ohne Bewilligung den Rahmen der Bezirksverwaltungsbehörde
+    (50 800 Euro), die Zerstörung den des Landesgerichts (360 Tagessätze); ohne Vorsatz ist die
+    Veränderung nicht nach § 37 strafbar, die Zerstörung (im Modell) schon; 60 Monate sind noch verfolgbar,
+    61 nicht. -/
+theorem rahmen_beispiele :
+    rahmen .veraenderung true = some ⟨.bezirksverwaltungsbehoerde, .geldCent 5080000⟩ ∧
+    rahmen .zerstoerung true = some ⟨.landesgericht, .tagessaetze 360⟩ ∧
+    rahmen .veraenderung false = none ∧
+    rahmen .zerstoerung false = some ⟨.landesgericht, .tagessaetze 360⟩ ∧
+    verfolgbarNachAbs9 60 = true ∧ verfolgbarNachAbs9 61 = false := by
+  decide
+
+end AustrianLawLean.DMSG.Strafen

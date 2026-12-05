@@ -17649,6 +17649,8 @@
       "dokumentnummer": "NOR12018126",
       "dateien": [
         "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
@@ -17660,6 +17662,8 @@
       "dokumentnummer": "NOR40032804",
       "dateien": [
         "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
@@ -17671,6 +17675,8 @@
       "dokumentnummer": "NOR12018128",
       "dateien": [
         "AustrianLawLean/ABGB/Fund.lean",
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
@@ -18003,6 +18009,117 @@
       "dokumentnummer": "NOR40137028",
       "dateien": [
         "AustrianLawLean/VBefrG/Volksbefragung.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40261011",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40261012",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40261013",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40261014",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40261015",
+      "dateien": [
+        "AustrianLawLean/DMSG/Veraenderung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40261016",
+      "dateien": [
+        "AustrianLawLean/DMSG/Veraenderung.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261018",
+      "dateien": [
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40261019",
+      "dateien": [
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40261020",
+      "dateien": [
+        "AustrianLawLean/DMSG/Bodenfunde.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean",
+        "AustrianLawLean/DMSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40261044",
+      "dateien": [
+        "AustrianLawLean/DMSG/Strafen.lean",
+        "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
       ]
     }
   ],
@@ -21140,6 +21257,31 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/VBefrG/Volksbefragung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DMSG 1923 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DMSG 1923 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DMSG 1923 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DMSG/Unterschutzstellung.lean",
+        "AustrianLawLean/DMSG/Veraenderung.lean"
       ]
     }
   ],

@@ -595,3 +595,9 @@ import AustrianLawLean.VAbstG.Volksabstimmung
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
+import AustrianLawLean.DMSG.Bodenfunde
+import AustrianLawLean.DMSG.Strafen
+import AustrianLawLean.DMSG.Unterschutzstellung
+import AustrianLawLean.DMSG.Veraenderung
+import AustrianLawLean.Faelle.Denkmalbauernhaus
+import AustrianLawLean.Fragen.Denkmalschutz
