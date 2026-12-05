@@ -498,3 +498,9 @@ import AustrianLawLean.EStG.Unentgeltlich
 import AustrianLawLean.Faelle.HertasSchenkungen
 import AustrianLawLean.FinStrG.Schenkungsmeldung
 import AustrianLawLean.Fragen.Schenkung
+import AustrianLawLean.Faelle.Genossenschaftswohnung
+import AustrianLawLean.Fragen.Genossenschaftswohnung
+import AustrianLawLean.WGG.Eigentum
+import AustrianLawLean.WGG.Entgelt
+import AustrianLawLean.WGG.Finanzierungsbeitrag
+import AustrianLawLean.WGG.Mietrecht

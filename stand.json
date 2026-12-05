@@ -15460,6 +15460,123 @@
         "AustrianLawLean/EStG/Unentgeltlich.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean"
       ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40268883",
+      "notiz": "Abs 1 und 4a, 4b zitiert, Abs 2 bis 3 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40268884",
+      "notiz": "Abs 1, 7a zitiert; Abs 2 bis 6, 7 bis 9 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40268885",
+      "notiz": "Abs 2, 4 (Entgelt) und Abs 5 Satz 2 (Eigentum)",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40216877",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40216878",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40026145",
+      "notiz": "nur Abs 1 und 2 zitiert; Abs 2 Frist von sechs Monaten modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "15e",
+      "dokumentnummer": "NOR40216879",
+      "notiz": "Abs 1 und Eingang von Abs 3 modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40177541",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40216882",
+      "notiz": "nur Abs 2 zitiert und modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40244831",
+      "notiz": "Abs 1, 4, 5 zitiert; Abs 2, 3, 3a, 6 nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -18042,6 +18159,39 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/Unentgeltlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §14d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §15c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Eigentum.lean"
       ]
     }
   ],

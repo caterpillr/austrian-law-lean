@@ -1,0 +1,380 @@
+/-!
+# Entgelt der gemeinnützigen Bauvereinigung (§§ 13, 14, 14d WGG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Wohnungsgemeinnützigkeitsgesetz (WGG,
+Gesetzesnummer 10011509): § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 14d (`NOR40268885`). Eine
+künftige Fassung ist im RIS nicht verzeichnet (abgefragt mit `--datum 2028-06-01` für § 14d).
+
+Zitate:
+* **§ 13 Abs 1 WGG:** „Gemeinnützige Bauvereinigungen haben für die Überlassung des Gebrauchs einer
+  Wohnung oder eines Geschäftsraumes aus dem Titel eines Miet- oder sonstigen Nutzungsvertrages, […]
+  ein angemessenes Entgelt (Preis) zu vereinbaren, das nicht höher, aber auch nicht niedriger angesetzt
+  werden darf, als es zur Deckung der Aufwendungen für die Bewirtschaftung ihrer Baulichkeiten und unter
+  Berücksichtigung eines im Sinne der Grundsätze des § 23 gerechtfertigten Betrages zur Deckung der
+  Kosten der Wirtschaftsführung der Bauvereinigung sowie nach den Grundsätzen einer ordnungsmäßigen
+  Wirtschaftsführung zur Bildung von Rücklagen erforderlich ist.“
+* **§ 13 Abs 4a Satz 1 WGG:** „Das nach Abs. 4 höchstzulässige Entgelt für Wohnungen vermindert sich im
+  Fall eines befristeten Miet- oder sonstigen Nutzungsvertrages um 25 v.H.“
+* **§ 13 Abs 4b WGG:** „Vereinbarungen über ein Entgelt gemäß Abs. 4 oder 4a sind insoweit unwirksam,
+  als das vereinbarte Entgelt den nach Abs. 4 bis 4a zulässigen Höchstbetrag überschreitet. Die
+  Unwirksamkeit ist binnen drei Jahren gerichtlich (bei der Gemeinde, § 39 MRG) geltend zu machen. Bei
+  befristeten Miet- oder sonstigen Nutzungsverhältnissen (§ 29 Abs. 1 Z 3 MRG) endet diese Frist
+  frühestens sechs Monate nach Auflösung des Miet- oder sonstigen Nutzungsverhältnisses oder nach seiner
+  Umwandlung in ein unbefristetes Miet- oder sonstiges Nutzungsverhältnis; die Verjährungsfrist beträgt
+  in diesem Fall zehn Jahre.“
+* **§ 14 Abs 1 WGG (Auszug):** „Bei der Berechnung des Entgelts dürfen angerechnet werden: 1. ein Betrag
+  für die Absetzung für Abnützung, […]; 2. die auf Grund des Schuldscheines (der Schuldscheine)
+  vorzunehmende angemessene Verzinsung der Fremdmittel einschließlich der Darlehen aus öffentlichen
+  Mitteln, 3. die angemessene Verzinsung der Eigenmittel, wobei im Falle der Errichtung von Wohnungen,
+  Eigenheimen, Heimen und Geschäftsräumen die Zinsen grundsätzlich 3,5 vH nicht übersteigen dürfen;
+  dieser Hundertsatz erhöht sich in dem Ausmaß, in dem der um einen Prozentpunkt verminderte
+  Periodenschnitt der Sekundärmarktrendite aller Bundesanleihen des jeweiligen vorangegangenen
+  Kalenderjahres diesen Hundertsatz übersteigt, beträgt jedoch höchstens 5 vH; 4. im Falle der
+  Einräumung eines Baurechtes der jeweils zu entrichtende Bauzins, […]; 5. ein Erhaltungs- und
+  Verbesserungsbeitrag gemäß § 14d; 6. ein im Sinne der Grundsätze des § 23 gerechtfertigter Betrag zur
+  Deckung der Verwaltungskosten; 7. ein Betrag zur Deckung der sonstigen Betriebskosten im Sinne des
+  Mietrechtsgesetzes, […]; 8. Rücklagen im Ausmaß von höchstens 2 vH der Beträge aus Z 1 bis 5, und 9.
+  die Umsatzsteuer gemäß dem Umsatzsteuergesetz 1994, […]“
+* **§ 14 Abs 7a Satz 1 WGG:** „Nach vollständiger Tilgung der Fremd- und Eigenmittel gem. Abs. 7 Z 1 bis
+  2a darf die Summe der sich aus Abs. 7 in Verbindung mit Abs. 1 Z 1 bis 3 ergebenden Entgeltsbestandteile
+  je Quadratmeter der Nutzfläche und Monat nicht höher sein als 1,75 Euro.“
+* **§ 14 Abs 7a letzter Satz WGG:** „Die angemessene Verzinsung von Eigenmitteln der Bauvereinigung, die
+  zur Finanzierung von Grundstückskosten verwendet wurden, kann zusätzlich verrechnet werden.“
+* **§ 14d Abs 2 Satz 1 bis 3 WGG:** „Der Erhaltungs- und Verbesserungsbeitrag darf je Quadratmeter der
+  Nutzfläche und Monat, sofern das Erstbezugsdatum fünf Jahre oder weniger zurückliegt, den
+  Ausgangsbetrag von 0,50 Euro nicht übersteigen. Ab dem sechsten Jahr und für jedes weitere Jahr des
+  Zurückliegens des Erstbezugsdatums erhöht sich dieser Betrag um 12 vH pro Jahr, jeweils gerechnet vom
+  Ausgangsbetrag. Der Erhaltungs- und Verbesserungsbeitrag darf jedoch je Quadratmeter der Nutzfläche und
+  Monat zwei Euro nicht übersteigen.“
+* **§ 14d Abs 4 Satz 1 WGG:** „Verwendet die Bauvereinigung die von den Mietern oder sonstigen
+  Nutzungsberechtigten entrichteten Erhaltungs- und Verbesserungsbeiträge nicht innerhalb einer Frist
+  von zwanzig Kalenderjahren zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit, so hat die
+  Bauvereinigung unverzüglich die von den Mietern oder sonstigen Nutzungsberechtigten entrichteten
+  Erhaltungs- und Verbesserungsbeiträge zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB)
+  zurückzuerstatten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Beträge und Valorisierung
+
+Die Beträge 0,50 Euro, 2 Euro (§ 14d Abs 2) und 1,75 Euro (§ 14 Abs 7a) stehen so im Gesetzestext. Das
+Gesetz valorisiert sie jedes zweite Jahr, seit 1. April 2027 jährlich, nach dem Verbraucherpreisindex
+2010 (§ 14d Abs 2 Satz 4 bis 8, § 14 Abs 7a Satz 2 bis 8) und sieht für die Veröffentlichung der
+wertgesicherten Beträge eine Verordnung vor (§ 14d Abs 3). Im RIS ist kein Betrag für die Valorisierung
+gefunden worden; **das Modell rechnet nichts hoch.** Die Grenzen sind Parameter (`EvbGrenzen`,
+`deckelAuslaufCent`) mit dem Gesetzestext als Vorgabewert; wer den Stand der Valorisierung kennt, setzt
+ihn ein.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im Wortlaut steht:
+* **OGH RS0118036** (`ECLI:AT:OGH0002:2003:RS0118036`): „Es geht nicht um irgendwelche "angemessene" im
+  Sinn von ortsüblichenund branchenüblichen Zinsen, sondern um den Zinssatz vergleichbarer
+  Zinssatzobergrenzen auf Grund förderungsrechtlicher Vorschriften der Länder.“ (zu § 14 Abs 1 Z 2; hier
+  nicht modelliert, die Angemessenheit der Fremdmittelzinsen ist Parameter).
+* **OGH RS0133453** (`ECLI:AT:OGH0002:2021:RS0133453`): Die Bauvereinigung hat nicht verbrauchte
+  Erhaltungs- und Verbesserungsbeiträge „unverzüglich zuzüglich der gesetzlichen Verzinsung (§ 1000 ABGB)
+  zurückzuerstatten, wenn sie diese nicht innerhalb einer Frist von 20 Kalenderjahren ab deren
+  Einhebung zur Finanzierung einer Erhaltungs- oder Verbesserungsarbeit verwendet hat oder verwendet.“
+  (Übergangsfall des § 39 Abs 33 WGG; die Frist läuft je Einhebung.)
+
+## Befunde
+
+* **Kostendeckung in beide Richtungen (`kostendeckung_angemessen_iff`):** Nach § 13 Abs 1 ist ein
+  Entgelt nur dann angemessen, wenn es dem erforderlichen Betrag genau entspricht; zu niedrig ist
+  ebenso unzulässig wie zu hoch. Das Modell hat dafür drei Ausgänge, `zuNiedrig` zählt nicht als
+  „erlaubt“.
+* **Der Erhaltungs- und Verbesserungsbeitrag steigt mit dem Alter, aber nie über den Höchstbetrag
+  (`evbSatz_mono`, `evbSatz_le_hoechst`):** Mit den Beträgen des Gesetzestextes (0,50 und 2 Euro) ist
+  die Grenze im 31. Jahr nach Erstbezug erreicht (`evb_gesetzestext_beispiele`); die Zwischenstufen
+  hängen an der Lesart des sechsten Jahres (siehe „Nicht modelliert“).
+* **Eigenmittelzins zwischen 3,5 und 5 vH (`eigenzins_zwischen`, `eigenzins_mono`):** Der Hundertsatz
+  steigt nur, wenn die um einen Prozentpunkt verminderte Sekundärmarktrendite über 3,5 vH liegt, und nie
+  über 5 vH.
+* **Rücklage höchstens 2 vH von Z 1 bis 5 (`ruecklage_zulaessig_iff`)** und **Auslaufdeckel nach
+  vollständiger Tilgung (`auslauf_deckel_iff`):** Nach der Tilgung ist die Summe der Z 1 bis 3
+  durch 1,75 Euro je Quadratmeter und Monat begrenzt (Grundstückszinsen zusätzlich).
+* **Befristeter Vertrag: 25 vH weniger (`befristet_nie_mehr`),** außer nach Umwandlung mit ziffernmäßigem
+  Ausweis (`befristet_nach_umwandlung`). Überschreitungen sind nur im Ausmaß der Überschreitung
+  unwirksam (`unwirksam_iff`).
+
+**Annahmen:** (1) Geld in Cent, Flächen in ganzen Quadratmetern (Bruchteile nicht modelliert).
+(2) „Jahre seit Erstbezug“ sind vollendete Jahre. (3) Ganzzahlige Division rundet ab; die Höchstbeträge
+sind damit höchstens einen Cent zu niedrig.
+
+## Nicht modelliert
+
+* Die Berechnung des „erforderlichen“ Entgelts selbst (Herstellungskosten nach § 13 Abs 2, Grundkosten,
+  Verteilung nach § 16, Entgeltrichtlinienverordnung nach § 13 Abs 3, Fixpreis, Zeiträume nach Abs 2a):
+  `erforderlich` ist Parameter. Ebenso die Angemessenheit der Fremdmittelzinsen (Z 2) und die Ermittlung
+  des Verwaltungskostenbetrags (Z 6, § 23).
+* Die Lesart „ab dem sechsten Jahr“ in § 14d Abs 2 Satz 2: Das Modell nimmt an, dass im sechsten Jahr nach
+  Erstbezug (6 vollendete Jahre) der erste Zuschlag von 12 vH vom Ausgangsbetrag gilt; Rechtsprechung dazu
+  wurde nicht gefunden (Abfrage `WGG §14d`).
+* Die Valorisierung der Beträge, die Erhöhung des Erhaltungs- und Verbesserungsbeitrags durch
+  Gerichts- oder Gemeindeentscheid (§ 14 Abs 2 bis 5) und die Vereinbarung nach Abs 2b, der Abzug von
+  Mieterbeiträgen (§ 14 Abs 1 Satz 3), die Verwendungsregeln für Mehrerträge (§ 14 Abs 7 und 9), das
+  Entgelt nach § 13 Abs 4 bis 6 für Wohnungen mit begünstigter Rückzahlung oder Kategorie A/B, die Frist
+  des § 13 Abs 4b Satz 2 (Beginn), die Verzinsung der Rückerstattung nach § 14d Abs 4.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.WGG.Entgelt
+
+/-! ## § 13 Abs 1: Kostendeckungsprinzip -/
+
+/-- Ergebnis der Prüfung eines vereinbarten Entgelts gegen den erforderlichen Betrag. -/
+inductive Kostendeckung where
+  /-- Höher als erforderlich: nach § 13 Abs 1 unzulässig. -/
+  | zuHoch
+  /-- Genau der erforderliche Betrag. -/
+  | angemessen
+  /-- Niedriger als erforderlich: nach § 13 Abs 1 ebenfalls unzulässig („nicht niedriger“). -/
+  | zuNiedrig
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 1: Das Entgelt darf „nicht höher, aber auch nicht niedriger“ sein als der erforderliche
+    Betrag. `erforderlich` (Bewirtschaftung, Verwaltung, Rücklagen) ist Parameter. -/
+def pruefeKostendeckung (entgelt erforderlich : Nat) : Kostendeckung :=
+  if erforderlich < entgelt then .zuHoch
+  else if entgelt < erforderlich then .zuNiedrig
+  else .angemessen
+
+/-- § 13 Abs 1: angemessen genau dann, wenn Entgelt und erforderlicher Betrag gleich sind. -/
+theorem kostendeckung_angemessen_iff (e r : Nat) :
+    pruefeKostendeckung e r = .angemessen ↔ e = r := by
+  unfold pruefeKostendeckung
+  by_cases h1 : r < e <;> by_cases h2 : e < r <;> simp [h1, h2] <;> omega
+
+/-! ## § 14 Abs 1: Bestandteile des Entgelts -/
+
+/-- Die Bestandteile des Entgelts nach § 14 Abs 1 Z 1 bis 8, in Cent je Monat (ohne Umsatzsteuer,
+    Z 9). -/
+structure Bestandteile where
+  /-- Z 1: Absetzung für Abnützung oder Tilgung. -/
+  abnuetzung : Nat := 0
+  /-- Z 2: Verzinsung der Fremdmittel. -/
+  fremdzins : Nat := 0
+  /-- Z 3: Verzinsung der Eigenmittel. -/
+  eigenzins : Nat := 0
+  /-- Z 4: Bauzins. -/
+  bauzins : Nat := 0
+  /-- Z 5: Erhaltungs- und Verbesserungsbeitrag. -/
+  evb : Nat := 0
+  /-- Z 6: Verwaltungskosten. -/
+  verwaltung : Nat := 0
+  /-- Z 7: sonstige Betriebskosten, Abgaben. -/
+  betriebskosten : Nat := 0
+  /-- Z 8: Rücklagen. -/
+  ruecklage : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- Summe der Z 1 bis 5 (Bemessungsgrundlage der Rücklage nach Z 8). -/
+def Bestandteile.summeZ1bis5 (b : Bestandteile) : Nat :=
+  b.abnuetzung + b.fremdzins + b.eigenzins + b.bauzins + b.evb
+
+/-- Summe der Z 1 bis 3 (Gegenstand des Deckels nach § 14 Abs 7a). -/
+def Bestandteile.summeZ1bis3 (b : Bestandteile) : Nat :=
+  b.abnuetzung + b.fremdzins + b.eigenzins
+
+/-- § 14 Abs 1 Z 8: Höchstbetrag der Rücklagen, 2 vH der Beträge aus Z 1 bis 5. -/
+def ruecklageHoechst (b : Bestandteile) : Nat := b.summeZ1bis5 * 2 / 100
+
+/-- § 14 Abs 1 Z 8: Ist die Rücklage im Rahmen von 2 vH? -/
+def ruecklageZulaessig (b : Bestandteile) : Bool := b.ruecklage ≤ ruecklageHoechst b
+
+theorem ruecklage_zulaessig_iff (b : Bestandteile) :
+    ruecklageZulaessig b = true ↔ b.ruecklage ≤ b.summeZ1bis5 * 2 / 100 := by
+  unfold ruecklageZulaessig ruecklageHoechst
+  exact decide_eq_true_iff
+
+/-- § 14 Abs 1 Z 9: Entgelt samt Umsatzsteuer (`ustProzent` ist Parameter, ganzzahlig abgerundet). -/
+def Bestandteile.gesamt (b : Bestandteile) (ustProzent : Nat) : Nat :=
+  let netto := b.summeZ1bis5 + b.verwaltung + b.betriebskosten + b.ruecklage
+  netto + netto * ustProzent / 100
+
+/-- Die Umsatzsteuer macht das Entgelt nie niedriger. -/
+theorem gesamt_ge_netto (b : Bestandteile) (u : Nat) :
+    b.summeZ1bis5 + b.verwaltung + b.betriebskosten + b.ruecklage ≤ b.gesamt u := by
+  unfold Bestandteile.gesamt
+  simp
+
+/-! ## § 14 Abs 1 Z 3: Höchstsatz der Eigenmittelverzinsung -/
+
+/-- § 14 Abs 1 Z 3: Höchstsatz der Eigenmittelverzinsung in Hundertstel Prozent (350 = 3,5 vH). Der
+    Parameter ist der Periodenschnitt der Sekundärmarktrendite aller Bundesanleihen des vorangegangenen
+    Kalenderjahres, ebenfalls in Hundertstel Prozent. Der Hundertsatz „erhöht sich in dem Ausmaß, in dem
+    der um einen Prozentpunkt verminderte Periodenschnitt“ ihn übersteigt, höchstens auf 500. -/
+def eigenzinsHoechstBp (rendite : Nat) : Nat :=
+  min 500 (max 350 (rendite - 100))
+
+theorem eigenzins_zwischen (r : Nat) :
+    350 ≤ eigenzinsHoechstBp r ∧ eigenzinsHoechstBp r ≤ 500 := by
+  unfold eigenzinsHoechstBp; omega
+
+theorem eigenzins_mono {r s : Nat} (h : r ≤ s) :
+    eigenzinsHoechstBp r ≤ eigenzinsHoechstBp s := by
+  unfold eigenzinsHoechstBp; omega
+
+/-- Höchstzins für Eigenmittel (in Cent, ganzes Jahr) bei Errichtung von Wohnungen. -/
+def eigenzinsHoechstJahr (eigenmittelCent rendite : Nat) : Nat :=
+  eigenmittelCent * eigenzinsHoechstBp rendite / 10000
+
+/-! ## § 14d Abs 2: Erhaltungs- und Verbesserungsbeitrag -/
+
+/-- Die Beträge des § 14d Abs 2 in Cent je Quadratmeter Nutzfläche und Monat. Vorgabewert: der
+    Gesetzestext (0,50 und 2 Euro), **ohne** Valorisierung (siehe Dateikopf). -/
+structure EvbGrenzen where
+  /-- Ausgangsbetrag (Satz 1). -/
+  ausgangCent : Nat := 50
+  /-- Höchstbetrag (Satz 3). -/
+  hoechstCent : Nat := 200
+  deriving DecidableEq, Repr
+
+/-- § 14d Abs 2: Höchstsatz des Erhaltungs- und Verbesserungsbeitrags in Cent je Quadratmeter und
+    Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Bis fünf Jahre der Ausgangsbetrag; ab dem
+    sechsten Jahr je weiteres Jahr 12 vH des Ausgangsbetrags mehr (Lesart, siehe „Nicht modelliert“),
+    höchstens der Höchstbetrag. -/
+def evbSatz (g : EvbGrenzen) (jahre : Nat) : Nat :=
+  min g.hoechstCent (g.ausgangCent * (100 + 12 * (jahre - 5)) / 100)
+
+/-- Bis fünf Jahre nach Erstbezug gilt der Ausgangsbetrag (Satz 1), soweit er den Höchstbetrag nicht
+    übersteigt. -/
+theorem evbSatz_bis_fuenf (g : EvbGrenzen) {j : Nat} (h : j ≤ 5) :
+    evbSatz g j = min g.hoechstCent g.ausgangCent := by
+  unfold evbSatz
+  have : j - 5 = 0 := by omega
+  simp [this]
+
+theorem evbSatz_le_hoechst (g : EvbGrenzen) (j : Nat) : evbSatz g j ≤ g.hoechstCent := by
+  unfold evbSatz; omega
+
+/-- Mit dem Alter nimmt der Höchstsatz nie ab. -/
+theorem evbSatz_mono (g : EvbGrenzen) {j k : Nat} (h : j ≤ k) : evbSatz g j ≤ evbSatz g k := by
+  unfold evbSatz
+  have : g.ausgangCent * (100 + 12 * (j - 5)) / 100 ≤ g.ausgangCent * (100 + 12 * (k - 5)) / 100 :=
+    Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
+  omega
+
+/-- Höchstbetrag des Erhaltungs- und Verbesserungsbeitrags für eine Wohnung in Cent je Monat
+    (`flaecheM2` ganze Quadratmeter Nutzfläche). -/
+def evbMonat (g : EvbGrenzen) (jahre flaecheM2 : Nat) : Nat := evbSatz g jahre * flaecheM2
+
+/-- Der Beitrag ist zulässig, wenn er den Höchstbetrag nicht übersteigt. -/
+def evbZulaessig (g : EvbGrenzen) (jahre flaecheM2 verlangt : Nat) : Bool :=
+  verlangt ≤ evbMonat g jahre flaecheM2
+
+/-- § 14d Abs 4 und RS0133453: Fristablauf nach 20 Kalenderjahren ab der Einhebung. Modellannahme: das
+    Einhebungsjahr zählt als erstes Jahr, die Rückerstattung ist ab `einhebung + 20` fällig, wenn der
+    Betrag bis dahin nicht verwendet wurde. -/
+def evbRueckerstattungFaellig (einhebungsjahr heute : Nat) (verwendet : Bool) : Bool :=
+  !verwendet && einhebungsjahr + 20 ≤ heute
+
+/-! ## § 14 Abs 7a: Deckel nach vollständiger Tilgung (Auslaufannuität) -/
+
+/-- § 14 Abs 7a: Der Deckel in Cent je Quadratmeter und Monat. Vorgabewert: 1,75 Euro, **ohne**
+    Valorisierung (siehe Dateikopf). -/
+def deckelAuslaufCent : Nat := 175
+
+/-- § 14 Abs 7a: Nach vollständiger Tilgung darf die Summe der Z 1 bis 3 den Deckel je Quadratmeter und
+    Monat nicht übersteigen. Die Verzinsung von Eigenmitteln für Grundstückskosten ist nicht
+    eingerechnet (Satz 9: „kann zusätzlich verrechnet werden“). Vor der vollständigen Tilgung gilt
+    der Deckel nicht (`true`, weil Abs 7a dann nicht anwendbar ist). -/
+def auslaufDeckelEingehalten (deckelCent : Nat) (ausfinanziert : Bool) (flaecheM2 : Nat)
+    (b : Bestandteile) : Bool :=
+  !ausfinanziert || b.summeZ1bis3 ≤ deckelCent * flaecheM2
+
+theorem auslauf_deckel_iff (d : Nat) (f : Nat) (b : Bestandteile) :
+    auslaufDeckelEingehalten d true f b = true ↔ b.summeZ1bis3 ≤ d * f := by
+  simp [auslaufDeckelEingehalten]
+
+/-! ## § 13 Abs 4a und 4b: Befristung und Unwirksamkeit -/
+
+/-- § 13 Abs 4a: Höchstzulässiges Entgelt (Cent) nach Abs 4 bei befristetem Vertrag: 25 vH weniger.
+    Nach Umwandlung in einen unbefristeten Vertrag gilt die Verminderung nicht mehr, sofern sie im
+    Vertrag ziffernmäßig ausgewiesen wurde (Satz 2). -/
+def hoechstNachBefristung (abs4 : Nat) (befristet umgewandelt ausgewiesen : Bool) : Nat :=
+  if befristet && !(umgewandelt && ausgewiesen) then abs4 * 75 / 100 else abs4
+
+theorem befristet_nie_mehr (h : Nat) (b u a : Bool) : hoechstNachBefristung h b u a ≤ h := by
+  unfold hoechstNachBefristung; split <;> omega
+
+theorem befristet_nach_umwandlung (h : Nat) :
+    hoechstNachBefristung h true true true = h ∧ hoechstNachBefristung h true true false = h * 75 / 100 := by
+  simp [hoechstNachBefristung]
+
+/-- § 13 Abs 4b Satz 1: unwirksam ist die Vereinbarung nur insoweit, als sie den Höchstbetrag
+    überschreitet. -/
+def unwirksamerTeil (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
+
+theorem unwirksam_iff (v h : Nat) : unwirksamerTeil v h = 0 ↔ v ≤ h := by
+  unfold unwirksamerTeil; omega
+
+/-- Der wirksam vereinbarte Teil ist nie höher als der Höchstbetrag. -/
+theorem wirksamer_teil_le (v h : Nat) : v - unwirksamerTeil v h ≤ h := by
+  unfold unwirksamerTeil; omega
+
+/-- § 13 Abs 4b Satz 2 und 3: Dauer der Frist zur Geltendmachung in Monaten ab Fristbeginn (Beginn nicht
+    modelliert). Befristet: mindestens bis sechs Monate nach Auflösung oder Umwandlung
+    (`monateBisAufloesung`, vom selben Beginn gerechnet). -/
+def geltendmachungMonate (befristet : Bool) (monateBisAufloesung : Nat) : Nat :=
+  if befristet then max 36 (monateBisAufloesung + 6) else 36
+
+/-- Verjährungsfrist in Monaten: bei befristeten Verhältnissen zehn Jahre, sonst nicht geregelt
+    (`none`). -/
+def verjaehrungMonate (befristet : Bool) : Option Nat :=
+  if befristet then some 120 else none
+
+theorem befristet_frist_nie_kuerzer (m : Nat) :
+    36 ≤ geltendmachungMonate true m ∧ m + 6 ≤ geltendmachungMonate true m := by
+  unfold geltendmachungMonate; simp; omega
+
+/-! ## Beispiele (Nicht-Leerheit) -/
+
+/-- Alle drei Ausgänge der Kostendeckung werden erreicht. -/
+example : pruefeKostendeckung 61000 60000 = .zuHoch ∧ pruefeKostendeckung 59000 60000 = .zuNiedrig ∧
+    pruefeKostendeckung 60000 60000 = .angemessen := by decide
+
+/-- Mit den Beträgen des Gesetzestextes: bis 5 Jahre 0,50 Euro, im 6. Jahr 0,56, im 20. Jahr 1,40,
+    im 30. Jahr 2,00 (Höchstbetrag genau erreicht), danach bleibt es bei 2,00. -/
+theorem evb_gesetzestext_beispiele :
+    evbSatz {} 0 = 50 ∧ evbSatz {} 5 = 50 ∧ evbSatz {} 6 = 56 ∧ evbSatz {} 20 = 140 ∧
+    evbSatz {} 30 = 200 ∧ evbSatz {} 31 = 200 ∧ evbSatz {} 60 = 200 := by decide
+
+/-- 70 m², 17 Jahre nach Erstbezug: höchstens 122 Cent je m², also 85,40 Euro im Monat; 90 Euro sind
+    zu viel. -/
+example : evbMonat {} 17 70 = 8540 ∧ evbZulaessig {} 17 70 8540 = true ∧
+    evbZulaessig {} 17 70 9000 = false := by decide
+
+/-- Eigenmittelzins: bei Rendite 2,0 vH bleibt es bei 3,5 vH, bei 6,5 vH sind es 5,5, gedeckelt auf 5. -/
+example : eigenzinsHoechstBp 200 = 350 ∧ eigenzinsHoechstBp 450 = 350 ∧ eigenzinsHoechstBp 520 = 420 ∧
+    eigenzinsHoechstBp 800 = 500 := by decide
+
+/-- Rücklage: Z 1 bis 5 gleich 100 Euro, Rücklage 2 Euro zulässig, 3 Euro nicht. -/
+example : ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 200 } = true ∧
+    ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 300 } = false := by
+  decide
+
+/-- Deckel nach Tilgung: 70 m² × 1,75 Euro = 122,50 Euro; 120 Euro halten ihn ein, 130 Euro nicht. Vor
+    der Tilgung gilt er nicht. -/
+example :
+    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 12000 } = true ∧
+    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 13000 } = false ∧
+    auslaufDeckelEingehalten deckelAuslaufCent false 70 { abnuetzung := 13000 } = true := by decide
+
+/-- Befristung: 25 vH weniger; nach Umwandlung mit ziffernmäßigem Ausweis wieder der volle Betrag. -/
+example : hoechstNachBefristung 40000 true false false = 30000 ∧
+    hoechstNachBefristung 40000 true true true = 40000 ∧
+    hoechstNachBefristung 40000 false false false = 40000 := by decide
+
+example : geltendmachungMonate false 0 = 36 ∧ geltendmachungMonate true 24 = 36 ∧
+    geltendmachungMonate true 60 = 66 ∧ verjaehrungMonate true = some 120 := by decide
+
+/-- Rückerstattung nicht verbrauchter Beiträge: eingehoben 2005, bis 2026 nicht verwendet: fällig; in
+    Verwendung oder zu früh: nicht fällig. -/
+example : evbRueckerstattungFaellig 2005 2026 false = true ∧
+    evbRueckerstattungFaellig 2005 2026 true = false ∧
+    evbRueckerstattungFaellig 2010 2026 false = false := by decide
+
+end AustrianLawLean.WGG.Entgelt
