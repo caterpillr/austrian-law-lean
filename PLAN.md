@@ -629,11 +629,19 @@ Review (Skill), dann Push.
   EU/EWR-Staaten mit Nichtfestsetzung oder Ratenzahlung, Wiedereinreise und Verlustberücksichtigung.
   Anschluss: AP 87 (`EStG/Wegzug.lean`), `EStG/Krypto`, `BAO/`, `NAG/`/`MeldeG/` (Wohnsitz).
   *Lieferung:* Fall 5.13.
-- **AP 89 — Vermögensbezogene Steuern (BWAbgG, StiftEG, ErbStG-Rest, GrStG):** Bodenwertabgabe auf
-  unbebaute Grundstücke, Stiftungseingangssteuer, was vom Erbschafts- und Schenkungssteuergesetz nach
-  den VfGH-Aufhebungen geblieben ist (Zweckzuwendungen), und dass es keine Vermögensteuer mehr gibt
-  (Aufhebung im RIS belegen oder als offen benennen). Anschluss: `GrStG/` (AP 64), `GrEStG/`, `PSG/`,
-  `BAO/Schenkungsmeldung` (AP 66). *Lieferung:* Fall 3.10.
+- **AP 89 — Steuern und Gebühren auf Vermögen (Querschnitt; BWAbgG, StiftEG, ErbStG-Rest, GrStG,
+  GrEStG, GGG, EStG):** Alles, was der Staat am Vermögen und am Wert mitnimmt, in einem Überblick:
+  beim Erwerb (Grunderwerbsteuer entgeltlich und Stufentarif unentgeltlich, Eintragungsgebühr 1,1 %
+  und Pfandrechtseintragung nach GGG TP 9, Stiftungseingangssteuer), beim Halten (Grundsteuer,
+  Bodenwertabgabe auf unbebaute Grundstücke), beim Verkauf (Immobilienertragsteuer, KESt auf
+  Wertpapiere und Krypto) und beim Erben (keine Erbschaftssteuer mehr, Rest des ErbStG nach den
+  VfGH-Aufhebungen; Grunderwerbsteuer und Eintragung auch beim Erben). Keine Vermögensteuer seit 1994
+  (Aufhebung im RIS belegen oder als offen benennen). Neu zu modellieren sind BWAbgG, StiftEG und der
+  ErbStG-Rest; das Übrige wird an die vorhandenen Module angeschlossen (`GrStG/`, `GrEStG/`,
+  `GGG/Eintragungsgebuehr`, `EStG/Immobilienertragsteuer`, `EStG/Kapitalertraege`, `EStG/Krypto`,
+  AP 87, `PSG/`, `BAO/Schenkungsmeldung`), mit Sätzen, die die Belastung je Vorgang vergleichen (etwa
+  Haus kaufen, schenken, erben, halten, verkaufen). Das Review prüft dabei auch die bisher ungeprüften
+  Module aus AP 7 (`GGG/`, `GrEStG/`, `GBG/`). *Lieferung:* Fall 3.10 und eine Fragen-Seite.
 
 ### Empfohlene Reihenfolge
 
