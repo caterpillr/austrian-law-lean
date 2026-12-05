@@ -84,8 +84,9 @@ open StudFG.Studienwechsel in
     **Antwort:** Ja. Wer das Studium nach dem dritten Semester wechselt, hat nach § 17 Abs 1 Z 2 StudFG
     keinen günstigen Studienerfolg, und der Anspruch erlischt (§ 50 Abs 2 Z 3 StudFG). Die Sperre dauert so
     viele Semester, wie man im alten Studium war (hier drei). Anerkannte Prüfungen aus dem alten Studium
-    verkürzen sie; ihr Umfang wird insgesamt auf ganze Semester aufgerundet: Schon eine Prüfung (5 ECTS)
-    bringt ein Semester, zwei Prüfungen zu je 5 ECTS aber auch nur eines. Bei einem Wechsel nach dem
+    verkürzen sie; ihr Umfang wird auf ganze Semester aufgerundet: Schon eine Prüfung (5 ECTS)
+    bringt ein Semester (VwGH). Im Modell wird die Summe aufgerundet, zwei Prüfungen zu je 5 ECTS
+    bringen dann auch nur eines; ob das Gesetz so zu lesen ist, ist nicht entschieden. Bei einem Wechsel nach dem
     zweiten Semester verliert man die Beihilfe dadurch nicht, wenn es höchstens der zweite Wechsel ist und
     man im alten Studium einen günstigen Studienerfolg nachgewiesen hat (§ 17 Abs 1 Z 1 und 3 StudFG). Das
     bisher Ausgezahlte muss man nicht zurückzahlen, wenn in den ersten beiden Semestern wenigstens die

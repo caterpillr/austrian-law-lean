@@ -127,7 +127,9 @@ Abgefragt: VwGH zu § 25 SchUG (79 Treffer am 4. 12. 2026, die ersten zehn geles
 Konferenz erneut tagt. (2) Abs 2 verlangt hier, dass alle übrigen Pflichtgegenstände beurteilt sind (eine
 Nichtbeurteilung neben einem „Nicht genügend“ wird in Abs 2 nicht erwähnt, nur in Abs 10). (3) Eine
 Wiederholungsprüfung wird für ganzjährige Sekundarstufen (alle Schulstufen ab der 5., ausgenommen die
-semestrierte Oberstufe) angenommen, ohne Leistungsniveaus.
+semestrierte Oberstufe) angenommen, ohne Leistungsniveaus; die Mittelschule ist in den 6. bis 8.
+Schulstufen in Deutsch, Mathematik und Lebender Fremdsprache leistungsdifferenziert (§ 21b Abs 2 SchOG,
+dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Niveau) und daher nicht gedeckt.
 
 ## Nicht modelliert
 
@@ -212,8 +214,10 @@ def anzahlNG (z : Zeugnis) : Nat := (nichtGenuegend z).length
 inductive Schulform where
   /-- 3. und 4. Schulstufe der Volksschule (Grundschule): § 25 Abs 1 und 2 gelten, § 23 nicht. -/
   | grundschule
-  /-- Ganzjährige Sekundarstufe (Mittelschule, AHS ab 5. Schulstufe, ausgenommen die semestrierte
-      Oberstufe). -/
+  /-- Ganzjährige Sekundarstufe ohne leistungsdifferenzierte Pflichtgegenstände (AHS ab 5.
+      Schulstufe, ausgenommen die semestrierte Oberstufe). Die Mittelschule hat in Deutsch, Mathematik
+      und Lebender Fremdsprache der 6. bis 8. Schulstufe Leistungsniveaus (§ 21b Abs 2 SchOG); dort
+      gilt § 25 Abs 5 SchUG, was das Modell nicht abbildet. -/
   | sekundar
   /-- 10. bis 13. Schulstufe mit semestrierter Oberstufe (§ 25 Abs 10 und 11): nicht modelliert. -/
   | semestrierteOberstufe

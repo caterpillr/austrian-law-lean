@@ -80,11 +80,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   dem zweiten Ausbildungsjahr“ im Gesetzestext wird dabei nicht modelliert.
 * **Die Sperre dauert so lange wie das verspätet gewechselte Studium (`wartezeit_drei_semester`):**
   Nach drei Semestern im Vorstudium bleibt der Wechsel drei weitere Semester zu beachten. Anerkannte
-  Prüfungen verkürzen die Wartezeit; ihr Umfang wird insgesamt auf ganze Semester aufgerundet, sodass
-  schon eine einzige anerkannte Prüfung ein ganzes Semester bringt (`eine_pruefung_verkuerzt`, VwGH
-  Ro 2023/10/0024). Aufgerundet wird die Summe, nicht jede Prüfung: Zwei Prüfungen zu je 5 ECTS
-  verkürzen zusammen um ein Semester, 31 ECTS um zwei, 90 ECTS um die gesamte Wartezeit
-  (`wartezeit_drei_semester`).
+  Prüfungen verkürzen die Wartezeit, sodass schon eine einzige anerkannte Prüfung ein ganzes Semester
+  bringt (`eine_pruefung_verkuerzt`, VwGH Ro 2023/10/0024). Das Modell rundet die **Summe** der
+  anerkannten ECTS auf (eigene Lesart): Zwei Prüfungen zu je 5 ECTS verkürzen dann zusammen um ein
+  Semester, 31 ECTS um zwei, 90 ECTS um die gesamte Wartezeit (`wartezeit_drei_semester`). Der VwGH
+  sagt nur, dass schon eine Prüfung genügt; ob die Summe oder jede Prüfung einzeln aufgerundet wird
+  (dann brächten zwei Prüfungen zwei Semester), hat er nicht ausdrücklich entschieden.
 * **Die Beihilfe erlischt, nicht die bisherige Auszahlung (`erloeschen_bei_schaedlichem_wechsel`):**
   Der Anspruch erlischt mit dem Ende des Semesters, in dem das andere Studium aufgenommen wurde; für
   die Semester davor muss nichts zurückgezahlt werden, wenn in den ersten beiden Semestern wenigstens
@@ -96,8 +97,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Annahmen:** (1) Die Semester des Vorstudiums sind die inskribierten Semester. (2) Die Umrechnung
 anerkannter Prüfungen in Semester nimmt 30 ECTS je Semester (§ 18 Abs 5, eigene Anwendung) und rundet
-auf; der VwGH hat bestätigt, dass auch eine einzige anerkannte Prüfung auf ein ganzes Semester
-aufgerundet wird. (3) Die „Hälfte“ des Nachweises nach § 48 Abs 2 wird in ECTS gerechnet (das Gesetz
+auf (die Summe, nicht jede Prüfung einzeln: eigene Lesart, vom VwGH nicht ausdrücklich entschieden);
+der VwGH hat bestätigt, dass auch eine einzige anerkannte Prüfung auf ein ganzes Semester aufgerundet
+wird. (3) Die „Hälfte“ des Nachweises nach § 48 Abs 2 wird in ECTS gerechnet (das Gesetz
 spricht vom „Stundenausmaß“; Anwendung). (4) Ob ein Ausnahmegrund nach Abs 2 vorliegt, entscheidet
 der Aufrufer; das Modell wertet nur die Folge.
 
@@ -243,8 +245,9 @@ theorem ausnahme_macht_unschaedlich (w : Wechsel) (h : w.ausnahmen.liegtVor = tr
 
 /-- Befund: Die Wartezeit beträgt nach drei Semestern im Vorstudium und ohne Anerkennung genau
     drei Semester; mit 5 ECTS (eine Prüfung) zwei, mit 10 ECTS (zwei Prüfungen zu je 5 ECTS) ebenfalls
-    nur zwei, mit 30 ECTS zwei, mit 31 ECTS eins, mit 90 ECTS null. Aufgerundet wird die Summe der
-    anerkannten ECTS, nicht jede einzelne Prüfung. -/
+    nur zwei, mit 30 ECTS zwei, mit 31 ECTS eins, mit 90 ECTS null. Das Modell rundet die Summe der
+    anerkannten ECTS auf (Lesart; bei Aufrunden jeder Prüfung einzeln wären es für zwei Prüfungen
+    eine Wartezeit von einem Semester). -/
 theorem wartezeit_drei_semester :
     wartezeit 3 0 = 3 ∧ wartezeit 3 5 = 2 ∧ wartezeit 3 10 = 2 ∧ wartezeit 3 30 = 2 ∧
     wartezeit 3 31 = 1 ∧ wartezeit 3 90 = 0 := by

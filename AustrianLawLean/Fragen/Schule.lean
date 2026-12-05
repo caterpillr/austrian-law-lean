@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Schule
 /-! ## Aufsteigen -/
 
 open SchUG.Aufsteigen in
-/-- **Frage:** Mein Sohn hat im Jahreszeugnis der 2. Klasse Mittelschule in Mathematik ein „Nicht
+/-- **Frage:** Mein Sohn hat im Jahreszeugnis der 2. Klasse einer AHS (Unterstufe, ohne Leistungsniveaus) in Mathematik ein „Nicht
     genügend“, sonst nur positive Noten. Im Vorjahr hatte er in Mathematik kein „Nicht genügend“,
     Mathematik gibt es auch im nächsten Jahr, und die Klassenkonferenz stellt fest, dass er im
     nächsten Jahr mithalten kann. Darf er aufsteigen?
@@ -52,7 +52,8 @@ open SchPflG.Schulpflicht in
     Schulpflicht?
     **Antwort:** Ja, nach § 11 Abs 2 und 3 SchPflG, solange keiner der Untersagungsgründe des Abs 6
     eintritt. Die Frist läuft bis eine Woche nach dem Ende des Unterrichtsjahres, nicht des
-    Schuljahres (das erst am 31. August endet); Anfang September wäre es zu spät. -/
+    Schuljahres (das erst mit dem Beginn des nächsten Schuljahres am ersten oder zweiten Montag im
+    September endet, § 2 Abs 1 SchZG); Anfang September wäre es zu spät. -/
 theorem haeuslicher_unterricht_erfuellt :
     haeuslichLage { anzeigeTage := some 3 } = .erfuellt := by
   decide

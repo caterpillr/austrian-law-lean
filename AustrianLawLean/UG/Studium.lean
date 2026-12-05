@@ -92,6 +92,10 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 * § 68 Abs 1 Z 3 und Z 7 mit den Wiederholungen: siehe `UG/Pruefungen.lean`. Befristete Zulassung,
   Satzungsregeln der Künstleruniversitäten (§ 68 Abs 2), Ausschluss nach Z 8 (Bescheid).
 * Doktoratsstudien (keine ECTS-Angabe nach § 54 Abs 2, keine Mindeststudienleistung).
+* Übergangsrecht: Nach § 143 Abs 78 UG sind § 59a, § 59b und § 68 Abs 1 Z 2a nur auf Studierende
+  anzuwenden, die ab dem Wintersemester 2022/23 zu einem Bachelor- oder Diplomstudium zugelassen wurden.
+  Wer früher zugelassen wurde, unterliegt der Mindeststudienleistung nicht; das Modell setzt eine
+  Zulassung ab dem Wintersemester 2022/23 voraus (der Fall 2.2 spielt 2025/27).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -115,7 +115,12 @@ Keine eigene in dieser Datei (zum Studienwechsel siehe `StudFG/Studienwechsel.le
 (Verordnung BGBl. II Nr. 221/2026); für andere Zeitpunkte ist die Struktur `Betraege` zu wechseln.
 (2) Der Wortlaut von § 26 Abs 2 Z 5 und Abs 5 nennt beide die Vollendung des 24. Lebensjahres; das
 Modell setzt beides wörtlich um (Erhöhung nach Abs 2 einmal, daneben der Betrag nach Abs 5).
-Ob das beabsichtigt ist, wurde nicht geprüft. (3) Der Aufrufer ermittelt die soziale Bedürftigkeit
+Dass beides zusammen gemeint ist, bestätigen die Beträge der Verordnung BGBl. II Nr. 221/2026: Der
+Höchstbetrag nach Selbsterhalt unter 27 (1111 Euro) ist 451 + 336 + 324, ab 27 (1151 Euro) kommen die
+40 Euro des Abs 6 dazu. Die Verordnung hat zudem eine Übergangsbestimmung (§ 3): Wem für das
+Sommersemester 2026 und das Wintersemester 2026/27 Studienbeihilfe bewilligt wurde, erhält ab 1.
+September 2026 die neue Höhe ohne eigenen Antrag; das ist nicht modelliert, ebenso nicht die in § 2
+festgesetzte Zuverdienstgrenze (17 677 Euro für 2026, in Kraft ab 1. Jänner 2027). (3) Der Aufrufer ermittelt die soziale Bedürftigkeit
 (§§ 7 bis 12) und den Studienerfolg; das Modell prüft die Verknüpfung. (4) „Zahl der Semester“ ist die
 Zahl der bisher zurückgelegten Semester des Studiums.
 

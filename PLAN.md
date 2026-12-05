@@ -700,8 +700,8 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   Korrektur, offene Fragen als Issues #31 bis #83), dazu ein Querschnitt zum Lebensalter
   (`reviews/2026-12-05-ap65-ap86-lebensalter.md`).
 - **Geprüft seit 5. 12. 2026:** AP 7 (mit AP 89, `reviews/2026-12-05-ap89.md`), AP 6 und AP 12
-  (`reviews/2026-12-06-ap6-ap12.md`).
-- **Noch nicht geprüft:** AP 10 (Schule), AP 11 (Universität), AP 20 (GmbH, FlexCo). AP 21 und 22
+  (`reviews/2026-12-06-ap6-ap12.md`), AP 10 und AP 11 (`reviews/2026-12-06-ap10-ap11.md`).
+- **Noch nicht geprüft:** AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

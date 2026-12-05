@@ -81,6 +81,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Fünfern, davon einem bestätigten, wird so eine Berechtigung nach § 25 Abs 2 oder, bei beiden
   berichtigten, der erfolgreiche Abschluss.
 
+## Spannungen
+
+### Wer nur die Wiederholungsprüfung ablegt, ist an die Entscheidung der Klassenkonferenz vom Juni gebunden
+**Art:** Höchstgericht
+
+**Wortlaut:** § 71 Abs 2 lit c SchUG: Gegen die Entscheidung, dass der Schüler aufgrund einer Entscheidung „bb) nach Ablegung von einer oder zwei Wiederholungsprüfungen“ zum Aufsteigen nicht berechtigt ist, „ist ein Widerspruch an die zuständige Schulbehörde zulässig“ (`NOR40256599`). Eine Einschränkung auf die Gründe der ersten Entscheidung steht nicht im Text.
+
+**Rechtsprechung:** VwGH Ra 2023/10/0437, 12.2.2024 (`ECLI:AT:VWGH:2024:RA2023100437.L01`): Der VwGH hält an seiner Rechtsprechung fest, „dass sich ein Schüler, der ausschließlich den Weg der Wiederholungsprüfung beschritten hat, ohne die am Ende des Unterrichtsjahres ergangene Entscheidung der Klassenkonferenz, wonach er zum Aufsteigen in die nächste Schulstufe mangels Erfüllung der Voraussetzungen des § 25 Abs. 2 (dort: lit. c) SchUG 1986 nicht berechtigt sei, zu bekämpfen, die Unabänderlichkeit der ersten Entscheidung der Klassenkonferenz samt Begründung entgegenhalten lassen müsse (eine Art von "Teilrechtskraft").“ Im Fall hatte die Klassenkonferenz im Juni das Aufsteigen verneint (dort wegen § 25 Abs 2 lit a), der Schüler nur die Wiederholungsprüfung abgelegt (Note wieder „Nicht genügend“); das Gericht ging von einer „Verschweigung hinsichtlich des Nichtvorliegens der Voraussetzung“ aus.
+
+**Modell:** Das Modell folgt dem Wortlaut: `aufsteigenNachWH` lässt die Klassenkonferenz nach der Wiederholungsprüfung mit dem Parameter `kNachher` neu feststellen, unabhängig davon, was sie im Juni (`kVorher`) festgestellt hat. Nach dem VwGH bliebe die Verneinung vom Juni in diesem Fall bindend. Lean: `spannung_teilrechtskraft_modell` (das Modell berechtigt, obwohl die Konferenz im Juni verneint hat und der Schüler nichts bekämpft hat).
+
 **Annahmen:** (1) Tage der Frist sind ganze Tage ab Verkündung oder Zustellung; die Berechnung nach
 dem AVG (Fristende an Sonn- und Feiertagen) ist nicht modelliert. (2) Das Ergebnis der Überprüfung
 (Behörde oder Kommission) ist Eingabe: pädagogische Beurteilung ist nicht Sache des Modells.
@@ -250,6 +261,16 @@ theorem widerspruch_beispiele :
     (Ausgang.richtig).zeugnisAusstellen = false ∧
     (Ausgang.kommission .genuegend).zeugnisAusstellen = true ∧
     (Ausgang.berichtigt .nichtGenuegend).zeugnisAusstellen = false := by
+  decide
+
+/-- Spannung (VwGH Ra 2023/10/0437): Mit einem „Nicht genügend“ verneint die Klassenkonferenz im Juni
+    das Aufsteigen (`kVorher = false`), die Schülerin legt nur die Wiederholungsprüfung ab (wieder
+    „Nicht genügend“). Das Modell lässt die Konferenz danach neu feststellen (`kNachher = true`) und
+    berechtigt; nach der „Teilrechtskraft“ des VwGH bliebe es bei der Verneinung. -/
+theorem spannung_teilrechtskraft_modell :
+    aufsteigenNachWH ahs einFuenfer false true [("Mathematik", .nichtGenuegend)] =
+      .berechtigtMitEinemNG ∧
+    aufsteigen ahs einFuenfer false = .nichtBerechtigt := by
   decide
 
 end AustrianLawLean.SchUG.Widerspruch

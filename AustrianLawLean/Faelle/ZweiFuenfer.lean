@@ -166,7 +166,9 @@ def lena : Datum := ⟨2010, 11, 3⟩
 /-- Teil 6: Die Schulpflicht beginnt am 1. September 2017 und endet am 1. September 2026. Am
     31. August 2026 ist sie noch schulpflichtig, am 2. September 2026 nicht mehr, aber
     ausbildungspflichtig, bis zum 3. November 2028 (18. Geburtstag). Die Wiederholung der AHS-Stufe
-    erfüllt die Ausbildungspflicht; Nichtstun über drei Monate nicht. -/
+    erfüllt die Ausbildungspflicht; Nichtstun über drei Monate nicht. (Annahme des Modells: das Schuljahr
+    endet am 31. August. Nach § 2 Abs 1 SchZG dauert es bis zum Beginn des nächsten, also bis zum 6. oder
+    13. September 2026; die Tage dazwischen liegen in den Hauptferien.) -/
 theorem teil6_pflichten :
     Schulpflicht.beginn lena = ⟨2017, 9, 1⟩ ∧
     Schulpflicht.ende lena = ⟨2026, 9, 1⟩ ∧
