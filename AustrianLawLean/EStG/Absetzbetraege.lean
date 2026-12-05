@@ -563,7 +563,10 @@ def verkehrsabsetzbetragCent (b : Betraege) (dienstverhaeltnis pendlerpauschale 
         (100 * b.vabZuschlagUnter) (100 * b.vabZuschlagOber) einkommenCent
     basis + zuschlag
 
-/-- § 33 Abs 5 Z 4: Pendlereuro in Cent (6 € je km einfacher Fahrtstrecke, nicht inflationsangepasst). -/
+/-- § 33 Abs 5 Z 4: Pendlereuro in Cent (6 € je km einfacher Fahrtstrecke, nicht inflationsangepasst),
+    für ein volles Jahr. Die Staffelung nach Fahrtagen (§ 16 Abs 1 Z 6 lit e, nach Z 4 Satz 2 entsprechend)
+    und der Ausschluss bei arbeitgebereigenem Kraftfahrzeug stehen in `Werbungskosten.pendlereuroJahrCent`,
+    das diese Funktion verwendet. -/
 def pendlereuroCent (dienstverhaeltnis pendlerpauschale : Bool) (km : Nat) : Nat :=
   if dienstverhaeltnis && pendlerpauschale then 600 * km else 0
 

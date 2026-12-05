@@ -52,8 +52,8 @@ EStG 1988 § 27 (`NOR40278425`), § 27a (`NOR40263362`), § 27b (`NOR40254900`),
 
 * Ob Bitcoin eine Kryptowährung im Sinn des § 27b Abs 4 ist (angenommen: ja), ob das Mining
   vorwiegend Staking ist, Bewertung der Coins nach § 4 KryptowährungsVO (angenommen: 800 Euro am
-  Tag des Zuflusses), Werbungskosten und Börsengebühren (unbeachtlich bei Krypto gegen Krypto, § 27b
-  Abs 3).
+  Tag des Zuflusses), Werbungskosten und Börsengebühren (unbeachtlich beim Tausch Krypto gegen Krypto nach
+  § 27b Abs 3, sonst nach § 20 Abs 2 Z 3 lit a EStG).
 * Die Freigrenze von 440 Euro des § 31 Abs 3 (der Altbestand ist steuerfrei, weil die Haltefrist
   abgelaufen ist), Steuerabgeltung nach § 97 im Einzelnen, Regelbesteuerungsoption (siehe
   `Kapitalertraege.optionLohnt`), Einkommensteuererklärung.

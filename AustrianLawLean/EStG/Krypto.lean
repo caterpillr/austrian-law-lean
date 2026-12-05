@@ -4,7 +4,8 @@ import AustrianLawLean.EStG.Kapitalertraege
 # Einkünfte aus Kryptowährungen (§§ 27, 27a, 27b, 31 EStG 1988; § 124b Z 384)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026. EStG 1988 § 27b (`NOR40254900`), § 27
-(`NOR40278425`), § 27a (`NOR40263362`), § 31 (`NOR40137548`), § 124b (`NOR40280839`).
+(`NOR40278425`), § 27a (`NOR40263362`), § 31 (`NOR40137548`), § 124b (`NOR40280839`), § 20
+(`NOR40248368`).
 
 Zitate:
 * **§ 27b Abs 1 EStG:** „Einkünfte aus Kryptowährungen (Abs. 4) sind laufende Einkünfte (Abs. 2) und
@@ -47,6 +48,10 @@ Zitate:
 * **§ 27a Abs 6 Satz 2 EStG:** „Abs. 1 gilt nicht für Einkünfte aus realisierten Wertsteigerungen von
   Kapitalvermögen, aus Derivaten und Kryptowährungen, wenn die Erzielung solcher Einkünfte einen
   Schwerpunkt der betrieblichen Tätigkeit darstellt.“
+* **§ 20 Abs 2 EStG:** „Weiters dürfen bei der Ermittlung der Einkünfte Aufwendungen und Ausgaben nicht
+  abgezogen werden, soweit sie in unmittelbarem wirtschaftlichen Zusammenhang stehen mit […] 3. a)
+  Einkünften im Sinne des § 27 Abs. 4a, auf die der besondere Steuersatz gemäß § 27a Abs. 1 Z 2
+  angewendet wird […]“
 * **§ 27 Abs 8 EStG:** „Der Verlustausgleich ist nur nach Maßgabe der folgenden Vorschriften zulässig: 1.
   Verluste aus Einkünften nach Abs. 3, 4 und 4a können nicht mit Zinserträgen aus Geldeinlagen und
   sonstigen Geldforderungen bei Kreditinstituten im Sinne des § 27a Abs. 1 Z 1 sowie mit Zuwendungen
@@ -94,7 +99,10 @@ gemäß § 27 … zu erfassen“), ist aber im Wortlaut nicht ausdrücklich gesa
   (`neubestand_haltedauer_egal`). Die Haltefrist von einem Jahr gibt es nur im Altbestand.
 * **Krypto gegen Krypto ist nie ein Steuerfall (`krypto_tausch_keine_realisierung`)**, auch nicht,
   wenn dabei Gewinn anfällt; Krypto gegen Euro, Waren oder Leistungen schon
-  (`verkauf_und_tausch_gegen_gut_gleich`). Gebühren sind unbeachtlich (`nebenkosten_unbeachtlich`).
+  (`verkauf_und_tausch_gegen_gut_gleich`). Gebühren und andere Aufwendungen sind unbeachtlich
+  (`nebenkosten_unbeachtlich`): beim Tausch Krypto gegen Krypto nach § 27b Abs 3 Satz 2, beim Verkauf
+  und beim Tausch gegen Güter nach § 20 Abs 2 Z 3 lit a (nur für das Neubestandsregime; im Altbestand
+  zählen nach § 31 Abs 2 Werbungskosten, die das Modell nicht abzieht).
 * **Staking, Airdrop, Bounty und Hardfork lösen beim Erhalt nichts aus, aber beim Verkauf wird der
   ganze Erlös besteuert (`airdrop_voll_steuerpflichtig`)**; bei Mining und Entgelten für die
   Überlassung sind die Einkünfte der Wert beim Zufluss, derselbe Betrag ist dann Anschaffungskosten
@@ -117,6 +125,13 @@ ausgerechnet.
 
 ## Nicht modelliert
 
+* Die zeitliche Anwendung der Erwerbsregeln des § 27b Abs 2: `laufend` gilt im Modell ohne
+  Zeitpunkt. Nach § 124b Z 384 lit a gilt § 27b erst für nach dem 28. Februar 2021 angeschaffte
+  Kryptowährungen, nach lit b wird bei der Verwendung älterer Bestände zur Erzielung laufender
+  Einkünfte nach dem 28. Februar 2022 schon § 27b Abs 2 angewendet (die erworbenen Einheiten gelten dann
+  als Neubestand), und nach lit c können Einkünfte aus Realisierungen vom 1. Jänner bis 28. Februar
+  2022 auf Antrag schon nach § 27b behandelt werden. Weder lit b noch lit c sind modelliert; beides
+  ist kein Wahlrecht über das Regime der Anschaffung, sondern Übergangsrecht für 2022.
 * Die Einstufung, ob etwas eine Kryptowährung im Sinn des § 27b Abs 4 ist (Begriff, Parameter des
   Aufrufers; der Wortlaut steht oben), und die Abgrenzung Staking gegen Mining im Einzelfall
   (`Erwerb` ist die Eingabe).

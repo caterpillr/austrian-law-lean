@@ -14,7 +14,7 @@ Geschäftslokal im Erdgeschoss. Der Einheitswert des Grundstücks beträgt 40 00
 Hebesatz von 500 Prozent festgesetzt (Annahme des Beispiels, nicht nachgeschlagen). Die Wohnung im ersten
 Stock vermietet sie neu an Herrn Mayer um 800 Euro im Monat, unbefristet. Das Geschäftslokal vermietet
 sie am 20. November 2026 an eine Bäckerei um 1 500 Euro im Monat, fest auf fünf Jahre. Das Haus fällt in den
-Vollanwendungsbereich des MRG. Ein Teil des Grundstücks ist an einen Verein verpachtet, der dort für die
+Vollanwendungsbereich des MRG. Das Nachbargrundstück gehört einem Sportverein, der dort für die
 Allgemeinheit einen Sportplatz betreibt; in einer Variante betreibt der Verein gewerbsmäßig Berufssport.
 
 Wie hoch ist die Grundsteuer, und wie hätte sie sich ohne die Ermäßigung für Mietwohngrundstücke
@@ -44,11 +44,13 @@ jeder neue Mietvertrag über ein Geschäftslokal kostet eine Vertragsgebühr, de
   rechnet die Gebühr selbst und zahlt bis 15. Jänner 2027 (zweitfolgender Monat nach der Unterzeichnung),
   oder ihre Hausverwaltung als Parteienvertreterin rechnet bis dahin und zahlt zwei Monate nach dem Monat der
   Selbstberechnung (`faelligkeit_lokal`).
-* **Sportplatz (`sportplatz`):** Für den gemeinnützigen Sportverein gilt die Befreiung (§ 2 Z 4), wenn er den
-  Platz unmittelbar für sportliche Zwecke benutzt und die Voraussetzungen mindestens zwölf Monate bestehen
-  (§§ 4, 5). Bei gewerbsmäßigem Berufssport wäre er nicht begünstigt, das Modell gibt „Tatbestand nicht
+* **Sportplatz (`sportplatz`):** Für den Sportverein als Eigentümer gilt die Befreiung (§ 2 Z 4: „Grundbesitz eines
+  Sportvereines“), wenn er den Platz unmittelbar für sportliche Zwecke benutzt und die Voraussetzungen
+  mindestens zwölf Monate bestehen (§§ 4, 5). Hätte Frau Weiss ihr eigenes Grundstück an den Verein verpachtet,
+  wäre es nach dem Wortlaut kein Grundbesitz des Vereins; das Modell fragt das Eigentum nicht ab (Annahme des
+  Aufrufers), Frau Weiss bliebe Schuldnerin (§ 9 Abs 1 Z 1). Bei gewerbsmäßigem Berufssport wäre er nicht begünstigt, das Modell gibt „Tatbestand nicht
   erfüllt“ aus.
-* **Das Datum der Befreiung (`befreiung_folgejahr`):** Pachtet der Verein den Platz im Jahr 2027 und besteht der
+* **Das Datum der Befreiung (`befreiung_folgejahr`):** Erwirbt der Verein den Platz im Jahr 2027 und besteht der
   Befreiungsgrund ab dann, ist die Steuer für 2027 noch zu zahlen, ab 2028 nicht mehr (§ 21 Abs 3 lit b GrStG).
 
 ## Verwendete Normen

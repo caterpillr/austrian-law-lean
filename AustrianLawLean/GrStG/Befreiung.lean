@@ -108,7 +108,10 @@ Abgefragt: `ris.py judikatur "GrStG §2" --gericht Vwgh` (46 Treffer; gelesen di
   Steuergegenstand nur befreit, wenn die begünstigten Zwecke überwiegen (hier: mehr Gewicht als die
   anderen); mit Abgrenzung ist nur der benutzte Teil befreit.
 
-**Annahmen:** Die Tatbestände sind nur in Auswahl modelliert; ob die Voraussetzungen im Einzelnen
+**Annahmen:** Die Tatbestände sind nur in Auswahl modelliert; dass der Begünstigte Eigentümer ist, prüft das
+Modell nicht (§ 2 Z 2 und 4 sprechen vom Grundbesitz des Roten Kreuzes und „eines Sportvereines“, Z 2 vom
+Benutzen „vom Eigentümer“); für einen an den Verein verpachteten Grund ist die Befreiung nach dem Wortlaut nicht eröffnet, der
+Aufrufer muss das über die Parameter ausschließen; ob die Voraussetzungen im Einzelnen
 vorliegen (Eigentümer, Zweck, Gemeinnützigkeit), steht in den Parametern der Konstruktoren von `Grund`. Das
 „Überwiegen“ des § 4 Abs 3 wird als größeres Gewicht (etwa Nutzfläche) verstanden; das Gesetz sagt das
 Maß nicht.
@@ -173,7 +176,7 @@ inductive Grund where
   | feuerwehr
   /-- § 2 Z 3 lit b: mildtätige Körperschaft, Benutzung für mildtätige Zwecke. -/
   | mildtaetig (koerperschaftMildtaetig : Bool)
-  /-- § 2 Z 4: Sportverein; `ausgeschlossen`: Aufwendungen erheblich über dem Erforderlichen oder
+  /-- § 2 Z 4: Grundbesitz eines Sportvereines (der Verein ist Eigentümer, Annahme); `ausgeschlossen`: Aufwendungen erheblich über dem Erforderlichen oder
       Berufssport (lit a, b). -/
   | sportverein (ausgeschlossen : Bool)
   /-- § 2 Z 5 lit a: dem Gottesdienst einer gesetzlich anerkannten Kirche gewidmet. -/

@@ -12771,6 +12771,16 @@
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40248368",
+      "dateien": [
+        "AustrianLawLean/EStG/Krypto.lean"
+      ]
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
       "nummer": "31",
       "dokumentnummer": "NOR40137548",
       "dateien": [

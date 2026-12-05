@@ -97,11 +97,12 @@ Abgefragt: `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (54 Treffer) und
   Nach dem Juni des Folgejahres nur bei einer Gutschrift von mindestens fünf Euro (und weiteren
   Voraussetzungen); nach Ablauf des zweitfolgenden Jahres bei jeder Gutschrift.
 * **Einschleifung bei der Neuberechnung (`einschleifung_beispiel`, `neuberechnung_hoechstens_fest`):**
-  Bei Pflichtveranlagung wird die Steuer auf die Sechstel-Bezüge mit 6 % der 620 Euro übersteigenden
+  In der Veranlagung wird die Steuer auf die Sechstel-Bezüge mit 6 % der 620 Euro übersteigenden
   Bemessungsgrundlage neu gerechnet, jedoch höchstens 30 % des Teils über 2 490 Euro. Das Maximum greift
   bis etwa 2 957 Euro; die neu gerechnete Steuer ist nie höher als die feste Steuer nach § 67 Abs 1.
 * **Keine Neuberechnung bis zur Freigrenze (`neuberechnung_nur_ueber_freigrenze`):** Bei sonstigen Bezügen bis zur
-  Freigrenze (2 615 Euro, 2027 2 675 Euro) gibt es keine Neuberechnung.
+  Freigrenze (2 615 Euro, 2027 2 675 Euro) gibt es keine Neuberechnung; die Steuer „entfällt“ dann (Satz 1),
+  in `Lohnsteuer.rechne` zählt sie null (`keineNeuberechnung`).
 
 **Annahmen:** Zeitpunkte sind Kalenderjahre und -monate; „innerhalb von fünf Jahren ab dem Ende des
 Veranlagungszeitraums“ heißt: Antragsjahr höchstens Veranlagungsjahr plus fünf (das Ende des
@@ -384,8 +385,11 @@ inductive Sechstelsteuer where
   | keineNeuberechnung
   /-- Neu berechnete Steuer in Cent. -/
   | neuberechnet (steuerCent : Nat)
-  /-- Bemessungsgrundlage über dem Bereich des Satzes 4 (Jahressechstel über 25 000 Euro): der Wortlaut
-      der Abs 4 hilft nicht weiter, das Modell weiß es nicht. -/
+  /-- Bemessungsgrundlage über 25 000 Euro. Satz 4 nennt als Bereich ein „Jahressechstel“ bis 25 000 Euro;
+      das Modell prüft stattdessen die Bemessungsgrundlage (sie liegt nie über dem Jahressechstel, und
+      bis 25 000 Euro gilt in beiden Fällen der Satz von 6 %). Darüber hilft der Wortlaut von Satz 4
+      nicht weiter, das Modell weiß es nicht (`Lohnsteuer.rechne` nimmt dort die feste Steuer nach § 67
+      Abs 1, auf die Satz 1 verweist). -/
   | ausserhalbModell
   deriving DecidableEq, Repr
 

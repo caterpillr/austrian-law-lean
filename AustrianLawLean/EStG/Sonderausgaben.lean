@@ -64,6 +64,9 @@ wurde im gesichteten Teil nichts gefunden; das Modell setzt nur den Wortlaut um.
 **Annahmen:** Die Verminderung „gleichmäßig“ ist linear zwischen 36 400 Euro und 60 000 Euro
 Gesamtbetrag der Einkünfte; der abzuziehende Teil wird auf ganze Cent abgerundet, das Viertel also
 aufgerundet (der Wortlaut sagt zur Rundung nichts). Der Gesamtbetrag der Einkünfte ist ein Parameter.
+Der Pauschbetrag von 60 Euro steht im Modell auch zu, wenn es keine Ausgaben nach Z 2 bis 4 gibt (der
+Wortlaut von Abs 3 Z 2 sagt „mindestens aber der Pauschbetrag“ für „diese Ausgaben“; ob er ohne solche
+Ausgaben zusteht, ist offen, im RIS gibt es keine Rechtsprechung dazu), siehe Fall 2.6.
 
 ## Nicht modelliert
 

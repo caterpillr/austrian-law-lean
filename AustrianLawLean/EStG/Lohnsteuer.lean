@@ -34,11 +34,18 @@ Keine eigene. Die Abfrage `ris.py judikatur "EStG 1988 §41" --gericht Vwgh` (si
 * **Zahnarztrechnung ohne Wirkung (`zahnersatz_ohne_wirkung` im Fall 2.6):** Bei durchschnittlichem
   Einkommen bleibt eine mittlere Krankheitsrechnung unter dem Selbstbehalt.
 * **Mehr Belastung, nie mehr Tarifsteuer (`mehr_belastung_nie_mehr_tarifsteuer`).**
+* **Sechstel-Bezüge in der Veranlagung (`sechstel_nach_veranlagung`):** Bis zur Freigrenze von 2 615 Euro
+  (sonstige Bezüge innerhalb des Jahressechstels) fällt die Steuer auf das 13. und 14. Gehalt in der
+  Veranlagung weg, auch wenn der Arbeitgeber 6 % einbehalten hat; knapp darüber gilt die Einschleifung.
 * **Keine Rundung bei Gutschriften:** Die Rundung auf volle Euro (§ 39 Abs 3) nimmt das Modell nur für
   eine positive Steuer vor (`rundeEuro`).
 
 **Annahmen:** Alle Posten sind Parameter in Cent; die Lohnsteuer des Arbeitgebers (`einbehaltenCent`)
-ist ein Parameter. Negative Einkünfte werden nicht gegen andere ausgeglichen (der Gesamtbetrag ist
+ist ein Parameter. Die Steuer auf die Sechstel-Bezüge rechnet das Modell wie die Veranlagung nach
+§ 41 Abs 4 (nicht wie der Lohnsteuerabzug nach § 67 Abs 1): bei sonstigen Bezügen innerhalb des
+Jahressechstels bis zur Freigrenze (2 615 Euro) fällt sie weg, knapp darüber gilt die Einschleifung.
+Übersteigen die sonstigen Bezüge das Jahressechstel, zieht das Modell den ganzen SV-Beitrag der
+sonstigen Bezüge vom Teil innerhalb des Sechstels ab (nicht anteilig auf den Rest). Negative Einkünfte werden nicht gegen andere ausgeglichen (der Gesamtbetrag ist
 `max 0`). Die Sonderausgaben und die außergewöhnliche Belastung ziehen höchstens das vorhandene
 Einkommen ab. Die Sechstel-Bezüge werden nach `Sonderzahlungen.aufteilen` mit festen Steuersätzen
 besteuert; ein Teil nach Abs 10 (`tarifBasis`) wird dem Tarif unterworfen.
@@ -103,7 +110,9 @@ structure Ergebnis where
   tarifSteuer : Nat
   /-- Verkehrsabsetzbetrag und Pendlereuro. -/
   absetz : Nat
-  /-- Feste Steuer auf die Sechstel-Bezüge nach § 67 Abs 1 (oder neu berechnet nach § 41 Abs 4). -/
+  /-- Steuer auf die Sechstel-Bezüge in der Veranlagung nach § 41 Abs 4: neu berechnet (Einschleifung),
+      null bis zur Freigrenze, darüber (Bemessungsgrundlage über 25 000 Euro) die feste Steuer nach
+      § 67 Abs 1. -/
   sechstelSteuer : Nat
   /-- Die Steuer insgesamt (auf volle Euro gerundet, wenn positiv), in Cent. -/
   steuer : Int
@@ -121,7 +130,7 @@ def pendlerCent (f : Jahresfall) : Nat :=
 /-- Die Jahresrechnung für das Kalenderjahr mit dem Tarif `t`, den Beträgen `b` und den Werten `w`.
     Schritte: Aufteilung der sonstigen Bezüge (§ 67), Einkünfte (§ 16), Sonderausgaben (§ 18),
     außergewöhnliche Belastung (§§ 34, 35), Tarif (§ 33 Abs 1), Verkehrsabsetzbetrag und Pendlereuro
-    (§ 33 Abs 5), Steuer auf Sechstel-Bezüge. -/
+    (§ 33 Abs 5), Steuer auf Sechstel-Bezüge nach § 41 Abs 4 (`Veranlagung.neuberechnung`). -/
 def rechne (t : Tarif.Tarif) (b : Betraege) (w : Sonderzahlungen.Werte) (f : Jahresfall) : Ergebnis :=
   let aufteilung := Sonderzahlungen.aufteilen w
     { sonstigeCent := f.sonstigeCent, svCent := f.svSonstigeCent, laufendJahrCent := f.laufendCent }
@@ -141,7 +150,13 @@ def rechne (t : Tarif.Tarif) (b : Betraege) (w : Sonderzahlungen.Werte) (f : Jah
     f.arbeitgeberKartenCent
   let absetz := Absetzbetraege.verkehrsabsetzbetragCent b true hatPendler einkommen +
     Werbungskosten.pendlereuroJahrCent f.dienstwagen f.pendlerart f.meter f.tageProMonat
-  let sechstel := aufteilung.festSteuer
+  -- § 41 Abs 4: In der Veranlagung entfällt die feste Steuer und wird neu berechnet, wenn die sonstigen
+  -- Bezüge innerhalb des Jahressechstels (brutto) die Freigrenze übersteigen.
+  let sechstel : Nat :=
+    match Veranlagung.neuberechnung w (aufteilung.festBasis + aufteilung.svAbzug) aufteilung.festBasis with
+    | .keineNeuberechnung => 0
+    | .neuberechnet s => s
+    | .ausserhalbModell => aufteilung.festSteuer
   let steuerOhneRundung : Int := Absetzbetraege.steuerNachAbsetzbetraegen tarifSteuer 0 absetz + sechstel
   let steuer := rundeEuro steuerOhneRundung
   { einkuenfte := einkuenfte, einkommen := einkommen, tarifSteuer := tarifSteuer, absetz := absetz,
@@ -191,6 +206,19 @@ theorem rundung_unter_einem_euro (x : Int) (h : 0 < x) : rundeEuro x - x < 100 �
 /-- Die Rundung: 100,49 Euro auf 100 Euro, 100,50 Euro auf 101 Euro, eine Erstattung bleibt unberührt. -/
 theorem runde_beispiele :
     rundeEuro 10049 = 10000 ∧ rundeEuro 10050 = 10100 ∧ rundeEuro (-12345) = -12345 ∧ rundeEuro 0 = 0 := by
+  decide
+
+/-- Die Steuer auf die Sechstel-Bezüge folgt in der Veranlagung § 41 Abs 4, nicht dem Lohnsteuerabzug:
+    Bei laufenden Bezügen von 36 000 Euro (Sechstel 6 000 Euro) und sonstigen Bezügen von 2 000 Euro
+    (Freigrenze 2 615 Euro) fällt sie weg, obwohl der Lohnsteuerabzug 82,80 Euro einbehalten hätte; bei
+    2 700 Euro und 100 Euro SV gilt die Einschleifung (33 Euro statt 118,80 Euro). -/
+theorem sechstel_nach_veranlagung :
+    let f : Jahresfall := { laufendCent := 3600000, svLaufendCent := 0, sonstigeCent := 200000 }
+    (rechne Tarif.tarif2026 Absetzbetraege.betraege2026 Sonderzahlungen.werte2026 f).sechstelSteuer = 0 ∧
+    Sonderzahlungen.festSteuerCent 200000 = 8280 ∧
+    (rechne Tarif.tarif2026 Absetzbetraege.betraege2026 Sonderzahlungen.werte2026
+      { f with sonstigeCent := 270000, svSonstigeCent := 10000 }).sechstelSteuer = 3300 ∧
+    Sonderzahlungen.festSteuerCent 260000 = 11880 := by
   decide
 
 end AustrianLawLean.EStG.Lohnsteuer

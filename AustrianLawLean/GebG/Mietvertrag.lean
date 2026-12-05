@@ -85,7 +85,7 @@ Abgefragt: `ris.py judikatur "GebG §33 TP5" --gericht Vwgh` (485 Treffer, geles
   18-fache des Jahreswertes (Rechtssatz Ro 2025/16/0003).
 * **Fälligkeit (`faelligkeit_tag_15`):** Die Gebühr ist am 15. des zweitfolgenden Monats nach dem
   Entstehen der Gebührenschuld fällig; rechnet ein Parteienvertreter später selbst, verschiebt sich die
-  Fälligkeit nach hinten (`parteienvertreter_spaeter`), aber nur, wenn er innerhalb der Frist des
+  Fälligkeit nach hinten (`beispiel_faelligkeit`), aber nur, wenn er innerhalb der Frist des
   Abs 5 Z 1 selbst berechnet (sonst `none`: das Gesetz regelt es hier nicht).
 * **Beispiel Geschäftslokal (`beispiel_geschaeftslokal`):** Monatsmiete 1 500 Euro auf fünf Jahre
   bestimmt: Bemessungsgrundlage 90 000 Euro, Gebühr 900 Euro; unbefristet 54 000 Euro und 540 Euro; der
@@ -209,12 +209,16 @@ def faelligkeit (entstehung : Datum) : Datum :=
   { addMonate entstehung 2 with tag := 15 }
 
 /-- Abs 5 Z 4: Der Parteienvertreter ist befugt, innerhalb der Frist der Z 1 selbst zu berechnen. Die
-    Fälligkeit ist der 15. des zweitfolgenden Monats nach dem Monat der Selbstberechnung. Erfolgt die
-    Selbstberechnung nach der Frist der Z 1, regelt die Bestimmung die Befugnis nicht (`none`). -/
+    Fälligkeit ist der 15. des zweitfolgenden Monats nach dem Monat der Selbstberechnung. Die Frist der
+    Z 1 endet am Fälligkeitstag (15.), eine Selbstberechnung am 16. des Fälligkeitsmonats ist zu spät.
+    Erfolgt die Selbstberechnung nach der Frist der Z 1, regelt die Bestimmung die Befugnis nicht
+    (`none`). -/
 def faelligkeitParteienvertreter (entstehung selbstberechnung : Datum) : Option Datum :=
-  if selbstberechnung.jahr < (faelligkeit entstehung).jahr ∨
-      (selbstberechnung.jahr = (faelligkeit entstehung).jahr ∧
-        selbstberechnung.monat ≤ (faelligkeit entstehung).monat) then
+  let f := faelligkeit entstehung
+  if selbstberechnung.jahr < f.jahr ∨
+      (selbstberechnung.jahr = f.jahr ∧
+        (selbstberechnung.monat < f.monat ∨
+          (selbstberechnung.monat = f.monat ∧ selbstberechnung.tag ≤ f.tag))) then
     some (faelligkeit selbstberechnung)
   else none
 
@@ -274,7 +278,7 @@ theorem lang_bestimmt_nie_billiger_als_unbestimmt {n : Nat} (h : 36 ≤ n) (m e 
   have : m * 36 ≤ m * n := Nat.mul_le_mul_left _ h
   omega
 
-/-- **Befund (Rechtssatz Ro 2025/16/0003):** Bei bestimmter Dauer von mehr als 18 Jahren (216 Monate)
+/-- **Befund (Rechtssatz Ro 2025/16/0003):** Bei bestimmter Dauer von mindestens 18 Jahren (216 Monate)
     mit anschließender unbestimmter Dauer überschreitet die Bemessungsgrundlage bei positivem Entgelt
     das 18-fache des Jahreswertes. -/
 theorem kombination_ueber_deckel {n : Nat} (h : 216 ≤ n) {m : Nat} (hm : 0 < m) :
@@ -286,12 +290,14 @@ theorem kombination_ueber_deckel {n : Nat} (h : 216 ≤ n) {m : Nat} (hm : 0 < m
 /-- **Befund:** Der Fälligkeitstag ist immer der 15. -/
 theorem faelligkeit_tag_15 (d : Datum) : (faelligkeit d).tag = 15 := rfl
 
-/-- **Befund:** Rechnet der Parteienvertreter im Monat des Entstehens selbst, ist die Fälligkeit
+/-- **Befund:** Rechnet der Parteienvertreter am Tag des Entstehens selbst, ist die Fälligkeit
     dieselbe wie beim Bestandgeber. -/
-theorem parteienvertreter_gleich_monat (d : Datum) :
-    faelligkeitParteienvertreter d d = some (faelligkeit d) ∨ faelligkeitParteienvertreter d d = none := by
-  unfold faelligkeitParteienvertreter
-  split <;> simp
+theorem parteienvertreter_gleich_monat (d : Datum) (h : 0 < d.monat) (h' : d.monat ≤ 12) (ht : 0 < d.tag) :
+    faelligkeitParteienvertreter d d = some (faelligkeit d) := by
+  obtain ⟨j, m, t⟩ := d
+  simp only at h h' ht
+  simp [faelligkeitParteienvertreter, faelligkeit, addMonate]
+  omega
 
 /-! ### Beispiele -/
 
@@ -328,6 +334,8 @@ theorem beispiel_faelligkeit :
     faelligkeit ⟨2026, 11, 20⟩ = ⟨2027, 1, 15⟩ ∧
     faelligkeitParteienvertreter ⟨2026, 11, 20⟩ ⟨2026, 12, 20⟩ = some ⟨2027, 2, 15⟩ ∧
     faelligkeitParteienvertreter ⟨2026, 11, 20⟩ ⟨2027, 2, 1⟩ = none ∧
+    faelligkeitParteienvertreter ⟨2026, 11, 20⟩ ⟨2027, 1, 15⟩ = some ⟨2027, 3, 15⟩ ∧
+    faelligkeitParteienvertreter ⟨2026, 11, 20⟩ ⟨2027, 1, 16⟩ = none ∧
     faelligkeit ⟨2026, 12, 31⟩ = ⟨2027, 2, 15⟩ := by
   decide
 
