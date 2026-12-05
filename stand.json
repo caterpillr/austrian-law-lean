@@ -16879,6 +16879,157 @@
         "AustrianLawLean/Faelle/Phishing.lean"
       ],
       "notiz": "Abs 1 bis 6"
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12036589",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40022050",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12034520",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12041225",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12034522",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12034523",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12034524",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12041226",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12036591",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12034528",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12034529",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12036592",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12034531",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12036593",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Akkubrand.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -19774,6 +19925,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ZaDiG/NichtAutorisiert.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PHG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PHG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PHG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
       ]
     }
   ],
