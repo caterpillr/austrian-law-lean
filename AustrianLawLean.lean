@@ -476,3 +476,9 @@ import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.Faelle.Kfzhaftpflicht
+import AustrianLawLean.Fragen.Kfzversicherung
+import AustrianLawLean.KHVG.Direktanspruch
+import AustrianLawLean.KHVG.Laufzeit
+import AustrianLawLean.KHVG.Obliegenheit
+import AustrianLawLean.KHVG.Versicherungssumme

@@ -9572,8 +9572,9 @@
       "nummer": "6",
       "dokumentnummer": "NOR40138451",
       "dateien": [
-        "AustrianLawLean/VersVG/Obliegenheit.lean",
-        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean",
+        "AustrianLawLean/Faelle/UrlaubKreta.lean",
+        "AustrianLawLean/VersVG/Obliegenheit.lean"
       ]
     },
     {
@@ -14945,6 +14946,164 @@
         "AustrianLawLean/TilgG/Auskunft.lean",
         "AustrianLawLean/Faelle/AltesUrteil.lean"
       ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12154630",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12154631",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40030063",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40256446",
+      "dateien": [
+        "AustrianLawLean/KHVG/Versicherungssumme.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12154635",
+      "dateien": [
+        "AustrianLawLean/KHVG/Versicherungssumme.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12154636",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12154638",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40055764",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40088462",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40256447",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12156063",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12154650",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean",
+        "AustrianLawLean/Faelle/Kfzhaftpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12154651",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KHVG 1994",
+      "gesetzesnummer": "10012323",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12154653",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40277036",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -17412,6 +17571,39 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TilgG/Auskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KHVG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KHVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Obliegenheit.lean",
+        "AustrianLawLean/KHVG/Versicherungssumme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KHVG §14a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Laufzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersVG §158c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KHVG/Direktanspruch.lean"
       ]
     }
   ],
