@@ -23,11 +23,13 @@ erhalten hat) schon wieder ändern: einmal aus Lust an einem neuen Namen, einmal
   „Berger-Wieser“, ist das ein Doppelname aus je einem Teil beider Namen mit zwei Teilen (§ 93 Abs 2 ABGB).
 * **Doppelname für den anderen (`ben_haengt_an`, `drei_teile_nein`):** Wählen sie „Berger“, kann Ben nach
   § 93 Abs 3 ABGB „Berger-Wieser“ führen (nur einen Teil seines mehrteiligen Namens), aber nicht
-  „Berger-Wieser-Hofer“ (`ehegattenDoppelname` mit mehrteiligem gemeinsamem Namen ist nicht zulässig, und ein Doppelname hat
-  höchstens zwei Teile).
+  „Berger-Wieser-Hofer“: Ben darf von seinem mehrteiligen Namen nur einen Teil verwenden, der Doppelname
+  hat also höchstens zwei Teile (`ben_haengt_an`, `drei_teile_nein`). Als gemeinsamer Name wären drei Teile
+  ebenfalls unzulässig (`ehenamen`).
 * **Einmaligkeit (`einmalig`):** Haben sie einmal bestimmt, ist eine weitere Bestimmung nach §§ 93, 93a
-  ABGB nicht zulässig (§ 93b ABGB). Nach einer späteren Scheidung könnte jeder einen früher rechtmäßig geführten
-  Namen wieder annehmen (§ 93a Abs 2), aber auch das nur einmal.
+  ABGB nicht zulässig (§ 93b ABGB). Ob nach einer späteren Scheidung jeder noch einen früher rechtmäßig geführten
+  Namen wieder annehmen könnte (§ 93a Abs 2), obwohl schon bestimmt wurde, hängt davon ab, ob § 93b die
+  Wiederannahme neben der Bestimmung zählt; das Modell zählt beides zusammen (offen).
 * **Das Kind (`mia_*`):** Ohne Bestimmung heißt Mia wie ihre Mutter (§ 155 Abs 3). Führen die Eltern den gemeinsamen
   Namen Berger, heißt Mia Berger (§ 155 Abs 1). Hat Ben den Doppelnamen „Berger-Wieser“, kann dieser auch zu
   Mias Namen bestimmt werden (§ 155 Abs 1 Satz 2). Eine zweite Bestimmung geht nur aus einem Anlass nach § 157
@@ -89,7 +91,8 @@ theorem ben_haengt_an :
 /-- Drei Teile gehen nicht, weder als gemeinsamer Name noch als Doppelname nach Abs 3. -/
 theorem drei_teile_nein :
     ehenamen anna ben (.gemeinsam ["Berger", "Wieser", "Hofer"]) = none ∧
-    ehegattenDoppelname ["Berger", "Wieser"] ben (some "Hofer") true = none := by
+    ehegattenDoppelname ["Berger", "Wieser"] ben (some "Hofer") true = none ∧
+    (ehegattenDoppelname ["Berger"] ben (some "Hofer") true).map List.length = some 2 := by
   decide
 
 /-- Eine zweite Bestimmung ist nach § 93b ABGB ausgeschlossen. -/

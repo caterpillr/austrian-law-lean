@@ -38,9 +38,12 @@ Der Fall verbindet §§ 191 bis 196 (Voraussetzungen, Zustimmung, Anhörung), §
 * **Wahlkind erbt von beiden Seiten:** Jonas wird gesetzlicher Erbe nach Stefan (mit Mara und Lea je ein
   Drittel) und bleibt gesetzlicher Erbe nach Peter (§ 199 Abs 1: mit Peters anderem Kind je die Hälfte).
   Nach Jonas selbst erben bei Kinderlosigkeit Stefan und Mara je zur Hälfte, Peter nichts (§ 199 Abs 3
-  und 2); stirbt Stefan vor ihm, erben Mara und Peter je die Hälfte (`jonas_erbt_beide_seiten`).
-* **Name:** Die Annahme ist ein Anlass, den Familiennamen des Kindes erneut zu bestimmen (§ 157 Abs 2);
-  führen die Eltern den gemeinsamen Namen Huber, erhält Jonas ihn (`jonas_name`).
+  und 2). Stirbt Stefan vor ihm, tritt sein Stamm an seine Stelle (§ 199 Abs 2: „und deren Nachkommen“),
+  also Stefans Tochter Lea als Wahlschwester: Lea und Mara je zur Hälfte, Peter nichts; erst wenn auch Lea
+  fehlt, erben Mara und Peter je die Hälfte (`jonas_erbt_beide_seiten`).
+* **Name:** Die Annahme ist ein Anlass, den Familiennamen des Kindes erneut zu bestimmen (§ 157 Abs 2).
+  Ohne Erklärung bleibt Jonas Berger; bestimmen die Eltern den gemeinsamen Namen Huber, heißt er Huber
+  (`jonas_name`).
 * **Erwachsenenadoption:** Das volljährige Wahlkind braucht einen Nachweis eines engen Verhältnisses
   (§ 194 Abs 1 Satz 2), schließt den Vertrag selbst, und seine Eltern haben nur ein Recht auf Anhörung,
   keines auf Zustimmung (`erwachsenenadoption`).
@@ -152,11 +155,12 @@ theorem wirkung_familie :
   decide
 
 /-- Teil 3 (Namen, § 157 Abs 2, § 155 Abs 1): Die Annahme ist ein Anlass, den Namen des Kindes erneut zu
-    bestimmen, auch wenn er schon einmal bestimmt war; mit dem gemeinsamen Namen Huber der Eltern heißt
-    Jonas Huber. -/
+    bestimmen, auch wenn er schon einmal bestimmt war; wird der gemeinsame Name Huber der Eltern
+    bestimmt, heißt Jonas Huber. Ohne Bestimmung bleibt es beim bisherigen Namen Berger (das ist nicht
+    `kindName`, das den Namen bei der Geburt beschreibt). -/
 theorem jonas_name :
     Name.kindNeubestimmungZulaessig true false false true = true ∧
-    Name.kindName (some ["Huber"]) [] ["Huber"] ["Huber"] none = some ["Huber"] := by
+    Name.kindName (some ["Huber"]) [] ["Huber"] ["Huber"] (some ["Huber"]) = some ["Huber"] := by
   decide
 
 /-- Teil 4 (Erbrecht): Nach Stefan (id 1) erben Mara (Ehegattin), Jonas (id 2) und Lea (id 3) je ein
@@ -171,11 +175,18 @@ def erbfallStefan : Erbfall :=
 def erbfallPeter : Erbfall := erbfallNachElternteil 2 4
 
 /-- Nach Jonas selbst (kinderlos, unverheiratet): Stefan (id 1) und Mara (id 5) je zur Hälfte, Peter
-    (id 6) nichts (§ 199 Abs 3 und Abs 2); stirbt Stefan vor Jonas, erben Mara und Peter je die Hälfte. -/
+    (id 6) nichts (§ 199 Abs 3 und Abs 2); stirbt Stefan vor Jonas, erben Lea (id 3) und Mara je die
+    Hälfte; fehlt auch Lea, erben Mara und Peter je die Hälfte. -/
 def erbfallJonas : Erbfall := erbfallWahlkind (zweiteLinieEinzeln (lebt 1) (lebt 5) (lebt 6))
 
-/-- Der Fall, dass Stefan vor Jonas gestorben ist (ohne Nachkommen außer Jonas). -/
-def erbfallJonasOhneStefan : Erbfall := erbfallWahlkind (zweiteLinieEinzeln leer (lebt 5) (lebt 6))
+/-- Stefan ist vor Jonas gestorben, seine Tochter Lea (id 3) lebt: Sie bildet den Stamm der
+    annehmenden Person. -/
+def erbfallJonasOhneStefan : Erbfall :=
+  erbfallWahlkind (zweiteLinieEinzeln (.vorverstorben [.lebend 3]) (lebt 5) (lebt 6))
+
+/-- Stefan ist vor Jonas gestorben und hat keine anderen Nachkommen als Jonas. -/
+def erbfallJonasOhneStefanUndLea : Erbfall :=
+  erbfallWahlkind (zweiteLinieEinzeln leer (lebt 5) (lebt 6))
 
 theorem jonas_erbt_beide_seiten :
     (erbquoteVon .ehegatte (gesetzlicheErbfolge erbfallStefan)).gleich Quote.drittel ∧
@@ -185,8 +196,11 @@ theorem jonas_erbt_beide_seiten :
     (erbquoteVon (.verwandter 1) (gesetzlicheErbfolge erbfallJonas)).gleich Quote.halb ∧
     (erbquoteVon (.verwandter 5) (gesetzlicheErbfolge erbfallJonas)).gleich Quote.halb ∧
     (erbquoteVon (.verwandter 6) (gesetzlicheErbfolge erbfallJonas)).gleich Quote.null ∧
+    (erbquoteVon (.verwandter 3) (gesetzlicheErbfolge erbfallJonasOhneStefan)).gleich Quote.halb ∧
     (erbquoteVon (.verwandter 5) (gesetzlicheErbfolge erbfallJonasOhneStefan)).gleich Quote.halb ∧
-    (erbquoteVon (.verwandter 6) (gesetzlicheErbfolge erbfallJonasOhneStefan)).gleich Quote.halb := by
+    (erbquoteVon (.verwandter 6) (gesetzlicheErbfolge erbfallJonasOhneStefan)).gleich Quote.null ∧
+    (erbquoteVon (.verwandter 5) (gesetzlicheErbfolge erbfallJonasOhneStefanUndLea)).gleich Quote.halb ∧
+    (erbquoteVon (.verwandter 6) (gesetzlicheErbfolge erbfallJonasOhneStefanUndLea)).gleich Quote.halb := by
   decide
 
 /-- Teil 5 (Variante Erwachsenenadoption): Walter (geboren 1950, ledig) nimmt Karl (geboren 1985, seit

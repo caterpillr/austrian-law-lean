@@ -95,8 +95,8 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
 ## Befunde
 
 * **Staffel nach Alter (`staffel_monoton_im_alter`, `beispiel_staffel`):** Die Vorschüsse nach § 4 Z 2
-  bis 4 wachsen mit dem Alter nie: 35 Prozent, 50 Prozent und 65 Prozent des Höchstbetrags, jeweils auf
-  volle Euro aufgerundet. Beim Höchstbetrag 2026 von 481,23 Euro sind das 169, 241 und 313 Euro
+  bis 4 sinken mit dem Alter nie (sie steigen stufenweise): 35 Prozent, 50 Prozent und 65 Prozent des
+  Höchstbetrags, jeweils auf volle Euro aufgerundet. Beim Höchstbetrag 2026 von 481,23 Euro sind das 169, 241 und 313 Euro
   (BGBl. II Nr. 263/2025, Anmerkung 3 zu § 293 ASVG). Auch der Höchstbetrag des Jahres 2025 (468,58
   Euro) und 2024 (447,97 Euro) stehen in dieser Anmerkung.
 * **Nie über dem Höchstbetrag (`vorschuss_le_hoechstbetrag`):** Bei einem Höchstbetrag von mindestens
@@ -129,6 +129,10 @@ im Einzelnen bemisst, ist nicht entschieden.
 
 ## Nicht modelliert
 
+* Der Höchstsatzcharakter der Staffel (OGH RS0076263: die Quoten des § 6 Abs 2 sind Höchstsätze, in den
+  Fällen des § 4 Z 2 letzter Halbsatz keine absoluten Beträge): Das Modell gibt die Staffel als Betrag aus.
+  Bei § 4 Z 2 mit altem Titel (Erhöhung) und bei § 4 Z 3 mit Titel ignoriert `sondervorschuss` den
+  Titelbetrag (Wahl des Kindes nach RS0076036).
 * Fremdwährung (§ 5 Abs 2), Bruchteil der Bezüge als Titel (§ 5 Abs 3), Herabsetzung und Erhöhung nach § 19
   (Beginn mit dem Monatsersten), Zuständigkeit, Verfahren und Zustellung (§§ 9 bis 17).
 * § 22 Abs 2 und 3 (hilfsweise Haftung des Kindes, Gefährdung des laufenden Unterhalts), § 23, §§ 31 bis

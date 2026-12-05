@@ -88,7 +88,9 @@ Treffer, §§ 3 und 7 mit Text). Was im Wortlaut der Rechtssätze steht:
 
 **Annahmen:** (1) Alter und Dauer in ganzen Monaten; „älter als drei Jahre“ heißt im Modell mehr als 36
 Monate seit Erlassung; „länger als einen Monat“ Haft heißt mehr als ein Monat (tagesgenau nicht
-modelliert). (2) § 3 Z 2 und § 4 Z 1 sind nach dem Wortlaut gelesen; dass der Schuldner im Fall des
+modelliert; wer ganze Monate zählt und abrundet, sieht eine Haft von einem Monat und zehn Tagen als einen
+Monat und damit nicht als Grund, obwohl sie länger als einen Monat dauert: die Eingabe `haftMonate` ist
+dann aufzurunden). (2) § 3 Z 2 und § 4 Z 1 sind nach dem Wortlaut gelesen; dass der Schuldner im Fall des
 § 4 Z 1 den Unterhalt nicht zahlt, steht dort nicht ausdrücklich (sonst gäbe es keinen Bedarf). (3) Die
 Fragen, ob der Antrag tauglich war, ob die Festsetzung „aus Gründen auf Seite des Unterhaltsschuldners“ nicht
 gelingt, und ob die Exekution „aussichtslos scheint“, sind Eingaben (Wahrscheinlichkeitsurteile des

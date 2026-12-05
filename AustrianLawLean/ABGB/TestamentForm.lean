@@ -81,7 +81,8 @@ Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4
   eigenhändiges Testament eines Sechzehnjährigen bleibt unwirksam, weil mündige Minderjährige nach
   § 569 ABGB nur vor dem Notar testieren können. `wirksam` verknüpft beide Prüfungen.
 * **Ort und Datum sind kein Gültigkeitserfordernis (`ort_datum_unerheblich`)**, die Zeugen müssen den
-  Inhalt nicht kennen (`zeugen_inhalt_unerheblich`) und der Verfasser darf Zeuge sein
+  Inhalt nicht kennen (`zeugen_inhalt_unerheblich`; Ausnahme: Bei einem Verfügenden, der nicht lesen kann,
+  müssen die beiden anderen Zeugen den Inhalt eingesehen haben, § 580 Abs 2) und der Verfasser darf Zeuge sein
   (`verfasser_allein_kein_hindernis`); ein bedachter Verfasser nicht (`bedachter_verfasser_kein_zeuge`).
 * **Drei Zeugen, jeder fähig (`dritter_zeuge_unfaehig_macht_ungueltig`):** Ist einer der drei Zeugen
   zeugnisunfähig, etwa weil er zur Familie des Bedachten gehört, ist das fremdhändige Testament
@@ -93,7 +94,9 @@ Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4
   heißt, dass alle Einzelbedingungen erfüllt sind; sonst nennt das Ergebnis den ersten Mangel.
 
 **Annahmen:** Die Reihenfolge der Mängel im Ergebnis ist eine Modellentscheidung; das Gesetz
-ordnet die Prüfpunkte nicht. „Drei Zeugen“ heißt im Modell: mindestens drei fähige Zeugen. „Drei Monate
+ordnet die Prüfpunkte nicht. „Drei Zeugen“ heißt im Modell: mindestens drei Zeugen, und jeder mitwirkende Zeuge muss fähig sein
+(`pruefe_gueltig_iff_fremdhaendig`); ein vierter, zeugnisunfähiger Zeuge macht das Testament im Modell
+also ungültig (strenge Modellannahme, nicht Wortlaut; offen). „Drei Monate
 nach Wegfall der Gefahr“ sind ganze Monate; mit dem dritten Monat ist das Nottestament verfallen.
 
 ## Nicht modelliert
@@ -254,7 +257,8 @@ structure Fremdhaendig where
   identitaetAusUrkunde : Bool := true
   /-- § 579 Abs 2: Zeugenzusatz eigenhändig geschrieben. -/
   zeugenZusatzEigenhaendig : Bool := true
-  /-- § 579 Abs 2 Satz 2: Die Zeugen kennen den Inhalt (nicht erforderlich). -/
+  /-- § 579 Abs 2 Satz 2: Die Zeugen kennen den Inhalt (nicht erforderlich). Nur beim Vorlesen
+      (§ 580 Abs 2: „die den Inhalt eingesehen haben“) wird es für die beiden anderen Zeugen verlangt. -/
   zeugenKennenInhalt : Bool := false
   deriving DecidableEq, Repr
 
@@ -270,7 +274,8 @@ def pruefeFremdhaendig (f : Fremdhaendig) : Pruefung :=
           (if f.kannSchreiben then f.unterschriftEigenhaendig else f.handzeichenUndErklaerung,
             if f.kannSchreiben then .unterschriftFehlt else .handzeichenFehlt),
           (!f.kannSchreiben || f.zusatzEigenhaendig, .zusatzFehlt),
-          (f.kannLesen || (f.vorgelesenUndBekraeftigt && !f.vorleserIstVerfasser), .vorlesenFehlt),
+          (f.kannLesen ||
+            (f.vorgelesenUndBekraeftigt && !f.vorleserIstVerfasser && f.zeugenKennenInhalt), .vorlesenFehlt),
           (f.zeugenAufUrkunde, .zeugenNichtAufUrkunde),
           (f.identitaetAusUrkunde, .zeugenIdentitaet),
           (f.zeugenZusatzEigenhaendig, .zeugenZusatzFehlt)]
@@ -386,9 +391,12 @@ def wirksam (alter : Nat) (einsichtsfaehig notarProtokoll : Bool) (e : Errichtun
 theorem ort_datum_unerheblich (e : Eigenhaendig) (b : Bool) :
     pruefeEigenhaendig { e with ortUndDatum := b } = pruefeEigenhaendig e := rfl
 
-/-- § 579 Abs 2 Satz 2: Ob die Zeugen den Inhalt kennen, ändert an der Form nichts. -/
-theorem zeugen_inhalt_unerheblich (f : Fremdhaendig) (b : Bool) :
-    pruefeFremdhaendig { f with zeugenKennenInhalt := b } = pruefeFremdhaendig f := rfl
+/-- § 579 Abs 2 Satz 2: Ob die Zeugen den Inhalt kennen, ändert an der Form nichts, wenn der
+    Verfügende lesen kann. (Kann er nicht lesen, verlangt § 580 Abs 2, dass die beiden anderen Zeugen den
+    Inhalt eingesehen haben: `vorlesen_braucht_eingesehenen_inhalt`.) -/
+theorem zeugen_inhalt_unerheblich (f : Fremdhaendig) (b : Bool) (h : f.kannLesen = true) :
+    pruefeFremdhaendig { f with zeugenKennenInhalt := b } = pruefeFremdhaendig f := by
+  simp [pruefeFremdhaendig, h]
 
 /-- § 590: Der Verfasser darf Zeuge sein; `verfasser` allein ändert die Fähigkeit nicht. -/
 theorem verfasser_allein_kein_hindernis (z : Zeuge) (not b : Bool) :
@@ -452,10 +460,18 @@ theorem schreib_und_lesehilfe :
                          zusatzEigenhaendig := false, handzeichenUndErklaerung := true } = .formgueltig ∧
     pruefeFremdhaendig { zeugen := dreiZeugen, kannSchreiben := false, unterschriftEigenhaendig := false,
                          zusatzEigenhaendig := false } = .mangel .handzeichenFehlt ∧
-    pruefeFremdhaendig { zeugen := dreiZeugen, kannLesen := false, vorgelesenUndBekraeftigt := true }
+    pruefeFremdhaendig { zeugen := dreiZeugen, kannLesen := false, vorgelesenUndBekraeftigt := true,
+                         zeugenKennenInhalt := true }
       = .formgueltig ∧
     pruefeFremdhaendig { zeugen := dreiZeugen, kannLesen := false, vorgelesenUndBekraeftigt := true,
-                         vorleserIstVerfasser := true } = .mangel .vorlesenFehlt := by
+                         zeugenKennenInhalt := true, vorleserIstVerfasser := true } = .mangel .vorlesenFehlt := by
+  decide
+
+/-- § 580 Abs 2: Wer nicht lesen kann, braucht Vorlesen und Bekräftigen, und die beiden anderen Zeugen
+    müssen den Inhalt eingesehen haben; sonst fehlt das Vorlesen im Sinn des Gesetzes. -/
+theorem vorlesen_braucht_eingesehenen_inhalt :
+    pruefeFremdhaendig { zeugen := dreiZeugen, kannLesen := false, vorgelesenUndBekraeftigt := true }
+      = .mangel .vorlesenFehlt := by
   decide
 
 /-- Notarielle Form: Ein Notar mit zwei Zeugen genügt, ein Notar allein nicht. -/

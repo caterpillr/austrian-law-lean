@@ -74,8 +74,9 @@ hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adopt
 * **Gutgläubige Dritte (`dritter_geschuetzt`):** Wer im Vertrauen auf die Gültigkeit Rechte erworben hat,
   muss den Widerruf nicht gegen sich gelten lassen (§ 200 Abs 3).
 * **Aufhebung auch durch gemeinsamen Antrag (`gemeinsamer_antrag_hebt_auf`):** Wahlelternteil und Wahlkind
-  können gemeinsam die Aufhebung beantragen (§ 201 Abs 1 Z 4). Eine vertragliche Einigung oder ein
-  Rechtsstreit über die Anfechtung des Annahmevertrages ist dagegen unzulässig (§ 203).
+  können gemeinsam die Aufhebung beantragen (§ 201 Abs 1 Z 4). Dass eine vertragliche Einigung oder ein
+  Rechtsstreit über die Anfechtung des Annahmevertrages unzulässig ist (§ 203 zweiter Halbsatz), ist nicht
+  modelliert; `ohne_grund_unzulaessig` zeigt nur den ersten Halbsatz (kein Grund, keine Beendigung).
 * **Beide oder keiner (`aufhebung_nur_gegen_beide`):** Die Aufhebung gegenüber nur einem von zwei
   Wahleltern ist nur bei Auflösung oder Nichtigerklärung ihrer Ehe zulässig (§ 201 Abs 2).
 * **Aufhebung stellt wieder her (`aufhebung_stellt_leibliche_her`):** Mit der Rechtskraft des

@@ -83,6 +83,9 @@ geregelt und deshalb Parameter.
 
 * Das Zusammenspiel von § 93a Abs 1 (erneute Bestimmung bei Namensänderung) mit § 93b (nur einmalig); das
   Modell setzt nur § 93b um (`bestimmung_nur_einmal`).
+* § 157 Abs 3 ABGB (auf die Bestimmung des Kindesnamens sind §§ 93a und 93c anzuwenden: erneute
+  Bestimmung bei Namensänderung, Form) ist nur über `erklaerungWirksam` angedeutet; § 93a Abs 1 und 2 wirken
+  auf die Namensbestimmung des Kindes im Modell nicht.
 * Geschlechtsanpassung des Namens (§ 93a Abs 3), die Wirkung vor der Eheschließung (Verlobte), Form im
   Einzelnen (öffentliche oder öffentlich beglaubigte Urkunde, § 93c; nur als Wahrheitswert), Abstammung,
   Obsorge und Annahme an Kindesstatt als Anlass im Einzelnen (nur als Wahrheitswerte).
@@ -154,6 +157,8 @@ def ehegattenDoppelname (gemeinsam eigen : Name) (teil : Option String) (gemeins
 /-- § 93b ABGB: Bestimmung oder Wiederannahme nach §§ 93, 93a nur einmalig. `bisher`: Zahl der schon
     abgegebenen Bestimmungen oder Wiederannahmen. -/
 def bestimmungZulaessig (bisher : Nat) : Bool := bisher == 0
+-- Offen: Ob die Wiederannahme nach Scheidung (§ 93a Abs 2) zusammen mit der Bestimmung bei der Heirat
+-- als eine einzige Möglichkeit zählt, sagt § 93b nicht eindeutig; das Modell zählt beides zusammen.
 
 /-- § 93a Abs 2 ABGB: Bei Auflösung der Ehe kann jeder früher rechtmäßig geführte Familiename
     (`frueher`) wieder angenommen werden. -/

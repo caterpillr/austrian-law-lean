@@ -19,7 +19,8 @@ Zitate:
   Antrag einer nicht entscheidungsfähigen minderjährigen Person hat die mit der Pflege und Erziehung betraute
   Person (der Erziehungsberechtigte) einzubringen.“ „Der Antrag einer volljährigen nicht
   entscheidungsfähigen Person ist durch ihren gesetzlichen Vertreter einzubringen und zu bewilligen, wenn
-  dies zur Wahrung ihres Wohles erforderlich ist.“
+  dies zur Wahrung ihres Wohles erforderlich ist.“ (Satz 2, nicht zitiert: Lehnt die vertretene Person die
+  angestrebte Namensänderung ab, hat sie zu unterbleiben, außer ihr Wohl wäre sonst erheblich gefährdet.)
 * **§ 2 Abs 1 NÄG:** „Ein Grund für die Änderung des Familiennamens liegt vor, wenn 1. der bisherige
   Familienname lächerlich oder anstößig wirkt; 2. der bisherige Familienname schwer auszusprechen oder zu
   schreiben ist; 3. der Antragsteller ausländischer Herkunft ist und einen Familiennamen erhalten will, der
@@ -92,9 +93,10 @@ Auslegungshilfen, keine Modellsätze.
 * **Ohne Hindernis ist jeder vorliegende Grund genug (`ohne_hindernis_bewilligt`):** Liegt ein Grund nach
   § 2 Abs 1 vor, steht § 3 nicht entgegen und ist der Antragsteller erfasst, ist zu bewilligen
   (§ 1 Abs 1; „Wunschname“ nach Z 11 eingeschlossen, solange kein § 3 entgegensteht).
-* **Zehn-Jahres-Sperre trifft nur Wunsch und Verwandte (`sperre_nicht_bei_frueherem_namen`,
+* **Zehn-Jahres-Sperre gilt außer bei Z 5 bis 9a und 10a (`sperre_nicht_bei_frueherem_namen`,
   `sperre_bei_wunschname`):** Wer seinen Namen auf eigenen Antrag vor weniger als zehn Jahren geändert hat,
-  darf ihn nach Z 11 nicht erneut ändern, wohl aber nach § 2 Abs 1 Z 5 bis 9a und 10a (§ 3 Abs 1 Z 8).
+  darf ihn nach Z 1 bis 4, 10 und 11 nicht erneut ändern, wohl aber nach § 2 Abs 1 Z 5 bis 9a und 10a
+  (§ 3 Abs 1 Z 8); die Sätze belegen es für Z 5 und Z 11.
 * **Mehrere Namen nur bei Rückkehr oder Ehe- und Kindesnamen (`mehrere_namen_ausnahme`,
   `mehrere_namen_wunsch_versagt`):** Ein zusammengesetzter Name wird nach Z 11 versagt, nach Z 5 und 7 bis 9a
   nicht (§ 3 Abs 2 Z 1).
@@ -113,6 +115,8 @@ Gesetzeswortlaut. (4) „Innerhalb der letzten zehn Jahre“ heißt im Modell we
 * Vornamen (§ 2 Abs 2, § 3 Abs 1 Z 7), Entfernung sonstiger Namen (§ 2 Abs 3), die Prüfung der
   Staatsangehörigkeit und des Aufenthalts im Einzelnen (nur als `Zugehoerigkeit`), Wirkung auf Kinder und
   Ehegatten (§§ 4 ff NÄG).
+* § 1 Abs 4 Satz 2 (Ablehnung durch die vertretene volljährige Person, außer erhebliche Gefährdung ihres
+  Wohles), Anschluss an das Passgesetz und andere Urkunden nach der Namensänderung.
 * Die Frage, wer als „betroffene Person“ in Z 6 gilt, und das Gewicht besonders gewichtiger Gründe (§ 3
   Abs 2 Z 2): Parameter.
 

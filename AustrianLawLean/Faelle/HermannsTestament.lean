@@ -46,13 +46,14 @@ Fünf Module greifen ineinander: Form (`TestamentForm`), Widerruf (`TestamentWid
   errichtet; sein Widerruf ist im Zweifel aufgehoben (§ 584 Abs 2). Das Testament von 2019 gilt wieder.
   Wäre Hermann nach zwei Monaten gestorben, hätte Jonas allein geerbt
   (`nottestament_verfall_2019_gilt_wieder`).
-* **Voraus oder hinein:** Gilt 2019, trägt Lenas Hälfte am Vorausvermächtnis mit: Lena erhält
-  60 000 Euro vorab plus die Hälfte vom Rest (70 000 Euro), insgesamt 130 000 Euro, Jonas 70 000
-  Euro. Wäre die Uhrensammlung auf ihren Erbteil anzurechnen (Hineinvermächtnis), erhielte Lena
-  nur ihre 100 000 Euro (`lena_voraus_oder_hinein`).
-* **Überschuldet (260 000 Euro):** Gibt Lena eine unbedingte Erbantrittserklärung ab, zahlt sie die
-  60 000 Euro, die der Nachlass nicht deckt, aus eigener Tasche; bedingt zahlt sie nichts und es gibt ein
-  Inventar. Auf Antrag der Gläubiger kann das Gericht den Nachlass an Zahlungs statt überlassen, aber
+* **Voraus oder hinein:** Gilt 2019, trägt Lenas Hälfte am Vorausvermächtnis mit. Nach Abzug der
+  Verbindlichkeiten von 30 000 Euro bleiben 170 000 Euro: Lena erhält 60 000 Euro vorab plus die Hälfte
+  vom Rest (55 000 Euro), insgesamt 115 000 Euro, Jonas 55 000 Euro. Wäre die Uhrensammlung auf ihren
+  Erbteil anzurechnen (Hineinvermächtnis), erhielte Lena nur ihre 85 000 Euro
+  (`lena_voraus_oder_hinein`).
+* **Überschuldet (260 000 Euro):** Gibt Lena eine unbedingte Erbantrittserklärung ab, haftet sie für die
+  60 000 Euro, die der Nachlass nicht deckt, persönlich (wie sich das auf Lena und Jonas als Miterben
+  aufteilt, ist nicht modelliert); bedingt zahlt sie nichts und es gibt ein Inventar. Auf Antrag der Gläubiger kann das Gericht den Nachlass an Zahlungs statt überlassen, aber
   nur, solange niemand unbedingt angetreten ist (`ueberschuldete_verlassenschaft`).
 * **Kleiner Nachlass (4 800 Euro):** Die Abhandlung unterbleibt, wenn niemand die Fortsetzung beantragt;
   die Angehörigen können sich zur Übernahme des Kontos ermächtigen lassen (`kleiner_nachlass`).
@@ -71,7 +72,8 @@ ABGB §§ 578 bis 580, 583, 584, 587 bis 591 (`TestamentForm`), §§ 713, 714, 7
   hier angenommen: ja); Beweis der Zeugenaussagen.
 * Pflichtteile (Lena und Jonas sind beide Pflichtteilsberechtigte; siehe `ABGB/Erbrecht`).
 * Gerichtliche Details des Verfahrens (Gerichtskommissär, Kurator, Gläubigerkonvokation), Kosten.
-* Die Wirkung des Vorausvermächtnisses bei Überschuldung (Kürzung der Vermächtnisse).
+* Die Wirkung des Vorausvermächtnisses bei Überschuldung (Kürzung der Vermächtnisse), die Haftung
+  mehrerer Miterben untereinander.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,13 +128,14 @@ theorem nottestament_verfall_2019_gilt_wieder :
     TestamentWiderruf.aufhebung .testament .testament true false false = .ganz := by
   decide
 
-/-- Teil 4: Nachlass 200 000 Euro in Cent, Vermächtnis 60 000 Euro, Quote jeder 1/2. Voraus: Lena
-    erhält 130 000 Euro, hinein 100 000 Euro; Jonas dann 70 000 Euro (Voraus) bzw. 100 000 Euro. Das
-    Vorausvermächtnis tragen beide je zur Hälfte (30 000 Euro). -/
+/-- Teil 4: Reinnachlass 170 000 Euro in Cent (Aktiven 200 000 Euro minus Verbindlichkeiten 30 000
+    Euro), Vermächtnis 60 000 Euro, Quote jeder 1/2. Voraus: Lena erhält 115 000 Euro, hinein
+    85 000 Euro; Jonas dann 55 000 Euro (Voraus) bzw. 85 000 Euro. Das Vorausvermächtnis tragen beide je
+    zur Hälfte (30 000 Euro). -/
 theorem lena_voraus_oder_hinein :
-    TestamentVermaechtnis.gesamt .voraus 20000000 6000000 1 2 = 13000000 ∧
-    TestamentVermaechtnis.gesamt .hinein 20000000 6000000 1 2 = 10000000 ∧
-    20000000 - TestamentVermaechtnis.gesamt .voraus 20000000 6000000 1 2 = 7000000 ∧
+    TestamentVermaechtnis.gesamt .voraus 17000000 6000000 1 2 = 11500000 ∧
+    TestamentVermaechtnis.gesamt .hinein 17000000 6000000 1 2 = 8500000 ∧
+    17000000 - TestamentVermaechtnis.gesamt .voraus 17000000 6000000 1 2 = 5500000 ∧
     TestamentVermaechtnis.anteile 6000000 2 [1, 1] = [3000000, 3000000] := by
   decide
 

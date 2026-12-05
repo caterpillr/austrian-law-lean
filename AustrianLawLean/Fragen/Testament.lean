@@ -22,7 +22,8 @@ open ABGB.TestamentForm in
     anwesenden fähigen Zeugen kann man aber ein fremdhändiges Testament errichten (§ 579 ABGB). -/
 theorem frage_ausdruck_ohne_zeugen :
     pruefeEigenhaendig { textEigenhaendig := false, unterschriftEigenhaendig := true }
-      = .mangel .textNichtEigenhaendig := by
+      = .mangel .textNichtEigenhaendig ∧
+    pruefeFremdhaendig { zeugen := dreiZeugen } = .formgueltig := by
   decide
 
 open ABGB.TestamentForm in
@@ -45,7 +46,11 @@ open ABGB.TestamentForm in
 theorem frage_verfasser_als_zeuge :
     pruefeFremdhaendig
       { zeugen := [{ alter := 50, verfasser := true }, { alter := 61 }, { alter := 44 }] }
-      = .formgueltig := by
+      = .formgueltig ∧
+    pruefeFremdhaendig
+      { zeugen := [{ alter := 50, verfasser := true }, { alter := 61 }, { alter := 44 }],
+        kannLesen := false, vorgelesenUndBekraeftigt := true, zeugenKennenInhalt := true,
+        vorleserIstVerfasser := true } = .mangel .vorlesenFehlt := by
   decide
 
 /-! ## Das Nottestament -/

@@ -60,8 +60,8 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
   ein früheres Testament auf (§ 713 Abs 1), ein früheres Kodizill (Verfügung ohne Erbeinsetzung) im
   Zweifel nur, wenn es über die gesamte Verlassenschaft verfügt (§ 713 Abs 2).
 * **Spätere Verfügung ohne Erbeinsetzung (`spaeteres_kodizill_nur_soweit_widerspruch`):** hebt frühere
-  Verfügungen ohne Erbeinsetzung nur soweit auf, als sie widersprechen (§ 714); ein früheres Testament
-  mit Erbeinsetzung bleibt unberührt.
+  Vermächtnisse und andere Verfügungen ohne Erbeinsetzung nur soweit auf, als sie widersprechen (§ 714);
+  das gilt auch für Vermächtnisse in einem früheren Testament, dessen Erbeinsetzung bleibt unberührt.
 * **Widerruf braucht Testierfähigkeit und Form (`widerruf_ohne_testierfaehigkeit_unwirksam`,
   `ausdruecklicher_widerruf_braucht_form`):** Ein ausdrücklicher Widerruf muss in einer Testamentsform
   erfolgen (§ 719, über `TestamentForm`); ein Widerruf im Zustand der Testierunfähigkeit ist ungültig
@@ -75,7 +75,9 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
   Verfügung aufgehoben (§ 584 Abs 2 Satz 2); das frühere Testament gilt dann wieder, wenn es nicht
   anders zerstört wurde.
 
-**Annahmen:** „Im Zweifel“ ist ein Parameter (`zweifel`), kein Beweisregelmodell. „Testament“ heißt
+**Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Ist erkennbar, dass das
+frühere Testament „zum Teil“ weiter bestehen soll (§ 713 Abs 1), gibt `aufhebung` bei `fortbestandErkennbar`
+nur `.keine` aus; die Teilaufhebung ist nicht ausdifferenziert. „Testament“ heißt
 Verfügung mit Erbeinsetzung, „Kodizill“ ohne (§ 552 Abs 2). Wer das spätere Testament und den
 Fortbestand erkennbar lässt, ist der Parameter `fortbestandErkennbar`.
 
@@ -109,7 +111,8 @@ inductive Art where
 inductive Aufhebung where
   /-- Die frühere Verfügung ist ganz aufgehoben. -/
   | ganz
-  /-- Aufgehoben nur insoweit, als die späteren Anordnungen widersprechen (§ 714). -/
+  /-- Aufgehoben nur insoweit, als die späteren Anordnungen widersprechen (§ 714). Bei einem früheren
+      Testament betrifft das nur dessen Vermächtnisse und sonstige Anordnungen, nicht die Erbeinsetzung. -/
   | soweitWiderspruch
   /-- Die frühere Verfügung besteht fort. -/
   | keine
@@ -127,7 +130,7 @@ def aufhebung (frueher spaeter : Art) (spaeterGueltig verfuegtUeberGesamte fortb
     | .testament, .testament => if fortbestandErkennbar then .keine else .ganz
     | .kodizill, .testament => if verfuegtUeberGesamte && !fortbestandErkennbar then .ganz else .keine
     | .kodizill, .kodizill => .soweitWiderspruch
-    | .testament, .kodizill => .keine
+    | .testament, .kodizill => .soweitWiderspruch
 
 /-! ## Widerruf (§§ 717 bis 719, 721 bis 723) -/
 
@@ -228,11 +231,12 @@ theorem kodizill_nicht_durch_teilverfuegung :
     aufhebung .kodizill .testament true true false = .ganz := by
   decide
 
-/-- § 714: Eine spätere Verfügung ohne Erbeinsetzung hebt früheres Kodizill nur soweit auf, als sie
-    widerspricht, und ein früheres Testament nie. -/
+/-- § 714: Eine spätere Verfügung ohne Erbeinsetzung hebt frühere Vermächtnisse und Verfügungen ohne
+    Erbeinsetzung (auch in einem früheren Testament) nur soweit auf, als sie widerspricht, ein früheres
+    Testament also nie ganz (die Erbeinsetzung bleibt). -/
 theorem spaeteres_kodizill_nur_soweit_widerspruch (g v f : Bool) :
     aufhebung .kodizill .kodizill true v f = .soweitWiderspruch ∧
-    aufhebung .testament .kodizill true g f = .keine := by
+    aufhebung .testament .kodizill true g f = .soweitWiderspruch := by
   simp [aufhebung]
 
 /-- Hebt eine spätere Verfügung überhaupt ganz auf, muss sie gültig sein und ein Testament, und der

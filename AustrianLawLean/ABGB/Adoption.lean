@@ -119,8 +119,13 @@ bewilligen“ heißt hier nur: kein Hindernis im Modell).
   dem Vertrag (§ 192 Abs 1 Satz 3), Genehmigungsfreiheit der Vertretungshandlungen (§ 192 Abs 4).
 * Die Rechtsfolgen der Anhörung (§ 196): Das Modell sagt nur, wer ein Recht auf Anhörung hat, nicht,
   was eine unterbliebene Anhörung bewirkt.
-* Eingetragene Partner als Annehmende: § 191 Abs 2 spricht nur von Ehegatten; der Wortlaut zur
-  gemeinsamen Annahme durch eingetragene Partner steht nicht im Text. Offen.
+* Eingetragene Partner als Annehmende: § 191 Abs 2 spricht nur von Ehegatten, § 200 Abs 1 Z 3 nur von
+  „miteinander verheiratet“; das frühere Verbot im EPG (§ 8 Abs 4) ist aufgehoben (VfGH, BGBl. I Nr.
+  25/2015, laut Anmerkung im RIS). Ob eingetragene Partner gemeinsam annehmen können, ist offen; im Modell
+  gilt `zweiterVerheiratetMitErstem` nur für Ehegatten.
+* Die Liste `zustimmungen` füllt der Aufrufer mit den im Einzelfall zustimmungsberechtigten Personen; das
+  Modell leitet nicht ab, wer nach § 195 Abs 1 zustimmen müsste. Eine leere Liste heißt: keine
+  Zustimmung erforderlich, nicht: Zustimmung liegt vor.
 * Die Wahlkindschaft von Nachkommen des Wahlkindes (§ 197 Abs 1: minderjährige Nachkommen im Zeitpunkt
   der Annahme) und alle Wirkungen: siehe `AdoptionWirkung` und `AdoptionEnde`.
 * Ausländische Adoptionen, Anerkennung und Haager Adoptionsübereinkommen.
