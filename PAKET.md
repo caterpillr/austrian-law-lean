@@ -99,8 +99,11 @@ die Fragen.
 * Baue nur deine eigenen Module, nie die ganze Bibliothek (andere Agenten haben halbfertige Dateien):
   ```sh
   source ~/scratch/lean/env.sh
-  lake build AustrianLawLean.GBG.Eintragung AustrianLawLean.Fragen.Grundbuch --wfail
+  tools/begrenzt.sh lake build AustrianLawLean.GBG.Eintragung AustrianLawLean.Fragen.Grundbuch --wfail
   ```
+  Lean nur über `tools/begrenzt.sh` starten (Speichergrenze), Testdateien mit
+  `tools/begrenzt.sh lake env lean -M 2048 <Datei>`. Kein `decide` über große Fallzahlen, kein
+  `omega` mit vielen Divisionen (siehe AGENTS.md, Abschnitt „Bekannte Lean-4-Kniffe“, Speicher).
 * Prüfe deine Zitate: `python3 tools/zitate.py <deine .lean-Dateien>`. Jede Meldung prüfen: Entweder
   das Zitat korrigieren oder (bei Umschreibungen, Urteilszitaten) bewusst belassen.
 * Prüfe auf Verbotenes: `grep -nE "sorry|axiom|native_decide|#exit|debug\.|implemented_by" <Dateien>`

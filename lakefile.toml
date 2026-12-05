@@ -8,3 +8,4 @@ relaxedAutoImplicit = false
 
 [[lean_lib]]
 name = "AustrianLawLean"
+moreLeanArgs = ["-M", "3072"]

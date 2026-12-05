@@ -107,6 +107,13 @@ prüfbar und aussagekräftig** ist:
      ausdrücklich nennen.
    * **Bekannte Lean-4-Kniffe in diesem Repo:**
      * Vor jedem `lake`-Aufruf `source ~/scratch/lean/env.sh` (falls `lake` nicht im `PATH`).
+     * **Speicher (seit 5. 12. 2026):** Die VM hat 18 GB, ein entgleister Beweis hat zweimal die ganze
+       Sitzung abgeschossen. `lakefile.toml` setzt für jede Datei `-M 3072` (Lean bricht mit
+       „excessive memory consumption“ ab). Lean und lake immer über `tools/begrenzt.sh` starten
+       (Speichergrenze für den ganzen Befehl, Standard 8G), Testdateien mit eigener Grenze:
+       `tools/begrenzt.sh lake env lean -M 2048 paket/tmp-…/Test.lean`. Kein `decide`/`decide +kernel`
+       über große Fallzahlen (z. B. alle Tage von 400 Jahren) und kein `omega` mit vielen Divisionen;
+       solche Aussagen mit kleinen Fällen, `#eval` in einer Testdatei oder einem echten Beweis zeigen.
      * Kein `set`-Tactic im Lean-Core (`let` verwenden; bei `omega` ggf. `dsimp only` oder
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
@@ -115,9 +122,9 @@ prüfbar und aussagekräftig** ist:
    Vor jedem Commit lokal (ohne RIS-Last):
    ```sh
    source ~/scratch/lean/env.sh
-   lake build AustrianLawLean --wfail
+   tools/begrenzt.sh lake build AustrianLawLean --wfail
    verify/check_sources.sh
-   lake env lean verify/Axioms.lean
+   tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    uv run --no-project --with markdown==3.7 --with pygments==2.21.0 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
    ```
