@@ -186,6 +186,14 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    sichtbar, was unklar ist, und andere können mithelfen. Ist eine Frage beantwortet, kommt die
    Fundstelle in den Code, und der Commit schließt das Issue („Fixes #N“). Keine privaten Daten in
    Issues.
+7. **Vor dem Issue: Websuche** (seit 5. 12. 2026). Bevor eine Frage ein Issue wird, und für offene
+   Issues, zuerst mit einer Websuche nach der Fundstelle suchen: Bundesgesetzblatt-PDFs im RIS
+   (nicht mehr konsolidierte Gesetze wie das Vermögensteuergesetz 1954), Erlässe und Richtlinien im
+   RIS (BMF-Findok, BMJ-Richtlinien), Entscheidungstexte (nicht nur Rechtssätze: diese nennen den
+   Sachverhalt oft nicht), Materialien (ErläutRV auf parlament.gv.at). Was die Suche findet, wird an der
+   Quelle selbst nachgelesen (RIS, `ris.py`, PDF) und erst dann zitiert; Sekundärquellen (Kanzleien,
+   Kammern, Zeitungen) sind nur Wegweiser. Erlässe binden Gerichte nicht und werden als Erlass
+   gekennzeichnet. In der Suchanfrage keine privaten Daten.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
