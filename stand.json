@@ -13760,6 +13760,194 @@
       "bekannt": [
         "NOR40281470"
       ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12043881",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12043882",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12043883",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 Satz 1 modelliert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40161286",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 2 und 5 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40143753",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 1 lit a und Abs 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40178362",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 1 und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "209a",
+      "dokumentnummer": "NOR40205349",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 2 Satz 1 und Abs 4 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "210",
+      "dokumentnummer": "NOR40013957",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40254851",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40205353",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1 bis 5, 7, 10 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40246314",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40145084",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "gilt bis 31.12.2026; ab 1.1.2027 NOR40274688 (nur Abs 5: § 86 Abs 1 statt § 85 Abs 2)",
+      "bekannt": [
+        "NOR40274688"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40263547",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert, Abs 5 (EU-BStbG) nicht"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR40189978",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 lit a, 6 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "303",
+      "dokumentnummer": "NOR40145134",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "304",
+      "dokumentnummer": "NOR40205378",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean",
+        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -15941,6 +16129,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GebG/Reisedokumente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §108",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §245",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Beschwerde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §207",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §209",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §217",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Saeumnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §303",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Wiederaufnahme.lean"
       ]
     }
   ],
