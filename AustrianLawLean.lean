@@ -546,3 +546,8 @@ import AustrianLawLean.OTPG.Grundsaetze
 import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
 import AustrianLawLean.OTPG.Verstorbene
+import AustrianLawLean.Faelle.Wirtshausautomat
+import AustrianLawLean.Fragen.Gluecksspiel
+import AustrianLawLean.GSpG.Begriffe
+import AustrianLawLean.GSpG.Spielbank
+import AustrianLawLean.GSpG.Strafen

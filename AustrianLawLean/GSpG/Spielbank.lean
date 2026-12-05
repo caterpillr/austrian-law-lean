@@ -1,0 +1,196 @@
+/-!
+# Spielerschutz in der Spielbank (§ 25 GSpG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (`--datum 2028-01-01`: dasselbe Dokument, keine
+künftige Fassung kundgemacht). GSpG § 25 (`NOR40250726`).
+
+Zitate:
+* **§ 25 Abs 1 GSpG:** „Der Besuch der Spielbank ist nur Personen gestattet, die das achtzehnte
+  Lebensjahr vollendet haben.“
+* **§ 25 Abs 2 Satz 1 GSpG:** „Die Spielbankleitung kann Personen ohne Angabe von Gründen vom Besuch
+  der Spielbank ausschließen.“
+* **§ 25 Abs 3 GSpG** (Auszug; die lit a und b und die Z 2 sind durch VfGH, BGBl. I Nr. 3/2023,
+  aufgehoben): „Entsteht bei einem Staatsbürger eines Mitgliedstaates der Europäischen Union oder
+  eines Staates des Europäischen Wirtschaftsraumes die begründete Annahme, dass Häufigkeit und
+  Intensität seiner Teilnahme am Spiel für den Zeitraum, in welchem er mit dieser Intensität und
+  Häufigkeit spielt, das Existenzminimum gefährden, hat die Spielbankleitung wie folgt vorzugehen: 1.
+  Es sind Auskünfte bei einer unabhängigen Einrichtung einzuholen, die Bonitätsauskünfte erteilt
+  (unabhängige Bonitätsauskünfte). […] a) durch besonders geschulte Mitarbeiter mit dem
+  Spielteilnehmer ein Beratungsgespräch zu führen, in welchem der Spielteilnehmer auf die Gefahren der
+  Spielteilnahme und der möglichen Gefährdung des Existenzminimums hingewiesen wird und sind dem
+  Spielteilnehmer Informationen über Beratungseinrichtungen anzubieten. b) Im Anschluss daran ist der
+  Spielteilnehmer zu befragen, ob seine Einkommens- und Vermögenssituation derart ist, dass durch seine
+  Teilnahme am Spiel sein konkretes Existenzminimum gefährdet ist. c) Wird durch das Beratungsgespräch
+  und die Befragung des Spielteilnehmers über eine allfällige Gefährdung seines Existenzminimums die
+  begründete Annahme bestätigt, dass die fortgesetzte und nach Häufigkeit und Intensität unveränderte
+  Teilnahme am Spiel sein konkretes Existenzminimum gefährden würde, oder verweigert der
+  Spielteilnehmer das Beratungsgespräch oder die Auskunft, ob eine Gefährdung seines Existenzminimums
+  vorliegt, ist die Spielbankleitung verpflichtet, ihm den Besuch der Spielbank dauernd oder auf eine
+  bestimmte Zeit zu untersagen oder die Anzahl der Besuche einzuschränken. Verletzt die
+  Spielbankleitung die vorgeschriebenen Pflichten und beeinträchtigt der Spielteilnehmer durch die
+  deshalb unveränderte Teilnahme am Spiel sein konkretes Existenzminimum, haftet die Spielbankleitung
+  für die dadurch während der unveränderten Teilnahme am Spiel eintretenden Verluste. […] Die Haftung
+  ist innerhalb von drei Jahren nach dem jeweiligen Verlust gerichtlich geltend zu machen. Die
+  Spielbankleitung haftet nicht, sofern der Spielteilnehmer bei seiner Befragung nicht offensichtlich
+  unrichtige oder unvollständige Angaben macht.“
+* **§ 25 Abs 4 GSpG:** „Den Spielbankbesuchern ist das Mitführen technischer Hilfsmittel, die geeignet
+  sind, sich oder anderen einen Spielvorteil zu verschaffen, nicht gestattet.“
+* **§ 25 Abs 5 GSpG:** „Ergeben sich begründete Anhaltspunkte dafür, daß eine Person technische
+  Hilfsmittel im Sinne des Abs. 4 mit sich führt, so hat die Spielbankleitung diese vom Besuch der
+  Spielbank auszuschließen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "GSpG §25"` (Vwgh, 1 Treffer), 5. Dezember 2026.
+* **VwGH 2010/17/0055 (ECLI:AT:VWGH:2011:2010170055.X01):** nur eine Vorlage an den EuGH zur Werbung
+  für Spielbanken im Ausland und den dortigen Spielerschutzbestimmungen; keine Aussage zum Modell.
+Der VfGH hat Teile des Abs 3 aufgehoben (BGBl. I Nr. 3/2023); der Wortlaut ist oben mit den
+Auslassungen zitiert. Das Modell setzt nur den verbliebenen Text um.
+
+## Befunde
+
+* **Ab 18, aber nicht automatisch drin (`unter18_nie_zutritt`, `volljaehrig_ohne_ausschluss`):** Wer
+  unter 18 ist, darf nie hinein, gleich was sonst vorliegt; wer 18 ist, kann dennoch wegen Abs 2, 4
+  oder 5 draußen bleiben. Die Altersgrenze ist eine Untergrenze, kein Anspruch.
+* **Falsche Angaben schließen die Haftung aus (`falsche_angaben_keine_haftung`):** Die Haftung der
+  Spielbankleitung nach Abs 3 entfällt bei offensichtlich unrichtigen oder unvollständigen Angaben.
+  Ohne Staatsbürgerschaft eines EU- oder EWR-Staates gilt Abs 3 nicht (`drittstaat_keine_haftung`):
+  nach dem Wortlaut trifft die Pflicht nur die genannten Staatsbürger. Ob das mit dem Unionsrecht
+  vereinbar ist, ist nicht untersucht.
+* **Klagefrist (`klage_nach_36_monaten_zu_spaet`):** Die Haftung ist innerhalb von drei Jahren nach dem
+  jeweiligen Verlust geltend zu machen; im Modell ganze Monate (36).
+
+**Annahmen:** Die Wertungen (begründete Annahme der Gefährdung, offensichtlich unrichtige Angaben,
+begründete Anhaltspunkte) sind Parameter. Die Frist ist auf ganze Monate vereinfacht.
+
+## Nicht modelliert
+
+* Weitere Pflichten der Spielbank (§§ 21 ff, Zutrittsregister, Identitätsfeststellung, Spielbanken-
+  abgabe), die Einholung der Bonitätsauskunft nach Abs 3 Z 1 als Verfahrensschritt, das Existenzminimum
+  nach der Exekutionsordnung (allgemeiner monatlicher Grundbetrag), die Höhe des Verlustes.
+* Spielerschutz bei Landesausspielungen (§ 5 Abs 3 bis 5, Zutrittssystem), bei Video-Lotterien und
+  elektronischen Lotterien (§§ 12a ff), Werbung (§ 56), Spielersperren.
+* Die Aufhebung durch den VfGH im Einzelnen (Gründe, Fristen).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GSpG.Spielbank
+
+/-- Der Besucher einer Spielbank. -/
+structure Besucher where
+  /-- Alter in vollendeten Lebensjahren. -/
+  alter : Nat
+  /-- § 25 Abs 2: Die Spielbankleitung hat die Person ausgeschlossen (ohne Angabe von Gründen). -/
+  ausgeschlossen : Bool := false
+  /-- § 25 Abs 4: Die Person führt technische Hilfsmittel für einen Spielvorteil mit. -/
+  fuehrtHilfsmittel : Bool := false
+  /-- § 25 Abs 5: begründete Anhaltspunkte, dass die Person solche Hilfsmittel mit sich führt. -/
+  anhaltspunktHilfsmittel : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung des Zutritts nach § 25 Abs 1, 2, 4 und 5. -/
+inductive Zutritt where
+  /-- § 25 Abs 1: unter 18, der Besuch ist nicht gestattet. -/
+  | verwehrtMinderjaehrig
+  /-- § 25 Abs 5: Die Spielbankleitung hat die Person auszuschließen. -/
+  | muessenAusschliessenHilfsmittel
+  /-- § 25 Abs 4: Das Mitführen der Hilfsmittel ist nicht gestattet. -/
+  | hilfsmittelVerboten
+  /-- § 25 Abs 2: durch die Spielbankleitung ausgeschlossen. -/
+  | ausgeschlossenDurchLeitung
+  /-- Weder Abs 1, 2, 4 noch 5 stehen dem Besuch entgegen (nicht: der Besuch ist „erlaubt“;
+      andere Regeln des Gesetzes, etwa Abs 3, sind nicht geprüft). -/
+  | keinHindernisNachAbs1Bis5
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 1, 2, 4 und 5: Zutritt zur Spielbank. Reihenfolge: Alter, Anhaltspunkte, Mitführen,
+    Ausschluss durch die Leitung. -/
+def zutritt (b : Besucher) : Zutritt :=
+  if b.alter < 18 then .verwehrtMinderjaehrig
+  else if b.anhaltspunktHilfsmittel then .muessenAusschliessenHilfsmittel
+  else if b.fuehrtHilfsmittel then .hilfsmittelVerboten
+  else if b.ausgeschlossen then .ausgeschlossenDurchLeitung
+  else .keinHindernisNachAbs1Bis5
+
+/-- Angaben zu § 25 Abs 3. -/
+structure Gefaehrdung where
+  /-- Staatsbürgerschaft eines Mitgliedstaates der EU oder eines EWR-Staates. -/
+  euEwrStaatsbuerger : Bool
+  /-- Begründete Annahme, dass Häufigkeit und Intensität des Spiels das Existenzminimum gefährden. -/
+  begruendeteAnnahme : Bool
+  /-- Beratungsgespräch und Befragung bestätigen die Annahme, oder der Spielteilnehmer verweigert
+      Gespräch oder Auskunft (Abs 3 lit c). -/
+  bestaetigtOderVerweigert : Bool
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 3 lit c: Die Spielbankleitung muss den Besuch untersagen oder einschränken. -/
+def mussUntersagen (g : Gefaehrdung) : Bool :=
+  g.euEwrStaatsbuerger && g.begruendeteAnnahme && g.bestaetigtOderVerweigert
+
+/-- § 25 Abs 3 lit c, Sätze 2 und 6: Haftung der Spielbankleitung für Verluste. Voraussetzungen: Abs 3
+    gilt, die Leitung hat Pflichten verletzt, der Spielteilnehmer hat durch die unveränderte Teilnahme
+    sein Existenzminimum beeinträchtigt, und er hat bei der Befragung nicht offensichtlich unrichtige
+    oder unvollständige Angaben gemacht. -/
+def haftet (g : Gefaehrdung) (pflichtVerletzt beeintraechtigt offensichtlichUnrichtig : Bool) : Bool :=
+  g.euEwrStaatsbuerger && g.begruendeteAnnahme && pflichtVerletzt && beeintraechtigt
+    && !offensichtlichUnrichtig
+
+/-- § 25 Abs 3: Die Haftung ist innerhalb von drei Jahren nach dem jeweiligen Verlust gerichtlich
+    geltend zu machen (ganze Monate). -/
+def klagefristGewahrt (monateSeitVerlust : Nat) : Bool := monateSeitVerlust ≤ 36
+
+/-- Beispiele für jeden Ausgang von `zutritt`. -/
+theorem zutritt_beispiele :
+    zutritt { alter := 17 } = .verwehrtMinderjaehrig ∧
+    zutritt { alter := 30, anhaltspunktHilfsmittel := true } = .muessenAusschliessenHilfsmittel ∧
+    zutritt { alter := 30, fuehrtHilfsmittel := true } = .hilfsmittelVerboten ∧
+    zutritt { alter := 30, ausgeschlossen := true } = .ausgeschlossenDurchLeitung ∧
+    zutritt { alter := 18 } = .keinHindernisNachAbs1Bis5 := by
+  decide
+
+/-- Befund: Wer unter 18 ist, kommt nie hinein, was sonst auch vorliegt. -/
+theorem unter18_nie_zutritt (b : Besucher) (h : b.alter < 18) :
+    zutritt b = .verwehrtMinderjaehrig := by
+  simp [zutritt, h]
+
+/-- Befund: Die Volljährigkeit allein genügt nicht: Gibt es keinen Ausschluss und keine Hilfsmittel,
+    ist ein Volljähriger nicht verwehrt; mit Ausschluss oder Hilfsmitteln schon. -/
+theorem volljaehrig_ohne_ausschluss (b : Besucher) (h : 18 ≤ b.alter)
+    (h1 : b.ausgeschlossen = false) (h2 : b.fuehrtHilfsmittel = false)
+    (h3 : b.anhaltspunktHilfsmittel = false) : zutritt b = .keinHindernisNachAbs1Bis5 := by
+  have : ¬ b.alter < 18 := by omega
+  simp [zutritt, this, h1, h2, h3]
+
+/-- Befund: Offensichtlich unrichtige oder unvollständige Angaben des Spielteilnehmers schließen die
+    Haftung aus. -/
+theorem falsche_angaben_keine_haftung (g : Gefaehrdung) (p b : Bool) :
+    haftet g p b true = false := by
+  simp [haftet]
+
+/-- Befund: Abs 3 gilt nur für Staatsbürger der EU und des EWR; andere haben nach dem Wortlaut weder
+    die Schutzpflicht noch die Haftung. -/
+theorem drittstaat_keine_haftung (g : Gefaehrdung) (h : g.euEwrStaatsbuerger = false)
+    (p b u : Bool) : haftet g p b u = false ∧ mussUntersagen g = false := by
+  simp [haftet, mussUntersagen, h]
+
+/-- Beispiel (Nicht-Leerheit): Eine EU-Bürgerin, deren Existenzminimum gefährdet ist, verweigert die
+    Auskunft; die Spielbank muss den Besuch untersagen. Hat sie den Besuch trotz Pflichtverletzung
+    weiter ermöglicht und die Spielerin ehrlich geantwortet, haftet sie. -/
+theorem haftung_beispiel :
+    mussUntersagen { euEwrStaatsbuerger := true, begruendeteAnnahme := true,
+                     bestaetigtOderVerweigert := true } = true ∧
+    haftet { euEwrStaatsbuerger := true, begruendeteAnnahme := true, bestaetigtOderVerweigert := true }
+      true true false = true ∧
+    mussUntersagen { euEwrStaatsbuerger := true, begruendeteAnnahme := true,
+                     bestaetigtOderVerweigert := false } = false := by
+  decide
+
+/-- Befund: Die Klage nach 36 Monaten ist zu spät, nach 36 Monaten noch nicht. -/
+theorem klage_nach_36_monaten_zu_spaet :
+    klagefristGewahrt 36 = true ∧ klagefristGewahrt 37 = false := by
+  decide
+
+end AustrianLawLean.GSpG.Spielbank

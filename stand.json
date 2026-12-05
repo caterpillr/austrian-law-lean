@@ -16593,6 +16593,103 @@
         "AustrianLawLean/OTPG/Strafbestimmungen.lean",
         "AustrianLawLean/Faelle/Spenderniere.lean"
       ]
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40161340",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "nur Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40217893",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12050525",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40217894",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40250726",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ],
+      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40217913",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "Abs 1 (Z 1, 2, 6, 7, 9), Abs 2, 3, 4 Satz 2 und 5 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40124347",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40149195",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR12029714",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -19383,6 +19480,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AsylG/Aufenthaltsberechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbank.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSpG/Begriffe.lean"
       ]
     }
   ],
