@@ -42,6 +42,15 @@ Dateiköpfe der Module.
   Abs 5 WWBG. Für Oberösterreich (Wohnbeihilfe nach dem Oö. Wohnbauförderungsgesetz 1993) ist das nicht
   modelliert.
 
+* **Wiens 75-Prozent-Sätze liegen über dem Höchstsatz (`wien_75_ueber_grundsatzhoechstsatz`):** Für
+  Personen in Ehe oder Lebensgemeinschaft setzt Wien 70 % an, wie § 5 Abs 2 Z 2 lit a SH-GG (je Person
+  70 %). Die Mindeststandards der Z 2a (Personen nach § 8 Abs 3 Z 1 bis 3 WMG im Paar) und der Z 5 (unter
+  25 in Gemeinschaft, in Ausbildung) betragen 75 % und damit mehr. VfGH G 270/2022 hat § 8 Abs 2 Z 2 WMG in
+  der früheren Fassung (75 %) aufgehoben, weil die Länder die Höchstsätze nicht überschreiten dürfen
+  (Rechtssatz im Kopf von `SHGG/Hoechstsaetze.lean`). Ob Z 2a und Z 5 vom Grundsatzgesetz gedeckt sind
+  (etwa über § 2 Abs 4 SHG-G für Leistungen bei Alter, Pflege oder Behinderung), prüft das Modell nicht;
+  der Satz zeigt nur den Zahlenabstand.
+
 ## Nicht modelliert
 
 Burgenland, Kärnten, Niederösterreich, Salzburg, Steiermark, Tirol und Vorarlberg. Alles, was die
@@ -142,6 +151,16 @@ theorem oberoesterreich_freibetrag_unter_grundsatz (basis netto monat : Nat) :
 /-- Befund: In Wien gibt es neben der Mindestsicherung keine Wohnbeihilfe. -/
 theorem wohnbeihilfe_neben_mindestsicherung :
     wohnbeihilfeNebenLeistung .wien = some false ∧ wohnbeihilfeNebenLeistung .kaernten = none := by
+  decide
+
+/-- Befund: Der Wiener Mindeststandard im Paar (70 %) entspricht dem Höchstsatz je Person nach § 5 Abs 2
+    Z 2 lit a SH-GG (140 % für zwei Personen, je 70 %); die 75-Prozent-Sätze der Z 2a und Z 5 liegen
+    darüber. Das ist ein Zahlenvergleich, keine Aussage über die Zulässigkeit. -/
+theorem wien_75_ueber_grundsatzhoechstsatz :
+    WMG.Mindeststandards.Konstellation.paar.promille = SHGG.Hoechstsaetze.promilleErwachsene 2 / 2 ∧
+    SHGG.Hoechstsaetze.promilleErwachsene 2 / 2 < WMG.Mindeststandards.Konstellation.paarDauerhaft.promille ∧
+    SHGG.Hoechstsaetze.promilleErwachsene 2 / 2
+      < WMG.Mindeststandards.Konstellation.unter25GemeinschaftAusbildung.promille := by
   decide
 
 end AustrianLawLean.Sozialhilfe

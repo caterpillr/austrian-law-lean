@@ -12194,6 +12194,17 @@
       ]
     },
     {
+      "kurz": "AZG",
+      "gesetzesnummer": "10008238",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40243238",
+      "dateien": [
+        "AustrianLawLean/HBeG/Betreuung.lean"
+      ],
+      "notiz": "Abs 2 Z 4 (Arbeitnehmer nach dem HGHAG ausgenommen) zitiert"
+    },
+    {
       "kurz": "ARG",
       "gesetzesnummer": "10008541",
       "art": "§",
@@ -20256,7 +20267,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KSchG/Heimvertrag.lean"
-      ]
+      ],
+      "notiz": "Entscheidungstext OGH 3 Ob 180/08d (Abwesenheit, Lesart B) zusätzlich gelesen"
     },
     {
       "gesichtet": [],
@@ -21296,6 +21308,20 @@
         "AustrianLawLean/DMSG/Unterschutzstellung.lean",
         "AustrianLawLean/DMSG/Veraenderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sozialhilfe-GrundsatzG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/SHGG/Anrechnung.lean",
+        "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/Sozialhilfe.lean"
+      ],
+      "notiz": "5 Rechtssätze (G 164/2019, G 270/2022, G 134/2025, G 76/2025, G 158/2025); die Abfragen unter 'SH-GG', 'SHG-G' und dem ausgeschriebenen Titel waren leer"
     }
   ],
   "abdeckung": [

@@ -26,13 +26,28 @@ Zitate:
   die Geldleistungen pro volljährigem Bezugsberechtigten in dem zur Vermeidung der Grenzüberschreitung
   erforderlichen Ausmaß anteilig zu kürzen.“
 * **§ 5 Abs 2 Z 3 SHG-G** ist laut Anmerkung im RIS-Text „aufgehoben durch VfGH, BGBl. I Nr. 108/2019“:
-  Das Grundsatzgesetz enthält daher keine Höchstsätze für Minderjährige; sie regeln die Länder.
+  Das Grundsatzgesetz enthält daher keine Höchstsätze für Minderjährige; sie regeln die Länder. Dieselbe
+  Anmerkung steht bei Abs 6 bis 9: „Abs. 6 bis 9 aufgehoben durch VfGH, BGBl. I Nr. 108/2019“. Die
+  Ausnahme von der Kürzung in Abs 4 Satz 3 für „Geldleistungen an Bezugsberechtigte gemäß Abs. 6 Z 1 bis
+  8“ verweist damit auf einen aufgehobenen Absatz; das Modell nimmt sie ohnehin nicht auf.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine ausgewertet (siehe `Bezugsberechtigung.lean`: Abfrage beim VfGH und VwGH ohne Treffer).
+Abgefragt: `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh` (so heißt die Norm im RIS; die
+Abfragen mit „SH-GG“, „SHG-G“ und dem ausgeschriebenen Titel ergaben 0 Treffer): 5 Rechtssätze.
+* **VfGH G 164/2019 u. a.** (12. Dezember 2019, `ECLI:AT:VFGH:2019:G164.2019`): „Aufhebung des §5 Abs2 Z3
+  und §5 Abs6 bis Abs9 Sozialhilfe-GrundsatzG (SH-GG), BGBl I 41/2019“; abgewiesen wurde der Antrag unter
+  anderem gegen „§5 Abs2 Z1, Z2, Z4 und Z5 sowie Abs3, Abs4 und Abs5“. Im Leitsatz heißt es: „keine
+  Verletzung im Gleichheitsrecht durch Festlegung einer Obergrenze für Geldleistungen für volljährige
+  Bezugsberechtigte einer Haushaltsgemeinschaft“. Das Modell hat damit den geltenden Text (Z 3 und
+  Abs 6 bis 9 fehlen, die übrigen Höchstsätze und die Deckelung von 175 % stehen).
+* **VfGH G 270/2022 u. a.** (15. März 2023, `ECLI:AT:VFGH:2023:G270.2022`): Leitsatz: „kein Spielraum für
+  Landesgesetzgeber, die im Grundsatzgesetz festgelegten Höchstsätze zu überschreiten“. Der VfGH hob
+  deshalb § 8 Abs 2 Z 2 des Wiener Mindestsicherungsgesetzes auf (damals 75 Prozent für Personen in
+  Ehe oder Lebensgemeinschaft gegenüber den 70 Prozent des § 5 Abs 2 Z 2 lit a SH-GG). Folgen für die
+  heutigen 75-Prozent-Sätze in Wien: siehe `Sozialhilfe.lean` (`wien_75_ueber_grundsatzhoechstsatz`).
 
 ## Befunde
 

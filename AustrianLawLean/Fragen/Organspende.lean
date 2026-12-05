@@ -18,7 +18,7 @@ open OTPG.Verstorbene in
 /-- **Frage:** Mein Vater (62) ist nach einem Unfall gestorben, der Tod wurde von einer unbeteiligten
     Ärztin festgestellt. Er hat nie widersprochen und ist nicht im Widerspruchsregister eingetragen,
     wir Angehörigen wollen aber keine Organspende. Dürfen ihm trotzdem Organe entnommen werden?
-    **Antwort:** Ja, nach dem Wortlaut des § 5 Abs 1 OTPG zählt als Widerspruch nur die Erklärung der
+    **Antwort:** Nach dem Wortlaut des § 5 Abs 1 OTPG ja (keine modellierte Hürde): es zählt als Widerspruch nur die Erklärung der
     oder des Verstorbenen oder die des gesetzlichen Vertreters vor dem Tod; eine Ablehnung der
     Angehörigen nach dem Tod nennt das Gesetz nicht. Die Entnahmeeinheit muss vorher beim
     Widerspruchsregister anfragen (§ 7). -/
@@ -32,7 +32,7 @@ open OTPG.Verstorbene in
     Er ist nun gestorben. Dürfen Organe entnommen werden?
     **Antwort:** Nein, nach § 5 Abs 1 OTPG ist die Entnahme unzulässig, wenn eine Erklärung des
     gesetzlichen Vertreters vor dem Tod vorliegt; sie liegt auch vor, wenn sie im Widerspruchsregister
-    eingetragen ist. Ein Mindestalter nennt das Gesetz nicht. -/
+    eingetragen ist. Ein Mindestalter nennt das Gesetz nicht; Rechtsprechung dazu gibt es im RIS nicht. -/
 theorem sohn_im_register :
     { todFestgestellt := true, registerAbgefragt := true,
       widerspruch := { vomVertreterVorTod := true, imRegister := true } : Entnahme }.ergebnis

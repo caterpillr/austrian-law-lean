@@ -36,7 +36,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine ausgewertet (Abfrage beim VfGH und VwGH ohne Treffer, siehe `Bezugsberechtigung.lean`).
+Abgefragt: `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh` (5 Rechtssätze; die früheren
+Abfragen unter anderen Normbezeichnungen waren leer, siehe `Hoechstsaetze.lean`).
+* **VfGH G 164/2019 u. a.** (`ECLI:AT:VFGH:2019:G164.2019`): Abgewiesen wurde der Antrag unter anderem
+  gegen „§7 Abs1 und Abs6“ SH-GG. Zum Freibetrag bei Erwerbsaufnahme: „Der Landesgesetzgeber kann somit
+  andere Konstellationen - im verfassungsgesetzlichen Rahmen - regeln, wie etwa Freibetragsgrenzen für
+  (bereits) im Erwerbsleben stehende Sozialhilfebezieher („Aufstocker“).“ Der Freibetrag des § 7 Abs 6
+  gilt also nur für den (Wieder-)Einstieg; das Modell rechnet ebenso.
+* **VfGH G 134/2025 u. a.** (5. März 2026, `ECLI:AT:VFGH:2026:G134.2025`): Im Leitsatz „verfassungskonforme
+  Interpretation der Anrechnung von (nur) die Bemessungsgrundlage übersteigenden Einkommensteilen eines
+  unterhaltspflichtigen Angehörigen auf die Sozialhilfeleistung“ (§ 7 Abs 1 SH-GG). Das Modell dieses
+  Moduls rechnet kein Einkommen von Angehörigen an; die Wiener Anrechnung des Partnereinkommens steht in
+  `WMG/Anrechnung.lean` (dort ohne die vom VfGH verlangte Berücksichtigung weiterer Unterhaltspflichten).
 
 ## Befunde
 

@@ -49,14 +49,18 @@ Rechtsprechung im RIS; die Anwendungen unten sind **Anwendung des Wortlauts**, n
 
 * **Widerspruch geht vor (`widerspruch_geht_vor`):** Liegt ein wirksamer Widerspruch vor, ist die
   Entnahme unzulässig, was immer sonst erfüllt ist.
-* **Angehörige können nach dem Tod nicht widersprechen (`angehoerige_ohne_wirkung`):** § 5 Abs 1 Satz 3
+* **Angehörige kommen im Gesetz nicht vor (`angehoerige_ohne_wirkung`):** § 5 Abs 1 Satz 3
   nennt nur die Erklärung der oder des Verstorbenen und die des gesetzlichen Vertreters **vor** dem
-  Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. (Anwendung des
-  Wortlauts: Der Wortlaut sagt nicht ausdrücklich, dass Angehörige keine Rolle spielen; er nennt sie
-  nur nicht.)
-* **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter. Der
-  gesetzliche Vertreter einer minderjährigen Person kann vor deren Tod widersprechen; liegt die
-  Erklärung vor, ist die Entnahme unzulässig.
+  Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. Das ist
+  ein **Schluss aus dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass Angehörige keine
+  Rolle spielen), ohne Rechtsprechung (RIS: keine Treffer). Ob Angehörige Hinweise auf einen früheren
+  Willen der oder des Verstorbenen geben dürfen (dann wäre es eine Erklärung der oder des
+  Verstorbenen), ist nicht modelliert.
+* **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter und
+  schränkt den gesetzlichen Vertreter nicht auf Minderjährige ein. Nach dem Wortlaut wirkt die
+  Erklärung des Vertreters vor dem Tod, wenn sie vorliegt oder eingetragen ist. Ob sie auch bei einer
+  Volljährigen wirkt, deren Vertreter (Erwachsenenvertreter) sie abgegeben hat, ist offen (siehe
+  „Nicht modelliert“); das Modell unterscheidet nicht nach Alter.
 * **Das Register ersetzt nicht die Erklärung (`register_allein_kein_widerspruch`):** Eingetragen wird
   die Erklärung; ein Eintrag ohne Erklärung der oder des Verstorbenen oder des Vertreters macht im
   Modell keinen Widerspruch. Ist die Eintragung nach einem Widerruf gelöscht und liegt sonst nichts

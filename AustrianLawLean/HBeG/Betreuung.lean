@@ -7,7 +7,7 @@ import AustrianLawLean.AZG.Arbeitszeit
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (keine künftige Fassung kundgemacht, geprüft mit
 `--datum 2028-06-01`), CC BY 4.0. HBeG (Hausbetreuungsgesetz, Art. 1 BGBl. I Nr. 33/2007):
 § 1 (`NOR40097466`), § 3 (`NOR40088231`), § 4 (`NOR40097467`), § 5 (`NOR40088233`);
-GewO 1994 § 160 (`NOR40172630`).
+GewO 1994 § 160 (`NOR40172630`); AZG § 1 (`NOR40243238`).
 
 Zitate:
 * **§ 1 Abs 2 HBeG:** „Die Bestimmungen des zweiten Abschnittes dieses Bundesgesetzes gelten nur für
@@ -40,6 +40,9 @@ Zitate:
   insgesamt weitere zehn Stunden nicht in Anspruch genommen werden.“
 * **§ 3 Abs 6 HBeG:** „Das Arbeitsverhältnis endet mit dem Tod der zu betreuenden Person auch dann,
   wenn ein/e Angehörige/r der zu betreuenden Person Arbeitgeber/in ist.“
+* **§ 1 Abs 2 Z 4 AZG:** „Ausgenommen vom Geltungsbereich dieses Bundesgesetzes sind: […] 4. Arbeitnehmer,
+  für die die Vorschriften des Hausgehilfen- und Hausangestelltengesetzes, BGBl. Nr. 235/1962, gelten;“
+  (`NOR40243238`).
 * **§ 4 Abs 1 HBeG:** „Für Betreuungskräfte nach § 1 Abs. 2, die in einem Arbeitsverhältnis zu einem/r
   gemeinnützigen Anbieter/in sozialer und gesundheitlicher Dienste präventiver, betreuender oder
   rehabilitativer Art stehen, gilt an Stelle des Arbeitszeitgesetzes (AZG), BGBl. Nr. 461/1969, und
@@ -72,18 +75,20 @@ deshalb eine **Lehre** des Modells, keine Rechtsprechung.
 * **Demenz ersetzt die Pflegestufe 3 (`pflegevoraussetzung_demenz_hilft`, `pflegevoraussetzung_monoton`):**
   Ohne Demenz braucht es mindestens Stufe 3, mit nachweislicher Demenz und ständigem Betreuungsbedarf
   genügt Stufe 1. Mehr Pflegebedarf schadet nie.
-* **128 Stunden in zwei Wochen sind mit einer 60-Stunden-Woche nicht vereinbar, aber nach dem HBeG
-  zulässig (`woche_hbeg_ok_azg_verstoss`):** Zweimal 63 Stunden (7 mal 9 Stunden) verletzen die
-  Wochenhöchstgrenze von 60 Stunden nach § 9 Abs 1 AZG, bleiben aber unter 128 Stunden; für
-  Arbeitsverhältnisse nach dem HBeG zählt § 3 Abs 2 HBeG (HGHAG-Fall) bzw. ersetzt es das AZG (§ 4
-  HBeG, gemeinnütziger Träger).
+* **Das HBeG erlaubt mehr, als das AZG erlauben würde (`woche_hbeg_ok_azg_verstoss`, ein Vergleich,
+  kein Verstoß):** Zweimal 63 Stunden (7 mal 9 Stunden) blieben unter den 128 Stunden des § 3 Abs 2 HBeG,
+  lägen aber über der Wochenhöchstgrenze von 60 Stunden nach § 9 Abs 1 AZG. Das AZG gilt für
+  Betreuungskräfte nach dem HBeG aber nicht: Für Arbeitsverhältnisse zu Privathaushalten (§ 3 Abs 1 HBeG)
+  nimmt § 1 Abs 2 Z 4 AZG die Arbeitnehmer nach dem HGHAG aus, und für gemeinnützige Träger setzt § 4 Abs 1
+  HBeG § 3 Abs 2 bis 4 an die Stelle des AZG. Die 63-Stunden-Woche ist daher kein Gesetzesverstoß, sondern
+  zeigt nur den Abstand zum Arbeitszeitgesetz.
 * **Freie Bereitschaft erhöht die Grenze (`zweiWochen_iff`):** Die Arbeitszeit samt Bereitschaft
   ist zulässig genau dann, wenn sie die 128 Stunden um höchstens die freie Bereitschaft im eigenen
   Wohnraum überschreitet; die freie Bereitschaft zählt nur für den Überschuss.
 * **Elf Stunden am Tag (`tag_nie_ueber_11_stunden`, Lehre):** Drei Stunden Ruhepausen und weitere
   zehn Stunden ergeben höchstens elf Stunden Inanspruchnahme in 24 Stunden (Lesart des Modells:
   Mindestpausen und weitere zehn Stunden werden addiert; kein RIS-Rechtssatz dazu gefunden).
-* **Das Arbeitsverhältnis endet mit dem Tod (`endet_mit_tod`):** Bei der zu betreuenden Person und
+* **Das Arbeitsverhältnis endet mit dem Tod (`endetMitTod`, `tod_beispiele`):** Bei der zu betreuenden Person und
   ihren Angehörigen als Arbeitgebern ausdrücklich nach § 3 Abs 6 HBeG; für den gemeinnützigen Träger
   trifft das HBeG keine Aussage (`none`).
 
@@ -325,8 +330,9 @@ theorem tag_hat_drei_stunden_pausen (t : Tag) (h : tagZulaessig t = true) : 180 
   simp [tagZulaessig, pausenOk] at h
   exact h.1.1
 
-/-- Ein Tag, der die Grenze des HBeG einhält, hält die Tagesgrenze von zwölf Stunden des § 9 Abs 1
-    AZG ein (in vollen Stunden gerechnet). -/
+/-- Vergleich mit dem AZG, das für Betreuungskräfte nach dem HBeG nicht gilt (§ 1 Abs 2 Z 4 AZG, § 4 Abs 1
+    HBeG): Ein Tag, der die Grenze des HBeG einhält, läge auch innerhalb der Tagesgrenze von zwölf Stunden
+    des § 9 Abs 1 AZG (in vollen Stunden gerechnet). -/
 theorem tag_hbeg_unter_azg_tagesgrenze (t : Tag) (h : tagZulaessig t = true) (stunden : Nat)
     (hs : t.inanspruchnahme ≤ stunden * 60) (hmin : stunden * 60 < t.inanspruchnahme + 60) :
     ¬ (12 < stunden) := by
@@ -372,9 +378,10 @@ theorem arbeitszeit_beispiele :
     tagZulaessig { inanspruchnahme := 600, pausen := [180] } = false := by
   decide
 
-/-- Eine Woche mit täglich neun Stunden (inklusive Bereitschaft) verletzt die 60-Stunden-Woche des § 9
-    AZG (63 Stunden), bleibt aber mit zwei solchen Wochen (126 Stunden) unter den 128 Stunden des § 3
-    Abs 2 HBeG. -/
+/-- Vergleich mit dem AZG, das für Betreuungskräfte nach dem HBeG nicht gilt (§ 1 Abs 2 Z 4 AZG, § 4 Abs 1
+    HBeG): Eine Woche mit täglich neun Stunden (inklusive Bereitschaft) läge über der 60-Stunden-Woche des
+    § 9 AZG (63 Stunden), zwei solche Wochen (126 Stunden) bleiben aber unter den 128 Stunden des § 3
+    Abs 2 HBeG, sind also nach dem HBeG zulässig. -/
 theorem woche_hbeg_ok_azg_verstoss :
     AZG.Arbeitszeit.hoechstgrenzenVerstoesse [9, 9, 9, 9, 9, 9, 9] = [AZG.Arbeitszeit.Verstoss.wochenarbeitszeit] ∧
     zweiWochenZulaessig (2 * 63 * 60) 0 = true := by

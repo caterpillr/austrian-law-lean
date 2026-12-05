@@ -83,11 +83,12 @@ Treffer (die RIS-Abkürzung des Gesetzes ist dabei geraten). Keine Rechtsprechun
 * **Mehr Einkommen, nie mehr Beihilfe (`mehr_einkommen_nie_mehr_beihilfe`):** Bei gleichem Wohnungsaufwand
   und gleichem Haushalt sinkt die Wohnbeihilfe nie, wenn das Haushaltseinkommen steigt; sie ist nie höher
   als der anrechenbare Wohnungsaufwand (`beihilfe_le_aufwand`).
-* **Stufen statt Bruch (`zumutbar_mono`):** Der zumutbare Wohnungsaufwand wächst mit dem Einkommen
-  stetig und nie schneller als das Einkommen darüber hinaus (`zumutbar_le_ueberschuss`).
+* **Stufen statt Bruch (`zumutbar_mono`):** Der zumutbare Wohnungsaufwand sinkt nie, wenn das Einkommen
+  steigt, und beträgt nie mehr als der Einkommensteil über der Nullzumutbarkeitsgrenze
+  (`zumutbar_le_ueberschuss`).
 * **Menschen mit Behinderung (`behinderung_erhoeht_nullzumutbarkeitsgrenze`):** Die Nullzumutbarkeitsgrenze
-  steigt von 75 % auf 90 % des Mindeststandards (die höhere Grenze erlaubt mehr anrechnungsfreies
-  Einkommen).
+  ist mit Behinderung in der Haushaltsgemeinschaft echt höher (90 statt 75 % des Mindeststandards); die
+  höhere Grenze erlaubt mehr anrechnungsfreies Einkommen.
 * **Wohnbeihilfe und Mindestsicherung schließen einander aus (`mindestsicherung_schliesst_aus`):** Wer
   Leistungen nach dem Wiener Mindestsicherungsgesetz bezieht, hat in diesem Zeitraum keinen Anspruch
   auf Wohnbeihilfe (§ 3 Abs 5 WWBG), wie es § 2 Abs 5 SHG-G verlangt.
@@ -108,8 +109,11 @@ es im Gesetz). (3) Einkommen im Sinn des § 7 Abs 1 und 2 ist ein Parameter in C
   Fläche anteilig berechnet wird (§ 8 Abs 1 Satz 2 und 3), ist wegen der Verweise auf den maximal
   anrechenbaren Wohnungsaufwand nicht eindeutig; das Modell gibt dafür `flaecheUeberGrenzwert` zurück statt
   einer Zahl.
-* Der Richtwert selbst: Das Modul `RichtWG.Richtwert` hat den letzten im RIS gefundenen Wiener Richtwert
-  (6,67 Euro je Quadratmeter, BGBl. II Nr. 81/2023); ein späterer Wert ist möglich.
+* Der Richtwert selbst: Das Modul `RichtWG.Richtwert` hat den letzten im RIS kundgemachten Wiener Richtwert
+  (6,67 Euro je Quadratmeter, BGBl. II Nr. 81/2023). Nach § 5 Abs 2 RichtWG steigt der Richtwert am
+  1. April 2026 um höchstens ein Prozent (also auf höchstens 6,74 Euro); den neuen Wert veröffentlicht
+  die Statistik Österreich, nicht das RIS. Die Beispiele rechnen mit 6,67 Euro und sind für 2026 daher
+  um bis zu sieben Cent je Quadratmeter zu niedrig angesetzt; `richtwert` bleibt Parameter.
 * Zusätzliche Zuschüsse (§ 8 Abs 3 und 4), Verfügungsverbot (§ 8 Abs 5), Dauer der Gewährung, Wegfall.
 
 Keine Rechtsauskunft. Siehe README.
@@ -295,16 +299,17 @@ theorem mehr_einkommen_nie_mehr_beihilfe (a nzg s e e' : Nat) (h : e ≤ e') :
   unfold betrag
   split <;> split <;> omega
 
-/-- Befund: Mit Behinderung in der Haushaltsgemeinschaft ist die Nullzumutbarkeitsgrenze höher
+/-- Befund: Mit Behinderung in der Haushaltsgemeinschaft ist die Nullzumutbarkeitsgrenze echt höher
     (90 statt 75 Prozent). -/
 theorem behinderung_erhoeht_nullzumutbarkeitsgrenze (h : Haushalt) :
     nullzumutbarkeitPromille { h with mitBehinderung := false }
-      ≤ nullzumutbarkeitPromille { h with mitBehinderung := true } := by
+      < nullzumutbarkeitPromille { h with mitBehinderung := true } := by
   have hp : ({ h with mitBehinderung := false } : Haushalt).personen
       = ({ h with mitBehinderung := true } : Haushalt).personen := rfl
   unfold nullzumutbarkeitPromille
   rw [hp]
-  simp
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  omega
 
 /-- Befund: Bei Bezug von Mindestsicherung nach dem WMG gibt es keine Wohnbeihilfe (§ 3 Abs 5). -/
 theorem mindestsicherung_schliesst_aus (v : Voraussetzungen)

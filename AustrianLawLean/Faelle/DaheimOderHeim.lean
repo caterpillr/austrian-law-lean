@@ -40,8 +40,10 @@ Der Fall führt `BPGG.Pflegegeld` (Stufe), `HBeG.Betreuung` (Betreuungsverhältn
 * **Stufe und HBeG (`gerti_stufe_und_hbeg`):** 140 Stunden ergeben Stufe 3; damit gilt der zweite
   Abschnitt des HBeG für Janas Arbeitsverhältnis (Angehörige als Arbeitgeberin: HGHAG samt § 3 Abs 2
   bis 4 HBeG). Bei Stufe 2 ohne Demenz fehlte die Pflegevoraussetzung.
-* **Arbeitszeit (`jana_arbeitszeit`):** 63 Stunden in einer Woche verletzen zwar die 60-Stunden-Grenze
-  des § 9 AZG, bleiben aber mit 126 Stunden in zwei Wochen unter den 128 Stunden des § 3 Abs 2 HBeG.
+* **Arbeitszeit (`jana_arbeitszeit`):** 63 Stunden in einer Woche lägen über der 60-Stunden-Grenze
+  des § 9 AZG; das AZG gilt für Janas Arbeitsverhältnis aber nicht (§ 1 Abs 2 Z 4 AZG), der Vergleich
+  zeigt nur den Unterschied. Mit 126 Stunden in zwei Wochen bleibt Jana unter den 128 Stunden des
+  § 3 Abs 2 HBeG; ein Tag mit neun Stunden und denselben Pausen ist zulässig.
   Zehn Stunden Inanspruchnahme mit den drei Stunden Pausen (zwei davon mit 30 Minuten) sind ein
   zulässiger Tag, zwölf Stunden wären es nicht.
 * **Förderung (`gerti_foerderung`):** Mit den Platzhalterwerten der Richtlinie wäre bei
@@ -56,7 +58,8 @@ Der Fall führt `BPGG.Pflegegeld` (Stufe), `HBeG.Betreuung` (Betreuungsverhältn
   Annahme, dass dann das Gericht genehmigen muss, wäre das Geschäft schwebend unwirksam.
 * **Kaution und Entgelt (`gerti_kaution_und_entgelt`):** Vier Monatsentgelte sind keine zulässige Kaution
   (höchstens ein Monatsentgelt, § 27g Abs 1); zehn Tage Spital mindern das Entgelt um 150 Euro
-  (§ 27f Satz 2, Lesart: ab mehr als drei Tagen für die ganze Abwesenheit).
+  (§ 27f Satz 2, Lesart A: ab mehr als drei Tagen für die ganze Abwesenheit); nach Lesart B (nur die
+  Tage ab dem vierten) wären es 7 Tage zu 15 Euro, also 105 Euro. Offen, siehe `KSchG/Heimvertrag.lean`.
 * **Kündigung (`gerti_kuendigung`):** Zwei Monate Rückstand reichen für das Heim nicht ohne
   ordnungsgemäße Ermahnung nach § 27e Abs 2; mit ihr kündigt es mit einem Monat Frist zum Monatsende.
 * **Tod (`gerti_tod`):** Der Heimvertrag endet mit Gertis Tod, anteilig 2 133,33 Euro (20 von 30 Tagen
@@ -104,12 +107,13 @@ theorem gerti_stufe_und_hbeg :
   decide
 
 /-- Teil 2: Neun Stunden täglich, eine Woche 63 Stunden, zwei Wochen 126 Stunden. Der AZG-Maßstab
-    wäre verletzt, der des HBeG nicht. Ein Tag mit zehn Stunden Inanspruchnahme und Pausen von 30, 30
+    (der hier nicht gilt, § 1 Abs 2 Z 4 AZG) wäre überschritten, der des HBeG nicht. Ein Tag mit zehn Stunden Inanspruchnahme und Pausen von 30, 30
     und 120 Minuten ist zulässig, mit zwölf Stunden nicht. -/
 theorem jana_arbeitszeit :
     AZG.Arbeitszeit.hoechstgrenzenVerstoesse [9, 9, 9, 9, 9, 9, 9]
       = [AZG.Arbeitszeit.Verstoss.wochenarbeitszeit] ∧
     Betreuung.zweiWochenZulaessig (2 * 63 * 60) 0 = true ∧
+    Betreuung.tagZulaessig { inanspruchnahme := 9 * 60, pausen := [30, 30, 120] } = true ∧
     Betreuung.tagZulaessig { inanspruchnahme := 10 * 60, pausen := [30, 30, 120] } = true ∧
     Betreuung.tagZulaessig { inanspruchnahme := 12 * 60, pausen := [30, 30, 120] } = false := by
   decide
@@ -169,11 +173,12 @@ theorem birgit_heimvertrag :
   decide
 
 /-- Teil 6: Vier Monatsentgelte sind keine zulässige Kaution, ein Monatsentgelt ist zulässig; zehn Tage
-    Spital mindern das Entgelt um 150 Euro. -/
+    Spital mindern das Entgelt um 150 Euro (Lesart A) oder 105 Euro (Lesart B). -/
 theorem gerti_kaution_und_entgelt :
     KSchG.Heimvertrag.kautionZulaessig false 320000 400000 = false ∧
     KSchG.Heimvertrag.kautionZulaessig false 320000 320000 = true ∧
-    KSchG.Heimvertrag.abwesenheitsMinderung 10 1500 = 15000 := by
+    KSchG.Heimvertrag.abwesenheitsMinderung 10 1500 = 15000 ∧
+    KSchG.Heimvertrag.abwesenheitsMinderungAbVierterTag 10 1500 = 10500 := by
   decide
 
 /-- Teil 7: Zwei Monate Rückstand ohne Ermahnung: kein wichtiger Grund; mit ordnungsgemäßer Ermahnung

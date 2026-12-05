@@ -30,7 +30,8 @@ open HBeG.Betreuung in
     Arbeitsbereitschaft, also 63 Stunden, und das zwei Wochen lang (126 Stunden). Ist das mit dem
     Hausbetreuungsgesetz vereinbar?
     **Antwort:** Ja, nach § 3 Abs 2 HBeG dürfen es in zwei aufeinander folgenden Wochen 128 Stunden sein.
-    Nach dem Arbeitszeitgesetz wäre eine Woche mit 63 Stunden dagegen über der Höchstgrenze von 60
+    Das Arbeitszeitgesetz gilt für diese Arbeitsverhältnisse nicht (§ 1 Abs 2 Z 4 AZG); nur zum
+    Vergleich: nach dessen Maßstab läge eine Woche mit 63 Stunden über der Höchstgrenze von 60
     Stunden. -/
 theorem frage_126_stunden :
     zweiWochenZulaessig (2 * 63 * 60) 0 = true ∧
@@ -42,10 +43,12 @@ open KSchG.Heimvertrag in
 /-- **Frage:** Mein Vater war zehn Tage im Spital, sein Heimplatz blieb bestehen. Muss das Heim in
     dieser Zeit das Entgelt mindern, wenn es sich pro Tag 15 Euro erspart?
     **Antwort:** Ja, nach § 27f Satz 2 KSchG mindert sich das Entgelt um die ersparten Leistungen,
-    bei zehn Tagen Abwesenheit im Beispiel um 150 Euro. Bei einer Abwesenheit von nur drei Tagen sieht
+    bei zehn Tagen Abwesenheit im Beispiel um 150 Euro (Lesart A: für die ganze Abwesenheit). Nach
+    Lesart B (nur die Tage ab dem vierten) wären es 105 Euro; offen. Bei einer Abwesenheit von nur drei Tagen sieht
     das Modell keine Minderung vor (Lesart: mehr als drei Tage insgesamt). -/
 theorem frage_spital_zehn_tage :
-    abwesenheitsMinderung 10 1500 = 15000 ∧ abwesenheitsMinderung 3 1500 = 0 := by
+    abwesenheitsMinderung 10 1500 = 15000 ∧ abwesenheitsMinderung 3 1500 = 0 ∧
+    abwesenheitsMinderungAbVierterTag 10 1500 = 10500 := by
   decide
 
 open KSchG.Heimvertrag in

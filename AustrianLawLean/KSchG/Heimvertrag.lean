@@ -91,23 +91,37 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   § 27i Abs 1 Z 3 KSchG stark angehoben (Normzweck: auch dementen, depressiven, verwirrten oder an
   starken Schmerzen leidenden Bewohnern den Platz zu erhalten). Im Modell: `unzumutbar` ist Parameter.
 * **RS0124627, RS0124628** (OGH 8 Ob 119/08w; 7 Ob 91/09x, ECLI:AT:OGH0002:2009:RS0124627,
-  ECLI:AT:OGH0002:2009:RS0124628): Heimvertragsklauseln, die dem Träger bei besonders schwerwiegenden
-  Verstößen eine sofortige Auflösung gestatten, sind unzulässig. Im Modell: Die Kündigung ohne
-  Gründe aus § 27i Abs 1 ist `keinWichtigerGrund`; die Klauselkontrolle selbst ist nicht modelliert.
+  ECLI:AT:OGH0002:2009:RS0124628): Beide Rechtssätze betreffen je eine bestimmte AGB-Klausel: „Der
+  Heimträger ist weiters berechtigt, den Vertrag bei besonders schwerwiegenden Verstößen des
+  Heimbewohners mit sofortiger Wirkung vorzeitig aufzulösen.“ mit dem Zusatz „insbesondere“ bei
+  unmittelbar drohender Gefahr (RS0124628) beziehungsweise bei einer mit mehr als einjähriger Freiheitsstrafe
+  bedrohten Tat (RS0124627); die Klausel ist unzulässig. Dass jede Klausel mit sofortiger Auflösung
+  unzulässig wäre, steht nicht im Wortlaut (Analogie). Im Modell: Die Kündigung ohne Gründe aus
+  § 27i Abs 1 ist `keinWichtigerGrund`; die Klauselkontrolle selbst ist nicht modelliert.
 * **RS0124338** (ECLI:AT:OGH0002:2008:RS0124338): Die bei Abwesenheit jedenfalls eintretende, wenn auch noch
   so geringe konkrete Ersparnis muss nach § 27f zweiter Satz KSchG zumindest als Pauschale
   gutgeschrieben werden; der Umfang ist eine Einzelfrage. **RS0121719**
   (ECLI:AT:OGH0002:2007:RS0121719): Die Minderung darf schon im Heimvertrag mit pauschalen, den
   Durchschnittsverhältnissen angemessenen Tagessätzen festgelegt werden. Im Modell: Die Ersparnis je
   Tag ist Parameter.
+* **OGH 3 Ob 180/08d** (Entscheidungstext zu RS0124338, 19. November 2008; kein Rechtssatz): Das
+  Gericht bezeichnet die Bestimmung des § 27f zweiter Satz KSchG als „einigermaßen unklar“ und lässt in
+  einem Nebensatz offen, „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen
+  Abwesenheit die Klausel den Bewohner besser stellte als § 27f KSchG“. Das spricht dafür, dass die
+  ersten drei Tage nach § 27f nicht gemindert würden (Lesart B unten), entscheidet es aber nicht.
 
 ## Befunde
 
-* **Die Ersparnis bei Abwesenheit springt (`sprung_bei_vier_tagen`, Lesart):** Bei drei Tagen
-  Abwesenheit mindert sich das Entgelt nicht, bei vier Tagen um die Ersparnis aller vier Tage. Das
-  Modell liest „während einer Abwesenheit des Heimbewohners von mehr als drei Tagen“ als Abwesenheit insgesamt; aus den
-  Rechtssätzen RS0124338 und RS0121719 folgt nur die Pauschalierung, die Frage, ob die ersten drei
-  Tage mitzählen, ist dort nicht entschieden.
+* **Zwei Lesarten der Abwesenheit (`abwesenheitsMinderung`, `abwesenheitsMinderungAbVierterTag`,
+  `lesarten_unterschied`):** § 27f Satz 2 spricht von Leistungen, die sich der Heimträger „während
+  einer Abwesenheit des Heimbewohners von mehr als drei Tagen“ erspart. **Lesart A**
+  (`abwesenheitsMinderung`, `sprung_bei_vier_tagen`): Dauert die Abwesenheit mehr als drei Tage, mindert
+  sich das Entgelt um die Ersparnis für die ganze Abwesenheit; bei drei Tagen nichts, bei vier Tagen die
+  Ersparnis aller vier Tage (Sprung). **Lesart B** (`abwesenheitsMinderungAbVierterTag`): Es werden nur die
+  Tage ab dem vierten gemindert. A liegt immer um genau drei Tagesersparnisse über B
+  (`lesarten_unterschied`). RS0124338 und RS0121719 entscheiden das nicht; der Entscheidungstext
+  3 Ob 180/08d (siehe Rechtsprechung) deutet eher auf B hin. Das Modell bleibt bei A als Voreinstellung
+  und führt B daneben; offen (Issue).
 * **Zahlungsverzug allein genügt nicht (`z4_braucht_ermahnung_und_zwei_monate`):** Eine Kündigung nach
   § 27i Abs 1 Z 4 ist im Modell nur zulässig mit ordnungsgemäßer Ermahnung nach § 27e Abs 2 und
   mindestens zwei Monaten Rückstand; mit nur einem Monat Verzug gibt es keinen wichtigen Grund
@@ -275,10 +289,15 @@ def Ermahnung.ordnungsgemaess (e : Ermahnung) : Bool :=
 
 /-! ## Entgelt (§ 27f), Kaution (§ 27g) -/
 
-/-- § 27f Satz 2 (Lesart, siehe Befunde): Bei einer Abwesenheit von mehr als drei Tagen mindert sich das
-    Entgelt um die Ersparnis (je Tag in Cent) für die gesamte Abwesenheit. -/
+/-- § 27f Satz 2, **Lesart A** (siehe Befunde): Bei einer Abwesenheit von mehr als drei Tagen mindert sich
+    das Entgelt um die Ersparnis (je Tag in Cent) für die gesamte Abwesenheit. -/
 def abwesenheitsMinderung (abwesendTage ersparnisTagCent : Nat) : Nat :=
   if 3 < abwesendTage then abwesendTage * ersparnisTagCent else 0
+
+/-- § 27f Satz 2, **Lesart B**: Die Ersparnis wird nur für die Tage ab dem vierten Tag der Abwesenheit
+    gemindert (die ersten drei Tage zählen nicht mit). Bei höchstens drei Tagen null. -/
+def abwesenheitsMinderungAbVierterTag (abwesendTage ersparnisTagCent : Nat) : Nat :=
+  (abwesendTage - 3) * ersparnisTagCent
 
 /-- § 27f Satz 1: Minderung bei Mängeln „entsprechend der Dauer und Schwere“. Die Schwere
     (Promille des Entgelts für die Dauer des Mangels) ist Wertung und daher Parameter; die Minderung ist
@@ -501,6 +520,24 @@ theorem sprung_bei_vier_tagen (e : Nat) :
     abwesenheitsMinderung 3 e = 0 ∧ abwesenheitsMinderung 4 e = 4 * e := by
   simp [abwesenheitsMinderung]
 
+/-- Die beiden Lesarten des § 27f Satz 2: Bei mehr als drei Tagen mindert Lesart A um genau drei
+    Tagesersparnisse mehr als Lesart B; bis zu drei Tagen sind beide null. -/
+theorem lesarten_unterschied (t e : Nat) :
+    (3 < t → abwesenheitsMinderung t e = abwesenheitsMinderungAbVierterTag t e + 3 * e) ∧
+    (t ≤ 3 → abwesenheitsMinderung t e = 0 ∧ abwesenheitsMinderungAbVierterTag t e = 0) := by
+  unfold abwesenheitsMinderung abwesenheitsMinderungAbVierterTag
+  constructor
+  · intro h
+    simp only [h, ↓reduceIte]
+    have : t = (t - 3) + 3 := by omega
+    rw [this, Nat.add_sub_cancel]
+    rw [Nat.add_mul]
+  · intro h
+    have h' : ¬ 3 < t := by omega
+    simp only [h', ↓reduceIte, true_and]
+    have : t - 3 = 0 := by omega
+    simp [this]
+
 /-- Die Minderung wegen Mängeln übersteigt nie das Entgelt, wenn die Schwere höchstens 1000 Promille
     beträgt und die Dauer höchstens die Periode. -/
 theorem maengelMinderung_le_entgelt (e s d p : Nat) (hs : s ≤ 1000) (hd : d ≤ p) :
@@ -616,6 +653,8 @@ theorem z4_zahlung_beispiele :
 
 theorem entgelt_beispiele :
     abwesenheitsMinderung 3 2000 = 0 ∧ abwesenheitsMinderung 10 2000 = 20000 ∧
+    abwesenheitsMinderungAbVierterTag 3 2000 = 0 ∧ abwesenheitsMinderungAbVierterTag 4 2000 = 2000 ∧
+    abwesenheitsMinderungAbVierterTag 10 2000 = 14000 ∧
     -- 3 000 Euro Monatsentgelt (300 000 Cent), 30 Tage, Mangel mit 100 Promille an 10 Tagen: 100 Euro
     maengelMinderung 300000 100 10 30 = 10000 ∧
     kautionHoechst false 300000 = 300000 ∧ kautionHoechst true 300000 = 30000 ∧

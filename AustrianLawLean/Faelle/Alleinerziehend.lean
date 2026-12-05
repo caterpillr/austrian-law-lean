@@ -52,8 +52,11 @@ Art. 1 §§ 1 bis 3 (`LWI40017914`, `LWI40017915`, `LWI40017916`); Wiener Wohnbe
 ## Nicht modelliert
 
 * Der Basiswert in Oberösterreich (Netto-Ausgleichszulagen-Richtsatz) wird hier nur **angenommen**; er ist
-  nicht aus einer oberösterreichischen Kundmachung belegt. Der Wiener Richtwert 6,67 Euro stammt aus dem
-  letzten im RIS gefundenen Wert (BGBl. II Nr. 81/2023) und ist möglicherweise veraltet.
+  nicht aus einer oberösterreichischen Kundmachung belegt. Der Wiener Richtwert 6,67 Euro stammt aus der
+  letzten im RIS kundgemachten Verordnung (BGBl. II Nr. 81/2023); seit 1. April 2026 liegt er nach § 5
+  Abs 2 RichtWG um höchstens ein Prozent höher (höchstens 6,74 Euro, Verlautbarung der Statistik
+  Österreich, nicht im RIS). Tamaras Wohnbeihilfe ist daher um einen kleinen Betrag zu niedrig
+  angesetzt.
 * Zurechnung zur Bedarfsgemeinschaft nach § 7 Abs 2 WMG, Mitwirkungspflichten (Einsatz der Arbeitskraft),
   Kürzungen, Einkommen im Einzelnen, Unterhaltsansprüche von Jonas (§ 7 Abs 3 und 4 WMG), Verfahren.
 * Ob in Wien ein Prozent-Freibetrag bei Erwerbsaufnahme besteht (`Sozialhilfe.erwerbsfreibetrag` gibt für

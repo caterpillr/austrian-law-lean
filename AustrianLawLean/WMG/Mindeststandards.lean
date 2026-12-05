@@ -58,6 +58,12 @@ Abgefragt: `ris.py judikatur "WMG §8" --gericht Lvwg`: 124 Treffer; die ersten 
 Grundversorgung und subsidiär Schutzberechtigte (§ 8 Abs 2 Z 5 in alter Fassung) und Einzelfälle der
 Bemessung; sie ändern an den hier modellierten Beträgen und Prozentsätzen nichts und sind nicht ausgewertet.
 
+Außerdem gefunden mit `ris.py judikatur "Sozialhilfe-GrundsatzG §5" --gericht Vfgh`: **VfGH G 270/2022 u. a.**
+(`ECLI:AT:VFGH:2023:G270.2022`) hob „§8 Abs2 Z2 Wr MindestsicherungsG“ (damals 75 % für Personen in Ehe oder
+Lebensgemeinschaft) auf; Leitsatz: „kein Spielraum für Landesgesetzgeber, die im Grundsatzgesetz
+festgelegten Höchstsätze zu überschreiten“. Die heutigen Z 2a und Z 5 enthalten wieder 75 %; siehe
+`Sozialhilfe.lean` (`wien_75_ueber_grundsatzhoechstsatz`).
+
 ## Befunde
 
 * **Verordnung und Prozentsätze stimmen überein (`vo2026_stimmt_mit_prozentsaetzen`):** Für alle neun

@@ -52,10 +52,10 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "Organtransplantationsgesetz
 
 * **Volljährig oder nie (`minderjaehrig_nie`):** Wer das 18. Lebensjahr noch nicht vollendet hat,
   darf nicht spenden. Das Modell hat keinen Parameter für eine Zustimmung der Eltern, weil § 8 Abs 1
-  keine Ausnahme kennt. Welcher Tag den 18. Geburtstag bringt, entscheiden §§ 902, 903 ABGB
-  (`spende_erst_am_geburtstag`).
+  keine Ausnahme kennt. Welcher Tag den 18. Geburtstag bringt, entscheiden §§ 902, 903 ABGB; der Befund
+  (`spende_vor_18_geburtstag_unzulaessig`).
 * **Der Verzicht auf Aufklärung zählt nicht (`verzicht_ohne_wirkung`):** Ob die Spenderin auf die
-  Aufklärung verzichtet, ändert nichts, denn der Verzicht ist rechtsunwirksam (§ 8 Abs 3 Satz 5).
+  Aufklärung verzichtet, ändert nichts, denn der Verzicht ist rechtsunwirksam (§ 8 Abs 3 Satz 4).
 * **Nur die Spenderin selbst (`einwilligung_hoechstpersoenlich`):** Das Gesetz verlangt die
   Einwilligung der Spenderin selbst. Das Modell hat keinen Parameter für einen Vertreter. **Anwendung**
   (nicht Wortlaut): Eine nicht entscheidungsfähige Person (§ 24 Abs 2 ABGB) kann nicht wirksam
@@ -91,8 +91,9 @@ namespace AustrianLawLean.OTPG.Lebendspende
 
 open Grundlagen
 
-/-- Eine geplante Lebendspende. Standardwerte: nichts vorhanden, damit nichts „aus Versehen“
-    zulässig ist. -/
+/-- Eine geplante Lebendspende. Standardwerte: Aufklärung, Einwilligung, Form und Untersuchung
+    fehlen, damit nichts „aus Versehen“ zulässig ist; freiwillig und entscheidungsfähig sind dagegen
+    mit `true` vorbelegt (Regelfall), das Alter hat keinen Standardwert. -/
 structure Spende where
   /-- Vollendete Lebensjahre bei der Entnahme (§ 8 Abs 1). -/
   lebensalter : Nat
@@ -195,13 +196,14 @@ theorem minderjaehrig_nie (s : Spende)
   simp [Spende.ergebnis, h']
 
 /-- Befund (§ 8 Abs 1, §§ 902, 903 ABGB): Rechnet man das Alter aus Geburtsdatum und Stichtag
-    (`Datum.lebensalter`), so ist die Spende vor dem 18. Geburtstag unzulässig. -/
-theorem spende_erst_am_geburtstag (geb stichtag : Datum) (s : Spende)
+    (`Datum.lebensalter`), so ist die Spende vor dem 18. Geburtstag unzulässig. Die Gegenrichtung (ab dem Geburtstag
+    nicht mehr aus Altersgründen unzulässig) steht in `ergebnis`, nicht in diesem Satz. -/
+theorem spende_vor_18_geburtstag_unzulaessig (geb stichtag : Datum) (s : Spende)
     (h : Datum.lebensalter geb stichtag < 18) :
     { s with lebensalter := Datum.lebensalter geb stichtag }.ergebnis = .unzulaessigMinderjaehrig := by
   simp [Spende.ergebnis, h]
 
-/-- Befund (§ 8 Abs 3 Satz 5): Ein Verzicht auf die Aufklärung ändert am Ergebnis nichts. -/
+/-- Befund (§ 8 Abs 3 Satz 4): Ein Verzicht auf die Aufklärung ändert am Ergebnis nichts. -/
 theorem verzicht_ohne_wirkung (s : Spende) (b : Bool) :
     { s with aufklaerungVerzichtet := b }.ergebnis = s.ergebnis := by
   simp [Spende.ergebnis, Spende.aufklaerungOk, Spende.formOk]

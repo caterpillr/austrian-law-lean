@@ -59,7 +59,7 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "Organtransplantationsgesetz
   wirksamen Widerspruchs ist Abs 2 Z 4 (bis 36 340 Euro); ebenso die Entnahme bei einer
   Minderjährigen (`minderjaehrige_spenderin`, Z 8). Die unterlassene Registerabfrage ist Z 7 und
   damit eigens strafbar, auch wenn gar kein Widerspruch eingetragen war (`abfrage_eigens_strafbar`).
-* **Lücken im Katalog (`todesfeststellung_nicht_in_18`, `formfehler_nicht_in_18`):** § 18 nennt die
+* **Nicht im Katalog (`todesfeststellung_nicht_in_18`, `formfehler_nicht_in_18`):** § 18 nennt die
   Verletzung des § 5 Abs 2 (Todesfeststellung, unbeteiligter Arzt) nicht und bei der Lebendspende nur
   die fehlende Einwilligung und die fehlende Aufklärung (Z 9), nicht die Formmängel nach § 8 Abs 4.
   Das Modell sagt dafür `none`: nach § 18 nicht ausdrücklich erfasst. Das heißt **nicht** „straflos“;

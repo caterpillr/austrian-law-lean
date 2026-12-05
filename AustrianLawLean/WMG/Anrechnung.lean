@@ -42,7 +42,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt wie in `Mindeststandards.lean` (`ris.py judikatur "WMG §8" --gericht Lvwg`); zu §§ 10 und 12
-keine eigene Abfrage, nichts ausgewertet.
+keine eigene Abfrage. Zur Anrechnung des Einkommens unterhaltspflichtiger Angehöriger im Grundsatzgesetz
+(§ 7 Abs 1 SHG-G) hat der VfGH am 5. März 2026 entschieden (G 134/2025 u. a.,
+`ECLI:AT:VFGH:2026:G134.2025`; Leitsatz: „verfassungskonforme Interpretation der Anrechnung von (nur) die
+Bemessungsgrundlage übersteigenden Einkommensteilen eines unterhaltspflichtigen Angehörigen auf die
+Sozialhilfeleistung“). `partnerAnrechnung` rechnet nur die Schwelle von 70 % und bildet weitere
+Unterhaltspflichten des Partners nicht ab; ob § 10 Abs 1 WMG darüber hinaus anzupassen ist, ist hier nicht
+geprüft.
 
 ## Befunde
 

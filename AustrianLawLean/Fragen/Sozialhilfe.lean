@@ -16,8 +16,8 @@ namespace AustrianLawLean.Fragen.Sozialhilfe
 /-! ## Wer bekommt Sozialhilfe? -/
 
 open SHGG.Bezugsberechtigung in
-/-- **Frage:** Ich bin aus Serbien, lebe seit vier Jahren mit Aufenthaltstitel „Daueraufenthalt“ in Österreich
-    und brauche Geld zum Leben. Habe ich nach dem Sozialhilfe-Grundsatzgesetz Anspruch?
+/-- **Frage:** Ich bin aus Serbien, lebe seit vier Jahren mit einer „Niederlassungsbewilligung“ dauerhaft in
+    Österreich und brauche Geld zum Leben. Habe ich nach dem Sozialhilfe-Grundsatzgesetz Anspruch?
     **Antwort:** Nein, dauerhaft niedergelassene Fremde bekommen Sozialhilfe erst nach fünf Jahren
     rechtmäßigem Aufenthalt (§ 4 Abs 1 SHG-G); nach fünf Jahren wären Sie berechtigt. Vorher nur, wenn
     das Unions- oder Völkerrecht die Gleichstellung zwingend verlangt und das im Einzelfall festgestellt
@@ -65,7 +65,8 @@ open WWBG.Wohnbeihilfe in
     Betriebskosten und Steuer 650 Euro) und habe 1 500 Euro netto im Monat. Bekomme ich Wohnbeihilfe?
     **Antwort:** Ja, im Modell 166,57 Euro monatlich: anrechenbar sind höchstens 60 Quadratmeter mal 8,67 Euro
     (Richtwert 6,67 Euro plus zwei Euro, Stand der Annahme) gleich 520,20 Euro, zumutbar sind 353,63 Euro
-    (§§ 6, 7 WWBG). Der tatsächliche Betrag hängt vom aktuellen Richtwert ab. -/
+    (§§ 6, 7 WWBG). Seit 1. April 2026 liegt der Wiener Richtwert um höchstens ein Prozent höher (§ 5 Abs 2
+    RichtWG); der tatsächliche Betrag hängt vom aktuellen Richtwert ab. -/
 theorem frage_wohnbeihilfe_allein :
     wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } 122989 667 200 150000 false
       = .beihilfe 16657 := by
