@@ -38,7 +38,9 @@ Varianten?
   (`abriss`).
 * **Die Baubewilligung ersetzt die Bewilligung nach § 5 nicht (Variante F):** Das 10-m²-Gartenhaus braucht
   in Niederösterreich nach der Bauordnung nichts (frei), auf dem geschützten Hof aber trotzdem die
-  Bewilligung des Bundesdenkmalamtes (`gartenhaus_und_bauordnung`).
+  Bewilligung des Bundesdenkmalamtes (`gartenhaus_und_bauordnung`). Die Gegenrichtung (die Bauordnung
+  verlangt ein Verfahren, etwa eine Anzeige, und das Bundesdenkmalamt hat bewilligt) zeigt die Abwandlung mit
+  dem Carport in Oberösterreich (`carport_und_bauordnung`).
 * **Bodenfund (§§ 8, 9):** Weil der Bauarbeiter Hilfskraft ist, meldet der Vorgesetzte bei der Baufirma oder
   die Auftraggeberin Eva (§ 8 Abs 3 nennt beide). Die Fundstelle
   bleibt bis fünf Werktage nach Einlangen der Meldung unverändert, bei rechtzeitiger Erklärung acht Wochen
@@ -72,7 +74,7 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
   (VwGH: das Verbot der §§ 4 und 5 richtet sich gegen Eigentümer und Besitzer, Ra 2025/09/0024).
 * Wer von beiden, Eva oder der Vorgesetzte des Bernd bei der Baufirma, die Meldung erstattet, wenn mehrere
   Auftraggeber oder Vorgesetzte da sind; die „Unverzüglichkeit“, Verfall und Schatzteilung im
-  Zusammenspiel, Anzeige des Schatzes bei der Landesstelle (§ 398 Satz 2 ABGB).
+  Zusammenspiel (offen, siehe `Bodenfunde`), Anzeige des Schatzes bei der Landesstelle (§ 398 Satz 2 ABGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -120,13 +122,28 @@ theorem abriss :
     rahmen .zerstoerung true = some ⟨.landesgericht, .tagessaetze 360⟩ := by
   decide
 
+/-- Das Gartenhaus: kann die überlieferte Erscheinung des Hofes beeinflussen (Annahme). -/
+def gartenhausMassnahme : Massnahme := { beeinflusstBestand := true }
+
 /-- Variante F: Das 10-m²-Gartenhaus ist in Niederösterreich nach der Bauordnung frei; auf dem geschützten Hof
     ist es ohne die Bewilligung des Bundesdenkmalamtes trotzdem nicht ausführbar, mit ihr schon. -/
 theorem gartenhaus_und_bauordnung :
     Bauordnung.verfahren .niederoesterreich Bauordnung.gartenhaus10 Grundlagen.Bauen.Lage.hausgarten
       = some .frei ∧
-    ausfuehrbar .frei true (beurteile (status hofMitBescheid) fenster false) = false ∧
-    ausfuehrbar .frei true (beurteile (status hofMitBescheid) fenster true) = true := by
+    ausfuehrbar .frei true (beurteile (status hofMitBescheid) gartenhausMassnahme false) = false ∧
+    ausfuehrbar .frei true (beurteile (status hofMitBescheid) gartenhausMassnahme true) = true := by
+  decide
+
+/-- Variante F, Gegenrichtung (Abwandlung: ein 20-m²-Carport, den es in der Bauordnung von Oberösterreich
+    nur mit Anzeige gibt, auf einem ebenso geschützten Hof): Die Bewilligung des Bundesdenkmalamtes ersetzt
+    die Anzeige nach der Bauordnung nicht, und die erledigte Anzeige ersetzt die Bewilligung nicht; nur
+    beides zusammen macht das Vorhaben ausführbar. -/
+theorem carport_und_bauordnung :
+    Bauordnung.verfahren .oberoesterreich Bauordnung.carport20 Grundlagen.Bauen.Lage.hausgarten
+      = some .anzeige ∧
+    ausfuehrbar .anzeige false (beurteile (status hofMitBescheid) gartenhausMassnahme true) = false ∧
+    ausfuehrbar .anzeige true (beurteile (status hofMitBescheid) gartenhausMassnahme false) = false ∧
+    ausfuehrbar .anzeige true (beurteile (status hofMitBescheid) gartenhausMassnahme true) = true := by
   decide
 
 /-- Die Kalender-Beispiele in diesem Fall: Meldung am Montag, 5. Oktober 2026. -/

@@ -27,11 +27,13 @@ Er verbindet das Landesrecht (NÖ Kindergartengesetz 2006) mit dem Bundesrecht (
 
 * **Pflichtjahr und Schulbeginn:** Lena (15. März) ist 2026 besuchspflichtig und beginnt 2027 mit
   der Schule. Zoe (2. September) ist erst 2027 besuchspflichtig und beginnt 2028 mit der Schule.
-  Ben (1. September) hat den fünften Geburtstag „bis inklusive 1. September“ 2026 und ist deshalb
-  schon 2026 verpflichtet; die Schulpflicht beginnt für ihn aber erst 2028. Nach der Wortlautlesart
-  ohne Obergrenze (keine Rechtsprechung) sind das zwei Pflichtjahre, 2026 und 2027
-  (`pflichtjahre_der_drei`). Nach der Vereinbarung (31. August) wäre Ben erst 2027 verpflichtet
-  (`vereinbarung_und_noe`).
+  Ben (1. September) hat den fünften Geburtstag „bis inklusive 1. September“ 2026 und ist 2026
+  verpflichtet; er vollendet das sechste Lebensjahr mit Ablauf des 31. August 2027 (Anfang seines
+  Geburtstags), der 1. September 2027 folgt darauf, und so beginnt die Schulpflicht 2027: genau ein
+  Pflichtjahr wie bei den anderen (`pflichtjahre_der_drei`). Auch nach der Vereinbarung (‚bis zum
+  31. August vollendet‘, gelesen als Vollendung spätestens mit Ablauf des 31. August) ist Ben 2026
+  verpflichtet (`vereinbarung_und_noe`). Das ist eine Lesart von § 2 SchPflG; liest man „folgend“
+  streng als „nach dem Geburtstag“, hätte Ben zwei Pflichtjahre.
 * **Ausmaß:** Vier Tage mit je vier Stunden sind 16 Stunden und erfüllen die Pflicht von mindestens
   vier Tagen und 20 Stunden nicht; an fünf Tagen von 8.00 bis 12.00 Uhr (20 Stunden) wäre sie
   erfüllt und beitragsfrei (`lena_ausmass_und_urlaub`, `lena_beitrag`).
@@ -76,25 +78,24 @@ def ben : Kind := { geb := ⟨2021, 9, 1⟩ }
 def zoe : Kind := { geb := ⟨2021, 9, 2⟩ }
 
 /-- Teil 1: Lena ist 2026 verpflichtet und 2027 schulpflichtig; Zoe erst 2027 verpflichtet und 2028
-    schulpflichtig; Ben schon 2026 verpflichtet, im Jahr 2027 nach der Wortlautlesart noch einmal
-    (Beginn der Schulpflicht 2028): bei ihm zwei Pflichtjahre, bei den anderen genau eines. -/
+    schulpflichtig; Ben 2026 verpflichtet und 2027 schon schulpflichtig (Beginn der Schulpflicht am sechsten
+    Geburtstag, 1. September 2027): bei allen dreien genau ein Pflichtjahr. -/
 theorem pflichtjahre_der_drei :
     status lena 2026 = .verpflichtet ∧ status lena 2027 = .bereitsSchulpflichtig ∧
     status zoe 2026 = .nochNichtImPflichtalter ∧ status zoe 2027 = .verpflichtet ∧
     status zoe 2028 = .bereitsSchulpflichtig ∧
-    status ben 2026 = .verpflichtet ∧ status ben 2027 = .verpflichtet ∧
-    status ben 2028 = .bereitsSchulpflichtig ∧
-    schulbeginnJahr lena.geb = 2027 ∧ schulbeginnJahr ben.geb = 2028 ∧
+    status ben 2026 = .verpflichtet ∧ status ben 2027 = .bereitsSchulpflichtig ∧
+    schulbeginnJahr lena.geb = 2027 ∧ schulbeginnJahr ben.geb = 2027 ∧
     schulbeginnJahr zoe.geb = 2028 ∧
-    pflichtjahre lena.geb = 1 ∧ pflichtjahre ben.geb = 2 ∧ pflichtjahre zoe.geb = 1 := by
+    pflichtjahre lena.geb = 1 ∧ pflichtjahre ben.geb = 1 ∧ pflichtjahre zoe.geb = 1 := by
   decide
 
-/-- Teil 2: Nach der Vereinbarung wäre Ben erst 2027 verpflichtet; für Lena und Zoe stimmen
-    Landesgesetz und Vereinbarung überein. -/
+/-- Teil 2: Landesgesetz und Vereinbarung lassen die Pflicht für alle drei Kinder im selben Jahr
+    beginnen, auch bei Ben (1. September). -/
 theorem vereinbarung_und_noe :
     vereinbarungErsterJahr lena.geb = ersterPflichtjahr lena.geb ∧
     vereinbarungErsterJahr zoe.geb = ersterPflichtjahr zoe.geb ∧
-    vereinbarungErsterJahr ben.geb = 2027 ∧ ersterPflichtjahr ben.geb = 2026 := by
+    vereinbarungErsterJahr ben.geb = 2026 ∧ ersterPflichtjahr ben.geb = 2026 := by
   decide
 
 /-- Lenas Besuch: vier Tage, vier Stunden täglich; Urlaub von insgesamt sechs Wochen. -/

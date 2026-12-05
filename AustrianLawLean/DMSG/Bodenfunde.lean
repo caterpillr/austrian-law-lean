@@ -52,8 +52,11 @@ das Modell nicht verwendet. Eine Rechtsprechung zur Meldefrist („unverzüglich
 
 Annahme für alle Befunde: Ob ein Gegenstand verborgen war und kulturelle Bedeutung hat, und ob ein Schatz im
 Sinn des § 398 ABGB vorliegt, sind Parameter des Aufrufers. „Werktag“ (§ 9) ist im DMSG nicht erklärt; das
-Modell zählt Montag bis Samstag ohne gesetzliche Feiertage (`AVG.Fristen.werktagMoSa`, **Annahme**, nicht
-durch Rechtsprechung gestützt).
+Modell zählt Montag bis Samstag ohne gesetzliche Feiertage (`AVG.Fristen.werktagMoSa`, **Annahme**, keine
+Rechtsprechung zu § 9 DMSG). Dafür spricht nur § 903 Satz 3 ABGB, der als Gegenstück zum „Werktag“ den
+‚Sonntag oder anerkannten Feiertag‘ nennt (der Samstag ist danach Werktag); § 33 Abs 2 AVG behandelt den
+Samstag für Verfahrensfristen anders und gilt hier nicht (kein Verfahren). Rückt der fünfte Werktag um
+einen Tag, ändert sich das Fristende; der Samstag ist der empfindliche Punkt.
 * **Wer melden muss (`melder_hilfskraft`):** Findet eine Hilfskraft (etwa der Bauarbeiter) den Gegenstand,
   meldet der Vorgesetzte oder Auftraggeber (§ 8 Abs 3); sonst der Finder. Ersatzweise genügt die Meldung an
   Bezirksverwaltungsbehörde, Polizeidienststelle, Bürgermeister oder ein öffentlich zugängliches Museum
@@ -82,8 +85,12 @@ durch Rechtsprechung gestützt).
   Anteil, der dem Angeber, sonst dem Staat zufällt; die Summe bleibt der ganze Schatz (`teilung_summe`).
   Dass die Meldepflicht des DMSG zusätzlich besteht, ändert daran nichts.
 * **Das DMSG enthält in §§ 8 bis 11 keine Regel über das Eigentum am Fund.** Eigentum und Teilung richten
-  sich im Modell allein nach dem ABGB; ob die Behörde einen Fund einziehen oder verwahren kann (§ 9 Abs 3,
-  § 37 Abs 3 Verfall), ändert das Eigentum nach dem Wortlaut nicht (**Lesart**).
+  sich im Modell allein nach dem ABGB. Die Verwahrung nach § 9 Abs 3 ändert das Eigentum nicht (Wortlaut:
+  „zur Verfügung zu stellen“). **Offen** ist, was der Verfall nach § 37 Abs 3 Satz 2 (‚die aus einer
+  Nachforschung stammenden Gegenstände‘) für die Teilung nach §§ 399, 400 ABGB bedeutet: § 17 Abs 1 VStG
+  lässt den Verfall nur für Gegenstände im Eigentum des Täters zu, ‚sofern die Verwaltungsvorschriften nicht
+  anderes bestimmen‘; das DMSG sagt dazu nichts. Das Modell teilt nach ABGB und lässt den Verfall daneben
+  stehen (siehe `Strafen.verfallMoeglich`); die Wechselwirkung ist nicht modelliert.
 
 ## Nicht modelliert
 

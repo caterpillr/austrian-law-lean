@@ -19,6 +19,19 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0103987** (11Os85/96; 11Os86/96; 12Ns33/22g, `ECLI:AT:OGH0002:1996:RS0103987`):
   „Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird,
   also mit Ablauf des 14. Geburtstages.“
+* **VwGH 95/08/0240** (Rechtssatz, 19. 3. 1996, `ECLI:AT:VWGH:1996:1995080240.X02`; ebenso 94/08/0041):
+  „Nach dem der Verkehrsauffassung entsprechenden allgemeinen Sprachgebrauch ist der Tag der Geburt der
+  erste Tag des ersten Lebensjahres des Kindes, der zweite Geburtstag als der erste Tag des dritten
+  Lebensjahres. Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag
+  VORANGEHENDEN Tages vollendet.“ Und: „in die Berechnung von Fristen in Dauerschuldverhältnissen (zB
+  Mietverhältnissen und Arbeitsverhältnissen) und betreffend Dauerzustände (Ersitzungsbesitz, aber auch
+  das Alter) der fristauslösende Tag einzubeziehen ist“. Das ist derselbe Zeitpunkt wie der Anfang des
+  Geburtstags (`vollendetAmAnfang`).
+* **VwGH 84/03/0354** (Rechtssatz, 13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X02`, Stammrechtssatz
+  aus 2601/77): „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des
+  Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. Das gilt für
+  Rechtsverlust und entspricht § 903 Satz 2 ABGB und der Lesart des OGH zum JGG; VwGH 95/08/0240
+  weicht für das Alter als Dauerzustand davon ab.
 * **OGH RS0117587** (1Ob9/03k; 10ObS90/20p; 10ObS184/21p, `ECLI:AT:OGH0002:2003:RS0117587`):
   „Der Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts ist an sich in analoger Anwendung
   der §§ 902f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt.“
@@ -30,6 +43,23 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Jugendstrafrecht nach OGH RS0103987 erst der **Ablauf** des Geburtstags, also der Tag danach
   (`vollendetNachAblauf`). Genau am 14. Geburtstag ist man zivilrechtlich schon mündig, nach dem JGG
   aber noch nicht strafmündig (`geburtstag_zivil_vs_jgg`).
+* **Die Konvention des Repositories (Stand 5. 12. 2026, Querschnittsreview):** Alle Module, die eine
+  Mindestaltersgrenze oder ‚ab Vollendung des n. Lebensjahres‘ aus einem Geburtsdatum berechnen,
+  verwenden `vollendetAmAnfang` beziehungsweise `lebensalter`: Am Geburtstag gilt das Alter schon. Das
+  ist der Zeitpunkt „mit Ablauf des Vortags“ (VwGH 95/08/0240, gleicher Zeitpunkt wie der Anfang des
+  Geburtstags nach § 903 Satz 1 ABGB). Nur die Strafmündigkeit im JGG hat wegen OGH RS0103987 eine
+  eigene Regel (`vollendetNachAblauf`, Ablauf des Geburtstags). Für Höchstgrenzen (‚bis zur Vollendung
+  des n. Lebensjahres‘) nutzen die Module `!vollendetAmAnfang`, das heißt, die Rechtsfolge endet schon am
+  Geburtstag. Das trägt VwGH 95/08/0240 (das Alter als Dauerzustand: der fristauslösende Tag zählt mit);
+  der ältere VwGH 84/03/0354 (Stammrechtssatz aus 2601/77, zu § 5 FamLAG) ließ den Rechtsverlust erst
+  mit dem Ende des Geburtstags eintreten, und 95/08/0240 nennt 2601/77 ausdrücklich als abweichend.
+  Offen bleibt, ob die strengere Regel für belastende Altersgrenzen (OGH RS0103987) über das JGG hinaus
+  gilt (Issue-Kandidat im Review `reviews/2026-12-05-ap65-ap86-lebensalter.md`).
+* **Stichtage wie ‚bis zum 31. August vollendet‘ (`vollendetBisAblauf`):** Wer ein Lebensjahr
+  ‚bis zum‘ Tag `d` vollendet haben muss, hat es spätestens mit dem Ablauf von `d` vollendet, also
+  spätestens am Anfang des Tages danach. Für den 31. August heißt das: Geburtstag am oder vor dem
+  1. September (`bis_31_august`). Wer am 1. September geboren ist, vollendet das Lebensjahr mit Ablauf
+  des 31. August und erfüllt damit ‚bis zum 31. August vollendet‘ (`vollendetBisAblauf_erster_september`).
 * Schalttag-Regel (§ 902 Abs 2 letzter Halbsatz ABGB): Wer am 29. Februar geboren ist, vollendet ein
   Lebensjahr in einem Nicht-Schaltjahr am **28. Februar**, weil der 29. Februar in diesem Monat fehlt
   (`schaltjahr_29_februar`).
@@ -158,6 +188,21 @@ theorem geburtstag_gueltig (geb : Datum) (n : Nat) (h : geb.gueltig = true) :
     | k + 13 => omega
   exact ⟨⟨⟨h.1.1.1, h.1.1.2⟩, by omega⟩, Nat.min_le_right _ _⟩
 
+/-- Außer im Februar fällt der Geburtstag auf denselben Tag des Monats wie die Geburt (für ein gültiges
+    Geburtsdatum). -/
+theorem geburtstag_tag_eq (geb : Datum) (n : Nat) (hg : geb.gueltig = true) (hne : geb.monat ≠ 2) :
+    (geburtstag geb n).tag = geb.tag := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hg
+  have h := hg.2
+  dsimp only [geburtstag]
+  apply Nat.min_eq_left
+  match hm : geb.monat with
+  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => simp [hm, tageImMonat] at h ⊢; omega
+  | 4 | 6 | 9 | 11 => simp [hm, tageImMonat] at h ⊢; omega
+  | 2 => exact absurd hm hne
+  | 0 => omega
+  | k + 13 => omega
+
 /-- Spätere Geburtstage liegen kalendarisch später (oder gleich, wenn `m = n`). -/
 theorem geburtstag_monoton (geb : Datum) {m n : Nat} (hmn : m ≤ n) :
     le (geburtstag geb m) (geburtstag geb n) = true := by
@@ -176,6 +221,19 @@ def vollendetAmAnfang (geb stichtag : Datum) (n : Nat) : Bool :=
     Geburtstages vollendet (also erst ab dem Tag nach dem Geburtstag)? -/
 def vollendetNachAblauf (geb stichtag : Datum) (n : Nat) : Bool :=
   lt (geburtstag geb n) stichtag
+
+/-- Der Tag nach `d` (Kalendertag, mit Monats- und Jahreswechsel). -/
+def folgetag (d : Datum) : Datum :=
+  if d.tag < tageImMonat d.jahr d.monat then ⟨d.jahr, d.monat, d.tag + 1⟩
+  else if d.monat < 12 then ⟨d.jahr, d.monat + 1, 1⟩
+  else ⟨d.jahr + 1, 1, 1⟩
+
+/-- Ist das `n`-te Lebensjahr „bis zum Tag `d`“ vollendet, das heißt spätestens mit dem Ablauf von `d`
+    (nach VwGH 95/08/0240 vollendet man das Lebensjahr mit Ablauf des Vortags des Geburtstags)? Das ist
+    gleichwertig mit `vollendetAmAnfang geb (folgetag d) n`. Verwenden, wo das Gesetz einen Stichtag mit
+    „bis zum“ nennt (Art. 5 Abs 1 der Elementarpädagogik-Vereinbarung: „bis zum 31. August“). -/
+def vollendetBisAblauf (geb d : Datum) (n : Nat) : Bool :=
+  le (geburtstag geb n) (folgetag d)
 
 /-- Vollendete Lebensjahre am `stichtag` nach der zivilrechtlichen Regel (§ 903 Satz 1 ABGB: ab
     Beginn des Geburtstags). Liegt der Stichtag vor der Geburt, ist das Ergebnis 0. -/
@@ -217,6 +275,22 @@ theorem geburtstag_zivil_vs_jgg :
     vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
     vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false ∧
     vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ 14 = true := by
+  decide
+
+/-- ‚Bis zum 31. August vollendet‘ heißt: Geburtstag am oder vor dem 1. September (Ablauf des
+    31. August gleich Anfang des 1. September). -/
+theorem bis_31_august (geb : Datum) (y n : Nat) :
+    vollendetBisAblauf geb ⟨y, 8, 31⟩ n = vollendetAmAnfang geb ⟨y, 9, 1⟩ n := by
+  simp [vollendetBisAblauf, vollendetAmAnfang, folgetag, tageImMonat]
+
+/-- Befund: Wer am 1. September 2021 geboren ist, hat das fünfte Lebensjahr bis zum 31. August 2026
+    (mit dessen Ablauf) vollendet, wer am 2. September 2021 geboren ist, nicht. Am 31. August 2026
+    selbst gilt es noch nicht als vollendet (`vollendetAmAnfang`), erst am 1. September 2026. -/
+theorem vollendetBisAblauf_erster_september :
+    vollendetBisAblauf ⟨2021, 9, 1⟩ ⟨2026, 8, 31⟩ 5 = true ∧
+    vollendetBisAblauf ⟨2021, 9, 2⟩ ⟨2026, 8, 31⟩ 5 = false ∧
+    vollendetAmAnfang ⟨2021, 9, 1⟩ ⟨2026, 8, 31⟩ 5 = false ∧
+    vollendetAmAnfang ⟨2021, 9, 1⟩ ⟨2026, 9, 1⟩ 5 = true := by
   decide
 
 /-- Charakterisierung von `lebensalter`: Ab der Geburt gilt `n ≤ lebensalter geb stichtag` genau

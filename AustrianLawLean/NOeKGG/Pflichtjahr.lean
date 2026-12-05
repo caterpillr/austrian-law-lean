@@ -62,14 +62,16 @@ gefunden; alles hier ist Wortlaut.
 
 ## Befunde
 
-* **Meist genau ein Jahr, am 1. September zwei (`pflichtjahre_ein_jahr`, `pflichtjahre_am_1_september`):**
-  Für ein Kind mit gültigem Geburtsdatum außer dem 1. September liegt das Jahr der ersten Pflicht
-  unmittelbar vor dem Beginn der Schulpflicht. Ein Kind, das genau am 1. September geboren ist,
-  hat nach dem Wortlaut „bis inklusive 1. September“ schon in dem Jahr den 5. Geburtstag, in dem es
-  fünf wird, der Beginn der Schulpflicht (SchPflG § 2 Abs 1: der auf die Vollendung des sechsten
-  Lebensjahres „folgende“ 1. September) liegt aber erst zwei Jahre später. **Unter der Annahme**
-  (Wortlautlesart, keine Rechtsprechung), dass § 19a Abs 1 keine Obergrenze hat und bis zum Beginn
-  der Schulpflicht weitergilt, ist so ein Kind in zwei Kindergartenjahren besuchspflichtig.
+* **Immer genau ein Jahr (`pflichtjahre_ein_jahr`):** Für jedes Kind mit gültigem Geburtsdatum liegt
+  das Jahr der ersten Pflicht unmittelbar vor dem Beginn der Schulpflicht. Auch ein Kind, das genau am
+  1. September geboren ist, hat „bis inklusive 1. September“ den 5. Geburtstag und beginnt ein Jahr
+  später, am 1. September des Jahres seines sechsten Geburtstags, mit der Schule: Es vollendet das
+  sechste Lebensjahr mit Ablauf des 31. August (Anfang des Geburtstags, VwGH 95/08/0240), und der
+  „folgende“ 1. September ist der Tag des Geburtstags (`SchPflG.Schulpflicht.beginn`). **Unter der
+  Annahme** dieser Lesart von § 2 Abs 1 SchPflG (keine Rechtsprechung dazu; die strengere Lesart
+  „folgend“ gleich „nach dem Geburtstag“ ergäbe für dieses eine Geburtsdatum zwei Pflichtjahre) ist
+  die Pflicht genau ein Jahr lang. Für sie spricht das „inklusive“ des Landesgesetzes, das sonst
+  keinen Zweck hätte.
 * **Pflicht und Schulpflicht schließen sich aus (`verpflichtet_vor_schulpflicht`):** Wer nach dem
   Modell verpflichtet ist, ist im selben Jahr noch nicht schulpflichtig.
 * **Ausnahmen gehen vor (`ausnahme_verdraengt_pflicht`):** Liegt einer der vier Ausnahmegründe des
@@ -83,7 +85,8 @@ beginnen („Jahr 2026“ ist das Kindergartenjahr 2026/27); innerhalb des Jahre
 ersten Montag im September oder den Beginn der Hauptferien geschaut. (2) Der fünfte Geburtstag ist
 derselbe Monat und Tag fünf Jahre später; ein 29. Februar spielt keine Rolle, weil nur der 1.
 September die Grenze ist. (3) Wer im Jahr schon schulpflichtig ist, wird nicht als verpflichtet
-gerechnet.
+gerechnet. (4) Das Lebensjahr ist mit Beginn des Geburtstags vollendet (`Grundlagen/Lebensalter.lean`);
+der Beginn der Schulpflicht folgt daraus nach `SchPflG/Schulpflicht.lean` (Annahme 2 dort).
 
 ## Nicht modelliert
 
@@ -133,19 +136,11 @@ theorem hatFuenftenBis_iff (geb : Datum) (y : Nat) (ht : 1 ≤ geb.tag) :
     Beginn der Schulpflicht (Annahme 3: Pflicht gilt bis zum Beginn der Schulpflicht)? -/
 def pflichtjahre (geb : Datum) : Nat := schulbeginnJahr geb - ersterPflichtjahr geb
 
-/-- Befund: Für jedes Geburtsdatum, das nicht der 1. September ist, liegt genau ein Kindergartenjahr
-    vor dem Schulbeginn. -/
-theorem pflichtjahre_ein_jahr (geb : Datum) (h : ¬(geb.monat = 9 ∧ geb.tag = 1)) :
-    pflichtjahre geb = 1 := by
+/-- Befund: Für jedes Geburtsdatum, auch den 1. September, liegt genau ein Kindergartenjahr vor dem
+    Schulbeginn (mit der Lesart von SchPflG § 2 Abs 1 aus `SchPflG.Schulpflicht.beginn`). -/
+theorem pflichtjahre_ein_jahr (geb : Datum) : pflichtjahre geb = 1 := by
   unfold pflichtjahre schulbeginnJahr ersterPflichtjahr SchPflG.Schulpflicht.beginn
-  split <;> split <;> simp only <;> omega
-
-/-- Befund: Wer am 1. September geboren ist, hat zwei Kindergartenjahre bis zum Beginn der
-    Schulpflicht (Wortlautlesart, siehe Dateikopf). -/
-theorem pflichtjahre_am_1_september (geb : Datum) (h : geb.monat = 9 ∧ geb.tag = 1) :
-    pflichtjahre geb = 2 := by
-  unfold pflichtjahre schulbeginnJahr ersterPflichtjahr SchPflG.Schulpflicht.beginn
-  split <;> split <;> simp only <;> omega
+  split <;> simp only <;> omega
 
 /-! ## Ausnahmen (Abs 3) -/
 
@@ -323,7 +318,7 @@ theorem haeuslich_lage :
   decide
 
 /-- Beispiele für den Status: Kind vom 15. März 2021 (Pflichtjahr 2026), vom 1. September 2021
-    (erstes Pflichtjahr 2026, Schulbeginn 2028) und vom 2. September 2021 (Pflichtjahr 2027). -/
+    (Pflichtjahr 2026, Schulbeginn 2027) und vom 2. September 2021 (Pflichtjahr 2027). -/
 example :
     status { geb := ⟨2021, 3, 15⟩ } 2026 = .verpflichtet ∧
     status { geb := ⟨2021, 3, 15⟩ } 2025 = .nochNichtImPflichtalter ∧
@@ -333,11 +328,10 @@ example :
     status { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true, medizinisch := true } 2026
       = .ausgenommen .vorzeitigeVolksschule ∧
     status { geb := ⟨2021, 9, 1⟩ } 2026 = .verpflichtet ∧
-    status { geb := ⟨2021, 9, 1⟩ } 2027 = .verpflichtet ∧
-    status { geb := ⟨2021, 9, 1⟩ } 2028 = .bereitsSchulpflichtig ∧
+    status { geb := ⟨2021, 9, 1⟩ } 2027 = .bereitsSchulpflichtig ∧
     status { geb := ⟨2021, 9, 2⟩ } 2026 = .nochNichtImPflichtalter ∧
     status { geb := ⟨2021, 9, 2⟩ } 2027 = .verpflichtet ∧
-    pflichtjahre ⟨2021, 3, 15⟩ = 1 ∧ pflichtjahre ⟨2021, 9, 1⟩ = 2 ∧ pflichtjahre ⟨2021, 9, 2⟩ = 1 := by
+    pflichtjahre ⟨2021, 3, 15⟩ = 1 ∧ pflichtjahre ⟨2021, 9, 1⟩ = 1 ∧ pflichtjahre ⟨2021, 9, 2⟩ = 1 := by
   decide
 
 /-- Beispiele zu den Feststellungsbescheiden und zur Antragsberechtigung (Abs 4). -/

@@ -1119,6 +1119,7 @@
       "dokumentnummer": "NOR12029548",
       "dateien": [
         "AustrianLawLean/StGB/AllgemeinerTeil.lean",
+        "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
       ]
     },

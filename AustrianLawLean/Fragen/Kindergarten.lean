@@ -36,13 +36,15 @@ theorem sohn_2_september :
 open NOeKGG.Anschluss in
 /-- **Frage:** Gilt für ein Kind, das genau am 1. September 2021 geboren ist, in Niederösterreich
     dieselbe Besuchspflicht wie nach der Vereinbarung zwischen Bund und Ländern?
-    **Antwort:** Nein, das NÖ Gesetz zählt „bis inklusive 1. September“, die Vereinbarung nur „bis zum
-    31. August“; das Kind ist in Niederösterreich ab 2026 verpflichtet, nach der Vereinbarung erst ab
-    2027 (Schulbeginn 2028). -/
+    **Antwort:** Ja (nach der Lesart des Modells): Wer am 1. September fünf wird, hat das fünfte
+    Lebensjahr mit Ablauf des 31. August vollendet und fällt unter „bis zum 31. August“ der
+    Vereinbarung wie unter „bis inklusive 1. September“ des NÖ Gesetzes; das Kind ist ab 2026
+    verpflichtet, die Schulpflicht beginnt 2027. Liest man „bis zum 31. August vollendet“ streng am
+    Tag des 31. August, wäre es nach der Vereinbarung erst 2027 verpflichtet. -/
 theorem kind_am_1_september :
     NOeKGG.Pflichtjahr.ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧
-    vereinbarungErsterJahr ⟨2021, 9, 1⟩ = 2027 ∧
-    NOeKGG.Pflichtjahr.schulbeginnJahr ⟨2021, 9, 1⟩ = 2028 := by
+    vereinbarungErsterJahr ⟨2021, 9, 1⟩ = 2026 ∧
+    NOeKGG.Pflichtjahr.schulbeginnJahr ⟨2021, 9, 1⟩ = 2027 := by
   decide
 
 /-! ## Ausmaß, Fernbleiben und Kosten -/

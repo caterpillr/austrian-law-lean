@@ -45,14 +45,17 @@ Länder, die Eltern lesen den Pflichtbeginn aus dem Landesgesetz.
 * **Vereinbarung: genau das letzte Jahr vor der Schule (`vereinbarung_letztes_jahr_vor_schule`):**
   Wer bis 31. August das fünfte Lebensjahr vollendet hat, ist besuchspflichtig; das ist für jedes
   Geburtsdatum das Jahr unmittelbar vor dem Beginn der Schulpflicht nach SchPflG § 2 Abs 1.
-* **Niederösterreich geht am 1. September weiter (`noe_weicht_nur_am_1_september_ab`,
-  `noe_nie_spaeter`):** Das NÖ Gesetz setzt die Grenze bei „bis inklusive 1. September“, die
-  Vereinbarung bei „bis zum 31. August“. Nur für Kinder, die genau am 1. September geboren sind,
-  beginnt die Pflicht in Niederösterreich ein Jahr früher; für alle anderen Geburtsdaten ist sie
-  gleich. In Niederösterreich beginnt die Pflicht nie später als nach der Vereinbarung.
+* **Niederösterreich und Vereinbarung stimmen überein (`noe_wie_vereinbarung`):** Das NÖ Gesetz
+  setzt die Grenze bei „bis inklusive 1. September“, die Vereinbarung bei ‚bis zum 31. August
+  vollendet‘. Wer am 1. September geboren ist, vollendet das fünfte Lebensjahr mit Ablauf des 31.
+  August (`Datum.vollendetBisAblauf`, `bis_31_august`) und fällt damit unter beide Texte. **Unter der
+  Annahme**, dass „vollendet“ den Zeitpunkt mit Ablauf des Vortags des Geburtstags meint (VwGH
+  95/08/0240); liest man ‚bis zum 31. August vollendet‘ am Tag des 31. August selbst (Geburtstag am oder
+  vor dem 31. August), wäre das Kind vom 1. September nach der Vereinbarung erst ein Jahr später
+  verpflichtet und das NÖ Gesetz ginge einen Tag weiter.
 * **Übergang zur Schulpflicht (`uebergang_zur_schulpflicht`):** Wer in Niederösterreich im Jahr `y`
-  besuchspflichtig ist, wird im Jahr `y + 1` schulpflichtig, außer bei Geburtstag am 1. September:
-  dort kann es auch `y + 2` sein (dann zwei Pflichtjahre, siehe `Pflichtjahr.pflichtjahre`).
+  besuchspflichtig ist, wird im Jahr `y + 1` schulpflichtig (genau ein Pflichtjahr, siehe
+  `Pflichtjahr.pflichtjahre_ein_jahr`).
 * **Ausmaß und Beitragsfreiheit sind mindestens wie vereinbart (`ausmass_wie_vereinbarung`,
   `noe_beitragsfrei_mehr_als_pflichtausmass`):** Vier Tage und 20 Stunden pro Woche stimmen
   überein; die kostenlose Zeit nach § 25 Abs 1 (Montag bis Freitag, 7.00 bis 13.00 Uhr: 30 Stunden)
@@ -89,22 +92,28 @@ open AustrianLawLean.Grundlagen Pflichtjahr Besuch Strafe
 /-! ## Beginn der Besuchspflicht nach der Vereinbarung -/
 
 /-- Art. 5 Abs 1 Satz 1: Das Kind hat „bis zum 31. August des jeweiligen Jahres“ das fünfte
-    Lebensjahr vollendet, das heißt der fünfte Geburtstag liegt am oder vor dem 31. August des
-    Jahres `y`. -/
+    Lebensjahr vollendet, das heißt spätestens mit Ablauf des 31. August (`Datum.vollendetBisAblauf`):
+    der fünfte Geburtstag liegt am oder vor dem 1. September des Jahres `y`. -/
 def vereinbarungPflicht (geb : Datum) (y : Nat) : Bool :=
-  Datum.le (fuenfterGeburtstag geb) ⟨y, 8, 31⟩
+  Datum.vollendetBisAblauf geb ⟨y, 8, 31⟩ 5
 
 /-- Das erste Jahr der Besuchspflicht nach Art. 5 Abs 1 Satz 1 der Vereinbarung. -/
 def vereinbarungErsterJahr (geb : Datum) : Nat :=
-  if geb.monat ≤ 8 then geb.jahr + 5 else geb.jahr + 6
+  if geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1) then geb.jahr + 5 else geb.jahr + 6
 
 /-- Hilfssatz: Die Bedingung der Vereinbarung ist gleichwertig mit `vereinbarungErsterJahr ≤ y` (für
-    Tag 1 bis 31). -/
-theorem vereinbarungPflicht_iff (geb : Datum) (y : Nat) (h1 : 1 ≤ geb.tag) (h2 : geb.tag ≤ 31) :
+    ein gültiges Geburtsdatum). -/
+theorem vereinbarungPflicht_iff (geb : Datum) (y : Nat) (hg : geb.gueltig = true) :
     vereinbarungPflicht geb y = true ↔ vereinbarungErsterJahr geb ≤ y := by
-  unfold vereinbarungPflicht fuenfterGeburtstag vereinbarungErsterJahr Datum.le
-  split <;>
-    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] <;> omega
+  have h1 : 1 ≤ geb.tag := by
+    have := hg; simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at this; omega
+  have h9 : geb.monat = 9 → (Datum.geburtstag geb 5).tag = geb.tag :=
+    fun h => Datum.geburtstag_tag_eq geb 5 hg (by omega)
+  unfold vereinbarungPflicht
+  rw [Datum.bis_31_august]
+  unfold Datum.vollendetAmAnfang vereinbarungErsterJahr Datum.le Datum.geburtstag at *
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
+  split <;> omega
 
 /-- Befund: Nach der Vereinbarung ist das erste Pflichtjahr genau das Jahr vor dem Beginn der
     Schulpflicht (SchPflG § 2 Abs 1, aus `SchPflG.Schulpflicht.beginn`). -/
@@ -113,25 +122,20 @@ theorem vereinbarung_letztes_jahr_vor_schule (geb : Datum) :
   unfold vereinbarungErsterJahr schulbeginnJahr SchPflG.Schulpflicht.beginn
   split <;> simp only <;> omega
 
-/-- Befund: In Niederösterreich beginnt die Pflicht nie später als nach der Vereinbarung. -/
-theorem noe_nie_spaeter (geb : Datum) : ersterPflichtjahr geb ≤ vereinbarungErsterJahr geb := by
+/-- Befund: Das NÖ Gesetz („bis inklusive 1. September“) und die Vereinbarung (‚bis zum 31. August
+    vollendet‘, gelesen als Vollendung spätestens mit Ablauf des 31. August) lassen die Pflicht für
+    jedes Geburtsdatum im selben Jahr beginnen. -/
+theorem noe_wie_vereinbarung (geb : Datum) :
+    ersterPflichtjahr geb = vereinbarungErsterJahr geb := by
   unfold ersterPflichtjahr vereinbarungErsterJahr
-  split <;> split <;> omega
-
-/-- Befund: Das NÖ Gesetz und die Vereinbarung weichen genau für ein Kind ab, das am 1. September
-    geboren ist. -/
-theorem noe_weicht_nur_am_1_september_ab (geb : Datum) :
-    ersterPflichtjahr geb ≠ vereinbarungErsterJahr geb ↔ (geb.monat = 9 ∧ geb.tag = 1) := by
-  unfold ersterPflichtjahr vereinbarungErsterJahr
-  split <;> split <;> omega
+  rfl
 
 /-- Befund (Übergang zur Schulpflicht): Wer in Niederösterreich im Kindergartenjahr `y`
-    besuchspflichtig ist, wird im Jahr `y + 1` schulpflichtig; nur bei Geburtstag am 1. September
-    kann es auch `y + 2` sein (Wortlautlesart, siehe `Pflichtjahr`). -/
+    besuchspflichtig ist, wird im Jahr `y + 1` schulpflichtig (genau ein Pflichtjahr, siehe
+    `Pflichtjahr`). -/
 theorem uebergang_zur_schulpflicht (k : Kind) (y : Nat) (ht : 1 ≤ k.geb.tag)
     (h : status k y = .verpflichtet) :
-    schulbeginnJahr k.geb = y + 1 ∨
-      (k.geb.monat = 9 ∧ k.geb.tag = 1 ∧ schulbeginnJahr k.geb = y + 2) := by
+    schulbeginnJahr k.geb = y + 1 := by
   obtain ⟨hlt, hbis⟩ := verpflichtet_vor_schulpflicht k y ht h
   rw [hatFuenftenBis_iff _ _ ht] at hbis
   unfold ersterPflichtjahr at hbis
@@ -170,10 +174,11 @@ theorem hoechststrafe_ueber_schulpflicht :
     Beginn der Schulpflicht dazu. -/
 example :
     ersterPflichtjahr ⟨2021, 8, 31⟩ = 2026 ∧ vereinbarungErsterJahr ⟨2021, 8, 31⟩ = 2026 ∧
-    ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧ vereinbarungErsterJahr ⟨2021, 9, 1⟩ = 2027 ∧
+    ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧ vereinbarungErsterJahr ⟨2021, 9, 1⟩ = 2026 ∧
     ersterPflichtjahr ⟨2021, 9, 2⟩ = 2027 ∧ vereinbarungErsterJahr ⟨2021, 9, 2⟩ = 2027 ∧
-    schulbeginnJahr ⟨2021, 8, 31⟩ = 2027 ∧ schulbeginnJahr ⟨2021, 9, 1⟩ = 2028 ∧
-    vereinbarungPflicht ⟨2021, 9, 1⟩ 2026 = false ∧ vereinbarungPflicht ⟨2021, 8, 31⟩ 2026 = true ∧
+    schulbeginnJahr ⟨2021, 8, 31⟩ = 2027 ∧ schulbeginnJahr ⟨2021, 9, 1⟩ = 2027 ∧
+    vereinbarungPflicht ⟨2021, 9, 1⟩ 2026 = true ∧ vereinbarungPflicht ⟨2021, 9, 2⟩ 2026 = false ∧
+    vereinbarungPflicht ⟨2021, 8, 31⟩ 2026 = true ∧
     status { geb := ⟨2021, 9, 1⟩ } 2026 = .verpflichtet := by
   decide
 

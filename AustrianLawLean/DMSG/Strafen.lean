@@ -38,6 +38,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt wurden die Kernnormen des Pakets beim VwGH (`ris.py judikatur "DMSG §1"`, `"DMSG §3"`, `"DMSG §5"`
 und `"DMSG §8"`, `"DMSG §10"`); zu § 37 wurde nicht eigens abgefragt, keine Rechtsprechung verwendet.
+Zu § 7 Abs 1 StGB (Zitat: „Wenn das Gesetz nichts anderes bestimmt, ist nur vorsätzliches Handeln
+strafbar.“, `NOR12029548`) im Review vom 5. Dezember 2026 beim OGH `"StGB §7"` nach Nebenstrafrecht
+gesucht, nichts gefunden.
 
 ## Befunde
 
@@ -49,9 +52,12 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
 * **Rangfolge der Verwaltungsstrafen (`rangfolge_hoechstbetraege`):** Verändern oder Nichterhalten (50 800
   Euro) vor Nachforschung ohne Bewilligung (25 400 Euro) vor Fundmeldung, Fundstelle und Metallsuchgerät
   nach § 10 Abs 2 (5 000 Euro) vor Veräußerung ohne Bewilligung (2 100 Euro).
-* **Ohne Vorsatz keine Verwaltungsstrafe nach § 37 (`fahrlaessig_nicht_nach_37`):** Abs 2 bis 5 verlangen
-  Vorsatz; wer fahrlässig verändert oder nicht meldet, ist nach § 37 nicht strafbar (das heißt nicht, dass
-  keine Wiederherstellung nach § 36 angeordnet werden kann, nicht modelliert).
+* **Ohne Vorsatz keine Strafe nach § 37 (`fahrlaessig_nicht_nach_37`):** Abs 2 bis 5 verlangen Vorsatz;
+  wer fahrlässig verändert oder nicht meldet, ist nach § 37 nicht strafbar (das heißt nicht, dass keine
+  Wiederherstellung nach § 36 angeordnet werden kann, nicht modelliert). Für die Zerstörung (Abs 1) nennt
+  der Wortlaut den Vorsatz nicht; **Anwendung** von § 7 Abs 1 StGB („Wenn das Gesetz nichts anderes
+  bestimmt, ist nur vorsätzliches Handeln strafbar“) auf die gerichtlich strafbare Zerstörung: auch sie
+  ist ohne Vorsatz nicht nach § 37 strafbar. Das Modell gab dafür zuvor einen Strafrahmen aus.
 * **Sondengänger (`fund_delikte_beispiel`):** Der Sondengänger ohne Bewilligung auf einem Acker (Nachforschung
   nach § 10 Abs 1) riskiert bis 25 400 Euro und den Verfall der gefundenen Gegenstände; wer das Gerät auf
   geschütztem Grund zu einem anderen Zweck benutzt (§ 10 Abs 2), bis 5 000 Euro.
@@ -63,8 +69,8 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
 
 * Die Zuständigkeit im Einzelnen, das Verfahren nach dem VStG, die Strafbemessung und die Berücksichtigung
   von Verhältnismäßigkeit und Zumutbarkeit (§ 37 Abs 7; Ermessen), Äußerung des Bundesdenkmalamtes (Abs 8).
-* Ob Abs 1 Vorsatz verlangt (der Wortlaut sagt es nicht ausdrücklich; das Modell beurteilt die Zerstörung
-  unabhängig vom Parameter `vorsatz`), die Subsidiarität gegenüber strengeren gerichtlichen Strafen (etwa
+* Ob § 7 Abs 1 StGB auf Abs 1 anzuwenden ist (Anwendung, keine Rechtsprechung zu § 37 gefunden), die
+  Subsidiarität gegenüber strengeren gerichtlichen Strafen (etwa
   schwere Sachbeschädigung, StGB).
 * Weitere Delikte des § 37 (Abs 2 Z 2 und 3, Abs 3 Z 1, Abs 4 Z 3, 4, 6 bis 8), Wertersatzstrafe (Abs 6),
   Verjährungsbeginn (Abs 9 Satz 1), Verfall (Abs 3 Satz 2; ob er den Eigentumsanteil nach § 399 ABGB
@@ -118,11 +124,11 @@ structure Rahmen where
   deriving DecidableEq, Repr
 
 /-- § 37: Der Strafrahmen, falls das Delikt nach § 37 strafbar ist (`none`: nicht nach § 37 strafbar, weil
-    der Vorsatz fehlt). Für die Zerstörung (Abs 1) liest die Funktion den Vorsatz nicht (siehe
-    **Nicht modelliert**). -/
+    der Vorsatz fehlt). Für die Zerstörung (Abs 1) nennt der Wortlaut den Vorsatz nicht; wie bei den
+    übrigen Delikten verlangt ihn die Funktion nach § 7 Abs 1 StGB (Anwendung, siehe Dateikopf). -/
 def rahmen (d : Delikt) (vorsatz : Bool) : Option Rahmen :=
   match d with
-  | .zerstoerung => some ⟨.landesgericht, .tagessaetze 360⟩
+  | .zerstoerung => if vorsatz then some ⟨.landesgericht, .tagessaetze 360⟩ else none
   | .veraenderung | .erhaltungspflichtVerletzt =>
     if vorsatz then some ⟨.bezirksverwaltungsbehoerde, .geldCent 5080000⟩ else none
   | .nachforschungOhneBewilligung =>
@@ -158,9 +164,10 @@ theorem nur_zerstoerung_gerichtlich (d : Delikt) (v : Bool) (r : Rahmen) (h : ra
     r.behoerde = .landesgericht ↔ d = .zerstoerung := by
   cases d <;> cases v <;> simp [rahmen] at h <;> subst h <;> simp
 
-/-- Befund (§ 37 Abs 2 bis 5): Ohne Vorsatz ist keines der Verwaltungsdelikte nach § 37 strafbar. -/
-theorem fahrlaessig_nicht_nach_37 (d : Delikt) (h : d ≠ .zerstoerung) : rahmen d false = none := by
-  cases d <;> simp_all [rahmen]
+/-- Befund (§ 37 Abs 1 bis 5, mit § 7 Abs 1 StGB für Abs 1): Ohne Vorsatz ist keines der Delikte nach § 37
+    strafbar. -/
+theorem fahrlaessig_nicht_nach_37 (d : Delikt) : rahmen d false = none := by
+  cases d <;> simp [rahmen]
 
 /-- Befund (§ 37 Abs 2 bis 5): Rangfolge der Höchstbeträge (vorsätzlich), in Cent: Veränderung 50 800 Euro,
     Nachforschung 25 400 Euro, Fund- und Metallsuchgerät-Delikte 5 000 Euro, Veräußerung 2 100 Euro. -/
@@ -207,13 +214,13 @@ theorem nach_fuenf_jahren_nicht_mehr (m : Nat) : verfolgbarNachAbs9 m = false �
 
 /-- Beispiele: Mit Vorsatz erhält die Veränderung ohne Bewilligung den Rahmen der Bezirksverwaltungsbehörde
     (50 800 Euro), die Zerstörung den des Landesgerichts (360 Tagessätze); ohne Vorsatz ist die
-    Veränderung nicht nach § 37 strafbar, die Zerstörung (im Modell) schon; 60 Monate sind noch verfolgbar,
+    Veränderung und die Zerstörung nicht nach § 37 strafbar; 60 Monate sind noch verfolgbar,
     61 nicht. -/
 theorem rahmen_beispiele :
     rahmen .veraenderung true = some ⟨.bezirksverwaltungsbehoerde, .geldCent 5080000⟩ ∧
     rahmen .zerstoerung true = some ⟨.landesgericht, .tagessaetze 360⟩ ∧
     rahmen .veraenderung false = none ∧
-    rahmen .zerstoerung false = some ⟨.landesgericht, .tagessaetze 360⟩ ∧
+    rahmen .zerstoerung false = none ∧
     verfolgbarNachAbs9 60 = true ∧ verfolgbarNachAbs9 61 = false := by
   decide
 

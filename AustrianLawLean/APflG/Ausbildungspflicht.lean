@@ -137,7 +137,7 @@ theorem keine_luecke (geb stichtag : Datum) (l : Lage)
 theorem schulpflicht_endet_vor_18 (geb : Datum) :
     Datum.lt (Schulpflicht.ende geb) (Datum.geburtstag geb 18) = true := by
   unfold Datum.lt Datum.geburtstag Schulpflicht.ende Schulpflicht.beginn
-  by_cases hm : geb.monat ≤ 8
+  by_cases hm : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1)
   · simp only [hm, ite_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
     omega
   · simp only [hm, ite_false, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]

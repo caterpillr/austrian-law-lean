@@ -85,14 +85,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Zu § 2 keine eigene (abgefragt am 5. Dezember 2026: VwGH und VfGH `"Schulpflichtgesetz §2"`, null
+Treffer). Zur Vollendung eines Lebensjahres VwGH 95/08/0240 (Rechtssatz, `ECLI:AT:VWGH:1996:1995080240.X02`):
+das Lebensjahr ist ‚mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet‘; siehe
+`Grundlagen/Lebensalter.lean`.
 
 ## Befunde
 
 * **Neun Schuljahre, 15 bis 16 Jahre (`schulpflichtig_alter`):** Wer am Stichtag schulpflichtig ist, hat
   das 6. Lebensjahr vollendet und noch nicht das 16. (Vollendung nach § 903 ABGB mit Beginn des
-  Geburtstags, Annahme siehe unten). Ein Kind, das am 1. September 6 wird, beginnt erst ein Jahr später
-  (`beginn_stichtag_september`), eines, das am 31. August 6 wird, im selben Jahr.
+  Geburtstags, Annahme siehe unten). Ein Kind, das am 1. September 6 wird, beginnt am selben 1. September: Es
+  vollendet das Lebensjahr mit Ablauf des 31. August, der 1. September „folgt“ darauf. Erst ein am 2.
+  September geborenes Kind beginnt ein Jahr später (`beginn_stichtag_september`). Das ist eine Lesart
+  (Annahme 2).
 * **Urlaub ist kein Rechtfertigungsgrund (`urlaub_braucht_erlaubnis`):** Ohne Verhinderung nach § 9
   Abs 3 ist ein Fernbleiben nur mit Erlaubnis zulässig. Für eine Woche vor den Ferien braucht es die
   Erlaubnis des Schulleiters (`woche_vor_den_ferien`); der Klassenvorstand allein reicht nur für einen
@@ -110,8 +115,13 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 
 **Annahmen:** (1) Ein Schuljahr rechnet das Modell von 1. September bis 31. August; der echte Beginn ist
 nach § 2 Abs 1 SchZG der erste bzw. zweite Montag im September (Hauptferien gehören zum Schuljahr). (2)
-„Vollendung“ des sechsten Lebensjahres heißt mit Beginn des Geburtstags (§ 903 Satz 1 ABGB, siehe
-`Grundlagen/Lebensalter.lean`); „folgenden“ 1. September heißt strikt danach. (3) „Bis zu einer Woche“
+„Vollendung“ des sechsten Lebensjahres heißt mit Beginn des Geburtstags (§ 903 Satz 1 ABGB), das ist der
+Ablauf des Vortags (VwGH 95/08/0240; siehe `Grundlagen/Lebensalter.lean`); der „folgende“ 1. September
+ist der erste 1. September, der am oder nach diesem Zeitpunkt beginnt. Wer am 1. September geboren ist,
+beginnt also am 1. September des Jahres seines sechsten Geburtstags. Die strengere Lesart („folgend“
+heißt nach dem Tag der Vollendung) verschöbe den Beginn für diese Kinder um ein Jahr; für sie spricht
+keine Fundstelle, und sie machte aus der Kindergartenpflicht ‚bis inklusive 1. September‘ (§ 19a NÖ KG
+2006) zwei Pflichtjahre (siehe Review `reviews/2026-12-05-ap65-ap86-lebensalter.md`). (3) „Bis zu einer Woche“
 sind fünf Schultage. (4) Der Wunsch nach § 2 Abs 2 ist als Eingabe `some Tag` modelliert.
 
 ## Nicht modelliert
@@ -134,12 +144,13 @@ open AustrianLawLean.Grundlagen
 /-! ## Beginn und Dauer (§§ 2, 3) -/
 
 /-- § 2 Abs 1: Beginn der Schulpflicht, der auf die Vollendung des sechsten Lebensjahres folgende
-    1. September. Fällt der sechste Geburtstag (Monat und Tag wie die Geburt, nur sechs Jahre später)
-    in einen Monat bis August, ist es der 1. September dieses Jahres, sonst der des Folgejahres. Wer am
-    1. September geboren ist, vollendet am 1. September das sechste Lebensjahr; der „folgende“ 1.
-    September ist dann der des nächsten Jahres. -/
+    1. September. Das Lebensjahr ist mit Ablauf des Vortags des sechsten Geburtstags vollendet
+    (`Datum.vollendetAmAnfang`); der Beginn ist der erste 1. September, an dessen Anfang es vollendet
+    ist. Fällt der sechste Geburtstag auf einen Tag bis einschließlich 1. September, ist es der 1.
+    September dieses Jahres, sonst der des Folgejahres. -/
 def beginn (geb : Datum) : Datum :=
-  if geb.monat ≤ 8 then ⟨geb.jahr + 6, 9, 1⟩ else ⟨geb.jahr + 7, 9, 1⟩
+  if geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1) then ⟨geb.jahr + 6, 9, 1⟩
+  else ⟨geb.jahr + 7, 9, 1⟩
 
 /-- § 2 Abs 2: Auf Wunsch der Erziehungsberechtigten tritt der im Mutter-Kind-Pass festgestellte
     Geburtstermin an die Stelle des Geburtstags, wenn das Kind davor geboren wurde. `mkpTag = none`
@@ -182,25 +193,31 @@ private theorem gueltig_schranken (geb : Datum) (hg : geb.gueltig = true) :
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hg
   omega
 
-/-- Befund: Der Beginn ist der erste 1. September, der nach dem sechsten Geburtstag liegt (für ein
-    gültiges Geburtsdatum). -/
+/-- Befund: Der Beginn ist der erste 1. September, an dem das sechste Lebensjahr vollendet ist (der
+    sechste Geburtstag liegt am oder vor diesem 1. September; für ein gültiges Geburtsdatum). -/
 theorem beginn_charakterisierung (geb : Datum) (hg : geb.gueltig = true) :
-    Datum.lt (Datum.geburtstag geb 6) (beginn geb) = true ∧
-    ∀ j : Nat, Datum.lt (Datum.geburtstag geb 6) ⟨j, 9, 1⟩ = true → (beginn geb).jahr ≤ j := by
+    Datum.le (Datum.geburtstag geb 6) (beginn geb) = true ∧
+    ∀ j : Nat, Datum.le (Datum.geburtstag geb 6) ⟨j, 9, 1⟩ = true → (beginn geb).jahr ≤ j := by
   obtain ⟨m1, m2, t1⟩ := gueltig_schranken geb hg
   have hp := tage_pos (geb.jahr + 6) geb.monat m1 m2
   constructor
-  · unfold Datum.lt Datum.geburtstag beginn
-    by_cases hm : geb.monat ≤ 8
+  · unfold Datum.le Datum.geburtstag beginn
+    by_cases hm : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1)
     · simp only [hm, ite_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, true_and]
       omega
     · simp only [hm, ite_false, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
       omega
   · intro j h
-    unfold Datum.lt Datum.geburtstag at h
+    unfold Datum.le Datum.geburtstag at h
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
     unfold beginn
-    by_cases hm : geb.monat ≤ 8
+    have hs : geb.monat = 9 → geb.tag ≤ 30 ∧ Datum.tageImMonat (geb.jahr + 6) geb.monat = 30 := by
+      intro h9
+      have hg' := hg
+      unfold Datum.gueltig at hg'
+      simp only [Bool.and_eq_true, decide_eq_true_eq, h9] at hg'
+      exact ⟨by simpa [Datum.tageImMonat] using hg'.2, by rw [h9]; rfl⟩
+    by_cases hm : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1)
     · simp only [hm, ite_true]
       omega
     · simp only [hm, ite_false]
@@ -217,7 +234,7 @@ theorem schulpflichtig_alter (geb stichtag : Datum) (hg : geb.gueltig = true)
   have hp6 := tage_pos (geb.jahr + 6) geb.monat m1 m2
   unfold schulpflichtig ende beginn Datum.le Datum.lt at h
   unfold Datum.vollendetAmAnfang Datum.geburtstag Datum.le
-  by_cases hm : geb.monat ≤ 8
+  by_cases hm : geb.monat ≤ 8 ∨ (geb.monat = 9 ∧ geb.tag = 1)
   · simp only [hm, ite_true, Bool.and_eq_true, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, Bool.eq_false_iff, ne_eq]
     constructor <;> omega
@@ -227,12 +244,14 @@ theorem schulpflichtig_alter (geb stichtag : Datum) (hg : geb.gueltig = true)
 
 example : schulpflichtig ⟨2019, 5, 10⟩ ⟨2026, 12, 4⟩ = true := by decide
 
-/-- Ein Kind, das am 31. August 2019 geboren ist, beginnt im September 2025; eines vom 1. September 2019
-    erst im September 2026. Die Schulpflicht endet nach neun Jahren. -/
+/-- Ein Kind, das am 31. August oder am 1. September 2019 geboren ist, beginnt im September 2025; eines
+    vom 2. September 2019 erst im September 2026. Die Schulpflicht endet nach neun Jahren. -/
 theorem beginn_stichtag_september :
-    beginn ⟨2019, 8, 31⟩ = ⟨2025, 9, 1⟩ ∧ beginn ⟨2019, 9, 1⟩ = ⟨2026, 9, 1⟩ ∧
+    beginn ⟨2019, 8, 31⟩ = ⟨2025, 9, 1⟩ ∧ beginn ⟨2019, 9, 1⟩ = ⟨2025, 9, 1⟩ ∧
+    beginn ⟨2019, 9, 2⟩ = ⟨2026, 9, 1⟩ ∧
     ende ⟨2019, 8, 31⟩ = ⟨2034, 9, 1⟩ ∧
-    schulpflichtig ⟨2019, 9, 1⟩ ⟨2025, 12, 4⟩ = false ∧
+    schulpflichtig ⟨2019, 9, 1⟩ ⟨2025, 12, 4⟩ = true ∧
+    schulpflichtig ⟨2019, 9, 2⟩ ⟨2025, 12, 4⟩ = false ∧
     schulpflichtig ⟨2019, 8, 31⟩ ⟨2025, 12, 4⟩ = true ∧
     schulpflichtig ⟨2011, 3, 15⟩ ⟨2026, 10, 1⟩ = false ∧
     schulpflichtig ⟨2011, 3, 15⟩ ⟨2026, 8, 31⟩ = true := by
