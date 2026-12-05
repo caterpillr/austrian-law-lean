@@ -589,3 +589,9 @@ import AustrianLawLean.ABGB.Fund
 import AustrianLawLean.ABGB.Verjaehrung
 import AustrianLawLean.Faelle.Geldboerse
 import AustrianLawLean.Fragen.FundUndVerjaehrung
+import AustrianLawLean.Faelle.Volksbegehren
+import AustrianLawLean.Fragen.Volksbegehren
+import AustrianLawLean.VAbstG.Volksabstimmung
+import AustrianLawLean.VBefrG.Volksbefragung
+import AustrianLawLean.VoBG.Einleitung
+import AustrianLawLean.VoBG.Eintragung

@@ -464,6 +464,10 @@ GESETZ_SYNONYME: dict[str, list[str]] = {
     "UWG": ["gesetz gegen den unlauteren wettbewerb", "uwg"],
     "BVergG 2018": ["bundesvergabegesetz", "bvergg"],
     # Ring 5
+    "WEviG": ["wählerevidenzgesetz 2018", "wevig"],
+    "VBefrG": ["volksbefragungsgesetz 1989", "vbefrg"],
+    "VAbstG": ["volksabstimmungsgesetz 1972", "vabstg"],
+    "VoBeG": ["volksbegehrengesetz 2018", "vobeg", "vobg"],
     "BStMG 2002": ["bundesstraßen-mautgesetz 2002", "bstmg"],
     "AHG": ["amtshaftungsgesetz", "ahg"],
     "PHG": ["produkthaftungsgesetz", "phg"],
