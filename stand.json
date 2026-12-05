@@ -18514,6 +18514,29 @@
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
       "notiz": "nur Abs 1 Z 13 und Z 14 zitiert"
+    },
+    {
+      "kurz": "Entgeltrichtlinienverordnung 1994",
+      "gesetzesnummer": "10012450",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40194232",
+      "dateien": [
+        "AustrianLawLean/WGG/Entgelt.lean"
+      ],
+      "notiz": "Satz 1 zitiert; Veröffentlichung des Revisionsverbands (kein Betrag im RIS)"
+    },
+    {
+      "kurz": "Oö. Jagdgesetz 2024",
+      "gesetzesnummer": "20001285",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LOO40024807",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeJagdG/Jagdkarte.lean"
+      ],
+      "notiz": "Abs 1 Z 6 zitiert"
     }
   ],
   "judikatur": [

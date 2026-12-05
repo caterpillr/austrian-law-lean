@@ -21,8 +21,8 @@ was droht, wenn Karl die Legitimation vergisst?
 * **Niederösterreich: Gastkarte, Lizenz und 30 Tage:** Mit Gastkarte, Ausweis und Lizenz darf Karl am 14. Tag
   nach der Ausfolgung fischen; ohne Lizenz nicht. Am 31. August (Tag 30) ist die Gastkarte nach § 16 Abs 6
   abgelaufen (`karl_noe`).
-* **Niederösterreich: Jonas ist unmündig:** Unter 14 Jahren braucht Jonas Lizenz und die Aufsicht einer
-  volljährigen Person, die Fischereidokumente bei sich hat (§ 9 Abs 4). Allein fischt er ohne Aufsicht, mit Karl
+* **Niederösterreich: Jonas ist unmündig:** Unter 14 Jahren braucht Jonas eigene Fischereidokumente, eine Lizenz
+  und die Aufsicht einer volljährigen Person, die Fischereidokumente bei sich hat (§ 9 Abs 4). Allein fischt er ohne Aufsicht, mit Karl
   ist es zulässig; fehlt die Lizenz, fehlt sie. Das Fischenlassen ohne Aufsicht ist für den gesetzlichen Vertreter
   eine Verwaltungsübertretung (§ 36 Abs 1 Z 7, bis 7 000 Euro) (`jonas_noe`).
 * **Der Hecht (`hecht`):** 48 Zentimeter erreichen das Brittelmaß von 50 nicht: In Niederösterreich ist die
@@ -51,8 +51,10 @@ Oö. Fischereigesetz 2020 § 13 (`LOO40021162`), § 14 (`LOO40021163`), § 15 (`
 
 * Die Verordnungen zu Schonzeiten und Brittelmaßen (hier angenommen), die Ausstellung der Karten, die Abgaben,
   die Höhe der Strafe im Rahmen, Verfall und Fangmittel.
-* Ob Unmündige in Niederösterreich selbst eine Fischerkarte brauchen (das Gesetz sagt es in § 9 Abs 4 nicht
-  ausdrücklich; der Fall nimmt an, dass Jonas eine hat und nur Lizenz und Aufsicht geprüft werden).
+* Ob Jonas die Fischerkarte oder die Gastkarte hat: Unmündige brauchen nach § 9 Abs 4 mit § 11 Abs 1 und § 3 Z 16
+  eigene Fischereidokumente (Lesart, gestützt durch die Landtagsmaterialien zum Gesetz von 2001); der Fall nimmt
+  an, dass Jonas eine Fischerkarte mit bezahlter Abgabe hat. Das Mindestalter von 10 Jahren steht nur in der
+  Fischerkursverordnung (Kurs), nicht im Gesetz.
 * Die übrigen sieben Länder, darunter Kärnten.
 
 Keine Rechtsauskunft. Siehe README.

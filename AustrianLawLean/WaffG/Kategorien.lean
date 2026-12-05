@@ -55,11 +55,25 @@ Einzelfragen der Ausnahmebewilligung und werden nicht übernommen.
 * **Schießsport ist kein Ausnahmegrund für Tarnwaffen, Klapp- und Kurzwaffen, Flinten mit Kurzlauf
   und Pumpguns (`schiesssport_reicht_nicht`):** § 17 Abs 3 Satz 2 mit Abs 1 Z 2 bis 4.
 
-**Annahmen:** (1) Die Vorbehaltsklausel „soweit sie nicht unter Z 7 fallen“ in Z 8 lesen wir so, dass
+**Annahmen:** (1) Die Vorbehaltsklausel „soweit sie nicht unter Z 7 fallen“ in Z 8 ist so zu lesen, dass
 Z 8 die halbautomatischen Schusswaffen ohne die Faustfeuerwaffen erfasst (Faustfeuerwaffen werden nur
-von Z 7 mit der Grenze 20 erfasst). Eine Entscheidung dazu wurde nicht gefunden; der Wortlaut lässt
-auch die Lesart zu, dass Z 8 jede halbautomatische Faustfeuerwaffe mit mehr als zehn Patronen erfasst,
-die nicht schon unter Z 7 fällt. (2) Ob die übrigen Verbotsmerkmale vorliegen (Z 1 bis 6, 11 und
+von Z 7 mit der Grenze 20 erfasst). Das folgt nicht aus dem Wortlaut allein (er ließe auch zu, dass Z 8 jede
+halbautomatische Faustfeuerwaffe mit mehr als zehn Patronen erfasst, die nicht schon unter Z 7 fällt),
+wohl aber aus den Materialien und der Richtlinie: ErläutRV 379 BlgNR XXVI. GP
+(https://www.parlament.gv.at/dokument/XXVI/I/379/imfname_722366.pdf, Allgemeiner Teil, 1. Hauptgesichtspunkte):
+„halbautomatische Schusswaffen mit hoher Magazinkapazität (für halbautomatische Faustfeuerwaffen ab 20
+Patronen, für sonstige halbautomatische Schusswaffen ab zehn Patronen)“; zu § 17 Abs 1 (S 6 f): „Dies
+bedeutet beispielsweise, dass der Besitzer einer Glock 17 mit einem Magazin für 17 Patronen keiner Bewilligung
+gemäß Z 8 bedarf, wenn dieses Magazin (zufällig auch) zu seinem halbautomatischen Gewehr mit
+Zentralfeuerzündung passt“ (ein Magazinfall: es geht um das Magazin zum Gewehr; dass die Pistole selbst
+nicht unter Z 8 fällt, setzt die Stelle nur voraus), und „Der gemeinsame Besitz eines halbautomatischen Gewehres mit Zentralfeuerzündung und
+eines Magazins für Faustfeuerwaffen mit Zentralfeuerzündung, das bis zu 20 Patronen aufnehmen kann, soll
+weiterhin zulässig sein.“ (Die Materialien binden kein Gericht; „ab 20“ im Allgemeinen Teil ist ungenau,
+der Gesetzestext sagt „mehr als 20“.) Dazu Anhang I Teil II Kategorie A Nr. 7 der Richtlinie 91/477/EWG
+idF der Richtlinie (EU) 2017/853 (EUR-Lex, CELEX 32017L0853, Art. 1 Nr. 19, Anhang I Abschnitt II Unterabschnitt A): a) „Kurz-Feuerwaffen“ mit
+Ladevorrichtung „mit einer Kapazität von mehr als 20 Patronen“, b) „Lang-Feuerwaffen“ mit Ladevorrichtung „mit
+einer Kapazität von mehr als zehn Patronen“. Eine Entscheidung eines Gerichts zum Verhältnis von Z 7 und Z 8
+wurde nicht gefunden (VwGH-Abfrage ohne einschlägigen Rechtssatz). (2) Ob die übrigen Verbotsmerkmale vorliegen (Z 1 bis 6, 11 und
 Verordnung nach Abs 2), ist ein Parameter (`sonstigeVerbotsmerkmale`).
 
 ## Nicht modelliert
@@ -113,7 +127,7 @@ structure Schusswaffe where
 
 /-- § 17 Abs 1 Z 7 und 8: halbautomatische Schusswaffe mit Zentralfeuerzündung und zu großem
     Magazin. Faustfeuerwaffen: mehr als 20 Patronen (Z 7); andere halbautomatische Schusswaffen:
-    mehr als zehn Patronen (Z 8, in der Lesart der Annahme 1 im Dateikopf). -/
+    mehr als zehn Patronen (Z 8, nach Annahme 1 im Dateikopf). -/
 def magazinVerbot (w : Schusswaffe) : Bool :=
   w.halbautomatisch && w.zentralfeuer &&
     (if w.faustfeuerwaffe then 20 < w.magazin else 10 < w.magazin)

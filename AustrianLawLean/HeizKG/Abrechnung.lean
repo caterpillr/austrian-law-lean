@@ -102,6 +102,11 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   und 2) und das Zinsrechnen selbst; modelliert ist nur der Zinssatz (6 vH über Basiszinssatz).
 * Die Bezugsgröße der Grenze „mehr als 10 vH“ in § 21 Abs 4: Der Wortlaut nennt sie nicht. Das Modell
   nimmt als Annahme (keine Rechtsprechung gefunden) die geleisteten Vorauszahlungen und führt sie als Parameter.
+  Die Erläuterungen (ErläutRV 716 BlgNR XVIII. GP, zu § 21, https://www.parlament.gv.at/dokument/XVIII/I/716/imfname_261840.pdf)
+  nennen den Zweck der Regel („zur Vermeidung ungerechtfertigter Nachteile der Wärmeabnehmer für den Fall einer
+  verspäteten Rechnungslegung“), sagen aber nichts zur Bezugsgröße der 10 vH. Sie beschreiben den Überschuss als
+  Unterschied zwischen den „geleisteten Vorauszahlungen“ und der Abrechnung; das stützt die Annahme, entscheidet die
+  Frage aber nicht.
 * Gleichgestellte Personen (§ 24b) und Übergangsrecht (§ 29).
 
 Keine Rechtsauskunft. Siehe README.

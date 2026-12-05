@@ -50,7 +50,10 @@ Abfrage: `ris.py judikatur "WaffG §23" --gericht Vwgh --text` (die ersten zehn 
   „im Ermessen der Behörde“, wenn eine gesonderte Rechtfertigung glaubhaft gemacht wird. Das Modell
   folgt dem (`mitRechtfertigung` ist ein Ermessensrahmen). Der VwGH spricht von der „erstmaligen
   Festsetzung“, § 23 Abs 2 Satz 2 vom Zeitpunkt der „Ausstellung der unbefristeten Bewilligung“; das
-  Modell nimmt den Wortlaut des Gesetzes (Parameter `jahreSeitUnbefristeterBewilligung`).
+  Modell nimmt den Wortlaut des Gesetzes (Parameter `jahreSeitUnbefristeterBewilligung`). Die
+  Wendung steht im Entscheidungstext nur in der Wiedergabe der Rechtslage; entschieden wurde dort
+  nicht, ab wann bei einer zuerst befristeten Karte die fünf Jahre laufen. Bei dieser Frage
+  bleibt das Modell eine Lesart des Wortlauts.
 * **VwGH Ra 2026/03/0042** (ECLI:AT:VWGH:2026:RA2026030042.L03): Das Sammeln sei in § 23 Abs 2 „als
   mögliche Rechtfertigung für den Besitz einer höheren Anzahl von Schusswaffen der Kategorie B“
   genannt und in Abs 2c näher geregelt. Im Modell Teil des Parameters `rechtfertigung`.

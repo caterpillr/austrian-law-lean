@@ -20,8 +20,8 @@ regelt (`Mindestalter.imGesetzNichtGeregelt`); das ist etwas anderes als `none`.
 
 * **Mindestalter nur in Oberösterreich (`mindestalter_vergleich`):** Die Jahresfischerkarte und die
   Gastfischerkarte gibt es in Oberösterreich ab dem vollendeten 12. Lebensjahr (§ 14 Abs 2 Z 1, § 16 Abs 3). Das
-  NÖ Fischereigesetz nennt für die Fischerkarte kein Mindestalter; es verlangt aber für Unmündige (unter 14
-  Jahren) Lizenz und Aufsicht (§ 9 Abs 4).
+  NÖ Fischereigesetz nennt für die Fischerkarte kein Mindestalter (die Fischerkursverordnung lässt den Kurs ab 10
+  zu); für Unmündige (unter 14 Jahren) verlangt es zusätzlich Lizenz und Aufsicht (§ 9 Abs 4).
 * **Aufsicht bis 14 oder bis 12 (`aufsicht_bis_vergleich`):** Ein Dreizehnjähriger darf in Niederösterreich nur
   unter Aufsicht und Anwesenheit einer volljährigen Person fischen, in Oberösterreich darf er mit eigener
   Jahresfischerkarte und Lizenz allein fischen.
@@ -57,7 +57,8 @@ inductive Mindestalter where
   deriving DecidableEq, Repr
 
 /-- Mindestalter für die Jahres-(Fischer-)karte: Oberösterreich § 14 Abs 2 Z 1 (12 Jahre); Niederösterreich
-    nennt kein Mindestalter für die Fischerkarte (§ 14); sonst `none`. -/
+    nennt kein Mindestalter für die Fischerkarte (§ 14; nur die Fischerkursverordnung verlangt 10 Jahre für den
+    Kurs, `NOeFischG.Fischerkarte.fischerkursMindestalter`); sonst `none`. -/
 def mindestalterKarte (land : Bundesland) : Option Mindestalter :=
   match land with
   | .oberoesterreich => some (.ab OoeFischG.Legitimation.mindestalter)

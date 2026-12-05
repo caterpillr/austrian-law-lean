@@ -94,9 +94,15 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   wird von der Entziehung abgesehen; sonst wird entzogen.
 
 **Annahmen:** (1) Die Strafdauer wird in Monaten und Tagen angegeben (zwei Monate und ein Tag ist
-mehr als zwei Monate); „mehr als sechs Monate“ ebenso. (2) Z 4 des Abs 3 zählt die nicht getilgten
-Verurteilungen wegen einer Tat nach Z 1 (ohne Rücksicht auf Strafmaß und Strafnachsicht) und greift,
-wenn es drei oder mehr sind. (3) Abs 4 Satz 2 („kann ... verlässlich sein“) wird so umgesetzt, dass die
+mehr als zwei Monate); „mehr als sechs Monate“ ebenso. (2) Z 4 des Abs 3 greift, wenn es mindestens drei nicht getilgte Verurteilungen wegen einer Tat nach Z 1
+gibt und eine ab der dritten (die Liste ist zeitlich geordnet) nicht nach Abs 4 Satz 2 entlastet ist; die ersten
+beiden zählen ohne Rücksicht auf Strafmaß und Strafnachsicht. Dass Abs 4 Satz 2 auch für die Verurteilung der
+Z 4 gilt, folgt aus dem Wortlaut („Verurteilung im Sinne des Abs. 3“) und aus ErläutRV 457 BlgNR XX. GP
+(https://www.parlament.gv.at/dokument/XX/I/457/fname_139334.pdf, S 43, zu § 8, Abs. 3): „Sofern auf einen Antragsteller
+die in den Z 1 bis 4 genannten Umstände zutreffen und keine Ausnahmeregelung des Abs. 4 greift, kann die Behörde
+ohne weiteres davon ausgehen, daß dieser Mensch nicht verläßlich im Sinne des Waffengesetzes ist.“ Ob die ersten beiden Verurteilungen selbst Strafmaß oder Nachsicht erfüllen
+müssen („wegen einer solchen“), sagen weder Wortlaut noch Materialien; dazu wurde keine Entscheidung gefunden
+(VwGH-Abfrage `WaffG §8 Abs3`, 20 Treffer, keiner zu Z 4). (3) Abs 4 Satz 2 („kann ... verlässlich sein“) wird so umgesetzt, dass die
 Vermutung des Abs 3 Z 1 bis 3 für diese Verurteilung entfällt und die Verlässlichkeit nach Abs 1
 beurteilt wird. (4) Bei § 41a Abs 3 Satz 2 gibt der Aufrufer an, dass der einzige Grund der
 Unverlässlichkeit die nicht sichere Verwahrung ist; `entscheidung` kennt das Absehen darum nur beim Grund
@@ -200,9 +206,13 @@ def entlastet (v : Verurteilung) : Bool :=
 def loestAus (v : Verurteilung) : Bool :=
   !v.getilgt && tatbestand v && !entlastet v
 
-/-- § 8 Abs 3 Z 4 (Annahme 2): drei oder mehr nicht getilgte Verurteilungen wegen einer Tat nach Z 1. -/
+/-- § 8 Abs 3 Z 4 mit Abs 4 Satz 2 (Annahme 2): Die Liste ist zeitlich geordnet (älteste zuerst). Von den
+    nicht getilgten Verurteilungen wegen einer Tat nach Z 1 sind die ersten beiden die „bereits zweimal“
+    Verurteilten; jede weitere (die dritte, vierte, …) ist die Verurteilung der Z 4. Sie löst die Vermutung aus,
+    wenn Abs 4 Satz 2 sie nicht entlastet (`entlastet`); für die ersten beiden zählt jede nicht getilgte
+    Verurteilung wegen einer Tat nach Z 1, auch mit Nachsicht und ohne Rücksicht auf das Strafmaß. -/
 def dritteGewalttat (vs : List Verurteilung) : Bool :=
-  3 ≤ (vs.filter fun v => !v.getilgt && v.delikt == .gewalt).length
+  ((vs.filter fun v => !v.getilgt && v.delikt == .gewalt).drop 2).any fun v => !entlastet v
 
 /-- § 8 Abs 3: Eine Verurteilung löst die Vermutung aus (Z 1 bis 3) oder Z 4 liegt vor. -/
 def abs3 (vs : List Verurteilung) : Bool :=
@@ -341,14 +351,23 @@ theorem pruefen_beispiele :
   decide
 
 /-- Z 4: Die dritte nicht getilgte Gewalttat löst die Vermutung auch dann aus, wenn jede einzelne
-    Verurteilung für sich harmlos wäre (kurze bedingte Strafe). Ist eine davon getilgt, nicht. -/
+    Verurteilung für sich harmlos wäre (kurze Geldstrafe) und die ersten beiden bedingt nachgesehen waren.
+    Wurde die dritte bedingt nachgesehen, entlastet Abs 4 Satz 2 auch hier (Wortlaut „im Sinne des Abs. 3“,
+    ErläutRV 457 BlgNR XX. GP). Zwei Verurteilungen genügen nicht; ist eine der ersten beiden getilgt, auch
+    nicht; eine unbedingte vierte Verurteilung trägt Z 4 auch bei bedingter dritter. -/
 theorem dritte_gewalttat_beispiel :
-    abs3 (List.replicate 3 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) = true ∧
-    abs3 (List.replicate 2 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) = false ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
           { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
-          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt, getilgt := true }]
-      = false := by
+          { delikt := .gewalt, strafe := .geld 30 }] = true ∧
+    abs3 (List.replicate 3 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, getilgt := true }]
+      = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30 }] = true := by
   decide
 
 /-! ### Überprüfung und Entziehung (§ 41a) -/

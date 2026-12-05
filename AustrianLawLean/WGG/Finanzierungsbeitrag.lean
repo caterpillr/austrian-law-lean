@@ -44,6 +44,15 @@ Abgefragt: `ris.py judikatur "WGG §17"` (Justiz). Nur was im Wortlaut steht:
   gemäß § 17 Abs 1 WGG der ausscheidende Mieter, also auch ein gemäß § 14 MRG eingetretener Mieter bzw
   dessen Erbe anspruchsberechtigt.“ (Anspruchsberechtigter ist der Ausscheidende; das Modell fragt nicht,
   wer das ist.)
+* **OGH 5 Ob 323/00m** (16. 1. 2001, `JJT_20010116_OGH0002_0050OB00323_00M0000_000`, zu § 17 Abs 4 **alter
+  Fassung**: 2 vH pro Jahr mit Aufwertung, Rechtssatz RS0114791 zu einer anderen Frage): Der OGH hält es für
+  „unvereinbar“, den Betrag „nur für 261 Monate abzuwerten, obwohl vom Erstbezug der Wohnung (Ende
+  November 1973) bis zur Auflösung des verfahrensgegenständlichen Mietverhältnisses (am 30. 8. 1998) 297
+  Monate (24,75 Jahre) vergangen sind“, und rechnet selbst „linear 2 % für 24,75 Jahre (297 Monate)“ (mit
+  „abzuwerten“ ist nach dieser Rechnung die lineare Abschreibung gemeint; das ist ein Schluss aus dem
+  Zusammenhang). Das ist eine **Analogie**, keine Entscheidung zur geltenden Fassung: Es betrifft die alte Fassung mit
+  Aufwertung, und die Monatszählung steht in einer Vorbemerkung und einer Vergleichsrechnung des Gerichts,
+  nicht in einem Rechtssatz (siehe Annahme 1).
 * **OGH RS0116683** (`ECLI:AT:OGH0002:2002:RS0116683`): Herauszugeben ist die Zahlung der Bauvereinigung
   „in voller Höhe, wie sie gemäß § 17 Abs 4 WGG errechnet wurde“ (Ausgleich zwischen Erben und
   eingetretenem Mieter nach § 1042 ABGB; nicht modelliert).
@@ -66,8 +75,11 @@ Abgefragt: `ris.py judikatur "WGG §17"` (Justiz). Nur was im Wortlaut steht:
 
 **Annahmen:** (0) Die Zinsen vor Baubeginn (§ 17 Abs 6 Satz 2, „jährlich zu verzinsen“) sind einfache
 Zinsen auf den Beitrag für ganze Jahre, nicht Zinseszinsen; der Wortlaut sagt dazu nichts.
-(1) Die Abschreibung zählt vollendete Jahre; ob § 17 Abs 4 auch Teiljahre anteilig
-abschreibt („1 vH pro Jahr“), sagt der Wortlaut nicht, eine Entscheidung dazu wurde nicht gefunden.
+(1) Die Abschreibung zählt vollendete Jahre. Ob § 17 Abs 4 auch Teiljahre anteilig
+abschreibt („1 vH pro Jahr“), sagt der Wortlaut nicht. Zur geltenden Fassung wurde keine Entscheidung
+gefunden; der OGH hat in 5 Ob 323/00m zur alten Fassung (2 vH pro Jahr) in Monaten gezählt (Analogie, siehe
+„Rechtsprechung“). Die Alternative ist als `abschreibungNachMonaten` modelliert und liefert bei 17 Jahren und
+11 Monaten mehr Abschreibung (`monate_ge_jahre`); `abschreibung` bleibt die Lesart nach vollendeten Jahren.
 (2) Cent; Abschreibung abgerundet, die Rückzahlung also zugunsten der Bauvereinigung höchstens einen Cent
 zu niedrig. (3) Der Beitrag gilt als gleichbleibend (keine Aufwertung; die Wertsicherung nach § 17
 Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden Wortlauts).
@@ -93,6 +105,22 @@ def vor1955 (bewilligungsjahr : Nat) : Bool := bewilligungsjahr ≤ 1954
 /-- § 17 Abs 4: Abschreibung in Cent: 1 vH pro vollendetem Jahr ab Benützungsbewilligung (bei früherem
     Beziehen ab diesem Zeitpunkt), höchstens der ganze Beitrag. -/
 def abschreibung (beitragCent jahre : Nat) : Nat := beitragCent * (min 100 jahre) / 100
+
+/-- § 17 Abs 4, **andere Lesart** (anteilig nach vollendeten Monaten, wie der OGH in 5 Ob 323/00m zur alten
+    Fassung gezählt hat; Analogie): 1 vH pro Jahr, also 1/1200 des Beitrags je vollendetem Monat, höchstens der
+    ganze Beitrag. -/
+def abschreibungNachMonaten (beitragCent monate : Nat) : Nat := beitragCent * (min 1200 monate) / 1200
+
+/-- Anteilig nach Monaten wird nie weniger abgeschrieben als nach vollendeten Jahren (bei gleicher Dauer). -/
+theorem monate_ge_jahre (b j m : Nat) (h : 12 * j ≤ m) : abschreibung b j ≤ abschreibungNachMonaten b m := by
+  unfold abschreibung abschreibungNachMonaten
+  have h0 : min 100 j * 12 ≤ min 1200 m := by omega
+  have h1 : b * (min 100 j * 12) ≤ b * min 1200 m := Nat.mul_le_mul_left b h0
+  have h2 : b * (min 100 j * 12) / 1200 ≤ b * min 1200 m / 1200 := Nat.div_le_div_right h1
+  have h3 : b * (min 100 j * 12) / 1200 = b * min 100 j / 100 := by
+    have : b * (min 100 j * 12) = (b * min 100 j) * 12 := by rw [Nat.mul_assoc]
+    omega
+  omega
 
 /-- § 17 Abs 1 und 4: Rückzahlungsanspruch bei Auflösung in Cent: der Beitrag, vermindert um die
     Abschreibung. -/
@@ -190,6 +218,10 @@ theorem rueckzahlung_beispiele :
     abschreibung 1400000 17 = 238000 ∧ rueckzahlung 1400000 17 = 1162000 ∧
     rueckzahlung 1400000 30 = 980000 ∧ rueckzahlung 1400000 100 = 0 ∧ rueckzahlung 1400000 0 = 1400000 := by
   decide
+
+/-- 14 000 Euro, Benützungsbewilligung Jänner 2009, Auszug Dezember 2026 (17 Jahre 11 Monate, also 215
+    Monate): nach vollendeten Jahren 17 vH (2380 Euro), anteilig nach Monaten 2508,33 Euro (abgerundet). -/
+example : abschreibung 1400000 17 = 238000 ∧ abschreibungNachMonaten 1400000 215 = 250833 := by decide
 
 /-- Beide Ausgänge des Anspruchs: Bewilligung 2009 (Betrag), Bewilligung 1954 (Regel gilt nicht). -/
 example : anspruch 2009 1400000 17 = .betrag 1162000 ∧ anspruch 1954 1400000 70 = .geltenNicht ∧

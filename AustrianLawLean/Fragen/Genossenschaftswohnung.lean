@@ -44,16 +44,14 @@ theorem frage_nachmieter :
 /-! ## Entgelt -/
 
 open WGG.Entgelt in
-/-- **Frage:** Meine Genossenschaftswohnung hat 70 m² und wurde vor 17 Jahren erstmals bezogen. Die
-    Genossenschaft schreibt mir 90 Euro im Monat Erhaltungs- und Verbesserungsbeitrag vor. Ist das zu viel,
-    wenn man die Beträge des Gesetzestextes (0,50 und 2 Euro je m², ohne Wertsicherung) nimmt?
-    **Antwort:** Mit diesen Nominalbeträgen ja: Nach 17 vollendeten Jahren ergibt sich ein Höchstsatz von
-    1,22 Euro je m² und Monat (Lesart des „sechsten Jahres“, nach der anderen Lesart 1,28 Euro), bei 70 m²
-    also 85,40 Euro (§ 14d Abs 2 WGG). Das Gesetz wertsichert die Beträge aber seit 1. April 2018 mit dem
-    Verbraucherpreisindex; mit den heute geltenden Beträgen liegt die Grenze höher, und die Antwort für
-    heute ist offen. -/
+/-- **Frage:** Meine Genossenschaftswohnung hat 70 m² und wurde vor 17 Jahren (17 vollendete Jahre)
+    erstmals bezogen. Die Genossenschaft schreibt mir 110 Euro im Monat Erhaltungs- und
+    Verbesserungsbeitrag vor. Ist das zu viel, wenn man die Beträge nimmt, die der Revisionsverband für
+    1. April 2026 bis 31. März 2027 veröffentlicht hat? **Antwort:** Ja: Im 18. Jahr nach Erstbezug sind
+    nach dieser Veröffentlichung (keine Rechtsnorm) höchstens 1,55 Euro je m² und Monat zulässig, bei 70 m²
+    also 108,50 Euro (§ 14d Abs 2 WGG); 108,50 Euro wären noch in Ordnung. -/
 theorem frage_evb_70m2 :
-    evbZulaessig {} 17 70 9000 = false ∧ evbZulaessig {} 17 70 8540 = true := by
+    decide (11000 ≤ evbSatzVerband2026 17 * 70) = false ∧ decide (10850 ≤ evbSatzVerband2026 17 * 70) = true := by
   decide
 
 open WGG.Entgelt in

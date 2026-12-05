@@ -60,11 +60,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Die Beträge 0,50 Euro, 2 Euro (§ 14d Abs 2) und 1,75 Euro (§ 14 Abs 7a) stehen so im Gesetzestext. Das
 Gesetz wertsichert sie seit 1. April 2018 jedes zweite Jahr (am 1. April 2024 und 2026 mit Deckel von fünf
 Prozent), erstmals am 1. April 2027 und dann jährlich nach dem Verbraucherpreisindex 2010 (§ 14d Abs 2
-Satz 4 bis 8, § 14 Abs 7a Satz 2 bis 8) und sieht für die Veröffentlichung der wertgesicherten Beträge
-eine Verordnung vor (§ 14d Abs 3). Die heute geltenden Beträge liegen daher über den Nominalbeträgen.
-Im RIS ist kein Betrag für die Valorisierung gefunden worden; **das Modell rechnet nichts hoch.** Die Grenzen sind Parameter (`EvbGrenzen`,
-`deckelAuslaufCent`) mit dem Gesetzestext als Vorgabewert; wer den Stand der Valorisierung kennt, setzt
-ihn ein.
+Satz 4 bis 8, § 14 Abs 7a Satz 2 bis 8). Die Werte veröffentlicht der Revisionsverband: § 19a der
+Entgeltrichtlinienverordnung 1994 (BGBl. Nr. 924/1994, `NOR40194232`; § 14d Abs 3 WGG ermächtigt den Bundesminister zu
+Richtlinien für diese Veröffentlichung) bestimmt: „Nach Befassung des Bundesministeriums für Wissenschaft, Forschung und Wirtschaft hat der
+Revisionsverband die sich aufgrund folgender Rechtsgrundlagen ändernden Sätze und Beträge
+(wohnwirtschaftlichen Werte) zu veröffentlichen: 1. §§ 13 Abs. 6 und 39 Abs. 18 WGG („Entgelte bei
+Wiedervermietung“) sowie § 14 Abs. 7a WGG („Grundentgelt“), […] 3. § 14d Abs. 2 WGG (Erhaltungs- und
+Verbesserungsbeitrag), 4. § 15c WGG (Einmalbetrag) […]“. Eine Kundmachung im Bundesgesetzblatt gibt es
+dafür nicht. Die Veröffentlichung „Wohnwirtschaftliche Werte des Revisionsverbandes laut § 19a
+Entgeltrichtlinienverordnung, Stand: 1.4.2026“ des Österreichischen Verbands gemeinnütziger Bauvereinigungen
+(Revisionsverband, https://www.gbv.at/Extras/Wohnwirtschaftliche_Werte, abgerufen am 5. Dezember 2026, ein
+Dokument mit den Beträgen und ein zweites mit ausführlichen Tabellen) nennt für 1. April 2026 bis
+31. März 2027: Erhaltungs- und Verbesserungsbeitrag im 1. bis 5. Jahr 0,61 Euro, im 6. Jahr 0,68 Euro, ab dem
+30. Jahr 2,41 Euro je m² und Monat; Grundentgelt nach § 14 Abs 7a 2,12 Euro je m² und Monat (zuzüglich
+Erhaltungs- und Verbesserungsbeitrag und Eigenmittelverzinsung für Grundkosten); Finanzierungsbeitrag
+nach § 15c 95,17 Euro je m². Das Modell hat dafür `EvbGrenzen.stand2026`, `evbTabelle2026`,
+`deckelAuslaufCent2026` und `WGG.Eigentum.schwelleEinmalbetragCent2026`. **Diese Veröffentlichung ist
+keine Rechtsnorm und bindet kein Gericht**; sie ist der in der Verordnung vorgesehene Weg, und ihre
+Beträge stimmen mit der Rechnung 2,33 Euro mal 1,036 gleich 2,41 Euro überein (1,036 nach der Angabe des
+Verbands, nicht selbst nachgeprüft). Die
+Vorgabewerte (`{}`, 175, 5000) bleiben die Nominalbeträge des Gesetzestextes. Die Beträge ändern sich am
+1. April 2027 wieder.
+
+## Materialien
+
+* **ErläutRV 895 BlgNR XXV. GP** (WGG-Novelle 2015, https://www.parlament.gv.at/dokument/XXV/I/895/fname_488313.pdf),
+  zu den ZZ 17 und 25 (§ 14d Abs 2 bis 5): „Für fünf Jahre ab Erstbezug wird ein Betrag von 0,5 €/m² (derzeit
+  0,43 €/m²) festgelegt, welcher mit jedem Jahr um 0,06 €/m² steigt, sodass etwa im elften Jahr ab Erstbezug
+  ein EVB von maximal 0,86 €/m² (derzeit 1,14 €/m²) erreicht wird.“ 0,50 plus sechsmal 0,06 sind 0,86: Im
+  elften Jahr gelten sechs Zuschläge, im sechsten Jahr der erste (`evb_elftes_jahr`).
 
 ## Rechtsprechung
 
@@ -86,10 +110,16 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
   ebenso unzulässig wie zu hoch. Das Modell hat dafür drei Ausgänge, `zuNiedrig` zählt nicht als
   „erlaubt“.
 * **Der Erhaltungs- und Verbesserungsbeitrag steigt mit dem Alter, aber nie über den Höchstbetrag
-  (`evbSatz_mono`, `evbSatz_le_hoechst`):** Mit den Beträgen des Gesetzestextes (0,50 und 2 Euro) ist
-  die Grenze nach 30 vollendeten Jahren, also im 31. Jahr nach Erstbezug, erreicht
-  (`evb_gesetzestext_beispiele`, Lesart des „sechsten Jahres“ siehe „Nicht modelliert“; nach der anderen
-  Lesart schon nach 29 vollendeten Jahren). Die Zwischenstufen hängen an dieser Lesart.
+  (`evbSatz_mono`, `evbSatz_le_hoechst`):** Der Ausgangsbetrag gilt im 1. bis 5. Jahr nach Erstbezug (bis
+  zu vier vollendeten Jahren), der erste Zuschlag von 12 vH schon im 6. Jahr, also nach fünf vollendeten
+  Jahren. Mit den Beträgen des Gesetzestextes (0,50 und 2 Euro) ist die Grenze nach 29 vollendeten Jahren,
+  also im 30. Jahr, erreicht (`evb_gesetzestext_beispiele`). Das stützen der Wortlaut („fünf Jahre oder
+  weniger zurückliegt“), die ErläutRV 895 BlgNR XXV. GP (im elften Jahr 0,86 Euro, `evb_elftes_jahr`) und
+  die Tabelle des Revisionsverbands.
+* **Beträge für 1. April 2026 bis 31. März 2027 (`evb_tabelle_nah_an_formel`):** 0,61 Euro Ausgangsbetrag
+  und 2,41 Euro Höchstbetrag (`evbTabelle2026`). Die Rechnung des Modells aus dem gerundeten
+  Ausgangsbetrag weicht von der Tabelle des Verbands um höchstens zwei Cent ab; für „heute“ gilt die
+  Tabelle (`evbSatzVerband2026`).
 * **Eigenmittelzins zwischen 3,5 und 5 vH (`eigenzins_zwischen`, `eigenzins_mono`):** Der Hundertsatz
   steigt nur, wenn die um einen Prozentpunkt verminderte Sekundärmarktrendite über 3,5 vH liegt, und nie
   über 5 vH.
@@ -101,7 +131,7 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
   unwirksam (`unwirksam_iff`).
 
 **Annahmen:** (1) Geld in Cent, Flächen in ganzen Quadratmetern (Bruchteile nicht modelliert).
-(2) „Jahre seit Erstbezug“ sind vollendete Jahre (Lesart, siehe „Nicht modelliert“). (3) Ganzzahlige Division rundet ab; die Höchstbeträge
+(2) „Jahre seit Erstbezug“ sind vollendete Jahre; das „n-te Jahr“ des Gesetzes ist das Jahr nach `n - 1` vollendeten Jahren (§ 14d Abs 2, ErläutRV 895 BlgNR XXV. GP). Der Stichtag „genau fünf Jahre“ ohne einen weiteren Tag ist nicht eigens modelliert. (3) Ganzzahlige Division rundet ab; die Höchstbeträge
 sind damit höchstens einen Cent zu niedrig.
 
 ## Nicht modelliert
@@ -110,13 +140,7 @@ sind damit höchstens einen Cent zu niedrig.
   Verteilung nach § 16, Entgeltrichtlinienverordnung nach § 13 Abs 3, Fixpreis, Zeiträume nach Abs 2a):
   `erforderlich` ist Parameter. Ebenso die Angemessenheit der Fremdmittelzinsen (Z 2) und die Ermittlung
   des Verwaltungskostenbetrags (Z 6, § 23).
-* Die Lesart „ab dem sechsten Jahr“ in § 14d Abs 2 Satz 2: Das Modell nimmt an, dass der erste Zuschlag
-  von 12 vH vom Ausgangsbetrag mit 6 vollendeten Jahren (also im siebten Jahr nach Erstbezug) gilt, und
-  bei 5 vollendeten Jahren noch der Ausgangsbetrag. Nach der anderen Lesart („fünf Jahre oder weniger“ =
-  höchstens 5 Jahre und 0 Tage, ab dem sechsten laufenden Jahr der erste Zuschlag) gilt schon bei 5
-  vollendeten Jahren plus einem Tag der erste Zuschlag: bei 17 vollendeten Jahren 1,28 statt 1,22 Euro je
-  m². Rechtsprechung dazu wurde nicht gefunden (Abfrage `WGG §14d`, 13 Treffer, keiner zu Abs 2).
-* Die Valorisierung der Beträge, die Erhöhung des Erhaltungs- und Verbesserungsbeitrags durch
+* Die Berechnung der Valorisierung selbst (nur die veröffentlichten Beträge für 2026 sind eingetragen), die Erhöhung des Erhaltungs- und Verbesserungsbeitrags durch
   Gerichts- oder Gemeindeentscheid (§ 14 Abs 2 bis 5) und die Vereinbarung nach Abs 2b, der Abzug von
   Mieterbeiträgen (§ 14 Abs 1 Satz 3), die Verwendungsregeln für Mehrerträge (§ 14 Abs 7 und 9), das
   Entgelt nach § 13 Abs 4 bis 6 für Wohnungen mit begünstigter Rückzahlung oder Kategorie A/B, die Frist
@@ -238,19 +262,36 @@ structure EvbGrenzen where
   deriving DecidableEq, Repr
 
 /-- § 14d Abs 2: Höchstsatz des Erhaltungs- und Verbesserungsbeitrags in Cent je Quadratmeter und
-    Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Bis fünf vollendete Jahre der Ausgangsbetrag;
-    mit jedem weiteren vollendeten Jahr 12 vH des Ausgangsbetrags mehr (Lesart, siehe „Nicht
-    modelliert“), höchstens der Höchstbetrag. -/
+    Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Satz 1: Im 1. bis 5. Jahr (bis zu vier
+    vollendeten Jahren) der Ausgangsbetrag. Satz 2: „Ab dem sechsten Jahr und für jedes weitere Jahr“ 12 vH
+    des Ausgangsbetrags mehr; das 6. Jahr beginnt nach fünf vollendeten Jahren, im `n`-ten Jahr gelten
+    `n - 5` Zuschläge, also `jahre - 4`. Satz 3: höchstens der Höchstbetrag. -/
 def evbSatz (g : EvbGrenzen) (jahre : Nat) : Nat :=
-  min g.hoechstCent (g.ausgangCent * (100 + 12 * (jahre - 5)) / 100)
+  min g.hoechstCent (g.ausgangCent * (100 + 12 * (jahre - 4)) / 100)
 
-/-- Bis fünf Jahre nach Erstbezug gilt der Ausgangsbetrag (Satz 1), soweit er den Höchstbetrag nicht
-    übersteigt. -/
-theorem evbSatz_bis_fuenf (g : EvbGrenzen) {j : Nat} (h : j ≤ 5) :
+/-- Im 1. bis 5. Jahr nach Erstbezug (bis zu vier vollendeten Jahren) gilt der Ausgangsbetrag (Satz 1),
+    soweit er den Höchstbetrag nicht übersteigt. -/
+theorem evbSatz_erste_fuenf_jahre (g : EvbGrenzen) {j : Nat} (h : j ≤ 4) :
     evbSatz g j = min g.hoechstCent g.ausgangCent := by
   unfold evbSatz
-  have : j - 5 = 0 := by omega
+  have : j - 4 = 0 := by omega
   simp [this]
+
+/-- Die Beträge des § 14d Abs 2 und der Verordnung nach § 19a ERVO ab 1. April 2026 (bis 31. März 2027) in
+    Cent je Quadratmeter und Monat: Ausgangsbetrag 0,61 Euro, Höchstbetrag 2,41 Euro (Veröffentlichung des
+    Revisionsverbands, siehe Dateikopf; keine Rechtsnorm). -/
+def EvbGrenzen.stand2026 : EvbGrenzen := { ausgangCent := 61, hoechstCent := 241 }
+
+/-- Die Tabelle des Revisionsverbands „Erhaltungs- und Verbesserungsbeitrag nach WGG § 14d“, Stand
+    1. April 2026, Spalte „EVB von 1.4.2026 bis 31.3.2027“: Cent je Quadratmeter und Monat für das 1. bis
+    30. Jahr nach Erstbezug (ab dem 30. Jahr 2,41 Euro). -/
+def evbTabelle2026 : List Nat :=
+  [61, 61, 61, 61, 61, 68, 75, 83, 90, 97, 104, 111, 119, 126, 133, 140, 148, 155, 162, 169, 176, 184,
+   191, 198, 205, 212, 220, 227, 234, 241]
+
+/-- Höchstsatz nach der Tabelle des Verbands für 1. April 2026 bis 31. März 2027; `jahre` = vollendete
+    Jahre seit Erstbezug (das `jahre + 1`-te Jahr der Tabelle, ab dem 30. Jahr 241). -/
+def evbSatzVerband2026 (jahre : Nat) : Nat := evbTabelle2026.getD (min jahre 29) 241
 
 theorem evbSatz_le_hoechst (g : EvbGrenzen) (j : Nat) : evbSatz g j ≤ g.hoechstCent := by
   unfold evbSatz; omega
@@ -258,7 +299,7 @@ theorem evbSatz_le_hoechst (g : EvbGrenzen) (j : Nat) : evbSatz g j ≤ g.hoechs
 /-- Mit dem Alter nimmt der Höchstsatz nie ab. -/
 theorem evbSatz_mono (g : EvbGrenzen) {j k : Nat} (h : j ≤ k) : evbSatz g j ≤ evbSatz g k := by
   unfold evbSatz
-  have : g.ausgangCent * (100 + 12 * (j - 5)) / 100 ≤ g.ausgangCent * (100 + 12 * (k - 5)) / 100 :=
+  have : g.ausgangCent * (100 + 12 * (j - 4)) / 100 ≤ g.ausgangCent * (100 + 12 * (k - 4)) / 100 :=
     Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
   omega
 
@@ -281,6 +322,11 @@ def evbRueckerstattungFaellig (einhebungsjahr heute : Nat) (verwendet : Bool) : 
 /-- § 14 Abs 7a: Der Deckel in Cent je Quadratmeter und Monat. Vorgabewert: 1,75 Euro, **ohne**
     Valorisierung (siehe Dateikopf). -/
 def deckelAuslaufCent : Nat := 175
+
+/-- § 14 Abs 7a: Der Deckel ab 1. April 2026 (bis 31. März 2027): 2,12 Euro je Quadratmeter und Monat
+    (Veröffentlichung des Revisionsverbands nach § 19a ERVO, siehe Dateikopf; Grundentgelt „zuzüglich EVB
+    und Eigenmittelverzinsung Grundkosten“; keine Rechtsnorm). -/
+def deckelAuslaufCent2026 : Nat := 212
 
 /-- § 14 Abs 7a: Nach vollständiger Tilgung darf die Summe der Z 1 bis 3 den Deckel je Quadratmeter und
     Monat nicht übersteigen. Die Verzinsung von Eigenmitteln für Grundstückskosten ist nicht
@@ -342,18 +388,35 @@ theorem befristet_frist_nie_kuerzer (m : Nat) :
 example : pruefeKostendeckung 61000 60000 = .zuHoch ∧ pruefeKostendeckung 59000 60000 = .zuNiedrig ∧
     pruefeKostendeckung 60000 60000 = .angemessen := by decide
 
-/-- Mit den Beträgen des Gesetzestextes (`jahre` = vollendete Jahre): bis 5 Jahre 0,50 Euro, bei 6
-    Jahren 0,56, bei 20 Jahren 1,40, bei 30 Jahren 2,00 (Höchstbetrag genau erreicht), danach bleibt es
-    bei 2,00. -/
+/-- Mit den Beträgen des Gesetzestextes (`jahre` = vollendete Jahre): bis vier vollendete Jahre (1. bis
+    5. Jahr) 0,50 Euro, bei 5 vollendeten Jahren (6. Jahr) 0,56, bei 20 vollendeten Jahren 1,46, bei 29
+    (30. Jahr) 2,00 (Höchstbetrag genau erreicht), danach bleibt es bei 2,00. -/
 theorem evb_gesetzestext_beispiele :
-    evbSatz {} 0 = 50 ∧ evbSatz {} 5 = 50 ∧ evbSatz {} 6 = 56 ∧ evbSatz {} 20 = 140 ∧
-    evbSatz {} 30 = 200 ∧ evbSatz {} 31 = 200 ∧ evbSatz {} 60 = 200 := by decide
+    evbSatz {} 0 = 50 ∧ evbSatz {} 4 = 50 ∧ evbSatz {} 5 = 56 ∧ evbSatz {} 20 = 146 ∧
+    evbSatz {} 29 = 200 ∧ evbSatz {} 30 = 200 ∧ evbSatz {} 60 = 200 := by decide
 
-/-- 70 m², 17 vollendete Jahre nach Erstbezug: höchstens 122 Cent je m², also 85,40 Euro im Monat; 90 Euro
-    sind mit den Nominalbeträgen zu viel (nach der anderen Lesart wären es 128 Cent, 89,60 Euro, auch dann
-    liegen 90 Euro darüber). -/
-example : evbMonat {} 17 70 = 8540 ∧ evbZulaessig {} 17 70 8540 = true ∧
+/-- ErläutRV 895 BlgNR XXV. GP: „im elften Jahr ab Erstbezug ein EVB von maximal 0,86 €/m²“, das sind nach
+    zehn vollendeten Jahren 86 Cent. Das Haus, das vor 5 Jahren und 3 Monaten (5 vollendete Jahre) erstmals
+    bezogen wurde, steht im 6. Jahr: 56 Cent statt des Ausgangsbetrags von 50 Cent. -/
+theorem evb_elftes_jahr : evbSatz {} 10 = 86 ∧ evbSatz {} 5 = 56 := by decide
+
+/-- 70 m², 17 vollendete Jahre (18. Jahr) nach Erstbezug: höchstens 128 Cent je m², also 89,60 Euro im
+    Monat; 90 Euro sind mit den Nominalbeträgen zu viel. -/
+example : evbMonat {} 17 70 = 8960 ∧ evbZulaessig {} 17 70 8960 = true ∧
     evbZulaessig {} 17 70 9000 = false := by decide
+
+/-- Die Beträge ab 1. April 2026: Ausgangsbetrag 61 Cent im 1. bis 5. Jahr, 68 Cent im 6. Jahr, ab dem
+    30. Jahr 241 Cent; im 18. Jahr (17 vollendete Jahre) 155 Cent laut Tabelle des Verbands. -/
+example : evbSatzVerband2026 0 = 61 ∧ evbSatzVerband2026 4 = 61 ∧ evbSatzVerband2026 5 = 68 ∧
+    evbSatzVerband2026 17 = 155 ∧ evbSatzVerband2026 29 = 241 ∧ evbSatzVerband2026 50 = 241 := by decide
+
+/-- Die Rechnung des Modells aus dem gerundeten Ausgangsbetrag (61 und 241 Cent) weicht von der Tabelle des
+    Verbands für die ersten 40 Jahre um höchstens zwei Cent ab; der Verband rechnet mit dem ungerundeten
+    Ausgangsbetrag. -/
+theorem evb_tabelle_nah_an_formel :
+    (List.range 40).all (fun j =>
+      decide (evbSatzVerband2026 j ≤ evbSatz EvbGrenzen.stand2026 j + 2 ∧
+        evbSatz EvbGrenzen.stand2026 j ≤ evbSatzVerband2026 j + 2)) = true := by decide
 
 /-- Eigenmittelzins: bei Rendite 2,0 vH und 4,5 vH bleibt es bei 3,5 vH, bei 5,2 vH sind es 4,2, bei 8,0 vH
     wären es 7,0, gedeckelt auf 5. -/
@@ -371,6 +434,11 @@ example :
     auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 12000 } = some true ∧
     auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 13000 } = some false ∧
     auslaufDeckelEingehalten deckelAuslaufCent false 70 { abnuetzung := 13000 } = none := by decide
+
+/-- Deckel ab 1. April 2026 (212 Cent je m²): bei 70 m² sind 148,40 Euro erlaubt, 140 Euro bleiben darunter,
+    150 Euro darüber. -/
+example : auslaufDeckelEingehalten deckelAuslaufCent2026 true 70 { abnuetzung := 14000 } = some true ∧
+    auslaufDeckelEingehalten deckelAuslaufCent2026 true 70 { abnuetzung := 15000 } = some false := by decide
 
 /-- Befristung: 25 vH weniger; nach Umwandlung mit ziffernmäßigem Ausweis wieder der volle Betrag. -/
 example : hoechstNachBefristung 40000 true false false = 30000 ∧

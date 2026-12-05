@@ -101,8 +101,10 @@ Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
 Jahr). (2) Zeiten seit Erstbezug sind ganze Monate; „vor mehr als fünf Jahren“ heißt mehr als 60 Monate,
 „längstens bis zum Ablauf des 30. Jahres“ heißt höchstens 360 Monate. (3) Der Betrag von 50 Euro ist
 Parameter (`schwelleEinmalbetragCent`, Vorgabe 50 Euro nach dem Gesetzestext **ohne** die jährliche
-Valorisierung nach dem VPI 1996, die das Gesetz anordnet; im RIS wurde kein valorisierter Betrag
-gefunden, die Schwelle liegt heute höher; die Beispiele verwenden deshalb 200 Euro je m²). (4) Die Förderungsvoraussetzungen
+Valorisierung nach dem VPI 1996, die das Gesetz anordnet). Für 1. April 2026 bis 31. März 2027 nennt der
+Revisionsverband in seiner Veröffentlichung nach § 19a ERVO 95,17 Euro je m²
+(`schwelleEinmalbetragCent2026`, Quelle und Einschränkung siehe `WGG.Entgelt`); die Beispiele verwenden
+200 Euro je m², das liegt über beiden Werten. (4) Die Förderungsvoraussetzungen
 der lit a gelten nach dem Wortlaut („wenn …“) für Wohnungen und Geschäftsräume; die Grenze von 40 m² nur für
 Wohnungen. Das ist eine Lesart; eine Entscheidung dazu wurde nicht gefunden.
 
@@ -150,6 +152,11 @@ structure Objekt where
 /-- § 15c lit a Satz 3: Schwelle des Einmalbetrags in Cent je Quadratmeter. Vorgabewert 50 Euro (ohne
     Valorisierung). -/
 def schwelleEinmalbetragCent : Nat := 5000
+
+/-- § 15c lit a Satz 3: die Schwelle ab 1. April 2026 (bis 31. März 2027): 95,17 Euro je Quadratmeter
+    („Finanzierungsbeitrag § 15c WGG“ in der Veröffentlichung des Revisionsverbands nach § 19a ERVO, siehe
+    `WGG.Entgelt`; keine Rechtsnorm). -/
+def schwelleEinmalbetragCent2026 : Nat := 9517
 
 /-- § 15b Abs 1: die Voraussetzungen der Übertragung. -/
 structure Uebertragung where
@@ -344,6 +351,13 @@ example : litA schwelleEinmalbetragCent { beispielObjekt with nutzflaecheM2 := 4
     litA schwelleEinmalbetragCent { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten } 204 = true ∧
     litA schwelleEinmalbetragCent beispielObjekt 360 = true ∧ litA schwelleEinmalbetragCent beispielObjekt 361 = false := by
   decide
+
+/-- Mit der Schwelle ab 1. April 2026 (95,17 Euro): 95,17 Euro genau reichen nicht (nicht mehr als), 95,18 Euro
+    schon; 60 Euro, die über der alten Nominalschwelle von 50 Euro liegen, reichen nicht mehr. -/
+example : litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9517 } 204 = false ∧
+    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 9518 } 204 = true ∧
+    litA schwelleEinmalbetragCent2026 { beispielObjekt with einmalbetragCentJeM2 := 6000 } 204 = false ∧
+    litA schwelleEinmalbetragCent { beispielObjekt with einmalbetragCentJeM2 := 6000 } 204 = true := by decide
 
 /-- Abs 2 und 3: Übertragung innerhalb von fünf Jahren geht nur an eine gemeinnützige Bauvereinigung;
     bloß Bauberechtigte nur bei lit b oder an eine Bauvereinigung. -/

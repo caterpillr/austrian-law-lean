@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026 (CC BY 4.0). Oö. Jagdgesetz 2024 (Kurztitel; das RIS-Feld `Abkuerzung`
 ist leer), Gesetzesnummer 20001285: § 30 (`LOO40024754`), § 31 (`LOO40024755`), § 32 (`LOO40024756`), § 33
-(`LOO40024757`), § 35 (`LOO40024759`).
+(`LOO40024757`), § 35 (`LOO40024759`), § 83 (`LOO40024807`).
 
 Zitate:
 * **§ 30 Abs 1 Satz 1:** „Niemand darf, ohne im Besitz einer gültigen Jagdkarte bzw. Jagdgastkarte zu sein, die Jagd
@@ -90,6 +90,19 @@ Rechtsprechung zum Oö. Jagdgesetz 2024 und wird hier nicht übertragen.
   genannten Stellen Auskunft erteilt werden; die Landesjägermeisterin bzw. der Landesjägermeister gehört dort nicht zu den
   genannten Stellen (im Modell `Empfaenger.sonstige`, `beschraenktErlaubt = false`). Ob und wie der Strafregisterauszug im Verfahren
   nach § 32 Abs 3 zustande kommt, ist nicht geprüft; das Modell kennt dazu nur den Parameter `strafregisterLeer`.
+  Was das Strafregister im Sinn dieses Gesetzes zeigt, bestimmt § 83 Abs 1 Z 6: „Strafregister: Daten über nicht
+  getilgte strafgerichtliche Verurteilungen, die keiner Auskunftsbeschränkung unterliegen, nach § 9 Abs. 1
+  Strafregistergesetz 1968“. Die Materialien klären das Verhältnis nicht: Zu § 32 heißt es „Abs. 3 bleibt inhaltlich
+  weitgehend unverändert“ (der Vorgänger § 37 Abs 3 Oö. Jagdgesetz 1964 hatte dieselbe Strafregisterregel, damals mit
+  vorgelegter Bescheinigung), und zu § 33 Abs 5 verlangen sie „eine Einzelfallprüfung dahingehend […], ob die betreffende
+  Person trotz der rechtskräftigen Bestrafung als verlässlich im Zusammenhang mit der Jagdausübung anzusehen ist“
+  (Oö. Landtag, Beilage 732/2024, Bericht des Ausschusses für Standortentwicklung, Seite 45 und 47; gleichlautend
+  Beilage 674/2023, Vorlage der Landesregierung, Seite 39 und 41, dort mit anderer Paragraphenzählung). Eine
+  Rechtsprechung zum Zusammenspiel gibt es nicht (zum Vorgänger: nur Ro 2016/03/0003 zu § 39 Abs 3 Oö. Jagdgesetz 1964, ohne
+  Aussage zum Strafregister). Offen bleibt, ob die Landesjägermeisterin bzw. der Landesjägermeister bei nicht leerem
+  Strafregister nur nicht ausstellen darf und die Bezirksverwaltungsbehörde dann nach § 32 Abs 4 (keine Ausstellung binnen vier
+  Wochen) über die Verlässlichkeit nach § 33 Abs 5 entscheidet. Das ist eine **Lesart**, die das Modell nicht abbildet:
+  `ausstellbar` meint die Ausstellung durch die Landesjägermeisterin bzw. den Landesjägermeister.
 * **Jagdgastkarte vier Wochen (`gastkarte_28_tage`):** Die Gastkarte gilt vier Wochen, also 28 Tage (§ 31 Abs 3). Das ist mehr als die
   längste niederösterreichische Karte (14 Tage; siehe `Jagd.laengsteGastkarteTage`) und länger als die Gastfischerkarte desselben
   Landes (drei Wochen).
@@ -180,7 +193,8 @@ def voraussetzungen (b : Bewerber) (stichtag : Datum) : Bool :=
 def ausstellungZulaessig (b : Bewerber) (stichtag : Datum) : Bool :=
   b.strafregisterLeer && (gruende b stichtag).isEmpty && b.beitraegeNachgewiesen
 
-/-- Die Jagdkarte wird ausgestellt, wenn § 32 Abs 3 und § 33 Abs 1 erfüllt sind. -/
+/-- Die Jagdkarte wird (von der Landesjägermeisterin bzw. dem Landesjägermeister) ausgestellt, wenn § 32 Abs 3 und § 33 Abs 1
+    erfüllt sind. Der Übergang der Zuständigkeit auf die Bezirksverwaltungsbehörde (§ 32 Abs 4) ist nicht modelliert. -/
 def ausstellbar (b : Bewerber) (stichtag : Datum) : Bool :=
   ausstellungZulaessig b stichtag && voraussetzungen b stichtag
 

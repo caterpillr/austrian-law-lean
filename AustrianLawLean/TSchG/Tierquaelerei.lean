@@ -48,9 +48,38 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
 * **VwGH Ra 2026/02/0083 (ECLI:AT:VWGH:2026:RA2026020083.L01):** Ob der Tatbestand einer Tierquälerei
   erfüllt ist, „ist im jeweiligen Einzelfall“ zu beurteilen. Deshalb sind Erfolg und Rechtfertigung
   Parameter des Modells.
-* **Anwendung (keine Rechtsprechung):** Dass die Regelbeispiele Z 3 lit a (Stachelhalsband) und Z 14
-  (Aussetzen) keinen Erfolg verlangen, liest das Modell aus dem Wortlaut („verstößt insbesondere“); zu
-  diesen beiden Ziffern wurde kein Rechtssatz abgefragt.
+* **VwGH 2009/02/0344 (28.7.2010, ECLI:AT:VWGH:2010:2009020344.X01):** Die Tathandlungen des Abs 2
+  „stellen demnach keine selbstständigen, unter Strafe stehenden Tatbestände dar“; das Verbot stehe in
+  Abs 1 und werde durch Abs 2 „lediglich näher dargelegt“. Der VwGH zitiert dazu ErläutRV 446 BlgNR
+  22. GP: „Bei den in Abs. 2 genannten Beispielen handelt es sich um ungerechtfertigte Zufügung von
+  Schmerzen, Leiden, Schäden oder schwerer Angst im Sinne des Abs. 1. Das Fehlen einer Rechtfertigung
+  wird bei diesen konkreten Tatbeständen gesetzlich vermutet.“ (Text der Materialien zu § 5 Abs 2,
+  Seite 9 von 32 des Parlaments-PDFs, selbst nachgelesen.) Entschieden wurde dort ein Fall der Z 10
+  und 13, nicht der Z 3 oder 14.
+* **VwGH 2011/02/0284 (27.4.2012, ECLI:AT:VWGH:2012:2011020284.X01):** „Bei der Tierquälerei gemäß
+  § 5 iVm § 38 TierschutzG 2005 handelt es sich um ein Erfolgsdelikt.“ Allgemein gesagt, ohne
+  Aussage zu einzelnen Ziffern des Abs 2.
+* **Landesverwaltungsgerichte (ordentliche Revision möglich, keine Bindung):** LVwG Steiermark
+  30.6-1486/2019 (20.9.2019, Z 3 lit a, elektrisierendes Dressurgerät): „Bei (§ 5 Abs 2) Z 2-7, 12,
+  14, 15, 16 und 17 handelt es sich um Ungehorsamsdelikte (schlichte Tätigkeitsdelikte), dh. dass
+  bereits die Verwirklichung des tatbestandsmäßigen Verhaltens strafbar ist, ohne dass ein bestimmter
+  Erfolg eintreten muss.“ Dasselbe Erkenntnis stellte im Fall aber fest, dass dem Hund Leiden und
+  Schmerzen zugefügt wurden, und strafte nach § 38 Abs 1 Z 1. LVwG Tirol LVwG-2019/34/2588-6
+  (20.1.2020, Z 3 lit c, Würgehalsband ohne Stoppmechanismus): Strafe nach „§ 38 Abs 3 erster
+  Strafsatz“ (Höchststrafe 3 750 Euro) für die bloße Verwendung. LVwG Vorarlberg LVwG-1-522/13
+  (16.4.2014, Z 3 lit a, § 5 Abs 4): Besitz und Inverkehrbringen von Stachelhalsbändern sind verboten,
+  Strafe nach § 38 Abs 3.
+* **Abweichung und Modellfolge:** Die Materialien und VwGH 2011/02/0284 sehen im Verbot der
+  Tierquälerei einen Erfolg („Zufügung“); die LVwG Steiermark und Tirol strafen Z 3 ohne Erfolg
+  (Steiermark: Ungehorsamsdelikt, aber nach Abs 1; Tirol: nach Abs 3). Das Modell folgt dem Wortlaut
+  (Z 3 lit a und Z 14 nennen keinen Erfolg, § 38 Abs 3 erfasst Verstöße gegen § 5 „außer in den
+  Fällen der Abs. 1 und 2“) und damit dem LVwG Tirol. Das ist eine **Lesart**; ein VwGH-Rechtssatz
+  zu Z 3 lit a oder Z 14 fehlt (`ris.py judikatur "TierschutzG §5 Abs2 Z3"` und `… Z14`: beim VwGH
+  und bei der ordentlichen Gerichtsbarkeit 0 Treffer). Zu Z 14 sagt LVwG Niederösterreich
+  LVwG-AV-1055/001-2019 (5.11.2019, Rechtssatz): Aussetzen sei „die von der Intention, sich des Tieres
+  zu entledigen, getragene Lösung der Gewahrsame am Tier“; es bedürfe „keiner durch die Aussetzung
+  bewirkten konkreten Gefahr für das Tier“. Die Materialien zu Z 14 verlangen eine „hilflose Lage“
+  (Seite 11 von 32), das Modell bildet sie nicht ab.
 
 ## Befunde
 

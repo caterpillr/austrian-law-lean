@@ -20,7 +20,7 @@ zurück, und wann? Oder sie kaufen die Wohnung: Haben sie darauf einen Anspruch,
 können sie den Antrag stellen, und was passiert mit den nicht verbrauchten Erhaltungs- und
 Verbesserungsbeiträgen (3000 Euro)? Außerdem wundern sie sich über die Vorschreibung: 90 Euro im Monat
 Erhaltungs- und Verbesserungsbeitrag, und die Summe aus Absetzung für Abnützung, Fremd- und
-Eigenmittelzinsen beträgt 130 Euro im Monat, obwohl das Darlehen laut Genossenschaft getilgt ist. Eine
+Eigenmittelzinsen beträgt 150 Euro im Monat, obwohl das Darlehen laut Genossenschaft getilgt ist. Eine
 Nachbarin, Frau Gruber, hat eine 38-m²-Wohnung im selben Haus, ebenfalls mit Einmalbetrag; ihr Vertrag ist
 auf zwei Jahre befristet, ohne dass einer der besonderen Gründe vorliegt.
 
@@ -35,22 +35,23 @@ Ein Alltagsfall berührt vier Module des WGG und das MRG:
   die Rückzahlung etwas niedriger. Die Genossenschaft kann dem Nachmieter höchstens diesen Betrag
   abverlangen.
 * **Kauf:** Mit geförderter Wohnung über 40 m², aufrechter Förderung und einem Einmalbetrag von
-  200 Euro je m² (über 50 Euro) nach 2000 besteht ein Anspruch nach § 15c lit a WGG (Erstbezug vor
+  200 Euro je m² (über 50 Euro, ab 1. April 2026 über 95,17 Euro; keine Rechtsnorm, siehe `WGG.Entgelt`) nach 2000 besteht ein Anspruch nach § 15c lit a WGG (Erstbezug vor
   höchstens 30 Jahren). Der erste Antrag fällt in das Fenster vom 16. bis 20. Vertragsjahr; einen zweiten
   im selben Fenster gibt es nicht, der letzte Antrag ist bis zum Ablauf des 20. Vertragsjahres möglich
   (`berger_kauf`). Wer die 30 Jahre seit Erstbezug versäumt, hat den Anspruch nach lit a verloren; es
   bleibt nur ein Anspruch auf Grund eines verbindlichen Angebots der Genossenschaft (lit b). 60 vH der nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge, hier 1800 Euro,
   mindern den Preis (§ 14d Abs 5 WGG). Nach dem Kauf gilt für eine Vermietung das MRG nach dessen § 1 und
   nicht mehr der Entgeltrahmen des WGG (`berger_nach_kauf`).
-* **Vorschreibung:** Mit den Nominalbeträgen des Gesetzestextes (0,50 und 2 Euro) ist der Erhaltungs- und
-  Verbesserungsbeitrag nach 17 vollendeten Jahren auf 1,22 Euro je m² begrenzt (Lesart des „sechsten
-  Jahres“; nach der anderen Lesart 1,28 Euro), 85,40 Euro bei 70 m²; 90 Euro sind mit diesen Beträgen
-  darüber. Nach vollständiger Tilgung darf die Summe der Z 1 bis 3 mit dem Nominalbetrag höchstens 1,75 Euro
-  je m² und Monat betragen, hier 122,50 Euro; 130 Euro sind mit diesem Betrag darüber
-  (`berger_vorschreibung`). **Die Beträge des Gesetzestextes sind aber seit 1. April 2018 wertgesichert**
-  (siehe `WGG.Entgelt`): Die heute geltenden Grenzen liegen höher, und ob die Vorschreibung der Bergers
-  zu hoch ist, lässt sich mit den Nominalbeträgen nicht beantworten. Der Fall zeigt die Rechenregel, nicht
-  das Ergebnis für heute.
+* **Vorschreibung:** Das Haus wurde im Jänner 2009 bezogen, im Dezember 2026 stehen die Bergers im
+  18. Jahr nach Erstbezug (17 vollendete Jahre; § 14d Abs 2 WGG, ErläutRV 895 BlgNR XXV. GP). Mit den
+  Beträgen, die der Revisionsverband für 1. April 2026 bis 31. März 2027 veröffentlicht hat (Ausgangsbetrag
+  0,61 Euro, im 18. Jahr 1,55 Euro, Höchstbetrag 2,41 Euro; keine Rechtsnorm, siehe `WGG.Entgelt`), darf der
+  Erhaltungs- und Verbesserungsbeitrag höchstens 108,50 Euro betragen: Die 90 Euro der Bergers sind
+  zulässig. Mit den Nominalbeträgen des Gesetzestextes (0,50 und 2 Euro) wären es 1,28 Euro je m², 89,60
+  Euro, und 90 Euro darüber; das gilt aber seit der Wertsicherung nicht mehr. Nach vollständiger Tilgung darf
+  die Summe der Z 1 bis 3 höchstens 2,12 Euro je m² und Monat betragen (Veröffentlichung für 2026), hier
+  148,40 Euro; die 150 Euro der Bergers sind damit darüber, 140 Euro wären zulässig
+  (`berger_vorschreibung`).
 * **Befristung:** Eine Befristung auf zwei Jahre ist ohne die Ausnahmen der lit c nicht zulässig; zur
   Mindestdauer fällt der Wortlaut des WGG (drei Jahre) und des MRG für Unternehmer (fünf Jahre)
   auseinander, für drei bis unter fünf Jahre ist das Ergebnis im Modell offen (`gruber_befristung`). Frau Grubers Wohnung (38 m², nicht über 40 m²) gibt ihr keinen Anspruch
@@ -66,8 +67,8 @@ WGG (Gesetzesnummer 10011509) § 13 (`NOR40268883`), § 14 (`NOR40268884`), § 1
 ## Nicht modelliert
 
 * Der Kaufpreis (Fixpreis, § 23 WGG, gerichtliche Festsetzung), die Verrechnung der Rückzahlung mit
-  Forderungen der Genossenschaft, ob die Valorisierung der Beträge die Vorschreibung heute deckt, und das
-  gerichtliche Verfahren nach § 22 WGG.
+  Forderungen der Genossenschaft, die Berechnung der Valorisierung selbst (nur die veröffentlichten Beträge
+  für 2026 gehen ein) und das gerichtliche Verfahren nach § 22 WGG.
 * Die Beurteilung, ob das Darlehen tatsächlich vollständig getilgt ist (Annahme des Falls), und der Einfluss
   einer Wohnbauförderung der Länder (Landesrecht).
 
@@ -127,17 +128,19 @@ theorem berger_nach_kauf :
     Mietrecht.richtwertMietzinsAnwendbar .eigentumBauvereinigung = some false := by
   decide
 
-/-- Teil 3 (Vorschreibung), **nur mit den Nominalbeträgen des Gesetzestextes, ohne Wertsicherung**: 90 Euro
-    Erhaltungs- und Verbesserungsbeitrag sind zu viel (Höchstsatz 122 Cent je m², 8540 Cent), 85,40 Euro
-    nicht; die Summe der Z 1 bis 3 von 130 Euro übersteigt nach vollständiger Tilgung den Deckel von
-    122,50 Euro, 120 Euro nicht. Mit den heutigen wertgesicherten Beträgen kann das anders sein. -/
+/-- Teil 3 (Vorschreibung), 17 vollendete Jahre (18. Jahr) mit den Beträgen ab 1. April 2026 (Veröffentlichung
+    des Revisionsverbands, keine Rechtsnorm): Höchstsatz 155 Cent je m², bei 70 m² 108,50 Euro; 90 Euro sind
+    zulässig. Mit den Nominalbeträgen des Gesetzestextes wären es 128 Cent (89,60 Euro), 90 Euro zu viel.
+    Nach vollständiger Tilgung gilt der Deckel von 2,12 Euro (148,40 Euro bei 70 m²): Die Summe von 150 Euro
+    ist darüber, 140 Euro nicht. -/
 theorem berger_vorschreibung :
-    Entgelt.evbSatz {} 17 = 122 ∧ Entgelt.evbMonat {} 17 70 = 8540 ∧
-    Entgelt.evbZulaessig {} 17 70 9000 = false ∧ Entgelt.evbZulaessig {} 17 70 8540 = true ∧
-    Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent true 70
-      { abnuetzung := 8000, fremdzins := 3000, eigenzins := 2000 } = some false ∧
-    Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent true 70
-      { abnuetzung := 8000, fremdzins := 2500, eigenzins := 1500 } = some true := by
+    Entgelt.evbSatzVerband2026 17 = 155 ∧ Entgelt.evbSatzVerband2026 17 * 70 = 10850 ∧
+    decide (9000 ≤ Entgelt.evbSatzVerband2026 17 * 70) = true ∧
+    Entgelt.evbSatz {} 17 = 128 ∧ Entgelt.evbZulaessig {} 17 70 9000 = false ∧
+    Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent2026 true 70
+      { abnuetzung := 9000, fremdzins := 3500, eigenzins := 2500 } = some false ∧
+    Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent2026 true 70
+      { abnuetzung := 8000, fremdzins := 3500, eigenzins := 2500 } = some true := by
   decide
 
 /-- Teil 4 (Nachbarin): Zwei Jahre Befristung ohne Ausnahme sind unzulässig; für drei Jahre ist die

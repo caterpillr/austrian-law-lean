@@ -76,7 +76,15 @@ Keine Rechtssätze zitiert.
 
 **Annahmen:** Hund mit Atemwegs-Attest (Abs 6): befreit nur von der Maulkorbpflicht, nicht von der Leine
 (Lesart; der Wortlaut des Abs 3 „Maulkorb oder Leine“ lässt auch die Deutung zu, dass der Hund ganz frei
-laufen darf; keine Rechtsprechung abgefragt). „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
+laufen darf). Gesucht und gelesen: Die Materialien (Antrag Ltg.-832/A-3/331-2019, 3. 10. 2019,
+https://noe-landtag.gv.at/fileadmin/gegenstaende/19/08/832/832A.pdf) sagen zu Abs 6 nur, es würden „Standards für das
+Führen mit Maulkorb und das Führen an der Leine festgelegt“, und zum Attest nichts. Der Abänderungsantrag vom
+22. 10. 2019 (https://noe-landtag.gv.at/fileadmin/gegenstaende/19/08/832/832AB.pdf) liest Abs 3 als
+Wahlpflicht: „nach den allgemeinen Bestimmungen des Gesetzes in diesen Gebieten gemäß § 8 Abs. 3 die Hunde
+mit Maulkorb oder an der Leine zu führen“; das stützt, dass ohne Maulkorbpflicht die Leine bleibt, ist aber
+kein Wort zum Attest. Das LVwG Niederösterreich wendet Abs 3 an (LVwG-S-582/001-2025 vom 2. 6. 2025,
+LVwG-S-2267/001-2025 vom 20. 10. 2026; `ris.py judikatur "NÖ HundehalteG §8" --gericht Lvwg`, 16 Treffer, in den
+Entscheidungstexten kommen „Attest“ und „Atemwege“ nicht vor); eine Entscheidung zu Abs 6 gibt es danach nicht. „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
 „größere Menschenansammlungen“ (nach der authentischen Interpretation zumindest 150) ist nicht
 modelliert. Beträge in Cent.
 

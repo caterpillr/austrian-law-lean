@@ -52,15 +52,45 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "NÖ Fischereigesetz 2001 §9" --gericht Vwgh` (und `--gericht Lvwg`, ebenso mit
 dem Kurztitel „NÖ FischG 2001“): jeweils 0 Treffer. Keine Rechtsprechung zitiert.
 
+## Materialien und Verordnung (Unmündige und Fischerkarte)
+
+* **§ 3 Z 16:** „Fischereidokumente : Dokumente gemäß § 9 Abs. 1 erster oder zweiter Punkt oder Abs. 2.
+  Die Lizenz (§ 11) gilt nicht als Fischereidokument im Sinne dieser Bestimmung.“ Das sind die Fischerkarte
+  oder die Gastkarte mit amtlichem Lichtbildausweis (oder die fremde Legitimation).
+* **Schluss aus dem Wortlaut:** Unmündige „benötigen eine Lizenz“ (§ 9 Abs 4); eine Lizenz darf nur
+  vergeben werden, wenn „der Lizenznehmer Fischereidokumente besitzt“ (§ 11 Abs 1 Z 1). Ein Unmündiger
+  braucht also eigene Fischereidokumente, aber nicht zwingend die Fischerkarte: die Gastkarte mit Ausweis
+  genügt.
+* **Landtag Niederösterreich, Ltg.-876/F-7/1-2001, Synopse (Dokumentation des Begutachtungsverfahrens,
+  Eingang 28.11.2001), Seite 86:** Der Verband NÖ Gemeindevertreter der ÖVP bemerkt zu § 9 Abs 2 des
+  Entwurfs (heute Abs 4): „Für die Erlangung dieser Karten ist kein Mindestalter vorgeschrieben.“ Die
+  Erwiderung auf Seite 93: „Für die Unmündigen war das Erfordernis des Besitzes einer gültigen Fischerkarte
+  oder Fischergastkarte sowie einer Lizenz normiert. Das Beibehalten der Aufsicht auch im Falle des
+  Fischerkartenbesitzes des Unmündigen erscheint durch den verantwortungsvollen Umgang mit Tieren
+  gerechtfertigt.“ und „Eine Einschränkung des Bezugs von fischereirechtlich relevanten Dokumenten
+  erscheint aus o.a. Gründen und Bestrebungen zur Verwaltungsvereinfachung und Deregulierung nicht
+  erforderlich.“ Das ist ein Begutachtungsdokument zum Entwurf, keine Regierungsvorlage; die am 13.12.2001
+  beschlossene Fassung (Ltg.-876, Gesetzestext) hat denselben Wortlaut des Abs 2 (heute Abs 4).
+* **NÖ Fischerkursverordnung 2024** (Vorstand des NÖ Landesfischereiverbandes, 10.9.2024, auf Grund von
+  § 14 Abs 4 und § 31 Abs 4 NÖ FischG 2001, in Kraft 1.1.2025), **§ 2 Abs 2:** „Der Kurs kann ab Vollendung
+  des 10. Lebensjahres besucht werden.“ § 3 Abs 1 regelt für Kurse für Personen bis zum vollendeten
+  14. Lebensjahr (Jugendkurse) nur die Veröffentlichung von Termin und Ort. Gelesen im Original auf noe-lfv.at (Verzeichnis „Verordnungen“, Stand
+  Dezember 2026); ob sie seit der Kundmachung im Amtsblatt geändert wurde, wurde nicht geprüft.
+
 ## Befunde
 
 * **Karte allein genügt nicht (`karte_ohne_lizenz_genuegt_nicht`):** Wer weder selbst Fischereiausübungsberechtigter
   ist noch eine Lizenz hat, darf auch mit gültiger Fischerkarte nicht fischen (§ 9 Abs 1 dritter Punkt, § 14
   Abs 8). Die Gastkarte allein auch nicht; zusätzlich braucht der Gast den amtlichen Lichtbildausweis
   (`gastkarte_braucht_lichtbildausweis`).
-* **Unmündige (`unmuendige_brauchen_lizenz_und_aufsicht`):** Unter 14 Jahren (ABGB § 21 Abs 2) zählt nur
-  Lizenz mit volljähriger Aufsicht, die Dokumente bei sich hat; am 14. Geburtstag endet die Unmündigkeit
-  (`vierzehnter_geburtstag`).
+* **Unmündige (`unmuendige_brauchen_dokumente_lizenz_und_aufsicht`):** Unter 14 Jahren (ABGB § 21 Abs 2)
+  braucht der Unmündige eigene Fischereidokumente (Fischerkarte oder Gastkarte mit Ausweis, § 9 Abs 1 mit
+  § 11 Abs 1 und § 3 Z 16), eine Lizenz und die Aufsicht einer volljährigen Person, die Fischereidokumente
+  bei sich hat; am 14. Geburtstag endet die Unmündigkeit (`vierzehnter_geburtstag`). Dass Abs 4 zu Abs 1
+  hinzutritt und nicht an dessen Stelle, ist eine **Lesart** des Wortlauts („Wer fischt, muss“), gestützt
+  durch die Materialien (siehe oben); eine Entscheidung dazu gibt es nicht.
+* **Mindestalter (`fischerkursMindestalter`):** Das Gesetz nennt keines. Die Fischerkursverordnung lässt den
+  Kurs ab dem vollendeten 10. Lebensjahr zu (`kursZulaessig`).
 * **Ruhende Karte (`unbezahlte_karte_ungueltig`):** Ohne bezahlte Fischerkartenabgabe samt Verbandsbeitrag ist die
   Fischerkarte ungültig; ebenso, wenn sie unlesbar oder unvollständig ist.
 * **Gastkarte 30 Tage (`gastkarte_30_tage`):** Mit der Gastkarte darf pro Kalenderjahr nur 30 Tage, gerechnet
@@ -73,9 +103,9 @@ dem Kurztitel „NÖ FischG 2001“): jeweils 0 Treffer. Keine Rechtsprechung zi
 
 * Höhe der Fischerkartenabgabe und des Verbandsbeitrages für das laufende Jahr (jährliche Verordnung, nur der
   Ausgangswert von 2002 ist im Gesetz), Rundung auf volle 10 Cent.
-* Ob Unmündige selbst eine Fischerkarte brauchen: § 9 Abs 4 nennt nur Lizenz und Aufsicht, § 11 Abs 1 verlangt
-  für Lizenzen aber Fischereidokumente des Lizenznehmers. Das Modell prüft für Unmündige nur Lizenz und
-  Aufsicht. Ein Mindestalter für die Fischerkarte steht im Gesetz nicht.
+* Ob ein Unmündiger, der selbst Fischereiausübungsberechtigter ist, eine Lizenz braucht (§ 9 Abs 4 verlangt sie
+  ohne Ausnahme; das Modell folgt dem Wortlaut), und ob die Fischerkarte auch ohne Kurs (Abs 3, Berufsausbildung)
+  unter 10 Jahren denkbar ist (Mindestalter 10 gilt nach der Verordnung nur für den Kurs).
 * Das Verfahren der Ausstellung (Zuständigkeit, Ermächtigung Dritter), Kursinhalt und Kursbeitrag (Verordnung
   des Landesfischereiverbandes), Duplikate, die Höchstzahl der Lizenzen je Revier, der Inhalt der Lizenz
   (§ 11 Abs 2), die Anerkennung ausländischer Dokumente im Einzelnen (Gegenseitigkeit, Übersetzung).
@@ -143,12 +173,16 @@ def Dokumente.hatGastkarte (d : Dokumente) : Bool :=
   | some g => g.gueltig
   | none => false
 
+/-- Fischereidokumente (§ 3 Z 16): gültige Fischerkarte, oder gültige Gastkarte mit amtlichem Lichtbildausweis,
+    oder (§ 9 Abs 2) fremde Legitimation. Die Lizenz zählt nicht dazu. -/
+def Dokumente.eigeneDokumente (d : Dokumente) : Bool :=
+  d.hatKarte || (d.hatGastkarte && d.lichtbildausweis) || d.fremdeLegitimation
+
 /-- § 9 Abs 1 und 2: Genügen die Dokumente einer volljährigen Person? Gültige Fischerkarte, oder gültige
     Gastkarte mit amtlichem Lichtbildausweis, oder (Abs 2) fremde Legitimation; dazu die Lizenz, wenn die
     Person nicht selbst Fischereiausübungsberechtigter ist. -/
 def dokumenteGenuegen (d : Dokumente) : Bool :=
-  (d.hatKarte || (d.hatGastkarte && d.lichtbildausweis) || d.fremdeLegitimation) &&
-    (d.ausuebungsberechtigt || d.lizenz)
+  d.eigeneDokumente && (d.ausuebungsberechtigt || d.lizenz)
 
 /-- § 9 Abs 4 mit ABGB § 21 Abs 2: Unmündig ist, wer am `stichtag` das 14. Lebensjahr noch nicht vollendet
     hat (zivilrechtliche Regel, § 903 Satz 1 ABGB: ab Beginn des Geburtstags). -/
@@ -158,7 +192,8 @@ def unmuendig (geb stichtag : Datum) : Bool := !Datum.vollendetAmAnfang geb stic
 inductive Pruefung where
   /-- Die Voraussetzungen des § 9 sind im Modell erfüllt. -/
   | zulaessig
-  /-- Dokumente (Karte, Gastkarte mit Ausweis, Lizenz) fehlen oder genügen nicht (Abs 1 und 2). -/
+  /-- Dokumente (Karte, Gastkarte mit Ausweis, Lizenz) fehlen oder genügen nicht (Abs 1 und 2; bei
+      Unmündigen: die Fischereidokumente, § 11 Abs 1, § 3 Z 16). -/
   | dokumenteFehlen
   /-- Ein Unmündiger hat keine Lizenz (Abs 4). -/
   | lizenzFehlt
@@ -166,16 +201,26 @@ inductive Pruefung where
   | aufsichtFehlt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1, 2 und 4: Darf die Person am `stichtag` fischen? Unmündige brauchen eine Lizenz und die
+/-- § 9 Abs 1, 2 und 4: Darf die Person am `stichtag` fischen? Unmündige brauchen eine Lizenz, eigene
+    Fischereidokumente (Lesart: Abs 4 tritt zu Abs 1 hinzu, siehe „Materialien und Verordnung“) und die
     Aufsicht einer volljährigen Person, die Fischereidokumente mit sich führt (`aufsicht`); alle anderen die
     Dokumente nach Abs 1 und 2. -/
 def pruefung (geb stichtag : Datum) (d : Dokumente) (aufsicht : Bool) : Pruefung :=
   if unmuendig geb stichtag then
     if !d.lizenz then .lizenzFehlt
+    else if !d.eigeneDokumente then .dokumenteFehlen
     else if !aufsicht then .aufsichtFehlt
     else .zulaessig
   else if dokumenteGenuegen d then .zulaessig
   else .dokumenteFehlen
+
+/-- Mindestalter für den Besuch des Fischerkurses: § 2 Abs 2 NÖ Fischerkursverordnung 2024 (Landesfischereiverband),
+    nicht im Gesetz. -/
+def fischerkursMindestalter : Nat := 10
+
+/-- Darf jemand am `stichtag` den Fischerkurs besuchen? Das 10. Lebensjahr gilt mit Beginn des Geburtstags als
+    vollendet (Lesart, § 903 Satz 1 ABGB; die Verordnung sagt es nicht). -/
+def kursZulaessig (geb stichtag : Datum) : Bool := Datum.vollendetAmAnfang geb stichtag fischerkursMindestalter
 
 /-- § 14 Abs 2 und 3: Die Kenntnisse für die Fischerkarte sind nachgewiesen. -/
 structure Kenntnisse where
@@ -230,7 +275,7 @@ theorem karte_ohne_lizenz_genuegt_nicht (geb stichtag : Datum) (d : Dokumente)
     (_hk : d.hatKarte = true) (hl : d.lizenz = false) (hb : d.ausuebungsberechtigt = false)
     (hm : unmuendig geb stichtag = false) :
     pruefung geb stichtag d true = .dokumenteFehlen := by
-  simp [pruefung, hm, dokumenteGenuegen, hl, hb]
+  simp [pruefung, hm, dokumenteGenuegen, Dokumente.eigeneDokumente, hl, hb]
 
 /-- Nicht-Leerheit zu `karte_ohne_lizenz_genuegt_nicht`: Ein Beispiel, das alle Annahmen erfüllt. -/
 example : ∃ geb stichtag d,
@@ -245,14 +290,26 @@ example : ∃ geb stichtag d,
 theorem gastkarte_braucht_lichtbildausweis (d : Dokumente)
     (hk : d.hatKarte = false) (hf : d.fremdeLegitimation = false) (hl : d.lichtbildausweis = false) :
     dokumenteGenuegen d = false := by
-  simp [dokumenteGenuegen, hk, hf, hl]
+  simp [dokumenteGenuegen, Dokumente.eigeneDokumente, hk, hf, hl]
 
-/-- Befund (§ 9 Abs 4): Wer unmündig ist und keine Lizenz hat, darf nicht fischen, was immer er sonst bei
-    sich hat; mit Lizenz fehlt dann nur die Aufsicht. -/
-theorem unmuendige_brauchen_lizenz_und_aufsicht (geb stichtag : Datum) (d : Dokumente) (a : Bool)
+/-- Befund (§ 9 Abs 4): Ein Unmündiger darf genau dann fischen, wenn er Lizenz, eigene Fischereidokumente und
+    Aufsicht hat. -/
+theorem unmuendige_brauchen_dokumente_lizenz_und_aufsicht (geb stichtag : Datum) (d : Dokumente) (a : Bool)
     (h : unmuendig geb stichtag = true) :
-    (pruefung geb stichtag d a = .zulaessig ↔ d.lizenz = true ∧ a = true) := by
-  cases hl : d.lizenz <;> cases a <;> simp [pruefung, h, hl]
+    (pruefung geb stichtag d a = .zulaessig ↔ d.lizenz = true ∧ d.eigeneDokumente = true ∧ a = true) := by
+  cases hl : d.lizenz <;> cases hd : d.eigeneDokumente <;> cases a <;> simp [pruefung, h, hl, hd]
+
+/-- Beispiel zum Mindestalter: Wer am 4. Mai 2016 geboren ist, darf am 3. Mai 2026 den Kurs noch nicht, am 4. Mai 2026
+    (10. Geburtstag) schon besuchen. -/
+example : kursZulaessig ⟨2016, 5, 4⟩ ⟨2026, 5, 3⟩ = false ∧ kursZulaessig ⟨2016, 5, 4⟩ ⟨2026, 5, 4⟩ = true := by
+  decide
+
+/-- Beispiel: Ein Zwölfjähriger mit Lizenz, aber ohne Fischereidokumente, darf auch mit Aufsicht nicht fischen. -/
+example :
+    pruefung ⟨2014, 5, 4⟩ ⟨2026, 12, 4⟩
+      { fischerkarte := none, gastkarte := none, lichtbildausweis := false, fremdeLegitimation := false,
+        lizenz := true, ausuebungsberechtigt := false } true = .dokumenteFehlen := by
+  decide
 
 /-- Befund: Wer am 4. Mai 2012 geboren ist, ist am Tag vor dem 14. Geburtstag noch unmündig, am 14.
     Geburtstag (4. Mai 2026) nicht mehr. -/

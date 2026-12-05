@@ -99,6 +99,12 @@ Rechtsprechung gefunden.
   ist offen. Das Modell entscheidet deshalb nicht: Unter drei Jahren ist die Befristung ohne Ausnahme
   unzulässig, ab fünf Jahren zulässig, dazwischen ist das Ergebnis `none` (`befristungZulaessig`).
   `MRG.Anwendungsbereich` sagt für gemeinnützige Bauvereinigungen ebenfalls `none` (§ 1 Abs 3 MRG).
+  Die Materialien helfen nicht weiter: Der Ausschussbericht 337 BlgNR XXVIII. GP zum 5. MILG
+  (https://www.parlament.gv.at/dokument/XXVIII/I/337/fnameorig_1727714.html) spricht nur vom „Anwendungsbereich des
+  Mietrechtsgesetzes (MRG)“ und nennt weder § 20 WGG noch gemeinnützige Bauvereinigungen; BGBl. I Nr. 114/2025
+  änderte § 20 WGG nicht. § 49k Abs 4 MRG gilt für Mietverträge, die „nach dem 31. Dezember 2025 geschlossen oder
+  vertraglich oder gesetzlich erneuert werden“. Die Abfrage `ris.py judikatur "WGG §20"` (Justiz, 38 Treffer, die
+  ersten zehn gesehen) ergab keine Entscheidung zur lit c.
 * **Ausnahmen drücken die Frist nur ab (`ausnahme_nie_mehr`):** Die Ausnahmen aa) bis ee) erlauben eine
   kürzere Befristung, nie eine längere Mindestdauer; bei aa) gilt eine Mindestdauer von zwei Monaten.
 * **Ersatz für Verbesserungen sinkt (abgerundet linear) auf null (`ersatz_le`, `ersatz_mono`):** Bei der
