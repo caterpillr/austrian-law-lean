@@ -510,6 +510,41 @@ aus dem Gedächtnis; maßgeblich ist das RIS.
   (§ 34), Selbstanzeige (§ 29), Zuständigkeit Gericht/Finanzstrafbehörde (§ 53), Strafrahmen,
   Verbandsverantwortlichkeit (§ 28a). Anschluss: `VbVG/`, `BAO` (AP 55). *Lieferung:* Fall 5.10.
 
+### Ring 7 — Querverbindungen im Alltag (seit 5. 12. 2026)
+
+Harald will möglichst breite Abdeckung, immer an Vorhandenes anschließend. Ring 7 wählt Gesetze, die
+mehrere schon modellierte Gebiete verbinden. Ablauf wie Ring 6 (Sonnet seriell, Reviews später).
+
+- **AP 57 — Arbeitsvertragsrecht-Anpassung (AVRAG):** Betriebsübergang (§§ 3 ff), Konkurrenzklausel
+  und Entgeltgrenze (§ 2c), Ausbildungskostenrückersatz (§ 2d), Dienstzettel-Anschluss, Lohn- und
+  Sozialdumping nur als Verweis. Anschluss: `AngG/`, `AUeG/`, `Pruefungen/Arbeitsvertrag`. *Lieferung:* Fall 2.11.
+- **AP 58 — Behinderteneinstellung (BEinstG):** begünstigte Behinderte (§ 2), Beschäftigungspflicht und
+  Ausgleichstaxe (§§ 1, 9), besonderer Kündigungsschutz (§ 8), Diskriminierungsverbot (§§ 7a ff).
+  Anschluss: `AngG/`, `GlBG/`, `EStG/Belastung` (Behinderung). *Lieferung:* Fall 2.12.
+- **AP 59 — Weiterbildungszeit und Bildungsteilzeit (AVRAG, AlVG):** Voraussetzungen, Dauer,
+  Weiterbildungszeitgeld, Fassung seit 2026 gegen die alte Bildungskarenz. Anschluss: `AlVG/`, AP 57.
+  *Lieferung:* Fall 2.13.
+- **AP 60 — Unterhaltsvorschuss (UVG):** Voraussetzungen (§§ 3, 4), Höhe und Richtsatz (§§ 5, 6),
+  Dauer, Rückersatz. Anschluss: `ABGB/Unterhalt`, `EO/`, `Faelle/Lohnpfaendung`. *Lieferung:* Fall 1.8.
+- **AP 61 — Namensrecht (ABGB §§ 155 ff, NÄG):** Familienname bei Ehe und Geburt, Doppelnamen,
+  Namensänderung auf Antrag (Gründe, Gebühren). Anschluss: `EheG/`, `ABGB/Obsorge`, `PassG/`. *Lieferung:* Fall 1.9.
+- **AP 62 — Tilgung von Verurteilungen (TilgG):** Tilgungsfristen (§ 3), Beginn (§ 4), Zusammentreffen
+  mehrerer Verurteilungen, beschränkte Auskunft (§ 6), Strafregisterbescheinigung. Anschluss: `StGB/`,
+  `WaffG/Verlaesslichkeit`, `PassG/Versagung`, `GewO/` (Ausschlussgründe), `StbG/`. *Lieferung:* Fall 6.11.
+- **AP 63 — Kfz-Haftpflichtversicherung (KHVG):** Versicherungspflicht, Mindestversicherungssummen,
+  Direktklage, Regress bei Obliegenheitsverletzung (Alkohol, Führerschein), Leistungsfreiheit
+  gegenüber dem Versicherungsnehmer. Anschluss: `EKHG/`, `VersVG/`, `FSG/`, `KFG/`. *Lieferung:* Fall 4.9.
+- **AP 64 — Grundsteuer (GrStG) und Mietvertragsgebühr (GebG § 33 TP 5):** Steuermessbetrag,
+  Hebesatz (Parameter je Gemeinde), Befreiungen; Bestandvertragsgebühr (Wohnraummiete befreit seit
+  2017?) aus dem RIS. Anschluss: `GrEStG/`, `MRG/`, `GebG/`. *Lieferung:* Fall 3.7.
+- **AP 65 — Kindergarten (Landesrecht, Art 15a B-VG):** verpflichtender Kindergartenbesuch,
+  Beitragsfreiheit, Ausnahmen, Strafen, in zwei Ländern. Anschluss: `SchPflG/`, `FLAG/`,
+  `Grundlagen/Lebensalter`. *Lieferung:* Fall 2.14.
+- **AP 66 — Schenkungsmeldung und Erbschaftsfolgen (BAO § 121a, EStG § 30 Erbe):** Meldepflicht,
+  Schwellen, Frist, Strafe (FinStrG § 49a); steuerliche Folgen geerbter Immobilien (Anschaffung,
+  Altvermögen). Anschluss: `BAO/`, `FinStrG/`, `EStG/Immobilienertragsteuer`, `ABGB/Erbrecht`.
+  *Lieferung:* Fall 1.10.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
