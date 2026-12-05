@@ -13598,6 +13598,168 @@
         "AustrianLawLean/OoeJagdG/Wild.lean",
         "AustrianLawLean/Faelle/Jagdrevier.lean"
       ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40076252",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40104174",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 3 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40076269",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40105904",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40076273",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40104177",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40076275",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40235253",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40140383",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ]
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40202664",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3, Abs 2"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40202665",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PassG",
+      "gesetzesnummer": "10005798",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40235254",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean",
+        "AustrianLawLean/PassG/Ausstellung.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "Abs 1, 2, 5 zitiert"
+    },
+    {
+      "kurz": "PassG-DV",
+      "gesetzesnummer": "20004791",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40236414",
+      "dateien": [
+        "AustrianLawLean/PassG/Ausstellung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40278450",
+      "dateien": [
+        "AustrianLawLean/GebG/Reisedokumente.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean"
+      ],
+      "notiz": "nur Tarifpost 9 (Reisedokumente) zitiert; ab 2027-07-10 NOR40281470 mit gleichen Beträgen",
+      "bekannt": [
+        "NOR40281470"
+      ]
     }
   ],
   "judikatur": [
@@ -15747,6 +15909,38 @@
       "dateien": [
         "AustrianLawLean/NOeJagdG/Jagdkarte.lean",
         "AustrianLawLean/Faelle/Jagdrevier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PassG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PassG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PassG/Versagung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG §14 TP9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Reisedokumente.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PassG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Reisedokumente.lean"
       ]
     }
   ],

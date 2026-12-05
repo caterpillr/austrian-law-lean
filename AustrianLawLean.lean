@@ -428,3 +428,8 @@ import AustrianLawLean.NOeJagdG.Jagdkarte
 import AustrianLawLean.NOeJagdG.Wild
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
+import AustrianLawLean.Faelle.Reisepaesse
+import AustrianLawLean.Fragen.Reisepass
+import AustrianLawLean.GebG.Reisedokumente
+import AustrianLawLean.PassG.Ausstellung
+import AustrianLawLean.PassG.Versagung

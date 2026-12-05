@@ -1,0 +1,484 @@
+import AustrianLawLean.PassG.Versagung
+import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.ABGB.Obsorge
+import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Ausstellung von Reisepässen und Personalausweisen (§§ 4, 7, 8, 11, 12, 16, 17, 19 PassG)
+
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Passgesetz 1992 § 4 (`NOR40076252`),
+§ 7 (`NOR40076269`), § 8 (`NOR40105904`), § 11 (`NOR40104177`), § 12 (`NOR40076275`), § 16
+(`NOR40202664`), § 17 (`NOR40202665`), § 19 (`NOR40235254`); Passgesetz-Durchführungsverordnung § 5
+(`NOR40236414`).
+
+Zitate:
+* **§ 4 PassG:** „Gewöhnliche Reisepässe, Dienstpässe und Diplomatenpässe dürfen nur für Personen
+  ausgestellt werden, die die Staatsbürgerschaft besitzen.“
+* **§ 7 PassG, Satz 1:** „Reisepässe werden auf Antrag oder, wenn der Reisepaß für einen
+  Auslandsaufenthalt zur Besorgung von Angelegenheiten des Bundes, der Länder oder sonstiger
+  öffentlich-rechtlicher Körperschaften benötigt wird, von Amts wegen ausgestellt.“
+* **§ 8 Abs 1 PassG:** „Mündige Minderjährige können die Ausstellung eines Reisepasses selbst
+  beantragen. Die Ausstellung bedarf in solchen Fällen der Zustimmung des gesetzlichen Vertreters;
+  diese ist vom Antragsteller nachzuweisen und gilt für alle Verfahrenshandlungen.“
+* **§ 8 Abs 2 PassG:** „Ein Antrag auf Ausstellung eines Reisepasses für den Minderjährigen bedarf
+  der Genehmigung des Pflegschaftsgerichtes, wenn 1. Tatsachen die Annahme rechtfertigen, daß durch
+  einen Auslandsaufenthalt des Minderjährigen sein Wohl beeinträchtigt wäre, oder 2. eine Person,
+  der die Pflege und Erziehung des Minderjährigen zusteht, dem Antrag widerspricht.“
+* **§ 8 Abs 4 PassG:** „[…] In den Fällen des Abs. 2 Z 2 ist der Nachweis des Rechts zur Pflege und
+  Erziehung von der widersprechenden Person zu erbringen.“
+* **§ 8 Abs 5 PassG:** „Für Minderjährige bis zur Vollendung des 12. Lebensjahres sind Reisepässe ohne
+  Papillarlinienabdrücke auszustellen.“
+* **§ 11 Abs 1 PassG:** „Gewöhnliche Reisepässe sind mit einer Gültigkeitsdauer von zehn Jahren,
+  gerechnet ab dem Zeitpunkt der vollständigen Erfassung der Daten durch die Behörde, auszustellen,
+  es sei denn, dass 1. der Paßwerber die Ausstellung eines Reisepasses für eine kürzere
+  Gültigkeitsdauer beantragt oder 2. die Zustimmung des gesetzlichen Vertreters (§ 8 Abs. 1) nur
+  für eine kürzere Gültigkeitsdauer erteilt wird oder 3. im Hinblick auf das Alter des Paßwerbers zu
+  erwarten ist, daß das im Reisepaß anzubringende Lichtbild die Identität des Paßwerbers nur
+  während eines kürzeren Zeitraumes zweifelsfrei erkennen läßt, oder 4. der Reisepaß als weiterer
+  Reisepaß (§ 10) ausgestellt wird und bei Bedachtnahme auf den Reisegrund eine kürzere
+  Gültigkeitsdauer ausreichend ist oder 5. der Reisepaß von Amts wegen ausgestellt wird und bei
+  Bedachtnahme auf den Reisegrund eine kürzere Gültigkeitsdauer geboten ist.“
+* **§ 11 Abs 2 PassG:** „Die Verlängerung der Gültigkeitsdauer gewöhnlicher Reisepässe ist
+  unzulässig.“
+* **§ 12 Abs 1 PassG:** „Dienstpässe und Diplomatenpässe können mit einer Gültigkeitsdauer von
+  längstens fünf Jahren ausgestellt werden. Eine Verlängerung der Gültigkeitsdauer ist unzulässig.“
+  Abs 2: „Auf die Ausstellung von Dienstpässen und Diplomatenpässen sind überdies die Bestimmungen
+  des § 11 sinngemäß anzuwenden.“
+* **§ 16 Abs 1 PassG** (Z 1 bis 3): „Amtshandlungen obliegen im Zusammenhang mit 1. gewöhnlichen
+  Reisepässen im Inland den Bezirksverwaltungsbehörden, im Gebiet einer Gemeinde, für das die
+  Landespolizeidirektion zugleich Sicherheitsbehörde erster Instanz ist, dem Bürgermeister, im
+  Ausland den Vertretungsbehörden; 2. Dienstpässen dem Bundesminister für Inneres; 3.
+  Diplomatenpässen dem Bundesminister für europäische und internationale Angelegenheiten.“
+* **§ 16 Abs 2 PassG:** „Die örtliche Zuständigkeit richtet sich im Inland nach dem Hauptwohnsitz und
+  in Ermangelung eines solchen nach dem Aufenthalt im Bundesgebiet. Beantragt eine Person eine
+  passbehördliche Amtshandlung bei einer sachlich zuständigen Inlandsbehörde, in deren Sprengel sie
+  sich aufhält, obliegt dieser die Amtshandlung.“
+* **§ 17 Abs 1 PassG:** „Die Behörden haben über Anträge auf Ausstellung, Erweiterung des
+  Geltungsbereiches und Änderung von gewöhnlichen Reisepässen binnen drei Monaten zu entscheiden,
+  widrigenfalls gilt § 8 des Verwaltungsgerichtsverfahrensgesetzes – VwGVG, BGBl. I Nr. 161/2013.“
+* **§ 19 Abs 1 PassG:** „Der Besitz eines Reisepasses schließt die Ausstellung eines
+  Personalausweises, der Besitz eines Personalausweises die Ausstellung eines Reisepasses nicht
+  aus.“ Abs 2 (Auszug): „[…] sind die diesbezüglichen, die gewöhnlichen Reisepässe betreffenden
+  Bestimmungen dieses Bundesgesetzes […] anzuwenden […].“ Abs 5 (Satz 1): „Die Ausstellung, die
+  Entziehung und die Einschränkung von Personalausweisen obliegt den Bezirksverwaltungsbehörden, im
+  Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich Sicherheitsbehörde erster
+  Instanz ist, dem Bürgermeister; die Ausstellung, die Entziehung und die Einschränkung der
+  Gültigkeitsdauer auch den Vertretungsbehörden.“
+* **§ 5 Abs 1 PassG-DV:** „Bei außerhalb aufrechter Ehe geborenen Minderjährigen hat der Vater die
+  gemeinsame Obsorge durch 1. einen mit einem Rechtskraftvermerk versehenen Obsorgebeschluss, 2. eine
+  mit einem Rechtswirksamkeitsvermerk versehene schriftliche Vereinbarung, 3. einen mit einem
+  Rechtswirksamkeitsvermerk versehenen schriftlichen Vergleich oder 4. eine beurkundete
+  Obsorgeerklärung nach § 67 Abs. 5 des Personenstandsgesetzes 2013 (PStG 2013), BGBl. I Nr. 16/2013,
+  in der Fassung des Bundesgesetzes BGBl. I Nr. 104/2018, nachzuweisen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "PassG §14" --gericht Vwgh` und `"PassG §15"` (siehe
+`PassG/Versagung.lean`); zu §§ 4, 8, 11 und 17 PassG nicht gesondert abgefragt. Die
+Entscheidungsfrist des § 17 Abs 1 verweist auf § 8 VwGVG (Säumnisbeschwerde), das Modell rechnet
+nur die Frist.
+
+## Befunde
+
+* **Verlust der Staatsbürgerschaft bedeutet kein Pass (`fremde_staatsangehoerigkeit_kein_pass`):**
+  Ein erwachsener Staatsbürger, der die fremde Staatsangehörigkeit auf Antrag erwirbt und dem die
+  Beibehaltung nicht bewilligt wurde (StbG § 27), verliert die Staatsbürgerschaft und bekommt nach
+  § 4 PassG keinen Pass mehr.
+* **Widerspruch zählt nur, wer die Obsorge hat (`widerspruch_ohne_obsorge_keine_genehmigung`,
+  `widerspruch_bei_gemeinsamer_obsorge`):** Widerspricht der Vater und ist nur die Mutter mit der
+  Obsorge betraut, braucht der Passantrag für das Kind keine Genehmigung des Pflegschaftsgerichts
+  (§ 8 Abs 2 Z 2); bei gemeinsamer Obsorge reicht schon der Widerspruch eines Elternteils.
+* **Volljährige brauchen keine Zustimmung (`volljaehrig_ohne_vertreter`):** Das Ergebnis eines
+  Volljährigen hängt nur von § 4 und § 14 ab.
+* **Zehn Jahre, bei Dienstpässen fünf (`gueltigkeit_hoechstens_zehn_jahre`,
+  `dienstpass_hoechstens_fuenf_jahre`):** Keine Kürzung gibt zehn Jahre; jede Kürzung macht die Dauer
+  nie länger. Eine Verlängerung gibt es nie (`verlaengerung_nie`).
+* **Entscheidungsfrist (`frist_ende_februar`, `saeumig_erst_nach_fristende`):** Wer am 30. November
+  2026 beantragt, hat die Frist bis zum 28. Februar 2027 (das Modell rechnet wie § 32 Abs 2 AVG:
+  fehlt der Tag im letzten Monat, gilt dessen letzter Tag).
+
+**Annahmen:** (1) Alter in vollendeten Lebensjahren nach der zivilrechtlichen Regel (Stichtag:
+Antragstag), mündig ab 14, volljährig ab 18 (ABGB § 21 Abs 2). (2) Die Obsorge wird nur als beide, nur
+Mutter oder nur Vater erfasst (`ABGB/Obsorge.lean`), nicht als Teilobsorge für Pflege und
+Erziehung. (3) Die Fristen des § 17 laufen ohne Verschiebung auf einen Werktag (§ 33 Abs 2 AVG).
+
+## Nicht modelliert
+
+* Die Gründe für kürzere Gültigkeit (Lichtbild und Alter: Parameter in Monaten; eine feste Zahl
+  für Kinder steht nicht im Gesetz, § 11 Abs 1 Z 3 überlässt es der Prognose) und der Geltungsbereich
+  (§ 13), weitere Pässe (§ 10), Pässe für bestimmte Anlassfälle (§ 4a), Dienstpass- und
+  Diplomatenpass-Berechtigte (§§ 5 und 6), Expresspass (§ 17 Abs 2 und 3, Gebühren siehe
+  `GebG/Reisedokumente.lean`).
+* Nachweis der gesetzlichen Vertretung im Einzelnen (§ 8 Abs 4, PassG-DV § 5 nur zitiert), Teilobsorge,
+  Pflegekinder, Genehmigungsverfahren, Verlust und Diebstahl, Meldepflicht nach § 10a Abs 2.
+* Stichtag für § 8 Abs 5 („bis zur Vollendung des 12. Lebensjahres“): das Gesetz sagt nicht, ob
+  Antrag oder Ausstellung zählt; das Modell nimmt das Alter am Antragstag. Ohne Rechtsprechung
+  (nicht gefunden, nicht gesondert abgefragt).
+* Werktagsverschiebung der Frist, Fristhemmung, Wirkung der Säumnisbeschwerde, die Entscheidungspflicht
+  für Personalausweise (§ 17 nennt nur Reisepässe; § 19 Abs 2 erklärt aber die Bestimmungen über
+  die Ausstellung für anwendbar, ob auch § 17, ist nicht entschieden).
+* § 19 Abs 4 (Geltungsbereich der Personalausweise: Staaten, die den Personalausweis anerkennen),
+  Passersatz im Ausland.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.PassG.Ausstellung
+
+open PassG.Versagung ABGB.Obsorge ABGB.Geschaeftsfaehigkeit
+open AVG.Fristen (Datum Datum.toTag plusMonate)
+
+/-! ## Staatsbürgerschaft (§ 4) -/
+
+/-- § 4 PassG mit StbG § 27: Wer seine Staatsbürgerschaft durch den Erwerb einer fremden verliert
+    (`some e` mit `verliert e`), besitzt sie nicht. Ohne Erwerb (`none`) bleibt sie bestehen. -/
+def besitztStaatsbuergerschaft (e : Option StbG.Verlust.Erwerb) : Bool :=
+  match e with
+  | none => true
+  | some w => !StbG.Verlust.verliert w
+
+/-! ## Antrag und Minderjährige (§ 7, § 8) -/
+
+/-- Elternteil (für den Widerspruch nach § 8 Abs 2 Z 2). -/
+inductive Elternteil where
+  | mutter
+  | vater
+  deriving DecidableEq, Repr
+
+/-- Zusteht dem Elternteil die Pflege und Erziehung? Modellannahme: Wer mit der Obsorge betraut ist
+    (`ABGB/Obsorge.lean`), dem steht Pflege und Erziehung zu. -/
+def pflegeUndErziehung (o : Obsorge) (e : Elternteil) : Bool :=
+  match o, e with
+  | .beide, _ => true
+  | .nurMutter, .mutter => true
+  | .nurVater, .vater => true
+  | _, _ => false
+
+/-- Wer stellt den Antrag? Unmündige Minderjährige (unter 14) über den gesetzlichen Vertreter,
+    mündige Minderjährige selbst mit Zustimmung (§ 8 Abs 1), Volljährige selbst. -/
+inductive Antragsweg where
+  | vertreter
+  | selbstMitZustimmung
+  | selbst
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 1 mit ABGB § 21 Abs 2: Antragsweg nach dem Alter. -/
+def antragsweg (alter : Nat) : Antragsweg :=
+  if unmuendig alter then .vertreter else if minderjaehrig alter then .selbstMitZustimmung else .selbst
+
+/-- § 8 Abs 5: Minderjährige bis zur Vollendung des 12. Lebensjahres bekommen einen Reisepass ohne
+    Papillarlinienabdrücke (Alter am Antragstag, siehe „Nicht modelliert“). -/
+def ohnePapillarlinien (alter : Nat) : Bool := alter < 12
+
+/-- Die Lage eines Antrags für einen Minderjährigen. -/
+structure Minderjaehrigenantrag where
+  /-- Alter in vollendeten Lebensjahren. -/
+  alter : Nat
+  /-- Wer ist mit der Obsorge betraut. -/
+  obsorge : Obsorge
+  /-- Wer widerspricht dem Antrag (§ 8 Abs 2 Z 2). -/
+  widerspruch : Option Elternteil := none
+  /-- § 8 Abs 2 Z 1: Tatsachen rechtfertigen die Annahme, das Wohl wäre beeinträchtigt. -/
+  wohlBeeintraechtigt : Bool := false
+  /-- § 8 Abs 1: Zustimmung des gesetzlichen Vertreters (nur bei mündigen Minderjährigen nötig). -/
+  zustimmung : Bool := false
+  /-- Das Pflegschaftsgericht hat genehmigt. -/
+  genehmigt : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 8 Abs 2: Genehmigung des Pflegschaftsgerichts nötig, wenn das Wohl beeinträchtigt wäre oder
+    eine Person, der die Pflege und Erziehung zusteht, widerspricht. -/
+def genehmigungNoetig (a : Minderjaehrigenantrag) : Bool :=
+  a.wohlBeeintraechtigt ||
+    (match a.widerspruch with
+     | none => false
+     | some e => pflegeUndErziehung a.obsorge e)
+
+/-- Befund: Widerspricht ein Elternteil, dem die Pflege und Erziehung nicht zusteht (hier der Vater
+    bei alleiniger Obsorge der Mutter), braucht es ohne Wohlgefährdung keine Genehmigung
+    (§ 8 Abs 2 Z 2). -/
+theorem widerspruch_ohne_obsorge_keine_genehmigung :
+    genehmigungNoetig { alter := 9, obsorge := .nurMutter, widerspruch := some .vater } = false := by
+  decide
+
+/-- Befund: Bei gemeinsamer Obsorge genügt der Widerspruch eines Elternteils. -/
+theorem widerspruch_bei_gemeinsamer_obsorge (e : Elternteil) (alter : Nat) :
+    genehmigungNoetig { alter := alter, obsorge := .beide, widerspruch := some e } = true := by
+  cases e <;> simp [genehmigungNoetig, pflegeUndErziehung]
+
+/-- Befund: Ohne Widerspruch und ohne Wohlgefährdung braucht der Antrag nie eine Genehmigung. -/
+theorem ohne_widerspruch_keine_genehmigung (alter : Nat) (o : Obsorge) :
+    genehmigungNoetig { alter := alter, obsorge := o } = false := by
+  simp [genehmigungNoetig]
+
+/-- Beispiele: Die vier Antragswege nach dem Alter. -/
+example :
+    antragsweg 9 = .vertreter ∧ antragsweg 13 = .vertreter ∧
+    antragsweg 14 = .selbstMitZustimmung ∧ antragsweg 17 = .selbstMitZustimmung ∧
+    antragsweg 18 = .selbst := by
+  decide
+
+/-! ## Ergebnis des Antrags (§§ 4, 8, 14) -/
+
+/-- Ein Antrag auf Ausstellung eines Reisepasses (oder Personalausweises, § 19 Abs 2). -/
+structure Antrag where
+  /-- Alter am Antragstag in vollendeten Lebensjahren. -/
+  alter : Nat
+  /-- Besitzt der Passwerber die Staatsbürgerschaft (§ 4). -/
+  staatsbuerger : Bool := true
+  /-- Tatsachen zu § 14 Abs 1. -/
+  fakten : Versagungsfakten := {}
+  /-- § 14 Abs 2 mit § 4a Abs 1 Z 3: Der Reisepass dient nur der Einreise ins Bundesgebiet. -/
+  nurEinreise : Bool := false
+  /-- Angaben zu § 8 (nur bei Minderjährigen von Belang). -/
+  obsorge : Obsorge := .beide
+  widerspruch : Option Elternteil := none
+  wohlBeeintraechtigt : Bool := false
+  zustimmung : Bool := false
+  genehmigt : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung. Alles außer `ausgestellt` heißt: Der Pass wird (noch) nicht ausgestellt. -/
+inductive Ergebnis where
+  /-- Alle Voraussetzungen erfüllt. -/
+  | ausgestellt
+  /-- § 4: keine Staatsbürgerschaft. -/
+  | versagtKeineStaatsbuergerschaft
+  /-- § 14 Abs 1: ein Versagungsgrund (Abs 2 Ausnahme beachtet). -/
+  | versagtNachParagraph14
+  /-- § 8 Abs 1: Zustimmung des gesetzlichen Vertreters fehlt (mündiger Minderjähriger). -/
+  | zustimmungFehlt
+  /-- § 8 Abs 2: Genehmigung des Pflegschaftsgerichts fehlt noch. -/
+  | genehmigungFehlt
+  deriving DecidableEq, Repr
+
+/-- Prüfung in der Reihenfolge § 4, § 14, § 8 Abs 1, § 8 Abs 2. -/
+def pruefe (a : Antrag) : Ergebnis :=
+  if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
+  else if versagenMitAusnahme a.fakten a.nurEinreise then .versagtNachParagraph14
+  else if minderjaehrig a.alter && !unmuendig a.alter && !a.zustimmung then .zustimmungFehlt
+  else if minderjaehrig a.alter &&
+      genehmigungNoetig { alter := a.alter, obsorge := a.obsorge, widerspruch := a.widerspruch,
+                          wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
+    then .genehmigungFehlt
+  else .ausgestellt
+
+/-- Befund: Ausgestellt wird nur an Staatsbürger, und nur wenn kein Versagungsgrund (ohne Ausnahme
+    für Einreisepässe) vorliegt. -/
+theorem ausgestellt_setzt_voraus (a : Antrag) (h : pruefe a = .ausgestellt) :
+    a.staatsbuerger = true ∧ versagenMitAusnahme a.fakten a.nurEinreise = false := by
+  unfold pruefe at h
+  by_cases hs : a.staatsbuerger = true <;> by_cases hv : versagenMitAusnahme a.fakten a.nurEinreise = true <;>
+    simp_all <;> split at h <;> simp_all
+
+/-- Befund: Für Volljährige hängt das Ergebnis nur von § 4 und § 14 ab; es gibt weder Zustimmung noch
+    Genehmigung. -/
+theorem volljaehrig_ohne_vertreter (a : Antrag) (h : 18 ≤ a.alter) :
+    pruefe a = .ausgestellt ∨ pruefe a = .versagtKeineStaatsbuergerschaft ∨
+    pruefe a = .versagtNachParagraph14 := by
+  have h1 : minderjaehrig a.alter = false := by simp [minderjaehrig]; omega
+  unfold pruefe
+  simp [h1]
+  by_cases hs : a.staatsbuerger = true <;> by_cases hv : versagenMitAusnahme a.fakten a.nurEinreise = true <;>
+    simp [hs, hv]
+
+/-- Befund (Anschluss an die Staatsbürgerschaft, StbG § 27): Ein Erwachsener, der auf Antrag eine
+    fremde Staatsangehörigkeit erwirbt, ohne dass die Beibehaltung bewilligt ist, bekommt keinen
+    Pass. -/
+theorem fremde_staatsangehoerigkeit_kein_pass :
+    let e : StbG.Verlust.Erwerb :=
+      { willenserklaerung := true, beibehaltungBewilligt := false, vollHandlungsfaehig := true,
+        vertreterWillenserklaerungVorErwerb := false, vertreterSindEltern := false,
+        pflegschaftsgerichtGenehmigt := false, minderjaehrigAb14 := false, selbstZugestimmt := false }
+    besitztStaatsbuergerschaft (some e) = false ∧
+    pruefe { alter := 40, staatsbuerger := besitztStaatsbuergerschaft (some e) }
+      = .versagtKeineStaatsbuergerschaft := by
+  decide
+
+/-- Beispiele: jeder Ausgang von `pruefe` wird erreicht (Kind mit Widerspruch beider Obsorge, mündiger
+    Minderjähriger ohne Zustimmung, Identität ungeklärt, ohne Staatsbürgerschaft, alles in Ordnung). -/
+example :
+    pruefe { alter := 40 } = .ausgestellt ∧
+    pruefe { alter := 40, staatsbuerger := false } = .versagtKeineStaatsbuergerschaft ∧
+    pruefe { alter := 40, fakten := { identitaetNachgewiesen := false } } = .versagtNachParagraph14 ∧
+    pruefe { alter := 15 } = .zustimmungFehlt ∧
+    pruefe { alter := 15, zustimmung := true } = .ausgestellt ∧
+    pruefe { alter := 9, widerspruch := some .vater } = .genehmigungFehlt ∧
+    pruefe { alter := 9, widerspruch := some .vater, genehmigt := true } = .ausgestellt ∧
+    pruefe { alter := 9, obsorge := .nurMutter, widerspruch := some .vater } = .ausgestellt := by
+  decide
+
+/-! ## Gültigkeitsdauer (§ 11, § 12) -/
+
+/-- Kürzere Gültigkeit in Monaten nach den Gründen des § 11 Abs 1 Z 1 bis 5 (`none`: kein solcher
+    Grund). -/
+structure Kuerzung where
+  /-- Z 1: auf Antrag des Passwerbers. -/
+  antrag : Option Nat := none
+  /-- Z 2: Zustimmung des gesetzlichen Vertreters nur für kürzere Dauer. -/
+  zustimmung : Option Nat := none
+  /-- Z 3: Lichtbild lässt die Identität wegen des Alters nur kürzer erkennen. -/
+  lichtbild : Option Nat := none
+  /-- Z 4: weiterer Reisepass (§ 10), kürzere Dauer ausreichend. -/
+  weitererPass : Option Nat := none
+  /-- Z 5: von Amts wegen ausgestellt, kürzere Dauer geboten. -/
+  vonAmts : Option Nat := none
+  deriving DecidableEq, Repr
+
+/-- Hilfsfunktion: Höchstdauer `m`, gekürzt auf `o`, falls vorhanden. -/
+def kuerze (m : Nat) (o : Option Nat) : Nat :=
+  match o with
+  | none => m
+  | some x => min m x
+
+theorem kuerze_le (m : Nat) (o : Option Nat) : kuerze m o ≤ m := by
+  cases o <;> simp [kuerze] <;> omega
+
+/-- § 11 Abs 1 Satz 1: Zehn Jahre (120 Monate), außer bei einer der kürzeren Dauern. -/
+def gueltigkeitGewoehnlich (k : Kuerzung) : Nat :=
+  kuerze (kuerze (kuerze (kuerze (kuerze 120 k.antrag) k.zustimmung) k.lichtbild) k.weitererPass)
+    k.vonAmts
+
+/-- Höchste Gültigkeitsdauer in Monaten: zehn Jahre, bei Dienst- und Diplomatenpässen fünf
+    (§ 12 Abs 1). Für Personalausweise gelten die Regeln der Reisepässe sinngemäß (§ 19 Abs 2). -/
+def hoechstdauer (art : Art) : Nat :=
+  match art with
+  | .dienstpass => 60
+  | .diplomatenpass => 60
+  | _ => 120
+
+/-- Gültigkeitsdauer in Monaten nach § 11 und § 12. -/
+def gueltigkeit (art : Art) (k : Kuerzung) : Nat := min (hoechstdauer art) (gueltigkeitGewoehnlich k)
+
+/-- § 11 Abs 2, § 12 Abs 1 Satz 2 und § 19 Abs 2: Die Verlängerung der Gültigkeitsdauer ist
+    unzulässig. -/
+def verlaengerungZulaessig (_ : Art) : Bool := false
+
+/-- Befund: Eine Verlängerung gibt es für keine Art von Reisedokument. -/
+theorem verlaengerung_nie (a : Art) : verlaengerungZulaessig a = false := rfl
+
+/-- Befund: Die Gültigkeit eines gewöhnlichen Reisepasses beträgt höchstens zehn Jahre, keine Kürzung
+    nie weniger. -/
+theorem gueltigkeit_hoechstens_zehn_jahre (k : Kuerzung) : gueltigkeitGewoehnlich k ≤ 120 := by
+  unfold gueltigkeitGewoehnlich
+  have h1 := kuerze_le 120 k.antrag
+  have h2 := kuerze_le (kuerze 120 k.antrag) k.zustimmung
+  have h3 := kuerze_le (kuerze (kuerze 120 k.antrag) k.zustimmung) k.lichtbild
+  have h4 := kuerze_le (kuerze (kuerze (kuerze 120 k.antrag) k.zustimmung) k.lichtbild) k.weitererPass
+  have h5 := kuerze_le
+    (kuerze (kuerze (kuerze (kuerze 120 k.antrag) k.zustimmung) k.lichtbild) k.weitererPass) k.vonAmts
+  omega
+
+/-- Befund: Dienst- und Diplomatenpässe gelten höchstens fünf Jahre. -/
+theorem dienstpass_hoechstens_fuenf_jahre (k : Kuerzung) :
+    gueltigkeit .dienstpass k ≤ 60 ∧ gueltigkeit .diplomatenpass k ≤ 60 := by
+  simp only [gueltigkeit, hoechstdauer]
+  omega
+
+/-- Befund: Eine Kürzung macht die Gültigkeit nie länger als ohne Kürzung. -/
+theorem kuerzung_nie_laenger (art : Art) (k : Kuerzung) : gueltigkeit art k ≤ gueltigkeit art {} := by
+  have h : gueltigkeitGewoehnlich {} = 120 := by decide
+  simp only [gueltigkeit, h]
+  have := gueltigkeit_hoechstens_zehn_jahre k
+  omega
+
+/-- Beispiele: zehn Jahre ohne Kürzung, fünf Jahre auf Antrag, ein Jahr bei Amts wegen; der
+    Dienstpass höchstens fünf Jahre auch ohne Kürzung. -/
+example :
+    gueltigkeit .gewoehnlicherReisepass {} = 120 ∧
+    gueltigkeit .gewoehnlicherReisepass { antrag := some 60 } = 60 ∧
+    gueltigkeit .gewoehnlicherReisepass { vonAmts := some 12, antrag := some 60 } = 12 ∧
+    gueltigkeit .dienstpass {} = 60 ∧
+    gueltigkeit .diplomatenpass { lichtbild := some 24 } = 24 := by
+  decide
+
+/-- Letzter Gültigkeitstag: Die Dauer läuft ab der vollständigen Erfassung der Daten (§ 11 Abs 1),
+    gerechnet wie ein Monatszeitraum (§ 32 Abs 2 AVG, vereinfachend: Ende am gleichen Tag des
+    letzten Monats). -/
+def ablaufdatum (erfassung : Datum) (art : Art) (k : Kuerzung) : Datum :=
+  plusMonate erfassung (gueltigkeit art k)
+
+/-- Beispiel: Erfassung am 5. Dezember 2026, zehn Jahre: Ablauf am 5. Dezember 2036. -/
+example : ablaufdatum ⟨2026, 12, 5⟩ .gewoehnlicherReisepass {} = ⟨2036, 12, 5⟩ := by decide
+
+/-! ## Zuständigkeit (§ 16, § 19 Abs 5) -/
+
+/-- Die Behörden nach § 16 Abs 1 und § 19 Abs 5. -/
+inductive Behoerde where
+  | bezirksverwaltungsbehoerdeOderBuergermeister
+  | vertretungsbehoerde
+  | bundesministerInneres
+  | bundesministerAeusseres
+  deriving DecidableEq, Repr
+
+/-- Sachliche Zuständigkeit für die Ausstellung (§ 16 Abs 1, § 19 Abs 5); `imAusland`: der Antrag wird
+    im Ausland gestellt. -/
+def sachlichZustaendig (art : Art) (imAusland : Bool) : Behoerde :=
+  match art with
+  | .dienstpass => .bundesministerInneres
+  | .diplomatenpass => .bundesministerAeusseres
+  | _ => if imAusland then .vertretungsbehoerde else .bezirksverwaltungsbehoerdeOderBuergermeister
+
+/-- Ob eine Inlandsbehörde örtlich zuständig ist. -/
+inductive Zustaendigkeit where
+  | zustaendig
+  | nichtZustaendig
+  /-- Der Hauptwohnsitz ist nicht eindeutig (Gleichstand, `MeldeG`); das Modell weiß es nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 2: Im Inland richtet sich die örtliche Zuständigkeit nach dem Hauptwohnsitz (§ 1 Abs 7
+    MeldeG), in Ermangelung eines solchen nach dem Aufenthalt; wer bei einer sachlich zuständigen
+    Inlandsbehörde beantragt, in deren Sprengel er sich aufhält, ist dort richtig. -/
+def oertlichZustaendig (ws : List MeldeG.Meldepflicht.Wohnsitz) (sprengel : List Nat)
+    (aufenthaltImSprengel : Bool) : Zustaendigkeit :=
+  if aufenthaltImSprengel then .zustaendig
+  else
+    match MeldeG.Meldepflicht.hauptwohnsitz ws with
+    | .eindeutig id => if sprengel.contains id then .zustaendig else .nichtZustaendig
+    | .keiner => .nichtZustaendig
+    | .gleichstand => .offen
+
+/-- Befund: Ein Dienstpass wird nie von der Bezirksverwaltungsbehörde ausgestellt (§ 16 Abs 1 Z 2). -/
+theorem dienstpass_nie_bezirk (imAusland : Bool) :
+    sachlichZustaendig .dienstpass imAusland ≠ .bezirksverwaltungsbehoerdeOderBuergermeister := by
+  simp [sachlichZustaendig]
+
+/-- Befund: Wer im Sprengel einer sachlich zuständigen Behörde wohnt (Hauptwohnsitz) oder sich dort
+    aufhält und dort beantragt, ist dort richtig. Beispiel: Hauptwohnsitz 1 im Sprengel [1, 2];
+    Hauptwohnsitz 3 außerhalb; mit Aufenthalt im Sprengel trotzdem zuständig; Gleichstand: offen. -/
+theorem oertliche_zustaendigkeit_beispiele :
+    oertlichZustaendig [{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 }] [1, 2] false
+      = .zustaendig ∧
+    oertlichZustaendig [{ id := 3, mittelpunkt := true, naheverhaeltnis := 5 }] [1, 2] false
+      = .nichtZustaendig ∧
+    oertlichZustaendig [{ id := 3, mittelpunkt := true, naheverhaeltnis := 5 }] [1, 2] true
+      = .zustaendig ∧
+    oertlichZustaendig [{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 },
+                        { id := 3, mittelpunkt := true, naheverhaeltnis := 5 }] [1, 2] false
+      = .offen := by
+  decide
+
+/-! ## Entscheidungsfrist (§ 17 Abs 1) -/
+
+/-- § 17 Abs 1: Entscheidungsfrist drei Monate (Ende nach § 32 Abs 2 AVG, ohne Werktagsverschiebung). -/
+def fristEnde (antrag : Datum) : Datum := plusMonate antrag 3
+
+/-- Säumig ist die Behörde, wenn der Stichtag nach dem Fristende liegt; dann gilt § 8 VwGVG
+    (Säumnisbeschwerde). -/
+def saeumig (antrag stichtag : Datum) : Bool := decide ((fristEnde antrag).toTag < stichtag.toTag)
+
+/-- Befund: Beantragt am 30. November 2026, endet die Frist am 28. Februar 2027. -/
+theorem frist_ende_februar : fristEnde ⟨2026, 11, 30⟩ = ⟨2027, 2, 28⟩ := by decide
+
+/-- Befund: Säumig ist die Behörde erst am Tag nach dem Fristende. -/
+theorem saeumig_erst_nach_fristende :
+    saeumig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = false ∧
+    saeumig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = true := by
+  decide
+
+end AustrianLawLean.PassG.Ausstellung
