@@ -28,7 +28,7 @@ Rückkehr nach drei Jahren und bei einem Verkauf unter dem Wegzugswert?
 * **Deutschland mit Antrag: nichts zahlen, aber nachweisen:** Die Steuer wird nicht festgesetzt
   (`daniel_deutschland`). Weil die Einkünfte über 100 000 Euro liegen, muss er jährlich nachweisen, dass
   nichts passiert ist, jeweils bis zum Ende des Folgejahres (Beispiel mit Nachweisjahr 2027: bis 31. Dezember
-  2028; maßgebend ist nach unserer Lesart das Jahr des Bescheids, der die Schuld nicht festsetzt;
+  2028; maßgebend ist nach den Materialien das Jahr des Bescheids, der die Schuld nicht festsetzt;
   `daniel_nachweis`). Ohne Antrag, in die Schweiz oder
   nach Dubai sind die 29 425 Euro sofort fällig (`daniel_drittstaat`).
 * **Verkauf unter dem Wegzugswert:** Verkauft er den Bitcoin 2029 für 70 000 Euro, bleibt die Steuer auf
@@ -104,7 +104,7 @@ theorem daniel_drittstaat :
     abgabenschuld true (.wegzug .drittstaat) false = .sofortFaellig := by decide
 
 /-- Teil 5: Nachweispflicht: 107 000 Euro sind mehr als 100 000 Euro; für das Nachweisjahr 2027 bis
-    31. Dezember 2028 (Jahr des Bescheids nach unserer Lesart, hier angenommen 2027); bleibt der Nachweis aus,
+    31. Dezember 2028 (Jahr des Bescheids, der nicht festsetzt, nach den Materialien zu lit f; hier angenommen 2027); bleibt der Nachweis aus,
     ist die Schuld festzusetzen. -/
 theorem daniel_nachweis :
     nachweispflicht (summeEinkuenfte [0, 3000000, -300000, 8000000]) = true ∧

@@ -87,10 +87,17 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
   ist keiner (`rueckkehr_kein_ausloeser`).
 * **Die Nachweispflicht beginnt erst über 100 000 Euro Einkünfte in einem Veranlagungsjahr
   (`nachweispflicht_grenze`: „mehr als“, also `<`), der Nachweis für ein Jahr ist bis zum 31. Dezember des
-  Folgejahres zu erbringen (`nachweis_frist_beispiel`).** Genau 100 000 Euro lösen sie nicht aus. **Lesart**:
-  lit f sagt „ausgehend von dem Jahr, in dem die Abgabenschuld nicht festgesetzt wurde“, also dem Jahr des
-  Bescheids, der sie nicht festsetzt; das kann nach dem Wegzugsjahr liegen. `nachweisFrist` nimmt dieses Jahr
-  als Eingabe. Die Pflicht gilt in der heutigen Fassung für Bescheide nach dem 30. Juni 2026 (§ 124b Z 493).
+  Folgejahres zu erbringen (`nachweis_frist_beispiel`).** Genau 100 000 Euro lösen sie nicht aus. Lit f sagt
+  „ausgehend von dem Jahr, in dem die Abgabenschuld nicht festgesetzt wurde“. **Materialien** (ErläutRV 504 BlgNR
+  28. GP, Budgetmaßnahmengesetz 2026, zu Z 1 und 3, § 27 Abs 6 Z 1 lit f): Der Nachweis soll „jährlich erbracht
+  werden, ausgehend von dem Jahr, in dem die Abgabenschuld bescheidmäßig nicht festgesetzt wurde“, und zwar „jeweils
+  bis zum Ablauf des der bescheidmäßigen Nichtfestsetzung folgenden Jahres“; im Beispiel: „Nichtfestsetzung der
+  Abgabenschuld erfolgte im Jahr X1: der Nachweis ist erstmals bis zum 31.12.X2 zu erbringen“. Maßgeblich ist also
+  das Jahr des Bescheids, der nicht festsetzt, nicht das Wegzugsjahr (Wegzug 2027, Bescheid 2028: erster Nachweis
+  bis 31. 12. 2029 für den Stand zum 31. 12. 2028, `nachweis_bescheidjahr_beispiel`). Eine Entscheidung eines
+  Gerichts oder einen Erlass dazu fand sich nicht (die EStR 2000 sind älter als die Regierungsvorlage und können dazu
+  noch nichts enthalten). `nachweisFrist` nimmt das Bescheidjahr als Eingabe. Die Pflicht gilt für Bescheide nach dem
+  30. Juni 2026 (§ 124b Z 493 lit b).
 * **Die Wertminderung nach dem Wegzug mindert die Schuld höchstens bis null, nie darüber
   (`bemessung_nie_ueber_wegzugswert`, `verkauf_unter_kosten_keine_schuld`)**; steigt der Wert, bleibt die Schuld
   beim Wegzugswert (`verkauf_ueber_wegzugswert_gedeckelt`). Die Steuer auf die spätere Wertsteigerung im Ausland
@@ -229,8 +236,8 @@ def nachweispflicht (einkuenfte : Int) : Bool := decide (10000000 < einkuenfte)
 def summeEinkuenfte (l : List Int) : Int := l.foldl (· + ·) 0
 
 /-- Lit f: Der Nachweis für ein Jahr ist bis zum Ablauf des folgenden Jahres zu erbringen.
-    `nachweisjahr`: das Jahr, in dem die Abgabenschuld nicht festgesetzt wurde (**Lesart**: Jahr des Bescheids),
-    danach jedes Jahr. -/
+    `nachweisjahr`: das Jahr, in dem die Abgabenschuld nicht festgesetzt wurde, nach den Materialien (ErläutRV
+    504 BlgNR 28. GP) das Jahr des Bescheids, der nicht festsetzt; danach jedes Jahr. -/
 def nachweisFrist (nachweisjahr : Nat) : Datum := ⟨nachweisjahr + 1, 12, 31⟩
 
 /-- Ist der Nachweis (Abgabetag) rechtzeitig? -/
@@ -352,10 +359,17 @@ theorem nachweispflicht_monoton (a b : Int) (hab : a ≤ b) (h : nachweispflicht
   simp only [nachweispflicht, decide_eq_true_eq] at *
   omega
 
-/-- Nachweis für das Wegzugsjahr 2027 ist bis zum 31. Dezember 2028 zu erbringen. -/
+/-- Nachweis für das Bescheidjahr 2027 ist bis zum 31. Dezember 2028 zu erbringen; Wegzug 2027 und Bescheid 2028
+    heißt: Bescheidjahr 2028, erster Nachweis bis 31. Dezember 2029 (Materialien, Beispiel X1/X2). -/
 theorem nachweis_frist_beispiel :
     nachweisFrist 2027 = ⟨2028, 12, 31⟩ ∧ nachweisRechtzeitig 2027 ⟨2028, 12, 31⟩ = true ∧
     nachweisRechtzeitig 2027 ⟨2029, 1, 2⟩ = false := by decide
+
+/-- Wegzug im Juli 2027, Bescheid mit Nichtfestsetzung im Mai 2028: Maßgeblich ist 2028, der erste Nachweis ist bis
+    zum 31. Dezember 2029 zu erbringen. -/
+theorem nachweis_bescheidjahr_beispiel :
+    nachweisFrist 2028 = ⟨2029, 12, 31⟩ ∧ nachweisRechtzeitig 2028 ⟨2029, 6, 1⟩ = true ∧
+    nachweisRechtzeitig 2028 ⟨2030, 1, 2⟩ = false := by decide
 
 /-- Nachweisverletzung: Ohne Pflicht nie, mit Pflicht nur ohne Nachweis. -/
 theorem nachweisverletzung_beispiel :

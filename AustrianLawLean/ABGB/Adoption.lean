@@ -80,9 +80,20 @@ Wortlaut der Bestimmungen. Einzig einschlägig:
   Untauglichkeitsgründe der §§ 191 bis 195 ABGB sind im Sachwalterschaftsverfahren analog anzuwenden“.
   Das betrifft die Auswahl eines Sachwalters, nicht die Annahme an Kindesstatt; das Modul setzt es nicht
   um und führt es nur als Quelle an.
-Zur gemeinsamen Annahme durch eingetragene Partner und Lebensgefährten siehe „Nicht modelliert“ (VfGH
+Zur gemeinsamen Annahme durch eingetragene Partner und Lebensgefährten siehe „Spannungen“ (VfGH
 G119-120/2014 und G247/2021). Sonst keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den Wortlaut
 um.
+
+## Spannungen
+
+### Gemeinsame Annahme durch Lebensgefährten: Der VfGH liest § 191 Abs 2 ohne Beschränkung auf Ehegatten, § 200 Abs 1 Z 3 sagt weiter „verheiratet“
+**Art:** Höchstgericht
+
+**Wortlaut:** § 191 Abs 2 ABGB: „Ehegatten dürfen in der Regel nur gemeinsam annehmen.“ (`NOR40192993`); § 200 Abs 1 Z 3 ABGB: Widerruf, „wenn das Wahlkind durch mehr als eine Person angenommen worden ist, außer die Annehmenden sind im Zeitpunkt der Bewilligung miteinander verheiratet gewesen“ (`NOR40192997`).
+
+**Rechtsprechung:** VfGH G247/2021, 6. 12. 2021, Pkt 2.5.4: „Der angefochtene §191 Abs2 ABGB enthält – anders als die vom Verfassungsgerichtshof im Verfahren VfSlg 19.942/2014 insofern aufgehobene Vorgängerbestimmung – keine Beschränkung der gemeinsamen Adoption auf Ehegatten.“ Pkt 2.6: „Da die angefochtene Bestimmung somit dahin auszulegen ist, dass sie einer Adoption durch Lebensgefährten – bei Vorliegen der allgemeinen Voraussetzungen – nicht entgegensteht, ist der vorliegende Antrag auf Aufhebung des §191 Abs2 ABGB abzuweisen.“ Zu § 200 Abs 1 Z 3 sagt das Erkenntnis nichts; die Bestimmung kommt nur in der Äußerung der Bundesregierung vor (zum fehlenden untrennbaren Zusammenhang). Eine OGH-Entscheidung zur gemeinsamen Annahme durch Lebensgefährten nach diesem Erkenntnis fand sich nicht (RIS-Volltextsuche, 5. 12. 2026). Der VfGH hatte schon in G119-120/2014 (11. 12. 2014, Pkt 3.3, zur Antragslegitimation, also kein Spruch) bemerkt, Z 3 „verlöre jedoch bei einer allfälligen Aufhebung der zulässigerweise angefochtenen Bestimmungen durch den Verfassungsgerichtshof in Bezug auf eingetragene Partner von vorneherein ihren Anwendungsbereich“.
+
+**Modell:** § 191 Abs 2 folgt dem VfGH: Lebensgefährten und eingetragene Partner sind kein Hindernis (`Paarbeziehung.lebensgefaehrten`, `Paarbeziehung.eingetragenePartner`). Zwei Annehmende ohne jede Paarbeziehung (`keine`) meldet das Modell als Hindernis `mehrereOhnePaarbeziehung`; das ist eine Lesart (der VfGH spricht nur von Personen in Lebensgemeinschaft). Für den Widerruf nach § 200 Abs 1 Z 3 folgt `AdoptionEnde.widerrufsgruende` ebenfalls einer Lesart: Z 3 trifft nur noch Annehmende ohne Paarbeziehung; eine Entscheidung dazu gibt es nicht. Nach dem reinen Wortlaut wäre auch die Annahme durch Lebensgefährten widerrufbar (`AdoptionEnde.widerrufsgruendeWortlaut`). Der Unterschied am Beispiel: `AdoptionEnde.lebensgefaehrten_wortlaut_ne_lesart`.
 
 ## Altersberechnung (Konvention)
 
@@ -120,20 +131,9 @@ bewilligen“ heißt hier nur: kein Hindernis im Modell).
   dem Vertrag (§ 192 Abs 1 Satz 3), Genehmigungsfreiheit der Vertretungshandlungen (§ 192 Abs 4).
 * Die Rechtsfolgen der Anhörung (§ 196): Das Modell sagt nur, wer ein Recht auf Anhörung hat, nicht,
   was eine unterbliebene Anhörung bewirkt.
-* Eingetragene Partner als Annehmende: § 191 Abs 2 spricht nur von Ehegatten, § 200 Abs 1 Z 3 nur von
-  „miteinander verheiratet“. Der VfGH hat im Erkenntnis G119-120/2014 vom 11. Dezember 2014
-  (VfSlg. 19.942/2014) den ersten Satz des § 191 Abs 2 ABGB idF BGBl. I Nr. 15/2013 und § 8 Abs 4 EPG
-  (Verbot der gemeinsamen Annahme durch eingetragene Partner) mit Ablauf des 31. Dezember 2015 aufgehoben
-  und dabei zu § 200 Abs 1 Z 3 ausgeführt, diese Bestimmung „verlöre […] bei einer allfälligen Aufhebung
-  […] in Bezug auf eingetragene Partner von vorneherein ihren Anwendungsbereich“ (Prüfung der Antragslegitimation,
-  Punkt 3.3; eine Bemerkung zur Zulässigkeit, nicht der Spruch, und der Wortlaut von Z 3 ist unverändert).
-  Eingetragene Partner können also gemeinsam annehmen, ein Widerruf nach Z 3 trifft sie nach dieser
-  Bemerkung nicht; im Modell heißt
-  `zweiterVerheiratetMitErstem = true` deshalb: Ehegatten **oder eingetragene Partner**. Lebensgefährten:
-  Nach VfGH G247/2021 vom 6. Dezember 2021 steht § 191 Abs 2 in der Fassung BGBl. I Nr. 59/2017 einer
-  Annahme durch Lebensgefährten nicht entgegen; das Modell behandelt sie mit `false` weiterhin als
-  Hindernis (`mehrereNichtVerheiratet`) und weicht damit von dieser Entscheidung ab (nicht modelliert,
-  siehe Issue #92).
+* Gemeinsame Annahme durch eingetragene Partner und Lebensgefährten: siehe `## Spannungen`. Das Modell
+  kennt die Beziehung der beiden Annehmenden als `Paarbeziehung`; ob zwei Personen ohne jede Paarbeziehung
+  gemeinsam annehmen können, ist nicht entschieden (Lesart, siehe unten).
 * Die Liste `zustimmungen` füllt der Aufrufer mit den im Einzelfall zustimmungsberechtigten Personen; das
   Modell leitet nicht ab, wer nach § 195 Abs 1 zustimmen müsste. Eine leere Liste heißt: keine
   Zustimmung erforderlich, nicht: Zustimmung liegt vor.
@@ -201,15 +201,27 @@ inductive Ehe where
   | verheiratet (ausnahme : Ausnahme)
   deriving DecidableEq, Repr
 
-/-- Der Antrag auf Annahme: ein Annehmender oder zwei Ehegatten. -/
+/-- Die Beziehung zweier gemeinsam Annehmender zueinander (§ 191 Abs 2, § 200 Abs 1 Z 3). -/
+inductive Paarbeziehung where
+  /-- Miteinander verheiratet. -/
+  | verheiratet
+  /-- Eingetragene Partner (VfGH G119-120/2014: das Verbot ist aufgehoben). -/
+  | eingetragenePartner
+  /-- Lebensgefährten (VfGH G247/2021, Pkt 2.5.4 und 2.6: § 191 Abs 2 steht der Annahme nicht entgegen). -/
+  | lebensgefaehrten
+  /-- Keine Paarbeziehung. Entschieden ist der Fall nicht; Lesart: wie früher ein Hindernis. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- Der Antrag auf Annahme: ein Annehmender oder zwei gemeinsam Annehmende. -/
 structure Antrag where
   erster : Annehmender
   /-- Ein zweiter Annehmender (gemeinsame Annahme). -/
   zweiter : Option Annehmender := none
-  /-- Sind beide miteinander verheiratet oder eingetragene Partner (VfGH G119-120/2014: § 200 Abs 1 Z 3
-      trifft eingetragene Partner nicht)? (Nur für `zweiter = some _`; sonst widerruft § 200 Abs 1
-      Z 3, daher hier schon als Hindernis.) Lebensgefährten: siehe „Nicht modelliert“. -/
-  zweiterVerheiratetMitErstem : Bool := true
+  /-- Beziehung der beiden Annehmenden (nur für `zweiter = some _`). Verheiratete, eingetragene Partner und
+      Lebensgefährten sind kein Hindernis; ohne Paarbeziehung meldet das Modell ein Hindernis (Lesart),
+      siehe „Spannungen“. -/
+  beziehung : Paarbeziehung := .verheiratet
   /-- Familienstand des ersten Annehmenden, wenn er allein annimmt (§ 191 Abs 2). -/
   ehe : Ehe := .ledig
   deriving DecidableEq, Repr
@@ -396,8 +408,9 @@ inductive Hindernis where
   | vermoegenssorge
   /-- § 191 Abs 2: Ein Ehegatte nimmt allein an, ohne Ausnahme. -/
   | ehegatteAllein
-  /-- § 200 Abs 1 Z 3: Mehrere Annehmende, nicht miteinander verheiratet. -/
-  | mehrereNichtVerheiratet
+  /-- Lesart: Mehrere Annehmende ohne jede Paarbeziehung (der VfGH hat G247/2021 nur Lebensgefährten
+      entschieden; zur Verbindung mit § 200 Abs 1 Z 3 siehe „Spannungen“). -/
+  | mehrereOhnePaarbeziehung
   /-- § 194 Abs 1 Satz 1: Wohl oder Beziehung fehlt (minderjähriges Wahlkind). -/
   | wohlOderBeziehungFehlt
   /-- § 194 Abs 1 Satz 2: kein Nachweis eines engen Verhältnisses (volljähriges Wahlkind). -/
@@ -439,7 +452,7 @@ def Annehmender.hindernisse (a : Annehmender) (w : Wahlkind) (stichtag : Datum) 
 /-- Hindernisse aus der Zahl und dem Familienstand der Annehmenden (§ 191 Abs 2). -/
 def Antrag.eheHindernisse (a : Antrag) : List Hindernis :=
   match a.zweiter with
-  | some _ => wenn (!a.zweiterVerheiratetMitErstem) .mehrereNichtVerheiratet
+  | some _ => wenn (a.beziehung == .keine) .mehrereOhnePaarbeziehung
   | none => match a.ehe with
     | .ledig => []
     | .verheiratet ausnahme => wenn (!ausnahme.vorliegt) .ehegatteAllein
@@ -615,11 +628,20 @@ example : ({ lageOk with antrag := { erster := stefan, ehe := .verheiratet {} } 
 example : ({ lageOk with antrag := { erster := { geburt := ⟨2014, 6, 1⟩ } } } : Lage).hindernisse =
     [.unter25, .nichtAelterAlsWahlkind] := by decide
 
-/-- Beide Ehegatten gemeinsam, aber nicht verheiratet. -/
+/-- Zwei Annehmende ohne jede Paarbeziehung (Lesart: Hindernis). -/
 def lageUnverheiratetZu2 : Lage :=
-  { lageOk with antrag := { erster := stefan, zweiter := some stefan, zweiterVerheiratetMitErstem := false } }
+  { lageOk with antrag := { erster := stefan, zweiter := some stefan, beziehung := .keine } }
 
-example : lageUnverheiratetZu2.hindernisse = [.mehrereNichtVerheiratet] := by decide
+example : lageUnverheiratetZu2.hindernisse = [.mehrereOhnePaarbeziehung] := by decide
+
+/-- Lebensgefährten, eingetragene Partner und Ehegatten nehmen gemeinsam an: kein Hindernis aus
+    § 191 Abs 2 (VfGH G247/2021, Pkt 2.5.4 und 2.6; G119-120/2014). -/
+def lageLebensgefaehrten : Lage :=
+  { lageOk with antrag := { erster := stefan, zweiter := some stefan, beziehung := .lebensgefaehrten } }
+
+example : lageLebensgefaehrten.hindernisse = [] := by decide
+example : ({ lageLebensgefaehrten with antrag := { lageLebensgefaehrten.antrag with beziehung := .eingetragenePartner } } : Lage).hindernisse = [] := by decide
+example : ({ lageLebensgefaehrten with antrag := { lageLebensgefaehrten.antrag with beziehung := .verheiratet } } : Lage).hindernisse = [] := by decide
 
 /-- Wer schließt den Vertrag: das Kind mit 12 nicht, mit 15 schon (Vermutung bei Mündigen). -/
 example : jonas.schliesst heute = .gesetzlicherVertreter := by decide

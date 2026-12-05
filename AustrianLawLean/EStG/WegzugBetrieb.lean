@@ -58,6 +58,18 @@ Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, a
   Informationsaustausch besteht“. (Zur alten Fassung ohne Ratenzahlung; sie erklärt, warum das Gesetz
   EU/EWR-Staaten und andere Staaten unterschiedlich behandelt. Das ist **Lehre**, kein Satz des Modells.)
 
+## Verwaltungspraxis (Richtlinie, bindet keine Gerichte)
+
+EStR 2000 Rz 2518b (eingefügt durch den EStR-Wartungserlass 2018, BMF-010203/0171-IV/6/2018 vom 7. Mai
+2018, Findok; im Wartungserlass 2024 nicht geändert; Abschnitt 6.13.5
+„Ratenzahlungskonzept ab dem 1.1.2016 (§ 6 Z 6 lit. c bis e EStG 1988 idF JStG 2018)“): „Entsprechend der
+bisherigen Rechtslage (siehe Rz 2517c) ist die Möglichkeit der Entrichtung der Steuerschuld in Raten bei der
+Überführung von Wirtschaftsgütern oder Betriebsstätten auf Überführungen innerhalb eines einheitlichen
+Betriebes desselben Steuerpflichtigen (einschließlich der grenzüberschreitenden Verlegung des einheitlichen
+Betriebes als solchem) eingeschränkt.“ Das entspricht dem Wortlaut von lit c erster Teilstrich. Eine
+Entscheidung eines Gerichts dazu fand sich nicht (VwGH-Rechtssätze zu § 6 Z 6 nur zur Altfassung, RIS
+5. 12. 2026).
+
 ## Befunde
 
 * **Bleibt der Betrieb im Inland, löst der Wegzug der Person nichts nach § 6 Z 6 aus
@@ -67,6 +79,11 @@ Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, a
   der Lage (`Lage`).
 * **Ratenzahlung gibt es nur auf Antrag und nur in einen EU/EWR-Staat (`raten_nur_eu_auf_antrag`).** Ein
   Drittstaat (etwa Dubai) macht die ganze Schuld sofort fällig.
+* **Überführung an einen anderen Rechtsträger mit Verbindung nach lit a gibt keine Raten
+  (`verbundener_keine_raten`):** Ein Einzelunternehmer, der ein Wirtschaftsgut an eine EU-Kapitalgesellschaft
+  überführt, an der er zu mehr als 25 % beteiligt ist, löst den Tatbestand aus (lit a, dritter Teilstrich),
+  bekommt aber keine Raten: lit c nennt nur die Überführung „innerhalb eines Betriebes desselben
+  Steuerpflichtigen“ und die Verlegung von Betrieben oder Betriebsstätten, und EStR 2000 Rz 2518b sagt dasselbe.
 * **Anlagevermögen fünf, Umlaufvermögen zwei Jahre** (`ratenAnzahl`); die Raten sind gleichmäßig auf den
   Cent (`raten_gleichmaessig`) und ergeben zusammen die Schuld (`raten_summe`). Die erste Rate ist einen
   Monat nach dem Bescheid fällig, die weiteren am 30. Juni der Folgejahre (`ratenTermine`).
@@ -79,12 +96,10 @@ Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, a
 
 ## Nicht modelliert
 
-* Die vier Verbindungen von lit a (gleicher Steuerpflichtiger, Mitunternehmer, wesentliche Beteiligung,
-  gemeinsame Kontrolle), sonstige Leistungen, Fremdvergleichswert (als Eingabe), § 16 Abs 1a UmgrStG. Lit c
-  gibt Raten im ersten Teilstrich nur bei Überführung „innerhalb eines Betriebes desselben Steuerpflichtigen“
-  oder Verlegung von Betrieben und Betriebsstätten; `Lage.ueberfuehrt` steht dafür (Überführung an einen
-  anderen Rechtsträger mit Verbindung nach lit a hat im EU/EWR-Fall keine Raten, ist hier nicht
-  unterschieden).
+* Die vier Verbindungen von lit a im Einzelnen (gleicher Steuerpflichtiger, Mitunternehmer, wesentliche
+  Beteiligung, gemeinsame Kontrolle; das Modell unterscheidet nur „innerhalb eines Betriebes“ von „an einen
+  anderen Rechtsträger“, `Lage.ueberfuehrtAnVerbundenen`), sonstige Leistungen, Fremdvergleichswert (als
+  Eingabe), § 16 Abs 1a UmgrStG.
 * Anteilige Zuordnung der Schuld auf Anlage- und Umlaufvermögen: **Annahme** (im Verhältnis der
   aufgedeckten stillen Reserven), der Wortlaut sagt nur, dass die Raten je Vermögensart so lange laufen.
 * Rate „in zu geringer Höhe“, Bekanntgabe des Bescheides als Datum (Eingabe), lit f und g im Einzelnen
@@ -117,9 +132,12 @@ inductive Lage where
       bestehen (Parameter; **Anwendung**, siehe Dateikopf). -/
   | bleibtImInland
   /-- lit a: Überführung von Wirtschaftsgütern innerhalb eines Betriebes desselben Steuerpflichtigen oder
-      Verlegung des Betriebs in den Staat `ziel` (nur dafür gibt lit c Raten; **Annahme**: andere Überführungen
-      nach lit a sind nicht unterschieden). -/
+      Verlegung des Betriebs in den Staat `ziel` (nur dafür gibt lit c erster Teilstrich Raten). -/
   | ueberfuehrt (ziel : Zielstaat)
+  /-- lit a (zweiter bis vierter Teilstrich): Überführung an einen anderen Rechtsträger mit Verbindung nach
+      lit a (Mitunternehmer, Beteiligung über 25 %, gemeinsame Kontrolle) in den Staat `ziel`. Tatbestand ja,
+      Raten nein (lit c erster Teilstrich; EStR 2000 Rz 2518b). -/
+  | ueberfuehrtAnVerbundenen (ziel : Zielstaat)
   /-- lit b: sonstiger Umstand, der das Besteuerungsrecht gegenüber `ziel` einschränkt. -/
   | sonstigerUmstand (ziel : Zielstaat)
   deriving DecidableEq, Repr
@@ -128,14 +146,17 @@ inductive Lage where
 def tatbestand : Lage → Bool
   | .bleibtImInland => false
   | .ueberfuehrt _ => true
+  | .ueberfuehrtAnVerbundenen _ => true
   | .sonstigerUmstand _ => true
 
-/-- § 6 Z 6 lit c: Raten gibt es nur auf Antrag und nur bei Überführung, Verlegung oder
-    Einschränkung gegenüber einem EU/EWR-Staat. -/
+/-- § 6 Z 6 lit c: Raten gibt es nur auf Antrag und nur bei Überführung innerhalb eines Betriebes,
+    Verlegung oder Einschränkung gegenüber einem EU/EWR-Staat; die Überführung an einen Verbundenen gibt
+    keine Raten (erster Teilstrich, EStR 2000 Rz 2518b). -/
 def ratenMoeglich (l : Lage) (antrag : Bool) : Bool :=
   antrag && match l with
     | .bleibtImInland => false
     | .ueberfuehrt z => z.istEuEwr
+    | .ueberfuehrtAnVerbundenen _ => false
     | .sonstigerUmstand z => z.istEuEwr
 
 /-- § 6 Z 6 lit a: aufgedeckte stille Reserve (Cent) = Fremdvergleichswert minus Buchwert; bei einem
@@ -211,6 +232,13 @@ theorem raten_nur_eu_auf_antrag :
     ratenMoeglich (.ueberfuehrt .drittstaat) true = false ∧
     ratenMoeglich (.sonstigerUmstand .euEwr) true = true ∧
     ratenMoeglich (.sonstigerUmstand .drittstaat) true = false := by decide
+
+/-- Überführung an einen Verbundenen in den EU/EWR-Raum: Tatbestand, aber auch mit Antrag keine Raten
+    (Gegenstück zu `ueberfuehrt`, das mit Antrag Raten gibt). -/
+theorem verbundener_keine_raten :
+    tatbestand (.ueberfuehrtAnVerbundenen .euEwr) = true ∧
+    ratenMoeglich (.ueberfuehrtAnVerbundenen .euEwr) true = false ∧
+    ratenMoeglich (.ueberfuehrt .euEwr) true = true := by decide
 
 /-- Ohne Antrag gibt es nie Raten. -/
 theorem keine_raten_ohne_antrag (l : Lage) : ratenMoeglich l false = false := by

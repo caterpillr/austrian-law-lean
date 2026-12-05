@@ -48,8 +48,8 @@ EStG (Immobilienertragsteuer, Wertpapiere, Altbestand, Krypto, Kapitalertrag), v
 * **Halten (`halten_pro_jahr`):** Das Einfamilienhaus kostet 216,10 Euro Grundsteuer im Jahr (Hebesatz
   500 Prozent) und keine Bodenwertabgabe; das unbebaute Baugrundstück 161,75 Euro Grundsteuer
   **und** 34 Euro Bodenwertabgabe (1 Prozent von 3 400 Euro, dem Teil des Einheitswerts von 18 000 Euro
-  über 14 600 Euro; Lesart „soweit dieser 14 600 Euro übersteigt“, bei der Gegenlesart „ganzer
-  Einheitswert“ wären es 180 Euro). Vermögensteuer fällt keine an
+  über 14 600 Euro, „soweit dieser 14 600 Euro übersteigt“, so rechnet auch der UFS Klagenfurt in
+  RV/0049-K/09; bei der Gegenlesart „ganzer Einheitswert“ wären es 180 Euro). Vermögensteuer fällt keine an
   (`keine_vermoegensteuer_im_modell`): das Vermögensteuergesetz 1954 ist auf Sachverhalte nach dem
   31. 12. 1993 nicht mehr anzuwenden (§ 25a idF BGBl. Nr. 818/1993).
 * **Verkauf nach Erbe (`verkauf_nach_erbe`):** Immobilienertragsteuer 30 Prozent des Gewinns von

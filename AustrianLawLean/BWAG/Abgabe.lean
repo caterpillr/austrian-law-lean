@@ -47,22 +47,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt wurde `ris.py judikatur` beim VwGH zu „Bodenwertabgabegesetz“, „BWAbgG“ und „BWAG“ (auch
-mit § 4): jeweils 0 Treffer. Es gibt im RIS keinen VwGH-Rechtssatz zum BWAG; die Lesart zu § 4 Abs 2
-unten ist deshalb ohne Rechtsprechung und als Lesart gekennzeichnet (Review 5. 12. 2026: Modelllesart
-auf „nur der Überschuss“ umgestellt, siehe `reviews/2026-12-05-ap89.md`).
+mit § 4): jeweils 0 Treffer; eine Volltextsuche nach „Bodenwertabgabe“ im RIS (VwGH) findet 31 Rechtssätze aus
+den Jahren 1962 bis 1994, keiner zur Berechnung nach § 4 Abs 2 (zwei zur Fassung für 1962 mit dem
+zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
+* **UFS Klagenfurt, 26. 3. 2010, GZ RV/0049-K/09** (Berufungsentscheidung zur Bodenwertabgabe 2009, Findok;
+  der UFS war die Berufungsbehörde der Finanzverwaltung vor dem BFG, kein Gericht): Im Spruch wird die
+  Bodenwertabgabe für 2009 „mit € 140,--“ festgesetzt. Die Begründung rechnet: „Maßgebender Einheitswert
+  € 28.600,--“, „-frei nach § 3 Abs. 2 Z 1 BWAG € 14.600“, „Bemessungsgrundlage € 14.000“, „Bodenwertabgabe
+  1 % € 140,--“. Das ist die Lesart des Modells (1 Prozent nur vom Teil über 14 600 Euro); die Auslegung war
+  dort nicht streitig und wird nicht begründet. Eine Entscheidung des VwGH oder eines Verwaltungsgerichts
+  dazu fand sich nicht.
 
 ## Befunde
 
 * **Unter 14 600 Euro nichts (`unter_grenze_befreit`):** Bei einem Einheitswert bis einschließlich
   14 600 Euro (1 460 000 Cent) entfällt die Abgabe (§ 3 Abs 2 Z 1).
-* **Ein Prozent nur vom Überschuss (Lesart, `betrag_ueber_grenze`):** § 4 Abs 2 sagt „1 vH des
+* **Ein Prozent nur vom Überschuss (`betrag_ueber_grenze`):** § 4 Abs 2 sagt „1 vH des
   maßgebenden Einheitswertes, soweit dieser 14 600 Euro übersteigt“. „Soweit“ begrenzt die Bemessung auf
   den Teil über 14 600 Euro: Das Modell liest einen Freibetrag, also 1 Prozent von Einheitswert minus
   14 600 Euro. § 3 Abs 2 Z 1 (bis einschließlich 14 600 Euro entfällt die Entrichtung) steht dazu nicht im
   Widerspruch, er stellt nur klar, dass unterhalb der Grenze nichts anfällt. Die andere Lesart (1 Prozent des
   **gesamten** Einheitswerts ab 14 600 Euro und einem Cent, dann wäre § 4 Abs 2 „soweit“ gleich „wenn“) ist
-  als `betragGanz` mitgeführt; sie ist nie niedriger (`ueberschuss_nie_mehr`). Mangels Rechtsprechung ist
-  das eine Zweifelsfrage (Issue-Kandidat im Review).
+  als `betragGanz` mitgeführt; sie ist nie niedriger (`ueberschuss_nie_mehr`). Die Entscheidung UFS
+  RV/0049-K/09 (siehe oben, keine höchstgerichtliche) rechnet mit dem Überschuss.
 * **Befreit, wo keine Grundsteuer anfällt (`ohne_grundsteuer_befreit`):** Wer keine Grundsteuer
   schuldet, schuldet auch keine Bodenwertabgabe (§ 3 Abs 1).
 * **Nur unbebaut (`bebaut_kein_gegenstand`):** Ein bebautes Grundstück ist kein Abgabegegenstand.
@@ -149,11 +156,11 @@ inductive Ergebnis where
   | abgabe (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 in der Gegenlesart: 1 vH des gesamten Einheitswertes (Cent, abgerundet; das Gesetz regelt
+/-- § 4 Abs 2 in der Gegenlesart (nicht die der Entscheidung UFS RV/0049-K/09): 1 vH des gesamten Einheitswertes (Cent, abgerundet; das Gesetz regelt
     die Rundung nicht). Das Modell verwendet sie nicht (siehe `betragNurUeberschuss`). -/
 def betragGanz (ew : Nat) : Nat := ew / 100
 
-/-- § 4 Abs 2 in der Lesart des Modells („soweit dieser 14 600 Euro übersteigt“): 1 vH nur des Teils des
+/-- § 4 Abs 2 („soweit dieser 14 600 Euro übersteigt“), wie das Modell und UFS RV/0049-K/09 rechnen: 1 vH nur des Teils des
     Einheitswertes über 14 600 Euro (Cent, abgerundet; das Gesetz regelt die Rundung nicht). -/
 def betragNurUeberschuss (ew : Nat) : Nat := (ew - grenze) / 100
 
@@ -190,7 +197,7 @@ theorem unter_grenze_befreit (ew : Nat) (h : ew ≤ grenze) :
     beurteile { unbebaut := true, einheitswertCent := ew } = .entfaellt .untereGrenze := by
   simp [beurteile, h]
 
-/-- Befund (§ 4 Abs 2, Lesart): Über der Grenze, unbebaut und ohne Befreiung: 1 Prozent des
+/-- Befund (§ 4 Abs 2; UFS RV/0049-K/09 rechnet ebenso): Über der Grenze, unbebaut und ohne Befreiung: 1 Prozent des
     Einheitswerts, soweit er 14 600 Euro übersteigt. -/
 theorem betrag_ueber_grenze (ew : Nat) (h : grenze < ew) :
     beurteile { unbebaut := true, einheitswertCent := ew } = .abgabe ((ew - grenze) / 100) := by

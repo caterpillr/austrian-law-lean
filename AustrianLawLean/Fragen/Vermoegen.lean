@@ -56,10 +56,10 @@ open Vermoegen.Belastung in
 /-- **Frage:** Kostet mich ein unbebautes Baugrundstück mit Einheitswert 18 000 Euro im Jahr mehr als
     dasselbe Grundstück mit Haus (Hebesatz 500 Prozent)?
     **Antwort:** Ja, die Bodenwertabgabe von 34 Euro (1 Prozent des Teils des Einheitswerts über 14 600
-    Euro, also von 3 400 Euro) kommt zur Grundsteuer von 161,75 Euro dazu; mit Haus entfällt sie. Die
-    Auslegung von § 4 Abs 2 BWAG („soweit dieser 14 600 Euro übersteigt“) ist ohne Rechtsprechung: Das
-    Modell liest nur den Überschuss; nähme man 1 Prozent des ganzen Einheitswerts, wären es 180 Euro
-    (Gegenlesart). -/
+    Euro, also von 3 400 Euro) kommt zur Grundsteuer von 161,75 Euro dazu; mit Haus entfällt sie. Ebenso
+    rechnet der UFS Klagenfurt (26. 3. 2010, RV/0049-K/09: Einheitswert 28 600 Euro, Bemessungsgrundlage
+    14 000 Euro, Abgabe 140 Euro); eine höchstgerichtliche Entscheidung dazu fand sich nicht. Nähme man 1
+    Prozent des ganzen Einheitswerts, wären es 180 Euro (Gegenlesart). -/
 theorem frage_unbebaut_jaehrlich :
     let g : Grundstueck :=
       { verkehrswertCent := 15000000, grundstueckswertCent := 12000000, einheitswertCent := 1800000,

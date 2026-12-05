@@ -29,10 +29,13 @@ aus dem neuen Bestand verkauft, ihr Depot zu einer anderen Bank überträgt oder
   ETF von 2022 und Delta von 2020 sind Neubestand (`marianne_stichtag`). Für Anleihen und Derivate gilt
   der spätere Stichtag 31. März 2012, für Krypto der 28. Februar 2021: dieselbe Rechenregel
   `nachStichtag` mit anderen Stichtagen (`marianne_gleiche_regel_wie_krypto`).
-* **Welcher Teil von Alpha verkauft wird, ist Parameter:** Verkauf aus dem Altbestand
-  bringt 0 Euro Einkünfte, Verkauf aus dem Neubestand 2 000 Euro und 550 Euro Steuer
+* **Welcher Teil von Alpha verkauft wird, ist Parameter, mit Voreinstellung FIFO:** Verkauf aus dem
+  Altbestand bringt 0 Euro Einkünfte, Verkauf aus dem Neubestand 2 000 Euro und 550 Euro Steuer
   (`marianne_alpha_alt`, `marianne_alpha_neu`). Eine Reihenfolgeregel wie § 3 KryptowährungsVO steht in den
-  §§ 27, 27a EStG nicht.
+  §§ 27, 27a EStG nicht; die Richtlinie EStR 2000 Rz 6103e (keine Rechtsnorm) geht „grundsätzlich“ davon aus,
+  dass die früher erworbenen Wertpapiere zuerst veräußert werden. Danach stammen Mariannes 100 verkaufte
+  Alpha-Aktien aus dem Altbestand (`EStG/Wertpapiere`, `fifoAusAltbestand`), solange sie nichts anderes
+  belegt.
 * **Gleitender Durchschnittspreis:** Beim ETF-Sparplan sind es nach drei Käufen 1 000 Euro je 10 Stück;
   die Spesen zählen nicht (`marianne_etf`): Verkauf von 10 Stück für 1 500 Euro bringt 500 Euro Einkünfte.
 * **Ausschüttungsgleiche Erträge:** 2025 sind es 400 Euro, bis Ende 2025 insgesamt 600 Euro. Sie erhöhen die

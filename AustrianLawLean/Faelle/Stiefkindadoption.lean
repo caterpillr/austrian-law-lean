@@ -64,7 +64,8 @@ RIS, Fassung vom 5. Dezember 2026. Der Wortlaut steht in den importierten Module
   bejaht), Verfahrenskosten.
 * Die Höhe des Unterhalts (siehe `Unterhalt.lean`), Obsorge nach der Annahme, Staatsbürgerschaft,
   Pflichtteil von Jonas, die dritte und vierte Linie in der Erbfolge.
-* Eingetragene Partner und Lebensgefährten als Annehmende (§ 191 Abs 2 spricht nur von Ehegatten).
+* Gemeinsame Annahme durch eingetragene Partner und Lebensgefährten: siehe `ABGB/Adoption.lean`
+  (Abschnitt „Spannungen“, VfGH G119-120/2014 und G247/2021).
 
 Keine Rechtsauskunft. Siehe README.
 -/

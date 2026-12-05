@@ -77,6 +77,17 @@ theorem frage_mutter_bleibt :
     rang .wahleltern < rang .leiblicheEltern := by
   decide
 
+open ABGB.Adoption in
+/-- **Frage:** Wir sind Lebensgefährten, nicht verheiratet und nicht verpartnert, und wollen gemeinsam ein
+    Kind annehmen. Schließt § 191 Abs 2 ABGB das aus?
+    **Antwort:** Nein. Nach dem VfGH (G247/2021, Pkt 2.5.4 und 2.6) enthält § 191 Abs 2 keine Beschränkung
+    der gemeinsamen Annahme auf Ehegatten; das Gericht prüft im Einzelfall das Kindeswohl (§ 194 Abs 1).
+    Zwei Annehmende ganz ohne Paarbeziehung meldet das Modell dagegen als Hindernis (Lesart). -/
+theorem frage_lebensgefaehrten :
+    lageLebensgefaehrten.hindernisse = [] ∧
+    lageUnverheiratetZu2.hindernisse = [.mehrereOhnePaarbeziehung] := by
+  decide
+
 /-! ## Widerruf -/
 
 open ABGB.AdoptionEnde in

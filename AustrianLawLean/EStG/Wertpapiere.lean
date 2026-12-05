@@ -77,8 +77,17 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   im Wortlaut der §§ 27, 27a**: § 27a Abs 4 Z 3 bildet den Durchschnitt nur über Wirtschaftsgüter „im
   Sinne des § 27 Abs. 3 und 4“, also über den Neubestand (**Anwendung**: der Altbestand ist nach
   § 124b Z 185 nicht erfasst); wie ein Verkauf auf Alt- und Neubestand aufgeteilt wird, regeln die
-  §§ 27, 27a nicht (anders als § 3 KryptowährungsVO bei Krypto). Das Modell lässt die Zuordnung als
-  Parameter (`verkaufteAusAltbestand` im Fall 5.12).
+  §§ 27, 27a nicht (anders als § 3 KryptowährungsVO bei Krypto). **Verwaltungspraxis (Richtlinie, bindet
+  keine Gerichte):** EStR 2000 Rz 6103e (eingefügt durch den EStR-Wartungserlass 2013, BMF-010203/0252-VI/6/2013 vom 5. Juni
+  2013, Findok; in den Wartungserlässen 2018 und 2024 bis 2026 nicht geändert):
+  „Werden einzelne, sukzessiv erworbene Wertpapiere verkauft, ist für Zwecke der Abgrenzung von Alt- und
+  Neuvermögen grundsätzlich davon auszugehen, dass die früher erworbenen Wertpapiere zuerst veräußert
+  werden (FIFO-Verfahren).“ Kann der Steuerpflichtige den Bestand am 31. 12. 2010 (Aktien, Investmentfonds)
+  bzw. 31. 3. 2012 (sonstige Wirtschaftsgüter, Derivate) „anhand geeigneter Dokumente (insbesondere
+  Depotauszug) dokumentieren, kann eine Zuordnung durch den Steuerpflichtigen erfolgen“. Das Modell folgt
+  dem als Voreinstellung (`fifo_aus_altbestand`: zuerst der Altbestand); die Zuordnung bleibt Parameter
+  (`verkaufteAusAltbestand` im Fall 5.12), weil der Steuerpflichtige sie belegen kann. Eine Entscheidung
+  eines Gerichts dazu fand sich nicht (RIS-Volltextsuche).
 * **Aktien und Investmentfonds haben 27,5 %, Anleihen und Immobilienfonds nur, wenn sie einem unbestimmten
   Personenkreis angeboten wurden (`satz_oeffentlich_27_5`)**; sonst gilt der Tarif
   (`satz_privat_platziert_tarif`, nach § 27a Abs 2 Z 2 und Abs 2a). Der Wortlaut nennt als Fondsanteile in
@@ -159,6 +168,28 @@ def einkuenfteNachRegime (b : Behandlung) (erloes ak : Nat) : Option Int :=
   | .steuerfreiAltbestand => some 0
   | .spekulationsgeschaeftAlt => none
   | .altForderungswertpapier => none
+
+/-- EStR 2000 Rz 6103e (Richtlinie, keine Rechtsnorm): Voreinstellung für den Teilverkauf gleicher
+    Wertpapiere aus Alt- und Neubestand. „Die früher erworbenen Wertpapiere“ gelten „zuerst veräußert“ (FIFO):
+    Von `verkauft` Stücken kommen zuerst bis zu `alt` aus dem Altbestand, der Rest aus dem Neubestand.
+    Ergebnis: (Stück aus dem Altbestand, Stück aus dem Neubestand). Gilt nicht, wenn der Steuerpflichtige
+    den Bestand dokumentiert und anders zuordnet. -/
+def fifoAusAltbestand (alt verkauft : Nat) : Nat × Nat := (min alt verkauft, verkauft - alt)
+
+/-- Nach FIFO geht nichts verloren, und aus dem Neubestand wird erst verkauft, wenn der Altbestand
+    aufgebraucht ist. -/
+theorem fifo_aus_altbestand (alt verkauft : Nat) :
+    (fifoAusAltbestand alt verkauft).1 + (fifoAusAltbestand alt verkauft).2 = verkauft ∧
+      ((fifoAusAltbestand alt verkauft).2 = 0 ∨ (fifoAusAltbestand alt verkauft).1 = alt) := by
+  simp only [fifoAusAltbestand]
+  omega
+
+/-- Fall 5.12: 100 von 200 Alpha-Aktien (100 davon Altbestand) verkauft: alle 100 kommen aus dem
+    Altbestand, keine aus dem Neubestand. -/
+example : fifoAusAltbestand 100 100 = (100, 0) := by decide
+
+/-- Mehr als der Altbestand verkauft (150 von 200, 100 alt): 100 alt und 50 neu. -/
+example : fifoAusAltbestand 100 150 = (100, 50) := by decide
 
 /-! ## Besteuerung und Steuersatz -/
 

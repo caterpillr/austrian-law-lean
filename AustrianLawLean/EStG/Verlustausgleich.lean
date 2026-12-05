@@ -73,16 +73,28 @@ zweite Funktion zu schreiben, ebenso `Krypto.ausgleich` für den Jahresausgleich
   (§ 97 Abs 2)**: Sie veranlagt alle Einkünfte mit 27,5 % und rechnet die Kapitalertragsteuer an
   (`option_nie_mehr_steuer`, `beispiel_option_zwei_banken`).
 
+**Verwaltungspraxis (Erlass, bindet keine Gerichte):** EStR 2000 Rz 7751 (Erlass BMF-AV Nr. 66/2025,
+GZ 2025-0.171.410, 8. Mai 2025, „Einkommensteuerrichtlinien 2000 - Wartungserlass 2025“, Findok), Beispiel D:
+Gewinn 100 im Jänner, Verlust 200 im Juli, Gewinn 150 im September, alles im „Jahr X3“. Die Kapitalertragsteuer aus
+dem Jänner „kann dem Anleger aufgrund des Verlustes bei der Anleihenveräußerung wieder zur Gänze gutgeschrieben
+werden“, und: „Bei der Veräußerung der Aktien im September ist jener Teil der Verluste, der zu keiner
+KESt-Gutschrift geführt hat (100), gegen den Veräußerungsgewinn auszugleichen.“ Der durch die Gutschrift
+nicht verbrauchte Verlustteil bleibt also offen und wird mit späteren Gewinnen verrechnet; das ist das Modell
+(`beispiel_estr_d`). Über das Jahresende sagt der Erlass nichts.
+
 **Annahmen:** Das Kontomodell (`Konto`, `schritt`) bildet § 93 Abs 6 Z 1 bis 3 in Grundzügen nach:
-Es verarbeitet die Einkünfte **eines Kalenderjahres** in der Reihenfolge ihres Anfalls (`lauf`) und nimmt bei
-teilweise gedecktem Verlust (zu wenig einbehaltene Steuer) an, dass der Rest des Verlusts für spätere
-Gewinne desselben Jahres offen bleibt (Z 1: „zunächst negative und zeitgleich oder später positive“ Einkünfte, Z 3: nur
-einmal). Der Wortlaut des § 93 Abs 6 sagt weder dazu noch zum Kalenderjahr etwas; dass das Jahr die Grenze
-ist, folgt aus dem Jahresprinzip der Einkommensteuer und der Bescheinigung je Kalenderjahr (§ 96 Abs 5), und
-ein Vortrag ins Folgejahr steht nirgends. Jedes Jahr beginnt daher mit leerem Konto (`lauf` je Jahr
-aufrufen, `neues_jahr_leeres_konto`); ein am Jahresende offener Verlust bleibt nur für die Veranlagung
-(§ 97 Abs 2) übrig. „Zeitgleich“ ist als „vor dem nächsten Geschäft“ behandelt. Alle Beträge
-in Cent.
+Es verarbeitet die Einkünfte **eines Kalenderjahres** in der Reihenfolge ihres Anfalls (`lauf`). Der Rest
+eines nur teilweise durch einbehaltene Steuer gedeckten Verlusts bleibt für spätere Gewinne offen (Rz 7751,
+Beispiel D, siehe oben; Z 3: nur einmal). **Das Kalenderjahr als Grenze ist eine Lesart:** Der Wortlaut des
+§ 93 Abs 6 nennt kein Jahr. Dafür spricht, dass die Steuerreportingverordnung das Steuerreporting „für
+abgeschlossene Kalenderjahre“ verlangt (§ 1 Abs 1 SteuerreportingVO, BGBl. II Nr. 213/2024) und § 96 Abs 5
+EStG die „für den Verlustausgleich im Rahmen der Veranlagung zur Verfügung stehenden Verluste“ eines
+Kalenderjahres ausweisen lässt; ein Verlustabzug früherer Jahre ist nur für ordnungsmäßig ermittelte Verluste
+vorgesehen (§ 18 Abs 6 EStG). Eine Regel, die ausdrücklich sagt, dass der offene Rest am 31. Dezember für den
+Ausgleich der Bank verfällt oder ins Folgejahr geht, fand sich weder im Gesetz noch im Erlass. Jedes Jahr beginnt
+daher im Modell mit leerem Konto (`lauf` je Jahr aufrufen, `neues_jahr_leeres_konto`); ein am Jahresende offener
+Verlust bleibt nur für die Veranlagung (§ 97 Abs 2) übrig. „Zeitgleich“ ist als „vor dem nächsten Geschäft“
+behandelt. Alle Beträge in Cent.
 
 ## Nicht modelliert
 
@@ -246,6 +258,13 @@ theorem neues_jahr_leeres_konto :
 theorem beispiel_verlust_groesser :
     (lauf [30000, -200000]).gutschrift = 8250 ∧ (lauf [30000, -200000]).kest = 0 ∧
     0 < (lauf [30000, -200000]).verlustOffen := by decide
+
+/-- Beispiel D aus EStR 2000 Rz 7751 (Erlass BMF-AV Nr. 66/2025), Beträge in Cent: Gewinn 100 Euro, Verlust 200 Euro,
+    Gewinn 150 Euro. Die einbehaltene Steuer von 27,50 Euro wird ganz gutgeschrieben, der Verlustrest von
+    100 Euro wird mit dem späteren Gewinn ausgeglichen, es bleiben 13,75 Euro Steuer. -/
+theorem beispiel_estr_d :
+    (lauf [10000, -20000]).gutschrift = 2750 ∧ (lauf [10000, -20000]).verlustOffen = 10000 ∧
+    (lauf [10000, -20000, 15000]).kest = 1375 ∧ (lauf [10000, -20000, 15000]).verlustOffen = 0 := by decide
 
 /-- Jedes der vier Merkmale schließt aus (Z 4 lit a bis d); sonst nimmt das Depot teil. -/
 theorem depot_ausgeschlossen (b t p m : Bool) (h : b = true ∨ t = true ∨ p = true ∨ m = true) :

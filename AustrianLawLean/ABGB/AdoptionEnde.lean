@@ -1,3 +1,4 @@
+import AustrianLawLean.ABGB.Adoption
 import AustrianLawLean.ABGB.AdoptionWirkung
 
 /-!
@@ -59,6 +60,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
+Zu § 200 Abs 1 Z 3 und gemeinsamer Annahme durch Lebensgefährten: VfGH G247/2021 (Pkt 2.5.4, 2.6) äußert sich nur zu § 191 Abs 2, siehe „Spannungen“ in `Adoption.lean`.
+
 Abgefragt wurde beim OGH (Justiz) zu `ABGB §193` bis `§195` und `§199`; zu §§ 200 bis 203 keine eigene
 Abfrage, weil die Bestimmungen die Wirkungen der Annahme nur beenden und im Modul nichts über den Wortlaut
 hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adoption.lean`).
@@ -70,7 +73,9 @@ hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adopt
   trotzdem nicht schriftlich, widerruft das Gericht nur auf Antrag eines Vertragsteils, und nur bis fünf
   Jahre nach der Rechtskraft (§ 200 Abs 1 Z 5). Danach bleibt die Annahme bestehen. Alle anderen Gründe
   sind nicht befristet.
-* **Zwei Annehmende, nicht verheiratet: widerrufbar (`unverheiratete_zu_zweit_widerrufbar`).**
+* **Zwei Annehmende ohne Paarbeziehung: widerrufbar (`ohne_paarbeziehung_widerrufbar`).** Für Lebensgefährten und
+  eingetragene Partner folgt das Modell einer Lesart, nicht dem Wortlaut (`lebensgefaehrten_wortlaut_ne_lesart`,
+  siehe „Spannungen“ in `Adoption.lean`).
 * **Gutgläubige Dritte (`dritter_geschuetzt`):** Wer im Vertrauen auf die Gültigkeit Rechte erworben hat,
   muss den Widerruf nicht gegen sich gelten lassen (§ 200 Abs 3).
 * **Aufhebung auch durch gemeinsamen Antrag (`gemeinsamer_antrag_hebt_auf`):** Wahlelternteil und Wahlkind
@@ -105,6 +110,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.AdoptionEnde
 
 open AustrianLawLean.ABGB.AdoptionWirkung
+open AustrianLawLean.ABGB.Adoption (Paarbeziehung)
 
 /-! ## Widerruf (§ 200) -/
 
@@ -137,8 +143,10 @@ structure WiderrufLage where
   nachtraeglichZugestimmt : Bool := false
   /-- Z 3: Das Wahlkind ist durch mehr als eine Person angenommen worden. -/
   mehrAlsEineAnnehmende : Bool := false
-  /-- Z 3 Ausnahme: Die Annehmenden waren im Zeitpunkt der Bewilligung miteinander verheiratet. -/
-  annehmendeVerheiratet : Bool := true
+  /-- Z 3 Ausnahme („im Zeitpunkt der Bewilligung miteinander verheiratet“) und ihre Erweiterung:
+      Beziehung der Annehmenden zueinander. Die Lesart (siehe „Spannungen“ in `Adoption.lean`) nimmt
+      eingetragene Partner und Lebensgefährten von Z 3 aus. -/
+  beziehung : Paarbeziehung := .verheiratet
   /-- Z 4: Der Vertrag wurde ausschließlich oder vorwiegend in Namens- oder Scheinabsicht geschlossen. -/
   namensOderSchein : Bool := false
   /-- Z 5: Der Vertrag wurde schriftlich geschlossen. -/
@@ -147,14 +155,33 @@ structure WiderrufLage where
   monateSeitRechtskraft : Nat := 0
   deriving DecidableEq, Repr
 
-/-- § 200 Abs 1 ABGB: Alle erfüllten Widerrufsgründe, in der Reihenfolge der Ziffern. -/
+/-- § 200 Abs 1 Z 3 nach dem reinen Wortlaut: Nur Annehmende, die „im Zeitpunkt der Bewilligung miteinander
+    verheiratet gewesen“ sind, sind ausgenommen. -/
+def z3Wortlaut (l : WiderrufLage) : Bool := l.mehrAlsEineAnnehmende && l.beziehung != .verheiratet
+
+/-- § 200 Abs 1 Z 3 nach der Lesart des Modells (Lesart, keine Entscheidung): Die Ausnahme gilt auch für
+    eingetragene Partner und Lebensgefährten, denn der VfGH hat die gemeinsame Annahme durch sie für
+    zulässig erklärt (G119-120/2014, G247/2021); Z 3 trifft nur Annehmende ohne Paarbeziehung. -/
+def z3Lesart (l : WiderrufLage) : Bool := l.mehrAlsEineAnnehmende && l.beziehung == .keine
+
+/-- § 200 Abs 1 ABGB: Alle erfüllten Widerrufsgründe, in der Reihenfolge der Ziffern (Z 3 nach der
+    Lesart `z3Lesart`). -/
 def widerrufsgruende (l : WiderrufLage) : List Widerrufsgrund :=
   (if l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort
    then [Widerrufsgrund.annehmenderNichtEntscheidungsfaehig] else []) ++
   (if l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt
    then [Widerrufsgrund.wahlkindNichtEntscheidungsfaehig] else []) ++
-  (if l.mehrAlsEineAnnehmende && !l.annehmendeVerheiratet
-   then [Widerrufsgrund.mehrereNichtVerheiratet] else []) ++
+  (if z3Lesart l then [Widerrufsgrund.mehrereNichtVerheiratet] else []) ++
+  (if l.namensOderSchein then [Widerrufsgrund.namensOderScheinabsicht] else []) ++
+  (if !l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60) then [Widerrufsgrund.nichtSchriftlich] else [])
+
+/-- Wie `widerrufsgruende`, aber Z 3 nach dem reinen Wortlaut (`z3Wortlaut`). -/
+def widerrufsgruendeWortlaut (l : WiderrufLage) : List Widerrufsgrund :=
+  (if l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort
+   then [Widerrufsgrund.annehmenderNichtEntscheidungsfaehig] else []) ++
+  (if l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt
+   then [Widerrufsgrund.wahlkindNichtEntscheidungsfaehig] else []) ++
+  (if z3Wortlaut l then [Widerrufsgrund.mehrereNichtVerheiratet] else []) ++
   (if l.namensOderSchein then [Widerrufsgrund.namensOderScheinabsicht] else []) ++
   (if !l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60) then [Widerrufsgrund.nichtSchriftlich] else [])
 
@@ -181,16 +208,23 @@ theorem muendlich_widerrufbar_nur_fuenf_jahre (l : WiderrufLage) (h : l.schriftl
     Widerrufsgrund.nichtSchriftlich ∈ widerrufsgruende l ↔ l.monateSeitRechtskraft ≤ 60 := by
   simp [widerrufsgruende, h]
 
-/-- § 200 Abs 1 Z 3: Wurde das Wahlkind von mehreren Personen angenommen, die nicht miteinander
-    verheiratet waren, ist die Bewilligung zu widerrufen. -/
-theorem unverheiratete_zu_zweit_widerrufbar (l : WiderrufLage) (h1 : l.mehrAlsEineAnnehmende = true)
-    (h2 : l.annehmendeVerheiratet = false) : widerrufbar l = true := by
+/-- § 200 Abs 1 Z 3: Wurde das Wahlkind von mehreren Personen angenommen, die keine Paarbeziehung haben,
+    ist die Bewilligung zu widerrufen (Wortlaut und Lesart stimmen hier überein). -/
+theorem ohne_paarbeziehung_widerrufbar (l : WiderrufLage) (h1 : l.mehrAlsEineAnnehmende = true)
+    (h2 : l.beziehung = .keine) : widerrufbar l = true := by
   have hm : Widerrufsgrund.mehrereNichtVerheiratet ∈ widerrufsgruende l := by
-    simp [widerrufsgruende, h1, h2]
+    simp [widerrufsgruende, z3Lesart, h1, h2]
   unfold widerrufbar
   cases hl : widerrufsgruende l with
   | nil => rw [hl] at hm; simp at hm
   | cons _ _ => rfl
+
+/-- Der Unterschied zwischen Wortlaut und Lesart am Beispiel: Zwei Lebensgefährten haben gemeinsam
+    angenommen. Nach dem reinen Wortlaut von § 200 Abs 1 Z 3 wäre die Bewilligung zu widerrufen, nach der
+    Lesart des Modells nicht (eine Entscheidung dazu gibt es nicht). -/
+theorem lebensgefaehrten_wortlaut_ne_lesart :
+    widerrufsgruendeWortlaut { mehrAlsEineAnnehmende := true, beziehung := .lebensgefaehrten } ≠
+      widerrufsgruende { mehrAlsEineAnnehmende := true, beziehung := .lebensgefaehrten } := by decide
 
 /-- § 200 Abs 3 Satz 1: Gegen einen gutgläubigen Dritten wirkt der Widerruf nicht. -/
 theorem dritter_geschuetzt : widerrufGegenDritten true = false := by decide
@@ -334,9 +368,13 @@ example : widerrufsgruende { wahlkindNichtEntscheidungsfaehigSelbst := true } =
     [.wahlkindNichtEntscheidungsfaehig] := by decide
 example : widerrufsgruende { wahlkindNichtEntscheidungsfaehigSelbst := true, nachtraeglichZugestimmt := true } =
     [] := by decide
-example : widerrufsgruende { mehrAlsEineAnnehmende := true, annehmendeVerheiratet := false } =
+example : widerrufsgruende { mehrAlsEineAnnehmende := true, beziehung := .keine } =
     [.mehrereNichtVerheiratet] := by decide
 example : widerrufsgruende { mehrAlsEineAnnehmende := true } = [] := by decide
+example : widerrufsgruende { mehrAlsEineAnnehmende := true, beziehung := .lebensgefaehrten } = [] := by decide
+example : widerrufsgruende { mehrAlsEineAnnehmende := true, beziehung := .eingetragenePartner } = [] := by decide
+example : widerrufsgruendeWortlaut { mehrAlsEineAnnehmende := true, beziehung := .lebensgefaehrten } =
+    [.mehrereNichtVerheiratet] := by decide
 example : widerrufsgruende { namensOderSchein := true } = [.namensOderScheinabsicht] := by decide
 example : widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 60 } = [.nichtSchriftlich] := by decide
 example : widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 61 } = [] := by decide
