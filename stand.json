@@ -17030,6 +17030,72 @@
         "AustrianLawLean/Faelle/Akkubrand.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40148282",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40148283",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40148284",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40153328",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40270761",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12014359",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -19957,6 +20023,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AHG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
       ]
     }
   ],
