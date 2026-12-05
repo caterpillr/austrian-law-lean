@@ -487,3 +487,9 @@ import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GrStG.Befreiung
 import AustrianLawLean.GrStG.Steuer
+import AustrianLawLean.Faelle.Kindergartenpflicht
+import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.NOeKGG.Anschluss
+import AustrianLawLean.NOeKGG.Besuch
+import AustrianLawLean.NOeKGG.Pflichtjahr
+import AustrianLawLean.NOeKGG.Strafe

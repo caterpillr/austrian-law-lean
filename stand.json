@@ -15294,6 +15294,119 @@
       "bekannt": [
         "NOR40273692"
       ]
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LNO40064971",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean",
+        "AustrianLawLean/NOeKGG/Besuch.lean",
+        "AustrianLawLean/NOeKGG/Strafe.lean",
+        "AustrianLawLean/NOeKGG/Anschluss.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1 bis 4 und 8 zitiert (Pflichtjahr), Abs 5 und 6 (Besuch)"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40087828",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40077874",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Strafe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40073014",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 2 Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40064977",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Besuch.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1, 2 (Satz 1, 2, 4) und 5 Satz 1 zitiert"
+    },
+    {
+      "kurz": "NÖ Kindergartengesetz 2006",
+      "gesetzesnummer": "20000776",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40077890",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Strafe.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)",
+      "gesetzesnummer": "20012012",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR40247071",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Anschluss.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "notiz": "Abs 1, 3 und 5 zitiert; Geltung für die Kindergartenjahre 2022/23 bis 2026/27"
+    },
+    {
+      "kurz": "Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)",
+      "gesetzesnummer": "20012012",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40247072",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Anschluss.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)",
+      "gesetzesnummer": "20012012",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR40247079",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Anschluss.lean",
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
     }
   ],
   "judikatur": [
@@ -17818,6 +17931,32 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GebG/Mietvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Kindergartengesetz 2006 §19a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean",
+        "AustrianLawLean/NOeKGG/Besuch.lean",
+        "AustrianLawLean/NOeKGG/Strafe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Kindergartengesetz 2006 §19a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Pflichtjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Elementarpädagogik Art. 15a B-VG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/NOeKGG/Anschluss.lean"
       ]
     }
   ],
