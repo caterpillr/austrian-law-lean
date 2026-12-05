@@ -59,6 +59,9 @@ Zitate:
   Abs. 3 sinngemäß gilt. Nach der ersten Verlängerung der einjährigen Gültigkeitsdauer um drei Jahre
   gemäß Art. 24 Abs. 4 UAbs. 2 der Statusverordnung verlängert sich der Aufenthaltstitel jeweils um
   fünf Jahre.“
+* **§ 9 Abs 1 AsylG:** „Der Entzug des Status subsidiären Schutzes aufgrund eines Ausschlussgrundes ist
+  für den Fall, dass die Abschiebung gemäß § 50 FPG unzulässig ist, mit einer Duldung gemäß § 46a Abs. 1
+  Z 2 FPG zu verbinden.“
 * **§ 9 Abs 2 AsylG:** „Verfahren zum Entzug des Status subsidiären Schutzes gemäß Art. 65 der
   Verfahrensverordnung sind in den Fällen, in denen 1. der Fremde straffällig geworden ist (§ 2 Abs. 3),
   2. gegen ihn wegen einer gerichtlich strafbaren Handlung, die nur vorsätzlich begangen werden kann,
@@ -97,8 +100,10 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die 
 * **Asyl vor subsidiärem Schutz (`subsidiaer_nur_ohne_asyl`):** Subsidiärer Schutz wird im Modell nur
   zuerkannt, wenn die Flüchtlingseigenschaft nicht zuerkannt wird.
 * **Vordringlich ist nicht entzogen (`vordringlich_ist_keine_entziehung`):** Die Straffälligkeit und die
-  weiteren Anlässe des § 7 Abs 1 und § 9 Abs 2 machen das Entzugsverfahren nur vordringlich; ob
-  entzogen wird, entscheiden die Entzugsgründe der Statusverordnung (hier nicht modelliert).
+  weiteren Anlässe des § 7 Abs 1 und § 9 Abs 2 machen das Entzugsverfahren nach dem Wortlaut nur
+  „vordringlich zu behandeln“; ob entzogen wird, entscheiden die Entzugsgründe der Statusverordnung
+  (hier nicht modelliert). Der Lean-Satz zeigt nur, dass `vordringlich` an den Anlässen hängt; dass daraus
+  kein Entzug folgt, ist Wortlaut, kein bewiesener Satz (der Modelltyp hat keine Entzugsentscheidung).
 
 **Annahmen:** Zeiten in ganzen Monaten. Die Gültigkeitsdauer des ersten Titels nach Asyl steht nicht im
 AsylG, sondern in Art 24 Statusverordnung, und ist hier ein Parameter. „Straffällig“ (§ 2 Abs 3) ist ein

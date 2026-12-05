@@ -70,7 +70,7 @@ Keine eigene Abfrage zu §§ 45 und 46 (die Kernbestimmung des Pakets ist § 11,
 
 ## Befunde
 
-* **Nach drei Titeln ohne Quote (`quote_nur_wo_verlangt`):** Die Familie eines Inhabers der
+* **Quote nur bei Abs 1 Z 2 (`quote_nur_wo_verlangt`):** Die Familie eines Inhabers der
   „Rot-Weiß-Rot – Karte“, der Karte plus nach § 41a Abs 1, 4, 7a oder 7b, einer Niederlassungsbewilligung
   nach § 43 Abs 1, der beschränkten Sonderfälle oder der Forscher-Niederlassungsbewilligung (und der
   Inhaber eines Daueraufenthalts, der ursprünglich so einen Titel hatte) bekommt die Karte plus ohne

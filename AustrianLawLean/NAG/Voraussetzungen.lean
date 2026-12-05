@@ -156,7 +156,9 @@ inductive Ergebnis where
   | erteilbarWegenArt8
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1 Z 1, 2 und 4: die nicht nach Abs 3 überwindbaren Hindernisse. -/
+/-- § 11 Abs 1 Z 1, 2 und 4: die nicht nach Abs 3 überwindbaren Hindernisse. „Zwingend“ ist hier
+    Modellbegriff: § 41 Abs 3 Satz 2 NAG nennt alle Hindernisse des § 11 Abs 1 „zwingende
+    Erteilungshindernisse“, auch Z 2a, 3, 5 und 6, die Abs 3 überwinden kann. -/
 def Hindernisse.zwingend (h : Hindernisse) : Bool := h.z1 || h.z2 || h.z4
 
 /-- § 11 Abs 1 Z 2a, 3, 5 und 6: die Hindernisse, die Abs 3 überwinden kann. -/

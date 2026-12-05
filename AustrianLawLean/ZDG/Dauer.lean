@@ -46,7 +46,7 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 
 * **Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen
   (`nach_gwd_restuebungen_plus_zwei`).** Das Modell nimmt dabei das Minimum von vier Monaten aus dem
   vorangehenden Halbsatz mit (Annahme, siehe unten).
-* **Grenze von 35 Jahren (`ab_35_nur_nach_gwd`):** Wer am Tag der Zuweisung das 35. Lebensjahr
+* **Grenze von 35 Jahren (`ab_35_nur_nach_gwd`, enge Lesart nach Annahme 3):** Wer am Tag der Zuweisung das 35. Lebensjahr
   vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er den Grundwehrdienst
   bereits vollständig geleistet hat. Ohne Zuweisung erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
 

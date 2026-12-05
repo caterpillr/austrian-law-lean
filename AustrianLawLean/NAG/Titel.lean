@@ -172,7 +172,10 @@ structure Erwerb where
 
 /-- § 8 Abs 1: Erwerbsberechtigung des Titels. `none`, wenn der Wortlaut des § 8 Abs 1 dazu nichts
     sagt (Z 7 Daueraufenthalt, Z 8 Familienangehöriger, Z 12 Aufenthaltsbewilligung); das ist
-    ausdrücklich nicht „keine Berechtigung“. -/
+    ausdrücklich nicht „keine Berechtigung“. Bei Z 10 nennt der Wortlaut nur eine Erwerbstätigkeit, die nach
+    § 1 Abs 2 lit b, c, d, f, g oder i AuslBG vom Anwendungsbereich ausgenommen ist (ohne den Zusatz
+    selbständig oder unselbständig); das Modell liest sie nach der Überschrift („Sonderfälle unselbständiger
+    Erwerbstätigkeit“) als unselbständig und `gebunden` (Lesart, nicht Wortlaut). -/
 def Titel.erwerb : Titel → Option Erwerb
   | .rwrKarte => some { selbstaendig := false, unselbstaendig := .gebunden }
   | .rwrKartePlus => some { selbstaendig := true, unselbstaendig := .frei }

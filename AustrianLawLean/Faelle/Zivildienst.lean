@@ -42,7 +42,7 @@ Drei Gesetze arbeiten Hand in Hand, ein viertes (ArbVG) springt danach ein:
   Kündigung am 1. März 2028 ist vom APSG nicht erfasst; mit Widerspruch des Betriebsrats kann Jonas sie
   wegen Sozialwidrigkeit anfechten (§ 105 Abs 3 Z 2 ArbVG, wenn der Betriebsinhaber nichts nachweist).
   Während des APSG-Schutzes sind die §§ 105 bis 107 ArbVG nach § 12 Abs 7 APSG dagegen nicht anwendbar
-  (`jonas_arbeitsplatz`).
+  (`jonas_arbeitsplatz`, `APSG.Kuendigungsschutz.apsg_schutz_schliesst_arbvg_aus`).
 
 ## Verwendete Normen
 
@@ -93,7 +93,7 @@ theorem jonas_stellung :
 /-- Die Lage am 10. Februar 2027: Der Einberufungsbefehl wird zugestellt. -/
 def lage : Zivildiensterklaerung.Lage := { zustellung := some ⟨2027, 2, 10⟩ }
 
-/-- Teil 2: Die Information kam am 20. Jänner, mehr als 21 Tage vor der Zustellung. Am 5. und am
+/-- Teil 2: Die Information kam am 20. Jänner, genau 21 Tage vor der Zustellung (das genügt: „mindestens 21 Tage“). Am 5. und am
     7. Februar wirkt die Zivildiensterklärung sofort; am 8. und 9. Februar ruht das Recht und sie wäre
     mangelhaft; die Zivildienstpflicht tritt nie für einen Untauglichen ein. -/
 theorem jonas_erklaerung :
@@ -160,6 +160,10 @@ theorem jonas_arbeitsplatz :
     Kuendigungsschutz.wirkung .privatrechtlich dienst { kuendigung with tag := ⟨2028, 3, 1⟩ }
       = .ausserhalbDesSchutzes ∧
     Fristen.hemmungTage dienst.beginn dienst.ende = 184 ∧
+    Kuendigungsschutz.arbvgAusgeschlossen (Kuendigungsschutz.wirkung .privatrechtlich dienst kuendigung)
+      = true ∧
+    Kuendigungsschutz.arbvgAusgeschlossen
+      (Kuendigungsschutz.wirkung .privatrechtlich dienst { kuendigung with tag := ⟨2028, 3, 1⟩ }) = false ∧
     ArbVG.Kuendigungsanfechtung.ausgang anfechtung = .unwirksamWegenSozialwidrigkeit := by
   decide
 

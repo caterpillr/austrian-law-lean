@@ -91,7 +91,8 @@ nur bei § 12).
   oder Studienabsolvent nach Abs 5).
 
 **Annahmen:** (1) Beträge in Cent. (2) Die monatliche Höchstbeitragsgrundlage ist 30 mal die
-tägliche (§ 108 Abs 3 ASVG nennt die tägliche); „zuzüglich Sonderzahlungen“ heißt im Modell: Die
+tägliche (§ 108 Abs 3 ASVG nennt die tägliche; die 30 Tage je vollem Kalendermonat folgen aus § 45 Abs 1
+letzter Satz ASVG, siehe `ASVG/Beitragsgrundlage.lean`); „zuzüglich Sonderzahlungen“ heißt im Modell: Die
 Sonderzahlungen kommen zum geforderten laufenden Bruttoentgelt hinzu, zählen also nicht zur Erreichung der
 Schwelle. (3) „Bis 35 Jahre“ und die weiteren Altersgrenzen heißen: vollendete Lebensjahre höchstens 35 usw.
 (4) In den Anlagen B und C zählen Berufserfahrung im Ausland (1 Punkt je Halbjahr) und in Österreich (2

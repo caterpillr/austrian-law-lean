@@ -89,7 +89,10 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §1"` beim VwGH (11 Treffer).
 Fristende der Drei-Jahres- und Ein-Jahres-Frist nach § 32 Abs 2 AVG (`Zeit.plusMonate`). (2) Verzicht
 (§ 1 Abs 2 Satz 1) wirkt nur auf die Gewährleistung, nicht auf Ruhen oder Wirksamkeit; das Modell
 berechnet die Gewährleistung (`gewaehrleistetBis`), ohne sie zur Voraussetzung zu machen. (3) Die
-Hemmung der Einjahresfrist durch Einsatzpräsenzdienst ist nicht modelliert.
+Hemmung der Einjahresfrist durch Einsatzpräsenzdienst ist nicht modelliert. (4) Nach § 1 Abs 4 Satz 2 tritt
+die Wirkung „nach Ablauf eines Jahres“ ein; `wirksamAb` nennt den Tag des Fristendes (`Zeit.plusMonate`
+um zwölf Monate), streng nach dem Wortlaut wäre es der darauffolgende Tag. Die Abweichung beträgt einen
+Tag.
 
 ## Nicht modelliert
 

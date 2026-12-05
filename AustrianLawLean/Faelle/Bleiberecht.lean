@@ -34,8 +34,8 @@ Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
   Jahre verlängert: Amiras Titel läuft insgesamt 72 Monate bis Dezember 2027, danach 60 Monate länger. Der
   subsidiäre Titel (Karim) hat 12 + 36 Monate und danach je 60 (`amira_und_karim_titel`).
 * **Staatsbürgerschaft:** Für Flüchtlinge verlangt § 11a Abs 7 StbG zehn Jahre rechtmäßigen Aufenthalt.
-  Amira hat 84 Monate; in 36 Monaten (Dezember 2029) wären es 120, sofern sie nicht zu lange im Ausland
-  war (`amira_staatsbuergerschaft`). Wie weit die Asylverfahrenszeit zählt, ist nicht modelliert.
+  Amira hat seit ihrer Ankunft im Dezember 2019 84 Monate (Annahme: Die Zeit des Asylverfahrens zählt voll als rechtmäßiger Aufenthalt); in 36 Monaten (Dezember 2029) wären es 120, sofern sie nicht zu lange im Ausland
+  war (`amira_staatsbuergerschaft`). Ob und wie weit die Asylverfahrenszeit tatsächlich als rechtmäßiger Aufenthalt zählt, ist nicht modelliert (Annahme des Falls).
 * **Familienverfahren:** Samirs Antrag gilt als Antrag auf denselben Schutz wie Amira (§ 34 Abs 1); er
   bekommt Asyl, wenn die Voraussetzungen des Art 23 Statusverordnung vorliegen und gegen Amira kein
   Entzugsverfahren läuft. Bei einem Verfahren gegen sie wird sein eigener Antrag geprüft
@@ -47,8 +47,8 @@ Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
 * **Art 8 EMRK und Bleiberecht:** Bojanas Fall zeigt den Anschluss an die EMRK: weil die
   Rückkehrentscheidung nach dem Schema des Art 8 EMRK unverhältnismäßig wäre, ist ein Titel nach § 55
   geboten, wegen Modul 1 die „Aufenthaltsberechtigung plus“. Sie gilt zwölf Monate, hat freien
-  Arbeitsmarktzugang wie die „Rot-Weiß-Rot – Karte plus“, ist aber nicht verlängerbar; eine Zeit auf ihr
-  zählt bei einem späteren Titel nach dem NAG zur Gänze auf die Fünfjahresfrist des § 45 NAG
+  Arbeitsmarktzugang wie die „Rot-Weiß-Rot – Karte plus“, ist aber nicht verlängerbar; die zwölf Monate auf ihr
+  zählen bei einem unmittelbar folgenden Titel nach dem NAG zur Gänze auf die Fünfjahresfrist des § 45 NAG
   (`bojana_art8_titel`, `bojana_daueraufenthalt`).
 * **Dragan:** Nach § 56 kommen nur die Zeiten der Z 1 und 2 zusammen; ohne Modul 1 und ohne Einkommen gibt es
   die „Aufenthaltsberechtigung“ ohne freien Arbeitsmarktzugang (`dragan_paragraph_56`).
@@ -141,15 +141,15 @@ theorem bojana_art8_titel :
     antragsart .art8 .rechtzeitig 0 false false = .nichtVerlaengerbar := by
   decide
 
-/-- Teil 5b: Nach dem Titel kann Bojana einen Titel nach dem NAG erhalten; die 24 Monate auf der
-    „Aufenthaltsberechtigung plus“ zählen zur Gänze auf die Fünfjahresfrist für den „Daueraufenthalt –
-    EU“ (§ 45 Abs 2 NAG). Mit 36 Monaten Niederlassung nach dem NAG ergibt das 60; ohne die Anrechnung
-    fehlte die Zeit. -/
+/-- Teil 5b: Nach dem Titel kann Bojana einen Titel nach dem NAG erhalten; die zwölf Monate auf der
+    „Aufenthaltsberechtigung plus“ (nicht verlängerbar, § 54 Abs 2) zählen zur Gänze auf die
+    Fünfjahresfrist für den „Daueraufenthalt – EU“ (§ 45 Abs 2 NAG). Mit 48 Monaten Niederlassung nach
+    dem NAG ergibt das 60; ohne die Anrechnung fehlte die Zeit. -/
 theorem bojana_daueraufenthalt :
     NAG.DauerFamilie.daueraufenthaltPruefen .erteilbar { gesamtMonate := 1, laengsteMonate := 1 }
-      { niederlassung := 36, aufenthaltsberechtigung := 24 } true false = .kannErteilt ∧
+      { niederlassung := 48, aufenthaltsberechtigung := 12 } true false = .kannErteilt ∧
     NAG.DauerFamilie.daueraufenthaltPruefen .erteilbar { gesamtMonate := 1, laengsteMonate := 1 }
-      { niederlassung := 36 } true false = .zeitFehlt := by
+      { niederlassung := 48 } true false = .zeitFehlt := by
   decide
 
 /-- Teil 6: Dragans Zeiten genügen für § 56 Abs 1 Z 1 und 2 (60 und 36 Monate, 36 ≤ 60 ≤ 72); ohne Modul 1

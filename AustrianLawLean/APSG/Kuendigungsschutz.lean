@@ -90,7 +90,8 @@ Abgefragt: `ris.py judikatur "APSG §12"` beim OGH (Justiz, 2 Treffer); `"APSG �
   (`zeitsoldat_schutz_endet_im_dienst`).
 * **Der Schutz nach dem APSG verdrängt den nach dem Arbeitsverfassungsgesetz (§ 12 Abs 7 Satz 1):** Wer
   APSG-Schutz hat, kann nicht zusätzlich nach §§ 105 bis 107 ArbVG anfechten
-  (`ArbVG.Kuendigungsanfechtung`, Motiv `praesenzOderZivildienst`, siehe Fall 7.9). Betriebsräte und
+  (`apsg_schutz_schliesst_arbvg_aus`; das Modul `ArbVG.Kuendigungsanfechtung` kennt diesen Ausschluss nicht,
+  sein Motiv `praesenzOderZivildienst` bleibt dort für sich stehen, siehe Fall 7.9). Betriebsräte und
   Personen im Mutterschutz haben den APSG-Schutz nicht (`anderer_sonderschutz_nicht_anwendbar`).
 
 **Annahmen:** (1) Die Daten sind Kalendertage; „Dauer“ zählt vom Beginn (einberufen für den Tag) bis
@@ -109,6 +110,8 @@ endet am Vortag desselben Tags im zwölften Monat nach Beginn.
   vom Abschnitt II abweicht; Heimarbeiter im Einzelnen.
 * Die Mitteilungspflicht (§ 5) als Pflicht: modelliert wird nur ihre Wirkung (Rechtzeitigkeit) in § 12 Abs 2.
 * Die einvernehmliche Auflösung (OGH RS0108163), Befristung, Lehrlinge im Besonderen.
+* § 12 Abs 2 Satz 2 (Hinderungsgrund nach § 5 Abs 2 über 14 Tage hinaus: Unwirksamkeit bei unverzüglicher
+  Mitteilung nach Wegfall); das Modell kennt nur die Dreitagesregel des Satzes 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -245,6 +248,30 @@ def wirkung (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung) : Wirkung :=
     else if b.stillgelegtOhneWeiterbeschaeftigung then .nichtGehindertStilllegung
     else .rechtsunwirksam
   else .ausserhalbDesSchutzes
+
+/-- § 12 Abs 7 Satz 1: Für Arbeitnehmer, die unter den Kündigungs- und Entlassungsschutz nach dem APSG
+    fallen, gelten die §§ 105 bis 107 ArbVG nicht. Im Modell: Ist die Wirkung eine des APSG (unwirksam
+    oder, mit Zustimmung beziehungsweise Stilllegung, „nicht gehindert“), ist die Anfechtung nach ArbVG
+    ausgeschlossen. Außerhalb des Schutzes oder bei Nichtanwendbarkeit des APSG sagt § 12 Abs 7 Satz 1
+    nichts (das ArbVG gilt dann nach seinen eigenen Regeln). -/
+def arbvgAusgeschlossen : Wirkung → Bool
+  | .rechtsunwirksam | .nichtGehindertGerichtZugestimmt | .nichtGehindertStilllegung => true
+  | .ausserhalbDesSchutzes | .apsgNichtAnwendbar => false
+
+/-- Befund: Im Schutzzeitraum (Arbeitgeber kennt die Einberufung, Ausspruch bis zum Schutzende, APSG
+    anwendbar) sind die §§ 105 bis 107 ArbVG ausgeschlossen, nach dem Schutzende nicht. -/
+theorem apsg_schutz_schliesst_arbvg_aus (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung)
+    (ha : gilt a = true) (hs : b.anderesSonderschutzregime = false) (hk : kenntnis b = true) :
+    (tagNr b.tag ≤ schutzEnde d → arbvgAusgeschlossen (wirkung a d b) = true) ∧
+    (schutzEnde d < tagNr b.tag → arbvgAusgeschlossen (wirkung a d b) = false) := by
+  have hu : unkenntnisInnerhalb14Tagen b = false := by simp [unkenntnisInnerhalb14Tagen, hk]
+  constructor
+  · intro hf
+    cases hz : b.gerichtlicheZustimmung <;> cases hst : b.stillgelegtOhneWeiterbeschaeftigung <;>
+      simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hf, hz, hst, arbvgAusgeschlossen]
+  · intro hf
+    have hn : ¬ tagNr b.tag ≤ schutzEnde d := Nat.not_le.mpr hf
+    simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hn, arbvgAusgeschlossen]
 
 /-- Der Grundwehrdienst vom 1. Juli bis 31. Dezember 2027. -/
 def grundwehrdienst : Dienst :=
