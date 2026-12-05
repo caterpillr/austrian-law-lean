@@ -520,3 +520,7 @@ import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WG.Zeit
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.Faelle.Basiskonto
+import AustrianLawLean.Fragen.Basiskonto
+import AustrianLawLean.VZKG.Basiskonto
+import AustrianLawLean.VZKG.Kontowechsel
