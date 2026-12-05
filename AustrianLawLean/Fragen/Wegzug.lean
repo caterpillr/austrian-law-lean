@@ -26,9 +26,10 @@ theorem frage_sofort_zahlen :
 
 open EStG.WegzugFolgen in
 /-- **Frage:** Muss ich dem Finanzamt nach dem Wegzug etwas nachweisen, wenn die Steuer nicht festgesetzt wurde?
-    **Antwort:** Ja, aber nur, wenn die Einkünfte aus dem Wegzug in dem Jahr über 100 000 Euro liegen: Dann
-    ist jährlich nachzuweisen, dass noch nichts verkauft wurde, für 2027 bis zum 31. Dezember 2028 (§ 27
-    Abs 6 Z 1 lit f EStG). Bei genau 100 000 Euro nicht. -/
+    **Antwort:** Ja, aber nur, wenn die Einkünfte aus dem Wegzug in einem Veranlagungsjahr über 100 000 Euro
+    liegen: Dann ist jährlich nachzuweisen, dass noch nichts verkauft wurde, jeweils bis zum Ende des Folgejahres
+    (§ 27 Abs 6 Z 1 lit f EStG; im Beispiel mit Nachweisjahr 2027 bis zum 31. Dezember 2028; maßgebend ist nach
+    unserer Lesart das Jahr des Bescheids, der die Schuld nicht festsetzt). Bei genau 100 000 Euro nicht. -/
 theorem frage_nachweis :
     nachweispflicht 10700000 = true ∧ nachweispflicht 10000000 = false ∧
       nachweisFrist 2027 = ⟨2028, 12, 31⟩ := by

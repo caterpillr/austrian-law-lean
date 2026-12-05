@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.Krypto
 # Wegzugsbesteuerung bei Kapitalvermögen und Kryptowährungen (§ 27 Abs 6 Z 1 lit a bis f, § 27a Abs 3 Z 2 lit b EStG 1988)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. EStG 1988 § 27 (`NOR40278425`), § 27a
-(`NOR40263362`), § 1 (`NOR40274820`), § 31 (`NOR40137548`). Die Grundzüge (Tatbestand, Wert) stehen in
+(`NOR40263362`), § 1 (`NOR40274820`), § 31 (`NOR40137548`), § 124b (`NOR40280839`, Z 384 und Z 493). Die Grundzüge (Tatbestand, Wert) stehen in
 `EStG/Wegzug` (AP 87), die Ratenzahlung nach § 6 Z 6 in `EStG/WegzugBetrieb`.
 
 Zitate:
@@ -48,6 +48,13 @@ Zitate:
   anderen Staat berücksichtigt werden.“
 * **§ 27a Abs 3 Z 4 lit b EStG** (Kryptowährungen, gekürzt): „im Falle der Einschränkung des Besteuerungsrechts
   gilt Z 2 lit. b sinngemäß.“
+* **§ 124b Z 493 lit b EStG:** „§ 27 Abs. 6 Z 1 lit. b und f in der Fassung des Bundesgesetzes BGBl. I Nr. 43/2026
+  treten mit 1. Juli 2026 in Kraft und sind für Nichtfestsetzungsanträge anzuwenden, über die in Bescheiden
+  nach dem 30. Juni 2026 abgesprochen wurde.“ (Das Modell folgt der neuen Fassung; für ältere Bescheide mit
+  mehr als 100 000 Euro nicht festgesetzter Schuld verlangt Z 493 lit a den Nachweis bis 31. Dezember 2026.)
+* **§ 124b Z 384 lit a EStG** (Ende): „[…] treten mit 1. März 2022 in Kraft und sind erstmals auf
+  Kryptowährungen anzuwenden, die nach dem 28. Februar 2021 angeschafft wurden.“ (In der Aufzählung steht
+  auch § 27 Abs 6.)
 * **§ 31 Abs 1 Satz 1 EStG:** „Spekulationsgeschäfte sind Veräußerungsgeschäfte von Wirtschaftsgütern des
   Privatvermögens, wenn die Einkünfte nicht gemäß § 27 oder § 30 steuerlich zu erfassen sind und der Zeitraum
   zwischen Anschaffung und Veräußerung nicht mehr als ein Jahr beträgt.“
@@ -70,13 +77,20 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
 
 ## Befunde
 
-* **Wer auf Antrag in einen EU/EWR-Staat zieht, zahlt zunächst nichts; die Schuld hängt am Ereignis
-  (`nichtfestsetzung_nur_auf_antrag_in_eu`, `festsetzung_ausloeser`).** Auslöser sind die tatsächliche
+* **Wer als natürliche Person auf Antrag in einen EU/EWR-Staat zieht, zahlt zunächst nichts; die Schuld hängt am
+  Ereignis (`nichtfestsetzung_nur_auf_antrag_in_eu`, `nichtfestsetzung_nur_wenn`, `festsetzung_ausloeser`).**
+  Das ist die geltende Fassung (lit a, zuletzt geändert durch BGBl. I Nr. 110/2023 und Nr. 43/2026), nicht
+  nur die Ratenzahlung: Raten (lit d mit § 6 Z 6 lit c, d) gibt es nur in den Fällen, die **nicht** in lit a
+  stehen, etwa bei der Übertragung an eine nicht natürliche Person in der EU oder bei sonstigen Umständen
+  gegenüber einem EU/EWR-Staat; ein Drittstaat macht alles sofort fällig. Auslöser sind die tatsächliche
   Veräußerung, ein späterer Wegzug in einen Drittstaat und die Verletzung der Nachweispflicht; die Rückkehr
   ist keiner (`rueckkehr_kein_ausloeser`).
-* **Die Nachweispflicht beginnt erst über 100 000 Euro Einkünfte im Wegzugsjahr (`nachweispflicht_grenze`),
-  der Nachweis für ein Jahr ist bis zum 31. Dezember des Folgejahres zu erbringen (`nachweis_frist_beispiel`).**
-  Genau 100 000 Euro lösen sie nicht aus.
+* **Die Nachweispflicht beginnt erst über 100 000 Euro Einkünfte in einem Veranlagungsjahr
+  (`nachweispflicht_grenze`: „mehr als“, also `<`), der Nachweis für ein Jahr ist bis zum 31. Dezember des
+  Folgejahres zu erbringen (`nachweis_frist_beispiel`).** Genau 100 000 Euro lösen sie nicht aus. **Lesart**:
+  lit f sagt „ausgehend von dem Jahr, in dem die Abgabenschuld nicht festgesetzt wurde“, also dem Jahr des
+  Bescheids, der sie nicht festsetzt; das kann nach dem Wegzugsjahr liegen. `nachweisFrist` nimmt dieses Jahr
+  als Eingabe. Die Pflicht gilt in der heutigen Fassung für Bescheide nach dem 30. Juni 2026 (§ 124b Z 493).
 * **Die Wertminderung nach dem Wegzug mindert die Schuld höchstens bis null, nie darüber
   (`bemessung_nie_ueber_wegzugswert`, `verkauf_unter_kosten_keine_schuld`)**; steigt der Wert, bleibt die Schuld
   beim Wegzugswert (`verkauf_ueber_wegzugswert_gedeckelt`). Die Steuer auf die spätere Wertsteigerung im Ausland
@@ -85,10 +99,12 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
   beim gemeinen Wert (`wiedereintritt_ak_hoechstens_urspruenglich`)**; wer nach Besteuerung zurückkehrt, hat den
   gemeinen Wert als Anschaffungskosten (`zuzug_nach_besteuerung_neutral`). Wertsteigerungen im EU/EWR-Raum zieht
   das Gesetz vom Erlös ab (`einkuenfte_nach_rueckkehr_abzug`).
-* **Altbestand und Kryptowährungen vor dem 1. März 2021 lösen im Modell nichts aus
-  (`krypto_altbestand_kein_wegzug`)**: § 31 hat heute keinen Wegzugstatbestand mehr (Abs 1 bis 4 kennen nur
-  Spekulationsgeschäfte binnen eines Jahres), und § 27 Abs 6 verweist nur auf Abs 3, 4 und 4a. **Anwendung**,
-  nicht im Wortlaut.
+* **Kryptowährungen vor dem 1. März 2021 lösen nichts aus (`krypto_altbestand_kein_wegzug`)**: § 124b Z 384
+  lit a lässt § 27 Abs 6 erst für Kryptowährungen gelten, die nach dem 28. Februar 2021 angeschafft wurden
+  (Wortlaut). Wertpapier-Altbestand: § 31 hat heute keinen Wegzugstatbestand mehr (Abs 1 bis 4 kennen nur
+  Spekulationsgeschäfte binnen eines Jahres), und § 27 Abs 6 spricht von Veräußerung „im Sinne der Abs. 3
+  und 4“, die Z 185 lit a auf den Neubestand beschränkt. Das ist **Anwendung**, nicht im Wortlaut
+  (`EStG/Wegzug`, `altbestand_kein_wegzugstatbestand`).
 * **Einschränkung des Besteuerungsrechts heißt im Modell: nicht mehr unbeschränkt steuerpflichtig oder nach
   Abkommen im Ausland ansässig (`besteuerungsrecht_beibehalten_kein_wegzug`).** **Anwendung**: Der Wortlaut
   sagt nur „Umstände […], die zu einer Einschränkung des Besteuerungsrechtes […] führen“; Wohnsitz oder
@@ -96,6 +112,10 @@ Abfrage: `ris.py judikatur "EStG 1988 §27 Abs6" --gericht Vwgh` (2 Rechtssätze
 
 ## Nicht modelliert
 
+* Altbestand-Krypto, der nach dem 28. Februar 2022 zur Erzielung laufender Einkünfte verwendet wird, gilt
+  als neu angeschafft (§ 124b Z 384 lit b); `einkuenfteKrypto` kennt das nicht. Ebenso nicht: die Option nach
+  § 1 Abs 4 (Staatsangehörige der EU/EWR als unbeschränkt steuerpflichtig behandeln), die das Besteuerungsrecht
+  beibehalten kann, und der Nachweis für ältere Bescheide (§ 124b Z 493 lit a).
 * Doppelbesteuerungsabkommen im Einzelnen, Ansässigkeit nach Abkommen (nur als Wahrheitswert), Ermittlung des
   gemeinen Werts, Wegzug im Meldewesen (`MeldeG`: Abmeldung ist kein Wegzug im Sinn des § 1 EStG).
 * Ob bei einer natürlichen Person ohne Antrag bei Wegzug in die EU Raten zustehen (Lit d spricht von „nicht in
@@ -144,15 +164,18 @@ def Anlass.ziel : Anlass → Zielstaat
   | .uebertragungUnentgeltlich _ z => z
   | .sonstigerUmstand z => z
 
-/-- Der Anlass als `Ausscheiden` aus `EStG/Wegzug` (Veräußerung zum gemeinen Wert). -/
-def Anlass.ausscheiden (a : Anlass) : Ausscheiden := .wegzug a.ziel.istEuEwr
-
 /-- Lit a: Nichtfestsetzung kommt in Betracht beim Wegzug in einen EU/EWR-Staat und bei der unentgeltlichen
     Übertragung an eine dort ansässige natürliche Person; sonstige Umstände sind nicht von lit a erfasst. -/
 def nichtfestsetzungMoeglich : Anlass → Bool
   | .wegzug z => z.istEuEwr
   | .uebertragungUnentgeltlich n z => n && z.istEuEwr
   | .sonstigerUmstand _ => false
+
+/-- Der Anlass als `Ausscheiden` aus `EStG/Wegzug` (Veräußerung zum gemeinen Wert). Das Argument von
+    `Ausscheiden.wegzug` bedeutet dort „lit a greift“; hier hängt es von Rechtsform (`natuerlich`) und Anlass ab.
+    `Wegzug.nichtFestgesetzt` bleibt die einzige Stelle, die Antrag und lit a verknüpft. -/
+def Anlass.ausscheiden (natuerlich : Bool) (a : Anlass) : Ausscheiden :=
+  .wegzug (natuerlich && nichtfestsetzungMoeglich a)
 
 /-- Wie die Abgabenschuld behandelt wird. -/
 inductive Abgabenschuld where
@@ -166,11 +189,11 @@ inductive Abgabenschuld where
 
 /-- Behandlung der Schuld: Auf Antrag und bei einer natürlichen Person, bei der lit a greift,
     Nichtfestsetzung; sonst auf Antrag in einen EU/EWR-Staat Raten (lit d, Annahme fünf Jahre); sonst sofort.
-    `natuerlich`: Steuerpflichtiger ist eine natürliche Person. -/
+    `natuerlich`: Steuerpflichtiger ist eine natürliche Person. Die Nichtfestsetzung entscheidet
+    `Wegzug.nichtFestgesetzt` (AP 87) über `Anlass.ausscheiden`. -/
 def abgabenschuld (natuerlich : Bool) (a : Anlass) (antrag : Bool) : Abgabenschuld :=
-  if antrag && natuerlich && nichtfestsetzungMoeglich a then .nichtFestgesetzt
-  else if antrag && a.ziel.istEuEwr && !(natuerlich && nichtfestsetzungMoeglich a) then
-    .raten (ratenAnzahl true)
+  if Wegzug.nichtFestgesetzt (a.ausscheiden natuerlich) antrag then .nichtFestgesetzt
+  else if antrag && a.ziel.istEuEwr then .raten (ratenAnzahl true)
   else .sofortFaellig
 
 /-! ## Ereignisse, die die Schuld festsetzen -/
@@ -205,7 +228,9 @@ def nachweispflicht (einkuenfte : Int) : Bool := decide (10000000 < einkuenfte)
 /-- Summe der nach § 27a Abs 3 Z 2 lit b erster Satz ermittelten Einkünfte mehrerer Wirtschaftsgüter. -/
 def summeEinkuenfte (l : List Int) : Int := l.foldl (· + ·) 0
 
-/-- Lit f: Der Nachweis für ein Jahr ist bis zum Ablauf des folgenden Jahres zu erbringen. -/
+/-- Lit f: Der Nachweis für ein Jahr ist bis zum Ablauf des folgenden Jahres zu erbringen.
+    `nachweisjahr`: das Jahr, in dem die Abgabenschuld nicht festgesetzt wurde (**Lesart**: Jahr des Bescheids),
+    danach jedes Jahr. -/
 def nachweisFrist (nachweisjahr : Nat) : Datum := ⟨nachweisjahr + 1, 12, 31⟩
 
 /-- Ist der Nachweis (Abgabetag) rechtzeitig? -/
@@ -234,7 +259,7 @@ def steuerAufBemessung (bemessung : Nat) : Nat := bemessung * 275 / 1000
 /-- Einkünfte aus Kryptowährungen beim Wegzug: § 27a Abs 3 Z 4 lit b zweiter Teilstrich (Z 2 lit b
     sinngemäß). Altbestand (vor dem 1. März 2021 angeschafft) nur **Anwendung**: nichts (siehe Dateikopf). -/
 def einkuenfteKrypto (jahr monat : Nat) (a : Anlass) (gemeinerWert ak : Nat) : Int :=
-  if Krypto.altbestand jahr monat then 0 else Wegzug.einkuenfte a.ausscheiden gemeinerWert ak
+  if Krypto.altbestand jahr monat then 0 else Wegzug.einkuenfte (a.ausscheiden true) gemeinerWert ak
 
 /-! ## Rückkehr (lit e) -/
 
@@ -276,16 +301,29 @@ theorem nichtfestsetzung_nur_auf_antrag_in_eu :
     abgabenschuld true (.sonstigerUmstand .euEwr) true = .raten 5 ∧
     abgabenschuld true (.sonstigerUmstand .drittstaat) true = .sofortFaellig := by decide
 
-/-- Nichtfestgesetzt heißt: Die grobe Prüfung aus AP 87 (`nichtFestgesetzt`) stimmt dem zu. Die Umkehrung
-    gilt nicht (dort fehlt die Unterscheidung nach Anlass). -/
-theorem nichtfestsetzung_passt_zu_wegzug (a : Anlass) (h : nichtfestsetzungMoeglich a = true) :
-    Wegzug.nichtFestgesetzt a.ausscheiden true = true := by
+/-- Eine Quelle der Wahrheit: `abgabenschuld` ergibt genau dann „nicht festgesetzt“, wenn `Wegzug.nichtFestgesetzt`
+    (AP 87) für das aus dem Anlass gebildete `Ausscheiden` gilt. -/
+theorem nichtfestsetzung_iff (n : Bool) (a : Anlass) (antrag : Bool) :
+    abgabenschuld n a antrag = .nichtFestgesetzt ↔
+      Wegzug.nichtFestgesetzt (a.ausscheiden n) antrag = true := by
+  unfold abgabenschuld Anlass.ausscheiden Wegzug.nichtFestgesetzt
+  cases h : (n && nichtfestsetzungMoeglich a) <;> cases antrag <;> cases a.ziel.istEuEwr <;> simp
+
+/-- Nichtfestsetzung gibt es nur auf Antrag, nur für natürliche Personen und nur in einen EU/EWR-Staat
+    (allgemein, nicht nur an Beispielen). -/
+theorem nichtfestsetzung_nur_wenn (n : Bool) (a : Anlass) (antrag : Bool)
+    (h : abgabenschuld n a antrag = .nichtFestgesetzt) :
+    antrag = true ∧ n = true ∧ a.ziel.istEuEwr = true := by
+  have h' := (nichtfestsetzung_iff n a antrag).1 h
   cases a with
-  | wegzug z => cases z <;> simp_all [nichtfestsetzungMoeglich, Anlass.ausscheiden, Anlass.ziel,
-      Wegzug.nichtFestgesetzt, Zielstaat.istEuEwr]
-  | uebertragungUnentgeltlich n z => cases z <;> cases n <;> simp_all [nichtfestsetzungMoeglich,
-      Anlass.ausscheiden, Anlass.ziel, Wegzug.nichtFestgesetzt, Zielstaat.istEuEwr]
-  | sonstigerUmstand z => simp [nichtfestsetzungMoeglich] at h
+  | wegzug z => cases z <;> cases n <;> cases antrag <;>
+      simp_all [Wegzug.nichtFestgesetzt, Anlass.ausscheiden, nichtfestsetzungMoeglich, Anlass.ziel,
+        Zielstaat.istEuEwr]
+  | uebertragungUnentgeltlich e z => cases z <;> cases e <;> cases n <;> cases antrag <;>
+      simp_all [Wegzug.nichtFestgesetzt, Anlass.ausscheiden, nichtfestsetzungMoeglich, Anlass.ziel,
+        Zielstaat.istEuEwr]
+  | sonstigerUmstand z => cases n <;> cases antrag <;>
+      simp_all [Wegzug.nichtFestgesetzt, Anlass.ausscheiden, nichtfestsetzungMoeglich]
 
 /-- Veräußerung, späterer Wegzug in einen Drittstaat und Verletzung der Nachweispflicht setzen die Schuld
     fest, die Rückkehr und „nichts“ nicht. -/

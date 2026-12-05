@@ -98,8 +98,9 @@ open Altbestand
 
 /-- Wie ein Wertpapier das Depot oder den Zugriff Österreichs verlässt (§ 27 Abs 6 Z 1 und 2). -/
 inductive Ausscheiden where
-  /-- Z 1: Umstand, der das Besteuerungsrecht Österreichs einschränkt, etwa der Wegzug (Staat
-      siehe `euEwr`). -/
+  /-- Z 1: Umstand, der das Besteuerungsrecht Österreichs einschränkt, etwa der Wegzug. `euEwr`: lit a greift
+      (natürliche Person, Wegzug oder unentgeltliche Übertragung in einen EU/EWR-Staat, siehe
+      `WegzugFolgen.Anlass.ausscheiden`); nur dann ist Nichtfestsetzung auf Antrag möglich. -/
   | wegzug (euEwr : Bool)
   /-- Z 2 erster Teilstrich: Übertrag auf ein anderes Depot desselben Steuerpflichtigen bei derselben
       depotführenden Stelle. -/
@@ -143,8 +144,10 @@ def einkuenfteBeiBehandlung (b : Behandlung) (a : Ausscheiden) (gemeinerWert ak 
   | .spekulationsgeschaeftAlt => none
   | .altForderungswertpapier => none
 
-/-- Bei einem Wegzug in einen EU/EWR-Staat kann die Abgabenschuld auf Antrag nicht festgesetzt
-    werden (Z 1 lit a). Mehr ist hier nicht modelliert (AP 88). -/
+/-- Nichtfestsetzung (Z 1 lit a): auf Antrag, wenn lit a greift (`wegzug true`). Die Unterscheidung nach Anlass
+    (Wegzug, unentgeltliche Übertragung, sonstige Umstände) und Rechtsform leistet `WegzugFolgen.Anlass.ausscheiden`,
+    das lit a als Argument von `wegzug` bildet; `WegzugFolgen.abgabenschuld` beruht auf dieser Funktion
+    (`nichtfestsetzung_iff`). -/
 def nichtFestgesetzt (a : Ausscheiden) (antrag : Bool) : Bool :=
   match a with
   | .wegzug true => antrag

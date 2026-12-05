@@ -71,14 +71,20 @@ Abfrage: `ris.py judikatur "EStG 1988 §6 Z6" --gericht Vwgh` (3 Rechtssätze, a
   Cent (`raten_gleichmaessig`) und ergeben zusammen die Schuld (`raten_summe`). Die erste Rate ist einen
   Monat nach dem Bescheid fällig, die weiteren am 30. Juni der Folgejahre (`ratenTermine`).
 * **Jedes der in lit d genannten Ereignisse stellt offene Raten fällig** (`faelligstellung`), auch der
-  Verzug von zwölf Monaten (`rate_verzug_nach_zwoelf_monaten`).
+  Verzug von zwölf Monaten (`rate_verzug_nach_zwoelf_monaten`). Das Gesetz sagt „insoweit“: Bei der
+  Veräußerung einzelner Wirtschaftsgüter werden nur die darauf entfallenden Raten fällig; das Modell kennt nur
+  Ja oder Nein (ganzer Betrieb).
 * **Ohne aufgedeckte stille Reserven gibt es keine Schuld**, mit Reserven wächst sie mit dem Tarif
   (`keine_reserve_keine_schuld`, `schuld_monoton`).
 
 ## Nicht modelliert
 
 * Die vier Verbindungen von lit a (gleicher Steuerpflichtiger, Mitunternehmer, wesentliche Beteiligung,
-  gemeinsame Kontrolle), sonstige Leistungen, Fremdvergleichswert (als Eingabe), § 16 Abs 1a UmgrStG.
+  gemeinsame Kontrolle), sonstige Leistungen, Fremdvergleichswert (als Eingabe), § 16 Abs 1a UmgrStG. Lit c
+  gibt Raten im ersten Teilstrich nur bei Überführung „innerhalb eines Betriebes desselben Steuerpflichtigen“
+  oder Verlegung von Betrieben und Betriebsstätten; `Lage.ueberfuehrt` steht dafür (Überführung an einen
+  anderen Rechtsträger mit Verbindung nach lit a hat im EU/EWR-Fall keine Raten, ist hier nicht
+  unterschieden).
 * Anteilige Zuordnung der Schuld auf Anlage- und Umlaufvermögen: **Annahme** (im Verhältnis der
   aufgedeckten stillen Reserven), der Wortlaut sagt nur, dass die Raten je Vermögensart so lange laufen.
 * Rate „in zu geringer Höhe“, Bekanntgabe des Bescheides als Datum (Eingabe), lit f und g im Einzelnen
@@ -110,7 +116,9 @@ inductive Lage where
   /-- Betrieb oder Betriebsstätte bleibt im Inland und das Besteuerungsrecht Österreichs bleibt
       bestehen (Parameter; **Anwendung**, siehe Dateikopf). -/
   | bleibtImInland
-  /-- lit a: Überführung von Wirtschaftsgütern oder Verlegung des Betriebs in den Staat `ziel`. -/
+  /-- lit a: Überführung von Wirtschaftsgütern innerhalb eines Betriebes desselben Steuerpflichtigen oder
+      Verlegung des Betriebs in den Staat `ziel` (nur dafür gibt lit c Raten; **Annahme**: andere Überführungen
+      nach lit a sind nicht unterschieden). -/
   | ueberfuehrt (ziel : Zielstaat)
   /-- lit b: sonstiger Umstand, der das Besteuerungsrecht gegenüber `ziel` einschränkt. -/
   | sonstigerUmstand (ziel : Zielstaat)

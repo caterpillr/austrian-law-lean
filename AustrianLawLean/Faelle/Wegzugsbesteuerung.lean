@@ -27,7 +27,9 @@ Rückkehr nach drei Jahren und bei einem Verkauf unter dem Wegzugswert?
   `daniel_steuer`).
 * **Deutschland mit Antrag: nichts zahlen, aber nachweisen:** Die Steuer wird nicht festgesetzt
   (`daniel_deutschland`). Weil die Einkünfte über 100 000 Euro liegen, muss er jährlich nachweisen, dass
-  nichts passiert ist, für 2027 bis 31. Dezember 2028 (`daniel_nachweis`). Ohne Antrag, in die Schweiz oder
+  nichts passiert ist, jeweils bis zum Ende des Folgejahres (Beispiel mit Nachweisjahr 2027: bis 31. Dezember
+  2028; maßgebend ist nach unserer Lesart das Jahr des Bescheids, der die Schuld nicht festsetzt;
+  `daniel_nachweis`). Ohne Antrag, in die Schweiz oder
   nach Dubai sind die 29 425 Euro sofort fällig (`daniel_drittstaat`).
 * **Verkauf unter dem Wegzugswert:** Verkauft er den Bitcoin 2029 für 70 000 Euro, bleibt die Steuer auf
   50 000 Euro statt 80 000 Euro Bemessung (13 750 statt 22 000 Euro); verkauft er unter den Kosten, entsteht
@@ -51,7 +53,7 @@ Rückkehr nach drei Jahren und bei einem Verkauf unter dem Wegzugswert?
 
 RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 EStG 1988 § 27 (`NOR40278425`), § 27a (`NOR40263362`), § 1 (`NOR40274820`), § 6 (`NOR40254928`), § 31
-(`NOR40137548`), § 98 (`NOR40205210`), § 124b Z 185 (`NOR40280839`), § 27b (`NOR40254900`).
+(`NOR40137548`), § 98 (`NOR40205210`), § 124b Z 185, Z 384 und Z 493 (`NOR40280839`), § 27b (`NOR40254900`).
 Rechtsprechung: VwGH 2013/13/0038 (RS X01), VwGH 2005/15/0076 (RS X01, X02, X04).
 
 ## Nicht modelliert
@@ -101,8 +103,9 @@ theorem daniel_drittstaat :
     abgabenschuld true (.wegzug .drittstaat) true = .sofortFaellig ∧
     abgabenschuld true (.wegzug .drittstaat) false = .sofortFaellig := by decide
 
-/-- Teil 5: Nachweispflicht: 107 000 Euro sind mehr als 100 000 Euro, für 2027 bis 31. Dezember 2028; bleibt der
-    Nachweis aus, ist die Schuld festzusetzen. -/
+/-- Teil 5: Nachweispflicht: 107 000 Euro sind mehr als 100 000 Euro; für das Nachweisjahr 2027 bis
+    31. Dezember 2028 (Jahr des Bescheids nach unserer Lesart, hier angenommen 2027); bleibt der Nachweis aus,
+    ist die Schuld festzusetzen. -/
 theorem daniel_nachweis :
     nachweispflicht (summeEinkuenfte [0, 3000000, -300000, 8000000]) = true ∧
     nachweisFrist 2027 = ⟨2028, 12, 31⟩ ∧ nachweisRechtzeitig 2027 ⟨2028, 11, 3⟩ = true ∧
