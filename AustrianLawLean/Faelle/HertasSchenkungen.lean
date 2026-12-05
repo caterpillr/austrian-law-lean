@@ -137,8 +137,8 @@ theorem lena_noch_keine_strafe :
         heute := tagNr 2026 12 5, nichtAngezeigtCent := 7000000 } = .keinTatbestand .fristNochOffen := by
   decide
 
-/-- Teil 4: Haus und Erbe. Weder die Schenkung des Hauses noch ein Erbanfall noch das geerbte Bargeld
-    (80 000 Euro) sind nach § 121a BAO anzuzeigen (Grundstück, Erwerb von Todes wegen); der Beispielerwerb
+/-- Teil 4: Haus und Erbe. Weder die Schenkung des Hauses noch ein Erbanfall noch ein geerbter Bargeldbetrag
+    (hier angenommen: 80 000 Euro) sind nach § 121a BAO anzuzeigen (Grundstück, Erwerb von Todes wegen); der Beispielerwerb
     unter Lebenden von Bargeld wäre es. -/
 theorem haus_und_erbe_nicht_zu_melden :
     beurteile { lena1 with gegenstand := .grundstueck, wertCent := 40000000 }

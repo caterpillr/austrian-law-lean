@@ -95,19 +95,28 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
 * **OGH RS0034911** (Norm § 1497 IVG): Eine in der mündlichen Streitverhandlung erklärte Einschränkung
   des Klagebegehrens scheidet das Begehren aus dem Prozessrechtsverhältnis aus; eine spätere
   Wiederausdehnung ist eine neue Geltendmachung. Nicht modelliert.
-* **Hemmung bei Vergleichsgesprächen:** hierzu wurde nichts abgefragt; nicht modelliert.
+* **Hemmung bei Vergleichsgesprächen:** Unter der Norm § 1494 steht **OGH RS0034636** (Norm auch § 1497 IVB):
+  „Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die
+  Verjährungsfrist eingerechnet.“ Wie das im Einzelnen zu verstehen ist, wurde nicht ausgewertet; nicht
+  modelliert.
 
 ## Befunde
 
-* **§ 1489 im Modell des Repos ist die Dreijahres- und die Dreißigjahresfrist dieses Moduls
-  (`schadenersatz_klagefrist_ist_frist`):** Die monatsgenaue Klagefrist in `ABGB.Schadenersatz`
-  (Kenntnis plus 36 Monate; ohne Kenntnis Schaden plus 360 Monate) ist genau 12 mal die Jahre von
-  `Frist.schadenersatz` und `Frist.dreissig`. Die allgemeine Frist des § 1478 (30 Jahre) ist dieselbe
-  Länge wie die Frist des § 1489 Satz 2.
-* **AHG: dieselbe Rechnung (`ahg_ohne_hemmung_ist_1489`):** Ohne Rechtskraft und ohne Zehnjahresfrist
-  endet die Frist des § 6 AHG genau dann, wenn auch die Frist nach § 1489 Satz 1 enden würde: drei Jahre
-  nach Kenntnis. PHG und AHG nehmen also § 1489 nur auf (PHG § 14 verweist darauf), sie erfinden keine
-  eigene Rechnung.
+* **Gleiche Länge, aber gröbere Rechnung im Schadenersatzmodul (`schadenersatz_klagefrist_ist_frist`,
+  `monatsmodell_ist_grober`):** Die Klagefrist in `ABGB.Schadenersatz` (Kenntnis plus 36 Monate; ohne
+  Kenntnis Schaden plus 360 Monate) ist genau 12 mal die Jahre von `Frist.schadenersatz` und
+  `Frist.dreissig`; auch die allgemeine Frist des § 1478 (30 Jahre) hat dieselbe Länge wie die Frist des
+  § 1489 Satz 2. Die *Rechnung* ist aber nicht dieselbe: Das Schadenersatzmodul zählt ganze Monate und
+  lässt die Klage im ganzen letzten Monat der Frist zu, dieses Modul rechnet auf den Tag genau (§ 902
+  Abs 2). Kenntnis am 20. November 2023 und Klage am 25. November 2026 ist im Monatsmodell rechtzeitig,
+  im Tagesmodell verjährt. Das Monatsmodell ist also bis zu einen Monat großzügiger; für den Tag des
+  Fristendes gilt dieses Modul.
+* **AHG und PHG: gleiche Dreijahresfrist, nicht dieselbe Frist ohne Kenntnis
+  (`ahg_ohne_hemmung_ist_1489`):** Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des § 6 AHG
+  genau dann, wenn auch die Frist nach § 1489 Satz 1 enden würde: drei Jahre nach Kenntnis. Für den
+  Schaden, der nicht bekannt wurde, kennt § 6 AHG aber zehn Jahre ab der Entstehung des Schadens, § 1489
+  Satz 2 dreißig Jahre. Das PHG rechnet in Monaten wie `ABGB.Schadenersatz` und verweist über § 14 nur
+  für die Verjährung auf § 1489 (zusätzlich erlischt der Anspruch nach zehn Jahren, § 13 PHG).
 * **Anerkenntnis verlängert, wenn rechtzeitig (`anerkenntnis_nach_ablauf_wirkungslos`,
   `anerkenntnis_beispiele`):** Ein Anerkenntnis vor dem Ende der Frist lässt sie neu beginnen; ein
   späteres belebt die verjährte Forderung nach dem Modell nicht (es ist höchstens ein Verzicht auf die
@@ -142,8 +151,9 @@ zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für da
   (Kenntnis der Ursache, RS0034951 siehe `ABGB.Schadenersatz`), Verjährung vollstreckbarer Forderungen
   (30 Jahre nach rechtskräftigem Urteil, § 1478), Rückständige Annuitäten im Einzelnen (§ 1480: im
   Modell wie die kurzen Fristen).
-* Feiertagsverschiebung des Endtags (§ 903 Satz 3, hier nicht auf die Klage angewendet; vgl. offene
-  Frage zu AHG), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
+* Feiertagsverschiebung des Endtags (§ 903 Satz 3 nennt nur Sonntag und anerkannten Feiertag, nicht den
+  Samstag, und spricht von der Abgabe einer Erklärung oder einer Leistung; ob er für eine Klage gilt, ist
+  hier nicht geprüft und nicht angewendet; vgl. offene Frage zu AHG), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
 * Mehrere Schuldner, Solidarität, Bürgschaft; Verzicht nach Eintritt der Verjährung nur als Bool.
 
 Keine Rechtsauskunft. Siehe README.
@@ -295,6 +305,16 @@ theorem schadenersatz_klagefrist_ist_frist (s k : Nat) :
     ABGB.Schadenersatz.klagefrist ⟨s, none, false⟩ = s + 12 * Frist.dreissig.jahre ∧
     ABGB.Schadenersatz.klagefrist ⟨s, some k, true⟩ = s + 12 * Frist.dreissig.jahre := by
   simp [ABGB.Schadenersatz.klagefrist, Frist.jahre]
+
+/-- Befund (Rechnung): Das Monatsmodell von `ABGB.Schadenersatz` ist gröber als das Tagesmodell dieses
+    Moduls. Kenntnis im Monat 0 (November 2023, am 20.): Das Monatsmodell hält die Klage im Monat 36
+    (November 2026) für rechtzeitig, auch am 25. November 2026; nach § 902 Abs 2 endete die Frist am
+    20. November 2026, die Forderung ist am 25. November verjährt. -/
+theorem monatsmodell_ist_grober :
+    ABGB.Schadenersatz.verjaehrt ⟨0, some 0, false⟩ 36 = false ∧
+    stand { frist := .schadenersatz, beginn := ⟨2023, 11, 20⟩, klage := some (tagNr 2026 11 25) }
+      (tagNr 2026 12 5) = .verjaehrt := by
+  decide
 
 /-- Befund (§ 6 AHG mit § 1489): Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des AHG am
     selben Tag wie die Frist nach § 1489 Satz 1: drei Jahre nach der Kenntnis. -/

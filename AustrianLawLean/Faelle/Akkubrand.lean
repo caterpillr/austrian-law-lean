@@ -33,7 +33,7 @@ Er stellt die verschuldensunabhängige Produkthaftung (`PHG/Haftung`) der Versch
   abzuziehen (§ 2 Z 2 PHG); von den verbleibenden 19 500 Euro trägt Nora wegen des Mitverschuldens ein
   Viertel (§ 11 PHG mit § 1304 ABGB). Sie bekommt 14 625 Euro (`akku_ersatz`).
 * **Der Akku selbst ist kein Fall für das PHG:** Der Schaden am fehlerhaften Produkt ist kein Sachschaden
-  (RS0111170); dafür bleiben Gewährleistung (24 Monate) und das ABGB (`akku_selbst`).
+  (RS0111170); dafür bleiben Gewährleistung (24 Monate ab Übergabe) und das ABGB (`akku_selbst`).
 * **Drei Wege aus der Haftung:** Der Nachweis, dass der Fehler nach dem höchsten Stand von Wissenschaft und
   Technik nicht erkennbar war (§ 8 Z 2, RS0126150) oder auf eine zwingende Vorschrift zurückgeht (§ 8 Z 1,
   RS0135248), schließt die Haftung aus; Fehlen des Verschuldens tut es nicht (`akku_ausschluesse`). Für
@@ -93,7 +93,8 @@ theorem akku_phg_gegen_abgb :
 theorem akku_ersatz : ersatzFuer nora (some (1, 4)) = 1462500 := by decide
 
 /-- Teil 4: Für den Akku selbst (800 Euro) gibt das PHG nichts, die Gewährleistung läuft im
-    Verbraucherkauf 24 Monate und damit viel kürzer als die zehn Jahre des PHG. -/
+    Verbraucherkauf 24 Monate (ab Übergabe), die äußerste Grenze des PHG liegt bei zehn Jahren (kein
+    Vergleich gleichartiger Fristen: das Erlöschen ist nur eine Obergrenze neben der Verjährung). -/
 theorem akku_selbst :
     pruefe { nora with art := .schadenAmProduktSelbst, schadenCent := 80000 }
       = .schadenartNichtErfasst ∧

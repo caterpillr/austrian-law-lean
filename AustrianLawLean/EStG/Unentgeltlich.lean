@@ -5,7 +5,8 @@ import AustrianLawLean.EStG.Immobilienertragsteuer
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, Einkommensteuergesetz 1988 (Gesetzesnummer
 10004570). § 6 (`NOR40254928`), § 30 (`NOR40279891`). Für § 6 und § 30 ist keine künftige Fassung
-kundgemacht (`ris.py … --datum 2028-01-01` liefert dieselben Dokumentnummern).
+kundgemacht (`ris.py … --datum 2028-01-01` liefert dieselben Dokumentnummern). Zum Stichtag 31. März 2012
+ist die damalige Fassung des § 30 (`NOR40124303`, Fassung vom 31. 3. 2012) abgefragt, siehe `## Annahmen`.
 
 Zitate:
 * **§ 6 Z 9 lit a EStG:** „Wird ein Betrieb, ein Teilbetrieb oder der Anteil eines Gesellschafters, der
@@ -49,15 +50,21 @@ Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim 
   (Erbe, Schenkung) erwirbt, wird für die Ermittlung der Einkünfte nach § 30 Abs 3 oder 4 so behandelt, als
   wäre er der Rechtsvorgänger: War das Grundstück beim Vorgänger Altvermögen, ist es das beim Erben auch,
   gleichgültig, wie oft unentgeltlich weitergegeben wurde (`kette_egal`).
-* **Eine entgeltliche Anschaffung unterbricht die Kette (`entgeltlich_neuanfang`):** Kauft jemand das
-  Grundstück, zählt sein eigener Anschaffungszeitpunkt.
+* **Eine entgeltliche Anschaffung unterbricht die Kette (`beispiel_erbe`, `kette_egal`):** Kauft jemand das
+  Grundstück, zählt sein eigener Anschaffungszeitpunkt, nicht der des Verkäufers (im Modell hat die
+  entgeltliche Anschaffung keinen Rechtsvorgänger; `entgeltlich_neuanfang` hält nur fest, dass der
+  maßgebende Zeitpunkt der eigene ist).
 * **Buchwert statt Verkehrswert (`betrieb_buchwert_unabhaengig_vom_wert`):** Beim unentgeltlich
   übernommenen Betrieb zählt der Buchwert des Vorgängers, nicht der gemeine Wert; ohne betrieblichen
   Anlass ist die Übertragung einzelner Wirtschaftsgüter eine Einlage (`ohne_anlass_einlage`).
 
 **Annahmen:** Ob ein Grundstück am 31. März 2012 steuerverfangen war, ist ein Parameter
-(`steuerverfangen`, Monatszahl der Anschaffung → Bool); die Fristen und Stichtage, aus denen sich das
-ergibt (Spekulationsfrist alten Rechts), sind nicht modelliert und wurden nicht im RIS geprüft. Dass der
+(`steuerverfangen`, Monatszahl der Anschaffung → Bool); die Spekulationsfrist alten Rechts, aus der sich das
+ergibt, ist nicht modelliert. Sie steht in § 30 Abs 1 Z 1 lit a EStG in der Fassung vom 31. März 2012
+(`NOR40124303`): Spekulationsgeschäfte sind Veräußerungen von Grundstücken, bei denen der Zeitraum zwischen
+Anschaffung und Veräußerung „nicht mehr als zehn Jahre“ beträgt (15 Jahre, wenn innerhalb der ersten zehn
+Jahre Herstellungsaufwendungen in Teilbeträgen abgesetzt wurden). Das Beispiel `beispielStichtag` nimmt
+danach eine Anschaffung ab April 2002 als steuerverfangen (den 15-Jahres-Fall nicht berücksichtigt). Dass der
 Erbfall (Erbanfall) eine unentgeltliche Übernahme im Sinn des § 6 Z 9 lit a ist, entspricht der
 Verwaltungspraxis und der Lehre, der Wortlaut sagt nur „unentgeltlich übernommen“.
 
@@ -166,9 +173,10 @@ theorem entgeltlich_neuanfang (m : Nat) : (Anschaffung.entgeltlich m).massgebend
 /-- Monatszahl für Jahr und Monat (Jänner = 1). -/
 def monatNr (j m : Nat) : Nat := j * 12 + (m - 1)
 
-/-- Annahme des Beispiels (kein Gesetzeswortlaut): Anschaffungen ab Jänner 2005 waren am 31. März 2012
-    steuerverfangen, frühere nicht. -/
-def beispielStichtag : Nat → Bool := fun m => decide (monatNr 2005 1 ≤ m)
+/-- Annahme des Beispiels nach der alten Spekulationsfrist (§ 30 Abs 1 Z 1 lit a EStG in der Fassung vom
+    31. März 2012: nicht mehr als zehn Jahre): Anschaffungen ab April 2002 waren am 31. März 2012
+    steuerverfangen, frühere nicht (ohne den 15-Jahres-Fall). -/
+def beispielStichtag : Nat → Bool := fun m => decide (monatNr 2002 4 ≤ m)
 
 /-- Nicht-Leerheit: Hat der Vorgänger 1995 gekauft, ist das Grundstück beim Erben (2026) Altvermögen
     (pauschal, 80 Prozent); bei Umwidmung 30 Prozent. Hat der Vorgänger 2010 gekauft, ermittelt der Erbe

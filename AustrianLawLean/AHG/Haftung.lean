@@ -84,6 +84,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 * **OGH RS0043435** (§ 2 Abs 2): „Die tatsächliche Vornahme des Versuches einer Schadensabwendung
   nach § 2 Abs 2 AHG und seine Erfolglosigkeit oder aber der Nachweis bzw die Offenkundigkeit der
   Unmöglichkeit, den Schaden noch rechtzeitig abzuwenden, sind Voraussetzungen des Klagsanspruches.“
+* **OGH RS0027565** (§ 2 Abs 2): „Nach den allgemeinen Regeln des Schadenersatzrechtes (§ 1304 ABGB) setzt
+  auch der Ausschluss des Ersatzanspruches nach § 2 Abs 2 AHG ein Verschulden oder besser eine
+  Sorglosigkeit des Amtshaftungsklägers im Umgang mit seinen eigenen Rechtsgütern voraus.“ Das Modell
+  führt das als Eingabe `sorglos` (Vorgabe: ja).
 * **OGH RS0052920** (§ 2 Abs 2): „Nur die Unterlassung offenbar aussichtsloser Abhilfemaßnahmen
   lässt die Rechtsfolgen des § 2 Abs 2 AHG nicht eintreten […]“
 * **OGH RS0114221** (§ 2 Abs 2, § 6 Abs 1): „§ 6 Abs 1 AHG ist daher nicht so zu verstehen, dass
@@ -109,10 +113,12 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 
 ## Befunde
 
-* **Wer die Beschwerde unterlässt, bekommt nichts (`rettungspflicht_verletzt`):** War der ganze
+* **Wer die Beschwerde sorglos unterlässt, bekommt nichts (`rettungspflicht_verletzt`):** War der ganze
   Schaden durch Rechtsmittel oder Beschwerde abwendbar und wurde nichts ergriffen (und war es nicht
   offenbar aussichtslos), ist der Ersatz null, auch bei rechtswidrigem und schuldhaftem Verhalten
-  des Organs (§ 2 Abs 2). Ein Teil des Schadens, der trotz Rechtsmittel entstanden wäre, bleibt
+  des Organs (§ 2 Abs 2); das setzt nach RS0027565 voraus, dass die Unterlassung dem Geschädigten als
+  Sorglosigkeit vorzuwerfen ist (Eingabe `sorglos`, Vorgabe ja; ohne Sorglosigkeit bleibt der Ersatz
+  voll, `ohne_sorglosigkeit_voller_ersatz`). Ein Teil des Schadens, der trotz Rechtsmittel entstanden wäre, bleibt
   ersatzfähig (`teilweise_abwendbar`).
 * **Das Ergreifen des Rechtsmittels schadet nie (`ergreifen_nie_schlechter`):** Mit Rechtsmittel
   ist der Ersatz nie niedriger als ohne (bei sonst gleichem Sachverhalt).
@@ -135,13 +141,16 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   höchstens die dreimonatige Frist (`hemmung_hoechstens_drei_monate`).
 
 **Annahmen:** (1) Zeitpunkte sind ganze Tage (`AVG/Fristen.lean`); Fristende nach § 32 Abs 2 AVG
-(Monats- und Jahresfristen), Verschiebung bei Samstag, Sonntag und Feiertag (§ 903 ABGB) nicht
+(Monats- und Jahresfristen), Verschiebung auf den nächsten Werktag nach § 903 Satz 3 ABGB (Sonntag und
+anerkannter Feiertag, nicht Samstag; wörtlich nur für die Abgabe einer Erklärung oder eine Leistung) nicht
 modelliert. (2) Die Hemmung wird als Verlängerung der Frist um die Hemmungsdauer gerechnet
 (Anwendung; der Rechtssatz RS0111778 spricht von „Fortlaufhemmung“, die genaue Berechnung ist nicht
 Gegenstand der abgefragten Rechtssätze). (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
 im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich ist, ob das Verhalten
 rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens
-vermeidbar gewesen wäre, sind Eingaben.
+vermeidbar gewesen wäre und ob die Unterlassung des Rechtsmittels sorglos war (RS0027565), sind Eingaben.
+(5) Die Hemmung nach § 6 Abs 1 Satz 3 wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist
+ergeht (eine abgelaufene Frist kann nicht gehemmt werden).
 
 ## Nicht modelliert
 
@@ -154,6 +163,9 @@ vermeidbar gewesen wäre, sind Eingaben.
   (kein bestimmtes Organ nötig) als Beweisfrage.
 * Zu § 3: Höhe der Mäßigung (§ 2 Abs 2 DHG), Ausgleich unter mehreren Organen, Regress gegen
   Kollegialorgane außer der Haftungsfrage des Stimmführers.
+* Zu § 8 Abs 2: die zeitliche Begrenzung des Kostenersatzes („für die Dauer von drei Monaten ab
+  Geltendmachung, längstens jedoch bis zum Schluß der mündlichen Streitverhandlung“): Das Modell fragt
+  nur, ob die Voraussetzungen des Kostenersatzes vorliegen, nicht, für welchen Zeitraum er zusteht.
 * Zu § 6 und § 8: Hemmung durch Feststellungsklage und die allgemeinen Gründe der §§ 1494 ff ABGB
   (RS0109755), Fälligkeit und Zinsen (RS0134228), Verfahrenshilfe (§ 8 Abs 1 Satz 2), Kostenersatz
   der Höhe nach (§ 45 ZPO).
@@ -191,6 +203,9 @@ structure Sachverhalt where
   rechtsmittelErgriffen : Bool
   /-- § 2 Abs 2 mit OGH RS0052920: Die Abhilfemaßnahme war offenbar aussichtslos. -/
   offenbarAussichtslos : Bool := false
+  /-- § 2 Abs 2 mit OGH RS0027565: Das Unterlassen des Rechtsmittels war Sorglosigkeit des Geschädigten
+      im Umgang mit seinen eigenen Rechtsgütern (Verschulden im Sinn des § 1304 ABGB). -/
+  sorglos : Bool := true
   /-- § 2 Abs 3: Der Anspruch wird aus einem Erkenntnis des VfGH, OGH oder VwGH abgeleitet. -/
   ausHoechstgerichtlichemErkenntnis : Bool := false
   deriving DecidableEq, Repr
@@ -214,15 +229,16 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 2 mit OGH RS0108081, RS0052920: Der vermeidbare Teil des Schadens, den die Geschädigte
-    hätte abwenden können. Ergriff sie das Rechtsmittel, oder war es offenbar aussichtslos, ist
-    nichts vermeidbar (der Rechtssatz nennt nur die Unterlassung offenbar aussichtsloser
-    Maßnahmen als unschädlich). -/
+    hätte abwenden können. Ergriff sie das Rechtsmittel, oder war es offenbar aussichtslos, oder
+    war das Unterlassen nicht sorglos (RS0027565), ist nichts vermeidbar (RS0052920 nennt nur die
+    Unterlassung offenbar aussichtsloser Maßnahmen als unschädlich). -/
 def vermeidbar (s : Sachverhalt) : Nat :=
-  if s.rechtsmittelErgriffen || s.offenbarAussichtslos then 0 else min s.abwendbarCent s.schadenCent
+  if s.rechtsmittelErgriffen || s.offenbarAussichtslos || !s.sorglos then 0
+  else min s.abwendbarCent s.schadenCent
 
 /-- Prüfung des Amtshaftungsanspruchs nach § 1 Abs 1 und § 2 Abs 2 und 3 AHG. Reihenfolge der
     Prüfung: Vollziehung, Höchstgericht (§ 2 Abs 3), Rechtswidrigkeit, Verschulden, Rettungspflicht
-    (§ 2 Abs 2). Ersetzt wird der Schaden ohne den vermeidbaren Teil; bleibt nichts übrig, obwohl
+    (§ 2 Abs 2, mit Sorglosigkeit nach RS0027565). Ersetzt wird der Schaden ohne den vermeidbaren Teil; bleibt nichts übrig, obwohl
     ein Teil vermeidbar war, ist es `rettungspflichtVerletzt`. -/
 def pruefe (s : Sachverhalt) : Ergebnis :=
   if !s.vollziehung then .keineVollziehung
@@ -262,18 +278,27 @@ theorem haftung_setzt_verschulden_voraus (s : Sachverhalt) (x : Nat) (h : pruefe
   (haftet_bedingungen s x h).2.2.2.1
 
 /-- Befund (Rettungspflicht, § 2 Abs 2): War der ganze Schaden (mehr als null) durch das Rechtsmittel
-    abwendbar und wurde es weder ergriffen noch war es offenbar aussichtslos, besteht trotz
-    Vollziehung, Rechtswidrigkeit und Verschulden kein Anspruch. -/
+    abwendbar und wurde es weder ergriffen noch war es offenbar aussichtslos, und war das Unterlassen
+    sorglos, besteht trotz Vollziehung, Rechtswidrigkeit und Verschulden kein Anspruch. -/
 theorem rettungspflicht_verletzt (s : Sachverhalt) (hv : s.vollziehung = true)
     (hh : s.ausHoechstgerichtlichemErkenntnis = false) (hr : s.rechtswidrig = true)
     (hs : s.verschulden.istVerschulden = true) (hpos : 0 < s.schadenCent)
     (hab : s.schadenCent ≤ s.abwendbarCent) (he : s.rechtsmittelErgriffen = false)
-    (ha : s.offenbarAussichtslos = false) :
+    (ha : s.offenbarAussichtslos = false) (hso : s.sorglos = true) :
     pruefe s = .rettungspflichtVerletzt := by
   have hm : vermeidbar s = s.schadenCent := by
-    simp [vermeidbar, he, ha]
+    simp [vermeidbar, he, ha, hso]
     omega
   simp [pruefe, hv, hh, hr, hs, hm, hpos]
+
+/-- Befund (§ 2 Abs 2, RS0027565): War das Unterlassen des Rechtsmittels keine Sorglosigkeit, so schadet
+    es dem Ersatz nicht: Der volle Schaden wird ersetzt (bei sonst gleichen Voraussetzungen). -/
+theorem ohne_sorglosigkeit_voller_ersatz (s : Sachverhalt) (hv : s.vollziehung = true)
+    (hh : s.ausHoechstgerichtlichemErkenntnis = false) (hr : s.rechtswidrig = true)
+    (hs : s.verschulden.istVerschulden = true) (hso : s.sorglos = false) :
+    pruefe s = .haftet s.schadenCent := by
+  have hm : vermeidbar s = 0 := by simp [vermeidbar, hso]
+  simp [pruefe, hv, hh, hr, hs, hm]
 
 /-- Befund (§ 2 Abs 2, RS0108081): Ist nur ein Teil des Schadens abwendbar gewesen, besteht der
     Anspruch auf den übrigen Teil (Schaden 10 000, davon abwendbar 4 000: Ersatz 6 000). -/
@@ -437,11 +462,13 @@ def fristEndeOhneHemmung (v : Verjaehrung) : Tag :=
        | some r => (plusJahre r 1).toTag
        | none => 0)
 
-/-- § 6 Abs 1 Satz 3: Letzter Tag der Klage unter Einrechnung der Hemmung durch die Aufforderung. -/
+/-- § 6 Abs 1 Satz 3: Letzter Tag der Klage unter Einrechnung der Hemmung durch die Aufforderung. Die
+    Hemmung wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht; eine bereits
+    abgelaufene Frist wird nicht gehemmt. -/
 def klagefristEnde (v : Verjaehrung) : Tag :=
   fristEndeOhneHemmung v +
     (match v.aufforderung with
-     | some a => hemmungTage a v.antwort
+     | some a => if a.toTag ≤ fristEndeOhneHemmung v then hemmungTage a v.antwort else 0
      | none => 0)
 
 /-- Der Ersatzanspruch ist verjährt, wenn am Tag `klage` das Fristende überschritten ist. -/
@@ -462,7 +489,25 @@ theorem hemmung_hoechstens_drei_monate (a : Datum) (z : Option Tag) :
 /-- Befund: Die Aufforderung verkürzt die Klagefrist nie. -/
 theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) :
     klagefristEnde { v with aufforderung := none } ≤ klagefristEnde { v with aufforderung := some a } := by
-  simp [klagefristEnde, fristEndeOhneHemmung]
+  have h : fristEndeOhneHemmung { v with aufforderung := none } =
+      fristEndeOhneHemmung { v with aufforderung := some a } := by
+    simp [fristEndeOhneHemmung]
+  show fristEndeOhneHemmung { v with aufforderung := none } + 0 ≤
+    fristEndeOhneHemmung { v with aufforderung := some a } +
+      (if a.toTag ≤ fristEndeOhneHemmung { v with aufforderung := some a }
+        then hemmungTage a v.antwort else 0)
+  rw [h]
+  split <;> simp
+
+/-- Befund (§ 6 Abs 1 Satz 3): Eine Aufforderung nach dem Ende der Frist hemmt nichts: Kenntnis am 1. Jänner
+    2020, Ende am 1. Jänner 2023; eine Aufforderung am 1. Februar 2023 verlängert die Frist nicht, die Klage
+    am 15. März 2023 ist verjährt, während die Aufforderung am 1. Jänner 2023 (letzter Tag) sie um 90 Tage
+    verlängert. -/
+theorem aufforderung_nach_ablauf_hemmt_nicht :
+    let v : Verjaehrung := { kenntnis := ⟨2020, 1, 1⟩, entstehung := ⟨2020, 1, 1⟩ }
+    verjaehrt { v with aufforderung := some ⟨2023, 2, 1⟩ } (tagNr 2023 3 15) = true ∧
+    verjaehrt { v with aufforderung := some ⟨2023, 1, 1⟩ } (tagNr 2023 3 15) = false := by
+  decide
 
 /-- Befund (`rechtskraft_haelt_verjaehrung_offen`): Ohne Hemmung und ohne zehnjährige Frist ist ein
     Ersatzanspruch bis ein Jahr nach der Rechtskraft der rechtsverletzenden Entscheidung nie
@@ -493,7 +538,9 @@ theorem pruefe_beispiele :
     pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000 }
       = .rettungspflichtVerletzt ∧
     pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
-                            offenbarAussichtslos := true } = .haftet 1000000 := by
+                            offenbarAussichtslos := true } = .haftet 1000000 ∧
+    pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
+                            sorglos := false } = .haftet 1000000 := by
   decide
 
 /-- Regress, Mäßigung, Kollegialorgan, Beklagte, Gerichtsstand, Haftende (beide Werte jeder Bool-Funktion). -/

@@ -13,8 +13,8 @@ Behörde ist nach dem Sachverhalt unvertretbar, das zuständige Organ, der Sachb
 fahrlässig gehandelt. Das Lokal bleibt ab 12. Oktober geschlossen; der Verdienstentgang beträgt rund
 1 000 Euro pro Woche.
 
-**Variante A:** Hofer lässt die Beschwerdefrist verstreichen und meldet sich erst am 20. November
-(acht Wochen Stillstand, 8 000 Euro). Kann sie jetzt Amtshaftung verlangen?
+**Variante A:** Hofer lässt die Beschwerdefrist verstreichen und meldet sich erst am 7. Dezember
+(acht Wochen Stillstand seit dem 12. Oktober, 8 000 Euro). Kann sie jetzt Amtshaftung verlangen?
 
 **Variante B:** Hofer erhebt am 2. November Beschwerde an das Verwaltungsgericht; es hebt den Bescheid am
 20. November auf. Der Schaden bis dahin (sechs Wochen, 6 000 Euro) war auch mit der Beschwerde nicht mehr
@@ -35,7 +35,9 @@ mit der Verjährung?
 * **Die versäumte Beschwerde kostet den ganzen Schaden (A):** Ein rechtswidriger, schuldhaft
   erlassener Bescheid reicht für die Amtshaftung nicht. Die Beschwerdefrist von vier Wochen
   (`VwGVG/Beschwerde.lean`) endete am 6. November 2026; Hofer hat sie nicht genützt, obwohl die
-  Beschwerde den Schaden hätte abwenden können (§ 2 Abs 2 AHG). Es gibt keinen Ersatz
+  Beschwerde den Schaden hätte abwenden können (§ 2 Abs 2 AHG). Das setzt nach OGH RS0027565 eine
+  Sorglosigkeit der Geschädigten voraus; sie ist hier angenommen (`sorglos`, Vorgabe ja, ohne Sorglosigkeit
+  bliebe der Ersatz voll: `ohne_sorglosigkeit_voller_ersatz`). Es gibt keinen Ersatz
   (`variante_a_versaeumte_beschwerde`). Wäre nur ein Teil des Schadens abwendbar gewesen, bliebe der
   Rest ersatzfähig (`teilweise_abwendbar` im Modul).
 * **Mit Beschwerde ist der unvermeidbare Schaden ersetzbar (B):** Der Schaden bis zur Aufhebung
@@ -64,7 +66,7 @@ AHG §§ 1, 2, 3, 6, 8 und 9 (`NOR40148282`, `NOR40148283`, `NOR40148284`, `NOR4
 ## Nicht modelliert
 
 * Ob die Behörde in Vollziehung der Gesetze handelte, rechtswidrig und schuldhaft (Vertretbarkeit der
-  Rechtsansicht), ob der Verdienstentgang ein ersatzfähiger Schaden ist und in welcher Höhe, und welcher
+  Rechtsansicht), ob das Unterlassen der Beschwerde sorglos war (RS0027565), ob der Verdienstentgang ein ersatzfähiger Schaden ist und in welcher Höhe, und welcher
   Teil des Schadens vermeidbar war (alles Eingaben, hier angenommen).
 * Die aufschiebende Wirkung der Beschwerde und die Frage, ob die Beschwerde den Schaden früher beendet
   hätte, die Revision an den VwGH, die Bindung des Amtshaftungsgerichts an die Entscheidung des VwGH
@@ -85,17 +87,18 @@ open AustrianLawLean.VwGVG.Beschwerde
 def zustellung : Tag := tagNr 2026 10 9
 
 /-- Der Sachverhalt von Variante A: Vollziehung, rechtswidrig, leicht fahrlässig, Schaden 8 000 Euro,
-    der ganze Schaden war durch die Beschwerde abwendbar (Annahme), keine Beschwerde. -/
+    der ganze Schaden war durch die Beschwerde abwendbar (Annahme), keine Beschwerde, Unterlassen sorglos
+    (Annahme, Vorgabe von `sorglos`). -/
 def a : Sachverhalt :=
   { vollziehung := true, rechtswidrig := true, verschulden := .leicht, schadenCent := 800000,
     abwendbarCent := 800000, rechtsmittelErgriffen := false }
 
-/-- Variante A: Die Beschwerdefrist von vier Wochen endete am Freitag, 6. November 2026; am 20. November
+/-- Variante A: Die Beschwerdefrist von vier Wochen endete am Freitag, 6. November 2026; am 7. Dezember
     wäre die Beschwerde verspätet (VwGVG § 7 Abs 4). Weil Hofer die mögliche Beschwerde nicht ergriffen
     hat und der Schaden dadurch abwendbar war, besteht kein Amtshaftungsanspruch (§ 2 Abs 2 AHG). -/
 theorem variante_a_versaeumte_beschwerde :
     beschwerdefristEnde kalender2026 .bescheid zustellung = tagNr 2026 11 6 ∧
-    zulaessigkeit kalender2026 .bescheid false (some zustellung) (tagNr 2026 11 20) = .verspaetet ∧
+    zulaessigkeit kalender2026 .bescheid false (some zustellung) (tagNr 2026 12 7) = .verspaetet ∧
     pruefe a = .rettungspflichtVerletzt := by
   decide
 

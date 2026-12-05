@@ -34,12 +34,13 @@ theorem frage_anzeigepflicht :
 
 open ABGB.Fund AVG.Fristen in
 /-- **Frage:** Ich habe eine Sache im Wert von 80 Euro gefunden und am 1. März 2026 beim Fundservice
-    angezeigt. Niemand hat sich gemeldet. Gehört sie mir ab dem 2. September 2026?
-    **Antwort:** Ja, bei einem Wert bis 100 Euro läuft nur ein halbes Jahr ab der Anzeige (§ 395
-    ABGB). Da die Sache bei der Behörde liegt, erwerbe ich das Eigentum mit der Ausfolgung an mich. Bei
-    mehr als 100 Euro dauert es ein Jahr. -/
+    angezeigt und abgegeben. Niemand hat sich gemeldet. Gehört sie mir schon am 2. September 2026?
+    **Antwort:** Nein, nicht allein durch Zeitablauf: Bei einem Wert bis 100 Euro läuft zwar nur ein halbes
+    Jahr ab der Anzeige (§ 395 ABGB, Ende am 1. September 2026), aber an der abgegebenen Sache erwerbe ich
+    das Eigentum erst mit der Ausfolgung an mich. Bei mehr als 100 Euro dauert die Frist ein Jahr. -/
 theorem frage_eigentum_finder :
     eigentum (some ⟨2026, 3, 1⟩) 8000 none (tagNr 2026 9 1) true false = .fristLaeuft ∧
+    eigentum (some ⟨2026, 3, 1⟩) 8000 none (tagNr 2026 9 2) true false = .eigentumErstMitAusfolgung ∧
     eigentum (some ⟨2026, 3, 1⟩) 8000 none (tagNr 2026 9 2) true true = .eigentumMitAusfolgung ∧
     eigentum (some ⟨2026, 3, 1⟩) 30000 none (tagNr 2026 9 2) true true = .fristLaeuft := by
   decide

@@ -90,11 +90,14 @@ ob sie zur heutigen Fassung noch passen, ist nicht geprüft.
   15 Euro vergessen, 30 Euro verloren (`finderlohn_beispiele`).
 * **Mehr Wert, nie weniger Finderlohn (`finderlohn_monoton`):** Wegen der Halbierung über 2 000 Euro
   steigt der Finderlohn mit dem Wert weiter, nur flacher.
-* **Verletzung der Anzeigepflicht kostet den Finderlohn (`schuldhafte_verletzung_kein_lohn`),
-  nicht das Eigentum:** § 394 Z 2 schließt nur den Finderlohn aus; § 395 knüpft den Eigentumserwerb nach
-  dem Wortlaut nicht an die Erfüllung der Pflichten (`erwerb_ohne_pflichtbezug`: die Funktion
-  `eigentum` kennt keine Pflichtverletzung). Ob die Rechtsprechung dennoch einschränkt, ist hier nicht
-  abgefragt.
+* **Verletzung der Anzeigepflicht kostet den Finderlohn (`schuldhafte_verletzung_kein_lohn`); das
+  Eigentum erwirbt nur, wer überhaupt anzeigt (`ohne_anzeige_kein_eigentum`):** § 394 Z 2 schließt nur den
+  Finderlohn aus; § 395 knüpft den Eigentumserwerb nach dem Wortlaut nicht an die rechtzeitige Erfüllung
+  der Pflichten, wohl aber an den Beginn der Frist, und die beginnt (außer bis 10 Euro, § 391 Z 2) „mit der
+  Erstattung der Anzeige“. Wer eine Anzeige nur verspätet erstattet, verliert den Finderlohn, nicht das
+  Eigentum (`erwerb_ohne_pflichtbezug`: die Funktion `eigentum` kennt keine Pflichtverletzung); wer nie
+  anzeigt, bei dem beginnt die Frist nie, und es gibt keinen Eigentumserwerb nach § 395. Ob die
+  Rechtsprechung dennoch einschränkt, ist hier nicht abgefragt.
 * **Zehn Euro und die Anzeigepflicht (`anzeigepflicht_beispiele`):** Bis 10 Euro (1 000 Cent) besteht
   keine Pflicht, außer es ist erkennbar, dass die Wiedererlangung für den Verlustträger von erheblicher
   Bedeutung ist; bei 10,01 Euro besteht sie.
@@ -359,8 +362,9 @@ inductive Erwerb where
 
 /-- § 395: Eigentumserwerb am Tag `heute`. `angesprochen` ist der Tag, an dem sich ein Verlustträger
     meldete, `abgegeben` ob die Sache bei der Fundbehörde liegt, `ausgefolgt` ob sie dem Finder
-    ausgefolgt wurde. Eine Pflichtverletzung nach §§ 390, 391 schadet dem Eigentumserwerb nach dem
-    Wortlaut nicht; die Funktion kennt sie daher nicht. -/
+    ausgefolgt wurde. Eine verspätete Anzeige nach §§ 390, 391 schadet dem Eigentumserwerb nach dem
+    Wortlaut nicht (die Frist beginnt dann mit der Anzeige); die Funktion kennt die Pflichtverletzung
+    daher nicht. `beginn = none` (keine Anzeige, Frist nie begonnen): kein Erwerb. -/
 def eigentum (beginn : Option Datum) (wert : Nat) (angesprochen : Option Tag) (heute : Tag)
     (abgegeben ausgefolgt : Bool) : Erwerb :=
   match beginn with
@@ -396,11 +400,21 @@ theorem kein_erwerb_vor_ablauf (b : Datum) (w : Nat) (angespr : Option Tag) (heu
 /-- Befund: Die Funktion `eigentum` hängt nicht von der Erfüllung der Pflichten aus §§ 390 und 391 ab
     (sie hat keinen solchen Parameter): Eine Pflichtverletzung nimmt nur den Finderlohn (§ 394 Z 2),
     nicht den Eigentumserwerb. Formal: gleiche Eingaben, gleiches Ergebnis, auch wenn der Finderlohn
-    ausgeschlossen ist. -/
+    ausgeschlossen ist. Beispiel: Anzeige erst am 1. März 2026 (verspätet, schuldhafte Verletzung), der
+    Finderlohn entfällt, das Eigentum fällt mit Ablauf der Jahresfrist (1. März 2027) trotzdem zu. -/
 theorem erwerb_ohne_pflichtbezug :
     finderlohn { art := .verloren, wert := 30000, schuldhaftPflichtverletzung := true } = .keiner ∧
     eigentum (some ⟨2026, 3, 1⟩) 30000 none (tagNr 2027 3 2) false false = .eigentumMitAblauf := by
   decide
+
+/-- Befund (§ 395 Satz 2): Wer eine Sache über 10 Euro (oder von erheblicher Bedeutung) nie anzeigt, bei dem
+    beginnt die Frist nie (`fristBeginn = none`), und es gibt keinen Eigentumserwerb nach § 395, wann
+    immer man fragt. -/
+theorem ohne_anzeige_kein_eigentum (fund : Datum) (wert : Nat) (h : zehnEuro < wert) (a heute : Tag)
+    (ab au : Bool) :
+    fristBeginn fund none wert false = none ∧ eigentum none wert a heute ab au = .fristLaeuft := by
+  refine ⟨?_, rfl⟩
+  simp [fristBeginn, Nat.not_le.mpr h]
 
 /-- Beispiele (Wert 80 Euro, Anzeige am 1. März 2026): Halbjahresfrist bis 1. September 2026; ab dem
     2. September gehört die Sache dem Finder (in seiner Gewahrsame mit Ablauf, bei der Behörde erst mit

@@ -75,6 +75,10 @@ Abfrage `ris.py judikatur "BAO §121a" --gericht Vwgh` (3 Rechtssätze):
   Bargeld schenkt, 40 000 und 30 000 Euro, bleibt nur beim ersten Mal anzeigefrei; mit dem zweiten
   Erwerb (zusammen 70 000 Euro, mehr als 50 000 Euro) beginnt die dreimonatige Anzeigefrist, und der
   erste Erwerb ist in der Anzeige mit anzuführen.
+* **Ein Erwerb über der Grenze hat immer seine eigene Frist (`eigene_frist_bei_allein_ueber_grenze`):** Auch
+  wenn frühere Erwerbe die Grenze schon durch Zusammenrechnung überschritten haben, läuft für einen Erwerb,
+  der die Grenze für sich allein überschreitet, die Dreimonatsfrist ab seinem Erwerb (Abs 4 Satz 1); nur ein
+  kleiner weiterer Erwerb teilt die Frist des Erwerbs, der die Grenze erstmals überschritt (Satz 2).
 * **Mehr Wert nie weniger Pflicht (`mehr_wert_bleibt_anzeigepflichtig`):** Wird ein Erwerb wertvoller
   und war er anzeigepflichtig, bleibt er es (bei gleichen Vorerwerben und gleichen Merkmalen).
 * **Angehörige nie strenger behandelt (`angehoerige_nie_strenger`):** Ohne Vorerwerbe ist ein Erwerb
@@ -163,7 +167,7 @@ theorem geschiedener_bleibt_angehoeriger :
   decide
 
 /-- Befund (§ 25 Abs 1 Z 2): Der Cousin (vierter Grad der Seitenlinie) ist Angehöriger, dessen Kind
-    (fünfter Grad) nicht; ebenso nicht die Schwägerin des Bruders (Schwägerschaft dritten Grades). -/
+    (fünfter Grad) nicht; ebenso nicht die Ehefrau des Onkels (Schwägerschaft dritten Grades in der Seitenlinie). -/
 theorem cousin_ja_cousinenkind_nein :
     angehoerig (.verwandtSeitenlinie 4) = true ∧ angehoerig (.verwandtSeitenlinie 5) = false ∧
     angehoerig (.verschwaegertSeitenlinie 2) = true ∧ angehoerig (.verschwaegertSeitenlinie 3) = false := by
@@ -321,10 +325,22 @@ def beurteile (e : Erwerb) : Ergebnis :=
 def loestErstmalsAus (e : Erwerb) : Bool :=
   decide (vorsumme e ≤ grenzeCent e.beziehung) && decide (grenzeCent e.beziehung < zusammengerechnet e)
 
-/-- Abs 4: Beginn der Anzeigefrist. `none`, wenn die Pflicht nicht besteht oder schon ein früherer
-    Erwerb die Grenze überschritten hat (dessen Frist läuft; das Modell kennt ihn nicht). -/
+/-- Abs 4: Beginn der Anzeigefrist. Überschreitet der Erwerb die Betragsgrenze schon für sich allein, läuft
+    seine eigene Frist ab seinem Erwerb (Satz 1). Entsteht die Pflicht erst durch Zusammenrechnung, beginnt
+    die Frist mit dem Erwerb, der die Grenze erstmals überschreitet (Satz 2). `none`, wenn die Pflicht nicht
+    besteht oder wenn sie nur durch Zusammenrechnung entstand und schon ein früherer Erwerb die Grenze
+    überschritten hat (dessen Frist läuft; das Modell kennt ihn nicht). -/
 def fristBeginn (e : Erwerb) : Option Datum :=
-  if beurteile e = .anzeigepflichtig && loestErstmalsAus e then some e.erwerbstag else none
+  if beurteile e = .anzeigepflichtig &&
+      (loestErstmalsAus e || decide (grenzeCent e.beziehung < e.wertCent)) then some e.erwerbstag
+  else none
+
+/-- Befund (Abs 4 Satz 1): Ein anzeigepflichtiger Erwerb, der die Betragsgrenze schon für sich allein
+    überschreitet, löst immer seine eigene Dreimonatsfrist aus, auch wenn schon frühere Erwerbe die Grenze
+    durch Zusammenrechnung überschritten haben. -/
+theorem eigene_frist_bei_allein_ueber_grenze (e : Erwerb) (h : beurteile e = .anzeigepflichtig)
+    (hg : grenzeCent e.beziehung < e.wertCent) : fristBeginn e = some e.erwerbstag := by
+  simp [fristBeginn, h, hg]
 
 /-- Abs 4 Satz 1: Letzter Tag der Anzeigefrist, drei Monate ab Erwerb (§ 108 Abs 2 und 3 BAO). -/
 def fristEndeTag (k : Kalender) (beginn : Datum) : Tag := fristEnde k (.monate 3) beginn
@@ -452,6 +468,17 @@ theorem angehoerige_nie_strenger (e : Erwerb) (hv : e.vorerwerbe = []) (hb : ang
   have h4 : erfasst { e with beziehung := .sonstige } = none := by simpa [erfasst] using h1
   simp only [beurteile, h3, h4]
 
+/-- Befund (Abs 1 Satz 1, Z 1): Ein Grundstück ist nie nach § 121a anzuzeigen (bei einer Schenkung unter
+    Lebenden), gleich wie viel es wert ist. -/
+theorem grundstueck_nicht_erfasst (e : Erwerb) (hv : e.vorgang ≠ .erwerbVonTodesWegen)
+    (hg : e.gegenstand = .grundstueck) : beurteile e = .nichtErfasst .gegenstandNichtErfasst := by
+  simp [beurteile, erfasst, hv, hg]
+
+/-- Befund (Abs 1 Satz 1): Ein Erwerb von Todes wegen (Erbanfall, Vermächtnis) ist nie anzuzeigen. -/
+theorem erbfall_nicht_erfasst (e : Erwerb) (hv : e.vorgang = .erwerbVonTodesWegen) :
+    beurteile e = .nichtErfasst .keinVorgangUnterLebenden := by
+  simp [beurteile, erfasst, hv]
+
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Herta (Wohnsitz im Inland) schenkt ihrer Tochter am 10. 2. 2026 40 000 Euro Bargeld. -/
@@ -464,14 +491,24 @@ def tochter2 : Erwerb :=
   { tochter1 with wertCent := 3000000, erwerbstag := ⟨2026, 10, 20⟩,
                   vorerwerbe := [⟨⟨2026, 2, 10⟩, 4000000⟩] }
 
+/-- Am 20. 11. 2026 schenkt sie ihr nochmals 80 000 Euro; die beiden früheren Erwerbe sind Vorerwerbe. -/
+def tochter3 : Erwerb :=
+  { tochter1 with wertCent := 8000000, erwerbstag := ⟨2026, 11, 20⟩,
+                  vorerwerbe := [⟨⟨2026, 2, 10⟩, 4000000⟩, ⟨⟨2026, 10, 20⟩, 3000000⟩] }
+
 /-- Nicht-Leerheit und Befund: 40 000 Euro für sich sind befreit (lit a), mit den 30 000 Euro binnen eines
     Jahres sind es 70 000 Euro: anzeigepflichtig, und die Frist beginnt mit dem zweiten Erwerb. Liegt der
-    zweite Erwerb erst mehr als ein Jahr nach dem ersten (1. 3. 2027), ist er wieder befreit. -/
+    zweite Erwerb erst mehr als ein Jahr nach dem ersten (1. 3. 2027), ist er wieder befreit. Ein dritter
+    Erwerb von 80 000 Euro am 20. 11. 2026 überschreitet die Grenze für sich allein und hat seine eigene
+    Frist, obwohl die Grenze schon durch die beiden ersten überschritten war; ein dritter von 10 000 Euro
+    nicht (die Frist des zweiten gilt). -/
 theorem zusammenrechnung_loest_aus :
     beurteile tochter1 = .befreit .angehoerigeGrenze ∧ fristBeginn tochter1 = none ∧
     zusammengerechnet tochter2 = 7000000 ∧ beurteile tochter2 = .anzeigepflichtig ∧
     fristBeginn tochter2 = some ⟨2026, 10, 20⟩ ∧
-    beurteile { tochter2 with erwerbstag := ⟨2027, 3, 1⟩ } = .befreit .angehoerigeGrenze := by
+    beurteile { tochter2 with erwerbstag := ⟨2027, 3, 1⟩ } = .befreit .angehoerigeGrenze ∧
+    beurteile tochter3 = .anzeigepflichtig ∧ fristBeginn tochter3 = some ⟨2026, 11, 20⟩ ∧
+    fristBeginn { tochter3 with wertCent := 1000000 } = none := by
   decide
 
 /-- Dieselben Beträge an einen Fremden (etwa den Nachbarn): schon 17 000 Euro in fünf Jahren sind

@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.Amtshaftung
 /-! ## Amtshaftung -/
 
 open AHG.Haftung in
-/-- **Frage:** Die Behörde hat mir einen rechtswidrigen Bescheid zugestellt, ich habe aber keine Beschwerde erhoben; der Schaden beträgt 8 000 Euro und wäre mit der Beschwerde vermeidbar gewesen. Kann ich vom Rechtsträger Amtshaftung verlangen? **Antwort:** Nein, der Ersatzanspruch besteht nicht, wenn der Geschädigte den Schaden durch Rechtsmittel oder durch Beschwerde beim Verwaltungsgericht hätte abwenden können (§ 2 Abs 2 AHG). -/
+/-- **Frage:** Die Behörde hat mir einen rechtswidrigen Bescheid zugestellt, ich habe aber keine Beschwerde erhoben; der Schaden beträgt 8 000 Euro und wäre mit der Beschwerde vermeidbar gewesen. Kann ich vom Rechtsträger Amtshaftung verlangen? **Antwort:** Nein, der Ersatzanspruch besteht nicht, wenn der Geschädigte den Schaden durch Rechtsmittel oder durch Beschwerde beim Verwaltungsgericht hätte abwenden können (§ 2 Abs 2 AHG); das setzt nach OGH RS0027565 voraus, dass das Unterlassen sorglos war, was hier angenommen ist. -/
 theorem frage_beschwerde_unterlassen :
     pruefe { vollziehung := true, rechtswidrig := true, verschulden := .leicht, schadenCent := 800000,
              abwendbarCent := 800000, rechtsmittelErgriffen := false } = .rettungspflichtVerletzt := by

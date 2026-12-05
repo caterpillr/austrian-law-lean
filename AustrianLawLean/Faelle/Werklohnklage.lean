@@ -72,6 +72,8 @@ JN §§ 49 (`NOR40229287`), 54 (`NOR12020833`), 65 (`NOR12020844`), 66 (`NOR1202
 * Die Kostenentscheidung im Mahnverfahren, die Tarife (RATG, AHK) und welche Kosten „notwendig“ sind
   (§ 41 Abs 1 ZPO, Ermessen des Gerichts): die Beträge sind im Sachverhalt vorgegeben.
 * Ob Tina oder Karl in der Sache recht hat (Werkvertrag, Mängel, Gewährleistung).
+* Die Verjährung des Werklohns (§ 1486 Z 1 ABGB, drei Jahre; Fristrechnung und Hemmung siehe `ABGB.Verjaehrung`): hier wird
+  nur die Verfahrensfrist, nicht die Verjährung der Forderung geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/

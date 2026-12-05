@@ -41,11 +41,12 @@ Rechnung noch durchsetzen?
   das Übermaß: vergessen 125 Euro, verloren 250 Euro (`finderlohn_boerse`).
 * **Nur mit Anzeige (§§ 390, 394 Z 2):** Wer die Börse behält und nichts anzeigt (Variante C), hat bei
   300 Euro (über 10 Euro) die Anzeigepflicht verletzt und keinen Finderlohn
-  (`ohne_anzeige_kein_lohn`). Der Fünf-Euro-Schein (Variante E) muss nicht angezeigt werden
-  (§ 391 Z 2).
+  (`ohne_anzeige_kein_lohn`); weil die Frist des § 395 erst mit der Anzeige beginnt, erwirbt er auch kein
+  Eigentum (`ohne_anzeige_kein_eigentum` in `ABGB.Fund`). Der Fünf-Euro-Schein (Variante E) muss nicht
+  angezeigt werden (§ 391 Z 2).
 * **Eigentum des Finders (§ 395):** Bei 80 Euro läuft nur ein halbes Jahr ab der Anzeige: ab dem
-  2. September 2026 gehört die Sache Nora, mit Ausfolgung, wenn sie bei der Behörde liegt; bei 300 Euro
-  ein Jahr. Eva hat sich bei der Börse aber rechtzeitig gemeldet (`eigentum_boerse`).
+  2. September 2026 ist die Frist abgelaufen: Die Sache gehört Nora, wenn sie in ihrer Gewahrsame ist, und
+  erst mit der Ausfolgung an sie, wenn sie bei der Behörde liegt; bei 300 Euro dauert die Frist ein Jahr. Eva hat sich bei der Börse aber rechtzeitig gemeldet (`eigentum_boerse`).
 * **Dreijährige Frist (§ 1486 Z 1):** Ingos Forderung verjährt drei Jahre ab Vollendung des Werkes
   (RS0034206), also mit Ablauf des 20. November 2026; am 5. Dezember 2026 ist sie verjährt, wenn
   Nora es einwendet (`ingo_verjaehrt`). Die Frist rechnet nach § 902 Abs 2 mit demselben Tag des
@@ -61,9 +62,11 @@ Rechnung noch durchsetzen?
 * **Nur auf Einwendung (§ 1501) und keine Verlängerung (§ 1502):** Wendet Nora nicht ein (Variante I),
   wird zugesprochen (`variante_i`); die Zehnjahresklausel (Variante K) ist unwirksam, die gesetzliche
   Frist bleibt drei Jahre (`variante_k`).
-* **Anschluss an Vorhandenes:** Die Dreijahresfrist ist dieselbe, die `ABGB.Schadenersatz` (§ 1489) und
-  `AHG.Haftung` (§ 6) verwenden (`ABGB.Verjaehrung.schadenersatz_klagefrist_ist_frist`,
-  `ABGB.Verjaehrung.ahg_ohne_hemmung_ist_1489`).
+* **Anschluss an Vorhandenes:** Die Dreijahresfrist hat dieselbe Länge wie in `ABGB.Schadenersatz`
+  (§ 1489) und `AHG.Haftung` (§ 6) (`ABGB.Verjaehrung.schadenersatz_klagefrist_ist_frist`,
+  `ABGB.Verjaehrung.ahg_ohne_hemmung_ist_1489`). Das Schadenersatzmodul zählt aber ganze Monate und ist
+  dadurch bis zu einen Monat großzügiger (`ABGB.Verjaehrung.monatsmodell_ist_grober`); die Frist ohne
+  Kenntnis ist im AHG zehn, in § 1489 dreißig Jahre.
 
 ## Verwendete Normen
 

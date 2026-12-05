@@ -46,7 +46,8 @@ theorem frage_haftungsausschluss_in_agb :
 open PHG.Haftung in
 /-- **Frage:** Ein Gerät wurde im Monat 0 in den Verkehr gebracht und verursacht erst nach gut elf Jahren (Monat 135) einen Schaden. Kann ich noch nach dem Produkthaftungsgesetz klagen? **Antwort:** Nein, der Anspruch erlischt zehn Jahre nach dem Inverkehrbringen (§ 13 PHG), obwohl die dreijährige Verjährung des § 1489 ABGB noch nicht abgelaufen wäre. -/
 theorem frage_zehn_jahre :
-    klagbar 0 ⟨135, some 135, false⟩ 138 = false := by
+    klagbar 0 ⟨135, some 135, false⟩ 138 = false ∧ erloschen 0 138 = true ∧
+    ABGB.Schadenersatz.verjaehrt ⟨135, some 135, false⟩ 138 = false := by
   decide
 
 end AustrianLawLean.Fragen.Produkthaftung

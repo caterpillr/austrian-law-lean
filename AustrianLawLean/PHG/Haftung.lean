@@ -134,9 +134,12 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu PHG § 1, § 2, § 5 und § 8
   bestehen (`phg_erloschen_abgb_nicht_verjaehrt`).
 * **Keine Vorabklausel (`klausel_aendert_nichts`):** Ein im Voraus vereinbarter Ausschluss oder
   Höchstbetrag ändert am Ersatz nichts (§ 9).
-* **Dauer der Ansprüche im Vergleich (`phg_laenger_als_gewaehrleistung`):** Im Verbraucherkauf
-  beweglicher Neuware 24 Monate Gewährleistung, 120 Monate bis zum Erlöschen nach PHG (aber nur für
-  Folgeschäden, nicht für den Mangel am Produkt selbst).
+* **Äußerste Grenzen im Vergleich (`phg_laenger_als_gewaehrleistung`):** Im Verbraucherkauf beweglicher
+  Neuware dauert die Gewährleistungsfrist 24 Monate (ab Übergabe), die äußerste Grenze des PHG liegt bei
+  120 Monaten (Erlöschen zehn Jahre nach dem Inverkehrbringen durch den Ersatzpflichtigen). Das sind
+  verschiedene Dinge: Die 120 Monate sind keine Frist, in der man sicher klagen kann, denn die Verjährung
+  nach § 1489 ABGB (über § 14 PHG) beträgt nur drei Jahre ab Kenntnis (`klagbar`); und das PHG deckt nur
+  Folgeschäden an anderen Sachen und Personen, nicht den Mangel am Produkt selbst.
 
 **Annahmen:** (1) Beträge in ganzen Cent. (2) Zeitpunkte sind ganze Monate; „zehn Jahre“ sind 120
 Monate, die Klage ist rechtzeitig, wenn sie spätestens im letzten Monat der Frist erhoben wird (wie in
@@ -591,9 +594,10 @@ example :
 /-! ## Vergleich mit der Gewährleistung -/
 
 /-- Befund: Im Verbraucherkauf beweglicher Neuware läuft die Gewährleistungsfrist 24 Monate
-    (`FAGG.Verbraucherkauf`), das Erlöschen nach dem PHG erst nach 120 Monaten; die Gewährleistung
-    betrifft aber den Mangel der Sache selbst, das PHG nur Folgeschäden an anderen Sachen und
-    Personen (`abgb_fuellt_luecke`). -/
+    (`FAGG.Verbraucherkauf`), die äußerste Grenze des PHG (Erlöschen) liegt erst bei 120 Monaten. Die
+    beiden Zahlen sind nicht gleichartig: Das Erlöschen ist nur eine Obergrenze neben der dreijährigen
+    Verjährung ab Kenntnis (`klagbar`), und die Gewährleistung betrifft den Mangel der Sache selbst, das
+    PHG nur Folgeschäden an anderen Sachen und Personen (`abgb_fuellt_luecke`). -/
 theorem phg_laenger_als_gewaehrleistung :
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
     24 < erloeschensfristMonate := by
