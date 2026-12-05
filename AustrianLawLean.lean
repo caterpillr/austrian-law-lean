@@ -504,3 +504,9 @@ import AustrianLawLean.WGG.Eigentum
 import AustrianLawLean.WGG.Entgelt
 import AustrianLawLean.WGG.Finanzierungsbeitrag
 import AustrianLawLean.WGG.Mietrecht
+import AustrianLawLean.Faelle.Informationsbegehren
+import AustrianLawLean.Fragen.Informationsfreiheit
+import AustrianLawLean.IFG.Geheimhaltung
+import AustrianLawLean.IFG.Pflicht
+import AustrianLawLean.IFG.Verfahren
+import AustrianLawLean.IFG.Zugang

@@ -6837,7 +6837,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40139563",
       "dateien": [
-        "AustrianLawLean/DSG/Grundrecht.lean"
+        "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
       ],
       "notiz": "Art. 1 § 1"
     },
@@ -7634,8 +7635,9 @@
       "nummer": "7",
       "dokumentnummer": "NOR40235305",
       "dateien": [
-        "AustrianLawLean/VwGVG/Beschwerde.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/VwGVG/Beschwerde.lean"
       ]
     },
     {
@@ -7645,6 +7647,7 @@
       "nummer": "8",
       "dokumentnummer": "NOR40147921",
       "dateien": [
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/VwGVG/Beschwerde.lean"
       ]
     },
@@ -15577,6 +15580,196 @@
         "AustrianLawLean/WGG/Mietrecht.lean",
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
       ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260535",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260536",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260556",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 zitiert, Abs 2 (Informationsregister) nicht modelliert; künftige Fassung (--datum 2027-06-01) unverändert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40260540",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 Z 5 lit a und b nicht im Wortlaut zitiert (gekürzt)"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40260541",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 4 nicht zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40260542",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40260543",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40260544",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40260545",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40260546",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40260547",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40260548",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1, 2 Satz 1, 5, 8 zitiert"
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40260550",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean"
+      ]
+    },
+    {
+      "kurz": "IFG",
+      "gesetzesnummer": "20012537",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40260554",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40260260",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Pflicht.lean",
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "Abs 1, 2, 3 zitiert, Abs 4 nicht"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "130",
+      "dokumentnummer": "NOR40211956",
+      "dateien": [
+        "AustrianLawLean/IFG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+      ],
+      "notiz": "nur als Verweis"
     }
   ],
   "judikatur": [
@@ -18192,6 +18385,40 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IFG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Geheimhaltung.lean",
+        "AustrianLawLean/IFG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IFG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean",
+        "AustrianLawLean/IFG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IFG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Pflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art22a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IFG/Zugang.lean"
       ]
     }
   ],
