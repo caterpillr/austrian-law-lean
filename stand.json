@@ -14712,6 +14712,138 @@
         "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40146690",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "93a",
+      "dokumentnummer": "NOR40146691",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "93b",
+      "dokumentnummer": "NOR40146692",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "93c",
+      "dokumentnummer": "NOR40146693",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40146742",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40192984",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40146752",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40112708",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÄG 1988",
+      "gesetzesnummer": "10005648",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40257127",
+      "dateien": [
+        "AustrianLawLean/NAeG/Namensaenderung.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÄG 1988",
+      "gesetzesnummer": "10005648",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40217799",
+      "dateien": [
+        "AustrianLawLean/NAeG/Namensaenderung.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NÄG 1988",
+      "gesetzesnummer": "10005648",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40217800",
+      "dateien": [
+        "AustrianLawLean/NAeG/Namensaenderung.lean",
+        "AustrianLawLean/Faelle/Namensrecht.lean",
+        "AustrianLawLean/Fragen/Namensrecht.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -17131,6 +17263,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/UVG/Hoehe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §157",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Name.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÄG 1988 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAeG/Namensaenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÄG 1988 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NAeG/Namensaenderung.lean"
       ]
     }
   ],

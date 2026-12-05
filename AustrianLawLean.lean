@@ -467,3 +467,7 @@ import AustrianLawLean.Faelle.Unterhaltsvorschuss
 import AustrianLawLean.Fragen.Unterhaltsvorschuss
 import AustrianLawLean.UVG.Hoehe
 import AustrianLawLean.UVG.Voraussetzungen
+import AustrianLawLean.ABGB.Name
+import AustrianLawLean.Faelle.Namensrecht
+import AustrianLawLean.Fragen.Namensrecht
+import AustrianLawLean.NAeG.Namensaenderung
