@@ -64,7 +64,8 @@ def haftpflichtMindestsumme (land : Bundesland) : Option Nat :=
 
 /-- Verstößt ein Listenhund an einem öffentlichen Ort (Niederösterreich: im Ortsbereich) gegen die
     Pflicht, wenn er einen Maulkorb (`maulkorb`) und eine Leine (`leine`) trägt oder nicht? Wien: § 5a
-    Abs 12 (Hund nach Abs 2, öffentlicher Ort, über sechs Monate alt, keine Befreiung), Niederösterreich:
+    Abs 12 (Hund nach Abs 2, öffentlicher Ort, im Modell zwölf Monate alt, also nach Vollendung des sechsten
+    Lebensmonats, keine Befreiung), Niederösterreich:
     § 8 Abs 4; sonst `none`. -/
 def listenhundVerstoss (land : Bundesland) (maulkorb leine : Bool) : Option Bool :=
   match land with

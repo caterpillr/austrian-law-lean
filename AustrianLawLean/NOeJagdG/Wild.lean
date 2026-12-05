@@ -40,10 +40,14 @@ nichts abgefragt, die Schonzeiten selbst stehen in der Verordnung (hier Paramete
 * **Ohne Schusszeit ganzjährig geschont (`ohne_schusszeit_immer_geschont`):** Wo die Verordnung keine Schusszeit festsetzt,
   ist das Wild an jedem Tag geschont (§ 73 Abs 3); wo sie eine festsetzt, ist es geschont genau außerhalb der Schusszeit
   (Abs 2).
-* **Ersatz ohne Verschulden (`wildschaden_ohne_verschulden`):** Der Jagdausübungsberechtigte ersetzt den Wildschaden im
-  Jagdgebiet, ohne dass das Gesetz nach Verschulden, Hegemaßnahmen oder Entlastungsbeweis fragt; die Ausnahmen sind nur ruhende
-  Jagd (Abs 1 Z 2) und vereitelte Schutzmaßnahmen (Abs 3). Das ist strenger als die Tierhalterhaftung des § 1320 Abs 1 Satz
-  2 ABGB, bei der der Halter sich durch den Beweis der erforderlichen Verwahrung entlasten kann (`wildschaden_strenger_als_tierhalter`).
+* **Ersatz ohne Verschulden (`wildschaden_ohne_verschulden`):** Nach § 101 selbst ersetzt der Jagdausübungsberechtigte den
+  Wildschaden im Jagdgebiet, ohne dass dort nach Verschulden, Hegemaßnahmen oder Entlastungsbeweis gefragt wird; die Ausnahmen
+  des § 101 sind nur ruhende Jagd (Abs 1 Z 2) und vereitelte Schutzmaßnahmen (Abs 3). Das ist strenger als die Tierhalterhaftung
+  des § 1320 Abs 1 Satz 2 ABGB, bei der der Halter sich durch den Beweis der erforderlichen Verwahrung entlasten kann
+  (`wildschaden_strenger_als_tierhalter`). **Nicht erfasst ist § 99 Abs 2 Satz 2 und 3:** Hat der Jagdausübungsberechtigte
+  Schutzmaßnahmen getroffen, bleibt er ersatzpflichtig, wenn er nicht beweist, dass deren Zweck durch ein Verschulden des
+  Geschädigten vereitelt wurde; und wer die Zustimmung zu zumutbaren Schutzmaßnahmen verweigert, verliert insoweit den Anspruch.
+  Das Modell kennt diese beiden Regeln nicht (`schutzmassnahmeUnwirksam` entspricht nur § 101 Abs 3).
 * **Keine Ausnahme für ganzjährig geschontes Wild im Wortlaut des § 101:** Anders als Oö. Jagdgesetz 2024 § 63 Abs 6
   nennt § 101 keine (siehe `Jagd.ganzjaehrigGeschontesWild`). Ob andere Bestimmungen des NÖ JG (etwa § 98 bis 100, § 103) das
   einschränken, ist nicht geprüft.
@@ -56,6 +60,8 @@ nichts abgefragt, die Schonzeiten selbst stehen in der Verordnung (hier Paramete
   (§§ 74 bis 76), Horstschutz (§ 77), Federwild (§ 78).
 * Schadensermittlung, Höhe des Ersatzes, Schlichtung und Verfahren (§§ 106 bis 124), Rückgriff (§ 104), gartenmäßig bewirtschaftete Grundstücke (§ 105),
   Schutzmaßnahmen im Einzelnen (§ 99), Ausnahme der ruhenden Jagd im Einzelnen (§ 17), ausgebrochene Gehegetiere (§ 103).
+* § 99 Abs 2 Satz 2 und 3 (Beweis des Verschuldens des Geschädigten, Verlust des Anspruchs bei verweigerter Zustimmung zu zumutbaren
+  Schutzmaßnahmen), § 100 Abs 1 (Verminderung einer Wildart auch in der Schonzeit auf behördlichen Auftrag, Ausnahme zu § 73 Abs 2).
 * Ob ein Schaden vom Wild verursacht wurde und die Höhe: Sachverhalt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -152,9 +158,10 @@ theorem ohne_schusszeit_immer_geschont (heute : Bool) :
     geschont .nichtFestgesetzt = true ∧ geschont (.festgesetzt heute) = !heute := by
   exact ⟨rfl, rfl⟩
 
-/-- Befund (§ 101 Abs 1 Z 2): Beim Wildschaden im Jagdgebiet an Grund und Boden oder Kultur ersetzt der
-    Jagdausübungsberechtigte genau dann nicht, wenn die Jagd auf dem Grundstück ruht oder der Geschädigte Schutzmaßnahmen
-    unwirksam gemacht hat. Es gibt keinen Parameter für Verschulden oder Entlastung. -/
+/-- Befund (§ 101 Abs 1 Z 2 und Abs 3, ohne § 99 Abs 2): Beim Wildschaden im Jagdgebiet an Grund und Boden oder Kultur
+    ersetzt der Jagdausübungsberechtigte nach § 101 genau dann nicht, wenn die Jagd auf dem Grundstück ruht oder der Geschädigte
+    Schutzmaßnahmen unwirksam gemacht hat. Das Modell hat keinen Parameter für Verschulden oder Entlastung (§ 99 Abs 2 Satz 2
+    und 3 sind nicht modelliert). -/
 theorem wildschaden_ohne_verschulden (s : Schaden) (h : s.art = .wildschaden)
     (h1 : s.imJagdgebiet = true) (h2 : s.anGrundOderKultur = true) :
     ersatz s = .jagdausuebungsberechtigter ↔ (s.ruhendeJagd = false ∧ s.schutzmassnahmeUnwirksam = false) := by

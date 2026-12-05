@@ -26,7 +26,7 @@ regelt (`Mindestalter.imGesetzNichtGeregelt`); das ist etwas anderes als `none`.
   unter Aufsicht und Anwesenheit einer volljährigen Person fischen, in Oberösterreich darf er mit eigener
   Jahresfischerkarte und Lizenz allein fischen.
 * **Gäste: 30 Tage oder 42 (`gasttage_vergleich`):** Niederösterreich lässt mit der Gastkarte pro Kalenderjahr
-  höchstens 30 Tage fischen; Oberösterreich gibt höchstens zwei Gastkarten zu je drei Wochen, das sind
+  höchstens 30 Tage fischen (Lesart des § 16 Abs 6: ein Zeitraum von 30 Tagen; die Jahresgrenze und mehrere Karten sind nicht modelliert); Oberösterreich gibt höchstens zwei Gastkarten zu je drei Wochen, das sind
   höchstens 42 Tage.
 * **Schonzeit und Brittelmaß gleich (`untermassig_gleich`):** Beide Länder lassen die Aneignung (Entnahme)
   eines Tieres genau dann zu, wenn es nicht in der Schonzeit gefangen wurde und das Brittelmaß erreicht oder eine
@@ -73,7 +73,8 @@ def aufsichtBis (land : Bundesland) : Option Nat :=
   | _ => none
 
 /-- Höchstzahl der Tage, die ein Gast pro Kalenderjahr mit Gastkarten fischen darf: Niederösterreich
-    30 Tage (§ 16 Abs 6); Oberösterreich zwei Gastkarten zu je drei Wochen (§ 16 Abs 2 und 3), also
+    30 Tage (§ 16 Abs 6; Lesart: ein Zeitraum von 30 Tagen je Kalenderjahr, mehrere Karten werden nicht
+    zusammengezählt, die Jahresgrenze ist nicht modelliert); Oberösterreich zwei Gastkarten zu je drei Wochen (§ 16 Abs 2 und 3), also
     2 mal 21 Tage; sonst `none`. -/
 def gasttageProJahr (land : Bundesland) : Option Nat :=
   match land with

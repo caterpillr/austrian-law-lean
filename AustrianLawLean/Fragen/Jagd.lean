@@ -67,8 +67,9 @@ open NOeJagdG.Wild in
 /-- **Frage:** Rehe haben in Niederösterreich mein Maisfeld im Jagdgebiet kahl gefressen. Der Jagdpächter hatte einen Schutzzaun
     aufgestellt, den ich selbst entfernt habe. Bekomme ich den Wildschaden ersetzt? Und wenn ich den Zaun nicht angerührt hätte?
     **Antwort:** Nein, wer die rechtmäßig getroffenen Schutzmaßnahmen unwirksam macht, verliert den Anspruch auf Ersatz von Wildschäden
-    (§ 101 Abs 3 NÖ Jagdgesetz 1974). Ja, sonst ersetzt der Jagdausübungsberechtigte den Wildschaden, ohne dass es auf sein Verschulden
-    ankommt (§ 101 Abs 1 Z 2 und Abs 2). -/
+    (§ 101 Abs 3 NÖ Jagdgesetz 1974). Ja, sonst ersetzt der Jagdausübungsberechtigte den Wildschaden, ohne dass es nach § 101 auf sein
+    Verschulden ankommt (§ 101 Abs 1 Z 2 und Abs 2); die Beweisregel des § 99 Abs 2 Satz 2 (Verschulden des Geschädigten) ist im
+    Modell nicht erfasst. -/
 theorem frage_maisfeld_noe :
     ersatz { art := .wildschaden, schutzmassnahmeUnwirksam := true } = .keinErsatz .schutzmassnahmeUnwirksam ∧
     ersatz { art := .wildschaden } = .jagdausuebungsberechtigter := by

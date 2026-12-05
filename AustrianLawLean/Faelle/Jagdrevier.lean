@@ -26,9 +26,10 @@ Haftungsrecht an.
 
 * **Zaun entfernt, Anspruch weg:** Anton verliert nach § 101 Abs 3 NÖ Jagdgesetz 1974 den Anspruch auf Ersatz des Wildschadens, weil
   er die rechtmäßig getroffene Schutzmaßnahme unwirksam gemacht hat. Hätte er den Zaun belassen, ersetzte Franz den Wildschaden ohne
-  Rücksicht auf sein Verschulden (`anton_wildschaden`). In Oberösterreich ist es ähnlich, nur weiter: Dort verliert der Geschädigte den Anspruch
-  auch, wenn er zumutbare, wirksame Schutzmaßnahmen ohne nachvollziehbaren Grund ablehnt, und es gibt keinen Ersatz für Schäden durch
-  ganzjährig geschontes Wild (§ 63 Abs 5 und 6 Oö. Jagdgesetz 2024).
+  Rücksicht auf sein Verschulden (`anton_wildschaden`). In Oberösterreich verliert der Geschädigte den Anspruch auch, wenn er zumutbare, wirksame
+  Schutzmaßnahmen ohne nachvollziehbaren Grund ablehnt, und es gibt keinen Ersatz für Schäden durch ganzjährig geschontes Wild
+  (§ 63 Abs 5 und 6 Oö. Jagdgesetz 2024). Nicht modelliert ist § 99 Abs 2 NÖ JG: Franz muss beweisen, dass sein Zaun durch
+  Antons Verschulden vereitelt wurde (Satz 2); das Entfernen des Zauns durch Anton selbst spricht dafür.
 * **Gast aus Bayern:** Max bekommt in Niederösterreich eine Jagdgastkarte (EU-Staatsangehöriger mit Wohnsitz ausschließlich im Ausland
   und gültiger Jagdkarte, § 59 Abs 1), die höchstens 14 Tage gilt; in Oberösterreich gilt die Gastkarte vier Wochen (28 Tage), und er darf
   dort ohne Begleitung jagen (§ 31 Abs 2 Oö. Jagdgesetz 2024 verlangt Begleitung nur für Gäste nach Abs 1 Z 3), wenn er den Jagderlaubnisschein

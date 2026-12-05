@@ -52,8 +52,9 @@ Verordnung der Landesregierung (hier Parameter).
 * **Ganzjährig geschontes Wild: kein Ersatz (`ganzjaehrig_geschont_kein_ersatz`):** Für Schäden durch ganzjährig geschontes Wild
   haften die Jagdausübungsberechtigten nicht (§ 63 Abs 6); anders als nach dem Wortlaut des NÖ Jagdgesetzes 1974 § 101.
 * **Schutzmaßnahmen: Anspruch verloren (`abgelehnte_schutzmassnahme_verliert`):** Der Anspruch geht verloren, wenn der Geschädigte
-  rechtmäßige Maßnahmen unwirksam macht oder zumutbare, wirksame Maßnahmen ohne nachvollziehbaren Grund ablehnt (Abs 5). Das ist
-  mehr als in NÖ (nur das Unwirksammachen, § 101 Abs 3).
+  rechtmäßige Maßnahmen unwirksam macht oder zumutbare, wirksame Maßnahmen ohne nachvollziehbaren Grund ablehnt (Abs 5). Nach § 101 Abs 3
+  NÖ JG genügt dort das Unwirksammachen; die Ablehnung zumutbarer Maßnahmen führt in NÖ erst über § 99 Abs 2 Satz 3 (verweigerte
+  Zustimmung des Grundbesitzers, Verlust „insoweit“) zum Verlust, die Regelungen sind also ähnlich, aber verschieden gebaut.
 * **Ersatz ohne Verschulden (`wildschaden_strenger_als_tierhalter`):** Wie in Niederösterreich fragt § 63 nicht nach Verschulden
   des Jagdausübungsberechtigten; der Tierhalter nach § 1320 Abs 1 Satz 2 ABGB kann sich durch den Beweis der erforderlichen
   Verwahrung entlasten.
@@ -179,8 +180,8 @@ theorem ganzjaehrig_geschont_kein_ersatz (s : Schaden) (h : s.art = .wildschaden
   cases sp <;> cases mu <;> cases sa <;> simp [ersatz]
 
 /-- Befund (§ 63 Abs 5): Lehnt der Geschädigte zumutbare wirksame Schutzmaßnahmen ohne nachvollziehbaren Grund ab, geht der Anspruch
-    auf Ersatz des Wildschadens verloren, auch wenn er die Maßnahmen nicht unwirksam gemacht hat (anders als nach § 101 Abs 3
-    NÖ JG nach dem Wortlaut). -/
+    auf Ersatz des Wildschadens verloren, auch wenn er die Maßnahmen nicht unwirksam gemacht hat (anders als nach dem Wortlaut des § 101 Abs 3
+    NÖ JG; in NÖ regelt § 99 Abs 2 Satz 3 einen verwandten Fall). -/
 theorem abgelehnte_schutzmassnahme_verliert :
     ersatz { art := .wildschaden, schutzmassnahmeAbgelehnt := true } = .keinErsatz .massnahmeVereitelt ∧
     ersatz { art := .jagdschaden, schutzmassnahmeAbgelehnt := true } = .jagdausuebungsberechtigter := by

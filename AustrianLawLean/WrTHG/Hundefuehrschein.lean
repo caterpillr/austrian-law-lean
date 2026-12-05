@@ -83,6 +83,9 @@ folgt im Modell aus Satz 1.
 
 ## Nicht modelliert
 
+* Die Ausnahme des § 5 Abs 6 für Hunde bei aktiver Teilnahme an einer Veranstaltung (gilt auch
+  für § 5a Abs 12); der Einsatz von Rettungs-, Therapie-, Assistenz- und Diensthunden ist nur über den
+  Parameter `einsatz` von `pflicht` erfasst.
 * Verlässlichkeit nach Abs 6 (Parameter), Voraussetzungen der Zulassung (Abs 7), Auflagen des Prüfers
   (Abs 8 Satz 2 und 3), Abnahme ohne Führerschein bei erschwerenden Umständen (Abs 9), Beurteilung nach
   dem äußeren Erscheinungsbild (Abs 10), Mitführpflicht (Abs 11), Zuchtverbot (Abs 13), Verfahren der
@@ -151,11 +154,15 @@ inductive Ort where
 
 /-- § 5a Abs 12: Pflicht (Maulkorb, Leine) für einen Hund nach Abs 2. Die Maulkorbpflicht entfällt bis
     zur Vollendung des sechsten Lebensmonats und bei Befreiung (Abs 12a, 12b); in allseitig umzäunten
-    Hundezonen gibt es keine der beiden Pflichten. Die Leine bleibt auch bei Befreiung vom Maulkorb. -/
-def pflicht (ort : Ort) (alterMonate : Nat) (b : Befreiung) : Bool × Bool :=
+    Hundezonen gibt es keine der beiden Pflichten. Die Leine bleibt auch bei Befreiung vom Maulkorb, außer
+    bei einem Rettungs-, Therapie-, Assistenz- oder Diensthund in bestimmungsgemäßer Verwendung
+    (`einsatz`): § 5 Abs 6 nimmt ihn auch von § 5a Abs 12 aus, also von Maulkorb und Leine. -/
+def pflicht (ort : Ort) (alterMonate : Nat) (b : Befreiung) (einsatz : Bool := false) : Bool × Bool :=
   match ort with
   | .umzaeunteHundezone => (false, false)
-  | .oeffentlich => (decide (6 ≤ alterMonate) && decide (b = .keine), true)
+  | .oeffentlich =>
+      if einsatz then (false, false)
+      else (decide (6 ≤ alterMonate) && decide (b = .keine), true)
 
 /-- Folge eines Verstoßes gegen die Maulkorbpflicht (§ 5a Abs 12 Satz 5 und 6). -/
 inductive MaulkorbFolge where
@@ -215,7 +222,8 @@ theorem maulkorb_junger_hund :
     pflicht .oeffentlich 5 .keine = (false, true) ∧ pflicht .oeffentlich 6 .keine = (true, true) ∧
     pflicht .oeffentlich 12 .therapiebegleitpruefung = (false, true) ∧
     pflicht .oeffentlich 12 .maulkorbGanz = (false, true) ∧
-    pflicht .umzaeunteHundezone 12 .keine = (false, false) := by
+    pflicht .umzaeunteHundezone 12 .keine = (false, false) ∧
+    pflicht .oeffentlich 12 .keine true = (false, false) := by
   decide
 
 /-- Befund: Ein zweiter Verstoß binnen zwei Jahren oder ein fehlender Nachweis führt zur Wiederholung

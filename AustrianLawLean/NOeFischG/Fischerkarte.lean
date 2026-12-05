@@ -79,6 +79,9 @@ dem Kurztitel „NÖ FischG 2001“): jeweils 0 Treffer. Keine Rechtsprechung zi
 * Das Verfahren der Ausstellung (Zuständigkeit, Ermächtigung Dritter), Kursinhalt und Kursbeitrag (Verordnung
   des Landesfischereiverbandes), Duplikate, die Höchstzahl der Lizenzen je Revier, der Inhalt der Lizenz
   (§ 11 Abs 2), die Anerkennung ausländischer Dokumente im Einzelnen (Gegenseitigkeit, Übersetzung).
+* Das Kalenderjahr in § 16 Abs 6: Das Modell zählt nur die Tage ab der Ausfolgung (`Gastkarte.gueltig`) und kennt weder
+  die Grenze des Kalenderjahres (Ausfolgung im Dezember) noch eine Höchstzahl von Gastkarten je Jahr; ob mehrere Gastkarten
+  im Jahr 30 Tage je Karte oder insgesamt ergeben, sagt der Wortlaut nicht ausdrücklich.
 * Die Fischergastkarte als solche (Ausstellung durch Revierverband, Glaubhaftmachen der fischereifachlichen
   Eignung, Unterschrift) außer der Gültigkeit.
 

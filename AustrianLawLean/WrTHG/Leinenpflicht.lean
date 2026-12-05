@@ -26,7 +26,8 @@ Zitate:
   sein und dem Hund das Hecheln und die Wasseraufnahme ermöglichen.“
 * **§ 5 Abs 6 und 7:** „Der Maulkorb- oder Leinenzwang im Sinne der Abs. 1 bis 4 sowie § 5a Abs. 12 gilt
   nicht für Rettungs-, Therapie-, Assistenz- und Diensthunde“ […] „während ihrer bestimmungsgemäßen
-  Verwendung (Einsatz und Ausbildung)“ […]. „Auf Jagdhunde finden die Gebote der Abs. 1 bis 3 keine
+  Verwendung (Einsatz und Ausbildung), sowie für Hunde im Rahmen ihrer aktiven Teilnahme an einer
+  Veranstaltung.“ „Auf Jagdhunde finden die Gebote der Abs. 1 bis 3 keine
   Anwendung, wenn sie zu Jagdzwecken in einem Jagdgebiet eingesetzt werden.“
 * **§ 5 Abs 9:** „Für die Einhaltung der Abs. 1 bis 5 sowie 8 hat die Verwahrerin oder der Verwahrer des
   Hundes zu sorgen. Wird die Verwahrung einer strafunmündigen Person anvertraut, so treffen diese
@@ -65,7 +66,7 @@ Rechtssatztext abgefragt. Keine Rechtssätze zu § 5.
   Haftpflichtversicherung mit 725 000 Euro; 724 999 Euro genügen nicht.
 
 **Annahmen:** Ob ein Ort „öffentlicher Ort“, Park oder Ort einer Menschenansammlung ist, ist ein Parameter
-des Sachverhalts; ebenso, ob der Hund bissig (§ 2 Abs 3), ein Einsatzhund (Abs 6) oder ein Jagdhund im
+des Sachverhalts; ebenso, ob der Hund bissig (§ 2 Abs 3), ein Einsatzhund oder Hund bei aktiver Veranstaltungsteilnahme (Abs 6) oder ein Jagdhund im
 Einsatz (Abs 7) ist. Die Geburt wird als Zahl jjjjmmtt geprüft („nach dem 1. Jänner 2006“ heißt echt größer
 als 20060101).
 
@@ -97,7 +98,8 @@ structure Lage where
 structure Hund where
   /-- Bissiger Hund nach § 2 Abs 3. -/
   bissig : Bool := false
-  /-- Rettungs-, Therapie-, Assistenz- oder Diensthund in bestimmungsgemäßer Verwendung (§ 5 Abs 6). -/
+  /-- Rettungs-, Therapie-, Assistenz- oder Diensthund in bestimmungsgemäßer Verwendung oder Hund bei aktiver
+      Teilnahme an einer Veranstaltung (§ 5 Abs 6). -/
   einsatzhund : Bool := false
   /-- Jagdhund, der zu Jagdzwecken in einem Jagdgebiet eingesetzt wird (§ 5 Abs 7). -/
   jagdeinsatz : Bool := false

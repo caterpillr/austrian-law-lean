@@ -99,7 +99,8 @@ Verurteilungen wegen einer Tat nach Z 1 (ohne Rücksicht auf Strafmaß und Straf
 wenn es drei oder mehr sind. (3) Abs 4 Satz 2 („kann ... verlässlich sein“) wird so umgesetzt, dass die
 Vermutung des Abs 3 Z 1 bis 3 für diese Verurteilung entfällt und die Verlässlichkeit nach Abs 1
 beurteilt wird. (4) Bei § 41a Abs 3 Satz 2 gibt der Aufrufer an, dass der einzige Grund der
-Unverlässlichkeit die nicht sichere Verwahrung ist.
+Unverlässlichkeit die nicht sichere Verwahrung ist; `entscheidung` kennt das Absehen darum nur beim Grund
+Abs 1 (dort steht die Verwahrung, § 8 Abs 1 Z 2).
 
 ## Nicht modelliert
 
@@ -387,25 +388,31 @@ inductive Entscheidung where
 /-- § 41a Abs 3: Ist der Berechtigte nicht mehr verlässlich, sind die Urkunden zu entziehen; bei
     einem Verwahrungsmangel als einzigem Grund (Annahme 4) ist abzusehen, wenn das Verschulden
     geringfügig, die Folgen unbedeutend und der Zustand binnen einer Frist von mindestens zwei Wochen
-    (14 Tagen) hergestellt wird. -/
+    (14 Tagen) hergestellt wird. Das Absehen gibt es nur, wenn der Grund die allgemeine Unverlässlichkeit
+    nach Abs 1 ist (dort steht die sichere Verwahrung, § 8 Abs 1 Z 2); bei den Gründen der Abs 2, 3 und 5
+    bis 7 (Krankheit, Straftaten, Waffenverbot und anderes) bleibt es bei der Entziehung, auch wenn
+    zugleich ein harmloser Verwahrungsmangel vorliegt. -/
 def entscheidung (e : Ergebnis) (mangel : Option Verwahrungsmangel) : Entscheidung :=
   match e with
   | .verlaesslich => .keineEntziehung
-  | .nichtVerlaesslich _ =>
+  | .nichtVerlaesslich g =>
     match mangel with
     | none => .entziehung
     | some m =>
-      if m.verschuldenGeringfuegig && m.folgenUnbedeutend && m.zustandHergestellt && 14 ≤ m.fristTage
+      if g == .abs1 && m.verschuldenGeringfuegig && m.folgenUnbedeutend && m.zustandHergestellt &&
+          14 ≤ m.fristTage
       then .absehenVonEntziehung else .entziehung
 
-/-- Ohne geringfügiges Verschulden oder bei kürzerer Frist als 14 Tage wird immer entzogen. -/
+/-- Ohne geringfügiges Verschulden, bei kürzerer Frist als 14 Tage oder bei einem anderen Grund als Abs 1
+    wird immer entzogen. -/
 theorem verwahrung_geringfuegig_kein_entzug (g : Grund) (m : Verwahrungsmangel)
-    (h : m.verschuldenGeringfuegig = false ∨ m.fristTage < 14) :
+    (h : m.verschuldenGeringfuegig = false ∨ m.fristTage < 14 ∨ g ≠ .abs1) :
     entscheidung (.nichtVerlaesslich g) (some m) = .entziehung := by
-  rcases h with h | h
+  rcases h with h | h | h
   · simp [entscheidung, h]
   · have : ¬ (14 ≤ m.fristTage) := by omega
     simp [entscheidung, this]
+  · simp [entscheidung, h]
 
 /-- Alle Ausgänge von `entscheidung`. -/
 theorem entscheidung_beispiele :
@@ -414,7 +421,9 @@ theorem entscheidung_beispiele :
     entscheidung (.nichtVerlaesslich .abs1)
       (some ⟨true, true, true, 14⟩) = .absehenVonEntziehung ∧
     entscheidung (.nichtVerlaesslich .abs1)
-      (some ⟨true, true, true, 13⟩) = .entziehung := by
+      (some ⟨true, true, true, 13⟩) = .entziehung ∧
+    entscheidung (.nichtVerlaesslich .abs2)
+      (some ⟨true, true, true, 14⟩) = .entziehung := by
   decide
 
 end AustrianLawLean.WaffG.Verlaesslichkeit

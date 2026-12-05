@@ -85,7 +85,11 @@ Rechtsprechung zum Oö. Jagdgesetz 2024 und wird hier nicht übertragen.
 * **Spannung im Wortlaut (`strafregister_sperrt_trotz_abs5`), Lesart ohne Rechtsprechung:** § 32 Abs 3 Satz 1 erlaubt die Ausstellung
   nur, wenn das Strafregister keine Verurteilungen aufweist. Danach scheitert auch eine zweifelsfrei unbedenkliche sonstige
   Verurteilung, die nach § 33 Abs 5 keinen Verweigerungsgrund bildet. Das Modell setzt beide Bestimmungen nebeneinander um; wie sie
-  sich zueinander verhalten (etwa durch Beschränkung der Auskunft aus dem Strafregister), sagt der Wortlaut nicht.
+  sich zueinander verhalten (etwa durch Beschränkung der Auskunft aus dem Strafregister), sagt der Wortlaut nicht. Zu bedenken ist das Tilgungsgesetz (`TilgG.Auskunft`): Getilgte Verurteilungen
+  erscheinen nie, und über beschränkt auskunftspflichtige Verurteilungen (§ 6 Abs 2 und 3 TilgG) darf nur den in § 6 Abs 1 TilgG
+  genannten Stellen Auskunft erteilt werden; die Landesjägermeisterin bzw. der Landesjägermeister gehört dort nicht zu den
+  genannten Stellen (im Modell `Empfaenger.sonstige`, `beschraenktErlaubt = false`). Ob und wie der Strafregisterauszug im Verfahren
+  nach § 32 Abs 3 zustande kommt, ist nicht geprüft; das Modell kennt dazu nur den Parameter `strafregisterLeer`.
 * **Jagdgastkarte vier Wochen (`gastkarte_28_tage`):** Die Gastkarte gilt vier Wochen, also 28 Tage (§ 31 Abs 3). Das ist mehr als die
   längste niederösterreichische Karte (14 Tage; siehe `Jagd.laengsteGastkarteTage`) und länger als die Gastfischerkarte desselben
   Landes (drei Wochen).

@@ -65,7 +65,11 @@ beim VwGH: jeweils 0 Treffer. Keine Rechtsprechung zitiert.
 `reihe` (1 für den ersten Hund). Lesart (nicht aus Rechtsprechung): Die Verdoppelung für
 hundeführscheinpflichtige Hunde gilt je betroffenem Hund, unabhängig von seiner Reihung. Der Wortlaut
 („Werden … gehalten, so darf die Abgabe nicht höher als das Doppelte“) lässt auch eine Auslegung auf alle
-Hunde des Halters zu; das ist offen.
+Hunde des Halters zu; das ist offen. Für die Lesart je Hund spricht: Ein Gesamtdeckel von 240 Euro für alle
+Hunde eines Halters würde bei einem hundeführscheinpflichtigen Hund neben einem gewöhnlichen Hund die
+Summe der Höchstbeträge (120 plus 160 Euro) unterschreiten. Alter: `alterMonate` zählt ganze Monate;
+„mehr als drei Monate alt“ wird als 4 oder mehr ganze Monate gelesen (ein Hund von drei Monaten und
+einigen Tagen gilt im Modell noch als nicht abgabepflichtig).
 
 ## Nicht modelliert
 

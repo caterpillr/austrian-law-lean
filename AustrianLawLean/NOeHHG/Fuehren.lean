@@ -74,7 +74,9 @@ Keine Rechtssätze zitiert.
 * **Sachkunde (`sachkunde_stunden`):** Die allgemeine Sachkunde sind insgesamt drei Stunden (eine
   Stunde Tierarzt, zwei Stunden fachkundige Person), die erweiterte zehn Stunden.
 
-**Annahmen:** „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
+**Annahmen:** Hund mit Atemwegs-Attest (Abs 6): befreit nur von der Maulkorbpflicht, nicht von der Leine
+(Lesart; der Wortlaut des Abs 3 „Maulkorb oder Leine“ lässt auch die Deutung zu, dass der Hund ganz frei
+laufen darf; keine Rechtsprechung abgefragt). „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
 „größere Menschenansammlungen“ (nach der authentischen Interpretation zumindest 150) ist nicht
 modelliert. Beträge in Cent.
 
@@ -146,14 +148,18 @@ structure Ausstattung where
   deriving DecidableEq, Repr
 
 /-- Die verletzten Absätze des § 8 (3, 4, 5). Die Ausnahmen der Abs 6 bis 8 werden eingerechnet: Wer
-    einen Einsatzhund führt (Abs 8), verletzt nichts; getragene Hunde und Hunde mit Attest brauchen
-    keinen Maulkorb (Abs 6), getragene keine Leine (Abs 7). -/
+    einen Einsatzhund führt (Abs 8), verletzt nichts; getragene Hunde brauchen weder Maulkorb noch Leine
+    (Abs 6 und 7). Ein Hund mit Atemwegs-Attest ist nur von der Maulkorbpflicht befreit (Abs 6): Für
+    Abs 4 und 5 („Maulkorb und Leine“) bleibt die Leine nötig, und Abs 3 („Maulkorb oder Leine“) verlangt
+    dann die Leine (Lesart, ohne Rechtsprechung: die Befreiung von der Maulkorbpflicht macht den Hund
+    nicht leinenfrei). -/
 def verletzt (h : Hund) (o : Ort) (a : Ausstattung) : List Nat :=
   if h.einsatz then []
   else
-    let mk := a.maulkorb || h.getragen || h.attestAtemwege
+    let mkAlternative := a.maulkorb || h.getragen
+    let mk := mkAlternative || h.attestAtemwege
     let le := a.leine || h.getragen
-    (if o.oeffentlichImOrtsbereich && !(mk || le) then [3] else []) ++
+    (if o.oeffentlichImOrtsbereich && !(mkAlternative || le) then [3] else []) ++
     (if o.oeffentlichImOrtsbereich && h.listenhund && !(mk && le) then [4] else []) ++
     (if o.abs5 && !(mk && le) then [5] else [])
 
@@ -227,7 +233,9 @@ example :
     haftpflichtGenuegt 72500000 = true ∧ haftpflichtGenuegt 72499999 = false ∧
     verletzt {} { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [3] ∧
     verletzt { getragen := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [] ∧
-    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [] ∧
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [3] ∧
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [] ∧
+    verletzt { attestAtemwege := true, listenhund := true } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [] ∧
     verletzt { einsatz := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, false⟩ = [] ∧
     verletzt {} { oeffentlichImOrtsbereich := false, abs5 := true } ⟨false, true⟩ = [5] ∧
     fristErweiterteSachkunde false 3 = 6 ∧ fristErweiterteSachkunde true 8 = 4 ∧
