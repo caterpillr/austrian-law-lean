@@ -65,11 +65,11 @@ open EStG.Sonderausgaben in
 /-- **Frage:** Ich zahle 750 Euro Kirchenbeitrag im Jahr und spende 4 000 Euro, bei 30 000 Euro Einkünften.
     Kann ich beides voll absetzen?
     **Antwort:** Nein: Kirchenbeiträge zählen höchstens mit 600 Euro (§ 18 Abs 1 Z 5 EStG), Spenden nur
-    bis zu 10 % des Gesamtbetrags der Einkünfte, hier 3 000 Euro (Z 7). Dazu kommt der Pauschbetrag
-    von 60 Euro (Abs 2), also insgesamt 3 660 Euro abzugsfähig. -/
+    bis zu 10 % des Gesamtbetrags der Einkünfte, hier 3 000 Euro (Z 7). Einen Pauschbetrag (Abs 2) gibt es
+    seit 2021 nicht mehr (§ 124b Z 285 und 286), also insgesamt 3 600 Euro abzugsfähig. -/
 theorem kirche_und_spenden :
     kirchenbeitragAbzugCent 75000 = 60000 ∧ spendenAbzugCent 400000 3000000 = 300000 ∧
-    abzugCent { kirchenbeitragCent := 75000, spendenCent := 400000 } 3000000 = 366000 := by
+    abzugCent { kirchenbeitragCent := 75000, spendenCent := 400000 } 3000000 = 360000 := by
   decide
 
 open EStG.Belastung in

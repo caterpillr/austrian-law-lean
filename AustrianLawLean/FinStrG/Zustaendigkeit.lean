@@ -53,6 +53,13 @@ Wertbeträge).
   die gerichtliche Strafbarkeit der betreffenden Delikte überhaupt, also um eine Frage des materiellen
   Rechts.“
 
+* **OGH 13 Os 2/18w vom 9. 5. 2018, RS0132042** (Entscheidungstext `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20180509_OGH0002_0130OS00002_18W0000_000`):
+  „Treffen (wie hier) Finanzvergehen nach § 35 Abs 1 bis 3 FinStrG mit solchen nach § 44 Abs 1 FinStrG zusammen,
+  ist die originäre gerichtliche Zuständigkeit dann gegeben, wenn entweder die Summe der strafbestimmenden
+  Wertbeträge die Zuständigkeitsgrenze des § 53 Abs 1 FinStrG oder der auf die Finanzvergehen nach § 35 Abs 1
+  bis 3 FinStrG entfallende strafbestimmende Wertbetrag jene des § 53 Abs 2 FinStrG übersteigt“ (mit Verweis auf
+  Lässig in WK² FinStrG § 53 Rz 14). Das Modell rechnet das als `summeUeberGrenze`.
+
 ## Befunde
 
 * **Grenze ist „übersteigt“ (`grenze_150000`):** 150 000 Euro sind noch Sache der Finanzstrafbehörde, 150 000,01
@@ -72,10 +79,18 @@ Wertbeträge).
   niedriger (75 000 statt 150 000 Euro; 10 000 statt 33 000 Euro); was bei gewöhnlichen Vergehen schon zum Gericht
   gehört, gehört bei § 53 Abs 2 mit demselben Betrag erst recht dorthin.
 
-**Annahmen und Lesart:** Die Summenregel (Abs 1 letzter Halbsatz) rechnet das Modell je Gruppe getrennt: die
-Summe der Fälle nach Abs 2 gegen 75 000 Euro, die Summe der übrigen gegen 150 000 Euro. Wie Fälle beider Gruppen
-zusammen zu rechnen sind, sagt das Gesetz nicht; eine Rechtsprechung dazu fand die Abfrage nicht (Lesart, offen).
-„Dieselbe Finanzstrafbehörde“ ist ein Parameter der Gruppe.
+**Annahmen und Lesart:** Die Summenregel (Abs 1 letzter Halbsatz) rechnet das Modell nach OGH 13 Os 2/18w
+(RS0132042, siehe Rechtsprechung): Gericht, wenn die Summe aller Wertbeträge 150 000 Euro oder der Teil der Fälle
+nach Abs 2 allein 75 000 Euro übersteigt. Das war früher anders gerechnet (je Art getrennt; die Summe der übrigen
+Fälle gegen 150 000 Euro). Entschieden hat der OGH den Fall Schmuggel mit vorsätzlichem Eingriff in Monopolrechte
+(§ 44 Abs 1); die Übertragung auf andere gemischte Gruppen (etwa Zollhinterziehung mit Hinterziehung von
+Umsatzsteuer) folgt dem Wortlaut („Summe der maßgeblichen strafbestimmenden Wertbeträge“), ist aber nicht
+ausdrücklich entschieden. Die Gruppe des Abs 2 (`Art.eingangsAusgangsabgaben`) umfasst nach dem Wortlaut beide
+Fälle: lit a (Schmuggel und Hinterziehung von Eingangs- oder Ausgangsabgaben nach § 35) und lit b
+(Abgabenhehlerei nach § 37 Abs 1 mit Sachen, hinsichtlich derer ein Schmuggel, eine Verzollungsumgehung oder
+eine Verkürzung von Eingangs- oder Ausgangsabgaben begangen wurde). Das Modell behandelt beide gleich; ob die
+Hehlerei im Bedingungsfall (Vortat nach lit b) vorliegt, ist Eingabe (`art`). Die Entscheidung 13 Os 2/18w
+betrifft nur § 35, nicht § 37. „Dieselbe Finanzstrafbehörde“ ist ein Parameter der Gruppe.
 
 ## Nicht modelliert
 
@@ -151,11 +166,12 @@ def summeArt (a : Art) : List Vergehen → Nat
   | [] => 0
   | v :: vs => (if zaehlt v && decide (v.art = a) then v.wertCent else 0) + summeArt a vs
 
-/-- § 53 Abs 1 (Summe) mit Abs 2: Die Summe der mitzählenden Vergehen übersteigt die Grenze ihrer Art
-    (Lesart: je Art getrennt). Setzt voraus, dass alle in die Zuständigkeit derselben Finanzstrafbehörde
-    fielen. -/
+/-- § 53 Abs 1 (Summe) mit Abs 2, nach OGH 13 Os 2/18w (RS0132042; Schmuggel mit Eingriff in Monopolrechte):
+    Das Gericht ist zuständig, wenn die Summe aller mitzählenden Wertbeträge (beider Arten zusammen) 150 000
+    Euro übersteigt oder der auf Eingangs- und Ausgangsabgaben entfallende Teil allein 75 000 Euro. Setzt
+    voraus, dass alle in die Zuständigkeit derselben Finanzstrafbehörde fielen. -/
 def summeUeberGrenze (vs : List Vergehen) : Bool :=
-  decide (gerichtsGrenzeCent .sonstige < summeArt .sonstige vs) ||
+  decide (gerichtsGrenzeCent .sonstige < summeArt .sonstige vs + summeArt .eingangsAusgangsabgaben vs) ||
   decide (gerichtsGrenzeCent .eingangsAusgangsabgaben < summeArt .eingangsAusgangsabgaben vs)
 
 /-- Gibt es in der Gruppe ein Vergehen, das für sich zur gerichtlichen Zuständigkeit führt (Abs 1, 1a, 2)?
@@ -208,6 +224,22 @@ theorem zusammenrechnung_beispiel :
     organ a [a] true false = .spruchsenatWertbetrag ∧
     organ a [a, a] true false = .gericht ∧
     organ a [a, a] false false = .spruchsenatWertbetrag := by
+  decide
+
+/-- Befund (OGH 13 Os 2/18w, gemischte Gruppe): 70 000 Euro Zollhinterziehung (unter 75 000) und 100 000 Euro
+    sonstige Hinterziehung (unter 150 000) sind einzeln Sache der Behörde, zusammen (170 000 Euro, dieselbe
+    Finanzstrafbehörde) Sache des Gerichts; 50 000 Euro Zoll mit 70 000 Euro Umsatzsteuer (zusammen 120 000 Euro)
+    bleiben bei der Behörde; 80 000 Euro Zoll sind schon für sich allein Gericht. -/
+theorem gemischte_gruppe_gesamtsumme :
+    let zoll : Vergehen := { wertCent := 7000000, vorsaetzlich := true, art := .eingangsAusgangsabgaben }
+    let sonst : Vergehen := { wertCent := 10000000, vorsaetzlich := true }
+    let zoll50 : Vergehen := { zoll with wertCent := 5000000 }
+    let ust70 : Vergehen := { sonst with wertCent := 7000000 }
+    let zoll80 : Vergehen := { zoll with wertCent := 8000000 }
+    organ zoll [zoll, sonst] true false = .gericht ∧
+    organ sonst [zoll, sonst] true false = .gericht ∧
+    organ zoll50 [zoll50, ust70] true false = .spruchsenatWertbetrag ∧
+    organ zoll80 [zoll80] true false = .gericht := by
   decide
 
 /-- Befund (§ 53 Abs 1 letzter Satz): Ein schon rechtskräftig entschiedenes Vergehen zählt nicht mit: das

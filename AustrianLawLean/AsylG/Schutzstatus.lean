@@ -88,6 +88,29 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die 
   Anpassung an die Statusverordnung; als Reihenfolge-Satz gilt sie nach § 8 Abs 1 und 2 in der geltenden
   Fassung weiter, das ist eine **Anwendung**, nicht Wortlaut.)
 
+**Statusverordnung und Materialien zur Dauer des ersten Titels (Asyl):**
+* **Art 24 Abs 4 UAbs 1 und 2 der Verordnung (EU) 2024/1347** (ABl. L 22.5.2024, gelesen auf EUR-Lex,
+  `https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32024R1347`): „Ein Aufenthaltstitel hat zunächst
+  eine Gültigkeitsdauer von mindestens drei Jahren für Personen, denen die Flüchtlingseigenschaft zuerkannt wurde,
+  und von mindestens einem Jahr für Personen, denen der Status subsidiären Schutzes zuerkannt wurde. Bei Ablauf
+  der Gültigkeitsdauer wird der Aufenthaltstitel um mindestens drei Jahre für Personen, denen die
+  Flüchtlingseigenschaft zuerkannt wurde, und um mindestens zwei Jahre für Personen, denen der Status
+  subsidiären Schutzes zuerkannt wurde, verlängert.“
+* **ErläutRV 444 BlgNR XXVIII. GP** (`https://www.parlament.gv.at/dokument/XXVIII/I/444/fname_1746969.pdf`, Erläuterungen
+  zu § 3, „Abs. 4 (Abs. 1 neu)“): „[…] sodass ein Aufenthaltstitel für Flüchtlinge zunächst drei Jahre gelten soll.
+  Die erste Verlängerung danach soll drei weitere Jahre betragen und daran anschließende Verlängerungen jeweils
+  fünf Jahre.“ Der Gesetzestext der Regierungsvorlage (§ 3 Abs 1 in der Vorlage, Satz 3: „um weitere drei Jahre“)
+  stimmt mit dem geltenden Text überein.
+
+**Kennzeichnung:** Die Verordnung nennt nur eine **Mindestdauer** („mindestens drei Jahre“). Die genauen
+36 Monate stützen sich auf die ErläutRV und auf § 3 Abs 1 Satz 3 AsylG („um weitere drei Jahre“), nicht auf die
+Verordnung allein. **Übergangsrecht (nicht modelliert):** § 75 Abs 33 bis 36 AsylG (BGBl. I Nr. 39/2026) knüpft an
+den Stichtag 12. Juni 2026 an (die Statusverordnung gilt nach ihrem Art 42 ab 1. Juli 2026): Wem am Stichtag der
+Asylstatus zukommt, dem gilt die Flüchtlingseigenschaft als zuerkannt (Abs 33); eine an diesem Tag befristete
+Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1 gilt „unbefristet weiter“, alte Karten nach § 51a gelten als
+Aufenthaltstitel nach Art 24 (Abs 34); bei Verlängerungsanträgen zählt der bisherige rechtmäßige Aufenthalt mit
+(Abs 36). Das Modell rechnet nur Titel, die nach dem neuen Schema erteilt werden.
+
 ## Befunde
 
 * **Fünf Jahre als Schwelle (`rueckkehr_nach_fuenf_jahren`):** Die besondere Schranke für
@@ -106,7 +129,9 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die 
   kein Entzug folgt, ist Wortlaut, kein bewiesener Satz (der Modelltyp hat keine Entzugsentscheidung).
 
 **Annahmen:** Zeiten in ganzen Monaten. Die Gültigkeitsdauer des ersten Titels nach Asyl steht nicht im
-AsylG, sondern in Art 24 Statusverordnung, und ist hier ein Parameter. „Straffällig“ (§ 2 Abs 3) ist ein
+AsylG, sondern in Art 24 Abs 4 UAbs 1 Statusverordnung (Mindestdauer drei Jahre); das Modell nimmt genau 36 Monate nach
+den Erläuterungen zur Regierungsvorlage und § 3 Abs 1 AsylG (siehe Rechtsprechung und Materialien; die Verordnung
+selbst sagt nur „mindestens“). „Straffällig“ (§ 2 Abs 3) ist ein
 Parameter.
 
 ## Nicht modelliert
@@ -134,10 +159,11 @@ inductive Status where
 /-- Gültigkeitsdauer in Monaten des Aufenthaltstitels nach der `n`-ten Erteilung (`n = 0`: der erste
     Titel; `n = 1`: die erste Verlängerung; `n ≥ 2`: jede weitere), § 3 Abs 1 Satz 3 und § 8 Abs 4
     Satz 3 AsylG. Erste Verlängerung: drei Jahre; danach jeweils fünf Jahre. Der erste Titel: beim
-    subsidiären Schutz „einjährig“ (§ 8 Abs 4 Satz 3); bei Asyl steht die Dauer nicht im AsylG
-    (Art 24 Statusverordnung), daher `none`, das heißt „weiß das Modell nicht“. -/
+    subsidiären Schutz „einjährig“ (§ 8 Abs 4 Satz 3); bei Asyl nennt das AsylG die Dauer nicht, sie
+    ergibt sich aus Art 24 Abs 4 UAbs 1 Statusverordnung („mindestens drei Jahre“) und den Erläuterungen
+    zur Regierungsvorlage (444 BlgNR XXVIII. GP, zu § 3: „zunächst drei Jahre“): 36 Monate. -/
 def gueltigkeitMonate : Status → Nat → Option Nat
-  | .asyl, 0 => none
+  | .asyl, 0 => some 36
   | .subsidiaer, 0 => some 12
   | _, 1 => some 36
   | _, _ + 2 => some 60
@@ -150,10 +176,10 @@ def gesamtMonate (erst : Nat) : Nat → Nat
   | 1 => erst + 36
   | n + 2 => gesamtMonate erst (n + 1) + 60
 
-/-- Beispiele: subsidiärer Schutz 12, 36, 60, 60 Monate; Asyl ohne bekannten ersten Titel. -/
+/-- Beispiele: subsidiärer Schutz 12, 36, 60, 60 Monate; Asyl 36, 36, 60 Monate. -/
 example : gueltigkeitMonate .subsidiaer 0 = some 12 ∧ gueltigkeitMonate .subsidiaer 1 = some 36 ∧
     gueltigkeitMonate .subsidiaer 2 = some 60 ∧ gueltigkeitMonate .asyl 5 = some 60 ∧
-    gueltigkeitMonate .asyl 0 = none := by
+    gueltigkeitMonate .asyl 0 = some 36 := by
   decide
 
 /-- Befund: Ab der zweiten Verlängerung verlängert sich der Titel bei beiden Status um fünf Jahre. -/

@@ -95,9 +95,18 @@ Ob eine Klausel überhaupt eine Konkurrenzklausel ist, entscheidet der Inhalt, n
   Klausel nach § 36 AngG oder nach § 2c AVRAG zu prüfen ist, ändert das Ergebnis nicht.
 * **Entgeltgrenze 2026 (`entgeltgrenze2026`):** Das Zwanzigfache der Höchstbeitragsgrundlage ist
   20 mal 231 Euro, also 4 620 Euro. Das ASVG nennt die Höchstbeitragsgrundlage „auf den Kalendertag“
-  (§ 45 Abs 1); das Modell nimmt diese Tagesgrenze mal 20 (**Lesart nach dem Wortlaut von § 45 Abs 1,
-  eine Rechtsprechungsstelle dazu wurde nicht gefunden**; die monatliche Höchstbeitragsgrundlage
-  kennt § 45 Abs 3 nur für freie Dienstnehmer). Wer im letzten Monat 4 620 Euro oder weniger verdient,
+  (§ 45 Abs 1); das Modell nimmt diese Tagesgrenze mal 20 (Wortlaut von § 45 Abs 1; **bestätigt durch die Materialien**:
+  ErläutRV 903 BlgNR XXV. GP, Vorblatt, `https://www.parlament.gv.at/dokument/XXV/I/903/fname_488275.pdf`:
+  „Diese sollen nur für Arbeitnehmer/innen, deren letztes Monatsentgelt über dem 20-fachen der täglichen
+  ASVG-Höchstbeitragsgrundlage liegt erlaubt sein (bisher betrug die Entgeltgrenze das 17-fache der
+  täglichen ASVG-Höchstbeitragsgrundlage).“ Zu Z 4 (§ 2c AVRAG) ebenda: „[…] wird der Multiplikator für die
+  Berechnung der Entgeltgrenze auf das 20-fache der ASVG-Höchstbeitragsgrundlage angehoben; die
+  Entgeltgrenze beträgt damit für das Jahr 2016 € 3.240.“ Das sind 20 mal 162 Euro; die 162 Euro nennt die
+  Kundmachung BGBl. II Nr. 417/2015, Art 1 § 1 Z 2: „die tägliche Höchstbeitragsgrundlage auf Grund des § 108
+  Abs. 3 ASVG mit 162,00 €“. Zu §§ 36 Abs 2 und 37 Abs 3 AngG verweisen die Erläuterungen
+  auf § 2c AVRAG. Eine Rechtsprechungsstelle zur Höhe wurde nicht gefunden; die monatliche
+  Höchstbeitragsgrundlage kennt § 45 Abs 3 nur für freie Dienstnehmer). Die Kundmachung BGBl. II
+  Nr. 263/2025 nennt in Art 1 § 1 Z 2 die tägliche Höchstbeitragsgrundlage mit 231,00 €. Wer im letzten Monat 4 620 Euro oder weniger verdient,
   ist nie gebunden (`entgelt_an_der_grenze_unwirksam`); schon ein Cent mehr genügt für diese Hürde
   (`ein_cent_ueber_der_grenze`).
 * **Wirksam heißt alle Hürden (`wirksam_nur_wenn_alle_huerden`):** Das Ergebnis `wirksam` kommt nur

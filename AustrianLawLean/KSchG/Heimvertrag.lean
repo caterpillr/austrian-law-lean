@@ -109,6 +109,12 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   einem Nebensatz offen, „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen
   Abwesenheit die Klausel den Bewohner besser stellte als § 27f KSchG“. Das spricht dafür, dass die
   ersten drei Tage nach § 27f nicht gemindert würden (Lesart B unten), entscheidet es aber nicht.
+* **ErläutRV 202 BlgNR XXII. GP** (Heimvertragsgesetz, `https://www.parlament.gv.at/dokument/XXII/I/202/fname_007567.pdf`,
+  zu § 27f KSchG, Nr 2): „Zur Preisminderung soll es nach dem zweiten Satz des § 27f KSchG auch dann kommen,
+  wenn der Heimbewohner länger als drei Tage abwesend ist. […] Die Entgeltminderung wird in einem solchen Fall
+  dem entsprechen, was sich der Heimträger durch die Abwesenheit des Bewohners erspart.“ Die Erläuterungen sagen
+  nicht ausdrücklich, ob die ersten drei Tage mitzählen; „durch die Abwesenheit“ lässt sich als gesamte
+  Abwesenheit lesen (Lesart A), das ist aber eine Deutung, kein Wortlaut.
 
 ## Befunde
 
@@ -120,7 +126,8 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   Ersparnis aller vier Tage (Sprung). **Lesart B** (`abwesenheitsMinderungAbVierterTag`): Es werden nur die
   Tage ab dem vierten gemindert. A liegt immer um genau drei Tagesersparnisse über B
   (`lesarten_unterschied`). RS0124338 und RS0121719 entscheiden das nicht; der Entscheidungstext
-  3 Ob 180/08d (siehe Rechtsprechung) deutet eher auf B hin. Das Modell bleibt bei A als Voreinstellung
+  3 Ob 180/08d (siehe Rechtsprechung) deutet in einem hypothetischen Nebensatz eher auf B hin, die
+  Erläuterungen zur Regierungsvorlage (siehe Rechtsprechung) lassen sich eher als A lesen. Das Modell bleibt bei A als Voreinstellung
   und führt B daneben; offen (Issue).
 * **Zahlungsverzug allein genügt nicht (`z4_braucht_ermahnung_und_zwei_monate`):** Eine Kündigung nach
   § 27i Abs 1 Z 4 ist im Modell nur zulässig mit ordnungsgemäßer Ermahnung nach § 27e Abs 2 und

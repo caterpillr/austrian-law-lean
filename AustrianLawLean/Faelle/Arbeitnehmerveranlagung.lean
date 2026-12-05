@@ -38,17 +38,17 @@ bekommt sie etwas zurück?
 * **Werbungskosten (`mia_werbungskosten`):** Der Fortbildungskurs (400 Euro) liegt über dem Pauschbetrag
   von 132 Euro und ersetzt ihn (Analogie zum VwGH-Rechtssatz); Sozialversicherung und Pendlerpauschale
   werden daneben ohne Anrechnung abgesetzt. Einkünfte: 25 724 Euro.
-* **Sonderausgaben (`mia_sonderausgaben`):** 420 Euro Kirchenbeitrag und 200 Euro Spende, dazu der
-  Pauschbetrag von 60 Euro, gesamt 680 Euro. Der Kirchenbeitrag läge erst über 600 Euro nicht mehr voll
+* **Sonderausgaben (`mia_sonderausgaben`):** 420 Euro Kirchenbeitrag und 200 Euro Spende, gesamt 620 Euro; einen
+  Pauschbetrag von 60 Euro gibt es seit 2021 nicht mehr (§ 124b Z 285 und 286 EStG). Der Kirchenbeitrag läge erst über 600 Euro nicht mehr voll
   im Abzug.
-* **Zahnersatz (`zahnersatz_ohne_wirkung`):** Der Selbstbehalt beträgt bei Mia 10 % von 29 644 Euro
-  (Einkommen vor der Belastung 25 044 Euro plus Sechstel-Bezüge 4 600 Euro), 2 964,40 Euro. Die
+* **Zahnersatz (`zahnersatz_ohne_wirkung`):** Der Selbstbehalt beträgt bei Mia 10 % von 29 704 Euro
+  (Einkommen vor der Belastung 25 104 Euro plus Sechstel-Bezüge 4 600 Euro), 2 970,40 Euro. Die
   Rechnung von 1 800 Euro bleibt darunter und senkt das Einkommen nicht; bei 5 000 Euro Rechnung wären
-  2 035,60 Euro absetzbar.
-* **Ergebnis (`mia_ergebnis`):** Einkommen 25 044 Euro, Tarifsteuer 2 606,20 Euro; davon gehen der
-  Verkehrsabsetzbetrag (496 Euro plus Zuschlag 399,40 Euro, im Modell 895,40 Euro) und der Pendlereuro
-  (210 Euro) ab. Dazu kommen die 238,80 Euro auf das 13. und 14. Gehalt: zusammen 1 740 Euro (gerundet).
-  Hat der Arbeitgeber 2 000 Euro einbehalten, bekommt Mia 260 Euro zurück.
+  2 029,60 Euro absetzbar.
+* **Ergebnis (`mia_ergebnis`):** Einkommen 25 104 Euro, Tarifsteuer 2 624,20 Euro; davon gehen der
+  Verkehrsabsetzbetrag (496 Euro plus Zuschlag 394,81 Euro, im Modell 890,81 Euro) und der Pendlereuro
+  (210 Euro) ab. Dazu kommen die 238,80 Euro auf das 13. und 14. Gehalt: zusammen 1 762 Euro (gerundet).
+  Hat der Arbeitgeber 2 000 Euro einbehalten, bekommt Mia 238 Euro zurück.
 
 ## Verwendete Normen
 
@@ -134,36 +134,36 @@ theorem mia_werbungskosten :
     Werbungskosten.werbungskostenAbzugCent { e with nachgewiesenCent := 0 } = 13200 := by
   decide
 
-/-- Teil 5: Sonderausgaben bei 25 724 Euro Einkünften: Kirchenbeitrag 420 Euro, Spende 200 Euro und
-    Pauschbetrag 60 Euro, zusammen 680 Euro; ein Kirchenbeitrag von 750 Euro zählte nur mit 600 Euro. -/
+/-- Teil 5: Sonderausgaben bei 25 724 Euro Einkünften: Kirchenbeitrag 420 Euro und Spende 200 Euro,
+    zusammen 620 Euro (seit 2021 ohne Pauschbetrag, § 124b Z 285 und 286 EStG); ein Kirchenbeitrag von 750 Euro zählte nur mit 600 Euro. -/
 theorem mia_sonderausgaben :
-    Sonderausgaben.abzugCent mia.sa 2572400 = 68000 ∧
+    Sonderausgaben.abzugCent mia.sa 2572400 = 62000 ∧
     Sonderausgaben.kirchenbeitragAbzugCent 75000 = 60000 := by
   decide
 
-/-- Teil 6: Der Zahnersatz. Selbstbehalt 10 % von 29 644 Euro, 2 964,40 Euro; 1 800 Euro: kein Abzug;
-    5 000 Euro: 2 035,60 Euro Abzug. -/
+/-- Teil 6: Der Zahnersatz. Selbstbehalt 10 % von 29 704 Euro, 2 970,40 Euro; 1 800 Euro: kein Abzug;
+    5 000 Euro: 2 029,60 Euro Abzug. -/
 theorem zahnersatz_ohne_wirkung :
-    Belastung.selbstbehaltCent {} 2964400 = 296440 ∧
-    Belastung.abzugCent {} 2964400 180000 = 0 ∧
-    Belastung.abzugCent {} 2964400 500000 = 203560 := by
+    Belastung.selbstbehaltCent {} 2970400 = 297040 ∧
+    Belastung.abzugCent {} 2970400 180000 = 0 ∧
+    Belastung.abzugCent {} 2970400 500000 = 202960 := by
   decide
 
-/-- Teil 7: Das Ergebnis. Einkommen 25 044 Euro, Tarifsteuer 2 606,20 Euro, Absetzbeträge 1 105,40 Euro,
-    Steuer auf das 13. und 14. Gehalt 238,80 Euro, Steuer gerundet 1 740 Euro; Gutschrift bei 2 000 Euro
-    einbehaltener Lohnsteuer: 260 Euro. -/
+/-- Teil 7: Das Ergebnis. Einkommen 25 104 Euro, Tarifsteuer 2 624,20 Euro, Absetzbeträge 1 100,81 Euro,
+    Steuer auf das 13. und 14. Gehalt 238,80 Euro, Steuer gerundet 1 762 Euro; Gutschrift bei 2 000 Euro
+    einbehaltener Lohnsteuer: 238 Euro. -/
 theorem mia_ergebnis :
     let r := Lohnsteuer.rechne Tarif.tarif2026 Absetzbetraege.betraege2026 Sonderzahlungen.werte2026 mia
-    r.einkuenfte = 2572400 ∧ r.einkommen = 2504400 ∧ r.tarifSteuer = 260620 ∧ r.absetz = 110540 ∧
-    r.sechstelSteuer = 23880 ∧ r.steuer = 174000 ∧ r.gutschrift = 26000 := by
+    r.einkuenfte = 2572400 ∧ r.einkommen = 2510400 ∧ r.tarifSteuer = 262420 ∧ r.absetz = 110081 ∧
+    r.sechstelSteuer = 23880 ∧ r.steuer = 176200 ∧ r.gutschrift = 23800 := by
   decide
 
-/-- Dasselbe, wenn Mia einen Zahnersatz von 5 000 Euro ansetzt: Das Einkommen sinkt um 2 035,60 Euro,
-    die Steuer fällt von 1 740 Euro auf 973 Euro (im Modell). -/
+/-- Dasselbe, wenn Mia einen Zahnersatz von 5 000 Euro ansetzt: Das Einkommen sinkt um 2 029,60 Euro,
+    die Steuer fällt von 1 762 Euro auf 998 Euro (im Modell). -/
 theorem zahnersatz_gross :
     let r := Lohnsteuer.rechne Tarif.tarif2026 Absetzbetraege.betraege2026 Sonderzahlungen.werte2026
       { mia with belastungCent := 500000 }
-    r.einkommen = 2504400 - 203560 ∧ r.steuer = 97300 := by
+    r.einkommen = 2510400 - 202960 ∧ r.steuer = 99800 := by
   decide
 
 end AustrianLawLean.Faelle.Arbeitnehmerveranlagung

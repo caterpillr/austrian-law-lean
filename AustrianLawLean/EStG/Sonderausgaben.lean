@@ -46,6 +46,28 @@ Sie betreffen Renten und dauernde Lasten (Z 1, etwa Ra 2026/15/0091) und die Dat
 Ro 2022/15/0018), also Bestimmungen, die das Modell nicht umsetzt. Zu Abs 2, Abs 3 Z 2 und Z 5 bis 7
 wurde im gesichteten Teil nichts gefunden; das Modell setzt nur den Wortlaut um.
 
+**Zeitliche Geltung (§ 124b Z 285 und 286 EStG, § 124b: `NOR40280839`):** „285. § 18
+Abs. 1 Z 2 und 3, Abs. 3 Z 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 118/2015 sind anzuwenden, wenn –
+die Einkommensteuer veranlagt wird, bei der Veranlagung für die Kalenderjahre 2016 bis 2020, – die
+Einkommensteuer (Lohnsteuer) durch Abzug eingehoben oder durch Veranlagung festgesetzt wird, für
+Lohnzahlungszeiträume, die nach dem 31. Dezember 2015 und vor dem 1. Jänner 2021 enden. 286. § 18 Abs. 2 und
+Abs. 3 Z 3 in der Fassung vor dem Bundesgesetz BGBl. I Nr. 118/2015 sind letztmalig anzuwenden, wenn – die
+Einkommensteuer veranlagt wird, bei der Veranlagung für das Kalenderjahr 2020, – die Einkommensteuer
+(Lohnsteuer) durch Abzug eingehoben oder durch Veranlagung festgesetzt wird, für Lohnzahlungszeiträume, die
+vor dem 1. Jänner 2021 enden.“ Der Topf (Abs 1 Z 2 und 3, Abs 3 Z 2) und der Pauschbetrag (Abs 2) gelten
+also nur bis einschließlich 2020. Der Text von Abs 2 und Abs 3 Z 2 steht im RIS weiter im Gesetz (auch in
+der Fassung vom 5. 12. 2026); die Wirkung ergibt sich aus der Anwendungsregel des § 124b.
+
+**Erlass (bindet die Gerichte nicht):** BMF-AV Nr. 176/2021, GZ 2021-0.834.943 vom 20. 12. 2021, LStR 2002 -
+Wartungserlass 2021 (`https://findok.bmf.gv.at/findok/resources/pdf/20917b62-2360-40c7-86f1-101473093dc9/80791.1.1.pdf`,
+mit `pdftotext` gelesen). Zu Rz 596: Überschrift „7.13 Sonderausgabenpauschale (nur bis 2020)“; Rz 596: „Für
+Sonderausgaben, die gemäß Rz 580 ff in den "Sonderausgabentopf" fallen, ist bis 31.12.2020 ohne besonderen
+Nachweis ein Sonderausgabenpauschale von jährlich 60 Euro abzusetzen.“ Rz 589: „Steuerwirksam ist bis zur
+Veranlagung für das Kalenderjahr 2020 höchstens ein Viertel der zu berücksichtigenden Beträge […]“. Rz 602:
+„[…] dann ist vorher das Sonderausgabenpauschale (letztmalig im Kalenderjahr 2020) abzuziehen.“ Als Grund
+nennt der Erlass (Abschnitt 25.7): „Aufgrund des Entfalles der Topfsonderausgaben und des
+Sonderausgabenpauschbetrages […]“. Das deckt sich mit § 124b Z 285 und 286.
+
 ## Befunde
 
 * **Das Sonderausgabenviertel schrumpft nie unter den Pauschbetrag
@@ -64,9 +86,11 @@ wurde im gesichteten Teil nichts gefunden; das Modell setzt nur den Wortlaut um.
 **Annahmen:** Die Verminderung „gleichmäßig“ ist linear zwischen 36 400 Euro und 60 000 Euro
 Gesamtbetrag der Einkünfte; der abzuziehende Teil wird auf ganze Cent abgerundet, das Viertel also
 aufgerundet (der Wortlaut sagt zur Rundung nichts). Der Gesamtbetrag der Einkünfte ist ein Parameter.
-Der Pauschbetrag von 60 Euro steht im Modell auch zu, wenn es keine Ausgaben nach Z 2 bis 4 gibt (der
-Wortlaut von Abs 3 Z 2 sagt „mindestens aber der Pauschbetrag“ für „diese Ausgaben“; ob er ohne solche
-Ausgaben zusteht, ist offen, im RIS gibt es keine Rechtsprechung dazu), siehe Fall 2.6.
+Der Topf (Viertel, Höchstbetrag, Pauschbetrag von 60 Euro) gilt im Modell nur für Veranlagungsjahre bis
+2020 (`Eingabe.jahr`, `topfAbzugCent`); für 2021 und später ist er null, auch der Pauschbetrag (§ 124b Z 285
+und 286 EStG, Erlass BMF-AV Nr. 176/2021). Für die Jahre vor 2016 ist das Modell nicht geprüft. Dass der
+Pauschbetrag bis 2020 auch ohne Ausgaben nach Z 2 bis 4 zustand, ist eine Lesart des Wortlauts von Abs 3 Z 2
+(„mindestens aber der Pauschbetrag“); die Frage ist für 2021 und später gegenstandslos.
 
 ## Nicht modelliert
 
@@ -205,6 +229,9 @@ structure Eingabe where
   spendenCent : Nat := 0
   /-- Familienverhältnisse für den Höchstbetrag. -/
   familie : Familie := {}
+  /-- Veranlagungsjahr. Der Topf (Abs 1 Z 2 und 3, Abs 3 Z 2) und der Pauschbetrag (Abs 2) gelten
+      nur bis einschließlich 2020 (§ 124b Z 285 und 286 EStG). -/
+  jahr : Nat := 2026
 
 /-- § 18 Abs 1 Z 5: Kirchenbeiträge, höchstens 600 Euro. -/
 def kirchenbeitragAbzugCent (beitragCent : Nat) : Nat := min beitragCent 60000
@@ -222,22 +249,37 @@ theorem spenden_hoechstens_zehn_prozent (s g : Nat) : 10 * spendenAbzugCent s g 
   unfold spendenAbzugCent
   omega
 
-/-- Die Sonderausgaben in Cent bei einem Gesamtbetrag der Einkünfte von `gdeCent`: das
+/-- Der Topf mit Viertel, Höchstbetrag und Pauschbetrag gilt nur bis einschließlich 2020
+    (§ 124b Z 285 und 286 EStG); ab 2021 ist der Anteil null. -/
+def topfAbzugCent (e : Eingabe) (gdeCent : Nat) : Nat :=
+  if e.jahr ≤ 2020 then viertelCent e.topfCent (hoechstbetragCent e.familie) gdeCent else 0
+
+/-- Die Sonderausgaben in Cent bei einem Gesamtbetrag der Einkünfte von `gdeCent`: bis 2020 das
     Sonderausgabenviertel der Topf-Ausgaben (mit Pauschbetrag), dazu Weiterversicherung,
     Kirchenbeitrag, Steuerberatung und Spenden. -/
 def abzugCent (e : Eingabe) (gdeCent : Nat) : Nat :=
-  viertelCent e.topfCent (hoechstbetragCent e.familie) gdeCent + e.weiterversicherungCent
+  topfAbzugCent e gdeCent + e.weiterversicherungCent
     + kirchenbeitragAbzugCent e.kirchenbeitragCent + e.steuerberatungCent
     + spendenAbzugCent e.spendenCent gdeCent
 
-/-- Beispiel für alle Ausgänge bei 30 000 Euro Einkünften: ohne jede Ausgabe nur der Pauschbetrag
-    (60 Euro); Kirchenbeitrag 750 Euro: 600 Euro plus 60 Euro Pauschbetrag; Spenden 4 000 Euro:
-    3 000 Euro (10 %), plus Pauschbetrag. -/
+/-- Beispiel bei 30 000 Euro Einkünften, Veranlagung 2026: ohne jede Ausgabe nichts (kein Pauschbetrag);
+    Kirchenbeitrag 750 Euro: 600 Euro; Spenden 4 000 Euro: 3 000 Euro (10 %). Für 2020 (Rechtslage bis
+    2020) kommt der Pauschbetrag von 60 Euro dazu. -/
 theorem beispiel_ohne_ausgaben :
-    abzugCent {} 3000000 = 6000 ∧
-    abzugCent { kirchenbeitragCent := 75000 } 3000000 = 66000 ∧
-    abzugCent { spendenCent := 400000 } 3000000 = 306000 := by
+    abzugCent {} 3000000 = 0 ∧
+    abzugCent { kirchenbeitragCent := 75000 } 3000000 = 60000 ∧
+    abzugCent { spendenCent := 400000 } 3000000 = 300000 ∧
+    abzugCent { jahr := 2020 } 3000000 = 6000 ∧
+    abzugCent { jahr := 2020, kirchenbeitragCent := 75000 } 3000000 = 66000 := by
   decide
+
+/-- Befund (§ 124b Z 285 und 286): Ab 2021 zählen Topf-Ausgaben nicht mehr; die Ausgaben ändern am Abzug
+    nichts. -/
+theorem ab_2021_topf_wirkungslos (e : Eingabe) (g : Nat) (h : 2021 ≤ e.jahr) :
+    topfAbzugCent e g = 0 := by
+  unfold topfAbzugCent
+  have : ¬ e.jahr ≤ 2020 := by omega
+  simp [this]
 
 /-- Beispiel für das Viertel: Altvertrag-Prämien 2 000 Euro, Höchstbetrag 2 920 Euro: ein Viertel,
     500 Euro; Prämien 4 000 Euro (über dem Höchstbetrag): 730 Euro; mit Einkünften von 48 200 Euro

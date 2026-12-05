@@ -35,6 +35,19 @@ Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim 
   entgeltlichen Anschaffung und der Veräußerung unbeachtlich sind. Bei unentgeltlicher Übertragung
   übernimmt der Rechtsnachfolger daher die Altvermögenseigenschaft des Grundstückes.“ Das trägt
   `erbe_wie_vorgaenger` und `kette_egal`.
+* **VwGH Ro 2016/15/0013 vom 18. 10. 2018 (ECLI:AT:VWGH:2018:RO2016150013.J01, Entscheidungstext
+  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vwgh&Dokumentnummer=JWT_2016150013_20181018J00`, Rn 18
+  und 20; derselbe Rechtssatz in Ra 2019/15/0146 vom 14. 9. 2020):** Rn 18: „Bis zu diesem Zeitpunkt löste die
+  Veräußerung von im Privatvermögen gehaltenen Grundstücken nur dann eine Steuerpflicht aus, wenn der
+  Zeitraum zwischen Anschaffung und Veräußerung nicht mehr als zehn Jahre betrug. Für Grundstücke, bei denen
+  innerhalb von zehn Jahren nach ihrer Anschaffung Herstellungsaufwendungen in Teilbeträgen gemäß § 28
+  Abs. 3 EStG 1988 abgesetzt wurden, verlängerte sich die Frist auf 15 Jahre“; Rn 20: „Ein Grundstück gilt
+  als „am 31. März 2012 nicht steuerverfangen“ iSd § 30 Abs. 4 EStG 1988, wenn an diesem Tag die
+  Spekulationsfrist iSd § 30 Abs. 1 Z 1 lit. a EStG 1988 idF vor dem 1. StabG 2012 abgelaufen war“. Der
+  VwGH setzt die Steuerverfangenheit also mit dem Ablauf der Spekulationsfrist der lit a gleich, und
+  beschreibt diese Frist mit zehn und, bei verteilten Herstellungsaufwendungen, 15 Jahren
+  (`steuerverfangenAltesRecht`). Entschieden war ein Grundstück von 2006 ohne Verlängerung; ein Fall mit
+  der 15-Jahres-Verlängerung liegt nicht vor.
 * **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L03):** Ein unentgeltlicher Erwerb ist nicht nur
   bei einer reinen, sondern auch bei einer gemischten Schenkung anzunehmen (subjektives Element des
   Bereichernwollens, bei nahen Angehörigen im Zweifel vermutet). Das Modell nimmt die Unentgeltlichkeit
@@ -59,12 +72,15 @@ Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim 
   Anlass ist die Übertragung einzelner Wirtschaftsgüter eine Einlage (`ohne_anlass_einlage`).
 
 **Annahmen:** Ob ein Grundstück am 31. März 2012 steuerverfangen war, ist ein Parameter
-(`steuerverfangen`, Monatszahl der Anschaffung → Bool); die Spekulationsfrist alten Rechts, aus der sich das
-ergibt, ist nicht modelliert. Sie steht in § 30 Abs 1 Z 1 lit a EStG in der Fassung vom 31. März 2012
-(`NOR40124303`): Spekulationsgeschäfte sind Veräußerungen von Grundstücken, bei denen der Zeitraum zwischen
-Anschaffung und Veräußerung „nicht mehr als zehn Jahre“ beträgt (15 Jahre, wenn innerhalb der ersten zehn
-Jahre Herstellungsaufwendungen in Teilbeträgen abgesetzt wurden). Das Beispiel `beispielStichtag` nimmt
-danach eine Anschaffung ab April 2002 als steuerverfangen (den 15-Jahres-Fall nicht berücksichtigt). Dass der
+(`steuerverfangen`, Monatszahl der Anschaffung → Bool). Die Spekulationsfrist alten Rechts, aus der sich das
+ergibt, steht in § 30 Abs 1 Z 1 lit a EStG in der Fassung vom 31. März 2012 (`NOR40124303`):
+Spekulationsgeschäfte sind Veräußerungen von Grundstücken, bei denen der Zeitraum zwischen Anschaffung und
+Veräußerung „nicht mehr als zehn Jahre“ beträgt (Satz 1); „Für Grundstücke, bei denen innerhalb von zehn
+Jahren nach ihrer Anschaffung Herstellungsaufwendungen in Teilbeträgen gemäß § 28 Abs. 3 abgesetzt wurden,
+verlängert sich die Frist auf 15 Jahre.“ (Satz 2). `steuerverfangenAltesRecht` rechnet beide Fälle
+(Monatsgenauigkeit: Anschaffung ab April 2002 bzw. bei verteilten Herstellungsaufwendungen ab April 1997;
+März 2002 bzw. März 1997 hängen vom Tag ab und gelten hier als nicht verfangen). Ob Herstellungsaufwendungen
+verteilt abgesetzt wurden, ist Eingabe. Das Beispiel `beispielStichtag` ist der Fall ohne Verlängerung. Dass der
 Erbfall (Erbanfall) eine unentgeltliche Übernahme im Sinn des § 6 Z 9 lit a ist, entspricht der
 Verwaltungspraxis und der Lehre, der Wortlaut sagt nur „unentgeltlich übernommen“.
 
@@ -173,10 +189,27 @@ theorem entgeltlich_neuanfang (m : Nat) : (Anschaffung.entgeltlich m).massgebend
 /-- Monatszahl für Jahr und Monat (Jänner = 1). -/
 def monatNr (j m : Nat) : Nat := j * 12 + (m - 1)
 
-/-- Annahme des Beispiels nach der alten Spekulationsfrist (§ 30 Abs 1 Z 1 lit a EStG in der Fassung vom
-    31. März 2012: nicht mehr als zehn Jahre): Anschaffungen ab April 2002 waren am 31. März 2012
-    steuerverfangen, frühere nicht (ohne den 15-Jahres-Fall). -/
-def beispielStichtag : Nat → Bool := fun m => decide (monatNr 2002 4 ≤ m)
+/-- Steuerverfangenheit am 31. März 2012 nach der Spekulationsfrist alten Rechts (§ 30 Abs 1 Z 1 lit a EStG
+    in der Fassung vom 31. März 2012; VwGH Ro 2016/15/0013 Rn 20): Satz 1 zehn Jahre, Satz 2 (verteilte
+    Herstellungsaufwendungen innerhalb der ersten zehn Jahre, Eingabe `verteilt`) 15 Jahre. Monatsgenau:
+    ab April 2002 bzw. April 1997. -/
+def steuerverfangenAltesRecht (verteilt : Bool) : Nat → Bool :=
+  fun m => decide (monatNr 2002 4 ≤ m) || (verteilt && decide (monatNr 1997 4 ≤ m))
+
+/-- Beispiel nach der alten Spekulationsfrist ohne Verlängerung (§ 30 Abs 1 Z 1 lit a Satz 1 EStG in der
+    Fassung vom 31. März 2012: nicht mehr als zehn Jahre): Anschaffungen ab April 2002 waren am 31. März
+    2012 steuerverfangen, frühere nicht. -/
+def beispielStichtag : Nat → Bool := steuerverfangenAltesRecht false
+
+/-- Befund (Satz 2 der lit a): Ein Grundstück von Mai 2000 war am 31. März 2012 nur dann steuerverfangen,
+    wenn innerhalb der ersten zehn Jahre Herstellungsaufwendungen verteilt abgesetzt wurden (15 Jahre);
+    eines von Mai 1996 nie; eines von Mai 2005 immer. -/
+theorem steuerverfangen_fuenfzehn_jahre :
+    steuerverfangenAltesRecht false (monatNr 2000 5) = false ∧
+    steuerverfangenAltesRecht true (monatNr 2000 5) = true ∧
+    steuerverfangenAltesRecht true (monatNr 1996 5) = false ∧
+    steuerverfangenAltesRecht false (monatNr 2005 5) = true := by
+  decide
 
 /-- Nicht-Leerheit: Hat der Vorgänger 1995 gekauft, ist das Grundstück beim Erben (2026) Altvermögen
     (pauschal, 80 Prozent); bei Umwidmung 30 Prozent. Hat der Vorgänger 2010 gekauft, ermittelt der Erbe

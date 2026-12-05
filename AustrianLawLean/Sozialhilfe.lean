@@ -49,7 +49,21 @@ Dateiköpfe der Module.
   der früheren Fassung (75 %) aufgehoben, weil die Länder die Höchstsätze nicht überschreiten dürfen
   (Rechtssatz im Kopf von `SHGG/Hoechstsaetze.lean`). Ob Z 2a und Z 5 vom Grundsatzgesetz gedeckt sind
   (etwa über § 2 Abs 4 SHG-G für Leistungen bei Alter, Pflege oder Behinderung), prüft das Modell nicht;
-  der Satz zeigt nur den Zahlenabstand.
+  der Satz zeigt nur den Zahlenabstand. Zur Rechtslage: VfGH G 270/2022 u. a. vom 15. 3. 2023
+  (Entscheidungstext `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFT_20230315_22G00270_00`,
+  Abschnitt 2.3.5 und 2.3.6): „Soweit der Wiener Landesgesetzgeber daher im Rahmen des Armenwesens gemäß Art12
+  Abs1 Z1 B-VG Leistungen zur Deckung des allgemeinen Lebensunterhalts und des Wohnbedarfs gewährt, ist er bei
+  der Ausgestaltung dieser Bedarfsbereiche an die von der Bundesgesetzgebung im SH-GG aufgestellten Grundsätze
+  gebunden.“ und „Für die Landesgesetzgeber besteht im Anwendungsbereich des SH-GG somit kein Spielraum, die in
+  §5 Abs2 SH-GG festgelegten Höchstsätze für die Bedarfsbereiche des allgemeinen Lebensunterhalts und des
+  Wohnbedarfs ohne entsprechende Ermächtigung zu überschreiten.“ Der Spruch hob § 8 Abs 2 Z 2 WMG (75 % für
+  Personen in Ehe oder Lebensgemeinschaft) und die zugehörigen Verordnungsstellen auf. Der Höchstsatz gilt in
+  Wien also im Anwendungsbereich des SH-GG; der VfGH hat das für Z 2 der damaligen Fassung entschieden. Nicht
+  entschieden ist, ob die heutigen Z 2a (Personen nach § 8 Abs 3 Z 1 bis 3 WMG: dauerhaft arbeitsunfähig,
+  Regelpensionsalter) und Z 5 (unter 25 in Ausbildung) mit je 75 % wegen § 2 Abs 4 SH-GG (Sonderbedarf bei Alter
+  oder Behinderung) oder aus einem anderen Grund außerhalb des Anwendungsbereichs liegen; das Erkenntnis behandelt
+  § 2 Abs 4 nur in der Beschreibung des Anwendungsbereichs (2.3.4). Eine spätere VfGH-Entscheidung zu Z 2a oder Z 5
+  wurde nicht gefunden (`ris.py judikatur "Sozialhilfe-GrundsatzG §5"` und `"… §2"`, Vfgh).
 
 ## Nicht modelliert
 

@@ -6262,7 +6262,8 @@
         "AustrianLawLean/EStG/WegzugFolgen.lean",
         "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/EStG/Sonderausgaben.lean"
       ],
       "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude)"
     },
@@ -14003,7 +14004,8 @@
       "dokumentnummer": "NOR40013957",
       "dateien": [
         "AustrianLawLean/BAO/Saeumnis.lean",
-        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
     },
@@ -15589,6 +15591,16 @@
       "dokumentnummer": "NOR40112945",
       "dateien": [
         "AustrianLawLean/BAO/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "211",
+      "dokumentnummer": "NOR40274683",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean"
       ]
     },
     {

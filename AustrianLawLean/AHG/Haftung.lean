@@ -97,6 +97,14 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 * **OGH RS0111778** (§ 6 Abs 1, § 8): „Die Aufforderung des Rechtsträgers zur Ersatzleistung gemäß
   § 8 AHG löst die in § 6 Abs 1 AHG normierte Fortlaufhemmung aus.“ (Anmerkung: Nach dem
   Gesetzeswortlaut richtet der Geschädigte die Aufforderung an den Rechtsträger.)
+* **OGH 1 Ob 8/02m vom 13. 12. 2002** (§ 6 Abs 1 Satz 3, Entscheidungstext,
+  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20021213_OGH0002_0010OB00008_02M0000_000`):
+  „Die beiden Aufforderungsschreiben vom 11. 8. 1999 und 30. 11. 1999 sind daher bereits nach der am
+  20. 1. 1997 abgelaufenen Verjährungsfrist datiert, sodass die im § 6 Abs 1 letzter Satz AHG normierte
+  Hemmung der Verjährung nicht mehr eintreten konnte.“ Das entscheidet den Fall der Aufforderung nach
+  Ablauf der Dreijahresfrist (Annahme 5, `klagefristEnde`, `aufforderung_nach_ablauf_hemmt_nicht`).
+  Offen bleibt der Grenztag: dass die Aufforderung am letzten Tag der Frist noch hemmt, folgt aus der
+  Entscheidung nur im Umkehrschluss (Annahme des Modells).
 * **OGH RS0134228** (§ 8 Abs 1): „Die Drei-Monats-Frist des § 8 Abs 1 AHG hat keinen Einfluss auf die
   Fälligkeit einer an den belangten Rechtsträger herangetragenen Schadenersatzforderung.“
 * **OGH RS0022989** (§ 9 Abs 5, § 1295 ABGB): „Wenn - aus welchen Gründen immer - ein Anspruch gegen
@@ -150,7 +158,7 @@ im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich is
 rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens
 vermeidbar gewesen wäre und ob die Unterlassung des Rechtsmittels sorglos war (RS0027565), sind Eingaben.
 (5) Die Hemmung nach § 6 Abs 1 Satz 3 wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist
-ergeht (eine abgelaufene Frist kann nicht gehemmt werden).
+ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m, siehe Rechtsprechung).
 
 ## Nicht modelliert
 

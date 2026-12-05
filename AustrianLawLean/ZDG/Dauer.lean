@@ -55,7 +55,14 @@ vollständig geleistet hat, hat mindestens vier Monate zu leisten (`max 4 (Rest�
 Gesetz nennt beide Halbsätze nebeneinander und sagt nichts über ihr Verhältnis. (3) Die Altersgrenze
 nach 35 Jahren bei bereits geleistetem Präsenzdienst („in diesen Fällen“) wird nur für den
 vollständig geleisteten Grundwehrdienst angewendet; ob auch Teilleistungen erfasst sind, lässt der
-Wortlaut offen. (4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
+Wortlaut offen (der Plural „in diesen Fällen“ steht nach beiden Halbsätzen, was auch für die weite Lesart
+spricht: Lesart des Wortlauts, nicht belegt). Quellenlage: Der Satz steht seit der ZDG-Novelle 1996 im Gesetz
+(Regierungsvorlage 458 BlgNR XX. GP, Art I Z 10, `https://www.parlament.gv.at/dokument/XX/I/458/fnameorig_139340.html`);
+die Erläuterungen dazu (zu Art I Z 10 und 11 Abs 2, § 7) nennen nur die Dauer von zwölf Monaten und den Zuschlag
+von zwei Monaten („in den Fällen, in denen der Wehrpflichtige nur mehr Truppen- oder Kaderübungen zu leisten hat“) und
+äußern sich zur Altersgrenze nicht. VwGH zu § 7 ZDG (16 Treffer, Rechtssätze und Texte zu Abs 1 und 2 gesichtet)
+entscheidet den Fall des teilweise geleisteten Präsenzdienstes nicht; Ra 2024/11/0124 betrifft die Zuweisung nach
+Abs 1. (4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
 
 ## Nicht modelliert
 

@@ -64,7 +64,11 @@ Abfrage: `ris.py judikatur "BAO §303" --gericht Vwgh` (1 352 Treffer, die erste
 
 **Annahmen:** Der nachgestellte Satz „und die Kenntnis dieser Umstände … einen im Spruch anders lautenden
 Bescheid herbeigeführt hätte“ steht im Wortlaut hinter lit c; das Modell verlangt ihn für alle drei
-Gründe (Lesart des Wortlauts; ob er auch für lit a gilt, ist ohne Rechtsprechungsbeleg). Die Verjährung
+Gründe. Im RIS-Dokument `NOR40145134` steht der Satz nicht als Teil der Aufzählung, sondern als eigener
+Schlussteil (HTML-Klasse `SchlussteilE0`) nach der Aufzählung a) bis c); das spricht dafür, dass er für alle
+drei Gründe gilt. Eine VwGH-Entscheidung, die das für lit a ausspricht, wurde nicht gefunden (35 Rechtssätze zu
+lit a gesichtet: keiner äußert sich zum Spruch; Ra 2021/15/0073 Rn 20 nennt die Kausalität für eine Tatsache nach lit b, zu lit a nicht), das ist also
+eine Lesart des Aufbaus der Norm. Die Verjährung
 beurteilt `Verjaehrung.festsetzungsrecht` am Tag der Beantragung bzw. Durchführung. Die Drei-Jahres-Frist
 des § 304 lit b rechnet nach § 108 BAO (`BAO.Fristen`, mit Verschieben auf den nächsten freien Tag).
 

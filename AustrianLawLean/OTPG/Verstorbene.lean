@@ -45,6 +45,16 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "OTPG §5"` und `ris.py judi
 "Organtransplantationsgesetz"` bei `Justiz`, `Vwgh` und `Vfgh`: jeweils 0 Treffer. Keine
 Rechtsprechung im RIS; die Anwendungen unten sind **Anwendung des Wortlauts**, nicht Rechtsprechung.
 
+Materialien: **ErläutRV 1935 BlgNR XXIV. GP** (`https://www.parlament.gv.at/dokument/XXIV/I/1935/fnameorig_271562.html`,
+Erläuterungen zu § 5): „Die Widerspruchslösung, wonach eine Organentnahme zu Transplantationszwecken nach dem Tod
+zulässig ist, sofern die/der Verstorbene oder deren/dessen gesetzlicher Vertreter ihr nicht zu Lebzeiten
+widersprochen hat, findet ihre Rechtsgrundlage nun unverändert in § 5 Abs. 1. […] Allerdings besteht für die
+Berücksichtigung weitergehender Wünsche oder Bedingungen kein Raum, da diese Bestimmung lediglich auf den Schutz
+der Entscheidungsautonomie über die körperliche Integrität abzielt (vgl. Kopetzki, Organgewinnung, 236).“ Die
+Erläuterungen nennen als Widersprechende nur die Verstorbene oder den Verstorbenen und den gesetzlichen Vertreter
+zu Lebzeiten; Angehörige kommen nicht vor. Sie sagen aber nichts dazu, ob Angehörige eine mündliche Äußerung der
+oder des Verstorbenen wirksam weitergeben können.
+
 ## Befunde
 
 * **Widerspruch geht vor (`widerspruch_geht_vor`):** Liegt ein wirksamer Widerspruch vor, ist die
@@ -52,8 +62,9 @@ Rechtsprechung im RIS; die Anwendungen unten sind **Anwendung des Wortlauts**, n
 * **Angehörige kommen im Gesetz nicht vor (`angehoerige_ohne_wirkung`):** § 5 Abs 1 Satz 3
   nennt nur die Erklärung der oder des Verstorbenen und die des gesetzlichen Vertreters **vor** dem
   Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. Das ist
-  ein **Schluss aus dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass Angehörige keine
-  Rolle spielen), ohne Rechtsprechung (RIS: keine Treffer). Ob Angehörige Hinweise auf einen früheren
+  ein **Schluss aus dem Wortlaut und dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass
+  Angehörige keine Rolle spielen; die Erläuterungen nennen als Widersprechende nur die Verstorbene oder den
+  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer). Ob Angehörige Hinweise auf einen früheren
   Willen der oder des Verstorbenen geben dürfen (dann wäre es eine Erklärung der oder des
   Verstorbenen), ist nicht modelliert.
 * **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter und

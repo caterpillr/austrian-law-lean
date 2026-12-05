@@ -96,7 +96,16 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   einen Werktag (Lesart des Wortlauts: „über den fünften Tag nach Fälligkeit hinaus“ ist kein
   Fristende, das § 108 Abs 3 BAO verschöbe; § 56 Abs 2 FinStrG verweist für „Fristen“ nur im
   verwaltungsbehördlichen Verfahren auf die BAO; kein Rechtssatz gefunden; die Säumnis nach § 217 BAO
-  rechnet dagegen in Werktagen, siehe `BAO/Saeumnis.lean`).
+  rechnet dagegen in Werktagen, siehe `BAO/Saeumnis.lean`). Belegt ist nur, dass sich der Fälligkeitstag selbst
+  verschiebt: § 210 Abs 3 BAO (`NOR40013957`, Fassung vom 5. 12. 2026): „Werden Abgaben,
+  ausgenommen Eingangs- oder Ausgangsabgaben, an einem Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder
+  24. Dezember fällig, so gilt als Fälligkeitstag der nächste Tag, der nicht einer der vorgenannten Tage ist.“
+  Der Parameter `f` ist daher der Fälligkeitstag nach dieser Regel; ob der fünfte Tag danach selbst verschoben
+  wird, entscheidet keine gefundene Entscheidung (VwGH und OGH zu § 49 und § 56 FinStrG gesichtet; die
+  Entscheidungen des UFS und des BFG, die § 108 BAO im Finanzstrafverfahren anwenden, betreffen
+  Rechtsmittelfristen und Fälligkeit von Geldstrafen). Offen bleibt auch die Dreitagesfrist des § 211 Abs 2 BAO
+  (Gutschrift „zwar verspätet, aber noch innerhalb von drei Tagen nach Ablauf der zur Entrichtung einer Abgabe
+  zustehenden Frist“ bleibt „ohne Rechtsfolgen“), ob sie im Finanzstrafrecht neben der Fünf-Tage-Grenze wirkt.
 
 **Annahmen:** Alle Merkmale (Pflichtverletzung, Verkürzung bewirkt, unmittelbares Ansetzen, Schuldform) sind
 Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat.
