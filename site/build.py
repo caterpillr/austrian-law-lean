@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die Webseite des Projekts.
 
-Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen), `site/fragen.md` (Fragen an
+Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen), `site/spannungen.md`
+(Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
 das Gesetz), `site/faelle.md` (Fälle)
 und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
@@ -11,6 +12,7 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
   Sachverhalt die Fragen mit Antwort und Lean-Code,
+* `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module,
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
@@ -46,12 +48,13 @@ SEITEN = [
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/befunde.md", "befunde.html", "Befunde"),
+    ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("befunde.html", "fragen.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("befunde.html", "spannungen.html", "fragen.html", "plan.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -94,6 +97,56 @@ def readme_abschnitt(titel: str) -> str:
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     m = re.search(rf"^## {re.escape(titel)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     return m.group(1).strip() if m else ""
+
+
+# --- Spannungen aus den Dateiköpfen ------------------------------------------------------------
+
+# Arten (Feld „**Art:**“ eines Eintrags) in der Reihenfolge der Seite.
+SPANNUNG_ARTEN = {
+    "Ergänzung": "Die Rechtsprechung ergänzt den Wortlaut",
+    "Einschränkung": "Die Rechtsprechung schränkt den Wortlaut ein",
+    "Analogie": "Die Rechtsprechung überträgt eine Regel auf einen ungeregelten Fall",
+    "Unionsrecht": "Unionsrecht verdrängt den Wortlaut",
+    "Höchstgericht": "Ein Höchstgericht und der unveränderte Wortlaut",
+    "Materialien": "Materialien und Rechtsprechung oder Wortlaut gehen auseinander",
+    "Gerichte": "Gerichte entscheiden verschieden",
+    "Novelle": "Rechtsprechung zu einer früheren Fassung",
+}
+
+
+def spannungen() -> list[dict]:
+    """Alle Einträge „### Titel“ unter „## Spannungen“ in den `/-! … -/`-Köpfen der Lean-Module."""
+    eintraege = []
+    for datei in sorted((ROOT / "AustrianLawLean").rglob("*.lean")):
+        for block in re.findall(r"/-!(.*?)-/", datei.read_text(encoding="utf-8"), re.S):
+            m = re.search(r"^## Spannungen[ \t]*\n(.*?)(?=^## |\Z)", block, re.S | re.M)
+            if not m:
+                continue
+            for teil in re.split(r"^### ", m.group(1), flags=re.M)[1:]:
+                titel, _, rest = teil.partition("\n")
+                art = re.search(r"\*\*Art:\*\*\s*([^\n.,;—–-]+)", rest)
+                art = art.group(1).strip() if art else ""
+                eintraege.append({"titel": titel.strip(), "text": rest.strip(), "art": art,
+                                  "datei": str(datei.relative_to(ROOT))})
+    return eintraege
+
+
+def spannungen_md() -> str:
+    """Die Einträge nach Art gruppiert, als Markdown für `<!-- SPANNUNGEN -->`."""
+    alle = spannungen()
+    if not alle:
+        return "*Noch keine Einträge.*"
+    teile = []
+    arten = list(SPANNUNG_ARTEN) + sorted({e["art"] for e in alle} - set(SPANNUNG_ARTEN))
+    for art in arten:
+        drin = [e for e in alle if e["art"] == art]
+        if not drin:
+            continue
+        teile.append(f"## {SPANNUNG_ARTEN.get(art, art or 'Weitere')}\n")
+        for e in drin:
+            text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
+            teile.append(f"### {e['titel']}\n\n{text}\n\nModul: [{e['datei']}]({e['datei']})\n")
+    return "\n".join(teile)
 
 
 # --- Lean-Code mit Syntaxhervorhebung und Links ins RIS ----------------------------------------
@@ -404,6 +457,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="befunde.html"><b>Befunde</b>'
               '<span>was beim Formalisieren sichtbar wird: Stichtage, Rundungen, Grenzfälle, nach Themen '
               'geordnet</span></a>',
+              '<a class="entry-card" href="spannungen.html"><b>Spannungen</b>'
+              '<span>wo Wortlaut, Materialien und Rechtsprechung auseinandergehen, und welcher Lesart das '
+              'Modell folgt</span></a>',
               '<a class="entry-card" href="fragen.html"><b>Fragen</b>'
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
@@ -510,6 +566,8 @@ def main() -> None:
         text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
+        if "<!-- SPANNUNGEN -->" in text:
+            text = text.replace("<!-- SPANNUNGEN -->", spannungen_md())
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         body = body.replace("<!-- FRAGEN -->", gruppierte_karten_html(fragen, FALL_GRUPPEN))

@@ -194,6 +194,28 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Quelle selbst nachgelesen (RIS, `ris.py`, PDF) und erst dann zitiert; Sekundärquellen (Kanzleien,
    Kammern, Zeitungen) sind nur Wegweiser. Erlässe binden Gerichte nicht und werden als Erlass
    gekennzeichnet. In der Suchanfrage keine privaten Daten.
+8. **Spannungen festhalten** (seit 5. 12. 2026). Fällt bei Paket, Review oder Issue auf, dass der
+   Wortlaut allein anders ausgeht als die Rechtsprechung (oder Materialien und Rechtsprechung
+   auseinandergehen, Gerichte verschieden entscheiden, Unionsrecht verdrängt), kommt ein Eintrag in den
+   Kopf des Moduls, Abschnitt `## Spannungen`. `site/build.py` sammelt sie auf die Seite „Spannungen“.
+   Nur Belegtes: Wortlaut und Entscheidung (bzw. Materialien) im Original zitiert. Der Eintrag stellt
+   fest und urteilt nicht. Format:
+
+   ```
+   ## Spannungen
+
+   ### <Titel als Aussage, z. B. „Kein Kündigungszwang bei Kenntnis erst nach dem Versicherungsfall“>
+   **Art:** Ergänzung | Einschränkung | Analogie | Unionsrecht | Höchstgericht | Materialien | Gerichte | Novelle
+
+   **Wortlaut:** § … „…“ (RIS-Nummer)
+
+   **Rechtsprechung:** OGH/VwGH/VfGH/EuGH Geschäftszahl, Datum: „…“ (oder **Materialien:** …)
+
+   **Modell:** welcher Lesart das Modell folgt; Satz in Lean, der den Unterschied an einem Beispiel zeigt
+   (etwa `wortlaut x ≠ rechtsprechung x`), wo möglich.
+   ```
+
+   Die Felder durch Leerzeilen trennen, damit Markdown sie nicht zu einem Absatz zusammenzieht.
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
