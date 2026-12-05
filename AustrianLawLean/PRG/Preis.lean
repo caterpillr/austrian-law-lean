@@ -32,6 +32,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abfrage `ris.py judikatur "PRG §8" --gericht Justiz`: keine Treffer.
 
+Materialien und Richtlinie (kein Rechtssatz; keine Entscheidung gefunden):
+* **Art 10 Abs 1 der Richtlinie (EU) 2015/2302** (EUR-Lex): „Die Mitgliedstaaten stellen sicher, dass nach
+  Abschluss des Pauschalreisevertrags Preise nur dann erhöht werden dürfen, wenn diese Möglichkeit im
+  Vertrag ausdrücklich vorbehalten ist und wenn im Vertrag angegeben ist, dass der Reisende Anspruch auf
+  Preissenkung gemäß Absatz 4 hat. In diesem Fall ist im Pauschalreisevertrag anzugeben, wie
+  Preisänderungen zu berechnen sind.“ Die Berechnungsangabe steht hier in einem eigenen Satz („In diesem
+  Fall“), die Rechtsfolge ihres Fehlens ist nicht gesagt.
+* **ErläutRV 1513 BlgNR XXV. GP, zu § 8 Z 2** (Pauschalreisegesetz): „Weitere Voraussetzung ist, dass im
+  Vertrag ausdrücklich die Möglichkeit einer solchen Preiserhöhung vorbehalten ist und der Vertrag
+  explizit vorsieht, dass der Reisende ein korrespondierendes Recht auf eine Preissenkung hat […].“ Die
+  Angabe der Berechnungsweise (Abs 1 Satz 2) nennen die Erläuterungen an dieser Stelle nicht als weitere
+  Voraussetzung; sie sagen aber auch nicht, dass ihr Fehlen die Preiserhöhung unberührt lässt.
+  Ergebnis: Die Frage der Annahme (4) ist durch diese Quellen nicht entschieden (Issue 26).
+
 ## Befunde
 
 * **Die 20-Tage-Grenze** (`zu_spaet_unzulaessig`): Eine Preiserhöhung, die dem Reisenden weniger als
@@ -49,7 +63,8 @@ Preiserhöhung sich „unmittelbar“ aus der Änderung ergibt, sagt der Aufrufe
 (`tageVorBeginn ≥ 20`). (4) **Offen:** `voraussetzungen` macht auch die Angabe der Berechnungsweise
 im Vertrag (`berechnungImVertrag`, § 8 Abs 1 Satz 2) zur Bedingung der Zulässigkeit; Satz 1 nennt als
 Bedingungen nur den Vorbehalt und den Hinweis auf die Preissenkung. Die Lesart ist vertretbar, aber
-nicht entschieden.
+nicht entschieden: Art 10 Abs 1 der Richtlinie und die ErläutRV (siehe „Rechtsprechung“) sprechen von der
+Berechnungsangabe getrennt von den beiden Voraussetzungen, nennen aber keine Rechtsfolge.
 
 ## Nicht modelliert
 

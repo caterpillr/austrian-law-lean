@@ -35,7 +35,10 @@ open UWG.Geschaeftspraktik UWG.Ansprueche in
     ich deshalb bestellt habe? **Antwort:** Ja, die Beschreibung als „gratis“ trotz weitergehender
     Kosten steht in der schwarzen Liste (Z 20 des Anhangs) und gilt jedenfalls als irreführend (§ 2
     Abs 2 UWG); wer deshalb eine Entscheidung trifft, die er sonst nicht getroffen hätte, hat nach § 16
-    Abs 1 UWG Anspruch auf Ersatz des positiven Schadens. -/
+    Abs 1 UWG Anspruch auf Ersatz des positiven Schadens. Das entspricht der Entscheidung 4 Ob 102/21k
+    (Mobiltelefon um 0 Euro; nach 4 Ob 76/24s Rn 21 wegen Z 20 beanstandet); ob schon ein bloßes
+    Kopplungsangebot („Gratis-Kaffee“ nur zum Menü) unter Z 20 fällt, hängt nach 4 Ob 76/24s Rn 27 vom
+    Gesamteindruck der Ankündigung ab und ist hier nicht entschieden. -/
 theorem frage_gratis :
     einordnung { anhangZiffer := some ⟨20, 0⟩ } = .schwarzeListeIrrefuehrend ∧
     verbraucherersatz { anhangZiffer := some ⟨20, 0⟩ } true = true := by

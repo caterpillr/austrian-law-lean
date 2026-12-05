@@ -93,6 +93,23 @@ Abfrage `ris.py judikatur "AußStrG §153" --gericht Justiz` am 4. Dezember 2026
   Abfrage keinen Rechtssatz; das Modell liest den Wortlaut so, dass „und sind keine Eintragungen in die
   öffentlichen Bücher erforderlich“ nur zur Rechtsnachfolge von Gesetzes wegen gehört (**Lesart des
   Wortlauts**, nicht von der Rechtsprechung bestätigt).
+* **Fassungen und Materialien** (Issue 32; Abfrage der Fassungen im RIS, Materialien auf parlament.gv.at).
+  Bis 31. Dezember 2016 lautete Abs 1 (BGBl. I Nr. 111/2003, ab 1. Jänner 2005 unverändert): „Sind
+  Aktiven der Verlassenschaft nicht vorhanden oder übersteigen sie nicht den Wert von 4 000 Euro und sind
+  keine Eintragungen in die öffentlichen Bücher erforderlich, so unterbleibt die Abhandlung […]“. Dort
+  gehörte die Eintragungsvoraussetzung also zur Wertgrenze. ErläutRV 224 BlgNR XXII. GP zu § 153 sagen
+  dazu: „Aus dem geltenden Recht übernommen ist die weitere Einschränkung, dass keine bücherlichen
+  Eintragungen auf Grund des Todesfalls zum Rechtserwerb erforderlich sein dürfen, insbesondere also keine
+  Liegenschaften Verlassenschaftsbestandteil sind.“ Der Wortlaut „oder tritt die Rechtsnachfolge nach dem
+  maßgebenden Recht von Gesetzes wegen ein und sind keine Eintragungen […] erforderlich“ stammt aus dem
+  Erbrechts-Änderungsgesetz 2015 (ErläutRV 688 BlgNR XXV. GP, 5 000 Euro und die Alternative „von Gesetzes
+  wegen“ ab 1. Jänner 2017); die Erläuterungen dazu nennen als Zweck: „Wenn ein solches Recht anzuwenden
+  ist, soll ein (weiteres) Tätigwerden des Verlassenschaftsgerichts von einem Fortsetzungsantrag abhängen.
+  Außerdem soll in Abs. 1 der Betrag valorisiert werden“. Dass die Eintragungsvoraussetzung künftig nur
+  noch für die dritte Alternative gelten soll, steht dort nicht. Der Gesetzgeber hat also weder die Lesart
+  des Modells noch ihr Gegenteil ausdrücklich entschieden; die frühere Fassung und die Erläuterungen von
+  2003 sprechen eher dafür, dass die Eintragungsvoraussetzung auch für Aktiven bis 5 000 Euro gilt
+  (**Vermutung**, nicht belegt). Das Modell behält die Lesart des Wortlauts und ist insoweit großzügiger.
 
 ## Befunde
 
@@ -117,7 +134,8 @@ Abfrage `ris.py judikatur "AußStrG §153" --gericht Justiz` am 4. Dezember 2026
 **Annahmen:** Beträge in Cent (5 000 Euro = 500 000 Cent). Wochen und Jahr sind 7 und 365 Tage. „Sechs
 Monate“ (§ 158) sind ganze Monate; die Frist ist erst bei mehr als sechs Monaten versäumt. Die
 Reihenfolge der Ausgänge in `ausgang` (Unterbleiben vor Überlassung vor Einantwortung) ist eine
-Modellentscheidung, das Gesetz ordnet die Fälle nicht.
+Modellentscheidung, das Gesetz ordnet die Fälle nicht. Die Klammerung in § 153 Abs 1 („oder … und“) ist
+offen (siehe „Rechtsprechung“, Issue 32).
 
 ## Nicht modelliert
 
@@ -188,7 +206,8 @@ def wertgrenze : Nat := 500000
 /-- § 153 Abs 1 AußStrG: Die Abhandlung unterbleibt, wenn kein Antrag auf Fortsetzung gestellt wird
     und die Aktiven die Grenze nicht übersteigen (einschließlich „nicht vorhanden“) oder die
     Rechtsnachfolge von Gesetzes wegen eintritt und keine Eintragung in die öffentlichen Bücher
-    nötig ist (Lesart: „und“ nur zur dritten Alternative). -/
+    nötig ist (Lesart: „und“ nur zur dritten Alternative; bis 2016 galt die Eintragungsvoraussetzung für
+    die Wertgrenze, siehe „Rechtsprechung“: **offen**). -/
 def abhandlungUnterbleibt (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig fortsetzungsantrag : Bool) :
     Bool :=
   !fortsetzungsantrag && (decide (aktivenCent ≤ wertgrenze) || (vonGesetzesWegen && !eintragungNoetig))

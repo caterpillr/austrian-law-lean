@@ -80,7 +80,8 @@ Wortlaut der Bestimmungen. Einzig einschlägig:
   Untauglichkeitsgründe der §§ 191 bis 195 ABGB sind im Sachwalterschaftsverfahren analog anzuwenden“.
   Das betrifft die Auswahl eines Sachwalters, nicht die Annahme an Kindesstatt; das Modul setzt es nicht
   um und führt es nur als Quelle an.
-Keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den Wortlaut
+Zur gemeinsamen Annahme durch eingetragene Partner und Lebensgefährten siehe „Nicht modelliert“ (VfGH
+G119-120/2014 und G247/2021). Sonst keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den Wortlaut
 um.
 
 ## Altersberechnung (Konvention)
@@ -120,9 +121,19 @@ bewilligen“ heißt hier nur: kein Hindernis im Modell).
 * Die Rechtsfolgen der Anhörung (§ 196): Das Modell sagt nur, wer ein Recht auf Anhörung hat, nicht,
   was eine unterbliebene Anhörung bewirkt.
 * Eingetragene Partner als Annehmende: § 191 Abs 2 spricht nur von Ehegatten, § 200 Abs 1 Z 3 nur von
-  „miteinander verheiratet“; das frühere Verbot im EPG (§ 8 Abs 4) ist aufgehoben (VfGH, BGBl. I Nr.
-  25/2015, laut Anmerkung im RIS). Ob eingetragene Partner gemeinsam annehmen können, ist offen; im Modell
-  gilt `zweiterVerheiratetMitErstem` nur für Ehegatten.
+  „miteinander verheiratet“. Der VfGH hat im Erkenntnis G119-120/2014 vom 11. Dezember 2014
+  (VfSlg. 19.942/2014) den ersten Satz des § 191 Abs 2 ABGB idF BGBl. I Nr. 15/2013 und § 8 Abs 4 EPG
+  (Verbot der gemeinsamen Annahme durch eingetragene Partner) mit Ablauf des 31. Dezember 2015 aufgehoben
+  und dabei zu § 200 Abs 1 Z 3 ausgeführt, diese Bestimmung „verlöre […] bei einer allfälligen Aufhebung
+  […] in Bezug auf eingetragene Partner von vorneherein ihren Anwendungsbereich“ (Prüfung der Antragslegitimation,
+  Punkt 3.3; eine Bemerkung zur Zulässigkeit, nicht der Spruch, und der Wortlaut von Z 3 ist unverändert).
+  Eingetragene Partner können also gemeinsam annehmen, ein Widerruf nach Z 3 trifft sie nach dieser
+  Bemerkung nicht; im Modell heißt
+  `zweiterVerheiratetMitErstem = true` deshalb: Ehegatten **oder eingetragene Partner**. Lebensgefährten:
+  Nach VfGH G247/2021 vom 6. Dezember 2021 steht § 191 Abs 2 in der Fassung BGBl. I Nr. 59/2017 einer
+  Annahme durch Lebensgefährten nicht entgegen; das Modell behandelt sie mit `false` weiterhin als
+  Hindernis (`mehrereNichtVerheiratet`) und weicht damit von dieser Entscheidung ab (nicht modelliert,
+  siehe Issue #92).
 * Die Liste `zustimmungen` füllt der Aufrufer mit den im Einzelfall zustimmungsberechtigten Personen; das
   Modell leitet nicht ab, wer nach § 195 Abs 1 zustimmen müsste. Eine leere Liste heißt: keine
   Zustimmung erforderlich, nicht: Zustimmung liegt vor.
@@ -195,8 +206,9 @@ structure Antrag where
   erster : Annehmender
   /-- Ein zweiter Annehmender (gemeinsame Annahme). -/
   zweiter : Option Annehmender := none
-  /-- Sind beide miteinander verheiratet? (Nur für `zweiter = some _`; sonst widerruft § 200 Abs 1
-      Z 3, daher hier schon als Hindernis.) -/
+  /-- Sind beide miteinander verheiratet oder eingetragene Partner (VfGH G119-120/2014: § 200 Abs 1 Z 3
+      trifft eingetragene Partner nicht)? (Nur für `zweiter = some _`; sonst widerruft § 200 Abs 1
+      Z 3, daher hier schon als Hindernis.) Lebensgefährten: siehe „Nicht modelliert“. -/
   zweiterVerheiratetMitErstem : Bool := true
   /-- Familienstand des ersten Annehmenden, wenn er allein annimmt (§ 191 Abs 2). -/
   ehe : Ehe := .ledig

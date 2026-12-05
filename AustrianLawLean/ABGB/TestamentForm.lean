@@ -74,6 +74,19 @@ Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4
   werden kann.“ Im Modell: `unterschriftAmSchluss` (Rechtsprechungssatz über den Wortlaut hinaus).
 * **OGH RS0133647** (`ECLI:AT:OGH0002:2021:RS0133647`): „Ob die Identität der Zeugen aus der Urkunde
   hervorgeht, unterliegt der Beurteilung im Einzelfall.“ Im Modell: Parameter `identitaetAusUrkunde`.
+* **OGH RS0012507** (`ECLI:AT:OGH0002:1982:RS0012507`, zu § 588 ABGB idF ErbRÄG 2015 und § 594 ABGB aF;
+  5 Ob 620/82 vom 13.7.1982, zuletzt 2 Ob 78/21s vom 2021): „Die Ungültigkeit der letztwilligen Verfügung
+  erfasst jeweils nur die Zuwendung, auf die sich die Unfähigkeit des Zeugen bezieht. Die Zuwendung ist
+  gültig, wenn noch andere Zeugen in ausreichender Zahl beigezogen wurden.“ Ebenso **2 Ob 84/20x vom
+  18.12.2020** (Rn 15): „Nach der daher weiter anwendbaren Rechtsprechung erfasst die Ungültigkeit der
+  letztwilligen Verfügung jeweils nur die Zuwendung, auf die sich die Unfähigkeit der Zeugen bezieht
+  (RS0012507 [T1]). Enthält die letztwillige Anordnung weitere Verfügungen, auf die sich die von Gesetzes
+  wegen angenommene und daher unwiderlegbare Befangenheit der Testamentszeugen nicht erstreckt, sind diese
+  Verfügungen formgültig (1 Ob 600/89 mwN).“ Das betrifft die **relative** Zeugnisunfähigkeit nach § 588
+  (Bedachte und ihre Angehörigen). Danach macht ein zusätzlicher, nach § 588 zeugnisunfähiger Zeuge das
+  Testament nicht insgesamt ungültig, wenn drei fähige Zeugen mitgewirkt haben; das Modell ist hier
+  **strenger** (siehe „Annahmen“). Für die absolute Unfähigkeit nach § 587 (zum Beispiel ein
+  unmündiger Zeuge) wurde kein Rechtssatz zu überzähligen Zeugen gefunden.
 
 ## Befunde
 
@@ -96,7 +109,11 @@ Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4
 **Annahmen:** Die Reihenfolge der Mängel im Ergebnis ist eine Modellentscheidung; das Gesetz
 ordnet die Prüfpunkte nicht. „Drei Zeugen“ heißt im Modell: mindestens drei Zeugen, und jeder mitwirkende Zeuge muss fähig sein
 (`pruefe_gueltig_iff_fremdhaendig`); ein vierter, zeugnisunfähiger Zeuge macht das Testament im Modell
-also ungültig (strenge Modellannahme, nicht Wortlaut; offen). „Drei Monate
+also ungültig. Das ist bei einem nach § 588 relativ unfähigen Zeugen mit RS0012507 und 2 Ob 84/20x
+nicht vereinbar (dort bleibt die Zuwendung gültig, wenn „noch andere Zeugen in ausreichender Zahl
+beigezogen wurden“, und nur die Zuwendung an den Bedachten ist ungültig); für den absolut unfähigen
+vierten Zeugen (§ 587) ist die strenge Modellannahme weder belegt noch widerlegt (Issue 31). Das Modell
+kennt keine Ungültigkeit einer einzelnen Zuwendung, `formgueltig` gilt immer für das ganze Testament. „Drei Monate
 nach Wegfall der Gefahr“ sind ganze Monate; mit dem dritten Monat ist das Nottestament verfallen.
 
 ## Nicht modelliert
@@ -106,6 +123,9 @@ nach Wegfall der Gefahr“ sind ganze Monate; mit dem dritten Monat ist das Nott
 * Der Verfügende gilt immer als einsichtsfähig, sobald `wirksam` aufgerufen wird; Testierfähigkeit im
   Einzelnen steht in `Testierfaehigkeit`.
 * Mündliche Verfügung vor dem Notar außerhalb von § 583 (§ 569 Satz 2: `Testierfaehigkeit`).
+* Die Ungültigkeit nur einzelner Zuwendungen bei relativer Zeugnisunfähigkeit (§ 588; RS0012507,
+  2 Ob 84/20x) und damit ein überzähliger zeugnisunfähiger Zeuge neben drei fähigen; das Modell gibt
+  `.zeugeUnfaehig` für das ganze Testament.
 * Mehr als drei Zeugen, Mitwirkung blinder, tauber oder stummer Personen (§ 587 allgemein:
   Parameter `beeintraechtigt`), verweisende Verfügungen (§ 585), gemeinschaftliche Testamente
   (§ 586), Ausnahmen für Erbverträge.

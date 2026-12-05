@@ -66,9 +66,15 @@ Zitate:
   Vermögensverhältnissen des Unterhaltsschuldners unter Berücksichtigung seiner Sorgepflichten und unter
   Beachtung der Zwecke des Strafvollzugs (§ 20 Abs. 1 StVG) aus Gründen der Billigkeit geboten scheint
   und seine wirtschaftliche Fähigkeit zur Schadensgutmachung nicht beeinträchtigt.“
-* **Höchstbetrag, ASVG § 293 Abs 1 lit c** (mit Anmerkung 3): „c) für Pensionsberechtigte auf
-  Waisenpension: aa) bis zur Vollendung des 24. Lebensjahres 408,36 € (Anm. 3)“; „Anm. 3: für 2024:
-  447,97 € für 2025: 468,58 € für 2026: 481,23 €“. Nach § 293 Abs 2 ASVG treten ab 1. Jänner jeden
+* **Höchstbetrag, ASVG § 293 Abs 1 lit c** (mit Anmerkung 5): „c) für Pensionsberechtigte auf
+  Waisenpension: aa) bis zur Vollendung des 24. Lebensjahres 408,36 € (Anm. 3) , falls beide Elternteile
+  verstorben sind 613,16 € (Anm. 4) , bb) nach Vollendung des 24. Lebensjahres 725,67 € (Anm. 5) , falls
+  beide Elternteile verstorben sind 1 110,26 € (Anm. 2)“; „Anm. 5: für 2024: 796,06 € für 2025: 832,68 €
+  für 2026: 855,16 €“. „Buchstabe c bb erster Fall“ in § 6 Abs 1 UVG ist damit der Richtsatz für Halbwaisen
+  nach Vollendung des 24. Lebensjahres („erster Fall“ vor „falls beide Elternteile verstorben sind“); der
+  BMJ-Erlass vom 25. November 2025 (Erlass, bindet die Gerichte nicht) nennt als monatlichen Höchstbetrag
+  nach § 6 Abs 1 UVG ab 1. Jänner 2026 „EUR 855,16“ und als feste Beträge nach § 6 Abs 2 Z 1 bis 3 UVG
+  „EUR 300,“, „EUR 428,“ und „EUR 556.“. Nach § 293 Abs 2 ASVG treten ab 1. Jänner jeden
   Jahres die mit dem Anpassungsfaktor vervielfachten Beträge an die Stelle der Richtsätze; die
   Anmerkung nennt diese Beträge (Kundmachungen BGBl. II Nr. 407/2023, 417/2024, 263/2025).
 
@@ -96,15 +102,15 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
 
 * **Staffel nach Alter (`staffel_monoton_im_alter`, `beispiel_staffel`):** Die Vorschüsse nach § 4 Z 2
   bis 4 sinken mit dem Alter nie (sie steigen stufenweise): 35 Prozent, 50 Prozent und 65 Prozent des
-  Höchstbetrags, jeweils auf volle Euro aufgerundet. Beim Höchstbetrag 2026 von 481,23 Euro sind das 169, 241 und 313 Euro
-  (BGBl. II Nr. 263/2025, Anmerkung 3 zu § 293 ASVG). Auch der Höchstbetrag des Jahres 2025 (468,58
-  Euro) und 2024 (447,97 Euro) stehen in dieser Anmerkung.
+  Höchstbetrags, jeweils auf volle Euro aufgerundet. Beim Höchstbetrag 2026 von 855,16 Euro sind das 300, 428 und 556 Euro
+  (BGBl. II Nr. 263/2025, Anmerkung 5 zu § 293 ASVG; übereinstimmend der BMJ-Erlass vom 25. November 2025).
+  Auch der Höchstbetrag des Jahres 2025 (832,68 Euro) und 2024 (796,06 Euro) stehen in dieser Anmerkung.
 * **Nie über dem Höchstbetrag (`vorschuss_le_hoechstbetrag`):** Bei einem Höchstbetrag von mindestens
   3 Euro (jeder echte Betrag) übersteigt kein Vorschuss, gleich nach welchem Grund, den Höchstbetrag;
   der Titelvorschuss ist außerdem nie höher als der Titel und nie höher als der gesetzliche Unterhalt
   (`titelvorschuss_hoechstens_titel`, `titelvorschuss_hoechstens_gesetzlich`).
-* **Titel über dem Höchstbetrag (`titel_ueber_hoechstbetrag`):** Ein Titel von 520 Euro ergibt 2026 nur
-  481,23 Euro Vorschuss; die Differenz bleibt Unterhaltsforderung gegen den Schuldner.
+* **Titel über dem Höchstbetrag (`titel_ueber_hoechstbetrag`):** Ein Titel von 900 Euro ergibt 2026 nur
+  855,16 Euro Vorschuss; die Differenz bleibt Unterhaltsforderung gegen den Schuldner.
 * **Eigene Einkünfte (`eigene_einkuenfte_senken_sondervorschuss`):** Bei den Gründen § 4 Z 2 bis 4
   steigt der Vorschuss mit steigenden eigenen Einkünften des Kindes nie; bei
   Selbsterhaltungsfähigkeit ist er null (§ 7 Abs 1 Z 2, Anschluss an `ABGB.Unterhalt`).
@@ -113,12 +119,11 @@ Abgefragt: `ris.py judikatur "UVG §7"` (Justiz, mit Text), dazu die bei §§ 3 
   Hereingebrachte Beträge gehen zuerst an den laufenden Unterhalt ohne Vorschuss, dann an den Bund, dann
   an Rückstände (`verteile27_vorrang_bund_vor_rueckstand`).
 
-**Annahmen:** (1) Der Höchstbetrag ist Parameter; 2026 gilt der in Anmerkung 3 zu § 293 ASVG genannte Betrag
-(481,23 Euro, Richtsatz für Waisenpensionsberechtigte bis zur Vollendung des 24. Lebensjahres, mit
-Anpassungsfaktor; nicht der höhere Betrag für den Fall, dass beide Elternteile verstorben sind). § 6
-Abs 1 UVG verweist noch auf „Buchstabe c bb erster Fall“; in der heutigen Gliederung des § 293 Abs 1 lit c ASVG
-ist das der erste Fall unter aa. Die Zuordnung ist eine **Auslegung** des alten Verweises und ein Punkt für
-Fachleute. (2) „Alter“ ist die Zahl der Kalendermonate seit dem Geburtsmonat
+**Annahmen:** (1) Der Höchstbetrag ist Parameter; 2026 gilt der in Anmerkung 5 zu § 293 ASVG genannte Betrag
+(855,16 Euro, Richtsatz „bb) nach Vollendung des 24. Lebensjahres“, mit Anpassungsfaktor; nicht der höhere
+Betrag für den Fall, dass beide Elternteile verstorben sind). Das entspricht dem Verweis „Buchstabe c bb
+erster Fall“ in § 6 Abs 1 UVG und dem BMJ-Erlass vom 25. November 2025 (Issue 33; früher war hier irrig
+der Betrag nach lit c aa mit 481,23 Euro eingesetzt). (2) „Alter“ ist die Zahl der Kalendermonate seit dem Geburtsmonat
 (Geburtsmonat = 0); im Monat der Vollendung des sechsten Lebensjahrs (Monat 72) gilt die zweite Stufe,
 weil der Monat davor der letzte der ersten Stufe ist. (3) Das Alter 18 beendet den Anspruch
 (§ 2 Abs 1 und § 20 Abs 1 Z 4 lit a mit Abs 2: Ablauf des Monats der Volljährigkeit); das ist eine
@@ -148,16 +153,16 @@ namespace AustrianLawLean.UVG.Hoehe
 
 open AustrianLawLean.UVG.Voraussetzungen
 
-/-- Höchstbetrag 2026 in Cent: Richtsatz für Halbwaisen (bis 24) mit Anpassungsfaktor, Anmerkung 3 zu
-    § 293 ASVG, BGBl. II Nr. 263/2025: 481,23 Euro (§ 6 Abs 1 UVG). Wird jedes Jahr angepasst
+/-- Höchstbetrag 2026 in Cent: Richtsatz für Halbwaisen nach Vollendung des 24. Lebensjahres mit Anpassungsfaktor, Anmerkung 5 zu
+    § 293 ASVG, BGBl. II Nr. 263/2025: 855,16 Euro (§ 6 Abs 1 UVG). Wird jedes Jahr angepasst
     (Parameter). -/
-def hoechstbetrag2026 : Nat := 48123
+def hoechstbetrag2026 : Nat := 85516
 
-/-- Höchstbetrag 2025 (BGBl. II Nr. 417/2024): 468,58 Euro. -/
-def hoechstbetrag2025 : Nat := 46858
+/-- Höchstbetrag 2025 (BGBl. II Nr. 417/2024): 832,68 Euro. -/
+def hoechstbetrag2025 : Nat := 83268
 
-/-- Höchstbetrag 2024 (BGBl. II Nr. 407/2023): 447,97 Euro. -/
-def hoechstbetrag2024 : Nat := 44797
+/-- Höchstbetrag 2024 (BGBl. II Nr. 407/2023): 796,06 Euro. -/
+def hoechstbetrag2024 : Nat := 79606
 
 /-- Stufe nach § 6 Abs 2 UVG in Prozent des Höchstbetrags. `m` ist das Alter in Kalendermonaten seit
     dem Geburtsmonat: bis Monat 71 (Ende des Monats vor Vollendung des 6. Lebensjahrs) 35, bis Monat 167
@@ -377,37 +382,37 @@ theorem verteile27_summe_le (h lauf vor rueck : Nat) :
   simp only []
   omega
 
-/-- Die Stufen 2026 (Beispiel, Nicht-Leerheit der Sätze zur Staffel): 169, 241 und 313 Euro; im Monat
+/-- Die Stufen 2026 (Beispiel, Nicht-Leerheit der Sätze zur Staffel): 300, 428 und 556 Euro; im Monat
     71 noch die erste, im Monat 72 (Vollendung des 6. Lebensjahrs) die zweite Stufe, im Monat 168
     (14. Lebensjahr) die dritte. Auch der Höchstbetrag selbst steht in einem Beispiel unten. -/
 theorem beispiel_staffel :
-    staffelbetrag hoechstbetrag2026 0 = 16900 ∧ staffelbetrag hoechstbetrag2026 71 = 16900 ∧
-    staffelbetrag hoechstbetrag2026 72 = 24100 ∧ staffelbetrag hoechstbetrag2026 167 = 24100 ∧
-    staffelbetrag hoechstbetrag2026 168 = 31300 ∧ staffelbetrag hoechstbetrag2026 215 = 31300 ∧
-    staffelbetrag hoechstbetrag2025 100 = 23500 := by
+    staffelbetrag hoechstbetrag2026 0 = 30000 ∧ staffelbetrag hoechstbetrag2026 71 = 30000 ∧
+    staffelbetrag hoechstbetrag2026 72 = 42800 ∧ staffelbetrag hoechstbetrag2026 167 = 42800 ∧
+    staffelbetrag hoechstbetrag2026 168 = 55600 ∧ staffelbetrag hoechstbetrag2026 215 = 55600 ∧
+    staffelbetrag hoechstbetrag2025 100 = 41700 := by
   decide
 
-/-- Titel über dem Höchstbetrag: 520 Euro Titel, 2026 nur 481,23 Euro Vorschuss; bei 400 Euro Titel der
+/-- Titel über dem Höchstbetrag: 900 Euro Titel, 2026 nur 855,16 Euro Vorschuss; bei 400 Euro Titel der
     volle Titel; ist der Titel zu hoch (gesetzlich nur 300 Euro), nur 300 Euro. -/
 theorem titel_ueber_hoechstbetrag :
-    titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 52000,
-                     titelbetrag := 52000, gesetzlich := 52000 } = 48123 ∧
+    titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 90000,
+                     titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
     titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 40000,
                      titelbetrag := 40000, gesetzlich := 40000 } = 40000 ∧
     titelvorschuss { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 40000,
                      titelbetrag := 40000, gesetzlich := 30000 } = 30000 := by
   decide
 
-/-- Beispiele für die übrigen Gründe: Haft (35 Prozent, 169 Euro), Abstammung mit begehrtem Betrag unter
+/-- Beispiele für die übrigen Gründe: Haft (35 Prozent, 300 Euro), Abstammung mit begehrtem Betrag unter
     der Staffel (150 Euro), eigene Einkünfte von 100 Euro (voll angerechnet), selbsterhaltungsfähig. -/
 theorem beispiel_sondervorschuss :
     let b : Bemessung := { hoechst := hoechstbetrag2026, alterMonate := 63, beantragt := 0,
                            titelbetrag := 0, gesetzlich := 0 }
-    vorschuss .haft b = 16900 ∧
-    vorschuss .festsetzung { b with alterMonate := 100 } = 24100 ∧
+    vorschuss .haft b = 30000 ∧
+    vorschuss .festsetzung { b with alterMonate := 100 } = 42800 ∧
     vorschuss .abstammung { b with begehrt := some 15000 } = 15000 ∧
-    vorschuss .abstammung b = 16900 ∧
-    vorschuss .haft { b with eigene := 10000 } = 6900 ∧
+    vorschuss .abstammung b = 30000 ∧
+    vorschuss .haft { b with eigene := 10000 } = 20000 ∧
     vorschuss .haft { b with selbsterhaltungsfaehig := true } = 0 := by
   decide
 

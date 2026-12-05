@@ -16,7 +16,7 @@ open UVG.Voraussetzungen UVG.Hoehe in
 /-- **Frage:** Der Vater meiner vierjährigen Tochter (österreichische Staatsbürgerin, wir leben getrennt von
     ihm) ist zu 400 Euro Unterhalt im Monat verpflichtet, zahlt aber nichts. Ich habe Exekution auf sein Gehalt
     beantragt. Bekomme ich 2026 vom Staat Unterhaltsvorschuss, und in welcher Höhe?
-    **Antwort:** Ja, im Modell die vollen 400 Euro, weil der Titel unter dem Höchstbetrag 2026 von 481,23 Euro
+    **Antwort:** Ja, im Modell die vollen 400 Euro, weil der Titel unter dem Höchstbetrag 2026 von 855,16 Euro
     liegt. -/
 theorem frage_vorschuss_titel :
     pruefe { minderjaehrig := true, aufenthaltInland := true, staat := .oesterreichisch }
@@ -27,14 +27,14 @@ theorem frage_vorschuss_titel :
   decide
 
 open UVG.Voraussetzungen UVG.Hoehe in
-/-- **Frage:** Unser Gericht hat dem Vater meines Sohnes 520 Euro Unterhalt im Monat auferlegt. Gibt es
-    dann auch 520 Euro Unterhaltsvorschuss?
-    **Antwort:** Nein, im Modell höchstens den Höchstbetrag von 481,23 Euro (2026); die restlichen 38,77
+/-- **Frage:** Unser Gericht hat dem Vater meines Sohnes 900 Euro Unterhalt im Monat auferlegt. Gibt es
+    dann auch 900 Euro Unterhaltsvorschuss?
+    **Antwort:** Nein, im Modell höchstens den Höchstbetrag von 855,16 Euro (2026); die restlichen 44,84
     Euro bleiben eine Forderung gegen den Vater. -/
 theorem frage_vorschuss_hoechstbetrag :
-    vorschuss .titel { hoechst := hoechstbetrag2026, alterMonate := 100, beantragt := 52000,
-                       titelbetrag := 52000, gesetzlich := 52000 } = 48123 ∧
-    48123 < 52000 := by
+    vorschuss .titel { hoechst := hoechstbetrag2026, alterMonate := 100, beantragt := 90000,
+                       titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
+    85516 < 90000 := by
   decide
 
 open UVG.Voraussetzungen UVG.Hoehe in
@@ -42,12 +42,12 @@ open UVG.Voraussetzungen UVG.Hoehe in
     zahlen; einen Unterhaltstitel gibt es nicht. Welchen Vorschuss bekommt sie 2026, wenn sie keine eigenen
     Einkünfte hat?
     **Antwort:** Ja, einen Haftvorschuss (§ 4 Z 3 UVG), im Modell die Hälfte des Höchstbetrags, aufgerundet auf
-    volle Euro: 241 Euro. -/
+    volle Euro: 428 Euro. -/
 theorem frage_haftvorschuss :
     pruefe { minderjaehrig := true, aufenthaltInland := true, staat := .oesterreichisch }
       { haftMonate := 8, haftHindertZahlung := true } = .gewaehrbar [.haft] ∧
     vorschuss .haft { hoechst := hoechstbetrag2026, alterMonate := 7 * 12 + 3, beantragt := 0,
-                      titelbetrag := 0, gesetzlich := 0 } = 24100 := by
+                      titelbetrag := 0, gesetzlich := 0 } = 42800 := by
   decide
 
 open UVG.Voraussetzungen in

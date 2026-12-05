@@ -42,7 +42,8 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
   § 7 Abs 1 UWG Unterlassung, Widerruf und Schadenersatz zu. Nach OGH RS0078856 ist das beim
   Schadenersatz „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine
   Haftung bei gutem Glauben“: Das Modell nimmt an, dass Leo keinen Entlastungsbeweis führt (offen,
-  wie weit dieser reicht). Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, bräuchte es
+  wie weit dieser reicht; sein guter Glaube nach dem Gerücht allein entlastet ihn nach OGH RS0079736
+  nicht). Wäre es eine vertrauliche Mitteilung mit berechtigtem Interesse, bräuchte es
   die erwiesene Unwahrheit (`leo_hygiene`).
 * **Vergabe:** Der geschätzte Wert zählt die Option mit (§ 13 Abs 1 BVergG): 135 000 Euro, unter der
   Grenze von 140 000 Euro; das Frühstücksgebäck darf direkt vergeben werden, ab mehr als 50 000 Euro mit
@@ -54,8 +55,10 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
   genannt (Schwelle 140 000 Euro), erreichten die 150 000 Euro die Schwelle, der Oberschwellenbereich
   gälte für alle Lose (die Kleinlosregel greift bei 75 000 Euro nur bis 20 % des Gesamtwerts), und
   Direktvergabe wäre nicht möglich (§ 15 Abs 4). Der Bauauftrag (180 000 Euro) darf direkt vergeben
-  werden, weil die Baugrenze bei 200 000 Euro liegt (`linz_vergabe`). Ob § 13 Abs 5 Satz 2 darüber
-  hinaus eine Prüfung verlangt, ist offen (nicht modelliert).
+  werden, weil die Baugrenze bei 200 000 Euro liegt (`linz_vergabe`). Nach den ErläutRV 69 BlgNR
+  XXVI. GP zu § 13 gilt das Splittingverbot des Abs 5 Satz 2 „für jede Form von Aufteilung, die nicht
+  durch objektive Gründe gerechtfertigt werden kann“; ob Linz für die Teilung in zwei Lose einen solchen
+  Grund hat, ist nicht modelliert, das Ergebnis gilt nur bei sachlich gerechtfertigter Teilung.
 * **Zuschlag:** Wählt die Stadt ein Verfahren mit Mitteilung der Zuschlagsentscheidung (etwa weil
   keine Direktvergabe möglich ist), darf sie auf dem Postweg erst nach 15 Tagen, elektronisch nach
   10 Tagen zuschlagen, sonst ist der Zuschlag absolut nichtig (§ 144 Abs 1); bei einem Abruf aus einer
@@ -77,9 +80,17 @@ UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`), § 2 (`NOR40279748`), Anhang (`
   Aussage „geeignet“ war, Evas Betrieb zu schädigen, und ob der Gratis-Kaffee Verbraucher zu einer
   Entscheidung veranlasste: Parameter, hier bejaht. Der Ort der Klage, das Verfahren, die
   Höhe des Schadenersatzes über das Entgelt hinaus, einstweilige Verfügung.
-* **Gratis-Kaffee (offen):** Ob ein an einen Kauf gekoppeltes „Gratis“-Angebot (Kaffee nur zum Menü um
-  12 Euro) unter Z 20 des Anhangs fällt oder nach § 2 Abs 1 und 4 zu prüfen wäre, ist eine Wertung; der
-  Fall setzt Z 20 hier als Tatsache (Parameter `anhangZiffer`).
+* **Gratis-Kaffee (teilweise offen):** Ob ein an einen Kauf gekoppeltes „Gratis“-Angebot (Kaffee nur zum
+  Menü um 12 Euro) unter Z 20 des Anhangs fällt oder nach § 2 Abs 1 und 4 zu prüfen wäre, ist eine
+  Wertung; der Fall setzt Z 20 hier als Tatsache (Parameter `anhangZiffer`). Der OGH hat in 4 Ob 76/24s
+  vom 17. Dezember 2024 (Rn 27; Rechtssatz RS0135297 betrifft Rn 28) ausgeführt: „Ergibt sich aus dem Gesamteindruck der
+  Ankündigung, dass zwar für (Teil-)Leistungen kein Entgelt verlangt wird, deren Inanspruchnahme aufgrund
+  der Begleitumstände aber gerade nicht „gratis, umsonst oder kostenfrei“ für den Umworbenen ist, liegt
+  kein Verstoß vor“. Ob ein nur zum Menü abgegebener Kaffee eine „Gratis“-Leistung in diesem Sinn ist
+  oder der Gesamteindruck deutlich macht, dass der Kaffee Teil des Menüpreises ist, hat der OGH für
+  Kopplungen mit Speisen nicht entschieden (nur für Smartphones und Tarife, 4 Ob 102/21k, 4 Ob 76/24s);
+  die Wertung bleibt Parameter. Ein Kaffee, der den Gesamteindruck „kostenlos“ nicht erweckt, wäre kein
+  Fall der Z 20.
 * Der Zusammenhang mit UWG § 9 (Kennzeichenmissbrauch) neben dem MSchG, die Bekanntmachung nach
   § 47 BVergG und die Eignungsprüfung des Bieters.
 * Die Wahl des Verfahrens, wenn keine Direktvergabe zulässig ist (§§ 31 ff. BVergG), und ob Linz zu
@@ -111,7 +122,9 @@ theorem eva_marke :
     Schutz.loeschbarWegenNichtbenutzung 95 [⟨93, false⟩] false = false := by
   decide
 
-/-- Der Gratis-Kaffee: Z 20 des Anhangs. -/
+/-- Der Gratis-Kaffee: Z 20 des Anhangs. Dass die Ankündigung unter Z 20 fällt (Gesamteindruck „gratis“
+    trotz Kopplung an das Menü), ist hier Tatsache, nicht aus einer Entscheidung abgeleitet (siehe
+    Abschnitt „Nicht modelliert“, 4 Ob 76/24s Rn 27). -/
 def gratisKaffee : Praktik :=
   { anhangZiffer := some ⟨20, 0⟩, sorgfaltswidrig := true, beeinflusstVerbraucher := true,
     beeintraechtigtWettbewerb := true }

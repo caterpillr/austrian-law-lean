@@ -50,6 +50,28 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   Versicherungsnehmer diese Mahnung erhalten und wann er sie erhalten hat.“ Im Modell zählt der Tag,
   an dem die Fristbestimmung dem Versicherungsnehmer zugegangen ist (`zugang`); der Beweis ist nicht
   modelliert.
+* **RS0080582** (OGH, 1Ob224/74 vom 18. Dezember 1974; zu § 38 Abs 1): „Wenn der Anspruch auf Prämie auch
+  innerhalb von drei Monaten vom Fälligkeitstag an nicht gerichtlich geltend gemacht wird, wird der
+  Rücktritt vom Gesetz fingiert. Der Unterlassung der Klageführung wird die Bedeutung der
+  unwiderlegbaren Vermutung einer stillschweigenden Rücktrittserklärung beigemessen (SZ 25/78, SZ
+  23/348).“ Die Dreimonatsfrist knüpft damit am Fälligkeitstag an (so auch der Gesetzestext, Satz 2);
+  das Modell folgt dem (Parameter `faelligkeit`).
+* **RS0080555** (OGH, 7Ob39/81 vom 17. September 1981; zu § 38 Abs 1 Satz 2): „Die sonst unwiderlegbare
+  Vermutung des Rücktritts des Versicherers vom Vertrag kann durch den Nachweis einer auch nur
+  schlüssigen Vereinbarung über die Aufrechterhaltung des Vertrages widerlegt werden; vor Ablauf der
+  Klagefrist kann diese Vereinbarung aber nur zum Vorteil des Versicherungsnehmers, das ist unter
+  Aufrechterhaltung der Deckung, geschlossen werden. Ein einseitiges Verhalten des Versicherers kann die
+  Rücktrittsvermutung nicht widerlegen.“ Die Fiktion ist also nur durch eine Vereinbarung widerlegbar;
+  im Modell nicht abgebildet.
+* **RS0038785** (OGH, 3 Ob 503/58 vom 12. März 1959, SZ 32/35; zu § 38 Abs 1): „Fordert der Versicherer
+  nach Ablauf der im § 38 Abs 1 VersVG vorgesehenen Frist die Prämie gerichtlich oder außergerichtlich
+  und nimmt er die Zahlung des Versicherungsnehmers an, so kann er sich unbeschadet einer allfälligen
+  Haftungsfreiheit nicht auf den Rücktritt vom Vertrag berufen.“ Das entscheidet die Zahlung nach
+  Fristablauf nur für den Fall, dass der Versicherer die Prämie nach Fristablauf fordert **und** die
+  Zahlung annimmt; die Zahlung ohne Zutun des Versicherers und die Fiktion nach Satz 2 (statt einer
+  ausdrücklichen Erklärung) sind dort nicht entschieden. Das Modell lässt die Fiktion deshalb bei einer
+  späten Zahlung bestehen (Prüftag nach Fristablauf, Prämie am Tag nach Fristablauf noch offen) und
+  sagt nichts zu ihrer Wirkung (siehe „Nicht modelliert“).
 
 ## Befunde
 
@@ -75,7 +97,12 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
 * Die wirksame Fiktion des Rücktritts nach § 38 Abs 1 Satz 2 (Anspruch nicht binnen drei Monaten
   gerichtlich geltend gemacht) liefert `ruecktrittFiktion` nur, wenn der Anspruch auf die Prämie bei
   Fristablauf noch bestand (Hinweis, Frist nach Abs 1, Prämie offen); ihre Wirkung auf bestehende
-  Deckung und eine Zahlung nach Ablauf der drei Monate sind nicht modelliert.
+  Deckung und eine Zahlung nach Ablauf der drei Monate sind nicht modelliert. Nach RS0038785 verliert
+  der Versicherer, der nach Fristablauf die Prämie fordert und die Zahlung annimmt, das Recht, sich auf
+  den Rücktritt zu berufen; ob das auch für die Fiktion nach Satz 2 und für eine Zahlung ohne
+  Aufforderung gilt, ist offen (Issue 25). Das Verhältnis des Beginns der Dreimonatsfrist (Fälligkeitstag,
+  RS0080582) zur 14-Tage-Frist ist im Modell so gelöst, dass die Fiktion zusätzlich ein bestehendes
+  Rücktrittsrecht am Tag nach Fristablauf verlangt (Modellannahme, nicht Wortlaut).
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
   Zahlungsart, Prämienzahlung durch Dritte, Sonderregeln für die Lebensversicherung.
 * Die Verschiebung eines Fristendes auf einen Werktag (§ 903 ABGB).

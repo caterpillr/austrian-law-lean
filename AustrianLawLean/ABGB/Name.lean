@@ -71,8 +71,14 @@ Keine brauchbare Rechtsprechung zum heutigen Wortlaut; das Modell setzt nur den 
   Teile (§ 93 Abs 2). Der angehängte Doppelname nach § 93 Abs 3 hat nie mehr als zwei Teile.
 * **Kind ohne Bestimmung heißt wie die Mutter (`kind_ohne_bestimmung_mutter`):** auch bei einem Doppelnamen
   der Mutter (§ 155 Abs 3); führen die Eltern einen gemeinsamen Namen, erhält das Kind ihn (`kind_gemeinsamer_name`).
-* **Einmaligkeit (`bestimmung_nur_einmal`, `kind_neubestimmung_nur_mit_anlass`):** Eine zweite Bestimmung
-  des Ehenamens ist ausgeschlossen (§ 93b); beim Kind ist sie nur bei einem der Anlässe des § 157 Abs 2 möglich.
+* **Einmaligkeit (`bestimmung_nur_einmal`, `wiederannahme_nach_bestimmung_zulaessig`,
+  `kind_neubestimmung_nur_mit_anlass`):** Eine zweite Bestimmung desselben Tatbestands ist ausgeschlossen
+  (§ 93b). Nach dem BMI-Erlass vom 18. März 2013 (Erlass, bindet die Gerichte nicht) ist „einmalig“ „nicht
+  numerisch zu verstehen, sondern bezieht sich immer auf den rechtlichen „Tatbestand““. Ebenso die
+  ErläutRV 2004 BlgNR XXIV. GP (KindNamRÄG 2013) zu § 93b: „Das Wort „einmalig“ ist dabei in Beziehung auf
+  einen Tatbestand und nicht numerisch zu verstehen.“ Die Wiederannahme
+  nach Auflösung der Ehe (§ 93a Abs 2) gilt im Modell danach als eigener Tatbestand (Auslegung des
+  Erlasses, nicht ausdrücklich gesagt; Rechtsprechung fehlt). Beim Kind ist sie nur bei einem der Anlässe des § 157 Abs 2 möglich.
 
 **Annahmen:** Ein Name ist die Liste seiner Teile (Bindestrichnamen und getrennte Namen sind gleich
 behandelt). „Der gesamte Name oder dessen Teile“ heißt im Modell: eine nichtleere Auswahl verschiedener
@@ -81,8 +87,13 @@ geregelt und deshalb Parameter.
 
 ## Nicht modelliert
 
-* Das Zusammenspiel von § 93a Abs 1 (erneute Bestimmung bei Namensänderung) mit § 93b (nur einmalig); das
-  Modell setzt nur § 93b um (`bestimmung_nur_einmal`).
+* Das Zusammenspiel von § 93a Abs 1 (erneute Bestimmung bei Namensänderung) mit § 93b (nur einmalig) nur
+  über den Tatbestand (`bestimmungZulaessigFuer`, Lesart des BMI-Erlasses); welche Namensänderungen und
+  Auflösungen als neuer Tatbestand gelten, gibt der Aufrufer vor. `Tatbestand` ist dabei grob mit dem
+  Anlass gleichgesetzt: Nach dem Beispiel der ErläutRV 2004 BlgNR XXIV. GP können bei derselben
+  Eheschließung der gemeinsame Familienname und zugleich die geschlechtsspezifische Anpassung (§ 93a
+  Abs 3) bestimmt werden; „Tatbestand“ meint also die Art der Bestimmung, nicht nur den Anlass. Das
+  Modell unterscheidet die Arten nicht. Zur Scheidung sagen die ErläutRV nichts.
 * § 157 Abs 3 ABGB (auf die Bestimmung des Kindesnamens sind §§ 93a und 93c anzuwenden: erneute
   Bestimmung bei Namensänderung, Form) ist nur über `erklaerungWirksam` angedeutet; § 93a Abs 1 und 2 wirken
   auf die Namensbestimmung des Kindes im Modell nicht.
@@ -155,10 +166,33 @@ def ehegattenDoppelname (gemeinsam eigen : Name) (teil : Option String) (gemeins
       | none => none
 
 /-- § 93b ABGB: Bestimmung oder Wiederannahme nach §§ 93, 93a nur einmalig. `bisher`: Zahl der schon
-    abgegebenen Bestimmungen oder Wiederannahmen. -/
+    abgegebenen Bestimmungen oder Wiederannahmen **innerhalb desselben rechtlichen Tatbestands** (siehe
+    `Tatbestand`, `bestimmungZulaessigFuer`). -/
 def bestimmungZulaessig (bisher : Nat) : Bool := bisher == 0
--- Offen: Ob die Wiederannahme nach Scheidung (§ 93a Abs 2) zusammen mit der Bestimmung bei der Heirat
--- als eine einzige Möglichkeit zählt, sagt § 93b nicht eindeutig; das Modell zählt beides zusammen.
+
+/-- Der Anlass einer Bestimmung oder Wiederannahme nach §§ 93, 93a ABGB: Eheschließung (§ 93),
+    Änderung des Familiennamens eines Ehegatten (§ 93a Abs 1), Auflösung der Ehe (§ 93a Abs 2). -/
+inductive Anlass where
+  | eheschliessung
+  | namensaenderung
+  | aufloesung
+  deriving DecidableEq, Repr
+
+/-- Ein rechtlicher Tatbestand im Sinn der Verwaltungsauffassung zu § 93b: der Anlass, mit einer laufenden
+    Nummer (mehrere Namensänderungen sind mehrere Tatbestände). -/
+structure Tatbestand where
+  anlass : Anlass
+  nr : Nat := 0
+  deriving DecidableEq, Repr
+
+/-- § 93b ABGB in der Lesart des BMI-Erlasses vom 18. März 2013 (BMI-VA1300/73-III/2/2013; Erlass, bindet
+    die Gerichte nicht): „nur einmal zulässig. Dies ist nicht numerisch zu verstehen, sondern bezieht sich
+    immer auf den rechtlichen „Tatbestand“.“ Ebenso ErläutRV 2004 BlgNR XXIV. GP zu § 93b: „Das Wort
+    „einmalig“ ist dabei in Beziehung auf einen Tatbestand und nicht numerisch zu verstehen.“ Eine Bestimmung oder Wiederannahme ist zulässig, wenn für
+    denselben Tatbestand noch keine abgegeben wurde. Dass die Wiederannahme nach Auflösung der Ehe ein
+    eigener Tatbestand ist, folgt im Erlass aus der gesonderten Behandlung (Punkt C.3), ist dort aber nicht
+    ausdrücklich gesagt; Rechtsprechung dazu fehlt. -/
+def bestimmungZulaessigFuer (t : Tatbestand) (bisher : List Tatbestand) : Bool := !bisher.contains t
 
 /-- § 93a Abs 2 ABGB: Bei Auflösung der Ehe kann jeder früher rechtmäßig geführte Familiename
     (`frueher`) wieder angenommen werden. -/
@@ -258,6 +292,16 @@ theorem bestimmung_nur_einmal (n : Nat) (h : 0 < n) : bestimmungZulaessig n = fa
   unfold bestimmungZulaessig
   simp
   omega
+
+/-- § 93b in der Lesart des BMI-Erlasses: Wer bei der Heirat einen Namen bestimmt hat, kann nach der
+    Scheidung seinen früheren Namen wiederannehmen (anderer Tatbestand), aber nicht ein zweites Mal bei
+    derselben Heirat bestimmen. -/
+theorem wiederannahme_nach_bestimmung_zulaessig :
+    bestimmungZulaessigFuer { anlass := .aufloesung } [{ anlass := .eheschliessung }] = true ∧
+    bestimmungZulaessigFuer { anlass := .eheschliessung } [{ anlass := .eheschliessung }] = false ∧
+    bestimmungZulaessigFuer { anlass := .aufloesung } [{ anlass := .eheschliessung }, { anlass := .aufloesung }]
+      = false := by
+  decide
 
 /-- § 155 Abs 3: Ohne Bestimmung und ohne gemeinsamen Namen erhält das Kind den Namen der Mutter, auch
     einen Doppelnamen. -/

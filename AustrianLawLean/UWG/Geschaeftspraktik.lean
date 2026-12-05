@@ -95,6 +95,24 @@ steht:
   Rechtssatz betrifft § 2 in der Fassung vor dem 27. September 2026 (Anwendung auf die neue Fassung
   ist **Analogie**).
 
+Abfragen `ris.py judikatur "UWG Anh" --gericht Justiz` (17 Treffer) und im RIS Entscheidungstexte; dazu
+die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
+* **RS0123062 (OGH, 4 Ob 177/07v vom 22.1.2008, zuletzt 4 Ob 68/18f):** „Seit der UWG-Novelle 2007 muss
+  in folgender Reihenfolge geprüft werden, ob eine Geschäftspraktik unlauter ist: Fällt sie unter die
+  „Liste“ des Anhangs? Wenn nein: Liegt sonst eine aggressive (§ 1a UWG) oder irreführende (§ 2 UWG)
+  Geschäftspraktik vor? Wenn nein: Fällt sie unter die Generalklausel des § 1 UWG?“ Das stützt
+  `schwarze_liste_geht_vor`; zum Unterlassungsanspruch nach § 1 Abs 1 Z 2 sagt der Rechtssatz nichts.
+* **RS0135297 (OGH, 4 Ob 76/24s vom 17.12.2024, zu Z 20):** nennt Z 20 „das per se Verbot“.
+* **Richtlinie 2005/29/EG, Art 5 Abs 5:** „Anhang I enthält eine Liste jener Geschäftspraktiken, die unter
+  allen Umständen als unlauter anzusehen sind.“ **Erwägungsgrund 17:** „Hierbei handelt es sich um die
+  einzigen Geschäftspraktiken, die ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der
+  Artikel 5 bis 9 als unlauter gelten können.“
+* Eine Entscheidung, die ausdrücklich sagt, ob bei einer Praktik des Anhangs der Unterlassungsanspruch nach
+  § 1 Abs 1 Z 2 UWG zusätzlich Sorgfaltswidrigkeit und wesentliche Beeinflussung verlangt, wurde nicht
+  gefunden (Issue 29). Aus dem Unionsrecht folgt „unter allen Umständen unlauter“, also keine Prüfung
+  nach Art 5 Abs 2 der Richtlinie; wie das österreichische Gericht § 1 Abs 1 Z 2 UWG darauf anwendet, ist
+  damit nicht belegt.
+
 ## Befunde
 
 * **Schwarze Liste geht vor (`schwarze_liste_geht_vor`):** Trifft eine Ziffer des Anhangs (Z 1 bis 23j
@@ -117,8 +135,11 @@ rechnet nur die Verknüpfung nach dem Wortlaut. (2) Die Voraussetzung „geeigne
 geschäftlichen Entscheidung zu veranlassen“ wird auch für § 2 Abs 4 Z 1 verlangt (der Wortlaut ordnet
 sie syntaktisch der Z 2 zu). (3) Ob die schwarze Liste die Voraussetzungen des § 1 Abs 1 Z 2 (berufliche
 Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht; das Modell verlangt sie für
-den Anspruch aus Z 2 stets und gibt sie als Parameter vor (offene Frage; eine gezielte Judikaturabfrage
-zum Anhang fehlt).
+den Anspruch aus Z 2 stets und gibt sie als Parameter vor (offene Frage). Die Richtlinie (Art 5 Abs 5,
+Erwägungsgrund 17: Anhangpraktiken gelten „unter allen Umständen“ als unlauter, ohne Beurteilung des
+Einzelfalls nach Art 5 bis 9) spricht dafür, dass bei Anhangpraktiken keine zusätzliche Relevanzprüfung
+nötig ist; eine österreichische Entscheidung dazu wurde nicht gefunden. Das Modell ist deshalb strenger
+als die Richtlinie (Konjektur: nicht belegt).
 
 ## Nicht modelliert
 

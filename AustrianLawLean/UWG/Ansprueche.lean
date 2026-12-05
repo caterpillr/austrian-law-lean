@@ -78,6 +78,15 @@ Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm 
   nicht erweislich wahr sind. Das Gesetz normiert hier eine Verschuldenshaftung mit umgekehrter
   Beweislast, also gegebenenfalls auch eine Haftung bei gutem Glauben.“ Das Modell gibt den
   Schadenersatz bei „nicht erweislich wahr“ ohne Entlastungsbeweis (Parameter fehlt, offen).
+* **RS0079736 (OGH, 4 Ob 1089/93 vom 28.9.1993, zuletzt 6 Ob 262/10p; zu § 7 UWG und § 1330 Abs 2
+  ABGB):** „Der gute Glaube reicht nicht aus, einen Verstoß gegen § 7 UWG auszuschließen. Der Verbreiter
+  einer kreditschädigenden Tatsachenbehauptung muss den Wahrheitsbeweis erbringen.“ Damit ist
+  entschieden, dass der gute Glaube allein (zum Beispiel nach einem Gerücht) nicht entlastet. Nicht
+  entschieden ist, ob und welche andere Entlastung (etwa Sorgfalt bei der Prüfung) der Mitteilende
+  gegenüber dem Schadenersatzanspruch führen kann; die Rechtssätze sagen dazu nichts (Issue 27).
+* **RS0079693 (OGH, zuletzt 4 Ob 138/24h u. a.; zu § 7 UWG E1):** „Der Wahrheitsbeweis ist schon dann als
+  erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.“ Das Modell kennt nur
+  die drei Stufen der Wahrheit (`Wahrheit`), nicht diese Abstufung.
 
 Abfrage `ris.py judikatur "UWG §14" --gericht Justiz` (OGH, nur Rechtssätze zu Fragen der Fassung des
 Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
@@ -102,7 +111,8 @@ Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
   Nach dem Wortlaut des § 7 Abs 1 genügt, dass die Tatsachen nicht erweislich wahr sind. Nach **OGH
   RS0078856** ist das aber „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls
   auch eine Haftung bei gutem Glauben“. Das Modell nimmt an, dass der Mitteilende den Entlastungsbeweis
-  nicht führt (er ist nicht modelliert; seine Reichweite ist offen). Bei
+  nicht führt (er ist nicht modelliert; seine Reichweite ist offen, nur der gute Glaube allein genügt
+  nach RS0079736 nicht). Bei
   vertraulichen Mitteilungen mit berechtigtem Interesse braucht es dagegen die erwiesene Unwahrheit
   (Unterlassung) und Kennen oder Kennenmüssen (Schadenersatz): `vertraulich_unbewiesen_reicht_nicht`.
 * **Abmahnung nur bei allen drei Merkmalen (`abmahnung_alle_drei`):** Fehlt eines der drei Merkmale des

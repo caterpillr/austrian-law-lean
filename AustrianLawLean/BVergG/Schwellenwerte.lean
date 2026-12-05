@@ -65,6 +65,20 @@ Abfrage `ris.py judikatur "BVergG 2018 §12" --gericht Vwgh` (1 Treffer). Nur wa
   […]“ Das Modell kennt weder das grenzüberschreitende Interesse noch die Grundregeln des AEUV (nicht
   modelliert); es sagt nur, in welchem Bereich ein Auftrag liegt.
 
+Materialien (parlament.gv.at, ErläutRV 69 BlgNR XXVI. GP, Erläuterungen zu § 13 BVergG 2018; keine
+Rechtsprechung zu § 13 Abs 5 Satz 2 und zu seinem Verhältnis zu §§ 14, 15 gefunden). Im Wortlaut:
+* „Abs. 5 zweiter Satz enthält das sog. „Splittingverbot“, wonach zusammengehörige Aufträge eines
+  Vorhabens nicht willkürlich (etwa mit dem Ziel der Unterschreitung der unionsrechtlichen Schwellenwerte)
+  getrennt werden dürfen. Das Verbot der Aufteilung gilt für jede Form von Aufteilung, die nicht durch
+  objektive Gründe gerechtfertigt werden kann.“
+* Zu § 15: „Die Wahl einer der Berechnungsmethoden gemäß Abs. 2 ist optional, dh. sie liegt im Ermessen
+  des öffentlichen Auftraggebers, wobei freilich das Umgehungsverbot zu beachten ist.“ Die Erläuterungen
+  zu §§ 14 und 15 sagen zur Losregel selbst nichts zu einem Zusammenspiel mit § 13 Abs 5 Satz 2.
+Ergebnis: Satz 2 gilt nach den Materialien „für jede Form von Aufteilung“, ist also kein bloßer Teil der
+Losregeln der §§ 14, 15 (Issue 30). Ob die Aufteilung eines Lieferauftrags in gleichartige Lose, deren
+kumulierter Wert nach § 15 Abs 3 ohnehin zusammengerechnet wird, daneben noch eine eigene Prüfung
+verlangt, und wann „objektive Gründe“ vorliegen, ist aus den Materialien nicht zu entnehmen.
+
 ## Befunde
 
 * **Die Schwellenwerte 2026 liegen unter denen von 2024 (`schwellen_2026_unter_2024`):** Der Gesetzestext
@@ -102,7 +116,9 @@ gibt der Aufrufer vor.
   (Rahmenvereinbarungen und weitere Sonderregeln).
 * § 13 Abs 5 Satz 2 (Teilung nur mit sachlichem Grund, wenn dadurch der Oberschwellenbereich
   vermieden würde): Das Modell prüft keinen „sachlichen Grund“, weil §§ 14, 15 darauf nicht abstellen.
-  Ob § 13 Abs 5 neben §§ 14, 15 eine eigene Prüfung verlangt, ist eine offene Frage.
+  Nach den ErläutRV (siehe „Rechtsprechung“) gilt das Splittingverbot „für jede Form von Aufteilung“,
+  die nicht durch objektive Gründe gerechtfertigt werden kann; die Ergebnisse des Modells zu Losen gelten
+  daher nur, wenn die Teilung sachlich gerechtfertigt ist. Wann das der Fall ist, ist nicht modelliert.
 * § 8 (Abgrenzung der Leistungsarten): ob ein gemischter Auftrag Bau, Lieferung oder Dienstleistung ist,
   gibt der Aufrufer als `Leistung` vor.
 

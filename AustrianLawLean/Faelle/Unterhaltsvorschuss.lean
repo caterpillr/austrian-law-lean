@@ -13,7 +13,7 @@ Dezember 2026 fünf Jahre und vier Monate alt). Mias Vater Paul wurde im Mai 202
 mehr. Im Dezember 2026 beantragt Nora für Mia den Unterhaltsvorschuss und führt (nach § 294a EO) Exekution
 auf Pauls Gehalt. Paul verdient 1 500 Euro netto im Monat (mit 13. und 14. Gehalt, gerechnet wie in
 `Faelle/Lohnpfaendung`) und hat zwei Kinder, für die er Unterhalt schuldet: Mia und den kleinen Ben, der
-bei Paul und seiner Partnerin lebt. Nora fragt auch: Was ist, wenn der Titel 520 Euro lautete? Was, wenn Paul für acht Monate ins Gefängnis muss?
+bei Paul und seiner Partnerin lebt. Nora fragt auch: Was ist, wenn der Titel 900 Euro lautete? Was, wenn Paul für acht Monate ins Gefängnis muss?
 Kann ihre Nachbarin Fatima, deren asylberechtigte Tochter Lena (7) auch keinen Unterhalt bekommt, den
 Vorschuss beantragen, und was ist mit Ben?
 
@@ -22,8 +22,8 @@ Vorschuss beantragen, und was ist mit Ben?
 * **Titelvorschuss (`mia_titelvorschuss`):** Mia ist minderjährig, lebt im Inland, ist österreichische
   Staatsbürgerin und lebt nicht mit Paul im Haushalt (§ 2 UVG). Der Titel besteht, Paul zahlt nicht zur
   Gänze, Nora hat einen Exekutionsantrag eingebracht (§ 3 UVG): Der Vorschuss beträgt 400 Euro, der Titel,
-  weil er unter dem Höchstbetrag 2026 von 481,23 Euro liegt (§§ 5, 6 Abs 1 UVG).
-* **Titel über dem Höchstbetrag (`titel_520`):** Bei 520 Euro Titel sind es nur 481,23 Euro; ist der Titel
+  weil er unter dem Höchstbetrag 2026 von 855,16 Euro liegt (§§ 5, 6 Abs 1 UVG).
+* **Titel über dem Höchstbetrag (`titel_900`):** Bei 900 Euro Titel sind es nur 855,16 Euro; ist der Titel
   gesetzlich zu hoch (nur 300 Euro geschuldet), nur 300 Euro (§ 7 Abs 1 Z 1 UVG).
 * **Exekution und Rückzahlung (`pauls_exekution`, `pauls_verteilung`):** Bei 1 500 Euro netto ist nach
   `EO.Unterhaltsexekution` für Mia ein Betrag von 375 Euro pfändbar, mehr als bei einem gewöhnlichen
@@ -33,8 +33,8 @@ Vorschuss beantragen, und was ist mit Ben?
 * **Haft (`pauls_haft`):** Sitzt Paul acht Monate im Inland in Haft und kann deshalb nicht zahlen, kommt
   neben dem Titelvorschuss der Haftvorschuss nach § 4 Z 3 UVG in Betracht (Wahl des Kindes für die ersten
   sechs Monate nach der Rechtsprechung, RS0076036): mit fünf Jahren und vier Monaten 35 Prozent des
-  Höchstbetrags, 169 Euro. Ab dem Monat der Vollendung des sechsten Lebensjahrs (August 2027) sind es
-  241 Euro. Den Haftvorschuss muss Paul selbst an den Bund zurückzahlen, soweit die Billigkeit es gebietet
+  Höchstbetrags, 300 Euro. Ab dem Monat der Vollendung des sechsten Lebensjahrs (August 2027) sind es
+  428 Euro. Den Haftvorschuss muss Paul selbst an den Bund zurückzahlen, soweit die Billigkeit es gebietet
   (§ 29 UVG), den Titelvorschuss Mia nur, soweit er hereingebracht wird.
 * **Wer anspruchsberechtigt ist (`fatima_lena_und_ben`):** Lena ist asylberechtigt und deshalb den
   österreichischen Staatsbürgern gleichgestellt (RS0135356): Sie kann den Vorschuss bekommen. Ben lebt mit
@@ -87,10 +87,10 @@ theorem mia_titelvorschuss :
     vorschuss .titel bem400 = 40000 ∧ rueckzahler .titel = .kindSoweitHereingebracht := by
   decide
 
-/-- Teil 2: Titel von 520 Euro: 481,23 Euro; ist der Titel zu hoch (300 Euro gesetzlich geschuldet),
+/-- Teil 2: Titel von 900 Euro: 855,16 Euro; ist der Titel zu hoch (300 Euro gesetzlich geschuldet),
     300 Euro. -/
-theorem titel_520 :
-    vorschuss .titel { bem400 with beantragt := 52000, titelbetrag := 52000, gesetzlich := 52000 } = 48123 ∧
+theorem titel_900 :
+    vorschuss .titel { bem400 with beantragt := 90000, titelbetrag := 90000, gesetzlich := 90000 } = 85516 ∧
     vorschuss .titel { bem400 with gesetzlich := 30000 } = 30000 := by
   decide
 
@@ -112,12 +112,12 @@ theorem pauls_verteilung :
   decide
 
 /-- Teil 4: Paul in Haft (acht Monate, kann nicht zahlen): Titel- und Haftvorschuss kommen in Betracht.
-    Haftvorschuss mit 5 Jahren 4 Monaten: 169 Euro; ab dem Monat 72 (August 2027): 241 Euro. Paul zahlt
+    Haftvorschuss mit 5 Jahren 4 Monaten: 300 Euro; ab dem Monat 72 (August 2027): 428 Euro. Paul zahlt
     den Haftvorschuss nach Billigkeit selbst zurück. -/
 theorem pauls_haft :
     pruefe mia { lage with haftMonate := 8, haftHindertZahlung := true } = .gewaehrbar [.titel, .haft] ∧
-    vorschuss .haft bem400 = 16900 ∧
-    vorschuss .haft { bem400 with alterMonate := 72 } = 24100 ∧
+    vorschuss .haft bem400 = 30000 ∧
+    vorschuss .haft { bem400 with alterMonate := 72 } = 42800 ∧
     rueckzahler .haft = .schuldnerNachBilligkeit := by
   decide
 
