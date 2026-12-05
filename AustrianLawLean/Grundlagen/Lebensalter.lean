@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Lebensalter und Vollendung von Lebensjahren (§§ 902, 903 ABGB)
 
@@ -13,6 +15,8 @@ dieses Tages erworben. Die Rechtsfolgen der Nichterfüllung einer Verbindlichkei
 Versäumnisses treten erst mit dem Ablauf des letzten Tages der Frist ein. […]“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul `Grundlagen/Datum.lean`.
 
 ## Rechtsprechung
 
@@ -79,91 +83,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Grundlagen
 
-/-- Ein Kalendertag im gregorianischen Kalender. -/
-structure Datum where
-  jahr : Nat
-  monat : Nat
-  tag : Nat
-  deriving DecidableEq, Repr
-
 namespace Datum
-
-/-- Gregorianische Schaltjahrregel. -/
-def schaltjahr (j : Nat) : Bool :=
-  (j % 4 == 0 && j % 100 != 0) || j % 400 == 0
-
-/-- Zahl der Tage im Monat `m` des Jahres `j` (0 für ungültige Monatsnummern). -/
-def tageImMonat (j m : Nat) : Nat :=
-  match m with
-  | 1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
-  | 4 | 6 | 9 | 11 => 30
-  | 2 => if schaltjahr j then 29 else 28
-  | _ => 0
-
-/-- Ein gültiger Kalendertag. -/
-def gueltig (d : Datum) : Bool :=
-  1 ≤ d.monat && d.monat ≤ 12 && 1 ≤ d.tag && d.tag ≤ tageImMonat d.jahr d.monat
-
-/-- Kalendarische Ordnung: `a` liegt vor `b` oder ist gleich `b`. -/
-def le (a b : Datum) : Bool :=
-  a.jahr < b.jahr ||
-    (a.jahr == b.jahr && (a.monat < b.monat || (a.monat == b.monat && a.tag ≤ b.tag)))
-
-/-- Strenge kalendarische Ordnung: `a` liegt vor `b`. -/
-def lt (a b : Datum) : Bool :=
-  a.jahr < b.jahr ||
-    (a.jahr == b.jahr && (a.monat < b.monat || (a.monat == b.monat && a.tag < b.tag)))
-
-/-- Hilfszahl zur linearen Ordnung auf Daten (für gültige Daten streng ordnungserhaltend). -/
-def schluessel (d : Datum) : Nat := d.jahr * 400 + d.monat * 32 + d.tag
-
-theorem le_iff_schluessel (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) :
-    le a b = true ↔ a.schluessel ≤ b.schluessel := by
-  simp only [gueltig, tageImMonat, Bool.and_eq_true, decide_eq_true_eq] at ha hb
-  have ham : a.monat ≤ 12 := ha.1.1.2
-  have hbm : b.monat ≤ 12 := hb.1.1.2
-  have hat : a.tag ≤ 31 := by
-    have h := ha.2
-    match hm : a.monat with
-    | 1 | 3 | 5 | 7 | 8 | 10 | 12 => simp [hm] at h; omega
-    | 4 | 6 | 9 | 11 => simp [hm] at h; omega
-    | 2 => simp [hm] at h; split at h <;> omega
-    | 0 => omega
-    | n + 13 => omega
-  have hbt : b.tag ≤ 31 := by
-    have h := hb.2
-    match hm : b.monat with
-    | 1 | 3 | 5 | 7 | 8 | 10 | 12 => simp [hm] at h; omega
-    | 4 | 6 | 9 | 11 => simp [hm] at h; omega
-    | 2 => simp [hm] at h; split at h <;> omega
-    | 0 => omega
-    | n + 13 => omega
-  simp only [le, schluessel, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
-  omega
-
-theorem lt_iff_schluessel (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) :
-    lt a b = true ↔ a.schluessel < b.schluessel := by
-  simp only [gueltig, tageImMonat, Bool.and_eq_true, decide_eq_true_eq] at ha hb
-  have ham : a.monat ≤ 12 := ha.1.1.2
-  have hbm : b.monat ≤ 12 := hb.1.1.2
-  have hat : a.tag ≤ 31 := by
-    have h := ha.2
-    match hm : a.monat with
-    | 1 | 3 | 5 | 7 | 8 | 10 | 12 => simp [hm] at h; omega
-    | 4 | 6 | 9 | 11 => simp [hm] at h; omega
-    | 2 => simp [hm] at h; split at h <;> omega
-    | 0 => omega
-    | n + 13 => omega
-  have hbt : b.tag ≤ 31 := by
-    have h := hb.2
-    match hm : b.monat with
-    | 1 | 3 | 5 | 7 | 8 | 10 | 12 => simp [hm] at h; omega
-    | 4 | 6 | 9 | 11 => simp [hm] at h; omega
-    | 2 => simp [hm] at h; split at h <;> omega
-    | 0 => omega
-    | n + 13 => omega
-  simp only [lt, schluessel, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
-  omega
 
 /-- Der `n`-te Geburtstag nach § 902 Abs 2 ABGB: derselbe Monat und derselbe Tag im Jahr
     `geb.jahr + n`; fehlt dieser Tag im Monat (29. Februar in einem Nicht-Schaltjahr), der letzte Tag
@@ -221,12 +141,6 @@ def vollendetAmAnfang (geb stichtag : Datum) (n : Nat) : Bool :=
     Geburtstages vollendet (also erst ab dem Tag nach dem Geburtstag)? -/
 def vollendetNachAblauf (geb stichtag : Datum) (n : Nat) : Bool :=
   lt (geburtstag geb n) stichtag
-
-/-- Der Tag nach `d` (Kalendertag, mit Monats- und Jahreswechsel). -/
-def folgetag (d : Datum) : Datum :=
-  if d.tag < tageImMonat d.jahr d.monat then ⟨d.jahr, d.monat, d.tag + 1⟩
-  else if d.monat < 12 then ⟨d.jahr, d.monat + 1, 1⟩
-  else ⟨d.jahr + 1, 1, 1⟩
 
 /-- Ist das `n`-te Lebensjahr „bis zum Tag `d`“ vollendet, das heißt spätestens mit dem Ablauf von `d`
     (nach VwGH 95/08/0240 vollendet man das Lebensjahr mit Ablauf des Vortags des Geburtstags)? Das ist

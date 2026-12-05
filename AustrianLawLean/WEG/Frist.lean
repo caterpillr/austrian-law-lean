@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Kalendertage und Monatsfristen im WEG (Hilfsmodul)
 
@@ -9,10 +11,13 @@ zwei Wochen vor dem Versammlungstermin“). Wortlaut siehe die Module `WEG.Aende
 
 ## Modell
 
-Ein Tag ist Jahr, Monat (1 bis 12) und Tag im Monat. Das Ende einer Frist von `n` Monaten ist derselbe
+Ein Tag ist der gemeinsame Datumstyp `Grundlagen.Datum` (Jahr, Monat 1 bis 12, Tag im Monat). Das Ende einer Frist von `n` Monaten ist derselbe
 Tag im Monat `n` Monate später; gibt es ihn dort nicht (30. Jänner plus ein Monat), ist es der letzte Tag
-dieses Monats. Das liefert der lexikographische Vergleich von selbst: Kein echter Tag liegt zwischen dem
-letzten Tag des Monats und dem (nicht existierenden) 30. Februar.
+dieses Monats (`Tag.fristende`, das ist `Grundlagen.Datum.plusMonate`). Für den Vergleich genügt ohne
+Klemmung `Tag.plusMonateRoh` (derselbe Tag im Monat, auch wenn es ihn nicht gibt): Der lexikographische
+Vergleich liefert dasselbe, denn kein echter Tag liegt zwischen dem letzten Tag des Monats und dem
+(nicht existierenden) 30. Februar. Die Tageszählung (`Tag.tagesnummer`) ist `Grundlagen.Datum.toTag`
+(Tage ab 1. 1. 2000, daher nur ab dem Jahr 2000 sinnvoll; das WEG 2002 gilt ohnehin erst danach).
 
 ## Nicht modelliert
 
@@ -25,12 +30,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.WEG.Frist
 
-/-- Ein Kalendertag. -/
-structure Tag where
-  jahr : Nat
-  monat : Nat
-  tag : Nat
-  deriving DecidableEq, Repr
+/-- Ein Kalendertag (der gemeinsame Datumstyp `Grundlagen.Datum`). -/
+abbrev Tag := Grundlagen.Datum
 
 /-- Fortlaufende Monatsnummer, Jänner des Jahres 0 ist 0. -/
 def Tag.monatsnummer (t : Tag) : Nat := t.jahr * 12 + t.monat - 1
@@ -39,23 +40,20 @@ def Tag.monatsnummer (t : Tag) : Nat := t.jahr * 12 + t.monat - 1
 def Tag.hoechstens (a b : Tag) : Bool :=
   a.monatsnummer < b.monatsnummer || (a.monatsnummer = b.monatsnummer && a.tag ≤ b.tag)
 
-/-- Der Tag `n` Monate später, mit derselben Zahl als Tag im Monat (siehe Dateikopf). -/
-def Tag.plusMonate (t : Tag) (n : Nat) : Tag :=
+/-- Der Tag `n` Monate später, mit derselben Zahl als Tag im Monat, ohne Klemmung am Monatsende (siehe
+    Dateikopf; das tatsächliche Fristende ist `Tag.fristende`). -/
+def Tag.plusMonateRoh (t : Tag) (n : Nat) : Tag :=
   let m := t.monatsnummer + n
   { jahr := m / 12, monat := m % 12 + 1, tag := t.tag }
 
-@[simp] theorem Tag.plusMonate_tag (t : Tag) (n : Nat) : (t.plusMonate n).tag = t.tag := rfl
+@[simp] theorem Tag.plusMonateRoh_tag (t : Tag) (n : Nat) : (t.plusMonateRoh n).tag = t.tag := rfl
 
-/-- Zahl der Tage des Monats (Schaltjahre nach den Regeln 4, 100, 400). -/
-def monatslaenge (jahr monat : Nat) : Nat :=
-  if monat = 2 then (if (jahr % 4 = 0 && jahr % 100 ≠ 0) || jahr % 400 = 0 then 29 else 28)
-  else if monat = 4 || monat = 6 || monat = 9 || monat = 11 then 30
-  else 31
+/-- Zahl der Tage des Monats (Schaltjahre nach den Regeln 4, 100, 400; `Grundlagen.Datum.tageImMonat`). -/
+abbrev monatslaenge (jahr monat : Nat) : Nat := Grundlagen.Datum.tageImMonat jahr monat
 
-/-- Das tatsächliche Ende einer Frist von `n` Monaten: derselbe Tag im Monat, sonst der letzte Tag. -/
-def Tag.fristende (t : Tag) (n : Nat) : Tag :=
-  let p := t.plusMonate n
-  { p with tag := min p.tag (monatslaenge p.jahr p.monat) }
+/-- Das tatsächliche Ende einer Frist von `n` Monaten: derselbe Tag im Monat, sonst der letzte Tag
+    (`Grundlagen.Datum.plusMonate`). -/
+def Tag.fristende (t : Tag) (n : Nat) : Tag := Grundlagen.Datum.plusMonate t n
 
 /-- Ein Monat ab 31. Jänner endet am 28. Februar (2028: am 29.); ab 15. März am 15. April. -/
 theorem fristende_beispiele :
@@ -66,18 +64,12 @@ theorem fristende_beispiele :
 /-- `x` liegt innerhalb einer Frist von `n` Monaten ab dem Ereignis am Tag `start`: nicht vor dem
     Ereignis und nicht nach dem Fristende. -/
 def innerhalb (start x : Tag) (n : Nat) : Bool :=
-  start.hoechstens x && x.hoechstens (start.plusMonate n)
+  start.hoechstens x && x.hoechstens (start.plusMonateRoh n)
 
-/-- Fortlaufende Tagesnummer nach dem proleptischen gregorianischen Kalender (Schaltjahre nach den
-    Regeln 4, 100, 400). Nur Unterschiede zweier Tage sind sinnvoll; gerechnet wird mit dem
-    Jahresbeginn im März. -/
-def Tag.tagesnummer (t : Tag) : Nat :=
-  let y := if t.monat ≤ 2 then t.jahr - 1 else t.jahr
-  let mp := if t.monat > 2 then t.monat - 3 else t.monat + 9
-  let era := y / 400
-  let yoe := y - era * 400
-  let doy := (153 * mp + 2) / 5 + t.tag - 1
-  era * 146097 + yoe * 365 + yoe / 4 - yoe / 100 + doy
+/-- Fortlaufende Tagesnummer: Tage ab dem 1. 1. 2000 (`Grundlagen.Datum.toTag`, gregorianische
+    Schaltjahre nach den Regeln 4, 100, 400). Nur Unterschiede zweier Tage sind sinnvoll, und nur für
+    Tage ab dem Jahr 2000: für frühere Jahre zählt `toTag` nur den Tag im Jahr (die Unterschiede stimmen dann nicht). -/
+def Tag.tagesnummer (t : Tag) : Nat := Grundlagen.Datum.toTag t
 
 /-- Mindestens `n` Tage (ganze Kalendertage) liegen zwischen `a` und dem späteren Tag `b`. -/
 def Tag.mindestensTageVor (a b : Tag) (n : Nat) : Bool := a.tagesnummer + n ≤ b.tagesnummer
@@ -96,9 +88,9 @@ theorem tagesnummer_beispiele :
     Tag.mindestensTageVor ⟨2027, 2, 28⟩ ⟨2027, 3, 1⟩ 2 = false := by decide
 
 /-- Die Monatsnummer des Fristendes ist die des Beginns plus `n`. -/
-theorem monatsnummer_plusMonate (t : Tag) (n : Nat) :
-    (t.plusMonate n).monatsnummer = t.monatsnummer + n := by
-  simp only [Tag.plusMonate, Tag.monatsnummer]
+theorem monatsnummer_plusMonateRoh (t : Tag) (n : Nat) :
+    (t.plusMonateRoh n).monatsnummer = t.monatsnummer + n := by
+  simp only [Tag.plusMonateRoh, Tag.monatsnummer]
   omega
 
 /-- Die Frist beginnt nicht vor dem Ereignis. -/
@@ -111,7 +103,7 @@ theorem nicht_vor_dem_ereignis (s x : Tag) (n : Nat) (h : innerhalb s x n = true
     innerhalb von `n + k` Monaten. -/
 theorem laengere_frist_umfasst (s x : Tag) (n k : Nat) (h : innerhalb s x n = true) :
     innerhalb s x (n + k) = true := by
-  simp [innerhalb, Tag.hoechstens, monatsnummer_plusMonate] at h ⊢
+  simp [innerhalb, Tag.hoechstens, monatsnummer_plusMonateRoh] at h ⊢
   refine ⟨h.1, ?_⟩
   rcases h.2 with h2 | ⟨h2, h3⟩
   · exact Or.inl (by omega)

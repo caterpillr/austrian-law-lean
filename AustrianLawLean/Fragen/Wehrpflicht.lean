@@ -84,7 +84,7 @@ open APSG.Kuendigungsschutz in
     einen Monat nach dessen Beendigung (§ 13 Abs 1 Z 4 APSG). -/
 theorem frage_schutz_bis_ende_jaenner :
     schutzEnde { art := .praesenz .grundwehrdienst, beginn := ⟨2027, 7, 1⟩, ende := ⟨2027, 12, 31⟩ }
-      = WG.Zeit.tagNr ⟨2028, 1, 31⟩ := by
+      = Grundlagen.Datum.toTag ⟨2028, 1, 31⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Wehrpflicht

@@ -65,7 +65,7 @@ Abfrage: `ris.py judikatur "BAO §108 Abs4" --gericht Vwgh` (48 Treffer, die ers
 
 **Annahmen:** Zeiten sind ganze Tage (Tag 0 ist der 1. Jänner 2000); Fristen laufen bis zum Ablauf des
 Endtags. Welche Tage Feiertage sind, liefert der Aufrufer (`AVG.Fristen.Kalender`). Der Beginn einer
-Monatsfrist wird aus der Tageszahl zurückgerechnet (`Datum.ofTag`).
+Monatsfrist wird aus der Tageszahl zurückgerechnet (`Grundlagen.Datum.ofTag`).
 
 ## Nicht modelliert
 
@@ -81,23 +81,9 @@ namespace AustrianLawLean.BAO.Fristen
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.ZustG.Zustellung (Zustellung)
 
-/-! ## Rückrechnung von der Tageszahl zum Datum -/
+/-! ## Rückrechnung von der Tageszahl zum Datum
 
-/-- Das Jahr, in das die Tageszahl `t` fällt (Suche ab Jahr `y`, höchstens `f` Jahre weiter). -/
-def jahrVon (t : Tag) : Nat → Nat → Nat
-  | 0, y => y
-  | f + 1, y => if Datum.toTag ⟨y + 1, 1, 1⟩ ≤ t then jahrVon t f (y + 1) else y
-
-/-- Der Monat (1 bis 12), in den die Tageszahl `t` im Jahr `j` fällt (Suche ab Monat `m`). -/
-def monatVon (t : Tag) (j : Nat) : Nat → Nat → Nat
-  | 0, m => m
-  | f + 1, m => if m < 12 ∧ Datum.toTag ⟨j, m + 1, 1⟩ ≤ t then monatVon t j f (m + 1) else m
-
-/-- Das Kalenderdatum zur Tageszahl `t` (Umkehrung von `Datum.toTag`, für Jahre ab 2000 und bis 2119). -/
-def Datum.ofTag (t : Tag) : Datum :=
-  let j := jahrVon t 120 2000
-  let m := monatVon t j 12 1
-  ⟨j, m, t - Datum.toTag ⟨j, m, 1⟩ + 1⟩
+Die Umkehrung von `Datum.toTag` ist `Grundlagen.Datum.ofTag` (Weiterleitung `AVG.Fristen.Datum.ofTag`). -/
 
 set_option maxRecDepth 100000 in
 /-- Die Umkehrung stimmt an den Beispieltagen (Jahreswechsel, Schalttag). -/

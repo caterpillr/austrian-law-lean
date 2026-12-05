@@ -119,7 +119,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.APSG.Kuendigungsschutz
 
 open Grundlagen
-open WG.Zeit
 open WG.Wehrpflicht (Praesenzdienstart)
 
 /-- § 1 Abs 1 bis 3 APSG: die Art des Arbeitsverhältnisses. -/
@@ -166,16 +165,16 @@ structure Dienst where
   deriving DecidableEq, Repr
 
 /-- Dauer in Tagen, Beginn und Ende mitgezählt. -/
-def Dienst.dauerTage (d : Dienst) : Nat := tagNr d.ende + 1 - tagNr d.beginn
+def Dienst.dauerTage (d : Dienst) : Nat := Datum.toTag d.ende + 1 - Datum.toTag d.beginn
 
 /-- § 13 Abs 1 Z 1: Der Dienst dauert kürzer als zwei Monate (Annahme 1 im Dateikopf). -/
 def Dienst.kuerzerAlsZweiMonate (d : Dienst) : Bool :=
-  tagNr d.ende + 1 < tagNr (plusMonate d.beginn 2)
+  Datum.toTag d.ende + 1 < Datum.toTag (Datum.plusMonate d.beginn 2)
 
 /-- § 13 Abs 1 Z 2: Zeitsoldat (§ 23 WG 2001, `Praesenzdienstart.zeitsoldat`), der ununterbrochen länger
     als vier Jahre dauert. -/
 def Dienst.zeitsoldatUeberVierJahre (d : Dienst) : Bool :=
-  d.art == .praesenz .zeitsoldat && tagNr (plusMonate d.beginn 48) < tagNr d.ende + 1
+  d.art == .praesenz .zeitsoldat && Datum.toTag (Datum.plusMonate d.beginn 48) < Datum.toTag d.ende + 1
 
 /-- § 13: Letzter Tag des Kündigungs- und Entlassungsschutzes (als Tageszahl). Z 1 bei Dienst unter
     zwei Monaten: halbe Dauer nach der Beendigung, auf ganze Tage aufgerundet (Abs 2); Z 2 bei
@@ -183,12 +182,12 @@ def Dienst.zeitsoldatUeberVierJahre (d : Dienst) : Bool :=
     Grundwehrdienst: ein Monat nach Beendigung, spätestens ein Monat nach Ablauf des zwölften Monats;
     Z 4 sonst: ein Monat nach Beendigung. -/
 def schutzEnde (d : Dienst) : Nat :=
-  if d.kuerzerAlsZweiMonate then tagNr d.ende + (d.dauerTage + 1) / 2
-  else if d.zeitsoldatUeberVierJahre then tagNr (plusMonate d.beginn 48)
+  if d.kuerzerAlsZweiMonate then Datum.toTag d.ende + (d.dauerTage + 1) / 2
+  else if d.zeitsoldatUeberVierJahre then Datum.toTag (Datum.plusMonate d.beginn 48)
   else match d.art with
     | .ausbildung true =>
-      min (tagNr (plusMonate d.ende 1)) (tagNr (plusMonate (vortag (plusMonate d.beginn 12)) 1))
-    | _ => tagNr (plusMonate d.ende 1)
+      min (Datum.toTag (Datum.plusMonate d.ende 1)) (Datum.toTag (Datum.plusMonate (Datum.vortag (Datum.plusMonate d.beginn 12)) 1))
+    | _ => Datum.toTag (Datum.plusMonate d.ende 1)
 
 /-- Eine Kündigung oder Entlassung durch den Arbeitgeber und ihr Umfeld. -/
 structure Beendigung where
@@ -228,16 +227,16 @@ inductive Wirkung where
 /-- Kennt der Arbeitgeber die Einberufung am Ausspruchstag (Mitteilung an oder vor dem Tag)? -/
 def kenntnis (b : Beendigung) : Bool :=
   match b.mitteilungAnArbeitgeber with
-  | some m => tagNr m ≤ tagNr b.tag
+  | some m => Datum.toTag m ≤ Datum.toTag b.tag
   | none => false
 
 /-- § 12 Abs 2: Ausspruch in Unkenntnis binnen 14 Tagen ab Erlassung. -/
 def unkenntnisInnerhalb14Tagen (b : Beendigung) : Bool :=
-  !kenntnis b && tagNr b.erlassung ≤ tagNr b.tag && tagNr b.tag ≤ tagNr b.erlassung + 14
+  !kenntnis b && Datum.toTag b.erlassung ≤ Datum.toTag b.tag && Datum.toTag b.tag ≤ Datum.toTag b.erlassung + 14
 
 /-- § 12 Abs 1: Der Ausspruch liegt im Zeitraum von der Mitteilung bis zum Tag nach § 13. -/
 def imSchutzzeitraum (d : Dienst) (b : Beendigung) : Bool :=
-  kenntnis b && tagNr b.tag ≤ schutzEnde d
+  kenntnis b && Datum.toTag b.tag ≤ schutzEnde d
 
 /-- Wirkung einer Kündigung oder Entlassung nach § 1 Abs 2, § 12 und § 13 APSG. -/
 def wirkung (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung) : Wirkung :=
@@ -262,15 +261,15 @@ def arbvgAusgeschlossen : Wirkung → Bool
     anwendbar) sind die §§ 105 bis 107 ArbVG ausgeschlossen, nach dem Schutzende nicht. -/
 theorem apsg_schutz_schliesst_arbvg_aus (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung)
     (ha : gilt a = true) (hs : b.anderesSonderschutzregime = false) (hk : kenntnis b = true) :
-    (tagNr b.tag ≤ schutzEnde d → arbvgAusgeschlossen (wirkung a d b) = true) ∧
-    (schutzEnde d < tagNr b.tag → arbvgAusgeschlossen (wirkung a d b) = false) := by
+    (Datum.toTag b.tag ≤ schutzEnde d → arbvgAusgeschlossen (wirkung a d b) = true) ∧
+    (schutzEnde d < Datum.toTag b.tag → arbvgAusgeschlossen (wirkung a d b) = false) := by
   have hu : unkenntnisInnerhalb14Tagen b = false := by simp [unkenntnisInnerhalb14Tagen, hk]
   constructor
   · intro hf
     cases hz : b.gerichtlicheZustimmung <;> cases hst : b.stillgelegtOhneWeiterbeschaeftigung <;>
       simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hf, hz, hst, arbvgAusgeschlossen]
   · intro hf
-    have hn : ¬ tagNr b.tag ≤ schutzEnde d := Nat.not_le.mpr hf
+    have hn : ¬ Datum.toTag b.tag ≤ schutzEnde d := Nat.not_le.mpr hf
     simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hn, arbvgAusgeschlossen]
 
 /-- Der Grundwehrdienst vom 1. Juli bis 31. Dezember 2027. -/
@@ -306,7 +305,7 @@ example :
 theorem ohne_zustimmung_unwirksam (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung)
     (ha : gilt a = true) (hs : b.anderesSonderschutzregime = false)
     (hz : b.gerichtlicheZustimmung = false) (hst : b.stillgelegtOhneWeiterbeschaeftigung = false)
-    (hk : kenntnis b = true) (hf : tagNr b.tag ≤ schutzEnde d) :
+    (hk : kenntnis b = true) (hf : Datum.toTag b.tag ≤ schutzEnde d) :
     wirkung a d b = .rechtsunwirksam := by
   have hu : unkenntnisInnerhalb14Tagen b = false := by simp [unkenntnisInnerhalb14Tagen, hk]
   simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hf, hz, hst]
@@ -314,7 +313,7 @@ theorem ohne_zustimmung_unwirksam (a : Arbeitsverhaeltnis) (d : Dienst) (b : Bee
 /-- Befund: Mit vorheriger gerichtlicher Zustimmung hindert das APSG die Kündigung im Schutzzeitraum nicht. -/
 theorem zustimmung_hindert_nicht (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung)
     (ha : gilt a = true) (hs : b.anderesSonderschutzregime = false)
-    (hz : b.gerichtlicheZustimmung = true) (hk : kenntnis b = true) (hf : tagNr b.tag ≤ schutzEnde d) :
+    (hz : b.gerichtlicheZustimmung = true) (hk : kenntnis b = true) (hf : Datum.toTag b.tag ≤ schutzEnde d) :
     wirkung a d b = .nichtGehindertGerichtZugestimmt := by
   have hu : unkenntnisInnerhalb14Tagen b = false := by simp [unkenntnisInnerhalb14Tagen, hk]
   simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hf, hz]
@@ -323,9 +322,9 @@ theorem zustimmung_hindert_nicht (a : Arbeitsverhaeltnis) (d : Dienst) (b : Been
     Einberufung kannte. -/
 theorem nach_schutzende_ausserhalb (a : Arbeitsverhaeltnis) (d : Dienst) (b : Beendigung)
     (ha : gilt a = true) (hs : b.anderesSonderschutzregime = false) (hk : kenntnis b = true)
-    (hf : schutzEnde d < tagNr b.tag) : wirkung a d b = .ausserhalbDesSchutzes := by
+    (hf : schutzEnde d < Datum.toTag b.tag) : wirkung a d b = .ausserhalbDesSchutzes := by
   have hu : unkenntnisInnerhalb14Tagen b = false := by simp [unkenntnisInnerhalb14Tagen, hk]
-  have hn : ¬ tagNr b.tag ≤ schutzEnde d := Nat.not_le.mpr hf
+  have hn : ¬ Datum.toTag b.tag ≤ schutzEnde d := Nat.not_le.mpr hf
   simp [wirkung, ha, hs, hu, imSchutzzeitraum, hk, hn]
 
 /-- Befund: Kündigung in Unkenntnis 5 Tage nach Erlassung wird mit rechtzeitiger Mitteilung unwirksam;
@@ -357,23 +356,23 @@ theorem anderer_sonderschutz_nicht_anwendbar (a : Arbeitsverhaeltnis) (d : Diens
 
 /-- Befund (§ 13 Abs 1 Z 4): Beim Grundwehrdienst bis 31. Dezember 2027 endet der Schutz am 31. Jänner
     2028, einen Monat nach Beendigung. -/
-theorem grundwehrdienst_ein_monat : schutzEnde grundwehrdienst = tagNr ⟨2028, 1, 31⟩ := by
+theorem grundwehrdienst_ein_monat : schutzEnde grundwehrdienst = Datum.toTag ⟨2028, 1, 31⟩ := by
   decide
 
 /-- Befund (§ 13 Abs 1 Z 1 und Abs 2): Eine Waffenübung vom 1. bis 20. September 2027 (20 Tage) schützt
     10 Tage nach dem Ende; eine von 21 Tagen aufgerundet 11 Tage. -/
 theorem kurzer_dienst_halbe_dauer :
     schutzEnde { art := .praesenz .milizuebungen, beginn := ⟨2027, 9, 1⟩, ende := ⟨2027, 9, 20⟩ }
-      = tagNr ⟨2027, 9, 30⟩ ∧
+      = Datum.toTag ⟨2027, 9, 30⟩ ∧
     schutzEnde { art := .praesenz .milizuebungen, beginn := ⟨2027, 9, 1⟩, ende := ⟨2027, 9, 21⟩ }
-      = tagNr ⟨2027, 10, 2⟩ := by
+      = Datum.toTag ⟨2027, 10, 2⟩ := by
   decide
 
 /-- Befund (§ 13 Abs 1 Z 2): Ein Zeitsoldat, der von 2027 an fünf Jahre dient, ist nur bis vier Jahre
     nach Antritt geschützt, also nicht bis zum Ende (und einen Monat danach). -/
 theorem zeitsoldat_schutz_endet_im_dienst :
     let z : Dienst := { art := .praesenz .zeitsoldat, beginn := ⟨2027, 7, 1⟩, ende := ⟨2032, 6, 30⟩ }
-    schutzEnde z = tagNr ⟨2031, 7, 1⟩ ∧ schutzEnde z < tagNr z.ende := by
+    schutzEnde z = Datum.toTag ⟨2031, 7, 1⟩ ∧ schutzEnde z < Datum.toTag z.ende := by
   decide
 
 /-- Beispiele für Ausbildungsdienst nach vollständigem Grundwehrdienst: bei 6 Monaten ein Monat nach
@@ -381,11 +380,11 @@ theorem zeitsoldat_schutz_endet_im_dienst :
     Monat danach. -/
 example :
     schutzEnde { art := .ausbildung true, beginn := ⟨2027, 1, 1⟩, ende := ⟨2027, 6, 30⟩ }
-      = tagNr ⟨2027, 7, 30⟩ ∧
+      = Datum.toTag ⟨2027, 7, 30⟩ ∧
     schutzEnde { art := .ausbildung true, beginn := ⟨2027, 1, 1⟩, ende := ⟨2028, 12, 31⟩ }
-      = tagNr ⟨2028, 1, 31⟩ ∧
+      = Datum.toTag ⟨2028, 1, 31⟩ ∧
     schutzEnde { art := .zivildienst, beginn := ⟨2027, 1, 1⟩, ende := ⟨2027, 9, 30⟩ }
-      = tagNr ⟨2027, 10, 30⟩ := by
+      = Datum.toTag ⟨2027, 10, 30⟩ := by
   decide
 
 end AustrianLawLean.APSG.Kuendigungsschutz

@@ -156,7 +156,7 @@ theorem jonas_arbeitsplatz :
     Kuendigungsschutz.wirkung .privatrechtlich dienst kuendigung = .rechtsunwirksam ∧
     Kuendigungsschutz.wirkung .privatrechtlich dienst { kuendigung with gerichtlicheZustimmung := true }
       = .nichtGehindertGerichtZugestimmt ∧
-    Kuendigungsschutz.schutzEnde dienst = WG.Zeit.tagNr ⟨2028, 2, 4⟩ ∧
+    Kuendigungsschutz.schutzEnde dienst = Datum.toTag ⟨2028, 2, 4⟩ ∧
     Kuendigungsschutz.wirkung .privatrechtlich dienst { kuendigung with tag := ⟨2028, 3, 1⟩ }
       = .ausserhalbDesSchutzes ∧
     Fristen.hemmungTage dienst.beginn dienst.ende = 184 ∧

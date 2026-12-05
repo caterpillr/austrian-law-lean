@@ -1,4 +1,4 @@
-import AustrianLawLean.WG.Zeit
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Wehrpflicht, Präsenzdienstarten und Grundwehrdienst (§§ 10, 19, 20 WG 2001)
@@ -152,7 +152,7 @@ def antrittZulaessig (geburt antritt : Datum) : Bool :=
 
 /-- § 20 Satz 3 (Sollvorschrift): spätester Einberufungstermin „nach Möglichkeit“: sechs Monate nach
     der Heranziehbarkeit. -/
-def sollEinberufenBis (heranziehbar : Datum) : Datum := Zeit.plusMonate heranziehbar 6
+def sollEinberufenBis (heranziehbar : Datum) : Datum := Datum.plusMonate heranziehbar 6
 
 /-- Beispiele: Ein Österreicher, geboren am 10. 3. 2008, ist am 10. 3. 2025 wehrpflichtig, am Tag davor
     nicht; eine Österreicherin und ein Ausländer nie; mit 50 endet die Pflicht, als Offizier erst mit

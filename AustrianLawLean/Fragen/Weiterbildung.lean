@@ -52,7 +52,7 @@ open AustrianLawLean.AlVG.Weiterbildungsgeld in
     (§ 80 Abs 19 AlVG); ohne Übergangsrecht nach § 81 Abs 19 AlVG gibt es kein Bildungsteilzeitgeld. Möglich
     ist nur die Weiterbildungsbeihilfe nach § 37e AMSG, auf die kein Rechtsanspruch besteht. -/
 theorem frage_geld_2027 :
-    rechtslage 20270101 {} = .nurBeihilfe := by
+    rechtslage ⟨2027, 1, 1⟩ {} = .nurBeihilfe := by
   decide
 
 open AustrianLawLean.AMSG.Weiterbildungsbeihilfe in
@@ -73,7 +73,7 @@ open AustrianLawLean.AlVG.Weiterbildungsgeld in
     spätestens am 31. Mai 2025 beginnt. Ob das Weiterbildungsgeld gebührt, hängt dann noch von den übrigen
     Voraussetzungen des § 26 AlVG ab (Anwartschaft, 20 Wochenstunden Weiterbildung und anderes). -/
 theorem frage_uebergang_2025 :
-    rechtslage 20250601 { vereinbart := some 20250228, massnahmeBeginn := some 20250531 }
+    rechtslage ⟨2025, 6, 1⟩ { vereinbart := some ⟨2025, 2, 28⟩, massnahmeBeginn := some ⟨2025, 5, 31⟩ }
       = .uebergangsrecht := by
   decide
 

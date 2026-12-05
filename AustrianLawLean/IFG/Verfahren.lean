@@ -137,7 +137,7 @@ namespace AustrianLawLean.IFG.Verfahren
 
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.VwGVG.Beschwerde
-open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen hiding Datum
 
 /-! ## Frist für den Zugang (§ 8) -/
 

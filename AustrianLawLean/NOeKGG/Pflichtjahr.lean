@@ -107,7 +107,10 @@ namespace AustrianLawLean.NOeKGG.Pflichtjahr
 
 open AustrianLawLean.Grundlagen
 
-/-- Der fünfte Geburtstag: derselbe Monat und Tag, fünf Jahre später (§ 19a Abs 1 Satz 1). -/
+/-- Der fünfte Geburtstag: derselbe Monat und Tag, fünf Jahre später (§ 19a Abs 1 Satz 1). Bei Geburt
+    am 29. Februar ist das Ergebnis in Nichtschaltjahren kein gültiges Datum (29. 2.); für den einzigen
+    Gebrauch hier, den Vergleich mit dem 1. September, macht das keinen Unterschied (Februar liegt
+    davor). `Datum.geburtstag` würde auf den 28. 2. klemmen. -/
 def fuenfterGeburtstag (geb : Datum) : Datum := ⟨geb.jahr + 5, geb.monat, geb.tag⟩
 
 /-- § 19a Abs 1 Satz 1: Das Kind hat „bis inklusive 1. September des jeweiligen Jahres den 5.

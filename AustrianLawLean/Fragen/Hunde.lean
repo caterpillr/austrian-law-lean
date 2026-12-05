@@ -65,9 +65,9 @@ open TSchG.Hundehaltung in
     (§ 13 Abs 4 TSchG). Die zweistündige Praxiseinheit mit dem Hund entfällt bei einem Welpen unter sechs
     Monaten, wäre er sechs Monate alt, wäre sie innerhalb eines Jahres nachzuweisen. -/
 theorem frage_erster_hund_ohne_kurs :
-    sachkunde 20260901 0 = .nichtErfuellt ∧ sachkunde 20260901 4 = .erfuellt ∧
-    praxiseinheit 20260901 4 20260901 none 0 = .nichtErforderlich ∧
-    praxiseinheit 20260901 6 20260901 none 0 = .erfuellt := by
+    sachkunde ⟨2026, 9, 1⟩ 0 = .nichtErfuellt ∧ sachkunde ⟨2026, 9, 1⟩ 4 = .erfuellt ∧
+    praxiseinheit ⟨2026, 9, 1⟩ 4 ⟨2026, 9, 1⟩ none 0 = .nichtErforderlich ∧
+    praxiseinheit ⟨2026, 9, 1⟩ 6 ⟨2026, 9, 1⟩ none 0 = .erfuellt := by
   decide
 
 /-! ## Hundeabgabe in Wien -/

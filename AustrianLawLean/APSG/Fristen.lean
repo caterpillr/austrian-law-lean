@@ -72,16 +72,15 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.APSG.Fristen
 
 open Grundlagen
-open WG.Zeit
 
 /-- § 6 Abs 3: Die Hemmung dauert vom Beginn bis zum Tag der Entlassung, beide mitgezählt (Annahme 1):
     so viele Tage verlängert sie eine Frist. -/
-def hemmungTage (beginn ende : Datum) : Nat := tagNr ende + 1 - tagNr beginn
+def hemmungTage (beginn ende : Datum) : Nat := Datum.toTag ende + 1 - Datum.toTag beginn
 
 /-- § 6 Abs 1: Neues Ende einer gehemmten Frist (als Tageszahl). Endet die Frist vor dem Dienstbeginn,
     bleibt sie; sonst verlängert sie sich um die Dauer der Hemmung. -/
 def gehemmtesEnde (fristEnde : Nat) (beginn ende : Datum) : Nat :=
-  if fristEnde < tagNr beginn then fristEnde else fristEnde + hemmungTage beginn ende
+  if fristEnde < Datum.toTag beginn then fristEnde else fristEnde + hemmungTage beginn ende
 
 /-- § 6 Abs 1 Z 1: Fristen für die Geltendmachung von Ansprüchen werden in jedem Fall gehemmt. -/
 def anspruchsfristEnde (fristEnde : Nat) (beginn ende : Datum) : Nat := gehemmtesEnde fristEnde beginn ende
@@ -120,25 +119,25 @@ def wiederantrittEntlassungsgrund (werktageNachEntlassung : Nat) (verschuldet : 
 /-- Eine laufende Kündigungsfrist bis 31. Oktober 2027; Grundwehrdienst vom 1. Juli bis 31. Dezember
     2027 (184 Tage). -/
 def beispielKuendigung : Kuendigung :=
-  { fristEnde := tagNr ⟨2027, 10, 31⟩, fristLief := true, mitteilungNachTagen := 3 }
+  { fristEnde := Datum.toTag ⟨2027, 10, 31⟩, fristLief := true, mitteilungNachTagen := 3 }
 
 /-- Befund: Die Kündigungsfrist endet erst 184 Tage später (Tag nach dem Dienst gerechnet). -/
 theorem kuendigungsfrist_beispiel :
-    kuendigungsfristEnde beispielKuendigung ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = tagNr ⟨2027, 10, 31⟩ + 184 ∧
+    kuendigungsfristEnde beispielKuendigung ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩ = Datum.toTag ⟨2027, 10, 31⟩ + 184 ∧
     kuendigungsfristEnde { beispielKuendigung with mitteilungNachTagen := 15 } ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩
-      = tagNr ⟨2027, 10, 31⟩ ∧
+      = Datum.toTag ⟨2027, 10, 31⟩ ∧
     kuendigungsfristEnde { beispielKuendigung with gerichtStelltGrundFest := true } ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩
-      = tagNr ⟨2027, 10, 31⟩ ∧
-    kuendigungsfristEnde { beispielKuendigung with fristEnde := tagNr ⟨2027, 6, 30⟩ } ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩
-      = tagNr ⟨2027, 6, 30⟩ := by
+      = Datum.toTag ⟨2027, 10, 31⟩ ∧
+    kuendigungsfristEnde { beispielKuendigung with fristEnde := Datum.toTag ⟨2027, 6, 30⟩ } ⟨2027, 7, 1⟩ ⟨2027, 12, 31⟩
+      = Datum.toTag ⟨2027, 6, 30⟩ := by
   decide
 
 /-- Befund: Eine gehemmte Frist verlängert sich um genau die Dienstdauer, wenn sie nicht vor dem
     Dienstbeginn endet. -/
 theorem hemmung_verlaengert_um_dienstdauer (fristEnde : Nat) (beginn ende : Datum)
-    (h : tagNr beginn ≤ fristEnde) :
+    (h : Datum.toTag beginn ≤ fristEnde) :
     gehemmtesEnde fristEnde beginn ende = fristEnde + hemmungTage beginn ende := by
-  have : ¬ fristEnde < tagNr beginn := Nat.not_lt.mpr h
+  have : ¬ fristEnde < Datum.toTag beginn := Nat.not_lt.mpr h
   simp [gehemmtesEnde, this]
 
 /-- Befund: Die Hemmung verkürzt eine Frist nie. -/
@@ -159,7 +158,7 @@ theorem ohne_mitteilung_keine_hemmung (k : Kuendigung) (h : 14 < k.mitteilungNac
 
 /-- Befund: Die Fristen für Ansprüche aus dem Arbeitsverhältnis sind nicht an eine Mitteilung geknüpft:
     eine Frist, die nach dem Dienstbeginn endet, endet um die Dienstdauer später. -/
-theorem anspruchsfrist_immer_gehemmt (fristEnde : Nat) (beginn ende : Datum) (h : tagNr beginn ≤ fristEnde) :
+theorem anspruchsfrist_immer_gehemmt (fristEnde : Nat) (beginn ende : Datum) (h : Datum.toTag beginn ≤ fristEnde) :
     anspruchsfristEnde fristEnde beginn ende = fristEnde + hemmungTage beginn ende :=
   hemmung_verlaengert_um_dienstdauer fristEnde beginn ende h
 

@@ -158,11 +158,11 @@ def beginn (t : Tat) : Nat :=
 /-- § 31 Abs 2 bis 4: Letzter Tag der Frist ohne die Obergrenze des Abs 5: Beginn plus Jahre plus
     Hemmungstage. -/
 def grundEnde (t : Tat) : Nat :=
-  (plusJahre (AustrianLawLean.BAO.Fristen.Datum.ofTag (beginn t)) (fristJahre t.art)).toTag + t.hemmungTage
+  (plusJahre (AustrianLawLean.AVG.Fristen.Datum.ofTag (beginn t)) (fristJahre t.art)).toTag + t.hemmungTage
 
 /-- § 31 Abs 5: Obergrenze bei der Finanzstrafbehörde: zehn Jahre ab Beginn plus Zeit nach Abs 4 lit c. -/
 def absolutesEnde (t : Tat) : Nat :=
-  (plusJahre (AustrianLawLean.BAO.Fristen.Datum.ofTag (beginn t)) 10).toTag + t.davonLitC
+  (plusJahre (AustrianLawLean.AVG.Fristen.Datum.ofTag (beginn t)) 10).toTag + t.davonLitC
 
 /-- § 31 Abs 3 bis 5: Letzter Tag, bis zu dem die Tat strafbar ist: Frist mit Hemmung, bei vorsätzlicher
     Folgetat nicht vor deren Ende, bei der Finanzstrafbehörde nie über die Obergrenze des Abs 5. -/

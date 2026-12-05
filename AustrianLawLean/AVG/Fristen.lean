@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Fristen im Verwaltungsverfahren (§§ 32, 33 AVG)
 
@@ -56,6 +58,10 @@ Abfrage: `ris.py judikatur "AVG §33" --gericht Vwgh` (522 Treffer, die ersten z
 * **Monatsende (`plusMonate`):** Fristbeginn am 31. Jänner plus ein Monat endet am 28. Februar
   (`monatsfrist_ende_klemmt`).
 
+**Datum:** Der Datumstyp, die Tageszählung (`toTag`) und die Monatsrechnung (`plusMonate`, `plusJahre`) liegen
+im Kalendermodul `Grundlagen/Datum.lean`; dieses Modul leitet sie weiter und hält die Rechtsfolgen aus
+§§ 32, 33 AVG (Wochentag, Kalender mit Feiertagen, Verschiebung).
+
 **Annahmen:** Zeiten sind ganze Tage (Tag 0 ist der 1. Jänner 2000); Fristen laufen bis zum Ablauf des
 Endtags. Welche Tage gesetzliche Feiertage sind, einschließlich Karfreitag und 24. Dezember, liefert
 der Aufrufer als Liste (`Kalender.freieTage`); die Beispiele verwenden die Feiertage der Jahre 2026
@@ -77,51 +83,34 @@ namespace AustrianLawLean.AVG.Fristen
 /-- Ein Kalendertag als Zählung ab dem 1. Jänner 2000 (Tag 0, ein Samstag). -/
 abbrev Tag := Nat
 
-/-- Ein Kalenderdatum (Jahr ab 2000, Monat 1 bis 12, Tag 1 bis 31). -/
-structure Datum where
-  /-- Jahr (mindestens 2000). -/
-  jahr : Nat
-  /-- Monat 1 bis 12. -/
-  monat : Nat
-  /-- Tag des Monats. -/
-  tag : Nat
-  deriving DecidableEq, Repr
+/-- Ein Kalenderdatum: der gemeinsame Datumstyp `Grundlagen.Datum` (Jahr ab 2000 für die Tageszählung). -/
+abbrev Datum := Grundlagen.Datum
 
-/-- Gregorianisches Schaltjahr. -/
-def istSchaltjahr (j : Nat) : Bool := j % 4 == 0 && (j % 100 != 0 || j % 400 == 0)
+/-- Gregorianisches Schaltjahr (Weiterleitung an `Grundlagen.Datum.schaltjahr`). -/
+abbrev istSchaltjahr (j : Nat) : Bool := Grundlagen.Datum.schaltjahr j
 
-/-- Länge des Monats `m` im Jahr `j` in Tagen. -/
-def tageImMonat (j m : Nat) : Nat :=
-  match m with
-  | 2 => if istSchaltjahr j then 29 else 28
-  | 4 => 30
-  | 6 => 30
-  | 9 => 30
-  | 11 => 30
-  | _ => 31
+/-- Länge des Monats `m` im Jahr `j` in Tagen (Weiterleitung an `Grundlagen.Datum.tageImMonat`). -/
+abbrev tageImMonat (j m : Nat) : Nat := Grundlagen.Datum.tageImMonat j m
 
 /-- Länge des Jahres `j` in Tagen. -/
 def tageImJahr (j : Nat) : Nat := if istSchaltjahr j then 366 else 365
 
-/-- Tageszahl ab dem 1. Jänner 2000 (nur für Jahre ab 2000 sinnvoll). -/
-def Datum.toTag (d : Datum) : Tag :=
-  (List.range (d.jahr - 2000)).foldl (fun s i => s + tageImJahr (2000 + i)) 0
-  + (List.range (d.monat - 1)).foldl (fun s i => s + tageImMonat d.jahr (i + 1)) 0
-  + d.tag - 1
+/-- Tageszahl ab dem 1. Jänner 2000 (Weiterleitung an `Grundlagen.Datum.toTag`, geschlossene Formel). -/
+abbrev Datum.toTag (d : Datum) : Tag := Grundlagen.Datum.toTag d
+
+/-- Das Datum zur Tageszahl `t` (Umkehrung von `toTag`, Weiterleitung an `Grundlagen.Datum.ofTag`). -/
+abbrev Datum.ofTag (t : Tag) : Datum := Grundlagen.Datum.ofTag t
 
 /-- Kurzform: Tageszahl des Datums `tt.mm.jjjj`. -/
 def tagNr (j m t : Nat) : Tag := Datum.toTag ⟨j, m, t⟩
 
 /-- § 32 Abs 2 AVG für Monate: Ende der nach `n` Monaten bestimmten Frist, die an `d` begonnen hat.
-    Fehlt der Tag im letzten Monat, endet die Frist am letzten Tag dieses Monats. -/
-def plusMonate (d : Datum) (n : Nat) : Datum :=
-  let gm := d.monat - 1 + n
-  let j := d.jahr + gm / 12
-  let m := gm % 12 + 1
-  ⟨j, m, min d.tag (tageImMonat j m)⟩
+    Fehlt der Tag im letzten Monat, endet die Frist am letzten Tag dieses Monats
+    (`Grundlagen.Datum.plusMonate`). -/
+abbrev plusMonate (d : Datum) (n : Nat) : Datum := Grundlagen.Datum.plusMonate d n
 
-/-- § 32 Abs 2 AVG für Jahre. -/
-def plusJahre (d : Datum) (n : Nat) : Datum := plusMonate d (12 * n)
+/-- § 32 Abs 2 AVG für Jahre (`Grundlagen.Datum.plusJahre`). -/
+abbrev plusJahre (d : Datum) (n : Nat) : Datum := Grundlagen.Datum.plusJahre d n
 
 /-- Wochentag als Zahl: 0 Montag bis 6 Sonntag (Tag 0, der 1. Jänner 2000, war ein Samstag). -/
 def wtNr (t : Tag) : Nat := (t + 5) % 7

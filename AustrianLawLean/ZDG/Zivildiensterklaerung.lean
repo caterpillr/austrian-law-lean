@@ -86,11 +86,11 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §1"` beim VwGH (11 Treffer).
   `NOeJagdG.Jagdkarte` (Jagdkarte, § 61 Abs 1 Z 2a) an.
 
 **Annahmen:** (1) Tage sind Kalendertage, der Tag der Entlassung gilt als letzter Tag des Ruhens, das
-Fristende der Drei-Jahres- und Ein-Jahres-Frist nach § 32 Abs 2 AVG (`Zeit.plusMonate`). (2) Verzicht
+Fristende der Drei-Jahres- und Ein-Jahres-Frist nach § 32 Abs 2 AVG (`Datum.plusMonate`). (2) Verzicht
 (§ 1 Abs 2 Satz 1) wirkt nur auf die Gewährleistung, nicht auf Ruhen oder Wirksamkeit; das Modell
 berechnet die Gewährleistung (`gewaehrleistetBis`), ohne sie zur Voraussetzung zu machen. (3) Die
 Hemmung der Einjahresfrist durch Einsatzpräsenzdienst ist nicht modelliert. (4) Nach § 1 Abs 4 Satz 2 tritt
-die Wirkung „nach Ablauf eines Jahres“ ein; `wirksamAb` nennt den Tag des Fristendes (`Zeit.plusMonate`
+die Wirkung „nach Ablauf eines Jahres“ ein; `wirksamAb` nennt den Tag des Fristendes (`Datum.plusMonate`
 um zwölf Monate), streng nach dem Wortlaut wäre es der darauffolgende Tag. Die Abweichung beträgt einen
 Tag.
 
@@ -109,7 +109,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ZDG.Zivildiensterklaerung
 
 open Grundlagen
-open WG.Zeit
 open WG.Stellung (Eignung)
 
 /-- Was für die Beurteilung einer Zivildiensterklärung zu wissen ist. -/
@@ -142,16 +141,16 @@ def ruhtWegenEinberufung (l : Lage) (t : Datum) : Bool :=
   match l.zustellung with
   | none => false
   | some z =>
-    tagNr z ≤ tagNr t + 2 &&
+    Datum.toTag z ≤ Datum.toTag t + 2 &&
       (match l.ende with
         | none => true
-        | some e => tagNr t ≤ tagNr e)
+        | some e => Datum.toTag t ≤ Datum.toTag e)
 
 /-- § 1 Abs 2 Satz 3: Wurde der Grundwehrdienst nach der Einberufung vollständig geleistet, ruht das
     Recht darüber hinaus drei Jahre ab dem Einberufungstag. -/
 def ruhtNachGrundwehrdienst (l : Lage) (t : Datum) : Bool :=
   match l.zustellung, l.gwdEinberufungstag with
-  | some z, some d => tagNr z ≤ tagNr t + 2 && tagNr t ≤ tagNr (plusMonate d 36)
+  | some z, some d => Datum.toTag z ≤ Datum.toTag t + 2 && Datum.toTag t ≤ Datum.toTag (Datum.plusMonate d 36)
   | _, _ => false
 
 /-- § 1 Abs 2 Satz 2 und 3: Das Recht ruht am Tag `t`. -/
@@ -160,11 +159,11 @@ def ruht (l : Lage) (t : Datum) : Bool := ruhtWegenEinberufung l t || ruhtNachGr
 /-- § 1 Abs 2 Satz 1: Bis zu diesem Tag ist die Ausübung mindestens gewährleistet (sechs Monate nach
     Abschluss des Stellungsverfahrens, bei dem man erstmals tauglich befunden wurde), außer bei
     ausdrücklichem schriftlichen Verzicht. -/
-def gewaehrleistetBis (stellungAbgeschlossen : Datum) : Datum := plusMonate stellungAbgeschlossen 6
+def gewaehrleistetBis (stellungAbgeschlossen : Datum) : Datum := Datum.plusMonate stellungAbgeschlossen 6
 
 /-- § 1 Abs 2 Satz 4: Die Behörde muss mindestens 21 Tage vor Zustellung informieren. -/
 def informationRechtzeitig (information zustellung : Datum) : Bool :=
-  tagNr information + 21 ≤ tagNr zustellung
+  Datum.toTag information + 21 ≤ Datum.toTag zustellung
 
 /-- Die Mängel einer Zivildiensterklärung (§ 5a Abs 1 und 3). -/
 inductive Mangel where
@@ -194,7 +193,7 @@ def maengel (l : Lage) (t : Datum) : List Mangel :=
 /-- § 1 Abs 4 Satz 2: Wirkung der Erklärung: sofort, nach vollständig geleistetem Grundwehrdienst erst
     nach Ablauf eines Jahres (ohne Hemmung durch Einsatzpräsenzdienst). -/
 def wirksamAb (abgabe : Datum) (grundwehrdienstVollstaendig : Bool) : Datum :=
-  if grundwehrdienstVollstaendig then plusMonate abgabe 12 else abgabe
+  if grundwehrdienstVollstaendig then Datum.plusMonate abgabe 12 else abgabe
 
 /-- Ergebnis einer am Tag der Abgabe eingebrachten Erklärung. -/
 inductive Ausgang where
@@ -215,7 +214,7 @@ def ausgang (l : Lage) (t : Datum) : Ausgang :=
 /-- § 5 Abs 5: Ende des Waffenverbots (15 Jahre ab Eintritt der Zivildienstpflicht), sofern die
     Feststellung nach dem 30. September 2005 getroffen wurde; sonst gilt die Bestimmung nicht (`none`). -/
 def waffenverbotBis (feststellung eintritt : Datum) : Option Datum :=
-  if tagNr ⟨2005, 9, 30⟩ < tagNr feststellung then some (plusMonate eintritt 180) else none
+  if Datum.toTag ⟨2005, 9, 30⟩ < Datum.toTag feststellung then some (Datum.plusMonate eintritt 180) else none
 
 /-- Beispiel: Zustellung des Einberufungsbefehls am 1. März 2027. Das Recht ruht ab 27. Februar (zweiter
     Tag davor) bis zur Entlassung am 31. August 2027. -/
@@ -242,7 +241,7 @@ theorem ruhen_beginnt_zwei_tage_vor_zustellung :
 /-- Befund (VwGH 2013/11/0099): Ein späterer Einberufungstermin ist keine ersatzlose Behebung und
     beendet das Ruhen nicht: ohne `ende` ruht das Recht ab dem zweiten Tag vor der Zustellung für
     alle späteren Tage. -/
-theorem verlegung_beendet_ruhen_nicht (z t : Datum) (hz : tagNr z ≤ tagNr t + 2) :
+theorem verlegung_beendet_ruhen_nicht (z t : Datum) (hz : Datum.toTag z ≤ Datum.toTag t + 2) :
     ruht { zustellung := some z, ende := none } t = true := by
   simp [ruht, ruhtWegenEinberufung, hz]
 

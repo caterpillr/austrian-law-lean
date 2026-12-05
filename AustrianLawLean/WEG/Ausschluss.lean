@@ -265,7 +265,7 @@ theorem beeintraechtigter_weg :
 /-- § 36 Abs 4 Satz 2: Die Versteigerung ist erst nach Ablauf von drei Monaten nach Eintritt der
     Rechtskraft möglich: `heute` liegt nach dem Fristende. -/
 def versteigerungMoeglich (rechtskraft heute : Tag) : Bool :=
-  !(heute.hoechstens (rechtskraft.plusMonate 3))
+  !(heute.hoechstens (rechtskraft.plusMonateRoh 3))
 
 /-- Rechtskraft am 10. Jänner 2027: Am 10. April ist die Frist noch nicht abgelaufen, am 11. April ja. -/
 theorem versteigerung_nach_drei_monaten :

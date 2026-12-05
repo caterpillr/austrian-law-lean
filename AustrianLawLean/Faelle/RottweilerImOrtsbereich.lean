@@ -81,12 +81,12 @@ open TSchG NOeHHG WrTHG HAG ABGB.HaftungDritte
     Übernahme am 15. August (§ 24a Abs 4); wäre sie am 15. September erfolgt, wäre sie rechtzeitig. Rocco war
     mit drei Monaten gekennzeichnet (§ 24a Abs 3). -/
 theorem clemens_bund :
-    Hundehaltung.sachkunde 20260815 2 = .nichtErfuellt ∧
-    Hundehaltung.sachkunde 20260815 4 = .erfuellt ∧
-    Hundehaltung.praxiseinheit 20260815 8 20261204 none 0 = .erfuellt ∧
-    Hundehaltung.praxiseinheit 20260815 8 20270901 none 0 = .nichtErfuellt ∧
-    Hundehaltung.meldungRechtzeitig 20260815 20260920 = false ∧
-    Hundehaltung.meldungRechtzeitig 20260815 20260915 = true ∧
+    Hundehaltung.sachkunde ⟨2026, 8, 15⟩ 2 = .nichtErfuellt ∧
+    Hundehaltung.sachkunde ⟨2026, 8, 15⟩ 4 = .erfuellt ∧
+    Hundehaltung.praxiseinheit ⟨2026, 8, 15⟩ 8 ⟨2026, 12, 4⟩ none 0 = .erfuellt ∧
+    Hundehaltung.praxiseinheit ⟨2026, 8, 15⟩ 8 ⟨2027, 9, 1⟩ none 0 = .nichtErfuellt ∧
+    Hundehaltung.meldungRechtzeitig ⟨2026, 8, 15⟩ ⟨2026, 9, 20⟩ = false ∧
+    Hundehaltung.meldungRechtzeitig ⟨2026, 8, 15⟩ ⟨2026, 9, 15⟩ = true ∧
     Hundehaltung.kennzeichnungRechtzeitig 3 = true := by
   decide
 

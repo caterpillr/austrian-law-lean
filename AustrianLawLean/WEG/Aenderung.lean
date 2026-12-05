@@ -328,7 +328,7 @@ def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : T
       | some w => w.formgerecht && innerhalb v.zugang w.tag 2
       | none => false
     if wirksam then .widersprochen
-    else if heute.hoechstens (v.zugang.plusMonate 2) then .fristLaeuft
+    else if heute.hoechstens (v.zugang.plusMonateRoh 2) then .fristLaeuft
     else .zustimmungFingiert
 
 /-- Die Verständigung kam am 10. Jänner 2027 an. -/
@@ -378,7 +378,7 @@ theorem widerspruch_verhindert_fiktion (art : Art) (v : Verstaendigung) (w : Wid
 /-- Eine Fiktion tritt nie ein, solange die Frist läuft: Wer vor dem Ablauf fragt, bekommt nie
     „Zustimmung gilt“. -/
 theorem fiktion_nie_vor_fristablauf (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag)
-    (h : heute.hoechstens (v.zugang.plusMonate 2) = true) :
+    (h : heute.hoechstens (v.zugang.plusMonateRoh 2) = true) :
     fiktion art v w heute ≠ .zustimmungFingiert := by
   unfold fiktion
   simp only [h]

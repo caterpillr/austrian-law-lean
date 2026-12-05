@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Bundesland
 import AustrianLawLean.Grundlagen.Uhrzeit
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Jugendschutz
 import AustrianLawLean.ABGB.Eigentum
@@ -517,7 +518,6 @@ import AustrianLawLean.Fragen.Wehrpflicht
 import AustrianLawLean.WG.Aufschub
 import AustrianLawLean.WG.Stellung
 import AustrianLawLean.WG.Wehrpflicht
-import AustrianLawLean.WG.Zeit
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Zivildiensterklaerung
 import AustrianLawLean.Faelle.Basiskonto

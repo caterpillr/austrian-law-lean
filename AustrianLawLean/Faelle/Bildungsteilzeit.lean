@@ -91,26 +91,26 @@ theorem katharina_vereinbarung : teilzeit vereinbarung zeit true = .zulaessig :=
 /-- Teil 2: Für Jänner 2027 gilt `nurBeihilfe`; es gibt kein Bildungsteilzeitgeld nach § 26a AlVG,
     auch wenn alles andere (Anwartschaft, Stunden, Betrieb) erfüllt wäre. -/
 theorem katharina_kein_altes_geld :
-    rechtslage 20270101 {} = .nurBeihilfe ∧
-    bildungsteilzeitgeld (rechtslage 20270101 {}) eva 76 = .keiner .aufgehoben := by decide
+    rechtslage ⟨2027, 1, 1⟩ {} = .nurBeihilfe ∧
+    bildungsteilzeitgeld (rechtslage ⟨2027, 1, 1⟩ {}) eva 76 = .keiner .aufgehoben := by decide
 
 /-- Teil 3: Eva fällt unter das Übergangsrecht (vereinbart 20. 2. 2025, Maßnahme ab 1. 5. 2025) und
     bekommt 11,40 Euro täglich (Grundbetrag). -/
 theorem eva_uebergangsrecht :
-    rechtslage 20250501 { vereinbart := some 20250220, massnahmeBeginn := some 20250501 }
+    rechtslage ⟨2025, 5, 1⟩ { vereinbart := some ⟨2025, 2, 20⟩, massnahmeBeginn := some ⟨2025, 5, 1⟩ }
       = .uebergangsrecht ∧
     bildungsteilzeitgeld
-      (rechtslage 20250501 { vereinbart := some 20250220, massnahmeBeginn := some 20250501 })
+      (rechtslage ⟨2025, 5, 1⟩ { vereinbart := some ⟨2025, 2, 20⟩, massnahmeBeginn := some ⟨2025, 5, 1⟩ })
       eva 76 = .gebuehrt 1140 := by decide
 
 /-- Teil 3: Jonas vereinbarte am 10. 3. 2025, die Maßnahme begann am 1. April 2025: kein
     Übergangsrecht, also kein Bildungsteilzeitgeld nach § 26a AlVG (möglich bleibt nur die
     Weiterbildungsbeihilfe nach § 37e AMSG als Ermessensleistung). -/
 theorem jonas_nur_beihilfe :
-    rechtslage 20250401 { vereinbart := some 20250310, massnahmeBeginn := some 20250401 }
+    rechtslage ⟨2025, 4, 1⟩ { vereinbart := some ⟨2025, 3, 10⟩, massnahmeBeginn := some ⟨2025, 4, 1⟩ }
       = .nurBeihilfe ∧
     bildungsteilzeitgeld
-      (rechtslage 20250401 { vereinbart := some 20250310, massnahmeBeginn := some 20250401 })
+      (rechtslage ⟨2025, 4, 1⟩ { vereinbart := some ⟨2025, 3, 10⟩, massnahmeBeginn := some ⟨2025, 4, 1⟩ })
       eva 76 = .keiner .aufgehoben := by decide
 
 /-- Teil 4: 15 statt 25 Stunden sind mehr als die Hälfte der Normalarbeitszeit. -/
@@ -122,7 +122,7 @@ theorem variante_zu_weit :
     mit der Weiterbildungsbeihilfe nach § 37e AMSG). -/
 theorem variante_karenz :
     karenz { dauer := 3, arbeitsverhaeltnis := 48 } = .zulaessig ∧
-    weiterbildungsgeld (rechtslage 20270101 {})
+    weiterbildungsgeld (rechtslage ⟨2027, 1, 1⟩ {})
       { alter := 34, zeiten := ⟨100, 52⟩, wochenstunden := 20, beschaeftigtMonate := 48 } 3000
       = .keiner .aufgehoben := by decide
 

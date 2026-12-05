@@ -2,6 +2,7 @@ import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.BVG.Gesetzgebung
 import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Eintragungsverfahren und Ergebnis eines Volksbegehrens (Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018)
@@ -90,6 +91,10 @@ VfGH (abgefragt: `ris.py judikatur "B-VG Art41"`, `"VolksbegehrenG 2018 §7"`, `
   Eintragungszeitraums 16 wird, ist stimmberechtigt, wenn die Person zum Stichtag in der Wählerevidenz
   stand; ein Tag später geboren nicht. Dass die Wählerevidenz schon Personen ab dem 15. Lebensjahr im Jahr
   der Eintragung erfasst (§ 2 Abs 1 WEviG), macht das möglich.
+* **Lebensalter mit Schalttagsregel (Stand 5. 12. 2026):** Das Alter rechnet `Grundlagen.Datum.lebensalter`
+  (§ 902 Abs 2 ABGB: wer am 29. Februar geboren ist, vollendet das Lebensjahr in einem Nicht-Schaltjahr am
+  28. Februar). Die frühere eigene Altersfunktion dieses Moduls hatte die Regel nicht und ließ so ein Kind
+  erst am 1. März das Lebensjahr vollenden; die Fälle in `Faelle/Volksbegehren.lean` berührt das nicht.
 * **Wohnsitzwechsel ändert nichts (`land_aendert_stimmberechtigung_nicht`):** Die Stimmberechtigung hängt
   nur an Wahlrecht und Wählerevidenz zum Stichtag, nicht daran, in welchem Land die Person wohnt.
 * **Auslandsösterreicher (`auslandsoesterreicherin_braucht_antrag`):** Sie sind nur stimmberechtigt, wenn
@@ -147,16 +152,11 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VoBG.Eintragung
 
 open AVG.Fristen (Tag Datum Kalender wtNr plusMonate)
+open Grundlagen.Datum (lebensalter)
 open NRWO.Wahlrecht (wahlberechtigt)
 open BVG.Gesetzgebung (laenderMitSechstel gelangtAnNationalrat Initiative)
 
 /-! ## Wer ist stimmberechtigt? -/
-
-/-- Vollendete Lebensjahre am Tag `tag` (Geburtstag zählt schon am Geburtstag). Für den 29. Februar
-    nicht gesondert behandelt. -/
-def lebensalter (geburt tag : Datum) : Nat :=
-  (tag.jahr - geburt.jahr) -
-    (if tag.monat < geburt.monat ∨ (tag.monat = geburt.monat ∧ tag.tag < geburt.tag) then 1 else 0)
 
 /-- Eine Person, die beim Volksbegehren unterschrieben hat oder unterschreiben will, mit den Daten, die
     für die Stimmberechtigung zählen. -/

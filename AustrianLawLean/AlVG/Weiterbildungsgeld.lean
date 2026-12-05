@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.AVRAG.Weiterbildung
 
@@ -121,7 +122,7 @@ Rechtsprechung.
   gab es den Satz, Bruchteile nichts (`btz_bruchteile`).
 
 **Annahmen:** (1) Zeiträume in Tagen, ein Jahr sind 365 Tage, zwei Jahre 730 Tage (das Gesetz sagt
-„ein Jahr“ und „zwei Jahre“; die Tageszählung ist Annahme). (2) Datumsangaben als Zahl `JJJJMMTT`.
+„ein Jahr“ und „zwei Jahre“; die Tageszählung ist Annahme). (2) Datumsangaben als `Grundlagen.Datum` (früher als Zahl `JJJJMMTT`).
 (3) Bildungsteilzeitgeld je Stunde und Tag in Cent ist ein Parameter, der um den jährlichen
 Anpassungsfaktor (§ 108f ASVG) aufgewertet ist; der Gesetzesbetrag 0,76 Euro (76 Cent) ist nur der
 Grundbetrag, die Aufwertung für 2025 ist nicht aus dem RIS belegt und wird nicht hochgerechnet.
@@ -155,17 +156,17 @@ namespace AustrianLawLean.AlVG.Weiterbildungsgeld
 
 open AlVG.Arbeitslosengeld
 
-/-- Datum als Zahl `JJJJMMTT`; die Reihenfolge der Zahlen ist die Reihenfolge der Tage. -/
-abbrev Datum := Nat
+/-- Kalendertag: der gemeinsame Datumstyp `Grundlagen.Datum`; verglichen wird mit `Grundlagen.Datum.le` und `Grundlagen.Datum.lt`. -/
+abbrev Datum := Grundlagen.Datum
 
 /-- § 80 Abs 19 AlVG: Letzter Tag, an dem die §§ 26 und 26a galten: 31. März 2025. -/
-def letzterGeltungstag : Datum := 20250331
+def letzterGeltungstag : Datum := ⟨2025, 3, 31⟩
 
 /-- § 81 Abs 19 Satz 2 AlVG: Spätester Tag der Vereinbarung: 28. Februar 2025. -/
-def spaetesteVereinbarung : Datum := 20250228
+def spaetesteVereinbarung : Datum := ⟨2025, 2, 28⟩
 
 /-- § 81 Abs 19 Satz 2 AlVG: Spätester Beginn der Bildungsmaßnahme: 31. Mai 2025. -/
-def spaetesterMassnahmenbeginn : Datum := 20250531
+def spaetesterMassnahmenbeginn : Datum := ⟨2025, 5, 31⟩
 
 /-- Angaben für das Übergangsrecht nach § 81 Abs 19 AlVG. -/
 structure Uebergang where
@@ -183,10 +184,10 @@ structure Uebergang where
     Maßnahme spätestens am 31. Mai 2025 beginnt (Satz 2). -/
 def uebergangErfuellt (u : Uebergang) : Bool :=
   (match u.bezugBegonnen with
-   | some d => decide (d ≤ letzterGeltungstag)
+   | some d => Grundlagen.Datum.le d letzterGeltungstag
    | none => false) ||
   (match u.vereinbart, u.massnahmeBeginn with
-   | some v, some m => decide (v ≤ spaetesteVereinbarung) && decide (m ≤ spaetesterMassnahmenbeginn)
+   | some v, some m => Grundlagen.Datum.le v spaetesteVereinbarung && Grundlagen.Datum.le m spaetesterMassnahmenbeginn
    | _, _ => false)
 
 /-- Welche Rechtslage für einen Bezugszeitraum gilt. -/
@@ -204,7 +205,7 @@ inductive Rechtslage where
 /-- § 80 Abs 19 und § 81 Abs 19 AlVG: Rechtslage für einen Zeitraum, der am Tag `zeitraum` liegt.
     Bis einschließlich 31. März 2025 gelten die §§ 26, 26a; später nur nach Übergangsrecht. -/
 def rechtslage (zeitraum : Datum) (u : Uebergang) : Rechtslage :=
-  if zeitraum ≤ letzterGeltungstag then .altesRecht
+  if Grundlagen.Datum.le zeitraum letzterGeltungstag then .altesRecht
   else if uebergangErfuellt u then .uebergangsrecht
   else .nurBeihilfe
 
@@ -390,14 +391,15 @@ def bildungsteilzeitgeld (r : Rechtslage) (a : BtzAntrag) (satzCent : Nat) : Ans
 
 /-- Nach dem 31. März 2025 gelten die §§ 26, 26a ohne Übergangsrecht nicht mehr (§ 80 Abs 19); es bleibt nur die Beihilfe nach § 37e AMSG. -/
 theorem rechtslage_nach_aufhebung (zeitraum : Datum) (u : Uebergang)
-    (hz : letzterGeltungstag < zeitraum) (hu : uebergangErfuellt u = false) :
+    (hz : Grundlagen.Datum.lt letzterGeltungstag zeitraum = true) (hu : uebergangErfuellt u = false) :
     rechtslage zeitraum u = .nurBeihilfe := by
   unfold rechtslage
-  have : ¬ zeitraum ≤ letzterGeltungstag := Nat.not_le.mpr hz
+  have : Grundlagen.Datum.le zeitraum letzterGeltungstag = false :=
+    Grundlagen.Datum.le_eq_false_of_lt _ _ hz
   simp [this, hu]
 
 /-- Bis zum 31. März 2025 gilt das alte Recht, unabhängig vom Übergangsrecht. -/
-theorem rechtslage_bis_ende (zeitraum : Datum) (u : Uebergang) (hz : zeitraum ≤ letzterGeltungstag) :
+theorem rechtslage_bis_ende (zeitraum : Datum) (u : Uebergang) (hz : Grundlagen.Datum.le zeitraum letzterGeltungstag = true) :
     rechtslage zeitraum u = .altesRecht := by
   simp [rechtslage, hz]
 
@@ -462,18 +464,18 @@ theorem btz_bruchteile (s : Nat) : btzTag 15 s = btzTag 10 s := by
     28. Februar 2025 mit Beginn der Maßnahme am 31. Mai 2025 (ja), am 1. Juni 2025 (nein), Vereinbarung
     am 1. März 2025 (nein), nichts angegeben (nein). -/
 theorem uebergang_beispiele :
-    uebergangErfuellt { bezugBegonnen := some 20250301 } = true ∧
-    uebergangErfuellt { bezugBegonnen := some 20250401 } = false ∧
-    uebergangErfuellt { vereinbart := some 20250228, massnahmeBeginn := some 20250531 } = true ∧
-    uebergangErfuellt { vereinbart := some 20250228, massnahmeBeginn := some 20250601 } = false ∧
-    uebergangErfuellt { vereinbart := some 20250301, massnahmeBeginn := some 20250501 } = false ∧
+    uebergangErfuellt { bezugBegonnen := some ⟨2025, 3, 1⟩ } = true ∧
+    uebergangErfuellt { bezugBegonnen := some ⟨2025, 4, 1⟩ } = false ∧
+    uebergangErfuellt { vereinbart := some ⟨2025, 2, 28⟩, massnahmeBeginn := some ⟨2025, 5, 31⟩ } = true ∧
+    uebergangErfuellt { vereinbart := some ⟨2025, 2, 28⟩, massnahmeBeginn := some ⟨2025, 6, 1⟩ } = false ∧
+    uebergangErfuellt { vereinbart := some ⟨2025, 3, 1⟩, massnahmeBeginn := some ⟨2025, 5, 1⟩ } = false ∧
     uebergangErfuellt {} = false := by decide
 
 /-- Alle drei Ausgänge der Rechtslage. -/
 theorem rechtslage_beispiele :
-    rechtslage 20250215 {} = .altesRecht ∧
-    rechtslage 20250801 { bezugBegonnen := some 20250310 } = .uebergangsrecht ∧
-    rechtslage 20270101 {} = .nurBeihilfe := by decide
+    rechtslage ⟨2025, 2, 15⟩ {} = .altesRecht ∧
+    rechtslage ⟨2025, 8, 1⟩ { bezugBegonnen := some ⟨2025, 3, 10⟩ } = .uebergangsrecht ∧
+    rechtslage ⟨2027, 1, 1⟩ {} = .nurBeihilfe := by decide
 
 /-- Ein Weiterbildungsgeld nach Übergangsrecht: 34 Jahre, 100 Wochen Beschäftigung, 20 Stunden
     Kurs, zwölf Monate im karenzierten Arbeitsverhältnis. Arbeitslosengeld 30 Euro: gebührt 30 Euro. -/
