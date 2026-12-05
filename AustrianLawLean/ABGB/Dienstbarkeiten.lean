@@ -47,16 +47,46 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Rechtssatz spricht von Grunddienstbarkeiten; die Übertragung auf Dienstbarkeiten insgesamt ist
   eine **Analogie**.
 
+Abgefragt (Review 6. 12. 2026, Norm § 523 ABGB): Für die Abwehr gilt anderes als für die Feststellung.
+
+* RS0012137 (ECLI:AT:OGH0002:1979:RS0012137, zuletzt 5 Ob 40/26g): „Die Negatorienklage kann auch vom
+  Minderheitseigentümer (Wohnungseigentümer) nicht nur gegen einen Dritten, sondern auch gegenüber
+  anderen Miteigentümern (Wohnungseigentümern) erhoben werden.“
+* RS0013199 (zuletzt 5 Ob 40/26g): „Auch wenn keine Benützungsregelung vorliegt kann bei Störung des
+  gemäß § 828 ABGB zustehenden Gebrauches der gestörte Miteigentümer im streitigen Verfahren sowohl
+  die Beseitigung als auch die Unterlassung der widerrechtlichen Maßnahmen des anderen
+  Miteigentümers verlangen.“
+* RS0012112: Jeder Miteigentümer sei „berechtigt, eigenmächtige Eingriffe (auch eines anderen
+  Miteigentümers) in das gemeinsame Eigentum mit der Eigentumsfreiheitsklage gegen der Störer -
+  gerichtet auf Beseitigung und Wiederherstellung des vorigen Zustandes - abzuwehren“.
+
+Im Modell: `Klageart`, `einzelneKlaegerLegitimiert`. Diese Rechtssätze handeln vom Miteigentum an
+der Sache (Eigentumsfreiheitsklage, Besitzstörung im Gemeinschaftsgebrauch); dass sie auf die
+Abwehr einer Überschreitung einer Dienstbarkeit durch den Berechtigten voll übertragbar sind, ist
+eine **Analogie**.
+
 Der Satz, dass die Dienstbarkeit der Wohnung aus dem Gebrauch und damit unter den Voraussetzungen
 des § 521 abzugrenzen ist, steht im Wortlaut; die Zuordnung eines konkreten Vertrags zu Gebrauch oder
 Fruchtgenuss ist Auslegung des Einzelfalls und hier Parameter.
 
+## Spannungen
+
+### Feststellung nur gemeinsam, Abwehr auch allein
+**Art:** Höchstgericht
+
+**Wortlaut:** § 523 ABGB: „Man kann gegen den Eigenthümer das Recht der Servitut behaupten; oder, der Eigenthümer kann sich über die Anmaßung einer Servitut beschweren.“ Der Wortlaut sagt nichts darüber, ob bei mehreren Miteigentümern jeder allein klagen darf (`NOR12018250`).
+
+**Rechtsprechung:** OGH, RS0101793: Die Feststellung einer Grunddienstbarkeit „kann nur einheitlich von allen Miteigentümern (des herrschenden Grundstücks) und gegen alle Miteigentümer (des dienenden Grundstücks) gemeinsam verlangt werden“. Dagegen RS0012112 und RS0013199: Jeder Miteigentümer darf Beseitigung und Unterlassung eigenmächtiger oder widerrechtlicher Eingriffe allein verlangen.
+
+**Modell:** `einzelneKlaegerLegitimiert` unterscheidet die Klagearten: `.feststellung` verlangt alle, `.unterlassungOderBeseitigung` nicht. Der Unterschied steht im Satz `einzelner_klaeger_legitimiert`.
+
 ## Befunde
 
-* **Alle oder keiner (`miteigentuemer_allein_unzulaessig`):** Wer als einzelner Miteigentümer des
-  herrschenden oder dienenden Grundstücks auf Feststellung klagt, hat nach RS0101793 keine
-  zulässige Klage (die Klage ist mangels Dispositionsbefugnis abzuweisen); nur die Gesamtheit
-  kann klagen. Das passt zu § 828 ABGB in `ABGB/Miteigentum.lean`.
+* **Alle oder keiner, aber nur für die Feststellung (`miteigentuemer_allein_unzulaessig`):** Wer als
+  einzelner Miteigentümer des herrschenden oder dienenden Grundstücks auf **Feststellung** klagt,
+  hat nach RS0101793 keine zulässige Klage; nur die Gesamtheit kann klagen. Für Unterlassung und
+  Beseitigung gilt das nicht: Dort klagt auch der einzelne Miteigentümer (`einzelner_klaeger_legitimiert`,
+  RS0012137, RS0013199). Das passt zu § 828 ABGB in `ABGB/Miteigentum.lean`.
 * **Wohnrecht oder Fruchtgenuss (`alle_teile_ohne_einschraenkung_ist_fruchtgenuss`):** Entscheidend
   ist, ob „alle bewohnbare Theile“ „ohne Einschränkung“ überlassen sind; dann ist es nach § 521 eine
   Fruchtnießung, sonst ein Wohnungsrecht als Gebrauchsrecht.
@@ -190,7 +220,28 @@ def traegtBeweis (_ : Klage) : Partei := .klaeger
 def feststellungsklageZulaessig (alleKlaeger alleBeklagt : Bool) : Bool :=
   alleKlaeger && alleBeklagt
 
+/-- Die Klagearten, bei denen die Rechtsprechung die Klagebefugnis mehrerer Miteigentümer
+    unterschiedlich beurteilt. -/
+inductive Klageart where
+  /-- Feststellung des (Nicht-)Bestehens der Dienstbarkeit (RS0101793). -/
+  | feststellung
+  /-- Abwehr einer Störung durch Unterlassung oder Beseitigung (RS0012112, RS0013199). -/
+  | unterlassungOderBeseitigung
+  deriving DecidableEq, Repr
+
+/-- Darf ein einzelner Miteigentümer (ohne die übrigen) klagen? Nur die Frage der
+    Klagebefugnis; ob die Klage in der Sache Erfolg hat, sagt das Modell nicht. -/
+def einzelneKlaegerLegitimiert : Klageart → Bool
+  | .feststellung => false
+  | .unterlassungOderBeseitigung => true
+
 /-! ### Sätze -/
+
+/-- RS0101793 gegen RS0012112 und RS0013199: Die Feststellung braucht alle Kläger, Unterlassung
+    und Beseitigung nicht. -/
+theorem einzelner_klaeger_legitimiert :
+    einzelneKlaegerLegitimiert .feststellung = false ∧
+    einzelneKlaegerLegitimiert .unterlassungOderBeseitigung = true := by decide
 
 /-- § 523 ABGB: In beiden Klagen trägt der Kläger die Beweislast, und die Beweisthemen
     unterscheiden sich. -/
@@ -205,8 +256,8 @@ theorem alle_teile_ohne_einschraenkung_ist_fruchtgenuss (a b : Bool) :
     wohnrechtArt a b = .fruchtgenuss ↔ (a = true ∧ b = true) := by
   cases a <;> cases b <;> simp [wohnrechtArt]
 
-/-- RS0101793: Klagt nur ein Teil der Miteigentümer oder wird nur ein Teil verklagt, ist die Klage
-    nicht zulässig. -/
+/-- RS0101793: Klagt auf Feststellung nur ein Teil der Miteigentümer oder wird nur ein Teil
+    verklagt, ist die Klage nicht zulässig. -/
 theorem miteigentuemer_allein_unzulaessig (a b : Bool) (h : a = false ∨ b = false) :
     feststellungsklageZulaessig a b = false := by
   rcases h with h | h <;> simp [feststellungsklageZulaessig, h]

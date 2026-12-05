@@ -20,7 +20,8 @@ im Monat, 14 Mal im Jahr, also im Durchschnitt 3 500 Euro im Monat; das laufende
 Am 12. November verständigt die Geschäftsführung den Betriebsrat von der Kündigungsabsicht (Tag 10
 ab Krankenstandsbeginn), der Betriebsrat widerspricht ausdrücklich. Am Montag, dem 23. November
 (Tag 21), erhält Anna die Kündigung zum 28. Februar 2027; als Grund nennt die Firma eine
-Umstrukturierung.
+Umstrukturierung. Am selben Tag verständigt die Firma den Betriebsrat vom Ausspruch der Kündigung.
+Anna verlangt vom Betriebsrat, die Kündigung anzufechten; er tut es nicht.
 
 Wie lange bekommt Anna im Krankenstand ihr Gehalt, und was geschieht damit nach der Kündigung? Kann
 sie die Kündigung anfechten, und wie lange hat sie Zeit dafür? Bekommt sie Abfertigung, und was wäre,
@@ -51,7 +52,8 @@ Anfechtung (§ 105 ArbVG), Diskriminierungsschutz (§§ 3, 12, 15 GlBG) und Abfe
   erlöschen die Ansprüche mit dem Ende (§ 9 Abs 3 AngG; § 5 EFZG schweigt dazu).
 * **Anfechtung (`anna_anfechtung`):** Der Betriebsrat hat widersprochen. Der Betriebsrat hat dann
   eine Woche ab der Verständigung vom Ausspruch (bis 30. November), Anna danach zwei Wochen (bis 14.
-  Dezember). Kann die Firma die Umstrukturierung nicht nachweisen, ist die Kündigung sozialwidrig
+  Dezember), weil sie vom Betriebsrat die Anfechtung verlangt hat und er nicht anficht
+  (`arbeitnehmerLetzterTag`, OGH RS0133000: ohne Verlangen hätte sie kein Anfechtungsrecht). Kann die Firma die Umstrukturierung nicht nachweisen, ist die Kündigung sozialwidrig
   (sechs Jahre im Betrieb, wesentliche Interessen beeinträchtigt). Hat sie sie nachgewiesen, kippt
   sie der Sozialvergleich, wenn er für Anna eine größere Härte ergibt (§ 105 Abs 3c). Hätte der
   Betriebsrat zugestimmt, wäre die Sozialwidrigkeit ausgeschlossen. Die Krankheit selbst steht nicht
@@ -90,7 +92,7 @@ Modulen: EFZG § 2 (`NOR40198617`), § 5 (`NOR40198615`); AngG § 8 (`NOR4021691
 * Das Zusammentreffen der Anfechtung nach ArbVG und GlBG, die Fortsetzung des Arbeitsverhältnisses
   nach erfolgreicher Anfechtung, und die Behaltefrist beim Lehrverhältnis (§ 15 BAG,
   `BAG.Aufloesung`).
-* Beitragszeiten nach dem Ende wegen fortgezahlten Entgelts (§ 14 Abs 2 Satz 6 BMSVG).
+* Beitragszeiten nach dem Ende wegen fortgezahlten Entgelts (§ 14 Abs 2 Z 4 Satz 4 BMSVG; siehe `BMSVG.Abfertigung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -174,7 +176,8 @@ def annaKuendigung : Kuendigung :=
 open ArbVG.Kuendigungsanfechtung in
 /-- Teil 3: Der Betriebsrat wurde am Tag 10 verständigt; die Kündigung am Tag 21 ist nach der
     Wochenfrist wirksam ausgesprochen (§ 105 Abs 2). Nach dem Widerspruch hat der Betriebsrat bis
-    Tag 7 und Anna bis Tag 21 ab Zugang; ohne Widerspruch wären es für Anna 14 Tage. Ohne Nachweis
+    Tag 7 und Anna, die den Betriebsrat zur Anfechtung aufgefordert hat, bis Tag 21 ab Zugang (und
+    ohne Aufforderung gar nicht); ohne Widerspruch wären es für Anna 14 Tage. Ohne Nachweis
     der Umstrukturierung ist die Kündigung sozialwidrig; weist die Firma sie nach, rettet sie das
     nur, wenn der Sozialvergleich nicht für Anna spricht; bei Zustimmung des Betriebsrats gäbe es
     keine Sozialwidrigkeit. -/
@@ -182,6 +185,8 @@ theorem anna_anfechtung :
     kuendigungAusgesprochenWirksam 21 10 false = true ∧
     letzterTag .widerspruch .betriebsrat 0 = some 7 ∧
     letzterTag .widerspruch .arbeitnehmer 0 = some 21 ∧
+    arbeitnehmerLetzterTag .widerspruch true 0 = some 21 ∧
+    arbeitnehmerLetzterTag .widerspruch false 0 = none ∧
     rechtzeitig .widerspruch .arbeitnehmer 0 21 = true ∧
     rechtzeitig .widerspruch .arbeitnehmer 0 22 = false ∧
     letzterTag .keineStellungnahme .arbeitnehmer 0 = some 14 ∧

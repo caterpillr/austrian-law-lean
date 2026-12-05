@@ -51,15 +51,41 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene zitiert; das Modell setzt nur den Wortlaut um. Die Eigentumsklage (§ 366) steht in
-`ABGB/Eigentum.lean`, die Eigentumsfreiheitsklage (§ 523) in `ABGB/Dienstbarkeiten.lean`.
+Abgefragt (Review 6. 12. 2026): OGH zu § 364 Abs 2, § 364 Abs 2 Satz 2 und § 364a ABGB. Die
+Eigentumsklage (§ 366) steht in `ABGB/Eigentum.lean`, die Eigentumsfreiheitsklage (§ 523) in
+`ABGB/Dienstbarkeiten.lean`. Rechtssätze, nur im Wortlaut verwendet:
+
+* RS0010587 (zuletzt 5Ob174/24k): „Das Untersagungsrecht besteht daher nur dann, wenn die auf den
+  betroffenen Grund wirkenden Einflüsse einerseits das nach den örtlichen Verhältnissen gewöhnliche
+  Maß übersteigen und zugleich die ortsübliche Benutzung dieser Liegenschaft wesentlich
+  beeinträchtigen.“ Im Modell: `ueberMassUndWesentlich`.
+* RS0010635 (zuletzt 2Ob40/26k): „Unmittelbare Einwirkungen sind solche, die durch eine
+  Veranstaltung bewirkt werden, die für eine Einwirkung gerade in der Richtung auf das
+  Nachbargrundstück hin ursächlich ist“; dazu RS0115461: erdbautechnische Veränderungen mit
+  maßgeblicher Änderung der natürlichen Abflussverhältnisse seien „als unmittelbare Zuleitungen“ zu
+  beurteilen. Das erklärt den Parameter `unmittelbareZuleitung`.
+* RS0010683 (ECLI:AT:OGH0002:1975:RS0010683): „Unmittelbare Zuleitung ist nach § 364 Abs 2 ABGB ohne
+  besonderen Titel auch bei behördlich genehmigten Anlagen unzulässig.“ Das bestätigt die Reihenfolge in
+  `anspruchBeiImmission`: Die unzulässige Zuleitung wird vor der genehmigten Anlage geprüft.
+
+## Spannungen
+
+### Der Unterlassungsanspruch gegen Immissionen entfällt nicht nur bei behördlich genehmigten Anlagen, sondern auch bei vergleichbarer Lage
+**Art:** Analogie
+
+**Wortlaut:** § 364a ABGB: „Wird jedoch die Beeinträchtigung durch eine Bergwerksanlage oder eine behördlich genehmigte Anlage auf dem nachbarlichen Grund in einer dieses Maß überschreitenden Weise verursacht, so ist der Grundbesitzer nur berechtigt, den Ersatz des zugefügten Schadens gerichtlich zu verlangen“ (`NOR12018091`).
+
+**Rechtsprechung:** OGH, RS0010668 (zuletzt 2Ob40/26k): „Eine § 364a ABGB analoge Situation wird in Fällen angenommen, in denen durch die Baubewilligung der Anschein der Gefahrlosigkeit und damit der Rechtmäßigkeit der bewilligten Maßnahme hervorgerufen und dadurch die Abwehr zwar nicht rechtlich ausgeschlossen, aber faktisch derart erschwert wird, dass der Nachbar die Maßnahme praktisch hinnehmen muss.“ RS0130587 (zuletzt 3Ob177/25p): Bei gemeinwichtigen Anlagen seien „Unterlassungsansprüche nach § 364 Abs 2 ABGB grundsätzlich auch dann ausgeschlossen, wenn den betroffenen Nachbarn keine verfahrensrechtliche Parteistellung eingeräumt wird“. Dagegen RS0010685: „§ 364a ABGB ist dann nicht anzuwenden, wenn nur eine Baugenehmigung für die Anlage vorliegt“.
+
+**Modell:** `Immission.genehmigteAnlage` ist ein Parameter; er steht für „§ 364a gilt“, einschließlich der Fälle, in denen die Rechtsprechung § 364a entsprechend anwendet. Ob eine Lage so einzuordnen ist, entscheidet das Modell nicht. Der Wortlaut ist am Parameter ablesbar: `anspruch_ausgaenge` (genehmigte Anlage: `.nurSchadenersatz`, sonst `.unterlassung`).
 
 ## Befunde
 
 * **Abs 3 ist enger als Abs 2 (`baum_licht_enger_als_immission`):** Bäume dürfen nur untersagt
   werden, wenn der Entzug von Licht oder Luft das Maß des Abs 2 überschreitet **und** die Benutzung
-  unzumutbar beeinträchtigt; Abs 2 verlangt nur eine wesentliche Beeinträchtigung der ortsüblichen
-  Benutzung. Wo Abs 3 greift, greift auch das Maß des Abs 2 (`baum_untersagbar_impliziert_ueber_mass`).
+  unzumutbar beeinträchtigt; Abs 2 verlangt, dass die Einwirkung das örtlich gewöhnliche Maß
+  überschreitet und die ortsübliche Benutzung wesentlich beeinträchtigt (RS0010587), nicht auch
+  Unzumutbarkeit. Wo Abs 3 greift, greift auch das Maß des Abs 2 (`baum_untersagbar_impliziert_ueber_mass`).
 * **Genehmigte Anlage: nur Geld (`genehmigte_anlage_nur_schaden`):** Überschreitet eine behördlich
   genehmigte Anlage das Maß, gibt es nach § 364a nur Schadenersatz, keinen Unterlassungsanspruch,
   außer bei unmittelbarer Zuleitung ohne besonderen Rechtstitel: Die ist nach § 364 Abs 2 Satz 2
@@ -110,7 +136,8 @@ structure Immission where
   ueberOertlichemMass : Bool := false
   /-- „die ortsübliche Benutzung des Grundstückes wesentlich beeinträchtigen“ (Parameter). -/
   wesentlicheBeeintraechtigung : Bool := false
-  /-- „Unmittelbare Zuleitung“ (§ 364 Abs 2 Satz 2). -/
+  /-- „Unmittelbare Zuleitung“ (§ 364 Abs 2 Satz 2); nach RS0010635 eine Einwirkung durch eine
+      Veranstaltung, die gerade in Richtung auf das Nachbargrundstück ursächlich ist. -/
   unmittelbareZuleitung : Bool := false
   /-- „besonderer Rechtstitel“ für die Zuleitung (etwa eine Dienstbarkeit). -/
   besondererRechtstitel : Bool := false

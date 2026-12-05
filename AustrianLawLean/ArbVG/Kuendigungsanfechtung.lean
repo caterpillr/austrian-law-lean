@@ -54,14 +54,48 @@ Zitate:
   rechtsunwirksam.“
 * **§ 107 ArbVG:** „In Betrieben, in denen Betriebsräte zu errichten sind, solche aber nicht
   bestehen, kann der betroffene Arbeitnehmer binnen zwei Wochen nach Zugang der Kündigung oder der
-  Entlassung diese beim Gericht anfechten.“
+  Entlassung diese beim Gericht anfechten. § 105 Abs. 4a ist anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene. „Wesentliche Interessen“ und der Vergleich sozialer Gesichtspunkte sind unbestimmte
-Rechtsbegriffe, die das Gericht im Einzelfall füllt; sie sind hier Parameter.
+Abgefragt (Review 6. 12. 2026): OGH zu § 105 ArbVG (Rechtssätze). „Wesentliche Interessen“ und der
+Vergleich sozialer Gesichtspunkte sind unbestimmte Rechtsbegriffe, die das Gericht im Einzelfall
+füllt; sie sind hier Parameter. Die Rechtssätze zeigen, wie das Gericht sie füllt.
+
+* **OGH RS0109390** (ECLI:AT:OGH0002:1998:RS0109390, zuletzt 2013-11-29): „Als "keine Stellungnahme"
+  ist jede Stellungnahme des Betriebsrates anzusehen, die weder als ausdrücklicher Widerspruch, noch
+  als ausdrückliche Zustimmung zu qualifizieren ist.“ Das ist die Bedeutung von
+  `BrStellung.keineStellungnahme`.
+* **OGH RS0052036** (zuletzt 2022-04-22): „Im Fall des rechtzeitigen Widerspruches des Betriebsrates
+  gegen die Kündigungsabsicht hat der Arbeitnehmer nur ein subsidiäres Anfechtungsrecht (§ 48
+  ASGG).“ **RS0102517** (zuletzt 2022-08-31): Das Verlangen des Arbeitnehmers auf Anfechtung könne
+  „bereits vor Beginn der Anfechtungsfrist gestellt werden“, es müsse „nur mit dem Kündigungsfall in
+  einem zeitlichen und rechtlichen Zusammenhang stehen“. **RS0133000** (zuletzt 2020-01-24): „Das
+  Recht auf Kündigungsanfechtung geht auch dann nicht auf den Arbeitnehmer über, wenn sich
+  herausstellt, dass der Betriebsrat einem (tatsächlich nicht gestellten) Verlangen auf Anfechtung
+  der Kündigung jedenfalls nicht entsprochen hätte.“ Im Modell: `arbeitnehmerLetzterTag`.
+* **OGH RS0116698** (zuletzt 2025-11-27): Bei der Anfechtung wegen Sozialwidrigkeit sei zunächst zu
+  prüfen, ob wesentliche Interessen beeinträchtigt werden, dann das Vorliegen von
+  Rechtfertigungsgründen und eine Interessenabwägung; wer weiterbeschäftigt werden könne, dem sei
+  ein freier Arbeitsplatz anzubieten („Unterlässt der Arbeitgeber dieses Anbot, so ist die
+  Kündigung sozial ungerechtfertigt.“). **RS0051942** (zuletzt 2025-11-27): Die Kündigung sei nur
+  gerechtfertigt, wenn im gesamten Betrieb „gerade für den betroffenen Arbeitnehmer kein Bedarf
+  mehr gegeben ist“. Beides füllt die Parameter `personRechtfertigt` und `betriebRechtfertigt` und
+  ist im Modell nicht abgebildet; **RS0051818** verlangt zudem eine Abwägung der Interessen, wenn
+  Umstände in der Person betriebliche Interessen berühren (siehe `Nicht modelliert`).
+
+## Spannungen
+
+### Nach Widerspruch ficht der Arbeitnehmer nur an, wenn er den Betriebsrat vorher verlangt hat
+**Art:** Höchstgericht
+
+**Wortlaut:** § 105 Abs 4 ArbVG: „Kommt der Betriebsrat dem Verlangen des Arbeitnehmers nicht nach, so kann dieser innerhalb von zwei Wochen nach Ablauf der für den Betriebsrat geltenden Frist die Kündigung selbst beim Gericht anfechten“ (`NOR40245727`). Ob das Recht auch entsteht, wenn der Arbeitnehmer nie verlangt hat, sagt der Wortlaut nicht ausdrücklich.
+
+**Rechtsprechung:** OGH, RS0133000: Das Recht „geht auch dann nicht auf den Arbeitnehmer über, wenn sich herausstellt, dass der Betriebsrat einem (tatsächlich nicht gestellten) Verlangen auf Anfechtung der Kündigung jedenfalls nicht entsprochen hätte“; RS0052036: nur ein „subsidiäres Anfechtungsrecht“.
+
+**Modell:** `arbeitnehmerLetzterTag` gibt nach Widerspruch ohne Verlangen `none` (kein Anfechtungsrecht des Arbeitnehmers); der Unterschied steht in `ohne_verlangen_kein_recht` und `mit_verlangen_wie_letzterTag`.
 
 ## Befunde
 
@@ -78,7 +112,8 @@ Rechtsbegriffe, die das Gericht im Einzelfall füllt; sie sind hier Parameter.
 * **Fristen (`frist_ohne_widerspruch_zwei_wochen`, `frist_mit_widerspruch_laenger`):** Ohne
   Widerspruch hat der Arbeitnehmer zwei Wochen ab Zugang. Hat der Betriebsrat widersprochen, hat
   der Betriebsrat eine Woche ab Verständigung, der Arbeitnehmer danach noch zwei Wochen, also drei
-  Wochen ab der Verständigung; die Frist läuft damit nie kürzer als ohne Widerspruch.
+  Wochen ab der Verständigung, aber nur, wenn er den Betriebsrat zur Anfechtung verlangt hat
+  (`ohne_verlangen_kein_recht`, RS0133000); die Frist läuft damit nie kürzer als ohne Widerspruch.
 * **Kündigung vor Ablauf der Wochenfrist (`kuendigung_vor_ablauf_unwirksam`):** Eine Kündigung
   innerhalb der Woche, in der der Betriebsrat Stellung nehmen kann, ist rechtsunwirksam, außer er hat
   schon Stellung genommen (§ 105 Abs 2).
@@ -90,13 +125,17 @@ Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist T
 
 ## Nicht modelliert
 
-* Entlassungsanfechtung (§ 106), Anfechtung bei einem Ausbleiben der Klage des Betriebsrats auf
+* Entlassungsanfechtung (§ 106, auch in § 107 für Betriebe ohne Betriebsrat), Anfechtung bei einem Ausbleiben der Klage des Betriebsrats auf
   Verlangen des Arbeitnehmers im Einzelnen, Klagsrücknahme durch den Betriebsrat (Abs 4 Satz 5),
   Wirkung der Klage bei einem unzuständigen Gericht (Abs 4a), Rechtsfolgen und Fortsetzung des
   Arbeitsverhältnisses nach Abs 7 sowie die Kündigungsfrist selbst (nicht vom ArbVG geregelt).
-* Ältere Arbeitnehmer und Nachtschwerarbeiter (Abs 3a, 3b), ob der Betriebsrat „Stellung genommen“
-  hat, wenn er sich weder zustimmend noch ablehnend äußert, und der Sozialvergleich selbst (ein
-  Parameter).
+* Ältere Arbeitnehmer und Nachtschwerarbeiter (Abs 3a, 3b) und der Sozialvergleich selbst (ein
+  Parameter). Ob eine Stellungnahme „Stellung genommen“ im Sinn von Abs 2 Satz 2 ist, die weder
+  zustimmt noch widerspricht: Für `keineStellungnahme` gilt RS0109390; dass sie zugleich die Sperre
+  des Abs 2 Satz 2 beendet, folgt aus dem Wortlaut („eine Stellungnahme bereits abgegeben“) und ist
+  nicht durch einen Rechtssatz belegt.
+* Die Interessenabwägung nach RS0051818 und die Prüfstufen nach RS0116698 (Weiterbeschäftigung auf
+  einem freien Arbeitsplatz, Kündigung als letztes Mittel): Das Modell kennt nur die Bool-Parameter.
 * Die Prüfung, ob das ArbVG anwendbar ist (Betriebe mit Betriebsrat, Ausnahmen nach § 33).
 
 Keine Rechtsauskunft. Siehe README.
@@ -213,7 +252,8 @@ inductive Anfechtender where
 /-- § 105 Abs 4: Letzter Tag der Anfechtung, in Tagen ab Zugang der Kündigung (Tag 0).
     `verstaendigung` ist der Tag, an dem der Betriebsrat vom Ausspruch verständigt wurde. Betriebsrat:
     nur nach Widerspruch, eine Woche ab Verständigung. Arbeitnehmer nach Widerspruch: zwei Wochen
-    nach Ablauf der Betriebsratsfrist; sonst zwei Wochen ab Zugang. `none` heißt: kein Recht. -/
+    nach Ablauf der Betriebsratsfrist (setzt das Verlangen an den Betriebsrat voraus, siehe
+    `arbeitnehmerLetzterTag`); sonst zwei Wochen ab Zugang. `none` heißt: kein Recht. -/
 def letzterTag (br : BrStellung) (wer : Anfechtender) (verstaendigung : Nat) : Option Nat :=
   match wer, br with
   | .betriebsrat, .widerspruch => some (verstaendigung + 7)
@@ -226,6 +266,16 @@ def rechtzeitig (br : BrStellung) (wer : Anfechtender) (verstaendigung tag : Nat
   match letzterTag br wer verstaendigung with
   | some e => decide (tag ≤ e)
   | none => false
+
+/-- § 105 Abs 4 Satz 2 mit RS0133000: Letzter Tag, an dem der Arbeitnehmer selbst anfechten kann.
+    Nach Widerspruch des Betriebsrats nur, wenn er den Betriebsrat zur Anfechtung verlangt hat
+    (zwei Wochen nach Ablauf der Betriebsratsfrist); sonst `none`. Ohne Widerspruch zwei Wochen ab
+    Zugang. -/
+def arbeitnehmerLetzterTag (br : BrStellung) (verlangtVonBetriebsrat : Bool) (verstaendigung : Nat) :
+    Option Nat :=
+  match br with
+  | .widerspruch => if verlangtVonBetriebsrat then some (verstaendigung + 7 + 14) else none
+  | _ => some 14
 
 /-- § 107: Betrieb ohne Betriebsrat, obwohl einer zu errichten wäre: Der Arbeitnehmer ficht binnen
     zwei Wochen nach Zugang selbst an (Tage ab Zugang). -/
@@ -315,6 +365,15 @@ theorem frist_ohne_widerspruch_zwei_wochen (br : BrStellung) (h : br ≠ .widers
 theorem frist_mit_widerspruch_laenger (v : Nat) :
     ∃ e, letzterTag .widerspruch .arbeitnehmer v = some e ∧ 14 ≤ e := by
   exact ⟨v + 7 + 14, rfl, by omega⟩
+
+/-- RS0133000: Nach Widerspruch ohne Verlangen hat der Arbeitnehmer kein Anfechtungsrecht. -/
+theorem ohne_verlangen_kein_recht (v : Nat) :
+    arbeitnehmerLetzterTag .widerspruch false v = none := rfl
+
+/-- Mit Verlangen gilt die Frist von `letzterTag`. -/
+theorem mit_verlangen_wie_letzterTag (br : BrStellung) (v : Nat) :
+    arbeitnehmerLetzterTag br true v = letzterTag br .arbeitnehmer v := by
+  cases br <;> simp [arbeitnehmerLetzterTag, letzterTag]
 
 /-- Befund (§ 105 Abs 2 Satz 2): Eine Kündigung innerhalb der Wochenfrist ist unwirksam, wenn der
     Betriebsrat noch nicht Stellung genommen hat. -/

@@ -41,17 +41,22 @@ Der Fall verbindet die drei neuen Module von AP 6 (`ABGB/Miteigentum.lean`,
   anderen hat die Mehrheit (`dach_und_vermietung`).
 * **Lasten nach Anteilen:** 45 000, 30 000 und 15 000 Euro (§ 839), ohne Rest.
 * **Zubau mit Überstimmten:** Cora kann bei einer wichtigen Veränderung Sicherstellung oder den
-  Austritt verlangen (§ 834), nicht aber den Zubau verhindern (`zubau_und_teilung`).
+  Austritt verlangen (§ 834). Der Zubau ist damit noch nicht beschlossen: Will sie nicht austreten,
+  entscheiden Los, Schiedsmann oder Richter, ob er stattfindet (§ 835; OGH RS0013692;
+  `zubau_und_teilung`, `Miteigentum.wichtige_veraenderung_nie_allein_mit_mehrheit`).
 * **Teilung:** Der Anspruch auf Aufhebung hängt nicht vom Anteil ab (§ 830); das nicht teilbare Haus
   wird versteigert (§ 843), der Erlös geht nach Anteilen: 240 000, 160 000 und 80 000 Euro.
 * **Baum:** Die überhängenden Äste und die Wurzeln dürfen entfernt werden (§ 422 Abs 1), vorbehaltlich
   des Baumschutzes. Wegen des Schadens trägt Frau Huber 400 Euro, das Haus 400 Euro (§ 422 Abs 2). Das
   Licht ist nur untersagbar, wenn das Maß überschritten und die Benutzung unzumutbar beeinträchtigt
   ist (`baum_und_ziegel`).
-* **Alle gemeinsam:** Die Klage gegen den Lkw-Verkehr braucht nach RS0101793 alle drei
-  Miteigentümer; Anna allein ist unzulässig. Frieda hat ein Wohnungsrecht, keinen Fruchtgenuss,
-  solange ihr nicht alle bewohnbaren Teile ohne Einschränkung überlassen sind
-  (`servitut_und_wohnrecht`).
+* **Alle gemeinsam, aber nur für die Feststellung:** Die Feststellungsklage, dass Hubers Recht nicht
+  besteht, braucht nach RS0101793 alle drei Miteigentümer; Anna allein ist unzulässig. Gegen die
+  Überschreitung des Rechts durch den Lkw-Verkehr (Eigentumsfreiheitsklage auf Unterlassung) kann
+  jeder Miteigentümer allein klagen (RS0012137, `Dienstbarkeiten.einzelner_klaeger_legitimiert`).
+  Der Fall nimmt an, dass Hubers Recht im Grundbuch eingetragen und daher dinglich ist. Frieda hat
+  ein Wohnungsrecht, keinen Fruchtgenuss, solange ihr nicht alle bewohnbaren Teile ohne
+  Einschränkung überlassen sind (`servitut_und_wohnrecht`).
 
 ## Verwendete Normen
 

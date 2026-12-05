@@ -60,7 +60,33 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Abgefragt (Review 6. 12. 2026): OGH zu § 15 BAG (Rechtssätze).
+
+* **OGH RS0052724** (ECLI:AT:OGH0002:1991:RS0052724, zuletzt 2026-08-19): „Dem Erfordernis der
+  Schriftlichkeit ist erst dann vollinhaltlich entsprochen, wenn die Auflösungserklärung von der
+  Lehrvertragspartei, welche die vorzeitige Auflösung bewirken will, unterzeichnet worden ist.“
+  Die Erklärung sei „an den Vertragspartner des Lehrvertrages zu richten“. Das Modell kennt nur den
+  Wahrheitswert `schriftlich`.
+* **OGH RS0028238** (ECLI:AT:OGH0002:1980:RS0028238, zuletzt 2019-03-28): Der Lehrling könne sich mit
+  einer „an sich rechtsunwirksamen einseitigen Auflösungserklärung des Lehrberechtigten
+  ausdrücklich oder schlüssig einverstanden erklärt“ und „damit das Lehrverhältnis rückwirkend mit
+  dem Zeitpunkt des Zugehens dieser Erklärung beendet“ haben. **RS0113482** (zuletzt 2013-04-24): „Auch
+  wenn die Entlassung mangels Schriftlichkeit rechtsunwirksam ist, steht dem Lehrling die Wahl zwischen
+  "Unwirksamkeitslösung" und "Schadenersatzlösung" zu.“ **RS0132623** (zuletzt 2026-08-19): Lässt der
+  Lehrling eine formwidrige Kündigung gegen sich gelten, könne er „allein aus der Formwidrigkeit
+  keine Ansprüche ableiten“; in der Probezeit bestehe dann kein Schadenersatzanspruch. Im Modell:
+  `pruefeNachRechtsprechung`.
+
+## Spannungen
+
+### Eine formwidrige Auflösung ist unwirksam, der Lehrling kann sie aber gegen sich gelten lassen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 15 Abs 2 BAG: „Die Auflösung bedarf zur Rechtswirksamkeit der Schriftform.“ (`NOR40221636`)
+
+**Rechtsprechung:** OGH, RS0028238: Der Lehrling kann sich mit einer „an sich rechtsunwirksamen einseitigen Auflösungserklärung des Lehrberechtigten“ einverstanden erklären und das Lehrverhältnis damit rückwirkend beenden; RS0113482: Wahl zwischen „Unwirksamkeitslösung“ und „Schadenersatzlösung“.
+
+**Modell:** `pruefe` folgt dem Wortlaut (`ohne_schriftform_nie_wirksam`). `pruefeNachRechtsprechung` ergänzt für die Erklärung des Lehrberechtigten, was der Lehrling gelten lässt; der Unterschied steht in `formwidrig_gilt_wenn_lehrling_will`.
 
 ## Befunde
 
@@ -69,7 +95,9 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
   Wochen der Ausbildung im Betrieb. Danach nur einvernehmlich, aus einem Grund nach Abs 3 und 4 oder
   nach § 15a.
 * **Schriftform und Zustimmung (`ohne_schriftform_nie_wirksam`,
-  `minderjaehriger_braucht_zustimmung`):** Ohne Schriftform ist keine Auflösung wirksam. Löst ein
+  `minderjaehriger_braucht_zustimmung`):** Ohne Schriftform ist die Auflösung nach dem
+  Wortlaut nicht wirksam; nach der Rechtsprechung kann der Lehrling eine formwidrige Erklärung des
+  Lehrberechtigten aber gegen sich gelten lassen (RS0028238, `pruefeNachRechtsprechung`). Löst ein
   minderjähriger Lehrling einseitig auf, braucht er zusätzlich die Zustimmung des gesetzlichen
   Vertreters.
 * **Ausbildungsübertritt nach § 15a (`termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation`):**
@@ -308,6 +336,13 @@ theorem probezeit_beispiele :
                  wochenImBetriebVollendet := 6 } = false := by
   decide
 
+/-- RS0028238 und RS0113482: Lässt der Lehrling die formwidrige Erklärung des Lehrberechtigten
+    gelten, prüft sich die Auflösung so, als wäre sie schriftlich erklärt; sonst nach dem Wortlaut. -/
+def pruefeNachRechtsprechung (l : Lage) (lehrlingLaesstGelten : Bool) : Ergebnis :=
+  if !l.schriftlich && lehrlingLaesstGelten && decide (l.vom = .lehrberechtigter)
+  then pruefe { l with schriftlich := true }
+  else pruefe l
+
 /-- Befund (§ 15 Abs 2 Satz 1): Ohne Schriftform ist keine Auflösung wirksam. -/
 theorem ohne_schriftform_nie_wirksam (l : Lage) (h : l.schriftlich = false) :
     pruefe l = .schriftformFehlt := by
@@ -343,5 +378,14 @@ theorem einvernehmlich_nach_probe_braucht_bestaetigung (l : Lage) (hs : l.schrif
     (ha : l.art = .einvernehmlich) (hp : probeOffen l = false) (hb : l.amtsbestaetigung = false) :
     pruefe l = .amtsbestaetigungFehlt := by
   simp [pruefe, brauchtZustimmung, hs, ha, hp, hb]
+
+/-- RS0028238: Eine mündliche Auflösung in der Probezeit ist nach dem Wortlaut unwirksam, wirkt aber,
+    wenn der Lehrling sie gegen sich gelten lässt. -/
+theorem formwidrig_gilt_wenn_lehrling_will :
+    pruefe { art := .jederzeitInProbe, vom := .lehrberechtigter, schriftlich := false,
+             lehrmonateVollendet := 1 } = .schriftformFehlt ∧
+    pruefeNachRechtsprechung { art := .jederzeitInProbe, vom := .lehrberechtigter,
+                               schriftlich := false, lehrmonateVollendet := 1 } true = .wirksam := by
+  decide
 
 end AustrianLawLean.BAG.Aufloesung

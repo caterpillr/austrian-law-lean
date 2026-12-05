@@ -27,11 +27,15 @@ Zitate:
 * **§ 8 Abs 3 AngG:** „Der Angestellte behält ferner den Anspruch auf das Entgelt, wenn er durch
   andere wichtige, seine Person betreffende Gründe ohne sein Verschulden während einer
   verhältnismäßig kurzen Zeit an der Leistung seiner Dienste verhindert wird.“
-* **§ 8 Abs 4 Satz 1, 2 und 3 AngG:** „Weibliche Angestellte behalten den Anspruch auf das Entgelt
+* **§ 8 Abs 4 Satz 1 bis 5 AngG:** „Weibliche Angestellte behalten den Anspruch auf das Entgelt
   während sechs Wochen nach ihrer Niederkunft. Erkranken sie, so gelten vom Zeitpunkt der Niederkunft
   die Bestimmungen des Abs. 1. Die Ansprüche nach dem ersten und zweiten Satz bestehen nicht für
   Zeiten, während derer ein Anspruch auf Wochengeld oder Krankengeld nach dem Allgemeinen
-  Sozialversicherungsgesetz, BGBl. Nr. 189/1955 besteht.“
+  Sozialversicherungsgesetz, BGBl. Nr. 189/1955 besteht. Ebenso bestehen diese Ansprüche nicht, wenn
+  sich die Angestellte vor dem Beschäftigungsverbot nach § 3 Abs. 1 oder Abs. 3 des Mutterschutzgesetzes
+  1979 (MSchG), BGBl. Nr. 221/1979, in einer Karenz nach dem MSchG oder einer mit dem Dienstgeber zur
+  Kinderbetreuung vereinbarten Karenz befindet. Ein Anspruch auf einen Zuschuss des Dienstgebers zum
+  Krankengeld wird hierdurch nicht berührt.“
 * **§ 8 Abs 7 AngG:** „Beträge, die der Angestellte für die Zeit der Verhinderung auf Grund einer
   öffentlich-rechtlichen Versicherung bezieht, dürfen auf die Geldbezüge nicht angerechnet werden.“
 * **§ 9 Abs 1 AngG:** „Wird der Angestellte während einer Dienstverhinderung gemäß § 8 Abs. 1 bis 2a
@@ -56,7 +60,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Abgefragt (Review 6. 12. 2026): OGH zu § 9 AngG. Die Rechtssätze zu § 5 EFZG gelten wortgleich für
+§ 9 AngG, soweit ihn der Rechtssatz nennt: RS0126339 (siehe `EFZG/Krankenstand.lean`, mit Norm
+§ 9 AngG verzeichnet): Endet das Arbeitsverhältnis vor Beginn des neuen Arbeitsjahres, gibt die
+Kündigung während des Krankenstands keine Grundlage für einen neuen Anspruch. Der Wortlaut von § 9
+sagt das nicht; das Modell zählt nur einen Anspruch und bildet weder das noch RS0111429 ab (neuer
+Anspruch im nächsten Arbeitsjahr bei fortdauernder Krankheit, `EFZG.Krankenstand.krankheitImNeuenArbeitsjahr`).
 
 ## Befunde
 
@@ -76,7 +85,8 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
   Wochen vor bis sechs Wochen nach der Niederkunft gekündigt, endet das Dienstverhältnis nie vor
   der achten Woche nach der Niederkunft; außerhalb des Fensters bleibt das Ende unverändert.
 
-**Annahmen:** Wie in `EFZG.Krankenstand`. Wochen vor der Niederkunft sind negative Zahlen.
+**Annahmen:** Wie in `EFZG.Krankenstand` (auch: nur ein Arbeitsjahr, siehe dort die Spannung zu
+RS0111429). Wochen vor der Niederkunft sind negative Zahlen.
 
 ## Nicht modelliert
 
@@ -86,6 +96,9 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 * Das Anrechnungsverbot des § 8 Abs 7 (Krankengeld und andere Versicherungsleistungen dürfen nicht
   auf das Entgelt angerechnet werden): zitiert, aber nicht ausgerechnet. Ob der Anspruch nach § 8
   Abs 4 wegen Wochengeld ruht, ist ein Parameter.
+* Der Zuschuss des Dienstgebers zum Krankengeld (§ 8 Abs 4 Satz 5) und das Zusammenspiel mit
+  dem Kündigungs- und Entlassungsschutz nach MSchG (§§ 10, 12; siehe `MSchG/Mutterschutz.lean`):
+  § 9 Abs 2 gilt daneben, ein Vergleich der beiden ist hier nicht geführt.
 * Der Entlassungsschutz nach § 9 Abs 2 Satz 1 und was „wegen“ der Schwangerschaft heißt.
 
 Keine Rechtsauskunft. Siehe README.

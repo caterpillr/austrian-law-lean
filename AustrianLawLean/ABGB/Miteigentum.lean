@@ -73,6 +73,30 @@ Dass eine Erhaltungsmaßnahme wie die Sanierung eines Daches zur ordentlichen Ve
 die Vermietung des Hauses eine Verwaltungsmaßnahme ist, steht nicht im Gesetzeswortlaut; im Modell
 ist die Einordnung ein **Parameter** (`Massnahme`), die Beispiele treffen sie als **Anwendung**.
 
+Abgefragt (Review 6. 12. 2026): OGH zu § 833, § 834 und § 835 ABGB. Weitere Rechtssätze, nur im
+Wortlaut verwendet:
+
+* RS0013692 (zuletzt 5Ob38/25m): „Wichtige Veränderungen im Sinn des § 834 ABGB können gegen den
+  Willen der Minderheitseigentümer nur nach Einhaltung der Vorschriften des § 835 ABGB vorgenommen
+  werden. Das betrifft auch Verträge mit dritten Personen.“
+* RS0013734 (zuletzt 5Ob126/26d): „Bei Stimmengleichheit entscheidet auch in Sachen der ordentlichen
+  Verwaltung (hier Kündigung) der Richter.“
+* RS0013418 (zuletzt 1Ob115/26g): „Der vom Minderheitseigentümer oder Hälfteeigentümer ohne
+  Zustimmung der übrigen Eigentumsgenossen abgeschlossene Bestandvertrag bindet diese nicht; sie
+  können vielmehr gegen den Bestandnehmer mit Räumungsklage vorgehen (mit eingehender Darstellung
+  der bisherigen, nicht einheitlichen Judikatur).“
+
+## Spannungen
+
+### Eine wichtige Veränderung gegen den Willen der Minderheit gibt es nur nach dem Verfahren des § 835, nicht schon mit der Mehrheit
+**Art:** Höchstgericht
+
+**Wortlaut:** § 834 ABGB: „Bey wichtigen Veränderungen aber, welche zur Erhaltung oder bessern Benützung des Hauptstammes vorgeschlagen werden, können die Ueberstimmten Sicherstellung für künftigen Schaden; oder, wenn diese verweigert wird, den Austritt aus der Gemeinschaft verlangen.“ (`NOR12018557`). § 835 ABGB: „Wollen sie nicht austreten; oder geschähe der Austritt zur Unzeit; so soll das Los, ein Schiedsmann, oder, wofern sie sich darüber nicht einhellig vereinigen, der Richter entscheiden, ob die Veränderung unbedingt oder gegen Sicherstellung Statt finden soll oder nicht.“ (`NOR12018558`).
+
+**Rechtsprechung:** OGH, RS0013692 (zuletzt 5Ob38/25m): „Wichtige Veränderungen im Sinn des § 834 ABGB können gegen den Willen der Minderheitseigentümer nur nach Einhaltung der Vorschriften des § 835 ABGB vorgenommen werden.“ Dazu RS0013703: „Ob die von der Mehrheit beschlossene Maßnahme offenbar vorteilhaft, bedenklich oder nachteilig ist, hängt von den Umständen des Einzelfalles ab und ist vom Standpunkt der Miteigentümer und nicht von jenem der Mehrheit zu beurteilen.“
+
+**Modell:** `beschluss` gibt bei einer wichtigen Veränderung, die nur mit Mehrheit (nicht einstimmig) gewollt wird, nie `.beschlossen` aus, sondern `.ueberstimmteKoennenSicherstellungOderAustritt`; der Ausgang des Verfahrens nach § 835 ist nicht modelliert (`wichtige_veraenderung_nie_allein_mit_mehrheit`). Der Unterschied zum bloßen Wortlaut des § 834 (Überstimmte „können“ Sicherstellung oder Austritt verlangen, nichts über das Ende) und zur ordentlichen Verwaltung (`anteilsmehrheit_beschliesst`) zeigt sich am Beispiel `zubau_ueberstimmt`.
+
 ## Befunde
 
 * **Gewichtet, nicht nach Köpfen (`zwei_von_drei_in_der_minderheit`,
@@ -341,6 +365,13 @@ theorem wichtige_veraenderung_einstimmig (l : List Teilhaber)
     (h : 2 * stimmenDafuer l > gesamt l) (hd : stimmenDagegen l = 0) :
     beschluss .wichtigeVeraenderung l = .beschlossen := by
   simp [beschluss, stimmenAus, h, hd]
+
+/-- § 834 und § 835 ABGB mit RS0013692: Bei einer wichtigen Veränderung ist ein bloßer
+    Mehrheitsbeschluss nie endgültig: Wird jemand überstimmt, ist das Ergebnis nie `.beschlossen`. -/
+theorem wichtige_veraenderung_nie_allein_mit_mehrheit (l : List Teilhaber)
+    (hd : stimmenDagegen l ≠ 0) : beschluss .wichtigeVeraenderung l ≠ .beschlossen := by
+  unfold beschluss
+  split <;> simp_all
 
 /-- § 830 ABGB: Der Anspruch auf Aufhebung hängt nicht von der Größe des Anteils ab. -/
 theorem aufhebung_unabhaengig_vom_anteil (a b : Nat) (u n : Bool) :

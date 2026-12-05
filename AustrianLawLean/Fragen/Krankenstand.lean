@@ -35,10 +35,10 @@ theorem frage_gehalt_nach_drei_jahren :
 /-! ## Kündigung im Krankenstand -/
 
 /-- **Frage:** Ich bin seit drei Wochen im Krankenstand und werde jetzt vom Arbeitgeber gekündigt.
-    Verliere ich damit mein Gehalt für den Rest des Krankenstands?
+    Verliere ich damit mein Gehalt bis zum Ende der gesetzlichen Dauer?
     **Antwort:** Nein. Wer während des Krankenstands gekündigt oder ohne wichtigen Grund entlassen
-    wird, behält den Anspruch auf Entgeltfortzahlung für die volle gesetzliche Dauer, auch wenn das
-    Arbeitsverhältnis früher endet (§ 9 Abs 1 AngG, § 5 EFZG). Anders ist es bei einer Kündigung,
+    wird, behält den Anspruch auf Entgeltfortzahlung für die volle gesetzliche Dauer (nicht länger),
+    auch wenn das Arbeitsverhältnis früher endet (§ 9 Abs 1 AngG, § 5 EFZG). Anders ist es bei einer Kündigung,
     die schon vor dem Krankenstand ausgesprochen wurde: Dann erlischt der Anspruch für Angestellte
     mit dem Ende des Dienstverhältnisses (§ 9 Abs 3 AngG). -/
 theorem frage_kuendigung_im_krankenstand :
@@ -67,14 +67,14 @@ theorem frage_selbstkuendigung_abfertigung_neu :
       = .verfuegungMoeglich := by
   decide
 
-/-- **Frage:** Ich bin seit 1999 im selben Betrieb, also 25 Jahre, und werde vom Arbeitgeber
+/-- **Frage:** Ich bin seit 2001 im selben Betrieb, also 25 Jahre, und werde vom Arbeitgeber
     gekündigt. Habe ich dann Anspruch auf zwölf Monatsentgelte als Abfertigung?
     **Antwort:** Ja. Das Dienstverhältnis begann vor 2003, also gilt die Abfertigung alt: Nach 25
-    Dienstjahren das Zwölffache des letzten Monatsentgelts (§ 23 Abs 1 AngG), bei 3 500 Euro also
-    42 000 Euro, davon höchstens das Dreifache sofort, der Rest kann in Raten gezahlt werden.
+    Dienstjahren das Zwölffache des letzten Monatsentgelts (§ 23 Abs 1 AngG), bei einem letzten
+    Monatsentgelt von 3 500 Euro also 42 000 Euro, davon höchstens das Dreifache sofort, der Rest kann in Raten gezahlt werden.
     Kündigen Sie selbst, entfällt der Anspruch grundsätzlich (§ 23 Abs 7 AngG). -/
 theorem frage_abfertigung_alt_25_jahre :
-    BMSVG.Abfertigung.systemFuer 1999 = .abfertigungAlt ∧
+    BMSVG.Abfertigung.systemFuer 2001 = .abfertigungAlt ∧
     AngG.AbfertigungAlt.monatsentgelte 25 = 12 ∧
     AngG.AbfertigungAlt.abfertigungCent 25 350000 = 4200000 ∧
     AngG.AbfertigungAlt.sofortFaellig 4200000 350000 = 1050000 ∧
@@ -90,13 +90,17 @@ theorem frage_abfertigung_alt_25_jahre :
     **Antwort:** Ja. Hat der Betriebsrat nicht Stellung genommen oder zugestimmt, können Sie die
     Kündigung innerhalb von zwei Wochen nach Zugang selbst bei Gericht anfechten (§ 105 Abs 4
     ArbVG); am 14. Tag ist es noch rechtzeitig, am 15. nicht mehr. Hat der Betriebsrat ausdrücklich
-    widersprochen, hat zuerst er eine Woche Zeit, und danach Sie zwei weitere Wochen. Wegen
+    widersprochen, hat zuerst er eine Woche Zeit (ab Verständigung vom Ausspruch), und danach Sie
+    zwei weitere Wochen, aber nur, wenn Sie ihn vorher zur Anfechtung aufgefordert haben
+    (OGH RS0133000). Wegen
     Sozialwidrigkeit geht das nach einer Zustimmung des Betriebsrats nicht. -/
 theorem frage_anfechtungsfrist :
     ArbVG.Kuendigungsanfechtung.rechtzeitig .keineStellungnahme .arbeitnehmer 0 14 = true ∧
     ArbVG.Kuendigungsanfechtung.rechtzeitig .keineStellungnahme .arbeitnehmer 0 15 = false ∧
     ArbVG.Kuendigungsanfechtung.letzterTag .widerspruch .betriebsrat 0 = some 7 ∧
     ArbVG.Kuendigungsanfechtung.letzterTag .widerspruch .arbeitnehmer 0 = some 21 ∧
+    ArbVG.Kuendigungsanfechtung.arbeitnehmerLetzterTag .widerspruch true 0 = some 21 ∧
+    ArbVG.Kuendigungsanfechtung.arbeitnehmerLetzterTag .widerspruch false 0 = none ∧
     ArbVG.Kuendigungsanfechtung.sozial
       { monateImBetrieb := 48, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := true }
       = .ausgeschlossenDurchZustimmung := by

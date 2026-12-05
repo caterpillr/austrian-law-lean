@@ -641,6 +641,29 @@ Review (Skill), dann Push.
   AP 87, `PSG/`, `BAO/Schenkungsmeldung`), mit Sätzen, die die Belastung je Vorgang vergleichen (etwa
   Haus kaufen, schenken, erben, halten, verkaufen). Das Review prüft dabei auch die bisher ungeprüften
   Module aus AP 7 (`GGG/`, `GrEStG/`, `GBG/`). *Lieferung:* Fall 3.10 und eine Fragen-Seite.
+- **AP 90 — Zulassungsbesitzer und Lenkerauskunft (KFG 1967):** Pflichten des Zulassungsbesitzers
+  (§ 103 Abs 1), Lenkerauskunft (§ 103 Abs 2: Frist zwei Wochen, Aufzeichnungspflicht, Verfassungsbestimmung),
+  Zulassung, Abmeldung und Kennzeichen (§§ 37, 43, 44, 49), Haftpflichtversicherung als Voraussetzung
+  (§ 59, § 61), Strafen (§ 134 Abs 1, Abs 3a ff, Organmandat), Verhältnis zur Ersatzmaut und
+  Radarstrafe (VStG § 5, StVO § 99). Anschluss: `KFG/Begutachtung`, `BStMG/`, `StVO/`, `KHVG/`, `VStG/`.
+  *Lieferung:* Fall 6.15.
+- **AP 91 — Bemessungsgrundlagen in Kranken- und Unfallversicherung (ASVG):** Bemessungsgrundlage des
+  Krankengeldes (§ 125: letzter Beitragszeitraum, Sonderzahlungen), Höchstbeitragsgrundlage 2026
+  (Kundmachung BGBl. II, § 108), Bemessungsgrundlage der Unfallversicherung (§§ 178 bis 181a: Jahresarbeitsverdienst,
+  Mindestbemessungsgrundlage, Schüler und Studierende), Versehrtenrente der Höhe nach (§ 205), damit
+  Krankengeld und Versehrtenrente echte Beträge liefern. Anschluss: `ASVG/Krankengeld`,
+  `ASVG/Versehrtenrente`, `ASVG/Beitragsgrundlage`. *Lieferung:* Fall 2.18.
+- **AP 92 — Mutterschutz und Wochengeld (MSchG, ASVG):** Beschäftigungsverbote vor und nach der Geburt
+  (§§ 3, 5 MSchG: acht Wochen, verlängert bei Früh-, Mehrlings-, Kaiserschnittgeburt), Kündigungs- und
+  Entlassungsschutz (§§ 10, 12), Wochengeld (§§ 162 bis 166 ASVG: Höhe aus dem Nettoarbeitsverdienst,
+  Sonderzahlungszuschlag, geringfügig Beschäftigte), Freistellung bei Gefährdung (§ 3 Abs 3), Anschluss
+  an Karenz und Kinderbetreuungsgeld. Anschluss: `MSchG/Mutterschutz`, `KBGG/`, `ASVG/Krankengeld`,
+  `AngG/`. *Lieferung:* Fall 1.13.
+- **AP 93 — Körperverletzungsdelikte vertieft (StGB):** §§ 83 bis 88 StGB im Zusammenhang: schwere
+  Körperverletzung (§ 84: Dauer über 24 Tage, Beamte, Waffe), schwere Dauerfolgen (§ 85), mit tödlichem
+  Ausgang (§ 86), absichtlich schwer (§ 87), fahrlässig (§ 88: grobe Fahrlässigkeit, Angehörigenprivileg
+  Abs 2), Strafrahmen und Abgrenzung; Anschluss an das VOG (§ 85 dort bisher Parameter), Diversion und
+  Notwehr. Anschluss: `StGB/Delikte`, `StGB/AllgemeinerTeil`, `VOG/`, `StPO/`. *Lieferung:* Fall 6.16.
 
 ### Empfohlene Reihenfolge
 
@@ -676,8 +699,9 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   in 16 Gruppen (`reviews/2026-12-05-*.md`, Sonnet-Reviewer nach dem Skill, je Gruppe Review und
   Korrektur, offene Fragen als Issues #31 bis #83), dazu ein Querschnitt zum Lebensalter
   (`reviews/2026-12-05-ap65-ap86-lebensalter.md`).
-- **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
-  (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
+- **Geprüft seit 5. 12. 2026:** AP 7 (mit AP 89, `reviews/2026-12-05-ap89.md`), AP 6 und AP 12
+  (`reviews/2026-12-06-ap6-ap12.md`).
+- **Noch nicht geprüft:** AP 10 (Schule), AP 11 (Universität), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

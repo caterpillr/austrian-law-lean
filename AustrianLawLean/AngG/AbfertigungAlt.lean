@@ -41,7 +41,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Abgefragt (Review 6. 12. 2026): OGH zu § 23 AngG und § 23a AngG. Das Modell setzt den Wortlaut um
+und verwendet keinen Rechtssatz als Grundlage einer Aussage.
 
 ## Befunde
 
@@ -53,8 +54,9 @@ Keine eigene; das Modell setzt nur den Wortlaut um.
 * **Alt und neu gleichen sich bei den Ausschlussgründen (`gleichlauf_ausschlussgruende`):** Die drei
   Gründe von § 23 Abs 7 AngG (Selbstkündigung, unberechtigter Austritt, verschuldete Entlassung)
   sind genau die Gründe von § 14 Abs 2 Z 1 bis 3 BMSVG. Der Unterschied: nach altem Recht entfällt
-  der Anspruch, nach neuem bleibt das Geld bei der BV-Kasse veranlagt. Nach neuem Recht gibt es
-  außerdem die 36-Monats-Wartezeit, nach altem die Drei-Jahres-Wartezeit.
+  der Anspruch, nach neuem bleibt das Geld bei der BV-Kasse veranlagt. Beide Systeme haben eine
+  Wartezeit: nach altem Recht drei Jahre ununterbrochen (§ 23 Abs 1 Satz 1, im Modell
+  `monatsentgelte` ist darunter 0), nach neuem 36 Beitragsmonate (§ 14 Abs 2 Z 4 BMSVG).
 * **Fälligkeit (`faellig_plus_rest`):** Bis zum Dreifachen des Monatsentgelts ist sofort fällig, der
   Rest in Raten ab dem vierten Monat; beides zusammen ergibt immer die ganze Abfertigung.
 * **Mutterschaft (`mutterschaft_hoechstens_drei`):** Der Austritt nach der Geburt gibt höchstens drei
@@ -68,8 +70,9 @@ ganzzahlig abgerundet. Das Entgelt für den letzten Monat ist ein Parameter (§ 
 * Auflösung des Unternehmens und Unzumutbarkeit (§ 23 Abs 2), Unternehmensübergang (Abs 3),
   Anrechnung von Versicherungsleistungen (Abs 5), geringfügige Beschäftigung (Abs 1a), Teilzeit nach
   MSchG und VKG (Abs 8, § 23a Abs 4a).
-* Von § 23a: Austritt wegen Pension oder Invalidität (Abs 1 Z 1 lit b bis d, Z 2 bis 4, nur als
-  Wahrheitswert), Ratenzahlung (Abs 2), Väter (Abs 4 und 5), Anrechnung von Versorgungsleistungen
+* Von § 23a: Nur Abs 1 Z 1 lit a (Selbstkündigung nach Altersgrenze, `selbstkuendigungMitAnspruch`)
+  und Abs 3 (Mutterschaft) sind gerechnet. Nicht modelliert sind Pension und Invalidität (Abs 1 Z 1
+  lit b bis d, Z 2 bis 4), Ratenzahlung (Abs 2), Väter (Abs 4 und 5), Anrechnung von Versorgungsleistungen
   (Abs 6).
 * Der Übertritt in die Abfertigung neu nach § 47 BMSVG.
 

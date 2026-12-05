@@ -66,13 +66,42 @@ Abgefragt: OGH zu § 5 EFZG (9 Treffer am 4. 12. 2026).
   Kündigung bereits vorlag.“ Eine neue, unabhängige Erkrankung nach der Kündigung verlängert nichts.
   Das Modell unterscheidet ebenso nach dem Zeitpunkt des Ausspruchs.
 
+Abgefragt (Review 6. 12. 2026): OGH zu § 2 EFZG.
+* **OGH RS0111429** (ECLI:AT:OGH0002:1999:RS0111429, zuletzt 2025-11-27): „Bei ununterbrochen
+  fortdauernder krankheitsbedingter Arbeitsverhinderung entsteht mit Beginn des nächsten
+  Arbeitsjahres ein neuer Entgeltfortzahlungsanspruch auch dann, wenn der Arbeitnehmer zuerst wegen
+  Ausschöpfung des Entgeltfortzahlungsanspruches kein Entgelt mehr erhalten hatte (Abgehen von
+  8 ObA 2132/96d).“ Im Modell: `krankheitImNeuenArbeitsjahr`.
+* **OGH RS0124306** (ECLI:AT:OGH0002:2008:RS0124306, zuletzt 2009-02-24): Der Anspruch nach § 2
+  Abs 5 EFZG sei bei durchgehender Verhinderung wegen Arbeitsunfalls oder Berufskrankheit „auch dann
+  mit der sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt, wenn diese in das neue
+  Arbeitsjahr hinreicht“; ein neuerlicher Anspruch nach Satz 3 setze voraus, „dass der Arbeitnehmer
+  seine Arbeit zwischenzeitig wieder aufgenommen hat“.
+* **OGH RS0126339** (ECLI:AT:OGH0002:2010:RS0126339, zuletzt 2025-11-27): „Endet das Arbeitsverhältnis
+  vor Beginn des neuen Arbeitsjahres und kann daher kein neues Arbeitsjahr zu laufen beginnen, so
+  gibt § 5 EFZG trotz weiterdauernden Krankenstandes keine geeignete Grundlage dafür ab, einen neuen
+  Entgeltfortzahlungsanspruch nach § 2 Abs 1 EFZG entstehen zu lassen (Abgehen von 9 ObA 115/05k).“
+
+## Spannungen
+
+### Bei fortdauerndem Krankenstand entsteht mit dem neuen Arbeitsjahr ein neuer Anspruch
+**Art:** Höchstgericht
+
+**Wortlaut:** § 2 Abs 1 EFZG: „so behält er seinen Anspruch auf das Entgelt bis zur Dauer von sechs Wochen“; § 2 Abs 4: bei wiederholter Verhinderung „innerhalb eines Arbeitsjahres“ bestehe der Anspruch „nur insoweit, als die Dauer des Anspruches gemäß Abs. 1 noch nicht erschöpft ist“ (`NOR40198617`). Der Wortlaut nennt den Fall der ununterbrochen fortdauernden Verhinderung über die Grenze des Arbeitsjahres nicht.
+
+**Rechtsprechung:** OGH, RS0111429: Bei „ununterbrochen fortdauernder krankheitsbedingter Arbeitsverhinderung entsteht mit Beginn des nächsten Arbeitsjahres ein neuer Entgeltfortzahlungsanspruch“, auch wenn der erste bereits ausgeschöpft war. Für Arbeitsunfall und Berufskrankheit dagegen RS0124306: Bei durchgehender Verhinderung bleibt es bei der Höhe nach Abs 5 Satz 1 und 2, ein neuer Anspruch setzt die Wiederaufnahme der Arbeit voraus.
+
+**Modell:** `anspruchInWoche` zählt ab Beginn eines Krankenstands und kennt nur ein Arbeitsjahr. Für Krankheit zeigt `krankheitImNeuenArbeitsjahr` den Unterschied: Der Anspruch steigt dort wieder auf `.voll` (`anspruch_steigt_im_neuen_arbeitsjahr`), obwohl er vorher erschöpft war (`beispiel_neues_arbeitsjahr`). Für Arbeitsunfall bildet das Modell die Fortsetzung nicht ab.
+
 ## Befunde
 
 * **Dauer nach Dienstjahren (`volleWochen_staffel`):** 6 Wochen im ersten Jahr, 8 Wochen ab dem
   vollendeten ersten, 10 ab dem 15., 12 ab dem 25. Dienstjahr. Die Dauer wächst nie mit weniger
   Dienstjahren (`volleWochenKrankheit_monoton`).
-* **Der Anspruch läuft nur ab (`anspruch_nimmt_nicht_zu`):** Im Lauf eines Krankenstands wird der
-  Anspruch nie wieder höher (voll, dann halb, dann keiner). Wiederholte Krankenstände im selben
+* **Der Anspruch läuft nur ab (`anspruch_nimmt_nicht_zu`):** Im Lauf eines Krankenstands innerhalb
+  **eines Arbeitsjahres** wird der Anspruch nie wieder höher (voll, dann halb, dann keiner). Über
+  den Beginn des nächsten Arbeitsjahres hinaus gilt das bei Krankheit nicht (RS0111429,
+  `anspruch_steigt_im_neuen_arbeitsjahr`). Wiederholte Krankenstände im selben
   Arbeitsjahr verbrauchen denselben Vorrat (§ 2 Abs 4; `wiederholt_verbraucht_vorrat`).
 * **Arbeitsunfall (`unfall_nie_weniger_unter_25`, `krankheit_laenger_ab_25`,
   `krankheit_insgesamt_laenger`):** Unter 25 Dienstjahren dauert der Anspruch auf **volles** Entgelt
@@ -86,14 +115,18 @@ Abgefragt: OGH zu § 5 EFZG (9 Treffer am 4. 12. 2026).
   einer Kündigung *vor* dem Krankenstand gilt; das Modell lässt es offen
   (`kuendigung_vor_krankenstand_nicht_in_para5`).
 
-**Annahmen:** Dienstjahre sind vollendete, ununterbrochene Dienstjahre am Beginn des Krankenstands
-(Zusammenrechnung nach Abs 3 ist als Entscheidung `zusammenrechnung` nachgebildet). Wochen werden
+**Annahmen:** Dienstjahre sind vollendete, ununterbrochene Dienstjahre am Beginn des Arbeitsjahres,
+für das der Anspruch gezählt wird (Arbeitsjahr = Dienstjahr, ohne Umstellung nach Abs 8; Zusammenrechnung nach Abs 3 ist als Entscheidung `zusammenrechnung` nachgebildet). Wochen werden
 ganz gezählt (Wochenmitte nicht modelliert). Ein Anspruch auf halbes Entgelt nach Abs 1 Satz 3 wird
 nur für den Krankheitsfall angesetzt; der Wortlaut von Abs 5 (Arbeitsunfall) enthält diesen Satz
 nicht.
 
 ## Nicht modelliert
 
+* Der Anspruch auf halbes Entgelt bei Arbeitsunfall (Abs 1 Satz 3 steht vor Abs 5; ob er dort
+  entsprechend gilt, ist hier offen und wird ohne Beleg nicht angenommen), die wiederholte
+  Verhinderung wegen Arbeitsunfalls (§ 2 Abs 5 Satz 3) und die Fortsetzung über das Arbeitsjahr bei
+  Arbeitsunfall (RS0124306).
 * Kur- und Rehabilitationsaufenthalte (§ 2 Abs 2 und 6), Übergang des Unternehmens (§ 2 Abs 3a),
   mehrere Arbeitgeber (§ 2 Abs 5 Satz 4), Umstellung auf das Kalenderjahr durch Kollektivvertrag oder
   Betriebsvereinbarung (§ 2 Abs 8).
@@ -280,8 +313,8 @@ theorem krankheit_insgesamt_laenger (dj : Nat) :
   repeat' split
   all_goals omega
 
-/-- Befund: Im Lauf eines Krankenstands wird der Anspruch nie wieder höher: voll, dann halb, dann
-    keiner. -/
+/-- Befund: Im Lauf eines Krankenstands innerhalb eines Arbeitsjahres wird der Anspruch nie wieder
+    höher: voll, dann halb, dann keiner. -/
 theorem anspruch_nimmt_nicht_zu (k : Krankenstand) (n : Nat) :
     (anspruchInWoche k (n + 1)).rang ≤ (anspruchInWoche k n).rang := by
   unfold anspruchInWoche
@@ -328,6 +361,28 @@ theorem kuendigung_vor_krankenstand_nicht_in_para5 :
     fortzahlungNachEfzg (.kuendigungDurchArbeitgeber false) = .nichtGeregelt ∧
     fortzahlungNachEfzg .entlassungMitWichtigemGrund = .nichtGeregelt ∧
     fortzahlungNachEfzg .zeitablauf = .nichtGeregelt := by
+  decide
+
+/-- RS0111429: Dauert eine Krankheit über den Beginn des nächsten Arbeitsjahres fort, beginnt der
+    Anspruch von vorn: Das nächste Arbeitsjahr hat ein Dienstjahr mehr und nichts verbraucht. -/
+def krankheitImNeuenArbeitsjahr (k : Krankenstand) : Krankenstand :=
+  { k with dienstjahre := k.dienstjahre + 1, bereitsVerbraucht := 0 }
+
+/-- RS0111429: Im neuen Arbeitsjahr besteht in der ersten Woche wieder voller Anspruch, auch wenn
+    der alte erschöpft war. -/
+theorem anspruch_steigt_im_neuen_arbeitsjahr (k : Krankenstand) (hk : k.ursache = .krankheit)
+    (hs : k.selbstverschuldet = false) :
+    anspruchInWoche (krankheitImNeuenArbeitsjahr k) 1 = .voll := by
+  unfold anspruchInWoche krankheitImNeuenArbeitsjahr volleWochen
+  simp only [hs, hk, volleWochenKrankheit]
+  repeat' split
+  all_goals simp_all <;> omega
+
+/-- Beispiel: Ohne Dienstjahr gibt es nach der 11. Woche nichts mehr (6 volle, 4 halbe); im neuen
+    Arbeitsjahr wieder voll. -/
+theorem beispiel_neues_arbeitsjahr :
+    anspruchInWoche { dienstjahre := 0 } 11 = .keiner ∧
+    anspruchInWoche (krankheitImNeuenArbeitsjahr { dienstjahre := 0 }) 1 = .voll := by
   decide
 
 /-- Beispiele zu Dienstzeiten, Akkord, Entgelt und Säumnis (§ 2 Abs 3, § 3 Abs 4, § 4 Abs 4). -/

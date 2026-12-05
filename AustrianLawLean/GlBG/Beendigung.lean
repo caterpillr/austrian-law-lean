@@ -63,7 +63,28 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Abgefragt (Review 6. 12. 2026): OGH zu § 15 GlBG (Rechtssätze).
+
+* **OGH RS0120846** (ECLI:AT:OGH0002:2006:RS0120846, 2006-05-04): Weil die Anfechtung „in ihrer
+  Konzeption der Anfechtung einer verpönten Motivkündigung nach § 105 Abs 3 Z 1 ArbVG folgt“, sei
+  die 14-tägige Anfechtungsfrist „als prozessuale Frist zu betrachten, gegen deren Versäumung die
+  Wiedereinsetzung in den vorigen Stand möglich ist“. Der Rechtssatz zitiert die frühere
+  Nummerierung (§ 10b Abs 1 GlBG aF); heute steht die Frist in § 15 Abs 1a.
+* **OGH RS0128508** (ECLI:AT:OGH0002:2013:RS0128508, 2014-12-23): „Den allgemeinen
+  schadenersatzrechtlichen Vorschriften des bürgerlichen Rechts wird durch die Bestimmungen des
+  Gleichbehandlungsgesetzes derogiert. Dies gilt auch für die Klagefristen nach §§ 15 und 29 GlBG,
+  die die allgemeinen Verjährungsvorschriften des ABGB verdrängen.“ Das erklärt `schadenersatzFrist`.
+
+## Spannungen
+
+### Die Anfechtungsfrist von 14 Tagen ist eine prozessuale Frist mit Wiedereinsetzung
+**Art:** Höchstgericht
+
+**Wortlaut:** § 15 Abs 1a GlBG: Eine Kündigung, Entlassung oder Auflösung des Probearbeitsverhältnisses „ist binnen 14 Tagen ab ihrem Zugang bei Gericht anzufechten“ (`NOR40151377`). Von Wiedereinsetzung steht dort nichts.
+
+**Rechtsprechung:** OGH, RS0120846: Die Frist sei „als prozessuale Frist zu betrachten, gegen deren Versäumung die Wiedereinsetzung in den vorigen Stand möglich ist“ (zur Vorgängerbestimmung; gleiche Konzeption wie § 105 ArbVG, vgl. RS0052033 zur Wochenfrist dort).
+
+**Modell:** `fristNachHauptstueck` und `anfechtungsfrist` geben nur die 14 Tage. `wiedereinsetzungMoeglich` bildet die Rechtsprechung für die Anfechtung ab (`anfechtung_wiedereinsetzung`).
 
 ## Befunde
 
@@ -173,14 +194,29 @@ def Frist.inTagen : Frist → Nat
   | .tage n => n
   | .monate n => 30 * n
 
-/-- Die Fristen beider Hauptstücke (§ 15 Abs 1a und § 29 Abs 1a): 14 Tage zur Anfechtung bzw.
-    Feststellungsklage, sechs Monate für Schadenersatz bei Hinnahme der Beendigung. -/
+/-- Die Klagefristen beider Hauptstücke (§ 15 Abs 1a und § 29 Abs 1a): 14 Tage zur Anfechtung bzw.
+    Feststellungsklage. Die sechs Monate für Schadenersatz bei Hinnahme der Beendigung stehen in
+    `schadenersatzFrist`; alle anderen Rechtsbehelfe haben hier keine Frist (`none`). -/
 def fristNachHauptstueck : Hauptstueck → Rechtsbehelf → Option Frist
   | .geschlecht, .anfechtung => some (.tage 14)
   | .geschlecht, .feststellungUnbefristetesArbeitsverhaeltnis => some (.tage 14)
   | .andereGruende, .anfechtung => some (.tage 14)
   | .andereGruende, .feststellungUnbefristetesArbeitsverhaeltnis => some (.tage 14)
   | _, _ => none
+
+/-- RS0120846: Gegen die Versäumung der Anfechtungsfrist ist die Wiedereinsetzung in den vorigen
+    Stand möglich (prozessuale Frist). Für die Feststellungsklage ist nichts abgefragt: `false`
+    heißt hier nur „nicht belegt“. -/
+def wiedereinsetzungMoeglich : Rechtsbehelf → Bool
+  | .anfechtung => true
+  | _ => false
+
+/-- RS0120846 gegen den Wortlaut von § 15 Abs 1a: Anfechtung mit Frist von 14 Tagen und
+    Wiedereinsetzung. -/
+theorem anfechtung_wiedereinsetzung :
+    fristNachHauptstueck .geschlecht .anfechtung = some (.tage 14) ∧
+    wiedereinsetzungMoeglich .anfechtung = true := by
+  decide
 
 /-- Frist zur Klage: 14 Tage ab Zugang (Anfechtung) bzw. ab Beendigung (Feststellung). -/
 def anfechtungsfrist (g : Grund) (b : Beendigung) (diskriminierend : Bool) : Option Frist :=

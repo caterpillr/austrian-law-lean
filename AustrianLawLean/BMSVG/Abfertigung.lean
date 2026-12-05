@@ -73,7 +73,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene; das Modell setzt nur den Wortlaut um.
+Abgefragt (Review 6. 12. 2026): OGH zu „§ 14 BMSVG“, 0 Treffer. Das Modell setzt nur den Wortlaut
+um.
 
 ## Befunde
 
@@ -103,6 +104,12 @@ Monate nach dem Ende.
   (§ 6 Abs 1a, 4; § 7), Nachzahlungen nach Prüfung (§ 6 Abs 3), Zuweisung von Kleinstanwartschaften
   (§ 14 Abs 8 und 9), Verfügung bei verlängertem Verfahren (§ 17 Abs 2 Satz 2) und der
   Zeitpunkt der Fälligkeit (§ 17 Abs 3).
+* Wie die 36 Beitragsmonate gezählt werden (§ 14 Abs 2 Z 4 Satz 1 bis 4): Zählbeginn nach der
+  letzten Verfügung, Zusammenrechnung bei mehreren Arbeitgebern, Nichteinrechnung aus noch
+  aufrechten Arbeitsverhältnissen und die Anrechnung von Zeiten nach der Beendigung bei
+  Kündigungsentschädigung, Ersatzleistung für Urlaub oder nach § 9 Abs 1 AngG und § 5 EFZG
+  fortgezahltem Entgelt (`AngG.Entgeltfortzahlung`, `EFZG.Krankenstand`). Die Zahl ist ein
+  Parameter (`Lage.beitragsmonate`).
 * Die Höhe der Abfertigung (Veranlagungserträge, Kosten der BV-Kasse), der Übertritt aus der
   Abfertigung alt (§ 47) und die Einbeziehung durch Verordnung (§ 46 Abs 1 Satz 2).
 * Die Aufteilung der Abfertigung beim Tod (§ 14 Abs 5) und die Anzahl der Berechtigten.
