@@ -545,6 +545,37 @@ mehrere schon modellierte Gebiete verbinden. Ablauf wie Ring 6 (Sonnet seriell, 
   Altvermögen). Anschluss: `BAO/`, `FinStrG/`, `EStG/Immobilienertragsteuer`, `ABGB/Erbrecht`.
   *Lieferung:* Fall 1.10.
 
+### Ring 8 — Weitere Lücken im Alltag (seit 5. 12. 2026)
+
+Fortsetzung der Breite (Harald, 4. 12. 2026): Gebiete, die im Alltag oft vorkommen und noch kein
+eigenes Modul haben, jeweils mit Anschluss an Vorhandenes. Ablauf wie Ring 7 (Sonnet seriell,
+Reviews gesammelt später).
+
+- **AP 67 — Genossenschaftswohnung (WGG):** Kostendeckung und Entgelt (§§ 13, 14), Finanzierungsbeitrag
+  und Rückzahlung bei Auszug (§ 17), Kaufoption nach zehn Jahren (§ 15c ff), Anschluss: `MRG/`,
+  `WEG/`, `RichtWG/`. *Lieferung:* Fall 3.8.
+- **AP 68 — Informationsfreiheit (IFG):** Recht auf Zugang zu Informationen, Frist, Ausnahmen,
+  proaktive Veröffentlichung, Rechtsschutz. Anschluss: `AVG/`, `VwGVG/`, `DSG/`. *Lieferung:* Fall 7.8.
+- **AP 69 — Wehrpflicht und Zivildienst (WG 2001, ZDG):** Stellungspflicht, Tauglichkeit, Dauer,
+  Zivildiensterklärung und Fristen, Aufschub. Anschluss: `AVRAG/`/`APSG` (Arbeitsplatzsicherung),
+  `StudFG/`. *Lieferung:* Fall 7.9.
+- **AP 70 — Basiskonto und Zahlungskonto (VZKG):** Recht auf ein Basiskonto, Ablehnungsgründe,
+  Entgeltgrenzen, Kontowechsel. Anschluss: `KSchG/`, `EO/` (Pfändungsschutzkonto, falls vorhanden).
+  *Lieferung:* Fall 4.10.
+- **AP 71 — Öffnungszeiten (ÖZG 2003):** Rahmenöffnungszeiten, Wochenhöchstmaß, Ausnahmen,
+  Verordnungen der Länder als Parameter. Anschluss: `ARG/`, `GewO/`. *Lieferung:* Fall 5.11.
+- **AP 72 — Arbeitnehmerschutz (ASchG):** Evaluierung, Sicherheitsvertrauensperson und
+  Präventivdienste nach Betriebsgröße, Bildschirmarbeit. Anschluss: `AZG/`, `ArbVG/`. *Lieferung:* Fall 2.15.
+- **AP 73 — Asyl (AsylG 2005, GVG-B):** Asyl und subsidiärer Schutz (§§ 3, 8), Aberkennung,
+  Aufenthaltsberechtigung (§§ 54 ff), Grundversorgung als Verweis. Anschluss: `NAG/`, `StbG/`,
+  `AuslBG/`. *Lieferung:* Fall 7.10.
+- **AP 74 — Organspende (OTPG):** Widerspruchslösung, Widerspruchsregister, Lebendspende.
+  Anschluss: `PatVG/`, `ABGB/Erwachsenenschutz`. *Lieferung:* Fall 1.11.
+- **AP 75 — Glücksspiel (GSpG):** Monopol, Ausspielungen, Spielerschutz, Strafen gegen Veranstalter und
+  Werbung. Anschluss: `VStG/`, `GewO/`. *Lieferung:* Fall 6.12.
+- **AP 76 — Verbrechensopfer (VOG):** Anspruchsberechtigte, Leistungen (Pauschalentschädigung für
+  Schmerzengeld), Fristen. Anschluss: `StPO/` (Opferrechte), `ABGB/Schadenersatz`. *Lieferung:* Fall 6.13.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
