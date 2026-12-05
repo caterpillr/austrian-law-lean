@@ -101,7 +101,7 @@ open ElWG.Eigenerzeugung in
 theorem frage_pv_steuerbar :
     steuerbarkeitPflicht 5000 true (monat 2027 7) = true ∧
     steuerbarkeitPflicht 600 true (monat 2027 7) = false ∧
-    eigenerZaehlpunkt 600 false = false ∧ eigenerZaehlpunkt 600 true = true := by
+    eigenerZaehlpunkt 600 false = some false ∧ eigenerZaehlpunkt 600 true = some true := by
   decide
 
 end AustrianLawLean.Fragen.Strom

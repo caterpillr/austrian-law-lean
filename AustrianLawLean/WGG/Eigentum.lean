@@ -80,15 +80,19 @@ Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
 ## Befunde
 
 * **Es gibt keinen Anspruch „nach zehn Jahren“ (`kein_antrag_vor_jahr_6`, `fenster_genau_6_bis_20`):**
-  Der Antrag nach § 15e Abs 1 ist je Fenster einmal möglich, im 6. bis 10., 11. bis 15. und 16. bis 20.
-  Vertragsjahr; vor dem 6. und nach dem 20. Vertragsjahr gibt es keinen Antrag. Der Anspruch selbst
+  Der Antrag nach § 15e Abs 1 (mit Pflicht zum Fixpreisangebot) ist je Fenster einmal möglich, im 6. bis
+  10., 11. bis 15. und 16. bis 20. Vertragsjahr; vor dem 6. und nach dem 20. Vertragsjahr gibt es keinen
+  Antrag nach § 15e. Der Anspruch nach § 15c lit a selbst
   besteht nur bis zum Ablauf des 30. Jahres nach Erstbezug (`litA_nach_30_jahren_nie`), danach noch auf
-  ein verbindliches Angebot der Bauvereinigung nach lit b, wenn sie ein solches gelegt hat.
+  ein verbindliches Angebot der Bauvereinigung nach lit b, wenn sie ein solches gelegt hat. Wie der
+  Anspruch zwischen dem Ende des 20. Vertragsjahres und dem 30. Jahr nach Erstbezug durchzusetzen ist,
+  regelt § 15e nicht und ist nicht modelliert.
 * **Drei Voraussetzungen, die alle erfüllt sein müssen (`litA_verlangt_alles`):** geförderte Wohnung mit
   mehr als 40 m² (Geschäftsräume ohne diese Grenze), aufrechte Förderung beim Vertragsabschluss und ein
   Einmalbetrag über 50 Euro je Quadratmeter nach dem 30. Juni 2000 aus einem der beiden Anlässe.
 * **Lit b ersetzt Voraussetzung c (`bauberechtigte_litB`):** Wer nur Bauberechtigte ist, kann nach
-  § 15b Abs 1 lit c nicht übertragen, außer im Fall des § 15c lit b (Abs 3).
+  § 15b Abs 1 lit c nicht übertragen, außer im Fall des § 15c lit b (Abs 3). Die Erleichterung gilt nur
+  für den Anspruch aus dem Angebot, nicht für den aus lit a (`bauberechtigte_nur_litB`).
 * **60 vH der nicht verbrauchten Beiträge (`evb_anrechnung_le`):** Beim nachträglichen Erwerb wird der
   Kaufpreis um 60 vH der nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge gemindert, also nie um
   mehr als sie selbst.
@@ -97,7 +101,8 @@ Abgefragt: `ris.py judikatur "WGG §15c"` (Justiz). Nur was im Wortlaut steht:
 Jahr). (2) Zeiten seit Erstbezug sind ganze Monate; „vor mehr als fünf Jahren“ heißt mehr als 60 Monate,
 „längstens bis zum Ablauf des 30. Jahres“ heißt höchstens 360 Monate. (3) Der Betrag von 50 Euro ist
 Parameter (`schwelleEinmalbetragCent`, Vorgabe 50 Euro nach dem Gesetzestext **ohne** die jährliche
-Valorisierung nach dem VPI 1996; im RIS wurde kein valorisierter Betrag gefunden). (4) Die Förderungsvoraussetzungen
+Valorisierung nach dem VPI 1996, die das Gesetz anordnet; im RIS wurde kein valorisierter Betrag
+gefunden, die Schwelle liegt heute höher; die Beispiele verwenden deshalb 200 Euro je m²). (4) Die Förderungsvoraussetzungen
 der lit a gelten nach dem Wortlaut („wenn …“) für Wohnungen und Geschäftsräume; die Grenze von 40 m² nur für
 Wohnungen. Das ist eine Lesart; eine Entscheidung dazu wurde nicht gefunden.
 
@@ -192,15 +197,15 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- § 15c: Anspruch auf Übertragung ins Wohnungseigentum. `angebot` = verbindliches Angebot der
-    Bauvereinigung mit den zulässigen Bedingungen (lit b). Die Voraussetzungen des § 15b müssen
-    vorliegen; für Abs 3 wird `fall15cLitB := angebot` gesetzt. -/
+    Bauvereinigung mit den zulässigen Bedingungen (lit b). Die Voraussetzungen des § 15b müssen für
+    jeden Anspruch vorliegen; die Erleichterung des Abs 3 (lit c entfällt) gilt nur für den Anspruch
+    nach lit b, nicht für den nach lit a. -/
 def anspruch (u : Uebertragung) (o : Objekt) (angebot : Bool) : Grund :=
-  let a := litA schwelleEinmalbetragCent o u.monateSeitErstbezug
-  let v := voraussetzungen15b u false angebot
-  if !v then .keinAnspruchNach15c
-  else if a && angebot then .beide
+  let a := litA schwelleEinmalbetragCent o u.monateSeitErstbezug && voraussetzungen15b u false false
+  let b := angebot && voraussetzungen15b u false true
+  if a && b then .beide
   else if a then .litA
-  else if angebot then .litB
+  else if b then .litB
   else .keinAnspruchNach15c
 
 /-- § 15e Abs 1 Satz 3: Das Fenster (1, 2 oder 3) des Vertragsjahres `n` (1 = erstes Jahr), `none`
@@ -208,8 +213,11 @@ def anspruch (u : Uebertragung) (o : Objekt) (angebot : Bool) : Grund :=
 def fenster (vertragsjahr : Nat) : Option Nat :=
   if 6 ≤ vertragsjahr && vertragsjahr ≤ 20 then some ((vertragsjahr - 1) / 5) else none
 
-/-- § 15e Abs 1 Satz 3: Ein Antrag ist zulässig, wenn das Vertragsjahr in einem Fenster liegt und im
-    selben Fenster noch kein Antrag gestellt wurde (`antraegeImFenster`). -/
+/-- § 15e Abs 1 Satz 3: Ein Antrag nach § 15e (mit der Pflicht der Bauvereinigung, einen Fixpreis
+    anzubieten) ist zulässig, wenn das Vertragsjahr in einem Fenster liegt und im selben Fenster noch
+    kein Antrag gestellt wurde (`antraegeImFenster`). Was für den Anspruch nach § 15c lit a gilt, wenn
+    kein Antrag nach § 15e mehr möglich ist (nach dem 20. Vertragsjahr, aber noch vor dem Ablauf des
+    30. Jahres nach Erstbezug), sagt § 15e nicht; das Modell sagt dazu nichts. -/
 def antragZulaessig (vertragsjahr antraegeImFenster : Nat) : Bool :=
   (fenster vertragsjahr).isSome && antraegeImFenster == 0
 
@@ -281,15 +289,26 @@ theorem bauberechtigte_litB (u : Uebertragung) (h : u.nurBauberechtigt = true) :
   · simp [voraussetzungen15b, h]
   · simp [voraussetzungen15b]
 
+/-- Die Erleichterung des Abs 3 hilft nur dem Anspruch aus dem Angebot: Ist die Bauvereinigung bloß
+    Bauberechtigte, gibt es nie einen Anspruch nach lit a, auch nicht mit Angebot (dann nur lit b). -/
+theorem bauberechtigte_nur_litB (u : Uebertragung) (o : Objekt) (h : u.nurBauberechtigt = true) :
+    anspruch u o false = .keinAnspruchNach15c ∧ anspruch u o true ≠ .litA ∧ anspruch u o true ≠ .beide := by
+  unfold anspruch
+  simp only [voraussetzungen15b, h]
+  cases u.erstUeberlassungMiete <;> cases u.erwerberUebernimmt <;> cases u.preisAngemessen <;>
+    cases decide (60 < u.monateSeitErstbezug) <;>
+    cases litA schwelleEinmalbetragCent o u.monateSeitErstbezug <;> simp
+
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Eine geförderte Wohnung mit 70 m², aufrechter Förderung und 80 Euro je m² Einmalbetrag bei
-    Erstüberlassung (Zusicherung nach dem 30. Juni 2000). -/
+/-- Eine geförderte Wohnung mit 70 m², aufrechter Förderung und 200 Euro je m² Einmalbetrag bei
+    Erstüberlassung (Zusicherung nach dem 30. Juni 2000); der Betrag liegt auch weit über der heutigen
+    valorisierten Schwelle. -/
 def beispielObjekt : Objekt where
   nutzflaecheM2 := 70
   oeffentlichGefoerdert := true
   foerderungAufrecht := true
-  einmalbetragCentJeM2 := 8000
+  einmalbetragCentJeM2 := 20000
   anlass := .erstueberlassungZusicherungNach2000
 
 /-- Voraussetzungen des § 15b: seit 17 Jahren (204 Monate) in Miete, Übernahme und Preis in Ordnung. -/
@@ -308,6 +327,11 @@ theorem anspruch_beispiele :
       .keinAnspruchNach15c ∧
     anspruch { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt true = .litB ∧
     anspruch { beispielUebertragung with preisAngemessen := false } beispielObjekt true =
+      .keinAnspruchNach15c := by decide
+
+/-- Bloß Bauberechtigte mit Angebot: nur lit b, obwohl die Voraussetzungen der lit a sonst erfüllt wären. -/
+example : anspruch { beispielUebertragung with nurBauberechtigt := true } beispielObjekt true = .litB ∧
+    anspruch { beispielUebertragung with nurBauberechtigt := true } beispielObjekt false =
       .keinAnspruchNach15c := by decide
 
 /-- Fehlende Voraussetzungen der lit a: 40 m² (nicht mehr als 40), Einmalbetrag genau 50 Euro (nicht

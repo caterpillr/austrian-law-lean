@@ -81,7 +81,9 @@ nicht ausgewertet ist.
 ## Befunde
 
 * **Mehrere Mängel zugleich (`maengel`):** Die Preisänderung hat fünf unabhängige Hürden (unbefristeter
-  Vertrag, vollständige Mitteilung, ein Monat Vorlauf, sechs Monate Sperre, Angemessenheit). `maengel`
+  Vertrag, vollständige Mitteilung, ein Monat Vorlauf, sechs Monate Sperre, Angemessenheit); drei davon
+  (befristeter Vertrag, Sperre, Angemessenheit) gelten nach dem Wortlaut nur für Haushaltskunden und
+  Kleinunternehmen, die beiden anderen für alle Endkunden. `maengel`
   liefert alle verletzten Hürden; die Liste ist genau dann leer, wenn alle erfüllt sind
   (`maengel_leer_gdw`). Eine Weitergabe geänderter Steuern und Abgaben (Abs 6) ist nie mangelhaft
   (`steuer_ohne_mangel`).
@@ -89,16 +91,20 @@ nicht ausgewertet ist.
   Erhöhung vor Ablauf von sechs Monaten seit Lieferbeginn oder der letzten Preisänderung immer ein
   Mangel (außer bei Steuern und Abgaben).
 * **Bindungsfrist nie länger als ein Jahr (`bindung_hoechstens_ein_jahr`):** Der früheste
-  Kündigungstermin des Kunden liegt nie später als zwölf Monate nach Vertragsbeginn; danach genügen
-  zwei Wochen. Der Lieferant braucht mindestens viermal so lange wie der Kunde: acht statt zwei Wochen
+  Kündigungstermin des Kunden liegt nie später als zwölf Monate nach Vertragsbeginn („spätestens zum
+  Ende des ersten Vertragsjahres“); danach genügen zwei Wochen Kündigungsfrist. Der Lieferant braucht mindestens viermal so lange wie der Kunde: acht statt zwei Wochen
   (`lieferant_laenger_als_kunde`).
 * **Ratenzahlung (`raten_monatsrechnung_hoechstens_sechs`):** Eine Monatsrechnung gibt höchstens sechs
   Monate Raten und nur einmal im Jahr, eine Jahresrechnung 12, begründet 18 Monate.
 
 **Annahmen:** (1) Monate sind ganze Monate, die Frist „mindestens einen Monat vor Wirksamkeit“ heißt im Modell
-mindestens ein voller Monat; die Fristberechnung nach Tagen ist nicht modelliert. (2) Die Sperre von
-sechs Monaten (§ 21 Abs 3) wird nur für Haushaltskunden und Kleinunternehmen angewandt; der Wortlaut
-des Satzes nennt keine Kundengruppe, Satz 2 des Abs 3 spricht aber nur von diesen. (3) Die
+mindestens ein voller Monat; die Fristberechnung nach Tagen ist nicht modelliert. Die Sechs-Monats-Frist
+wird bis zur Wirksamkeit der Erhöhung gezählt (Abs 3: „frühestens sechs Monate nach Lieferbeginn bzw. nach
+Wirksamkeit der vorangegangenen Entgeltänderung wirksam werden“). (2) Die Sperre von
+sechs Monaten (§ 21 Abs 3) und der Maßstab der Angemessenheit (Satz 2) werden nur für Haushaltskunden und
+Kleinunternehmen angewandt; der Wortlaut des Sperr-Satzes nennt keine Kundengruppe, Satz 1 und 2 des
+Abs 3 sprechen aber nur von diesen. Für andere Endkunden ist die Sperre damit „nicht modelliert“, nicht
+„nicht vorhanden“. (3) Die
 Änderung erfolgt nach dem gesetzlichen Änderungsrecht des Abs 1 Satz 1; vertraglich vereinbarte
 Preisgleitklauseln sind nicht erfasst (Abs 1 Satz 2, Abs 7).
 
@@ -114,6 +120,10 @@ Preisgleitklauseln sind nicht erfasst (Abs 1 Satz 2, Abs 7).
   Regulierungsbehörde (§ 26 Abs 3 bis 6), Vergleichsinstrument (§ 27), Verordnung zur Ratenzahlung
   (§ 28 Abs 3), Kündigungstermin bei Kündigung durch den Kunden im Einzelnen.
 * Ob jemand Verbraucher oder Unternehmer nach dem KSchG ist (Parameter).
+* Die Aufhebung der Fälligkeit der Nachzahlung durch die Geltendmachung des Ratenzahlungsrechts
+  (§ 28 Abs 2 Satz 1, nur Haushaltskunden), das Recht des Haushaltskunden, die Dauer der Raten innerhalb
+  der zulässigen Laufzeit selbst zu bestimmen (§ 28 Abs 1 Satz 4), und die vorzeitige Rückzahlung (Abs 2
+  Satz 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -154,7 +164,9 @@ inductive Mangel where
   | mitteilungZuSpaet
   /-- § 21 Abs 3: Erhöhung früher als sechs Monate nach Lieferbeginn oder letzter Änderung. -/
   | erhoehungZuFrueh
-  /-- § 21 Abs 3 und 5 Satz 2: unangemessen, an die Stelle tritt eine angemessene Änderung. -/
+  /-- § 21 Abs 3 Satz 2 und Abs 5 Satz 2: unangemessen, an die Stelle tritt eine angemessene Änderung.
+      Der Maßstab des Abs 3 Satz 2 gilt nach seinem Wortlaut nur für Haushaltskunden und
+      Kleinunternehmen. -/
   | unangemessen
   deriving DecidableEq, Repr
 
@@ -171,9 +183,11 @@ structure Preisaenderung where
   mitteilungVollstaendig : Bool
   /-- Volle Monate zwischen Mitteilung und Wirksamkeit (Abs 2 Satz 1). -/
   monateVorWirksamkeit : Nat
-  /-- Volle Monate seit Lieferbeginn bzw. seit Wirksamkeit der vorangegangenen Änderung (Abs 3). -/
+  /-- Volle Monate zwischen Lieferbeginn bzw. Wirksamkeit der vorangegangenen Änderung und der
+      Wirksamkeit dieser Erhöhung (Abs 3). -/
   monateSeitLetzterAenderung : Nat
-  /-- Die Änderung steht in angemessenem Verhältnis zum Anlass (Abs 3; Parameter). -/
+  /-- Die Änderung steht in angemessenem Verhältnis zum Anlass (Abs 3 Satz 2; Parameter, nur für
+      geschützte Kunden von Belang). -/
   angemessen : Bool := true
   deriving DecidableEq, Repr
 
@@ -186,7 +200,7 @@ def maengel (p : Preisaenderung) : List Mangel :=
     (if !p.mitteilungVollstaendig then [Mangel.mitteilungUnvollstaendig] else []) ++
     (if p.monateVorWirksamkeit < 1 then [Mangel.mitteilungZuSpaet] else []) ++
     (if p.geschuetzt && p.monateSeitLetzterAenderung < 6 then [Mangel.erhoehungZuFrueh] else []) ++
-    (if !p.angemessen then [Mangel.unangemessen] else [])
+    (if p.geschuetzt && !p.angemessen then [Mangel.unangemessen] else [])
 
 /-- § 21 Abs 6: Die Weitergabe geänderter Steuern und Abgaben ist nie mangelhaft. -/
 theorem steuer_ohne_mangel (p : Preisaenderung) (h : p.steuerAbgabe = true) : maengel p = [] := by
@@ -206,7 +220,8 @@ theorem maengel_leer_gdw (p : Preisaenderung) :
       p.steuerAbgabe = true ∨
         ((p.geschuetzt = true → p.unbefristet = true) ∧ p.mitteilungVollstaendig = true ∧
           1 ≤ p.monateVorWirksamkeit ∧
-          (p.geschuetzt = true → 6 ≤ p.monateSeitLetzterAenderung) ∧ p.angemessen = true) := by
+          (p.geschuetzt = true → 6 ≤ p.monateSeitLetzterAenderung) ∧
+          (p.geschuetzt = true → p.angemessen = true)) := by
   cases h1 : p.steuerAbgabe <;> cases h2 : p.geschuetzt <;> cases h3 : p.unbefristet <;>
     cases h4 : p.mitteilungVollstaendig <;> cases h5 : p.angemessen <;>
     simp [maengel, h1, h2, h3, h4, h5] <;> omega

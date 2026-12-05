@@ -101,6 +101,8 @@ und „kleine und mittlere Unternehmen“ sind Parameter (`Mitglied`).
 
 ## Nicht modelliert
 
+* Die Befreiung auch für Strommengen, die hinter dem Abrechnungspunkt „gespeichert“ werden (§ 65 Abs 4),
+  und ob der Betreffende „aktiver Kunde“ ist (`entgeltpflichtigerBezug` rechnet nur mit dem Verbrauch).
 * Alle Pflichten und Rechte des § 65 Abs 1 bis 3, der Bürgerenergiegemeinschaft (§ 67), der
   Lieferantenverpflichtungen (§ 69), Meldung der gemeinsamen Energienutzung (§ 70 Abs 2), Messung und
   Verrechnung (§ 71) und des Diskriminierungsverbots (§ 72), ebenso Tarife und Netzentgelte der
@@ -254,9 +256,10 @@ def poenaleCent (verzugMonate : Nat) : Nat := 10000 * ((verzugMonate + 11) / 12)
 def istKleinsterzeugung (leistungW : Nat) : Bool := decide (leistungW ≤ 800)
 
 /-- § 77 Abs 1 und 3: Eine Kleinsterzeugungsanlage bekommt keinen eigenen Zählpunkt, außer auf
-    Antrag. -/
-def eigenerZaehlpunkt (leistungW : Nat) (antrag : Bool) : Bool :=
-  !istKleinsterzeugung leistungW || antrag
+    Antrag (`some false` bzw. `some true`). Für größere Anlagen sagt § 77 nichts (`none`): ob sie einen
+    eigenen Zählpunkt haben, regeln andere Bestimmungen (nicht modelliert). -/
+def eigenerZaehlpunkt (leistungW : Nat) (antrag : Bool) : Option Bool :=
+  if istKleinsterzeugung leistungW then some antrag else none
 
 /-- Eine Kleinsterzeugungsanlage fällt nie unter die Pflicht zur Steuerbarkeit und hat keine Frist
     der Ansteuerbarkeit. -/
@@ -329,10 +332,11 @@ example : ansteuerbarkeitBis 30000 = some (monat 2028 6) ∧
 example : poenaleCent 0 = 0 ∧ poenaleCent 1 = 10000 ∧ poenaleCent 12 = 10000 ∧
     poenaleCent 13 = 20000 := by decide
 
-/-- Kleinsterzeugung: 800 W ja, 801 W nein; eigener Zählpunkt nur auf Antrag. -/
+/-- Kleinsterzeugung: 800 W ja, 801 W nein; eigener Zählpunkt nur auf Antrag; bei 5 kW regelt § 77
+    nichts. -/
 example : istKleinsterzeugung 800 = true ∧ istKleinsterzeugung 801 = false ∧
-    eigenerZaehlpunkt 600 false = false ∧ eigenerZaehlpunkt 600 true = true ∧
-    eigenerZaehlpunkt 5000 false = true := by decide
+    eigenerZaehlpunkt 600 false = some false ∧ eigenerZaehlpunkt 600 true = some true ∧
+    eigenerZaehlpunkt 5000 false = none := by decide
 
 /-- Die 12-kW-Photovoltaikanlage aus Fall 3.4 (Gartenhaus): Frist des Netzbetreibers Juni 2029. -/
 example : ansteuerbarkeitBis (Photovoltaik.leistung ⟨kilowatt 12, true, 100, true⟩) =

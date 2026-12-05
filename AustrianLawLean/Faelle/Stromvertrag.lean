@@ -31,7 +31,8 @@ Elektrizitätswirtschaftsgesetzes (ElWG), das seit 24. Dezember 2025 das ElWOG 2
 
 * **Die Preiserhöhung hat drei Fehler (`preiserhoehung_unwirksam`):** Die Mitteilung nennt keinen Anlass
   (§ 21 Abs 5 Satz 1: unwirksam), sie kommt weniger als einen Monat vor Wirksamkeit (Abs 2) und die
-  Erhöhung läge drei Monate nach Lieferbeginn, vor Ablauf der Sechs-Monats-Sperre (Abs 3). Mit
+  Erhöhung läge vier Monate nach Lieferbeginn (1. September bis 1. Jänner), vor Ablauf der
+  Sechs-Monats-Sperre (Abs 3). Mit
   vollständiger Mitteilung und Wirkung ab 1. April 2027 wäre sie mangelfrei (`preiserhoehung_april`);
   nur bei Steuern und Abgaben ginge es auch sofort.
 * **Wechsel und Kündigung (`wechsel_und_kuendigung`):** Ohne Bindungsfrist kann der Kunde jederzeit mit
@@ -81,11 +82,11 @@ namespace AustrianLawLean.Faelle.Stromvertrag
 open ElWG Grundlagen.Bauen
 
 /-- Teil 1: Die Preiserhöhung der Wagners: Haushaltskunde, unbefristet, Mitteilung ohne Anlass,
-    weniger als ein Monat vorher (Wirksamkeit am 1. Jänner, Mitteilung am 4. Dezember), drei
-    Monate seit Lieferbeginn. -/
+    weniger als ein Monat vorher (Wirksamkeit am 1. Jänner, Mitteilung am 4. Dezember), vier
+    Monate seit Lieferbeginn am 1. September bis zur Wirksamkeit. -/
 def erhoehung : Lieferung.Preisaenderung :=
   { geschuetzt := true, unbefristet := true, mitteilungVollstaendig := false,
-    monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 3 }
+    monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 4 }
 
 /-- Teil 1: Drei Mängel: unvollständige und zu späte Mitteilung, Erhöhung vor Ablauf von sechs
     Monaten. -/
@@ -184,7 +185,7 @@ theorem pv_und_gemeinschaft :
     Eigenerzeugung.eegAnlagenOk .lokal = true ∧
     Eigenerzeugung.istKleinsterzeugung 600 = true ∧
     Eigenerzeugung.steuerbarkeitPflicht 600 true (Eigenerzeugung.monat 2027 5) = false ∧
-    Eigenerzeugung.eigenerZaehlpunkt 600 false = false := by
+    Eigenerzeugung.eigenerZaehlpunkt 600 false = some false := by
   decide
 
 /-- Eigenverbrauch: Bei 5500 kWh Verbrauch und 2200 kWh direkt vom Dach bleiben 3300 kWh

@@ -89,17 +89,25 @@ Rechtsprechung gefunden.
   Für Z 2, Z 2a, Z 2b und Z 3 entscheidet das Modell nicht (`none`), weil die Verweise auf Z 1 lit a und b
   oder auf § 1 MRG mehrdeutig oder nur sinngemäß sind.
 * **Mindestbefristung: der Wortlaut des WGG (drei Jahre) und der des MRG für Unternehmer (fünf Jahre)
-  fallen auseinander (`wgg_gleich_mrg_privat`, `mrg_unternehmer_laenger`):** § 20 Abs 1 Z 1 lit c spricht
-  von „drei Jahren“ für Wohnungen nach § 29 Abs 1 Z 3 lit b MRG; das MRG verlangt seit 1. Jänner 2026 für
-  Unternehmer als Vermieter fünf Jahre (`MRG.Mietvertrag.mindestbefristungMonate`). Das Modell folgt dem
-  Wortlaut des WGG und nennt den Widerspruch; eine Klärung steht aus.
+  fallen auseinander (`wgg_gleich_mrg_privat`, `mrg_unternehmer_laenger`, `befristung_strittig`):**
+  § 20 Abs 1 Z 1 lit c spricht von „drei Jahren“ für Wohnungen nach § 29 Abs 1 Z 3 lit b MRG; das MRG
+  verlangt seit 1. Jänner 2026 für Unternehmer als Vermieter fünf Jahre
+  (`MRG.Mietvertrag.mindestbefristungMonate`). Eine gemeinnützige Bauvereinigung ist als auf Dauer
+  angelegte Organisation selbständiger wirtschaftlicher Tätigkeit (§ 1 Abs 2 KSchG) voraussichtlich
+  Unternehmer. § 20 Abs 1 Z 1 lit b WGG ordnet zudem an, dass §§ 25 bis 42a MRG (also auch § 29) gelten.
+  Ob die „drei Jahre“ in lit c ein überholter Verweis oder eine eigene, strengere oder mildere Regel sind,
+  ist offen. Das Modell entscheidet deshalb nicht: Unter drei Jahren ist die Befristung ohne Ausnahme
+  unzulässig, ab fünf Jahren zulässig, dazwischen ist das Ergebnis `none` (`befristungZulaessig`).
+  `MRG.Anwendungsbereich` sagt für gemeinnützige Bauvereinigungen ebenfalls `none` (§ 1 Abs 3 MRG).
 * **Ausnahmen drücken die Frist nur ab (`ausnahme_nie_mehr`):** Die Ausnahmen aa) bis ee) erlauben eine
   kürzere Befristung, nie eine längere Mindestdauer; bei aa) gilt eine Mindestdauer von zwei Monaten.
-* **Ersatz für Verbesserungen sinkt linear auf null (`ersatz_le`, `ersatz_mono`):** Bei der
+* **Ersatz für Verbesserungen sinkt (abgerundet linear) auf null (`ersatz_le`, `ersatz_mono`):** Bei der
   Zehntel-Abschreibung (Z 1 lit a) ist nach zehn vollendeten Jahren nichts mehr zu ersetzen
   (`ersatz_nach_laufzeit`); bei Aufwendungen vor mehr als zwanzig Jahren besteht kein Anspruch.
 
-**Annahmen:** (1) Die Lage nach § 20 Abs 1 ist ein Parameter (`Lage`); ob mehrere Ziffern zugleich
+**Annahmen:** (0) Die Ausnahmen bb) bis ee) der lit c lassen nach dem Wortlaut die Unterschreitung der
+Mindestbefristung zu; das Modell nimmt an, dass damit auch die Mindestdauer des § 29 MRG für diese Verträge
+entfällt (sonst blieben die Ausnahmen leer). (1) Die Lage nach § 20 Abs 1 ist ein Parameter (`Lage`); ob mehrere Ziffern zugleich
 zutreffen, ist nicht modelliert. (2) Cent, ganze Jahre, Abschreibung abgerundet. (3) Die Laufzeit der
 Förderung (Z 1 lit b) ist Parameter in ganzen Jahren, mindestens 1.
 
@@ -150,6 +158,10 @@ def richtwertMietzinsAnwendbar : Lage → Option Bool
 /-- Mindestbefristungsdauer nach § 20 Abs 1 Z 1 lit c in Monaten: „drei Jahre“ (Wortlaut des WGG). -/
 def mindestbefristungMonate : Nat := 36
 
+/-- Mindestbefristungsdauer nach § 29 Abs 1 Z 3 lit b MRG für einen Unternehmer als Vermieter in Monaten
+    (fünf Jahre, seit 1. Jänner 2026); eine gemeinnützige Bauvereinigung ist voraussichtlich Unternehmer. -/
+def mindestbefristungMrgUnternehmerMonate : Nat := MRG.Mietvertrag.mindestbefristungMonate true
+
 /-- Die Ausnahmen aa) bis ee) der lit c. -/
 inductive Ausnahme where
   /-- aa) Beherbergungsbetrieb ohne touristische Nutzung (Mindestdauer zwei Monate) oder besonders
@@ -166,15 +178,23 @@ inductive Ausnahme where
   deriving DecidableEq, Repr
 
 /-- Mindestdauer in Monaten bei einer Ausnahme: bei aa) zwei Monate (Wortlaut), bei den übrigen nennt die
-    lit c keine Mindestdauer (0). -/
+    lit c keine Mindestdauer (0). Ohne Ausnahme der Wortlaut des WGG (36), nicht die fünf Jahre des MRG. -/
 def mindestdauer : Option Ausnahme → Nat
   | none => mindestbefristungMonate
   | some .beherbergungOderHeim => 2
   | some _ => 0
 
-/-- § 20 Abs 1 Z 1 lit c: Ist die Befristung von `dauerMonate` zulässig? -/
-def befristungZulaessig (dauerMonate : Nat) (ausnahme : Option Ausnahme) : Bool :=
-  mindestdauer ausnahme ≤ dauerMonate
+/-- § 20 Abs 1 Z 1 lit c: Ist die Befristung von `dauerMonate` zulässig? Mit einer Ausnahme nach der
+    lit c entscheidet deren Mindestdauer. Ohne Ausnahme: unter drei Jahren nie (`some false`), ab fünf
+    Jahren immer (`some true`); dazwischen fällt der Wortlaut des WGG (zulässig) und der des MRG für
+    Unternehmer (unzulässig) auseinander, das Modell entscheidet nicht (`none`). -/
+def befristungZulaessig (dauerMonate : Nat) (ausnahme : Option Ausnahme) : Option Bool :=
+  match ausnahme with
+  | none =>
+      if dauerMonate < mindestbefristungMonate then some false
+      else if mindestbefristungMrgUnternehmerMonate ≤ dauerMonate then some true
+      else none
+  | some a => some (decide (mindestdauer (some a) ≤ dauerMonate))
 
 /-- Art der Auflösung (§ 20 Abs 5 Z 4). -/
 inductive Aufloesung where
@@ -235,6 +255,24 @@ theorem wgg_gleich_mrg_privat : mindestbefristungMonate = MRG.Mietvertrag.mindes
 theorem mrg_unternehmer_laenger : mindestbefristungMonate < MRG.Mietvertrag.mindestbefristungMonate true := by
   decide
 
+/-- Ohne Ausnahme ist das Ergebnis genau im Streitbereich von drei bis unter fünf Jahren offen. -/
+theorem befristung_strittig (d : Nat) :
+    befristungZulaessig d none = none ↔ 36 ≤ d ∧ d < 60 := by
+  have h60 : mindestbefristungMrgUnternehmerMonate = 60 := by decide
+  have h36 : mindestbefristungMonate = 36 := rfl
+  unfold befristungZulaessig
+  rw [h60, h36]
+  by_cases h1 : d < 36
+  · simp [h1] <;> omega
+  · by_cases h2 : 60 ≤ d
+    · simp [h1, h2] <;> omega
+    · simp [h1, h2] <;> omega
+
+/-- Mit einer Ausnahme nach lit c ist das Ergebnis nie offen. -/
+theorem befristung_ausnahme_entschieden (d : Nat) (a : Ausnahme) :
+    (befristungZulaessig d (some a)).isSome = true := by
+  simp [befristungZulaessig]
+
 /-- Eine Ausnahme verlangt nie mehr Mindestdauer als die Regel. -/
 theorem ausnahme_nie_mehr (a : Ausnahme) : mindestdauer (some a) ≤ mindestdauer none := by
   cases a <;> simp [mindestdauer, mindestbefristungMonate]
@@ -274,12 +312,14 @@ example : entgeltregelnGelten .eigentumBauvereinigung = true ∧ entgeltregelnGe
     richtwertMietzinsAnwendbar .eigentumBauvereinigung = some false ∧
     richtwertMietzinsAnwendbar .eigentumsuebergang = none := by decide
 
-/-- Befristung: 24 Monate ohne Ausnahme unzulässig, 36 zulässig; bei Sanierung (dd) 6 Monate zulässig;
-    im Beherbergungsbetrieb (aa) mindestens zwei Monate: 1 Monat nicht, 2 ja. -/
-example : befristungZulaessig 24 none = false ∧ befristungZulaessig 36 none = true ∧
-    befristungZulaessig 6 (some .sanierung) = true ∧
-    befristungZulaessig 1 (some .beherbergungOderHeim) = false ∧
-    befristungZulaessig 2 (some .beherbergungOderHeim) = true := by decide
+/-- Befristung: 24 Monate ohne Ausnahme unzulässig, 36 und 48 Monate offen (Wortlaut WGG gegen MRG), 60
+    zulässig; bei Sanierung (dd) 6 Monate zulässig; im Beherbergungsbetrieb (aa) mindestens zwei
+    Monate: 1 Monat nicht, 2 ja. -/
+example : befristungZulaessig 24 none = some false ∧ befristungZulaessig 36 none = none ∧
+    befristungZulaessig 48 none = none ∧ befristungZulaessig 60 none = some true ∧
+    befristungZulaessig 6 (some .sanierung) = some true ∧
+    befristungZulaessig 1 (some .beherbergungOderHeim) = some false ∧
+    befristungZulaessig 2 (some .beherbergungOderHeim) = some true := by decide
 
 example : anzeigefrist .einvernehmlich = .tage 14 ∧ anzeigefrist .kuendigungDurchMieter = .tage 14 ∧
     anzeigefrist .uebrige = .monate 2 := by decide

@@ -40,17 +40,21 @@ Abfrage `ris.py judikatur "HeizKG §4" --gericht Justiz --text`.
   Regime für Heizkosten, egal ob Miete oder Wohnungseigentum. Gilt es nicht (etwa bei nur drei
   Nutzungsobjekten), bestimmt sich der Anteil des Hauptmieters nach den Grundsätzen des § 17 MRG
   (MRG § 24 Abs 1) und im Wohnungseigentum nach § 32 WEG.
-* **Zwei Drittel der Anteile ändern den Prozentsatz nicht (`wegbeschluss_aendert_heizkg_nicht`):** 67 von
-  100 Anteilen reichen für den Verbrauchsbeschluss nach § 32 Abs 3 WEG, aber für einen vom Standard
-  abweichenden Verbrauchsanteil nach dem HeizKG braucht es nach § 13 Abs 1 Einstimmigkeit. Im Modell
-  gilt ohne Einstimmigkeit der Standard 70 vH. Das ist eine Anwendung des § 4 Abs 1 (Anwendung,
-  nicht Rechtssatz): ein Mehrheitsbeschluss, der einen anderen Prozentsatz festlegt, steht „in Widerspruch“.
+* **Zwei Drittel der Anteile ändern im Modell den Prozentsatz nicht (`wegbeschluss_aendert_heizkg_nicht`):**
+  67 von 100 Anteilen reichen für den Verbrauchsbeschluss nach § 32 Abs 3 WEG, aber für einen vom Standard
+  abweichenden Verbrauchsanteil nach dem HeizKG verlangt § 13 Abs 1 Einstimmigkeit. Im Modell
+  gilt ohne Einstimmigkeit der Standard 70 vH. Dass der Mehrheitsbeschluss deshalb „in Widerspruch“ zum
+  HeizKG steht (§ 4 Abs 1), ist eine **Lesart** (Anwendung, kein Rechtssatz, keine Rechtsprechung
+  gefunden): § 32 Abs 3 WEG ordnet nur eine Aufteilung „nach den Verbrauchsanteilen“ an und könnte
+  innerhalb des Rahmens des § 10 Abs 1 HeizKG daneben bestehen.
 * **Ohne HeizKG bleibt der Verbrauchsbeschluss (`weg_ohne_heizkg`):** Bei drei Nutzungsobjekten kann
   die Gemeinschaft mit zwei Dritteln nach dem Verbrauch aufteilen (`WEG.Verwaltung.schluessel`).
 
 **Annahme:** Ob ein Mehrheitsbeschluss nach § 32 Abs 3 WEG, der innerhalb des Rahmens des § 10 bleibt, als
 „Widerspruch“ gilt, ist nicht entschieden; das Modell behandelt jeden Beschluss, der nicht einstimmig
-mit dem Abgeber getroffen wurde, als keine Festlegung nach § 13.
+mit dem Abgeber getroffen wurde, als keine Festlegung nach § 13. Im Wohnungseigentum ist der Abgeber die
+Eigentümergemeinschaft (sofern sie die Wärme übernimmt und weitergibt, RS0111295); „einstimmig“ heißt
+dort einstimmig unter allen Wohnungseigentümern.
 
 ## Nicht modelliert
 

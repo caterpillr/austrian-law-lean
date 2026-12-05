@@ -10,7 +10,8 @@ import AustrianLawLean.WGG.Mietrecht
 
 Familie Berger wohnt seit Jänner 2010 in einer geförderten Genossenschaftswohnung in Wiener Neustadt
 (70 m², unbefristeter Nutzungsvertrag). Das Haus wurde im Jänner 2009 bezogen, die Benützungsbewilligung
-stammt aus demselben Monat; die Zusicherung der Wohnbauförderung war 2008. Beim Einzug zahlten die
+stammt aus demselben Monat; die Zusicherung der Wohnbauförderung war 2008. Die Wohnung war bis zum Einzug
+der Bergers unvermietet. Beim Einzug zahlten die
 Bergers neben dem Entgelt einen Finanzierungsbeitrag von 14 000 Euro (200 Euro je m²). Die Förderung war
 beim Vertragsabschluss aufrecht. Es ist der 5. Dezember 2026.
 
@@ -28,8 +29,11 @@ auf zwei Jahre befristet, ohne dass einer der besonderen Gründe vorliegt.
 Ein Alltagsfall berührt vier Module des WGG und das MRG:
 
 * **Auszug:** Der Finanzierungsbeitrag wird mit 1 vH pro Jahr ab Benützungsbewilligung abgeschrieben, nach
-  17 Jahren bleiben 11 620 Euro, auszuzahlen binnen acht Wochen nach der Räumung (§ 17 Abs 1, 3 und 4
-  WGG; `berger_auszug`). Die Genossenschaft kann dem Nachmieter höchstens diesen Betrag abverlangen.
+  17 vollendeten Jahren bleiben 11 620 Euro, auszuzahlen binnen acht Wochen nach der Räumung (§ 17 Abs 1,
+  3 und 4 WGG; `berger_auszug`). Das Modell zählt nur vollendete Jahre; im Dezember 2026 sind seit Jänner
+  2009 erst 17 Jahre und 11 Monate vergangen, bei anteiliger Abschreibung von Teiljahren (Lesart) wäre
+  die Rückzahlung etwas niedriger. Die Genossenschaft kann dem Nachmieter höchstens diesen Betrag
+  abverlangen.
 * **Kauf:** Mit geförderter Wohnung über 40 m², aufrechter Förderung und einem Einmalbetrag von
   200 Euro je m² (über 50 Euro) nach 2000 besteht ein Anspruch nach § 15c lit a WGG (Erstbezug vor
   höchstens 30 Jahren). Der erste Antrag fällt in das Fenster vom 16. bis 20. Vertragsjahr; einen zweiten
@@ -38,14 +42,18 @@ Ein Alltagsfall berührt vier Module des WGG und das MRG:
   bleibt nur ein Anspruch auf Grund eines verbindlichen Angebots der Genossenschaft (lit b). 60 vH der nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge, hier 1800 Euro,
   mindern den Preis (§ 14d Abs 5 WGG). Nach dem Kauf gilt für eine Vermietung das MRG nach dessen § 1 und
   nicht mehr der Entgeltrahmen des WGG (`berger_nach_kauf`).
-* **Vorschreibung:** Der Erhaltungs- und Verbesserungsbeitrag ist im 17. Jahr nach dem Gesetzestext auf
-  1,22 Euro je m² begrenzt, 85,40 Euro bei 70 m²; 90 Euro sind darüber. Nach vollständiger Tilgung darf die
-  Summe der Z 1 bis 3 höchstens 1,75 Euro je m² und Monat betragen, hier 122,50 Euro; 130 Euro sind darüber
-  (`berger_vorschreibung`). Beide Beträge sind Nominalbeträge ohne Valorisierung (siehe `WGG.Entgelt`),
-  die Grenzen liegen heute möglicherweise höher.
+* **Vorschreibung:** Mit den Nominalbeträgen des Gesetzestextes (0,50 und 2 Euro) ist der Erhaltungs- und
+  Verbesserungsbeitrag nach 17 vollendeten Jahren auf 1,22 Euro je m² begrenzt (Lesart des „sechsten
+  Jahres“; nach der anderen Lesart 1,28 Euro), 85,40 Euro bei 70 m²; 90 Euro sind mit diesen Beträgen
+  darüber. Nach vollständiger Tilgung darf die Summe der Z 1 bis 3 mit dem Nominalbetrag höchstens 1,75 Euro
+  je m² und Monat betragen, hier 122,50 Euro; 130 Euro sind mit diesem Betrag darüber
+  (`berger_vorschreibung`). **Die Beträge des Gesetzestextes sind aber seit 1. April 2018 wertgesichert**
+  (siehe `WGG.Entgelt`): Die heute geltenden Grenzen liegen höher, und ob die Vorschreibung der Bergers
+  zu hoch ist, lässt sich mit den Nominalbeträgen nicht beantworten. Der Fall zeigt die Rechenregel, nicht
+  das Ergebnis für heute.
 * **Befristung:** Eine Befristung auf zwei Jahre ist ohne die Ausnahmen der lit c nicht zulässig; zur
   Mindestdauer fällt der Wortlaut des WGG (drei Jahre) und des MRG für Unternehmer (fünf Jahre)
-  auseinander (`gruber_befristung`). Frau Grubers Wohnung (38 m², nicht über 40 m²) gibt ihr keinen Anspruch
+  auseinander, für drei bis unter fünf Jahre ist das Ergebnis im Modell offen (`gruber_befristung`). Frau Grubers Wohnung (38 m², nicht über 40 m²) gibt ihr keinen Anspruch
   nach § 15c lit a (`gruber_kein_anspruch`).
 
 ## Verwendete Normen
@@ -119,23 +127,26 @@ theorem berger_nach_kauf :
     Mietrecht.richtwertMietzinsAnwendbar .eigentumBauvereinigung = some false := by
   decide
 
-/-- Teil 3 (Vorschreibung): 90 Euro Erhaltungs- und Verbesserungsbeitrag sind mit den Beträgen des
-    Gesetzestextes zu viel (Höchstsatz 122 Cent je m², 8540 Cent), 85,40 Euro nicht; die Summe der Z 1
-    bis 3 von 130 Euro übersteigt nach vollständiger Tilgung den Deckel von 122,50 Euro, 120 Euro nicht. -/
+/-- Teil 3 (Vorschreibung), **nur mit den Nominalbeträgen des Gesetzestextes, ohne Wertsicherung**: 90 Euro
+    Erhaltungs- und Verbesserungsbeitrag sind zu viel (Höchstsatz 122 Cent je m², 8540 Cent), 85,40 Euro
+    nicht; die Summe der Z 1 bis 3 von 130 Euro übersteigt nach vollständiger Tilgung den Deckel von
+    122,50 Euro, 120 Euro nicht. Mit den heutigen wertgesicherten Beträgen kann das anders sein. -/
 theorem berger_vorschreibung :
     Entgelt.evbSatz {} 17 = 122 ∧ Entgelt.evbMonat {} 17 70 = 8540 ∧
     Entgelt.evbZulaessig {} 17 70 9000 = false ∧ Entgelt.evbZulaessig {} 17 70 8540 = true ∧
     Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent true 70
-      { abnuetzung := 8000, fremdzins := 3000, eigenzins := 2000 } = false ∧
+      { abnuetzung := 8000, fremdzins := 3000, eigenzins := 2000 } = some false ∧
     Entgelt.auslaufDeckelEingehalten Entgelt.deckelAuslaufCent true 70
-      { abnuetzung := 8000, fremdzins := 2500, eigenzins := 1500 } = true := by
+      { abnuetzung := 8000, fremdzins := 2500, eigenzins := 1500 } = some true := by
   decide
 
-/-- Teil 4 (Nachbarin): Zwei Jahre Befristung ohne Ausnahme sind unzulässig, drei Jahre zulässig; das MRG
-    verlangt für Unternehmer als Vermieter mehr als der Wortlaut des WGG. Frau Grubers 38 m² geben keinen
-    Anspruch nach § 15c lit a, auch nicht, wenn sie sonst alles erfüllt. -/
+/-- Teil 4 (Nachbarin): Zwei Jahre Befristung ohne Ausnahme sind unzulässig; für drei Jahre ist die
+    Rechtslage offen, weil das MRG für Unternehmer als Vermieter mehr verlangt als der Wortlaut des WGG
+    (fünf Jahre sind jedenfalls zulässig). Frau Grubers 38 m² geben keinen Anspruch nach § 15c lit a,
+    auch nicht, wenn sie sonst alles erfüllt. -/
 theorem gruber_befristung :
-    Mietrecht.befristungZulaessig 24 none = false ∧ Mietrecht.befristungZulaessig 36 none = true ∧
+    Mietrecht.befristungZulaessig 24 none = some false ∧ Mietrecht.befristungZulaessig 36 none = none ∧
+    Mietrecht.befristungZulaessig 60 none = some true ∧
     Mietrecht.mindestbefristungMonate < MRG.Mietvertrag.mindestbefristungMonate true := by
   decide
 

@@ -58,10 +58,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Beträge und Valorisierung
 
 Die Beträge 0,50 Euro, 2 Euro (§ 14d Abs 2) und 1,75 Euro (§ 14 Abs 7a) stehen so im Gesetzestext. Das
-Gesetz valorisiert sie jedes zweite Jahr, seit 1. April 2027 jährlich, nach dem Verbraucherpreisindex
-2010 (§ 14d Abs 2 Satz 4 bis 8, § 14 Abs 7a Satz 2 bis 8) und sieht für die Veröffentlichung der
-wertgesicherten Beträge eine Verordnung vor (§ 14d Abs 3). Im RIS ist kein Betrag für die Valorisierung
-gefunden worden; **das Modell rechnet nichts hoch.** Die Grenzen sind Parameter (`EvbGrenzen`,
+Gesetz wertsichert sie seit 1. April 2018 jedes zweite Jahr (am 1. April 2024 und 2026 mit Deckel von fünf
+Prozent), erstmals am 1. April 2027 und dann jährlich nach dem Verbraucherpreisindex 2010 (§ 14d Abs 2
+Satz 4 bis 8, § 14 Abs 7a Satz 2 bis 8) und sieht für die Veröffentlichung der wertgesicherten Beträge
+eine Verordnung vor (§ 14d Abs 3). Die heute geltenden Beträge liegen daher über den Nominalbeträgen.
+Im RIS ist kein Betrag für die Valorisierung gefunden worden; **das Modell rechnet nichts hoch.** Die Grenzen sind Parameter (`EvbGrenzen`,
 `deckelAuslaufCent`) mit dem Gesetzestext als Vorgabewert; wer den Stand der Valorisierung kennt, setzt
 ihn ein.
 
@@ -86,8 +87,9 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
   „erlaubt“.
 * **Der Erhaltungs- und Verbesserungsbeitrag steigt mit dem Alter, aber nie über den Höchstbetrag
   (`evbSatz_mono`, `evbSatz_le_hoechst`):** Mit den Beträgen des Gesetzestextes (0,50 und 2 Euro) ist
-  die Grenze im 31. Jahr nach Erstbezug erreicht (`evb_gesetzestext_beispiele`); die Zwischenstufen
-  hängen an der Lesart des sechsten Jahres (siehe „Nicht modelliert“).
+  die Grenze nach 30 vollendeten Jahren, also im 31. Jahr nach Erstbezug, erreicht
+  (`evb_gesetzestext_beispiele`, Lesart des „sechsten Jahres“ siehe „Nicht modelliert“; nach der anderen
+  Lesart schon nach 29 vollendeten Jahren). Die Zwischenstufen hängen an dieser Lesart.
 * **Eigenmittelzins zwischen 3,5 und 5 vH (`eigenzins_zwischen`, `eigenzins_mono`):** Der Hundertsatz
   steigt nur, wenn die um einen Prozentpunkt verminderte Sekundärmarktrendite über 3,5 vH liegt, und nie
   über 5 vH.
@@ -99,7 +101,7 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
   unwirksam (`unwirksam_iff`).
 
 **Annahmen:** (1) Geld in Cent, Flächen in ganzen Quadratmetern (Bruchteile nicht modelliert).
-(2) „Jahre seit Erstbezug“ sind vollendete Jahre. (3) Ganzzahlige Division rundet ab; die Höchstbeträge
+(2) „Jahre seit Erstbezug“ sind vollendete Jahre (Lesart, siehe „Nicht modelliert“). (3) Ganzzahlige Division rundet ab; die Höchstbeträge
 sind damit höchstens einen Cent zu niedrig.
 
 ## Nicht modelliert
@@ -108,9 +110,12 @@ sind damit höchstens einen Cent zu niedrig.
   Verteilung nach § 16, Entgeltrichtlinienverordnung nach § 13 Abs 3, Fixpreis, Zeiträume nach Abs 2a):
   `erforderlich` ist Parameter. Ebenso die Angemessenheit der Fremdmittelzinsen (Z 2) und die Ermittlung
   des Verwaltungskostenbetrags (Z 6, § 23).
-* Die Lesart „ab dem sechsten Jahr“ in § 14d Abs 2 Satz 2: Das Modell nimmt an, dass im sechsten Jahr nach
-  Erstbezug (6 vollendete Jahre) der erste Zuschlag von 12 vH vom Ausgangsbetrag gilt; Rechtsprechung dazu
-  wurde nicht gefunden (Abfrage `WGG §14d`).
+* Die Lesart „ab dem sechsten Jahr“ in § 14d Abs 2 Satz 2: Das Modell nimmt an, dass der erste Zuschlag
+  von 12 vH vom Ausgangsbetrag mit 6 vollendeten Jahren (also im siebten Jahr nach Erstbezug) gilt, und
+  bei 5 vollendeten Jahren noch der Ausgangsbetrag. Nach der anderen Lesart („fünf Jahre oder weniger“ =
+  höchstens 5 Jahre und 0 Tage, ab dem sechsten laufenden Jahr der erste Zuschlag) gilt schon bei 5
+  vollendeten Jahren plus einem Tag der erste Zuschlag: bei 17 vollendeten Jahren 1,28 statt 1,22 Euro je
+  m². Rechtsprechung dazu wurde nicht gefunden (Abfrage `WGG §14d`, 13 Treffer, keiner zu Abs 2).
 * Die Valorisierung der Beträge, die Erhöhung des Erhaltungs- und Verbesserungsbeitrags durch
   Gerichts- oder Gemeindeentscheid (§ 14 Abs 2 bis 5) und die Vereinbarung nach Abs 2b, der Abzug von
   Mieterbeiträgen (§ 14 Abs 1 Satz 3), die Verwendungsregeln für Mehrerträge (§ 14 Abs 7 und 9), das
@@ -233,9 +238,9 @@ structure EvbGrenzen where
   deriving DecidableEq, Repr
 
 /-- § 14d Abs 2: Höchstsatz des Erhaltungs- und Verbesserungsbeitrags in Cent je Quadratmeter und
-    Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Bis fünf Jahre der Ausgangsbetrag; ab dem
-    sechsten Jahr je weiteres Jahr 12 vH des Ausgangsbetrags mehr (Lesart, siehe „Nicht modelliert“),
-    höchstens der Höchstbetrag. -/
+    Monat, `jahre` = vollendete Jahre seit dem Erstbezug. Bis fünf vollendete Jahre der Ausgangsbetrag;
+    mit jedem weiteren vollendeten Jahr 12 vH des Ausgangsbetrags mehr (Lesart, siehe „Nicht
+    modelliert“), höchstens der Höchstbetrag. -/
 def evbSatz (g : EvbGrenzen) (jahre : Nat) : Nat :=
   min g.hoechstCent (g.ausgangCent * (100 + 12 * (jahre - 5)) / 100)
 
@@ -280,13 +285,14 @@ def deckelAuslaufCent : Nat := 175
 /-- § 14 Abs 7a: Nach vollständiger Tilgung darf die Summe der Z 1 bis 3 den Deckel je Quadratmeter und
     Monat nicht übersteigen. Die Verzinsung von Eigenmitteln für Grundstückskosten ist nicht
     eingerechnet (Satz 9: „kann zusätzlich verrechnet werden“). Vor der vollständigen Tilgung gilt
-    der Deckel nicht (`true`, weil Abs 7a dann nicht anwendbar ist). -/
+    Abs 7a nicht (`none`: der Deckel ist dann weder eingehalten noch verletzt, das Entgelt richtet sich
+    nach den übrigen Regeln). -/
 def auslaufDeckelEingehalten (deckelCent : Nat) (ausfinanziert : Bool) (flaecheM2 : Nat)
-    (b : Bestandteile) : Bool :=
-  !ausfinanziert || b.summeZ1bis3 ≤ deckelCent * flaecheM2
+    (b : Bestandteile) : Option Bool :=
+  if ausfinanziert then some (decide (b.summeZ1bis3 ≤ deckelCent * flaecheM2)) else none
 
 theorem auslauf_deckel_iff (d : Nat) (f : Nat) (b : Bestandteile) :
-    auslaufDeckelEingehalten d true f b = true ↔ b.summeZ1bis3 ≤ d * f := by
+    auslaufDeckelEingehalten d true f b = some true ↔ b.summeZ1bis3 ≤ d * f := by
   simp [auslaufDeckelEingehalten]
 
 /-! ## § 13 Abs 4a und 4b: Befristung und Unwirksamkeit -/
@@ -336,18 +342,21 @@ theorem befristet_frist_nie_kuerzer (m : Nat) :
 example : pruefeKostendeckung 61000 60000 = .zuHoch ∧ pruefeKostendeckung 59000 60000 = .zuNiedrig ∧
     pruefeKostendeckung 60000 60000 = .angemessen := by decide
 
-/-- Mit den Beträgen des Gesetzestextes: bis 5 Jahre 0,50 Euro, im 6. Jahr 0,56, im 20. Jahr 1,40,
-    im 30. Jahr 2,00 (Höchstbetrag genau erreicht), danach bleibt es bei 2,00. -/
+/-- Mit den Beträgen des Gesetzestextes (`jahre` = vollendete Jahre): bis 5 Jahre 0,50 Euro, bei 6
+    Jahren 0,56, bei 20 Jahren 1,40, bei 30 Jahren 2,00 (Höchstbetrag genau erreicht), danach bleibt es
+    bei 2,00. -/
 theorem evb_gesetzestext_beispiele :
     evbSatz {} 0 = 50 ∧ evbSatz {} 5 = 50 ∧ evbSatz {} 6 = 56 ∧ evbSatz {} 20 = 140 ∧
     evbSatz {} 30 = 200 ∧ evbSatz {} 31 = 200 ∧ evbSatz {} 60 = 200 := by decide
 
-/-- 70 m², 17 Jahre nach Erstbezug: höchstens 122 Cent je m², also 85,40 Euro im Monat; 90 Euro sind
-    zu viel. -/
+/-- 70 m², 17 vollendete Jahre nach Erstbezug: höchstens 122 Cent je m², also 85,40 Euro im Monat; 90 Euro
+    sind mit den Nominalbeträgen zu viel (nach der anderen Lesart wären es 128 Cent, 89,60 Euro, auch dann
+    liegen 90 Euro darüber). -/
 example : evbMonat {} 17 70 = 8540 ∧ evbZulaessig {} 17 70 8540 = true ∧
     evbZulaessig {} 17 70 9000 = false := by decide
 
-/-- Eigenmittelzins: bei Rendite 2,0 vH bleibt es bei 3,5 vH, bei 6,5 vH sind es 5,5, gedeckelt auf 5. -/
+/-- Eigenmittelzins: bei Rendite 2,0 vH und 4,5 vH bleibt es bei 3,5 vH, bei 5,2 vH sind es 4,2, bei 8,0 vH
+    wären es 7,0, gedeckelt auf 5. -/
 example : eigenzinsHoechstBp 200 = 350 ∧ eigenzinsHoechstBp 450 = 350 ∧ eigenzinsHoechstBp 520 = 420 ∧
     eigenzinsHoechstBp 800 = 500 := by decide
 
@@ -356,12 +365,12 @@ example : ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 200
     ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 300 } = false := by
   decide
 
-/-- Deckel nach Tilgung: 70 m² × 1,75 Euro = 122,50 Euro; 120 Euro halten ihn ein, 130 Euro nicht. Vor
-    der Tilgung gilt er nicht. -/
+/-- Deckel nach Tilgung (Nominalbetrag): 70 m² × 1,75 Euro = 122,50 Euro; 120 Euro halten ihn ein, 130
+    Euro nicht. Vor der Tilgung gilt er nicht (`none`). -/
 example :
-    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 12000 } = true ∧
-    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 13000 } = false ∧
-    auslaufDeckelEingehalten deckelAuslaufCent false 70 { abnuetzung := 13000 } = true := by decide
+    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 12000 } = some true ∧
+    auslaufDeckelEingehalten deckelAuslaufCent true 70 { abnuetzung := 13000 } = some false ∧
+    auslaufDeckelEingehalten deckelAuslaufCent false 70 { abnuetzung := 13000 } = none := by decide
 
 /-- Befristung: 25 vH weniger; nach Umwandlung mit ziffernmäßigem Ausweis wieder der volle Betrag. -/
 example : hoechstNachBefristung 40000 true false false = 30000 ∧

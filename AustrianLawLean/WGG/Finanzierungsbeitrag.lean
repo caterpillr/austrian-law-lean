@@ -64,7 +64,9 @@ Abgefragt: `ris.py judikatur "WGG §17"` (Justiz). Nur was im Wortlaut steht:
   (`vor_baubeginn_voll`):** Bei Auflösung vor Baubeginn gibt es keine Abschreibung, aber Zinsen nach
   dem Zinsfuß des § 14 Abs 1 Z 3.
 
-**Annahmen:** (1) Die Abschreibung zählt vollendete Jahre; ob § 17 Abs 4 auch Teiljahre anteilig
+**Annahmen:** (0) Die Zinsen vor Baubeginn (§ 17 Abs 6 Satz 2, „jährlich zu verzinsen“) sind einfache
+Zinsen auf den Beitrag für ganze Jahre, nicht Zinseszinsen; der Wortlaut sagt dazu nichts.
+(1) Die Abschreibung zählt vollendete Jahre; ob § 17 Abs 4 auch Teiljahre anteilig
 abschreibt („1 vH pro Jahr“), sagt der Wortlaut nicht, eine Entscheidung dazu wurde nicht gefunden.
 (2) Cent; Abschreibung abgerundet, die Rückzahlung also zugunsten der Bauvereinigung höchstens einen Cent
 zu niedrig. (3) Der Beitrag gilt als gleichbleibend (keine Aufwertung; die Wertsicherung nach § 17
@@ -137,7 +139,7 @@ def rueckerstattungVorBaubeginn (beitragCent zinsBp jahre : Nat) : Nat :=
 theorem rueckzahlung_le (b j : Nat) : rueckzahlung b j ≤ b := by
   unfold rueckzahlung; omega
 
-/-- Mit jedem Jahr sinkt die Rückzahlung nie unter die spätere (sie nimmt ab). -/
+/-- Je mehr vollendete Jahre seit der Benützungsbewilligung, desto weniger (nie mehr) wird zurückgezahlt. -/
 theorem rueckzahlung_mono (b : Nat) {j k : Nat} (h : j ≤ k) : rueckzahlung b k ≤ rueckzahlung b j := by
   unfold rueckzahlung abschreibung
   have : b * min 100 j / 100 ≤ b * min 100 k / 100 :=

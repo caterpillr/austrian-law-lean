@@ -77,8 +77,9 @@ es Rechtsprechung, die hier nicht ausgewertet ist.
 * **Auffangversorgung nicht bei Eigenkündigung (`eigenkuendigung_keine_auffangversorgung`):** Wer
   selbst kündigt, fällt nie in die Auffangversorgung (§ 31 Abs 2 Satz 2); sie endet spätestens nach
   sechs Monaten (Abs 3).
-* **Sicherheit höchstens ein Monat (`sicherheit_monotone`):** Die Sicherheitsleistung in der
-  Grundversorgung darf höchstens einen Monatsbetrag betragen; jeder kleinere Betrag ist zulässig.
+* **Sicherheit höchstens ein Monat (`sicherheit_hoechstens_monat`, `sicherheit_monotone`):** Die
+  Sicherheitsleistung in der Grundversorgung darf höchstens einen Monatsbetrag betragen; jeder kleinere
+  Betrag ist zulässig.
 
 **Annahmen:** (1) `hindernisse` beantwortet nur, ob § 34 die Abschaltung (wegen einer
 Vertragsverletzung, etwa Zahlungsverzug) *untersagt*; eine leere Liste heißt nicht, dass die
@@ -111,6 +112,10 @@ namespace AustrianLawLean.ElWG.Versorgung
     Cent. -/
 def sicherheitZulaessig (verlangtCent monatsbetragCent : Nat) : Bool :=
   decide (verlangtCent ≤ monatsbetragCent)
+
+/-- § 30 Abs 2 Satz 2: Zulässig ist genau, was den Monatsbetrag nicht übersteigt. -/
+theorem sicherheit_hoechstens_monat (v m : Nat) : sicherheitZulaessig v m = true ↔ v ≤ m := by
+  simp [sicherheitZulaessig]
 
 /-- Zulässigkeit der Sicherheitsleistung ist monoton: Was zulässig ist, bleibt bei kleinerem
     Betrag zulässig. -/

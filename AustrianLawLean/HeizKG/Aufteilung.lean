@@ -79,9 +79,10 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
 ## Befunde
 
 * **Der Rahmen hält immer (`verbrauchsprozent_im_rahmen`, `trennungsprozent_im_rahmen`):** Was immer
-  Abnehmer und Abgeber vereinbaren oder nicht vereinbaren: der angewendete Verbrauchsanteil liegt für
-  Heizung und Warmwasser zwischen 55 und 85 vH, für Kälte zwischen 80 und 100 vH, die Zuordnung zur
-  Heizung zwischen 50 und 70 vH. Eine unwirksame oder außerhalb des Rahmens liegende Vereinbarung
+  Abnehmer und Abgeber vereinbaren oder nicht vereinbaren: der im Modell angewendete Verbrauchsanteil liegt
+  für Heizung und Warmwasser zwischen 55 und 85 vH, für Kälte zwischen 80 und 100 vH, die Zuordnung zur
+  Heizung zwischen 50 und 70 vH. Das gilt **nach der Modellierung** (Annahme 2), nicht als eigener
+  Rechtssatz: Eine unwirksame oder außerhalb des Rahmens liegende Vereinbarung
   (nicht einstimmig, nicht schriftlich, nicht für eine nachfolgende Periode) heißt im Modell „keine
   Vereinbarung“ und es gelten die Sätze des § 13 Abs 3 (`mehrheit_genuegt_nicht`).
 * **Nie mehr verteilt als angefallen (`aufteilung_summe_le`):** Die ganzzahlig abgerundete Aufteilung
@@ -93,9 +94,13 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
 * **Wirtschaftlichkeit (`wirtschaftlichkeit_beispiele`):** Die nachträgliche Ausstattung nach § 6 Abs 1
   verlangt beide Bedingungen: 10 vH Einsparung und Einsparung über den Kosten.
 
-**Annahmen:** Prozente sind ganze Zahlen (Kreuzmultiplikation, Abrunden auf Cent). Die Kosten- und
+**Annahmen:** (1) Prozente sind ganze Zahlen (Kreuzmultiplikation, Abrunden auf Cent). Die Kosten- und
 Verbrauchswerte kommen als Eingabe; wie der Verbrauch gemessen wird (Stand der Technik), ist nicht
 modelliert. Die Obergrenze 100 vH für Kälte ergibt sich aus der Rechenlogik, nicht aus dem Wortlaut.
+(2) Welche Rechtsfolge eine Vereinbarung hat, die zwar einstimmig und schriftlich ist, aber den Rahmen des
+§ 10 Abs 1 verlässt (etwa 90 vH für Heizung), sagt das Gesetz nicht: Das Modell nimmt an, dass sie
+nicht wirkt und der Standard des § 13 Abs 3 gilt. Denkbar wäre auch, dass sie auf die Grenze (85 vH)
+zurückgeführt wird; eine Entscheidung dazu wurde nicht gefunden.
 
 ## Nicht modelliert
 
@@ -280,9 +285,10 @@ theorem vereinbarung_beispiele :
   decide
 
 /-- Eine Mehrheit, auch eine überwältigende, genügt für eine Änderung des Verbrauchsanteils nicht:
-    ohne Einstimmigkeit gilt der Standard (§ 13 Abs 1 verlangt „einstimmig“). -/
-theorem mehrheit_genuegt_nicht (art : Energieart) (s n : Bool) :
-    verbrauchsprozent art (some { prozent := (standardVerbrauch art + 1), einstimmig := false,
+    ohne Einstimmigkeit gilt der Standard, welcher Prozentsatz auch beschlossen wurde (§ 13 Abs 1
+    verlangt „einstimmig“). -/
+theorem mehrheit_genuegt_nicht (art : Energieart) (p : Nat) (s n : Bool) :
+    verbrauchsprozent art (some { prozent := p, einstimmig := false,
                                   schriftlich := s, nachfolgendePeriode := n }) = standardVerbrauch art := by
   cases art <;> simp [verbrauchsprozent, wirksamerProzent, standardVerbrauch, rahmenVerbrauch]
 
