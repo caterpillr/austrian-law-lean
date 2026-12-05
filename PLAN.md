@@ -640,12 +640,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 ### Review-Stand (für den Reviewer)
 
 Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Ablage in `reviews/`
-(Ablauf: AGENTS.md Abschnitt 4 Punkt 5). Stand 4. 12. 2026:
+(Ablauf: AGENTS.md Abschnitt 4 Punkt 5). Stand 5. 12. 2026:
 
-- **Geprüft und eingearbeitet:** AP 8, 9, 13 bis 19, 23 bis 33 (`reviews/2026-12-04-*.md`).
+- **Geprüft und eingearbeitet:** AP 8, 9, 13 bis 19, 23 bis 33 (`reviews/2026-12-04-*.md`), AP 34 bis 86
+  in 16 Gruppen (`reviews/2026-12-05-*.md`, Sonnet-Reviewer nach dem Skill, je Gruppe Review und
+  Korrektur, offene Fragen als Issues #31 bis #83), dazu ein Querschnitt zum Lebensalter
+  (`reviews/2026-12-05-ap65-ap86-lebensalter.md`).
 - **Noch nicht geprüft:** AP 6 (Eigentum, Nachbarn), AP 7 (Immobilienkauf, Grundbuch), AP 10
   (Schule), AP 11 (Universität), AP 12 (Krankenstand, Kündigung), AP 20 (GmbH, FlexCo). AP 21 und 22
   (Kleinunternehmer, Unternehmenssteuern) nur in Einzelpunkten (`paket/REVIEW2-2026-12-04.md`).
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
-- **Ring 5 und 6, noch nicht geprüft:** AP 34 (Testament, AußStrG), AP 35 (Lohnsteuer, Arbeitnehmerveranlagung), AP 36 (NAG, AuslBG), AP 37 (SH-GG, WMG, WWBG, Oö. SOHAG), AP 38 (TSchG, Hundehaltung Wien und NÖ), AP 39 (AÜG), AP 40 (VbVG), AP 41 (ElWG, EAG), AP 42 (WaffG Waffenbesitzkarte, Waffenpass), AP 43 (Fischerei NÖ, OÖ), AP 44 (UrlG, AZG, ARG), AP 45 (KSchG), AP 46 (ORF-Beitrag, Bgld. KFBG), AP 47 (SMG, TNRSG), AP 48 (Krypto, EStG, KryptowährungsVO), AP 49 (HeizKG), AP 50 (TKG 2021), AP 51 (NoVAG, VersStG, Parkometergesetz Wien), AP 52 (HBeG, KSchG Heimvertrag), AP 53 (Jagd NÖ, OÖ), AP 54 (PassG, GebG TP 9), AP 55 (BAO), AP 56 (FinStrG), AP 57 (AVRAG), AP 58 (BEinstG), AP 59 (Bildungskarenz, Weiterbildungsbeihilfe), AP 60 (UVG), AP 61 (Namensrecht), AP 62 (TilgG), AP 63 (KHVG), AP 64 (GrStG, Mietvertragsgebühr), AP 65 (NÖ Kindergartenpflicht), AP 66 (Schenkungsmeldung), AP 67 (WGG), AP 68 (IFG), AP 69 (WG 2001, ZDG, APSG), AP 70 (VZKG), AP 71 (ÖZG 2003), AP 72 (ASchG), AP 73 (AsylG 2005), AP 74 (OTPG), AP 75 (GSpG), AP 76 (VOG), AP 77, AP 78, AP 79, AP 80, AP 81, AP 82, AP 83, AP 84, AP 85, AP 86.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
