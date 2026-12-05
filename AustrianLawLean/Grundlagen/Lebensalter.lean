@@ -46,6 +46,17 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
   „Der Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts ist an sich in analoger Anwendung
   der §§ 902f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt.“
 
+## Spannungen
+
+### Vollendung des Lebensjahres: Der VwGH rechnet für § 4 Abs 1 VStG erst ab dem Tag nach dem Geburtstag, anderswo mit Ablauf des Vortags
+**Art:** Gerichte
+
+**Wortlaut:** § 4 Abs 1 VStG: „Nicht strafbar ist, wer zur Zeit der Tat das 14. Lebensjahr noch nicht zurückgelegt hat.“ (`NOR40034169`). §§ 902 Abs 2, 903 Satz 1 ABGB (siehe oben, `NOR12018626`, `NOR12018627`): Das Fristende fällt auf den Tag, der dem Tag des Ereignisses entspricht; ein Recht, dessen Erwerbung an einen bestimmten Tag gebunden ist, wird „mit dem Anfang dieses Tages erworben“.
+
+**Rechtsprechung:** VwGH 84/03/0354, 13. 3. 1985 (Rechtssatz X01, `ECLI:AT:VWGH:1985:1984030354.X01`, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vwgh&Dokumentnummer=JWR_1984030354_19850313X01): „Die Strafmündigkeit tritt erst am Tag NACH dem 14. Geburtstag ein. Eine am Geburtstag begangene Tat ist daher noch nicht strafbar.“ Im Erkenntnis (`JWT_1984030354_19850313X00`): „Ein Lebensjahr wird am Geburtstag vollendet, wobei ein an die Vollendung des Geburtsjahres anknüpfender Rechtsverlust erst mit Ende dieses Tages (24.00 Uhr) eintritt. (Vgl. das hg. Erkenntnis vom 29. September 1978, Zl. 2601/77.) Auch nach den gleichgelagerten Bestimmungen des Jugendgerichtsgesetzes wird ein Unmündiger erst am Tage nach seinem 14. Geburtstag strafmündig, da die Frist nicht a momento ad momentum, sondern nach dem Kalenderjahr zu berechnen ist.“ VwGH 95/08/0240, 19. 3. 1996 (Rechtssatz X02, `ECLI:AT:VWGH:1996:1995080240.X02`, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vwgh&Dokumentnummer=JWR_1995080240_19960319X02; Fristende nach Karenzurlaubserweiterungsgesetz und AlVG): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet. Mit diesem Zeitpunkt endet aber auch die durch die Wendung „zwei Jahre vom Tag der Geburt des Kindes an“ bestimmte Frist des § 31 AlVG, weil in die Berechnung von Fristen in Dauerschuldverhältnissen (zB Mietverhältnissen und Arbeitsverhältnissen) und betreffend Dauerzustände (Ersitzungsbesitz, aber auch das Alter) der fristauslösende Tag einzubeziehen ist und die Frist daher um 0,00 Uhr des nach § 902 Abs 2 ABGB errechneten letzten Tages endet (anders E 29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1 FamLAG).“ Zu § 4 VStG äußert sich 95/08/0240 nicht; 2601/77 ist der Stammrechtssatz, auf den 84/03/0354 verweist. Zum JGG: OGH RS0103987 (`ECLI:AT:OGH0002:1996:RS0103987`): „Die Strafmündigkeit beginnt mit dem Ende jenes Tages, an dem das 14. Lebensjahr vollendet wird, also mit Ablauf des 14. Geburtstages.“ Beide Erkenntnisse des VwGH ergingen in verschiedenen Rechtsgebieten (Verwaltungsstrafrecht; Arbeitslosenversicherung und Karenzurlaub). Eine Entscheidung, die 84/03/0354 zu § 4 VStG aufgibt oder bestätigt, wurde nicht gefunden (RIS, 5. 12. 2026).
+
+**Modell:** Das Modell rechnet Mindestalter zivilrechtlich mit dem Anfang des Geburtstags (`vollendetAmAnfang`, entspricht dem Ablauf des Vortags nach 95/08/0240). Für die Strafmündigkeit gilt die tagesgenaue Regel nach 84/03/0354 und OGH RS0103987 (`vollendetNachAblauf`; `JGG.Strafmuendigkeit.strafmuendigAmTag`, `WrJSchG.strafmuendigAmTag`); das ganzzahlige `WrJSchG.Strafen.strafmuendig` bleibt ein bloßes Mindestalter. Ob 84/03/0354 oder 95/08/0240 für Pflichten „bis zur Vollendung“ gilt, bleibt offen. Der Unterschied am Beispiel: `vwgh_84_03_0354_ne_95_08_0240` (am 14. Geburtstag ist das Lebensjahr nach `vollendetAmAnfang` vollendet, nach `vollendetNachAblauf` nicht; die Höchstgrenze endet entsprechend am Geburtstag oder erst am Tag danach).
+
 ## Befunde
 
 * Wann jemand ein Lebensjahr „vollendet“ hat, hängt vom Rechtsgebiet ab: Für den Erwerb von Rechten
@@ -186,6 +197,17 @@ theorem am_geburtstag_unterschied (geb : Datum) (n : Nat) :
     vollendetAmAnfang geb (geburtstag geb n) n = true ∧
     vollendetNachAblauf geb (geburtstag geb n) n = false := by
   simp [vollendetAmAnfang, vollendetNachAblauf, le, lt]
+
+/-- Spannung (VwGH 84/03/0354 gegen VwGH 95/08/0240): Am 14. Geburtstag (15. Mai 2026) ist das 14.
+    Lebensjahr mit Ablauf des Vortags vollendet (`vollendetAmAnfang`), nach 84/03/0354 aber erst am Tag
+    danach (`vollendetNachAblauf`). Für eine Pflicht „bis zur Vollendung“ heißt das: Sie endet nach
+    `vollendetAmAnfang` schon am Geburtstag, nach `vollendetNachAblauf` erst mit dessen Ende. -/
+theorem vwgh_84_03_0354_ne_95_08_0240 :
+    vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
+    vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false ∧
+    (!vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14) = false ∧
+    (!vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14) = true := by
+  decide
 
 /-- Schalttag-Befund (§ 902 Abs 2 ABGB): Wer am 29. Februar 2008 geboren ist, vollendet im
     Nicht-Schaltjahr 2026 das 18. Lebensjahr am 28. Februar 2026: am 27. Februar noch 17, am

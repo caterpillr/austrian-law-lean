@@ -79,6 +79,17 @@ Abgefragt: OGH zu § 4 UrlG (76 Treffer am 4. 12. 2026).
   und Ende des Urlaubs bindet beide Teile; der Arbeitgeber kann nur aus besonders schwerwiegenden
   Gründen einseitig zurücktreten (nicht modelliert).
 
+## Spannungen
+
+### Verjährung des Urlaubs nach zwei Jahren: Der unionsrechtlich gesicherte Urlaub verjährt ohne Aufforderung und Hinweis des Arbeitgebers nicht
+**Art:** Unionsrecht
+
+**Wortlaut:** § 4 Abs 5 UrlG: „Der Urlaubsanspruch verjährt nach Ablauf von zwei Jahren ab dem Ende des Urlaubsjahres, in dem er entstanden ist.“ (`NOR40137145`). Der Wortlaut kennt keine Ausnahme für den Fall, dass der Arbeitgeber den Arbeitnehmer nicht zum Verbrauch aufgefordert und nicht auf die drohende Verjährung hingewiesen hat.
+
+**Rechtsprechung:** OGH 8 ObA 23/23z, 27. 6. 2023, Rz 13 (RS0134421, `ECLI:AT:OGH0002:2023:RS0134421`, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20230627_OGH0002_008OBA00023_23Z0000_000), unter Hinweis auf EuGH C-120/21, LB gegen TO: „Aufgrund dieser Entscheidung des EuGH steht nunmehr fest, dass der unionsrechtlich gesicherte Urlaubsanspruch nicht verjähren kann, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht gegenüber dem Arbeitnehmer nicht nachgekommen ist.“ Rechtssatz RS0134421: „Der unionsrechtlich gesicherte Urlaubsanspruch kann nicht verjähren, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht gegenüber dem Arbeitnehmer nicht nachgekommen ist.“ Anmerkung im RIS: „Vgl demgegenüber noch 8 ObA 62/18b ; 8 ObS 1/20k ; 8 ObS 2/20g .“ Welcher Teil des Urlaubs unionsrechtlich gesichert ist, sagt der Rechtssatz nicht; das Modul `UrlG.Ersatzleistung` nimmt die vier Wochen des Art 7 der Richtlinie 2003/88/EG an (Parameter).
+
+**Modell:** Das Modell folgt der Rechtsprechung für den unionsrechtlich gesicherten Teil: `AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt` verneint die Verjährung, solange kein Hinweis erfolgt ist (`UrlG.Anspruch.verjaehrt_nach_para4`). `UrlG.Anspruch.verjaehrt` gibt die Frist des § 4 Abs 5 nach dem reinen Wortlaut wieder. Der Unterschied am Beispiel: `UrlG.Anspruch.wortlaut_ne_unionsrecht` (25 Monate nach dem Ende des Urlaubsjahres, ohne Hinweis: nach dem Wortlaut verjährt, nach der Rechtsprechung nicht).
+
 ## Befunde
 
 * **Das Ausmaß springt nur bei 25 Dienstjahren (`ausmass_nur_30_oder_36`):** Es gibt im Modell nur 30
@@ -329,6 +340,14 @@ theorem karenz_verlaengert_die_frist (m k k' : Nat) (h : k ≤ k') :
     25 Monaten ist er es; mit zwölf Monaten Karenz erst nach 37. -/
 example : verjaehrt 24 0 = false ∧ verjaehrt 25 0 = true ∧ verjaehrt 25 12 = false ∧
     verjaehrt 37 12 = true := by decide
+
+/-- Spannung (§ 4 Abs 5 gegen OGH 8 ObA 23/23z, RS0134421): 25 Monate nach dem Ende des Urlaubsjahres ist
+    der Anspruch nach dem Wortlaut verjährt (`verjaehrt`), der unionsrechtlich gesicherte Anspruch ohne
+    Aufforderung und Hinweis des Arbeitgebers aber nicht (`unionsrechtlicherUrlaubVerjaehrt` mit
+    `false`). Mit Hinweis stimmen beide überein (`verjaehrt_nach_para4`). -/
+theorem wortlaut_ne_unionsrecht :
+    verjaehrt 25 0 = true ∧ unionsrechtlicherUrlaubVerjaehrt 25 0 false = false := by
+  decide
 
 /-- Befund (§ 5 Abs 1): Es gelten nie mehr Urlaubstage als verbraucht, als Urlaub war. -/
 theorem angerechnet_hoechstens_urlaub (u k kt : Nat) (a b c : Bool) :

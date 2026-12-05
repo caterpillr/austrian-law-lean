@@ -81,6 +81,17 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
   bewirkten konkreten Gefahr für das Tier“. Die Materialien zu Z 14 verlangen eine „hilflose Lage“
   (Seite 11 von 32), das Modell bildet sie nicht ab.
 
+## Spannungen
+
+### § 5 Abs 2 Z 3 TSchG: Strafe nach § 38 Abs 1 (LVwG Steiermark) oder nach § 38 Abs 3 (LVwG Tirol)
+**Art:** Gerichte
+
+**Wortlaut:** § 38 Abs 1 Z 1 TSchG: Verwaltungsübertretung, wer „einem Tier entgegen § 5 Schmerzen, Leiden, Schäden oder schwere Angst zufügt“, Geldstrafe „bis zu 7 500 Euro, im Wiederholungsfall bis zu 15 000 Euro“. § 38 Abs 3 TSchG: „Wer außer in den Fällen der Abs. 1 und 2 gegen §§ 5, 7, 8a, 9, 11 bis 32, 32c, 32d, 36 Abs. 2 oder 39 oder gegen auf diese Bestimmungen gegründete Verwaltungsakte“ […] „verstößt“, Geldstrafe „bis zu 3 750 Euro, im Wiederholungsfall bis zu 7 500 Euro“ (`NOR40263338`). § 5 Abs 2 Z 3 lit a und c nennen keinen Erfolg.
+
+**Rechtsprechung:** LVwG Steiermark 30.6-1486/2019, 20. 9. 2019 (Z 3 lit a, elektrisierendes Dressurgerät, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Lvwg&Dokumentnummer=LVWGT_ST_20190920_LVwG_30_6_1486_2019_00): „Bei (§ 5 Abs 2) Z 2-7, 12, 14, 15, 16 und 17 handelt es sich um Ungehorsamsdelikte (schlichte Tätigkeitsdelikte), dh. dass bereits die Verwirklichung des tatbestandsmäßigen Verhaltens strafbar ist, ohne dass ein bestimmter Erfolg eintreten muss.“ Im Spruch: die Beschwerdeführerin habe ihrem Hund „ungerechtfertigt Leiden und Schmerzen zugefügt und ihn in schwere Angst versetzt, da sie ein elektrisierendes Dressurgerät (PetSafe-Zaunsystem) verwendet hat. Hiedurch wurden die Rechtsvorschriften des § 38 Abs 1 Z 1 iVm § 5 Abs 1 und § 5 Abs 2 Z 3 lit a TSchG verletzt.“ LVwG Tirol LVwG-2019/34/2588-6, 20. 1. 2020 (Z 3 lit c, Würgehalsband ohne Stoppmechanismus, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Lvwg&Dokumentnummer=LVWGT_TI_20200120_LVwG_2019_34_2588_6_00): Spruch „§ 38 Abs 3 Tierschutzgesetz […] in Verbindung mit § 5 Abs 1 und 2 Z 3 lit c Tierschutzgesetz 2004“, Strafsanktionsnorm „§ 38 Abs 3 erster Strafsatz“; in den Gründen: „Im vorliegenden Fall gelangt der erste Strafsatz des § 38 Abs 3 Tierschutzgesetz zur Anwendung. Die Höchststrafe beträgt daher EUR 3.750,00.“ Eine Feststellung über Schmerzen, Leiden, Schäden oder Angst des Hundes trifft das Erkenntnis nicht; es nennt als Tat die Verwendung des Halsbands. Die Fälle unterscheiden sich also in der Litera und darin, dass nur das LVwG Steiermark den Erfolg feststellte. Einen VwGH-Rechtssatz zu Z 3 gibt es nicht (siehe Rechtsprechung oben).
+
+**Modell:** Das Modell folgt dem Wortlaut (Lesart): Ein Verstoß nach Z 3 lit a (`Verhalten.stachelhalsband`) braucht keinen Erfolg (`pruefen`); die Strafe richtet sich nach § 38 Abs 3, wenn kein Erfolg eingetreten ist (so das LVwG Tirol), und nach § 38 Abs 1, wenn Erfolg eingetreten ist (so die Strafnorm im Spruch des LVwG Steiermark; `sanktion`, `rahmen`). Der Unterschied am Beispiel: `stachelhalsband_rahmen_nach_erfolg` (Höchststrafe 3 750 Euro ohne, 7 500 Euro mit Erfolg).
+
 ## Befunde
 
 * **Erfolgsdelikt (`ohne_erfolg_kein_verstoss`):** Ohne eingetretenen Erfolg (Schmerzen, Leiden, Schäden
@@ -221,6 +232,16 @@ theorem stachelhalsband_ohne_erfolg :
     pruefen { verhalten := .stachelhalsband } = .verstoss ∧
     sanktion { verhalten := .stachelhalsband } false false false
       = .geldstrafe { mindest := 0, hoechst := 375000 } := by
+  decide
+
+/-- Spannung (LVwG Steiermark 30.6-1486/2019 gegen LVwG Tirol LVwG-2019/34/2588-6): Dasselbe Verhalten
+    nach Z 3 (`stachelhalsband`) wird ohne Erfolg nach § 38 Abs 3 gestraft (Höchststrafe 3 750 Euro),
+    mit eingetretenem Erfolg nach § 38 Abs 1 (7 500 Euro). -/
+theorem stachelhalsband_rahmen_nach_erfolg :
+    sanktion { verhalten := .stachelhalsband } false false false
+      = .geldstrafe { mindest := 0, hoechst := 375000 } ∧
+    sanktion { verhalten := .stachelhalsband, erfolg := true } false false false
+      = .geldstrafe { mindest := 0, hoechst := 750000 } := by
   decide
 
 /-- Befund: Jeder Rahmen ist geordnet (Mindest ≤ Höchststrafe). -/

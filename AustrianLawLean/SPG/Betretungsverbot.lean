@@ -71,6 +71,17 @@ wurden die Rechtssätze zu Ro 2024/01/0008 und Ro 2023/01/0009).
   Annäherungsverbots „ist nicht von der Zurechnungsfähigkeit des Adressaten im Zeitpunkt der
   Anordnung“ abhängig. Das Modell fragt deshalb nicht nach der Zurechnungsfähigkeit.
 
+## Spannungen
+
+### § 38a SPG: Abs 10 entspreche laut Materialien dem alten Abs 8 „ohne inhaltliche Änderungen“, enthält aber „frühestens jedoch zwei Wochen“ und kennt die alte Bindung an die Verlängerung nicht mehr
+**Art:** Materialien
+
+**Wortlaut:** § 38a Abs 10 Satz 2 SPG (geltende Fassung): „Im Falle einer Zurückziehung des Antrags endet das Betretungs- und Annäherungsverbot sobald die Sicherheitsbehörde von der Zurückziehung durch Mitteilung des ordentlichen Gerichts Kenntnis erlangt, frühestens jedoch zwei Wochen nach seiner Anordnung.“ (`NOR40235793`). § 38a Abs 8 SPG in der Fassung vom 1. 6. 2019, vor BGBl. I Nr. 105/2019 (RIS, Abfrage mit `--datum 2019-06-01`): „Wird die Sicherheitsbehörde binnen dieser Frist vom ordentlichen Gericht über die Einbringung eines Antrages auf Erlassung einer einstweiligen Verfügung nach §§ 382b und 382e EO informiert, so verlängert sich das Betretungsverbot bis zum Zeitpunkt der Zustellung der Entscheidung des ordentlichen Gerichts an den Antragsgegner, längstens jedoch auf vier Wochen ab Anordnung. Im Falle einer Zurückziehung des Antrages endet das Betretungsverbot zwei Wochen nach seiner Anordnung, bei Zurückziehung des Antrags nach Eintritt der Verlängerung des Betretungsverbotes, sobald die Sicherheitsbehörde von der Zurückziehung durch Mitteilung des ordentlichen Gerichts Kenntnis erlangt.“
+
+**Materialien:** Initiativantrag 970/A XXVI. GP, eingebracht am 3. 7. 2019, Erläuterungen (https://www.parlament.gv.at/dokument/XXVI/A/970/fname_760876.pdf): „Abs. 10 entspricht grundsätzlich dem geltenden Abs. 8 zweiter bis letzter Satz, wobei lediglich sprachliche Überarbeitungen ohne inhaltliche Änderungen vorgenommen wurden.“ Der vorgeschlagene Gesetzestext (https://www.parlament.gv.at/dokument/XXVI/A/970/fname_761093.pdf) enthält schon „frühestens jedoch zwei Wochen nach seiner Anordnung“. Im Wortlaut des alten Abs 8 steht diese Wendung nicht; dort knüpft die Beendigung „sobald“ an die Kenntnis von der Zurückziehung „nach Eintritt der Verlängerung“ an, und die Verlängerung war „längstens“ auf vier Wochen begrenzt. Im neuen Satz 2 fehlt die Wendung „nach Eintritt der Verlängerung“, eine Höchstgrenze nennt er nicht. Eine Entscheidung oder Äußerung zur Höchstdauer bei Zurückziehung wurde nicht gefunden (RIS und Parlament, 5. 12. 2026).
+
+**Modell:** `ende` folgt dem geltenden Wortlaut: Bei Zurückziehung endet das Verbot mit der Kenntnis, frühestens nach zwei Wochen, ohne Höchstgrenze. `endeAltLesart` zeigt die Lesart, dass auch bei Zurückziehung die Vierwochengrenze des alten Abs 8 weitergilt (Lesart des alten Texts, keine Quelle sagt es ausdrücklich). Der Unterschied am Beispiel: `ende_ne_endeAltLesart` (Information am 10. Tag, Kenntnis von der Zurückziehung am 40. Tag: Ende am 40. Tag nach `ende`, am 28. Tag nach `endeAltLesart`).
+
 ## Befunde
 
 * **Kein Wochenendaufschub (`ende_gleicher_wochentag`, `samstag_endet_samstag`):** Nach § 38a Abs 12
@@ -189,6 +200,21 @@ def ende (a : Tag) : Gericht → Nat
   | .keinAntrag => a + 14
   | .antrag info z => if info ≤ a + 14 then min z (a + 28) else a + 14
   | .zurueckgezogen info k => if info ≤ a + 14 then max (a + 14) k else a + 14
+
+/-- Lesart des alten § 38a Abs 8 SPG (Fassung vor BGBl. I Nr. 105/2019), siehe `## Spannungen`: wie
+    `ende`, aber die Vierwochengrenze der Verlängerung gilt auch bei Zurückziehung. Das Modell verwendet
+    `ende`. -/
+def endeAltLesart (a : Tag) : Gericht → Nat
+  | .zurueckgezogen info k => if info ≤ a + 14 then min (max (a + 14) k) (a + 28) else a + 14
+  | g => ende a g
+
+/-- Spannung (Erläuterungen zu IA 970/A XXVI. GP gegen den Wortlaut des Abs 10): Erfährt die
+    Sicherheitsbehörde erst am 40. Tag von der Zurückziehung (Information des Gerichts am 10. Tag), endet
+    das Verbot nach dem Wortlaut (`ende`) am 40. Tag, nach der Lesart des alten Abs 8 (`endeAltLesart`)
+    am 28. Tag. -/
+theorem ende_ne_endeAltLesart :
+    ende 0 (.zurueckgezogen 10 40) = 40 ∧ endeAltLesart 0 (.zurueckgezogen 10 40) = 28 := by
+  decide
 
 /-- Das Verbot ist am Tag `heute` in Kraft: ab dem Tag der Anordnung bis einschließlich dem Endtag. -/
 def aufrecht (a : Tag) (g : Gericht) (heute : Tag) : Bool := decide (a ≤ heute ∧ heute ≤ ende a g)

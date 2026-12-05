@@ -75,6 +75,17 @@ Eine Entscheidung zu einem fehlenden Sicherheitsschloss wurde nicht gefunden; di
 Sicherheitsvorschrift in 7 Ob 33/09t ist aber dieselbe Art von Obliegenheit (Übertragung auf das
 Schloss: **Analogie**).
 
+## Spannungen
+
+### Kein Kündigungszwang, wenn der Versicherer erst nach dem Versicherungsfall von der Verletzung erfährt
+**Art:** Ergänzung
+
+**Wortlaut:** § 6 Abs 1 Satz 2 und 3 VersVG: „Der Versicherer kann den Vertrag innerhalb eines Monates, nachdem er von der Verletzung Kenntnis erlangt hat, ohne Einhaltung einer Kündigungsfrist kündigen, es sei denn, daß die Verletzung als eine unverschuldete anzusehen ist. Kündigt der Versicherer innerhalb eines Monates nicht, so kann er sich auf die vereinbarte Leistungsfreiheit nicht berufen.“ (`NOR40138451`). Eine Ausnahme für späte Kenntnis steht nicht im Wortlaut.
+
+**Rechtsprechung:** OGH RS0080523 (Rechtssatz, Entscheidungsdatum 3. 6. 2009, erste Entscheidung 7 Ob 51/67, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_19670405_OGH0002_0070OB00051_6700000_001): „Der Kündigungszwang des § 6 Abs 1 VersVG, besteht dann nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis davon erlangt hat, dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter Fahrer den Unfallswagen gelenkt hat.“ OGH 3. 6. 2009, 7 Ob 33/09t (`JJT_20090603_OGH0002_0070OB00033_09T0000_000`): „Im Übrigen besteht der Kündigungszwang dann nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis von der Obliegenheitsverletzung erlangt hat (RIS-Justiz RS0080523 ). Der Zweck der Kündigungsvorschrift wird nämlich darin erblickt, dass der Versicherer ihm bekannte Obliegenheiten nicht „auf Eis legen“ und trotzdem Versicherungsprämien kassieren dürfe. Dieser Zweck ist bei erst nachträglicher Kenntnis der Obliegenheitsverletzung für den betreffenden Versicherungsfall nicht gefährdet ( 7 Ob 60/87 ).“ OGH 17. 3. 2010, 7 Ob 25/10t (`JJT_20100317_OGH0002_0070OB00025_10T0000_000`, Meldeobliegenheit nach dem Versicherungsfall, also nicht § 6 Abs 1; die Bemerkung steht im Anschluss daran): „Im Übrigen konnte der Kläger Kenntnis von der Verletzung der Meldeobliegenheit denklogisch erst nach Schadenseintritt erlangen; dies schließt aber nach ständiger Rechtsprechung jedenfalls (etwa bei Verletzung vorvertraglicher Anzeigepflichten) den Kündigungszwang des § 6 Abs 1 VersVG aus (RIS-Justiz RS0080523 ; vgl zuletzt 7 Ob 33/09t ).“
+
+**Modell:** Das Modell folgt der Rechtsprechung: `Verletzung.kenntnisErstNachFall = true` nimmt den Kündigungszwang aus (`folge`), auch für andere Obliegenheiten als die im Rechtssatz genannte Fahrerlaubnis (so 7 Ob 33/09t, dort eine Sicherheitsvorschrift). Nach dem reinen Wortlaut wäre ohne Kündigung binnen eines Monats nie Leistungsfreiheit gegeben (`folgeWortlaut`, ignoriert `kenntnisErstNachFall`). Der Unterschied am Beispiel: `folge_wortlaut_ne_rechtsprechung`.
+
 ## Befunde
 
 * **Unverschuldet: nie Leistungsfreiheit vor dem Versicherungsfall** (`unverschuldet_nie_leistungsfrei`).
@@ -236,6 +247,22 @@ def folge (v : Verletzung) : Folge :=
     else if !v.beeinflussungsvorsatz then
       (if v.einfluss then .soweitKausal else .keineLeistungsfreiheit)
     else .leistungsfrei
+
+/-- Folge nach dem reinen Wortlaut des § 6 Abs 1 Satz 3: Der Kündigungszwang gilt ausnahmslos, auch wenn
+    der Versicherer erst nach dem Versicherungsfall Kenntnis erlangt (kein Beleg im Wortlaut für die
+    Ausnahme; siehe `## Spannungen`). Das Modell selbst verwendet `folge`. -/
+def folgeWortlaut (v : Verletzung) : Folge :=
+  folge { v with kenntnisErstNachFall := false }
+
+/-- Spannung (§ 6 Abs 1 Satz 3 gegen OGH RS0080523, 7 Ob 33/09t): Erfährt der Versicherer erst nach dem
+    Versicherungsfall von der vorsätzlichen Verletzung und hat er nie gekündigt, ist er nach der
+    Rechtsprechung (`folge`) leistungsfrei, nach dem Wortlaut nicht (`folgeWortlaut`). -/
+theorem folge_wortlaut_ne_rechtsprechung :
+    folgeWortlaut { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
+                    kenntnisErstNachFall := true } = .keineLeistungsfreiheit ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
+            kenntnisErstNachFall := true } = .leistungsfrei := by
+  decide
 
 /-- § 6 Abs 1a Satz 1: Leistung des Versicherers bei Verletzung einer Äquivalenzobliegenheit, in Cent.
     Leistungsfreiheit tritt nur im Verhältnis ein, in dem die vereinbarte hinter der tarifmäßigen

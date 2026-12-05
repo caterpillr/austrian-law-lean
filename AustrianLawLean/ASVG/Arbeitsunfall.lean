@@ -98,6 +98,19 @@ ist als Anwendung gekennzeichnet.
   war, auch betrieblichen Interessen wesentlich zu dienen“; dienen im Wesentlichen allein private
   Interessen, ist es kein Arbeitsunfall. Umgesetzt in `ursaechlichGemischt`.
 
+## Spannungen
+
+### Gemischte Wege: Die Materialien sagen „betriebliches Interesse überwiegt“, der Rechtssatz „wesentlich auch“
+**Art:** Materialien
+
+**Wortlaut:** § 175 Abs 2 Z 1 ASVG nennt gemischte Wege nicht; er schützt Unfälle „auf einem mit der Beschäftigung nach Abs. 1 zusammenhängenden Weg zur oder von der Arbeits- oder Ausbildungsstätte“ (`NOR40264390`). Der Maßstab für Wege mit betrieblichem und privatem Zweck steht nur in Rechtsprechung und Materialien.
+
+**Materialien:** ErläutRV 2597 BlgNR XXVII. GP (Telearbeitsgesetz, Regierungsvorlage, Erläuterungen „Zu § 175 Abs. 1b ASVG, § 90 Abs. 1b B-KUVG“, https://www.parlament.gv.at/dokument/XXVII/I/2597/fname_1634067.pdf): „Dieser folgt der bestehenden Systematik der Risikoverteilung beim Wegeschutz, nach welcher gemischte Wege (d.h. sowohl betrieblich als auch eigenwirtschaftlich bedingte Wege) geschützt sind, wenn das betriebliche Interesse überwiegt.“
+
+**Rechtsprechung:** OGH RS0084858 (Rechtssatz, erste Entscheidung 10 ObS 374/89 vom 19. 12. 1989, jüngste 10 ObS 54/23y, Entscheidungsdatum 24. 7. 2023, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_19891219_OGH0002_010OBS00374_8900000_002): „Ist eine eindeutige Aufteilung des Weges nicht möglich, dann besteht der innere Zusammenhang mit der versicherten Tätigkeit auf dem gesamten Weg, der zwar nicht ausschließlich, aber doch wesentlich auch der versicherten Tätigkeit zu dienen bestimmt war.“ Ein „Überwiegen“ verlangt der Rechtssatz nicht.
+
+**Modell:** Das Modell folgt dem Rechtssatz (`Wegstueck.gemischtNichtTrennbar`: nicht trennbar und wesentlich auch betrieblich, `wegGeschuetzt` bejaht den Weg). Nach den Materialien käme es auf das Überwiegen an. Der Unterschied am Beispiel: `gemischt_rechtssatz_ne_materialien` (wesentlich auch betrieblich, aber nicht überwiegend: `gemischtRechtssatz` schützt, `gemischtMaterialien` nicht). Ob „wesentlich auch“ im Einzelfall schon „überwiegt“, sagt weder der Rechtssatz noch die Erläuterung; beides sind Eingaben des Aufrufers.
+
 ## Befunde
 
 * **Nur alle drei zusammen (`arbeitsunfall_gdw`, `ort_allein_genuegt_nicht`):** Der Arbeitsunfall
@@ -262,6 +275,39 @@ def wegGeschuetzt (w : Weg) : Bool :=
   | .gemischtNichtTrennbar => true
   | .geringfuegigeUnterbrechung => true
   | .eigenwirtschaftlich => false
+
+/-- Ein nicht eindeutig aufteilbarer Weg, der auch privaten Zwecken dient (Eingaben des Aufrufers). -/
+structure GemischterWeg where
+  /-- Der Weg lässt sich nicht eindeutig in betriebliche und private Abschnitte teilen (RS0084858). -/
+  nichtTrennbar : Bool
+  /-- Der Weg war „wesentlich auch“ dazu bestimmt, der versicherten Tätigkeit zu dienen (RS0084858). -/
+  wesentlichAuchBetrieblich : Bool
+  /-- Das betriebliche Interesse überwiegt (ErläutRV 2597 BlgNR XXVII. GP). -/
+  betrieblichUeberwiegt : Bool
+  deriving DecidableEq, Repr
+
+/-- Schutz eines gemischten Wegs nach dem Rechtssatz RS0084858: nicht eindeutig aufteilbar und
+    wesentlich auch betrieblich. Dieser Lesart folgt `Wegstueck.gemischtNichtTrennbar`. -/
+def gemischtRechtssatz (g : GemischterWeg) : Bool :=
+  g.nichtTrennbar && g.wesentlichAuchBetrieblich
+
+/-- Schutz eines gemischten Wegs nach den ErläutRV 2597 BlgNR XXVII. GP: nicht eindeutig aufteilbar
+    und das betriebliche Interesse überwiegt (siehe `## Spannungen`). Das Modell verwendet
+    `gemischtRechtssatz`. -/
+def gemischtMaterialien (g : GemischterWeg) : Bool :=
+  g.nichtTrennbar && g.betrieblichUeberwiegt
+
+/-- Spannung (ErläutRV 2597 BlgNR XXVII. GP gegen RS0084858): Dient ein nicht trennbarer Weg wesentlich
+    auch, aber nicht überwiegend der versicherten Tätigkeit, schützt ihn der Rechtssatz
+    (`gemischtRechtssatz`, entsprechend `wegGeschuetzt` mit `.gemischtNichtTrennbar`), die Materialien
+    nicht (`gemischtMaterialien`). -/
+theorem gemischt_rechtssatz_ne_materialien :
+    gemischtRechtssatz { nichtTrennbar := true, wesentlichAuchBetrieblich := true,
+                         betrieblichUeberwiegt := false } = true ∧
+    gemischtMaterialien { nichtTrennbar := true, wesentlichAuchBetrieblich := true,
+                          betrieblichUeberwiegt := false } = false ∧
+    wegGeschuetzt { stueck := .gemischtNichtTrennbar } = true := by
+  decide
 
 /-- Lesart zu § 175 Abs 1a, 1b und Abs 2: Wegschutz für einen Weg, der von einem Telearbeitsort
     ausgeht oder dorthin führt. Bei Telearbeit im weiteren Sinn ist Abs 2 nicht anzuwenden (kein
