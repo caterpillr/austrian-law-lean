@@ -1,4 +1,5 @@
 import AustrianLawLean.WrJSchG.Begriffe
+import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
 # Wiener Jugendschutzgesetz 2002: Strafen und Testkäufe (§§ 12, 12a WrJSchG 2002)
@@ -181,7 +182,29 @@ def folgen (t : Taeter) : List Folge :=
     else []) ++
   (if 14 ≤ t.alter && jung t.alter then [.abs4] else [])
 
-/-- § 4 Abs 1 VStG: strafbar erst ab dem vollendeten 14. Lebensjahr. -/
+/-- § 4 Abs 1 VStG, tagesgenau: Strafbar ist erst, wer zur Zeit der Tat das 14. Lebensjahr
+    zurückgelegt hat. Nach VwGH 84/03/0354 (Rechtssatz, `ECLI:AT:VWGH:1985:1984030354.X01`) tritt die
+    Strafmündigkeit „erst am Tag NACH dem 14. Geburtstag“ ein; „Eine am Geburtstag begangene Tat ist daher
+    noch nicht strafbar.“ Wie bei `JGG.Strafmuendigkeit.strafmuendigAmTag` zählt der Ablauf des
+    Geburtstags (Issue 81). -/
+def strafmuendigAmTag (geb tattag : Grundlagen.Datum) : Bool :=
+  Grundlagen.Datum.vollendetNachAblauf geb tattag 14
+
+/-- Am 14. Geburtstag selbst ist die Tat nach § 4 Abs 1 VStG (VwGH 84/03/0354) noch nicht strafbar. -/
+theorem am_vierzehnten_geburtstag_straflos (geb : Grundlagen.Datum) :
+    strafmuendigAmTag geb (Grundlagen.Datum.geburtstag geb 14) = false :=
+  (Grundlagen.Datum.am_geburtstag_unterschied geb 14).2
+
+/-- Am Tag danach ist die Tat strafbar (Beispiel: Geburtstag 15. 5. 2012, Tat 15. und 16. 5. 2026). -/
+theorem erst_am_tag_danach_strafmuendig :
+    strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
+    strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = true := by decide
+
+/-- Mindestalter in ganzen Lebensjahren am Tattag (`alter` ≥ 14). Das ist die **notwendige**, am
+    Geburtstag selbst aber nicht hinreichende Bedingung: Wie in `JGG.Strafmuendigkeit` rechnet das
+    ganzzahlige Alter mit dem Anfang des Geburtstags, die tagesgenaue Regel steht in
+    `strafmuendigAmTag` (VwGH 84/03/0354, Issue 81). Für `Taeter` mit `alter = 14` am Geburtstag
+    liefert `strafen` daher Folgen, die nach dem VwGH noch nicht eintreten. -/
 def strafmuendig (alter : Nat) : Bool := 14 ≤ alter
 
 /-- Was nach § 12 zusammen mit § 4 Abs 1 VStG bleibt. -/

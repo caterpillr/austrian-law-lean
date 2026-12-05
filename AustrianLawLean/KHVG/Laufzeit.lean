@@ -58,7 +58,12 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
 ist Monatserster 0 Uhr, die Erklärung wird am Erklärungstag gezählt, keine Werktagsverschiebung). Liest man
 „einen Monat vor Ablauf“ strenger (Ablauf 1. April 0 Uhr, also Kündigung bis 28. Februar), wäre die
 Kündigung am 1. März schon zu spät; dazu keine Rechtsprechung im RIS (`ris.py judikatur "KHVG §14"`:
-0 Treffer), offen.
+0 Treffer), offen. **Analogie (Issue 77):** OGH RS0028133 (4 Ob 18/75, 22. 4. 1975,
+`ECLI:AT:OGH0002:1975:RS0028133`, zu § 902 Abs 2 ABGB, Angestelltenkündigung): „Gemäß § 902 ABGB ist der
+letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs Wochen jener Wochentag, der
+seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“ Das ist eine Wochenfrist
+in einem anderen Gesetz; sie stützt die Lesart (Erklärung am gleichbenannten Tag vor dem Termin) nur
+sinngemäß und sagt zu § 14 KHVG und zur Monatsfrist nichts.
 (3) **Lesart zu § 14a Abs 1 Satz 3:** „Ablauf eines Monats“ wird als Ablauf der Monatsfrist ab
 Mitteilung gelesen (nicht ab der Kündigungserklärung); dazu keine Rechtsprechung gefunden, offen.
 (4) Dass der Versicherer ein Recht zur einseitigen Erhöhung hat, ist Parameter (nicht modelliert).

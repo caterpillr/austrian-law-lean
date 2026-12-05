@@ -58,7 +58,9 @@ Abgefragt am 5. Dezember 2026: `ris.py judikatur "Kindergartengesetz"` und `"Kin
 §19a"` beim VwGH, `"Kindergarten"` und `"Besuchspflicht Kindergarten"` beim Landesverwaltungsgericht
 (Lvwg), `"Kindergarten"` beim VfGH: jeweils null Treffer. Das Werkzeug kann das Land nicht
 einschränken, die Abfrage ist daher nicht auf Niederösterreich beschränkt. Keine Rechtsprechung
-gefunden; alles hier ist Wortlaut.
+gefunden; alles hier ist Wortlaut. Zum Schulbeginn bei Geburtstag am 1. September deckt sich die
+Annahme mit einer Veröffentlichung des Amtsportals oesterreich.gv.at (keine Rechtsnorm; siehe
+`SchPflG/Schulpflicht.lean`, Issue 80). Materialien zu § 19a (‚inklusive‘) wurden nicht gelesen.
 
 ## Befunde
 

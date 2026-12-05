@@ -76,8 +76,20 @@ dieser Verurteilungen zufolge § 4 Abs. 2 Tilgungsgesetz jedenfalls nicht vor de
 Einzelfrist eintritt, die am spätesten enden würde“; maßgeblich sei der Ablauf der Tilgungsfrist der
 jüngsten Verurteilung, die „mit dem Vollzug dieser Verurteilung […] begann“. Das stützt
 `fristLange_ueber_einzel` und die Annahme 4 (Anwendung auf einen Einzelfall; keine Aussage zum
-Beginn, wenn eine frühere Verurteilung später vollzogen ist). Zu § 1 (Folgen der Tilgung) siehe
-`TilgG/Anschluss.lean`.
+Beginn, wenn eine frühere Verurteilung später vollzogen ist). Zum Beginn bei mehreren Verurteilungen
+steht im Rechtssatz RS0126445 (OGH 10. 11. 2010, 15 Os 105/10w, Verurteilungen im Verhältnis des
+§ 31 StGB, § 4 Abs 5 TilgG): Das Gesetz „setzt […] den Beginn der Tilgungsfrist einheitlich mit dem
+Zeitpunkt fest, zu dem alle Freiheits- oder Geldstrafen und die mit Freiheitsentzug verbundenen
+vorbeugenden Maßnahmen vollzogen sind, als vollzogen gelten, nachgesehen worden sind oder nicht mehr
+vollzogen werden dürfen (§ 2 Abs 1 TilgG)“. Das ist eine **Analogie** für Annahme 4: Die Entscheidung
+betrifft eine Zusatzstrafe nach § 31 StGB (spätere Verurteilung auch später vollzogen), nicht den Fall
+des § 4 Abs 1, dass die frühere Verurteilung später vollzogen wird (Issue 74, offen). Zu § 5 Abs 2
+und anderen Verurteilungen (Issue 73) gibt es keine Entscheidung: `ris.py judikatur` zu `TilgG §5`
+und `TilgG 1972 §5` liefert bei Justiz, VwGH und VfGH nur drei Rechtssätze zum Tilgungsgesetz 1951
+(RS0075956, RS0075962, RS0075965). VwGH 18. 3. 1992, 91/01/0189 (RS 1) nennt § 4 Abs 1 TilgG „den
+für alle Verurteilungen ohne jede Ausnahme geltenden Grundsatz“ der gemeinsamen Tilgung (zur
+Geringfügigkeit nach Abs 3, vor den späteren Abs 4 und 4a); § 5 Abs 2 kommt dort nicht vor.
+Zu § 1 (Folgen der Tilgung) siehe `TilgG/Anschluss.lean`.
 
 ## Befunde
 
@@ -95,7 +107,14 @@ Beginn, wenn eine frühere Verurteilung später vollzogen ist). Zu § 1 (Folgen 
 * **Untilgbares blockiert die Gruppe (`untilgbar_blockiert_gruppe`):** Eine lebenslange Freiheitsstrafe
   schließt die Tilgung aller anderen Verurteilungen aus (§ 5 Abs 1). Dasselbe gilt im Modell für eine
   untilgbare Verurteilung nach § 5 Abs 2, weil alle Verurteilungen „nur gemeinsam“ getilgt werden
-  (Anwendung von § 4 Abs 1, kein Wortlaut des § 5 Abs 2; offene Frage, siehe Issue-Kandidat im Review).
+  (**Lesart**, Anwendung von § 4 Abs 1; Issue 73). Für diese Lesart spricht: § 4 Abs 1 gilt nach
+  VwGH 91/01/0189 ohne Ausnahme, und die Novelle BGBl. I Nr. 40/2009, die § 5 Abs 2 einfügte, schuf
+  zugleich § 4 Abs 4a (Verlängerung nach § 4a hindert die Tilgung anderer Verurteilungen nicht),
+  aber keine solche Ausnahme für § 5 Abs 2 (AB 106 BlgNR XXIV. GP, Gesetzestext Art VIII Z 1 und 3;
+  die Erläuterungen zu § 5 sagen nur, die Tilgung solle bei Sexualdelikten ausgeschlossen werden, „bei
+  denen das Gericht schon in der Strafbemessung ein besonders schweres Unwerturteil zum Ausdruck
+  gebracht hat“). Dagegen kann sprechen, dass nur § 5 Abs 1 ausdrücklich auch „die Tilgung aller
+  anderen Verurteilungen“ ausschließt; Abs 2 sagt dazu nichts. Entschieden ist die Frage nicht.
   Das gilt auch, wenn die untilgbare Verurteilung zugleich unbedingt und nach § 4a verlängert ist
   (dann ist sie nicht „eigenständig“ im Sinn von § 4a Abs 4a).
 * **Zeit tilgt nur vorwärts (`getilgt_monoton`):** Was getilgt ist, bleibt es.
@@ -108,7 +127,7 @@ ein Monat hat 30 Tage (§ 3 Abs 3), ein Jahr 360 Tage. (3) Die Liste der gleichz
 (`vs`) enthält alle Verurteilungen, die noch nicht getilgt waren, als die letzte rechtskräftig wurde;
 `vorherUngetilgt` hilft beim Aufstellen. (4) Der gemeinsame Beginn ist der späteste Beginn der
 Einzelverurteilungen (Auslegung von § 2 Abs 1 „alle … Strafen“, kein Wortlaut für mehrere
-Verurteilungen; vgl. VwGH 2000/20/0396 oben). (5) Die „Summe der … verhängten Strafen“ (§ 4 Abs 2)
+Verurteilungen; vgl. VwGH 2000/20/0396 und OGH RS0126445 oben, Analogie). (5) Die „Summe der … verhängten Strafen“ (§ 4 Abs 2)
 zählt je Verurteilung die Freiheitsstrafe samt Ersatzfreiheitsstrafe nur, wenn beide nebeneinander
 verhängt wurden (§ 3 Abs 2); die Ersatzfreiheitsstrafe einer allein verhängten Geldstrafe zählt in der
 Summe nicht (Lesart, keine Rechtsprechung gefunden).

@@ -77,7 +77,19 @@ Lesart zum letzten Satz des Abs 3 („Die Spielbankleitung haftet nicht, sofern 
 Befragung nicht offensichtlich unrichtige oder unvollständige Angaben macht“): Das Modell liest ihn so, dass
 offensichtlich unrichtige oder unvollständige Angaben die Haftung ausschließen (`haftet … true = false`).
 Wörtlich steht dort „haftet nicht, sofern … nicht offensichtlich unrichtig“, was sich auch umgekehrt lesen
-ließe; die Rechtsprechung dazu wurde in den gelesenen Rechtssätzen nicht gefunden, offen.
+ließe. Entschieden ist die Frage nicht (Issue 76, offen): Die Fassungen im RIS zeigen, dass der Satz bis
+2008 ohne das Wort „nicht“ lautete (BGBl. I Nr. 71/2003: „Macht der Spielteilnehmer bei seiner Befragung
+unrichtige oder unvollständige Angaben, haftet die Spielbankleitung nicht für einen Schaden des
+Spielteilnehmers.“; in der RIS-Fassung vom 1. 1. 2006: „haftet nicht, sofern der Spielteilnehmer bei
+seiner Befragung unrichtige oder unvollständige Angaben macht oder wenn ihr bei der Erfüllung ihrer
+Pflichten nur leichte Fahrlässigkeit vorwerfbar ist“). Das Wort „nicht offensichtlich“ kam mit der Novelle BGBl. I Nr. 126/2008
+hinein, und zwar durch einen Abänderungsantrag im Nationalrat (Stenographisches Protokoll XXIII. GP,
+68. Sitzung, S 146 f); dessen Begründung (S 149) sagt zu Abs 3 nur: „Es sollen jedoch die Bestimmungen
+für den Rechtsanwender klarer und übersichtlicher gefasst werden.“ Das stützt die Lesart des Modells nur
+als Rechtsentwicklung (keine Quelle sagt, dass die Regel umgekehrt werden sollte), entscheidet sie aber
+nicht. Der OGH zitiert den Satz in 5 Ob 33/23y (5. 2. 2024) nur im Gesetzestext und legt ihn nicht aus; der
+VfGH hat in G 259/2022 (14. 12. 2022) die Wortfolge „oder wenn ihr bei der Erfüllung ihrer Pflichten nur
+leichte Fahrlässigkeit vorwerfbar ist“ aufgehoben, den Satz im Übrigen nicht.
 
 ## Nicht modelliert
 

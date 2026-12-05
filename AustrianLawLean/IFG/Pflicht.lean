@@ -153,7 +153,8 @@ inductive Stelle where
       einer Gemeinde die Einwohnerzahl. -/
   | verwaltung (gemeindeEinwohner : Option Nat)
   /-- Organ der ordentlichen Gerichtsbarkeit, Verwaltungsgericht, VwGH, VfGH (§ 4 Abs 1); gemeint ist die
-      Gerichtsbarkeit, die Justizverwaltung ist nicht gesondert modelliert (siehe `Zugang.lean`). -/
+      Gerichtsbarkeit; die monokratische Justizverwaltung ist nach den Materialien Bundesverwaltung und wird
+      als `verwaltung none` abgebildet (siehe `Zugang.lean`). -/
   | gericht
   /-- Gesetzlich eingerichteter Selbstverwaltungskörper (§ 1 Z 2), nicht mit Geschäften der Bundes- oder
       Landesverwaltung betraut. -/

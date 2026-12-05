@@ -179,7 +179,7 @@ bewiesenen Satz in Lean. Was „im Modell“ gilt, hängt an den Annahmen der je
 - **Geburtstag ist nicht gleich Geburtstag.** Im Zivilrecht wird man mit *Beginn* des Geburtstags älter (§ 903
   Satz 1 ABGB; wer am 29. Februar geboren ist, im Nicht-Schaltjahr am 28. Februar, § 902 Abs 2 ABGB). Die
   gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber erst mit *Ablauf* des 14. Geburtstages — also am
-  Tag danach. Und mit 14 darf man nach § 171 ABGB selbst einen Dienstvertrag schließen, gilt aber nach § 2 KJBG
+  Tag danach; ebenso die Verwaltungsstrafmündigkeit nach § 4 Abs 1 VStG (VwGH 84/03/0354). Und mit 14 darf man nach § 171 ABGB selbst einen Dienstvertrag schließen, gilt aber nach § 2 KJBG
   noch als Kind.
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher

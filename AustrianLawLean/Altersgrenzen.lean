@@ -27,7 +27,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   fünf Rechtsstellungen zugleich: freie Verfügung über eigenes Einkommen (§ 170 Abs 2 ABGB),
   selbständiger Dienstvertrag (§ 171 ABGB), notarielles Testament (§ 569 ABGB), Strafmündigkeit im
   Verwaltungsstrafrecht (§ 4 Abs 1 VStG) und im gerichtlichen Strafrecht (§ 4 JGG — dort nach OGH
-  RS0103987 aber erst ab Ablauf des 14. Geburtstages).
+  RS0103987 aber erst ab Ablauf des 14. Geburtstages). Auch für § 4 Abs 1 VStG sagt VwGH 84/03/0354
+  (Rechtssatz), die Strafmündigkeit trete ‚erst am Tag NACH dem 14. Geburtstag‘ ein. Die Tabelle rechnet
+  mit ganzen Jahren (Mindestalter, notwendige Bedingung) und zeigt diesen einen Tag weder für das JGG noch
+  für das VStG; die tagesgenauen Regeln stehen in `JGG.Strafmuendigkeit.strafmuendigAmTag` und
+  `WrJSchG.strafmuendigAmTag` (Issue 81, siehe `Grundlagen/Lebensalter.lean`).
 * **Spannung zwischen Zivil- und Arbeitsrecht (`dienstvertrag_aber_kinderarbeit`):** Mit 14 darf man
   nach § 171 ABGB zivilrechtlich selbst einen Dienstvertrag schließen, gilt aber nach § 2 KJBG (unter
   15 oder noch in der Schulpflicht) arbeitsrechtlich noch als Kind.

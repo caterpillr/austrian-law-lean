@@ -605,7 +605,8 @@ sein, und eine medizinische Ausnahme fehlt bei der Abgabe.
 Befunde aus den Altersgrenzen im Bundesrecht: Ein Lebensjahr gilt im Zivilrecht mit **Beginn** des
 Geburtstages als vollendet (§ 903 Satz 1 ABGB; wer am 29. Februar geboren ist, wird im Nicht-Schaltjahr
 am 28. Februar älter, § 902 Abs 2 ABGB), die gerichtliche Strafmündigkeit beginnt nach OGH RS0103987 aber
-erst mit **Ablauf** des 14. Geburtstages — also am Tag danach. Mit 14 darf man nach § 171 ABGB selbst
+erst mit **Ablauf** des 14. Geburtstages — also am Tag danach; ebenso die Verwaltungsstrafmündigkeit
+nach § 4 Abs 1 VStG (VwGH 84/03/0354). Mit 14 darf man nach § 171 ABGB selbst
 einen Dienstvertrag schließen, gilt aber nach § 2 KJBG noch als Kind; einen Lehrvertrag darf man nach § 171
 wiederum erst ab 18 ohne Eltern schließen. Seit 1. August 2025 ist die Ehefähigkeit ausnahmslos an 18 Jahre
 geknüpft (§ 1 EheG), und drei Bundesgrenzen liegen sogar über der Volljährigkeit (20, 21 und 24 Jahre im

@@ -127,7 +127,16 @@ Vignette).
   mehr verwenden. **Lesart:** „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“ wird als
   Beginn der Gültigkeit gelesen; wörtlich könnte es auch jede Vignette erfassen, die an einem Tag ab dem
   1. Dezember 2026 berechtigt (die Jahresvignette 2026 gilt noch bis 31. Jänner 2027), dann gäbe es für sie
-  keine Klebevignette mehr. Keine Rechtsprechung im RIS, offen.
+  keine Klebevignette mehr. Keine Rechtsprechung im RIS, offen (Issue 78). Die Erläuterungen zur Regierungsvorlage
+  (227 BlgNR XXVIII. GP, zu Z 6, § 11 Abs 2, BGBl. I Nr. 83/2025) nennen als Ziel den „Übergang zu einer
+  Entrichtung der zeitabhängigen Maut für alle Vignettentypen ausschließlich durch Registrierung des
+  Kennzeichens und des Zulassungsstaates eines Fahrzeuges im Mautsystem der ASFINAG unter Entfall der
+  Klebevignette“; zur Gültigkeit der Jahresvignette 2026 nach dem 30. November 2026 sagen sie nichts, und
+  BGBl. I Nr. 83/2025 enthält keine Übergangsbestimmung dazu. Die ASFINAG (Mautbetreiberin) teilte am
+  24. 11. 2026 mit, dass die Jahres-Klebevignetten und digitalen Vignetten 2026 „noch bis 31. Jänner 2027
+  gültig“ bleiben und der Verkauf der Klebevignette am 1. Dezember 2026 endet (https://www.ots.at/presseaussendung/OTS_20261124_OTS0116/asfinag-aera-der-klebevignette-endet-endgueltig-ab-1-dezember-nur-noch-digitale-vignetten; eine
+  Veröffentlichung, keine Rechtsnorm, sie bindet kein Gericht; die Mautordnung wurde nicht geprüft). Das
+  passt zur Lesart des Modells, entscheidet die Auslegung des Gesetzes aber nicht.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 

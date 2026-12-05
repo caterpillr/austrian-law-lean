@@ -91,6 +91,11 @@ einen Tag, ändert sich das Fristende; der Samstag ist der empfindliche Punkt.
   lässt den Verfall nur für Gegenstände im Eigentum des Täters zu, ‚sofern die Verwaltungsvorschriften nicht
   anderes bestimmen‘; das DMSG sagt dazu nichts. Das Modell teilt nach ABGB und lässt den Verfall daneben
   stehen (siehe `Strafen.verfallMoeglich`); die Wechselwirkung ist nicht modelliert.
+  Die Materialien zur Novelle BGBl. I Nr. 41/2024 (ErläutRV 2463 BlgNR XXVII. GP, ‚Zu § 37 (Z 50)‘)
+  äußern sich zum Verfall nicht: Sie nennen nur die Anpassung der Strafbestimmungen ‚bei gleichzeitiger
+  Beibehaltung der bestehenden Systematik‘, die Erhaltungspflicht in § 4 Abs 1 und die Streichung des
+  Abs 6 (Issue 83, teilweise). Zum Verfall nach § 37 Abs 3 DMSG fand sich weder beim VwGH noch bei den
+  Landesverwaltungsgerichten eine Entscheidung (RIS, Abfrage 5. Dezember 2026).
 
 ## Nicht modelliert
 

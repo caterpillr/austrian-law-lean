@@ -409,6 +409,16 @@ theorem strafmuendig_erst_tag_nach_14_geburtstag :
     JGG.Strafmuendigkeit.strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = true := by
   decide
 
+open Grundlagen in
+/-- **Frage:** Ein Jugendlicher begeht genau an seinem 14. Geburtstag eine Verwaltungsübertretung.
+    Ist er nach § 4 Abs 1 VStG schon strafbar?
+    **Antwort:** Nein. Nach VwGH 84/03/0354 (Rechtssatz) tritt die Strafmündigkeit erst am Tag nach
+    dem 14. Geburtstag ein. -/
+theorem verwaltungsstrafmuendig_erst_tag_nach_14_geburtstag :
+    WrJSchG.strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
+    WrJSchG.strafmuendigAmTag ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = true := by
+  decide
+
 /-- **Frage:** Kann eine 16-Jährige in Österreich heiraten, wenn ihre Eltern und ein Gericht
     zustimmen?
     **Antwort:** Nein. Seit 1. August 2025 verlangt § 1 EheG ausnahmslos Volljährigkeit (ab 18) und

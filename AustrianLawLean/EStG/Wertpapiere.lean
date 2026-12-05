@@ -85,6 +85,29 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   Abs 2 Z 2 nur die nach § 40 und § 42 ImmoInvFG; die Bedingung „keinem unbestimmten Personenkreis angeboten“
   steht am Ende der drei Teilstriche (Forderungswertpapiere, Immobilienfonds, Krypto) und gilt für alle drei.
   Was ein unbestimmter Personenkreis ist, ist Parameter.
+  **Erlässe zu Investmentfonds (Issue 84, teilweise):** Die Investmentfondsrichtlinien 2018 des BMF (InvFR
+  2018, GZ BMF-010200/0019-IV/1/2018 vom 19. Juli 2018; Erlass, **keine Rechtsnorm**, bindet kein Gericht;
+  https://findok.bmf.gv.at/findok/resources/pdf/0c52ac50-ce37-4f10-b952-ac7d4f71ffc6/74706.1.-1.X.pdf)
+  sagen in Rz 149 zu § 27a Abs 2 Z 2 zweiter Teilstrich: „Diese Bestimmung ist für Investmentfonds
+  (einschließlich AIF sowie Gebilde im Sinne des § 188 Abs. 1 Z 3 InvFG 2011) nicht anwendbar. Werden
+  diese daher nicht öffentlich angeboten, unterliegen alle Kapitalerträge (Ausschüttungen und
+  ausschüttungsgleiche Erträge) dem Sondersteuersatz gemäß § 27a Abs. 1 Z 2 EStG 1988. Enthält der Fonds
+  allerdings nicht öffentlich angebotene Wirtschaftsgüter, muss der Fondsanteil zumindest in einer Weise
+  angeboten werden, die einem öffentlichen Angebot gleichkommt.“ Für den Verkauf nennt Rz 154: „Die
+  Veräußerung von nach dem 31.12.2010 entgeltlich erworbenen Anteilen an Investmentfondsvermögen führt im
+  außerbetrieblichen Bereich, unabhängig von der Behaltedauer, beim Anleger zu steuerpflichtigen
+  Einkünften iSd § 27 Abs. 3 EStG 1988 zum besonderen Steuersatz in Höhe von 27,5% gemäß § 27a Abs. 1 Z
+  2 EStG 1988“. Zu Abs 2a der EStR-Wartungserlass 2024 (BMF-AV Nr. 40/2024, GZ 2023-0.871.819 vom 13.
+  März 2024, Rz 6225a, S. 100; https://findok.bmf.gv.at/findok/resources/pdf/6d60018f-8fa6-4153-90ed-c99e2f01fe06/82676.1.1.pdf):
+  Abs 2a gelte für ausgeschüttete oder als ausgeschüttet geltende Erträge aus Fonds, deren Anteile einem
+  unbestimmten Personenkreis angeboten wurden; „Das ist in der Regel nicht der Fall, wenn es sich um
+  einen Spezialfonds oder um einen Fonds handelt, der für einen von vornherein eingeschränkten
+  Personenkreis errichtet wird.“ Das stützt die Modellannahme (InvFG-Fonds immer 27,5 %) für Verkauf und
+  Ausschüttung in der Verwaltungspraxis. **Lesart:** Für Ausschüttungen aus einem Fonds mit
+  eingeschränktem Personenkreis, der nicht öffentlich angebotene Forderungswertpapiere hält, ist die
+  Anwendung des Abs 2 Z 2 auf die Fondseinkünfte nicht belegt (Rz 149 verlangt ein einem öffentlichen
+  Angebot gleichkommendes Angebot des Fondsanteils). Eine VwGH-Entscheidung dazu wurde nicht gefunden;
+  die InvFR wurden nur in der Ausgabe vom 19. Juli 2018 gelesen, spätere Änderungen sind nicht geprüft.
 * **Der Verlust bei einem Derivat kommt zustande, wenn der Differenzausgleich kleiner als die
   Anschaffungskosten ist (`derivat_differenzausgleich_verlust`)**, die Prämie beim Verfall des
   Optionsrechts ist voller Ertrag des Stillhalters (`derivat_stillhalter_verfall`).
@@ -143,7 +166,10 @@ def einkuenfteNachRegime (b : Behandlung) (erloes ak : Nat) : Option Int :=
     Forderungswertpapier oder Immobilienfondsanteil, der keinem unbestimmten Personenkreis angeboten
     wurde (Parameter), gilt der besondere Satz nicht, sondern der Tarif. Anteile an Investmentfonds nach
     InvFG (§§ 186, 188) nennt Abs 2 Z 2 zweiter Teilstrich nicht (nur § 40 und § 42 ImmoInvFG), für sie
-    gilt im Wortlaut immer 27,5 % (zu Abs 2a siehe die Frage im Review). -/
+    gilt im Wortlaut immer 27,5 % (Erlasslage: InvFR 2018 Rz 149 und 154). **Lesart:** Ein nicht öffentlich
+    angebotener Fonds mit eingeschränktem Personenkreis, der nicht öffentlich angebotene
+    Forderungswertpapiere hält, ist für Ausschüttungen nicht belegt (Abs 2a, Erlass Rz 6225a); das Modell
+    gibt auch dafür 27,5 % (Issue 84). -/
 def satz (g : Gegenstand) (unbestimmterPersonenkreis : Bool) : Besteuerung :=
   match g with
   | .forderungswertpapier => if unbestimmterPersonenkreis then .besonderer 275 else .tarif

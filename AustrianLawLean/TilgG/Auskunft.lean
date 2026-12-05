@@ -99,7 +99,17 @@ ist nach § 6 Abs 5 TilgG nicht verpflichtet, Verurteilungen, die von der Beschr
 umfasst sind, außerhalb der in § 6 Abs 1 Z 1 bis 3 genannten Verfahren bekanntzugeben; das Verfahren
 zur Verleihung der Staatsbürgerschaft ist in § 6 Abs 1 Z 1 bis 3 nicht genannt. Das Modell setzt das
 als `Empfaenger.mussAngeben` um (die Einordnung des Staatsbürgerschaftsverfahrens unter Z 7, nicht Z
-1 bis 3, entspricht dem Rechtssatz). Zur Wirkung der Tilgung siehe `TilgG/Anschluss.lean`.
+1 bis 3, entspricht dem Rechtssatz). Der Rechtssatz betrifft die Fassung vor BGBl. I Nr. 65/2025
+(Abs 5 nannte nur „Z 1 bis 3“). Zu den Verweisen der heutigen Fassung („Z 1 bis 3, 5 und 6a“) gibt es
+keine Entscheidung (`ris.py judikatur "TilgG 1972 §6"`, Vwgh, und `"TilgG §6"`). Materialien: Der
+Ausschussbericht 215 BlgNR XXVIII. GP (https://www.parlament.gv.at/dokument/XXVIII/I/215/fname_1714130.pdf,
+„Zu Z 4 (§ 6 Abs. 5 Tilgungsgesetz 1972)“) sagt: „Es wird vorgeschlagen, dass
+Personen, die einer Sicherheitsüberprüfung nach § 55 SPG (§ 2 Abs. 1 Z 5 Tilgungsgesetz 1972) oder einer
+Vertrauenswürdigkeitsprüfung nach § 2a SNG (§ 2 Abs. 1 Z 6a Tilgungsgesetz 1972) unterzogen werden,
+verpflichtet sein sollen, Verurteilungen, die den Auskunftsbeschränkungen des § 6 Abs. 2
+Tilgungsgesetz 1972 unterliegen, von sich aus offen zu legen.“ (die Verweise „§ 2 Abs. 1“ stehen so in
+den Materialien; gemeint ist § 6 Abs 1). Z 6 und die Buchstabenziffern 1a, 1b, 2a kommen dort nicht
+vor. Zur Wirkung der Tilgung siehe `TilgG/Anschluss.lean`.
 
 ## Befunde
 
@@ -127,7 +137,14 @@ Beschränkung nach Abs 2 oder 3 zum betrachteten Monat bereits eingetreten (Lesa
 Rechtsprechung gefunden). (4) Der Maßstab „Summe der Freiheitsstrafen und Ersatzfreiheitsstrafen“ in
 Abs 6 Satz 2 zählt alle noch nicht getilgten Verurteilungen ohne Unterbringung; neun Monate sind 270,
 achtzehn 540 Tage. (5) Die Z 4 des Abs 1 umfasst nur die dort aufgezählten Gewerbe; die allgemeine
-Gewerbebehörde ist deshalb nicht erfasst (Anwendung des Wortlauts „lediglich“).
+Gewerbebehörde ist deshalb nicht erfasst (Anwendung des Wortlauts „lediglich“). (6) Z 6 (militärische
+Abwehr) steht nicht in der Aufzählung des Abs 5 („Z 1 bis 3, 5 und 6a“), Z 6a schon: Das Modell folgt
+dem Wortlaut (`abwehrZ6` keine Pflicht, `staatsschutzZ6a` Pflicht). Die Materialien nennen nur Z 5 und
+Z 6a und schweigen zu Z 6; die Annahme beruht auf dem Wortlaut, nicht auf dem Schweigen. Ob „Z 1 bis 3“
+auch die Ziffern 1a, 1b und 2a umfasst, ist ungeklärt (`none`, Issue 75). **Offene Lesart:** In der
+österreichischen Gesetzessprache sind eingefügte Ziffern (1a, 1b, 2a) üblicherweise in einem Verweis „Z 1
+bis 3“ eingeschlossen; das spräche für `some true`. Belegt ist das für Abs 5 nicht, das Modell bleibt bei
+`none`.
 
 ## Nicht modelliert
 
@@ -167,8 +184,10 @@ inductive Empfaenger where
   | gewerbeSicherheitZ4
   /-- Z 5: Sicherheitsüberprüfung nach § 55 SPG. -/
   | sicherheitsueberpruefungZ5
-  /-- Z 6 und 6a: militärische Abwehr und Staatsschutz. -/
+  /-- Z 6: militärische Abwehr (Verlässlichkeitsprüfung nach § 23 MBG). -/
   | abwehrZ6
+  /-- Z 6a: Staatsschutz und Nachrichtendienst (§ 1 Abs 2 und § 2a SNG). -/
+  | staatsschutzZ6a
   /-- Z 7: Pass-, Staatsbürgerschafts-, Fremden- und Niederlassungsbehörden. -/
   | passStaatsbuergerFremdeZ7
   /-- Z 8: Kinder- und Jugendhilfeträger bei konkreter Gefährdung. -/
@@ -191,16 +210,18 @@ def Empfaenger.beschraenktErlaubt (e : Empfaenger) (gefaehrdung : Bool) : Bool :
   | _ => true
 
 /-- § 6 Abs 5: Muss der Verurteilte eine beschränkt auskunftspflichtige Verurteilung in diesem
-    Verfahren angeben? Ja nur in den Verfahren der Z 1 bis 3 und 5 (Z 6: Wortlaut nicht eindeutig, `none`); `none`, wo die Zahl mit
-    Buchstaben („1 bis 3“ umfasst Z 1a, 1b, 2a?) im Wortlaut nicht eindeutig zuordenbar ist; sonst
-    nein. -/
+    Verfahren angeben? Ja in den Verfahren der Z 1 bis 3, 5 und 6a. Z 6 steht nicht in der Aufzählung:
+    dort besteht keine Pflicht (`some false`; Wortlaut, siehe Annahme 6). `none`, wo die Zahl mit
+    Buchstaben („1 bis 3“ umfasst Z 1a, 1b, 2a?) im Wortlaut nicht eindeutig zuordenbar ist (Issue 75,
+    offen); sonst nein. -/
 def Empfaenger.mussAngeben (e : Empfaenger) : Option Bool :=
   match e with
   | .gerichtsverfahrenZ1 => some true
   | .gnadeZ2 => some true
   | .waffenZ3 => some true
   | .sicherheitsueberpruefungZ5 => some true
-  | .abwehrZ6 => none
+  | .abwehrZ6 => some false
+  | .staatsschutzZ6a => some true
   | .finanzstrafZ1a => none
   | .schutzberechtigteZ1b => none
   | .vollzugZ2a => none
@@ -393,7 +414,9 @@ example :
     Empfaenger.beschraenktErlaubt .jugendhilfeZ8 false = false ∧
     Empfaenger.mussAngeben .gerichtsverfahrenZ1 = some true ∧
     Empfaenger.mussAngeben .passStaatsbuergerFremdeZ7 = some false ∧
-    Empfaenger.mussAngeben .finanzstrafZ1a = none := by
+    Empfaenger.mussAngeben .finanzstrafZ1a = none ∧
+    Empfaenger.mussAngeben .staatsschutzZ6a = some true ∧
+    Empfaenger.mussAngeben .abwehrZ6 = some false := by
   decide
 
 /-- § 1 Abs 5: Eine getilgte Verurteilung erscheint in keiner Auskunft. -/

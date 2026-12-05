@@ -62,8 +62,23 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   mit der Besorgung von Geschäften der Bundesverwaltung oder der Landesverwaltung betrauten Organen bzw
   gegenüber bestimmten Stiftungen, Fonds, Anstalten und Unternehmungen, nicht aber gegenüber Organen der
   Gerichtsbarkeit.“ Das Modell setzt das als `keinRechtGerichtsbarkeit` um. Die Entscheidung betraf die Akteneinsicht eines
-  Journalisten in ein VfGH-Verfahren (Rechtsprechung); ob auch die Justizverwaltung (Geschäfte der
-  Bundesverwaltung bei Gerichten) ausgenommen ist, sagt sie nicht (siehe „Nicht modelliert“).
+  Journalisten in ein VfGH-Verfahren (Rechtsprechung); die Justizverwaltung behandelt sie nicht (siehe
+  Materialien unten). Ihr Satz ist allgemein gefasst („nicht aber gegenüber Organen der Gerichtsbarkeit“);
+  die Materialien zählen die monokratische Justizverwaltung dagegen zur „Bundesverwaltung“. Das ist eine
+  Spannung im Wortlaut, keine Entscheidung gegen die Materialien.
+* **Materialien zu Art 22a Abs 1 und 2 B-VG** (ErläutRV 2238 BlgNR XXVII. GP, zu Art 1 Z 2; Ausschussbericht
+  2420 BlgNR XXVII. GP, https://www.parlament.gv.at/dokument/XXVII/I/2238/fname_1587266.pdf): „Die Begriffe
+  „Bundesverwaltung“ und „Landesverwaltung“ sind in einem funktionellen Sinn zu verstehen; so sind etwa
+  auch die Angelegenheiten der Justizverwaltung, die nicht nach Vorschrift des Gesetzes durch Senate oder
+  Kommissionen zu erledigen sind (monokratische Justizverwaltung), und die der Parlamentsverwaltung (vgl.
+  dazu VfSlg. 20.446/2021) davon umfasst.“ (Der Ausschussbericht sagt ähnlich: „[…] so sind etwa auch
+  Selbstverwaltungskörper sowie die Justizverwaltungssachen, die nicht nach Vorschrift des Gesetzes durch
+  Senat oder Kommissionen zu erledigen sind (monokratische Justizverwaltung), davon umfasst.“) Daraus folgt
+  im Modell: Ein Gericht, das Geschäfte der monokratischen Justizverwaltung besorgt (Gebäude, Personal,
+  Vergaben durch den Behördenleiter), ist eine `Stelle.verwaltung none` (`justizverwaltung_wie_verwaltung`);
+  `Stelle.gericht` steht für die Rechtsprechung und, nach dem Umkehrschluss der Materialien, für Geschäfte,
+  die Senate oder Kommissionen erledigen. Materialien binden kein Gericht; eine Entscheidung zur
+  Justizverwaltung gibt es im RIS nicht.
 * **VwGH Ra 2026/09/0032** (ECLI:AT:VWGH:2026:RA2026090032.L01), Rechtssatz: „Ein öffentliches Interesse
   an der abgefragten Information ist nach dem gemäß Art. 22a Abs. 2 B-VG jedermann eingeräumten Recht
   auf Zugang zu Informationen (Informationsbegehren nach §§ 7 ff IFG) grundsätzlich nicht
@@ -105,10 +120,12 @@ Parameter. Die Reihenfolge der Prüfung ist keine gesetzliche Vorgabe.
   `schriftlicheAusfuehrungAuftragbar`).
 * Was „besondere Informationszugangsregelungen“ nach § 16 sind (Parameter `sonderregelung`); die VwGH-
   Rechtsprechung zum Verhältnis zu Auskunftspflichtgesetzen und zur Akteneinsicht (etwa nach AVG § 17).
-* Die Justizverwaltung (Geschäfte der Bundesverwaltung bei Gerichten, etwa Gebäude, Personal, Vergaben):
-  VfGH G136/2025 entschied nur zur Akteneinsicht in ein VfGH-Verfahren; ob ein Anspruch nach Art 22a Abs 2
-  B-VG gegen Gerichte als Verwaltungsorgane besteht, ist im Modell offen (`Stelle.gericht` deckt sie nicht
-  verlässlich ab).
+* Die Justizverwaltung (Geschäfte der Bundesverwaltung bei Gerichten, etwa Gebäude, Personal, Vergaben): Nach
+  den Materialien ist die monokratische Justizverwaltung „Bundesverwaltung“ (siehe Rechtsprechung und
+  Materialien oben); das Modell bildet sie als `Stelle.verwaltung none` ab, eine eigene `Stelle` gibt es
+  nicht. Nicht entschieden ist die Abgrenzung zwischen monokratischer und kollegialer Justizverwaltung im
+  Einzelfall (Senate, Kommissionen) und die Frage, ob die Spannung zum weit gefassten Satz des VfGH
+  (G136/2025) zu Gunsten der Materialien aufgelöst wird.
 * Organe der Gesetzgebung: Art 22a Abs 2 B-VG nennt nur Organe der Bundes- und Landesverwaltung. Das BVwG hat
   eine Säumnisbeschwerde gegen den Rechnungshof, soweit er Aufgaben nach § 3a Unv-Transparenz-G als Organ der
   Gesetzgebung wahrnimmt, zurückgewiesen (BVwG W227 2342039-1/3E vom 30. 9. 2026, Revision zulässig; nur den
@@ -262,10 +279,20 @@ theorem boersennotierte_kein_zugang (p : Privat) (b : Begehren) (hp : p.boersenn
   simp [entscheide, recht, this, h1]
 
 /-- Befund (VfGH G136/2025): Gegenüber Organen der Gerichtsbarkeit (Rechtsprechung) besteht kein Recht auf
-    Zugang. `Stelle.gericht` steht im Modell für diese Organe, nicht für Justizverwaltungsgeschäfte. -/
+    Zugang. `Stelle.gericht` steht im Modell für diese Organe, nicht für Geschäfte der monokratischen
+    Justizverwaltung (dafür `Stelle.verwaltung none`, siehe `justizverwaltung_wie_verwaltung`). -/
 theorem gericht_kein_zugang (b : Begehren) (h1 : b.sonderregelung = false) :
     entscheide .gericht b = .keinRecht .keinRechtGerichtsbarkeit := by
   simp [entscheide, recht, h1]
+
+/-- Befund (ErläutRV 2238 BlgNR XXVII. GP zu Art 22a Abs 2 B-VG): Die monokratische Justizverwaltung ist
+    „Bundesverwaltung“ im funktionellen Sinn. Ein Landesgericht, das Geschäfte der Justizverwaltung besorgt
+    (etwa die Vergabe eines Reinigungsauftrags), ist im Modell `Stelle.verwaltung none`: Ohne § 6-Tatbestand
+    und ohne Sonderregelung gibt es vollen Zugang, anders als bei der Rechtsprechung (`gericht_kein_zugang`). -/
+theorem justizverwaltung_wie_verwaltung :
+    entscheide (Stelle.verwaltung none) {} = .voll ∧
+    entscheide .gericht {} = .keinRecht .keinRechtGerichtsbarkeit := by
+  decide
 
 /-- Befund (Art 22a Abs 2 Satz 3): Sonstige Selbstverwaltungskörper sind in ihrem eigenen
     Wirkungsbereich nur gegenüber Mitgliedern informationspflichtig. -/

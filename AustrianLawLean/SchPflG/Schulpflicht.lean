@@ -88,7 +88,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Zu § 2 keine eigene (abgefragt am 5. Dezember 2026: VwGH und VfGH `"Schulpflichtgesetz §2"`, null
 Treffer). Zur Vollendung eines Lebensjahres VwGH 95/08/0240 (Rechtssatz, `ECLI:AT:VWGH:1996:1995080240.X02`):
 das Lebensjahr ist ‚mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet‘; siehe
-`Grundlagen/Lebensalter.lean`.
+`Grundlagen/Lebensalter.lean`. Zum 1. September als Geburtstag gibt es eine Veröffentlichung des
+Amtsportals oesterreich.gv.at (Verwaltungsauskunft, **keine Rechtsnorm**, bindet weder Gericht noch
+Behörde): ‚Ein Lebensjahr ist mit Ablauf des dem Geburtstag vorangehenden Tages vollendet. Daher beginnt
+für ein am 1. September geborenes Kind die Schulpflicht mit seinem 6. Geburtstag.‘ Sie stimmt mit
+Annahme 2 überein. Eine Entscheidung, ein Erlass oder Materialien zu dieser Frage wurden nicht gefunden
+(Issue 80, teilweise).
 
 ## Befunde
 

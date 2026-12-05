@@ -31,6 +31,12 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
   Mietverhältnissen und Arbeitsverhältnissen) und betreffend Dauerzustände (Ersitzungsbesitz, aber auch
   das Alter) der fristauslösende Tag einzubeziehen ist“. Das ist derselbe Zeitpunkt wie der Anfang des
   Geburtstags (`vollendetAmAnfang`).
+* **VwGH 84/03/0354, Rechtssatz zu § 4 Abs 1 VStG** (13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X01`):
+  „Die Strafmündigkeit tritt erst am Tag NACH dem 14. Geburtstag ein. Eine am Geburtstag begangene Tat
+  ist daher noch nicht strafbar.“ Ein Rechtssatz zu Ra 2024/01/0281 (12. 3. 2026) sagt nur: „Personen,
+  die zur Tatzeit das 14. Lebensjahr vollendet haben, sind gemäß § 4 Abs. 1 VStG grundsätzlich
+  deliktsfähig (vgl. VwGH 13.3.1985, 84/03/0354).“ Er verweist auf dieselbe Entscheidung und
+  widerspricht ihr nicht.
 * **VwGH 84/03/0354** (Rechtssatz, 13. 3. 1985, `ECLI:AT:VWGH:1985:1984030354.X02`, Stammrechtssatz
   aus 2601/77): „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des
   Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. Das gilt für
@@ -57,8 +63,16 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
   Geburtstag. Das trägt VwGH 95/08/0240 (das Alter als Dauerzustand: der fristauslösende Tag zählt mit);
   der ältere VwGH 84/03/0354 (Stammrechtssatz aus 2601/77, zu § 5 FamLAG) ließ den Rechtsverlust erst
   mit dem Ende des Geburtstags eintreten, und 95/08/0240 nennt 2601/77 ausdrücklich als abweichend.
-  Offen bleibt, ob die strengere Regel für belastende Altersgrenzen (OGH RS0103987) über das JGG hinaus
-  gilt (Issue-Kandidat im Review `reviews/2026-12-05-ap65-ap86-lebensalter.md`).
+  **Issue 81 (gelöst für § 4 Abs 1 VStG):** Für die Verwaltungsstrafmündigkeit (§ 4 Abs 1 VStG) liegt eine
+  Fundstelle vor (VwGH 84/03/0354, Rechtssatz X01, siehe oben): Sie tritt erst am Tag nach dem 14.
+  Geburtstag ein, wie im JGG. Das **widerspricht** der Konvention (14 am Geburtstag) für
+  das ganzzahlige Alter in `WrJSchG.Strafen.strafmuendig` und `Altersgrenzen.verwaltungsstrafmuendig`;
+  dort ist es als Mindestalter (notwendige Bedingung) vermerkt, und die tagesgenaue Regel steht in
+  `WrJSchG.strafmuendigAmTag` (`am_vierzehnten_geburtstag_straflos`). Für die Wehrpflicht (WG 2001), die
+  Ausbildungspflicht (APflG) und die Jugendschutzgesetze wurde bei VwGH, VfGH und OGH (RIS, Abfrage
+  5. Dezember 2026) keine Entscheidung zur Geburtstagsfrage gefunden. Die Regel für das Ende einer
+  Pflicht ‚bis zur Vollendung‘ bleibt zwischen 84/03/0354 (Ende des Geburtstags) und 95/08/0240
+  (Ablauf des Vortags) ungeklärt.
 * **Stichtage wie ‚bis zum 31. August vollendet‘ (`vollendetBisAblauf`):** Wer ein Lebensjahr
   ‚bis zum‘ Tag `d` vollendet haben muss, hat es spätestens mit dem Ablauf von `d` vollendet, also
   spätestens am Anfang des Tages danach. Für den 31. August heißt das: Geburtstag am oder vor dem
