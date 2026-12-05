@@ -14453,6 +14453,91 @@
         "AustrianLawLean/Faelle/Behindertenquote.lean"
       ],
       "notiz": "Verordnung BGBl. II Nr. 280/2025, gilt bis 2026-12-31; Beträge für 2027 noch nicht kundgemacht, nie hochgerechnet"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40272333",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean",
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40272334",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean",
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ]
+    },
+    {
+      "kurz": "AMSG",
+      "gesetzesnummer": "10008905",
+      "art": "§",
+      "nummer": "37e",
+      "dokumentnummer": "NOR40272313",
+      "dateien": [
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean",
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "kurz nach Selbstbezeichnung im Gesetz (BGBl. Nr. 313/1994, 'AMSG'); Gesetzesnummer mit ris.py gesetz bestätigt"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40182408",
+      "dateien": [
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "außer Kraft seit 1.4.2025 (§ 80 Abs 19 AlVG); zitiert in der Fassung vom 31.3.2025, im RIS nur mit --datum 2025-03-31 abrufbar"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40190607",
+      "dateien": [
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "außer Kraft seit 1.4.2025 (§ 80 Abs 19 AlVG); zitiert in der Fassung vom 31.3.2025, im RIS nur mit --datum 2025-03-31 abrufbar"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40280227",
+      "dateien": [
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "nur Abs 19 zitiert"
+    },
+    {
+      "kurz": "AlVG 1977",
+      "gesetzesnummer": "10008407",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40269865",
+      "dateien": [
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean",
+        "AustrianLawLean/Faelle/Bildungsteilzeit.lean"
+      ],
+      "notiz": "nur Abs 19 zitiert"
     }
   ],
   "judikatur": [
@@ -16822,6 +16907,33 @@
       "dateien": [
         "AustrianLawLean/BEinstG/Diskriminierung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean",
+        "AustrianLawLean/AlVG/Weiterbildungsgeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVRAG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AVRAG/Weiterbildung.lean"
+      ],
+      "notiz": "ein Treffer (RS0102122, § 3 AVRAG), nicht einschlägig"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMSG §37e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMSG/Weiterbildungsbeihilfe.lean"
+      ],
+      "notiz": "0 Treffer, auch Justiz 0 Treffer"
     }
   ],
   "abdeckung": [

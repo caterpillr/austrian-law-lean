@@ -458,3 +458,8 @@ import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Fragen.Behinderung
+import AustrianLawLean.AMSG.Weiterbildungsbeihilfe
+import AustrianLawLean.AVRAG.Weiterbildung
+import AustrianLawLean.AlVG.Weiterbildungsgeld
+import AustrianLawLean.Faelle.Bildungsteilzeit
+import AustrianLawLean.Fragen.Weiterbildung
