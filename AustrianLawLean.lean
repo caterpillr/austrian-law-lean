@@ -482,3 +482,8 @@ import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
+import AustrianLawLean.Faelle.Mietshaus
+import AustrianLawLean.Fragen.Grundsteuer
+import AustrianLawLean.GebG.Mietvertrag
+import AustrianLawLean.GrStG.Befreiung
+import AustrianLawLean.GrStG.Steuer
