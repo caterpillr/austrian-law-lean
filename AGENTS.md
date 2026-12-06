@@ -142,8 +142,10 @@ prüfbar und aussagekräftig** ist:
      Definition), statt vieler Pakete in Eile.
    * Aussagekräftige deutsche Commit-Nachricht (was formalisiert, welche Befunde, welche Prüfungen)
      mit `Co-Authored-By`-Zeile.
-   * **Push-Regel:** Vor dem Push ein Review durch einen zweiten Agenten oder durch Harald abwarten;
-     nur pushen, wenn die Freigabe für das Paket bzw. pauschal erneut bestätigt wurde.
+   * **Push-Regel:** Gepusht wird nur, was ein Review hatte (zweiter Agent oder Harald); Commits mit
+     Review sofort pushen. Liegen unreviewte Commits zwischen reviewten, vor dem Push lokal umordnen
+     (cherry-pick in einem eigenen Worktree, Baum mit `main` vergleichen) und nur bis zum letzten
+     reviewten Commit pushen. Offene Reviews stehen in `PLAN.md` unter „Review-Stand“.
    * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
      `markdown` ausschließlich `uv run --no-project --with …` verwenden.
 
@@ -185,7 +187,12 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Am Ende steht der Hinweis, dass das Projekt inoffiziell und keine Rechtsauskunft ist. So ist
    sichtbar, was unklar ist, und andere können mithelfen. Ist eine Frage beantwortet, kommt die
    Fundstelle in den Code, und der Commit schließt das Issue („Fixes #N“). Keine privaten Daten in
-   Issues.
+   Issues. **Neue Informationen kommen als Kommentar ins Issue** (seit 6. 12. 2026), auch Teilfunde, die
+   die Frage nicht entscheiden: Quelle mit Fundstelle und kurzem wörtlichem Zitat, was im Code geändert
+   ist (Datei, Deklaration, Commit), was offen bleibt, Schlusshinweis „inoffiziell, keine
+   Rechtsauskunft“. Ein Bericht unter `reviews/` ersetzt den Kommentar nicht. Gelöste Issues werden mit
+   Kommentar und Commit geschlossen; der Kommentar wird erst nach dem Review und dem Push geschrieben,
+   damit der Commit öffentlich ist.
 7. **Vor dem Issue: Websuche** (seit 5. 12. 2026). Bevor eine Frage ein Issue wird, und für offene
    Issues, zuerst mit einer Websuche nach der Fundstelle suchen: Bundesgesetzblatt-PDFs im RIS
    (nicht mehr konsolidierte Gesetze wie das Vermögensteuergesetz 1954), Erlässe und Richtlinien im
@@ -227,6 +234,23 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    prüft das), und keine Aussage im übrigen Modell stützt sich auf ihn. Was der Aufsatz über Gesetz und
    Rechtsprechung sagt, wird im RIS selbst nachgelesen, bevor es ins Modell kommt. Zitate aus dem Aufsatz
    bleiben kurz, wörtlich und mit Seitenangabe; nur frei lizenzierte Aufsätze (etwa CC BY) werden verwendet.
+
+10. **Zusammenarbeit mit Harald.** Harald wird geduzt. Er gibt die Richtung vor und entscheidet, was
+   veröffentlicht wird. Subagenten (Sonnet) laufen in der Regel nacheinander; parallel nur, wenn Harald es
+   will und die Dateien getrennt sind (dann jeder mit `BEGRENZT_MAX=5G` und nur eigene Module bauen).
+   Reviews kommen gesammelt, wenn die Breite steht (Abschnitt 4 oben), neue Pakete gelten bis dahin als
+   ungeprüft.
+11. **Papers** (seit 6. 12. 2026). Zwei Arten, beide deutsch, LaTeX (KOMA `scrartcl`, Libertinus),
+   Fußnotenzitate; Autoren Harald Schilly und Claude (Opus), Claude schreibt, Harald gibt die Richtung:
+   * der technische Bericht über die Bibliothek in `paper/` (Anwendung: Mietvertrags-Check). Alle Zahlen
+     kommen aus `tools/paper_zahlen.py` (`--axiome --issues` vor einem Release, `--pruefen` prüft); keine
+     Zahl von Hand.
+   * Formalisierungen von Aufsätzen in `Literatur/<kurzname>/` (Punkt 9). Den Aufsatz wählt Harald aus
+     drei bis fünf Kandidaten, die ein Agent vorschlägt; ein neues Literatur-Paper nur auf seinen Wunsch.
+   Jedes Paper und jede neue Fassung bekommt vor dem Tag ein Review (`reviews/<datum>-paper-<thema>.md`).
+   Ein Tag `bericht-vN.M` bzw. `<kurzname>-vN.M` baut das PDF und veröffentlicht es als Release
+   (`.github/workflows/paper.yml`, dazu `<name>-neueste`). **Auf aiXiv wird erst nach Haralds
+   ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`).
 
 ### Notizen zur Verbesserung der Arbeitsweise
 
