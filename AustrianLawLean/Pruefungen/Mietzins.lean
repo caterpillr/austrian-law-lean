@@ -61,6 +61,14 @@ Mieten-Wertsicherungsgesetz §§ 1, 2, 4 (`NOR40274266`, `NOR40274267`, `NOR4027
   Verjährung und Rückforderung (siehe `Faelle.Altbauwohnung`) und die weiteren Mängel des Vertrags
   (Prüfung 2).
 
+## Zusammenhang mit Prüfung 10
+
+`Pruefungen.Mietvertragscheck` (Prüfung 10) nimmt den Vertrag, wie er vorliegt (Tatsachen, Abschlusstag,
+Klauseln mit Zahlen), leitet die Eingaben dieser Prüfung daraus ab und beweist, dass jeder Mangel dieser
+Prüfung auch dort vorkommt (`abwaerts_p9`). Unterschied bei der Mindestdauer der Befristung: Diese Prüfung kennt den
+Abschlusstag nicht und rechnet immer nach § 29 MRG in der Fassung ab 1. Jänner 2026 (§ 49k Abs 4 MRG); die
+Prüfung 10 wählt die Fassung nach dem Abschlusstag.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

@@ -71,8 +71,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Bestandnehmer muss für gewöhnliche Abnutzung durch vertragsmäßigen Gebrauch nicht aufkommen; sie ist
   im Mietzins abgegolten (Grundlage der Klauselkontrolle gegen pauschale Endrenovierungs- und
   Ausmalpflichten in Vertragsformblättern nach § 879 Abs 3 ABGB).
-* **OGH RS0115215** (4Ob28/01y; 1Ob2/26i u. a., `ECLI:AT:OGH0002:2001:RS0115215`): Eine
-  Entgeltänderungsklausel ohne Verpflichtung zur Entgeltsenkung ist nach § 6 Abs 1 Z 5 KSchG unzulässig.
+* **OGH RS0115215** (4Ob28/01y; 1Ob2/26i u. a., `ECLI:AT:OGH0002:2001:RS0115215`): Eine Bestimmung in AGB für
+  Verbrauchergirokonten, wonach Konditionen geändert werden können, wenn sich die zugrundeliegenden Kosten
+  ändern, ist unzulässig, weil sie keine Verpflichtung der Bank zur Entgeltsenkung vorsieht. Der Satz ist an
+  einer Kostenklausel gebildet; die Zweiseitigkeit von Preisgleitklauseln verlangt allgemein **OGH RS0121395**
+  (2Ob142/06f u. a.) und der Wortlaut von § 6 Abs 1 Z 5 KSchG („auch eine Entgeltsenkung“). Ein Rechtssatz
+  zu einer Wertsicherung nur nach oben im Mietvertrag wurde nicht gefunden (Lesart des Wortlauts).
+* **OGH RS0134743** (9Ob4/23p, `ECLI:AT:OGH0002:2024:RS0134743`): Im Teilanwendungsbereich ist die
+  Überwälzung der Therme (WRN 2015, Art 4 § 1) nichtig; die Prüfung meldet sie daher in Voll- und
+  Teilanwendungsbereich.
 * **OGH RS0135478** (10Ob15/25s; 6Ob67/25h, `ECLI:AT:OGH0002:2025:RS0135478`): Auf
   Dauerschuldverhältnisse wie Mietverträge ist § 6 Abs 2 Z 4 KSchG (Zweimonatsregel) nicht anwendbar —
   inzwischen seit 1. Jänner 2026 auch ausdrücklich im Gesetzestext verankert.
@@ -242,7 +249,11 @@ inductive Mangel
   deriving DecidableEq, Repr
 
 /-- Mindestbefristungsdauer in Monaten nach § 29 Abs 1 Z 3 lit b MRG (Fassung seit 1. Jänner 2026):
-    60 Monate (5 Jahre) bei Unternehmer-Vermieter, 36 Monate (3 Jahre) bei privatem Vermieter. -/
+    60 Monate (5 Jahre) bei Unternehmer-Vermieter, 36 Monate (3 Jahre) bei privatem Vermieter.
+    **Ohne Stichtag:** Die Funktion gilt nur für Verträge, die nach dem 31. Dezember 2025 geschlossen oder
+    erneuert werden (§ 49k Abs 4 MRG); für vorher vereinbarte Befristungen gilt weiter die Mindestdauer
+    von drei Jahren. Die Prüfung 10 (`Pruefungen.Mietvertragscheck.mindestMonate`) wählt nach dem
+    Abschlusstag; diese Prüfung 2 kennt den Abschlusstag nicht und prüft immer nach der neuen Fassung. -/
 def mindestbefristungMonate (vermieterUnternehmer : Bool) : Nat :=
   if vermieterUnternehmer then 60 else 36
 
@@ -278,8 +289,10 @@ def klauselMaengel (v : Wohnungsmietvertrag) : List Mangel :=
   (match v.kaution with
    | some k => wenn (mrg && 0 < k.monatsmieten && !k.fruchtbringendMitZinsen) .kautionNichtFruchtbringend
    | none => []) ++
-  -- Vollanwendungsbereich-spezifische Verbote (§ 3 Abs 2 Z 2a, § 21 MRG, OGH RS0134671, RS0112440)
-  wenn (voll && v.thermeErhaltungAufMieter) .thermeUeberwaelzungUnzulaessig ++
+  -- Therme: im Vollanwendungsbereich § 3 Abs 2 Z 2a MRG (OGH RS0134671), im Teilanwendungsbereich
+  -- Art 4 § 1 WRN 2015 (OGH 9Ob4/23p, RS0134743): Überwälzung nichtig
+  wenn (mrg && v.thermeErhaltungAufMieter) .thermeUeberwaelzungUnzulaessig ++
+  -- Vollanwendungsbereich-spezifische Verbote (§ 21 MRG, OGH RS0112440)
   wenn (voll && v.fremdeBetriebskostenUeberwaelzt) .betriebskostenAusserhalbKatalog ++
   wenn (voll && v.vertragserrichtungskostenAufMieter) .vertragserrichtungskostenUnzulaessig ++
   -- Allgemein zwingendes ABGB (§ 1096 Abs 1 Satz 3, § 879 Abs 3 + OGH RS0020760)
@@ -368,13 +381,23 @@ theorem einseitige_wertsicherung_im_verbrauchergeschaeft_unwirksam (v : Wohnungs
   exact ⟨hm, not_zulaessig_of_mem hm⟩
 
 /-- OGH RS0134671 (`ECLI:AT:OGH0002:2024:RS0134671`) mit § 3 Abs 2 Z 2a MRG: Im
-    Vollanwendungsbereich darf die Erhaltung einer mitvermieteten Heiztherme nicht auf den Mieter
+    Vollanwendungsbereich (und, seit der WRN 2015, auch im Teilanwendungsbereich, OGH 9Ob4/23p) darf die
+    Erhaltung einer mitvermieteten Heiztherme nicht auf den Mieter
     überwälzt werden. -/
 theorem therme_ueberwaelzung_im_vollanwendungsbereich_unwirksam (v : Wohnungsmietvertrag)
     (hb : v.bereich = .voll) (ht : v.thermeErhaltungAufMieter = true) :
     Mangel.thermeUeberwaelzungUnzulaessig ∈ pruefe v ∧ zulaessig v = false := by
   have hm : Mangel.thermeUeberwaelzungUnzulaessig ∈ pruefe v := by
-    simp [pruefe, klauselMaengel, wenn, hb, ht]
+    simp [pruefe, klauselMaengel, wenn, hb, ht, Anwendungsbereich.hatMrgSchutz]
+  exact ⟨hm, not_zulaessig_of_mem hm⟩
+
+/-- OGH 9Ob4/23p (RS0134743) mit Art 4 § 1 WRN 2015: Auch im Teilanwendungsbereich ist die Überwälzung
+    der Therme auf den Mieter nichtig. -/
+theorem therme_ueberwaelzung_im_teilanwendungsbereich_unwirksam (v : Wohnungsmietvertrag)
+    (hb : v.bereich = .teil) (ht : v.thermeErhaltungAufMieter = true) :
+    Mangel.thermeUeberwaelzungUnzulaessig ∈ pruefe v ∧ zulaessig v = false := by
+  have hm : Mangel.thermeUeberwaelzungUnzulaessig ∈ pruefe v := by
+    simp [pruefe, klauselMaengel, wenn, hb, ht, Anwendungsbereich.hatMrgSchutz]
   exact ⟨hm, not_zulaessig_of_mem hm⟩
 
 /-- OGH RS0112440 (`ECLI:AT:OGH0002:1999:RS0112440`): Im MRG-Vollanwendungsbereich ist die Überwälzung

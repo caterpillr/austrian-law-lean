@@ -36,21 +36,29 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 
 ## Was die Prüfung zeigt
 
-* **Die Zuordnung ist total:** Jeder Mangel hat eine Norm mit gültiger Dokumentnummer, die Befunde sind genau
-  die Mängel (`norm_total`, `befunde_mangel`, `Mangel.alle_vollstaendig`).
+* **Die Zuordnung ist total:** `norm` ist eine Funktion auf allen Mängeln (jeder hat genau eine Norm samt
+  Dokumentnummer), die Nummer liegt im Bereich der NOR-Nummern von ABGB, KSchG, MRG und MieWeG
+  (`norm_total`: nur dieser Bereich, nicht dass die Nummer im RIS die genannte Norm bezeichnet; das ist von
+  Hand gegen das RIS geprüft), und die Befunde sind genau die Mängel (`befunde_mangel`,
+  `Mangel.alle_vollstaendig`).
 * **Abwärtsverträglichkeit:** Alles, was Prüfung 2 und Prüfung 9 für die abgeleitete Eingabe finden, findet
   auch diese Prüfung (`abwaerts_p2`, `abwaerts_p2_zu_kurz`, `abwaerts_p9`); ihre Beispiele (Muster, vier
   Jahre beim Unternehmer und beim privaten Vermieter, Therme, Ausmalen, Vertragserrichtung, einseitige
   Wertsicherung, zu hoher Zins, vergessener Abschlag) kommen hier mit denselben Mängeln heraus
   (`beispiele_pruefung2`, `beispiele_pruefung9`).
-* **Monotonie:** Wer eine Klausel durch die zulässige Ersatzklausel ersetzt, bekommt nie einen Mangel
-  dazu (`ersetze_monoton`, bewiesen strukturell für jede Klauselart, nicht durch Durchrechnen).
+* **Monotonie:** Wer eine Klausel durch die in `ersetze` festgelegte Ersatzklausel ersetzt, bekommt nie einen
+  Mangel dazu (`ersetze_monoton`, bewiesen strukturell für jede Klauselart, nicht durch Durchrechnen). Für
+  den Zins ist die Ersatzklausel die Identität (es gibt keine Ersatzzahl), dort ist die Aussage leer; die
+  Aussage betrifft die Menge der Mängel, nicht deren Zahlen.
 * **Stichtag:** Eine Befristung von 36 bis 59 Monaten beim Unternehmer ist genau dann zu kurz, wenn der
   Vertrag am oder nach dem 1. Jänner 2026 geschlossen wurde (`stichtag_befristung`); die Fassung des § 29
   MRG (und damit die Dokumentnummer im Befund) folgt demselben Stichtag (`nor29`).
-* **Der Befristungsabschlag hängt an der wirksamen Befristung:** Ist die Befristung zu kurz, gilt der
-  Vertrag als unbefristet (§ 29 Abs 3 lit a MRG), und der Höchstzins ist der ohne Abschlag
-  (`beispiel_zins`, `beispiel_alte_rechtslage`).
+* **Der Befristungsabschlag hängt (Lesart des Prüfers) an der wirksamen Befristung:** Ist die Befristung zu
+  kurz, gilt der Vertrag als unbefristet (§ 29 Abs 3 lit a MRG), und der Höchstzins ist der ohne Abschlag
+  (`beispiel_zins`, `beispiel_alte_rechtslage`). Eine Entscheidung dazu wurde nicht gefunden; der Bericht
+  nennt auch die Zahlen der anderen Lesart. **Anders die Fristen:** Die Verlängerung der Frist des § 16 Abs 8
+  MRG gilt auch bei nicht durchsetzbarer Befristung (RS0134476), der Prüfer behandelt sie dort wie bei
+  wirksamer (`zinsFristen`).
 
 ## Verwendete Normen (RIS, selbst gelesen, geltende Fassung am 6. Dezember 2026, CC BY 4.0)
 
@@ -62,16 +70,27 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   Abs 1 Z 3, Abs 2 und Abs 3 lit a steht in `MRG.Mietvertrag`.
 * **§ 16 Abs 8 MRG** (`NOR40273694`): „Mietzinsvereinbarungen sind insoweit unwirksam, als der vereinbarte
   Hauptmietzins den nach Abs. 1 bis 7 zulässigen Höchstbetrag überschreitet. Die Unwirksamkeit ist binnen
-  drei Jahren gerichtlich (bei der Gemeinde, § 39) geltend zu machen.“ Der Wortlaut des Abs 7 und der
-  Frist bei befristeten Verträgen steht in `MRG.Mietzins`.
+  drei Jahren gerichtlich (bei der Gemeinde, § 39) geltend zu machen. Bei befristeten Hauptmietverhältnissen
+  (§ 29 Abs. 1 Z 3) endet diese Frist frühestens sechs Monate nach Auflösung des Mietverhältnisses oder nach
+  seiner Umwandlung in ein unbefristetes Mietverhältnis; die Verjährungsfrist beträgt in diesem Fall zehn
+  Jahre.“ Der Beginn der Frist ist der Abschluss der Zinsvereinbarung (RS0112326). Der Wortlaut des Abs 7
+  steht in `MRG.Mietzins`.
 * **§ 27 Abs 3 MRG** (`NOR40021888`): „Was entgegen den Bestimmungen der §§ 15 bis 26 oder den
   Bestimmungen des Abs. 1 geleistet wird, kann samt gesetzlichen Zinsen zurückgefordert werden. Auf diesen
-  Rückforderungsanspruch kann im voraus nicht rechtswirksam verzichtet werden.“ Frist: drei Jahre für §§ 15
-  bis 26, zehn Jahre für Abs 1 (Wortlaut in `MRG.Abloese`).
+  Rückforderungsanspruch kann im voraus nicht rechtswirksam verzichtet werden.“ Satz 3: „Der Anspruch auf
+  Rückforderung der entgegen den Bestimmungen der §§ 15 bis 26 vereinnahmten Leistungen verjährt in drei
+  Jahren; der Anspruch auf Rückforderung der entgegen den Bestimmungen des Abs. 1 vereinnahmten Leistungen
+  verjährt in zehn Jahren.“ Beginn mit der Zahlung (RS0034454). Dass die Überwälzung der Erhaltung (Therme)
+  und der Vertragserrichtungskosten „entgegen Abs 1“ geleistet ist, folgt aus RS0069983 (Z 1) und RS0112440;
+  eine Entscheidung, die dafür die zehn Jahre nennt, wurde nicht gefunden (Lesart des Wortlauts). Die
+  Betriebskosten außerhalb des Katalogs fallen unter §§ 15 bis 26 (§ 21): drei Jahre (RS0034990, § 27 Abs 3
+  gilt für Betriebskosten).
 * **§ 4 Abs 3 MieWeG** (`NOR40274269`): „Ist bei einem vor dem 1. Jänner 2026 geschlossenen
   Wohnungsmietvertrag eine Wertsicherungsvereinbarung unwirksam, dann sind daraus resultierende
   Rückforderungsansprüche auf Zahlungen beschränkt, die in den letzten fünf Jahren vor Vertragsbeendigung
-  geleistet wurden.“ Der Befund zur Wertsicherung trägt diese Beschränkung nur bei Abschluss vor 2026.
+  geleistet wurden.“ Der Befund zur Wertsicherung trägt diese Beschränkung nur bei Abschluss vor 2026. Nach
+  Satz 6 gilt sie nicht, wenn die Unwirksamkeit auf einer im Sinn der Klausel-Richtlinie missbräuchlichen
+  Vereinbarung beruht (auch ErlRV 269 BlgNR 28. GP); die Frist im Bericht nennt das.
 * Weitere Normen (Wortlaut in den importierten Modulen): §§ 1, 3 Abs 2 Z 2a, 16b, 21, 30 Abs 3 MRG
   (`NOR40105099`, `NOR40167127`, `NOR40118719`, `NOR40008322`, `NOR40026135`), § 1096 Abs 1 und § 879 Abs 3
   ABGB (`NOR12018825`, `NOR12018602`), § 6 Abs 1 Z 5 und Abs 3 KSchG (`NOR40274264`), § 1 Abs 4 MieWeG
@@ -92,11 +111,25 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 * **RS0020760** (1Ob152/70), **RS0127698** (2Ob215/10x, 27. 2. 2012): keine Pflicht zur Endrenovierung
   unabhängig vom Zustand; das Ausmalen fällt in keinem Anwendungsbereich in die Erhaltungspflicht des
   Vermieters.
-* **RS0115215** (4Ob28/01y): Eine Entgeltänderungsklausel ohne Verpflichtung zur Entgeltsenkung ist
-  unzulässig (§ 6 Abs 1 Z 5 KSchG); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
+* **RS0115215** (4Ob28/01y): Eine Kostenänderungsklausel in AGB für Verbrauchergirokonten ohne Verpflichtung
+  zur Entgeltsenkung ist unzulässig (nicht zur Wertsicherung im Mietvertrag; die Zweiseitigkeit von
+  Preisgleitklauseln verlangt allgemein **RS0121395**, 2Ob142/06f); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
   ist durch das Bedürfnis, das Entgelt an die Geldentwertung anzupassen, grundsätzlich gerechtfertigt.
 * **RS0083814** (5Ob149/95), **RS0112180** (5Ob172/99a, 18. 12. 2025): Die Frist des § 16 Abs 8 MRG
   saniert teilnichtige Zinsvereinbarungen durch Fristablauf; auf sie kann nicht im voraus verzichtet werden.
+* **RS0134476** (5Ob211/22y, 29. 8. 2023), **RS0134477**, **RS0112326** (5Ob187/99g), **RS0034454**
+  (5Ob137/92), **RS0034990** (5Ob111/99f): Die Verlängerung der Frist des § 16 Abs 8 Satz 3 MRG gilt auch bei
+  nicht durchsetzbarer Befristung, die Erklärung der Vermieterin, der Vertrag sei unbefristet, löst die
+  Sechsmonatsfrist aus; die Frist beginnt mit dem Abschluss der Zinsvereinbarung; die Verjährung des § 27 Abs 3
+  MRG beginnt mit der Zahlung und gilt für Betriebskosten.
+* **RS0109759** (1Ob72/98i, 8Ob79/22h), **RS0134890** (6Ob68/24d), **RS0134093** (8Ob79/22h): Bei nicht
+  durchsetzbarer Befristung bleiben beide Teile bis zum vereinbarten Endtermin an den Verzicht auf die
+  ordentliche Kündigung gebunden; das Kündigungsrecht des § 29 Abs 2 MRG ist unverzichtbar und unbeschränkbar
+  (Verschiebung, längere Frist, Sanktionen unwirksam); die Kündigung kann erst nach einem Jahr erklärt werden,
+  die Auflösung tritt frühestens nach 16 Monaten ein.
+* **RS0119040** (5Ob60/04s): zwingendes Zinsminderungsrecht des § 1096 ABGB; **RS0122168** (10Ob67/06k):
+  unklare Klauseln sind nach § 6 Abs 3 KSchG unwirksam, keine geltungserhaltende Reduktion; **RS0070346**
+  (8Ob636/92): Vereinbarung erweiterter Kündigungsgründe des Vermieters ist rechtsunwirksam (§ 30 Abs 3).
 * **RS0133070** (6Ob234/19h, 23. 1. 2020): Anspruch auf Rechnungslegung über die fruchtbringende Anlage der
   Kaution und die Zinsen; **RS0112243** (7Ob179/99w): Befristung nur bei Schriftform.
 * **RS0069778** (4Ob567/87 u. a.), **RS0067488** (6Ob502/85 u. a.): verboten ist die Ablöse ohne
@@ -104,28 +137,50 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 
 ## Spannungen
 
-* **Befristungsabschlag bei unwirksamer Befristung:** § 16 Abs 7 MRG knüpft den Abschlag an den „befristeten
-  Hauptmietvertrags (§ 29 Abs. 1 Z 3)“. Die Prüfung liest das so, dass nur eine wirksame (schriftliche und
-  lange genug nach der Fassung des Abschlusses) Befristung den Abschlag und die zehnjährige Frist des § 16
-  Abs 8 auslöst; sonst gilt der Vertrag als unbefristet (§ 29 Abs 3 lit a). Eine Entscheidung dazu habe ich
-  nicht gelesen. Eine Wertung des Prüfers: Läse man den Abschlag schon bei der bloßen Vereinbarung einer
-  Befristung, wäre der Höchstzins im Beispiel 475,65 statt 634,20 Euro (`beispiel_alte_rechtslage` zeigt
-  diesen Wert für den Vertrag von 2025, für den die Befristung wirksam ist).
+* **Befristungsabschlag bei unwirksamer Befristung (Lesart):** § 16 Abs 7 MRG knüpft den Abschlag an den
+  „befristeten Hauptmietvertrags (§ 29 Abs. 1 Z 3)“. Die Prüfung liest das so, dass nur eine wirksame
+  (schriftliche und nach der Fassung des Abschlusses lange genug) Befristung den Abschlag auslöst; sonst
+  gilt der Vertrag als unbefristet (§ 29 Abs 3 lit a). Eine Entscheidung dazu wurde nicht gefunden (RIS
+  Volltextsuche „Befristungsabschlag“ in Justiz: 33 Entscheidungen, keine behandelt die Frage; 5Ob208/10i
+  nennt das Argument nur als Vorbringen der Partei). Ein Anhaltspunkt für die Gegenmeinung: 5Ob211/22y
+  reduziert den Verweis auf § 29 Abs 1 Z 3 im Satz 3 des Abs 8 teleologisch auf „Zeitmietvertrag“, im
+  Interesse der Mieterin; für den Abschlag, der die Mieterin belastet, gilt das nicht ohne Weiteres. Läse man
+  den Abschlag schon bei der bloßen Vereinbarung einer Befristung, wäre der Höchstzins im Beispiel 475,65
+  statt 634,20 Euro. Der Bericht zeigt beide Zahlen.
+* **Fristen bei nicht durchsetzbarer Befristung:** Anders als beim Abschlag gilt die Verlängerung der Frist
+  des § 16 Abs 8 MRG auch dann (OGH 5Ob211/22y, RS0134476; die ältere Linie, bei nicht durchsetzbarer Befristung gebe es keine Verlängerung, ist aufgegeben; RS0126514 gilt nur noch für den Beginn mit dem Abschluss).
+  Die zehnjährige Verjährung („in diesem Fall“) wird als Lesart mitgezogen.
 * **Therme:** Der Wortlaut von § 3 Abs 2 Z 2a MRG nennt die Therme als Erhaltungspflicht des Vermieters;
-  RS0134671 legt weit aus, ein Rechtssatz des Landesgerichts Eisenstadt (13R205/06d, 2006) hielt die
-  Überwälzung der Instandhaltung einer Heiztherme dagegen für möglich. Die Prüfung folgt dem OGH.
-* **Wertsicherung:** RS0132652 rechtfertigt Wertsicherungsklauseln, RS0115215 verlangt die Senkungsklausel;
-  der Prüfer meldet die einseitige Klausel (kein Widerspruch, aber zwei Maßstäbe).
+  RS0134671 legt weit aus; für den Teilanwendungsbereich RS0134743 (Art 4 § 1 WRN 2015). Ein Rechtssatz des
+  Landesgerichts Eisenstadt (13R205/06d, 2006) hielt die Überwälzung der Instandhaltung einer Heiztherme
+  dagegen für möglich; er ist älter als Z 2a (WRN 2015). Die Prüfung folgt dem OGH.
+* **Wertsicherung, zwei Befunde:** Die einseitige Klausel (nur Erhöhung) wird zweimal gemeldet: als nicht
+  verbindlich nach § 6 Abs 1 Z 5 KSchG (im Verbrauchergeschäft) und als Abweichung vom Modell des § 1 Abs 2
+  MieWeG, die nach Abs 4 auf das Modell begrenzt wird (Parallelrechnung wie § 16 Abs 9 MRG, ErlRV 269
+  BlgNR 28. GP). Beide Befunde schließen einander in den Rechtsfolgen nicht aus, ihr Verhältnis (Begrenzung
+  oder gänzliche Unverbindlichkeit im Verbrauchergeschäft) ist nicht entschieden; ebenso, ob eine solche
+  Klausel „missbräuchlich“ ist und damit § 4 Abs 3 MieWeG (Beschränkung der Rückforderung) nicht gilt.
+  RS0132652 rechtfertigt Wertsicherungsklauseln grundsätzlich; RS0115215 ist an einer Kostenklausel einer Bank
+  gebildet, die Zweiseitigkeit verlangt RS0121395.
+* **§ 29 Abs 2 MRG bei nicht durchsetzbarer Befristung:** Ob das Kündigungsrecht der Mieterin auch dann
+  gilt (und ein längerer Verzicht daher unwirksam ist), wenn die Befristung selbst nicht wirkt, ist nicht
+  entschieden; die Parteien bleiben an die vereinbarte Dauer gebunden (RS0109759). Der Prüfer meldet beide
+  Mängel.
 
 ## Nicht modelliert
 
-* Erneuerung und Verlängerung der Befristung (§ 49k Abs 4 MRG erfasst sie), nur der Abschlusstag zählt.
+* Verlängerung und Erneuerung der Befristung (§ 49k Abs 4 MRG: § 29 nF gilt auch für nach dem 31. Dezember
+  2025 vertraglich oder gesetzlich erneuerte Verträge; auch eine vor 2026 vereinbarte Dreijahresbefristung
+  braucht dann bei Unternehmern fünf Jahre Verlängerung, ErlRV 269 BlgNR 28. GP). Es zählt nur der
+  Abschlusstag; bei Verträgen vor 2026 weist der Bericht darauf hin (`Hinweis.erneuerungNichtGeprueft`).
 * Verträge des Teilanwendungsbereichs und der Vollausnahme außerhalb der Mängel der Prüfungen 2 und 9;
   Betriebskostenabrechnung, Umsatzsteuer, Heizkosten, Untermiete.
 * Die Wertungen (Transparenz nach § 6 Abs 3 KSchG, Gröblichkeit nach § 879 Abs 3 ABGB) sind Parameter des
   Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Die Rechtssätze sind eine Auswahl, keine
   vollständige Rechtsprechungsübersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
 * Die Zahl der Monatsmieten der Kaution wird aus Betrag und Zins gerundet (ganzzahlig).
+* Der Beginn der Fristen ist für das Fristende der Abschlusstag (Zinsvereinbarung) beziehungsweise eine Zahlung
+  am Abschlusstag; spätere Zahlungen verschieben das Ende der Verjährung, Hemmung ist nicht berücksichtigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -292,6 +347,19 @@ def befristungWirksam (v : Vertrag) : Bool :=
   match v.dauer with
   | some (.befristet monate schriftlich _ _) =>
       schriftlich && decide (mindestMonate v.abschluss v.vermieterUnternehmer ≤ monate)
+  | _ => false
+
+/-- Ist überhaupt eine Befristung vereinbart (gleich, ob sie wirkt)? Für die Fristen des § 16 Abs 8 MRG
+    zählt auch die nicht durchsetzbare Befristung (OGH RS0134476, 5Ob211/22y). -/
+def befristungVereinbart (v : Vertrag) : Bool :=
+  match v.dauer with
+  | some (.befristet ..) => true
+  | _ => false
+
+/-- Liegt der Mietgegenstand im Vollanwendungsbereich (§ 1 Abs 1 MRG)? Nur dort gelten §§ 21 und 27 MRG. -/
+def istVoll (v : Vertrag) : Bool :=
+  match bereich v with
+  | .voll => true
   | _ => false
 
 /-! ## Die Übersetzung in die Eingaben der Prüfungen 2 und 9 -/
@@ -513,6 +581,8 @@ inductive Rechtsfolge
   | giltAlsUnbefristet
   /-- Die Klausel ist unwirksam oder nichtig, der Vertrag bleibt. -/
   | klauselUnwirksam
+  /-- § 6 Abs 1 KSchG: Die Klausel ist für die Verbraucherin „nicht verbindlich“. -/
+  | nichtVerbindlich
   /-- § 16 Abs 8 MRG: Die Vereinbarung ist nur insoweit unwirksam, als sie den Höchstbetrag übersteigt. -/
   | teilunwirksamUeberschuss
   /-- § 27 Abs 3 MRG: Das Geleistete ist samt gesetzlichen Zinsen rückforderbar. -/
@@ -527,10 +597,11 @@ inductive Rechtsfolge
 
 /-- Was die Rechtsfolge bedeutet, in einem Satz. -/
 def Rechtsfolge.text : Rechtsfolge → String
-  | .giltAlsUnbefristet => "Die Befristung wirkt nicht; der Vertrag gilt als auf unbestimmte Zeit abgeschlossen."
+  | .giltAlsUnbefristet => "Die Befristung wirkt nicht: Das Mietverhältnis endet nicht durch Zeitablauf und gilt als auf unbestimmte Zeit abgeschlossen; bis zum vereinbarten Endtermin bleiben beide Teile an den Verzicht auf die ordentliche Kündigung gebunden (OGH RS0109759)."
   | .klauselUnwirksam => "Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt."
+  | .nichtVerbindlich => "Die Klausel ist für die Verbraucherin nicht verbindlich (§ 6 Abs 1 KSchG); der übrige Vertrag bleibt."
   | .teilunwirksamUeberschuss => "Die Zinsvereinbarung ist nur insoweit unwirksam, als sie den zulässigen Höchstbetrag übersteigt."
-  | .rueckforderbar => "Das Geleistete ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden."
+  | .rueckforderbar => "Was auf Grund der Klausel geleistet wurde, ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden."
   | .aufGesetzlichesModellBegrenzt => "Die Erhöhung wird auf das Modell des Mieten-Wertsicherungsgesetzes begrenzt."
   | .veranlagungGeschuldet => "Die Kaution ist fruchtbringend zu veranlagen und samt Zinsen zurückzustellen."
   | .angabeFehlt => "Der Vertrag oder die Eingabe ist unvollständig; die Prüfung ist insoweit nicht möglich."
@@ -586,17 +657,22 @@ def rechtsfolgeNorm (abschluss : Datum) : Mangel → Option Norm
 /-- Die OGH-Rechtssätze zum Mangel (gelesen im RIS, siehe Dateikopf). Wo es keinen gibt, steht die Liste
     leer; das heißt nicht, dass es keine Rechtsprechung gibt, nur dass keiner gelesen wurde. -/
 def rechtssaetze : Mangel → List Rechtssatz
-  | .befristungNichtSchriftlich => [⟨112243, "7Ob179/99w"⟩]
+  | .befristungNichtSchriftlich => [⟨112243, "7Ob179/99w"⟩, ⟨109759, "1Ob72/98i"⟩]
+  | .befristungZuKurz => [⟨109759, "1Ob72/98i"⟩]
+  | .mieterKuendigungsrechtEingeschraenkt => [⟨134890, "6Ob68/24d"⟩, ⟨134093, "8Ob79/22h"⟩]
+  | .vermieterKuendigungUnzulaessig => [⟨70346, "8Ob636/92"⟩]
+  | .zinsminderungsverzicht => [⟨119040, "5Ob60/04s"⟩]
+  | .klauselIntransparent => [⟨122168, "10Ob67/06k"⟩]
   | .kautionNichtFruchtbringend => [⟨133070, "6Ob234/19h"⟩]
   | .thermeUeberwaelzung => [⟨69983, "5Ob72/87"⟩, ⟨134671, "5Ob51/23w"⟩, ⟨126571, "2Ob73/10i"⟩]
-  | .betriebskostenAusserhalbKatalog => [⟨69690, "5Ob1/84"⟩, ⟨117358, "5Ob49/02w"⟩]
+  | .betriebskostenAusserhalbKatalog => [⟨69690, "5Ob1/84"⟩, ⟨117358, "5Ob49/02w"⟩, ⟨34990, "5Ob111/99f"⟩]
   | .vertragserrichtungskosten => [⟨112440, "5Ob224/99y"⟩]
   | .ausmalpflichtNichtig => [⟨20760, "1Ob152/70"⟩, ⟨127698, "2Ob215/10x"⟩]
-  | .einseitigeWertsicherung => [⟨115215, "4Ob28/01y"⟩, ⟨132652, "6Ob226/18f"⟩]
-  | .lagezuschlagUnzulaessig => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
-  | .lagezuschlagUeberGrenze => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
-  | .hauptmietzinsUeberHoechstzins => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
-  | .befristungsabschlagNichtBeachtet => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .einseitigeWertsicherung => [⟨121395, "2Ob142/06f"⟩, ⟨115215, "4Ob28/01y"⟩, ⟨132652, "6Ob226/18f"⟩]
+  | .lagezuschlagUnzulaessig => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .lagezuschlagUeberGrenze => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .hauptmietzinsUeberHoechstzins => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .befristungsabschlagNichtBeachtet => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
   | .abloeseVerboten => [⟨69778, "4Ob567/87"⟩, ⟨67488, "6Ob502/85"⟩]
   | _ => []
 
@@ -615,7 +691,7 @@ def rechtsfolge : Mangel → Rechtsfolge
   | .vertragserrichtungskosten => .rueckforderbar
   | .zinsminderungsverzicht => .klauselUnwirksam
   | .ausmalpflichtNichtig => .klauselUnwirksam
-  | .einseitigeWertsicherung => .klauselUnwirksam
+  | .einseitigeWertsicherung => .nichtVerbindlich
   | .klauselIntransparent => .klauselUnwirksam
   | .fehltRichtwert => .angabeFehlt
   | .pruefungNichtMoeglich => .angabeFehlt
@@ -688,24 +764,37 @@ def zehnJahre (v : Vertrag) (stelle : String) : Frist :=
     beginn := "ab der jeweiligen Zahlung"
     ende := some (fristEnde (MRG.Abloese.verjaehrungJahre true) v.abschluss) }
 
-/-- Fristen bei Überschreitung des Höchstzinses (§ 16 Abs 8 MRG). -/
+/-- Fristen bei Überschreitung des Höchstzinses (§ 16 Abs 8 MRG). Die Präklusivfrist beginnt mit dem Abschluss
+    der Zinsvereinbarung (OGH RS0112326), nicht mit der ersten Zahlung. Bei vereinbarter Befristung endet sie
+    frühestens sechs Monate nach Auflösung oder Umwandlung (§ 16 Abs 8 Satz 3 MRG); das gilt auch, wenn die
+    Befristung nicht durchsetzbar ist (RS0134476), und dann genügt die Erklärung der Vermieterin, das
+    Mietverhältnis sei unbefristet (RS0134477). Dass dann auch die zehnjährige Verjährung gilt („in diesem
+    Fall“), ist eine Lesart des Prüfers: die Entscheidung 5Ob211/22y behandelt die Präklusivfrist. -/
 def zinsFristen (v : Vertrag) : List Frist :=
+  let befr := befristungVereinbart v
   [{ art := .geltendmachung, stelle := "§ 16 Abs 8 Satz 2 und 3 MRG", jahre := 3
-     beginn := if befristungWirksam v
-       then "ab der Zinsvereinbarung, bei wirksamer Befristung frühestens sechs Monate nach Auflösung oder Umwandlung in einen unbefristeten Vertrag"
-       else "ab der Zinsvereinbarung"
-     ende := if befristungWirksam v then none else some (fristEnde 3 v.abschluss) },
-   { art := .verjaehrung, stelle := "§ 16 Abs 8 Satz 3 MRG, § 27 Abs 3 MRG"
-     jahre := MRG.Mietzins.verjaehrungJahre (befristungWirksam v)
-     beginn := "ab der jeweiligen Zahlung des Mehrbetrags"
-     ende := some (fristEnde (MRG.Mietzins.verjaehrungJahre (befristungWirksam v)) v.abschluss) }]
+     beginn :=
+       if befristungWirksam v then
+         "ab Abschluss der Zinsvereinbarung (RS0112326); bei wirksamer Befristung endet die Frist frühestens sechs Monate nach Auflösung oder Umwandlung in einen unbefristeten Vertrag"
+       else if befr then
+         "ab Abschluss der Zinsvereinbarung (RS0112326); die Befristung wirkt nicht, die Frist endet dennoch frühestens sechs Monate nach Auflösung oder nach der Erklärung der Vermieterin, der Vertrag sei unbefristet (RS0134476, RS0134477), jedenfalls frühestens drei Jahre nach der Zinsvereinbarung"
+       else "ab Abschluss der Zinsvereinbarung (RS0112326)"
+     ende := if befr then none else some (fristEnde 3 v.abschluss) },
+   { art := .verjaehrung
+     stelle :=
+       if befr && !befristungWirksam v
+       then "§ 16 Abs 8 Satz 3 MRG, § 27 Abs 3 MRG (zehn Jahre bei nicht durchsetzbarer Befristung: Lesart, Entscheidung nur zur Präklusivfrist)"
+       else "§ 16 Abs 8 Satz 3 MRG, § 27 Abs 3 MRG"
+     jahre := MRG.Mietzins.verjaehrungJahre befr
+     beginn := "ab der jeweiligen Zahlung des Mehrbetrags (RS0034454)"
+     ende := some (fristEnde (MRG.Mietzins.verjaehrungJahre befr) v.abschluss) }]
 
 /-- § 4 Abs 3 MieWeG: Rückforderung unwirksamer Wertsicherung bei Verträgen vor dem 1. 1. 2026. -/
 def wertsicherungFristen (v : Vertrag) : List Frist :=
   if ab2026 v.abschluss then []
   else
     [{ art := .rueckwirkung, stelle := "§ 4 Abs 3 MieWeG", jahre := 5
-       beginn := "nur Zahlungen der letzten fünf Jahre vor Vertragsende oder vor Kenntnis der Unwirksamkeit" },
+       beginn := "nur Zahlungen der letzten fünf Jahre vor Vertragsende oder vor Kenntnis der Unwirksamkeit; gilt nicht, wenn die Klausel im Sinn der Klausel-Richtlinie 93/13/EWG missbräuchlich ist (§ 4 Abs 3 letzter Satz MieWeG; bei einer einseitigen Klausel im Verbrauchergeschäft liegt das nahe, entschieden ist es nicht)" },
      { art := .verjaehrung, stelle := "§ 4 Abs 3 Satz 3 MieWeG", jahre := 3
        beginn := "ab Kenntnis der Unwirksamkeit und des Rückforderungsanspruchs, längstens dreißig Jahre ab Zahlung" }]
 
@@ -716,15 +805,30 @@ def fristen (v : Vertrag) : Mangel → List Frist
   | .lagezuschlagUeberGrenze => zinsFristen v
   | .hauptmietzinsUeberHoechstzins => zinsFristen v
   | .befristungsabschlagNichtBeachtet => zinsFristen v
-  | .thermeUeberwaelzung => [zehnJahre v "§ 27 Abs 1 Z 1 MRG (RS0069983)"]
-  | .vertragserrichtungskosten => [zehnJahre v "§ 27 Abs 1 Z 1 MRG (RS0112440)"]
-  | .abloeseVerboten => [zehnJahre v "§ 27 Abs 3 Satz 3 MRG"]
+  | .thermeUeberwaelzung =>
+      if istVoll v
+      then [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0069983; zehn Jahre ist die Lesart des Wortlauts, keine Entscheidung dazu gelesen)"]
+      else []
+  | .vertragserrichtungskosten =>
+      [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (RS0112440 zur Rückforderbarkeit; zehn Jahre ist die Lesart des Wortlauts, keine Entscheidung dazu gelesen)"]
+  | .abloeseVerboten => [zehnJahre v "§ 27 Abs 3 Satz 3 MRG (Leistungen nach Abs 1)"]
   | .betriebskostenAusserhalbKatalog =>
-      [{ art := .verjaehrung, stelle := "§ 27 Abs 3 Satz 3 MRG (§§ 15 bis 26)"
+      [{ art := .verjaehrung, stelle := "§ 27 Abs 3 Satz 3 MRG (§§ 15 bis 26; für Betriebskosten RS0034990)"
          jahre := MRG.Abloese.verjaehrungJahre false, beginn := "ab der jeweiligen Zahlung"
          ende := some (fristEnde (MRG.Abloese.verjaehrungJahre false) v.abschluss) }]
   | .einseitigeWertsicherung => wertsicherungFristen v
   | .wertsicherungWeichtAb => wertsicherungFristen v
+  | _ => []
+
+/-- Rechtssätze, die nur in bestimmten Lagen einschlägig sind: Therme im Teilanwendungsbereich
+    (RS0134743), nicht durchsetzbare Befristung beim Zins (RS0134476, RS0134477). -/
+def zusatzRechtssaetze (v : Vertrag) (m : Mangel) : List Rechtssatz :=
+  match m with
+  | .thermeUeberwaelzung => if istVoll v then [] else [⟨134743, "9Ob4/23p"⟩]
+  | .lagezuschlagUnzulaessig | .lagezuschlagUeberGrenze | .hauptmietzinsUeberHoechstzins
+  | .befristungsabschlagNichtBeachtet =>
+      if befristungVereinbart v && !befristungWirksam v then [⟨134476, "5Ob211/22y"⟩, ⟨134477, "5Ob211/22y"⟩]
+      else []
   | _ => []
 
 /-- Ein Befund der Gesamtprüfung. -/
@@ -749,9 +853,10 @@ def mkBefund (v : Vertrag) (m : Mangel) : Befund :=
     klausel := klauselart m
     nummer := v.nummerVon (klauselart m)
     norm := norm v.abschluss m
-    rechtsfolgeNorm := rechtsfolgeNorm v.abschluss m
-    rechtssaetze := rechtssaetze m
-    rechtsfolge := rechtsfolge m
+    rechtsfolgeNorm :=
+      if m = .thermeUeberwaelzung && !istVoll v then none else rechtsfolgeNorm v.abschluss m
+    rechtssaetze := rechtssaetze m ++ zusatzRechtssaetze v m
+    rechtsfolge := if m = .thermeUeberwaelzung && !istVoll v then .klauselUnwirksam else rechtsfolge m
     fristen := fristen v m }
 
 /-- Die Befunde der Gesamtprüfung. -/
@@ -1018,8 +1123,11 @@ theorem ersetze_eigene (k : Klauselart) (v : Vertrag) :
     exact absurd hx (by simp [ersetze, abloeseMangel])
   | _ => exact fun _ h => h
 
-/-- **Monotonie:** Ersetzt man eine Klausel durch ihre zulässige Fassung (oder streicht man sie), so
-    entsteht kein neuer Mangel. -/
+/-- **Monotonie:** Ersetzt man eine Klausel durch die Ersatzklausel von `ersetze` (die zulässige Fassung, bei
+    der Dauer die unbefristete, bei Ablöse die Streichung), so kommt in der Gesamtprüfung kein Mangel dazu, der
+    vorher nicht schon da war. Für `.mietzins` ist `ersetze` die Identität (es gibt keine zulässige
+    Ersatzzahl); dort ist die Aussage leer. Sie sagt nichts über die Zahlen in den Befunden (Höchstzins,
+    Mehrbetrag), nur über die Menge der Mängel. -/
 theorem ersetze_monoton (k : Klauselart) (v : Vertrag) :
     ∀ m ∈ maengel (ersetze k v), m ∈ maengel v := by
   intro m hm
@@ -1034,6 +1142,11 @@ theorem mem_wenn' {b : Bool} {m m' : MRG.Mietvertrag.Mangel} :
     m ∈ MRG.Mietvertrag.wenn b m' ↔ b = true ∧ m = m' := by
   unfold MRG.Mietvertrag.wenn; split <;> simp_all
 
+/-- **Totalität der Zuordnung, schwache Fassung:** Die Dokumentnummer jeder Norm (für jeden Mangel und jeden
+    Abschlusstag) liegt im Bereich der NOR-Nummern der hier zitierten Gesetze (12 000 000 bis 40 999 999).
+    Das beweist nicht, dass die Nummer im RIS die genannte Norm bezeichnet; das ist von Hand und mit
+    `tools/ris.py` gegen das RIS geprüft. Dass jeder Mangel überhaupt eine Norm hat, folgt schon daraus, dass
+    `norm` eine Funktion auf allen Mängeln ist. -/
 theorem norm_total (d : Datum) (m : Mangel) : 12000000 ≤ (norm d m).nor ∧ (norm d m).nor < 41000000 := by
   cases m <;> simp only [norm, nor29] <;> (try split) <;> omega
 
@@ -1041,8 +1154,9 @@ theorem befunde_mangel (v : Vertrag) : (befunde v).map (·.mangel) = maengel v :
   simp [befunde, List.map_map, Function.comp_def, mkBefund]
 
 /-- **Abwärtsverträglichkeit mit Prüfung 2:** Jeder Mangel, den Prüfung 2 für die abgeleitete Eingabe
-    findet, kommt auch in der Gesamtprüfung vor (die Mindestdauer der Befristung ausgenommen, siehe
-    `abwaerts_p2_zu_kurz`). -/
+    (`zuP2 v = some w`) findet, kommt auch in der Gesamtprüfung vor (als der zugeordnete Mangel, `ausP2`; die
+    Mindestdauer der Befristung ausgenommen, siehe `abwaerts_p2_zu_kurz`, denn Prüfung 2 kennt den
+    Abschlusstag nicht und rechnet immer nach der Fassung ab 2026). -/
 theorem abwaerts_p2 (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag) (h : zuP2 v = some w)
     (a : MRG.Mietvertrag.Mangel) (ha : a ∈ MRG.Mietvertrag.pruefe w) (hk : a ≠ .befristungZuKurz) :
     ausP2 a ∈ maengel v := by
@@ -1088,8 +1202,9 @@ theorem abwaerts_p2_zu_kurz (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertr
             exact Or.inl (by simpa [MRG.Mietvertrag.mindestbefristungMonate] using of_decide_eq_true ha.2)
   · simp [hw] at h
 
-/-- **Abwärtsverträglichkeit mit Prüfung 9:** Jeder Mangel der Mietzinsprüfung für die abgeleitete Klausel
-    kommt in der Gesamtprüfung vor. -/
+/-- **Abwärtsverträglichkeit mit Prüfung 9:** Ist der Mietgegenstand eine Wohnung (`hw`; nur dann leitet
+    diese Prüfung eine Klausel ab), so kommt jeder Mangel der Mietzinsprüfung für die abgeleitete Klausel in
+    der Gesamtprüfung vor (als der zugeordnete Mangel, `ausP9`). -/
 theorem abwaerts_p9 (v : Vertrag) (hw : v.objekt.wohnung = true)
     (a : Pruefungen.Mietzins.Mangel) (ha : a ∈ Pruefungen.Mietzins.pruefe (zuP9 v)) :
     ausP9 a ∈ maengel v := by
@@ -1155,6 +1270,8 @@ inductive Hinweis
   | mietzinsgrenzeUnbekannt
   | angemessenerBetragNichtGeprueft
   | abschlagWegfallNichtAusgewiesen
+  /-- Befristeter Vertrag aus der Zeit vor 2026: Für spätere Verlängerungen und Erneuerungen gilt die neue Fassung. -/
+  | erneuerungNichtGeprueft
   deriving DecidableEq, Repr
 
 /-- Abbildung der Hinweise der Prüfung 9. -/
@@ -1169,7 +1286,8 @@ def hinweise (v : Vertrag) : List Hinweis :=
   if v.objekt.wohnung then
     (match MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
       | none => [Hinweis.anwendungsbereichOffen]
-      | some _ => []) ++ (Pruefungen.Mietzins.hinweise (zuP9 v)).map ausH
+      | some _ => []) ++ (Pruefungen.Mietzins.hinweise (zuP9 v)).map ausH ++
+    (if !ab2026 v.abschluss && befristungVereinbart v then [Hinweis.erneuerungNichtGeprueft] else [])
   else [.keineWohnung]
 
 /-! ## Der Prüfbericht als Text -/
@@ -1253,7 +1371,9 @@ def detail (v : Vertrag) : Mangel → String
   | .mieterKuendigungsrechtEingeschraenkt =>
       match v.dauer with
       | some (.befristet _ _ verz fr) =>
-          s!"Vereinbart sind ein Kündigungsverzicht von {verz} Monaten und eine Frist von {fr} Monaten; zulässig sind höchstens 12 Monate Verzicht (nach Ablauf eines Jahres kündigt die Mieterin) und eine Frist von 3 Monaten."
+          s!"Vereinbart sind ein Kündigungsverzicht von {verz} Monaten und eine Frist von {fr} Monaten; zulässig sind höchstens 12 Monate Verzicht (die Mieterin kann nach Ablauf eines Jahres kündigen, § 29 Abs 2 MRG; die Auflösung tritt dann frühestens nach 16 Monaten ein, 8Ob79/22h) und eine Frist von höchstens 3 Monaten. Das Recht ist unverzichtbar und unbeschränkbar; eine Verschiebung des Termins, eine längere Frist oder Sanktionen sind unwirksam (RS0134890)." ++
+          (if befristungWirksam v then ""
+           else " Ob § 29 Abs 2 MRG auch bei nicht durchsetzbarer Befristung gilt, ist nicht entschieden (8Ob79/22h betraf eine Klausel, die dem Gesetz entsprach).")
       | _ => ""
   | .kautionNichtFruchtbringend =>
       match v.kaution with
@@ -1267,6 +1387,9 @@ def detail (v : Vertrag) : Mangel → String
         | .sonstige s => some s
         | _ => none
       s!"Nicht im Katalog: {String.intercalate ", " namen}."
+  | .thermeUeberwaelzung =>
+      if istVoll v then ""
+      else "Teilanwendungsbereich: Die Überwälzung ist nach Art 4 § 1 WRN 2015 (BGBl. I Nr. 100/2014) nichtig (OGH 9Ob4/23p); § 27 MRG gilt dort nicht."
   | .vertragserrichtungskosten => s!"Verlangt werden {euro v.vertragserrichtungCent}."
   | .ausmalpflichtNichtig =>
       match v.ausmalen with
@@ -1278,7 +1401,12 @@ def detail (v : Vertrag) : Mangel → String
       | some m, some h =>
           s!"Vereinbart sind {euro m} im Monat, zulässig sind höchstens {euro h}; unwirksam ist der Mehrbetrag von {euro (m - h)} im Monat." ++
           (if befristungWirksam v then ""
-           else " Der Abschlag von 25 vH für die Befristung (§ 16 Abs 7 MRG) ist nicht angesetzt, weil die Befristung nicht wirkt und der Vertrag als unbefristet gilt (§ 29 Abs 3 lit a MRG).")
+           else if befristungVereinbart v then
+             " Der Abschlag von 25 vH für die Befristung (§ 16 Abs 7 MRG) ist nicht angesetzt, weil die Befristung nicht wirkt und der Vertrag als unbefristet gilt (§ 29 Abs 3 lit a MRG). Das ist eine Lesart des Prüfers: Eine Entscheidung dazu wurde nicht gefunden, der Wortlaut des § 16 Abs 7 MRG nennt den „befristeten Hauptmietvertrags (§ 29 Abs. 1 Z 3)“." ++
+             (match v.zins.mietzinsCent, Pruefungen.Mietzins.hoechst (zuP9 v) true with
+              | some m, some h2 => s!" Mit Abschlag wäre der Höchstzins {euro h2} und der Mehrbetrag {euro (m - h2)} im Monat."
+              | _, _ => "")
+           else "")
       | _, _ => ""
   | .befristungsabschlagNichtBeachtet =>
       match v.zins.mietzinsCent, Pruefungen.Mietzins.hoechst (zuP9 v) true with
@@ -1288,9 +1416,9 @@ def detail (v : Vertrag) : Mangel → String
   | .abloeseVerboten =>
       s!"Verboten ist eine Leistung von {euro (verbotenerAbloeseBetrag v)} (der Teil ohne gleichwertige Gegenleistung); er ist samt gesetzlichen Zinsen rückforderbar."
   | .einseitigeWertsicherung =>
-      "Eine Klausel, die nur Erhöhungen vorsieht, ist im Verbrauchergeschäft jedenfalls nicht verbindlich."
+      "Eine Klausel, die nur Erhöhungen vorsieht, ist im Verbrauchergeschäft nach dem Wortlaut des § 6 Abs 1 Z 5 KSchG nicht verbindlich (ein Rechtssatz zur Wertsicherung im Mietvertrag wurde nicht gefunden; Lesart). Daneben steht der Befund zum Mieten-Wertsicherungsgesetz: Ob dieses die Klausel auf das gesetzliche Modell begrenzt oder § 6 Abs 1 Z 5 KSchG sie ganz verdrängt, ist nicht entschieden."
   | .wertsicherungWeichtAb =>
-      "Erhöhungen können nur am 1. April und nur im Umfang des § 1 Abs 2 und 3 MieWeG eintreten."
+      "Erhöhungen können nur am 1. April und nur im Umfang des § 1 Abs 2 und 3 MieWeG eintreten (§ 1 Abs 4 MieWeG; nach den Erläuterungen, 269 BlgNR 28. GP, wird eine Vergleichsrechnung angestellt wie bei § 16 Abs 9 MRG)."
   | _ => ""
 
 /-- Eine Frist als Text. -/
@@ -1300,7 +1428,10 @@ def Frist.text (f : Frist) : String :=
     | .verjaehrung => "Verjährung"
     | .rueckwirkung => "Rückwirkung"
   let ende := match f.ende with
-    | some d => s!"; Ende (ohne Hemmung) am {datumText d}"
+    | some d =>
+        if f.art = Fristart.verjaehrung
+        then s!"; Ende (ohne Hemmung) am {datumText d}, gerechnet für eine Zahlung am Abschlusstag"
+        else s!"; Ende (ohne Hemmung) am {datumText d}"
     | none => ""
   s!"{art} {f.stelle}: {f.jahre} Jahre, {f.beginn}{ende}"
 
@@ -1332,6 +1463,7 @@ def Hinweis.text : Hinweis → String
   | .mietzinsgrenzeGiltNicht => "§ 16 MRG gilt für diesen Vertrag nicht; die Zinshöhe ist nicht geprüft."
   | .mietzinsgrenzeUnbekannt => "Ob § 16 MRG gilt, sagt das Modell nicht; die Zinshöhe ist nicht geprüft."
   | .angemessenerBetragNichtGeprueft => "Der Zins ist frei bis zum angemessenen Betrag (§ 16 Abs 1 MRG); er wird nicht berechnet."
+  | .erneuerungNichtGeprueft => "Der Vertrag wurde vor dem 1. 1. 2026 geschlossen: Für eine Verlängerung oder gesetzliche Erneuerung nach dem 31. 12. 2025 gilt § 29 MRG in der neuen Fassung (§ 49k Abs 4 MRG, Erläuterungen 269 BlgNR 28. GP); das ist hier nicht geprüft."
   | .abschlagWegfallNichtAusgewiesen => "Der unbefristete Zins ist im Vertrag nicht ziffernmäßig ausgewiesen; der Abschlag entfällt bei Umwandlung nicht (§ 16 Abs 7 Satz 2 MRG)."
 
 /-- **Der Prüfbericht.** `titel` nennt den Vertrag. -/
@@ -1457,11 +1589,13 @@ theorem beispiel_maengel :
   decide
 
 /-- **Der Zins im Beispiel:** Die Befristung von 48 Monaten wirkt nicht (zu kurz, § 29 Abs 1 Z 3 lit b
-    MRG), daher gibt es keinen Abschlag; der Höchstzins ist 634,20 Euro, und die Mehrzahlung beträgt
-    45,80 Euro im Monat. -/
+    MRG), daher gibt es (nach der Lesart des Prüfers, siehe Spannungen) keinen Abschlag; der Höchstzins ist
+    634,20 Euro, und die Mehrzahlung beträgt 45,80 Euro im Monat. Nach der anderen Lesart (Abschlag schon bei
+    vereinbarter Befristung) wären es 475,65 Euro Höchstzins und 204,35 Euro Mehrzahlung. -/
 theorem beispiel_zins :
     befristungWirksam beispielVertrag = false ∧
-    Pruefungen.Mietzins.hoechst (zuP9 beispielVertrag) false = some 63420 := by
+    Pruefungen.Mietzins.hoechst (zuP9 beispielVertrag) false = some 63420 ∧
+    Pruefungen.Mietzins.hoechst (zuP9 beispielVertrag) true = some 47565 := by
   decide
 
 /-- **Gleicher Vertrag nach altem Recht:** Am 31. Dezember 2025 geschlossen, ist die Befristung von
@@ -1509,9 +1643,10 @@ theorem beispiel_ersetzen :
       (maengel beispielVertrag).filter (· ≠ .abloeseVerboten) := by
   decide
 
-/-- **Alle Klauseln ersetzt:** Wer jede Klauselart durch ihre Ersatzklausel ersetzt (hier der Reihe nach
-    für alle Klauselarten des Formulars außer Zins und Befristung), behält als Mängel nur noch die
-    des Zinses und der Befristung. -/
+/-- **Alle Klauseln ersetzt:** Wer jede Klauselart des Formulars (alle dreizehn in `formularNummern`, auch
+    die Dauer, die dann unbefristet ist) der Reihe nach durch ihre Ersatzklausel ersetzt, behält als Mangel nur
+    noch den Zins (für den es keine Ersatzklausel gibt; als unbefristeter Vertrag ist der Höchstzins
+    634,20 Euro, die 680 Euro bleiben darüber). -/
 theorem beispiel_alle_ersetzt :
     maengel (formularNummern.foldl (fun v p => ersetze p.1 v) beispielVertrag) =
       [.hauptmietzinsUeberHoechstzins] := by

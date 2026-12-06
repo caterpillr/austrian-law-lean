@@ -37,7 +37,9 @@ theorem vier_jahre_vor_und_nach_dem_stichtag :
     **Antwort:** Nach der Lesart im Modell nein: Die Befristung wirkt nicht, der Vertrag gilt als
     unbefristet (§ 29 Abs 3 lit a MRG), also gilt der Höchstzins ohne Abschlag (634,20 Euro im Beispiel),
     und 600 Euro liegen darunter. Gegen die Befristung allein bleibt der Befund zur Dauer. Eine
-    Entscheidung dazu wurde nicht gelesen (siehe Spannungen im Dateikopf der Prüfung). -/
+    Entscheidung dazu wurde nicht gefunden (siehe Spannungen im Dateikopf der Prüfung); nach der anderen
+    Lesart wäre der Höchstzins 475,65 Euro und 600 Euro zu viel. Die Fristen zur Geltendmachung laufen dagegen
+    auch bei der nicht durchsetzbaren Befristung wie bei einer befristeten (OGH 5Ob211/22y). -/
 theorem befristungsabschlag_nur_bei_wirksamer_befristung :
     let vertrag : Vertrag :=
       { abschluss := ⟨2026, 3, 1⟩, vermieterUnternehmer := true, mieterVerbraucher := true
@@ -62,9 +64,11 @@ theorem formular_vierzehn_befunde :
 
 /-- **Frage:** Ich habe am 1. März 2026 unzulässig 480 Euro für die Errichtung meines Mietvertrags
     gezahlt. Bis wann kann ich das Geld zurückfordern?
-    **Antwort:** Der Anspruch verjährt in zehn Jahren (§ 27 Abs 1 Z 1 und Abs 3 MRG), gerechnet ab der
-    Zahlung; im Beispiel (Zahlung am Tag des Abschlusses) endet die Frist am 1. März 2036 (ohne Hemmung; das
-    Datum steht im Prüfbericht, `bericht`). -/
+    **Antwort:** Nach dem Wortlaut des § 27 Abs 3 Satz 3 MRG verjährt der Anspruch auf Leistungen entgegen
+    Abs 1 in zehn Jahren, gerechnet ab der Zahlung (die Kosten der Vertragserrichtung gelten nach RS0112440 als
+    rückforderbar; eine Entscheidung, die die Frist dafür nennt, wurde nicht gefunden: Lesart). Im Beispiel
+    (Zahlung am Tag des Abschlusses) endet die Frist am 1. März 2036 (ohne Hemmung; das Datum steht im
+    Prüfbericht, `bericht`). -/
 theorem vertragserrichtung_zehn_jahre :
     let vertrag := { musterVertrag with vertragserrichtungCent := 48000 }
     (maengel vertrag = [.vertragserrichtungskosten]) ∧

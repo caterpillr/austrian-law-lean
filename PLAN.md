@@ -774,6 +774,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (`reviews/2026-12-06-ap6-ap12.md`), AP 10 und AP 11 (`reviews/2026-12-06-ap10-ap11.md`), AP 20 bis 22
   (`reviews/2026-12-06-ap20-ap22.md`), AP 90 und AP 93 (`reviews/2026-12-06-ap90-ap93.md`), AP 91 und AP 92
   (`reviews/2026-12-06-ap91-ap92.md`), AP 94 und AP 96 (`reviews/2026-12-06-ap94-ap96.md`),
-  AP 95 und AP 97 (`reviews/2026-12-06-ap95-ap97.md`), AP 98 (`reviews/2026-12-06-ap98.md`). Damit sind alle Pakete bis AP 98 geprüft.
+  AP 95 und AP 97 (`reviews/2026-12-06-ap95-ap97.md`), AP 98 (`reviews/2026-12-06-ap98.md`), AP 99 (`reviews/2026-12-06-ap99.md`). Damit sind alle Pakete bis AP 99 geprüft.
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).
