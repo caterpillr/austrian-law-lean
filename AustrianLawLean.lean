@@ -633,3 +633,6 @@ import AustrianLawLean.Faelle.Wochenbett
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.MSchG.Schutzfristen
+import AustrianLawLean.Faelle.Zugbegleiterin
+import AustrianLawLean.Fragen.Koerperverletzung
+import AustrianLawLean.StGB.Koerperverletzung
