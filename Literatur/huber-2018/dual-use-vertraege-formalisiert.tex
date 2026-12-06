@@ -1,0 +1,443 @@
+% Paper zur Formalisierung von Huber, Dual-Use-Verträge, ALJ 2018, 89–113 (AP 100).
+% Ein Tag `huber-2018-vN.M` baut diese Datei und veröffentlicht das PDF (.github/workflows/paper.yml).
+% Hochgeladen auf aiXiv wird erst nach Haralds Freigabe.
+%
+% Grundlage: AustrianLawLean/KSchG/GemischterZweck.lean (Rechtsmodell), AustrianLawLean/Literatur/Huber2018/
+% Argument.lean (Formalisierung des Aufsatzes), Literatur/huber-2018/NOTIZEN.md, reviews/2026-12-06-ap100.md.
+% Zitate aus dem Aufsatz nur, wenn sie im Lean-Modul stehen und das Review sie am PDF geprüft hat.
+\documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
+  headings=small,numbers=noenddot]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[lining,tabular]{libertinus}
+\usepackage{libertinust1math}
+\usepackage[varqu,varl,scaled=0.95]{inconsolata}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[autostyle,german=quotes]{csquotes}
+\usepackage{listings}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, parsep=0pt, topsep=4pt}
+\usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{akzent}{HTML}{7A1E1E}
+\setkomafont{disposition}{\rmfamily\bfseries\color{akzent}}
+\setkomafont{title}{\rmfamily\bfseries\color{black}}
+\setkomafont{subject}{\normalfont\large\scshape}
+\setkomafont{captionlabel}{\bfseries\color{akzent}}
+\setkomafont{pageheadfoot}{\normalfont\small\color{black!60}}
+\setkomafont{pagenumber}{\normalfont\small\color{black!60}}
+\clearpairofpagestyles
+\ihead{Schilly, Claude}
+\ohead{Dual-Use-Verträge, formalisiert}
+\cfoot*{\pagemark}
+\pagestyle{scrheadings}
+\deffootnote{1.5em}{1em}{\thefootnotemark\enskip}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,structure,inductive,where,deriving,by,fun,match,with,if,then,else,
+    let,intro,exact,rw,simp,cases,omega,decide,namespace,end,open,import,instance,abbrev,have,
+    rintro,refine},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]",
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{akzent},
+  commentstyle=\color{black!60},
+  stringstyle=\color{black!75},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  frame=lines,
+  framerule=0.4pt,
+  rulecolor=\color{black!30},
+  xleftmargin=0pt,
+  aboveskip=8pt,
+  belowskip=6pt,
+  captionpos=b,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+    {§}{{\S}}1 {„}{{\quotedblbase}}1 {“}{{\textquotedblleft}}1
+    {→}{{$\rightarrow$}}2 {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+    {¬}{{$\neg$}}1 {∨}{{$\vee$}}1 {∧}{{$\wedge$}}1
+    {≠}{{$\neq$}}1 {≤}{{$\leq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {–}{{--}}1,
+}
+\renewcommand{\lstlistingname}{Auszug}
+
+\newcommand{\code}[1]{{\def\_{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\datei}[1]{\texttt{\small #1}}
+
+\subject{Formalisierung eines Aufsatzes}
+\title{Dual-Use-Verträge, formalisiert}
+\subtitle{Was eine Formalisierung in Lean~4 über das Argument für die Überwiegensregel zeigt\\
+  (zu Huber, ALJ 2018, 89)}
+\author{Harald Schilly\thanks{Unabhängiger Forscher.
+    \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
+  \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
+    dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
+\date{Version 1.0, 6.~Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Wann ist ein Vertrag, der teils privaten und teils beruflichen Zwecken dient, ein Verbrauchergeschäft
+  nach §~1 KSchG? Der OGH verlangt in der Linie des Fertigparkett-Falls, dass der berufliche Zweck nur eine
+  ganz untergeordnete Rolle spielt (nach einer anderen Linie macht jeder berufliche Anteil das Geschäft zum
+  Unternehmensgeschäft);
+  Katharina Huber hat im Austrian Law Journal 2018 dafür argumentiert, es genüge, dass er nicht überwiegt.
+  Wir formalisieren beides im Beweisassistenten Lean~4: das geltende Recht mit seinen Lesarten als Modell
+  und Hubers Argument als Gefüge aus Annahmen, Schlussregeln und Folgerungen. Die Formalisierung prüft
+  nicht, ob die Auslegung richtig ist, sondern was woraus folgt. Sie zeigt: Aus den drei Stützen des
+  Aufsatzes folgt, dass gute Gründe für die Überwiegensregel sprechen; zur Regel für §~1 KSchG wird das nur
+  unter der Bedingung, dass die Richtlinie sie verlangt, und für diesen Schritt fehlt eine Brücke. Hubers
+  These ist mit dem Gruber-Maßstab des OGH nicht bloß anders gewichtet, sondern unvereinbar, sobald
+  \enquote{ganz untergeordnet} weniger als die Hälfte heißt. Schließlich zeigt die Arbeit an der Formalisierung selbst,
+  dass manche scheinbare Lücke im Aufsatz eine Lücke der eigenen Übersetzung war; erst ein unabhängiges
+  Review hat das aufgedeckt.
+\end{abstract}
+
+\section{Einleitung}
+
+Juristische Aufsätze argumentieren: Sie stellen Auslegungsergebnisse fest, verknüpfen sie und ziehen
+Schlüsse. Ob die Auslegungsergebnisse stimmen, ist eine Wertungsfrage. Ob die Schlüsse aus ihnen folgen,
+ist dagegen eine Frage der Logik, und die kann ein Beweisassistent prüfen. Wir haben das an einem Aufsatz
+versucht, der eine klare These vertritt und eine bestehende Rechtsprechungslinie angreift: Katharina Huber,
+\emph{Dual-Use-Verträge: Überlegungen zum Verbraucherbegriff und zur rechtsaktübergreifenden Auslegung},
+Austrian Law Journal (ALJ) 2018, 89--113.\footnote{DOI 10.25364/01.5:2018.2.2; Volltext
+  \url{https://unipub.uni-graz.at/alj/download/pdf/3310537}. Der Kopf des PDF nennt die Lizenz CC~BY~3.0, die
+  Titelaufnahme bei uniPUB Graz CC~BY~4.0; beide erlauben die Nachnutzung mit Namensnennung. Seitenangaben
+  im Folgenden nach der Zählung der Zeitschrift.}
+
+Die Formalisierung ist Teil einer Bibliothek, die Teile des österreichischen Rechts in Lean~4
+modelliert.\footnote{\url{https://github.com/haraldschilly/austrian-law-lean}; zur Bibliothek
+  \emph{Schilly/Claude}, Österreichisches Recht in Lean~4, Technischer Bericht, Version~1.0 (2026).} Dort gilt
+für Literatur eine feste Regel: Ein Aufsatz ist Gegenstand der Untersuchung, nie Beleg. Das Rechtsmodell
+stützt sich auf Gesetz und Rechtsprechung; einzige Ausnahme ist die Aufspaltung des Vertrags bei teilbarer
+Leistung, eine Lehrmeinung, die das Modul nur aus Hubers Wiedergabe kennt und als bloße Lesart kennzeichnet. Das Modul, das den Aufsatz formalisiert, importiert das
+Rechtsmodell, nie umgekehrt. So bleibt sichtbar, was geltendes Recht ist und was eine Lehrmeinung.
+
+Wir gehen in vier Schritten vor. Abschnitt~\ref{sec:frage} stellt die Rechtsfrage dar, Abschnitt~\ref{sec:modell}
+das Modell des geltenden Rechts. Abschnitt~\ref{sec:argument} beschreibt Hubers Argument und seine
+Formalisierung, Abschnitt~\ref{sec:befunde} die Befunde. Abschnitt~\ref{sec:grenzen} sagt, was die
+Formalisierung leistet und was nicht, auch mit Blick auf die Fehler, die wir selbst dabei gemacht haben.
+
+\section{Die Rechtsfrage}\label{sec:frage}
+
+Nach §~1 Abs~1 KSchG gilt das Erste Hauptstück für Rechtsgeschäfte zwischen jemandem, \enquote{für den das
+Geschäft zum Betrieb seines Unternehmens gehört} (Unternehmer), und jemandem, \enquote{für den dies nicht
+zutrifft} (Verbraucher). Ob ein Geschäft, das teils privat und teils beruflich ist, \enquote{zum Betrieb
+seines Unternehmens gehört}, sagt der Wortlaut nicht. Ein typisches Beispiel, das auch Huber nennt (S.~89), ist
+der Pkw eines Freiberuflers, den er auch für Berufsfahrten nutzt; der Anlassfall der Diskussion war ein Versicherungsmakler, der Fertigparkett für drei
+Räume kaufte, von denen einer sein Arbeitszimmer war.
+
+Drei Antworten stehen im Raum.
+\begin{itemize}
+  \item \textbf{Ausschließlichkeit:} Jeder berufliche Anteil macht das Geschäft zum Unternehmensgeschäft.
+    So der OGH im autonomen Recht: Ein Geschäft, das \enquote{teils zur privaten, teils zur
+    unternehmerischen Sphäre} gehört, ist \enquote{zur Gänze als Unternehmensgeschäft zu
+    werten}.\footnote{RS0115515; zuletzt OGH 24.~9.~2019, 4~Ob~121/19a.}
+  \item \textbf{Vernachlässigbarkeit:} Verbrauchergeschäft, wenn der berufliche Zweck \enquote{nur eine ganz
+    untergeordnete Rolle spielt}. So der EuGH für den Verbrauchergerichtsstand, ausdrücklich auch dann, wenn
+    der private Zweck überwiegt,\footnote{EuGH 20.~1.~2005, C-464/01, \emph{Gruber}, Tenor.} und ihm folgend
+    der OGH im Fertigparkett-Fall, den er zusätzlich auf die Wertung des §~344 UGB stützte, nach dem Geschäfte
+    eines Unternehmers im Zweifel zum Betrieb gehören.\footnote{OGH 18.~2.~2015, 7~Ob~94/14w, Pkt~1.2;
+    RS0065326.}
+  \item \textbf{Überwiegen:} Verbrauchergeschäft, wenn der berufliche Zweck nicht überwiegt. So
+    Erwägungsgrund~17 der Verbraucherrechte-Richtlinie: Ist bei einem Vertrag mit doppeltem Zweck \enquote{der
+    gewerbliche Zweck im Gesamtzusammenhang des Vertrags nicht überwiegend, so sollte diese Person auch als
+    Verbraucher betrachtet werden}.\footnote{RL 2011/83/EU, ABl L 304 vom 22.~11.~2011, S.~64.} Der verfügende
+    Teil der Richtlinie enthält diese Regel nicht.
+\end{itemize}
+Eine vierte Antwort, ein Vorschlag aus der Lehre (Kronthaler/Schwangler, RdW 2016, 251, von uns nur nach
+Hubers Fn~154 wiedergegeben), teilt den Vertrag bei teilbarer Leistung in einen privaten und einen beruflichen
+Teil. Der OGH lehnt das ab, für den Gerichtsstand ausdrücklich.\footnote{OGH 22.~12.~2021, 6~Ob~119/21z;
+4~Ob~121/19a.}
+
+Hubers Aufsatz nimmt den Fertigparkett-Fall zum Anlass und untersucht die Frage am Verbrauchsgüterkauf. Seine
+These lautet, dass ein Geschäft, das \enquote{nicht überwiegend zum Betrieb des Unternehmens gehört}, als
+Verbrauchergeschäft nach §~1 KSchG eingeordnet werden kann (S.~109). Seither hat sich der Rahmen verschoben:
+Die Verbrauchsgüterkauf-Richtlinie, an der Huber ansetzt, ist durch die Warenkauf-Richtlinie ersetzt, und
+deren Erwägungsgrund~22 sagt, es solle den Mitgliedstaaten bei Verträgen mit doppeltem Zweck \enquote{nach
+wie vor freistehen, festzulegen, ob und unter welchen Bedingungen diese Person auch als Verbraucher
+betrachtet werden sollte}.\footnote{RL (EU) 2019/771, ABl L 136 vom 22.~5.~2019, S.~28; ebenso
+Erwägungsgrund~17 der RL (EU) 2019/770.}
+
+\section{Das Modell des geltenden Rechts}\label{sec:modell}
+
+Das Modul \datei{KSchG/GemischterZweck.lean} übersetzt die Frage in eine Zahl und einen Parameter. Die Zahl ist
+der berufliche Anteil am Zweck des Geschäfts in Promille, von 0 (rein privat) bis 1000 (rein beruflich). Wie
+dieser Anteil zu bestimmen ist (nach Fläche, Nutzung, Kosten oder in einer Gesamtbewertung), sagt das
+Modell nicht; er ist eine Eingabe. Der Parameter ist die Wertung, bis zu welchem Anteil der berufliche Zweck
+noch \enquote{ganz untergeordnet} ist. Gesetz und Rechtsprechung nennen dafür keine Zahl, der OGH sagt, das
+hänge \enquote{ausschließlich von den Umständen des Einzelfalls} ab.\footnote{RS0065326 [T5].} Die drei
+Lesarten sind dann drei Schwellen auf derselben Zahl (Auszug~\ref{lst:lesarten}).
+
+\begin{lstlisting}[caption={Die drei Lesarten als Schwellen, ohne Kommentar (\datei{KSchG/GemischterZweck.lean}).},label=lst:lesarten]
+def verbraucherGanz (l : Lesart) (w : Wertung) (z : Zweckanteil) : Bool :=
+  match l with
+  | .ausschliesslichkeit => decide (z.promille = 0)
+  | .vernachlaessigbar => decide (z.promille ≤ w.grenzePromille)
+  | .ueberwiegen => decide (z.promille ≤ 500)
+\end{lstlisting}
+
+Schon diese einfache Fassung macht einige Zusammenhänge prüfbar.
+\begin{itemize}
+  \item Die Ausschließlichkeit ist die Vernachlässigbarkeit mit Grenze~0
+    (\code{ausschliesslichkeit\_ist\_grenze\_null}).
+  \item Die Mengen der Verbraucher sind ineinander geschachtelt: Wer nach der Ausschließlichkeit Verbraucher
+    ist, ist es auch nach der Vernachlässigbarkeit, und wer es nach dieser ist, auch nach dem Überwiegen
+    (\code{inklusion\_kette}). Das gilt aber nur, wenn \enquote{ganz untergeordnet} höchstens die Hälfte
+    heißt; bei einer Grenze von 600 Promille gilt die zweite Inklusion nicht mehr: Ein Anteil von
+    550 Promille ist dann vernachlässigbar, aber überwiegend beruflich
+    (\code{beispiel\_inklusion\_ohne\_annahme}). Die Voraussetzung ist selbstverständlich, aber sie steht
+    nirgends, und der Beweis braucht sie.
+  \item Mehr beruflicher Zweck macht nie zum Verbraucher, eine großzügigere Wertung nie zum Unternehmer
+    (\code{monoton\_beruflicher\_anteil}, \code{monoton\_grenze}).
+  \item Das bisherige Modul der Bibliothek kannte nur ein Ja oder Nein (\code{geschaeftGehoertZumBetrieb}).
+    Das neue Modell enthält es als Sonderfall der Anteile 0 und 1000, sofern die Grenze unter 1000 Promille
+    liegt (\code{bool\_ist\_sonderfall}); das bisherige Modul bleibt unverändert.
+\end{itemize}
+Das Modell entscheidet nicht, welche Lesart gilt. Es hält vielmehr fest, wo das Recht selbst nicht
+einheitlich ist, und zwar im Abschnitt \enquote{Spannungen} des Moduls: Der Wortlaut des §~1 KSchG nennt keine
+Schwelle, die Rechtsprechung kennt zwei verschiedene; und im Zweifel gibt §~344 UGB ein anderes Ergebnis als
+die Gruber-Regel des EuGH für den Gerichtsstand, nach der ein Vertrag grundsätzlich Verbrauchervertrag ist,
+wenn ein nicht ganz untergeordneter beruflicher Zweck nicht bewiesen ist (\code{zweifel\_gegensaetzlich}).
+
+Bis Dezember 2026 haben wir keine Entscheidung des OGH gefunden, die das Überwiegen für §~1 KSchG übernimmt
+oder sich mit Hubers Gegenansicht auseinandersetzt; unter den gefundenen Entscheidungen verwenden das Wort \enquote{Dual Use} nur
+zwei, beide des OLG Wien.\footnote{OLG Wien 11~R~8/25i (11.~6.~2025) und 16~R~58/26f (29.~6.~2026). Die
+  Suche im RIS ist keine Vollständigkeitsgarantie.} Ob der OGH im materiellen Recht beim Gruber-Kriterium
+bleibt oder beim Satz \enquote{zur Gänze Unternehmensgeschäft}, ist offen; die beiden Linien nennen einander
+nicht.\footnote{Die Frage steht als Issue~\#111 im Repository.}
+
+\section{Hubers Argument und seine Formalisierung}\label{sec:argument}
+
+\subsection{Das Argument}
+
+Huber geht in zwei Schritten vor. Zuerst legt sie den Verbraucherbegriff der Verbrauchsgüterkauf-Richtlinie
+autonom aus (Abschnitt~IV.A). Der Wortlaut gibt nichts her: \enquote{Bei welcher Gewichtung nicht mehr von
+einem Verbrauchervertrag ausgegangen wird, ergibt sich aus dem Wortlaut nicht} (S.~93). Die Geschichte
+spricht nicht für die Ausschließlichkeit (S.~94). Der EuGH führe im Gruber-Urteil \enquote{viele
+prozessrechtliche Gründe} an, \enquote{die sich nicht auf den materiellrechtlichen Verbraucherbegriff
+übertragen lassen} (S.~95), und sein Vernachlässigbarkeitstest kann deshalb nicht \enquote{per se} übernommen werden. Für das
+Überwiegen spricht die rechtsaktübergreifende Auslegung: Erwägungsgrund~17 der Verbraucherrechte-Richtlinie
+enthält die Überwiegensregel, er ist bei der Auslegung ihres Verbraucherbegriffs zu berücksichtigen (S.~102),
+und weil beide Richtlinien kohärent sind, sind gleiche Begriffe gleich auszulegen (S.~99--106). Für das
+Überwiegen spricht auch der Zweck: Die Unterlegenheit wird für den privaten Teil des Vertrags typisiert
+(S.~107). Das Zwischenergebnis lautet: \enquote{Es sprechen gute Gründe für eine Heranziehung der
+Überwiegensregel [\dots] im Anwendungsbereich der VGK-RL} (S.~107). Huber fügt hinzu: \enquote{Letztendlich ist
+die Frage der Einordnung von Dual-Use-Verträgen vom EuGH zu klären} (S.~107).
+
+Im zweiten Schritt überträgt sie das Ergebnis auf §~1 KSchG (Abschnitt~IV.B). Der Wortsinn lässt
+\enquote{nicht überwiegend} zu (S.~108), und nach dem Vorrang der richtlinienkonformen Auslegung \enquote{ist vom
+Vorrang jener Methode auszugehen, die zu einem RL-konformen Ergebnis führt} (S.~108). Daraus folgt die These
+(S.~109). Die Zweifelsregel des §~344 UGB stehe nicht entgegen, weil KSchG und UGB verschiedene Wertungen
+verfolgen und es auf die Absicht des Vertragsschließenden ankomme (S.~110\,f).
+
+\subsection{Die Formalisierung}
+
+Auslegungsargumente sind keine Logik. Ob ein Erwägungsgrund beachtlich ist, ob zwei Richtlinien kohärent sind,
+ob eine Typisierung trägt, darüber kann man streiten. Die Formalisierung nimmt solche Ergebnisse deshalb als
+\emph{Annahmen}: Sie sind Felder einer Struktur \code{Welt}, jedes eine Aussage, jedes im Quelltext mit der Seite des Aufsatzes
+und meist mit einem kurzen Zitat belegt. Die Schritte zwischen den Annahmen sind \emph{Schlussregeln}, ebenfalls
+mit Seite, soweit der Aufsatz es hergibt mit Zitat. Sie sind unsere Lesart des Aufsatzes; wo Huber
+\enquote{sprechen gute Gründe} oder \enquote{scheint gerechtfertigt} schreibt, vermerkt der Quelltext das. Jede \emph{Folgerung} ist ein Satz, der genau die Annahmen und Regeln als
+Voraussetzungen nimmt, die sein Beweis braucht. Eine überflüssige Voraussetzung würde der Linter von Lean als
+unbenutzt melden, und die Bibliothek baut nur ohne Warnungen.
+
+Auszug~\ref{lst:vorrang} zeigt den zweiten Schritt: die Schlussregel des Vorrangs, die Folgerung, die sie
+trägt, und ein Gegenmodell.
+
+\begin{lstlisting}[caption={Vorrang der richtlinienkonformen Auslegung, gekürzt: ohne die Kommentare der Sätze (\datei{Literatur/Huber2018/Argument.lean}).},label=lst:vorrang]
+/-- **R_vorrang** (S. 108): Richtlinienkonforme Auslegung als Vorrangregel: „[...] ist vom Vorrang jener
+    Methode auszugehen, die zu einem RL-konformen Ergebnis führt.“ Lässt der Wortsinn das Überwiegen zu und
+    verlangt die Richtlinie es, gilt es für § 1 KSchG. -/
+def R_vorrang (W : Welt) : Prop :=
+  W.wortsinnLaesstZu → W.rlVerlangtUeberwiegen → W.kschgUeberwiegen
+
+theorem kschg_bedingt (W : Welt) (r : R_vorrang W) (f_wortsinn : W.wortsinnLaesstZu) :
+    W.rlVerlangtUeberwiegen → W.kschgUeberwiegen :=
+  r f_wortsinn
+
+theorem bruecke_fehlt :
+    ∃ W : Welt, R_guteGruende W ∧ R_vorrang W ∧ W.guteGruende ∧ ¬W.rlVerlangtUeberwiegen
+\end{lstlisting}
+
+Ein Gegenmodell wie \code{bruecke\_fehlt} ist eine Belegung der Felder, in der die genannten Regeln und
+Annahmen gelten, die fragliche Aussage aber nicht. Es zeigt, dass die Aussage aus den genannten Voraussetzungen
+nicht folgt. Die Belegung, die der Aufsatz behauptet, samt den von uns ergänzten Annahmen (etwa dass die Richtlinie das
+Überwiegen verlangt, was der Aufsatz dem EuGH überlässt), ist ebenfalls angegeben (\code{huberWelt}); dass sie alle
+Annahmen und Regeln zugleich erfüllt (\code{praemissen\_erfuellbar}), sichert nur, dass die Voraussetzungen der
+Sätze nicht leer sind. Ein Nachweis, dass der Aufsatz widerspruchsfrei argumentiert, ist es nicht: Die Felder
+sind voneinander unabhängige Aussagen, und jede Belegung, die alle Folgerungen wahr macht, erfüllt die Regeln.
+
+\section{Befunde}\label{sec:befunde}
+
+\subsection{Was woraus folgt}
+
+Der Aufsatz hat drei voneinander unabhängige Stützen: die Systematik mit Erwägungsgrund~17 und der Kohärenz der
+Richtlinien (\code{systematik\_spricht\_fuer\_ueberwiegen}, sieben Annahmen und drei Schlussregeln), den Zweck
+(\code{telos\_spricht\_fuer\_ueberwiegen}, zwei Annahmen) und die Abwehr des Gruber-Tests
+(\code{gruber\_nicht\_per\_se}, zwei Annahmen). Was aus ihnen folgt, ist genau das, was der Aufsatz selbst als
+Zwischenergebnis formuliert: Es gibt gute Gründe für die Überwiegensregel. Zur Regel für §~1 KSchG wird das erst
+durch den Vorrang der richtlinienkonformen Auslegung, und zwar nur bedingt: \emph{falls} die Richtlinie das
+Überwiegen verlangt (\code{kschg\_bedingt}, Auszug~\ref{lst:vorrang}). Die Formalisierung bestätigt damit die
+Struktur des Aufsatzes und macht eine Stufe sichtbar, die im Text leicht zu überlesen ist: Zwischen dem
+Zwischenergebnis (S.~107) und der These (S.~109) steht eine Bedingung, über die der Aufsatz selbst sagt, dass
+sie der EuGH zu klären hat: wie Dual-Use-Verträge nach der Richtlinie einzuordnen sind (S.~107; ebenso S.~112:
+\enquote{Unklar ist nämlich, wie Dual-Use-Verträge nach der VGK-RL zu beurteilen sind}).
+
+\subsection{Die fehlende Brücke}
+
+Um aus dem Zwischenergebnis die These ohne Vorbehalt zu gewinnen, braucht der Schluss eine weitere Prämisse:
+Wenn gute Gründe für die Überwiegensregel sprechen, verlangt die Richtlinie sie. Der Aufsatz stellt diese
+Prämisse nicht auf, und sie folgt aus nichts, was er annimmt (\code{bruecke\_fehlt},
+\code{ohne\_bruecke\_nicht\_unbedingt}); mit ihr folgt die These (\code{kschg\_unbedingt}). Fußnote~130 nähert
+sich dem Schritt von einer anderen Seite. Dort heißt es, es sei \enquote{davon auszugehen, dass der Gesetzgeber
+mit §~1 KSchG den Verbraucherbegriff iSd VGK-RL inkl Überwiegensregel umsetzen wollte}. Das ist eine historische
+Prämisse über den Umsetzungswillen, nicht die fehlende Brücke. Huber belegt sie nicht mit Materialien, und
+im Haupttext hält sie fest: \enquote{[K]eine klaren Hinweise ergibt die historische Auslegung} (S.~109).
+
+Die Brücke scheint inzwischen auch rechtlich schwerer zu schlagen. Erwägungsgrund~22 der Warenkauf-Richtlinie stellt
+die Frage den Mitgliedstaaten frei. Ob dann der Vorrang der richtlinienkonformen Auslegung nicht mehr trägt, ist
+eine rechtliche Wertung, die wir nicht entscheiden. Die Formalisierung zeigt dazu nur, dass Freistellung, Vorrangregel und eine Ablehnung
+der Überwiegensregel zusammen erfüllbar sind (\code{nach\_richtlinie\_2019\_771\_greift\_vorrang\_nicht}); mehr
+behauptet der Satz nicht.
+
+\subsection{Was die These sagt und was nicht}
+
+Hubers These nennt eine hinreichende Bedingung: Wer nicht überwiegend beruflich handelt, ist Verbraucher. Den
+Gegenschluss, dass überwiegend berufliches Handeln zum Unternehmer macht, enthält sie nicht. Lean macht den
+Unterschied greifbar: Auch die Regel \enquote{immer Verbraucher} erfüllt die These, und sie ist von der Lesart
+\enquote{Überwiegen} verschieden (\code{these\_bestimmt\_lesart\_nicht}). Für das Ergebnis des Aufsatzes
+schadet das nicht, für die Übertragung in ein Modell schon: Wer die These als Regel verwendet, fügt den
+Gegenschluss hinzu, wie es Erwägungsgrund~17 mit seinem \enquote{sollte} auch nur nahelegt.
+
+\subsection{Unvereinbar, nicht nur anders gewichtet}
+
+Der schärfste Befund betrifft das Verhältnis zur Rechtsprechung. Man könnte die Überwiegensregel und den
+Gruber-Test für zwei Gewichtungen desselben Gedankens halten; Huber selbst nennt beide in einem Atemzug eine
+\enquote{Mittellösung} (S.~109) und sagt nicht, wie sie sich zueinander verhalten. Lean zeigt, dass sie sich ausschließen, sobald
+\enquote{ganz untergeordnet} weniger als die Hälfte heißt: Dann gibt es keine Regel, die Hubers These erfüllt und
+zugleich dem Gruber-Test als notwendiger Bedingung genügt (Auszug~\ref{lst:unvereinbar}). Schon ein
+Fall genügt für den Beweis, ein Zweckanteil von genau der Hälfte, der nach der These Verbraucher sein muss und
+nach dem Gruber-Test nicht sein darf; der Widerspruch besteht für jeden Anteil oberhalb der Grenze bis zur Hälfte.
+Für die Ausschließlichkeit (Grenze~0) gilt er immer. Dabei haben wir das Überwiegen als Schwelle bei der Hälfte
+gelesen, bei der Gleichstand nicht überwiegt. Bei einer Grenze von mindestens der Hälfte sind beide verträglich
+(\code{these\_vertraeglich\_mit\_grosser\_grenze}); die Voraussetzung \code{g < 500} ist also nötig.
+
+\begin{lstlisting}[caption={Hubers These und der Gruber-Test, ohne Kommentare (\datei{Literatur/Huber2018/Argument.lean}).},label=lst:unvereinbar]
+def HuberHinreichend (R : Regel) : Prop :=
+  ∀ z : Zweckanteil, z.promille ≤ 500 → R z = true
+
+def GruberNotwendig (g : Nat) (R : Regel) : Prop :=
+  ∀ z : Zweckanteil, R z = true → z.promille ≤ g
+
+theorem these_unvereinbar_mit_gruber (g : Nat) (hg : g < 500) :
+    ¬∃ R : Regel, HuberHinreichend R ∧ GruberNotwendig g R
+\end{lstlisting}
+
+An Beispielen: Nimmt man beim Fertigparkett an, dass ein Raum von dreien beruflich genutzt wird (333~Promille),
+ist der Käufer nach jeder Regel, die Hubers These erfüllt, Verbraucher, nach dem Gruber-Kriterium mit jeder
+Grenze unter 333~Promille Unternehmer (\code{fertigparkett\_weicht\_ab}). Beim Pkw eines Freiberuflers mit
+angenommenen 200~Promille gilt dasselbe für jede Grenze unter 200~Promille (\code{pkw\_weicht\_ab}). Die Zahlen
+sind Annahmen; der OGH hat im Fertigparkett-Fall keinen Anteil festgestellt, sondern nur, dass der berufliche
+Zweck \enquote{keinesfalls} ganz untergeordnet sei.
+
+\subsection{§~344 UGB}
+
+Huber sagt, die Überwiegensregel gelte unabhängig davon, ob §~344 UGB im KSchG analog anzuwenden ist. Eine erste
+Fassung der Formalisierung hielt hier eine stillschweigende Prämisse fest: Die Unabhängigkeit gelte nur, wenn
+§~344 UGB bloß die Beweislage betrifft. Das Review hat gezeigt, dass das nicht Hubers Lücke war. Huber nennt
+§~344 UGB selbst eine Zweifelsregel, deren Voraussetzung \enquote{Zweifel (non liquet) hinsichtlich des sachlichen
+Zusammenhangs} ist (S.~110), und sie stützt die Unabhängigkeit ausdrücklich auf den Vorrang der
+richtlinienkonformen Auslegung. Die Abhängigkeit entsteht erst durch eine Regel, die wir selbst eingeführt
+hatten (\code{K\_344}): Gilt §~344 UGB analog und betrifft er mehr als die Beweislage, gilt das Überwiegen nicht.
+Diese Regel ist weder Hubers noch ausdrücklich die des OGH, der im Fertigparkett-Fall nur sagt, das
+Gruber-Kriterium stehe \enquote{im Einklang mit der Wertung} des §~344 UGB. Der Satz
+\code{unabhaengig\_von\_344} zeigt, was gelten müsste, wenn man \code{K\_344} annimmt; ohne sie braucht die
+bedingte Folgerung \code{kschg\_bedingt} den Satz zu §~344 UGB gar nicht.
+
+\section{Was die Formalisierung leistet und was nicht}\label{sec:grenzen}
+
+\paragraph{Was sie prüft.} Die Formalisierung prüft, welche Folgerung aus welchen Annahmen und Regeln folgt und
+ob eine Annahme für einen Schluss nötig ist. Sie prüft nicht, ob die Annahmen wahr sind, ob der Aufsatz
+überzeugt, wie die Argumente gegeneinander zu gewichten sind oder was das Unionsrecht verlangt. Sie ersetzt
+auch keine Lektüre der Literatur, die der Aufsatz verarbeitet; diese Literatur haben wir nicht im Original
+gelesen und nicht modelliert.
+
+\paragraph{Die Übersetzung ist selbst eine Auslegung.} Der wichtigste methodische Befund betrifft uns selbst.
+Die erste Fassung der Formalisierung meldete mehr Lücken und mehr überflüssige Prämissen, als der Aufsatz hat.
+Ein unabhängiges Review, das den Aufsatz neu las, fand drei Arten von Fehlern, die den Aufsatz betreffen; daneben
+berichtigte es Angaben zur Rechtsprechung (etwa zu 8~Ob~46/17y und 5~Ob~113/09t) und zu stark formulierte
+Kommentare im Quelltext.
+\begin{itemize}
+  \item \emph{Gelesene Lücken, die keine waren.} Dass objektive Kohärenzgründe ohne einen subjektiven Willen
+    des Gesetzgebers genügen, galt zunächst als verschwiegene Prämisse. Huber stellt die Frage aber selbst,
+    \enquote{ob ein subjektiver Wille zur Kohärenz erwiesen werden muss oder ob auch objektive Kohärenzkriterien
+    genügen} (S.~99), und antwortet mit der Vereinigungstheorie: Es seien \enquote{sowohl der subjektive
+    Gesetzgebungswille heranzuziehen als auch objektive Erwägungen vorzunehmen} (S.~100). Offen bleibt nur der
+    Schritt, dass die objektiven Erwägungen allein tragen, wenn die subjektiven nichts ergeben. Das ist eine
+    Lücke im Schluss, kein Schweigen. Ebenso bei §~344 UGB (oben).
+  \item \emph{Zirkuläre Gegenmodelle.} Das Gegenmodell zur Kohärenzfrage zeigte nur, dass eine Zeile nötig ist,
+    die wir selbst in die Schlussregel geschrieben hatten. Ein Gegenmodell beweist etwas über die
+    Formalisierung; ob es etwas über den Aufsatz beweist, hängt davon ab, ob die Regel den Aufsatz trifft.
+  \item \emph{Überflüssig nur in unserer Fassung.} Dass für die guten Gründe die Systematik allein oder der Zweck
+    allein genügt, folgt daraus, dass wir die Schlussregel als Disjunktion geschrieben haben. Der Aufsatz sagt
+    erst im Zwischenfazit nach beiden Abschnitten \enquote{Es sprechen gute Gründe}, ohne zu sagen, ob jeder
+    allein trägt. Ähnlich trägt
+    in unserer Fassung die Mindestharmonisierung allein die schwache Folgerung, die Überwiegensregel sei
+    \emph{zulässig} (\code{zulaessig\_ueber\_mindestharmonisierung}); Huber erwähnt die Mindestharmonisierung aber
+    nur in einem Satz und will die stärkere Folgerung.
+\end{itemize}
+Der Kernel hat in keinem dieser Fälle etwas Falsches bewiesen. Falsch war, was wir über die Beweise
+\emph{gesagt} hatten. Die Formalisierung eines Arguments ist eine Interpretation, und ihre Befunde sind nur so
+gut wie die Zuordnung von Schlussregel zu Text. Deshalb steht bei jeder Regel die Seite, meist mit Zitat, deshalb
+nennt der Quelltext ausdrücklich, welche Regeln unsere Lesart sind, und deshalb hat ein zweiter Durchgang den
+Aufsatz an mindestens sechzehn Stellen wörtlich mit der Formalisierung verglichen.
+
+\paragraph{Was bleibt.} Nach dem Review bleiben drei Befunde stehen: Aus den
+Stützen folgt das Zwischenergebnis, nicht die These; zwischen beiden steht eine Bedingung, für die der Aufsatz
+keine Brücke liefert; und die These ist mit dem Maßstab des OGH unvereinbar, sobald \enquote{ganz untergeordnet}
+unter der Hälfte liegt. Der erste und der zweite Befund präzisieren, was Huber selbst sagt, wenn sie die Frage
+dem EuGH überlässt. Der dritte macht aus einem Meinungsstreit über Gewichtungen eine logische Unvereinbarkeit,
+unter der Lesart, dass das Überwiegen bei der Hälfte beginnt; schon ein Zweckanteil von genau der Hälfte genügt
+als Grenzfall.
+
+\section{Einsatz von KI}\label{sec:ki}
+
+Die Formalisierung ist mit KI-Agenten entstanden, nach dem Verfahren der Bibliothek. Ein Agent (Claude Sonnet)
+hat den Aufsatz gelesen, die Rechtsprechung im RIS und die Unionsrechtstexte im Original abgefragt und die
+beiden Lean-Module geschrieben; ein zweiter Agent hat beides unabhängig geprüft, Zitate und Seitenangaben am PDF
+verglichen und die Funde eingearbeitet, die Abschnitt~\ref{sec:grenzen} beschreibt. Dieses Paper hat Claude
+(Opus) geschrieben. Harald Schilly hat das Thema gestellt, den Aufsatz aus einer Vorauswahl gewählt und gibt
+frei, was veröffentlicht wird. Den Beweisen kann man unabhängig davon trauen, wer sie geschrieben hat, denn der
+Kernel prüft sie; der Zuordnung von Text und Formel nur so weit, wie die Zitate im Quelltext es erlauben.
+
+\section*{Verfügbarkeit}
+
+Quellcode: \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0), darin
+\begin{itemize}
+  \item \path{AustrianLawLean/KSchG/GemischterZweck.lean} (Rechtsmodell),
+  \item \path{AustrianLawLean/Literatur/Huber2018/Argument.lean} (Formalisierung des Aufsatzes),
+  \item \path{reviews/2026-12-06-ap100.md} (Review).
+\end{itemize}
+Gesetzestexte aus dem RIS (CC~BY~4.0), Unionsrecht aus EUR-Lex.
+Keine Rechtsauskunft: Ein Beweis zeigt nur, dass ein Satz im Modell gilt.
+
+\end{document}
