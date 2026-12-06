@@ -115,6 +115,13 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   zur Entgeltsenkung ist unzulässig (nicht zur Wertsicherung im Mietvertrag; die Zweiseitigkeit von
   Preisgleitklauseln verlangt allgemein **RS0121395**, 2Ob142/06f); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
   ist durch das Bedürfnis, das Entgelt an die Geldentwertung anzupassen, grundsätzlich gerechtfertigt.
+* **1 Ob 87/25p** (10. 3. 2026, Rz 36): Zur Zweiseitigkeit einer Wertsicherungsklausel in einem Wohnungsmietvertrag
+  (Abschluss 2009, Verbrauchergeschäft): „Dieser Vorwurf der mangelnden Zweiseitigkeit der Entgeltänderungsklausel (vgl
+  dazu RS0117365; RS0115215 [T1, T9]; […]) trifft indes nicht zu: Die vorliegende Vertragsbestimmung sieht nämlich
+  ausdrücklich eine Anpassung des Mietzinses an den Verbraucherpreisindex 2005 „nach oben oder [nach] unten“ also in
+  beide Richtungen und damit eine Pflicht der Vermieterin zur Entgeltsenkung vor“. Der OGH prüft die Zweiseitigkeit
+  also auch im Mietvertrag am Maßstab des § 6 Abs 1 Z 5 KSchG; über eine Klausel nur nach oben und über das Verhältnis
+  zu § 1 Abs 4 MieWeG sagt die Entscheidung nichts (sie betrifft einen Vertrag von 2009).
 * **RS0083814** (5Ob149/95), **RS0112180** (5Ob172/99a, 18. 12. 2025): Die Frist des § 16 Abs 8 MRG
   saniert teilnichtige Zinsvereinbarungen durch Fristablauf; auf sie kann nicht im voraus verzichtet werden.
 * **RS0134476** (5Ob211/22y, 29. 8. 2023), **RS0134477**, **RS0112326** (5Ob187/99g), **RS0034454**
@@ -161,7 +168,8 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   oder gänzliche Unverbindlichkeit im Verbrauchergeschäft) ist nicht entschieden; ebenso, ob eine solche
   Klausel „missbräuchlich“ ist und damit § 4 Abs 3 MieWeG (Beschränkung der Rückforderung) nicht gilt.
   RS0132652 rechtfertigt Wertsicherungsklauseln grundsätzlich; RS0115215 ist an einer Kostenklausel einer Bank
-  gebildet, die Zweiseitigkeit verlangt RS0121395.
+  gebildet, die Zweiseitigkeit verlangt RS0121395; im Mietvertrag prüft 1 Ob 87/25p (Rz 36) die Zweiseitigkeit am
+  selben Maßstab, ohne eine einseitige Klausel zu behandeln.
 * **§ 29 Abs 2 MRG bei nicht durchsetzbarer Befristung:** Ob das Kündigungsrecht der Mieterin auch dann
   gilt (und ein längerer Verzicht daher unwirksam ist), wenn die Befristung selbst nicht wirkt, ist nicht
   entschieden; die Parteien bleiben an die vereinbarte Dauer gebunden (RS0109759). Der Prüfer meldet beide
