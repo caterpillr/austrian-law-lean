@@ -157,7 +157,9 @@ structure Vereinssitz where
   ort : String
   /-- § 4 Abs 2 Satz 1: Der Sitz liegt im Inland (Österreich). -/
   imInland : Bool
-  /-- § 4 Abs 2 Satz 2: Ort der tatsächlichen Hauptverwaltung. -/
+  /-- § 4 Abs 2 Satz 2: Der angegebene `ort` ist der Ort, an dem der Verein seine tatsächliche
+  Hauptverwaltung hat. Das ist eine Tatsache außerhalb des Statutentexts und daher ein Parameter: Der Ort
+  selbst steht in `ort`, hier steht nur, ob er mit der tatsächlichen Hauptverwaltung übereinstimmt. -/
   tatsaechlicheHauptverwaltung : Bool
   deriving DecidableEq, Repr
 
