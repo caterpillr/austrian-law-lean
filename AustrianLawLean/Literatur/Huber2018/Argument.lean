@@ -54,27 +54,40 @@ Argumente gegeneinander.
 1. **Welche Folgerung aus welchen Prämissen (`systematik_spricht_fuer_ueberwiegen`,
    `telos_spricht_fuer_ueberwiegen`, `gruber_nicht_per_se`, `kschg_bedingt`):** Der Aufsatz hat drei
    voneinander unabhängige Stützen für „die Überwiegensregel spricht für die Verbrauchereigenschaft“:
-   die Systematik mit Erwägungsgrund 17 (acht Prämissen), den Zweck (zwei Prämissen) und die Abwehr des
+   die Systematik mit Erwägungsgrund 17 (sieben Annahmen und drei Schlussregeln), den Zweck (zwei Prämissen) und die Abwehr des
    Gruber-Tests (zwei Prämissen). Daraus folgt nur „es sprechen gute Gründe dafür“ (`guteGruende`), nicht
    „die Richtlinie verlangt es“; erst die richtlinienkonforme Auslegung macht daraus eine Regel für § 1 KSchG,
    und zwar bedingt: **falls** die Richtlinie das Überwiegen verlangt (`kschg_bedingt`).
-2. **Stillschweigende Prämissen (`objektiv_genuegt_ist_noetig`, `bruecke_fehlt`,
+2. **Lücken und ergänzte Prämissen (`objektiv_genuegt_ist_noetig`, `bruecke_fehlt`,
    `ohne_bruecke_nicht_unbedingt`, `these_bestimmt_lesart_nicht`,
    `huber_praemissen_unvertraeglich_mit_344`):** (a) Die Kohärenz der Richtlinien wird allein aus objektiven
-   Gründen bejaht, obwohl der Aufsatz selbst feststellt, dass es keine subjektiven Anhaltspunkte gibt (S. 106);
-   dass das genügt, steht nirgends. (b) Von „gute Gründe“ zum Inhalt der Richtlinie fehlt eine Brücke; die
+   Gründen bejaht, obwohl der Aufsatz selbst feststellt, dass es keine subjektiven Anhaltspunkte gibt (S. 106).
+   Der Aufsatz stellt die Frage selbst (S. 99: „ob ein subjektiver Wille zur Kohärenz erwiesen werden muss oder ob auch
+   objektive Kohärenzkriterien genügen“) und beantwortet sie mit der Vereinigungstheorie und dem evolutiven Charakter
+   des Unionsrechts (S. 99 f, 103, 106). Offen bleibt nur, ob aus „subjektive und objektive Erwägungen sind zu
+   berücksichtigen“ folgt, dass die objektiven allein tragen; dieser Schritt ist die Lücke, nicht ein Schweigen.
+   Dass `objektivGenuegtOhneWillen` ein eigenes Feld ist, ist eine Entscheidung der Formalisierung (sie steht als
+   Disjunkt in `R_kohaerenz`); `objektiv_genuegt_ist_noetig` zeigt deshalb nur, dass diese Zeile der Formalisierung
+   nötig ist, nicht, dass der Aufsatz sie verschweigt. (b) Von „gute Gründe“ zum Inhalt der Richtlinie fehlt eine Brücke; die
    Fußnote 130 setzt den Inhalt voraus, statt ihn zu zeigen, und der Text überlässt die Frage dem EuGH (S. 107).
    (c) Die These „nicht überwiegend gehört zum Betrieb ⇒ Verbrauchergeschäft“ nennt nur eine hinreichende
    Bedingung; den Gegenschluss („überwiegend ⇒ Unternehmer“), den das Modell als Lesart `ueberwiegen`
-   verwendet, enthält sie nicht. (d) „Unabhängig davon, ob § 344 UGB analog anzuwenden ist“ (S. 111 f) setzt
-   voraus, dass § 344 UGB nur die Beweislage betrifft und nicht die Schwelle, was der OGH anders liest.
+   verwendet, enthält sie nicht. (d) „Unabhängig davon, ob § 344 UGB analog anzuwenden ist“ (S. 111 f): Der Aufsatz beschreibt § 344 UGB selbst als
+   Zweifelsregel (S. 110: Voraussetzung sei „Zweifel (non liquet) hinsichtlich des sachlichen Zusammenhangs“) und stützt
+   die Unabhängigkeit ausdrücklich auf den Vorrang der richtlinienkonformen Auslegung (`R_vorrang`, S. 108 f, 112).
+   `nurBeweislage344` ist daher keine verschwiegene Prämisse; die Abhängigkeit entsteht erst durch `K_344`, eine
+   Regel der Formalisierung (nicht Hubers und nicht ausdrücklich des OGH, der in 7 Ob 94/14w nur sagt, das Gruber-Kriterium
+   stehe „im Einklang mit der Wertung“ des § 344 UGB). `unabhaengig_von_344` zeigt, was gelten müsste, wenn `K_344` gälte.
 3. **Überflüssige Prämissen (`gute_gruende_aus_systematik`, `gute_gruende_aus_teleologie`,
    `zulaessig_ueber_mindestharmonisierung`, `systematik_spricht_fuer_ueberwiegen`):** Für „gute Gründe“ genügt
-   die Systematik allein und genügt der Zweck allein; die jeweils andere Säule ist für diesen Satz
-   entbehrlich. Dass es **keine ausdrückliche Anordnung** zur rechtsaktübergreifenden Auslegung gibt (S. 102,
+   in der Formalisierung die Systematik allein und der Zweck allein (die Disjunktion in `R_guteGruende` ist die Lesart
+   der Formalisierung; der Aufsatz sagt „Es sprechen gute Gründe“ nach beiden Abschnitten, ohne zu sagen, ob jeder
+   allein trägt). Dass es **keine ausdrückliche Anordnung** zur rechtsaktübergreifenden Auslegung gibt (S. 102,
    106), kommt in keinem Schluss vor. Für die schwache Folgerung „das Überwiegen ist für § 1 KSchG
-   **zulässig**“ trägt allein die Mindestharmonisierung (S. 107 f) zusammen mit dem Wortsinn; dann ist der
-   gesamte Abschnitt IV.A zur Auslegung der Richtlinie entbehrlich. Die Auslegung der Materialien (S. 109,
+   **zulässig**“ trägt in der Formalisierung allein die Mindestharmonisierung (S. 107 f) zusammen mit dem Wortsinn; dann
+   wäre Abschnitt IV.A dafür entbehrlich. `R_mindest` und `kschgUeberwiegenZulaessig` sind aber nicht Hubers Schluss: Der Aufsatz
+   erwähnt die Mindestharmonisierung nur in einem Satz (S. 107 f, zur VGK-RL) und strebt die stärkere Folgerung
+   (Vorrang, S. 108 f) an; für diese ist IV.A nicht entbehrlich. Die Auslegung der Materialien (S. 109,
    „Auf Dual-Use-Geschäfte wurde nicht Bezug genommen“) hat in keinem Schluss eine Rolle.
 4. **Abweichung vom Modell und von der Rechtsprechung (`these_unvereinbar_mit_gruber`,
    `fertigparkett_weicht_ab`, `pkw_weicht_ab`, `aufspaltung_widerspricht_these`,
@@ -82,8 +95,8 @@ Argumente gegeneinander.
    Hälfte ist Hubers These mit dem Gruber-Test **unvereinbar**, nicht bloß eine andere Gewichtung. Beim
    Fertigparkett (hier mit 333 Promille beruflich angenommen) ergibt Huber Verbraucher, der OGH
    Unternehmer; ebenso beim Pkw eines Freiberuflers. Dem Vorschlag der Aufspaltung steht sie entgegen; der Aufsatz selbst mahnt dazu nur zur „Vorsicht“ (S. 112).
-   Zur Rechtsprechung seit 2018 siehe `KSchG.GemischterZweck`: Der OGH bleibt bei Gruber (Gerichtsstand,
-   RS0065326) und bei „zur Gänze Unternehmensgeschäft“ (4 Ob 121/19a). Und die Richtlinie, an deren Inhalt
+   Zur Rechtsprechung seit 2018 siehe `KSchG.GemischterZweck`: Der OGH bleibt bei Gruber im Gerichtsstand
+   (6 Ob 119/21z); im materiellen Verbrauchergeschäft steht es zuletzt in 7 Ob 94/14w (2015), RS0065326 führt es nur bis 6 Ob 238/10h und bei „zur Gänze Unternehmensgeschäft“ (4 Ob 121/19a). Und die Richtlinie, an deren Inhalt
    die richtlinienkonforme Auslegung hängt, ist inzwischen ersetzt: Erwägungsgrund 22 der Richtlinie (EU)
    2019/771 überlässt die Frage den Mitgliedstaaten.
 
@@ -146,10 +159,12 @@ structure Welt where
       zur VRRL“; dazu die Verknüpfung (Änderung der VGK-RL durch die VRRL) und die inhaltliche Kohärenz
       (S. 104 f): objektive Anhaltspunkte für die Kohärenz von VGK-RL und VRRL. -/
   objektiveKohaerenzGruende : Prop
-  /-- **Stillschweigend.** Objektive Anhaltspunkte genügen für die Kohärenz auch ohne subjektiven Willen.
-      Der Aufsatz sagt nur (S. 100): „[...] sind daher sowohl der subjektive Gesetzgebungswille heranzuziehen
-      als auch objektive Erwägungen vorzunehmen.“ Dass das Objektive allein trägt, wenn das Subjektive nichts
-      ergibt, steht nicht dort. -/
+  /-- **Lücke im Schluss, keine verschwiegene Prämisse.** Objektive Anhaltspunkte genügen für die Kohärenz auch ohne
+      subjektiven Willen. Der Aufsatz stellt die Frage (S. 99: „ob ein subjektiver Wille zur Kohärenz erwiesen werden
+      muss oder ob auch objektive Kohärenzkriterien genügen“) und antwortet (S. 100): „[...] sind daher sowohl der
+      subjektive Gesetzgebungswille heranzuziehen als auch objektive Erwägungen vorzunehmen.“ Dass das Objektive
+      allein trägt, wenn das Subjektive nichts ergibt, sagt er nicht wörtlich (so aber S. 106: „objektive
+      Anhaltspunkte für eine Systembildung [...] ergeben haben“). -/
   objektivGenuegtOhneWillen : Prop
   /-- (S. 102) Die zeitliche Differenz (die ältere Richtlinie wird mit dem Erwägungsgrund der jüngeren
       ausgelegt) schadet der Kohärenz: Der Aufsatz sagt, sie „spricht per se noch nicht gegen eine Kohärenz
@@ -204,10 +219,11 @@ structure Welt where
   kschgUeberwiegenZulaessig : Prop
   /-- (S. 110) „Nach hA gilt § 344 Abs 1 UGB analog im KSchG.“ -/
   analog344 : Prop
-  /-- **Stillschweigend.** § 344 UGB betrifft nur die Beweislage bei Zweifeln über Tatsachen (die Zuordnung),
-      nicht die Schwelle des beruflichen Anteils. Der Aufsatz sagt (S. 113, Zusammenfassung Nr. 6), die Regel sei „nicht auf den
-      Anwendungsbereich des KSchG zu übertragen“ und spreche „nicht gegen die Anwendbarkeit der
-      Überwiegensregel“; woran dieser Satz hängt, steht nicht dort. -/
+  /-- § 344 UGB betrifft nur die Beweislage bei Zweifeln über Tatsachen (die Zuordnung), nicht die Schwelle des
+      beruflichen Anteils. Der Aufsatz nennt § 344 UGB selbst eine „Zweifelsregel“ mit der Voraussetzung „Zweifel (non
+      liquet) hinsichtlich des sachlichen Zusammenhangs“ (S. 110) und sagt (S. 113, Zusammenfassung Nr. 6), die Regel sei
+      „nicht auf den Anwendungsbereich des KSchG zu übertragen“ und spreche „nicht gegen die Anwendbarkeit der
+      Überwiegensregel“. -/
   nurBeweislage344 : Prop
   /-- (S. 111) „Das KSchG enthält zwingende Normen zum Schutz des Verbrauchers und geht von einer typisierten
       Ungleichgewichtslage aus.“ -/
@@ -227,7 +243,7 @@ def R_erwGr (W : Welt) : Prop :=
   W.erwGr17Ueberwiegen → W.erwGr17Beachtlich → W.vrrlUeberwiegen
 
 /-- **R_kohaerenz** (S. 98 bis 106): Es gibt objektive Anhaltspunkte, die zeitliche Differenz und der
-    fragmentarische Charakter schaden nicht, und der Wille (subjektiv oder, stillschweigend, objektiv allein)
+    fragmentarische Charakter schaden nicht, und der Wille (subjektiv oder, als Lesart der Formalisierung, objektiv allein)
     genügt: dann sind die Richtlinien kohärent. -/
 def R_kohaerenz (W : Welt) : Prop :=
   W.objektiveKohaerenzGruende → ¬W.zeitDifferenzSchadet → ¬W.fragmentarischSchadet →
@@ -273,14 +289,15 @@ def R_mindest (W : Welt) : Prop :=
 def R_344 (W : Welt) : Prop :=
   W.unterschiedlicheWertungen → W.absichtMassgeblich → ¬W.analog344
 
-/-- **K_344** (nicht von Huber, sondern die Lesart des OGH: 7 Ob 94/14w Pkt 1.2, RS0065326 [T2]): Gilt § 344
-    UGB für das KSchG und betrifft er mehr als die Beweislage (nämlich auch das „sowohl im privaten als auch
-    im Unternehmensinteresse“), gilt das Überwiegen nicht. -/
+/-- **K_344** (nicht von Huber und **keine Aussage des OGH**, sondern eine Regel der Formalisierung, die den OGH
+    zuspitzt: 7 Ob 94/14w Pkt 1.2 sagt nur, das Gruber-Kriterium stehe „im Einklang mit der Wertung“ des § 344 UGB, und
+    RS0065326 [T2], dass § 344 UGB auch bei Geschäften „sowohl im privaten als auch im Unternehmensinteresse“ zum
+    Tragen kommt): Gilt § 344 UGB für das KSchG und betrifft er mehr als die Beweislage, gilt das Überwiegen nicht. -/
 def K_344 (W : Welt) : Prop :=
   W.analog344 → ¬W.nurBeweislage344 → ¬W.kschgUeberwiegen
 
 /-- Alle Schlussregeln und alle Annahmen, die der Aufsatz ausdrücklich macht (ohne die Folgerungen, ohne die
-    stillschweigenden Annahmen und ohne die Lesart des OGH). -/
+    ergänzten Annahmen und ohne `K_344`; `R_kohaerenz` enthält aber das Disjunkt `objektivGenuegtOhneWillen`). -/
 def Ausdruecklich (W : Welt) : Prop :=
   R_erwGr W ∧ R_kohaerenz W ∧ R_gleicheBegriffe W ∧ R_telos W ∧ R_gruber W ∧ R_guteGruende W ∧
   R_vorrang W ∧ R_mindest W ∧ R_344 W ∧
@@ -291,8 +308,8 @@ def Ausdruecklich (W : Welt) : Prop :=
   ¬W.wortlautLegtGewichtungFest ∧ ¬W.historieErzwingtAusschliesslichkeit ∧ W.mindestharmonisierung ∧
   W.wortsinnLaesstZu ∧ W.unterschiedlicheWertungen ∧ W.absichtMassgeblich
 
-/-- Die Belegung, die der Aufsatz behauptet, samt den stillschweigenden Annahmen (alle wahr) und dem
-    Ergebnis: Alle ausdrücklichen Annahmen, alle Folgerungen und die stillschweigenden Annahmen gelten
+/-- Die Belegung, die der Aufsatz behauptet, samt den ergänzten Annahmen (alle wahr) und dem
+    Ergebnis: Alle ausdrücklichen Annahmen, alle Folgerungen und die ergänzten Annahmen gelten
     gleichzeitig. Die Lesart des OGH (`K_344`) gilt hier vakuum: Die Analogie ist abgelehnt. -/
 def huberWelt : Welt where
   wortlautLegtGewichtungFest := False
@@ -331,7 +348,7 @@ def huberWelt : Welt where
 
 /-- **Folgerung (Systematik):** Die rechtsaktübergreifende Auslegung spricht für das Überwiegen bei der
     Verbrauchsgüterkauf-RL. Nötig sind die drei Schlussregeln, die Annahmen zum Erwägungsgrund, zur
-    Kohärenz, zur Zeit, zum fragmentarischen Charakter und zu den gleichen Begriffen und, stillschweigend,
+    Kohärenz, zur Zeit, zum fragmentarischen Charakter und zu den gleichen Begriffen und, als Lesart der Formalisierung,
     dass objektive Kohärenz ohne subjektiven Willen genügt (`t_objektiv`). Nicht nötig: `keineAusdruecklicheAnordnung`
     und `subjektiverKohaerenzWille` (in der Disjunktion trägt die rechte Seite). -/
 theorem systematik_spricht_fuer_ueberwiegen (W : Welt)
@@ -342,7 +359,7 @@ theorem systematik_spricht_fuer_ueberwiegen (W : Welt)
     (t_objektiv : W.objektivGenuegtOhneWillen) : W.systematikSpricht :=
   r3 (r1 f_erwgr f_beachtlich) (r2 f_objektiv f_zeit f_fragment (Or.inr t_objektiv)) f_gleich
 
-/-- Die stillschweigende Annahme „objektive Kohärenz genügt“ ist nötig: Es gibt eine Belegung, in der alle
+/-- Die ergänzte Annahme „objektive Kohärenz genügt“ ist für `R_kohaerenz` in der hier gewählten Fassung nötig (das Disjunkt steht in der Regel selbst; der Satz bestätigt diese Wahl): Es gibt eine Belegung, in der alle
     ausdrücklich genannten Annahmen und Regeln der Systematik gelten (mit „keine subjektiven Anhaltspunkte“),
     die Systematik aber nicht für das Überwiegen spricht. -/
 theorem objektiv_genuegt_ist_noetig :
@@ -371,7 +388,7 @@ theorem gute_gruende_aus_systematik (W : Welt) (r : R_guteGruende W) (h : W.syst
   r (Or.inl h)
 
 /-- **Zwischenfazit, zweiter Weg:** „Gute Gründe“ folgen auch aus dem Zweck allein. Die Systematik (die
-    acht Seiten zu Erwägungsgrund 17 und Kohärenz) ist für diesen Satz entbehrlich. -/
+    Seiten 95 bis 106 zu Erwägungsgrund 17 und Kohärenz) ist für diesen Satz entbehrlich. -/
 theorem gute_gruende_aus_teleologie (W : Welt) (r : R_guteGruende W) (h : W.teleologieSpricht) :
     W.guteGruende :=
   r (Or.inr h)
@@ -421,7 +438,7 @@ theorem analog344_nicht (W : Welt) (r : R_344 W) (f_wertung : W.unterschiedliche
     (f_absicht : W.absichtMassgeblich) : ¬W.analog344 :=
   r f_wertung f_absicht
 
-/-- **Stillschweigende Prämisse „Unabhängig davon“ (S. 111 f):** Gilt § 344 UGB analog und gilt die Lesart des
+/-- **„Unabhängig davon“ (S. 111 f) unter der Regel `K_344` der Formalisierung:** Gilt § 344 UGB analog und gilt die Lesart des
     OGH (`K_344`), dann sind Hubers Annahmen für die richtlinienkonforme Auslegung (`R_vorrang`, Wortsinn,
     Richtlinie verlangt das Überwiegen) nur dann verträglich, wenn § 344 UGB bloß die Beweislage betrifft. -/
 theorem huber_praemissen_unvertraeglich_mit_344 (W : Welt) (k : K_344 W) (ha : W.analog344)
@@ -429,8 +446,9 @@ theorem huber_praemissen_unvertraeglich_mit_344 (W : Welt) (k : K_344 W) (ha : W
     (hl : W.rlVerlangtUeberwiegen) : False :=
   k ha hn (r hs hl)
 
-/-- Der Aufsatz sagt, die Regel gelte „unabhängig“ von § 344 UGB: Das stimmt nur, wenn entweder die Analogie
-    scheitert (`analog344_nicht`) oder § 344 UGB nur die Beweislage betrifft (stillschweigend). -/
+/-- Der Aufsatz sagt, die Regel gelte „unabhängig“ von § 344 UGB: Unter der Regel `K_344` der Formalisierung stimmt
+    das nur, wenn entweder die Analogie scheitert (`analog344_nicht`) oder § 344 UGB nur die Beweislage betrifft.
+    Ohne `K_344` folgt die Unabhängigkeit schon aus `R_vorrang` (`kschg_bedingt` verwendet `analog344` nicht). -/
 theorem unabhaengig_von_344 (W : Welt) (k : K_344 W) (r : R_vorrang W) (hs : W.wortsinnLaesstZu)
     (hl : W.rlVerlangtUeberwiegen) : ¬W.analog344 ∨ W.nurBeweislage344 := by
   by_cases ha : W.analog344
@@ -440,9 +458,10 @@ theorem unabhaengig_von_344 (W : Welt) (k : K_344 W) (r : R_vorrang W) (hs : W.w
   · exact Or.inl ha
 
 /-- Nach der Richtlinie (EU) 2019/771, Erwägungsgrund 22, stellt die Richtlinie die Frage den
-    Mitgliedstaaten frei: Dann hat die richtlinienkonforme Auslegung keinen Inhalt, an den sie anknüpfen
-    könnte. Es gibt eine Belegung, in der `R_vorrang`, der Wortsinn und die Freistellung gelten und die
-    Überwiegensregel für § 1 KSchG trotzdem nicht gilt. -/
+    Mitgliedstaaten frei. Bewiesen ist nur, dass `R_vorrang`, der Wortsinn und `rlFreistellung` zusammen mit
+    `¬kschgUeberwiegen` erfüllbar sind; `rlFreistellung` ist ein Feld ohne Verbindung zu `rlVerlangtUeberwiegen` (die
+    Belegung setzt dieses selbst auf `False`), der Satz zeigt also nicht, dass die Freistellung den Vorrang
+    ausschließt. Das ist die rechtliche Wertung dahinter (Erwägungsgrund 22 sagt „freistehen“, nicht „verlangt nicht“). -/
 theorem nach_richtlinie_2019_771_greift_vorrang_nicht :
     ∃ W : Welt, R_vorrang W ∧ W.wortsinnLaesstZu ∧ W.rlFreistellung ∧ ¬W.rlVerlangtUeberwiegen ∧
       ¬W.kschgUeberwiegen :=
@@ -452,8 +471,9 @@ theorem nach_richtlinie_2019_771_greift_vorrang_nicht :
 /-! ### Nicht-Leerheit: Die Belegung des Aufsatzes -/
 
 /-- Die ausdrücklichen Annahmen und Regeln des Aufsatzes sind gleichzeitig erfüllbar, und zwar mit allen
-    Folgerungen und den stillschweigenden Annahmen; kein Widerspruch im Aufsatz selbst (die Sätze oben sind
-    nicht leer). -/
+    Folgerungen und den ergänzten Annahmen. Das zeigt, dass die Hypothesen der Sätze oben nicht leer sind; es ist
+    **kein** Nachweis, dass der Aufsatz widerspruchsfrei argumentiert (die Felder sind unverbundene Aussagen, jede
+    Belegung der Folgerungen auf `True` genügt). -/
 theorem praemissen_erfuellbar :
     Ausdruecklich huberWelt ∧ huberWelt.systematikSpricht ∧ huberWelt.teleologieSpricht ∧
       huberWelt.guteGruende ∧ huberWelt.kschgUeberwiegen ∧ K_344 huberWelt :=
@@ -546,7 +566,8 @@ theorem fertigparkett_weicht_ab (w : Wertung) (hw : w.grenzePromille < 333) :
   exact (fertigparkett_je_nach_lesart w hw).2.1
 
 /-- **Pkw eines Freiberuflers** (200 Promille angenommen): Hubers These ergibt Verbraucher, der OGH
-    (5 Ob 113/09t: Hilfs- und Nebengeschäft; Gruber-Kriterium mit Grenze unter 200) Unternehmer. -/
+    (Gruber-Kriterium mit Grenze unter 200 Promille) Unternehmer. 5 Ob 113/09t (Reparatur eines auch beruflich
+    genutzten Oldtimer-Pkw, Hilfs- und Nebengeschäft) nennt keinen Zweckanteil und ist kein Kauf. -/
 theorem pkw_weicht_ab (w : Wertung) (hw : w.grenzePromille < 200) :
     (∀ R : Regel, HuberHinreichend R → R pkwFreiberufler = true) ∧
     einordnung .vernachlaessigbar w pkwFreiberufler = .gesamtUnternehmer := by

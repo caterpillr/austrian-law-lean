@@ -37,22 +37,25 @@ Regeln `R_…`. Geprüft wird, was aus was folgt, nicht ob die Auslegung stimmt.
 ## Befunde (1) bis (4), mit Satznamen
 
 1. **Welche Folgerung aus welchen Prämissen.** Drei unabhängige Stützen für „die Überwiegensregel spricht für die
-   Verbrauchereigenschaft“: Systematik (`systematik_spricht_fuer_ueberwiegen`, acht Prämissen), Zweck
+   Verbrauchereigenschaft“: Systematik (`systematik_spricht_fuer_ueberwiegen`, sieben Annahmen und drei Regeln), Zweck
    (`telos_spricht_fuer_ueberwiegen`, zwei), Abwehr des Gruber-Tests (`gruber_nicht_per_se`, zwei). Daraus folgt nur
    „gute Gründe“ (`gute_gruende_aus_systematik`, `gute_gruende_aus_teleologie`); zur Regel für § 1 KSchG wird es erst
    bedingt: falls die Richtlinie das Überwiegen verlangt (`kschg_bedingt`).
-2. **Stillschweigende Prämissen.** (a) Objektive Kohärenzgründe genügen ohne subjektiven Willen
-   (`objektiv_genuegt_ist_noetig`; S. 106 stellt fest, es gebe keine subjektiven Anhaltspunkte). (b) Von „gute Gründe“
+2. **Lücken und ergänzte Prämissen.** (a) Objektive Kohärenzgründe genügen ohne subjektiven Willen
+   (`objektiv_genuegt_ist_noetig`; S. 106 stellt fest, es gebe keine subjektiven Anhaltspunkte; Huber stellt die Frage selbst, S. 99,
+   und antwortet mit der Vereinigungstheorie, S. 99 f, 106: Lücke im Schluss, kein Schweigen; das Gegenmodell bestätigt nur, dass die
+   Formalisierung das Disjunkt in `R_kohaerenz` braucht). (b) Von „gute Gründe“
    zum Inhalt der Richtlinie fehlt die Brücke (`bruecke_fehlt`, `ohne_bruecke_nicht_unbedingt`, `kschg_unbedingt`; S. 107
    überlässt die Frage dem EuGH, Fn 130 setzt den Inhalt voraus). (c) Die These „nicht überwiegend ⇒ Verbraucher“ ist nur
    hinreichend; den Gegenschluss „überwiegend ⇒ Unternehmer“ enthält sie nicht (`these_bestimmt_lesart_nicht`).
-   (d) „Unabhängig davon, ob § 344 UGB analog gilt“ setzt voraus, dass § 344 UGB nur die Beweislage und nicht die Schwelle
-   betrifft (`huber_praemissen_unvertraeglich_mit_344`, `unabhaengig_von_344`).
-3. **Überflüssige Prämissen.** Für „gute Gründe“ genügt Systematik allein oder Zweck allein
+   (d) „Unabhängig davon, ob § 344 UGB analog gilt“: Huber nennt § 344 selbst Zweifelsregel (S. 110) und stützt die Unabhängigkeit
+   auf den Vorrang der richtlinienkonformen Auslegung; die Abhängigkeit von „nur Beweislage“ entsteht erst durch `K_344`, eine Regel der
+   Formalisierung, nicht des OGH (`huber_praemissen_unvertraeglich_mit_344`, `unabhaengig_von_344`).
+3. **Überflüssige Prämissen.** Für „gute Gründe“ genügt in der Formalisierung Systematik allein oder Zweck allein (Disjunktion in `R_guteGruende` ist Lesart der Formalisierung)
    (`gute_gruende_aus_systematik`, `gute_gruende_aus_teleologie`). Die fehlende ausdrückliche Anordnung zur
    rechtsaktübergreifenden Auslegung (S. 102, 106) und der subjektive Wille kommen in keinem Schluss vor
    (`systematik_spricht_fuer_ueberwiegen`). Für das schwächere „zulässig“ genügen Mindestharmonisierung und Wortsinn
-   (`zulaessig_ueber_mindestharmonisierung`); der ganze Abschnitt IV.A ist dafür entbehrlich.
+   (`zulaessig_ueber_mindestharmonisierung`); `R_mindest` ist nicht Hubers Schluss (ein Satz, S. 107 f); für ihre eigentliche Folgerung (Vorrang) ist IV.A nicht entbehrlich.
 4. **Abweichung von Modell und Rechtsprechung.** Hubers These (bis zur Hälfte beruflich: Verbraucher) ist mit dem
    Gruber-Test unvereinbar, sobald „ganz untergeordnet“ weniger als die Hälfte heißt (`these_unvereinbar_mit_gruber`,
    `these_vertraeglich_mit_grosser_grenze`). Beispiele: Fertigparkett (`fertigparkett_weicht_ab`, 333 Promille
@@ -84,7 +87,7 @@ Weitere Sätze des Modells: Inklusionen (`inklusion_kette`, nur mit `grenzePromi
   Keine Vollständigkeitsgarantie (RIS-Volltextsuche).
 * **Unionsrecht jünger als der Aufsatz:** Erwägungsgrund 22 RL (EU) 2019/771 (Warenkauf) und Erwägungsgrund 17
   RL (EU) 2019/770 überlassen die Frage den Mitgliedstaaten. Die Verbrauchsgüterkauf-RL 1999/44/EG, an deren Inhalt
-  Hubers richtlinienkonforme Auslegung hängt, ist ersetzt (`nach_richtlinie_2019_771_greift_vorrang_nicht`);
+  Hubers richtlinienkonforme Auslegung hängt, ist ersetzt (`nach_richtlinie_2019_771_greift_vorrang_nicht` zeigt nur Erfüllbarkeit, das Feld `rlFreistellung` hängt nicht an `rlVerlangtUeberwiegen`);
   § 1 Abs 1 VGG verweist auf § 1 KSchG.
 
 ## Offene Punkte
@@ -92,6 +95,7 @@ Weitere Sätze des Modells: Inklusionen (`inklusion_kette`, nur mit `grenzePromi
 * Ob Hubers Annahmen wahr sind, prüft die Formalisierung nicht; die Wahl von 333 und 200 Promille ist angenommen.
 * Ob die Verbrauchereigenschaft unionsrechtlich einheitlich zu bestimmen ist: keine EuGH-Entscheidung zum Warenkauf
   gesucht oder bekannt.
+* Aufspaltung: 4 Ob 121/19a und 6 Ob 119/21z lehnen die Teilung ab; Kronthaler/Schwangler nur aus Huber Fn 154 (dort S. 251).
 * Spannungen im Modul (`## Spannungen`): § 1 KSchG nennt keine Schwelle, der OGH zwei; § 344 UGB (Unternehmer) gegen
   Gruber Rn 50 (Verbraucher) im Zweifel; Erwägungsgrund 17 gegen Erwägungsgrund 22.
 * Literaturstand im Aufsatz (P. Bydlinski, Zehentmayer, Kronthaler/Schwangler, Kerschner) nicht im Original gelesen und

@@ -74,7 +74,9 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
   Geschäft sowohl im privaten als auch im Unternehmensinteresse, kommt § 344 UGB zum Tragen“. Beisatz T3:
   das Gruber-Kriterium („ganz untergeordnete Rolle“). Beisatz T5: Ob der berufliche Zweck „tatsächlich nur
   eine ganz untergeordnete Rolle spielt, hängt ausschließlich von den Umständen des Einzelfalls ab“.
-* **OGH 5 Ob 113/09t, 24. 11. 2009** (Pkw): Zu den Hilfs- und Nebengeschäften eines Unternehmers zählt
+* **OGH 5 Ob 113/09t, 24. 11. 2009** (Reparatur eines Oldtimer-Pkw durch einen Architekten, der ihn auch
+  beruflich nutzte; kein Kauf, kein Zweckanteil festgestellt; entscheidend war, dass „gänzlich oder doch fast
+  ausschließlich“ private Verwendung nicht einmal behauptet wurde): Zu den Hilfs- und Nebengeschäften eines Unternehmers zählt
   „auch ein für Unternehmenszwecke eines Freiberuflers verwendetes Kraftfahrzeug“.
 * **OGH RS0062319** (zu § 344 UGB): „Die Vermutung des § 344 Abs 1 HGB wird nur dadurch widerlegt, dass
   nachgewiesen wird, dass das Geschäft nach objektiven Kriterien (Verkehrsauffassung) ein Privatgeschäft
@@ -85,8 +87,8 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
   Vater privat): „Gehört aber ein Geschäft teils zur privaten, teils zur unternehmerischen Sphäre, so
   ist es zur Gänze als Unternehmensgeschäft zu werten (RS0115515; vgl RS0065380, RS0112255 [T2]).“
 * **OGH RS0065380** (zu § 1 Abs 2 KSchG): Wer nicht als Unternehmer auftritt, ist prima facie als
-  Verbraucher anzusehen; dem Unternehmer obliegt, wenn die selbständige Tätigkeit feststeht, der
-  Nachweis, „dass das konkrete Geschäft nicht beim Betrieb seines Unternehmens, sondern im Bereich der
+  Verbraucher anzusehen; wenn der klagende Unternehmer die selbständige Tätigkeit des Vertragspartners nachweist, hat dieser (der sich auf die Verbrauchereigenschaft beruft) zu beweisen,
+  „dass das konkrete Geschäft nicht beim Betrieb seines Unternehmens, sondern im Bereich der
   Privatsphäre abgeschlossen worden ist, weil gleich der Vermutung des § 344 HGB davon ausgegangene
   werden darf, dass jedes Geschäft eines Unternehmers im Zweifel im Unternehmensbereich abgeschlossen
   wird.“
@@ -96,8 +98,8 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
   einheitlichen Rechtsverhältnis kommt eine kompetenzrechtliche Aufteilung in einen unter das
   allgemeine Zuständigkeitsrecht fallenden und einen unter den Verbrauchergerichtsstand zu
   subsumierenden Teil nicht in Betracht“.
-* **OGH RS0129424** (zu § 932 Abs 2 ABGB; 9 Ob 64/13x, 7 Ob 94/14w, 3 Ob 213/15t, 3 Ob 200/25w,
-  9 Ob 9/26b): Die „richtlinienkonforme Auslegung des § 932 Abs 2 ABGB ist auf Verträge zwischen
+* **OGH RS0129424** (zu § 932 Abs 2 ABGB; 9 Ob 64/13x, 7 Ob 94/14w, 3 Ob 213/15t, 1 Ob 209/16s,
+  5 Ob 118/21w, 3 Ob 200/25w, 9 Ob 9/26b): Die „richtlinienkonforme Auslegung des § 932 Abs 2 ABGB ist auf Verträge zwischen
   Unternehmern und Verbrauchern (§ 1 KschG) beschränkt“ („gespaltene Auslegung“: das ist etwas anderes
   als die Aufspaltung eines Vertrags nach Zwecken).
 
@@ -105,8 +107,10 @@ steht; Folgerungen sind als **Anwendung** gekennzeichnet.
 Dezember 2026 weder das Überwiegen als Maßstab für § 1 KSchG übernommen noch das Gruber-Kriterium für
 das Verbrauchergeschäft aufgegeben noch sich mit der Gegenansicht auseinandergesetzt. Er bleibt bei
 (a) dem Gruber-Kriterium im Gerichtsstand (6 Ob 119/21z und die drei Parallelentscheidungen vom
-November und Dezember 2021), (b) § 344 UGB samt Gruber-Kriterium beim materiellen Verbrauchergeschäft (jüngste im
-Rechtssatz RS0065326 geführte Entscheidung 8 Ob 46/17y, 2017) und (c) dem Satz „zur Gänze als
+November und Dezember 2021), (b) § 344 UGB beim materiellen Verbrauchergeschäft (jüngste im Rechtssatz RS0065326 geführte
+Entscheidung 8 Ob 46/17y, 2017; sie betrifft eine GmbH & Co KG, wiederholt nur § 344 UGB [Beisatz T2] und nennt Gruber nicht; das
+Gruber-Kriterium [Beisatz T3] tragen im Rechtssatz nur 5 Ob 113/09t und 6 Ob 238/10h, im Entscheidungstext wendet es zuletzt
+7 Ob 94/14w an, 2015) und (c) dem Satz „zur Gänze als
 Unternehmensgeschäft“ (4 Ob 121/19a, 2019). Eine Entscheidung, die die Frage ausdrücklich unter
 Hinweis auf Erwägungsgrund 17 der Verbraucherrechte-RL behandelt, wurde nicht gefunden (Suche nach
 „Erwägungsgrund 17“, „Überwiegensregel“, „Dual-use“; die Suche ist keine Vollständigkeitsgarantie).
@@ -145,7 +149,10 @@ Tragen“; widerlegt wird nur bei objektiver Privatheit, die dem Kontrahenten �
 (RS0062319). Dagegen EuGH C-464/01, Rn 50 (Gerichtsstand): Fehlt der Beweis eines nicht ganz
 untergeordneten beruflichen Zwecks, „ist dieser Vertrag grundsätzlich als Verbrauchervertrag [...]
 anzusehen“, und der OGH wendet das im Gerichtsstand an (6 Ob 119/21z: „Ein non liquet geht [...] zu Lasten
-des Vertragspartners des Verbrauchers“).
+des Vertragspartners des Verbrauchers“). **Einschränkung:** Nach Rn 46 (und 6 Ob 119/21z unmittelbar davor)
+obliegt der Person, die sich auf den Verbrauchergerichtsstand beruft, der Beweis, dass der berufliche Zweck „nur eine
+ganz untergeordnete Rolle spielt“; der Gegensatz zu § 344 UGB betrifft deshalb nur die Lage, in der objektiv kein nicht
+ganz untergeordneter beruflicher Zweck bewiesen ist, nicht jeden Zweifel (die Beweislage ist nicht modelliert).
 
 **Modell:** `zweifel344` und `zweifelGruber` geben bei demselben Beweisstand entgegengesetzte Ergebnisse
 (`zweifel_gegensaetzlich`). Der OGH begründet die Gruber-Linie im Fertigparkett-Fall zugleich mit § 344 UGB
@@ -293,8 +300,10 @@ inductive Einordnung where
 def einordnung (l : Lesart) (w : Wertung) (z : Zweckanteil) : Einordnung :=
   if verbraucherGanz l w z then .gesamtVerbraucher else .gesamtUnternehmer
 
-/-- Aufspaltung bei teilbarer Leistung (Lehre, nicht Rechtsprechung: Kronthaler und Schwangler, RdW 2016,
-    249; hier nur als Lesart): Ist die Leistung teilbar und der Zweck wirklich gemischt (weder 0 noch 1000
+/-- Aufspaltung bei teilbarer Leistung (Lehre; Kronthaler und Schwangler, RdW 2016, nur nach der Wiedergabe bei
+    Huber, ALJ 2018, Fn 154 [dort „RdW 2016, 251“], im Original nicht gelesen; hier nur als Lesart). Die
+    Rechtsprechung folgt dem nicht: 4 Ob 121/19a (zwei Geräte in einem Geschäft, eines privat: „zur Gänze als
+    Unternehmensgeschäft“) und 6 Ob 119/21z (keine Aufteilung im Verbrauchergerichtsstand). Ist die Leistung teilbar und der Zweck wirklich gemischt (weder 0 noch 1000
     Promille), wird der Vertrag geteilt; sonst gilt die Rückfalllesart. -/
 def einordnungMitAufspaltung (rueckfall : Lesart) (w : Wertung) (teilbar : Bool) (z : Zweckanteil) :
     Einordnung :=
