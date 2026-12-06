@@ -91,7 +91,14 @@ abgeschlossene Kalenderjahre“ verlangt (§ 1 Abs 1 SteuerreportingVO, BGBl. II
 EStG die „für den Verlustausgleich im Rahmen der Veranlagung zur Verfügung stehenden Verluste“ eines
 Kalenderjahres ausweisen lässt; ein Verlustabzug früherer Jahre ist nur für ordnungsmäßig ermittelte Verluste
 vorgesehen (§ 18 Abs 6 EStG). Eine Regel, die ausdrücklich sagt, dass der offene Rest am 31. Dezember für den
-Ausgleich der Bank verfällt oder ins Folgejahr geht, fand sich weder im Gesetz noch im Erlass. Jedes Jahr beginnt
+Ausgleich der Bank verfällt oder ins Folgejahr geht, fand sich weder im Gesetz noch im Erlass. Die
+Informationsseite des BMF „Verluste aus der Veräußerung von Kapitalvermögen und Derivaten (§ 27 Abs 8 EStG,
+EStR 2000 Rz 6231 ff)“ (bmf.gv.at, gelesen am 6. Dezember 2026; Verwaltungsinformation, kein Erlass, bindet kein
+Gericht) sagt allgemein: „Verluste aus der Veräußerung von Kapitalanlagen können nur mit gleichartig
+besteuerten Überschüssen aus Kapitalvermögen im selben Jahr verrechnet werden.“ Das stützt das Kalenderjahr
+als Grenze des Verlustausgleichs, sagt aber nichts zum offenen Rest bei der Bank am 31. Dezember (die Seite
+spricht nur bei stillen Beteiligungen von einer Verrechnung „in den Folgejahren“, so auch § 27 Abs 8 Z 2
+EStG). Jedes Jahr beginnt
 daher im Modell mit leerem Konto (`lauf` je Jahr aufrufen, `neues_jahr_leeres_konto`); ein am Jahresende offener
 Verlust bleibt nur für die Veranlagung (§ 97 Abs 2) übrig. „Zeitgleich“ ist als „vor dem nächsten Geschäft“
 behandelt. Alle Beträge in Cent.

@@ -87,6 +87,23 @@ Alle Zitate sind aus dem RIS gelesen.
   weil sich die Behörde mit dem Vorbringen einer Spontanversammlung nicht auseinandergesetzt und
   „keinerlei Abwägung zwischen der Schwere der Grundrechtsbeeinträchtigung einerseits und dem Gewicht der
   öffentlichen Ordnung vorgenommen“ hatte (dort ging es um Lärm durch Ausrufe, nicht um die Anzeige).
+  **Materialien zur 48-Stunden-Frist** (Initiativantrag 2063/A XXV. GP, S. 3, „Zu Z 1 (§ 2 Abs. 1)“, zu
+  BGBl. I Nr. 63/2017, von parlament.gv.at gelesen): „Davon unberührt bleibt, dass es sogenannte
+  Spontanversammlungen, wie sie bereits in der Judikatur ihren Niederschlag gefunden haben, geben kann und
+  diese nicht an die 48-Stunden-Frist gebunden sein sollen.“ Das sagt, dass die Frist für Spontanversammlungen
+  nicht gelten soll; ob eine unterlassene Anzeige straflos ist und welche kürzere Anzeige verlangt wird, sagt
+  der Text nicht. **VwGH 22. 3. 2018, Ra 2017/01/0359** (Entscheidungstext, Rn 14 und 15): Spontanversammlungen
+  sind „solche Versammlungen, die sich ohne vorherige Einladung oder sonstige Absprache bilden“; „Nach der
+  Rechtsprechung des Verfassungsgerichtshofes liegt eine Spontanversammlung darüber hinaus auch dann vor, wenn
+  die fristgerechte Anzeige nach § 2 Abs. 1 VersG bei der Behörde unmöglich ist, ohne den Versammlungszweck zu
+  gefährden“. Ob eine vorlag, ließ sich dort nicht beurteilen (Rn 16), die Strafbarkeit wurde nicht entschieden
+  (die Bestrafung scheiterte an der Veranstaltereigenschaft). **Landesverwaltungsgerichte** (bindet Höchstgerichte
+  nicht): LVwG Tirol 5. 5. 2025, LVwG-2025/47/0557-3, und LVwG Niederösterreich 29. 8. 2025, LVwG-S-855/001-2025,
+  prüfen bei einem Einwand „Spontanversammlung“ einen Schuldausschließungs- oder Rechtfertigungsgrund (§ 6 VStG:
+  das Unterlassen der Anzeige könne gerechtfertigt sein, „wenn es unbedingt notwendig ist, um die Versammlung in der
+  beabsichtigten Weise durchzuführen“) und verneinen ihn in beiden Fällen (Tirol: „Aus Sicht des erkennenden Gerichts
+  lag keine Gefährdung des Versammlungszwecks vor“); beide Beschwerden wurden abgewiesen. Eine Entscheidung, die
+  eine unterlassene Anzeige einer echten Spontanversammlung für straflos erklärt, wurde nicht gefunden.
 * **Ausnahme für Kultus (§ 5).** LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025 (Entscheidungstext; Landesverwaltungsgericht,
   bindet den VfGH und VwGH nicht): Eine angezeigte Gebetswache vor einem Ambulatorium ist eine Versammlung, aber
   keine „in der hergebrachten Art“ stattfindende Kultusversammlung; „Allerdings sind Versammlungen oder Aufzüge
@@ -147,6 +164,9 @@ der Untersagung.
   Es wurde keine Entscheidung gefunden, die die Strafbarkeit der unterlassenen Anzeige einer
   Spontanversammlung entscheidet. VfGH B2229/94 sagt, dass sie Versammlungen sind, und überlässt es im
   Entscheidungstext dem Einzelfall, ob ein Schuldausschließungs- oder Rechtfertigungsgrund vorliegt.
+  Die Materialien zu BGBl. I Nr. 63/2017 (IA 2063/A XXV. GP) wollen Spontanversammlungen nicht an die
+  48-Stunden-Frist binden; die Landesverwaltungsgerichte behandeln die Frage als Rechtfertigung nach § 6 VStG im
+  Einzelfall (siehe oben). Das Modell bleibt deshalb bei `offenSpontanversammlung`.
 * **Strafrahmen (`paragraph19_strafrahmen`):** Geldstrafe bis 720 Euro, Arrest bis sechs Wochen.
 * **Verlassenspflicht trifft alle Anwesenden (`verlassenspflicht_alle_anwesenden`):** auch Beobachter
   (VfGH B1359/11), sobald die Versammlung aufgelöst ist.

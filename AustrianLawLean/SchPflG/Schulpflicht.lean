@@ -92,8 +92,14 @@ das Lebensjahr ist ‚mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages 
 Amtsportals oesterreich.gv.at (Verwaltungsauskunft, **keine Rechtsnorm**, bindet weder Gericht noch
 Behörde): ‚Ein Lebensjahr ist mit Ablauf des dem Geburtstag vorangehenden Tages vollendet. Daher beginnt
 für ein am 1. September geborenes Kind die Schulpflicht mit seinem 6. Geburtstag.‘ Sie stimmt mit
-Annahme 2 überein. Eine Entscheidung, ein Erlass oder Materialien zu dieser Frage wurden nicht gefunden
-(Issue 80, teilweise).
+Annahme 2 überein. Der VwGH sagt zu § 2 Abs 1 (VwGH 2008/10/0332, 29. 1. 2009, Rechtssatz
+`ECLI:AT:VWGH:2009:2008100332.X02`; der Sachverhalt betrifft ein am 3. November 2002 geborenes Kind, also
+nicht den 1. September): „Die allgemeine Schulpflicht beginnt gemäß § 2 Schulpflichtgesetz ab dem der Vollendung
+des sechsten Lebensjahres folgenden 1. September. Ein Kind, welches das sechste Lebensjahr erst nach dem 1.
+September vollendet, ist im betreffenden Schuljahr daher nicht schulpflichtig.“ Das schließt ein Kind aus, das
+das Lebensjahr nach dem 1. September vollendet; wann ein am 1. September geborenes Kind (Vollendung mit Ablauf des
+31. August, VwGH 95/08/0240) beginnt, sagt es nicht ausdrücklich, es stützt aber Annahme 2. Eine Entscheidung zu
+genau diesem Geburtstag, ein Erlass oder Materialien dazu wurden nicht gefunden (Issue 80, teilweise).
 
 ## Befunde
 

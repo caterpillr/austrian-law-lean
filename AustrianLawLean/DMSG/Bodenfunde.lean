@@ -96,6 +96,16 @@ einen Tag, ändert sich das Fristende; der Samstag ist der empfindliche Punkt.
   Beibehaltung der bestehenden Systematik‘, die Erhaltungspflicht in § 4 Abs 1 und die Streichung des
   Abs 6 (Issue 83, teilweise). Zum Verfall nach § 37 Abs 3 DMSG fand sich weder beim VwGH noch bei den
   Landesverwaltungsgerichten eine Entscheidung (RIS, Abfrage 5. Dezember 2026).
+  Zum allgemeinen Verhältnis von § 17 Abs 1 VStG zu Sonderregeln gibt es Rechtssätze des VwGH: VwGH
+  Ra 2019/02/0022, 22. 10. 2019 (`ECLI:AT:VWGH:2019:RA2019020022.L02`): „Nach seiner Textierung kommt § 17 Abs. 1
+  VStG subsidiärer Charakter zu; der Materiengesetzgeber einer Verwaltungsvorschrift kann auch von § 17 Abs. 1
+  VStG Abweichendes normieren und zwar - aufgrund der Wortfolge "nicht anderes bestimmen" - ohne Bindung an die strengen Anforderungen des Art. 11 Abs. 2 B-VG […]. Damit steht es dem Materiengesetzgeber jedenfalls auch offen, abweichende
+  Umschreibungen verfallsbedrohter Gegenstände vorzusehen oder den Verfall auf Gegenstände des Täters oder
+  Mitbeschuldigten einzuschränken.“ (dort zum Wiener Wettengesetz von 1919). VwGH 2000/05/0240, 21. 11. 2000
+  (`ECLI:AT:VWGH:2000:2000050240.X02`, zu § 3c Abs 1 Slbg LPolG): „‚Anderes bestimmen‘ insbesondere jene
+  Verwaltungsvorschriften, die den Verfall nicht als Strafe, sondern als verwaltungspolizeiliche Maßnahme, im
+  Besonderen als Sicherungsmittel gestalten, das nach den Verfahrensvorschriften des AVG zu verwirklichen ist.“ Beide Entscheidungen betreffen andere Gesetze und sagen
+  nicht, ob § 37 Abs 3 Satz 2 DMSG eine solche abweichende Bestimmung ist; die Frage bleibt offen.
 
 ## Nicht modelliert
 

@@ -117,6 +117,14 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   Anwendung des Abs 2 Z 2 auf die Fondseinkünfte nicht belegt (Rz 149 verlangt ein einem öffentlichen
   Angebot gleichkommendes Angebot des Fondsanteils). Eine VwGH-Entscheidung dazu wurde nicht gefunden;
   die InvFR wurden nur in der Ausgabe vom 19. Juli 2018 gelesen, spätere Änderungen sind nicht geprüft.
+  Im Normtext selbst steht in § 27a Abs 1 (`NOR40263362`, vorletzter Satz, so schon in der Fassung vom
+  31. 12. 2017): „Auf tatsächlich ausgeschüttete und als ausgeschüttet geltende Erträge aus Einkünften im
+  Sinne des § 27 aus einem § 186 oder § 188 des Investmentfondsgesetzes 2011 oder einem § 40 oder § 42 des
+  Immobilien-Investmentfondsgesetzes unterliegenden Gebilde ist Z 2 anzuwenden.“ Das nennt für Ausschüttungen
+  (nicht für den Verkauf von Anteilen) den Satz von 27,5 % ohne Bedingung zum Angebot; wie sich der Satz zur
+  Ausnahme in Abs 2 („Abs. 1 gilt nicht für […]“) und zu Abs 2a verhält, sagt der Wortlaut nicht, und eine
+  Entscheidung dazu gibt es im RIS nicht (VwGH `EStG 1988 §27a Abs2`: 7 Rechtssätze, alle zu Ro 2019/15/0184
+  und zu Derivaten nach Abs 2 Z 7, abgefragt 6. Dezember 2026).
 * **Der Verlust bei einem Derivat kommt zustande, wenn der Differenzausgleich kleiner als die
   Anschaffungskosten ist (`derivat_differenzausgleich_verlust`)**, die Prämie beim Verfall des
   Optionsrechts ist voller Ertrag des Stillhalters (`derivat_stillhalter_verfall`).

@@ -57,6 +57,10 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
   1 % € 140,--“. Das ist die Lesart des Modells (1 Prozent nur vom Teil über 14 600 Euro); die Auslegung war
   dort nicht streitig und wird nicht begründet. Eine Entscheidung des VwGH oder eines Verwaltungsgerichts
   dazu fand sich nicht.
+* **BMF, Seite „Bodenwertabgabe“** (bmf.gv.at, gelesen am 6. Dezember 2026; Verwaltungsinformation, kein
+  Erlass, bindet kein Gericht): „Der Steuersatz beträgt 1 Prozent des 14.600 Euro übersteigenden
+  Einheitswertes.“ Die Finanzverwaltung rechnet also auch nach der Überschusslesart; eine gerichtliche
+  Entscheidung ist das nicht (Issue 89, teilweise).
 
 ## Befunde
 
