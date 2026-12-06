@@ -672,3 +672,5 @@ import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Grundlagen.Unionsrecht
+import AustrianLawLean.Fragen.Arbeitsvertragscheck
+import AustrianLawLean.Pruefungen.Arbeitsvertragscheck

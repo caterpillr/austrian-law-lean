@@ -1032,6 +1032,7 @@
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
@@ -2125,7 +2126,11 @@
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12092389"
       ]
     },
     {
@@ -2184,9 +2189,14 @@
       ],
       "notiz": "Altfassung NOR40198684 (bis 30.6.2025, mit Saisonbranchen-KV-Ausnahme) und Zwischenfassung NOR40273790 (1.7.-31.12.2025) als Vorher-Vergleich in Aenderungen.lean dokumentiert; ab 1.1.2026 neu Abs 6 für freie Dienstnehmer (§ 4 Abs 4 ASVG).",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12018892",
+        "NOR40273790"
       ]
     },
     {
@@ -2199,6 +2209,7 @@
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
@@ -2212,6 +2223,7 @@
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
@@ -2236,7 +2248,8 @@
       "dokumentnummer": "NOR12097976",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -2247,7 +2260,8 @@
       "dokumentnummer": "NOR12097982",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -2260,7 +2274,8 @@
         "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -2273,7 +2288,11 @@
         "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40090338"
       ]
     },
     {
@@ -2286,7 +2305,11 @@
         "AustrianLawLean/AZG/Arbeitszeit.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12113699"
       ]
     },
     {
@@ -2299,7 +2322,11 @@
         "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40166321"
       ]
     },
     {
@@ -2312,7 +2339,11 @@
         "AustrianLawLean/AZG/Ruhezeiten.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12113701"
       ]
     },
     {
@@ -2324,7 +2355,11 @@
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
         "AustrianLawLean/Faelle/Werkstattverkauf.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40142985"
       ]
     },
     {
@@ -14458,7 +14493,11 @@
       "dokumentnummer": "NOR40177160",
       "dateien": [
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075982"
       ]
     },
     {
@@ -14469,7 +14508,11 @@
       "dokumentnummer": "NOR40177161",
       "dateien": [
         "AustrianLawLean/AVRAG/Ausbildungskosten.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075983"
       ]
     },
     {
@@ -14479,7 +14522,8 @@
       "nummer": "2e",
       "dokumentnummer": "NOR40177163",
       "dateien": [
-        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean"
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "notiz": "nur zitiert (Mäßigungsrecht), nicht modelliert"
     },
@@ -14538,7 +14582,11 @@
       "dokumentnummer": "NOR40177169",
       "dateien": [
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR40075899"
       ]
     },
     {
@@ -14549,7 +14597,8 @@
       "dokumentnummer": "NOR40177170",
       "dateien": [
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -16183,10 +16232,14 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "NOR40263249",
+      "historisch": [
+        "NOR12064605",
+        "NOR12065686"
+      ],
       "dateien": [
         "AustrianLawLean/ZDG/Dauer.lean"
       ],
-      "notiz": "Abs 1 und 2 zitiert"
+      "notiz": "Abs 1 und 2 zitiert; Vorfassungen NOR12064605 (Fassung 1. 1. 1996) und NOR12065686 (Fassung 1. 1. 1997) zum Abs 2 zitiert"
     },
     {
       "kurz": "APSG",
@@ -18088,7 +18141,8 @@
       "dokumentnummer": "NOR40108842",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "notiz": "Z 1 zitiert, Z 2 bis 7 genannt"
     },
@@ -19631,6 +19685,63 @@
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ],
       "notiz": "Art I (BGBl. Nr. 744/1994)"
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12092388",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "kurz": "AngG",
+      "gesetzesnummer": "10008069",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12092407",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Mäßigungsrecht, nur genannt"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1158",
+      "dokumentnummer": "NOR40198683",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "historisch": [
+        "NOR12018891"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "2g",
+      "dokumentnummer": "NOR40177165",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Pauschalentgelt, ab 1.1.2016"
+    },
+    {
+      "kurz": "AVRAG",
+      "gesetzesnummer": "10008872",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40279649",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ],
+      "notiz": "Inkrafttreten Abs 1 Z 32, 34, 57 (Stichtage)"
     }
   ],
   "judikatur": [
@@ -19941,7 +20052,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "gesichtet": []
     },
@@ -19968,7 +20080,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "gesichtet": []
     },
@@ -21480,6 +21593,7 @@
       "norm": "UrlG §4",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/UrlG/Anspruch.lean"
       ]
     },
@@ -21949,7 +22063,8 @@
       "norm": "AVRAG §2d",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/AVRAG/Ausbildungskosten.lean"
+        "AustrianLawLean/AVRAG/Ausbildungskosten.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -21965,7 +22080,8 @@
       "norm": "AngG §36",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean"
+        "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     },
     {
@@ -23417,8 +23533,9 @@
       "norm": "ABGB §879",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
-        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -23459,6 +23576,14 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/Grundlagen/Unionsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ]
     }
   ],
