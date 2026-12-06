@@ -114,7 +114,13 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
   als die bis Vertragsende anfallenden Restentgelte für den Dienst, je nachdem, welcher niedriger ist“.
   Das Beispiel (510 Euro im siebenten Monat = 720 · 17/24) liegt genau auf diesem Zeitanteilswert, die
   Lesart „Ausgangswert“ verstößt also nicht gegen die Obergrenze; die Lesart „Pauschale“ (150 Euro) bleibt
-  darunter. Beide Lesarten sind damit mit der Richtlinie vereinbar; entschieden ist die Frage nicht.
+  darunter. Beide Lesarten sind damit mit der Richtlinie vereinbar; entschieden ist die Frage nicht. **Verwaltungsauffassung (keine Quelle für die Auslegung, bindet Gerichte nicht):** Die
+  Regulierungsbehörde RTR beschreibt auf ihrer Seite „Berechnung der Abschlagszahlung“ (gelesen am
+  6. 12. 2026, `rtr.at/TKP/…/abschlagszahlung.de.html`) die zweite Lesart: „Nach sechs Monaten: Die 50
+  Prozent des Ausgangswertes werden nochmals um eine weitere Abschlagszahlung reduziert“, und „Die
+  finale Abschlagszahlung ergibt sich wie folgt: Der in Punkt 2.a ermittelte Wert minus dem in Punkt 2.b
+  ermittelten Wert.“ Das entspricht der Lesart „Pauschale“, nicht dem Modell. Eine Entscheidung eines
+  Gerichts dazu gibt es weiter nicht (`ris.py judikatur "TKG 2021 §135"`, Justiz: 0 Treffer).
 * **Obergrenze und Gerät (`abschlag_hoechstens_restentgelte`, `abschlag_ohne_endgeraet`):** Der Abschlag
   überschreitet nie die restlichen Monatsentgelte bis zum Ende der Mindestvertragsdauer, und ohne
   behaltenes Endgerät gibt es keinen (Abs 12 und 13).

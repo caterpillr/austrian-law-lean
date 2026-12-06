@@ -48,12 +48,24 @@ Abfrage: `ris.py judikatur "WaffG §23" --gericht Vwgh --text` (die ersten zehn 
   Sportschützen „ein Rechtsanspruch darauf geschaffen“ worden, „stufenweise […] eine höhere Anzahl […]
   bis zu einer Gesamtanzahl von höchstens zehn“ zu erhalten; eine darüber hinausgehende Anzahl stehe
   „im Ermessen der Behörde“, wenn eine gesonderte Rechtfertigung glaubhaft gemacht wird. Das Modell
-  folgt dem (`mitRechtfertigung` ist ein Ermessensrahmen). Der VwGH spricht von der „erstmaligen
-  Festsetzung“, § 23 Abs 2 Satz 2 vom Zeitpunkt der „Ausstellung der unbefristeten Bewilligung“; das
-  Modell nimmt den Wortlaut des Gesetzes (Parameter `jahreSeitUnbefristeterBewilligung`). Die
-  Wendung steht im Entscheidungstext nur in der Wiedergabe der Rechtslage; entschieden wurde dort
-  nicht, ab wann bei einer zuerst befristeten Karte die fünf Jahre laufen. Bei dieser Frage
-  bleibt das Modell eine Lesart des Wortlauts.
+  folgt dem (`mitRechtfertigung` ist ein Ermessensrahmen). Der VwGH gibt hier die bis zum 27. April 2026
+  geltende Fassung wieder („seit der erstmaligen Festsetzung der Anzahl“); die Fassung des RIS vom
+  1. 3. 2026 hat diese Wendung. Die Novelle BGBl. I Nr. 56/2025 hat sie in
+  § 23 Abs 2 Satz 2 ersetzt: „In § 23 Abs. 2 zweiter Satz wird die Wortfolge „der erstmaligen
+  Festsetzung der Anzahl“ durch die Wortfolge „Ausstellung der unbefristeten Bewilligung“ ersetzt.“
+  (Novellierungsanordnung 53). Sie trat nach § 62 Abs 23 mit dem Zeitpunkt in Kraft, den der
+  Bundesminister für Inneres kundmachte: 28. 4. 2026 (BGBl. II Nr. 96/2026, Anm. 3 zu § 62). Die
+  Materialien (AB 204 BlgNR XXVIII. GP, S 9, „Zu § 23 Abs. 2“): „Die befristete Gültigkeitsdauer von
+  Waffenbesitzkarten oder Waffenpässen im Rahmen der Erstausstellung (siehe § 44c) bewirkt eine
+  fünfjährige ‚Probephase‘ für Personen, die sich eine solche waffenrechtliche Urkunde erstmals
+  zulegen. Das Ende dieser ‚Probephase‘ soll nicht zu einer Erhöhung der Anzahl an erlaubten
+  Schusswaffen im Sinne des § 23 Abs. 2 führen. Die Fünf-Jahres-Frist, nach der die Anzahl an
+  erlaubten Schusswaffen auf höchstens fünf erhöht werden kann, soll daher erst ab Ausstellung der
+  unbefristeten Bewilligung zu laufen beginnen.“ Damit ist für die geltende Fassung bei einer zuerst
+  befristeten Karte entschieden: Die fünf Jahre laufen ab der unbefristeten Bewilligung
+  (`nachFuenfJahren`, Parameter `jahreSeitUnbefristeterBewilligung`). Eine Übergangsregel dazu steht
+  in § 58 Abs 23 bis 38 nicht (die Absätze betreffen andere Gegenstände); Fälle, die vor dem
+  28. 4. 2026 zu beurteilen waren, folgen der alten Fassung, die das Modell nicht abbildet.
 * **VwGH Ra 2026/03/0042** (ECLI:AT:VWGH:2026:RA2026030042.L03): Das Sammeln sei in § 23 Abs 2 „als
   mögliche Rechtfertigung für den Besitz einer höheren Anzahl von Schusswaffen der Kategorie B“
   genannt und in Abs 2c näher geregelt. Im Modell Teil des Parameters `rechtfertigung`.

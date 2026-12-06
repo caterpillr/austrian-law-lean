@@ -105,6 +105,11 @@ Rechtsprechung gefunden.
   änderte § 20 WGG nicht. § 49k Abs 4 MRG gilt für Mietverträge, die „nach dem 31. Dezember 2025 geschlossen oder
   vertraglich oder gesetzlich erneuert werden“. Die Abfrage `ris.py judikatur "WGG §20"` (Justiz, 38 Treffer, die
   ersten zehn gesehen) ergab keine Entscheidung zur lit c.
+  Auch die Erläuterungen der Regierungsvorlage 269 BlgNR XXVIII. GP (S 8 f, „Zu Z 3 bis 5 (§ 29 MRG)“,
+  https://www.parlament.gv.at/dokument/XXVIII/I/269/fname_1718389.pdf) nennen weder § 20 WGG noch gemeinnützige
+  Bauvereinigungen; die Ausnahme bei drei Jahren knüpfe an Vermieter, die „nicht Unternehmer im Sinn des
+  Konsumentenschutzgesetzes sind“, und „Juristische Personen des öffentlichen Rechts gelten immer als
+  Unternehmer.“ Zu den Bauvereinigungen sagen sie nichts; die Frage bleibt offen.
 * **Ausnahmen drücken die Frist nur ab (`ausnahme_nie_mehr`):** Die Ausnahmen aa) bis ee) erlauben eine
   kürzere Befristung, nie eine längere Mindestdauer; bei aa) gilt eine Mindestdauer von zwei Monaten.
 * **Ersatz für Verbesserungen sinkt (abgerundet linear) auf null (`ersatz_le`, `ersatz_mono`):** Bei der

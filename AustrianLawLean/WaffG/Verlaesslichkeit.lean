@@ -76,6 +76,27 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   Zugriff tatsächlich erfolgte, noch ob die Waffe geladen war. Im Modell ein Fall von `prognoseGut :=
   false` (Abs 1 Z 2).
 
+* **VwGH 2000/20/0396** (19. 2. 2004, Waffenpass, ECLI:AT:VWGH:2004:2000200396.X01 bis .X03): Der
+  Beschwerdeführer „wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1
+  StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden
+  Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche
+  Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“ (Rechtssatz 1). Nach dem
+  Strafregisterauszug im Entscheidungstext waren es 40 und 70 Tagessätze; strittig war nur, ob die
+  Verurteilung von 1988 getilgt war (§ 4 TilgG). Zur Zahl der Verurteilungen und zum Strafmaß sagt das
+  Erkenntnis nichts ausdrücklich; es wendet Z 4 an und zählt dabei zwei Verurteilungen.
+  Abfragen: `ris.py judikatur "WaffG 1996 §8 Abs3 Z4" --gericht Vwgh` (3 Treffer, alle zu dieser Entscheidung).
+
+## Spannungen
+
+### Z 4 verlangt dem Wortlaut nach drei Verurteilungen; der VwGH wendet sie bei zwei an
+**Art:** Höchstgericht
+
+**Wortlaut:** § 8 Abs 3 Z 4 WaffG: Als nicht verlässlich gilt ein Mensch im Falle einer Verurteilung „wegen einer in Z 1 genannten strafbaren Handlung, sofern er bereits zweimal wegen einer solchen verurteilt worden ist“ (`NOR40271898`, Fassung vom 6. 12. 2026; derselbe Wortlaut stand in der vom VwGH zitierten Fassung).
+
+**Rechtsprechung:** VwGH 2000/20/0396, 19. 2. 2004 (RS 1): „Der Beschwerdeführer wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1 StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“. Die Zahl der Verurteilungen war nicht strittig (der Beschwerdeführer bestritt nur, dass die Verurteilung von 1988 nicht getilgt war), und das Erkenntnis erörtert die Auslegung von „bereits zweimal“ nicht.
+
+**Modell:** Das Modell folgt dem Wortlaut: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`dritteGewalttat`; zwei Verurteilungen genügen nicht, `dritte_gewalttat_beispiel`). Nach der Anwendung im Erkenntnis genügten zwei. Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen.
+
 ## Befunde
 
 * **Tilgung entlastet vollständig (`getilgte_verurteilungen_ohne_wirkung`):** Sind alle Verurteilungen
@@ -101,8 +122,12 @@ Z 4 gilt, folgt aus dem Wortlaut („Verurteilung im Sinne des Abs. 3“) und au
 (https://www.parlament.gv.at/dokument/XX/I/457/fname_139334.pdf, S 43, zu § 8, Abs. 3): „Sofern auf einen Antragsteller
 die in den Z 1 bis 4 genannten Umstände zutreffen und keine Ausnahmeregelung des Abs. 4 greift, kann die Behörde
 ohne weiteres davon ausgehen, daß dieser Mensch nicht verläßlich im Sinne des Waffengesetzes ist.“ Ob die ersten beiden Verurteilungen selbst Strafmaß oder Nachsicht erfüllen
-müssen („wegen einer solchen“), sagen weder Wortlaut noch Materialien; dazu wurde keine Entscheidung gefunden
-(VwGH-Abfrage `WaffG §8 Abs3`, 20 Treffer, keiner zu Z 4). (3) Abs 4 Satz 2 („kann ... verlässlich sein“) wird so umgesetzt, dass die
+müssen („wegen einer solchen“), sagen weder Wortlaut noch Materialien. **Zum Strafmaß** gibt es einen Beleg:
+VwGH 2000/20/0396 (19. 2. 2004, RS 1) wendet Z 4 auf zwei Verurteilungen wegen § 83 Abs 1 StGB zu je einer
+unbedingten Geldstrafe an (40 und 70 Tagessätze, also unter der Grenze der Z 1); das Strafmaß der
+mitgezählten Verurteilungen ist danach unerheblich (siehe Rechtsprechung und Spannungen). **Zur Nachsicht**
+fehlt eine Entscheidung: In jenem Fall waren beide Verurteilungen unbedingt; ob eine bedingt nachgesehene
+frühere Verurteilung für die „bereits zweimal“ zählt, ist nicht entschieden (Lesart des Modells: sie zählt). (3) Abs 4 Satz 2 („kann ... verlässlich sein“) wird so umgesetzt, dass die
 Vermutung des Abs 3 Z 1 bis 3 für diese Verurteilung entfällt und die Verlässlichkeit nach Abs 1
 beurteilt wird. (4) Bei § 41a Abs 3 Satz 2 gibt der Aufrufer an, dass der einzige Grund der
 Unverlässlichkeit die nicht sichere Verwahrung ist; `entscheidung` kennt das Absehen darum nur beim Grund

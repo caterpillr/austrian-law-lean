@@ -104,7 +104,20 @@ und: „Während die technische Steuereinrichtung kosteneffizient unmittelbar be
 Netzanschlusses installiert werden soll […]“. Deshalb ist der Zeitpunkt am besten als die Herstellung des
 Netzanschlusses bzw. der wesentlich geänderten Netzzugänge zu lesen (Auslegung nach den Materialien, keine
 Entscheidung; eine im Mai 2026 errichtete, im Juli 2026 angeschlossene Anlage wäre danach betroffen). Was
-„wesentlich geändert“ heißt, sagen die Materialien nicht; sie verweisen auf die TOR (nicht gelesen). Zu
+„wesentlich geändert“ heißt, sagen die Materialien nicht; sie verweisen auf die TOR. Gelesen: TOR
+Stromerzeugungsanlagen Typ A, Version 1.4 (E-Control, gültig ab 1. 6. 2026; Regelwerk der Regulierungsbehörde,
+keine Entscheidung eines Gerichts), Kapitel 2.2, das für Anlagen unter 250 kW gilt: „Eine Änderung einer
+Stromerzeugungsanlage ist im Sinne dieses Teils der TOR dann wesentlich, wenn durch die Änderung die
+elektrischen Eigenschaften der Stromerzeugungsanlage bzw. des Anschlusses der Anlage an das Netz vom im
+Netzanschlussvertrag vereinbarten Stand abweichen und diese Änderung den Netzbetrieb maßgeblich beeinflussen
+kann.“ Als Beispiele nennt das Kapitel die „Erhöhung der Maximalkapazität Pmax einer
+Stromerzeugungseinheit um mehr als 15 %“ und den „Zubau einer neuen Stromerzeugungseinheit in einer
+bestehenden Stromerzeugungsanlage“. Das Kapitel 5.4.1.2 der TOR beginnt: „Für die Ansteuerbarkeit von
+Stromerzeugungsanlagen gemäß § 76 Abs. 1 ElWG muss die Stromerzeugungsanlage bzw. die Gesamteinrichtung zur
+Stromerzeugung über eine standardisierte, digitale Schnittstelle verfügen.“ Im Modell bleibt `neuOderGeaendert`
+ein Parameter; zum Zeitpunkt (Netzanschluss) sagen die TOR nichts. Dass § 76 Abs 2 Satz 3 für Anlagen
+über 3,68 kW die Ansteuerbarkeit „nach Herstellung des Netzanschlusses“ verlangt, stützt die Lesart nach den
+Materialien, entscheidet sie nicht. Zu
 § 101 (Spitzenkappung, gleiche Formel „neue als auch wesentlich geänderte Netzzugänge“) steht dort: „Nicht
 umfasst sind rein administrative Änderungen ohne Auswirkung auf den Umfang oder die technischen Parameter
 des Netzzugangs.“ (S 33; für § 76 nicht ausdrücklich gesagt). (2) Die netzwirksame Leistung wird

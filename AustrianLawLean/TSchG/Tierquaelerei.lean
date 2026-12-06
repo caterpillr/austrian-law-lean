@@ -56,6 +56,13 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
   wird bei diesen konkreten Tatbeständen gesetzlich vermutet.“ (Text der Materialien zu § 5 Abs 2,
   Seite 9 von 32 des Parlaments-PDFs, selbst nachgelesen.) Entschieden wurde dort ein Fall der Z 10
   und 13, nicht der Z 3 oder 14.
+* **VwGH Ra 2025/02/0139 (11.12.2025, ECLI:AT:VWGH:2025:RA2025020139.L01):** „Die einzelnen, in § 5 Abs. 2
+  TSchG demonstrativ aufgezählten Tathandlungen stellen keine selbstständigen, unter Strafe stehenden
+  Tatbestände dar. § 5 Abs. 2 TSchG enthält vielmehr eine demonstrative Auflistung von Verstößen gegen
+  § 5 Abs. 1 TSchG.“ Der Rechtssatz nennt Z 13 als Beispiel (mit Verweis auf VwGH 1.10.2019,
+  Ra 2018/02/0321) und sagt nichts zu Z 3 oder Z 14; wie 2009/02/0344 ist er allgemein gehalten und
+  entscheidet nicht, ob ein Verstoß nach Z 3 lit a ohne Erfolg nach § 38 Abs 3 strafbar ist.
+  (Abfrage `ris.py judikatur "TierschutzG §5 Abs2" --gericht Vwgh`, 20 Treffer, gelesen.)
 * **VwGH 2011/02/0284 (27.4.2012, ECLI:AT:VWGH:2012:2011020284.X01):** „Bei der Tierquälerei gemäß
   § 5 iVm § 38 TierschutzG 2005 handelt es sich um ein Erfolgsdelikt.“ Allgemein gesagt, ohne
   Aussage zu einzelnen Ziffern des Abs 2.
