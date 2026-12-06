@@ -2292,7 +2292,9 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "historisch": [
-        "NOR40090338"
+        "NOR40090338",
+        "NOR40188868",
+        "NOR40196088"
       ]
     },
     {
@@ -2343,7 +2345,8 @@
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
       "historisch": [
-        "NOR12113701"
+        "NOR12113701",
+        "NOR40177198"
       ]
     },
     {

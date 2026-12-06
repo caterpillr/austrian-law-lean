@@ -27,7 +27,7 @@ Frist als Datum). Das Ergebnis ist als Text lesbar (`bericht`). Gebaut ist sie w
 
 Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an. Das
 Formular hat vierzehn Klauseln (`formularText`); fünfzehn Befunde ergeben sich aus acht der vierzehn Klauseln
-(`beispiel_maengel`): eine Probezeit von drei Monaten, eine Kündigungsfrist der Arbeitgeberin von vier Wochen
+und aus dem Dienstzettel (`beispiel_maengel`): eine Probezeit von drei Monaten, eine Kündigungsfrist der Arbeitgeberin von vier Wochen
 (gesetzlich sechs) und der Angestellten von drei Monaten mit einer Vertragsstrafe bei ihrer Kündigung, eine
 Konkurrenzklausel über zwei Jahre mit zwölf Nettomonatsentgelten Strafe, ein Ausbildungskostenrückersatz mit
 60 Monaten Bindung ohne Aliquotierung, ein Entgelt als Gesamtsumme ohne ausgewiesenes Grundgehalt (alle
@@ -45,13 +45,15 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   `mem_maengel`).
 * **Abwärtsverträglichkeit zur Prüfung 4:** Die Prüfung 4 findet bei dem abgeleiteten Entwurf genau dann keine
   Klausel mit Rechtsfolge, wenn diese Prüfung in den Gruppen Kündigung, Kette, Urlaub und Arbeitszeit keinen
-  Mangel findet (`abwaerts_p4_klauseln`); ein Vertrag ohne Mangel besteht also die Prüfung 4
-  (`abwaerts_p4_zulaessig`), und bei Verträgen ab dem 28. 3. 2024 meldet diese Prüfung den Dienstzettel genau
+  Mangel findet (`abwaerts_p4_klauseln`); ein Vertrag ohne Mangel besteht also die Klauselstufe der Prüfung 4
+  (`abwaerts_p4_zulaessig`; der Dienstzettel der Prüfung 4 ist nur bei Verträgen ab dem 28. 3. 2024 Teil der
+  Gesamtprüfung), und bei Verträgen ab dem 28. 3. 2024 meldet diese Prüfung den Dienstzettel genau
   dann als unvollständig, wenn es die Prüfung 4 tut (`abwaerts_p4_dienstzettel`).
 * **Abwärtsverträglichkeit zu den Einzelmodulen:** Für Vereinbarungen ab dem 29. 12. 2015 ist die
   Konkurrenzprüfung die des Moduls `AVRAG.Konkurrenzklausel` (`abwaerts_konkurrenz_ergebnis`,
   `abwaerts_konkurrenz`), und die Ausbildungsvereinbarung hat genau dann keinen Grund der Unwirksamkeit, wenn
-  `Ausbildungskosten.rueckersatz` einen Betrag ergibt (`abwaerts_ausbildung`). Davor rechnet das Modell mit
+  `Ausbildungskosten.rueckersatz` bei einer Kündigung des Arbeitnehmers nach null Monaten einen Betrag ergibt
+  (`abwaerts_ausbildung`). Davor rechnet das Modell mit
   siebzehn statt zwanzig Höchstbeitragsgrundlagen und mit fünf statt vier Jahren Bindung.
 * **Monotonie:** Wer eine Klausel durch die in `ersetze` festgelegte Ersatzklausel ersetzt, bekommt nie einen
   Mangel dazu (`ersetze_monoton`, bewiesen gruppenweise für jede Klauselart, nicht durch Durchrechnen). Die
@@ -79,7 +81,8 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   Kündigungsfrist kann durch Vereinbarung bis zu einem halben Jahr ausgedehnt werden; doch darf die vom
   Dienstgeber einzuhaltende Frist nicht kürzer sein als die mit dem Angestellten vereinbarte
   Kündigungsfrist.“ Für Arbeiter **§ 1159 ABGB** in der Fassung ab 1. Jänner 2026 (`NOR40273789`; davor
-  `NOR40273790` für 1. 7. bis 31. 12. 2025, bis 30. 9. 2021 `NOR12018892`): „Die Kündigungsfrist kann durch Vereinbarung nicht unter die im
+  `NOR40273790` für 1. 7. bis 31. 12. 2025, `NOR40198684` für 1. 10. 2021 bis 30. 6. 2025, bis 30. 9. 2021
+  `NOR12018892`): „Die Kündigungsfrist kann durch Vereinbarung nicht unter die im
   Absatz 2 bestimmte Dauer herabgesetzt werden; jedoch kann vereinbart werden, dass die Kündigungsfrist am
   Fünfzehnten oder am Letzten des Kalendermonats endigt.“
 * **§ 36 AngG** (`NOR40177169`, Fassung ab 29. 12. 2015; vorher `NOR40075899`): „Eine Vereinbarung, durch die
@@ -117,22 +120,29 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   Arbeitgebers vorsehen, sind rechtsunwirksam.“
 * **§ 3 Abs 1 AZG** (`NOR12095918`): „Die tägliche Normalarbeitszeit darf acht Stunden, die wöchentliche
   Normalarbeitszeit vierzig Stunden nicht überschreiten, soweit im folgenden nicht anderes bestimmt wird.“
-  **§ 9 Abs 1 AZG** (`NOR40206201`, vorher `NOR40090338`): „Die Tagesarbeitszeit darf zwölf Stunden und die
+  **§ 9 Abs 1 AZG** (`NOR40206201` ab 1. 9. 2018, davor `NOR40196088` ab 1. 1. 2018, `NOR40188868` ab 1. 1. 2017,
+  `NOR40090338`; bis zum 31. 8. 2018 galten zehn Stunden täglich und 50 Stunden wöchentlich, siehe
+  `Hinweis.arbeitszeitHoechstgrenzeAlt`) und Abs 4 (48 Stunden im Durchschnitt von 17 Wochen): „Die Tagesarbeitszeit darf zwölf Stunden und die
   Wochenarbeitszeit 60 Stunden nicht überschreiten, sofern die Abs. 2 bis 4 nicht anderes bestimmen.“
-  **§ 10 Abs 1 AZG** (`NOR40206202`, vorher `NOR12113699`): „Für Überstunden gebührt 1. ein Zuschlag von 50%
-  oder 2. eine Abgeltung durch Zeitausgleich.“ Weiter § 11 Abs 1 (`NOR40196082`, vorher `NOR40166321`) und § 12
-  Abs 1 und 3 AZG (`NOR40206203`, vorher `NOR12113701`).
+  **§ 10 Abs 1 AZG** (`NOR40206202` ab 1. 9. 2018, vorher `NOR12113699`): „Für Überstunden gebührt 1. ein Zuschlag von 50%
+  oder 2. eine Abgeltung durch Zeitausgleich.“ Weiter § 11 Abs 1 (`NOR40196082` ab 1. 8. 2017, vorher `NOR40166321`) und § 12
+  Abs 1 und 3 AZG (`NOR40206203` ab 1. 9. 2018, `NOR40177198` ab 1. 1. 2016, vorher `NOR12113701`).
 * **§ 19 Abs 1 AVRAG** (`NOR40279649`, Inkrafttreten): Z 32 (für § 2c, § 2d und die §§ 36, 37 AngG), Z 34 (§ 2g) und
   Z 57 (§ 2 Abs 2 bis 6) sind die Stichtage 29. 12. 2015, 1. 1. 2016 und 28. 3. 2024 des Moduls
-  (`stichtag2015`, `stichtag2016`, `stichtag2024`); der Wortlaut steht an den Stichtagen.
+  (`stichtag2015`, `stichtag2016`, `stichtag2024`); der Wortlaut steht an den Stichtagen. Z 32 und Z 34 sagen
+  „nach dem Inkrafttreten neu abgeschlossene“ (Z 57: „ab diesem Zeitpunkt“): Dass ein Abschluss am Tag des
+  Inkrafttretens selbst (29. 12. 2015, 1. 1. 2016) schon zählt, ist die Lesart des Prüfers; eine Entscheidung
+  dazu wurde nicht gelesen.
 * **§ 1486 Z 5 ABGB** (`NOR40108842`): In drei Jahren sind verjährt die Forderungen „der Dienstnehmer wegen
   des Entgelts und des Auslagenersatzes aus den Dienstverträgen von Hilfsarbeitern, Taglöhnern, Dienstboten und
   allen Privatbediensteten“. Danach rechnet der Bericht das Fristende der Entgeltforderung; **§ 879 Abs 1
   ABGB** (`NOR12018602`) trägt die Verfallsklausel (Sittenwidrigkeit, OGH RS0016688).
 * Die gesetzliche Höchstbeitragsgrundlage je Kalendertag (§ 108 Abs 3 ASVG, Modul `ASVG.Beitragsgrundlage`)
-  nimmt der Prüfer aus den Kundmachungen: 2015 155,00 Euro (BGBl. II Nr. 288/2014), 2016 162,00 Euro
-  (BGBl. II Nr. 417/2015), 2026 231,00 Euro (BGBl. II Nr. 263/2025); für andere Abschlussjahre wurde keine
-  gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`).
+  nimmt der Prüfer aus den Kundmachungen (je Art 1 § 1 Z 2): 2015 155,00 Euro (BGBl. II Nr. 288/2014), 2016
+  162,00 Euro (BGBl. II Nr. 417/2015), 2026 231,00 Euro (BGBl. II Nr. 263/2025); für andere Abschlussjahre wurde
+  keine gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`). Welches Jahr
+  maßgeblich ist, sagt das Gesetz nicht (es spricht vom Entgelt des letzten Monats des Arbeitsverhältnisses); der
+  Prüfer nimmt das Jahr des Abschlusses (Annahme, `Hinweis.entgeltLetzterMonat`).
 
 ## Rechtsprechung (OGH-Rechtssätze, im RIS gelesen)
 
@@ -185,8 +195,20 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   Verfallsfristen gibt es im RIS-Gesetzestext keine Mindestdauer, RS0016688 verlangt nur, dass sie die
   Geltendmachung nicht ‚ohne sachlichen Grund übermäßig‘ erschweren. Die Schwelle von drei Monaten im Prüfer
   (`Wertungen.verfallSchwelleMonate`) ist eine Vorgabe des Prüfers, keine Zahl des Gesetzes, und der sachliche
-  Grund ist ein Parameter (`Wertungen.verfallSachlich`). Als Rechtsfolge ist `vereinbarungUnwirksam` eine Lesart
-  (Sittenwidrigkeit, § 879 ABGB), eine Entscheidung dazu für genau diese Dauer wurde nicht gelesen.
+  Grund ist ein Parameter (`Wertungen.verfallSachlich`). Sie stützt sich auf Beisätze zu RS0016688: Eine
+  Kürzung der Frist unter drei Monate „erweckt aber Bedenken“ (4Ob110/84, 9ObA166/00b), Ausschlussfristen von
+  drei oder vier Monaten gelten als nicht übermäßig erschwerend (1Ob606/94, 9ObA63/05p, 8ObS14/06a); „Bedenken“
+  ist weniger als ein entschiedener Verstoß, der Mangel also eine Lesart. Als Rechtsfolge ist `vereinbarungUnwirksam`
+  ebenfalls eine Lesart (Sittenwidrigkeit, § 879 ABGB). Näher am Modell ist OGH 2 Ob 50/05z (RS0016688, T31 und
+  T32): ‚Je kürzer die Verfallsfrist sein soll, desto triftiger muss der Rechtfertigungsgrund sein‘; das Drängen
+  der Konzernmutter auf einen frühen Abschluss des Geschäftsjahres ‚reicht als Rechtfertigungsgrund für eine
+  zweimonatige Verfallsfrist […] nicht aus‘ (dort bei der Abrechnung von Gutscheinen, kein Entgelt). Dagegen hatte
+  der OGH ‚[k]eine Bedenken gegen die nur 2-monatige Verfallsfrist‘ eines Kollektivvertrags für
+  Überstundenzuschläge (T16); Kollektivverträge prüft das Modell nicht.
+* **Kette von Befristungen: Wortlaut und Rechtsfolge.** § 19 Abs 1 AngG und § 1158 Abs 1 ABGB sagen nur, dass das
+  Dienstverhältnis mit Ablauf der Zeit endet; Zulässigkeit und Rechtsfolge der Kette stammen aus der
+  Rechtsprechung (RS0028327; Beisatz 8ObA116/04y: ohne sachlichen Grund ist von einem unbefristeten
+  Arbeitsverhältnis auszugehen).
 * **Urlaubsverjährung: Wortlaut und Unionsrecht.** § 4 Abs 5 UrlG lässt den Anspruch nach zwei Jahren
   verjähren; RS0134421 sagt für den unionsrechtlich gesicherten Urlaub, er verjähre nicht ohne Hinweis des
   Arbeitgebers. Das Fristende im Bericht (zwei Jahre nach Ende des ersten Urlaubsjahres) ist deshalb die
@@ -212,8 +234,10 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   Ob eine Gesamtsumme (All-in) die tatsächlichen Überstunden deckt, ist nicht geprüft
   (`Hinweis.allInDeckungNichtGeprueft`); ebenso Teilzeit (Mehrarbeit, Zuschläge) und die Entgeltgrenze bei
   Abschlussjahren ohne gelesene Höchstbeitragsgrundlage.
-* Die Dokumentnummern gelten für drei Fassungen (Stand 28. 12. 2015, 1. 9. 2025, 6. 12. 2026); Änderungen
-  dazwischen sind nicht einzeln geprüft (`Hinweis.fassungNichtEinzeln`).
+* Die Dokumentnummern wechseln an den Tagen, an denen das RIS eine neue Fassung der zitierten Stelle führt
+  (zwischen dem 28. 12. 2015 und heute für jede Stelle ermittelt); davor gilt die Fassung vom 28. 12. 2015
+  (`Hinweis.fassungVor2015`). Die Prüfung der Arbeitszeit nimmt die Grenzen von heute auch für ältere Verträge
+  (`Hinweis.arbeitszeitHoechstgrenzeAlt`).
 * Die Wertungen (Geschäftszweig, unbillige Erschwerung, Gründe der Befristung, Verfallsfrist) sind Parameter
   des Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Die Rechtssätze sind eine Auswahl, keine
   vollständige Übersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
@@ -242,9 +266,6 @@ def stichtag2016 : Datum := ⟨2016, 1, 1⟩
     abgeschlossene Arbeitsverträge (§ 19 Abs 1 Z 57; kundgemacht am 27. 3. 2024). -/
 def stichtag2024 : Datum := ⟨2024, 3, 28⟩
 
-/-- Der 1. Jänner 2026 (Fassung von § 1159 ABGB mit Abs 6, Dokumentnummer der Norm). -/
-def stichtag2026 : Datum := ⟨2026, 1, 1⟩
-
 /-- Wurde am oder nach dem 29. Dezember 2015 abgeschlossen? -/
 def ab2015 (d : Datum) : Bool := Datum.le stichtag2015 d
 
@@ -253,9 +274,6 @@ def ab2016 (d : Datum) : Bool := Datum.le stichtag2016 d
 
 /-- Wurde am oder nach dem 28. März 2024 abgeschlossen? -/
 def ab2024 (d : Datum) : Bool := Datum.le stichtag2024 d
-
-/-- Wurde am oder nach dem 1. Jänner 2026 abgeschlossen? -/
-def ab2026 (d : Datum) : Bool := Datum.le stichtag2026 d
 
 /-- Das Vielfache der täglichen Höchstbeitragsgrundlage, das die Entgeltgrenze der Konkurrenzklausel bestimmt:
     siebzehn vor dem 29. 12. 2015 (§ 2c Abs 2 AVRAG, § 36 Abs 2 AngG alt), danach zwanzig. -/
@@ -622,67 +640,66 @@ structure Rechtssatz where
   geschaeftszahl : String
   deriving DecidableEq, Repr
 
-/-- Die Fassung der Normen, die für den Abschlusstag gilt: 0 vor dem 29. 12. 2015 (Dokumentnummern der Fassung
-    vom 28. 12. 2015), 1 bis 31. 12. 2025 (Fassung vom 1. 9. 2025), 2 seit dem 1. 1. 2026 (Fassung vom
-    6. 12. 2026). Was dazwischen geändert wurde, ist nicht einzeln geprüft (`Hinweis.fassungNichtEinzeln`). -/
-def fassung (d : Datum) : Nat := if ab2026 d then 2 else if ab2015 d then 1 else 0
+/-- Ab dem Tag `j.m.t` gilt die Dokumentnummer `neu`, davor `alt` (eine Fassung des RIS). -/
+def ab (d : Datum) (j m t : Nat) (neu alt : Nat) : Nat := if Datum.le ⟨j, m, t⟩ d then neu else alt
 
-/-- Die Dokumentnummer nach der Fassung des Abschlusstags. -/
-def pick (d : Datum) (a b c : Nat) : Nat :=
-  match fassung d with
-  | 0 => a
-  | 1 => b
-  | _ => c
-
-/-- Die Hauptnorm des Mangels (Fassung zum Abschlusstag). Die Zuordnung ist total: jeder Mangel hat genau eine. -/
+/-- Die Hauptnorm des Mangels in der Fassung des Abschlusstags. Die Dokumentnummern wechseln an den Tagen, die
+    mit `python3 tools/ris.py ... --datum` zwischen dem 28. 12. 2015 und dem 6. 12. 2026 ermittelt sind (für
+    jede der hier zitierten Stellen, Tag für Tag halbiert); für Abschlusstage vor dem 28. 12. 2015 gilt die
+    Nummer der Fassung vom 28. 12. 2015 (`Hinweis.fassungVor2015`). Die Zuordnung ist total: jeder Mangel hat
+    genau eine. -/
 def norm (d : Datum) (art : Art) : Mangel → Norm
   | .probezeitZuLang =>
       match art with
       | .angestellter => ⟨"§ 19 Abs 2 AngG", 12092388⟩
-      | .arbeiter => ⟨"§ 1158 Abs 2 ABGB", pick d 12018891 40198683 40198683⟩
+      | .arbeiter => ⟨"§ 1158 Abs 2 ABGB", ab d 2021 10 1 40198683 12018891⟩
   | .kuendigungsfristAG | .kuendigungsfristAN | .kuendigungstermin | .kuendigungErschwert =>
       match art with
-      | .angestellter => ⟨"§ 20 AngG", pick d 12092389 40198599 40198599⟩
-      | .arbeiter => ⟨"§ 1159 ABGB", pick d 12018892 40273790 40273789⟩
+      | .angestellter => ⟨"§ 20 AngG", ab d 2018 1 1 40198599 12092389⟩
+      | .arbeiter => ⟨"§ 1159 ABGB", ab d 2026 1 1 40273789 (ab d 2025 7 1 40273790 (ab d 2021 10 1 40198684 12018892))⟩
   | .kettenbefristung =>
       match art with
       | .angestellter => ⟨"§ 19 Abs 1 AngG", 12092388⟩
-      | .arbeiter => ⟨"§ 1158 Abs 1 ABGB", pick d 12018891 40198683 40198683⟩
+      | .arbeiter => ⟨"§ 1158 Abs 1 ABGB", ab d 2021 10 1 40198683 12018891⟩
   | .konkurrenzMinderjaehrig | .konkurrenzEntgeltgrenze | .konkurrenzGeschaeftszweig | .konkurrenzUnbillig
   | .konkurrenzUeberEinJahr =>
       match art with
-      | .angestellter => ⟨"§ 36 AngG", pick d 40075899 40177169 40177169⟩
-      | .arbeiter => ⟨"§ 2c AVRAG", pick d 40075982 40177160 40177160⟩
+      | .angestellter => ⟨"§ 36 AngG", ab d 2015 12 29 40177169 40075899⟩
+      | .arbeiter => ⟨"§ 2c AVRAG", ab d 2015 12 29 40177160 40075982⟩
   | .konkurrenzStrafe =>
       -- Die Deckelung gilt nur für Vereinbarungen ab dem 29. 12. 2015 (`strafeZuHoch`); eine Fassung davor gibt es nicht.
       match art with
       | .angestellter => ⟨"§ 37 Abs 3 AngG", 40177170⟩
       | .arbeiter => ⟨"§ 2c Abs 5 AVRAG", 40177160⟩
   | .ausbildungNichtSchriftlich | .ausbildungNichtVorAusbildung | .ausbildungKeineAusbildungskosten
-  | .ausbildungMinderjaehrig | .ausbildungNichtAliquot => ⟨"§ 2d AVRAG", pick d 40075983 40177161 40177161⟩
+  | .ausbildungMinderjaehrig | .ausbildungNichtAliquot => ⟨"§ 2d AVRAG", ab d 2015 12 29 40177161 40075983⟩
   | .allInOhneGrundgehalt => ⟨"§ 2g AVRAG", 40177165⟩
   | .urlaubUnterGesetz => ⟨"§ 2 Abs 1 UrlG", 40144614⟩
   | .urlaubVerfall => ⟨"§ 4 Abs 5 UrlG", 40137145⟩
   | .urlaubAbloese => ⟨"§ 7 UrlG", 12097976⟩
   | .normalarbeitszeitUeber => ⟨"§ 3 Abs 1 AZG", 12095918⟩
-  | .hoechstgrenzeUeber => ⟨"§ 9 Abs 1 und 4 AZG", pick d 40090338 40206201 40206201⟩
-  | .ueberstundenzuschlagZuNiedrig => ⟨"§ 10 Abs 1 AZG", pick d 12113699 40206202 40206202⟩
-  | .ruhepauseFehlt => ⟨"§ 11 Abs 1 AZG", pick d 40166321 40196082 40196082⟩
-  | .ruhezeitZuKurz => ⟨"§ 12 Abs 1 und 3 AZG", pick d 12113701 40206203 40206203⟩
+  | .hoechstgrenzeUeber =>
+      ⟨"§ 9 Abs 1 und 4 AZG",
+        ab d 2018 9 1 40206201 (ab d 2018 1 1 40196088 (ab d 2017 1 1 40188868 40090338))⟩
+  | .ueberstundenzuschlagZuNiedrig => ⟨"§ 10 Abs 1 AZG", ab d 2018 9 1 40206202 12113699⟩
+  | .ruhepauseFehlt => ⟨"§ 11 Abs 1 AZG", ab d 2017 8 1 40196082 40166321⟩
+  | .ruhezeitZuKurz => ⟨"§ 12 Abs 1 und 3 AZG", ab d 2018 9 1 40206203 (ab d 2016 1 1 40177198 12113701)⟩
   | .verfallsklausel => ⟨"§ 879 Abs 1 ABGB", 12018602⟩
-  | .dienstzettelUnvollstaendig => ⟨"§ 2 Abs 2 bis 5 AVRAG", pick d 40142985 40260833 40260833⟩
+  | .dienstzettelUnvollstaendig =>
+      -- Gemeldet nur ab dem 28. 3. 2024 (`dienstzettelMaengelV`); davor war die Fassung eine andere.
+      ⟨"§ 2 Abs 2 bis 5 AVRAG", ab d 2024 3 28 40260833 (ab d 2015 12 29 40177159 40142985)⟩
 
 /-- Die Norm, die die Rechtsfolge anordnet, wo sie eine andere ist als die Hauptnorm. -/
 def rechtsfolgeNorm (_d : Datum) (_art : Art) : Mangel → Option Norm
   | .urlaubUnterGesetz | .urlaubVerfall | .urlaubAbloese => some ⟨"§ 12 UrlG", 12097982⟩
-  | .verfallsklausel => some ⟨"§ 1486 Z 5 ABGB (Verjährung)", 40108842⟩
+  | .verfallsklausel => some ⟨"§ 1486 Z 5 ABGB (an die Stelle der Klausel tritt die dreijährige Verjährung)", 40108842⟩
   | _ => none
 
 /-- Die OGH-Rechtssätze zum Mangel (im RIS gelesen, siehe Dateikopf). Wo es keinen gibt, steht die Liste leer;
     das heißt nicht, dass es keine Rechtsprechung gibt, nur dass keiner gelesen wurde. -/
 def rechtssaetze : Mangel → List Rechtssatz
   | .probezeitZuLang => [⟨28444, "9ObA161/91"⟩]
-  | .kuendigungsfristAG | .kuendigungsfristAN | .kuendigungErschwert =>
+  | .kuendigungsfristAN | .kuendigungErschwert =>
       [⟨28854, "4Ob105/85"⟩, ⟨28265, "9ObA142/92"⟩]
   | .kettenbefristung => [⟨28327, "9ObA118/88"⟩]
   | .konkurrenzUeberEinJahr | .konkurrenzStrafe => [⟨29953, "4Ob138/82"⟩]
@@ -844,7 +861,7 @@ def befunde (v : Vertrag) : List Befund := (maengel v).map (mkBefund v)
     `norm` eine Funktion auf allen Mängeln ist. -/
 theorem norm_total (d : Datum) (a : Art) (m : Mangel) :
     12000000 ≤ (norm d a m).nor ∧ (norm d a m).nor < 41000000 := by
-  cases m <;> cases a <;> simp only [norm, pick] <;> (try split) <;> omega
+  cases m <;> cases a <;> simp only [norm, ab] <;> (repeat' split) <;> omega
 
 theorem befunde_mangel (v : Vertrag) : (befunde v).map (·.mangel) = maengel v := by
   simp [befunde, List.map_map, Function.comp_def, mkBefund]
@@ -867,8 +884,10 @@ inductive Hinweis
   | entgeltgrenzeUnbekannt
   /-- Maßgeblich ist das Entgelt des letzten Monats, nicht das beim Abschluss. -/
   | entgeltLetzterMonat
-  /-- Die Dokumentnummern zwischen den geprüften Fassungen sind nicht einzeln geprüft. -/
-  | fassungNichtEinzeln
+  /-- Abschluss vor dem 28. 12. 2015: ältere Fassungen wurden nicht gelesen. -/
+  | fassungVor2015
+  /-- Abschluss vor dem 1. 9. 2018: Die Höchstgrenzen des § 9 Abs 1 AZG waren zehn und 50 Stunden. -/
+  | arbeitszeitHoechstgrenzeAlt
   /-- Teilzeit: Regeln zu Mehrarbeit und Zuschlägen sind nicht geprüft. -/
   | teilzeit
   /-- Arbeiter: § 1158 Abs 2 ABGB nennt keine Höchstdauer der Probezeit; das Modell wendet den Gedanken an. -/
@@ -883,7 +902,8 @@ def hinweise (v : Vertrag) : List Hinweis :=
   (if !ab2024 v.abschluss then [.dienstzettelAltesRecht] else []) ++
   (if v.konkurrenz.isSome && (hbgFuer v).isNone then [.entgeltgrenzeUnbekannt] else []) ++
   (if v.konkurrenz.isSome then [.entgeltLetzterMonat] else []) ++
-  (if !ab2026 v.abschluss then [.fassungNichtEinzeln] else []) ++
+  (if Datum.le v.abschluss ⟨2015, 12, 27⟩ then [.fassungVor2015] else []) ++
+  (if Datum.le v.abschluss ⟨2018, 8, 31⟩ then [.arbeitszeitHoechstgrenzeAlt] else []) ++
   (if v.wochenstunden < 40 then [.teilzeit] else []) ++
   (if v.art == .arbeiter && v.probezeitMonate.any (1 < ·) then [.probezeitArbeiter] else [])
 
@@ -1049,8 +1069,9 @@ def Hinweis.text : Hinweis → String
   | .allInVorStichtag => "Die Pauschalentgeltvereinbarung ist vor dem 1. 1. 2016 geschlossen: § 2g AVRAG gilt dafür nicht (§ 19 Abs 1 Z 34 AVRAG); der Prüfer meldet keinen Mangel."
   | .dienstzettelAltesRecht => "Der Vertrag wurde vor dem 28. 3. 2024 geschlossen: § 2 Abs 2 bis 6 AVRAG gilt in der Fassung vor BGBl. I Nr. 11/2024 (§ 19 Abs 1 Z 57 AVRAG); die Dienstzettelangaben sind nicht geprüft."
   | .entgeltgrenzeUnbekannt => "Für das Jahr des Abschlusses wurde keine Höchstbeitragsgrundlage im RIS gelesen; die Entgeltgrenze der Konkurrenzklausel ist nicht prüfbar (das Modell rechnet mit null)."
-  | .entgeltLetzterMonat => "Für die Entgeltgrenze zählt das Entgelt des letzten Monats des Arbeitsverhältnisses (§ 36 Abs 2 AngG, § 2c Abs 2 AVRAG), ohne Sonderzahlungen; die Prüfung nimmt das Entgelt des Vertrags an."
-  | .fassungNichtEinzeln => "Die Dokumentnummern gelten für die Fassung vom 28. 12. 2015 (Abschluss vor dem 29. 12. 2015) beziehungsweise vom 1. 9. 2025 (bis 31. 12. 2025); Änderungen dazwischen sind nicht einzeln geprüft."
+  | .entgeltLetzterMonat => "Für die Entgeltgrenze zählt das Entgelt des letzten Monats des Arbeitsverhältnisses (§ 36 Abs 2 AngG, § 2c Abs 2 AVRAG), ohne Sonderzahlungen; die Prüfung nimmt das Entgelt des Vertrags und die Höchstbeitragsgrundlage des Abschlussjahres an (das Gesetz nennt das maßgebliche Jahr nicht)."
+  | .fassungVor2015 => "Der Vertrag wurde vor dem 28. 12. 2015 geschlossen: Die Dokumentnummern sind die der Fassung vom 28. 12. 2015; ältere Fassungen wurden nicht gelesen."
+  | .arbeitszeitHoechstgrenzeAlt => "Der Vertrag wurde vor dem 1. 9. 2018 geschlossen: Nach § 9 Abs 1 AZG in der damaligen Fassung (NOR40090338, NOR40188868, NOR40196088) galten zehn Stunden täglich und 50 Stunden wöchentlich. Die Prüfung rechnet mit den Grenzen von heute (zwölf und 60 Stunden), meldet eine Tagesarbeitszeit von 11 bis 12 Stunden also nicht."
   | .teilzeit => "Teilzeit: Regeln zur Mehrarbeit und zu Zuschlägen bei Teilzeit sind nicht geprüft."
   | .probezeitArbeiter => "Für Arbeiter sagt § 1158 Abs 2 ABGB nur, dass das Dienstverhältnis im ersten Monat jederzeit gelöst werden kann; eine ausdrückliche Höchstdauer wie in § 19 Abs 2 AngG steht dort nicht (Wortlaut)."
 
@@ -1066,7 +1087,7 @@ def bericht (titel : String) (v : Vertrag) : String :=
   let kopf :=
     [s!"PRÜFBERICHT: {titel}",
      s!"Abschluss: {datumText v.abschluss}, Beginn: {datumText v.beginn}, {if v.art == .angestellter then "Angestellte" else "Arbeiterin"}, {v.wochenstunden} Wochenstunden, {befristungText v}.",
-     s!"Fassung der Normen: {match fassung v.abschluss with | 0 => "Stand 28. 12. 2015 (Abschluss vor dem 29. 12. 2015, alte Rechtslage zu Konkurrenzklausel und Ausbildungskosten)" | 1 => "Stand 1. 9. 2025 (Abschluss ab dem 29. 12. 2015)" | _ => "Stand 6. 12. 2026 (Abschluss ab dem 1. 1. 2026)"}.",
+     s!"Fassung der Normen: die am Abschlusstag geltende ({if ab2015 v.abschluss then "Abschluss ab dem 29. 12. 2015" else "Abschluss vor dem 29. 12. 2015, alte Rechtslage zu Konkurrenzklausel und Ausbildungskosten"}); die Dokumentnummer steht bei jedem Befund.",
      s!"Ergebnis: {if bs.isEmpty then "kein Mangel gefunden" else s!"{bs.length} Befunde"}."]
   let koerper := (bs.zipIdx).map fun (b, i) => Befund.text v (i + 1) b
   let hs := (hinweise v).map fun h => s!"Hinweis: {h.text}"
@@ -1499,7 +1520,8 @@ theorem muster_ohne_befund :
     maengel musterVertrag = [] ∧ maengel { musterVertrag with art := .arbeiter } = [] := by
   decide
 
-/-- Der Beispielvertrag hat genau diese fünfzehn Mängel, aus acht der vierzehn Klauseln des Formulars. -/
+/-- Der Beispielvertrag hat genau diese fünfzehn Mängel, aus acht der vierzehn Klauseln des Formulars und aus dem
+    Dienstzettel (der Dienstzettel ist keine Klausel des Formulars). -/
 theorem beispiel_maengel :
     maengel beispielVertrag =
       [.probezeitZuLang, .kuendigungsfristAG, .kuendigungsfristAN, .kuendigungErschwert, .konkurrenzUeberEinJahr,
@@ -1533,6 +1555,37 @@ theorem beispiel_fristen :
     (urlaubVerjaehrung beispielVertrag).ende = some ⟨2029, 2, 28⟩ ∧
     (entgeltVerjaehrung beispielAlt).ende = some ⟨2019, 1, 31⟩ := by
   refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Die Dokumentnummern wechseln an den Tagen der RIS-Fassungen (mit `tools/ris.py --datum` ermittelt):
+    § 1159 ABGB (Arbeiter, Kündigung) ist am 30. 9. 2021 `NOR12018892`, am 1. 10. 2021 `NOR40198684`, am
+    1. 7. 2025 `NOR40273790` und am 1. 1. 2026 `NOR40273789`; § 9 AZG am 31. 8. 2018 `NOR40196088` und am
+    1. 9. 2018 `NOR40206201`. -/
+theorem dokumentnummern_je_fassung :
+    (norm ⟨2021, 9, 30⟩ .arbeiter .kuendigungsfristAG).nor = 12018892 ∧
+    (norm ⟨2021, 10, 1⟩ .arbeiter .kuendigungsfristAG).nor = 40198684 ∧
+    (norm ⟨2025, 7, 1⟩ .arbeiter .kuendigungsfristAG).nor = 40273790 ∧
+    (norm ⟨2026, 1, 1⟩ .arbeiter .kuendigungsfristAG).nor = 40273789 ∧
+    (norm ⟨2018, 8, 31⟩ .angestellter .hoechstgrenzeUeber).nor = 40196088 ∧
+    (norm ⟨2018, 9, 1⟩ .angestellter .hoechstgrenzeUeber).nor = 40206201 := by
+  decide
+
+/-- **Nicht leer:** Die Voraussetzungen von `stichtag_konkurrenz_entgelt` und `stichtag_ausbildung_bindung` sind
+    erfüllbar. Ein Vertrag vom 28. 12. 2015 mit 3 000 Euro Monatsentgelt (über 17 mal 155 Euro, unter 20 mal
+    155 Euro) hat die Konkurrenzklausel ohne Entgeltmangel, derselbe am 29. 12. 2015 (Höchstbeitragsgrundlage
+    dann ebenfalls die von 2015) mit Entgeltmangel; eine aliquote Bindung von 60 Monaten ist am 28. 12. 2015
+    ohne, am 29. 12. 2015 mit Mangel. -/
+theorem stichtage_nicht_leer :
+    let v (tag : Datum) : Vertrag :=
+      { musterVertrag with
+        abschluss := tag
+        beginn := tag
+        entgeltCent := 300000
+        konkurrenz := some { dauerMonate := 12 } }
+    Mangel.konkurrenzEntgeltgrenze ∉ konkurrenzMaengel (v ⟨2015, 12, 28⟩) ∧
+    Mangel.konkurrenzEntgeltgrenze ∈ konkurrenzMaengel (v ⟨2015, 12, 29⟩) ∧
+    ausbildungGrund ⟨2015, 12, 28⟩ { ausbildungFormular with aliquotVereinbart := true } = none ∧
+    ausbildungGrund ⟨2015, 12, 29⟩ { ausbildungFormular with aliquotVereinbart := true } = some .nichtAliquot := by
+  decide
 
 /-- Jeder Befund des Beispielvertrags gehört zu einem Mangel der Liste, in derselben Reihenfolge. -/
 theorem beispiel_befunde : (befunde beispielVertrag).map (·.mangel) = maengel beispielVertrag :=

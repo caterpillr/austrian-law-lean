@@ -205,7 +205,7 @@ def musterDienstzettel : DienstzettelInhalt where
   auslandUeber1Monat := false
   abs3AlleSechsAuslandsangaben := false
 
-/-- Rechtskonformes Arbeitszeitmodell im Rahmen der gesetzlichen AZG-Grundgrenzen. -/
+/-- Rechtskonformes Arbeitszeitmodell im Rahmen der gesetzlichen AZG-Grenzen (Höchstgrenzen nach § 9 AZG). -/
 def musterArbeitszeit : ArbeitszeitModell where
   normalTagStunden := 8
   normalWocheStunden := 40
