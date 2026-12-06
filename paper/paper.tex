@@ -1,0 +1,560 @@
+% Das technische Paper zur Bibliothek. Ein Tag `paper-vN.M` baut diese Datei und veröffentlicht das PDF
+% (.github/workflows/paper.yml). Hochgeladen auf aiXiv wird erst nach Haralds Freigabe (aixiv-new-version.sh
+% bzw. ein erstes `npx aixiv publish`).
+%
+% Entwurf vom 6. Dezember 2026. Er beschreibt Commit 390c159 (6. Dezember 2026, 14:47 MEZ), gebaut mit
+% Lean v4.37.0-rc1 ohne Mathlib. Zahlen, erhoben an 390c159:
+%   Dateien:       git ls-files 'AustrianLawLean/*.lean' 'AustrianLawLean.lean' | wc -l          -> 668
+%   Zeilen:        git ls-files 'AustrianLawLean/*.lean' | xargs cat | wc -l                     -> 175.145
+%   Sätze:         Zeilen, die mit (private|protected)* (theorem|lemma) beginnen                 -> 5.909
+%   Beispiele:     Zeilen, die mit `example` beginnen                                           -> 1.182
+%   Definitionen:  def 4.825, inductive 1.059, structure 619, abbrev 26, instance 5             -> 6.534
+%   Verzeichnisse: ls -d AustrianLawLean/*/ (176), davon ohne Faelle, Fragen, Pruefungen,
+%                  Grundlagen, Vermoegen                                                         -> 171
+%   Normen:        Einträge in stand.json (RIS-Dokumentnummern mit Dateien)                     -> 1.717
+%   NOR-Nummern:   verschiedene NOR[0-9]{8} in den Lean-Dateien                                 -> 1.618
+%   Rechtssätze:   verschiedene RS[0-9]{7} in den Lean-Dateien                                  -> 727
+%   Spannungen:    Dateien mit einem Abschnitt `## Spannungen`                                  -> 32
+%   Fälle 100, Fragen-Module 94, Prüfungen 10 (ls)
+%   Reviews:       ls reviews | wc -l                                                           -> 40
+%   Issues:        110 (77 offen, 33 geschlossen; gh issue list --state all)
+%   Commits:       214, vom 3. 12. 2026 bis 6. 12. 2026
+%   Axiom-Check:   "OK: 79210 Deklarationen, Axiome innerhalb von [propext, Classical.choice, Quot.sound]"
+%   Prüfung 10:    AustrianLawLean/Pruefungen/Mietvertragscheck.lean, 1.655 Zeilen
+\documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
+  headings=small,numbers=noenddot]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[sc,osf]{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[autostyle,german=quotes]{csquotes}
+\usepackage{listings}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, parsep=0pt, topsep=4pt}
+\usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{akzent}{HTML}{7A1E1E}
+\setkomafont{disposition}{\rmfamily\bfseries\color{akzent}}
+\setkomafont{title}{\rmfamily\bfseries\color{black}}
+\setkomafont{subject}{\normalfont\large\scshape}
+\setkomafont{captionlabel}{\bfseries\color{akzent}}
+\setkomafont{pageheadfoot}{\normalfont\small\color{black!60}}
+\setkomafont{pagenumber}{\normalfont\small\color{black!60}}
+\clearpairofpagestyles
+\ihead{Schilly, Claude}
+\ohead{Österreichisches Recht in Lean~4}
+\cfoot*{\pagemark}
+\pagestyle{scrheadings}
+\deffootnote{1.5em}{1em}{\thefootnotemark\enskip}
+
+% Lean-Quelltext. pdfLaTeX braucht für die Unicode-Zeichen der Quellen eine Zuordnung.
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,structure,inductive,where,deriving,by,fun,match,with,if,then,else,
+    let,intro,exact,rw,simp,cases,omega,decide,namespace,end,open,import,instance},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]",
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{akzent},
+  commentstyle=\itshape\color{black!60},
+  stringstyle=\color{black!75},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  frame=lines,
+  framerule=0.4pt,
+  rulecolor=\color{black!30},
+  xleftmargin=0pt,
+  aboveskip=8pt,
+  belowskip=6pt,
+  captionpos=b,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+    {§}{{\S}}1 {²}{{\textsuperscript{2}}}1 {„}{{\quotedblbase}}1 {“}{{\textquotedblleft}}1
+    {→}{{$\rightarrow$}}2 {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∈}{{$\in$}}1
+    {≠}{{$\neq$}}1 {≤}{{$\leq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1
+    {∧}{{$\wedge$}}1 {↓}{{$\downarrow$}}1 {–}{{--}}1,
+}
+\renewcommand{\lstlistingname}{Auszug}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\datei}[1]{\texttt{\small #1}}
+
+\subject{Technischer Bericht}
+\title{Österreichisches Recht in Lean~4}
+\subtitle{Eine formale Bibliothek und ihre Anwendung auf die Prüfung von Wohnungsmietverträgen}
+\author{Harald Schilly\thanks{Unabhängiger Forscher.
+    \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
+  \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
+    dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
+\date{Entwurf vom 6. Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Wir beschreiben eine Bibliothek, die Teile des österreichischen Bundes- und Landesrechts im
+  Beweisassistenten Lean~4 formalisiert. Sie umfasst 668 Dateien mit rund 175\,000 Zeilen, 171 Gesetze und
+  Verordnungen, rund 5\,900 bewiesene Sätze und 1\,717 Normen, die über ihre Dokumentnummer im
+  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu 727 Rechtssätze der Höchstgerichte. Die
+  Bibliothek spielt für das Recht die Rolle, die Mathlib für die Mathematik spielt: Sie stellt
+  Definitionen, Fristen, Beträge und Fassungen so bereit, dass Anwendungen darauf aufbauen können. Wir
+  beschreiben ihre Modellierungsregeln (Geld in Cent, Wertungen als Parameter, ehrliche Ergebnistypen,
+  Fassungen nach Stichtag) und das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden.
+  Als Anwendung stellen wir eine Prüfung von Wohnungsmietverträgen nach dem MRG, dem ABGB, dem KSchG und dem
+  Mieten-Wertsicherungsgesetz vor. Sie nimmt einen Vertrag mit seinen Tatsachen, seinem Abschlusstag und
+  seinen Klauseln und liefert einen lesbaren Prüfbericht, in dem jeder Befund Norm, Rechtssätze, Rechtsfolge
+  und das Ende der gesetzlichen Frist nennt. Über den Prüfer selbst sind Sätze bewiesen: Er findet alles,
+  was die beiden älteren Teilprüfungen finden; eine unzulässige Klausel durch eine zulässige zu ersetzen,
+  erzeugt keinen neuen Mangel; und die Mindestdauer der Befristung hängt genau am Stichtag des 1.~Jänner
+  2026. Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
+  öffentliche Issues führen, und Fehler, die erst die Reviews gefunden haben. Die Bibliothek ist inoffiziell;
+  ein Beweis zeigt nur, dass ein Satz im Modell gilt.
+\end{abstract}
+
+\section{Einleitung}
+
+Gesetze bestehen zu einem großen Teil aus Definitionen und Regeln, die aufeinander verweisen. Wer sie in
+einer Programmiersprache mit Beweisprüfer aufschreibt, muss genau sein: Jede Zahl, jede Frist und jeder
+Verweis muss irgendwo stehen. Ein kleines Beispiel: Das Quorum für Verfassungsgesetze nach Art~44 Abs~1
+B-VG hängt von der Zahl der Mitglieder des Nationalrates ab. Diese Zahl, 183, steht nicht im B-VG,
+sondern in §~1 der Nationalrats-Wahlordnung 1992. Im Modell ist das ein Import.
+
+Die Bibliothek \emph{austrian-law-lean} formalisiert seit Anfang Dezember 2026 Teile des österreichischen
+Rechts in Lean~4.\footnote{\emph{de Moura/Ullrich}, The Lean~4 Theorem Prover and Programming Language,
+in: Automated Deduction -- CADE~28 (2021) 625.} Sie ist in Pakete gegliedert, die je ein Gebiet abdecken
+(etwa Mutterschutz und Wochengeld, Verjährung oder Versammlungsrecht), und folgt der Gliederung der Gesetze:
+ein Verzeichnis pro Gesetz, eine Datei pro Regelungsbereich, Verweise als Imports. Über den Definitionen
+stehen Sätze, die der Lean-Kernel prüft: dass eine Ausnahme überhaupt eintreten kann, dass zwei Regeln
+einander nicht widersprechen, dass eine Frist nie kürzer ist als eine andere oder dass ein Betrag nach einer
+Novelle nie sinkt.
+
+Für die Mathematik gibt es mit Mathlib eine gemeinsame Bibliothek, auf der neue Resultate aufbauen.\footnote{%
+\emph{The mathlib Community}, The Lean Mathematical Library, in: Proceedings of the 9th ACM SIGPLAN
+International Conference on Certified Programs and Proofs (CPP 2020) 367.} Dieses Paper vertritt die These,
+dass eine solche Bibliothek auch für das Recht sinnvoll ist, und zeigt das an einer Anwendung, die auf sie
+angewiesen ist: einer Prüfung von Wohnungsmietverträgen. Der Prüfer verwendet den Anwendungsbereich des
+MRG, die Fassungen des §~29 MRG vor und nach dem 1.~Jänner 2026, den Richtwertmietzins, die Rückforderung
+nach §~27 MRG, die Klauselkontrolle nach ABGB und KSchG, das Mieten-Wertsicherungsgesetz und die
+Fristenrechnung der Bibliothek. Er modelliert keine dieser Regeln neu, sondern ruft sie auf.
+
+\paragraph{Beiträge.} Wir beschreiben (1) den Aufbau der Bibliothek und ihre Modellierungsregeln
+(Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden
+(Abschnitt~\ref{sec:quellen}), (3) den Mietvertrags-Check mit den über ihn bewiesenen Sätzen
+(Abschnitt~\ref{sec:miete}) und (4) die Grenzen des Ansatzes (Abschnitt~\ref{sec:grenzen}).
+
+\paragraph{Was die Bibliothek nicht ist.} Sie ist ein privates Projekt, keine Rechtsauskunft und keine
+verbindliche Auslegung. Ein Lean-Beweis zeigt, dass ein Satz \emph{im Modell} gilt, nicht, dass das Modell
+das Gesetz richtig wiedergibt. Diese zweite Frage beantwortet kein Kernel; sie ist Gegenstand der Reviews,
+die Abschnitt~\ref{sec:quellen} beschreibt.
+
+\paragraph{Verwandte Arbeiten.} Die Idee, Gesetze als ausführbare Logik aufzuschreiben, ist alt. Ein frühes
+Beispiel ist die Formalisierung des britischen Staatsangehörigkeitsgesetzes als Logikprogramm.\footnote{%
+\emph{Sergot/Sadri/Kowalski/Kriwaczek/Hammond/Cory}, The British Nationality Act as a Logic Program,
+Communications of the ACM 29 (1986) 370.} Catala ist eine Programmiersprache, die eigens dafür entworfen
+wurde, Gesetzestexte (vor allem Steuer- und Sozialrecht) Absatz für Absatz in ausführbaren Code zu
+übersetzen.\footnote{\emph{Merigoux/Chataing/Protzenko}, Catala: A Programming Language for the Law,
+Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77.} Unsere Arbeit unterscheidet sich
+in drei Punkten: Sie verwendet einen allgemeinen Beweisassistenten und beweist Sätze \emph{über} die Regeln,
+nicht nur Ergebnisse einzelner Fälle; sie bezieht die Rechtsprechung ausdrücklich ein, samt den Stellen, an
+denen sie vom Wortlaut abweicht; und sie bindet jede Norm an ihre Fundstelle im RIS.
+
+\section{Aufbau der Bibliothek}\label{sec:aufbau}
+
+\subsection{Umfang}
+
+Tabelle~\ref{tab:umfang} fasst den Stand am Commit \code{390c159} (6.~Dezember 2026) zusammen. Die
+Bibliothek ist in vier Tagen entstanden, in 214 Commits; Abschnitt~\ref{sec:ki} beschreibt, wie.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{@{}lr@{}}
+    \toprule
+    Lean-Dateien & 668 \\
+    Zeilen & 175\,145 \\
+    Gesetze und Verordnungen (je ein Verzeichnis) & 171 \\
+    Bewiesene Sätze (\code{theorem}) & 5\,909 \\
+    Geprüfte Beispiele (\code{example}) & 1\,182 \\
+    Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & 6\,534 \\
+    Normen mit RIS-Dokumentnummer (\datei{stand.json}) & 1\,717 \\
+    Verschiedene Rechtssätze der Höchstgerichte (RS-Nummern) & 727 \\
+    Module mit dem Abschnitt \enquote{Spannungen} & 32 \\
+    Fälle, Fragen-Module, Prüfungen von Dokumenten & 100 / 94 / 10 \\
+    Reviews (\datei{reviews/}) & 40 \\
+    Öffentliche Issues (offen / geschlossen) & 77 / 33 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Umfang der Bibliothek am 6.~Dezember 2026 (Commit \code{390c159}). Der Axiom-Check meldet
+    79\,210 Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
+    \code{Quot.sound}.}
+  \label{tab:umfang}
+\end{table}
+
+Gemessen an allen Paragraphen des österreichischen Rechts ist das wenig. Gemessen an den Fragen, die
+Menschen im Alltag an das Recht haben (Familie und Erbe, Arbeit und Sozialversicherung, Wohnen, Kauf und
+Schulden, Unternehmen und Steuern, Strafe und Verwaltung, Staat und Bürger), ist der Kern abgedeckt: Für
+jede dieser Gruppen gibt es durchgerechnete Fälle und beantwortete Fragen.
+
+\subsection{Modellierungsregeln}
+
+Die Bibliothek verwendet nur den Kern von Lean~4, ohne Mathlib. Das hält die Bauzeit klein und erlaubt es,
+viele Aussagen über endliche Fälle mit \code{decide} vom Kernel nachrechnen zu lassen. Verboten sind
+\code{sorry}, eigene Axiome und \code{native\_decide}; ein Axiom-Check über alle Deklarationen stellt sicher,
+dass jeder Beweis nur auf den Standardaxiomen ruht. Darüber hinaus gelten Regeln, die für das Recht
+spezifisch sind:
+
+\begin{description}[leftmargin=1em]
+  \item[Wortlautbezug.] Jede Definition nennt im Docstring den Satz, Absatz oder die Ziffer, die sie
+    umsetzt. Rechnet das Modell anders als das Gesetz, etwa schrittweise statt in einer Formel, braucht es
+    einen Satz, der beide Formulierungen gleichsetzt, oder Beispiele, die sie vergleichen.
+  \item[Geld in Cent.] Beträge sind natürliche oder ganze Zahlen in Cent. Rundungen stehen ausdrücklich im
+    Modell, mit der Norm, die sie anordnet; Reviews prüfen ihre Richtung.
+  \item[Wertungen als Parameter.] Unbestimmte Rechtsbegriffe (\enquote{angemessen}, \enquote{gröblich
+    benachteiligend}, \enquote{wichtiger Grund}) und Ermessen werden nicht ausdefiniert, sondern als
+    Parameter geführt. Ein Satz, der von ihnen abhängt, nennt sie als Annahme. So wird sichtbar, an welcher
+    Stelle eine menschliche Wertung entscheidet.
+  \item[Ehrliche Ergebnistypen.] \enquote{Nicht geregelt} oder \enquote{nicht modelliert} darf nie als
+    \enquote{erlaubt} oder \enquote{straflos} ausgegeben werden. Dafür gibt es eigene Konstruktoren oder
+    \code{Option}, wobei \code{none} heißt: Das weiß das Modell nicht.
+  \item[Lesarten nebeneinander.] Wo der Wortlaut mehrdeutig ist und keine Rechtsprechung die Frage
+    entscheidet, stehen beide Lesarten im Modell, mit einem Satz, der zeigt, wo sie verschieden ausgehen.
+    Die Frage wird ein öffentliches Issue.
+\end{description}
+
+\subsection{Zeit: Fassungen, Stichtage und Fristen}
+
+Recht ändert sich. Welche Fassung gilt, hängt meist an einem Stichtag, den das Übergangsrecht nennt, etwa
+dem Tag des Vertragsabschlusses oder der Tat. Die Bibliothek führt deshalb einen gemeinsamen Datumstyp mit
+Tageszählung, Wochentag und Monatsrechnung (\datei{Grundlagen/Datum.lean}) und modelliert Fassungen als
+Funktionen des Stichtags. Fristen werden tagesgenau gerechnet, mit den Regeln der jeweiligen Norm (§§~902
+und~903 ABGB, §~32 AVG, §~108 BAO). Wo eine Frist auf einen Samstag, Sonntag oder Feiertag fällt, hängt das
+Ergebnis an der anwendbaren Regel; auch das ist modelliert und, wo die Rechtsprechung den Wortlaut
+erweitert, als Spannung vermerkt (Abschnitt~\ref{sec:spannungen}).
+
+\subsection{Anwendungen: Fragen, Fälle und Prüfungen}
+
+Auf den Gesetzesmodulen bauen drei Arten von Anwendungen auf. \emph{Fragen} beantworten eine Alltagsfrage
+mit einem Satz (\enquote{Muss eine einzelne Person, die auf der Straße protestiert, das anzeigen?}).
+\emph{Fälle} rechnen einen erfundenen Sachverhalt durch mehrere Gesetze, wie in einer Klausur. \emph{Prüfungen}
+nehmen ein Dokument (Vereinsstatuten, Mietvertrag, Arbeitsvertrag, Rechnung, Gesellschaftsvertrag) und
+liefern eine Liste von Mängeln. Abschnitt~\ref{sec:miete} beschreibt die jüngste und umfangreichste
+Prüfung.
+
+\section{Quellen und Prüfverfahren}\label{sec:quellen}
+
+\subsection{Quellendisziplin}
+
+Jede Norm wird vor der Modellierung im RIS gelesen, über die offene Schnittstelle (OGD) des
+Bundeskanzleramts, nie aus dem Gedächtnis eines Sprachmodells. Das Werkzeug \datei{tools/ris.py} holt
+Gesetzestexte in einer bestimmten Fassung und Rechtsprechung. Die Datei \datei{stand.json} verzeichnet für
+jede verwendete Norm ihre Dokumentnummer und die Dateien, die sie verwenden; ein Abgleich mit dem RIS meldet,
+wenn sich eine Norm seither geändert hat. Vor jedem Commit laufen der Build ohne Warnungen, eine Prüfung, dass
+jedes Modul seine Quellen nennt, der Axiom-Check, Tests des RIS-Werkzeugs und der Bau der Webseite.
+
+Für Rechtsprechung gilt eine strenge Regel: Was einem Rechtssatz zugeschrieben wird, muss in seinem
+Wortlaut stehen. Weitergehende Schlüsse sind als Analogie oder Lehrmeinung zu kennzeichnen. Sekundärquellen
+(Kanzleiseiten, Zeitungen, Kommentare) dienen nur als Wegweiser; zitiert wird nur, was an der Quelle selbst
+gelesen wurde, mit Geschäftszahl, Datum und Gericht. Erlässe der Ministerien werden im Original gelesen und
+als Erlass gekennzeichnet, weil sie Gerichte nicht binden.
+
+\subsection{Spannungen}\label{sec:spannungen}
+
+Manchmal geht der Wortlaut allein anders aus als die Rechtsprechung: Ein Höchstgericht ergänzt eine Regel,
+schränkt sie ein, wendet sie analog an, oder Unionsrecht verdrängt sie. Solche Stellen sind für die
+Formalisierung besonders interessant, weil das Modell sich für eine Seite entscheiden muss. Sie werden im
+Kopf des Moduls unter \enquote{Spannungen} festgehalten, mit dem Wortlaut und der Entscheidung im
+Original und, wo möglich, mit einem Lean-Satz, der an einem Beispiel zeigt, dass beide verschieden ausgehen.
+Die Webseite der Bibliothek sammelt sie auf einer eigenen Seite. Ein Beispiel aus dem Mietrecht: §~16 Abs~8
+Satz~3 MRG verlängert die Frist zur Geltendmachung eines überhöhten Mietzinses bei Verträgen, die nach §~29
+Abs~1 Z~3 MRG befristet sind. Eine Befristung, die dessen Erfordernisse verfehlt, ist keine solche; nach dem
+Wortlaut allein gäbe es dann keine Verlängerung. Der OGH hat anders entschieden:
+
+\begin{quote}
+  \enquote{Die in §~16 Abs~8 S~3 MRG normierte Verlängerung der Frist zur Geltendmachung der Unwirksamkeit
+  der Mietzinsvereinbarung gilt auch dann, wenn die Befristungsvereinbarung mangels eines der
+  Gültigkeitserfordernisse gemäß §~29 Abs~1 Z~3 MRG nicht durchsetzbar ist.}\footnote{OGH 5~Ob~211/22y,
+  RS0134476.}
+\end{quote}
+
+Der Mietvertrags-Check folgt dem OGH (Abschnitt~\ref{sec:miete}). Ob ein Eintrag eine Spannung ist,
+prüfen die Reviews nach einer festen Regel: Eine Spannung liegt nur vor, wenn der Wortlaut allein zu einem
+anderen Ergebnis führt. Eine bloße Präzisierung eines unbestimmten Begriffs (\enquote{grob fahrlässig}) gehört
+nicht dazu, ebenso wenig eine Entscheidung, die im Instanzenzug aufgehoben wurde. In den Reviews dieser Woche
+wurden mehrere Einträge aus diesen Gründen wieder verschoben.
+
+\subsection{Reviews und Issues}
+
+Jedes Paket wird nach dem Bau von einem zweiten Agenten geprüft, nach einer festen Anleitung, die nach
+Fehlerklassen sortiert: verdrehte Ungleichungen und falsche Rundungsrichtungen, direkte sachliche
+Widersprüche, überzogene Behauptungen (ein Satz beweist weniger, als sein Docstring sagt) und kleinere
+Unschärfen. Der Reviewer liest Normen und Rechtssätze selbst nach, behebt die Funde an der Wurzel und
+dokumentiert sie in einer Review-Datei. Erst dann wird veröffentlicht. Fragen, die sich auch nach einer
+Websuche in RIS, Bundesgesetzblatt, Materialien und Entscheidungstexten nicht entscheiden lassen, werden
+öffentliche Issues: eine Frage pro Issue, mit Beispiel, Modellannahme, Datei und der Fundstelle, die helfen
+würde.
+
+Die Reviews finden echte Fehler. Aus den letzten Tagen einige Beispiele, alle behoben: eine doppelte Rundung
+bei der Erbschaftssteuer nach altem Recht, wo §~204 BAO nur eine erlaubt; ein Rechtssatz zur
+Zweiseitigkeit von Wertsicherungsklauseln, der in Wahrheit eine Kostenklausel eines Girokontos betraf; zwei
+vertauschte Entscheidungen des VfGH zum Versammlungsbegriff; die Annahme, Vergleichsgespräche hemmten die
+Verjährung nicht, wo der OGH eine Ablaufhemmung annimmt. Auch der Hauptagent irrt: Er hatte eine
+Entscheidung des VfGH über fünf Personen mit Plakaten als Entscheidung über eine Einzelperson
+wiedergegeben, weil er nur den Rechtssatz, nicht den Entscheidungstext gelesen hatte. Der Paket-Agent hat
+das beim Lesen des Entscheidungstexts bemerkt.
+
+\section{Anwendung: der Mietvertrags-Check}\label{sec:miete}
+
+\subsection{Die Rechtslage in Kürze}
+
+Ob und wie weit das Mietrechtsgesetz gilt, hängt am Mietgegenstand (§~1 MRG: Vollanwendung,
+Teilanwendung oder Ausnahme). Im Vollanwendungsbereich ist der Hauptmietzins begrenzt, für Altbauwohnungen
+durch den Richtwert samt Zu- und Abschlägen (§~16 MRG); bei befristeten Verträgen ist er um ein Viertel
+niedriger (§~16 Abs~7). Eine Befristung muss schriftlich sein und eine Mindestdauer haben; seit 1.~Jänner
+2026 beträgt sie bei einer Vermieterin, die Unternehmerin ist, fünf Jahre, sonst drei (§~29 Abs~1 Z~3
+lit~b MRG idF des 5.~MILG, §~49k Abs~4 MRG). Ist sie zu kurz, gilt der Vertrag als unbefristet (§~29 Abs~3
+lit~a). Die Kaution ist fruchtbringend zu veranlagen (§~16b), Betriebskosten dürfen nur nach dem Katalog
+des §~21 verrechnet werden, und Leistungen ohne gleichwertige Gegenleistung, etwa eine überhöhte Ablöse,
+sind nach §~27 rückforderbar. Daneben stehen die Klauselkontrolle nach §~879 Abs~3 ABGB und §~6 KSchG, der
+zwingende Zinsminderungsanspruch (§~1096 Abs~1 ABGB) und seit 2026 das Mieten-Wertsicherungsgesetz.
+
+\subsection{Eingabe: der Vertrag, wie er vorliegt}
+
+Ältere Prüfungen der Bibliothek nahmen ihre Eingabe fertig aufbereitet: ein Feld
+\code{pauschaleAusmal\-pflicht\,:\,Bool} etwa sagte schon, ob eine Klausel unzulässig ist. Die neue Prüfung nimmt
+den Vertrag, wie er vorliegt (Auszug~\ref{lst:vertrag}): Tatsachen zum Mietgegenstand, aus denen das Modul
+\datei{MRG/Anwendungsbereich} den Anwendungsbereich ableitet; den Tag des Abschlusses, aus dem die Fassung
+folgt; und die Klauseln mit ihren Zahlen. Was das Gesetz an Zahlen knüpft, ist eine Zahl; was eine Wertung
+ist, steht in einem eigenen Feld \code{wertungen}.
+
+\begin{lstlisting}[caption={Der Vertrag als Datenstruktur (gekürzt, \datei{Pruefungen/Mietvertragscheck.lean}).},label=lst:vertrag]
+structure Vertrag where
+  abschluss : Datum                        -- § 49k Abs 4 MRG, § 4 Abs 1 MieWeG
+  objekt : MRG.Anwendungsbereich.Objekt    -- Tatsachen zu § 1 MRG
+  vermieterUnternehmer : Bool
+  mieterVerbraucher : Bool
+  zins : Zinsangaben                       -- Richtwert, Zu- und Abschläge, Zins in Cent
+  dauer : Option MRG.Mietvertrag.Vertragsdauer   -- Monate, Schriftform, Verzicht
+  kaution : Option Kaution                 -- Betrag in Cent, Veranlagung
+  wertsicherung : Pruefungen.Mietzins.Wertsicherungsklausel
+  betriebskosten : List Kostenposten       -- gegen den Katalog des § 21 MRG
+  thermeAufMieter : Bool
+  ausmalen : Ausmalpflicht                 -- keine, übermäßige Abnutzung, pauschal, Intervall
+  vertragserrichtungCent : Nat
+  verzichtZinsminderung : Bool
+  abloesen : List MRG.Abloese.Vereinbarung -- Leistung und Gegenleistung in Cent
+  wertungen : Wertungen                    -- Transparenz, Gröblichkeit: Parameter
+\end{lstlisting}
+
+\subsection{Vom Vertrag zum Befund}
+
+Der Prüfer leitet aus dem Vertrag die Eingaben zweier älterer Teilprüfungen ab, der Klauselprüfung
+(Prüfung~2) und der Mietzinsprüfung (Prüfung~9), und ergänzt zwei eigene: die Mindestdauer der Befristung
+nach der Fassung des Abschlusstags und die verbotene Ablöse nach §~27 Abs~1 MRG, für die er das vorhandene
+Modul \datei{MRG/Abloese} aufruft. Das Ergebnis ist eine Liste von Mängeln. Jeder Mangel wird zu einem
+Befund (Auszug~\ref{lst:befund}): mit der Klausel, der Norm samt RIS-Dokumentnummer, den Rechtssätzen, der
+Rechtsfolge und den gesetzlichen Fristen.
+
+\begin{lstlisting}[caption={Befund und Zuordnung der Norm (gekürzt). Die Dokumentnummer des §~29 MRG hängt am Abschlusstag.},label=lst:befund]
+structure Befund where
+  mangel : Mangel
+  klausel : Klauselart
+  norm : Norm                 -- Kurzzitat und NOR-Nummer
+  rechtssaetze : List Rechtssatz
+  rechtsfolge : Rechtsfolge
+  fristen : List Frist        -- mit dem Ende der Frist als Datum
+
+def nor29 (abschluss : Datum) : Nat :=
+  if ab2026 abschluss then 40273695 else 40105102
+
+def norm (abschluss : Datum) : Mangel → Norm
+  | .befristungZuKurz => ⟨"§ 29 Abs 1 Z 3 lit b MRG", nor29 abschluss⟩
+  | .kautionNichtFruchtbringend => ⟨"§ 16b Abs 1 und 2 MRG", 40118719⟩
+  | .ausmalpflichtNichtig => ⟨"§ 879 Abs 3 ABGB", 12018602⟩
+  | .abloeseVerboten => ⟨"§ 27 Abs 1 MRG", 40021888⟩
+  -- ... ein Fall für jeden der 23 Mängel
+\end{lstlisting}
+
+Die Ausgabe ist ein Text, den ein Jurist lesen kann. Das Beispiel ist ein erfundenes Formular mit
+fünfzehn Klauseln: Eine Hausverwaltung GmbH vermietet am 1.~März 2026 einer Verbraucherin eine 60~m²
+große Wohnung in einem Wiener Gründerzeithaus, befristet auf 48~Monate, mit 24~Monaten Kündigungsverzicht,
+unverzinster Kaution, einseitiger Wertsicherung, einer Reparaturrücklage unter den Betriebskosten,
+überwälzter Thermenerhaltung, pauschaler Ausmalpflicht, Vertragserrichtungskosten, Zinsminderungsverzicht
+und einer Ablöse von 4\,500~Euro für Möbel mit einem Zeitwert von 1\,800~Euro. Der Prüfer findet vierzehn
+Mängel (\code{beispiel\_vierzehn\_befunde}). Auszug~\ref{lst:bericht} zeigt zwei Befunde des Berichts.
+
+\begin{lstlisting}[language={},caption={Zwei Befunde aus dem Prüfbericht des Beispielvertrags (Ausgabe von \code{bericht}, gekürzt).},label=lst:bericht]
+[10] Klausel 2 (Hauptmietzins): Der Hauptmietzins übersteigt den zulässigen
+     Höchstbetrag.
+  Zahlen:      Vereinbart sind 680,00 Euro im Monat, zulässig sind höchstens
+               634,20 Euro; unwirksam ist der Mehrbetrag von 45,80 Euro im Monat.
+               Der Abschlag von 25 vH für die Befristung (§ 16 Abs 7 MRG) ist
+               nicht angesetzt, weil die Befristung nicht wirkt [...]. Das ist
+               eine Lesart des Prüfers [...]. Mit Abschlag wäre der Höchstzins
+               475,65 Euro und der Mehrbetrag 204,35 Euro im Monat.
+  Norm:        § 16 Abs 2, 5 und 8 MRG (NOR40273694)
+  Rechtsfolge: Die Zinsvereinbarung ist nur insoweit unwirksam, als sie den
+               zulässigen Höchstbetrag übersteigt.
+  Frist:       Geltendmachung § 16 Abs 8 Satz 2 und 3 MRG: 3 Jahre, ab Abschluss
+               der Zinsvereinbarung (RS0112326); die Befristung wirkt nicht, die
+               Frist endet dennoch frühestens sechs Monate nach Auflösung [...]
+               (RS0134476, RS0134477) [...]
+
+[13] Klausel 3 (Vertragsdauer und Befristung): Die Befristung ist kürzer als
+     die gesetzliche Mindestdauer.
+  Zahlen:      Vereinbart sind 48 Monate; für diesen Vertrag (Abschluss
+               1. 3. 2026) verlangt das Gesetz mindestens 60 Monate.
+  Norm:        § 29 Abs 1 Z 3 lit b MRG (NOR40273695)
+  Rechtssatz:  OGH RS0109759 (1Ob72/98i)
+  Rechtsfolge: Die Befristung wirkt nicht: Das Mietverhältnis endet nicht durch
+               Zeitablauf und gilt als auf unbestimmte Zeit abgeschlossen [...]
+\end{lstlisting}
+
+Derselbe Vertrag mit dem Abschlusstag 31.~Dezember 2025 liefert dreizehn Befunde: Die Befristung von vier
+Jahren ist nach der alten Fassung wirksam, der Befristungsabschlag gilt, der Höchstzins sinkt auf
+475,65~Euro, der unwirksame Mehrbetrag steigt auf 204,35~Euro im Monat, und der Befund nennt die alte
+Fassung des §~29 MRG mit ihrer eigenen Dokumentnummer (\code{beispiel\_alte\_rechtslage}). Ein zulässiger
+Mustervertrag liefert keinen Befund (\code{muster\_zulaessig}).
+
+\subsection{Sätze über den Prüfer}
+
+Ein Prüfer, der für ein Beispiel das richtige Ergebnis liefert, kann für das nächste falsch sein. Lean
+erlaubt es, Eigenschaften des Prüfers für \emph{alle} Verträge zu beweisen. Vier davon sind für die Praxis
+bedeutsam.
+
+\paragraph{Abwärtsverträglichkeit.} Alles, was die ältere Klauselprüfung für die abgeleitete Eingabe findet,
+findet auch die Gesamtprüfung (Auszug~\ref{lst:saetze}, \code{abwaerts\_p2}); ebenso für die
+Mietzinsprüfung (\code{abwaerts\_p9}). Ausgenommen ist die Mindestdauer der Befristung, denn die ältere
+Prüfung kennt den Abschlusstag nicht und rechnet immer nach der neuen Fassung; dafür gibt es einen eigenen
+Satz. Der neue Prüfer ersetzt die alten also nicht durch eine Neuschreibung, sondern baut auf ihnen auf.
+
+\paragraph{Monotonie.} Ersetzt man eine Klausel durch ihre zulässige Fassung, kommt kein Mangel dazu, der
+vorher nicht schon da war (\code{ersetze\_monoton}). Das ist die Eigenschaft, die eine Vertragsverfasserin
+erwartet, wenn sie einen Befund behebt. Der Beweis ist strukturell, für jede Klauselart, nicht durch
+Durchrechnen. Die Aussage hat eine Grenze, die der Docstring nennt: Für den Mietzins gibt es keine
+\enquote{zulässige Fassung}, dort ist die Ersatzklausel die Identität und die Aussage leer.
+
+\paragraph{Stichtag.} Für eine Unternehmerin als Vermieterin, eine Wohnung im Schutz des MRG und eine
+Befristung von 36 bis 59 Monaten ist die Befristung genau dann zu kurz, wenn der Vertrag am oder nach dem
+1.~Jänner 2026 geschlossen wurde (\code{stichtag\_befristung}).
+
+\paragraph{Totalität der Zuordnung.} Jeder Mangel hat eine Norm, weil \code{norm} eine totale Funktion auf
+dem Typ der Mängel ist; das prüft schon der Typchecker. Der Satz \code{norm\_total} zeigt zusätzlich nur,
+dass jede Dokumentnummer im Nummernbereich der zitierten Gesetze liegt. Dass die Nummer im RIS wirklich die
+genannte Norm bezeichnet, ist von Hand und mit dem RIS-Werkzeug geprüft, nicht bewiesen. Wir nennen diese
+Grenze, weil gerade hier eine formale Methode leicht mehr verspricht, als sie hält.
+
+\begin{lstlisting}[caption={Zwei der Sätze über den Prüfer (Aussagen ohne Beweis).},label=lst:saetze]
+theorem abwaerts_p2 (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag)
+    (h : zuP2 v = some w) (a : MRG.Mietvertrag.Mangel)
+    (ha : a ∈ MRG.Mietvertrag.pruefe w) (hk : a ≠ .befristungZuKurz) :
+    ausP2 a ∈ maengel v
+
+theorem stichtag_befristung (v : Vertrag) (monate : Nat) (s : Bool) (verz fr : Nat)
+    (hd : v.dauer = some (.befristet monate s verz fr)) (hw : v.objekt.wohnung = true)
+    (hm : mrgSchutz v = true) (hu : v.vermieterUnternehmer = true)
+    (h1 : 36 ≤ monate) (h2 : monate < 60) :
+    Mangel.befristungZuKurz ∈ maengel v ↔ ab2026 v.abschluss = true
+\end{lstlisting}
+
+\subsection{Was die Formalisierung sichtbar gemacht hat}
+
+Beim Bau und im Review des Prüfers sind vier Fragen aufgetaucht, die sich mit Wortlaut, Rechtssätzen und
+einer Websuche nicht entscheiden ließen. Sie stehen als öffentliche Issues im Repository, und der Prüfer
+nennt im Bericht, welcher Lesart er folgt:
+
+\begin{enumerate}
+  \item Gilt der Befristungsabschlag des §~16 Abs~7 MRG auch, wenn die Befristung nicht durchsetzbar ist?
+    Der Wortlaut spricht vom \enquote{befristeten Hauptmietvertrag (§~29 Abs.~1 Z~3)}. Der Prüfer setzt den
+    Abschlag nur bei wirksamer Befristung an und nennt die Zahlen der anderen Lesart. Im Beispiel macht das
+    158,55~Euro im Monat aus.
+  \item Wie verhalten sich §~6 Abs~1 Z~5 KSchG und §~1 Abs~4 MieWeG bei einer Wertsicherung nur nach oben?
+    Nach dem KSchG ist die Klausel für die Verbraucherin nicht verbindlich, nach dem MieWeG wird eine
+    nachteilige Klausel auf das gesetzliche Modell begrenzt. Der Prüfer meldet beide Befunde nebeneinander.
+  \item Verjährt die Rückforderung überwälzter Erhaltungs- und Vertragserrichtungskosten in zehn Jahren
+    (§~27 Abs~3 MRG)? Der Prüfer rechnet so und kennzeichnet es als Lesart des Wortlauts.
+  \item Gilt das Kündigungsrecht der Mieterin nach §~29 Abs~2 MRG auch bei einer nicht durchsetzbaren
+    Befristung?
+\end{enumerate}
+
+Das Review hat außerdem zwei Fehler gefunden, die ohne den Zwang zur Vollständigkeit wohl unbemerkt
+geblieben wären: Die Frist zur Geltendmachung des überhöhten Zinses war bei unwirksamer Befristung mit drei
+Jahren angegeben, obwohl der OGH die Verlängerung des §~16 Abs~8 Satz~3 MRG auch dann anwendet (siehe das
+Zitat in Abschnitt~\ref{sec:spannungen}); und die ältere Klauselprüfung meldete die Überwälzung der
+Thermenerhaltung nur im Vollanwendungsbereich, obwohl sie nach der Rechtsprechung seit der
+Wohnrechtsnovelle~2015 auch im Teilanwendungsbereich nichtig ist.\footnote{OGH 9~Ob~4/23p, RS0134743.} Der
+zweite Fehler lag in einem Modul, auf dem der neue Prüfer aufbaut; er ist dort behoben und wirkt damit auf
+alle Anwendungen, die das Modul verwenden. Das ist der Vorteil einer gemeinsamen Bibliothek, und zugleich ihr
+Risiko: Ein Fehler in einem Grundmodul wirkt ebenso weit.
+
+\section{Grenzen}\label{sec:grenzen}
+
+\begin{itemize}
+  \item \textbf{Das Modell ist nicht das Gesetz.} Ein Beweis zeigt, dass ein Satz aus den Definitionen folgt.
+    Ob die Definitionen das Gesetz richtig wiedergeben, prüfen Menschen und Modelle in Reviews, nicht der
+    Kernel. Reviews irren ebenfalls; sie werden ihrerseits gegen Code und RIS geprüft.
+  \item \textbf{Wertungen bleiben Wertungen.} Ob eine Klausel unklar ist oder gröblich benachteiligt,
+    entscheidet ein Gericht. Der Prüfer nimmt diese Wertungen als Parameter und sagt, was aus ihnen folgt.
+    Er ersetzt die Wertung nicht.
+  \item \textbf{Die Eingabe ist schon eine Auslegung.} Wer einen Vertragstext in die Datenstruktur
+    überträgt, entscheidet, was eine Klausel bedeutet. Ein Prüfer, der Fließtext liest, wäre ein eigenes
+    Projekt; seine Fehler lägen außerhalb dessen, was sich beweisen lässt.
+  \item \textbf{Der Umfang ist klein.} 1\,717 Normen sind ein kleiner Bruchteil des geltenden Rechts. Wo
+    eine Regel fehlt, sagt der Prüfer nicht \enquote{zulässig}, sondern prüft sie nicht; das ist eine der
+    Modellierungsregeln, aber der Leser des Berichts muss es wissen.
+  \item \textbf{Aktualität.} Gesetze ändern sich; der Stand ist an Dokumentnummern gebunden und wird
+    regelmäßig gegen das RIS abgeglichen. Beträge, die jährlich kundgemacht werden, stehen erst im Modell,
+    wenn die Kundmachung vorliegt.
+\end{itemize}
+
+\section{Einsatz von KI}\label{sec:ki}
+
+Die Bibliothek ist mit KI-Agenten gebaut. Ein Hauptagent (Claude Opus) plant die Pakete, integriert sie,
+lässt die Prüfungen laufen, sieht die Änderungen durch und veröffentlicht nur Geprüftes. Für jedes Paket
+arbeitet ein Agent (Claude Sonnet) nach einer schriftlichen Anleitung: Er liest die Normen im RIS, sucht
+Rechtsprechung, schreibt Module, Fälle und Fragen und beweist die Sätze. Ein zweiter Agent prüft das Paket
+nach einer festen Review-Anleitung, liest die Quellen selbst nach und behebt die Funde. Harald Schilly gibt
+die Richtung vor: Er wählt die Gebiete, entscheidet die Arbeitsweise und die Regeln (etwa die Regel, dass
+offene Fragen öffentliche Issues werden, oder den Abschnitt \enquote{Spannungen}) und gibt frei, was
+veröffentlicht wird. Dieses Paper hat Claude geschrieben; Harald Schilly hat Richtung und Inhalt
+vorgegeben und es durchgesehen.
+
+Der Kernel macht die Beweise unabhängig davon, wer sie geschrieben hat, überprüfbar. Für alles, was der
+Kernel nicht prüft, also die Treue der Modelle zum Gesetz und die Richtigkeit der Zitate, verlassen wir uns
+auf die Quellendisziplin und die Reviews. Die Beispiele in Abschnitt~\ref{sec:quellen} zeigen, dass beides
+nötig ist und dass beides Fehler findet, die das jeweils andere übersehen hätte.
+
+\section{Ausblick}
+
+Drei Richtungen liegen nahe. Erstens weitere Prüfungen von Dokumenten nach dem Muster des Mietvertrags-Checks,
+die auf vorhandene Module aufbauen, etwa für Arbeitsverträge oder Kaufverträge über Eigentumswohnungen.
+Zweitens die laufende Pflege: neue Kundmachungen im Bundesgesetzblatt werden mit Änderungstests
+nachgezogen, die zeigen, was sich durch eine Novelle ändert. Drittens die Formalisierung juristischer
+Argumentation selbst: Ein Aufsatz, der zu einer offenen Frage eine Lesart begründet, lässt sich als Kette von
+Prämissen und Folgerungen in Lean nachbauen. Dann zeigt sich, ob die Folgerung aus den genannten Prämissen
+folgt oder eine weitere stillschweigend mitläuft. Das ist Gegenstand einer geplanten zweiten Arbeit.
+
+\section*{Verfügbarkeit}
+
+Quellcode, Reviews und Issues: \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0).
+Die Gesetzestexte stammen aus dem RIS (CC~BY~4.0). Webseite mit Fragen, Fällen, Befunden, Spannungen und
+API-Dokumentation: \url{https://dev.harald.schil.ly/austrian-law-lean/}. Der Mietvertrags-Check steht in
+\path{AustrianLawLean/Pruefungen/Mietvertragscheck.lean}; der Prüfbericht erscheint beim Bauen als Ausgabe
+der \code{\#eval}-Befehle am Ende der Datei.
+
+\end{document}

@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Lädt das technische Paper auf aiXiv hoch. Nur nach Haralds Freigabe ausführen, aus einem Checkout des
+# Tags `paper-vN.M`. Braucht einen Login (`npx aixiv login`).
+#
+#   paper/aixiv-publish.sh                      # erste Version (neue aiXiv-Nummer)
+#   paper/aixiv-publish.sh --new-version ID "v1.1: ..."   # weitere Version
+#
+# Vorsicht (Erfahrung aus math-convex-analysis): Die aixiv-CLI ignoriert --dry-run zusammen mit
+# --new-version und veröffentlicht trotzdem. Dieses Skript lehnt --dry-run deshalb ab. Zum Testen:
+# `npx aixiv publish --dry-run --source ARCHIV --category cs.LO` ohne --new-version.
+#
+# Das Archiv enthält nur paper.tex (keine Bibliographiedatei, die Zitate stehen in den Fußnoten). Die
+# Zusammenfassung geht als reiner Text mit, sonst übernimmt aiXiv den LaTeX-Quelltext. Sitzungen werden nie
+# angehängt.
+set -euo pipefail
+for a in "$@"; do
+  if [ "$a" = --dry-run ]; then echo "--dry-run abgelehnt: aixiv würde trotzdem veröffentlichen" >&2; exit 2; fi
+done
+here=$(cd "$(dirname "$0")" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir "$work/src"
+cp "$here/paper.tex" "$work/src/"
+tar czf "$work/source.tar.gz" -C "$work/src" .
+python3 - "$here/paper.tex" > "$work/abstract.txt" <<'EOF'
+import re, sys
+s = open(sys.argv[1], encoding="utf-8").read()
+a = " ".join(s.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
+a = re.sub(r"\\(emph|code|datei)\{([^}]*)\}", r"\2", a)
+a = re.sub(r"\\enquote\{([^}]*)\}", r"„\1“", a)
+print(a.replace("~", " ").replace("\\,", " ").replace("---", "—").replace("--", "–"), end="")
+EOF
+echo "Archiv: $(tar tzf "$work/source.tar.gz" | grep -v '^\./$' | tr '\n' ' ')"
+if [ "${1:-}" = --new-version ]; then
+  id=${2:?ID fehlt}; changelog=${3:?Changelog fehlt}; shift 3
+  npx -y aixiv@latest publish --yes --new-version "$id" --changelog "$changelog" \
+    --source "$work/source.tar.gz" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
+else
+  npx -y aixiv@latest publish --yes --category cs.LO \
+    --source "$work/source.tar.gz" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
+fi
