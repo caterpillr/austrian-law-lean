@@ -25,5 +25,11 @@ for nor in $(grep -rhoE "(NOR|L[A-Z]{2})[0-9]{5,}" AustrianLawLean | sort -u); d
     fail=1
   fi
 done
+# 4. Literatur ist Gegenstand der Untersuchung, nie Beleg (AGENTS.md Abschnitt 4 Punkt 9): Nur Dateien unter
+#    AustrianLawLean/Literatur/ und die Sammeldatei AustrianLawLean.lean dürfen Literatur-Module importieren.
+if grep -rlE "^(public )?import AustrianLawLean\.Literatur\." AustrianLawLean | grep -v "^AustrianLawLean/Literatur/"; then
+  echo "Literatur-Modul außerhalb von AustrianLawLean/Literatur/ importiert (siehe oben)"
+  fail=1
+fi
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

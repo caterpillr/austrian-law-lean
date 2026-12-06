@@ -217,6 +217,15 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
    Die Felder durch Leerzeilen trennen, damit Markdown sie nicht zu einem Absatz zusammenzieht.
 
+9. **Literatur als Untersuchungsgegenstand** (seit 6. 12. 2026). Unter `AustrianLawLean/Literatur/<Kurzname>/`
+   wird die Argumentation eines juristischen Aufsatzes formalisiert: seine Prämissen als Annahmen, seine
+   Folgerungen als Sätze, sein Abgleich mit Modell und Rechtsprechung. Das darüber geschriebene Paper liegt
+   in `Literatur/<kurzname>/` (LaTeX). Der Aufsatz ist **Gegenstand der Untersuchung, nie Beleg**: Kein
+   Modul außerhalb von `AustrianLawLean/Literatur/` importiert ein Literatur-Modul (`verify/check_sources.sh`
+   prüft das), und keine Aussage im übrigen Modell stützt sich auf ihn. Was der Aufsatz über Gesetz und
+   Rechtsprechung sagt, wird im RIS selbst nachgelesen, bevor es ins Modell kommt. Zitate aus dem Aufsatz
+   bleiben kurz, wörtlich und mit Seitenangabe; nur frei lizenzierte Aufsätze (etwa CC BY) werden verwendet.
+
 ### Notizen zur Verbesserung der Arbeitsweise
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).

@@ -733,8 +733,19 @@ wird erst nach Haralds Freigabe.
 - **Literatur-Paper (`Literatur/<kurzname>/`):** Ein frei zugänglicher Aufsatz, der an vorhandene Module
   oder offene Issues anschließt und eine Argumentationskette hat, wird formalisiert: Prämissen als
   Annahmen, Folgerungen als Sätze, Abgleich mit Modell und Rechtsprechung. Der Aufsatz ist Gegenstand der
-  Untersuchung, nie Beleg (Regel in AGENTS.md vor dem Start). Zuerst sucht ein Agent drei bis fünf
-  Kandidaten, Harald wählt.
+  Untersuchung, nie Beleg (AGENTS.md Abschnitt 4 Punkt 9). Die Suche (6. 12. 2026) fand fünf Kandidaten;
+  Harald hat gewählt: **Katharina Huber, Dual-Use-Verträge: Überlegungen zum Verbraucherbegriff und zur
+  rechtsaktübergreifenden Auslegung, ALJ 2018, 89–113** (CC BY, uniPUB Graz). These: Ein Vertrag mit
+  gemischtem Zweck ist Verbrauchergeschäft, solange der berufliche Zweck nicht überwiegt, gegen den
+  Vernachlässigbarkeitstest des OGH (7 Ob 94/14w).
+- **AP 100 — Gemischter Zweck und Verbraucherbegriff; Formalisierung von Huber 2018:** (a) Modell:
+  Verbraucherbegriff bei gemischtem Zweck nach § 1 KSchG, § 344 UGB, OGH (7 Ob 94/14w und spätere
+  Entscheidungen bis 2026), EuGH Gruber (C-464/01), Erwägungsgrund 17 der Verbraucherrechte-RL; Lesarten
+  (Ausschließlichkeit, Vernachlässigbarkeit, Überwiegen, Aufspaltung) als Funktionen eines Zweckanteils,
+  abwärtsverträglich mit `KSchG/Geltungsbereich`. (b) `AustrianLawLean/Literatur/Huber2018/`: die
+  Argumentationsschritte des Aufsatzes als Prämissen und Folgerungen; welche Folgerung aus welchen Prämissen
+  folgt, welche Prämisse stillschweigend mitläuft, wo das Ergebnis vom Modell und der Rechtsprechung
+  abweicht. (c) Notizen für das Paper. Danach Review, dann das Paper in `Literatur/huber-2018/`.
 
 ### Empfohlene Reihenfolge
 
