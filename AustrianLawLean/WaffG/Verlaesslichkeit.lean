@@ -126,7 +126,7 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   Lesarten weichen nur ab, wenn die zweite Verurteilung nicht entlastet ist und jede weitere entlastet ist (bei genau
   zwei Verurteilungen also genau dann, wenn die zweite nicht entlastet ist); `.vwgh` ist strenger
   (`abs3_vwgh_strenger`). Eine Person mit zwei harmlosen Verurteilungen (je 30 Tagessätze wegen einer Gewalttat) ist
-  nach `.wortlaut` verlässlich, nach `.vwgh` nicht (`lesarten_z4_beispiele`).
+  bei guter Prognose und sonst unauffälligem Verhalten nach `.wortlaut` verlässlich, nach `.vwgh` nicht (`lesarten_z4_beispiele`).
 
 **Annahmen:** (1) Die Strafdauer wird in Monaten und Tagen angegeben (zwei Monate und ein Tag ist
 mehr als zwei Monate); „mehr als sechs Monate“ ebenso. (2) Z 4 des Abs 3 greift in der Lesart `.wortlaut`, wenn es mindestens drei
@@ -453,6 +453,8 @@ theorem z4_vwgh_strenger (vs : List Verurteilung) (h : z4 .wortlaut vs = true) :
   rw [this] at hv
   exact List.mem_of_mem_drop hv
 
+/-- Wer nach dem Wortlaut unter § 8 Abs 3 fällt, fällt auch nach der Anwendung im VwGH-Fall darunter (die
+    Umkehrung gilt nicht, `lesarten_z4_beispiele`). -/
 theorem abs3_vwgh_strenger (vs : List Verurteilung) (h : abs3 vs .wortlaut = true) :
     abs3 vs .vwgh = true := by
   simp only [abs3, Bool.or_eq_true] at h ⊢
@@ -544,13 +546,22 @@ theorem z4_vwgh_beispiel :
       .vwgh = false := by
   decide
 
-/-- Die Lesarten gehen bei zwei unbedingten Verurteilungen wegen einer Tat nach Z 1 verschieden aus (Nicht-Leerheit
-    von `lesarten_z4_unterschied`), gleich bei einer, bei drei und bei zwei, von denen die zweite bedingt
-    nachgesehen wurde. Im Fall von `pruefen` hängt der Grund davon ab. Ein Fall mit drei Verurteilungen, bei dem
-    die Lesarten abweichen: zwei unbedingte, dann eine bedingt nachgesehene. -/
+/-- Beispiele für beide Ausgänge (Nicht-Leerheit von `lesarten_z4_unterschied`): Die Lesarten gehen verschieden aus
+    bei zwei unbedingten Verurteilungen wegen einer Tat nach Z 1 und bei drei, wenn die dritte bedingt nachgesehen
+    wurde (die zweite löst nur nach `.vwgh` aus); gleich gehen sie aus bei einer Verurteilung, bei zwei, wenn
+    die zweite bedingt nachgesehen wurde (beide `false`), und bei drei unbedingten (beide `true`). Bei `pruefen`
+    hängt der Grund von der Lesart ab (bei sonst unauffälliger Person mit guter Prognose). -/
 theorem lesarten_z4_beispiele :
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }] .wortlaut = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }] .vwgh = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .wortlaut = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .vwgh = false ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] .wortlaut
       = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] .vwgh
+      = true ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
           { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .wortlaut = false ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
