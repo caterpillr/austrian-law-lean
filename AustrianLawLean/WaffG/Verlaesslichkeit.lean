@@ -85,17 +85,24 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   Verurteilung von 1988 getilgt war (§ 4 TilgG). Zur Zahl der Verurteilungen und zum Strafmaß sagt das
   Erkenntnis nichts ausdrücklich; es wendet Z 4 an und zählt dabei zwei Verurteilungen.
   Abfragen: `ris.py judikatur "WaffG 1996 §8 Abs3 Z4" --gericht Vwgh` (3 Treffer, alle zu dieser Entscheidung).
+  Weitere Abfragen (7. 12. 2026): `ris.py judikatur "WaffG 1996 §8" --gericht Vwgh --anzahl 100` (582 Treffer, die
+  ersten 100 gesichtet, keiner nennt Z 4), `"WaffG 1996 §8 Abs3" --gericht Vwgh --anzahl 100 --text` (68 Treffer, alle
+  Texte nach „zweimal“, „dritte“, „Z 4“ durchsucht: nur 2000/20/0396 behandelt Z 4) und `--gericht Lvwg` (25 Treffer,
+  mit `"WaffG §8 Abs3 Z4"` ein Treffer). **LVwG Kärnten KLVwG-1405/11/2019 (30. 10. 2019)** nennt Z 4 nur kurz: Der
+  Beschwerdeführer sei bei einer Verurteilung (2017, 120 Tagessätze wegen § 83 Abs 1 StGB) „auch nicht iSv § 8 Abs. 3
+  Z 4 WaffG wegen einer der in Z 1 genannten strafbaren Handlung bereits zweimal verurteilt worden“; die Auslegung von
+  „bereits zweimal“ wird nicht erörtert und widerspricht beiden Lesarten nicht (eine Verurteilung genügt in keiner).
 
 ## Spannungen
 
-### Z 4 („bereits zweimal“) greift im Modell erst bei der dritten Verurteilung; der VwGH wendet sie bei zwei an
+### Z 4 („bereits zweimal“): nach dem Wortlaut erst bei der dritten Verurteilung, der VwGH wendet sie bei zwei an
 **Art:** Höchstgericht
 
 **Wortlaut:** § 8 Abs 3 Z 4 WaffG: Als nicht verlässlich gilt ein Mensch im Falle einer Verurteilung „wegen einer in Z 1 genannten strafbaren Handlung, sofern er bereits zweimal wegen einer solchen verurteilt worden ist“ (`NOR40271898`, Fassung vom 6. 12. 2026; derselbe Wortlaut stand in der vom VwGH zitierten Fassung).
 
 **Rechtsprechung:** VwGH 2000/20/0396, 19. 2. 2004 (RS 1): „Der Beschwerdeführer wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1 StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“. Die belangte Behörde hatte „durch die zweimalige Verurteilung wegen § 83 Abs. 1 StGB den Tatbestand des § 8 Abs. 3 Z. 4 WaffG“ als verwirklicht angesehen (insgesamt fünf Verurteilungen im Strafregister, nur zwei davon wegen einer Tat nach Z 1); nach RS 2 kam der Wegfall der Verlässlichkeit nach Z 4 „erst mit seiner weiteren Verurteilung vom 14. Juni 1996 in Betracht“. Die Zahl der Verurteilungen war nicht strittig (der Beschwerdeführer bestritt die Verurteilungen nicht, nur dass die von 1988 nicht getilgt sei), und das Erkenntnis erörtert die Auslegung von „bereits zweimal“ nicht.
 
-**Modell:** Das Modell folgt dem Wortlaut: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`dritteGewalttat`; zwei Verurteilungen genügen nicht, `dritte_gewalttat_beispiel`). Nach der Anwendung im Erkenntnis genügten zwei (die erste und die „weitere“ Verurteilung). Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen.
+**Modell:** Beide Lesarten (`LesartZ4`, Voreinstellung `.vwgh`; Entscheidung von Harald zu Issue #68). `.wortlaut`: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`z4 .wortlaut`; zwei Verurteilungen genügen nicht, `z4_wortlaut_beispiel`). `.vwgh`: Z 4 greift schon bei der zweiten (die erste ist die Vorverurteilung), so wie das Erkenntnis sie anwendet (`z4_vwgh_beispiel`). Die Voreinstellung ist die einzige höchstgerichtliche Anwendung: Die Behörde zählte zwei Verurteilungen, der VwGH bestätigte. Die Lesarten weichen nur ab, wenn es mindestens zwei nicht getilgte Verurteilungen nach Z 1 gibt, die zweite von Abs 4 Satz 2 nicht entlastet ist und jede weitere entlastet ist (`lesarten_z4_unterschied`, `lesarten_z4_beispiele`); `.vwgh` ist strenger (`z4_vwgh_strenger`, `abs3_vwgh_strenger`, `verlaesslich_vwgh_strenger`). Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen; weitere Entscheidungen dazu fanden sich nicht (siehe Rechtsprechung).
 
 ## Befunde
 
@@ -114,10 +121,18 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   geringfügig, Folgen unbedeutend, der Zustand hergestellt und die Frist mindestens zwei Wochen ist,
   wird von der Entziehung abgesehen; sonst wird entzogen.
 
+* **Z 4 in zwei Lesarten (`lesarten_z4_unterschied`):** Nach dem Wortlaut (`.wortlaut`) braucht Z 4 drei, nach der
+  Anwendung im VwGH-Fall (`.vwgh`, Voreinstellung) zwei nicht getilgte Verurteilungen wegen einer Tat nach Z 1. Die
+  Lesarten weichen nur ab, wenn die zweite Verurteilung nicht entlastet ist und jede weitere entlastet ist (bei genau
+  zwei Verurteilungen also genau dann, wenn die zweite nicht entlastet ist); `.vwgh` ist strenger
+  (`abs3_vwgh_strenger`). Eine Person mit zwei harmlosen Verurteilungen (je 30 Tagessätze wegen einer Gewalttat) ist
+  nach `.wortlaut` verlässlich, nach `.vwgh` nicht (`lesarten_z4_beispiele`).
+
 **Annahmen:** (1) Die Strafdauer wird in Monaten und Tagen angegeben (zwei Monate und ein Tag ist
-mehr als zwei Monate); „mehr als sechs Monate“ ebenso. (2) Z 4 des Abs 3 greift, wenn es mindestens drei nicht getilgte Verurteilungen wegen einer Tat nach Z 1
-gibt und eine ab der dritten (die Liste ist zeitlich geordnet) nicht nach Abs 4 Satz 2 entlastet ist; die ersten
-beiden zählen ohne Rücksicht auf Strafmaß und Strafnachsicht. Dass Abs 4 Satz 2 auch für die Verurteilung der
+mehr als zwei Monate); „mehr als sechs Monate“ ebenso. (2) Z 4 des Abs 3 greift in der Lesart `.wortlaut`, wenn es mindestens drei
+nicht getilgte Verurteilungen wegen einer Tat nach Z 1 gibt, und in der Lesart `.vwgh` (Voreinstellung), wenn es mindestens zwei gibt, und
+jeweils eine ab der dritten bzw. zweiten (die Liste ist zeitlich geordnet) nicht nach Abs 4 Satz 2 entlastet ist; die vorangehenden
+(die ersten beiden bzw. die erste) zählen ohne Rücksicht auf Strafmaß und Strafnachsicht. Dass Abs 4 Satz 2 auch für die Verurteilung der
 Z 4 gilt, folgt aus dem Wortlaut („Verurteilung im Sinne des Abs. 3“) und aus ErläutRV 457 BlgNR XX. GP
 (https://www.parlament.gv.at/dokument/XX/I/457/fname_139334.pdf, S 43, zu § 8, Abs. 3): „Sofern auf einen Antragsteller
 die in den Z 1 bis 4 genannten Umstände zutreffen und keine Ausnahmeregelung des Abs. 4 greift, kann die Behörde
@@ -231,17 +246,42 @@ def entlastet (v : Verurteilung) : Bool :=
 def loestAus (v : Verurteilung) : Bool :=
   !v.getilgt && tatbestand v && !entlastet v
 
-/-- § 8 Abs 3 Z 4 mit Abs 4 Satz 2 (Annahme 2): Die Liste ist zeitlich geordnet (älteste zuerst). Von den
-    nicht getilgten Verurteilungen wegen einer Tat nach Z 1 sind die ersten beiden die „bereits zweimal“
-    Verurteilten; jede weitere (die dritte, vierte, …) ist die Verurteilung der Z 4. Sie löst die Vermutung aus,
-    wenn Abs 4 Satz 2 sie nicht entlastet (`entlastet`); für die ersten beiden zählt jede nicht getilgte
-    Verurteilung wegen einer Tat nach Z 1, auch mit Nachsicht und ohne Rücksicht auf das Strafmaß. -/
-def dritteGewalttat (vs : List Verurteilung) : Bool :=
-  ((vs.filter fun v => !v.getilgt && v.delikt == .gewalt).drop 2).any fun v => !entlastet v
+/-- Lesart von § 8 Abs 3 Z 4 („sofern er bereits zweimal wegen einer solchen verurteilt worden ist“), siehe
+    Spannungen im Dateikopf. -/
+inductive LesartZ4 where
+  /-- Wortlaut: Zwei Verurteilungen wegen einer Tat nach Z 1 sind die „bereits zweimal“ Verurteilten, erst
+      die dritte (vierte, …) ist die Verurteilung der Z 4. -/
+  | wortlaut
+  /-- Anwendung im VwGH-Erkenntnis 2000/20/0396 (19. 2. 2004): Z 4 greift schon bei der zweiten nicht
+      getilgten Verurteilung wegen einer Tat nach Z 1 (die erste ist die Vorverurteilung). Voreinstellung. -/
+  | vwgh
+  deriving DecidableEq, Repr
 
-/-- § 8 Abs 3: Eine Verurteilung löst die Vermutung aus (Z 1 bis 3) oder Z 4 liegt vor. -/
-def abs3 (vs : List Verurteilung) : Bool :=
-  vs.any loestAus || dritteGewalttat vs
+/-- Zahl der Vorverurteilungen nach Z 1, die der Verurteilung der Z 4 vorangehen müssen: zwei nach dem
+    Wortlaut, eine nach der Anwendung im VwGH-Fall. -/
+def LesartZ4.vorverurteilungen : LesartZ4 → Nat
+  | .wortlaut => 2
+  | .vwgh => 1
+
+/-- Die nicht getilgten Verurteilungen wegen einer Tat nach Z 1 (§ 8 Abs 4 Satz 1), in der Reihenfolge der
+    Liste (zeitlich geordnet, älteste zuerst). Das Strafmaß zählt für Z 4 nicht
+    (VwGH 2000/20/0396: 40 und 70 Tagessätze). -/
+def z1Verurteilungen (vs : List Verurteilung) : List Verurteilung :=
+  vs.filter fun v => !v.getilgt && v.delikt == .gewalt
+
+/-- § 8 Abs 3 Z 4 mit Abs 4 Satz 2 (Annahme 2): Die Liste ist zeitlich geordnet (älteste zuerst). Von den
+    nicht getilgten Verurteilungen wegen einer Tat nach Z 1 (`z1Verurteilungen`) sind die ersten
+    `l.vorverurteilungen` (zwei nach dem Wortlaut, eine nach der Anwendung im VwGH-Fall) die Vorverurteilungen;
+    jede weitere ist die Verurteilung der Z 4. Sie löst die Vermutung aus, wenn Abs 4 Satz 2 sie nicht
+    entlastet (`entlastet`); für die Vorverurteilungen zählt jede nicht getilgte Verurteilung wegen einer
+    Tat nach Z 1, auch mit Nachsicht und ohne Rücksicht auf das Strafmaß. -/
+def z4 (l : LesartZ4) (vs : List Verurteilung) : Bool :=
+  ((z1Verurteilungen vs).drop l.vorverurteilungen).any fun v => !entlastet v
+
+/-- § 8 Abs 3: Eine Verurteilung löst die Vermutung aus (Z 1 bis 3), oder Z 4 liegt in der Lesart `l` vor
+    (Voreinstellung: Anwendung im VwGH-Fall). -/
+def abs3 (vs : List Verurteilung) (l : LesartZ4 := .vwgh) : Bool :=
+  vs.any loestAus || z4 l vs
 
 /-- Der Mensch, dessen Verlässlichkeit zu beurteilen ist. -/
 structure Person where
@@ -265,6 +305,8 @@ structure Person where
   /-- Abs 1: Der Mensch wird voraussichtlich sachgemäß umgehen, und keine Tatsachen rechtfertigen die
       Annahme nach Z 1 bis 3 (Prognose; Parameter). -/
   prognoseGut : Bool := true
+  /-- Lesart von § 8 Abs 3 Z 4 (Voreinstellung: Anwendung im VwGH-Fall, siehe Spannungen). -/
+  lesartZ4 : LesartZ4 := .vwgh
   deriving DecidableEq, Repr
 
 /-- Grund, aus dem ein Mensch nicht verlässlich ist (erster zutreffender in der Reihenfolge des
@@ -291,7 +333,7 @@ def abs5 (p : Person) : Bool :=
     Prognose), dann die Prognose nach Abs 1. -/
 def pruefen (p : Person) : Ergebnis :=
   if abs2 p then .nichtVerlaesslich .abs2
-  else if abs3 p.verurteilungen then .nichtVerlaesslich .abs3
+  else if abs3 p.verurteilungen p.lesartZ4 then .nichtVerlaesslich .abs3
   else if abs5 p then .nichtVerlaesslich .abs5
   else if p.sachverhaltNichtFeststellbar then .nichtVerlaesslich .abs6
   else if p.gutachtenNegativ then .nichtVerlaesslich .abs7
@@ -308,18 +350,18 @@ def verlaesslich (p : Person) : Bool :=
     nach Abs 1 gut ist. -/
 theorem verlaesslich_gdw (p : Person) :
     verlaesslich p = true ↔
-      (abs2 p = false ∧ abs3 p.verurteilungen = false ∧ abs5 p = false ∧
+      (abs2 p = false ∧ abs3 p.verurteilungen p.lesartZ4 = false ∧ abs5 p = false ∧
         p.sachverhaltNichtFeststellbar = false ∧ p.gutachtenNegativ = false ∧
         p.prognoseGut = true) := by
   unfold verlaesslich pruefen
-  cases h2 : abs2 p <;> cases h3 : abs3 p.verurteilungen <;> cases h5 : abs5 p <;>
+  cases h2 : abs2 p <;> cases h3 : abs3 p.verurteilungen p.lesartZ4 <;> cases h5 : abs5 p <;>
     cases h6 : p.sachverhaltNichtFeststellbar <;> cases h7 : p.gutachtenNegativ <;>
     cases h1 : p.prognoseGut <;> simp
 
 /-- Die Vermutungen gehen der Prognose vor: Ein Mensch, bei dem eine der Vermutungen der Abs 2, 3,
     5, 6 oder 7 zutrifft, ist bei jeder Prognose nicht verlässlich. -/
 theorem tatbestand_geht_vor_prognose (p : Person)
-    (h : abs2 p = true ∨ abs3 p.verurteilungen = true ∨ abs5 p = true ∨
+    (h : abs2 p = true ∨ abs3 p.verurteilungen p.lesartZ4 = true ∨ abs5 p = true ∨
       p.sachverhaltNichtFeststellbar = true ∨ p.gutachtenNegativ = true) :
     verlaesslich p = false := by
   cases hv : verlaesslich p
@@ -331,20 +373,97 @@ theorem tatbestand_geht_vor_prognose (p : Person)
 theorem getilgt_loest_nicht_aus (v : Verurteilung) (h : v.getilgt = true) : loestAus v = false := by
   simp [loestAus, h]
 
-/-- Sind alle Verurteilungen getilgt, greift § 8 Abs 3 nicht (Abs 4 Satz 1). -/
-theorem getilgte_verurteilungen_ohne_wirkung (vs : List Verurteilung)
-    (h : ∀ v ∈ vs, v.getilgt = true) : abs3 vs = false := by
+/-- Sind alle Verurteilungen getilgt, greift § 8 Abs 3 nicht (Abs 4 Satz 1), in jeder Lesart von Z 4. -/
+theorem getilgte_verurteilungen_ohne_wirkung (vs : List Verurteilung) (l : LesartZ4)
+    (h : ∀ v ∈ vs, v.getilgt = true) : abs3 vs l = false := by
   have h1 : vs.any loestAus = false := by
     rw [List.any_eq_false]
     intro v hv
     simp [getilgt_loest_nicht_aus v (h v hv)]
-  have h2 : dritteGewalttat vs = false := by
-    have : (vs.filter fun v => !v.getilgt && v.delikt == .gewalt) = [] := by
+  have h2 : z4 l vs = false := by
+    have : z1Verurteilungen vs = [] := by
+      unfold z1Verurteilungen
       rw [List.filter_eq_nil_iff]
       intro v hv
       simp [h v hv]
-    simp [dritteGewalttat, this]
+    simp [z4, this]
   simp [abs3, h1, h2]
+
+/-! ### Die Lesarten von Z 4 -/
+
+/-- Die Lesarten von Z 4 sind eine Zählfrage: Hat jemand weniger als zwei nicht getilgte Verurteilungen wegen
+    einer Tat nach Z 1, ergibt `z4` in beiden Lesarten `false`. -/
+theorem z4_unter_zwei (l : LesartZ4) (vs : List Verurteilung) (h : (z1Verurteilungen vs).length < 2) :
+    z4 l vs = false := by
+  cases hz : z1Verurteilungen vs with
+  | nil => cases l <;> simp [z4, hz, LesartZ4.vorverurteilungen]
+  | cons a t =>
+    rw [hz] at h
+    have ht : t = [] := by
+      cases t with
+      | nil => rfl
+      | cons _ _ => exact absurd h (by simp)
+    subst ht
+    cases l <;> simp [z4, hz, LesartZ4.vorverurteilungen]
+
+/-- Die beiden Lesarten weichen bei `z4` genau dann ab, wenn es mindestens zwei nicht getilgte Verurteilungen
+    wegen einer Tat nach Z 1 gibt, die zweite von Abs 4 Satz 2 nicht entlastet ist und jede weitere entlastet
+    ist (bei genau zwei also genau dann, wenn die zweite nicht entlastet ist); dann greift Z 4 nur nach der
+    Anwendung im VwGH-Fall. In allen anderen Fällen rechnen beide Lesarten gleich. -/
+theorem lesarten_z4_unterschied (vs : List Verurteilung) :
+    z4 .wortlaut vs ≠ z4 .vwgh vs ↔
+      ∃ a b t, z1Verurteilungen vs = a :: b :: t ∧ entlastet b = false ∧ ∀ v ∈ t, entlastet v = true := by
+  constructor
+  · intro h
+    cases hz : z1Verurteilungen vs with
+    | nil => simp [z4, hz, LesartZ4.vorverurteilungen] at h
+    | cons a t =>
+      cases t with
+      | nil => simp [z4, hz, LesartZ4.vorverurteilungen] at h
+      | cons b t =>
+        refine ⟨a, b, t, rfl, ?_, ?_⟩
+        · cases hb : entlastet b
+          · rfl
+          · exfalso
+            apply h
+            simp [z4, hz, LesartZ4.vorverurteilungen, hb]
+        · intro v hv
+          cases hve : entlastet v
+          · exfalso
+            apply h
+            have e1 : (t.any fun v => !entlastet v) = true := by
+              rw [List.any_eq_true]; exact ⟨v, hv, by simp [hve]⟩
+            simp [z4, hz, LesartZ4.vorverurteilungen, e1]
+          · rfl
+  · rintro ⟨a, b, t, hz, hb, ht⟩ h
+    have e2 : (t.any fun v => !entlastet v) = false := by
+      rw [List.any_eq_false]; intro v hv; simp [ht v hv]
+    simp [z4, hz, LesartZ4.vorverurteilungen, hb, e2] at h
+
+/-- Die Anwendung im VwGH-Fall ist strenger: Greift Z 4 nach dem Wortlaut, greift sie auch nach
+    `.vwgh`. (Und damit `abs3`.) -/
+theorem z4_vwgh_strenger (vs : List Verurteilung) (h : z4 .wortlaut vs = true) : z4 .vwgh vs = true := by
+  unfold z4 at h ⊢
+  rw [List.any_eq_true] at h ⊢
+  obtain ⟨v, hv, hve⟩ := h
+  refine ⟨v, ?_, hve⟩
+  simp only [LesartZ4.vorverurteilungen] at hv ⊢
+  have : (z1Verurteilungen vs).drop 2 = ((z1Verurteilungen vs).drop 1).drop 1 := by
+    rw [List.drop_drop]
+  rw [this] at hv
+  exact List.mem_of_mem_drop hv
+
+theorem abs3_vwgh_strenger (vs : List Verurteilung) (h : abs3 vs .wortlaut = true) :
+    abs3 vs .vwgh = true := by
+  simp only [abs3, Bool.or_eq_true] at h ⊢
+  rcases h with h | h
+  · exact Or.inl h
+  · exact Or.inr (z4_vwgh_strenger vs h)
+
+/-- Unter weniger als zwei nicht getilgten Verurteilungen nach Z 1 rechnen beide Lesarten bei `abs3` gleich. -/
+theorem abs3_lesarten_gleich_unter_zwei (vs : List Verurteilung)
+    (h : (z1Verurteilungen vs).length < 2) : abs3 vs .wortlaut = abs3 vs .vwgh := by
+  simp [abs3, z4_unter_zwei _ vs h]
 
 /-! ### Beispiele für alle Ausgänge -/
 
@@ -375,25 +494,95 @@ theorem pruefen_beispiele :
     pruefen { psychischKrank := true, prognoseGut := true } = .nichtVerlaesslich .abs2 := by
   decide
 
-/-- Z 4: Die dritte nicht getilgte Gewalttat löst die Vermutung auch dann aus, wenn jede einzelne
-    Verurteilung für sich harmlos wäre (kurze Geldstrafe) und die ersten beiden bedingt nachgesehen waren.
-    Wurde die dritte bedingt nachgesehen, entlastet Abs 4 Satz 2 auch hier (Wortlaut „im Sinne des Abs. 3“,
+/-- Z 4 nach dem Wortlaut: Die dritte nicht getilgte Gewalttat löst die Vermutung auch dann aus, wenn jede
+    einzelne Verurteilung für sich harmlos wäre (kurze Geldstrafe) und die ersten beiden bedingt nachgesehen
+    waren. Wurde die dritte bedingt nachgesehen, entlastet Abs 4 Satz 2 auch hier (Wortlaut „im Sinne des Abs. 3“,
     ErläutRV 457 BlgNR XX. GP). Zwei Verurteilungen genügen nicht; ist eine der ersten beiden getilgt, auch
     nicht; eine unbedingte vierte Verurteilung trägt Z 4 auch bei bedingter dritter. -/
-theorem dritte_gewalttat_beispiel :
+theorem z4_wortlaut_beispiel :
     abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
           { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
-          { delikt := .gewalt, strafe := .geld 30 }] = true ∧
-    abs3 (List.replicate 3 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) = false ∧
-    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] = false ∧
+          { delikt := .gewalt, strafe := .geld 30 }] .wortlaut = true ∧
+    abs3 (List.replicate 3 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) .wortlaut
+      = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] .wortlaut
+      = false ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
           { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
-          { delikt := .gewalt, strafe := .geld 30, getilgt := true }]
+          { delikt := .gewalt, strafe := .geld 30, getilgt := true }] .wortlaut
       = false ∧
     abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
           { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
-          { delikt := .gewalt, strafe := .geld 30 }] = true := by
+          { delikt := .gewalt, strafe := .geld 30 }] .wortlaut = true := by
   decide
+
+/-- Z 4 nach der Anwendung im VwGH-Fall (Voreinstellung): Schon die zweite nicht getilgte Gewalttat löst die
+    Vermutung aus, auch bei harmlosen Strafen (zwei unbedingte Geldstrafen zu je 30 Tagessätzen, wie
+    40 und 70 Tagessätze in VwGH 2000/20/0396). Eine Verurteilung allein genügt nicht; ist die erste oder
+    die zweite getilgt, auch nicht; wurde die zweite bedingt nachgesehen, entlastet Abs 4 Satz 2 (Annahme 2);
+    eine nicht entlastete dritte trägt Z 4 auch dann. Die Voreinstellung ist `.vwgh`. -/
+theorem z4_vwgh_beispiel :
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }]
+      = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] .vwgh
+      = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30 }] .vwgh = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }] .vwgh = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, getilgt := true }] .vwgh = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, getilgt := true },
+          { delikt := .gewalt, strafe := .geld 30 }] .vwgh = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .vwgh = false ∧
+    abs3 (List.replicate 3 { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }) .vwgh
+      = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30 }] .vwgh = true ∧
+    abs3 [{ delikt := .sonstiges, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }]
+      .vwgh = false := by
+  decide
+
+/-- Die Lesarten gehen bei zwei unbedingten Verurteilungen wegen einer Tat nach Z 1 verschieden aus (Nicht-Leerheit
+    von `lesarten_z4_unterschied`), gleich bei einer, bei drei und bei zwei, von denen die zweite bedingt
+    nachgesehen wurde. Im Fall von `pruefen` hängt der Grund davon ab. Ein Fall mit drei Verurteilungen, bei dem
+    die Lesarten abweichen: zwei unbedingte, dann eine bedingt nachgesehene. -/
+theorem lesarten_z4_beispiele :
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }] .wortlaut
+      = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .wortlaut = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .vwgh = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30 }] .wortlaut = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 },
+          { delikt := .gewalt, strafe := .geld 30 }] .vwgh = true ∧
+    pruefen { verurteilungen := [{ delikt := .gewalt, strafe := .geld 30 },
+                                 { delikt := .gewalt, strafe := .geld 30 }], lesartZ4 := .wortlaut }
+      = .verlaesslich ∧
+    pruefen { verurteilungen := [{ delikt := .gewalt, strafe := .geld 30 },
+                                 { delikt := .gewalt, strafe := .geld 30 }], lesartZ4 := .vwgh }
+      = .nichtVerlaesslich .abs3 ∧
+    pruefen { verurteilungen := [{ delikt := .gewalt, strafe := .geld 30 },
+                                 { delikt := .gewalt, strafe := .geld 30 }] }
+      = .nichtVerlaesslich .abs3 := by
+  decide
+
+/-- Wer nach dem Wortlaut nicht verlässlich ist, ist es auch nach der Anwendung im VwGH-Fall nicht (die
+    Lesart `.vwgh` ist strenger); umgekehrt gibt es Personen, die nur nach dem Wortlaut verlässlich sind
+    (`lesarten_z4_beispiele`). -/
+theorem verlaesslich_vwgh_strenger (p : Person) (h : verlaesslich { p with lesartZ4 := .vwgh } = true) :
+    verlaesslich { p with lesartZ4 := .wortlaut } = true := by
+  rw [verlaesslich_gdw] at h ⊢
+  obtain ⟨h2, h3, h5, h6, h7, h1⟩ := h
+  refine ⟨h2, ?_, h5, h6, h7, h1⟩
+  cases hc : abs3 p.verurteilungen .wortlaut
+  · rfl
+  · exfalso
+    have := abs3_vwgh_strenger _ hc
+    simp_all
 
 /-! ### Überprüfung und Entziehung (§ 41a) -/
 
