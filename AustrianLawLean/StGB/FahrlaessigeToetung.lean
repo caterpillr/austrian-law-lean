@@ -82,8 +82,14 @@ Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §80“ (78 Treffer)
   Höchstgeschwindigkeit begründet (für sich) zwar in der Regel noch keine grobe Fahrlässigkeit“; dort bejaht
   der OGH grobe Fahrlässigkeit bei 155 km/h statt der konkret einzuhaltenden 70 km/h (Randnummer 13 und 14).
   Das Modell trägt beide Elemente als Parameter (`auffallendSorgfaltswidrig`, `geradezuWahrscheinlich`);
-  grob fahrlässig ist nur, wer beide erfüllt (`grobe_fahrlaessigkeit_braucht_beide_elemente`). Siehe
-  `## Spannungen`.
+  grob fahrlässig ist nur, wer beide erfüllt (`grobe_fahrlaessigkeit_braucht_beide_elemente`). 
+  Das Oberlandesgericht Linz (8 Bs 173/24h, 17. 9. 2024) hatte die Schuldspruchänderung auf § 81 Abs 1
+  abgelehnt, weil „trotz der massiven Geschwindigkeitsüberschreitung“ nicht von einem „derart massiv gesteigerten
+  Handlungsunwert auszugehen“ sei, „der grobe Fahrlässigkeit im Sinne des § 6 Abs 3 StGB begründe“; der OGH hob
+  das im Instanzenzug auf („sodass grobe Fahrlässigkeit (rechtlich) zu bejahen gewesen wäre“, Randnummer 14;
+  Namen im Original anonymisiert). Das Oberlandesgericht hatte also schon das erste Element verneint
+  (`ogh_gegen_olg_linz`). Der Fall: 155 km/h bei Dunkelheit auf einer Strecke, auf der konkret 70 km/h
+  einzuhalten waren, ein Toter.
 * **Eigenverantwortliche Selbstgefährdung (OGH RS0129960, `ECLI:AT:OGH0002:2015:RS0129960`; 12 Os 147/14f,
   5. 3. 2015):** „Das Überlassen von Suchtgift und einer Wohnung zum ungestörten Konsum können als Fall der
   straflosen Mitwirkung an eigenverantwortlicher Selbstgefährdung nicht dem Vergehen der fahrlässigen Tötung
@@ -101,49 +107,23 @@ Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §80“ (78 Treffer)
   der Wortlaut „nachdem er sich […] versetzt hat“ nennt ebenfalls keinen Kausalzusammenhang (keine Spannung).
   Im Modell hat das Feld `rauschUrsaechlich` keinen Einfluss (`rausch_ursaechlichkeit_unerheblich`).
 * **Verhältnis zur fahrlässigen Gemeingefährdung (OGH RS0106575, `ECLI:AT:OGH0002:1997:RS0106575`;
-  12 Os 17/97 und 14 Os 9/24s, 14. 5. 2024):** siehe `## Spannungen`.
+  12 Os 17/97, 13. 2. 1997, und Beisatz 14 Os 9/24s, 14. 5. 2024):** „Die Tatbestände der fahrlässigen
+  Gemeingefährdung und der fahrlässigen Körperverletzung unter besonders gefährlichen Verhältnissen (§ 81 Z 1
+  StGB) können nicht echt konkurrieren; diese Tatbestände schließen einander aus.“ Der Beisatz zu 14 Os 9/24s
+  (14. 5. 2024) lautet: „gegenteilig; Beisatz: Zur Rechtslage nach Inkrafttreten des BGBl I 2015/112: Echte
+  Konkurrenz.“ (Dort: fahrlässige Körperverletzung bei einer Geisterfahrt „nach fahrlässigem Versetzen in
+  einen Minderrausch (§ 81 Abs 2 StGB)“.) Das ist die Folge der Novelle 2016 (bis 2015 „unter besonders
+  gefährlichen Verhältnissen“ in § 81 Abs 1 Z 1, `NOR40023105`; heute § 88 Abs 3 „grob fahrlässig (§ 6 Abs. 3)
+  oder in dem in § 81 Abs. 2 bezeichneten Fall“, `NOR40177257`), keine Abweichung vom Wortlaut. Das Modul
+  bildet § 177 StGB nicht ab; es hält nur fest, dass der Rechtssatz für die alte Fassung (`Fassung.bis2015`) ein
+  anderes Konkurrenzverhältnis beschrieb als die Entscheidung von 2024 für die neue (`Fassung.ab2016`).
 
 ## Spannungen
 
-### Ob 155 statt 70 km/h grob fahrlässig sind, haben Landesgericht und Oberlandesgericht Linz anders beurteilt als der OGH
-**Art:** Gerichte
-
-**Wortlaut:** § 6 Abs 3 „Grob fahrlässig handelt, wer ungewöhnlich und auffallend sorgfaltswidrig handelt,
-sodass der Eintritt eines dem gesetzlichen Tatbild entsprechenden Sachverhaltes als geradezu wahrscheinlich
-vorhersehbar war.“ (`NOR40173602`)
-
-**Rechtsprechung:** OGH 12 Os 19/25y, 2. 4. 2025 (Nichtigkeitsbeschwerde zur Wahrung des Gesetzes), zum
-Berufungsurteil des OLG Linz 8 Bs 173/24h vom 17. 9. 2024, das die Schuldspruchänderung auf § 81 Abs 1 abgelehnt
-hatte, weil „trotz der massiven Geschwindigkeitsüberschreitung“ nicht von einem „derart massiv gesteigerten
-Handlungsunwert auszugehen“ sei, „der grobe Fahrlässigkeit im Sinne des § 6 Abs 3 StGB begründe“. Der OGH:
-„Aufgrund dieses Verhaltens war die Herbeiführung des Todes des V* als geradezu wahrscheinlich vorhersehbar“,
-„sodass grobe Fahrlässigkeit (rechtlich) zu bejahen gewesen wäre“ (Randnummer 14; Namen im Original
-anonymisiert).
-
-**Modell:** Beide Gerichte wenden denselben Wortlaut an; sie unterscheiden sich im zweiten Element, der
-erhöhten Wahrscheinlichkeit des Erfolgseintritts (`geradezuWahrscheinlich`). Die Strafdrohung hängt daran:
-`ogh_gegen_olg_linz` zeigt für denselben Sachverhalt bis 3 Jahre (§ 81 Abs 1) statt bis 1 Jahr (§ 80 Abs 1).
-Das Modell folgt der Lesart des OGH nur insoweit, als beide Elemente erforderlich sind; ob sie vorliegen,
-bleibt Parameter.
-
-### Seit 2016 konkurrieren § 88 Abs 3 und fahrlässige Gemeingefährdung echt, davor schlossen sie einander aus
-**Art:** Novelle
-
-**Wortlaut:** § 81 Abs 1 Z 1 in der Fassung bis 31. Dezember 2015: „Wer fahrlässig den Tod eines anderen
-herbeiführt 1. unter besonders gefährlichen Verhältnissen“ (`NOR40023105`); heute § 88 Abs 3 „Wer grob
-fahrlässig (§ 6 Abs. 3) oder in dem in § 81 Abs. 2 bezeichneten Fall einen anderen am Körper verletzt oder an
-der Gesundheit schädigt“ (`NOR40177257`).
-
-**Rechtsprechung:** OGH RS0106575 (12 Os 17/97, 13. 2. 1997): „Die Tatbestände der fahrlässigen
-Gemeingefährdung und der fahrlässigen Körperverletzung unter besonders gefährlichen Verhältnissen (§ 81 Z 1
-StGB) können nicht echt konkurrieren; diese Tatbestände schließen einander aus.“ Beisatz zu 14 Os 9/24s
-(14. 5. 2024): „gegenteilig; Beisatz: Zur Rechtslage nach Inkrafttreten des BGBl I 2015/112: Echte
-Konkurrenz.“ (Hier: fahrlässige Körperverletzung durch einen Verkehrsunfall bei einer Geisterfahrt „nach
-fahrlässigem Versetzen in einen Minderrausch (§ 81 Abs 2 StGB)“.)
-
-**Modell:** Das Modul bildet § 177 StGB nicht ab; es hält nur fest, dass der Rechtssatz für die alte Fassung
-(`Fassung.bis2015`) ein anderes Konkurrenzverhältnis beschrieb als die Entscheidung von 2024 für die neue
-(`Fassung.ab2016`). Ein Lean-Satz dazu ist ohne § 177 nicht möglich.
+Keine. Die Entscheidungen oben konkretisieren die unbestimmten Begriffe „grob fahrlässig“ und „herbeiführen“
+und bleiben im Wortlaut. Dass Landesgericht und Oberlandesgericht Linz im Fall 12 Os 19/25y die Elemente des
+§ 6 Abs 3 anders gewichtet haben als der OGH, ist keine Spannung, sondern ein im Instanzenzug aufgehobenes
+Urteil (AGENTS.md 4.8).
 
 ## Befunde
 
@@ -513,13 +493,13 @@ theorem vollrausch_ist_offen :
     beurteile .ab2016 { grobSv with rausch := .vollrausch } = .norm .n81Abs1 := by
   decide
 
-/-- Befund (Spannung, OGH 12 Os 19/25y gegen OLG Linz 8 Bs 173/24h): Derselbe Sachverhalt (155 statt
-    70 km/h bei Dunkelheit, ein Toter) ist nach dem OGH grob fahrlässig (§ 81 Abs 1, bis 3 Jahre), nach dem
-    Berufungsgericht mangels geradezu wahrscheinlicher Vorhersehbarkeit nur fahrlässig (§ 80 Abs 1, bis 1
-    Jahr). -/
+/-- Befund (Rechtsprechung, OGH 12 Os 19/25y; im Instanzenzug aufgehoben: OLG Linz 8 Bs 173/24h): Derselbe
+    Sachverhalt (155 statt konkret 70 km/h bei Dunkelheit, ein Toter) ist nach dem OGH grob fahrlässig
+    (§ 81 Abs 1, bis 3 Jahre); das Berufungsgericht hatte schon den „gesteigerten Handlungsunwert“ (erstes
+    Element) verneint und kam so nur zu § 80 Abs 1 (bis 1 Jahr). -/
 theorem ogh_gegen_olg_linz :
     let ogh : Sachverhalt := grobSv
-    let olg : Sachverhalt := { ogh with geradezuWahrscheinlich := false }
+    let olg : Sachverhalt := { ogh with auffallendSorgfaltswidrig := false }
     beurteile .ab2016 ogh = .norm .n81Abs1 ∧ beurteile .ab2016 olg = .norm .n80Abs1 ∧
     (beurteile .ab2016 ogh).hoechst = 36 ∧ (beurteile .ab2016 olg).hoechst = 12 := by
   decide

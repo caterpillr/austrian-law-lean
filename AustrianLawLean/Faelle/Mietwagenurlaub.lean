@@ -30,12 +30,12 @@ anstößige Ziffernfolge enthält?
 
 ## Was der Fall zeigt
 
-* **Die Antwort „vermietet an Zeller“ genügt nicht, wenn sie offenlässt, ob mit oder ohne Lenker:** Bei
-  der Vermietung ohne Beistellung eines Lenkers erfüllt der Mieter die Auskunftspflicht „anstelle des
-  Zulassungsbesitzers“ (§ 103a Abs 1 Z 3 KFG). Das Fristende der Anfrage ist der 14. Dezember 2026.
-  Der Zulassungsbesitzer muss die Person des Mieters und klar benennen, dass ohne Lenker vermietet wurde;
-  wer offenlässt, verletzt die Pflicht (VwGH 90/03/0164; `berger_auskunft`). Mit der klaren Angabe wird
-  Zeller auskunftspflichtig; die Geldstrafe bis 10 000 Euro nach § 134 Abs 1 KFG droht dann ihm,
+* **Die Antwort „vermietet an Zeller“ genügt, wenn ohne Lenker vermietet wurde; nur ausdrückliches Offenlassen
+  genügt nicht:** Bei der Vermietung ohne Beistellung eines Lenkers erfüllt der Mieter die Auskunftspflicht
+  „anstelle des Zulassungsbesitzers“ (§ 103a Abs 1 Z 3 KFG). Das Fristende der Anfrage ist der 14. Dezember
+  2026. Aus der Auskunft, an eine namentlich genannte Person vermietet zu haben, ist zu schließen, dass ohne
+  Lenker vermietet wurde (VwGH 90/03/0164 X03); wer ausdrücklich offenlässt, ob mit oder ohne Lenker, verletzt
+  die Pflicht (X01; `berger_auskunft`). Mit der Nennung wird Zeller auskunftspflichtig; die Geldstrafe bis 10 000 Euro nach § 134 Abs 1 KFG droht dann ihm,
   nicht mehr der GmbH.
 * **Varianten (`berger_varianten_miete`):** Mietet Zeller aus einem anderen EU-Staat, geht die Anfrage
   direkt an ihn (§ 103a Abs 2 Satz 2); bei einem Omnibus für eine unentgeltliche private Personenbeförderung
@@ -94,14 +94,15 @@ def vermietung : Mietfahrzeug.Vermietung := { ohneLenker := true }
 /-- Die Anfrage der Behörde: schriftlich, zugestellt am Montag, 30. November 2026. -/
 def anfrage : Lenkerauskunft.Anfrage := { schriftlich := true, zugestellt := tagNr 2026 11 30 }
 
-/-- Teil 1: Die Frist endet am Montag, 14. Dezember 2026. Die Antwort „an Zeller vermietet“ ohne Angabe,
-    ob mit oder ohne Lenker, genügt nicht (`pflichtVerletzt`); die klare Angabe „ohne Beistellung eines
-    Lenkers“ genügt, dann ist Zeller auskunftspflichtig; die Angabe des Mieters bei einer Vermietung
+/-- Teil 1: Die Frist endet am Montag, 14. Dezember 2026. Die Antwort „an Zeller vermietet“ ohne Angabe zum
+    Lenker genügt (VwGH 90/03/0164 X03), ebenso die klare Angabe „ohne Beistellung eines Lenkers“; dann ist
+    Zeller auskunftspflichtig; ausdrückliches Offenlassen genügt nicht (`pflichtVerletzt`); die Angabe des Mieters bei einer Vermietung
     mit Lenker oder eine falsche Angabe genügt nicht. Die Pflicht „anstelle des Zulassungsbesitzers“
     trifft den Mieter. Die Geldstrafe bleibt im Rahmen bis 10 000 Euro. -/
 theorem berger_auskunft :
     Lenkerauskunft.fristEnde kalender2026 anfrage = some (tagNr 2026 12 14) ∧
     Mietfahrzeug.folge vermietung true .nenntMieterLaesstOffen = .pflichtVerletzt ∧
+    Mietfahrzeug.folge vermietung true .nenntNurMieter = .mieterAuskunftspflichtig ∧
     Mietfahrzeug.folge vermietung true .nenntMieterOhneBeistellung = .mieterAuskunftspflichtig ∧
     Mietfahrzeug.folge { ohneLenker := false } true .nenntMieterOhneBeistellung = .pflichtVerletzt ∧
     Mietfahrzeug.folge vermietung false .nenntLenker = .pflichtVerletzt ∧

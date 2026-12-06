@@ -70,6 +70,15 @@ Rechtssatz zur Auskunft des Mieters). Wortlaut:
   § 103 Abs 2 KFG, weil die Behörde damit nicht im Klaren ist, wen die Auskunftspflicht gem § 103
   Abs 2 iVm § 103 a Abs 1 Z 3 KFG nun tatsächlich trifft.“ Der Wortlaut sagt dazu nichts; der Satz
   konkretisiert, was „die Person benennen“ bedeutet (`genuegt`). Eine Präzisierung, keine Spannung.
+* **Die bloße Nennung des Mieters genügt (VwGH 90/03/0164, 19. Juni 1991,
+  `ECLI:AT:VWGH:1991:1990030164.X03`):** „Ein Zulassungsbesitzer, der ein Fahrzeug vermietet, kommt der
+  Auskunftspflicht nach § 103 Abs 2 KFG nach, wenn er bei der Vermietung mit Lenkerbeistellung die Person
+  angibt, die das Fahrzeug zu dem in der Anfrage angeführten Zeitpunkt gelenkt hat, oder, wenn er bei der
+  Vermietung ohne Lenkerbeistellung den Mieter nennt. Aus der Auskunft, das Fahrzeug zum fraglichen Zeitpunkt
+  an eine namentlich genannte Person vermietet zu haben, muß demnach geschlossen werden, daß das Fahrzeug ohne
+  Beistellung eines Lenkers vermietet war.“ Wer also nur sagt, an wen er vermietet hat, ohne etwas zum Lenker
+  zu sagen, nennt den Mieter und genügt (`nenntNurMieter`); nur das **ausdrückliche** Offenlassen (Rechtssatz
+  X01) genügt nicht. Ergänzung des Wortlauts („hinsichtlich der Person eines Mieters“), keine Spannung.
 * **Der Zulassungsbesitzer bleibt für den Zustand verantwortlich** (VwGH Ra 2025/02/0190, 12. November
   2025, `ECLI:AT:VWGH:2025:RA2025020190.L01`): „Da in § 103a Abs. 1 Z 2 KFG lediglich eine zusätzliche
   Verantwortlichkeit des Mieters normiert wurde (vgl. demgegenüber § 103a Abs. 1 Z 3 KFG, wonach der
@@ -98,8 +107,8 @@ Zur Frage, ob der Autovermieter als Zulassungsbesitzer bei der Maut haftet, sieh
   Zulassungsbesitzer.
 * **Die Auskunft des Vermieters (`auskunft_beispiele`, `offenlassen_genuegt_nie`):** Der
   Zulassungsbesitzer (Autovermieter) genügt seiner Auskunftspflicht, wenn er den Lenker oder den
-  Mieter ohne Lenkerbeistellung richtig benennt; wer offenlässt, ob mit oder ohne Lenker vermietet
-  wurde, genügt nie. Nennt er den Mieter, trifft ihn danach die Pflicht (`folge_beispiele`).
+  Mieter ohne Lenkerbeistellung richtig benennt (auch durch die bloße Angabe, an wen er vermietet hat);
+  wer ausdrücklich offenlässt, ob mit oder ohne Lenker vermietet wurde, genügt nie. Nennt er den Mieter, trifft ihn danach die Pflicht (`folge_beispiele`).
 * **Miete aus dem EU-Ausland (`anfrage_beispiele`):** Die Anfrage geht direkt an den Mieter.
 * **Vermieten nur an Berechtigte (`lkw_beispiele`, `omnibus_beispiele`):** Lastkraftwagen und
   Sattelzugfahrzeuge nur gegen einen der Nachweise der Z 5, Omnibusse gegen einen der Z 4; nur der
@@ -354,20 +363,29 @@ inductive Antwort where
   | nenntLenker
   /-- Er nennt den Mieter und sagt, dass ohne Beistellung eines Lenkers vermietet wurde. -/
   | nenntMieterOhneBeistellung
-  /-- Er nennt den Mieter und lässt offen, ob mit oder ohne Lenker vermietet wurde. -/
+  /-- Er gibt nur an, an wen er das Fahrzeug zu dem Zeitpunkt vermietet hat, und sagt nichts zum Lenker (nach
+      VwGH 90/03/0164 X03 ist daraus zu schließen, dass ohne Lenker vermietet wurde). -/
+  | nenntNurMieter
+  /-- Er nennt den Mieter und sagt ausdrücklich, dass er offenlässt, ob mit oder ohne Lenker vermietet wurde. -/
   | nenntMieterLaesstOffen
   deriving DecidableEq, Repr
 
 /-- § 103 Abs 2 Satz 2 und § 103a Abs 2 KFG nach VwGH 90/03/0164: Genügt die Antwort? Die Angabe des
-    Lenkers genügt, wenn sie richtig ist; die Angabe des Mieters nur, wenn sie klar sagt, dass ohne
-    Beistellung eines Lenkers vermietet wurde, und wenn das stimmt (Mieterfall) und die Angabe richtig ist.
-    Wer offenlässt, genügt nie. -/
+    Lenkers genügt, wenn sie richtig ist; die Angabe des Mieters (auch die bloße Angabe, an wen vermietet
+    wurde, VwGH 90/03/0164 X03) nur, wenn ohne Beistellung eines Lenkers vermietet wurde (Mieterfall) und die
+    Angabe richtig ist. Wer ausdrücklich offenlässt, genügt nie. -/
 def genuegt (v : Vermietung) (richtig : Bool) : Antwort → Bool
   | .nenntLenker => richtig
   | .nenntMieterOhneBeistellung => richtig && v.mieterfall
+  | .nenntNurMieter => richtig && v.mieterfall
   | .nenntMieterLaesstOffen => false
 
-/-- Befund: Offenlassen genügt nie, wie auch die Vermietung beschaffen ist. -/
+/-- Befund (VwGH 90/03/0164 X03): Die bloße Nennung des Mieters genügt wie die ausdrückliche Angabe „ohne
+    Lenker“; aus ihr ist zu schließen, dass ohne Lenker vermietet wurde. -/
+theorem nur_mieter_genuegt (v : Vermietung) (r : Bool) :
+    genuegt v r .nenntNurMieter = genuegt v r .nenntMieterOhneBeistellung := rfl
+
+/-- Befund: Ausdrückliches Offenlassen genügt nie, wie auch die Vermietung beschaffen ist. -/
 theorem offenlassen_genuegt_nie (v : Vermietung) (r : Bool) :
     genuegt v r .nenntMieterLaesstOffen = false := rfl
 
@@ -404,7 +422,8 @@ theorem auskunft_beispiele :
 theorem folge_beispiele :
     folge { ohneLenker := true } true .nenntMieterOhneBeistellung = .mieterAuskunftspflichtig ∧
     folge { ohneLenker := true } true .nenntLenker = .erledigt ∧
-    folge { ohneLenker := true } true .nenntMieterLaesstOffen = .pflichtVerletzt := by
+    folge { ohneLenker := true } true .nenntMieterLaesstOffen = .pflichtVerletzt ∧
+    folge { ohneLenker := true } true .nenntNurMieter = .mieterAuskunftspflichtig := by
   decide
 
 /-- Befund: Anschluss an `KFG/Lenkerauskunft`: Der Mieter ist an die Stelle des Zulassungsbesitzers

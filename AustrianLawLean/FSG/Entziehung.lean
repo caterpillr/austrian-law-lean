@@ -81,7 +81,10 @@ inductive EntziehungsDauer where
   /-- Mindestdauer („mindestens … Monate“, § 26 Abs 1 Z 1 und 2, Abs 2, Abs 2a, Abs 3). -/
   | mindestens (monate : Nat)
   /-- Der Fall ist in § 26 nicht geregelt; die Dauer richtet sich nach der allgemeinen Regel des
-      § 25 FSG mit Wertung nach § 7 Abs 4 FSG (nicht modelliert). -/
+      § 25 FSG mit Wertung nach § 7 Abs 4 FSG (nicht modelliert). Ein Alkoholdelikt, das wegen gerichtlicher
+      Strafbarkeit keine Verwaltungsübertretung ist (§ 99 Abs 6 lit c StVO), gehört nach VwGH Ra 2019/11/0061
+      nicht hierher: § 26 Abs 2 gilt auch dann (siehe `StGB/Verkehrsunfall.lean`,
+      `entziehungNachGerichtsdelikt`). -/
   | nichtIn26Geregelt
   deriving DecidableEq, Repr
 

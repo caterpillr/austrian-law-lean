@@ -15,13 +15,12 @@ namespace AustrianLawLean.Fragen.KennzeichenMiete
 open AustrianLawLean.KFG AustrianLawLean.AVG.Fristen in
 /-- **Frage:** Ich vermiete Autos ohne Lenker. Die Behörde fragt mich, wer gefahren ist. Genügt es zu
     schreiben, an wen ich vermietet habe?
-    **Antwort:** Nein, du musst auch klar angeben, dass ohne Beistellung eines Lenkers vermietet wurde;
-    wer das offenlässt, verletzt die Auskunftspflicht. Mit der klaren Angabe wird der Mieter
-    auskunftspflichtig (§ 103a Abs 1 Z 3 KFG). -/
+    **Antwort:** Ja, wenn ohne Lenker vermietet wurde: Die Nennung des Mieters genügt, daraus ist zu schließen,
+    dass ohne Lenker vermietet wurde (VwGH 90/03/0164); der Mieter wird auskunftspflichtig (§ 103a Abs 1 Z 3
+    KFG). Nur wenn du ausdrücklich offenlässt, ob mit oder ohne Lenker, verletzt du die Auskunftspflicht. -/
 theorem frage_nur_mieter_nennen :
     Mietfahrzeug.folge { ohneLenker := true } true .nenntMieterLaesstOffen = .pflichtVerletzt ∧
-    Mietfahrzeug.folge { ohneLenker := true } true .nenntMieterOhneBeistellung
-      = .mieterAuskunftspflichtig := by
+    Mietfahrzeug.folge { ohneLenker := true } true .nenntNurMieter = .mieterAuskunftspflichtig := by
   decide
 
 open AustrianLawLean.BStMG AustrianLawLean.AVG.Fristen in

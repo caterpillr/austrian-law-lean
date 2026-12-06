@@ -106,6 +106,8 @@ Summe auf 22 000 Euro (§ 7 Abs 1: „je“ und „insgesamt“). (5) Die Aliquo
 * Suchtgift (§ 5 Abs 1 Z 5 zweiter Teil): `alkoholVerletzt` prüft nur Alkohol nach der StVO; ein
   Suchtgiftzustand ist hier nicht abgebildet (bei `Art.alkoholSuchtgift` entscheidet nur
   `alkoholFestgestellt`, das der Aufrufer für Alkohol oder Suchtgift setzt).
+* Der Alkoholregress nach einem Verkehrsunfall mit Todesfolge und die Verbindung zu den §§ 80, 81 StGB stehen
+  in `StGB/Verkehrsunfall.lean` (`regress_hoechstens_11000`).
 * Die Gefahrerhöhung (§ 7 Abs 1 nennt sie neben den Obliegenheiten; ihre Voraussetzungen stehen im
   VersVG, nicht modelliert), vertragliche Obliegenheiten nach § 2 Abs 3 und Abs 5 Satz 2 (Hinweis
   vor Vertragsabschluss).

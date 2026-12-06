@@ -395,14 +395,16 @@ inductive Ausgang where
   | zugewiesen
   /-- Antrag abgewiesen (Abs 3 Satz 3). -/
   | abgewiesen
-  /-- Antrag zurückgezogen, auch als zurückgezogen geltend (Abs 3 Satz 3 und 6). -/
+  /-- Antrag zurückgezogen (Abs 3 Satz 3). Der Antrag auf Reservierung, der wegen unterbliebener Einzahlung
+      binnen vier Wochen „als zurückgezogen“ gilt (Abs 3 Satz 6), gehört nicht hierher: Es wurde nichts
+      eingezahlt, also ist nichts zurückzuzahlen. -/
   | zurueckgezogen
   /-- Reservierung nicht in Anspruch genommen und nach fünf Jahren erloschen (Abs 8 Satz 3 und 4). -/
   | reservierungErloschen
   deriving DecidableEq, Repr
 
-/-- § 48a Abs 3 Satz 3 und Abs 8 Satz 4 KFG: Rückzuzahlende Abgabe in Cent. Der Wortlaut nennt nur die
-    Abgabe; vom Kostenbeitrag steht nichts, das Modell zahlt ihn nicht zurück. -/
+/-- § 48a Abs 3 Satz 3 und Abs 8 Satz 4 KFG: Rückzuzahlende Abgabe in Cent, wenn sie eingezahlt war. Der
+    Wortlaut nennt nur die Abgabe; vom Kostenbeitrag steht nichts, das Modell zahlt ihn nicht zurück. -/
 def rueckzahlung : Ausgang → Nat
   | .zugewiesen => 0
   | .abgewiesen => abgabeCent
@@ -426,7 +428,9 @@ theorem rueckzahlung_unter_gesamtkosten (a : Ausgang) : rueckzahlung a < zuweisu
 /-! ## Dauer, Verlängerung und Reservierung (§ 48a Abs 8, 8a, 3) -/
 
 /-- § 48a Abs 8 Satz 1 KFG: Letzter Tag des Rechts nach der n-ten Verlängerung (n = 0: erste Laufzeit):
-    15 Jahre je Laufzeit, bezogen auf den Jahrestag der ersten Zuweisung (Abs 8a Satz 1). -/
+    15 Jahre je Laufzeit, bezogen auf den Jahrestag der ersten Zuweisung (Abs 8a Satz 1); `erste` ist der Tag
+    der ersten Zuweisung, im Fall vorangegangener Reservierung der Tag der Bekanntgabe der Reservierung
+    (Abs 8 Satz 1 und Abs 8a Satz 1). -/
 def rechtEnde (erste : Datum) (verlaengerungen : Nat) : Tag :=
   (plusJahre erste (15 * (verlaengerungen + 1))).toTag
 

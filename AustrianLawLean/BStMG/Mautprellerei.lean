@@ -143,6 +143,8 @@ ist (Betrag der Mautordnung, vollständige und richtige Identifikationsnummer), 
   mündlich entgegengenommene Ersatzmaut, Verdacht aus automatischer Überwachung und deren
   Datenschutz (§ 19a), der Lenkerauskunftsanspruch (§ 103 Abs 2 KFG, siehe `KFG/Lenkerauskunft`), die Verfolgungsverjährung (dafür
   gilt `VStG/Verjaehrung.lean`; die Aufforderung zur Ersatzmaut ist im Modell keine Verfolgungshandlung).
+* Der Zulassungsbesitzer als Mautschuldner, seine Ersatzmaut mit Wirkung für den Lenker und seine Haftung für die
+  Strafe des Lenkers (§ 23) stehen in `BStMG/Mautschuldner`.
 * § 20 Abs 3 und 4 (Nachweis der Emissionsklasse), § 21 (Informationspflichten) nur mit Strafrahmen,
   Strafzumessung (§ 19 VStG), Kumulation und Zahlungsfristen nach der Mautordnung.
 

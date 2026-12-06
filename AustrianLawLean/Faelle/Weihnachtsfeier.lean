@@ -32,8 +32,9 @@ Der Fall verbindet `StGB.FahrlaessigeToetung`, `StGB.Verkehrsunfall`, `StPO.Hint
   „größere Zahl“ ist ein Parameter (`variante_mehrere_tote`).
 * **Keine Verwaltungsstrafe:** Weil die Tat gerichtlich strafbar ist, liegt nach § 99 Abs 6 lit c StVO keine
   Verwaltungsübertretung vor (`gerhard_verwaltungsstrafe`).
-* **Entziehung bleibt:** Der Wortlaut des § 26 Abs 2 FSG („Delikt gemäß § 99 Abs. 1“) trägt keine
-  Mindestdauer; der VwGH (Ra 2019/11/0061) wendet sie auch ohne Verwaltungsübertretung an: mindestens vier
+* **Entziehung bleibt:** § 26 Abs 2 FSG knüpft an ein „Delikt gemäß § 99 Abs. 1“ und sagt nichts darüber, ob
+  das auch bei gerichtlicher Strafbarkeit gilt; der VwGH (Ra 2019/11/0061) präzisiert: Die Mindestdauer gilt
+  auch ohne Verwaltungsübertretung: mindestens vier
   Monate bei Stufe 1a mit verschuldetem Unfall (`gerhard_entziehung`). Die bestimmte Tatsache liegt nach
   § 7 Abs 3 Z 2 FSG vor, mindestens drei Monate nach § 25 Abs 3 FSG.
 * **Diversion bei Tod:** Auch wenn die Strafdrohung (bis 3 Jahre) unter fünf Jahren liegt, sperrt die Todesfolge
@@ -100,7 +101,7 @@ theorem gerhard_verwaltungsstrafe :
   decide
 
 /-- Teil 3: Entziehung. Stufe 1a, Unfall verschuldet: mindestens vier Monate nach der Rechtsprechung des
-    VwGH; der bloße Wortlaut liefert bei gerichtlicher Strafbarkeit keine in § 26 geregelte Dauer (Spannung).
+    VwGH; ohne diese Präzisierung läge bei gerichtlicher Strafbarkeit keine in § 26 geregelte Dauer vor.
     Bestimmte Tatsache nach § 7 Abs 3 Z 2 FSG: mindestens drei Monate nach § 25 Abs 3. -/
 theorem gerhard_entziehung :
     stufe {} messung = .stvo99Abs1a ∧

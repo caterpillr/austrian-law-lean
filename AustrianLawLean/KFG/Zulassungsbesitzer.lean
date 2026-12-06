@@ -97,8 +97,8 @@ Parameter; ob eines wirksam ist, entscheidet die Behörde.
   Einzelnen, das Vermieten von Omnibussen und Lastkraftwagen (Abs 1 Z 4 und 5), die Dienstgeberpflichten
   (Abs 3), Fahrtschreiber und Aufbewahrung der Schaublätter (Abs 4, zwei Jahre), Omnibusprüfung
   (Abs 5a), Statistik (Abs 7).
-* Tatort (siehe oben), Verantwortliche Beauftragte (§ 9 VStG), die Haftung des Mieters (§ 103a KFG) und
-  Strafhöhe (siehe `KFG/Strafen`).
+* Tatort (siehe oben), Verantwortliche Beauftragte (§ 9 VStG), die Haftung des Mieters (§ 103a KFG, siehe `KFG/Mietfahrzeug`) und
+  Strafhöhe (siehe `KFG/Strafen`, `KFG/Strafrahmen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -12,7 +12,7 @@ Module). Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Fragen.FahrlaessigeToetung
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
-/-- **Frage:** Ich bin auf einer Autobahn bei Nacht 155 km/h statt der erlaubten 70 km/h gefahren und habe
+/-- **Frage:** Ich bin auf einer Autobahn bei Nacht 155 km/h gefahren, wo wegen der Verhältnisse konkret 70 km/h einzuhalten waren (angeordnet war 100 km/h), und habe
     einen Menschen getötet. Gilt für mich nur der Strafrahmen der einfachen fahrlässigen Tötung (bis ein Jahr)?
     **Antwort:** Nein, nach dem OGH (12 Os 19/25y) war das grob fahrlässig, wenn Sorgfaltsverstoß und
     Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. -/

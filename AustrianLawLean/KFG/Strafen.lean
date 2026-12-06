@@ -273,7 +273,9 @@ theorem organmandat_ueber_vstg_grenze :
 
 /-! ## Vorläufige Sicherheit (Abs 4) -/
 
-/-- § 134 Abs 4 Satz 1 KFG: Höchstbetrag der vorläufigen Sicherheit in Euro. -/
+/-- § 134 Abs 4 Satz 1 KFG: Höchstbetrag der vorläufigen Sicherheit in Euro, in der Fassung ab 1. Oktober 2026
+    (6 500 Euro; bis 30. September 2026 waren es 2 180 Euro, siehe `KFG.Strafrahmen.sicherheitHoechstEuroAm` und
+    `sicherheit_novelle`). Dort stehen auch die übrigen Absätze des § 134. -/
 def sicherheitHoechstEuro : Nat := 6500
 
 /-- § 134 Abs 4 Satz 1 KFG: Darf diese Sicherheit festgesetzt werden? -/

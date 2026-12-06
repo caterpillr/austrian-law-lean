@@ -65,7 +65,14 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StVO §3“ (212 Treffer), „
   „Der Vertrauensgrundsatz kommt demjenigen nicht zugute, der das unrichtige oder zumindest verkehrsbedenkliche
   Verhalten des anderen bereits in einem Zeitpunkt erkennen kann, in dem für ihn noch eine zumutbare Reaktion
   möglich war (vgl Lotheissen in ZVR 1962,337 ff; ZVR 1966/174), der eine solche Reaktionshandlung aber
-  unterlässt.“ Siehe `## Spannungen`.
+  unterlässt.“ Das ist eine **Präzisierung**: § 3 Abs 1 StVO (`NOR40128455`) nimmt das Vertrauen nur dem, der
+  „annehmen“ „müsste“, dass es sich um Kinder oder die anderen genannten Personen handelt („außer er müsste
+  annehmen, dass es sich um Kinder, […] oder um Personen handelt, aus deren augenfälligem Gehaben geschlossen
+  werden muss, dass sie unfähig sind, die Gefahren des Straßenverkehrs einzusehen“). Wann man „annehmen
+  müsste“, sagt das Gesetz nicht; der OGH nennt den Fall des rechtzeitig erkennbaren Fehlverhaltens. Das Modell
+  wendet beide Grenzen an (`vertrauen`); `vertrauen_wortlaut_gegen_rspr` zeigt an einem gewöhnlichen Fußgänger,
+  dessen Verstoß rechtzeitig erkennbar war, was die Präzisierung ausmacht, und `vertrauen_enger_als_wortlaut`,
+  dass sie das Vertrauen nur einengt.
 * **Kein Vorwurf bei Nichtvorhersehbarkeit (OGH RS0073181, `ECLI:AT:OGH0002:1966:RS0073181`; 11 Os 123/66,
   17. 11. 1966, zuletzt 2 Ob 208/22k, 22. 11. 2022):** „Insolange ein bestimmtes verkehrswidriges Verhalten eines
   anderen Verkehrsteilnehmers für den Täter nicht vorhersehbar ist, kann ihm daraus, dass er ein solches Verhalten
@@ -104,52 +111,22 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StVO §3“ (212 Treffer), „
   Rechtssatz `ECLI:AT:VWGH:2022:RA2019110061.L03`):** „Wird beim Lenken eines Kraftfahrzeuges ein Verhalten gesetzt,
   welches ein Tatbild gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklicht, gelangt die in § 26 Abs. 2 FSG 1997 für ein
   solches Delikt normierte Mindestentziehungszeit auch dann zur Anwendung, wenn zufolge der Subsidiaritätsbestimmung
-  des § 99 Abs. 6 lit. c StVO 1960 eine Verwaltungsübertretung nicht vorliegt.“ Siehe `## Spannungen`.
+  des § 99 Abs. 6 lit. c StVO 1960 eine Verwaltungsübertretung nicht vorliegt.“ Und: „Es würde auch einen nicht erklärbaren Wertungswiderspruch
+  bedeuten, wenn bei Begehung eines (nun) eine Verwaltungsübertretung gemäß § 99 Abs. 1 bis 1b StVO 1960
+  verwirklichenden Alkoholdeliktes die Lenkberechtigung zumindest für den in § 26 Abs. 2 FSG 1997 vorgesehenen
+  Zeitraum zu entziehen wäre, nicht aber in jenen Fällen, in welchen durch eine vergleichbare Tat auf Grund
+  ihrer Folgen der Tatbestand einer gerichtlich strafbaren Handlung verwirklicht wird.“ Das ist eine
+  **Präzisierung**: § 26 Abs 2 FSG (`NOR40277412`) knüpft an ein „Delikt gemäß § 99 Abs. 1 StVO 1960“, nicht an
+  eine Verwaltungsübertretung; § 99 Abs 6 lit c (`NOR40280099`) sagt nur, dass eine Verwaltungsübertretung nicht
+  vorliegt, nicht, dass kein Delikt vorliegt. Der Wortlaut sagt über die Entziehungsdauer bei
+  Gerichtsdelikten nichts, der VwGH schließt die Lücke (`entziehungNachGerichtsdelikt`;
+  `entziehung_wortlaut_gegen_vwgh` zeigt den Unterschied zur Lesart, ohne Verwaltungsübertretung gebe es kein Delikt und keine in § 26
+  geregelte Dauer).
 
 ## Spannungen
 
-### Die Mindestentziehungszeit des § 26 Abs 2 FSG gilt auch ohne Verwaltungsübertretung
-**Art:** Höchstgericht
-
-**Wortlaut:** § 26 Abs 2 FSG „Wird beim Lenken oder Inbetriebnehmen eines Kraftfahrzeuges 1. erstmalig ein
-Delikt gemäß § 99 Abs. 1 StVO 1960 begangen, so ist die Lenkberechtigung auf die Dauer von mindestens sechs
-Monaten zu entziehen,“ (`NOR40277412`); § 99 Abs 6 lit c StVO „Eine Verwaltungsübertretung liegt nicht vor, […]
-c) wenn eine Tat nach diesem Bundesgesetz […] den Tatbestand einer in die Zuständigkeit der Gerichte fallenden
-strafbaren Handlung verwirklicht,“ (`NOR40280099`)
-
-**Rechtsprechung:** VwGH Ra 2019/11/0061, 13. 6. 2022: „Wird beim Lenken eines Kraftfahrzeuges ein Verhalten
-gesetzt, welches ein Tatbild gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklicht, gelangt die in § 26 Abs. 2 FSG
-1997 für ein solches Delikt normierte Mindestentziehungszeit auch dann zur Anwendung, wenn zufolge der
-Subsidiaritätsbestimmung des § 99 Abs. 6 lit. c StVO 1960 eine Verwaltungsübertretung nicht vorliegt.“ Und:
-„Es würde auch einen nicht erklärbaren Wertungswiderspruch bedeuten, wenn bei Begehung eines (nun) eine
-Verwaltungsübertretung gemäß § 99 Abs. 1 bis 1b StVO 1960 verwirklichenden Alkoholdeliktes die Lenkberechtigung
-zumindest für den in § 26 Abs. 2 FSG 1997 vorgesehenen Zeitraum zu entziehen wäre, nicht aber in jenen Fällen, in
-welchen durch eine vergleichbare Tat auf Grund ihrer Folgen der Tatbestand einer gerichtlich strafbaren Handlung
-verwirklicht wird.“
-
-**Modell:** Das Modell folgt dem VwGH (`entziehungNachGerichtsdelikt`). `entziehung_wortlaut_gegen_vwgh` zeigt den
-Unterschied: Wer mit 1,7 ‰ tödlich verunglückt und dafür gerichtlich verurteilt wird, bekommt nach dem bloßen
-Wortlaut („Delikt gemäß § 99 Abs. 1“, aber keine Verwaltungsübertretung) keine in § 26 geregelte Dauer, nach dem
-VwGH mindestens sechs Monate.
-
-### Der Vertrauensgrundsatz endet nicht nur bei den im Gesetz genannten Personen, sondern auch bei rechtzeitig erkennbarem Fehlverhalten
-**Art:** Ergänzung
-
-**Wortlaut:** § 3 Abs 1 StVO „[…] darf jeder Straßenbenützer vertrauen, dass andere Personen die für die Benützung
-der Straße maßgeblichen Rechtsvorschriften befolgen, außer er müsste annehmen, dass es sich um Kinder, Menschen
-mit Sehbehinderung mit weißem Stock oder gelber Armbinde, Menschen mit offensichtlicher körperlicher
-Beeinträchtigung oder um Personen handelt, aus deren augenfälligem Gehaben geschlossen werden muss, dass sie
-unfähig sind, die Gefahren des Straßenverkehrs einzusehen oder sich dieser Einsicht gemäß zu verhalten.“
-(`NOR40128455`)
-
-**Rechtsprechung:** OGH RS0073173 (11 Os 56/72, 17. 5. 1972, bis 2 Ob 32/25g, 29. 4. 2025): „Der Vertrauensgrundsatz
-kommt demjenigen nicht zugute, der das unrichtige oder zumindest verkehrsbedenkliche Verhalten des anderen bereits
-in einem Zeitpunkt erkennen kann, in dem für ihn noch eine zumutbare Reaktion möglich war (vgl Lotheissen in ZVR
-1962,337 ff; ZVR 1966/174), der eine solche Reaktionshandlung aber unterlässt.“
-
-**Modell:** Das Modell wendet beide Grenzen an (`vertrauen`). `vertrauen_wortlaut_gegen_rspr` zeigt den
-Unterschied an einem Beispiel: Ein gewöhnlicher Fußgänger, dessen Verstoß der Lenker rechtzeitig erkennen konnte,
-fällt nach dem Wortlaut allein unter den Vertrauensgrundsatz, nach dem OGH nicht.
+Keine. Beide Entscheidungen oben füllen unbestimmte Begriffe des Gesetzes („Delikt“ in § 26 Abs 2 FSG,
+„müsste annehmen“ in § 3 Abs 1 StVO) und widersprechen dem Wortlaut nicht (AGENTS.md 4.8).
 
 ## Befunde
 
@@ -170,8 +147,10 @@ fällt nach dem Wortlaut allein unter den Vertrauensgrundsatz, nach dem OGH nich
   (`nuechtern_keine_bestimmte_tatsache`):** Z 2 verlangt Alkohol oder Suchtmittel, Z 9 nennt die §§ 80, 81 nicht;
   die Verkehrszuverlässigkeit ist dann nach § 7 Abs 1 und 4 zu werten (das Modell liefert `none`, nicht „zuverlässig“).
 * **Regress wegen Alkohol höchstens 11 000 Euro (`regress_hoechstens_11000`):** Die Leistungsfreiheit des Versicherers
-  bei Alkoholfahrt ist je Verletzung mit 11 000 Euro gedeckelt (`KHVG.Obliegenheit`), gleich wie hoch die
-  Hinterbliebenen-Ansprüche sind.
+  bei Alkoholfahrt ist je Verletzung mit 11 000 Euro, je Versicherungsfall insgesamt mit 22 000 Euro gedeckelt
+  (§ 7 Abs 1 KHVG, `KHVG.Obliegenheit`), gleich wie hoch die Hinterbliebenen-Ansprüche sind. Die Ausnahme des
+  § 7 Abs 2 (Absicht eines Vermögensvorteils, Anerkenntnis) liegt außerhalb des Modells von
+  `KHVG/Obliegenheit`.
 
 ## Nicht modelliert
 
@@ -203,7 +182,8 @@ inductive Gegenueber where
   | einsichtsunfaehig
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1 StVO, Wortlaut allein: Vertrauen darf jeder, außer gegenüber den im Gesetz genannten Personen. -/
+/-- § 3 Abs 1 StVO, ohne die Präzisierung des OGH: Vertrauen darf jeder, außer gegenüber den im Gesetz genannten
+    Personen. -/
 def vertrauenWortlaut : Gegenueber → Bool
   | .gewoehnlich => true
   | _ => false
@@ -245,7 +225,7 @@ theorem vertrauen_enger_als_wortlaut (g : Gegenueber) (e : Bool) :
   simp [vertrauen]
   intro h _; exact h
 
-/-- Spannung (§ 3 Abs 1 StVO, OGH RS0073173): Ein gewöhnlicher Fußgänger, dessen Fehlverhalten rechtzeitig
+/-- Präzisierung (§ 3 Abs 1 StVO, OGH RS0073173): Ein gewöhnlicher Fußgänger, dessen Fehlverhalten rechtzeitig
     erkennbar war: Nach dem Wortlaut allein darf der Lenker vertrauen, nach der Rechtsprechung nicht. Bei
     Kindern darf er nach beiden nicht vertrauen; bei nicht erkennbarem Fehlverhalten darf er es nach beiden. -/
 theorem vertrauen_wortlaut_gegen_rspr :
@@ -333,7 +313,7 @@ def entziehungNachGerichtsdelikt (s : Stufe) (v : Vorgeschichte) (b : Begleitums
   | some d => entziehungsdauer d v b
   | none => .nichtIn26Geregelt
 
-/-- Spannung (VwGH Ra 2019/11/0061): Bei 1,7 ‰ und gerichtlicher Verurteilung gibt der bloße Wortlaut keine in
+/-- Präzisierung (VwGH Ra 2019/11/0061): Bei 1,7 ‰ und gerichtlicher Verurteilung gibt der bloße Wortlaut keine in
     § 26 geregelte Dauer, der VwGH mindestens sechs Monate; ohne gerichtliche Strafbarkeit stimmen beide
     überein. -/
 theorem entziehung_wortlaut_gegen_vwgh :
@@ -409,8 +389,8 @@ def regressWegenAlkohol (festgestellt : Bool) (v : VersVG.Obliegenheit.Verletzun
     KHVG.Obliegenheit.Ergebnis :=
   KHVG.Obliegenheit.pruefe .alkoholSuchtgift festgestellt v entschaedigung
 
-/-- Befund (§ 7 Abs 1 KHVG): Der Regress des Versicherers wegen Alkohol ist nie höher als 11 000 Euro, gleich
-    wie hoch die Entschädigung ist, und ohne Feststellung gibt es keine Leistungsfreiheit. -/
+/-- Befund (§ 7 Abs 1 KHVG): Der Regress des Versicherers wegen Alkohol ist im Modell nie höher als 11 000 Euro
+    je Verletzung, gleich wie hoch die Entschädigung ist, und ohne Feststellung gibt es keine Leistungsfreiheit. -/
 theorem regress_hoechstens_11000 (v : VersVG.Obliegenheit.Verletzung) (e : Nat) :
     regressWegenAlkohol false v e = .keineLeistungsfreiheit ∧
     (∀ n, regressWegenAlkohol true v e = .leistungsfreiBis n → n ≤ 1100000) ∧

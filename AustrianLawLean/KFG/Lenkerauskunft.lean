@@ -152,7 +152,8 @@ objektiv erfüllt; ob Verschulden vorliegt (§ 5 VStG), ist nicht modelliert.
 * Der Inhalt der Anfrage (bestimmter Zeitpunkt, Kennzeichen, Ort; Fehler dabei) und Zustellung, die
   Beweiswürdigung der Behörde (Ra 2017/02/0091), die verstärkte Mitwirkung bei Lenkern im Ausland
   (98/17/0363), die Aufbewahrungsdauer der Aufzeichnungen, Tatort und Verjährung (siehe
-  `VStG/Verjaehrung`), die Strafhöhe (siehe `KFG/Strafen`).
+  `VStG/Verjaehrung`), die Strafhöhe (siehe `KFG/Strafen`, `KFG/Strafrahmen`), die Auskunft des Vermieters und des
+  Mieters (siehe `KFG/Mietfahrzeug`, VwGH 90/03/0164).
 * Landesrechtliche Entsprechungen (etwa § 1a Wiener Parkometergesetz, siehe `WrParkG/Parkometer`).
 * Die Frage, ob die Verfassungsbestimmung vor Art 6 EMRK hält.
 

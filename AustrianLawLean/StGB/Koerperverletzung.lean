@@ -223,7 +223,8 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
 * Kausalität und objektive Zurechnung der Folgen (Adäquanz, Risikozusammenhang; z. B. OGH RS0089176,
   RS0089147); die Parameter `dauerfolge` und `tod` setzen „herbeigeführt und zurechenbar“ voraus.
 * Fahrlässige Tötung (§ 80) bei Todesfolge einer fahrlässigen Körperverletzung (`fahrlaessigeToetung80`:
-  das Modell weiß nur, dass nicht § 88 gilt), Versuch im Einzelnen (nur `versuchAbs87` als Strafdrohung,
+  das Modell weiß nur, dass nicht § 88 gilt; §§ 80, 81 StGB siehe `StGB/FahrlaessigeToetung.lean`,
+  `kv_tod_in_80_oder_81`), Versuch im Einzelnen (nur `versuchAbs87` als Strafdrohung,
   ohne Konkurrenz zu § 83), echte Konkurrenz von § 85 Abs 2 mit § 87 Abs 1 bei nicht eingetretener
   Dauerfolge (OGH RS0134127), Konkurrenz der Abs 2, 3, 5 des § 84 untereinander, mehrere Geschädigte.
 * Der Fall des § 81 Abs 2 in § 88 Abs 3 (Berauschung), Geldstrafen (nur das Höchstmaß der
@@ -387,7 +388,8 @@ inductive Ergebnis where
       „an sich schweren“ Verletzung, Z 3 Gesundheitsberuf) und schwere Körperverletzung: ob § 88 Abs 2 auch
       § 88 Abs 4 Satz 1 erfasst, ist offen (keine Rechtsprechung gefunden). -/
   | offenAbs2Abs4
-  /-- Todesfolge bei fahrlässiger Körperverletzung: nicht mehr § 88, sondern § 80 (nicht modelliert). -/
+  /-- Todesfolge bei fahrlässiger Körperverletzung: nicht mehr § 88, sondern § 80 oder § 81 (hier nicht
+      modelliert, siehe `StGB.FahrlaessigeToetung.kv_tod_in_80_oder_81`). -/
   | fahrlaessigeToetung80
   deriving DecidableEq, Repr
 

@@ -94,7 +94,9 @@ wird entweder der Blut- oder der Atemluftwert; das Modell nimmt **eine** Messung
 * Die Strafe für Verstöße gegen § 20 Abs 4 FSG (allgemeine Strafbestimmung § 37 FSG), das
   Alkoholverbot während der Fahrt (§ 4 Abs 7 Satz 2 FSG), Strafbemessung im Rahmen,
   Ersatzfreiheitsstrafen, Vormerkung (siehe `FSG/Vormerksystem.lean`), gerichtliche Strafbarkeit
-  (§ 99 Abs 6 lit c StVO, §§ 81, 89 StGB) und zivilrechtliche Folgen (§ 5 Abs 1a StVO).
+  (§ 99 Abs 6 lit c StVO, §§ 81, 89 StGB; siehe `StGB/FahrlaessigeToetung.lean` und `StGB/Verkehrsunfall.lean`
+  mit der Mindestentziehung nach § 26 Abs 2 FSG auch ohne Verwaltungsübertretung, VwGH Ra 2019/11/0061) und
+  zivilrechtliche Folgen (§ 5 Abs 1a StVO).
 * Die Entziehung außerhalb des § 26 FSG (§§ 24, 25 FSG) und die Verlängerung nach § 25 Abs 3 Satz 2
   FSG (Vormerkungen).
 

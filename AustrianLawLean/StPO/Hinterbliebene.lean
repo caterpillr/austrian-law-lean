@@ -23,7 +23,7 @@ Tod des Angehörigen beim Beschuldigten verursachte schwere psychische Belastung
 
 Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StPO §65“ (6 Treffer), „StPO §198“ (40 Treffer).
 
-* **Privatbeteiligter nur, wer Opfer ist (OGH RS0130256, 11 Os 2/15a, 4. 12. 2019):** siehe `StPO.Rechte`
+* **Privatbeteiligter nur, wer Opfer ist (OGH RS0130256, erste Entscheidung 11 Os 2/15a, 11. 8. 2015, zuletzt 15 Os 123/19f, 4. 12. 2019):** siehe `StPO.Rechte`
   (`privatbeteiligt_nur_wenn_opfer`); hier angewendet auf die Hinterbliebenen.
 * **Fahrlässigkeitsdelikte und schwere Schuld (OGH RS0128762):** „Fahrlässigkeitsdelikte indizieren schon vom
   Unrecht her betrachtet in der Regel kein schweres Verschulden“ (Wortlaut des Rechtssatzes, im RIS gelesen);
