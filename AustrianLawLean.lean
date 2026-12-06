@@ -636,3 +636,9 @@ import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.Faelle.Zugbegleiterin
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.StGB.Koerperverletzung
+import AustrianLawLean.EStG.GeerbteWohnung
+import AustrianLawLean.ErbStG.Altrecht
+import AustrianLawLean.Faelle.ErbeAltUndNeu
+import AustrianLawLean.Fragen.ErbeUndStiften
+import AustrianLawLean.GGG.ErwerbVonTodesWegen
+import AustrianLawLean.StiftEG.Fassungen

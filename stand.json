@@ -3541,9 +3541,13 @@
       "dateien": [
         "AustrianLawLean/Faelle/ErsteWohnung.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
-        "AustrianLawLean/GGG/Eintragungsgebuehr.lean"
+        "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
       ],
-      "notiz": "Art 1 § 26a; nur Abs 1 Z 1 zitiert"
+      "notiz": "Art 1 § 26a; nur Abs 1 Z 1 zitiert",
+      "historisch": [
+        "NOR40214122"
+      ]
     },
     {
       "kurz": "GGG",
@@ -3571,6 +3575,7 @@
       ],
       "dateien": [
         "AustrianLawLean/EStG/Altbestand.lean",
+        "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Immobilienertragsteuer.lean",
         "AustrianLawLean/EStG/Unentgeltlich.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean"
@@ -6293,14 +6298,15 @@
       "dokumentnummer": "NOR40280839",
       "dateien": [
         "AustrianLawLean/EStG/Altbestand.lean",
+        "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/EStG/Sonderausgaben.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/WegzugFolgen.lean",
         "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
-        "AustrianLawLean/Faelle/Zinshaus.lean",
-        "AustrianLawLean/EStG/Sonderausgaben.lean"
+        "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
       "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude)"
     },
@@ -9680,10 +9686,14 @@
       "nummer": "2",
       "dokumentnummer": "NOR40279819",
       "dateien": [
-        "AustrianLawLean/GGG/Pauschalgebuehr.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean",
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
-      "notiz": "Art 1 § 2; nur Z 1 lit a zitiert"
+      "notiz": "Art 1 § 2; nur Z 1 lit a zitiert",
+      "historisch": [
+        "NOR40237152"
+      ]
     },
     {
       "kurz": "GGG",
@@ -18505,10 +18515,14 @@
       "nummer": "1",
       "dokumentnummer": "NOR40195859",
       "dateien": [
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/StiftEG/Eingangssteuer.lean",
-        "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
+        "AustrianLawLean/StiftEG/Fassungen.lean"
       ],
-      "notiz": "Abs 1, 2, 3 Satz 1, 5 Satz 1, 6"
+      "notiz": "Abs 1, 2, 3 Satz 1, 5 Satz 1, 6",
+      "historisch": [
+        "NOR40099503"
+      ]
     },
     {
       "kurz": "StiftEG 2008",
@@ -18517,10 +18531,17 @@
       "nummer": "2",
       "dokumentnummer": "NOR40269910",
       "dateien": [
+        "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/StiftEG/Eingangssteuer.lean",
-        "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
+        "AustrianLawLean/StiftEG/Fassungen.lean"
       ],
-      "notiz": "Abs 1 (Fassung ab 1. 1. 2026); Abs 2 aufgehoben"
+      "notiz": "Abs 1 (Fassung ab 1. 1. 2026); Abs 2 aufgehoben",
+      "historisch": [
+        "NOR40099504",
+        "NOR40105886",
+        "NOR40133328",
+        "NOR40217982"
+      ]
     },
     {
       "kurz": "StiftEG 2008",
@@ -18540,9 +18561,13 @@
       "nummer": "5",
       "dokumentnummer": "NOR40269911",
       "dateien": [
-        "AustrianLawLean/StiftEG/Eingangssteuer.lean"
+        "AustrianLawLean/StiftEG/Eingangssteuer.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean"
       ],
-      "notiz": "nur Z 1 und 2 zitiert; Z 10 (Fassung 2026) erwähnt"
+      "notiz": "nur Z 1 und 2 zitiert; Z 10 (Fassung 2026) erwähnt",
+      "historisch": [
+        "NOR40099507"
+      ]
     },
     {
       "kurz": "ErbStG 1955",
@@ -18551,10 +18576,14 @@
       "nummer": "1",
       "dokumentnummer": "NOR40088538",
       "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/ErbStG/Rest.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
-      "notiz": "Abs 1: Z 1 und Z 2 aufgehoben, Z 3 Zweckzuwendungen"
+      "notiz": "Abs 1: Z 1 und Z 2 aufgehoben, Z 3 Zweckzuwendungen",
+      "historisch": [
+        "NOR12042592"
+      ]
     },
     {
       "kurz": "ErbStG 1955",
@@ -18563,6 +18592,7 @@
       "nummer": "34",
       "dokumentnummer": "NOR40105860",
       "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/ErbStG/Rest.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
@@ -18915,6 +18945,127 @@
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ],
       "notiz": "Abs 2 zitiert; Abs 1 genannt"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12042593",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12050549",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 zitiert (fünf Steuerklassen); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40024932",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert (Tarif, Härteausgleich, Stiftung, Grundstückszuschlag); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12042602",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40019031",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Freibeträge); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40072276",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Z 1 lit a zitiert (Hausrat), Z 17 genannt; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40062373",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 2 Satz 1 zitiert (dreifacher Einheitswert); gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12044900",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 und 4 Z 1 zitiert; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "ErbStG 1955",
+      "gesetzesnummer": "10003850",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40019034",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Rundung auf volle Euro; gleiche Dokumentnummer am 31. 7. 2008"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40246305",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279825",
+      "dateien": [
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+      ],
+      "notiz": "Z 74 zitiert (Übergangsrecht ZVN 2022)"
     }
   ],
   "judikatur": [
@@ -22181,6 +22332,7 @@
       "norm": "ErbStG 1955 §1",
       "gericht": "Vfgh",
       "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/ErbStG/Rest.lean"
       ]
     },
@@ -22384,6 +22536,46 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/StGB/Koerperverletzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErbStG 1955 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErbStG/Altrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StiftEG 2008 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StiftEG/Fassungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GGG §26a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/GeerbteWohnung.lean"
       ]
     }
   ],

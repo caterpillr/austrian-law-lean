@@ -665,6 +665,35 @@ Review (Skill), dann Push.
   Abs 2), Strafrahmen und Abgrenzung; Anschluss an das VOG (§ 85 dort bisher Parameter), Diversion und
   Notwehr. Anschluss: `StGB/Delikte`, `StGB/AllgemeinerTeil`, `VOG/`, `StPO/`. *Lieferung:* Fall 6.16.
 
+- ~~**AP 94 — Erben und Stiften nach altem Recht, Steuern rund ums Erbe (ErbStG bis 2008, StiftEG, GGG, EStG):**~~ Erledigt (`EStG/GeerbteWohnung.lean`, `ErbStG/Altrecht.lean`, `Faelle/ErbeAltUndNeu.lean`, `Fragen/ErbeUndStiften.lean`, `GGG/ErwerbVonTodesWegen.lean`, `StiftEG/Fassungen.lean`). Offen: Besitzzeit des Erblassers bei § 30 Abs 2 Z 1 EStG seit 1. 4. 2012: kein VwGH-Rechtssatz, nur das BFG-Obiter RV/7105679/2015 und die ErläutRV zu Abs 1 Satz 3 (Modell: zwei Lesarten); die EStR (Rz zu § 30 Abs 2 Z 1) wurden nicht im Original gelesen. § 26a Abs 2 GGG in der Fassung ab 1. 5. 2022 (Vorstellung als spätester Zeitpunkt): keine Rechtsprechung gefunden. Pflichtteil nach dem Stichtag: Folgerung aus Wortlaut und Fristsetzung, keine Entscheidung. Nicht modelliert: Vorerwerbe (§ 11 ErbStG), land- und forstwirtschaftliches Vermögen (§ 8 Abs 6), Familienstiftung (§ 8 Abs 3 lit c), Zwischensteuer (KStG § 13 Abs 3), Nachversteuerung, Befreiungen des StiftEG § 1 Abs 6 in den alten Fassungen, Vermächtnisnehmer bei § 26a GGG, wirtschaftliches Eigentum bei § 30 EStG, Altvermögen. *Ursprünglicher Plan:*
+  Erbschafts- und Schenkungssteuer für Erwerbe bis 31. 7. 2008 (Steuerklassen, Freibeträge, Tarif nach
+  ErbStG 1955 idF vor der Aufhebung durch den VfGH, G 54/06 und G 23/07; Stichtag nach § 12), StiftEG vor
+  2026 (Satz 2,5 vH, Zwischensteuer und Erhöhung auf 25 vH), Eintragungsgebühr bei Erwerb von Todes wegen
+  (§ 26a GGG: begünstigter Personenkreis, dreifacher Einheitswert), Hauptwohnsitzbefreiung beim Verkauf
+  einer geerbten Wohnung (§ 30 Abs 2 Z 1 EStG: zählt die Besitzzeit des Erblassers?), Lesart BWAG § 4 Abs 2.
+  Anschluss: AP 89 (`ErbStG/Rest`, `StiftEG/Eingangssteuer`, `BWAG/`, `Vermoegen/Belastung`),
+  `GGG/Eintragungsgebuehr`, `EStG/Immobilienertragsteuer`, `ABGB/Erbrecht`. *Lieferung:* Fall 1.14.
+- **AP 95 — Fahrlässige Tötung und Verkehrsunfall (StGB §§ 80, 81, 88, StPO):** fahrlässige Tötung (§ 80
+  Abs 1 und 2: mehrere Menschen), unter besonders gefährlichen Verhältnissen und grob fahrlässig (§ 81:
+  Alkohol, Berauschung), Verhältnis zu § 88 Abs 3 und 4, objektive Sorgfaltswidrigkeit und
+  Vertrauensgrundsatz als Parameter (Rechtsprechung belegen), Privatbeteiligung der Hinterbliebenen
+  (§ 67 StPO), Diversion, Führerscheinentzug (Anschluss FSG), Regress des Haftpflichtversicherers (KHVG §
+  7). Anschluss: AP 93 (`StGB/Koerperverletzung`), `StGB/Delikte`, `StGB/AllgemeinerTeil`, `FSG/`,
+  `KHVG/`, `EKHG/Haftung`, `StPO/`. *Lieferung:* Fall 6.17.
+- **AP 96 — Verjährung im Einzelnen (ABGB §§ 1478 ff):** Schadenersatz nach § 1489 (Kenntnis von
+  Schaden und Schädiger, lange Frist 30 Jahre, Verbrechen), §§ 1495 und 1496 (Hemmung zwischen
+  Angehörigen, bei Minderjährigen, durch Verhinderung), Hemmung durch Vergleichsgespräche
+  (Rechtsprechung), Unterbrechung durch Klage und gehörige Fortsetzung (§ 1497), Anerkenntnis,
+  Feiertagsverschiebung nach § 903 Satz 3, Judikatsschuld (§ 1478 Satz 2), Gewährleistungsfristen im
+  Vergleich (§ 933, VGG). Anschluss: AP 84 (`ABGB/Verjaehrung`), `ABGB/Schadenersatz`,
+  `FAGG/Verbraucherkauf` (Gewährleistung), `ZPO/`. *Lieferung:* Fall 4.14.
+- **AP 97 — Kennzeichen, Mietfahrzeuge und Maut beim Zulassungsbesitzer (KFG, BStMG):** Kennzeichen und
+  Kennzeichentafeln (§§ 48, 49 KFG: Wunschkennzeichen, Hinterlegung, Verlust), Zulassungsstellen (§§ 40
+  bis 40b), Wechselkennzeichen, Mieter als Auskunftspflichtiger (§ 103a), Zulassungsbesitzer als
+  Mautschuldner und Haftung bei der Ersatzmaut (BStMG), restliche Absätze des § 134 KFG mit Strafrahmen,
+  Abmeldung und Rückgabe der Tafeln. Anschluss: AP 90 (`KFG/Zulassung`, `KFG/Zulassungsbesitzer`,
+  `KFG/Lenkerauskunft`, `KFG/Strafen`), `BStMG/`, `VStG/`. *Lieferung:* Fall 6.18.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
