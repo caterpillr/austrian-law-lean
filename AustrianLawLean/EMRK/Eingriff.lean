@@ -49,6 +49,11 @@ VfGH (abgefragt: `ris.py judikatur "EMRK Art11" --gericht Vfgh`):
   Versammlung förmlich untersagt, sondern auch dann, wenn sie die Teilnahme an einer gesetzmäßig
   veranstalteten Versammlung intentional verunmöglicht“. Der Eingriff ist im Modell ein Parameter.
 
+Was eine „Versammlung“ im Sinn des VersG ist und ob eine einzelne Person sie bildet, steht in
+`VersG/Begriff.lean`; der Schutzbereich des Art 11 EMRK (ein „weiter“ Versammlungsbegriff) ist damit nicht
+gleichgesetzt. Anwendungen dieses Schemas: `Faelle/Versammlung.lean` (Fall 7.2, Untersagung) und
+`Faelle/Einzelkundgebung.lean` (Fall 7.13, Bestrafung nach § 99 StVO, Art 10 EMRK).
+
 Die Prüfungsstufen selbst (Schutzbereich, Eingriff, gesetzliche Grundlage, legitimes Ziel,
 Verhältnismäßigkeit) sind das übliche Schema der Lehre und der Rechtsprechung; sie folgen für Art 8
 bis 11 EMRK aus dem Aufbau von Abs 1 und Abs 2. Ein einzelner Rechtssatz, der das Schema als Ganzes

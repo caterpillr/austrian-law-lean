@@ -33,7 +33,10 @@ Vorfrage ist der Versammlungsbegriff (`VersG.Begriff`).
   Mindestzahl und jede Anzeige). Es ist eine Folgerung aus der Definition, keine Entscheidung über die
   einzelne Person: B706/89 betraf fünf Personen, nicht eine. Die Frage der Eingangsfrage („oder ist eine
   Person zu wenig?“) beantwortet das Modell deshalb mit: Eine Person ist nach der Definition zu wenig.
-  Auch nach der StVO braucht Frau Berger auf dem Gehsteig weder Bewilligung noch Anzeige.
+  Auch nach der StVO braucht Frau Berger auf dem Gehsteig im Modell weder Bewilligung noch Anzeige. Das
+  stützt sich auf VwGH 92/02/0204, der das Verteilen politischer Flugblätter durch eine einzelne Person
+  betraf; für ein Schild ist es **Analogie** (keine Entscheidung gefunden), und es nimmt einen aktuellen Anlass
+  und eine nur ganz geringfügige Beeinträchtigung an (Eingaben `aktuellerAnlass`, `geringfuegig`).
 * **Variante B: Fünf Personen sind noch keine Versammlung (`variante_b_keine_versammlung`):** Auf die
   Zahl kommt es nicht an, sondern auf das gemeinsame Wirken. Wer nur seine Meinung mitteilt, ohne mit
   anderen etwas zu erörtern oder zu tun, veranstaltet keine Versammlung (B706/89); die Strafe war
@@ -47,9 +50,10 @@ Vorfrage ist der Versammlungsbegriff (`VersG.Begriff`).
   (`teilnehmer_nie_strafbar`). Dass die versäumte Anzeige allein weder Untersagung noch Auflösung trägt,
   steht in `VersG.Anzeige` (Spannung) und in Fall 7.2 Variante C.
 * **Variante D: Flugblätter auf dem Gehsteig und auf der Fahrbahn (`variante_d_gehsteig`,
-  `variante_d_fahrbahn`):** Auf dem Gehsteig verneint VwGH 92/02/0204 die Bewilligungspflicht nach § 82
-  Abs 1 für die einzelne Person mit politischen Flugblättern, obwohl der Wortlaut sie erfassen würde
-  (Spannung in `StVO.Verkehrsfremd`). Auf der Fahrbahn bleibt die Bewilligung nötig; ohne sie droht die
+  `variante_d_fahrbahn`):** Auf einem drei bis vier Meter breiten Gehsteig verneint VwGH 92/02/0204 die
+  Bewilligungspflicht nach § 82 Abs 1 für die einzelne Person, die politische Flugblätter zu einem aktuellen
+  Anlass (dort der Golfkrieg 1991) ohne Tisch verteilt, obwohl der Wortlaut sie erfassen würde
+  (Spannung in `StVO.Verkehrsfremd`). Auf der Fahrbahn nimmt das Modell die Bewilligung als nötig an (92/02/0204 stellt sie dem Gehsteig nur gegenüber, entschieden ist der Gehsteigfall); ohne sie droht die
   Strafe nach § 99 Abs 3 lit d StVO (bis 726 Euro).
 * **Variante E: Der Informationsstand ist keine Versammlung (`variante_e_infostand`):** Dient der Tisch nur
   der Information und der Verteilung von Druckwerken, liegt keine Versammlung vor, und § 82 verlangt die
@@ -88,7 +92,7 @@ unmittelbar trägt:
   oder Herstellung vornimmt“.
 
 Judikatur: VfGH 29. 9. 1989, B706/89; VfGH 30. 11. 1995, B2229/94; VwGH 14. 12. 1988, 88/02/0034;
-VwGH 28. 4. 1993, 92/02/0204; VfGH 12. 3. 1988, B970/87; VwGH 23. 6. 2014, 2013/02/0249 (Zitate samt
+VwGH 28. 4. 1993, 92/02/0204; VwGH 5. 7. 1996, 95/02/0291; VfGH 12. 3. 1988, B970/87; VwGH 23. 6. 2014, 2013/02/0249 (Zitate samt
 Geschäftszahlen in den drei Modulen).
 
 ## Nicht modelliert

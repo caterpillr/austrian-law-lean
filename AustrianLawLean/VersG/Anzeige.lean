@@ -56,6 +56,13 @@ Alle Zitate sind aus dem RIS gelesen.
 * **Anzeige und Inhalt.** VfGH 12. 10. 1965, B30/65 (VfSlg 5087/1965, Rechtssatz `JFR_19651012_65B00030_01`):
   „Eine Anzeige, die die in § 2 des VersammlungsG vorgeschriebenen Angaben nicht enthält, leidet nicht bloß
   an einem behebbaren Formgebrechen; es liegt vielmehr eine Anzeige gemäß § 2 des VersammlungsG nicht vor.“
+* **Einlangen.** VwGH 4. 11. 1992, 91/01/0206 (Rechtssatz `JWR_1991010206_19921104X01`): Die Bezirkshauptmannschaft
+  hielt ihr Fernschreibgerät auch außerhalb der Amtsstunden betriebsbereit; „Die Frist nach § 2 Abs 1
+  VersammlungsG wurde daher eingehalten, auch wenn das Fernschreiben außerhalb der Amtsstunden bei der Beh
+  einlangte.“ Das stützt, dass es auf den Zeitpunkt des Einlangens ankommt, nicht auf die Amtsstunden;
+  gesagt ist es für diesen Fall (Fernschreiben), nicht allgemein. Zum Fristende an einem Samstag, Sonntag oder
+  Feiertag (§ 33 Abs 2 AVG) wurde keine Entscheidung gefunden. § 32 Abs 1 AVG regelt nur nach Tagen
+  bestimmte Fristen, keine Stundenfristen.
 * **Veranstalter und Strafbarkeit.** VwGH 8. 4. 2024, Ro 2024/01/0001 (Rechtssätze 2, 3, 5 und 6;
   `JWR_2024010001_20240408J02`, `J03`, `J05`, `J06`; Stammrechtssätze aus VwGH 22. 3. 2018, Ra 2017/01/0359):
   „Veranstalter einer Versammlung im Sinne des VersG ist eine natürliche oder juristische Person, die die
@@ -64,17 +71,32 @@ Alle Zitate sind aus dem RIS gelesen.
   anzuzeigen“; „Die bloße Teilnahme an einer nicht ordnungsgemäß angezeigten Versammlung ist nicht nach
   § 19 VersG strafbar“; und die Annahme, bei fehlendem Veranstalter könnten sämtliche Teilnehmer „gleichsam
   als Veranstalter "im Kollektiv"“ belangt werden, „findet weder im Gesetz noch in der Rechtsprechung des
-  VwGH eine Grundlage“.
+  VwGH eine Grundlage“. Ebenso VfGH 26. 6. 2024, E3792/2023 (Rechtssatz `JFR_20240626_23E03792_01`): Aus der
+  Nichtfeststellbarkeit eines Veranstalters könne „keinesfalls zwingend und quasi automatisch die
+  Schlussfolgerung gezogen werden, dass im Zweifel stets alle Versammlungsteilnehmer zu Veranstaltern
+  werden“ (dort vier Teilnehmer).
 * **Spontanversammlung.** VfGH 30. 11. 1995, B2229/94 (VfSlg 14366/1995, Rechtssatz
   `JFR_10048870_94B02229_01`): „Auch sogenannte Spontanversammlungen (etwa solche, deren fristgerechte
   Anzeige - §2 Abs1 VersammlungsG - bei der Behörde unmöglich ist, ohne den Versammlungszweck zu
   gefährden) sind als Versammlungen iS des VersammlungsG zu qualifizieren“. Ob die Anzeigepflicht bei
   einer Spontanversammlung entfällt oder die unterlassene Anzeige straflos bleibt, sagt dieser Rechtssatz
-  nicht. VwGH 15. 10. 2009, 2007/09/0307 (Rechtssatz `JWR_2007090307_20091015X04`) hebt eine Strafe auf,
+  nicht. Im Entscheidungstext (`JFT_10048870_94B02229_00`) heißt es nur: „Ob in Ansehung der
+  Verwaltungsübertretung der Unterlassung der Versammlungsanzeige (§2 iVm §19 VersG) ein
+  Schuldausschließungs- oder Rechtfertigungsgrund vorliegt, wird im jeweiligen Einzelfall zu beurteilen
+  sein.“ Das Modell lässt es deshalb offen (`offenSpontanversammlung`). VwGH 15. 10. 2009, 2007/09/0307 (Rechtssatz `JWR_2007090307_20091015X04`) hebt eine Strafe auf,
   weil sich die Behörde mit dem Vorbringen einer Spontanversammlung nicht auseinandergesetzt und
   „keinerlei Abwägung zwischen der Schwere der Grundrechtsbeeinträchtigung einerseits und dem Gewicht der
   öffentlichen Ordnung vorgenommen“ hatte (dort ging es um Lärm durch Ausrufe, nicht um die Anzeige).
-* **Auflösung und Anzeigepflicht:** siehe `## Spannungen`.
+* **Ausnahme für Kultus (§ 5).** LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025 (Entscheidungstext; Landesverwaltungsgericht,
+  bindet den VfGH und VwGH nicht): Eine angezeigte Gebetswache vor einem Ambulatorium ist eine Versammlung, aber
+  keine „in der hergebrachten Art“ stattfindende Kultusversammlung; „Allerdings sind Versammlungen oder Aufzüge
+  zur Ausübung eines gesetzlich gestatteten Kultus, wenn sie in der hergebrachten Art stattfinden, gemäß § 5
+  VersG von den Bestimmungen des VersG ausgenommen.“ Zu § 4 wurde keine Rechtsprechung gefunden.
+* **Auflösung und Anzeigepflicht.** VwGH 29. 3. 2004, 98/01/0213 (Rechtssatz `JWR_1998010213_20040329X04`): „Wie
+  sich aus § 13 Abs. 1 VersammlungsG 1953 ergibt, kann die Auflösung einer bereits im Gang befindlichen, gegen
+  die Vorschriften des VersammlungsG 1953 verstoßenden Versammlung nur "nach Umständen" verfügt werden.“ Und:
+  „Liegen solche Umstände nicht vor, ist die Verletzung der Anzeigepflicht (nur) durch die im § 19
+  VersammlungsG 1953 vorgesehene Strafe sanktioniert.“ Für die Untersagung siehe `## Spannungen`.
 * **Verlassen des Versammlungsortes.** VfGH 20. 9. 2012, B1359/11 (Rechtssatz `JFR_09879080_11B01359_01`):
   „Somit gelten auch Personen, die nicht - im engen Sinn - Versammlungsteilnehmer sind, sondern bloß den
   Ablauf beobachten und/oder dokumentieren oder kommentieren als "Anwesende" und zählen daher zum
@@ -83,11 +105,12 @@ Alle Zitate sind aus dem RIS gelesen.
 ## Spannungen
 
 ### Eine versäumte Anzeige allein trägt weder Untersagung noch Auflösung
-**Art:** Einschränkung
+**Art:** Einschränkung (verfassungskonforme Auslegung des § 13 Abs 1 im Licht des Art 11 Abs 2 EMRK)
 
 **Wortlaut:** § 13 Abs 1 VersG „Wenn eine Versammlung gegen die Vorschriften dieses Gesetzes veranstaltet
 wird, so ist sie von der Behörde (§§ 16 Abs. 1 und 17) zu untersagen und nach Umständen aufzulösen.“
-(`NOR40193089`); die Anzeige nach § 2 Abs 1 ist eine solche Vorschrift.
+(`NOR40193089`); die Anzeige nach § 2 Abs 1 ist eine solche Vorschrift. Die Untersagung ist nach dem Wortlaut
+zwingend („ist ... zu untersagen“); nur für die Auflösung steht „nach Umständen“ im Gesetz.
 
 **Rechtsprechung:** VfGH 30. 11. 1995, B2229/94 (VfSlg 14366/1995): „Die Mißachtung der Anzeigepflicht allein
 rechtfertigt die Auflösung einer Versammlung noch nicht. Liegt nicht einer der im Art11 Abs2 EMRK
@@ -98,9 +121,12 @@ ist, müssen so geartet sein, daß ohne diese Maßnahme eines der in der zitiert
 aufgezählten Schutzgüter gefährdet wäre.“
 
 **Modell:** Das Modell kennt beide Lesarten (`massnahmeNachWortlaut`, `massnahmeNachRechtsprechung`) und
-folgt für die Frage, ob die Behörde eingreifen darf, der Rechtsprechung. `nur_anzeigemangel_spannung` zeigt
-den Unterschied am Fall, dass nur die Anzeige fehlt: Der Wortlaut sagt `true`, die Rechtsprechung `false`.
-Fall 7.2 (Variante C) behandelt dasselbe an der Untersagung.
+folgt für die Frage, ob die Behörde eingreifen darf, der Rechtsprechung. `massnahme...` fasst Untersagung
+und Auflösung zusammen. `nur_anzeigemangel_spannung` zeigt den Unterschied am Fall, dass nur die Anzeige
+fehlt: Der Wortlaut (Untersagung zwingend, Auflösung „nach Umständen“, hier als zulässig gelesen) sagt
+`true`, die Rechtsprechung `false`; für die Auflösung allein lässt schon der Wortlaut Raum, den VfGH und
+VwGH (98/01/0213) mit dem Maßstab des Art 11 Abs 2 EMRK füllen. Fall 7.2 (Variante C) behandelt dasselbe an
+der Untersagung.
 
 ## Befunde
 
@@ -118,14 +144,17 @@ Fall 7.2 (Variante C) behandelt dasselbe an der Untersagung.
   (`angezeigt_nie_strafbar`).
 * **Spontanversammlung offen (`spontan_bleibt_offen`):** Ist die fristgerechte Anzeige ohne Gefährdung des
   Zwecks unmöglich, liefert das Modell weder „strafbar“ noch „straflos“, sondern `offenSpontanversammlung`:
-  Es wurde kein Rechtssatz gefunden, der die Strafbarkeit der unterlassenen Anzeige einer
-  Spontanversammlung entscheidet (VfGH B2229/94 sagt nur, dass sie Versammlungen sind).
+  Es wurde keine Entscheidung gefunden, die die Strafbarkeit der unterlassenen Anzeige einer
+  Spontanversammlung entscheidet. VfGH B2229/94 sagt, dass sie Versammlungen sind, und überlässt es im
+  Entscheidungstext dem Einzelfall, ob ein Schuldausschließungs- oder Rechtfertigungsgrund vorliegt.
 * **Strafrahmen (`paragraph19_strafrahmen`):** Geldstrafe bis 720 Euro, Arrest bis sechs Wochen.
 * **Verlassenspflicht trifft alle Anwesenden (`verlassenspflicht_alle_anwesenden`):** auch Beobachter
   (VfGH B1359/11), sobald die Versammlung aufgelöst ist.
 
-**Annahmen:** (1) Zeitpunkte sind Minuten seit einem beliebigen Bezugspunkt; Fristen nach Kalendertagen
-(AVG, ABGB) sind nicht Gegenstand, weil § 2 Abs 1 nach Stunden rechnet. (2) Ob eine Anzeige die Angaben
+**Annahmen:** (1) Zeitpunkte sind Minuten seit einem beliebigen Bezugspunkt. Das Gesetz sagt „Stunden“; die Minute ist die
+Genauigkeit des Modells. § 32 Abs 1 AVG (nach Tagen bestimmte Fristen) passt nicht auf eine Stundenfrist; ob § 33
+Abs 2 AVG (Fristende an Samstag, Sonntag oder Feiertag) auf die rückwärts gerechnete Anzeigefrist angewendet
+wird, ist offen (keine Entscheidung gefunden), das Modell wendet es nicht an. (2) Ob eine Anzeige die Angaben
 enthält und ob eine Spontanversammlung vorliegt, ist Eingabe. (3) § 4 wird so gelesen, dass die Bedingung
 („zur Zeit der ausgeschriebenen Wahlen und nicht unter freiem Himmel“) für beide Arten von Versammlungen
 gilt; der Wortlaut lässt auch eine engere Lesart zu. Dazu wurde keine Rechtsprechung abgefragt.
@@ -135,7 +164,7 @@ gilt; der Wortlaut lässt auch eine engere Lesart zu. Dazu wurde keine Rechtspre
 * Die Zuständigkeit der Behörden (§ 16), Untersagung nach § 6 (Fall 7.2), § 6 Abs 2 (politische Tätigkeit
   von Drittstaatsangehörigen), Bannmeile und Schutzbereich (§ 7, § 7a), Waffenverbot (§ 9), Ordner (§ 11),
   Bestrafung wegen Nichtverlassens nach § 14 iVm § 19 (nur die Pflicht ist modelliert), § 19a (Gericht).
-* Der Beginn der Anzeigefrist bei Einlangen außerhalb der Amtsstunden, elektronisches Einlangen, die
+* Das Einlangen außerhalb der Amtsstunden im Allgemeinen (VwGH 91/01/0206 betrifft ein Fernschreiben), die
   Bescheinigung (§ 2 Abs 2), die Wiedergabe des Programms im Einzelnen, die Anzeige nach § 86 StVO
   (`StVO.Verkehrsfremd`).
 * Die Verhältnismäßigkeit der Untersagung, Auflösung und Bestrafung (Art 11 EMRK; Fall 7.2 und Fall 7.13).
@@ -171,7 +200,8 @@ def fristStunden (auslaendischeVertreter : Bool) : Nat :=
   if auslaendischeVertreter then 168 else 48
 
 /-- § 2 Abs 1 Satz 2, Abs 1a Satz 2: Die Anzeige langt „spätestens“ die Frist vor dem Zeitpunkt der
-    beabsichtigten Versammlung ein. Stundengenau (im Modell minutengenau). -/
+    beabsichtigten Versammlung ein. Das Gesetz zählt Stunden, das Modell Minuten; keine Verschiebung des
+    Fristendes auf einen Werktag (siehe Annahme 1). -/
 def rechtzeitig (auslaendischeVertreter : Bool) (a : Anzeige) : Bool :=
   decide (a.einlangen + fristStunden auslaendischeVertreter * 60 ≤ a.beginn)
 
@@ -317,9 +347,9 @@ structure Lage where
   bedrohenderCharakter : Bool
   deriving Repr
 
-/-- Lesart nach dem Wortlaut des § 13: Jede Versammlung gegen die Vorschriften des Gesetzes (Abs 1) und
-    jede mit gesetzwidrigen Vorgängen oder bedrohendem Charakter (Abs 2) kann untersagt bzw. aufgelöst
-    werden. -/
+/-- Lesart nach dem Wortlaut des § 13: Jede Versammlung gegen die Vorschriften des Gesetzes (Abs 1: „zu
+    untersagen und nach Umständen aufzulösen“, hier als zulässig gelesen) und jede mit gesetzwidrigen
+    Vorgängen oder bedrohendem Charakter (Abs 2) kann untersagt bzw. aufgelöst werden. -/
 def massnahmeNachWortlaut (l : Lage) : Bool :=
   l.anzeigeMangel || l.gesetzwidrigeVorgaenge || l.bedrohenderCharakter
 

@@ -36,7 +36,9 @@ aus der Abfrage zu `EMRK Art11`):
   „öffentliches Interesse“ steht nicht im Wortlaut von Art 5 und folgt hier aus dieser Rechtsprechung.
 * **Versammlung (Art 12 StGG):** VfGH E3792/2023 (ECLI:AT:VFGH:2024:E3792.2023) nennt Art 12 StGG
   gemeinsam mit Art 11 EMRK unter den geprüften Normen; die Prüfung folgt in der Sache Art 11 EMRK
-  (siehe `Faelle/Versammlung.lean`). **Analogie:** Das Modell wendet auf Art 5, 6, 12 und 13 StGG
+  (siehe `Faelle/Versammlung.lean`; ob eine Zusammenkunft eine „Versammlung“ ist: `VersG/Begriff.lean`, die
+  Meinungsäußerung auf der Straße ohne Versammlung: `StVO/Verkehrsfremd.lean` und Fall 7.13,
+  `Faelle/Einzelkundgebung.lean`). **Analogie:** Das Modell wendet auf Art 5, 6, 12 und 13 StGG
   dasselbe Schema wie auf Art 8, 10, 11 EMRK an, mit dem „öffentlichen Interesse“ als einzigem Ziel.
 
 ## Befunde

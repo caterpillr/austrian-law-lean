@@ -55,15 +55,18 @@ theorem frage_frist_47_stunden :
 
 /-- **Frage:** Braucht jemand, der allein politische Flugblätter verteilt, eine Bewilligung nach § 82
     StVO, auf dem Gehsteig und auf der Fahrbahn?
-    **Antwort:** Auf dem Gehsteig nein: Der VwGH verneint die Bewilligungspflicht zugunsten der freien
-    Meinungsäußerung, wenn die einzelne Person den Verkehr von vornherein nur ganz geringfügig beeinträchtigt
-    (92/02/0204), obwohl der Wortlaut des § 82 Abs 1 sie erfassen würde. Auf der Fahrbahn ja; ohne
-    Bewilligung droht eine Strafe bis 726 Euro (§ 99 Abs 3 lit d StVO). Die Geringfügigkeit ist eine Wertung
-    und im Modell ein Parameter. -/
+    **Antwort:** Auf einem drei bis vier Meter breiten Gehsteig nein, wenn eine einzelne Person ohne Tisch
+    politische Flugblätter zu einem aktuellen Anlass verteilt: Der VwGH verneint die Bewilligungspflicht
+    zugunsten der freien Meinungsäußerung, weil sie den Verkehr von vornherein nur ganz geringfügig
+    beeinträchtigt (92/02/0204), obwohl der Wortlaut des § 82 Abs 1 sie erfassen würde; ohne aktuellen Anlass
+    (religiöse Zeitschriften, 95/02/0291) gilt das nicht. Auf der Fahrbahn ja, im Modell: Dort stellt 92/02/0204
+    die Fahrbahn dem Gehsteig nur gegenüber. Ohne Bewilligung droht eine Strafe bis 726 Euro (§ 99 Abs 3 lit d
+    StVO). Geringfügigkeit und aktueller Anlass sind Wertungen und im Modell Parameter. -/
 theorem frage_flugblatt :
     bewilligungspflichtigWortlaut flugblattGehsteig = true ∧
     erfordernis .keineVersammlung flugblattGehsteig = .nichtBewilligungspflichtig ∧
     erfordernis .keineVersammlung flugblattFahrbahn = .bewilligungParagraph82 ∧
+    erfordernis .keineVersammlung flugblattOhneAnlass = .bewilligungParagraph82 ∧
     strafdrohung (erfordernis .keineVersammlung flugblattFahrbahn) false false true
       = some ⟨72600, 14⟩ := by
   decide
@@ -83,7 +86,7 @@ theorem frage_versammlung_strasse :
   decide
 
 /-- **Frage:** Darf die Behörde eine Versammlung auflösen, nur weil die Anzeige fehlt?
-    **Antwort:** Nach dem Wortlaut des § 13 Abs 1 VersG ja, nach der Rechtsprechung nein: Die Missachtung der
+    **Antwort:** Nach dem Wortlaut des § 13 Abs 1 VersG ja (die Versammlung ist zu untersagen und „nach Umständen“ aufzulösen), nach der Rechtsprechung nein: Die Missachtung der
     Anzeigepflicht allein rechtfertigt die Auflösung nicht (VfGH B2229/94); es muss ein Schutzgut des Art 11
     Abs 2 EMRK gefährdet sein. Gesetzwidrige Vorgänge oder ein die öffentliche Ordnung bedrohender Charakter
     (§ 13 Abs 2) tragen die Auflösung für sich. Nach der Auflösung müssen alle Anwesenden den Ort verlassen,

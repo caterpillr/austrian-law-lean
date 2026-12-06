@@ -693,7 +693,7 @@ Review (Skill), dann Push.
   Mautschuldner und Haftung bei der Ersatzmaut (BStMG), restliche Absätze des § 134 KFG mit Strafrahmen,
   Abmeldung und Rückgabe der Tafeln. Anschluss: AP 90 (`KFG/Zulassung`, `KFG/Zulassungsbesitzer`,
   `KFG/Lenkerauskunft`, `KFG/Strafen`), `BStMG/`, `VStG/`. *Lieferung:* Fall 6.18.
-- ~~**AP 98 — Versammlung und Einzelkundgebung (VersG 1953, StVO § 82, Art 12 StGG, Art 11 EMRK):**~~ Erledigt (`Faelle/Einzelkundgebung.lean`, `Fragen/Kundgebung.lean`, `StVO/Verkehrsfremd.lean`, `VersG/Anzeige.lean`, `VersG/Begriff.lean`). Offen: Keine Entscheidung zur Mindestzahl gefunden (Parameter `mindestpersonen`, Untergrenze 2). Keine Entscheidung zur Strafbarkeit der unterlassenen Anzeige bei Spontanversammlungen (im Modell offen). VfSlg 11.866/1988, 17.600/2005, 15.170/1998 und 20.610/2023 nicht gelesen. § 4 VersG (Wahlbesprechung) ohne Rsp. Aktueller Anlass als Merkmal der Ausnahme nach 92/02/0204 (95/02/0291) nicht modelliert. § 82 Abs 5 liest „oder“ wörtlich, ohne geprüfte Rsp. Bannmeile, Ordner, § 6 Abs 2 und § 19a VersG sowie die Untersagung nach § 6 nur in Fall 7.2. *Ursprünglicher Plan:*
+- ~~**AP 98 — Versammlung und Einzelkundgebung (VersG 1953, StVO § 82, Art 12 StGG, Art 11 EMRK):**~~ Erledigt (`Faelle/Einzelkundgebung.lean`, `Fragen/Kundgebung.lean`, `StVO/Verkehrsfremd.lean`, `VersG/Anzeige.lean`, `VersG/Begriff.lean`). Offen: Keine Entscheidung zur Mindestzahl gefunden (Parameter `mindestpersonen`, Untergrenze 2). Keine Entscheidung zur Strafbarkeit der unterlassenen Anzeige bei Spontanversammlungen (im Modell offen). VfSlg 11.866/1988 und 15.170/1998 im Review gelesen (nichts zur Zahl), 17.600/2005 liefert die Konkurrenzregel des § 86 StVO, 20.610/2023 nicht gebraucht. § 4 VersG (Wahlbesprechung) ohne Rsp. Aktueller Anlass als Merkmal der Ausnahme nach 92/02/0204 im Review ergänzt (`aktuellerAnlass`). § 82 Abs 5 liest „oder“ wörtlich, ohne geprüfte Rsp. Bannmeile, Ordner, § 6 Abs 2 und § 19a VersG sowie die Untersagung nach § 6 nur in Fall 7.2. *Ursprünglicher Plan:*
   Versammlungsbegriff nach der Rechtsprechung des VfGH (Zusammenkunft mehrerer Menschen, gemeinsames
   Wirken, Assoziation; VfGH B706/89, V1/2018), Abgrenzung zur Einzelkundgebung und zur bloßen
   Meinungskundgabe mehrerer, Spontanversammlung, Anzeigepflicht (§ 2: 48 Stunden, Inhalt, Ausnahmen wie
@@ -740,6 +740,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
   (`reviews/2026-12-06-ap6-ap12.md`), AP 10 und AP 11 (`reviews/2026-12-06-ap10-ap11.md`), AP 20 bis 22
   (`reviews/2026-12-06-ap20-ap22.md`), AP 90 und AP 93 (`reviews/2026-12-06-ap90-ap93.md`), AP 91 und AP 92
   (`reviews/2026-12-06-ap91-ap92.md`), AP 94 und AP 96 (`reviews/2026-12-06-ap94-ap96.md`),
-  AP 95 und AP 97 (`reviews/2026-12-06-ap95-ap97.md`). Damit sind alle Pakete bis AP 97 geprüft.
+  AP 95 und AP 97 (`reviews/2026-12-06-ap95-ap97.md`), AP 98 (`reviews/2026-12-06-ap98.md`). Damit sind alle Pakete bis AP 98 geprüft.
 - Jedes weitere neue Paket kommt nach der Integration zu „noch nicht geprüft“. Seit Ring 5 werden Reviews gesammelt, wenn die Breite steht (Harald, 4. 12. 2026); bis dahin wird nicht gepusht, was nicht reviewt ist.
 - Offene Fragen aus Reviews stehen als GitHub-Issues (AGENTS.md Abschnitt 4 Punkt 6).

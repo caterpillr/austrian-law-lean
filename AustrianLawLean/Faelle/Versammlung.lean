@@ -54,6 +54,20 @@ Art 12 StGG („Die österreichischen Staatsbürger“, `StGG/Grundrechte.lean`)
   Ziel`), im Modell aber nicht Art 12 StGG, weil dort jedes genannte Ziel als öffentliches Interesse
   zählt (`artikel_koennen_abweichen`).
 
+**Vorfrage und Nachbarmodule.** Der Fall setzt voraus, dass überhaupt eine Versammlung im Sinn des VersG
+vorliegt. Ob das so ist, entscheidet der Versammlungsbegriff der Rechtsprechung (Zusammenkunft mehrerer
+Menschen, Absicht gemeinsamen Wirkens): `VersG.Begriff` (`einordnen`, `istVersammlung`); eine einzelne Person
+oder mehrere Personen, die nur ihre Meinung mitteilen, sind keine Versammlung, dann gibt es weder Anzeigepflicht
+noch Untersagung nach dem VersG (Fall 7.13, `Faelle.Einzelkundgebung`). Die Anzeigefrist rechnet `VersG.Anzeige`
+auf die Minute; `Faelle.Einzelkundgebung.bruecke_fall_7_2` zeigt, dass `angezeigtRechtzeitig` (Stunden) und
+`VersG.Anzeige.rechtzeitig` (Minuten) bei ganzen Stunden dasselbe sagen. Zu Variante C: Nach VfGH B2229/94
+trägt die versäumte Anzeige allein weder Untersagung noch Auflösung, es muss ein Schutzgut des Art 11 Abs 2
+EMRK gefährdet sein (Spannung in `VersG.Anzeige`, `nur_anzeigemangel_spannung`). Der Fall liest § 13 Abs 1 nach
+dem Wortlaut als gesetzliche Grundlage und lässt alles Weitere im Parameter `verhaeltnismaessig`; beide Sichten
+vertragen sich, weil das Ziel nach Art 11 Abs 2 und die Notwendigkeit dort geprüft werden. Die Straßenbenützung
+(Bewilligung nach § 82 StVO, Anzeige nach § 86) liegt in `StVO.Verkehrsfremd`: Für Versammlungen genügt die
+Anzeige.
+
 ## Verwendete Normen
 
 RIS, 4. Dezember 2026, CC BY 4.0. Der Wortlaut der EMRK-Artikel und StGG-Artikel steht in

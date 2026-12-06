@@ -29,9 +29,13 @@ Alle Zitate sind aus dem RIS gelesen (Rechtssatz, bei B706/89 auch der Entscheid
   Andreas-Hofer-Denkmal in Innsbruck eine Versammlung veranstaltet, „an der seine Gattin und drei
   minderjährige Kinder teilgenommen hätten und bei der handgeschriebene Plakate hochgehalten worden seien,
   auf denen gegen ein seiner Meinung nach ihm zugefügtes Unrecht protestiert wurde“. **Das waren fünf
-  Personen, nicht eine.** Die Entscheidung ist also kein Fall der einzelnen Person; sie zeigt, dass auch
-  mehrere Personen mit Plakaten keine Versammlung sind, solange es nur darum geht, anderen die eigene
-  Meinung mitzuteilen.
+  Personen, nicht eine.** Die Behörde hatte den Auftritt als Versammlung gewertet, weil der Beschwerdeführer
+  und seine Familie „insgesamt fünf Personen, somit mehrere Personen“ gewesen seien (Entscheidungstext,
+  Wiedergabe der Bescheidbegründung); der VfGH ging auf die Zahl nicht ein und entschied nach dem Zweck. Die
+  Entscheidung ist also kein Fall der einzelnen Person; sie zeigt, dass auch mehrere Personen mit Plakaten
+  keine Versammlung sind, solange es nur darum geht, anderen die eigene Meinung mitzuteilen. Sie ist eine
+  Präzisierung des im Gesetz nicht definierten Begriffs, keine Abweichung vom Wortlaut (daher keine
+  Spannung nach AGENTS.md 4.8).
 * **VfGH 28. 9. 2018, V1/2018** (`ECLI:AT:VFGH:2018:V1.2018`, Rechtssatz `JFR_20180928_18V00001_01`):
   „Das VersammlungsG 1953 definiert den Begriff der von ihm erfassten "Versammlung" nicht. Nach stRsp des
   VfGH ist eine Zusammenkunft mehrerer Menschen dann eine Versammlung iSd VersammlungsG 1953, wenn sie in
@@ -58,8 +62,16 @@ Alle Zitate sind aus dem RIS gelesen (Rechtssatz, bei B706/89 auch der Entscheid
   entnehmen, daß mit der beabsichtigten Aufstellung eines Informationsstandes keine Versammlung iS des
   VersG durchgeführt werden sollte. Vor allem aber schloß die in Aussicht genommene Veranstaltungsdauer
   (jeweils zwei Tage) die Deutung aus, es seien mit den beiden Eingaben Versammlungen angemeldet worden.“
-  Das ist die einzige Stelle der abgefragten Rechtsprechung des VfGH, an der die **Zahl** der Teilnehmer
-  eine Rolle spielt, und zwar als Anhaltspunkt in der Würdigung der Eingabe, nicht als Zahlengrenze.
+  Die Zahl der Teilnehmer dient dort als Anhaltspunkt in der Würdigung der Eingabe, nicht als Zahlengrenze.
+* **VfGH 12. 3. 1988, B970/87** (VfSlg 11651/1988, Rechtssatz `JFR_10119688_87B00970_01`, Entscheidungstext
+  `JFT_10119688_87B00970_00`): Der VfGH nennt als Maßstab: „Die Beurteilung, ob eine Zusammenkunft eine
+  Versammlung ist, hat sich an ihrem Zweck und an den Elementen der äußeren Erscheinungsformen (wozu die
+  näheren Modalitäten, die Dauer und die Zahl der Teilnehmer der Veranstaltung gehören) zu orientieren.“ Der
+  Informationstisch am 29. 4. 1986 war mit „maximal 10 Mitgliedern“ angezeigt; tatsächlich „beschränkte sich
+  die Veranstaltung darauf, daß zwei Personen“ von einem Informationstisch aus Flugzettel und Broschüren
+  verteilten. Der VfGH verneint die „gewisse Assoziation der Zusammengekommenen“ mit dem Zweck (Information
+  zufällig vorüberkommender Passanten), nicht mit der Zahl; ob zwei Personen genügen würden, sagt er nicht.
+  Eine Zahlengrenze nennt keine der gelesenen Entscheidungen.
 * **VwGH 14. 12. 1988, 88/02/0034** (Rechtssatz `JWR_1988020034_19881214X01`): „Es erfüllt aber das
   Aufstellen und Benützen eines Informationsstandes für sich allein noch nicht die Voraussetzungen für
   eine Versammlung iSd verfassungsgesetzlich geschützten Grundrechtes. Sofern eigentlicher Zweck einer
@@ -92,37 +104,28 @@ Teilnehmer der Veranstaltung gehören) zu orientieren.“ Das ist ein Wegweiser,
 
 ## Spannungen
 
-### Fünf Personen mit Plakaten an einem öffentlichen Ort sind noch keine anzeigepflichtige Versammlung
-**Art:** Ergänzung
-
-**Wortlaut:** § 2 Abs 1 VersG „Wer eine Volksversammlung oder überhaupt eine allgemein zugängliche
-Versammlung ohne Beschränkung auf geladene Gäste veranstalten will, muß dies wenigstens 48 Stunden vor
-der beabsichtigten Abhaltung […] anzeigen.“ (`NOR40193087`); das Gesetz definiert „Versammlung“ nicht.
-
-**Rechtsprechung:** VfGH 29. 9. 1989, B706/89 (VfSlg 12161/1989): Fünf Personen hielten Plakate hoch; die
-Behörde hatte dies als allgemein zugängliche Versammlung ohne Anzeige bestraft. Der VfGH: „Es ging dem
-Beschwerdeführer ausschließlich darum, anderen Personen seine Meinung mitzuteilen, nicht aber darum, diese
-Meinung mit anderen Personen zu erörtern und sie zu einer gemeinsamen Aktion zu veranlassen.“ Strafe
-„in denkunmöglicher Anwendung des Gesetzes“.
-
-**Modell:** Das Modell folgt der Rechtsprechung (`istVersammlung`): Auf das gemeinsame Wirken kommt es an,
-nicht auf die Zahl. `b706_89_fuenf_personen_keine_versammlung` zeigt, dass fünf Personen mit bloßer
-Meinungsmitteilung für jede Wertung der Mindestzahl keine Versammlung sind.
+Keine. Die Definition des VfGH und des VwGH füllt einen Begriff aus, den das Gesetz nicht bestimmt (§ 1 und
+§ 2 Abs 1 VersG sagen nur „Versammlung“); dass fünf Personen mit Plakaten, die nur ihre Meinung mitteilen,
+keine Versammlung sind (B706/89), weicht vom Wortlaut nicht ab, sondern bestimmt den Begriff (siehe
+`## Rechtsprechung`).
 
 ## Befunde
 
 * **Eine Person ist nie eine Versammlung (`einzelperson_keine_versammlung`):** Die Definition spricht von
   einer „Zusammenkunft mehrerer Menschen“. Das ist eine Folgerung aus dem Wortlaut der Definition, keine
-  Entscheidung über den Einzelnen: Die gefundenen Entscheidungen betreffen mehrere Personen. Das gilt für
-  jede Wertung der Mindestzahl.
+  Entscheidung über den Einzelnen: Die gefundenen Entscheidungen betreffen mehrere Personen (B706/89 fünf,
+  B970/87 zwei), eine Entscheidung zu einer einzelnen Person oder zu der Zahl zwei als Untergrenze fand sich
+  weder im RIS noch bei der Websuche. Das Ergebnis gilt für jede Wertung der Mindestzahl.
 * **Die Zahl allein genügt nie (`zahl_allein_genuegt_nicht`):** Zu jeder Personenzahl gibt es eine
   Zusammenkunft, die keine Versammlung ist, nämlich die bloße Mitteilung der eigenen Meinung ohne
   gemeinsames Wirken (so B706/89 bei fünf Personen).
-* **Mehr Personen machen eine Versammlung nie unwahrscheinlicher (`mehr_personen_nie_weniger_versammlung`)
-  und eine höhere Mindestzahl nie wahrscheinlicher (`hoehere_mindestzahl_nie_mehr_versammlungen`).**
+* **Mehr Personen machen aus einer Versammlung nie eine Nicht-Versammlung
+  (`mehr_personen_nie_weniger_versammlung`), und eine höhere Mindestzahl macht nie mehr Zusammenkünfte zu
+  Versammlungen (`hoehere_mindestzahl_nie_mehr_versammlungen`).**
 * **Genau die Zahl ist offen (`zwei_personen_haengt_an_der_wertung`):** Zwei Personen mit Diskussion sind
   mit der Untergrenze 2 eine Versammlung, mit der Untergrenze 3 nicht. Welche Lesart richtig ist,
-  entscheidet keine gefundene Entscheidung.
+  entscheidet keine gefundene Entscheidung (in B970/87 waren zwei Personen tätig; der VfGH verneinte die
+  Versammlung dort wegen des Zwecks, nicht wegen der Zahl).
 * **Geladene Gäste brauchen beides (`geladene_gaeste_braucht_beides`):** Persönliche Einladung allein macht
   die Versammlung nicht geschlossen; es braucht auch die Einlasskontrolle (VfGH B46/75).
 
