@@ -191,7 +191,7 @@ structure ProtheseFall where
   koerperverletzungEingetreten : Bool
   /-- Heilungsdauer oder Berufsunfähigkeit der eingetretenen Körperverletzung in Tagen (§ 84 Abs 1,
       § 88 Abs 2 Z 2 StGB). -/
-  heilungsdauerTage : Nat
+  gesundheitsschaedigungTage : Nat
   /-- An sich schwere Verletzung oder Gesundheitsschädigung (§ 84 Abs 1 StGB). -/
   anSichSchwer : Bool
   /-- Schwere Dauerfolge im Sinn des § 85 Abs 1 StGB (z. B. dauerhafte Gehunfähigkeit / Siechtum). -/
@@ -302,7 +302,7 @@ inductive KoerperverletzungBefund where
     `strafrahmenKv` (§§ 83, 84, 88 StGB). -/
 def zuDeliktKv (schuld : KvSchuldform) (f : ProtheseFall) : Koerperverletzung :=
   { schuld := schuld,
-    heilungsdauerTage := f.heilungsdauerTage,
+    gesundheitsschaedigungTage := f.gesundheitsschaedigungTage,
     anSichSchwer := f.anSichSchwer,
     geschuetzteBerufsgruppe := false,
     beamterZeugeSachverstaendiger := false,
@@ -488,7 +488,7 @@ def basisAbnehmbar : ProtheseFall :=
     schuld := .gezieltAufProthese,
     protheseWertCent := 2000000,
     koerperverletzungEingetreten := false,
-    heilungsdauerTage := 0,
+    gesundheitsschaedigungTage := 0,
     anSichSchwer := false,
     schwereDauerfolge := false,
     begleitverletzungVorsatz := false,
@@ -570,7 +570,7 @@ theorem streit_eventualvorsatz_konkurrenz :
       { basisAbnehmbar with
         schuld := .streitMitEventualvorsatzProthese,
         koerperverletzungEingetreten := true,
-        heilungsdauerTage := 10,
+        gesundheitsschaedigungTage := 10,
         begleitverletzungVorsatz := true,
         heilungskostenCent := 40000,
         schmerzengeldAngemessenCent := 150000 }
@@ -606,11 +606,11 @@ theorem sturz_mit_begleitverletzung_88_abs2 :
       { basisAbnehmbar with
         protheseWertCent := 300000,
         koerperverletzungEingetreten := true,
-        heilungsdauerTage := 10,
+        gesundheitsschaedigungTage := 10,
         begleitverletzungVorsatz := false,
         begleitverletzungGrobFahrlaessig := false,
         schmerzengeldAngemessenCent := 100000 }
-    let fallLeicht15 := { fallLeicht10 with heilungsdauerTage := 15 }
+    let fallLeicht15 := { fallLeicht10 with gesundheitsschaedigungTage := 15 }
     let fallGrob10 := { fallLeicht10 with begleitverletzungGrobFahrlaessig := true }
     (pruefeStrafrecht fallLeicht10).sachbeschaedigung = .strafbar125 (.freiheitsstrafeMonate 0 6) ∧
     (pruefeStrafrecht fallLeicht10).koerperverletzung = .straflosNach88Abs2 ∧
@@ -660,7 +660,7 @@ theorem implantat_dauerfolge_verbrechen_und_vermehrte_beduerfnisse :
         schuld := .gezieltAufProthese,
         protheseWertCent := 1500000,
         koerperverletzungEingetreten := true,
-        heilungsdauerTage := 90,
+        gesundheitsschaedigungTage := 90,
         anSichSchwer := true,
         schwereDauerfolge := true,
         begleitverletzungVorsatz := true,

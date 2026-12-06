@@ -5,7 +5,7 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 
 Fassung: RIS, geltende Fassung am 3. Dezember 2026.
 * §§ 83 (`NOR40217848`), 84 (`NOR40177255`), 88 (`NOR40177257`): Körperverletzung, schwere und
-  fahrlässige Körperverletzung
+  fahrlässige Körperverletzung (vertieft in `StGB/Koerperverletzung`)
 * §§ 105 (`NOR40173627`), 107 (`NOR40173629`): Nötigung und gefährliche Drohung
 * §§ 125 (`NOR12029668`), 126 (`NOR40177259`): Sachbeschädigung und schwere Sachbeschädigung
 * §§ 127 (`NOR12029671`), 128 (`NOR40177261`), 129 (`NOR40177262`), 141 (`NOR40114222`):
@@ -55,6 +55,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0118720** (`ECLI:AT:OGH0002:2004:RS0118720`): Bei einer tatbestandlichen Handlungseinheit
   werden die Werte aller in einem einzigen diebischen Angriff weggenommenen Sachen zusammengerechnet
   (`diebstahl_zusammenrechnung`).
+
+* **OGH RS0092408** (`ECLI:AT:OGH0002:1987:RS0092408`): „Als Gesundheitsschädigung ist jede nicht ganz
+  unerhebliche Beeinträchtigung des körperlichen oder seelischen Wohlbefindens einer Person anzusehen,
+  wobei das Andauern diese Zustandes nicht mit der Heilungsdauer identisch sein muß. Sie liegt ua auch
+  vor, so lange ein Körperteil einen Gipsverband benötigt.“ Für § 84 Abs 1 und § 88 Abs 2 Z 2 zählt also
+  die **Dauer der Gesundheitsschädigung oder Berufsunfähigkeit**, nicht die Heilungsdauer; das Feld
+  `gesundheitsschaedigungTage` der `Koerperverletzung` (bis 6. 12. 2026 `heilungsdauerTage`) meint genau
+  das (siehe `StGB/Koerperverletzung`, `gips_laenger_als_heilung`).
+
+## Zusammenhang mit `StGB/Koerperverletzung`
+
+`StGB/Koerperverletzung` vertieft §§ 83 bis 88 (zusätzlich § 84 Abs 3, §§ 85 bis 87, Fassungen vor 2020).
+Wo beide dasselbe regeln, geben sie dieselbe Strafdrohung (`stimmt_mit_delikte`). Sie gehen verschieden
+aus: (1) bei leichter Fahrlässigkeit, schwerer Körperverletzung und einem Grund des § 88 Abs 2 (Angehöriger,
+Gesundheitsberuf, höchstens 14 Tage bei „an sich schwerer“ Verletzung) gibt `strafrahmenKv` stets bis
+6 Monate (§ 88 Abs 4 Satz 1), das vertiefte Modul lässt offen, ob Abs 2 auch Abs 4 erfasst
+(`unterschied_zu_delikte`); (2) schwere Dauerfolgen, Todesfolge, Absicht und § 84 Abs 3 kennt `strafrahmenKv`
+nicht (bei Dauerfolge gäbe es dort bis 5 statt bis 10 Jahre). Für diese Fälle `beurteile` verwenden.
 
 ## Befunde
 
@@ -120,11 +138,13 @@ inductive KvSchuldform where
   | grobeFahrlaessigkeit
   deriving DecidableEq, Repr
 
-/-- Sachverhalt einer Körperverletzung (§§ 83, 84, 88 StGB). -/
+/-- Sachverhalt einer Körperverletzung (§§ 83, 84, 88 StGB). Das Modell kennt weder schwere Dauerfolgen
+    (§ 85), Todesfolge (§ 86), Absicht (§ 87) noch § 84 Abs 3; dafür `StGB.Koerperverletzung.Tat`. -/
 structure Koerperverletzung where
   schuld : KvSchuldform
-  /-- Dauer der Gesundheitsschädigung oder Berufsunfähigkeit in Tagen. -/
-  heilungsdauerTage : Nat
+  /-- Dauer der Gesundheitsschädigung oder Berufsunfähigkeit in Tagen (§ 84 Abs 1, § 88 Abs 2 Z 2). Nach
+      OGH RS0092408 zählt die Dauer des Zustands, nicht die Heilungsdauer (bei Gips bis zur Abnahme). -/
+  gesundheitsschaedigungTage : Nat
   /-- An sich schwere Verletzung oder Gesundheitsschädigung (§ 84 Abs 1). -/
   anSichSchwer : Bool
   /-- § 83 Abs 3: Rettung, Feuerwehr, Gesundheitsberuf, öffentlicher Verkehr im Dienst. -/
@@ -143,9 +163,12 @@ structure Koerperverletzung where
 
 /-- Liegt eine schwere Körperverletzung im Sinn des § 84 Abs 1 StGB vor (> 24 Tage oder an sich schwer)? -/
 def istSchwereKv (k : Koerperverletzung) : Bool :=
-  24 < k.heilungsdauerTage || k.anSichSchwer
+  24 < k.gesundheitsschaedigungTage || k.anSichSchwer
 
-/-- Strafdrohung einer Körperverletzung nach §§ 83, 84, 88 StGB. -/
+/-- Strafdrohung einer Körperverletzung nach §§ 83, 84, 88 StGB. Bei leichter Fahrlässigkeit, schwerer
+    Körperverletzung und einem Grund des § 88 Abs 2 gibt sie bis 6 Monate (§ 88 Abs 4 Satz 1); ob
+    § 88 Abs 2 auch Abs 4 erfasst, ist offen und in `StGB.Koerperverletzung.beurteile` als
+    `offenAbs2Abs4` abgebildet. -/
 def strafrahmenKv (k : Koerperverletzung) : Strafdrohung :=
   match k.schuld with
   | .verletzungsvorsatz =>
@@ -169,7 +192,7 @@ def strafrahmenKv (k : Koerperverletzung) : Strafdrohung :=
   | .leichteFahrlaessigkeit =>
     if istSchwereKv k then
       .freiheitsstrafeMonate 0 6        -- § 88 Abs 4 Satz 1: bis 6 Monate
-    else if k.opferAngehoeriger || k.heilungsdauerTage ≤ 14 || k.taeterGesundheitsberuf then
+    else if k.opferAngehoeriger || k.gesundheitsschaedigungTage ≤ 14 || k.taeterGesundheitsberuf then
       .straflos                         -- § 88 Abs 2 Z 1–3: straflos!
     else
       .freiheitsstrafeMonate 0 3        -- § 88 Abs 1: bis 3 Monate
@@ -187,7 +210,7 @@ def strafrahmenKv (k : Koerperverletzung) : Strafdrohung :=
     Verbrechen (§ 84 Abs 4: 6 Monate bis 5 Jahre). -/
 theorem kv_misshandlung_vs_verletzungsvorsatz :
     let basis : Koerperverletzung :=
-      { schuld := .misshandlungsvorsatz, heilungsdauerTage := 30, anSichSchwer := false,
+      { schuld := .misshandlungsvorsatz, gesundheitsschaedigungTage := 30, anSichSchwer := false,
         geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
@@ -199,12 +222,12 @@ theorem kv_misshandlung_vs_verletzungsvorsatz :
     15-tägige strafbar (bis 3 Monate). Bei grober Fahrlässigkeit schützt § 88 Abs 2 nie. -/
 theorem fahrlaessige_kv_14_vs_15_tage :
     let basis : Koerperverletzung :=
-      { schuld := .leichteFahrlaessigkeit, heilungsdauerTage := 14, anSichSchwer := false,
+      { schuld := .leichteFahrlaessigkeit, gesundheitsschaedigungTage := 14, anSichSchwer := false,
         geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
     strafrahmenKv basis = .straflos ∧
-    strafrahmenKv { basis with heilungsdauerTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
+    strafrahmenKv { basis with gesundheitsschaedigungTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
     strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 := by
   decide
 
@@ -213,7 +236,7 @@ theorem fahrlaessige_kv_14_vs_15_tage :
     OGH RS0143749 auch im Rahmen eines Putativnotwehrexzesses nach § 3 Abs 2 analog zu beachten ist). -/
 theorem leichte_fahrlaessige_kv_bis_14_tage_straflos (k : Koerperverletzung)
     (hl : k.schuld = .leichteFahrlaessigkeit) (hns : istSchwereKv k = false)
-    (h14 : k.heilungsdauerTage ≤ 14) :
+    (h14 : k.gesundheitsschaedigungTage ≤ 14) :
     strafrahmenKv k = .straflos := by
   simp [strafrahmenKv, hl, hns, h14]
 

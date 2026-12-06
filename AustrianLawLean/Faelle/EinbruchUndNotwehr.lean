@@ -96,7 +96,7 @@ def annaNotwehrLage (affekt : Affekt) : NotwehrLage :=
 
 /-- Annas Körperverletzung an Felix bei leichter Fahrlässigkeit und `tage` Heilungsdauer. -/
 def annaKv (schuld : KvSchuldform) (tage : Nat) : Koerperverletzung :=
-  { schuld := schuld, heilungsdauerTage := tage, anSichSchwer := false,
+  { schuld := schuld, gesundheitsschaedigungTage := tage, anSichSchwer := false,
     geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
     qualifikation84Abs5 := false, opferAngehoeriger := false,
     taeterGesundheitsberuf := false, groessereZahlMenschen := false }

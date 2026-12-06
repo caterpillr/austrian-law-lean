@@ -1,4 +1,5 @@
 import AustrianLawLean.VOG.Anspruch
+import AustrianLawLean.StGB.Koerperverletzung
 
 /-!
 # Hilfeleistungen, Pauschalentschädigung für Schmerzengeld und Übergang (§§ 2, 6a, 12 VOG)
@@ -33,7 +34,10 @@ Zitate:
   1. April 2013.)
 
 Anschluss: Die schwere Körperverletzung ist `StGB.Delikte.istSchwereKv` (§ 84 Abs 1 StGB), die Tat und
-die Hilfe dem Grunde nach `Anspruch`. Zum Schmerzengeld im Zivilrecht siehe `ABGB.Schadenersatz`
+die Hilfe dem Grunde nach `Anspruch`. Die schweren Dauerfolgen (§ 85 StGB) und die Strafdrohung samt
+§§ 85 bis 87 leitet `pauschaleCentTat` aus `StGB.Koerperverletzung.Tat` ab (`folge`, `beurteile`), statt sie
+als Parameter anzunehmen; `pauschaleCent` ist der Rechenkern für Sachverhalte aus `StGB.Delikte`
+(dort mit Parameter `dauerfolgen85`, den ein Aufrufer aus `folge t == .schwereDauerfolge` füllen soll). Zum Schmerzengeld im Zivilrecht siehe `ABGB.Schadenersatz`
 (§ 1325 ABGB); das Gesetz zahlt nur einen Pauschalbetrag.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -52,7 +56,8 @@ Abfrage `ris.py judikatur "VOG §6a" --gericht Vwgh` (5. 12. 2026): 4 Treffer, a
 * **VwGH Ro 2014/11/0017 (ECLI:AT:VWGH:2015:RO2014110017.J01):** „Was eine länger als 24 Tage
   dauernde Gesundheitsschädigung (erster Fall des § 84 Abs. 1 StGB) betrifft, so kommt es nicht nur auf
   die Heilungsdauer an, sondern auf den Fortbestand einer pathologischen Veränderung des Körpers“. Das
-  Modell nimmt `heilungsdauerTage` des StGB-Moduls als gegeben.
+  Modell nimmt `gesundheitsschaedigungTage` des StGB-Moduls als gegeben (Dauer der
+  Gesundheitsschädigung, nicht der Heilung, siehe auch OGH RS0092408 in `StGB/Koerperverletzung`).
 
 ## Befunde
 
@@ -71,8 +76,9 @@ Abfrage `ris.py judikatur "VOG §6a" --gericht Vwgh` (5. 12. 2026): 4 Treffer, a
   Pauschale (oder, wenn der Täter mehr zahlt, nur das). Der Bund bekommt nie mehr zurück, als er geleistet
   hat (`uebergang_hoechstens_leistung`, § 12).
 
-**Annahmen:** (1) Beträge in Cent als `Nat`. (2) „länger als drei Monate“, die schweren Dauerfolgen
-(§ 85 StGB) und die Pflegestufe sind Parameter; das StGB-Modul kennt § 85 nicht. (3) Die Anrechnung
+**Annahmen:** (1) Beträge in Cent als `Nat`. (2) „länger als drei Monate“ und die Pflegestufe sind Parameter; die schweren Dauerfolgen (§ 85 StGB)
+kommen bei `pauschaleCentTat` aus `StGB.Koerperverletzung.folge` (selbst ein Parameter `dauerfolge`
+der Tat, Rechtsfrage), bei `pauschaleCent` als Parameter `dauerfolgen85`. (3) Die Anrechnung
 nach VwGH 2011/11/0102 ist als Subtraktion der Täterzahlung von der Pauschale modelliert (Lesart des
 Rechtssatzes X04, „anzurechnen“; X03 verlangt Ausschluss, wenn die Täterzahlung die Pauschale erreicht;
 beides stimmt mit der Subtraktion überein). (4) Das Modell gilt für Handlungen ab dem 1. April 2013
@@ -170,6 +176,41 @@ def pauschaleCent (k : Koerperverletzung) (laenger3Monate dauerfolgen85 : Bool)
       some (if laenger3Monate then betrag4000 else betrag2000)
     else none
   else none
+
+open StGB.Koerperverletzung in
+/-- Die Körperverletzung nach §§ 83 bis 88 StGB (`StGB.Koerperverletzung.Tat`) als Handlung im Sinn des
+    § 1 Abs 1 Z 1 VOG: Strafdrohung aus `beurteile` (Fassung ab 2020, mit §§ 85 bis 87; `.straflos`, wo
+    das Modell sie nicht kennt, das trifft nur Fahrlässigkeit und ist wegen „vorsätzlich“ ohne Wirkung),
+    rechtswidrig, vorsätzlich bei Absicht, Verletzungs- oder Misshandlungsvorsatz. -/
+def handlungTat (t : Tat) : Handlung :=
+  { strafdrohung := ((beurteile .ab2020 t).strafdrohung).getD .straflos, rechtswidrig := true,
+    vorsaetzlich := schuldIstVorsatz t.toKv.schuld }
+
+open StGB.Koerperverletzung in
+/-- Pauschalentschädigung für Schmerzengeld in Cent (§ 2 Z 10 mit § 6a) aus dem Sachverhalt der
+    StGB-Körperverletzung: Die schweren Dauerfolgen (§ 6a Abs 2, § 85 StGB) und die schwere
+    Körperverletzung (Abs 1, § 84 Abs 1) folgen aus `StGB.Koerperverletzung.folge`, der Parameter
+    `dauerfolgen85` entfällt. Bei Todesfolge gibt das Modell keine Pauschale an (Hilfe für Hinterbliebene
+    nicht modelliert). `none`: keine Pauschale. -/
+def pauschaleCentTat (t : Tat) (laenger3Monate : Bool) (pflegestufe : Nat) : Option Nat :=
+  if (handlungTat t).istVogTat then
+    match folge t with
+    | .schwereDauerfolge => some (if 5 ≤ pflegestufe then betrag12000 else betrag8000)
+    | .schwereKv => some (if laenger3Monate then betrag4000 else betrag2000)
+    | .keineSchwere => none
+    | .tod => none
+  else none
+
+open StGB.Koerperverletzung in
+/-- Befund: Schwere Dauerfolgen einer vorsätzlichen Tat ergeben mindestens 8 000 Euro, aus dem
+    StGB-Sachverhalt abgeleitet; ohne Dauerfolge und ohne schwere Körperverletzung (höchstens 24 Tage,
+    nicht an sich schwer) gibt es keine Pauschale. -/
+theorem pauschale_tat_stufen (t : Tat) (l : Bool) (p : Nat) (hv : (handlungTat t).istVogTat = true) :
+    (folge t = .schwereDauerfolge → ∃ b, pauschaleCentTat t l p = some b ∧ betrag8000 ≤ b) ∧
+    (folge t = .keineSchwere → pauschaleCentTat t l p = none) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · by_cases hp : 5 ≤ p <;> simp [pauschaleCentTat, hv, h, hp, betrag8000, betrag12000]
+  · simp [pauschaleCentTat, hv, h]
 
 /-- Die vier Stufen und die Ausgänge ohne Pauschale. -/
 theorem pauschale_stufen :

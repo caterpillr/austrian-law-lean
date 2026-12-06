@@ -17,7 +17,7 @@ Anonymverfügung aus; Frau Huber zahlt nicht, weil sie selbst nicht gefahren ist
 wird gegenstandslos (vier Wochen enden wegen des Feiertags am 1. Jänner erst am Montag, 4. Jänner
 2027). Nun fragt die Behörde schriftlich nach dem Lenker; die Aufforderung wird Frau Huber am Montag,
 11. Jänner 2027, zugestellt. Frau Huber schreibt, dass ihr Sohn Lukas gefahren ist (mit seiner
-Anschrift), und gibt den Brief am Montag, 25. Jänner 2027, zur Post; er langt am Mittwoch, 27. Jänner,
+Anschrift), und gibt den Brief am Dienstag, 26. Jänner 2027, zur Post; er langt am Donnerstag, 28. Jänner,
 bei der Behörde ein.
 
 War das rechtzeitig? Was droht Frau Huber, und was ihrem Sohn? Was wäre, wenn die Behörde die Frage
@@ -26,10 +26,12 @@ gehabt hätte, und was gilt, wenn Frau Huber das Auto verkauft?
 
 ## Was der Fall zeigt
 
-* **Die Frist endet am 25. Jänner und zählt das Einlangen:** Zwei Wochen ab Zustellung am
-  11. Jänner 2027 sind der 25. Jänner 2027. Frau Huber hat den Brief am letzten Tag aufgegeben, er langt
-  zwei Tage später ein; die Rechtsprechung stellt auf das Einlangen ab: Die Auskunft ist zu spät
-  (`huber_lenkerauskunft`, `Spannungen` in `KFG/Lenkerauskunft`). Der Tatbestand des § 103 Abs 2 in
+* **Die Frist endet am 25. Jänner; maßgebend ist die Postaufgabe, aber erst einen Tag zu spät:** Zwei
+  Wochen ab Zustellung am 11. Jänner 2027 sind der 25. Jänner 2027. Frau Huber hat den Brief am 26. Jänner
+  aufgegeben, einen Tag nach dem Fristende; nach dem Verstärkten Senat des VwGH (93/03/0156) wird der
+  Postlauf nicht eingerechnet, es zählt die Postaufgabe: Die Auskunft ist zu spät, auch wenn der Brief
+  am 28. Jänner einlangt. Hätte sie ihn am 25. Jänner aufgegeben, wäre die Auskunft rechtzeitig gewesen
+  (`huber_lenkerauskunft`, `KFG/Lenkerauskunft`). Der Tatbestand des § 103 Abs 2 in
   Verbindung mit § 134 Abs 1 KFG ist objektiv erfüllt; Frau Huber hat die erste Anfrage versäumt und
   kann dafür bis zu 10 000 Euro Geldstrafe bekommen, bei erster Bestrafung nur Geldstrafe
   (`huber_strafe`). Das Verschulden (§ 5 VStG, Ungehorsamsdelikt) ist nicht modelliert.
@@ -73,19 +75,22 @@ open AustrianLawLean.KFG.Lenkerauskunft AustrianLawLean.AVG.Fristen
 /-- Die Aufforderung: schriftlich, zugestellt am Montag, 11. Jänner 2027. -/
 def anfrage : Anfrage := { schriftlich := true, zugestellt := tagNr 2027 1 11 }
 
-/-- Die Antwort von Frau Huber: Lukas mit Name und Anschrift, eingelangt am 27. Jänner 2027. -/
-def antwort : Auskunft := { einlangen := tagNr 2027 1 27, inhalt := .lenkerBenannt true true }
+/-- Die Antwort von Frau Huber: Lukas mit Name und Anschrift, am 26. Jänner 2027 zur Post gegeben, am
+    28. Jänner 2027 eingelangt. -/
+def antwort : Auskunft :=
+  { einlangen := tagNr 2027 1 28, postaufgabe := some (tagNr 2027 1 26), inhalt := .lenkerBenannt true true }
 
 /-- Teil 1: Die Anonymverfügung (ausgefertigt am 4. Dezember 2026, nicht gezahlt) ist gegenstandslos. Die
-    Frist der Lenkeranfrage endet am Montag, 25. Jänner 2027; die am 27. Jänner eingelangte Antwort ist
-    zu spät, die am 25. Jänner eingelangte wäre rechtzeitig gewesen; mit Wiedereinsetzung ist sie
-    rechtzeitig. -/
+    Frist der Lenkeranfrage endet am Montag, 25. Jänner 2027; die am 26. Jänner zur Post gegebene Antwort
+    ist zu spät, die am 25. Jänner zur Post gegebene (auch wenn sie erst am 27. Jänner einlangt) wäre
+    rechtzeitig gewesen; mit Wiedereinsetzung ist sie rechtzeitig. -/
 theorem huber_lenkerauskunft :
     VStG.Strafverfahren.anonymStatus kalender2026 (tagNr 2026 12 4) none = .gegenstandslos ∧
     fristEnde kalender2026 anfrage = some (tagNr 2027 1 25) ∧
     beurteile kalender2026 anfrage (some antwort) false false = .zuSpaet ∧
-    beurteile kalender2026 anfrage (some { antwort with einlangen := tagNr 2027 1 25 }) false false
-      = .erfuellt := by
+    beurteile kalender2026 anfrage
+      (some { antwort with einlangen := tagNr 2027 1 27, postaufgabe := some (tagNr 2027 1 25) })
+      false false = .erfuellt := by
   decide
 
 /-- Teil 2: Die Nichterteilung binnen der Frist erfüllt den Tatbestand objektiv. Eine Geldstrafe bis

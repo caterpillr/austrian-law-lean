@@ -51,33 +51,24 @@ neuesten Rechtssätze gelesen). Wortlaut der Rechtssätze:
   der Erteilung von Dienstanweisungen an die bei ihm beschäftigten Lenker sowie deren Schulung nicht
   Genüge getan“; die Behauptung, die Lenker anzuweisen oder zu schulen, reiche „zur Glaubhaftmachung
   des Bestehens eines wirksamen Kontrollsystems nicht aus“.
+* **Kontrollsystem als Maßstab der Glaubhaftmachung (Anwendung von § 5 Abs 1 VStG):** § 5 Abs 1 Satz 2
+  VStG lässt es genügen, dass der Täter „glaubhaft macht, daß ihn an der Verletzung der
+  Verwaltungsvorschrift kein Verschulden trifft“ (`NOR40205627`) und sagt nicht, was dafür nötig ist. Der
+  VwGH legt das aus: Dienstanweisungen und Schulungen der Lenker genügen nicht; nur ein wirksames
+  Kontrollsystem befreit, und sein Vorhandensein ist „vom Zulassungsbesitzer glaubhaft zu machen“ (`.L03`,
+  Wortlaut: „Nur ein wirksames Kontrollsystem befreit den Zulassungsbesitzer von seiner Verantwortung
+  für etwaige Übertretungen des KFG 1967“; `.L04`: er „hat darzutun, dass er die Einhaltung von
+  Dienstanweisungen gehörig überwacht hat und ungeachtet dessen die Übertretung nicht verhindern
+  konnte“). Das konkretisiert den unbestimmten Begriff des Verschuldens beim Ungehorsamsdelikt und
+  widerspricht dem Wortlaut nicht; deshalb keine Spannung. Das Modell folgt der Auslegung (`entlastet`);
+  `entlastetWeit` ist nur eine Gegenprobe (jede Sorgfaltsmaßnahme entlastet), die der VwGH nicht
+  vertritt (`anweisungen_genuegen_nicht`).
 * VwGH Ra 2024/02/0245 (1. September 2026, `.L02`): „bei einer Übertretung nach § 103 Abs. 1 Z 1 KFG
   1967, also eine solche des Zulassungsbesitzers, [ist] nicht der Standort des Fahrzeuges, sondern der
   Ort des ‚Lenkens‘ als Tatort anzusehen“ (nicht modelliert).
 * VwGH Ra 2025/02/0190 (12. November 2025, `.L01`): Die Verantwortung des Zulassungsbesitzers für den
   Zustand des Fahrzeuges „bleibt […] auch über den Zeitraum der Vermietung des Fahrzeuges aufrecht“
   (wegen § 103a Abs 1 Z 2 KFG, nicht modelliert).
-
-## Spannungen
-
-### Der Zulassungsbesitzer entlastet sich nur mit einem wirksamen Kontrollsystem, nicht mit Anweisungen und Schulungen
-**Art:** Einschränkung
-
-**Wortlaut:** § 103 Abs 1 Z 1 KFG: Der Zulassungsbesitzer „hat dafür zu sorgen, daß das Fahrzeug […]
-den Vorschriften dieses Bundesgesetzes […] entspricht“ (`NOR40253991`); § 5 Abs 1 VStG: Fahrlässigkeit
-ist anzunehmen, wenn der Täter „nicht glaubhaft macht, daß ihn an der Verletzung der
-Verwaltungsvorschrift kein Verschulden trifft“ (`NOR40205627`). Der Wortlaut sagt nicht, was für diese
-Glaubhaftmachung genügt.
-
-**Rechtsprechung:** VwGH Ra 2026/02/0033 (17. März 2026): Dienstanweisungen und Schulungen der Lenker
-genügen nicht; nur ein wirksames Kontrollsystem befreit den Zulassungsbesitzer, und sein Vorhandensein
-ist „vom Zulassungsbesitzer glaubhaft zu machen“ (`.L03`, Wortlaut: „Nur ein wirksames Kontrollsystem
-befreit den Zulassungsbesitzer von seiner Verantwortung für etwaige Übertretungen des KFG 1967“).
-
-**Modell:** Das Modell folgt der Rechtsprechung (`entlastet`). Eine weite Lesart des bloßen Wortlauts
-(jede glaubhafte Sorgfaltsmaßnahme entlastet, `entlastetWeit`) zeigt den Unterschied
-(`anweisungen_genuegen_nicht`): Nur mit Dienstanweisung und Schulung ist der Zulassungsbesitzer nach
-der weiten Lesart entlastet, nach der Rechtsprechung nicht.
 
 ## Befunde
 
@@ -275,11 +266,11 @@ structure Nachweis where
     entlastet den Zulassungsbesitzer von der Verantwortung für einen Verstoß gegen § 103 Abs 1 Z 1. -/
 def entlastet (n : Nachweis) : Bool := n.kontrollsystem
 
-/-- Weite Lesart des bloßen Wortlauts von § 5 Abs 1 VStG: jede glaubhaft gemachte Sorgfaltsmaßnahme
-    entlastet. Die Rechtsprechung folgt dieser Lesart nicht (siehe `Spannungen`). -/
+/-- Gegenprobe: eine weite Lesart von § 5 Abs 1 VStG, nach der jede glaubhaft gemachte Sorgfaltsmaßnahme
+    entlastet. Der VwGH folgt dieser Lesart nicht (siehe `## Rechtsprechung`). -/
 def entlastetWeit (n : Nachweis) : Bool := n.dienstanweisung || n.schulung || n.kontrollsystem
 
-/-- Befund (`Spannungen`): Mit Dienstanweisung und Schulung, aber ohne Kontrollsystem, ist der
+/-- Befund (Rechtsprechung): Mit Dienstanweisung und Schulung, aber ohne Kontrollsystem, ist der
     Zulassungsbesitzer nach der weiten Lesart entlastet, nach der Rechtsprechung nicht. -/
 theorem anweisungen_genuegen_nicht :
     entlastetWeit { dienstanweisung := true, schulung := true } = true ∧

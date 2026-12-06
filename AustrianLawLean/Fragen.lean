@@ -622,12 +622,12 @@ theorem stgb_keller_vs_wohnungseinbruch :
     180 Tagessätze (§ 88 Abs 1). Bei grober Fahrlässigkeit schützt die 14-Tage-Grenze nicht. -/
 theorem stgb_fahrlaessige_kv_14_tage :
     let basis : StGB.Delikte.Koerperverletzung :=
-      { schuld := .leichteFahrlaessigkeit, heilungsdauerTage := 14, anSichSchwer := false,
+      { schuld := .leichteFahrlaessigkeit, gesundheitsschaedigungTage := 14, anSichSchwer := false,
         geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
     StGB.Delikte.strafrahmenKv basis = .straflos ∧
-    StGB.Delikte.strafrahmenKv { basis with heilungsdauerTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
+    StGB.Delikte.strafrahmenKv { basis with gesundheitsschaedigungTage := 15 } = .freiheitsstrafeMonate 0 3 ∧
     StGB.Delikte.strafrahmenKv { basis with schuld := .grobeFahrlaessigkeit } = .freiheitsstrafeMonate 0 6 :=
   StGB.Delikte.fahrlaessige_kv_14_vs_15_tage
 
@@ -644,7 +644,7 @@ theorem stgb_prothese_implantat_vs_abnehmbar :
     let impl : Faelle.Prothese.ProtheseFall :=
       { Faelle.Prothese.basisAbnehmbar with
         art := .festImplantiert, koerperverletzungEingetreten := true,
-        heilungsdauerTage := 10, begleitverletzungVorsatz := true }
+        gesundheitsschaedigungTage := 10, begleitverletzungVorsatz := true }
     (Faelle.Prothese.pruefeStrafrecht impl).sachbeschaedigung = .keinTatbestandKeinSachobjekt ∧
     (Faelle.Prothese.pruefeStrafrecht impl).koerperverletzung =
       .vollendetVorsatz83 (.freiheitsstrafeMonate 0 12) ∧

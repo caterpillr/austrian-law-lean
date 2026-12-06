@@ -74,7 +74,7 @@ def paulsTat : Verantwortlichkeit.Tat :=
 
 /-- Die Körperverletzung: grob fahrlässig, 40 Tage Gesundheitsschädigung (§ 88 Abs 4 StGB). -/
 def verletzung : Koerperverletzung :=
-  { schuld := .grobeFahrlaessigkeit, heilungsdauerTage := 40, anSichSchwer := false,
+  { schuld := .grobeFahrlaessigkeit, gesundheitsschaedigungTage := 40, anSichSchwer := false,
     geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
     qualifikation84Abs5 := false, opferAngehoeriger := false, taeterGesundheitsberuf := false,
     groessereZahlMenschen := false }

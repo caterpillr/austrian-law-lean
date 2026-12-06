@@ -32,7 +32,7 @@ Zitate:
   ahnden ist. Wenn die Zahlung des Strafbetrages verweigert wird, oder wenn die Übertretung anhand von
   Beweismaterial aus bildgebender Verkehrsüberwachung festgestellt wird, ist von der Behörde eine
   Geldstrafe bis zu 140 Euro, im Falle der Uneinbringlichkeit eine Freiheitsstrafe bis zu 24 Stunden,
-  zu verhängen.“ (Die in Bezug genommene Verpflichtung, § 102 Abs 3 fünfter Satz: „Während des Fahrens
+  zu verhängen. […]“ (Die in Bezug genommene Verpflichtung, § 102 Abs 3 fünfter Satz: „Während des Fahrens
   ist dem Lenker das Telefonieren ohne Benützung einer Freisprecheinrichtung sowie jegliche andere
   Verwendung des Mobiltelefons, ausgenommen als Navigationssystem, sofern es im Wageninneren
   befestigt ist, verboten.“, `NOR40279609`.)

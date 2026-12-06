@@ -18,16 +18,18 @@ open KFG.Lenkerauskunft AVG.Fristen in
 /-- **Frage:** Die Behörde hat mir am Dienstag, 1. Dezember 2026, schriftlich zugestellt, wer mein Auto
     gelenkt hat. Ich gebe meine Antwort am Dienstag, 15. Dezember, zur Post; sie kommt am 17. Dezember
     bei der Behörde an. Bin ich rechtzeitig?
-    **Antwort:** Nein, die Auskunft ist erst erteilt, wenn sie bei der Behörde einlangt, und die zwei
-    Wochen enden am 15. Dezember (§ 103 Abs 2 KFG; VwGH Ra 2026/02/0067); die Postaufgabe am
-    letzten Tag genügt dafür nicht. -/
+    **Antwort:** Ja, die zwei Wochen enden am 15. Dezember, und bei der Post zählt nach dem Verstärkten
+    Senat des VwGH das Datum der Postaufgabe, nicht das Einlangen (§ 103 Abs 2 KFG; VwGH 93/03/0156).
+    Gegeben am 16. Dezember wäre es zu spät, und verliert die Post den Brief, ist nichts erteilt. -/
 theorem frage_lenkerauskunft_postaufgabe :
     beurteile kalender2026 { schriftlich := true, zugestellt := tagNr 2026 12 1 }
-      (some { einlangen := tagNr 2026 12 17, inhalt := .lenkerBenannt true true }) false false
-      = .zuSpaet ∧
+      (some { einlangen := tagNr 2026 12 17, postaufgabe := some (tagNr 2026 12 15),
+              inhalt := .lenkerBenannt true true }) false false = .erfuellt ∧
     beurteile kalender2026 { schriftlich := true, zugestellt := tagNr 2026 12 1 }
-      (some { einlangen := tagNr 2026 12 15, inhalt := .lenkerBenannt true true }) false false
-      = .erfuellt := by
+      (some { einlangen := tagNr 2026 12 17, postaufgabe := some (tagNr 2026 12 16),
+              inhalt := .lenkerBenannt true true }) false false = .zuSpaet ∧
+    beurteile kalender2026 { schriftlich := true, zugestellt := tagNr 2026 12 1 } none false false
+      = .nichtErteilt := by
   decide
 
 open KFG.Lenkerauskunft AVG.Fristen in

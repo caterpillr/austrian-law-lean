@@ -141,7 +141,7 @@ ist (Betrag der Mautordnung, vollständige und richtige Identifikationsnummer), 
 
 * Die Mautordnung selbst, die Zulassung von Zahlungsarten (§ 19 Abs 7), Bescheinigung über die
   mündlich entgegengenommene Ersatzmaut, Verdacht aus automatischer Überwachung und deren
-  Datenschutz (§ 19a), der Lenkerauskunftsanspruch (§ 103 Abs 2 KFG), die Verfolgungsverjährung (dafür
+  Datenschutz (§ 19a), der Lenkerauskunftsanspruch (§ 103 Abs 2 KFG, siehe `KFG/Lenkerauskunft`), die Verfolgungsverjährung (dafür
   gilt `VStG/Verjaehrung.lean`; die Aufforderung zur Ersatzmaut ist im Modell keine Verfolgungshandlung).
 * § 20 Abs 3 und 4 (Nachweis der Emissionsklasse), § 21 (Informationspflichten) nur mit Strafrahmen,
   Strafzumessung (§ 19 VStG), Kumulation und Zahlungsfristen nach der Mautordnung.

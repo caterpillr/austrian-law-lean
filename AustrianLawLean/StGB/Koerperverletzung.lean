@@ -113,11 +113,49 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
 * **OGH RS0092681** (`ECLI:AT:OGH0002:1978:RS0092681`): Die Fälle des § 88 Abs 2 sind „(teils persönliche,
   teils sachliche) Strafausschließungsgründe (im engeren Sinn)“ (Gesetzessatz, bestätigt:
   `n88Abs2Straflos`).
-* **OGH RS0092408** (`ECLI:AT:OGH0002:1987:RS0092408`), **RS0092473**
-  (`ECLI:AT:OGH0002:1961:RS0092473`), **RS0092554** (`ECLI:AT:OGH0002:1954:RS0092554`),
-  **RS0092616** (`ECLI:AT:OGH0002:1978:RS0092616`), **RS0132358**
-  (`ECLI:AT:OGH0002:2018:RS0132358`), **RS0090623** (`ECLI:AT:OGH0002:1982:RS0090623`),
-  **RS0092697** (`ECLI:AT:OGH0002:1975:RS0092697`): siehe `## Spannungen`.
+* **Dauer der Gesundheitsschädigung, nicht der Heilung (OGH RS0092408,
+  `ECLI:AT:OGH0002:1987:RS0092408`):** „Als Gesundheitsschädigung ist jede nicht ganz unerhebliche
+  Beeinträchtigung des körperlichen oder seelischen Wohlbefindens einer Person anzusehen, wobei das
+  Andauern diese Zustandes nicht mit der Heilungsdauer identisch sein muß. Sie liegt ua auch vor, so
+  lange ein Körperteil einen Gipsverband benötigt.“ Das legt „länger als vierundzwanzig Tage dauernde
+  Gesundheitsschädigung“ (§ 84 Abs 1) aus und widerspricht dem Wortlaut nicht, der keine Methode nennt
+  (Präzisierung, keine Spannung). Das Feld `gesundheitsschaedigungTage` (in `StGB.Delikte` bis 6. 12. 2026
+  `heilungsdauerTage`, umbenannt) zählt die Dauer des Zustands, bei Gips bis zur Abnahme
+  (`gips_laenger_als_heilung`: 24 Tage sind keine, 25 Tage eine schwere Körperverletzung). Ebenso VwGH
+  Ro 2014/11/0017 zum VOG (siehe `VOG/Leistungen`).
+* **„An sich schwere“ Verletzung (OGH RS0092473, `ECLI:AT:OGH0002:1961:RS0092473`, und RS0092554,
+  `ECLI:AT:OGH0002:1954:RS0092554`):** „Ob eine an sich schwere Verletzung vorliegt, ist unter
+  Berücksichtigung der Wichtigkeit des verletzten Organs, der Schwere des gesundheitlichen Nachteils, der
+  Gefährlichkeit der Verletzung und der Möglichkeit weiterer Folgen für den Verletzten, zu entscheiden.“
+  „Ob eine Verletzung schwer ist oder nicht, ist eine Rechtsfrage, die vom Richter und nicht vom
+  medizinischen Sachverständigen zu lösen ist.“ Das nennt Kriterien für den unbestimmten Begriff
+  (Präzisierung, keine Spannung); `anSichSchwer` ist deshalb ein Parameter, unabhängig von der Dauer
+  (`an_sich_schwer_ohne_dauer`).
+* **„Für lange Zeit“ (§ 85; OGH RS0092616, `ECLI:AT:OGH0002:1978:RS0092616`):** „Der Begriff der langen
+  Zeit (§ 85 StGB) bedeutet einen langen Zeitraum, der sich deutlich von einer vierundzwanzig tägigen
+  Dauer einer Gesundheitsschädigung oder Berufsunfähigkeit (§ 84 Abs 1 StGB) abhebt und im Hinblick auf
+  die durchschnittliche Lebensdauer einen wesentlichen Teil des Lebens darstellt“; im entschiedenen Fall
+  kann „bei einer rund dreijährigen Berufsunfähigkeit eines zur Tatzeit vierzigjährigen Mannes“ davon „noch
+  nicht gesprochen werden“. Auch das legt einen unbestimmten Begriff aus (Präzisierung, keine Spannung).
+  `dauerfolge` ist ein Parameter (Rechtsfrage, RS0092584: „Ob Tatfolgen schwere Dauerfolgen im Sinne § 85
+  Z 1 StGB sind, ist eine Rechtsfrage.“); `drei_jahre_berufsunfaehigkeit_keine_dauerfolge`: Wird die
+  dreijährige Berufsunfähigkeit nicht als Dauerfolge gewertet, bleibt es bei § 84 Abs 1
+  (Misshandlungsvorsatz, bis drei Jahre); mit `dauerfolge := true` wären es 6 Monate bis 5 Jahre (§ 85
+  Abs 1).
+* **Konkurrenz der Beamtenqualifikation des § 84 Abs 2 (OGH RS0132358, `ECLI:AT:OGH0002:2018:RS0132358`,
+  RS0090623, `ECLI:AT:OGH0002:1982:RS0090623`, RS0092697, `ECLI:AT:OGH0002:1975:RS0092697`):**
+  RS0132358: „Die (selbständige) Qualifikation des § 84 Abs 4 StGB und die (unselbständige)
+  Qualifikation des § 84 Abs 2 StGB konkurrieren echt. Es wird (wie hier bei Tat‑ und Opferidentität) ein
+  Verbrechen nach § 84 Abs 4 StGB und ein Vergehen nach §§ 83 Abs 1, 84 Abs 2 StGB begründet.“
+  RS0090623: „Die Qualifikation des § 84 Abs 2 StGB wird - anders als jene des § 84 Abs 1 StGB - durch die
+  Unterstellung der Tat unter die Bestimmung des § 86 StGB nicht verdrängt.“ RS0092697: Verletzt der Täter
+  „zunächst vorsätzlich schwer, woraus sodann dessen Tod erfolgt, so haftet er nach den §§ 83, 86 StGB und
+  nicht (auch) nach § 84 Abs 1 StGB“. Der Wortlaut sagt zum Verhältnis von Abs 2 zu den
+  Erfolgsqualifikationen nichts; die drei Rechtssätze ergänzen das Konkurrenzrecht und widersprechen sich
+  nicht (Abs 1 wird verdrängt, Abs 2 nicht), und der Wortlaut geht nicht anders aus (keine Spannung).
+  Im Modell liefert `beurteile` die Norm mit dem Strafrahmen nach dem Enderfolg; `echteKonkurrenzAbs2`
+  zeigt das daneben stehende Vergehen, der Strafrahmen ändert sich nicht, weil Abs 2 (bis drei Jahre) unter
+  der Hauptnorm liegt (`beamter_konkurriert_echt`).
 * **OGH RS0135350** (`ECLI:AT:OGH0002:2025:RS0135350`): „Die in § 84 Abs 1 StGB definierten Erfolge sind
   untereinander gleichwertig.“ (Bestätigung: Dauer über 24 Tage und an sich schwere Verletzung führen im
   Modell zur selben Folge, `folge`.)
@@ -131,83 +169,22 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   „zumindest fahrlässig im Sinne des § 7 Abs 2 StGB verschuldet werden“ (Bestätigung von § 7 Abs 2; im
   Modell steckt das in den Parametern `dauerfolge` und `tod`: sie bedeuten „herbeigeführt und
   zurechenbar“).
+* **Verbrechen und erfolgsqualifizierte Delikte:** Ob §§ 85, 86 (Grunddelikt vorsätzlich, Folge nach § 7
+  Abs 2 wenigstens fahrlässig) „vorsätzliche Handlungen“ im Sinn des § 17 Abs 1 und damit Verbrechen
+  sind, entscheidet kein abgefragter Rechtssatz ausdrücklich (beiläufig für § 84 Abs 4 und § 87 Abs 2, siehe
+  Befunde, und für § 86: OGH RS0092154: „Handelt der Täter mit (zumindest bedingtem) Tötungsvorsatz, so kommt
+  ausschließlich ein vorsätzliches Tötungsdelikt, nicht aber das Verbrechen nach §§ 83, 86 StGB oder jenes
+  nach § 87 Abs 2 StGB in Betracht.“);
+  Erläuterungen (RV 30 BlgNR XIII. GP; Bericht des Justizausschusses 959 BlgNR XIII. GP) wurden gesucht, der
+  Bericht behandelt das Verbrechensmaß, nicht die Erfolgsqualifikation. Annahme des Modells
+  (`vorsaetzlicheGrundtat`).
 * **Keine Rechtsprechung zu einer Frage:** Ob das Angehörigen- und Berufsprivileg des § 88 Abs 2 Z 1 und 3
-  auch die schwere Körperverletzung des § 88 Abs 4 Satz 1 erfasst, ist in den abgefragten Rechtssätzen
-  (§ 88 Abs 2: 35, § 88 Abs 4: 11 Treffer) nicht beantwortet; auch eine Websuche (Entscheidungstexte
-  des OGH) ergab nichts. Das Modell lässt die Frage offen (`Ergebnis.offenAbs2Abs4`).
-
-## Spannungen
-
-### Die Dauer „länger als vierundzwanzig Tage“ ist die Dauer der Gesundheitsschädigung, nicht der Heilung
-**Art:** Ergänzung
-
-**Wortlaut:** § 84 Abs 1 „eine länger als vierundzwanzig Tage dauernde Gesundheitsschädigung oder
-Berufsunfähigkeit“ (`NOR40177255`). Das Gesetz sagt nicht, wie das Ende der Gesundheitsschädigung zu
-bestimmen ist; `StGB.Delikte.Koerperverletzung` nennt das Feld `heilungsdauerTage`.
-
-**Rechtsprechung:** OGH RS0092408: „Als Gesundheitsschädigung ist jede nicht ganz unerhebliche
-Beeinträchtigung des körperlichen oder seelischen Wohlbefindens einer Person anzusehen, wobei das
-Andauern diese Zustandes nicht mit der Heilungsdauer identisch sein muß. Sie liegt ua auch vor, so
-lange ein Körperteil einen Gipsverband benötigt.“
-
-**Modell:** Das Feld `gesundheitsschaedigungTage` zählt die Dauer des Zustands (bei Gips: bis zur
-Abnahme), nicht die ärztliche Heilung. `gips_laenger_als_heilung`: 24 Tage sind keine, 25 Tage eine
-schwere Körperverletzung (`folge`), auch wenn die Wunde schon nach 20 Tagen „geheilt“ wäre; wer das Feld
-mit der Heilungsdauer füllt, kann zu kurz zählen.
-
-### „An sich schwere“ Verletzung: der Wortlaut nennt keinen Maßstab, der OGH vier Kriterien und eine Rechtsfrage
-**Art:** Ergänzung
-
-**Wortlaut:** § 84 Abs 1 „oder eine an sich schwere Verletzung oder Gesundheitsschädigung“ (`NOR40177255`).
-
-**Rechtsprechung:** OGH RS0092473: „Ob eine an sich schwere Verletzung vorliegt, ist unter
-Berücksichtigung der Wichtigkeit des verletzten Organs, der Schwere des gesundheitlichen Nachteils, der
-Gefährlichkeit der Verletzung und der Möglichkeit weiterer Folgen für den Verletzten, zu entscheiden.“
-OGH RS0092554: „Ob eine Verletzung schwer ist oder nicht, ist eine Rechtsfrage, die vom Richter und
-nicht vom medizinischen Sachverständigen zu lösen ist.“
-
-**Modell:** `anSichSchwer` ist ein Parameter (Wertung nach den vier Kriterien), unabhängig von der Dauer.
-`an_sich_schwer_ohne_dauer`: eine dreitägige, aber an sich schwere Verletzung ist eine schwere
-Körperverletzung (`folge`, `beurteile`).
-
-### „Für lange Zeit“ in § 85 ist mehr als eine mehrjährige Berufsunfähigkeit
-**Art:** Einschränkung
-
-**Wortlaut:** § 85 Abs 1 „fahrlässig für immer oder für lange Zeit“ [...] „3. ein schweres Leiden,
-Siechtum oder Berufsunfähigkeit des Geschädigten“ (`NOR40217849`). Der Wortlaut nennt keine Dauer.
-
-**Rechtsprechung:** OGH RS0092616: „Der Begriff der langen Zeit (§ 85 StGB) bedeutet einen langen
-Zeitraum, der sich deutlich von einer vierundzwanzig tägigen Dauer einer Gesundheitsschädigung oder
-Berufsunfähigkeit (§ 84 Abs 1 StGB) abhebt und im Hinblick auf die durchschnittliche Lebensdauer einen
-wesentlichen Teil des Lebens darstellt“; im entschiedenen Fall kann „bei einer rund dreijährigen
-Berufsunfähigkeit eines zur Tatzeit vierzigjährigen Mannes“ davon „noch nicht gesprochen werden“.
-
-**Modell:** `dauerfolge` ist ein Parameter (Rechtsfrage, RS0092584: „Ob Tatfolgen schwere Dauerfolgen im
-Sinne § 85 Z 1 StGB sind, ist eine Rechtsfrage.“). `drei_jahre_berufsunfaehigkeit_keine_dauerfolge`:
-Wird die dreijährige Berufsunfähigkeit nicht als Dauerfolge gewertet, bleibt es bei § 84 Abs 1
-(Misshandlungsvorsatz, bis drei Jahre); mit `dauerfolge := true` wären es 6 Monate bis 5 Jahre (§ 85 Abs 1).
-
-### Die Beamtenqualifikation des § 84 Abs 2 tritt neben § 84 Abs 4 und § 86
-**Art:** Ergänzung
-
-**Wortlaut:** § 84 Abs 2 „Ebenso ist zu bestrafen, wer eine Körperverletzung (§ 83 Abs. 1 oder Abs. 2) an
-einem Beamten, Zeugen oder Sachverständigen während oder wegen der Vollziehung seiner Aufgaben oder der
-Erfüllung seiner Pflichten begeht.“ (`NOR40177255`). Der Wortlaut sagt nicht, wie sich Abs 2 zu den
-Erfolgsqualifikationen verhält.
-
-**Rechtsprechung:** OGH RS0132358: „Die (selbständige) Qualifikation des § 84 Abs 4 StGB und die
-(unselbständige) Qualifikation des § 84 Abs 2 StGB konkurrieren echt. Es wird (wie hier bei Tat‑ und
-Opferidentität) ein Verbrechen nach § 84 Abs 4 StGB und ein Vergehen nach §§ 83 Abs 1, 84 Abs 2 StGB
-begründet.“ OGH RS0090623: „Die Qualifikation des § 84 Abs 2 StGB wird - anders als jene des § 84 Abs 1
-StGB - durch die Unterstellung der Tat unter die Bestimmung des § 86 StGB nicht verdrängt.“ Dagegen
-OGH RS0092697: Verletzt der Täter „zunächst vorsätzlich schwer, woraus sodann dessen Tod erfolgt, so
-haftet er nach den §§ 83, 86 StGB und nicht (auch) nach § 84 Abs 1 StGB“.
-
-**Modell:** `beurteile` liefert die Norm mit dem Strafrahmen nach dem Enderfolg (bei Tod § 86, nicht
-zusätzlich § 84 Abs 1). Dass § 84 Abs 2 daneben echt konkurriert, zeigt `echteKonkurrenzAbs2`; der
-Strafrahmen ändert sich dadurch nicht, weil Abs 2 (bis drei Jahre) unter dem der Hauptnorm liegt.
-`beamter_konkurriert_echt`: Verletzungsvorsatz, 30 Tage, an einem Beamten: Hauptnorm § 84 Abs 4
-(Verbrechen), daneben Vergehen nach §§ 83 Abs 1, 84 Abs 2.
+  (und Z 2 bei einer „an sich schweren“ Verletzung von höchstens 14 Tagen) auch die schwere
+  Körperverletzung des § 88 Abs 4 Satz 1 erfasst, ist in den abgefragten Rechtssätzen
+  (§ 88 Abs 2: 35, § 88 Abs 4: 11 Treffer) nicht beantwortet; auch Websuchen (5. und 6. 12. 2026,
+  Entscheidungstexte des OGH, RIS, jusline) ergaben nichts. Der Wortlaut von Abs 2 („so ist der Täter nach
+  Abs. 1 nicht zu bestrafen“) nennt nur Abs 1; Abs 4 Satz 1 beginnt „Hat die Tat nach Abs. 1 eine schwere
+  Körperverletzung […] zur Folge“. Das Modell lässt die Frage offen (`Ergebnis.offenAbs2Abs4`).
 
 ## Befunde
 
@@ -217,7 +194,10 @@ Strafrahmen ändert sich dadurch nicht, weil Abs 2 (bis drei Jahre) unter dem de
 * **Verbrechen beginnt bei § 84 Abs 4 (`art_ueberblick`, `fahrlaessig_nie_verbrechen`):** § 83 und
   § 84 Abs 1 bis 3 sind Vergehen, § 84 Abs 4 und 5, §§ 85, 86, 87 Verbrechen, § 88 nie. Das gilt
   unter der Modellannahme, dass erfolgsqualifizierte Delikte (Grunddelikt vorsätzlich, Folge nach § 7
-  Abs 2 fahrlässig) vorsätzliche Handlungen im Sinn des § 17 Abs 1 sind (Annahme, kein Beleg).
+  Abs 2 fahrlässig) vorsätzliche Handlungen im Sinn des § 17 Abs 1 sind. Belegt ist das nur beiläufig für
+  § 84 Abs 4 („ein Verbrechen nach § 84 Abs 4 StGB“, OGH RS0132358) und § 87 Abs 2 („nach § 87 Abs 2
+  erster Qualifikationsfall StGB qualifizierten Verbrechen“, OGH RS0092634) und § 86 („das Verbrechen nach
+  §§ 83, 86 StGB“, OGH RS0092154); für § 85 wurde kein Rechtssatz und keine Erläuterung gefunden (Annahme).
 * **Absicht hebt das Mindestmaß (`absicht_hebt_mindestmass`):** Dieselbe schwere Verletzung (30 Tage)
   ist bei Verletzungsvorsatz 6 Monate bis 5 Jahre (§ 84 Abs 4), bei Absicht 1 bis 10 Jahre (§ 87 Abs 1).
 * **Seit 2020 mehr Schutz für Beamte und Gesundheitsberufe (`alte_fassung_milder`):** Die absichtliche
@@ -231,8 +211,9 @@ Strafrahmen ändert sich dadurch nicht, weil Abs 2 (bis drei Jahre) unter dem de
   `vetter_nicht_privilegiert`: Eine leicht fahrlässige Verletzung des Vetters mit 20 Tagen Dauer ist
   nach Abs 1 strafbar (bis 3 Monate), die des Bruders straflos.
 * **Offene Stelle bei § 88 Abs 2 und Abs 4 (`offen_bei_bruder_und_schwerer_folge`):** Für die leicht
-  fahrlässige schwere Körperverletzung an einem Bruder liefert das Modell `offenAbs2Abs4`, während
-  `StGB.Delikte.strafrahmenKv` dort bis 6 Monate gibt (`unterschied_zu_delikte`).
+  fahrlässige schwere Körperverletzung an einem Bruder (ebenso bei Täter im Gesundheitsberuf und bei einer
+  „an sich schweren“ Verletzung von höchstens 14 Tagen) liefert das Modell `offenAbs2Abs4`, während
+  `StGB.Delikte.strafrahmenKv` dort stets bis 6 Monate gibt (`unterschied_zu_delikte`).
 * **Das Modell stimmt mit `StGB.Delikte` überein, wo beide dasselbe regeln
   (`stimmt_mit_delikte`):** für die Fälle ohne Dauerfolge, Todesfolge, Absicht, § 84 Abs 3 und ohne die
   offene Stelle.
@@ -311,7 +292,7 @@ inductive Fassung where
 structure Tat where
   schuld : Schuldform
   /-- Dauer der Gesundheitsschädigung oder Berufsunfähigkeit in Tagen (nicht die Heilungsdauer, siehe
-      `## Spannungen`; § 84 Abs 1, § 88 Abs 2 Z 2). -/
+      `## Rechtsprechung`; § 84 Abs 1, § 88 Abs 2 Z 2). -/
   gesundheitsschaedigungTage : Nat
   /-- „An sich schwere Verletzung oder Gesundheitsschädigung“ (§ 84 Abs 1; Rechtsfrage). -/
   anSichSchwer : Bool := false
@@ -402,8 +383,9 @@ inductive Ergebnis where
       mit § 87 Abs 1; OGH RS0092582: bei keiner oder nur leichter Verletzung „kommt nur Versuch in
       Frage“). -/
   | versuchAbs87 (n : Norm)
-  /-- Leichte Fahrlässigkeit, Angehörigen- oder Berufsprivileg und schwere Körperverletzung: ob
-      § 88 Abs 2 auch § 88 Abs 4 Satz 1 erfasst, ist offen (keine Rechtsprechung gefunden). -/
+  /-- Leichte Fahrlässigkeit, ein Grund des § 88 Abs 2 (Z 1 Angehöriger, Z 2 höchstens 14 Tage bei einer
+      „an sich schweren“ Verletzung, Z 3 Gesundheitsberuf) und schwere Körperverletzung: ob § 88 Abs 2 auch
+      § 88 Abs 4 Satz 1 erfasst, ist offen (keine Rechtsprechung gefunden). -/
   | offenAbs2Abs4
   /-- Todesfolge bei fahrlässiger Körperverletzung: nicht mehr § 88, sondern § 80 (nicht modelliert). -/
   | fahrlaessigeToetung80
@@ -465,7 +447,8 @@ def beurteile (f : Fassung) (t : Tat) : Ergebnis :=
         .norm .n88Abs2Straflos
       else .norm .n88Abs1
     | _ =>
-      if privilegiertZ1 t.beziehung || t.taeterGesundheitsberuf then .offenAbs2Abs4
+      if privilegiertZ1 t.beziehung || t.gesundheitsschaedigungTage ≤ 14 || t.taeterGesundheitsberuf then
+        .offenAbs2Abs4
       else .norm .n88Abs4Satz1
 
 /-- Ist die Grundtat vorsätzlich (für die Einteilung nach § 17 Abs 1)? Bei den erfolgsqualifizierten
@@ -501,7 +484,7 @@ def Tat.toKv (t : Tat) : Koerperverletzung :=
       | .misshandlungsvorsatz => .misshandlungsvorsatz
       | .leichteFahrlaessigkeit => .leichteFahrlaessigkeit
       | .grobeFahrlaessigkeit => .grobeFahrlaessigkeit
-    heilungsdauerTage := t.gesundheitsschaedigungTage
+    gesundheitsschaedigungTage := t.gesundheitsschaedigungTage
     anSichSchwer := t.anSichSchwer
     geschuetzteBerufsgruppe := t.verkehrsbetrieb || t.gesundheitRettungFeuerwehr
     beamterZeugeSachverstaendiger := t.amtsperson
@@ -543,12 +526,14 @@ theorem stimmt_mit_delikte_vorsatz (t : Tat) (h1 : t.tod = false) (h2 : t.dauerf
       h1, h2, h3, ha, hb, hq, hm, hv, hg, hs]
 
 /-- Stimmt mit `StGB.Delikte` überein (Fahrlässigkeit), außer an der offenen Stelle: leichte
-    Fahrlässigkeit, schwere Körperverletzung und Angehörigen- oder Berufsprivileg (dort gibt
-    `strafrahmenKv` bis 6 Monate, `beurteile` lässt es offen). -/
+    Fahrlässigkeit, schwere Körperverletzung und ein Grund des § 88 Abs 2 (Angehöriger, Gesundheitsberuf,
+    höchstens 14 Tage bei „an sich schwerer“ Verletzung). Dort gibt `strafrahmenKv` stets bis 6 Monate
+    (§ 88 Abs 4 Satz 1, ohne Rücksicht auf Abs 2), `beurteile` lässt es offen. -/
 theorem stimmt_mit_delikte_fahrlaessig (t : Tat) (h1 : t.tod = false) (h2 : t.dauerfolge = false)
     (hs : t.schuld = .leichteFahrlaessigkeit ∨ t.schuld = .grobeFahrlaessigkeit)
     (hoffen : ¬ (t.schuld = .leichteFahrlaessigkeit ∧ istSchwereKv t.toKv = true ∧
-      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true))) :
+      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true ∨
+        t.gesundheitsschaedigungTage ≤ 14))) :
     (beurteile .ab2020 t).strafdrohung = some (strafrahmenKv t.toKv) := by
   by_cases ha : 24 < t.gesundheitsschaedigungTage <;> by_cases hb : t.anSichSchwer = true <;>
     by_cases hz : privilegiertZ1 t.beziehung = true <;> by_cases hg : t.taeterGesundheitsberuf = true <;>
@@ -559,11 +544,12 @@ theorem stimmt_mit_delikte_fahrlaessig (t : Tat) (h1 : t.tod = false) (h2 : t.da
 
 /-- Befund: Wo `StGB.Delikte` und dieses Modul dasselbe regeln, geben sie dieselbe Strafdrohung
     (ohne Absicht, Dauerfolge, Todesfolge, § 84 Abs 3 und ohne die offene Stelle von § 88 Abs 2 mit
-    Abs 4). -/
+    Abs 4; dort gibt `strafrahmenKv` bis 6 Monate, dieses Modul nichts). -/
 theorem stimmt_mit_delikte (t : Tat) (h1 : t.tod = false) (h2 : t.dauerfolge = false)
     (h3 : t.dreiTaten84Abs3 = false) (hs : t.schuld ≠ .absichtSchwereKv)
     (hoffen : ¬ (t.schuld = .leichteFahrlaessigkeit ∧ istSchwereKv t.toKv = true ∧
-      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true))) :
+      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true ∨
+        t.gesundheitsschaedigungTage ≤ 14))) :
     (beurteile .ab2020 t).strafdrohung = some (strafrahmenKv t.toKv) := by
   cases hsch : t.schuld
   · exact absurd hsch hs
@@ -607,7 +593,7 @@ theorem alle_normen_erreichbar :
     beurteile .ab2020 { einfach .leichteFahrlaessigkeit 3 with tod := true } = .fahrlaessigeToetung80 := by
   decide
 
-/-- Befund (Zahlenbeispiel zu § 84 Abs 1, Spannung „Dauer“): 24 Tage sind keine, 25 Tage eine schwere
+/-- Befund (Zahlenbeispiel zu § 84 Abs 1, RS0092408): 24 Tage sind keine, 25 Tage eine schwere
     Körperverletzung. Ein Gipsverband zählt bis zur Abnahme (OGH RS0092408), auch wenn die Wunde
     früher verheilt wäre. -/
 theorem gips_laenger_als_heilung :
@@ -617,7 +603,7 @@ theorem gips_laenger_als_heilung :
     beurteile .ab2020 (einfach .misshandlungsvorsatz 25) = .norm .n84Abs1 := by
   decide
 
-/-- Befund (Spannung „an sich schwer“): Eine dreitägige, aber an sich schwere Verletzung ist eine
+/-- Befund (RS0092473, „an sich schwer“): Eine dreitägige, aber an sich schwere Verletzung ist eine
     schwere Körperverletzung; die Dauer spielt dann keine Rolle (OGH RS0135350: die Erfolge sind
     gleichwertig). -/
 theorem an_sich_schwer_ohne_dauer :
@@ -626,7 +612,7 @@ theorem an_sich_schwer_ohne_dauer :
     beurteile .ab2020 (einfach .verletzungsvorsatz 3) = .norm .n83Abs1 := by
   decide
 
-/-- Befund (Spannung „lange Zeit“): Eine dreijährige Berufsunfähigkeit (1095 Tage), die nicht als
+/-- Befund (RS0092616, „lange Zeit“): Eine dreijährige Berufsunfähigkeit (1095 Tage), die nicht als
     schwere Dauerfolge gewertet wird (OGH RS0092616), bleibt bei Misshandlungsvorsatz eine Tat nach
     § 84 Abs 1 (bis 3 Jahre, Vergehen); gewertet als Dauerfolge wären es 6 Monate bis 5 Jahre. -/
 theorem drei_jahre_berufsunfaehigkeit_keine_dauerfolge :
@@ -638,7 +624,7 @@ theorem drei_jahre_berufsunfaehigkeit_keine_dauerfolge :
       = some (.freiheitsstrafeMonate 6 60) := by
   decide
 
-/-- Befund (Spannung „Beamtenqualifikation“): Verletzungsvorsatz, 30 Tage, an einem Beamten: Hauptnorm
+/-- Befund (RS0132358, Beamtenqualifikation): Verletzungsvorsatz, 30 Tage, an einem Beamten: Hauptnorm
     § 84 Abs 4 (Verbrechen), daneben echte Konkurrenz mit §§ 83 Abs 1, 84 Abs 2 (OGH RS0132358);
     bei Todesfolge die Hauptnorm § 86 Abs 1 statt § 84 Abs 1 (RS0092697), daneben Abs 2 (RS0090623).
     Ohne Beamteneigenschaft keine zusätzliche Konkurrenz. -/
@@ -759,10 +745,18 @@ theorem offen_bei_bruder_und_schwerer_folge :
     beurteile .ab2020 { t with schuld := .grobeFahrlaessigkeit } = .norm .n88Abs4Satz2 := by
   decide
 
-/-- Unterschied zu `StGB.Delikte`: dort ist dieser Fall mit Höchstmaß 6 Monate beantwortet, hier offen. -/
+/-- Unterschied zu `StGB.Delikte`: dort ist dieser Fall mit Höchstmaß 6 Monate beantwortet, hier offen.
+    Das gilt für alle drei Gründe des § 88 Abs 2: Angehöriger (Z 1), höchstens 14 Tage bei einer „an sich
+    schweren“ Verletzung (Z 2), Täter im Gesundheitsberuf (Z 3). -/
 theorem unterschied_zu_delikte :
     let t : Tat := { einfach .leichteFahrlaessigkeit 30 with beziehung := .geschwister }
-    strafrahmenKv t.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 t).strafdrohung = none := by
+    let z2 : Tat := { einfach .leichteFahrlaessigkeit 3 with anSichSchwer := true }
+    let z3 : Tat := { einfach .leichteFahrlaessigkeit 30 with taeterGesundheitsberuf := true }
+    strafrahmenKv t.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 t).strafdrohung = none ∧
+    strafrahmenKv z2.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 z2).strafdrohung = none ∧
+    strafrahmenKv z3.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 z3).strafdrohung = none ∧
+    (beurteile .ab2020 (einfach .leichteFahrlaessigkeit 30)).strafdrohung
+      = some (.freiheitsstrafeMonate 0 6) := by
   decide
 
 end AustrianLawLean.StGB.Koerperverletzung

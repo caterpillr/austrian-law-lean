@@ -168,11 +168,11 @@ theorem familiendiebstahl_10000_erbunwuerdigkeit_vs_schenkungswiderruf :
     während Anna ihre Hälfte (**150 000 €**) behält! -/
 theorem kv_schwelle_und_enkel_eintrittsrecht :
     let kvLeicht : Koerperverletzung :=
-      { schuld := .verletzungsvorsatz, heilungsdauerTage := 10, anSichSchwer := false,
+      { schuld := .verletzungsvorsatz, gesundheitsschaedigungTage := 10, anSichSchwer := false,
         geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
-    let kvSchwer := { kvLeicht with heilungsdauerTage := 30 }
+    let kvSchwer := { kvLeicht with gesundheitsschaedigungTage := 30 }
     let euLeicht : ErbunwuerdigkeitSachverhalt :=
       { tatGegenVerstorbenenOderNachlass := true,
         tatGegenNahenAngehoerigen541 := false,

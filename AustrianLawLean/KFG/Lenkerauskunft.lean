@@ -38,10 +38,27 @@ neuesten Rechtssätze gelesen), dazu drei Rechtssätze und eine Entscheidung im 
   ist, bzw. der Lenker des Kraftfahrzeuges ohne weitere Umstände festgestellt und allenfalls zur
   Verantwortung gezogen werden kann, wobei allenfalls auch die Auskunft zu erteilen ist, dass der
   Zulassungsbesitzer das Kraftfahrzeug niemandem überlassen hat“ (`inhaltGenuegt`).
+* VwGH 93/03/0156 (31. Jänner 1996, Verstärkter Senat, `ECLI:AT:VWGH:1996:1993030156.X01` und `.X02`,
+  im RIS gelesen): `.X01`: „[…] daß die Auskunftspflicht nur dann erfüllt ist, wenn die geschuldete
+  Auskunft auch tatsächlich bei der Behörde einlangt. Erfüllungsort dieser öffentlich-rechtlichen
+  Verpflichtung ist daher der Ort, an dem die geschuldete Handlung vorzunehmen ist, somit der Sitz der
+  anfragenden Behörde […]“. `.X02`: „Da es sich bei der Frist des § 103 Abs 2 KFG (auch) um eine
+  verfahrensrechtliche Frist handelt, sind gemäß § 33 Abs 3 AVG die Tage des Postenlaufes nicht
+  einzurechnen. Es kommt somit hinsichtlich der Rechtzeitigkeit der Auskunftserteilung nach § 103 Abs 2
+  KFG im Postweg auf das Datum der Postaufgabe an. Dies ändert freilich nichts daran, daß die Beförderung
+  durch die Post auf Gefahr des Absenders erfolgt“ (gleich VwGH 97/11/0146, `.X01`). Zusammen: Die
+  Frist wahrt, wer die Auskunft am letzten Tag zur Post gibt (`postaufgabe_genuegt`); erfüllt ist die
+  Pflicht aber erst, wenn sie einlangt, geht der Brief verloren, gibt es keine Auskunft
+  (`beurteile` mit `none`). Dazu VwGH 95/17/0211 (15. September 1995, `.X04`): „Ein Zulassungbesitzer,
+  dessen Auskunft auf dem Postweg verloren gegangen ist, könnte sich auch nicht darauf berufen, er habe
+  seiner Auskunftspflicht durch einmalige Postaufgabe bereits genüge getan und sei zu einer neuerlichen
+  Auskunftserteilung nicht mehr verpflichtet.“
 * VwGH Ra 2026/02/0067 (21. April 2026, `ECLI:AT:VWGH:2026:RA2026020067.L05`): „[…] ist die
   Auskunftspflicht erst dann als erfüllt anzusehen, wenn die geschuldete Auskunft auch tatsächlich bei
   der Behörde einlangt. Erfüllungsort dieser öffentlich-rechtlichen Verpflichtung ist der Sitz der
-  anfragenden Behörde.“
+  anfragenden Behörde.“ Der Rechtssatz steht bei den Rechtssätzen zum Tatort (`.L02`, `.L03`) und
+  wiederholt die Rechtsprechung seit 93/03/0156; zur Rechtzeitigkeit (Postaufgabe) sagt er nichts und
+  widerspricht dem Verstärkten Senat nicht.
 * VwGH Ra 2023/02/0246 (7. November 2025): `.L01` (Stammrechtssatz): „Da die Auskunftspflicht des
   Zulassungsbesitzers nach § 103 Abs 2 KFG nur einmal besteht, ist der Zulassungsbesitzer, wurde
   bereits eine Anfrage an ihn zugestellt, nicht verpflichtet, eine denselben Sachverhalt erneut
@@ -71,22 +88,6 @@ Wortlaut nennt keine Dauer (Abgleich: nur Sekundärquellen gesehen, nicht verwer
 
 ## Spannungen
 
-### Die Auskunft ist erst erteilt, wenn sie bei der Behörde einlangt, nicht schon mit der Postaufgabe
-**Art:** Ergänzung
-
-**Wortlaut:** § 103 Abs 2 Satz 3 KFG: „Die Auskunft ist unverzüglich, im Falle einer schriftlichen
-Aufforderung binnen zwei Wochen nach Zustellung zu erteilen“ (`NOR40253991`). Der Wortlaut sagt nicht,
-ob die Postaufgabe oder das Einlangen zählt.
-
-**Rechtsprechung:** VwGH Ra 2026/02/0067 (21. April 2026, `.L05`): „[…] ist die Auskunftspflicht erst
-dann als erfüllt anzusehen, wenn die geschuldete Auskunft auch tatsächlich bei der Behörde einlangt.
-Erfüllungsort dieser öffentlich-rechtlichen Verpflichtung ist der Sitz der anfragenden Behörde.“
-
-**Modell:** Das Modell folgt der Rechtsprechung (`beurteile` vergleicht das Einlangen mit dem Fristende).
-Nach der Postlaufregel für verfahrensrechtliche Fristen (`AVG.Fristen.rechtzeitigMitPostlauf`) wäre
-eine am letzten Tag aufgegebene Auskunft rechtzeitig: `postaufgabe_genuegt_nicht` zeigt den
-Unterschied an einem Beispiel.
-
 ### Nach der ersten Anfrage besteht keine zweite Chance
 **Art:** Einschränkung
 
@@ -95,9 +96,12 @@ Unterschied an einem Beispiel.
 Wiederholung bewirkt.
 
 **Rechtsprechung:** VwGH Ra 2023/02/0246 (7. November 2025): Die Auskunftspflicht besteht „nur
-einmal“ (`.L01`); mit dem Nichtbefolgen der ersten Aufforderung ist der Tatbestand „vollendet“, eine
-Wiederholung verlängert die Frist nicht (`.L04`); korrigiert die Behörde eine fehlerhafte Ortsangabe,
-darf sie neu fragen (`.L02`).
+einmal“ (`.L01`); „der Anspruch der Behörde auf Auskunft ist konsumiert“, sobald der Zulassungsbesitzer
+einmal Auskunft erteilt hat (`.L03`); mit dem Nichtbefolgen der ersten Aufforderung ist der Tatbestand
+„vollendet“, eine Wiederholung verlängert die Frist nicht (`.L04`); korrigiert die Behörde eine
+fehlerhafte Ortsangabe, darf sie neu fragen (`.L02`). Das ist eine von der Rechtsprechung entwickelte
+Schranke ohne Anhalt im Wortlaut (nicht bloß die Auslegung eines unbestimmten Begriffs); deshalb bleibt
+es bei einer Spannung.
 
 **Modell:** `antwortpflicht` verneint die Pflicht bei einer Anfrage zum selben Sachverhalt, bejaht sie
 bei korrigiertem Ort (`wiederholung_beispiele`, `versaeumnis_bleibt_strafbar`).
@@ -109,7 +113,13 @@ bei korrigiertem Ort (`wiederholung_beispiele`, `versaeumnis_bleibt_strafbar`).
   (§ 32 Abs 2, § 33 Abs 2 AVG); zugestellt am Freitag, 11. Dezember 2026, endet die Frist erst am
   Montag, 28. Dezember 2026 (25. bis 27. Dezember sind frei). Das Fristende liegt nie vor dem 14. Tag
   nach der Zustellung. Bei mündlicher Aufforderung gilt „unverzüglich“ (Parameter).
-* **Einlangen zählt (`postaufgabe_genuegt_nicht`):** siehe `Spannungen`.
+* **Die Postaufgabe am letzten Tag wahrt die Frist (`postaufgabe_genuegt`):** Nach dem Verstärkten
+  Senat (VwGH 93/03/0156) wird der Postlauf nicht eingerechnet (§ 33 Abs 3 AVG); erfüllt ist die
+  Pflicht aber erst, wenn die Auskunft einlangt. Im Modell endet die Frist von zwei Wochen ab Zustellung
+  am Dienstag, 1. Dezember 2026, am 15. Dezember; ein an diesem Tag aufgegebener Brief, der am
+  17. Dezember einlangt, ist rechtzeitig; wer am 16. Dezember aufgibt, ist zu spät; wer nicht per Post
+  übermittelt (persönlich, Boten), muss bis zum Fristende einlangen. Geht der Brief verloren, ist nichts
+  erteilt (die Beförderung geht auf Gefahr des Absenders).
 * **Auskunft muss genügen (`inhaltGenuegt`, `niemanden_genuegt`):** Name und Anschrift einer
   eindeutig bezeichneten Person, oder die Angabe, das Fahrzeug niemandem überlassen zu haben, oder die
   Benennung der Person, die Auskunft geben kann. Eine widersprüchliche, unklare oder unrichtige
@@ -128,8 +138,12 @@ bei korrigiertem Ort (`wiederholung_beispiele`, `versaeumnis_bleibt_strafbar`).
 
 **Annahmen:** (1) Die Frist beginnt mit dem Tag der Zustellung und wird nach § 32 Abs 2 und § 33 Abs 2
 AVG berechnet; das AVG gilt im Verwaltungsstrafverfahren nach § 24 VStG (`NOR40280807`) mit Ausnahmen,
-die diese Paragraphen nicht betreffen. Ob § 33 Abs 2 AVG auf diese Frist anzuwenden ist, wurde in der
-Rechtsprechung nicht eigens gefunden (Anwendung). (2) Ob „unverzüglich“ eingehalten ist, bestimmt der
+die diese Paragraphen nicht betreffen. Dass die Frist (auch) eine verfahrensrechtliche ist und deshalb
+§ 33 Abs 3 AVG gilt, hat der Verstärkte Senat ausgesprochen (93/03/0156); eine Entscheidung zu § 32 Abs 2
+und § 33 Abs 2 AVG (Fristende an Samstag, Sonntag oder Feiertag) bei der Lenkerauskunft wurde im RIS nicht
+gefunden (Abfragen nach „Samstag Sonntag Feiertag Frist“ und „Wochen Fristende“ zu `KFG 1967 §103 Abs2`
+ohne Treffer; Anwendung desselben Gedankens). Das Aufgabedatum der Post ist zu beweisen (VwGH 2001/02/0075,
+Aufgabeschein, nicht modelliert). (2) Ob „unverzüglich“ eingehalten ist, bestimmt der
 Aufrufer. (3) Das Ergebnis `zuSpaet`, `inhaltUnzureichend` und `nichtErteilt` heißt: Tatbestand
 objektiv erfüllt; ob Verschulden vorliegt (§ 5 VStG), ist nicht modelliert.
 
@@ -199,8 +213,13 @@ inductive Inhalt where
 
 /-- Die erteilte Auskunft. -/
 structure Auskunft where
-  /-- Tag, an dem sie bei der Behörde einlangt. -/
+  /-- Tag, an dem sie bei der Behörde einlangt (VwGH 93/03/0156 `.X01`: erfüllt ist die Pflicht erst
+      mit dem Einlangen; geht die Sendung verloren, gibt es keine Auskunft, `none` in `beurteile`). -/
   einlangen : Tag
+  /-- Tag der Postaufgabe, wenn die Auskunft mit der Post geschickt wurde (`none`: auf anderem Weg, dann
+      zählt für die Frist das Einlangen). Nach VwGH 93/03/0156 `.X02` wird der Postlauf nicht
+      eingerechnet; maßgebend für die Rechtzeitigkeit ist das Datum der Postaufgabe. -/
+  postaufgabe : Option Tag := none
   /-- Der Inhalt. -/
   inhalt : Inhalt
   /-- Nicht in sich widersprüchlich oder unklar (Ra 2024/16/0005). -/
@@ -235,11 +254,17 @@ inductive Ergebnis where
   | nichtErteilt
   deriving DecidableEq, Repr
 
-/-- § 103 Abs 2 Satz 3 KFG mit VwGH Ra 2026/02/0067 (Einlangen zählt) und Ra 2026/11/0032
-    (Wiedereinsetzung): Wurde die Auskunftspflicht erfüllt? Bei schriftlicher Aufforderung muss die
-    Auskunft spätestens am Fristende einlangen, es sei denn, die Wiedereinsetzung wurde bewilligt
-    (`wiedereingesetzt`); bei mündlicher Aufforderung entscheidet `unverzueglich` (Parameter). Der
-    Tatbestand ist bei jedem anderen Ergebnis als `erfuellt` objektiv erfüllt (Ra 2026/11/0032, `.L02`). -/
+/-- Der Tag, der für die Rechtzeitigkeit zählt: bei Postweg der Tag der Postaufgabe, sonst der Tag des
+    Einlangens (VwGH 93/03/0156 `.X02`). -/
+def fristTag (x : Auskunft) : Tag := x.postaufgabe.getD x.einlangen
+
+/-- § 103 Abs 2 Satz 3 KFG mit VwGH 93/03/0156 (Verstärkter Senat: bei Postweg zählt die Postaufgabe) und
+    Ra 2026/11/0032 (Wiedereinsetzung): Wurde die Auskunftspflicht erfüllt? Bei schriftlicher Aufforderung
+    muss die Auskunft spätestens am Fristende zur Post gegeben sein (`postaufgabe`) oder, ohne Post,
+    einlangen; die Wiedereinsetzung (`wiedereingesetzt`) heilt die Versäumung; bei mündlicher
+    Aufforderung entscheidet `unverzueglich` (Parameter). Dass die Auskunft einlangt, setzt das Modell
+    voraus (`some`); sonst `nichtErteilt`. Der Tatbestand ist bei jedem anderen Ergebnis als `erfuellt`
+    objektiv erfüllt (Ra 2026/11/0032, `.L02`). -/
 def beurteile (k : Kalender) (a : Anfrage) (auskunft : Option Auskunft) (unverzueglich : Bool)
     (wiedereingesetzt : Bool) : Ergebnis :=
   match auskunft with
@@ -247,7 +272,7 @@ def beurteile (k : Kalender) (a : Anfrage) (auskunft : Option Auskunft) (unverzu
   | some x =>
     let rechtzeitig : Bool :=
       match fristEnde k a with
-      | some e => decide (x.einlangen ≤ e) || wiedereingesetzt
+      | some e => decide (fristTag x ≤ e) || wiedereingesetzt
       | none => unverzueglich || wiedereingesetzt
     if !rechtzeitig then .zuSpaet
     else if !inhaltGenuegt x then .inhaltUnzureichend
@@ -270,16 +295,27 @@ example :
     beurteile k a none false false = .nichtErteilt := by
   decide
 
-/-- Befund (`Spannungen`): Eine am letzten Tag (15. Dezember 2026) zur Post gegebene Auskunft, die zwei
-    Tage später einlangt, wäre nach der Postlaufregel rechtzeitig, ist es nach der Rechtsprechung
-    aber nicht. -/
-theorem postaufgabe_genuegt_nicht :
+/-- Befund (VwGH 93/03/0156, Verstärkter Senat): Eine am letzten Tag (15. Dezember 2026) zur Post
+    gegebene Auskunft, die zwei Tage später einlangt, ist rechtzeitig (der Postlauf zählt nicht, wie
+    `AVG.Fristen.rechtzeitigMitPostlauf`); am 16. Dezember aufgegeben ist sie zu spät, ebenso eine nicht
+    per Post übermittelte, die erst am 17. Dezember einlangt. Verlorene Post ist keine Auskunft. -/
+theorem postaufgabe_genuegt :
     let a : Anfrage := { schriftlich := true, zugestellt := tagNr 2026 12 1 }
+    let x : Auskunft := { einlangen := tagNr 2026 12 17, inhalt := .lenkerBenannt true true }
     rechtzeitigMitPostlauf (tagNr 2026 12 15) (tagNr 2026 12 15) = true ∧
-    beurteile kalender2026 a (some { einlangen := tagNr 2026 12 17,
-                                     inhalt := .lenkerBenannt true true }) false false
-      = .zuSpaet := by
+    beurteile kalender2026 a (some { x with postaufgabe := some (tagNr 2026 12 15) }) false false
+      = .erfuellt ∧
+    beurteile kalender2026 a (some { x with postaufgabe := some (tagNr 2026 12 16) }) false false
+      = .zuSpaet ∧
+    beurteile kalender2026 a (some x) false false = .zuSpaet ∧
+    beurteile kalender2026 a none false false = .nichtErteilt := by
   decide
+
+/-- Befund: Die Postaufgabe ist nie nachteilig: Der maßgebende Tag (`fristTag`) liegt bei Postaufgabe
+    nie nach dem Tag des Einlangens, wenn die Aufgabe nicht nach dem Einlangen liegt. -/
+theorem postaufgabe_nie_nachteilig (x : Auskunft) (p : Tag) (hp : p ≤ x.einlangen) :
+    fristTag { x with postaufgabe := some p } ≤ fristTag { x with postaufgabe := none } := by
+  simpa [fristTag] using hp
 
 /-- Befund: Eine bewilligte Wiedereinsetzung macht die verspätete, inhaltlich genügende Auskunft
     rechtzeitig. -/
@@ -308,7 +344,7 @@ theorem verweigerungsrecht_tritt_zurueck (k : Kalender) (a : Anfrage) (x : Ausku
     (b : Bool) :
     beurteile k a (some { x with beruftSichAufVerweigerung := b }) u w
       = beurteile k a (some x) u w := by
-  simp [beurteile, inhaltGenuegt]
+  rfl
 
 /-- Befund: Jede Auskunft, die nicht erfüllt ist (auch `keineAngabe`), erfüllt den Tatbestand objektiv;
     erfüllt ist nur die rechtzeitige und genügende. -/

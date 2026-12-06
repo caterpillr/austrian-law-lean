@@ -149,14 +149,12 @@ theorem tobias_notwehr :
     Beschwerden 4 000 Euro, bei schweren Dauerfolgen (hier aus dem StGB-Modul) 8 000 Euro, ab Pflegestufe
     5 12 000 Euro. Mit nur 10 Tagen Dauer gäbe es keine Pauschale. -/
 theorem berat_vog :
-    (handlungKv tobias.toKv).istVogTat = true ∧
-    pauschaleCent tobias.toKv false (folge tobias == .schwereDauerfolge) 0 = some 200000 ∧
-    pauschaleCent tobias.toKv true (folge tobias == .schwereDauerfolge) 0 = some 400000 ∧
-    pauschaleCent { tobias with dauerfolge := true }.toKv true
-      (folge { tobias with dauerfolge := true } == .schwereDauerfolge) 0 = some 800000 ∧
-    pauschaleCent { tobias with dauerfolge := true }.toKv true
-      (folge { tobias with dauerfolge := true } == .schwereDauerfolge) 5 = some 1200000 ∧
-    pauschaleCent { tobias with gesundheitsschaedigungTage := 10 }.toKv true false 0 = none := by
+    (handlungTat tobias).istVogTat = true ∧
+    pauschaleCentTat tobias false 0 = some 200000 ∧
+    pauschaleCentTat tobias true 0 = some 400000 ∧
+    pauschaleCentTat { tobias with dauerfolge := true } true 0 = some 800000 ∧
+    pauschaleCentTat { tobias with dauerfolge := true } true 5 = some 1200000 ∧
+    pauschaleCentTat { tobias with gesundheitsschaedigungTage := 10 } true 0 = none := by
   decide
 
 /-- Das VOG-Modul rechnet bei Dauerfolgen mit der Strafdrohung von `strafrahmenKv` (bis 5 Jahre); das

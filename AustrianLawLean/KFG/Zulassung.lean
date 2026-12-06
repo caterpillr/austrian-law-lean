@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.KHVG.Direktanspruch
 
 /-!
 # Zulassung, Abmeldung, Aufhebung und Kennzeichen (§§ 37, 43, 44, 59 KFG)
@@ -155,6 +156,11 @@ Standort, verkehrs- und betriebssicherer Zustand) sind Parameter der Aufrufer.
   49: Kennzeichentafeln, Farben, Wunschkennzeichen), die Auflagen (§ 37 Abs 1 und 3), die Zulassung
   ohne Versicherungsbestätigung bei Fahrzeugen ohne Versicherungspflicht außer § 59 Abs 2 (etwa nach
   § 59 Abs 3), die Besonderheiten für Anhänger, Sattelfahrzeuge und Leasing.
+* Doppelt vorhanden ist § 59 Abs 1 und 2 KFG: `KHVG/Direktanspruch` (`pflicht`) nimmt die Befreiung als
+  Parameter `befreit`, dieses Modul leitet sie aus dem Besitzer ab (`ausgenommen`); die beiden stimmen
+  überein (`stimmt_mit_khvg`). § 61 Abs 4 (Anzeige der Beendigung) steht nur in `KHVG/Direktanspruch`.
+* Maut (BStMG): Der Zulassungsbesitzer als Haftender und Adressat der Ersatzmaut steht in
+  `BStMG/Mautprellerei`; die Verbindung zur Lenkerauskunft (§ 103 Abs 2) ist dort nicht hergestellt.
 * Die Unternehmungen der befreiten Gebietskörperschaften (§ 59 Abs 2 Satz 1 „unter ihrer Haftung
   betriebenen Unternehmungen“), die Versicherung selbst (siehe `KHVG/Direktanspruch`, § 61 Abs 4 KFG)
   und die Abnahme von Zulassungsschein und Kennzeichentafeln (§ 61 Abs 5).
@@ -219,6 +225,18 @@ theorem befreiter_haftet_ohne_versicherung (b : Besitzer) (v : Bool) :
   intro h
   simp [stehtWieVersichererEin, versicherungspflichtig] at h ⊢
   exact h.1
+
+/-- Übereinstimmung mit `KHVG.Direktanspruch.pflicht` für zugelassene Fahrzeuge: Wer hier
+    versicherungspflichtig ist, hat dort `versicherungspflicht`; wer befreit ist, hat dort
+    `befreitMitEintrittspflicht` (ohne Versicherung) bzw. `befreitVersichert`. -/
+theorem stimmt_mit_khvg (b : Besitzer) (v : Bool) :
+    KHVG.Direktanspruch.pflicht true false false (ausgenommen b) v =
+      (if versicherungspflichtig b then .versicherungspflicht
+       else if v then .befreitVersichert else .befreitMitEintrittspflicht) ∧
+    (stehtWieVersichererEin b v = true ↔
+      KHVG.Direktanspruch.pflicht true false false (ausgenommen b) v = .befreitMitEintrittspflicht) := by
+  cases h : ausgenommen b <;> cases v <;>
+    simp [KHVG.Direktanspruch.pflicht, versicherungspflichtig, stehtWieVersichererEin, h]
 
 /-! ## Voraussetzungen der Zulassung (§ 37 Abs 2) -/
 

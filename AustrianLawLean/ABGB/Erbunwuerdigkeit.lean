@@ -528,11 +528,11 @@ theorem undank_braucht_kraenkungsbewusstsein (u : UndankSachverhalt)
       Fahrlässigkeit genügt. -/
 theorem einfache_vs_schwere_kv_erbunwuerdigkeit :
     let kvEinfach : Koerperverletzung :=
-      { schuld := .verletzungsvorsatz, heilungsdauerTage := 10, anSichSchwer := false,
+      { schuld := .verletzungsvorsatz, gesundheitsschaedigungTage := 10, anSichSchwer := false,
         geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
         qualifikation84Abs5 := false, opferAngehoeriger := false,
         taeterGesundheitsberuf := false, groessereZahlMenschen := false }
-    let kvSchwer := { kvEinfach with heilungsdauerTage := 30 }
+    let kvSchwer := { kvEinfach with gesundheitsschaedigungTage := 30 }
     erfuelltStraftatSchwelle539 true .strafbarVollendet (strafrahmenKv kvEinfach) = false ∧
     erfuelltStraftatSchwelle539 true .strafbarVollendet (strafrahmenKv kvSchwer) = true := by
   decide

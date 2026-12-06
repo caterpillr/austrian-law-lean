@@ -111,7 +111,9 @@ nicht modelliert; das Modell rechnet mit dem angenommenen Sachverhalt. (3) Alter
   Verdienstentgang setzen konkrete Kosten oder Minderung voraus), nicht in `Betroffenheit.erfuellt`.
 * Körperverletzung mit schweren Dauerfolgen (§ 85 StGB, 1 bis 10 Jahre) ist in `strafrahmenKv` nicht
   abgebildet (nur §§ 83, 84, 88); `Betroffenheit` und `istVogTat` unterschätzen dort die Strafdrohung,
-  die Schwelle von mehr als sechs Monaten wäre aber ohnehin überschritten.
+  die Schwelle von mehr als sechs Monaten wäre aber ohnehin überschritten. Für Sachverhalte mit §§ 85 bis
+  87 leitet `VOG/Leistungen` (`handlungTat`, `pauschaleCentTat`) Handlung und Pauschale aus
+  `StGB.Koerperverletzung.Tat` ab.
 * Die Vorstufe: dass die Handlung zum Entscheidungszeitpunkt (nicht zum Tatzeitpunkt) mit der Strafe bedroht
   sein muss, wird nur dadurch abgebildet, dass das Modell die heutige Strafdrohung aus dem StGB nimmt.
 
@@ -161,21 +163,21 @@ def handlungKv (k : Koerperverletzung) : Handlung :=
 
 /-- Beispiel einer leichten Körperverletzung: Faustschlag mit Misshandlungsvorsatz, vier Tage. -/
 def faustschlag : Koerperverletzung :=
-  { schuld := .misshandlungsvorsatz, heilungsdauerTage := 4, anSichSchwer := false,
+  { schuld := .misshandlungsvorsatz, gesundheitsschaedigungTage := 4, anSichSchwer := false,
     geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
     qualifikation84Abs5 := false, opferAngehoeriger := false, taeterGesundheitsberuf := false,
     groessereZahlMenschen := false }
 
 /-- Beispiel einer schweren Körperverletzung mit Verletzungsvorsatz, 40 Tage Heilungsdauer. -/
-def schwereKv : Koerperverletzung := { faustschlag with schuld := .verletzungsvorsatz, heilungsdauerTage := 40 }
+def schwereKv : Koerperverletzung := { faustschlag with schuld := .verletzungsvorsatz, gesundheitsschaedigungTage := 40 }
 
 /-- Beispiel einer fahrlässigen Körperverletzung (leicht), 20 Tage. -/
-def unfallKv : Koerperverletzung := { faustschlag with schuld := .leichteFahrlaessigkeit, heilungsdauerTage := 20 }
+def unfallKv : Koerperverletzung := { faustschlag with schuld := .leichteFahrlaessigkeit, gesundheitsschaedigungTage := 20 }
 
 /-- Beispiel einer grob fahrlässigen schweren Körperverletzung vieler Menschen (§ 88 Abs 4: bis drei
     Jahre), nicht vorsätzlich. -/
 def grobFahrlaessigVieleKv : Koerperverletzung :=
-  { faustschlag with schuld := .grobeFahrlaessigkeit, heilungsdauerTage := 40, groessereZahlMenschen := true }
+  { faustschlag with schuld := .grobeFahrlaessigkeit, gesundheitsschaedigungTage := 40, groessereZahlMenschen := true }
 
 /-- Die Beispiele: Faustschlag und schwere Körperverletzung sind VOG-Taten (§ 83 Abs 2: bis ein Jahr;
     § 84 Abs 4: sechs Monate bis fünf Jahre); die leichte fahrlässige (bis drei Monate) und die grob

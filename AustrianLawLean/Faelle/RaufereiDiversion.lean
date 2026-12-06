@@ -96,7 +96,7 @@ open StGB.AllgemeinerTeil StGB.Delikte StPO
 
 /-- Jonas’ Tat: Körperverletzung mit Misshandlungsvorsatz, 30 Tage Heilungsdauer. -/
 def jonasTat : Koerperverletzung :=
-  { schuld := .misshandlungsvorsatz, heilungsdauerTage := 30, anSichSchwer := false,
+  { schuld := .misshandlungsvorsatz, gesundheitsschaedigungTage := 30, anSichSchwer := false,
     geschuetzteBerufsgruppe := false, beamterZeugeSachverstaendiger := false,
     qualifikation84Abs5 := false, opferAngehoeriger := false, taeterGesundheitsberuf := false,
     groessereZahlMenschen := false }
