@@ -23452,6 +23452,14 @@
       "dateien": [
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Unionsrecht.lean"
+      ]
     }
   ],
   "abdeckung": [
