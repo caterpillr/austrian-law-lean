@@ -11,7 +11,7 @@ Werk wird am 1. Juli 2022 übergeben. Am 1. September 2023 tritt im Keller Wasse
 15. September 2023 weiß sie, dass die Leitung von der Firma Huber stammt. Woran es lag, erfährt sie erst
 durch das Gutachten eines Sachverständigen am 6. Dezember 2023: eine falsch verpresste Verbindung. Ihr
 Bekannter hätte schon am 1. Oktober 2023 die Ursache mit einem einfachen Anruf beim Hersteller erfahren
-können; ob ihr das zuzumuten war („ohne nennenswerte Mühe“), ist offen. Von Februar bis 30. November 2026 führt
+können; ob ihr das zuzumuten war („ohne nennenswerte Mühe“), ist offen. Von Februar bis 5. Dezember 2026 führt
 sie mit Huber Vergleichsgespräche, dann bricht Huber sie ab. Heute ist Sonntag, der 6. Dezember 2026.
 
 Bis wann kann Frau Berger Schadenersatz einklagen? Hilft ihr, dass das Fristende auf einen Sonntag fällt? Was
@@ -19,18 +19,19 @@ bringen die Vergleichsgespräche? Und wie steht es mit der Gewährleistung für 
 
 ## Was der Fall zeigt
 
-* **Die Frist läuft ab der Kenntnis der Ursache (`frist_ab_ursache`):** Nach dem bloßen Wortlaut des § 1489 ABGB
-  (Schaden und Schädiger bekannt, 15. September 2023) wäre die Klage seit 15. September 2026 verjährt; nach der
+* **Die Frist läuft ab der Kenntnis der Ursache (`frist_ab_ursache`):** Nach der engen Lesart des § 1489 ABGB
+  (nur Schaden und Schädiger müssen bekannt sein, 15. September 2023) wäre die Klage seit 15. September 2026 verjährt; nach der
   Rechtsprechung (RS0034951) beginnt die Frist erst mit der Kenntnis der Ursache und endet mit Ablauf des
   6. Dezember 2026. Wäre die Erkundigung zumutbar gewesen (RS0034327), begänne sie schon am 1. Oktober 2023 und
   Frau Berger wäre seit 1. Oktober 2026 verjährt.
 * **Sonntag (`sonntag_rettet`):** Das Fristende fällt auf den Sonntag; die Klage am Montag, 7. Dezember 2026, ist
-  nach der Rechtsprechung (OGH 4 Ob 546/92) rechtzeitig, nach dem Wortlaut des § 903 Satz 3 allein nicht. Ein
+  nach der Rechtsprechung (RS0017550) rechtzeitig, nach dem Wortlaut des § 903 Satz 3 allein nicht. Ein
   Samstag hätte nichts verschoben.
-* **Vergleichsgespräche (`vergleich_arglist`):** Sie hemmen die Frist nicht. Käme die Klage erst am 20. Dezember
-  2026, wäre die Forderung verjährt; wegen des Abbruchs der Gespräche am 30. November (drei Wochen, im Fall als
-  angemessen angenommen) könnte sich Huber nach RS0034942 nicht wirksam auf die Verjährung berufen. Nach fünf
-  Monaten wäre das nicht mehr so.
+* **Vergleichsgespräche (`vergleich_einrede_unwirksam`):** Sie hemmen den Fristlauf nicht (RS0034636). Käme die
+  Klage erst am 20. Dezember 2026, wäre die Frist abgelaufen; weil die Gespräche aber bis kurz vor dem Fristende
+  liefen (RS0034501) und die Klage zwei Wochen nach dem Abbruch am 5. Dezember kommt (im Fall als angemessen
+  angenommen), nimmt die Rechtsprechung eine Ablaufhemmung an (RS0034518): Huber könnte sich nach RS0034942
+  nicht wirksam auf die Verjährung berufen. Nach fünf Monaten wäre das nicht mehr so.
 * **Gewährleistung (`gewaehrleistung_verjaehrt`):** Das Werk an einer unbeweglichen Sache hat drei Jahre
   Gewährleistungsfrist (bis 1. Juli 2025) und nach § 933 Abs 3 drei Monate Verjährung (bis 1. Oktober 2025). Die
   Gewährleistungsrechte sind verjährt, der Schadenersatz (Mangelfolgeschaden) nicht.
@@ -39,7 +40,7 @@ bringen die Vergleichsgespräche? Und wie steht es mit der Gewährleistung für 
 
 RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 ABGB § 903 (`NOR12018627`), § 933 (`NOR40237220`), § 1489 (`NOR12019236`), § 1494 (`NOR40217803`), § 1497
-(`NOR12019245`); Rechtsprechung RS0034951, RS0034327, RS0034636, RS0034942 und OGH 4 Ob 546/92.
+(`NOR12019245`); Rechtsprechung RS0034951, RS0034327, RS0034636, RS0034518, RS0034501, RS0034942 und RS0017550.
 
 ## Nicht modelliert
 
@@ -66,7 +67,7 @@ def berger : Fall :=
 /-- Letzter Tag der Klagefrist nach der Rechtsprechung, mit Verschiebung nach § 903 Satz 3. -/
 def endeRsp : Tag := endeMitFeiertag kalender2026 (ABGB.VerjaehrungSchadenersatz.ende berger)
 
-/-- Teil 1: Nach dem Wortlaut endete die kurze Frist am 15. September 2026; mit der Ursache (RS0034951) am
+/-- Teil 1: Nach der engen Lesart endete die kurze Frist am 15. September 2026; mit der Ursache (RS0034951) am
     6. Dezember 2026; wäre die Ursache schon am 1. Oktober 2023 zumutbar zu erfahren gewesen, am
     1. Oktober 2026. Die 30 Jahre enden erst 2052. -/
 theorem frist_ab_ursache :
@@ -90,9 +91,9 @@ theorem sonntag_rettet :
 /-- Teil 3: Die Gespräche ändern das Ende nicht. Klage am Montag: rechtzeitig. Klage am 20. Dezember 2026, drei
     Wochen nach dem Abbruch (angenommen: angemessen): verjährt, aber die Verjährungseinrede ist nicht wirksam.
     Klage fünf Monate später (nicht angemessen) oder ohne die Gespräche: Der Einwand greift durch. -/
-theorem vergleich_arglist :
+theorem vergleich_einrede_unwirksam :
     klageFolge endeRsp (tagNr 2026 12 7) true true = .rechtzeitig ∧
-    klageFolge endeRsp (tagNr 2026 12 20) true true = .verjaehrtAberArglist ∧
+    klageFolge endeRsp (tagNr 2026 12 20) true true = .verjaehrtEinredeUnwirksam ∧
     klageFolge endeRsp (tagNr 2027 4 30) true false = .verjaehrtEinwandGreift ∧
     klageFolge endeRsp (tagNr 2026 12 20) false true = .verjaehrtEinwandGreift := by
   decide

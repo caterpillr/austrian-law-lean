@@ -89,7 +89,8 @@ RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importie
   bei Teilleistungen, Verzug und Kosten, Zustellung und Einlangen der Klage, die Frage, ob die Klage am
   Samstag oder erst am Montag eingebracht ist (im Modell der 5. Dezember), Verjährung der Rate
   selbst.
-* Die Rechtsprechung zur Verjährung bei Vergleichsgesprächen und zum Verbraucherschutz (KSchG).
+* Die Rechtsprechung zur Verjährung bei Vergleichsgesprächen (Ablaufhemmung, siehe `ABGB.VerjaehrungHemmung`) und
+  zum Verbraucherschutz (KSchG).
 
 Keine Rechtsauskunft. Siehe README.
 -/

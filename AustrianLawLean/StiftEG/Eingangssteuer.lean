@@ -89,7 +89,8 @@ Abs 1 lit a bis e. Die Bewertung nach dem Ersten Teil des BewG (Abs 5 Satz 3) is
 * Die Bewertung des Vermögens, die Entstehung der Steuerschuld bei Zuwendungen vor Entstehen der
   Stiftung (Abs 4), die Steuerschuldner und Haftung im Einzelnen (Abs 3 Satz 2 und 3), die
   Befreiungen von Abs 6 Z 1 und 3 im Einzelnen (Voraussetzungen), die Steuererklärung (§ 3 Abs 2), die
-  Zuständigkeit (§ 4), die Fassung vor 2026 (2,5 vH) und der Wechsel der Fassungen (`StiftEG § 5`).
+  Zuständigkeit (§ 4), die Fassung vor 2026 (2,5 vH) und der Wechsel der Fassungen (`StiftEG § 5`): beides steht in
+  `StiftEG/Fassungen`, für Todesfälle vor dem 1. 8. 2008 gilt das ErbStG 1955 (`ErbStG/Altrecht`).
 * Die Grunderwerbsteuer bei Grundstückszuwendungen an Stiftungen: in `PSG/Grunderwerb` und
   `GrEStG/Steuer` modelliert, hier nur als Verweis.
 

@@ -264,10 +264,15 @@ def nahe : Verhaeltnis → Bool
   | .ehegatte | .kind | .stiefkind | .wahlkind | .enkel | .elternteil | .schwiegerkind => true
   | _ => false
 
+/-- § 8 Abs 4: Erhöhung in Tausendsteln Cent, ungerundet: 2 vH (lit a) oder 3,5 vH (lit b) des
+    Grundstückswerts. -/
+def zuschlagTausendstelCent (v : Verhaeltnis) (grundstueckswertCent : Nat) : Nat :=
+  if nahe v then grundstueckswertCent * 20 else grundstueckswertCent * 35
+
 /-- § 8 Abs 4: Erhöhung in Cent: 2 vH (lit a) oder 3,5 vH (lit b) des Grundstückswerts, kaufmännisch gerundet
     (§ 204 BAO). -/
 def zuschlagCent (v : Verhaeltnis) (grundstueckswertCent : Nat) : Nat :=
-  if nahe v then (grundstueckswertCent * 20 + 500) / 1000 else (grundstueckswertCent * 35 + 500) / 1000
+  (zuschlagTausendstelCent v grundstueckswertCent + 500) / 1000
 
 /-- Der Anfall bei einem Erwerb von Todes wegen (Beträge in Cent). -/
 structure Anfall where
@@ -301,9 +306,12 @@ def erwerbCent (a : Anfall) : Nat :=
     - (hausratFrei (klasse a.verhaeltnis) a.hausratCent + a.steuerfreiesKapitalCent) - a.abzuegeCent
 
 /-- § 8 Abs 1, 2, 4 und 5 mit § 14 und § 28: die Erbschaftssteuer in Cent (Tarif plus Erhöhung für
-    Grundstücke; die Mindeststeuer des Abs 5 ist darin enthalten, siehe `mindeststeuer`). -/
+    Grundstücke; die Mindeststeuer des Abs 5 ist darin enthalten, siehe `mindeststeuer`). Tarif und
+    Erhöhung werden zuerst ungerundet addiert und der festgesetzte Betrag einmal gerundet (§ 204 BAO);
+    getrennt gerundet wäre die Steuer bis zu 1 Cent zu hoch (`steuer_einmal_gerundet`). -/
 def steuerCent (a : Anfall) : Nat :=
-  tarifCent (klasse a.verhaeltnis) (erwerbCent a) + zuschlagCent a.verhaeltnis a.grundstueckswertCent
+  (steuerMilli (klasse a.verhaeltnis) (erwerbCent a / 100 - freibetragEuro (klasse a.verhaeltnis)) * 100
+    + zuschlagTausendstelCent a.verhaeltnis a.grundstueckswertCent + 500) / 1000
 
 /-- § 8 Abs 3 lit a: Satz in Promille bei Zuwendungen an gemeinnützige Körperschaften: 2,5 vH. -/
 def gemeinnuetzigPromille : Nat := 25
@@ -403,8 +411,17 @@ theorem ueberschuldet_trotzdem_zuschlag :
 
 /-- Befund (§ 8 Abs 5): Die Steuer ist nie kleiner als der Zuschlag (die Mindeststeuer). -/
 theorem mindeststeuer (a : Anfall) : zuschlagCent a.verhaeltnis a.grundstueckswertCent ≤ steuerCent a := by
-  unfold steuerCent
+  unfold steuerCent zuschlagCent
   omega
+
+/-- Befund (§ 204 BAO): Einmal gerundet. Klasse III, 10 001 Euro über dem Freibetrag ergeben 750 075
+    Tausendstel Euro Tarif (7,5 vH), also 75 007,5 Cent; dazu 1 Euro Grundstückswert mit 3,5 vH Erhöhung =
+    3,5 Cent. Zusammen 75 011 Cent; getrennt gerundet (75 008 + 4) wären es 75 012. -/
+theorem steuer_einmal_gerundet :
+    steuerCent { verhaeltnis := .geschwister, grundstueckswertCent := 100,
+                 sonstigesCent := (10001 + freibetragEuro .drei) * 100 - 100 } = 75011 ∧
+    tarifCent .drei ((10001 + freibetragEuro .drei) * 100) + zuschlagCent .geschwister 100 = 75012 := by
+  decide
 
 /-- Befund (§ 8 Abs 4 lit a): Der Zuschlag hängt nicht an der Steuerklasse, sondern am Naheverhältnis:
     Das Schwiegerkind (Klasse IV) und das Kind (Klasse I) zahlen 2 vH, die Schwiegereltern (auch Klasse IV)

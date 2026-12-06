@@ -39,9 +39,10 @@ open AustrianLawLean.AVG.Fristen AustrianLawLean.ABGB.VerjaehrungHemmung in
 /-- **Frage:** Wir haben monatelang über einen Vergleich verhandelt, die Verjährungsfrist endete am 6. Dezember 2026.
     Nach dem Scheitern der Gespräche warte ich fünf Monate und klage dann. Kann der Gegner sich auf die Verjährung
     berufen?
-    **Antwort:** Ja, Vergleichsverhandlungen hemmen die Verjährung nicht (RS0034636); die Klage müsste innerhalb
-    angemessener Frist nach dem Abbruch kommen (RS0034942), fünf Monate gelten als zu lang (im Modell: nicht
-    angemessen). -/
+    **Antwort:** Ja. Vergleichsverhandlungen hemmen den Fristlauf nicht (RS0034636); nur wenn sie bis zum Fristende
+    geführt wurden, nimmt der OGH eine Ablaufhemmung an (RS0034518, RS0034501), und die Klage müsste dann
+    innerhalb angemessener Frist nach dem Abbruch kommen (RS0034942). Fünf Monate gelten als zu lang (im Modell:
+    nicht angemessen). -/
 theorem frage_vergleich_zu_spaet :
     klageFolge (tagNr 2026 12 7) (tagNr 2027 5 20) true false = .verjaehrtEinwandGreift := by
   decide

@@ -1,11 +1,11 @@
 import AustrianLawLean.ABGB.Verjaehrung
 
 /-!
-# Verjährung: Hemmung, Vergleichsgespräche, gehörige Fortsetzung, Feiertag, Judikatsschuld, Gewährleistung (§§ 903, 933, 1478, 1495, 1496, 1497 ABGB; § 10 VGG)
+# Verjährung: Hemmung, Vergleichsgespräche, gehörige Fortsetzung, Feiertag, Judikatsschuld, Gewährleistung (§§ 903, 933, 1478, 1495, 1496, 1497 ABGB; §§ 10, 28 VGG)
 
 Fassung: RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. ABGB § 903 (`NOR12018627`), § 933
 (`NOR40237220`), § 1478 (`NOR12019224`), § 1495 (`NOR40193085`), § 1496 (`NOR12019243`), § 1497
-(`NOR12019245`); VGG § 10 (`NOR40279639`). Eine Abfrage von §§ 903, 933, 1495 mit `--datum 2029-01-01`
+(`NOR12019245`); VGG § 10 (`NOR40279639`), § 28 (`NOR40237889`), § 29 (`NOR40279642`). Eine Abfrage von §§ 903, 933, 1495 mit `--datum 2029-01-01`
 liefert dieselben Dokumentnummern; eine angekündigte Änderung gibt es im RIS nicht. Fristlauf, Anerkenntnis
 und Klage stehen in `ABGB.Verjaehrung`, Schadenersatz in `ABGB.VerjaehrungSchadenersatz`.
 
@@ -27,7 +27,10 @@ Zitate:
 * **§ 10 Abs 1 VGG:** „Der Unternehmer leistet Gewähr für jeden Mangel, der bei Übergabe der Ware vorliegt und
   innerhalb von zwei Jahren nach diesem Zeitpunkt hervorkommt.“ **Abs 2a:** „Kommt es nach § 12 Abs. 2 zu einer
   Verbesserung, um den mangelfreien Zustand der Ware herzustellen, so verlängert sich die Gewährleistungsfrist
-  einmal um ein Jahr.“
+  einmal um ein Jahr.“ **§ 29 Abs 4 VGG** (BGBl I Nr 60/2026): § 10 Abs 2a „[…] treten mit 1. Oktober 2026 in
+  Kraft und sind auf Verträge anzuwenden, die nach dem 30. September 2026 geschlossen werden.“ **§ 28 Abs 1
+  VGG:** „Die Rechte des Verbrauchers aus der Gewährleistung sowie die Ansprüche aus einer Preisminderung oder
+  Vertragsauflösung verjähren drei Monate nach Ablauf der jeweiligen Gewährleistungsfrist.“
 * **§ 1478 ABGB:** „Zur eigentlichen Verjährung aber ist der bloße Nichtgebrauch eines Rechtes, das an sich
   schon hätte ausgeübt werden können, durch dreyßig Jahre hinlänglich.“
 * **§ 1495 ABGB:** „Auch zwischen Ehegatten oder eingetragenen Partnern sowie zwischen gesetzlichen Vertretern
@@ -66,9 +69,21 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   einen Sonntag oder einen gesetzlichen Feiertag gehemmt wird, tritt diese Hemmung auch dann ein, wenn das
   Ende der Frist auf einen Samstag oder den Karfreitag fällt.“) wurde nach der RIS-Fassung des § 1 „aufgehoben
   durch BGBl. I Nr. 100/2011“ (Artikel 8 Abs 1 Z 2, Außerkrafttreten „mit Ablauf des 31. Dezember 2011“).
-  Das Modell kennt deshalb nur Sonntag und anerkannten Feiertag; Rechtsprechung zum Samstag seit 2012 wurde
-  nicht abgefragt.
-* **Vergleichsverhandlungen:** **RS0034636** (Normen § 1494, § 1497 IV B): „Die Dauer der
+  Das Modell kennt deshalb nur Sonntag und anerkannten Feiertag (§ 903 Satz 3 ABGB lautet am 31. Dezember 2011
+  und heute gleich). Eine Abfrage der OGH-Rechtsprechung (Suchworte Samstag, Fristende, Samstagsgesetz) fand am
+  6. Dezember 2026 keine Entscheidung, die seit 2012 für einen Samstag als Fristende eine Verschiebung
+  annimmt; RS0017537 und RS0038007 stützen sich für den Samstag auf das aufgehobene BGBl Nr 37/1961.
+* **Vergleichsverhandlungen, Ablaufhemmung:** **RS0034518** (seit 2 Ob 31/75): „Im Falle von
+  Vergleichsverhandlungen über die Abwicklung von Schadenersatzansprüchen handelt es sich um einen von der
+  Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung (§§ 7, 863, 914, 1494 ff ABGB).“
+  **RS0034501**: „Werden Vergleichsverhandlungen bis zum Ablauf der Verjährungszeit weitergeführt, dann kann dies,
+  wenn das Gegenteil nicht klar zum Ausdruck gebracht wird, nur bedeuten, dass der Verpflichtete von seinem
+  Recht, im zukünftigen Prozess Verjährung einzuwenden, keinen Gebrauch machen wolle. […]“ **RS0034472**: Wer
+  „von Anfang an die Forderungen des Gläubigers ab[lehnt]“, führt keine die Verjährung hemmenden
+  Vergleichsverhandlungen. Die Rechtsprechung ist also eine Linie: keine Fortlaufshemmung (RS0034636, nächster
+  Punkt), aber eine Ablaufhemmung, wenn die Verhandlungen bis zum Fristende geführt wurden und die Klage in
+  angemessener Frist nach dem Abbruch folgt (RS0034942).
+* **Keine Fortlaufshemmung:** **RS0034636** (Normen § 1494, § 1497 IV B): „Die Dauer der
   Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist
   eingerechnet.“ Entscheidungstext **OGH 4 Ob 124/14k, 21. Oktober 2014**: „[…] die Dauer der
   Vergleichsverhandlungen nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist eingerechnet wird
@@ -82,8 +97,8 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   nicht wirksam erhoben werden.“ Beisätze dazu: „Klagseinbringung achtzehn Monate nach Ablehnungsschreiben
   ist auch bei einem ausländischem Kläger nicht mehr fristgerecht.“ (2 Ob 27/84, 18. Dezember 1984); „Klage
   fünf Monate nach Scheitern der Vergleichsverhandlungen ist nicht mehr binnen angemessener Frist.“
-  (2 Ob 664/86, 26. Mai 1987). Das ist die Rechtsprechung für den Verkehrsunfall; die Übertragung auf andere
-  Ansprüche ist **Analogie**. Was „angemessen“ ist, ist Wertung: im Modell der Parameter `angemessen`.
+  (2 Ob 664/86, 26. Mai 1987). RS0034518 und RS0034942 nennen Schadenersatzansprüche und den Verkehrsunfall; die Übertragung
+  auf andere Ansprüche ist **Analogie**. Was „angemessen“ ist, ist Wertung: im Modell der Parameter `angemessen`.
 * **Hemmung nach § 1495:** **RS0117534**: „§ 1495 ABGB normiert eine Fortlaufshemmung. Sie hindert also
   Beginn und Lauf der Verjährung. Vor der Scheidung der Ehe kann die Verjährung gar nicht beginnen.“
   Entscheidungstext **OGH 10 Ob 59/11s, 30. August 2011**: „Die Hemmung endet daher erst mit
@@ -125,7 +140,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   dreißig Jahren verjährt, steht in den gelesenen Gründen dieser Entscheidung nicht ausdrücklich; das
   Erstgericht hatte „die 30-jährige Verjährungsfrist“ für die im Urteil für die Vergangenheit zugesprochenen
   Zinsen angenommen und der OGH die Revision nicht für berechtigt erklärt. Das Modell setzt für die
-  Judikatsschuld die dreißig Jahre des § 1478 an (**Anwendung**).
+  Judikatsschuld die dreißig Jahre des § 1478 an (**Anwendung**). Für den Beginn ab Rechtskraft spricht
+  OGH 2 Ob 116/16x (dort zum Feststellungsurteil, Randzahl 2.1: dreißig Jahre ab Rechtskraft); RS0034474 nennt
+  für das Feststellungsurteil dagegen die Zustellung als Beginn (Abweichung innerhalb der Rechtsprechung, vom
+  Modell nicht abgebildet).
 * **Gewährleistungsfrist als Verjährungsfrist:** **RS0133946** (Entscheidungstext **OGH 4 Ob 27/22g,
   29. März 2022**): „Seit dem GewRÄG – wie auch durch die Überschrift vor § 933 ABGB klargestellt ist –
   handelt es sich bei den Gewährleistungsfristen um Verjährungsfristen. Nach der geltenden Rechtslage kann
@@ -137,22 +155,22 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
 ## Spannungen
 
 ### § 903 Satz 3 ABGB gilt auch für Verjährungsfristen, obwohl er nur Erklärungen und Leistungen nennt
-**Art:** Ergänzung
+**Art:** Analogie
 
 **Wortlaut:** § 903 Satz 3 ABGB „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`)
 
-**Rechtsprechung:** OGH 4 Ob 546/92, 10. November 1992: „[…] § 903 Satz 3 ABGB auf alle materiellrechtlichen Fristen des Privatrechts, also auch die Verjährungsfristen, Anwendung findet.“ (die frühere Gegenmeinung 3 Ob 348/58 ist nach RS0017550 aufgegeben)
+**Rechtsprechung:** RS0017550: „Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58 […])“; OGH 4 Ob 546/92, 10. November 1992 (dort nebenbei, tragend ist ein auf einen Samstag terminierter Verjährungsverzicht): „[…] § 903 Satz 3 ABGB auf alle materiellrechtlichen Fristen des Privatrechts, also auch die Verjährungsfristen, Anwendung findet.“ (RS0017546 trägt noch den überholten Text, siehe Rechtsprechung)
 
 **Modell:** Das Modell folgt der Rechtsprechung (`endeMitFeiertag`). Der Satz `feiertag_rettet_klage` zeigt: Endet die Frist an einem Sonntag, ist die Klage am folgenden Montag nach der Rechtsprechung rechtzeitig, nach dem Wortlaut allein (`Verjaehrung.ende`) verspätet.
 
-### Vergleichsverhandlungen hemmen die Verjährung nicht, doch kann der Verjährungseinwand treuwidrig sein
+### Vergleichsverhandlungen: Das Gesetz kennt keine Hemmung, die Rechtsprechung nimmt eine Ablaufhemmung an
 **Art:** Ergänzung
 
 **Wortlaut:** § 1497 ABGB „Die Ersitzung sowohl, als die Verjährung wird unterbrochen, wenn derjenige, welcher sich auf dieselbe berufen will, vor dem Verlaufe der Verjährungszeit entweder ausdrücklich oder stillschweigend das Recht des Andern anerkannt hat; oder wenn er von dem Berechtigten belangt, und die Klage gehörig fortgesetzt wird.“ (`NOR12019245`); eine Hemmung durch Verhandlungen kennt das Gesetz nicht (§§ 1494 bis 1496).
 
-**Rechtsprechung:** OGH RS0034636: „Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die Verjährungsfrist eingerechnet.“ Aber RS0034942: „[…] und wird die Schadenersatzklage innerhalb angemessener Frist nach Abbruch der Verhandlung eingebracht, dann kann bezüglich aller Ansprüche des Geschädigten der Einwand der Verjährung nicht wirksam erhoben werden.“
+**Rechtsprechung:** OGH RS0034518: „[…] ein[…] von der Rechtsprechung herausgebildeten besonderen Fall einer Ablaufshemmung“; RS0034501: Werden die Verhandlungen „bis zum Ablauf der Verjährungszeit weitergeführt“, will der Verpflichtete von der Verjährungseinrede „keinen Gebrauch machen“; RS0034942: „[…] wird die Schadenersatzklage innerhalb angemessener Frist nach Abbruch der Verhandlung eingebracht, dann kann bezüglich aller Ansprüche des Geschädigten der Einwand der Verjährung nicht wirksam erhoben werden.“ (RS0034636, die Verhandlungsdauer werde nicht in die Frist eingerechnet, ist dazu kein Gegensatz: es verneint nur die Fortlaufshemmung.)
 
-**Modell:** Die Frist läuft während der Verhandlungen weiter (`ende` ändert sich nicht, `vergleich_aendert_ende_nicht`); nach Fristende ist eine Klage innerhalb angemessener Frist nach Abbruch trotzdem nicht abzuweisen (`KlageFolge.verjaehrtAberArglist`, `vergleich_arglist`). Die Wirkung ist die einer Replik der Arglist, keine Hemmung.
+**Modell:** Die Frist läuft während der Verhandlungen weiter (`ende` ändert sich nicht, `vergleich_aendert_ende_nicht`); nach Fristende ist eine Klage innerhalb angemessener Frist nach Abbruch von Verhandlungen, die bis zum Fristende geführt wurden (`verhandlungen`), nicht an der Verjährung zu messen (`KlageFolge.verjaehrtEinredeUnwirksam`, `vergleich_einrede_unwirksam`). Ob man das als Ablaufhemmung (nicht verjährt) oder als Unwirksamkeit der Einrede (verjährt) ausdrückt, ist für die Rechtsfolge gleich: die Klage ist nicht abzuweisen.
 
 ## Befunde
 
@@ -162,9 +180,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
 * **Feiertag verschiebt, aber nie nach vorn (`endeMitFeiertag_nie_frueher`, `feiertag_rettet_klage`):** Fällt das
   Fristende auf einen Sonntag oder anerkannten Feiertag, endet die Frist am nächsten Werktag, ein Samstag
   verschiebt nach dem Modell nichts (`samstag_verschiebt_nicht`).
-* **Vergleichsgespräche hemmen nicht (`vergleich_aendert_ende_nicht`, `vergleich_arglist`):** Das Fristende
-  ist von den Verhandlungen unabhängig; nach Fristende hilft nur die Klage in angemessener Frist nach dem
-  Abbruch, und dann bloß als Einwand der Arglist.
+* **Vergleichsgespräche hemmen den Fristlauf nicht (`vergleich_aendert_ende_nicht`, `vergleich_einrede_unwirksam`):**
+  Das Fristende ist von den Verhandlungen unabhängig; nach Fristende hilft nur die Klage in angemessener Frist
+  nach dem Abbruch von Verhandlungen, die bis zum Fristende geführt wurden (Ablaufhemmung der Rechtsprechung,
+  RS0034518, RS0034501).
 * **Gehörige Fortsetzung (`triftiger_grund_rettet_klage`):** Eine rechtzeitige Klage unterbricht nur, wenn
   keine ungewöhnliche Untätigkeit vorliegt oder triftige Gründe bewiesen sind.
 * **Judikatsschuld (`exekution_rechtzeitig`, `exekution_nach_ablauf`):** Ein Exekutionsschritt vor dem
@@ -190,8 +209,8 @@ werden hier nicht verschoben (Parameter `keineFeiertage`). (4) Daten ab dem Jahr
 * Der Samstag (aufgehobenes BGBl Nr 37/1961, siehe oben), Prozessfristen (§ 125 ZPO, § 89 GOG), Postlauf und
   Einlangen der Klage, abweichende Vereinbarung nach § 903 Satz 3 (Parameter wäre der Kalender).
 * Viehmängel (§ 933 Abs 2), Verkürzung und Verlängerung nach Abs 4, Verjährung der Rechte nach § 933a, Rechtsmangel
-  nur als Frist, VGG: eine Verjährungsregel nach Ablauf der Gewährleistungsfrist wurde in den gelesenen Paragraphen
-  (§ 10, 13 bis 15 VGG) nicht gefunden; ob § 933 Abs 3 neben dem VGG gilt, ist nicht geprüft.
+  nur als Frist, VGG: Rechtsmängel (§ 28 Abs 2) und Einrede nach Anzeige (§ 28 Abs 3) nicht modelliert; ob § 933
+  Abs 3 neben dem VGG gilt, ist nicht geprüft (für den Verbrauchervertrag über Waren gilt § 28 VGG).
 * Verjährung und Beweislast (RS0133946), Mehrere Schuldner, Verzicht auf die Einrede (siehe `ABGB.Verjaehrung`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -247,17 +266,19 @@ inductive KlageFolge where
   | rechtzeitig
   /-- Verjährt, der Verjährungseinwand greift durch. -/
   | verjaehrtEinwandGreift
-  /-- Verjährt, aber der Einwand ist nach Vergleichsverhandlungen und Klage in angemessener Frist nach dem
-      Abbruch nicht wirksam (RS0034942, für den Verkehrsunfall; sonst Analogie). -/
-  | verjaehrtAberArglist
+  /-- Die Verjährungseinrede ist nach Vergleichsverhandlungen bis zum Fristende und Klage in angemessener Frist
+      nach dem Abbruch nicht wirksam (Ablaufhemmung der Rechtsprechung, RS0034518, RS0034942; für
+      Schadenersatz und den Verkehrsunfall, sonst Analogie). -/
+  | verjaehrtEinredeUnwirksam
   deriving DecidableEq, Repr
 
-/-- Wirkung der Klage am Tag `klage`: Das Fristende `ende` ist von Verhandlungen unabhängig (RS0034636); nur
-    nach Fristende wirkt die Klage in angemessener Frist nach dem Abbruch von Vergleichsverhandlungen
-    (`verhandlungen`, `angemessen`: Wertung) als Arglist-Replik. -/
+/-- Wirkung der Klage am Tag `klage`: Das Fristende `ende` ist von Verhandlungen unabhängig (RS0034636, keine
+    Fortlaufshemmung); nur nach Fristende wirkt die Klage in angemessener Frist nach dem Abbruch von
+    Vergleichsverhandlungen, die bis zum Fristende geführt wurden (`verhandlungen`, RS0034501), als
+    Ablaufhemmung (`angemessen`: Wertung). Dass die Verhandlungen bis zum Fristende liefen, ist Eingabe. -/
 def klageFolge (ende klage : Tag) (verhandlungen angemessen : Bool) : KlageFolge :=
   if klage ≤ ende then .rechtzeitig
-  else if verhandlungen && angemessen then .verjaehrtAberArglist
+  else if verhandlungen && angemessen then .verjaehrtEinredeUnwirksam
   else .verjaehrtEinwandGreift
 
 /-- Verlauf eines Prozesses für § 1497: ob die Klage „gehörig fortgesetzt“ wird, ist Wertung (RS0034849,
@@ -285,7 +306,7 @@ def naechsterWerktag (k : Kalender) : Nat → Tag → Tag
   | n + 1, t => if feiertag k t then naechsterWerktag k n (t + 1) else t
 
 /-- Letzter Tag der Frist nach der Rechtsprechung: das Ende nach § 902 Abs 2, verschoben nach § 903 Satz 3 auf den
-    nächstfolgenden Werktag (auch für Verjährungsfristen, OGH 4 Ob 546/92). -/
+    nächstfolgenden Werktag (auch für Verjährungsfristen, RS0017550). -/
 def endeMitFeiertag (k : Kalender) (t : Tag) : Tag := naechsterWerktag k 14 t
 
 /-- Klage rechtzeitig nach dem bloßen Wortlaut (ohne Verschiebung). -/
@@ -347,10 +368,20 @@ def rechtsmangelVerjaehrungEnde (s : Sache) (kenntnis : Datum) : Tag := Verjaehr
     Entgeltforderung unbeschränkt möglich. -/
 def einredeMoeglich (angezeigtInnerhalbVerjaehrungsfrist : Bool) : Bool := angezeigtInnerhalbVerjaehrungsfrist
 
+/-- § 29 Abs 4 VGG: § 10 Abs 2a gilt nur für Verträge, die nach dem 30. September 2026 geschlossen werden. -/
+def abs2aAnwendbar (vertragsschluss : Datum) : Bool := decide (tagNr 2026 10 1 ≤ vertragsschluss.toTag)
+
 /-- § 10 Abs 1 und 2a VGG: Ende der Gewährleistungsfrist beim Verbrauchervertrag über eine Ware: zwei Jahre ab
-    Übergabe, nach einer Verbesserung (§ 12 Abs 2) einmal ein Jahr mehr. -/
-def vggEnde (uebergabe : Datum) (verbessert : Bool) : Tag :=
-  Verjaehrung.endeNach (if verbessert then 3 else 2) uebergabe
+    Übergabe; nach einer Verbesserung (§ 12 Abs 2) einmal ein Jahr mehr, aber nur bei Vertragsschluss ab
+    1. Oktober 2026 (`abs2aAnwendbar`, § 29 Abs 4 VGG). -/
+def vggEnde (vertragsschluss uebergabe : Datum) (verbessert : Bool) : Tag :=
+  Verjaehrung.endeNach (if verbessert && abs2aAnwendbar vertragsschluss then 3 else 2) uebergabe
+
+/-- § 28 Abs 1 VGG: Verjährung der Rechte des Verbrauchers aus der Gewährleistung drei Monate nach Ablauf der
+    Gewährleistungsfrist (Monatsrechnung nach § 902 Abs 2). Rechtsmängel (Abs 2) und die Einrede nach Anzeige
+    (Abs 3) sind nicht modelliert. -/
+def vggVerjaehrungEnde (vertragsschluss uebergabe : Datum) (verbessert : Bool) : Tag :=
+  (plusMonate (plusJahre uebergabe (if verbessert && abs2aAnwendbar vertragsschluss then 3 else 2)) 3).toTag
 
 /-! ## Sätze -/
 
@@ -396,10 +427,10 @@ theorem vergleich_aendert_ende_nicht (ende klage : Tag) (v v' a a' : Bool) :
   · simp [klageFolge, h]
   · cases v <;> cases a <;> cases v' <;> cases a' <;> simp [klageFolge, h]
 
-/-- Befund (RS0034942): Die Arglist-Replik gibt es nur nach Fristende, mit Verhandlungen und angemessener
-    Klagefrist. -/
-theorem vergleich_arglist (ende klage : Tag) (v a : Bool)
-    (h : klageFolge ende klage v a = .verjaehrtAberArglist) :
+/-- Befund (RS0034942): Die Unwirksamkeit der Einrede gibt es nur nach Fristende, mit Verhandlungen und
+    angemessener Klagefrist. -/
+theorem vergleich_einrede_unwirksam (ende klage : Tag) (v a : Bool)
+    (h : klageFolge ende klage v a = .verjaehrtEinredeUnwirksam) :
     ende < klage ∧ v = true ∧ a = true := by
   unfold klageFolge at h
   split at h
@@ -464,11 +495,16 @@ theorem exekution_nach_ablauf (f : Titelforderung) (rk a : Datum) (h : Verjaehru
 theorem einrede_nur_bei_anzeige (b : Bool) (h : einredeMoeglich b = true) : b = true := h
 
 /-- Befund (§ 933 Abs 1 mit § 10 Abs 1 VGG): Die zweijährige Frist des VGG beginnt und endet wie die Frist des
-    § 933 Abs 1 für bewegliche Sachen; eine Verbesserung verlängert sie auf drei Jahre, die Frist für
-    unbewegliche Sachen im ABGB. -/
-theorem vgg_frist_wie_abgb (d : Datum) :
-    vggEnde d false = gewaehrleistungEnde .beweglich d ∧ vggEnde d true = gewaehrleistungEnde .unbeweglich d := by
-  simp [vggEnde, gewaehrleistungEnde, Sache.jahre]
+    § 933 Abs 1 für bewegliche Sachen; bei Vertragsschluss ab 1. Oktober 2026 verlängert eine Verbesserung sie
+    auf drei Jahre, die Frist für unbewegliche Sachen im ABGB; bei früherem Vertragsschluss nicht. -/
+theorem vgg_frist_wie_abgb (v d : Datum) :
+    vggEnde v d false = gewaehrleistungEnde .beweglich d ∧
+    (abs2aAnwendbar v = true → vggEnde v d true = gewaehrleistungEnde .unbeweglich d) ∧
+    (abs2aAnwendbar v = false → vggEnde v d true = gewaehrleistungEnde .beweglich d) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [vggEnde, gewaehrleistungEnde, Sache.jahre]
+  · intro h; simp [vggEnde, gewaehrleistungEnde, Sache.jahre, h]
+  · intro h; simp [vggEnde, gewaehrleistungEnde, Sache.jahre, h]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -485,12 +521,12 @@ theorem ehe_beispiel :
   decide
 
 /-- Beispiele zu Vergleichsverhandlungen: Frist am 6. Dezember 2026 zu Ende. Klage am Endtag: rechtzeitig. Klage am
-    20. Dezember nach Verhandlungen, die Ende November scheiterten (angemessen): verjährt, aber Einwand nicht
+    20. Dezember nach Verhandlungen, die erst am 5. Dezember scheiterten (angemessen): verjährt, aber Einrede nicht
     wirksam. Dieselbe Klage ohne Verhandlungen, oder mit Verhandlungen und nicht angemessener Frist (fünf Monate
     später): Einwand greift durch. -/
 theorem vergleich_beispiele :
     klageFolge (tagNr 2026 12 6) (tagNr 2026 12 6) true true = .rechtzeitig ∧
-    klageFolge (tagNr 2026 12 6) (tagNr 2026 12 20) true true = .verjaehrtAberArglist ∧
+    klageFolge (tagNr 2026 12 6) (tagNr 2026 12 20) true true = .verjaehrtEinredeUnwirksam ∧
     klageFolge (tagNr 2026 12 6) (tagNr 2026 12 20) false true = .verjaehrtEinwandGreift ∧
     klageFolge (tagNr 2026 12 6) (tagNr 2027 5 20) true false = .verjaehrtEinwandGreift := by
   decide
@@ -534,15 +570,20 @@ theorem judikat_beispiele :
 
 /-- Beispiele zu § 933 und VGG: Übergabe am 10. Jänner 2025. Bewegliche Sache: Gewährleistungsfrist bis 10. Jänner
     2027, Verjährung bis 10. April 2027; unbewegliche Sache ein Jahr später (10. Jänner 2028, 10. April 2028);
-    Rechtsmangel, bekannt am 1. März 2025: Verjährung am 1. März 2027. VGG: 10. Jänner 2027, nach Verbesserung
-    10. Jänner 2028. -/
+    Rechtsmangel, bekannt am 1. März 2025: Verjährung am 1. März 2027. VGG: Vertrag vom 5. Jänner 2025:
+    Gewährleistungsfrist bis 10. Jänner 2027, Verjährung bis 10. April 2027, auch nach einer Verbesserung (Abs 2a
+    gilt nicht); Vertrag vom 1. Oktober 2026 (Übergabe 10. Jänner 2027): nach Verbesserung 10. Jänner
+    2030 und Verjährung bis 10. April 2030. -/
 theorem gewaehrleistung_beispiele :
     gewaehrleistungEnde .beweglich ⟨2025, 1, 10⟩ = tagNr 2027 1 10 ∧
     verjaehrungEnde .beweglich ⟨2025, 1, 10⟩ = tagNr 2027 4 10 ∧
     gewaehrleistungEnde .unbeweglich ⟨2025, 1, 10⟩ = tagNr 2028 1 10 ∧
     verjaehrungEnde .unbeweglich ⟨2025, 1, 10⟩ = tagNr 2028 4 10 ∧
     rechtsmangelVerjaehrungEnde .beweglich ⟨2025, 3, 1⟩ = tagNr 2027 3 1 ∧
-    vggEnde ⟨2025, 1, 10⟩ false = tagNr 2027 1 10 ∧ vggEnde ⟨2025, 1, 10⟩ true = tagNr 2028 1 10 ∧
+    vggEnde ⟨2025, 1, 5⟩ ⟨2025, 1, 10⟩ false = tagNr 2027 1 10 ∧ vggEnde ⟨2025, 1, 5⟩ ⟨2025, 1, 10⟩ true = tagNr 2027 1 10 ∧
+    vggVerjaehrungEnde ⟨2025, 1, 5⟩ ⟨2025, 1, 10⟩ true = tagNr 2027 4 10 ∧
+    vggEnde ⟨2026, 10, 1⟩ ⟨2027, 1, 10⟩ true = tagNr 2030 1 10 ∧
+    vggVerjaehrungEnde ⟨2026, 10, 1⟩ ⟨2027, 1, 10⟩ true = tagNr 2030 4 10 ∧
     einredeMoeglich true = true ∧ einredeMoeglich false = false := by
   decide
 

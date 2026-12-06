@@ -150,8 +150,8 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 
 **Annahmen:** (1) Zeitpunkte sind ganze Tage (`AVG/Fristen.lean`); Fristende nach § 32 Abs 2 AVG
 (Monats- und Jahresfristen), Verschiebung auf den nächsten Werktag nach § 903 Satz 3 ABGB (Sonntag und
-anerkannter Feiertag, nicht Samstag; wörtlich nur für die Abgabe einer Erklärung oder eine Leistung) nicht
-modelliert. (2) Die Hemmung wird als Verlängerung der Frist um die Hemmungsdauer gerechnet
+anerkannter Feiertag, nicht Samstag; wörtlich nur für die Abgabe einer Erklärung oder eine Leistung; nach RS0017550 gilt er auch für Verjährungsfristen, siehe
+`ABGB.VerjaehrungHemmung`) nicht modelliert. (2) Die Hemmung wird als Verlängerung der Frist um die Hemmungsdauer gerechnet
 (Anwendung; der Rechtssatz RS0111778 spricht von „Fortlaufhemmung“, die genaue Berechnung ist nicht
 Gegenstand der abgefragten Rechtssätze). (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
 im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich ist, ob das Verhalten

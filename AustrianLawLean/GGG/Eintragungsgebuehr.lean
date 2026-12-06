@@ -81,7 +81,10 @@ Vormerkung des Eigentums (Z 2, fester Betrag), Rechtfertigung (Z 3 ist wie Z 1 z
 hier nicht eigens aufgeführt), Eingabengebühr (lit a), Abfragen (lit d, e), Ermäßigung bei
 Abbuchung und Einziehung (Anm 6), Simultanhypothek (Anm 7), Gebührenbefreiungen (Anm 12), die
 Begünstigung für Umgründungen (§ 26a Abs 1 Z 2), Wertbegründung durch die Partei und Ordnungsstrafe
-(§ 26 Abs 2 und 4), mehrere Berechtigte (§ 26 Abs 6 und 7), Baurecht.
+(§ 26 Abs 2 und 4), mehrere Berechtigte (§ 26 Abs 6 und 7), Baurecht. Die Geltendmachung der Ermäßigung
+(§ 26a Abs 2: rechtzeitige Erklärung, Vorstellung als spätester Zeitpunkt ab 1. 5. 2022) und die Kette über die
+Verlassenschaft beim Erwerb von Todes wegen stehen in `GGG/ErwerbVonTodesWegen`; hier gilt die Ermäßigung als
+verlangt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

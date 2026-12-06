@@ -94,7 +94,7 @@ VwGH Ro 2015/16/0036 und Ro 2018/16/0019 behandeln den Erwerb durch Einantwortun
 der Verlassenschaft als begünstigt, siehe `GGG/Eintragungsgebuehr`. Den überlebenden Ehegatten nimmt das
 Modell nach der Überlegung der GGG-Richtlinie TP 9, Rz 30 (Erwerb „unmittelbar durch den Tod“ noch im
 Familienverband) als begünstigt an; überträgt die Verlassenschaft vor der Einantwortung selbst, ist der
-Erwerb nicht begünstigt, das bildet das Modell nicht ab). Der Erbanfall gilt nach § 7 Abs 1 Z 1 lit b
+Erwerb nicht begünstigt, das bildet das Modell nicht ab). Ob die Ermäßigung nach § 26a GGG rechtzeitig verlangt wurde (Vorstellung als spätester Zeitpunkt ab 1. 5. 2022, `GGG/ErwerbVonTodesWegen`), ist hier nicht abgebildet: die Ermäßigung gilt als verlangt. Der Erbanfall gilt nach § 7 Abs 1 Z 1 lit b
 GrEStG als unentgeltlich; das Modell bildet das über die Gegenleistung 0 ab. Die Anschaffungskosten beim Verkauf nach einem Erbe sind eine Eingabe.
 
 ## Nicht modelliert

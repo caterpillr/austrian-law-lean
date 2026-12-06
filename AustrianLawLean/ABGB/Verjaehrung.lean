@@ -97,7 +97,8 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
   Wiederausdehnung ist eine neue Geltendmachung. Nicht modelliert.
 * **Hemmung bei Vergleichsgesprächen:** Unter der Norm § 1494 steht **OGH RS0034636** (Norm auch § 1497 IVB):
   „Die Dauer der Vergleichsverhandlungen ist nicht, wie bei der Hemmung der Verjährung, in die
-  Verjährungsfrist eingerechnet.“ Wie das im Einzelnen zu verstehen ist, wurde nicht ausgewertet; nicht
+  Verjährungsfrist eingerechnet.“ Das verneint nur eine Fortlaufshemmung; für Verhandlungen bis zum Fristende
+  nimmt der OGH eine Ablaufhemmung an (RS0034518, RS0034501), siehe `ABGB.VerjaehrungHemmung`. Hier nicht
   modelliert.
 
 ## Befunde
@@ -144,16 +145,16 @@ zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für da
 
 ## Nicht modelliert
 
-* § 1495 (Ehegatten, gesetzliche Vertreter), § 1496 (Stillstand der Rechtspflege), Hemmung durch
-  Vergleichsgespräche, Verjährung bei Ratenvereinbarung mit Terminverlust, Ersitzung (§§ 1452 ff).
+* § 1495 (Ehegatten, gesetzliche Vertreter), § 1496 (Stillstand der Rechtspflege) und die Hemmung durch
+  Vergleichsgespräche stehen in `ABGB.VerjaehrungHemmung`; hier: Verjährung bei Ratenvereinbarung mit Terminverlust, Ersitzung (§§ 1452 ff).
 * Welche Forderungen unter § 1486 Z 1 bis 7 fallen (nur Z 1 im Fall, Parameter über `Frist`),
   Beginn bei Teilleistungen, Verbraucher und Verjährung nach Gewährleistungsrecht, § 1489 im Einzelnen
-  (Kenntnis der Ursache, RS0034951 siehe `ABGB.Schadenersatz`), Verjährung vollstreckbarer Forderungen
-  (30 Jahre nach rechtskräftigem Urteil, § 1478), Rückständige Annuitäten im Einzelnen (§ 1480: im
+  (Kenntnis der Ursache und Erkundigung: `ABGB.VerjaehrungSchadenersatz`), Verjährung vollstreckbarer
+  Forderungen (30 Jahre nach rechtskräftigem Urteil, § 1478: `ABGB.VerjaehrungHemmung`), Rückständige Annuitäten im Einzelnen (§ 1480: im
   Modell wie die kurzen Fristen).
 * Feiertagsverschiebung des Endtags (§ 903 Satz 3 nennt nur Sonntag und anerkannten Feiertag, nicht den
-  Samstag, und spricht von der Abgabe einer Erklärung oder einer Leistung; ob er für eine Klage gilt, ist
-  hier nicht geprüft und nicht angewendet; vgl. offene Frage zu AHG), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
+  Samstag, und spricht von der Abgabe einer Erklärung oder einer Leistung; nach RS0017550 gilt er auch für
+  Verjährungsfristen, siehe `ABGB.VerjaehrungHemmung` (`endeMitFeiertag`); hier nicht angewendet), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
 * Mehrere Schuldner, Solidarität, Bürgschaft; Verzicht nach Eintritt der Verjährung nur als Bool.
 
 Keine Rechtsauskunft. Siehe README.

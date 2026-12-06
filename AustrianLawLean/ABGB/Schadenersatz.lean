@@ -116,7 +116,9 @@ Schmerzengeld und die Verschuldensteilung (Ermessen des Gerichts).
   Reihenfolge der Schäden.
 * § 1295 Abs 2 (sittenwidrige Schädigung), die Berechnung von Schmerzengeld (Tagessätze, Globalbemessung),
   § 1327 (Tötung), § 1323 (Naturalrestitution), Vorteilsausgleich und Schadensminderungspflicht.
-* Unterbrechung und Hemmung der Verjährung (§§ 1494 ff), Verjährung anderer Ansprüche,
+* Unterbrechung und Hemmung der Verjährung (§§ 1494 ff), die 30-Jahres-Grenze (§ 1489 Satz 2), die Kenntnis
+  der Ursache (RS0034951), die Erkundigung (RS0034327) und § 1494 Abs 2 Satz 2: Das Monatsmodell bildet sie nicht
+  ab; sie stehen in `ABGB.VerjaehrungSchadenersatz` und `ABGB.VerjaehrungHemmung`. Verjährung anderer Ansprüche,
   Deliktsfähigkeit (§ 1308), mehrere Schädiger (§ 1302) und der Rückgriff.
 
 Keine Rechtsauskunft. Siehe README.

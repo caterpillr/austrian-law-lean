@@ -33,8 +33,10 @@ Abgefragt: `ris.py judikatur "ABGB §1489"` und `"ABGB §1494"` beim OGH (Justiz
 wurden im RIS selbst gelesen.
 * **RS0034951** (Norm § 1489 II B, D): „Die Verjährungsfrist des § 1489 ABGB beginnt mit dem Zeitpunkte zu
   laufen, in dem dem Geschädigten sowohl der Schaden und die Person des Schädigers als auch die
-  Schadensursache bekannt geworden ist.“ Das geht über den Wortlaut hinaus (die Ursache steht nicht im
-  Gesetz); siehe `## Spannungen`.
+  Schadensursache bekannt geworden ist.“ Das präzisiert die „Kenntnis“ des Wortlauts (der Sachverhalt, der
+  den Anspruch begründet, gehört dazu: RS0034524 unten, Kausalzusammenhang RS0034366); es ist die enge Lesart
+  (nur Schaden und Schädiger), die dahinter zurückbleibt. Keine Spannung; die fiktive Kenntnis bei Erkundigung
+  steht unter `## Spannungen`.
 * **RS0034524**: „Die Kenntnis des Sachverhaltes, der den Grund des Entschädigungsanspruches darstellt,
   beginnt erst, wenn dem Beschädigten der Sachverhalt soweit bekannt wurde, dass er eine Klage mit
   Aussicht auf Erfolg anstellen hätte können.“
@@ -75,14 +77,14 @@ wurden im RIS selbst gelesen.
 
 ## Spannungen
 
-### Die Kenntnis der Schadensursache und die fiktive Kenntnis bei Erkundigung stehen nicht im Wortlaut des § 1489
+### Die fiktive Kenntnis bei zumutbarer Erkundigung steht nicht im Wortlaut des § 1489
 **Art:** Ergänzung
 
 **Wortlaut:** § 1489 Satz 1 ABGB „[…] von der Zeit an verjährt, zu welcher der Schade und die Person des Beschädigers dem Beschädigten bekannt wurde […]“ (`NOR12019236`)
 
-**Rechtsprechung:** OGH RS0034951: „[…] in dem dem Geschädigten sowohl der Schaden und die Person des Schädigers als auch die Schadensursache bekannt geworden ist.“ Und RS0034327: „[…] gilt die Kenntnisnahme schon als in dem Zeitpunkt erlangt, in welchem sie ihm bei angemessener Erkundigung zuteil geworden wäre.“
+**Rechtsprechung:** OGH RS0034327: „Wenn der Geschädigte die für die erfolgversprechende Anspruchsverfolgung notwendigen Voraussetzungen ohne nennenswerte Mühe in Erfahrung bringen kann, gilt die Kenntnisnahme schon als in dem Zeitpunkt erlangt, in welchem sie ihm bei angemessener Erkundigung zuteil geworden wäre.“ Dagegen RS0034686 (zur Person des Ersatzpflichtigen): „Die bloße Möglichkeit der Kenntnis genügt nicht“; die Rechtsprechung sieht keinen Widerspruch, weil die Fiktion nur bei Erkundigung „ohne nennenswerte Mühe“ eingreift.
 
-**Modell:** Das Modell folgt der Rechtsprechung (`kenntnis`, mit `ursache` und `Wissen.zeitpunkt`). Der Satz `wortlaut_strenger_als_rechtsprechung` zeigt an einem Beispiel: Wären nur Schaden und Schädiger maßgeblich (`kenntnisWortlaut`), endete die Frist am 15. September 2026; mit der Ursache erst am 6. Dezember 2026.
+**Modell:** Das Modell folgt RS0034327 (`kenntnis`, `Wissen.beiErkundigung`, `Wissen.zeitpunkt`). Die Kenntnis der Ursache (RS0034951) ist nur Präzisierung der Kenntnis des Sachverhalts, keine Spannung; `wortlaut_strenger_als_rechtsprechung` zeigt, was die enge Lesart (nur Schaden und Schädiger, `kenntnisWortlaut`) ergäbe: Frist bis 15. September 2026 statt 6. Dezember 2026.
 
 ## Befunde
 
@@ -165,9 +167,9 @@ structure Fall where
   hindernisWegfall : Option Datum := none
   deriving DecidableEq, Repr
 
-/-- Beginn der kurzen Frist nach dem Wortlaut des § 1489 Satz 1: der spätere Tag der Kenntnis von Schaden
+/-- Beginn der kurzen Frist nach der engen Lesart des § 1489 Satz 1: der spätere Tag der Kenntnis von Schaden
     und Schädiger, nie vor dem Eintritt des Schadens. Ohne Ursache und ohne Erkundigung; nur für den
-    Vergleich mit der Rechtsprechung (`## Spannungen`). -/
+    Vergleich mit der Rechtsprechung. -/
 def kenntnisWortlaut (f : Fall) : Option Datum :=
   match f.schaden.tatsaechlich, f.schaediger.tatsaechlich with
   | some a, some b => some (spaeter (spaeter a b) f.schadenseintritt)
@@ -285,7 +287,7 @@ def wasserschaden : Fall :=
     schaediger := { tatsaechlich := some ⟨2023, 9, 15⟩ },
     ursache := { tatsaechlich := some ⟨2023, 12, 6⟩ } }
 
-/-- Spannung: Nach dem bloßen Wortlaut (Schaden und Schädiger) endete die Frist am 15. September 2026, nach der
+/-- Nach der engen Lesart (nur Schaden und Schädiger) endete die Frist am 15. September 2026, nach der
     Rechtsprechung (Ursache, RS0034951) am 6. Dezember 2026. -/
 theorem wortlaut_strenger_als_rechtsprechung :
     (kenntnisWortlaut wasserschaden).map (fun k => Verjaehrung.endeNach 3 k) = some (tagNr 2026 9 15) ∧

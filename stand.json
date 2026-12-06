@@ -1579,9 +1579,20 @@
       "kurz": "VGG",
       "gesetzesnummer": "20011654",
       "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40237889",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
       "nummer": "29",
       "dokumentnummer": "NOR40279642",
       "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/Aenderungen.lean"
       ]
     },
@@ -3539,9 +3550,13 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
-        "AustrianLawLean/PSG/Grunderwerb.lean"
+        "AustrianLawLean/PSG/Grunderwerb.lean",
+        "AustrianLawLean/StiftEG/Fassungen.lean"
       ],
-      "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert"
+      "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert; Fassung vom 1. 5. 2013 (NOR40133322): Abs 1 Z 1 und 3, Abs 2",
+      "historisch": [
+        "NOR40133322"
+      ]
     },
     {
       "kurz": "GGG",
@@ -18587,6 +18602,7 @@
         "NOR40099504",
         "NOR40105886",
         "NOR40133328",
+        "NOR40148819",
         "NOR40217982"
       ]
     },

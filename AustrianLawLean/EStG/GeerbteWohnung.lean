@@ -57,6 +57,17 @@ Literaturstellen nur als Hinweis.
   der lit. a, welcher ausdrücklich „ab der Anschaffung“ enthält, ist die ggstdl. Aussage in § 30 Abs. 1 EStG
   jedenfalls von Belang.“ Der Fall betraf keinen Erbfall; die Aussage trägt die Entscheidung nicht.
 
+* **Aufgabe des Hauptwohnsitzes, VwGH Ra 2022/13/0091 vom 22. 2. 2024** (Rechtssätze, Abfrage wie oben):
+  „Voraussetzung für die Anwendbarkeit der Hauptwohnsitzbefreiung nach § 30 Abs. 2 Z 1 lit. a und lit. b EStG
+  1988 ist die Aufgabe des Hauptwohnsitzes.“ „Dem Veräußerer ist für die Adaptierung bzw. Errichtung des neuen
+  Hauptwohnsitzes eine angemessene Frist einzuräumen“, die „auch über ein Jahr hinausgehen“ kann (mit Verweis
+  auf VwGH 1. 6. 2017, Ro 2015/15/0006); „jede Hauptwohnsitzaufgabe in der Zukunft (nach der Veräußerung)“
+  erfüllt die Befreiung aber nicht schon. Das Modell kennt die Aufgabe nur als Wahrheitswert `aufgegeben`; die
+  angemessene Frist ist Wertung des Einzelfalls und Eingabe.
+* **Websuche (6. 12. 2026) zur Zurechnung der Erblasserzeit:** Auch in Entscheidungen des BFG (Findok) zu § 30
+  Abs 2 Z 1 EStG, die nach „Erblasser“ und „Rechtsvorgänger“ durchsucht wurden (Mietkauf-Fälle, lit b: Eine
+  Anschaffung ist nicht erforderlich), fand sich keine Entscheidung, die über die Zurechnung entscheidet.
+
 ## Befunde
 
 * **Altes Recht: ausdrücklich ja (`altrecht_besitzzeit_zaehlt`):** Bis 31. 3. 2012 galt bei Erwerb von Todes

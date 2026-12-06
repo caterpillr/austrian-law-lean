@@ -75,7 +75,9 @@ Umwidmungszuschlag (Abs 6a), Verluste (Abs 7; im Modell nur das Ergebnis `verlus
 Verrechnung), Ermäßigung bei Doppelbelastung (Abs 8), Regelbesteuerungsoption (§ 30a Abs 2),
 betriebliche Grundstücksveräußerungen (§ 30a Abs 3 und 4), Mitteilung und Selbstberechnung durch den
 Parteienvertreter (§ 30c), Immobilienertragsteuer als Abzugssteuer, Vorsteuerberichtigung,
-Zeitpunkt der Veranlagung, Hauptwohnsitzbegriff nach Rechtsprechung.
+Zeitpunkt der Veranlagung, Hauptwohnsitzbegriff nach Rechtsprechung. Die Hauptwohnsitzbefreiung beim Verkauf
+einer geerbten Wohnung (Zurechnung der Zeit des Erblassers, altes und neues Recht) steht in `EStG/GeerbteWohnung`;
+`hauptwohnsitzBefreit` entspricht dort der Lesart B (`lesart_b_wie_immobilienertragsteuer`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

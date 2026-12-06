@@ -43,8 +43,9 @@ und `EStG/GeerbteWohnung`. Beträge in Cent.
   `pflichtteil_stichtag`); wurde er am 31. Juli 2008 geltend gemacht, waren es 5 868 Euro. Im Anlassfall nach
   dem Spruch des VfGH ist das Gesetz nicht mehr anzuwenden (`anlassfall`).
 * **Stiftung (`stiftung_zeitreihe`):** 500 000 Euro in Geld 2009: 12 500 Euro (2,5 vH); 2026: 17 500 Euro (3,5 vH);
-  mit Mangel immer 125 000 Euro (25 vH). Das Grundstück von 800 000 Euro kostet 2010 zusammen 6 vH, 48 000
-  Euro, 2013 keine Stiftungseingangssteuer (aber Grunderwerbsteuer nach `PSG/Grunderwerb`).
+  mit Mangel immer 125 000 Euro (25 vH). Ein Grundstück mit dem maßgebenden Wert von 800 000 Euro (§ 1 Abs 5 StiftEG, § 19
+  ErbStG; angenommen) kostet 2010 zusammen 6 vH, 48 000 Euro, 2013 keine Stiftungseingangssteuer, aber
+  Grunderwerbsteuer nach § 7 GrEStG in der damaligen Fassung (siehe `StiftEG/Fassungen`).
 * **Mutter (`mutter_eintragung`):** Die Eintragung kostet 660 Euro (1,1 vH von 60 000 Euro) statt 3 300 Euro bei
   einem Fremden. Wer die Ermäßigung erst in der Vorstellung verlangt, bekommt sie bei Eintragung 2023, nicht bei
   Eintragung 2021 (§ 26a Abs 2 in der Fassung ab 1. 5. 2022; `mutter_vorstellung`). Überträgt die Verlassenschaft

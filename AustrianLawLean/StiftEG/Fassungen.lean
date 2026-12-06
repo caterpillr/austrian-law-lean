@@ -8,8 +8,10 @@ Das Stiftungseingangssteuergesetz (BGBl. I Nr. 85/2008, Gesetzesnummer 20005867)
 dem 31. Juli 2008 an die Stelle von § 8 Abs 3 ErbStG und der Erbschafts- und Schenkungssteuer für
 Zuwendungen an Privatstiftungen. Fassungen von § 2 laut RIS (`ris.py ... --datum`):
 * ab 1. 8. 2008: `NOR40099504` (Abs 1: 2,5 vH, 25 vH; Abs 2: Grundstückszuschlag);
-* am 31. 12. 2011: `NOR40105886` (Abs 1 und Abs 2 wie oben, Abs 1 lit a mit KStG § 5 Z 6);
+* am 1. 6. 2010 und 31. 12. 2011: `NOR40105886` (Abs 1 und Abs 2 wie oben, Abs 1 lit a mit KStG § 5 Z 6; die
+  Ergänzung trat zwischen 1. 6. 2009 und 1. 6. 2010 ein);
 * am 1. 6. 2012: `NOR40133328` (Abs 2 aufgehoben durch BGBl. I Nr. 112/2011);
+* am 1. 6. 2014: `NOR40148819` (wie 2012);
 * am 31. 12. 2025: `NOR40217982` (2,5 vH, Abs 2 aufgehoben); seit 1. 1. 2026 `NOR40269910` (3,5 vH, siehe
   `StiftEG/Eingangssteuer`).
 § 1 am 1. 8. 2008: `NOR40099503`; heute `NOR40195859`. § 5 am 1. 8. 2008: `NOR40099507`; heute `NOR40269911`.
@@ -52,9 +54,15 @@ Das Modell rechnet den unentgeltlichen Teil nicht aus (Eingabe).
 * **Der erhöhte Satz war zehnmal so hoch wie der Regelsatz (`erhoeht_zehnfach`):** 25 vH gegen 2,5 vH bis Ende
   2025; heute ist er nur noch gut siebenmal so hoch (3,5 vH).
 * **Grundstücke bis 2011 steuerpflichtig, danach nicht (`grundstueck_bis_2011`, `grundstueck_ab_2012`):** Wer
-  im Jahr 2010 ein Grundstück von 800 000 Euro in eine Stiftung einbrachte, zahlte 2,5 vH und dazu 3,5 vH
-  Zuschlag, zusammen 6 vH (48 000 Euro); wer es 2013 tat, zahlte keine Stiftungseingangssteuer (aber
-  Grunderwerbsteuer, siehe `PSG/Grunderwerb`).
+  im Jahr 2010 ein Grundstück mit einem maßgebenden Wert von 800 000 Euro in eine Stiftung einbrachte, zahlte
+  2,5 vH und dazu 3,5 vH Zuschlag, zusammen 6 vH (48 000 Euro). Maßgebend war nach § 1 Abs 5 StiftEG der Wert
+  nach § 19 ErbStG 1955 (bei inländischen Grundstücken der dreifache Einheitswert, § 19 Abs 2), der Betrag ist
+  also eine Eingabe, kein Verkehrswert. Wer es 2013 tat, zahlte keine Stiftungseingangssteuer, aber
+  Grunderwerbsteuer: nach § 7 GrEStG 1987 in der Fassung vom 1. 5. 2013 (`NOR40133322`) 3,5 vH, bei nahen
+  Angehörigen des Übergebers 2 vH, und nach Abs 2 beim Erwerb durch eine Stiftung dazu 2,5 vH der
+  Bemessungsgrundlage („Stiftungseingangssteueräquivalent“), wenn die Gegenleistung geringer als der halbe
+  gemeine Wert ist. `PSG/Grunderwerb` modelliert das heutige GrEStG (Stufentarif), nicht diese
+  Fassung.
 * **Der Satz springt am 1. 1. 2026 (`satz_springt_2026`):** Eine Steuerschuld am 31. 12. 2025 kostet 2,5 vH, am
   1. 1. 2026 3,5 vH. Maßgebend ist der Zeitpunkt der Zuwendung (§ 1 Abs 4, § 5 Z 10).
 * **Stichtag 31. 7. 2008 (`vor_august_2008_kein_stiftEG`):** Davor gilt das StiftEG nicht, sondern das
