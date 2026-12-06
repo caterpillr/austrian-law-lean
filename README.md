@@ -703,6 +703,18 @@ ausgehandelten Einzelvertrag.
 
 Jede Datei beginnt mit dem zitierten Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 
+## Papers
+
+Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/paper.yml`). Der Link auf
+`<paper>-neueste` zeigt immer auf die neueste Version; jede Version hat außerdem ein eigenes Release.
+
+* **Technischer Bericht:** *Österreichisches Recht in Lean 4. Eine formale Bibliothek und ihre Anwendung auf die
+  Prüfung von Wohnungsmietverträgen* (Harald Schilly, Claude). Quelle: [`paper/`](paper/), neueste Version:
+  [https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
+  (Tag `bericht-vN.M`).
+* **In Arbeit:** die Formalisierung des Aufsatzes von Katharina Huber zu Dual-Use-Verträgen (ALJ 2018), Quelle
+  `Literatur/huber-2018/`, Tag `huber-2018-vN.M`.
+
 ## Bauen
 
 Nur Lean-Core, ohne Mathlib. Die Lean-Version steht in [`lean-toolchain`](lean-toolchain).

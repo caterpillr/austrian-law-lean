@@ -721,10 +721,16 @@ Review (Skill), dann Push.
 
 ### Papers (seit 6. 12. 2026)
 
-Zwei deutsche Papers in LaTeX (A4, KOMA-Script `scrartcl`, Fußnotenzitate mit `biblatex-jura2`), Autoren
+Zwei deutsche Papers in LaTeX (A4, KOMA-Script `scrartcl`, Zitate von Hand in den Fußnoten), Autoren
 Harald Schilly und Claude (Opus 5.5), Veröffentlichung auf aiXiv wie im Schwesterprojekt
-`math-convex-analysis` (`paper/aixiv-new-version.sh`, PDF per CI auf ein Tag `paper-vN.M`). Hochgeladen
+`math-convex-analysis`. Hochgeladen
 wird erst nach Haralds Freigabe.
+
+**Builds (`.github/workflows/paper.yml`):** Ein Tag `<paper>-vN.M` baut das Paper und legt zwei Releases an:
+`<paper>-vN.M` (feste Version) und `<paper>-neueste` (bei jedem Tag ersetzt, stabiler Link
+`https://github.com/haraldschilly/austrian-law-lean/releases/download/<paper>-neueste/<datei>.pdf`). Der PDF-Name
+ist der Name der .tex-Datei. Papers: `bericht` (`paper/oesterreichisches-recht-in-lean4.tex`, Upload mit
+`paper/aixiv-publish.sh`) und `huber-2018` (`Literatur/huber-2018/dual-use-vertraege-formalisiert.tex`).
 
 - **Technisches Paper (`paper/`):** Die Bibliothek als Grundlage, wie Mathlib für die Mathematik (Aufbau,
   Fassungen und Stichtage, Fristen, Geld in Cent, Wertungen als Parameter, Lesarten, Quellendisziplin,

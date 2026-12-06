@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lädt das technische Paper auf aiXiv hoch. Nur nach Haralds Freigabe ausführen, aus einem Checkout des
-# Tags `paper-vN.M`. Braucht einen Login (`npx aixiv login`).
+# Tags `bericht-vN.M`. Braucht einen Login (`npx aixiv login`).
 #
 #   paper/aixiv-publish.sh                      # erste Version (neue aiXiv-Nummer)
 #   paper/aixiv-publish.sh --new-version ID "v1.1: ..."   # weitere Version
@@ -9,7 +9,7 @@
 # --new-version und veröffentlicht trotzdem. Dieses Skript lehnt --dry-run deshalb ab. Zum Testen:
 # `npx aixiv publish --dry-run --source ARCHIV --category cs.LO` ohne --new-version.
 #
-# Das Archiv enthält nur paper.tex (keine Bibliographiedatei, die Zitate stehen in den Fußnoten). Die
+# Das Archiv enthält nur oesterreichisches-recht-in-lean4.tex (keine Bibliographiedatei, die Zitate stehen in den Fußnoten). Die
 # Zusammenfassung geht als reiner Text mit, sonst übernimmt aiXiv den LaTeX-Quelltext. Sitzungen werden nie
 # angehängt.
 set -euo pipefail
@@ -20,9 +20,9 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/src"
-cp "$here/paper.tex" "$work/src/"
+cp "$here/oesterreichisches-recht-in-lean4.tex" "$work/src/"
 tar czf "$work/source.tar.gz" -C "$work/src" .
-python3 - "$here/paper.tex" > "$work/abstract.txt" <<'EOF'
+python3 - "$here/oesterreichisches-recht-in-lean4.tex" > "$work/abstract.txt" <<'EOF'
 import re, sys
 s = open(sys.argv[1], encoding="utf-8").read()
 a = " ".join(s.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())

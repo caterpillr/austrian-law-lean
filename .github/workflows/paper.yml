@@ -1,12 +1,25 @@
-name: Paper
+name: Papers
 
-# Ein Tag `paper-vN.M` baut `paper/paper.tex` und veröffentlicht das PDF als GitHub-Release
-# (`schilly-austrian-law-lean4.pdf`). Ein manueller Lauf baut nur das PDF und hebt es als Artefakt auf.
+# Baut ein Paper, wenn ein Tag `<paper>-vN.M` gepusht wird, und veröffentlicht das PDF zweimal:
+#   * als Release des Tags (feste Version), z. B. .../releases/download/bericht-v1.0/oesterreichisches-recht-in-lean4.pdf
+#   * als Release `<paper>-neueste`, das bei jedem Tag ersetzt wird; das ist der stabile Link auf die
+#     neueste Version: .../releases/download/<paper>-neueste/<datei>.pdf
+# Ein manueller Lauf baut das gewählte Paper und hebt das PDF nur als Workflow-Artefakt auf.
+#
+# Neues Paper: einen Eintrag im Schritt „Paper bestimmen“ und ein Tag-Muster unter `on.push.tags` ergänzen.
+# Der Dateiname des PDF ist der Name der .tex-Datei.
 
 on:
   push:
-    tags: ['paper-v*']
+    tags:
+      - 'bericht-v*'
+      - 'huber-2018-v*'
   workflow_dispatch:
+    inputs:
+      paper:
+        description: 'Welches Paper (bericht, huber-2018)'
+        required: true
+        default: bericht
 
 permissions:
   contents: write
@@ -16,21 +29,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Paper bestimmen
+        id: p
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            name="${{ github.event.inputs.paper }}"
+          else
+            name="${GITHUB_REF_NAME%-v*}"
+          fi
+          case "$name" in
+            bericht)
+              dir=paper; tex=oesterreichisches-recht-in-lean4.tex
+              titel="Österreichisches Recht in Lean 4 (technischer Bericht)" ;;
+            huber-2018)
+              dir=Literatur/huber-2018; tex=dual-use-vertraege-formalisiert.tex
+              titel="Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)" ;;
+            *) echo "unbekanntes Paper: $name" >&2; exit 1 ;;
+          esac
+          {
+            echo "name=$name"; echo "dir=$dir"; echo "tex=$tex"
+            echo "pdf=${tex%.tex}.pdf"; echo "titel=$titel"
+          } >> "$GITHUB_OUTPUT"
       - name: PDF bauen
         uses: xu-cheng/latex-action@v4
         with:
-          root_file: paper.tex
-          working_directory: paper
+          root_file: ${{ steps.p.outputs.tex }}
+          working_directory: ${{ steps.p.outputs.dir }}
       - uses: actions/upload-artifact@v4
         with:
-          name: paper
-          path: paper/paper.pdf
-      - name: Release veröffentlichen
-        if: startsWith(github.ref, 'refs/tags/paper-v')
+          name: ${{ steps.p.outputs.name }}
+          path: ${{ steps.p.outputs.dir }}/${{ steps.p.outputs.pdf }}
+      - name: Releases veröffentlichen (Version und neueste)
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.p.outputs.name }}
+          PDF: ${{ steps.p.outputs.dir }}/${{ steps.p.outputs.pdf }}
+          TITEL: ${{ steps.p.outputs.titel }}
         run: |
-          cp paper/paper.pdf schilly-austrian-law-lean4.pdf
-          gh release create "$GITHUB_REF_NAME" schilly-austrian-law-lean4.pdf \
-            --title "Paper ${GITHUB_REF_NAME#paper-}" \
-            --notes "PDF des technischen Papers, gebaut aus \`paper/\` bei diesem Tag."
+          version="${GITHUB_REF_NAME##*-v}"
+          gh release create "$GITHUB_REF_NAME" "$PDF" \
+            --title "$TITEL, Version $version" \
+            --notes "PDF, gebaut aus \`${{ steps.p.outputs.dir }}/\` beim Tag \`$GITHUB_REF_NAME\` (Commit $GITHUB_SHA)."
+          neueste="$NAME-neueste"
+          gh release delete "$neueste" --cleanup-tag --yes || true
+          gh release create "$neueste" "$PDF" --target "$GITHUB_SHA" --latest=false \
+            --title "$TITEL, neueste Version ($version)" \
+            --notes "Stabiler Link auf die neueste Version; wird bei jedem Tag \`$NAME-vN.M\` ersetzt. Diese Version: \`$GITHUB_REF_NAME\`."
