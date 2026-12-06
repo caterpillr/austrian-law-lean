@@ -12,7 +12,8 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
   Sachverhalt die Fragen mit Antwort und Lean-Code,
-* `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module,
+* `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
+  nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
@@ -131,21 +132,52 @@ def spannungen() -> list[dict]:
     return eintraege
 
 
-def spannungen_md() -> str:
-    """Die Einträge nach Art gruppiert, als Markdown für `<!-- SPANNUNGEN -->`."""
-    alle = spannungen()
-    if not alle:
+# Hauptthema einer Spannung: nach dem Gesetzesverzeichnis des Moduls, Ausnahmen je Datei. Die Gruppen sind
+# dieselben wie bei Fällen und Fragen (`FALL_GRUPPEN`). Ein Modul ohne Eintrag landet unter „Weitere“.
+SPANNUNG_GRUPPE = {
+    "ABGB": 4, "ASVG": 2, "ArbVG": 2, "BAG": 2, "EFZG": 2, "GlBG": 2, "MSchG": 2, "UrlG": 2, "AngG": 2,
+    "AZG": 2, "AVRAG": 2, "SchUG": 2, "Grundlagen": 7, "IO": 5, "KFG": 6, "KSchG": 4, "PRG": 4, "SPG": 6,
+    "StVO": 6, "TSchG": 6, "VersG": 7, "VersVG": 4, "WiEReG": 5, "MRG": 3, "WEG": 3,
+}
+SPANNUNG_GRUPPE_DATEI = {"ABGB/Adoption": 1, "ABGB/Dienstbarkeiten": 3, "ABGB/Miteigentum": 3,
+                         "ABGB/Nachbarrecht": 3}
+
+
+def spannung_gruppe(datei: str) -> int:
+    teile = Path(datei).with_suffix("").parts[1:]  # ohne „AustrianLawLean“
+    return SPANNUNG_GRUPPE_DATEI.get("/".join(teile), SPANNUNG_GRUPPE.get(teile[0] if teile else "", 10**6))
+
+
+def spannung_seiten() -> list[dict]:
+    """Eine Unterseite je Spannung (`spannungen/<slug>.html`), Einträge wie bei `sammlung_eintraege`."""
+    eintraege, vergeben = [], set()
+    for e in spannungen():
+        art_text = SPANNUNG_ARTEN.get(e["art"], e["art"] or "Weitere")
+        modul = Path(e["datei"]).with_suffix("").as_posix().removeprefix("AustrianLawLean/")
+        slug = slugify(f"{modul}-{e['titel']}")[:80].rstrip("-")
+        while slug in vergeben:
+            slug += "-2"
+        vergeben.add(slug)
+        text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
+        zurueck = '<p class="quelle"><a href="../spannungen.html">← Alle Spannungen</a></p>\n\n'
+        md = (zurueck + f"# {e['titel']}\n\n**Art:** {art_text}\n\n{text}\n\n"
+              f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
+        gruppe = spannung_gruppe(e["datei"])
+        eintraege.append({"sort_key": (gruppe, 0, modul, e["titel"]), "titel": e["titel"],
+                          "kurz": f"{modul} · {art_text}", "rel_url": f"spannungen/{slug}.html", "md": md})
+    return sorted(eintraege, key=lambda x: x["sort_key"])
+
+
+def spannungen_md(seiten: list[dict]) -> str:
+    """Übersicht für `<!-- SPANNUNGEN -->`: je Hauptthema eine Überschrift und Karten zu den Unterseiten."""
+    if not seiten:
         return "*Noch keine Einträge.*"
     teile = []
-    arten = list(SPANNUNG_ARTEN) + sorted({e["art"] for e in alle} - set(SPANNUNG_ARTEN))
-    for art in arten:
-        drin = [e for e in alle if e["art"] == art]
-        if not drin:
-            continue
-        teile.append(f"## {SPANNUNG_ARTEN.get(art, art or 'Weitere')}\n")
-        for e in drin:
-            text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
-            teile.append(f"### {e['titel']}\n\n{text}\n\nModul: [{e['datei']}]({e['datei']})\n")
+    for nr, name in list(FALL_GRUPPEN.items()) + [(10**6, "Weitere")]:
+        drin = [e for e in seiten if e["sort_key"][0] == nr]
+        if drin:
+            anzahl = f"{len(drin)} Spannung" + ("en" if len(drin) != 1 else "")
+            teile.append(f"## {name}\n\n{anzahl}.\n\n{uebersicht_karten_html(drin)}\n")
     return "\n".join(teile)
 
 
@@ -560,6 +592,7 @@ def main() -> None:
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
+    spannung_liste = spannung_seiten()
 
     for quelle, ausgabe, _ in SEITEN:
         text = (ROOT / quelle).read_text(encoding="utf-8")
@@ -567,7 +600,7 @@ def main() -> None:
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:
-            text = text.replace("<!-- SPANNUNGEN -->", spannungen_md())
+            text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         body = body.replace("<!-- FRAGEN -->", gruppierte_karten_html(fragen, FALL_GRUPPEN))
@@ -577,7 +610,7 @@ def main() -> None:
 
     # Eigene Unterseiten pro Fall und pro Prüfung
     for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html"),
-                              (fragen, "fragen.html")):
+                              (fragen, "fragen.html"), (spannung_liste, "spannungen.html")):
         for e in sammlung:
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)

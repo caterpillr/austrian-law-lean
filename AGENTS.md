@@ -197,7 +197,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 8. **Spannungen festhalten** (seit 5. 12. 2026). Fällt bei Paket, Review oder Issue auf, dass der
    Wortlaut allein anders ausgeht als die Rechtsprechung (oder Materialien und Rechtsprechung
    auseinandergehen, Gerichte verschieden entscheiden, Unionsrecht verdrängt), kommt ein Eintrag in den
-   Kopf des Moduls, Abschnitt `## Spannungen`. `site/build.py` sammelt sie auf die Seite „Spannungen“.
+   Kopf des Moduls, Abschnitt `## Spannungen`. `site/build.py` sammelt sie auf die Seite „Spannungen“
+   (je Spannung eine Unterseite, nach Hauptthema geordnet; ein neues Gesetzesverzeichnis braucht einen Eintrag in
+   `SPANNUNG_GRUPPE`, sonst steht die Spannung unter „Weitere“).
    Nur Belegtes: Wortlaut und Entscheidung (bzw. Materialien) im Original zitiert. Der Eintrag stellt
    fest und urteilt nicht. Format:
 
