@@ -75,7 +75,9 @@ den Widerspruch als Botin/Bote überbringt.“
   Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. Das ist
   ein **Schluss aus dem Wortlaut und dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass
   Angehörige keine Rolle spielen; die Erläuterungen nennen als Widersprechende nur die Verstorbene oder den
-  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer). Überbringen Angehörige eine
+  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer); im selben Sinn die Verwaltungsinformation
+  („Angehörige, die nicht gesetzlich zur Vertretung befugt sind, können keinen rechtswirksamen Widerspruch
+  erheben“, „enge Widerspruchslösung“). Überbringen Angehörige eine
   mündliche Erklärung der oder des Verstorbenen als Botin oder Bote, ist es eine Erklärung der oder des
   Verstorbenen, die den Ärzten vorliegt (`muendliche_erklaerung_ueber_angehoerige`, Quelle: Verwaltungsinformation
   des Ministeriums, siehe oben, keine Rechtsprechung); nicht modelliert ist, wie die Ärztin oder der Arzt die
@@ -214,10 +216,12 @@ theorem angehoerige_ohne_wirkung (e : Entnahme) (b : Bool) :
     { e with widerspruch := { e.widerspruch with vonAngehoerigen := b } }.ergebnis = e.ergebnis := by
   simp [Entnahme.ergebnis, Widerspruch.wirksam]
 
-/-- Befund (Verwaltungsinformation des Ministeriums, keine Rechtsprechung): Überbringen Angehörige die
-    mündliche Erklärung der oder des Verstorbenen (Botin oder Bote), so wirkt sie wie eine Erklärung der oder
-    des Verstorbenen, die den Ärzten vorliegt. Anders als die eigene Ablehnung der Angehörigen
-    (`angehoerige_ohne_wirkung`). -/
+/-- Zuordnung im Modell (Verwaltungsinformation des Ministeriums, keine Rechtsprechung): Überbringen
+    Angehörige die mündliche Erklärung der oder des Verstorbenen (Botin oder Bote), wird das als Erklärung der
+    oder des Verstorbenen gezählt, die den Ärzten vorliegt; die eigene Ablehnung der Angehörigen
+    (`angehoerige_ohne_wirkung`) wirkt nicht. Der Satz rechnet nur die Definition von `Widerspruch.wirksam`
+    aus; dass die Botenschaft so zu zählen ist, steht allein in der Verwaltungsinformation, der Satz belegt
+    es nicht. -/
 theorem muendliche_erklaerung_ueber_angehoerige :
     ({ vomVerstorbenen := true, liegtAerztenVor := true } : Widerspruch).wirksam = true ∧
     ({ vonAngehoerigen := true } : Widerspruch).wirksam = false := by

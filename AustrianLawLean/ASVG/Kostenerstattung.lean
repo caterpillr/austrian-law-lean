@@ -100,11 +100,14 @@ Danach deckelt die Satzung beim Wahlarzt die Erstattung mit dem tatsächlich gez
 gelesenen Satzungen (siehe Satzungen); die Satzung der jeweiligen Kasse kann abweichen. Zusätzlich gelesen
 (6. 12. 2026, RIS-Amtliche Verlautbarungen): Satzung der SVS, Fassung avsv Nr. 47/2020 (Anlage 1:
 „Auf die in Vorlage gebrachten saldierten Honorarnoten über geleistete ärztliche Hilfe werden Kostenersätze unter
-Zugrundelegung der […] Honorarordnung […] erbracht“; § 49 Abs 2 für Leistungen ohne Vertrag: „maximal aber in Höhe
-von 80 % der dem Versicherten tatsächlich erwachsenen Kosten“; spätere Änderungen nicht geprüft) und Satzung der
+Zugrundelegung der […] Honorarordnung […] erbracht“; § 49 Abs 2, Übergangsbestimmung „bei Fehlen von
+vertraglichen Regelungen“ über die Vergütung der Vertragspartner: „maximal aber in Höhe von 80 % der dem
+Versicherten tatsächlich erwachsenen Kosten“, also keine Regel für den Wahlarzt; spätere Änderungen nicht
+geprüft) und Satzung der
 BVAEB, Fassung avsv Nr. 73/2025 (zur Höhe der Wahlarzterstattung steht im Satzungstext selbst nichts; § 27 Abs 1
-betrifft nur die Feststellung der Arbeitsunfähigkeit). Eine ausdrückliche Deckelung mit dem Honorar wie in der
-Mustersatzung, der WGKK- und der ÖGK-Satzung wurde dort nicht gefunden; offen ist, ob sie sich aus Anhängen
+betrifft nur die Feststellung der Arbeitsunfähigkeit). Die SVS (GSVG) und die BVAEB (B-KUVG, dort § 59 Abs 1) wenden nicht
+§ 131 ASVG an; ihre Satzungen stützen oder widerlegen das ASVG-Modell daher nicht unmittelbar. Eine ausdrückliche
+Deckelung mit dem Honorar wie in der Mustersatzung, der WGKK- und der ÖGK-Satzung wurde dort nicht gefunden; offen ist, ob sie sich aus Anhängen
 oder anderen Verlautbarungen ergibt. Der Tarif „der
 entsprechenden Vertragspartner“ ist ein Parameter (Honorarordnung nicht abgebildet, auch nicht die
 vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).

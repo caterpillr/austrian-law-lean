@@ -48,8 +48,8 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 
   vorangehenden Halbsatz mit (Annahme, siehe unten).
 * **Grenze von 35 Jahren (`ab_35_nur_nach_praesenzdienst`, Annahme 3):** Wer am Tag der Zuweisung das 35. Lebensjahr
   vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er schon Präsenzdienst
-  geleistet hat (ganz oder teilweise, Wortlaut der Vorfassung und Plural „in diesen Fällen“). Ohne Zuweisung
-  erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
+  geleistet hat (ganz oder teilweise; **Lesart** aus Wortlaut, Plural „in diesen Fällen“ und Vorfassung, keine
+  Rechtsprechung dazu). Ohne Zuweisung erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
 
 **Annahmen:** (1) Dauer in ganzen Monaten, Anrechnung in ganzen Monaten. (2) Wer den Grundwehrdienst
 vollständig geleistet hat, hat mindestens vier Monate zu leisten (`max 4 (Restübungen + 2)`): das
