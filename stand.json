@@ -43,7 +43,8 @@
       "nummer": "15",
       "dokumentnummer": "NOR40277961",
       "dateien": [
-        "AustrianLawLean/BVG/Kompetenz.lean"
+        "AustrianLawLean/BVG/Kompetenz.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
     {
@@ -55,7 +56,8 @@
       "dateien": [
         "AustrianLawLean/BVG/Bundesrat.lean",
         "AustrianLawLean/BVG/Gesetzgebung.lean",
-        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
     {
@@ -19532,6 +19534,103 @@
         "AustrianLawLean/KSchG/GemischterZweck.lean"
       ],
       "notiz": "nur Abs 1 erwähnt (Verweis auf § 1 KSchG)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR40211941",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "nur Abs 1 Einleitung zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "NOR40139660",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Fragen/Stufenbau.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "50",
+      "dokumentnummer": "NOR40139667",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Abs 1 Z 2 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "89",
+      "dokumentnummer": "NOR40152506",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Fragen/Stufenbau.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "99",
+      "dokumentnummer": "NOR12002773",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "139",
+      "dokumentnummer": "NOR40152547",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "140",
+      "dokumentnummer": "NOR40152548",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Fragen/Stufenbau.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12017699",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "kurz": "BVG Beitritt Österreichs zur Europäischen Union",
+      "gesetzesnummer": "10001317",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12014878",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Art I (BGBl. Nr. 744/1994)"
     }
   ],
   "judikatur": [
@@ -19548,7 +19647,8 @@
       "norm": "B-VG Art44",
       "gericht": "Vfgh",
       "dateien": [
-        "AustrianLawLean/BVG/Verfassungsgesetz.lean"
+        "AustrianLawLean/BVG/Verfassungsgesetz.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ],
       "gesichtet": []
     },
@@ -23327,6 +23427,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KSchG/GemischterZweck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art140",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     }
   ],

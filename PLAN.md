@@ -752,7 +752,7 @@ ist der Name der .tex-Datei. Papers: `bericht` (`paper/oesterreichisches-recht-i
   Argumentationsschritte des Aufsatzes als Prämissen und Folgerungen; welche Folgerung aus welchen Prämissen
   folgt, welche Prämisse stillschweigend mitläuft, wo das Ergebnis vom Modell und der Rechtsprechung
   abweicht. (c) Notizen für das Paper. Danach Review, dann das Paper in `Literatur/huber-2018/`.
-- **AP 101 — Stufenbau der Rechtsordnung und Derogationsregeln:** `Grundlagen/Stufenbau.lean`. Stufen
+- ~~**AP 101 — Stufenbau der Rechtsordnung und Derogationsregeln:**~~ Erledigt (`Fragen/Stufenbau.lean`, `Grundlagen/Stufenbau.lean`). Offen: Kein VfGH-Rechtssatz zum Anwendungsvorrang gegenüber Verfassungsrecht und Baugesetzen gefunden (Annahme); kein ausdrücklicher OGH-Rechtssatz zu lex specialis derogat legi generali; kein VfGH-Rechtssatz zum Fehlerkalkül gefunden; ob Verwaltungsbehörden rechtswidrige Verordnungen selbst unangewendet lassen dürfen; Länder nicht unterschieden; Baugesetze nicht inhaltlich modelliert; Beleg für Verfassung als Maßstab der Gesetzesprüfung (Art 140) nennt nicht, welche Verfassung. *Ursprünglicher Plan:* `Grundlagen/Stufenbau.lean`. Stufen
   (Unionsrecht, Baugesetze, Bundes- und Landesverfassung, Bundes- und Landesgesetze, Verordnungen, Bescheide und
   Urteile) mit Belegen aus dem B-VG (Art 10–15, 18, 44, 50, 99, 139, 140); Rang als strikte Halbordnung, nicht
   total (Bundes- und Landesgesetz unvergleichbar); lex superior, lex posterior, lex specialis als Relationen, ihr
