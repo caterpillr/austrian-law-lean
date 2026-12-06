@@ -1,0 +1,1520 @@
+import AustrianLawLean.Pruefungen.Mietvertrag
+import AustrianLawLean.Pruefungen.Mietzins
+import AustrianLawLean.MRG.Mietvertrag
+import AustrianLawLean.MRG.Mietzins
+import AustrianLawLean.MRG.Anwendungsbereich
+import AustrianLawLean.MRG.Wertsicherung
+import AustrianLawLean.MRG.Abloese
+import AustrianLawLean.KSchG.Klauseln
+import AustrianLawLean.ABGB.VerjaehrungHemmung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Prüfung 10: Der Mietvertrags-Check als Anwendung der Bibliothek
+
+Die Prüfungen 2 (`Pruefungen.Mietvertrag`) und 9 (`Pruefungen.Mietzins`) prüfen je einen Ausschnitt eines
+Wohnungsmietvertrags und nehmen vom Aufrufer fertig aufbereitete Eingaben. Diese Prüfung nimmt den
+**Vertrag, wie er vorliegt**: Tatsachen zum Mietgegenstand (daraus folgt der Anwendungsbereich, § 1 MRG),
+den Tag des Abschlusses (daraus folgt die Fassung, § 49k Abs 4 MRG) und die Klauseln mit ihren Zahlen
+(Monate, Cent, Kostenposten). Sie leitet daraus die Eingaben der Prüfungen 2 und 9 ab, fügt zwei eigene
+Prüfungen hinzu (die Mindestdauer der Befristung nach der Fassung des Abschlusses und die verbotene
+Ablöse nach § 27 Abs 1 MRG, `MRG.Abloese`) und gibt eine Liste von **Befunden** aus: je Befund der Mangel,
+die Klausel, die Norm (mit RIS-Dokumentnummer), die OGH-Rechtssätze, die Rechtsfolge und die gesetzliche
+Frist (mit dem Ende der Frist als Datum). Das Ergebnis ist als Text lesbar (`bericht`).
+
+## Dokument (erfundenes Formular)
+
+Eine Hausverwaltung GmbH (Unternehmerin) vermietet am 1. März 2026 einer Verbraucherin eine Wohnung im
+Gründerzeithaus in Wien (Baubewilligung 1890, Top 12, 60 m², Kategorie A, Vollanwendungsbereich). Das
+Formular hat fünfzehn Klauseln (`formularText`); vierzehn Befunde ergeben sich aus zwölf der fünfzehn
+Klauseln (`beispiel_maengel`): ein zu hoher Zins, eine Befristung von nur 48 Monaten mit 24 Monaten
+Kündigungsverzicht der Mieterin, eine Kündigung der Vermieterin ohne Grund, eine unverzinste Kaution, eine
+einseitige Wertsicherung, eine Reparaturrücklage unter den Betriebskosten, Therme, Ausmalen,
+Vertragserrichtung, Zinsminderungsverzicht, eine Ablöse von 4500 Euro für Möbel mit 1800 Euro Zeitwert und
+eine unklare Formblattklausel (Wertung des Prüfers). Daneben steht ein **Mustervertrag** (`musterVertrag`)
+ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Rechtslage).
+
+## Was die Prüfung zeigt
+
+* **Die Zuordnung ist total:** Jeder Mangel hat eine Norm mit gültiger Dokumentnummer, die Befunde sind genau
+  die Mängel (`norm_total`, `befunde_mangel`, `Mangel.alle_vollstaendig`).
+* **Abwärtsverträglichkeit:** Alles, was Prüfung 2 und Prüfung 9 für die abgeleitete Eingabe finden, findet
+  auch diese Prüfung (`abwaerts_p2`, `abwaerts_p2_zu_kurz`, `abwaerts_p9`); ihre Beispiele (Muster, vier
+  Jahre beim Unternehmer und beim privaten Vermieter, Therme, Ausmalen, Vertragserrichtung, einseitige
+  Wertsicherung, zu hoher Zins, vergessener Abschlag) kommen hier mit denselben Mängeln heraus
+  (`beispiele_pruefung2`, `beispiele_pruefung9`).
+* **Monotonie:** Wer eine Klausel durch die zulässige Ersatzklausel ersetzt, bekommt nie einen Mangel
+  dazu (`ersetze_monoton`, bewiesen strukturell für jede Klauselart, nicht durch Durchrechnen).
+* **Stichtag:** Eine Befristung von 36 bis 59 Monaten beim Unternehmer ist genau dann zu kurz, wenn der
+  Vertrag am oder nach dem 1. Jänner 2026 geschlossen wurde (`stichtag_befristung`); die Fassung des § 29
+  MRG (und damit die Dokumentnummer im Befund) folgt demselben Stichtag (`nor29`).
+* **Der Befristungsabschlag hängt an der wirksamen Befristung:** Ist die Befristung zu kurz, gilt der
+  Vertrag als unbefristet (§ 29 Abs 3 lit a MRG), und der Höchstzins ist der ohne Abschlag
+  (`beispiel_zins`, `beispiel_alte_rechtslage`).
+
+## Verwendete Normen (RIS, selbst gelesen, geltende Fassung am 6. Dezember 2026, CC BY 4.0)
+
+* **§ 49k Abs 4 MRG** (`NOR40273697`): „§ 29 in der Fassung des 5. Mietrechtlichen
+  Inflationslinderungsgesetzes, BGBl. I Nr. 114/2025, ist auf Mietverträge anzuwenden, die nach dem 31.
+  Dezember 2025 geschlossen oder vertraglich oder gesetzlich erneuert werden; für vor dem 1. Jänner 2026
+  vereinbarte Befristungen bleibt die bisherige Rechtslage weiter anwendbar.“
+* **§ 29 MRG** in der Fassung ab 1. Jänner 2026 (`NOR40273695`), vorher `NOR40105102`; der Wortlaut von
+  Abs 1 Z 3, Abs 2 und Abs 3 lit a steht in `MRG.Mietvertrag`.
+* **§ 16 Abs 8 MRG** (`NOR40273694`): „Mietzinsvereinbarungen sind insoweit unwirksam, als der vereinbarte
+  Hauptmietzins den nach Abs. 1 bis 7 zulässigen Höchstbetrag überschreitet. Die Unwirksamkeit ist binnen
+  drei Jahren gerichtlich (bei der Gemeinde, § 39) geltend zu machen.“ Der Wortlaut des Abs 7 und der
+  Frist bei befristeten Verträgen steht in `MRG.Mietzins`.
+* **§ 27 Abs 3 MRG** (`NOR40021888`): „Was entgegen den Bestimmungen der §§ 15 bis 26 oder den
+  Bestimmungen des Abs. 1 geleistet wird, kann samt gesetzlichen Zinsen zurückgefordert werden. Auf diesen
+  Rückforderungsanspruch kann im voraus nicht rechtswirksam verzichtet werden.“ Frist: drei Jahre für §§ 15
+  bis 26, zehn Jahre für Abs 1 (Wortlaut in `MRG.Abloese`).
+* **§ 4 Abs 3 MieWeG** (`NOR40274269`): „Ist bei einem vor dem 1. Jänner 2026 geschlossenen
+  Wohnungsmietvertrag eine Wertsicherungsvereinbarung unwirksam, dann sind daraus resultierende
+  Rückforderungsansprüche auf Zahlungen beschränkt, die in den letzten fünf Jahren vor Vertragsbeendigung
+  geleistet wurden.“ Der Befund zur Wertsicherung trägt diese Beschränkung nur bei Abschluss vor 2026.
+* Weitere Normen (Wortlaut in den importierten Modulen): §§ 1, 3 Abs 2 Z 2a, 16b, 21, 30 Abs 3 MRG
+  (`NOR40105099`, `NOR40167127`, `NOR40118719`, `NOR40008322`, `NOR40026135`), § 1096 Abs 1 und § 879 Abs 3
+  ABGB (`NOR12018825`, `NOR12018602`), § 6 Abs 1 Z 5 und Abs 3 KSchG (`NOR40274264`), § 1 Abs 4 MieWeG
+  (`NOR40274266`).
+
+## Rechtsprechung (OGH-Rechtssätze, im RIS gelesen)
+
+* **RS0069983** (5Ob72/87; RS vom 17. 4. 2007): „Die Überwälzung der zur Erhaltung des Mietgegenstandes
+  erforderlichen Kosten auf den Mieter fällt unter das Verbot des § 27 Abs 1 Z 1 MRG.“
+* **RS0134671** (5Ob51/23w, 11. 1. 2024): Die Erhaltungspflicht nach § 3 Abs 2 Z 2a MRG ist weit auszulegen
+  und erfasst alle der Wärme- und Warmwasserversorgung dienenden Einrichtungen (Therme).
+* **RS0126571** (2Ob73/10i): generelle Überwälzung von Erhaltungspflichten in Formblättern ohne Äquivalent
+  ist gröblich benachteiligend und nichtig.
+* **RS0069690** (5Ob1/84): „Die Aufzählung der Betriebskosten in § 21 Abs 1 MRG ist taxativ.“ **RS0117358**
+  (5Ob49/02w, 3. 12. 2002): Eine „Reparaturrücklage“ findet im Betriebskostenkatalog keine Deckung.
+* **RS0112440** (5Ob224/99y): Vertragserrichtungskosten, die der Vermieter auf den Mieter überwälzt, können
+  zurückgefordert werden.
+* **RS0020760** (1Ob152/70), **RS0127698** (2Ob215/10x, 27. 2. 2012): keine Pflicht zur Endrenovierung
+  unabhängig vom Zustand; das Ausmalen fällt in keinem Anwendungsbereich in die Erhaltungspflicht des
+  Vermieters.
+* **RS0115215** (4Ob28/01y): Eine Entgeltänderungsklausel ohne Verpflichtung zur Entgeltsenkung ist
+  unzulässig (§ 6 Abs 1 Z 5 KSchG); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
+  ist durch das Bedürfnis, das Entgelt an die Geldentwertung anzupassen, grundsätzlich gerechtfertigt.
+* **RS0083814** (5Ob149/95), **RS0112180** (5Ob172/99a, 18. 12. 2025): Die Frist des § 16 Abs 8 MRG
+  saniert teilnichtige Zinsvereinbarungen durch Fristablauf; auf sie kann nicht im voraus verzichtet werden.
+* **RS0133070** (6Ob234/19h, 23. 1. 2020): Anspruch auf Rechnungslegung über die fruchtbringende Anlage der
+  Kaution und die Zinsen; **RS0112243** (7Ob179/99w): Befristung nur bei Schriftform.
+* **RS0069778** (4Ob567/87 u. a.), **RS0067488** (6Ob502/85 u. a.): verboten ist die Ablöse ohne
+  gleichwertige Gegenleistung; der Anspruch nach § 27 Abs 3 MRG ist ein Kondiktionenanspruch.
+
+## Spannungen
+
+* **Befristungsabschlag bei unwirksamer Befristung:** § 16 Abs 7 MRG knüpft den Abschlag an den „befristeten
+  Hauptmietvertrags (§ 29 Abs. 1 Z 3)“. Die Prüfung liest das so, dass nur eine wirksame (schriftliche und
+  lange genug nach der Fassung des Abschlusses) Befristung den Abschlag und die zehnjährige Frist des § 16
+  Abs 8 auslöst; sonst gilt der Vertrag als unbefristet (§ 29 Abs 3 lit a). Eine Entscheidung dazu habe ich
+  nicht gelesen. Eine Wertung des Prüfers: Läse man den Abschlag schon bei der bloßen Vereinbarung einer
+  Befristung, wäre der Höchstzins im Beispiel 475,65 statt 634,20 Euro (`beispiel_alte_rechtslage` zeigt
+  diesen Wert für den Vertrag von 2025, für den die Befristung wirksam ist).
+* **Therme:** Der Wortlaut von § 3 Abs 2 Z 2a MRG nennt die Therme als Erhaltungspflicht des Vermieters;
+  RS0134671 legt weit aus, ein Rechtssatz des Landesgerichts Eisenstadt (13R205/06d, 2006) hielt die
+  Überwälzung der Instandhaltung einer Heiztherme dagegen für möglich. Die Prüfung folgt dem OGH.
+* **Wertsicherung:** RS0132652 rechtfertigt Wertsicherungsklauseln, RS0115215 verlangt die Senkungsklausel;
+  der Prüfer meldet die einseitige Klausel (kein Widerspruch, aber zwei Maßstäbe).
+
+## Nicht modelliert
+
+* Erneuerung und Verlängerung der Befristung (§ 49k Abs 4 MRG erfasst sie), nur der Abschlusstag zählt.
+* Verträge des Teilanwendungsbereichs und der Vollausnahme außerhalb der Mängel der Prüfungen 2 und 9;
+  Betriebskostenabrechnung, Umsatzsteuer, Heizkosten, Untermiete.
+* Die Wertungen (Transparenz nach § 6 Abs 3 KSchG, Gröblichkeit nach § 879 Abs 3 ABGB) sind Parameter des
+  Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Die Rechtssätze sind eine Auswahl, keine
+  vollständige Rechtsprechungsübersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
+* Die Zahl der Monatsmieten der Kaution wird aus Betrag und Zins gerundet (ganzzahlig).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Pruefungen.Mietvertragscheck
+
+open Grundlagen
+
+/-! ## Eingabe -/
+
+/-- Eine Kostenart, die der Vertrag auf die Mieterin überwälzt. Die Ziffern sind die des
+    Betriebskostenkatalogs in § 21 Abs 1 MRG; `reparaturruecklage`, `instandhaltungHaus` und `sonstige`
+    stehen nicht im Katalog (OGH RS0069690: taxativ). -/
+inductive Kostenposten
+  | wasser
+  | messgeraete
+  | rauchfangKanalUnrat
+  | beleuchtung
+  | feuerversicherung
+  | haftpflichtLeitungswasser
+  | andereVersicherung
+  | verwaltung
+  | hausbetreuung
+  | oeffentlicheAbgaben
+  | reparaturruecklage
+  | instandhaltungHaus
+  | sonstige (bezeichnung : String)
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 und 2 MRG: die Stelle des Katalogs, an der die Kostenart steht (`none`: nicht im Katalog). -/
+def Kostenposten.katalogstelle : Kostenposten → Option String
+  | .wasser => some "§ 21 Abs 1 Z 1 MRG"
+  | .messgeraete => some "§ 21 Abs 1 Z 1a MRG"
+  | .rauchfangKanalUnrat => some "§ 21 Abs 1 Z 2 MRG"
+  | .beleuchtung => some "§ 21 Abs 1 Z 3 MRG"
+  | .feuerversicherung => some "§ 21 Abs 1 Z 4 MRG"
+  | .haftpflichtLeitungswasser => some "§ 21 Abs 1 Z 5 MRG"
+  | .andereVersicherung => some "§ 21 Abs 1 Z 6 MRG"
+  | .verwaltung => some "§ 21 Abs 1 Z 7 MRG"
+  | .hausbetreuung => some "§ 21 Abs 1 Z 8 MRG"
+  | .oeffentlicheAbgaben => some "§ 21 Abs 2 MRG"
+  | .reparaturruecklage => none
+  | .instandhaltungHaus => none
+  | .sonstige _ => none
+
+/-- Steht die Kostenart im Betriebskostenkatalog des § 21 MRG? -/
+def Kostenposten.imKatalog (p : Kostenposten) : Bool := p.katalogstelle.isSome
+
+/-- Wie die Kaution angelegt wird (§ 16b Abs 1 und 2 MRG). -/
+inductive Veranlagung
+  /-- Sparbuch, fruchtbringend; Rückstellung samt Zinsen. -/
+  | fruchtbringendMitZinsen
+  /-- Nicht fruchtbringend (etwa unverzinst auf dem Girokonto) oder ohne Zinsrückstellung. -/
+  | unverzinst
+  deriving DecidableEq, Repr
+
+/-- Die Kautionsklausel mit Betrag in Cent. -/
+structure Kaution where
+  betragCent : Nat
+  veranlagung : Veranlagung
+  deriving DecidableEq, Repr
+
+/-- Ausmal- oder Endrenovierungspflicht der Mieterin mit ihrem Umfang. -/
+inductive Ausmalpflicht
+  /-- Keine Klausel. -/
+  | keine
+  /-- Nur für übermäßige Abnutzung und Missbrauch (OGH RS0020760), im Rahmen der gesetzlichen Haftung. -/
+  | uebermaessigeAbnutzung
+  /-- Ausmalen oder Endrenovierung bei Rückgabe, unabhängig vom Zustand. -/
+  | pauschalBeiRueckgabe
+  /-- Starre Ausmalintervalle während des Mietverhältnisses (Monate). -/
+  | regelmaessigWaehrendMiete (intervallMonate : Nat)
+  deriving DecidableEq, Repr
+
+/-- Eine starre Pflicht (unabhängig vom Zustand der Wände)? -/
+def Ausmalpflicht.starr : Ausmalpflicht → Bool
+  | .pauschalBeiRueckgabe => true
+  | .regelmaessigWaehrendMiete _ => true
+  | _ => false
+
+/-- **Wertungen des Prüfers.** Hier endet das, was das Gesetz in Zahlen und Tatsachen sagt: Ob eine Klausel
+    unklar ist oder eine Ausmalpflicht gröblich benachteiligt, entscheidet am Ende das Gericht. Die
+    Vorgaben sind deshalb ausdrücklich Parameter. -/
+structure Wertungen where
+  /-- § 6 Abs 3 KSchG: Eine Formblattklausel ist unklar oder unverständlich (Wertung). -/
+  intransparent : Bool := false
+  /-- § 879 Abs 3 ABGB: Eine starre Ausmalpflicht benachteiligt gröblich (Wertung; Vorgabe: ja). -/
+  ausmalenGroeblich : Bool := true
+  deriving DecidableEq, Repr
+
+/-- Die Klauselarten des Formulars (für Zuordnung und Bericht). -/
+inductive Klauselart
+  | mietobjekt | mietzins | dauer | kuendigung | kaution | erhaltung | betriebskosten
+  | abloese | vertragserrichtung | zinsminderung | ausmalen | wertsicherung | transparenz
+  deriving DecidableEq, Repr
+
+/-- Die Angaben zur Mietzinshöhe (siehe `Pruefungen.Mietzins.Klausel`): Ausstattung, Zu- und Abschläge,
+    Richtwert und vereinbarter Zins. -/
+structure Zinsangaben where
+  ausstattung : MRG.Mietzins.Ausstattung := { nutzflaecheM2 := 60 }
+  abs1 : MRG.Mietzins.Abs1Lage := {}
+  richtwertCent : Option Nat := none
+  zuschlaege : MRG.Mietzins.Zuschlaege := {}
+  katD : MRG.Mietzins.KategorieD := {}
+  mietzinsCent : Option Nat := none
+  unbefristeterZinsAusgewiesenCent : Option Nat := none
+
+/-- Ein Wohnungsmietvertrag in strukturierter Form: Tatsachen zum Objekt (daraus folgt der
+    Anwendungsbereich), der Tag des Abschlusses (daraus folgt die Fassung) und die Klauseln mit Zahlen. -/
+structure Vertrag where
+  /-- Tag des Vertragsabschlusses (§ 49k Abs 4 MRG, § 4 Abs 1 MieWeG). -/
+  abschluss : Datum
+  /-- Tatsachen zum Mietgegenstand (§ 1 MRG). -/
+  objekt : MRG.Anwendungsbereich.Objekt := {}
+  vermieterUnternehmer : Bool
+  mieterVerbraucher : Bool
+  /-- Vertragsformblatt oder AGB (§ 879 Abs 3 ABGB, § 6 Abs 3 KSchG). -/
+  formblatt : Bool := true
+  mietobjekt : Option String := none
+  zins : Zinsangaben := {}
+  dauer : Option MRG.Mietvertrag.Vertragsdauer := none
+  /-- Der Vermieter darf ohne wichtigen Grund kündigen (§ 30 Abs 3 MRG). -/
+  vermieterKuendigtOhneGrund : Bool := false
+  kaution : Option Kaution := none
+  wertsicherung : Pruefungen.Mietzins.Wertsicherungsklausel := .keine
+  betriebskosten : List Kostenposten := []
+  /-- Erhaltung einer mitvermieteten Therme oder eines Boilers liegt bei der Mieterin (§ 3 Abs 2 Z 2a). -/
+  thermeAufMieter : Bool := false
+  ausmalen : Ausmalpflicht := .keine
+  /-- Vertragserrichtungskosten, die der Vertrag der Mieterin auferlegt (Cent). -/
+  vertragserrichtungCent : Nat := 0
+  verzichtZinsminderung : Bool := false
+  /-- Leistungen der Mieterin an Vormieter, Vermieter oder Dritte (§ 27 Abs 1 MRG). -/
+  abloesen : List MRG.Abloese.Vereinbarung := []
+  wertungen : Wertungen := {}
+  /-- Klauselnummern des Formulars, nur für den Bericht. -/
+  nummern : List (Klauselart × Nat) := []
+
+/-! ## Fassung und Anwendungsbereich aus den Tatsachen -/
+
+/-- Der 1. Jänner 2026: § 49k Abs 4 MRG (neue Fassung des § 29), § 4 Abs 1 MieWeG. -/
+def stichtag2026 : Datum := ⟨2026, 1, 1⟩
+
+/-- Wurde der Vertrag am oder nach dem 1. Jänner 2026 geschlossen? -/
+def ab2026 (d : Datum) : Bool := Datum.le stichtag2026 d
+
+/-- § 29 Abs 1 Z 3 lit b MRG: Mindestdauer einer Wohnungsbefristung in Monaten nach der Fassung, die für den
+    Abschluss gilt: ab 1. 1. 2026 fünf Jahre (Unternehmer) oder drei Jahre (sonst), davor immer drei Jahre
+    (§ 49k Abs 4 MRG). -/
+def mindestMonate (abschluss : Datum) (unternehmer : Bool) : Nat :=
+  if ab2026 abschluss then MRG.Mietvertrag.mindestbefristungMonate unternehmer else 36
+
+/-- § 1 MRG: der Anwendungsbereich aus den Tatsachen. -/
+def bereich (v : Vertrag) : MRG.Anwendungsbereich.Bereich := MRG.Anwendungsbereich.bereich v.objekt
+
+/-- Gelten §§ 29 bis 36 MRG für den Vertrag? -/
+def mrgSchutz (v : Vertrag) : Bool :=
+  MRG.Anwendungsbereich.gilt (bereich v) .befristungKuendigung29bis36 == some true
+
+/-- Ist die vereinbarte Befristung wirksam (schriftlich und lang genug nach der Fassung des Abschlusses)?
+    Nur dann gilt der Abschlag nach § 16 Abs 7 MRG („befristeten Hauptmietvertrags (§ 29 Abs. 1 Z 3)“); sonst
+    gilt der Vertrag als unbefristet (§ 29 Abs 3 lit a MRG). -/
+def befristungWirksam (v : Vertrag) : Bool :=
+  match v.dauer with
+  | some (.befristet monate schriftlich _ _) =>
+      schriftlich && decide (mindestMonate v.abschluss v.vermieterUnternehmer ≤ monate)
+  | _ => false
+
+/-! ## Die Übersetzung in die Eingaben der Prüfungen 2 und 9 -/
+
+/-- Die Kaution als Eingabe der Prüfung 2: Monatsmieten aus dem Betrag (mindestens eine, wenn der Betrag
+    positiv ist). -/
+def Vertrag.kautionP2 (v : Vertrag) : Option MRG.Mietvertrag.Kautionsregelung :=
+  v.kaution.map fun k =>
+    { monatsmieten :=
+        if k.betragCent = 0 then 0 else max 1 (k.betragCent / (v.zins.mietzinsCent.getD 1))
+      fruchtbringendMitZinsen := decide (k.veranlagung = .fruchtbringendMitZinsen) }
+
+/-- Die Wertsicherung als Eingabe der Prüfung 2 (zweiseitig, wenn eine Senkung vorgesehen ist). -/
+def Vertrag.wertsicherungP2 (v : Vertrag) : MRG.Mietvertrag.Wertsicherung :=
+  match v.wertsicherung with
+  | .keine => .keine
+  | .nurNachOben => .nurNachOben
+  | .gesetzlichesModell => .zweiseitig
+  | .vertraglichAbweichend => .zweiseitig
+
+/-- Der Wohnungsmietvertrag der Prüfung 2, abgeleitet aus den strukturierten Klauseln, für den
+    Anwendungsbereich `b` (Zuordnung des § 1 MRG in die Einteilung der Prüfung 2). -/
+def p2Von (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich) : MRG.Mietvertrag.Wohnungsmietvertrag :=
+  { bereich := b
+    vermieterUnternehmer := v.vermieterUnternehmer
+    mieterVerbraucher := v.mieterVerbraucher
+    formblatt := v.formblatt
+    mietobjekt := v.mietobjekt
+    mietzinsCent := v.zins.mietzinsCent
+    dauer := v.dauer
+    kaution := v.kautionP2
+    wertsicherung := v.wertsicherungP2
+    vermieterKuendigungUnbeschraenkt := v.vermieterKuendigtOhneGrund
+    thermeErhaltungAufMieter := v.thermeAufMieter
+    fremdeBetriebskostenUeberwaelzt := v.betriebskosten.any fun p => !p.imKatalog
+    vertragserrichtungskostenAufMieter := decide (0 < v.vertragserrichtungCent)
+    verzichtAufZinsminderung := v.verzichtZinsminderung
+    pauschaleAusmalpflicht := v.ausmalen.starr && v.wertungen.ausmalenGroeblich
+    intransparenteKlausel := v.wertungen.intransparent }
+
+/-- Der Wohnungsmietvertrag der Prüfung 2 für den Vertrag. `none`, wenn der Mietgegenstand keine Wohnung
+    ist oder das Modell den Anwendungsbereich nicht kennt (§ 1 Abs 3 und 5 MRG). -/
+def zuP2 (v : Vertrag) : Option MRG.Mietvertrag.Wohnungsmietvertrag :=
+  if v.objekt.wohnung then (MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v)).map (p2Von v)
+  else none
+
+/-- Die Mietzinsklausel der Prüfung 9, abgeleitet aus Objekt, Dauer und Zinsangaben. -/
+def zuP9 (v : Vertrag) : Pruefungen.Mietzins.Klausel :=
+  { bereich := bereich v
+    ausstattung := v.zins.ausstattung
+    abs1 := v.zins.abs1
+    richtwertCent := v.zins.richtwertCent
+    zuschlaege := v.zins.zuschlaege
+    katD := v.zins.katD
+    befristet := befristungWirksam v
+    mietzinsCent := v.zins.mietzinsCent
+    unbefristeterZinsAusgewiesenCent := v.zins.unbefristeterZinsAusgewiesenCent
+    wertsicherung := v.wertsicherung
+    verbrauchergeschaeft := v.vermieterUnternehmer && v.mieterVerbraucher }
+
+/-! ## Ausgabe: Mängel, Normen, Rechtssätze, Rechtsfolgen, Fristen -/
+
+/-- Ein Mangel des Mietvertrags. Er vereinigt die Mängel der Prüfungen 2 und 9 (ohne Doppelungen) und fügt
+    die verbotene Leistung nach § 27 Abs 1 MRG hinzu. -/
+inductive Mangel
+  | fehltMietobjekt
+  | fehltMietzins
+  | fehltDauer
+  | befristungNichtSchriftlich
+  | befristungZuKurz
+  | mieterKuendigungsrechtEingeschraenkt
+  | vermieterKuendigungUnzulaessig
+  | kautionNichtFruchtbringend
+  | thermeUeberwaelzung
+  | betriebskostenAusserhalbKatalog
+  | vertragserrichtungskosten
+  | zinsminderungsverzicht
+  | ausmalpflichtNichtig
+  | einseitigeWertsicherung
+  | klauselIntransparent
+  | fehltRichtwert
+  | pruefungNichtMoeglich
+  | lagezuschlagUnzulaessig
+  | lagezuschlagUeberGrenze
+  | hauptmietzinsUeberHoechstzins
+  | befristungsabschlagNichtBeachtet
+  | wertsicherungWeichtAb
+  | abloeseVerboten
+  deriving DecidableEq, Repr
+
+/-- Alle Mängel (für die Totalität der Zuordnung). -/
+def Mangel.alle : List Mangel :=
+  [.fehltMietobjekt, .fehltMietzins, .fehltDauer, .befristungNichtSchriftlich, .befristungZuKurz,
+   .mieterKuendigungsrechtEingeschraenkt, .vermieterKuendigungUnzulaessig, .kautionNichtFruchtbringend,
+   .thermeUeberwaelzung, .betriebskostenAusserhalbKatalog, .vertragserrichtungskosten,
+   .zinsminderungsverzicht, .ausmalpflichtNichtig, .einseitigeWertsicherung, .klauselIntransparent,
+   .fehltRichtwert, .pruefungNichtMoeglich, .lagezuschlagUnzulaessig, .lagezuschlagUeberGrenze,
+   .hauptmietzinsUeberHoechstzins, .befristungsabschlagNichtBeachtet, .wertsicherungWeichtAb,
+   .abloeseVerboten]
+
+theorem Mangel.alle_vollstaendig (m : Mangel) : m ∈ Mangel.alle := by
+  cases m <;> simp [Mangel.alle]
+
+/-- Abbildung der Mängel der Prüfung 2. -/
+def ausP2 : MRG.Mietvertrag.Mangel → Mangel
+  | .fehltMietobjekt => .fehltMietobjekt
+  | .fehltMietzins => .fehltMietzins
+  | .fehltDauer => .fehltDauer
+  | .befristungNichtSchriftlich => .befristungNichtSchriftlich
+  | .befristungZuKurz => .befristungZuKurz
+  | .mieterKuendigungsrechtEingeschraenkt => .mieterKuendigungsrechtEingeschraenkt
+  | .vermieterKuendigungUnzulaessig => .vermieterKuendigungUnzulaessig
+  | .kautionNichtFruchtbringend => .kautionNichtFruchtbringend
+  | .thermeUeberwaelzungUnzulaessig => .thermeUeberwaelzung
+  | .betriebskostenAusserhalbKatalog => .betriebskostenAusserhalbKatalog
+  | .vertragserrichtungskostenUnzulaessig => .vertragserrichtungskosten
+  | .zinsminderungsverzichtUnwirksam => .zinsminderungsverzicht
+  | .pauschaleAusmalpflichtNichtig => .ausmalpflichtNichtig
+  | .einseitigeWertsicherungUnwirksam => .einseitigeWertsicherung
+  | .klauselIntransparent => .klauselIntransparent
+
+/-- Abbildung der Mängel der Prüfung 9. -/
+def ausP9 : Pruefungen.Mietzins.Mangel → Mangel
+  | .fehltMietzins => .fehltMietzins
+  | .fehltRichtwert => .fehltRichtwert
+  | .pruefungNichtMoeglich => .pruefungNichtMoeglich
+  | .lagezuschlagUnzulaessig => .lagezuschlagUnzulaessig
+  | .lagezuschlagUeberGrenze => .lagezuschlagUeberGrenze
+  | .hauptmietzinsUeberHoechstzins => .hauptmietzinsUeberHoechstzins
+  | .befristungsabschlagNichtBeachtet => .befristungsabschlagNichtBeachtet
+  | .einseitigeWertsicherungUnwirksam => .einseitigeWertsicherung
+  | .wertsicherungWeichtAb => .wertsicherungWeichtAb
+
+theorem ausP2_injektiv (a b : MRG.Mietvertrag.Mangel) (h : ausP2 a = ausP2 b) : a = b := by
+  cases a <;> cases b <;> simp_all [ausP2]
+
+theorem ausP9_injektiv (a b : Pruefungen.Mietzins.Mangel) (h : ausP9 a = ausP9 b) : a = b := by
+  cases a <;> cases b <;> simp_all [ausP9]
+
+/-- Die Mängel der Prüfung 2 für den abgeleiteten Vertrag. Die Mindestdauer der Befristung bestimmt dieses
+    Modul selbst, denn sie hängt vom Tag des Abschlusses ab (`mindestMonate`). -/
+def maengelP2 (v : Vertrag) : List Mangel :=
+  match zuP2 v with
+  | some w => ((MRG.Mietvertrag.pruefe w).filter fun m => m ≠ .befristungZuKurz).map ausP2
+  | none => []
+
+/-- Die Mängel der Prüfung 9 für den abgeleiteten Vertrag (nur Wohnungen). -/
+def maengelP9 (v : Vertrag) : List Mangel :=
+  if v.objekt.wohnung then (Pruefungen.Mietzins.pruefe (zuP9 v)).map ausP9 else []
+
+/-- § 29 Abs 1 Z 3 lit b MRG in der Fassung des Abschlusses: die Befristung ist zu kurz. -/
+def befristungZuKurzMangel (v : Vertrag) : List Mangel :=
+  match v.dauer with
+  | some (.befristet monate _ _ _) =>
+      if mrgSchutz v && v.objekt.wohnung &&
+          decide (monate < mindestMonate v.abschluss v.vermieterUnternehmer)
+      then [.befristungZuKurz] else []
+  | _ => []
+
+/-- § 27 Abs 1 MRG: Gibt es eine verbotene Leistung, und gilt § 27 für den Vertrag? -/
+def abloeseMangel (v : Vertrag) : List Mangel :=
+  if v.objekt.wohnung && MRG.Anwendungsbereich.gilt (bereich v) .verboteneAbloese27 == some true &&
+      v.abloesen.any MRG.Abloese.verboten
+  then [.abloeseVerboten] else []
+
+/-- Die Mängel, die nur dieses Modul feststellt. -/
+def eigeneMaengel (v : Vertrag) : List Mangel := befristungZuKurzMangel v ++ abloeseMangel v
+
+/-- Ohne Doppelungen (die letzte Fundstelle bleibt). -/
+def dedup : List Mangel → List Mangel
+  | [] => []
+  | m :: l => if m ∈ l then dedup l else m :: dedup l
+
+theorem mem_dedup (m : Mangel) (l : List Mangel) : m ∈ dedup l ↔ m ∈ l := by
+  induction l with
+  | nil => simp [dedup]
+  | cons a l ih =>
+    unfold dedup
+    split
+    · rename_i h
+      constructor
+      · intro hm; exact List.mem_cons_of_mem _ (ih.mp hm)
+      · intro hm
+        rcases List.mem_cons.mp hm with rfl | hm
+        · exact ih.mpr h
+        · exact ih.mpr hm
+    · simp [ih]
+
+/-- **Die Gesamtprüfung:** alle Mängel des Vertrags. -/
+def maengel (v : Vertrag) : List Mangel := dedup (maengelP2 v ++ maengelP9 v ++ eigeneMaengel v)
+
+theorem mem_maengel (v : Vertrag) (m : Mangel) :
+    m ∈ maengel v ↔ m ∈ maengelP2 v ∨ m ∈ maengelP9 v ∨ m ∈ eigeneMaengel v := by
+  simp [maengel, mem_dedup]
+
+/-- Ein Vertrag ist zulässig, wenn die Gesamtprüfung keinen Mangel findet. -/
+def zulaessig (v : Vertrag) : Bool := (maengel v).isEmpty
+
+/-! ## Befunde: Norm, Rechtssatz, Rechtsfolge, Frist -/
+
+/-- Eine Norm mit der Dokumentnummer des RIS (`NOR` und die Ziffern in `nor`). -/
+structure Norm where
+  kurz : String
+  nor : Nat
+  deriving DecidableEq, Repr
+
+/-- Die Dokumentnummer als Text. -/
+def Norm.dokumentnummer (n : Norm) : String := s!"NOR{n.nor}"
+
+/-- Ein OGH-Rechtssatz: die Nummer (`RS` und die Ziffern) und die erste Geschäftszahl. -/
+structure Rechtssatz where
+  nr : Nat
+  geschaeftszahl : String
+  deriving DecidableEq, Repr
+
+/-- Wie die Rechtsfolge des Mangels lautet. -/
+inductive Rechtsfolge
+  /-- § 29 Abs 3 lit a MRG: Der Vertrag gilt als auf unbestimmte Zeit abgeschlossen. -/
+  | giltAlsUnbefristet
+  /-- Die Klausel ist unwirksam oder nichtig, der Vertrag bleibt. -/
+  | klauselUnwirksam
+  /-- § 16 Abs 8 MRG: Die Vereinbarung ist nur insoweit unwirksam, als sie den Höchstbetrag übersteigt. -/
+  | teilunwirksamUeberschuss
+  /-- § 27 Abs 3 MRG: Das Geleistete ist samt gesetzlichen Zinsen rückforderbar. -/
+  | rueckforderbar
+  /-- § 1 Abs 4 MieWeG: Die Klausel wird auf das gesetzliche Modell begrenzt. -/
+  | aufGesetzlichesModellBegrenzt
+  /-- § 16b Abs 1 und 2 MRG: Fruchtbringende Veranlagung und Rückstellung samt Zinsen sind geschuldet. -/
+  | veranlagungGeschuldet
+  /-- Eine Angabe fehlt; die Prüfung ist unvollständig oder nicht möglich. -/
+  | angabeFehlt
+  deriving DecidableEq, Repr
+
+/-- Was die Rechtsfolge bedeutet, in einem Satz. -/
+def Rechtsfolge.text : Rechtsfolge → String
+  | .giltAlsUnbefristet => "Die Befristung wirkt nicht; der Vertrag gilt als auf unbestimmte Zeit abgeschlossen."
+  | .klauselUnwirksam => "Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt."
+  | .teilunwirksamUeberschuss => "Die Zinsvereinbarung ist nur insoweit unwirksam, als sie den zulässigen Höchstbetrag übersteigt."
+  | .rueckforderbar => "Das Geleistete ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden."
+  | .aufGesetzlichesModellBegrenzt => "Die Erhöhung wird auf das Modell des Mieten-Wertsicherungsgesetzes begrenzt."
+  | .veranlagungGeschuldet => "Die Kaution ist fruchtbringend zu veranlagen und samt Zinsen zurückzustellen."
+  | .angabeFehlt => "Der Vertrag oder die Eingabe ist unvollständig; die Prüfung ist insoweit nicht möglich."
+
+/-- § 29 MRG: die Dokumentnummer der Fassung, die für den Abschluss gilt (neu seit 1. 1. 2026, davor
+    `NOR40105102`). -/
+def nor29 (abschluss : Datum) : Nat := if ab2026 abschluss then 40273695 else 40105102
+
+/-- Die Hauptnorm des Mangels. Die Zuordnung ist total: jeder Mangel hat genau eine. -/
+def norm (abschluss : Datum) : Mangel → Norm
+  | .fehltMietobjekt => ⟨"§ 1090 ABGB", 12018819⟩
+  | .fehltMietzins => ⟨"§ 1090 ABGB", 12018819⟩
+  | .fehltDauer => ⟨"§ 1090 ABGB", 12018819⟩
+  | .befristungNichtSchriftlich => ⟨"§ 29 Abs 1 Z 3 lit a MRG", nor29 abschluss⟩
+  | .befristungZuKurz => ⟨"§ 29 Abs 1 Z 3 lit b MRG", nor29 abschluss⟩
+  | .mieterKuendigungsrechtEingeschraenkt => ⟨"§ 29 Abs 2 MRG", nor29 abschluss⟩
+  | .vermieterKuendigungUnzulaessig => ⟨"§ 30 Abs 3 MRG", 40026135⟩
+  | .kautionNichtFruchtbringend => ⟨"§ 16b Abs 1 und 2 MRG", 40118719⟩
+  | .thermeUeberwaelzung => ⟨"§ 3 Abs 2 Z 2a MRG", 40167127⟩
+  | .betriebskostenAusserhalbKatalog => ⟨"§ 21 Abs 1 MRG", 40008322⟩
+  | .vertragserrichtungskosten => ⟨"§ 27 Abs 1 Z 1 MRG", 40021888⟩
+  | .zinsminderungsverzicht => ⟨"§ 1096 Abs 1 Satz 3 ABGB", 12018825⟩
+  | .ausmalpflichtNichtig => ⟨"§ 879 Abs 3 ABGB", 12018602⟩
+  | .einseitigeWertsicherung => ⟨"§ 6 Abs 1 Z 5 KSchG", 40274264⟩
+  | .klauselIntransparent => ⟨"§ 6 Abs 3 KSchG", 40274264⟩
+  | .fehltRichtwert => ⟨"§ 16 Abs 2 MRG", 40273694⟩
+  | .pruefungNichtMoeglich => ⟨"§ 15a Abs 1 MRG", 40268862⟩
+  | .lagezuschlagUnzulaessig => ⟨"§ 16 Abs 4 MRG", 40273694⟩
+  | .lagezuschlagUeberGrenze => ⟨"§ 16 Abs 3 MRG", 40273694⟩
+  | .hauptmietzinsUeberHoechstzins => ⟨"§ 16 Abs 2, 5 und 8 MRG", 40273694⟩
+  | .befristungsabschlagNichtBeachtet => ⟨"§ 16 Abs 7 MRG", 40273694⟩
+  | .wertsicherungWeichtAb => ⟨"§ 1 Abs 4 MieWeG", 40274266⟩
+  | .abloeseVerboten => ⟨"§ 27 Abs 1 MRG", 40021888⟩
+
+/-- Die Norm, die die Rechtsfolge anordnet, wo sie eine andere ist als die Hauptnorm. -/
+def rechtsfolgeNorm (abschluss : Datum) : Mangel → Option Norm
+  | .befristungNichtSchriftlich => some ⟨"§ 29 Abs 3 lit a MRG", nor29 abschluss⟩
+  | .befristungZuKurz => some ⟨"§ 29 Abs 3 lit a MRG", nor29 abschluss⟩
+  | .lagezuschlagUnzulaessig => some ⟨"§ 16 Abs 8 MRG", 40273694⟩
+  | .lagezuschlagUeberGrenze => some ⟨"§ 16 Abs 8 MRG", 40273694⟩
+  | .hauptmietzinsUeberHoechstzins => some ⟨"§ 16 Abs 8 MRG", 40273694⟩
+  | .befristungsabschlagNichtBeachtet => some ⟨"§ 16 Abs 8 MRG", 40273694⟩
+  | .thermeUeberwaelzung => some ⟨"§ 27 Abs 1 Z 1 und Abs 3 MRG", 40021888⟩
+  | .betriebskostenAusserhalbKatalog => some ⟨"§ 27 Abs 3 MRG", 40021888⟩
+  | .vertragserrichtungskosten => some ⟨"§ 27 Abs 3 MRG", 40021888⟩
+  | .abloeseVerboten => some ⟨"§ 27 Abs 3 MRG", 40021888⟩
+  | .einseitigeWertsicherung =>
+      if ab2026 abschluss then none else some ⟨"§ 4 Abs 3 MieWeG", 40274269⟩
+  | .wertsicherungWeichtAb =>
+      if ab2026 abschluss then none else some ⟨"§ 4 Abs 3 MieWeG", 40274269⟩
+  | _ => none
+
+/-- Die OGH-Rechtssätze zum Mangel (gelesen im RIS, siehe Dateikopf). Wo es keinen gibt, steht die Liste
+    leer; das heißt nicht, dass es keine Rechtsprechung gibt, nur dass keiner gelesen wurde. -/
+def rechtssaetze : Mangel → List Rechtssatz
+  | .befristungNichtSchriftlich => [⟨112243, "7Ob179/99w"⟩]
+  | .kautionNichtFruchtbringend => [⟨133070, "6Ob234/19h"⟩]
+  | .thermeUeberwaelzung => [⟨69983, "5Ob72/87"⟩, ⟨134671, "5Ob51/23w"⟩, ⟨126571, "2Ob73/10i"⟩]
+  | .betriebskostenAusserhalbKatalog => [⟨69690, "5Ob1/84"⟩, ⟨117358, "5Ob49/02w"⟩]
+  | .vertragserrichtungskosten => [⟨112440, "5Ob224/99y"⟩]
+  | .ausmalpflichtNichtig => [⟨20760, "1Ob152/70"⟩, ⟨127698, "2Ob215/10x"⟩]
+  | .einseitigeWertsicherung => [⟨115215, "4Ob28/01y"⟩, ⟨132652, "6Ob226/18f"⟩]
+  | .lagezuschlagUnzulaessig => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .lagezuschlagUeberGrenze => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .hauptmietzinsUeberHoechstzins => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .befristungsabschlagNichtBeachtet => [⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
+  | .abloeseVerboten => [⟨69778, "4Ob567/87"⟩, ⟨67488, "6Ob502/85"⟩]
+  | _ => []
+
+/-- Die Rechtsfolge des Mangels. -/
+def rechtsfolge : Mangel → Rechtsfolge
+  | .fehltMietobjekt => .angabeFehlt
+  | .fehltMietzins => .angabeFehlt
+  | .fehltDauer => .angabeFehlt
+  | .befristungNichtSchriftlich => .giltAlsUnbefristet
+  | .befristungZuKurz => .giltAlsUnbefristet
+  | .mieterKuendigungsrechtEingeschraenkt => .klauselUnwirksam
+  | .vermieterKuendigungUnzulaessig => .klauselUnwirksam
+  | .kautionNichtFruchtbringend => .veranlagungGeschuldet
+  | .thermeUeberwaelzung => .rueckforderbar
+  | .betriebskostenAusserhalbKatalog => .rueckforderbar
+  | .vertragserrichtungskosten => .rueckforderbar
+  | .zinsminderungsverzicht => .klauselUnwirksam
+  | .ausmalpflichtNichtig => .klauselUnwirksam
+  | .einseitigeWertsicherung => .klauselUnwirksam
+  | .klauselIntransparent => .klauselUnwirksam
+  | .fehltRichtwert => .angabeFehlt
+  | .pruefungNichtMoeglich => .angabeFehlt
+  | .lagezuschlagUnzulaessig => .teilunwirksamUeberschuss
+  | .lagezuschlagUeberGrenze => .teilunwirksamUeberschuss
+  | .hauptmietzinsUeberHoechstzins => .teilunwirksamUeberschuss
+  | .befristungsabschlagNichtBeachtet => .teilunwirksamUeberschuss
+  | .wertsicherungWeichtAb => .aufGesetzlichesModellBegrenzt
+  | .abloeseVerboten => .rueckforderbar
+
+/-- Die Klauselart, an der der Mangel hängt. -/
+def klauselart : Mangel → Klauselart
+  | .fehltMietobjekt => .mietobjekt
+  | .fehltMietzins => .mietzins
+  | .fehltDauer => .dauer
+  | .befristungNichtSchriftlich => .dauer
+  | .befristungZuKurz => .dauer
+  | .mieterKuendigungsrechtEingeschraenkt => .dauer
+  | .vermieterKuendigungUnzulaessig => .kuendigung
+  | .kautionNichtFruchtbringend => .kaution
+  | .thermeUeberwaelzung => .erhaltung
+  | .betriebskostenAusserhalbKatalog => .betriebskosten
+  | .vertragserrichtungskosten => .vertragserrichtung
+  | .zinsminderungsverzicht => .zinsminderung
+  | .ausmalpflichtNichtig => .ausmalen
+  | .einseitigeWertsicherung => .wertsicherung
+  | .klauselIntransparent => .transparenz
+  | .fehltRichtwert => .mietzins
+  | .pruefungNichtMoeglich => .mietzins
+  | .lagezuschlagUnzulaessig => .mietzins
+  | .lagezuschlagUeberGrenze => .mietzins
+  | .hauptmietzinsUeberHoechstzins => .mietzins
+  | .befristungsabschlagNichtBeachtet => .mietzins
+  | .wertsicherungWeichtAb => .wertsicherung
+  | .abloeseVerboten => .abloese
+
+/-- Welche Art von Frist es ist. -/
+inductive Fristart
+  /-- Die Unwirksamkeit ist binnen der Frist geltend zu machen (§ 16 Abs 8 Satz 2 MRG). -/
+  | geltendmachung
+  /-- Verjährung des Rückforderungsanspruchs. -/
+  | verjaehrung
+  /-- Beschränkung des Rückforderungszeitraums (§ 4 Abs 3 MieWeG). -/
+  | rueckwirkung
+  deriving DecidableEq, Repr
+
+/-- Eine Frist, die das Gesetz an den Mangel knüpft. -/
+structure Frist where
+  art : Fristart
+  stelle : String
+  jahre : Nat
+  beginn : String
+  /-- Das Fristende, wo es sich aus den Angaben berechnen lässt (§ 902 Abs 2 ABGB, Modul
+      `ABGB.VerjaehrungHemmung`, hier ohne Hemmung). -/
+  ende : Option Datum := none
+  deriving DecidableEq, Repr
+
+/-- Ende einer Frist von `jahre` Jahren ab `beginn` ohne Hemmung. -/
+def fristEnde (jahre : Nat) (beginn : Datum) : Datum :=
+  Datum.ofTag (ABGB.VerjaehrungHemmung.hemmungsEnde jahre beginn [])
+
+/-- § 902 Abs 2 ABGB: Ohne Hemmung ist das Ende nur die Frist ab Beginn. -/
+theorem fristEnde_ohne_hemmung (jahre : Nat) (beginn : Datum) :
+    ABGB.VerjaehrungHemmung.hemmungsEnde jahre beginn [] = ABGB.Verjaehrung.endeNach jahre beginn := by
+  rfl
+
+/-- Zehn Jahre nach § 27 Abs 3 Satz 3 MRG. -/
+def zehnJahre (v : Vertrag) (stelle : String) : Frist :=
+  { art := .verjaehrung, stelle := stelle, jahre := MRG.Abloese.verjaehrungJahre true
+    beginn := "ab der jeweiligen Zahlung"
+    ende := some (fristEnde (MRG.Abloese.verjaehrungJahre true) v.abschluss) }
+
+/-- Fristen bei Überschreitung des Höchstzinses (§ 16 Abs 8 MRG). -/
+def zinsFristen (v : Vertrag) : List Frist :=
+  [{ art := .geltendmachung, stelle := "§ 16 Abs 8 Satz 2 und 3 MRG", jahre := 3
+     beginn := if befristungWirksam v
+       then "ab der Zinsvereinbarung, bei wirksamer Befristung frühestens sechs Monate nach Auflösung oder Umwandlung in einen unbefristeten Vertrag"
+       else "ab der Zinsvereinbarung"
+     ende := if befristungWirksam v then none else some (fristEnde 3 v.abschluss) },
+   { art := .verjaehrung, stelle := "§ 16 Abs 8 Satz 3 MRG, § 27 Abs 3 MRG"
+     jahre := MRG.Mietzins.verjaehrungJahre (befristungWirksam v)
+     beginn := "ab der jeweiligen Zahlung des Mehrbetrags"
+     ende := some (fristEnde (MRG.Mietzins.verjaehrungJahre (befristungWirksam v)) v.abschluss) }]
+
+/-- § 4 Abs 3 MieWeG: Rückforderung unwirksamer Wertsicherung bei Verträgen vor dem 1. 1. 2026. -/
+def wertsicherungFristen (v : Vertrag) : List Frist :=
+  if ab2026 v.abschluss then []
+  else
+    [{ art := .rueckwirkung, stelle := "§ 4 Abs 3 MieWeG", jahre := 5
+       beginn := "nur Zahlungen der letzten fünf Jahre vor Vertragsende oder vor Kenntnis der Unwirksamkeit" },
+     { art := .verjaehrung, stelle := "§ 4 Abs 3 Satz 3 MieWeG", jahre := 3
+       beginn := "ab Kenntnis der Unwirksamkeit und des Rückforderungsanspruchs, längstens dreißig Jahre ab Zahlung" }]
+
+/-- Die Fristen des Mangels. Der Beginn ist der Abschluss, wo das Gesetz keinen anderen nennt und die
+    Leistung bei Abschluss anfällt (Annahme des Modells; die Verjährung läuft ab der jeweiligen Leistung). -/
+def fristen (v : Vertrag) : Mangel → List Frist
+  | .lagezuschlagUnzulaessig => zinsFristen v
+  | .lagezuschlagUeberGrenze => zinsFristen v
+  | .hauptmietzinsUeberHoechstzins => zinsFristen v
+  | .befristungsabschlagNichtBeachtet => zinsFristen v
+  | .thermeUeberwaelzung => [zehnJahre v "§ 27 Abs 1 Z 1 MRG (RS0069983)"]
+  | .vertragserrichtungskosten => [zehnJahre v "§ 27 Abs 1 Z 1 MRG (RS0112440)"]
+  | .abloeseVerboten => [zehnJahre v "§ 27 Abs 3 Satz 3 MRG"]
+  | .betriebskostenAusserhalbKatalog =>
+      [{ art := .verjaehrung, stelle := "§ 27 Abs 3 Satz 3 MRG (§§ 15 bis 26)"
+         jahre := MRG.Abloese.verjaehrungJahre false, beginn := "ab der jeweiligen Zahlung"
+         ende := some (fristEnde (MRG.Abloese.verjaehrungJahre false) v.abschluss) }]
+  | .einseitigeWertsicherung => wertsicherungFristen v
+  | .wertsicherungWeichtAb => wertsicherungFristen v
+  | _ => []
+
+/-- Ein Befund der Gesamtprüfung. -/
+structure Befund where
+  mangel : Mangel
+  klausel : Klauselart
+  nummer : Option Nat
+  norm : Norm
+  rechtsfolgeNorm : Option Norm
+  rechtssaetze : List Rechtssatz
+  rechtsfolge : Rechtsfolge
+  fristen : List Frist
+  deriving DecidableEq, Repr
+
+/-- Die Klauselnummer des Formulars für die Klauselart. -/
+def Vertrag.nummerVon (v : Vertrag) (k : Klauselart) : Option Nat :=
+  (v.nummern.find? fun p => p.1 == k).map (·.2)
+
+/-- Der Befund zu einem Mangel (die Zuordnung ist total: `mkBefund` ist für jeden Mangel definiert). -/
+def mkBefund (v : Vertrag) (m : Mangel) : Befund :=
+  { mangel := m
+    klausel := klauselart m
+    nummer := v.nummerVon (klauselart m)
+    norm := norm v.abschluss m
+    rechtsfolgeNorm := rechtsfolgeNorm v.abschluss m
+    rechtssaetze := rechtssaetze m
+    rechtsfolge := rechtsfolge m
+    fristen := fristen v m }
+
+/-- Die Befunde der Gesamtprüfung. -/
+def befunde (v : Vertrag) : List Befund := (maengel v).map (mkBefund v)
+
+/-! ## Hilfssätze zur Monotonie -/
+
+theorem sub_app {α : Type} {a a' b b' : List α} (h1 : ∀ x ∈ a, x ∈ a') (h2 : ∀ x ∈ b, x ∈ b') :
+    ∀ x ∈ a ++ b, x ∈ a' ++ b' := by
+  intro x hx
+  rcases List.mem_append.mp hx with h | h
+  · exact List.mem_append_left _ (h1 x h)
+  · exact List.mem_append_right _ (h2 x h)
+
+section P2
+open MRG.Mietvertrag
+
+theorem wenn_sub {b b' : Bool} {m : MRG.Mietvertrag.Mangel} (h : b' = true → b = true) :
+    ∀ x ∈ wenn b' m, x ∈ wenn b m := by
+  intro x hx
+  unfold wenn at hx ⊢
+  by_cases hb' : b' = true
+  · simp [hb', h hb'] at hx ⊢; exact hx
+  · simp [hb'] at hx
+
+/-- Weniger Mängel in der Prüfung 2 -/
+def P2Sub (w' w : Wohnungsmietvertrag) : Prop := ∀ m ∈ pruefe w', m ∈ pruefe w
+
+theorem p2_kuend (w : Wohnungsmietvertrag) : P2Sub { w with vermieterKuendigungUnbeschraenkt := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_therme (w : Wohnungsmietvertrag) : P2Sub { w with thermeErhaltungAufMieter := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_bk (w : Wohnungsmietvertrag) : P2Sub { w with fremdeBetriebskostenUeberwaelzt := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_err (w : Wohnungsmietvertrag) : P2Sub { w with vertragserrichtungskostenAufMieter := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_zm (w : Wohnungsmietvertrag) : P2Sub { w with verzichtAufZinsminderung := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_ausmal (w : Wohnungsmietvertrag) : P2Sub { w with pauschaleAusmalpflicht := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_intr (w : Wohnungsmietvertrag) : P2Sub { w with intransparenteKlausel := false } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_ws (w : Wohnungsmietvertrag) : P2Sub { w with wertsicherung := .zweiseitig } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_obj (w : Wohnungsmietvertrag) (s : String) : P2Sub { w with mietobjekt := some s } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all))
+
+theorem p2_dauer (w : Wohnungsmietvertrag) : P2Sub { w with dauer := some .unbefristet } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all) | (intro x hx; simp at hx))
+
+theorem p2_kaution (w : Wohnungsmietvertrag) (k' : Option Kautionsregelung)
+    (h : ∀ k, k' = some k → k.fruchtbringendMitZinsen = true) : P2Sub { w with kaution := k' } w := by
+  unfold P2Sub pruefe vollstaendigkeitsMaengel klauselMaengel
+  repeat (first | exact fun _ h => h | apply sub_app | (apply wenn_sub; simp_all) |
+    (intro x hx
+     cases hk : k' with
+     | none => simp [hk] at hx
+     | some k => have := h k hk; simp [hk, this, wenn] at hx))
+end P2
+
+section P9
+open Pruefungen.Mietzins
+
+/-- Weniger Mängel in der Prüfung 9 -/
+def P9Sub (k' k : Klausel) : Prop := ∀ m ∈ pruefe k', m ∈ pruefe k
+
+theorem p9_ws (k : Klausel) : P9Sub { k with wertsicherung := .gesetzlichesModell } k := by
+  unfold P9Sub pruefe klauselMaengel
+  apply sub_app (fun _ h => h)
+  apply sub_app (fun _ h => h)
+  intro x hx
+  simp [wertsicherungsMaengel] at hx
+
+theorem hoechst_befristet (k : Klausel) (b : Nat) (hb : hoechst k false = some b) :
+    ∃ a, hoechst k true = some a ∧ a ≤ b := by
+  unfold hoechst at hb ⊢
+  cases hk : MRG.Mietzins.kategorie k.ausstattung with
+  | none => simp [hk] at hb
+  | some kat =>
+    cases kat
+    case d =>
+      simp [hk] at hb ⊢
+      rw [← hb]; exact MRG.Mietzins.befristeter_hoechstzins_nie_hoeher _ _ _ _ _ _
+    all_goals
+      cases hr : k.richtwertCent <;> simp [hk, hr] at hb ⊢ <;>
+        (rw [← hb]; exact MRG.Mietzins.befristeter_hoechstzins_nie_hoeher _ _ _ _ _ _)
+
+theorem zins_unbefristet_sub (m hb hu : Nat) (b : Bool) (h : hb ≤ hu) :
+    ∀ x ∈ zinsMangel m hu hu false, x ∈ zinsMangel m hb hu b := by
+  intro x hx
+  unfold zinsMangel at hx ⊢
+  by_cases h1 : m ≤ hu
+  · simp [h1] at hx
+  · by_cases h2 : m ≤ hb
+    · omega
+    · simp [h1, h2] at hx ⊢
+      cases b <;> simp_all
+
+theorem p9_befr_hoehen (k : Klausel) :
+    ∀ x ∈ hoehenMaengel { k with befristet := false }, x ∈ hoehenMaengel k := by
+  intro x hx
+  have e1 : hoeheWirdGeprueft { k with befristet := false } = hoeheWirdGeprueft k := rfl
+  have e2 : ∀ b, hoechst { k with befristet := false } b = hoechst k b := fun _ => rfl
+  have e3 : lagezuschlagMaengel { k with befristet := false } = lagezuschlagMaengel k := rfl
+  unfold hoehenMaengel at hx ⊢
+  simp only [e1, e2, e3] at hx
+  cases hw : hoeheWirdGeprueft k <;> simp only [hw] at hx ⊢
+  · simp at hx
+  cases hm : k.mietzinsCent <;> simp only [hm] at hx ⊢
+  · simp at hx
+  cases hu : hoechst k false <;> simp only [hu] at hx ⊢
+  · simp at hx
+  rename_i u
+  cases hbf : k.befristet
+  · simp only [hu]; exact hx
+  · obtain ⟨a, ha, hle⟩ := hoechst_befristet k u hu
+    simp only [ha]
+    simp only [List.mem_append] at hx ⊢
+    rcases hx with h | h
+    · exact Or.inl h
+    · exact Or.inr (zins_unbefristet_sub _ _ _ _ hle _ h)
+
+theorem p9_befr (k : Klausel) : P9Sub { k with befristet := false } k := by
+  unfold P9Sub pruefe klauselMaengel
+  apply sub_app (fun _ h => h)
+  apply sub_app (p9_befr_hoehen k) (fun _ h => h)
+end P9
+
+theorem maengelP2_sub (v v' : Vertrag) (hb : bereich v' = bereich v)
+    (hw : v'.objekt.wohnung = v.objekt.wohnung)
+    (h : ∀ b, P2Sub (p2Von v' b) (p2Von v b)) : ∀ m ∈ maengelP2 v', m ∈ maengelP2 v := by
+  intro m hm
+  unfold maengelP2 zuP2 at hm ⊢
+  simp only [hb, hw] at hm
+  by_cases hwv : v.objekt.wohnung = true
+  · simp only [hwv, ↓reduceIte] at hm ⊢
+    cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+    | none => simp [hf] at hm
+    | some b =>
+      simp only [hf, Option.map] at hm ⊢
+      simp only [List.mem_map, List.mem_filter] at hm ⊢
+      obtain ⟨a, ⟨ha, hne⟩, rfl⟩ := hm
+      exact ⟨a, ⟨h b a ha, hne⟩, rfl⟩
+  · simp [hwv] at hm
+
+theorem maengelP9_sub (v v' : Vertrag) (hw : v'.objekt.wohnung = v.objekt.wohnung)
+    (h : P9Sub (zuP9 v') (zuP9 v)) : ∀ m ∈ maengelP9 v', m ∈ maengelP9 v := by
+  intro m hm
+  unfold maengelP9 at hm ⊢
+  rw [hw] at hm
+  by_cases hwv : v.objekt.wohnung = true
+  · simp only [hwv, ↓reduceIte] at hm ⊢
+    simp only [List.mem_map] at hm ⊢
+    obtain ⟨a, ha, rfl⟩ := hm
+    exact ⟨a, h a ha, rfl⟩
+  · simp [hwv] at hm
+
+/-- Zulässige Ersatzklausel (oder Streichung) für eine Klauselart. -/
+def ersetze (k : Klauselart) (v : Vertrag) : Vertrag :=
+  match k with
+  | .mietobjekt => { v with mietobjekt := some (v.mietobjekt.getD "Mietgegenstand") }
+  | .mietzins => v
+  | .dauer => { v with dauer := some .unbefristet }
+  | .kuendigung => { v with vermieterKuendigtOhneGrund := false }
+  | .kaution => { v with kaution := v.kaution.map fun k => { k with veranlagung := .fruchtbringendMitZinsen } }
+  | .erhaltung => { v with thermeAufMieter := false }
+  | .betriebskosten => { v with betriebskosten := v.betriebskosten.filter Kostenposten.imKatalog }
+  | .abloese => { v with abloesen := [] }
+  | .vertragserrichtung => { v with vertragserrichtungCent := 0 }
+  | .zinsminderung => { v with verzichtZinsminderung := false }
+  | .ausmalen => { v with ausmalen := .uebermaessigeAbnutzung }
+  | .wertsicherung => { v with wertsicherung := .gesetzlichesModell }
+  | .transparenz => { v with wertungen := { v.wertungen with intransparent := false } }
+
+theorem any_filter_imKatalog (l : List Kostenposten) :
+    (l.filter Kostenposten.imKatalog).any (fun p => !p.imKatalog) = false := by
+  induction l with
+  | nil => rfl
+  | cons a l ih =>
+    by_cases h : a.imKatalog = true
+    · simp [h, ih]
+    · simp [h, ih]
+
+theorem ersetze_bereich (k : Klauselart) (v : Vertrag) : bereich (ersetze k v) = bereich v := by
+  cases k <;> rfl
+
+theorem ersetze_wohnung (k : Klauselart) (v : Vertrag) :
+    (ersetze k v).objekt.wohnung = v.objekt.wohnung := by
+  cases k <;> rfl
+
+theorem ersetze_p2 (k : Klauselart) (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich) :
+    P2Sub (p2Von (ersetze k v) b) (p2Von v b) := by
+  cases k with
+  | mietobjekt =>
+    exact p2_obj (p2Von v b) (v.mietobjekt.getD "Mietgegenstand")
+  | mietzins => exact fun _ h => h
+  | dauer => exact p2_dauer (p2Von v b)
+  | kuendigung => exact p2_kuend (p2Von v b)
+  | kaution =>
+    exact p2_kaution (p2Von v b) (p2Von (ersetze .kaution v) b).kaution (by
+      intro k hk
+      simp [p2Von, Vertrag.kautionP2, ersetze] at hk
+      obtain ⟨a, _, rfl⟩ := hk
+      simp)
+  | erhaltung => exact p2_therme (p2Von v b)
+  | betriebskosten =>
+    have e : p2Von (ersetze .betriebskosten v) b =
+        { p2Von v b with fremdeBetriebskostenUeberwaelzt := false } := by
+      simp only [p2Von, ersetze, any_filter_imKatalog]; rfl
+    rw [e]; exact p2_bk _
+  | abloese => exact fun _ h => h
+  | vertragserrichtung => exact p2_err (p2Von v b)
+  | zinsminderung => exact p2_zm (p2Von v b)
+  | ausmalen =>
+    have e : p2Von (ersetze .ausmalen v) b = { p2Von v b with pauschaleAusmalpflicht := false } := by
+      rfl
+    rw [e]; exact p2_ausmal _
+  | wertsicherung =>
+    have e : p2Von (ersetze .wertsicherung v) b = { p2Von v b with wertsicherung := .zweiseitig } := by
+      simp only [p2Von, ersetze, Vertrag.wertsicherungP2]; rfl
+    rw [e]; exact p2_ws _
+  | transparenz => exact p2_intr (p2Von v b)
+
+theorem ersetze_p9 (k : Klauselart) (v : Vertrag) : P9Sub (zuP9 (ersetze k v)) (zuP9 v) := by
+  cases k with
+  | dauer =>
+    have e : zuP9 (ersetze .dauer v) = { zuP9 v with befristet := false } := rfl
+    rw [e]; exact p9_befr _
+  | wertsicherung =>
+    have e : zuP9 (ersetze .wertsicherung v) = { zuP9 v with wertsicherung := .gesetzlichesModell } := rfl
+    rw [e]; exact p9_ws _
+  | _ => exact fun _ h => h
+
+theorem ersetze_eigene (k : Klauselart) (v : Vertrag) :
+    ∀ m ∈ eigeneMaengel (ersetze k v), m ∈ eigeneMaengel v := by
+  cases k with
+  | dauer =>
+    unfold eigeneMaengel
+    apply sub_app _ (fun _ h => h)
+    intro x hx
+    exact absurd hx (by simp [ersetze, befristungZuKurzMangel])
+  | abloese =>
+    unfold eigeneMaengel
+    apply sub_app (fun _ h => h)
+    intro x hx
+    exact absurd hx (by simp [ersetze, abloeseMangel])
+  | _ => exact fun _ h => h
+
+/-- **Monotonie:** Ersetzt man eine Klausel durch ihre zulässige Fassung (oder streicht man sie), so
+    entsteht kein neuer Mangel. -/
+theorem ersetze_monoton (k : Klauselart) (v : Vertrag) :
+    ∀ m ∈ maengel (ersetze k v), m ∈ maengel v := by
+  intro m hm
+  rw [mem_maengel] at hm ⊢
+  rcases hm with h | h | h
+  · exact Or.inl (maengelP2_sub v (ersetze k v) (ersetze_bereich k v) (ersetze_wohnung k v)
+      (fun b => ersetze_p2 k v b) m h)
+  · exact Or.inr (Or.inl (maengelP9_sub v (ersetze k v) (ersetze_wohnung k v) (ersetze_p9 k v) m h))
+  · exact Or.inr (Or.inr (ersetze_eigene k v m h))
+
+theorem mem_wenn' {b : Bool} {m m' : MRG.Mietvertrag.Mangel} :
+    m ∈ MRG.Mietvertrag.wenn b m' ↔ b = true ∧ m = m' := by
+  unfold MRG.Mietvertrag.wenn; split <;> simp_all
+
+theorem norm_total (d : Datum) (m : Mangel) : 12000000 ≤ (norm d m).nor ∧ (norm d m).nor < 41000000 := by
+  cases m <;> simp only [norm, nor29] <;> (try split) <;> omega
+
+theorem befunde_mangel (v : Vertrag) : (befunde v).map (·.mangel) = maengel v := by
+  simp [befunde, List.map_map, Function.comp_def, mkBefund]
+
+/-- **Abwärtsverträglichkeit mit Prüfung 2:** Jeder Mangel, den Prüfung 2 für die abgeleitete Eingabe
+    findet, kommt auch in der Gesamtprüfung vor (die Mindestdauer der Befristung ausgenommen, siehe
+    `abwaerts_p2_zu_kurz`). -/
+theorem abwaerts_p2 (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag) (h : zuP2 v = some w)
+    (a : MRG.Mietvertrag.Mangel) (ha : a ∈ MRG.Mietvertrag.pruefe w) (hk : a ≠ .befristungZuKurz) :
+    ausP2 a ∈ maengel v := by
+  rw [mem_maengel]; left
+  unfold maengelP2; rw [h]
+  simp only [List.mem_map, List.mem_filter]
+  exact ⟨a, ⟨ha, by simpa using hk⟩, rfl⟩
+
+theorem mrgSchutz_iff (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich)
+    (hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) = some b) :
+    b.hatMrgSchutz = mrgSchutz v := by
+  unfold mrgSchutz
+  cases hb : bereich v <;> rw [hb] at hf <;>
+    simp [MRG.Anwendungsbereich.fuerMietvertragPruefung] at hf <;>
+    (subst hf; simp [MRG.Anwendungsbereich.gilt, MRG.Mietvertrag.Anwendungsbereich.hatMrgSchutz])
+
+/-- **Abwärtsverträglichkeit, Befristung:** Für Verträge ab dem 1. Jänner 2026 ist auch die Mindestdauer
+    dieselbe wie in Prüfung 2. -/
+theorem abwaerts_p2_zu_kurz (v : Vertrag) (w : MRG.Mietvertrag.Wohnungsmietvertrag) (h : zuP2 v = some w)
+    (ha : MRG.Mietvertrag.Mangel.befristungZuKurz ∈ MRG.Mietvertrag.pruefe w)
+    (h26 : ab2026 v.abschluss = true) : Mangel.befristungZuKurz ∈ maengel v := by
+  rw [mem_maengel]; right; right
+  unfold zuP2 at h
+  by_cases hw : v.objekt.wohnung = true
+  · simp only [hw, ↓reduceIte] at h
+    cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+    | none => simp [hf] at h
+    | some b =>
+      simp only [hf, Option.map, Option.some.injEq] at h
+      subst h
+      have hs := mrgSchutz_iff v b hf
+      simp only [MRG.Mietvertrag.pruefe, MRG.Mietvertrag.vollstaendigkeitsMaengel,
+        MRG.Mietvertrag.klauselMaengel, List.mem_append, mem_wenn', p2Von] at ha
+      unfold eigeneMaengel befristungZuKurzMangel
+      cases hd : v.dauer with
+      | none => cases hk : v.kautionP2 <;> simp [hd, hk, mem_wenn'] at ha
+      | some d =>
+        cases d with
+        | unbefristet => cases hk : v.kautionP2 <;> simp [hd, hk, mem_wenn'] at ha
+        | befristet monate sch verz fr =>
+          cases hk : v.kautionP2 <;> simp [hd, hk, mem_wenn'] at ha <;>
+            simp [mindestMonate, h26, hw, ← hs, ha] <;>
+            exact Or.inl (by simpa [MRG.Mietvertrag.mindestbefristungMonate] using of_decide_eq_true ha.2)
+  · simp [hw] at h
+
+/-- **Abwärtsverträglichkeit mit Prüfung 9:** Jeder Mangel der Mietzinsprüfung für die abgeleitete Klausel
+    kommt in der Gesamtprüfung vor. -/
+theorem abwaerts_p9 (v : Vertrag) (hw : v.objekt.wohnung = true)
+    (a : Pruefungen.Mietzins.Mangel) (ha : a ∈ Pruefungen.Mietzins.pruefe (zuP9 v)) :
+    ausP9 a ∈ maengel v := by
+  rw [mem_maengel]; right; left
+  unfold maengelP9
+  simp only [hw, ↓reduceIte, List.mem_map]
+  exact ⟨a, ha, rfl⟩
+
+/-- **Stichtag 1. Jänner 2026:** Ein Unternehmer-Vermieter, ein Wohnungsvertrag im MRG-Schutz und eine
+    Befristung von mindestens drei, aber weniger als fünf Jahren (36 bis 59 Monate): Die Befristung ist
+    genau dann zu kurz, wenn der Vertrag am oder nach dem 1. Jänner 2026 geschlossen wurde. -/
+theorem stichtag_befristung (v : Vertrag) (monate : Nat) (s : Bool) (verz fr : Nat)
+    (hd : v.dauer = some (.befristet monate s verz fr)) (hw : v.objekt.wohnung = true)
+    (hm : mrgSchutz v = true) (hu : v.vermieterUnternehmer = true) (h1 : 36 ≤ monate) (h2 : monate < 60) :
+    Mangel.befristungZuKurz ∈ maengel v ↔ ab2026 v.abschluss = true := by
+  rw [mem_maengel]
+  constructor
+  · rintro (h | h | h)
+    · unfold maengelP2 at h
+      cases hz : zuP2 v with
+      | none => simp [hz] at h
+      | some w =>
+        simp only [hz, List.mem_map, List.mem_filter] at h
+        obtain ⟨a, ⟨_, ha⟩, he⟩ := h
+        cases a <;> simp [ausP2] at he ha
+    · unfold maengelP9 at h
+      simp only [hw, ↓reduceIte, List.mem_map] at h
+      obtain ⟨a, _, he⟩ := h
+      cases a <;> simp [ausP9] at he
+    · unfold eigeneMaengel befristungZuKurzMangel abloeseMangel at h
+      simp only [hd, hm, hw, hu, Bool.true_and, List.mem_append] at h
+      by_cases hc : ab2026 v.abschluss = true
+      · exact hc
+      · exfalso
+        have hc' : ab2026 v.abschluss = false := by simpa using hc
+        simp [mindestMonate, hc'] at h
+        omega
+  · intro h
+    refine Or.inr (Or.inr ?_)
+    unfold eigeneMaengel befristungZuKurzMangel
+    simp [hd, hm, hw, hu, mindestMonate, h, MRG.Mietvertrag.mindestbefristungMonate, h2]
+
+open KSchG.Klauseln in
+/-- **Anbindung an `KSchG.Klauseln`:** Eine Entgeltänderungsklausel (hier die Wertsicherung) ohne Senkung
+    ist im Verbrauchergeschäft nach § 6 Abs 1 Z 5 KSchG nicht verbindlich; eine mit Senkung nicht
+    (Voraussetzung wie in `KSchG.Klauseln`: umschrieben, vom Willen des Unternehmers unabhängig). -/
+theorem kschg_wertsicherung :
+    befund (.entgeltaenderung false true true) { verbrauchergeschaeft := true, agbOderFormblatt := true } =
+      .unverbindlichAbs1 ∧
+    befund (.entgeltaenderung true true true) { verbrauchergeschaeft := true, agbOderFormblatt := true } =
+      .keinTatbestandKSchG6 := by
+  decide
+
+/-! ## Hinweise -/
+
+/-- Ein Hinweis, der keinen Mangel darstellt, aber zeigt, was die Prüfung nicht prüft. -/
+inductive Hinweis
+  /-- Der Mietgegenstand ist keine Wohnung: Die Prüfung betrifft Wohnungsmietverträge. -/
+  | keineWohnung
+  /-- Das Modell kennt den Anwendungsbereich nicht (gemeinnützige Bauvereinigung, Wirtschaftspark). -/
+  | anwendungsbereichOffen
+  | mietzinsgrenzeGiltNicht
+  | mietzinsgrenzeUnbekannt
+  | angemessenerBetragNichtGeprueft
+  | abschlagWegfallNichtAusgewiesen
+  deriving DecidableEq, Repr
+
+/-- Abbildung der Hinweise der Prüfung 9. -/
+def ausH : Pruefungen.Mietzins.Hinweis → Hinweis
+  | .angemessenerBetragNichtGeprueft => .angemessenerBetragNichtGeprueft
+  | .mietzinsgrenzeGiltNicht => .mietzinsgrenzeGiltNicht
+  | .mietzinsgrenzeUnbekannt => .mietzinsgrenzeUnbekannt
+  | .abschlagWegfallNichtAusgewiesen => .abschlagWegfallNichtAusgewiesen
+
+/-- Die Hinweise zum Vertrag. -/
+def hinweise (v : Vertrag) : List Hinweis :=
+  if v.objekt.wohnung then
+    (match MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+      | none => [Hinweis.anwendungsbereichOffen]
+      | some _ => []) ++ (Pruefungen.Mietzins.hinweise (zuP9 v)).map ausH
+  else [.keineWohnung]
+
+/-! ## Der Prüfbericht als Text -/
+
+/-- Zwei Ziffern. -/
+def zweistellig (n : Nat) : String := if n < 10 then s!"0{n}" else s!"{n}"
+
+/-- Ein Betrag in Cent als Euro-Text. -/
+def euro (c : Nat) : String := s!"{c / 100},{zweistellig (c % 100)} Euro"
+
+/-- Ein Datum als Text. -/
+def datumText (d : Datum) : String := s!"{d.tag}. {d.monat}. {d.jahr}"
+
+/-- Die Rechtssatznummer im Format des RIS. -/
+def Rechtssatz.text (r : Rechtssatz) : String :=
+  let z := toString r.nr
+  s!"OGH RS{String.ofList (List.replicate (7 - z.length) '0')}{z} ({r.geschaeftszahl})"
+
+/-- Der Anwendungsbereich in Worten. -/
+def bereichText : MRG.Anwendungsbereich.Bereich → String
+  | .voll => "Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG)"
+  | .teil => "Teilanwendungsbereich des MRG (§ 1 Abs 4 MRG: §§ 14, 16b, 29 bis 36, 45, 46, 49)"
+  | .vollausnahme => "Vollausnahme (§ 1 Abs 2 MRG: ABGB und KSchG, nicht das MRG)"
+  | .gemeinnuetzig => "gemeinnützige Bauvereinigung (§ 1 Abs 3 MRG, § 20 WGG; vom Modell nicht entschieden)"
+  | .wirtschaftspark => "Wirtschaftspark (§ 1 Abs 5 MRG)"
+  | .nichtImMRG => "außerhalb des MRG (keine Raummiete, § 1 Abs 1 MRG)"
+
+/-- Der Name der Klauselart. -/
+def Klauselart.name : Klauselart → String
+  | .mietobjekt => "Mietgegenstand"
+  | .mietzins => "Hauptmietzins"
+  | .dauer => "Vertragsdauer und Befristung"
+  | .kuendigung => "Kündigung durch die Vermieterin"
+  | .kaution => "Kaution"
+  | .erhaltung => "Erhaltung der Therme"
+  | .betriebskosten => "Betriebskosten"
+  | .abloese => "Leistungen an Vormieterin oder Vermieterin"
+  | .vertragserrichtung => "Vertragserrichtungskosten"
+  | .zinsminderung => "Zinsminderung"
+  | .ausmalen => "Ausmalen und Endrenovierung"
+  | .wertsicherung => "Wertsicherung"
+  | .transparenz => "Verständlichkeit der Formblattklauseln"
+
+/-- Der Mangel in einem Satz. -/
+def Mangel.titel : Mangel → String
+  | .fehltMietobjekt => "Der Mietgegenstand ist nicht bezeichnet."
+  | .fehltMietzins => "Der Mietzins ist nicht bestimmt."
+  | .fehltDauer => "Die Vertragsdauer ist nicht geregelt."
+  | .befristungNichtSchriftlich => "Die Befristung ist nicht schriftlich vereinbart."
+  | .befristungZuKurz => "Die Befristung ist kürzer als die gesetzliche Mindestdauer."
+  | .mieterKuendigungsrechtEingeschraenkt => "Das Kündigungsrecht der Mieterin ist über das zulässige Maß eingeschränkt."
+  | .vermieterKuendigungUnzulaessig => "Die Vermieterin behält sich ein Kündigungsrecht ohne wichtigen Grund vor."
+  | .kautionNichtFruchtbringend => "Die Kaution wird nicht fruchtbringend veranlagt."
+  | .thermeUeberwaelzung => "Die Erhaltung der mitvermieteten Therme ist auf die Mieterin überwälzt."
+  | .betriebskostenAusserhalbKatalog => "Es werden Kosten als Betriebskosten verrechnet, die nicht im Katalog des § 21 MRG stehen."
+  | .vertragserrichtungskosten => "Die Mieterin soll die Kosten der Vertragserrichtung tragen."
+  | .zinsminderungsverzicht => "Die Mieterin verzichtet im Voraus auf die Zinsminderung."
+  | .ausmalpflichtNichtig => "Die Mieterin muss unabhängig vom Zustand ausmalen."
+  | .einseitigeWertsicherung => "Die Wertsicherung erhöht, senkt aber nicht."
+  | .klauselIntransparent => "Eine Formblattklausel ist unklar oder unverständlich (Wertung)."
+  | .fehltRichtwert => "Für die Berechnung des Höchstzinses fehlt der Richtwert."
+  | .pruefungNichtMoeglich => "Die Ausstattungskategorie lässt sich nicht bestimmen; die Zinshöhe ist nicht prüfbar."
+  | .lagezuschlagUnzulaessig => "Der Lagezuschlag ist unzulässig (keine bessere Lage oder nicht rechtzeitig schriftlich bekanntgegeben)."
+  | .lagezuschlagUeberGrenze => "Der Lagezuschlag übersteigt die gesetzliche Grenze."
+  | .hauptmietzinsUeberHoechstzins => "Der Hauptmietzins übersteigt den zulässigen Höchstbetrag."
+  | .befristungsabschlagNichtBeachtet => "Der Abschlag von 25 vH für die Befristung wurde nicht beachtet."
+  | .wertsicherungWeichtAb => "Die Wertsicherung weicht zum Nachteil der Mieterin vom gesetzlichen Modell ab."
+  | .abloeseVerboten => "Die Mieterin soll eine verbotene Leistung erbringen."
+
+/-- Der Betrag, den die Mieterin zu viel zahlen soll oder zurückfordern kann, soweit er sich ergibt. -/
+def verbotenerAbloeseBetrag (v : Vertrag) : Nat :=
+  (v.abloesen.map MRG.Abloese.verbotenerBetrag).foldl (· + ·) 0
+
+/-- Die Zahlen zum Mangel (leer, wo es keine gibt). -/
+def detail (v : Vertrag) : Mangel → String
+  | .befristungZuKurz =>
+      match v.dauer with
+      | some (.befristet monate _ _ _) =>
+          s!"Vereinbart sind {monate} Monate; für diesen Vertrag (Abschluss {datumText v.abschluss}) verlangt das Gesetz mindestens {mindestMonate v.abschluss v.vermieterUnternehmer} Monate."
+      | _ => ""
+  | .mieterKuendigungsrechtEingeschraenkt =>
+      match v.dauer with
+      | some (.befristet _ _ verz fr) =>
+          s!"Vereinbart sind ein Kündigungsverzicht von {verz} Monaten und eine Frist von {fr} Monaten; zulässig sind höchstens 12 Monate Verzicht (nach Ablauf eines Jahres kündigt die Mieterin) und eine Frist von 3 Monaten."
+      | _ => ""
+  | .kautionNichtFruchtbringend =>
+      match v.kaution with
+      | some k => s!"Die Kaution beträgt {euro k.betragCent}."
+      | none => ""
+  | .betriebskostenAusserhalbKatalog =>
+      let namen := v.betriebskosten.filterMap fun p =>
+        match p with
+        | .reparaturruecklage => some "Reparaturrücklage"
+        | .instandhaltungHaus => some "Instandhaltung des Hauses"
+        | .sonstige s => some s
+        | _ => none
+      s!"Nicht im Katalog: {String.intercalate ", " namen}."
+  | .vertragserrichtungskosten => s!"Verlangt werden {euro v.vertragserrichtungCent}."
+  | .ausmalpflichtNichtig =>
+      match v.ausmalen with
+      | .pauschalBeiRueckgabe => "Die Pflicht trifft die Mieterin bei Rückgabe, gleich in welchem Zustand die Wände sind."
+      | .regelmaessigWaehrendMiete n => s!"Die Pflicht trifft die Mieterin alle {n} Monate, gleich in welchem Zustand die Wände sind."
+      | _ => ""
+  | .hauptmietzinsUeberHoechstzins =>
+      match v.zins.mietzinsCent, Pruefungen.Mietzins.hoechst (zuP9 v) (befristungWirksam v) with
+      | some m, some h =>
+          s!"Vereinbart sind {euro m} im Monat, zulässig sind höchstens {euro h}; unwirksam ist der Mehrbetrag von {euro (m - h)} im Monat." ++
+          (if befristungWirksam v then ""
+           else " Der Abschlag von 25 vH für die Befristung (§ 16 Abs 7 MRG) ist nicht angesetzt, weil die Befristung nicht wirkt und der Vertrag als unbefristet gilt (§ 29 Abs 3 lit a MRG).")
+      | _, _ => ""
+  | .befristungsabschlagNichtBeachtet =>
+      match v.zins.mietzinsCent, Pruefungen.Mietzins.hoechst (zuP9 v) true with
+      | some m, some h =>
+          s!"Vereinbart sind {euro m} im Monat, zulässig sind bei Befristung höchstens {euro h}; unwirksam ist der Mehrbetrag von {euro (m - h)} im Monat."
+      | _, _ => ""
+  | .abloeseVerboten =>
+      s!"Verboten ist eine Leistung von {euro (verbotenerAbloeseBetrag v)} (der Teil ohne gleichwertige Gegenleistung); er ist samt gesetzlichen Zinsen rückforderbar."
+  | .einseitigeWertsicherung =>
+      "Eine Klausel, die nur Erhöhungen vorsieht, ist im Verbrauchergeschäft jedenfalls nicht verbindlich."
+  | .wertsicherungWeichtAb =>
+      "Erhöhungen können nur am 1. April und nur im Umfang des § 1 Abs 2 und 3 MieWeG eintreten."
+  | _ => ""
+
+/-- Eine Frist als Text. -/
+def Frist.text (f : Frist) : String :=
+  let art := match f.art with
+    | .geltendmachung => "Geltendmachung"
+    | .verjaehrung => "Verjährung"
+    | .rueckwirkung => "Rückwirkung"
+  let ende := match f.ende with
+    | some d => s!"; Ende (ohne Hemmung) am {datumText d}"
+    | none => ""
+  s!"{art} {f.stelle}: {f.jahre} Jahre, {f.beginn}{ende}"
+
+/-- Der Befund als Text für Juristinnen und Juristen. -/
+def Befund.text (v : Vertrag) (nr : Nat) (b : Befund) : String :=
+  let kl := match b.nummer with
+    | some n => s!"Klausel {n} ({b.klausel.name})"
+    | none => s!"{b.klausel.name}"
+  let rs := if b.rechtssaetze.isEmpty then "keiner gelesen"
+    else String.intercalate "; " (b.rechtssaetze.map Rechtssatz.text)
+  let folgeNorm := match b.rechtsfolgeNorm with
+    | some n => s!" ({n.kurz}, {n.dokumentnummer})"
+    | none => ""
+  let fr := if b.fristen.isEmpty then "keine im Gesetz genannt"
+    else String.intercalate " | " (b.fristen.map Frist.text)
+  let d := detail v b.mangel
+  String.intercalate "\n" <|
+    [s!"[{nr}] {kl}: {b.mangel.titel}"] ++
+    (if d = "" then [] else [s!"    Zahlen:       {d}"]) ++
+    [s!"    Norm:         {b.norm.kurz} ({b.norm.dokumentnummer})",
+     s!"    Rechtssatz:   {rs}",
+     s!"    Rechtsfolge:  {b.rechtsfolge.text}{folgeNorm}",
+     s!"    Frist:        {fr}"]
+
+/-- Der Text eines Hinweises. -/
+def Hinweis.text : Hinweis → String
+  | .keineWohnung => "Der Mietgegenstand ist keine Wohnung; diese Prüfung betrifft Wohnungsmietverträge und prüft nichts."
+  | .anwendungsbereichOffen => "Der Anwendungsbereich ist im Modell nicht entschieden; die Klauseln des MRG sind nicht geprüft."
+  | .mietzinsgrenzeGiltNicht => "§ 16 MRG gilt für diesen Vertrag nicht; die Zinshöhe ist nicht geprüft."
+  | .mietzinsgrenzeUnbekannt => "Ob § 16 MRG gilt, sagt das Modell nicht; die Zinshöhe ist nicht geprüft."
+  | .angemessenerBetragNichtGeprueft => "Der Zins ist frei bis zum angemessenen Betrag (§ 16 Abs 1 MRG); er wird nicht berechnet."
+  | .abschlagWegfallNichtAusgewiesen => "Der unbefristete Zins ist im Vertrag nicht ziffernmäßig ausgewiesen; der Abschlag entfällt bei Umwandlung nicht (§ 16 Abs 7 Satz 2 MRG)."
+
+/-- **Der Prüfbericht.** `titel` nennt den Vertrag. -/
+def bericht (titel : String) (v : Vertrag) : String :=
+  let bs := befunde v
+  let kopf :=
+    [s!"PRÜFBERICHT: {titel}",
+     s!"Abschluss: {datumText v.abschluss}. § 29 MRG in der Fassung {if ab2026 v.abschluss then "des 5. MILG (ab 1. 1. 2026, § 49k Abs 4 MRG)" else "vor dem 5. MILG (§ 49k Abs 4 MRG: alte Rechtslage)"}.",
+     s!"Anwendungsbereich: {bereichText (bereich v)}.",
+     s!"Parteien: Vermieterin {if v.vermieterUnternehmer then "Unternehmerin" else "keine Unternehmerin"}, Mieterin {if v.mieterVerbraucher then "Verbraucherin" else "keine Verbraucherin"} (KSchG {if v.vermieterUnternehmer && v.mieterVerbraucher then "anwendbar" else "nicht anwendbar"}).",
+     s!"Ergebnis: {if bs.isEmpty then "kein Mangel gefunden" else s!"{bs.length} Befunde"}."]
+  let koerper := (bs.zipIdx).map fun (b, i) => Befund.text v (i + 1) b
+  let hs := (hinweise v).map fun h => s!"Hinweis: {h.text}"
+  String.intercalate "\n" (kopf ++ [""] ++ (koerper.map (· ++ "\n")) ++ hs ++
+    ["Keine Rechtsauskunft. Die Wertungen (Transparenz, Gröblichkeit) sind Parameter des Prüfers."])
+
+/-! ## Das erfundene Vertragsformular -/
+
+/-- Die Zinsangaben des Beispiels: Gründerzeithaus in Wien, 60 m², Kategorie A, Richtwert 6,67 Euro
+    (Parameter wie in Prüfung 9), Lagezuschlag 3,00 Euro mit schriftlicher Bekanntgabe. -/
+def zinsAltbauWien (mietzinsCent : Nat) : Zinsangaben :=
+  { ausstattung := { nutzflaecheM2 := 60 }
+    richtwertCent := some 667
+    zuschlaege :=
+      { sonstigeZuschlaege := 150, sonstigeAbschlaege := 60, lagezuschlagBegehrt := 300
+        lageBesserAlsDurchschnitt := true, lageSchriftlichBekanntgegeben := true
+        grundkostenDifferenz := 100000 }
+    mietzinsCent := some mietzinsCent
+    unbefristeterZinsAusgewiesenCent := some 63420 }
+
+/-- Die Klauselnummern des Formulars. -/
+def formularNummern : List (Klauselart × Nat) :=
+  [(.mietobjekt, 1), (.mietzins, 2), (.dauer, 3), (.kuendigung, 4), (.kaution, 5), (.wertsicherung, 6),
+   (.betriebskosten, 7), (.erhaltung, 8), (.ausmalen, 9), (.vertragserrichtung, 10),
+   (.zinsminderung, 11), (.abloese, 12), (.transparenz, 14)]
+
+/-- **Das Formular mit Mängeln:** Eine Hausverwaltung GmbH (Unternehmerin) vermietet einer Verbraucherin
+    eine Altbauwohnung in Wien am 1. März 2026; ein Formular mit fünfzehn Klauseln, vierzehn Mängeln. -/
+def beispielVertrag : Vertrag :=
+  { abschluss := ⟨2026, 3, 1⟩
+    vermieterUnternehmer := true
+    mieterVerbraucher := true
+    mietobjekt := some "Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890)"
+    zins := zinsAltbauWien 68000
+    dauer := some (.befristet 48 true 24 3)
+    vermieterKuendigtOhneGrund := true
+    kaution := some ⟨204000, .unverzinst⟩
+    wertsicherung := .nurNachOben
+    betriebskosten := [.wasser, .rauchfangKanalUnrat, .beleuchtung, .feuerversicherung, .hausbetreuung,
+      .oeffentlicheAbgaben, .reparaturruecklage]
+    thermeAufMieter := true
+    ausmalen := .pauschalBeiRueckgabe
+    vertragserrichtungCent := 48000
+    verzichtZinsminderung := true
+    abloesen := [{ art := .uebernahmeAbloese, leistung := 450000, gegenleistung := 180000
+                   uebersiedlungskosten := 30000 }]
+    wertungen := { intransparent := true }
+    nummern := formularNummern }
+
+/-- Das Formular als Text, wie die Vertragsparteien es lesen. -/
+def formularText : String :=
+  String.intercalate "\n"
+    ["MIETVERTRAG (erfundenes Formular, Wien, am 1. März 2026)",
+     "Vermieterin: Hausverwaltung Musterhaus GmbH (Unternehmerin). Mieterin: Verbraucherin.",
+     "1. Mietgegenstand: Wien, Top 12, 60 m², Gründerzeithaus (Baubewilligung 1890).",
+     "2. Hauptmietzins: 680,00 Euro monatlich netto (Richtwert, Lagezuschlag 3,00 Euro je m² ausgewiesen).",
+     "3. Dauer: befristet auf 48 Monate; die Mieterin verzichtet 24 Monate auf ihr Kündigungsrecht (Frist 3 Monate).",
+     "4. Die Vermieterin kann den Vertrag jederzeit ohne Angabe von Gründen kündigen.",
+     "5. Kaution: 2.040,00 Euro (drei Monatsmieten), auf dem Girokonto der Vermieterin, unverzinst.",
+     "6. Wertsicherung: Der Zins erhöht sich mit dem Verbraucherpreisindex, er sinkt nie.",
+     "7. Betriebskosten: Wasser, Rauchfangkehrung, Kanal, Müll, Beleuchtung, Feuerversicherung, Hausbetreuung, Abgaben und eine Reparaturrücklage.",
+     "8. Die Erhaltung der mitvermieteten Gastherme trägt die Mieterin.",
+     "9. Die Mieterin hat bei Rückgabe die Wände auszumalen.",
+     "10. Die Mieterin trägt die Kosten der Vertragserrichtung (480,00 Euro).",
+     "11. Die Mieterin verzichtet auf Zinsminderung bei Unbrauchbarkeit.",
+     "12. Die Mieterin zahlt der Vormieterin 4.500,00 Euro für die Einbauküche (Zeitwert 1.800,00 Euro, Übersiedlung 300,00 Euro).",
+     "13. Die Betriebskosten werden jährlich bis 30. Juni abgerechnet; Einsicht in die Belege wird gewährt.",
+     "14. Die Mieterin trägt alle sonstigen Aufwendungen, die mit dem Gebrauch in Zusammenhang stehen.",
+     "15. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien."]
+
+/-- **Der zulässige Mustervertrag:** gleicher Sachverhalt, aber fünf Jahre befristet, zulässige Klauseln. -/
+def musterVertrag : Vertrag :=
+  { abschluss := ⟨2026, 3, 1⟩
+    vermieterUnternehmer := true
+    mieterVerbraucher := true
+    mietobjekt := some "Wien, Top 12, 60 m² (Gründerzeithaus, Baubewilligung 1890)"
+    zins := zinsAltbauWien 47500
+    dauer := some (.befristet 60 true 12 3)
+    kaution := some ⟨142500, .fruchtbringendMitZinsen⟩
+    wertsicherung := .gesetzlichesModell
+    betriebskosten := [.wasser, .rauchfangKanalUnrat, .beleuchtung, .feuerversicherung, .hausbetreuung,
+      .oeffentlicheAbgaben]
+    ausmalen := .uebermaessigeAbnutzung
+    abloesen := [{ art := .uebernahmeAbloese, leistung := 150000, gegenleistung := 150000 }]
+    nummern := formularNummern }
+
+#eval IO.println formularText
+#eval IO.println (bericht "Mietvertrag Top 12 mit Mängeln (Beispielvertrag)" beispielVertrag)
+#eval IO.println (bericht "Mustervertrag Top 12 (zulässig)" musterVertrag)
+#eval IO.println (bericht "Beispielvertrag, Abschluss am 31. 12. 2025 (alte Rechtslage)"
+  { beispielVertrag with abschluss := ⟨2025, 12, 31⟩ })
+
+/-! ## Die Beispiele als Theoreme -/
+
+/-- **Frage und Antwort zum Mustervertrag:** Der zulässige Mustervertrag hat keinen Mangel, also einen
+    leeren Bericht. -/
+theorem muster_zulaessig : maengel musterVertrag = [] ∧ befunde musterVertrag = [] ∧
+    zulaessig musterVertrag = true := by
+  decide
+
+/-- Das Formular mit Mängeln hat vierzehn Mängel, darunter die unten genannten. -/
+theorem beispiel_vierzehn_befunde : (befunde beispielVertrag).length = 14 := by
+  decide
+
+/-- Die Mängel des Formulars im Einzelnen (in der Reihenfolge des Berichts). -/
+theorem beispiel_maengel :
+    maengel beispielVertrag =
+      [.mieterKuendigungsrechtEingeschraenkt, .vermieterKuendigungUnzulaessig, .kautionNichtFruchtbringend,
+       .thermeUeberwaelzung, .betriebskostenAusserhalbKatalog, .vertragserrichtungskosten,
+       .zinsminderungsverzicht, .ausmalpflichtNichtig, .klauselIntransparent,
+       .hauptmietzinsUeberHoechstzins, .einseitigeWertsicherung, .wertsicherungWeichtAb,
+       .befristungZuKurz, .abloeseVerboten] := by
+  decide
+
+/-- **Der Zins im Beispiel:** Die Befristung von 48 Monaten wirkt nicht (zu kurz, § 29 Abs 1 Z 3 lit b
+    MRG), daher gibt es keinen Abschlag; der Höchstzins ist 634,20 Euro, und die Mehrzahlung beträgt
+    45,80 Euro im Monat. -/
+theorem beispiel_zins :
+    befristungWirksam beispielVertrag = false ∧
+    Pruefungen.Mietzins.hoechst (zuP9 beispielVertrag) false = some 63420 := by
+  decide
+
+/-- **Gleicher Vertrag nach altem Recht:** Am 31. Dezember 2025 geschlossen, ist die Befristung von
+    48 Monaten lang genug (drei Jahre), es gibt also keinen Mangel zur Dauer; der Abschlag nach § 16 Abs 7
+    MRG wird nun angesetzt (Höchstzins 475,65 Euro) und der Mehrbetrag steigt auf 204,35 Euro. -/
+theorem beispiel_alte_rechtslage :
+    befristungWirksam { beispielVertrag with abschluss := ⟨2025, 12, 31⟩ } = true ∧
+    Mangel.befristungZuKurz ∉ maengel { beispielVertrag with abschluss := ⟨2025, 12, 31⟩ } ∧
+    Pruefungen.Mietzins.hoechst (zuP9 { beispielVertrag with abschluss := ⟨2025, 12, 31⟩ }) true
+      = some 47565 := by
+  decide
+
+/-- **Die Beispiele der Prüfung 2:** (a) Der Muster-Mietvertrag der Prüfung 2 (fünf Jahre, zweiseitige
+    Wertsicherung) ist als strukturierter Vertrag mängelfrei, (b) die vier Jahre beim Unternehmer sind zu
+    kurz, beim privaten Vermieter nicht, (c) der Klassiker aus Ausmalen, Therme und Vertragserrichtung
+    findet alle drei Mängel (§ 3 Abs 2 Z 2a, RS0112440, RS0020760), (d) die einseitige Wertsicherung mit
+    24 Monaten Verzicht findet beide Mängel der Prüfung 2 und dazu die Abweichung vom Modell des
+    Mieten-Wertsicherungsgesetzes aus Prüfung 9. -/
+theorem beispiele_pruefung2 :
+    maengel musterVertrag = [] ∧
+    maengel { musterVertrag with dauer := some (.befristet 48 true 12 3) } = [.befristungZuKurz] ∧
+    maengel { musterVertrag with vermieterUnternehmer := false, dauer := some (.befristet 48 true 12 3) }
+      = [] ∧
+    maengel { musterVertrag with thermeAufMieter := true, vertragserrichtungCent := 30000,
+                                 ausmalen := .pauschalBeiRueckgabe } =
+      [.thermeUeberwaelzung, .vertragserrichtungskosten, .ausmalpflichtNichtig] ∧
+    maengel { musterVertrag with dauer := some (.befristet 60 true 24 3), wertsicherung := .nurNachOben } =
+      [.mieterKuendigungsrechtEingeschraenkt, .einseitigeWertsicherung, .wertsicherungWeichtAb] := by
+  decide
+
+/-- **Die Beispiele der Prüfung 9:** der Muster-Mietzins ist zulässig, 650 Euro sind zu hoch, 600 Euro
+    vergessen bei Befristung den Abschlag (beim unbefristeten Vertrag wären sie in Ordnung). -/
+theorem beispiele_pruefung9 :
+    maengel { musterVertrag with zins := zinsAltbauWien 65000 } = [.hauptmietzinsUeberHoechstzins] ∧
+    maengel { musterVertrag with zins := zinsAltbauWien 60000 } = [.befristungsabschlagNichtBeachtet] ∧
+    maengel { musterVertrag with zins := zinsAltbauWien 60000, dauer := some .unbefristet } = [] := by
+  decide
+
+/-- **Jede Klausel lässt sich ersetzen:** Im Beispiel beseitigt die Ersatzklausel genau den Mangel der
+    Klauselart; sonst bleibt alles, wie es ist (Beispiel für `ersetze_monoton`). -/
+theorem beispiel_ersetzen :
+    maengel (ersetze .vertragserrichtung beispielVertrag) =
+      (maengel beispielVertrag).filter (· ≠ .vertragserrichtungskosten) ∧
+    maengel (ersetze .abloese beispielVertrag) =
+      (maengel beispielVertrag).filter (· ≠ .abloeseVerboten) := by
+  decide
+
+/-- **Alle Klauseln ersetzt:** Wer jede Klauselart durch ihre Ersatzklausel ersetzt (hier der Reihe nach
+    für alle Klauselarten des Formulars außer Zins und Befristung), behält als Mängel nur noch die
+    des Zinses und der Befristung. -/
+theorem beispiel_alle_ersetzt :
+    maengel (formularNummern.foldl (fun v p => ersetze p.1 v) beispielVertrag) =
+      [.hauptmietzinsUeberHoechstzins] := by
+  decide
+
+end AustrianLawLean.Pruefungen.Mietvertragscheck

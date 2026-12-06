@@ -663,3 +663,5 @@ import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.StVO.Verkehrsfremd
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
+import AustrianLawLean.Fragen.Mietvertragscheck
+import AustrianLawLean.Pruefungen.Mietvertragscheck

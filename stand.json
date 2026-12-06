@@ -925,9 +925,11 @@
       "dateien": [
         "AustrianLawLean/Faelle/Altbauwohnung.lean",
         "AustrianLawLean/Fragen/Miete.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Anwendungsbereich.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -937,8 +939,10 @@
       "nummer": "3",
       "dokumentnummer": "NOR40167127",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -948,8 +952,10 @@
       "nummer": "16b",
       "dokumentnummer": "NOR40118719",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -960,9 +966,11 @@
       "dokumentnummer": "NOR40008322",
       "dateien": [
         "AustrianLawLean/Faelle/Mietshaus.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/GrStG/Steuer.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -976,9 +984,11 @@
       ],
       "notiz": "Altfassung NOR40105102 (bis 2025-12-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -988,9 +998,11 @@
       "nummer": "30",
       "dokumentnummer": "NOR40026135",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Kuendigung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -1001,9 +1013,11 @@
       "dokumentnummer": "NOR40274264",
       "dateien": [
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/KSchG/Klauseln.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietzins.lean"
       ]
     },
@@ -1014,8 +1028,10 @@
       "nummer": "879",
       "dokumentnummer": "NOR12018602",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -1025,8 +1041,10 @@
       "nummer": "1096",
       "dokumentnummer": "NOR12018825",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -5923,10 +5941,12 @@
       "nummer": "16",
       "dokumentnummer": "NOR40273694",
       "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietzins.lean",
         "AustrianLawLean/MRG/Wertsicherung.lean",
-        "AustrianLawLean/Pruefungen/Mietzins.lean",
-        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
       ],
       "notiz": "geltend seit 1.1.2026 (5. MILG)"
     },
@@ -5937,8 +5957,10 @@
       "nummer": "27",
       "dokumentnummer": "NOR40021888",
       "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Abloese.lean",
-        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -6008,10 +6030,12 @@
       "nummer": "1",
       "dokumentnummer": "NOR40274266",
       "dateien": [
-        "AustrianLawLean/MRG/Wertsicherung.lean",
-        "AustrianLawLean/Pruefungen/Mietzins.lean",
         "AustrianLawLean/Faelle/Altbauwohnung.lean",
-        "AustrianLawLean/Fragen/Miete.lean"
+        "AustrianLawLean/Fragen/Miete.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
       ],
       "notiz": "Mieten-Wertsicherungsgesetz, BGBl. I Nr. 114/2025, in Kraft seit 1.1.2026"
     },
@@ -6033,9 +6057,11 @@
       "nummer": "4",
       "dokumentnummer": "NOR40274269",
       "dateien": [
+        "AustrianLawLean/Faelle/Altbauwohnung.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Wertsicherung.lean",
-        "AustrianLawLean/Pruefungen/Mietzins.lean",
-        "AustrianLawLean/Faelle/Altbauwohnung.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Pruefungen/Mietzins.lean"
       ]
     },
     {
@@ -19459,6 +19485,18 @@
         "AustrianLawLean/StVO/Verkehrsfremd.lean"
       ],
       "notiz": "Anzeige von Versammlungen unter freiem Himmel, drei Tage"
+    },
+    {
+      "kurz": "MRG",
+      "gesetzesnummer": "10002531",
+      "art": "§",
+      "nummer": "49k",
+      "dokumentnummer": "NOR40273697",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ],
+      "notiz": "Abs 4: § 29 nF gilt für Verträge nach dem 31.12.2025; Wortlaut zitiert"
     }
   ],
   "judikatur": [
@@ -19560,8 +19598,10 @@
       "norm": "MRG §29",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ],
       "gesichtet": []
     },
@@ -19587,8 +19627,10 @@
       "norm": "MRG §16b",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertrag.lean"
+        "AustrianLawLean/Pruefungen/Mietvertrag.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ],
       "gesichtet": []
     },
@@ -20245,8 +20287,10 @@
       "norm": "MRG §16",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietzins.lean",
-        "AustrianLawLean/MRG/Wertsicherung.lean"
+        "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -20263,7 +20307,9 @@
       "norm": "MRG §27",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/MRG/Abloese.lean"
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/MRG/Abloese.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -21379,7 +21425,9 @@
       "norm": "KSchG §6",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KSchG/Klauseln.lean"
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/KSchG/Klauseln.lean",
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
     {
@@ -23208,6 +23256,33 @@
       "dateien": [
         "AustrianLawLean/StVO/Verkehrsfremd.lean",
         "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §879",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
       ]
     }
   ],

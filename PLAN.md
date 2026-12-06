@@ -701,7 +701,7 @@ Review (Skill), dann Push.
   verkehrsfremde Straßenbenützung (§ 82 StVO, Menschenansammlungen, Flugblätter, Infostände) und ihr
   Verhältnis zur Versammlungs- und Meinungsfreiheit (§ 86 StVO, Art 10 EMRK). Anschluss:
   `Faelle/Versammlung` (Fall 7.2), `StGG/Grundrechte`, `EMRK/Eingriff`, `SPG/`. *Lieferung:* Fall 7.13.
-- **AP 99 — Der Mietvertrags-Check als Anwendung der Bibliothek (MRG, ABGB, KSchG, MieWeG, RichtWG):**
+- ~~**AP 99 — Der Mietvertrags-Check als Anwendung der Bibliothek (MRG, ABGB, KSchG, MieWeG, RichtWG):**~~ Erledigt (`Fragen/Mietvertragscheck.lean`, `Pruefungen/Mietvertragscheck.lean`). Offen: Die Wertungen (Transparenz, Gröblichkeit) sind Parameter. Befristungsabschlag nur bei wirksamer Befristung (Lesart, keine Entscheidung gelesen). Erneuerung und Verlängerung der Befristung (§ 49k Abs 4 MRG) nicht modelliert, nur der Abschlusstag. Teilanwendungsbereich und Vollausnahme nur soweit Prüfung 2 und 9 sie kennen. Rechtssätze sind eine Auswahl; zu Einzelmängeln (Zinsminderungsverzicht, Kündigungsverzicht, § 30 Abs 3) wurde kein Rechtssatz gelesen. Kautionsmonatsmieten werden aus Betrag und Zins ganzzahlig gerundet. Fristende ohne Hemmung. *Ursprünglicher Plan:*
   Grundlage für das technische Paper (Abschnitt „Papers“). Prüfung 2 (`Pruefungen/Mietvertrag`) und
   Prüfung 9 (`Pruefungen/Mietzins`) werden zu einer Gesamtprüfung zusammengeführt, die auf der Bibliothek
   aufbaut statt vorgefertigte Wahrheitswerte abzufragen: Anwendungsbereich aus Tatsachen abgeleitet
