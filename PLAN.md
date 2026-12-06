@@ -701,6 +701,40 @@ Review (Skill), dann Push.
   verkehrsfremde Straßenbenützung (§ 82 StVO, Menschenansammlungen, Flugblätter, Infostände) und ihr
   Verhältnis zur Versammlungs- und Meinungsfreiheit (§ 86 StVO, Art 10 EMRK). Anschluss:
   `Faelle/Versammlung` (Fall 7.2), `StGG/Grundrechte`, `EMRK/Eingriff`, `SPG/`. *Lieferung:* Fall 7.13.
+- **AP 99 — Der Mietvertrags-Check als Anwendung der Bibliothek (MRG, ABGB, KSchG, MieWeG, RichtWG):**
+  Grundlage für das technische Paper (Abschnitt „Papers“). Prüfung 2 (`Pruefungen/Mietvertrag`) und
+  Prüfung 9 (`Pruefungen/Mietzins`) werden zu einer Gesamtprüfung zusammengeführt, die auf der Bibliothek
+  aufbaut statt vorgefertigte Wahrheitswerte abzufragen: Anwendungsbereich aus Tatsachen abgeleitet
+  (`MRG/Anwendungsbereich`: Baujahr, Gebäudeart, Förderung), anwendbare Fassung aus dem Tag des
+  Vertragsabschlusses (Mindestbefristung drei oder fünf Jahre seit 1. 1. 2026, MieWeG), Klauseln
+  strukturiert (Befristung und Kündigungsverzicht in Monaten, Kaution in Cent und Veranlagung,
+  Betriebskosten als Liste gegen § 21 MRG, Wertsicherung nach MieWeG und KSchG, Ausmalpflicht mit Umfang,
+  Vertragserrichtungskosten als Betrag), Mietzinshöhe über Prüfung 9. Rechtsfolgen und Fristen:
+  Rückforderung nach § 27 MRG und ihre Verjährung, Geltendmachung der Zinsüberschreitung (§ 16 Abs 8),
+  Anschluss an AP 96 (`ABGB/VerjaehrungHemmung`). Jeder Mangel nennt seine Norm mit RIS-Dokumentnummer
+  und, wo vorhanden, den OGH-Rechtssatz (Satz: die Zuordnung ist total). Metasätze: Abwärtsverträglichkeit
+  mit den Beispielen der Prüfungen 2 und 9, Monotonie (eine unzulässige Klausel zu streichen, erzeugt
+  keinen neuen Mangel), Stichtagsabhängigkeit (derselbe Vertrag vor und nach dem 1. 1. 2026). Ein
+  vollständiges erfundenes Mustervertragsformular mit etwa fünfzehn Klauseln und ein lesbarer Prüfbericht
+  (`#eval`). Anschluss: `MRG/`, `RichtWG/`, `KSchG/Klauseln`, `ABGB/`, Prüfungen 2 und 9. *Lieferung:*
+  Prüfung 10.
+
+### Papers (seit 6. 12. 2026)
+
+Zwei deutsche Papers in LaTeX (A4, KOMA-Script `scrartcl`, Fußnotenzitate mit `biblatex-jura2`), Autoren
+Harald Schilly und Claude (Opus 5.5), Veröffentlichung auf aiXiv wie im Schwesterprojekt
+`math-convex-analysis` (`paper/aixiv-new-version.sh`, PDF per CI auf ein Tag `paper-vN.M`). Hochgeladen
+wird erst nach Haralds Freigabe.
+
+- **Technisches Paper (`paper/`):** Die Bibliothek als Grundlage, wie Mathlib für die Mathematik (Aufbau,
+  Fassungen und Stichtage, Fristen, Geld in Cent, Wertungen als Parameter, Lesarten, Quellendisziplin,
+  Spannungen, Reviews), und der Mietvertrags-Check (AP 99) als Anwendung; Grenzen; Zahlen mit Commit-Stand.
+  Danach ein unabhängiges Review des Papers.
+- **Literatur-Paper (`Literatur/<kurzname>/`):** Ein frei zugänglicher Aufsatz, der an vorhandene Module
+  oder offene Issues anschließt und eine Argumentationskette hat, wird formalisiert: Prämissen als
+  Annahmen, Folgerungen als Sätze, Abgleich mit Modell und Rechtsprechung. Der Aufsatz ist Gegenstand der
+  Untersuchung, nie Beleg (Regel in AGENTS.md vor dem Start). Zuerst sucht ein Agent drei bis fünf
+  Kandidaten, Harald wählt.
 
 ### Empfohlene Reihenfolge
 
