@@ -235,7 +235,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Rechtsprechung sagt, wird im RIS selbst nachgelesen, bevor es ins Modell kommt. Zitate aus dem Aufsatz
    bleiben kurz, wörtlich und mit Seitenangabe; nur frei lizenzierte Aufsätze (etwa CC BY) werden verwendet.
 
-10. **Zusammenarbeit mit Harald.** Harald wird geduzt. Er gibt die Richtung vor und entscheidet, was
+10. **Zusammenarbeit mit Harald.** Harald gibt die Richtung vor und entscheidet, was
    veröffentlicht wird. Subagenten (Sonnet) laufen in der Regel nacheinander; parallel nur, wenn Harald es
    will und die Dateien getrennt sind (dann jeder mit `BEGRENZT_MAX=5G` und nur eigene Module bauen).
    Reviews kommen gesammelt, wenn die Breite steht (Abschnitt 4 oben), neue Pakete gelten bis dahin als
