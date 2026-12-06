@@ -2406,6 +2406,7 @@
       "nummer": "99",
       "dokumentnummer": "NOR40280099",
       "dateien": [
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
         "AustrianLawLean/Faelle/Lenkerauskunft.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
@@ -2413,7 +2414,8 @@
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
-        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
       ]
     },
     {
@@ -6943,7 +6945,10 @@
       "nummer": "2",
       "dokumentnummer": "NOR40193087",
       "dateien": [
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/VersG/Begriff.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -6965,7 +6970,8 @@
       "nummer": "13",
       "dokumentnummer": "NOR40193089",
       "dateien": [
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -19362,6 +19368,97 @@
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean"
       ]
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12004654",
+      "dateien": [
+        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ],
+      "notiz": "nur Wortlaut zitiert; der Begriff „Versammlung“ steht nicht im Gesetz"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12004655",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ],
+      "notiz": "nur Ausnahme zur Wahlzeit"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12004656",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ],
+      "notiz": "Ausnahmen für Feste, Umzüge, Kultus"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12004662",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ],
+      "notiz": "Abs 1 (Verlassenspflicht aller Anwesenden)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40139171",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ],
+      "notiz": "Fassung ab 1. 9. 2012: Geldstrafe bis 720 Euro, Arrest bis sechs Wochen"
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12155433",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ],
+      "notiz": "Abs 1, 3 und 5 zitiert; Spannung zur Rsp (politische Flugblätter)"
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40193330",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+      ],
+      "notiz": "nur genannt (Prüfung des Vorhabens), nicht modelliert"
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12146681",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+      ],
+      "notiz": "Anzeige von Versammlungen unter freiem Himmel, drei Tage"
     }
   ],
   "judikatur": [
@@ -23015,6 +23112,102 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Begriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §86",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
       ]
     }
   ],

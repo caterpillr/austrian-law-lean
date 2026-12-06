@@ -693,6 +693,14 @@ Review (Skill), dann Push.
   Mautschuldner und Haftung bei der Ersatzmaut (BStMG), restliche Absätze des § 134 KFG mit Strafrahmen,
   Abmeldung und Rückgabe der Tafeln. Anschluss: AP 90 (`KFG/Zulassung`, `KFG/Zulassungsbesitzer`,
   `KFG/Lenkerauskunft`, `KFG/Strafen`), `BStMG/`, `VStG/`. *Lieferung:* Fall 6.18.
+- ~~**AP 98 — Versammlung und Einzelkundgebung (VersG 1953, StVO § 82, Art 12 StGG, Art 11 EMRK):**~~ Erledigt (`Faelle/Einzelkundgebung.lean`, `Fragen/Kundgebung.lean`, `StVO/Verkehrsfremd.lean`, `VersG/Anzeige.lean`, `VersG/Begriff.lean`). Offen: Keine Entscheidung zur Mindestzahl gefunden (Parameter `mindestpersonen`, Untergrenze 2). Keine Entscheidung zur Strafbarkeit der unterlassenen Anzeige bei Spontanversammlungen (im Modell offen). VfSlg 11.866/1988, 17.600/2005, 15.170/1998 und 20.610/2023 nicht gelesen. § 4 VersG (Wahlbesprechung) ohne Rsp. Aktueller Anlass als Merkmal der Ausnahme nach 92/02/0204 (95/02/0291) nicht modelliert. § 82 Abs 5 liest „oder“ wörtlich, ohne geprüfte Rsp. Bannmeile, Ordner, § 6 Abs 2 und § 19a VersG sowie die Untersagung nach § 6 nur in Fall 7.2. *Ursprünglicher Plan:*
+  Versammlungsbegriff nach der Rechtsprechung des VfGH (Zusammenkunft mehrerer Menschen, gemeinsames
+  Wirken, Assoziation; VfGH B706/89, V1/2018), Abgrenzung zur Einzelkundgebung und zur bloßen
+  Meinungskundgabe mehrerer, Spontanversammlung, Anzeigepflicht (§ 2: 48 Stunden, Inhalt, Ausnahmen wie
+  § 5), Veranstalter und Strafen (§ 19), Untersagung und Auflösung (§§ 6, 13, 14), Bewilligungspflicht für
+  verkehrsfremde Straßenbenützung (§ 82 StVO, Menschenansammlungen, Flugblätter, Infostände) und ihr
+  Verhältnis zur Versammlungs- und Meinungsfreiheit (§ 86 StVO, Art 10 EMRK). Anschluss:
+  `Faelle/Versammlung` (Fall 7.2), `StGG/Grundrechte`, `EMRK/Eingriff`, `SPG/`. *Lieferung:* Fall 7.13.
 
 ### Empfohlene Reihenfolge
 

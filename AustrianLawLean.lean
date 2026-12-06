@@ -658,3 +658,8 @@ import AustrianLawLean.KFG.Kennzeichen
 import AustrianLawLean.KFG.Mietfahrzeug
 import AustrianLawLean.KFG.Strafrahmen
 import AustrianLawLean.KFG.Zulassungsstelle
+import AustrianLawLean.Faelle.Einzelkundgebung
+import AustrianLawLean.Fragen.Kundgebung
+import AustrianLawLean.StVO.Verkehrsfremd
+import AustrianLawLean.VersG.Anzeige
+import AustrianLawLean.VersG.Begriff

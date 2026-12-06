@@ -194,3 +194,7 @@ bewiesenen Satz in Lean. Was „im Modell“ gilt, hängt an den Annahmen der je
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
+
+## Neu, noch nicht eingeordnet
+
+- **Eine einzelne Person ist nach der Definition keine Versammlung, auch das Schild auf dem Gehsteig braucht keine Anzeige.** Die Rechtsprechung definiert die Versammlung als „Zusammenkunft mehrerer Menschen“ mit der Absicht gemeinsamen Wirkens; daraus folgt, dass eine einzelne Person unter keiner Wertung der Mindestzahl eine Versammlung ist und nie nach § 19 VersG wegen fehlender Anzeige bestraft werden kann (`einzelperson_keine_versammlung`, `einzelperson_nie_nach_paragraph19`). Das ist eine Folgerung aus der Definition, keine Entscheidung über den Einzelnen: B706/89 betraf fünf Personen mit Plakaten, die nur ihre Meinung mitteilten, und auch sie waren keine Versammlung (`b706_89_fuenf_personen_keine_versammlung`). Eine Versammlung braucht dagegen keine Bewilligung nach § 82 StVO, nur die Anzeige (`versammlung_nie_bewilligung82`), und eine einzelne Person mit politischen Flugblättern auf dem Gehsteig braucht sie nach VwGH 92/02/0204 auch nicht, obwohl der Wortlaut sie erfasst (`rsp_enger_als_wortlaut`); auf der Fahrbahn schon (`variante_d_fahrbahn`). Im Modell, ohne die Frage der Spontanversammlung.
