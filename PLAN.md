@@ -687,7 +687,7 @@ Review (Skill), dann Push.
   Feiertagsverschiebung nach § 903 Satz 3, Judikatsschuld (§ 1478 Satz 2), Gewährleistungsfristen im
   Vergleich (§ 933, VGG). Anschluss: AP 84 (`ABGB/Verjaehrung`), `ABGB/Schadenersatz`,
   `FAGG/Verbraucherkauf` (Gewährleistung), `ZPO/`. *Lieferung:* Fall 4.14.
-- **AP 97 — Kennzeichen, Mietfahrzeuge und Maut beim Zulassungsbesitzer (KFG, BStMG):** Kennzeichen und
+- ~~**AP 97 — Kennzeichen, Mietfahrzeuge und Maut beim Zulassungsbesitzer (KFG, BStMG):**~~ Erledigt (`BStMG/Mautschuldner.lean`, `Faelle/Mietwagenurlaub.lean`, `Fragen/KennzeichenMiete.lean`, `KFG/Kennzeichen.lean`, `KFG/Mietfahrzeug.lean`, `KFG/Strafrahmen.lean`, `KFG/Zulassungsstelle.lean`). Offen: Rechtsprechung zum Autovermieter als Mautschuldner (BStMG § 4) und zur Straflosigkeit des Lenkers bei Zahlung durch den Zulassungsbesitzer fehlt; Mautordnung nicht gelesen (Rechtsnatur offen); VfGH G 180/2023 zu § 19 nicht gelesen; Vermietung gleich Überlassen nach § 23 ungeprüft; Probefahrt-, Überstellungs- und historische Kennzeichen; Verfahren der Entziehung von Kennzeichen. *Ursprünglicher Plan:* Kennzeichen und
   Kennzeichentafeln (§§ 48, 49 KFG: Wunschkennzeichen, Hinterlegung, Verlust), Zulassungsstellen (§§ 40
   bis 40b), Wechselkennzeichen, Mieter als Auskunftspflichtiger (§ 103a), Zulassungsbesitzer als
   Mautschuldner und Haftung bei der Ersatzmaut (BStMG), restliche Absätze des § 134 KFG mit Strafrahmen,

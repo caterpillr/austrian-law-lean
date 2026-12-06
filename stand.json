@@ -2521,8 +2521,13 @@
       "notiz": "Nur Abs 37 in der Fassung ab 2027-05-19 (NOR40279611, Übergang zu § 57a Abs 3) ist zitiert und in KFG/Begutachtung.lean modelliert.",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
-        "AustrianLawLean/KFG/Begutachtung.lean"
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "historisch": [
+        "NOR40279611"
       ]
     },
     {
@@ -2533,7 +2538,9 @@
       "dokumentnummer": "NOR40279606",
       "notiz": "Nur Abs 51 Z 2 (Inkrafttreten § 57a Abs 3 am 19. Mai 2027) ist zitiert.",
       "dateien": [
-        "AustrianLawLean/KFG/Begutachtung.lean"
+        "AustrianLawLean/KFG/Begutachtung.lean",
+        "AustrianLawLean/KFG/Strafrahmen.lean",
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
       ]
     },
     {
@@ -17395,7 +17402,9 @@
       "nummer": "11",
       "dokumentnummer": "NOR40272738",
       "dateien": [
-        "AustrianLawLean/BStMG/Vignette.lean"
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
     {
@@ -17425,7 +17434,9 @@
       "nummer": "19",
       "dokumentnummer": "NOR40272742",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautprellerei.lean"
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ],
       "notiz": "Abfrage mit Datum 2027-01-01: dieselbe Fassung"
     },
@@ -17436,7 +17447,9 @@
       "nummer": "20",
       "dokumentnummer": "NOR40256531",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautprellerei.lean"
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
     {
@@ -17456,7 +17469,9 @@
       "nummer": "23",
       "dokumentnummer": "NOR40033318",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautprellerei.lean"
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
     {
@@ -18706,9 +18721,11 @@
       "nummer": "103",
       "dokumentnummer": "NOR40253991",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
-        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
       ],
       "notiz": "Abs 1 Z 1, 2 lit e, 3, Abs 2 und 9 zitiert"
     },
@@ -18730,11 +18747,16 @@
       "nummer": "134",
       "dokumentnummer": "NOR40279612",
       "dateien": [
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
         "AustrianLawLean/KFG/Strafen.lean",
-        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+        "AustrianLawLean/KFG/Strafrahmen.lean"
       ],
-      "notiz": "Abs 1 bis 5 (gekürzt)"
+      "notiz": "Abs 1 bis 5 (gekürzt)",
+      "historisch": [
+        "NOR40269383"
+      ]
     },
     {
       "kurz": "VStG",
@@ -19174,6 +19196,155 @@
       "dokumentnummer": "NOR12019243",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40251887",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "notiz": "nur Begriffsbestimmung zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40279586",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "Fassung ab 30. Juli 2026 (BGBl I Nr 79/2026)",
+      "historisch": [
+        "NOR40251936"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40277022",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40277023",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40279588",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "Fassung ab 30. Juli 2026 mit neuen Deckkennzeichen-Regeln",
+      "historisch": [
+        "NOR40263451"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40277029",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ],
+      "notiz": "seit 24. April 2026 nur Ressortbezeichnung geändert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40277030",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "103a",
+      "dokumentnummer": "NOR40034359",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KDV",
+      "gesetzesnummer": "10011385",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40267383",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ],
+      "notiz": "Abs 6 Z 3 bis 5 und Abs 8"
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40033298",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40033299",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40272741",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
+      ],
+      "notiz": "Mautordnung"
+    },
+    {
+      "kurz": "BStMG 2002",
+      "gesetzesnummer": "20002090",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40272746",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
       ]
     }
   ],
@@ -22145,7 +22316,8 @@
       "norm": "BStMG 2002 §20",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautprellerei.lean"
+        "AustrianLawLean/BStMG/Mautprellerei.lean",
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
       ]
     },
     {
@@ -22778,6 +22950,55 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean",
+        "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Mietfahrzeug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §48a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Kennzeichen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §40b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsstelle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Mautschuldner.lean"
       ]
     }
   ],
