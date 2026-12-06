@@ -199,7 +199,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    auseinandergehen, Gerichte verschieden entscheiden, Unionsrecht verdrängt), kommt ein Eintrag in den
    Kopf des Moduls, Abschnitt `## Spannungen`. `site/build.py` sammelt sie auf die Seite „Spannungen“
    (je Spannung eine Unterseite, nach Hauptthema geordnet; ein neues Gesetzesverzeichnis braucht einen Eintrag in
-   `SPANNUNG_GRUPPE`, sonst steht die Spannung unter „Weitere“).
+   `THEMA_GESETZ` in `site/build.py`, sonst steht es auf allen Seiten unter „Weitere“).
    Nur Belegtes: Wortlaut und Entscheidung (bzw. Materialien) im Original zitiert. Der Eintrag stellt
    fest und urteilt nicht. Format:
 

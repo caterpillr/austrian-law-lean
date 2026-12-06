@@ -56,7 +56,8 @@ SEITEN = [
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
-MIT_INHALTSVERZEICHNIS = ("befunde.html", "spannungen.html", "fragen.html", "plan.html")
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+                          "pruefungen.html", "plan.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -133,20 +134,70 @@ def spannungen() -> list[dict]:
     return eintraege
 
 
-# Hauptthema einer Spannung: nach dem Gesetzesverzeichnis des Moduls, Ausnahmen je Datei. Die Gruppen sind
-# dieselben wie bei Fällen und Fragen (`FALL_GRUPPEN`). Ein Modul ohne Eintrag landet unter „Weitere“.
-SPANNUNG_GRUPPE = {
-    "ABGB": 4, "ASVG": 2, "ArbVG": 2, "BAG": 2, "EFZG": 2, "GlBG": 2, "MSchG": 2, "UrlG": 2, "AngG": 2,
-    "AZG": 2, "AVRAG": 2, "SchUG": 2, "Grundlagen": 7, "IO": 5, "KFG": 6, "KSchG": 4, "PRG": 4, "SPG": 6,
-    "StVO": 6, "TSchG": 6, "VersG": 7, "VersVG": 4, "WiEReG": 5, "MRG": 3, "WEG": 3,
+# --- Themen: eine Zuordnung für alle Seiten (Inhalt, Befunde, Spannungen, Fragen, Fälle, Prüfungen) ------
+
+# Die Gruppen 1 bis 7 sind die von Fällen und Fragen (`FALL_GRUPPEN`), 8 sammelt, was keinem Thema gehört.
+THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
+
+# Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
+# Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
+THEMA_GESETZ = {
+    1: "EheG KBGG FLAG PatVG OTPG NAeG UVG VKG AussStrG ErbStG",
+    2: "AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BEinstG BMSVG BPGG "
+       "EFZG GlBG HBeG KJBG MSchG SchPflG SchUG SchZG StudFG UG HSG UrlG SHGG WMG SOHAG NOeKGG "
+       "WrJSchG BgldJSchG",
+    3: "MRG RichtWG WEG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG",
+    4: "ABGB FAGG KSchG PRG VKrG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG MarkSchG NOeFischG OoeFischG "
+       "NOeJagdG OoeJagdG",
+    5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG "
+       "VbVG VerG WiEReG UWG PSG StiftEG OeZG BVergG GebG NoVAG VersStG EKEG URG HAG BgldKFBG",
+    6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
+       "NOeHHG WrTHG TNRSG VOG",
+    7: "BVG EMRK StGG DSG DSGVO NRWO VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG IFG ORFBeitrG ZDG WG "
+       "AHG JN ZPO UrhG MedienG VersG",
+    8: "Grundlagen Faelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen",
 }
-SPANNUNG_GRUPPE_DATEI = {"ABGB/Adoption": 1, "ABGB/Dienstbarkeiten": 3, "ABGB/Miteigentum": 3,
-                         "ABGB/Nachbarrecht": 3}
+THEMA_DATEI = {
+    "ABGB/Adoption": 1, "ABGB/AdoptionEnde": 1, "ABGB/AdoptionWirkung": 1, "ABGB/Erbantritt": 1,
+    "ABGB/Erbrecht": 1, "ABGB/Erbunwuerdigkeit": 1, "ABGB/Erwachsenenschutz": 1,
+    "ABGB/ErwachsenenschutzBehandlung": 1, "ABGB/Name": 1, "ABGB/Obsorge": 1, "ABGB/Schenkungsanrechnung": 1,
+    "ABGB/TestamentForm": 1, "ABGB/TestamentVermaechtnis": 1, "ABGB/TestamentWiderruf": 1,
+    "ABGB/Testierfaehigkeit": 1, "ABGB/Unterhalt": 1, "ABGB/Gesellschaft": 5,
+    "ABGB/Dienstbarkeiten": 3, "ABGB/Miteigentum": 3, "ABGB/Nachbarrecht": 3,
+    "Bauordnung": 3, "Fischerei": 4, "Jagd": 4, "Hundehaltung": 6, "Jugendschutz": 2, "Sozialhilfe": 2,
+    "Rundfunkabgabe": 7,
+}
+# Prüfungen nach dem geprüften Dokument (alle liegen in Pruefungen/, das Verzeichnis sagt also nichts).
+PRUEFUNG_THEMA = {"Vereinsstatuten": 5, "Mietvertrag": 3, "OnlineShopAGB": 4, "Arbeitsvertrag": 2,
+                  "Wohnungskaufvertrag": 3, "Gesellschaftsvertrag": 5, "Rechnung": 5, "Umlaufbeschluss": 3,
+                  "Mietzins": 3, "Mietvertragscheck": 3, "Arbeitsvertragscheck": 2}
+_THEMA_NACH_GESETZ = {g: nr for nr, namen in THEMA_GESETZ.items() for g in namen.split()}
 
 
-def spannung_gruppe(datei: str) -> int:
-    teile = Path(datei).with_suffix("").parts[1:]  # ohne „AustrianLawLean“
-    return SPANNUNG_GRUPPE_DATEI.get("/".join(teile), SPANNUNG_GRUPPE.get(teile[0] if teile else "", 10**6))
+def themen() -> dict[int, str]:
+    return {**FALL_GRUPPEN, **THEMEN_ZUSATZ}
+
+
+def modul_thema(datei: str) -> int:
+    """Hauptthema einer Datei unter AustrianLawLean/ (Pfad mit oder ohne Präfix, mit oder ohne .lean)."""
+    teile = Path(datei).with_suffix("").parts
+    if teile and teile[0] == "AustrianLawLean":
+        teile = teile[1:]
+    return THEMA_DATEI.get("/".join(teile), _THEMA_NACH_GESETZ.get(teile[0] if teile else "", 10**6))
+
+
+def themen_karten_md(eintraege: list[dict], einheit: tuple[str, str]) -> str:
+    """Übersicht als Markdown: je Thema eine Überschrift „## Name“, die Anzahl und Karten. `einheit` ist
+    (Einzahl, Mehrzahl), etwa ("Spannung", "Spannungen"). `sort_key[0]` ist das Thema."""
+    teile = []
+    for nr, name in list(themen().items()) + [(10**6, "Weitere")]:
+        drin = [e for e in eintraege if e["sort_key"][0] == nr]
+        if drin:
+            kopf = name if nr == 10**6 else f"{nr}. {name}"
+            anzahl = f"{len(drin)} {einheit[0] if len(drin) == 1 else einheit[1]}"
+            teile.append(f"## {kopf}\n\n{anzahl}.\n\n{uebersicht_karten_html(drin)}\n")
+    return "\n".join(teile)
 
 
 def spannung_seiten() -> list[dict]:
@@ -161,9 +212,10 @@ def spannung_seiten() -> list[dict]:
         vergeben.add(slug)
         text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
         zurueck = '<p class="quelle"><a href="../spannungen.html">← Alle Spannungen</a></p>\n\n'
-        md = (zurueck + f"# {e['titel']}\n\n**Art:** {art_text}\n\n{text}\n\n"
+        md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(modul_thema(e['datei']), 'Weitere')}*\n\n"
+              f"**Art:** {art_text}\n\n{text}\n\n"
               f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
-        gruppe = spannung_gruppe(e["datei"])
+        gruppe = modul_thema(e["datei"])
         eintraege.append({"sort_key": (gruppe, 0, modul, e["titel"]), "titel": e["titel"],
                           "kurz": f"{modul} · {art_text}", "rel_url": f"spannungen/{slug}.html", "md": md})
     return sorted(eintraege, key=lambda x: x["sort_key"])
@@ -171,15 +223,46 @@ def spannung_seiten() -> list[dict]:
 
 def spannungen_md(seiten: list[dict]) -> str:
     """Übersicht für `<!-- SPANNUNGEN -->`: je Hauptthema eine Überschrift und Karten zu den Unterseiten."""
-    if not seiten:
-        return "*Noch keine Einträge.*"
-    teile = []
-    for nr, name in list(FALL_GRUPPEN.items()) + [(10**6, "Weitere")]:
-        drin = [e for e in seiten if e["sort_key"][0] == nr]
-        if drin:
-            anzahl = f"{len(drin)} Spannung" + ("en" if len(drin) != 1 else "")
-            teile.append(f"## {name}\n\n{anzahl}.\n\n{uebersicht_karten_html(drin)}\n")
-    return "\n".join(teile)
+    return themen_karten_md(seiten, ("Spannung", "Spannungen")) if seiten else "*Noch keine Einträge.*"
+
+
+# --- Inhalt: die Tabelle der README, je Gesetz und Thema eine Unterseite -----------------------------
+
+
+def inhalt_seiten() -> tuple[str, list[dict]]:
+    """Zerlegt den Abschnitt „Inhalt“ der README: Die Zeilen der Modultabelle werden nach Gesetz
+    (Verzeichnis) und Thema gruppiert, je Gruppe eine Unterseite `inhalt/<slug>.html` mit den Zeilen. Die
+    Übersicht zeigt Karten je Thema, danach den Fließtext des Abschnitts."""
+    text = readme_abschnitt("Inhalt")
+    zeilen = text.splitlines()
+    kopf = [z for z in zeilen[:3] if z.startswith("|")][:2]
+    gruppen: dict[tuple[int, str], list[str]] = {}
+    for z in zeilen:
+        m = re.match(r"^\| \[`([^`]+)`\]", z)
+        if not m:
+            continue
+        datei = m.group(1)
+        gesetz = datei.split("/")[0] if "/" in datei else "Allgemein"
+        gruppen.setdefault((modul_thema(datei), gesetz), []).append(z)
+    rest = "\n".join(z for z in zeilen if not z.startswith("|")).strip()
+    seiten = []
+    for (thema, gesetz), reihen in sorted(gruppen.items()):
+        mehrere = sum(1 for (_, g) in gruppen if g == gesetz) > 1
+        titel = f"{gesetz} ({themen().get(thema, 'Weitere')})" if mehrere else gesetz
+        slug = slugify(f"{gesetz}-{thema}" if mehrere else gesetz)
+        namen = [Path(re.match(r"^\| \[`([^`]+)`", r).group(1)).stem for r in reihen]
+        kurz = (f"{len(reihen)} Dateien: " if len(reihen) != 1 else "1 Datei: ") + ", ".join(namen)
+        if len(kurz) > 140:
+            kurz = kurz[:140].rsplit(" ", 1)[0].rstrip(",") + " …"
+        zurueck = '<p class="quelle"><a href="../inhalt.html">← Alles, was erfasst ist</a></p>\n\n'
+        md = (zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+              + "\n".join(kopf + reihen) + "\n\n" + zurueck)
+        seiten.append({"sort_key": (thema, 0, gesetz), "titel": titel, "kurz": kurz,
+                       "rel_url": f"inhalt/{slug}.html", "md": md})
+    uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
+    if rest:
+        uebersicht += "\n## Anmerkungen\n\n" + rest + "\n"
+    return uebersicht, seiten
 
 
 # --- Befunde: Quelle site/befunde.md, je Befund eine Unterseite ------------------------------------
@@ -395,6 +478,7 @@ def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_absch
             "kurz": kurz,
             "rel_url": rel_url,
             "md": seite_md,
+            "quelle_datei": str(datei.relative_to(ROOT)),
         })
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
@@ -493,19 +577,6 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
                           "rel_url": rel_url, "md": md})
     return sorted(eintraege, key=lambda x: x["sort_key"])
-
-
-def gruppierte_karten_html(eintraege: list[dict], gruppen: dict[int, str]) -> str:
-    """Übersichtskarten mit einer Zwischenüberschrift je Themengruppe."""
-    teile = []
-    for nr, name in gruppen.items():
-        drin = [e for e in eintraege if e["sort_key"][0] == nr]
-        if drin:
-            teile.append(f'<h2 id="gruppe-{nr}">{nr}. {html.escape(name)}</h2>\n' + uebersicht_karten_html(drin))
-    rest = [e for e in eintraege if e["sort_key"][0] not in gruppen]
-    if rest:
-        teile.append("<h2>Weitere</h2>\n" + uebersicht_karten_html(rest))
-    return "\n".join(teile)
 
 
 def uebersicht_karten_html(eintraege: list[dict]) -> str:
@@ -637,26 +708,31 @@ def main() -> None:
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
     spannung_liste = spannung_seiten()
+    inhalt_text, inhalt_liste = inhalt_seiten()
+    for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
+        e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
+    pruefungen.sort(key=lambda e: e["sort_key"])
     befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
 
     for quelle, ausgabe, _ in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
-        text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
+        text = text.replace("<!-- INHALT -->", inhalt_text)
+        text = text.replace("<!-- PRUEFUNGEN -->", themen_karten_md(pruefungen, ("Prüfung", "Prüfungen")))
+        text = text.replace("<!-- FRAGEN -->", themen_karten_md(fragen, ("Fragenseite", "Fragenseiten")))
+        text = text.replace("<!-- FAELLE -->", themen_karten_md(faelle, ("Fall", "Fälle")))
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-        body = body.replace("<!-- FRAGEN -->", gruppierte_karten_html(fragen, FALL_GRUPPEN))
-        body = body.replace("<!-- FAELLE -->", gruppierte_karten_html(faelle, FALL_GRUPPEN))
-        body = body.replace("<!-- PRUEFUNGEN -->", uebersicht_karten_html(pruefungen))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
     # Eigene Unterseiten pro Fall und pro Prüfung
     for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
-                              (befunde_liste, "befunde.html")):
+                              (befunde_liste, "befunde.html"),
+                              (inhalt_liste, "inhalt.html")):
         for e in sammlung:
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
