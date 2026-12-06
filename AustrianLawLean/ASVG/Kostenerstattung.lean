@@ -97,7 +97,15 @@ Danach deckelt die Satzung beim Wahlarzt die Erstattung mit dem tatsächlich gez
 
 **Annahmen:** Beträge in Cent; die Erstattung wird auf ganze Cent abgerundet. Beim Wahlarzt gilt für
 ärztliche Hilfe der Satz von 80 Prozent mit der Deckelung durch das tatsächliche Honorar als Regelhöhe der
-gelesenen Satzungen (siehe Satzungen); die Satzung der jeweiligen Kasse kann abweichen. Der Tarif „der
+gelesenen Satzungen (siehe Satzungen); die Satzung der jeweiligen Kasse kann abweichen. Zusätzlich gelesen
+(6. 12. 2026, RIS-Amtliche Verlautbarungen): Satzung der SVS, Fassung avsv Nr. 47/2020 (Anlage 1:
+„Auf die in Vorlage gebrachten saldierten Honorarnoten über geleistete ärztliche Hilfe werden Kostenersätze unter
+Zugrundelegung der […] Honorarordnung […] erbracht“; § 49 Abs 2 für Leistungen ohne Vertrag: „maximal aber in Höhe
+von 80 % der dem Versicherten tatsächlich erwachsenen Kosten“; spätere Änderungen nicht geprüft) und Satzung der
+BVAEB, Fassung avsv Nr. 73/2025 (zur Höhe der Wahlarzterstattung steht im Satzungstext selbst nichts; § 27 Abs 1
+betrifft nur die Feststellung der Arbeitsunfähigkeit). Eine ausdrückliche Deckelung mit dem Honorar wie in der
+Mustersatzung, der WGKK- und der ÖGK-Satzung wurde dort nicht gefunden; offen ist, ob sie sich aus Anhängen
+oder anderen Verlautbarungen ergibt. Der Tarif „der
 entsprechenden Vertragspartner“ ist ein Parameter (Honorarordnung nicht abgebildet, auch nicht die
 vierteljährliche Rechnung und die Bewertungsfaktoren der Satzung).
 

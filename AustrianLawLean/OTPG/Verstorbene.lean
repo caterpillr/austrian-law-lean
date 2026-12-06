@@ -55,6 +55,17 @@ Erläuterungen nennen als Widersprechende nur die Verstorbene oder den Verstorbe
 zu Lebzeiten; Angehörige kommen nicht vor. Sie sagen aber nichts dazu, ob Angehörige eine mündliche Äußerung der
 oder des Verstorbenen wirksam weitergeben können.
 
+Verwaltungsinformation (kein Gesetz, keine Rechtsprechung, nicht bindend): Das Bundesministerium für Arbeit,
+Soziales, Gesundheit, Pflege und Konsumentenschutz schreibt auf `oesterreich.gv.at` (Seite „Widerspruch gegen
+die Organspende“, `https://www.oesterreich.gv.at/themen/gesundheit/organtransplantation/3/Seite.2510007.html`,
+letzte Aktualisierung 30. 7. 2026, am 6. 12. 2026 gelesen): „In Österreich wird ein Widerspruch gegen die
+Organspende definiert als eine Erklärung der betroffenen Person, mit der sie die Organspende ausdrücklich
+ablehnt. Diese Erklärung kann schriftlich ( z.B. ein im Ausweis mitgeführter Zettel) oder mündlich ( z.B.
+bezeugt durch Angehörige) erfolgen.“ und: „Angehörige, die nicht gesetzlich zur Vertretung befugt sind, können
+keinen rechtswirksamen Widerspruch erheben.“ sowie, davon zu unterscheiden, dass „die betroffene Person den
+Widerspruch persönlich und ausdrücklich gegenüber einer/einem Angehörigen erklärt und diese/dieser Angehörige
+den Widerspruch als Botin/Bote überbringt.“
+
 ## Befunde
 
 * **Widerspruch geht vor (`widerspruch_geht_vor`):** Liegt ein wirksamer Widerspruch vor, ist die
@@ -64,9 +75,11 @@ oder des Verstorbenen wirksam weitergeben können.
   Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. Das ist
   ein **Schluss aus dem Wortlaut und dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass
   Angehörige keine Rolle spielen; die Erläuterungen nennen als Widersprechende nur die Verstorbene oder den
-  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer). Ob Angehörige Hinweise auf einen früheren
-  Willen der oder des Verstorbenen geben dürfen (dann wäre es eine Erklärung der oder des
-  Verstorbenen), ist nicht modelliert.
+  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer). Überbringen Angehörige eine
+  mündliche Erklärung der oder des Verstorbenen als Botin oder Bote, ist es eine Erklärung der oder des
+  Verstorbenen, die den Ärzten vorliegt (`muendliche_erklaerung_ueber_angehoerige`, Quelle: Verwaltungsinformation
+  des Ministeriums, siehe oben, keine Rechtsprechung); nicht modelliert ist, wie die Ärztin oder der Arzt die
+  Echtheit prüft.
 * **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter und
   schränkt den gesetzlichen Vertreter nicht auf Minderjährige ein. Nach dem Wortlaut wirkt die
   Erklärung des Vertreters vor dem Tod, wenn sie vorliegt oder eingetragen ist. Ob sie auch bei einer
@@ -96,8 +109,8 @@ dass das Organ medizinisch geeignet ist.
 
 * Die Todesfeststellung selbst (Kriterien, etwa Hirntod): § 5 Abs 2 sagt nur, dass eine Ärztin oder
   ein Arzt „den eingetretenen Tod festgestellt hat“. Die Kriterien stehen nicht im OTPG.
-* Wie dem Arzt bekannt werden muss, dass eine Erklärung „vorliegt“ (etwa mündliche Mitteilung von
-  Angehörigen über einen früheren Willen der Verstorbenen).
+* Wie die Ärztin oder der Arzt prüfen muss, ob eine überbrachte Erklärung echt ist und „vorliegt“ (Beweisfragen);
+  dass eine mündliche, über Angehörige überbrachte Erklärung zählt, steht nur in der Verwaltungsinformation.
 * Wer „gesetzlicher Vertreter“ ist (Eltern, Erwachsenenvertreter) und ob dessen Widerspruch bei
   Volljährigen ohne Entscheidungsfähigkeit gilt; wer das Register-Formular unterfertigt, wenn ein
   Vertreter handelt (§ 6 Abs 2 Satz 2).
@@ -118,7 +131,9 @@ structure Widerspruch where
   /-- § 5 Abs 1 Satz 3: Der gesetzliche Vertreter hat **vor** dem Tod eine Organspende ausdrücklich
       abgelehnt (etwa für ein minderjähriges Kind). -/
   vomVertreterVorTod : Bool := false
-  /-- Angehörige lehnen nach dem Tod ab. Der Wortlaut des § 5 Abs 1 Satz 3 nennt das nicht. -/
+  /-- Angehörige lehnen nach dem Tod aus eigenem Willen ab. Der Wortlaut des § 5 Abs 1 Satz 3 nennt das
+      nicht. Überbringen sie nur eine Erklärung der oder des Verstorbenen, ist das `vomVerstorbenen` mit
+      `liegtAerztenVor`. -/
   vonAngehoerigen : Bool := false
   /-- § 5 Abs 1 Satz 3: Die Erklärung liegt den Ärztinnen und Ärzten vor (in jeder Form). -/
   liegtAerztenVor : Bool := false
@@ -198,6 +213,15 @@ theorem widerspruch_geht_vor (e : Entnahme) (h : e.widerspruch.wirksam = true) :
 theorem angehoerige_ohne_wirkung (e : Entnahme) (b : Bool) :
     { e with widerspruch := { e.widerspruch with vonAngehoerigen := b } }.ergebnis = e.ergebnis := by
   simp [Entnahme.ergebnis, Widerspruch.wirksam]
+
+/-- Befund (Verwaltungsinformation des Ministeriums, keine Rechtsprechung): Überbringen Angehörige die
+    mündliche Erklärung der oder des Verstorbenen (Botin oder Bote), so wirkt sie wie eine Erklärung der oder
+    des Verstorbenen, die den Ärzten vorliegt. Anders als die eigene Ablehnung der Angehörigen
+    (`angehoerige_ohne_wirkung`). -/
+theorem muendliche_erklaerung_ueber_angehoerige :
+    ({ vomVerstorbenen := true, liegtAerztenVor := true } : Widerspruch).wirksam = true ∧
+    ({ vonAngehoerigen := true } : Widerspruch).wirksam = false := by
+  decide
 
 /-- Befund: Auch bei einer minderjährigen Person wirkt die Erklärung des gesetzlichen Vertreters vor
     dem Tod, wenn sie im Register eingetragen ist. Der Wortlaut nennt kein Mindestalter. -/

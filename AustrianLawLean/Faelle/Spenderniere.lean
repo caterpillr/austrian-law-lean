@@ -61,8 +61,10 @@ OTPG § 4 (`NOR40277942`), § 5 (`NOR40144654`), § 6 (`NOR40203870`), § 7 (`NO
 * Das Alter am Stichtag rechnet das Modell nach §§ 902, 903 ABGB aus dem Kalenderdatum; Uhrzeit und
   Zeitzonen der Entnahme sind nicht modelliert.
 * Die Kriterien der Todesfeststellung (Hirntod), die Eignung des Organs, die Zuteilung nach
-  Eurotransplant, ob und wie den Ärzten mitgeteilt wird, dass Josef mündlich seine Ablehnung gesagt
-  hat; Rückabwicklung des nichtigen Geschäfts mit Clara; Strafrecht außerhalb des OTPG.
+  Eurotransplant, die Echtheitsprüfung, wenn Josefs Kinder berichten, er habe mündlich abgelehnt (nach der
+  Verwaltungsinformation des Ministeriums zählt eine so überbrachte Erklärung, siehe
+  `OTPG/Verstorbene`, `muendliche_erklaerung_ueber_angehoerige`; im Fall wollen die Kinder es nur selbst
+  nicht); Rückabwicklung des nichtigen Geschäfts mit Clara; Strafrecht außerhalb des OTPG.
 * Die Nachsorge für Jonas (§ 9) und die Täterschaft im Verwaltungsstrafverfahren.
 
 Keine Rechtsauskunft. Siehe README.

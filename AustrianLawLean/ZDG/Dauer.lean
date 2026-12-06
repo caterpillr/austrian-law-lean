@@ -46,23 +46,28 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 
 * **Nach vollständigem Grundwehrdienst zwei Monate mehr als die Restübungen
   (`nach_gwd_restuebungen_plus_zwei`).** Das Modell nimmt dabei das Minimum von vier Monaten aus dem
   vorangehenden Halbsatz mit (Annahme, siehe unten).
-* **Grenze von 35 Jahren (`ab_35_nur_nach_gwd`, enge Lesart nach Annahme 3):** Wer am Tag der Zuweisung das 35. Lebensjahr
-  vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er den Grundwehrdienst
-  bereits vollständig geleistet hat. Ohne Zuweisung erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
+* **Grenze von 35 Jahren (`ab_35_nur_nach_praesenzdienst`, Annahme 3):** Wer am Tag der Zuweisung das 35. Lebensjahr
+  vollendet hat, ist nur dann noch zum ordentlichen Zivildienst verpflichtet, wenn er schon Präsenzdienst
+  geleistet hat (ganz oder teilweise, Wortlaut der Vorfassung und Plural „in diesen Fällen“). Ohne Zuweisung
+  erlischt die Pflicht mit 35 (VwGH Ra 2024/11/0124).
 
 **Annahmen:** (1) Dauer in ganzen Monaten, Anrechnung in ganzen Monaten. (2) Wer den Grundwehrdienst
 vollständig geleistet hat, hat mindestens vier Monate zu leisten (`max 4 (Restübungen + 2)`): das
 Gesetz nennt beide Halbsätze nebeneinander und sagt nichts über ihr Verhältnis. (3) Die Altersgrenze
-nach 35 Jahren bei bereits geleistetem Präsenzdienst („in diesen Fällen“) wird nur für den
-vollständig geleisteten Grundwehrdienst angewendet; ob auch Teilleistungen erfasst sind, lässt der
-Wortlaut offen (der Plural „in diesen Fällen“ steht nach beiden Halbsätzen, was auch für die weite Lesart
-spricht: Lesart des Wortlauts, nicht belegt). Quellenlage: Der Satz steht seit der ZDG-Novelle 1996 im Gesetz
-(Regierungsvorlage 458 BlgNR XX. GP, Art I Z 10, `https://www.parlament.gv.at/dokument/XX/I/458/fnameorig_139340.html`);
-die Erläuterungen dazu (zu Art I Z 10 und 11 Abs 2, § 7) nennen nur die Dauer von zwölf Monaten und den Zuschlag
-von zwei Monaten („in den Fällen, in denen der Wehrpflichtige nur mehr Truppen- oder Kaderübungen zu leisten hat“) und
-äußern sich zur Altersgrenze nicht. VwGH zu § 7 ZDG (16 Treffer, Rechtssätze und Texte zu Abs 1 und 2 gesichtet)
-entscheidet den Fall des teilweise geleisteten Präsenzdienstes nicht; Ra 2024/11/0124 betrifft die Zuweisung nach
-Abs 1. (4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
+nach 35 Jahren gilt bei jedem bereits geleisteten Präsenzdienst („in diesen Fällen“), also auch bei nur
+teilweise geleistetem. Grund: Die Vorfassung des § 7 Abs 2 (Fassung vom 1. 1. 1996, `NOR12064605`)
+lautete: „Vom Zivildienstpflichtigen, der bereits Präsenzdienst geleistet hat, ist jedoch ein ordentlicher
+Zivildienst in der Dauer von mindestens vier Monaten zu leisten; in diesem Fall ist Abs. 1 erster Satz nicht
+anzuwenden.“ Dort entfiel die Altersgrenze (Abs 1 Satz 1) also bei jedem bereits geleisteten Präsenzdienst.
+Seit der ZDG-Novelle 1996 (Fassung vom 1. 1. 1997, `NOR12065686`) steht derselbe erste Fall mit dem
+zweiten (vollständig geleisteter Grundwehrdienst) in einem Satz, und „in diesen Fällen“ (Plural) bezieht sich
+auf beide. Die Erläuterungen (Regierungsvorlage 458 BlgNR XX. GP, Art I Z 10,
+`https://www.parlament.gv.at/dokument/XX/I/458/fnameorig_139340.html`, zu Art I Z 10 und 11 Abs 2, § 7)
+nennen nur die Dauer von zwölf Monaten und den Zuschlag von zwei Monaten und äußern sich zur Altersgrenze nicht;
+eine Einschränkung auf den vollständigen Grundwehrdienst ist dort nicht erwähnt. Das ist ein Schluss aus Wortlaut
+und Fassungsvergleich; eine Entscheidung des VwGH oder eine Verwaltungsauskunft dazu fanden wir nicht (VwGH zu § 7 ZDG,
+16 Treffer, Rechtssätze und Texte zu Abs 1 und 2 gesichtet; Ra 2024/11/0124 betrifft die Zuweisung nach Abs 1).
+(4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
 
 ## Nicht modelliert
 
@@ -111,10 +116,10 @@ def dauerMonate (d : Dienst) : Nat :=
   else max 4 (grunddauer d - d.praesenzMonate)
 
 /-- § 7 Abs 1 und 2 letzter Halbsatz: Ist der Zivildienstpflichtige am Tag der Zuweisung noch zum
-    ordentlichen Zivildienst verpflichtet? Unter 35 Jahren ja, danach nur nach vollständig geleistetem
-    Grundwehrdienst (Annahme zu „in diesen Fällen“). -/
-def ordentlicherZivildienstPflicht (geburt zuweisung : Datum) (gwdVollstaendig : Bool) : Bool :=
-  gwdVollstaendig || !vollendetAmAnfang geburt zuweisung 35
+    ordentlicher Zivildienst verpflichtet? Unter 35 Jahren ja, danach nur, wenn schon Präsenzdienst geleistet
+    wurde (ganz oder teilweise; Annahme 3 zu „in diesen Fällen“, Fassungsvergleich). -/
+def ordentlicherZivildienstPflicht (geburt zuweisung : Datum) (praesenzdienstGeleistet : Bool) : Bool :=
+  praesenzdienstGeleistet || !vollendetAmAnfang geburt zuweisung 35
 
 /-- Beispiele: neun Monate heute, zwölf vor 2006, acht bei Verfügung der Kommission; mit drei Monaten
     Präsenzdienst noch sechs; mit vollständigem Grundwehrdienst und zwei Monaten Restübungen vier. -/
@@ -176,15 +181,15 @@ theorem nach_gwd_restuebungen_plus_zwei (d : Dienst) (h : d.gwdVollstaendig = tr
   simp only [dauerMonate, h, ite_true]
   omega
 
-/-- Befund: Ab dem 35. Lebensjahr besteht die Pflicht zum ordentlichen Zivildienst nur noch nach
-    vollständig geleistetem Grundwehrdienst. -/
-theorem ab_35_nur_nach_gwd (geburt zuweisung : Datum) (g : Bool)
+/-- Befund: Ab dem 35. Lebensjahr besteht die Pflicht zum ordentlichen Zivildienst nur noch, wenn schon
+    Präsenzdienst geleistet wurde (Annahme 3). -/
+theorem ab_35_nur_nach_praesenzdienst (geburt zuweisung : Datum) (g : Bool)
     (h : vollendetAmAnfang geburt zuweisung 35 = true) :
     ordentlicherZivildienstPflicht geburt zuweisung g = g := by
   simp [ordentlicherZivildienstPflicht, h]
 
 /-- Beispiele: Mit 34 Jahren und 11 Monaten zugewiesen: Pflicht; am 35. Geburtstag nicht mehr, außer
-    nach vollständig geleistetem Grundwehrdienst. -/
+    nach bereits geleistetem Präsenzdienst (auch nur teilweise geleistetem). -/
 example :
     ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 9⟩ false = true ∧
     ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ false = false ∧
