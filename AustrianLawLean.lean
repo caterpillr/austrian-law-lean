@@ -665,3 +665,6 @@ import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Pruefungen.Mietvertragscheck
+import AustrianLawLean.Fragen.GemischterZweck
+import AustrianLawLean.KSchG.GemischterZweck
+import AustrianLawLean.Literatur.Huber2018.Argument

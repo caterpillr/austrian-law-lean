@@ -744,7 +744,7 @@ ist der Name der .tex-Datei. Papers: `bericht` (`paper/oesterreichisches-recht-i
   rechtsaktübergreifenden Auslegung, ALJ 2018, 89–113** (CC BY, uniPUB Graz). These: Ein Vertrag mit
   gemischtem Zweck ist Verbrauchergeschäft, solange der berufliche Zweck nicht überwiegt, gegen den
   Vernachlässigbarkeitstest des OGH (7 Ob 94/14w).
-- **AP 100 — Gemischter Zweck und Verbraucherbegriff; Formalisierung von Huber 2018:** (a) Modell:
+- ~~**AP 100 — Gemischter Zweck und Verbraucherbegriff; Formalisierung von Huber 2018:**~~ Erledigt (`Fragen/GemischterZweck.lean`, `KSchG/GemischterZweck.lean`, `Literatur/Huber2018/Argument.lean`). Offen: Hubers Annahmen sind nicht auf Wahrheit geprüft; Zweckanteile (333, 200 Promille) angenommen; keine EuGH-Entscheidung zum Warenkauf gesucht; Lizenzangabe des Aufsatzes (CC BY 3.0 im PDF, 4.0 bei uniPUB) bei der Redaktion klären; Literaturstand des Aufsatzes nicht im Original gelesen. *Ursprünglicher Plan:* (a) Modell:
   Verbraucherbegriff bei gemischtem Zweck nach § 1 KSchG, § 344 UGB, OGH (7 Ob 94/14w und spätere
   Entscheidungen bis 2026), EuGH Gruber (C-464/01), Erwägungsgrund 17 der Verbraucherrechte-RL; Lesarten
   (Ausschließlichkeit, Vernachlässigbarkeit, Überwiegen, Aufspaltung) als Funktionen eines Zweckanteils,

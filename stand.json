@@ -12496,6 +12496,8 @@
       "dokumentnummer": "NOR12041200",
       "dateien": [
         "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/Literatur/Huber2018/Argument.lean",
         "AustrianLawLean/VZKG/Basiskonto.lean"
       ]
     },
@@ -19497,6 +19499,39 @@
         "AustrianLawLean/Fragen/Mietvertragscheck.lean"
       ],
       "notiz": "Abs 4: § 29 nF gilt für Verträge nach dem 31.12.2025; Wortlaut zitiert"
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "343",
+      "dokumentnummer": "NOR40069956",
+      "dateien": [
+        "AustrianLawLean/KSchG/GemischterZweck.lean"
+      ],
+      "notiz": "Abs 2 zitiert"
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "344",
+      "dokumentnummer": "NOR40069957",
+      "dateien": [
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/Fragen/GemischterZweck.lean"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40237862",
+      "dateien": [
+        "AustrianLawLean/KSchG/GemischterZweck.lean"
+      ],
+      "notiz": "nur Abs 1 erwähnt (Verweis auf § 1 KSchG)"
     }
   ],
   "judikatur": [
@@ -21409,7 +21444,8 @@
       "norm": "KSchG §1",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KSchG/Geltungsbereich.lean"
+        "AustrianLawLean/KSchG/Geltungsbereich.lean",
+        "AustrianLawLean/KSchG/GemischterZweck.lean"
       ]
     },
     {
@@ -23283,6 +23319,14 @@
       "dateien": [
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
         "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UGB §344",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KSchG/GemischterZweck.lean"
       ]
     }
   ],
