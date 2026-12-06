@@ -641,7 +641,7 @@ Review (Skill), dann Push.
   AP 87, `PSG/`, `BAO/Schenkungsmeldung`), mit Sätzen, die die Belastung je Vorgang vergleichen (etwa
   Haus kaufen, schenken, erben, halten, verkaufen). Das Review prüft dabei auch die bisher ungeprüften
   Module aus AP 7 (`GGG/`, `GrEStG/`, `GBG/`). *Lieferung:* Fall 3.10 und eine Fragen-Seite.
-- **AP 90 — Zulassungsbesitzer und Lenkerauskunft (KFG 1967):** Pflichten des Zulassungsbesitzers
+- ~~**AP 90 — Zulassungsbesitzer und Lenkerauskunft (KFG 1967):**~~ Erledigt (`Faelle/Lenkerauskunft.lean`, `Fragen/Zulassung.lean`, `KFG/Lenkerauskunft.lean`, `KFG/Strafen.lean`, `KFG/Zulassung.lean`, `KFG/Zulassungsbesitzer.lean`). Offen: Verschulden (§ 5 VStG) bei der Lenkerauskunft, Aufbewahrungsdauer der Aufzeichnungen (keine Rechtssatzstelle gefunden), Voraussetzungen der Wiedereinsetzung (§ 71 AVG), verstärkte Mitwirkung bei Lenkern im Ausland, Tatort und Verjährung, §§ 40 bis 40b, 47 bis 49 KFG (Zulassungsstellen, Kennzeichentafeln), § 103a KFG (Mieter), Abs 1a bis 1d, 3, 3a, 3b, 4a bis 8 des § 134 KFG, Anschluss an BStMG (Zulassungsbesitzer als Mautschuldner). *Ursprünglicher Plan:* Pflichten des Zulassungsbesitzers
   (§ 103 Abs 1), Lenkerauskunft (§ 103 Abs 2: Frist zwei Wochen, Aufzeichnungspflicht, Verfassungsbestimmung),
   Zulassung, Abmeldung und Kennzeichen (§§ 37, 43, 44, 49), Haftpflichtversicherung als Voraussetzung
   (§ 59, § 61), Strafen (§ 134 Abs 1, Abs 3a ff, Organmandat), Verhältnis zur Ersatzmaut und

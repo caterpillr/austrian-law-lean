@@ -186,3 +186,7 @@ bewiesenen Satz in Lean. Was „im Modell“ gilt, hängt an den Annahmen der je
 - **Ermessen wird sichtbar.** Unbestimmte Begriffe und Ermessen (etwa ob ein Gericht jemanden vom Wahlrecht
   ausschließt) lassen sich nicht ausrechnen. Sie werden als Parameter modelliert, und man sieht genau, an welcher
   Stelle eine menschliche Wertung entscheidet.
+
+## Neu, noch nicht eingeordnet
+
+- **Postaufgabe am letzten Tag ist zu spät.** Bei der Lenkerauskunft (§ 103 Abs 2 KFG) zählt nach der Rechtsprechung des VwGH das Einlangen bei der Behörde, nicht die Postaufgabe: Im Modell endet die Frist von zwei Wochen ab Zustellung am 1. Dezember 2026 am 15. Dezember; ein an diesem Tag aufgegebener Brief, der am 17. Dezember einlangt, ist zu spät (`postaufgabe_genuegt_nicht`). Und als Zulassungsbesitzer entlastet man sich bei Verstößen gegen § 103 Abs 1 Z 1 nur mit einem wirksamen Kontrollsystem, nicht mit Dienstanweisungen und Schulungen (`anweisungen_genuegen_nicht`).

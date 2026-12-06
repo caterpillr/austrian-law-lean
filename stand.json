@@ -2368,6 +2368,7 @@
       "nummer": "99",
       "dokumentnummer": "NOR40280099",
       "dateien": [
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
@@ -7811,6 +7812,7 @@
       "nummer": "49a",
       "dokumentnummer": "NOR40280810",
       "dateien": [
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean",
         "AustrianLawLean/VStG/Strafverfahren.lean"
       ]
     },
@@ -15273,6 +15275,7 @@
       "nummer": "59",
       "dokumentnummer": "NOR40277036",
       "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
         "AustrianLawLean/KHVG/Direktanspruch.lean"
       ],
       "notiz": "nur Abs 1 und 2 zitiert"
@@ -18547,6 +18550,110 @@
         "AustrianLawLean/OoeJagdG/Jagdkarte.lean"
       ],
       "notiz": "Abs 1 Z 6 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40279585",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ],
+      "notiz": "Abs 1, 2 (gekürzt) und 2a zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40277026",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 3 und 4 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273762",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1, 2, 3, 3a zitiert (gekürzt)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40279609",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 3 fünfter Satz (als Verweis in § 134 Abs 3c)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40253991",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2 lit e, 3, Abs 2 und 9 zitiert"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40251915",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 und Abs 7 (Stichworte, als Verweis in § 134 Abs 3d)"
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40279612",
+      "dateien": [
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/KFG/Strafen.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ],
+      "notiz": "Abs 1 bis 5 (gekürzt)"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40205627",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40280807",
+      "dateien": [
+        "AustrianLawLean/KFG/Lenkerauskunft.lean"
+      ],
+      "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
     }
   ],
   "judikatur": [
@@ -21824,6 +21931,47 @@
         "AustrianLawLean/ErbStG/Rest.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §103 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/Lenkerauskunft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Zulassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §134 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Strafen.lean"
+      ]
     }
   ],
   "abdeckung": [

@@ -618,3 +618,9 @@ import AustrianLawLean.Faelle.Vermoegensbelastung
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.Vermoegen.Belastung
+import AustrianLawLean.Faelle.Lenkerauskunft
+import AustrianLawLean.Fragen.Zulassung
+import AustrianLawLean.KFG.Lenkerauskunft
+import AustrianLawLean.KFG.Strafen
+import AustrianLawLean.KFG.Zulassung
+import AustrianLawLean.KFG.Zulassungsbesitzer
