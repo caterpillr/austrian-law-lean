@@ -6,7 +6,10 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 
 Fassung: RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. Allgemeines Sozialversicherungsgesetz
 (ASVG, Gesetzesnummer 10008147) § 125 (`NOR40190884`), § 44 (`NOR40272322`, nur Abs 1 Satz 1 und
-Abs 2), § 45 (`NOR12113450`, Höchstbeitragsgrundlage), § 108 (`NOR40248131`).
+Abs 2), § 45 (`NOR12113450`, Höchstbeitragsgrundlage), § 108 (`NOR40248131`); dazu die Satzung der
+Österreichischen Gesundheitskasse 2025 (Amtliche Verlautbarung der österreichischen Sozialversicherung
+Nr. 68/2025, Freigabe zur Abfrage 19. Dezember 2025) § 21 und ihre 2. Änderung (Nr. 15/2026, Freigabe zur
+Abfrage 27. Februar 2026).
 
 Zitate:
 * **§ 125 Abs 1 ASVG:** „Bemessungsgrundlage für das Krankengeld ist der für die Beitragsermittlung
@@ -37,7 +40,16 @@ Zitate:
   den Kalendertag entfällt, darf die Höchstbeitragsgrundlage nicht überschreiten. Als
   Höchstbeitragsgrundlage gilt der gemäß § 108 Abs. 1 und 3 festgestellte Betrag.“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+* **§ 21 Abs 2 Satzung ÖGK 2025 (avsv Nr. 68/2025):** „Der Zuschlag zur Bemessungsgrundlage nach § 125
+  Abs. 3 ASVG für die in einem Kalenderjahr gebührenden Sonderzahlungen beträgt 17 %. Der Zuschlag darf ein
+  Sechstel der Höchstbeitragsgrundlage (§ 45 Abs. 1 ASVG) nicht übersteigen.“
+* **2. Änderung der Satzung ÖGK 2025 (avsv Nr. 15/2026), Z 2:** „In § 21 Abs. 2 wird der Ausdruck „17 %“ durch
+  den Ausdruck „ein Sechstel“ ersetzt.“ **§ 55 Abs 2 (Inkrafttreten):** „§ 21 und § 29 Abs. 4 in der Fassung
+  der 2. Änderung sind auf neu eintretende Versicherungsfälle der Arbeitsunfähigkeit infolge Krankheit ab
+  1. März 2026 anzuwenden.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0 (Gesetz und Amtliche
+Verlautbarungen).
 
 ## Rechtsprechung
 
@@ -60,6 +72,12 @@ Abgefragt am 6. Dezember 2026: OGH (Justiz) zu ASVG § 125 (6 Treffer, alle gele
   berücksichtigen, wenn sie im Bemessungszeitraum - nicht jedoch während des laufenden Bezugs -
   eintritt.“ Das Modell rechnet keine Lohnerhöhungen (Eingabe ist der Verdienst, der im
   Bemessungszeitraum nach Berücksichtigung der Erhöhung gebührte).
+* **OGH 10ObS25/24k** (Entscheidungstext, Rz 29; im RIS im Volltext gelesen) zitiert die Materialien zur
+  60. ASVG-Novelle (ErläutRV 1183 BlgNR 21. GP 24): Der Ausdruck „für die Beitragsermittlung heranzuziehende
+  und auf einen Kalendertag entfallende Arbeitsverdienst“ stelle klar, „dass der Arbeitsverdienst nur so
+  weit für die Bemessung des Krankengeldes heranzuziehen ist, als er beitragsrelevant ist (Begrenzung mit der
+  Höchstbeitragsgrundlage)“. Dieselben Erläuterungen (Zu Z 20, § 125 Abs 1) habe ich beim Parlament im
+  Volltext gelesen. Das belegt die Kappung bei der Höchstbeitragsgrundlage.
 * Weitere Treffer (RS0050754 zu § 41 AlVG, RS0013298 zum Übergangsrecht bei Gesetzesänderung,
   RS0070964 zu § 14 Abs 4 MSchG) betreffen andere Fragen und sind nicht modelliert.
 
@@ -86,8 +104,8 @@ der Rechtsprechung. Der Unterschied: `wortlaut_ne_rechtsprechung`.
 * **Die Höchstbeitragsgrundlage begrenzt auch das Krankengeld (`ueber_hoechstgrundlage_gleich`):** Als
   „für die Beitragsermittlung heranzuziehende“ Arbeitsverdienst (§ 125 Abs 1) zählt höchstens die
   Höchstbeitragsgrundlage (2026: 231 Euro je Tag, § 45 Abs 1, § 108 Abs 3). Wer mehr verdient, bekommt
-  daraus kein höheres Krankengeld. Das ist eine Lesart (der Wortlaut sagt „für die Beitragsermittlung
-  heranzuziehende“; Rechtsprechung dazu wurde nicht gefunden). Das höchste Krankengeld ohne Satzungs-
+  daraus kein höheres Krankengeld. Das belegen die Materialien (ErläutRV 1183 BlgNR 21. GP 24: „Begrenzung
+  mit der Höchstbeitragsgrundlage“, zitiert in OGH 10ObS25/24k Rz 29). Das höchste Krankengeld ohne Satzungs-
   zuschlag beträgt daher 60 Prozent von 231 Euro, das sind 138,60 Euro je Kalendertag
   (`hoechstes_krankengeld_2026`).
 * **Der Monat vor dem Ende des vollen Entgelts zählt (`dn_nimmt_letzten_monat`):** Spätere Monate
@@ -98,25 +116,36 @@ der Rechtsprechung. Der Unterschied: `wortlaut_ne_rechtsprechung`.
 * **Sonderzahlungen (`rechtsprechung_le_wortlaut`, `wortlaut_ne_rechtsprechung`):** Der Zuschlag nach
   Abs 3 macht die Bemessungsgrundlage nie kleiner (`zuschlag_nie_kleiner`); bei fortgezahlten
   Sonderzahlungen entfällt er nach der Rechtsprechung.
+* **Der Satzungszuschlag ist gedeckelt (`zuschlag_hoechstens_sechstel`, `zuschlag_gedeckelt`):** Die Satzung
+  der ÖGK setzt den Zuschlag auf 17 Prozent (bis 28. Februar 2026) und für neu eintretende Versicherungsfälle
+  ab 1. März 2026 auf „ein Sechstel“ der Bemessungsgrundlage, und er darf „ein Sechstel der
+  Höchstbeitragsgrundlage“ nicht übersteigen. Wer an der Höchstgrundlage liegt (231 Euro je Tag), bekommt
+  daher höchstens 38,50 Euro Zuschlag, nicht 39,27 Euro (17 Prozent).
 * **Anschluss an `ASVG/Krankengeld`:** Der Tagessatz des Krankengeldes ist 50 Prozent der
   Bemessungsgrundlage, ab dem 43. Tag 60 Prozent (`tagessatz_aus_verdienst`); bei 2 400 Euro
-  Monatsverdienst (80 Euro je Tag) sind es 40 Euro und 48 Euro (`bernd_monatsverdienst`). Damit ersetzt
-  diese Bemessung den Parameter `Versicherter.bemessungsgrundlage` des Moduls `ASVG/Krankengeld`
-  (nicht geändert).
+  Monatsverdienst (80 Euro je Tag) sind es 40 Euro und 48 Euro (`bernd_monatsverdienst`). `ASVG/Krankengeld`
+  nimmt die Bemessungsgrundlage weiter als Eingabe (`Versicherter.bemessungsgrundlage`); wer sie
+  berechnen will, ruft `bemessung` auf und gibt das Ergebnis dort ein (Querverweis in
+  `ASVG/Krankengeld`).
 
 **Annahmen:** (1) Geld in Cent; der Arbeitsverdienst eines Beitragszeitraums ist auf Cent gerundet
 (§ 44 Abs 1). Der Kalendertagswert ist Monatsverdienst durch 30, abgerundet; das Gesetz regelt die
 Rundung des Tageswerts nicht. (2) Die Kappung bei der Höchstbeitragsgrundlage wirkt je Monat
-(30 Tage mal Höchstbeitragsgrundlage) vor dem Durchschnitt und vor dem Sonderzahlungszuschlag. (3) Der
-Hundertsatz nach Abs 3 ist ein Parameter in ganzen Prozent (die Satzung des Trägers setzt ihn fest;
-nicht nachgelesen); der Zuschlag wird abgerundet. (4) Beim freien Dienstnehmer werden bei weniger als
+(30 Tage mal Höchstbeitragsgrundlage) vor dem Durchschnitt und vor dem Sonderzahlungszuschlag (Annahme zur
+Reihenfolge). (3) Der Zuschlag nach Abs 3 folgt der Satzung der ÖGK (Satz als Bruch, `Satz`; abgerundet);
+andere Träger haben eigene Satzungen, die nicht gelesen wurden. Die Obergrenze „ein Sechstel der
+Höchstbeitragsgrundlage“ rechnet das Modell mit der Höchstbeitragsgrundlage je Kalendertag, weil die
+Bemessungsgrundlage ein Tageswert ist (Annahme; die Satzung sagt es nicht); ein Sechstel von
+Höchstbeitragsgrundlage 231 Euro sind 38,50 Euro. „Ein Sechstel“ seit 1. März 2026 bezieht sich auf die
+Bemessungsgrundlage (Annahme). Die 2. Änderung gilt für neu eintretende Versicherungsfälle ab 1. März 2026;
+den Zeitpunkt des Versicherungsfalls wählt der Aufrufer über `Satz`. (4) Beim freien Dienstnehmer werden bei weniger als
 drei vorhandenen Beitragszeiträumen die vorhandenen gemittelt (Annahme; „solche Beitragszeiträume“
 lässt das offen).
 
 ## Nicht modelliert
 
-* Satzungsregelungen nach Abs 2 (anderer Beitragszeitraum bei bestimmten Gruppen) und der Wert des
-  Sonderzahlungshundertsatzes nach Abs 3, Lohn- und Gehaltserhöhungen nach Abs 1 letzter Satz
+* Satzungsregelungen nach Abs 2 (anderer Beitragszeitraum bei bestimmten Gruppen, z. B. geringfügig
+  Beschäftigte nach § 21 Abs 1 Satzung ÖGK) und die Satzungen der anderen Träger, Lohn- und Gehaltserhöhungen nach Abs 1 letzter Satz
   (Eingabe), Rehabilitationsgeld (§ 143a), Wochengeld (§ 162; AP 92).
 * Was zum Arbeitsverdienst gehört (§§ 44, 49), Selbstversicherte (§ 141 Abs 5), Erhöhung für
   Angehörige (§ 141 Abs 3 und 4), Wiedereingliederungsgeld im Einzelnen (nur die Summe nach Abs 1a).
@@ -159,19 +188,34 @@ def basisMonat (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend : Nat) : 
 /-- Bemessungsgrundlage je Kalendertag in Cent (§ 125 Abs 1): Monatsverdienst durch 30, abgerundet. -/
 def bglTag (monat : Nat) : Nat := monat / 30
 
-/-- § 125 Abs 3: Erhöhung um den Hundertsatz `prozent` (Satzung), abgerundet. -/
-def mitZuschlag (bgl prozent : Nat) : Nat := bgl + bgl * prozent / 100
+/-- Der Zuschlagssatz der Satzung für Sonderzahlungen als Bruch (§ 125 Abs 3 ASVG, § 21 Abs 2 Satzung ÖGK). -/
+structure Satz where
+  zaehler : Nat
+  nenner : Nat
+  deriving DecidableEq, Repr
+
+/-- Satzung ÖGK 2025 bis 28. Februar 2026 (und für Versicherungsfälle davor): 17 %. -/
+def satzBisFebruar2026 : Satz := ⟨17, 100⟩
+
+/-- 2. Änderung der Satzung ÖGK 2025, für neu eintretende Versicherungsfälle ab 1. März 2026: „ein
+    Sechstel“. -/
+def satzAbMaerz2026 : Satz := ⟨1, 6⟩
+
+/-- § 125 Abs 3 mit § 21 Abs 2 Satzung ÖGK: Erhöhung um den Satz (abgerundet), der Zuschlag höchstens ein
+    Sechstel der täglichen Höchstbeitragsgrundlage `hbgTag` (abgerundet). -/
+def mitZuschlag (hbgTag bgl : Nat) (satz : Satz) : Nat :=
+  bgl + min (bgl * satz.zaehler / satz.nenner) (hbgTag / 6)
 
 /-- Bemessungsgrundlage nach dem Wortlaut des § 125 Abs 1 und 3: Kalendertagswert mit Zuschlag. -/
-def bemessungWortlaut (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend prozent : Nat) : Nat :=
-  mitZuschlag (bglTag (basisMonat hbgTag art vorher laufend)) prozent
+def bemessungWortlaut (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend : Nat) (satz : Satz) : Nat :=
+  mitZuschlag hbgTag (bglTag (basisMonat hbgTag art vorher laufend)) satz
 
 /-- Bemessungsgrundlage mit der Rechtsprechung (OGH RS0135219): Werden die Sonderzahlungen
     ungeschmälert fortgezahlt (`sonderzahlungFortgezahlt`), entfällt der Zuschlag nach Abs 3. -/
-def bemessung (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend prozent : Nat)
+def bemessung (hbgTag : Nat) (art : Art) (vorher : List Nat) (laufend : Nat) (satz : Satz)
     (sonderzahlungFortgezahlt : Bool) : Nat :=
   if sonderzahlungFortgezahlt then bglTag (basisMonat hbgTag art vorher laufend)
-  else bemessungWortlaut hbgTag art vorher laufend prozent
+  else bemessungWortlaut hbgTag art vorher laufend satz
 
 /-- § 125 Abs 1a: nach Wiedereingliederungsteilzeit die Summe aus dem aliquot zustehenden Entgelt und
     dem Wiedereingliederungsgeld (je Kalendertag, Cent). -/
@@ -232,18 +276,33 @@ theorem hoechstes_krankengeld_2026 :
   decide
 
 /-- Der Zuschlag nach Abs 3 macht die Bemessungsgrundlage nie kleiner. -/
-theorem zuschlag_nie_kleiner (bgl p : Nat) : bgl ≤ mitZuschlag bgl p := by
+theorem zuschlag_nie_kleiner (hbg bgl : Nat) (p : Satz) : bgl ≤ mitZuschlag hbg bgl p := by
   unfold mitZuschlag
-  omega
+  exact Nat.le_add_right _ _
+
+/-- Der Zuschlag ist nie größer als ein Sechstel der täglichen Höchstbeitragsgrundlage (Satzung § 21
+    Abs 2 Satz 2). -/
+theorem zuschlag_hoechstens_sechstel (hbg bgl : Nat) (p : Satz) : mitZuschlag hbg bgl p ≤ bgl + hbg / 6 := by
+  unfold mitZuschlag
+  exact Nat.add_le_add_left (Nat.min_le_right (bgl * p.zaehler / p.nenner) (hbg / 6)) bgl
+
+/-- Befund: Bei 231 Euro Bemessungsgrundlage je Tag (Höchstgrundlage 2026) ergäben 17 Prozent 39,27 Euro,
+    der Zuschlag ist aber auf 38,50 Euro gedeckelt; „ein Sechstel“ der Bemessungsgrundlage ergibt dasselbe
+    (gedeckelt wäre bei Höchstgrundlage nichts mehr). -/
+theorem zuschlag_gedeckelt :
+    mitZuschlag Beitragsgrundlage.hbgTag2026 23100 satzBisFebruar2026 = 26950 ∧
+    mitZuschlag Beitragsgrundlage.hbgTag2026 23100 satzAbMaerz2026 = 26950 ∧
+    23100 * 17 / 100 = 3927 := by
+  decide
 
 /-- Mit der Rechtsprechung (RS0135219) ist die Bemessungsgrundlage nie höher als nach dem Wortlaut. -/
-theorem rechtsprechung_le_wortlaut (hbg : Nat) (art : Art) (v : List Nat) (l p : Nat) (f : Bool) :
+theorem rechtsprechung_le_wortlaut (hbg : Nat) (art : Art) (v : List Nat) (l : Nat) (p : Satz) (f : Bool) :
     bemessung hbg art v l p f ≤ bemessungWortlaut hbg art v l p := by
   unfold bemessung bemessungWortlaut
   cases f
   · simp
   · simp only [ite_true]
-    exact zuschlag_nie_kleiner _ _
+    exact zuschlag_nie_kleiner _ _ _
 
 /-- Sind die drei letzten Monate gleich, ist die Bemessung des freien Dienstnehmers dieselbe wie
     die des Dienstnehmers. -/
@@ -254,13 +313,13 @@ theorem frei_gleiche_monate_wie_dn (hbg m l : Nat) :
   omega
 
 /-- Unterschied Wortlaut gegen Rechtsprechung: bei 2 400 Euro Monatsverdienst (8 000 Cent je Tag) und
-    einem Satzungszuschlag von 17 Prozent (nur als Rechenbeispiel) 9 360 gegen 8 000 Cent je Tag, wenn
-    die Sonderzahlungen fortgezahlt werden. -/
+    einem Satzungszuschlag von 17 Prozent (Satzung ÖGK bis 28. Februar 2026) 9 360 gegen 8 000 Cent je Tag,
+    wenn die Sonderzahlungen fortgezahlt werden. -/
 theorem wortlaut_ne_rechtsprechung :
-    bemessungWortlaut 23100 .dienstnehmer [240000] 240000 17 = 9360 ∧
-    bemessung 23100 .dienstnehmer [240000] 240000 17 true = 8000 ∧
-    bemessungWortlaut 23100 .dienstnehmer [240000] 240000 17
-      ≠ bemessung 23100 .dienstnehmer [240000] 240000 17 true := by
+    bemessungWortlaut 23100 .dienstnehmer [240000] 240000 satzBisFebruar2026 = 9360 ∧
+    bemessung 23100 .dienstnehmer [240000] 240000 satzBisFebruar2026 true = 8000 ∧
+    bemessungWortlaut 23100 .dienstnehmer [240000] 240000 satzBisFebruar2026
+      ≠ bemessung 23100 .dienstnehmer [240000] 240000 satzBisFebruar2026 true := by
   decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/

@@ -113,6 +113,13 @@ nicht hochgerechnet.
 Abgefragt am 6. Dezember 2026: OGH (Justiz) zu ASVG § 179 (10 Treffer), § 178 (2), § 181b (3), § 205
 (11, nur die Liste gesehen); VwGH zu § 179 (0 Treffer). Die Rechtssätze wurden im RIS im Wortlaut
 gelesen, die Entscheidung 10ObS156/98h im Volltext.
+* **Materialien:** ErläutRV 1183 BlgNR 21. GP (Parlament, im Volltext gelesen), Zu den Z 27 bis 30 und 83 (§§
+  178 Abs 2, 179): Bemessungsgrundlage sei die Summe der Beitragsgrundlagen im letzten Kalenderjahr vor dem
+  Versicherungsfall; „Durch die Vorverlegung des nun primär geltenden Bemessungsgrundlagenzeitraumes auf das
+  letzte Kalenderjahr vor dem Eintritt des Versicherungsfalles muss auch die Höchstbemessungsgrundlage in
+  systemkonformer Weise auf diesen Zeitraum bezogen sein.“ Das stützt die Höchstbeitragsgrundlage des letzten
+  Kalenderjahres als Grenze (`hbgTag2025` für 2026). Zur Reihenfolge von Anpassung und Kappung sagen die
+  Materialien nichts; sie bleibt eine Lesart (`kappung_reihenfolge`).
 * **OGH RS0084400** (10ObS28/92 u. a.): „Für die Geldleistungen der Unfallversicherung nach dem ASVG
   ist der Bemessungszeitraum immer ein volles Jahr.“ Das ist das Rechenziel der Abs 2 und 3
   (`hochrechnen`).

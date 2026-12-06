@@ -44,8 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 6. Dezember 2026 beim Gericht `Justiz` unter dem alten Kurztitel **„MuttSchG“** (unter
-„MSchG“ liefert das RIS das Markenschutzgesetz; die Aussage in `MSchG/Mutterschutz`, es gebe keine
-Rechtsprechung, ist damit überholt): `ris.py judikatur "MuttSchG §5"` (22 Treffer) und `"MuttSchG §3"`
+„MSchG“ liefert das RIS das Markenschutzgesetz; `MSchG/Mutterschutz` nennt dieselben Rechtssätze): `ris.py judikatur "MuttSchG §5"` (22 Treffer) und `"MuttSchG §3"`
 (35 Treffer), die Rechtssätze im Wortlaut gelesen.
 * **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): „Die Berechnung der Schutzfrist ist
   jeweils so vorzunehmen, daß die Verkürzung der Schutzfrist vor der Geburt (§ 3 Abs 1) zu den in § 5 Abs
@@ -69,28 +68,22 @@ Rechtsprechung, ist damit überholt): `ris.py judikatur "MuttSchG §5"` (22 Tref
   nur als Frist, nicht als Voraussetzung eines Rechts.)
 * Zu § 10 (Kündigungsschutz, Abfrage `"MuttSchG §10"`, 62 Treffer) und § 12 siehe
   `MSchG/Entlassungsschutz`. Zum **Ende der Viermonatsfrist** (Fristende am Tag, der dem Entbindungstag
-  entspricht, oder einen Tag früher) wurde kein Rechtssatz gefunden.
+  entspricht, oder einen Tag früher) wurde kein Rechtssatz gefunden; ergänzende Abfragen mit Volltextsuche
+  (Fristende, Entbindung, vier Monate) blieben ohne Treffer. Das Modul rechnet daher streng nach § 902
+  Abs 2 ABGB (`volleMonateSeit`, `geschuetztNachEntbindungAm`).
 * Zu § 15 (Abfrage `"MuttSchG §15"`, 57 Treffer): kein Rechtssatz zur Berechnung des Endes des 22.
-  Lebensmonats gefunden.
+  Lebensmonats gefunden. Im Entscheidungstext **10ObS117/14z** (im RIS im Volltext gelesen) zitiert der OGH
+  zur Karenz Materialien zum KBGG: die gesetzliche Karenz „endet daher spätestens am Tag vor dem zweiten
+  Geburtstag des Kindes“. Das stützt Annahme (4) für das zweite Lebensjahr, nicht ausdrücklich für den 22.
+  Lebensmonat.
 
 ## Spannungen
 
-### Früh-, Mehrlings- und Kaiserschnittgeburt mit verkürzter Achtwochenfrist: Der Wortlaut lässt die Dauer offen, der OGH addiert
-**Art:** Höchstgericht
-
-**Wortlaut:** § 5 Abs 1 MSchG: „Bei Frühgeburten, Mehrlingsgeburten oder Kaiserschnittentbindungen
-beträgt diese Frist mindestens zwölf Wochen. Ist eine Verkürzung der Achtwochenfrist (§ 3 Abs. 1) vor der
-Entbindung eingetreten, so verlängert sich die Schutzfrist nach der Entbindung im Ausmaß dieser
-Verkürzung, höchstens jedoch auf 16 Wochen.“ (`NOR40057689`)
-
-**Rechtsprechung:** OGH RS0106549 (10ObS2248/96b u. a.): „Die Berechnung der Schutzfrist ist jeweils so
-vorzunehmen, daß die Verkürzung der Schutzfrist vor der Geburt (§ 3 Abs 1) zu den in § 5 Abs 1 Sätze 1
-und 2 MSchG angeführten Fristen hinzuzurechnen ist, wobei die Höchstdauer nach der Entbindung mit 16
-Wochen begrenzt ist.“
-
-**Modell:** `Mutterschutz.schutzfristNachWochen` folgt dem bloßen Wortlaut und gibt bei besonderer Geburt
-mit verkürzter Achtwochenfrist `none`. `schutzfristNachTage` folgt dem OGH: zwölf Wochen (84 Tage) plus
-Verkürzung, höchstens 16 Wochen (112 Tage). Der Unterschied: `wortlaut_ne_rechtsprechung`.
+Keine. Dass der Wortlaut des § 5 Abs 1 bei Früh-, Mehrlings- und Kaiserschnittgeburt mit verkürzter
+Achtwochenfrist die Dauer offen lässt und der OGH (RS0106549, RS0106550, RS0106548) addiert, ist eine
+Präzisierung einer Lücke, keine Abweichung vom Wortlaut: Der Satz „verlängert sich ... im Ausmaß dieser
+Verkürzung“ sagt nicht, wozu sie hinzukommt. Das Modell (`Mutterschutz.schutzfristNachWochen`,
+`schutzfristNachTage`) rechnet wie der OGH.
 
 ## Befunde
 
@@ -109,14 +102,13 @@ Verkürzung, höchstens 16 Wochen (112 Tage). Der Unterschied: `wortlaut_ne_rech
 * **Freistellung vor der Geburt (`freistellung_keine_verlaengerung`):** Wer nach § 3 Abs 3 mindestens
   acht Wochen vor der Entbindung freigestellt war, bekommt bei früher Geburt keine Verlängerung nach
   der Entbindung (OGH RS0070615); ohne Freistellung schon.
-* **Wochen und Tage stimmen überein (`nach_tage_wochen`):** Die Tagesrechnung des Wortlauts ist das
-  Siebenfache der Wochenrechnung in `Mutterschutz.schutzfristNachWochen`; die Rechtsprechung erweitert nur
-  den Fall, den dieses Modul offen ließ (`rechtsprechung_erweitert_wortlaut`).
-* **Der letzte geschützte Tag (`grenztag_unterschied`):** Rechnet man „bis zum Ablauf von vier Monaten
-  nach der Entbindung“ nach § 902 Abs 2 ABGB, ist der Tag, der dem Entbindungstag entspricht, der letzte
-  geschützte Tag (Entbindung 15. 3., letzter geschützter Tag 15. 7.). `Mutterschutz.kuendigung` zählt
-  „volle Monate seit der Entbindung“ und hält an diesem Tag den Schutz schon für beendet. Beide Lesarten
-  fallen auf diesen einen Tag auseinander; ein Rechtssatz zur Frage wurde nicht gefunden.
+* **Wochen und Tage stimmen überein (`nach_tage_wochen`):** Die Tagesrechnung ist das Siebenfache der
+  Wochenrechnung in `Mutterschutz.schutzfristNachWochen`.
+* **Der letzte geschützte Tag (`grenztag_stimmt`):** Nach § 902 Abs 2 ABGB ist der Tag, der dem
+  Entbindungstag entspricht, der letzte geschützte Tag (Entbindung 15. 3., letzter geschützter Tag 15. 7.).
+  `volleMonateSeit` zählt die Monatsfristen, die vor dem Kündigungstag abgelaufen sind, und füttert damit
+  `Mutterschutz.kuendigung`; beide Zählungen stimmen überein. (Früher zählte das Modul „volle Monate“ und
+  hielt den 15. 7. schon für ungeschützt.)
 
 **Annahmen:** (1) Die Achtwochenfrist beginnt 56 Tage vor dem voraussichtlichen Termin (der Tag des
 Termins ist der erste Tag nach den „letzten acht Wochen“; § 902 Abs 2 ABGB sinngemäß rückwärts gezählt) und
@@ -126,7 +118,8 @@ Wochen nach der Entbindung beginnen am Tag nach der Entbindung (§ 902 Abs 1 ABG
 vor dem Beginn (Annahme; das Gesetz sagt nichts zur Zählung). (4) Der Karenzanspruch beginnt am Tag nach dem
 Ende der Schutzfrist; der 22. Lebensmonat endet mit dem Tag vor dem Tag, der dem Geburtstag im 22. Monat
 entspricht (die Lebensmonate zählen ab dem Geburtstag als erstem Tag; Annahme in Anlehnung an die Zählung
-von Lebensjahren in `Grundlagen/Lebensalter`, keine Rechtsprechung dazu gefunden). (5) Alle Daten liegen
+von Lebensjahren in `Grundlagen/Lebensalter` und an die Materialien zum zweiten Lebensjahr, siehe oben; kein
+Rechtssatz zum 22. Lebensmonat). (5) Alle Daten liegen
 nach dem 1. Jänner 2000 (`Grundlagen/Datum`).
 
 ## Nicht modelliert
@@ -184,13 +177,6 @@ def verkuerzungTage (g : Geburt) : Nat :=
 
 /-! ## Die Schutzfrist nach der Entbindung (§ 5 Abs 1) -/
 
-/-- § 5 Abs 1 nach dem bloßen Wortlaut, in Tagen: acht Wochen (56 Tage) plus Verkürzung, höchstens 16
-    Wochen (112 Tage); bei Früh-, Mehrlings- oder Kaiserschnittgeburt mindestens zwölf Wochen (84 Tage)
-    und ohne Verkürzung genau diese. Wie Verkürzung und besondere Geburt zusammentreffen, sagt der Wortlaut
-    nicht: dann `none` (wie `Mutterschutz.schutzfristNachWochen`). -/
-def schutzfristNachTageWortlaut (besonders : Bool) (verkuerzung : Nat) : Option Nat :=
-  if besonders then (if verkuerzung = 0 then some 84 else none) else some (min 112 (56 + verkuerzung))
-
 /-- § 5 Abs 1 mit OGH RS0106549 und RS0106550: Die Verkürzung wird zu den Fristen der Sätze 1 und 2
     (56 Tage, bei besonderer Geburt 84 Tage) hinzugerechnet, höchstens 112 Tage (16 Wochen). -/
 def schutzfristNachTage (besonders : Bool) (verkuerzung : Nat) : Nat :=
@@ -233,31 +219,12 @@ def hinweisRechtzeitig (g : Geburt) (hinweis : Datum) : Bool :=
 
 /-! ## Sätze zu den Fristen -/
 
-/-- Die Tagesrechnung des Wortlauts ist das Siebenfache der Wochenrechnung in `Mutterschutz`: Ganze
-    Wochen der Verkürzung werden zu Tagen. -/
+/-- Die Tagesrechnung ist das Siebenfache der Wochenrechnung in `Mutterschutz`: Ganze Wochen der
+    Verkürzung werden zu Tagen. -/
 theorem nach_tage_wochen (b : Bool) (w : Nat) :
-    schutzfristNachTageWortlaut b (7 * w) = (Mutterschutz.schutzfristNachWochen b w).map (7 * ·) := by
-  unfold schutzfristNachTageWortlaut Mutterschutz.schutzfristNachWochen
-  by_cases hb : b = true
-  · by_cases hw : w = 0
-    · simp [hb, hw]
-    · have : 7 * w ≠ 0 := by omega
-      simp [hb, hw, this]
-  · simp [hb]
-    omega
-
-/-- Wo der Wortlaut eine Dauer nennt, rechnet die Rechtsprechung genauso. -/
-theorem rechtsprechung_erweitert_wortlaut (b : Bool) (v n : Nat)
-    (h : schutzfristNachTageWortlaut b v = some n) : schutzfristNachTage b v = n := by
-  unfold schutzfristNachTageWortlaut at h
-  unfold schutzfristNachTage
-  by_cases hb : b = true
-  · by_cases hv : v = 0
-    · simp [hb, hv] at h ⊢
-      omega
-    · simp [hb, hv] at h
-  · simp [hb] at h ⊢
-    omega
+    schutzfristNachTage b (7 * w) = 7 * Mutterschutz.schutzfristNachWochen b w := by
+  unfold schutzfristNachTage Mutterschutz.schutzfristNachWochen
+  by_cases hb : b = true <;> simp [hb] <;> omega
 
 /-- Die Schutzfrist nach der Entbindung ist nie länger als 16 Wochen (112 Tage). -/
 theorem nach_hoechstens_112 (b : Bool) (v : Nat) : schutzfristNachTage b v ≤ 112 := by
@@ -313,12 +280,10 @@ theorem freistellung_keine_verlaengerung (g : Geburt) (hb : g.besonders = false)
   simp only [nachTage, verkuerzungTage, schutzfristNachTage, hb]
   simp [hf]
 
-/-- Wortlaut gegen Rechtsprechung: Eine Kaiserschnittgeburt drei Wochen vor dem Beginn der Achtwochenfrist
-    (Verkürzung 21 Tage). Der Wortlaut gibt keine Dauer (`none`), der OGH 84 plus 21 gleich 105 Tage. Und
-    in Wochen: `Mutterschutz.schutzfristNachWochen true 3 = none`. -/
-theorem wortlaut_ne_rechtsprechung :
-    schutzfristNachTageWortlaut true 21 = none ∧ schutzfristNachTage true 21 = 105 ∧
-    Mutterschutz.schutzfristNachWochen true 3 = none := by
+/-- Eine Kaiserschnittgeburt drei Wochen vor dem Beginn der Achtwochenfrist (Verkürzung 21 Tage): nach dem
+    OGH 84 plus 21 gleich 105 Tage, in Wochen zwölf plus drei gleich 15. -/
+theorem besondere_geburt_verkuerzt :
+    schutzfristNachTage true 21 = 105 ∧ Mutterschutz.schutzfristNachWochen true 3 = 15 := by
   decide
 
 /-- Die Obergrenze: Bei einer Verkürzung von 40 oder 56 Tagen wäre `84 + 40` gleich 124 bzw. `84 + 56`
@@ -366,9 +331,11 @@ theorem hinweis_beispiele :
 
 /-! ## Ende des Kündigungsschutzes (§ 10 Abs 1 und 1a) -/
 
-/-- Wie viele volle Monate seit der Entbindung `b` bis zum Tag `k` vergangen sind (höchstens 12). -/
+/-- Wie viele Monatsfristen (§ 902 Abs 2 ABGB), gerechnet ab der Entbindung `b`, vor dem Tag `k` schon
+    abgelaufen sind (höchstens 12): Die Frist von `m` Monaten endet mit dem Tag `plusMonate b m`, ist also
+    am Tag `k` erst abgelaufen, wenn dieser Tag davor liegt. -/
 def volleMonateSeit (b k : Datum) : Nat :=
-  ((List.range 13).filter (fun m => Datum.le (plusMonate b m) k)).length - 1
+  ((List.range 13).filter (fun m => Datum.lt (plusMonate b m) k)).length - 1
 
 /-- § 10 Abs 1 nach § 902 Abs 2 ABGB: Der Kündigungsschutz nach der Entbindung dauert „bis zum Ablauf von
     vier Monaten“. Das Fristende fällt auf den Tag, der dem Entbindungstag entspricht (`plusMonate b 4`);
@@ -379,21 +346,26 @@ def geschuetztNachEntbindungAm (b k : Datum) : Bool := Datum.le k (plusMonate b 
     geschützt. -/
 def geschuetztNachFehlgeburtAm (f k : Datum) : Bool := Datum.le k (plusTage f 28)
 
-/-- Der Schutz nach `Mutterschutz.inSchutzfrist` bei Zählung „weniger als vier volle Monate“. -/
+/-- Der Schutz nach `Mutterschutz.inSchutzfrist` bei Zählung der abgelaufenen Monatsfristen (weniger als
+    vier). -/
 def geschuetztNachModulAm (b k : Datum) : Bool :=
   Mutterschutz.inSchutzfrist (.nachEntbindung (volleMonateSeit b k))
 
-/-- Befund: Die Zählung nach § 902 Abs 2 ABGB (`geschuetztNachEntbindungAm`) und die Zählung „volle Monate
-    seit der Entbindung“ (`Mutterschutz.inSchutzfrist`) unterscheiden sich an genau einem Tag: Bei der
-    Entbindung am 15. März 2026 ist der 15. Juli 2026 nach § 902 Abs 2 noch geschützt, nach der Zählung der
-    vollen Monate nicht mehr. Ein Tag davor und danach stimmen beide überein. -/
-theorem grenztag_unterschied :
-    geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 14⟩ = true ∧
-    geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 14⟩ = true ∧
-    geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 15⟩ = true ∧
-    geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 15⟩ = false ∧
-    geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 16⟩ = false ∧
-    geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 16⟩ = false := by
+/-- Befund: Die Zählung nach § 902 Abs 2 ABGB (`geschuetztNachEntbindungAm`) und die Zählung des Moduls
+    (`geschuetztNachModulAm`) stimmen überein, auch am Grenztag: Bei der Entbindung am 15. März 2026 ist der
+    15. Juli 2026 noch geschützt, der 16. Juli nicht mehr (Schaltjahr und Monatsende: Entbindung am
+    31. Oktober 2026, der 28. Februar 2027 ist noch geschützt). -/
+theorem grenztag_stimmt :
+    (geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 14⟩ = true ∧
+     geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 14⟩ = true) ∧
+    (geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 15⟩ = true ∧
+     geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 15⟩ = true) ∧
+    (geschuetztNachEntbindungAm ⟨2026, 3, 15⟩ ⟨2026, 7, 16⟩ = false ∧
+     geschuetztNachModulAm ⟨2026, 3, 15⟩ ⟨2026, 7, 16⟩ = false) ∧
+    (geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = true ∧
+     geschuetztNachModulAm ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = true) ∧
+    (geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = false ∧
+     geschuetztNachModulAm ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = false) := by
   decide +kernel
 
 /-- Marlenes Kündigungsschutz endet am 14. Februar 2027 (Entbindung 14. Oktober 2026): Am 14. Februar

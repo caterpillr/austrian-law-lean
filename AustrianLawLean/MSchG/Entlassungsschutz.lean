@@ -51,6 +51,7 @@ Entscheidungstext von 8ObA19/25i habe ich im RIS im Volltext gelesen.
   setzen ein Verschulden der Dienstnehmerin voraus.“ (Abs 1 meint die Gründe, die heute in Abs 2 stehen.)
 * **OGH RS0122552** (9ObA102/06z): „Nach gerichtlicher Genehmigung ist die Entlassung unverzüglich
   auszusprechen. Ein Ausspruch fünf Wochen nach Rechtskraft des Urteils ist verspätet.“
+* **OGH RS0101984** (8ObA2003/96h, 8ObS9/08v): siehe Spannungen.
 * **OGH RS0111954** (8ObA78/99z, 8ObA306/99d, 8ObA19/25i): siehe Spannungen.
 * **OGH RS0131679** (8ObA37/17z): Beruft sich der Dienstgeber auf einen Entlassungsgrund nach Abs 2 Z 4 oder
   5 und erhebt er fristgerecht die Zustimmungsklage, kann ihm „die Prüfung dieses Entlassungsgrundes nicht
@@ -60,7 +61,7 @@ Entscheidungstext von 8ObA19/25i habe ich im RIS im Volltext gelesen.
 ## Spannungen
 
 ### Die Klage auf nachträgliche Zustimmung muss „ehebaldigst“ erhoben werden
-**Art:** Ergänzung
+**Art:** Analogie
 
 **Wortlaut:** § 12 Abs 4 MSchG: „In den Fällen des Abs. 2 Z 4 und 5 kann die Entlassung der Dienstnehmerin
 gegen nachträgliche Einholung der Zustimmung des Gerichts ausgesprochen werden.“ (`NOR40178134`) Eine Frist
@@ -79,21 +80,29 @@ Unterschied: `verspaetete_klage_ne_wortlaut`. Eine Tagesgrenze nennt der OGH nic
 lang), daher ist „unverzüglich“ ein Parameter.
 
 ### Entlassungsschutz ohne Kenntnis des Dienstgebers, aber mit Mitteilungsobliegenheit
-**Art:** Ergänzung
+**Art:** Analogie
 
 **Wortlaut:** § 12 Abs 1 MSchG kennt, anders als § 10 Abs 1 („es sei denn, daß dem Dienstgeber die
 Schwangerschaft beziehungsweise Entbindung nicht bekannt ist“), keine Ausnahme für den Fall, dass der
-Dienstgeber von der Schwangerschaft nichts weiß (`NOR40178134`, `NOR40178133`).
+Dienstgeber von der Schwangerschaft nichts weiß (`NOR40178134`, `NOR40178133`). Eine Mitteilungsfrist wie in
+§ 10 Abs 2 gibt es in § 12 nicht.
 
 **Rechtsprechung:** OGH RS0070716: „[…] er tritt auch dann ein, wenn die Schwangerschaft dem Dienstgeber
 nicht bekannt war.“ Dagegen OGH RS0101984 (8ObA2003/96h, 8ObS9/08v): „Die entlassene Arbeitnehmerin trifft,
 sofern ihre Schwangerschaft (Entbindung) dem Arbeitgeber nicht schon bekannt ist, eine
-Mitteilungsobliegenheit analog zu § 10 Abs 2 MuttSchG.“ Welche Folge die Verletzung dieser Obliegenheit hat,
-sagt der Rechtssatz nicht.
+Mitteilungsobliegenheit analog zu § 10 Abs 2 MuttSchG.“ Im Entscheidungstext 8ObA2003/96h (im RIS im
+Volltext gelesen) begründet der OGH die Analogie mit der Angleichung des Bestandschutzes und folgert, die
+Arbeitnehmerin „ist nicht verpflichtet, sofort zu reagieren, sondern kann 5 Arbeitstage zuwarten“; die
+Obliegenheit soll die Haftung des Arbeitgebers „für eine unwirksame Entlassungserklärung“ einschränken. Die
+Entlassung einer Schwangeren, von der der Dienstgeber nichts wusste und die sich nicht binnen fünf
+Arbeitstagen meldet, ist danach nicht rechtsunwirksam.
 
-**Modell:** Das Modell folgt dem Wortlaut und RS0070716: Die Kenntnis des Dienstgebers ist keine
-Eingabe von `entlassung`. Die Mitteilungsobliegenheit nach RS0101984 ist nicht modelliert, weil der Rechtssatz
-ihre Folge offen lässt. Der Unterschied zur Kündigung zeigt `unwissender_dienstgeber`.
+**Modell:** Das Modell folgt der Rechtsprechung: `Verfahren.kenntnis` und `Verfahren.nachgemeldet` wie bei
+`Mutterschutz.kuendigung`; ohne Kenntnis und ohne Meldung binnen fünf Arbeitstagen gilt kein Entlassungsschutz
+(`Entlassung.wirksamOhneKenntnis`). Nach einer Fehlgeburt gibt es die Ausnahme nicht (der Rechtssatz nennt nur
+Schwangerschaft und Entbindung). Dass der Entlassungsschutz in diesem Fall ohne die Mitteilung entfällt, ist
+die Rechtsfolge, die der Entscheidungstext zieht; im Rechtssatz steht sie nicht. Nach dem bloßen Wortlaut
+(`entlassungWortlaut`) schützte § 12 immer: Unterschied `unwissender_dienstgeber`.
 
 ## Befunde
 
@@ -105,9 +114,10 @@ ihre Folge offen lässt. Der Unterschied zur Kündigung zeigt `unwissender_diens
   `abweisung_macht_unwirksam`).
 * **Ohne Grund nie wirksam (`ohne_grund_nie_wirksam`):** Ohne einen der fünf Gründe darf das Gericht nicht
   zustimmen; die Entlassung ist in der Schutzfrist nie wirksam (auch nicht mit vorgeblicher Zustimmung).
-* **Kenntnis zählt hier nicht (`unwissender_dienstgeber`):** Wusste der Dienstgeber nichts von der
-  Schwangerschaft, ist eine Kündigung wirksam (solange sie nicht binnen fünf Arbeitstagen bekanntgegeben
-  wird), eine Entlassung aus demselben Anlass dagegen nicht (OGH RS0070716).
+* **Kenntnis zählt wie bei der Kündigung (`unwissender_dienstgeber`):** Wusste der Dienstgeber nichts von
+  der Schwangerschaft und wird sie nicht binnen fünf Arbeitstagen nach der Entlassung mitgeteilt, ist die
+  Entlassung wirksam; wird sie mitgeteilt, gilt der volle Schutz (OGH RS0101984 analog § 10 Abs 2; RS0070716:
+  auf die Kenntnis allein kommt es nicht an).
 * **Verspätete Klage (`verspaetete_klage_unwirksam`):** Wer nach einer Entlassung wegen Z 4 oder Z 5 die
   Zustimmungsklage nicht unverzüglich erhebt, dessen Entlassung ist rechtsunwirksam (OGH RS0111954).
 * **Dieselbe Schutzfrist wie bei der Kündigung (`gleiche_schutzfrist`):** Der Entlassungsschutz gilt in
@@ -116,7 +126,7 @@ ihre Folge offen lässt. Der Unterschied zur Kündigung zeigt `unwissender_diens
 **Annahmen:** Das Gericht stimmt nur zu, wenn ein Grund nach Abs 2 vorliegt; ob er vorliegt, ist ein
 Parameter (`Grund`). Die Entscheidung des Gerichts (`vorherZustimmung`, `nachtraeglich`) ist Eingabe; das
 Modell sagt nicht, wie das Gericht entscheidet. Die Schutzfrist rechnet wie `Mutterschutz.inSchutzfrist`
-(„volle Monate seit der Entbindung“); zum letzten Tag siehe `Schutzfristen.grenztag_unterschied`.
+(abgelaufene Monatsfristen nach § 902 Abs 2 ABGB); zum letzten Tag siehe `Schutzfristen.grenztag_stimmt`.
 
 ## Nicht modelliert
 
@@ -124,7 +134,7 @@ Modell sagt nicht, wie das Gericht entscheidet. Die Schutzfrist rechnet wie `Mut
   Schaden; RS0070888: keine „Vertrauensunwürdigkeit“), der Gemütszustand nach Abs 3 (RS0070918: keine
   Prüfung von Amts wegen).
 * Das Wahlrecht der Dienstnehmerin, die Entlassung gegen sich wirken zu lassen (RS0070860, RS0070823,
-  RS0131679), und die daraus folgenden Ersatzansprüche; die Mitteilungsobliegenheit (RS0101984).
+  RS0131679), und die daraus folgenden Ersatzansprüche; 
 * Der Entlassungsschutz bei Karenz und Teilzeit (§ 15n), befristete Dienstverhältnisse (§ 10a), freie
   Dienstnehmerinnen (§ 10 Abs 8), die Entlassung durch die Dienstnehmerin (Austritt) und die einvernehmliche
   Auflösung (§ 10 Abs 7).
@@ -176,7 +186,17 @@ structure Verfahren where
   klageUnverzueglich : Bool := true
   /-- Nach vorheriger Zustimmung wurde die Entlassung unverzüglich ausgesprochen (OGH RS0122552). -/
   entlassungUnverzueglich : Bool := true
+  /-- Dem Dienstgeber ist die Schwangerschaft bzw. Entbindung bekannt (OGH RS0101984). -/
+  kenntnis : Bool := true
+  /-- Die Schwangerschaft bzw. Entbindung wurde binnen fünf Arbeitstagen nach Ausspruch der Entlassung
+      mitgeteilt (OGH RS0101984, analog § 10 Abs 2). -/
+  nachgemeldet : Bool := true
   deriving DecidableEq, Repr
+
+/-- Ob die Lage eine Fehlgeburt ist (dann ohne die Kenntnis-Ausnahme, wie § 10 Abs 1a). -/
+def istFehlgeburt : Lage → Bool
+  | .nachFehlgeburt _ => true
+  | _ => false
 
 /-- Folge einer Entlassung durch den Dienstgeber nach § 12 MSchG. -/
 inductive Entlassung where
@@ -187,6 +207,9 @@ inductive Entlassung where
   /-- Rechtswirksam, weil das Gericht vorher zugestimmt hat und die Entlassung unverzüglich ausgesprochen
       wurde (Abs 1). -/
   | wirksamMitVorherigerZustimmung
+  /-- Rechtswirksam, weil der Dienstgeber nichts wusste und die Mitteilung nicht binnen fünf Arbeitstagen
+      folgte (OGH RS0101984); andere Beschränkungen bleiben unberücksichtigt. -/
+  | wirksamOhneKenntnis
   /-- Schwebend: Entlassung nach Abs 4 ausgesprochen, die Klage auf nachträgliche Zustimmung ist
       anhängig. -/
   | schwebend
@@ -195,10 +218,12 @@ inductive Entlassung where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 1 bis 4 MSchG mit OGH RS0111954 (Klage ehebaldigst) und RS0122552 (Entlassung nach der
-    Zustimmung unverzüglich). `lage` wie bei der Kündigung (`Mutterschutz.Lage`); die Kenntnis des
-    Dienstgebers spielt keine Rolle (OGH RS0070716). -/
+    Zustimmung unverzüglich). `lage` wie bei der Kündigung (`Mutterschutz.Lage`); ohne Kenntnis des
+    Dienstgebers und ohne Meldung binnen fünf Arbeitstagen gilt kein Schutz (OGH RS0101984); nach einer
+    Fehlgeburt zählt die Kenntnis nicht. -/
 def entlassung (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
   if !inSchutzfrist lage then .keinSonderschutz
+  else if !(istFehlgeburt lage || v.kenntnis || v.nachgemeldet) then .wirksamOhneKenntnis
   else if v.vorherZustimmung && zustimmungErteilbar grund && v.entlassungUnverzueglich then
     .wirksamMitVorherigerZustimmung
   else if nachtraeglichMoeglich grund && v.klageUnverzueglich then
@@ -208,9 +233,10 @@ def entlassung (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
     | some false => .rechtsunwirksam
   else .rechtsunwirksam
 
-/-- Dasselbe nach dem bloßen Wortlaut: ohne das Erfordernis, die Klage ehebaldigst zu erheben. -/
+/-- Dasselbe nach dem bloßen Wortlaut: ohne das Erfordernis, die Klage ehebaldigst zu erheben, und ohne
+    die Mitteilungsobliegenheit. -/
 def entlassungWortlaut (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
-  entlassung lage grund { v with klageUnverzueglich := true }
+  entlassung lage grund { v with klageUnverzueglich := true, kenntnis := true }
 
 /-! ## Sätze -/
 
@@ -218,14 +244,14 @@ def entlassungWortlaut (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassun
     Zustimmung des Gerichts rechtsunwirksam. -/
 theorem entlassung_ohne_zustimmung_z1_3_unwirksam (l : Lage) (g : Grund) (v : Verfahren)
     (hl : inSchutzfrist l = true) (hg : g = .pflichtverletzung ∨ g = .untreue ∨ g = .geheimnisverrat)
-    (hv : v.vorherZustimmung = false) : entlassung l g v = .rechtsunwirksam := by
-  rcases hg with rfl | rfl | rfl <;> simp [entlassung, nachtraeglichMoeglich, hl, hv]
+    (hv : v.vorherZustimmung = false) (hk : v.kenntnis = true) : entlassung l g v = .rechtsunwirksam := by
+  rcases hg with rfl | rfl | rfl <;> simp [entlassung, nachtraeglichMoeglich, hl, hv, hk]
 
 /-- Befund (Abs 2): Ohne einen der Gründe des Abs 2 ist die Entlassung in der Schutzfrist rechtsunwirksam,
     auch wenn eine „Zustimmung“ behauptet wird (das Gericht darf sie nicht erteilen). -/
-theorem ohne_grund_nie_wirksam (l : Lage) (v : Verfahren) (hl : inSchutzfrist l = true) :
-    entlassung l .keiner v = .rechtsunwirksam := by
-  simp [entlassung, zustimmungErteilbar, nachtraeglichMoeglich, hl]
+theorem ohne_grund_nie_wirksam (l : Lage) (v : Verfahren) (hl : inSchutzfrist l = true)
+    (hk : v.kenntnis = true) : entlassung l .keiner v = .rechtsunwirksam := by
+  simp [entlassung, zustimmungErteilbar, nachtraeglichMoeglich, hl, hk]
 
 /-- Befund (Abs 4): Entlassung wegen Tätlichkeit mit rechtzeitiger Klage auf nachträgliche Zustimmung ist
     in der Schwebe, solange nicht entschieden ist. -/
@@ -253,13 +279,25 @@ theorem verspaetete_klage_ne_wortlaut :
         { nachtraeglich := some true, klageUnverzueglich := false } = .rechtsunwirksam := by
   decide
 
-/-- Befund (OGH RS0070716): Ein Dienstgeber, der von der Schwangerschaft nichts weiß, kann kündigen
-    (`wirksamOhneKenntnis`), aber nicht ohne Zustimmung entlassen. -/
+/-- Befund (OGH RS0101984, RS0070716): Ein Dienstgeber, der von der Schwangerschaft nichts weiß, kann
+    wirksam kündigen und entlassen, solange die Schwangerschaft nicht binnen fünf Arbeitstagen mitgeteilt
+    wird; wird sie mitgeteilt, ist beides rechtsunwirksam. Nach dem bloßen Wortlaut schützte § 12 auch
+    ohne Mitteilung. -/
 theorem unwissender_dienstgeber :
     Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis ∧
-    entlassung .schwanger .keiner {} = .rechtsunwirksam ∧
-    entlassung .schwanger .pflichtverletzung {} = .rechtsunwirksam := by
+    entlassung .schwanger .keiner { kenntnis := false, nachgemeldet := false } = .wirksamOhneKenntnis ∧
+    entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false }
+      = .wirksamOhneKenntnis ∧
+    entlassung .schwanger .pflichtverletzung { kenntnis := false } = .rechtsunwirksam ∧
+    entlassungWortlaut .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false }
+      = .rechtsunwirksam := by
   decide
+
+/-- Befund (Abs 1 und RS0101984): Nach einer Fehlgeburt gilt der Schutz auch ohne Kenntnis. -/
+theorem fehlgeburt_ohne_kenntnis_geschuetzt (n : Nat) (h : n < 4) :
+    entlassung (.nachFehlgeburt n) .pflichtverletzung { kenntnis := false, nachgemeldet := false }
+      = .rechtsunwirksam := by
+  simp [entlassung, istFehlgeburt, inSchutzfrist, h, nachtraeglichMoeglich]
 
 /-- Befund: Der Entlassungsschutz gilt in denselben Lagen wie der Kündigungsschutz: schwanger, unter
     vier Monate nach der Entbindung, unter vier Wochen nach der Fehlgeburt. -/

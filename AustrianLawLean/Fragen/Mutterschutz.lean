@@ -69,12 +69,13 @@ theorem frage_urlaubszuschuss :
 open MSchG.Entlassungsschutz in
 /-- **Frage:** Mein Chef weiß nicht, dass ich schwanger bin, und entlässt mich wegen Zuspätkommens. Ist die
     Entlassung ohne Zustimmung des Gerichts gültig?
-    **Antwort:** Nein. Der Entlassungsschutz hängt nicht davon ab, ob der Dienstgeber die Schwangerschaft
-    kennt; ohne vorherige Zustimmung des Gerichts ist die Entlassung wegen Pflichtverletzung
-    rechtsunwirksam (§ 12 Abs 1 und 4 MSchG; OGH RS0070716). Eine Kündigung wäre dagegen wirksam, solange
-    Sie die Schwangerschaft nicht binnen fünf Arbeitstagen bekanntgeben. -/
+    **Antwort:** Teilen Sie die Schwangerschaft dem Dienstgeber binnen fünf Arbeitstagen nach der Entlassung
+    mit, ist die Entlassung ohne vorherige Zustimmung des Gerichts rechtsunwirksam (§ 12 Abs 1 und 4 MSchG;
+    der Schutz hängt nicht von der Kenntnis ab, OGH RS0070716, mit der Mitteilungsobliegenheit analog § 10
+    Abs 2, OGH RS0101984). Melden Sie sich nicht, ist sie wirksam; bei der Kündigung gilt dasselbe. -/
 theorem frage_entlassung :
-    entlassung .schwanger .pflichtverletzung {} = .rechtsunwirksam ∧
+    entlassung .schwanger .pflichtverletzung { kenntnis := false } = .rechtsunwirksam ∧
+    entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false } = .wirksamOhneKenntnis ∧
     MSchG.Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis := by
   decide
 

@@ -23,7 +23,7 @@ unfallversichert gewesen.
 
 Wie lange dauern die Beschäftigungsverbote, wie lange und in welcher Höhe gibt es Wochengeld, wann beginnt
 und endet die Karenz, und was bekommt Marlene danach an einkommensabhängigem Kinderbetreuungsgeld? Ist die
-Kündigung von Marlene gültig, und wäre sie es am 15. Februar 2027? Ist Ninas Entlassung gültig?
+Kündigung von Marlene gültig, und wäre sie es am 15. Februar 2027? Ist Ninas Entlassung gültig, wenn ihr Chef von der Schwangerschaft nichts weiß?
 
 ## Was der Fall zeigt
 
@@ -47,15 +47,14 @@ offen ließ.
   Modell `ausgezahltBeiWochengeld`): in den 141 Tagen wird nichts ausgezahlt, weil das Wochengeld höher ist.
 * **Frühere Geburt, dieselbe Länge (`marlene_variante_frueher`):** Käme das Kind schon am 30. September per
   Kaiserschnitt, wäre die Achtwochenfrist um 14 Tage verkürzt. Der Wortlaut des § 5 Abs 1 lässt offen, ob
-  zu den zwölf Wochen die Verkürzung hinzukommt (`Mutterschutz.schutzfristNachWochen true 2 = none`); der OGH
-  rechnet sie dazu (RS0106549): 84 plus 14 gleich 98 Tage nach der Geburt, zusammen wieder 141 Tage. Siehe
-  die Spannung in `MSchG/Schutzfristen`.
+  zu den zwölf Wochen die Verkürzung hinzukommt; der OGH rechnet sie dazu (RS0106549): zwölf plus zwei Wochen
+  (`Mutterschutz.schutzfristNachWochen true 2 = 14`), also 84 plus 14 gleich 98 Tage nach der Geburt,
+  zusammen wieder 141 Tage.
 * **Kündigung (`marlene_kuendigung`):** Weil die Kanzlei die Geburt kennt und das Gericht nicht vorher
   zugestimmt hat, ist die Kündigung vom 1. Dezember 2026 rechtsunwirksam. Der Kündigungsschutz dauert bis zum
   Ablauf von vier Monaten nach der Entbindung, nach § 902 Abs 2 ABGB bis einschließlich 14. Februar 2027;
-  am 15. Februar wäre er vorbei (`Schutzfristen.geschuetztNachEntbindungAm`). Die Zählung „volle Monate“ in
-  `Mutterschutz.kuendigung` hält den 14. Februar schon für ungeschützt: ein Tag Unterschied
-  (`Schutzfristen.grenztag_unterschied`).
+  am 15. Februar wäre er vorbei (`Schutzfristen.geschuetztNachEntbindungAm`). `Mutterschutz.kuendigung`
+  rechnet mit denselben Monatsfristen (`Schutzfristen.volleMonateSeit`, `Schutzfristen.grenztag_stimmt`).
 * **Ninas Wochengeld (`nina_wochengeld`):** Als geringfügig Beschäftigte mit Selbstversicherung bekommt sie
   12,19 Euro täglich (Betrag 2026, Kundmachung BGBl. II Nr. 263/2025), unabhängig von ihrem Verdienst. Weil
   ihr Kind fünf Tage nach dem Termin kommt, verlängert sich die Zeit vor der Geburt: 56 plus 5 Tage, der
@@ -63,11 +62,13 @@ offen ließ.
   2026 (1 389,66 Euro); für die vier Tage ab dem 1. Jänner 2027 gilt der Betrag, der ab diesem Tag neu
   festgesetzt wird (`tageBis2026`; er ist im Modell nicht bekannt). Ohne Selbstversicherung gäbe es kein
   Wochengeld. Das einkommensabhängige Kinderbetreuungsgeld bliebe an der Untergrenze (41,14 Euro).
-* **Ninas Entlassung (`nina_entlassung`):** Ihr Chef wusste nichts von der Schwangerschaft. Eine Kündigung
-  wäre wirksam gewesen (§ 10 Abs 1; ohne Bekanntgabe binnen fünf Arbeitstagen), die Entlassung wegen
-  Pflichtverletzung nach § 12 ohne vorherige Zustimmung des Gerichts nicht: Der Entlassungsschutz hängt nicht
-  von der Kenntnis ab (OGH RS0070716). Bei Tätlichkeiten oder einer Straftat dürfte er zuerst entlassen und
-  die Zustimmung nachträglich einholen, müsste aber ehebaldigst klagen (OGH RS0111954).
+* **Ninas Entlassung (`nina_entlassung`):** Ihr Chef wusste nichts von der Schwangerschaft. Teilt Nina sie
+  ihm binnen fünf Arbeitstagen nach der Entlassung mit, ist die Entlassung wegen Pflichtverletzung ohne
+  vorherige Zustimmung des Gerichts rechtsunwirksam (§ 12; der Schutz hängt nicht von der Kenntnis ab, OGH
+  RS0070716); wie bei der Kündigung (§ 10 Abs 2) gilt dafür eine Mitteilungsobliegenheit, die der OGH
+  analog anwendet (RS0101984). Meldet sie sich nicht, ist die Entlassung wirksam. Bei Tätlichkeiten oder
+  einer Straftat dürfte er zuerst entlassen und die Zustimmung nachträglich einholen, müsste aber
+  ehebaldigst klagen (OGH RS0111954).
 
 ## Verwendete Normen
 
@@ -141,27 +142,27 @@ theorem marlene_kbg :
     KBGG.Kinderbetreuungsgeld.ausgezahltBeiWochengeld 7136 8921 = 0 := by
   decide
 
-/-- Variante: Kaiserschnitt am 30. September, 14 Tage vor dem Termin: Verkürzung 14 Tage, nach dem Wortlaut
-    keine Dauer (`none`, auch in Wochen), nach der Rechtsprechung 84 plus 14 gleich 98 Tage; zusammen wieder
+/-- Variante: Kaiserschnitt am 30. September, 14 Tage vor dem Termin: Verkürzung 14 Tage, nach der
+    Rechtsprechung 84 plus 14 gleich 98 Tage (in Wochen 14); zusammen wieder
     141 Tage Wochengeld, davon 42 Tage vor der Geburt. -/
 theorem marlene_variante_frueher :
     let g : Geburt := ⟨⟨2026, 10, 14⟩, ⟨2026, 9, 30⟩, true, 0⟩
     Schutzfristen.verkuerzungTage g = 14 ∧ Schutzfristen.tageVorEntbindung g = 42 ∧
-    Schutzfristen.schutzfristNachTageWortlaut true 14 = none ∧
-    Mutterschutz.schutzfristNachWochen true 2 = none ∧
+    Mutterschutz.schutzfristNachWochen true 2 = 14 ∧
     Schutzfristen.nachTage g = 98 ∧ wochengeldTage g = 141 ∧
     Schutzfristen.endeSchutzfristNach g = ⟨2027, 1, 6⟩ := by
   decide +kernel
 
 /-- Kündigung am 1. Dezember 2026 (ein Monat nach der Entbindung), Geburt bekannt, keine Zustimmung:
     rechtsunwirksam. Der Schutz dauert nach § 902 Abs 2 ABGB bis einschließlich 14. Februar 2027, am 15.
-    Februar nicht mehr; die Zählung „volle Monate“ sieht den 14. Februar schon als ungeschützt. -/
+    Februar nicht mehr; `Mutterschutz.kuendigung` rechnet mit denselben Monatsfristen. -/
 theorem marlene_kuendigung :
     Mutterschutz.kuendigung (.nachEntbindung 1) true false false = .rechtsunwirksam ∧
     Schutzfristen.volleMonateSeit ⟨2026, 10, 14⟩ ⟨2026, 12, 1⟩ = 1 ∧
     Schutzfristen.geschuetztNachEntbindungAm ⟨2026, 10, 14⟩ ⟨2027, 2, 14⟩ = true ∧
     Schutzfristen.geschuetztNachEntbindungAm ⟨2026, 10, 14⟩ ⟨2027, 2, 15⟩ = false ∧
-    Schutzfristen.geschuetztNachModulAm ⟨2026, 10, 14⟩ ⟨2027, 2, 14⟩ = false := by
+    Schutzfristen.geschuetztNachModulAm ⟨2026, 10, 14⟩ ⟨2027, 2, 14⟩ = true ∧
+    Schutzfristen.geschuetztNachModulAm ⟨2026, 10, 14⟩ ⟨2027, 2, 15⟩ = false := by
   decide +kernel
 
 /-- Ninas Wochengeld: selbstversichert 12,19 Euro (1 219 Cent) täglich; 118 Tage insgesamt, davon 114 im
@@ -176,11 +177,13 @@ theorem nina_wochengeld :
     KBGG.Kinderbetreuungsgeld.eaeTagesbetragCent selbstversichertTag2026 = 4114 := by
   decide +kernel
 
-/-- Ninas Entlassung ohne Zustimmung des Gerichts: rechtsunwirksam, obwohl der Chef nichts wusste; eine
-    Kündigung wäre wirksam gewesen. Bei Tätlichkeit mit rechtzeitiger Klage wäre sie schwebend, bei
-    verspäteter Klage unwirksam. -/
+/-- Ninas Entlassung ohne Zustimmung des Gerichts, der Chef wusste nichts: rechtsunwirksam, wenn Nina die
+    Schwangerschaft binnen fünf Arbeitstagen mitteilt, sonst wirksam (wie die Kündigung). Bei Tätlichkeit
+    mit rechtzeitiger Klage wäre sie schwebend, bei verspäteter Klage unwirksam. -/
 theorem nina_entlassung :
-    Entlassungsschutz.entlassung .schwanger .pflichtverletzung {} = .rechtsunwirksam ∧
+    Entlassungsschutz.entlassung .schwanger .pflichtverletzung { kenntnis := false } = .rechtsunwirksam ∧
+    Entlassungsschutz.entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false }
+      = .wirksamOhneKenntnis ∧
     Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis ∧
     Entlassungsschutz.entlassung .schwanger .taetlichkeit {} = .schwebend ∧
     Entlassungsschutz.entlassung .schwanger .taetlichkeit { klageUnverzueglich := false } = .rechtsunwirksam := by

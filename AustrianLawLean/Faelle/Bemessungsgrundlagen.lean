@@ -27,9 +27,11 @@ Drei Bemessungsgrundlagen, die in den bisherigen Modulen nur Eingabe waren, werd
 
 * **Krankengeld (§ 125 ASVG, `tobias_krankengeld`):** Es zählt der Monat vor dem Ende des vollen
   Entgeltanspruchs, aber nur bis zur Höchstbeitragsgrundlage (2026: 231 Euro je Tag, 6 930 Euro je
-  Monat, Lesart des Modells): Aus 7 500 Euro werden 6 930 Euro, 231 Euro je Kalendertag. Am 100. Tag
-  beträgt das Krankengeld 60 Prozent davon, 138,60 Euro. Ein Satzungszuschlag für Sonderzahlungen
-  (hier mit 17 Prozent nur als Rechenbeispiel) würde die Grundlage erhöhen. Werden dem Versicherten die
+  Monat; das sagen die Materialien zu § 125 Abs 1, ErläutRV 1183 BlgNR 21. GP): Aus 7 500 Euro werden 6 930 Euro, 231 Euro je Kalendertag. Am 100. Tag
+  beträgt das Krankengeld 60 Prozent davon, 138,60 Euro. Der Satzungszuschlag der ÖGK für
+  Sonderzahlungen (ein Sechstel für Versicherungsfälle ab 1. März 2026, davor 17 Prozent; höchstens ein
+  Sechstel der Höchstbeitragsgrundlage, 38,50 Euro) erhöht die Grundlage auf 269,50 Euro, das Krankengeld
+  am 100. Tag auf 161,70 Euro. Werden dem Versicherten die
   Sonderzahlungen aber ungeschmälert weiterbezahlt, entfällt er nach OGH RS0135219
   (`tobias_zuschlag`; siehe Spannungen in `ASVG/BemessungKrankengeld.lean`).
 * **Versehrtenrente (§§ 178, 179, 205 ASVG, `tobias_unfall`):** Maßgeblich sind die Beitragsgrundlagen
@@ -58,8 +60,7 @@ Modulen: ASVG § 125 (`NOR40190884`), § 138 (`NOR40276435`), § 141 (`NOR401887
 
 ## Nicht modelliert
 
-* Der Satzungsprozentsatz für Sonderzahlungen (Eingabe, 17 Prozent nur Rechenbeispiel), die
-  Entgeltfortzahlung vor dem Krankengeld (siehe Fall 2.16), die Zählweise der Versicherungstage in
+* Die Satzungen der anderen Träger (BVAEB, SVS) für Sonderzahlungen, die Entgeltfortzahlung vor dem Krankengeld (siehe Fall 2.16), die Zählweise der Versicherungstage in
   30-Tage-Monaten.
 * Die Reihenfolge von Anpassung und Kappung bei der Unfallrente ist eine Lesart (`kappung_reihenfolge`
   in `ASVG/BemessungUnfall.lean`); Rente in Teilbeträgen, Anpassung der laufenden Rente.
@@ -74,18 +75,24 @@ open ASVG
 /-- Tobias' Krankengeld am 100. Tag: Der Monat vor dem Ende des vollen Entgelts (7 500 Euro) wird bei
     6 930 Euro gekappt, 231 Euro je Tag; ab dem 43. Tag 60 Prozent, 13 860 Cent. -/
 theorem tobias_krankengeld :
-    let bgl := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000 0 false
+    let bgl := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000 ⟨0, 100⟩ false
     bgl = 23100 ∧
     Krankengeld.tagesErgebnis { bemessungsgrundlage := bgl } 0 100 = .gebuehrt 13860 := by
   decide
 
-/-- Mit Satzungszuschlag von 17 Prozent (Rechenbeispiel): 27 027 Cent Grundlage, am 100. Tag
-    16 216 Cent. Bei ungeschmälert fortgezahlten Sonderzahlungen entfällt der Zuschlag. -/
+/-- Mit dem Satzungszuschlag der ÖGK: Tobias erkrankt im Oktober 2026, die Satzung gilt für ihn in der Fassung
+    der 2. Änderung (ein Sechstel; 17 Prozent wären 39,27 Euro, der Zuschlag ist aber auf ein Sechstel der
+    Höchstbeitragsgrundlage, 38,50 Euro, gedeckelt): 26 950 Cent Grundlage, am 100. Tag 16 170 Cent. Bei
+    ungeschmälert fortgezahlten Sonderzahlungen entfällt der Zuschlag. -/
 theorem tobias_zuschlag :
-    let mit := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000 17 false
-    let ohne := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000 17 true
-    mit = 27027 ∧ ohne = 23100 ∧
-    Krankengeld.tagesErgebnis { bemessungsgrundlage := mit } 0 100 = .gebuehrt 16216 := by
+    let mit := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000
+      BemessungKrankengeld.satzAbMaerz2026 false
+    let ohne := BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000
+      BemessungKrankengeld.satzAbMaerz2026 true
+    mit = 26950 ∧ ohne = 23100 ∧
+    BemessungKrankengeld.bemessung 23100 .dienstnehmer [750000] 750000
+      BemessungKrankengeld.satzBisFebruar2026 false = 26950 ∧
+    Krankengeld.tagesErgebnis { bemessungsgrundlage := mit } 0 100 = .gebuehrt 16170 := by
   decide
 
 /-- Tobias' Arbeitsunfall 2026: Beitragsgrundlagen 2025 (12 mal 6 450 Euro und 12 900 Euro

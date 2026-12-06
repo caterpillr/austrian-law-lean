@@ -106,8 +106,10 @@ modelliert.
 
 ## Nicht modelliert
 
-* Die Bemessungsgrundlage selbst (§§ 125, 126 ASVG), Sonderzahlungen, die Erhöhung für Angehörige
-  (§ 141 Abs 3 und 4, Satzung), Selbstversicherte (§ 141 Abs 5).
+* Die Bemessungsgrundlage selbst (§§ 125, 126 ASVG) und der Satzungszuschlag für Sonderzahlungen: Sie
+  ist hier Eingabe; berechnet wird sie in `ASVG/BemessungKrankengeld` (`bemessung`; das Modul baut auf
+  diesem auf, daher kein Import). Die Erhöhung für Angehörige (§ 141 Abs 3 und 4, Satzung),
+  Selbstversicherte (§ 141 Abs 5).
 * Verlängerung der Höchstdauer durch Satzung bis 78 Wochen (§ 139 Abs 2), Krankengeld bei
   abgelehntem Pensionsantrag (Abs 2a), stationäre Aufenthalte (Abs 2b), Zusammenrechnung und neuer
   Anspruch (Abs 3, 4), Pension und Krankengeld (Abs 5).

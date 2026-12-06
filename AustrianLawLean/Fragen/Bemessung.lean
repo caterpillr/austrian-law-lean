@@ -18,7 +18,8 @@ open ASVG.BemessungKrankengeld ASVG.Beitragsgrundlage in
     Kalendertag) als Krankengeld?
     **Antwort:** Nein, im Modell zählt nur der Verdienst bis zur Höchstbeitragsgrundlage (2026: 231 Euro
     je Tag); das Krankengeld beträgt dann höchstens 138,60 Euro je Kalendertag (§ 125 Abs 1, § 45
-    Abs 1 ASVG; die Kappung ist eine Lesart, Rechtsprechung dazu wurde nicht gefunden). -/
+    Abs 1 ASVG; die Materialien sprechen von der „Begrenzung mit der Höchstbeitragsgrundlage“, ErläutRV 1183
+    BlgNR 21. GP, zitiert in OGH 10ObS25/24k). -/
 theorem frage_krankengeld_hoechstgrenze :
     tagessatzAusVerdienst hbgTag2026 900000 43 = 13860 ∧ 900000 / 30 * 60 / 100 = 18000 := by
   decide

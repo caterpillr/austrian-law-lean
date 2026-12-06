@@ -90,9 +90,9 @@ theorem anna_kuendigung :
     kuendigung .schwanger false false false = .wirksamOhneKenntnis ∧
     kuendigung (.nachEntbindung 5) true false false = .keinSonderschutz ∧
     beschaeftigungsverbotVorGeburt 8 false = true ∧
-    schutzfristNachWochen false 0 = some 8 ∧
-    fristVorWochen 2 + (schutzfristNachWochen false 2).getD 0 = 16 ∧
-    fristVorWochenSpaeter 2 + (schutzfristNachWochen false 0).getD 0 = 18 := by
+    schutzfristNachWochen false 0 = 8 ∧
+    fristVorWochen 2 + schutzfristNachWochen false 2 = 16 ∧
+    fristVorWochenSpaeter 2 + schutzfristNachWochen false 0 = 18 := by
   decide
 
 /-- Der Karenzplan der Eltern: Beginn nach zwei Lebensmonaten (Schutzfrist von acht Wochen), Anna zehn

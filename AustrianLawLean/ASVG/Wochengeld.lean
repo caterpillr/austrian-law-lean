@@ -95,7 +95,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   4 1/3 Wochenbezügen bis zur Höhe von 8 2/3 Wochenbezügen um 17 %, 3. bei Sonderzahlungen a) von mehr als
   zwei Monatsbezügen bzw. b) von mehr als 8 2/3 Wochenbezügen um 21 %“ (Z 4: § 471f ASVG um 17 %). Die
   Satzungen der anderen Träger (BVAEB, SVS) wurden nicht gelesen; das Modell rechnet mit der Satzung der
-  ÖGK. Eine neuere Satzung als die Verlautbarung 68/2025 wurde nicht gesucht.
+  ÖGK. Die 2. Änderung der Satzung (avsv Nr. 15/2026, Freigabe 27. Februar 2026, in Kraft seit 1. März 2026)
+  ändert nur § 21 (Sonderzahlungszuschlag beim Krankengeld), § 29, § 33, § 47 und Anhänge, nicht § 45;
+  eine spätere Änderung wurde nicht gesucht.
 
 ## Rechtsprechung
 

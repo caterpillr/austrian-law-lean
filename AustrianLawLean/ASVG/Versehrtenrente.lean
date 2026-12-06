@@ -76,7 +76,9 @@ Abfrage `ris.py judikatur "ASVG §203 Abs1" --gericht Justiz --text`.
 **Annahmen:** (1) `anspruch` rechnet „über drei Monate“ als vollendete Monate, größer als 3; das ist
 eine Unterschätzung (siehe oben), die tagesgenaue Prüfung ist `anspruchTage`. (2) Die
 Bemessungsgrundlage ist ein Betrag in Cent je Jahr, vom Aufrufer aus §§ 178 ff ermittelt (laufendes
-Entgelt, Sonderzahlungen getrennt); das Modell kappt sie nur nach § 178 Abs 2. Die tägliche
+Entgelt, Sonderzahlungen getrennt); das Modell kappt sie nur nach § 178 Abs 2. Die vollständige Ermittlung
+(Anpassungsfaktor, Hochrechnung, Schüler) steht in `ASVG/BemessungUnfall` (`BemessungUnfall.bemessung`;
+das Modul baut auf diesem auf, daher hier kein Import und `bemessungsgrundlage` als Eingabe). Die tägliche
 Höchstbeitragsgrundlage ist Parameter und gilt nach dem Gesetz für das letzte Kalenderjahr **vor**
 dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Euro, siehe
 `ASVG/Beitragsgrundlage.lean`). (3) Die Rente ist ein ganzzahlig abgerundeter Jahresbetrag (Cent).
@@ -84,7 +86,8 @@ dem Versicherungsfall (für einen Unfall im Jahr 2027 also die von 2026: 231 Eur
 ## Nicht modelliert
 
 * Ermittlung der Bemessungsgrundlage im Einzelnen (§§ 178 bis 182, 179 Sonderzahlungen,
-  Mindestbemessungsgrundlagen), Wert der täglichen Höchstbeitragsgrundlage in der Unfallversicherung.
+  Mindestbemessungsgrundlagen): siehe `ASVG/BemessungUnfall`; Wert der täglichen Höchstbeitragsgrundlage in
+  der Unfallversicherung: `ASVG/Beitragsgrundlage`.
 * Wer den Grad der Minderung festlegt (Gutachten, Ermessen der Bewertung nach RS0087649), Erhöhung der
   Teilrente bis zur Vollrente bei unverschuldeter Arbeitslosigkeit (§ 205 Abs 3, „kann“), Gesamt- und
   Dauerrente, Rentenänderung (§ 183), Integritätsabgeltung (§ 213a), Witwen- und Waisenrente,

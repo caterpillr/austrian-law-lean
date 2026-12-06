@@ -66,19 +66,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "MSchG §10"`, `"MSchG 1979 §10"`, `"MSchG 1979 §5"`, `"MutterschutzG §10"`,
-`"Mutterschutzgesetz §10"`, `"Mutterschutzgesetz §5"` und `"Mutterschutzgesetz 1979 §10"` beim Gericht
-`Justiz`. Die Abkürzung „MSchG“ führt im RIS auch zum Markenschutzgesetz; die ersten 10 Treffer zu
-„MSchG §10“ betrafen ausschließlich das Markenschutzgesetz, alle übrigen Anfragen (auch unter dem
-ausgeschriebenen Titel) ergaben keine Treffer. Es ist daher **keine** Rechtsprechung zum Mutterschutzgesetz zitiert; Auslegungsfragen
-(unten „Nicht modelliert“) sind offen.
+Abgefragt am 6. Dezember 2026 beim Gericht `Justiz`: `ris.py judikatur "MuttSchG §5"` (22 Treffer),
+`"MuttSchG §3"` (35 Treffer) und `"MuttSchG §10"` (62 Treffer). Unter dem Kurztitel „MSchG“ liefert das RIS das
+Markenschutzgesetz; die Rechtssätze zum Mutterschutzgesetz stehen unter dem alten Kurztitel „MuttSchG“. Die
+früher hier genannten Abfragen (`"MSchG §10"` u. a.) lieferten nur das Markenschutzgesetz oder nichts.
+* **OGH RS0106549** (10ObS2248/96b, 10ObS2249/96z, 10ObS41/99y): „Die Berechnung der Schutzfrist ist jeweils
+  so vorzunehmen, daß die Verkürzung der Schutzfrist vor der Geburt (§ 3 Abs 1) zu den in § 5 Abs 1 Sätze 1
+  und 2 MSchG angeführten Fristen hinzuzurechnen ist, wobei die Höchstdauer nach der Entbindung mit 16
+  Wochen begrenzt ist.“ Danach rechnet `schutzfristNachWochen`.
+* **OGH RS0106550, RS0106548, RS0070615** (Verlängerung nur im Ausmaß der Verkürzung, höchstens 16
+  Wochen; Freistellung nach § 3 Abs 3): siehe `MSchG/Schutzfristen`, wo die Rechtssätze im Wortlaut stehen.
+* Zum Kündigungsschutz (§ 10) und zum Entlassungsschutz (§ 12) siehe `MSchG/Entlassungsschutz`; die dort
+  gelesenen Rechtssätze zu § 10 Abs 1 bis 3 gelten auch für `kuendigung`.
 
 ## Befunde
 
 * **Kündigung in der Schwangerschaft (`kuendigung_schwangere_unwirksam`,
   `kuendigung_nach_entbindung_unwirksam`):** Ist dem Dienstgeber die Schwangerschaft (oder die
   Entbindung) bekannt, ist eine Kündigung ohne vorherige Zustimmung des Gerichts rechtsunwirksam, und
-  zwar in der Schwangerschaft und bis vier Monate nach der Entbindung (weniger als vier volle Monate,
+  zwar in der Schwangerschaft und bis vier Monate nach der Entbindung (weniger als vier abgelaufene Monatsfristen,
   `nach_vier_monaten_kein_schutz`).
 * **Nachmeldung rettet (`nachmeldung_rettet`):** Auch wenn der Dienstgeber nichts wusste, wird die
   Kündigung rechtsunwirksam, wenn die Schwangerschaft binnen fünf Arbeitstagen bekanntgegeben wird
@@ -102,7 +108,9 @@ ausgeschriebenen Titel) ergaben keine Treffer. Es ist daher **keine** Rechtsprec
   anderen Elternteil oder als Alleinerziehende.
 
 **Annahmen:** Zeiten sind ganze Wochen bzw. Monate; „bis zum Ablauf von vier Monaten“ heißt: weniger als
-vier volle Monate seit der Entbindung. Arbeitstage und Zustellung sind nicht modelliert; ob die
+vier Monate seit der Entbindung nach § 902 Abs 2 ABGB, also einschließlich des Tages, der dem Entbindungstag
+entspricht (`Lage.nachEntbindung m`: `m` Monatsfristen sind schon abgelaufen, siehe
+`Schutzfristen.volleMonateSeit`). Arbeitstage und Zustellung sind nicht modelliert; ob die
 Bekanntgabe rechtzeitig war, ist ein Parameter.
 
 ## Nicht modelliert
@@ -112,9 +120,8 @@ Bekanntgabe rechtzeitig war, ist ein Parameter.
   Lebensmonate bei späterem Karenzantritt, wenn der andere Elternteil keinen Anspruch hat (§ 15 Abs 3a).
 * Entlassungsschutz (§ 12), Verwendungswechsel (§§ 4, 6), Wochengeld, Beschäftigungsverbote nach der
   Entbindung bei Arbeitsunfähigkeit (§ 5 Abs 2), Ruhezeiten und Stillzeit.
-* Die Auslegung der Verlängerung nach § 5 Abs 1 Satz 3 bei Früh-, Mehrlings- und Kaiserschnittgeburt mit
-  zugleich verkürzter Achtwochenfrist: Der Wortlaut lässt offen, ob zu zwölf Wochen die Verkürzung
-  dazukommt; das Modell gibt dafür `none` (ohne Rechtsprechung).
+* Die Freistellung nach § 3 Abs 3 vor der Entbindung (OGH RS0070615: dann keine Verlängerung nach der
+  Entbindung; `Schutzfristen.verkuerzungTage`) und die tagesgenaue Rechnung (`MSchG/Schutzfristen`).
 * Meldefristen der Karenz (§ 15 Abs 3), aufgeschobene Karenz (§ 15b), Karenz der Adoptiv- und
   Pflegemutter (§ 15c), Teilzeit bei Kinderbetreuung im Einzelnen (§ 15j Abs 2 bis 10), die
   Ausschöpfung des Anspruchs nach § 15h (§ 15i), das Höchstausmaß bei Schuleintritt nach dem siebten Lebensjahr als Eingabe.
@@ -139,13 +146,13 @@ def beschaeftigungsverbotVorGeburt (wochenBisEntbindung : Nat) (freistellungszeu
     (die Frist verkürzt sich entsprechend). -/
 def fristVorWochen (wochenFrueher : Nat) : Nat := 8 - min 8 wochenFrueher
 
-/-- § 5 Abs 1 MSchG: Schutzfrist nach der Entbindung in Wochen. `besonders`: Früh-, Mehrlings- oder
-    Kaiserschnittgeburt (mindestens zwölf Wochen); `verkuerzung`: um wie viele Wochen sich die
-    Achtwochenfrist vor der Entbindung verkürzt hat. Zusammen von `besonders` und Verkürzung lässt der
-    Wortlaut offen, ob zu zwölf Wochen die Verkürzung hinzukommt: `none` („das Modell weiß es nicht“). -/
-def schutzfristNachWochen (besonders : Bool) (verkuerzung : Nat) : Option Nat :=
-  if besonders then (if verkuerzung = 0 then some 12 else none)
-  else some (min 16 (8 + verkuerzung))
+/-- § 5 Abs 1 MSchG mit OGH RS0106549: Schutzfrist nach der Entbindung in Wochen. `besonders`: Früh-,
+    Mehrlings- oder Kaiserschnittgeburt (mindestens zwölf Wochen statt acht); `verkuerzung`: um wie viele
+    Wochen sich die Achtwochenfrist vor der Entbindung verkürzt hat. Die Verkürzung wird zu der Frist der
+    Sätze 1 und 2 hinzugerechnet, höchstens 16 Wochen. (Der Wortlaut allein lässt offen, wozu die
+    Verkürzung hinzukommt.) -/
+def schutzfristNachWochen (besonders : Bool) (verkuerzung : Nat) : Nat :=
+  min 16 ((if besonders then 12 else 8) + verkuerzung)
 
 /-- § 3 Abs 1 mit Abs 2 Satz 2: Dauer der Frist vor der Entbindung, wenn die Entbindung `wochenSpaeter`
     Wochen nach dem im Zeugnis angegebenen Termin erfolgt (die Frist verlängert sich entsprechend). -/
@@ -154,16 +161,16 @@ def fristVorWochenSpaeter (wochenSpaeter : Nat) : Nat := 8 + wochenSpaeter
 /-- Befund: Bei einer normalen Geburt (keine Früh-, Mehrlings- oder Kaiserschnittgeburt) zum Termin oder
     höchstens acht Wochen früher ergeben die Fristen vor und nach der Geburt 16 Wochen. -/
 theorem gesamtschutzfrist_normal (frueher : Nat) (h : frueher ≤ 8) :
-    fristVorWochen frueher + (schutzfristNachWochen false frueher).getD 0 = 16 := by
+    fristVorWochen frueher + schutzfristNachWochen false frueher = 16 := by
   unfold schutzfristNachWochen fristVorWochen
-  simp only [Bool.false_eq_true, ite_false, Option.getD_some]
+  simp only [Bool.false_eq_true, ite_false]
   omega
 
 /-- Befund (§ 3 Abs 2 Satz 2, § 5 Abs 1): Kommt das Kind `s` Wochen nach dem Termin, verlängert sich die
     Frist davor um `s`, die Frist danach bleibt bei acht Wochen: Insgesamt 16 plus `s` Wochen, mehr als
     16. -/
 theorem gesamtschutzfrist_spaet (s : Nat) :
-    fristVorWochenSpaeter s + (schutzfristNachWochen false 0).getD 0 = 16 + s := by
+    fristVorWochenSpaeter s + schutzfristNachWochen false 0 = 16 + s := by
   simp [fristVorWochenSpaeter, schutzfristNachWochen]
   omega
 
@@ -171,10 +178,10 @@ theorem gesamtschutzfrist_spaet (s : Nat) :
 example :
     beschaeftigungsverbotVorGeburt 8 false = true ∧ beschaeftigungsverbotVorGeburt 9 false = false ∧
     beschaeftigungsverbotVorGeburt 20 true = true ∧
-    schutzfristNachWochen false 0 = some 8 ∧ schutzfristNachWochen false 3 = some 11 ∧
-    schutzfristNachWochen true 0 = some 12 ∧ schutzfristNachWochen true 3 = none ∧
-    schutzfristNachWochen false 12 = some 16 ∧
-    fristVorWochenSpaeter 2 + (schutzfristNachWochen false 0).getD 0 = 18 := by
+    schutzfristNachWochen false 0 = 8 ∧ schutzfristNachWochen false 3 = 11 ∧
+    schutzfristNachWochen true 0 = 12 ∧ schutzfristNachWochen true 3 = 15 ∧
+    schutzfristNachWochen true 6 = 16 ∧ schutzfristNachWochen false 12 = 16 ∧
+    fristVorWochenSpaeter 2 + schutzfristNachWochen false 0 = 18 := by
   decide
 
 /-! ## Kündigungsschutz (§ 10) -/
@@ -182,9 +189,11 @@ example :
 /-- In welcher Lage ist die Dienstnehmerin zum Zeitpunkt der Kündigung? -/
 inductive Lage where
   | schwanger
-  /-- Volle Monate seit der Entbindung. -/
+  /-- Zahl der Monatsfristen (§ 902 Abs 2 ABGB) seit der Entbindung, die am Tag der Kündigung schon
+      abgelaufen sind (`Schutzfristen.volleMonateSeit`). -/
   | nachEntbindung (monate : Nat)
-  /-- Volle Wochen seit der Fehlgeburt. -/
+  /-- Zahl der Wochenfristen seit der Fehlgeburt, die am Tag der Kündigung schon abgelaufen sind (der Tag, der
+      dem Tag der Fehlgeburt nach vier Wochen entspricht, ist noch geschützt, § 902 Abs 2 ABGB). -/
   | nachFehlgeburt (wochen : Nat)
   /-- Weder schwanger noch in den genannten Fristen. -/
   | sonst
@@ -229,7 +238,7 @@ theorem kuendigung_schwangere_unwirksam : kuendigung .schwanger true false false
   decide
 
 /-- Befund (§ 10 Abs 1): Ebenso unwirksam ist die Kündigung in den ersten vier Monaten nach der
-    Entbindung (weniger als vier volle Monate seit der Entbindung), wenn dem Dienstgeber die Entbindung
+    Entbindung (weniger als vier abgelaufene Monatsfristen seit der Entbindung), wenn dem Dienstgeber die Entbindung
     bekannt ist und das Gericht nicht vorher zugestimmt hat. -/
 theorem kuendigung_nach_entbindung_unwirksam (m : Nat) (h : m < 4) :
     kuendigung (.nachEntbindung m) true false false = .rechtsunwirksam := by
