@@ -7867,8 +7867,9 @@
       "nummer": "1 § 1",
       "dokumentnummer": "NOR40272988",
       "dateien": [
-        "AustrianLawLean/ASVG/Pflichtversicherung.lean",
-        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; Aufwertungszahl 1,073 und Höchstbeitragsgrundlage 231 Euro"
     },
@@ -7935,7 +7936,8 @@
       "nummer": "44",
       "dokumentnummer": "NOR40272322",
       "dateien": [
-        "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+        "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean"
       ]
     },
     {
@@ -7946,6 +7948,7 @@
       "dokumentnummer": "NOR12113450",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
         "AustrianLawLean/Faelle/Werkstattverkauf.lean"
       ]
@@ -7978,7 +7981,10 @@
       "dokumentnummer": "NOR40248131",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
-        "AustrianLawLean/AuslBG/Punkte.lean"
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
       ]
     },
     {
@@ -17451,6 +17457,7 @@
       "dokumentnummer": "NOR40276435",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
     },
@@ -17473,6 +17480,7 @@
       "dokumentnummer": "NOR40188781",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
     },
@@ -17563,7 +17571,9 @@
       "nummer": "178",
       "dokumentnummer": "NOR40190891",
       "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
         "AustrianLawLean/ASVG/Versehrtenrente.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
     },
@@ -17585,6 +17595,7 @@
       "nummer": "205",
       "dokumentnummer": "NOR12093698",
       "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
         "AustrianLawLean/ASVG/Versehrtenrente.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
@@ -18654,6 +18665,107 @@
         "AustrianLawLean/KFG/Lenkerauskunft.lean"
       ],
       "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40190884",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ],
+      "notiz": "Abs 1, 1a, 1b, 3 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108f",
+      "dokumentnummer": "NOR40190813",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "nur als Verweis des § 179 Abs 5 und § 181"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "814",
+      "dokumentnummer": "NOR40275023",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert: Sonderregel der Pensionserhöhung 2026"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40034247",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR12093667",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1 (Auszug) und Abs 2"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40188790",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Abs 1, 2 (Auszug), 5 zitiert; Abs 6 nur in den Beträgen"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "181b",
+      "dokumentnummer": "NOR40188791",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR12093671",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ],
+      "notiz": "Satz 1"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 2",
+      "dokumentnummer": "NOR40272989",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+      ],
+      "notiz": "Verordnung, gültig bis 31.12.2026; feste Beträge § 2 Z 35 bis 41 (§§ 181, 181b ASVG)"
     }
   ],
   "judikatur": [
@@ -21971,6 +22083,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §125",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §125",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungKrankengeld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §179",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §179",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §178",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §181b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
       ]
     }
   ],

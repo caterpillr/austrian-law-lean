@@ -647,7 +647,7 @@ Review (Skill), dann Push.
   (§ 59, § 61), Strafen (§ 134 Abs 1, Abs 3a ff, Organmandat), Verhältnis zur Ersatzmaut und
   Radarstrafe (VStG § 5, StVO § 99). Anschluss: `KFG/Begutachtung`, `BStMG/`, `StVO/`, `KHVG/`, `VStG/`.
   *Lieferung:* Fall 6.15.
-- **AP 91 — Bemessungsgrundlagen in Kranken- und Unfallversicherung (ASVG):** Bemessungsgrundlage des
+- ~~**AP 91 — Bemessungsgrundlagen in Kranken- und Unfallversicherung (ASVG):**~~ Erledigt (`ASVG/BemessungKrankengeld.lean`, `ASVG/BemessungUnfall.lean`, `Faelle/Bemessungsgrundlagen.lean`, `Fragen/Bemessung.lean`). Offen: Satzungshundertsatz für Sonderzahlungen (§ 125 Abs 3; Satzung der Träger nicht gelesen), Reihenfolge von Anpassung und Kappung (§ 179 Abs 5, § 178 Abs 2), Kappung des Krankengeldes bei der Höchstbeitragsgrundlage (Lesart), Vergleichsperson (§ 179 Abs 4), billiges Ermessen (§ 182), § 181 Abs 3 und 4, § 181a, Höherversicherung, § 181b für Kinder unter 15 Jahren (Lücke), Beträge 2027 (Kundmachung steht aus), Zählweise der Versicherungstage, Zusammenrechnung mehrerer Tätigkeiten im Einzelnen. *Ursprünglicher Plan:* Bemessungsgrundlage des
   Krankengeldes (§ 125: letzter Beitragszeitraum, Sonderzahlungen), Höchstbeitragsgrundlage 2026
   (Kundmachung BGBl. II, § 108), Bemessungsgrundlage der Unfallversicherung (§§ 178 bis 181a: Jahresarbeitsverdienst,
   Mindestbemessungsgrundlage, Schüler und Studierende), Versehrtenrente der Höhe nach (§ 205), damit
