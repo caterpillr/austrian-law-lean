@@ -91,7 +91,7 @@
     \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
   \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
     dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
-\date{Entwurf vom 6. Dezember 2026}
+\date{Version 1.0, 6.~Dezember 2026}
 
 \begin{document}
 \maketitle
@@ -104,7 +104,7 @@
   Bibliothek spielt für das Recht die Rolle, die Mathlib für die Mathematik spielt: Sie stellt
   Definitionen, Fristen, Beträge und Fassungen so bereit, dass Anwendungen darauf aufbauen können. Wir
   beschreiben ihre Modellierungsregeln (Geld in Cent, Wertungen als Parameter, ehrliche Ergebnistypen,
-  Fassungen nach Stichtag) und das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden.
+  Fassungen nach Stichtag), den Stufenbau der Rechtsordnung mit dem Vorrang des Unionsrechts und das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden.
   Als Anwendung stellen wir eine Prüfung von Wohnungsmietverträgen nach dem MRG, dem ABGB, dem KSchG und dem
   Mieten-Wertsicherungsgesetz vor. Sie nimmt einen Vertrag mit seinen Tatsachen, seinem Abschlusstag und
   seinen Klauseln und liefert einen lesbaren Prüfbericht, in dem jeder Befund Norm, Rechtssätze, Rechtsfolge
@@ -236,6 +236,91 @@ Funktionen des Stichtags. Fristen werden tagesgenau gerechnet, mit den Regeln de
 und~903 ABGB, §~32 AVG, §~108 BAO). Wo eine Frist auf einen Samstag, Sonntag oder Feiertag fällt, hängt das
 Ergebnis an der anwendbaren Regel; auch das ist modelliert und, wo die Rechtsprechung den Wortlaut
 erweitert, als Spannung vermerkt (Abschnitt~\ref{sec:spannungen}).
+
+\subsection{Stufenbau und Unionsrecht}\label{sec:stufenbau}
+
+Normen stehen nicht gleichrangig nebeneinander. Die Verfassung ist Maßstab der Gesetze, Gesetze sind Maßstab
+der Verordnungen (Art~18 Abs~2 B-VG), Verordnungen der Bescheide und Urteile. Eine
+\enquote{Gesamtänderung} der Bundesverfassung braucht eine Volksabstimmung (Art~44 Abs~3 B-VG); das Modell liest
+das so, dass die Grundprinzipien (Baugesetze) über dem sonstigen Bundesverfassungsrecht stehen. Das ist eine
+Lesart, kein Satz des Wortlauts: Er nennt weder Baugesetze noch einen Rang, und auch die Rechtssätze des VfGH
+sagen es nicht ausdrücklich. Das Modul \datei{Grundlagen/Stufenbau.lean} bildet diese Rangordnung mit
+zehn Stufen ab. Jede unmittelbare Rangbeziehung ist eine Zeile der Funktion \code{direkt} und hat einen Beleg
+im Dateikopf; der Rang \code{hoeherB} ist ihr transitiver Abschluss (Auszug~\ref{lst:stufen}).
+
+\begin{lstlisting}[caption={Die unmittelbaren Rangbeziehungen (\datei{Grundlagen/Stufenbau.lean}).},label=lst:stufen]
+def direkt : Stufe → Stufe → Bool
+  | .unionPrimaer, .unionSekundaer => true
+  | .baugesetz, .bundesverfassung => true
+  | .bundesverfassung, .landesverfassung => true
+  | .bundesverfassung, .bundesgesetz => true
+  | .landesverfassung, .landesgesetz => true
+  | .bundesgesetz, .verordnungBund => true
+  | .landesgesetz, .verordnungLand => true
+  | .verordnungBund, .einzelakt => true
+  | .verordnungLand, .einzelakt => true
+  | _, _ => false
+\end{lstlisting}
+
+Bewiesen ist, dass der Rang eine strikte Halbordnung ist (\code{halbordnung\_hoeher}) und dass er nicht total
+ist (\code{nicht\_total}); das sind Rechenergebnisse über die Tabelle \code{direkt}. Dass Bundes- und
+Landesgesetz im Modell nebeneinander stehen, ist eine Entscheidung: Art~15 Abs~1 B-VG verteilt Zuständigkeiten und
+legt keine Rangfolge fest. Das ist eine Vereinfachung. Bei der Grundsatzgesetzgebung (Art~12 B-VG)
+und nach Art~15 Abs~6 B-VG gibt es zwischen Bundes- und Landesrecht sehr wohl Vorrang und Ablösung; das
+Modell bildet das nicht ab und nennt es im Kopf.
+
+Welche von zwei widersprechenden Normen gilt, entscheiden drei Regeln: die höhere geht vor (\emph{lex superior}),
+die spätere (\emph{lex posterior}; der OGH liest sie in §~9 ABGB\footnote{RS0082334.}) und die besondere
+(\emph{lex specialis}). Das Modul führt sie als Relationen auf Normen mit Stufe, Datum und einem Parameter für
+die Spezialität, denn wann eine Norm \enquote{besonders} ist, ist Wertung. Lex superior und lex posterior sind
+beweisbar strikte Halbordnungen; für lex specialis gilt das nur, wenn man es vom Parameter annimmt
+(\code{jede\_regel\_halbordnung}). Wichtiger ist, dass die Regeln einander widersprechen können. Ein späteres
+allgemeines Gesetz geht nach lex posterior einem früheren besonderen vor, nach lex specialis nicht
+(\code{regelkonflikt\_posterior\_specialis}). Welche Regel dann gewinnt, sagt das Gesetz nicht allgemein; die
+Rechtsprechung hilft mit Zweifelsregeln, etwa dass eine spätere Kodifikation auch spezielle Gesetze aufhebt
+(RS0008900), und einen ausdrücklichen Satz \emph{lex specialis derogat legi generali} haben wir in der
+Rechtsprechung nicht gefunden. Das Modul macht die Rangfolge der Regeln deshalb zum Parameter und zeigt an einem
+Beispiel, dass verschiedene Rangfolgen dieselbe Frage verschieden entscheiden (\code{metaregel\_aendert\_antwort}).
+
+Lex superior heißt in Österreich nicht, dass die rangwidrige Norm von selbst unanwendbar wäre. Ein
+verfassungswidriges Gesetz und eine gesetzwidrige Verordnung bleiben anzuwenden, bis der VfGH sie aufhebt, und
+auch danach auf die vorher verwirklichten Tatbestände, außer im Anlassfall und sofern der VfGH nicht anderes
+ausspricht (Art~139 Abs~6, Art~140 Abs~7 B-VG). Das Modul bildet die Anwendbarkeit an einem Stichtag ab; den
+Vorbehalt des VfGH kennt es nicht. Bewiesen ist, dass die Aufhebung erst mit ihrem
+Inkrafttreten wirkt (\code{aufhebung\_wirkt\_ab\_inkrafttreten}) und dass die aufgehobene Norm im Anlassfall nie
+angewendet wird (\code{anlassfall\_nie\_anwendbar}). Dass die Rangwidrigkeit allein nichts beendet, ist dagegen
+kein Ergebnis, sondern eine Modellierungsentscheidung: Die Funktion liest die Rangwidrigkeit gar nicht. Solche
+Sätze kennzeichnet das Modul selbst, damit niemand sie für Erkenntnisse hält.
+
+Das Unionsrecht steht in diesem Modell außerhalb der Rangordnung. Es hat Anwendungsvorrang, keinen
+Geltungsvorrang: Eine widersprechende österreichische Norm bleibt in Kraft, wird aber nicht angewendet.\footnote{EuGH
+15.~7.~1964, 6/64, \emph{Costa/ENEL}; EuGH 9.~3.~1978, 106/77, \emph{Simmenthal}, Rn~21/23; VfGH E~4329/2019.}
+Dass das auch gegenüber der Bundesverfassung gilt, sagt der EuGH,\footnote{EuGH 17.~12.~1970, 11/70,
+\emph{Internationale Handelsgesellschaft}, Rn~3.} einen Rechtssatz des VfGH dazu haben wir nicht gefunden; das
+Modell nimmt es an. Das Modul
+\datei{Grundlagen/Unionsrecht.lean} bildet davon nur den Rahmen ab, nicht den Inhalt; der Inhalt des Unionsrechts
+ist zu umfangreich für eine flächendeckende Formalisierung und wird nur dort modelliert, wo ein österreichisches
+Modul ihn braucht (die DSGVO, Richtlinien, die das KSchG umsetzt). Der Rahmen beginnt bei Art~288 AEUV: Die
+Verordnung \enquote{gilt unmittelbar in jedem Mitgliedstaat}, die Richtlinie ist nur \enquote{hinsichtlich des zu
+erreichenden Ziels verbindlich}. Ob eine Richtlinie selbst wirkt, hängt nach der Rechtsprechung an vier
+Bedingungen. Das Modul bildet sie als Funktion ab, und \code{richtlinie\_unmittelbar\_iff} hält fest, dass im
+Modell genau diese vier zählen: Die Umsetzungsfrist ist abgelaufen,\footnote{EuGH 5.~4.~1979, 148/78,
+\emph{Ratti}.} die Richtlinie ist nicht ordnungsgemäß umgesetzt, die Bestimmung ist unbedingt und hinreichend
+genau, und die Gegenpartei ist der Staat.\footnote{EuGH 26.~2.~1986, 152/84, \emph{Marshall}; EuGH 14.~7.~1994,
+C-91/92, \emph{Faccini Dori}.} Zwischen Privaten wirkt eine Richtlinie im Modell nie selbst; dann bleibt, soweit
+keine Charta-Bestimmung eingreift, die richtlinienkonforme Auslegung des nationalen Rechts, und zwar zuerst, vor
+jeder Verdrängung, und nur so weit, wie die nationalen Auslegungsmethoden reichen.\footnote{EuGH 5.~10.~2004, C-397/01, \emph{Pfeiffer}, Rn~116;
+EuGH 24.~1.~2012, C-282/10, \emph{Dominguez}, Rn~23, 25.} Die Rechtsprechung kennt Ausnahmen, etwa nicht
+notifizierte technische Vorschriften;\footnote{EuGH 26.~9.~2000, C-443/98, \emph{Unilever Italia}, Rn~49--51.} sie
+sind nicht modelliert, und die Sätze über Private gelten deshalb nur im Modell. Eine unbedingte Bestimmung der
+Grundrechte-Charta kann dagegen auch zwischen Privaten wirken: Für den Urlaubsanspruch hat der EuGH das zu
+Art~31 Abs~2 GRC entschieden.\footnote{EuGH 6.~11.~2018, C-684/16, \emph{Max-Planck-Gesellschaft}, Rn~66--81.} Das
+Modul zeigt, dass dieselben Tatsachen über die Richtlinie allein und über die Charta verschieden ausgehen, wenn
+keine konforme Auslegung möglich ist und man die Bestimmung als unbedingt ansetzt
+(\code{charta\_verdraengt\_richtlinie\_nicht}); beides sind Parameter, und belegt ist die Unbedingtheit nur für
+Art~31 Abs~2 GRC. Auf welchem dieser Wege der OGH die Verjährung des
+Urlaubs nach §~4 Abs~5 UrlG zurückdrängt, sagt seine Entscheidung nicht;\footnote{OGH 8~ObA~23/23z, im Anschluss an
+EuGH 22.~9.~2022, C-120/21, \emph{LB}.} das Modell zeigt nur einen möglichen Weg und führt die Frage als Issue.
 
 \subsection{Anwendungen: Fragen, Fälle und Prüfungen}
 
