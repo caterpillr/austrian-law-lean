@@ -647,3 +647,7 @@ import AustrianLawLean.Fragen.FahrlaessigeToetung
 import AustrianLawLean.StGB.FahrlaessigeToetung
 import AustrianLawLean.StGB.Verkehrsunfall
 import AustrianLawLean.StPO.Hinterbliebene
+import AustrianLawLean.ABGB.VerjaehrungHemmung
+import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
+import AustrianLawLean.Faelle.Wasserschaden
+import AustrianLawLean.Fragen.Verjaehrungsfristen

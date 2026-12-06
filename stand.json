@@ -382,8 +382,10 @@
       "dokumentnummer": "NOR12018627",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean"
       ]
     },
@@ -1407,9 +1409,10 @@
       ],
       "notiz": "Altfassung NOR40237871 (bis 2026-09-30) als Vorher-Vergleich in Aenderungen.lean zitiert; Neufassung NOR40279639 ab 2026-10-01 (§ 29 Abs 4 VGG, NOR40279642).",
       "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
     },
     {
@@ -1475,9 +1478,11 @@
       "nummer": "933",
       "dokumentnummer": "NOR40237220",
       "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
     },
     {
@@ -2332,9 +2337,10 @@
       "dokumentnummer": "NOR40279769",
       "notiz": "Abs 29 (BGBl. I Nr. 75/2025: Übergangsregel zu § 1159 Abs 6 ABGB) und Abs 30 (BGBl. I Nr. 111/2025: Bestandsschutz für zwischen 1.1.2018 und 30.6.2025 kundgemachte Saisonbranchen-KV-Regelungen).",
       "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ]
     },
     {
@@ -8254,7 +8260,9 @@
       "dateien": [
         "AustrianLawLean/ABGB/Schadenersatz.lean",
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/Faelle/Wasserschaden.lean"
       ]
     },
     {
@@ -17980,6 +17988,7 @@
       "dokumentnummer": "NOR12019224",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean"
       ]
     },
@@ -18037,7 +18046,9 @@
       "dokumentnummer": "NOR40217803",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/Faelle/Wasserschaden.lean"
       ],
       "notiz": "Abs 3 zitiert, Abs 1 und 2 sinngemäß"
     },
@@ -18049,7 +18060,9 @@
       "dokumentnummer": "NOR12019245",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Geldboerse.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Faelle/Geldboerse.lean",
+        "AustrianLawLean/Faelle/Wasserschaden.lean"
       ]
     },
     {
@@ -19142,6 +19155,26 @@
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean"
       ],
       "notiz": "Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1495",
+      "dokumentnummer": "NOR40193085",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1496",
+      "dokumentnummer": "NOR12019243",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -20370,7 +20403,8 @@
       "norm": "ABGB §1489",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/Schadenersatz.lean"
+        "AustrianLawLean/ABGB/Schadenersatz.lean",
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean"
       ]
     },
     {
@@ -22247,7 +22281,8 @@
       "norm": "ABGB §1497",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/Verjaehrung.lean"
+        "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
       ]
     },
     {
@@ -22695,6 +22730,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StGB/Verkehrsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1494",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1495",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1496",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1478",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §903",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §933",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
       ]
     }
   ],

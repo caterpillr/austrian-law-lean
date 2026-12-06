@@ -680,7 +680,7 @@ Review (Skill), dann Push.
   (§ 67 StPO), Diversion, Führerscheinentzug (Anschluss FSG), Regress des Haftpflichtversicherers (KHVG §
   7). Anschluss: AP 93 (`StGB/Koerperverletzung`), `StGB/Delikte`, `StGB/AllgemeinerTeil`, `FSG/`,
   `KHVG/`, `EKHG/Haftung`, `StPO/`. *Lieferung:* Fall 6.17.
-- **AP 96 — Verjährung im Einzelnen (ABGB §§ 1478 ff):** Schadenersatz nach § 1489 (Kenntnis von
+- ~~**AP 96 — Verjährung im Einzelnen (ABGB §§ 1478 ff):**~~ Erledigt (`ABGB/VerjaehrungHemmung.lean`, `ABGB/VerjaehrungSchadenersatz.lean`, `Faelle/Wasserschaden.lean`, `Fragen/Verjaehrungsfristen.lean`). Offen: Samstag als Fristende nach Aufhebung des BGBl Nr 37/1961 (Rechtsprechung seit 2012 nicht abgefragt); Verjährung der Gewährleistung im VGG nach Fristablauf; Anwendbarkeit des § 933 auf den Werkvertrag (§ 1167); Anerkenntnis der 30-Jahres-Frist; Teilschäden und Dauerschäden; Beweislast; 30 Jahre der Judikatsschuld ausdrücklich im OGH-Text belegen. *Ursprünglicher Plan:* Schadenersatz nach § 1489 (Kenntnis von
   Schaden und Schädiger, lange Frist 30 Jahre, Verbrechen), §§ 1495 und 1496 (Hemmung zwischen
   Angehörigen, bei Minderjährigen, durch Verhinderung), Hemmung durch Vergleichsgespräche
   (Rechtsprechung), Unterbrechung durch Klage und gehörige Fortsetzung (§ 1497), Anerkenntnis,
