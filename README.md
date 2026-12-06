@@ -711,7 +711,8 @@ Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/pa
 * **Technischer Bericht:** *Österreichisches Recht in Lean 4. Eine formale Bibliothek und ihre Anwendung auf die
   Prüfung von Wohnungsmietverträgen* (Harald Schilly, Claude). Quelle: [`paper/`](paper/), neueste Version:
   [https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
-  (Tag `bericht-vN.M`).
+  (Tag `bericht-vN.M`). Die Zahlen über die Bibliothek erzeugt `tools/paper_zahlen.py` aus den Quellen
+  (`paper/zahlen.tex`); die CI zählt vor dem Build nach.
 * **In Arbeit:** die Formalisierung des Aufsatzes von Katharina Huber zu Dual-Use-Verträgen (ALJ 2018), Quelle
   `Literatur/huber-2018/`, Tag `huber-2018-vN.M`.
 

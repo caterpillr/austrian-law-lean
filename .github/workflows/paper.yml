@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # zahlen.tex wird am Commit nachgezählt, den es nennt
       - name: Paper bestimmen
         id: p
         run: |
@@ -50,6 +52,9 @@ jobs:
             echo "name=$name"; echo "dir=$dir"; echo "tex=$tex"
             echo "pdf=${tex%.tex}.pdf"; echo "titel=$titel"
           } >> "$GITHUB_OUTPUT"
+      - name: Zahlen prüfen
+        if: steps.p.outputs.name == 'bericht'
+        run: python3 tools/paper_zahlen.py --pruefen
       - name: PDF bauen
         uses: xu-cheng/latex-action@v4
         with:

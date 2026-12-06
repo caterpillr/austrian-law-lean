@@ -2,25 +2,11 @@
 % (.github/workflows/paper.yml). Hochgeladen auf aiXiv wird erst nach Haralds Freigabe (aixiv-new-version.sh
 % bzw. ein erstes `npx aixiv publish`).
 %
-% Entwurf vom 6. Dezember 2026. Er beschreibt Commit 390c159 (6. Dezember 2026, 14:47 MEZ), gebaut mit
-% Lean v4.37.0-rc1 ohne Mathlib. Zahlen, erhoben an 390c159:
-%   Dateien:       git ls-files 'AustrianLawLean/*.lean' 'AustrianLawLean.lean' | wc -l          -> 668
-%   Zeilen:        git ls-files 'AustrianLawLean/*.lean' | xargs cat | wc -l                     -> 175.145
-%   Sätze:         Zeilen, die mit (Attribut|private|protected)* theorem beginnen (git ls-files, grep)  -> 5.916
-%   Beispiele:     Zeilen, die mit `example` beginnen                                           -> 1.182
-%   Definitionen:  def 4.825, inductive 1.059, structure 619, abbrev 26, instance 5             -> 6.534
-%   Verzeichnisse: ls -d AustrianLawLean/*/ (176), davon ohne Faelle, Fragen, Pruefungen,
-%                  Grundlagen, Vermoegen                                                         -> 171
-%   Normen:        Einträge in stand.json (RIS-Dokumentnummern mit Dateien)                     -> 1.717
-%   NOR-Nummern:   verschiedene NOR[0-9]{8} in den Lean-Dateien                                 -> 1.618
-%   Rechtssätze:   verschiedene RS[0-9]{7} in den Lean-Dateien                                  -> 727
-%   Spannungen:    Dateien mit einem Abschnitt `## Spannungen`                                  -> 32
-%   Fälle 100, Fragen-Module 94, Prüfungen 10 (ls)
-%   Reviews:       ls reviews | wc -l                                                           -> 40
-%   Issues:        110 (77 offen, 33 geschlossen; gh issue list --state all)
-%   Commits:       214, vom 3. 12. 2026 bis 6. 12. 2026
-%   Axiom-Check:   "OK: 81039 Deklarationen, Axiome innerhalb von [propext, Classical.choice, Quot.sound]"
-%   Prüfung 10:    AustrianLawLean/Pruefungen/Mietvertragscheck.lean, 1.655 Zeilen
+% Alle Zahlen über die Bibliothek (Umfang, Commit, Datum) stehen in zahlen.tex und werden von
+% tools/paper_zahlen.py aus den Quellen am genannten Commit gezählt; von Hand steht keine im Text.
+% Neuer Stand: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann
+% zahlen.tex committen. Die CI prüft vor jedem Build mit `--pruefen`, dass zahlen.tex zu seinem Commit passt.
+% Axiom-Check und Issues lassen sich nicht aus dem Git-Baum zählen und werden nur mit diesen Optionen erneuert.
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
   headings=small,numbers=noenddot]{scrartcl}
 \usepackage[T1]{fontenc}
@@ -93,6 +79,7 @@
 }
 \renewcommand{\lstlistingname}{Auszug}
 
+\input{zahlen}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\datei}[1]{\texttt{\small #1}}
 
@@ -110,9 +97,9 @@
 
 \begin{abstract}
   Wir beschreiben eine Bibliothek, die Teile des österreichischen Bundes- und Landesrechts im
-  Beweisassistenten Lean~4 formalisiert. Sie umfasst 668 Dateien mit rund 175\,000 Zeilen in 171 Gesetzesverzeichnissen, rund 5\,900 bewiesene
-  Sätze und 1\,717 Normen aus 195 Rechtsvorschriften, die über ihre Dokumentnummer im
-  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu 727 Rechtssätze aus dem RIS Justiz. Die
+  Beweisassistenten Lean~4 formalisiert. Sie umfasst \ZahlDateien{} Dateien mit rund \ZahlZeilenRund{} Zeilen in \ZahlGesetzesverzeichnisse{} Gesetzesverzeichnissen, rund \ZahlSaetzeRund{} bewiesene
+  Sätze und \ZahlNormen{} Normen aus \ZahlRechtsvorschriften{} Rechtsvorschriften, die über ihre Dokumentnummer im
+  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu \ZahlRechtssaetze{} Rechtssätze aus dem RIS Justiz. Die
   Bibliothek spielt für das Recht die Rolle, die Mathlib für die Mathematik spielt: Sie stellt
   Definitionen, Fristen, Beträge und Fassungen so bereit, dass Anwendungen darauf aufbauen können. Wir
   beschreiben ihre Modellierungsregeln (Geld in Cent, Wertungen als Parameter, ehrliche Ergebnistypen,
@@ -180,29 +167,29 @@ denen sie vom Wortlaut abweicht; und sie bindet jede Norm an ihre Fundstelle im 
 
 \subsection{Umfang}
 
-Tabelle~\ref{tab:umfang} fasst den Stand am Commit \code{390c159} (6.~Dezember 2026) zusammen. Die
-Bibliothek ist in vier Tagen entstanden, in 214 Commits; Abschnitt~\ref{sec:ki} beschreibt, wie.
+Tabelle~\ref{tab:umfang} fasst den Stand am Commit \code{\ZahlCommit} (\ZahlCommitDatum) zusammen. Die
+Bibliothek ist in \ZahlTage{} Tagen entstanden, in \ZahlCommits{} Commits; Abschnitt~\ref{sec:ki} beschreibt, wie.
 
 \begin{table}[ht]
   \centering
   \begin{tabular}{@{}lr@{}}
     \toprule
-    Lean-Dateien & 668 \\
-    Zeilen & 175\,145 \\
-    Gesetzesverzeichnisse (ohne Fälle, Fragen, Prüfungen, Grundlagen, Vermögen) & 171 \\
-    Bewiesene Sätze (\code{theorem}) & 5\,916 \\
-    Geprüfte Beispiele (\code{example}) & 1\,182 \\
-    Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & 6\,534 \\
-    Normen mit RIS-Dokumentnummer (\datei{stand.json}), aus 195 Rechtsvorschriften & 1\,717 \\
-    Verschiedene Rechtssätze aus dem RIS Justiz (RS-Nummern) & 727 \\
-    Module mit dem Abschnitt \enquote{Spannungen} & 32 \\
-    Fälle, Fragen-Module, Prüfungen von Dokumenten & 100 / 94 / 10 \\
-    Reviews (\datei{reviews/}) & 40 \\
-    Öffentliche Issues (offen / geschlossen) & 77 / 33 \\
+    Lean-Dateien & \ZahlDateien \\
+    Zeilen & \ZahlZeilen \\
+    Gesetzesverzeichnisse (ohne Fälle, Fragen, Prüfungen, Grundlagen, Vermögen) & \ZahlGesetzesverzeichnisse \\
+    Bewiesene Sätze (\code{theorem}) & \ZahlSaetze \\
+    Geprüfte Beispiele (\code{example}) & \ZahlBeispiele \\
+    Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & \ZahlDefinitionen \\
+    Normen mit RIS-Dokumentnummer (\datei{stand.json}), aus \ZahlRechtsvorschriften{} Rechtsvorschriften & \ZahlNormen \\
+    Verschiedene Rechtssätze aus dem RIS Justiz (RS-Nummern) & \ZahlRechtssaetze \\
+    Module mit dem Abschnitt \enquote{Spannungen} & \ZahlSpannungen \\
+    Fälle, Fragen-Module, Prüfungen von Dokumenten & \ZahlFaelle{} / \ZahlFragen{} / \ZahlPruefungen \\
+    Reviews (\datei{reviews/}) & \ZahlReviews \\
+    Öffentliche Issues (offen / geschlossen) & \ZahlIssuesOffen{} / \ZahlIssuesGeschlossen \\
     \bottomrule
   \end{tabular}
-  \caption{Umfang der Bibliothek am 6.~Dezember 2026 (Commit \code{390c159}). Der Axiom-Check meldet
-    81\,039 Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
+  \caption{Umfang der Bibliothek am \ZahlCommitDatum{} (Commit \code{\ZahlCommit}). Der Axiom-Check meldet
+    \ZahlDeklarationen{} Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
     \code{Quot.sound}.}
   \label{tab:umfang}
 \end{table}
@@ -522,7 +509,7 @@ Risiko: Ein Fehler in einem Grundmodul wirkt ebenso weit.
   \item \textbf{Die Eingabe ist schon eine Auslegung.} Wer einen Vertragstext in die Datenstruktur
     überträgt, entscheidet, was eine Klausel bedeutet. Ein Prüfer, der Fließtext liest, wäre ein eigenes
     Projekt; seine Fehler lägen außerhalb dessen, was sich beweisen lässt.
-  \item \textbf{Der Umfang ist klein.} 1\,717 Normen sind ein kleiner Bruchteil des geltenden Rechts. Wo
+  \item \textbf{Der Umfang ist klein.} \ZahlNormen{} Normen sind ein kleiner Bruchteil des geltenden Rechts. Wo
     eine Regel fehlt, sagt der Prüfer nicht \enquote{zulässig}, sondern prüft sie nicht; das ist eine der
     Modellierungsregeln, aber der Leser des Berichts muss es wissen.
   \item \textbf{Aktualität.} Gesetze ändern sich; der Stand ist an Dokumentnummern gebunden und wird

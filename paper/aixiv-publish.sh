@@ -9,9 +9,9 @@
 # --new-version und veröffentlicht trotzdem. Dieses Skript lehnt --dry-run deshalb ab. Zum Testen:
 # `npx aixiv publish --dry-run --source ARCHIV --category cs.LO` ohne --new-version.
 #
-# Das Archiv enthält nur oesterreichisches-recht-in-lean4.tex (keine Bibliographiedatei, die Zitate stehen in den Fußnoten). Die
-# Zusammenfassung geht als reiner Text mit, sonst übernimmt aiXiv den LaTeX-Quelltext. Sitzungen werden nie
-# angehängt.
+# Das Archiv enthält oesterreichisches-recht-in-lean4.tex und zahlen.tex (keine Bibliographiedatei, die Zitate
+# stehen in den Fußnoten). Die Zusammenfassung geht als reiner Text mit, die Zahlenmakros werden dafür
+# eingesetzt; sonst übernimmt aiXiv den LaTeX-Quelltext. Sitzungen werden nie angehängt.
 set -euo pipefail
 for a in "$@"; do
   if [ "$a" = --dry-run ]; then echo "--dry-run abgelehnt: aixiv würde trotzdem veröffentlichen" >&2; exit 2; fi
@@ -20,11 +20,13 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/src"
-cp "$here/oesterreichisches-recht-in-lean4.tex" "$work/src/"
+cp "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" "$work/src/"
 tar czf "$work/source.tar.gz" -C "$work/src" .
-python3 - "$here/oesterreichisches-recht-in-lean4.tex" > "$work/abstract.txt" <<'EOF'
+python3 - "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" > "$work/abstract.txt" <<'EOF'
 import re, sys
 s = open(sys.argv[1], encoding="utf-8").read()
+z = dict(re.findall(r"\\newcommand\{\\(Zahl\w+)\}\{([^}]*)\}", open(sys.argv[2], encoding="utf-8").read()))
+s = re.sub(r"\\(Zahl\w+)(\{\})?", lambda m: z[m.group(1)], s)
 a = " ".join(s.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
 a = re.sub(r"\\(emph|code|datei)\{([^}]*)\}", r"\2", a)
 a = re.sub(r"\\enquote\{([^}]*)\}", r"„\1“", a)

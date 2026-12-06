@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Zahlen für die Papers aus den Quellen erzeugen.
+
+Schreibt `paper/zahlen.tex` mit LaTeX-Makros (`\\ZahlDateien` usw.), alle gezählt an einem Commit
+(Standard: HEAD) aus dem Git-Baum, nicht aus dem Arbeitsverzeichnis. Das Paper bindet die Datei mit
+`\\input{zahlen}` ein und schreibt keine dieser Zahlen von Hand.
+
+    python3 tools/paper_zahlen.py                    # an HEAD zählen, paper/zahlen.tex schreiben
+    python3 tools/paper_zahlen.py --rev 390c159      # an einem bestimmten Commit
+    python3 tools/paper_zahlen.py --axiome           # zusätzlich verify/Axioms.lean laufen lassen (Lean, lokal)
+    python3 tools/paper_zahlen.py --issues           # zusätzlich Issues zählen (gh, braucht Netz)
+    python3 tools/paper_zahlen.py --pruefen          # nur prüfen, ob paper/zahlen.tex zu seinem Commit passt (CI)
+
+Ohne `--axiome` bzw. `--issues` übernimmt das Skript die bisherigen Werte dieser beiden Gruppen aus
+`paper/zahlen.tex`, denn sie lassen sich nicht aus dem Git-Baum allein zählen (`--axiome` zählt im
+Arbeitsverzeichnis, also nur sinnvoll, wenn es auf dem gezählten Commit steht). `--pruefen` zählt am Commit,
+den zahlen.tex nennt, alle Zahlen aus dem Git-Baum nach und schlägt fehl, wenn eine abweicht. Neuer Stand für
+das Paper: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann committen.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AUS = ROOT / "paper" / "zahlen.tex"
+KEINE_GESETZE = {"Faelle", "Fragen", "Pruefungen", "Grundlagen", "Vermoegen", "Literatur"}
+SATZ = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
+BEISPIEL = re.compile(r"^\s*example\b", re.M)
+DEF = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
+                 r"(def|structure|inductive|abbrev|instance|class)\s", re.M)
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
+
+
+def zaehlen(rev: str) -> dict[str, str]:
+    dateien = [f for f in git("ls-tree", "-r", "--name-only", rev).splitlines()]
+    lean = [f for f in dateien if f.startswith("AustrianLawLean/") and f.endswith(".lean")]
+    zeilen = saetze = beispiele = defs = 0
+    rs: set[str] = set()
+    spannungen = 0
+    for f in lean:
+        t = git("show", f"{rev}:{f}")
+        zeilen += t.count("\n")
+        saetze += len(SATZ.findall(t))
+        beispiele += len(BEISPIEL.findall(t))
+        defs += len(DEF.findall(t))
+        rs |= set(re.findall(r"RS[0-9]{7}", t))
+        if re.search(r"^## Spannungen", t, re.M):
+            spannungen += 1
+    verz = {f.split("/")[1] for f in lean if f.count("/") >= 2}
+    gesetze = verz - KEINE_GESETZE
+    stand = json.loads(git("show", f"{rev}:stand.json"))
+    normen = stand["normen"]
+    vorschriften = {n.get("gesetzesnummer") or n.get("kurz") for n in normen}
+    def anzahl(prefix: str) -> int:
+        return sum(1 for f in lean if f.startswith(prefix) and f.count("/") == 2)
+    reviews = sum(1 for f in dateien if f.startswith("reviews/") and f.endswith(".md"))
+    commits = int(git("rev-list", "--count", rev).strip())
+    erster = git("log", "--reverse", "--format=%cs", rev).splitlines()[0]
+    datum = git("log", "-1", "--format=%cs", rev).strip()
+    kurz = git("rev-parse", "--short", rev).strip()
+    j, m, t = (int(x) for x in datum.split("-"))
+    monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+              "Oktober", "November", "Dezember"]
+    from datetime import date
+    tage = (date(j, m, t) - date.fromisoformat(erster)).days + 1
+    worte = ["null", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
+             "elf", "zwölf"]
+    toolchain = git("show", f"{rev}:lean-toolchain").strip().split(":")[-1]
+    return {
+        "Commit": kurz,
+        "CommitDatum": f"{t}.~{monate[m - 1]} {j}",
+        "ErsterCommit": erster,
+        "Commits": str(commits),
+        "Tage": worte[tage] if tage < len(worte) else str(tage),
+        "Lean": toolchain,
+        "Dateien": str(len(lean) + 1),  # dazu AustrianLawLean.lean
+        "Zeilen": str(zeilen),
+        "ZeilenRund": str(round(zeilen, -3)),
+        "Saetze": str(saetze),
+        "SaetzeRund": str(round(saetze, -2)),
+        "Beispiele": str(beispiele),
+        "Definitionen": str(defs),
+        "Gesetzesverzeichnisse": str(len(gesetze)),
+        "Normen": str(len(normen)),
+        "Rechtsvorschriften": str(len(vorschriften)),
+        "Rechtssaetze": str(len(rs)),
+        "Spannungen": str(spannungen),
+        "Faelle": str(anzahl("AustrianLawLean/Faelle/")),
+        "Fragen": str(anzahl("AustrianLawLean/Fragen/")),
+        "Pruefungen": str(anzahl("AustrianLawLean/Pruefungen/")),
+        "Reviews": str(reviews),
+    }
+
+
+def bisherige() -> dict[str, str]:
+    if not AUS.exists():
+        return {}
+    return dict(re.findall(r"\\newcommand\{\\Zahl(\w+)\}\{([^}]*)\}", AUS.read_text(encoding="utf-8")))
+
+
+def axiome() -> dict[str, str]:
+    r = subprocess.run(["bash", "-c", "source ~/scratch/lean/env.sh 2>/dev/null; "
+                        "tools/begrenzt.sh lake env lean verify/Axioms.lean"],
+                       cwd=ROOT, capture_output=True, text=True)
+    m = re.search(r"OK: (\d+) Deklarationen", r.stdout + r.stderr)
+    if not m:
+        sys.exit("Axiom-Check lieferte keine Zahl:\n" + r.stdout + r.stderr)
+    return {"Deklarationen": m.group(1)}
+
+
+def issues() -> dict[str, str]:
+    out = subprocess.run(["gh", "issue", "list", "--state", "all", "--limit", "1000", "--json", "state"],
+                         cwd=ROOT, check=True, capture_output=True, text=True).stdout
+    st = [i["state"] for i in json.loads(out)]
+    return {"IssuesOffen": str(st.count("OPEN")), "IssuesGeschlossen": str(st.count("CLOSED"))}
+
+
+def tex(z: dict[str, str]) -> str:
+    def fmt(k: str, v: str) -> str:
+        if v.isdigit() and len(v) >= 4 and k not in ("Commits",):
+            v = f"{int(v):,}".replace(",", "\\,")
+        return f"\\newcommand{{\\Zahl{k}}}{{{v}}}"
+    kopf = ("% Erzeugt von tools/paper_zahlen.py. Nicht von Hand ändern.\n"
+            f"% Gezählt am Commit {z['Commit']}.\n")
+    return kopf + "\n".join(fmt(k, v) for k, v in z.items()) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--rev", default=None, help="Commit (Standard: HEAD, bei --pruefen der Commit aus zahlen.tex)")
+    ap.add_argument("--axiome", action="store_true")
+    ap.add_argument("--issues", action="store_true")
+    ap.add_argument("--pruefen", action="store_true")
+    a = ap.parse_args()
+    alt = bisherige()
+    if a.pruefen:
+        # Das Paper beschreibt den Commit, der in zahlen.tex steht; an ihm wird nachgezählt.
+        rev = a.rev or alt.get("Commit")
+        if not rev:
+            print("paper/zahlen.tex fehlt oder nennt keinen Commit")
+            return 1
+        z = zaehlen(rev)
+        falsch = [k for k, v in z.items() if alt.get(k, "").replace("\\,", "") != v]
+        for k in falsch:
+            print(f"paper/zahlen.tex: \\Zahl{k} = {alt.get(k)!r}, an {rev} gezählt: {z[k]!r}")
+        if falsch:
+            print("Bitte `python3 tools/paper_zahlen.py` laufen lassen und paper/zahlen.tex committen.")
+            return 1
+        print(f"OK: paper/zahlen.tex passt zu den Quellen am Commit {rev}")
+        return 0
+    z = zaehlen(a.rev or "HEAD")
+    for k in ("Deklarationen", "IssuesOffen", "IssuesGeschlossen"):
+        if k in alt:
+            z[k] = alt[k].replace("\\,", "")
+    if a.axiome:
+        z.update(axiome())
+    if a.issues:
+        z.update(issues())
+    AUS.write_text(tex(z), encoding="utf-8")
+    print(f"{AUS.relative_to(ROOT)} geschrieben ({len(z)} Zahlen, Commit {z['Commit']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
