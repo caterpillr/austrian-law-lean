@@ -6,7 +6,7 @@
 % Lean v4.37.0-rc1 ohne Mathlib. Zahlen, erhoben an 390c159:
 %   Dateien:       git ls-files 'AustrianLawLean/*.lean' 'AustrianLawLean.lean' | wc -l          -> 668
 %   Zeilen:        git ls-files 'AustrianLawLean/*.lean' | xargs cat | wc -l                     -> 175.145
-%   Sätze:         Zeilen, die mit (private|protected)* (theorem|lemma) beginnen                 -> 5.909
+%   Sätze:         Zeilen, die mit (Attribut|private|protected)* theorem beginnen (git ls-files, grep)  -> 5.916
 %   Beispiele:     Zeilen, die mit `example` beginnen                                           -> 1.182
 %   Definitionen:  def 4.825, inductive 1.059, structure 619, abbrev 26, instance 5             -> 6.534
 %   Verzeichnisse: ls -d AustrianLawLean/*/ (176), davon ohne Faelle, Fragen, Pruefungen,
@@ -19,7 +19,7 @@
 %   Reviews:       ls reviews | wc -l                                                           -> 40
 %   Issues:        110 (77 offen, 33 geschlossen; gh issue list --state all)
 %   Commits:       214, vom 3. 12. 2026 bis 6. 12. 2026
-%   Axiom-Check:   "OK: 79210 Deklarationen, Axiome innerhalb von [propext, Classical.choice, Quot.sound]"
+%   Axiom-Check:   "OK: 81039 Deklarationen, Axiome innerhalb von [propext, Classical.choice, Quot.sound]"
 %   Prüfung 10:    AustrianLawLean/Pruefungen/Mietvertragscheck.lean, 1.655 Zeilen
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
   headings=small,numbers=noenddot]{scrartcl}
@@ -110,9 +110,9 @@
 
 \begin{abstract}
   Wir beschreiben eine Bibliothek, die Teile des österreichischen Bundes- und Landesrechts im
-  Beweisassistenten Lean~4 formalisiert. Sie umfasst 668 Dateien mit rund 175\,000 Zeilen, 171 Gesetze und
-  Verordnungen, rund 5\,900 bewiesene Sätze und 1\,717 Normen, die über ihre Dokumentnummer im
-  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu 727 Rechtssätze der Höchstgerichte. Die
+  Beweisassistenten Lean~4 formalisiert. Sie umfasst 668 Dateien mit rund 175\,000 Zeilen in 171 Gesetzesverzeichnissen, rund 5\,900 bewiesene
+  Sätze und 1\,717 Normen aus 195 Rechtsvorschriften, die über ihre Dokumentnummer im
+  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu 727 Rechtssätze aus dem RIS Justiz. Die
   Bibliothek spielt für das Recht die Rolle, die Mathlib für die Mathematik spielt: Sie stellt
   Definitionen, Fristen, Beträge und Fassungen so bereit, dass Anwendungen darauf aufbauen können. Wir
   beschreiben ihre Modellierungsregeln (Geld in Cent, Wertungen als Parameter, ehrliche Ergebnistypen,
@@ -121,9 +121,10 @@
   Mieten-Wertsicherungsgesetz vor. Sie nimmt einen Vertrag mit seinen Tatsachen, seinem Abschlusstag und
   seinen Klauseln und liefert einen lesbaren Prüfbericht, in dem jeder Befund Norm, Rechtssätze, Rechtsfolge
   und das Ende der gesetzlichen Frist nennt. Über den Prüfer selbst sind Sätze bewiesen: Er findet alles,
-  was die beiden älteren Teilprüfungen finden; eine unzulässige Klausel durch eine zulässige zu ersetzen,
-  erzeugt keinen neuen Mangel; und die Mindestdauer der Befristung hängt genau am Stichtag des 1.~Jänner
-  2026. Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
+  was die beiden älteren Teilprüfungen für die abgeleitete Eingabe finden (die Mindestdauer der Befristung
+  ausgenommen, die er nach dem Abschlusstag rechnet); eine unzulässige Klausel durch die vorgesehene
+  Ersatzklausel zu ersetzen, erzeugt keinen neuen Mangel; und für Befristungen von 36 bis 59 Monaten bei
+  unternehmerischen Vermietern hängt der Mangel \enquote{zu kurz} genau am Stichtag des 1.~Jänner 2026. Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
   öffentliche Issues führen, und Fehler, die erst die Reviews gefunden haben. Die Bibliothek ist inoffiziell;
   ein Beweis zeigt nur, dass ein Satz im Modell gilt.
 \end{abstract}
@@ -138,7 +139,7 @@ sondern in §~1 der Nationalrats-Wahlordnung 1992. Im Modell ist das ein Import.
 
 Die Bibliothek \emph{austrian-law-lean} formalisiert seit Anfang Dezember 2026 Teile des österreichischen
 Rechts in Lean~4.\footnote{\emph{de Moura/Ullrich}, The Lean~4 Theorem Prover and Programming Language,
-in: Automated Deduction -- CADE~28 (2021) 625.} Sie ist in Pakete gegliedert, die je ein Gebiet abdecken
+in: Automated Deduction -- CADE~28, LNCS 12699 (2021) 625--635.} Sie ist in Pakete gegliedert, die je ein Gebiet abdecken
 (etwa Mutterschutz und Wochengeld, Verjährung oder Versammlungsrecht), und folgt der Gliederung der Gesetze:
 ein Verzeichnis pro Gesetz, eine Datei pro Regelungsbereich, Verweise als Imports. Über den Definitionen
 stehen Sätze, die der Lean-Kernel prüft: dass eine Ausnahme überhaupt eintreten kann, dass zwei Regeln
@@ -147,12 +148,12 @@ Novelle nie sinkt.
 
 Für die Mathematik gibt es mit Mathlib eine gemeinsame Bibliothek, auf der neue Resultate aufbauen.\footnote{%
 \emph{The mathlib Community}, The Lean Mathematical Library, in: Proceedings of the 9th ACM SIGPLAN
-International Conference on Certified Programs and Proofs (CPP 2020) 367.} Dieses Paper vertritt die These,
+International Conference on Certified Programs and Proofs (CPP 2020) 367--381.} Dieses Paper vertritt die These,
 dass eine solche Bibliothek auch für das Recht sinnvoll ist, und zeigt das an einer Anwendung, die auf sie
 angewiesen ist: einer Prüfung von Wohnungsmietverträgen. Der Prüfer verwendet den Anwendungsbereich des
 MRG, die Fassungen des §~29 MRG vor und nach dem 1.~Jänner 2026, den Richtwertmietzins, die Rückforderung
 nach §~27 MRG, die Klauselkontrolle nach ABGB und KSchG, das Mieten-Wertsicherungsgesetz und die
-Fristenrechnung der Bibliothek. Er modelliert keine dieser Regeln neu, sondern ruft sie auf.
+Fristenrechnung der Bibliothek. Er modelliert diese Regeln im Wesentlichen nicht neu, sondern ruft sie auf.
 
 \paragraph{Beiträge.} Wir beschreiben (1) den Aufbau der Bibliothek und ihre Modellierungsregeln
 (Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden
@@ -167,10 +168,10 @@ die Abschnitt~\ref{sec:quellen} beschreibt.
 \paragraph{Verwandte Arbeiten.} Die Idee, Gesetze als ausführbare Logik aufzuschreiben, ist alt. Ein frühes
 Beispiel ist die Formalisierung des britischen Staatsangehörigkeitsgesetzes als Logikprogramm.\footnote{%
 \emph{Sergot/Sadri/Kowalski/Kriwaczek/Hammond/Cory}, The British Nationality Act as a Logic Program,
-Communications of the ACM 29 (1986) 370.} Catala ist eine Programmiersprache, die eigens dafür entworfen
+Communications of the ACM 29 (1986) 370--386.} Catala ist eine Programmiersprache, die eigens dafür entworfen
 wurde, Gesetzestexte (vor allem Steuer- und Sozialrecht) Absatz für Absatz in ausführbaren Code zu
 übersetzen.\footnote{\emph{Merigoux/Chataing/Protzenko}, Catala: A Programming Language for the Law,
-Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77.} Unsere Arbeit unterscheidet sich
+Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77 (29 Seiten).} Unsere Arbeit unterscheidet sich
 in drei Punkten: Sie verwendet einen allgemeinen Beweisassistenten und beweist Sätze \emph{über} die Regeln,
 nicht nur Ergebnisse einzelner Fälle; sie bezieht die Rechtsprechung ausdrücklich ein, samt den Stellen, an
 denen sie vom Wortlaut abweicht; und sie bindet jede Norm an ihre Fundstelle im RIS.
@@ -188,12 +189,12 @@ Bibliothek ist in vier Tagen entstanden, in 214 Commits; Abschnitt~\ref{sec:ki} 
     \toprule
     Lean-Dateien & 668 \\
     Zeilen & 175\,145 \\
-    Gesetze und Verordnungen (je ein Verzeichnis) & 171 \\
-    Bewiesene Sätze (\code{theorem}) & 5\,909 \\
+    Gesetzesverzeichnisse (ohne Fälle, Fragen, Prüfungen, Grundlagen, Vermögen) & 171 \\
+    Bewiesene Sätze (\code{theorem}) & 5\,916 \\
     Geprüfte Beispiele (\code{example}) & 1\,182 \\
     Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & 6\,534 \\
-    Normen mit RIS-Dokumentnummer (\datei{stand.json}) & 1\,717 \\
-    Verschiedene Rechtssätze der Höchstgerichte (RS-Nummern) & 727 \\
+    Normen mit RIS-Dokumentnummer (\datei{stand.json}), aus 195 Rechtsvorschriften & 1\,717 \\
+    Verschiedene Rechtssätze aus dem RIS Justiz (RS-Nummern) & 727 \\
     Module mit dem Abschnitt \enquote{Spannungen} & 32 \\
     Fälle, Fragen-Module, Prüfungen von Dokumenten & 100 / 94 / 10 \\
     Reviews (\datei{reviews/}) & 40 \\
@@ -201,15 +202,16 @@ Bibliothek ist in vier Tagen entstanden, in 214 Commits; Abschnitt~\ref{sec:ki} 
     \bottomrule
   \end{tabular}
   \caption{Umfang der Bibliothek am 6.~Dezember 2026 (Commit \code{390c159}). Der Axiom-Check meldet
-    79\,210 Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
+    81\,039 Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
     \code{Quot.sound}.}
   \label{tab:umfang}
 \end{table}
 
 Gemessen an allen Paragraphen des österreichischen Rechts ist das wenig. Gemessen an den Fragen, die
 Menschen im Alltag an das Recht haben (Familie und Erbe, Arbeit und Sozialversicherung, Wohnen, Kauf und
-Schulden, Unternehmen und Steuern, Strafe und Verwaltung, Staat und Bürger), ist der Kern abgedeckt: Für
-jede dieser Gruppen gibt es durchgerechnete Fälle und beantwortete Fragen.
+Schulden, Unternehmen und Steuern, Strafe und Verwaltung, Staat und Bürger), ist erst ein
+Anfang gemacht: Für jede dieser Gruppen gibt es einzelne durchgerechnete Fälle und beantwortete Fragen, aber
+keine Vollständigkeit.
 
 \subsection{Modellierungsregeln}
 
@@ -312,11 +314,12 @@ würde.
 Die Reviews finden echte Fehler. Aus den letzten Tagen einige Beispiele, alle behoben: eine doppelte Rundung
 bei der Erbschaftssteuer nach altem Recht, wo §~204 BAO nur eine erlaubt; ein Rechtssatz zur
 Zweiseitigkeit von Wertsicherungsklauseln, der in Wahrheit eine Kostenklausel eines Girokontos betraf; zwei
-vertauschte Entscheidungen des VfGH zum Versammlungsbegriff; die Annahme, Vergleichsgespräche hemmten die
-Verjährung nicht, wo der OGH eine Ablaufhemmung annimmt. Auch der Hauptagent irrt: Er hatte eine
-Entscheidung des VfGH über fünf Personen mit Plakaten als Entscheidung über eine Einzelperson
-wiedergegeben, weil er nur den Rechtssatz, nicht den Entscheidungstext gelesen hatte. Der Paket-Agent hat
-das beim Lesen des Entscheidungstexts bemerkt.
+verwechselte Entscheidungen des VfGH (B100/67 und B970/87) bei der Abgrenzung von Versammlung und
+verkehrsfremder Straßenbenützung; Vergleichsverhandlungen, die als Widerspruch zweier Rechtssatzlinien
+dargestellt waren, obwohl der OGH eine einzige Linie vertritt (eine Ablaufhemmung). Auch das Ergebnis zur
+Einzelperson im Versammlungsrecht hielt dem Review nicht stand: Die gefundenen Entscheidungen des VfGH
+(B706/89 über fünf Personen mit Plakaten, B970/87 über zwei Personen) betrafen nie eine einzelne Person. Das
+Ergebnis folgt aus der Definition, nicht aus der Rechtsprechung, und ist jetzt so gekennzeichnet.
 
 \section{Anwendung: der Mietvertrags-Check}\label{sec:miete}
 
@@ -326,11 +329,11 @@ Ob und wie weit das Mietrechtsgesetz gilt, hängt am Mietgegenstand (§~1 MRG: V
 Teilanwendung oder Ausnahme). Im Vollanwendungsbereich ist der Hauptmietzins begrenzt, für Altbauwohnungen
 durch den Richtwert samt Zu- und Abschlägen (§~16 MRG); bei befristeten Verträgen ist er um ein Viertel
 niedriger (§~16 Abs~7). Eine Befristung muss schriftlich sein und eine Mindestdauer haben; seit 1.~Jänner
-2026 beträgt sie bei einer Vermieterin, die Unternehmerin ist, fünf Jahre, sonst drei (§~29 Abs~1 Z~3
+2026 beträgt sie bei einer Vermieterin, die Unternehmerin im Sinn des KSchG ist, fünf Jahre, sonst drei (§~29 Abs~1 Z~3
 lit~b MRG idF des 5.~MILG, §~49k Abs~4 MRG). Ist sie zu kurz, gilt der Vertrag als unbefristet (§~29 Abs~3
 lit~a). Die Kaution ist fruchtbringend zu veranlagen (§~16b), Betriebskosten dürfen nur nach dem Katalog
 des §~21 verrechnet werden, und Leistungen ohne gleichwertige Gegenleistung, etwa eine überhöhte Ablöse,
-sind nach §~27 rückforderbar. Daneben stehen die Klauselkontrolle nach §~879 Abs~3 ABGB und §~6 KSchG, der
+sind nach §~27 Abs~1 Z~1 und Abs~3 rückforderbar. Daneben stehen die Klauselkontrolle nach §~879 Abs~3 ABGB und §~6 KSchG, der
 zwingende Zinsminderungsanspruch (§~1096 Abs~1 ABGB) und seit 2026 das Mieten-Wertsicherungsgesetz.
 
 \subsection{Eingabe: der Vertrag, wie er vorliegt}
@@ -438,13 +441,17 @@ erlaubt es, Eigenschaften des Prüfers für \emph{alle} Verträge zu beweisen. V
 bedeutsam.
 
 \paragraph{Abwärtsverträglichkeit.} Alles, was die ältere Klauselprüfung für die abgeleitete Eingabe findet,
-findet auch die Gesamtprüfung (Auszug~\ref{lst:saetze}, \code{abwaerts\_p2}); ebenso für die
-Mietzinsprüfung (\code{abwaerts\_p9}). Ausgenommen ist die Mindestdauer der Befristung, denn die ältere
-Prüfung kennt den Abschlusstag nicht und rechnet immer nach der neuen Fassung; dafür gibt es einen eigenen
-Satz. Der neue Prüfer ersetzt die alten also nicht durch eine Neuschreibung, sondern baut auf ihnen auf.
+findet auch die Gesamtprüfung (Auszug~\ref{lst:saetze}, \code{abwaerts\_p2}). Voraussetzung ist, dass die
+Eingabe überhaupt abgeleitet wird (\code{zuP2 v = some w}: eine Wohnung, für die Prüfung~2 gilt). Ebenso gilt
+es für die Mietzinsprüfung (\code{abwaerts\_p9}), dort für Wohnungen. Ausgenommen ist die Mindestdauer der
+Befristung, denn die ältere Prüfung kennt den Abschlusstag nicht und rechnet immer nach der neuen Fassung; dafür
+gibt es einen eigenen Satz (\code{abwaerts\_p2\_zu\_kurz}), der nur für Abschlüsse ab dem 1.~Jänner 2026 gilt.
+Der neue Prüfer ersetzt die alten also nicht durch eine Neuschreibung, sondern baut auf ihnen auf.
 
-\paragraph{Monotonie.} Ersetzt man eine Klausel durch ihre zulässige Fassung, kommt kein Mangel dazu, der
-vorher nicht schon da war (\code{ersetze\_monoton}). Das ist die Eigenschaft, die eine Vertragsverfasserin
+\paragraph{Monotonie.} Ersetzt man eine Klausel durch die in \code{ersetze} festgelegte Ersatzklausel (bei der
+Dauer \enquote{unbefristet}, bei der Ablöse die Streichung), kommt kein Mangel dazu, der vorher nicht schon da
+war (\code{ersetze\_monoton}). Die Aussage betrifft die Menge der Mängel, nicht die Zahlen in den Befunden.
+Das ist die Eigenschaft, die eine Vertragsverfasserin
 erwartet, wenn sie einen Befund behebt. Der Beweis ist strukturell, für jede Klauselart, nicht durch
 Durchrechnen. Die Aussage hat eine Grenze, die der Docstring nennt: Für den Mietzins gibt es keine
 \enquote{zulässige Fassung}, dort ist die Ersatzklausel die Identität und die Aussage leer.
@@ -455,7 +462,8 @@ Befristung von 36 bis 59 Monaten ist die Befristung genau dann zu kurz, wenn der
 
 \paragraph{Totalität der Zuordnung.} Jeder Mangel hat eine Norm, weil \code{norm} eine totale Funktion auf
 dem Typ der Mängel ist; das prüft schon der Typchecker. Der Satz \code{norm\_total} zeigt zusätzlich nur,
-dass jede Dokumentnummer im Nummernbereich der zitierten Gesetze liegt. Dass die Nummer im RIS wirklich die
+dass jede Dokumentnummer zwischen 12\,000\,000 und 40\,999\,999 liegt, im Zahlenbereich der NOR-Nummern der
+zitierten Gesetze. Dass die Nummer im RIS wirklich die
 genannte Norm bezeichnet, ist von Hand und mit dem RIS-Werkzeug geprüft, nicht bewiesen. Wir nennen diese
 Grenze, weil gerade hier eine formale Methode leicht mehr verspricht, als sie hält.
 
