@@ -17,6 +17,12 @@ ergeben sich nebenbei, sind aber nicht das Ziel.
 **Nicht-Ziele:** keine Rechtsauskunft, kein Rechner für Bürgerinnen und Bürger, kein Anspruch auf Vollständigkeit
 eines Modells.
 
+**Unionsrecht: nur der Kern** (Harald, 6. 12. 2026). Der Inhalt des EU-Rechts ist uferlos und wird nicht
+flächendeckend formalisiert. Modelliert werden nur der Rahmen (Rechtsakte nach Art 288 AEUV, unmittelbare
+Geltung und Wirkung, Vorrang, unionsrechtskonforme Auslegung; `Grundlagen/Stufenbau`, AP 102) und einzelne
+Unionsrechtsakte dort, wo ein österreichisches Modul sie braucht (etwa die DSGVO oder Richtlinien, die ein
+Gesetz umsetzt).
+
 ## Wann ein Modul fertig ist
 
 1. Zitierter Wortlaut aus dem RIS mit **Fassungsdatum** und eine Liste dessen, was **nicht** modelliert ist.
@@ -759,6 +765,13 @@ ist der Name der .tex-Datei. Papers: `bericht` (`paper/oesterreichisches-recht-i
   möglicher Konflikt mit der Vorrangfrage als Parameter; Fehlerkalkül (rechtswidrige Norm gilt bis zur Aufhebung);
   Anwendungsvorrang des Unionsrechts getrennt von der Derogation. Für den technischen Bericht: `bericht-v1.0`
   wartet auf dieses Paket (Harald, 6. 12. 2026).
+- **AP 102 — Unionsrecht: Kern:** Erweiterung von `Grundlagen/Stufenbau` (oder `Grundlagen/Unionsrecht.lean`).
+  Rechtsakte nach Art 288 AEUV (Verordnung, Richtlinie, Beschluss); unmittelbare Geltung der Verordnung;
+  Wirkung einer Richtlinie nur nach Ablauf der Umsetzungsfrist, unbedingt und hinreichend genau, nur gegen den
+  Staat (vertikal), nicht zwischen Privaten; unionsrechtskonforme Auslegung; Primärrecht (EUV, AEUV,
+  Grundrechte-Charta, Art 6 EUV) nur als Stufe. Anschluss an DSGVO, KSchG (umgesetzte Richtlinien) und die
+  Spannung zur Urlaubsverjährung. Belege aus dem Vertragstext und EuGH-Urteilen im Original (EUR-Lex, curia).
+  Inhalt des EU-Rechts nicht (siehe „Zweck“). Der technische Bericht wartet auch auf dieses Paket.
 
 ### Empfohlene Reihenfolge
 
