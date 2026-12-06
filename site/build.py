@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Baut die Webseite des Projekts.
 
-Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen), `site/spannungen.md`
+Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je Befund eine Unterseite
+unter `befunde/`), `site/spannungen.md`
 (Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
 das Gesetz), `site/faelle.md` (Fälle)
 und `PLAN.md`. Platzhalter
@@ -179,6 +180,49 @@ def spannungen_md(seiten: list[dict]) -> str:
             anzahl = f"{len(drin)} Spannung" + ("en" if len(drin) != 1 else "")
             teile.append(f"## {name}\n\n{anzahl}.\n\n{uebersicht_karten_html(drin)}\n")
     return "\n".join(teile)
+
+
+# --- Befunde: Quelle site/befunde.md, je Befund eine Unterseite ------------------------------------
+
+
+def befunde_seiten(text: str) -> tuple[str, list[dict]]:
+    """Zerlegt `site/befunde.md`: Jeder Listenpunkt „- **Titel.** Text“ unter einer Überschrift „## …“ wird
+    eine Unterseite `befunde/<slug>.html`; die Übersicht behält Einleitung und Überschriften und zeigt je
+    Abschnitt Karten. Leere Abschnitte (etwa „Neu, noch nicht eingeordnet“) entfallen."""
+    m = re.search(r"^## ", text, re.M)
+    einleitung, rest = (text[:m.start()], text[m.start():]) if m else (text, "")
+    uebersicht, seiten, vergeben = [einleitung.rstrip() + "\n"], [], set()
+    for nr, abschnitt in enumerate(re.split(r"^(?=## )", rest, flags=re.M)):
+        if not abschnitt.strip():
+            continue
+        kopf, _, inhalt = abschnitt.partition("\n")
+        thema = kopf.removeprefix("## ").strip()
+        punkte = [p for p in re.split(r"^(?=- )", inhalt, flags=re.M) if p.startswith("- ")]
+        karten = []
+        for punkt in punkte:
+            punkt = re.sub(r"^- ", "", punkt).strip()
+            mt = re.match(r"\*\*(.+?)\*\*\s*", punkt, re.S)
+            titel = re.sub(r"\s+", " ", mt.group(1)).strip().rstrip(".") if mt else punkt[:80]
+            koerper = punkt[mt.end():] if mt else punkt
+            koerper = re.sub(r"\n[ \t]+", "\n", koerper).strip()
+            slug = slugify(titel)[:80].rstrip("-") or "befund"
+            while slug in vergeben:
+                slug += "-2"
+            vergeben.add(slug)
+            zurueck = '<p class="quelle"><a href="../befunde.html">← Alle Befunde</a></p>\n\n'
+            md = (zurueck + f"# {titel}\n\n*Thema: {thema}*\n\n{koerper}\n\n"
+                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei.\n\n" + zurueck)
+            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
+            klar = re.sub(r"\s+", " ", klar).strip()
+            kurz = klar if len(klar) <= 140 else klar[:140].rsplit(" ", 1)[0] + " …"
+            e = {"sort_key": (nr, len(karten), titel), "titel": titel, "kurz": kurz,
+                 "rel_url": f"befunde/{slug}.html", "md": md}
+            karten.append(e)
+            seiten.append(e)
+        if karten:
+            anzahl = f"{len(karten)} Befund" + ("e" if len(karten) != 1 else "")
+            uebersicht.append(f"{kopf}\n\n{anzahl}.\n\n{uebersicht_karten_html(karten)}\n")
+    return "\n".join(uebersicht), seiten
 
 
 # --- Lean-Code mit Syntaxhervorhebung und Links ins RIS ----------------------------------------
@@ -593,9 +637,10 @@ def main() -> None:
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
     spannung_liste = spannung_seiten()
+    befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
 
     for quelle, ausgabe, _ in SEITEN:
-        text = (ROOT / quelle).read_text(encoding="utf-8")
+        text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
         text = text.replace("<!-- INHALT -->", readme_abschnitt("Inhalt"))
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
@@ -610,7 +655,8 @@ def main() -> None:
 
     # Eigene Unterseiten pro Fall und pro Prüfung
     for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html"),
-                              (fragen, "fragen.html"), (spannung_liste, "spannungen.html")):
+                              (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
+                              (befunde_liste, "befunde.html")):
         for e in sammlung:
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
