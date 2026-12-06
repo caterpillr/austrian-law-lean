@@ -1209,6 +1209,7 @@
         "AustrianLawLean/Faelle/Geruest.lean",
         "AustrianLawLean/Faelle/Zugbegleiterin.lean",
         "AustrianLawLean/StGB/Delikte.lean",
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ]
     },
@@ -1511,6 +1512,7 @@
       "dokumentnummer": "NOR40173602",
       "dateien": [
         "AustrianLawLean/Faelle/Prothese.lean",
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ]
     },
@@ -2354,6 +2356,8 @@
       "dokumentnummer": "NOR40276965",
       "dateien": [
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean"
       ]
     },
@@ -2388,6 +2392,9 @@
         "AustrianLawLean/Faelle/Lenkerauskunft.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -2415,6 +2422,8 @@
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -2439,6 +2448,8 @@
       "dateien": [
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -8756,8 +8767,11 @@
       "nummer": "65",
       "dokumentnummer": "NOR40181026",
       "dateien": [
-        "AustrianLawLean/StPO/Rechte.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/StPO/Rechte.lean"
       ]
     },
     {
@@ -8778,8 +8792,10 @@
       "nummer": "67",
       "dokumentnummer": "NOR40229378",
       "dateien": [
-        "AustrianLawLean/StPO/Rechte.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/StPO/Rechte.lean"
       ]
     },
     {
@@ -8857,7 +8873,10 @@
       "dateien": [
         "AustrianLawLean/Faelle/JointAmSchulhof.lean",
         "AustrianLawLean/Faelle/RaufereiDiversion.lean",
-        "AustrianLawLean/StPO/Diversion.lean"
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean"
       ]
     },
     {
@@ -19066,6 +19085,63 @@
         "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
       ],
       "notiz": "Z 74 zitiert (Übergangsrecht ZVN 2022)"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40173612",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean"
+      ],
+      "notiz": "Abs 1, 2 zitiert; Fassung bis 31.12.2015 zum Vergleich",
+      "historisch": [
+        "NOR12029623"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40173613",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/FahrlaessigeToetung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert; Fassung bis 31.12.2015 (Z 1 besonders gefährliche Verhältnisse, Z 2 Rausch, Z 3 gefährliches Tier) zum Vergleich",
+      "historisch": [
+        "NOR40023105"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40128455",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40063414",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean",
+        "AustrianLawLean/Faelle/Weihnachtsfeier.lean"
+      ],
+      "notiz": "Abs 3 Satz 1 zitiert"
     }
   ],
   "judikatur": [
@@ -20342,7 +20418,8 @@
       "norm": "StPO §198",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/StPO/Diversion.lean"
+        "AustrianLawLean/StPO/Diversion.lean",
+        "AustrianLawLean/StPO/Hinterbliebene.lean"
       ]
     },
     {
@@ -20358,6 +20435,7 @@
       "norm": "StPO §65",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
         "AustrianLawLean/StPO/Rechte.lean"
       ]
     },
@@ -22576,6 +22654,47 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EStG/GeerbteWohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §80",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean",
+        "AustrianLawLean/StGB/Verkehrsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §6 Abs3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGB/Verkehrsunfall.lean"
       ]
     }
   ],

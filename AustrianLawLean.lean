@@ -642,3 +642,8 @@ import AustrianLawLean.Faelle.ErbeAltUndNeu
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.GGG.ErwerbVonTodesWegen
 import AustrianLawLean.StiftEG.Fassungen
+import AustrianLawLean.Faelle.Weihnachtsfeier
+import AustrianLawLean.Fragen.FahrlaessigeToetung
+import AustrianLawLean.StGB.FahrlaessigeToetung
+import AustrianLawLean.StGB.Verkehrsunfall
+import AustrianLawLean.StPO.Hinterbliebene

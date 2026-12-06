@@ -673,7 +673,7 @@ Review (Skill), dann Push.
   einer geerbten Wohnung (§ 30 Abs 2 Z 1 EStG: zählt die Besitzzeit des Erblassers?), Lesart BWAG § 4 Abs 2.
   Anschluss: AP 89 (`ErbStG/Rest`, `StiftEG/Eingangssteuer`, `BWAG/`, `Vermoegen/Belastung`),
   `GGG/Eintragungsgebuehr`, `EStG/Immobilienertragsteuer`, `ABGB/Erbrecht`. *Lieferung:* Fall 1.14.
-- **AP 95 — Fahrlässige Tötung und Verkehrsunfall (StGB §§ 80, 81, 88, StPO):** fahrlässige Tötung (§ 80
+- ~~**AP 95 — Fahrlässige Tötung und Verkehrsunfall (StGB §§ 80, 81, 88, StPO):**~~ Erledigt (`Faelle/Weihnachtsfeier.lean`, `Fragen/FahrlaessigeToetung.lean`, `StGB/FahrlaessigeToetung.lean`, `StGB/Verkehrsunfall.lean`, `StPO/Hinterbliebene.lean`). Offen: Nicht modelliert: Vollrausch (§ 287 StGB), Gemeingefährdung (§ 177 StGB) und ihre Konkurrenz mit § 81 (RS0106575), Mitverschulden und Eigenverantwortung des Opfers über die Stichworte hinaus, Strafzumessung, Suchtmittel statt Alkohol, andere Straßenverkehrsregeln (§ 20 StVO, Vorrang, Überholen), Wertung nach § 7 Abs 1 und 4 FSG, Höhe der Hinterbliebenenansprüche. Offen: Für „größere Zahl“ in § 81 Abs 3 habe ich im RIS keinen Rechtssatz gefunden (Abfrage StGB §81 Abs3: ein Treffer, LG Klagenfurt 2006), sie bleibt Parameter; zu § 198 Abs 2 Z 3 StPO (Tod eines Angehörigen) fand ich in den 40 Treffern zu § 198 keinen Rechtssatz. *Ursprünglicher Plan:* fahrlässige Tötung (§ 80
   Abs 1 und 2: mehrere Menschen), unter besonders gefährlichen Verhältnissen und grob fahrlässig (§ 81:
   Alkohol, Berauschung), Verhältnis zu § 88 Abs 3 und 4, objektive Sorgfaltswidrigkeit und
   Vertrauensgrundsatz als Parameter (Rechtsprechung belegen), Privatbeteiligung der Hinterbliebenen
