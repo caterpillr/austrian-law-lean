@@ -792,6 +792,17 @@ das unter einem halben Prozent; gemessen an den Alltagsfragen aus Schule, Studiu
 Wohnen und eigener Firma wäre der Kern abgedeckt. Danach wächst das Projekt in die Breite: jedes
 Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigkeit.
 
+### Nächste Sitzung (Stand 7. 12. 2026)
+
+- Alle Pakete bis AP 103 sind reviewt, alle offenen Issues bis #110 einmal neu geprüft und kommentiert
+  (`reviews/2026-12-06-issues-1.md` bis `-5.md`); #111 bis #114 sind neu.
+- Entscheidungen bei Harald: #47 (Ministeriumsseite zur Organspende reicht nicht zum Schließen?), #78
+  (Mautordnung ist Verordnung; offen nur die Vereinbarkeit von Punkt 1.5.1 mit § 11 Abs 2 BStMG).
+- Vor dem nächsten Ring zuerst Quelle A (AGENTS.md Abschnitt 2): `ris.py stand` meldet am 7. 12. 2026
+  116 offene Punkte, überwiegend neue oder geänderte Rechtssätze zu modellierten Normen (etwa ABGB § 879,
+  B-VG Art 140, ABGB § 7); dazu `ris.py aenderungen --tage 30 --pakete`. Daraus Aktualisierungspakete,
+  dann Ring 11 planen (keine offenen Pakete mehr in den Ringen 1 bis 10).
+
 ### Querschnitt (laufend)
 
 - Bestehende ältere Module nachrüsten (`BVG/Kompetenz`, `NRWO/Wahlrecht`), EStG-Progressionsvorbehalt
