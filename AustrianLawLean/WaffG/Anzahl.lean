@@ -64,8 +64,9 @@ Abfrage: `ris.py judikatur "WaffG §23" --gericht Vwgh --text` (die ersten zehn 
   unbefristeten Bewilligung zu laufen beginnen.“ Damit ist für die geltende Fassung bei einer zuerst
   befristeten Karte entschieden: Die fünf Jahre laufen ab der unbefristeten Bewilligung
   (`nachFuenfJahren`, Parameter `jahreSeitUnbefristeterBewilligung`). Eine Übergangsregel dazu steht
-  in § 58 Abs 23 bis 38 nicht (die Absätze betreffen andere Gegenstände); Fälle, die vor dem
-  28. 4. 2026 zu beurteilen waren, folgen der alten Fassung, die das Modell nicht abbildet.
+  in § 58 Abs 23 bis 38 nicht (die Absätze betreffen andere Gegenstände). Welche Fassung für Fälle
+  gilt, die vor dem 28. 4. 2026 zu beurteilen waren oder damals schon anhängig waren, ist nicht
+  geprüft; das Modell bildet nur die geltende Fassung ab, nicht die bis 27. 4. 2026 geltende.
 * **VwGH Ra 2026/03/0042** (ECLI:AT:VWGH:2026:RA2026030042.L03): Das Sammeln sei in § 23 Abs 2 „als
   mögliche Rechtfertigung für den Besitz einer höheren Anzahl von Schusswaffen der Kategorie B“
   genannt und in Abs 2c näher geregelt. Im Modell Teil des Parameters `rechtfertigung`.
@@ -89,6 +90,12 @@ glaubhaft gemacht ist, ist ein Parameter; eine Obergrenze nennt Abs 2 Satz 3 nic
 
 ## Nicht modelliert
 
+* Die bis 27. April 2026 geltende Fassung von § 23 Abs 2 Satz 2 („seit der erstmaligen Festsetzung der
+  Anzahl“) und von Abs 2b (drei statt vier Ziffern, Vereinsmitgliedschaft im Eingangssatz), siehe RIS
+  `--datum 2026-04-27` gegenüber `--datum 2026-04-28`; sie zeigt, wie die VwGH-Rechtssätze zu lesen sind.
+* Dass § 44c Abs 1 Satz 2 WaffG nur für EWR-Bürger eine unbefristete Gültigkeit vorsieht (für andere ist sie
+  „angemessen zu befristen“); ob und wie Abs 2 Satz 2 („Ausstellung der unbefristeten Bewilligung“) bei ihnen
+  greift, ist nicht geprüft.
 * Die Prüfung der Rechtfertigung nach § 11b und § 23 Abs 2c (Vertrautheit, Verwahrungsvorsorge),
   die Prüfung der Voraussetzungen des Abs 2b im Einzelnen (Parameter), das Verfahren.
 * Die Bewilligung weiterer wesentlicher Bestandteile über die doppelte Anzahl hinaus (Abs 3 Satz 2)

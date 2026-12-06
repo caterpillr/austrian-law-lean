@@ -119,7 +119,10 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
   6. 12. 2026, `rtr.at/TKP/…/abschlagszahlung.de.html`) die zweite Lesart: „Nach sechs Monaten: Die 50
   Prozent des Ausgangswertes werden nochmals um eine weitere Abschlagszahlung reduziert“, und „Die
   finale Abschlagszahlung ergibt sich wie folgt: Der in Punkt 2.a ermittelte Wert minus dem in Punkt 2.b
-  ermittelten Wert.“ Das entspricht der Lesart „Pauschale“, nicht dem Modell. Eine Entscheidung eines
+  ermittelten Wert.“ Das entspricht der Lesart „Pauschale“, nicht dem Modell. Das Beispieldokument der RTR
+  (`Berechnung_Abschlagszahlung.pdf` auf derselben Seite) rechnet ebenso: Abschlagszahlung = 50 % des
+  Ausgangswerts (AW2) minus Ausgangswert · Monate / Mindestvertragsdauer (AW3), bei AW2 < AW3 „keine AZ“.
+  Eine Entscheidung eines
   Gerichts dazu gibt es weiter nicht (`ris.py judikatur "TKG 2021 §135"`, Justiz: 0 Treffer).
 * **Obergrenze und Gerät (`abschlag_hoechstens_restentgelte`, `abschlag_ohne_endgeraet`):** Der Abschlag
   überschreitet nie die restlichen Monatsentgelte bis zum Ende der Mindestvertragsdauer, und ohne

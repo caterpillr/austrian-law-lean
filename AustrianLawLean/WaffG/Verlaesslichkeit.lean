@@ -88,14 +88,14 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
 
 ## Spannungen
 
-### Z 4 verlangt dem Wortlaut nach drei Verurteilungen; der VwGH wendet sie bei zwei an
+### Z 4 („bereits zweimal“) greift im Modell erst bei der dritten Verurteilung; der VwGH wendet sie bei zwei an
 **Art:** Höchstgericht
 
 **Wortlaut:** § 8 Abs 3 Z 4 WaffG: Als nicht verlässlich gilt ein Mensch im Falle einer Verurteilung „wegen einer in Z 1 genannten strafbaren Handlung, sofern er bereits zweimal wegen einer solchen verurteilt worden ist“ (`NOR40271898`, Fassung vom 6. 12. 2026; derselbe Wortlaut stand in der vom VwGH zitierten Fassung).
 
-**Rechtsprechung:** VwGH 2000/20/0396, 19. 2. 2004 (RS 1): „Der Beschwerdeführer wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1 StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“. Die Zahl der Verurteilungen war nicht strittig (der Beschwerdeführer bestritt nur, dass die Verurteilung von 1988 nicht getilgt war), und das Erkenntnis erörtert die Auslegung von „bereits zweimal“ nicht.
+**Rechtsprechung:** VwGH 2000/20/0396, 19. 2. 2004 (RS 1): „Der Beschwerdeführer wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1 StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“. Die belangte Behörde hatte „durch die zweimalige Verurteilung wegen § 83 Abs. 1 StGB den Tatbestand des § 8 Abs. 3 Z. 4 WaffG“ als verwirklicht angesehen (insgesamt fünf Verurteilungen im Strafregister, nur zwei davon wegen einer Tat nach Z 1); nach RS 2 kam der Wegfall der Verlässlichkeit nach Z 4 „erst mit seiner weiteren Verurteilung vom 14. Juni 1996 in Betracht“. Die Zahl der Verurteilungen war nicht strittig (der Beschwerdeführer bestritt die Verurteilungen nicht, nur dass die von 1988 nicht getilgt sei), und das Erkenntnis erörtert die Auslegung von „bereits zweimal“ nicht.
 
-**Modell:** Das Modell folgt dem Wortlaut: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`dritteGewalttat`; zwei Verurteilungen genügen nicht, `dritte_gewalttat_beispiel`). Nach der Anwendung im Erkenntnis genügten zwei. Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen.
+**Modell:** Das Modell folgt dem Wortlaut: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`dritteGewalttat`; zwei Verurteilungen genügen nicht, `dritte_gewalttat_beispiel`). Nach der Anwendung im Erkenntnis genügten zwei (die erste und die „weitere“ Verurteilung). Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen.
 
 ## Befunde
 

@@ -109,7 +109,10 @@ Rechtsprechung gefunden.
   https://www.parlament.gv.at/dokument/XXVIII/I/269/fname_1718389.pdf) nennen weder § 20 WGG noch gemeinnützige
   Bauvereinigungen; die Ausnahme bei drei Jahren knüpfe an Vermieter, die „nicht Unternehmer im Sinn des
   Konsumentenschutzgesetzes sind“, und „Juristische Personen des öffentlichen Rechts gelten immer als
-  Unternehmer.“ Zu den Bauvereinigungen sagen sie nichts; die Frage bleibt offen.
+  Unternehmer.“ Sie erklären den Unternehmerbegriff (Unternehmen ist „jede auf Dauer angelegte Organisation selbständiger
+  wirtschaftlicher Tätigkeit, mag sie auch nicht auf Gewinn gerichtet sein“; Rechtsprechung zum „Vermieter als
+  Unternehmer“, RS0065317, soll herangezogen werden), sagen aber zu den Bauvereinigungen nichts; die Frage bleibt
+  offen.
 * **Ausnahmen drücken die Frist nur ab (`ausnahme_nie_mehr`):** Die Ausnahmen aa) bis ee) erlauben eine
   kürzere Befristung, nie eine längere Mindestdauer; bei aa) gilt eine Mindestdauer von zwei Monaten.
 * **Ersatz für Verbesserungen sinkt (abgerundet linear) auf null (`ersatz_le`, `ersatz_mono`):** Bei der
