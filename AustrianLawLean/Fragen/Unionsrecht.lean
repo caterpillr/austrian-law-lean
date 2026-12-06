@@ -29,7 +29,8 @@ open Grundlagen.Unionsrecht in
     unter Privaten (EuGH Marshall Rn 48, Faccini Dori Rn 20 und 24, Pfeiffer Rn 109). Das Gericht muss aber das österreichische
     Recht so weit wie möglich im Sinn der Richtlinie auslegen (Pfeiffer Rn 113 und 119). Geht das nach den Auslegungsmethoden nicht,
     bleibt das österreichische Recht anwendbar; ein Ersatz des Schadens vom Staat ist ein eigener Weg, den das Modell nicht
-    behandelt. -/
+    behandelt. Eine Ausnahme kennt die Rechtsprechung für technische Vorschriften, die unter Verstoß gegen die
+    Notifizierungspflicht der Richtlinie 83/189 erlassen wurden (Unilever Italia, C-443/98); das Modell bildet sie nicht ab. -/
 theorem frage_richtlinie_privater_vermieter :
     wirkung richtliniePrivaterBsp = .richtlinieOhneWirkung .privaterGegner ∧
     ergebnis richtliniePrivaterBsp = .konformAusgelegt ∧
@@ -41,7 +42,10 @@ open Grundlagen.Unionsrecht in
     **Antwort:** Ja, wenn die Umsetzungsfrist abgelaufen ist und die Bestimmung unbedingt und hinreichend genau ist: Gegenüber dem
     Staat darf sich der Einzelne auf die Richtlinie berufen, wenn der Staat sie nicht fristgemäß oder fehlerhaft umgesetzt hat
     (EuGH Ratti Rn 23 und 24, Marshall Rn 46). Am letzten Tag der Frist noch nicht, und eine nicht hinreichend genaue Bestimmung
-    reicht nicht. -/
+    reicht nicht. Als „Staat“ zählt auch eine Einrichtung, die kraft staatlichen Rechtsakts unter staatlicher Aufsicht eine
+    Dienstleistung im öffentlichen Interesse erbringt und dafür besondere Rechte hat (Foster, C-188/89 Rn 20; das Modell kennt
+    diese Formel nur als hinreichende Bedingung). Lässt sich das nationale Recht im Sinn der Richtlinie auslegen, so geschieht
+    das zuerst (Dominguez, C-282/10 Rn 23); `wirkung` allein sagt das nicht, `ergebnis` schon. -/
 theorem frage_richtlinie_behoerde :
     wirkung richtlinieStaatBsp = .unmittelbar ∧
     wirkung { richtlinieStaatBsp with umsetzung := .fehlerhaft } = .unmittelbar ∧
@@ -52,11 +56,14 @@ theorem frage_richtlinie_behoerde :
 open Grundlagen.Unionsrecht in
 /-- **Frage:** Mein privater Arbeitgeber hat mich nie darauf hingewiesen, dass mein Urlaub verfallen kann. Kann ich mich auf die
     Arbeitszeit-Richtlinie der EU berufen, damit er nicht verjährt?
-    **Antwort:** Nein, nicht auf die Richtlinie allein, denn sie wirkt nicht unter Privaten (EuGH C-684/16 Rn 66 bis 68). Das Recht auf
-    bezahlten Jahresurlaub steht aber auch in Art 31 Abs 2 der Grundrechte-Charta, und der EuGH hat entschieden, dass das Gericht
-    eine entgegenstehende nationale Regelung unangewendet lässt, wenn sie sich nicht im Einklang mit der Charta auslegen lässt
-    (Rn 74, 75 und 81). Der OGH hat dem Arbeitnehmer in einem solchen Fall recht gegeben (8 ObA 23/23z); welchen Weg er dabei
-    wählt, sagt der Entscheidungstext nicht. -/
+    **Antwort:** Nicht auf die Richtlinie allein, denn sie wirkt unter Privaten nicht unmittelbar (EuGH C-684/16 Rn 66 bis 68, dort
+    zum Verfall des Urlaubs); das Gericht muss aber zuerst prüfen, ob sich das nationale Recht im Einklang mit ihr auslegen lässt
+    (Tenor Nr 1). Das Recht auf bezahlten Jahresurlaub steht auch in Art 31 Abs 2 der Grundrechte-Charta, und der EuGH hat
+    entschieden, dass das Gericht eine entgegenstehende nationale Regelung unangewendet lässt, wenn sie sich nicht im Einklang
+    damit auslegen lässt (Rn 74, 75 und 81). Für die Verjährung nennt der EuGH Art 7 der Richtlinie und Art 31 Abs 2 der Charta
+    gemeinsam (C-120/21, Tenor). Der OGH hat dem Arbeitnehmer in einem solchen Fall recht gegeben (8 ObA 23/23z); welchen Weg er
+    dabei wählt, sagt der Entscheidungstext nicht (Rz 15 nennt Art 7 Abs 1 der Richtlinie). Im Modell ist angenommen, dass sich
+    die Verjährungsregel nicht konform auslegen lässt (Parameter `auslegungMoeglich`). -/
 theorem frage_urlaub_arbeitgeber :
     wirkung urlaubRichtlinie = .richtlinieOhneWirkung .privaterGegner ∧
     ergebnis urlaubRichtlinie = .nationalesRechtBleibt ∧
