@@ -1,0 +1,81 @@
+import AustrianLawLean.MSchG.Schutzfristen
+import AustrianLawLean.MSchG.Entlassungsschutz
+import AustrianLawLean.ASVG.Wochengeld
+
+/-!
+# Fragen: Mutterschutz und Wochengeld
+
+Beispielfragen an die Module von AP 92. Die Antworten gelten im Modell (siehe Dateikopf der Module).
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Mutterschutz
+
+/-! ## Mutterschutz und Wochengeld -/
+
+open MSchG.Schutzfristen ASVG.Wochengeld in
+/-- **Frage:** Mein Kind kommt laut Zeugnis am 14. Oktober 2026 und wird an diesem Tag per Kaiserschnitt
+    geholt. Bekomme ich Wochengeld für mehr als 20 Wochen?
+    **Antwort:** Ja. Das Wochengeld gebührt ab dem 19. August 2026 (acht Wochen vor dem Termin), für den
+    Tag der Entbindung und bei Kaiserschnitt zwölf Wochen danach, bis zum 6. Jänner 2027: zusammen 141
+    Tage, also 20 Wochen und ein Tag (§ 162 Abs 1 ASVG, § 5 Abs 1 MSchG). -/
+theorem frage_kaiserschnitt :
+    let g : Geburt := ⟨⟨2026, 10, 14⟩, ⟨2026, 10, 14⟩, true, 0⟩
+    wochengeldTage g = 141 ∧ wochengeldBeginn g = ⟨2026, 8, 19⟩ ∧ wochengeldEnde g = ⟨2027, 1, 6⟩ := by
+  decide +kernel
+
+open MSchG.Schutzfristen ASVG.Wochengeld in
+/-- **Frage:** Mein Termin war der 4. November 2026, das Kind (keine besondere Geburt) kommt aber erst am
+    9. November. Verliere ich dadurch Wochengeld?
+    **Antwort:** Nein, es wird länger. Die Frist vor der Entbindung verlängert sich um die fünf Tage nach
+    dem Termin (§ 162 Abs 2 ASVG, § 3 Abs 2 MSchG); nach der Geburt bleibt es bei acht Wochen. Zusammen
+    gibt es 118 statt 113 Tage Wochengeld. -/
+theorem frage_spaetere_geburt :
+    let g : Geburt := ⟨⟨2026, 11, 4⟩, ⟨2026, 11, 9⟩, false, 0⟩
+    wochengeldTage g = 118 ∧ 113 < wochengeldTage g := by
+  decide +kernel
+
+open ASVG.Wochengeld in
+/-- **Frage:** Ich bin geringfügig beschäftigt und nach § 19a ASVG selbstversichert. Bekomme ich
+    Wochengeld, und wie viel?
+    **Antwort:** Ja. Als geringfügig Beschäftigte mit Selbstversicherung bekommen Sie 2026 pauschal 12,19
+    Euro täglich, unabhängig von Ihrem Verdienst (§ 162 Abs 3b Z 1 ASVG, Kundmachung BGBl. II Nr.
+    263/2025). -/
+theorem frage_geringfuegig_selbstversichert :
+    wochengeld .geringfuegigSelbstversichert none { netto := 40000, tage := 91 } 0 = .tagessatz 1219 := by
+  decide
+
+open ASVG.Wochengeld in
+/-- **Frage:** Ich bin geringfügig beschäftigt und habe mich nicht selbstversichert. Bekomme ich
+    Wochengeld?
+    **Antwort:** Nein. Ohne Selbstversicherung sind Sie nicht krankenversichert (nur unfallversichert); im
+    Modell gebührt dann kein Wochengeld. -/
+theorem frage_geringfuegig_ohne_selbstversicherung :
+    wochengeld .geringfuegigOhneSelbstversicherung none { netto := 40000, tage := 91 } 0 = .keinAnspruch := by
+  decide
+
+open ASVG.Wochengeld in
+/-- **Frage:** Ich habe im Juni einen Urlaubszuschuss in Höhe eines Monatsgehalts bekommen. Erhöht das
+    mein Wochengeld?
+    **Antwort:** Ja. Die Sonderzahlungen der letzten drei Kalendermonate erhöhen den Nettoverdienst nach
+    der Satzung der Österreichischen Gesundheitskasse um einen Prozentsatz (bis zu einem Monatsbezug 14
+    Prozent, bis zu zwei 17, darüber 21; § 162 Abs 4 ASVG). Bei 2 400 Euro netto im Monat sind es 89,21
+    statt 78,26 Euro täglich. -/
+theorem frage_urlaubszuschuss :
+    tagessatzDn { netto := 720000, tage := 92, sonderzahlungen := 300000, monatsbezug := 300000 } = some 8921 ∧
+    tagessatzDn { netto := 720000, tage := 92 } = some 7826 := by
+  decide
+
+open MSchG.Entlassungsschutz in
+/-- **Frage:** Mein Chef weiß nicht, dass ich schwanger bin, und entlässt mich wegen Zuspätkommens. Ist die
+    Entlassung ohne Zustimmung des Gerichts gültig?
+    **Antwort:** Nein. Der Entlassungsschutz hängt nicht davon ab, ob der Dienstgeber die Schwangerschaft
+    kennt; ohne vorherige Zustimmung des Gerichts ist die Entlassung wegen Pflichtverletzung
+    rechtsunwirksam (§ 12 Abs 1 und 4 MSchG; OGH RS0070716). Eine Kündigung wäre dagegen wirksam, solange
+    Sie die Schwangerschaft nicht binnen fünf Arbeitstagen bekanntgeben. -/
+theorem frage_entlassung :
+    entlassung .schwanger .pflichtverletzung {} = .rechtsunwirksam ∧
+    MSchG.Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis := by
+  decide
+
+end AustrianLawLean.Fragen.Mutterschutz

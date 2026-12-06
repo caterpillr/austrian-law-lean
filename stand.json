@@ -368,7 +368,9 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
@@ -5070,8 +5072,10 @@
       "nummer": "3",
       "dokumentnummer": "NOR40262510",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
       ]
     },
     {
@@ -5081,8 +5085,10 @@
       "nummer": "5",
       "dokumentnummer": "NOR40057689",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
       ]
     },
     {
@@ -5092,8 +5098,11 @@
       "nummer": "10",
       "dokumentnummer": "NOR40178133",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
       ]
     },
     {
@@ -5103,9 +5112,11 @@
       "nummer": "15",
       "dokumentnummer": "NOR40255811",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/VKG/Karenz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/VKG/Karenz.lean"
       ]
     },
     {
@@ -7926,7 +7937,9 @@
       "dokumentnummer": "NOR40088140",
       "dateien": [
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
-        "AustrianLawLean/Faelle/Pflegegeld.lean"
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Pflegegeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
       ]
     },
     {
@@ -17457,6 +17470,7 @@
       "dokumentnummer": "NOR40276435",
       "dateien": [
         "AustrianLawLean/ASVG/Krankengeld.lean",
+        "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
@@ -18766,6 +18780,77 @@
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; feste Beträge § 2 Z 35 bis 41 (§§ 181, 181b ASVG)"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40178134",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40264344",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Z 3 Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40262585",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert; Beträge: BGBl. II Nr. 263/2025 Art 1 § 2 Z 34"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40262586",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 3 Satz 1"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40190890",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40154278",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean",
+        "AustrianLawLean/Faelle/Wochenbett.lean"
+      ],
+      "notiz": "Abs 1 Z 2 bis 4"
     }
   ],
   "judikatur": [
@@ -22131,6 +22216,54 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Entlassungsschutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MuttSchG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/Schutzfristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/Wochengeld.lean"
       ]
     }
   ],
