@@ -139,9 +139,14 @@ Vignette).
   gültig ab 1. 12. 2026, nach § 14 Abs 2 BStMG vom Bundesminister genehmigt, auf asfinag.at gelesen), Teil A I,
   Punkt 1.5.1, sagt: „Klebe-Jahresvignetten wurden nur bis einschließlich 30.11.2026 angeboten und berechtigen
   bis 31.1.2027 zur Straßenbenützung.“ Das stützt die Lesart des Modells (die Jahresvignette 2026 darf als
-  Klebevignette bis 31. Jänner 2027 verwendet werden). Ob die Mautordnung Gerichte bindet und das Gesetz so
-  auslegen darf, ist nicht belegt, und eine Entscheidung eines Gerichts dazu gibt es nicht; der Gesetzestext
-  allein entscheidet die Auslegung nicht.
+  Klebevignette bis 31. Jänner 2027 verwendet werden). Die Mautordnung ist anders als die Mitteilung der
+  ASFINAG keine bloße Veröffentlichung: Der VwGH (Ra 2020/06/0156, 23. 3. 2022, Rechtssatz
+  `ECLI:AT:VWGH:2022:RA2020060156.L04`) und der OGH (RS0124049) ordnen die Mautordnung als
+  Durchführungsverordnung im Sinne des Art 18 Abs 2 B-VG ein, die für die Benützer unmittelbar verbindliche
+  Regelungen trifft. Eine Verordnung muss dem Gesetz entsprechen; ob Punkt 1.5.1 mit § 11 Abs 2 BStMG
+  (Entfall der Klebevignette) vereinbar ist, ist nicht belegt, und eine Entscheidung eines Gerichts zur
+  Gültigkeit der Klebevignette 2026 nach dem 30. November 2026 gibt es nicht; der Gesetzestext allein
+  entscheidet die Auslegung nicht.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 

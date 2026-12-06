@@ -156,8 +156,9 @@ Urteil (AGENTS.md 4.8).
   „größere Zahl“ ausmacht (RIS-Abfrage ohne Rechtssatz; Wertung, Parameter `groessereZahl`). Die Erläuterungen
   der Regierungsvorlage (689 BlgNR XXV. GP, zu Artikel 1 (Änderung des Strafgesetzbuches), S. 6 von 53) sagen nur: „[…] jedoch erscheint
   eine derart hohe Strafdrohung nur im Falle der Tötung/Verletzung einer größeren Zahl von Menschen
-  gerechtfertigt.“ Eine Zahl nennen sie für § 81 Abs 3 nicht; einen Richtwert „etwa 10“ nennen sie nur für § 107c
-  und für die Scheinanmeldungen in § 153d StGB („Für die ‚größere Zahl‘ ist wie im Fall des § 153e Abs. 1 Z 2 StGB von einem
+  gerechtfertigt.“ Eine Zahl nennen sie für § 81 Abs 3 nicht; einen Richtwert „etwa 10“ nennen sie nur bei anderen
+  Tatbeständen (§ 107c; bei § 283 „ab etwa zehn Personen“ für die einfache Öffentlichkeit) und für die
+  Scheinanmeldungen in § 153d StGB („Für die ‚größere Zahl‘ ist wie im Fall des § 153e Abs. 1 Z 2 StGB von einem
   Richtwert von zehn Personen auszugehen“), nicht für die fahrlässige Tötung (Issue 101, offen).
 * Der alte § 81 Abs 1 Z 3 (gefährliche Tiere) und Abs 2 (Unkenntnis der Rechtsvorschrift) nur als Parameter
   `gefaehrlichesTier`; Gemeingefährdung (§ 177), Vollrausch (§ 287), Imstichlassen eines Verletzten (§ 94),

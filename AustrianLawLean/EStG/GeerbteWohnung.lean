@@ -68,7 +68,8 @@ Literaturstellen nur als Hinweis.
   Abs 2 Z 1 EStG, die nach „Erblasser“ und „Rechtsvorgänger“ durchsucht wurden (Mietkauf-Fälle, lit b: Eine
   Anschaffung ist nicht erforderlich), fand sich keine Entscheidung, die über die Zurechnung entscheidet.
 * **EStR 2000 Rz 6642, nur mittelbar gelesen (Issue 100, offen):** Das BFG gibt in seiner Entscheidung
-  RV/5102182/2015 (Findok, `e4fc203e-8141-40b1-a2bd-bdba16fe73e8/119392.pdf`, Beschwerde abgewiesen aus anderem
+  RV/5102182/2015 (Findok, `e4fc203e-8141-40b1-a2bd-bdba16fe73e8/119392.pdf`, PDF
+  https://findok.bmf.gv.at/findok/iwg/119/119392/119392.1.pdf, Beschwerde abgewiesen aus anderem
   Grund) einen Satz des Finanzamts wieder: „Hat der Veräußerer das Eigenheim oder die Eigentumswohnung geerbt
   oder geschenkt erhalten, zählen die Hauptwohnsitzzeiten des Steuerpflichtigen vor dem Eigentumserwerb mit (vgl.
   EStR 2000 Rz 6642).“ Das betrifft die eigene Wohnzeit des Erben vor dem Erbfall (lit b), nicht die Besitz- oder

@@ -93,16 +93,22 @@ Alle Zitate sind aus dem RIS gelesen.
   diese nicht an die 48-Stunden-Frist gebunden sein sollen.“ Das sagt, dass die Frist für Spontanversammlungen
   nicht gelten soll; ob eine unterlassene Anzeige straflos ist und welche kürzere Anzeige verlangt wird, sagt
   der Text nicht. **VwGH 22. 3. 2018, Ra 2017/01/0359** (Entscheidungstext, Rn 14 und 15): Spontanversammlungen
-  sind „solche Versammlungen, die sich ohne vorherige Einladung oder sonstige Absprache bilden“; „Nach der
+  sind „solche Versammlungen […], die sich ohne vorherige Einladung oder sonstige Absprache bilden“; „Nach der
   Rechtsprechung des Verfassungsgerichtshofes liegt eine Spontanversammlung darüber hinaus auch dann vor, wenn
   die fristgerechte Anzeige nach § 2 Abs. 1 VersG bei der Behörde unmöglich ist, ohne den Versammlungszweck zu
-  gefährden“. Ob eine vorlag, ließ sich dort nicht beurteilen (Rn 16), die Strafbarkeit wurde nicht entschieden
-  (die Bestrafung scheiterte an der Veranstaltereigenschaft). **Landesverwaltungsgerichte** (bindet Höchstgerichte
+  gefährden“ (der VwGH gibt hier die Rechtsprechung des VfGH, VfSlg 14.366/1995, wieder). Ob eine vorlag, ließ
+  sich dort nicht beurteilen (Rn 16), die Strafbarkeit wurde nicht entschieden (die Bestrafung scheiterte an der
+  Veranstaltereigenschaft; auf die Rechtfertigung nach § 6 VStG ging der VwGH ausdrücklich nicht ein, Rn 26). Der
+  Fall betraf noch die Frist von 24 Stunden. **Landesverwaltungsgerichte** (bindet Höchstgerichte
   nicht): LVwG Tirol 5. 5. 2025, LVwG-2025/47/0557-3, und LVwG Niederösterreich 29. 8. 2025, LVwG-S-855/001-2025,
-  prüfen bei einem Einwand „Spontanversammlung“ einen Schuldausschließungs- oder Rechtfertigungsgrund (§ 6 VStG:
-  das Unterlassen der Anzeige könne gerechtfertigt sein, „wenn es unbedingt notwendig ist, um die Versammlung in der
-  beabsichtigten Weise durchzuführen“) und verneinen ihn in beiden Fällen (Tirol: „Aus Sicht des erkennenden Gerichts
-  lag keine Gefährdung des Versammlungszwecks vor“); beide Beschwerden wurden abgewiesen. Eine Entscheidung, die
+  prüfen bei einem Einwand „Spontanversammlung“ einen Schuldausschließungs- oder Rechtfertigungsgrund und verneinen
+  ihn in beiden Fällen; beide Beschwerden wurden abgewiesen. Tirol hielt die Versammlung (keine Einladung,
+  spontaner Entschluss) für eine Spontanversammlung und verneinte den Grund gleichwohl („Aus Sicht des erkennenden
+  Gerichts lag keine Gefährdung des Versammlungszwecks vor“). Niederösterreich nennt § 6 VStG: das Unterlassen der
+  Anzeige könne gerechtfertigt sein, „wenn es unbedingt notwendig ist, um die Versammlung in der beabsichtigten Weise
+  durchzuführen“; dort hatte der Veranstalter schon am Vorabend zur Versammlung aufgerufen; das Gericht
+  verneinte, dass das Unterlassen der Anzeige durch den Versammlungszweck gerechtfertigt war („im Sinne der zitierten
+  Rechtsprechung zu Spontanversammlungen“), und stellte nicht fest, dass eine Spontanversammlung vorlag. Eine Entscheidung, die
   eine unterlassene Anzeige einer echten Spontanversammlung für straflos erklärt, wurde nicht gefunden.
 * **Ausnahme für Kultus (§ 5).** LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025 (Entscheidungstext; Landesverwaltungsgericht,
   bindet den VfGH und VwGH nicht): Eine angezeigte Gebetswache vor einem Ambulatorium ist eine Versammlung, aber

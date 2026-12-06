@@ -85,8 +85,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Zu § 2 keine eigene (abgefragt am 5. Dezember 2026: VwGH und VfGH `"Schulpflichtgesetz §2"`, null
-Treffer). Zur Vollendung eines Lebensjahres VwGH 95/08/0240 (Rechtssatz, `ECLI:AT:VWGH:1996:1995080240.X02`):
+Zu § 2 keine Entscheidung zum Geburtstag am 1. September (Abfrage 5. Dezember 2026 mit `"Schulpflichtgesetz §2"`:
+null Treffer, weil das RIS die Norm als `SchPflG 1985 §2` führt; mit diesem Filter am 7. Dezember 2026 zehn
+VwGH-Rechtssätze, darunter 2008/10/0332, 2001/10/0232 (§ 2 iVm § 7, vorzeitige Aufnahme) und 99/09/0174 (§ 2 mit „auf die Vollendung des
+sechsten Lebensjahres folgenden 1. September“ nur wiedergegeben), keiner zum 1. September als Geburtstag; VfGH-Abfrage nicht wiederholt). Zur Vollendung eines Lebensjahres VwGH 95/08/0240 (Rechtssatz, `ECLI:AT:VWGH:1996:1995080240.X02`):
 das Lebensjahr ist ‚mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet‘; siehe
 `Grundlagen/Lebensalter.lean`. Zum 1. September als Geburtstag gibt es eine Veröffentlichung des
 Amtsportals oesterreich.gv.at (Verwaltungsauskunft, **keine Rechtsnorm**, bindet weder Gericht noch
@@ -98,7 +100,7 @@ nicht den 1. September): „Die allgemeine Schulpflicht beginnt gemäß § 2 Sch
 des sechsten Lebensjahres folgenden 1. September. Ein Kind, welches das sechste Lebensjahr erst nach dem 1.
 September vollendet, ist im betreffenden Schuljahr daher nicht schulpflichtig.“ Das schließt ein Kind aus, das
 das Lebensjahr nach dem 1. September vollendet; wann ein am 1. September geborenes Kind (Vollendung mit Ablauf des
-31. August, VwGH 95/08/0240) beginnt, sagt es nicht ausdrücklich, es stützt aber Annahme 2. Eine Entscheidung zu
+31. August, VwGH 95/08/0240) beginnt, sagt es nicht; es widerspricht Annahme 2 nicht. Eine Entscheidung zu
 genau diesem Geburtstag, ein Erlass oder Materialien dazu wurden nicht gefunden (Issue 80, teilweise).
 
 ## Befunde

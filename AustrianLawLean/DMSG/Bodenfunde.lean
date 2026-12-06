@@ -104,7 +104,9 @@ einen Tag, ändert sich das Fristende; der Samstag ist der empfindliche Punkt.
   Mitbeschuldigten einzuschränken.“ (dort zum Wiener Wettengesetz von 1919). VwGH 2000/05/0240, 21. 11. 2000
   (`ECLI:AT:VWGH:2000:2000050240.X02`, zu § 3c Abs 1 Slbg LPolG): „‚Anderes bestimmen‘ insbesondere jene
   Verwaltungsvorschriften, die den Verfall nicht als Strafe, sondern als verwaltungspolizeiliche Maßnahme, im
-  Besonderen als Sicherungsmittel gestalten, das nach den Verfahrensvorschriften des AVG zu verwirklichen ist.“ Beide Entscheidungen betreffen andere Gesetze und sagen
+  Besonderen als Sicherungsmittel gestalten, das nach den Verfahrensvorschriften des AVG zu verwirklichen ist.“ In 2000/05/0240 nahm der VwGH im Salzburger Fall keine solche
+  abweichende Gestaltung an: Der Verfall sei dort wegen der Strafdrohung und der Anknüpfung an eine
+  Verwaltungsübertretung „(Neben-) Strafe“. Beide Entscheidungen betreffen andere Gesetze und sagen
   nicht, ob § 37 Abs 3 Satz 2 DMSG eine solche abweichende Bestimmung ist; die Frage bleibt offen.
 
 ## Nicht modelliert
