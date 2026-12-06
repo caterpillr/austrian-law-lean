@@ -75,15 +75,33 @@ für Vertragswidrigkeiten, die ihre Ursache in der Sphäre des Reisenden haben.�
 Preisminderung wegen unterlassener Mitteilung nennen die Materialien nicht. Rechtsprechung dazu ist im RIS
 nicht vorhanden (Issue #24).
 
+Unionsrecht (Richtlinie (EU) 2015/2302, Erwägungsgrund 34, EUR-Lex CELEX 32015L2302, deutsche Fassung,
+abgefragt am 6. Dezember 2026): „Tut er dies nicht, so kann dieses Versäumnis bei der Festlegung der
+angemessenen Preisminderung oder eines angemessenen Schadenersatzes berücksichtigt werden, wenn eine
+solche Meldung den Schaden verhindert oder verringert hätte.“ Ein Erwägungsgrund ist kein Normtext; er
+nennt aber, anders als § 12 Abs 2 Satz 3 PRG, auch die Preisminderung (siehe Spannungen).
+
+## Spannungen
+
+### Die Richtlinie lässt die unterlassene Mitteilung auch bei der Preisminderung berücksichtigen, § 12 PRG nennt sie nur beim Schadenersatz
+**Art:** Unionsrecht
+
+**Wortlaut:** § 12 Abs 2 Satz 3 PRG (Abs 2 betrifft den Schadenersatz): „Die Unterlassung einer nach § 11 Abs. 2 gebotenen Mitteilung einer wahrgenommenen Vertragswidrigkeit kann dem Reisenden als Mitverschulden angerechnet werden (§ 1304 ABGB).“ Abs 1 (Preisminderung) nennt nur die Zurechnung der Vertragswidrigkeit an den Reisenden (`NOR40192817`).
+
+**Rechtsprechung:** Keine. **Unionsrecht:** Richtlinie (EU) 2015/2302, Erwägungsgrund 34: „Tut er dies nicht, so kann dieses Versäumnis bei der Festlegung der angemessenen Preisminderung oder eines angemessenen Schadenersatzes berücksichtigt werden, wenn eine solche Meldung den Schaden verhindert oder verringert hätte.“ **Materialien:** ErläutRV 1513 BlgNR XXV. GP, Zu § 11 Z 3, nennen nur das Mitverschulden beim Schadenersatz.
+
+**Modell:** Folgt dem Wortlaut und den Materialien: `preisminderung` kürzt nicht wegen unterlassener Mitteilung, `mitverschuldenAnrechenbar` betrifft nur den Schadenersatz. Eine richtlinienkonforme Auslegung, die nach dem Erwägungsgrund auch die Preisminderung kürzt (soweit die Mitteilung den Schaden verhindert hätte), bildet das Modell nicht ab; das Beispiel `laerm_preisminderung` (Faelle/UrlaubKreta) zeigt die ungekürzte Minderung.
+
 ## Befunde
 
 * **Preisminderung nie über dem Pauschalpreis** (`preisminderung_hoechstens_preis`) und **monoton** in
   der Zahl der betroffenen Tage und im Prozentsatz (`preisminderung_monoton`).
 * **Unterlassene Mitteilung** (`mitverschuldenAnrechenbar`): Nach den Materialien wirkt sie als
   Mitverschulden beim Schadenersatz; die Preisminderung (`preisminderung`) wird im Modell deswegen nicht
-  gekürzt. Offen bleibt, ob die Rechtsprechung die Nichtmitteilung als Ursache „in der Sphäre des
-  Reisenden“ wertet, die das Gesetz im letzten Halbsatz des Abs 1 als „dem Reisenden
-  zuzurechnen“ fasst.
+  gekürzt. Erwägungsgrund 34 der Richtlinie (EU) 2015/2302 nennt die Berücksichtigung auch bei der
+  angemessenen Preisminderung (siehe Spannungen); eine Entscheidung dazu gibt es nicht. Offen bleibt, ob
+  die Rechtsprechung die Nichtmitteilung als Ursache „in der Sphäre des Reisenden“ wertet, die das
+  Gesetz im letzten Halbsatz des Abs 1 als „dem Reisenden zuzurechnen“ fasst.
 * **Schadenersatz und Urlaubsfreude** (`ersatz_urlaubsfreude_nur_bei_erheblichkeit`): Entgangene
   Urlaubsfreude gibt es nur bei erheblicher Vertragswidrigkeit und wenn nichts nach Abs 3 ausschließt.
 * **Ausschlussgründe nach Abs 3** (`ausschluss_z1_z2_z3`): Zurechnung an den Reisenden, an einen nicht

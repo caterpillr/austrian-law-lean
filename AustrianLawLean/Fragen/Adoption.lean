@@ -16,9 +16,11 @@ namespace AustrianLawLean.Fragen.Adoption
 open AustrianLawLean.Grundlagen ABGB.Adoption in
 /-- **Frage:** Anna ist am 6. Dezember 2001 geboren und möchte am 5. Dezember 2026 ihren Neffen an
     Kindesstatt annehmen. Darf sie das?
-    **Antwort:** Nein. Wahleltern müssen das 25. Lebensjahr vollendet haben (§ 193 Abs 1 ABGB). Anna
-    vollendet es erst mit dem Beginn ihres 25. Geburtstags am 6. Dezember 2026, also einen Tag nach
-    dem Vertrag. Am 6. Dezember 2026 wäre sie alt genug. -/
+    **Antwort:** Nicht an diesem Tag. Wahleltern müssen das 25. Lebensjahr vollendet haben (§ 193 Abs 1
+    ABGB). Anna vollendet es erst mit dem Beginn ihres 25. Geburtstags am 6. Dezember 2026, also einen
+    Tag nach dem 5. Dezember. Maßgeblich ist nach der Rechtsprechung der Tag der gerichtlichen
+    Beschlussfassung erster Instanz (OGH 2 Ob 201/06g, 6 Ob 297/05b, RS0048768; Modell: `Lage.stichtag`):
+    Wird erst ab dem 6. Dezember 2026 bewilligt, wäre sie alt genug. -/
 theorem frage_zu_jung :
     Annehmender.mindestalter { geburt := ⟨2001, 12, 6⟩ } ⟨2026, 12, 5⟩ = false ∧
     Annehmender.mindestalter { geburt := ⟨2001, 12, 6⟩ } ⟨2026, 12, 6⟩ = true := by

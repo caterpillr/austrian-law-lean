@@ -52,7 +52,8 @@ Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertrag
   entgangene Urlaubsfreude kommt beim Schadenersatz bei erheblicher Vertragswidrigkeit dazu. Die
   unterlassene Mitteilung kann beim **Schadenersatz** als Mitverschulden angerechnet werden (§ 12 Abs 2
   Satz 3 PRG; so auch ErläutRV 1513 BlgNR XXV. GP zu § 11); die Preisminderung bleibt im Modell
-  ungekürzt, die Materialien nennen keine Kürzung. Ob die Rechtsprechung die Nichtmitteilung als Ursache
+  ungekürzt, die Materialien nennen keine Kürzung (Erwägungsgrund 34 der Richtlinie (EU) 2015/2302 nennt die
+  Berücksichtigung auch bei der Preisminderung, siehe Spannungen in `PRG.Gewaehrleistung`). Ob die Rechtsprechung die Nichtmitteilung als Ursache
   in der Sphäre des Reisenden wertet (Abs 1 Satz 2), ist offen (`laerm_preisminderung`).
 * **Obliegenheit:** Die leicht fahrlässige Verletzung der Sicherungsobliegenheit (Gefahrminderung) hatte
   keinen Einfluss auf den Einbruch: keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das Schloss den

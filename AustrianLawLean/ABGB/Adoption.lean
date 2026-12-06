@@ -81,8 +81,28 @@ Wortlaut der Bestimmungen. Einzig einschlägig:
   Das betrifft die Auswahl eines Sachwalters, nicht die Annahme an Kindesstatt; das Modul setzt es nicht
   um und führt es nur als Quelle an.
 Zur gemeinsamen Annahme durch eingetragene Partner und Lebensgefährten siehe „Spannungen“ (VfGH
-G119-120/2014 und G247/2021). Sonst keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den Wortlaut
-um.
+G119-120/2014 und G247/2021). Zum maßgeblichen Zeitpunkt (Issue #36; Abfrage der Rechtssätze zu ABGB
+§ 180a am 6. Dezember 2026 und Nachlesen der Entscheidungen im RIS):
+* **OGH RS0048768** (3 Ob 509/91, zu § 180a ABGB aF), Beisatz T6 aus **6 Ob 297/05b** vom 16. 2. 2006:
+  „Die Voraussetzungen für die Bewilligung einer beantragten Adoption sind nach der Sachlage und
+  Rechtslage zum Zeitpunkt der Beschlussfassung erster Instanz zu beurteilen und vom Rechtsmittelgericht
+  zu überprüfen.“
+* **OGH 2 Ob 201/06g** vom 21. 9. 2006 (zur Volljährigkeit des Wahlkindes, die nach der Antragstellung
+  eintrat): „Eine nur auf den Zeitpunkt des Vertragsabschlusses abstellende und daher während des
+  Bewilligungsverfahrens eintretende Umstände außer Acht lassende Beurteilung der gesetzlich geforderten
+  Voraussetzungen für eine Adoption kommt nicht in Betracht, soferne nicht der ausdrücklich geregelte
+  spezielle Fall des Todes des Annehmenden nach Abschluss des Adoptionsvertrages (§ 179a Satz 3 ABGB)
+  eintritt“ (Ausnahme, hier nicht modelliert); „nur der Zeitpunkt der gerichtlichen Beschlussfassung
+  maßgeblich ist (RIS-Justiz RS0048768 […])“. Der Kern von RS0048768 betrifft die Eltern-Kind-Beziehung
+  nach § 180a Abs 1 aF; 6 Ob 297/05b (T6) betrifft die Rechtslage (Übergangsbestimmungen FamErbRÄG 2004),
+  2 Ob 201/06g (T7) die Volljährigkeit des Wahlkindes.
+  Beide Entscheidungen ergingen zu § 180a ABGB in der Fassung vor dem 2. Erwachsenenschutz-Gesetz; die
+  Zweiaktigkeit (Vertrag und Bewilligung, jetzt § 192 Abs 1) ist gleich geblieben (RS0048726, zuletzt
+  8 Ob 2/24p, nennt auch § 192 idF 2. ErwSchG). Die Übertragung auf das Mindestalter des § 193 ist
+  **Anwendung** der allgemeinen Aussage zu den „gesetzlich geforderten Voraussetzungen“; eine
+  Entscheidung ausdrücklich zu § 193 gibt es nicht gefunden.
+Sonst keine Rechtsprechung zu den Voraussetzungen der Adoption selbst gefunden; das Modell setzt den
+Wortlaut um.
 
 ## Spannungen
 
@@ -99,10 +119,13 @@ um.
 
 Das Alter wird mit `Grundlagen.vollendetAmAnfang` bestimmt: Ein Lebensjahr gilt zivilrechtlich mit dem
 **Beginn** des Geburtstags als vollendet (§ 903 Satz 1 ABGB, § 902 Abs 2 ABGB, siehe
-`Grundlagen/Lebensalter.lean`). Stichtag ist der Tag der vertraglichen Willenseinigung, weil die Annahme
-mit diesem Zeitpunkt wirksam wird (§ 192 Abs 1 Satz 2). Ob das Gesetz für die Altersgrenzen des § 193 auf
-diesen Tag oder auf den der Bewilligung abstellt, sagt der Wortlaut nicht; das Modell nimmt den Tag des
-Vertrags (Annahme, kein Beleg).
+`Grundlagen/Lebensalter.lean`). Stichtag der Voraussetzungen (Alter nach § 193, Minderjährigkeit des
+Wahlkindes nach § 194) ist der Tag der gerichtlichen Beschlussfassung erster Instanz: Nach OGH 2 Ob 201/06g
+und 6 Ob 297/05b (RS0048768, siehe Rechtsprechung) sind die Bewilligungsvoraussetzungen nach den
+Verhältnissen zu diesem Zeitpunkt zu beurteilen, nicht nach denen beim Vertragsabschluss. Die Annahme
+wirkt im Fall der Bewilligung auf den Tag der vertraglichen Willenseinigung zurück (§ 192 Abs 1 Satz 2);
+das ändert den Stichtag der Voraussetzungen nicht. Wer den Vertrag abschließt, richtet sich dagegen nach
+dem Vertragstag (`Wahlkind.schliesst`).
 
 ## Befunde
 
@@ -421,11 +444,13 @@ inductive Hindernis where
   | zustimmungFehlt (art : ZArt)
   deriving DecidableEq, Repr
 
-/-- Die Lage der Annahme am Stichtag (Tag der Willenseinigung). -/
+/-- Die Lage der Annahme am Stichtag (Tag der gerichtlichen Beschlussfassung erster Instanz). -/
 structure Lage where
   antrag : Antrag
   wahlkind : Wahlkind
-  /-- Tag der vertraglichen Willenseinigung (§ 192 Abs 1 Satz 2). -/
+  /-- Tag der gerichtlichen Beschlussfassung über die Bewilligung (erste Instanz): Auf ihn kommt es für
+      die Voraussetzungen an (OGH 2 Ob 201/06g, 6 Ob 297/05b, RS0048768), nicht auf den Tag des
+      Vertrags. -/
   stichtag : Datum
   zustimmungen : List Zustimmungsberechtigter := []
   /-- § 194 Abs 1 Satz 1: Die Annahme dient dem Wohl des minderjährigen Kindes und eine dem Verhältnis

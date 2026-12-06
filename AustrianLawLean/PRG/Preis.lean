@@ -44,6 +44,11 @@ Materialien und Richtlinie (kein Rechtssatz; keine Entscheidung gefunden):
   explizit vorsieht, dass der Reisende ein korrespondierendes Recht auf eine Preissenkung hat […].“ Die
   Angabe der Berechnungsweise (Abs 1 Satz 2) nennen die Erläuterungen an dieser Stelle nicht als weitere
   Voraussetzung; sie sagen aber auch nicht, dass ihr Fehlen die Preiserhöhung unberührt lässt.
+* **Erwägungsgrund 33 der Richtlinie (EU) 2015/2302** (EUR-Lex, deutsche Fassung, abgefragt am 6. Dezember
+  2026): „Eine Preiserhöhung sollte nur möglich sein, […] und nur sofern im Vertrag ausdrücklich eine
+  Möglichkeit einer solchen Preiserhöhung vorbehalten ist und der Vertrag ausdrücklich vorsieht, dass der
+  Reisende ein Recht auf eine Preissenkung hat, die der Senkung dieser Kosten entspricht.“ Auch der
+  Erwägungsgrund nennt die Berechnungsangabe nicht unter den Voraussetzungen.
   Ergebnis: Die Frage der Annahme (4) ist durch diese Quellen nicht entschieden (Issue 26).
 
 ## Befunde

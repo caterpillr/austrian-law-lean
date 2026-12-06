@@ -107,19 +107,42 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
   allen Umständen als unlauter anzusehen sind.“ **Erwägungsgrund 17:** „Hierbei handelt es sich um die
   einzigen Geschäftspraktiken, die ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der
   Artikel 5 bis 9 als unlauter gelten können.“
-* Eine Entscheidung, die ausdrücklich sagt, ob bei einer Praktik des Anhangs der Unterlassungsanspruch nach
-  § 1 Abs 1 Z 2 UWG zusätzlich Sorgfaltswidrigkeit und wesentliche Beeinflussung verlangt, wurde nicht
-  gefunden (Issue 29). Aus dem Unionsrecht folgt „unter allen Umständen unlauter“, also keine Prüfung
-  nach Art 5 Abs 2 der Richtlinie; wie das österreichische Gericht § 1 Abs 1 Z 2 UWG darauf anwendet, ist
-  damit nicht belegt.
+* **EuGH, 19.9.2013, C-435/11 (CHS Tour Services), Rn 38** (EUR-Lex, CELEX 62011CJ0435, deutsche Fassung,
+  abgefragt am 6. Dezember 2026): „Schließlich enthält die Richtlinie über unlautere Geschäftspraktiken in
+  Anhang I eine abschließende Liste von 31 Geschäftspraktiken, die nach ihrem Art. 5 Abs. 5 „unter allen
+  Umständen“ als unlauter anzusehen sind. Folglich können, wie es im 17. Erwägungsgrund der Richtlinie
+  ausdrücklich heißt, nur diese Geschäftspraktiken ohne eine Beurteilung des Einzelfalls anhand der
+  Bestimmungen der Art. 5 bis 9 der Richtlinie als unlauter gelten“. Ebenso **EuGH, 3.4.2014, C-515/12
+  (4finance), Rn 31** (CELEX 62012CJ0515): Anhang I umfasst Geschäftspraktiken, „die unter allen Umständen
+  unlauter sind und daher ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9
+  der Richtlinie als unlauter gelten können“. Art 5 Abs 2 der Richtlinie (berufliche Sorgfalt und
+  wesentliche Beeinflussung) gehört zu diesen Bestimmungen; § 1 Abs 1 Z 2 UWG gibt ihn wieder.
+* Eine österreichische Entscheidung, die ausdrücklich sagt, ob bei einer Praktik des Anhangs der
+  Unterlassungsanspruch nach § 1 Abs 1 Z 2 UWG zusätzlich Sorgfaltswidrigkeit und wesentliche Beeinflussung
+  verlangt, wurde nicht gefunden (Issue 29). Aus dem Unionsrecht (EuGH, siehe oben) folgt keine Prüfung nach
+  Art 5 Abs 2 der Richtlinie; dem folgt das Modell (`anspruchZ2`, siehe Spannungen). Dass das
+  österreichische Gericht § 1 Abs 1 Z 2 UWG so anwendet, ist damit nicht durch eine inländische
+  Entscheidung belegt.
+
+## Spannungen
+
+### Bei Praktiken des Anhangs verlangt der Wortlaut von § 1 Abs 1 Z 2 UWG mehr als die Richtlinie
+**Art:** Unionsrecht
+
+**Wortlaut:** § 1 Abs 1 Z 2 UWG: „eine unlautere Geschäftspraktik anwendet, die den Erfordernissen der beruflichen Sorgfalt widerspricht und in Bezug auf das jeweilige Produkt geeignet ist, das wirtschaftliche Verhalten des Durchschnittsverbrauchers […] wesentlich zu beeinflussen“ (`NOR40279746`).
+
+**Rechtsprechung:** EuGH C-435/11 (CHS Tour Services), Rn 38: Die Geschäftspraktiken des Anhangs I könnten „ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9 der Richtlinie als unlauter gelten“; ebenso EuGH C-515/12 (4finance), Rn 31. Eine österreichische Entscheidung zu § 1 Abs 1 Z 2 UWG bei Anhangpraktiken wurde nicht gefunden.
+
+**Modell:** Folgt dem Unionsrecht: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (Z 1 bis 31 mit allen Buchstabenziffern; EUR-Lex, konsolidierte Fassung vom 27. 9. 2026), verlangt `anspruchZ2` weder Sorgfaltswidrigkeit noch wesentliche Beeinflussung (`anhang_ohne_relevanzpruefung`). Die Z 31a (Finanzdienstleistungen, Online-Schnittstelle) und die Z 32 (Buchungsplattform) stehen nicht im Anhang I der Richtlinie; für sie gilt der Wortlaut (`anspruchZ2Wortlaut`), ob die Lesart auch dort gilt, ist offen. Der Wortlaut allein ergäbe das Ergebnis für die übrigen Ziffern nicht; der Unterschied zeigt sich an der Z 20 ohne Sorgfaltswidrigkeit (`anspruchZ2_anders_als_wortlaut`). Dass ein österreichisches Gericht so entscheidet, ist nicht belegt. Stütze im Gesetz: § 16 Abs 1 UWG trennt die „nach Z 1 bis 31 des Anhangs“ aggressive oder irreführende Praktik von der „sonst nach § 1 Abs 1 Z 2 … unlauteren“.
 
 ## Befunde
 
 * **Schwarze Liste geht vor (`schwarze_liste_geht_vor`):** Trifft eine Ziffer des Anhangs (Z 1 bis 23j
   irreführend, Z 24 bis 31a aggressiv, Z 32), steht die Einordnung fest, was immer die Prüfung nach § 2
   Abs 1 oder § 1a Abs 1 sonst ergäbe. Ob für einen Unterlassungsanspruch bei Anhangpraktiken zusätzlich
-  Sorgfaltswidrigkeit und wesentliche Beeinflussung (§ 1 Abs 1 Z 2) verlangt werden, ist offen: Das
-  Modell verlangt es (`anspruchZ2`), siehe Annahmen.
+  Sorgfaltswidrigkeit und wesentliche Beeinflussung (§ 1 Abs 1 Z 2) verlangt werden, folgt das Modell dem
+  Unionsrecht (EuGH C-435/11, C-515/12): bei Anhangpraktiken nein (`anhang_ohne_relevanzpruefung`, siehe
+  Spannungen); eine inländische Entscheidung dazu fehlt.
 * **Fehlende Fracht-, Liefer- und Zustellkosten (`fehlende_pflichtangabe_irrefuehrend`):** Ein Angebot ohne Fracht- und
   Zustellkosten (§ 2 Abs 6 Z 4) ist, wenn die Angabe dem Verbraucher fehlt und sie ihn zu einer
   Entscheidung veranlasst, irreführend; vollständige Angaben schließen die Auslassung aus
@@ -134,12 +157,11 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
 rechnet nur die Verknüpfung nach dem Wortlaut. (2) Die Voraussetzung „geeignet, … zu einer
 geschäftlichen Entscheidung zu veranlassen“ wird auch für § 2 Abs 4 Z 1 verlangt (der Wortlaut ordnet
 sie syntaktisch der Z 2 zu). (3) Ob die schwarze Liste die Voraussetzungen des § 1 Abs 1 Z 2 (berufliche
-Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht; das Modell verlangt sie für
-den Anspruch aus Z 2 stets und gibt sie als Parameter vor (offene Frage). Die Richtlinie (Art 5 Abs 5,
-Erwägungsgrund 17: Anhangpraktiken gelten „unter allen Umständen“ als unlauter, ohne Beurteilung des
-Einzelfalls nach Art 5 bis 9) spricht dafür, dass bei Anhangpraktiken keine zusätzliche Relevanzprüfung
-nötig ist; eine österreichische Entscheidung dazu wurde nicht gefunden. Das Modell ist deshalb strenger
-als die Richtlinie (Konjektur: nicht belegt).
+Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht. Das Modell folgt der Richtlinie in
+der Auslegung des EuGH (Anhangpraktiken gelten „unter allen Umständen“ als unlauter, ohne Beurteilung des
+Einzelfalls nach Art 5 bis 9): Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (nicht Z 31a und Z 32),
+genügt die Einordnung; bei allen anderen Praktiken bleiben Sorgfaltswidrigkeit und wesentliche Beeinflussung
+Parameter. Eine österreichische Entscheidung dazu wurde nicht gefunden.
 
 ## Nicht modelliert
 
@@ -327,9 +349,27 @@ def unlauter (p : Praktik) : Bool := einordnung p != .keinTatbestandErfuellt
 /-- § 1 Abs 1 Z 1: Anspruch wegen Beeinträchtigung des Wettbewerbs. -/
 def anspruchZ1 (p : Praktik) : Bool := unlauter p && p.beeintraechtigtWettbewerb
 
-/-- § 1 Abs 1 Z 2: Anspruch wegen Verstoßes gegen die berufliche Sorgfalt und wesentlicher
-    Beeinflussung des Durchschnittsverbrauchers. -/
-def anspruchZ2 (p : Praktik) : Bool := unlauter p && p.sorgfaltswidrig && p.beeinflusstVerbraucher
+/-- § 1 Abs 1 Z 2 nach dem Wortlaut allein: Anspruch wegen Verstoßes gegen die berufliche Sorgfalt und
+    wesentlicher Beeinflussung des Durchschnittsverbrauchers, stets mit beiden Voraussetzungen. -/
+def anspruchZ2Wortlaut (p : Praktik) : Bool := unlauter p && p.sorgfaltswidrig && p.beeinflusstVerbraucher
+
+/-- Die Ziffer des Anhangs steht auch im Anhang I der Richtlinie 2005/29/EG (Art 5 Abs 5; Fassung 27. 9. 2026,
+    EUR-Lex 02005L0029-20260927): irreführend oder aggressiv, ohne die Z 31a (Finanzdienstleistungen,
+    Online-Schnittstelle) und die Z 32 (Buchungsplattform), die nicht im Anhang I der Richtlinie stehen. -/
+def richtlinienZiffer (z : Ziffer) : Bool :=
+  (anhangArt z == some .irrefuehrend || anhangArt z == some .aggressiv) && z != ⟨31, 1⟩
+
+/-- Die Praktik erfüllt eine Ziffer des Anhangs, die auch im Anhang I der Richtlinie 2005/29/EG steht. -/
+def istAnhangPraktik (p : Praktik) : Bool :=
+  match p.anhangZiffer with
+  | some z => richtlinienZiffer z
+  | none => false
+
+/-- § 1 Abs 1 Z 2 in der Lesart des Unionsrechts (EuGH C-435/11 Rn 38, C-515/12 Rn 31, siehe
+    Spannungen): Eine Praktik des Anhangs ist ohne Prüfung nach Art 5 bis 9 der Richtlinie unlauter, also
+    auch ohne Sorgfaltswidrigkeit und wesentliche Beeinflussung; sonst gilt der Wortlaut. -/
+def anspruchZ2 (p : Praktik) : Bool :=
+  unlauter p && (istAnhangPraktik p || (p.sorgfaltswidrig && p.beeinflusstVerbraucher))
 
 /-- § 1 Abs 1: Anspruch auf Unterlassung (Z 1 oder Z 2). -/
 def unterlassungsanspruch (p : Praktik) : Bool := anspruchZ1 p || anspruchZ2 p
@@ -367,7 +407,34 @@ theorem schwarze_liste_geht_vor (p : Praktik) (z : Ziffer) (h : p.anhangZiffer =
 theorem anspruch_setzt_unlauterkeit_voraus (p : Praktik) (h : unterlassungsanspruch p = true) :
     unlauter p = true := by
   simp only [unterlassungsanspruch, anspruchZ1, anspruchZ2, Bool.or_eq_true, Bool.and_eq_true] at h
-  rcases h with ⟨h, _⟩ | ⟨⟨h, _⟩, _⟩ <;> exact h
+  rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> exact h
+
+/-- Befund: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (nicht Z 31a und Z 32),
+    braucht der Anspruch nach Z 2 keine Sorgfaltswidrigkeit und keine wesentliche Beeinflussung (Unionsrecht, siehe Spannungen). -/
+theorem anhang_ohne_relevanzpruefung (p : Praktik) (h : istAnhangPraktik p = true) :
+    anspruchZ2 p = true := by
+  have hu : unlauter p = true := by
+    cases hp : p.anhangZiffer with
+    | none => simp [istAnhangPraktik, hp] at h
+    | some z =>
+      simp only [istAnhangPraktik, hp, richtlinienZiffer, Bool.and_eq_true, Bool.or_eq_true] at h
+      unfold unlauter einordnung
+      rw [hp]
+      cases ha : anhangArt z with
+      | none => simp [ha] at h
+      | some a => cases a <;> simp [ha] at h ⊢
+  simp [anspruchZ2, hu, h]
+
+/-- Befund: Der Wortlaut allein und die Lesart des Unionsrechts gehen bei der Z 20 ohne Sorgfaltswidrigkeit
+    und ohne wesentliche Beeinflussung auseinander (Spannung). -/
+theorem anspruchZ2_anders_als_wortlaut :
+    anspruchZ2Wortlaut { anhangZiffer := some ⟨20, 0⟩ } = false ∧
+    anspruchZ2 { anhangZiffer := some ⟨20, 0⟩ } = true ∧
+    anspruchZ2 { sonstUnlauter := true } = false ∧
+    anspruchZ2 { sonstUnlauter := true, sorgfaltswidrig := true, beeinflusstVerbraucher := true } = true ∧
+    anspruchZ2 { anhangZiffer := some ⟨31, 1⟩ } = false ∧
+    anspruchZ2 { anhangZiffer := some ⟨32, 0⟩ } = false := by
+  decide
 
 /-- Befund: Ohne Anspruch kein Schadenersatz: Schadenersatz setzt den Unterlassungsanspruch voraus. -/
 theorem schadenersatz_setzt_unterlassung_voraus (p : Praktik) (v : Bool)

@@ -85,7 +85,8 @@ def stefan : Annehmender := { geburt := ⟨1990, 3, 12⟩ }
 /-- Jonas, geboren 1. Juni 2014 (12 Jahre, unmündig). -/
 def jonas : Wahlkind := { geburt := ⟨2014, 6, 1⟩ }
 
-/-- Tag des Vertrags. -/
+/-- Tag des Vertrags. Der Fall rechnet auch die Voraussetzungen vereinfachend an diesem Tag; maßgeblich
+    wäre der Tag der gerichtlichen Beschlussfassung (OGH 2 Ob 201/06g), der hier nicht anders liegt. -/
 def vertragstag : Datum := ⟨2026, 12, 5⟩
 
 /-- Maras Rechte nach § 195 Abs 1 Z 1, 2 und 5: Sie hat als gesetzliche Vertreterin den Vertrag

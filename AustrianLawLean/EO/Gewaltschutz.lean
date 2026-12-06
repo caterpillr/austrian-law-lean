@@ -84,9 +84,13 @@ Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten
   bestimmten Frist wird der Tag der Erlassung nicht mitgerechnet (§ 125 Abs 1 ZPO; das Modell rechnet
   so), und „Fällt das Ende einer Frist auf einen Samstag, Sonntag, Feiertag oder Karfreitag, so ist der
   nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen“ (§ 126
-  Abs 2 ZPO). Nach dem Wortlaut verschiebt sich das Fristende am Samstag also auf den Montag
-  (**Anwendung**, keine Entscheidung zu § 382f Abs 4 EO und keine zur Frage, ob § 126 ZPO auch für
-  diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist; für eine
+  Abs 2 ZPO). Abs 1 derselben Bestimmung nennt die Fristen, für die das gilt: „Der Beginn und Lauf von
+  gesetzlichen und richterlichen Fristen werden durch Samstage, Sonntage, Feiertage oder den Karfreitag
+  nicht behindert“ (`NOR40138482`, Abfrage am 6. Dezember 2026); eine vom Gericht gesetzte Frist ist dem
+  Wortlaut nach eine richterliche. Nach dem Wortlaut verschiebt sich das Fristende am Samstag also auf den
+  Montag (**Anwendung**, keine Entscheidung zu § 382f Abs 4 EO und keine zur Frage, ob § 126 ZPO auch für
+  diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist; die RIS-
+  Rechtssätze zu § 126 ZPO, Abfrage `ZPO §126`, behandeln andere Fristen; für eine
   Handlung vor Fristablauf sähe auch Art 5 des Europäischen Übereinkommens über die Berechnung von
   Fristen, BGBl. Nr. 254/1983, die Verschiebung vor). Die Gleichsetzung mit dem Betretungsverbot
   (ohne Verschiebung) ist demnach nur für das rechnerische Ende richtig. Die 14-Tage-Frist bis zur
