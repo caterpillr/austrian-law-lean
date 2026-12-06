@@ -43,9 +43,14 @@ der derogatorischen Kraft, soweit der Wortlaut (RS0008916, Art 44) sie stützt, 
   eines Individualantrages in Betracht zu ziehen wäre daher allein Art44 Abs3 B-VG. […] Notwendige […]
   primäre Voraussetzung eines (Individual-)Antrages auf Aufhebung von Verfassungsgesetzen des Bundes, deren
   verfassungsmäßiges Zustandekommen nach den Regeln des Art44 Abs3 B-VG bestritten wird, ist jedenfalls schon in
-  formaler Hinsicht die schlüssige Behauptung einer „Gesamtänderung“ der Bundesverfassung.“ Das Modell liest das
-  so: Ein Bundesverfassungsgesetz wird am Maßstab der Gesamtänderung geprüft, also steht die Gesamtänderung
-  (Baugesetze) im Modell darüber. Das ist eine Lesart, kein Satz des Wortlauts.
+  formaler Hinsicht die schlüssige Behauptung einer „Gesamtänderung“ der Bundesverfassung.“ Dieser Rechtssatz betrifft die
+  Zulässigkeit eines Individualantrags (Zustandekommen nach Art 44 Abs 3) und nennt weder Baugesetze noch einen Rang. Besser
+  stützt VfGH G 72/88 (29. 9. 1988), Rechtssatz (RIS, `JFR_10119071_88G00072_01`): „einer Verfassungsbestimmung [ist] im
+  Zweifel kein Inhalt beizumessen [...], der sie in Widerspruch zu den leitenden Grundsätzen des Bundesverfassungsrechts
+  (Art44 Abs3 B-VG) stellen würde“, und bloß partielle Maßnahmen könnten „gehäuft vorgenommen“ im Effekt zu einer
+  Gesamtänderung führen; das ist die baugesetzkonforme Auslegung, auch sie keine ausdrückliche Aussage über einen Rang. Das
+  Modell liest beides so: Ein Bundesverfassungsgesetz wird am Maßstab der Gesamtänderung geprüft, also steht die
+  Gesamtänderung (Baugesetze) im Modell darüber. Das ist eine Lesart, kein Satz des Wortlauts.
 * **Sonstiges Bundesverfassungsrecht über Landesverfassung.** Art 99 Abs 1 B-VG: „Die durch
   Landesverfassungsgesetz zu erlassende Landesverfassung kann, insoweit dadurch die Bundesverfassung nicht
   berührt wird, durch Landesverfassungsgesetz abgeändert werden.“
@@ -59,16 +64,27 @@ der derogatorischen Kraft, soweit der Wortlaut (RS0008916, Art 44) sie stützt, 
   Gesetzwidrigkeit von Verordnungen […]“. Bundes- und Landesverordnung hängen im Modell am Bundes- bzw.
   Landesgesetz (ob eine Landesverordnung auch auf Grund eines Bundesgesetzes ergehen kann, ist nicht modelliert).
 * **Verordnung über Einzelakt.** Art 18 Abs 1 B-VG: „Die gesamte staatliche Verwaltung darf nur auf Grund der
-  Gesetze ausgeübt werden.“ Art 139 Abs 1 Z 4 B-VG nennt die „Anwendung einer gesetzwidrigen Verordnung“ im
+  Gesetze ausgeübt werden.“ (Das trägt zunächst Gesetz über Einzelakt; die Stufe Verordnung über Einzelakt folgt aus
+  Art 18 Abs 2 zusammen mit Art 139 Abs 6 und Art 89 Abs 2, nicht aus Abs 1 allein.) Art 139 Abs 1 Z 4 B-VG nennt die „Anwendung einer gesetzwidrigen Verordnung“ im
   Verfahren vor einem ordentlichen Gericht, Art 89 Abs 2 B-VG das Gericht, das „gegen die Anwendung einer
   Verordnung aus dem Grund der Gesetzwidrigkeit […] eines Gesetzes aus dem Grund der Verfassungswidrigkeit“ Bedenken
   hat. Bescheide und Urteile sind im Modell eine Stufe (`einzelakt`).
 * **Bundes- und Landesgesetze stehen nebeneinander.** Art 15 Abs 1 B-VG: „Soweit eine Angelegenheit nicht
   ausdrücklich durch die Bundesverfassung der Gesetzgebung oder auch der Vollziehung des Bundes übertragen ist,
   verbleibt sie im selbständigen Wirkungsbereich der Länder.“ Art 10 Abs 1 B-VG (Einleitung): „Bundessache ist die
-  Gesetzgebung und die Vollziehung in folgenden Angelegenheiten:“. Jede Angelegenheit hat damit genau einen
-  zuständigen Gesetzgeber (`BVG.Kompetenz.zustaendig`, importiert), und es gibt keine Rangbeziehung zwischen
-  Bundes- und Landesgesetz. Art 140 Abs 3 B-VG kennt als Aufhebungsgrund ein Gesetz, das „von einem nach der
+  Gesetzgebung und die Vollziehung in folgenden Angelegenheiten:“. Im Modell hat jede Angelegenheit damit genau einen
+  zuständigen Gesetzgeber (`BVG.Kompetenz.zustaendig`, importiert; das ist eine Vereinfachung: bei Grundsatzgesetzgebung
+  nach Art 12 B-VG sind Bund (Grundsätze) und Land (Ausführung) beide zuständig, ebenso bei Art 11 Abs 2), und es gibt
+  im Modell keine Rangbeziehung zwischen Bundes- und Landesgesetz. Das Modell verschweigt dabei Ausnahmen, die im
+  Wortlaut stehen: Art 15 Abs 6 B-VG „Sobald das Land das Ausführungsgesetz erlassen hat, tritt das Ausführungsgesetz
+  des Bundes außer Kraft“ und „Sobald der Bund Grundsätze aufgestellt hat, sind die landesgesetzlichen Bestimmungen
+  binnen der bundesgesetzlich zu bestimmenden Frist dem Grundsatzgesetz anzupassen“ (Devolution und Anpassungspflicht:
+  ein Landesgesetz derogiert ein Bundesgesetz, das Grundsatzgesetz ist Maßstab des Ausführungsgesetzes); Art 16 Abs 4
+  B-VG (vom Bund getroffene Maßnahme „tritt außer Kraft, sobald das Land die erforderlichen Maßnahmen getroffen hat“);
+  Art 11 Abs 2 B-VG (Bundesgesetz über das Verwaltungsverfahren; abweichende Regelungen in Landesgesetzen nur, wenn sie
+  „zur Regelung des Gegenstandes erforderlich sind“) und Art 11 Abs 5 B-VG (Emissionsgrenzwerte dürfen in Landesvorschriften
+  „nicht überschritten werden“). In diesen Fällen gibt es sehr wohl einen Vorrang oder eine Derogation zwischen Bundes-
+  und Landesgesetz; sie sind nicht modelliert. Art 140 Abs 3 B-VG kennt als Aufhebungsgrund ein Gesetz, das „von einem nach der
   Kompetenzverteilung nicht berufenen Gesetzgebungsorgan erlassen“ wurde.
 * **Unionsrechtliche Stufen.** Art 263 AEUV (EUR-Lex, konsolidierte Fassung, CELEX `12016E263`): Klagen „wegen
   Unzuständigkeit, Verletzung wesentlicher Formvorschriften, Verletzung der Verträge oder einer bei ihrer
@@ -147,10 +163,10 @@ unionsrechtswidriges nationales Gesetz gilt weiter, ist aber nicht anwendbar
 **Wortlaut:** Art 44 Abs 3 B-VG „Jede Gesamtänderung der Bundesverfassung […] ist […] einer Abstimmung des gesamten
 Bundesvolkes zu unterziehen.“ (NOR40045767)
 
-**Rechtsprechung:** VfGH G 75/92 (22. 6. 1992), Rechtssatz: Maßstab für Verfassungsgesetze des Bundes sei „allein
+**Rechtsprechung:** VfGH G 75/92 (22. 6. 1992), Rechtssatz (Individualantrag, Zulässigkeit): Argumentationsbasis sei „allein
 Art44 Abs3 B-VG“, nötig sei „die schlüssige Behauptung einer „Gesamtänderung“ der Bundesverfassung“. VfGH G 72/88
-(29. 9. 1988), Leitsatz (nicht Rechtssatz): „Verpflichtung zur baugesetzkonformen Interpretation einer
-Verfassungsbestimmung“.
+(29. 9. 1988), Rechtssatz: „Verpflichtung zur baugesetzkonformen Interpretation“, keine Verfassungsbestimmung mit
+einem Inhalt „in Widerspruch zu den leitenden Grundsätzen des Bundesverfassungsrechts (Art44 Abs3 B-VG)“.
 
 **Modell:** `baugesetz` steht über `bundesverfassung` (`baugesetz_ueber_bundesverfassung`). Die Einzelheiten, was zu den
 Baugesetzen gehört, sind nicht modelliert.
@@ -175,23 +191,42 @@ Wahl ändert die Antwort (`metaregel_aendert_antwort`).
   und jede Angelegenheit hat genau einen zuständigen Gesetzgeber (`jede_angelegenheit_ein_gesetzgeber`).
 * **Unionsrecht außerhalb der Rangordnung** (`unionsrecht_unvergleichbar`, `anwendungsvorrang_ist_kein_geltungsvorrang`):
   Der Anwendungsvorrang ist eine eigene Relation. Er macht eine nationale Norm unanwendbar, ohne sie aufzuheben.
-* **Die drei Regeln sind je für sich Halbordnungen** (`jede_regel_halbordnung`), **aber untereinander im Konflikt**
+* **Lex superior und lex posterior sind Halbordnungen (bewiesen), lex specialis nur unter der Annahme, dass `spez` eine ist**
+  (`jede_regel_halbordnung`; für `.specialis` ist der Satz die Annahme selbst), **und die Regeln sind untereinander im Konflikt**
   (`regelkonflikt_posterior_specialis`, `regelkonflikt_superior_posterior`). Die Vorrangfrage `Metaregel` ändert die Antwort
   (`metaregel_aendert_antwort`), und sind sich zwei Regeln einig, spielt die Reihenfolge keine Rolle (`einig_metaregel_egal`).
 * **Fehlerkalkül** (`rangwidrigkeit_allein_beendet_nichts`, `rangwidrige_norm_gilt_ohne_aufhebung`,
-  `aufhebung_bleibt`): Die Rangwidrigkeit geht in die Anwendbarkeit gar nicht ein; erst die Aufhebung beendet sie, und zwar
+  `aufhebung_bleibt`): Die Rangwidrigkeit ist kein Argument von `anwendbarOhneUnionsrecht`; das ist eine **Modellierungsentscheidung**
+  (die `rfl`-Beweise zeigen nur das), keine Erkenntnis. Die Rechtslage (Art 89 Abs 1 und 2, Art 139 Abs 6, Art 140 Abs 7 B-VG:
+  Gerichte und Behörden bleiben bis zur Aufhebung an die Norm gebunden) steht im Wortlaut; erst die Aufhebung beendet sie, und zwar
   für Tatbestände ab dem Inkrafttreten der Aufhebung (Art 140 Abs 5 und 7) und, mit Ausnahme des Anlassfalls, nur für diese.
 * **Verordnung ändert Gesetz nicht, außer als Notverordnung** (`verordnung_aendert_gesetz_nicht`, `notverordnung_ausnahme`).
 * **Fassungen** (`spaetere_fassung_siegt`): Eine spätere Fassung derselben Norm ist im Modell lex posterior gegenüber der
   früheren, und die Datumsordnung stimmt mit `Datum.lt` überein.
 
+**Verhältnis von lex superior und Fehlerkalkül:** `siegt .superior` sagt, welche Norm im Konflikt „vorgeht“, wenn man nur die
+Rangordnung fragt (Maßstab der Prüfung und der Derogationsbefugnis). Das heißt nicht, dass eine rangwidrige niedrigere Norm
+unanwendbar wäre: Bis zur Aufhebung ist sie anzuwenden (Fehlerkalkül, `anwendbarOhneUnionsrecht`). Beide Aussagen stehen im
+Modul nebeneinander und sind nicht zu einer Entscheidungsfunktion verbunden; `entscheide` beantwortet nicht, welche Norm das
+Gericht anzuwenden hat.
+
 **Annahmen:** (1) Die Rangbeziehungen `direkt` sind die oben belegten; wo der Beleg nur eine Lesart trägt, steht es dort.
-(2) Spezialität ist ein Parameter (`spez`), nicht ausdefiniert. (3) Das Datum der Aufhebung ist der Tag, an dem die Aufhebung in Kraft
-tritt (Ablauf des Kundmachungstags oder der gesetzten Frist, höchstens 18 Monate). (4) Ob eine Norm rangwidrig oder unionsrechtswidrig
+(2) Spezialität ist ein Parameter (`spez`), nicht ausdefiniert. (3) `aufhebungInKraft` ist der **erste Tag ohne Geltung**: die Aufhebung tritt „mit Ablauf des Tages der Kundmachung“
+(Art 140 Abs 5, Art 139 Abs 5 B-VG) oder mit Ablauf der gesetzten Frist in Kraft, die Norm gilt für alle Tatbestände bis
+einschließlich dieses Tages (Art 140 Abs 7, Art 139 Abs 6), also ist der Wert der Tag danach (Frist bis 30. 6. heißt 1. 7.).
+Fristhöchstdauer: Gesetze 18 Monate (Art 140 Abs 5), Verordnungen sechs Monate, bei nötigen gesetzlichen Vorkehrungen 18 Monate
+(Art 139 Abs 5). (4) Ob eine Norm rangwidrig oder unionsrechtswidrig
 ist, ist ein Parameter, kein Ergebnis des Modells.
 
 ## Nicht modelliert
 
+* Der Vorbehalt „sofern der Verfassungsgerichtshof nicht in seinem aufhebenden Erkenntnis anderes ausspricht“ (Art 140 Abs 7
+  Satz 2, Art 139 Abs 6 Satz 2): Der VfGH kann die Weitergeltung für frühere Tatbestände ausschließen; das Modell kennt nur die
+  Regel. Ebenso nicht: Quasi-Anlassfälle, Rechtskraft von Einzelakten (ein Bescheid, der Unionsrecht widerspricht, wird nicht
+  schon durch den Anwendungsvorrang unanwendbar), die Voraussetzung „unmittelbar anwendbar“ beim Anwendungsvorrang (Richtlinien
+  ohne unmittelbare Wirkung), die weiteren Grenzen der Notverordnung nach Art 18 Abs 5 B-VG (finanzielle Belastungen, Art 10
+  Abs 1 Z 11, Koalitionsrecht, Mieterschutz) und die Bedingungen des Abs 3 (Zeitpunkt, Vorschlag der Bundesregierung, Gegenzeichnung),
+  Grundsatzgesetzgebung und Bedarfsgesetzgebung (Art 11, 12, 15 Abs 6, 16 Abs 4: siehe Belege oben).
 * Völkerrecht und Staatsverträge (Art 50 B-VG nur am Rand genannt), Gewohnheitsrecht, Kollektivverträge und Satzungen,
   Richterrecht, Gemeinde- und Selbstverwaltungsrecht, Verordnungen der Gemeinden (Art 118).
 * Ob Verwaltungsbehörden eine rechtswidrige Verordnung selbst unangewendet lassen dürfen (Art 89 und 139 B-VG sprechen von
@@ -321,7 +356,9 @@ theorem bundes_und_landesverordnung_unvergleichbar :
 theorem baugesetz_ueber_bundesverfassung : Hoeher .baugesetz .bundesverfassung := by
   unfold Hoeher; decide
 
-/-- Die Baugesetze stehen über allen nationalen Stufen, und nichts steht über ihnen. -/
+/-- In der Rangordnung `hoeherB` stehen die Baugesetze über allen nationalen Stufen, und keine Stufe steht über ihnen
+    (auch keine Unionsstufe: das Unionsrecht ist in `hoeherB` bewusst unvergleichbar; sein Anwendungsvorrang ist die
+    eigene Relation `anwendungsvorrang`, siehe unten). Folge der Definition von `direkt`. -/
 theorem baugesetz_oben :
     (∀ s : Stufe, s.istUnion = false → s ≠ .baugesetz → hoeherB .baugesetz s = true) ∧
     (∀ s : Stufe, hoeherB s .baugesetz = false) := by
@@ -348,8 +385,10 @@ def kompetenzgemaess {A : Type} (bk : A → Bool) (st : Stufe) (a : A) : Bool :=
   | .landesgesetz => zustaendig bk a == Gebietskoerperschaft.land
   | _ => false
 
-/-- Jede Angelegenheit hat genau einen zuständigen Gesetzgeber: Bundes- und Landesgesetz sind nie zugleich
-    kompetenzgemäß, und eines von beiden immer. -/
+/-- Im Modell hat jede Angelegenheit genau einen zuständigen Gesetzgeber: Bundes- und Landesgesetz sind nie zugleich
+    kompetenzgemäß, und eines von beiden immer. Das folgt aus der Definition von `zustaendig` (Wenn-dann-sonst) und ist keine
+    Erkenntnis über die Verfassung: Bei Grundsatzgesetzgebung (Art 12 B-VG) und Bedarfsgesetzgebung (Art 11 Abs 2) sind Bund und
+    Land beide zuständig, siehe Dateikopf. -/
 theorem jede_angelegenheit_ein_gesetzgeber {A : Type} (bk : A → Bool) (a : A) :
     (kompetenzgemaess bk .bundesgesetz a = true → kompetenzgemaess bk .landesgesetz a = false) ∧
     (kompetenzgemaess bk .bundesgesetz a = true ∨ kompetenzgemaess bk .landesgesetz a = true) := by
@@ -359,15 +398,19 @@ theorem jede_angelegenheit_ein_gesetzgeber {A : Type} (bk : A → Bool) (a : A) 
 /-! ## Anwendungsvorrang des Unionsrechts (nicht Geltungsvorrang) -/
 
 /-- Anwendungsvorrang: Unionsrecht gegenüber jeder nationalen Stufe (Costa/ENEL: „keine wie immer gearteten
-    innerstaatlichen Rechtsvorschriften“; für einfache Gesetze VfGH E 4329/2019; für Verfassungsrecht Annahme). -/
+    innerstaatlichen Rechtsvorschriften“; für einfache Gesetze VfGH E 4329/2019; für Verfassungsrecht Annahme). Gemeint ist
+    unmittelbar anwendbares Unionsrecht; die Definition unterscheidet das nicht (siehe `Lage.unionsrechtswidrig`). -/
 def anwendungsvorrang (a b : Stufe) : Bool := a.istUnion && !b.istUnion
 
-/-- Das Unionsrecht ist mit nationalen Stufen in `hoeherB` unvergleichbar. -/
+/-- Das Unionsrecht ist mit nationalen Stufen in `hoeherB` unvergleichbar. Das folgt daraus, dass `direkt` keine Beziehung
+    zwischen Union und national enthält (Modellierungsentscheidung, siehe Spannungen), nicht aus einer Rechtsquelle. -/
 theorem unionsrecht_unvergleichbar (a b : Stufe) (h : a.istUnion ≠ b.istUnion) :
     hoeherB a b = false ∧ hoeherB b a = false := by
   revert h; cases a <;> cases b <;> decide
 
-/-- Der Anwendungsvorrang ist kein Geltungsvorrang: wo er besteht, gibt es keine Rangbeziehung. -/
+/-- Im Modell gibt es dort, wo der Anwendungsvorrang besteht, keine Rangbeziehung in `hoeherB`. Das ist die Folge der
+    Wahl, das Unionsrecht aus `direkt` herauszulassen (Modellierungsentscheidung); die Rechtsfrage (Anwendungs- gegen
+    Geltungsvorrang) beantwortet der Satz nicht. -/
 theorem anwendungsvorrang_ist_kein_geltungsvorrang (a b : Stufe) (h : anwendungsvorrang a b = true) :
     hoeherB a b = false ∧ hoeherB b a = false := by
   revert h; cases a <;> cases b <;> decide
@@ -384,13 +427,14 @@ structure Norm where
   kennung : Nat
   /-- Stufe der Norm. -/
   stufe : Stufe
-  /-- Datum des Erlasses (Inkrafttretens) dieser Fassung. -/
+  /-- Datum dieser Fassung für lex posterior (Erlass oder Inkrafttreten; das Modell unterscheidet nicht). -/
   erlass : Datum
   deriving DecidableEq, Repr
 
 /-- Die drei Derogationsregeln. -/
 inductive Regel where
-  /-- Lex superior: die höhere Stufe geht vor. -/
+  /-- Lex superior: die höhere Stufe geht vor (Rangordnung als Maßstab; keine Aussage, dass die niedrigere Norm
+      unanwendbar wäre, siehe Fehlerkalkül). -/
   | superior
   /-- Lex posterior: die spätere Norm geht vor (§ 9 ABGB nach RS0082334). -/
   | posterior
@@ -406,8 +450,8 @@ def siegt (spez : Norm → Norm → Bool) : Regel → Norm → Norm → Bool
   | .posterior, a, b => decide (b.erlass.schluessel < a.erlass.schluessel)
   | .specialis, a, b => spez a b
 
-/-- **Satz (1):** Jede Regel allein ist eine strikte Halbordnung auf den Normen (Spezialität unter der Annahme,
-    dass `spez` selbst eine ist). -/
+/-- **Satz (1):** Lex superior und lex posterior sind je eine strikte Halbordnung auf den Normen (bewiesen). Für lex specialis ist
+    die Aussage nur die Annahme `hs` (`spez` ist selbst eine Halbordnung), also nichts Bewiesenes. -/
 theorem jede_regel_halbordnung (spez : Norm → Norm → Bool) (hs : Halbordnung (fun a b => spez a b = true))
     (r : Regel) : Halbordnung (fun a b => siegt spez r a b = true) := by
   cases r with
@@ -425,7 +469,7 @@ theorem siegt_posterior_iff_lt (spez : Norm → Norm → Bool) (m n : Norm) (hm 
   rw [Datum.lt_iff_schluessel _ _ hn hm]
   simp [siegt]
 
-/-- **Satz (4):** Eine spätere Fassung derselben Norm (gleiche Kennung, gültige Daten) schlägt die frühere
+/-- **Satz (4):** Eine spätere Fassung derselben Norm (gleiche Kennung, gültige Daten; die Kennung wird im Beweis nicht gebraucht) schlägt die frühere
     nach lex posterior und nicht umgekehrt; lex superior entscheidet nichts, wenn die Stufe gleich ist. -/
 theorem spaetere_fassung_siegt (spez : Norm → Norm → Bool) (n m : Norm) (_hk : n.kennung = m.kennung)
     (hs : n.stufe = m.stufe) (hn : n.erlass.gueltig = true) (hm : m.erlass.gueltig = true)
@@ -516,8 +560,9 @@ theorem einig_metaregel_egal (spez : Norm → Norm → Bool) (r1 r2 : Regel) (a 
 
 /-- Eine Norm in ihrer Lage am Stichtag. `rangwidrig` (Verstoß gegen höhere Stufe) und `unionsrechtswidrig`
     (unmittelbar anwendbares Unionsrecht steht offenkundig entgegen) sind Parameter. `aufhebungInKraft` ist der
-    Tag, an dem die Aufhebung durch den VfGH in Kraft tritt (Art 139 Abs 5, Art 140 Abs 5: Ablauf des
-    Kundmachungstags oder der gesetzten Frist, höchstens 18 Monate); `anlassfall` heißt: der Tatbestand ist
+    erste Tag ohne Geltung nach der Aufhebung durch den VfGH (Art 139 Abs 5, Art 140 Abs 5: die Aufhebung tritt mit Ablauf des
+    Kundmachungstags oder der gesetzten Frist in Kraft, also ist der Wert der Tag danach; Fristhöchstdauer bei Gesetzen 18 Monate,
+    bei Verordnungen sechs, bei nötigen gesetzlichen Vorkehrungen 18 Monate); `anlassfall` heißt: der Tatbestand ist
     der Anlassfall (Art 140 Abs 7). -/
 structure Lage where
   /-- Die Norm. -/
@@ -536,8 +581,9 @@ structure Lage where
 def vorTag (t d : Datum) : Bool := decide (t.schluessel < d.schluessel)
 
 /-- Art 139 Abs 6, Art 140 Abs 7 B-VG: Ohne Aufhebung ist die Norm anzuwenden; mit Aufhebung weiter auf die
-    „vor der Aufhebung verwirklichten Tatbestände mit Ausnahme des Anlassfalles“. Die Rangwidrigkeit geht gar
-    nicht ein (`rangwidrigkeit_allein_beendet_nichts`). -/
+    „vor der Aufhebung verwirklichten Tatbestände mit Ausnahme des Anlassfalles“, „sofern der Verfassungsgerichtshof nicht
+    [...] anderes ausspricht“ (dieser Vorbehalt ist nicht modelliert). Die Rangwidrigkeit geht nicht ein
+    (`rangwidrigkeit_allein_beendet_nichts`). -/
 def anwendbarOhneUnionsrecht (l : Lage) (t : Datum) : Bool :=
   match l.aufhebungInKraft with
   | none => true
@@ -548,11 +594,14 @@ def anwendbarOhneUnionsrecht (l : Lage) (t : Datum) : Bool :=
 def anwendbar (l : Lage) (t : Datum) : Bool :=
   anwendbarOhneUnionsrecht l t && !(l.unionsrechtswidrig && !l.norm.stufe.istUnion)
 
-/-- **Satz (3):** Rangwidrigkeit allein ändert die Anwendbarkeit nicht (Fehlerkalkül). -/
+/-- **Satz (3):** `anwendbarOhneUnionsrecht` hängt nicht von `rangwidrig` ab. Das gilt, weil die Funktion das Feld nicht liest
+    (`rfl`): eine Modellierungsentscheidung, die dem Wortlaut (Gerichte und Behörden sind bis zur Aufhebung gebunden)
+    entspricht, ihn aber nicht beweist. -/
 theorem rangwidrigkeit_allein_beendet_nichts (l : Lage) (b : Bool) (t : Datum) :
     anwendbarOhneUnionsrecht { l with rangwidrig := b } t = anwendbarOhneUnionsrecht l t := rfl
 
-/-- Ohne Aufhebung ist auch die rangwidrige Norm anwendbar (ohne Unionsrecht gerechnet). -/
+/-- Ohne Aufhebung ist jede Norm anwendbar (ohne Unionsrecht gerechnet), auch die rangwidrige; `rangwidrig` kommt in der
+    Annahme nicht vor. -/
 theorem rangwidrige_norm_gilt_ohne_aufhebung (l : Lage) (t : Datum) (h : l.aufhebungInKraft = none) :
     anwendbarOhneUnionsrecht l t = true := by
   simp [anwendbarOhneUnionsrecht, h]
@@ -569,7 +618,7 @@ theorem anlassfall_nie_anwendbar (l : Lage) (t d : Datum) (h : l.aufhebungInKraf
     (ha : l.anlassfall = true) : anwendbarOhneUnionsrecht l t = false := by
   simp [anwendbarOhneUnionsrecht, h, ha]
 
-/-- Was einmal unanwendbar ist, bleibt es: wer an einem späteren Tag anwendbar ist, war es auch früher. -/
+/-- Was ab einem Tag unanwendbar ist, bleibt es: wer an einem späteren Tag anwendbar ist, war es auch früher. -/
 theorem aufhebung_bleibt (l : Lage) (t t' : Datum) (h : t.schluessel ≤ t'.schluessel)
     (ha : anwendbarOhneUnionsrecht l t' = true) : anwendbarOhneUnionsrecht l t = true := by
   unfold anwendbarOhneUnionsrecht at *
@@ -616,7 +665,9 @@ theorem fehlerkalkuel_beispiele :
 
 /-- Eine Norm der Stufe `a` kann eine Norm der Stufe `b` aufheben oder ändern, wenn sie über ihr steht oder auf
     derselben Stufe (und nicht ein Einzelakt) steht (RS0008916: „Normen höherer Stufe wohl solcher niedrigerer
-    Rechtsform aufheben können, nicht aber von diesen aufgehoben werden können“). Verschiedene Länder und
+    Rechtsform aufheben können, nicht aber von diesen aufgehoben werden können“). Der Fall „gleiche Stufe“ (außer Einzelakt) ist
+    eine Annahme (lex posterior, RS0082334), nicht Inhalt von RS0008916; dass eine höhere Norm einen Einzelakt „aufhebt“ (über
+    `hoeherB` auch Gesetz über Bescheid), ist nicht belegt: Rechtskräftige Bescheide ändert ein Gesetz nicht von selbst. Verschiedene Länder und
     Gesetzgeber sind nicht unterschieden (siehe „Nicht modelliert“). -/
 def derogationsbefugt (a b : Stufe) : Bool := (a == b && a != .einzelakt) || hoeherB a b
 
@@ -625,14 +676,17 @@ theorem nur_abwaerts (a b : Stufe) (hne : a ≠ b) (h : derogationsbefugt a b = 
     derogationsbefugt b a = false := by
   revert hne h; cases a <;> cases b <;> decide
 
-/-- Derogation über Bund und Land hinweg gibt es nicht: weder Bundes- noch Landesgesetz hebt das andere auf. -/
+/-- Im Modell gibt es keine Derogation über Bund und Land hinweg. Das ist eine Vereinfachung: Art 15 Abs 6 (Ausführungsgesetz
+    des Landes ersetzt das des Bundes) und Art 16 Abs 4 B-VG sehen genau das vor (siehe Dateikopf). -/
 theorem bund_land_keine_derogation :
     derogationsbefugt .bundesgesetz .landesgesetz = false ∧ derogationsbefugt .landesgesetz .bundesgesetz = false := by
   decide
 
-/-- Art 18 Abs 3 und 5 B-VG: Eine vorläufige gesetzändernde Verordnung des Bundespräsidenten ändert
-    Bundesgesetze, aber keine „Abänderung bundesverfassungsgesetzlicher Bestimmungen“. `notVO` ist der Parameter, ob die
-    Voraussetzungen des Abs 3 vorliegen. -/
+/-- Art 18 Abs 3 und 5 B-VG: Eine vorläufige gesetzändernde Verordnung des Bundespräsidenten (auf Vorschlag der
+    Bundesregierung) ändert Bundesgesetze, aber keine „Abänderung bundesverfassungsgesetzlicher Bestimmungen“. `notVO` ist der
+    Parameter, ob die Voraussetzungen des Abs 3 vorliegen und kein Ausschluss des Abs 5 (finanzielle Belastungen,
+    Art 10 Abs 1 Z 11, Koalitionsrecht, Mieterschutz) eingreift; nur der Ausschluss bundesverfassungsgesetzlicher
+    Bestimmungen ist ausgeschrieben. -/
 def darfAendern (a b : Stufe) (notVO : Bool) : Bool :=
   derogationsbefugt a b || (notVO && a == .verordnungBund && b == .bundesgesetz)
 
@@ -642,7 +696,8 @@ theorem verordnung_aendert_gesetz_nicht :
     darfAendern .verordnungLand .bundesgesetz false = false := by
   decide
 
-/-- Ausnahme: die Notverordnung nach Art 18 Abs 3 B-VG ändert Bundesgesetze, nie Verfassungsrecht (Abs 5). -/
+/-- Ausnahme: die Notverordnung nach Art 18 Abs 3 B-VG darf (bei `notVO`) Bundesgesetze ändern, nie Verfassungsrecht
+    (Abs 5; die übrigen Ausschlüsse des Abs 5 stecken im Parameter `notVO`). -/
 theorem notverordnung_ausnahme :
     darfAendern .verordnungBund .bundesgesetz true = true ∧ darfAendern .verordnungBund .bundesverfassung true = false ∧
     darfAendern .verordnungBund .baugesetz true = false := by
