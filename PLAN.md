@@ -862,6 +862,7 @@ Regeln für jedes Paket in Ring 11 (zusätzlich zu PAKET.md):
   (`Faelle/Abgabenjahr.lean`: welche Abgaben fallen für Haushalt, Pkw, Hund, Urlaub, Einkauf aus dem Ausland an) und
   eine Prüfung „Welche Abgaben treffen mich?“ (Eingabe: Lebenslage, Ausgabe: Liste der Abgaben mit Betrag und Norm),
   wenn die Module das tragen.
+- **AP 130 — Technischer Bericht aktualisieren (Version 1.2):** Haralds Hinweis vom 7. 12. 2026 („Technical paper sollte eventuell aktualisiert werden“). Der Bericht (`paper/oesterreichisches-recht-in-lean4.tex`, Tag `bericht-v1.1` vom 6. 12. 2026) kennt noch nicht: die Praxisfälle (AP 111, AGENTS 4.12), die Übersicht „Steuern und Abgaben“ mit Ring 11 (AP 112 bis 129), die Lesarten als Mittel gegen verdeckte Wertungen (AP 105, Vignette `vignette-v1.0`), die Verweise der Webseite auf die API (`verify/ApiIndex.lean`, `verify/check_links.sh`) und die neuen Zahlen. Vorgehen: nach Ring 11 `tools/paper_zahlen.py --axiome --issues` laufen lassen, `paper/zahlen.tex` erneuern, Abschnitte ergänzen, Review (`reviews/<datum>-paper-bericht.md`) vor dem Tag `bericht-v1.2`; Upload auf aiXiv erst nach Haralds Freigabe, die Uploads macht Harald später (Entscheidung 7. 12. 2026). Reihenfolge: nach AP 129.
 
 ### Empfohlene Reihenfolge
 
