@@ -717,13 +717,23 @@
     "kurz": "SchaumwStG 1995",
     "norm": "§ 3",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223545/NOR40223545.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 47 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240600/NOR40240600.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 48 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240601/NOR40240601.html"
    }
   ],
   "satz": "0 Euro je Hektoliter Schaumwein (§ 3) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Der Satz ist im Gesetz mit 0 Euro bestimmt; die FAG 2024 nennt die Steuer weiterhin als gemeinschaftliche Bundesabgabe.",
-  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); SchaumwStG 1995 § 3 (RIS NOR40223545)"
+  "anmerkung": "Der Satz ist im Gesetz mit 0 Euro bestimmt; die FAG 2024 nennt die Steuer weiterhin als gemeinschaftliche Bundesabgabe. Das RIS führt neben dem Schaumweinsteuergesetz 1995 auch das Biersteuergesetz 2022 (Teil 3, § 47 Abs 1 und § 48 Abs 1: 0 Euro je Hektoliter) als geltend; wie beide zusammenhängen, wurde nicht geklärt.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); SchaumwStG 1995 § 3 (RIS NOR40223545); BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
  },
  {
   "name": "Zwischenerzeugnissteuer",
@@ -1473,13 +1483,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029592/LBG40029592.html"
    }
   ],
-  "satz": null,
+  "satz": "monatlich 30 % der Bemessungsgrundlage, der im Burgenland zu entrichtenden ORF-Beiträge (§ 3 Abs 3) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean",
    "AustrianLawLean/Rundfunkabgabe.lean"
   ],
   "satzname": "abgabeMonat",
-  "anmerkung": "Aufschlag auf den ORF-Beitrag für Wohnsitze und Betriebsstätten im Burgenland; die Bemessungsgrundlage sind die dort zu entrichtenden ORF-Beiträge (§ 3).",
+  "anmerkung": "Das Land erhebt die Abgabe von Personen, die ORF-Beiträge für Wohnsitze und Betriebsstätten im Burgenland zu entrichten haben; sie ist eine ausschließliche Landesabgabe (§ 1); die Bemessungsgrundlage sind die dort zu entrichtenden ORF-Beiträge (§ 3).",
   "quelle": "Bgld. KFBG 2024 § 1 (RIS LBG40026007); FAG 2024 § 16 (RIS NOR40261443) (Z 11)",
   "land": "Burgenland"
  },
@@ -1722,14 +1732,14 @@
    },
    {
     "kurz": "Wr. GebrauchsabgabeG 1966",
-    "norm": "§ 18 Abs 16",
+    "norm": "§ 18 Abs 7 Z 3, Abs 16 und 18, Tarif",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018244/LWI40018244.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der als Verkehrsfläche dem öffentlichen Verkehr dient, samt Untergrund und darüber befindlichem Luftraum ist vorher eine Gebrauchserlaubnis zu erwirken, wenn die Art des Gebrauches im angeschlossenen Tarif (Sondernutzung) angegeben ist (§ 1 Abs 1); wer eine Gebrauchserlaubnis hat, hat eine Gebrauchsabgabe zu entrichten (§ 9 Abs 1), als bescheidmäßige Abgabe oder als Selbstbemessungsabgabe in Hundertsätzen der Einnahmen (§ 10 Abs 1). Die Novelle LGBl. Nr. 47/2022 trat mit 1. Jänner 2023 in Kraft; Gebrauchserlaubnisse für Sonnenschutzvorrichtungen nach dem früheren Tarif endeten spätestens mit 31. Dezember 2022 (§ 18 Abs 16 Z 1 und 3). Die Tarifbeträge wurden nicht gelesen. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes.",
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der als Verkehrsfläche dem öffentlichen Verkehr dient, samt Untergrund und darüber befindlichem Luftraum ist vorher eine Gebrauchserlaubnis zu erwirken, wenn die Art des Gebrauches im angeschlossenen Tarif (Sondernutzung) angegeben ist (§ 1 Abs 1); wer eine Gebrauchserlaubnis hat, hat eine Gebrauchsabgabe zu entrichten (§ 9 Abs 1), als bescheidmäßige Abgabe oder als Selbstbemessungsabgabe in Hundertsätzen der Einnahmen (§ 10 Abs 1). Die Novelle LGBl. Nr. 47/2022 trat mit 1. Jänner 2023 in Kraft (§ 18 Abs 16 Z 1); der Tarif führt die Jahresabgaben B 1 bis 5 seither als „entfällt“, und für am 1. Jänner 2023 bestehende Gebrauchserlaubnisse nach Tarifposten, die in die Anlage I verschoben wurden, entfällt die Abgabepflicht ab 1. Jänner 2023 von Gesetzes wegen (§ 18 Abs 16 Z 3). Welche Tarifposten das waren, steht in der Anlage I, die das RIS nur als PDF führt und die hier nicht gelesen wurde. Davon getrennt bestimmt § 18 Abs 7 Z 3 (Übergangsbestimmung zur Tarifänderung vom 1. März 2013), dass am 28. Februar 2013 aufrechte Gebrauchserlaubnisse nach Tarif B Post 7 oder einer sonstigen Regelung für den dort umschriebenen Gebrauch samt den damit zusammenhängenden, etwa für Sonnenschutzvorrichtungen und Leitungen, spätestens am 31. Dezember 2022 außer Kraft treten. Ab 1. Jänner 2027 bemisst sich die Abgabe für bestehende Erlaubnisse nach den Tarifposten B 24, D 1, D 3, D 4 und D 5 nach der Fassung LGBl. Nr. 3/2026 (§ 18 Abs 18 Z 4). Die Tarifbeträge stehen im Tarif nach § 18 und sind hier nicht wiedergegeben. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes; er bezeichnete nach wien.ORF.at die Abgabe für Sonnenschutz (Markisen, Vordächer).",
   "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. GebrauchsabgabeG 1966 §§ 1, 9, 10, 18 (RIS LWI40016410, LWI40015629, LWI40013694, LWI40018244)",
   "volksmund": [
    "Luftsteuer"
@@ -2059,10 +2069,10 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023016/LBG40023016.html"
    }
   ],
-  "satz": "0,52 Euro pro m³ des verwerteten Materials (Landschaftsschutzabgabe, Neufestsetzung, LGBl. Nr. 100/2022, § 1) – Stand RIS 7. 12. 2026",
+  "satz": "0,52 Euro pro m³ des verwerteten Materials (Landschaftsschutzabgabe, Neufestsetzung, LGBl. Nr. 100/2022, § 1 in der Fassung LGBl. Nr. 8/2025) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Das Land erhebt die Abgabe für den Abbau oder die Entnahme von Bodenmaterialien (Kies, Sand, Schotter, Stein, Lehm, Torf) aus Anlagen zur Gewinnung (§ 75a Abs 1); der Ertrag fällt zu 60 % dem Land und zu 40 % der Gemeinde des Abbaus zu (§ 75a Abs 2). Die Betragsverordnung ist LGBl. Nr. 100/2022.",
+  "anmerkung": "Das Land erhebt die Abgabe für den Abbau oder die Entnahme von Bodenmaterialien (Kies, Sand, Schotter, Stein, Lehm, Torf) aus Anlagen zur Gewinnung (§ 75a Abs 1); der Ertrag fällt zu 60 % dem Land und zu 40 % der Gemeinde des Abbaus zu (§ 75a Abs 2). Die Betragsverordnung ist LGBl. Nr. 100/2022 in der Fassung LGBl. Nr. 8/2025; sie beruht nach ihrem Eingang auf § 75c Abs 5 Bgld. NG 1990.",
   "quelle": "Bgld. NG § 75a (RIS LBG40023016); Landschaftsschutzabgabe, Neufestsetzung § 1 (RIS LBG40027629)"
  },
  {
@@ -2077,10 +2087,10 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027529/LBG40027529.html"
    }
   ],
-  "satz": "Windkraftanlagen 3 000 Euro pro Megawatt und Jahr, Photovoltaikanlagen 1 400 Euro pro Megawatt und Jahr (Verordnung LGBl. Nr. 47/2023, § 2 Abs 1); für vor 2022 genehmigte und fertiggestellte Windkraftanlagen gilt eine Staffel (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "Jährliche Abgabe nach der Verordnung LGBl. Nr. 47/2023 (§ 2 Abs 1): Windkraftanlagen 3 000 Euro pro Megawatt, Photovoltaikanlagen 1 400 Euro pro Megawatt; für vor dem Inkrafttreten von LGBl. Nr. 42/2022 genehmigte und fertiggestellte Anlagen gilt eine Staffel (Windkraft 800 bis 3 000 Euro, Photovoltaik 700 bis 1 400 Euro, jeweils im fünften Jahr der Abgabenpflicht erreicht; § 2 Abs 2 und 3); die Beträge werden jährlich marktpreisabhängig erhöht (§ 22e Abs 6 Bgld. RPG 2019; Verordnung § 2 Abs 4 bis 6: Windkraft 2023 um 62,28 %, Windkraft und Photovoltaik 2024 um 19,41 % und 2025 um 36,61 %); eine Erhöhung für 2026 steht im RIS nicht – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567).",
+  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2); die Landesregierung setzt die Höhe durch Verordnung fest, im Gesetz stehen dafür Höchstbeträge von 3 000 und 1 400 Euro pro Megawatt (§ 22e Abs 5). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567), die in den Fassungen LGBl. Nr. 76/2025 und 58/2026 gilt.",
   "quelle": "Bgld. RPG 2019 § 22e (RIS LBG40027529); VO Bemessungsgrundlage § 2 (RIS LBG40029567)"
  },
  {
@@ -2341,13 +2351,18 @@
     "kurz": "K-MBAG 1992",
     "norm": "§ 6",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40010568/LKT40010568.html"
+   },
+   {
+    "kurz": "K-MBAG 1992",
+    "norm": "§ 6 (Fassung ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021125/LKT40021125.html"
    }
   ],
-  "satz": "monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6) – Stand RIS 7. 12. 2026",
+  "satz": "Das Gesetz nennt in der Fassung bis 31. 12. 2026 monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6 Abs 1); die aktuelle Höhe setzt nach dem Hinweis im RIS die Verordnung LGBl. Nr. 93/2024 fest (ihr Text ist im RIS nicht lesbar, die Beträge wurden nicht gelesen); in der Fassung ab 1. 1. 2027 nennt das Gesetz 2,46 Euro und 3,74 Euro pro kW – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Abgabe trifft schifffahrtsbehördlich zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb, die auf den in den Anlagen genannten Gewässern in Kärnten verwendet werden (§ 1 Abs 1); das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 2).",
-  "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568)"
+  "anmerkung": "Die Abgabe trifft schifffahrtsbehördlich zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb, die auf den in den Anlagen genannten Gewässern in Kärnten verwendet werden (§ 1 Abs 1); das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 2). Die Landesregierung hat die Beträge nach dem Verbraucherpreisindex durch Verordnung neu festzusetzen, wenn sich der Index um mindestens 5 vH ändert (§ 6 Abs 3).",
+  "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568); § 6 in der Fassung ab 1. 1. 2027 (RIS LKT40021125)"
  },
  {
   "name": "Naturschutzabgabe (Kärnten)",
@@ -2425,7 +2440,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020081/LKT40020081.html"
    }
   ],
-  "satz": "7,0 vH der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (§ 1 Abs 2); Abs 3 enthält Abweichungen – Stand RIS 7. 12. 2026",
+  "satz": "7,0 vH der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (§ 1 Abs 2); die Höhe wird für 2025 um 40 vH, für 2026 um 30 vH, für 2027 um 20 vH und für 2028 um 10 vH vermindert (§ 1 Abs 3) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Gemeinden des Landes leisten an das Land eine Umlage (§ 1 Abs 1).",
@@ -2466,7 +2481,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000146/LKT12000146.html"
    }
   ],
-  "satz": "Tarif in Eurobeträgen je Art des Gebrauchs; den Tarif setzt der Gemeinderat in der Verordnung fest (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "satz": "Tarif in Eurobeträgen je Art des Gebrauchs; den Tarif setzt der Gemeinderat in der Verordnung fest (§ 6 Abs 1); die Abgabe darf höchstens 22 Euro je Tag, 109 Euro je Monat und 363 Euro je Jahr betragen (§ 6 Abs 5) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Gemeinden sind ermächtigt, Abgaben für den Gebrauch von Gemeindestraßengrund und des darüber befindlichen Luftraumes auszuschreiben (§ 1 Abs 1).",
@@ -2591,19 +2606,34 @@
   "name": "Nächtigungstaxe (Niederösterreich)",
   "gruppe": "Landesabgaben",
   "land": "Niederösterreich",
-  "erhebung": "Land Niederösterreich und Gemeinden (NÖ Tourismusgesetz 2023, Verordnung zur Wertsicherung)",
+  "erhebung": "Land Niederösterreich und Gemeinden (NÖ Tourismusgesetz 2023, §§ 13 und 15)",
   "grundlage": [
+   {
+    "kurz": "NÖ TourismusG 2023",
+    "norm": "§ 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40083506/LNO40083506.html"
+   },
+   {
+    "kurz": "NÖ TourismusG 2023",
+    "norm": "§ 15",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40081634/LNO40081634.html"
+   },
+   {
+    "kurz": "NÖ TourismusG 2023",
+    "norm": "§ 15 (Fassung ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40087789/LNO40087789.html"
+   },
    {
     "kurz": "NÖ TourismusG 2023",
     "norm": "§ 8",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40067463/LNO40067463.html"
    }
   ],
-  "satz": "pro Person und Nächtigung in Ortsklasse I (Kurorte) 2,40 Euro, Ortsklasse I 1,60 Euro, Ortsklasse II (Kurorte) 1,40 Euro, Ortsklasse II 1,10 Euro, Ortsklasse III 0,50 Euro (Verordnung LGBl. Nr. 60/2015, § 1) – Stand RIS 7. 12. 2026",
+  "satz": "pro Person und Nächtigung für Kurortgemeinden 3,00 Euro, für Nicht-Kurortgemeinden 2,60 Euro (§ 15 Abs 1); die Beträge verändern sich jährlich mit dem Verbraucherpreisindex 2020, erstmals mit Beginn des Jahres 2026, und die Landesregierung macht den valorisierten Betrag im Landesgesetzblatt kund (§ 15 Abs 2); eine Kundmachung wurde nicht gefunden; in der Fassung ab 1. 1. 2027 nennt § 15 Abs 1 3,10 Euro und 2,70 Euro – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1 NÖ TourismusG 2023); die Höhe steht in der Verordnung über die Wertsicherung der Nächtigungstaxe (RIS LNO40034594). Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1).",
-  "quelle": "NÖ TourismusG 2023 §§ 8, 27 (RIS LNO40067463, LNO40083521); Wertsicherung der Nächtigungstaxe § 1 (RIS LNO40034594)"
+  "anmerkung": "Der Abgabenpflicht unterliegen Personen, die in Gästeunterkünften nächtigen, sofern sie in der Gemeinde nicht ihren Hauptwohnsitz haben (§ 13 Abs 1). Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1). Die Verordnung über die Wertsicherung der Nächtigungstaxe (LGBl. Nr. 60/2015, zuletzt geändert durch LGBl. Nr. 30/2018; RIS LNO40034594) nennt andere Beträge nach Ortsklassen (2,40 bis 0,50 Euro); sie stammt aus der Zeit des NÖ Tourismusgesetzes 2010 und wird hier nicht mehr als Satz genannt, weil das Gesetz 2023 die Beträge selbst bestimmt. Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1).",
+  "quelle": "NÖ TourismusG 2023 §§ 8, 13, 15, 27 (RIS LNO40067463, LNO40083506, LNO40081634, LNO40087789, LNO40083521); Wertsicherung der Nächtigungstaxe § 1 (RIS LNO40034594)"
  },
  {
   "name": "Landschaftsabgabe (Niederösterreich)",
@@ -2955,7 +2985,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026446/LOO40026446.html"
    }
   ],
-  "satz": "für den Betrieb von Spielapparaten höchstens 69 Euro je Apparat für jeden angefangenen Kalendermonat, in Betriebsstätten mit mehr als acht Apparaten höchstens 103 Euro je Apparat (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
+  "satz": "für den Betrieb von Spielapparaten höchstens 69 Euro je Apparat für jeden angefangenen Kalendermonat, in Betriebsstätten mit mehr als acht Apparaten höchstens 103 Euro je Apparat (§ 2 Abs 1); für den Betrieb von Wettterminals höchstens 343 Euro je Apparat für jeden angefangenen Kalendermonat (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Das Gesetz ermächtigt die Gemeinden zur Abgabe für den Betrieb von Spielapparaten an frei zugänglichen Orten und von Wettterminals (§ 1 Abs 1).",
@@ -2978,7 +3008,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018968/LOO40018968.html"
    }
   ],
-  "satz": "für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Personenkraftwagen) nicht weniger als 20 Cent und nicht mehr als 1 Euro je angefangene halbe Stunde (§ 3); die Sätze für andere Fahrzeuge stehen im selben Paragraphen – Stand RIS 7. 12. 2026",
+  "satz": "Die Höhe der Parkgebühr pro Zeiteinheit steht in der Verordnung des Gemeinderates (§ 1 Abs 3 Z 1); § 3 Abs 1 begrenzt die Gebühr nur für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Personenkraftwagen) auf nicht weniger als 20 Cent und nicht mehr als 1 Euro je angefangene halbe Stunde; die Landesregierung kann dieses Ausmaß nach dem Verbraucherpreisindex 2015 durch Verordnung ändern (§ 3 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung des Gemeinderates eine Abgabe (Parkgebühr) für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1).",
@@ -3035,13 +3065,18 @@
     "kurz": "Sbg. NAG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028518/LSB40028518.html"
+   },
+   {
+    "kurz": "Sbg. NAG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028520/LSB40028520.html"
    }
   ],
-  "satz": "die allgemeine Nächtigungsabgabe darf je Nächtigung höchstens 1,95 Euro (Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C) bzw. 2,65 Euro (Ortsklasse B oder A) betragen (Verordnung LGBl. Nr. 56/2023, § 1) – Stand RIS 7. 12. 2026",
+  "satz": "Die allgemeine Nächtigungsabgabe setzen die Tourismusverbände oder die Bürgermeisterin oder der Bürgermeister durch Verordnung fest (§ 5 Abs 1); das Gesetz gibt je Nächtigung Obergrenzen vor (§ 5 Abs 2): in Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C 3,00 Euro, in Ortsklasse B oder A 4,00 Euro bis 30. 9. 2026, ab 1. 10. 2026 3,50 Euro bzw. 5,00 Euro; die Verordnung LGBl. Nr. 83/2023 (§ 1, in Kraft seit 1. 12. 2023) nennt 1,95 Euro bzw. 2,65 Euro; wie beide Angaben zusammenhängen (§ 5 Abs 6), wurde nicht geklärt – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Das Land erhebt im Landesgebiet eine allgemeine Nächtigungsabgabe samt Mobilitätsbeitrag und eine besondere Nächtigungsabgabe (§ 1 Abs 1); in den Kurbezirken von Bad Gastein und Bad Hofgastein überdies eine Abgabe zur Erhaltung des Forschungsinstituts (§ 1 Abs 2). Die Höchstbeträge stehen in der Verordnung über die Höhe der Beträge (RIS LSB40027625).",
-  "quelle": "Sbg. NAG § 1 (RIS LSB40028518); Höhe der Beträge der allgemeinen Nächtigungsabgabe § 1 (RIS LSB40027625)"
+  "quelle": "Sbg. NAG §§ 1, 5 (RIS LSB40028518, LSB40028520); Höhe der Beträge der allgemeinen Nächtigungsabgabe, LGBl. Nr. 83/2023, § 1 (RIS LSB40027625)"
  },
  {
   "name": "Naturschutzabgabe (Salzburg)",
@@ -3135,13 +3170,18 @@
     "kurz": "Sbg. ZWAG",
     "norm": "Höchstbeträge § 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028685/LSB40028685.html"
+   },
+   {
+    "kurz": "Sbg. ZWAG",
+    "norm": "Höchstbeträge ab 1. 1. 2027 § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032063/LSB40032063.html"
    }
   ],
-  "satz": "Höchstbetrag der Kommunalabgabe Zweitwohnsitz je Kalenderjahr ab 1. 1. 2025 nach Nutzfläche: bis 40 m² 420 Euro, über 40 bis 70 m² 735 Euro, über 70 bis 100 m² 1.050 Euro, bis über 220 m² 2.625 Euro (Verordnung LGBl. Nr. 88/2024, § 1) – Stand RIS 7. 12. 2026",
+  "satz": "Höchstbetrag der Kommunalabgabe Zweitwohnsitz je Kalenderjahr nach Nutzfläche: für 2025 und 2026 (Verordnung LGBl. Nr. 88/2024, § 1) bis 40 m² 420 Euro, über 40 bis 70 m² 735 Euro, über 70 bis 100 m² 1.050 Euro, über 220 m² 2.625 Euro; ab 1. 1. 2027 (Verordnung LGBl. Nr. 114/2026, § 1) bis 40 m² 441 Euro, über 40 bis 70 m² 772 Euro, über 70 bis 100 m² 1.103 Euro, über 220 m² 2.756 Euro – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe auf Zweitwohnsitze und eine Abgabe auf Wohnungen ohne Wohnsitz als ausschließliche Gemeindeabgabe zu erheben (§ 1).",
-  "quelle": "Sbg. ZWAG § 1 (RIS LSB40026209); Höchstbeträge ab 1. 1. 2025 § 1 (RIS LSB40028685)"
+  "quelle": "Sbg. ZWAG § 1 (RIS LSB40026209); Höchstbeträge ab 1. 1. 2025 § 1 (RIS LSB40028685); Höchstbeträge ab 1. 1. 2027 § 1 (RIS LSB40032063)"
  },
  {
   "name": "Gebrauchsabgabe für gemeindeeigene Versorgungsunternehmungen (Salzburg)",
@@ -3286,12 +3326,17 @@
     "kurz": "Stmk. NAG",
     "norm": "Verordnung § 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036431/LST40036431.html"
+   },
+   {
+    "kurz": "Stmk. NAG",
+    "norm": "Verordnung § 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036432/LST40036432.html"
    }
   ],
-  "satz": "pro Person und Nächtigung 1,70 Euro in Schutzhäusern und Schutzhütten, 2,20 Euro auf Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätzen, 2,80 Euro in allen sonstigen Beherbergungsbetrieben (Verordnung LGBl. Nr. 75/2026, § 1 Abs 1); im Gesetz stehen in § 4 Abs 1 noch 1,50, 2 und 2,50 Euro – Stand RIS 7. 12. 2026",
+  "satz": "pro Person und Nächtigung 1,70 Euro in Schutzhäusern und Schutzhütten, 2,20 Euro auf Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätzen, 2,80 Euro in allen sonstigen Beherbergungsbetrieben (Verordnung LGBl. Nr. 75/2026, § 1 Abs 1, anzuwenden auf alle Unterkunftnahmen ab 1. 12. 2026, § 2 Z 1); im Gesetz stehen in § 4 Abs 1 noch 1,50, 2 und 2,50 Euro; für dauernd abgestellte mobile Unterkünfte nennt § 4 Abs 2a des Gesetzes 120 Euro jährlich, die Verordnung ab 1. 1. 2027 132,20 Euro (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Abgabe ist eine gemeinschaftliche Landesabgabe im Sinn des § 6 Z 4 lit a F-VG 1948 (§ 1). Die Verordnung nach § 4 Abs 1 setzt die Höhe fest; ihr Abs 2 ist laut RIS noch nicht in Kraft.",
+  "anmerkung": "Die Abgabe ist eine gemeinschaftliche Landesabgabe im Sinn des § 6 Z 4 lit a F-VG 1948 (§ 1). Die Verordnung nach § 4 Abs 4 setzt die Höhe fest; ihr Abs 2 tritt erst mit 1. 1. 2027 in Kraft (§ 2 Z 2).",
   "quelle": "Stmk. NAG §§ 1, 4 (RIS LST40029458, LST40029456); Festsetzung der Nächtigungsabgabe § 1 (RIS LST40036431)"
  },
  {
@@ -3306,7 +3351,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033238/LST40033238.html"
    }
   ],
-  "satz": "pro Person und Nächtigung je nach Kurort 0,75 bis 1,00 Euro (z. B. Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro, Gröbming-Mitterberg 0,75 Euro) (§ 1) – Stand RIS 7. 12. 2026",
+  "satz": "pro Person und Nächtigung je nach Kurort 0,40 bis 1,00 Euro (z. B. Die Krakau 0,40 Euro, Gröbming-Mitterberg 0,75 Euro, Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro) (§ 1) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 selbst wurde hier nicht gelesen.",
@@ -3334,7 +3379,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035448/LST40035448.html"
    }
   ],
-  "satz": "Beiträge nach Ortsklasse, Beitragsgruppe und Umsatzstufe in der Interessentenbeitragstabelle (Tourismusinteressentenbeitrags-Verordnung 2026, § 1); in der Ortsklasse A etwa 1.406 bis 28.232 Euro je nach Beitragsgruppe und Umsatzstufe – Stand RIS 7. 12. 2026",
+  "satz": "Beiträge nach Ortsklasse, Beitragsgruppe und Umsatzstufe in der Interessentenbeitragstabelle (Tourismusinteressentenbeitrags-Verordnung 2026, § 1); in der Ortsklasse A zwischen 59 Euro (Mindestbeitrag der Beitragsgruppe 7) und 28.232 Euro (Beitragsgruppe 1 ab der höchsten Umsatzstufe) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Die Tourismusinteressenten haben für jedes Kalenderjahr Interessentenbeiträge zu entrichten (§ 27 Abs 1); der Beitrag ist für jede Tourismusgemeinde zu berechnen, in der die Tätigkeit ausgeübt wird (§ 28 Abs 1).",
@@ -4082,13 +4127,18 @@
     "kurz": "Wr. TourismusförderungsG",
     "norm": "§ 14",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017989/LWI40017989.html"
+   },
+   {
+    "kurz": "Wr. TourismusförderungsG",
+    "norm": "§ 14 (Fassung ab 1. 7. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017990/LWI40017990.html"
    }
   ],
-  "satz": "5 vH der Bemessungsgrundlage je Aufenthalt (§ 14); Bemessungsgrundlage ist das Entgelt für den Aufenthalt ohne Umsatzsteuer und ohne das Frühstücksentgelt im ortsüblichen Ausmaß (§ 12) – Stand RIS 7. 12. 2026",
+  "satz": "5 vH der Bemessungsgrundlage je Aufenthalt (§ 14), ab 1. 7. 2027 8 vH (§ 14 in der Fassung ab 1. 7. 2027); Bemessungsgrundlage ist das Entgelt für den Aufenthalt ohne Umsatzsteuer und ohne das Frühstücksentgelt im ortsüblichen Ausmaß (§ 12) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Alle Gäste, die im Gebiet der Stadt Wien in einer Unterkunft gegen Entgelt Aufenthalt nehmen, haben die Ortstaxe zu entrichten (§ 11 Abs 1); die Unterkunftgeber heben sie ein und führen sie an den Magistrat ab (§ 13 Abs 1).",
-  "quelle": "Wr. TourismusförderungsG §§ 11–14 (RIS LWI40011548, LWI40017989)"
+  "quelle": "Wr. TourismusförderungsG §§ 11–14 (RIS LWI40011548, LWI40017989); § 14 in der Fassung ab 1. 7. 2027 (RIS LWI40017990)"
  },
  {
   "name": "Wettterminalabgabe (Wien)",
@@ -4279,7 +4329,7 @@
   "satz": "Tarife mit jährlicher Dynamisierung nach dem Verbraucherpreisindex 2020; zum 1. 1. 2025 um 5,2 % erhöht (Kundmachung, Amtsblatt Linz Nr. 23/2024); in das öffentliche Gut ragende Geschäftsportale, Vitrinen, bewegliche Sonnendächer und Markisen sowie Warenkörbe sind von den Entgelten befreit (Pkt. II) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Tarifordnung heißt seit dem Gemeinderatsbeschluss vom 24. 5. 2023 „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ und spricht von „Entgelten“, nicht von einer Abgabe; ob und wie sie rechtlich als Abgabe einzuordnen ist, wurde nicht geprüft. Wird für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung der Stadt Linz fällig, gilt die Tarifordnung nicht (Pkt. XXV). Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch.",
+  "anmerkung": "Die Tarifordnung heißt seit dem Gemeinderatsbeschluss vom 24. 5. 2023 „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ und spricht von „Entgelten“, nicht von einer Abgabe; ob und wie sie rechtlich als Abgabe einzuordnen ist, wurde nicht geprüft. Wird für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung der Stadt Linz fällig, gilt die Tarifordnung nicht (Pkt. XXV). Für andere in das öffentliche Gut ragende Gegenstände (etwa Geschäftsschilder) fallen nach Tips (23. 5. 2023) weiter Entgelte an; die Tarife wurden nicht gelesen. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch.",
   "quelle": "Linz, Kundmachung Tarife Sondernutzung ab 1. 1. 2025 (RIS GEMRE_OB_40101_501_B_ZS61001ZF_2025)",
   "volksmund": [
    "Luftsteuer"
@@ -4310,7 +4360,7 @@
  {
   "name": "Weinsteuer",
   "gruppe": "Verbrauchsteuern und Umweltabgaben",
-  "erhebung": null,
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
   "grundlage": [
    {
     "kurz": "BierStG 2022",
@@ -4326,8 +4376,8 @@
   "satz": "0 Euro je Hektoliter (§ 48 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Wein, der im Steuergebiet hergestellt oder eingebracht wird, unterliegt einer Verbrauchsteuer (Weinsteuer) (§ 47 Abs 3); der Satz ist im Gesetz mit 0 Euro bestimmt. Das frühere Weinsteuergesetz 1992 ist im RIS nicht mehr als geltendes Gesetz geführt. Die Einordnung nach dem FAG 2024 wurde nicht geprüft.",
-  "quelle": "BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
+  "anmerkung": "Wein, der im Steuergebiet hergestellt oder eingebracht wird, unterliegt einer Verbrauchsteuer (Weinsteuer) (§ 47 Abs 3); der Satz ist im Gesetz mit 0 Euro bestimmt. Das frühere Weinsteuergesetz 1992 ist im RIS nicht mehr als geltendes Gesetz geführt. Die FAG 2024 nennt die Weinsteuer in § 10 Abs 1.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
  },
  {
   "name": "Beitrag von land- und forstwirtschaftlichen Betrieben",
@@ -4362,5 +4412,49 @@
   "satzname": null,
   "anmerkung": "Der Abgabe unterlag die Benützung von Straßen mit öffentlichem Verkehr durch schwere Lastfahrzeuge (§ 1 Abs 1 StraBAG). Das RIS führt das Straßenbenützungsabgabegesetz als außer Kraft seit 31. 12. 2003 (Beachte: § 11 Abs 7 in Verbindung mit der Kundmachung BGBl. II Nr. 568/2003). Die FAG 2024 nennt die Straßenbenützungsabgabe in § 9 weiterhin.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004909"
+ },
+ {
+  "name": "Sicherheitsabgabe (Luftfahrt)",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "LSG 1992 (BGBl. Nr. 824/1992)",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40059331/NOR40059331.html"
+   },
+   {
+    "kurz": "LSG 1992 (BGBl. Nr. 824/1992)",
+    "norm": "§ 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40106171/NOR40106171.html"
+   },
+   {
+    "kurz": "LSG 2011",
+    "norm": "§ 20",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124467/NOR40124467.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für den Antritt eines Fluges von einem inländischen Zivilflugplatz war eine Sicherheitsabgabe zu entrichten, Abgabenschuldner war der Zivilflugplatzhalter (§ 11 Abs 1 und 3 LSG 1992); sie betrug 7,964 Euro, für Transferpassagiere 3,982 Euro (§ 13 Abs 1, Fassung bis 31. 12. 2010). Das RIS führt das Luftfahrtsicherheitsgesetz 1992 als aufgehoben durch BGBl. I Nr. 111/2010 (außer Kraft seit 31. 12. 2010); der 4. Abschnitt ist letztmalig auf Abgabenschulden anzuwenden, die vor dem 1. 1. 2011 entstanden sind (§ 20 LSG 2011). Im Luftfahrtsicherheitsgesetz 2011 kommt das Wort „Sicherheitsabgabe“ nicht vor. Die FAG 2024 nennt die Sicherheitsabgabe in § 9 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); BMF, Verzeichnis der Abgabenarten (Sicherheitsbeitrag); RIS Bundesrecht, Gesetzesnummer 10012183"
+ },
+ {
+  "name": "Erbschaftssteueräquivalent",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "Erbschaftssteueräquivalentgesetz (BGBl. Nr. 286/1960)",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12043557/NOR12043557.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Juristische Personen, die vermögensteuerpflichtig waren, hatten als Ausgleich für das Fehlen einer erbschaftssteuerlichen Belastung eine Abgabe zu entrichten (§ 1). Das RIS führt das Erbschaftssteueräquivalentgesetz als aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt das Erbschaftssteueräquivalent in § 9 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10003916"
  }
 ]
