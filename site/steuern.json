@@ -205,12 +205,29 @@
     "kurz": "EKBSG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269945/NOR40269945.html"
+   },
+   {
+    "kurz": "EKBSG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268821/NOR40268821.html"
+   },
+   {
+    "kurz": "EKBSG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269946/NOR40269946.html"
+   },
+   {
+    "kurz": "EKBSG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268823/NOR40268823.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegt die Veräußerung von im Inland erzeugtem Strom aus den in § 1 Abs 1 genannten Quellen durch den Stromerzeuger.",
+  "satz": "95 % der monatlichen Überschusserlöse (Erhebungszeitraum 3 bis 7, § 3 Abs 5 Z 2; 90 % in den Erhebungszeiträumen 1 und 2); Obergrenze für Markterlöse nach dem 31. 3. 2025 90 Euro je MWh (Anlagen vor dem 1. 4. 2025 in Betrieb) beziehungsweise 100 Euro je MWh (neuere Anlagen) (§ 3 Abs 2 Z 3 lit c); Absetzbetrag für Investitionen 75 % der Kosten, höchstens 25 Euro je MWh (§ 4 Abs 2b) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EKBSG/Beitrag.lean"
+  ],
+  "satzname": "satzProzent",
+  "anmerkung": "Der Abgabe unterliegt die Veräußerung von im Inland erzeugtem Strom aus den in § 1 Abs 1 genannten Quellen durch den Stromerzeuger; Schuldner ist der Betreiber einer Anlage mit mehr als 1 MW (§ 5 Abs 1). Das Gesetz gilt bis 31. 3. 2030 (§ 12); der Erhebungszeitraum 3 (April 2025 bis März 2026) ist abgelaufen, der Erhebungszeitraum 4 läuft (Fälligkeit 15. 6. 2027). Die Überschusserlöse werden monatlich ermittelt (VwGH Ro 2025/16/0009). Der Beitrag ist abzugsfähige Betriebsausgabe (§ 3 Abs 6).",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Energiekrisenbeitrag/Strom); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energiekrisenbeitrag); EKB-S § 1 (RIS NOR40268819)"
  },
  {
@@ -222,12 +239,34 @@
     "kurz": "EKBFG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268834/NOR40268834.html"
+   },
+   {
+    "kurz": "EKBFG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268835/NOR40268835.html"
+   },
+   {
+    "kurz": "EKBFG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269950/NOR40269950.html"
+   },
+   {
+    "kurz": "EKBFG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269951/NOR40269951.html"
+   },
+   {
+    "kurz": "EKBFG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268838/NOR40268838.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Erhebungszeiträume nach § 1 Abs 3 Z 1: das zweite Kalenderhalbjahr 2022 bis einschließlich das Kalenderjahr 2029 (mit der dort genannten Lücke für das erste Quartal 2025).",
+  "satz": "50 % der Bemessungsgrundlage in den Erhebungszeiträumen April bis Dezember 2025 und Kalenderjahr 2026 bis 2029, 40 % in den Erhebungszeiträumen davor (§ 3 Abs 1); Bemessungsgrundlage: der Betrag, um den der steuerpflichtige Gewinn des Erhebungszeitraums den Durchschnitt der Jahre 2018 bis 2021 um mehr als 5 % übersteigt (zweites Halbjahr 2022: 20 %, 2023: 10 %) (§ 2 Abs 1); Absetzbetrag für Investitionen 75 % der Kosten, höchstens 5 % des Beitrags (§ 4 Abs 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EKBFG/Beitrag.lean"
+  ],
+  "satzname": "satzProzent",
+  "anmerkung": "Erhebungszeiträume nach § 1 Abs 3 Z 1: das zweite Kalenderhalbjahr 2022 bis einschließlich das Kalenderjahr 2029 (mit der dort genannten Lücke für das erste Quartal 2025). Beitragsschuldner sind Unternehmen, die mindestens 75 % ihres Umsatzes (ohne Tankstellengeschäft) aus Extraktion, Bergbau, Erdöl- und Erdgasgewinnung, Raffination, Kokerei und Mineralölverarbeitung erzielen (§ 5 Abs 2). Das Gesetz gilt bis 31. 12. 2029 (§ 9). Der Beitrag ist nicht abzugsfähig (§ 3 Abs 2). Ob die Bemessungsgrundlage der Teil des Gewinns über der Schwelle oder der volle Betrag über dem Durchschnitt ist, sagt der Wortlaut nicht eindeutig; das Modell folgt der ersten Lesart.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Energiekrisenbeitrag/fossil); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energiekrisenbeitrag); EKB-F § 1 (RIS NOR40268834)"
  },
  {
@@ -786,12 +825,40 @@
     "kurz": "ElAbgG",
     "norm": "§ 1 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40241795/NOR40241795.html"
+   },
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246252/NOR40246252.html"
+   },
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40163388/NOR40163388.html"
+   },
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246253/NOR40246253.html"
+   },
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258734/NOR40258734.html"
+   },
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273847/NOR40273847.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegen unter anderem die Lieferung und der Verbrauch elektrischer Energie im Steuergebiet (§ 1 Abs 1); die Abgabe wird monatlich selbst berechnet (§ 5 Abs 1).",
+  "satz": "Regelsatz 0,015 Euro je kWh (§ 4 Abs 2); für Vorgänge nach dem 30. 4. 2022 und vor dem 1. 1. 2025 0,001 Euro je kWh (§ 7 Abs 11); für Vorgänge im Jahr 2026 bei der Lieferung an natürliche Personen, die die Voraussetzungen des § 4 Abs 1 SKZG erfüllen (Zählpunkt mit Haushalts-Lastprofil), 0,001 Euro je kWh, sonst 0,0082 Euro je kWh (§ 7 Abs 16); ab 1. 1. 2027 wieder 0,015 Euro je kWh – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/ElAbgG/Abgabe.lean",
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Der Abgabe unterliegen die Lieferung von elektrischer Energie im Steuergebiet (Schuldner ist der Lieferer, der Netzbetreiber haftet) und der Verbrauch von selbst hergestellter oder verbrachter Energie (§ 1 Abs 1, § 3); die Abgabe wird monatlich selbst berechnet (§ 5 Abs 1). Befreit sind unter anderem selbst erzeugte Energie bis 5 000 kWh im Jahr und aus erneuerbaren Energieträgern selbst erzeugte und selbst verbrauchte Energie (§ 2 Abs 1 Z 3 und 4); ist die Steuerschuld eines Jahres nicht höher als 50 Euro, wird die Abgabe nicht erhoben (§ 5 Abs 7). Das SKZG, auf das § 7 Abs 16 verweist, ist mit Ablauf des 31. 12. 2025 außer Kraft getreten; das Modell liest den Verweis als statisch (offene Frage).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Elektrizitätsabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
  },
  {
@@ -808,12 +875,30 @@
     "kurz": "ErdgasAbgG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254823/NOR40254823.html"
+   },
+   {
+    "kurz": "ErdgasAbgG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254824/NOR40254824.html"
+   },
+   {
+    "kurz": "ErdgasAbgG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218273/NOR40218273.html"
+   },
+   {
+    "kurz": "ErdgasAbgG",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258752/NOR40258752.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Erdgas im Sinn des Gesetzes sind Erdgas der Unterposition 2711 21 00, Biogas und Wasserstoff (§ 2 Abs 1).",
+  "satz": "0,066 Euro je m³ Erdgas, für Wasserstoff 0,021 Euro je m³ (§ 5 Abs 2 und 4); für Vorgänge nach dem 30. 4. 2022 und vor dem 1. 1. 2025 0,01196 Euro je m³ beziehungsweise 0,0038 Euro (§ 8 Abs 6); ab 1. 1. 2025 wieder 0,066 Euro; keine Absenkung für Haushalte – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Erdgas im Sinn des Gesetzes sind Erdgas der Unterposition 2711 21 00, Biogas und Wasserstoff (§ 2 Abs 1); die Anwendung auf Biogas und Wasserstoff ist nach § 8 Abs 5 und 8 und der Kundmachung BGBl. II Nr. 440/2019 bis zur Erfüllung beihilferechtlicher Verpflichtungen verschoben (im RIS wurde kein Beginn gefunden). Die Abgabe schuldet der Lieferer, der Netzbetreiber haftet (§ 4); befreit sind Herstellung, Transport und Speicherung von Erdgas und Transport und Verarbeitung von Mineralöl, eine Vergütung gibt es für andere Zwecke als Treibstoff und Verheizen und für die Stromerzeugung (§ 3). Eine Bagatellgrenze wie bei der Elektrizitätsabgabe kennt das Gesetz nicht.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Erdgasabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
  },
  {
@@ -830,13 +915,66 @@
     "kurz": "KohleAbgG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40054350/NOR40054350.html"
+   },
+   {
+    "kurz": "KohleAbgG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043728/NOR40043728.html"
+   },
+   {
+    "kurz": "KohleAbgG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043730/NOR40043730.html"
+   },
+   {
+    "kurz": "KohleAbgG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258757/NOR40258757.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Kohle im Sinn des Gesetzes sind Waren der Positionen 2701, 2702 und 2704 der Kombinierten Nomenklatur (§ 2 Abs 1).",
+  "satz": "0,05 Euro je kg Kohle (§ 5 Abs 2), seit 2004 unverändert, keine Absenkung 2022 bis 2025; Beträge unter 50 Euro sind nicht zu entrichten (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KohleAbgG/Abgabe.lean",
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Kohle im Sinn des Gesetzes sind Waren der Positionen 2701, 2702, 2704, 2713 und 2714 der Kombinierten Nomenklatur (§ 2 Abs 1; die Positionen 2713 und 2714 erfassen Petrolkoks und Naturbitumen). Die Abgabe schuldet der Lieferer, beim Verbrauch durch Kohlehändler oder Kohleerzeuger der Verbraucher (§ 4); befreit sind die Verwendung zur Erzeugung von Koks (unmittelbar) und zur Stromerzeugung und andere Zwecke als Verheizen oder Treibstoff (im Wege einer Vergütung, § 3).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Kohleabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
+ },
+ {
+  "name": "Energieabgabenvergütung",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "EnAbgVergG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218256/NOR40218256.html"
+   },
+   {
+    "kurz": "EnAbgVergG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243167/NOR40243167.html"
+   },
+   {
+    "kurz": "EnAbgVergG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40196817/NOR40196817.html"
+   },
+   {
+    "kurz": "EnAbgVergG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243168/NOR40243168.html"
+   }
+  ],
+  "satz": "Vergütet werden die entrichteten Energieabgaben (Elektrizität, Erdgas, Kohle, bestimmte Mineralöle), soweit sie 0,5 % des Nettoproduktionswerts übersteigen; nach dem Wortlaut gilt entweder diese Grenze oder gelten Selbstbehalte je Energieträger (zum Beispiel 0,0005 Euro je kWh, 0,00598 Euro je Normkubikmeter Erdgas, 0,15 Euro je Gigajoule Kohle), wobei der niedrigere Betrag gutgeschrieben wird; abzüglich eines allgemeinen Selbstbehalts von 400 Euro (§ 1 Abs 1, § 2 Abs 2 Z 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EnAbgVergG/Verguetung.lean",
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+  ],
+  "satzname": "verguetung",
+  "anmerkung": "Die Energieabgabenvergütung ist keine Abgabe, sondern die Rückzahlung (Vergütung) entrichteter Energieabgaben auf Antrag; Anspruch haben nur Betriebe, deren Schwerpunkt nachweislich in der Herstellung körperlicher Wirtschaftsgüter besteht (§ 2 Abs 1), nach VwGH Ro 2016/15/0041 seit 1. 2. 2011. Der Antrag ist spätestens bis zum Ablauf von fünf Jahren ab Vorliegen der Voraussetzungen zu stellen (§ 2 Abs 2 Z 1). Die Zeile steht hier, weil die Vergütung die Belastung durch die Energieabgaben mindert.",
+  "quelle": "EnAbgVergG § 1 und § 2 (RIS NOR40218256, NOR40243167)"
  },
  {
   "name": "Altlastensanierungsbeitrag",

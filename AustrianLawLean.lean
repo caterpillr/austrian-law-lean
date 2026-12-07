@@ -699,3 +699,12 @@ import AustrianLawLean.NEHG.Entlastung
 import AustrianLawLean.NEHG.Inverkehrbringen
 import AustrianLawLean.NEHG.Literpreis
 import AustrianLawLean.NEHG.Preis
+import AustrianLawLean.EKBFG.Beitrag
+import AustrianLawLean.EKBSG.Beitrag
+import AustrianLawLean.ElAbgG.Abgabe
+import AustrianLawLean.EnAbgVergG.Verguetung
+import AustrianLawLean.Energieabgaben.Gemeinsam
+import AustrianLawLean.ErdgasAbgG.Abgabe
+import AustrianLawLean.Faelle.Energierechnung
+import AustrianLawLean.Fragen.Energieabgaben
+import AustrianLawLean.KohleAbgG.Abgabe

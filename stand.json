@@ -4659,6 +4659,7 @@
       "nummer": "10",
       "dokumentnummer": "NOR40278068",
       "dateien": [
+        "AustrianLawLean/Faelle/Energierechnung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/UStG/Steuersatz.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
@@ -19357,6 +19358,7 @@
       "nummer": "204",
       "dokumentnummer": "NOR40246305",
       "dateien": [
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean",
         "AustrianLawLean/NEHG/Literpreis.lean"
@@ -20662,6 +20664,493 @@
         "AustrianLawLean/NEHG/Literpreis.lean"
       ],
       "notiz": "Abs 1"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40241795",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand: Lieferung, Eigenverbrauch (Z 1, 2)"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40246252",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuerschuldner (Lieferer, Verbraucher)"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40163388",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Befreiungen; Freigrenze 5000 kWh Eigenerzeugung (Z 3)"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40246253",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Abgabensatz je Zeitraum (Abs 1 bis 3), Fassung BGBl. I Nr. 95/2025"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40258734",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+      ],
+      "notiz": "Vergütung der Bahnstromabgabe"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40043791",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Entstehen, Fälligkeit, Erhebung; Bagatelle 50 Euro im Jahr"
+    },
+    {
+      "kurz": "ElAbgG",
+      "gesetzesnummer": "10005027",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273847",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "In-Kraft-Treten, Abs 11 (Sätze 2026)"
+    },
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40250760",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Voraussetzungen des Zuschusses (Profile H0, HA, HF, natürliche Person)"
+    },
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "Anlage",
+      "nummer": "Anlage I",
+      "dokumentnummer": "NOR40250766",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Haushaltsprofile"
+    },
+    {
+      "kurz": "SKZG",
+      "gesetzesnummer": "20012046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40259270",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2025; Verweis in § 7 Abs 11 ElAbgG bleibt statisch gelesen",
+      "befristet": "2025-12-31"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254822",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254823",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40254824",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Befreiungen; Biogas und Wasserstoff nur mit Kundmachung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40254825",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Abgabensatz 0,066 Euro je m3 (0,01196 in 2022 bis 2024)"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40218273",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Vergütung bei Stromerzeugung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258751",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+      ],
+      "notiz": "Entstehen, Fälligkeit, Antrag auf Vergütung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40043844",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Erhebung, Selbstberechnung"
+    },
+    {
+      "kurz": "ErdgasAbgG",
+      "gesetzesnummer": "10005028",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40258752",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ],
+      "notiz": "In-Kraft-Treten; Vorbehalt Beihilfe (Abs 5, 8)"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40043726",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand (Positionen 2701 bis 2704, 2713, 2714)"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40054350",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuerschuldner (Händler, Erzeuger, Verbraucher)"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40043728",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Befreiungen"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40043729",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abgabensatz 0,05 Euro je kg"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40043730",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Entstehen der Abgabenschuld"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258757",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "Entrichtung, Bagatelle unter 50 Euro"
+    },
+    {
+      "kurz": "KohleAbgG",
+      "gesetzesnummer": "20002873",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40258758",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ],
+      "notiz": "In-Kraft-Treten"
+    },
+    {
+      "kurz": "EnAbgVergG",
+      "gesetzesnummer": "10005029",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218256",
+      "dateien": [
+        "AustrianLawLean/EnAbgVergG/Verguetung.lean"
+      ],
+      "notiz": "Anspruch und Voraussetzungen der Vergütung"
+    },
+    {
+      "kurz": "EnAbgVergG",
+      "gesetzesnummer": "10005029",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40243167",
+      "dateien": [
+        "AustrianLawLean/EnAbgVergG/Verguetung.lean",
+        "AustrianLawLean/Faelle/Energierechnung.lean"
+      ],
+      "notiz": "Vergütungsbetrag; niedrigerer Betrag, Selbstbehalt 400 Euro; Produktionsbetrieb"
+    },
+    {
+      "kurz": "EnAbgVergG",
+      "gesetzesnummer": "10005029",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40196817",
+      "dateien": [
+        "AustrianLawLean/EnAbgVergG/Verguetung.lean"
+      ],
+      "notiz": "Antrag, Frist fünf Jahre, Vorauszahlung"
+    },
+    {
+      "kurz": "EnAbgVergG",
+      "gesetzesnummer": "10005029",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40243168",
+      "dateien": [
+        "AustrianLawLean/EnAbgVergG/Verguetung.lean"
+      ],
+      "notiz": "In-Kraft-Treten; Abs 7 (Dienstleister ab 2011), Abs 9"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40268819",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Beitragspflichtige Unternehmen (Erzeuger über 1 MW)"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40269945",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Bemessung: Überschusserlöse"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40268821",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Absetzbetrag, Obergrenze"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269946",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Beitragssatz, Zeiträume (EZ 3 bis 7, 95 Prozent)"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268823",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Abzugsfähigkeit als Betriebsausgabe"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268824",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Verfahren, Erklärung"
+    },
+    {
+      "kurz": "EKBSG",
+      "gesetzesnummer": "20012141",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40269949",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.3.2030",
+      "befristet": "2030-03-31"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40268834",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Beitragspflichtige Unternehmen (fossile Energieträger)"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40268835",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Bemessung: Durchschnitt der Gewinne, Schwelle"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269950",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Absetzbetrag"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269951",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Beitragssatz 50 Prozent"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268838",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Nicht abzugsfähig"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40268839",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Verfahren, Erklärung"
+    },
+    {
+      "kurz": "EKBFG",
+      "gesetzesnummer": "20012142",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40269953",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2029",
+      "befristet": "2029-12-31"
     }
   ],
   "judikatur": [
@@ -24725,6 +25214,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ElAbgG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ElAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ErdgasAbgG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KohleAbgG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EnAbgVergG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EnAbgVergG/Verguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EKBSG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EKBSG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EKBFG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EKBFG/Beitrag.lean"
       ]
     }
   ],
