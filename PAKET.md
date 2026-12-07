@@ -85,6 +85,8 @@ die Fragen.
    (Musterdokument, Vollständigkeit, Rechtskonformität, Gegenbeispiele). Fälle sind nach Themen
    nummeriert: `Fall N.M` mit der Themengruppe `N` aus `FALL_GRUPPEN` in `site/build.py` und der
    nächsten freien Nummer `M` darin; im Text auf andere Fälle ebenso verweisen („siehe Fall 6.3“).
+   **Keine Namen echter Privatpersonen** (AGENTS.md 4.12), auch nicht aus Quellen: Rollen (Mieterin,
+   Dienstgeber) oder Person A, Person B bzw. Kläger 1, Kläger 2.
 6. **Übergabedatei** `paket/AP<nn>.json` (siehe unten).
 
 ## Regeln für paralleles Arbeiten

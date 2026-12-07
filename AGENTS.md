@@ -252,6 +252,20 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    (`.github/workflows/paper.yml`, dazu `<name>-neueste`). **Auf aiXiv wird erst nach Haralds
    ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`).
 
+12. **Praxisfälle und Privatpersonen** (seit 7. 12. 2026). Neben den Beweisen gibt es Tests aus der echten
+   Welt: entschiedene Fälle mit bekanntem Ergebnis, im Modell nachgerechnet (`AustrianLawLean/Praxisfaelle/`,
+   PLAN AP 111). Ein Praxisfall nimmt den Sachverhalt, wie ihn das Gericht festgestellt hat, und die
+   Wertungen, wie das Gericht sie getroffen hat; er stützt sich nur auf bindende Quellen (Höchstgerichte,
+   Kundmachungen) und gefestigte Rechtsprechung. Widersprechen sich Entscheidungen, wird daraus kein Test,
+   sondern eine Spannung (Punkt 8). Geht ein Praxisfall nicht auf, wird das Modell korrigiert oder die
+   Spannung festgehalten; der Fall selbst wird nie passend gemacht.
+   **Keine Namen von Privatpersonen**, nirgends im Repo, in Issues und auf der Webseite: Beteiligte eines
+   echten Falls heißen nach ihrer Rolle (Mieterin, Vermieter, Dienstgeber) oder werden durchnummeriert bzw.
+   buchstabiert (Person A, Person B; Kläger 1, Kläger 2), auch wenn ein Name in einer Quelle steht. In
+   Praxisfällen auch keine erfundenen Namen, damit niemand sie für die echten Parteien hält. Erfundene
+   Namen in den ausgedachten Fällen (`Faelle/`) sind keine Privatpersonen. Ebenso wenig Behörden, Gerichte,
+   Gesetzgeber und Autoren zitierter Literatur.
+
 ### Notizen zur Verbesserung der Arbeitsweise
 
 Hier notiert jeder Agent, was ihm an diesem Ablauf auffällt (neueste oben, mit Datum).
