@@ -708,3 +708,15 @@ import AustrianLawLean.ErdgasAbgG.Abgabe
 import AustrianLawLean.Faelle.Energierechnung
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.KohleAbgG.Abgabe
+import AustrianLawLean.AlkStG.Steuer
+import AustrianLawLean.AlkStG.Steuerschuld
+import AustrianLawLean.BierStG.SchaumweinWein
+import AustrianLawLean.BierStG.Steuer
+import AustrianLawLean.BierStG.Steuerschuld
+import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.Faelle.Genussmittelkauf
+import AustrianLawLean.Fragen.Genussmittelsteuern
+import AustrianLawLean.SchaumwStG.Aufhebung
+import AustrianLawLean.TabMG.Handelsspanne
+import AustrianLawLean.TabStG.Steuer
+import AustrianLawLean.TabStG.Steuerschuld

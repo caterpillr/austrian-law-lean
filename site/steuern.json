@@ -720,12 +720,46 @@
     "kurz": "TabStG 2022",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273468/NOR40273468.html"
+   },
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 4 (bis 31. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273490/NOR40273490.html"
+   },
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 4 (ab 1. 2. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273492/NOR40273492.html"
+   },
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273472/NOR40273472.html"
+   },
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273476/NOR40273476.html"
+   },
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273477/NOR40273477.html"
+   },
+   {
+    "kurz": "TabMG 1996",
+    "norm": "§ 38",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273446/NOR40273446.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Tabakwaren und tabakverwandte Produkte, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1). Die Sätze stehen in § 3 ff und wurden hier nicht eigens gelesen.",
+  "satz": "Zigaretten 32 % des Kleinverkaufspreises und 85,50 Euro je 1 000 Stück für Steuerschuld nach dem 31. 1. 2026 und vor dem 1. 2. 2027, 87,50 Euro ab 1. 2. 2027, 89,50 Euro ab 1. 2. 2028 (§ 4 Abs 1 Z 1); Mindeststeuer 98 % der Belastung beim gewichteten Durchschnittspreis, mindestens 180 Euro je 1 000 Stück (185 Euro ab 1. 2. 2027, 190 Euro ab 1. 2. 2028; Abs 3 und 3a); Zigarren und Zigarillos 13 %, mindestens 120 Euro je 1 000 Stück; Feinschnitt 56 %, mindestens 168 Euro je kg (175 Euro ab 1. 2. 2027, 182 Euro ab 1. 2. 2028); anderer Rauchtabak 34 %; Tabak zum Erhitzen 355 Euro je kg (371, 387); E-Liquids 200 Euro je Liter ab 1. 4. 2026 (230, 260); Nikotinbeutel 35 Euro je kg ab 1. 4. 2026 (40, 45) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TabStG/Steuer.lean",
+   "AustrianLawLean/TabStG/Steuerschuld.lean",
+   "AustrianLawLean/TabMG/Handelsspanne.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Tabakwaren und tabakverwandte Produkte, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1). Die Steuerschuld entsteht bei Überführung in den steuerrechtlich freien Verkehr (§ 9 Abs 1), Schuldner ist bei Wegbringung aus dem Steuerlager der Inhaber des Steuerlagers (§ 10 Abs 1 Z 1), nicht der Käufer. Die Mindeststeuer für Zigaretten beträgt 181,8214 Euro je 1 000 Stück seit 1. 2. 2026 (Kundmachung des BMF Nr. 13/2026, gewichteter Durchschnittspreis 0,3126 Euro je Stück); die neuen Durchschnittspreise ab 1. 2. 2027 sind nicht kundgemacht. Für Zigaretten mit mehr als 8 cm Tabakstrang wird der Stückbetrag mehrfach erhoben (Abs 2; die Staffelung über 11 cm ist im Modell eine Lesart). Der Trafikant erhält die Handelsspanne nach § 38 TabMG 1996 (bei Zigaretten mindestens 0,0369 Euro je Stück im Tabakfachgeschäft ab 1. 2. 2026).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Tabaksteuer)"
  },
  {
@@ -737,12 +771,50 @@
     "kurz": "AlkStG 2022",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240780/NOR40240780.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 2 (bis 31. 12. 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240781/NOR40240781.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 2 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279856/NOR40279856.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40030644/NOR40030644.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240782/NOR40240782.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254605/NOR40254605.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240784/NOR40240784.html"
+   },
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240785/NOR40240785.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Alkohol und alkoholhaltige Waren, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1).",
+  "satz": "Regelsatz 1 200 Euro je 100 l reinen Alkohol (§ 2 Abs 1) für Steuerschuld bis 31. 12. 2026, ab 1. 1. 2027 1 560 Euro (BGBl. I Nr. 62/2026); ermäßigt auf 54 vH bei Abfindung im Rahmen der Erzeugungsmenge und für Kleinbrenner (§ 2 Abs 2), 90 vH bei Abfindung darüber (Abs 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/AlkStG/Steuer.lean",
+   "AustrianLawLean/AlkStG/Steuerschuld.lean"
+  ],
+  "satzname": "regelsatzCent",
+  "anmerkung": "Alkohol und alkoholhaltige Waren, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1). Die Steuer rechnet sich aus der Alkoholmenge bei 20 Grad Celsius (§ 3); eine Flasche Spirituose zu 0,7 l mit 40 % vol kostet 3,36 Euro bis Ende 2026 und 4,37 Euro ab 1. 1. 2027. Befreit ist unter anderem gewerbliche Verwendung zu Essig, Arzneimitteln und vergällt zu bestimmten Zwecken (§ 4); Hausbrand aus Obst und Beeren hat eine Höchstmenge je Haushalt, deren Auslegung im Modell als Lesart ausgewiesen ist. Wein bis 22 % vol ist nicht Alkohol im Sinne des Gesetzes, sondern Wein und Zwischenerzeugnis nach dem Biersteuergesetz 2022.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Alkoholsteuer)"
  },
  {
@@ -759,12 +831,35 @@
     "kurz": "BierStG 2022",
     "norm": "§ 3 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240562/NOR40240562.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217531/NOR40217531.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240564/NOR40240564.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240565/NOR40240565.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240566/NOR40240566.html"
    }
   ],
-  "satz": "2 Euro je Hektoliter und Grad Plato (§ 3 Abs 1); ermäßigter Satz für kleine unabhängige Brauereien nach § 3 Abs 3 und 5 – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Bier, das im Steuergebiet hergestellt oder eingebracht wird, unterliegt der Verbrauchsteuer (§ 1 Abs 1).",
+  "satz": "2 Euro je Hektoliter und Grad Plato (§ 3 Abs 1); für Bier aus kleinen unabhängigen Brauereien 60 vH bei Gesamtjahreserzeugung unter 12 500 hl, 70 vH unter 25 000 hl, 80 vH unter 37 500 hl, 90 vH bis einschließlich 50 000 hl (§ 3 Abs 3), nur im Weg der Erstattung (Abs 7) – Stand RIS 7. 12. 2026; der Betrag ist im RIS für 2027 und 2028 unverändert",
+  "module": [
+   "AustrianLawLean/BierStG/Steuer.lean",
+   "AustrianLawLean/BierStG/Steuerschuld.lean"
+  ],
+  "satzname": "steuerHc",
+  "anmerkung": "Bier, das im Steuergebiet hergestellt oder eingebracht wird, unterliegt der Verbrauchsteuer (§ 1 Abs 1). Maßgeblich ist der Stammwürzegehalt in ganzen Grad Plato, nicht der Alkoholgehalt (§ 3 Abs 2); ein Kasten zu 10 l mit 12 Grad kostet 2,40 Euro Biersteuer. Die Ermäßigung für kleine Brauereien wird nur als Erstattung gewährt, der Antrag ist für volle Kalenderjahre bis Ablauf des Folgejahres zu stellen (§ 3 Abs 7). Der Begriff der wirtschaftlichen Unabhängigkeit (Abs 5) hat in der Rechtsprechung des VwGH zwei Maßstäbe (2000 Marktverhalten, 2017 Entscheidungsfreiheit nach EuGH C-83/08); das Modell führt beide. Die Steuerschuld entsteht bei Überführung in den steuerrechtlich freien Verkehr (§ 7), Schuldner ist der Inhaber des Steuerlagers (§ 8), Zahlung bis zum 25. des Folgemonats (§ 10 Abs 4).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Biersteuer)"
  },
  {
@@ -773,9 +868,24 @@
   "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
   "grundlage": [
    {
-    "kurz": "SchaumwStG 1995",
-    "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217726/NOR40217726.html"
+    "kurz": "BierStG 2022",
+    "norm": "§ 47 Abs 1 und 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240600/NOR40240600.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 48 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240601/NOR40240601.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 49",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240602/NOR40240602.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 53 Abs 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240606/NOR40240606.html"
    },
    {
     "kurz": "SchaumwStG 1995",
@@ -783,20 +893,18 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223545/NOR40223545.html"
    },
    {
-    "kurz": "BierStG 2022",
-    "norm": "§ 47 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240600/NOR40240600.html"
-   },
-   {
-    "kurz": "BierStG 2022",
-    "norm": "§ 48 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240601/NOR40240601.html"
+    "kurz": "SchaumwStG 1995",
+    "norm": "§ 48k",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240464/NOR40240464.html"
    }
   ],
-  "satz": "0 Euro je Hektoliter Schaumwein (§ 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Satz ist im Gesetz mit 0 Euro bestimmt; die FAG 2024 nennt die Steuer weiterhin als gemeinschaftliche Bundesabgabe. Das RIS führt neben dem Schaumweinsteuergesetz 1995 auch das Biersteuergesetz 2022 (Teil 3, § 47 Abs 1 und § 48 Abs 1: 0 Euro je Hektoliter) als geltend; wie beide zusammenhängen, wurde nicht geklärt.",
+  "satz": "0 Euro je Hektoliter (§ 48 Abs 1 BierStG 2022); ebenso bis 31. 12. 2021 nach § 3 SchaumwStG 1995 – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/BierStG/SchaumweinWein.lean",
+   "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+  ],
+  "satzname": "satzCentJeHl",
+  "anmerkung": "Der Satz ist im Gesetz mit 0 Euro bestimmt; die FAG 2024 nennt die Steuer weiterhin als gemeinschaftliche Bundesabgabe. Das Schaumweinsteuergesetz 1995 ist mit Ablauf des 31. 12. 2021 außer Kraft getreten (§ 48k, BGBl. I Nr. 227/2021 Art 7) und gilt nur für Altfälle; seit 1. 1. 2022 steht die Schaumweinsteuer im Biersteuergesetz 2022 (Teil 3 §§ 47 bis 51). Das RIS führt das Schaumweinsteuergesetz 1995 in der Gesetzesliste ohne Außerkrafttretensdatum weiter. Schaumwein ist, was in Flaschen mit Schaumweinstopfen oder mit mindestens 3 bar Überdruck bei 20 Grad Celsius abgefüllt ist und in die genannten Positionen mit mehr als 1,2 % vol und höchstens 15 % vol gehört (§ 47 Abs 2).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); SchaumwStG 1995 § 3 (RIS NOR40223545); BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
  },
  {
@@ -805,15 +913,44 @@
   "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
   "grundlage": [
    {
+    "kurz": "BierStG 2022",
+    "norm": "§ 44",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240589/NOR40240589.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 45",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240590/NOR40240590.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 46",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240591/NOR40240591.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 53 Abs 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240606/NOR40240606.html"
+   },
+   {
     "kurz": "SchaumwStG 1995",
-    "norm": "§ 40 Abs 1 bis 3",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223547/NOR40223547.html"
+    "norm": "§ 41",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223548/NOR40223548.html"
+   },
+   {
+    "kurz": "SchaumwStG 1995",
+    "norm": "§ 48k",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240464/NOR40240464.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Zwischenerzeugnisse sind Erzeugnisse der Positionen 2204 bis 2206 der Kombinierten Nomenklatur mit einem Alkoholgehalt von mehr als 1,2 % vol bis 22 % vol (§ 40); der Steuersatz wurde hier nicht gelesen.",
+  "satz": "80 Euro je Hektoliter (§ 45 BierStG 2022); ebenso bis 31. 12. 2021 nach § 41 SchaumwStG 1995 – Stand RIS 7. 12. 2026; im RIS für 2027 und 2028 unverändert",
+  "module": [
+   "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean",
+   "AustrianLawLean/BierStG/SchaumweinWein.lean",
+   "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+  ],
+  "satzname": "steuerMilliCentZwischen",
+  "anmerkung": "Zwischenerzeugnisse sind Erzeugnisse der Positionen 2204 bis 2206 der Kombinierten Nomenklatur mit einem Alkoholgehalt von mehr als 1,2 % vol bis 22 % vol, die nicht als Bier besteuert werden und nicht Schaumwein oder Wein sind (§ 44 Abs 2 BierStG 2022); ein Dessertwein mit 17 % vol ist ohne Anreicherung und nur aus Gärung Wein (0 Euro), mit Alkoholzusatz Zwischenerzeugnis (60 Cent je Flasche zu 0,75 l). Die Steuer stand bis 31. 12. 2021 im Schaumweinsteuergesetz 1995 (§§ 40 bis 45), das mit Ablauf dieses Tages außer Kraft getreten ist; seither gilt Teil 2 des Biersteuergesetzes 2022. Bei Herstellung ohne Bewilligung entsteht keine Steuerschuld, wenn die Verbrauchsteuer der Bestandteile nicht niedriger ist als die Steuer des Zwischenerzeugnisses (§ 46 Abs 1).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Zwischenerzeugnissteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Zwischenerzeugnissteuer)"
  },
  {
@@ -4547,19 +4684,32 @@
   "grundlage": [
    {
     "kurz": "BierStG 2022",
-    "norm": "§ 47 Abs 3",
+    "norm": "§ 47 Abs 3 und 4",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240600/NOR40240600.html"
    },
    {
     "kurz": "BierStG 2022",
     "norm": "§ 48 Abs 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240601/NOR40240601.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 49",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240602/NOR40240602.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 53 Abs 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240606/NOR40240606.html"
    }
   ],
-  "satz": "0 Euro je Hektoliter (§ 48 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Wein, der im Steuergebiet hergestellt oder eingebracht wird, unterliegt einer Verbrauchsteuer (Weinsteuer) (§ 47 Abs 3); der Satz ist im Gesetz mit 0 Euro bestimmt. Das frühere Weinsteuergesetz 1992 ist im RIS nicht mehr als geltendes Gesetz geführt. Die FAG 2024 nennt die Weinsteuer in § 10 Abs 1.",
+  "satz": "0 Euro je Hektoliter (§ 48 Abs 2 BierStG 2022) – Stand RIS 7. 12. 2026; im RIS für 2027 und 2028 unverändert",
+  "module": [
+   "AustrianLawLean/BierStG/SchaumweinWein.lean",
+   "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+  ],
+  "satzname": "klasse",
+  "anmerkung": "Wein, der im Steuergebiet hergestellt oder eingebracht wird, unterliegt einer Verbrauchsteuer (Weinsteuer) (§ 47 Abs 3); der Satz ist im Gesetz mit 0 Euro bestimmt. Wein sind die nicht als Schaumwein besteuerten Erzeugnisse der Positionen 2204 und 2205 bis 15 % vol (bis 18 % vol ohne Anreicherung, nur aus Gärung) und der Position 2206 bis 10 % vol, über 10 bis 15 % vol nur aus Gärung (Abs 4); alles darüber bis 22 % vol ist Zwischenerzeugnis (80 Euro je Hektoliter). Kleine Weinerzeuger (durchschnittlich weniger als 1 000 hl je Weinwirtschaftsjahr) gelten mit der Anzeige des Betriebs als bewilligt (§ 49 Abs 2). Das frühere Weinsteuergesetz 1992 ist im RIS nicht mehr als geltendes Gesetz geführt; die Regeln stehen seit 1. 1. 2022 im Biersteuergesetz 2022 (Teil 3), das Schaumweinsteuergesetz 1995 war bis 31. 12. 2021 anzuwenden. Die FAG 2024 nennt die Weinsteuer in § 10 Abs 1.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
  },
  {

@@ -4660,7 +4660,9 @@
       "dokumentnummer": "NOR40278068",
       "dateien": [
         "AustrianLawLean/Faelle/Energierechnung.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean",
         "AustrianLawLean/UStG/Steuersatz.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ]
@@ -21151,6 +21153,633 @@
       ],
       "notiz": "Außerkrafttreten mit Ablauf 31.12.2029",
       "befristet": "2029-12-31"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273468",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuergegenstand (Abs 1)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40273469",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Begriff Tabakwaren und tabakverwandte Produkte"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40273470",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Zigaretten, Zigarren, Rauchtabak; Abs 6 Erzeugnisse ohne Tabak"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40273490",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Steuersätze, Mindeststeuer, Durchschnittspreise; Fassung bis 31.1.2027 (ab 1.2.2027 NOR40273492, unterscheidet sich nur durch Abs 6a und 7 lit d: Durchschnittspreis der Nikotinbeutel)",
+      "bekannt": [
+        "NOR40273492"
+      ]
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273472",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Kleinverkaufspreis (Bemessungsgrundlage)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40273493",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerbefreiungen"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273494",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung oder Steuervergütung, Antragsfrist"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40273475",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Tabakwarenverwendungsbetriebe (Bewilligung der Befreiung)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40273476",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuld: Tatbestände und Zeitpunkte"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40273477",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273478",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Verpackungszwang (nur zitiert, nicht modelliert)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40273480",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steueraussetzung (nur Verweis in § 9 Abs 1 Z 1 und § 6)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40218587",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ],
+      "notiz": "Herstellungsbetriebe (nur Verweis in § 9 Abs 1 Z 2)"
+    },
+    {
+      "kurz": "TabStG 2022",
+      "gesetzesnummer": "10004877",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40273486",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ],
+      "notiz": "Inkrafttreten und Anwendung (Abs 10)"
+    },
+    {
+      "kurz": "TabMG 1996",
+      "gesetzesnummer": "10005006",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40273446",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ],
+      "notiz": "Handelsspanne der Tabaktrafikanten (Abs 7 Mindestbeträge je Stück)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240780",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand, Steuergebiet, Begriffe (Abs 6: Wein bis 22 % vol)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40240781",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Steuersätze: Regelsatz 1 200 Euro je 100 l A, Abfindung 54 vH und 90 vH; Fassung bis 31.12.2026 (ab 1.1.2027 NOR40279856, 1 560 Euro, BGBl. I Nr. 62/2026)",
+      "bekannt": [
+        "NOR40279856"
+      ]
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40030644",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Bemessungsgrundlage: Alkoholmenge bei 20 Grad Celsius"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240782",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Steuerbefreiungen (Abs 1 bis 3), Hausbrand Abs 2 Z 5"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40218908",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung bei Aufnahme in Steuerlager"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40254605",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Entstehen der Steuerschuld"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40240784",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40240785",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Anmeldung, Selbstberechnung, Fälligkeit"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40240788",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerlager, Steueraussetzung (nur zitiert)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40240789",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Verschlußbrennereien, Herstellungsverbot außerhalb (Abs 2)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40240814",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung bei Verbringen in andere Mitgliedstaaten, Antragsfrist"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40240815",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Abfindung: Begriff"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40254609",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Selbstgewonnene alkoholbildende Stoffe"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40218947",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abfindung: Selbstberechnung, Fälligkeit"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR12053393",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Jährliche Erzeugungsmenge der Abfindung (100 l A und weitere 100 l A)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40240820",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Hausbrand (Höchstmenge: zwei Lesarten)"
+    },
+    {
+      "kurz": "AlkStG 2022",
+      "gesetzesnummer": "10004876",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40279857",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ],
+      "notiz": "Inkrafttreten und Anwendung (Abs 4: Satz ab 1.1.2027)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240559",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand Bier"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40240560",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Begriff Bier (Position 2203, Mischungen)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40240562",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Steuersätze: 2 Euro je hl und Grad Plato, Staffel kleine unabhängige Brauereien, Erstattung"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240563",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Steuerbefreiungen"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40217531",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean",
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererstattung bei Aufnahme in Steuerlager, Antragsfrist (Abs 4)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40240564",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Entstehen der Steuerschuld (gilt sinngemäß für Zwischenerzeugnisse)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40240565",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40240566",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ],
+      "notiz": "Anmeldung, Selbstberechnung, Fälligkeit (25. des Folgemonats)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40217534",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ],
+      "notiz": "Herstellungsbetriebe"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40240589",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/BierStG/Steuerschuld.lean",
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ],
+      "notiz": "Zwischenerzeugnisse: Steuergegenstand und Begriff"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40240590",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Zwischenerzeugnissteuer 80 Euro je hl"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40240591",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ],
+      "notiz": "Herstellung von Zwischenerzeugnissen (Abs 1: kein § 7 Abs 1 Z 2, wenn Verbrauchsteuer der Bestandteile mindestens so hoch)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40240600",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Schaumwein und Wein: Steuergegenstand und Begriffe"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40240601",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean"
+      ],
+      "notiz": "Schaumweinsteuer und Weinsteuer je 0 Euro je hl"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40240602",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ],
+      "notiz": "Herstellung und Lagerung, kleine Weinerzeuger (Abs 2, 3)"
+    },
+    {
+      "kurz": "BierStG 2022",
+      "gesetzesnummer": "10004874",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40240606",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean",
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean",
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Inkrafttreten und Anwendung (Abs 7 und 8: Zwischenerzeugnisse, Schaumwein und Wein ab 1.1.2022; Weitergeltung § 45 SchaumwStG bis 12.2.2023)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11004928",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung des Gesetzes zitiert; das RIS führt das Gesetz ohne Außerkrafttretensdatum"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40178718",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Begriff Schaumwein (Fassung bis 31.12.2021, zum Vergleich)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40223545",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Steuersatz Schaumwein 0 Euro (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40223548",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Steuersatz Zwischenerzeugnisse 80 Euro (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40217748",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Herstellung von Zwischenerzeugnissen (bis 31.12.2021)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40217751",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Verbringen von Wein außerhalb des Steueraussetzungsverfahrens (gilt für Wein bis 12.2.2023 weiter, § 53 Abs 8 BierStG)"
+    },
+    {
+      "kurz": "SchaumwStG 1995",
+      "gesetzesnummer": "10004875",
+      "art": "§",
+      "nummer": "48k",
+      "dokumentnummer": "NOR40240464",
+      "dateien": [
+        "AustrianLawLean/Faelle/Genussmittelkauf.lean",
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ],
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2021, Weitergeltung für Altfälle (Issue Nr. 120)"
     }
   ],
   "judikatur": [
@@ -25262,6 +25891,239 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuer.lean",
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabStG 1995 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabMG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabMG 1996 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AlkStG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AlkStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/Zwischenerzeugnisse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BierStG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BierStG/SchaumweinWein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchaumwStG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchaumwStG/Aufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TabMG 1996 §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/TabMG/Handelsspanne.lean"
       ]
     }
   ],
