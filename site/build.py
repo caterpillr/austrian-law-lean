@@ -9,7 +9,7 @@ und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
-* `<!-- INHALT -->`: der Abschnitt „Inhalt“ der README (Tabelle der Module),
+* `<!-- INHALT -->`: die Tabelle der Module aus `site/module.md`,
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
   Sachverhalt die Fragen mit Antwort und Lean-Code,
@@ -95,11 +95,10 @@ def listen_trennen(text: str) -> str:
     return "\n".join(aus) + "\n"
 
 
-def readme_abschnitt(titel: str) -> str:
-    """Ein Abschnitt (## titel) der README als Markdown, ohne Überschrift."""
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
-    m = re.search(rf"^## {re.escape(titel)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
-    return m.group(1).strip() if m else ""
+def module_tabelle() -> str:
+    """Die Tabelle der Module mit Fließtext (`site/module.md`), ohne den Kommentar am Anfang."""
+    text = (ROOT / "site" / "module.md").read_text(encoding="utf-8")
+    return re.sub(r"^<!--.*?-->\s*", "", text, flags=re.S).strip()
 
 
 # --- Spannungen aus den Dateiköpfen ------------------------------------------------------------
@@ -226,14 +225,14 @@ def spannungen_md(seiten: list[dict]) -> str:
     return themen_karten_md(seiten, ("Spannung", "Spannungen")) if seiten else "*Noch keine Einträge.*"
 
 
-# --- Inhalt: die Tabelle der README, je Gesetz und Thema eine Unterseite -----------------------------
+# --- Inhalt: die Tabelle der Module, je Gesetz und Thema eine Unterseite -----------------------------
 
 
 def inhalt_seiten() -> tuple[str, list[dict]]:
-    """Zerlegt den Abschnitt „Inhalt“ der README: Die Zeilen der Modultabelle werden nach Gesetz
+    """Zerlegt die Tabelle der Module (`site/module.md`): Die Zeilen der Modultabelle werden nach Gesetz
     (Verzeichnis) und Thema gruppiert, je Gruppe eine Unterseite `inhalt/<slug>.html` mit den Zeilen. Die
     Übersicht zeigt Karten je Thema, danach den Fließtext des Abschnitts."""
-    text = readme_abschnitt("Inhalt")
+    text = module_tabelle()
     zeilen = text.splitlines()
     kopf = [z for z in zeilen[:3] if z.startswith("|")][:2]
     gruppen: dict[tuple[int, str], list[str]] = {}

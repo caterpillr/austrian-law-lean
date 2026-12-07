@@ -155,7 +155,8 @@ die Fragen.
   `normen`, mit der geltenden Fassung als `dokumentnummer`.
 * `judikatur`: je Norm, zu der du Rechtsprechung zitierst, ein Eintrag (Gericht `Justiz`, `Vwgh`,
   `Vfgh`).
-* `readme`: eine Tabellenzeile pro neuem Modul, Fall oder Prüfung (Fragen-Dateien brauchen keine).
+* `readme`: eine Tabellenzeile pro neuem Modul, Fall oder Prüfung für die Tabelle der Module in
+  `site/module.md` (Fragen-Dateien brauchen keine). Die README selbst enthält keine Modulliste mehr.
 
 ## Lean-Hinweise
 

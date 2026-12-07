@@ -13,7 +13,7 @@ Dieses Skript übernimmt daraus:
 * Importe der Dateien des Pakets nach `AustrianLawLean.lean`: alle `.lean`-Pfade, die in der
   Übergabe vorkommen, dazu weitere Dateien von der Kommandozeile (etwa die Fragen-Datei). Dateien
   anderer, noch laufender Pakete bleiben unberührt,
-* `readme`-Zeilen in die Tabelle „Inhalt“ der README (Module vor `Jugendschutz.lean`, Fälle und
+* `readme`-Zeilen in die Tabelle der Module (`site/module.md`, Quelle der Seite „Inhalt“) (Module vor `Jugendschutz.lean`, Fälle und
   Prüfungen jeweils ans Ende ihres Blocks).
 
 * im PLAN die Zeile des Pakets als erledigt markieren (mit `offen`),
@@ -83,7 +83,7 @@ def importe(dateien: list[str]) -> list[str]:
 
 
 def readme(zeilen: list[str]) -> None:
-    p = ROOT / "README.md"
+    p = ROOT / "site" / "module.md"
     t = p.read_text(encoding="utf-8").splitlines()
     for z in zeilen:
         if z in t:

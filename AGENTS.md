@@ -68,7 +68,7 @@ prüfbar und aussagekräftig** ist:
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
      `AustrianLawLean/Pruefungen/`.
    * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
-     `README.md`, `PLAN.md` und `site/befunde.md`.
+     `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
 
 ## 3. Verbindliche Arbeitsweise pro Arbeitspaket
 
@@ -162,7 +162,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Gemeinsame übergeben sie in `paket/APnn.json`. Sie bauen nur ihre eigenen Module, prüfen Zitate
    mit `tools/zitate.py` und committen nicht.
 3. **Hauptagent integriert** jedes fertige Paket: `python3 tools/integrieren.py paket/APnn.json`
-   (stand.json, Importe, README), PLAN abhaken, Befund auf die Startseite, ganzer Gate
+   (stand.json, Importe, Tabelle der Module in `site/module.md`), PLAN abhaken, Befund auf die Startseite, ganzer Gate
    (Abschnitt 3.3), ein Commit pro Paket. Stichproben: einen Kopf, einen Satz und die Fragen lesen.
 4. Pflicht bleiben: wörtliche RIS-Zitate, ehrliche Ergebnistypen, Nicht-Leerheit (Beispiele, die die
    Annahmen jedes Hauptsatzes erfüllen und jeden Ausgang jeder Entscheidungsfunktion erreichen) und
