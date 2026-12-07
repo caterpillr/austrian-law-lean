@@ -102,7 +102,11 @@ modelliert (Anwendung: der Aufrufer entscheidet, ob der Erwerber die Verfügungs
 (Cent, ohne NoVA und ohne Umsatzsteuer). Das Jahr des Vorgangs (`Sachverhalt.vorgangJahr`, maßgeblich für die Fassung
 des § 3 Abs 2 und 3) ist nicht das Jahr der Werte (`ergebnis`, erster Parameter): Wer die Werte 2026 anwendet
 (Altwerte, § 6 Abs 7), kann den Vorgang 2027 setzen. Ein Vorgang gilt nach der Fassung ab 1. Jänner 2027, wenn er in
-einem Jahr ab 2027 liegt (Jahresgenauigkeit, weil Stichtag der 1. Jänner ist).
+einem Jahr ab 2027 liegt (Jahresgenauigkeit, weil Stichtag der 1. Jänner ist). Gemeint ist das Jahr, in dem die
+Steuerschuld entsteht (§ 7 Abs 1: bei der Lieferung mit Ablauf des Kalendermonats der Lieferung, beim innergemeinschaftlichen
+Erwerb am Tag des Erwerbs, bei der Zulassung am Tag der Zulassung), nicht das Jahr des Kaufvertrags. § 15 Abs 30
+enthält keine Übergangsbestimmung („tritt mit 1. Jänner 2027 in Kraft“, nicht „auf Vorgänge nach“); dass für einen Vorgang
+2026 die alte Fassung bleibt (auch bei einem Antrag auf Vergütung erst 2027), ist eine Annahme.
 
 ## Nicht modelliert
 
@@ -195,8 +199,9 @@ structure Sachverhalt where
       begünstigter Zweck nach Z 1 bis 8 bis 31. Dezember 2026, nach Z 1 bis 7 ab 1. Jänner 2027; die
       Einsatzfahrzeuge der Feuerwehren stehen ab 2027 nicht mehr in Abs 3, siehe `feuerwehrEinsatzProzent`). -/
   beguenstigteVerwendungProzent : Option Nat := none
-  /-- Jahr des Vorgangs, maßgeblich für die Fassung des § 3 Abs 2 und 3 (§ 15 Abs 30: ab 1. Jänner 2027 neue
-      Fassung). Standard 2026: Rechtslage bis 31. Dezember 2026. Nicht das Jahr der Werte. -/
+  /-- Jahr des Vorgangs (Entstehen der Steuerschuld, § 7 Abs 1, bei der Lieferung das Jahr der Lieferung), maßgeblich
+      für die Fassung des § 3 Abs 2 und 3 (§ 15 Abs 30: ab 1. Jänner 2027 neue Fassung). Standard 2026: Rechtslage
+      bis 31. Dezember 2026. Nicht das Jahr der Werte und nicht das des Kaufvertrags. -/
   vorgangJahr : Nat := 2026
   /-- Verwendungsanteil in Prozent eines Einsatzfahrzeugs der Feuerwehr: bis 31. Dezember 2026 § 3 Abs 3 Z 7
       (Vergütung), ab 1. Jänner 2027 § 3 Abs 2 Z 3 zweiter Gedankenstrich (Befreiung); `none`: kein solches

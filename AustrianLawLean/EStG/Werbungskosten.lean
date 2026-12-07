@@ -284,7 +284,9 @@ theorem mobiliar_hoechstens_300 (t a : Nat) : mobiliarCent t a ≤ 30000 := by
     Veranlagung für 2027, § 124b Z 497): Mobiliar für den Arbeitsplatz in der Wohnung bis 300 Euro je
     Kalenderjahr, wenn der Arbeitnehmer „auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
     berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat“ (Cent). Die Zahl der Telearbeitstage spielt keine
-    Rolle mehr. Das Modell kennt die Vereinbarung nur als Eingabe (`vereinbarung`). -/
+    Rolle mehr. Das Modell kennt die Vereinbarung nur als Eingabe (`vereinbarung`). Nicht modelliert: der Vortrag
+    des Überschreitungsbetrags ab dem Folgejahr und die Voraussetzung, dass keine Ausgaben für ein Arbeitszimmer
+    (§ 20 Abs 1 Z 2 lit d) berücksichtigt werden. -/
 def mobiliarCent2027 (vereinbarung : Bool) (ausgabenCent : Nat) : Nat :=
   if vereinbarung then min ausgabenCent 30000 else 0
 

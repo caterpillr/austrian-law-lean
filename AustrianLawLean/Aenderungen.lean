@@ -494,8 +494,8 @@ Wirtschaftsjahre anzuwenden, die nach dem 31. Dezember 2027 beginnen.“
 
 /-- Änderungstest 16 (KStG § 22 Abs 1 ab 1.1.2028, `NOR40269396` vs. `NOR40279875`): Bis 2027 gilt für jedes Einkommen
     23 % (2 000 000 Euro: 460 000 Euro Steuer); ab 2028 nur bis 1 000 000 Euro, für den Teil darüber 24 %
-    (2 000 000 Euro: 470 000 Euro). Genau an der Grenze (1 000 000 Euro) sind es 230 000 Euro, ein Euro darüber (100 Cent)
-    kostet 24 Cent mehr. Die Staffel setzt das Modell vereinfacht beim Jahr an (Wirtschaftsjahre, die nach dem
+    (2 000 000 Euro: 470 000 Euro). Genau an der Grenze (1 000 000 Euro) sind es 230 000 Euro; auf einen Euro darüber (100 Cent)
+    entfallen ab 2028 24 Cent Steuer, 2027 waren es 23 Cent. Die Staffel setzt das Modell vereinfacht beim Jahr an (Wirtschaftsjahre, die nach dem
     31. Dezember 2027 beginnen, nicht modelliert). -/
 theorem test_kstg_22_staffel_2028 :
     KStG.Koerperschaftsteuer.steuerJahr 2027 200000000 = some 46000000 ∧

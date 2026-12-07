@@ -72,8 +72,11 @@ gesehen) und `"KStG 1988 §22"`.
 * **Der Grundsatz ist ab 2024 gleich 23 % (`satz_ab_2024`)**, 2023 waren es 24 %. **Ab dem
   Veranlagungsjahr 2028 (BGBl. I Nr. 62/2026) gilt das nur noch bis 1 000 000 Euro Einkommen**, für
   Einkommensteile darüber 24 % (`satzObere`, `steuerJahr`); diese Fassung (`NOR40279875`) ist am
-  6. Dezember 2026 noch nicht in Kraft (§ 26c: Wirtschaftsjahre, die nach dem 31. Dezember 2027
-  beginnen).
+  6. Dezember 2026 noch nicht in Kraft. **Vereinfachung:** Das Gesetz knüpft nicht an das Veranlagungsjahr an,
+  sondern an den Beginn des Wirtschaftsjahres (§ 26c Z 102 lit a: Wirtschaftsjahre, die nach dem 31. Dezember
+  2027 beginnen); das Modell setzt die Staffel beim Jahr `jahr ≥ 2028` an. Gegenbeispiel: Ein abweichendes
+  Wirtschaftsjahr vom 1. 7. 2027 bis 30. 6. 2028 wird beim Kalenderjahr 2028 erfasst (§ 2 Abs 5 EStG), beginnt aber
+  vor dem 1. 1. 2028; für es gilt noch der Satz von 23 % ohne Staffel, `steuerJahr 2028` rechnet die Staffel.
 
 **Annahmen:** Beträge in Cent, Steuer auf volle Cent abgerundet (das Gesetz nennt hier keine Rundung;
 der Bescheid rundet nach § 39 Abs 3 EStG auf volle Euro, nicht modelliert). Das Einkommen ist eine
@@ -141,8 +144,9 @@ def einkommen (einkuenfte abzuege : Int) : Int := einkuenfte - abzuege
 def satz (jahr : Nat) : Option Nat :=
   if jahr = 2023 then some 24 else if 2024 ≤ jahr then some 23 else none
 
-/-- § 22 Abs 1 Satz 2 idF BGBl. I Nr. 62/2026 (ab dem Veranlagungsjahr 2028): Für Einkommensteile über
-    1 000 000 Euro erhöht sich der Satz auf 24 %. Vorher gibt es nur den Grundsatz. -/
+/-- § 22 Abs 1 Satz 2 idF BGBl. I Nr. 62/2026 (Wirtschaftsjahre, die nach dem 31. Dezember 2027 beginnen;
+    vereinfacht als Jahr ab 2028 angesetzt, abweichende Wirtschaftsjahre nicht modelliert): Für Einkommensteile
+    über 1 000 000 Euro erhöht sich der Satz auf 24 %. Vorher gibt es nur den Grundsatz. -/
 def satzObere (jahr : Nat) : Option Nat :=
   if 2028 ≤ jahr then some 24 else satz jahr
 
