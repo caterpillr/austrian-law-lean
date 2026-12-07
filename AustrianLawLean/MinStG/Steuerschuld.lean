@@ -101,9 +101,11 @@ Vergleich der Wortlaute, nicht Aussage der Rechtssätze.
 * VwGH Ro 2014/16/0070, 16. Dezember 2014, `ECLI:AT:VWGH:2014:RO2014160070.J01`: „Wenn der in Rede stehende Kraftstoff aus dem Tank
   der Tankstellenbetreiberin durch die mit "Diesel" gekennzeichnete Zapfsäule in einen Behälter des Kunden abgefüllt würde, würde
   dieser Kraftstoff als Treibstoff abgegeben; wenn dieser Behälter mit einem Motor in Verbindung stünde, würde der Kraftstoff
-  bereits als Treibstoff verwendet (§ 21 Abs. 6 MinStG).“ Das betrifft Kraftstoffe (§ 2 Abs 2), nicht Mineralöl nach § 2 Abs 1; die
-  Übertragung auf Diesel aus Mineralöl der Position 2710 wäre **Analogie** und wird nicht gezogen: Bei Mineralöl der Z 1 (Diesel) entsteht
-  die Steuerschuld bei der Entnahme aus dem Steuerlager, nicht an der Zapfsäule.
+  bereits als Treibstoff verwendet (§ 21 Abs. 6 MinStG).“ Die Ware war ein Erzeugnis der Unterposition 2710 19 99 (Schmieröl und andere Öle,
+  80 % Diesel): Der VwGH behandelt sie als „anderes Mineralöl“ nach § 2 Abs 8, auf das nach Satz 2 die Bestimmungen über Kraftstoffe
+  anzuwenden sind (Entscheidungstext, ECLI `…RO2014160070.L00`, nicht der Rechtssatz). Das betrifft also nicht Diesel der Unterposition
+  2710 19 43, der unter § 2 Abs 8 Z 2 fällt; die Übertragung auf ihn wäre **Analogie** und wird nicht gezogen: Bei Diesel entsteht
+  die Steuerschuld nach dem Wortlaut bei der Entnahme aus dem Steuerlager, nicht an der Zapfsäule.
 * VwGH Ra 2016/16/0087, 30. Mai 2017, `ECLI:AT:VWGH:2017:RA2016160087.L07`: „Ist der Steuerschuldner gemäß § 22 Abs. 1 Z 4 MinStG
   der Verwender (wenn Kraftstoff nicht im Rahmen eines Betriebes abgegeben wird, dessen Geschäftsleitung sich im Steuergebiet
   befindet, somit wenn der Kraftstoff nicht im Rahmen eines Betriebes, sondern durch einen "Privaten" oder im Rahmen eines
@@ -225,8 +227,8 @@ def zeitpunkt : Tatbestand → Zeitpunkt
 
 /-- Die Umstände, die die Steuerschuld hindern (§ 21 Abs 1 Z 5 Halbsatz 2, Abs 5). -/
 structure Umstaende where
-  /-- § 21 Abs 1 Z 5 Halbsatz 2 und Z 6: Für den Kraftstoff oder Heizstoff ist die Steuerschuld schon entstanden (Verwendung nach der
-      Abgabe). -/
+  /-- § 21 Abs 1 Z 5 Halbsatz 2 und Z 6, Abs 2 („Ist für Mineralöle die Steuerschuld nicht ... entstanden“): Für den Kraftstoff,
+      Heizstoff oder das Mineralöl ist die Steuerschuld schon entstanden (Verwendung nach der Abgabe oder Entnahme). -/
   bereitsVersteuert : Bool := false
   /-- § 21 Abs 5: Das Mineralöl ist vollständig zerstört oder unwiederbringlich verloren gegangen. -/
   zerstoertOderVerloren : Bool := false
@@ -235,7 +237,8 @@ structure Umstaende where
   deriving DecidableEq, Repr
 
 /-- § 21: Entsteht die Steuerschuld? Nach Abs 5 nie bei Zerstörung oder Verlust; nach Abs 1 Z 5 und 6 nicht, wenn sie für den
-    Kraftstoff oder Heizstoff schon entstanden ist; nach Z 6 und Abs 2 nicht bei steuerfreier Verwendung. -/
+    Kraftstoff oder Heizstoff schon entstanden ist; nach Z 6 und Abs 2 nicht bei steuerfreier Verwendung; nach Abs 2 auch nicht,
+    wenn die Steuerschuld für das Mineralöl schon entstanden ist. -/
 def entsteht (t : Tatbestand) (u : Umstaende) : Bool :=
   !u.zerstoertOderVerloren &&
     match t with
@@ -243,7 +246,7 @@ def entsteht (t : Tatbestand) (u : Umstaende) : Bool :=
     | .abgabeKraftOderHeizstoff => !u.bereitsVersteuert
     | .verwendungKraftOderHeizstoff => !u.bereitsVersteuert && !u.verwendungSteuerfrei
     | .einfuhr => true
-    | .verwendungMineralOel => !u.verwendungSteuerfrei
+    | .verwendungMineralOel => !u.bereitsVersteuert && !u.verwendungSteuerfrei
     | .herstellungOhneBewilligung => true
 
 /-- Wer als Steuerschuldner in Betracht kommt (§ 22 Abs 1, soweit modelliert). -/
@@ -310,8 +313,9 @@ structure Befreiungslage where
   eigenesRisiko : Bool := false
   /-- Z 2: Abgabe an ein Schifffahrtunternehmen für die gewerbsmäßige Beförderung auf Donau, Bodensee oder Neusiedlersee. -/
   schifffahrtGewerbsmaessig : Bool := false
-  /-- Z 2: Bei Gasöl als Schiffsbetriebsstoff ist es gekennzeichnetes Gasöl (§ 9). -/
-  schiffGasoelGekennzeichnet : Bool := true
+  /-- Z 2: Bei Gasöl als Schiffsbetriebsstoff ist es gekennzeichnetes Gasöl (§ 9). Vorgabe `false` wie bei allen Befreiungsvoraussetzungen:
+      Wer die Kennzeichnung nicht angibt, bekommt die Befreiung nicht. -/
+  schiffGasoelGekennzeichnet : Bool := false
   /-- Z 2: Der Schiffsbetriebsstoff ist Gasöl. -/
   schiffBetriebsstoffIstGasoel : Bool := false
   /-- Z 5 lit a: Abgabe an eine diplomatische oder konsularische Vertretung für Heizzwecke oder Dienstfahrzeuge. -/
@@ -375,9 +379,11 @@ def privatSteuerfrei (privat heizoel : Bool) (b : Behaelter) : Bool :=
 def antragRechtzeitig (verwendungJahr antragJahr : Nat) : Bool := decide (antragJahr ≤ verwendungJahr + 1)
 
 /-- § 5 Abs 1 Z 3: Wurde die Steuer nach einem höheren Satz entrichtet, als für die tatsächliche Verwendung vorgesehen ist, wird nur
-    die Steuerdifferenz erstattet oder vergütet (Cent je Menge). Ist der entrichtete Satz nicht höher, nichts. -/
+    die Steuerdifferenz erstattet oder vergütet (Cent je Menge). Ist der entrichtete Satz nicht höher, nichts. Die Differenz wird
+    aus dem Satzunterschied gerechnet und abgerundet (nicht als Unterschied zweier schon abgerundeter Steuerbeträge, der um einen
+    Cent zu hoch ausfallen kann); Rundung wie bei `steuerCent`. -/
 def steuerdifferenzCent (entrichtet vorgesehen : Satz) (menge : Nat) : Nat :=
-  steuerCent entrichtet menge - steuerCent vorgesehen menge
+  menge * (entrichtet.euroJe1000 - vorgesehen.euroJe1000) / 10
 
 /-- § 10 Abs 1 Satz 1 (Nachversteuerung bei verbotswidriger Verwendung von gekennzeichnetem Gasöl): Unterschiedsbetrag zwischen der
     nicht ermäßigten Steuer (Z 4 lit b: 425 Euro je 1 000 l) und der ermäßigten nach Z 5 (hier der Satz der Z 5 lit b, 128 Euro, bzw.
@@ -392,12 +398,14 @@ example : imSteuergebiet .bundesgebiet = true ∧ imSteuergebiet .jungholz = fal
     imSteuergebiet .mittelberg = false ∧ imSteuergebiet .ausland = false := by decide
 
 /-- Entstehung: bei Entnahme aus dem Steuerlager ja; bei Verlust nein; die Verwendung eines schon versteuerten Kraftstoffs nein;
-    die steuerfreie Verwendung nein. -/
+    die steuerfreie Verwendung nein; die Verwendung von Mineralöl nach Abs 2 nur, wenn die Steuerschuld noch nicht entstanden ist. -/
 example :
     entsteht .entnahmeSteuerlager {} = true ∧
     entsteht .entnahmeSteuerlager { zerstoertOderVerloren := true } = false ∧
     entsteht .verwendungKraftOderHeizstoff { bereitsVersteuert := true } = false ∧
     entsteht .verwendungMineralOel { verwendungSteuerfrei := true } = false ∧
+    entsteht .verwendungMineralOel { bereitsVersteuert := true } = false ∧
+    entsteht .verwendungMineralOel {} = true ∧
     entsteht .abgabeKraftOderHeizstoff {} = true ∧ entsteht .einfuhr {} = true := by decide
 
 /-- Schuldner: bei Entnahme der Steuerlagerinhaber (bei unrechtmäßiger zusätzlich der Wegbringer), bei Abgabe im Betrieb der
@@ -424,6 +432,10 @@ example :
                 schiffBetriebsstoffIstGasoel := true, schiffGasoelGekennzeichnet := true } = some .schifffahrt ∧
     befreiung { schifffahrtGewerbsmaessig := true, gewinnerzielung := true, eigenesRisiko := true,
                 schiffBetriebsstoffIstGasoel := true, schiffGasoelGekennzeichnet := false } = none ∧
+    befreiung { schifffahrtGewerbsmaessig := true, gewinnerzielung := true, eigenesRisiko := true,
+                schiffBetriebsstoffIstGasoel := true } = none ∧
+    befreiung { schifffahrtGewerbsmaessig := true, gewinnerzielung := true, eigenesRisiko := true,
+                schiffBetriebsstoffIstGasoel := false } = some .schifffahrt ∧
     befreiung { diplomatischeVertretung := true, gegenseitigkeit := true } = some .diplomatisch ∧
     befreiung { diplomatischeVertretung := true, gegenseitigkeit := false } = none ∧
     befreiung { ausschliesslichBiogen := true } = some .nurBiogen ∧
@@ -472,7 +484,8 @@ theorem zerstoert_keine_steuerschuld (t : Tatbestand) (u : Umstaende) (h : u.zer
   simp [entsteht, h]
 
 /-- Befund: Wer Mineralöl rechtmäßig aus einem Steuerlager entnimmt, löst die Steuerschuld im Zeitpunkt der Entnahme aus; der
-    Zeitpunkt ist `entnahme`, nicht die Abgabe an der Zapfsäule (§ 21 Abs 6 Z 1). -/
+    Zeitpunkt ist `entnahme`, nicht die Abgabe an der Zapfsäule (§ 21 Abs 6 Z 1). (Ausgewiesen: Das Theorem faltet die Tabelle
+    `zeitpunkt` auf; die Aussage steht in ihr.) -/
 theorem zeitpunkt_entnahme : zeitpunkt .entnahmeSteuerlager = .entnahme ∧ zeitpunkt .abgabeKraftOderHeizstoff = .abgabe := by
   decide
 
@@ -488,10 +501,10 @@ theorem kein_gewinn_keine_befreiung (l : Befreiungslage) (h : l.gewinnerzielung 
     luftfahrtBefreit l = false ∧ schifffahrtBefreit l = false := by
   simp [luftfahrtBefreit, schifffahrtBefreit, gewerbsmaessig, h]
 
-/-- Befund: Der befreite Anteil von Bio-ETBE und Bio-MTBE liegt unter 100 %, von anderen biogenen Stoffen bei 100 %. -/
-theorem biogen_befreiter_anteil (etbe mtbe : Bool) :
-    biogenBefreiterAnteil etbe mtbe ≤ 100 ∧ (etbe = false → mtbe = false → biogenBefreiterAnteil etbe mtbe = 100) := by
-  cases etbe <;> cases mtbe <;> decide
+/-- Befund: Der befreite Anteil von Bio-ETBE (37 %) und Bio-MTBE (22 %) liegt unter 100 %, von anderen biogenen Stoffen bei 100 %. -/
+theorem biogen_befreiter_anteil :
+    biogenBefreiterAnteil true false = 37 ∧ biogenBefreiterAnteil false true = 22 ∧ biogenBefreiterAnteil false false = 100 := by
+  decide
 
 /-- Befund: Privat aus dem Ausland steuerfrei (Haupt- oder Reservebehälter) und nicht steuerfrei (anderes Behältnis) kommen beide vor
     (Beispiel mit denselben übrigen Angaben). -/
@@ -502,11 +515,16 @@ theorem privat_kanister_nicht_frei (privat heizoel : Bool) : privatSteuerfrei pr
   simp [privatSteuerfrei]
 
 /-- Befund: Die Steuerdifferenz nach § 5 Abs 1 Z 3 ist nie größer als die entrichtete Steuer und null, wenn der vorgesehene Satz
-    nicht niedriger ist als der entrichtete. -/
+    nicht niedriger ist als der entrichtete. (Ausgewiesen: folgt aus der Definition `steuerdifferenzCent`; der Anspruch steht in
+    ihrer Form, der Satz zeigt nur die Grenzen.) -/
 theorem steuerdifferenz_hoechstens_entrichtet (e v : Satz) (m : Nat) :
-    steuerdifferenzCent e v m ≤ steuerCent e m := by
-  unfold steuerdifferenzCent
-  omega
+    steuerdifferenzCent e v m ≤ steuerCent e m ∧ (e.euroJe1000 ≤ v.euroJe1000 → steuerdifferenzCent e v m = 0) := by
+  unfold steuerdifferenzCent steuerCent
+  constructor
+  · exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
+  · intro h
+    have : e.euroJe1000 - v.euroJe1000 = 0 := by omega
+    simp [this]
 
 /-- Die Nachversteuerung ist bei Schwefelgehalt bis 10 mg/kg (Z 5 lit a) um 30 Euro je 1 000 l höher als bei Z 5 lit b
     (128 Euro): 327 gegenüber 297 Euro je 1 000 l. -/

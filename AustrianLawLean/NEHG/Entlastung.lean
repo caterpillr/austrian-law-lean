@@ -87,10 +87,12 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung.
 * Die Entlastung für energieintensive Betriebe (§ 26) und die weiteren Maßnahmen (§ 27), die Höhe der Mehrbelastung dort.
 * Der Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz), der Ausschluss wegen Unternehmen in Schwierigkeiten (§ 24 Abs 5) als
   Wertung der Beihilfenleitlinien (hier Eingabe `inSchwierigkeiten`), Rückforderungen und Strafen.
-* **Beihilfenrechtlicher Vorbehalt:** Nach § 34 Abs 7 treten § 24 Abs 2 und § 25 Abs 3 in der Fassung des Budgetbegleitgesetzes
+* **Beihilfenrechtlicher Vorbehalt (erfüllt):** Nach § 34 Abs 7 treten § 24 Abs 2 und § 25 Abs 3 in der Fassung des Budgetbegleitgesetzes
   2027-2028 erst mit Ablauf des Tages in Kraft, an dem die beihilfenrechtlichen Voraussetzungen vollständig erfüllt sind
-  (Kundmachung im Bundesgesetzblatt). Die Fassung im RIS (Inkrafttreten 6. November 2026) wird hier angewendet; die Kundmachung
-  selbst wurde nicht geprüft.
+  (Kundmachung im Bundesgesetzblatt). Die Kundmachung liegt vor: BGBl. I Nr. 102/2026 vom 5. November 2026 (Kundmachung des Bundesministers
+  für Finanzen) stellt fest, dass die beihilferechtlichen Voraussetzungen vollständig erfüllt sind (Freistellung nach Art. 44 der
+  Verordnung (EU) 651/2014 bei der Europäischen Kommission vorgenommen); § 24 Abs 2 und § 25 Abs 3 treten mit Ablauf dieses Tages in
+  Kraft, also ab 6. November 2026. Das Modell wendet die Fassung im RIS an (Stand 7. Dezember 2026), der Vorbehalt ist erfüllt.
 * Die Wirkung auf die Mineralölsteuer: Für Gasöl in der Land- und Forstwirtschaft gab es neben der Entlastung nach § 25 die
   temporäre Agrardieselvergütung nach § 7 MinStG (bis 2025, `MinStG.Agrardiesel`).
 

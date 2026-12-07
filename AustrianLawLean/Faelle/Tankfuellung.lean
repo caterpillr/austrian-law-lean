@@ -12,7 +12,8 @@ import AustrianLawLean.NEHG.Literpreis
 Sonja tankt am 15. Dezember 2026 an einer Tankstelle in Wien 40 Liter Diesel (mit Beimischung biogener Stoffe, 10 mg/kg Schwefel).
 Ohne Steuern und CO2-Kosten würde die Füllung 32 Euro kosten (fiktiver Produktpreis samt Marge). Ihr Partner Jonas tankt am selben
 Tag 40 Liter Benzin (E10) zu einem Produktpreis von 30 Euro. Am 8. Jänner 2027 tankt Sonja noch einmal 40 Liter, der Produktpreis
-ist gleich. Ihr Bruder Michael bewirtschaftet einen Bauernhof und tankt Diesel für die Traktoren.
+ist gleich. Der Diesel und das Benzin für die Dezemberfüllungen sind im Dezember 2026 aus dem Steuerlager entnommen worden, der
+Diesel für die Jännerfüllung im Jänner 2027. Ihr Bruder Michael bewirtschaftet einen Bauernhof und tankt Diesel für die Traktoren.
 
 Wie viel Mineralölsteuer, CO2-Kosten und Umsatzsteuer stecken in den Füllungen? Wer schuldet die Mineralölsteuer? Was ändert sich
 im Jänner? Was gilt für Michael?
@@ -43,7 +44,8 @@ und Schuldner (`MinStG.Steuerschuld`), CO2-Preis und Faktoren (`NEHG.Preis`), Pr
   Eingabe.
 * **Michael, der Landwirt (`michael_landwirt`):** Die Agrardieselvergütung von 7 Cent je Liter nach § 7 MinStG gab es nur bis
   Ende 2025. Für 2026 gibt es die Entlastung nach § 25 NEHG, aber der Betrag je Liter ist für 2026 und 2027 durch Verordnung
-  festzulegen und im RIS nicht kundgemacht. Für 2025 wären es für 1 000 pauschalierte Liter 70 Euro und 165 Euro gewesen. Michael
+  festzulegen; im RIS steht (7. Dezember 2026) kein Betrag, obwohl § 25 Abs 3 nach der Kundmachung BGBl. I Nr. 102/2026 seit
+  6. November 2026 gilt. Für 2025 wären es für 1 000 pauschalierte Liter 70 Euro und 165 Euro gewesen. Michael
   braucht für die Entlastung einen Antrag und ist als Betriebsinhaber berechtigt, Sonja als Privatperson nicht.
 
 ## Verwendete Normen
@@ -57,7 +59,10 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 
 * Alle Preisbestandteile außer Mineralölsteuer, CO2-Kosten und Umsatzsteuer (Marge, Vertrieb), Rabatte, Treibstoffkarten; dass der Verkäufer
   die Kosten in voller Höhe weitergibt, ist eine Annahme (die Zahlen sind fiktiv).
-* Die Rundung an der Zapfsäule (das Gesetz sagt nichts zur Rundung der Posten) und der Kauf in mehreren Teilmengen.
+* Die Rundung an der Zapfsäule (das Gesetz sagt nichts zur Rundung der Posten) und der Kauf in mehreren Teilmengen. § 204 BAO
+  (Beträge unter 0,5 Cent werden abgerundet, ab 0,5 Cent aufgerundet) rundet nur den festgesetzten oder selbstberechneten
+  Abgabenbetrag; das Modell rundet die Umsatzsteuer je Füllung ab (10,55 Euro, brutto 63,33 Euro). Kaufmännisch gerundet wären es
+  10,56 Euro und 63,34 Euro, im Jänner 2027 10,68 Euro und 64,06 Euro (Umsatzsteuer 10,676 Euro).
 * Der pauschalierte Verbrauch je Hektar (§ 25 Abs 4 NEHG) und das Verfahren der Entlastung (AMA, Mehrfachantrag).
 * Die Faktoren der Überführungsphase: Anlage 3 nennt keine Faktoren, das Modell rechnet mit Anlage 1 (Annahme 1 in `NEHG.Preis`).
 * Der Weg vom Steuerlager zur Zapfsäule (Steueraussetzung, registrierte Empfänger) und die Steuerlagerinhaber im Einzelnen.

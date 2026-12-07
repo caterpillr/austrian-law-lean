@@ -4,7 +4,9 @@
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (und vom 2. Jänner 2027, in den hier genutzten Bestimmungen unverändert),
 CC BY 4.0. Nationales Emissionszertifikatehandelsgesetz 2022 (NEHG 2022, BGBl. I Nr. 10/2022) § 1 (`NOR40279927`), § 3
 (`NOR40262209`), § 9 (`NOR40279928`), § 10 (`NOR40262181`), § 11 (`NOR40242272`), § 19 (`NOR40262210`), § 21 (`NOR40242282`),
-Anlage 1 (`NOR40262200`), Anlage 3 (`NOR40262201`).
+Anlage 1 (`NOR40262200`), Anlage 3 (`NOR40262201`). § 1 und § 9 haben ihren Wortlaut (Überführung ins EU ETS II ab 2028, Handel bis
+31. Dezember 2027) durch das Bundesgesetz BGBl. I Nr. 62/2026 (Art 45) erhalten (gelesen im Bundesgesetzblatt, nicht nur in der
+konsolidierten Fassung).
 
 ## Zitate
 
@@ -57,7 +59,9 @@ Beträgen des Ausgabewerts, zur Überführungsphase oder zu den Emissionsfaktore
   (55 Euro). Der Handel läuft nach § 9 bis 31. Dezember 2027 („fortgesetzt“, Überführungsphase seit 1. Jänner 2025), und für den
   Fall der Fortsetzung ordnet § 19 Satz 2 „den in § 10 für das Jahr 2025 festgesetzten Wert“ an: 55 Euro je Tonne, für 2026 und
   2027 gleich. Das ist eine Lesart des Wortlauts, keine Aussage einer Entscheidung. Einen Betrag mit höherem Wert für 2026 oder 2027
-  enthält die geltende Fassung nicht.
+  enthält die geltende Fassung nicht. Eine Kundmachung nach dem Preisstabilitätsmechanismus (§ 10 Abs 2) ist im RIS nur für 2023
+  zu finden (BGBl. II Nr. 460/2022, Anmerkung zu § 10 Abs 1); für 2024 bis 2027 wurde keine gefunden (Suche nach Verordnungen
+  zum NEHG 2022, Stand 7. Dezember 2026).
 * **Der Preis steigt von 2022 bis 2025 und bleibt dann gleich (`ausgabewert_staffel`, `ausgabewert_nie_sinkt`):** 30, 32,5 (nicht
   35: Anmerkung zu § 10 Abs 1, Verordnung BGBl. II Nr. 460/2022), 45, 55 Euro je Tonne CO2.
 * **Biogene Beimischung senkt den Faktor (`bio_faktor_kleiner`):** Benzin mit mehr als 4,6 % biogenen Stoffen 2,27 statt 2,38 kg

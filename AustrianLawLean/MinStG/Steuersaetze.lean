@@ -5,7 +5,7 @@ Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Mineralölsteuer
 Mineralölsteuergesetz 1995, BGBl. Nr. 630/1994) § 3 (`NOR40240630`, gilt unverändert am 2. Jänner 2027 und am 2. Jänner 2028),
 § 64 (`NOR40280882`, nur bis 31. Dezember 2026; in der Fassung vom 15. Oktober 2026 `NOR40280881`), § 63 Abs 11 und 12
 (`NOR40280880`); Preisgesetz 1992 Art 2 § 5aa (`NOR40276771`); Treibstoffpreisabfederungsverordnungen BGBl. II Nr. 81/2026
-(April, `NOR40276920`), Nr. 110/2026 (Mai, `NOR40277640`), Nr. 129/2026 (Juni, `NOR40278283`), Nr. 159/2026 (Juli,
+(April, `NOR40276920`; hebt die Verordnung BGBl. II Nr. 78/2026 vom selben Tag mit § 4 auf, die denselben Zeitraum betraf), Nr. 110/2026 (Mai, `NOR40277640`), Nr. 129/2026 (Juni, `NOR40278283`), Nr. 159/2026 (Juli,
 `NOR40278830`), Nr. 229/2026 (August, `NOR40280386`), Nr. 262/2026 (September, `NOR40280610`), Nr. 289/2026 (Oktober,
 `NOR40281012`), Nr. 316/2026 (November, `NOR40281681`) und Nr. 334/2026 (Dezember, `NOR40282072`, Schlussbestimmung § 3 `NOR40282073`).
 
@@ -119,7 +119,9 @@ Bio-Gehalt der Z 1 und 4, ist hier **Analogie** (die Worte „sofern gleichmäß
   Satzes von Gasöl für den Antrieb (397 oder 425 Euro).
 
 **Annahme:** Steuer in ganzen Cent, abgerundet: `menge * euroJe1000 / 10` (1 000 Einheiten zu `euroJe1000` Euro sind
-`euroJe1000 * 100` Cent). Das Gesetz sagt nichts zur Rundung der Steuer kleiner Mengen. Das Modell nimmt als Menge ganze
+`euroJe1000 * 100` Cent). Das MinStG sagt nichts zur Rundung der Steuer kleiner Mengen; § 204 BAO (Beträge unter 0,5 Cent werden abgerundet, ab 0,5 Cent aufgerundet, Abs 1; für die Selbstberechnung sinngemäß, Abs 2) rundet den festgesetzten oder
+selbstberechneten Abgabenbetrag (die Summe), nicht jede Menge einzeln; das Modell rundet je Menge ab und weicht bei Bruchteilen
+eines Cent bis zu einem Cent nach unten ab. Das Modell nimmt als Menge ganze
 Liter bzw. Kilogramm. Der anrechenbare Bio-Gehalt (Liter je 1 000 l) ist Eingabe; Abs 1a (Anrechnung von Bio-ETBE mit 37 %
 und Bio-MTBE mit 22 %) steht als Rechenregel `anrechenbarerBioGehalt`. Ob eine Verordnung nach § 5aa Preisgesetz erlassen
 wurde, ist Eingabe (`preisgesetzVerordnung`); die Verordnungen der Monate gelten nach ihrem § 3 nur unter dieser Voraussetzung.
@@ -402,7 +404,9 @@ theorem jaenner_2027_teurer :
 
 /-- Befund: Für den Satz zählt der Monat der Entstehung der Steuerschuld: Wer im Jänner 2027 tankt, aber Diesel, dessen
     Steuerschuld im Dezember 2026 entstanden ist, tankt zum Dezembersatz. Das Modell nimmt als Zeitpunkt (Jahr, Monat) der
-    Steuerschuld; dass das Tankdatum nicht eingeht, zeigt der Satz an der Signatur: `satzAm` hat kein Tankdatum. -/
+    Steuerschuld. Der Satz zeigt nur, dass sich Dezember und Jänner unterscheiden; dass das Tankdatum nicht eingeht, steht in der
+    Signatur von `satzAm` (kein Tankdatum) und im Wortlaut der Verordnungen („für das die Steuerschuld … entsteht“), nicht im
+    Beweis. -/
 theorem stichtag_ist_steuerschuld :
     satzAm 2026 12 true .gasoel .treibstoff ausreichend ≠ satzAm 2027 1 true .gasoel .treibstoff ausreichend := by
   decide

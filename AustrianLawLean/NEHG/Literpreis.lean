@@ -46,7 +46,10 @@ Annahme 2).
 
 **Annahme 2 (Rundung):** Die Mineralölsteuer wird auf die Menge in ganzen Cent abgerundet (`MinStG.Steuersaetze.steuerCent`), die
 CO2-Kosten ebenso (`NEHG.Preis.kostenCent`), die Umsatzsteuer vom Nettobetrag in ganzen Cent abgerundet
-(`UStG.Steuersatz.steuer`). Das Gesetz regelt die Rundung der Einzelposten an der Zapfsäule nicht.
+(`UStG.Steuersatz.steuer`). Das Gesetz regelt die Rundung der Einzelposten an der Zapfsäule nicht. § 204 BAO (Beträge unter 0,5 Cent werden abgerundet, ab 0,5 Cent aufgerundet, Abs 1; für die Selbstberechnung sinngemäß, Abs 2) gilt für den festgesetzten oder
+selbstberechneten Abgabenbetrag, bei der Mineralölsteuer also für die Summe der Steuerschuld des Steuerlagerinhabers, nicht je
+Füllung; er ist nicht die Regel für den Preis an der Zapfsäule. Das Modell rundet je Füllung ab; kaufmännisch gerundet wäre die
+Umsatzsteuer der Beispielfüllung 10,56 statt 10,55 Euro (10,556) und der Bruttopreis 63,34 statt 63,33 Euro.
 
 **Annahme 3 (Beschaffenheit):** Der Gehalt an biogenen Stoffen in Liter je 1 000 l (`Beschaffenheit.biogenLiterJe1000`) wird für
 beides verwendet: die Begünstigung nach § 3 MinStG (mindestens 46 bzw. 66 l) und die Wahl des Faktors in Anlage 1 NEHG (mehr als 46
@@ -138,8 +141,8 @@ theorem brutto_ist_summe (f : Tankfuellung) :
   simp [bruttoCent, ustCent, nettoCent, UStG.Steuersatz.brutto]
 
 /-- Befund: Die Umsatzsteuer wird auf die Summe aus Produktpreis, Mineralölsteuer und CO2-Kosten erhoben (nicht nur auf den
-    Produktpreis): Sie ist nie kleiner als die Umsatzsteuer auf den Produktpreis allein, und bei positiven Abgaben im Beispiel
-    größer. -/
+    Produktpreis): Sie ist nie kleiner als die Umsatzsteuer auf den Produktpreis allein; dass sie bei positiven Abgaben größer ist, zeigt
+    `diesel_dezember_2026_ust_groesser`. -/
 theorem ust_auf_summe (f : Tankfuellung) :
     ustCent f = UStG.Steuersatz.steuer .normal (f.produktCent + abgabenCent f) ∧
     UStG.Steuersatz.steuer .normal f.produktCent ≤ ustCent f := by
@@ -153,6 +156,12 @@ theorem ust_auf_summe (f : Tankfuellung) :
 theorem diesel_dezember_2026 :
     moestCent diesel40Dezember = 1528 ∧ co2Cent diesel40Dezember = 550 ∧ nettoCent diesel40Dezember = 5278 ∧
     ustCent diesel40Dezember = 1055 ∧ bruttoCent diesel40Dezember = 6333 := by
+  decide
+
+/-- Beispiel: Auf den Produktpreis allein (32 Euro) wären 6,40 Euro Umsatzsteuer, auf die Summe sind es 10,55 Euro. -/
+theorem diesel_dezember_2026_ust_groesser :
+    UStG.Steuersatz.steuer .normal diesel40Dezember.produktCent = 640 ∧
+    UStG.Steuersatz.steuer .normal diesel40Dezember.produktCent < ustCent diesel40Dezember := by
   decide
 
 /-- Beispiel Jänner 2027, dieselbe Füllung: Mineralölsteuer 15,88 Euro (397 Euro je 1 000 l), CO2 gleich 5,50 Euro, Netto 53,38

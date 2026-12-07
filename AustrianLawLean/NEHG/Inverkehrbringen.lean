@@ -54,6 +54,11 @@ auf die § 2 NEHG verweist, siehe `MinStG.Steuerschuld` (VwGH Ro 2023/16/0006 zu
 * **Registrierung vor dem Inverkehrbringen (`registrierung_vier_monate`):** Der Antrag ist grundsätzlich vier Monate vor Aufnahme
   der Tätigkeit zu stellen; die Behörde kann eine andere Frist setzen (Eingabe `andereFrist`).
 
+**Annahme (Inverkehrbringen):** § 2 Abs 2 Z 1 lit a nennt die „ordnungsgemäße Entnahme“ aus dem Steueraussetzungsverfahren; ob eine
+unrechtmäßige Wegbringung oder Entnahme (§ 21 Abs 1 Z 1 MinStG, Schuldner nach § 22 Abs 1 Z 1 auch der Wegbringer) darunter fällt,
+sagt der Wortlaut nicht; lit b nennt § 21 Abs 1 Z 1 nicht. Das Modell setzt das Inverkehrbringen mit der Entstehung der Steuerschuld
+gleich (`inVerkehr`) und beurteilt „ordnungsgemäß“ nicht. Keine Entscheidung dazu im RIS gefunden.
+
 ## Nicht modelliert
 
 * § 2 Abs 2 Z 1 lit b (bestimmungswidrige Verwendung und Unregelmäßigkeiten nach § 17 Abs 3, § 21 Abs 1 Z 2 bis 4, § 38 Abs 2,
@@ -76,7 +81,8 @@ def imGeltungsbereich (o : Ort) : Bool := imSteuergebiet o
 
 /-- § 2 Abs 2 Z 1 lit a und c: in Verkehr gebracht, wenn in einem der modellierten Tatbestände des § 21 MinStG die Steuerschuld
     entsteht und der Ort im Geltungsbereich liegt. Alle Tatbestände von `Tatbestand` sind unter lit a (Z 1, 7, Abs 2, Abs 3)
-    oder lit c (Z 5 und 6) genannt. -/
+    oder lit c (Z 5 und 6) genannt. Das Modell prüft die „ordnungsgemäße“ Entnahme (lit a) nicht gesondert: Eine unrechtmäßige
+    Wegbringung nach § 21 Abs 1 Z 1 MinStG gilt hier ebenfalls als Inverkehrbringen (Deutung, siehe Annahme). -/
 def inVerkehr (o : Ort) (t : Tatbestand) (u : Umstaende) : Bool := imGeltungsbereich o && entsteht t u
 
 /-- § 3 Abs 1 Z 4: Handelsteilnehmer sind die Steuerschuldner nach MinStG (`schuldner`). -/
@@ -126,7 +132,8 @@ example :
 /-! ## Sätze -/
 
 /-- Befund: Handelsteilnehmer sind genau die Steuerschuldner; bei rechtmäßiger Entnahme aus dem Steuerlager nur der
-    Steuerlagerinhaber. -/
+    Steuerlagerinhaber. (Ausgewiesen: Das ist `rfl`; § 3 Abs 1 Z 4 NEHG ist als Verweis auf `schuldner` modelliert, der Satz zeigt
+    nur die Modellierung.) -/
 theorem handelsteilnehmer_ist_steuerschuldner (t : Tatbestand) (a b : Bool) :
     handelsteilnehmer t a b = schuldner t a b := rfl
 
@@ -136,7 +143,8 @@ theorem tankkunde_nie_handelsteilnehmer (b : Bool) :
   tankkunde_nicht_schuldner_bei_entnahme b
 
 /-- Befund: Im Geltungsbereich ist ein Energieträger genau dann in Verkehr gebracht, wenn die Steuerschuld entsteht; außerhalb
-    nie. Verlust oder Zerstörung (§ 21 Abs 5 MinStG) verhindert es. -/
+    nie. Verlust oder Zerstörung (§ 21 Abs 5 MinStG) verhindert es. (Ausgewiesen: Faltet `inVerkehr` auf, das so definiert ist; der
+    Satz dokumentiert die Gleichsetzung, siehe Annahme.) -/
 theorem inVerkehr_gleich_entsteht (t : Tatbestand) (u : Umstaende) :
     inVerkehr .bundesgebiet t u = entsteht t u ∧ (∀ o, imSteuergebiet o = false → inVerkehr o t u = false) := by
   refine ⟨by simp [inVerkehr, imGeltungsbereich, imSteuergebiet], ?_⟩
@@ -144,7 +152,9 @@ theorem inVerkehr_gleich_entsteht (t : Tatbestand) (u : Umstaende) :
   simp [inVerkehr, imGeltungsbereich, h]
 
 /-- Befund: Jeder Befreiungsgrund des MinStG im Modell hat eine Ziffer in § 22 Abs 1 NEHG (1, 2, 5, 6 oder 9): Wer nach MinStG
-    befreit ist, ist auch von der Abgabe der Zertifikate ausgenommen. -/
+    befreit ist, ist auch von der Abgabe der Zertifikate ausgenommen. (Ausgewiesen: Folgt aus der Wertetabelle `ziffer`; die
+    inhaltliche Gleichheit der Befreiungstatbestände steht im Wortlaut des § 22 Abs 1 NEHG, der Satz zeigt nur, dass jedem
+    modellierten Grund eine Ziffer zugeordnet ist.) -/
 theorem befreiung_gleich_ausgenommen (l : Befreiungslage) (g : Befreiungsgrund) (h : befreiung l = some g) :
     ziffer g = 1 ∨ ziffer g = 2 ∨ ziffer g = 5 ∨ ziffer g = 6 ∨ ziffer g = 9 := by
   cases g <;> simp [ziffer]

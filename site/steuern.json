@@ -661,7 +661,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282072/NOR40282072.html"
    }
   ],
-  "satz": "für 1 000 l Benzin mit einem Gehalt an biogenen Stoffen von mindestens 46 l und höchstens 10 mg/kg Schwefel 482 Euro, sonst 515 Euro (§ 3 Abs 1 Z 1); Gasöl 397 Euro, sonst 425 Euro (Z 4); weitere Sätze für andere Mineralöle im Gesetz. Vorübergehend (§ 64, Verordnungen nach § 5aa Preisgesetz 1992): für Mineralöl, dessen Steuerschuld im Dezember 2026 entsteht, 467 Euro je 1 000 l Benzin und 382 Euro je 1 000 l Gasöl (BGBl. II Nr. 334/2026); § 64 gilt nur bis 31. 12. 2026, ab 1. 1. 2027 gelten wieder 482 und 397 Euro – Stand RIS 7. 12. 2026",
+  "satz": "für 1 000 l Benzin mit einem Gehalt an biogenen Stoffen von mindestens 46 l und höchstens 10 mg/kg Schwefel 482 Euro, sonst 515 Euro (§ 3 Abs 1 Z 1); Gasöl 397 Euro, sonst 425 Euro (Z 4); weitere Sätze für andere Mineralöle im Gesetz. Vorübergehend (§ 64, Verordnungen nach § 5aa Preisgesetz 1992, nur für die Sätze mit Beimischung und niedrigem Schwefelgehalt, § 3 Abs 1 Z 1 lit a und Z 4 lit a): für Mineralöl, dessen Steuerschuld im Dezember 2026 entsteht, 467 Euro je 1 000 l Benzin und 382 Euro je 1 000 l Gasöl (BGBl. II Nr. 334/2026); § 64 gilt nur bis 31. 12. 2026, ab 1. 1. 2027 gelten wieder 482 und 397 Euro – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/MinStG/Steuersaetze.lean",
    "AustrianLawLean/MinStG/Steuerschuld.lean",
@@ -894,7 +894,7 @@
    "AustrianLawLean/NEHG/Literpreis.lean"
   ],
   "satzname": "ausgabewert",
-  "anmerkung": "Das Gesetz führt den nationalen Zertifikatehandel für Treibhausgasemissionen stufenweise ein (§ 1: Ziel; ab 2028 soll er in das EU ETS II überführt werden). Handelsteilnehmer ist, wer die Mineralölsteuer (oder Erdgas- und Kohleabgabe) schuldet (§ 3 Abs 1 Z 4), nicht der Tankkunde; die Kosten je Liter sind eine Rechnung des Modells (Ausgabewert mal Faktor), nicht Gesetzestext. Die Faktoren der Anlage 1 gelten dem Wortlaut nach nur für die Einführungsphase bis 2024; für ab 2025 verweist das Gesetz auf IPCC-Leitlinien (Anlage 3 ohne Faktoren). Entlastung der Land- und Forstwirtschaft nach § 25 für Gasöl (2025: 16,50 Cent je Liter; für 2026 und 2027 durch Verordnung festzulegen, im RIS nicht kundgemacht). Ob die Zertifikatspflicht eine Abgabe im Sinn der BAO ist, wurde nicht geprüft; die FAG 2024 führt die Bepreisung unter den ausschließlichen Bundesabgaben.",
+  "anmerkung": "Das Gesetz führt den nationalen Zertifikatehandel für Treibhausgasemissionen stufenweise ein (§ 1: Ziel; ab 2028 soll er in das EU ETS II überführt werden). Handelsteilnehmer ist, wer die Mineralölsteuer (oder Erdgas- und Kohleabgabe) schuldet (§ 3 Abs 1 Z 4), nicht der Tankkunde; die Kosten je Liter sind eine Rechnung des Modells (Ausgabewert mal Faktor), nicht Gesetzestext. Die Faktoren der Anlage 1 gelten dem Wortlaut nach nur für die Einführungsphase bis 2024; für ab 2025 verweist das Gesetz auf IPCC-Leitlinien (Anlage 3 ohne Faktoren). Entlastung der Land- und Forstwirtschaft nach § 25 für Gasöl (2025: 16,50 Cent je Liter; für 2026 und 2027 durch Verordnung festzulegen, im RIS steht dazu kein Betrag; die Regelung gilt nach der Kundmachung BGBl. I Nr. 102/2026 seit 6. 11. 2026). Ob die Zertifikatspflicht eine Abgabe im Sinn der BAO ist, wurde nicht geprüft; die FAG 2024 führt die Bepreisung unter den ausschließlichen Bundesabgaben.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Nationaler Emissionszertifikatehandel)"
  },
  {

@@ -19357,7 +19357,9 @@
       "nummer": "204",
       "dokumentnummer": "NOR40246305",
       "dateien": [
-        "AustrianLawLean/ErbStG/Altrecht.lean"
+        "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean",
+        "AustrianLawLean/NEHG/Literpreis.lean"
       ],
       "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
     },

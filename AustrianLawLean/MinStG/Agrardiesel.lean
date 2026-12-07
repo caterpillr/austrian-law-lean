@@ -38,8 +38,9 @@ RIS die Norm für das ganze Gesetz): je 0 Treffer. Keine Entscheidung zur Agrard
   Land- und Forstwirtschaft bleibt die Entlastung nach § 25 NEHG 2022 (`NEHG.Entlastung`).
 * **Sieben Cent je Liter, pauschal (`verguetung_beispiele`):** 0,07 Euro je Liter ist der Betrag je pauschaliertem Liter, nicht je
   getanktem Liter (Abs 5).
-* **Grenze und Kürzung (`kuerzung_im_zeitraum`):** Für die Zeiträume I und II gemeinsam 45 Millionen Euro, für III 30 Millionen
-  Euro; darüber wird aliquot gekürzt (wie `NEHG.Entlastung.gekuerzt`).
+* **Grenze und Kürzung (`kuerzung_im_zeitraum`, `kuerzung_zeitraeume_eins_zwei`):** Für die Zeiträume I und II gemeinsam 45 Millionen
+  Euro (eine Grenze für beide, die Summe beider Zeiträume ist zu kürzen), für III 30 Millionen Euro; darüber wird aliquot gekürzt
+  (wie `NEHG.Entlastung.gekuerzt`).
 * **Beide Vergütungen in einem Jahr (`beide_massnahmen_2025`):** Das Modell schließt die Vergütung nach § 7 MinStG und die
   Entlastung nach § 25 NEHG nicht gegeneinander aus: § 24 Abs 4 NEHG schließt nur die Maßnahmen der §§ 25 bis 27 NEHG gegeneinander
   aus, § 7 MinStG gehört nicht dazu. Für 2025 ergeben die beiden Beträge zusammen 23,5 Cent je pauschaliertem Liter. Ob eine
@@ -79,7 +80,9 @@ def zeitraum (jahr monat : Nat) : Option Zeitraum :=
 /-- § 7 Abs 1: die Vergütung in Cent je pauschaliertem Liter: 0,07 Euro sind 7 Cent. -/
 def centJeLiter : Nat := 7
 
-/-- § 7 Abs 4: die Obergrenze in Cent: für I und II zusammen 45 Millionen Euro, für III 30 Millionen Euro. -/
+/-- § 7 Abs 4: die Obergrenze in Cent: für I und II **zusammen** 45 Millionen Euro, für III 30 Millionen Euro. Der Wert für `eins`
+    und `zwei` ist dieselbe gemeinsame Grenze, nicht je Zeitraum: Für die Kürzung ist die Summe der beantragten Beträge beider
+    Zeiträume zu übergeben (siehe `kuerzung_zeitraeume_eins_zwei`). -/
 def obergrenzeCent : Zeitraum → Nat
   | .eins => 4500000000
   | .zwei => 4500000000
@@ -114,6 +117,15 @@ theorem keine_verguetung_ab_2026 (jahr monat : Nat) (h : 2026 ≤ jahr) : zeitra
 theorem verguetung_beispiele :
     verguetungCent true 10000 = 70000 ∧ verguetungCent false 10000 = 0 ∧
     auszahlung 2000 = 2000 ∧ auszahlung 1999 = 0 := by
+  decide
+
+/-- Befund: Für I und II gilt eine gemeinsame Grenze von 45 Millionen Euro: Bei beantragten 30 Millionen Euro im Zeitraum I und 60
+    Millionen Euro im Zeitraum II (zusammen 90 Millionen) bekommt ein Antragsteller von 1 000 Euro (100 000 Cent) die Hälfte,
+    500 Euro, in beiden Zeiträumen; würde jeder Zeitraum für sich geprüft, bekäme er im Zeitraum I alles. -/
+theorem kuerzung_zeitraeume_eins_zwei :
+    NEHG.Entlastung.gekuerzt (3000000000 + 6000000000) (obergrenzeCent .eins) 100000 = 50000 ∧
+    obergrenzeCent .eins = obergrenzeCent .zwei ∧
+    NEHG.Entlastung.gekuerzt 3000000000 (obergrenzeCent .eins) 100000 = 100000 := by
   decide
 
 /-- Befund: Die Kürzung wirkt wie bei der Entlastung nach NEHG: Bei 60 Millionen Euro beantragter Summe im Zeitraum III (Grenze 30
