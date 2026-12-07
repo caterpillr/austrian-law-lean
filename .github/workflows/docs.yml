@@ -80,7 +80,8 @@ jobs:
       - name: Webseite bauen
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
-          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --leanviz "$LEANVIZ_SITE"
+          lake env lean --run verify/ApiIndex.lean > "$RUNNER_TEMP/api-index.tsv"
+          python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE"
           du -sh _site
       - uses: actions/upload-pages-artifact@v3
         with:

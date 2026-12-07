@@ -22,3 +22,7 @@ jobs:
         run: lake env lean verify/Axioms.lean
       - name: Offline-Tests für RIS-Werkzeug und stand.json
         run: python3 verify/test_ris.py -v
+      - name: Verweise der Webseite auf die API prüfen (jeder Name im Text existiert)
+        run: |
+          python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
+          verify/check_links.sh

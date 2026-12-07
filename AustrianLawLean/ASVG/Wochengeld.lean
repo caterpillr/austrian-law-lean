@@ -165,7 +165,7 @@ sofern dieser Urlaub die Dauer eines Monats überschreitet.“ Der Entscheidungs
 2.1) stützt sich auf die VO 883/2004: „liegt ein grenzüberschreitender Sachverhalt im Sinn des Art 2 Abs 1
 VO 883/2004 vor“.
 
-**Modell:** `Beobachtung.auslandsTage` zählt als neutrale Zeit (`neutraleTage`); der bloße Wortlaut würde sie
+**Modell:** `Beobachtung.auslandsTage` zählt als neutrale Zeit (`Wochengeld.neutraleTage`); der bloße Wortlaut würde sie
 mitzählen (`neutraleTageWortlaut`). Der Unterschied: `ausland_ne_wortlaut`. Die Ausnahme (Urlaub ohne
 Entgelt über einen Monat) ist nicht modelliert.
 

@@ -1,0 +1,8 @@
+# Namen in Inline-Code, die wie Deklarationsnamen aussehen, aber keine sind. `site/build.py` meldet jeden
+# anderen Namen in der Form eines Deklarationsnamens (snake_case, camelCase, Typ.name), den es in der API
+# nicht gibt (Datei verify/ApiIndex.lean erzeugt die Liste), als Fehler. Hier stehen die Ausnahmen, eine je Zeile,
+# jeweils mit Grund.
+native_decide  # Lean-Taktik, hier als verbotene Taktik genannt
+kVorher  # Variable im Text zu einer Spannung, keine Deklaration
+kNachher  # Variable im Text zu einer Spannung, keine Deklaration
+lebensbeduerfnisseNichtGefaehrdet  # Parameter eines Falls (Feld im Text), keine eigene Deklaration

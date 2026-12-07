@@ -24,6 +24,12 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
+Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
+(`mietzins_monoton`, `MRG.Mietzins`), wird mit `--api-index` (Datei aus `verify/ApiIndex.lean`) beim Bauen
+aufgelöst und zu einem relativen Link auf die API-Dokumentation (`docs/…#Name`). Existiert der Name nicht mehr
+oder ist er mehrdeutig, bricht der Bau mit einer Fehlerliste ab (Ausnahmen: `site/code-ohne-api.txt`).
+Mit `--api-docs` wird zusätzlich geprüft, dass die Anker in der erzeugten doc-gen4-Seite stehen.
+
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
 der Seite, andere relative Links zeigen auf das Repository auf GitHub.
 
@@ -41,6 +47,7 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
 
 import markdown
@@ -226,7 +233,8 @@ def spannung_seiten() -> list[dict]:
               f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
         gruppe = modul_thema(e["datei"])
         eintraege.append({"sort_key": (gruppe, 0, modul, e["titel"]), "titel": e["titel"],
-                          "kurz": f"{modul} · {art_text}", "rel_url": f"spannungen/{slug}.html", "md": md})
+                          "kurz": f"{modul} · {art_text}", "rel_url": f"spannungen/{slug}.html", "md": md,
+                          "quelle_datei": e["datei"]})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
@@ -362,7 +370,185 @@ def ris_links(body: str) -> str:
     return "".join(teile)
 
 
-def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]:
+# --- Verweise auf die API ------------------------------------------------------------------------------
+
+DATEIARTIG = re.compile(r"\.(lean|md|py|sh|json|tsv|tex|yml|yaml|html|css|toml|txt|js|pdf|png|svg)$")
+NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_'.]*")
+# Ein Name, der nach einem Deklarationsnamen aussieht (snake_case, camelCase, `Typ.name`); nur für solche ist
+# ein nicht auffindbarer Name ein Fehler. Einzelne Wörter (`Art`, `Lesart`, Gesetzeskürzel) werden verlinkt,
+# wenn es sie gibt, sonst nicht beanstandet.
+NAMENSFORM = re.compile(r"_|^[a-z][A-Za-z0-9]*[A-Z]|^[A-Z][A-Za-z0-9]*\.[A-Za-z_]")
+KEIN_API_NAME = re.compile(r"[A-Z]{2,6}_?\d[A-Za-z0-9_]*")  # Dokumentnummern des RIS (NOR…, JWR_…, JJT_…)
+CODE_EINHEIT = re.compile(r"(<pre\b.*?</pre>|<a\b.*?</a>|<code>.*?</code>)", re.S)
+
+
+class ApiIndex:
+    """Die Deklarationen der Bibliothek und ihrer Abhängigkeiten (`verify/ApiIndex.lean`) und ihre Stelle in der
+    API-Dokumentation. `verweis` liefert den relativen Link oder wirft `KeyError`, wenn der Name nicht (mehr)
+    existiert; mit `docs` wird zusätzlich geprüft, dass die Dokumentation die Deklaration wirklich enthält."""
+
+    def __init__(self, tsv: Path, docs: Path | None):
+        self.modul: dict[str, str] = {}
+        self.module: set[str] = set()
+        for zeile in tsv.read_text(encoding="utf-8").splitlines():
+            name, _, rest = zeile.partition("\t")
+            modul, _, art = rest.partition("\t")
+            if name and modul and art == "modul":
+                self.module.add(name)
+            elif name and modul:
+                self.modul[name] = modul
+        self.module_suffix: dict[str, list[str]] = {}
+        for name in self.module:
+            if name.startswith("AustrianLawLean."):
+                teile = name.split(".")
+                for i in range(1, len(teile)):
+                    self.module_suffix.setdefault(".".join(teile[i:]), []).append(name)
+        self.suffix: dict[str, list[str]] = {}
+        for name in self.modul:
+            if name.startswith("AustrianLawLean."):
+                teile = name.split(".")
+                for i in range(1, len(teile)):
+                    self.suffix.setdefault(".".join(teile[i:]), []).append(name)
+        self.docs = docs
+        self._anker: dict[str, set[str]] = {}
+
+    def kandidaten(self, text: str) -> list[str]:
+        """Alle Deklarationen, die `text` bezeichnen kann: der volle Name oder ein Ende eines Namens der Bibliothek."""
+        if text in self.modul:
+            return [text]
+        return self.suffix.get(text, [])
+
+    def module_zu(self, text: str) -> list[str]:
+        """Die Module, die `text` bezeichnen kann (voller Modulname oder ein Ende davon, etwa `MRG.Mietzins`)."""
+        if text in self.module:
+            return [text]
+        return self.module_suffix.get(text, [])
+
+    def anker_vorhanden(self, name: str) -> bool:
+        if self.docs is None:
+            return True
+        modul = self.modul[name]
+        if modul not in self._anker:
+            datei = self.docs / (modul.replace(".", "/") + ".html")
+            self._anker[modul] = ({html.unescape(m) for m in re.findall(r'id="([^"]+)"', datei.read_text(encoding="utf-8"))}
+                                  if datei.exists() else set())
+        return name in self._anker[modul]
+
+    def verweis(self, name: str, basis: str) -> str:
+        modul = self.modul[name]
+        return f"{basis}docs/{modul.replace('.', '/')}.html#{html.escape(name, quote=True)}"
+
+    def modul_verweis(self, modul: str, basis: str) -> str:
+        return f"{basis}docs/{modul.replace('.', '/')}.html"
+
+
+API: ApiIndex | None = None
+API_FEHLER: list[str] = []
+# Namen in `<code>`, die wie Deklarationsnamen aussehen, aber keine sind (Variablen im Text, Bezeichner anderer
+# Programme): eine Zeile je Name in `site/code-ohne-api.txt` (Kommentare mit `#`).
+API_AUSNAHMEN: set[str] = set()
+
+
+def api_ausnahmen_laden() -> set[str]:
+    datei = ROOT / "site" / "code-ohne-api.txt"
+    if not datei.exists():
+        return set()
+    return {z.split("#")[0].strip() for z in datei.read_text(encoding="utf-8").splitlines() if z.split("#")[0].strip()}
+
+
+def kontext_module(einheit: str, eigenes_modul: str) -> set[str]:
+    """Module, von denen ein Absatz, Listenpunkt oder eine Tabellenzeile handelt: Links in die API-Dokumentation,
+    Dateipfade (`KfzStG/Berechnung.lean`, Linktext `KfzStG/Berechnung`) und das eigene Modul der Seite."""
+    kontext: set[str] = set()
+    if eigenes_modul:
+        kontext.add(eigenes_modul)
+    for m in re.findall(r"docs/(AustrianLawLean/[A-Za-z0-9_/]+)\.html", einheit):
+        kontext.add(m.replace("/", "."))
+    for m in re.findall(r"(?<![\w/.])((?:AustrianLawLean/)?[A-Za-z][A-Za-z0-9_]*(?:/[A-Za-z][A-Za-z0-9_]*)+)(?:\.lean)?(?![\w/])", re.sub(r"<[^>]+>", " ", einheit)):
+        kontext.add(("" if m.startswith("AustrianLawLean/") else "AustrianLawLean/") + m)
+    return {k.replace("/", ".") for k in kontext}
+
+
+def modul_aus_datei(datei: str) -> str:
+    return datei.removesuffix(".lean").replace("/", ".") if datei.endswith(".lean") else ""
+
+
+def importe_aus_datei(datei: str) -> set[str]:
+    """Die Module der Bibliothek, die eine Lean-Datei importiert (für Fälle, Praxisfälle, Prüfungen, Fragen)."""
+    pfad = ROOT / datei
+    if not datei.endswith(".lean") or not pfad.exists():
+        return set()
+    return set(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
+
+
+def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
+    """Macht jede `<code>`-Angabe, die einen Namen der API bezeichnet, zum Link auf deren Dokumentation.
+
+    Ein Name ist ein voller Name (`AustrianLawLean.OTPG.Verstorbene.boten_annahme_nur_auslegung`) oder ein Ende davon
+    (`boten_annahme_nur_auslegung`, `Quelle.weisung`), ebenso ein Modul (`MRG.Mietzins`). Gibt es mehrere Deklarationen,
+    entscheidet das Modul, von dem der Absatz, Listenpunkt oder die Tabellenzeile handelt (`kontext_module`) oder ein
+    eindeutiger anderer Name darin. Ein Name von der Form eines Deklarationsnamens, den es nicht gibt oder der
+    mehrdeutig bleibt, ist ein Fehler (`API_FEHLER`); `main` bricht dann mit einem Fehlerstatus ab."""
+    if API is None:
+        return body
+    api = API
+
+    def kandidat(teil: str) -> str | None:
+        m = re.fullmatch(r"<code>(.*)</code>", teil, re.S)
+        if not m:
+            return None
+        text = html.unescape(m.group(1))
+        if (not NAME.fullmatch(text) or DATEIARTIG.search(text) or KEIN_API_NAME.fullmatch(text)
+                or text in API_AUSNAHMEN):
+            return None
+        return text
+
+    einheiten = re.split(r"(?=<li>|<li |<p>|<p |<tr>|<tr |<h[1-6][ >]|<pre\b)", body)
+    aus: list[str] = []
+    for einheit in einheiten:
+        teile = CODE_EINHEIT.split(einheit)
+        kontext = kontext_module(einheit, eigenes_modul)
+        eindeutig = {}
+        for i in range(1, len(teile), 2):
+            text = kandidat(teile[i])
+            if text and len(api.kandidaten(text)) == 1:
+                eindeutig[i] = api.kandidaten(text)[0]
+                kontext.add(api.modul[eindeutig[i]])
+        for i in range(1, len(teile), 2):
+            text = kandidat(teile[i])
+            if not text:
+                continue
+            k = api.kandidaten(text)
+            if len(k) > 1:  # das eigene Modul der Seite, sonst das Modul des Absatzes entscheidet
+                eigene = [n for n in k if api.modul[n] == eigenes_modul]
+                importiert = [n for n in k if api.modul[n] in importe]
+                im_kontext = [n for n in k if api.modul[n] in kontext]
+                k = next((c for c in (eigene, importiert, im_kontext) if len(c) == 1), k)
+            if len(k) == 1:
+                if api.anker_vorhanden(k[0]):
+                    teile[i] = f'<a class="apiref" href="{api.verweis(k[0], basis)}">{teile[i]}</a>'
+                else:
+                    API_FEHLER.append(f"{seite}: `{text}`: {k[0]} fehlt in der API-Dokumentation ({api.modul[k[0]]})")
+                continue
+            if not k:
+                module = api.module_zu(text)
+                if len(module) == 1:
+                    teile[i] = f'<a class="apiref" href="{api.modul_verweis(module[0], basis)}">{teile[i]}</a>'
+                    continue
+                if len(module) > 1 and NAMENSFORM.search(text):
+                    API_FEHLER.append(f"{seite}: `{text}` ist mehrdeutig ({len(module)} Module); mit Gesetzeskürzel qualifizieren")
+                    continue
+            if len(k) > 1 and NAMENSFORM.search(text):
+                API_FEHLER.append(f"{seite}: `{text}` ist mehrdeutig ({len(k)} Deklarationen, z. B. "
+                                  f"{', '.join(sorted(k)[:3])}); im Text mit dem Modul qualifizieren (`Modul.name`)")
+            elif not k and NAMENSFORM.search(text):
+                API_FEHLER.append(f"{seite}: `{text}` gibt es in der API nicht (mehr)")
+        aus.append("".join(teile))
+    return "".join(aus)
+
+
+def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
+               eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> tuple[str, str]:
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists", "md_in_html"],
                            extension_configs={"toc": {"toc_depth": "2-2"}})
     body = md.convert(listen_trennen(text))
@@ -372,6 +558,7 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]
     body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
+    body = api_links(body, basis, seite, eigenes_modul, importe)
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
     return titel, body
@@ -856,7 +1043,13 @@ def main() -> None:
     p.add_argument("ausgabe", type=Path)
     p.add_argument("--api-docs", type=Path, default=None)
     p.add_argument("--leanviz", type=Path, default=None)
+    p.add_argument("--api-index", type=Path, default=None,
+                   help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
     a = p.parse_args()
+    global API, API_AUSNAHMEN
+    if a.api_index is not None:
+        API = ApiIndex(a.api_index, a.api_docs)
+        API_AUSNAHMEN = api_ausnahmen_laden()
     aus: Path = a.ausgabe
     aus.mkdir(parents=True, exist_ok=True)
     hat_docs = a.api_docs is not None
@@ -903,7 +1096,7 @@ def main() -> None:
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
-        titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS)
+        titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
@@ -916,8 +1109,16 @@ def main() -> None:
         for e in sammlung:
             ziel = aus / e["rel_url"]
             ziel.parent.mkdir(parents=True, exist_ok=True)
-            titel, body = md_zu_html(e["md"], toc=True, basis="../")
+            titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
+                                     eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
+                                     importe=frozenset(importe_aus_datei(e.get("quelle_datei", ""))))
             ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+
+    if API_FEHLER:
+        print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)
+        for f in sorted(set(API_FEHLER)):
+            print("  " + f, file=sys.stderr)
+        sys.exit(1)
 
     # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
     (aus / ".nojekyll").write_text("", encoding="utf-8")

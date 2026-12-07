@@ -118,6 +118,11 @@ prüfbar und aussagekräftig** ist:
        `generalize` nutzen, da `omega` `let`-Variablen sonst als opake Atome behandelt).
      * **Niemals** deutsches `-/` (Bindestrich direkt vor Schrägstrich, z. B. `EU-/EWR-`) innerhalb
        von Lean-Kommentaren `/-! … -/` oder `/-- … -/` schreiben — `-/` schließt den Kommentar!
+     * **Namen in Code-Schrift** (`name`) in Dateiköpfen, Docstrings, `site/*.md` und `site/steuern.json`
+       werden beim Bau der Webseite gegen die API aufgelöst und verlinkt (`verify/check_links.sh`). Ein
+       Name, der keine Deklaration oder kein Modul ist (Schlüsselwort, Feld, Beispiel), steht in
+       `site/code-ohne-api.txt`; ein mehrdeutiger Name wird mit dem Modul davor geschrieben
+       (`Wochengeld.neutraleTage`). Wer eine Deklaration umbenennt, muss die Texte nachziehen, der Bau meldet sie.
 3. **Qualitätsprüfung (Pre-Commit-Gate):**
    Vor jedem Commit lokal (ohne RIS-Last):
    ```sh
@@ -126,7 +131,7 @@ prüfbar und aussagekräftig** ist:
    verify/check_sources.sh
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
-   uv run --no-project --with markdown==3.7 --with pygments==2.21.0 python site/build.py /tmp/site-check && rm -rf /tmp/site-check
+   verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    ```
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,

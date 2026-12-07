@@ -185,3 +185,8 @@ table.steuern details p { margin: 0.3rem 0; }
                              text-transform: uppercase; letter-spacing: 0.03em; }
   table.steuern td:first-child::before { display: none; }
 }
+
+/* Verweise von Namen im Text auf die API-Dokumentation (site/build.py, api_links) */
+a.apiref { text-decoration: none; }
+a.apiref code { color: var(--accent); }
+a.apiref:hover code { text-decoration: underline; }
