@@ -174,9 +174,10 @@ def hbgTag2026 : Nat := 23100
     kundgemacht; sie bleibt Parameter, das Modell rechnet sie nie hoch. -/
 def hbg2027Euro (az : Nat) : Nat := (231 * az + 5000 + 500) / 1000
 
-/-- § 108 Abs 3 Satz 3 ASVG (Fassung bis 31. Dezember 2026, `NOR40248131`, und weiter für jedes Folgejahr
-    ohne Zuschlag): Höchstbeitragsgrundlage des Folgejahres in ganzen Euro aus der letztgültigen
-    (`vorjahr`, ganze Euro) mal Aufwertungszahl (`az` in Tausendsteln), auf volle Euro gerundet. -/
+/-- § 108 Abs 3 ASVG: Regel für jedes Folgekalenderjahr (Satz 2 der Fassung bis 31. Dezember 2026,
+    `NOR40248131`, Satz 3 der Fassung ab 1. Jänner 2027; ohne Zuschlag): Höchstbeitragsgrundlage des
+    Folgejahres in ganzen Euro aus der letztgültigen (`vorjahr`, ganze Euro) mal Aufwertungszahl (`az` in
+    Tausendsteln), auf volle Euro gerundet. -/
 def hbgFolgejahrEuro (vorjahr az : Nat) : Nat := (vorjahr * az + 500) / 1000
 
 /-- § 108 Abs 3 Satz 2 ASVG ab 1. Jänner 2027: Höchstbeitragsgrundlage 2028 in ganzen Euro aus der von 2027
@@ -308,7 +309,8 @@ theorem hbg2027_ist_alt_plus_5 (az : Nat) : hbg2027Euro az = hbgFolgejahrEuro 23
   omega
 
 /-- Befund: Bei einer Aufwertungszahl von mindestens 1,000 (keine Verminderung) beträgt die
-    Höchstbeitragsgrundlage 2027 mindestens 236 Euro, und sie steigt nie, wenn die Aufwertungszahl steigt. -/
+    Höchstbeitragsgrundlage 2027 mindestens 236 Euro, und sie sinkt nie, wenn die Aufwertungszahl steigt
+    (mit größerer Aufwertungszahl bleibt sie gleich oder wird höher). -/
 theorem hbg2027_mindestens_236 (az az' : Nat) (h : 1000 ≤ az) (h' : az ≤ az') :
     236 ≤ hbg2027Euro az ∧ hbg2027Euro az ≤ hbg2027Euro az' := by
   simp only [hbg2027Euro]
