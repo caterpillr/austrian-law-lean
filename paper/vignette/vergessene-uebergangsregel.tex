@@ -1,0 +1,336 @@
+% Kleines Paper zu Issue #78 (AP 105): Klebevignette nach dem 1. Dezember 2026.
+% Ein Tag `vignette-vN.M` baut diese Datei und veröffentlicht das PDF (.github/workflows/paper.yml).
+% Hochgeladen auf aiXiv wird nichts. Vor dem Tag braucht das Paper ein Review (AGENTS.md 4.11).
+%
+% Grundlage: AustrianLawLean/BStMG/Vignette.lean (zwei Lesarten `LesartAb`), paket/tmp-AP105/ (Quellen,
+% nicht im Repo). Keine Zahl über die Bibliothek (Module, Sätze, Zeilen) steht im Text; Rechts- und
+% Datumsangaben tragen ihre Fundstelle im Text oder in der Fußnote.
+\documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
+  headings=small,numbers=noenddot]{scrartcl}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[lining,tabular]{libertinus}
+\usepackage{libertinust1math}
+\usepackage[varqu,varl,scaled=0.95]{inconsolata}
+\usepackage[a4paper,margin=23mm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[autostyle,german=quotes]{csquotes}
+\usepackage{listings}
+\usepackage{enumitem}
+\setlist{itemsep=1pt, parsep=0pt, topsep=4pt}
+\usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{akzent}{HTML}{7A1E1E}
+\setkomafont{disposition}{\rmfamily\bfseries\color{akzent}}
+\setkomafont{title}{\rmfamily\bfseries\color{black}}
+\setkomafont{subject}{\normalfont\large\scshape}
+\setkomafont{captionlabel}{\bfseries\color{akzent}}
+\setkomafont{pageheadfoot}{\normalfont\small\color{black!60}}
+\setkomafont{pagenumber}{\normalfont\small\color{black!60}}
+\setkomafont{footnote}{\footnotesize}
+\clearpairofpagestyles
+\ihead{Schilly, Claude}
+\ohead{Klebevignette nach dem 1.~Dezember 2026}
+\cfoot*{\pagemark}
+\pagestyle{scrheadings}
+\deffootnote{1.5em}{1em}{\thefootnotemark\enskip}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,structure,inductive,where,deriving,by,fun,match,with,if,then,else,
+    let,intro,exact,rw,simp,cases,omega,decide,namespace,end,open,import,instance,abbrev,have,
+    rintro,refine},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]",
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{akzent},
+  commentstyle=\color{black!60},
+  stringstyle=\color{black!75},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  frame=lines,
+  framerule=0.4pt,
+  rulecolor=\color{black!30},
+  xleftmargin=0pt,
+  aboveskip=6pt,
+  belowskip=4pt,
+  captionpos=b,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate=
+    {ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1 {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+    {§}{{\S}}1 {„}{{\quotedblbase}}1 {“}{{\textquotedblleft}}1
+    {→}{{$\rightarrow$}}2 {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1
+    {¬}{{$\neg$}}1 {∨}{{$\vee$}}1 {∧}{{$\wedge$}}1
+    {≠}{{$\neq$}}1 {≤}{{$\leq$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {–}{{--}}1,
+}
+\renewcommand{\lstlistingname}{Auszug}
+
+\newcommand{\code}[1]{{\def\_{\textunderscore\allowbreak}\texttt{#1}}}
+\newcommand{\datei}[1]{\texttt{\small #1}}
+
+\subject{Inoffizielle Untersuchung, keine Rechtsauskunft}
+\title{Vergessene Übergangsregel oder eingebaute Formel?}
+\subtitle{Die Klebevignette nach dem 1.~Dezember 2026}
+\author{Harald Schilly\thanks{Unabhängiger Forscher.
+    \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
+  \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
+    dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
+\date{Entwurf, 7.~Dezember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Seit der Novelle BGBl.~I Nr.~83/2025 gibt es nach §~11 Abs~2 Satz~2 BStMG ab dem 1.~Dezember 2026 keine
+  Klebevignette mehr. Das Gesetz sagt nicht, ob die Jahresvignette 2026, die am 1.~Dezember 2025 beginnt und nach
+  §~11 Abs~1 bis zum 31.~Jänner 2027 gilt, als Klebevignette im Dezember 2026 und im Jänner 2027 weiter
+  berechtigt. Die Mautordnung der ASFINAG lässt sie bis 31.~Jänner 2027 gelten. Wir prüfen die These, dass das keine vergessene
+  Übergangsregel ist, sondern dass die Formel \enquote{die ab dem 1.~Dezember 2026 zur Benützung der Mautstrecken
+  berechtigen} den Beginn der Gültigkeit meint, wie sie nach unserer Lesart seit 2017 in jeder
+  Vignettenpreisverordnung und in §~12 Abs~5 BStMG verwendet wird. Das Ergebnis ist gemischt: Wörtlich gelesen
+  würden die Preisverordnungen auf Vignetten zurückwirken, die schon begonnen haben, und die Materialien sprechen
+  vom Umstieg \enquote{ab dem Vignettenjahr 2027}. Entschieden ist die Frage dadurch nicht: Die Preisnormen regeln
+  einen Preis und nicht die Entrichtung vor der Benützung, §~11 Abs~1 unterscheidet \enquote{Gültigkeit} und
+  \enquote{berechtigt}, und eine Entscheidung eines Gerichts gibt es nicht. Wir bilden beide Lesarten in Lean~4 ab
+  und beweisen, in welchen Fällen sie abweichen.
+\end{abstract}
+
+\section{Die Frage}
+
+Nach §~11 Abs~2 Satz~1 BStMG ist die zeitabhängige Maut durch Klebevignette oder durch Registrierung des
+Kennzeichens (digitale Vignette) zu entrichten. Satz~2 lautet:\footnote{§~11 Abs~2 BStMG 2002, BGBl.~I
+Nr.~109/2002 idF BGBl.~I Nr.~83/2025, RIS, Fassung vom 7.~12.~2026 (\code{NOR40272738}).}
+\begin{quote}
+  \enquote{Abweichend davon erfolgt für Eintagesvignetten und für Zehntages-, Zweimonats- und Jahresvignetten,
+  die ab dem 1.~Dezember 2026 zur Benützung der Mautstrecken berechtigen, die Entrichtung der zeitabhängigen Maut
+  vor Benützung der Mautstrecken ausschließlich durch Registrierung des Kennzeichens und des Zulassungsstaates
+  eines Fahrzeuges im Mautsystem der Autobahnen- und Schnellstraßen-Finanzierungs-Aktiengesellschaft.}
+\end{quote}
+Die Jahresvignette für 2026 beginnt nach §~11 Abs~1 Satz~1 am 1.~Dezember 2025: Sie \enquote{hat eine Gültigkeit
+von einem Kalenderjahr und berechtigt zur Benützung aller Mautstrecken auch im Dezember des Vorjahres und im Jänner
+des Folgejahres}, also bis 31.~Jänner 2027. Berechtigt sie als Klebevignette auch noch am 1.~Dezember 2026? Es gibt zwei
+Antworten. \emph{Vergessene Übergangsregel:} Der Wortlaut erfasst auch die Jahresvignette 2026, denn sie
+\enquote{berechtigt} an Tagen ab dem 1.~Dezember 2026; der Gesetzgeber hat nur vergessen zu sagen, dass sie als
+Klebevignette auslaufen darf. \emph{Eingebaute Formel:} \enquote{Ab dem 1.~Dezember 2026 berechtigen} bezeichnet den
+\emph{Beginn} der Gültigkeit, wie in den Preisnormen; dann ist die Jahresvignette 2026 gar nicht erfasst und es braucht
+keine Übergangsregel.
+
+\section{Gesetz und Materialien}
+
+\paragraph{Keine Übergangsbestimmung.} §~33 Abs~19 BStMG ordnet für §~11 Abs~2 idF BGBl.~I Nr.~83/2025 an, dass er
+\enquote{mit Ablauf des Tages der Kundmachung in Kraft} tritt;\footnote{§~33 Abs~19 BStMG, RIS, Fassung vom
+7.~12.~2026 (\code{NOR40272746}). Die RIS-Fassungsliste führt §~11 seit 13.~12.~2025 in der geltenden Fassung. Der
+Nationalrat beschloss das Gesetz am 20.~11.~2025, der Bundesrat erhob am 4.~12.~2025 keinen Einspruch
+(\url{https://www.parlament.gv.at/gegenstand/XXVIII/I/227}, gelesen am 7.~12.~2026).} eine Übergangsregel zur
+Klebevignette gibt es nicht. Das Gesetz kennt solche Regeln: Als 2023 die digitale Eintagesvignette kam, ordnete
+§~33 Abs~18 Z~9 an, die Registrierung für eine Eintagesvignette schon vor dem 1.~Dezember 2023 \enquote{ist
+zuzulassen}.\footnote{§~33 Abs~18 Z~9 BStMG, ebenda.} Ob das Fehlen einer Regel für 2026 ein Versehen oder Absicht ist, sagen die Quellen nicht.
+
+\paragraph{Materialien.} Die Erläuterungen zur Regierungsvorlage nennen als Ziel den \enquote{Übergang zu einer
+Entrichtung der zeitabhängigen Maut für alle Vignettentypen ausschließlich durch Registrierung des Kennzeichens und
+des Zulassungsstaates eines Fahrzeuges im Mautsystem der ASFINAG unter Entfall der Klebevignette};\footnote{ErläutRV
+227 BlgNR XXVIII.~GP, Besonderer Teil, zu Z~6 (§~11 Abs~2),
+\url{https://www.parlament.gv.at/dokument/XXVIII/I/227/fname_1714896.pdf}, gelesen am 7.~12.~2026.} das Vorblatt
+nennt die Maßnahme \enquote{Vollständiger Umstieg auf die digitale Vignette ab dem Vignettenjahr
+2027}.\footnote{Vorblatt und WFA zu 227 BlgNR XXVIII.~GP, Maßnahme~2,
+\url{https://www.parlament.gv.at/dokument/XXVIII/I/227/imfname_1714898.pdf}.} Zur Gültigkeit der Jahresvignette
+2026 nach dem 30.~November 2026 sagen beide nichts. Der Verkehrsausschuss nahm den Gesetzesvorschlag
+unverändert an.\footnote{288 BlgNR XXVIII.~GP, \url{https://www.parlament.gv.at/gegenstand/XXVIII/I/288}.}
+\enquote{Vignettenjahr 2027} spricht für den Beginn (die Jahresvignette 2027 beginnt am 1.~Dezember 2026), ist aber
+kein Normtext.
+
+\paragraph{Rechtsprechung.} Zu §~11 BStMG fand das RIS beim VwGH 24 Rechtssätze (Lenkerpflichten, Strafzumessung,
+digitale Vignette für Unternehmer), beim OGH und beim VfGH keinen; keiner betrifft die Formel oder die Gültigkeit nach
+dem 30.~November 2026.\footnote{\code{ris.py judikatur "BStMG 2002 §11"} (VwGH, VfGH, Justiz) und
+\code{"BStMG 2002 §12"} (VwGH: nur 2003/03/0163 zum Gemeingebrauch), Abfragen am 7.~12.~2026.}
+
+\section{Die Formel in den Preisnormen}
+
+§~12 Abs~5 letzter Satz BStMG regelt, ab wann die jährlich per Verordnung angepassten Preise gelten:
+\enquote{Die geänderten Preise gelten für Jahresvignetten, die in dem der Erlassung der Verordnung folgenden Jahr zur
+Benützung der Mautstrecken berechtigen, und für Zweimonats-, Zehntages- und Eintagesvignetten, die ab dem
+1.~Dezember des Jahres der Erlassung der Verordnung zur Benützung der Mautstrecken
+berechtigen.}\footnote{§~12 Abs~5 BStMG, RIS, Fassung vom 7.~12.~2026 (\code{NOR40272739}). Fast gleich stand der
+Satz in §~12 Abs~3 in der Fassung vom 1.~6.~2023 (\code{NOR40180768}), damals für Zweimonats- und
+Zehntagesvignetten.} Dieselbe Formel steht in jeder Vignettenpreisverordnung, die das RIS für die Jahre 2017 bis
+2025 zeigt (Tabelle~\ref{tab:vpv}).\footnote{RIS, \code{ris.py gesetz "Vignettenpreisverordnung"} mit
+\code{-{}-datum} 2018 bis 2025 und \code{ris.py "Vignettenpreisverordnung <Jahr>" §~4} bzw. §~6, Abfragen am
+7.~12.~2026; die Bestimmungen sind \code{NOR40197687}, \code{NOR40207146}, \code{NOR40217147}, \code{NOR40226607},
+\code{NOR40237815}, \code{NOR40248109}, \code{NOR40266259}, \code{NOR40272309}. Eine Verordnung für 2023 gibt es
+nicht.}
+
+\begin{table}[ht]
+  \centering\small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+    \toprule
+    BGBl.~II Nr. & Stelle & Kürzere Vignetten & Jahresvignette \\
+    \midrule
+    251/2017, 225/2018, 244/2019, 410/2020, 387/2021, 405/2022 & §~4 Abs~2 bzw.~1 &
+      \enquote{ab dem 1.~Dezember $X$ … berechtigen} & \enquote{im Jahr $X{+}1$ … berechtigen} \\
+    307/2024 & §~6 Abs~3 bzw.~2 & ebenso & \enquote{im Jahr 2025 … berechtigen} \\
+    225/2025 & §~6 Abs~2 & ebenso & ebenso: \enquote{ab dem 1.~Dezember 2025 … berechtigen} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Die Formel in den Vignettenpreisverordnungen (\enquote{zur Straßenbenützung} bis 2024, \enquote{zur Benützung
+    der Mautstrecken} 2025). Erst seit der Verordnung 2025 steht die \enquote{ab dem 1.~Dezember}-Formel auch für die
+    Jahresvignette, wie in §~11 Abs~2 Satz~2.}
+  \label{tab:vpv}
+\end{table}
+
+Die These lautet, dass diese Formel in den Preisnormen nur als Beginn der Gültigkeit einen Sinn ergibt. Dafür
+sprechen zwei Beobachtungen, beide aus dem Wortlaut und seinem Zweck, keine aus einer Entscheidung.
+
+\emph{Erstens würde die wörtliche Lesart die Preisverordnung zurückwirken lassen.} Die Verordnung von 2025 ist seit
+23.~Oktober 2025 in Kraft.\footnote{§~6 Abs~1 Vignettenpreisverordnung 2025, BGBl.~II Nr.~225/2025
+(\code{NOR40272309}): \enquote{Diese Verordnung tritt mit Ablauf des Tages ihrer Kundmachung in Kraft}; RIS-Fassungsliste
+\enquote{ab 2025-10-23}.} Eine Zweimonatsvignette mit erstem Gültigkeitstag 2.~Oktober 2025 gilt nach §~11 Abs~1 Satz~3
+bis Ablauf des 2.~Dezember 2025; sie \enquote{berechtigt} also an Tagen ab dem 1.~Dezember 2025. Nach §~6 Abs~2 der
+Verordnung wäre sie von den Preisen des §~2 erfasst, obwohl sie begonnen hatte, bevor die Verordnung galt; dasselbe
+gilt für die Jahresvignette 2025 (erster Gültigkeitstag 1.~Dezember 2024, Ende 31.~Jänner 2026). Auch \enquote{im Jahr $X$ berechtigen} ist wörtlich nicht eindeutig: Die
+Jahresvignetten 2025, 2026 und 2027 berechtigen alle im Jahr 2026 an mindestens einem Tag.
+
+\emph{Zweitens fiele eine Vignette, die zwischen zwei Stichtagen beginnt und über den zweiten hinaus gilt, unter
+zwei Preisverordnungen zugleich:} Die Zweimonatsvignette ab 15.~November 2025 (gilt bis 15.~Jänner 2026) berechtigt
+an Tagen ab dem 1.~Dezember 2024 und ab dem 1.~Dezember 2025, und beide Verordnungen waren am 15.~November 2025 in
+Kraft (§~6 Abs~3 der Verordnung von 2025 hebt die von 2024 erst mit Ablauf des 30.~November 2025 auf).
+
+\paragraph{Was die Beobachtungen nicht tragen.} Erstens steht die Formel dort für den Beginn eines \emph{Preises}, der am
+Erwerb hängt. §~11 Abs~2 Satz~2 regelt dagegen, wie die Maut \enquote{vor Benützung} zu entrichten ist, und das hängt am
+Tag der Fahrt; für sie lässt sich der Wortlaut \enquote{an Tagen ab dem 1.~Dezember 2026} sinnvoll lesen: Wer an
+diesem Tag fährt, muss digital entrichtet haben. Zweitens trennt §~11 Abs~1 Satz~1 die \enquote{Gültigkeit} der
+Jahresvignette (ein Kalenderjahr) von ihrer Berechtigung \enquote{auch im Dezember des Vorjahres und im Jänner des
+Folgejahres}; Satz~2 des Absatzes~2 spricht von Vignetten, die \enquote{berechtigen}, nicht von solchen, deren Gültigkeit
+beginnt. Drittens verwendet §~12 Abs~5 die Formel nur für die kürzeren Vignetten; für die Jahresvignette hatten er und die
+Verordnungen bis 2024 eine andere. Dass §~11 Abs~2 sie auch für diese wählt, kann Absicht sein oder Übernahme. Der Schluss
+\enquote{dieselbe Formel, derselbe Sinn} ist deshalb eine Auslegung, kein Beleg.
+
+\section{Mautordnung und ASFINAG}
+
+Die Mautordnung der ASFINAG (Version 89, gültig mit 1.~12.~2026) sagt in Teil A~I:\footnote{ASFINAG, Mautordnung für
+die Autobahnen und Schnellstraßen Österreichs, Version 89 (GZ 325.009/1-I/K2-2003, zuletzt 2026-0.937.324), Deckblatt:
+\enquote{Genehmigt gemäß § 14 Abs 2 Bundesstraßen-Mautgesetz 2002}; Punkte 1.5.1 bis 1.5.3 und 2.1,
+\url{https://media.asfinag.at/media/4rejwmj5/00_mo_v89.pdf} (Stand 27.~11.~2026), gelesen am 7.~12.~2026.}
+\begin{quote}\raggedright
+  1.5.1: \enquote{Klebe-Jahresvignetten wurden nur bis einschließlich 30.11.2026 angeboten und berechtigen bis
+  31.1.2027 zur Straßenbenützung.}\\
+  1.5.2: Klebe-Zweimonatsvignetten \enquote{wurden nur bis einschließlich 30.11.2026 angeboten und berechtigen [\dots]
+  längstens jedoch bis 30.1.2027 zur Straßenbenützung}; 1.5.3: Klebe-Zehntagesvignetten ebenso, \enquote{längstens
+  jedoch bis 9.12.2026}; 2.1: \enquote{Klebevignetten wurden nur bis einschließlich 30.11.2026 angeboten.}
+\end{quote}
+Die Mautordnung folgt also der Lesart \enquote{Beginn}: Eine Klebevignette mit erstem Gültigkeitstag bis 30.~November
+2026 darf bis zu ihrem Ende verwendet werden; letzter Verkaufstag ist der 30.~November 2026. Das Gesetz regelt den
+Verkauf nicht.
+
+\paragraph{Rechtsnatur.} Der VwGH hat die Mautordnung als Durchführungsverordnung im Sinne des Art~18 Abs~2 B-VG
+eingeordnet, die für die Benützer unmittelbar verbindliche Regelungen trifft;\footnote{VwGH 23.~3.~2022,
+Ra~2020/06/0156, Rechtssatz~4 (\code{ECLI:AT:VWGH:2022:RA2020060156.L04}): \enquote{[…] dass diese als
+Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist}.} der OGH ebenso.\footnote{OGH
+RS0124049: Die Mautordnung \enquote{ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren}.} Die
+Mitteilung der ASFINAG vom 24.~11.~2026, die Jahres-Klebevignetten und digitalen Vignetten 2026 blieben \enquote{noch
+bis 31. Jänner 2027 gültig},\footnote{APA-OTS, 24.~11.~2026,
+\url{https://www.ots.at/presseaussendung/OTS_20261124_OTS0116/asfinag-aera-der-klebevignette-endet-endgueltig-ab-1-dezember-nur-noch-digitale-vignetten}.}
+ist dagegen keine Rechtsnorm. Eine Verordnung erlässt eine Verwaltungsbehörde \enquote{auf Grund der Gesetze} (Art~18
+Abs~2 B-VG);\footnote{Art~18 Abs~2 B-VG, RIS, Fassung vom 7.~12.~2026 (\code{NOR40139660}): \enquote{Jede
+Verwaltungsbehörde kann auf Grund der Gesetze innerhalb ihres Wirkungsbereiches Verordnungen erlassen.}} ob Punkt~1.5
+zu §~11 Abs~2 Satz~2 passt, hängt an genau der Frage dieses Papiers. Dass sie passt, ist nicht belegt.
+
+\section{Die zwei Lesarten in Lean}\label{sec:lean}
+
+Das Modul \datei{BStMG/Vignette.lean} bildet beide Lesarten als Typ ab, nach dem Muster, das die Bibliothek für andere
+Lesarten verwendet (Auszug~\ref{lst:lesart}). Die Voreinstellung \code{.beginn} ist eine Wertung, sie folgt der
+Mautordnung; sie ist nicht entschieden.
+
+\begin{lstlisting}[caption={Die Lesarten und ihre Anwendung auf die Klebevignette (\datei{BStMG/Vignette.lean}, ohne Kommentare und \code{deriving}-Zeile).},label=lst:lesart]
+inductive LesartAb where
+  | wortlaut
+  | beginn
+
+def LesartAb.erfasst (l : LesartAb) (stichtag : Tag) (v : Vignette) : Bool :=
+  match l with
+  | .wortlaut => decide (stichtag ≤ v.letzterTag)
+  | .beginn => decide (stichtag ≤ v.erster.toTag)
+
+def Vignette.klebevignetteZulaessig (v : Vignette) (l : LesartAb := .beginn) : Bool :=
+  match v.typ with
+  | .eintages => false
+  | _ => !(l.erfasst (tagNr 2026 12 1) v)
+\end{lstlisting}
+
+Dass die wörtliche Lesart genau den Wortlaut wiedergibt, ist ein Satz (\code{erfasst\_wortlaut\_iff}). Die Lesarten weichen genau in einem Fall ab (Auszug~\ref{lst:satz}): wenn
+die Vignette vor dem 1.~Dezember 2026 beginnt und an diesem Tag oder später noch gilt. Das sind die Jahresvignette
+2026, die Zweimonatsvignetten mit erstem Gültigkeitstag vom 1.~Oktober bis 30.~November 2026 und die
+Zehntagesvignetten vom 22.~bis 30.~November 2026; die Eintagesvignette gibt es in beiden Lesarten nur digital. Sonst
+stimmen die Lesarten überein (\code{lesarten\_gleich\_sonst}), und der Wortlaut ist strenger
+(\code{wortlaut\_strenger}). Die Beginn-Lesart ergibt genau die Tage der Mautordnung (30.~Jänner 2027 für die
+Zweimonats-, 9.~Dezember 2026 für die Zehntagesvignette mit erstem Gültigkeitstag 30.~November 2026,
+\code{mautordnung\_punkt\_1\_5}).
+
+\begin{lstlisting}[float=tbp,caption={Wann die Lesarten abweichen, und was der Wortlaut der Preisverordnung antäte (Aussagen ohne Beweis; \datei{BStMG/Vignette.lean}).},label=lst:satz]
+theorem lesarten_weichen_ab_gdw (v : Vignette) (hn : v.typ ≠ .eintages)
+    (h : v.erster.toTag ≤ v.letzterTag) :
+    v.klebevignetteZulaessig .beginn ≠ v.klebevignetteZulaessig .wortlaut ↔
+      (v.erster.toTag < tagNr 2026 12 1 ∧ tagNr 2026 12 1 ≤ v.letzterTag)
+
+theorem bruecke_zwei_preise (d1 d2 : Tag) (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag)
+    (h1 : d1 ≤ v.erster.toTag) (h2 : v.erster.toTag < d2) (h3 : d2 ≤ v.letzterTag) :
+    (LesartAb.wortlaut.erfasst d1 v = true ∧ LesartAb.wortlaut.erfasst d2 v = true) ∧
+    (LesartAb.beginn.erfasst d1 v = true ∧ LesartAb.beginn.erfasst d2 v = false)
+\end{lstlisting}
+
+Die zweite Aussage im Auszug~\ref{lst:satz} bildet die Preisformel ab: Zwei Verordnungen mit den Stichtagen $d_1 \le
+d_2$ erfassen eine Vignette, die dazwischen beginnt und über $d_2$ hinaus gilt, wörtlich beide, nach der
+Beginn-Lesart nur die erste (Beispiel mit den Stichtagen 2024 und 2025: Zweimonatsvignette ab 15.~November 2025,
+\code{bruecke\_beispiele}). \code{rueckwirkung\_woertlich} rechnet nach, dass die Zweimonatsvignette ab 2.~Oktober 2025
+und die Jahresvignette 2025 wörtlich von der Verordnung von 2025 erfasst wären, obwohl sie begonnen hatten, bevor sie galt.
+Jeder dieser Sätze hat ein Beispiel, das seine Annahmen erfüllt. Dabei zeigte sich ein Fehler im bisherigen Modell: Es ließ
+für eine Eintagesvignette ab 30.~November 2026 die Klebevignette zu, obwohl Satz~2 sie ohne Stichtag nennt (so auch
+Punkt~1.5.4 der Mautordnung); das ist behoben. Das Modell beweist nur, was in den Lesarten folgt, nicht, welche gilt.
+
+\section{Was offen bleibt}
+
+\begin{itemize}
+  \item \textbf{Keine Entscheidung.} Weder VwGH noch OGH noch VfGH haben die Formel oder die Gültigkeit der
+    Klebevignette 2026 nach dem 30.~November 2026 behandelt (Abfrage am 7.~12.~2026). Das Issue~78 der Bibliothek
+    bleibt offen.
+  \item \textbf{Mautordnung und Gesetz.} Ob Punkt~1.5 der Mautordnung mit §~11 Abs~2 Satz~2 vereinbar ist, ist nicht
+    belegt: Nach dem Wortlaut widerspräche sie dem Gesetz, nach der Beginn-Lesart nicht.
+  \item \textbf{Übertragung der Formel.} Dass die Formel in §~11 Abs~2 dasselbe meint wie in §~12 Abs~5 und den
+    Preisverordnungen, ist ein Schluss aus Wortlaut und Zweck; dagegen sprechen der andere Gegenstand (Entrichtung statt
+    Preis) und die Unterscheidung von Gültigkeit und Berechtigung in §~11 Abs~1. \enquote{Ab dem Vignettenjahr 2027} steht
+    im Vorblatt, nicht im Gesetz, und die Materialien sagen zur Jahresvignette 2026 nichts.
+  \item \textbf{Folgen und Stand.} Was eine abweichende Auslegung für einen Lenker bedeutete, der sich auf die Mautordnung
+    oder die Mitteilung der ASFINAG verlassen hat (Strafbarkeit nach §~20 BStMG, Vertrauensschutz), haben wir nicht
+    geprüft. Alle Angaben gelten für den 7.~Dezember 2026; eine Vignettenpreisverordnung für 2026 war an diesem Tag im
+    RIS nicht kundgemacht.
+\end{itemize}
+
+Das Papier ist eine inoffizielle Untersuchung und keine Rechtsauskunft; ein Beweis in Lean zeigt nur, dass ein Satz im
+Modell gilt.
+
+\section{Einsatz von KI}\label{sec:ki}
+
+Das Papier ist mit KI-Agenten entstanden, nach dem Verfahren der Bibliothek: Ein Agent (Claude Sonnet) hat im Auftrag
+des Hauptagenten (Claude Opus) die Normen im RIS, die Materialien auf parlament.gv.at und die Mautordnung im Original
+gelesen, die Lean-Sätze geschrieben und diesen Entwurf verfasst; Harald Schilly hat die These gestellt und die
+Richtung vorgegeben. Ein Review durch einen zweiten Agenten steht vor einer Veröffentlichung noch aus. Den Beweisen
+kann man unabhängig davon trauen, wer sie geschrieben hat, denn der Kernel prüft sie; der Zuordnung von Text und
+Formel nur so weit, wie die Fundstellen es erlauben.
+
+\paragraph{Verfügbarkeit.} \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0), darin
+\path{AustrianLawLean/BStMG/Vignette.lean} und das Issue~78. Gesetzestexte aus dem RIS (CC~BY~4.0).
+
+\end{document}

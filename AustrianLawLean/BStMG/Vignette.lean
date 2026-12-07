@@ -1,13 +1,16 @@
 import AustrianLawLean.AVG.Fristen
 
 /-!
-# Mautpflicht und Vignette (§§ 2, 5, 6, 10, 11, 12, 13 BStMG 2002; § 9 Abs 5 und § 32 Abs 1)
+# Mautpflicht und Vignette (§§ 2, 5, 6, 10, 11, 12, 13 BStMG 2002; § 9 Abs 5, § 32 Abs 1 und § 33 Abs 19)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026; die Abfrage mit Datum 1. Jänner 2027 liefert für
 §§ 11, 12, 19 und 20 dieselben Dokumentnummern, es ändert sich also nichts. BStMG 2002
 (Gesetzesnummer 20002090): § 2 (`NOR40033297`), § 5 (`NOR40180763`), § 6 (`NOR40256514`), § 9
 (`NOR40272737`), § 10 (`NOR40256520`), § 11 (`NOR40272738`), § 12 (`NOR40272739`), § 13
-(`NOR40272740`), § 32 (`NOR40256533`).
+(`NOR40272740`), § 32 (`NOR40256533`), § 33 (`NOR40272746`). Für AP 105 (Lesarten der Formel „ab dem 1. Dezember
+2026“) am 7. Dezember 2026 zusätzlich abgefragt: Vignettenpreisverordnung 2025 (Gesetzesnummer 20012985) § 6
+(`NOR40272309`) und die Vignettenpreisverordnung 2024 (Gesetzesnummer 20012731, außer Kraft seit Ablauf des
+30. November 2025, Fassung vom 1. Juni 2025) § 6 (`NOR40266259`).
 
 Zitate:
 * **§ 2 BStMG:** „Die Maut ist entweder für zurückgelegte Fahrstrecken (fahrleistungsabhängige Maut)
@@ -68,11 +71,24 @@ Zitate:
   Statistik Österreich verlautbarten Harmonisierten Verbraucherpreisindex oder des an seine Stelle
   tretenden Index die Preise der Jahres-, Zweimonats-, Zehntages- und Eintagesvignetten mit
   Verordnung anzupassen […]“
+* **§ 12 Abs 5 letzter Satz BStMG:** „Die geänderten Preise gelten für Jahresvignetten, die in dem der Erlassung der
+  Verordnung folgenden Jahr zur Benützung der Mautstrecken berechtigen, und für Zweimonats-, Zehntages- und
+  Eintagesvignetten, die ab dem 1. Dezember des Jahres der Erlassung der Verordnung zur Benützung der Mautstrecken
+  berechtigen.“
+* **§ 33 Abs 19 Satz 1 BStMG** (Auszug): „§ 1 Abs. 2, […] § 11 Abs. 2, […] in der Fassung des Bundesgesetzes BGBl. I
+  Nr. 83/2025 treten mit Ablauf des Tages der Kundmachung in Kraft.“ Eine Übergangsbestimmung zur Klebevignette
+  enthält § 33 nicht; die RIS-Fassungsliste führt § 11 seit 13. Dezember 2025 in der geltenden Fassung.
 * **Vignettenpreisverordnung 2025, BGBl. II Nr. 225/2025, §§ 1 bis 4** (`NOR40272304` bis `NOR40272307`; §§ 1 bis 4
   gelten nach § 6 Abs 2 für Vignetten, die ab dem 1. Dezember 2025 berechtigen; abgefragt
   `ris.py gesetz "Vignettenpreisverordnung" --text`, keine Verordnung für 2026 kundgemacht): Jahresvignette
   einspurig 42,70 Euro, mehrspurig 106,80 Euro; Zweimonatsvignette 12,80 und 32 Euro; Zehntagesvignette 5,10
   und 12,80 Euro; Eintagesvignette 3,80 und 9,60 Euro.
+* **§ 6 Abs 2 und 3 Vignettenpreisverordnung 2025, BGBl. II Nr. 225/2025** (`NOR40272309`): „Die §§ 1 bis 4 gelten für
+  Vignetten, die ab dem 1. Dezember 2025 zur Benützung der Mautstrecken berechtigen.“ und „Die
+  Vignettenpreisverordnung 2024, BGBl. II Nr. 307/2024, tritt mit Ablauf des 30. November 2025 außer Kraft.“
+* **§ 6 Abs 2 und 3 Vignettenpreisverordnung 2024, BGBl. II Nr. 307/2024** (`NOR40266259`): „§ 1 gilt für
+  Jahresvignetten, die im Jahr 2025 zur Straßenbenützung berechtigen.“ und „Die §§ 2 bis 4 gelten für Vignetten, die
+  ab dem 1. Dezember 2024 zur Straßenbenützung berechtigen.“
 * **§ 13 Abs 2 Satz 1 BStMG** (kostenlose digitale Jahresvignette): „Menschen mit Behinderungen, die im
   Inland ihren Wohnsitz oder gewöhnlichen Aufenthalt haben und im Besitz eines Behindertenpasses gemäß
   den §§ 40 bis 47 Bundesbehindertengesetz, BGBl. Nr. 283/1990, sind, in dem die Unzumutbarkeit der
@@ -105,6 +121,14 @@ Entscheidungen Ra 2026/06/0105 (ECLI:AT:VWGH:2026:RA2026060105.L03) und Ra 2025/
 (ECLI:AT:VWGH:2025:RA2025060196.L01) nennen § 10 Abs 1, § 11 Abs 1 und 2 BStMG als Grundlage der
 Bestrafung des Lenkers ohne gültige Vignette (die Rechtssätze betreffen die Strafzumessung, nicht die
 Vignette).
+Für AP 105 zusätzlich am 7. Dezember 2026: `"BStMG 2002 §11"` beim VwGH (24 Rechtssätze, alle gelesen), beim
+VfGH und bei `Justiz` (je 0 Treffer) und `"BStMG 2002 §12"` beim VwGH (4 Rechtssätze, alle VwGH 2003/03/0163, zum
+Gemeingebrauch, nicht zu den Vignettenpreisen) und bei `Justiz` (0 Treffer). Keine Rechtsprechung zur Formel „ab dem
+1. Dezember … zur Benützung berechtigen“ und zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026.
+Zur Rechtsnatur der Mautordnung: VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur Rechtsnatur der auf
+Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits ausgesprochen, dass
+diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“; OGH RS0124049: Die
+Mautordnung „ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren“.
 
 ## Befunde
 
@@ -122,31 +146,68 @@ Vignette).
   Dezember; beginnt sie am 31. Dezember, endet sie mit Ablauf des 28. Februar (29. im Schaltjahr). Das folgt dem
   Wortlaut („Ablauf jenes Tages, der durch sein Tagesdatum dem ersten Gültigkeitstag entspricht“); eine
   Rechtsprechung dazu gibt es im RIS nicht, es ist eine Lesart.
-* **Nur noch digital (`klebevignette_nur_vor_dezember_2026`):** Wer ab dem 1. Dezember 2026 gültig sein
-  soll (auch die Jahresvignette 2027, die schon ab 1. Dezember 2026 gilt), kann keine Klebevignette
-  mehr verwenden. **Lesart:** „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“ wird als
-  Beginn der Gültigkeit gelesen; wörtlich könnte es auch jede Vignette erfassen, die an einem Tag ab dem
-  1. Dezember 2026 berechtigt (die Jahresvignette 2026 gilt noch bis 31. Jänner 2027), dann gäbe es für sie
-  keine Klebevignette mehr. Keine Rechtsprechung im RIS, offen (Issue 78). Die Erläuterungen zur Regierungsvorlage
-  (227 BlgNR XXVIII. GP, zu Z 6, § 11 Abs 2, BGBl. I Nr. 83/2025) nennen als Ziel den „Übergang zu einer
-  Entrichtung der zeitabhängigen Maut für alle Vignettentypen ausschließlich durch Registrierung des
-  Kennzeichens und des Zulassungsstaates eines Fahrzeuges im Mautsystem der ASFINAG unter Entfall der
-  Klebevignette“; zur Gültigkeit der Jahresvignette 2026 nach dem 30. November 2026 sagen sie nichts, und
-  BGBl. I Nr. 83/2025 enthält keine Übergangsbestimmung dazu. Die ASFINAG (Mautbetreiberin) teilte am
-  24. 11. 2026 mit, dass die Jahres-Klebevignetten und digitalen Vignetten 2026 „noch bis 31. Jänner 2027
-  gültig“ bleiben und der Verkauf der Klebevignette am 1. Dezember 2026 endet (https://www.ots.at/presseaussendung/OTS_20261124_OTS0116/asfinag-aera-der-klebevignette-endet-endgueltig-ab-1-dezember-nur-noch-digitale-vignetten; eine
-  Veröffentlichung, keine Rechtsnorm, sie bindet kein Gericht). Die Mautordnung der ASFINAG (Version 89,
-  gültig ab 1. 12. 2026, nach § 14 Abs 2 BStMG vom Bundesminister genehmigt, auf asfinag.at gelesen), Teil A I,
-  Punkt 1.5.1, sagt: „Klebe-Jahresvignetten wurden nur bis einschließlich 30.11.2026 angeboten und berechtigen
-  bis 31.1.2027 zur Straßenbenützung.“ Das stützt die Lesart des Modells (die Jahresvignette 2026 darf als
-  Klebevignette bis 31. Jänner 2027 verwendet werden). Die Mautordnung ist anders als die Mitteilung der
-  ASFINAG keine bloße Veröffentlichung: Der VwGH (Ra 2020/06/0156, 23. 3. 2022, Rechtssatz
-  `ECLI:AT:VWGH:2022:RA2020060156.L04`) und der OGH (RS0124049) ordnen die Mautordnung als
-  Durchführungsverordnung im Sinne des Art 18 Abs 2 B-VG ein, die für die Benützer unmittelbar verbindliche
-  Regelungen trifft. Eine Verordnung muss dem Gesetz entsprechen; ob Punkt 1.5.1 mit § 11 Abs 2 BStMG
-  (Entfall der Klebevignette) vereinbar ist, ist nicht belegt, und eine Entscheidung eines Gerichts zur
-  Gültigkeit der Klebevignette 2026 nach dem 30. November 2026 gibt es nicht; der Gesetzestext allein
-  entscheidet die Auslegung nicht.
+* **Nur noch digital (`klebevignette_nur_vor_dezember_2026`, `LesartAb`, `lesarten_weichen_ab_gdw`):**
+  Wer ab dem 1. Dezember 2026 gültig sein soll (auch die Jahresvignette 2027, die schon ab 1. Dezember 2026
+  gilt), kann keine Klebevignette mehr verwenden; die Eintagesvignette gibt es immer nur digital (Satz 2 nennt
+  sie ohne Stichtag; ebenso Punkt 1.5.4 der Mautordnung und die Erläuterungen zur Regierungsvorlage; vor AP 105
+  ergab das Modell für eine Eintagesvignette ab 30. November 2026 irrig `true`, behoben). **Zwei Lesarten
+  (`LesartAb`) der Formel „ab dem 1. Dezember 2026 zur Benützung der Mautstrecken berechtigen“:** `.wortlaut`:
+  jede Vignette, die an einem Tag ab dem 1. Dezember 2026 berechtigt, nur digital, also auch die Jahresvignette
+  2026 (gilt vom 1. Dezember 2025 bis 31. Jänner 2027, § 11 Abs 1 Satz 1); `.beginn`: nur Vignetten, deren erster
+  Gültigkeitstag der 1. Dezember 2026 oder später ist, sind digital; die Klebevignette 2026 gilt bis 31. Jänner 2027.
+  **Die Voreinstellung `.beginn` ist eine Wertung**, nicht entschieden: Sie folgt der Mautordnung (siehe unten).
+  Die Lesarten weichen genau dann ab, wenn eine Zehntages-, Zweimonats- oder Jahresvignette vor dem 1. Dezember
+  2026 beginnt und an diesem Tag oder später noch gilt (`lesarten_weichen_ab_gdw`, Beispiele
+  `lesarten_beispiele`: Jahresvignette 2026, Zweimonatsvignette mit erstem Gültigkeitstag vom 1. Oktober bis
+  30. November 2026, Zehntagesvignette mit erstem Gültigkeitstag vom 22. bis 30. November 2026); sonst stimmen sie überein (`lesarten_gleich_sonst`); der Wortlaut ist
+  strenger, er lässt nie eine Klebevignette zu, die die Beginn-Lesart verbietet (`wortlaut_strenger`).
+  **Dieselbe Formel in den Preisnormen:** § 12 Abs 5 letzter Satz BStMG verwendet sie für den Beginn der neuen
+  Preise der Zweimonats-, Zehntages- und Eintagesvignetten („die ab dem 1. Dezember des Jahres der Erlassung der
+  Verordnung zur Benützung der Mautstrecken berechtigen“), und alle acht Vignettenpreisverordnungen, die
+  das RIS für 2017 bis 2025 zeigt (BGBl. II Nr. 251/2017, 225/2018, 244/2019, 410/2020, 387/2021, 405/2022,
+  307/2024, 225/2025; eine für 2023 gibt es nicht), wiederholen sie mit dem Stichtag 1. Dezember des Jahres. Wörtlich gelesen reichte eine neue Preisverordnung auf Vignetten zurück, die vor ihrem Stichtag
+  begonnen haben und über ihn hinaus gelten, sogar auf solche, die vor ihrer Kundmachung begonnen haben
+  (`rueckwirkung_woertlich`: Zweimonatsvignette ab 2. Oktober 2025, die Verordnung von 2025 ist seit 23. Oktober 2025 in
+  Kraft); eine Vignette zwischen zwei Stichtagen fiele unter zwei aufeinanderfolgende Preisverordnungen
+  zugleich (`bruecke_zwei_preise`, `bruecke_beispiele`: Zweimonatsvignette ab 15. November 2025 unter die Verordnungen
+  von 2024 und 2025; die Jahresvignette 2025 wäre wörtlich von § 1 der Verordnung von 2025 erfasst). Als Beginn
+  gelesen erfasst eine Verordnung nur Vignetten, die am Stichtag oder später beginnen (`erfasst_beginn_iff`).
+  Auch die Jahres-Formel „im Jahr 2026 berechtigen“ ist wörtlich nicht
+  eindeutig (`im_jahr_formel_nicht_woertlich`). Das ist ein Schluss aus dem Wortlaut und der Funktion der
+  Preisnormen (Auslegung), keine Entscheidung; er zeigt, dass der Gesetzgeber dieselbe Formel dort als Beginn
+  verwendet, nicht, dass § 11 Abs 2 Satz 2 dasselbe meint. Dagegen spricht, dass § 11 Abs 1 die „Gültigkeit“
+  der Jahresvignette (ein Kalenderjahr) von der Berechtigung „auch im Dezember des Vorjahres und im Jänner des
+  Folgejahres“ trennt und § 11 Abs 2 Satz 2 sie gerade für die Vignetten „berechtigen“ nennt; die Preisnormen
+  wenden die „ab dem 1. Dezember“-Formel erst seit der Vignettenpreisverordnung 2025 auch auf die Jahresvignette
+  an (davor galt für sie „im Jahr … berechtigen“). **Materialien:** Die Erläuterungen zur Regierungsvorlage
+  (227 BlgNR XXVIII. GP, zu Z 6, § 11 Abs 2, BGBl. I Nr. 83/2025) nennen als Ziel den „Übergang zu einer Entrichtung
+  der zeitabhängigen Maut für alle Vignettentypen ausschließlich durch Registrierung des Kennzeichens und des
+  Zulassungsstaates eines Fahrzeuges im Mautsystem der ASFINAG unter Entfall der Klebevignette“, das Vorblatt zur
+  Regierungsvorlage nennt die Maßnahme „Vollständiger Umstieg auf die digitale Vignette ab dem Vignettenjahr
+  2027“; zur Gültigkeit der Jahresvignette 2026 nach dem 30. November 2026 sagen beide nichts. Der
+  Ausschussbericht (288 BlgNR XXVIII. GP) nahm den Gesetzesvorschlag unverändert an. BGBl. I Nr. 83/2025 enthält
+  keine Übergangsbestimmung (§ 33 Abs 19: Inkrafttreten mit Ablauf des Tages der Kundmachung). Die ASFINAG
+  (Mautbetreiberin) teilte am 24. 11. 2026 mit, dass die Jahres-Klebevignetten und digitalen Vignetten 2026 „noch
+  bis 31. Jänner 2027 gültig“ bleiben und der Verkauf der Klebevignette am 1. Dezember 2026 endet
+  (https://www.ots.at/presseaussendung/OTS_20261124_OTS0116/asfinag-aera-der-klebevignette-endet-endgueltig-ab-1-dezember-nur-noch-digitale-vignetten; eine
+  Veröffentlichung, keine Rechtsnorm, sie bindet kein Gericht). **Mautordnung:** Die Mautordnung der ASFINAG
+  (Version 89, gültig mit 1. 12. 2026, nach § 14 Abs 2 BStMG vom Bundesminister genehmigt, auf asfinag.at gelesen),
+  Teil A I, Punkt 1.5.1, sagt: „Klebe-Jahresvignetten wurden nur bis einschließlich 30.11.2026 angeboten und
+  berechtigen bis 31.1.2027 zur Straßenbenützung.“ Punkt 1.5.2 und 1.5.3 sagen dasselbe für Klebe-Zweimonatsvignetten
+  („längstens jedoch bis 30.1.2027“) und Klebe-Zehntagesvignetten („längstens jedoch bis 9.12.2026“), Punkt 2.1:
+  „Klebevignetten wurden nur bis einschließlich 30.11.2026 angeboten.“ Die Beginn-Lesart ergibt genau diese Tage
+  (`mautordnung_punkt_1_5`). Der letzte Verkaufstag der Klebevignette ist damit nach der Mautordnung der
+  30. November 2026; das Gesetz selbst nennt keinen Verkaufsschluss (Satz 2 regelt die Entrichtung vor der
+  Benützung, nicht den Verkauf). Die Mautordnung ist anders als die Mitteilung der ASFINAG keine bloße
+  Veröffentlichung: Der VwGH (Ra 2020/06/0156, 23. 3. 2022, Rechtssatz `ECLI:AT:VWGH:2022:RA2020060156.L04`)
+  und der OGH (RS0124049) ordnen die Mautordnung als Durchführungsverordnung im Sinne des Art 18 Abs 2 B-VG
+  ein, die für die Benützer unmittelbar verbindliche Regelungen trifft. Eine Verordnung muss dem Gesetz
+  entsprechen; ob Punkt 1.5 mit § 11 Abs 2 BStMG (Entfall der Klebevignette) vereinbar ist, ist nicht belegt, und
+  eine Entscheidung eines Gerichts zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026 gibt es nicht
+  (VwGH: 24 Rechtssätze zu § 11 BStMG, alle gelesen, sie betreffen Lenkerpflichten, Strafzumessung und die
+  digitale Vignette für Unternehmer, keiner die Formel oder die Gültigkeit nach dem 30. November 2026; OGH und
+  VfGH: 0 Treffer, Abfrage 7. Dezember 2026). Der Gesetzestext allein entscheidet die
+  Auslegung nicht. Das Papier dazu: `paper/vignette/vergessene-uebergangsregel.tex`.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 
@@ -156,10 +217,17 @@ nicht modelliert. (2) Die Vignettenpreise aus § 12 Abs 2 gelten für 2024; die 
 (Abs 5) ist ein Parameter; die Preise der Vignettenpreisverordnung 2025 (Jahr 106,80 Euro, für Vignetten ab
 1. Dezember 2025) stehen als `preise2025`. Eine Verordnung für Vignetten ab 1. Dezember 2026 ist im RIS nicht
 kundgemacht (Stand 5. Dezember 2026); die Preise der Jahresvignette 2027 sind daher offen. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
-Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt).
+Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt). (5) Der erste und der letzte Gültigkeitstag
+einer Vignette liegen in dieser Reihenfolge (`erster ≤ letzterTag`); die Sätze zu `LesartAb` setzen das als Annahme `h`
+voraus; sie ist für die Vignetten der Beispiele (Datum ab dem Jahr 2000) nachgerechnet, nicht allgemein bewiesen.
 
 ## Nicht modelliert
 
+* Der Verkauf der Klebevignette (letzter Verkaufstag 30. November 2026 nach Punkt 2.1 der Mautordnung; das Gesetz
+  nennt keinen) und welche Preisverordnung für welche Vignette gilt (nur die Formel „ab dem 1. Dezember“ in den
+  beiden Lesarten, `LesartAb`, nicht das Außerkrafttreten und nicht die Reihenfolge der Verordnungen).
+* Ob die Mautordnung (Punkt 1.5) mit § 11 Abs 2 Satz 2 BStMG vereinbar ist (Issue 78): keine Entscheidung, auch
+  keine Prüfung durch das Modell; die Voreinstellung `.beginn` ist eine Wertung.
 * Der Beginn der Wirksamkeit einer digitalen Vignette nach dem Kauf (Verbraucherrecht, Mautordnung),
   Ersatz- und Umregistrierung (§ 11 Abs 4 bis 6), Mitführen der Klebevignette (§ 11 Abs 3), Mautordnung.
 * Die Verordnungen: Mautabschnitte, Ausnahmen nach § 13 Abs 1 und 1b, § 1 Abs 2; die Tarife pro
@@ -317,10 +385,62 @@ def Vignette.letzterTag (v : Vignette) : Tag :=
 def Vignette.gueltigAm (v : Vignette) (tag : Tag) : Bool :=
   decide (v.erster.toTag ≤ tag) && decide (tag ≤ v.letzterTag)
 
-/-- § 11 Abs 2 Satz 2 BStMG: Vignetten, die ab dem 1. Dezember 2026 zur Benützung berechtigen, gibt es
-    nur noch digital; eine Klebevignette ist nur zulässig, wenn die Gültigkeit früher beginnt. -/
-def Vignette.klebevignetteZulaessig (v : Vignette) : Bool :=
-  decide (v.erster.toTag < tagNr 2026 12 1)
+/-- Lesart der Formel „die ab dem 1. Dezember … zur Benützung der Mautstrecken berechtigen“. Sie steht in
+    § 11 Abs 2 Satz 2 BStMG (Stichtag 1. Dezember 2026), in § 12 Abs 5 letzter Satz BStMG (für die Preise) und
+    in den Vignettenpreisverordnungen (Stichtag je 1. Dezember), siehe Dateikopf, Befund „Nur noch digital“. -/
+inductive LesartAb where
+  /-- Wörtlich: Erfasst ist jede Vignette, die an irgendeinem Tag ab dem Stichtag zur Benützung berechtigt,
+      auch eine, die früher begonnen hat und noch über den Stichtag hinaus gilt (die Jahresvignette 2026
+      gilt vom 1. Dezember 2025 bis 31. Jänner 2027). -/
+  | wortlaut
+  /-- Die Formel meint den Beginn der Gültigkeit: Erfasst ist nur die Vignette, deren erster Gültigkeitstag
+      der Stichtag oder später ist. **Wertung des Modells (Voreinstellung):** Sie folgt dem Punkt 1.5 der
+      Mautordnung (Version 89), der Klebe-Jahres-, Zweimonats- und Zehntagesvignetten mit erstem
+      Gültigkeitstag bis 30. November 2026 über den 1. Dezember hinaus gelten lässt. Ob das mit dem Gesetz
+      vereinbar ist, ist nicht entschieden (Issue 78). -/
+  | beginn
+  deriving DecidableEq, Repr
+
+/-- Die Vignette gehört zu denen, die „ab dem `stichtag` zur Benützung der Mautstrecken berechtigen“: nach
+    dem Wortlaut, wenn sie an einem Tag ab dem Stichtag gilt (also ihr letzter Gültigkeitstag nicht
+    davor liegt, `erfasst_wortlaut_iff`), nach der Beginn-Lesart, wenn ihr erster Gültigkeitstag nicht vor
+    dem Stichtag liegt. -/
+def LesartAb.erfasst (l : LesartAb) (stichtag : Tag) (v : Vignette) : Bool :=
+  match l with
+  | .wortlaut => decide (stichtag ≤ v.letzterTag)
+  | .beginn => decide (stichtag ≤ v.erster.toTag)
+
+/-- Äquivalenz zum Wortlaut: Die wörtliche Lesart erfasst genau die Vignetten, die an einem Tag ab dem
+    Stichtag zur Benützung berechtigen (`gueltigAm`), für jede Vignette, deren erster Gültigkeitstag nicht nach
+    dem letzten liegt. -/
+theorem erfasst_wortlaut_iff (stichtag : Tag) (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag) :
+    LesartAb.wortlaut.erfasst stichtag v = true ↔
+      ∃ t : Tag, stichtag ≤ t ∧ v.gueltigAm t = true := by
+  simp only [LesartAb.erfasst, decide_eq_true_eq, Vignette.gueltigAm, Bool.and_eq_true]
+  constructor
+  · intro hs
+    by_cases hc : v.erster.toTag ≤ stichtag
+    · exact ⟨stichtag, Nat.le_refl _, hc, hs⟩
+    · have hd : stichtag ≤ v.erster.toTag := Nat.le_of_lt (Nat.lt_of_not_le hc)
+      exact ⟨v.erster.toTag, hd, Nat.le_refl _, h⟩
+  · rintro ⟨t, hst, _, ht⟩
+    exact Nat.le_trans hst ht
+
+/-- Äquivalenz zur Beginn-Lesart: Sie erfasst genau die Vignetten, deren erster Gültigkeitstag der Stichtag
+    oder später ist. -/
+theorem erfasst_beginn_iff (stichtag : Tag) (v : Vignette) :
+    LesartAb.beginn.erfasst stichtag v = true ↔ stichtag ≤ v.erster.toTag := by
+  simp [LesartAb.erfasst]
+
+/-- § 11 Abs 2 Satz 2 BStMG: Die Eintagesvignette gibt es nur digital (der erste Teil des Satzes nennt sie ohne
+    Stichtag; so auch Punkt 1.5.4 der Mautordnung und die Erläuterungen zur Regierungsvorlage, siehe
+    Dateikopf). Zehntages-, Zweimonats- und Jahresvignetten, die ab dem 1. Dezember 2026 zur Benützung
+    berechtigen, gibt es nur noch digital; eine Klebevignette ist für sie nur zulässig, wenn die Formel sie in der
+    Lesart `l` nicht erfasst. Voreinstellung: `.beginn` (Wertung, siehe `LesartAb`). -/
+def Vignette.klebevignetteZulaessig (v : Vignette) (l : LesartAb := .beginn) : Bool :=
+  match v.typ with
+  | .eintages => false
+  | _ => !(l.erfasst (tagNr 2026 12 1) v)
 
 /-- Befund: Die Zweimonatsvignette ab 1. Oktober gilt bis Ablauf des 1. Dezember; die ab 31. Dezember bis
     Ablauf des 28. Februar des Folgejahres (Fehlt der Tag im zweiten Monat: Monatsletzter). -/
@@ -351,6 +471,122 @@ theorem klebevignette_nur_vor_dezember_2026 :
     (jahresvignette 2027).klebevignetteZulaessig = false ∧
     ({ typ := .zehntages, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig = true ∧
     ({ typ := .eintages, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig = false := by
+  decide
+
+/-- Hilfssatz über natürliche Zahlen (Tage): Die beiden Vergleiche mit dem Stichtag fallen genau dann
+    auseinander, wenn der Stichtag zwischen erstem und letztem Tag liegt (nach dem ersten, nicht nach dem
+    letzten). -/
+theorem vergleiche_auseinander (a b d : Nat) (h : a ≤ b) :
+    (!decide (d ≤ a)) ≠ (!decide (d ≤ b)) ↔ (a < d ∧ d ≤ b) := by
+  by_cases h1 : d ≤ a <;> by_cases h2 : d ≤ b <;> simp [h1, h2] <;> omega
+
+/-- Hilfssatz über natürliche Zahlen (Tage): Liegt der letzte Tag vor dem Stichtag, dann auch der erste. -/
+theorem erster_vor_stichtag (a b d : Nat) (h : a ≤ b) (hz : (!decide (d ≤ b)) = true) :
+    (!decide (d ≤ a)) = true := by
+  by_cases h1 : d ≤ a <;> by_cases h2 : d ≤ b <;> simp_all <;> omega
+
+/-- Hilfssatz: Außer bei der Eintagesvignette ist die Klebevignette zulässig, wenn die Formel die Vignette in der
+    Lesart `l` nicht erfasst. -/
+theorem klebe_ausser_eintages (v : Vignette) (l : LesartAb) (hn : v.typ ≠ .eintages) :
+    v.klebevignetteZulaessig l = !(l.erfasst (tagNr 2026 12 1) v) := by
+  unfold Vignette.klebevignetteZulaessig
+  cases ht : v.typ <;> simp_all
+
+/-- Befund: Die Lesarten weichen genau bei den Vignetten ab, die vor dem 1. Dezember 2026 beginnen und an
+    diesem Tag oder später noch gelten (Zehntages-, Zweimonats- und Jahresvignetten; die Eintagesvignette ist in
+    beiden Lesarten immer digital). Nach dem Wortlaut gibt es für diese keine Klebevignette, nach der
+    Beginn-Lesart schon. -/
+theorem lesarten_weichen_ab_gdw (v : Vignette) (hn : v.typ ≠ .eintages)
+    (h : v.erster.toTag ≤ v.letzterTag) :
+    v.klebevignetteZulaessig .beginn ≠ v.klebevignetteZulaessig .wortlaut ↔
+      (v.erster.toTag < tagNr 2026 12 1 ∧ tagNr 2026 12 1 ≤ v.letzterTag) := by
+  rw [klebe_ausser_eintages v .beginn hn, klebe_ausser_eintages v .wortlaut hn]
+  simp only [LesartAb.erfasst]
+  exact vergleiche_auseinander v.erster.toTag v.letzterTag (tagNr 2026 12 1) h
+
+/-- Befund: Sonst stimmen die Lesarten überein: Beginnt die Vignette erst am 1. Dezember 2026 oder später, oder
+    gilt sie schon vor diesem Tag nicht mehr, oder ist sie eine Eintagesvignette, ist die Klebevignette in
+    beiden Lesarten gleich zulässig oder unzulässig. -/
+theorem lesarten_gleich_sonst (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag)
+    (hk : ¬ (v.erster.toTag < tagNr 2026 12 1 ∧ tagNr 2026 12 1 ≤ v.letzterTag)) :
+    v.klebevignetteZulaessig .beginn = v.klebevignetteZulaessig .wortlaut := by
+  by_cases hn : v.typ = .eintages
+  · simp [Vignette.klebevignetteZulaessig, hn]
+  · apply Classical.byContradiction
+    intro hne
+    exact hk ((lesarten_weichen_ab_gdw v hn h).1 hne)
+
+/-- Befund: Der Wortlaut ist strenger. Wo er eine Klebevignette zulässt, lässt sie auch die Beginn-Lesart zu;
+    umgekehrt nicht (`lesarten_beispiele`). -/
+theorem wortlaut_strenger (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag)
+    (hz : v.klebevignetteZulaessig .wortlaut = true) : v.klebevignetteZulaessig .beginn = true := by
+  by_cases hn : v.typ = .eintages
+  · simp_all [Vignette.klebevignetteZulaessig]
+  · rw [klebe_ausser_eintages v .wortlaut hn] at hz
+    rw [klebe_ausser_eintages v .beginn hn]
+    simp only [LesartAb.erfasst] at hz ⊢
+    exact erster_vor_stichtag v.erster.toTag v.letzterTag (tagNr 2026 12 1) h hz
+
+/-- Beispiele (Nicht-Leerheit): Die Lesarten weichen ab bei der Jahresvignette 2026, bei der Zweimonatsvignette
+    ab 15. November 2026 (gilt bis 15. Jänner 2027) und ab 1. Oktober 2026 (gilt bis Ablauf des 1. Dezember), bei
+    der Zehntagesvignette ab 25. November 2026 (gilt bis 4. Dezember) und ab 22. November (bis 1. Dezember).
+    Sie stimmen überein bei der Zweimonatsvignette ab 30. September (gilt bis 30. November), der
+    Zehntagesvignette ab 21. November (bis 30. November), der Jahresvignette 2025 (endete 31. Jänner 2026),
+    der Jahresvignette 2027 und den Vignetten ab 1. Dezember 2026 und bei der Eintagesvignette. -/
+theorem lesarten_beispiele :
+    ((jahresvignette 2026).klebevignetteZulaessig .beginn = true ∧
+      (jahresvignette 2026).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zweimonats, erster := ⟨2026, 11, 15⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zweimonats, erster := ⟨2026, 11, 15⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zehntages, erster := ⟨2026, 11, 25⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zehntages, erster := ⟨2026, 11, 25⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zehntages, erster := ⟨2026, 11, 22⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zehntages, erster := ⟨2026, 11, 22⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .wortlaut = true) ∧
+    (({ typ := .zehntages, erster := ⟨2026, 11, 21⟩ } : Vignette).klebevignetteZulaessig .beginn = true ∧
+      ({ typ := .zehntages, erster := ⟨2026, 11, 21⟩ } : Vignette).klebevignetteZulaessig .wortlaut = true) ∧
+    ((jahresvignette 2025).klebevignetteZulaessig .beginn = true ∧
+      (jahresvignette 2025).klebevignetteZulaessig .wortlaut = true) ∧
+    ((jahresvignette 2027).klebevignetteZulaessig .beginn = false ∧
+      (jahresvignette 2027).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig .beginn = false ∧
+      ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) ∧
+    (({ typ := .eintages, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig .beginn = false ∧
+      ({ typ := .eintages, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig .wortlaut = false) := by
+  decide
+
+/-- Nicht-Leerheit der Annahmen der Sätze `lesarten_weichen_ab_gdw`, `lesarten_gleich_sonst`, `wortlaut_strenger`
+    und `erfasst_wortlaut_iff`: Die Jahresvignette 2026 erfüllt sie (erster Gültigkeitstag nicht nach dem letzten,
+    keine Eintagesvignette). -/
+example : (jahresvignette 2026).klebevignetteZulaessig .beginn ≠
+    (jahresvignette 2026).klebevignetteZulaessig .wortlaut :=
+  (lesarten_weichen_ab_gdw (jahresvignette 2026) (by decide) (by decide)).2 (by decide)
+
+example : LesartAb.wortlaut.erfasst (tagNr 2026 12 1) (jahresvignette 2026) = true :=
+  (erfasst_wortlaut_iff (tagNr 2026 12 1) (jahresvignette 2026) (by decide)).2
+    ⟨tagNr 2026 12 1, Nat.le_refl _, by decide⟩
+
+/-- Die Voreinstellung ist die Beginn-Lesart (Wertung, siehe `LesartAb.beginn`). -/
+theorem voreinstellung_ist_beginn (v : Vignette) :
+    v.klebevignetteZulaessig = v.klebevignetteZulaessig .beginn := rfl
+
+/-- Befund: Die Beginn-Lesart ergibt genau die Angaben der Mautordnung (Version 89, Punkt 1.5.1 bis 1.5.3): Die
+    letzte Klebe-Jahresvignette (2026) berechtigt bis 31. Jänner 2027, die letzte Klebe-Zweimonatsvignette (erster
+    Gültigkeitstag 30. November 2026) bis 30. Jänner 2027, die letzte Klebe-Zehntagesvignette bis 9. Dezember
+    2026; mit erstem Gültigkeitstag 1. Dezember 2026 gibt es keine mehr. Die Zahlen der Mautordnung sind hier als
+    Zahlen angeschrieben, die Mautordnung selbst steht nicht im RIS. -/
+theorem mautordnung_punkt_1_5 :
+    (jahresvignette 2026).letzterTag = tagNr 2027 1 31 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 11, 30⟩ } : Vignette).letzterTag = tagNr 2027 1 30 ∧
+    ({ typ := .zehntages, erster := ⟨2026, 11, 30⟩ } : Vignette).letzterTag = tagNr 2026 12 9 ∧
+    (jahresvignette 2026).klebevignetteZulaessig = true ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig = true ∧
+    ({ typ := .zehntages, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig = true ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig = false ∧
+    ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig = false := by
   decide
 
 /-- Befund: Jede Vignette gilt an ihrem ersten Gültigkeitstag. -/
@@ -439,6 +675,97 @@ theorem kuerzere_vignette_nie_teurer (p : Preise) (s : Spurigkeit) :
     simp only [abrunden10]
     omega
   · exact ⟨a, b, c⟩
+
+/-! ## Dieselbe Formel in den Preisnormen (§ 12 Abs 5 BStMG, Vignettenpreisverordnungen)
+
+In den Preisnormen steht dieselbe Formel („die ab dem 1. Dezember … zur Benützung berechtigen“) als Beginn
+der neuen Preise. Die folgenden Sätze zeigen, was die beiden Lesarten dort bedeuten. Sie sagen nichts darüber,
+wie § 11 Abs 2 Satz 2 BStMG auszulegen ist; dass dieselbe Formel dort dasselbe meint, ist ein Schluss aus dem
+Wortlaut (Auslegung), keine Entscheidung. -/
+
+/-- Stichtag der Formel in § 6 Abs 3 der Vignettenpreisverordnung 2024 (BGBl. II Nr. 307/2024, `NOR40266259`):
+    „Die §§ 2 bis 4 gelten für Vignetten, die ab dem 1. Dezember 2024 zur Straßenbenützung berechtigen.“ -/
+def stichtagVpv2024 : Tag := tagNr 2024 12 1
+
+/-- Stichtag der Formel in § 6 Abs 2 der Vignettenpreisverordnung 2025 (BGBl. II Nr. 225/2025, `NOR40272309`):
+    „Die §§ 1 bis 4 gelten für Vignetten, die ab dem 1. Dezember 2025 zur Benützung der Mautstrecken
+    berechtigen.“ Diese Verordnung ist seit 23. Oktober 2025 in Kraft, die von 2024 bis Ablauf des 30. November
+    2025 (§ 6 Abs 3 der Verordnung von 2025). -/
+def stichtagVpv2025 : Tag := tagNr 2025 12 1
+
+/-- Befund: Zwei Preisverordnungen mit aufeinanderfolgenden Stichtagen `d1 ≤ d2` und eine Vignette, die zwischen
+    den Stichtagen beginnt (`d1 ≤ erster < d2`) und über den zweiten hinaus gilt (`d2 ≤ letzter`). Nach dem
+    Wortlaut „berechtigen ab“ fällt sie unter beide Formeln, also unter zwei Preise zugleich. Nach der
+    Beginn-Lesart fällt sie nur unter die erste. (Eine Vignette, die erst am zweiten Stichtag oder später beginnt,
+    erfasst die ältere Formel dagegen in beiden Lesarten mit, solange sie nach oben nicht begrenzt ist; das
+    löst die spätere Verordnung durch das Außerkrafttreten der älteren, § 6 Abs 3 der Verordnung von 2025.) -/
+theorem bruecke_zwei_preise (d1 d2 : Tag) (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag)
+    (h1 : d1 ≤ v.erster.toTag) (h2 : v.erster.toTag < d2) (h3 : d2 ≤ v.letzterTag) :
+    (LesartAb.wortlaut.erfasst d1 v = true ∧ LesartAb.wortlaut.erfasst d2 v = true) ∧
+    (LesartAb.beginn.erfasst d1 v = true ∧ LesartAb.beginn.erfasst d2 v = false) := by
+  simp only [LesartAb.erfasst, decide_eq_true_eq, decide_eq_false_iff_not]
+  refine ⟨⟨Nat.le_trans h1 h, h3⟩, h1, ?_⟩
+  exact Nat.not_le_of_lt h2
+
+/-- Nicht-Leerheit der Annahmen von `bruecke_zwei_preise`: Die Zweimonatsvignette ab 15. November 2025 liegt
+    zwischen den Stichtagen der Verordnungen von 2024 und 2025 und gilt über den zweiten hinaus. -/
+example : (LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true) ∧
+    (LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = false) :=
+  bruecke_zwei_preise stichtagVpv2024 stichtagVpv2025 { typ := .zweimonats, erster := ⟨2025, 11, 15⟩ }
+    (by decide) (by decide) (by decide) (by decide)
+
+/-- Der erste Tag, an dem die Vignettenpreisverordnung 2025 in Kraft war: 23. Oktober 2025 (§ 6 Abs 1: „tritt mit
+    Ablauf des Tages ihrer Kundmachung in Kraft“; RIS-Fassungsliste „ab 2025-10-23“). -/
+def inKraftVpv2025 : Tag := tagNr 2025 10 23
+
+/-- Befund: Wörtlich gelesen reicht die Verordnung von 2025 auf Vignetten zurück, die schon begonnen hatten, als
+    sie noch nicht in Kraft war: Die Zweimonatsvignette ab 2. Oktober 2025 (gilt bis Ablauf des 2. Dezember) und die
+    Jahresvignette 2025 (erster Gültigkeitstag 1. Dezember 2024) berechtigen an einem Tag ab dem 1. Dezember 2025.
+    Als Beginn gelesen erfasst die Formel keine von ihnen. -/
+theorem rueckwirkung_woertlich :
+    (({ typ := .zweimonats, erster := ⟨2025, 10, 2⟩ } : Vignette).erster.toTag < inKraftVpv2025 ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 10, 2⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 10, 2⟩ } : Vignette) = false) ∧
+    ((jahresvignette 2025).erster.toTag < inKraftVpv2025 ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 (jahresvignette 2025) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 (jahresvignette 2025) = false) := by
+  decide
+
+/-- Beispiele (Nicht-Leerheit) mit den Stichtagen der Verordnungen von 2024 und 2025: Die Zweimonatsvignette
+    mit erstem Gültigkeitstag 15. November 2025 (gilt bis 15. Jänner 2026) und die Zehntagesvignette ab
+    25. November 2025 (bis 4. Dezember) sind in der wörtlichen Lesart unter beiden Verordnungen erfasst, in der
+    Beginn-Lesart nur unter der von 2024. Die Jahresvignette 2025 (erster Gültigkeitstag 1. Dezember 2024, gilt
+    bis 31. Jänner 2026) wäre wörtlich auch von § 1 der Verordnung von 2025 erfasst, obwohl ihre Gültigkeit
+    schon am 1. Dezember 2024 begann (zu § 6 Abs 2 der Verordnung von 2024 siehe Dateikopf). Eine Vignette ab
+    1. Dezember 2025 fällt in beiden Lesarten unter die von 2025. -/
+theorem bruecke_beispiele :
+    (LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zweimonats, erster := ⟨2025, 11, 15⟩ } : Vignette) = false) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zehntages, erster := ⟨2025, 11, 25⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 25⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 25⟩ } : Vignette) = false) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2025 (jahresvignette 2025) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 (jahresvignette 2025) = false) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2025 (jahresvignette 2026) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 (jahresvignette 2026) = true) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 20⟩ } : Vignette) = false ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 20⟩ } : Vignette) = false) := by
+  decide
+
+/-- Befund: Auch die Jahres-Formel der Preisnormen (Jahresvignetten, die im Jahr X zur Benützung berechtigen;
+    § 12 Abs 5 letzter Satz BStMG sagt „in dem der Erlassung der Verordnung folgenden Jahr“, § 6 Abs 2 der
+    Verordnung von 2024 „im Jahr 2025“) ist wörtlich nicht eindeutig: Die Jahresvignetten 2025 (gilt bis 31. Jänner
+    2026), 2026 und 2027 (gilt ab 1. Dezember 2026) berechtigen alle im Jahr 2026 an mindestens einem Tag. Gemeint
+    ist die Jahresvignette des Jahres; die Formel ist also auch dort nicht als „an irgendeinem Tag“ zu lesen. -/
+theorem im_jahr_formel_nicht_woertlich :
+    (jahresvignette 2025).gueltigAm (tagNr 2026 1 15) = true ∧
+    (jahresvignette 2026).gueltigAm (tagNr 2026 6 1) = true ∧
+    (jahresvignette 2027).gueltigAm (tagNr 2026 12 15) = true := by
+  decide
 
 /-! ## Ausnahmen (§ 5 Abs 1, § 13 Abs 2) -/
 

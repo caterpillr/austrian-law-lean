@@ -14,10 +14,11 @@ on:
     tags:
       - 'bericht-v*'
       - 'huber-2018-v*'
+      - 'vignette-v*'
   workflow_dispatch:
     inputs:
       paper:
-        description: 'Welches Paper (bericht, huber-2018)'
+        description: 'Welches Paper (bericht, huber-2018, vignette)'
         required: true
         default: bericht
 
@@ -46,6 +47,9 @@ jobs:
             huber-2018)
               dir=Literatur/huber-2018; tex=dual-use-vertraege-formalisiert.tex
               titel="Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)" ;;
+            vignette)
+              dir=paper/vignette; tex=vergessene-uebergangsregel.tex
+              titel="Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1. Dezember 2026" ;;
             *) echo "unbekanntes Paper: $name" >&2; exit 1 ;;
           esac
           {

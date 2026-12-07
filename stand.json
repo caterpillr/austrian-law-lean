@@ -19594,7 +19594,8 @@
       "nummer": "33",
       "dokumentnummer": "NOR40272746",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautschuldner.lean"
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean"
       ]
     },
     {
@@ -20009,6 +20010,28 @@
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
       ],
       "notiz": "Abs 1"
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2025",
+      "gesetzesnummer": "20012985",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40272309",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Formel „ab dem 1. Dezember 2025 … berechtigen“, Inkrafttreten, Außerkrafttreten der Verordnung 2024"
+    },
+    {
+      "kurz": "Vignettenpreisverordnung 2024",
+      "gesetzesnummer": "20012731",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40266259",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ],
+      "notiz": "Verordnung seit Ablauf des 30. November 2025 außer Kraft (BGBl. II Nr. 225/2025 § 6 Abs 3); Fassung vom 1. 6. 2025, nur als Vergleich zitiert (Abs 2 und 3)"
     }
   ],
   "judikatur": [
@@ -23991,6 +24014,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/Praxisfaelle/BestandvertragGebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
       ]
     }
   ],
