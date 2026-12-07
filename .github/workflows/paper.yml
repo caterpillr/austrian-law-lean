@@ -77,11 +77,26 @@ jobs:
           TITEL: ${{ steps.p.outputs.titel }}
         run: |
           version="${GITHUB_REF_NAME##*-v}"
-          gh release create "$GITHUB_REF_NAME" "$PDF" \
-            --title "$TITEL, Version $version" \
-            --notes "PDF, gebaut aus \`${{ steps.p.outputs.dir }}/\` beim Tag \`$GITHUB_REF_NAME\` (Commit $GITHUB_SHA)."
+          titel_v="$TITEL, Version $version"
+          notiz_v="PDF, gebaut aus \`${{ steps.p.outputs.dir }}/\` beim Tag \`$GITHUB_REF_NAME\` (Commit $GITHUB_SHA)."
           neueste="$NAME-neueste"
-          gh release delete "$neueste" --cleanup-tag --yes || true
-          gh release create "$neueste" "$PDF" --target "$GITHUB_SHA" --latest=false \
-            --title "$TITEL, neueste Version ($version)" \
-            --notes "Stabiler Link auf die neueste Version; wird bei jedem Tag \`$NAME-vN.M\` ersetzt. Diese Version: \`$GITHUB_REF_NAME\`."
+          titel_n="$TITEL, neueste Version ($version)"
+          notiz_n="Stabiler Link auf die neueste Version; wird bei jedem Tag \`$NAME-vN.M\` ersetzt. Diese Version: \`$GITHUB_REF_NAME\`."
+          # Ein Release wird nur neu angelegt, wenn es fehlt; sonst werden PDF, Titel und Text ersetzt. Der
+          # Token darf keine neue Tag-Referenz auf einen Commit anlegen, der eine Workflow-Datei geändert hat
+          # (HTTP 403 beim Anlegen von `<paper>-neueste`, 7. 12. 2026); ein vorhandenes Release lässt sich dagegen
+          # immer aktualisieren. Das erste `<paper>-neueste` eines neuen Papers legt Harald von Hand an
+          # (`gh release create <paper>-neueste <pdf> --target <voller SHA> --latest=false`).
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$PDF" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$titel_v" --notes "$notiz_v"
+          else
+            gh release create "$GITHUB_REF_NAME" "$PDF" --title "$titel_v" --notes "$notiz_v"
+          fi
+          if gh release view "$neueste" >/dev/null 2>&1; then
+            # alte PDF-Datei(en) mit anderem Namen entfernen ist nicht nötig: der Dateiname ist der Name der .tex-Datei
+            gh release upload "$neueste" "$PDF" --clobber
+            gh release edit "$neueste" --title "$titel_n" --notes "$notiz_n"
+          else
+            gh release create "$neueste" "$PDF" --target "$GITHUB_SHA" --latest=false --title "$titel_n" --notes "$notiz_n"
+          fi
