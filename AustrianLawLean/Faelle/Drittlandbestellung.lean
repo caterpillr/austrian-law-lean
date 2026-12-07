@@ -5,7 +5,7 @@ import AustrianLawLean.PakStG.Verfahren
 # Fall: Die Bestellung aus dem Drittland: Zoll, Einfuhrumsatzsteuer, Reisefreimenge und Paketsteuer
 
 **Alle Zahlen und die Personen sind erfunden** (Übungsfall ohne Vorbild in der Rechtsprechung; zum Zoll auf Kleinsendungen seit 1. Juli 2026 und zur Paketsteuer gibt es keine Entscheidung mit Zahlen). Die Sätze und Schwellen
-sind die des Rechts beziehungsweise, beim Pauschalzoll, die Annahme zum Unionsrecht (siehe `Einfuhr.Zoll`).
+sind die des Rechts; der Pauschalzoll ist Art. 2 der Verordnung (EU) 2026/382 (im Amtsblatt gelesen, nicht im RIS, siehe `Einfuhr.Zoll`). Die Einfuhrumsatzsteuer ist in den Teilen 1 bis 3 und 6 so gerechnet, als nehme die Händlerin nicht an der Sonderregelung nach § 25b UStG (Einfuhr-Versandhandel, IOSS) teil: Bei Teilnahme wäre die Einfuhr nach § 6 Abs 4 Z 9 UStG steuerfrei (Steuer an der Kasse), der Zoll bliebe.
 
 ## Sachverhalt
 
@@ -25,19 +25,19 @@ Was zahlen sie an Zoll, Einfuhrumsatzsteuer und Paketsteuer, und was hätten sie
 * **Die Paketsteuer trifft den Händler, nicht Lena (`lena_paketsteuer`):** Das Versandunternehmen ist Versandhändler (die Schwelle von 100 Millionen Euro ist um einen Cent überschritten), es schuldet 2 Euro je Paket oder je Bestellung; bei der Wahl
   je Bestellung 2 Euro statt 4 Euro. Die Schuld entsteht mit der Annahme der Zahlung (10. Dezember 2026); die Erklärung für das vierte Quartal 2026 ist bis 31. Jänner 2027 einzureichen. Eine Zahlung am 29. September 2026 hätte keine Paketsteuer ausgelöst,
   auch wenn die Zustellung im Oktober erfolgt.
-* **Mias Freimenge (`mia_freimenge`):** Für Flugreisende beträgt die Schwelle für andere Waren 430 Euro, 450 Euro liegen darüber; nach dem Wortlaut ist keine der Waren befreit. Die Lesart der Teilbefreiung würde bei zwei Waren (300 und 150 Euro) die erste befreien
+* **Mias Freimenge (`mia_freimenge`):** Für Flugreisende beträgt die Schwelle für andere Waren 430 Euro, 450 Euro liegen darüber; in der Lesart „alles oder nichts“ ist keine der Waren befreit. Die Lesart der Teilbefreiung würde bei zwei Waren (300 und 150 Euro) die erste befreien
   und die zweite besteuern; eine einzelne Ware von 450 Euro wird nicht aufgeteilt (siehe `Einfuhr.Befreiungen`; welche Lesart gilt, ist offen).
 * **Für Unternehmer wäre die Einfuhrumsatzsteuer neutral (`lena_unternehmerin`):** Würde Lena das T-Shirt voll für ihr Unternehmen einführen und die Steuer entrichten, zöge sie die 2,00 Euro als Vorsteuer ab und trüge nur den Zoll von 3 Euro.
 
 ## Verwendete Normen
 
 RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: ZollR-DG §§ 2 Abs 4, 4, 86, 87 (`NOR40178620`, `NOR40218122`, `NOR40178683`, `NOR40218152`; siehe `Einfuhr.Zoll`), UStG § 1 Abs 1 Z 3 (`NOR40273698`), § 5 (`NOR40219092`), § 6 Abs 5 (`NOR40273856`),
-§ 10 (`NOR40278068`), § 12 Abs 1 Z 2 (`NOR40263528`), PakStG §§ 1 bis 7, 10, 17 (`NOR40280306` bis `NOR40280312`, `NOR40280315`, `NOR40280322`). Der Pauschalzoll beruht auf der Verordnung (EU) 2026/382, die nicht im RIS steht (Annahme, siehe `Einfuhr.Zoll`).
+§ 10 (`NOR40278068`), § 12 Abs 1 Z 2 (`NOR40263528`), PakStG §§ 1 bis 7, 10, 17 (`NOR40280306` bis `NOR40280312`, `NOR40280315`, `NOR40280322`). Der Pauschalzoll beruht auf Art. 2 der Verordnung (EU) 2026/382, die nicht im RIS steht (siehe `Einfuhr.Zoll`).
 
 ## Nicht modelliert
 
 * Die Bestimmung des Zollsatzes nach dem Zolltarif, die Zollschuld und der Zeitpunkt ihrer Entstehung, Verbrauchsteuern, das Verfahren der Zollanmeldung (Postdienstleister, Abfertigung), Gebühren des Postunternehmens und Umrechnung von Währungen.
-* Die Frage, ob bei einer Lieferung aus einem Drittland der Verweis des PakStG auf den innergemeinschaftlichen Versandhandel passt (siehe `PakStG.Steuer`), die Wahl der Berechnung je Bestellung (hier angenommen) und wer das Paket als „zugestellt“ nachweist.
+* Die Prüfung der Voraussetzungen der Versandhandelsumsätze im Einzelnen (Abnehmerkreis nach Art. 3 Abs 4 Anhang UStG, Fernabsatzvertrag, siehe `PakStG.Steuer`), die Wahl der Berechnung je Bestellung (hier angenommen) und wer das Paket als „zugestellt“ nachweist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -92,7 +92,7 @@ theorem lena_paketsteuer :
     Steuer.steuerschuldner .versandhaendler = true ∧ Steuer.steuerschuldner .empfaenger = false := by
   decide
 
-/-- Teil 5: Mia, 35 Jahre, Flugreisende, nichtgewerblich, Waren zu 450 Euro in einer Ware: Schwelle 430 Euro, nicht befreit; als zwei Waren (300 und 150 Euro) nach dem Wortlaut ebenfalls nicht befreit, in der Lesart
+/-- Teil 5: Mia, 35 Jahre, Flugreisende, nichtgewerblich, Waren zu 450 Euro in einer Ware: Schwelle 430 Euro, nicht befreit; als zwei Waren (300 und 150 Euro) in der Lesart „alles oder nichts“ ebenfalls nicht befreit, in der Lesart
     der Teilbefreiung die erste befreit (300 Euro), die zweite steuerpflichtig (150 Euro); eine einzelne Ware wird nicht aufgeteilt (nichts befreit, 450 Euro steuerpflichtig). -/
 theorem mia_freimenge :
     Befreiungen.schwelle 35 true = 43000 ∧

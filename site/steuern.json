@@ -1292,13 +1292,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178683/NOR40178683.html"
    }
   ],
-  "satz": "Zollsatz nach dem Zolltarif (Unionsrecht, im Modell Eingabe); für Waren in Sendungen bis 150 Euro vom 1. Juli 2026 bis 1. Juli 2028 ein Pauschalzoll von 3 Euro je Ware (Verordnung (EU) 2026/382, nicht im RIS, Annahme des Modells), bis 30. Juni 2026 Zollfreiheit bis 150 Euro – Stand RIS 7. 12. 2026",
+  "satz": "Zollsatz nach dem Zolltarif (Unionsrecht, im Modell Eingabe); für Waren in Sendungen bis 150 Euro vom 1. Juli 2026 bis 1. Juli 2028 ein Pauschalzoll von 3 Euro je Ware (Verordnung (EU) 2026/382, im Amtsblatt der EU gelesen, nicht im RIS), bis 30. Juni 2026 Zollfreiheit bis 150 Euro – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/Einfuhr/Zoll.lean",
    "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean"
   ],
   "satzname": "zoll",
-  "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht (Zolltarif, Verordnung (EWG) Nr. 2658/87) und sind hier nicht erfasst; das Modell rechnet den Satz als Eingabe und die Wertgrenze von 150 Euro samt Pauschalzoll nach einer ausgewiesenen Annahme zum Unionsrecht.",
+  "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht (Zolltarif, Verordnung (EWG) Nr. 2658/87) und sind hier nicht erfasst; das Modell rechnet den Satz als Eingabe und die Wertgrenze von 150 Euro samt Pauschalzoll nach der Verordnung (EU) 2026/382 (im Amtsblatt gelesen); „je Ware“ als Zolltarifposition, der Sachwert und das Recht nach dem 1. Juli 2028 sind ausgewiesene Annahmen.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); ZollR-DG § 1 (RIS NOR40178619)"
  },
  {

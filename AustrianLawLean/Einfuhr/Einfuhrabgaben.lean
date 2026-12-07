@@ -14,7 +14,8 @@ Keine eigene; siehe `Einfuhr.Einfuhrumsatzsteuer` (VwGH Ro 2022/15/0002, Ra 2022
 ## Befunde
 
 * **Die Pauschale verteuert die Sendung um mehr als 3 Euro je Ware (`pauschale_verteuert_mindestens`):** Gegenüber der Rechtslage bis 30. Juni 2026 (Zollfreiheit bis 150 Euro) steigt die Gesamtbelastung aus Zoll und
-  Einfuhrumsatzsteuer um mindestens die 3 Euro je Ware; zum Normalsatz sind es genau 3,60 Euro (`pauschale_normalsatz_360`), weil die Einfuhrumsatzsteuer auf den Zoll erhoben wird.
+  Einfuhrumsatzsteuer um mindestens die 3 Euro je Ware, wenn die Einfuhr nicht von der Einfuhrumsatzsteuer befreit ist; zum Normalsatz sind es bei einer Ware genau 3,60 Euro (`pauschale_normalsatz_360`), weil die Einfuhrumsatzsteuer auf den Zoll erhoben wird.
+  Bei steuerfreier Einfuhr (Sonderregelung nach § 25b UStG, `Einfuhr.Befreiungen.sonderregelungBefreit`) steigt nur der Zoll (`befreit_aber_zoll`).
 * **Für Unternehmer ist nur der Zoll eine Kostenbelastung (`netto_belastung_unternehmer`):** Wer voll unternehmerisch einführt, die Einfuhrumsatzsteuer entrichtet und kein Pkw-Fall vorliegt, zieht die
   Einfuhrumsatzsteuer als Vorsteuer ab und trägt netto nur den Zoll.
 * **Befreite Einfuhr, keine Einfuhrumsatzsteuer, aber trotzdem Zoll (`befreit_aber_zoll`):** Die Steuerbefreiung nach § 6 Abs 4 bis 6 UStG betrifft nur die Einfuhrumsatzsteuer; der Zoll richtet sich nach dem Zollrecht.

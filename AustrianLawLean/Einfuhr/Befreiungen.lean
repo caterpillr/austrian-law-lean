@@ -5,7 +5,7 @@ import AustrianLawLean.Einfuhr.Einfuhrumsatzsteuer
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (unverändert in der Fassung vom 1. Juni 2028), CC BY 4.0. Umsatzsteuergesetz 1994 (UStG 1994, BGBl. Nr. 663/1994,
 Gesetzesnummer 10004873) § 6 (`NOR40273856`; bis 30. Juni 2021 `NOR40240451`, mit der Kleinsendungsbefreiung der Z 9), Anhang (Binnenmarkt) Art. 6 (`NOR40263812`).
-Die Aufgabenstellung nannte „§ 5 UStG“ als Befreiungsnorm; § 5 regelt die Bemessungsgrundlage der Einfuhr (`Einfuhr.Einfuhrumsatzsteuer`), die Befreiungen der Einfuhr stehen in § 6 Abs 4 bis 6.
+§ 5 UStG regelt die Bemessungsgrundlage der Einfuhr (`Einfuhr.Einfuhrumsatzsteuer`), die Befreiungen der Einfuhr stehen in § 6 Abs 4 bis 6.
 
 Zitate:
 * **§ 6 Abs 4 Z 8 UStG:** „der Gegenstände, die nach den Art. 203 bis 207 des Zollkodex als Rückwaren frei von Einfuhrabgaben eingeführt werden können. Die Ausnahme von der Befreiung nach
@@ -52,15 +52,16 @@ Reisefreimengen liegt nicht vor; die Zahlen des Falls und der Beispiele sind Ges
   und 25 Zigarren sind genau 100 Prozent. Wein (4 Liter) und Bier (16 Liter) sind je eigene Mengen.
 * **Die Wertgrenze der anderen Waren hängt von Alter und Verkehrsmittel ab (`schwelle`):** 300 Euro, für Flugreisende 430 Euro, unter 15 Jahren 150 Euro (auch für Flugreisende, „generell“); unter 17 Jahren
   gibt es keine Mengenbefreiung für Tabak, Alkohol, Wein und Bier (`unter17_keine_mengenbefreiung`).
-* **Die Kleinsendungsgrenze von 22 Euro ist seit 1. Juli 2021 aufgehoben (`kleinsendung_befreit`):** Bis 30. Juni 2021 waren Gegenstände bis 22 Euro Gesamtwert steuerfrei, ausgenommen alkoholische Erzeugnisse,
+* **Die Kleinsendungsgrenze von 22 Euro ist seit 1. Juli 2021 aufgehoben (`kleinsendungBefreit`, `kleinsendung_nie_nach_juni_2021`):** Bis 30. Juni 2021 waren Gegenstände bis 22 Euro Gesamtwert steuerfrei, ausgenommen alkoholische Erzeugnisse,
   Parfums, Toilettewasser und Tabak; ab 1. Juli 2021 gibt es sie nicht mehr, auch nicht für den Wert von 21,99 Euro.
 * **Rückwaren:** Die Steuerfreiheit ist ausgeschlossen, wenn der Gegenstand vor der Einfuhr geliefert wurde, durch Hilfsgüterlieferung entlastet war oder in einer steuerfreien Lieferung ausgeführt wurde; diese
   Ausschlüsse gelten nicht, wenn der Lieferer den Gegenstand zurückerhält und voll zum Vorsteuerabzug berechtigt ist (`rueckwareBefreit`).
 
 **Annahmen und Lesarten:**
-(1) Bei den anderen Waren (lit g) befreit der Wortlaut („Waren, deren Gesamtwert … nicht übersteigt“) die Waren nur, wenn ihr Gesamtwert die Schwelle nicht übersteigt (`andereWarenBefreit`, Wortlaut-Lesart).
-Die Lesart der Zollverwaltung, die Waren der Reihe nach bis zur Schwelle zu befreien und eine einzelne Ware nicht aufzuteilen, steht daneben als `teilbefreit`; welche gilt, ist offen (Issue-Kandidat, siehe
-`paket/AP120.json`). (2) Die Einfuhr gilt als nichtgewerblich nur, wenn alle drei Merkmale vorliegen (`Nichtgewerblich`). (3) Ob jemand zu den Personen des Abs 6 zählt (Grenzgebiet, Grenzarbeitnehmer,
+(1) Bei den anderen Waren (lit g) sind zwei Lesarten möglich, welche gilt, ist offen. *Alles oder nichts* (`andereWarenBefreit`): Die Waren sind nur befreit, wenn ihr Gesamtwert die Schwelle nicht übersteigt („Waren, deren Gesamtwert … nicht übersteigt“).
+*Teilbefreiung der Reihe nach* (`teilbefreit`): Die Waren werden bis zur Schwelle befreit, eine einzelne Ware wird nicht aufgeteilt. Für die zweite Lesart spricht der Satz „Der Wert einer Ware darf bei Anwendung der Schwellenwerte nicht aufgeteilt werden“: Er hätte
+bei „alles oder nichts“ keinen Anwendungsfall. Für die erste spricht der Anfang des Satzes („Waren, deren Gesamtwert … nicht übersteigt“). Der Wortlaut entscheidet es nicht; Rechtsprechung dazu fand sich nicht, amtliche Hinweise (BMF, oesterreich.gv.at) sagen nur, dass bei Überschreiten angemeldet werden muss
+(Issue-Kandidat, siehe Review zu AP 120). (2) Die Einfuhr gilt als nichtgewerblich nur, wenn alle drei Merkmale vorliegen (`Nichtgewerblich`). (3) Ob jemand zu den Personen des Abs 6 zählt (Grenzgebiet, Grenzarbeitnehmer,
 Besatzung) und ob der Nachweis nach dem vorletzten Satz des Abs 6 gelingt, ist Eingabe (`abs6Regel`).
 (4) Die Gegenstände der Verordnung (EG) Nr. 1186/2009 (Z 4) und die Verwendung im Zollrecht (Z 5, 7) sind Eingaben, nicht Inhalt der Datenbank des RIS.
 
@@ -176,7 +177,7 @@ theorem schwelle_zwischen (alter : Nat) (f : Bool) : 15000 ≤ schwelle alter f 
   unfold schwelle
   split <;> (try split) <;> omega
 
-/-- § 6 Abs 5 lit g, Wortlaut-Lesart (Annahme 1): Die anderen Waren sind befreit, wenn ihr Gesamtwert die Schwelle nicht übersteigt und die Einfuhr nichtgewerblich ist. -/
+/-- § 6 Abs 5 lit g, Lesart „alles oder nichts“ (Annahme 1): Die anderen Waren sind befreit, wenn ihr Gesamtwert die Schwelle nicht übersteigt und die Einfuhr nichtgewerblich ist. -/
 def andereWarenBefreit (n : Nichtgewerblich) (alter : Nat) (flugreisender : Bool) (werte : List Nat) : Bool :=
   n.ok && decide (werte.sum ≤ schwelle alter flugreisender)
 
@@ -227,7 +228,7 @@ theorem teilbefreit_summe (s : Nat) (l : List Nat) : (teilbefreit s l).1 + (teil
   simpa using this.2
 
 /-- Liegt der Gesamtwert unter der Schwelle, ist alles befreit; beide Lesarten stimmen dann überein (Beispiel). Darüber unterscheiden sie sich:
-    Waren zu 200, 150 und 50 Euro bei der Schwelle von 300 Euro: Wortlaut-Lesart nichts befreit; Teilbefreiung 200 und 50 Euro befreit (250), 150 Euro steuerpflichtig. -/
+    Waren zu 200, 150 und 50 Euro bei der Schwelle von 300 Euro: „alles oder nichts“: nichts befreit; Teilbefreiung 200 und 50 Euro befreit (250), 150 Euro steuerpflichtig. -/
 example : teilbefreit 30000 [10000, 5000] = (15000, 0) ∧ teilbefreit 30000 [20000, 15000, 5000] = (25000, 15000) ∧
     andereWarenBefreit ⟨true, true, true⟩ 40 false [20000, 15000, 5000] = false := by decide
 
@@ -310,7 +311,7 @@ example : binnenmarktBefreit true true true true true true = true ∧ binnenmark
 theorem binnenmarkt_braucht_befoerderungsnachweis (a b c d e : Bool) : binnenmarktBefreit a b c d e false = false := by
   simp [binnenmarktBefreit]
 
-/-- Ein Beispielgegenstand: Zollwert 100 Euro, Zoll 5 Euro, Normalsatz. Befreit nach Art. 6 Abs 3 Anhang: Steuer 0; sonst 22 Euro (ohne Nebenkosten). -/
+/-- Ein Beispielgegenstand: Zollwert 100 Euro, Zoll 5 Euro, Normalsatz. Befreit nach Art. 6 Abs 3 Anhang: Steuer 0; sonst 21 Euro (ohne Nebenkosten). -/
 example : eustMitBefreiung true { zollwert := 10000, abgabenAusland := 0, zoll := 500, verbrauchsteuern := 0, nebenkosten := 0, satz := .normal } = 0 ∧
     eustMitBefreiung false { zollwert := 10000, abgabenAusland := 0, zoll := 500, verbrauchsteuern := 0, nebenkosten := 0, satz := .normal } = 2100 := by decide
 

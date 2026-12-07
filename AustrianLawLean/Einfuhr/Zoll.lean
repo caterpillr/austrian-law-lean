@@ -40,34 +40,39 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen: `ris.py judikatur "ZollR-DG §2" --gericht Vwgh` und `"ZollR-DG §108"` (je 0 Treffer). Zur Wertgrenze und zum Pauschalzoll gibt es keine Rechtsprechung (die Regelung gilt seit 1. Juli 2026); die Zahlen der
 Beispiele sind erfunden. Zur Einfuhrumsatzsteuer siehe `Einfuhr.Einfuhrumsatzsteuer`.
 
-## Unionsrecht (nicht im RIS, Parameter und Annahmen)
+## Unionsrecht (nicht im RIS; Parameter und, wo der Wortlaut schweigt, Annahmen)
 
 Der Zollkodex der Union (Verordnung (EU) Nr. 952/2013), der Zolltarif (Verordnung (EWG) Nr. 2658/87) und die Zollbefreiungsverordnung (Verordnung (EG)
 Nr. 1186/2009) sind Unionsrecht und stehen nicht im RIS (das ZollR-DG verweist auf sie, § 1 Abs 2 und 3, in der jeweils geltenden Fassung). Das Modul liest sie nicht
 im Wortlaut. Das Modell nimmt **Zollwert**, **Zollsatz** und **Zahl der Waren** als Eingabe (`Sendung`); es erfindet keinen Zolltarif. Die Abgabenschuld selbst
 (Entstehung der Zollschuld, Zollschuldner, Art. 77 des Zollkodex) ist nicht modelliert; für die Einfuhrumsatzsteuer steht der Schuldner in `Einfuhr.Einfuhrumsatzsteuer`.
 
-**Annahme zum Unionsrecht (Stand 7. Dezember 2026, nicht aus dem RIS gelesen):** Bis 30. Juni 2026 waren Waren in Sendungen mit einem Sachwert bis 150 Euro
-zollfrei (schwellenbasierte Zollbefreiung der Zollbefreiungsverordnung). Die Verordnung (EU) 2026/382 des Rates vom 11. Februar 2026 hat diese Befreiung gestrichen
-und sieht vom 1. Juli 2026 bis zum 1. Juli 2028 für Waren in Sendungen bis 150 Euro einen Zollsatz von 3 Euro je Ware vor, wenn die Einfuhr nach Art. 143 Abs. 1
-Buchstabe ca der Richtlinie 2006/112/EG von der Mehrwertsteuer befreit ist (Fernverkäufe mit Sonderregelung für die Einfuhr, in Österreich § 6 Abs 4 Z 9 UStG) oder
-die Waren in einer Postsendung im Sinn von Art. 1 Nr. 24 der Delegierten Verordnung (EU) 2015/2446 enthalten sind. Quelle dieser Annahme: EUR-Lex
-(CELEX 32026R0382, abgerufen über die Zusammenfassung eines Abrufwerkzeugs, nicht im Wortlaut geprüft) und die Hinweise der Europäischen Kommission (Generaldirektion
-Steuern und Zoll, Seite vom 8. Juni 2026). **Beides ist keine Quelle im Sinn von AGENTS.md 4.7, sondern ein Wegweiser; ein Beleg am Amtsblatt fehlt.** Was nach dem
-1. Juli 2028 gilt, steht nicht in den gelesenen Texten; das Modell nimmt den Regelzoll ohne Befreiung an (`Rechtslage.nachPauschale`). „Je Ware“ liest das Modell mit der
-Kommission als Zahl der Waren (Zolltarifpositionen) der Sendung; das ist als Parameter `anzahlWaren` ausgewiesen.
+**Die Pauschale (Verordnung (EU) 2026/382 des Rates vom 11. Februar 2026, ABl. L 2026/382 vom 18. 2. 2026; im Amtsblatt gelesen, EUR-Lex, CELEX 32026R0382, nicht im RIS):**
+Art. 1: „Titel II Kapitel V der Verordnung (EG) Nr. 1186/2009 wird gestrichen.“ (die Befreiung für Sendungen bis 150 Euro). Art. 2: „Vom 1. Juli 2026 bis zum 1. Juli 2028 gilt anstelle der gemäß
+Artikel 1 der vorliegenden Verordnung aufgehobenen Befreiung, ein Zollsatz von 3 EUR pro Ware in einer Sendung, deren Sachwert insgesamt 150 EUR nicht übersteigt, wenn a) die Einfuhr der Waren gemäß
+Artikel 143 Absatz 1 Buchstabe ca der Richtlinie 2006/112/EG von der Mehrwertsteuer befreit ist oder b) die Waren in einer Postsendung im Sinne von Artikel 1 Nummer 24 der Delegierten Verordnung
+(EU) 2015/2446 enthalten sind.“ Art. 4: Sie gilt ab dem 1. Juli 2026. Erwägungsgrund 6: eine Behandlung „auf der Grundlage eines einzigen spezifischen Zollsatzes pro Ware“, „bei der der Ursprung der Waren nicht berücksichtigt wird“; „Dagegen sollte der Gemeinsame
+Zolltarif […] weiterhin für alle anderen Wirtschaftsbeteiligten gelten“. Art. 3 Abs 2: Die Kommission bewertet bis 1. Dezember 2027, ob eine zentrale IT-Infrastruktur bis 1. Juli 2028 betriebsbereit sein wird, und legt
+sonst „einen Vorschlag zur Verlängerung der Übergangsmaßnahme“ vor. In Österreich ist die Einfuhr nach Art. 143 Abs. 1 Buchstabe ca der Richtlinie die des § 6 Abs 4 Z 9 UStG (Sonderregelung nach § 25b, `Einfuhr.Befreiungen.sonderregelungBefreit`).
+
+**Was der Wortlaut der Verordnung offen lässt (Annahmen des Modells):** (1) „Pro Ware“ ist nicht definiert; das Modell zählt mit der Kommission und dem Bundesministerium für Finanzen die Waren nach Zolltarifposition, nicht nach Stück
+(fünf T-Shirts sind eine Ware; Wegweiser: Hinweise der Kommission, Seite vom 8. Juni 2026, und BMF-Seite zum Internethandel, kein Beleg im Sinn von AGENTS.md 4.7), als Parameter `anzahlWaren`. (2) „Sachwert“ ist nicht der Rechnungspreis nach
+§ 2 Abs 4 ZollR-DG; das Modell nimmt für die 150 Euro dennoch den Rechnungspreis nach Abzug von Rabatten und Skonti (ohne ihn den Zollwert), weil es keinen Sachwert kennt (Lesart, siehe Befunde). (3) Was nach dem 1. Juli 2028 gilt:
+Die Befreiung ist durch Art. 1 aufgehoben und die Pauschale läuft nach Art. 2 aus; das Modell nimmt den Regelzoll ohne Befreiung an (`Rechtslage.nachPauschale`), eine Verlängerung nach Art. 3 Abs 2 ist nicht modelliert. „Bis zum 1. Juli 2028“
+lässt den 1. Juli 2028 selbst offen. (4) Präferenzwaren: Der Wortlaut nennt keine Ausnahme (Erwägungsgrund 6: ohne Berücksichtigung des Ursprungs); die Kommission nimmt auf ihrer Seite Waren mit Präferenzbehandlung ohne
+IOSS aus (Wegweiser, nicht nachgeprüft); nicht modelliert. Laut BMF-Seite zum Internethandel kommen ab 1. November 2026 eine Bearbeitungsgebühr und Produktkennungen dazu (nicht gelesen, nicht modelliert).
 
 ## Befunde
 
 * **Die Wertfreigrenze von 150 Euro ist keine Zollfreigrenze mehr (`ab_juli_2026_nie_zollfrei`, `pauschale_ersetzt_befreiung`):** Im Modell zahlt jede Sendung bis 150
   Euro, die eine Postsendung ist oder deren Einfuhr von der Mehrwertsteuer befreit ist, vom 1. Juli 2026 an 3 Euro je Ware, vorher nichts; Sendungen über 150 Euro
-  tragen in allen drei Rechtslagen denselben Regelzoll (`ueber_grenze_unveraendert`). Das gilt unter den Annahmen zum Unionsrecht (oben).
+  tragen in allen drei Rechtslagen denselben Regelzoll (`ueber_grenze_unveraendert`). Das gilt nach Art. 2 der Verordnung (EU) 2026/382 (oben) und unter den dort genannten Annahmen des Modells.
 * **Der Pauschalzoll hängt nicht vom Wert ab (`pauschale_unabhaengig_vom_wert`):** Zwei Sendungen unter der Grenze mit gleicher Zahl der Waren zahlen gleich viel,
   auch wenn der eine Warenwert 5 Euro und der andere 149 Euro beträgt (Beispiel `fuenf_euro_gegen_149_euro`). Dass der Pauschalzoll den Regelzoll auch dann ersetzt,
-  wenn dieser niedriger wäre, ist eine Annahme des Modells (nicht gelesen).
+  wenn dieser niedriger wäre (auch bei einem Zollsatz von 0), folgt aus Art. 2 („gilt anstelle“ der Befreiung) und Erwägungsgrund 6 („auf der Grundlage eines einzigen spezifischen Zollsatzes pro Ware“; der Gemeinsame Zolltarif gilt „für alle anderen Wirtschaftsbeteiligten“).
 * **Wertgrenzen nach dem Rechnungspreis (`wertFuerGrenze`):** Nach § 2 Abs 4 ZollR-DG zählt für Wertgrenzen der Rechnungspreis nach Abzug von Rabatten und Skonti, ohne
-  Rechnungspreis der Zollwert. Ob das auch die 150 Euro des Unionsrechts bestimmt (die Verordnung spricht vom „Sachwert“), ist eine Lesart (Abs 4 Satz 2: „wenn in der
-  betreffenden Regelung ausdrücklich anderes bestimmt ist“).
+  Rechnungspreis der Zollwert. Ob das auch die 150 Euro des Unionsrechts bestimmt, ist offen: Art. 2 der Verordnung (EU) 2026/382 spricht vom „Sachwert“, und Abs 4 Satz 2 nimmt Regelungen aus, in denen
+  „ausdrücklich anderes bestimmt ist“; das Modell nimmt den Rechnungspreis (Lesart, ohne Rechtsprechung; was „Sachwert“ umfasst, ist in der Verordnung nicht bestimmt).
 * **Rundung:** Das Gesetz nennt für den Zoll keine Rundungsregel; das Modell rundet den Zollbetrag nach § 204 Abs 1 BAO kaufmännisch auf volle Cent (`rundeProm`,
   `rundeProm_abweichung`: nie mehr als einen halben Cent vom genauen Betrag). Das ist eine Annahme (Lesart), siehe „Nicht modelliert“.
 * **Zoll ist ausschließliche Bundesabgabe (`zollTyp_in_gruppe`):** Der Typ nach `Grundlagen.Abgabenarten` (Zoll, Bund, ausschließlich Bund; § 9 Z 3 FAG 2024) liegt in der
@@ -77,15 +82,14 @@ Kommission als Zahl der Waren (Zolltarifpositionen) der Sendung; das ist als Par
   die Einfuhrumsatzsteuer zum „Eingangsabgabenbetrag“ zählt, sagt der Wortlaut nicht; der Betrag ist Eingabe.
 
 **Annahmen:** (1) Zollwert, Zollsatz (Promille), Zahl der Waren und die Eigenschaft „Postsendung“ sind Eingaben. (2) Beträge in Cent, Rundung kaufmännisch je Abgabenbetrag.
-(3) Die Annahmen zum Unionsrecht oben, insbesondere die Verordnung (EU) 2026/382.
+(3) Die Annahmen zum Unionsrecht oben (Zählung der Waren, Wertbegriff, Recht nach dem 1. Juli 2028); der Satz von 3 Euro und die Bedingungen sind Art. 2 der Verordnung (EU) 2026/382.
 
 ## Nicht modelliert
 
 Der Zolltarif und die Zollwertermittlung (Art. 70 ff. des Zollkodex: Transaktionswert, Hinzurechnungen), Entstehung und Erlöschen der Zollschuld, Zollschuldner und
 Gesamtschuld (Art. 77, 79, 84 des Zollkodex; ZollR-DG § 54, § 54a), Zollverfahren (Überlassung zum zollrechtlich freien Verkehr, Zollbefreiungen nach den Verordnungen:
 Rückwaren, Übersiedlungsgut, Reisende, Diplomatengut nach §§ 89 bis 97), Präferenzzölle und Ursprung, Antidumping- und Ausgleichszölle, Zollkontingente, die Sicherheit
-(§§ 55 bis 58), Zahlungsaufschub (§ 67), Erstattung und Erlass (Art. 116 ff.), Verjährung (§ 60), Rechtsbehelfe (§§ 42 ff.), die Bewilligungen und die Zollstellen. Ausgenommen
-von der Pauschale sind nach den Hinweisen der Kommission Waren mit Präferenzbehandlung (nicht gelesen, nicht modelliert). Die Zollbefreiung für Sendungen von
+(§§ 55 bis 58), Zahlungsaufschub (§ 67), Erstattung und Erlass (Art. 116 ff.), Verjährung (§ 60), Rechtsbehelfe (§§ 42 ff.), die Bewilligungen und die Zollstellen. Die Zollbefreiung für Sendungen von
 Privatpersonen und Reisefreimengen nach Unionsrecht ist nicht modelliert (die Befreiung der Einfuhrumsatzsteuer für Reisende steht in `Einfuhr.Befreiungen`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -101,9 +105,8 @@ open AustrianLawLean.Grundlagen.Abgabenarten
     Der Betrag ist in Cent, der Satz in Promille (12 Prozent sind 120). -/
 def rundeProm (betrag promille : Nat) : Nat := (betrag * promille + 500) / 1000
 
-/-- Die Rundung weicht vom genauen Betrag um höchstens einen halben Cent ab: der gerundete Betrag liegt nie mehr als einen halben Cent unter und nie ganz einen halben Cent
-    über dem genauen Betrag (`gerundet * 1000` gegen `betrag * promille`). Bei genau 0,5 Cent wird aufgerundet, der gerundete Betrag liegt dann genau 0,5 Cent über dem genauen
-    (daher „höchstens“ 500 über, „weniger als“ 500 darunter). -/
+/-- Die Rundung weicht vom genauen Betrag um höchstens einen halben Cent ab (`gerundet * 1000` gegen `betrag * promille`, beides in Tausendstel Cent): Der gerundete Betrag liegt höchstens 500 über
+    dem genauen (genau 500 bei 0,5 Cent, der aufgerundet wird) und weniger als 500 darunter. -/
 theorem rundeProm_abweichung (betrag promille : Nat) :
     rundeProm betrag promille * 1000 ≤ betrag * promille + 500 ∧
     betrag * promille < rundeProm betrag promille * 1000 + 500 := by
@@ -123,7 +126,7 @@ theorem rundeProm_monoton_satz (betrag : Nat) {p q : Nat} (h : p ≤ q) : rundeP
 
 /-! ## Die Rechtslage der Wertfreigrenze (Unionsrecht, Annahme) -/
 
-/-- Die drei Rechtslagen für Sendungen bis 150 Euro (Annahme zum Unionsrecht, siehe Kopf). -/
+/-- Die drei Rechtslagen für Sendungen bis 150 Euro (Unionsrecht, siehe Kopf). -/
 inductive Rechtslage where
   /-- Bis 30. Juni 2026: Waren in Sendungen bis 150 Euro sind zollfrei. -/
   | befreiungBis150
@@ -141,7 +144,7 @@ def monat (jahr mon : Nat) : Nat := jahr * 100 + mon
 def rechtslageAm (m : Nat) : Rechtslage :=
   if m < monat 2026 7 then .befreiungBis150 else if m < monat 2028 7 then .pauschale else .nachPauschale
 
-/-- Der Pauschalzoll je Ware: 3 Euro (Verordnung (EU) 2026/382 Art. 2, Annahme), in Cent. -/
+/-- Der Pauschalzoll je Ware: 3 Euro (Verordnung (EU) 2026/382 Art. 2), in Cent. -/
 def pauschaleJeWare : Nat := 300
 
 /-- Die Wertgrenze: 150 Euro in Cent. -/
@@ -178,7 +181,7 @@ def unterGrenze (s : Sendung) : Bool := decide (wertFuerGrenze s ≤ wertgrenze)
 /-- Der Regelzoll: Zollwert mal Zollsatz, auf Cent gerundet. -/
 def regelzoll (s : Sendung) : Nat := rundeProm s.zollwert s.satzPromille
 
-/-- Die Pauschale ist anzuwenden: Sendung unter der Grenze und (Postsendung oder Mehrwertsteuerbefreiung der Einfuhr); Annahme zum Unionsrecht, Art. 2 der Verordnung (EU) 2026/382. -/
+/-- Die Pauschale ist anzuwenden: Sendung unter der Grenze und (Postsendung oder Mehrwertsteuerbefreiung der Einfuhr); Art. 2 der Verordnung (EU) 2026/382 (Wertbegriff: Annahme, siehe Kopf). -/
 def pauschaleAnwendbar (s : Sendung) : Bool := unterGrenze s && (s.postsendung || s.mwStBefreitNachSonderregelung)
 
 /-- Der Zoll einer Sendung in Cent, je nach Rechtslage:
@@ -197,7 +200,7 @@ def zoll (r : Rechtslage) (s : Sendung) : Nat :=
 theorem ueber_grenze_unveraendert (r : Rechtslage) (s : Sendung) (h : unterGrenze s = false) : zoll r s = regelzoll s := by
   cases r <;> simp [zoll, pauschaleAnwendbar, h]
 
-/-- Bis 30. Juni 2026 ist jede Sendung bis 150 Euro zollfrei (Annahme zum Unionsrecht). -/
+/-- Bis 30. Juni 2026 ist jede Sendung bis 150 Euro zollfrei (Befreiung nach Titel II Kapitel V der Verordnung (EG) Nr. 1186/2009, beschrieben im Erwägungsgrund 1 der Verordnung (EU) 2026/382; die Verordnung 1186/2009 selbst ist nicht gelesen). -/
 theorem befreiung_unter_grenze (s : Sendung) (h : unterGrenze s = true) : zoll .befreiungBis150 s = 0 := by
   simp [zoll, h]
 
@@ -208,7 +211,7 @@ theorem ab_juli_2026_nie_zollfrei (s : Sendung) (hg : pauschaleAnwendbar s = tru
   omega
 
 /-- Die Pauschale ersetzt die Befreiung: Für jede Sendung, auf die die Pauschale anwendbar ist und die mindestens eine Ware enthält, ist der Zoll ab 1. Juli 2026 höher als bis
-    30. Juni 2026 (nämlich 0 gegen 3 Euro je Ware). Die Aussage gilt unter der Annahme zum Unionsrecht. -/
+    30. Juni 2026 (nämlich 0 gegen 3 Euro je Ware). Die Aussage gilt nach Art. 2 der Verordnung (EU) 2026/382 und unter den Annahmen im Kopf. -/
 theorem pauschale_ersetzt_befreiung (s : Sendung) (hg : pauschaleAnwendbar s = true) (hw : 1 ≤ s.anzahlWaren) :
     zoll .befreiungBis150 s < zoll .pauschale s := by
   have hu : unterGrenze s = true := by

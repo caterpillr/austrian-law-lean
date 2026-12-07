@@ -30,10 +30,10 @@ Keine (siehe `PakStG.Steuer`).
 
 ## Befunde
 
-* **Die Frist ist der letzte Tag des Folgemonats (`fristTag`):** Für das vierte Quartal 2026 (Oktober bis Dezember, das erste Quartal mit Paketsteuer) ist es der 31. Jänner 2027, für das erste Quartal 2027
+* **Die Frist ist der letzte Tag des Folgemonats (`fristTag`, `frist_monat`):** Für das vierte Quartal 2026 (Oktober bis Dezember, das erste Quartal mit Paketsteuer) ist es der 31. Jänner 2027, für das erste Quartal 2027
   der 30. April 2027; Erklärung und Zahlung sind am selben Tag fällig (`faelligkeit`, Definitionssatz, ausgewiesen).
-* **Nur Datenstrom und Webservice (`uebermittlungZulaessig`):** Das Gesetz lässt die Erklärung nur „im Weg der Datenstromübermittlung oder im Weg eines Webservices“ zu; die Eingabe im FinanzOnline-Formular
-  steht nicht im Wortlaut (Lesart, offen, Issue-Kandidat). Papier ist ausgeschlossen.
+* **Nur Datenstrom und Webservice (`uebermittlungZulaessig`):** Das Gesetz lässt die Erklärung „nur“ „im Weg der Datenstromübermittlung oder im Weg eines Webservices“ zu; die Eingabe im FinanzOnline-Formular
+  steht nicht im Wortlaut und ist nach dem „nur“ ausgeschlossen (Wortlaut; das Unternehmensserviceportal sagt dasselbe, Wegweiser). Papier ist ausgeschlossen.
 * **Fiskalvertreter nur für Händler ohne Sitz im Raum der Union und des EWR (`fiskalvertreterPflicht`):** Nur Wirtschaftstreuhänder, Rechtsanwälte und Notare mit Wohnsitz oder Sitz im Inland sind zugelassen
   (`zugelassen`); ein Rechtsanwalt mit Sitz in einem anderen Mitgliedstaat ist es nicht.
 * **Festsetzung bei drei Anlässen (`festsetzungNoetig`):** pflichtwidrig unterlassene Erklärung, unvollständige Erklärung, unrichtige Selbstberechnung; jeder genügt allein. Die festgesetzte Steuer hat denselben Fälligkeitstag.
@@ -91,7 +91,7 @@ example : fristTag ⟨2026, 4⟩ = (2027, 1, 31) ∧ fristTag ⟨2027, 1⟩ = (2
     fristTag ⟨2027, 3⟩ = (2027, 10, 31) ∧ fristTag ⟨2027, 4⟩ = (2028, 1, 31) ∧ quartalVon 2026 10 = ⟨2026, 4⟩ ∧ quartalVon 2026 12 = ⟨2026, 4⟩ ∧
     quartalVon 2027 1 = ⟨2027, 1⟩ := by decide
 
-/-- Der Fristtag ist immer der letzte Tag des Monats (für jedes Quartal 1 bis 4). -/
+/-- Definitionssatz, ausgewiesen (§ 6 Satz 2): Der Fristtag ist immer der letzte Tag des Monats (für jedes Quartal 1 bis 4); der Gehalt liegt in den Beispielen oben (Jänner 31, April 30, Februar kommt als Fristmonat nie vor) und in `frist_monat`. -/
 theorem frist_letzter_tag (q : Quartal) (h : 1 ≤ q.nr ∧ q.nr ≤ 4) : (fristTag q).2.2 = tageImMonat (fristTag q).1 (fristTag q).2.1 := by
   rcases q with ⟨j, n⟩
   obtain ⟨h1, h2⟩ := h
@@ -129,7 +129,7 @@ theorem berichtigung_spaeter (q : Quartal) (h : 1 ≤ q.nr ∧ q.nr ≤ 4) :
 inductive Weg where
   | datenstrom
   | webservice
-  /-- Eingabe in das FinanzOnline-Formular durch den Versandhändler (nicht im Wortlaut genannt, Lesart). -/
+  /-- Eingabe in das FinanzOnline-Formular durch den Versandhändler (nicht im Wortlaut genannt, daher nicht zulässig). -/
   | finanzOnlineFormular
   | papier
   deriving DecidableEq, Repr

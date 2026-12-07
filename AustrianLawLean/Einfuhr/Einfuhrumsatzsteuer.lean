@@ -57,8 +57,8 @@ Kleinbusse-Verordnung); `"ZollR-DG §54"` und `"ZollR-DG §62"` (je 0 Treffer).
 * VwGH 19.9.2023, Ra 2022/16/0010, ECLI:AT:VWGH:2023:RA2022160010.L02: „Gemäß § 19 Abs. 5 iVm § 26 Abs. 1 UStG 1994 iVm Art. 201 ZK (nunmehr Art. 77 UZK) ist der Anmelder
   [der Zollanmeldung] Schuldner der Einfuhrumsatzsteuer. § 26 Abs. 5 lit. e UStG 1994 bestimmt die Voraussetzungen, unter denen der Anmelder im Falle der indirekten Vertretung
   nicht Schuldner der Einfuhrumsatzsteuer wird.“ Und `.L01` (Ra 2022/16/0010): die Schuldnerschaft des Anmelders sei „gemäß § 26 Abs. 5 lit. e UStG 1994 ausgeschlossen, sofern er
-  nicht schuldhaft bei der unrichtigen Anmeldung mitgewirkt hat.“ Das Modell folgt dem Wortlaut der lit e („wusste oder vernünftigerweise hätte wissen müssen“, `anmelderSchuldner`); ob „schuldhaft … mitgewirkt“ (Rechtssatz `.L01`, der die Materialien wiedergibt) und „wusste oder vernünftigerweise hätte wissen müssen“ (Wortlaut) dasselbe sind, ist nicht entschieden (Lesart des Modells: Wortlaut).
-  Rechtssatz mit ECLI-Zusatz `.L04` (Dokumentnummer `JWR_2022160010_20230919L03`): Die Option des § 26 Abs 3 ist „durch eine Erklärung in der Zollanmeldung auszuüben“; es genüge der Hinweis, dass der Unternehmer von dieser Regelung Gebrauch machen will.
+  nicht schuldhaft bei der unrichtigen Anmeldung mitgewirkt hat.“ Das Modell folgt dem Wortlaut der lit e („wusste oder vernünftigerweise hätte wissen müssen“, `anmelderSchuldner`). Im Entscheidungstext steht der Satz in Rn 13: Nach der Wiedergabe der Materialien (325 BlgNR 22. GP) folgert der VwGH „daher“ den Ausschluss, „sofern er nicht schuldhaft bei der unrichtigen Anmeldung mitgewirkt hat“, mit Verweis auf Ruppe/Achatz (Literatur); das Bundesfinanzgericht hatte nach der Wiedergabe im Entscheidungstext („gewusst hätte oder hätte wissen müssen“, „kein schuldhaftes Verhalten im Sinne des § 26 Abs. 5 lit. e letzter Satz UStG“) beide Wendungen gleichgesetzt. Der VwGH entschied die Revision über den schriftlichen Auftrag (Rn 14 ff), nicht über das Wissen des Anmelders; ob „schuldhaft … mitgewirkt“ (Rechtssatz `.L01`) und „wusste oder vernünftigerweise hätte wissen müssen“ (Wortlaut) dasselbe sind, ist nicht entschieden (Lesart des Modells: Wortlaut).
+  Rechtssatz mit ECLI-Zusatz `.L04` (Dokumentnummer `JWR_2022160010_20230919L03`): Die Option des § 26 Abs 3 ist „durch eine Erklärung in der Zollanmeldung auszuüben“; es genüge der Hinweis, dass der Unternehmer von dieser Regelung Gebrauch machen will. Zum schriftlichen Auftrag der lit e (Rechtssätze `.L05`, `.L07`): Er muss den Auftrag zur Anwendung des Abs 3 Z 2 im Wortlaut erkennen lassen (Rechtssicherheit nach EuGH C-714/20); ein bloß aus dem Zweck erschlossener Auftrag genügt nicht. Das Modell kennt nur den Wahrheitswert `schriftlicherAuftrag` und nimmt ihn als erfüllt an, wenn der Auftrag diesen Mindestinhalt hat.
 
 ## Befunde
 
@@ -82,7 +82,7 @@ modelliert, Eingabe der drei Wahrheitswerte). (5) Der Vorsteuerabzug rundet auf 
 ## Nicht modelliert
 
 Die Bemessung nach der Veredlung (§ 5 Abs 2), die Umrechnung fremder Währung (Abs 5, Zollwertkurse nach § 50 ZollR-DG), die Entstehung der Einfuhrumsatzsteuerschuld nach Art. 77 des Zollkodex, der Schuldner neben dem
-Anmelder (der Vertretene bei indirekter Vertretung, Art. 77 Abs. 3), die Haftung des Spediteurs, die Erstattung und der Erlass (§ 26 Abs 1 Satz 2), Sicherheiten (§ 56 ZollR-DG), die Sätze der Anlagen 1 bis 3
+Anmelder (der Vertretene bei indirekter Vertretung, Art. 77 Abs. 3), der Inhalt des schriftlichen Auftrags (das Modell kennt nur den Wahrheitswert `schriftlicherAuftrag`, Mindestinhalt siehe Rechtsprechung), die Haftung des Spediteurs, die Erstattung und der Erlass (§ 26 Abs 1 Satz 2), Sicherheiten (§ 56 ZollR-DG), die Sätze der Anlagen 1 bis 3
 und der Einfuhr von Kunstgegenständen, die Fälle des § 26 Abs 4 (Gegenstände, die keine Waren im Sinn des Zollrechts sind), die Verwendung für nichtunternehmerische Zwecke im Einzelnen und die Berichtigung
 des Vorsteuerabzugs (§ 12 Abs 10 bis 12). Die Steuerbefreiungen der Einfuhr stehen in `Einfuhr.Befreiungen`, das Zusammenspiel mit dem Zoll in `Einfuhr.Einfuhrabgaben`.
 
@@ -132,7 +132,7 @@ structure Gegenstand where
   verbrauchsteuern : Nat
   /-- § 5 Abs 4 Z 3: Nebenkosten (Beförderung, Versicherung, Verpackung, Provisionen, Maklerlöhne) bis zum ersten Bestimmungsort in der Union. -/
   nebenkosten : Nat
-  /-- § 10: der Steuersatz. -/
+  /-- § 10: der Steuersatz (Normalsatz, 13, 10 oder 4,9 Prozent nach `satzNachAnlage`; nicht der Satz für Jungholz und Mittelberg: ein Gelangen dorthin ist keine Einfuhr, siehe `einfuhr`). -/
   satz : Satz
   deriving DecidableEq, Repr
 

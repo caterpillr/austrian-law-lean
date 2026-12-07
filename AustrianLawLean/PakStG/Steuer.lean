@@ -35,17 +35,17 @@ Abfrage: `ris.py judikatur "PakStG"` und `"Paketsteuergesetz"` ergaben keine Ent
 ## Befunde
 
 * **Die Schwelle gilt für den Versandhändler, nicht für das Paket (`versandhaendler`):** Wer im Vorjahr genau 100 Millionen Euro Versandhandelsumsatz mit Paketen im Inland erzielt hat, ist kein Versandhändler
-  („überschritten“); ein Cent mehr genügt. Umsätze über eine Plattform zählen beim unterstützenden Unternehmer, nicht beim Verkäufer (`umsatzFuerSchwelle`).
+  („überschritten“); ein Cent mehr genügt. Umsätze, die ein Unternehmer durch eine elektronische Schnittstelle unterstützt, gelten als von ihm ausgeführt (§ 2 Abs 4 Satz 2) und zählen für seine Schwelle mit (`umsatzFuerSchwelle`); ob sie beim Verkäufer entfallen, sagt der Wortlaut nicht (das Modell rechnet nur die Seite des Unterstützers).
 * **Die Wahl je Bestellung ist nie teurer als die Zählung je Paket (`bestellung_hoechstens_paket`):** Jede Bestellung, die zu einer Zustellung führt, umfasst mindestens ein Paket; die Wahl je Bestellung
   gilt für alle Bestellungen eines Erklärungszeitraums (`Berechnung`).
 * **Die Schuld entsteht vor der Zustellung (`stand`):** Mit der Annahme der Zahlung; sie kann danach nur bis zur Zustellung entfallen (zum Beispiel, wenn das Paket nie in die Verfügungsmacht des Empfängers
-  gelangt), nicht mehr nach der Zustellung. Eine Rücksendung nach der Zustellung ändert nichts.
+  gelangt; Umkehrschluss aus § 5 Satz 2), nicht mehr nach der Zustellung. Eine Rücksendung nach der Zustellung ändert nichts (Wortlaut Satz 2; `stand` kennt kein späteres Ereignis).
 * **Zustellung wird vermutet (`zustellungAngenommen`):** Solange der Versandhändler nicht nachweist, dass das Paket nie in die Verfügungsmacht des Empfängers gelangt ist.
 * **Anwendungszeitpunkt (`anwendbar`):** Maßgeblich ist, wann die Steuerschuld entsteht (Annahme der Zahlung), nicht wann zugestellt wird: Zahlung im September 2026, Zustellung im Oktober 2026: nicht steuerpflichtig.
 
 **Annahmen:** (1) Der Abnehmer nach Art. 3 Abs 4 Anhang UStG (Kreis der Abnehmer ohne Vorsteuerabzug) und der Fernabsatzvertrag sind Eingaben (`Lieferung.abnehmerKreis`, `Lieferung.fernabsatz`); die Frage, ob bei Lieferungen
-aus einem Drittland der Verweis auf Art. 3 Abs 4 Anhang (zu innergemeinschaftlichem Versandhandel) passt, ist offen (Issue-Kandidat, siehe `paket/AP120.json`). (2) Beträge in Cent; die Schwelle ist 100 Millionen Euro
-(10 000 000 000 Cent). (3) Monate als `Jahr * 100 + Monat` (`Einfuhr.Zoll.monat`). (4) Die Zahl der Pakete je Bestellung ist Eingabe.
+aus einem Drittland der Verweis auf Art. 3 Abs 4 Anhang passt, ist nach dem Wortlaut kaum zweifelhaft: § 2 Abs 3 verweist nur auf den *Abnehmerkreis* des Art. 3 Abs 4 (nicht auf Abs 3, den innergemeinschaftlichen Versandhandel) und verlangt keinen Abgangsmitgliedstaat; § 9 Abs 1 (Fiskalvertreter für Versandhändler ohne Sitz in Union und EWR) setzt Händler aus Drittländern voraus (Wegweiser: Unternehmensserviceportal, „Die Ansässigkeit … spielt keine Rolle“, kein Beleg). Das Modell erfasst Drittlandlieferungen über die Eingabe `abnehmerKreis`; ein Issue ist nicht nötig. (2) Beträge in Cent; die Schwelle ist 100 Millionen Euro
+(10 000 000 000 Cent); ob die Umsätze brutto oder ohne Umsatzsteuer zählen, sagt der Wortlaut nicht (Eingabe; das Unternehmensserviceportal nimmt die Bemessungsgrundlage ohne Umsatzsteuer, Wegweiser). (3) Monate als `Jahr * 100 + Monat` (`Einfuhr.Zoll.monat`). (4) Die Zahl der Pakete je Bestellung ist Eingabe.
 
 ## Nicht modelliert
 
@@ -167,7 +167,7 @@ theorem bestellung_hoechstens_paket (pakete : List Nat) : steuer .jeBestellung p
 example : steuer .jePaket [1, 3, 2] = 1200 ∧ steuer .jeBestellung [1, 3, 2] = 600 ∧ steuer .jePaket [1, 1, 1] = steuer .jeBestellung [1, 1, 1] ∧
     steuer .jeBestellung [1, 0, 2] = 400 ∧ steuer .jePaket [] = 0 := by decide
 
-/-- Das Paket kostet nie weniger als 2 Euro Steuer, wenn es zugestellt wird: Ein einzelnes Paket ergibt in beiden Berechnungen 2 Euro. -/
+/-- Eine Bestellung mit genau einem zugestellten Paket kostet in beiden Berechnungen 2 Euro. (Weniger als 2 Euro je Paket sind nur je Bestellung möglich, wenn eine Bestellung mehrere Pakete umfasst: `bestellung_hoechstens_paket`.) -/
 theorem ein_paket_zwei_euro (b : Berechnung) : steuer b [1] = 200 := by
   cases b <;> decide
 
@@ -187,7 +187,7 @@ inductive Stand where
 def stand (zahlungAngenommen zugestellt : Bool) : Stand :=
   if !zahlungAngenommen then .keineSchuld else if zugestellt then .entstandenEndgueltig else .entstandenKannEntfallen
 
-/-- Nach der Zustellung kann die Schuld nicht mehr entfallen: Ist die Zahlung angenommen und das Paket zugestellt, ist der Stand endgültig, was immer später (zum Beispiel Rücksendung) geschieht. -/
+/-- Nach der Zustellung kann die Schuld nicht mehr entfallen (§ 5 Satz 2): Ist die Zahlung angenommen und das Paket zugestellt, ist der Stand endgültig; `stand` kennt kein späteres Ereignis (zum Beispiel eine Rücksendung), das ihn ändern könnte. Die Schuld vor der Zustellung als „kann noch entfallen“ zu führen ist ein Umkehrschluss aus Satz 2 (Wortlaut: nur nach der Zustellung kann sie nicht mehr entfallen). -/
 theorem nach_zustellung_endgueltig : stand true true = .entstandenEndgueltig ∧ stand true false = .entstandenKannEntfallen ∧ stand false true = .keineSchuld ∧
     stand false false = .keineSchuld := by decide
 

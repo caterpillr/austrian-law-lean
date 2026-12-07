@@ -27,16 +27,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine (siehe `FlugAbgG.Abgabe`).
+Abfragen: `ris.py judikatur "FlugAbgG §6" / "§8" / "§11" --gericht Vwgh --text` (1, 5 und 1 Treffer, alle aus derselben Entscheidung); "§7" (0 Treffer). VwGH 28. 5. 2025, Ro 2025/13/0008 (Fiskalvertreterin einer Fluggesellschaft aus einem Drittland, Haftung für die Flugabgabe, Entscheidungstext gelesen):
+* `ECLI:AT:VWGH:2025:RO2025130008.J01` (Dokumentnummer `JWR_2025130008_20250528J02`): „Eine Einschränkung der Haftung des Flugplatzhalters im Hinblick auf ein Verschulden besteht nicht. Der Flugplatzhalter haftet (ohne weitere Einschränkung) nach § 6 Satz 2 FlugAbgG für die Abgabe.
+  Diese Haftung entfällt nur, wenn er die abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt (§ 11 Abs. 4 FlugAbgG). Eine allenfalls unverschuldete Unterlassung dieser Übermittlung würde aber die Haftung des Flugplatzhalters nicht beseitigen.
+  Auch der Fiskalvertreter haftet insoweit nur dann, wenn er gegen Pflichten verstößt, insbesondere gegen die Pflicht zur Entrichtung der Flugabgabe am Fälligkeitstag.“
+* `.J03` (Dokumentnummer `…J01`): „§ 8 Abs. 2 FlugAbgG sieht hingegen eine Haftung des Fiskalvertreters für die Abgabe nach seinem Wortlaut ohne Einschränkung betreffend eine schuldhafte Verletzung von Pflichten vor.“
+* `.J04`: „[…] kann daher angenommen werden, dass auch die Haftung des Fiskalvertreters nach dem FlugAbgG als verschuldensunabhängig angesehen werden soll.“
+Weitere Rechtssätze derselben Entscheidung: `.J05` (Haftung ohne Verschulden und ohne Betragsgrenze braucht eine sachliche Rechtfertigung), `.J06` (die Beauftragung nach § 8 Abs 1 und die Möglichkeit, Kaution und Risikoprämie zu vereinbaren, rechtfertigen die Haftung; keine Bedenken gegen die Verschuldensunabhängigkeit).
+
+## Spannungen
+
+### Der Fiskalvertreter haftet nach dem Wortlaut „für die Abgabe“, nach dem VwGH ohne Verschulden, aber nur bei einem Verstoß gegen Pflichten
+**Art:** Einschränkung
+
+**Wortlaut:** § 8 Abs 2 FlugAbgG: „Er haftet für die Abgabe.“ (`NOR40217604`)
+
+**Rechtsprechung:** VwGH Ro 2025/13/0008 (28. 5. 2025), `ECLI:AT:VWGH:2025:RO2025130008.J01`: „Auch der Fiskalvertreter haftet insoweit nur dann, wenn er gegen Pflichten verstößt, insbesondere gegen die Pflicht zur Entrichtung der Flugabgabe am Fälligkeitstag.“ Ein Verschulden verlangt die Haftung nicht (`.J03`, `.J04`).
+
+**Modell:** Die Haftung dem Grunde nach (`haftet`, `fiskalvertreter_haftet_dem_grunde_nach`) folgt dem Wortlaut; ob sie eintritt, folgt dem VwGH: `fiskalvertreterHaftet` hängt am Verstoß gegen Pflichten und nicht am Verschulden (`fiskalvertreter_verschuldensunabhaengig`, `fiskalvertreter_haftet_nur_bei_pflichtverstoss`).
 
 ## Befunde
 
-* **Schuldner ist der Luftfahrzeughalter, nie der Passagier (`schuldner`):** Der Flugplatzhalter und der Fiskalvertreter haften (`haftet`); die Haftung des Flugplatzhalters entfällt für einen Zeitraum, für den er die
-  abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt hat (`flugplatzhalterHaftet`); die des Fiskalvertreters nie.
+* **Schuldner ist der Luftfahrzeughalter, nie der Passagier (`schuldner`):** Der Flugplatzhalter und der Fiskalvertreter haften dem Grunde nach (`haftet`); die Haftung des Flugplatzhalters entfällt für einen Zeitraum, für den er die
+  abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt hat (`flugplatzhalterHaftet`), auch wenn er die Übermittlung unverschuldet unterlassen hat, ändert das nichts (VwGH Ro 2025/13/0008); die des Fiskalvertreters hängt nach dem VwGH ohne Verschulden an einem
+  Verstoß gegen seine Pflichten, insbesondere die Entrichtung am Fälligkeitstag (`fiskalvertreterHaftet`, Spannung oben), eine Befreiung wie nach § 11 Abs 7 gibt es für ihn nicht.
 * **Fällig ist am 15. des zweitfolgenden Monats (`faelligMonat`):** Ein Abflug im Dezember 2026 löst Schuld mit Ablauf des 31. Dezember 2026 aus, fällig am 15. Februar 2027 (nicht am 15. Jänner); die Jahreserklärung ist bis 31. März
   des Folgejahres abzugeben (`erklaerungsfrist`). Auch die festgesetzte Abgabe ist an diesem Tag fällig.
 * **Die Fiskalvertreterpflicht hängt vom Sitz ab (`fiskalvertreter`):** Mit Sitz im Inland keine, mit Sitz in einem anderen Mitgliedstaat ein Recht, mit Sitz in einem Drittland eine Pflicht. Ein EWR-Staat außerhalb der Union (Norwegen,
-  Island, Liechtenstein) zählt hier nicht als Mitgliedstaat: Im Unterschied zum Paketsteuergesetz nennt das FlugAbgG nur die Union (Wortlaut, Lesart; Issue-Kandidat).
+  Island, Liechtenstein) zählt hier nicht als Mitgliedstaat: Im Unterschied zum Paketsteuergesetz nennt das FlugAbgG nur die Union (Wortlaut eindeutig; ob das mit dem EWR-Abkommen vereinbar ist, prüft das Modell nicht).
+  Der VwGH (Ro 2025/13/0008, `.J04`) sieht zur Haftung des Fiskalvertreters für einen Halter ohne Wohnsitz, Sitz oder Betriebsstätte im Inland und in der Union keine unionsrechtlichen Bedenken; zur EWR-Frage sagt er nichts.
 * **Wer Fiskalvertreter sein kann (`zugelassen`):** Wirtschaftstreuhänder, Rechtsanwälte, Notare oder Unternehmer mit Sitz oder Wohnsitz im Inland, oder internationale Verbände mit inländischer Zweigniederlassung im Firmenbuch,
   jeweils nur, wenn sie in der Lage sind, die Pflichten zu erfüllen.
 
@@ -79,7 +98,7 @@ theorem passagier_zahlt_nicht : schuldner .passagier = false ∧ haftet .passagi
 example : schuldner .luftfahrzeughalter = true ∧ schuldner .flugplatzhalter = false ∧ schuldner .fiskalvertreter = false ∧
     haftet .flugplatzhalter = true ∧ haftet .fiskalvertreter = true ∧ haftet .luftfahrzeughalter = false := by decide
 
-/-- § 11 Abs 7: Die Haftung des Flugplatzhalters entfällt für den Zeitraum, für den er die abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt hat; sonst haftet er (für diesen Zeitraum). -/
+/-- § 11 Abs 7: Die Haftung des Flugplatzhalters entfällt für den Zeitraum, für den er die abgeglichenen Daten korrekt, vollständig und rechtzeitig übermittelt hat; sonst haftet er (für diesen Zeitraum), auch bei unverschuldeter Unterlassung (VwGH Ro 2025/13/0008, `.J01`: das Verschulden ist daher kein Parameter). -/
 def flugplatzhalterHaftet (korrekt vollstaendig rechtzeitig : Bool) : Bool := !(korrekt && vollstaendig && rechtzeitig)
 
 /-- Jede der drei Eigenschaften ist nötig: Fehlt eine, haftet der Flugplatzhalter. -/
@@ -104,7 +123,7 @@ def erklaerungsfrist (j : Nat) : Nat × Nat × Nat := (j + 1, 3, 31)
 example : faelligMonat (mz 2026 12) = mz 2027 2 ∧ faelligMonat (mz 2026 11) = mz 2027 1 ∧ faelligMonat (mz 2027 1) = mz 2027 3 ∧
     erklaerungsfrist 2026 = (2027, 3, 31) := by decide
 
-/-- Fällig nie im Monat des Abflugs und nie im folgenden: immer erst im zweitfolgenden Monat. -/
+/-- Definitionssatz, ausgewiesen (§ 7 Abs 2): Fällig nie im Monat des Abflugs und nie im folgenden: immer erst im zweitfolgenden Monat. -/
 theorem faellig_zweitfolgend (m : Nat) : m + 2 = faelligMonat m := by
   simp [faelligMonat, entstehtMitAblaufVon]
 
@@ -166,7 +185,22 @@ example : zugelassen .rechtsanwalt true false true = true ∧ zugelassen .rechts
 theorem zugelassen_braucht_faehigkeit (v : Vertreter) (a b : Bool) : zugelassen v a b false = false := by
   cases v <;> simp [zugelassen]
 
-/-- Der Fiskalvertreter haftet für die Abgabe und kann ihrer Fälligkeit nicht entgehen: Seine Haftung entfällt nie (anders als beim Flugplatzhalter nach § 11 Abs 7 gibt es dafür keine Regel). -/
-theorem fiskalvertreter_haftet_immer : haftet .fiskalvertreter = true := rfl
+/-- Der Fiskalvertreter haftet dem Grunde nach (§ 8 Abs 2: „Er haftet für die Abgabe.“); anders als beim Flugplatzhalter nach § 11 Abs 7 gibt es für ihn keine Befreiungsregel. Ob die Haftung eintritt, sagt `fiskalvertreterHaftet`. -/
+theorem fiskalvertreter_haftet_dem_grunde_nach : haftet .fiskalvertreter = true := rfl
+
+/-- Die Haftung des Fiskalvertreters tritt nach VwGH Ro 2025/13/0008 (`.J01`, `.J03`, `.J04`) ohne Verschulden ein, aber nur bei einem Verstoß gegen Pflichten, insbesondere die Entrichtung der Abgabe am Fälligkeitstag.
+    `verstossGegenPflichten`: Er hat eine ihm obliegende Pflicht verletzt; `_verschuldet`: der Verstoß war verschuldet (ohne Einfluss). -/
+def fiskalvertreterHaftet (verstossGegenPflichten _verschuldet : Bool) : Bool := verstossGegenPflichten
+
+/-- Das Verschulden spielt keine Rolle (VwGH, `.J03`): Mit und ohne Verschulden gibt es dieselbe Haftung. -/
+theorem fiskalvertreter_verschuldensunabhaengig (p : Bool) : fiskalvertreterHaftet p true = fiskalvertreterHaftet p false := by
+  cases p <;> rfl
+
+/-- Der Fiskalvertreter haftet nur bei einem Verstoß gegen seine Pflichten (Definitionssatz, ausgewiesen; der Gehalt liegt in der Spannung oben und im Beispiel): Wer pünktlich entrichtet, haftet nicht, wer am Fälligkeitstag nicht entrichtet, haftet. -/
+theorem fiskalvertreter_haftet_nur_bei_pflichtverstoss (p v : Bool) : fiskalvertreterHaftet p v = true ↔ p = true := by
+  cases p <;> cases v <;> decide
+
+example : fiskalvertreterHaftet false false = false ∧ fiskalvertreterHaftet false true = false ∧ fiskalvertreterHaftet true false = true ∧
+    fiskalvertreterHaftet true true = true := by decide
 
 end AustrianLawLean.FlugAbgG.Schuld
