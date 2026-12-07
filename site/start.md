@@ -85,6 +85,15 @@ FSG), und die Nachfrist des § 57a KFG, die es ab 19. Mai 2027 nicht mehr gibt. 
 sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
 der Seite [Fälle](faelle.html).
 
+## Praxisfälle
+
+Lean prüft, dass das Modell in sich stimmt; ob es der Wirklichkeit entspricht, zeigen Tests aus der echten Welt. Ein
+**Praxisfall** nimmt eine Entscheidung von OGH, VwGH oder VfGH mit bekanntem Ergebnis, setzt den Sachverhalt und die
+Wertungen des Gerichts in das Modell ein und vergleicht das Ergebnis mit dem Spruch. Gewählt werden nur Entscheidungen
+auf gefestigter Rechtsprechung (ein Rechtssatz mit mehreren Entscheidungen) und nur, wenn alles Nötige modelliert ist;
+geht ein Fall nicht auf, wird er nicht passend gemacht, sondern das Modell korrigiert oder die Abweichung als Spannung
+festgehalten. Mehr auf der Seite [Praxisfälle](praxisfaelle.html).
+
 ## Dokumentenprüfungen
 
 Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente als Datenstruktur erfassen und

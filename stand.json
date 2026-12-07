@@ -20304,7 +20304,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Schenkungsanrechnung.lean",
-        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean"
+        "AustrianLawLean/Faelle/SchenkungVorDemTod.lean",
+        "AustrianLawLean/Praxisfaelle/PflichtteilSchenkung1.lean"
       ],
       "gesichtet": []
     },
@@ -20322,6 +20323,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/Praxisfaelle/KuendigungsfristStichtag1.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
       ],
@@ -20827,6 +20829,7 @@
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietzins.lean",
         "AustrianLawLean/MRG/Wertsicherung.lean",
+        "AustrianLawLean/Praxisfaelle/MietzinsPraeklusion.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]
     },
@@ -21273,7 +21276,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Schadenersatz.lean",
-        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean"
+        "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
+        "AustrianLawLean/Praxisfaelle/SchadenersatzVerjaehrung1.lean"
       ]
     },
     {
@@ -21967,7 +21971,8 @@
       "norm": "KSchG §3",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/KSchG/Ruecktritt.lean"
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/Praxisfaelle/KschgRuecktritt1.lean"
       ]
     },
     {
@@ -23914,6 +23919,78 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §31 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/VStGStrafbarkeit1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §31 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/VStGVerfolgung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §209 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/BAOVerjaehrung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §17 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/ZustGHinterlegung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §789",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/PflichtteilSchenkung1.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §30 Abs2 Z1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/KuendigungMahnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §29 Abs1 Z3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/MietzinsPraeklusion.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §26 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/EntziehungMindestdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG §33 TP5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/BestandvertragGebuehr.lean"
       ]
     }
   ],

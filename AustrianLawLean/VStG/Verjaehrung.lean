@@ -41,7 +41,7 @@ Abfrage: `ris.py judikatur "VStG §31" --gericht Vwgh` (1585 Treffer, die ersten
 `ris.py judikatur "VStG §31 Abs1" / "VStG §32 Abs2" --gericht Vwgh` (nach „Samstag“, „Feiertag“,
 „§ 33 AVG“ durchsucht, am 4. Dezember 2026 mit jeweils bis zu 100 Treffern erneut: in den Rechtssätzen
 keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die vier folgenden Erkenntnisse).
-* **VwGH Ra 2017/17/0456 (6. 9. 2018, Entscheidungstext, Strafbarkeitsverjährung nach § 31 Abs 2 VStG):**
+* **VwGH Ra 2017/17/0456 (6. 9. 2018, Entscheidungstext; betrifft nicht § 31 VStG, sondern das Außerkrafttreten des Straferkenntnisses nach 15 Monaten, § 43 Abs 1 VwGVG, mit Hemmung von 114 Tagen nach § 86a VfGG; § 43 VwGVG ist nicht modelliert; die Fristrechnung mit § 33 Abs 2 AVG ist dieselbe):**
   „Unter Hinzurechnung des Hemmungszeitraumes von 114 Tagen endete die Frist daher am Samstag, dem
   23. April 2017. Gemäß § 33 Abs. 2 AVG ist jedoch, wenn das Ende der Frist auf einen Samstag fällt, der
   nächste Tag, der kein Samstag, Sonntag oder gesetzlicher Feiertag, Karfreitag oder 24. Dezember ist, als
@@ -89,8 +89,8 @@ keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die
   solchen Parameter).
 * **Wochenende am Fristende (`fristende_samstag`):** Das eine Jahr ab dem Freitag 4. Dezember 2026 endet
   rechnerisch am Samstag 4. Dezember 2027. **§ 33 Abs 2 AVG verschiebt die Frist auf Montag**, den
-  6. Dezember 2027 (VwGH 2007/02/0271, 94/17/0162 zur Verfolgungsverjährung; Ra 2017/17/0456, Ra 2021/17/0092
-  zur Strafbarkeitsverjährung); die Verfolgungshandlung am Montag ist also rechtzeitig (`fristende_samstag`).
+  6. Dezember 2027 (VwGH 2007/02/0271, 94/17/0162 zur Verfolgungsverjährung; Ra 2021/17/0092
+  zur Strafbarkeitsverjährung; Ra 2017/17/0456 zum Außerkrafttreten nach § 43 VwGVG); die Verfolgungshandlung am Montag ist also rechtzeitig (`fristende_samstag`).
   Die Rechnung ohne Verschiebung (`kalender = none`) bleibt als Vergleich im Modell; mit Verschiebung ist das
   Ende nie früher (`verschiebung_nie_frueher`). Maßgeblich ist `some kalender`.
 * **Die Anonymverfügung ist keine Verfolgungshandlung (`anonymverfuegung_unterbricht_nicht`),** die
@@ -164,6 +164,16 @@ def verfolgungsfristEnde (kalender : Option Kalender) (t : Tat) : Tag :=
 def strafbarkeitsfristEnde (t : Tat) (nichtEingerechnet : Nat) : Tag :=
   (plusJahre t.beginn 3).toTag + nichtEingerechnet
 
+/-- § 31 Abs 2 VStG mit § 33 Abs 2 AVG: Letzter Tag der Dreijahresfrist, wenn das rechnerische Ende auf einen
+    Samstag, Sonntag oder freien Tag fällt, am nächsten Tag, der keiner davon ist (VwGH Ra 2021/17/0092,
+    Stammrechtssatz RS 1; VwSlg 9758 A/1979 zur Anwendbarkeit auf § 31 VStG). `kalender = none`: ohne
+    Verschiebung (`strafbarkeitsfristEnde`). Behoben am 7. Dezember 2026 (Praxisfall 1): `pruefe` verschob
+    zuvor nur die Jahresfrist des Abs 1, nicht die Frist des Abs 2. -/
+def strafbarkeitsfristEndeKal (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) : Tag :=
+  match kalender with
+  | none => strafbarkeitsfristEnde t nichtEingerechnet
+  | some k => verschiebe k maxVerschiebung (strafbarkeitsfristEnde t nichtEingerechnet)
+
 /-- § 31 Abs 1 VStG: Wurde binnen der Frist von einem Jahr eine Verfolgungshandlung gesetzt? Die Liste
     enthält die Tage der Verfolgungshandlungen gegen den Beschuldigten. -/
 def verfolgungszeitig (kalender : Option Kalender) (t : Tat) (handlungen : List Tag) : Bool :=
@@ -185,7 +195,7 @@ inductive Ausgang where
 def pruefe (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) (handlungen : List Tag)
     (erlassen : Tag) : Ausgang :=
   if !verfolgungszeitig kalender t handlungen then .verfolgungsverjaehrt
-  else if strafbarkeitsfristEnde t nichtEingerechnet < erlassen then .strafbarkeitsverjaehrt
+  else if strafbarkeitsfristEndeKal kalender t nichtEingerechnet < erlassen then .strafbarkeitsverjaehrt
   else .nichtVerjaehrt
 
 /-- § 31 Abs 3 VStG: Letzter Tag, an dem eine rechtskräftig verhängte Strafe noch vollstreckt werden darf
@@ -254,6 +264,24 @@ theorem fristende_samstag :
     verfolgungszeitig none tat20261204 [tagNr 2027 12 6] = false ∧
     verfolgungszeitig (some kalender2026) tat20261204 [tagNr 2027 12 6] = true := by
   decide
+
+/-- Befund (Praxisfall 1): Auch die Dreijahresfrist des Abs 2 wird nach § 33 Abs 2 AVG verschoben, nie nach
+    vorn; und ein Straferkenntnis, das am ersten Werktag nach einem Sonntag als Fristende zugestellt wird,
+    ist nicht verjährt, ohne Verschiebung wäre es das. Tat beendet am 2. 3. 2017, 405 Tage nicht eingerechnet:
+    rechnerisches Ende Sonntag 11. 4. 2021. -/
+theorem strafbarkeit_verschiebung :
+    (∀ (k : Kalender) (t : Tat) (n : Nat),
+      strafbarkeitsfristEnde t n ≤ strafbarkeitsfristEndeKal (some k) t n) ∧
+    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 405) = 6 ∧
+    pruefe none { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+      = .strafbarkeitsverjaehrt ∧
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+      = .nichtVerjaehrt := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro k t n
+    simp only [strafbarkeitsfristEndeKal]
+    exact verschiebe_nie_frueher k maxVerschiebung _
+  all_goals decide
 
 /-- Befund: Die Anonymverfügung unterbricht die Verjährung nicht, die Strafverfügung, Ladung und
     Vernehmung schon (wenn sie gegen eine bestimmte Person als Beschuldigten gerichtet sind). -/

@@ -4,8 +4,8 @@
 Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je Befund eine Unterseite
 unter `befunde/`), `site/spannungen.md`
 (Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
-das Gesetz), `site/faelle.md` (Fälle)
-und `PLAN.md`. Platzhalter
+das Gesetz), `site/faelle.md` (Fälle), `site/praxisfaelle.md` (Praxisfälle: entschiedene Fälle, im Modell
+nachgerechnet) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
@@ -13,6 +13,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- FRAGEN -->`: die Fragen aus `AustrianLawLean/Fragen.lean` und `AustrianLawLean/Fragen/*.lean`, mit Lean-Code,
 * `<!-- FAELLE -->`: jeder Fall aus `AustrianLawLean/Faelle/`: der Dateikopf als Text, nach dem
   Sachverhalt die Fragen mit Antwort und Lean-Code,
+* `<!-- PRAXISFAELLE -->`: jeder Praxisfall aus `AustrianLawLean/Praxisfaelle/`, nach Thema des ersten
+  importierten Moduls geordnet; jede Unterseite zeigt den Dateikopf und nach dem Sachverhalt die nachgerechneten
+  Sätze mit Lean-Code,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
@@ -53,11 +56,12 @@ SEITEN = [
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
+    ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
-                          "pruefungen.html", "plan.html")
+                          "praxisfaelle.html", "pruefungen.html", "plan.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -155,7 +159,7 @@ THEMA_GESETZ = {
        "NOeHHG WrTHG TNRSG VOG",
     7: "BVG EMRK StGG DSG DSGVO NRWO VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG IFG ORFBeitrG ZDG WG "
        "AHG JN ZPO UrhG MedienG VersG",
-    8: "Grundlagen Faelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen",
+    8: "Grundlagen Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen",
 }
 THEMA_DATEI = {
     "ABGB/Adoption": 1, "ABGB/AdoptionEnde": 1, "ABGB/AdoptionWirkung": 1, "ABGB/Erbantritt": 1,
@@ -495,6 +499,13 @@ FALL_GRUPPEN = {
 }
 
 
+def praxisfall_thema(datei: Path) -> int:
+    """Thema eines Praxifalls: das Hauptthema des ersten Moduls, das die Datei importiert (Praxisfälle liegen
+    alle in `Praxisfaelle/`, das Verzeichnis sagt also nichts). Ohne Import: 8 (Querschnitt)."""
+    m = re.search(r"^import AustrianLawLean\.(\S+)", datei.read_text(encoding="utf-8"), re.M)
+    return modul_thema(m.group(1).replace(".", "/")) if m else 8
+
+
 def sortier_schluessel(titel: str) -> tuple:
     """„Fall 2.10: …“ vor „Fall 10.1: …“: nach den Zahlen im Titel, nicht nach dem Text."""
     m = re.match(r"^\S+ (\d+)(?:\.(\d+))?\b", titel)
@@ -611,6 +622,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
               '<span>ein Sachverhalt wie in einer Prüfung, gelöst über mehrere Gesetze und Urteile des OGH, '
               'jeder Schritt bewiesen</span></a>',
+              '<a class="entry-card" href="praxisfaelle.html"><b>Praxisfälle</b>'
+              '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
+              'dem Spruch verglichen</span></a>',
               '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
               '<span>ein Dokument (etwa Vereinsstatuten) als Datenstruktur auf Vollständigkeit und '
               'Rechtskonformität geprüft</span></a>']
@@ -634,9 +648,11 @@ def kennzahlen() -> str:
         len(re.findall(r"^\s*theorem\s+", f.read_text(encoding="utf-8"), re.M))
         for f in lean_dateien
     )
+    praxisfaelle = len(list((ROOT / "AustrianLawLean" / "Praxisfaelle").glob("*.lean")))
     return (
         f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
-        f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze"
+        f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
+        f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet)"
     )
 
 
@@ -704,6 +720,11 @@ def main() -> None:
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
+    praxisfaelle = sammlung_eintraege(hat_docs, "Praxisfaelle", "praxisfaelle", "Sachverhalt",
+                                      "praxisfaelle.html", "Praxisfälle")
+    for e in praxisfaelle:  # Praxisfälle nach dem Thema des ersten importierten Moduls, innerhalb nach Nummer
+        e["sort_key"] = (praxisfall_thema(ROOT / e["quelle_datei"]),) + tuple(e["sort_key"][:2]) + (e["titel"],)
+    praxisfaelle.sort(key=lambda e: e["sort_key"])
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
     spannung_liste = spannung_seiten()
@@ -719,6 +740,7 @@ def main() -> None:
         text = text.replace("<!-- PRUEFUNGEN -->", themen_karten_md(pruefungen, ("Prüfung", "Prüfungen")))
         text = text.replace("<!-- FRAGEN -->", themen_karten_md(fragen, ("Fragenseite", "Fragenseiten")))
         text = text.replace("<!-- FAELLE -->", themen_karten_md(faelle, ("Fall", "Fälle")))
+        text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:
@@ -728,7 +750,8 @@ def main() -> None:
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
     # Eigene Unterseiten pro Fall und pro Prüfung
-    for sammlung, aktuell in ((faelle, "faelle.html"), (pruefungen, "pruefungen.html"),
+    for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
+                              (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html")):
