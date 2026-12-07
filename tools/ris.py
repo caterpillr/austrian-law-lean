@@ -264,6 +264,27 @@ def fassung_aus_dokument(d: dict) -> dict:
     }
 
 
+def _paragraph(s: str) -> str | None:
+    """Der Paragraph ohne Artikel: „Art. 2 § 14“ → „14“, „§ 11a“ → „11a“, „Art. 44“ → None."""
+    treffer = re.findall(r"§\s*([0-9]+\s*[a-z]*)", s.lower())
+    return re.sub(r"\s", "", treffer[-1]) if treffer else None
+
+
+def _nach_paragraph(docs: list[dict], art: str, nummer: str, land: str | None) -> dict | None:
+    """Ausweichen, wenn kein genauer Treffer da ist: Das RIS ändert bei manchen Gesetzen den Artikel vor dem
+    Paragraphen („§ 8“ wird „Art. 1 § 8“, „Art. 2 § 27“ wird „Art. 3 § 27“; Stand Dezember 2026). Gesucht wird
+    dann nur nach dem Paragraphen, und nur ein eindeutiger Treffer zählt."""
+    par = _paragraph(f"{art} {nummer}")
+    if par is None:
+        return None
+    kandidaten = [d for d in docs if _paragraph(bezeichnung(d)) == par and im_land(d, land)]
+    if len(kandidaten) > 1:  # mehrere Artikel mit demselben Paragraphen: dann muss der Artikel passen
+        artikel = re.findall(r"art(?:ikel)?\.?\s*([0-9]+[a-z]*)", f"{art} {nummer}".lower())
+        kandidaten = [d for d in kandidaten
+                      if re.findall(r"art(?:ikel)?\.?\s*([0-9]+[a-z]*)", bezeichnung(d).lower())[:1] == (artikel[:1] or ["1"])]
+    return fassung_aus_dokument(kandidaten[0]) if len(kandidaten) == 1 else None
+
+
 def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | None = None) -> dict | None:
     """Sucht eine Bestimmung lokal in einer bereits abgerufenen Liste geltender Bestimmungen."""
     gesucht = norm_nummer(f"{art} {nummer}")
@@ -273,7 +294,7 @@ def norm_in_gesetz_suchen(docs: list[dict], art: str, nummer: str, land: str | N
         bez_ist_art = bez.lower().startswith("art") and "§" not in bez
         if bez_ist_art == ist_art and norm_nummer(bez) == gesucht and im_land(d, land):
             return fassung_aus_dokument(d)
-    return None
+    return _nach_paragraph(docs, art, nummer, land)
 
 
 def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | None = None) -> dict | None:
@@ -291,7 +312,7 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | 
     for d in docs:
         if norm_nummer(bezeichnung(d)) == gesucht and im_land(d, land):
             return fassung_aus_dokument(d)
-    return None
+    return _nach_paragraph(docs, art, nummer, land)
 
 
 def gruppierte_gesetze(cfg: dict) -> set[tuple[str | None, str]]:
