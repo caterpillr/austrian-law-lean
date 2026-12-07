@@ -94,6 +94,20 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 * **OGH RS0134477** (`ECLI:AT:OGH0002:2023:RS0134477`): Bei einem unwirksam befristeten Mietverhältnis
   (§ 29 Abs 3 lit a MRG) genügt der Zugang einer einseitigen Erklärung des Vermieters, ein unbefristetes
   Mietverhältnis anzuerkennen, um die Fristen des § 16 Abs 8 Satz 2 und 3 MRG auszulösen.
+* **OGH RS0124342** (`ECLI:AT:OGH0002:2008:RS0124342`, 7Ob181/08f; zuletzt 5Ob106/26p vom 22. 10. 2026,
+  `ECLI:AT:OGH0002:2026:0050OB00106.26P.1022.000`, zu Abs 1 Z 5): „Zur Erfüllung des Formerfordernisses der
+  Schriftlichkeit (das wohl in erster Linie dem Übereilungsschutz des Mieters, aber auch der Beweissicherung
+  dient) ist die Unterschrift beider Vertragsteile auf der Vertragsurkunde (oder die Unterfertigung der
+  Vertragsurkunde nur durch eine Partei mit schriftlicher Zustimmungserklärung der anderen) notwendig. Eine
+  bloß konkludente Zustimmung des anderen Vertragspartners zu einer nur von einer Partei (hier: vom Mieter)
+  unterfertigten Mietzinserhöhungsvereinbarung genügt daher nicht.“ Dazu 5Ob106/26p (Rz 13 und 17): „Eine –
+  entgegen § 16 Abs 1 Z 5 MRG – bloß mündlich und nicht schriftlich abgeschlossene Mietzinsvereinbarung ist
+  unwirksam“, und „Schon der Schutzzweck der Formvorschrift verlangt, dass die Höhe des Hauptmietzines aus
+  dem Wortlaut der Urkunde selbst hervorgeht und nicht erst durch Zuhilfenahme der Auslegungsregeln der
+  §§ 914 f ABGB oder der Vorschrift des § 863 ABGB erforscht werden muss“. Das Modell kennt die Schriftform
+  der Z 5 nur als Parameter `spaetereSchriftlicheVereinbarung`; er ist nur dann `true`, wenn beide
+  Vertragsteile die Urkunde unterfertigt haben und der Hauptmietzins aus ihr selbst hervorgeht (**Anwendung**
+  der beiden Zitate auf den Parameter).
 
 ## Befunde
 
@@ -200,7 +214,10 @@ structure Abs1Lage where
   denkmalMitEigenmitteln : Bool := false
   /-- Z 4: Nach der Räumung innerhalb von sechs Monaten an einen nicht Eintrittsberechtigten vermietet. -/
   neuvermietet6Monate : Bool := false
-  /-- Z 5: Unbefristet, seit Übergabe über ein Jahr, Mietzinsvereinbarung in Schriftform. -/
+  /-- Z 5: Unbefristet, seit Übergabe über ein Jahr, Mietzinsvereinbarung in Schriftform. Schriftform heißt
+      nach OGH RS0124342 und 5Ob106/26p: Unterschrift beider Vertragsteile auf der Urkunde, aus der die Höhe
+      des Hauptmietzinses selbst hervorgeht (siehe Kopf, Rechtsprechung); ohne sie ist die Vereinbarung
+      unwirksam und es gilt Abs 2. -/
   spaetereSchriftlicheVereinbarung : Bool := false
   deriving DecidableEq, Repr
 
