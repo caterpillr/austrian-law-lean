@@ -69,7 +69,7 @@ Rechtssätze im RIS; das Modul setzt den Wortlaut um. Zur Steuerpflicht siehe `K
   KfzStG genau ein Zehntel höher als die motorbezogene Versicherungssteuer (`pkw_alt_zehn_prozent_mehr`: 0,682 statt 0,62 Euro und so fort); für Pkw ohne WLTP-Wert
   (Z 2 lit d) sind die Sätze nach dem KfzStG nie niedriger (`pkw_ohne_co2_nie_billiger`: 0,682, 0,726, 0,825 Euro statt 0,65, 0,70, 0,79 Euro im VersStG). Die Sätze für
   Elektro-Pkw (Z 2 lit a) und für Pkw mit WLTP-Wert (Z 2 lit c) sind in beiden Gesetzen dieselben (`pkw_elektro_wie_versst`, `pkw_wltp_wie_versst`). Das KfzStG gilt für
-  Pkw nur, wenn keine Haftpflichtversicherung besteht, die Fahrzeuge ausländisch zugelassen sind oder widerrechtlich verwendet werden (siehe `KfzStG.Steuerpflicht`).
+  Pkw (ebenso für Krafträder und die übrigen Kraftfahrzeuge bis 3,5 t außer Zugmaschinen) nur, wenn keine Haftpflichtversicherung besteht, auf die § 6 VersStG anzuwenden ist, die Fahrzeuge ausländisch zugelassen sind oder widerrechtlich verwendet werden (siehe `KfzStG.Steuerpflicht`); mit Haftpflichtversicherung zahlen sie die motorbezogene Versicherungssteuer.
 * **Bei schweren Fahrzeugen gilt der Satz der Gewichtsklasse für alle Tonnen, nicht je Stufe:** Ein Fahrzeug mit 12 Tonnen höchstem zulässigem Gesamtgewicht
   zahlt 18,60 Euro im Monat, eines mit 12,001 Tonnen (13 angefangene Tonnen) 22,10 Euro und eines mit 18 Tonnen 30,60 Euro, eines mit 18,001 Tonnen 36,10 Euro
   (`schwer_sprung_12`, `schwer_sprung_18`). Dennoch zahlt ein schwereres Fahrzeug nie weniger (`schwer_monoton`). Das Mindestentgelt von 15 Euro gilt bis 9 Tonnen
@@ -83,7 +83,8 @@ Rechtssätze im RIS; das Modul setzt den Wortlaut um. Zur Steuerpflicht siehe `K
 **Annahmen und Lesarten:** (1) Die Mindestwerte die Wendung ‚es sind aber mindestens X anzusetzen‘ (Kilowatt, Kilogramm, Gramm pro Kilometer) gelten als Untergrenze des
 *verringerten* Wertes, wie in `VersStG.Motorbezogen`; der Wortlaut lässt auch die Untergrenze der unverminderten Leistung zu. Rechtsprechung: keine (siehe oben).
 (2) Die Einheit ist das Zehntausendstel Euro (0,0275 Euro je Kubikzentimeter verlangt eine Stelle mehr als bei der motorbezogenen Versicherungssteuer); `inCentZE` rundet
-nach § 204 Abs 1 BAO (Beträge ab 0,5 Cent aufrunden), und zwar die Summe, nicht jeden Monatsbetrag (`NOR40246305`). (3) Die Gewichtsklasse bei Z 4 richtet sich nach dem
+nach § 204 Abs 1 BAO (Beträge ab 0,5 Cent aufrunden), und zwar die Summe, nicht jeden Monatsbetrag (`NOR40246305`). `tagesanteil` schneidet den Teilbetrag auf ein Zehntausendstel Euro ab; für einen einzelnen Teilbetrag
+ändert das die Rundung auf Cent nicht (`inCentZE_tagesanteil`), für die Summe mehrerer Teilbeträge schon (`tagesanteil_summe_abgeschnitten`): dafür `tagesanteil30` und `inCentZE30`. (3) Die Gewichtsklasse bei Z 4 richtet sich nach dem
 Gewicht in Kilogramm, die Zahl der Tonnen nach den angefangenen Tonnen (aufgerundet), beides stimmt überein (`schwer_klasse_wie_tonnen`). Der Satz und die Grenzen
 gelten für das Gewicht nach Abzug der Sattellast; ob die Schwelle von 3,5 Tonnen vor oder nach dem Abzug gilt, regelt das Gesetz nicht (das Modul rechnet nur
 die Steuer, die Schwelle prüft `KfzStG.Steuerpflicht` am kraftfahrrechtlichen Gewicht). (4) Der Satz der Fassung ab 1. Jänner 2027 für elektrische Krafträder gilt nach § 11
@@ -203,8 +204,14 @@ def schwerOhneEintragung (anhaenger : Bool) : Nat := schwerMonat 8000 anhaenger
 
 /-! ## Zeitanteil und Tagessteuersatz (Abs 5 und 6) -/
 
-/-- Abs 5: für `tage` Tage (angefangene Tage zählen als volle) der anteilige Betrag des Monatsbetrags, der Monat zu 30 Tagen; mehr als 30 Tage ergeben den Monatsbetrag. -/
+/-- Abs 5: für `tage` Tage (angefangene Tage zählen als volle) der anteilige Betrag des Monatsbetrags, der Monat zu 30 Tagen; mehr als 30 Tage ergeben den Monatsbetrag. Der Teilbetrag ist auf ein Zehntausendstel Euro abgeschnitten (nur für einen einzelnen Teilbetrag vor der Cent-Rundung brauchbar; mehrere Teilbeträge siehe `tagesanteil30`). -/
 def tagesanteil (monatlich tage : Nat) : Nat := monatlich * min tage 30 / 30
+
+/-- Wie `tagesanteil`, aber ohne Abschneiden: der Teilbetrag in Dreißigstel Zehntausendstel Euro (Monatsbetrag mal Tage, höchstens 30). Mehrere Teilbeträge werden in dieser Einheit addiert und danach mit `inCentZE30` einmal gerundet. -/
+def tagesanteil30 (monatlich tage : Nat) : Nat := monatlich * min tage 30
+
+/-- Rundung der Summe auf volle Cent (§ 204 Abs 1 BAO) aus Dreißigsteln von Zehntausendsteln Euro (3 000 Einheiten sind 1 Cent). -/
+def inCentZE30 (d : Nat) : Nat := (d + 1500) / 3000
 
 /-- Die Fahrzeugarten des Tagessteuersatzes (Abs 6): Krafträder, Personenkraftwagen und Kombinationskraftwagen, alle übrigen Kraftfahrzeuge. -/
 inductive TagesArt where
@@ -370,6 +377,20 @@ theorem tagesanteil_monoton (monatlich : Nat) {t t' : Nat} (h : t ≤ t') :
   unfold tagesanteil
   apply Nat.div_le_div_right
   exact Nat.mul_le_mul_left monatlich (by omega)
+
+/-- Das Abschneiden des einzelnen Teilbetrags auf ein Zehntausendstel Euro ändert die Rundung auf Cent nicht: `inCentZE (tagesanteil m t)` ist die Rundung des unabgeschnittenen Betrags. -/
+theorem inCentZE_tagesanteil (monatlich tage : Nat) :
+    inCentZE (tagesanteil monatlich tage) = inCentZE30 (tagesanteil30 monatlich tage) := by
+  unfold inCentZE tagesanteil inCentZE30 tagesanteil30
+  generalize monatlich * min tage 30 = x
+  omega
+
+/-- Gegenbeispiel (Befund zur Rundung): Wer zwei abgeschnittene Teilbeträge addiert, kann um einen Cent zu wenig rechnen. Ein Pkw (vor Oktober 2020) mit 32 kW (6,82 Euro im Monat, 5 Tage)
+    und danach mit 37 kW (8,866 Euro, 25 Tage): genau 8,525 Euro, gerundet 8,53 Euro (853 Cent); mit abgeschnittenen Teilbeträgen 8,5249 Euro, also 8,52 Euro (852 Cent). -/
+theorem tagesanteil_summe_abgeschnitten :
+    inCentZE30 (tagesanteil30 (pkwAlt 32) 5 + tagesanteil30 (pkwAlt 37) 25) = 853 ∧
+    inCentZE (tagesanteil (pkwAlt 32) 5 + tagesanteil (pkwAlt 37) 25) = 852 := by
+  decide
 
 /-- Zahlenbeispiel zur Rundung (§ 204 BAO): 0,49 Cent runden ab, 0,50 Cent auf. -/
 example : inCentZE 49 = 0 ∧ inCentZE 50 = 1 ∧ inCentZE 313720 = 3137 := by decide

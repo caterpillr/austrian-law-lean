@@ -24,22 +24,22 @@ theorem frage_pkw_haftpflicht :
   decide
 
 /-- **Frage:** Mein Lkw hat ein höchstes zulässiges Gesamtgewicht von 7 500 kg. Rechnet sich die Steuer mit 1,55 Euro je Tonne?
-    **Antwort:** Nein, nach § 5 Abs 1 Z 4 KfzStG sind es bei bis zu 12 Tonnen 1,55 Euro je angefangene Tonne (8 Tonnen, also 12,40 Euro),
-    aber mindestens 15 Euro im Monat; Sie zahlen 15 Euro. Ab 12 001 kg gelten 1,70 Euro je Tonne (13 Tonnen: 22,10 Euro). -/
+    **Antwort:** Der Satz stimmt (§ 5 Abs 1 Z 4 KfzStG: bei bis zu 12 Tonnen 1,55 Euro je angefangene Tonne, hier 8 Tonnen, also 12,40 Euro),
+    aber es gilt ein Mindestbetrag von 15 Euro im Monat; Sie zahlen 15 Euro. Ab 12 001 kg gelten 1,70 Euro je Tonne (13 Tonnen: 22,10 Euro). -/
 theorem frage_lkw_mindestbetrag :
     Steuersatz.schwerMonat 7500 false = 150000 ∧ 15500 * Steuersatz.tonnen 7500 = 124000 ∧
     Steuersatz.schwerMonat 12000 false = 186000 ∧ Steuersatz.schwerMonat 12001 false = 221000 := by
   decide
 
-/-- **Frage:** Mein Pkw (6 Euro motorbezogene Versicherungssteuer im Monat) und mein 12-Tonnen-Lkw (18,60 Euro Kraftfahrzeugsteuer im Monat)
+/-- **Frage:** Mein Pkw (7,20 Euro motorbezogene Versicherungssteuer im Monat) und mein 12-Tonnen-Lkw (18,60 Euro Kraftfahrzeugsteuer im Monat)
     fahren mit einem Wechselkennzeichen. Zahle ich beide Steuern?
     **Antwort:** Nein, nach § 2 Abs 2 KfzStG ist die Steuer nur für das Fahrzeug mit der höchsten Steuer zu entrichten, also für den Lkw. Die schon
-    bezahlte motorbezogene Versicherungssteuer des Pkw (18 Euro für das Quartal) wird angerechnet: Sie zahlen für das Quartal 55,80 minus 18 gleich
-    37,80 Euro Kraftfahrzeugsteuer. -/
+    bezahlte motorbezogene Versicherungssteuer des Pkw (21,60 Euro für das Quartal) wird angerechnet: Sie zahlen für das Quartal 55,80 minus 21,60 gleich
+    34,20 Euro Kraftfahrzeugsteuer. -/
 theorem frage_wechselkennzeichen_lkw :
     Berechnung.wechselZahllast
-      [{ monatSteuer := 60000, befreit := false, versStEntrichtet := 180000 },
-       { monatSteuer := Steuersatz.schwerMonat 12000 false, befreit := false, versStEntrichtet := 0 }] 3 = 378000 := by
+      [{ monatSteuer := 72000, befreit := false, versStEntrichtet := 216000 },
+       { monatSteuer := Steuersatz.schwerMonat 12000 false, befreit := false, versStEntrichtet := 0 }] 3 = 342000 := by
   decide
 
 /-- **Frage:** Ich habe ein Zugfahrzeug über 3,5 Tonnen und drei Anhänger mit 5, 12 und 20 Tonnen. Muss ich für alle Anhänger Steuer zahlen?
@@ -55,8 +55,9 @@ theorem frage_ueberzaehlige_anhaenger :
     1. Jänner 2027. Zahlen wir dieselbe motorbezogene Versicherungssteuer?
     **Antwort:** Nein: Für Versicherungsverhältnisse, die vor dem 1. Jänner 2027 abgeschlossen wurden, gilt nach § 12 Abs 3 Z 36 VersStG die alte Fassung:
     0,50 Euro je Kilowatt über 5, also 7,50 Euro im Monat; Ihr Nachbar zahlt nach der neuen Fassung 0,40 Euro je Kilowatt über 5 (6,00 Euro)
-    und 0,04 Euro je Kilogramm des um 225 verringerten Gewichts, mindestens 10 Kilogramm (0,40 Euro): 6,40 Euro. Bei der Kraftfahrzeugsteuer
-    gilt dagegen ab 2027 für alle die neue Fassung. -/
+    und 0,04 Euro je Kilogramm des um 225 verringerten Gewichts, mindestens 10 Kilogramm (0,40 Euro): 6,40 Euro. Eine Kraftfahrzeugsteuer
+    fällt für ein Kraftrad mit Haftpflichtversicherung gar nicht an; trifft sie ein Kraftrad ausnahmsweise (ohne diese Versicherung, bei ausländischer Zulassung, bei widerrechtlicher Verwendung), gilt dafür ab 2027 für alle die neue
+    Fassung. -/
 theorem frage_elektrokraftrad_vertragstag :
     VersStG.Kraftraeder.elektro ⟨2026, 12, 31⟩ 20 180 = 7500 ∧ VersStG.Kraftraeder.elektro ⟨2027, 1, 1⟩ 20 180 = 6400 ∧
     Steuersatz.kradElektro .ab2027 20 180 = 64000 := by

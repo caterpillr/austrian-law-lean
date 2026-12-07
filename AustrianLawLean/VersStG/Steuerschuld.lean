@@ -5,8 +5,10 @@ import AustrianLawLean.Grundlagen.Datum
 # Versicherungssteuer: Steuerschuldner, Erhebung und Erstattung (§§ 7, 8, 9 VersStG 1953, Fassungen bis 2026 und ab 2027)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026 und Fassung vom 2. Jänner 2027. VersStG 1953 § 7 (`NOR40254578`; ab 1. Jänner 2027 `NOR40273613`), § 8 (`NOR40218888`; ab 1. Jänner 2027 `NOR40280864`),
-§ 9 (`NOR40007753`; ab 1. Jänner 2027 `NOR40273615`). Gesetzesnummer 10003834. Die Fassungen ab 2027 sind durch BGBl. I Nr. 97/2025 beschlossen; ihr Inkrafttreten kann der Bundesminister für Finanzen
-durch Verordnung bis 1. Jänner 2028 verschieben (§ 12 Abs 3 Z 36); nach einer solchen Verordnung wurde nicht gesucht (offen).
+§ 9 (`NOR40007753`; ab 1. Jänner 2027 `NOR40273615`). Gesetzesnummer 10003834. Die Fassungen ab 2027 sind durch BGBl. I Nr. 97/2025 beschlossen (§ 8 Abs 2 ab 2027 zusätzlich durch BGBl. I Nr. 88/2026, § 12 Abs 3 Z 37); ihr Inkrafttreten kann der Bundesminister für Finanzen
+durch Verordnung bis 1. Jänner 2028 verschieben (§ 12 Abs 3 Z 36). Eine solche Verordnung ist im RIS (Stand 7. Dezember 2026) nicht zu finden: `ris.py gesetz` nennt zum VersStG nur die Verordnungen
+die Verordnungen zur Befreiung von der motorbezogenen Versicherungssteuer für Menschen mit Behinderung (20010355) und zur VersSt-Informationspflichtenverordnung 2023 (20012470), und `ris.py gesetz "VersStG"` listet §§ 7 bis 9 in der Fassung bis 31. Dezember 2026
+und die Fassungen ab 2027 (`NOR40273613`, `NOR40280864`, `NOR40273615`) ohne Hinweis auf eine Verschiebung.
 Geld in Cent.
 
 Zitate:
@@ -30,28 +32,30 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VersStG 1953 §7"` (7 Treffer), `"§8"` (0), `"§9"` (3), jeweils Vwgh.
-* **VwGH 2012/17/0151, 14. 11. 2013 (RS 1 bis 3, `ECLI:AT:VWGH:2013:2012170151.X01` bis `.X03`) zu § 7 Abs 1:** Der Versicherungsnehmer ist alleiniger Steuerschuldner, der Versicherer nur Haftender; die Haftung des Versicherungsnehmers ist nicht bloß subsidiär (sinngemäß wiedergegeben). Hat der Versicherer im Inland keinen Sitz, ist die unmittelbare Inanspruchnahme des Versicherungsnehmers der Regelfall, wenn die Steuer nicht dem Gesetz entsprechend entrichtet wurde. Das Modell: `schuldner` ist immer der Versicherungsnehmer (`schuldner_immer_vn`); die Sitz-Bedingung ist die Eingabe `Lage.sitzImInland`.
-* **VwGH 91/17/0098, 27. 10. 1997 (RS 1) zu § 7:** Ein Haftender kann für den Schuldner keine Stundung erwirken, wenn kein Fall des § 7 Abs 3 vorliegt; nicht abgebildet.
+* **VwGH 2012/17/0151, 14. 11. 2013 (RS 1 bis 3, `ECLI:AT:VWGH:2013:2012170151.X01` bis `.X03`) zu § 7 Abs 1:** Der Versicherungsnehmer ist alleiniger Steuerschuldner, der Versicherer nur Haftender; die Haftung des Versicherungsnehmers ist nicht bloß subsidiär (sinngemäß wiedergegeben). Hat der Versicherer im Inland keinen Sitz, ist die unmittelbare Inanspruchnahme des Versicherungsnehmers der Regelfall, wenn die Steuer nicht dem Gesetz entsprechend entrichtet wurde. Das Modell: `schuldner` ist immer der Versicherungsnehmer (`schuldner_immer_vn`); die unmittelbare Inanspruchnahme des Versicherungsnehmers bei einem Versicherer ohne Sitz im Inland ist nicht abgebildet (`Lage.sitzImInland` bestimmt nur, ob bis 2026 ein Fiskalvertreter in Betracht kommt).
+* **VwGH 91/17/0098, 27. 10. 1997 (RS 1, `ECLI:AT:VWGH:1997:1991170098.X01`) zu § 7:** Einen Antrag auf Stundung nach § 212 BAO kann nur der Abgabepflichtige selbst stellen; ein als Abgabepflichtiger nicht heranziehbarer Schuldner, für den ein Haftender die Abgaben abzuführen hat (nach § 7 Abs 1 zweiter Satz VersStG, wenn kein Fall des § 7 Abs 3 vorliegt), kann für sich keine Stundung oder Ratenzahlung erwirken (sinngemäß); nicht abgebildet.
 * **VwGH 97/17/0311, 25. 1. 1999 (RS 1) zu § 1, § 3, § 5, § 9 Abs 1:** Die Steuerschuld entsteht mit der Zahlung; spätere Änderungen der Bemessungsgrundlage berühren sie nicht, ausgenommen die Erstattung nach § 9. Das Modell: `erstattung` ist der einzige Weg zur Minderung nach Zahlung.
 * **VwGH 83/17/0162, 20. 1. 1984 (RS 1 und 2) zu § 3 Abs 2 und § 9 Abs 1:** Ein Gewinnanteil mindert das Entgelt auch, wenn er dem Versicherungsnehmer nur mittelbar zugutekommt; § 9 Abs 1 erfasst nicht nur die Rückerstattung unverdienter Prämien. Nicht abgebildet; die Frage, ob eine Rückzahlung unter § 9 Abs 1 fällt, ist Eingabe.
 
 ## Befunde
 
 * **Steuerschuldner ist immer der Versicherungsnehmer, nie der Versicherer (`schuldner_immer_vn`):** Der Versicherer haftet und entrichtet die Steuer für Rechnung des Versicherungsnehmers. Der Versicherungsnehmer entrichtet nur selbst, wenn der Versicherer keinen Sitz in der EU oder im EWR hat und weder Bevollmächtigter noch Fiskalvertreter bestellt sind und der Versicherer nicht von der Befugnis zur Selbstberechnung Gebrauch macht (`vn_entrichtet_nur_im_abs3`).
-* **Fassung 2027 öffnet den Fiskalvertreter für alle Versicherer (`fiskalvertreter_fassung`):** bis 2026 nur für Versicherer mit Sitz in EU oder EWR im Dienstleistungsverkehr, ab 2027 ohne diese Einschränkung (Lesart 1 unten).
+* **Fassung 2027 öffnet den Fiskalvertreter für alle Versicherer (`fiskalvertreter_fassung`, `fiskalvertreter_inland`):** bis 2026 nur für Versicherer mit Sitz in einem Mitgliedstaat der EU oder des EWR außerhalb Österreichs, die im Dienstleistungsverkehr Verträge abschließen (§ 7 Abs 1a), ab 2027 ohne diese Einschränkung (Lesart 1 unten; der Dienstleistungsverkehr ist nicht eigens abgebildet).
 * **Die Meldung des Versicherungsnehmers hat sich verlängert: bis 2026 monatlich zum 15. des Folgemonats, ab 2027 jährlich zum 30. April des Folgejahres (`vn_erklaerung_frist`).** Die Anmeldung des Versicherers bleibt monatlich zum 15. des zweitfolgenden Monats (`anmeldung_15`); neu ist, dass sie elektronisch beim Finanzamt einzureichen ist und dass eine Berichtigung die Schwelle von 5 Prozent bezogen auf die ursprünglich angemeldete Steuer hat (bis 2026 1 Prozent, bezogen auf die auf die tatsächlichen Einnahmen entfallende Steuer, und nur für den Säumniszuschlag), `abweichung_unbeachtlich`.
 * **Die Sondervorauszahlung beträgt ein Zwölftel der Steuer der zwölf Anmeldungszeiträume vor November (`sondervorauszahlung_zwoelftel`),** fällig am 15. Dezember; sie wird auf den Anmeldungszeitraum November angerechnet.
 * **Erstattung nach § 9 ist die Steuer auf den zurückgezahlten Teil (`erstattung_hoechstens_steuer`), nicht mehr als gezahlt und nichts bei Prämienreserve oder versicherter Prämienrückgewähr (`erstattung_ausgeschlossen`).** Berechnet wird die Differenz der Steuern, nicht ein Satz vom Rückzahlungsbetrag (Beispiel `erstattung_beispiel`).
 * **Die Rentenversicherung erstattet nur, wenn alle Renten bei demselben Versicherer zusammen 350 Euro nicht übersteigen (`renten_erstattung_grenze`).**
 
-**Annahmen und Lesarten:** (1) Fiskalvertreter: Das Modell lässt den Fiskalvertreter bis 2026 nur bei EU- oder EWR-Sitz des Versicherers zu und ab 2027 immer; kommt ein Fiskalvertreter in Betracht, geht er dem Bevollmächtigten und der Selbstentrichtung des Versicherungsnehmers vor. Der Wortlaut sagt zu einem Fiskalvertreter bei Versicherern außerhalb der EU und des EWR nichts Näheres (Abs 3 nennt nur den Bevollmächtigten). (2) Die Haftung: Das Modell bildet nur ab, wer entrichtet; wer haftet, ist daraus nicht abgeleitet (der Versicherer haftet immer, § 7 Abs 1). (3) Sondervorauszahlung: Division durch 12 mit Abschneiden (das Gesetz sagt nichts zur Rundung). (4) Abweichung bis 2026: Die 1-Prozent-Grenze bezieht sich auf die auf die tatsächlichen Einnahmen entfallende Steuer, ab 2027 die 5-Prozent-Grenze auf die ursprünglich angemeldete und entrichtete Steuer. (5) § 9 Abs 3 zweiter Satz: der Gesamtbetrag aller Renten bei demselben Versicherer (einschließlich der hier erstatteten) muss bis 350 Euro reichen.
+**Annahmen und Lesarten:** (1) Fiskalvertreter: Das Modell lässt den Fiskalvertreter bis 2026 nur bei EU- oder EWR-Sitz des Versicherers außerhalb Österreichs zu (Dienstleistungsverkehr vorausgesetzt) und ab 2027 immer; kommt ein Fiskalvertreter in Betracht, geht er dem Bevollmächtigten und der Selbstentrichtung des Versicherungsnehmers vor. Der Wortlaut sagt zu einem Fiskalvertreter bei Versicherern außerhalb der EU und des EWR nichts Näheres (Abs 3 nennt nur den Bevollmächtigten). (2) Die Haftung: Das Modell bildet nur ab, wer entrichtet; wer haftet, ist daraus nicht abgeleitet (der Versicherer haftet immer, § 7 Abs 1). (3) Sondervorauszahlung: Division durch 12 mit Abschneiden (das Gesetz sagt nichts zur Rundung). (4) Abweichung bis 2026: Die 1-Prozent-Grenze bezieht sich auf die auf die tatsächlichen Einnahmen entfallende Steuer, ab 2027 die 5-Prozent-Grenze auf die ursprünglich angemeldete und entrichtete Steuer. (5) § 9 Abs 3 zweiter Satz: der Gesamtbetrag aller Renten bei demselben Versicherer (einschließlich der hier erstatteten) muss bis 350 Euro reichen.
 
 **Definitionssätze (ausgewiesen):** `schuldner_immer_vn`, `fiskalvertreter_fassung`, `anmeldung_15`, `vn_erklaerung_frist`, `abweichung_unbeachtlich`, `erstattung_ausgeschlossen`, `erstattung_ohne_rueckzahlung` und `renten_erstattung_grenze` entfalten die Definitionen und prüfen den Wortlaut an Zahlen; die Aussage steckt im Wortlaut des Gesetzes, nicht im Beweis. Die übrigen Sätze (Obergrenzen, Monotonie, Summen, Unterschiede der Fassungen) sind eigene Aussagen über die Rechenregeln.
 
 ## Nicht modelliert
 
 * Die Haftungsbescheide, die Stundung, die Fristverschiebung nach § 108 Abs 3 BAO, die Steueraufsicht (§ 10), die Fassung 2028 des § 12; die Verordnung nach § 8 Abs 9 und die Verschiebung des Inkrafttretens (§ 12 Abs 3 Z 36).
-* § 7 Abs 4 (Steuer als Teil des Versicherungsentgelts; Anrechnung von Teilzahlungen; Haftung bei nicht gezahlter motorbezogener Steuer): nur als Hinweis.
+* § 7 Abs 4 (Steuer als Teil des Versicherungsentgelts; Anrechnung von Teilzahlungen; Haftung bei nicht gezahlter motorbezogener Steuer): nur als Hinweis. § 7 Abs 3 (Informationspflicht des Versicherers bis 31. März des Folgejahres und seine Haftung bei Verletzung), § 7 Abs 1a bis 2026
+  (Voraussetzung des Dienstleistungsverkehrs nach § 5 Z 13 VAG 2016, Eignung des Fiskalvertreters), die Haftung des Bevollmächtigten im Einzelnen.
+* § 9 Abs 1: der Antrag auf Erstattung und die Befugnis des Versicherers, den Erstattungsbetrag selbst zu berechnen und abzusetzen (das Modell berechnet nur den Betrag, der auf Antrag erstattet wird).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,17 +94,17 @@ structure Lage where
   versichererRechnetSelbst : Bool
   deriving DecidableEq, Repr
 
-/-- Der Fiskalvertreter kommt in Betracht: bis 2026 nur bei Sitz in EU oder EWR, ab 2027 immer (Lesart 1). -/
-def fiskalvertreterZulaessig : Fassung → Bool → Bool
-  | .bis2026, sitzEuEwr => sitzEuEwr
-  | .ab2027, _ => true
+/-- Der Fiskalvertreter kommt in Betracht: bis 2026 (§ 7 Abs 1a) nur bei Sitz in EU oder EWR außerhalb Österreichs (der Dienstleistungsverkehr ist vorausgesetzt), ab 2027 (§ 7 Abs 2) immer (Lesart 1). -/
+def fiskalvertreterZulaessig : Fassung → Bool → Bool → Bool
+  | .bis2026, sitzEuEwr, sitzImInland => sitzEuEwr && !sitzImInland
+  | .ab2027, _, _ => true
 
 /-- § 7: Steuerschuldner ist immer der Versicherungsnehmer. -/
 def schuldner : Entrichter := .versicherungsnehmer
 
 /-- § 7 Abs 1 bis 3: wer die Steuer entrichtet (Lesart 1: Fiskalvertreter geht vor). -/
 def entrichter (f : Fassung) (l : Lage) : Entrichter :=
-  if l.fiskalvertreter && fiskalvertreterZulaessig f l.sitzEuEwr then .fiskalvertreter
+  if l.fiskalvertreter && fiskalvertreterZulaessig f l.sitzEuEwr l.sitzImInland then .fiskalvertreter
   else if !l.sitzEuEwr && !l.bevollmaechtigter then (if l.versichererRechnetSelbst then .versicherer else .versicherungsnehmer)
   else if l.bevollmaechtigter then .bevollmaechtigter
   else .versicherer
@@ -113,12 +117,20 @@ theorem vn_entrichtet_nur_im_abs3 (f : Fassung) (l : Lage) (h : entrichter f l =
     l.sitzEuEwr = false ∧ l.bevollmaechtigter = false ∧ l.versichererRechnetSelbst = false := by
   unfold entrichter at h
   cases f <;> cases hs : l.sitzEuEwr <;> cases hb : l.bevollmaechtigter <;> cases hr : l.versichererRechnetSelbst <;>
-    cases hf : l.fiskalvertreter <;> simp [fiskalvertreterZulaessig, hs, hb, hr, hf] at h ⊢
+    cases hf : l.fiskalvertreter <;> cases hi : l.sitzImInland <;> simp [fiskalvertreterZulaessig, hs, hb, hr, hf, hi] at h ⊢
 
 /-- Befund: Die Fassungen unterscheiden sich beim Fiskalvertreter: Versicherer ohne Sitz in EU und EWR mit Fiskalvertreter: bis 2026 zahlt der Versicherungsnehmer, ab 2027 der Fiskalvertreter. -/
 theorem fiskalvertreter_fassung :
     entrichter .bis2026 ⟨false, false, false, true, false⟩ = .versicherungsnehmer ∧
     entrichter .ab2027 ⟨false, false, false, true, false⟩ = .fiskalvertreter := by
+  decide
+
+/-- Befund: Bis 2026 kann nur ein Versicherer außerhalb Österreichs einen Fiskalvertreter bestellen (§ 7 Abs 1a: Sitz in einem anderen Mitgliedstaat der EU oder des EWR): ein inländischer Versicherer mit
+    „Fiskalvertreter“ entrichtet selbst; ab 2027 steht der Fiskalvertreter allen Versicherern offen (§ 7 Abs 2). -/
+theorem fiskalvertreter_inland :
+    entrichter .bis2026 ⟨true, true, false, true, false⟩ = .versicherer ∧
+    entrichter .bis2026 ⟨true, false, false, true, false⟩ = .fiskalvertreter ∧
+    entrichter .ab2027 ⟨true, true, false, true, false⟩ = .fiskalvertreter := by
   decide
 
 /-- Beispiele: Inländischer Versicherer zahlt selbst; ausländischer Versicherer in der EU mit Bevollmächtigtem: dieser; ohne Sitz in EU, ohne Bevollmächtigten: der Versicherungsnehmer, es sei denn, der Versicherer rechnet selbst. -/
@@ -154,7 +166,7 @@ def vnErklaerungFaelligkeit (f : Fassung) (zahlung : Datum) : Datum :=
       ⟨d.jahr, d.monat, 15⟩
   | .ab2027 => ⟨zahlung.jahr + 1, 4, 30⟩
 
-/-- Befund: Die Frist des Versicherungsnehmers: Zahlung am 20. Oktober 2026: bis 2026 am 15. November 2026, ab 2027 am 30. April 2027; bei Zahlung im Dezember 2027: Jänner-Folgemonat gegen April. -/
+/-- Befund: Die Frist des Versicherungsnehmers: Zahlung am 20. Oktober 2026: bis 2026 am 15. November 2026, ab 2027 am 30. April 2027; bei Zahlung am 3. Dezember 2026 nach der Fassung bis 2026 am 15. Jänner 2027 (die Fassung ab 2027 gäbe den 30. April 2027). -/
 theorem vn_erklaerung_frist :
     vnErklaerungFaelligkeit .bis2026 ⟨2026, 10, 20⟩ = ⟨2026, 11, 15⟩ ∧
     vnErklaerungFaelligkeit .ab2027 ⟨2026, 10, 20⟩ = ⟨2027, 4, 30⟩ ∧
@@ -202,7 +214,7 @@ def erstattung (entgeltCent zurueckCent satzBp : Nat) (praemienreserve praemienr
   if praemienreserve || praemienrueckgewaehr then 0
   else Steuersatz.steuerCent entgeltCent satzBp - Steuersatz.steuerCent (entgeltCent - min zurueckCent entgeltCent) satzBp
 
-/-- § 9 Abs 3: Rentenversicherung: Erstattung der Steuer, wenn der Versicherungsnehmer über 60 oder erwerbsunfähig ist und der Gesamtbetrag der Jahresrenten bei demselben Versicherer (einschließlich dieser) 350 Euro nicht übersteigt (Lesart 5). -/
+/-- § 9 Abs 3: Rentenversicherung: Erstattung der Steuer, wenn der Versicherungsnehmer über 60 Jahre alt, erwerbsunfähig oder nicht nur vorübergehend verhindert ist, seinen Lebensunterhalt durch eigenen Erwerb zu bestreiten (Parameter `ueber60OderErwerbsunfaehig` fasst die drei Fälle zusammen), und der Gesamtbetrag der Jahresrenten bei demselben Versicherer (einschließlich dieser) 350 Euro nicht übersteigt (Lesart 5). -/
 def rentenErstattung (ueber60OderErwerbsunfaehig : Bool) (gesamtJahresrenteCent : Nat) : Bool :=
   ueber60OderErwerbsunfaehig && decide (gesamtJahresrenteCent ≤ 35000)
 

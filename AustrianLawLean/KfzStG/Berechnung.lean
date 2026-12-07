@@ -25,8 +25,8 @@ beschriebene Auslegung („Kraftfahrzeug eines anderen Steuerschuldners“) wird
 ## Befunde
 
 * **Wechselkennzeichen: es wird nur die höchste Steuer entrichtet (`wechsel_hoechstens_einzeln`),** nie mehr als die Summe der Einzelsteuern; befreite Fahrzeuge zählen nicht (`wechsel_befreit_nicht_beruecksichtigt`). Die schon entrichtete
-  motorbezogene Versicherungssteuer wird angerechnet, höchstens bis zur Steuer selbst (Lesart 1, unten). Beispiel: ein Pkw mit 6 Euro motorbezogener Versicherungssteuer je Monat und ein 12-t-Lkw mit 18,60 Euro je Monat auf einem Wechselkennzeichen:
-  für das Quartal 55,80 Euro abzüglich 18 Euro schon bezahlter motorbezogener Versicherungssteuer, also 37,80 Euro Kraftfahrzeugsteuer.
+  motorbezogene Versicherungssteuer wird angerechnet, höchstens bis zur Steuer selbst (Lesart 1, unten). Beispiel: ein Pkw mit 7,20 Euro motorbezogener Versicherungssteuer je Monat (der Mindestbetrag eines Pkw mit WLTP-Wert: 5 kW und 5 g/km zu 0,72 Euro) und ein 12-t-Lkw mit 18,60 Euro je Monat auf einem Wechselkennzeichen:
+  für das Quartal 55,80 Euro abzüglich 21,60 Euro schon bezahlter motorbezogener Versicherungssteuer, also 34,20 Euro Kraftfahrzeugsteuer.
 * **Überzählige Anhänger: steuerfrei bleiben die mit der niedrigeren Bemessungsgrundlage (`anhaenger_ueberzaehlige_nie_mehr`),** es werden also die schwersten besteuert, soweit Zugfahrzeuge vorhanden sind. Anhänger, die ein fremdes Fahrzeug
   zieht, sind nicht überzählig, sondern voll steuerpflichtig.
 * **Huckepack: 15 % der Monatssteuer je Bahnbeförderung, nie mehr als die Jahressteuer (`huckepack_hoechstens_jahressteuer`).** Bei einem nach Z 14 befreiten Fahrzeug zählt die Monatssteuer eines anderen Fahrzeugs desselben Steuerschuldners.
@@ -42,7 +42,8 @@ Das Modell gewährt die Ermäßigung nur, wenn das andere Fahrzeug nicht schwere
 
 ## Nicht modelliert
 
-* Fristverschiebung bei Samstag, Sonntag oder Feiertag (§ 108 Abs 3 BAO), die Rechtsfolgen verspäteter Zahlung, der Jahresbescheid; die Frage, welches Fahrzeug einen Anhänger „zieht“ im Einzelfall (§ 1 Abs 2 Z 2).
+* Fristverschiebung bei Samstag, Sonntag oder Feiertag (§ 108 Abs 3 BAO), die Rechtsfolgen verspäteter Zahlung, der Jahresbescheid; die Frage, welches Fahrzeug einen Anhänger „zieht“ im Einzelfall (§ 1 Abs 2 Z 2); die Feststellung der überzähligen Anhänger jeweils auf den 1. Tag eines Kalendermonats (§ 1 Abs 2 Z 2 Satz 2: das Modell rechnet je Monat mit einem Stand);
+  der Antrag und der Nachweis der Bahnbeförderung (§ 2 Abs 3: das Modell setzt die Ermäßigung als beantragt und nachgewiesen voraus); die Zuständigkeit des Zollamts für ausländisch zugelassene Fahrzeuge (§ 6 Abs 5), für die `faelligkeit` nicht gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -53,7 +54,7 @@ open Steuersatz
 
 /-! ## Rundung (§ 204 BAO) -/
 
-/-- § 204 Abs 1 und 2 BAO: Die Summe des Berechnungszeitraums wird auf volle Cent gerundet (Eingabe und Ausgabe in ZE bzw. Cent). -/
+/-- § 204 Abs 1 und 2 BAO: Die Summe des Berechnungszeitraums wird auf volle Cent gerundet (Eingabe und Ausgabe in ZE bzw. Cent). Die Summe muss aus ungekürzten Teilen kommen: Teile aus Tagesanteilen mit `Steuersatz.tagesanteil30` addieren und mit `Steuersatz.inCentZE30` runden; abgeschnittene Teile (`tagesanteil`) dürfen nur einzeln gerundet werden (`Steuersatz.inCentZE_tagesanteil`). -/
 def abgabeCent (summeZE : Nat) : Nat := inCentZE summeZE
 
 /-! ## Wechselkennzeichen (§ 2 Abs 2) -/
@@ -104,21 +105,21 @@ theorem wechsel_anrechnung_nie_ueber (xs : List Eintrag) (monate : Nat) :
   unfold wechselZahllast
   omega
 
-/-- Beispiel: Pkw (6 Euro motorbezogene Versicherungssteuer je Monat, 18 Euro bezahlt für das Quartal) und 12-t-Lkw (18,60 Euro je Monat) auf einem Wechselkennzeichen: 55,80 Euro minus 18 Euro. -/
+/-- Beispiel: Pkw (7,20 Euro motorbezogene Versicherungssteuer je Monat, 21,60 Euro bezahlt für das Quartal) und 12-t-Lkw (18,60 Euro je Monat) auf einem Wechselkennzeichen: 55,80 Euro minus 21,60 Euro. -/
 example :
-    wechselZahllast [{ monatSteuer := 60000, befreit := false, versStEntrichtet := 180000 },
-                     { monatSteuer := schwerMonat 12000 false, befreit := false, versStEntrichtet := 0 }] 3 = 378000 := by
+    wechselZahllast [{ monatSteuer := 72000, befreit := false, versStEntrichtet := 216000 },
+                     { monatSteuer := schwerMonat 12000 false, befreit := false, versStEntrichtet := 0 }] 3 = 342000 := by
   decide
 
-/-- Beispiel: Ist das befreite Fahrzeug das teuerste, bleibt es unberücksichtigt (Elektro-Lkw mit 20 Euro befreit; der Pkw mit 6 Euro zählt). -/
+/-- Beispiel: Ist das befreite Fahrzeug das teuerste, bleibt es unberücksichtigt (Elektro-Lkw mit 20 Euro befreit; der Pkw mit 7,20 Euro zählt). -/
 example :
     wechselZahllast [{ monatSteuer := 200000, befreit := true, versStEntrichtet := 0 },
-                     { monatSteuer := 60000, befreit := false, versStEntrichtet := 0 }] 3 = 180000 := by
+                     { monatSteuer := 72000, befreit := false, versStEntrichtet := 0 }] 3 = 216000 := by
   decide
 
 /-- Beispiel: Die entrichtete Versicherungssteuer deckt die ganze Steuer: nichts mehr zu zahlen. -/
 example :
-    wechselZahllast [{ monatSteuer := 60000, befreit := false, versStEntrichtet := 180000 }] 3 = 0 := by
+    wechselZahllast [{ monatSteuer := 72000, befreit := false, versStEntrichtet := 216000 }] 3 = 0 := by
   decide
 
 /-! ## Überzählige Anhänger (§ 1 Abs 2 Z 2) -/
@@ -285,7 +286,8 @@ theorem rundung_hoechstens_halber_cent (z : Nat) : abgabeCent z * 100 ≤ z + 50
 /-! ## Verhältnis zur motorbezogenen Versicherungssteuer der Krafträder -/
 
 /-- Befund: Das elektrische Kraftrad zahlt Kraftfahrzeugsteuer und motorbezogene Versicherungssteuer nach demselben Tarif (ZE gegen Tausendstel Euro, Faktor 10): bis 2026 ohne Gewicht, ab 2027 mit Gewicht und Deckel.
-    Die Fassung der Versicherungssteuer hängt vom Abschlusstag des Vertrags ab (`VersStG.Kraftraeder.fassungFuerVertrag`), die der Kraftfahrzeugsteuer nur vom Kalenderjahr. -/
+    Die Fassung der Versicherungssteuer hängt vom Abschlusstag des Vertrags ab (`VersStG.Kraftraeder.fassungFuerVertrag`), die der Kraftfahrzeugsteuer nur vom Kalenderjahr. Die Kraftfahrzeugsteuer trifft ein Kraftrad aber nur ohne
+    Haftpflichtversicherung, bei ausländischer Zulassung oder widerrechtlicher Verwendung (`KfzStG.Steuerpflicht`); mit Haftpflichtversicherung zahlt es die motorbezogene Versicherungssteuer. -/
 theorem krad_versst_kfzst_verhaeltnis (kw kg : Nat) :
     kradElektro .bis2026 kw kg = 10 * VersStG.Kraftraeder.elektroAlt kw ∧
     kradElektro .ab2027 kw kg = 10 * VersStG.Kraftraeder.elektroNeu kw kg ∧

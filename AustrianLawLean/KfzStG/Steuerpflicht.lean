@@ -65,7 +65,8 @@ Abgefragt: `ris.py judikatur "KfzStG 1992 §1" --gericht Vwgh` (5 Treffer), `"Kf
 ## Befunde
 
 * **Das KfzStG trifft Pkw nur ausnahmsweise (`pkw_mit_haftpflicht_nicht_steuerbar`, `pkw_ohne_haftpflicht_steuerbar`):** Ein inländisch zugelassener Pkw bis 3,5 t mit Haftpflichtversicherung, auf die § 6
-  VersStG anzuwenden ist, unterliegt nicht der Kraftfahrzeugsteuer; er zahlt stattdessen die motorbezogene Versicherungssteuer. Besteht keine solche Versicherung, gilt die Kraftfahrzeugsteuer nach
+  VersStG anzuwenden ist, unterliegt nicht der Kraftfahrzeugsteuer; er zahlt stattdessen die motorbezogene Versicherungssteuer. Dasselbe gilt für Krafträder und die übrigen Kraftfahrzeuge bis 3,5 t
+  mit Ausnahme der Zugmaschinen und Motorkarren (die der motorbezogenen Versicherungssteuer nicht unterliegen, § 6 Abs 1 Z 3 VersStG); sie zahlen die Kraftfahrzeugsteuer nur ohne diese Versicherung. Besteht keine solche Versicherung, gilt die Kraftfahrzeugsteuer nach
   § 1 Abs 1 Z 1 lit c. Ein Kraftfahrzeug mit ausländischem Kennzeichen unterliegt der Steuer immer, solange es auf Straßen mit öffentlichem Verkehr im Inland verwendet wird (`auslaendisch_steuerbar`).
   „Nicht steuerbar“ und „befreit“ sind verschieden (`Ergebnis`): Der Pkw mit Haftpflichtversicherung ist nicht steuerbar, der Taxi-Pkw ohne Versicherung ist befreit.
 * **Anhänger bis 3,5 t sind nie steuerpflichtig (`anhaenger_bis_3_5_nicht_steuerbar`),** auch nicht ohne Zulassung oder mit ausländischem Kennzeichen: Nur Anhänger über 3,5 t „gelten als Kraftfahrzeuge im Sinne
@@ -98,7 +99,8 @@ namespace AustrianLawLean.KfzStG.Steuerpflicht
 
 /-! ## Steuergegenstand (§ 1) -/
 
-/-- Wie ein Kraftfahrzeug zugelassen ist: in einem inländischen Zulassungsverfahren, in einem ausländischen oder gar nicht (widerrechtliche Verwendung im Inland). -/
+/-- Wie ein Kraftfahrzeug zugelassen ist: in einem inländischen Zulassungsverfahren, in einem ausländischen oder gar nicht (widerrechtliche Verwendung im Inland). `ausland` und `keine` setzen voraus, dass das Fahrzeug
+    auf Straßen mit öffentlichem Verkehr im Inland verwendet wird (§ 1 Abs 1 Z 2 und 3); das ist Teil der Fragestellung, keine Eingabe. -/
 inductive Zulassung where
   | inland
   | ausland
@@ -279,9 +281,15 @@ def tageInland (beginn ende : Nat) : Nat := ende + 1 - beginn
 /-- § 4 Abs 1 Z 3: Zahl der Kalendermonate (volle Monate) von Beginn des Monats, in dem die widerrechtliche Verwendung einsetzt, bis zum Ablauf des Monats, in dem sie endet (Monatsnummern im selben Jahr). -/
 def monateWiderrechtlich (beginnMonat endeMonat : Nat) : Nat := endeMonat + 1 - beginnMonat
 
-/-- § 4 Abs 3 und § 5 Abs 5: Ändern sich die Verhältnisse im Monat, gelten die Steuersätze ab dem Tag der Änderung; die Tage vorher und nachher sind anteilig (Monat zu 30 Tagen). -/
+/-- § 4 Abs 3 und § 5 Abs 5: Ändern sich die Verhältnisse im Monat, gelten die Steuersätze ab dem Tag der Änderung; die Tage vorher und nachher sind anteilig (Monat zu 30 Tagen).
+    Die Teilbeträge sind auf ein Zehntausendstel Euro abgeschnitten (ZE); für den Betrag in Cent `steuerMitAenderungCent` verwenden, denn die Summe der abgeschnittenen Teile kann beim Runden um einen Cent abweichen
+    (`Steuersatz.tagesanteil_summe_abgeschnitten`). -/
 def steuerMitAenderung (vorher nachher tageVorher tageNachher : Nat) : Nat :=
   Steuersatz.tagesanteil vorher tageVorher + Steuersatz.tagesanteil nachher tageNachher
+
+/-- Wie `steuerMitAenderung`, aber der Betrag in vollen Cent: die Teilbeträge werden ungekürzt addiert und die Summe einmal nach § 204 Abs 1 BAO gerundet. -/
+def steuerMitAenderungCent (vorher nachher tageVorher tageNachher : Nat) : Nat :=
+  Steuersatz.inCentZE30 (Steuersatz.tagesanteil30 vorher tageVorher + Steuersatz.tagesanteil30 nachher tageNachher)
 
 /-! ## Beispiele (alle Ausgänge) -/
 
@@ -371,7 +379,8 @@ example : schuldner .inland = .zulassungsbesitzer ∧ schuldner .ausland = .verw
 
 /-! ## Sätze -/
 
-/-- Befund: Ein inländisch zugelassener Pkw bis 3,5 t mit Haftpflichtversicherung nach § 6 VersStG unterliegt nicht der Kraftfahrzeugsteuer (Pkw, keine Zugmaschine, kein Anhänger). -/
+/-- Befund: Ein inländisch zugelassener Pkw bis 3,5 t mit Haftpflichtversicherung nach § 6 VersStG unterliegt nicht der Kraftfahrzeugsteuer (kein Anhänger, keine Zugmaschine). Das Modell unterscheidet die Fahrzeugklasse nicht;
+    der Satz gilt ebenso für Krafträder und übrige Kraftfahrzeuge bis 3,5 t, die § 6 Abs 1 Z 1 und 3 VersStG erfasst. -/
 theorem pkw_mit_haftpflicht_nicht_steuerbar (kg : Nat) (h : kg ≤ 3500) :
     ({ zulassung := .inland, hzggKg := kg, anhaenger := false, zugmaschineOderMotorkarren := false,
        haftpflichtNachVersStG6 := true } : Fahrzeug).steuerbar = false := by
@@ -383,7 +392,7 @@ theorem pkw_ohne_haftpflicht_steuerbar (kg : Nat) (h : kg ≤ 3500) :
        haftpflichtNachVersStG6 := false } : Fahrzeug).tatbestaende = [.ohneHaftpflicht] := by
   simp [Fahrzeug.tatbestaende, Fahrzeug.istKfz, show ¬ (3500 < kg) from by omega]
 
-/-- Befund: Jedes Kraftfahrzeug (kein Anhänger bis 3,5 t) mit ausländischer Zulassung ist steuerbar. -/
+/-- Befund: Jedes Kraftfahrzeug (kein Anhänger bis 3,5 t) mit ausländischer Zulassung ist steuerbar, solange es im Inland auf Straßen mit öffentlichem Verkehr verwendet wird (Voraussetzung der Fragestellung, siehe `Zulassung`). -/
 theorem auslaendisch_steuerbar (f : Fahrzeug) (h : f.zulassung = .ausland) (hk : f.istKfz = true) :
     f.steuerbar = true := by
   simp [Fahrzeug.steuerbar, Fahrzeug.tatbestaende, hk, h]
@@ -417,6 +426,14 @@ theorem inland_tagesgenau :
 /-- Beispiel zu Abs 3: Ein Fahrzeug wechselt am 21. des Monats in eine teurere Stufe (zehn Tage nachher): 20 Tage zu 18,60 Euro und zehn Tage zu 22,10 Euro. -/
 example : Steuersatz.schwerMonat 12000 false = 186000 ∧ Steuersatz.schwerMonat 12001 false = 221000 ∧
     steuerMitAenderung 186000 221000 20 10 = 124000 + 73666 := by
+  decide
+
+/-- Befund (Rundung): Für den Betrag in Cent zählt die Summe der ungekürzten Teile: Ein Pkw (vor Oktober 2020) ändert am 6. des Monats die eingetragene Leistung von 32 kW (6,82 Euro im Monat, 5 Tage) auf 37 kW
+    (8,866 Euro, 25 Tage): 8,525 Euro, also 8,53 Euro (853 Cent). Die Summe der auf ein Zehntausendstel Euro abgeschnittenen Teile (85 249) ergäbe 8,52 Euro. -/
+theorem aenderung_rundet_die_summe :
+    steuerMitAenderungCent (Steuersatz.pkwAlt 32) (Steuersatz.pkwAlt 37) 5 25 = 853 ∧
+    Steuersatz.inCentZE (steuerMitAenderung (Steuersatz.pkwAlt 32) (Steuersatz.pkwAlt 37) 5 25) = 852 ∧
+    steuerMitAenderung (Steuersatz.pkwAlt 32) (Steuersatz.pkwAlt 37) 5 25 = 85249 := by
   decide
 
 end AustrianLawLean.KfzStG.Steuerpflicht
