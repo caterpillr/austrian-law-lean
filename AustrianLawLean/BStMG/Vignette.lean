@@ -125,10 +125,49 @@ Für AP 105 zusätzlich am 7. Dezember 2026: `"BStMG 2002 §11"` beim VwGH (24 R
 VfGH und bei `Justiz` (je 0 Treffer) und `"BStMG 2002 §12"` beim VwGH (4 Rechtssätze, alle VwGH 2003/03/0163, zum
 Gemeingebrauch, nicht zu den Vignettenpreisen) und bei `Justiz` (0 Treffer). Keine Rechtsprechung zur Formel „ab dem
 1. Dezember … zur Benützung berechtigen“ und zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026.
-Zur Rechtsnatur der Mautordnung: VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur Rechtsnatur der auf
-Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits ausgesprochen, dass
-diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“; OGH RS0124049: Die
-Mautordnung „ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren“.
+Zur Rechtsnatur der Mautordnung (siehe `## Spannungen`): VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur
+Rechtsnatur der auf Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits
+ausgesprochen, dass diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“. Der
+VfGH und der OGH sahen das 2025 anders: VfGH 24. 6. 2025, V 3/2025 ua (Beschluss, `ECLI:AT:VFGH:2025:V3.2025`), Rz 62: „Daraus folgt, dass das
+BStMG die Mautordnung nicht als Verordnung, sondern als Rechtsakt des Privatrechts konzipiert hat.“; OGH 12. 8. 2025,
+8 Ob 102/25w (`ECLI:AT:OGH0002:2025:0080OB00102.25W.0812.000`), Rz 15: Die Regelungen der Mautordnung „sind deshalb
+nicht als Durchführungsverordnung, sondern als Allgemeine Geschäftsbedingungen zu qualifizieren“. Der Rechtssatz
+RS0124049 („ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren“) verzeichnet seither 8 Ob
+102/25w mit dem Vermerk „gegenteilig“ (Beisatz T3). Eine Entscheidung des VwGH nach dem 24. 6. 2025 zur Rechtsnatur fand das RIS nicht (am 7. Dezember
+2026: `"BStMG 2002 §14"` und `"§16"` beim VwGH nur die Rechtssätze zu Ra 2020/06/0156; Volltextsuche „Mautordnung“
+seit 25. 6. 2025: 0 Treffer).
+
+## Spannungen
+
+### Die Rechtsnatur der Mautordnung: Durchführungsverordnung nach dem VwGH 2022, Rechtsakt des Privatrechts nach VfGH und OGH 2025
+**Art:** Gerichte
+
+**Wortlaut:** § 14 Abs 1 und 2 BStMG: „Die Autobahnen- und Schnellstraßen-Finanzierungs-Aktiengesellschaft hat
+Bestimmungen über die Benützung der Mautstrecken festzulegen (Mautordnung).“ und „Die Mautordnung bedarf der
+Genehmigung des Bundesministers für Innovation, Mobilität und Infrastruktur im Einvernehmen mit dem Bundesminister für
+Finanzen.“ (`NOR40272741`). Das Gesetz nennt die Mautordnung nicht Verordnung.
+
+**Rechtsprechung:** VwGH Ra 2020/06/0156, 23. 3. 2022, Rechtssatz 4 (`ECLI:AT:VWGH:2022:RA2020060156.L04`): Die
+Mautordnung sei „als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren“ und treffe „für den
+allgemein bestimmten Adressatenkreis der Benützer von mautpflichtigen Straßen unmittelbar verbindliche Regelungen“.
+Dagegen VfGH 24. 6. 2025, V 3/2025 ua, Rz 62 (Zurückweisung von Anträgen des OGH auf Aufhebung von Teilen der
+Mautordnung): „Daraus folgt, dass das BStMG die Mautordnung nicht als Verordnung, sondern als Rechtsakt des Privatrechts
+konzipiert hat.“ Die Genehmigung durch den Bundesminister „lässt ebenfalls keine Rückschlüsse auf die Qualität der
+Mautordnung zu“ (Rz 58); die gerichtliche Kontrolle „umfasst auch die Prüfung, ob die angefochtenen Bestimmungen in der
+Sache dem BStMG widersprechen und gegebenenfalls mit Nichtigkeit bedroht sind“ (Rz 60); § 20 Abs 1 bis 3 BStMG, der
+bestraft, wer die Maut nicht „ordnungsgemäß“ (im Sinne der Mautordnung) entrichtet, schließe die Deutung als
+nicht-hoheitliche Anordnung nicht aus (Rz 61). OGH 12. 8. 2025, 8 Ob 102/25w, Rz 15: Die frühere Ansicht (RS0124049)
+„kann [...] angesichts der nunmehr vorliegenden Entscheidung des Verfassungsgerichtshofs zu V 3/2025 nicht mehr
+aufrecht erhalten werden“; die Regelungen der Mautordnung seien Allgemeine Geschäftsbedingungen, deren Zulässigkeit
+„der Nachprüfung durch die ordentlichen Gerichte“ unterliege.
+
+**Modell:** Das Modell nimmt aus der Mautordnung nur Zahlen (Punkt 1.5 und 2.1, `mautordnung_punkt_1_5`) und nie eine
+Aussage über das Gesetz; die Voreinstellung `.beginn` ist als Wertung ausgewiesen. Die Rechtsnatur ändert an den Sätzen
+zu `LesartAb` nichts; sie bestimmt, wie viel Punkt 1.5 für die Wahl der Lesart wiegt. Als Verordnung wäre er am Gesetz
+zu messen, als Allgemeine Geschäftsbedingungen prüfen ihn nach VfGH und OGH die ordentlichen Gerichte auch darauf, ob
+er in der Sache dem BStMG widerspricht. In beiden Fällen ist offen, ob Punkt 1.5 mit § 11 Abs 2 Satz 2 BStMG vereinbar
+ist (Issue 78). Der Wortlaut von § 11 Abs 2 Satz 2 allein gegen die Mautordnung ist hier keine Spannung im Sinn von
+AGENTS.md 4.8: Dass beide auseinandergehen, hängt an der Lesart der Formel und ist nicht belegt.
 
 ## Befunde
 
@@ -199,14 +238,18 @@ Mautordnung „ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu 
   (`mautordnung_punkt_1_5`). Der letzte Verkaufstag der Klebevignette ist damit nach der Mautordnung der
   30. November 2026; das Gesetz selbst nennt keinen Verkaufsschluss (Satz 2 regelt die Entrichtung vor der
   Benützung, nicht den Verkauf). Die Mautordnung ist anders als die Mitteilung der ASFINAG keine bloße
-  Veröffentlichung: Der VwGH (Ra 2020/06/0156, 23. 3. 2022, Rechtssatz `ECLI:AT:VWGH:2022:RA2020060156.L04`)
-  und der OGH (RS0124049) ordnen die Mautordnung als Durchführungsverordnung im Sinne des Art 18 Abs 2 B-VG
-  ein, die für die Benützer unmittelbar verbindliche Regelungen trifft. Eine Verordnung muss dem Gesetz
-  entsprechen; ob Punkt 1.5 mit § 11 Abs 2 BStMG (Entfall der Klebevignette) vereinbar ist, ist nicht belegt, und
-  eine Entscheidung eines Gerichts zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026 gibt es nicht
+  Veröffentlichung, ihre Rechtsnatur ist aber umstritten (siehe `## Spannungen`): Der VwGH (Ra 2020/06/0156, 23. 3.
+  2022, Rechtssatz `ECLI:AT:VWGH:2022:RA2020060156.L04`) sah in ihr eine Durchführungsverordnung im Sinne des Art 18
+  Abs 2 B-VG, der VfGH (24. 6. 2025, V 3/2025 ua, Rz 62) einen „Rechtsakt des Privatrechts“ und der OGH (12. 8. 2025,
+  8 Ob 102/25w, Rz 15) Allgemeine Geschäftsbedingungen; RS0124049 vermerkt seither „gegenteilig“ (8 Ob 102/25w). Als
+  Verordnung müsste sie dem Gesetz entsprechen, als Allgemeine Geschäftsbedingungen unterliegt sie nach VfGH und OGH
+  der Prüfung durch die ordentlichen Gerichte, auch darauf, ob sie in der Sache dem BStMG widerspricht; ob Punkt 1.5
+  mit § 11 Abs 2 BStMG (Entfall der Klebevignette) vereinbar ist, ist in beiden Fällen nicht belegt,
+  und eine Entscheidung eines Gerichts zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026 gibt es nicht
   (VwGH: 24 Rechtssätze zu § 11 BStMG, alle gelesen, sie betreffen Lenkerpflichten, Strafzumessung und die
   digitale Vignette für Unternehmer, keiner die Formel oder die Gültigkeit nach dem 30. November 2026; OGH und
-  VfGH: 0 Treffer, Abfrage 7. Dezember 2026). Der Gesetzestext allein entscheidet die
+  VfGH: 0 Treffer zu § 11 BStMG, Abfrage 7. Dezember 2026; die Entscheidungen von 2025 betreffen die Ausnahme von
+  der Vignettenpflicht für Einsatzfahrzeuge in der Mautordnung, nicht Punkt 1.5). Der Gesetzestext allein entscheidet die
   Auslegung nicht. Das Papier dazu: `paper/vignette/vergessene-uebergangsregel.tex`.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
@@ -436,7 +479,9 @@ theorem erfasst_beginn_iff (stichtag : Tag) (v : Vignette) :
     Stichtag; so auch Punkt 1.5.4 der Mautordnung und die Erläuterungen zur Regierungsvorlage, siehe
     Dateikopf). Zehntages-, Zweimonats- und Jahresvignetten, die ab dem 1. Dezember 2026 zur Benützung
     berechtigen, gibt es nur noch digital; eine Klebevignette ist für sie nur zulässig, wenn die Formel sie in der
-    Lesart `l` nicht erfasst. Voreinstellung: `.beginn` (Wertung, siehe `LesartAb`). -/
+    Lesart `l` nicht erfasst. Das Ergebnis gilt je Vignette, nicht je Fahrtag: Es sagt, ob die Vignette als
+    Klebevignette ausgegeben sein darf, nicht, wie lange eine ausgegebene gilt. Voreinstellung: `.beginn` (Wertung,
+    siehe `LesartAb`). -/
 def Vignette.klebevignetteZulaessig (v : Vignette) (l : LesartAb := .beginn) : Bool :=
   match v.typ with
   | .eintages => false
@@ -559,8 +604,10 @@ theorem lesarten_beispiele :
   decide
 
 /-- Nicht-Leerheit der Annahmen der Sätze `lesarten_weichen_ab_gdw`, `lesarten_gleich_sonst`, `wortlaut_strenger`
-    und `erfasst_wortlaut_iff`: Die Jahresvignette 2026 erfüllt sie (erster Gültigkeitstag nicht nach dem letzten,
-    keine Eintagesvignette). -/
+    und `erfasst_wortlaut_iff`: Die Jahresvignette 2026 erfüllt die Annahmen von `lesarten_weichen_ab_gdw`
+    (keine Eintagesvignette, erster Gültigkeitstag nicht nach dem letzten); `lesarten_gleich_sonst` (Annahme `hk`:
+    Fall der Abweichung ausgeschlossen) wird von der Zweimonatsvignette ab 30. September 2026 und `wortlaut_strenger`
+    (Annahme `hz`: im Wortlaut zulässig) von derselben Vignette erfüllt. -/
 example : (jahresvignette 2026).klebevignetteZulaessig .beginn ≠
     (jahresvignette 2026).klebevignetteZulaessig .wortlaut :=
   (lesarten_weichen_ab_gdw (jahresvignette 2026) (by decide) (by decide)).2 (by decide)
@@ -568,6 +615,13 @@ example : (jahresvignette 2026).klebevignetteZulaessig .beginn ≠
 example : LesartAb.wortlaut.erfasst (tagNr 2026 12 1) (jahresvignette 2026) = true :=
   (erfasst_wortlaut_iff (tagNr 2026 12 1) (jahresvignette 2026) (by decide)).2
     ⟨tagNr 2026 12 1, Nat.le_refl _, by decide⟩
+
+example : ({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .beginn =
+    ({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .wortlaut :=
+  lesarten_gleich_sonst _ (by decide) (by decide)
+
+example : ({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .beginn = true :=
+  wortlaut_strenger _ (by decide) (by decide)
 
 /-- Die Voreinstellung ist die Beginn-Lesart (Wertung, siehe `LesartAb.beginn`). -/
 theorem voreinstellung_ist_beginn (v : Vignette) :
@@ -759,8 +813,9 @@ theorem bruecke_beispiele :
 /-- Befund: Auch die Jahres-Formel der Preisnormen (Jahresvignetten, die im Jahr X zur Benützung berechtigen;
     § 12 Abs 5 letzter Satz BStMG sagt „in dem der Erlassung der Verordnung folgenden Jahr“, § 6 Abs 2 der
     Verordnung von 2024 „im Jahr 2025“) ist wörtlich nicht eindeutig: Die Jahresvignetten 2025 (gilt bis 31. Jänner
-    2026), 2026 und 2027 (gilt ab 1. Dezember 2026) berechtigen alle im Jahr 2026 an mindestens einem Tag. Gemeint
-    ist die Jahresvignette des Jahres; die Formel ist also auch dort nicht als „an irgendeinem Tag“ zu lesen. -/
+    2026), 2026 und 2027 (gilt ab 1. Dezember 2026) berechtigen alle im Jahr 2026 an mindestens einem Tag.
+    Wer die Formel dort auf eine einzige Jahresvignette bezieht, liest sie nicht als „an irgendeinem Tag“ (eine
+    Auslegung; die Normen sagen es nicht ausdrücklich). -/
 theorem im_jahr_formel_nicht_woertlich :
     (jahresvignette 2025).gueltigAm (tagNr 2026 1 15) = true ∧
     (jahresvignette 2026).gueltigAm (tagNr 2026 6 1) = true ∧

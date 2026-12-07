@@ -41,10 +41,14 @@ open BStMG.Vignette in
 /-- **Frage:** Kann ich die Jahresvignette 2027, die schon ab 1. Dezember 2026 gilt, noch als
     Klebevignette kaufen?
     **Antwort:** Nein, Vignetten, die ab dem 1. Dezember 2026 zur Benützung berechtigen, gibt es nur noch
-    als digitale Vignette (§ 11 Abs 2 BStMG); die Jahresvignette 2026 gab es noch als Klebevignette. -/
+    als digitale Vignette (§ 11 Abs 2 BStMG); das gilt in beiden Lesarten der Formel „ab dem 1. Dezember 2026“.
+    Offen ist die Jahresvignette 2026: Nach der Mautordnung (Punkt 1.5.1) gilt die Klebevignette 2026 bis
+    31. Jänner 2027, dem Wortlaut nach könnte schon sie unter die Formel fallen (Wertung, `BStMG/Vignette`). -/
 theorem frage_klebevignette_2027 :
-    (jahresvignette 2027).klebevignetteZulaessig = false ∧
-    (jahresvignette 2026).klebevignetteZulaessig = true := by
+    ((jahresvignette 2027).klebevignetteZulaessig .beginn = false ∧
+      (jahresvignette 2027).klebevignetteZulaessig .wortlaut = false) ∧
+    ((jahresvignette 2026).klebevignetteZulaessig .beginn = true ∧
+      (jahresvignette 2026).klebevignetteZulaessig .wortlaut = false) := by
   decide
 
 /-! ## Ersatzmaut und Strafe -/

@@ -1,6 +1,7 @@
 % Kleines Paper zu Issue #78 (AP 105): Klebevignette nach dem 1. Dezember 2026.
 % Ein Tag `vignette-vN.M` baut diese Datei und veröffentlicht das PDF (.github/workflows/paper.yml).
-% Hochgeladen auf aiXiv wird nichts. Vor dem Tag braucht das Paper ein Review (AGENTS.md 4.11).
+% Hochgeladen auf aiXiv wird nichts. Review vor dem Tag (AGENTS.md 4.11): reviews/2026-12-07-paper-vignette.md,
+% Review des Modells: reviews/2026-12-07-ap105.md.
 %
 % Grundlage: AustrianLawLean/BStMG/Vignette.lean (zwei Lesarten `LesartAb`), paket/tmp-AP105/ (Quellen,
 % nicht im Repo). Keine Zahl über die Bibliothek (Module, Sätze, Zeilen) steht im Text; Rechts- und
@@ -89,7 +90,7 @@
     \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
   \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
     dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
-\date{Entwurf, 7.~Dezember 2026}
+\date{Version 1.0, 7.~Dezember 2026}
 
 \begin{document}
 \maketitle
@@ -98,10 +99,11 @@
   Seit der Novelle BGBl.~I Nr.~83/2025 gibt es nach §~11 Abs~2 Satz~2 BStMG ab dem 1.~Dezember 2026 keine
   Klebevignette mehr. Das Gesetz sagt nicht, ob die Jahresvignette 2026, die am 1.~Dezember 2025 beginnt und nach
   §~11 Abs~1 bis zum 31.~Jänner 2027 gilt, als Klebevignette im Dezember 2026 und im Jänner 2027 weiter
-  berechtigt. Die Mautordnung der ASFINAG lässt sie bis 31.~Jänner 2027 gelten. Wir prüfen die These, dass das keine vergessene
+  berechtigt. Die Mautordnung der ASFINAG lässt sie bis 31.~Jänner 2027 gelten; ob sie dem Gesetz entspricht, ist offen, und ihre
+  Rechtsnatur beurteilen VwGH (2022) und VfGH und OGH (2025) verschieden. Wir prüfen die These, dass das keine vergessene
   Übergangsregel ist, sondern dass die Formel \enquote{die ab dem 1.~Dezember 2026 zur Benützung der Mautstrecken
-  berechtigen} den Beginn der Gültigkeit meint, wie sie nach unserer Lesart seit 2017 in jeder
-  Vignettenpreisverordnung und in §~12 Abs~5 BStMG verwendet wird. Das Ergebnis ist gemischt: Wörtlich gelesen
+  berechtigen} den Beginn der Gültigkeit meint, wie sie nach unserer Lesart seit mindestens 2013 in den
+  Vignettenpreisverordnungen und in §~12 Abs~5 BStMG verwendet wird. Das Ergebnis ist gemischt: Wörtlich gelesen
   würden die Preisverordnungen auf Vignetten zurückwirken, die schon begonnen haben, und die Materialien sprechen
   vom Umstieg \enquote{ab dem Vignettenjahr 2027}. Entschieden ist die Frage dadurch nicht: Die Preisnormen regeln
   einen Preis und nicht die Entrichtung vor der Benützung, §~11 Abs~1 unterscheidet \enquote{Gültigkeit} und
@@ -151,7 +153,12 @@ nennt die Maßnahme \enquote{Vollständiger Umstieg auf die digitale Vignette ab
 2026 nach dem 30.~November 2026 sagen beide nichts. Der Verkehrsausschuss nahm den Gesetzesvorschlag
 unverändert an.\footnote{288 BlgNR XXVIII.~GP, \url{https://www.parlament.gv.at/gegenstand/XXVIII/I/288}.}
 \enquote{Vignettenjahr 2027} spricht für den Beginn (die Jahresvignette 2027 beginnt am 1.~Dezember 2026), ist aber
-kein Normtext.
+kein Normtext. Die Pressemitteilungen der Parlamentskorrespondenz, die keine Materialien im engeren Sinn sind, sagen
+nur, das duale System werde \enquote{mit 1.~Dezember 2026 nicht mehr weitergeführt} und die Klebevignetten würden
+\enquote{mit 1.~Dezember 2026 endgültig durch die \enquote{digitale Vignette} ersetzt}; auch das beantwortet die Frage
+der Jahresvignette 2026 nicht (es lässt sich als Ende zum Stichtag lesen, aber auch als Ende des Verkaufs).\footnote{Parlamentskorrespondenz Nr.~1006
+vom 6.~11.~2025, \url{https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk1006}, und Nr.~1046 vom 20.~11.~2025,
+\url{https://www.parlament.gv.at/aktuelles/pk/jahr_2025/pk1046}, gelesen am 7.~12.~2026.}
 
 \paragraph{Rechtsprechung.} Zu §~11 BStMG fand das RIS beim VwGH 24 Rechtssätze (Lenkerpflichten, Strafzumessung,
 digitale Vignette für Unternehmer), beim OGH und beim VfGH keinen; keiner betrifft die Formel oder die Gültigkeit nach
@@ -167,11 +174,14 @@ Benützung der Mautstrecken berechtigen, und für Zweimonats-, Zehntages- und Ei
 berechtigen.}\footnote{§~12 Abs~5 BStMG, RIS, Fassung vom 7.~12.~2026 (\code{NOR40272739}). Fast gleich stand der
 Satz in §~12 Abs~3 in der Fassung vom 1.~6.~2023 (\code{NOR40180768}), damals für Zweimonats- und
 Zehntagesvignetten.} Dieselbe Formel steht in jeder Vignettenpreisverordnung, die das RIS für die Jahre 2017 bis
-2025 zeigt (Tabelle~\ref{tab:vpv}).\footnote{RIS, \code{ris.py gesetz "Vignettenpreisverordnung"} mit
+2025 zeigt (Tabelle~\ref{tab:vpv}), und schon in denen für 2013 bis 2016.\footnote{RIS, \code{ris.py gesetz "Vignettenpreisverordnung"} mit
 \code{-{}-datum} 2018 bis 2025 und \code{ris.py "Vignettenpreisverordnung <Jahr>" §~4} bzw. §~6, Abfragen am
 7.~12.~2026; die Bestimmungen sind \code{NOR40197687}, \code{NOR40207146}, \code{NOR40217147}, \code{NOR40226607},
 \code{NOR40237815}, \code{NOR40248109}, \code{NOR40266259}, \code{NOR40272309}. Eine Verordnung für 2023 gibt es
-nicht.}
+nicht. Für 2013 bis 2016 (BGBl.~II Nr.~171/2013, 263/2014, 223/2015, 264/2016; je §~4 Abs~2, \code{NOR40151989},
+\code{NOR40165209}, \code{NOR40174483}, \code{NOR40186814}, Abfrage mit \code{-{}-datum} im Folgejahr) lautet die
+Formel \enquote{ab dem 1.~Dezember $X$ zur Straßenbenützung berechtigen}; die Jahresvignette hat \enquote{im Jahr
+$X{+}1$ zur Straßenbenützung berechtigen}. Ältere Verordnungen haben wir nicht gelesen.}
 
 \begin{table}[ht]
   \centering\small
@@ -208,8 +218,8 @@ zwei Preisverordnungen zugleich:} Die Zweimonatsvignette ab 15.~November 2025 (g
 an Tagen ab dem 1.~Dezember 2024 und ab dem 1.~Dezember 2025, und beide Verordnungen waren am 15.~November 2025 in
 Kraft (§~6 Abs~3 der Verordnung von 2025 hebt die von 2024 erst mit Ablauf des 30.~November 2025 auf).
 
-\paragraph{Was die Beobachtungen nicht tragen.} Erstens steht die Formel dort für den Beginn eines \emph{Preises}, der am
-Erwerb hängt. §~11 Abs~2 Satz~2 regelt dagegen, wie die Maut \enquote{vor Benützung} zu entrichten ist, und das hängt am
+\paragraph{Was die Beobachtungen nicht tragen.} Erstens steht die Formel dort für den Beginn eines \emph{Preises}, der beim
+Kauf zu zahlen ist. §~11 Abs~2 Satz~2 regelt dagegen, wie die Maut \enquote{vor Benützung} zu entrichten ist, und das hängt am
 Tag der Fahrt; für sie lässt sich der Wortlaut \enquote{an Tagen ab dem 1.~Dezember 2026} sinnvoll lesen: Wer an
 diesem Tag fährt, muss digital entrichtet haben. Zweitens trennt §~11 Abs~1 Satz~1 die \enquote{Gültigkeit} der
 Jahresvignette (ein Kalenderjahr) von ihrer Berechtigung \enquote{auch im Dezember des Vorjahres und im Jänner des
@@ -223,7 +233,7 @@ Verordnungen bis 2024 eine andere. Dass §~11 Abs~2 sie auch für diese wählt, 
 Die Mautordnung der ASFINAG (Version 89, gültig mit 1.~12.~2026) sagt in Teil A~I:\footnote{ASFINAG, Mautordnung für
 die Autobahnen und Schnellstraßen Österreichs, Version 89 (GZ 325.009/1-I/K2-2003, zuletzt 2026-0.937.324), Deckblatt:
 \enquote{Genehmigt gemäß § 14 Abs 2 Bundesstraßen-Mautgesetz 2002}; Punkte 1.5.1 bis 1.5.3 und 2.1,
-\url{https://media.asfinag.at/media/4rejwmj5/00_mo_v89.pdf} (Stand 27.~11.~2026), gelesen am 7.~12.~2026.}
+\url{https://media.asfinag.at/media/4rejwmj5/00_mo_v89.pdf} (Datei vom 27.~11.~2026), gelesen am 7.~12.~2026.}
 \begin{quote}\raggedright
   1.5.1: \enquote{Klebe-Jahresvignetten wurden nur bis einschließlich 30.11.2026 angeboten und berechtigen bis
   31.1.2027 zur Straßenbenützung.}\\
@@ -235,18 +245,39 @@ Die Mautordnung folgt also der Lesart \enquote{Beginn}: Eine Klebevignette mit e
 2026 darf bis zu ihrem Ende verwendet werden; letzter Verkaufstag ist der 30.~November 2026. Das Gesetz regelt den
 Verkauf nicht.
 
-\paragraph{Rechtsnatur.} Der VwGH hat die Mautordnung als Durchführungsverordnung im Sinne des Art~18 Abs~2 B-VG
-eingeordnet, die für die Benützer unmittelbar verbindliche Regelungen trifft;\footnote{VwGH 23.~3.~2022,
-Ra~2020/06/0156, Rechtssatz~4 (\code{ECLI:AT:VWGH:2022:RA2020060156.L04}): \enquote{[…] dass diese als
-Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist}.} der OGH ebenso.\footnote{OGH
-RS0124049: Die Mautordnung \enquote{ist als Durchführungsverordnung im Sinne des Art18 Abs2 B-VG zu qualifizieren}.} Die
-Mitteilung der ASFINAG vom 24.~11.~2026, die Jahres-Klebevignetten und digitalen Vignetten 2026 blieben \enquote{noch
-bis 31. Jänner 2027 gültig},\footnote{APA-OTS, 24.~11.~2026,
+\paragraph{Rechtsnatur.} Punkt~1.5 steht in Teil A~I der Mautordnung, den die ASFINAG festlegt und der Bundesminister nur
+genehmigt (Präambel Punkt~3 der Version~89; §~14 Abs~1 und 2 BStMG).\footnote{§~14 BStMG, RIS, Fassung vom 7.~12.~2026 (\code{NOR40272741}): \enquote{Die
+Autobahnen- und Schnellstraßen-Finanzierungs-Aktiengesellschaft hat Bestimmungen über die Benützung der Mautstrecken
+festzulegen (Mautordnung).} (Abs~1); \enquote{Die Mautordnung bedarf der Genehmigung des Bundesministers [\dots]} (Abs~2).
+Nur Teil A~II (Streckenmaut für Fahrzeuge bis 3,5~Tonnen) ist laut Deckblatt und Präambel vom Bundesminister gegenüber
+der ASFINAG erlassen.} Wie so ein Akt rechtlich einzuordnen ist, beurteilen die Gerichte verschieden. Der VwGH hat die Mautordnung 2022 als
+Durchführungsverordnung im Sinne des Art~18 Abs~2 B-VG eingeordnet, die für die Benützer unmittelbar verbindliche
+Regelungen trifft;\footnote{VwGH 23.~3.~2022, Ra~2020/06/0156, Rechtssatz~4
+(\code{ECLI:AT:VWGH:2022:RA2020060156.L04}): \enquote{[…] dass diese als Durchführungsverordnung im Sinne des Art. 18
+Abs. 2 B-VG zu qualifizieren ist}; sie treffe \enquote{für den allgemein bestimmten Adressatenkreis der Benützer von
+mautpflichtigen Straßen unmittelbar verbindliche Regelungen}.} der OGH ebenso (RS0124049). Das hat sich 2025 geändert. Der VfGH hat am
+24.~Juni 2025 Anträge des OGH auf Aufhebung von Teilen der Mautordnung (es ging um die Ausnahme für Einsatzfahrzeuge
+mit blauem Licht, nicht um Punkt~1.5) zurückgewiesen, weil \enquote{das BStMG die Mautordnung nicht als Verordnung,
+sondern als Rechtsakt des Privatrechts konzipiert hat}; die Genehmigung durch den Bundesminister lasse keine Rückschlüsse
+auf die Qualität zu, und die gerichtliche Kontrolle umfasse auch die Prüfung, \enquote{ob die angefochtenen
+Bestimmungen in der Sache dem BStMG widersprechen}.\footnote{VfGH 24.~6.~2025, V~3/2025 ua, Beschluss
+(\code{ECLI:AT:VFGH:2025:V3.2025}, RIS \code{JFT\_20250624\_25V00003\_00}), Rz~62, 58 und 60; zu §~20 BStMG Rz~61.} Der
+OGH folgt dem: Die Regelungen der Mautordnung seien \enquote{nicht als Durchführungsverordnung, sondern als Allgemeine
+Geschäftsbedingungen zu qualifizieren}, ihre Zulässigkeit unterliege \enquote{der Nachprüfung durch die ordentlichen
+Gerichte};\footnote{OGH 12.~8.~2025, 8~Ob~102/25w (\code{ECLI:AT:OGH0002:2025:0080OB00102.25W.0812.000}), Rz~15. Der Rechtssatz RS0124049 vermerkt die Entscheidung seither mit \enquote{gegenteilig} (Beisatz T3).} Eine Entscheidung des VwGH nach dem 24.~Juni 2025 zur Rechtsnatur fand das RIS nicht.\footnote{RIS
+am 7.~12.~2026: \code{ris.py judikatur "BStMG 2002 §14"} und \code{"§16"} (VwGH) zeigen nur die Rechtssätze zu
+Ra~2020/06/0156; Volltextsuche \enquote{Mautordnung} beim VwGH seit 25.~6.~2025: kein Treffer.}
+
+Für Punkt~1.5 folgt daraus nur, dass sein Gewicht für die Auslegung des Gesetzes offen ist. Als Verordnung müsste er dem
+Gesetz entsprechen (Art~18 Abs~2 B-VG: Verordnungen \enquote{auf Grund der Gesetze});\footnote{Art~18 Abs~2 B-VG, RIS,
+Fassung vom 7.~12.~2026 (\code{NOR40139660}): \enquote{Jede Verwaltungsbehörde kann auf Grund der Gesetze innerhalb ihres
+Wirkungsbereiches Verordnungen erlassen.}} als Allgemeine Geschäftsbedingungen prüfen ihn nach VfGH und OGH die
+ordentlichen Gerichte, auch darauf, ob er in der Sache dem BStMG widerspricht. In beiden Fällen hängt die Vereinbarkeit
+von Punkt~1.5 mit §~11 Abs~2 Satz~2 an genau der Frage dieses Papiers; dass sie besteht, ist nicht belegt. Die Mitteilung
+der ASFINAG vom 24.~11.~2026, die Jahres-Klebevignetten und digitalen Vignetten 2026 blieben \enquote{noch bis 31. Jänner
+2027 gültig},\footnote{APA-OTS, 24.~11.~2026,
 \url{https://www.ots.at/presseaussendung/OTS_20261124_OTS0116/asfinag-aera-der-klebevignette-endet-endgueltig-ab-1-dezember-nur-noch-digitale-vignetten}.}
-ist dagegen keine Rechtsnorm. Eine Verordnung erlässt eine Verwaltungsbehörde \enquote{auf Grund der Gesetze} (Art~18
-Abs~2 B-VG);\footnote{Art~18 Abs~2 B-VG, RIS, Fassung vom 7.~12.~2026 (\code{NOR40139660}): \enquote{Jede
-Verwaltungsbehörde kann auf Grund der Gesetze innerhalb ihres Wirkungsbereiches Verordnungen erlassen.}} ob Punkt~1.5
-zu §~11 Abs~2 Satz~2 passt, hängt an genau der Frage dieses Papiers. Dass sie passt, ist nicht belegt.
+ist dagegen in keinem Fall eine Rechtsnorm.
 
 \section{Die zwei Lesarten in Lean}\label{sec:lean}
 
@@ -270,7 +301,8 @@ def Vignette.klebevignetteZulaessig (v : Vignette) (l : LesartAb := .beginn) : B
   | _ => !(l.erfasst (tagNr 2026 12 1) v)
 \end{lstlisting}
 
-Dass die wörtliche Lesart genau den Wortlaut wiedergibt, ist ein Satz (\code{erfasst\_wortlaut\_iff}). Die Lesarten weichen genau in einem Fall ab (Auszug~\ref{lst:satz}): wenn
+Dass die wörtliche Lesart genau die Vignetten erfasst, die an einem Tag ab dem 1.~Dezember 2026 berechtigen, ist ein Satz
+(\code{erfasst\_wortlaut\_iff}). Die Lesarten weichen genau in einem Fall ab (Auszug~\ref{lst:satz}): wenn
 die Vignette vor dem 1.~Dezember 2026 beginnt und an diesem Tag oder später noch gilt. Das sind die Jahresvignette
 2026, die Zweimonatsvignetten mit erstem Gültigkeitstag vom 1.~Oktober bis 30.~November 2026 und die
 Zehntagesvignetten vom 22.~bis 30.~November 2026; die Eintagesvignette gibt es in beiden Lesarten nur digital. Sonst
@@ -298,7 +330,10 @@ Beginn-Lesart nur die erste (Beispiel mit den Stichtagen 2024 und 2025: Zweimona
 und die Jahresvignette 2025 wörtlich von der Verordnung von 2025 erfasst wären, obwohl sie begonnen hatten, bevor sie galt.
 Jeder dieser Sätze hat ein Beispiel, das seine Annahmen erfüllt. Dabei zeigte sich ein Fehler im bisherigen Modell: Es ließ
 für eine Eintagesvignette ab 30.~November 2026 die Klebevignette zu, obwohl Satz~2 sie ohne Stichtag nennt (so auch
-Punkt~1.5.4 der Mautordnung); das ist behoben. Das Modell beweist nur, was in den Lesarten folgt, nicht, welche gilt.
+Punkt~1.5.4 der Mautordnung); das ist behoben. Grammatisch könnte sich der Relativsatz \enquote{die ab dem 1.~Dezember
+2026 \dots{} berechtigen} auch auf die Eintagesvignette beziehen; dann wäre sie am 30.~November 2026 noch als Klebevignette
+zulässig. Weder die Mautordnung noch die Materialien (\enquote{für alle Vignettentypen}) tragen das, wir lesen sie als immer
+digital. Das Modell beweist nur, was in den Lesarten folgt, nicht, welche gilt.
 
 \section{Was offen bleibt}
 
@@ -307,7 +342,9 @@ Punkt~1.5.4 der Mautordnung); das ist behoben. Das Modell beweist nur, was in de
     Klebevignette 2026 nach dem 30.~November 2026 behandelt (Abfrage am 7.~12.~2026). Das Issue~78 der Bibliothek
     bleibt offen.
   \item \textbf{Mautordnung und Gesetz.} Ob Punkt~1.5 der Mautordnung mit §~11 Abs~2 Satz~2 vereinbar ist, ist nicht
-    belegt: Nach dem Wortlaut widerspräche sie dem Gesetz, nach der Beginn-Lesart nicht.
+    belegt: Nach dem Wortlaut widerspräche sie dem Gesetz, nach der Beginn-Lesart nicht. Auch ihre Rechtsnatur ist
+    nicht einheitlich beurteilt (VwGH 2022: Durchführungsverordnung; VfGH und OGH 2025: Rechtsakt des Privatrechts
+    bzw.\ Allgemeine Geschäftsbedingungen), und eine Entscheidung zu Punkt~1.5 gibt es nicht.
   \item \textbf{Übertragung der Formel.} Dass die Formel in §~11 Abs~2 dasselbe meint wie in §~12 Abs~5 und den
     Preisverordnungen, ist ein Schluss aus Wortlaut und Zweck; dagegen sprechen der andere Gegenstand (Entrichtung statt
     Preis) und die Unterscheidung von Gültigkeit und Berechtigung in §~11 Abs~1. \enquote{Ab dem Vignettenjahr 2027} steht
@@ -326,9 +363,12 @@ Modell gilt.
 Das Papier ist mit KI-Agenten entstanden, nach dem Verfahren der Bibliothek: Ein Agent (Claude Sonnet) hat im Auftrag
 des Hauptagenten (Claude Opus) die Normen im RIS, die Materialien auf parlament.gv.at und die Mautordnung im Original
 gelesen, die Lean-Sätze geschrieben und diesen Entwurf verfasst; Harald Schilly hat die These gestellt und die
-Richtung vorgegeben. Ein Review durch einen zweiten Agenten steht vor einer Veröffentlichung noch aus. Den Beweisen
-kann man unabhängig davon trauen, wer sie geschrieben hat, denn der Kernel prüft sie; der Zuordnung von Text und
-Formel nur so weit, wie die Fundstellen es erlauben.
+Richtung vorgegeben. Ein zweiter Agent (Claude Sonnet) hat Modell und Papier vor der Veröffentlichung nach einer
+festen Review-Anleitung geprüft, die Quellen selbst nachgelesen und die Funde behoben (\path{reviews/2026-12-07-ap105.md}
+und \path{reviews/2026-12-07-paper-vignette.md} in der Bibliothek). Dabei zeigte sich, dass der Entwurf die Rechtsnatur der
+Mautordnung nach der Rechtslage vor 2025 beschrieben hatte; sie ist oben berichtigt. Den Beweisen kann man unabhängig
+davon trauen, wer sie geschrieben hat, denn der Kernel prüft sie; der Zuordnung von Text und Formel nur so weit, wie die
+Fundstellen es erlauben.
 
 \paragraph{Verfügbarkeit.} \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0), darin
 \path{AustrianLawLean/BStMG/Vignette.lean} und das Issue~78. Gesetzestexte aus dem RIS (CC~BY~4.0).

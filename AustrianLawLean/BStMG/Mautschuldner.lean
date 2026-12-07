@@ -52,8 +52,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Die Mautordnung wird nach § 14 BStMG von der ASFINAG selbst festgelegt und ministeriell genehmigt; das
 Gesetz nennt sie nicht Verordnung des Ministers (§ 33 Abs 2 BStMG, `NOR40272746`, unterscheidet
 „Verordnungen auf Grund dieses Bundesgesetzes“ und fügt an: „Gleiches gilt für die Mautordnung.“). Zur Rechtsnatur siehe
-`BStMG/Vignette` (VwGH Ra 2020/06/0156 und OGH RS0124049: Durchführungsverordnung nach Art 18 Abs 2 B-VG, im
-Review zu Issue #78 gelesen); der übrige Text der Mautordnung wurde hier nicht gelesen. Das Modell nimmt aus ihr nur, was das
+`BStMG/Vignette`, Abschnitt `## Spannungen` (VwGH 2022: Durchführungsverordnung nach Art 18 Abs 2 B-VG; VfGH
+V 3/2025 und OGH 8 Ob 102/25w von 2025: Rechtsakt des Privatrechts, Allgemeine Geschäftsbedingungen); der übrige Text der Mautordnung wurde hier nicht gelesen. Das Modell nimmt aus ihr nur, was das
 Gesetz verweist (Höhe der Ersatzmaut, siehe `BStMG/Mautprellerei`), und nie eine Aussage über das Gesetz.
 
 ## Rechtsprechung

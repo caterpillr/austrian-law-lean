@@ -19583,7 +19583,8 @@
       "nummer": "14",
       "dokumentnummer": "NOR40272741",
       "dateien": [
-        "AustrianLawLean/BStMG/Mautschuldner.lean"
+        "AustrianLawLean/BStMG/Mautschuldner.lean",
+        "AustrianLawLean/BStMG/Vignette.lean"
       ],
       "notiz": "Mautordnung"
     },
@@ -24027,6 +24028,14 @@
     {
       "gesichtet": [],
       "norm": "BStMG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BStMG 2002 §14",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean"
