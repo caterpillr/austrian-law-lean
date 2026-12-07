@@ -7,6 +7,8 @@ zählt auf, welche davon es gibt, **auf welchem Gesetz sie beruhen** (mit Paragr
 Jusstudium: Wer wissen will, woher eine Abgabe kommt, findet das Gesetz; wer wissen will, wie sie sich im Modell verhält,
 findet das Modul.
 
+Wie sich Steuern, Gebühren, Beiträge und Umlagen nach Erhebung und Ertragshoheit einteilen (Bund, Länder, Gemeinden; F-VG 1948 und FAG 2024) und welche Gruppe dieser Seite zu welcher Einteilung passt, hält das Modul `Grundlagen/Abgabenarten.lean` fest.
+
 <div class="warnung">
 <b>Inoffiziell, keine Rechtsauskunft.</b> Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
 dort, wo sie im Gesetzestext gelesen wurden, mit dem Stand vom 7. Dezember 2026; sie ändern sich laufend. Verbindlich ist
@@ -62,8 +64,9 @@ Liste sind in diese **Gruppen** geordnet; die Landesabgaben und die Gemeindeabga
 
 **Nicht aufgenommen** sind die Nebenansprüche (Säumniszuschläge, Zinsen, Verspätungszuschläge und Ähnliches, § 3 Abs 2 BAO; Ausnahme: der Verwaltungskostenbeitrag nach § 118 BAO, den das FAG 2024 ausdrücklich nennt),
 Strafen, Prämien und Beihilfen sowie Entgelte, die keine Abgaben sind (etwa die Rezeptgebühr). Bei einzelnen
-Zahlungen (Maut, Studienbeitrag, ORF-Beitrag) ist offen, ob sie eine „Abgabe“ im Sinn des Finanzverfassungsrechts sind; das
-wurde nicht geprüft. Sie stehen drin, weil man sie zahlen muss, und die Zeile sagt das.
+Zahlungen (Maut, Studienbeitrag, ORF-Beitrag) geht es darum, ob sie eine „Abgabe“ im Sinn des Finanzverfassungsrechts sind: Der Verfassungsgerichtshof
+hat die fahrleistungsabhängige Maut als privatrechtliches Entgelt und den ORF-Beitrag als Nicht-Abgabe beurteilt, beim Studienbeitrag und bei der Vignette ist
+das offen. Sie stehen drin, weil man sie zahlen muss, und die Zeile sagt das.
 
 ## Ungewöhnliche Abgaben
 

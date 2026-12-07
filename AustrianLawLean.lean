@@ -688,3 +688,5 @@ import AustrianLawLean.Praxisfaelle.SchadenersatzVerjaehrung1
 import AustrianLawLean.Praxisfaelle.VStGStrafbarkeit1
 import AustrianLawLean.Praxisfaelle.VStGVerfolgung1
 import AustrianLawLean.Praxisfaelle.ZustGHinterlegung1
+import AustrianLawLean.Fragen.Abgabenarten
+import AustrianLawLean.Grundlagen.Abgabenarten

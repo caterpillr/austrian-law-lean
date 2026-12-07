@@ -12828,6 +12828,7 @@
       "nummer": "10",
       "dokumentnummer": "NOR40271881",
       "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean",
         "AustrianLawLean/ORFBeitrG/Verfahren.lean"
       ],
       "notiz": "nur Abs 7"
@@ -20033,6 +20034,151 @@
         "AustrianLawLean/BStMG/Vignette.lean"
       ],
       "notiz": "Verordnung seit Ablauf des 30. November 2025 außer Kraft (BGBl. II Nr. 225/2025 § 6 Abs 3); Fassung vom 1. 6. 2025, nur als Vergleich zitiert (Abs 2 und 3)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR40094597",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "F-VG 1948",
+      "gesetzesnummer": "10003819",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40139644",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "nur als Verweis (Landesumlage, nicht modelliert)"
+    },
+    {
+      "kurz": "F-VG 1948",
+      "gesetzesnummer": "10003819",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40045888",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ]
+    },
+    {
+      "kurz": "F-VG 1948",
+      "gesetzesnummer": "10003819",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40000004",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "F-VG 1948",
+      "gesetzesnummer": "10003819",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40094201",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 5 zitiert"
+    },
+    {
+      "kurz": "F-VG 1948",
+      "gesetzesnummer": "10003819",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40139645",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 Satz 1 und 5 zitiert"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40258537",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Z 1 bis 3 im Auszug"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40279937",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 Auszug und Abs 2 Satz 2; Fassung bis 31.12.2027, ab 1.1.2028 NOR40279943 (Abgeltungsbetrag nach § 39 Abs 2 lit b FLAG, für das Modul ohne Belang)",
+      "bekannt": [
+        "NOR40279943"
+      ]
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40258543",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40261443",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 im Auszug"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40258545",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40217471",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 im Auszug"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40246277",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -24039,6 +24185,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "F-VG 1948 §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "F-VG 1948 §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ]
     }
   ],

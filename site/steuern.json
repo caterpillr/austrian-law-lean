@@ -1107,8 +1107,8 @@
    "AustrianLawLean/BStMG/Mautschuldner.lean"
   ],
   "satzname": "jahresvignette",
-  "anmerkung": "Die Benützung von Mautstrecken mit mehrspurigen Kraftfahrzeugen über 3,5 Tonnen unterliegt der fahrleistungsabhängigen Maut (§ 6); für leichtere Fahrzeuge gilt die zeitabhängige Maut (Vignette). Die FAG 2024 nennt eine „Straßenbenützungsabgabe“ (§ 9 Z 2); ob die Maut darunter fällt, wurde nicht entschieden.",
-  "quelle": "BStMG § 1 und § 6 (RIS NOR40272732, NOR40256514); FAG 2024 § 9 (RIS NOR40258537) (Straßenbenützungsabgabe, nicht gleichgesetzt)"
+  "anmerkung": "Die Benützung von Mautstrecken mit mehrspurigen Kraftfahrzeugen über 3,5 Tonnen unterliegt der fahrleistungsabhängigen Maut (§ 6); für leichtere Fahrzeuge gilt die zeitabhängige Maut (Vignette). Die FAG 2024 nennt eine „Straßenbenützungsabgabe“ (§ 9 Z 2); ob die Maut darunter fällt, wurde nicht entschieden. Der VfGH hat die fahrleistungsabhängige Maut als privatrechtliches Entgelt für die Benützung bestimmter Straßen beurteilt, nicht als Abgabe im Sinn des F-VG 1948 (VfGH G 26/05, Beschluss vom 13. 10. 2005); für die Vignette ist das nicht entschieden.",
+  "quelle": "BStMG § 1 und § 6 (RIS NOR40272732, NOR40256514); FAG 2024 § 9 (RIS NOR40258537) (Straßenbenützungsabgabe, nicht gleichgesetzt); VfGH G 26/05 (ECLI:AT:VFGH:2005:G26.2005)"
  },
  {
   "name": "Abgabe für ein Wunschkennzeichen",
@@ -1145,13 +1145,13 @@
    "AustrianLawLean/UG/Studienbeitrag.lean"
   ],
   "satzname": "studienbeitrag",
-  "anmerkung": "Hier mitgeführt, weil der Beitrag gesetzlich auferlegt ist; ob er eine Abgabe im Sinn des F-VG ist, wurde nicht geprüft.",
+  "anmerkung": "Hier mitgeführt, weil der Beitrag gesetzlich auferlegt ist; ob er eine Abgabe im Sinn des F-VG ist, ist offen: Eine Entscheidung des VfGH dazu wurde bei der Recherche für das Modul „Abgabenarten“ nicht gefunden.",
   "quelle": "UG § 91 (RIS NOR40269698)"
  },
  {
   "name": "ORF-Beitrag",
   "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
-  "erhebung": null,
+  "erhebung": "Die ORF-Beitrags Service GmbH erhebt ihn als mit behördlichen Aufgaben beliehenes Unternehmen (§ 10 Abs 1 ORF-BG 2024); er ist keine Abgabe im Sinn des F-VG (VfGH E 4624/2024)",
   "grundlage": [
    {
     "kurz": "ORF-BG 2024",
@@ -1171,8 +1171,8 @@
    "AustrianLawLean/ORFBeitrG/Verfahren.lean"
   ],
   "satzname": "beitragMonat",
-  "anmerkung": "Beitragspflichtig ist jede im Inland gelegene Adresse, an der mindestens eine volljährige Person mit Hauptwohnsitz gemeldet ist (§ 3 Abs 1); für Betriebsstätten gilt § 4. Die Höhe steht in § 31 ORF-G (laut Modul).",
-  "quelle": "ORF-BG 2024 § 3 (RIS NOR40271872); FAG 2024 § 16 (RIS NOR40261443) (Z 11 verweist auf Abgaben im Sinn des ORF-BG)"
+  "anmerkung": "Beitragspflichtig ist jede im Inland gelegene Adresse, an der mindestens eine volljährige Person mit Hauptwohnsitz gemeldet ist (§ 3 Abs 1); für Betriebsstätten gilt § 4. Die Höhe steht in § 31 ORF-G (laut Modul). Der ORF-Beitrag ist nach dem VfGH keine Abgabe im finanzverfassungsrechtlichen Sinn, weil die Ertragssphäre einer Gebietskörperschaft nicht berührt wird (VfGH E 4624/2024, 24. 6. 2025).",
+  "quelle": "ORF-BG 2024 § 3 (RIS NOR40271872); FAG 2024 § 16 (RIS NOR40261443) (Z 11 verweist auf Abgaben im Sinn des ORF-BG); VfGH E 4624/2024 (ECLI:AT:VFGH:2025:E4624.2024)"
  },
  {
   "name": "Pensionsversicherungsbeitrag (ASVG)",
