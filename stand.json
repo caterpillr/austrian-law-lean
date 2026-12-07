@@ -20193,6 +20193,473 @@
         "NOR40273404"
       ],
       "notiz": "nur als Verweis (Finanzamt Österreich als Erhebungsstelle); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273404"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40218401",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 (Nachversteuerung)"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40219014",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Z 3, Abs 3, 3a, 6"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240627",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40240630",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Abs 1 bis 4"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40240631",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2, 5, 7, 10, Abs 3"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40240632",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 bis 6"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40240649",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40262616",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "nur erwähnt (Kennzeichnung von Gasöl)"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40262617",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40262620",
+      "dateien": [
+        "AustrianLawLean/MinStG/Agrardiesel.lean"
+      ],
+      "notiz": "Temporäre Agrardieselvergütung, nur 2023 bis 2025"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40280880",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Abs 11 und 12"
+    },
+    {
+      "kurz": "MinStG 2022",
+      "gesetzesnummer": "10004908",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40280882",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Fassung vom 1.12.2026 bis 31.12.2026; § 64 tritt mit Ablauf des 31.12.2026 außer Kraft (§ 63 Abs 11)",
+      "historisch": [
+        "NOR40280881"
+      ]
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40262200",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Literpreis.lean",
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Emissionsfaktoren der Einführungsphase"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "Anl.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40262201",
+      "dateien": [
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "ohne Faktoren"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40242272",
+      "dateien": [
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Abgabe der Zertifikate bis 31. Juli"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40242282",
+      "dateien": [
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Bagatellschwelle"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40262173",
+      "dateien": [
+        "AustrianLawLean/NEHG/Inverkehrbringen.lean"
+      ],
+      "notiz": "Abs 1 und 2 Z 1"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40262175",
+      "dateien": [
+        "AustrianLawLean/NEHG/Inverkehrbringen.lean"
+      ],
+      "notiz": "Abs 1 Registrierung"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40262181",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Abs 1 und Anmerkung (BGBl. II Nr. 460/2022: 32,5 Euro für 2023), Abs 2 nur erwähnt"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40262191",
+      "dateien": [
+        "AustrianLawLean/NEHG/Inverkehrbringen.lean"
+      ],
+      "notiz": "Abs 1 Z 1, 2, 5, 6, 9"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40262209",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Inverkehrbringen.lean",
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 4"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40262210",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Satz 2: Wert für 2025 bei Fortsetzung"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279927",
+      "dateien": [
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Ziel; Überführung in das EU ETS II ab 2028"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279928",
+      "dateien": [
+        "AustrianLawLean/NEHG/Preis.lean"
+      ],
+      "notiz": "Handelsphasen, Handel bis 31.12.2027 (Fassung ab 30.7.2026)"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40279929",
+      "dateien": [
+        "AustrianLawLean/NEHG/Entlastung.lean"
+      ],
+      "notiz": "Abs 2, 4 und 5 (Fassung ab 6.11.2026; Inkrafttreten nach § 34 Abs 7 an Kundmachung gebunden)"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40279930",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Entlastung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 (Fassung ab 6.11.2026)"
+    },
+    {
+      "kurz": "NEHG 2022",
+      "gesetzesnummer": "20011818",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40279932",
+      "dateien": [
+        "AustrianLawLean/NEHG/Entlastung.lean"
+      ],
+      "notiz": "Abs 7 Satz 2"
+    },
+    {
+      "kurz": "NEHG-Entlastungsmaßnahmenverordnung für die Land- und Forstwirtschaft",
+      "gesetzesnummer": "20012667",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40281720",
+      "dateien": [
+        "AustrianLawLean/NEHG/Entlastung.lean"
+      ],
+      "notiz": "Abs 2 (Kundmachung nach § 34 Abs 7 NEHG)"
+    },
+    {
+      "kurz": "NEHG-Entlastungsmaßnahmenverordnung für die Land- und Forstwirtschaft",
+      "gesetzesnummer": "20012667",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40281721",
+      "dateien": [
+        "AustrianLawLean/NEHG/Entlastung.lean"
+      ],
+      "notiz": "Mehrbelastung 2026 und 2027"
+    },
+    {
+      "kurz": "Preisgesetz 1992",
+      "gesetzesnummer": "10007215",
+      "art": "Art. 2 §",
+      "nummer": "5aa",
+      "dokumentnummer": "NOR40276771",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Voraussetzung der Verordnungen nach § 64 MinStG"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung",
+      "gesetzesnummer": "20013142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40276920",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "April 2026, BGBl. II Nr. 81/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung August 2026",
+      "gesetzesnummer": "20013260",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280386",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 229/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
+      "gesetzesnummer": "20013336",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40282072",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 334/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
+      "gesetzesnummer": "20013336",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40282073",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Schlussbestimmung: gilt weiter für Steuerschuld vor dem 1.1.2027"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Juli 2026",
+      "gesetzesnummer": "20013208",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278830",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 159/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Juni 2026",
+      "gesetzesnummer": "20013183",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278283",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 129/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Mai 2026",
+      "gesetzesnummer": "20013168",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277640",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 110/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung November 2026",
+      "gesetzesnummer": "20013324",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281681",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 316/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung Oktober 2026",
+      "gesetzesnummer": "20013305",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281012",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 289/2026"
+    },
+    {
+      "kurz": "Treibstoffpreisabfederungsverordnung September 2026",
+      "gesetzesnummer": "20013290",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280610",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "BGBl. II Nr. 262/2026"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40173881",
+      "dateien": [
+        "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/NEHG/Literpreis.lean"
+      ],
+      "notiz": "Abs 1"
     }
   ],
   "judikatur": [
@@ -24223,6 +24690,39 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean",
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinStG 1995 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuerschuld.lean"
       ]
     }
   ],

@@ -159,7 +159,7 @@ THEMA_GESETZ = {
     4: "ABGB FAGG KSchG PRG VKrG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG MarkSchG NOeFischG OoeFischG "
        "NOeJagdG OoeJagdG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG "
-       "VbVG VerG WiEReG UWG PSG StiftEG OeZG BVergG GebG NoVAG VersStG EKEG URG HAG BgldKFBG",
+       "VbVG VerG WiEReG UWG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG VersStG EKEG URG HAG BgldKFBG",
     6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeHHG WrTHG TNRSG VOG",
     7: "BVG EMRK StGG DSG DSGVO NRWO VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG IFG ORFBeitrG ZDG WG "

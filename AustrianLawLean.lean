@@ -690,3 +690,12 @@ import AustrianLawLean.Praxisfaelle.VStGVerfolgung1
 import AustrianLawLean.Praxisfaelle.ZustGHinterlegung1
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Grundlagen.Abgabenarten
+import AustrianLawLean.Faelle.Tankfuellung
+import AustrianLawLean.Fragen.Kraftstoff
+import AustrianLawLean.MinStG.Agrardiesel
+import AustrianLawLean.MinStG.Steuersaetze
+import AustrianLawLean.MinStG.Steuerschuld
+import AustrianLawLean.NEHG.Entlastung
+import AustrianLawLean.NEHG.Inverkehrbringen
+import AustrianLawLean.NEHG.Literpreis
+import AustrianLawLean.NEHG.Preis
