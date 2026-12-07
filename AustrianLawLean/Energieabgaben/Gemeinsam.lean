@@ -33,6 +33,9 @@ abgefragt, weil das Modul nur die Rechenregel des Wortlauts nachbildet).
 
 ## Nicht modelliert
 
+* **Weiterlieferung nur im Ganzen:** `Vorgang.zurWeiterlieferung` ist ein Ja oder Nein; eine Lieferung, die nur zum Teil zur
+  Weiterlieferung bestimmt ist, muss der Nutzer vorher in zwei Vorgänge teilen (Lesart des Wortlauts „soweit“, keine gesicherte
+  Rechtslage).
 * Tage innerhalb des Monats (die Fälligkeit ist immer der 15.), Nachfristen, Säumniszuschläge und die Selbstberechnung im
   Einzelnen.
 
@@ -112,7 +115,9 @@ structure Vorgang where
   geliefert : Bool
   /-- Ausnahme der Z 1: Der Empfänger ist ein Energieunternehmen (Elektrizitätsunternehmen, Erdgasunternehmen, Kohlehändler)
       oder sonstiger Wiederverkäufer, soweit der Energieträger zur Weiterlieferung bestimmt ist (Kohle: Lieferung an
-      Kohlehändler zur Weiterlieferung). -/
+      Kohlehändler zur Weiterlieferung). Annahme (Lesart): Die Ausnahme gilt nur für die Menge, die tatsächlich zur
+      Weiterlieferung bestimmt ist; das Modell kennt nur das Ganze oder nichts. Der Wortlaut sagt „soweit“, die Teilung einer
+      Lieferung in einen befreiten und einen steuerbaren Teil ist nicht abgebildet. -/
   zurWeiterlieferung : Bool
   /-- Verbrauch durch ein Energieunternehmen (Z 2: Elektrizitätsunternehmen, Erdgasunternehmen; Kohle: Kohlehändler oder
       Kohleerzeuger). -/
@@ -142,8 +147,9 @@ def schuldner : Tatbestand → Person
 
 /-! ## Sätze -/
 
-/-- Die Rundung auf Cent liegt höchstens ein halbes Cent neben dem Betrag: Der gerundete Betrag, mal 1 000, liegt nicht mehr als
-    500 Millicent unter und weniger als 500 Millicent über dem Betrag (Ab 0,5 Cent wird aufgerundet). -/
+/-- Die Rundung auf Cent liegt höchstens ein halbes Cent neben dem Betrag: Der gerundete Betrag, mal 1 000, liegt weniger als
+    500 Millicent unter dem Betrag und höchstens 500 Millicent darüber (ab 0,5 Cent wird aufgerundet, ein Betrag von genau
+    0,5 Cent wird also um genau 0,5 Cent aufgerundet). -/
 theorem inCentGerundet_zwischen (m : Nat) :
     m < inCentGerundet m * 1000 + 500 ∧ inCentGerundet m * 1000 ≤ m + 500 := by
   unfold inCentGerundet
@@ -159,32 +165,36 @@ theorem gerundet_gegen_abgerundet (m : Nat) :
 example : inCentGerundet 499 = 0 ∧ inCentGerundet 500 = 1 ∧ inCentGerundet 1499 = 1 ∧ inCentGerundet 1500 = 2 := by decide
 
 /-- Befund: Die Abgabe für Dezember wird erst im übernächsten Monat fällig: Dezember 2026 am 15. Februar 2027, Oktober 2026 am
-    15. Dezember 2026, November 2026 am 15. Jänner 2027 (der Tag, der 15., ist im Modell nicht abgebildet). -/
+    15. Dezember 2026, November 2026 am 15. Jänner 2027 (der Tag, der 15., ist im Modell nicht abgebildet).
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem faelligkeit_dezember :
     faelligkeit ⟨2026, 12⟩ = ⟨2027, 2⟩ ∧ faelligkeit ⟨2026, 10⟩ = ⟨2026, 12⟩ ∧ faelligkeit ⟨2026, 11⟩ = ⟨2027, 1⟩ ∧
     faelligkeit ⟨2026, 1⟩ = ⟨2026, 3⟩ := by
   decide
 
 /-- Der Antrag auf Vergütung ist bis zum Ablauf des auf die Verwendung folgenden Kalenderjahrs zu stellen: Verwendung 2026, Antrag
-    2027 rechtzeitig, Antrag 2028 verspätet (der Anspruch ist verloren). -/
+    2027 rechtzeitig, Antrag 2028 verspätet (der Anspruch ist verloren).
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem antrag_frist : antragRechtzeitig 2026 2026 = true ∧ antragRechtzeitig 2026 2027 = true ∧
     antragRechtzeitig 2026 2028 = false := by
   decide
 
 /-- Der Vorgang Lieferung im Steuergebiet an einen Endverbraucher erfüllt den Tatbestand der Lieferung; der Verbrauch durch
-    den Endverbraucher ist kein eigener Tatbestand. -/
+    den Endverbraucher ist kein eigener Tatbestand. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem lieferung_an_endverbraucher :
     tatbestaende true ⟨true, true, false, false, false, false⟩ = [Tatbestand.lieferung] := by
   decide
 
-/-- Die Lieferung außerhalb des Steuergebiets (etwa Jungholz) und die Lieferung zur Weiterlieferung sind nicht steuerbar. -/
+/-- Die Lieferung außerhalb des Steuergebiets (etwa Jungholz) und die Lieferung zur Weiterlieferung sind nicht steuerbar.
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem lieferung_ohne_tatbestand :
     tatbestaende true ⟨false, true, false, false, false, false⟩ = [] ∧
     tatbestaende true ⟨true, true, true, false, false, false⟩ = [] := by
   decide
 
 /-- Der Verbrauch durch ein Energieunternehmen ist ein Tatbestand; ebenso der Verbrauch von selbst Hergestelltem (bei
-    Elektrizität und Erdgas), aber nicht bei Kohle ohne Kohleerzeuger-Verbrauch. -/
+    Elektrizität und Erdgas), aber nicht bei Kohle ohne Kohleerzeuger-Verbrauch.
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verbrauch_tatbestand :
     tatbestaende true ⟨true, false, false, true, false, false⟩ = [Tatbestand.verbrauch] ∧
     tatbestaende true ⟨true, false, false, false, true, false⟩ = [Tatbestand.verbrauch] ∧
@@ -193,13 +203,15 @@ theorem verbrauch_tatbestand :
   decide
 
 /-- Ein Sachverhalt kann beide Tatbestände erfüllen: Wer im Steuergebiet liefert und zugleich als Energieunternehmen verbraucht, erfüllt
-    Z 1 und Z 2 (das Gesetz schließt das nicht aus; das Modell zählt beide). -/
+    Z 1 und Z 2 (das Gesetz schließt das nicht aus; das Modell zählt beide).
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem beide_tatbestaende :
     tatbestaende true ⟨true, true, false, true, false, false⟩ = [Tatbestand.lieferung, Tatbestand.verbrauch] := by
   decide
 
 /-- Der Schuldner: beim Tatbestand der Lieferung der Lieferer, beim Verbrauch der Verbraucher; nie der Netzbetreiber (der haftet
-    nur). -/
+    nur).
+    (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem schuldner_nie_netzbetreiber (t : Tatbestand) : schuldner t ≠ Person.netzbetreiber := by
   cases t <;> simp [schuldner]
 

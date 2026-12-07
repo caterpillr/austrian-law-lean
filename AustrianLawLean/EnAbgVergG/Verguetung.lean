@@ -57,7 +57,9 @@ Volltextsuche (OGD-Schnittstelle, Volltext der Erkenntnisse des VwGH) nach „En
 
 * **VwGH Ro 2016/15/0041, 18. Dezember 2019** (Hotel; Vorabentscheidung des EuGH C-585/17 Dilly's Wellnesshotel): Die Novelle 2011 ist mit
   1. Februar 2011 in Kraft getreten. Ein Dienstleistungsbetrieb kann sich nicht auf das unionsrechtliche Durchführungsverbot berufen
-  (Rz 53 des Erkenntnisses). Siehe Spannungen.
+  (Rz 53 des Erkenntnisses). Das Erkenntnis zitiert (Rz 26) VwGH 30. Jänner 2013, 2012/17/0469: Die Regelung sei
+  »ausschließlich für Vergütungsanträge, die Zeiträume zwischen dem 1. Februar 2011 und dem 31. Dezember 2013 betreffen, zur Anwendung gelangt«. Siehe
+  Spannungen.
 * **VwGH Ro 2015/15/0021, 18. Dezember 2019** (Fernheizwerk mit Biomasse): Die Revision des Finanzamts wurde abgewiesen; es war nicht
   rechtswidrig, den Betrieb als einen mit Schwerpunkt in der Herstellung körperlicher Wirtschaftsgüter zu behandeln (Rz 21 des
   Erkenntnisses): Der Dampf ist ein körperliches Wirtschaftsgut, und Wärme gilt nach dem UStG 1994 als körperlich.
@@ -87,6 +89,11 @@ Genehmigung der Kommission liest, kommt ohne einen Zeitpunkt in `Option Zeitpunk
 Art bestehen (`spannung_beihilfevorbehalt`: `anspruch none ⟨2012, 6⟩ false = true`, aber `anspruch genehmigungVwGH ⟨2012, 6⟩ false = false`).
 Die Fassung des EuGH-Urteils C-585/17 wurde nicht gelesen; das Modell hängt nur an der Entscheidung des VwGH.
 
+**Laufzeit:** Die Entscheidungen, die dem VwGH vorlagen, betreffen Zeiträume von 2011 bis 2013 (so die Genehmigung der Kommission nach
+VwGH 2012/17/0469, zitiert in Ro 2016/15/0041 Rz 26) und, in Ro 2020/15/0020, 2011 bis 2014. Dass die Einschränkung auch für Zeiträume
+bis 2026 gilt, ist eine Fortschreibung des Modells (Annahme 4), kein Ergebnis der Rechtsprechung; § 4 Abs 7 nennt im Gesetz keinen
+Endzeitpunkt.
+
 ## Befunde
 
 * **Der Vergütungsbetrag ist niedrig, solange man nur den Abgabenanteil sieht (`verguetung`, `kleine_abgaben_keine_verguetung`):** Nach dem
@@ -95,8 +102,8 @@ Die Fassung des EuGH-Urteils C-585/17 wurde nicht gelesen; das Modell hängt nur
   allgemeinen Selbstbehalts von 400 Euro. Ein Betrieb mit wenig Energieeinsatz im Verhältnis zur Wertschöpfung erhält nichts
   (`kleine_abgaben_keine_verguetung`).
 * **Eine Höchstgrenze der Vergütung nennt das Gesetz nicht (`verguetung_le_abgaben`):** Die Vergütung kann nie mehr als die entrichteten
-  Abgaben betragen; mehr steht im Wortlaut nicht (der Auftrag zu diesem Paket sprach von einer „Höchstgrenze“; das Gesetz kennt
-  die Regel vom „niedrigeren Betrag“ und den allgemeinen Selbstbehalt).
+  Abgaben betragen; mehr steht im Wortlaut nicht (eine feste „Höchstgrenze“ in Euro kennt das Gesetz nicht; es kennt die
+  Regel vom „niedrigeren Betrag“ und den allgemeinen Selbstbehalt).
 * **Die Antragsfrist beträgt fünf Jahre ab Vorliegen der Voraussetzungen (`antragRechtzeitig`):** anders als bei den Vergütungen nach
   ElAbgG und ErdgasAbgG (Ablauf des folgenden Kalenderjahrs, `Gemeinsam.antragRechtzeitig`).
 * **Wer Energieträger weiterliefert, hat insoweit keinen Anspruch (§ 2 Abs 1 letzter Halbsatz):** „soweit“, daher Teilausschluss; das
@@ -116,14 +123,18 @@ des Kalenderjahres (Wirtschaftsjahres) als diesen Zeitpunkt, `antragsjahr ≤ ja
 berechnet; ein negativer Unterschiedsbetrag wird als 0 gerechnet (das Gesetz sagt dazu nichts; die Abgaben können ohnehin nicht über
 den entrichteten Betrag hinaus vergütet werden).
 
+**Annahme 4 (Laufzeit der Einschränkung auf Produktionsbetriebe):** Das Modell wendet die Einschränkung des § 2 Abs 1 für jeden
+Zeitraum nach dem 31. Jänner 2011 an (`genehmigungVwGH`, `dienstleister_ab_2011_ohne_anspruch`), auch für die Jahre 2014 bis 2026;
+die Rechtsprechung beschreibt nur Zeiträume bis 2013 (2014 in Ro 2020/15/0020). Siehe Spannungen, Laufzeit.
+
 ## Nicht modelliert
 
 * Die Berechnung der Umsätze nach § 1 Abs 1 Z 1 und 2 UStG 1994, § 1 Abs 2 (Auslandsumsätze, Gestellung von Arbeitskräften).
 * Die Einordnung als Betrieb mit Schwerpunkt in der Herstellung körperlicher Wirtschaftsgüter (Tatfrage: Verkehrsauffassung, Sicht des
   Abnehmers, Indizwirkung der ÖNACE-Einordnung); das Modell nimmt sie als Eingabe (`schwerpunktHerstellung`).
 * Den Teilausschluss („soweit“) bei Lieferung von Energieträgern oder Wärme; § 2 Abs 3 (Wärmebezug für Produktionsprozesse); die
-  Mineralöle (Heizöl Extraleicht Selbstbehalt 21 Euro je 1000 Liter ist im Zitat ausgelassen, weil der RIS-Text hier abgeschnitten
-  ist; das Modell verwendet ihn als 21 Euro je 1000 l); die Zuständigkeit (§ 2 Abs 4).
+  Mineralöle im Einzelnen (der RIS-Text zu lit d ist verstümmelt: „lit. a ( 21 €/1000 Liter“ ohne schließende Klammer; das Modell
+  liest 21 Euro je 1000 Liter); die Zuständigkeit (§ 2 Abs 4).
 * Die Fassungen für Zeiträume vor 2011, die §§ 4 Abs 5, 6 (Sonderregeln 2002 und 2003).
 * Die Vorausvergütung nur als Höchstbetrag; Verrechnung mit der Jahresvergütung (§ 2 Abs 2 Z 3 letzter Satz) nicht.
 * Die Erdgas betreffenden Regelungen in der Fassung BGBl. I Nr. 136/2017 (Anm. 1 zu § 4: „bleiben vorerst anwendbar“, vgl.
@@ -232,7 +243,8 @@ def novelleInKraft (genehmigung : Option Zeitpunkt) (z : Zeitpunkt) : Bool :=
   | none => false
   | some g => z.nichtVor g.jahr g.monat
 
-/-- Die Lesart des VwGH (Ro 2016/15/0041): Veröffentlichung der Beihilferegelung durch die Kommission, Inkrafttreten 1. Februar 2011. -/
+/-- Die Lesart des VwGH (Ro 2016/15/0041): Veröffentlichung der Beihilferegelung durch die Kommission, Inkrafttreten 1. Februar 2011.
+    Das Modell schreibt die Wirkung für alle späteren Zeiträume fort (Annahme 4 im Kopf; der VwGH nennt Zeiträume bis 2013). -/
 def genehmigungVwGH : Option Zeitpunkt := some ⟨2011, 2⟩
 
 /-- § 2 Abs 1 mit § 4 Abs 7: Der Betrieb hat Anspruch, wenn sein Schwerpunkt in der Herstellung körperlicher Wirtschaftsgüter liegt, oder
@@ -350,7 +362,8 @@ theorem spannung_beihilfevorbehalt :
   decide
 
 /-- Der Anspruch ändert sich im Zeitablauf nicht zugunsten von Dienstleistern: Nach dem Zeitpunkt der Genehmigung gilt die Einschränkung
-    für jeden späteren Zeitraum (nach VwGH). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+    für jeden späteren Zeitraum. Das ist eine Fortschreibung des Modells (Annahme 4 im Kopf): Der VwGH beschreibt die Genehmigung nur
+    für Zeiträume von 2011 bis 2013 (2014). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem dienstleister_ab_2011_ohne_anspruch (z : Zeitpunkt) (h : 2011 * 12 + 2 ≤ z.jahr * 12 + z.monat) :
     anspruch genehmigungVwGH z false = false := by
   unfold anspruch novelleInKraft genehmigungVwGH Zeitpunkt.nichtVor Zeitpunkt.index
@@ -358,7 +371,7 @@ theorem dienstleister_ab_2011_ohne_anspruch (z : Zeitpunkt) (h : 2011 * 12 + 2 �
   simp [this]
 
 /-- Die Frist von fünf Jahren ist länger als die Frist des ElAbgG und ErdgasAbgG (ein Jahr nach der Verwendung): Was dort rechtzeitig
-    ist, ist hier rechtzeitig. -/
+    ist, ist hier rechtzeitig. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem frist_laenger_als_gemeinsam (jahr antragsjahr : Nat) :
     Energieabgaben.Gemeinsam.antragRechtzeitig jahr antragsjahr = true → antragRechtzeitig jahr antragsjahr = true := by
   unfold Energieabgaben.Gemeinsam.antragRechtzeitig antragRechtzeitig

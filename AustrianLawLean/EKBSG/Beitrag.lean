@@ -74,7 +74,7 @@ Abgefragt: `ris.py judikatur "EKBSG" --gericht Vwgh --text`: 5 Treffer (Rechtss�
   […]. Die Bestimmungen des § 3 Abs. 1 und 2 EKBSG sehen vor, dass die Bemessungsgrundlage für den EKB-S die Summe der monatlichen
   Überschusserlöse ist […]. Dabei ist nicht erkennbar, warum diese Art der Ermittlung vor dem Hintergrund der Vorgaben der
   EU-NotfallmaßnahmenVO unsachlich sein soll.« Weitere Rechtssätze: Das EKBSG setzt die Verordnung unionsrechtskonform um (`J15`); die
-  Belastungsentscheidung ist sachlich gerechtfertigt (`J08`).
+  Belastungsentscheidung ist sachlich gerechtfertigt (`J08`, dort unter Berufung auf VfGH 11. Dezember 2024, E 1757/2024).
 
 ## Befunde
 
@@ -82,14 +82,14 @@ Abgefragt: `ris.py judikatur "EKBSG" --gericht Vwgh --text`: 5 Treffer (Rechtss�
   Obergrenze gleicht einen Monat darüber nicht aus. Die monatsweise Summe ist nie kleiner als der Überschuss über den ganzen Zeitraum;
   der VwGH hält diese Ermittlung für sachlich (Ro 2025/16/0009). Ein Beispiel mit zwei Monaten zeigt den Unterschied
   (`beispiel_zwei_monate`).
-* **Die Beitragshöhe liegt bei 95 % der Überschusserlöse, die Obergrenze bei 90 Euro je MWh für Altanlagen (`satz_ez3`):** Der Beitrag
-  ist damit fast die gesamte Überschusserlöse; der Absetzbetrag für Investitionen mindert ihn höchstens um 75 % der Kosten und um
-  25 Euro je MWh der gelieferten Menge (`absetzbetrag_hoechstens`).
+* **Die Beitragshöhe liegt bei 95 % der Überschusserlöse, die Obergrenze bei 90 Euro je MWh für Altanlagen (`satz_ez3`,
+  `obergrenzen_je_zeitraum`):** Der Beitrag ist damit fast die gesamte Überschusserlöse; der Absetzbetrag für Investitionen mindert
+  ihn höchstens um 75 % der Kosten und um 25 Euro je MWh der gelieferten Menge (`absetzbetrag_hoechstens`).
 * **Im ersten Quartal 2025 gibt es keinen Erhebungszeitraum (`ez_luecke_2025`):** Der Erhebungszeitraum 2 endet am 31. Dezember 2024, der
   Erhebungszeitraum 3 beginnt am 1. April 2025; Erlöse von Jänner bis März 2025 gehören zu keinem.
 * **Wer im Erhebungszeitraum eine Anlage über 1 MW betreibt, schuldet den Beitrag, auch wenn er nichts über der Obergrenze erlöst
-  (`beitragsschuldner`):** Der Beitrag beträgt dann null; die Pflichten (Vorauszahlung, Aufstellung) bleiben (Wortlaut: Schuldner ist der
-  Betreiber; die Höhe richtet sich nach den Überschusserlösen).
+  (`beitragsschuldner`):** Der Beitrag beträgt dann null; ob dann Pflichten (etwa die Vorauszahlung nach § 6 Abs 2) bestehen, ist nicht modelliert
+  (Wortlaut: Schuldner ist der Betreiber; die Höhe richtet sich nach den Überschusserlösen).
 * **Der Beitrag ist abzugsfähig, der Energiekrisenbeitrag für fossile Energieträger nicht:** § 3 Abs 6 EKBSG (abzugsfähige
   Betriebsausgabe) gegen § 3 Abs 2 EKBFG (nicht abzugsfähig), siehe `EKBFG.Beitrag.abzugsfaehig`.
 
@@ -314,13 +314,25 @@ theorem monatsweise_ge_jahr (o : Nat) (monate : List (Nat × Nat)) :
     rw [Nat.mul_add]
     omega
 
-/-- Befund: Der Absetzbetrag übersteigt nie die Höchstgrenze je MWh der gelieferten Menge. -/
+/-- Befund: Der Absetzbetrag übersteigt weder den Anteil der Investitionskosten (50 oder 75 %) noch die Höchstgrenze je MWh der
+    gelieferten Menge. -/
 theorem absetzbetrag_hoechstens (ez investitionCent mwh : Nat) :
+    absetzbetragMilli ez investitionCent mwh ≤ investitionCent * 10 * absetzAnteilProzent ez ∧
     absetzbetragMilli ez investitionCent mwh ≤ absetzHoechstEuroJeMwh ez * 100000 * mwh := by
   unfold absetzbetragMilli
-  exact Nat.min_le_right _ _
+  exact ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
 
-/-- Befund: Der Absetzbetrag macht den Beitrag nie negativ und nie höher als ohne Absetzbetrag. -/
+/-- Befund: Die Obergrenzen für Markterlöse (Euro je MWh): 140 von Dezember 2022 bis Mai 2023, 120 danach bis März 2025, ab April 2025 90
+    (Anlage vor dem 1. April 2025) oder 100 (spätere Anlage); Dezember 2026 gehört zum Erhebungszeitraum 4. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+theorem obergrenzen_je_zeitraum :
+    obergrenzeEuro ⟨2022, 12⟩ false = some 140 ∧ obergrenzeEuro ⟨2023, 5⟩ false = some 140 ∧
+    obergrenzeEuro ⟨2023, 6⟩ false = some 120 ∧ obergrenzeEuro ⟨2025, 3⟩ false = some 120 ∧
+    obergrenzeEuro ⟨2026, 12⟩ false = some 90 ∧ obergrenzeEuro ⟨2026, 12⟩ true = some 100 ∧
+    erhebungszeitraum ⟨2026, 12⟩ = some 4 := by
+  decide
+
+/-- Befund: Der Absetzbetrag macht den Beitrag nie negativ und nie höher als ohne Absetzbetrag. (Definitionssatz, ausgewiesen: Die
+    Aussage folgt aus der Definition der abgeschnittenen Subtraktion; Annahme 2 im Kopf legt fest, dass ein Überhang verfällt.) -/
 theorem beitrag_nach_absetz_le (ez s i mwh : Nat) : beitragNachAbsetzMilli ez s i mwh ≤ beitragMilli ez s := by
   unfold beitragNachAbsetzMilli
   omega

@@ -58,7 +58,7 @@ Satz oder Befreiungen, soweit gefunden. Alles Weitere ist Wortlaut.
   Kohlehändler oder Kohleerzeuger und den Verbrauch von „selbst in das Steuergebiet verbrachter“ Kohle; anders als bei Elektrizität und
   Erdgas nicht den Verbrauch von selbst hergestellter Kohle durch jedermann (anders gelesen: Der Kohleerzeuger wird durch die erste
   Alternative erfasst).
-* **Die Bagatellgrenze liegt monatlich bei „unter 50 Euro“ und betrifft die Entrichtung (`bagatelle_monat`):** Beträge unter 50 Euro
+* **Die Bagatellgrenze liegt nach der Lesart je Kalendermonat bei „unter 50 Euro“ und betrifft die Entrichtung (`bagatelle_monat`, Annahme 4):** Beträge unter 50 Euro
   sind nicht zu entrichten; 50,00 Euro sind zu entrichten (Elektrizitätsabgabe: schon der Betrag von 50 Euro nicht erhoben, siehe
   `ElAbgG.Abgabe.bagatelle_freigrenze`). Ob der Ausgleich nach Abs 2 den nicht entrichteten Betrag in der Jahresabgabenschuld wieder
   erfasst, sagt der Wortlaut nicht (offen).
@@ -72,6 +72,14 @@ für ElAbgG und ErdgasAbgG; für die Kohle nicht aus dem Wortlaut des KohleAbgG,
 **Annahme 3 (Z 3 neben Z 1 und Z 2):** Wörtlich trifft Z 3 jede Verwendung, die nicht Verheizen oder Treibstoff ist, also auch die
 Koks- und Stromerzeugung (soweit sie nicht Verheizen sind). Das Modell zählt diese Fälle nur unter Z 1 und Z 2 (ein Zweck, eine
 Befreiung); die Rechtsfolge unterscheidet sich nur im Weg (Z 1 unmittelbar, Z 3 Vergütung).
+
+**Annahme 4 (Bagatellgrenze je Kalendermonat):** Der Satz „Beträge unter 50 Euro sind nicht zu entrichten“ steht in § 6 Abs 1 nach der
+Pflicht, die Abgabe „für die im Kalendermonat gelieferte oder verbrauchte Menge“ zu berechnen. Das Modell bezieht die Grenze auf den
+Betrag je Kalendermonat; der Wortlaut sagt nicht ausdrücklich, ob der Monatsbetrag, die Summe je Fälligkeitstag oder die Jahresschuld
+gemeint ist. Das ist eine Lesart, keine gesicherte Rechtslage.
+
+**Annahme 5 (Weiterlieferung):** Zur Ausnahme „zur Weiterlieferung“ in § 1 Abs 1 Z 1 siehe
+`Energieabgaben.Gemeinsam.Vorgang.zurWeiterlieferung`: Das Modell kennt nur das Ganze oder nichts (Lesart).
 
 ## Nicht modelliert
 

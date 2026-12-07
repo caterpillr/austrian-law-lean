@@ -77,8 +77,8 @@ ErdgasAbgG im engeren Sinn. Alles Weitere ist Wortlaut.
   den Beginn wurde im RIS nicht gefunden. Das Modell führt daher den Parameter `kundmachung` (false = Biogas und Wasserstoff
   nicht steuerbar, so der RIS-Stand vom 7. Dezember 2026).
 * **Der Satz ist 2026 und 2027 der gesetzliche (`satz_ab_2025`):** 0,066 Euro je m³ (6 600 Millicent) für Vorgänge nach dem
-  31. Dezember 2024; für Vorgänge nach dem 30. April 2022 und vor dem 1. Jänner 2025 galten 0,01196 Euro (§ 8 Abs 6), das ist rund
-  ein Fünftel (`satz_2022_2024`). Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`none`). Das RIS kennt (7. Dezember 2026)
+  31. Dezember 2024; für Vorgänge nach dem 30. April 2022 und vor dem 1. Jänner 2025 galten 0,01196 Euro (§ 8 Abs 6), das sind rund
+  18 Prozent des vollen Satzes, etwas weniger als ein Fünftel (`satz_2022_2024`). Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`none`). Das RIS kennt (7. Dezember 2026)
   keine Absenkung für Haushalte, anders als bei der Elektrizitätsabgabe: Haushalte zahlen den vollen Satz (`haushalt_voller_satz`).
 * **Heizen mit Erdgas ist nie befreit und nie vergütungsfähig (`heizen_weder_befreit_noch_verguetet`):** Die Vergütung nach Abs 2
   Z 1 gilt für „andere Zwecke als“ Treibstoff und Verheizen; die Befreiungen des Abs 1 nur für Herstellung, Transport und Speicherung
@@ -93,8 +93,15 @@ ErdgasAbgG im engeren Sinn. Alles Weitere ist Wortlaut.
 Abs 8 sind (7. Dezember 2026) nicht im Text der geltenden Fassung enthalten und stehen nach § 8 Abs 8 unter Kundmachungsvorbehalt. Das
 Modell kennt nur die Vergütung nach Abs 2.
 
-**Annahme 2 (Wasserstoff in § 3 Abs 2 Z 3):** Die Vergütung für Wasserstoff nach Abs 2 Z 3 ist wie der Steuergegenstand Wasserstoff
-von der Kundmachung abhängig (Anm. 1 zu § 8 nennt „§ 2 Abs. 1 und § 3 Abs. 2 Z 3“); das Modell bindet sie an denselben Parameter.
+**Annahme 2 (Wasserstoff in § 3 Abs 2 Z 3):** Die Vergütung für Wasserstoff nach Abs 2 Z 3 setzt „nachweislich versteuerten
+Wasserstoff“ voraus; solange Wasserstoff nicht Steuergegenstand ist, gibt es keinen versteuerten Wasserstoff. Das Modell bindet sie
+deshalb an denselben Parameter `kundmachung`. Die „§ 3 Abs. 2 Z 3“ in Anm. 1 zu § 8 und in der Kundmachung BGBl. II Nr. 440/2019
+meint die Numerierung der Fassung BGBl. I Nr. 103/2019 (dort das Biogas, das die Nachhaltigkeitskriterien erfüllt); seit
+BGBl. I Nr. 110/2023 ist die Numerierung verschoben, und Z 3 der geltenden Fassung ist der Wasserstoff. Die Bindung beruht daher
+auf dem Wortlaut „nachweislich versteuert“, nicht auf der Kundmachung selbst.
+
+**Annahme 2a (Weiterlieferung):** Zur Ausnahme für Erdgas, das zur Weiterlieferung bestimmt ist, in § 1 Abs 1 Z 1 siehe
+`Energieabgaben.Gemeinsam.Vorgang.zurWeiterlieferung`: Das Modell kennt nur das Ganze oder nichts (Lesart).
 
 **Annahme 3 (Steuergebiet):** wie bei der Elektrizitätsabgabe: „im Steuergebiet“ am Ende der Z 2 wird auf beide Alternativen
 bezogen.
@@ -234,7 +241,7 @@ example :
     steuergegenstand true .biogas = true ∧ steuergegenstand true .wasserstoff = true := by
   decide
 
-/-- Die Sätze: vor Mai 2022 nicht modelliert, 2022 bis 2024 ein Fünftel, ab 2025 voll; Wasserstoff 0,021 Euro. -/
+/-- Die Sätze: vor Mai 2022 nicht modelliert, 2022 bis 2024 rund 18 Prozent (etwas weniger als ein Fünftel), ab 2025 voll; Wasserstoff 0,021 Euro. -/
 example :
     satz ⟨2022, 4⟩ .erdgas = none ∧ satz ⟨2022, 5⟩ .erdgas = some 1196 ∧ satz ⟨2024, 12⟩ .erdgas = some 1196 ∧
     satz ⟨2025, 1⟩ .erdgas = some 6600 ∧ satz ⟨2026, 12⟩ .biogas = some 6600 ∧ satz ⟨2027, 1⟩ .wasserstoff = some 2100 ∧
@@ -278,7 +285,7 @@ theorem satz_ab_2025 (z : Zeitpunkt) (t : Energietraeger) (h : 2025 ≤ z.jahr) 
   simp [this]
 
 /-- Befund: Für Vorgänge nach dem 30. April 2022 und vor dem 1. Jänner 2025 gilt nach § 8 Abs 6 der abgesenkte Satz (1 196
-    Millicent bei Erdgas und Biogas, 380 bei Wasserstoff): rund ein Fünftel des Satzes ab 2025 (5 mal 1 196 ist 5 980, unter 6 600). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+    Millicent bei Erdgas und Biogas, 380 bei Wasserstoff): rund 18 Prozent des Satzes ab 2025, etwas weniger als ein Fünftel (5 mal 1 196 ist 5 980, unter 6 600). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem satz_2022_2024 (z : Zeitpunkt) (t : Energietraeger) (h1 : 2022 * 12 + 5 ≤ z.jahr * 12 + z.monat)
     (h2 : z.jahr * 12 + z.monat < 2025 * 12 + 1) :
     satz z t = some (match t with | .wasserstoff => 380 | _ => 1196) := by
@@ -287,8 +294,8 @@ theorem satz_2022_2024 (z : Zeitpunkt) (t : Energietraeger) (h1 : 2022 * 12 + 5 
   have b : decide (2022 * 12 + 5 ≤ z.jahr * 12 + z.monat) = true := by simp; omega
   simp [a, b]
 
-/-- Beispiel zu `satz_2022_2024`: Der abgesenkte Satz liegt unter einem Fünftel des vollen Satzes plus Aufrundung: der volle Satz ist
-    weniger als das 5,6-fache des abgesenkten (6 600 gegen 1 196). -/
+/-- Beispiel zu `satz_2022_2024`: Der abgesenkte Satz liegt unter einem Fünftel des vollen Satzes: der volle Satz ist mehr als das
+    Fünffache, aber weniger als das Sechsfache des abgesenkten (6 600 gegen 1 196). -/
 example : 1196 * 5 < 6600 ∧ 6600 < 1196 * 6 := by decide
 
 /-- Befund: Haushalte zahlen den vollen Satz. Das ErdgasAbgG kennt (anders als § 7 Abs 16 ElAbgG) keine Absenkung nach der Person des

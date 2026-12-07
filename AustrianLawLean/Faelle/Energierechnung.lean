@@ -55,6 +55,9 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 * Die Rundung der Rechnungsposten: Das Gesetz sagt nichts zur Rundung des Postens in der Rechnung; § 204 BAO rundet nur den
   selbstberechneten Abgabenbetrag des Schuldners (die Summe). Das Modell rundet die Abgabe auf Cent kaufmännisch und die Umsatzsteuer
   ab (`UStG.Steuersatz.steuer`); in den Beispielen gehen die Beträge ohne Rest auf.
+* Der Haushaltssatz 2026 hängt an `ElAbgG.Abgabe`, Annahme 1: Das SKZG, auf dessen Voraussetzungen § 7 Abs 16 Z 1 ElAbgG verweist, ist
+  Ende 2025 ausgelaufen; das Modell liest den Verweis als statisch (letzte Fassung). Ohne diese Annahme wären es 28,70 Euro statt
+  3,50 Euro (siehe `strom_ohne_skzg`).
 * Ob Anna den Zeitpunkt der Lieferung monatlich oder jährlich bezahlt (§ 5 Abs 1 ElAbgG: Fälligkeit des Lieferers am 15. des zweitfolgenden
   Monats); die Jahresabrechnung ist die Zusammenfassung.
 

@@ -96,7 +96,7 @@ Wortlaut.
 * **Die Absenkung 2022 bis 2024 betraf alle, 2025 nicht mehr (`satz_2022_2024`, `satz_2025`):** Für Vorgänge nach dem 30. April 2022
   und vor dem 1. Jänner 2025 galten 0,001 Euro je kWh (auch beim Bahnstrom nach Abs 3 erster Satz); 2025 gilt der Satz von 0,015
   Euro (Bahnstrom 0,0018 Euro). Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`none`).
-* **Wer selbst erzeugt, ist bis 5 000 kWh im Jahr befreit, darüber gar nicht (Freigrenze) (`eigenerzeugung_freigrenze`):** Nach dem Wortlaut
+* **Wer selbst erzeugt, ist bis 5 000 kWh im Jahr befreit, darüber nach dieser Lesart gar nicht (Freigrenze, Annahme 3) (`eigenerzeugung_freigrenze`):** Nach dem Wortlaut
   der Z 3 ist „selbst erzeugte elektrische Energie“ befreit, wenn ihre selbst verbrauchte Menge nicht größer als 5 000 kWh
   im Jahr ist; bei 5 001 kWh gilt die Befreiung der Z 3 für keine kWh (Lesart des Wortlauts, keine Rechtsprechung). Die Befreiung der
   Z 4 (erneuerbar) hat keine Mengengrenze und bleibt daneben möglich.
@@ -109,16 +109,25 @@ Wortlaut.
   Abgabenschuldners (des Lieferers), nicht die Rechnung des einzelnen Haushalts.
 
 **Annahme 1 (Voraussetzungen des SKZG):** § 7 Abs 16 Z 1 verweist auf die Voraussetzungen des § 4 Abs 1 SKZG in der Fassung
-BGBl. I Nr. 199/2023; das SKZG ist mit Ablauf des 31. Dezember 2025 außer Kraft getreten. Das Modell liest den Verweis als statisch:
-eine natürliche Person, die aus einem Stromlieferungsvertrag für einen Zählpunkt mit Haushalts-Lastprofil (Anlage I: H0, HA, HF)
-zahlungspflichtig ist (`Abnehmer.skzgVoraussetzung`). Ob ein Verweis auf ein ausgelaufenes Gesetz trägt, sagt das Gesetz nicht
-(offen, kein Rechtsprechungsbeleg).
+BGBl. I Nr. 199/2023 (die Fassung nennt das Gesetz ausdrücklich); das SKZG ist mit Ablauf des 31. Dezember 2025 außer Kraft
+getreten. Das Modell liest den Verweis als statisch und legt den Text von § 4 Abs 1 und Anlage I in der Fassung vom
+1. Dezember 2025 zugrunde (im Wortlaut gegenüber der genannten Fassung unverändert gelesen): eine natürliche Person, die aus einem
+Stromlieferungsvertrag für einen Zählpunkt mit Haushalts-Lastprofil (Anlage I: H0, HA, HF) zahlungspflichtig ist
+(`Abnehmer.skzgVoraussetzung`). Ob ein Verweis auf ein ausgelaufenes Gesetz trägt, sagt das Gesetz nicht (offen, kein
+Rechtsprechungsbeleg). Das Ergebnis jeder Frage und jedes Falls zum Haushaltssatz 2026 hängt an dieser Annahme.
 
 **Annahme 2 (Steuergebiet beim Verbrauch):** „im Steuergebiet“ steht am Ende der Z 2; das Modell bezieht es auf beide Alternativen
 (Verbrauch durch Elektrizitätsunternehmen und Verbrauch von selbst Hergestelltem oder Verbrachtem). Der Wortlaut lässt auch die
 Lesart zu, dass es nur die zweite Alternative betrifft.
 
-**Annahme 3 (Rundung):** Das Modell rechnet in Millicent (`Energieabgaben.Gemeinsam`) und rundet beim Übergang zu Cent nach § 204 BAO
+**Annahme 3 (Freigrenze der Z 3):** Das Modell liest „nicht größer als 5 000 kWh pro Jahr“ als Freigrenze: Bei 5 001 kWh ist
+nach Z 3 gar keine kWh befreit. Der Wortlaut sagt das nicht ausdrücklich; die Lesart als Freibetrag (die ersten 5 000 kWh bleiben
+befreit) widerspricht ihm nicht und ist nicht durch Rechtsprechung ausgeschlossen. Das ist eine Lesart, keine gesicherte Rechtslage.
+
+**Annahme 4 (Weiterlieferung):** Zur Ausnahme für Energie, die zur Weiterlieferung bestimmt ist, in § 1 Abs 1 Z 1 siehe
+`Energieabgaben.Gemeinsam.Vorgang.zurWeiterlieferung`: Das Modell kennt nur das Ganze oder nichts.
+
+**Annahme 5 (Rundung):** Das Modell rechnet in Millicent (`Energieabgaben.Gemeinsam`) und rundet beim Übergang zu Cent nach § 204 BAO
 kaufmännisch. Diese Regel gilt für den selbstberechneten Abgabenbetrag (die Summe), nicht für den einzelnen Rechnungsposten.
 
 ## Nicht modelliert
@@ -314,7 +323,8 @@ example : haftender true = some .netzbetreiber ∧ haftender false = none := by 
 /-! ## Sätze -/
 
 /-- Befund: Die Absenkung 2026 gilt nur für die Lieferung an Personen mit Haushalts-Voraussetzungen; ein solcher Satz ist in
-    keinem Monat höher als der Satz ohne diese Voraussetzungen (in Millicent je kWh). -/
+    keinem Monat höher als der Satz ohne diese Voraussetzungen (in Millicent je kWh). (Definitionssatz, ausgewiesen: wertet die
+    Definition aus, die Aussage steckt im Wortlaut und in der Definition; der Haushaltssatz selbst hängt an Annahme 1.) -/
 theorem skzg_nie_teurer (z : Zeitpunkt) (t : Tatbestand) (a b : Nat)
     (ha : satz z t true = some a) (hb : satz z t false = some b) : a ≤ b := by
   unfold satz at ha hb
@@ -351,7 +361,7 @@ theorem satz_2025 :
   decide
 
 /-- Befund: Wer selbst erzeugt und selbst verbraucht, ist nach Z 3 bei einer Menge bis 5 000 kWh im Jahr befreit, bei 5 001 kWh nicht
-    für eine einzige kWh (Freigrenze): Z 3 wird nur bei höchstens 5 000 kWh genannt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+    für eine einzige kWh (Freigrenze, Lesart des Wortlauts, Annahme 3 im Kopf): Z 3 wird nur bei höchstens 5 000 kWh genannt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem eigenerzeugung_freigrenze (kwh : Nat) :
     (Befreiung.eigenerzeugungKlein ∈
         befreiungen { Verwendung.keine with eigenerzeugungNichtEingespeist := true, selbstVerbrauchtKwhJahr := kwh }) ↔

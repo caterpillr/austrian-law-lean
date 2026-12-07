@@ -61,10 +61,11 @@ Abgefragt: `ris.py judikatur "EKBFG" --gericht Vwgh --text`: 1 Treffer; VfGH: 0 
 
 ## Befunde
 
-* **Die Bemessungsgrundlage ist der Gewinn über einer Schwelle von 20, 10 oder 5 % über dem Durchschnitt (`beispiel_2026`):** Der Beitrag beträgt
+* **Die Bemessungsgrundlage ist nach der Lesart des Modells der Gewinn über einer Schwelle von 20, 10 oder 5 % über dem Durchschnitt
+  (Annahme 1, `beispiel_2026`):** Der Beitrag beträgt
   ab April 2025 50 %, davor 40 % davon; im zweiten Halbjahr 2022 und im Jahr 2025 wird nur die Hälfte beziehungsweise drei Viertel des
   Betrages erfasst. Der Absetzbetrag für Investitionen ist mit 17,5 % (bis 2024) beziehungsweise 5 % des Beitrags nach oben begrenzt
-  (`absetzbetrag_hoechstens`).
+  (`absetzbetrag_hoechstens`, `absetzbetrag_le_beitrag`).
 * **Der Beitrag ist nicht abzugsfähig, der Energiekrisenbeitrag-Strom schon (`abzugsfaehig`):** § 3 Abs 2 EKBFG: nicht abzugsfähige
   Betriebsausgabe (§ 12 Abs 1 Z 6 KStG 1988); § 3 Abs 6 EKBSG: abzugsfähig (§ 4 Abs 4 EStG 1988).
 * **Bei negativem Durchschnitt gilt null (`negativer_durchschnitt_null`):** Ist der Durchschnitt der Vergleichsgewinne negativ, rechnet das
@@ -294,8 +295,14 @@ theorem lesarten_unterscheiden_sich :
     beitragCent .ueberSchwelle .j2026 13000000000 10000000000 0 ≠ beitragCent .ueberDurchschnitt .j2026 13000000000 10000000000 0 := by
   decide
 
-/-- Befund: Der Absetzbetrag übersteigt nie den Beitrag (er ist durch 17,5 % beziehungsweise 5 % des Beitrags begrenzt). -/
-theorem absetzbetrag_hoechstens (ez : Erhebungszeitraum) (i b : Nat) : absetzbetragMilli ez i b ≤ b := by
+/-- Befund: Der Absetzbetrag übersteigt die Höchstgrenze nicht: 17,5 beziehungsweise 5 % des Beitrags (Promille, abgerundet). -/
+theorem absetzbetrag_hoechstens (ez : Erhebungszeitraum) (i b : Nat) :
+    absetzbetragMilli ez i b ≤ b * ez.absetzHoechstPromille / 1000 := by
+  unfold absetzbetragMilli
+  exact Nat.min_le_right _ _
+
+/-- Folgerung: Der Absetzbetrag übersteigt nie den Beitrag (er ist durch 17,5 % beziehungsweise 5 % des Beitrags begrenzt). -/
+theorem absetzbetrag_le_beitrag (ez : Erhebungszeitraum) (i b : Nat) : absetzbetragMilli ez i b ≤ b := by
   unfold absetzbetragMilli
   have h : ez.absetzHoechstPromille ≤ 175 := by cases ez <;> simp [Erhebungszeitraum.absetzHoechstPromille]
   have h2 : b * ez.absetzHoechstPromille / 1000 ≤ b := by
