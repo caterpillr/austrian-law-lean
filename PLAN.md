@@ -784,6 +784,85 @@ ist der Name der .tex-Datei. Papers: `bericht` (`paper/oesterreichisches-recht-i
   Spannung zur Urlaubsverjährung. Belege aus dem Vertragstext und EuGH-Urteilen im Original (EUR-Lex, curia).
   Inhalt des EU-Rechts nicht (siehe „Zweck“). Der technische Bericht wartet auch auf dieses Paket.
 
+### Ring 11 — Steuern, Abgaben und Gebühren: die Lücken schließen (seit 7. 12. 2026)
+
+Anlass: Die Seite „Steuern und Abgaben“ (AP 112/113, `site/steuern.json`) führt 212 Zeilen, davon 32 im Modell
+(Stand 7. 12. 2026). Haralds Auftrag vom 7. 12. 2026: die Lücken schließen. Ziel von Ring 11: Jede geltende
+Abgabe der Liste hat ein Modul mit Rechenregel (Bemessungsgrundlage, Satz mit Stand, Betrag), oder die Zeile
+sagt ehrlich, warum nicht („nicht modelliert“ mit Grund). Die Kennzahl „modelliert: X von Y“ ist der Fortschritt.
+
+Regeln für jedes Paket in Ring 11 (zusätzlich zu PAKET.md):
+1. **Rechenregel, nicht nur Satz:** Eine Funktion von Sachverhalt (Menge, Wert, Fahrzeug, Aufenthalt …) zum Betrag, mit
+   Fassungsstichtag und, wo die Sätze zum 1. 1. 2027 (oder später) gesetzlich feststehen, mit beiden Fassungen
+   (Muster `Aenderungen.lean`). Beträge nur aus dem RIS im Wortlaut; Aufwertungs- und Valorisierungswerte nur aus der
+   Kundmachung.
+2. **`site/steuern.json` pflegen:** Je Abgabe des Pakets `module`, `satzname`, `satz` (mit Stand) und `anmerkung`
+   nachtragen; Regel 6 in `verify/check_sources.sh` prüft das. Die Kennzahl auf der Startseite zieht die Zahlen selbst.
+3. **Landesrecht als Tabelle:** Abgaben der Länder und Gemeinden als Parameter je Land (neun Länder, Fundstelle je Eintrag),
+   nicht neun Module; wo die Gemeinde frei regelt (Hundeabgabe, Parkgebühr, Gebühren), Ermächtigung und Obergrenze des
+   Landes modellieren, den Satz der einzelnen Gemeinde nur als Eingabe (Wien und Linz als Beispiel).
+4. **Praxisfälle** nach AGENTS.md 4.12 und AP 111: Wo gefestigte Rechtsprechung mit Zahlen vorliegt (VwGH, VfGH, BFG nur
+   mit Vorbehalt), ein Praxisfall; sonst keiner (nicht erzwingen).
+5. **Je Paket:** 3 bis 5 Fragen (`Fragen/`), ein Fall mit Zahlen (`Faelle/`), wo es sich anbietet; Befund auf
+   `site/befunde.md`; Review (Skill) und Push; Issues nur für echte offene Rechtsfragen.
+6. **Reihenfolge nach Relevanz für Privatpersonen und Aufkommen** (BMF-Abgabenerfolg; das erste Paket holt die Zahlen
+   und legt die Reihenfolge fest, die Liste unten ist der Vorschlag).
+
+- **AP 114 — Abgabenarten (Grundlagen):** `Grundlagen/Abgabenarten.lean`: Typ der Abgabe (Steuer, Gebühr, Beitrag, Zoll,
+  Umlage), wer erhebt, wem der Ertrag zusteht (ausschließliche Bundes-, Landes-, Gemeindeabgabe, gemeinschaftliche
+  Bundesabgabe), Abgabenhoheit nach F-VG 1948 und FAG 2024 §§ 9, 10, 15, 16, 17; Sätze (Landesabgaben nur nach
+  Ermächtigung des Bundesgesetzgebers, Gemeindeabgaben nur nach Landesgesetz, Gebühren sind Entgelte, Beiträge sind
+  Zwangsbeiträge der Mitglieder). Die Gruppen der Steuernseite hängen damit am Modell; Beleg am VfGH (Abgabenbegriff,
+  Steuererfindungsrecht). Danach: die Spalte „Art“ der Seite aus dem Modell prüfen.
+- **AP 115 — Mineralölsteuer und CO2-Bepreisung (MinStG, NEHG):** Kraftstoffe (Benzin, Diesel, Heizöl, Flüssiggas, Erdgas als
+  Kraftstoff), Steuersätze je 1000 l mit Schwefelgehalt, Steuerbefreiungen und Vergütungen (Landwirtschaft), Preis je
+  Tonne CO2 (NEHG § 10) und Umrechnung auf den Literpreis; Fall: Tankfüllung mit Steuer, CO2-Preis und USt.
+- **AP 116 — Energieabgaben (Elektrizitäts-, Erdgas-, Kohleabgabe, Energieabgabenvergütung):** Sätze je kWh bzw. Nm³, Befreiung
+  für den Eigenverbrauch, Vergütung für Produktionsbetriebe; Energiekrisenbeiträge nur als historisch (abgeschafft, falls
+  belegt); Fall: Jahresrechnung Strom und Gas eines Haushalts.
+- **AP 117 — Tabak-, Alkohol-, Bier-, Schaumwein-, Zwischenerzeugnis- und Weinsteuer:** Steuer je 1000 Stück plus
+  Wertanteil (Tabaksteuer), Alkoholsteuer je Liter reinen Alkohols, Biersteuer nach Stammwürze und Brauereigröße,
+  Schaumwein, Wein (0 Euro); die Doppelregelung im Schaumweinsteuergesetz 1995 und im Biersteuergesetz 2022 (Issue #120).
+- **AP 118 — Kraftfahrzeuge: Kraftfahrzeugsteuer, motorbezogene Versicherungssteuer, Versicherungssteuer:** Berechnung
+  nach Hubraum und Leistung, Klassen, Anschluss an `NoVAG/Abgabe`, `KFG/Kennzeichen`; Versicherungssteuer (VersStG § 6,
+  Sätze nach Versicherungszweig); Fall: Kosten eines Pkw im Jahr.
+- **AP 119 — Glücksspielabgaben (GSpG, Wettgebühr):** Glücksspielabgabe (§ 57), Bundesautomaten- und VLT-Abgabe,
+  Konzessionsabgabe (§§ 17, 28), Spielbankabgabe, Wettgebühr (GebG § 33 TP 17), Zuschläge der Länder (FAG 2024 § 15 Abs 2:
+  150 %), Wettterminalabgaben der Länder; Anschluss `GSpG/Begriffe`.
+- **AP 120 — Einfuhr: Zölle, Einfuhrumsatzsteuer, Paketsteuer, Flugabgabe:** Zollwert und Zollsatz (Zollkodex-Verweise),
+  Wertfreigrenze, Einfuhrumsatzsteuer, Paketsteuer ab 1. 10. 2026 (BGBl. I Nr. 62/2026), Flugabgabe nach Strecke und
+  Beförderungsart; Fall: Bestellung aus einem Drittland.
+- **AP 121 — Selbständige und Landwirte: GSVG und BSVG Beiträge, AUVA, ALV, IESG, Wohnbauförderung:** Beitragsgrundlage,
+  Mindest- und Höchstbeitragsgrundlage, Beitragssätze, Unfallversicherungsbeitrag, Zuschlag nach dem IESG, Wohnbauförderungs-
+  beitrag der Länder (Tabelle, Issue #119); nach der Aufwertung 2027 (Issue #114) mit Stichtag 2027; Anschluss `ASVG/Beitragsgrundlage`.
+- **AP 122 — Kammerumlagen:** Umlage 1 und 2, Grundumlage der Fachgruppen, Arbeiterkammerumlage, Landwirtschaftskammern;
+  Sätze, Bemessungsgrundlagen, Befreiungen und Höchstgrenzen.
+- **AP 123 — Unternehmensabgaben:** Werbeabgabe (§ 3), Digitalsteuer, Stabilitätsabgabe, Mindestbesteuerungsgesetz
+  (Ergänzungssteuer), Abzugsteuer bei beschränkter Steuerpflicht, Abgabe von Zuwendungen, Abgabe von land- und
+  forstwirtschaftlichen Betrieben; Anschluss `KStG/Koerperschaftsteuer`.
+- **AP 124 — Bundesgebühren und -abgaben:** Eingabengebühren beim VfGH und VwGH (Valorisierung), Bundesverwaltungsabgaben
+  (BVwAbgV), Konsulargebühren, Punzierungsgebühren, Verwaltungskostenbeitrag für Auskunftsbescheide, Feuerschutzsteuer.
+- **AP 125 — Tourismusabgaben der Länder:** Ortstaxe, Nächtigungs-, Aufenthalts- und Kurabgabe, Tourismusbeiträge und
+  Interessentenbeiträge in allen neun Ländern (Tabelle je Land, Stand 2026 und Änderungen 2027), Befreiungen (Kinder, Jugendliche);
+  Fall: Wochenende in Wien, Urlaubswoche in Tirol und Kärnten.
+- **AP 126 — Gemeindeabgaben I (Verkehr, Tiere, Vergnügen):** Hundeabgabe, Parkgebühr und Kurzparkzonenabgabe (Wiener
+  Parkometerabgabe), Gebrauchsabgabe für Sondernutzung des öffentlichen Grundes (Wien „Luftsteuer“, Linz; Issue #118),
+  Vergnügungs- und Lustbarkeitsabgaben, Automaten- und Wettterminalabgaben der Länder und Gemeinden.
+- **AP 127 — Gemeindeabgaben II (Wasser, Kanal, Abfall, Aufschließung):** Wasser-, Kanal- und Abfallgebühren (Äquivalenzprinzip,
+  Kostendeckung als Grenze, Sätze je Gemeinde als Eingabe, Landesrahmen), Interessenten- und Anschlussbeiträge,
+  Aufschließungs- und Erschließungsbeiträge, Anliegerleistungen, Ausgleichsabgaben für Stellplätze, Spielplätze und
+  Baumschutz; Anschluss an die Bauordnungs-Module (`WrBO`, `NOeBO` …).
+- **AP 128 — Landesabgaben, Rest:** Zweitwohnsitz-, Freizeitwohnsitz- und Leerstandsabgaben, Naturschutz- und
+  Landschaftsabgaben, Windkraft- und Photovoltaikabgabe (Burgenland), Motorbootabgabe (Kärnten), Seuchenvorsorgeabgabe
+  (Niederösterreich), Landes- und Bezirksumlagen, Landes-Rundfunkabgabe, Umweltabgabe auf Wasser (Wien), Kultur- und
+  Sportförderungsabgaben; dazu Jagd- und Fischereiabgaben (Issue #119).
+- **AP 129 — Abschluss Ring 11: die Steuernseite schließen:** Zeile für Zeile prüfen, ob `module` und `satzname` stimmen und
+  ob jede nicht modellierte Zeile ihren Grund nennt; Issues #117 bis #120 abarbeiten; Kennzahl und Befund aktualisieren;
+  Gesamtreview der Sätze gegen die Aufwertung und Valorisierung 2027; ein Fall „Abgaben einer Familie im Jahr“
+  (`Faelle/Abgabenjahr.lean`: welche Abgaben fallen für Haushalt, Pkw, Hund, Urlaub, Einkauf aus dem Ausland an) und
+  eine Prüfung „Welche Abgaben treffen mich?“ (Eingabe: Lebenslage, Ausgabe: Liste der Abgaben mit Betrag und Norm),
+  wenn die Module das tragen.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
@@ -813,7 +892,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Rechtsprechung über alle Seiten). Noch nicht kundgemacht: Verordnung „Aufwertung und Anpassung 2027“
   (dann AP 106 nachziehen, #114). Neues Gesetz WiEReG 2027 ab 10. 7. 2027 (Modul `WiEReG/Eigentuemer.lean`
   gilt nur bis 9. 7. 2027).
-- Als Nächstes: Ring 11 planen (Kandidaten: die Lücken aus AP 112, Abgaben ohne Modul, nach Relevanz für Privatpersonen). AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` wartet auf Haralds Freigabe für den Tag `vignette-v1.0`. AP 104 und AP 111 sind erledigt und reviewt.
+- Als Nächstes: Ring 11 (AP 114 bis AP 129, Steuern und Abgaben: die Lücken der Seite „Steuern und Abgaben“ schließen), beginnend mit AP 114 (Abgabenarten) und AP 115 (Mineralölsteuer, CO2). AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` wartet auf Haralds Freigabe für den Tag `vignette-v1.0`. AP 104 und AP 111 sind erledigt und reviewt.
 
 ### Querschnitt (laufend)
 
