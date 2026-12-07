@@ -15,7 +15,9 @@ open Grundlagen.Abgabenarten in
     FAG 2024), und § 17 Abs 3 Z 2 FAG ermächtigt die Gemeinden, sie durch Beschluss der Gemeindevertretung auszuschreiben,
     für Hunde „ohne Rücksicht auf ihre Höhe“ (Vorbehalt: weitergehende Ermächtigung durch die Landesgesetzgebung). Die
     Bundesermächtigung nach § 7 Abs 5 F-VG genügt allein (im Modell: `reicht`); ein Landesgesetz ist daneben nicht
-    verlangt. Das Modell zeigt nicht, wie die Gemeinde die Abgabe im Einzelnen zu regeln hat (Abgabenordnung des Landes). -/
+    verlangt (§ 8 Abs 1 F-VG behält die Regelung der Gemeindeabgaben der Landesgesetzgebung vor, „vorbehaltlich der Bestimmungen des § 7 Abs 3 bis 5“;
+    die Länder regeln die Hundeabgabe in der Regel ebenfalls, siehe die Steuernseite, und diese Gesetze sind zu beachten). Das
+    Modell zeigt nicht, wie die Gemeinde die Abgabe im Einzelnen zu regeln hat (Abgabenordnung des Landes). -/
 theorem frage_hundeabgabe :
     Fag16.tiere.ausschliesslichGemeinde = true ∧ Fag16.tiere.grenze = .ohneGrenze ∧
     (Ermaechtigung.fuerFag .tiere false false).reicht = true ∧
@@ -26,18 +28,20 @@ open Grundlagen.Abgabenarten in
 /-- **Frage:** Ein Land will auf die Bundesautomaten- und VLT-Abgabe einen Landeszuschlag von 200 % einheben. Geht das?
     **Antwort:** Nein. Zuschläge der Länder zu Bundesabgaben brauchen eine bundesgesetzliche Ermächtigung (§ 8 Abs 3
     F-VG); die gibt § 15 Abs 2 FAG 2024 nur bis 150 % der Bundesautomaten- und VLT-Abgabe. Bei 150 % ist der Zuschlag
-    zulässig (bei 1 000 Euro Stammabgabe 1 500 Euro, die Gesamtbelastung ist das Zweieinhalbfache), bei 200 % nicht. -/
+    zulässig (bei 1 000 Euro Stammabgabe 1 500 Euro, die Gesamtbelastung ist das Zweieinhalbfache), bei 200 % nicht. Die
+    Ermächtigung des § 15 FAG gilt nur für die Bundesautomaten- und VLT-Abgabe; ein Zuschlag zu einer anderen Bundesabgabe hat
+    sie nicht. -/
 theorem frage_landeszuschlag :
     zuschlagZulaessig 150 = true ∧ zuschlagZulaessig 200 = false ∧
-    (landeszuschlag 150).zulaessig = true ∧ (landeszuschlag 200).zulaessig = false ∧
-    zuschlagCent 100000 150 = 150000 := by
+    (landeszuschlag .bundesautomatenVlt 150).zulaessig = true ∧ (landeszuschlag .bundesautomatenVlt 200).zulaessig = false ∧
+    zuschlagCent 100000 150 = 150000 ∧ (landeszuschlag .andere 10).zulaessig = false := by
   decide
 
 open Grundlagen.Abgabenarten in
 /-- **Frage:** Ein Land will eine ganz neue Abgabe einführen, die es bisher nicht gibt. Braucht es dafür eine Ermächtigung
     des Bundes?
-    **Antwort:** Nur, wenn die Abgabe ein Zuschlag zu einer Bundesabgabe oder gleichartig zu einer Bundesabgabe von demselben
-    Besteuerungsgegenstand ist (§ 8 Abs 3 F-VG). Sonst nicht: Die Länder haben nach der Rechtsprechung des VfGH ein
+    **Antwort:** Nein, grundsätzlich nicht; nur wenn die Abgabe ein Zuschlag zu einer Bundesabgabe oder gleichartig zu einer
+    Bundesabgabe von demselben Besteuerungsgegenstand ist, braucht es sie (§ 8 Abs 3 F-VG). Sonst nicht: Die Länder haben nach der Rechtsprechung des VfGH ein
     Abgabenerfindungsrecht (VfGH E 103/2025), solange die Abgabe die Einheit des Wirtschaftsgebietes nicht verletzt
     (§ 8 Abs 4 F-VG). Ob eine Abgabe gleichartig ist, ist eine Rechtsfrage und im Modell ein Parameter (der VfGH hat
     etwa den Salzburger Infrastruktur-Bereitstellungsbeitrag nicht als gleichartig zur Bodenwertabgabe beurteilt,
@@ -53,9 +57,9 @@ open Grundlagen.Abgabenarten in
 /-- **Frage:** Der ORF-Beitrag ist gesetzlich geregelt und wird von allen Haushalten verlangt. Ist er eine Abgabe im Sinn des
     Finanz-Verfassungsgesetzes? Und ist es der Dienstgeberbeitrag zum Ausgleichsfonds für Familienbeihilfen, obwohl er
     zweckgewidmet ist?
-    **Antwort:** Der ORF-Beitrag nicht: Der VfGH hat entschieden, er sei keine Abgabe im finanzverfassungsrechtlichen Sinn,
+    **Antwort:** Nein, der ORF-Beitrag nicht: Der VfGH hat entschieden, er sei keine Abgabe im finanzverfassungsrechtlichen Sinn,
     weil die Ertragssphäre einer Gebietskörperschaft nicht berührt wird (VfGH E 4624/2024); er fließt dem ORF zu. Der Begriff
-    folgt der Ertragshoheit, nicht dem Namen (G 26/62, B 1408/01). Der Dienstgeberbeitrag zum Ausgleichsfonds ist dagegen eine
+    folgt in erster Linie der Ertragshoheit, nicht dem Zweck (G 26/62, B 1408/01). Der Dienstgeberbeitrag zum Ausgleichsfonds ist dagegen eine
     ausschließliche Bundesabgabe (§ 9 Z 1 FAG 2024), die Zweckwidmung ändert daran nichts (B 514/04). Von der Abgabe im
     Sinn des F-VG ist der Anwendungsbereich der BAO zu unterscheiden (§§ 1 und 3 BAO), er ist weiter. -/
 theorem frage_orf_beitrag :
@@ -72,8 +76,9 @@ open Grundlagen.Abgabenarten in
     Gemeindevertretung braucht ein Landesgesetz, das die Gemeinden ermächtigt und die wesentlichen Merkmale samt zulässigem
     Höchstausmaß bestimmt (§ 8 Abs 5 F-VG; VfGH V 77/05 zum FAG 2001, Übertragung auf das FAG 2024 ist Anwendung). Ein
     Landesgesetz ohne Höchstausmaß genügt nicht. Anders bei Benützungsgebühren für Gemeindeeinrichtungen: Für sie gibt es die
-    Ermächtigung des § 17 Abs 3 Z 4 FAG (bis zum doppelten Jahreserfordernis); das Äquivalenzprinzip der Rechtsprechung
-    (Erträge nicht höher als Aufwendungen) ist enger, und ob es die Grenze des FAG verengt, ist offen. -/
+    Ermächtigung des § 17 Abs 3 Z 4 FAG (bis zum doppelten Jahreserfordernis; nur für Einrichtungen, die für Zwecke der
+    öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten); das Äquivalenzprinzip der Rechtsprechung (Erträge
+    nicht höher als Aufwendungen) ist enger, und ob es die Grenze des FAG verengt, ist offen. -/
 theorem frage_interessentenbeitrag :
     Fag16.interessentenbeitrag.fagErmaechtigt = false ∧
     (Ermaechtigung.fuerFag .interessentenbeitrag false false).reicht = false ∧

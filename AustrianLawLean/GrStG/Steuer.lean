@@ -92,7 +92,8 @@ gegeben. Die Rundung des Jahresbetrags nach § 27 ist im Gesetz nicht geregelt; 
 * Lesart der Ermäßigung: Die Staffeln des § 19 Z 2 lit a bis c ermäßigen nur die ersten Stufen; der
   Rest des Einheitswertes bleibt bei 2 vom Tausend (Wortlaut: „diese Steuermeßzahl ermäßigt sich […] für
   die ersten […]“). Das Modell folgt dieser Lesart; eine Rechtsprechungsstelle dazu wurde nicht gefunden.
-* Der Höchstsatz des Hebesatzes nach dem Finanzausgleichsgesetz (nicht gelesen, Parameter), Haupt- und
+* Der Höchstsatz des Hebesatzes nach dem Finanzausgleichsgesetz (§ 17 Abs 1 FAG 2024: 500 %, siehe
+  `Grundlagen.Abgabenarten`; hier Parameter, nicht geprüft), Haupt- und
   Neuveranlagung (§§ 20 bis 22), Zerlegungsmaßstäbe (§§ 13 bis 17, 25), Jahresbetrag-Festsetzung per
   Bescheid (§ 28), Fälligkeit und Vorauszahlungen (§§ 28a ff nicht gelesen).
 * Aufteilung der Abgabe auf die einzelnen Mieter (§ 17 MRG, Nutzflächenschlüssel), Abrechnung nach § 21

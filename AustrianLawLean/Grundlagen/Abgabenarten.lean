@@ -154,10 +154,13 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
   `ECLI:AT:VFGH:2020:V31.2019`, Abfallsammelstelle, zum FAG 2017): „vermag die Aufstellung der jährlichen Aufwendungen
   aber nicht zu zeigen, dass der mutmaßliche Jahresertrag der Gebühren das doppelte Jahreserfordernis iSd § 17 Abs 3 Z 4
   FAG 2017 übersteigen würde“ (die Grenze des Gesetzes, nicht die engere des Äquivalenzprinzips, wurde geprüft). VfGH
-  V 435/2020 (30. September 2021, `ECLI:AT:VFGH:2021:V435.2020`): „in der Einrichtung [entsteht] erst dann ein
-  Überschuss […], wenn der mutmaßliche Jahresertrag der Gebühren das Jahreserfordernis für die Erhaltung und den Betrieb
+  V 435/2020 (30. September 2021, `ECLI:AT:VFGH:2021:V435.2020`): „in der Einrichtung erst dann ein Überschuss
+  entsteht, wenn der mutmaßliche Jahresertrag der Gebühren das Jahreserfordernis für die Erhaltung und den Betrieb
   der Einrichtung sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der
-  Einrichtung oder Anlage entsprechenden Lebensdauer übersteigt“.
+  Einrichtung oder Anlage entsprechenden Lebensdauer übersteigt“. Dieselbe Entscheidung prüft, ob die Gemeinde
+  „Überschüsse in einer Höhe erzielt hätte, die allfälligen Kostenüberdeckungen den Charakter einer Steuer verleihen
+  würden“ (verneint). Sie misst die Überdeckung also am einfachen Jahreserfordernis, nicht am doppelten, sagt aber nicht,
+  wie sich das zur Grenze des § 17 Abs 3 Z 4 FAG verhält.
 * **BAO § 3:** `ris.py judikatur "BAO §3" --gericht Vwgh` (47 Treffer, die zehn jüngsten angesehen, nur die Normzeilen): Rechtssätze zu
   Einzelfragen (etwa § 3 Abs 2 lit a BAO und § 29 Abs 6 FinStrG, VwGH Ro 2022/16/0020; § 236 BAO, Ra 2024/16/0038); keiner
   davon betrifft den Abgabenbegriff, sie sind nicht verwertet.
@@ -205,16 +208,22 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
   Ermächtigung des Bundes (VfGH E 103/2025). Ob eine Abgabe gleichartig ist, ist Parameter (Rechtsfrage); belegt sind die
   Fälle Bodenwertabgabe gegen Infrastruktur-Bereitstellungsbeitrag (nicht gleichartig, E 3469/2025) und Fremdenverkehrsbeitrag
   gegen Einkommensteuer (G 26/62, gleichartig, ohne Ermächtigung unzulässig).
-* **Der Abgabenbegriff folgt der Ertragshoheit, nicht dem Namen und nicht dem Zweck (`zweckwidmung_aendert_nichts`,
+* **Der Abgabenbegriff folgt in erster Linie der Ertragshoheit, nicht dem Zweck (`zweckwidmung_aendert_nichts`,
   `beispiele_einordnung`):** Eine Geldleistung ist eine Abgabe im Sinn des F-VG, wenn ihr Ertrag einer Gebietskörperschaft
   zusteht; die gesetzliche Zweckbindung ändert daran nichts (B 1408/01, B 514/04). Damit sind der ORF-Beitrag (E 4624/2024)
-  und die Dienstgeberbeiträge der Sozialversicherung (G 219/01) keine Abgaben im Sinn des F-VG, der Dienstgeberbeitrag zum
-  Ausgleichsfonds für Familienbeihilfen (ausschließliche Bundesabgabe, FAG § 9) aber schon, obwohl er „Beitrag“ heißt.
-  Die Maut ist laut VfGH ein privatrechtliches Entgelt (G 26/05). Beim Studienbeitrag ist die Frage offen.
+  und die pauschalierten Dienstgeberbeiträge für geringfügig Beschäftigte nach § 53a ASVG (G 219/01: „jedenfalls in ihrer
+  derzeitigen Ausgestaltung“) keine Abgaben im Sinn des F-VG, der Dienstgeberbeitrag zum Ausgleichsfonds für Familienbeihilfen
+  (ausschließliche Bundesabgabe, FAG § 9) aber schon, obwohl er „Beitrag“ heißt. Die Maut ist laut VfGH ein
+  privatrechtliches Entgelt (G 26/05). Beim Studienbeitrag ist die Frage offen. Das Modell macht die Ertragshoheit zum
+  einzigen Merkmal (neben dem privatrechtlichen Entgelt); der VfGH sagt „in erster Linie“ und zieht daneben auch die Absicht
+  des Gesetzgebers heran („Der Gesetzgeber wollte mit der Dienstgeberabgabe eine Abgabe schaffen“, B 514/04; ebenso
+  B 1408/01 zum Kabelrundfunkbeitrag). Diese Zusatzkriterien sind nicht modelliert.
 * **BAO-Abgabe und F-VG-Abgabe sind verschiedene Begriffe (`bao_weiter_als_fvg`, `nebenanspruch_nicht_geteilt`):** Die BAO
   gilt auch für Beiträge an Körperschaften des öffentlichen Rechts, wenn Abgabenbehörden des Bundes sie erheben (§ 1 Abs 2),
-  und für Nebenansprüche (§ 3); beide sind keine Abgaben im Sinn des F-VG, und Nebenansprüche unterliegen nicht der
-  Teilung (§ 10 Abs 2 FAG). Verwaltungsabgaben nimmt § 1 Abs 1 BAO aus.
+  und für Nebenansprüche (§ 3). § 3 Abs 1 BAO unterscheidet beide von den „öffentlichen Abgaben“ des § 1; ob sie
+  Abgaben im Sinn des F-VG sind, entscheidet das Modul nicht (für Beiträge an Kammern und Fonds nimmt es mangels Ertrag bei
+  einer Gebietskörperschaft `ausserhalbFVG` an, in Analogie zu G 219/01). Nebenansprüche unterliegen nicht der Teilung
+  (§ 10 Abs 2 FAG). Verwaltungsabgaben nimmt § 1 Abs 1 BAO aus.
 * **Zwei Maßstäbe für Gebühren (`aequivalenz_genuegt_fag`, `fag_grenze_nicht_aequivalent`):** Das FAG lässt für
   Gemeindeeinrichtungen einen Jahresertrag bis zum Doppelten des Jahreserfordernisses zu; das Äquivalenzprinzip verlangt nach
   dem VfGH, dass die Erträge nicht höher sind als die Aufwendungen. Wer das Äquivalenzprinzip einhält, hält die Grenze des
@@ -223,7 +232,10 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
 
 **Annahmen:** Der Gemeinderatsbeschluss wird im Stufenbau als Verordnung einer Landesbehörde geführt (`Glied.stufe`);
 `Stufenbau` kennt keine eigene Stufe für Gemeindeverordnungen (die zitierten Verfahren V 77/05, V 31/2019, V 435/2020,
-V 5/2026 sind Verordnungsprüfungen nach Art 139 B-VG). Das F-VG ist nach der RIS-Angabe (`Typ BVG`) ein
+V 5/2026 sind Verordnungsprüfungen nach Art 139 B-VG). Folge: In diesem Stufenbau steht das Landesgesetz über dem
+Gemeindebeschluss, das FAG aber nicht (`hoeherB` ist für Bundesgesetz und Landesverordnung falsch), obwohl der Beschluss auf
+§ 17 FAG allein beruhen kann; für die Aussage „Alternative, keine Kette“ ist das ohne Belang, die Rangfolge der Glieder ist
+aber keine Aussage über den Rang des FAG gegenüber dem Beschluss. Das F-VG ist nach der RIS-Angabe (`Typ BVG`) ein
 Bundesverfassungsgesetz, das FAG 2024 ein Bundesgesetz (`Typ BG`). Beträge sind Cent als `Nat`. Das Jahreserfordernis ist
 im Modell die Summe aus Erhaltung und Betrieb sowie Verzinsung und Tilgung (`jahreserfordernis`); wie es zu berechnen ist
 (Zuschüsse, Anschlussgebühren, Lebensdauer), regelt V 435/2020 und ist nicht modelliert.
@@ -233,11 +245,20 @@ im Modell die Summe aus Erhaltung und Betrieb sowie Verzinsung und Tilgung (`jah
 * Die Unterformen Z 2 lit c, Z 4 lit a bis c des § 6 Abs 1 F-VG (Abgaben von demselben Besteuerungsgegenstand,
   gemeinschaftliche Landesabgaben, Zuschläge der Gemeinden zu Landesabgaben); § 7 Abs 3 und 4 F-VG (Bundesvorbehalt,
   Vorbehalt der Regelung zur Verhinderung von Doppelbesteuerung), § 8 Abs 2 (Land behält, teilt oder überlässt) und
-  Abs 6 (Verpflichtung der Gemeinden), § 8 Abs 4 Satz 1 zweiter Halbsatz und Satz 2 (Verbrauchsabgaben, Lieferungen);
-  § 3 Abs 2 F-VG (Landesumlage; deshalb `ungeklaert`).
+  Abs 6 (Verpflichtung der Gemeinden), § 8 Abs 4 Satz 1 zweiter Halbsatz (Verbrauchsabgaben; die Ausnahme des Satzes 2 für
+  Abgaben auf entgeltliche Lieferungen mit Bundesermächtigung ist nur als Kennzeichen `lieferungMitErmaechtigung` modelliert);
+  § 3 Abs 2 F-VG (Landesumlage; deshalb `ungeklaert`); § 6 Abs 2 F-VG (Erhebung mehrerer gleichartiger Abgaben nebeneinander).
 * Die Verteilung der Ertragsanteile (§§ 11 bis 14 FAG), der Abgeltungsbetrag und die Abzüge vor der Teilung (§ 10 Abs 2),
   § 16 Abs 3 FAG (Umsatzsteuer gehört nicht zur Bemessungsgrundlage), § 17 Abs 2 und 4 FAG, die Ausnahmen des § 17 Abs 3
-  Z 1 und Z 5 (Theater, Glücksspiel, Einsatzfahrzeuge und weitere).
+  Z 1 und Z 5 (Theater, Glücksspiel, Einsatzfahrzeuge und weitere), die Einschränkungen der Z 2 (Wachhunde, Assistenzhunde,
+  Tiere in Ausübung eines Berufes oder Erwerbes sind ausgenommen) und der Z 4 (nur Einrichtungen, die für Zwecke der
+  öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten).
+* Der Vorbehalt des § 17 Abs 3 („vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“): Die Grenzen der
+  Z 1 bis 5 (`Fag16.grenze`, `lustbarkeitGrenze`, `gebuehrFagZulaessig`) sind die Grenzen der Bundesermächtigung; ein Landesgesetz
+  kann darüber hinaus ermächtigen (so die Steuernseite zum Tiroler VergnügungssteuerG 2017). Das Hebesatz-Höchstmaß des Abs 1
+  (500 %) hat diesen Vorbehalt nicht.
+* Das Verhältnis von Zuschlägen mehrerer Länder und Gemeinden zueinander und die einheitliche Festlegung „für alle
+  Steuertatbestände eines Landes“ (§ 15 Abs 2).
 * Die Abgrenzung von Steuer, Gebühr und Beitrag im Einzelfall: `Art` ist eine Angabe des Aufrufers, die das Modell nicht
   aus dem Ertrag ableitet (die Rechtsprechung dazu ist nicht belegt).
 * Verfahren: Kundmachung der Gemeindeverordnung, Prüfung durch den VfGH (Art 139 B-VG), Landesabgabenordnungen.
@@ -252,7 +273,9 @@ open AustrianLawLean.Grundlagen.Stufenbau (Stufe hoeherB)
 /-! ## Art, Erhebung, Ertragshoheit -/
 
 /-- Die Art der Abgabe im finanzrechtlichen Sprachgebrauch: Steuer, Gebühr, Beitrag, Zoll, Umlage. Die Art ist eine
-    Angabe des Aufrufers; die Abgrenzung im Einzelnen ist nicht Gegenstand des Moduls (siehe „Nicht modelliert“). -/
+    Angabe des Aufrufers; die Abgrenzung im Einzelnen ist nicht Gegenstand des Moduls (siehe „Nicht modelliert“). Ein eigener
+    Ausgang für privatrechtliche Entgelte fehlt: Die Maut (laut G 26/05 ein privatrechtliches Entgelt) wird hier als Gebühr
+    angegeben, ihre Einordnung außerhalb des F-VG steht in der Ertragshoheit (`ausserhalbFVG`). -/
 inductive Art where
   /-- Steuer (auch Abgaben mit besonderem Namen, etwa „Abgabe“ oder „Beitrag“, wenn der Ertrag allgemein verwendet wird). -/
   | steuer
@@ -320,11 +343,12 @@ def Ertragshoheit.laenderGemeindenBeteiligt : Ertragshoheit → Bool
   | _ => false
 
 /-- „Zwischen Bund und Ländern (Gemeinden) geteilte Abgaben“ (§ 6 Abs 1 Z 2): Bund und Länder oder Gemeinden sind
-    am Ertrag beteiligt. -/
+    am Ertrag beteiligt. Die Unterform lit c (Abgaben von demselben Besteuerungsgegenstand) kennt `Ertragshoheit` nicht
+    (siehe „Nicht modelliert“); `geteilt` meint daher nur lit a und lit b. -/
 def Ertragshoheit.geteilt (h : Ertragshoheit) : Bool := h.bundBeteiligt && h.laenderGemeindenBeteiligt
 
-/-- Die geteilten Abgaben sind genau die gemeinschaftlichen Bundesabgaben und die Zuschlagsabgaben (Unterformen
-    lit a und lit b des § 6 Abs 1 Z 2 F-VG). -/
+/-- Die geteilten Abgaben sind im Modell genau die gemeinschaftlichen Bundesabgaben und die Zuschlagsabgaben (Unterformen
+    lit a und lit b des § 6 Abs 1 Z 2 F-VG; lit c ist nicht modelliert). -/
 theorem geteilt_iff (h : Ertragshoheit) :
     h.geteilt = true ↔ (h = .gemeinschaftlichBund ∨ h = .zuschlagBund) := by
   cases h <;> decide
@@ -394,8 +418,9 @@ def Typ.einordnung (t : Typ) : Einordnung := ({ empfaenger := t.ertrag.empfaenge
 theorem zweckwidmung_aendert_nichts (g : Geldleistung) (b : Bool) :
     ({ g with zweckgewidmet := b } : Geldleistung).einordnung = g.einordnung := rfl
 
-/-- Liegt der Ertrag bei einer Gebietskörperschaft und ist die Leistung kein privatrechtliches Entgelt, ist sie eine
-    Abgabe im Sinn des F-VG, gleichgültig wie sie heißt und wofür der Ertrag verwendet wird. -/
+/-- Liegt der Ertrag bei einer Gebietskörperschaft und ist die Leistung kein privatrechtliches Entgelt, ist sie im Modell
+    eine Abgabe im Sinn des F-VG, gleichgültig wofür der Ertrag verwendet wird. Der VfGH stellt „in erster Linie“ auf die
+    Ertragshoheit ab und zieht auch die Absicht des Gesetzgebers heran (B 514/04, B 1408/01); das ist nicht modelliert. -/
 theorem ertrag_bei_gebietskoerperschaft_ist_abgabe (g : Geldleistung) (h : g.empfaenger = .gebietskoerperschaft)
     (hp : g.privatrechtlichesEntgelt = false) : g.einordnung = .abgabe := by
   simp [Geldleistung.einordnung, h, hp]
@@ -473,13 +498,17 @@ structure Landesabgabe where
   /-- Die Abgabe verletzt die Einheit des Währungs-, Wirtschafts- und Zollgebietes oder wirkt wie ein Zwischenzoll
       (§ 8 Abs 4 Satz 1). -/
   verletztWirtschaftseinheit : Bool
+  /-- Es ist eine Abgabe auf entgeltliche Lieferungen, für die eine bundesgesetzliche Ermächtigung besteht: Für sie sind die
+      Verbote des Satzes 1 „nicht anzuwenden“ (§ 8 Abs 4 Satz 2). -/
+  lieferungMitErmaechtigung : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 3 und 4 Satz 1 F-VG: zulässig ist die Landesabgabe, wenn sie die Wirtschaftseinheit nicht verletzt und
-    entweder weder Zuschlag noch gleichartige Abgabe ist (Steuererfindungsrecht, VfGH E 103/2025, G 26/62) oder eine
-    bundesgesetzliche Ermächtigung hat. -/
+/-- § 8 Abs 3 und 4 F-VG: zulässig ist die Landesabgabe, wenn sie die Wirtschaftseinheit nicht verletzt (außer es ist eine
+    Abgabe auf entgeltliche Lieferungen mit bundesgesetzlicher Ermächtigung, Satz 2) und entweder weder Zuschlag noch
+    gleichartige Abgabe ist (Steuererfindungsrecht, VfGH E 103/2025, G 26/62) oder eine bundesgesetzliche Ermächtigung hat.
+    Das Verbot der Verbrauchsabgaben (Satz 1 zweiter Halbsatz) ist nicht modelliert. -/
 def Landesabgabe.zulaessig (a : Landesabgabe) : Bool :=
-  !a.verletztWirtschaftseinheit && (!(a.gleichartig || a.zuschlag) || a.bundesErmaechtigung)
+  (!a.verletztWirtschaftseinheit || a.lieferungMitErmaechtigung) && (!(a.gleichartig || a.zuschlag) || a.bundesErmaechtigung)
 
 /-- Steuererfindungsrecht: Eine neue Landesabgabe, die weder gleichartig noch Zuschlag ist und die Wirtschaftseinheit
     nicht verletzt, ist ohne Bundesermächtigung zulässig (E 103/2025: „auch ohne bundesgesetzliche Ermächtigung
@@ -497,13 +526,21 @@ theorem gleichartig_ohne_ermaechtigung_unzulaessig (a : Landesabgabe) (hg : a.gl
 theorem zuschlag_nur_mit_ermaechtigung (a : Landesabgabe) (hz : a.zuschlag = true) (h : a.zulaessig = true) :
     a.bundesErmaechtigung = true := by
   revert h
-  cases hv : a.verletztWirtschaftseinheit <;> cases hg : a.gleichartig <;> cases he : a.bundesErmaechtigung <;>
-    simp [Landesabgabe.zulaessig, hz, hv, hg, he]
+  cases hv : a.verletztWirtschaftseinheit <;> cases hl : a.lieferungMitErmaechtigung <;> cases hg : a.gleichartig <;>
+    cases he : a.bundesErmaechtigung <;> simp [Landesabgabe.zulaessig, hz, hv, hl, hg, he]
 
-/-- Was die Wirtschaftseinheit verletzt, ist nie zulässig, auch mit Ermächtigung (§ 8 Abs 4 Satz 1). -/
-theorem wirtschaftseinheit_geht_vor (a : Landesabgabe) (h : a.verletztWirtschaftseinheit = true) :
-    a.zulaessig = false := by
-  simp [Landesabgabe.zulaessig, h]
+/-- Was die Wirtschaftseinheit verletzt, ist nicht zulässig, auch mit Ermächtigung (§ 8 Abs 4 Satz 1), außer bei einer Abgabe
+    auf entgeltliche Lieferungen, für die eine bundesgesetzliche Ermächtigung besteht (Satz 2). -/
+theorem wirtschaftseinheit_geht_vor (a : Landesabgabe) (h : a.verletztWirtschaftseinheit = true)
+    (hl : a.lieferungMitErmaechtigung = false) : a.zulaessig = false := by
+  simp [Landesabgabe.zulaessig, h, hl]
+
+/-- Die Ausnahme des Satzes 2 ist erreichbar: Eine Abgabe auf entgeltliche Lieferungen mit bundesgesetzlicher Ermächtigung ist
+    trotz Verletzung der Wirtschaftseinheit zulässig. -/
+theorem lieferung_ausnahme :
+    ({ gleichartig := false, zuschlag := false, bundesErmaechtigung := true, verletztWirtschaftseinheit := true,
+       lieferungMitErmaechtigung := true } : Landesabgabe).zulaessig = true := by
+  decide
 
 /-! ## Zuschläge der Länder zur Bundesautomaten- und VLT-Abgabe (§ 15 FAG 2024) -/
 
@@ -514,14 +551,31 @@ def zuschlagZulaessig (prozent : Nat) : Bool := decide (prozent ≤ 150)
 /-- Der Zuschlag in Cent (Prozent der Stammabgabe, abgerundet; Rundung nicht im Gesetz, Annahme). -/
 def zuschlagCent (abgabeCent prozent : Nat) : Nat := abgabeCent * prozent / 100
 
-/-- Der Landeszuschlag mit `prozent` als Landesabgabe: ein Zuschlag, der nur die Ermächtigung des § 15 Abs 2 FAG hat. -/
-def landeszuschlag (prozent : Nat) : Landesabgabe :=
-  { gleichartig := false, zuschlag := true, bundesErmaechtigung := zuschlagZulaessig prozent,
+/-- Die Stammabgabe des Bundes, zu der ein Landeszuschlag erhoben wird. Nur für die Bundesautomaten- und VLT-Abgabe gibt
+    § 15 FAG 2024 eine Ermächtigung (Abs 1: „Zuschlagsabgaben sind die Bundesautomaten- und VLT-Abgabe und die Zuschläge zu
+    diesen Abgaben“). -/
+inductive Stammabgabe where
+  /-- Die Bundesautomaten- und VLT-Abgabe (§ 15 Abs 1 FAG 2024). -/
+  | bundesautomatenVlt
+  /-- Jede andere Bundesabgabe: § 15 FAG ermächtigt dafür nicht. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Der Landeszuschlag mit `prozent` zur Stammabgabe `s` als Landesabgabe: ein Zuschlag, der nur die Ermächtigung des § 15
+    FAG hat (Bundesautomaten- und VLT-Abgabe, bis 150 %); zu jeder anderen Bundesabgabe hat er keine Ermächtigung. -/
+def landeszuschlag (s : Stammabgabe) (prozent : Nat) : Landesabgabe :=
+  { gleichartig := false, zuschlag := true,
+    bundesErmaechtigung := decide (s = .bundesautomatenVlt) && zuschlagZulaessig prozent,
     verletztWirtschaftseinheit := false }
 
-/-- Ein Landeszuschlag ist genau bis 150 % zulässig. -/
-theorem zuschlag_zulaessig_iff (p : Nat) : (landeszuschlag p).zulaessig = true ↔ p ≤ 150 := by
+/-- Ein Landeszuschlag zur Bundesautomaten- und VLT-Abgabe ist genau bis 150 % zulässig. -/
+theorem zuschlag_zulaessig_iff (p : Nat) : (landeszuschlag .bundesautomatenVlt p).zulaessig = true ↔ p ≤ 150 := by
   simp [landeszuschlag, Landesabgabe.zulaessig, zuschlagZulaessig]
+
+/-- Ein Landeszuschlag zu einer anderen Bundesabgabe ist nie zulässig, gleich wie hoch er ist (§ 8 Abs 3 F-VG; § 15 FAG
+    ermächtigt nur für die Bundesautomaten- und VLT-Abgabe). -/
+theorem zuschlag_andere_stammabgabe_unzulaessig (p : Nat) : (landeszuschlag .andere p).zulaessig = false := by
+  simp [landeszuschlag, Landesabgabe.zulaessig]
 
 /-- Mit höchstens 150 % Zuschlag beträgt die Gesamtbelastung (Stammabgabe plus Zuschlag) höchstens das Zweieinhalbfache der
     Stammabgabe, auch nach Abrunden: `2 * (a + z) ≤ 5 * a`. -/
@@ -591,8 +645,10 @@ inductive FagGrenze where
   deriving DecidableEq, Repr
 
 /-- § 17 FAG 2024: Abs 1 Hebesatz der Grundsteuer bis 500 %; Abs 3 Z 1 Lustbarkeitsabgaben bis 25 % (Z 9), Z 2 Tiere
-    „ohne Rücksicht auf ihre Höhe“, Z 3 Feilbietungen, Z 4 Benützungsgebühren bis zum doppelten Jahreserfordernis,
-    Z 5 Kurzparkzonen. Alle anderen Gruppen des § 16 sind nicht ermächtigt. -/
+    „ohne Rücksicht auf ihre Höhe“, Z 3 Feilbietungen, Z 4 Benützungsgebühren (Einrichtungen für Zwecke der öffentlichen
+    Verwaltung, ohne Weg- und Brückenmauten) bis zum doppelten Jahreserfordernis, Z 5 Kurzparkzonen. Alle anderen Gruppen des
+    § 16 sind nicht ermächtigt. Die Grenzen der Abs 3 gelten „vorbehaltlich weitergehender Ermächtigung durch die
+    Landesgesetzgebung“: Es sind die Grenzen der Bundesermächtigung, nicht unbedingt die des Landesrechts. -/
 def Fag16.grenze : Fag16 → FagGrenze
   | .grundsteuer => .prozent 500
   | .lustbarkeit => .prozent 25
@@ -622,8 +678,8 @@ theorem gemeindeabgabe_ohne_fag_ermaechtigung :
 /-- § 17 Abs 1: Der Hebesatz der Grundsteuer ist bis 500 % zulässig. -/
 def hebesatzZulaessig (prozent : Nat) : Bool := decide (prozent ≤ 500)
 
-/-- § 17 Abs 3 Z 1: Höchstausmaß der Lustbarkeitsabgabe in Hundertteilen des Eintrittsgeldes: allgemein 25 %, bei
-    Filmvorführungen 10 %. -/
+/-- § 17 Abs 3 Z 1: Höchstausmaß der Lustbarkeitsabgabe in Hundertteilen des Eintrittsgeldes nach der Bundesermächtigung:
+    allgemein 25 %, bei Filmvorführungen 10 % (vorbehaltlich weitergehender Ermächtigung durch das Landesrecht). -/
 def lustbarkeitGrenze (film : Bool) : Nat := if film then 10 else 25
 
 /-- Die Grenze der Grundsteuer im Katalog stimmt mit `hebesatzZulaessig` überein. -/
@@ -641,11 +697,13 @@ theorem film_strenger : lustbarkeitGrenze true < lustbarkeitGrenze false := by d
 def jahreserfordernis (erhaltungBetrieb verzinsungTilgung : Nat) : Nat := erhaltungBetrieb + verzinsungTilgung
 
 /-- § 17 Abs 3 Z 4 FAG 2024: Der mutmaßliche Jahresertrag der Gebühren darf das doppelte Jahreserfordernis nicht
-    übersteigen. -/
+    übersteigen (Grenze der Bundesermächtigung, vorbehaltlich weitergehender Ermächtigung durch das Landesrecht; nur für
+    Einrichtungen, die für Zwecke der öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten). -/
 def gebuehrFagZulaessig (jahresertrag erfordernis : Nat) : Bool := decide (jahresertrag ≤ 2 * erfordernis)
 
-/-- Äquivalenzprinzip nach VfGH E 248/2019: Die gesamten Erträge dürfen nicht höher sein als die gesamten Aufwendungen
-    der Einrichtung. Der Aufwand wird hier dem Jahreserfordernis gleichgesetzt (Annahme). -/
+/-- Äquivalenzprinzip nach VfGH E 248/2019 (dort zu einer Bundesgebühr, der Jahresgebühr nach der TabakgebührenV): Die
+    gesamten Erträge dürfen nicht höher sein als die gesamten Aufwendungen der Einrichtung. Der Aufwand wird hier dem
+    Jahreserfordernis gleichgesetzt (Annahme); ob und wie das Prinzip für Gemeindegebühren gilt, ist offen. -/
 def aequivalent (ertrag aufwand : Nat) : Bool := decide (ertrag ≤ aufwand)
 
 /-- Wer das Äquivalenzprinzip einhält, hält die Grenze des FAG ein. -/
@@ -655,8 +713,9 @@ theorem aequivalenz_genuegt_fag (e a : Nat) (h : aequivalent e a = true) : gebue
   omega
 
 /-- Die Grenze des FAG ist weiter als das Äquivalenzprinzip: Ein Jahresertrag von 150 bei einem Aufwand von 100 ist nach
-    dem FAG zulässig, verletzt aber das Äquivalenzprinzip der Rechtsprechung. Ob das Äquivalenzprinzip bei
-    Gemeindegebühren die Grenze des FAG verengt, ist offen. -/
+    der Grenze des FAG zulässig, liegt aber über dem Aufwand des Äquivalenzprinzips (im Modell, mit der Annahme
+    Aufwand gleich Jahreserfordernis). Ob das Äquivalenzprinzip bei Gemeindegebühren die Grenze des FAG verengt und ob
+    dann ein solcher Ertrag unzulässig wäre, ist offen. -/
 theorem fag_grenze_nicht_aequivalent :
     ∃ e a : Nat, gebuehrFagZulaessig e a = true ∧ aequivalent e a = false := ⟨150, 100, by decide, by decide⟩
 
@@ -719,9 +778,10 @@ theorem interessentenbeitrag_braucht_landesgesetz (m h : Bool)
     (hr : (Ermaechtigung.fuerFag .interessentenbeitrag m h).reicht = true) : m = true ∧ h = true := by
   cases m <;> cases h <;> simp_all [Ermaechtigung.fuerFag, Ermaechtigung.reicht, Fag16.fagErmaechtigt, Fag16.grenze]
 
-/-- Benützungsgebühren der Gemeinde für Einrichtungen haben die Bundesermächtigung des § 17 Abs 3 Z 4 FAG: Auch ohne
-    Landesgesetz genügt sie (V 77/05: „eine bundesgesetzliche Ermächtigung, wie sie für (bestimmte) Benützungsgebühren
-    erteilt ist“). -/
+/-- Benützungsgebühren der Gemeinde für Einrichtungen, die für Zwecke der öffentlichen Verwaltung betrieben werden (ohne Weg-
+    und Brückenmauten), haben die Bundesermächtigung des § 17 Abs 3 Z 4 FAG: Auch ohne Landesgesetz genügt sie (V 77/05: „eine
+    bundesgesetzliche Ermächtigung, wie sie für (bestimmte) Benützungsgebühren erteilt ist“). Die Einschränkung auf diese
+    Einrichtungen ist im Modell nicht geprüft (siehe „Nicht modelliert“). -/
 theorem benuetzungsgebuehr_hat_bundesermaechtigung :
     (Ermaechtigung.fuerFag .benuetzung false false).reicht = true := by
   decide
@@ -743,7 +803,8 @@ inductive Glied where
   | fag
   /-- Landesabgabengesetz. -/
   | landesgesetz
-  /-- Beschluss oder Verordnung der Gemeinde (Annahme: wie eine Verordnung einer Landesbehörde geführt). -/
+  /-- Beschluss oder Verordnung der Gemeinde (Annahme: wie eine Verordnung einer Landesbehörde geführt; deshalb steht im
+      Modell nur das Landesgesetz über ihr, das FAG nicht, obwohl sie auf § 17 FAG allein beruhen kann). -/
   | gemeindebeschluss
   deriving DecidableEq, Repr
 
@@ -785,6 +846,10 @@ def Gruppe.alle : List Gruppe :=
   [.einkommenErtrag, .umsatzVerkehrVermoegen, .verbrauchUmwelt, .zoelle, .gebuehrenBund, .sozialversicherung,
     .kammer, .landesabgaben, .gemeindeabgaben, .abgeschafft]
 
+/-- `Gruppe.alle` enthält jede Gruppe. -/
+theorem alle_vollstaendig (g : Gruppe) : g ∈ Gruppe.alle := by
+  cases g <;> decide
+
 /-- Der Name der Gruppe auf der Seite, wörtlich wie in `STEUER_GRUPPEN` (`site/build.py`). -/
 def Gruppe.name : Gruppe → String
   | .einkommenErtrag => "Steuern vom Einkommen und Ertrag"
@@ -798,10 +863,11 @@ def Gruppe.name : Gruppe → String
   | .gemeindeabgaben => "Gemeindeabgaben"
   | .abgeschafft => "Abgeschaffte Abgaben"
 
-/-- Die Arten, die eine Gruppe zulässt (Obergrenze). Die Gruppen der Steuern lassen nur Steuern zu, die Zölle nur Zölle,
-    die Gebühren des Bundes Gebühren und Beiträge, Sozialversicherung und Lohnnebenkosten Beiträge und Steuern (der
-    Dienstgeberbeitrag zum Ausgleichsfonds ist Bundesabgabe, heißt aber „Beitrag“; ob Steuer oder Beitrag, ist nicht belegt).
-    Wo die Abgrenzung offen ist, sind mehrere Arten zugelassen. -/
+/-- Die Arten, die eine Gruppe zulässt (Obergrenze). Die Gruppen der Steuern vom Einkommen und vom Umsatz lassen nur Steuern
+    zu, die Verbrauchsteuern und Umweltabgaben auch Beiträge (Altlastensanierungsbeitrag), die Zölle nur Zölle, die Gebühren
+    des Bundes Gebühren und Beiträge, Sozialversicherung und Lohnnebenkosten Beiträge und Steuern (der Dienstgeberbeitrag zum
+    Ausgleichsfonds ist Bundesabgabe, heißt aber „Beitrag“; ob Steuer oder Beitrag, ist nicht belegt). Wo die Abgrenzung
+    offen ist, sind mehrere Arten zugelassen. -/
 def Gruppe.arten : Gruppe → List Art
   | .einkommenErtrag => [.steuer]
   | .umsatzVerkehrVermoegen => [.steuer]
@@ -814,7 +880,10 @@ def Gruppe.arten : Gruppe → List Art
   | .gemeindeabgaben => [.steuer, .gebuehr, .beitrag, .umlage]
   | .abgeschafft => [.steuer, .gebuehr, .beitrag, .zoll, .umlage]
 
-/-- Die Erhebungsstellen, die eine Gruppe zulässt (Obergrenze). -/
+/-- Die Erhebungsstellen, die eine Gruppe zulässt (Obergrenze). Die Landesabgaben lassen auch den Bund als Erhebungsstelle
+    zu: Die Feuerschutzsteuer ist eine ausschließliche Landes(Gemeinde)abgabe (§ 16 Abs 1 Z 5 FAG 2024), wird aber gegenüber
+    dem Finanzamt Österreich erklärt (§ 6 Abs 2 Feuerschutzsteuergesetz 1952; ab 1. Jänner 2027 Anmeldung und Festsetzung dort,
+    § 6 Abs 1) und ist ein Bundesgesetz. -/
 def Gruppe.erhebungen : Gruppe → List Erhebung
   | .einkommenErtrag => [.bund]
   | .umsatzVerkehrVermoegen => [.bund]
@@ -823,19 +892,21 @@ def Gruppe.erhebungen : Gruppe → List Erhebung
   | .gebuehrenBund => [.bund, .sonstige]
   | .sozialversicherung => [.sozialversicherung, .bund, .land]
   | .kammer => [.kammer, .sonstige, .bund]
-  | .landesabgaben => [.land, .gemeinde, .sonstige]
+  | .landesabgaben => [.land, .gemeinde, .sonstige, .bund]
   | .gemeindeabgaben => [.gemeinde, .sonstige]
   | .abgeschafft => [.bund, .land, .gemeinde, .sozialversicherung, .kammer, .sonstige]
 
 /-- Die Ertragshoheiten, die eine Gruppe zulässt (Obergrenze). Die Gruppe der Gebühren des Bundes lässt auch
-    `ausserhalbFVG` zu (Maut, Studienbeitrag, ORF-Beitrag); die Gruppen der Länder und Gemeinden lassen `ungeklaert` zu
-    (Landesumlage, Bezirksumlage). -/
+    `ausserhalbFVG` und `ungeklaert` zu (Maut, ORF-Beitrag; Studienbeitrag und Vignette, deren Einordnung offen ist); die
+    Gruppen der Länder und Gemeinden lassen `ungeklaert` zu (Landesumlage, Bezirksumlage). Dass Kammerumlagen und
+    Sozialversicherungsbeiträge `ausserhalbFVG` stehen, ist für die Kammern eine Annahme (Analogie zu G 219/01; ein Rechtssatz
+    zur Kammerumlage im Sinn des F-VG wurde nicht gefunden). -/
 def Gruppe.ertraege : Gruppe → List Ertragshoheit
   | .einkommenErtrag => [.gemeinschaftlichBund, .ausschliesslichBund]
   | .umsatzVerkehrVermoegen => [.gemeinschaftlichBund, .ausschliesslichBund, .zuschlagBund]
   | .verbrauchUmwelt => [.gemeinschaftlichBund, .ausschliesslichBund]
   | .zoelle => [.ausschliesslichBund]
-  | .gebuehrenBund => [.ausschliesslichBund, .ausserhalbFVG]
+  | .gebuehrenBund => [.ausschliesslichBund, .ausserhalbFVG, .ungeklaert]
   | .sozialversicherung => [.ausserhalbFVG, .ausschliesslichBund, .ausschliesslichLand]
   | .kammer => [.ausserhalbFVG]
   | .landesabgaben => [.ausschliesslichLand, .ausschliesslichGemeinde, .zuschlagBund, .ungeklaert]
@@ -878,7 +949,7 @@ theorem jede_gruppe_nicht_leer (g : Gruppe) : ∃ t : Typ, g.erlaubt t = true :=
     (gemeinschaftliche Bundesabgabe, § 10 FAG), Gerichtsgebühr (ausschließliche Bundesabgabe, § 9 Z 2), Dienstgeberbeitrag
     zum Ausgleichsfonds (ausschließliche Bundesabgabe, § 9 Z 1, Gruppe Sozialversicherungsbeiträge und Lohnnebenkosten),
     Pensionsversicherungsbeitrag (Sozialversicherung, außerhalb des F-VG), Kammerumlage, Landesumlage (ungeklärt),
-    Hundeabgabe (Gemeinde, § 16 Abs 1 Z 12). -/
+    Hundeabgabe (Gemeinde, § 16 Abs 1 Z 12), Feuerschutzsteuer (Bund erhebt, Ertrag Land), Studienbeitrag (Einordnung offen). -/
 theorem beispiele_gruppen :
     Gruppe.einkommenErtrag.erlaubt ⟨.steuer, .bund, .gemeinschaftlichBund⟩ = true ∧
     Gruppe.einkommenErtrag.erlaubt ⟨.steuer, .bund, .ausserhalbFVG⟩ = false ∧
@@ -891,7 +962,9 @@ theorem beispiele_gruppen :
     Gruppe.kammer.erlaubt ⟨.umlage, .kammer, .gemeinschaftlichBund⟩ = false ∧
     Gruppe.landesabgaben.erlaubt ⟨.umlage, .land, .ungeklaert⟩ = true ∧
     Gruppe.gemeindeabgaben.erlaubt ⟨.steuer, .gemeinde, Fag16.tiere.ertrag⟩ = true ∧
-    Gruppe.gemeindeabgaben.erlaubt ⟨.steuer, .bund, .ausschliesslichGemeinde⟩ = false := by
+    Gruppe.gemeindeabgaben.erlaubt ⟨.steuer, .bund, .ausschliesslichGemeinde⟩ = false ∧
+    Gruppe.landesabgaben.erlaubt ⟨.steuer, .bund, .ausschliesslichLand⟩ = true ∧
+    Gruppe.gebuehrenBund.erlaubt ⟨.beitrag, .sonstige, .ungeklaert⟩ = true := by
   decide
 
 /-- Die Namen der zehn Gruppen sind verschieden. -/
@@ -916,10 +989,11 @@ inductive Anspruch where
   | nebenanspruch (n : Nebenanspruch)
   deriving DecidableEq, Repr
 
-/-- § 10 Abs 2 Satz 2 FAG 2024: Nebenansprüche unterliegen nicht der Teilung; geteilt wird der Reinertrag einer
-    Hauptabgabe, die eine geteilte Abgabe im Sinn des § 6 Abs 1 Z 2 F-VG ist. -/
+/-- § 10 Abs 2 FAG 2024: Der Teilung unterliegt der Reinertrag der gemeinschaftlichen Bundesabgaben des Abs 1;
+    Nebenansprüche unterliegen nicht der Teilung (Satz 2). Zuschlagsabgaben (§ 15) werden nicht nach § 10 geteilt: Die
+    Erträge der Zuschläge überweist der Bund (§ 15 Abs 3). -/
 def Anspruch.unterliegtTeilung : Anspruch → Bool
-  | .hauptabgabe t => t.ertrag.geteilt
+  | .hauptabgabe t => t.ertrag == .gemeinschaftlichBund
   | .nebenanspruch _ => false
 
 /-- Nebenansprüche werden nie geteilt, gleichgültig, zu welcher Abgabe sie gehören. -/
@@ -933,8 +1007,9 @@ def unterliegtBAO (t : Typ) (verwaltungsabgabe vonBundesbehoerde : Bool) : Bool 
     (vonBundesbehoerde && t.ertrag.empfaenger == .andererRechtstraeger)
 
 /-- Der Anwendungsbereich der BAO ist weiter als der Abgabenbegriff des F-VG: Eine Kammerumlage, die eine
-    Bundesabgabenbehörde erhebt (Umlage 1 der Wirtschaftskammern), ist keine Abgabe im Sinn des F-VG und unterliegt doch der
-    BAO; eine Landesverwaltungsabgabe ist eine Abgabe im Sinn des F-VG und unterliegt der BAO nicht. -/
+    Bundesabgabenbehörde erhebt (Umlage 1 der Wirtschaftskammern), ist im Modell (Ertrag bei der Kammer, Analogie zu G 219/01,
+    kein Rechtssatz zur Kammerumlage) keine Abgabe im Sinn des F-VG und unterliegt doch der BAO; eine Landesverwaltungsabgabe
+    ist eine Abgabe im Sinn des F-VG und unterliegt der BAO nicht (Verwaltungsabgaben, § 1 Abs 1 BAO). -/
 theorem bao_weiter_als_fvg :
     (⟨.umlage, .kammer, .ausserhalbFVG⟩ : Typ).einordnung = .keineAbgabe ∧
     unterliegtBAO ⟨.umlage, .kammer, .ausserhalbFVG⟩ false true = true ∧
@@ -942,6 +1017,15 @@ theorem bao_weiter_als_fvg :
     (⟨.gebuehr, .land, .ausschliesslichLand⟩ : Typ).einordnung = .abgabe ∧
     unterliegtBAO ⟨.gebuehr, .land, .ausschliesslichLand⟩ true false = false ∧
     unterliegtBAO ⟨.steuer, .bund, .gemeinschaftlichBund⟩ false false = true := by
+  decide
+
+/-- Der Teilung nach § 10 Abs 2 FAG unterliegen nur die gemeinschaftlichen Bundesabgaben (nicht die ausschließlichen
+    Bundesabgaben, nicht die Zuschlagsabgaben, nicht die Nebenansprüche). -/
+theorem teilung_nur_gemeinschaftliche :
+    (Anspruch.hauptabgabe ⟨.steuer, .bund, .gemeinschaftlichBund⟩).unterliegtTeilung = true ∧
+    (Anspruch.hauptabgabe ⟨.steuer, .bund, .zuschlagBund⟩).unterliegtTeilung = false ∧
+    (Anspruch.hauptabgabe ⟨.gebuehr, .bund, .ausschliesslichBund⟩).unterliegtTeilung = false ∧
+    (Anspruch.nebenanspruch .nebengebuehren).unterliegtTeilung = false := by
   decide
 
 /-! ## Beispiele (alle Ausgänge) -/
@@ -956,10 +1040,12 @@ example :
     Fag16.kurzparken.fagErmaechtigt = true ∧ Fag16.leerstand.fagErmaechtigt = false := by
   decide
 
-/-- Zuschlag: Bei 1 000 Euro Stammabgabe je Gerät sind 150 % Zuschlag 1 500 Euro (zulässig), 151 % unzulässig. -/
+/-- Zuschlag: Bei 1 000 Euro Stammabgabe je Gerät sind 150 % Zuschlag 1 500 Euro (zulässig), 151 % unzulässig; zu einer
+    anderen Bundesabgabe ist auch ein Zuschlag von 10 % unzulässig. -/
 example :
     zuschlagCent 100000 150 = 150000 ∧ zuschlagZulaessig 150 = true ∧ zuschlagZulaessig 151 = false ∧
-    (landeszuschlag 150).zulaessig = true ∧ (landeszuschlag 151).zulaessig = false := by
+    (landeszuschlag .bundesautomatenVlt 150).zulaessig = true ∧ (landeszuschlag .bundesautomatenVlt 151).zulaessig = false ∧
+    (landeszuschlag .andere 10).zulaessig = false := by
   decide
 
 /-- Steuererfindungsrecht (Beispiele: Infrastruktur-Bereitstellungsbeitrag nicht gleichartig; Fremdenverkehrsbeitrag

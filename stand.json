@@ -12831,7 +12831,7 @@
         "AustrianLawLean/Grundlagen/Abgabenarten.lean",
         "AustrianLawLean/ORFBeitrG/Verfahren.lean"
       ],
-      "notiz": "nur Abs 7"
+      "notiz": "Abs 1 und Abs 7"
     },
     {
       "kurz": "ORF-Beitrags-Gesetz 2024",
@@ -20179,6 +20179,20 @@
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "Feuerschutzsteuergesetz 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40217563",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "bekannt": [
+        "NOR40273404"
+      ],
+      "notiz": "nur als Verweis (Finanzamt Österreich als Erhebungsstelle); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273404"
     }
   ],
   "judikatur": [
