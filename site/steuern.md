@@ -1,7 +1,7 @@
 # Steuern und Abgaben
 
 Wer in Österreich wohnt, arbeitet oder ein Unternehmen führt, zahlt an viele Stellen: Einkommensteuer, Umsatzsteuer,
-Sozialversicherung, Grundsteuer, Gebühren für den Mietvertrag, die Hundeabgabe der Gemeinde und vieles mehr. Diese Seite
+Sozialversicherung, Grundsteuer, Gebühren für Rechtsgeschäfte (die Miete einer Wohnung ist davon befreit), die Hundeabgabe der Gemeinde und vieles mehr. Diese Seite
 zählt auf, welche davon es gibt, **auf welchem Gesetz sie beruhen** (mit Paragraph und Link in den Gesetzestext im
 [RIS](https://www.ris.bka.gv.at)) und **ob das Projekt sie im Modell nachrechnet**. Sie ist für alle gedacht, auch ohne
 Jusstudium: Wer wissen will, woher eine Abgabe kommt, findet das Gesetz; wer wissen will, wie sie sich im Modell verhält,
@@ -54,7 +54,7 @@ Liste sind in diese **Gruppen** geordnet:
 9. Gemeindeabgaben
 10. Abgeschaffte Abgaben
 
-**Nicht aufgenommen** sind die Nebenansprüche (Säumniszuschläge, Zinsen, Verspätungszuschläge und Ähnliches, § 3 Abs 2 BAO),
+**Nicht aufgenommen** sind die Nebenansprüche (Säumniszuschläge, Zinsen, Verspätungszuschläge und Ähnliches, § 3 Abs 2 BAO; Ausnahme: der Verwaltungskostenbeitrag nach § 118 BAO, den das FAG 2024 ausdrücklich nennt),
 Strafen, Prämien und Beihilfen sowie Entgelte, die keine Abgaben sind (etwa die Rezeptgebühr). Bei einzelnen
 Zahlungen (Maut, Studienbeitrag, ORF-Beitrag) ist offen, ob sie eine „Abgabe“ im Sinn des Finanzverfassungsrechts sind; das
 wurde nicht geprüft. Sie stehen drin, weil man sie zahlen muss, und die Zeile sagt das.
@@ -86,9 +86,9 @@ Quellen im Einzelnen, Stand 7. Dezember 2026:
 * Bundesministerium für Finanzen: [Abgabenerfolg Dezember 2024 (UG 16)](https://service.bmf.gv.at/budget/akthh/2024/202412_HTML_UG16_F.htm).
 * Statistik Austria: [Steuereinnahmen](https://www.statistik.at/statistiken/volkswirtschaft-und-oeffentliche-finanzen/oeffentliche-finanzen/oeffentliche-finanzen/steuereinnahmen),
   als Wegweiser.
-* Die Gesetze selbst im RIS (Paragraph und Link in jeder Zeile); die Paketsteuer im Bundesgesetzblatt
-  [BGBl. I Nr. 62/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html), weil sie im
-  konsolidierten RIS noch nicht abrufbar war.
+* Die Gesetze selbst im RIS (Paragraph und Link in jeder Zeile); das Paketsteuergesetz ist im Bundesgesetzblatt
+  [BGBl. I Nr. 62/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html), Art 44, kundgemacht
+  und steht auch im konsolidierten RIS.
 
 Die Liste ist offen für Ergänzungen: Fehlt eine Abgabe oder stimmt ein Eintrag nicht, bitte als
 [Issue](https://github.com/haraldschilly/austrian-law-lean/issues) melden.

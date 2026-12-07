@@ -368,7 +368,7 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "") -> tuple[str, str]
         body = re.sub(r"(</h1>)", r'\1<nav class="toc"><p>Auf dieser Seite</p>' + md.toc + "</nav>",
                       body, count=1)
     body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
-    body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
+    body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
     m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
     titel = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else TITEL
@@ -699,9 +699,9 @@ def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
                 f'<td data-label="Satz oder Betrag">{satz}</td>'
                 f'<td data-label="Erhebung und Ertrag">{erhebung}</td>'
                 f'<td data-label="Im Modell">{modell}</td></tr>')
-        teile.append('<div class="table-wrap"><table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
+        teile.append('<table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
                      '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
-                     + "".join(reihen) + "</tbody></table></div>\n")
+                     + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
     return "\n".join(teile)
 
 

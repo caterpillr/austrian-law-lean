@@ -15,7 +15,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html"
    }
   ],
-  "satz": "Progressiver Stufentarif nach § 33 Abs 1: bis 13 539 Euro 0 %, darüber bis 21 992 Euro 20 %, bis 36 458 Euro 30 %, bis 70 365 Euro 40 %, bis 104 859 Euro 48 % (weitere Stufen und Anmerkungen zu den Fassungen im Gesetz) – Stand RIS 7. 12. 2026",
+  "satz": "Progressiver Stufentarif nach § 33 Abs 1 (Beträge für 2026): bis 13 539 Euro 0 %, darüber bis 21 992 Euro 20 %, bis 36 458 Euro 30 %, bis 70 365 Euro 40 %, bis 104 859 Euro 48 %, darüber 50 %, für Einkommensteile über eine Million Euro 55 % (Kalenderjahre 2016 bis 2029); für 2027 sind die Grenzbeträge schon festgesetzt (BGBl. II Nr. 260/2026: erste Stufe 13 846 Euro, 48-%-Stufe bis 107 236 Euro; weitere Beträge in den Anmerkungen zu § 33) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/EStG/Tarif.lean"
   ],
@@ -40,7 +40,7 @@
    "AustrianLawLean/EStG/Sonderzahlungen.lean"
   ],
   "satzname": "rechne",
-  "anmerkung": "Der Tarif ist der der Einkommensteuer (§ 33 EStG).",
+  "anmerkung": "Der Tarif ist der der Einkommensteuer (§ 33 EStG). Das Modul rechnet die Jahressteuer der Arbeitnehmerveranlagung (§§ 2, 39, 41) samt Sonderzahlungen (§ 67), nicht den laufenden Lohnsteuerabzug des Arbeitgebers nach § 47 ff.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Abgabenart „Lohnsteuer“); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Lohnsteuer); EStG § 47 (RIS NOR40230861)"
  },
  {
@@ -59,7 +59,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269396/NOR40269396.html"
    }
   ],
-  "satz": "23 % für die Kalenderjahre ab 2024 (§ 22 Abs 1 KStG; 2023: 24 %) – Stand RIS 7. 12. 2026",
+  "satz": "23 % für die Kalenderjahre ab 2024 (§ 22 Abs 1 KStG; 2023: 24 %); ab 1. 1. 2028 23 %, für Einkommensteile über 1 000 000 Euro 24 % (§ 22 Abs 1 in der Fassung ab 2028) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
   ],
@@ -74,17 +74,17 @@
   "grundlage": [
    {
     "kurz": "KStG 1988",
-    "norm": "§ 24 Abs 1",
+    "norm": "§ 24 Abs 4",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269397/NOR40269397.html"
    }
   ],
-  "satz": "5 % eines Viertels der gesetzlichen Mindesthöhe des Grund- oder Stammkapitals je volles Kalendervierteljahr der unbeschränkten Steuerpflicht (§ 24 Abs 1 KStG) – Stand RIS 7. 12. 2026",
+  "satz": "5 % eines Viertels der gesetzlichen Mindesthöhe des Grund- oder Stammkapitals je volles Kalendervierteljahr der unbeschränkten Steuerpflicht (§ 24 Abs 4 Z 1 KStG); für Kreditinstitute und Versicherungsunternehmen in der Rechtsform einer Kapitalgesellschaft 1 363 Euro je Kalendervierteljahr (§ 24 Abs 4 Z 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
   ],
   "satzname": "mindeststeuer",
   "anmerkung": "Die Anrechnung der Mindeststeuer auf die Körperschaftsteuer steht im Modul.",
-  "quelle": "KStG § 24 (RIS NOR40269397); FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Körperschaftsteuer)"
+  "quelle": "KStG § 24 Abs 4 (RIS NOR40269397); FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Körperschaftsteuer)"
  },
  {
   "name": "Kapitalertragsteuer",
@@ -288,7 +288,7 @@
   "satz": "600 vH der Bemessungsgrundlage ab 1. 1. 2013 (Art I § 3) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Der Abgabe unterliegen land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes (Art I § 1 Z 1).",
+  "anmerkung": "Der Abgabe unterliegen land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke (Art I § 1 Z 1 und 2).",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Beiträge/Abgabe v. land- u. forstw. Betr.); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgabe von land- und forstwirtschaftlichen Betrieben)"
  },
  {
@@ -416,7 +416,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268817/NOR40268817.html"
    }
   ],
-  "satz": "für jeden Monat des Bestehens einer Kfz-Haftpflichtversicherung nach Antrieb, Leistung und Zulassungsdatum gestaffelt, etwa 0,50 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung bei Krafträdern der Klassen L1e bis L5e mit rein elektrischem Antrieb (§ 6 Abs 1 Z 1 lit a) – Stand RIS 7. 12. 2026",
+  "satz": "je Monat des Bestehens einer Kfz-Haftpflichtversicherung, nach Fahrzeugklasse, Antrieb, Leistung und Zulassungsdatum gestaffelt; Beispiel Pkw (Klasse M1 bis 3,5 t) mit anderem Antrieb als rein elektrisch, vor dem 1. 10. 2020 erstmals zugelassen (§ 6 Abs 1 Z 2 lit b): je Kilowatt der um 24 Kilowatt verringerten Leistung 0,62 Euro für die ersten 66 Kilowatt, 0,66 Euro für die weiteren 20 Kilowatt, 0,75 Euro darüber, mindestens 6,20 Euro – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/VersStG/Motorbezogen.lean"
   ],
@@ -514,16 +514,26 @@
   "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
   "grundlage": [
    {
-    "kurz": "Budgetbegleitgesetz 2027-2028 (BGBl. I Nr. 62/2026)",
-    "norm": "Art 44 (PakStG) § 1 und § 3 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html"
+    "kurz": "Paketsteuergesetz (PakStG, BGBl. I Nr. 62/2026 Art 44)",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280306/NOR40280306.html"
+   },
+   {
+    "kurz": "Paketsteuergesetz (PakStG)",
+    "norm": "§ 2 Abs 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280307/NOR40280307.html"
+   },
+   {
+    "kurz": "Paketsteuergesetz (PakStG)",
+    "norm": "§ 3 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280308/NOR40280308.html"
    }
   ],
-  "satz": "2 Euro pro zugestelltem Paket (§ 3 Abs 1 PakStG, BGBl. I Nr. 62/2026)",
+  "satz": "2 Euro pro zugestelltem Paket (§ 3 Abs 1 PakStG), geschuldet von Versandhändlern, deren Versandhandelsumsätze mit Paketen im Inland im vorangegangenen Wirtschaftsjahr 100 Millionen Euro überschritten haben (§ 2 Abs 4, § 4) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Tritt mit 1. Oktober 2026 in Kraft (§ 17 PakStG); im konsolidierten Bundesrecht (RIS) war das Gesetz am 7. 12. 2026 noch nicht abrufbar, der Wortlaut stammt aus dem Bundesgesetzblatt.",
-  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Paketsteuer); BGBl. I Nr. 62/2026 Art 44 (RIS BgblAuth)"
+  "anmerkung": "Das Gesetz (Art 44 des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026) tritt mit 1. Oktober 2026 in Kraft und gilt für Zustellungen, für die die Steuerschuld nach dem 30. September 2026 entsteht (§ 17); es steht im konsolidierten RIS (Gesetzesnummer 20013257). Steuerschuldner ist der Versandhändler (§ 4), nicht die Empfängerin oder der Empfänger des Pakets.",
+  "quelle": "FAG 2024 § 10 Abs 1 in der Fassung BGBl. I Nr. 62/2026 (RIS NOR40279937) (Paketsteuer); Paketsteuergesetz (RIS Gesetzesnummer 20013257); BGBl. I Nr. 62/2026 Art 44 (RIS BgblAuth)"
  },
  {
   "name": "Werbeabgabe",
@@ -879,12 +889,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273691/NOR40273691.html"
    }
   ],
-  "satz": "Beispiele: Bestandverträge (TP 5) 1 v.H. des Werts, beim Jagdpachtvertrag 2 v.H. (§ 33 TP 5 Abs 1); Annahmeverträge (TP 1) 1 vH des Vermögens über 22 000 Euro – Stand RIS 7. 12. 2026",
+  "satz": "Beispiele: Bestandverträge (TP 5) 1 v.H. des Werts, beim Jagdpachtvertrag 2 v.H. (§ 33 TP 5 Abs 1); Verträge über die Miete von Wohnräumen sind gebührenfrei (TP 5 Abs 4 Z 1); Annahmeverträge an Kindes statt (TP 1) 1 vH vom gesamten Vermögen des Annehmenden, wenn es 22 000 Euro übersteigt, die Annahme von Minderjährigen und Stiefkindern ist frei (TP 1 Abs 1 und 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GebG/Mietvertrag.lean"
   ],
   "satzname": "gebuehr",
-  "anmerkung": "Die Tarifposten stehen in § 33. Das Modul behandelt die Gebühr für Bestandverträge (Mietverträge).",
+  "anmerkung": "Die Tarifposten stehen in § 33. Das Modul behandelt die Gebühr für Bestandverträge (TP 5, Mietverträge über Geschäftsräume und Ähnliches; die Wohnraummiete ist befreit).",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Gebühren, Gebühren Bestandverträge); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben)"
  },
  {
@@ -920,7 +930,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280379/NOR40280379.html"
    }
   ],
-  "satz": "Pauschalgebühr in zivilgerichtlichen Verfahren erster Instanz nach dem Streitwert: bis 150 Euro 25 Euro, über 150 bis 300 Euro 48 Euro, über 300 bis 700 Euro 68 Euro (Tarifpost 1 I, weitere Stufen im Gesetz) – Stand RIS 7. 12. 2026",
+  "satz": "Pauschalgebühr in zivilgerichtlichen Verfahren erster Instanz nach dem Streitwert: bis 150 Euro 33 Euro, über 150 bis 300 Euro 62 Euro, über 300 bis 700 Euro 89 Euro (Tarifpost 1 I; die Beträge gelten seit 1. 8. 2026 nach BGBl. II Nr. 227/2026, der Gesetzestext selbst nennt 25, 48 und 68 Euro; weitere Stufen im Gesetz) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GGG/Pauschalgebuehr.lean"
   ],
@@ -974,6 +984,23 @@
   "satzname": null,
   "anmerkung": "Für Amtshandlungen österreichischer Vertretungsbehörden in konsularischen Angelegenheiten sind Konsulargebühren nach dem Gesetz und dem Konsulargebührentarif zu entrichten (§ 1 Abs 1).",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); KGG 1992 § 1 (RIS NOR40269416)"
+ },
+ {
+  "name": "Punzierungsgebühren (Feingehaltsprüfung von Edelmetall)",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Punzierungsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "Punzierungsgesetz 2000",
+    "norm": "§ 13 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269848/NOR40269848.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für Feingehaltsprüfungen an Edelmetallgegenständen wird ein Kostenersatz eingehoben, dessen Höhe als Bundesverwaltungsabgabe durch Verordnung in einem Tarif festgelegt wird (§ 13 Abs 1). Ob dieser Kostenersatz die im FAG genannten „Punzierungsgebühren“ sind, wurde nicht weiter geprüft.",
+  "quelle": "FAG 2024 § 9 Z 2 (RIS NOR40258537) (nennt Punzierungsgebühren); Punzierungsgesetz 2000 § 13 (RIS NOR40269848)"
  },
  {
   "name": "Eingabengebühr beim Verfassungsgerichtshof",
@@ -1045,7 +1072,7 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Der Beitrag fällt für Auskunftsbescheide an (§ 118 BAO); die Höhe wurde hier nicht gelesen.",
+  "anmerkung": "Der Beitrag fällt für Auskunftsbescheide an (§ 118 BAO); die Höhe wurde hier nicht gelesen. Die BAO zählt Verwaltungskostenbeiträge in § 3 Abs 2 lit c zu den Nebenansprüchen; die Zeile steht trotzdem in der Liste, weil das FAG 2024 (§ 9 Z 2) den Verwaltungskostenbeitrag nach § 118 BAO ausdrücklich als ausschließliche Bundesabgabe nennt.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Verwaltungskostenbeitrag); BAO § 118 (RIS NOR40254848)"
  },
  {
@@ -1399,7 +1426,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256629/NOR40256629.html"
    }
   ],
-  "satz": "18,00 Euro pro Semester, jährlich um die Steigerungsrate des Verbraucherpreisindex erhöht (§ 38 Abs 2 und 3) – Stand RIS 7. 12. 2026",
+  "satz": "Grundbetrag 18,00 Euro pro Semester, der sich je Studienjahr um die Steigerungsrate des Verbraucherpreisindex erhöht (§ 38 Abs 2 und 3); der heute zu zahlende Betrag steht nicht im Gesetz – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/HSG/Beitrag.lean"
   ],
@@ -1470,7 +1497,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/LrOO/LOO40024547/LOO40024547.html"
    }
   ],
-  "satz": "2,40 Euro je Nächtigung (§ 48 Abs 1); die Höhe wird durch Kundmachung der Landesregierung angepasst (§ 48 Abs 3, zuletzt LGBl. Nr. 63/2026) – Stand RIS 7. 12. 2026",
+  "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1).",
@@ -1633,7 +1660,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40016422/LWI40016422.html"
    }
   ],
-  "satz": "Höchstbetrag 72,67 Euro je Kalenderjahr für einen Hund, 109 Euro für den zweiten und jeden weiteren Hund (§ 3, Fassung bis 31. 12. 2026; eine neue Fassung ab 1. 1. 2027 ist kundgemacht, LWI40018012) – Stand RIS 7. 12. 2026",
+  "satz": "Höchstbetrag 72,67 Euro je Kalenderjahr für einen Hund, 109 Euro für den zweiten und jeden weiteren Hund (§ 3, Fassung bis 31. 12. 2026); ab 1. 1. 2027 Höchstbetrag 120 Euro und 160 Euro, für hundeführscheinpflichtige Hunde das Doppelte (§ 3 Abs 1 in der kundgemachten Fassung, LWI40018012) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/HAG/Hundeabgabe.lean"
   ],
