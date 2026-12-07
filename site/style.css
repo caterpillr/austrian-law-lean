@@ -166,3 +166,21 @@ details[open] > summary h2::after { content: " ▾"; }
 a.ris code { color: var(--accent); }
 .fall-fragen { margin: 0.8rem 0 1.4rem; }
 .fall-fragen p.quelle { font-size: 0.9rem; color: var(--muted); }
+
+/* Übersicht Steuern und Abgaben: auf schmalen Bildschirmen stapeln sich die Zellen */
+table.steuern td:first-child { white-space: normal; min-width: 11rem; }
+table.steuern td { min-width: 9rem; }
+table.steuern .leer { color: var(--muted); font-style: italic; }
+table.steuern .satzname { font-size: 0.85rem; }
+table.steuern details { margin-top: 0.3rem; font-size: 0.85rem; font-weight: normal; }
+table.steuern details summary { cursor: pointer; color: var(--muted); }
+table.steuern details p { margin: 0.3rem 0; }
+@media (max-width: 720px) {
+  table.steuern, table.steuern tbody, table.steuern tr, table.steuern td { display: block; width: 100%; }
+  table.steuern thead { display: none; }
+  table.steuern tr { border: 1px solid var(--rule); border-radius: 4px; margin: 0.8rem 0; padding: 0.3rem 0.5rem; }
+  table.steuern td { border-bottom: none; padding: 0.25rem 0; min-width: 0; }
+  table.steuern td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted);
+                             text-transform: uppercase; letter-spacing: 0.03em; }
+  table.steuern td:first-child::before { display: none; }
+}

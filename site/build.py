@@ -5,7 +5,8 @@ Seiten: `site/start.md` (Startseite), `site/befunde.md` (Befunde nach Themen, je
 unter `befunde/`), `site/spannungen.md`
 (Wortlaut und Rechtsprechung), `site/fragen.md` (Fragen an
 das Gesetz), `site/faelle.md` (Fälle), `site/praxisfaelle.md` (Praxisfälle: entschiedene Fälle, im Modell
-nachgerechnet) und `PLAN.md`. Platzhalter
+nachgerechnet), `site/steuern.md` mit `site/steuern.json` (Übersicht aller Steuern, Abgaben und Gebühren mit
+Rechtsgrundlage, Tabelle je Gruppe) und `PLAN.md`. Platzhalter
 in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 
 * `<!-- EINSTIEG -->`: Karten zur API-Dokumentation, zur Deklarationskarte und zu den Fragen,
@@ -16,6 +17,8 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- PRAXISFAELLE -->`: jeder Praxisfall aus `AustrianLawLean/Praxisfaelle/`, nach Thema des ersten
   importierten Moduls geordnet; jede Unterseite zeigt den Dateikopf und nach dem Sachverhalt die nachgerechneten
   Sätze mit Lean-Code,
+* `<!-- STEUERN -->`, `<!-- STEUERN_UEBERSICHT -->`, `<!-- STEUERN_KENNZAHL -->`: die Tabellen je Gruppe, die
+  Zählung je Gruppe und der Satz mit der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
@@ -57,11 +60,12 @@ SEITEN = [
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
+    ("site/steuern.md", "steuern.html", "Steuern und Abgaben"),
     ("site/pruefungen.md", "pruefungen.html", "Prüfungen"),
     ("PLAN.md", "plan.html", "Plan"),
 ]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
-                          "praxisfaelle.html", "pruefungen.html", "plan.html")
+                          "praxisfaelle.html", "steuern.html", "pruefungen.html", "plan.html")
 
 
 def link(href: str, basis: str = "") -> str:
@@ -261,7 +265,8 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         md = (zurueck + f"# {titel}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
               + "\n".join(kopf + reihen) + "\n\n" + zurueck)
         seiten.append({"sort_key": (thema, 0, gesetz), "titel": titel, "kurz": kurz,
-                       "rel_url": f"inhalt/{slug}.html", "md": md})
+                       "rel_url": f"inhalt/{slug}.html", "md": md,
+                       "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
     if rest:
         uebersicht += "\n## Anmerkungen\n\n" + rest + "\n"
@@ -605,6 +610,101 @@ def kursiv(text: str) -> str:
     return re.sub(r"\*(\w[^*]*?)\*", r"<i>\1</i>", t)
 
 
+# --- Steuern und Abgaben: Daten in site/steuern.json -------------------------------------------------
+
+# Feste Liste der Gruppen (Reihenfolge der Seite); `verify/check_sources.sh` (Regel 6) prüft dieselbe Liste.
+STEUER_GRUPPEN = [
+    "Steuern vom Einkommen und Ertrag",
+    "Steuern vom Umsatz, Verkehr und Vermögen",
+    "Verbrauchsteuern und Umweltabgaben",
+    "Zölle",
+    "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+    "Sozialversicherungsbeiträge und Lohnnebenkosten",
+    "Kammerumlagen und Pflichtbeiträge",
+    "Landesabgaben",
+    "Gemeindeabgaben",
+    "Abgeschaffte Abgaben",
+]
+STEUER_ABGESCHAFT = STEUER_GRUPPEN[-1]
+
+
+def steuern_laden() -> list[dict]:
+    return json.loads((ROOT / "site" / "steuern.json").read_text(encoding="utf-8"))
+
+
+def steuern_zahlen(zeilen: list[dict]) -> tuple[int, int, int]:
+    """(alle Zeilen, davon abgeschaffte, davon im Modell)."""
+    return (len(zeilen), sum(1 for z in zeilen if z["gruppe"] == STEUER_ABGESCHAFT),
+            sum(1 for z in zeilen if z["module"]))
+
+
+def steuern_kennzahl_text(zeilen: list[dict]) -> str:
+    alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
+    return (f"{alle} Steuern, Abgaben und Gebühren mit Rechtsgrundlage (davon {abgeschafft} abgeschafft); "
+            f"modelliert: {modelliert} von {alle}")
+
+
+def steuern_kennzahl(zeilen: list[dict]) -> str:
+    alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
+    return (f'<p class="kennzahl"><b>{alle}</b> Einträge, davon <b>{abgeschafft}</b> abgeschaffte Abgaben. '
+            f"<b>Modelliert: {modelliert} von {alle}.</b> Die Zahl ist die Zahl der Zeilen dieser Liste, keine amtliche "
+            f"Zählung (siehe unten).</p>")
+
+
+def steuern_uebersicht(zeilen: list[dict]) -> str:
+    teile = ["| Gruppe | Einträge | davon im Modell |", "|---|---|---|"]
+    for gruppe in STEUER_GRUPPEN:
+        drin = [z for z in zeilen if z["gruppe"] == gruppe]
+        if drin:
+            teile.append(f"| {gruppe} | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
+    alle, _, modelliert = steuern_zahlen(zeilen)
+    teile.append(f"| **Zusammen** | **{alle}** | **{modelliert}** |")
+    return "\n".join(teile)
+
+
+def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
+    """Je Gruppe eine Überschrift und eine Tabelle: Name, Rechtsgrundlage, Satz, Erhebung, im Modell.
+    Auf schmalen Bildschirmen stapelt `style.css` die Zellen (Beschriftung aus `data-label`)."""
+    e = html.escape
+    teile = []
+    for gruppe in STEUER_GRUPPEN:
+        drin = [z for z in zeilen if z["gruppe"] == gruppe]
+        if not drin:
+            continue
+        modelliert = sum(1 for z in drin if z["module"])
+        teile.append(f"\n## {e(gruppe)}\n\n{len(drin)} Einträge, davon {modelliert} im Modell.\n")
+        reihen = []
+        for z in sorted(drin, key=lambda x: x["name"]):
+            grundlage = "<br>".join(
+                f'<a class="ris" href="{e(g["url"])}">{e(g["kurz"])} {e(g["norm"])}</a>' for g in z["grundlage"])
+            satz = e(z["satz"]) if z["satz"] else '<span class="leer">nicht angegeben</span>'
+            erhebung = e(z["erhebung"]) if z["erhebung"] else '<span class="leer">nicht angegeben</span>'
+            if z["module"]:
+                links = []
+                for m in z["module"]:
+                    datei = m.removeprefix("AustrianLawLean/")
+                    ziel = modul_seiten.get(datei, f"{REPO}/blob/main/{m}")
+                    links.append(f'<a href="{e(ziel)}">{e(datei.removesuffix(".lean"))}</a>')
+                modell = "<br>".join(links)
+                if z["satzname"]:
+                    modell += f'<br><span class="satzname">Definition oder Satz: <code>{e(z["satzname"])}</code></span>'
+            else:
+                modell = '<span class="leer">nicht modelliert</span>'
+            detail = (f'<details><summary>Anmerkung und Quelle</summary>'
+                      f'{"<p>" + e(z["anmerkung"]) + "</p>" if z["anmerkung"] else ""}'
+                      f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
+            reihen.append(
+                f'<tr><td data-label="Name"><b>{e(z["name"])}</b>{detail}</td>'
+                f'<td data-label="Rechtsgrundlage">{grundlage}</td>'
+                f'<td data-label="Satz oder Betrag">{satz}</td>'
+                f'<td data-label="Erhebung und Ertrag">{erhebung}</td>'
+                f'<td data-label="Im Modell">{modell}</td></tr>')
+        teile.append('<div class="table-wrap"><table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
+                     '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
+                     + "".join(reihen) + "</tbody></table></div>\n")
+    return "\n".join(teile)
+
+
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
@@ -625,6 +725,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="praxisfaelle.html"><b>Praxisfälle</b>'
               '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
               'dem Spruch verglichen</span></a>',
+              '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
+              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, und ob sie im Modell '
+              'nachgerechnet sind</span></a>',
               '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
               '<span>ein Dokument (etwa Vereinsstatuten) als Datenstruktur auf Vollständigkeit und '
               'Rechtskonformität geprüft</span></a>']
@@ -652,7 +755,8 @@ def kennzahlen() -> str:
     return (
         f"{len(lean_dateien)} Lean-Module, {len(normen)} Bestimmungen aus "
         f"{len(gesetze)} Gesetzen und Verordnungen sowie {saetze} bewiesene Sätze, "
-        f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet)"
+        f"darunter {praxisfaelle} Praxisfälle (entschiedene Fälle, im Modell nachgerechnet); in der Übersicht "
+        f"[Steuern und Abgaben](steuern.html) stehen {steuern_kennzahl_text(steuern_laden())}"
     )
 
 
@@ -733,6 +837,9 @@ def main() -> None:
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
     pruefungen.sort(key=lambda e: e["sort_key"])
     befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
+    steuer_zeilen = steuern_laden()
+    modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
+    steuern_tabellen = steuern_html(steuer_zeilen, modul_seiten)
 
     for quelle, ausgabe, _ in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
@@ -741,6 +848,9 @@ def main() -> None:
         text = text.replace("<!-- FRAGEN -->", themen_karten_md(fragen, ("Fragenseite", "Fragenseiten")))
         text = text.replace("<!-- FAELLE -->", themen_karten_md(faelle, ("Fall", "Fälle")))
         text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
+        text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
+        text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
+        text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:

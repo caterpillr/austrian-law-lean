@@ -59,5 +59,72 @@ if grep -rlE "^(public )?import AustrianLawLean\.Praxisfaelle\." AustrianLawLean
   echo "Praxisfall außerhalb von AustrianLawLean/Praxisfaelle/ importiert (siehe oben)"
   fail=1
 fi
+# 6. Steuern-Übersicht (PLAN AP 112, site/steuern.json): Jede Zeile hat die neun Felder, einen eindeutigen Namen, eine
+#    Gruppe aus der festen Liste `STEUER_GRUPPEN` in site/build.py, eine `quelle` und mindestens eine `grundlage`
+#    mit `kurz`, `norm` und https-`url`. Jede genannte Moduldatei besteht und ist in AustrianLawLean.lean importiert;
+#    ein `satzname` (nur mit Modul) kommt als `theorem`, `def`, `abbrev` oder `lemma` in einer der genannten Dateien vor.
+python3 - <<'PY' || fail=1
+import ast, json, re, sys
+from pathlib import Path
+
+felder = {"name", "gruppe", "erhebung", "grundlage", "satz", "module", "satzname", "anmerkung", "quelle"}
+gruppen = None
+for knoten in ast.parse(Path("site/build.py").read_text(encoding="utf-8")).body:
+    if isinstance(knoten, ast.Assign) and any(getattr(z, "id", "") == "STEUER_GRUPPEN" for z in knoten.targets):
+        gruppen = ast.literal_eval(knoten.value)
+if not gruppen:
+    sys.exit("site/build.py: STEUER_GRUPPEN fehlt")
+importiert = set(re.findall(r"^(?:public )?import (AustrianLawLean\.\S+)$",
+                            Path("AustrianLawLean.lean").read_text(encoding="utf-8"), re.M))
+fehler, namen = [], set()
+zeilen = json.loads(Path("site/steuern.json").read_text(encoding="utf-8"))
+if not isinstance(zeilen, list) or not zeilen:
+    sys.exit("site/steuern.json: keine Liste von Zeilen")
+for i, z in enumerate(zeilen):
+    wo = f"site/steuern.json Zeile {i + 1} ({z.get('name') if isinstance(z, dict) else '?'})"
+    if not isinstance(z, dict) or set(z) != felder:
+        fehler.append(f"{wo}: Felder sind nicht genau {sorted(felder)}")
+        continue
+    if not isinstance(z["name"], str) or not z["name"].strip() or z["name"] in namen:
+        fehler.append(f"{wo}: Name leer oder doppelt")
+    namen.add(z["name"])
+    if z["gruppe"] not in gruppen:
+        fehler.append(f"{wo}: Gruppe '{z['gruppe']}' nicht in der festen Liste")
+    if not isinstance(z["quelle"], str) or not z["quelle"].strip():
+        fehler.append(f"{wo}: quelle fehlt")
+    g = z["grundlage"]
+    if not isinstance(g, list) or not g:
+        fehler.append(f"{wo}: grundlage fehlt")
+        g = []
+    for e in g:
+        if (not isinstance(e, dict) or not all(isinstance(e.get(k), str) and e[k].strip() for k in ("kurz", "norm", "url"))
+                or not e["url"].startswith("https://")):
+            fehler.append(f"{wo}: grundlage braucht kurz, norm und eine https-url")
+    for k in ("erhebung", "satz", "satzname"):
+        if z[k] is not None and not (isinstance(z[k], str) and z[k].strip()):
+            fehler.append(f"{wo}: {k} ist weder null noch Text")
+    if not isinstance(z["anmerkung"], str):
+        fehler.append(f"{wo}: anmerkung ist kein Text")
+    texte = []
+    if not isinstance(z["module"], list):
+        fehler.append(f"{wo}: module ist keine Liste")
+        continue
+    for m in z["module"]:
+        d = Path(m) if isinstance(m, str) else None
+        if d is None or d.suffix != ".lean" or d.parts[:1] != ("AustrianLawLean",) or not d.is_file():
+            fehler.append(f"{wo}: Modul {m} gibt es nicht")
+            continue
+        if ".".join(d.with_suffix("").parts) not in importiert:
+            fehler.append(f"{wo}: Modul {m} ist nicht in AustrianLawLean.lean importiert")
+        texte.append(d.read_text(encoding="utf-8"))
+    if z["satzname"]:
+        muster = re.compile(r"^\s*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|def|abbrev|lemma)\s+(?:[A-Za-z0-9_.]+\.)?"
+                            + re.escape(z["satzname"]) + r"(?![A-Za-z0-9_'])", re.M)
+        if not any(muster.search(t) for t in texte):
+            fehler.append(f"{wo}: satzname '{z['satzname']}' kommt in den genannten Modulen nicht als theorem/def vor")
+for f in fehler:
+    print(f)
+sys.exit(1 if fehler else 0)
+PY
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

@@ -1,0 +1,1919 @@
+[
+ {
+  "name": "Einkommensteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274820/NOR40274820.html"
+   },
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 33",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279893/NOR40279893.html"
+   }
+  ],
+  "satz": "Progressiver Stufentarif nach § 33 Abs 1: bis 13 539 Euro 0 %, darüber bis 21 992 Euro 20 %, bis 36 458 Euro 30 %, bis 70 365 Euro 40 %, bis 104 859 Euro 48 % (weitere Stufen und Anmerkungen zu den Fassungen im Gesetz) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EStG/Tarif.lean"
+  ],
+  "satzname": "tarif2026",
+  "anmerkung": "Steuerpflichtig sind natürliche Personen (§ 1 Abs 1). Lohnsteuer und Kapitalertragsteuer sind Erhebungsformen derselben Steuer.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Abgabenart „Einkommensteuer“); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Veranlagte Einkommensteuer)"
+ },
+ {
+  "name": "Lohnsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "Erhebungsform der Einkommensteuer: Die Steuer wird vom Arbeitslohn abgezogen (§ 47 Abs 1 EStG); der Ertrag zählt zur Einkommensteuer (FAG 2024 § 10 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 47 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40230861/NOR40230861.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/EStG/Lohnsteuer.lean",
+   "AustrianLawLean/EStG/Sonderzahlungen.lean"
+  ],
+  "satzname": "rechne",
+  "anmerkung": "Der Tarif ist der der Einkommensteuer (§ 33 EStG).",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Abgabenart „Lohnsteuer“); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Lohnsteuer); EStG § 47 (RIS NOR40230861)"
+ },
+ {
+  "name": "Körperschaftsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "KStG 1988",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254333/NOR40254333.html"
+   },
+   {
+    "kurz": "KStG 1988",
+    "norm": "§ 22 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269396/NOR40269396.html"
+   }
+  ],
+  "satz": "23 % für die Kalenderjahre ab 2024 (§ 22 Abs 1 KStG; 2023: 24 %) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Steuerpflichtig sind Körperschaften (§ 1 Abs 1). Für Privatstiftungen nennt § 22 Abs 2 KStG eigene Sätze.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Körperschaftsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Körperschaftsteuer)"
+ },
+ {
+  "name": "Mindestkörperschaftsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3) (als Teil der Körperschaftsteuer)",
+  "grundlage": [
+   {
+    "kurz": "KStG 1988",
+    "norm": "§ 24 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269397/NOR40269397.html"
+   }
+  ],
+  "satz": "5 % eines Viertels der gesetzlichen Mindesthöhe des Grund- oder Stammkapitals je volles Kalendervierteljahr der unbeschränkten Steuerpflicht (§ 24 Abs 1 KStG) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+  ],
+  "satzname": "mindeststeuer",
+  "anmerkung": "Die Anrechnung der Mindeststeuer auf die Körperschaftsteuer steht im Modul.",
+  "quelle": "KStG § 24 (RIS NOR40269397); FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Körperschaftsteuer)"
+ },
+ {
+  "name": "Kapitalertragsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "Erhebungsform der Einkommensteuer: Steuerabzug bei inländischen Einkünften aus Kapitalvermögen (§ 93 Abs 1 EStG); der Ertrag zählt zur Einkommensteuer (FAG 2024 § 10 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 93 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254915/NOR40254915.html"
+   },
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 27a Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263362/NOR40263362.html"
+   }
+  ],
+  "satz": "besonderer Steuersatz 25 % bei Geldeinlagen und nicht verbrieften sonstigen Geldforderungen bei Kreditinstituten, sonst 27,5 % (§ 27a Abs 1 EStG) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EStG/Kapitalertraege.lean",
+   "AustrianLawLean/EStG/KryptoAbzug.lean"
+  ],
+  "satzname": "kest",
+  "anmerkung": "Das BMF-Verzeichnis führt mehrere Abgabenarten der Kapitalertragsteuer (auf Zinsen, auf Wertsteigerungen und Derivate, auf Kryptowährungen); sie sind hier eine Zeile.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Kapitalertragsteuer, KESt auf Zinsen, KESt Kryptowährung); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Kapitalertragsteuer); EStG § 93 (RIS NOR40254915)"
+ },
+ {
+  "name": "Immobilienertragsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "Besonderer Steuersatz der Einkommensteuer auf Grundstücksveräußerungen (§ 30a Abs 1 EStG); Aufkommen als Einkommensteuer (FAG 2024 § 10 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 30",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html"
+   },
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 30a Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40174041/NOR40174041.html"
+   }
+  ],
+  "satz": "besonderer Steuersatz 30 % der Einkünfte aus der Veräußerung von Grundstücken (§ 30a Abs 1 EStG) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EStG/Immobilienertragsteuer.lean"
+  ],
+  "satzname": "steuerbetrag",
+  "anmerkung": "Die Regelbesteuerung auf Antrag nach § 30a Abs 2 steht im Gesetz.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Immobilienertragsteuer); EStG § 30a (RIS NOR40174041)"
+ },
+ {
+  "name": "Abzugsteuer bei beschränkter Steuerpflicht",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "Die Einkommensteuer beschränkt Steuerpflichtiger wird durch Steuerabzug erhoben (§ 99 Abs 1 EStG); Aufkommen als Einkommensteuer (FAG 2024 § 10 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 99 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274901/NOR40274901.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Betrifft zum Beispiel Vergütungen an im Ausland ansässige Künstler und Sportler (§ 99 Abs 1 Z 1). Der Körperschaftsteuer-Abzug (Abgabenart „Körperschaftsteuer im Abzugswege“) steht im BMF-Verzeichnis, wurde hier nicht eigens gelesen.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Einkommensteuer im Abzugswege von beschränkt steuerpflichtigen Einkünften); EStG § 99 (RIS NOR40274901)"
+ },
+ {
+  "name": "Globale Mindeststeuer (Mindestbesteuerungsgesetz)",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3) (die „Mindeststeuer“)",
+  "grundlage": [
+   {
+    "kurz": "MinBestG",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273513/NOR40273513.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Setzt die Richtlinie (EU) 2022/2523 um (§ 1 Abs 1 Z 1); Steuerpflichtig sind große Unternehmensgruppen. Die Höhe der Mindeststeuer wurde nicht gelesen.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Mindeststeuer); MinBestG § 1 (RIS NOR40273513)"
+ },
+ {
+  "name": "Stabilitätsabgabe (Banken)",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124206/NOR40124206.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190064/NOR40190064.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegt der Betrieb von Kreditinstituten mit Konzession nach dem BWG (§ 1). Bemessungsgrundlage ist die durchschnittliche unkonsolidierte Bilanzsumme abzüglich bestimmter Beträge (§ 2 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Stabilitätsabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Stabilitätsabgabe)"
+ },
+ {
+  "name": "Energiekrisenbeitrag-Strom",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "ausschließliche Bundesabgabe (§ 1 Abs 2 EKBSG)",
+  "grundlage": [
+   {
+    "kurz": "EKBSG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268819/NOR40268819.html"
+   },
+   {
+    "kurz": "EKBSG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269945/NOR40269945.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegt die Veräußerung von im Inland erzeugtem Strom aus den in § 1 Abs 1 genannten Quellen durch den Stromerzeuger.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Energiekrisenbeitrag/Strom); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energiekrisenbeitrag); EKB-S § 1 (RIS NOR40268819)"
+ },
+ {
+  "name": "Energiekrisenbeitrag-fossile Energieträger",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "ausschließliche Bundesabgabe (§ 1 Abs 2 EKBFG)",
+  "grundlage": [
+   {
+    "kurz": "EKBFG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268834/NOR40268834.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Erhebungszeiträume nach § 1 Abs 3 Z 1: das zweite Kalenderhalbjahr 2022 bis einschließlich das Kalenderjahr 2029 (mit der dort genannten Lücke für das erste Quartal 2025).",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Energiekrisenbeitrag/fossil); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energiekrisenbeitrag); EKB-F § 1 (RIS NOR40268834)"
+ },
+ {
+  "name": "Digitalsteuer",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 1)",
+  "grundlage": [
+   {
+    "kurz": "DiStG 2020",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218640/NOR40218640.html"
+   },
+   {
+    "kurz": "DiStG 2020",
+    "norm": "§ 3 Abs 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218642/NOR40218642.html"
+   }
+  ],
+  "satz": "5 % der Bemessungsgrundlage (§ 3 Abs 2 DiStG 2020) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Digitalsteuer unterliegen Onlinewerbeleistungen, die von Onlinewerbeleistern im Inland gegen Entgelt erbracht werden (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Digitalsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Digitalsteuer)"
+ },
+ {
+  "name": "Abgabe von Zuwendungen",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 1)",
+  "grundlage": [
+   {
+    "kurz": "Abgabe von Zuwendungen",
+    "norm": "Art 2 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40141488/NOR40141488.html"
+   }
+  ],
+  "satz": "15 vH der zugewendeten Beträge (Art 2 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Betrifft Zuwendungen von Interessenvertretungen mit freiwilliger Mitgliedschaft an politische Parteien und diesen nahestehende Organisationen.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Abgabe von Zuwendungen); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgabe von Zuwendungen)"
+ },
+ {
+  "name": "Abgabe von land- und forstwirtschaftlichen Betrieben",
+  "gruppe": "Steuern vom Einkommen und Ertrag",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 1)",
+  "grundlage": [
+   {
+    "kurz": "Abgabe von land- und forstwirtschaftlichen Betrieben",
+    "norm": "Art I § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12043569/NOR12043569.html"
+   },
+   {
+    "kurz": "Abgabe von land- und forstwirtschaftlichen Betrieben",
+    "norm": "Art I § 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40137508/NOR40137508.html"
+   }
+  ],
+  "satz": "600 vH der Bemessungsgrundlage ab 1. 1. 2013 (Art I § 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegen land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes (Art I § 1 Z 1).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Beiträge/Abgabe v. land- u. forstw. Betr.); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgabe von land- und forstwirtschaftlichen Betrieben)"
+ },
+ {
+  "name": "Umsatzsteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273698/NOR40273698.html"
+   },
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278068/NOR40278068.html"
+   }
+  ],
+  "satz": "Regelsatz 20 % der Bemessungsgrundlage (§ 10 Abs 1); ermäßigte Sätze in § 10 Abs 1a und den folgenden Absätzen – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/UStG/Steuersatz.lean",
+   "AustrianLawLean/UStG/Kleinunternehmer.lean",
+   "AustrianLawLean/UStG/Vorsteuer.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Das Verzeichnis der Finanzverwaltung führt mehrere Abgabenarten der Umsatzsteuer (Fahrzeugeinzelbesteuerung, OSS, IOSS); sie sind hier eine Zeile.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Umsatzsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Umsatzsteuer)"
+ },
+ {
+  "name": "Einfuhrumsatzsteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3) (als Umsatzsteuer)",
+  "grundlage": [
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 1 Abs 1 Z 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273698/NOR40273698.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Umsatzsteuer unterliegt die Einfuhr von Gegenständen (Einfuhrumsatzsteuer, § 1 Abs 1 Z 3); der Steuersatz richtet sich nach § 10.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Einfuhrumsatzsteuer); UStG § 1 (RIS NOR40273698)"
+ },
+ {
+  "name": "Grunderwerbsteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "GrEStG 1987",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269926/NOR40269926.html"
+   },
+   {
+    "kurz": "GrEStG 1987",
+    "norm": "§ 7 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273540/NOR40273540.html"
+   }
+  ],
+  "satz": "beim unentgeltlichen Erwerb 0,5 % für die ersten 250 000 Euro, 2 % für die nächsten 150 000 Euro, darüber 3,5 % des Grundstückswerts (§ 7 Abs 1 Z 2 lit a) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GrEStG/Steuer.lean",
+   "AustrianLawLean/GrEStG/Anteile.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Für entgeltliche Erwerbe und Sonderfälle gilt § 7 Abs 1 Z 3 und folgende.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Grunderwerbsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Grunderwerbsteuer)"
+ },
+ {
+  "name": "Bodenwertabgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "BWAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013786/NOR40013786.html"
+   },
+   {
+    "kurz": "BWAG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40013787/NOR40013787.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/BWAG/Abgabe.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Abgabe auf unbebaute Grundstücke; sie ist nach dem Wortlaut von § 4 Abs 1 für das Kalenderjahr 1961 mit 2 vom Hundert des Einheitswerts bestimmt, die weitere Festsetzung steht im Modul.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Bodenwertabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Bodenwertabgabe)"
+ },
+ {
+  "name": "Versicherungssteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "VersStG 1953",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105889/NOR40105889.html"
+   },
+   {
+    "kurz": "VersStG 1953",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268816/NOR40268816.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Bemessungsgrundlage ist regelmäßig das Versicherungsentgelt (§ 5 Abs 1 Z 1); die Steuersätze stehen nach Versicherungsart gestaffelt in § 5 und wurden hier nicht einzeln gelesen.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Versicherungssteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Versicherungssteuer)"
+ },
+ {
+  "name": "Motorbezogene Versicherungssteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "VersStG 1953",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268817/NOR40268817.html"
+   }
+  ],
+  "satz": "für jeden Monat des Bestehens einer Kfz-Haftpflichtversicherung nach Antrieb, Leistung und Zulassungsdatum gestaffelt, etwa 0,50 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung bei Krafträdern der Klassen L1e bis L5e mit rein elektrischem Antrieb (§ 6 Abs 1 Z 1 lit a) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/VersStG/Motorbezogen.lean"
+  ],
+  "satzname": "steuerMonat",
+  "anmerkung": "Bei der Kfz-Haftpflichtversicherung erhöht sich die Versicherungssteuer um die motorbezogene Versicherungssteuer (§ 6 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Motorbezogene Versicherungssteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Motorbezogene Versicherungssteuer)"
+ },
+ {
+  "name": "Kraftfahrzeugsteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "KfzStG 1992",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268811/NOR40268811.html"
+   },
+   {
+    "kurz": "KfzStG 1992",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273400/NOR40273400.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Besteuert werden Kraftfahrzeuge mit mehr als 3,5 Tonnen höchstem zulässigem Gesamtgewicht, Zugmaschinen und Motorkarren (§ 1 Abs 1 Z 1 lit a und b) sowie die in § 1 weiter genannten Fälle. Die Steuer je Monat steht in § 5 Abs 1.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Kraftfahrzeugsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Kraftfahrzeugsteuer)"
+ },
+ {
+  "name": "Normverbrauchsabgabe (NoVA)",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "NoVAG 1991",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273764/NOR40273764.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/NoVAG/Abgabe.lean",
+   "AustrianLawLean/NoVAG/Tarif.lean"
+  ],
+  "satzname": "steuerPkw",
+  "anmerkung": "Das Verzeichnis führt auch die NoVA bei Eigenimport; sie ist hier mit eingeschlossen.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Normverbrauchsabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Normverbrauchsabgabe)"
+ },
+ {
+  "name": "Flugabgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "FlugAbgG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124217/NOR40124217.html"
+   },
+   {
+    "kurz": "FlugAbgG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124218/NOR40124218.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegt der Abflug eines Passagiers von einem inländischen Flughafen mit einem motorisierten Luftfahrzeug (§ 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Flugabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Flugabgabe)"
+ },
+ {
+  "name": "Stiftungseingangssteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "StiftEG",
+    "norm": "§ 2 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269910/NOR40269910.html"
+   }
+  ],
+  "satz": "3,5 vH der Zuwendungen; 25 vH, wenn die Voraussetzungen des § 2 Abs 1 lit a oder b nicht erfüllt sind – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/StiftEG/Eingangssteuer.lean",
+   "AustrianLawLean/StiftEG/Fassungen.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Steuer auf unentgeltliche Zuwendungen an Stiftungen; ersetzt in diesem Bereich die Schenkungssteuer (siehe Gruppe „Abgeschaffte Abgaben“).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Stiftungseingangssteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Stiftungseingangsteuer)"
+ },
+ {
+  "name": "Paketsteuer",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "Budgetbegleitgesetz 2027-2028 (BGBl. I Nr. 62/2026)",
+    "norm": "Art 44 (PakStG) § 1 und § 3 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_I_62/BGBLA_2026_I_62.html"
+   }
+  ],
+  "satz": "2 Euro pro zugestelltem Paket (§ 3 Abs 1 PakStG, BGBl. I Nr. 62/2026)",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Tritt mit 1. Oktober 2026 in Kraft (§ 17 PakStG); im konsolidierten Bundesrecht (RIS) war das Gesetz am 7. 12. 2026 noch nicht abrufbar, der Wortlaut stammt aus dem Bundesgesetzblatt.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Paketsteuer); BGBl. I Nr. 62/2026 Art 44 (RIS BgblAuth)"
+ },
+ {
+  "name": "Werbeabgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "WerbeAbgG 2000",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273625/NOR40273625.html"
+   },
+   {
+    "kurz": "WerbeAbgG 2000",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40007901/NOR40007901.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegen Werbeleistungen gegen Entgelt im Inland (§ 1 Abs 1), etwa Werbeeinschaltungen in Druckwerken, Hörfunk und Fernsehen (§ 1 Abs 2).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Werbeabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Werbeabgabe)"
+ },
+ {
+  "name": "Glücksspielabgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (ausgenommen die Bundesautomaten- und VLT-Abgabe)",
+  "grundlage": [
+   {
+    "kurz": "GSpG",
+    "norm": "§ 57 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269942/NOR40269942.html"
+   }
+  ],
+  "satz": "17,5 vH vom Einsatz bei Ausspielungen, an denen die Teilnahme vom Inland aus erfolgt (§ 57 Abs 1); für elektronische Lotterien und Sonderfälle andere Sätze in § 57 Abs 2 bis 4 – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabenschuld entsteht nach § 59.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Glücksspielabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgaben nach dem Glücksspielgesetz)"
+ },
+ {
+  "name": "Bundesautomaten- und VLT-Abgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "Zuschlagsabgabe (FAG 2024 § 15 Abs 1); die Länder (Gemeinden) dürfen Zuschläge bis 150 % einheben, die der Bund überweist (§ 15 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "GSpG",
+    "norm": "§ 57 Abs 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269942/NOR40269942.html"
+   }
+  ],
+  "satz": "11 vH der um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen bei Glücksspielautomaten (landesrechtliche Bewilligung) und Video-Lotterie-Terminals (§ 57 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Teil der Glücksspielabgaben des GSpG (§ 57).",
+  "quelle": "FAG 2024 § 15 (RIS NOR40258543); GSpG § 57 (RIS NOR40269942)"
+ },
+ {
+  "name": "Konzessionsabgabe (Glücksspiel)",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "GSpG",
+    "norm": "§ 17",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269941/NOR40269941.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Konzessionär hat sie für die Überlassung des Rechts zur Durchführung der Glücksspiele zu entrichten (§ 17 Abs 1); die Sätze stehen in § 17 Abs 3.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Konzessionsabgabe); BMF, Verzeichnis der Abgabenarten (Konzessionsabgabe); GSpG § 17 (RIS NOR40269941)"
+ },
+ {
+  "name": "Spielbankabgabe",
+  "gruppe": "Steuern vom Umsatz, Verkehr und Vermögen",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "GSpG",
+    "norm": "§ 28",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217904/NOR40217904.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Konzessionär hat sie zu entrichten; Bemessungsgrundlage sind die Jahresbruttospieleinnahmen eines Spielbankbetriebs (§ 28 Abs 1 und 2). Das Modul GSpG/Spielbank behandelt Zutritt und Haftung, nicht die Abgabe.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Spielbankabgabe); BMF, Verzeichnis der Abgabenarten (Spielbankabgabe); GSpG § 28 (RIS NOR40217904)"
+ },
+ {
+  "name": "Mineralölsteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "MinStG 2022",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240627/NOR40240627.html"
+   },
+   {
+    "kurz": "MinStG 2022",
+    "norm": "§ 3 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240630/NOR40240630.html"
+   }
+  ],
+  "satz": "für 1 000 l Benzin mit einem Gehalt an biogenen Stoffen von mindestens 46 l und höchstens 10 mg/kg Schwefel 482 Euro, sonst 515 Euro (§ 3 Abs 1 Z 1); weitere Sätze für andere Mineralöle im Gesetz – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Steuer wird auf Mineralöl, Kraftstoffe und Heizstoffe erhoben, die im Steuergebiet hergestellt oder eingebracht werden (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Mineralölsteuer)"
+ },
+ {
+  "name": "Tabaksteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "TabStG 2022",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273468/NOR40273468.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Tabakwaren und tabakverwandte Produkte, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1). Die Sätze stehen in § 3 ff und wurden hier nicht eigens gelesen.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Tabaksteuer)"
+ },
+ {
+  "name": "Alkoholsteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "AlkStG 2022",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240780/NOR40240780.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Alkohol und alkoholhaltige Waren, die im Steuergebiet hergestellt oder eingebracht werden, unterliegen der Verbrauchsteuer (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Alkoholsteuer)"
+ },
+ {
+  "name": "Biersteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240559/NOR40240559.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 3 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240562/NOR40240562.html"
+   }
+  ],
+  "satz": "2 Euro je Hektoliter und Grad Plato (§ 3 Abs 1); ermäßigter Satz für kleine unabhängige Brauereien nach § 3 Abs 3 und 5 – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Bier, das im Steuergebiet hergestellt oder eingebracht wird, unterliegt der Verbrauchsteuer (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Biersteuer)"
+ },
+ {
+  "name": "Schaumweinsteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "SchaumwStG 1995",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217726/NOR40217726.html"
+   },
+   {
+    "kurz": "SchaumwStG 1995",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223545/NOR40223545.html"
+   }
+  ],
+  "satz": "0 Euro je Hektoliter Schaumwein (§ 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Satz ist im Gesetz mit 0 Euro bestimmt; die FAG 2024 nennt die Steuer weiterhin als gemeinschaftliche Bundesabgabe.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); SchaumwStG 1995 § 3 (RIS NOR40223545)"
+ },
+ {
+  "name": "Zwischenerzeugnissteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "SchaumwStG 1995",
+    "norm": "§ 40 Abs 1 bis 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40223547/NOR40223547.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Zwischenerzeugnisse sind Erzeugnisse der Positionen 2204 bis 2206 der Kombinierten Nomenklatur mit einem Alkoholgehalt von mehr als 1,2 % vol bis 22 % vol (§ 40); der Steuersatz wurde hier nicht gelesen.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Zwischenerzeugnissteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Zwischenerzeugnissteuer)"
+ },
+ {
+  "name": "Elektrizitätsabgabe",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "ElAbgG",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40241795/NOR40241795.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegen unter anderem die Lieferung und der Verbrauch elektrischer Energie im Steuergebiet (§ 1 Abs 1); die Abgabe wird monatlich selbst berechnet (§ 5 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Elektrizitätsabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
+ },
+ {
+  "name": "Erdgasabgabe",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "ErdgasAbgG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254822/NOR40254822.html"
+   },
+   {
+    "kurz": "ErdgasAbgG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254823/NOR40254823.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Erdgas im Sinn des Gesetzes sind Erdgas der Unterposition 2711 21 00, Biogas und Wasserstoff (§ 2 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Erdgasabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
+ },
+ {
+  "name": "Kohleabgabe",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "gemeinschaftliche Bundesabgabe (FAG 2024 § 10 Abs 1): Der Ertrag wird zwischen Bund, Ländern und Gemeinden geteilt, die Einhebungskosten trägt der Bund (§ 10 Abs 2 und 3)",
+  "grundlage": [
+   {
+    "kurz": "KohleAbgG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043726/NOR40043726.html"
+   },
+   {
+    "kurz": "KohleAbgG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40054350/NOR40054350.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Kohle im Sinn des Gesetzes sind Waren der Positionen 2701, 2702 und 2704 der Kombinierten Nomenklatur (§ 2 Abs 1).",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Kohleabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Energieabgaben)"
+ },
+ {
+  "name": "Altlastensanierungsbeitrag",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Altlastenbeitrag)",
+  "grundlage": [
+   {
+    "kurz": "ALSAG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279921/NOR40279921.html"
+   },
+   {
+    "kurz": "ALSAG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40261231/NOR40261231.html"
+   }
+  ],
+  "satz": "Beispiel § 6 Abs 1: für Aushubmaterial, Baurestmassen und bestimmte mineralische Abfälle ab 1. 1. 2025 10,60 Euro je angefangene Tonne, für alle übrigen Abfälle 100,10 Euro (Sätze für Deponien in § 6 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Beitragspflichtige Tätigkeiten nennt § 3 Abs 1 (zum Beispiel das Ablagern von Abfällen).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Altlastenbeitrag); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Altlastenbeitrag); ALSAG § 6 (RIS NOR40261231)"
+ },
+ {
+  "name": "CO2-Bepreisung (nationaler Emissionszertifikatehandel)",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 1) („Bepreisung von Treibhausgasemissionen gemäß dem NEHG 2022“)",
+  "grundlage": [
+   {
+    "kurz": "NEHG 2022",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279927/NOR40279927.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz führt den nationalen Zertifikatehandel für Treibhausgasemissionen stufenweise ein (§ 1: Ziel). Preis und Menge der Zertifikate wurden nicht gelesen. Ob die Zertifikatspflicht eine Abgabe im Sinn der BAO ist, wurde nicht geprüft; die FAG 2024 führt die Bepreisung unter den ausschließlichen Bundesabgaben.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Nationaler Emissionszertifikatehandel)"
+ },
+ {
+  "name": "Ein- und Ausfuhrzölle",
+  "gruppe": "Zölle",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 3)",
+  "grundlage": [
+   {
+    "kurz": "ZollR-DG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178619/NOR40178619.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht und sind hier nicht erfasst.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); ZollR-DG § 1 (RIS NOR40178619)"
+ },
+ {
+  "name": "Stempelgebühren (feste Gebühren für Schriften und Amtshandlungen)",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Stempel- und Rechtsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 14",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html"
+   }
+  ],
+  "satz": "Beispiel Tarifpost 1: amtliche Abschriften 21 Euro je Bogen (§ 14 TP 1 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GebG/Reisedokumente.lean"
+  ],
+  "satzname": "gebuehrCent",
+  "anmerkung": "Das Modul behandelt nur die Gebühren für Reisedokumente (§ 14 TP 9).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Gebühren); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben)"
+ },
+ {
+  "name": "Gebühren für Rechtsgeschäfte (Rechtsgebühren)",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Stempel- und Rechtsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 33",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273691/NOR40273691.html"
+   }
+  ],
+  "satz": "Beispiele: Bestandverträge (TP 5) 1 v.H. des Werts, beim Jagdpachtvertrag 2 v.H. (§ 33 TP 5 Abs 1); Annahmeverträge (TP 1) 1 vH des Vermögens über 22 000 Euro – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GebG/Mietvertrag.lean"
+  ],
+  "satzname": "gebuehr",
+  "anmerkung": "Die Tarifposten stehen in § 33. Das Modul behandelt die Gebühr für Bestandverträge (Mietverträge).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Gebühren, Gebühren Bestandverträge); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben)"
+ },
+ {
+  "name": "Wettgebühr",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Stempel- und Rechtsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 33 TP 17 Abs 1 Z 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273691/NOR40273691.html"
+   }
+  ],
+  "satz": "5 vH vom Wetteinsatz bei im Inland abgeschlossenen Wetten, die nicht dem GSpG unterliegen, wenn zumindest eine mitwirkende Person Unternehmer im Sinn des § 2 Abs 2 GSpG ist (§ 33 TP 17 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Eine der Tarifposten für Glücksverträge.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Wettgebühren)"
+ },
+ {
+  "name": "Gerichtsgebühren: Pauschalgebühr in Zivilverfahren",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Gerichts- und Justizverwaltungsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "GGG",
+    "norm": "Art 1 § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40144778/NOR40144778.html"
+   },
+   {
+    "kurz": "GGG",
+    "norm": "Tarifpost 1 (Dokument Art 1 § 32)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280379/NOR40280379.html"
+   }
+  ],
+  "satz": "Pauschalgebühr in zivilgerichtlichen Verfahren erster Instanz nach dem Streitwert: bis 150 Euro 25 Euro, über 150 bis 300 Euro 48 Euro, über 300 bis 700 Euro 68 Euro (Tarifpost 1 I, weitere Stufen im Gesetz) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+  ],
+  "satzname": "pauschalgebuehr",
+  "anmerkung": "Gegenstand der Gerichts- und Justizverwaltungsgebühren ist die Inanspruchnahme der Tätigkeit der Gerichte, Staatsanwaltschaften und Justizverwaltungsbehörden (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben); GGG Art 1 § 1 (RIS NOR40144778)"
+ },
+ {
+  "name": "Gerichtsgebühren: Eintragungsgebühr im Grundbuch",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Gerichts- und Justizverwaltungsgebühren)",
+  "grundlage": [
+   {
+    "kurz": "GGG",
+    "norm": "Art 1 § 26",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232522/NOR40232522.html"
+   },
+   {
+    "kurz": "GGG",
+    "norm": "Art 1 § 26a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243698/NOR40243698.html"
+   },
+   {
+    "kurz": "GGG",
+    "norm": "Tarifpost 9 (Dokument Art 1 § 32)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280379/NOR40280379.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
+   "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean"
+  ],
+  "satzname": "eigentum",
+  "anmerkung": "Die Gebühr fällt bei der Eintragung des Eigentumsrechts und des Pfandrechts an (§ 26); für den Erwerb von Todes wegen gilt die Begünstigung nach § 26a.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); GGG Art 1 § 26 (RIS NOR40232522); BMF, Verzeichnis der Abgabenarten (Gerichtliche Eintragungsgebühr)"
+ },
+ {
+  "name": "Konsulargebühren",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2)",
+  "grundlage": [
+   {
+    "kurz": "KGG 1992",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269416/NOR40269416.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für Amtshandlungen österreichischer Vertretungsbehörden in konsularischen Angelegenheiten sind Konsulargebühren nach dem Gesetz und dem Konsulargebührentarif zu entrichten (§ 1 Abs 1).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); KGG 1992 § 1 (RIS NOR40269416)"
+ },
+ {
+  "name": "Eingabengebühr beim Verfassungsgerichtshof",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2)",
+  "grundlage": [
+   {
+    "kurz": "VfGG 1953",
+    "norm": "§ 17a Z 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270777/NOR40270777.html"
+   }
+  ],
+  "satz": "340 Euro für Anträge nach § 15 Abs 1 VfGG einschließlich der Beilagen (§ 17a Z 1); Valorisierung durch Verordnung vorgesehen – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Eine der Eingabengebühren der Höchstgerichte.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Eingabengebühren nach dem VfGG); VfGG § 17a (RIS NOR40270777)"
+ },
+ {
+  "name": "Eingabengebühr beim Verwaltungsgerichtshof",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2)",
+  "grundlage": [
+   {
+    "kurz": "VwGG",
+    "norm": "§ 24",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235322/NOR40235322.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gebührenpflicht für Schriftsätze steht in § 24 VwGG; die Höhe wurde hier nicht gelesen.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Eingabengebühren nach dem VwGG); VwGG § 24 (RIS NOR40235322)"
+ },
+ {
+  "name": "Bundesverwaltungsabgaben",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "Teil der „gebührenartigen Einnahmen der einzelnen Zweige der unmittelbaren Bundesverwaltung“ (FAG 2024 § 9 Z 2: ausschließliche Bundesabgabe)",
+  "grundlage": [
+   {
+    "kurz": "AVG 1991",
+    "norm": "§ 78 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40148235/NOR40148235.html"
+   },
+   {
+    "kurz": "BVwAbgV 1983",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12060862/NOR12060862.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Den Parteien können für die Verleihung von Berechtigungen oder sonstige wesentlich in ihrem Privatinteresse liegende Amtshandlungen Bundesverwaltungsabgaben auferlegt werden (§ 78 Abs 1 AVG); die Sätze enthält die Bundesverwaltungsabgabenverordnung 1983.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben); AVG § 78 (RIS NOR40148235)"
+ },
+ {
+  "name": "Verwaltungskostenbeitrag für Auskunftsbescheide",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Verwaltungskostenbeitrag gemäß § 118 BAO)",
+  "grundlage": [
+   {
+    "kurz": "BAO",
+    "norm": "§ 118",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254848/NOR40254848.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Beitrag fällt für Auskunftsbescheide an (§ 118 BAO); die Höhe wurde hier nicht gelesen.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Verwaltungskostenbeitrag); BAO § 118 (RIS NOR40254848)"
+ },
+ {
+  "name": "Maut und Vignette (Bundesstraßen-Mautgesetz)",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "BStMG 2002",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272732/NOR40272732.html"
+   },
+   {
+    "kurz": "BStMG 2002",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256514/NOR40256514.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/BStMG/Vignette.lean",
+   "AustrianLawLean/BStMG/Mautschuldner.lean"
+  ],
+  "satzname": "jahresvignette",
+  "anmerkung": "Die Benützung von Mautstrecken mit mehrspurigen Kraftfahrzeugen über 3,5 Tonnen unterliegt der fahrleistungsabhängigen Maut (§ 6); für leichtere Fahrzeuge gilt die zeitabhängige Maut (Vignette). Die FAG 2024 nennt eine „Straßenbenützungsabgabe“ (§ 9 Z 2); ob die Maut darunter fällt, wurde nicht entschieden.",
+  "quelle": "BStMG § 1 und § 6 (RIS NOR40272732, NOR40256514); FAG 2024 § 9 (RIS NOR40258537) (Straßenbenützungsabgabe, nicht gleichgesetzt)"
+ },
+ {
+  "name": "Abgabe für ein Wunschkennzeichen",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 2) (Verkehrssicherheitsabgabe nach § 48a Abs 3 KFG)",
+  "grundlage": [
+   {
+    "kurz": "KFG 1967",
+    "norm": "§ 48a Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277029/NOR40277029.html"
+   }
+  ],
+  "satz": "200 Euro für die Zuweisung oder Reservierung eines Wunschkennzeichens (§ 48a Abs 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KFG/Kennzeichen.lean"
+  ],
+  "satzname": "abgabeCent",
+  "anmerkung": "Bei Abweisung oder Zurückziehung des Antrags ist die Abgabe zurückzuzahlen (§ 48a Abs 3).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Verkehrssicherheitsabgabe); KFG § 48a (RIS NOR40277029)"
+ },
+ {
+  "name": "Studienbeitrag",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "UG",
+    "norm": "§ 91",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html"
+   }
+  ],
+  "satz": "363,36 Euro je Semester bei Überschreiten der Studienzeit um mehr als zwei Semester (§ 91 Abs 1); 726,72 Euro je Semester für Drittstaatsangehörige mit Aufenthaltsberechtigung für Studierende (§ 91 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/UG/Studienbeitrag.lean"
+  ],
+  "satzname": "studienbeitrag",
+  "anmerkung": "Hier mitgeführt, weil der Beitrag gesetzlich auferlegt ist; ob er eine Abgabe im Sinn des F-VG ist, wurde nicht geprüft.",
+  "quelle": "UG § 91 (RIS NOR40269698)"
+ },
+ {
+  "name": "ORF-Beitrag",
+  "gruppe": "Gebühren, Verwaltungsabgaben und Beiträge des Bundes",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ORF-BG 2024",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271872/NOR40271872.html"
+   },
+   {
+    "kurz": "ORF-BG 2024",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40271873/NOR40271873.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean",
+   "AustrianLawLean/ORFBeitrG/Befreiung.lean",
+   "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+  ],
+  "satzname": "beitragMonat",
+  "anmerkung": "Beitragspflichtig ist jede im Inland gelegene Adresse, an der mindestens eine volljährige Person mit Hauptwohnsitz gemeldet ist (§ 3 Abs 1); für Betriebsstätten gilt § 4. Die Höhe steht in § 31 ORF-G (laut Modul).",
+  "quelle": "ORF-BG 2024 § 3 (RIS NOR40271872); FAG 2024 § 16 (RIS NOR40261443) (Z 11 verweist auf Abgaben im Sinn des ORF-BG)"
+ },
+ {
+  "name": "Pensionsversicherungsbeitrag (ASVG)",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ASVG",
+    "norm": "§ 51 Abs 1 Z 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264337/NOR40264337.html"
+   }
+  ],
+  "satz": "22,8 % der allgemeinen Beitragsgrundlage (§ 51 Abs 1 Z 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+  ],
+  "satzname": "pvGesamt",
+  "anmerkung": "Der Beitrag wird zwischen Dienstgeber und Dienstnehmer aufgeteilt; die Aufteilung steht im Modul.",
+  "quelle": "ASVG § 51 (RIS NOR40264337)"
+ },
+ {
+  "name": "Krankenversicherungsbeitrag (ASVG)",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ASVG",
+    "norm": "§ 51 Abs 1 Z 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264337/NOR40264337.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/ASVG/Beitragsgrundlage.lean"
+  ],
+  "satzname": "kvGesamt",
+  "anmerkung": "Die Sätze sind nach Personengruppen gestaffelt (§ 51 Abs 1 Z 1 lit a bis g).",
+  "quelle": "ASVG § 51 (RIS NOR40264337)"
+ },
+ {
+  "name": "Unfallversicherungsbeitrag (ASVG)",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ASVG",
+    "norm": "§ 51 Abs 1 Z 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264337/NOR40264337.html"
+   }
+  ],
+  "satz": "1,1 % der allgemeinen Beitragsgrundlage (§ 51 Abs 1 Z 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Satz gilt nach § 51 Abs 1 Z 2 für vollversicherte Dienstnehmer und Lehrlinge.",
+  "quelle": "ASVG § 51 (RIS NOR40264337)"
+ },
+ {
+  "name": "Arbeitslosenversicherungsbeitrag",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "AMPFG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257466/NOR40257466.html"
+   }
+  ],
+  "satz": "5,9 vH der Beitragsgrundlage, für Lehrlinge 2,3 vH (§ 2; nach dem dort wiedergegebenen Wortlaut) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2).",
+  "quelle": "AMPFG § 2 (RIS NOR40257466)"
+ },
+ {
+  "name": "Zuschlag nach dem Insolvenz-Entgeltsicherungsgesetz",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "IESG",
+    "norm": "§ 12 Abs 1 Z 4 und Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40248364/NOR40248364.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Arbeitgeber haben einen Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des Arbeitslosenversicherungsbeitrags zu entrichten (§ 12 Abs 1 Z 4). Die Höhe wird nach § 12 Abs 3 vom zuständigen Bundesminister angepasst, deshalb hier nicht angegeben.",
+  "quelle": "IESG § 12 (RIS NOR40248364)"
+ },
+ {
+  "name": "Beitrag zur Betrieblichen Vorsorge (Abfertigung neu)",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "BMSVG",
+    "norm": "§ 6 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268888/NOR40268888.html"
+   }
+  ],
+  "satz": "1,53 vH des monatlichen Entgelts und allfälliger Sonderzahlungen (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/BMSVG/Abfertigung.lean"
+  ],
+  "satzname": "beitragFuerMonat",
+  "anmerkung": "Der Arbeitgeber überweist den Beitrag an den Träger der Krankenversicherung zur Weiterleitung an die BV-Kasse (§ 6 Abs 1).",
+  "quelle": "BMSVG § 6 (RIS NOR40268888)"
+ },
+ {
+  "name": "Beiträge zur Pflichtversicherung nach dem GSVG",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "GSVG",
+    "norm": "§ 27 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218736/NOR40218736.html"
+   }
+  ],
+  "satz": "Krankenversicherung 7,65 %, Pensionsversicherung 22,8 % der Beitragsgrundlage (§ 27 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Pflichtversicherte nach § 2 Abs 1 GSVG zahlen die Beiträge für die Dauer der Pflichtversicherung (§ 27 Abs 1).",
+  "quelle": "GSVG § 27 (RIS NOR40218736)"
+ },
+ {
+  "name": "Beiträge zur Pflichtversicherung nach dem BSVG",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "BSVG",
+    "norm": "§ 23",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40225019/NOR40225019.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Gelesen wurde nur die Beitragsgrundlage (§ 23); die Beitragssätze stehen an anderer Stelle des Gesetzes.",
+  "quelle": "BSVG § 23 (RIS NOR40225019)"
+ },
+ {
+  "name": "Dienstgeberbeitrag zum Ausgleichsfonds für Familienbeihilfen",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9 Z 1) (Dienstgeberbeitrag zum Ausgleichsfonds für Familienbeihilfen)",
+  "grundlage": [
+   {
+    "kurz": "FLAG 1967",
+    "norm": "§ 41 Abs 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279689/NOR40279689.html"
+   }
+  ],
+  "satz": "3,7 v.H. der Beitragsgrundlage ab dem Kalenderjahr 2025, 2,7 v.H. ab dem Kalenderjahr 2028 (§ 41 Abs 5) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+  ],
+  "satzname": "beitrag",
+  "anmerkung": "Den Beitrag haben alle Dienstgeber zu leisten, die im Bundesgebiet Dienstnehmer beschäftigen (§ 41 Abs 1).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Dienstgeberbeitrag); FLAG § 41 (RIS NOR40279689)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": "ausschließliche Landes(Gemeinde)abgabe (FAG 2024 § 16 Abs 1 Z 3)",
+  "grundlage": [
+   {
+    "kurz": "WFBG 2018",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40198320/NOR40198320.html"
+   },
+   {
+    "kurz": "WFBG 2018",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218260/NOR40218260.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Bemessungsgrundlage ist bei Dienstnehmern die allgemeine Beitragsgrundlage in der Krankenversicherung oder Pensionsversicherung (§ 2 Abs 1); der Hundertsatz wurde hier nicht gelesen.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 3); WFBG 2018 § 2 (RIS NOR40218260)"
+ },
+ {
+  "name": "Kammerumlage der Wirtschaftskammern (Umlage 1)",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Umlage wird von den Abgabenbehörden des Bundes erhoben und an die Bundeskammer überwiesen; diese verrechnet die Anteile der Landeskammern (§ 122 Abs 6 und 7 WKG)",
+  "grundlage": [
+   {
+    "kurz": "WKG 1998",
+    "norm": "§ 122 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193339/NOR40193339.html"
+   }
+  ],
+  "satz": "Hundertsatz 0,13 vH für die Bundeskammer und 0,19 vH für alle Landeskammern der Bemessungsgrundlagen nach § 122 Abs 1 Z 1 bis 3 (das Erweiterte Präsidium der Bundeskammer kann geringere Sätze beschließen) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das BMF-Verzeichnis führt die Kammerumlage als eigene Abgabenart.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Kammerumlage); WKG § 122 (RIS NOR40193339)"
+ },
+ {
+  "name": "Zuschlag zum Dienstgeberbeitrag (Umlage 2 der Wirtschaftskammern)",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Landeskammern und Bundeskammer legen die Umlage fest (§ 122 Abs 8 und 9 WKG)",
+  "grundlage": [
+   {
+    "kurz": "WKG 1998",
+    "norm": "§ 122 Abs 8 und 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193339/NOR40193339.html"
+   }
+  ],
+  "satz": "Bemessungsgrundlage ist die Beitragsgrundlage nach § 41 FLAG; für die Bundeskammer höchstens 0,15 vH dieser Grundlage (§ 122 Abs 9) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das BMF-Verzeichnis führt die Abgabenart „Zuschlag zum Dienstgeberbeitrag“.",
+  "quelle": "BMF, Verzeichnis der Abgabenarten (Zuschlag zum Dienstgeberbeitrag); WKG § 122 (RIS NOR40193339)"
+ },
+ {
+  "name": "Grundumlage der Fachgruppen (Wirtschaftskammern)",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "WKG 1998",
+    "norm": "§ 123 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193340/NOR40193340.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Mitglieder der Fachgruppen und Fachverbände haben eine Grundumlage zu entrichten (§ 123 Abs 1).",
+  "quelle": "WKG § 123 (RIS NOR40193340)"
+ },
+ {
+  "name": "Arbeiterkammerumlage",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "AKG 1992",
+    "norm": "§ 61 Abs 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40114698/NOR40114698.html"
+   }
+  ],
+  "satz": "von der Hauptversammlung der Bundesarbeitskammer beschlossen, höchstens 0,5 % der allgemeinen Beitragsgrundlage der Krankenversicherung (§ 61 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "§ 61 Abs 3 regelt die Pflichten der Arbeitgeber für die bei ihnen Beschäftigten.",
+  "quelle": "AKG § 61 (RIS NOR40114698)"
+ },
+ {
+  "name": "Studierendenbeitrag (Hochschülerschaft)",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "HSG 2014",
+    "norm": "§ 38 Abs 2 und 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40256629/NOR40256629.html"
+   }
+  ],
+  "satz": "18,00 Euro pro Semester, jährlich um die Steigerungsrate des Verbraucherpreisindex erhöht (§ 38 Abs 2 und 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/HSG/Beitrag.lean"
+  ],
+  "satzname": "grundbetragCent",
+  "anmerkung": "Ein Pflichtbeitrag an die Österreichische Hochschülerinnen- und Hochschülerschaft.",
+  "quelle": "HSG 2014 § 38 (RIS NOR40256629)"
+ },
+ {
+  "name": "Feuerschutzsteuer",
+  "gruppe": "Landesabgaben",
+  "erhebung": "ausschließliche Landes(Gemeinde)abgabe (FAG 2024 § 16 Abs 1 Z 5)",
+  "grundlage": [
+   {
+    "kurz": "FStG 1952",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12056033/NOR12056033.html"
+   },
+   {
+    "kurz": "FStG 1952",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217563/NOR40217563.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Steuer unterliegt die Entgegennahme von Versicherungsentgelten aus Feuerversicherungen für Gegenstände im Inland (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 5); BMF, Verzeichnis der Abgabenarten (Feuerschutzsteuer); FStG § 1 (RIS NOR12056033)"
+ },
+ {
+  "name": "Kulturförderungsbeitrag (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Burgenland (ausschließliche Landesabgabe, § 1 Bgld. KFBG 2024)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. KFBG 2024",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrBgld/LBG40026007/LBG40026007.html"
+   },
+   {
+    "kurz": "Bgld. KFBG 2024",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrBgld/LBG40029592/LBG40029592.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/BgldKFBG/Kulturfoerderungsbeitrag.lean",
+   "AustrianLawLean/Rundfunkabgabe.lean"
+  ],
+  "satzname": "abgabeMonat",
+  "anmerkung": "Aufschlag auf den ORF-Beitrag für Wohnsitze und Betriebsstätten im Burgenland; die Bemessungsgrundlage sind die dort zu entrichtenden ORF-Beiträge (§ 3).",
+  "quelle": "Bgld. KFBG 2024 § 1 (RIS LBG40026007); FAG 2024 § 16 (RIS NOR40261443) (Z 11)"
+ },
+ {
+  "name": "Ortstaxe (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Oberösterreich (§ 47 Abs 1 Oö. TourG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 47",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrOO/LOO40024546/LOO40024546.html"
+   },
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 48",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrOO/LOO40024547/LOO40024547.html"
+   }
+  ],
+  "satz": "2,40 Euro je Nächtigung (§ 48 Abs 1); die Höhe wird durch Kundmachung der Landesregierung angepasst (§ 48 Abs 3, zuletzt LGBl. Nr. 63/2026) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1).",
+  "quelle": "Oö. TourismusG 2018 § 47 (RIS LOO40024546); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)"
+ },
+ {
+  "name": "Pflichtbeitrag zum Tourismusverband (Tirol)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "regionale Tourismusverbände nach § 1 Tiroler TourismusG 2006",
+  "grundlage": [
+   {
+    "kurz": "Tiroler TourismusG 2006",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40039582/LTI40039582.html"
+   },
+   {
+    "kurz": "Tiroler TourismusG 2006",
+    "norm": "§ 31",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40051512/LTI40051512.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der beitragspflichtige Umsatz ist die Summe der steuerbaren Umsätze im Sinn des § 1 Abs 1 Z 1 UStG 1994 mit den in § 31 Abs 1 genannten Ausnahmen. Beitragssätze wurden nicht gelesen. Die Einordnung als Fremdenverkehrsabgabe folgt der FAG 2024 (§ 16 Abs 1 Z 6).",
+  "quelle": "Tiroler TourismusG 2006 § 31 (RIS LTI40051512); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Wien)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Wien (§ 1 Wr. Bundesautomaten- und VLT-Zuschlagsabgabengesetz); Zuschläge der Länder sind nach FAG 2024 § 15 Abs 2 mit 150 % der Bundesabgabe begrenzt",
+  "grundlage": [
+   {
+    "kurz": "Wr. Bundesautomaten- und VLT-ZuschlagsabgabenG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002425/LWI40002425.html"
+   }
+  ],
+  "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Gilt für Ausspielungen, an denen die Teilnahme vom Gebiet des Landes Wien aus erfolgt.",
+  "quelle": "FAG 2024 § 15 (RIS NOR40258543); Wr. Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1 (RIS LWI40002425)"
+ },
+ {
+  "name": "Dienstgeberabgabe (Wien)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Die Abgabe ist vom Dienstgeber für das Bestehen eines Dienstverhältnisses in Wien zu entrichten (§ 1 WDGAG); die Einordnung nach dem FAG wurde nicht geprüft",
+  "grundlage": [
+   {
+    "kurz": "Wr. DienstgeberabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002541/LWI40002541.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe gilt für Dienstverhältnisse in Wien.",
+  "quelle": "Wr. Dienstgeberabgabegesetz § 1 (RIS LWI40002541)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Wien)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land und Gemeinde Wien (Parteien haben Verwaltungsabgaben zu entrichten, § 1 Wr. VAbgG 1985); Gemeindeverwaltungsabgaben sind ausschließliche Gemeindeabgaben (FAG 2024 § 16 Abs 2)",
+  "grundlage": [
+   {
+    "kurz": "Wr. VerwaltungsabgabenG 1985",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002437/LWI40002437.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgaben fallen für Amtshandlungen im selbständigen Wirkungsbereich des Landes und im eigenen und übertragenen Wirkungsbereich der Gemeinde an (§ 1).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 17 Landes- und Gemeindeverwaltungsabgaben); Wr. Verwaltungsabgabengesetz 1985 § 1 (RIS LWI40002437)"
+ },
+ {
+  "name": "Fischerkartenabgabe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Zu zahlen an den NÖ Landesfischereiverband; 40 % der eingehobenen Abgabe führt dieser an das Land Niederösterreich ab (§ 15 Abs 1 und 3 NÖ FischG 2001)",
+  "grundlage": [
+   {
+    "kurz": "NÖ FischG 2001",
+    "norm": "§ 15",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrNO/LNO40010860/LNO40010860.html"
+   }
+  ],
+  "satz": "Ausgangswert 15 Euro zum 1. 1. 2002, seither jährlich durch Verordnung des Landesfischereiverbands angepasst (§ 15 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/NOeFischG/Fischerkarte.lean"
+  ],
+  "satzname": "abgabeAusgangswert2002",
+  "anmerkung": "Neben der Abgabe ist ein Verbandsbeitrag zu zahlen (§ 15 Abs 1).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 7 Jagd- und Fischereikartenabgaben); NÖ Fischereigesetz 2001 § 15 (RIS LNO40010860)"
+ },
+ {
+  "name": "Grundsteuer",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 1 und Abs 2)",
+  "grundlage": [
+   {
+    "kurz": "GrStG 1955",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12042533/NOR12042533.html"
+   },
+   {
+    "kurz": "GrStG 1955",
+    "norm": "§ 18",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019018/NOR40019018.html"
+   }
+  ],
+  "satz": "Steuermessbetrag (Steuermesszahl mal Einheitswert) mal Hebesatz; die Gemeinden dürfen den Hebesatz bis zu 500 % festsetzen (FAG 2024 § 17 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GrStG/Steuer.lean",
+   "AustrianLawLean/GrStG/Befreiung.lean"
+  ],
+  "satzname": "grundsteuer",
+  "anmerkung": "Der Grundsteuer unterliegt der inländische Grundbesitz (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz, der Ertrag steht den Gemeinden zu.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 1); FAG 2024 § 17 (RIS NOR40258545) (Abs 1); GrStG § 1 (RIS NOR12042533)"
+ },
+ {
+  "name": "Kommunalsteuer",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 2 und Abs 2)",
+  "grundlage": [
+   {
+    "kurz": "KommStG 1993",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40025065/NOR40025065.html"
+   },
+   {
+    "kurz": "KommStG 1993",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40062128/NOR40062128.html"
+   }
+  ],
+  "satz": "3 % der Bemessungsgrundlage (§ 9) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KommStG/Kommunalsteuer.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Bundesgesetz; § 9 sieht eine Verringerung der Steuer bei geringer monatlicher Bemessungsgrundlage vor (1 460 Euro und 1 095 Euro).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 2); KommStG § 9 (RIS NOR40025065)"
+ },
+ {
+  "name": "Hundeabgabe (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Die Gemeinde wird ermächtigt, die Abgabe auszuschreiben (§ 1 Wr. HundeabgabeG); ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 12 und Abs 2)",
+  "grundlage": [
+   {
+    "kurz": "Wr. HundeabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002428/LWI40002428.html"
+   },
+   {
+    "kurz": "Wr. HundeabgabeG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40016422/LWI40016422.html"
+   }
+  ],
+  "satz": "Höchstbetrag 72,67 Euro je Kalenderjahr für einen Hund, 109 Euro für den zweiten und jeden weiteren Hund (§ 3, Fassung bis 31. 12. 2026; eine neue Fassung ab 1. 1. 2027 ist kundgemacht, LWI40018012) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/HAG/Hundeabgabe.lean"
+  ],
+  "satzname": "hoechstbetrag",
+  "anmerkung": "Das Wiener Gesetz betrifft Wachhunde und Hunde, die in Ausübung eines Berufes oder Erwerbes gehalten werden (§ 1). Für andere Hunde ermächtigt § 17 Abs 3 Z 2 FAG 2024 die Gemeinden; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 12); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 2); Wr. Hundeabgabegesetz § 1 (RIS LWI40002428)"
+ },
+ {
+  "name": "Parkometerabgabe (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Die Gemeinde wird ermächtigt, durch Verordnung die Entrichtung einer Abgabe vorzuschreiben (§ 1 Abs 1 Parkometergesetz 2006); ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 19 und Abs 2)",
+  "grundlage": [
+   {
+    "kurz": "Wr. Parkometergesetz 2006",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40017545/LWI40017545.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/WrParkG/Parkometer.lean"
+  ],
+  "satzname": "abgabeCent",
+  "anmerkung": "Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960. Die Ermächtigung der Gemeinden folgt aus FAG 2024 § 17 Abs 3 Z 5; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 19); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 5); Wr. Parkometergesetz 2006 § 1 (RIS LWI40017545)"
+ },
+ {
+  "name": "Gebrauchsabgabe (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 14 und Abs 2) (Gebrauch von öffentlichem Grund)",
+  "grundlage": [
+   {
+    "kurz": "Wr. Gebrauchsabgabegesetz 1966",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40016410/LWI40016410.html"
+   },
+   {
+    "kurz": "Wr. Gebrauchsabgabegesetz 1966",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40013692/LWI40013692.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der dem öffentlichen Verkehr dient, ist eine Gebrauchserlaubnis nötig (§ 1 Abs 1); § 7 spricht vom „Abgabenbetrag“. Die Tarife der Abgabe wurden hier nicht gelesen.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. Gebrauchsabgabegesetz 1966 § 1 und § 7 (RIS LWI40016410, LWI40013692)"
+ },
+ {
+  "name": "Kanalerrichtungsabgaben und Kanalbenützungsgebühren (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Die Gemeinden werden ermächtigt, die Abgaben und Gebühren zu erheben (§ 1 Abs 1 NÖ Kanalgesetz 1977)",
+  "grundlage": [
+   {
+    "kurz": "NÖ Kanalgesetz 1977",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrNO/LNO40010232/LNO40010232.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Landesgesetzgeber nennt Kanaleinmündungs-, Kanalergänzungs- und Kanalsonderabgaben sowie Kanalbenützungsgebühren. Regelungen anderer Länder sind hier nicht einzeln erfasst.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 15 und 16); NÖ Kanalgesetz 1977 § 1 (RIS LNO40010232)"
+ },
+ {
+  "name": "Wasserbezugsgebühr (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Gebühr der Stadt Wien für das Wasser aus den öffentlichen Wasserversorgungsanlagen (§ 1 Wr. WVG; Fälligkeit § 23)",
+  "grundlage": [
+   {
+    "kurz": "Wr. Wasserversorgungsgesetz",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40015078/LWI40015078.html"
+   },
+   {
+    "kurz": "Wr. Wasserversorgungsgesetz",
+    "norm": "§ 23 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002646/LWI40002646.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gebühr wird nach Wahl der Behörde jährlich, vierteljährlich oder monatlich ermittelt (§ 23 Abs 1). Die FAG 2024 nennt allgemein Gebühren für die Benützung von Gemeindeeinrichtungen (§ 16 Abs 1 Z 16).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 16); Wr. Wasserversorgungsgesetz § 23 (RIS LWI40002646)"
+ },
+ {
+  "name": "Vergnügungssteuer für Spielautomaten und Wettterminals (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Gemeinden (§ 1 Tiroler VergnügungssteuerG 2017: Ermächtigung über § 17 Abs 3 Z 1 FAG 2017 hinaus)",
+  "grundlage": [
+   {
+    "kurz": "Tiroler VergnügungssteuerG 2017",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40040187/LTI40040187.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Ermächtigung betrifft das Aufstellen von Spielautomaten, Glücksspielautomaten und Wettterminals. Die FAG 2024 behandelt Lustbarkeitsabgaben in § 16 Abs 1 Z 9 und § 17 Abs 3 Z 1.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 9); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 1); Tiroler Vergnügungssteuergesetz 2017 § 1 (RIS LTI40040187)"
+ },
+ {
+  "name": "Freizeitwohnsitzabgabe und Leerstandsabgabe (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 4 und Abs 2) für Zweitwohnsitzabgaben; Abgaben auf Wohnungsleerstände sind ausschließliche Landes(Gemeinde)abgaben (Z 4a)",
+  "grundlage": [
+   {
+    "kurz": "Tiroler Freizeitwohnsitz- und LeerstandsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40055435/LTI40055435.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt des Gesetzes regelt die Leerstandsabgabe, er wurde hier nicht gelesen.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435)"
+ },
+ {
+  "name": "Zweitwohnsitzabgabe (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Die Gemeinden werden ermächtigt, sie auf Grund eines Gemeinderatsbeschlusses als ausschließliche Gemeindeabgabe zu erheben (§ 1 Z 1 StZWAG)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
+    "norm": "§ 1 Z 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrStmk/LST40029464/LST40029464.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Gemeinsames Gesetz mit der Wohnungsleerstandsabgabe.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4); StZWAG § 1 (RIS LST40029464)"
+ },
+ {
+  "name": "Wohnungsleerstandsabgabe (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "erhebung": "Die Gemeinden werden ermächtigt, sie auf Grund eines Gemeinderatsbeschlusses als ausschließliche Gemeindeabgabe zu erheben (§ 1 Z 2 StZWAG)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
+    "norm": "§ 1 Z 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LrStmk/LST40029464/LST40029464.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Abgabe auf Wohnungen ohne Wohnsitz.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4a); StZWAG § 1 (RIS LST40029464)"
+ },
+ {
+  "name": "Erbschafts- und Schenkungssteuer",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ErbStG 1955",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40088538/NOR40088538.html"
+   },
+   {
+    "kurz": "ErbStG 1955",
+    "norm": "§ 34 Abs 1 Z 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105860/NOR40105860.html"
+   }
+  ],
+  "satz": null,
+  "module": [
+   "AustrianLawLean/ErbStG/Rest.lean",
+   "AustrianLawLean/ErbStG/Altrecht.lean"
+  ],
+  "satzname": "nach_2008_keine_erbschaftssteuer",
+  "anmerkung": "Z 1 (Erwerb von Todes wegen) und Z 2 (Schenkung unter Lebenden) des § 1 Abs 1 sind vom VfGH aufgehoben (BGBl. I Nr. 9/2007 und 39/2007); Zweckzuwendungen werden für Steuerschulden nach dem 31. 7. 2008 nicht mehr erhoben (§ 34 Abs 1 Z 13). Die FAG 2024 nennt die Steuer in § 10 Abs 1 weiterhin.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (nennt die Steuer noch); BMF, Verzeichnis der Abgabenarten (Erbschaftssteuer, Schenkungssteuer je Land); ErbStG § 1 und § 34 (RIS NOR40088538, NOR40105860)"
+ },
+ {
+  "name": "Vermögensteuer",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "VStG 1954",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1954/192/P3/NOR12052318"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "RIS führt das Vermögensteuergesetz 1954 als durch BGBl. I Nr. 61/2018 aufgehoben (außer Kraft seit 31. 12. 2018). Wann die Erhebung tatsächlich endete, wurde nicht geprüft. Die FAG 2024 nennt die Vermögensteuer in § 9 Z 1 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Steuer noch); RIS Bundesrecht, Gesetzesnummer 10003838"
+ },
+ {
+  "name": "Gewerbesteuer",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "GewStG 1953",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1954/2/P0/NOR11003879"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "RIS führt das Gewerbesteuergesetz 1953 als durch BGBl. I Nr. 61/2018 aufgehoben (außer Kraft seit 31. 12. 2018). Wann die Erhebung tatsächlich endete, wurde nicht geprüft.",
+  "quelle": "RIS Bundesrecht, Gesetzesnummer 10003844"
+ },
+ {
+  "name": "Sonderabgabe von Erdöl",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "Sonderabgabe von Erdöl (BGBl. Nr. 554/1980)",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1980/554/P0/NOR11004362"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt die Abgabe in § 9 Z 2 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004326"
+ },
+ {
+  "name": "Straßenverkehrsbeitrag",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "Straßenverkehrsbeitragsgesetz (BGBl. Nr. 302/1978)",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1978/302/P0/NOR11004318"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt den Beitrag in § 9 Z 2 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt den Beitrag noch); RIS Bundesrecht, Gesetzesnummer 10004282"
+ },
+ {
+  "name": "Kunstförderungsbeitrag",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "Kunstförderungsbeitragsgesetz 1981",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1981/573/P0/NOR11009703"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Aufgehoben durch BGBl. I Nr. 112/2023 (außer Kraft seit 31. 12. 2023). Die FAG 2024 nennt den Beitrag in § 10 Abs 1 weiterhin; das BMF-Abgabenerfolgsverzeichnis für Dezember 2024 führt ihn als Zeile.",
+  "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (nennt den Beitrag noch); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Kunstförderungsbeitrag); RIS Bundesrecht, Gesetzesnummer 10009512"
+ },
+ {
+  "name": "EU-Quellensteuer",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "EU-QuStG (BGBl. I Nr. 33/2004)",
+    "norm": "Gesetz insgesamt (RIS: aufgehoben)",
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/i/2004/33/P5/NOR40051294"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Aufgehoben durch BGBl. I Nr. 77/2016 (außer Kraft seit 31. 12. 2016). Die FAG 2024 nennt die EU-Quellensteuer in § 9 Z 3 weiterhin, das BMF-Verzeichnis führt die Abgabenart „EU-Quellensteuer“.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Steuer noch); BMF, Verzeichnis der Abgabenarten (EU-Quellensteuer); RIS Bundesrecht, Gesetzesnummer 20003304"
+ }
+]

@@ -94,6 +94,13 @@ auf gefestigter Rechtsprechung (ein Rechtssatz mit mehreren Entscheidungen) und 
 geht ein Fall nicht auf, wird er nicht passend gemacht, sondern das Modell korrigiert oder die Abweichung als Spannung
 festgehalten. Mehr auf der Seite [Praxisfälle](praxisfaelle.html).
 
+## Steuern und Abgaben
+
+Wie viele Steuern, Abgaben und Gebühren gibt es in Österreich, und auf welchem Gesetz beruhen sie? Die Übersicht
+[Steuern und Abgaben](steuern.html) listet sie nach Gruppen auf, jede mit Gesetz, Paragraph und Link in den Text im RIS,
+mit Satz oder Betrag nur dort, wo er im Gesetz gelesen wurde, und mit dem Hinweis, ob das Projekt sie im Modell
+nachrechnet. Für die oft genannte Zahl „über 100 Steuern“ gibt es keine Quelle; die Seite sagt, was sie zählt.
+
 ## Dokumentenprüfungen
 
 Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente als Datenstruktur erfassen und
