@@ -197,7 +197,12 @@ class TestRisTools(unittest.TestCase):
         self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art", "44")["nor"], "NOR40045767")
         self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art. 1 §", "20")["nor"], "NOR40198599")
         self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art. 2 §", "20")["nor"], "NOR99999999")
-        self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "§", "20"))
+        # Seit Dezember 2026 schreibt das RIS bei manchen Gesetzen „Art. 1 § 20“ statt „§ 20“: ohne genauen
+        # Treffer wird bei mehreren Artikeln Art. 1 genommen, bei einem einzigen Paragraphen dieser.
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "§", "20")["nor"], "NOR40198599")
+        self.assertEqual(ris.norm_in_gesetz_suchen(docs, "Art. 3 §", "20"), None)
+        umnummeriert = [docs[3]]  # nur „Art. 2 § 20“ vorhanden, gesucht „Art. 1 § 20“
+        self.assertEqual(ris.norm_in_gesetz_suchen(umnummeriert, "Art. 1 §", "20")["nor"], "NOR99999999")
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "Art", "20"))
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "§", "44"))
         self.assertIsNone(ris.norm_in_gesetz_suchen(docs, "Art", "3"))
