@@ -248,7 +248,8 @@ def angehoerigeAnnahme : Annahme :=
 
 open AustrianLawLean.Grundlagen.Auslegungsquellen in
 /-- **Ausweis:** Die Boten-Annahme beruht nur auf einer Auslegungsquelle; die Annahme, dass Angehörige selbst nichts bewirken,
-    nicht. `ausgewiesen` listet nur die erste. Die Informationsseite bindet weder Gerichte noch Rechtsunterworfene und hat keinen
+    nicht. `ausgewiesen` listet nur die erste. Die Stützen in `botenAnnahme` und `angehoerigeAnnahme` sind die Angabe dieses Moduls
+    (siehe die Doc-Texte oben); der Satz rechnet sie nur aus und prüft nicht, ob es weitere gibt. Die Informationsseite bindet weder Gerichte noch Rechtsunterworfene und hat keinen
     Rang (`auslegung_ohne_rang`). -/
 theorem boten_annahme_nur_auslegung :
     botenAnnahme.gruendung = .nurAuslegung ∧ angehoerigeAnnahme.gruendung = .nichtNurAuslegung ∧

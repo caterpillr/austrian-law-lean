@@ -26,7 +26,9 @@ open Grundlagen.Auslegungsquellen in
 /-- **Frage:** Das Ministerium hat den Finanzämtern in einem Erlass vorgeschrieben, wie sie eine Bestimmung anzuwenden haben (generelle
     Weisung, nicht im Bundesgesetzblatt kundgemacht). Darf das Finanzamt in meinem Fall davon abweichen?
     **Antwort:** Nein, das nachgeordnete Organ ist an die Weisung gebunden (Art 20 Abs 1 B-VG), außer sie wäre von einem unzuständigen
-    Organ erteilt oder die Befolgung würde gegen strafgesetzliche Vorschriften verstoßen. Der Erlass bindet nur das Finanzamt, nicht dich. -/
+    Organ erteilt oder die Befolgung würde gegen strafgesetzliche Vorschriften verstoßen. Der Erlass bindet nur das Finanzamt, nicht dich. Ob der Bescheid dann
+    rechtmäßig ist, sagt das Modell nicht: Die Verwaltung darf nur auf Grund der Gesetze handeln (Art 18 Abs 1 B-VG), und das Gericht prüft
+    ihn am Gesetz, nicht am Erlass (nächste Frage). -/
 theorem finanzamt_an_erlass_gebunden :
     bindung erlassAnFinanzaemter .nachgeordnetesOrgan false false = .bindet ∧
     bindung erlassAnFinanzaemter .nachgeordnetesOrgan false true = .bindetNicht ∧
@@ -37,7 +39,9 @@ open Grundlagen.Auslegungsquellen in
 /-- **Frage:** Die Einkommensteuerrichtlinien des Finanzministeriums nehmen eine bestimmte Auslegung an. Darf das Gericht davon abweichen?
     **Antwort:** Ja. Die Richtlinie ist eine Auslegungsquelle ohne Rang und bindet das Gericht nicht (Art 87 Abs 1 B-VG, Art 134 Abs 7 B-VG;
     VwGH 97/15/0005: „keine für den VwGH beachtliche Rechtsquelle“, mangels Kundmachung im Bundesgesetzblatt). Das Finanzamt, das an
-    eine Weisung gebunden ist, darf es dagegen nicht (Frage davor). -/
+    eine Weisung gebunden ist, darf es dagegen nicht (Frage davor). Der Lean-Satz rechnet die Definition von `bindung` aus (ein Gericht
+    ist nie gebunden); die Begründung liegt in den genannten Texten und in OGH RS0109975 (Beisatz T1: „keine für Gerichte verbindliche
+    Rechtsquelle“). -/
 theorem gericht_nicht_an_richtlinie_gebunden :
     bindung { art := .richtlinie, weisung := true : Quelle } .gericht false false = .bindetNicht ∧
     bindung { art := .richtlinie, weisung := true : Quelle } .nachgeordnetesOrgan false false = .bindet := by

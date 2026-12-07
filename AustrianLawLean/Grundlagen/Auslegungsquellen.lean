@@ -45,7 +45,9 @@ macht keine Gesetze“. Die Praxis steht außerhalb der Gesetzgebung und erklär
   88 Abs. 1 und 2 sind mit der Maßgabe sinngemäß anzuwenden, […]“. Art 89 Abs 1 B-VG: „Die Prüfung der Gültigkeit gehörig kundgemachter
   Verordnungen, […] Gesetze und Staatsverträge steht, soweit in den folgenden Absätzen nicht anderes bestimmt ist, den ordentlichen
   Gerichten nicht zu.“ (Die Gerichte sind an Gesetze und gehörig kundgemachte Verordnungen gebunden, nicht an Erlässe: Das ist der Schluss
-  des Modells aus diesen Texten und aus den Rechtssätzen unten; ein Wortlaut „Gerichte sind an Erlässe nicht gebunden“ gibt es nicht.)
+  des Modells aus diesen Texten und aus den Rechtssätzen unten; im Verfassungstext steht „Gerichte sind an Erlässe nicht gebunden“
+  nicht. Für die ordentlichen Gerichte sagt es der OGH, RS0109975 Beisatz T1 (9 ObA 96/22s, 16. 2. 2023): „Verwaltungsverordnungen“
+  stellen „keine für Gerichte verbindliche Rechtsquelle dar“.)
 * **Erlass ohne Außenwirkung ist eine Weisung.** OGH 9 ObA 77/98h u. a., RS0109975 (RIS, `JJR_19980429_OGH0002_009OBA00077_98H0000_001`):
   „Nur Rechtsvorschriften, die sich an Rechtsunterworfene richten, sind Verordnungen“ […] „sind jedoch keine Verordnungen im Sinne des B-VG,
   sondern Weisungen.“ § 4 Abs 1 Z 2 BGBlG (Bundesgesetzblatt II): „[…] der Verordnungen der Bundesregierung und der Bundesminister, […]
@@ -133,9 +135,17 @@ gehöriger Kundmachung gesetzwidrig“.
   beruht, wird von `ausgewiesen` aufgelistet; jede Stütze aus Wortlaut, Rechtsprechung oder Schluss aus dem Schweigen hebt das auf.
 
 **Annahmen:** (1) `weisung`, `aussenwirkung` und `kundgemacht` sind Tatsachenparameter, das Modell prüft sie nicht am Inhalt eines
-Erlasses. (2) Eine Informationsseite oder Materialien sind nur dann „Weisung“ oder „Verordnung“, wenn man die Merkmale so setzt;
+Erlasses; die Voreinstellung ist `false`, ein Erlass ohne ausdrückliche Angabe `weisung := true` ist also nur Auslegungshilfe und
+bindet auch das nachgeordnete Organ im Modell nicht. (2) Eine Informationsseite oder Materialien sind nur dann „Weisung“ oder „Verordnung“, wenn man die Merkmale so setzt;
 Gesetzesmaterialien sind es nie (`materialien_auslegungshilfe`). (3) Der Test auf Außenwirkung folgt dem VfGH („Inhalt des
-Verwaltungsaktes“, imperativ und rechtsgestaltend); er ist dort an Erlässen von Bundesministern belegt.
+Verwaltungsaktes“, imperativ und rechtsgestaltend); er ist dort an Erlässen von Bundesministern belegt. V 243/2025 und V 282/2021 stellen
+zusätzlich darauf ab, dass der Erlass durch die Veröffentlichung im Verlautbarungsblatt des Ministeriums „ein solches Maß an Publizität
+erreicht“ hat, „Eingang in die Rechtsordnung gefunden haben“; V 95/2021 (Rechtssatz) nennt das nicht.
+Das Modell macht die Veröffentlichung nicht zur Voraussetzung (kein Parameter): Ein nicht veröffentlichter Erlass mit Außenwirkung
+gilt im Modell trotzdem als Verordnung. (4) Die Sätze (1), (2) und (4) (`auslegung_ohne_rang`, `auslegung_siegt_nie`,
+`auslegung_derogiert_nie`, `weder_gericht_noch_privatperson`) und (3) (`aussenwirkung_ist_verordnung`, `erlass_ohne_aussenwirkung`) folgen
+aus den Definitionen von `Grundlage`, `bindung` und `Quelle.einordnung`; sie halten die Modellentscheidung fest und belegen das Recht
+nicht. Das Recht belegen die Rechtssätze oben.
 
 ## Nicht modelliert
 
@@ -164,7 +174,7 @@ open AustrianLawLean.Grundlagen.Stufenbau
 
 /-- Art der Auslegungsquelle. Rechtsprechung ist bewusst nicht dabei (siehe Dateikopf, `Stuetze.rechtsprechung`). -/
 inductive Auslegungsart where
-  /-- Erlass eines Ministeriums: intern bindend über die Weisung (Art 20 Abs 1 B-VG), nach außen nicht. -/
+  /-- Erlass eines Ministeriums: intern bindend, wenn er eine Weisung ist (`Quelle.weisung`, Art 20 Abs 1 B-VG), nach außen nicht. -/
   | erlass
   /-- Richtlinie eines Ministeriums (Einkommensteuerrichtlinien, Lohnsteuerrichtlinien u. ä.). -/
   | richtlinie
@@ -180,7 +190,7 @@ structure Quelle where
   /-- Die Art. -/
   art : Auslegungsart
   /-- Die Quelle ist eine generelle Weisung an nachgeordnete Organe (Art 20 Abs 1 B-VG; „Verwaltungsverordnung“, § 4 Abs 1 Z 2
-      BGBlG). -/
+      BGBlG). Voreinstellung `false`: Wer einen Erlass als Weisung behandeln will, setzt `weisung := true`. -/
   weisung : Bool := false
   /-- Der Inhalt wendet sich imperativ an Rechtsunterworfene und gestaltet deren Rechtssphäre verbindlich, geht also über das
       Gesetz hinaus (VfGH V 95/2021, V 243/2025; Gegenbeispiel V 27/2024). -/
@@ -278,7 +288,9 @@ theorem auslegung_derogiert_nie (q : Quelle) (n : Norm) : Grundlage.derogiert (.
 /-! ## Einordnung nach dem Inhalt: Weisung oder Verordnung -/
 
 /-- **Satz (3), Außenwirkung:** Hat ein Erlass, eine Richtlinie oder eine Informationsseite Außenwirkung, ist sie nach dem Inhalt eine
-    Verordnung (materieller Verordnungsbegriff, V 95/2021, V 243/2025). Gesetzesmaterialien sind es nie. -/
+    Verordnung (materieller Verordnungsbegriff, V 95/2021, V 243/2025). Gesetzesmaterialien sind es nie. Der Satz folgt aus der Definition
+    von `Quelle.einordnung`; die Veröffentlichung, auf die V 243/2025 und V 282/2021 zusätzlich abstellen, ist kein Parameter (Dateikopf,
+    Annahme 3). -/
 theorem aussenwirkung_ist_verordnung (q : Quelle) (h : q.art ≠ .materialien) (ha : q.aussenwirkung = true) :
     q.einordnung = .verordnung := by
   unfold Quelle.einordnung
@@ -360,8 +372,8 @@ theorem intern_nur_ueber_weisung (q : Quelle) (ad : Adressat) (u s : Bool) (h : 
   · simp [hv] at h
   · cases ad <;> simp_all
 
-/-- **Satz (4), Ablehnungsgrund:** Ein unzuständig erteilter oder strafrechtswidriger Befehl bindet das nachgeordnete Organ nicht
-    (Art 20 Abs 1 Satz 3 B-VG). -/
+/-- **Satz (4), Ablehnungsgrund:** Bei einem unzuständig erteilten oder strafrechtswidrigen Befehl bindet die Weisung das nachgeordnete
+    Organ im Modell nicht; der Wortlaut (Art 20 Abs 1 Satz 3 B-VG) sagt, das Organ „kann die Befolgung […] ablehnen“. -/
 theorem weisung_ablehnbar (q : Quelle) (u s : Bool) (h : u = true ∨ s = true) (hv : q.einordnung ≠ .verordnung) :
     bindung q .nachgeordnetesOrgan u s = .bindetNicht := by
   rcases h with h | h <;> simp [bindung, hv, h]

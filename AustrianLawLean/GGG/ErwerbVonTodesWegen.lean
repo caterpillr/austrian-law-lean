@@ -72,7 +72,8 @@ zu Abs 2 betreffen die Fassung vor BGBl. I Nr. 61/2022 („idF 2013/I/001“).
   zahlt bei Eintragung bis 30. 4. 2022 den vollen Satz, danach den ermäßigten. Das folgt aus dem Wortlaut von
   Abs 2 beider Fassungen und aus Art VI Z 74; zur neuen Fassung gibt es keine Rechtsprechung.
 * **Verlassenschaft dazwischen (`kette_ueber_verlassenschaft`):** Überträgt die Verlassenschaft vor der
-  Einantwortung, ist die Ermäßigung auch für Kinder und Ehegatten weg (VwGH Ro 2018/16/0019, siehe
+  Einantwortung, ist die Ermäßigung für die Erben weg (VwGH Ro 2018/16/0019: dort Kinder als Erben; für Ehegatten
+  und die übrigen Personen des § 26a Abs 1 Z 1 ist das die Übertragung desselben Gedankens nach dem Wortlaut, siehe
   `GGG/Eintragungsgebuehr`).
 * **Ersparnis (`ermaessigung_nie_teurer`):** Die ermäßigte Gebühr ist nie höher als die volle; beim Erwerb des
   Hauses im Wert von 300 000 Euro (dreifacher Einheitswert 60 000 Euro) sind es 660 Euro statt 3 300 Euro.
