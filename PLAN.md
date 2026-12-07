@@ -805,10 +805,12 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   (`reviews/2026-12-06-issues-1.md` bis `-5.md`); #111 bis #114 sind neu.
 - Haralds Entscheidungen vom 7. 12. 2026: #47 und #78 bleiben offen (Kommentare an den Issues); für
   Verwaltungsinformation wie bei #47 kommt AP 104 (Auslegungsquellen ohne Rang).
-- Quelle A am 7. 12. 2026 geprüft: `ris.py stand` meldet nach der Korrektur des Werkzeugs (das RIS
-  schreibt bei manchen Gesetzen „Art. 1 § 8“ statt „§ 8“, das gab 53 Fehlmeldungen) 74 offene Punkte;
-  dazu `ris.py aenderungen --tage 30` (Teil 1 und 2). Daraus AP 106 bis AP 110. Reihenfolge: AP 106 bis
-  AP 110, dann AP 104, AP 105 (Papier zu #78), dann Ring 11 planen.
+- Quelle A am 7. 12. 2026 erledigt: AP 106 bis AP 110 eingepflegt und reviewt, `ris.py stand` meldet
+  0 offene Punkte, Stand jetzt 2026-12-07. Werkzeug korrigiert (Artikel vor Paragraphen im RIS,
+  Rechtsprechung über alle Seiten). Noch nicht kundgemacht: Verordnung „Aufwertung und Anpassung 2027“
+  (dann AP 106 nachziehen, #114). Neues Gesetz WiEReG 2027 ab 10. 7. 2027 (Modul `WiEReG/Eigentuemer.lean`
+  gilt nur bis 9. 7. 2027).
+- Als Nächstes: AP 104 (Auslegungsquellen ohne Rang), dann AP 105 (Papier zu #78), dann Ring 11 planen.
 
 ### Querschnitt (laufend)
 
