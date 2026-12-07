@@ -365,12 +365,36 @@
     "kurz": "UStG 1994",
     "norm": "§ 1 Abs 1 Z 3",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273698/NOR40273698.html"
+   },
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40219092/NOR40219092.html"
+   },
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 6 Abs 4 bis 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html"
+   },
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278068/NOR40278068.html"
+   },
+   {
+    "kurz": "UStG 1994",
+    "norm": "§ 26",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254355/NOR40254355.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Umsatzsteuer unterliegt die Einfuhr von Gegenständen (Einfuhrumsatzsteuer, § 1 Abs 1 Z 3); der Steuersatz richtet sich nach § 10.",
+  "satz": "Regelsatz 20 % der Bemessungsgrundlage (Zollwert plus Zoll, Verbrauchsteuern, Auslandsabgaben und Nebenkosten bis zum ersten Bestimmungsort; die Einfuhrumsatzsteuer selbst gehört nicht dazu, § 5), ermäßigte Sätze nach § 10; Steuerbefreiungen der Einfuhr in § 6 Abs 4 bis 6 (seit 1. Juli 2021 ohne Befreiung für Kleinsendungen bis 22 Euro) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+   "AustrianLawLean/Einfuhr/Befreiungen.lean",
+   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean"
+  ],
+  "satzname": "einfuhrumsatzsteuer",
+  "anmerkung": "Der Umsatzsteuer unterliegt die Einfuhr von Gegenständen (Einfuhrumsatzsteuer, § 1 Abs 1 Z 3); der Steuersatz richtet sich nach § 10, die Bemessung nach § 5, die Erhebung nach § 26 (Zollamt Österreich; das Finanzamt unter drei Voraussetzungen, ab 1. Jänner 2027 mit Sperre durch Bescheid). Der Zoll erhöht die Bemessungsgrundlage.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Einfuhrumsatzsteuer); UStG § 1 (RIS NOR40273698)"
  },
  {
@@ -553,12 +577,30 @@
     "kurz": "FlugAbgG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124218/NOR40124218.html"
+   },
+   {
+    "kurz": "FlugAbgG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40225646/NOR40225646.html"
+   },
+   {
+    "kurz": "FlugAbgG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124222/NOR40124222.html"
+   },
+   {
+    "kurz": "FlugAbgG",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217603/NOR40217603.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegt der Abflug eines Passagiers von einem inländischen Flughafen mit einem motorisierten Luftfahrzeug (§ 1).",
+  "satz": "12 Euro je abfliegendem Passagier, 30 Euro bei einer Entfernung zum Zielflugplatz von weniger als 350 km (§ 5 Abs 1 und 2; seit 1. September 2020, davor 3,50, 7,50 und 17,50 Euro nach Zonen) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/FlugAbgG/Abgabe.lean",
+   "AustrianLawLean/FlugAbgG/Schuld.lean"
+  ],
+  "satzname": "abgabe",
+  "anmerkung": "Der Abgabe unterliegt der Abflug eines Passagiers von einem inländischen Flughafen mit einem motorisierten Luftfahrzeug (§ 1). Abgabenschuldner ist der Luftfahrzeughalter, der Flugplatzhalter haftet (§ 6); die Schuld entsteht mit Ablauf des Abflugmonats, fällig am 15. des zweitfolgenden Monats (§ 7).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Flugabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Flugabgabe)"
  },
  {
@@ -603,9 +645,12 @@
    }
   ],
   "satz": "2 Euro pro zugestelltem Paket (§ 3 Abs 1 PakStG), geschuldet von Versandhändlern, deren Versandhandelsumsätze mit Paketen im Inland im vorangegangenen Wirtschaftsjahr 100 Millionen Euro überschritten haben (§ 2 Abs 4, § 4) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Gesetz (Art 44 des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026) tritt mit 1. Oktober 2026 in Kraft und gilt für Zustellungen, für die die Steuerschuld nach dem 30. September 2026 entsteht (§ 17); es steht im konsolidierten RIS (Gesetzesnummer 20013257). Steuerschuldner ist der Versandhändler (§ 4), nicht die Empfängerin oder der Empfänger des Pakets.",
+  "module": [
+   "AustrianLawLean/PakStG/Steuer.lean",
+   "AustrianLawLean/PakStG/Verfahren.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Das Gesetz (Art 44 des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026) tritt mit 1. Oktober 2026 in Kraft und gilt für Zustellungen, für die die Steuerschuld nach dem 30. September 2026 entsteht (§ 17); es steht im konsolidierten RIS (Gesetzesnummer 20013257). Steuerschuldner ist der Versandhändler (§ 4), nicht die Empfängerin oder der Empfänger des Pakets. Erklärungszeitraum ist das Kalendervierteljahr; Erklärung und Zahlung bis zum letzten Tag des Folgemonats (§§ 6, 7, 10).",
   "quelle": "FAG 2024 § 10 Abs 1 in der Fassung BGBl. I Nr. 62/2026 (RIS NOR40279937) (Paketsteuer); Paketsteuergesetz (RIS Gesetzesnummer 20013257); BGBl. I Nr. 62/2026 Art 44 (RIS BgblAuth)"
  },
  {
@@ -1235,12 +1280,25 @@
     "kurz": "ZollR-DG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178619/NOR40178619.html"
+   },
+   {
+    "kurz": "ZollR-DG",
+    "norm": "§ 2 Abs 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178620/NOR40178620.html"
+   },
+   {
+    "kurz": "ZollR-DG",
+    "norm": "§ 86",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178683/NOR40178683.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht und sind hier nicht erfasst.",
+  "satz": "Zollsatz nach dem Zolltarif (Unionsrecht, im Modell Eingabe); für Waren in Sendungen bis 150 Euro vom 1. Juli 2026 bis 1. Juli 2028 ein Pauschalzoll von 3 Euro je Ware (Verordnung (EU) 2026/382, nicht im RIS, Annahme des Modells), bis 30. Juni 2026 Zollfreiheit bis 150 Euro – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/Einfuhr/Zoll.lean",
+   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean"
+  ],
+  "satzname": "zoll",
+  "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht (Zolltarif, Verordnung (EWG) Nr. 2658/87) und sind hier nicht erfasst; das Modell rechnet den Satz als Eingabe und die Wertgrenze von 150 Euro samt Pauschalzoll nach einer ausgewiesenen Annahme zum Unionsrecht.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); ZollR-DG § 1 (RIS NOR40178619)"
  },
  {

@@ -4659,6 +4659,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40278068",
       "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean",
         "AustrianLawLean/Faelle/Genussmittelkauf.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
@@ -4686,6 +4688,8 @@
       "nummer": "12",
       "dokumentnummer": "NOR40263528",
       "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
@@ -4973,6 +4977,8 @@
       "nummer": "6",
       "dokumentnummer": "NOR40273856",
       "dateien": [
+        "AustrianLawLean/Einfuhr/Befreiungen.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
@@ -4980,7 +4986,10 @@
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ],
-      "notiz": "Abs 1 Z 27 und Abs 3"
+      "notiz": "Abs 1 Z 27 und Abs 3",
+      "historisch": [
+        "NOR40240451"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -19370,6 +19379,7 @@
       "nummer": "204",
       "dokumentnummer": "NOR40246305",
       "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
@@ -22374,6 +22384,453 @@
         "AustrianLawLean/GSpG/Landesabgaben.lean"
       ],
       "notiz": "Höchstsätze 700 und 1 000 Euro der Gemeinden"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40178619",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Abs 2: Zollrecht"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40178620",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 4: Wertgrenzen nach Rechnungspreis"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218122",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 2 Z 2: Bemessungsgrundlage"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12053809",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Geltendmachung von Begünstigungen"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40246189",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+      ],
+      "notiz": "Einfuhrumsatzsteuer: Unterbleiben der nachträglichen Erfassung bei vollem Vorsteuerabzug"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40178665",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Fälligkeit"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40178683",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 1: außertarifliche Befreiungen"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40218152",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 1: Feststellung der Einfuhrabgabenfreiheit"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40178690",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Zoll.lean"
+      ],
+      "notiz": "Abs 2: Abgabenerhöhung bis 1 000 Euro"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273698",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Abs 1 Z 3: Einfuhr"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40219092",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean"
+      ],
+      "notiz": "Bemessungsgrundlage der Einfuhr (nicht Befreiungen, anders als im Auftrag)"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40254355",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+      ],
+      "bekannt": [
+        "NOR40279897"
+      ],
+      "notiz": "Sondervorschriften für die Einfuhrumsatzsteuer; ab 1.1.2027 Abs 3 Z 2 um den Bescheid wegen Verdachts eines Finanzvergehens ergänzt"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263812",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Befreiungen.lean"
+      ],
+      "notiz": "Anhang (Binnenmarkt) Art. 6 Abs 3: Einfuhr vor innergemeinschaftlicher Lieferung"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40280306",
+      "dateien": [
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280307",
+      "dateien": [
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "Begriffe, Versandhändler (Schwelle 100 Millionen Euro)"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280308",
+      "dateien": [
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "2 Euro je Paket oder je Bestellung"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280309",
+      "dateien": [
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280310",
+      "dateien": [
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "Entstehung der Steuerschuld"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40280311",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Steuererklärung, Übermittlung"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280312",
+      "dateien": [
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Erklärungszeitraum Kalendervierteljahr"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40280313",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Berichtigung"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40280314",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Fiskalvertreter"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280315",
+      "dateien": [
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Fälligkeit"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40280316",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Festsetzung"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280317",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Zuständigkeit"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40280318",
+      "dateien": [
+        "AustrianLawLean/PakStG/Verfahren.lean"
+      ],
+      "notiz": "Aufzeichnungen, sieben Jahre"
+    },
+    {
+      "kurz": "PakStG",
+      "gesetzesnummer": "20013257",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40280322",
+      "dateien": [
+        "AustrianLawLean/Faelle/Drittlandbestellung.lean",
+        "AustrianLawLean/PakStG/Steuer.lean"
+      ],
+      "notiz": "Inkrafttreten 1.10.2026, Anwendung nach Entstehung der Schuld"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40124217",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Gegenstand der Abgabe"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40124218",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Begriffe"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40143659",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Befreiungen"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40124220",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Berechnung"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40225646",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "historisch": [
+        "NOR40191827",
+        "NOR40143660"
+      ],
+      "notiz": "Tarif ab 1.9.2020 (12 Euro, 30 Euro unter 350 km); bis 31.8.2020 Staffel nach Zonen 3,50/7,50/17,50 Euro, bis 31.12.2017 7/15/35 Euro"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40124222",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Schuld.lean"
+      ],
+      "notiz": "Abgabenschuldner, Haftung des Flugplatzhalters"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40217603",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Schuld.lean"
+      ],
+      "notiz": "Entstehung, Fälligkeit, Erklärung"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40217604",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Schuld.lean"
+      ],
+      "notiz": "Fiskalvertreter"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40217607",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Schuld.lean"
+      ],
+      "notiz": "Abs 7: Entfall der Haftung des Flugplatzhalters"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40225648",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 7: Übergang zum Tarif ab 1.9.2020, Rechtsgeschäfte vor diesem Tag"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40225649",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Zielflugplätze Kurzstrecke (nur Wegweiser, Zone ist Eingabe)"
+    },
+    {
+      "kurz": "FlugAbgG",
+      "gesetzesnummer": "20007051",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40193428",
+      "dateien": [
+        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+      ],
+      "notiz": "Zielflugplätze Mittelstrecke (nur Wegweiser, Zone ist Eingabe)"
     }
   ],
   "judikatur": [
@@ -26867,6 +27324,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
       ]
     }
   ],
