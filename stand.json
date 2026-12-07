@@ -9990,7 +9990,8 @@
       "dateien": [
         "AustrianLawLean/VersVG/Praemienverzug.lean",
         "AustrianLawLean/Faelle/UrlaubKreta.lean"
-      ]
+      ],
+      "notiz": "§ 12 VersVG (Verjährung, Abs 3 Klagefrist des Versicherers) ist nicht modelliert: § 12 Abs 3 vom VfGH aufgehoben (G 176/2025, 28. 4. 2026, ECLI:AT:VFGH:2026:G176.2025, Rechtssatz JFR_20260428_25G00176_01), Aufhebung tritt mit Ablauf des 31. 5. 2027 in Kraft (BGBl. I Nr. 34/2026, Kundmachung vom 20. 5. 2026); Fassung ab 1. 6. 2027 NOR40277940 (Abs 1 und 2, Abs 3 entfällt), davor NOR40138454"
     },
     {
       "kurz": "VersVG",
@@ -21392,7 +21393,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19940919_OGH0002_0040OB00100_9400000_002@2026-12-07"
+      ],
       "norm": "UrhG §78",
       "gericht": "Justiz",
       "dateien": [
@@ -21541,7 +21544,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19910312_OGH0002_0040OB00017_9100000_002@2026-12-03"
+      ],
       "norm": "UWG §14",
       "gericht": "Justiz",
       "dateien": [
@@ -21855,7 +21860,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19920226_OGH0002_009OBA00047_9200000_004@2026-12-03"
+      ],
       "norm": "AZG §10",
       "gericht": "Justiz",
       "dateien": [
@@ -22374,7 +22381,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_20080616_OGH0002_008OBA00027_08S0000_003@2026-12-04"
+      ],
       "norm": "BEinstG §7b",
       "gericht": "Justiz",
       "dateien": [
@@ -22836,7 +22845,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_20160330_OGH0002_0040OB00031_16M0000_001@2026-12-04"
+      ],
       "norm": "GSpG §52",
       "gericht": "Justiz",
       "dateien": [
@@ -22844,7 +22855,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19960313_OGH0002_0050OB00506_9600000_001@2026-12-04",
+        "JJR_20231213_OGH0002_0080OB00112_23P0000_000@2026-12-04"
+      ],
       "norm": "GSpG §1",
       "gericht": "Justiz",
       "dateien": [
@@ -23053,7 +23067,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_20121025_OGH0002_0020OB00214_11A0000_001@2026-12-07"
+      ],
       "norm": "ASVG §333",
       "gericht": "Justiz",
       "dateien": [
@@ -23404,7 +23420,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_20080616_OGH0002_008OBA00027_08S0000_003@2026-12-04"
+      ],
       "norm": "MuttSchG §10",
       "gericht": "Justiz",
       "dateien": [
@@ -23816,7 +23834,13 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20261007_26G00223_01@2026-12-04",
+        "JFR_20260925_26G00161_01@2026-12-04",
+        "JFR_20260922_26G00090_01@2026-12-04",
+        "JFR_20260921_25G00019_01@2026-12-04",
+        "JFR_20260921_25G00098_01@2026-12-04"
+      ],
       "norm": "B-VG Art140",
       "gericht": "Vfgh",
       "dateien": [

@@ -95,6 +95,17 @@ Abgefragt: `ris.py judikatur "BEinstG §7f"` und `"BEinstG §7b"` bei `Justiz`.
   wird.
 * **OGH RS0123606:** „Einen möglichen Diskriminierungstatbestand hat die Klägerin zu behaupten und
   glaubhaft zu machen.“ Entspricht § 7p Satz 1 (`diskriminierungFestgestellt`).
+* **OGH 8 ObA 42/25x** (24. 3. 2026, `ECLI:AT:OGH0002:2026:008OBA00042.25X.0324.000`; zu § 4a Abs 1a der
+  Wiener Vertragsbedienstetenordnung 1995, die „der sinngleichen bundesrechtlichen Norm des § 3 BEinstG“
+  entspricht; die zu § 3 BEinstG ergangene Judikatur „kann daher auf § 4a Abs 1a VBO übertragen werden“):
+  „Nicht jede Funktionsbeeinträchtigung ist allerdings auch eine Behinderung, da zusätzlich erforderlich
+  ist, dass die Auswirkung der Beeinträchtigung die Teilhabe des Betroffenen am Arbeitsleben erschweren
+  kann und sie nicht nur vorübergehend ist“ (RS0134423); „Die ‚Langfristigkeit‘ der Beeinträchtigung ist
+  nicht nach deren Eintritt, sondern erst ausgehend vom (potenziellen) Diskriminierungszeitpunkt zu
+  beurteilen, wobei (im Zweifel) eine Prognoseentscheidung zu treffen ist“. Zur Behauptungslast verweist
+  das Urteil auf RS0123606. Im Modell ist `voraussichtlicheDauerMonate` diese Prognose, gerechnet ab dem
+  (potenziellen) Diskriminierungszeitpunkt (Anwendung auf § 3 BEinstG nach dem Wortlaut der
+  Entscheidung; das Modell prüft die Prognose nicht, sondern übernimmt sie als Parameter).
 
 ## Befunde
 
@@ -143,7 +154,9 @@ open GlBG.Beendigung (Frist Beendigung Rechtsbehelf)
 
 /-- § 3: Behinderung ist die nicht nur vorübergehende (voraussichtlich mehr als sechs Monate)
     Funktionsbeeinträchtigung, die geeignet ist, die Teilhabe am Arbeitsleben zu erschweren. Ob eine
-    Funktionsbeeinträchtigung vorliegt, ist hier vorausgesetzt. -/
+    Funktionsbeeinträchtigung vorliegt, ist hier vorausgesetzt. Die Dauer ist nach OGH 8 ObA 42/25x
+    (zu § 4a Abs 1a VBO, sinngleich mit § 3 BEinstG) eine Prognose ab dem (potenziellen)
+    Diskriminierungszeitpunkt, nicht ab dem Eintritt der Beeinträchtigung. -/
 def behinderung (voraussichtlicheDauerMonate : Nat) (erschwertTeilhabe : Bool) : Bool :=
   decide (6 < voraussichtlicheDauerMonate) && erschwertTeilhabe
 
