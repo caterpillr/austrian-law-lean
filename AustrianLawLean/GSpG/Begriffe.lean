@@ -71,9 +71,10 @@ Abgefragt: `ris.py judikatur "GSpG §1"`, `"GSpG §2"` (Vwgh, Vfgh, Justiz), 5. 
   selbst zu veranstalten. Dazu `GSpG.Strafen`.
 * **OGH RS0038378:** Zivilrechtlich verbotene Spiele im Sinn des § 1174 Abs 2 ABGB sind jene mit dem
   Charakter nach § 168 StGB und § 1 Abs 1 GSpG (Anschluss ans Zivilrecht, nicht modelliert).
-  Beisätze T14 und T15 (OGH 6 Ob 228/24h vom 18. 12. 2025, zuletzt 8 Ob 94/25v vom 20. 2. 2026,
-  `ECLI:AT:OGH0002:1996:RS0102178`): „Ob ein Spiel ein Glücksspiel im Sinn des GSpG ist, ist eine
-  Rechtsfrage, die nur auf Basis der konkreten Feststellungen zur tatsächlichen Funktionsweise des Spiels
+* **OGH RS0102178** (`ECLI:AT:OGH0002:1996:RS0102178`, Spiele im Sinn des § 1174 Abs 2 ABGB nach § 168 Abs 1
+  StGB und § 1 Abs 1 GSpG; Beisätze T14 und T15 aus OGH 6 Ob 228/24h vom 18. 12. 2025, ebenso
+  4 Ob 82/25z vom 28. 1. 2026 und 9 Ob 86/25z vom 19. 2. 2026, T15 auch
+  8 Ob 94/25v vom 20. 2. 2026): „Ob ein Spiel ein Glücksspiel im Sinn des GSpG ist, ist eine Rechtsfrage, die nur auf Basis der konkreten Feststellungen zur tatsächlichen Funktionsweise des Spiels
   beantwortet werden kann.“ Der Kläger „hat daher auch zu beweisen, dass ein Spiel iSd § 1 Abs 1 GSpG
   vorliegt, bei dem der Spielerfolg ausschließlich oder vorwiegend vom Zufall abhängt“. Hier (Videospiel
   mit „Lootboxen“): Der menschliche Spieler kann „trotz der vom Zufall abhängigen Zuteilung einzelner
