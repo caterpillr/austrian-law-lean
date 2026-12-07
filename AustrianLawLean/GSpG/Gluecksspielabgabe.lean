@@ -59,10 +59,11 @@ Abgefragt: `ris.py judikatur "GSpG §57" --gericht Vwgh --text` (41 Treffer, die
   Vermögenswert darstellen“ (in Geld oder Waren ablösbar oder an andere Spieler übertragbar). „Andernfalls ist der um den geltend gemachten Rabatt – aufgrund der
   Einlösung der Boni – verminderte Einsatz in Ansatz zu bringen. Im Falle eines Freispiels ist von einem Einsatz von Null auszugehen“. Dazu `einsatzCent`,
   `freispiel_einsatz_null`, `boni_nie_gewinn` (Anwendung der Regel auf Abs 1).
-* **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`** (zu elektronischen Lotterien): Die Bruttospieleinnahme ist „eine Rechengröße,
-  die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt. Daraus folgt weiters, dass die Saldierung nicht für jede einzelne Ausspielung
+* **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`** (zu elektronischen Lotterien): Bei der Bruttospieleinnahme handelt es sich „um eine Rechengröße“, nämlich eine, „die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt. Daraus folgt weiters, dass die Saldierung nicht für jede einzelne Ausspielung
   vorzunehmen ist. Vielmehr sind die ausbezahlten Gewinne eines bestimmten Zeitraums von der Summe der Einsätze desselben Zeitraums in Abzug zu bringen“.
   Dazu `saldo_gesamt_hoechstens_einzeln`. Das Modell überträgt es auf § 57 Abs 3 und 4 (Anwendung; das Erkenntnis betrifft Abs 2).
+  Zum Zeitraum nach `.J05` (derselbe Rechtssatz-Block): Die Abgaben nach § 57 sind „jeweils für einen Kalendermonat selbst zu berechnen“; „trotz der Bezeichnung "Jahresbruttospieleinnahmen"“ ist „das Kalenderjahr nicht als Saldierungszeitraum
+  heranzuziehen“, die Saldierung erfolgt monatlich. Dazu Annahme 2.
 * **VwGH Ra 2021/17/0138 (14. 2. 2024), `ECLI:AT:VWGH:2024:RA2021170138.L02`** (gleich VwGH Ro 2019/17/0005, `ECLI:AT:VWGH:2023:RO2019170005.J02`; zuletzt
   VwGH Ra 2024/16/0038, `ECLI:AT:VWGH:2025:RA2024160038.L09`): § 58 Abs 3 „sieht eine verhältnismäßige Bemessung der Glücksspielabgabe bei grenzüberschreitenden
   Glücksspielen unter Zugrundelegung der auf das Inland entfallenden Teilnahmen oder Gewinne nicht vor. Bemessungsgrundlage […] bildet die Gesamtheit aller in
@@ -110,7 +111,7 @@ Spieleinsätze durch den Veranstalter ab […], sondern bemisst sich nach dem ge
 * **Verbotenes Glücksspiel wird nicht entlastet (`verbotene_wie_erlaubte`):** Eine verbotene Ausspielung ohne Konzession ist ebenso abgabepflichtig wie eine erlaubte
   (VwGH Ro 2023/16/0004); ein Wirtshausautomat ohne Bewilligung (`Begriffe.automatImWirtshaus`) ist eine verbotene Ausspielung und unterliegt der Glücksspielabgabe, und zwar als Automat
   nach Abs 3 (30 vH der um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen), nicht nach Abs 1. Welcher Absatz gilt, ist die Eingabe `Spielart`; `gegenstand` sagt nur, dass die Ausspielung der Abgabe unterliegt.
-* **Die Befreiung des Abs 6 Z 3 trifft nur Warenausspielung, Tombola und Kartenturnier (`z3_nur_abs3_bis_6`):** Die Landesausspielung nach § 4 Abs 2 gehört nicht dazu, sie bleibt
+* **Die Befreiung des Abs 6 Z 3 trifft nur Warenausspielung, Tombola und Kartenturnier (`z3_nur_abs3_bis_6`, Befund; die Zuordnung steht in `gegenstand`, `GSpG.Begriffe`):** Die Landesausspielung nach § 4 Abs 2 gehört nicht dazu, sie bleibt
   abgabepflichtig (Abs 3 oder 4); die Ausnahmen des § 4 Abs 1 betreffen Glücksspiele, die keine Ausspielungen sind, und ohne Ausspielung gibt es keine Abgabe nach § 57 (`ohne_ausspielung_keine_abgabe`). Das Gasthausturnier (`Begriffe.kartenturnier`) ist befreit
   (`kartenturnier_befreit`).
 * **Eine elektronische Lotterie zahlt höchstens einmal (`GSpG.Konzessionsabgabe.elektronische_lotterie_gleiche_last`):** Mit Konzession gilt die Konzessionsabgabe von
@@ -122,13 +123,13 @@ Spieleinsätze durch den Veranstalter ab […], sondern bemisst sich nach dem ge
 
 **Annahmen:** (1) Die Spielart (Abs 1, Abs 2, Abs 3 oder 4, Abs 6, Abs 7, § 58) ist Eingabe (`Spielart`), weil sie von Wertungen und Berechtigungen abhängt (Konzession, Bewilligung,
 Automat oder nicht), die das Modell nicht prüft; nur der Anschluss an `GSpG.Begriffe` (`gegenstand`) übersetzt die Einordnung der §§ 1 bis 4. (2) Die Jahresbruttospieleinnahmen (Abs 5 „eines
-Kalenderjahres“) rechnet das Modell für den Abrechnungszeitraum, den der Aufrufer wählt; § 59 Abs 3 verlangt die Selbstberechnung je Kalendermonat, die Verbindung zur
-Jahresgröße regelt das Gesetz nicht (Issue-Kandidat). (3) Ein negativer Saldo (mehr Gewinne als Einsätze) ergibt Abgabe null (Nat-Subtraktion); das Gesetz regelt die negative Bemessungsgrundlage
+Kalenderjahres“) rechnet das Modell für den Abrechnungszeitraum, den der Aufrufer wählt; § 59 Abs 3 verlangt die Selbstberechnung je Kalendermonat, und nach VwGH Ro 2018/17/0003 (`.J05`, zu Abs 2) ist
+der Kalendermonat der Saldierungszeitraum, nicht das Kalenderjahr; für Abs 3 und 4 ist das Anwendung, keine eigene Entscheidung (Issue-Kandidat: Ob Abs 3 und 4 ebenso monatlich saldieren). (3) Ein negativer Saldo (mehr Gewinne als Einsätze) ergibt Abgabe null (Nat-Subtraktion); das Gesetz regelt die negative Bemessungsgrundlage
 nicht. (4) Rundung: Die selbstberechnete Abgabe wird nach § 204 Abs 2 BAO sinngemäß auf volle Cent kaufmännisch gerundet (Lesart: das Gesetz nennt die Glücksspielabgabe in § 204 nicht; sie ist selbstberechnet,
 § 59 Abs 3). Die Abgabe wird aus der Summe der Bemessungsgrundlage gerechnet, nie als Summe gerundeter Teile. (5) Die Umsatzsteuer, die in den Jahresbruttospieleinnahmen von
 Automaten steckt, ist Parameter `ustProzent` (Normalsatz 20); der Betrag wird nicht abgeleitet. (6) Bei turnierförmiger Ausspielung (`Spielart.turnier`) ist vorausgesetzt, dass § 17 Abs 2
 nicht anwendbar ist (sonst bleibt der Einsatz Bemessungsgrundlage). (7) Die Bagatelle des § 58 Abs 3 misst die gerundete Steuer an 500 Euro; die Gegenlesart (genaue Steuer) ist
-`bagatelleExakt`.
+`bagatelleExakt`. (8) Inlandsbezug: § 57 Abs 1 erfasst nach `.J02` nur den Einsatz, dessen Teilnahme vom Inland aus erfolgt; das Modell rechnet mit dem Einsatz, den der Aufrufer als inländisch eingibt, und prüft den Inlandsbezug nicht.
 
 ## Nicht modelliert
 
@@ -138,6 +139,7 @@ nicht anwendbar ist (sonst bleibt der Einsatz Bemessungsgrundlage). (7) Die Baga
 * Die Höhe des Verwaltungskostenbeitrags nach § 16 Abs 2 bis 8 (Eingabe `verwaltungskostenCent`); Spielbanken (Abgabe nach § 28, Modul `GSpG.Spielbankabgabe`) und Konzessionsabgabe (§ 17, Modul `GSpG.Konzessionsabgabe`).
 * Zuschläge der Länder (Modul `GSpG.Landesabgaben`), Unionsrecht, die Umsatzsteuer selbst (nur die Befreiung des § 6 Abs 1 Z 9 lit d sublit aa als `ustBefreitLitD`).
 * Wetten (Wettgebühr nach dem GebG, Modul `GebG.Wettgebuehr`).
+* § 4 Abs 4 (Lebensversicherungsverträge mit vorzeitiger Zahlung für den Fall der Auslosung, nicht dem Monopol unterliegend): kein Einordnungszweig; ob solche Verträge als Ausspielung der Abgabe unterliegen, ist offen und nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -486,8 +488,8 @@ theorem elektronische_lotterie_abs2 :
       = .befreit .konzessionsabgabepflichtig := by
   decide
 
-/-- Befund (Anschluss an die Umsatzsteuer): Die Bemessung nach den um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen (Abs 3 und 4) betrifft genau die Spielarten, deren Umsätze
-    nicht nach § 6 Abs 1 Z 9 lit d sublit aa UStG befreit sind. (Folge aus dem Wortlaut der Befreiung, die Automaten und Video-Lotterie-Terminals ausnimmt.) -/
+/-- Befund (Anschluss an die Umsatzsteuer): Die Bemessung nach den um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen (Abs 3 und 4) betrifft nur Spielarten, deren Umsätze
+    nicht nach § 6 Abs 1 Z 9 lit d sublit aa UStG befreit sind (nicht umgekehrt: nicht jede nicht befreite Spielart wird netto bemessen). (Folge aus dem Wortlaut der Befreiung, die Automaten und Video-Lotterie-Terminals ausnimmt.) -/
 theorem netto_nur_wo_ust (a : Spielart) (h : a.basis = some .jbseOhneUst) : ustBefreitLitD a = false := by
   cases a <;> simp_all [Spielart.basis, ustBefreitLitD]
 

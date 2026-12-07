@@ -60,7 +60,7 @@ theorem frage_konzessionsabgabe :
 
 open AustrianLawLean.GSpG.Gluecksspielabgabe AustrianLawLean.GSpG.Begriffe in
 /-- **Frage:** Ein Gasthaus veranstaltet ein Kartenturnier mit 10 Euro Einsatz und 40 Spielern; zahlt es Glücksspielabgabe? Und bei einem Gewinnspiel mit 12 000 Euro Preisen?
-    **Antwort:** Das Gasthausturnier ist eine Ausnahme aus dem Glücksspielmonopol (§ 4 Abs 6 GSpG) und nach § 57 Abs 6 Z 3 von der Glücksspielabgabe befreit; mit 11 Euro Einsatz wäre es das nicht mehr. Ein Gewinnspiel ohne Einsatz
+    **Antwort:** Nein, beim Turnier nicht: Das Gasthausturnier ist eine Ausnahme aus dem Glücksspielmonopol (§ 4 Abs 6 GSpG) und nach § 57 Abs 6 Z 3 von der Glücksspielabgabe befreit; mit 11 Euro Einsatz wäre es das nicht mehr. Beim Gewinnspiel ohne Einsatz: ja, bei 12 000 Euro Gewinnen. Es
     unterliegt 5 vH der in Aussicht gestellten Gewinne (§ 58 Abs 3), also 600 Euro bei 12 000 Euro; bis 10 000 Euro Gewinne entfällt die Steuerpflicht, weil die Steuer 500 Euro im Kalenderjahr nicht überschreitet. Maßgeblich ist die gerundete
     Steuer (Lesart). -/
 theorem frage_turnier_und_gewinnspiel :

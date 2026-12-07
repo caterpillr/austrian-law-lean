@@ -28,7 +28,7 @@ Zitate:
   Terminals, unmittelbar verbundenen Umsätze“ (Steuerbefreiung).
 * **§ 204 Abs 1 BAO:** „Der festgesetzte Abgabenbetrag oder die Summe der in einem Bescheid festgesetzten Abgabenbeträge ist auf volle Cent abzurunden oder aufzurunden. Hiebei sind Beträge unter 0,5 Cent abzurunden, Beträge ab 0,5 Cent aufzurunden.“
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Ziffer 1 ist seit 1. Jänner 2011 die der Wetten; die Rechtsprechung nennt noch Ziffern 4 (Leibrente) und 7 (Veranstaltungen ohne Erwerbszweck) der früheren Nummerierung.
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Ziffern wurden zum 1. Jänner 2011 neu gefasst (BGBl. I Nr. 54/2010; RIS, Fassungen vom 31. Dezember 2010 und 1. Jänner 2011): Die Wetten stehen seither in Z 1. Davor waren es Z 1 (Wetten, soweit nicht Z 6 oder Z 8 anzuwenden ist), Z 6 (im Inland abgeschlossene Sportwetten) und, als etwas anderes, Z 7 (Glücksspiele und sonstige Veranstaltungen, bei denen Gewinste durch Verlosung zukommen sollen, das Vorbild des § 58 GSpG); die Leibrente war Z 4. Die Rechtssätze der Rechtsprechung nennen noch diese früheren Ziffern; Z 7 ist dort nicht die Wette.
 
 ## Rechtsprechung
 
@@ -41,6 +41,7 @@ Abgefragt: `ris.py judikatur "GebG 1957 §33 TP17" --gericht Vwgh --anzahl 20 --
   lässt sich nur anhand von Indizien beurteilen.
 * **VwGH Ro 2022/16/0002 (17. 6. 2024), `ECLI:AT:VWGH:2024:RO2022160002.J01` bis `.J03`** (zu § 28 Abs 3 GebG und § 59 GSpG): Der Begriff der „Vermittlung“ ist demonstrativ umschrieben; Vermittler ist, wer Wettkunden zuführt und zum Abschluss
   bewegt; die Weiterleitung nach Vertragsabschluss ohne Hinwirken auf den Abschluss, etwa durch ein Kreditinstitut, ist keine Vermittlung, „mag“ sie auch „vom reinen Gesetzeswortlaut erfasst sein“. Siehe `GSpG.Abgabenschuld` und Spannung 1.
+* **VwGH Ro 2015/16/0019 (2. 7. 2015), `ECLI:AT:VWGH:2015:RO2015160019.J02`:** „Wetten unterliegen dem Gebührengesetz, wenn diese nicht dem Glücksspielgesetz unterliegen.“ Eine dem GebG unterliegende Sportwette ist nach dem Rechtssatz eine Wette auf den Ausgang sportlicher Wettkämpfe, die unabhängig von den Partnern des Wettvertrages stattfinden und im Zeitpunkt des Vertragsabschlusses bekannt sind. Dazu VwGH 2013/16/0239 (16. 10. 2014), `ECLI:AT:VWGH:2014:2013160239.X01` (zur früheren Fassung, Z 6 und Z 7): Bei einer Sportwette hängt die Entscheidung über das Spielergebnis „nicht vorwiegend vom Zufall ab“. Das stützt die Lesart in Spannung 2 (`Wette.unterliegtGSpG`); eine Entscheidung zu Mischformen ist nicht gelesen.
 * **VwGH Ro 2024/16/0022 (30. 1. 2025), `ECLI:AT:VWGH:2025:RO2024160022.J04`** (Leibrente, damals Z 4): „Für die Anwendung des § 33 TP 17 Abs. 1 Z 4 GebG ist es dem Grunde nach ausreichend (und erforderlich), wenn ein Geschäft abgeschlossen worden ist, das
   dem Typus des Leibrentenvertrages nach § 1284 ABGB entspricht.“ (Die Rechenregel der Z 3 ist im Modell `leibrenteGebuehr`; den Vertragstypus prüft das Modell nicht.)
 
@@ -61,7 +62,9 @@ reinen Gesetzeswortlaut erfasst ist.
 
 **Wortlaut:** § 33 TP 17 Abs 1 Z 1: „Im Inland abgeschlossene Wetten, die nicht dem GSpG unterliegen“ (`NOR40273691`). Das Gesetz sagt nicht, nach welchen Merkmalen eine Wette dem GSpG unterliegt.
 
-**Modell:** Eine Wette unterliegt dem GSpG, wenn das zugrunde liegende Spiel nach § 1 Abs 1 und 2 ein Glücksspiel ist (`GSpG.Begriffe.Spiel.istGluecksspiel`). Das ist eine Lesart; die Rechtsprechung dazu (Abgrenzung Sportwette und Glücksspiel, Landeswettgesetze) ist nicht
+**Rechtsprechung:** VwGH Ro 2015/16/0019 (2. 7. 2015), `ECLI:AT:VWGH:2015:RO2015160019.J02`: Wetten unterliegen dem GebG, wenn sie nicht dem GSpG unterliegen; die Sportwette ist keine Glücksspielwette (so auch 2013/16/0239, `.X01`, zur früheren Fassung). Wie eine Mischform zu behandeln ist, sagen diese Rechtssätze nicht.
+
+**Modell:** Eine Wette unterliegt dem GSpG, wenn das zugrunde liegende Spiel nach § 1 Abs 1 und 2 ein Glücksspiel ist (`GSpG.Begriffe.Spiel.istGluecksspiel`). Das ist eine Lesart, die zu den beiden Rechtssätzen passt; die Abgrenzung bei Mischformen und die Landeswettgesetze sind nicht
 ausgewertet.
 
 ## Befunde
@@ -74,7 +77,8 @@ ausgewertet.
 * **Bemessen wird vom höheren der beiden Wetteinsätze (`hoeherer_einsatz`):** Bei verschiedenen Einsätzen zählt der höhere, nicht die Summe; die Gebühr ist symmetrisch in beiden Einsätzen.
 * **Die Gebühr wird aus der Summe des Abrechnungszeitraums gerundet, nicht je Wette (`runden_summe_nicht_teile`):** Drei Wetten mit je 10 Cent Einsatz haben je 0,5 Cent Gebühr; je Wette gerundet wären es 3 Cent, aus der Summe 1,5 Cent, gerundet 2 Cent (§ 204 Abs 1 BAO „Summe der […] Abgabenbeträge“, Abs 2 sinngemäß für selbstberechnete Abgaben).
 * **Der Spieler zahlt die Wettgebühr nie selbst (`wettkunde_zahlt_nie`):** Schuldner sind die gewerbsmäßig Abschließenden und die Vermittler zur ungeteilten Hand; ein Kreditinstitut, das nur weiterleitet, nicht (`kreditinstitut_zahlt_nicht`).
-* **Keine Umsatzsteuer neben der Wettgebühr (`keine_kumulierung`):** Die mit der Wette verbundenen Umsätze sind nach § 6 Abs 1 Z 9 lit d sublit aa UStG befreit (VwGH Ro 2019/16/0017).
+* **Keine Umsatzsteuer neben der Wettgebühr (`keine_kumulierung`):** Die mit der Wette verbundenen Umsätze sind nach § 6 Abs 1 Z 9 lit d sublit aa UStG befreit (VwGH Ro 2019/16/0017); das Modell sagt das nur für die gebührenpflichtige Wette (`some false`), für alle anderen Ausgänge `none` (nicht geprüft).
+* **Wettgebühr und Glücksspielabgabe treffen dieselbe Wette nie (`wettgebuehr_nie_neben_gluecksspielabgabe`, `sportwette_gluecksspielwette`):** Wo die Wettgebühr anfällt, ist die Wette nach der Lesart (Spannung 2) kein Glücksspiel und damit nicht Gegenstand der Glücksspielabgabe; eine Glücksspielwette mit Unternehmer, Einsatz und Gewinn ist eine Ausspielung und zahlt die Glücksspielabgabe, keine Wettgebühr. Die Aussage hängt an der Lesart.
 * **Keine Gebührenerhöhung (`erhoehung_nicht_bei_wettgebuehr`):** Die Gebührenerhöhung des § 9 Abs 2 trifft Wettgebühren nach Z 1 nicht.
 * **Fälligkeit am 20. des Folgemonats (`faelligkeit_wette`):** wie bei der Glücksspielabgabe (`GSpG.Abgabenschuld.faelligMonat`); ab 2028 ist nur die Form der Abrechnung elektronisch (`abrechnung_ab_2028`), die Verordnung nach § 37 Abs 53 Z 5 kann den Beginn bis 1. Jänner 2029 verschieben.
 * **Leibrente und Hoffnungskauf:** 2 vH, bei der Leibrente vom höheren Betrag aus Wert der Rente und Wert der Sachen (`leibrente_mindestens_sachen`).
@@ -223,14 +227,58 @@ theorem hoeherer_einsatz (w : Wette) (a b : Nat) :
       ({ w with spiel := { w.spiel with einsatzCent := b }, gegeneinsatzCent := a } : Wette).hoehererEinsatz := by
   simp [Wette.hoehererEinsatz, Nat.max_comm]
 
-/-- Befund: Ein höherer Wetteinsatz erhöht die Gebühr nie (Monotonie im Einsatz). -/
-theorem gebuehr_monoton_einsatz (m : Monat) (a b : Nat) (h : a ≤ b) :
-    rundeKaufm (max a 20000 * satzWette m) 1000 ≤ rundeKaufm (max b 20000 * satzWette m) 1000 := by
-  unfold rundeKaufm
-  apply Nat.div_le_div_right
-  have h1 : max a 20000 ≤ max b 20000 := by omega
-  have := Nat.mul_le_mul_right (satzWette m) h1
-  omega
+/-- Hilfssatz: Der Zähler einer Wette (höherer Einsatz mal Satz) sinkt nicht, wenn der Einsatz der Teilnehmerin steigt; ob die Wette gebührenpflichtig ist, hängt vom Einsatz nicht ab
+    (`Spiel.istGluecksspiel` und die übrigen Voraussetzungen kennen den Einsatz nicht). -/
+theorem zaehler_monoton (m : Monat) (w : Wette) (a b : Nat) (h : a ≤ b) :
+    (ausgang m { w with spiel := { w.spiel with einsatzCent := a } }).zaehler ≤
+    (ausgang m { w with spiel := { w.spiel with einsatzCent := b } }).zaehler := by
+  unfold ausgang
+  simp only [Wette.imInland, Wette.unterliegtGSpG, Wette.unternehmerMitwirkt, Wette.hoehererEinsatz, Spiel.istGluecksspiel]
+  have h1 : max a w.gegeneinsatzCent * satzWette m ≤ max b w.gegeneinsatzCent * satzWette m :=
+    Nat.mul_le_mul_right (satzWette m) (by omega)
+  by_cases c1 : (!(w.abschlussImInland || w.vermitteltInsAusland || w.teilnahmeVomInland)) = true
+  · simp [c1, Ausgang.zaehler]
+  · by_cases c2 : (w.spiel.zufallVorwiegend || w.spiel.benannt) = true
+    · simp [c1, c2, Ausgang.zaehler]
+    · by_cases c3 : (!w.spiel.anbieter.istUnternehmer) = true
+      · simp [c1, c2, c3, Ausgang.zaehler]
+      · by_cases c4 : w.anleiheTreffer = true
+        · simp [c1, c2, c3, c4, Ausgang.zaehler]
+        · by_cases c5 : w.differenzgeschaeft = true
+          · simp [c1, c2, c3, c4, c5, Ausgang.zaehler]
+          · simp [c1, c2, c3, c4, c5, Ausgang.zaehler]
+            exact h1
+
+/-- Befund: Ein höherer Wetteinsatz senkt die Gebühr nie (Monotonie im Einsatz der Teilnehmerin, bei sonst gleicher Wette, einschließlich des Gegeneinsatzes: die Gebühr wächst schwach, bei kleinem Einsatz
+    bestimmt der höhere Gegeneinsatz sie allein). -/
+theorem gebuehr_monoton_einsatz (m : Monat) (w : Wette) (a b : Nat) (h : a ≤ b) :
+    monatsgebuehr m [{ w with spiel := { w.spiel with einsatzCent := a } }] ≤
+    monatsgebuehr m [{ w with spiel := { w.spiel with einsatzCent := b } }] := by
+  unfold monatsgebuehr rundeKaufm
+  simp only [List.map, List.foldl, Nat.zero_add]
+  exact Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_left 2 (zaehler_monoton m w a b h)) _)
+
+/-- Befund (Verhältnis zur Glücksspielabgabe): Wo die Wettgebühr anfällt, ist die Wette nach der Lesart des Modells kein Glücksspiel, also keine Ausspielung und kein Gegenstand der Glücksspielabgabe
+    (`GSpG.Gluecksspielabgabe.gegenstand`); beide Abgaben treffen dieselbe Wette nie. (Folge der Lesart in Spannung 2, nicht des Gesetzestextes allein.) -/
+theorem wettgebuehr_nie_neben_gluecksspielabgabe (m : Monat) (w : Wette) (z : Nat) (hz : ausgang m w = .gebuehrenpflichtig z) :
+    gegenstand w.spiel.einordnung = .keineAusspielung := by
+  unfold ausgang at hz
+  simp only [Wette.imInland, Wette.unterliegtGSpG] at hz
+  by_cases c1 : (!(w.abschlussImInland || w.vermitteltInsAusland || w.teilnahmeVomInland)) = true
+  · simp [c1] at hz
+  · by_cases c2 : w.spiel.istGluecksspiel = true
+    · simp [c1, c2] at hz
+    · have hg : w.spiel.istGluecksspiel = false := by simpa using c2
+      unfold Spiel.einordnung
+      simp [hg, gegenstand]
+
+/-- Beispiel (Nicht-Leerheit): Die Sportwette ist gebührenpflichtig und kein Gegenstand der Glücksspielabgabe; eine Glücksspielwette mit Unternehmer, Einsatz und Gewinn ist eine Ausspielung (Glücksspielabgabe)
+    und nicht gebührenpflichtig. -/
+theorem sportwette_gluecksspielwette :
+    gegenstand sportwette.spiel.einordnung = .keineAusspielung ∧
+    gegenstand { sportwette.spiel with zufallVorwiegend := true }.einordnung = .ausspielung ∧
+    ausgang (monat 2025 5) { sportwette with spiel := { sportwette.spiel with zufallVorwiegend := true } } = .keinTatbestand .unterliegtGSpG := by
+  decide
 
 /-- Befund (§ 204 Abs 1 BAO „Summe“): Drei Wetten mit je 10 Cent Einsatz haben je 0,5 Cent Gebühr; je Wette gerundet wären es 3 Cent, aus der Summe nach § 204 BAO gerundet 2 Cent. -/
 theorem runden_summe_nicht_teile :
@@ -267,17 +315,20 @@ theorem kreditinstitut_zahlt_nicht :
     schuldnerWette .gewerbsmaessigAbschliessend = true := by
   decide
 
-/-- Ob auf die Wette (bei gebührenpflichtiger Wette) Umsatzsteuer anfällt: nie, die damit unmittelbar verbundenen Umsätze sind befreit (§ 6 Abs 1 Z 9 lit d sublit aa UStG). -/
-def umsatzsteuerAufWette (a : Ausgang) : Bool :=
+/-- Ob auf die Wette Umsatzsteuer anfällt: bei gebührenpflichtiger Wette nie (`some false`), die damit unmittelbar verbundenen Umsätze sind nach § 6 Abs 1 Z 9 lit d sublit aa UStG befreit.
+    Für Wetten ohne Gebührentatbestand und für die nicht gebührenpflichtigen nach Abs 4 sagt das Modell nichts (`none`): die Befreiung nennt Wetten „gemäß § 33 TP 17 Abs. 1 Z 1“, und ob eine
+    Wette außerhalb davon befreit ist, prüft das Modell nicht. -/
+def umsatzsteuerAufWette (a : Ausgang) : Option Bool :=
   match a with
-  | .gebuehrenpflichtig _ => false
-  | _ => false
+  | .gebuehrenpflichtig _ => some false
+  | _ => none
 
-/-- Befund (VwGH Ro 2019/16/0017): Die Wettgebühr wird nicht mit der Umsatzsteuer kumuliert; für gebührenpflichtige Wetten gibt es keine Umsatzsteuer. (Definitionssatz, ausgewiesen: wertet die Definition aus; die Quelle der Aussage ist § 6 Abs 1 Z 9 lit d sublit aa UStG.) -/
+/-- Befund (VwGH Ro 2019/16/0017): Die Wettgebühr wird nicht mit der Umsatzsteuer kumuliert; für gebührenpflichtige Wetten gibt es keine Umsatzsteuer (`some false`). (Definitionssatz, ausgewiesen: wertet die Definition aus; die Quelle der Aussage ist § 6 Abs 1 Z 9 lit d sublit aa UStG.) -/
 theorem keine_kumulierung (zahlungsMonat : Monat) (w : Wette) :
-    (∃ z, ausgang zahlungsMonat w = .gebuehrenpflichtig z) → umsatzsteuerAufWette (ausgang zahlungsMonat w) = false := by
-  intro _
-  cases ausgang zahlungsMonat w <;> rfl
+    (∃ z, ausgang zahlungsMonat w = .gebuehrenpflichtig z) → umsatzsteuerAufWette (ausgang zahlungsMonat w) = some false := by
+  intro h
+  obtain ⟨z, hz⟩ := h
+  simp [hz, umsatzsteuerAufWette]
 
 /-- § 9 Abs 2: Eine Gebührenerhöhung ist bei Wettgebühren nach TP 17 Abs 1 Z 1 ausgeschlossen (`wettgebuehrZ1`), sonst (andere Gebühren) möglich. -/
 def erhoehungMoeglich (wettgebuehrZ1 : Bool) : Bool := !wettgebuehrZ1

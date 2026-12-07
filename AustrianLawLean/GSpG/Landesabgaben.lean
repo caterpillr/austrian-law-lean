@@ -9,9 +9,9 @@ Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Bundesrecht: FAG
 RIS war nicht erschöpfend, siehe „Nicht modelliert“): Wien `LWI40002425` (Wiener Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1), `LWI40018000` (Wiener Wettterminalabgabegesetz § 3, ab 1. März 2026), `LWI40011485` (Wiener
 Glücksspielautomatenabgabegesetz § 1); Burgenland `LBG40011472` und `LBG40011473` (Gesetzesnummer 20000810); Kärnten `LKT40020913` und `LKT40009808` (K-WZG, Gesetzesnummer 20000258); Steiermark `LST40019466` (Steiermärkisches BA-VLT-Zuschlagsgesetz),
 `LST40036623` (Wettterminalabgabegesetz 2018, § 3 ab 1. September 2026) und `LST40022248` (bis 31. August 2026); Tirol `LTI40039464` und `LTI40039465` (Tiroler Zuschlagsabgabegesetz), `LTI40044611` (Tiroler Vergnügungssteuergesetz 2017 § 2);
-Niederösterreich `LNO40005222` (NÖ Spielautomatengesetz 2011 § 14), `LNO40039522` (§ 16); Oberösterreich `LOO40011206` und `LOO40011207` (Oö. Glücksspielautomatengesetz §§ 21 und 22), `LOO40026446` (Oö. Lustbarkeitsabgabegesetz 2015 § 2);
+Niederösterreich `LNO40005222` (NÖ Spielautomatengesetz 2011 § 14), `LNO40039522` (§ 16); Oberösterreich `LOO40011206` und `LOO40024212` (Oö. Glücksspielautomatengesetz §§ 21 und 22), `LOO40026446` (Oö. Lustbarkeitsabgabegesetz 2015 § 2);
 Salzburg `LSB40029812` (Salzburger Glücksspielautomatengesetz 2026 § 66) und `LSB40030492` (Salzburger VLT-Zuschlagsabgabegesetz § 1); Vorarlberg `LVB40041059` (Wettterminal- und Glücksspielgeräteabgabegesetz § 4) und `LVB40041074`
-(Gemeindevergnügungssteuergesetz § 6). Eine künftige Fassung ist für keine dieser Normen kundgemacht; Landesrecht ist über die API nicht mit Zukunftsdatum abfragbar (nicht geprüft).
+(Gemeindevergnügungssteuergesetz § 6). Eine künftige Fassung ist für keine dieser Normen kundgemacht (Abfrage mit Zukunftsdatum, auch Landesrecht ist so abfragbar, liefert nichts Neues; Oberösterreich § 22 in der Fassung LGBl. Nr. 58/2023, Dokumentnummer `LOO40024212`, die ältere Fassung ist mit 13. Juli 2023 außer Kraft getreten).
 
 Zitate:
 * **§ 15 Abs 2 FAG 2024:** „Das Ausmaß der Zuschläge darf 150 % zur Bundesautomaten- und VLT-Abgabe nicht übersteigen und ist durch den Landesgesetzgeber sowohl hinsichtlich der Höhe als auch allfälliger Anteile der Gemeinden für alle Steuertatbestände
@@ -65,7 +65,7 @@ und des VfGH nicht abgefragt.
   einheitlichen Wert für alle Steuertatbestände fest; das Modell kennt je Land genau einen Wert (`zuschlagLage`).
 * **Der bewilligte Automat bleibt auch mit Landeszuschlag billiger als der ohne Bewilligung (`gesamtlast_unter_abs3`):** Die Bundesautomaten- und VLT-Abgabe von 11 vH (ab 2026) mit 150 % Zuschlag ergibt 27,5 vH, unter den 30 vH des Abs 3; in den Fassungen mit 10 vH sind es 25 vH. Für 10 000 Euro
   um die Umsatzsteuer verminderte Jahresbruttospieleinnahmen: 1 100 Euro Bundesabgabe plus 1 650 Euro Zuschlag (150 %) gleich 2 750 Euro in Wien (`wien_beispiel`).
-* **Der Zuschlag steigt mit der Stammabgabe und bleibt unter dem Zweieinhalbfachen (`zuschlag_hoechstens_gesamt`, aus `Grundlagen.Abgabenarten`).**
+* **Der Zuschlag sinkt nie, wenn die Stammabgabe steigt (`zuschlag_monoton_stamm`), und Stammabgabe plus Zuschlag betragen höchstens das Zweieinhalbfache der Stammabgabe (`zuschlag_hoechstens_gesamt`, aus `Grundlagen.Abgabenarten`).**
 * **Der Ertrag wird zwischen Land und Gemeinden geteilt, Burgenland 50 zu 50, Oberösterreich 60 zu 40, Kärnten 70 zu 30, Tirol 75 zu 25 (`teilung_summe`):** Die Anteile ergeben immer 100 vH; die Gemeinden erhalten den Rest, es geht kein Cent verloren (`teilung_verliert_nichts`). Niederösterreich teilt, nennt die Anteile in § 16 aber nicht (Verordnung der Landesregierung, § 17).
 * **Die Steiermark hat ihre Wettterminalabgabe am 1. September 2026 von 175 auf 350 Euro verdoppelt (`stmk_satz_sprung`):** je Wettterminal und Kalendermonat; in Wien sind es 525 Euro, für ein Wettterminal im Jahr 6 300 Euro (`wien_wettterminal_jahr`).
 * **Das Halten eines Automaten ohne Bewilligung kostet in Wien 1 400 Euro je Apparat und Monat (`wien_automat_beispiel`).**
@@ -119,6 +119,11 @@ def zuschlagLage : Bundesland → Zuschlag
 theorem zuschlag_hoechstens_150 (l : Bundesland) (p : Nat) (h : zuschlagLage l = .prozent p) :
     zuschlagZulaessig p = true ∧ p = 150 := by
   cases l <;> simp_all [zuschlagLage, zuschlagZulaessig]
+
+/-- Befund: Der Zuschlag sinkt nie, wenn die Stammabgabe steigt (bei gleichem Prozentsatz; schwach monoton, wegen des Abrundens kann er gleich bleiben). -/
+theorem zuschlag_monoton_stamm (a a' p : Nat) (h : a ≤ a') : zuschlagCent a p ≤ zuschlagCent a' p := by
+  unfold zuschlagCent
+  exact Nat.div_le_div_right (Nat.mul_le_mul_right p h)
 
 /-- Der Zuschlag eines Landes in Cent aus der Stammabgabe `stammCent` (Abs 1 der Landesgesetze); `none`, wo kein Landesgesetz gefunden ist. -/
 def landeszuschlagCent (l : Bundesland) (stammCent : Nat) : Option Nat :=

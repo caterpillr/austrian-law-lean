@@ -22060,6 +22060,17 @@
       "notiz": "Spielbankabgabe (30 vH der Jahresbruttospieleinnahmen je Betrieb, Abzug Sonderjetons oder Besuchsbetrag)"
     },
     {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40248334",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "notiz": "Fälligkeit der Spielbankabgabe (15. des zweitfolgenden Monats)"
+    },
+    {
       "kurz": "GebG 1957",
       "gesetzesnummer": "10003882",
       "art": "§",
@@ -22298,7 +22309,7 @@
       "gesetzesnummer": "20000641",
       "art": "§",
       "nummer": "22",
-      "dokumentnummer": "LOO40011207",
+      "dokumentnummer": "LOO40024212",
       "dateien": [
         "AustrianLawLean/GSpG/Landesabgaben.lean"
       ],

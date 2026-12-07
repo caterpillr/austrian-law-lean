@@ -88,7 +88,7 @@ def satz (f : Fassung) : Konzessionsart → Nat
   | .zahlenlotto => 275
   | .nummernlotterie => 175
   | .bingoKeno => 275
-  | .elektronischeLotterie => satzAbs2 f
+  | .elektronischeLotterie => (match f with | .bisJuni2025 => 400 | _ => 450)
 
 /-- Der Satz für die weiteren Beträge von Z 1 in Promille (27,5 vH). -/
 def satzWeitere : Nat := 275
@@ -162,8 +162,8 @@ theorem lotto_monoton (e e' : Nat) (h : e ≤ e') : lottoAbgabe e ≤ lottoAbgab
   have h4 := Nat.mul_le_mul_right satzWeitere h2
   omega
 
-/-- Befund: Die Abgabe nach Z 1 liegt zwischen 18,5 und 27,5 vH der Einsätze (bei der Rundung auf volle Cent: nie mehr als der höhere Satz, nie weniger als der niedrigere, jeweils bis auf die Rundung). Genauer: das Doppelte der Abgabe zu 1000 liegt
-    nicht unter der Summe 185 mal Einsatz minus 1000 und nicht über 275 mal Einsatz plus 1000. -/
+/-- Befund: Die Abgabe nach Z 1 liegt zwischen 18,5 und 27,5 vH der Einsätze (bei der Rundung auf volle Cent: nie mehr als der höhere Satz, nie weniger als der niedrigere, jeweils bis auf die Rundung). Genauer, mit dem Faktor 2 der
+    kaufmännischen Rundung: das Doppelte der Abgabe zu 1000 (`2 * 1000 * Abgabe`) liegt, um 1000 vermehrt, nicht unter `2 * (Einsatz * 185)` und, ohne diese Zugabe, nicht über `2 * (Einsatz * 275) + 1000`. -/
 theorem lotto_zwischen (e : Nat) :
     2 * 1000 * lottoAbgabe e + 1000 ≥ 2 * (e * 185) ∧ 2 * 1000 * lottoAbgabe e ≤ 2 * (e * 275) + 1000 := by
   unfold lottoAbgabe rundeKaufm
@@ -180,9 +180,10 @@ theorem lotto_zwischen (e : Nat) :
   · have := Nat.div_mul_le_self (2 * (min e stufeCent * 185 + (e - stufeCent) * satzWeitere) + 1000) (2 * 1000)
     omega
 
-/-- Befund: An der Stufengrenze gibt es keinen Sprung: Ein Cent Einsatz mehr erhöht die Abgabe um höchstens einen Cent. -/
-theorem lotto_stufe_grenze : lottoAbgabe (stufeCent + 1) ≤ lottoAbgabe stufeCent + 1 := by
-  decide
+/-- Befund: Es gibt nirgends einen Sprung (insbesondere nicht an der Stufengrenze): Ein Cent Einsatz mehr erhöht die Abgabe um höchstens einen Cent, für jeden Einsatz `e`. -/
+theorem lotto_stufe_grenze (e : Nat) : lottoAbgabe (e + 1) ≤ lottoAbgabe e + 1 := by
+  unfold lottoAbgabe rundeKaufm satzWeitere stufeCent
+  omega
 
 /-- Beispiel (Nicht-Leerheit der Sätze): Die Sätze der Z 2 bis 6 nach Art. -/
 theorem saetze_beispiel :

@@ -14,6 +14,7 @@ Zitate:
   Gewinne und entweder jener Einsätze, die in Form besonders gekennzeichneter, in Geld nicht einlösbarer und nur mit Genehmigung des Finanzamtes Österreich von der Spielbankunternehmung ausgegebener
   Spielmarken (Sonderjetons) geleistet werden oder eines vom Finanzamt Österreich festgesetzten Betrages für jeden registrierten Spielbankbesuch.“
 * **§ 28 Abs 3 GSpG:** „Die Spielbankabgabe beträgt 30 vH.“
+* **§ 29 Abs 1 GSpG (`NOR40248334`):** „Die Spielbankabgabe ist am 15. des der Spieleinnahme folgenden zweiten Kalendermonats fällig.“
 * **§ 57 Abs 6 Z 1 GSpG:** „Von der Glücksspielabgabe befreit sind 1. Ausspielungen in nach diesem Bundesgesetz konzessionierten Spielbanken im Sinne des § 21,“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -25,14 +26,15 @@ Abgefragt: `ris.py judikatur "GSpG §28" --gericht Vwgh --text` (7. Dezember 202
   Unternehmen zu verstehen, denen der Bundesminister für Finanzen gemäß § 21 Abs 1 GSpG das Recht zum Betrieb einer Spielbank durch Erteilung einer Konzession übertragen hat. Nur solche Unternehmungen sind
   nach § 28 Abs 1 GSpG auch zur Entrichtung der Spielbankabgabe verpflichtet.“ Dazu `ohne_konzession_keine_spielbankabgabe`.
 * **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`:** Der Begriff der Jahresbruttospieleinnahmen bei den elektronischen Lotterien ist derselbe wie bei der Spielbankabgabe; die Bruttospieleinnahme ist
-  „eine Rechengröße, die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt“, die Saldierung ist nicht je Ausspielung vorzunehmen. Im Modell gilt die Rechengröße für den Abrechnungszeitraum (`GSpG.Gluecksspielabgabe.jbse`).
+  „eine Rechengröße“, nämlich eine, „die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt“, die Saldierung ist nicht je Ausspielung vorzunehmen. Im Modell gilt die Rechengröße für den Abrechnungszeitraum (`GSpG.Gluecksspielabgabe.jbse`).
 
 ## Befunde
 
 * **Die Spielbank zahlt 30 vH vom Saldo, ein Automat in der Spielbank vom Saldo ohne Umsatzsteuer (`spielbank_beispiel`):** Eine Spielbank mit 10 Millionen Euro Tischeinsätzen, 9,2 Millionen Euro Gewinnen, 300 000 Euro Sonderjetons und Automaten mit
   Einsätzen von 5 Millionen Euro und Gewinnen von 4,6 Millionen Euro (Umsatzsteuer 20 vH) hat Tischeinnahmen von 500 000 Euro und netto 333 333,33 Euro aus Automaten, zusammen 833 333,33 Euro, die Abgabe beträgt 250 000 Euro.
-* **Der Abzug ist entweder Sonderjetons oder Besuchsbetrag, nie beides (`Abzug`):** Der Typ hat nur einen der beiden Fälle; eine Spielbank, die beides abzöge, ist nicht darstellbar. Jeder Abzug senkt die Abgabe nie unter null und nie
-  über den Betrag ohne Abzug (`abzug_senkt_hoechstens`).
+* **Der Abzug ist entweder Sonderjetons oder Besuchsbetrag, nie beides (`Abzug`):** Der Typ hat nur einen der beiden Fälle; eine Spielbank, die beides abzöge, ist nicht darstellbar. Ein höherer Abzug erhöht die Abgabe nie, gleich welcher Art der Abzug ist (`abzug_senkt_hoechstens`, Vergleich der Beträge); die Abgabe ist nie negativ (Nat).
+* **Die Spielbankabgabe ist am 15. des zweitfolgenden Monats fällig (`faelligMonatSpielbank`, `spielbank_spaeter_faellig`):** Spieleinnahmen im Mai 2026 sind am 15. Juli 2026 fällig, solche im November 2026 am 15. Jänner 2027; die
+  Fälligkeit liegt immer später als die der Glücksspielabgabe nach § 59 Abs 3 (20. des Folgemonats) bei gleichem Monat.
 * **Mehr Gewinne bedeuten nie mehr Abgabe (`abgabe_antiton_gewinne`).** Eine negative Bemessungsgrundlage (mehr Gewinne und Abzug als Einsätze) ergibt keine Abgabe (`negativ_keine_abgabe`; Annahme 3).
 * **Spielbankabgabe und Glücksspielabgabe schließen einander aus (`nie_beide`):** Ausspielungen in konzessionierten Spielbanken sind von der Glücksspielabgabe befreit (§ 57 Abs 6 Z 1, `GSpG.Gluecksspielabgabe.Befreiung.spielbank`); wer keine
   Konzession hat, schuldet die Spielbankabgabe nicht (VwGH 2001/17/0071), sondern bei Ausspielungen die Glücksspielabgabe.
@@ -41,11 +43,11 @@ Abgefragt: `ris.py judikatur "GSpG §28" --gericht Vwgh --text` (7. Dezember 202
 
 **Annahmen:** (1) Der Abzug (Sonderjetons oder Besuchsbetrag) mindert die Jahresbruttospieleinnahmen aus Tischspielen; das Gesetz sagt nicht, von welchem Teil der Einnahmen er abzuziehen ist, wenn es auch Automaten gibt (Lesart). (2) Ein negativer
 Saldo des Spielbankbetriebs ergibt Abgabe null (das Gesetz regelt es nicht). (3) Der Umsatzsteuersatz für die Automaten ist Parameter (`ustProzent`, Normalsatz 20). (4) Die Rundung folgt § 204 Abs 2 BAO sinngemäß auf die Abgabe (Summe, nicht
-Teile). (5) Die Abgabe wird für den Abrechnungszeitraum gerechnet, den der Aufrufer wählt; § 28 Abs 2 nennt das Kalenderjahr, die Fälligkeit regelt § 29 (nicht gelesen).
+Teile). (5) Die Abgabe wird für den Abrechnungszeitraum gerechnet, den der Aufrufer wählt; § 28 Abs 2 nennt das Kalenderjahr, die Fälligkeit regelt § 29 Abs 1 (`faelligMonatSpielbank`; Monat der Spieleinnahme als Monat der Einnahme gelesen).
 
 ## Nicht modelliert
 
-* Die Erteilung der Konzession (§ 21), die Zuordnung der Einsätze zu Sonderjetons, die Genehmigung der Sonderjetons und die Festsetzung des Besuchsbetrags durch das Finanzamt, die Fälligkeit und Überwachung der Spielbankabgabe (§ 29).
+* Die Erteilung der Konzession (§ 21), die Zuordnung der Einsätze zu Sonderjetons, die Genehmigung der Sonderjetons und die Festsetzung des Besuchsbetrags durch das Finanzamt, die Abrechnung und Abgabenerklärung (§ 29 Abs 2) und die Überwachung der Spielbank (§ 29 Abs 3).
 * Die Landesabgaben und Zuschläge auf Spielbanken, die Glücksspielabgabe für Ausspielungen außerhalb der Spielbank, die Umsatzsteuer.
 
 Keine Rechtsauskunft. Siehe README.
@@ -53,7 +55,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GSpG.Spielbankabgabe
 
-open AustrianLawLean.GSpG.Gluecksspielabgabe
+open AustrianLawLean.GSpG.Gluecksspielabgabe AustrianLawLean.GSpG.Abgabenschuld
 
 /-- Der Abzug nach § 28 Abs 2 Satz 2: entweder die Sonderjeton-Einsätze oder ein festgesetzter Betrag für jeden registrierten Spielbankbesuch (Summe in Cent), nie beides. -/
 inductive Abzug where
@@ -119,17 +121,17 @@ theorem abgabe_antiton_gewinne (b : Betrieb) (u g : Nat) (h : b.tischGewinneCent
   have := Nat.mul_le_mul_right 300 hz
   omega
 
-/-- Befund: Ein höherer Abzug (bei gleicher Art) senkt die Abgabe höchstens auf null und erhöht sie nie. -/
-theorem abzug_senkt_hoechstens (b : Betrieb) (u c c' : Nat) (h : c ≤ c') :
-    spielbankabgabe { b with abzug := .sonderjetons c' } u ≤ spielbankabgabe { b with abzug := .sonderjetons c } u := by
+/-- Befund: Ein höherer Abzug (gleich welcher Art, verglichen wird der Betrag) erhöht die Abgabe nie (sie sinkt höchstens bis null). -/
+theorem abzug_senkt_hoechstens (b : Betrieb) (u : Nat) (a a' : Abzug) (h : a.cent ≤ a'.cent) :
+    spielbankabgabe { b with abzug := a' } u ≤ spielbankabgabe { b with abzug := a } u := by
   unfold spielbankabgabe rundeKaufm
   apply Nat.div_le_div_right
-  have hz : (zaehler { b with abzug := .sonderjetons c' } u).toNat ≤ (zaehler { b with abzug := .sonderjetons c } u).toNat := by
+  have hz : (zaehler { b with abzug := a' } u).toNat ≤ (zaehler { b with abzug := a } u).toNat := by
     unfold zaehler
-    have key : ((b.tischEinnahmenCent : Int) - b.tischGewinneCent - c') * (100 + u) ≤
-        ((b.tischEinnahmenCent : Int) - b.tischGewinneCent - c) * (100 + u) :=
+    have key : ((b.tischEinnahmenCent : Int) - b.tischGewinneCent - a'.cent) * (100 + u) ≤
+        ((b.tischEinnahmenCent : Int) - b.tischGewinneCent - a.cent) * (100 + u) :=
       Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
-    simp only [Abzug.cent] at key ⊢
+    simp only at key ⊢
     omega
   have := Nat.mul_le_mul_right 300 hz
   omega
@@ -140,10 +142,10 @@ theorem negativ_keine_abgabe :
                       automatenGewinneCent := 0, abzug := .sonderjetons 0 } 20 = 0 := by
   decide
 
-/-- § 28 Abs 1 nach VwGH 2001/17/0071: Spielbankabgabe schuldet nur, wer die Konzession nach § 21 Abs 1 hat. -/
+/-- § 28 Abs 1 nach VwGH 2001/17/0071: Spielbankabgabe schuldet nur, wer die Konzession nach § 21 Abs 1 hat. (Definition, die den Rechtssatz abbildet; die Konzession ist Eingabe.) -/
 def schuldetSpielbankabgabe (konzessioniert : Bool) : Bool := konzessioniert
 
-/-- Befund (VwGH 2001/17/0071): Ohne Konzession keine Spielbankabgabe, mit Konzession ja. -/
+/-- Befund (VwGH 2001/17/0071): Ohne Konzession keine Spielbankabgabe, mit Konzession ja. (Definitionssatz, ausgewiesen: `schuldetSpielbankabgabe` ist so definiert; die Aussage ist die Abbildung des Rechtssatzes, keine Folgerung.) -/
 theorem ohne_konzession_keine_spielbankabgabe :
     schuldetSpielbankabgabe false = false ∧ schuldetSpielbankabgabe true = true := by
   decide
@@ -153,11 +155,29 @@ def gluecksspielabgabeSpielbank (f : Fassung) (konzessioniert : Bool) (einsaetze
   if konzessioniert then ergebnis f { art := .spielbank } 20 else ergebnis f { art := .ausspielung, einsaetzeCent := einsaetzeCent } 20
 
 /-- Befund: Spielbankabgabe und Glücksspielabgabe schließen einander aus. Mit Konzession ist die Ausspielung von der Glücksspielabgabe befreit, ohne Konzession fällt keine Spielbankabgabe an, dafür die Glücksspielabgabe
-    (Beispiel: 100 000 Euro Einsatz ab Juli 2025 17 500 Euro). -/
+    (Beispiel: 100 000 Euro Einsatz in der Fassung ab 2026 17 500 Euro). -/
 theorem nie_beide :
     gluecksspielabgabeSpielbank .ab2026 true 10000000 = .befreit .spielbank ∧ schuldetSpielbankabgabe true = true ∧
     gluecksspielabgabeSpielbank .ab2026 false 10000000 = .abgabe 1750000 ∧ schuldetSpielbankabgabe false = false := by
   decide
+
+/-- § 29 Abs 1: Die Spielbankabgabe ist am 15. des der Spieleinnahme folgenden zweiten Kalendermonats fällig; der Wert ist der Monat, der Tag ist immer der 15. (Lesart: „der Spieleinnahme folgenden“ bezieht sich auf den Monat, in dem die Einnahme erzielt wurde.) -/
+def faelligMonatSpielbank (einnahmeMonat : Monat) : Monat := folgemonat (folgemonat einnahmeMonat)
+
+/-- Beispiel: Spieleinnahmen im Mai 2026 sind am 15. Juli 2026 fällig, im November 2026 am 15. Jänner 2027. -/
+theorem spielbank_faelligkeit_beispiel :
+    faelligMonatSpielbank (monat 2026 5) = monat 2026 7 ∧ faelligMonatSpielbank (monat 2026 11) = monat 2027 1 := by
+  decide
+
+/-- Befund: Die Spielbankabgabe ist später fällig als die Glücksspielabgabe nach § 59 Abs 3 bei gleichem Einnahmenmonat (der Monat der Spielbank liegt immer nach dem der Glücksspielabgabe). -/
+theorem spielbank_spaeter_faellig (m : Nat) : faelligMonat m < faelligMonatSpielbank m := by
+  unfold faelligMonat faelligMonatSpielbank folgemonat
+  by_cases h : m % 100 = 12
+  · have h1 : (m + 89) % 100 = 1 := by omega
+    simp [h, h1]
+  · by_cases h2 : (m + 1) % 100 = 12
+    · simp [h, h2]
+    · simp [h, h2]
 
 /-- Befund: Bei gleichen netto-Jahresbruttospieleinnahmen (10 000 Euro) trägt ein Automat in der Spielbank 3 000 Euro (30 vH), ein Automat mit landesrechtlicher Bewilligung ab 2026 1 100 Euro (Bundesautomaten- und VLT-Abgabe, 11 vH); die Spielbank
     trägt mehr (Zuschläge der Länder nicht eingerechnet). -/

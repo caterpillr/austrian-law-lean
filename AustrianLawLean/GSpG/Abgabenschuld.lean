@@ -33,7 +33,12 @@ Abgefragt: `ris.py judikatur "GSpG §59" --gericht Vwgh --text` (7. Dezember 202
 * **VwGH Ro 2022/16/0002 (17. 6. 2024), `ECLI:AT:VWGH:2024:RO2022160002.J01` bis `.J03`** (auch zu § 28 Abs 3 GebG): Die Aufzählung in Abs 5 ist „rein demonstrativer Natur“ (`.J01`). „Vermitteln“ bedeutet, „zwei potentielle
   Vertragspartner zusammenzubringen und zum Geschäftsabschluss zu bewegen“ (`.J02`). Die Tätigkeit von Personen, die nicht im Vorfeld des Vertragsabschlusses befasst waren und nicht auf den Abschluss hingewirkt haben, „kann nicht mehr als
   "Vermittlung" im Sinne der Bestimmungen des GebG und des GSpG angesehen werden, mag auch die "Weiterleitung" der Wett- bzw. Spieleinsätze an den Wettunternehmer nach Vertragsabschluss […] vom reinen Gesetzeswortlaut erfasst sein“; sonst wäre „ein
-  Kreditinstitut“, bei dem der Wettunternehmer Geschäftskonten unterhält, Vermittler und Schuldner (`.J03`). Das Modell bildet das als Spannung ab.
+  Kreditinstitut“, bei dem der Wettunternehmer Geschäftskonten unterhält, Vermittler und Schuldner (`.J03`). Das Modell bildet das als Spannung ab. Der Rechtssatz verneint die Vermittlung nur bei Personen, die weder „im Vorfeld des
+  Vertragsabschlusses“ befasst waren noch „auf den Vertragsabschluss“ hingewirkt haben; das Modell kennt nur das Hinwirken (`Handlung.hinwirkenAufAbschluss`, als „im Vorfeld befasst oder hinwirkend“ zu lesen; eine bloße Befassung im Vorfeld
+  ohne Hinwirken ist nicht eigens abgebildet).
+* **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J05`:** Die Glücksspielabgaben nach § 57 sind „jeweils für einen Kalendermonat selbst zu berechnen“; „trotz der Bezeichnung "Jahresbruttospieleinnahmen" und dem Umstand, dass
+  diese nach dem Wortlaut des § 57 Abs. 5 GSpG ausdrücklich auf das Kalenderjahr bezogen werden, [ist] das Kalenderjahr nicht als Saldierungszeitraum heranzuziehen“; die Saldierung erfolgt „monatlich (und nicht jährlich und auch nicht bezogen auf die einzelne
+  Ausspielung)“. Der Rechtssatz betrifft elektronische Lotterien nach § 57 Abs 2; das Modell überträgt ihn auf Abs 3 und 4 (Anwendung). Dazu Annahme 4.
 * **VwGH Ra 2020/17/0009 (1. 6. 2023), `ECLI:AT:VWGH:2023:RA2020170009.L05`** (gleich VwGH Ra 2021/17/0082, 19. 4. 2023): Die Abgabenschuld des Veranstalters entsteht unabhängig davon,
   ob er die Beträge eingenommen hat. Im Modell ist die Entstehung deshalb nicht an einen Zufluss gebunden (`entstehung`).
 
@@ -48,8 +53,9 @@ Glücksspielvertrages auf andere Art und Weise.“ (`NOR40217922`)
 **Rechtsprechung:** VwGH Ro 2022/16/0002 (17. 6. 2024), `ECLI:AT:VWGH:2024:RO2022160002.J03`: Wer nach dem Vertragsabschluss bloß Beträge weiterleitet, ohne auf den Abschluss
 hinzuwirken (Kreditinstitut), vermittelt nicht, auch wenn die Weiterleitung „vom reinen Gesetzeswortlaut erfasst“ ist. Der Wortlaut sagt „jedenfalls“.
 
-**Modell:** beide Lesarten (`vermittlungWortlaut`, `vermittlungVwGH`); die Rechtsprechung ist die engere (`vwgh_enger_als_wortlaut`), das Kreditinstitut zeigt den Unterschied
-(`kreditinstitut_beispiel`). Der Schuldner und der Haftende richten sich im Modell nach der Rechtsprechung (`istVermittler`).
+**Modell:** beide Lesarten (`vermittlungWortlaut`, `vermittlungVwGH`); die Rechtsprechung ist die engere (`vwgh_enger_als_wortlaut`, Definitionssatz), das Kreditinstitut zeigt den Unterschied
+(`kreditinstitut_beispiel`). Schuldner und Haftender richten sich nach der Rechtsprechung, wenn man sie über die Handlung fragt (`istVermittler`, `schuldnerVermittler`, `haftetVermittler`, `kreditinstitut_weder_schuldner_noch_haftender`);
+`schuldner` und `haftet` selbst nehmen die Rolle `Rolle.vermittler` als gegeben.
 
 ## Befunde
 
@@ -67,7 +73,8 @@ hinzuwirken (Kreditinstitut), vermittelt nicht, auch wenn die Weiterleitung „v
 
 **Annahmen:** (1) Die Rolle einer Person ist Eingabe (`Rolle`); ob jemand wirtschaftlicher Eigentümer oder am Automaten umsatz- oder erfolgsbeteiligt ist, prüft das Modell nicht. (2) Mehrere Schuldner haften zur ungeteilten
 Hand (§ 59 Abs 3 letzter Satz); die Aufteilung im Innenverhältnis ist nicht modelliert. (3) Die Fälligkeit ist ein Monat und der Tag 20; Verschiebungen auf einen Werktag (§ 108 BAO) sind nicht modelliert. (4) Das Verhältnis der
-Jahresbruttospieleinnahmen (jährlich) zur monatlichen Selbstberechnung (Abs 3) regelt das Gesetz nicht; das Modell rechnet je Abrechnungszeitraum.
+Jahresbruttospieleinnahmen (jährlich, § 57 Abs 5) zur monatlichen Selbstberechnung (Abs 3) hat der VwGH für elektronische Lotterien entschieden (Ro 2018/17/0003, `.J05`: monatliche Saldierung, nicht das Kalenderjahr); für Abs 3 und 4 überträgt es das Modell
+(Anwendung, keine eigene Entscheidung gelesen); das Modell rechnet je Abrechnungszeitraum, den der Aufrufer wählt (Monat).
 
 ## Nicht modelliert
 
@@ -125,14 +132,16 @@ structure Handlung where
   annahmeOderWeiterleitung : Bool
   /-- Mitwirkung am Zustandekommen des Glücksspielvertrages auf andere Art und Weise (Wortlaut Abs 5). -/
   mitwirkungAbschluss : Bool
-  /-- Wirkt darauf hin, dass der Vertrag zustande kommt (bringt Vertragspartner zusammen, bewegt zum Abschluss): Kriterium der Rechtsprechung. -/
+  /-- Wirkt darauf hin, dass der Vertrag zustande kommt (bringt Vertragspartner zusammen, bewegt zum Abschluss) oder ist im Vorfeld des Abschlusses befasst: Kriterium der Rechtsprechung (`.J02`, `.J03`; beide Merkmale in einem
+      Feld zusammengefasst). -/
   hinwirkenAufAbschluss : Bool
   deriving DecidableEq, Repr
 
 /-- § 59 Abs 5 nach dem Wortlaut: Annahme und Weiterleitung von Einsätzen oder Gewinnen und jede Mitwirkung am Zustandekommen gelten „jedenfalls“ als Vermittlung (Lesart 1). -/
 def vermittlungWortlaut (h : Handlung) : Bool := h.annahmeOderWeiterleitung || h.mitwirkungAbschluss || h.hinwirkenAufAbschluss
 
-/-- § 59 Abs 5 nach VwGH Ro 2022/16/0002 (Lesart 2): Vermittler ist nur, wer auf den Abschluss hinwirkt; die Weiterleitung nach dem Vertragsabschluss ohne Hinwirken ist keine Vermittlung. -/
+/-- § 59 Abs 5 nach VwGH Ro 2022/16/0002 (Lesart 2): Vermittler ist, wer auf den Abschluss hinwirkt (im Modell: wer im Vorfeld befasst ist oder hinwirkt, Rechtssatz `.J03`); die Weiterleitung nach dem Vertragsabschluss
+    ohne Hinwirken ist keine Vermittlung. -/
 def vermittlungVwGH (h : Handlung) : Bool := h.hinwirkenAufAbschluss
 
 /-- Das Modell folgt der Rechtsprechung (Lesart 2). -/
@@ -144,7 +153,8 @@ def kreditinstitut : Handlung := { annahmeOderWeiterleitung := true, mitwirkungA
 /-- Ein Mittler, der die Spieler zum Abschluss führt und Einsätze annimmt. -/
 def vermittlerImSinn : Handlung := { annahmeOderWeiterleitung := true, mitwirkungAbschluss := true, hinwirkenAufAbschluss := true }
 
-/-- Befund: Die Lesart der Rechtsprechung ist enger als der Wortlaut: Wer nach der Rechtsprechung vermittelt, vermittelt auch nach dem Wortlaut. -/
+/-- Befund: Die Lesart der Rechtsprechung ist enger als der Wortlaut: Wer nach der Rechtsprechung vermittelt, vermittelt auch nach dem Wortlaut. (Definitionssatz, ausgewiesen: `vermittlungWortlaut` enthält das Hinwirken
+    als eigenen Zweig, weil Hinwirken auf den Abschluss „Mitwirkung am Zustandekommen“ im Sinn des Abs 5 ist; der Satz wertet das aus. Der Gehalt des Befunds ist das Beispiel `kreditinstitut_beispiel`.) -/
 theorem vwgh_enger_als_wortlaut (h : Handlung) (hv : vermittlungVwGH h = true) : vermittlungWortlaut h = true := by
   simp_all [vermittlungVwGH, vermittlungWortlaut]
 
@@ -155,6 +165,8 @@ theorem kreditinstitut_beispiel :
   decide
 
 /-! ## Schuldner (Abs 2) und Haftung (Abs 4) -/
+
+
 
 /-- § 59 Abs 2: Schuldner der Abgabe. Bei § 57: der Konzessionär oder Bewilligungsinhaber; nur wenn ein Berechtigungsverhältnis fehlt (`berechtigt = false`) der Vertragspartner, der
     Veranstalter, der Vermittler und, bei Ausspielungen mit Glücksspielautomaten (`automat = true`), der wirtschaftliche Eigentümer. Bei § 58: der Vertragspartner und der Veranstalter. Die
@@ -186,6 +198,25 @@ def haftet (automat : Bool) (r : Rolle) : Bool :=
   | .gesondertVeranstalter => automat
   | .vermittler => automat
   | _ => false
+
+/-- Schuldner nach § 57 Abs 2 oder § 58 Abs 2 Z 2, wenn die Person nur durch ihre Handlung beschrieben ist: Vermittler ist sie nach der Rechtsprechung (`istVermittler`), dann gilt die Rolle `Rolle.vermittler`. -/
+def schuldnerVermittler (a : Abgabe) (berechtigt automat : Bool) (h : Handlung) : Bool :=
+  istVermittler h && schuldner a berechtigt automat .vermittler
+
+/-- Haftung nach § 59 Abs 4 lit b, wenn die Person nur durch ihre Handlung beschrieben ist: Vermittler ist sie nach der Rechtsprechung (`istVermittler`), dann gilt die Rolle `Rolle.vermittler`. -/
+def haftetVermittler (automat : Bool) (h : Handlung) : Bool :=
+  istVermittler h && haftet automat .vermittler
+
+/-- Befund (VwGH Ro 2022/16/0002): Ein Kreditinstitut, das nach dem Vertragsabschluss nur Beträge weiterleitet, ist weder Schuldner noch Haftender, in keiner Lage (nach dem Wortlaut allein wäre es Vermittler); der Vermittler,
+    der auf den Abschluss hinwirkt, schuldet ohne Berechtigung und haftet beim Automaten. -/
+theorem kreditinstitut_weder_schuldner_noch_haftender :
+    (∀ (a : Abgabe) (b au : Bool), schuldnerVermittler a b au kreditinstitut = false) ∧ (∀ au : Bool, haftetVermittler au kreditinstitut = false) ∧
+    schuldnerVermittler .para57 false true vermittlerImSinn = true ∧ schuldnerVermittler .para57 true true vermittlerImSinn = false ∧
+    haftetVermittler true vermittlerImSinn = true ∧ haftetVermittler false vermittlerImSinn = false := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro a b au; simp [schuldnerVermittler, istVermittler, vermittlungVwGH, kreditinstitut]
+  · intro au; simp [haftetVermittler, istVermittler, vermittlungVwGH, kreditinstitut]
+  all_goals decide
 
 /-- Befund: Wo es einen Konzessionär oder Bewilligungsinhaber gibt, schuldet nur er die Abgabe nach § 57; Vertragspartner, Veranstalter, Vermittler und Eigentümer nicht. -/
 theorem mit_berechtigung_nur_berechtigter (automat : Bool) (r : Rolle) :
