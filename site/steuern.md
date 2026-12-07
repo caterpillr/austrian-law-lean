@@ -22,9 +22,12 @@ Immer wieder heißt es, Österreich habe „über 100 Steuern“. **Eine Quelle 
 Recherche für diese Seite (BMF, Statistik Austria, Budgetdienst des Parlaments, Websuche) nennt keine geprüfte Veröffentlichung
 eine solche Gesamtzahl, und sie hängt davon ab, was man mitzählt: Steuern im engeren Sinn, Gebühren, Beiträge,
 Umlagen, jede Landes- oder Gemeindeabgabe einzeln oder je Art nur einmal. Die Zahl auf dieser Seite ist darum **nur die Zahl
-der Zeilen dieser Liste**, nicht eine amtliche Zählung. Sie ist auch nicht vollständig: Landesrecht und Gemeindeabgaben
-sind nur beispielhaft erfasst (je Abgabenart ein Landesgesetz, nicht alle neun), und Kammerumlagen, Fremdenverkehrsabgaben
-und Beiträge gibt es in jedem Land und jeder Kammer in eigener Form.
+der Zeilen dieser Liste**, nicht eine amtliche Zählung. Dabei zählt jede Zeile eine Abgabe in einem Land: Dieselbe Abgabenart
+(etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte Landesrecht im RIS sie regelt, in einer eigenen Zeile. Die
+Liste ist auch nicht vollständig: Aufgenommen ist, was für diese Seite im RIS als geltendes Landesrecht (und für Linz als
+Gemeinderecht) gelesen wurde; Abgaben, die eine Gemeinde allein durch Verordnung und ohne Landesgesetz regelt, sind nur beispielhaft
+erfasst (Linz), und was in einem Land nicht gefunden wurde, fehlt. Kammerumlagen und Beiträge gibt es in jeder Kammer in eigener
+Form.
 
 ## Wie die Liste aufgebaut ist
 
@@ -41,7 +44,7 @@ Abgaben nach dem Berechtigten ein:
 * **Zuschlagsabgaben** (§ 15 FAG 2024): die Bundesautomaten- und VLT-Abgabe und die Zuschläge der Länder dazu.
 
 Daneben stehen Beiträge der Sozialversicherung, Kammerumlagen und Pflichtbeiträge, die das FAG nicht regelt. Die Zeilen der
-Liste sind in diese **Gruppen** geordnet:
+Liste sind in diese **Gruppen** geordnet; die Landesabgaben und die Gemeindeabgaben stehen darin **je Land** in eigener Tabelle:
 
 1. Steuern vom Einkommen und Ertrag
 2. Steuern vom Umsatz, Verkehr und Vermögen
@@ -58,6 +61,43 @@ Liste sind in diese **Gruppen** geordnet:
 Strafen, Prämien und Beihilfen sowie Entgelte, die keine Abgaben sind (etwa die Rezeptgebühr). Bei einzelnen
 Zahlungen (Maut, Studienbeitrag, ORF-Beitrag) ist offen, ob sie eine „Abgabe“ im Sinn des Finanzverfassungsrechts sind; das
 wurde nicht geprüft. Sie stehen drin, weil man sie zahlen muss, und die Zeile sagt das.
+
+## Ungewöhnliche Abgaben
+
+Neben der Einkommensteuer und der Umsatzsteuer gibt es Abgaben, die kaum jemand kennt. Alle folgenden Angaben stehen in den
+Zeilen der Liste weiter unten, jede mit Gesetz, Paragraph und Link; Beträge nur, wo sie im Gesetz oder in der Verordnung gelesen
+wurden (Stand 7. Dezember 2026).
+
+* **Gebrauch des Luftraums (Wien, Linz).** Wer Gegenstände in den öffentlichen Raum ragen lässt, braucht dafür in Wien eine
+  Gebrauchserlaubnis und zahlt eine **Gebrauchsabgabe** (Wr. Gebrauchsabgabegesetz 1966, § 1 Abs 1 und § 9). Im Sprachgebrauch heißt sie
+  „Luftsteuer“; das ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes (Beleg in der Zeile). Seit der Novelle LGBl. Nr. 47/2022
+  (in Kraft seit 1. Jänner 2023) endeten Gebrauchserlaubnisse für Sonnenschutzvorrichtungen nach dem früheren Tarif spätestens mit
+  31. Dezember 2022. In Linz bezeichnet die Presse die Tarife der „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ so.
+  Diese Tarifordnung spricht von **Entgelten**, nicht von einer Abgabe; bewegliche Sonnendächer und Markisen sind darin von den Entgelten
+  befreit. Die **Gebrauchsabgabenordnung der Stadt Linz** ist etwas anderes: Sie trifft nur gemeindeeigene Unternehmungen (3 v.H.
+  der Roheinnahmen). Auch die Gebrauchsabgabengesetze Oberösterreichs, Salzburgs, der Steiermark und Tirols
+  sind auf gemeindeeigene Unternehmungen oder Versorgungs- und Verkehrsbetriebe beschränkt; Kärnten, Niederösterreich und Wien haben
+  allgemeine Gebrauchsabgaben.
+* **Seilbahnen, Sportanlagen und Schneeanlagen (Tirol).** Die Naturschutzabgabe knüpft in Tirol nicht nur an den Abbau an: Für die
+  Errichtung oder den Ausbau von Seilbahnen sind 2026 2,34 Euro je Meter Trasse zu zahlen, für Sportanlagen 1,17 Euro je Quadratmeter
+  (höchstens 46.815,56 Euro), für Anlagen zur Erzeugung von Schnee 35,11 Euro je tausend Kubikmeter jährlicher Wasserentnahmemenge.
+  In den anderen Ländern gibt es Naturschutz- und Landschaftsabgaben auf den Abbau von Schotter, Sand und Kies.
+* **Motorboote (Kärnten).** Die Motorbootabgabe beträgt monatlich 1,90 Euro je kW Antriebsleistung, für rein elektrisch betriebene
+  Boote 1,25 Euro.
+* **Windkraft und Photovoltaik (Burgenland).** Das Land erhebt eine Abgabe als Ausgleich für die Belastung des Landschaftsbildes:
+  3 000 Euro je Megawatt und Jahr bei Windkraftanlagen, 1 400 Euro bei Photovoltaikanlagen.
+* **Restmüllbehälter (Niederösterreich).** Die Seuchenvorsorgeabgabe knüpft an das zugeteilte Restmüllbehältervolumen eines Grundstücks an.
+* **Ausgleichsabgaben beim Bauen und Fällen.** Wer die vorgeschriebenen Stellplätze (Wien, Tirol) oder Kinderspielplätze (Tirol,
+  Vorarlberg) nicht schafft, zahlt eine Ausgleichsabgabe; in Wien auch, wer bei bewilligter Baumentfernung die Ersatzpflanzung
+  nicht voll erfüllen kann.
+* **Aufschlag auf den ORF-Beitrag.** Burgenland, Kärnten, die Steiermark und Tirol erheben je eine Landesabgabe, die an die ORF-Beiträge
+  anknüpft, mit unterschiedlichen Namen (Kulturförderungsbeitrag, Förderbeitrag für den Musikschulaufwand, Kultur- und
+  Sportförderungsabgabe, Kulturförderungsabgabe).
+* **Umlagen unter Gebietskörperschaften.** Die Gemeinden zahlen eine Landesumlage an das Land (zwischen 6,93 % und 7,66 % der Ertragsanteile, in Oberösterreich zuzüglich 3 Mio. Euro jährlich),
+  in Oberösterreich zusätzlich eine Bezirksumlage an die Bezirksgemeindeverbände.
+* **Steuersatz null.** Die Weinsteuer und die Schaumweinsteuer sind im Bundesrecht mit 0 Euro je Hektoliter bestimmt.
+* **Spielautomaten und Wettterminals.** Die Länder und Gemeinden erheben dafür Abgaben nach Gerät und Monat, in Wien etwa 1.400 Euro
+  je Glücksspielapparat ohne Bewilligung nach dem Glücksspielgesetz und 525 Euro je Wettterminal und Kalendermonat (§ 3 Abs 1 Wr. Wettterminalabgabegesetz).
 
 ## „Im Modell“: was das heißt
 
@@ -96,5 +136,10 @@ Die Liste ist offen für Ergänzungen: Fehlt eine Abgabe oder stimmt ein Eintrag
 ## Die Liste
 
 <!-- STEUERN_UEBERSICHT -->
+
+Die Landes- und Gemeindeabgaben je Land (die Zeile „Bundesweit“ sind Bundesgesetze wie Grundsteuer, Kommunalsteuer und Feuerschutzsteuer,
+die dem Land oder der Gemeinde zufließen):
+
+<!-- STEUERN_LAENDER -->
 
 <!-- STEUERN -->

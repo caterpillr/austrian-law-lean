@@ -59,7 +59,8 @@ if grep -rlE "^(public )?import AustrianLawLean\.Praxisfaelle\." AustrianLawLean
   echo "Praxisfall außerhalb von AustrianLawLean/Praxisfaelle/ importiert (siehe oben)"
   fail=1
 fi
-# 6. Steuern-Übersicht (PLAN AP 112, site/steuern.json): Jede Zeile hat die neun Felder, einen eindeutigen Namen, eine
+# 6. Steuern-Übersicht (PLAN AP 112 und 113, site/steuern.json): Jede Zeile hat die neun Felder (dazu `land`, `volksmund`,
+#    `volksmund_quelle`, siehe unten), einen eindeutigen Namen, eine
 #    Gruppe aus der festen Liste `STEUER_GRUPPEN` in site/build.py, eine `quelle` und mindestens eine `grundlage`
 #    mit `kurz`, `norm` und https-`url`. Jede genannte Moduldatei besteht und ist in AustrianLawLean.lean importiert;
 #    ein `satzname` (nur mit Modul) kommt als `theorem`, `def`, `abbrev` oder `lemma` in einer der genannten Dateien vor.
@@ -68,12 +69,17 @@ import ast, json, re, sys
 from pathlib import Path
 
 felder = {"name", "gruppe", "erhebung", "grundlage", "satz", "module", "satzname", "anmerkung", "quelle"}
-gruppen = None
+optional = {"land", "volksmund", "volksmund_quelle"}
+listen = {}
 for knoten in ast.parse(Path("site/build.py").read_text(encoding="utf-8")).body:
-    if isinstance(knoten, ast.Assign) and any(getattr(z, "id", "") == "STEUER_GRUPPEN" for z in knoten.targets):
-        gruppen = ast.literal_eval(knoten.value)
-if not gruppen:
-    sys.exit("site/build.py: STEUER_GRUPPEN fehlt")
+    if isinstance(knoten, ast.Assign):
+        for ziel in knoten.targets:
+            if getattr(ziel, "id", "") in ("STEUER_GRUPPEN", "STEUER_LAND_GRUPPEN", "STEUER_LAENDER"):
+                listen[ziel.id] = ast.literal_eval(knoten.value)
+for pflicht in ("STEUER_GRUPPEN", "STEUER_LAND_GRUPPEN", "STEUER_LAENDER"):
+    if not listen.get(pflicht):
+        sys.exit(f"site/build.py: {pflicht} fehlt")
+gruppen, land_gruppen, laender = listen["STEUER_GRUPPEN"], listen["STEUER_LAND_GRUPPEN"], listen["STEUER_LAENDER"]
 importiert = set(re.findall(r"^(?:public )?import (AustrianLawLean\.\S+)$",
                             Path("AustrianLawLean.lean").read_text(encoding="utf-8"), re.M))
 fehler, namen = [], set()
@@ -82,9 +88,30 @@ if not isinstance(zeilen, list) or not zeilen:
     sys.exit("site/steuern.json: keine Liste von Zeilen")
 for i, z in enumerate(zeilen):
     wo = f"site/steuern.json Zeile {i + 1} ({z.get('name') if isinstance(z, dict) else '?'})"
-    if not isinstance(z, dict) or set(z) != felder:
-        fehler.append(f"{wo}: Felder sind nicht genau {sorted(felder)}")
+    if not isinstance(z, dict) or not felder <= set(z) or not set(z) <= felder | optional:
+        fehler.append(f"{wo}: Felder sind nicht die neun Pflichtfelder {sorted(felder)} plus höchstens {sorted(optional)}")
         continue
+    # Land: Pflicht bei Landes- und Gemeindeabgaben, sonst nicht erlaubt; jede Landes- oder Gemeindeabgabe eines Landes
+    # braucht einen RIS-Link auf Landesrecht oder Gemeinderecht (Bundesgesetze: `land` ist "Bundesweit").
+    if z["gruppe"] in land_gruppen:
+        if z.get("land") not in laender:
+            fehler.append(f"{wo}: land fehlt oder steht nicht in STEUER_LAENDER")
+        elif z["land"] != "Bundesweit" and not any(
+                isinstance(e, dict) and re.match(r"https://www\.ris\.bka\.gv\.at/Dokumente/(Landesnormen|Gemeinderecht)/",
+                                                 str(e.get("url", ""))) for e in z["grundlage"] if isinstance(z["grundlage"], list)):
+            fehler.append(f"{wo}: Landes- oder Gemeindeabgabe ohne RIS-Link auf Landesnormen oder Gemeinderecht")
+    elif "land" in z:
+        fehler.append(f"{wo}: land ist nur bei Landes- und Gemeindeabgaben erlaubt")
+    # Volksmund-Namen nur mit Beleg (Fundstelle mit Link und Jahr) und umgekehrt
+    if ("volksmund" in z) != ("volksmund_quelle" in z):
+        fehler.append(f"{wo}: volksmund und volksmund_quelle gehören zusammen")
+    elif "volksmund" in z:
+        for k in ("volksmund", "volksmund_quelle"):
+            if not isinstance(z[k], list) or not z[k] or not all(isinstance(t, str) and t.strip() for t in z[k]):
+                fehler.append(f"{wo}: {k} ist keine nichtleere Liste von Texten")
+        if isinstance(z["volksmund_quelle"], list) and not all(
+                isinstance(t, str) and "https://" in t and re.search(r"(19|20)\d\d", t) for t in z["volksmund_quelle"]):
+            fehler.append(f"{wo}: jede volksmund_quelle braucht Link (https://) und Datum")
     if not isinstance(z["name"], str) or not z["name"].strip() or z["name"] in namen:
         fehler.append(f"{wo}: Name leer oder doppelt")
     namen.add(z["name"])

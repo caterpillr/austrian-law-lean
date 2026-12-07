@@ -17,8 +17,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- PRAXISFAELLE -->`: jeder Praxisfall aus `AustrianLawLean/Praxisfaelle/`, nach Thema des ersten
   importierten Moduls geordnet; jede Unterseite zeigt den Dateikopf und nach dem Sachverhalt die nachgerechneten
   Sätze mit Lean-Code,
-* `<!-- STEUERN -->`, `<!-- STEUERN_UEBERSICHT -->`, `<!-- STEUERN_KENNZAHL -->`: die Tabellen je Gruppe, die
-  Zählung je Gruppe und der Satz mit der Kennzahl aus `site/steuern.json`,
+* `<!-- STEUERN -->`, `<!-- STEUERN_UEBERSICHT -->`, `<!-- STEUERN_LAENDER -->`, `<!-- STEUERN_KENNZAHL -->`: die
+  Tabellen je Gruppe (Landes- und Gemeindeabgaben je Land), die Zählung je Gruppe, die Zählung je Land und der Satz mit
+  der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
@@ -626,6 +627,11 @@ STEUER_GRUPPEN = [
     "Abgeschaffte Abgaben",
 ]
 STEUER_ABGESCHAFT = STEUER_GRUPPEN[-1]
+# Gruppen, in denen jede Zeile ein Pflichtfeld `land` hat (ein Land oder "Bundesweit"); `verify/check_sources.sh` prüft
+# Gruppen und Länder gegen diese Listen.
+STEUER_LAND_GRUPPEN = ["Landesabgaben", "Gemeindeabgaben"]
+STEUER_LAENDER = ["Bundesweit", "Burgenland", "Kärnten", "Niederösterreich", "Oberösterreich", "Salzburg",
+                  "Steiermark", "Tirol", "Vorarlberg", "Wien"]
 
 
 def steuern_laden() -> list[dict]:
@@ -646,7 +652,10 @@ def steuern_kennzahl_text(zeilen: list[dict]) -> str:
 
 def steuern_kennzahl(zeilen: list[dict]) -> str:
     alle, abgeschafft, modelliert = steuern_zahlen(zeilen)
-    return (f'<p class="kennzahl"><b>{alle}</b> Einträge, davon <b>{abgeschafft}</b> abgeschaffte Abgaben. '
+    land = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN)
+    bund = sum(1 for z in zeilen if z["gruppe"] in STEUER_LAND_GRUPPEN and z["land"] == "Bundesweit")
+    return (f'<p class="kennzahl"><b>{alle}</b> Einträge, davon <b>{abgeschafft}</b> abgeschaffte Abgaben und '
+            f"<b>{land}</b> Landes- und Gemeindeabgaben (davon {bund} Bundesgesetze, die übrigen aus den neun Ländern). "
             f"<b>Modelliert: {modelliert} von {alle}.</b> Die Zahl ist die Zahl der Zeilen dieser Liste, keine amtliche "
             f"Zählung (siehe unten).</p>")
 
@@ -662,9 +671,66 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
     return "\n".join(teile)
 
 
-def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
-    """Je Gruppe eine Überschrift und eine Tabelle: Name, Rechtsgrundlage, Satz, Erhebung, im Modell.
+def steuern_laender(zeilen: list[dict]) -> str:
+    """Landes- und Gemeindeabgaben je Land (Tabelle für `steuern.md`)."""
+    teile = ["| Land | Landesabgaben | Gemeindeabgaben | Zusammen |", "|---|---|---|---|"]
+    summen = [0, 0]
+    for land in STEUER_LAENDER:
+        la = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Landesabgaben")
+        ge = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Gemeindeabgaben")
+        summen[0] += la
+        summen[1] += ge
+        teile.append(f"| {land} | {la} | {ge} | {la + ge} |")
+    teile.append(f"| **Zusammen** | **{summen[0]}** | **{summen[1]}** | **{sum(summen)}** |")
+    return "\n".join(teile)
+
+
+def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
+    """Eine Tabelle: Name (mit „auch genannt“), Rechtsgrundlage, Satz, Erhebung, im Modell.
     Auf schmalen Bildschirmen stapelt `style.css` die Zellen (Beschriftung aus `data-label`)."""
+    e = html.escape
+    reihen = []
+    for z in sorted(drin, key=lambda x: x["name"]):
+        grundlage = "<br>".join(
+            f'<a class="ris" href="{e(g["url"])}">{e(g["kurz"])} {e(g["norm"])}</a>' for g in z["grundlage"])
+        satz = e(z["satz"]) if z["satz"] else '<span class="leer">nicht angegeben</span>'
+        erhebung = e(z["erhebung"]) if z["erhebung"] else '<span class="leer">nicht angegeben</span>'
+        if z["module"]:
+            links = []
+            for m in z["module"]:
+                datei = m.removeprefix("AustrianLawLean/")
+                ziel = modul_seiten.get(datei, f"{REPO}/blob/main/{m}")
+                links.append(f'<a href="{e(ziel)}">{e(datei.removesuffix(".lean"))}</a>')
+            modell = "<br>".join(links)
+            if z["satzname"]:
+                modell += f'<br><span class="satzname">Definition oder Satz: <code>{e(z["satzname"])}</code></span>'
+        else:
+            modell = '<span class="leer">nicht modelliert</span>'
+        auch = ""
+        belege = ""
+        if z.get("volksmund"):
+            namen = ", ".join(f"„{e(n)}“" for n in z["volksmund"])
+            auch = f'<span class="volksmund">auch genannt (im Sprachgebrauch): {namen}</span>'
+            belege = ("<p class=\"quelle\">Beleg für den Namen im Sprachgebrauch: "
+                      + "; ".join(e(q) for q in z["volksmund_quelle"]) + "</p>")
+        detail = (f'<details><summary>Anmerkung und Quelle</summary>'
+                  f'{"<p>" + e(z["anmerkung"]) + "</p>" if z["anmerkung"] else ""}'
+                  f'{belege}'
+                  f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
+        reihen.append(
+            f'<tr><td data-label="Name"><b>{e(z["name"])}</b>{auch}{detail}</td>'
+            f'<td data-label="Rechtsgrundlage">{grundlage}</td>'
+            f'<td data-label="Satz oder Betrag">{satz}</td>'
+            f'<td data-label="Erhebung und Ertrag">{erhebung}</td>'
+            f'<td data-label="Im Modell">{modell}</td></tr>')
+    return ('<table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
+            '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
+            + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
+
+
+def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
+    """Je Gruppe eine Überschrift und eine Tabelle; die Landes- und Gemeindeabgaben je Land mit eigener
+    Unterüberschrift und Tabelle."""
     e = html.escape
     teile = []
     for gruppe in STEUER_GRUPPEN:
@@ -673,35 +739,15 @@ def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
             continue
         modelliert = sum(1 for z in drin if z["module"])
         teile.append(f"\n## {e(gruppe)}\n\n{len(drin)} Einträge, davon {modelliert} im Modell.\n")
-        reihen = []
-        for z in sorted(drin, key=lambda x: x["name"]):
-            grundlage = "<br>".join(
-                f'<a class="ris" href="{e(g["url"])}">{e(g["kurz"])} {e(g["norm"])}</a>' for g in z["grundlage"])
-            satz = e(z["satz"]) if z["satz"] else '<span class="leer">nicht angegeben</span>'
-            erhebung = e(z["erhebung"]) if z["erhebung"] else '<span class="leer">nicht angegeben</span>'
-            if z["module"]:
-                links = []
-                for m in z["module"]:
-                    datei = m.removeprefix("AustrianLawLean/")
-                    ziel = modul_seiten.get(datei, f"{REPO}/blob/main/{m}")
-                    links.append(f'<a href="{e(ziel)}">{e(datei.removesuffix(".lean"))}</a>')
-                modell = "<br>".join(links)
-                if z["satzname"]:
-                    modell += f'<br><span class="satzname">Definition oder Satz: <code>{e(z["satzname"])}</code></span>'
-            else:
-                modell = '<span class="leer">nicht modelliert</span>'
-            detail = (f'<details><summary>Anmerkung und Quelle</summary>'
-                      f'{"<p>" + e(z["anmerkung"]) + "</p>" if z["anmerkung"] else ""}'
-                      f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
-            reihen.append(
-                f'<tr><td data-label="Name"><b>{e(z["name"])}</b>{detail}</td>'
-                f'<td data-label="Rechtsgrundlage">{grundlage}</td>'
-                f'<td data-label="Satz oder Betrag">{satz}</td>'
-                f'<td data-label="Erhebung und Ertrag">{erhebung}</td>'
-                f'<td data-label="Im Modell">{modell}</td></tr>')
-        teile.append('<table class="steuern"><thead><tr><th>Name</th><th>Rechtsgrundlage</th>'
-                     '<th>Satz oder Betrag</th><th>Erhebung und Ertrag</th><th>Im Modell</th></tr></thead><tbody>'
-                     + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
+        if gruppe in STEUER_LAND_GRUPPEN:
+            for land in STEUER_LAENDER:
+                im_land = [z for z in drin if z["land"] == land]
+                if im_land:
+                    kopf = "Bundesweit, Bundesgesetze" if land == "Bundesweit" else land
+                    teile.append(f"\n### {e(kopf)}: {e(gruppe)}\n\n{len(im_land)} Einträge.\n")
+                    teile.append(steuern_tabelle(im_land, modul_seiten))
+        else:
+            teile.append(steuern_tabelle(drin, modul_seiten))
     return "\n".join(teile)
 
 
@@ -850,6 +896,7 @@ def main() -> None:
         text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
+        text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
         text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())

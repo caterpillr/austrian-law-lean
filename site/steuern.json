@@ -1454,7 +1454,8 @@
   "module": [],
   "satzname": null,
   "anmerkung": "Der Steuer unterliegt die Entgegennahme von Versicherungsentgelten aus Feuerversicherungen für Gegenstände im Inland (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 5); BMF, Verzeichnis der Abgabenarten (Feuerschutzsteuer); FStG § 1 (RIS NOR12056033)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 5); BMF, Verzeichnis der Abgabenarten (Feuerschutzsteuer); FStG § 1 (RIS NOR12056033)",
+  "land": "Bundesweit"
  },
  {
   "name": "Kulturförderungsbeitrag (Burgenland)",
@@ -1464,12 +1465,12 @@
    {
     "kurz": "Bgld. KFBG 2024",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrBgld/LBG40026007/LBG40026007.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026007/LBG40026007.html"
    },
    {
     "kurz": "Bgld. KFBG 2024",
     "norm": "§ 3",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrBgld/LBG40029592/LBG40029592.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029592/LBG40029592.html"
    }
   ],
   "satz": null,
@@ -1479,7 +1480,8 @@
   ],
   "satzname": "abgabeMonat",
   "anmerkung": "Aufschlag auf den ORF-Beitrag für Wohnsitze und Betriebsstätten im Burgenland; die Bemessungsgrundlage sind die dort zu entrichtenden ORF-Beiträge (§ 3).",
-  "quelle": "Bgld. KFBG 2024 § 1 (RIS LBG40026007); FAG 2024 § 16 (RIS NOR40261443) (Z 11)"
+  "quelle": "Bgld. KFBG 2024 § 1 (RIS LBG40026007); FAG 2024 § 16 (RIS NOR40261443) (Z 11)",
+  "land": "Burgenland"
  },
  {
   "name": "Ortstaxe (Oberösterreich)",
@@ -1489,19 +1491,20 @@
    {
     "kurz": "Oö. TourismusG 2018",
     "norm": "§ 47",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrOO/LOO40024546/LOO40024546.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024546/LOO40024546.html"
    },
    {
     "kurz": "Oö. TourismusG 2018",
     "norm": "§ 48",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrOO/LOO40024547/LOO40024547.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024547/LOO40024547.html"
    }
   ],
   "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1).",
-  "quelle": "Oö. TourismusG 2018 § 47 (RIS LOO40024546); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)"
+  "quelle": "Oö. TourismusG 2018 § 47 (RIS LOO40024546); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)",
+  "land": "Oberösterreich"
  },
  {
   "name": "Pflichtbeitrag zum Tourismusverband (Tirol)",
@@ -1511,19 +1514,20 @@
    {
     "kurz": "Tiroler TourismusG 2006",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40039582/LTI40039582.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039582/LTI40039582.html"
    },
    {
     "kurz": "Tiroler TourismusG 2006",
     "norm": "§ 31",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40051512/LTI40051512.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051512/LTI40051512.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Der beitragspflichtige Umsatz ist die Summe der steuerbaren Umsätze im Sinn des § 1 Abs 1 Z 1 UStG 1994 mit den in § 31 Abs 1 genannten Ausnahmen. Beitragssätze wurden nicht gelesen. Die Einordnung als Fremdenverkehrsabgabe folgt der FAG 2024 (§ 16 Abs 1 Z 6).",
-  "quelle": "Tiroler TourismusG 2006 § 31 (RIS LTI40051512); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)"
+  "quelle": "Tiroler TourismusG 2006 § 31 (RIS LTI40051512); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)",
+  "land": "Tirol"
  },
  {
   "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Wien)",
@@ -1533,14 +1537,15 @@
    {
     "kurz": "Wr. Bundesautomaten- und VLT-ZuschlagsabgabenG",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002425/LWI40002425.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002425/LWI40002425.html"
    }
   ],
   "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
   "anmerkung": "Gilt für Ausspielungen, an denen die Teilnahme vom Gebiet des Landes Wien aus erfolgt.",
-  "quelle": "FAG 2024 § 15 (RIS NOR40258543); Wr. Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1 (RIS LWI40002425)"
+  "quelle": "FAG 2024 § 15 (RIS NOR40258543); Wr. Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1 (RIS LWI40002425)",
+  "land": "Wien"
  },
  {
   "name": "Dienstgeberabgabe (Wien)",
@@ -1550,14 +1555,15 @@
    {
     "kurz": "Wr. DienstgeberabgabeG",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002541/LWI40002541.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002541/LWI40002541.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Die Abgabe gilt für Dienstverhältnisse in Wien.",
-  "quelle": "Wr. Dienstgeberabgabegesetz § 1 (RIS LWI40002541)"
+  "quelle": "Wr. Dienstgeberabgabegesetz § 1 (RIS LWI40002541)",
+  "land": "Wien"
  },
  {
   "name": "Landes- und Gemeindeverwaltungsabgaben (Wien)",
@@ -1567,14 +1573,15 @@
    {
     "kurz": "Wr. VerwaltungsabgabenG 1985",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002437/LWI40002437.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002437/LWI40002437.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Die Abgaben fallen für Amtshandlungen im selbständigen Wirkungsbereich des Landes und im eigenen und übertragenen Wirkungsbereich der Gemeinde an (§ 1).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 17 Landes- und Gemeindeverwaltungsabgaben); Wr. Verwaltungsabgabengesetz 1985 § 1 (RIS LWI40002437)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 17 Landes- und Gemeindeverwaltungsabgaben); Wr. Verwaltungsabgabengesetz 1985 § 1 (RIS LWI40002437)",
+  "land": "Wien"
  },
  {
   "name": "Fischerkartenabgabe (Niederösterreich)",
@@ -1584,7 +1591,7 @@
    {
     "kurz": "NÖ FischG 2001",
     "norm": "§ 15",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrNO/LNO40010860/LNO40010860.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40010860/LNO40010860.html"
    }
   ],
   "satz": "Ausgangswert 15 Euro zum 1. 1. 2002, seither jährlich durch Verordnung des Landesfischereiverbands angepasst (§ 15 Abs 2) – Stand RIS 7. 12. 2026",
@@ -1593,7 +1600,8 @@
   ],
   "satzname": "abgabeAusgangswert2002",
   "anmerkung": "Neben der Abgabe ist ein Verbandsbeitrag zu zahlen (§ 15 Abs 1).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 7 Jagd- und Fischereikartenabgaben); NÖ Fischereigesetz 2001 § 15 (RIS LNO40010860)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 7 Jagd- und Fischereikartenabgaben); NÖ Fischereigesetz 2001 § 15 (RIS LNO40010860)",
+  "land": "Niederösterreich"
  },
  {
   "name": "Grundsteuer",
@@ -1618,7 +1626,8 @@
   ],
   "satzname": "grundsteuer",
   "anmerkung": "Der Grundsteuer unterliegt der inländische Grundbesitz (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz, der Ertrag steht den Gemeinden zu.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 1); FAG 2024 § 17 (RIS NOR40258545) (Abs 1); GrStG § 1 (RIS NOR12042533)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 1); FAG 2024 § 17 (RIS NOR40258545) (Abs 1); GrStG § 1 (RIS NOR12042533)",
+  "land": "Bundesweit"
  },
  {
   "name": "Kommunalsteuer",
@@ -1642,7 +1651,8 @@
   ],
   "satzname": "steuer",
   "anmerkung": "Bundesgesetz; § 9 sieht eine Verringerung der Steuer bei geringer monatlicher Bemessungsgrundlage vor (1 460 Euro und 1 095 Euro).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 2); KommStG § 9 (RIS NOR40025065)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 2); KommStG § 9 (RIS NOR40025065)",
+  "land": "Bundesweit"
  },
  {
   "name": "Hundeabgabe (Wien)",
@@ -1652,12 +1662,12 @@
    {
     "kurz": "Wr. HundeabgabeG",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002428/LWI40002428.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002428/LWI40002428.html"
    },
    {
     "kurz": "Wr. HundeabgabeG",
     "norm": "§ 3",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40016422/LWI40016422.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016422/LWI40016422.html"
    }
   ],
   "satz": "Höchstbetrag 72,67 Euro je Kalenderjahr für einen Hund, 109 Euro für den zweiten und jeden weiteren Hund (§ 3, Fassung bis 31. 12. 2026); ab 1. 1. 2027 Höchstbetrag 120 Euro und 160 Euro, für hundeführscheinpflichtige Hunde das Doppelte (§ 3 Abs 1 in der kundgemachten Fassung, LWI40018012) – Stand RIS 7. 12. 2026",
@@ -1666,7 +1676,8 @@
   ],
   "satzname": "hoechstbetrag",
   "anmerkung": "Das Wiener Gesetz betrifft Wachhunde und Hunde, die in Ausübung eines Berufes oder Erwerbes gehalten werden (§ 1). Für andere Hunde ermächtigt § 17 Abs 3 Z 2 FAG 2024 die Gemeinden; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 12); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 2); Wr. Hundeabgabegesetz § 1 (RIS LWI40002428)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 12); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 2); Wr. Hundeabgabegesetz § 1 (RIS LWI40002428)",
+  "land": "Wien"
  },
  {
   "name": "Parkometerabgabe (Wien)",
@@ -1676,7 +1687,7 @@
    {
     "kurz": "Wr. Parkometergesetz 2006",
     "norm": "§ 1 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40017545/LWI40017545.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017545/LWI40017545.html"
    }
   ],
   "satz": null,
@@ -1685,29 +1696,47 @@
   ],
   "satzname": "abgabeCent",
   "anmerkung": "Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960. Die Ermächtigung der Gemeinden folgt aus FAG 2024 § 17 Abs 3 Z 5; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 19); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 5); Wr. Parkometergesetz 2006 § 1 (RIS LWI40017545)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 19); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 5); Wr. Parkometergesetz 2006 § 1 (RIS LWI40017545)",
+  "land": "Wien"
  },
  {
   "name": "Gebrauchsabgabe (Wien)",
   "gruppe": "Gemeindeabgaben",
-  "erhebung": "ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 14 und Abs 2) (Gebrauch von öffentlichem Grund)",
+  "land": "Wien",
+  "erhebung": "Stadt Wien; ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 14 und Abs 2) (Gebrauch von öffentlichem Grund)",
   "grundlage": [
    {
-    "kurz": "Wr. Gebrauchsabgabegesetz 1966",
+    "kurz": "Wr. GebrauchsabgabeG 1966",
     "norm": "§ 1 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40016410/LWI40016410.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016410/LWI40016410.html"
    },
    {
-    "kurz": "Wr. Gebrauchsabgabegesetz 1966",
-    "norm": "§ 7",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40013692/LWI40013692.html"
+    "kurz": "Wr. GebrauchsabgabeG 1966",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015629/LWI40015629.html"
+   },
+   {
+    "kurz": "Wr. GebrauchsabgabeG 1966",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40013694/LWI40013694.html"
+   },
+   {
+    "kurz": "Wr. GebrauchsabgabeG 1966",
+    "norm": "§ 18 Abs 16",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018244/LWI40018244.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der dem öffentlichen Verkehr dient, ist eine Gebrauchserlaubnis nötig (§ 1 Abs 1); § 7 spricht vom „Abgabenbetrag“. Die Tarife der Abgabe wurden hier nicht gelesen.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. Gebrauchsabgabegesetz 1966 § 1 und § 7 (RIS LWI40016410, LWI40013692)"
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der als Verkehrsfläche dem öffentlichen Verkehr dient, samt Untergrund und darüber befindlichem Luftraum ist vorher eine Gebrauchserlaubnis zu erwirken, wenn die Art des Gebrauches im angeschlossenen Tarif (Sondernutzung) angegeben ist (§ 1 Abs 1); wer eine Gebrauchserlaubnis hat, hat eine Gebrauchsabgabe zu entrichten (§ 9 Abs 1), als bescheidmäßige Abgabe oder als Selbstbemessungsabgabe in Hundertsätzen der Einnahmen (§ 10 Abs 1). Die Novelle LGBl. Nr. 47/2022 trat mit 1. Jänner 2023 in Kraft; Gebrauchserlaubnisse für Sonnenschutzvorrichtungen nach dem früheren Tarif endeten spätestens mit 31. Dezember 2022 (§ 18 Abs 16 Z 1 und 3). Die Tarifbeträge wurden nicht gelesen. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. GebrauchsabgabeG 1966 §§ 1, 9, 10, 18 (RIS LWI40016410, LWI40015629, LWI40013694, LWI40018244)",
+  "volksmund": [
+   "Luftsteuer"
+  ],
+  "volksmund_quelle": [
+   "wien.ORF.at, „Luftsteuer“ wird abgeschafft, 21. 6. 2022: Gebrauchsabgabe für Sonnenschutz, wenn Markisen oder Vordächer in den öffentlichen Raum ragen (https://wien.orf.at/stories/3161470/)"
+  ]
  },
  {
   "name": "Kanalerrichtungsabgaben und Kanalbenützungsgebühren (Niederösterreich)",
@@ -1717,14 +1746,15 @@
    {
     "kurz": "NÖ Kanalgesetz 1977",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrNO/LNO40010232/LNO40010232.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40010232/LNO40010232.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Der Landesgesetzgeber nennt Kanaleinmündungs-, Kanalergänzungs- und Kanalsonderabgaben sowie Kanalbenützungsgebühren. Regelungen anderer Länder sind hier nicht einzeln erfasst.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 15 und 16); NÖ Kanalgesetz 1977 § 1 (RIS LNO40010232)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 15 und 16); NÖ Kanalgesetz 1977 § 1 (RIS LNO40010232)",
+  "land": "Niederösterreich"
  },
  {
   "name": "Wasserbezugsgebühr (Wien)",
@@ -1734,19 +1764,20 @@
    {
     "kurz": "Wr. Wasserversorgungsgesetz",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40015078/LWI40015078.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015078/LWI40015078.html"
    },
    {
     "kurz": "Wr. Wasserversorgungsgesetz",
     "norm": "§ 23 Abs 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrW/LWI40002646/LWI40002646.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002646/LWI40002646.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Die Gebühr wird nach Wahl der Behörde jährlich, vierteljährlich oder monatlich ermittelt (§ 23 Abs 1). Die FAG 2024 nennt allgemein Gebühren für die Benützung von Gemeindeeinrichtungen (§ 16 Abs 1 Z 16).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 16); Wr. Wasserversorgungsgesetz § 23 (RIS LWI40002646)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 16); Wr. Wasserversorgungsgesetz § 23 (RIS LWI40002646)",
+  "land": "Wien"
  },
  {
   "name": "Vergnügungssteuer für Spielautomaten und Wettterminals (Tirol)",
@@ -1756,14 +1787,15 @@
    {
     "kurz": "Tiroler VergnügungssteuerG 2017",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40040187/LTI40040187.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40040187/LTI40040187.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Die Ermächtigung betrifft das Aufstellen von Spielautomaten, Glücksspielautomaten und Wettterminals. Die FAG 2024 behandelt Lustbarkeitsabgaben in § 16 Abs 1 Z 9 und § 17 Abs 3 Z 1.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 9); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 1); Tiroler Vergnügungssteuergesetz 2017 § 1 (RIS LTI40040187)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 9); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 1); Tiroler Vergnügungssteuergesetz 2017 § 1 (RIS LTI40040187)",
+  "land": "Tirol"
  },
  {
   "name": "Freizeitwohnsitzabgabe und Leerstandsabgabe (Tirol)",
@@ -1773,14 +1805,15 @@
    {
     "kurz": "Tiroler Freizeitwohnsitz- und LeerstandsabgabeG",
     "norm": "§ 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrT/LTI40055435/LTI40055435.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055435/LTI40055435.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt des Gesetzes regelt die Leerstandsabgabe, er wurde hier nicht gelesen.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435)",
+  "land": "Tirol"
  },
  {
   "name": "Zweitwohnsitzabgabe (Steiermark)",
@@ -1790,14 +1823,15 @@
    {
     "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
     "norm": "§ 1 Z 1",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrStmk/LST40029464/LST40029464.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029464/LST40029464.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Gemeinsames Gesetz mit der Wohnungsleerstandsabgabe.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4); StZWAG § 1 (RIS LST40029464)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4); StZWAG § 1 (RIS LST40029464)",
+  "land": "Steiermark"
  },
  {
   "name": "Wohnungsleerstandsabgabe (Steiermark)",
@@ -1807,14 +1841,15 @@
    {
     "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
     "norm": "§ 1 Z 2",
-    "url": "https://www.ris.bka.gv.at/Dokumente/LrStmk/LST40029464/LST40029464.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029464/LST40029464.html"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
   "anmerkung": "Abgabe auf Wohnungen ohne Wohnsitz.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4a); StZWAG § 1 (RIS LST40029464)"
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4a); StZWAG § 1 (RIS LST40029464)",
+  "land": "Steiermark"
  },
  {
   "name": "Erbschafts- und Schenkungssteuer",
@@ -1942,5 +1977,2390 @@
   "satzname": null,
   "anmerkung": "Aufgehoben durch BGBl. I Nr. 77/2016 (außer Kraft seit 31. 12. 2016). Die FAG 2024 nennt die EU-Quellensteuer in § 9 Z 3 weiterhin, das BMF-Verzeichnis führt die Abgabenart „EU-Quellensteuer“.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Steuer noch); BMF, Verzeichnis der Abgabenarten (EU-Quellensteuer); RIS Bundesrecht, Gesetzesnummer 20003304"
+ },
+ {
+  "name": "Ortstaxe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Burgenland (4. Abschnitt Bgld. TourismusG 2021)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 20",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029013/LBG40029013.html"
+   },
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 21",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029030/LBG40029030.html"
+   }
+  ],
+  "satz": "4,50 Euro pro Person und Tag der entgeltlichen Beherbergung (§ 21 Abs 1); der Betrag ist wertgesichert (§ 21 Abs 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Abgabepflichtig sind Gäste, die im Gemeindegebiet gegen Entgelt beherbergt werden oder in Wohnmobilen oder Wohnwägen auf für den ruhenden Verkehr bestimmten Flächen über Nacht bleiben (§ 20 Abs 3); Befreiungen in § 20 Abs 4.",
+  "quelle": "Bgld. TourismusG 2021 §§ 20, 21 (RIS LBG40029013, LBG40029030); FAG 2024 § 16 (RIS NOR40261443) (Z 6)"
+ },
+ {
+  "name": "Tourismusbeitrag für Ferienwohnungen und Mobilien (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Burgenland (§ 22 Bgld. TourismusG 2021)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 22",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029031/LBG40029031.html"
+   }
+  ],
+  "satz": "Ferienwohnung in den Ortsklassen I und II: 150 Euro pro Kalenderjahr bei bebauter Fläche bis 100 m², 350 Euro bei mehr als 100 m² (§ 22 Abs 3); für die Ortsklassen III und IV gilt eine eigene Regel – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Beitrag trifft nicht gewerblich genutzte Ferienwohnungen, Mobilheime auf einem Mobilheimplatz und Schwimmkörper oder Wasserfahrzeuge über sechs Meter Länge (§ 22 Abs 1).",
+  "quelle": "Bgld. TourismusG 2021 § 22 (RIS LBG40029031)"
+ },
+ {
+  "name": "Tourismusförderungsbeitrag (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Burgenland (5. Abschnitt Bgld. TourismusG 2021)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 23",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029032/LBG40029032.html"
+   },
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 24",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029033/LBG40029033.html"
+   },
+   {
+    "kurz": "Bgld. TourismusG 2021",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029034/LBG40029034.html"
+   }
+  ],
+  "satz": "Beitragsgruppe A 1,5 ‰ der Bemessungsgrundlage, B 1,25 ‰ (höchstens 800 Euro), C 1 ‰ (höchstens 400 Euro), D 0,75 ‰ (höchstens 200 000 Euro); die Gruppen legt die Landesregierung durch Verordnung fest (§ 25 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Bemessungsgrundlage ist der beitragspflichtige Jahresumsatz, die Summe der steuerbaren Umsätze nach § 1 Abs 1 Z 1 UStG 1994 im zweitvorangegangenen Veranlagungsjahr (§ 24 Abs 1).",
+  "quelle": "Bgld. TourismusG 2021 §§ 23–25 (RIS LBG40029032–LBG40029034)"
+ },
+ {
+  "name": "Landschaftsschutzabgabe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (§ 75a Bgld. NG)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. NG",
+    "norm": "§ 75a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023016/LBG40023016.html"
+   }
+  ],
+  "satz": "0,52 Euro pro m³ des verwerteten Materials (Landschaftsschutzabgabe, Neufestsetzung, LGBl. Nr. 100/2022, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt die Abgabe für den Abbau oder die Entnahme von Bodenmaterialien (Kies, Sand, Schotter, Stein, Lehm, Torf) aus Anlagen zur Gewinnung (§ 75a Abs 1); der Ertrag fällt zu 60 % dem Land und zu 40 % der Gemeinde des Abbaus zu (§ 75a Abs 2). Die Betragsverordnung ist LGBl. Nr. 100/2022.",
+  "quelle": "Bgld. NG § 75a (RIS LBG40023016); Landschaftsschutzabgabe, Neufestsetzung § 1 (RIS LBG40027629)"
+ },
+ {
+  "name": "Windkraft- und Photovoltaikabgabe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (§ 22e Bgld. RPG 2019)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. RPG 2019",
+    "norm": "§ 22e",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027529/LBG40027529.html"
+   }
+  ],
+  "satz": "Windkraftanlagen 3 000 Euro pro Megawatt und Jahr, Photovoltaikanlagen 1 400 Euro pro Megawatt und Jahr (Verordnung LGBl. Nr. 47/2023, § 2 Abs 1); für vor 2022 genehmigte und fertiggestellte Windkraftanlagen gilt eine Staffel (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567).",
+  "quelle": "Bgld. RPG 2019 § 22e (RIS LBG40027529); VO Bemessungsgrundlage § 2 (RIS LBG40029567)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (§ 1)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. Automatenzuschlag",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40011472/LBG40011472.html"
+   },
+   {
+    "kurz": "Bgld. Automatenzuschlag",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40011473/LBG40011473.html"
+   }
+  ],
+  "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen, an denen die Teilnahme vom Gebiet des Burgenlandes aus erfolgt; der Ertrag wird zwischen Land und Gemeinden je zur Hälfte geteilt (§ 2 Abs 1).",
+  "quelle": "Erhebung eines Zuschlags zur Bundesautomaten- und VLT-Abgabe §§ 1, 2 (RIS LBG40011472, LBG40011473)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (Tarif nach WBFG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. WBFBTG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40019740/LBG40019740.html"
+   }
+  ],
+  "satz": "je 0,5 % der Bemessungsgrundlage für Dienstnehmer und Dienstgeber (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes.",
+  "quelle": "Bgld. WBFBTG § 1 (RIS LBG40019740)"
+ },
+ {
+  "name": "Landesumlage (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland von den Gemeinden (§ 1 Bgld. LUmlG)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. LUmlG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12004871/LBG12004871.html"
+   },
+   {
+    "kurz": "Bgld. LUmlG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026263/LBG40026263.html"
+   }
+  ],
+  "satz": "7,6 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben für 2024 bis 2028 (§ 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden (einschließlich der Städte mit eigenem Statut) entrichten die Umlage an das Land (§ 1).",
+  "quelle": "Bgld. LUmlG §§ 1, 2 (RIS LBG12004871, LBG40026263)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land und Gemeinden (§ 1)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. L-GVAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12001337/LBG12001337.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen besondere Verwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen.",
+  "quelle": "Bgld. L-GVAG § 1 (RIS LBG12001337)"
+ },
+ {
+  "name": "Hundeabgabe (Burgenland)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Burgenland",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 Bgld. HundeAG)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. HundeAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40010222/LBG40010222.html"
+   },
+   {
+    "kurz": "Bgld. HundeAG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40002063/LBG40002063.html"
+   }
+  ],
+  "satz": "Nutzhunde mindestens 7,20 und höchstens 14,50 Euro im Jahr, andere Hunde mindestens 14,50 Euro im Jahr; den genauen Betrag setzt der Gemeinderat fest (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe trifft das Halten von Hunden; die Gemeinden schreiben sie auf Grund bundesgesetzlicher Ermächtigung durch Verordnung aus (§ 1 Abs 1).",
+  "quelle": "Bgld. HundeAG §§ 1, 2 (RIS LBG40010222, LBG40002063)"
+ },
+ {
+  "name": "Lustbarkeitsabgabe (Burgenland)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Burgenland",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 Bgld. LAG 1969)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. LAG 1969",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12001378/LBG12001378.html"
+   },
+   {
+    "kurz": "Bgld. LAG 1969",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12001384/LBG12001384.html"
+   }
+  ],
+  "satz": "bis zu 25 vH des Eintrittspreises, bei Filmvorführungen bis zu 10 vH (§ 7) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Lustbarkeitsabgaben (Vergnügungssteuern) in Hundertteilen des Eintrittsgeldes (§ 1 Abs 1); für Spielapparate gelten Pauschalbeträge (§ 10).",
+  "quelle": "Bgld. LAG 1969 §§ 1, 7 (RIS LBG12001378, LBG12001384)"
+ },
+ {
+  "name": "Kanalisationsbeiträge und Erschließungsbeitrag (Burgenland)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Burgenland",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 2 Bgld. KanalabgabeG)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. KanalabgabeG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027116/LBG40027116.html"
+   },
+   {
+    "kurz": "Bgld. KanalabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027117/LBG40027117.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, Kanalisationsbeiträge (Erschließungsbeitrag, Anschlussbeitrag, Ergänzungs- und Nachtragsbeitrag) zur Deckung der Errichtungskosten zu erheben (§ 2 Abs 1). Für Bauland nahe dem Sammelkanal ist ein Erschließungsbeitrag zu erheben (§ 4 Abs 1); die Berechnungsfläche beträgt 10 v.H. der Anschlussgrundfläche (§ 4 Abs 2).",
+  "quelle": "Bgld. KanalabgabeG §§ 2, 4 (RIS LBG40027116, LBG40027117)"
+ },
+ {
+  "name": "Wasserleitungsabgabe (Burgenland)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Burgenland",
+  "erhebung": "Gemeinden durch Gemeinderatsbeschluss (§ 1 Wasserleitungsabgabe-Einhebung)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. Wasserleitungsabgabe",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40002019/LBG40002019.html"
+   },
+   {
+    "kurz": "Bgld. Wasserleitungsabgabe",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027460/LBG40027460.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Gemeinden mit Wasserleitung sind ermächtigt, von Wasserabnehmern oder Anschlusspflichtigen eine einmalige Wasserleitungsabgabe für die Bereitstellung des Wassers einzuheben (§ 1 Abs 1); bei Wohngebäuden bis zu zwei Wohnungen dürfen höchstens 70 % des Einheitssatzes angewendet werden (§ 4 Abs 4).",
+  "quelle": "Einhebung einer Wasserleitungsabgabe durch die Gemeinden §§ 1, 4 (RIS LBG40002019, LBG40027460)"
+ },
+ {
+  "name": "Kurzparkzonengebühr (Burgenland)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Burgenland",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 Bgld. KPZGG)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. KPZGG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007187/LBG40007187.html"
+   },
+   {
+    "kurz": "Bgld. KPZGG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007188/LBG40007188.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden erheben eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1); die Höhe setzt der Gemeinderat durch Verordnung fest (§ 2).",
+  "quelle": "Bgld. KPZGG §§ 1, 2 (RIS LBG40007187, LBG40007188)"
+ },
+ {
+  "name": "Aufenthaltsabgabe samt Infrastruktur- und Mobilitätsbeitrag (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§ 1 K-AAG)",
+  "grundlage": [
+   {
+    "kurz": "K-AAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021096/LKT40021096.html"
+   },
+   {
+    "kurz": "K-AAG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021099/LKT40021099.html"
+   }
+  ],
+  "satz": "Aufenthaltsabgabe 3,60 Euro und Infrastruktur- und Mobilitätsbeitrag 0,90 Euro je Aufenthaltstag oder Nächtigung (§ 4 Abs 1); abweichende Sätze stehen im selben Absatz – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe wird für den Aufenthalt in Unterkünften im Rahmen des Tourismus erhoben und ist eine gemeinschaftliche Landesabgabe (§ 1 Abs 1 und 2); Befreiungen in § 3.",
+  "quelle": "K-AAG §§ 1, 4 (RIS LKT40021096, LKT40021099)"
+ },
+ {
+  "name": "Tourismusabgabe (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§ 1 K-TAG)",
+  "grundlage": [
+   {
+    "kurz": "K-TAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011683/LKT40011683.html"
+   },
+   {
+    "kurz": "K-TAG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020064/LKT40020064.html"
+   }
+  ],
+  "satz": "Promillesätze des abgabepflichtigen Jahresumsatzes nach Gemeindegruppen, mindestens 16,35 Euro (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Tourismusabgabe fließt dem Land zu, Abgabenbehörde ist die Landesregierung (§ 1 Abs 1 und 3).",
+  "quelle": "K-TAG §§ 1, 6 (RIS LKT40011683, LKT40020064)"
+ },
+ {
+  "name": "Motorbootabgabe (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§ 1 K-MBAG 1992)",
+  "grundlage": [
+   {
+    "kurz": "K-MBAG 1992",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009760/LKT40009760.html"
+   },
+   {
+    "kurz": "K-MBAG 1992",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40010568/LKT40010568.html"
+   }
+  ],
+  "satz": "monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe trifft schifffahrtsbehördlich zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb, die auf den in den Anlagen genannten Gewässern in Kärnten verwendet werden (§ 1 Abs 1); das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 2).",
+  "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568)"
+ },
+ {
+  "name": "Naturschutzabgabe (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (Xa. Abschnitt K-NSG 2002)",
+  "grundlage": [
+   {
+    "kurz": "K-NSG 2002",
+    "norm": "§ 50a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011207/LKT40011207.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe trifft die Inanspruchnahme der Natur durch die Gewinnung von Bodenschätzen aus bewilligungspflichtigen Anlagen und von mineralischen Rohstoffen nach dem Mineralrohstoffgesetz; auch die Entnahme aus Gewässern gilt als Gewinnung (§ 50a Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "K-NSG 2002 § 50a (RIS LKT40011207)"
+ },
+ {
+  "name": "Förderbeitrag für den Musikschulaufwand (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§ 1 K-LMFG 2024)",
+  "grundlage": [
+   {
+    "kurz": "K-LMFG 2024",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40018501/LKT40018501.html"
+   },
+   {
+    "kurz": "K-LMFG 2024",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40018503/LKT40018503.html"
+   }
+  ],
+  "satz": "30 vH der Bemessungsgrundlage, der nach dem ORF-Beitrags-Gesetz 2024 zu entrichtenden ORF-Beiträge (§ 3 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt die Abgabe auf Wohnsitze und Betriebsstätten im Sinn des ORF-Beitrags-Gesetzes 2024; das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 1 und 2).",
+  "quelle": "K-LMFG 2024 §§ 1, 3 (RIS LKT40018501, LKT40018503)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§ 1 K-WZG)",
+  "grundlage": [
+   {
+    "kurz": "K-WZG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020913/LKT40020913.html"
+   },
+   {
+    "kurz": "K-WZG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009808/LKT40009808.html"
+   }
+  ],
+  "satz": "150 v. H. der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen, an denen die Teilnahme vom Gebiet Kärntens aus erfolgt; der Ertrag wird 70 v. H. Land und 30 v. H. Gemeinden geteilt (§ 2 Abs 1).",
+  "quelle": "K-WZG §§ 1, 2 (RIS LKT40020913, LKT40009808)"
+ },
+ {
+  "name": "Landesumlage (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten von den Gemeinden (§ 1 K-LUG)",
+  "grundlage": [
+   {
+    "kurz": "K-LUG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020081/LKT40020081.html"
+   }
+  ],
+  "satz": "7,0 vH der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (§ 1 Abs 2); Abs 3 enthält Abweichungen – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden des Landes leisten an das Land eine Umlage (§ 1 Abs 1).",
+  "quelle": "K-LUG § 1 (RIS LKT40020081)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land und Gemeinden (§ 1 K-LVAG)",
+  "grundlage": [
+   {
+    "kurz": "K-LVAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016143/LKT40016143.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landes- oder Gemeindeverwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen.",
+  "quelle": "K-LVAG § 1 (RIS LKT40016143)"
+ },
+ {
+  "name": "Gebrauchsabgabe (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 K-GAbgG)",
+  "grundlage": [
+   {
+    "kurz": "K-GAbgG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000141/LKT12000141.html"
+   },
+   {
+    "kurz": "K-GAbgG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000146/LKT12000146.html"
+   }
+  ],
+  "satz": "Tarif in Eurobeträgen je Art des Gebrauchs; den Tarif setzt der Gemeinderat in der Verordnung fest (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, Abgaben für den Gebrauch von Gemeindestraßengrund und des darüber befindlichen Luftraumes auszuschreiben (§ 1 Abs 1).",
+  "quelle": "K-GAbgG §§ 1, 6 (RIS LKT12000141, LKT12000146)"
+ },
+ {
+  "name": "Gemeindegrund-Benützungsabgabe für Gemeindeunternehmen (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden (§ 1 K-GGBG)",
+  "grundlage": [
+   {
+    "kurz": "K-GGBG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000051/LKT12000051.html"
+   },
+   {
+    "kurz": "K-GGBG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009269/LKT40009269.html"
+   }
+  ],
+  "satz": "bis 6 v.H. der Nettoerlöse aus den Versorgungsleistungen des Unternehmens im Gemeindegebiet (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe gilt für die Benützung öffentlichen Gemeindegrundes und des darüber befindlichen Luftraumes durch Anlagen eigener Versorgungs- und Verkehrsunternehmen der Gemeinde (§ 1 Abs 1).",
+  "quelle": "K-GGBG §§ 1, 2 (RIS LKT12000051, LKT40009269)"
+ },
+ {
+  "name": "Hundeabgabe (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 K-HAG)",
+  "grundlage": [
+   {
+    "kurz": "K-HAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000228/LKT12000228.html"
+   },
+   {
+    "kurz": "K-HAG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000232/LKT12000232.html"
+   }
+  ],
+  "satz": "für Wachhunde und beruflich oder erwerblich gehaltene Hunde höchstens 58 Euro jährlich je Hund (§ 5) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung durch Verordnung Abgaben für das Halten von Hunden aus (§ 1 Abs 1).",
+  "quelle": "K-HAG §§ 1, 5 (RIS LKT12000228, LKT12000232)"
+ },
+ {
+  "name": "Vergnügungssteuer (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 K-VStG)",
+  "grundlage": [
+   {
+    "kurz": "K-VStG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000726/LKT12000726.html"
+   },
+   {
+    "kurz": "K-VStG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40008532/LKT40008532.html"
+   }
+  ],
+  "satz": "bis 25 v. H. des Eintrittsgeldes, bei Filmvorführungen bis 10 v. H. (§ 5) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung Vergnügungssteuern in Hundertsätzen des Eintrittsgeldes aus (§ 1 Abs 1).",
+  "quelle": "K-VStG §§ 1, 5 (RIS LKT12000726, LKT40008532)"
+ },
+ {
+  "name": "Kurzparkzonengebühr und Parkgebühr (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 K-PStG)",
+  "grundlage": [
+   {
+    "kurz": "K-PStG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009848/LKT40009848.html"
+   },
+   {
+    "kurz": "K-PStG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009851/LKT40009851.html"
+   }
+  ],
+  "satz": "höchstens 0,90 Euro für jede angefangene halbe Stunde der Abstelldauer (§ 4 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1).",
+  "quelle": "K-PStG §§ 1, 4 (RIS LKT40009848, LKT40009851)"
+ },
+ {
+  "name": "Abfallgebühren (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Gemeinden (K-AWO)",
+  "grundlage": [
+   {
+    "kurz": "K-AWO",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015041/LKT40015041.html"
+   },
+   {
+    "kurz": "K-AWO",
+    "norm": "§ 56",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015052/LKT40015052.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz regelt die Ausschreibung von Abfallgebühren zur Deckung des Aufwandes der Bewirtschaftung der Abfälle (§ 1 Abs 1); die Gebühren umfassen den Aufwand für Entsorgung und Umweltberatung (§ 56 Abs 1). Beträge setzen die Gemeinden fest und wurden nicht gelesen.",
+  "quelle": "K-AWO §§ 1, 56 (RIS LKT40015041, LKT40015052)"
+ },
+ {
+  "name": "Nächtigungstaxe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land Niederösterreich und Gemeinden (NÖ Tourismusgesetz 2023, Verordnung zur Wertsicherung)",
+  "grundlage": [
+   {
+    "kurz": "NÖ TourismusG 2023",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40067463/LNO40067463.html"
+   }
+  ],
+  "satz": "pro Person und Nächtigung in Ortsklasse I (Kurorte) 2,40 Euro, Ortsklasse I 1,60 Euro, Ortsklasse II (Kurorte) 1,40 Euro, Ortsklasse II 1,10 Euro, Ortsklasse III 0,50 Euro (Verordnung LGBl. Nr. 60/2015, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1 NÖ TourismusG 2023); die Höhe steht in der Verordnung über die Wertsicherung der Nächtigungstaxe (RIS LNO40034594). Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1).",
+  "quelle": "NÖ TourismusG 2023 §§ 8, 27 (RIS LNO40067463, LNO40083521); Wertsicherung der Nächtigungstaxe § 1 (RIS LNO40034594)"
+ },
+ {
+  "name": "Landschaftsabgabe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land Niederösterreich (§ 1 NÖ Landschaftsabgabegesetz 2007)",
+  "grundlage": [
+   {
+    "kurz": "NÖ LandschaftsabgabeG 2007",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004058/LNO40004058.html"
+   },
+   {
+    "kurz": "NÖ LandschaftsabgabeG 2007",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004063/LNO40004063.html"
+   }
+  ],
+  "satz": "Hebesatz je Tonne gewonnenen Materials: 0,18 Euro für grundeigene mineralische Rohstoffe (Kies, Sand, Schotter, Steine) und für bestimmten Kalkstein, 0,05 Euro für Kalkstein mit mindestens 95 % CaCO3-Anteil für Zement-, Kalk- oder Putzerzeugung (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt eine gemeinschaftliche Landesabgabe für landschaftsverbrauchende Maßnahmen und Tätigkeiten (§ 1 Abs 1); die Gemeinde mit der Gewinnungsstätte erhält 10 % (§ 1 Abs 2). Die Hebesätze bestimmt die Landschaftsabgabeverordnung 2024 (RIS LNO40070470).",
+  "quelle": "NÖ LandschaftsabgabeG 2007 §§ 1, 6 (RIS LNO40004058, LNO40004063)"
+ },
+ {
+  "name": "Seuchenvorsorgeabgabe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land Niederösterreich (§ 1 NÖ Seuchenvorsorgeabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "NÖ SeuchenvorsorgeabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004029/LNO40004029.html"
+   },
+   {
+    "kurz": "NÖ SeuchenvorsorgeabgabeG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40021092/LNO40021092.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz regelt die Seuchenvorsorgeabgabe als ausschließliche Landesabgabe (§ 1). Sie wird für das zugeteilte Restmüllbehältervolumen eines Grundstücks im Pflichtbereich nach § 3 NÖ AWG 1992 entrichtet (§ 3); der Hebesatz ist im Landesgesetzblatt kundzumachen (§ 4). Beträge wurden nicht gelesen.",
+  "quelle": "NÖ SeuchenvorsorgeabgabeG §§ 1, 3 (RIS LNO40004029, LNO40021092)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land und Gemeinden (§ 1 NÖ L-GVAG)",
+  "grundlage": [
+   {
+    "kurz": "NÖ L-GVAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004112/LNO40004112.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "NÖ L-GVAG § 1 (RIS LNO40004112)"
+ },
+ {
+  "name": "Hundeabgabe (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 NÖ HundeabgabeG 1979)",
+  "grundlage": [
+   {
+    "kurz": "NÖ HundeabgabeG 1979",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004075/LNO40004075.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe trifft das Halten von Hunden, die nicht als Wachhunde, Blindenführerhunde oder beruflich oder erwerblich (Nutzhunde) gehalten werden; sie wird auf Grund bundesgesetzlicher Ermächtigung durch Verordnung des Gemeinderates erhoben (§ 1 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "NÖ HundeabgabeG 1979 § 1 (RIS LNO40004075)"
+ },
+ {
+  "name": "Gebrauchsabgabe (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Gemeinden (§ 1 NÖ GAG 1973, Tarif im Gesetz)",
+  "grundlage": [
+   {
+    "kurz": "NÖ GAG 1973",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40013361/LNO40013361.html"
+   },
+   {
+    "kurz": "NÖ GAG 1973",
+    "norm": "§ 17",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40063427/LNO40063427.html"
+   }
+  ],
+  "satz": "Tarif nach Arten des Gebrauchs im angeschlossenen Tarif (§ 1 Abs 2); er wird nach dem Verbraucherpreisindex valorisiert, wenn die Indexveränderung mehr als 10 % beträgt (Tarif, ausgehend von Juni 2022) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund in der Gemeinde einschließlich seines Untergrundes und des darüber befindlichen Luftraumes ist vorher ein Gebrauchsrecht zu erwirken, wenn der Gebrauch über die widmungsmäßigen Zwecke hinausgeht (§ 1 Abs 1).",
+  "quelle": "NÖ GAG 1973 §§ 1, 17 (RIS LNO40013361, LNO40063427)"
+ },
+ {
+  "name": "Kraftfahrzeugabstellabgabe (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 NÖ KfzAbstellabgabeG)",
+  "grundlage": [
+   {
+    "kurz": "NÖ KfzAbstellabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004090/LNO40004090.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960; sie können auch das Parken mehrspuriger Kraftfahrzeuge auf Straßen darüber hinaus erfassen (§ 1 Abs 1 und 2). Beträge wurden nicht gelesen.",
+  "quelle": "NÖ KfzAbstellabgabeG § 1 (RIS LNO40004090)"
+ },
+ {
+  "name": "Aufschließungsabgabe und Ergänzungsabgabe (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "NÖ Bauordnung 2014, Abschnitt H (Abgaben)",
+  "grundlage": [
+   {
+    "kurz": "NÖ BO 2014",
+    "norm": "§ 38",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085469/LNO40085469.html"
+   },
+   {
+    "kurz": "NÖ BO 2014",
+    "norm": "§ 39",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085470/LNO40085470.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Dem Eigentümer eines Grundstücks im Bauland ist eine Aufschließungsabgabe vorzuschreiben, wenn das Grundstück rechtskräftig zum Bauplatz erklärt oder eine Baubewilligung für die erstmalige Errichtung eines Gebäudes erteilt wurde (§ 38 Abs 1); bei Vergrößerung von Bauplätzen folgt eine Ergänzungsabgabe (§ 39 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "NÖ BO 2014 §§ 38, 39 (RIS LNO40085469, LNO40085470)"
+ },
+ {
+  "name": "Wasserversorgungsabgaben und Wassergebühren (Niederösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Gemeinden (§ 5 NÖ Gemeindewasserleitungsgesetz 1978)",
+  "grundlage": [
+   {
+    "kurz": "NÖ GWLG 1978",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004761/LNO40004761.html"
+   },
+   {
+    "kurz": "NÖ GWLG 1978",
+    "norm": "§ 10",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004767/LNO40004767.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, Wasserversorgungsabgaben (Wasseranschlussabgabe, Ergänzungsabgabe, Sonderabgabe) anlässlich des Anschlusses zu erheben (§ 5 Abs 1); für den Wasserbezug ist eine Wasserbezugsgebühr zu entrichten (§ 10 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "NÖ GWLG 1978 §§ 5, 10 (RIS LNO40004761, LNO40004767)"
+ },
+ {
+  "name": "Tourismusbeitrag (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land Oberösterreich, Oö. Tourismusbeitragsstelle (§§ 33, 36 Oö. TourismusG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 33",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024541/LOO40024541.html"
+   },
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 36",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018496/LOO40018496.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Unternehmerinnen und Unternehmer zahlen pro beitragspflichtiger Tätigkeit für jedes Kalenderjahr einen Tourismusbeitrag für die Tourismusgemeinde ihres Sitzes oder ihrer Betriebsstätte (§ 36 Abs 1); die Landesregierung vollzieht als Tourismusbeitragsstelle (§ 33). Beitragssätze wurden nicht gelesen.",
+  "quelle": "Oö. TourismusG 2018 §§ 33, 36 (RIS LOO40024541, LOO40018496)"
+ },
+ {
+  "name": "Landschaftsabgabe (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land Oberösterreich (§ 1 Oö. Landschaftsabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Oö. LandschaftsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024441/LOO40024441.html"
+   },
+   {
+    "kurz": "Oö. LandschaftsabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018276/LOO40018276.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt eine Landschaftsabgabe für das obertägige Gewinnen mineralischer Rohstoffe (§ 1 Abs 1); Betreiber mit einer Abgabenschuld unter 120 Euro im Kalenderjahr sind befreit (§ 4). Beträge je Menge wurden nicht gelesen.",
+  "quelle": "Oö. LandschaftsabgabeG §§ 1, 4 (RIS LOO40024441, LOO40018276)"
+ },
+ {
+  "name": "Landesumlage (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land Oberösterreich von den Gemeinden (§ 1 Oö. LUmlG 2008)",
+  "grundlage": [
+   {
+    "kurz": "Oö. LUmlG 2008",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40017421/LOO40017421.html"
+   }
+  ],
+  "satz": "6,93 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben, zuzüglich 3 Mio. Euro jährlich bis zum Jahr 2043 (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land hebt die Umlage von den Gemeinden einschließlich der Städte mit eigenem Statut ein (§ 1 Abs 1).",
+  "quelle": "Oö. LUmlG 2008 § 1 (RIS LOO40017421)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land und Gemeinden (§ 1 Oö. VerwAbgG 1974)",
+  "grundlage": [
+   {
+    "kurz": "Oö. VerwAbgG 1974",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021239/LOO40021239.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "Oö. VerwAbgG 1974 § 1 (RIS LOO40021239)"
+ },
+ {
+  "name": "Interessentenbeiträge für Kanal- und Wasserleitungsanschluss (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden auf Grund eines Beschlusses der Gemeindevertretung (§ 1 Oö. Interessentenbeiträge-Gesetz 1958)",
+  "grundlage": [
+   {
+    "kurz": "Oö. IBG 1958",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12000393/LOO12000393.html"
+   },
+   {
+    "kurz": "Oö. IBG 1958",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12000394/LOO12000394.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, Interessentenbeiträge von Grundstückseigentümern und Anrainern zu erheben, darunter den Beitrag zu den Kosten einer gemeindeeigenen Kanalisationsanlage (Kanal-Anschlussgebühr) (§ 1 Abs 1 lit a); die näheren Bestimmungen trifft eine Beitragsordnung der Gemeindevertretung (§ 2). Beträge stehen in den Gemeinde-Beitragsordnungen.",
+  "quelle": "Oö. IBG 1958 §§ 1, 2 (RIS LOO12000393, LOO12000394)"
+ },
+ {
+  "name": "Verkehrsflächenbeitrag (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden (§ 19 Oö. BauO 1994)",
+  "grundlage": [
+   {
+    "kurz": "Oö. BauO 1994",
+    "norm": "§ 19",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40007171/LOO40007171.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Anlässlich der Baubewilligung für den Neu-, Zu- oder Umbau von Gebäuden, die durch eine öffentliche Verkehrsfläche aufgeschlossen sind, schreibt die Gemeinde dem Eigentümer mit Bescheid einen Beitrag zu den Kosten der Herstellung dieser Verkehrsfläche vor (§ 19 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Oö. BauO 1994 § 19 (RIS LOO40007171)"
+ },
+ {
+  "name": "Aufschließungsbeitrag und Erhaltungsbeitrag im Bauland (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden (§§ 25, 28 Oö. ROG 1994)",
+  "grundlage": [
+   {
+    "kurz": "Oö. ROG 1994",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021972/LOO40021972.html"
+   },
+   {
+    "kurz": "Oö. ROG 1994",
+    "norm": "§ 28",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40023759/LOO40023759.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinde schreibt dem Eigentümer eines als Bauland gewidmeten, nicht bebauten Grundstücks je nach Aufschließung durch Abwasserentsorgung, Wasserversorgung oder öffentliche Verkehrsfläche einen Aufschließungsbeitrag (§ 25 Abs 1) und einen Erhaltungsbeitrag (§ 28 Abs 1) vor. Beträge wurden nicht gelesen.",
+  "quelle": "Oö. ROG 1994 §§ 25, 28 (RIS LOO40021972, LOO40023759)"
+ },
+ {
+  "name": "Gebrauchsabgabe für gemeindeeigene Unternehmungen (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden auf Grund eines Beschlusses des Gemeinderates (§ 1 Oö. GAG)",
+  "grundlage": [
+   {
+    "kurz": "Oö. GAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO12000847/LOO12000847.html"
+   }
+  ],
+  "satz": "darf 3 v.H. der Roheinnahmen der Unternehmung nicht übersteigen (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Unternehmungen eine Gebrauchsabgabe zu erheben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Unternehmungen.",
+  "quelle": "Oö. GAG § 1 (RIS LOO12000847)"
+ },
+ {
+  "name": "Lustbarkeitsabgabe für Spielapparate und Wettterminals (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden (§ 1 Oö. LustbG 2015)",
+  "grundlage": [
+   {
+    "kurz": "Oö. LustbG 2015",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40016942/LOO40016942.html"
+   },
+   {
+    "kurz": "Oö. LustbG 2015",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026446/LOO40026446.html"
+   }
+  ],
+  "satz": "für den Betrieb von Spielapparaten höchstens 69 Euro je Apparat für jeden angefangenen Kalendermonat, in Betriebsstätten mit mehr als acht Apparaten höchstens 103 Euro je Apparat (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz ermächtigt die Gemeinden zur Abgabe für den Betrieb von Spielapparaten an frei zugänglichen Orten und von Wettterminals (§ 1 Abs 1).",
+  "quelle": "Oö. LustbG 2015 §§ 1, 2 (RIS LOO40016942, LOO40026446)"
+ },
+ {
+  "name": "Parkgebühr (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 Oö. ParkGebG)",
+  "grundlage": [
+   {
+    "kurz": "Oö. ParkGebG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025115/LOO40025115.html"
+   },
+   {
+    "kurz": "Oö. ParkGebG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018968/LOO40018968.html"
+   }
+  ],
+  "satz": "für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Personenkraftwagen) nicht weniger als 20 Cent und nicht mehr als 1 Euro je angefangene halbe Stunde (§ 3); die Sätze für andere Fahrzeuge stehen im selben Paragraphen – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung des Gemeinderates eine Abgabe (Parkgebühr) für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1).",
+  "quelle": "Oö. ParkGebG §§ 1, 3 (RIS LOO40025115, LOO40018968)"
+ },
+ {
+  "name": "Hundeabgabe (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Gemeinden (§ 15 Oö. Hundehaltegesetz 2024)",
+  "grundlage": [
+   {
+    "kurz": "Oö. HundehalteG 2024",
+    "norm": "§ 15",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025304/LOO40025304.html"
+   },
+   {
+    "kurz": "Oö. HundehalteG 2024",
+    "norm": "§ 16",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025305/LOO40025305.html"
+   }
+  ],
+  "satz": "für Wachhunde und für Hunde, die zur Ausübung eines Berufs oder Erwerbs notwendig sind, höchstens 30 Euro (§ 16 Abs 2); den Betrag setzt der Gemeinderat fest (§ 16 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Auf Grund des § 8 Abs 5 und 6 F-VG 1948 und des § 17 Abs 3 Z 2 FAG 2024 werden die Gemeinden ermächtigt, eine Abgabe für das Halten von Hunden zu erheben (§ 15 Abs 1).",
+  "quelle": "Oö. HundehalteG 2024 §§ 15, 16 (RIS LOO40025304, LOO40025305)"
+ },
+ {
+  "name": "Bezirksumlage (Oberösterreich)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Bezirksgemeindeverbände von den Gemeinden (§ 1 Oö. Bezirksumlagegesetz 1960)",
+  "grundlage": [
+   {
+    "kurz": "Oö. BezUmlG 1960",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40022455/LOO40022455.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden mit Ausnahme der Städte mit eigenem Statut sind verpflichtet, den Bezirksgemeindeverbänden zur Bestreitung des nicht anders gedeckten Finanzbedarfes eine Umlage zu entrichten (§ 1 Abs 1).",
+  "quelle": "Oö. BezUmlG 1960 § 1 (RIS LOO40022455)"
+ },
+ {
+  "name": "Nächtigungsabgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (§ 1 Salzburger Nächtigungsabgabengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. NAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028518/LSB40028518.html"
+   }
+  ],
+  "satz": "die allgemeine Nächtigungsabgabe darf je Nächtigung höchstens 1,95 Euro (Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C) bzw. 2,65 Euro (Ortsklasse B oder A) betragen (Verordnung LGBl. Nr. 56/2023, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt im Landesgebiet eine allgemeine Nächtigungsabgabe samt Mobilitätsbeitrag und eine besondere Nächtigungsabgabe (§ 1 Abs 1); in den Kurbezirken von Bad Gastein und Bad Hofgastein überdies eine Abgabe zur Erhaltung des Forschungsinstituts (§ 1 Abs 2). Die Höchstbeträge stehen in der Verordnung über die Höhe der Beträge (RIS LSB40027625).",
+  "quelle": "Sbg. NAG § 1 (RIS LSB40028518); Höhe der Beträge der allgemeinen Nächtigungsabgabe § 1 (RIS LSB40027625)"
+ },
+ {
+  "name": "Naturschutzabgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (6. Abschnitt Salzburger Naturschutzgesetz 1999)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. NSchG 1999",
+    "norm": "§ 59",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40023990/LSB40023990.html"
+   },
+   {
+    "kurz": "Sbg. NSchG 1999",
+    "norm": "Verordnung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028672/LSB40028672.html"
+   }
+  ],
+  "satz": "23,40 Cent je Tonne für Lockergesteine und Festgesteine, 46,80 Cent je m³ Torf (Verordnung LGBl. Nr. 86/2024, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe wird von der Gewinnung von Bodenschätzen (Erze, Steine, Schotter, Kiese, Sande, mineralische Erden, Abbaumaterial aus fossilen Lagerstätten) erhoben (§ 59 Abs 2).",
+  "quelle": "Sbg. NSchG 1999 § 59 (RIS LSB40023990); Neufestsetzung der Höhe der Naturschutzabgabe § 1 (RIS LSB40028672)"
+ },
+ {
+  "name": "Zuschlag zur VLT-Abgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (§ 1 Sbg. VLT-Zuschlagsabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. VLT-ZuschlagsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030492/LSB40030492.html"
+   }
+  ],
+  "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Zuschlag gilt für elektronische Lotterien über Video-Lotterie-Terminals, an denen die Teilnahme vom Bundesland Salzburg aus erfolgt.",
+  "quelle": "Sbg. VLT-ZuschlagsabgabeG § 1 (RIS LSB40030492)"
+ },
+ {
+  "name": "Landes-Rundfunkabgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (§ 1 Salzburger Rundfunkabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. RundfunkabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40001037/LSB40001037.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt von den nach dem Rundfunkgebührengesetz Abgabepflichtigen eine Landes-Rundfunkabgabe als ausschließliche Landesabgabe (§ 1). Das Gesetz steht im konsolidierten Landesrecht; ob es heute angewendet wird, wurde nicht geprüft.",
+  "quelle": "Sbg. RundfunkabgabeG § 1 (RIS LSB40001037)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land und Gemeinden (§ 1 Sbg. L-GVAG 1969)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. L-GVAG 1969",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40016257/LSB40016257.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen für die Erteilung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen in den Angelegenheiten der Landes- und der Gemeindeverwaltung Verwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "Sbg. L-GVAG 1969 § 1 (RIS LSB40016257)"
+ },
+ {
+  "name": "Kommunalabgaben Zweitwohnsitz und Wohnungsleerstand (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden auf Grund eines Beschlusses der Gemeindevertretung (§ 1 Sbg. ZWAG)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. ZWAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026209/LSB40026209.html"
+   },
+   {
+    "kurz": "Sbg. ZWAG",
+    "norm": "Höchstbeträge § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028685/LSB40028685.html"
+   }
+  ],
+  "satz": "Höchstbetrag der Kommunalabgabe Zweitwohnsitz je Kalenderjahr ab 1. 1. 2025 nach Nutzfläche: bis 40 m² 420 Euro, über 40 bis 70 m² 735 Euro, über 70 bis 100 m² 1.050 Euro, bis über 220 m² 2.625 Euro (Verordnung LGBl. Nr. 88/2024, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe auf Zweitwohnsitze und eine Abgabe auf Wohnungen ohne Wohnsitz als ausschließliche Gemeindeabgabe zu erheben (§ 1).",
+  "quelle": "Sbg. ZWAG § 1 (RIS LSB40026209); Höchstbeträge ab 1. 1. 2025 § 1 (RIS LSB40028685)"
+ },
+ {
+  "name": "Gebrauchsabgabe für gemeindeeigene Versorgungsunternehmungen (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Sbg. GAG)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. GAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40001049/LSB40001049.html"
+   },
+   {
+    "kurz": "Sbg. GAG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12007348/LSB12007348.html"
+   }
+  ],
+  "satz": "darf 6 v.H. der Bemessungsgrundlage jährlich nicht überschreiten (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Versorgungsunternehmungen auszuschreiben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Versorgungsunternehmungen.",
+  "quelle": "Sbg. GAG §§ 1, 2 (RIS LSB40001049, LSB12007348)"
+ },
+ {
+  "name": "Parkgebühr (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Sbg. ParkGebG)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. ParkGebG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40025911/LSB40025911.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden einschließlich der Stadt Salzburg sind ermächtigt, eine Abgabe (Parkgebühr) für das Abstellen von mehrspurigen Kraftfahrzeugen auf öffentlichen Straßen auszuschreiben (§ 1 Abs 1). Beträge setzt die Gemeinde in der Verordnung fest und wurden nicht gelesen.",
+  "quelle": "Sbg. ParkGebG § 1 (RIS LSB40025911)"
+ },
+ {
+  "name": "Vergnügungssteuer (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Sbg. VStG 1998)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. VStG 1998",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12013863/LSB12013863.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für die Durchführung von Vergnügungen im Gemeindegebiet eine Abgabe auszuschreiben (§ 1 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Sbg. VStG 1998 § 1 (RIS LSB12013863)"
+ },
+ {
+  "name": "Benützungsgebühren für Trinkwasserversorgung und Abwasserbeseitigung (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden durch Tarif der Gemeindevertretung (§§ 1, 2 Sbg. Benützungsgebührengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. BenützungsgebührenG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12013049/LSB12013049.html"
+   },
+   {
+    "kurz": "Sbg. BenützungsgebührenG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12013050/LSB12013050.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz regelt die Erhebung von Gebühren für die Benützung von Gemeindeeinrichtungen zur Trinkwasserversorgung und Abwasserbeseitigung (§ 1 Abs 1); die Gemeindevertretung setzt die Gebühren in einem Tarif fest (§ 2 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Sbg. BenützungsgebührenG §§ 1, 2 (RIS LSB12013049, LSB12013050)"
+ },
+ {
+  "name": "Interessentenbeiträge für Abwasseranlagen (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden auf Grund eines Beschlusses der Gemeindevertretung (§ 2 Sbg. Interessentenbeiträgegesetz 2015)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. IBG 2015",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40017577/LSB40017577.html"
+   },
+   {
+    "kurz": "Sbg. IBG 2015",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40017578/LSB40017578.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden außerhalb der Stadt Salzburg sind ermächtigt, von Interessenten Beiträge zu den Kosten der Errichtung gemeindeeigener Abwasseranlagen zu erheben (§ 2 Abs 1); insgesamt darf nicht mehr eingehoben werden als die Errichtungskosten der gesamten Anlage (§ 3 Abs 1).",
+  "quelle": "Sbg. IBG 2015 §§ 2, 3 (RIS LSB40017577, LSB40017578)"
+ },
+ {
+  "name": "Anliegerleistungen (Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Gemeinden im eigenen Wirkungsbereich (§ 1 Sbg. Anliegerleistungsgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. AnliegerleistungsG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002236/LSB40002236.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Beträge wurden nicht gelesen.",
+  "quelle": "Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
+ },
+ {
+  "name": "Nächtigungsabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark; gemeinschaftliche Landesabgabe (§ 1 StNAG)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. NAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029458/LST40029458.html"
+   },
+   {
+    "kurz": "Stmk. NAG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029456/LST40029456.html"
+   },
+   {
+    "kurz": "Stmk. NAG",
+    "norm": "Verordnung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036431/LST40036431.html"
+   }
+  ],
+  "satz": "pro Person und Nächtigung 1,70 Euro in Schutzhäusern und Schutzhütten, 2,20 Euro auf Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätzen, 2,80 Euro in allen sonstigen Beherbergungsbetrieben (Verordnung LGBl. Nr. 75/2026, § 1 Abs 1); im Gesetz stehen in § 4 Abs 1 noch 1,50, 2 und 2,50 Euro – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe ist eine gemeinschaftliche Landesabgabe im Sinn des § 6 Z 4 lit a F-VG 1948 (§ 1). Die Verordnung nach § 4 Abs 1 setzt die Höhe fest; ihr Abs 2 ist laut RIS noch nicht in Kraft.",
+  "quelle": "Stmk. NAG §§ 1, 4 (RIS LST40029458, LST40029456); Festsetzung der Nächtigungsabgabe § 1 (RIS LST40036431)"
+ },
+ {
+  "name": "Kurabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (Landes-Kurabgabeverordnung 2024)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. Landes-Kurabgabe-VO 2024",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033238/LST40033238.html"
+   }
+  ],
+  "satz": "pro Person und Nächtigung je nach Kurort 0,75 bis 1,00 Euro (z. B. Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro, Gröbming-Mitterberg 0,75 Euro) (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 selbst wurde hier nicht gelesen.",
+  "quelle": "Landes-Kurabgabeverordnung 2024 § 1 (RIS LST40033238)"
+ },
+ {
+  "name": "Tourismus-Interessentenbeitrag (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Tourismusgemeinden und Tourismusverbände (Teil III Stmk. TourismusG 1992), Höhe durch Verordnung der Landesregierung",
+  "grundlage": [
+   {
+    "kurz": "Stmk. TourismusG 1992",
+    "norm": "§ 27",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40034480/LST40034480.html"
+   },
+   {
+    "kurz": "Stmk. TourismusG 1992",
+    "norm": "§ 28",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40016686/LST40016686.html"
+   },
+   {
+    "kurz": "Stmk. TourismusG 1992",
+    "norm": "Verordnung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035448/LST40035448.html"
+   }
+  ],
+  "satz": "Beiträge nach Ortsklasse, Beitragsgruppe und Umsatzstufe in der Interessentenbeitragstabelle (Tourismusinteressentenbeitrags-Verordnung 2026, § 1); in der Ortsklasse A etwa 1.406 bis 28.232 Euro je nach Beitragsgruppe und Umsatzstufe – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Tourismusinteressenten haben für jedes Kalenderjahr Interessentenbeiträge zu entrichten (§ 27 Abs 1); der Beitrag ist für jede Tourismusgemeinde zu berechnen, in der die Tätigkeit ausgeübt wird (§ 28 Abs 1).",
+  "quelle": "Stmk. TourismusG 1992 §§ 27, 28 (RIS LST40034480, LST40016686); StTIB-VO 2026 § 1 (RIS LST40035448)"
+ },
+ {
+  "name": "Kultur- und Sportförderungsabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (§ 1 StKSAG)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. KSAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031701/LST40031701.html"
+   },
+   {
+    "kurz": "Stmk. KSAG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031702/LST40031702.html"
+   }
+  ],
+  "satz": "monatlich 4,70 Euro je zu entrichtendem ORF-Beitrag (§ 2); für Unternehmer mit verringerter Beitragszahl gilt eine eigene Regel im selben Paragraphen – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land erhebt die Abgabe von natürlichen Personen und Unternehmern, die ORF-Beiträge nach dem ORF-Beitrags-Gesetz 2024 entrichten; sie ist eine ausschließliche Landesabgabe (§ 1 Abs 1 und 2).",
+  "quelle": "Stmk. KSAG §§ 1, 2 (RIS LST40031701, LST40031702)"
+ },
+ {
+  "name": "Wettterminalabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (§ 1 Stmk. WtAG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. WtAG 2018",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40022246/LST40022246.html"
+   },
+   {
+    "kurz": "Stmk. WtAG 2018",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036623/LST40036623.html"
+   }
+  ],
+  "satz": "350 Euro je Wettterminal und Kalendermonat (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe ist für das Aufstellen oder den Betrieb von Wettterminals nach dem Steiermärkischen Wettengesetz 2018 zu entrichten (§ 1).",
+  "quelle": "Stmk. WtAG 2018 §§ 1, 3 (RIS LST40022246, LST40036623)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (§ 1 Stmk. BA-VLT-Zuschlagsgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. BA-VLT-ZuschlagsG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40019466/LST40019466.html"
+   }
+  ],
+  "satz": "150 % der Bundesabgabe (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen mit Glücksspielautomaten und über Video-Lotterie-Terminals, an denen die Teilnahme vom Gebiet der Steiermark aus erfolgt.",
+  "quelle": "Stmk. BA-VLT-ZuschlagsG § 1 (RIS LST40019466)"
+ },
+ {
+  "name": "Landesumlage (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark von der Landeshauptstadt Graz und den übrigen Gemeinden (Landesumlage, Verordnung)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. Landesumlage",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40010300/LST40010300.html"
+   },
+   {
+    "kurz": "Stmk. Landesumlage",
+    "norm": "Verordnung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40021532/LST40021532.html"
+   }
+  ],
+  "satz": "7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile an den gemeinschaftlichen Bundesabgaben (Verordnung LGBl. Nr. 92/2012, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden haben eine Landesumlage zu entrichten; die Landesregierung setzt die Höhe im finanzausgleichsgesetzlich festgelegten Höchstsatz durch Verordnung fest (§ 1 des Gesetzes).",
+  "quelle": "Stmk. Landesumlage § 1 (RIS LST40010300); Festsetzung der Höhe der Landesumlage § 1 (RIS LST40021532)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land und Gemeinden (§ 1 Stmk. L-GVAG 1968)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. L-GVAG 1968",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036614/LST40036614.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "Stmk. L-GVAG 1968 § 1 (RIS LST40036614)"
+ },
+ {
+  "name": "Hundeabgabe (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Verordnung (§ 1 Stmk. HundeabgabeG 2013)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. HundeabgabeG 2013",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033801/LST40033801.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden schreiben auf Grund finanzausgleichsgesetzlicher Ermächtigung mit Verordnung Abgaben für das Halten von Hunden aus und sind darüber hinaus ermächtigt, auch Wach- und Nutzhunde zu erfassen (§ 1 Abs 1 und 2). Beträge wurden nicht gelesen.",
+  "quelle": "Stmk. HundeabgabeG 2013 § 1 (RIS LST40033801)"
+ },
+ {
+  "name": "Lustbarkeitsabgabe (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Verordnung (§ 1 Stmk. LustbarkeitsabgabeG 2003)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. LAG 2003",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40019478/LST40019478.html"
+   },
+   {
+    "kurz": "Stmk. LAG 2003",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40019480/LST40019480.html"
+   }
+  ],
+  "satz": "bis 25 Prozent des Eintrittsgeldes, bei Filmvorführungen bis 10 Prozent (§ 4 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz legt die Rahmenbedingungen fest, unter denen die Gemeinden durch Verordnung eine Lustbarkeitsabgabe für Veranstaltungen einheben (§ 1 Abs 1).",
+  "quelle": "Stmk. LAG 2003 §§ 1, 4 (RIS LST40019478, LST40019480)"
+ },
+ {
+  "name": "Parkgebühr (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Verordnung (§ 1 Stmk. ParkgebührenG 2006)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. ParkgebührenG 2006",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40020580/LST40020580.html"
+   },
+   {
+    "kurz": "Stmk. ParkgebührenG 2006",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40030975/LST40030975.html"
+   }
+  ],
+  "satz": "je halbe Stunde bis zum Ausmaß von 1,60 Euro, durch Verordnung festzusetzen (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1).",
+  "quelle": "Stmk. ParkgebührenG 2006 §§ 1, 3 (RIS LST40020580, LST40030975)"
+ },
+ {
+  "name": "Benützungsabgabe für gemeindeeigene Versorgungsunternehmen (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Beschluss des Gemeinderates (§ 1 Stmk. Benützungsabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. BenützungsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009561/LST40009561.html"
+   },
+   {
+    "kurz": "Stmk. BenützungsabgabeG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009562/LST40009562.html"
+   }
+  ],
+  "satz": "darf 3 v. H. der Bruttoeinnahmen des Versorgungsunternehmens im Gemeindegebiet nicht übersteigen (§ 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, von ihren gemeindeeigenen Versorgungsunternehmen, die den öffentlichen Gemeindegrund und den darüber befindlichen Luftraum ausgedehnt in Anspruch nehmen, eine Abgabe zu erheben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Versorgungsunternehmen.",
+  "quelle": "Stmk. BenützungsabgabeG §§ 1, 2 (RIS LST40009561, LST40009562)"
+ },
+ {
+  "name": "Kanalisationsbeitrag (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Beschluss des Gemeinderates (§ 1 Stmk. Kanalabgabengesetz 1955)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. KanalabgabenG 1955",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009932/LST40009932.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Gemeinden, die öffentliche Kanalanlagen betreiben, sind ermächtigt, eine einmalige Abgabe zur Deckung der Kosten der Errichtung und der Erweiterung der öffentlichen Kanalanlage (Kanalisationsbeitrag) zu erheben (§ 1). Beträge wurden nicht gelesen.",
+  "quelle": "Stmk. KanalabgabenG 1955 § 1 (RIS LST40009932)"
+ },
+ {
+  "name": "Wasserleitungsbeitrag und Anschlussgebühr (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Gemeinden durch Beschluss des Gemeinderates (Stmk. Wasserleitungsbeitragsgesetz, Stmk. Gemeindewasserleitungsgesetz 1971)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. WasserleitungsbeitragsG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009920/LST40009920.html"
+   },
+   {
+    "kurz": "Stmk. WasserleitungsbeitragsG",
+    "norm": "GWLG 1971 § 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40032760/LST40032760.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden mit Ausnahme von Graz sind ermächtigt, eine einmalige Abgabe zur Deckung der Kosten der Errichtung und Erweiterung der öffentlichen Wasserversorgungsanlage (Wasserleitungsbeitrag) zu erheben (§ 1 Abs 1); für die Herstellung der Anschlussleitung kann eine einmalige Anschlussgebühr bis zur Höhe der tatsächlichen Herstellungskosten erhoben werden (§ 5 Abs 1 Gemeindewasserleitungsgesetz 1971). Beträge wurden nicht gelesen.",
+  "quelle": "Stmk. WasserleitungsbeitragsG § 1 (RIS LST40009920); Stmk. GemeindewasserleitungsG 1971 § 5 (RIS LST40032760)"
+ },
+ {
+  "name": "Bauabgabe (Steiermark)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Abgabenbehörde nach § 15 Stmk. Baugesetz, Einheitssatz durch Verordnung",
+  "grundlage": [
+   {
+    "kurz": "Stmk. BauG",
+    "norm": "§ 15",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031259/LST40031259.html"
+   },
+   {
+    "kurz": "Stmk. BauG",
+    "norm": "Einheitssatz § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40034248/LST40034248.html"
+   }
+  ],
+  "satz": "Einheitssatz 13,04 Euro je m² (Anpassung der Bauabgabe, LGBl. Nr. 23/2025, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Anlässlich der Baubewilligung ist dem Bauwerber von der Abgabenbehörde eine Bauabgabe vorzuschreiben (§ 15 Abs 1); darauf haftet ein gesetzliches Pfandrecht. Bisher vorgeschriebene Aufschließungsbeiträge sind bei der Vorschreibung der Bauabgabe anzurechnen (§ 119 Abs 8).",
+  "quelle": "Stmk. BauG § 15 (RIS LST40031259); Anpassung der Bauabgabe § 1 (RIS LST40034248)"
+ },
+ {
+  "name": "Aufenthaltsabgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol; ausschließliche Landesabgabe (§ 1 Tiroler AufenthaltsabgabeG 2003)",
+  "grundlage": [
+   {
+    "kurz": "Tir. AufenthaltsabgabeG 2003",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40030194/LTI40030194.html"
+   },
+   {
+    "kurz": "Tir. AufenthaltsabgabeG 2003",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051516/LTI40051516.html"
+   }
+  ],
+  "satz": "2,60 Euro je Person und Nächtigung in Beherbergungsbetrieben (§ 6 Abs 1); die Landesregierung kann für das Gebiet eines Tourismusverbandes durch Verordnung höchstens fünf Euro festsetzen (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Zur Förderung des Tourismus in Tirol wird eine Aufenthaltsabgabe erhoben (§ 1 Abs 1).",
+  "quelle": "Tir. AufenthaltsabgabeG 2003 §§ 1, 6 (RIS LTI40030194, LTI40051516)"
+ },
+ {
+  "name": "Naturschutzabgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol; ausschließliche Landesabgabe (§ 19 Tiroler NaturschutzG 2005)",
+  "grundlage": [
+   {
+    "kurz": "Tir. NaturschutzG 2005",
+    "norm": "§ 19",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053222/LTI40053222.html"
+   },
+   {
+    "kurz": "Tir. NaturschutzG 2005",
+    "norm": "Verordnung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053568/LTI40053568.html"
+   }
+  ],
+  "satz": "2026: 29 Cent je Kubikmeter für den maschinellen Abbau mineralischer Rohstoffe, 2,34 Euro je Meter Trasse für die Errichtung oder den Ausbau von Seilbahnen, 1,17 Euro je Quadratmeter (höchstens 46.815,56 Euro) für Sportanlagen, 35,11 Euro je tausend Kubikmeter jährlicher Wasserentnahmemenge für Anlagen zur Erzeugung von Schnee, 1,17 Euro je Sekundenliter Ausbauwassermenge für Stromerzeugungsanlagen (Verordnung LGBl. Nr. 84/2025, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung.",
+  "quelle": "Tir. NaturschutzG 2005 § 19 (RIS LTI40053222); Naturschutzabgabe, Höhe für das Jahr 2026 § 1 (RIS LTI40053568)"
+ },
+ {
+  "name": "Kulturförderungsabgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol; ausschließliche Landesabgabe (§ 1 Tiroler KulturförderungsabgabeG 2006)",
+  "grundlage": [
+   {
+    "kurz": "Tir. KulturförderungsabgabeG 2006",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40054346/LTI40054346.html"
+   },
+   {
+    "kurz": "Tir. KulturförderungsabgabeG 2006",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40054347/LTI40054347.html"
+   }
+  ],
+  "satz": "monatlich 20 v. H. der Bemessungsgrundlage, des auf das Land Tirol entfallenden Anteils der zu leistenden ORF-Beiträge (§ 2 Abs 1 und 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Abgabenschuldner ist, wer auf Grund eines Hauptwohnsitzes oder einer Betriebsstätte in Tirol ORF-Beiträge nach dem ORF-Beitrags-Gesetz 2024 zu entrichten hat (§ 1 Abs 2).",
+  "quelle": "Tir. KulturförderungsabgabeG 2006 §§ 1, 2 (RIS LTI40054346, LTI40054347)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol (§ 1 Tiroler Zuschlagsabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. ZuschlagsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039464/LTI40039464.html"
+   },
+   {
+    "kurz": "Tir. ZuschlagsabgabeG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039465/LTI40039465.html"
+   }
+  ],
+  "satz": "150 v. H. der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Ertrag wird zwischen Land und Gemeinden im Verhältnis 75 v. H. zu 25 v. H. geteilt (§ 2 Abs 1).",
+  "quelle": "Tir. ZuschlagsabgabeG §§ 1, 2 (RIS LTI40039464, LTI40039465)"
+ },
+ {
+  "name": "Landesumlage (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol von den Gemeinden (§ 1 Tiroler Landesumlagegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. LandesumlageG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40023058/LTI40023058.html"
+   }
+  ],
+  "satz": "7,46 v. H. der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben mit Ausnahme der Spielbankabgabe, der Werbeabgabe und des Ausgleichs für die Abschaffung der Selbstträgerschaft (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land hebt die Umlage jährlich von den Gemeinden ein.",
+  "quelle": "Tir. LandesumlageG § 1 (RIS LTI40023058)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land und Gemeinden (§ 1 Tiroler VerwaltungsabgabenG 2019)",
+  "grundlage": [
+   {
+    "kurz": "Tir. VerwaltungsabgabenG 2019",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40044313/LTI40044313.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "Tir. VerwaltungsabgabenG 2019 § 1 (RIS LTI40044313)"
+ },
+ {
+  "name": "Hundesteuer (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden durch Beschluss des Gemeinderates (§ 1 Tiroler Hundesteuergesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. HundesteuerG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051381/LTI40051381.html"
+   },
+   {
+    "kurz": "Tir. HundesteuerG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40005287/LTI40005287.html"
+   }
+  ],
+  "satz": "bis 45 Euro jährlich je Hund (§ 4) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für das Halten von Wachhunden und von Hunden, die in Ausübung eines Berufes oder Erwerbes gehalten werden, eine Abgabe zu erheben (§ 1 Abs 1).",
+  "quelle": "Tir. HundesteuerG §§ 1, 4 (RIS LTI40051381, LTI40005287)"
+ },
+ {
+  "name": "Gebrauchsabgabe (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (§ 1 Tiroler Gebrauchsabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. GebrauchsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40009607/LTI40009607.html"
+   },
+   {
+    "kurz": "Tir. GebrauchsabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40009610/LTI40009610.html"
+   }
+  ],
+  "satz": "darf 6 v.H. der Bemessungsgrundlage nicht übersteigen (§ 4 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für den Gebrauch von öffentlichem Grund und des darüber befindlichen Luftraumes durch bestimmte Betriebe (gemeindeeigene Versorgungs- und Verkehrsbetriebe und weitere in § 1 Abs 1 genannte Unternehmen) eine Abgabe auszuschreiben.",
+  "quelle": "Tir. GebrauchsabgabeG §§ 1, 4 (RIS LTI40009607, LTI40009610)"
+ },
+ {
+  "name": "Parkabgabe (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden (§ 1 Tiroler Parkabgabegesetz 2006)",
+  "grundlage": [
+   {
+    "kurz": "Tir. ParkabgabeG 2006",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40036228/LTI40036228.html"
+   },
+   {
+    "kurz": "Tir. ParkabgabeG 2006",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40036229/LTI40036229.html"
+   }
+  ],
+  "satz": "höchstens 1,1 Euro je angefangene halbe Stunde des Abstellens (§ 5 Abs 1), soweit die weiteren Absätze nichts anderes bestimmen – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Gesetz gilt für Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge auf öffentlichen Straßen für die Parkraumbewirtschaftung, ausgenommen in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1).",
+  "quelle": "Tir. ParkabgabeG 2006 §§ 1, 5 (RIS LTI40036228, LTI40036229)"
+ },
+ {
+  "name": "Erschließungsbeitrag (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden (§ 7 Tiroler Verkehrsaufschließungs- und Ausgleichsabgabengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. VAAG",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046824/LTI40046824.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, im Fall des Neubaus eines Gebäudes oder der Änderung eines Gebäudes, durch die seine Baumasse vergrößert wird, einen Erschließungsbeitrag zu erheben (§ 7 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Tir. VAAG § 7 (RIS LTI40046824)"
+ },
+ {
+  "name": "Ausgleichsabgabe für Abstellmöglichkeiten (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden durch Verordnung (§ 3 Tiroler Verkehrsaufschließungs- und Ausgleichsabgabengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. VAAG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050260/LTI40050260.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für jede Abstellmöglichkeit, für die eine Befreiung nach § 8 Abs 11 der Tiroler Bauordnung 2022 erteilt wird, eine Ausgleichsabgabe zu erheben (§ 3 Abs 1); die Erhebung ist durch Verordnung der Gemeinde anzuordnen (§ 3 Abs 2). Beträge wurden nicht gelesen.",
+  "quelle": "Tir. VAAG § 3 (RIS LTI40050260)"
+ },
+ {
+  "name": "Ausgleichsabgabe für Spielplätze (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden (§ 25 Tiroler Verkehrsaufschließungs- und Ausgleichsabgabengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. VAAG",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046827/LTI40046827.html"
+   },
+   {
+    "kurz": "Tir. VAAG",
+    "norm": "Anpassung § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052186/LTI40052186.html"
+   }
+  ],
+  "satz": "Beträge der Verordnung LGBl. Nr. 29/2024: sieben bis zwölf Wohnungen 6.125 Euro, 13 bis 24 Wohnungen 12.250 Euro, 25 bis 50 Wohnungen 18.376 Euro, mehr als 50 Wohnungen 30.626 Euro (§ 1); im Gesetz stehen in § 25 Abs 1 die Ausgangsbeträge 5.000, 10.000, 15.000 und 25.000 Euro – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Ausgleichsabgabe trifft Wohnanlagen ab sieben Wohnungen (§ 25 Abs 1); die Landesregierung passt die Beträge durch Verordnung an (§ 25 Abs 2).",
+  "quelle": "Tir. VAAG § 25 (RIS LTI40046827); Anpassung der Höhe der Ausgleichsabgabe für Spielplätze § 1 (RIS LTI40052186)"
+ },
+ {
+  "name": "Abfallgebühren (Tirol)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Tirol",
+  "erhebung": "Gemeinden durch Verordnung (§§ 1, 2 Tiroler Abfallgebührengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. AbfallgebührenG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI12003346/LTI12003346.html"
+   },
+   {
+    "kurz": "Tir. AbfallgebührenG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051380/LTI40051380.html"
+   }
+  ],
+  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, zur Deckung des Aufwandes für die Entsorgung von Abfällen und die Abfallberatung Abfallgebühren zu erheben (§ 1); die Gemeinde setzt sie durch Verordnung fest (§ 2 Abs 1).",
+  "quelle": "Tir. AbfallgebührenG §§ 1, 2 (RIS LTI12003346, LTI40051380)"
+ },
+ {
+  "name": "Naturschutzabgabe (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Land Vorarlberg (3. Abschnitt Gesetz über Naturschutz und Landschaftsentwicklung)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. NaturschutzG",
+    "norm": "§ 12",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006403/LVB40006403.html"
+   },
+   {
+    "kurz": "Vbg. NaturschutzG",
+    "norm": "§ 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038792/LVB40038792.html"
+   }
+  ],
+  "satz": "20,70 Cent pro t bei Steinen, 41,40 Cent pro t bei Sand, Kies und Schuttmaterial (§ 13 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Zur Entrichtung ist verpflichtet, wer Steine, Sand, Kies sowie Schuttmaterial aller Art in einer Bodenabbauanlage abbaut oder aus Gewässern entnimmt (§ 13 Abs 1); 35 v.H. des Ertrags fallen der Gemeinde des Abbaus zu, der Rest dem Naturschutzfonds (§ 12 Abs 2).",
+  "quelle": "Vbg. NaturschutzG §§ 12, 13 (RIS LVB40006403, LVB40038792)"
+ },
+ {
+  "name": "Landesumlage (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Land Vorarlberg von den Gemeinden (§ 1 Vbg. Landesumlagegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. LandesumlageG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004884/LVB40004884.html"
+   },
+   {
+    "kurz": "Vbg. LandesumlageG",
+    "norm": "Landesumlage 2026 § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045446/LVB40045446.html"
+   }
+  ],
+  "satz": "2026: 7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (Verordnung LGBl. Nr. 92/2025, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Land hebt von den Gemeinden eine Landesumlage ein (§ 1); das Ausmaß wird jährlich durch Verordnung festgesetzt.",
+  "quelle": "Vbg. LandesumlageG § 1 (RIS LVB40004884); Landesumlage 2026 § 1 (RIS LVB40045446)"
+ },
+ {
+  "name": "Landes- und Gemeindeverwaltungsabgaben (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Land und Gemeinden (§ 1 Vbg. VerwaltungsabgabenG)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. VerwaltungsabgabenG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004834/LVB40004834.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1).",
+  "quelle": "Vbg. VerwaltungsabgabenG § 1 (RIS LVB40004834)"
+ },
+ {
+  "name": "Zweitwohnungsabgabe (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Vbg. ZweitwohnungsabgabeG)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. ZweitwohnungsabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40043709/LVB40043709.html"
+   },
+   {
+    "kurz": "Vbg. ZweitwohnungsabgabeG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40043985/LVB40043985.html"
+   }
+  ],
+  "satz": "jährlich je Quadratmeter der Geschoßfläche höchstens 18,50 Euro in Gemeinden, in denen bei mehr als 30 % der Wohnungen keine Meldung als Hauptwohnsitz vorliegt; für Gemeinden mit geringerem Anteil gelten niedrigere Höchstbeträge (§ 5) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe von Zweitwohnungen zu erheben (§ 1).",
+  "quelle": "Vbg. ZweitwohnungsabgabeG §§ 1, 5 (RIS LVB40043709, LVB40043985)"
+ },
+ {
+  "name": "Vergnügungssteuer (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Vbg. GemeindevergnügungssteuerG)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. GemeindevergnügungssteuerG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041069/LVB40041069.html"
+   },
+   {
+    "kurz": "Vbg. GemeindevergnügungssteuerG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041074/LVB40041074.html"
+   }
+  ],
+  "satz": "für jedes Wettterminal höchstens 700 Euro und für jedes Glücksspielgerät höchstens 1.000 Euro im Kalendermonat (§ 6) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Lustbarkeitsabgaben als Vergnügungssteuer und sind überdies berechtigt, für das Aufstellen oder den Betrieb von Wettterminals und Glücksspielgeräten eine Steuer zu erheben (§ 1 Abs 1).",
+  "quelle": "Vbg. GemeindevergnügungssteuerG §§ 1, 6 (RIS LVB40041069, LVB40041074)"
+ },
+ {
+  "name": "Parkabgabe (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Beschluss der Gemeindevertretung (§ 1 Vbg. ParkabgabeG)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. ParkabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004896/LVB40004896.html"
+   },
+   {
+    "kurz": "Vbg. ParkabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045418/LVB40045418.html"
+   }
+  ],
+  "satz": "auf Verkehrsflächen, die keine Kurzparkzonen sind, für jede angefangene Stunde mindestens 1 Euro und höchstens 2,70 Euro (§ 4 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, für das Abstellen mehrspuriger Kraftfahrzeuge auf Straßen mit öffentlichem Verkehr eine Abgabe zu erheben (§ 1 Abs 1).",
+  "quelle": "Vbg. ParkabgabeG §§ 1, 4 (RIS LVB40004896, LVB40045418)"
+ },
+ {
+  "name": "Abfallgebühr (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Verordnung (§ 17 Vbg. Landes-Abfallwirtschaftsgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. Landes-AbfallwirtschaftsG",
+    "norm": "§ 17",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006911/LVB40006911.html"
+   }
+  ],
+  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 17 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Das Ausmaß der Abfallgebühr ist durch Verordnung tarifmäßig festzusetzen (§ 17 Abs 1).",
+  "quelle": "Vbg. Landes-AbfallwirtschaftsG § 17 (RIS LVB40006911)"
+ },
+ {
+  "name": "Kanalisationsbeiträge und Kanalbenützungsgebühren (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Verordnung der Gemeindevertretung (§ 11 Vbg. Kanalisationsgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. KanalisationsG",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40006963/LVB40006963.html"
+   },
+   {
+    "kurz": "Vbg. KanalisationsG",
+    "norm": "§ 20",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40028088/LVB40028088.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinden sind ermächtigt, zur Deckung der Errichtungskosten der Abwasserbeseitigungsanlage Kanalisationsbeiträge zu erheben (§ 11 Abs 1); der Berechnung der Kanalbenützungsgebühren ist die Menge der Schmutzwässer zugrunde zu legen (§ 20 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Vbg. KanalisationsG §§ 11, 20 (RIS LVB40006963, LVB40028088)"
+ },
+ {
+  "name": "Ausgleichsabgabe für Kinderspielplätze (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinde mit Bescheid (§ 11 Vbg. Baugesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. BauG",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009310/LVB40009310.html"
+   }
+  ],
+  "satz": "einmalig je Wohnung 1.840 Euro im Fall einer Ausnahme nach § 10 Abs 5 und 1.300 Euro im Fall einer Festlegung nach § 10 Abs 6; die Beträge ändern sich seit 2015 jährlich nach einem Index (§ 11 Abs 1 und 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gemeinde ist verpflichtet, für jede Wohnung in einem Gebäude nach § 10 Abs 1, für die keine Spielfläche geschaffen werden muss, die Abgabe zu erheben (§ 11 Abs 1).",
+  "quelle": "Vbg. BauG § 11 (RIS LVB40009310)"
+ },
+ {
+  "name": "Ortstaxe (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (Wr. Tourismusförderungsgesetz, §§ 11–14)",
+  "grundlage": [
+   {
+    "kurz": "Wr. TourismusförderungsG",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40011548/LWI40011548.html"
+   },
+   {
+    "kurz": "Wr. TourismusförderungsG",
+    "norm": "§ 14",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017989/LWI40017989.html"
+   }
+  ],
+  "satz": "5 vH der Bemessungsgrundlage je Aufenthalt (§ 14); Bemessungsgrundlage ist das Entgelt für den Aufenthalt ohne Umsatzsteuer und ohne das Frühstücksentgelt im ortsüblichen Ausmaß (§ 12) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Alle Gäste, die im Gebiet der Stadt Wien in einer Unterkunft gegen Entgelt Aufenthalt nehmen, haben die Ortstaxe zu entrichten (§ 11 Abs 1); die Unterkunftgeber heben sie ein und führen sie an den Magistrat ab (§ 13 Abs 1).",
+  "quelle": "Wr. TourismusförderungsG §§ 11–14 (RIS LWI40011548, LWI40017989)"
+ },
+ {
+  "name": "Wettterminalabgabe (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Land Wien (§ 1 Wr. Wettterminalabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Wr. WettterminalabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40011192/LWI40011192.html"
+   },
+   {
+    "kurz": "Wr. WettterminalabgabeG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018000/LWI40018000.html"
+   }
+  ],
+  "satz": "525 Euro je Wettterminal und begonnenem Kalendermonat; der Magistrat passt den Betrag nach einem Index an (§ 3 Abs 1 und 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabe trifft das Halten von Wettterminals im Gebiet der Stadt Wien (§ 1).",
+  "quelle": "Wr. WettterminalabgabeG §§ 1, 3 (RIS LWI40011192, LWI40018000)"
+ },
+ {
+  "name": "Glücksspielautomatenabgabe (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Land Wien (§ 1 Wr. Glücksspielautomatenabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Wr. GlücksspielautomatenabgabeG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40011485/LWI40011485.html"
+   }
+  ],
+  "satz": "1.400 Euro je Apparat und begonnenem Kalendermonat (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Steuer trifft das Halten von Spielapparaten mit Geld- oder Warengewinn, für die keine Bewilligung oder Konzession nach dem Glücksspielgesetz erteilt wurde (§ 1).",
+  "quelle": "Wr. GlücksspielautomatenabgabeG § 1 (RIS LWI40011485)"
+ },
+ {
+  "name": "Sportförderungsbeitrag (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (§ 1 Wr. Sportförderungsbeitragsgesetz 2012)",
+  "grundlage": [
+   {
+    "kurz": "Wr. SportförderungsbeitragsG 2012",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002454/LWI40002454.html"
+   },
+   {
+    "kurz": "Wr. SportförderungsbeitragsG 2012",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018001/LWI40018001.html"
+   }
+  ],
+  "satz": "12,5 vH des Entgeltes für die Teilnahme an der Sportveranstaltung, ermäßigbar bis auf 6 vH (§ 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Beitrag wird bei den im Gebiet der Stadt Wien gegen Entgelt zugänglichen Sportveranstaltungen eingehoben (§ 1 Abs 1).",
+  "quelle": "Wr. SportförderungsbeitragsG 2012 §§ 1, 3 (RIS LWI40002454, LWI40018001)"
+ },
+ {
+  "name": "Umweltabgabe auf Wasser (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (§ 1 Wr. Umweltabgabengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Wr. UmweltabgabenG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002597/LWI40002597.html"
+   },
+   {
+    "kurz": "Wr. UmweltabgabenG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002600/LWI40002600.html"
+   }
+  ],
+  "satz": "Höhe durch Verordnung der Landesregierung, höchstens so, dass der Gesamtertrag 120 % des Aufwandes für Erhaltung und Betrieb der städtischen Wasserversorgungsanlagen und Wasserzähler nicht übersteigt (§ 4) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Wasser, das in Wien aus öffentlichen Wasserversorgungsanlagen abgegeben wird, sowie die Bereitstellung von Wasserzählern unterliegen einer Abgabe (§ 1); das Gesetz regelt auch eine Abgabe auf Abwasser.",
+  "quelle": "Wr. UmweltabgabenG §§ 1, 4 (RIS LWI40002597, LWI40002600)"
+ },
+ {
+  "name": "Ausgleichsabgabe für Pflichtstellplätze (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (6. Teil Wr. Garagengesetz 2008)",
+  "grundlage": [
+   {
+    "kurz": "Wr. GarageG 2008",
+    "norm": "§ 48",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016501/LWI40016501.html"
+   },
+   {
+    "kurz": "Wr. GarageG 2008",
+    "norm": "§ 53",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016504/LWI40016504.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Stellplatzverpflichtung bei Neu- und Zubauten ist als Naturalleistung (Pflichtstellplätze) oder durch Entrichtung der Ausgleichsabgabe an die Stadt Wien zu erfüllen (§ 48 Abs 1); abgabepflichtig ist der Bauwerber oder die Bauwerberin (§ 53 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Wr. GarageG 2008 §§ 48, 53 (RIS LWI40016501, LWI40016504)"
+ },
+ {
+  "name": "Ausgleichsabgabe nach dem Baumschutzgesetz (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (§ 9 Wr. Baumschutzgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Wr. BaumschutzG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016881/LWI40016881.html"
+   },
+   {
+    "kurz": "Wr. BaumschutzG",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016883/LWI40016883.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Wird die Entfernung von Bäumen bewilligt, ohne dass die Ersatzpflanzung oder Umpflanzung voll erfüllt werden kann, ist eine Ausgleichsabgabe zu entrichten (§ 9 Abs 1); der Ertrag ist zweckgebunden für Ausgleichsmaßnahmen zu verwenden (§ 9 Abs 2). Beträge wurden nicht gelesen.",
+  "quelle": "Wr. BaumschutzG §§ 6, 9 (RIS LWI40016881, LWI40016883)"
+ },
+ {
+  "name": "Anliegerbeitrag (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (Bauordnung für Wien; Einheitssatz durch Verordnung)",
+  "grundlage": [
+   {
+    "kurz": "Wr. Anliegerbeitrag-Einheitssatz",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018070/LWI40018070.html"
+   }
+  ],
+  "satz": "Einheitssatz des Anliegerbeitrages 45,85 Euro (Verordnung LGBl. Nr. 16/2026, § 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Verordnung setzt den Einheitssatz des Anliegerbeitrages bei erstmaligem Anbau an eine Straße fest; die Grundlage in der Bauordnung für Wien wurde nicht einzeln gelesen.",
+  "quelle": "Einheitssatz des Anliegerbeitrages § 1 (RIS LWI40018070)"
+ },
+ {
+  "name": "Abwassergebühr und Kanaleinmündungsgebühr (Wien)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Wien",
+  "erhebung": "Stadt Wien (Wr. Kanalräumungs- und Kanalgebührengesetz, Wr. Kanalanlagen- und Einmündungsgebührengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Wr. KanalgebührenG",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40011283/LWI40011283.html"
+   },
+   {
+    "kurz": "Wr. KanalgebührenG",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018005/LWI40018005.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abwassergebühr unterliegt die Einleitung von Abwässern von Grundbesitz in der Stadt Wien in einen öffentlichen Straßenkanal; sie wird nach der Menge des Abwassers je Kubikmeter bemessen (Kanalräumungs- und Kanalgebührengesetz § 11). Die Kanaleinmündungsgebühr setzt sich aus Frontgebühr und Flächengebühr zusammen (Kanalanlagen- und Einmündungsgebührengesetz § 8 Abs 1). Beträge wurden nicht gelesen.",
+  "quelle": "Wr. Kanalräumungs- und KanalgebührenG § 11 (RIS LWI40011283); Wr. Kanalanlagen- und EinmündungsgebührenG § 8 (RIS LWI40018005)"
+ },
+ {
+  "name": "Entgelte für die Sondernutzung des öffentlichen Gutes (Linz)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Stadt Linz (Gemeinderecht: Tarifordnung für die Sondernutzung des öffentlichen Gutes, Kundmachung ab 1. 1. 2025)",
+  "grundlage": [
+   {
+    "kurz": "Linz, Tarifordnung Sondernutzung",
+    "norm": "Kundmachung ab 1. 1. 2025",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Gemeinderecht/GEMRE_OB_40101_501_B_ZS61001ZF_2025/GEMRE_OB_40101_501_B_ZS61001ZF_2025.html"
+   }
+  ],
+  "satz": "Tarife mit jährlicher Dynamisierung nach dem Verbraucherpreisindex 2020; zum 1. 1. 2025 um 5,2 % erhöht (Kundmachung, Amtsblatt Linz Nr. 23/2024); in das öffentliche Gut ragende Geschäftsportale, Vitrinen, bewegliche Sonnendächer und Markisen sowie Warenkörbe sind von den Entgelten befreit (Pkt. II) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Tarifordnung heißt seit dem Gemeinderatsbeschluss vom 24. 5. 2023 „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ und spricht von „Entgelten“, nicht von einer Abgabe; ob und wie sie rechtlich als Abgabe einzuordnen ist, wurde nicht geprüft. Wird für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung der Stadt Linz fällig, gilt die Tarifordnung nicht (Pkt. XXV). Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch.",
+  "quelle": "Linz, Kundmachung Tarife Sondernutzung ab 1. 1. 2025 (RIS GEMRE_OB_40101_501_B_ZS61001ZF_2025)",
+  "volksmund": [
+   "Luftsteuer"
+  ],
+  "volksmund_quelle": [
+   "LINZA!, Von der Linzer Luft- und Bunkersteuer, 27. 6. 2022: Gemeint sind die Tarife der Tarifordnung für die über den Gemeingebrauch hinausgehende Benützung des öffentlichen Gutes der Stadt Linz (https://www.linza.at/luftsteuer/)",
+   "Tips, Linzer „Luftsteuer“ wird reformiert, 23. 5. 2023: Abgabe für die Nutzung des öffentlichen Raums, wenn Markisen, Vordächer und Schilder in den Luftraum ragen (https://www.tips.at/nachrichten/linz/wirtschaft-politik/606047-linzer-luftsteuer-wird-reformiert-stadtraetin-lang-mayerhofer-fordert-erneut-abschaffung)"
+  ]
+ },
+ {
+  "name": "Gebrauchsabgabe der Stadt Linz",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Stadt Linz (Gemeinderecht: Gebrauchsabgabenordnung, auf Grundlage des Oö. Gebrauchsabgabengesetzes)",
+  "grundlage": [
+   {
+    "kurz": "Linz, Gebrauchsabgabenordnung",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Gemeinderecht/GEMRE_OB_40101_201_a_1_PI/GEMRE_OB_40101_201_a_1_PI.html"
+   }
+  ],
+  "satz": "3 v.H. der Roheinnahmen der Unternehmung im Gemeindegebiet; bei geringerem Umfang des Gebrauchs von öffentlichem Gemeindegrund gestaffelt von 0,5 v.H. bis 2,5 v.H. (§ 1 Abs 3) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Gebrauchsabgabe wird für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Unternehmungen erhoben, das sind Unternehmungen, an denen die Gemeinde mit mehr als 50 v.H. beteiligt ist (§ 1 Abs 1 und 2). Sie ist von den Entgelten nach der Sondernutzungs-Tarifordnung zu unterscheiden.",
+  "quelle": "Linz, Gebrauchsabgabenordnung § 1 (RIS GEMRE_OB_40101_201_a_1_PI)"
+ },
+ {
+  "name": "Weinsteuer",
+  "gruppe": "Verbrauchsteuern und Umweltabgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 47 Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240600/NOR40240600.html"
+   },
+   {
+    "kurz": "BierStG 2022",
+    "norm": "§ 48 Abs 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40240601/NOR40240601.html"
+   }
+  ],
+  "satz": "0 Euro je Hektoliter (§ 48 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Wein, der im Steuergebiet hergestellt oder eingebracht wird, unterliegt einer Verbrauchsteuer (Weinsteuer) (§ 47 Abs 3); der Satz ist im Gesetz mit 0 Euro bestimmt. Das frühere Weinsteuergesetz 1992 ist im RIS nicht mehr als geltendes Gesetz geführt. Die Einordnung nach dem FAG 2024 wurde nicht geprüft.",
+  "quelle": "BierStG 2022 §§ 47, 48 (RIS NOR40240600, NOR40240601)"
+ },
+ {
+  "name": "Beitrag von land- und forstwirtschaftlichen Betrieben",
+  "gruppe": "Sozialversicherungsbeiträge und Lohnnebenkosten",
+  "erhebung": "ausschließliche Bundesabgabe (FAG 2024 § 9); zuständig ist das Finanzamt Österreich (§ 44 Abs 2 FLAG 1967)",
+  "grundlage": [
+   {
+    "kurz": "FLAG 1967",
+    "norm": "§ 44 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217822/NOR40217822.html"
+   }
+  ],
+  "satz": "125 v. H. der Beitragsgrundlage (§ 44 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Beitragspflichtig sind land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes 1955 und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke; die Beitragsgrundlage ist der für die Grundsteuer ermittelte Messbetrag (§ 44 Abs 1). Zu entrichten sind die Beiträge vom Grundstückseigentümer (§ 44 Abs 2).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); FLAG 1967 § 44 (RIS NOR40217822)"
+ },
+ {
+  "name": "Straßenbenützungsabgabe",
+  "gruppe": "Abgeschaffte Abgaben",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "StraBAG (BGBl. Nr. 629/1994)",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12053764/NOR12053764.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Der Abgabe unterlag die Benützung von Straßen mit öffentlichem Verkehr durch schwere Lastfahrzeuge (§ 1 Abs 1 StraBAG). Das RIS führt das Straßenbenützungsabgabegesetz als außer Kraft seit 31. 12. 2003 (Beachte: § 11 Abs 7 in Verbindung mit der Kundmachung BGBl. II Nr. 568/2003). Die FAG 2024 nennt die Straßenbenützungsabgabe in § 9 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004909"
  }
 ]
