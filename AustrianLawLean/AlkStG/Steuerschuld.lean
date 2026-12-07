@@ -106,8 +106,9 @@ Alkohollager) sind nicht modelliert; ein Praxisfall zum Steuerlager ist daher ni
   „anderen Erzeugnissen“ stammt (§ 8 Abs 1 Z 7 zweiter Satz).
 * **Jeder Tatbestand hat mindestens einen Schuldner (`jeder_tatbestand_hat_schuldner`):** Auch beim unrechtmäßigen Eingang bleibt der
   Beteiligte Schuldner; mehrere Schuldner haften gesamtschuldnerisch (§ 9 Abs 2).
-* **Die Erstattung braucht den Nachweis der Versteuerung zum Regelsatz (§ 5 Abs 1 Z 1):** Alkohol, der unter Abfindung hergestellt
-  wurde, ist nach § 5 Abs 1 Z 2 und § 54 Abs 2 von der Erstattung ausgeschlossen (`erstattung_nicht_bei_abfindung`).
+* **Die Erstattung nach § 5 braucht den Nachweis der Versteuerung zum Regelsatz (Abs 1 Z 1), die nach § 54 nur die Versteuerung im
+  Steuergebiet:** Alkohol, der unter Abfindung hergestellt wurde, ist nach § 5 Abs 1 Z 2 und § 54 Abs 2 von der Erstattung
+  ausgeschlossen (`erstattung_nicht_bei_abfindung`).
 * **Jede Herstellung außerhalb einer Verschlussbrennerei ist verboten, soweit das Gesetz nichts anderes bestimmt (§ 20 Abs 2):** Die
   Abfindung (§ 55) und der Hausbrand sind die vom Gesetz bestimmten Ausnahmen, siehe `AustrianLawLean.AlkStG.Steuer`.
 
@@ -309,10 +310,16 @@ def antragsfristJahr (jahrDesVorgangs : Nat) : Nat := jahrDesVorgangs + 1
 /-- Ist ein Erstattungsantrag im Jahr `jahrAntrag` rechtzeitig, wenn der Vorgang im Jahr `jahrVorgang` war? -/
 def antragRechtzeitig (jahrVorgang jahrAntrag : Nat) : Bool := decide (jahrAntrag ≤ antragsfristJahr jahrVorgang)
 
-/-- Ist eine Erstattung nach § 5 Abs 1 oder § 54 Abs 1 möglich? Nicht für Alkohol, der unter Abfindung hergestellt wurde (§ 5 Abs 1 Z 2,
-    § 54 Abs 2); § 5 verlangt zudem Versteuerung zum Regelsatz (Z 1). -/
+/-- Ist eine Erstattung nach § 5 Abs 1 (Aufnahme in ein Alkohollager) möglich? Nicht für Alkohol, der unter Abfindung hergestellt wurde
+    (§ 5 Abs 1 Z 2); § 5 verlangt zudem Versteuerung zum Regelsatz (Z 1). -/
 def erstattungMoeglich (zumRegelsatzVersteuert unterAbfindungHergestellt : Bool) : Bool :=
   zumRegelsatzVersteuert && !unterAbfindungHergestellt
+
+/-- Ist eine Erstattung nach § 54 Abs 1 (Verbringen oder Ausfuhr zu gewerblichen Zwecken) möglich? Verlangt ist, dass das Erzeugnis
+    „nachweislich im Steuergebiet versteuert“ wurde (der Regelsatz wird in § 54 nicht verlangt); ausgeschlossen ist ein Erzeugnis mit
+    Alkohol, der unter Abfindung hergestellt wurde (§ 54 Abs 2). Die weiteren Nachweise des Abs 3 sind nicht modelliert. -/
+def erstattung54Moeglich (imSteuergebietVersteuert unterAbfindungHergestellt : Bool) : Bool :=
+  imSteuergebietVersteuert && !unterAbfindungHergestellt
 
 /-! ## Sätze und Beispiele -/
 
@@ -389,11 +396,13 @@ theorem erstattungsantrag_frist :
     antragRechtzeitig 2026 2027 = true ∧ antragRechtzeitig 2026 2028 = false := by
   decide
 
-/-- Alkohol, der unter Abfindung hergestellt wurde, ist von der Erstattung ausgeschlossen, auch wenn er zum Regelsatz versteuert
-    worden wäre; ohne Versteuerung zum Regelsatz gibt es keine Erstattung. (Definitionssatz, ausgewiesen: wertet die Definition aus, die
+/-- Alkohol, der unter Abfindung hergestellt wurde, ist von der Erstattung ausgeschlossen (§ 5 Abs 1 Z 2, § 54 Abs 2), auch wenn er
+    zum Regelsatz versteuert worden wäre; ohne Versteuerung zum Regelsatz gibt es keine Erstattung nach § 5, ohne Versteuerung im
+    Steuergebiet keine nach § 54. (Definitionssatz, ausgewiesen: wertet die Definition aus, die
     Aussage steckt im Wortlaut und in der Definition.) -/
 theorem erstattung_nicht_bei_abfindung :
-    erstattungMoeglich true false = true ∧ erstattungMoeglich true true = false ∧ erstattungMoeglich false false = false := by
+    erstattungMoeglich true false = true ∧ erstattungMoeglich true true = false ∧ erstattungMoeglich false false = false ∧
+    erstattung54Moeglich true false = true ∧ erstattung54Moeglich true true = false ∧ erstattung54Moeglich false false = false := by
   decide
 
 end AustrianLawLean.AlkStG.Steuerschuld

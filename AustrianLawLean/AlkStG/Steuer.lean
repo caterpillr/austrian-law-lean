@@ -108,7 +108,9 @@ Alkohols (ml A) als Eingabe.
 * Die Pauschalierung nach § 3 Abs 3, die Einordnung nach der Kombinierten Nomenklatur und die Ausnahme von Alkohol aus anderen
   Mitgliedstaaten (§ 2 Abs 4, Bestätigung der Unabhängigkeit).
 * Die Verschlussbrennerei als Steuerlager (§ 20), die Betriebsbewilligung, das Alkohollager.
-* Die Zusammenrechnung von Hausbrand und Erzeugungsmenge (ob der steuerfreie Hausbrand auf die 100 l A der Erzeugungsmenge zählt, ist offen).
+* Die Zusammenrechnung von Hausbrand und Erzeugungsmenge: Der steuerfreie Hausbrand ist Teil des Alkohols, der „unter Abfindung hergestellt
+  wird“ (§ 70 Abs 1), und wird nach § 63 Satz 2 „von der Abfindungsmenge“ abgezogen, bevor die Steuer berechnet wird; ob er auch auf die
+  100 l A der Erzeugungsmenge (§ 65 Abs 1) zählt, sagt das Gesetz nicht ausdrücklich.
 * Der Schaumwein, der Wein und die Zwischenerzeugnisse (siehe `AustrianLawLean.BierStG.SchaumweinWein` und
   `AustrianLawLean.BierStG.Zwischenerzeugnisse`).
 
@@ -123,7 +125,9 @@ namespace AustrianLawLean.AlkStG.Steuer
 inductive Art where
   /-- Positionen 2207 und 2208 der Kombinierten Nomenklatur (Ethylalkohol, Spirituosen). -/
   | spirituosen
-  /-- Positionen 2204, 2205 und 2206 (weinartige Getränke); `brennwein`: als Brennwein in ein Steuerlager zur Verarbeitung aufgenommen. -/
+  /-- Positionen 2204, 2205 und 2206 (weinartige Getränke); `brennwein`: als Brennwein in ein Steuerlager zur Verarbeitung aufgenommen
+      (§ 1 Abs 6 Z 3 nennt dafür nur die Position 2204; das Modell unterscheidet die Positionen nicht, `brennwein` ist nur für Waren der
+      Position 2204 zu setzen). -/
   | weinartig (brennwein : Bool)
   /-- Andere flüssige ethylalkoholhaltige Erzeugnisse als die des Kapitels 22 (alkoholhaltige Waren), unter Verwendung von Alkohol hergestellt. -/
   | alkoholhaltigeWareFluessig

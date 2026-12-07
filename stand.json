@@ -21321,11 +21321,14 @@
       "art": "§",
       "nummer": "38",
       "dokumentnummer": "NOR40273446",
+      "bekannt": [
+        "NOR40273458"
+      ],
       "dateien": [
         "AustrianLawLean/Faelle/Genussmittelkauf.lean",
         "AustrianLawLean/TabMG/Handelsspanne.lean"
       ],
-      "notiz": "Handelsspanne der Tabaktrafikanten (Abs 7 Mindestbeträge je Stück)"
+      "notiz": "Handelsspanne der Tabaktrafikanten (Abs 7 Mindestbeträge je Stück). NOR40273458 (ab 2027-02-01): dieselben Beträge, zusätzlich eine Mindestspanne bei Nikotinbeuteln (95 % der Spanne beim gewichteten Durchschnittspreis), nicht modelliert."
     },
     {
       "kurz": "AlkStG 2022",

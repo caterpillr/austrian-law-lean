@@ -59,13 +59,17 @@ Abgefragt: `ris.py judikatur "BierStG §47" --gericht Vwgh`, `"BierStG §48"`, `
 
 * **Schaumwein und Wein zahlen 0 Euro Steuer, aber die Abgrenzung entscheidet, ob 0 oder 80 Euro je hl gelten
   (`wein_17_prozent_angereichert_zwischenerzeugnis`):** Ein Dessertwein der Position 2204 mit 17 % vol ist Wein (0 Euro), wenn er ohne Anreicherung
-  hergestellt wurde und der Alkohol ausschließlich aus der Gärung stammt; mit Alkoholzusatz fällt er in das Zwischenerzeugnis (80 Euro je hl).
+  hergestellt wurde und der Alkohol ausschließlich aus der Gärung stammt (§ 47 Abs 4 Z 1 lit b). Fehlt eine der beiden Bedingungen (Anreicherung
+  oder Alkoholzusatz), ist er nach Lesart 1 ein Zwischenerzeugnis (80 Euro je hl); nach der anderen Lesart (keine Obergrenze in Z 2 für die
+  Positionen 2204 und 2205) bliebe er Wein.
 * **Keine Lücke zwischen 1,2 % vol und 22 % vol (`keine_luecke`):** Jedes nicht als Bier besteuerte Erzeugnis der Positionen 2204 bis 2206 mit mehr als
   1,2 % vol und höchstens 22 % vol ist Schaumwein, Wein oder Zwischenerzeugnis, und zwar genau eines davon (`genau_eine_klasse`).
 * **Die Grenzen 15 und 18 % vol sind nicht gleich weit (`grenzen`):** 15,0 % vol vergorener Wein der Position 2204 ist Wein, 15,1 % vol nur ohne
   Anreicherung, 18,1 % vol immer Zwischenerzeugnis.
-* **Der Wert 1000 Hektoliter zählt in § 49 und § 47 verschieden (`grenze_1000_hl`):** Wer durchschnittlich genau 1000 hl erzeugt, ist kein kleiner Weinerzeuger
-  nach § 49 Abs 2 („weniger als“), kann aber eine Bescheinigung nach Art 9a der Alkoholstrukturrichtlinie erhalten (§ 47 Abs 6: „nicht überschreiten“).
+* **Der Wert 1000 Hektoliter zählt in § 49 und § 47 verschieden (`grenze_1000_hl`):** Bei genau 1000 hl ist der Betrieb kein kleiner Weinerzeuger
+  nach § 49 Abs 2 („durchschnittlichen Erzeugung von weniger als 1000 Hektolitern“ je Weinwirtschaftsjahr), die Gesamtjahreserzeugung „überschreitet“
+  für eine Bescheinigung nach Art 9a der Alkoholstrukturrichtlinie aber nicht (§ 47 Abs 6). Die beiden Größen sind nicht dieselbe (Durchschnitt je
+  Weinwirtschaftsjahr gegen Gesamtjahreserzeugung); das Modell vergleicht nur den Zahlenwert.
 * **Das Weinwirtschaftsjahr läuft vom 1. August bis 31. Juli (`weinwirtschaftsjahr_grenzen`):** Eine Erzeugung im Juli 2027 gehört zum selben
   Weinwirtschaftsjahr wie August 2026.
 * **Schaumwein und Wein sind in jeder Fassung gleich besteuert (`satz_null`):** Der Satz ist 0, daher ist jede Menge steuerfrei; die Abgrenzung wirkt nur
@@ -303,7 +307,8 @@ theorem genau_eine_klasse (e : Erzeugnis) :
     exact ⟨h.1.2, h.2⟩
 
 /-- Keine Lücke: Jedes nicht als Bier besteuerte Erzeugnis der Positionen 2204 bis 2206 mit mehr als 1,2 und höchstens 22 % vol ist Schaumwein, Wein
-    oder Zwischenerzeugnis. -/
+    oder Zwischenerzeugnis. (Definitionssatz, ausgewiesen: folgt aus der Definition von `zwischenerzeugnis` als Rest; die Aussage ist die Annahme der
+    Modellierung, nicht eine Eigenschaft des Gesetzes.) -/
 theorem keine_luecke (e : Erzeugnis) (hp : positionAus2204Bis2206 e.kn = true) (h1 : 12 < e.zehntelVol) (h2 : e.zehntelVol ≤ 220)
     (hb : e.alsBierBesteuert = false) : klasse e ≠ .keine := by
   unfold klasse
@@ -324,13 +329,15 @@ theorem satz_null :
     satzCentJeHl .schaumwein = 0 ∧ satzCentJeHl .wein = 0 ∧ satzCentJeHl .zwischenerzeugnis = 8000 := by
   decide
 
-/-- Bei Schaumwein und Wein ist jede Menge steuerfrei (Steuer 0), bei beliebiger Menge. -/
+/-- Bei Schaumwein und Wein ist jede Menge steuerfrei (Steuer 0), bei beliebiger Menge. (Definitionssatz, ausgewiesen: wertet die Definition aus.) -/
 theorem schaumwein_wein_keine_steuer (ml : Nat) : steuerMilliCent .schaumwein ml = 0 ∧ steuerMilliCent .wein ml = 0 := by
   unfold steuerMilliCent satzCentJeHl
   simp
 
-/-- Die Grenze von 1000 hl wirkt verschieden: bei genau 1000 hl ist der Betrieb kein kleiner Weinerzeuger (§ 49 Abs 2: weniger als), eine
-    Bescheinigung nach Art 9a ist aber möglich (§ 47 Abs 6: nicht überschreiten); bei 1001 hl nicht mehr. -/
+/-- Die Grenze von 1000 hl wirkt verschieden: bei einem Wert von genau 1000 hl ist der Betrieb kein kleiner Weinerzeuger (§ 49 Abs 2: Durchschnitt
+    weniger als 1000 hl), die Mengengrenze für eine Bescheinigung nach Art 9a ist aber eingehalten (§ 47 Abs 6: Gesamtjahreserzeugung darf 1000 hl nicht
+    überschreiten); bei 1001 hl nicht mehr. Der Satz vergleicht nur Zahlenwerte, nicht die beiden Bezugsgrößen. (Definitionssatz, ausgewiesen: wertet die
+    Definitionen aus.) -/
 theorem grenze_1000_hl :
     kleinerWeinerzeuger 999 = true ∧ kleinerWeinerzeuger 1000 = false ∧
     bescheinigungArt9a 1000 = true ∧ bescheinigungArt9a 1001 = false ∧
@@ -343,7 +350,8 @@ theorem weinwirtschaftsjahr_grenzen :
     weinwirtschaftsjahr 2027 7 = 2026 ∧ weinwirtschaftsjahr 2027 8 = 2027 := by
   decide
 
-/-- Kleine Weinerzeuger brauchen keine Bewilligung (Abs 2); ein Betrieb ab 1000 hl nur im Fall des Abs 3 nicht, sonst ist die Bewilligung nötig. -/
+/-- Bei kleinen Weinerzeugern gilt die Bewilligung mit der Anzeige als erteilt (Abs 2); ein Betrieb ab 1000 hl braucht nur im Fall des Abs 3 keine
+    Bewilligung (Abs 1 findet keine Anwendung), sonst ist sie erforderlich. (Definitionssatz, ausgewiesen: wertet die Definition aus.) -/
 theorem bewilligung_beispiele :
     bewilligungsLage 300 true true false false = .durchAnzeigeErteilt ∧
     bewilligungsLage 300 false false true true = .durchAnzeigeErteilt ∧

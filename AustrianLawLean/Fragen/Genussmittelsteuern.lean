@@ -19,8 +19,9 @@ open TabStG.Steuer in
 /-- **Frage:** Eine Packung Zigaretten (20 Stück) kostet 8,50 Euro. Wie viel Tabaksteuer steckt darin, und ändert sich das im Februar 2027?
     **Antwort:** Im Dezember 2026 und bis Jänner 2027 sind es 4,43 Euro (§ 4 Abs 1 Z 1 TabStG 2022: 32 Prozent des Kleinverkaufspreises und 85,50 Euro je
     1 000 Stück). Ab 1. Februar 2027 steigt der Stückbetrag auf 87,50 Euro je 1 000 Stück, bei gleichem Preis sind es 4,47 Euro. Die Tabaksteuer gehört zum
-    Kleinverkaufspreis; die Mindeststeuer (181,8214 Euro je 1 000 Stück) greift bei diesem Preis nicht. Annahmen: Länge der Zigaretten bis 8 cm und der
-    Durchschnittspreis von 0,3126 Euro je Stück auch ab Februar 2027 (die neue Kundmachung steht noch aus). -/
+    Kleinverkaufspreis; die Mindeststeuer (181,8214 Euro je 1 000 Stück) greift bei diesem Preis nicht. Maßgeblich ist der Zeitpunkt der Steuerentstehung
+    (Wegbringung der Ware aus dem Steuerlager), nicht der Kauf der Packung. Annahmen: Länge der Zigaretten bis 8 cm und der Durchschnittspreis von
+    0,3126 Euro je Stück (Kundmachung 2026) auch ab Februar 2027; der Durchschnittspreis ist eine Eingabe. -/
 theorem frage_zigaretten_packung :
     (zigaretteU (monat 2026 12) (kvpAusPackung20 850) 3126 80 20).map inCent = some 443 ∧
     (zigaretteU (monat 2027 1) (kvpAusPackung20 850) 3126 80 20).map inCent = some 443 ∧
@@ -51,8 +52,10 @@ theorem frage_flasche_wodka :
 open BierStG.SchaumweinWein in
 /-- **Frage:** Zahle ich Steuer auf Sekt, Wein oder einen aufgespriteten Likörwein?
     **Antwort:** Auf Sekt (Schaumwein) und Wein nicht: Die Schaumweinsteuer und die Weinsteuer betragen 0 Euro je Hektoliter (§ 48 BierStG 2022). Ein
-    Dessertwein mit 17 % vol ist Wein, wenn er ohne Anreicherung hergestellt wurde und der Alkohol nur aus der Gärung stammt; wird Alkohol zugesetzt, ist er ein
-    Zwischenerzeugnis, und dafür gelten 80 Euro je Hektoliter, das sind 60 Cent für eine Flasche zu 0,75 l (§ 45). Eine Alkoholsteuer fällt erst über 22 % vol an. -/
+    Dessertwein mit 17 % vol ist Wein, wenn er ohne Anreicherung hergestellt wurde und der Alkohol nur aus der Gärung stammt (§ 47 Abs 4 Z 1 lit b); wird
+    Alkohol zugesetzt, ist er nach der Lesart des Modells (Obergrenze 10 % vol in Z 2 auch für die Positionen 2204 und 2205, `SchaumweinWein` Lesart 1) ein
+    Zwischenerzeugnis, und dafür gelten 80 Euro je Hektoliter, das sind 60 Cent für eine Flasche zu 0,75 l (§ 45); der Wortlaut lässt auch die Lesart zu, dass
+    er Wein bleibt. Eine Alkoholsteuer fällt erst über 22 % vol an. -/
 theorem frage_sekt_wein_likoerwein :
     klasse sekt = .schaumwein ∧ klasse stillwein = .wein ∧ klasse dessertwein = .wein ∧
     klasse { dessertwein with nurGaerung := false } = .zwischenerzeugnis ∧

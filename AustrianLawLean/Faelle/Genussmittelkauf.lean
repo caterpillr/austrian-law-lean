@@ -16,6 +16,9 @@ Lena kauft am Samstag, dem 12. Dezember 2026, in einer Trafik (Tabakfachgeschäf
 Brauerei mit 10 000 hl Jahreserzeugung, fiktive Zahlen), eine Flasche Wodka (0,7 l, 40 % vol), eine Flasche Sekt (0,75 l, 11 % vol, Überdruck 3 bar), eine Flasche
 Stillwein (0,75 l, 12 % vol) und eine Flasche aufgespriteten Likörwein (0,75 l, 17 % vol, mit zugesetztem Alkohol). Am 10. Februar 2027 kauft sie dasselbe noch einmal.
 
+Maßgeblich für die Höhe der Steuer ist jeweils der Zeitpunkt der Steuerentstehung (bei Zigaretten, Bier und Alkohol die Wegbringung der Ware aus dem
+Steuerlager, bei Sekt und Wein gibt es keine Steuer), nicht der Kauf im Geschäft; der Fall unterstellt, dass die Steuer im Monat des Kaufs entstanden ist.
+
 Wie viel Verbrauchsteuer steckt in jedem Stück? Was ändert sich im Jahr 2027? Wie viel bleibt dem Trafikanten? Und gilt für Sekt und Wein noch das
 Schaumweinsteuergesetz?
 
@@ -33,7 +36,8 @@ Der Fall führt durch mehrere Module: Tabaksteuer (`TabStG.Steuer`), Handelsspan
   (60 vH, Gesamtjahreserzeugung unter 12 500 hl), ihre Steuer beträgt 1,44 Euro. Das ändert sich 2027 nicht.
 * **Der Wodka (`wodka`):** 3,36 Euro Alkoholsteuer im Dezember 2026 (0,28 l reiner Alkohol mal 12 Euro je Liter), 4,37 Euro im Februar 2027 (15,60 Euro je Liter).
 * **Sekt und Stillwein (`sekt_stillwein`):** Schaumweinsteuer und Weinsteuer sind 0 Euro (§ 48 BierStG 2022); der Sekt ist Schaumwein, der Stillwein Wein.
-* **Der Likörwein (`likoerwein`):** Mit zugesetztem Alkohol ist er mit 17 % vol ein Zwischenerzeugnis: 80 Euro je Hektoliter, 60 Cent für die Flasche. Ohne Zusatz und
+* **Der Likörwein (`likoerwein`):** Mit zugesetztem Alkohol ist er mit 17 % vol nach der Lesart des Modells (Obergrenze 10 % vol in § 47 Abs 4 Z 2 auch für die
+  Positionen 2204 und 2205, `BierStG.SchaumweinWein` Lesart 1) ein Zwischenerzeugnis: 80 Euro je Hektoliter, 60 Cent für die Flasche. Ohne Zusatz und
   ohne Anreicherung wäre er Wein mit 0 Euro Steuer.
 * **Das Gesetz (`schaumweinsteuergesetz`):** Für den Sekt und den Wein gilt nicht mehr das Schaumweinsteuergesetz 1995, sondern seit 1. Jänner 2022 das
   Biersteuergesetz 2022 (Teil 2 und 3); § 48k SchaumwStG 1995 setzt es mit Ablauf des 31. Dezember 2021 außer Kraft (Altfälle ausgenommen). Die Sätze sind gleich.
@@ -53,6 +57,8 @@ RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
   zeigen die Steuer, nicht die Preise im Handel. Der Kastenpreis des Biers, der Preis von Wodka, Sekt und Wein sind nicht angesetzt.
 * Rabatte und Aktionen bei Tabakwaren (das Verbot des § 5 TabStG), Pfand, die Rundung der Umsatzsteuer im Kassenbon. Die Tabaksteuer rundet das Modell
   kaufmännisch auf ganze Cent (§ 204 BAO als Annahme).
+* Der Zeitpunkt der Steuerentstehung: Der Fall setzt ihn mit dem Monat des Kaufs gleich; tatsächlich entsteht die Steuer bei der Wegbringung aus dem Steuerlager
+  (TabStG, BierStG, AlkStG), also vor dem Kauf im Handel, und Ware aus dem Lager des Handels wurde unter Umständen schon 2026 versteuert.
 * Der Durchschnittspreis für Zigaretten ab 1. Februar 2027 (die Kundmachung ist noch nicht ergangen): das Modell rechnet mit 0,3126 Euro weiter; er wirkt hier
   nicht, weil die Mindeststeuer bei diesem Preis nicht greift.
 * Der Weg der Waren vom Hersteller zum Handel (Steuerlager, Steueraussetzung) und wer Steuerschuldner ist (für Tabak siehe `TabStG.Steuerschuld`, für Alkohol

@@ -102,8 +102,9 @@ ausgewiesen). Das Modell nimmt die Beurteilung, ob ein Vorgang eine Überführun
 * **Bei E-Liquids und Nikotinbeuteln entsteht die Steuer an anderer Stelle (§ 9 Abs 7):** erstmalige entgeltliche Abgabe an
   Verbraucher im Steuergebiet (Z 1), nicht die Überführung in den freien Verkehr; Einbringung in ein Lager für tabakverwandte Produkte
   schiebt die Steuer auf (`einbringung_in_lager_schiebt_auf`).
-* **Der Erstattungsantrag hat mindestens ein Jahr und einen Monat Zeit (`erstattungsantrag_frist`):** Er ist bis zum Ablauf des
-  folgenden Kalenderjahres zu stellen; für eine Aufnahme im Jänner bleiben 23 Monate, für eine im Dezember 13 Monate.
+* **Der Erstattungsantrag hat mindestens ein Jahr Zeit (`erstattungsantrag_frist`):** Er ist bis zum Ablauf des
+  folgenden Kalenderjahres zu stellen; das sind knapp 24 Monate für einen Vorgang am Jahresanfang (1. Jänner) und 12 Monate für einen
+  am Jahresende (31. Dezember), das Modell rechnet nur mit dem Kalenderjahr.
 * **Ein Steuerzeichen oder eine Banderole kennt das Gesetz nicht:** Das TabStG 2022 knüpft statt dessen an die verkaufsfertige Packung
   und ihre Beschriftung „Zum Verkauf in Österreich bestimmt“ (§ 11); ein Steuerzeichen ist nicht modelliert, weil keines besteht.
 
@@ -120,6 +121,7 @@ Abs 9 oder 10. Was „sonst“ in einem Fall bedeutet, in dem schon eine Steuers
 * Die Verordnungsermächtigungen des § 6 Abs 3 (Reiseverkehr, diplomatische Befreiungen) und die Vergütung bei Verbringen in einen anderen
   Mitgliedstaat; die Befreiungen für tabakverwandte Produkte nach § 6 Abs 2 (die Voraussetzungen gelten sinngemäß).
 * Die Steuerpflicht von Reisenden und Privatpersonen (§ 29); die Strafbestimmungen.
+* Der Verwender als Schuldner (§ 10 Abs 1 Z 9 „sonst der Verwender“) hat keine Rolle in `Rolle`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -394,8 +396,8 @@ theorem befreiung_braucht_bewilligung :
     befreit .untersuchungsrest false false = false ∧ befreit .untersuchungsrest false true = true := by
   decide
 
-/-- Der Antrag auf Erstattung hat bis zum Ablauf des folgenden Kalenderjahres Zeit: für einen Vorgang im Jänner 2026 bis 31. Dezember 2027
-    (23 Monate), für einen im Dezember 2026 bis 31. Dezember 2027 (13 Monate); im Jahr 2028 ist es zu spät. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+/-- Der Antrag auf Erstattung hat bis zum Ablauf des folgenden Kalenderjahres Zeit: für einen Vorgang im Jahr 2026 bis 31. Dezember 2027
+    (je nach Tag zwischen 12 und knapp 24 Monate); im Jahr 2028 ist es zu spät. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem erstattungsantrag_frist :
     antragRechtzeitig 2026 2026 = true ∧ antragRechtzeitig 2026 2027 = true ∧ antragRechtzeitig 2026 2028 = false := by
   decide

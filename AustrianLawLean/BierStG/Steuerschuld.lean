@@ -83,6 +83,7 @@ und unrechtmäßigen Eingang nennt § 10 in den gelesenen Absätzen keine Frist;
 * Das Steueraussetzungsverfahren, das Steuerlager und die Beförderung (§§ 11 bis 31), die Verbringung aus und in andere Mitgliedstaaten, der Versandhandel,
   die Aufzeichnungen (§ 43); die Anmeldung im Einzelnen (§ 10 Abs 1 bis 3, 6, 7) und die Selbstberechnung.
 * Die Erstattung und Vergütung (§ 5, § 31) im Einzelnen; nur die Frist des § 5 Abs 4 ist modelliert.
+* § 7 Abs 2 Satz 2: Wird Bier, das in einem Steuerlager zum Verbrauch entnommen wurde, aus dem Betrieb weggebracht, entsteht dadurch keine weitere Steuerschuld; das Modell hat dafür keinen eigenen Tatbestand.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,7 +146,9 @@ structure Umstaende where
   zerstoerungNachgewiesen : Bool
   /-- Eine Einfuhrzollschuld erlischt nach Art 124 Abs 1 lit e, f, g oder k des Zollkodex (Z 5). -/
   einfuhrzollschuldErloschen : Bool
-  /-- Das Bier wird im Steuerlager zu einem anderen Produkt weiterverarbeitet (Abs 2 letzter Satz: keine Entnahme zum Verbrauch). -/
+  /-- Das Bier bleibt im Steuerlager und wird dort zu einem anderen Produkt weiterverarbeitet (Abs 2 letzter Satz: keine Entnahme zum
+      Verbrauch). Das Flag schaltet den ganzen Tatbestand `wegbringungAusSteuerlager` ab; es ist nur zu setzen, wenn das Bier nicht
+      weggebracht wird (eine Wegbringung des unverarbeiteten Bieres bleibt Wegbringung nach Z 1). -/
   weiterverarbeitungZuAnderemProdukt : Bool
   deriving DecidableEq, Repr
 

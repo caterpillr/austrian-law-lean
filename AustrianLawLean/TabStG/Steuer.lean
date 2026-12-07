@@ -105,9 +105,10 @@ ist nicht möglich: Ra 2025/16/0092 betrifft Sätze und Preise der Zeit vor 2022
   Steuer je 1 000 Stück ist immer das Größere von Normalsteuer und Mindeststeuer, nie weniger (`zigarette_je1000_mindestens_grenze`).
   Eine 20er-Packung zu 6,00 Euro (0,30 Euro je Stück) zahlt statt 3,63 Euro (32 % und 85,50 Euro) die Mindeststeuer 3,64 Euro; ab
   0,3011 Euro je Stück (6,03 Euro je 20er-Packung) zählt wieder die Normalsteuer.
-* **Zigaretten werden zum 1. Februar 2027 und 2028 nie billiger (`zigarette_2027_nie_billiger`):** Bei gleichem Kleinverkaufspreis und
-  gleichem Durchschnittspreis steigt der Stückbetrag um 2 Euro je 1 000 Stück (`stueckbetraege_steigen`), die Untergrenze von 180 auf
-  185 Euro; eine 20er-Packung zu 8,50 Euro kostet 4 Cent mehr Tabaksteuer (443 statt 447 Cent, `packung_8_50_jaenner_2027`).
+* **Zigaretten werden zum 1. Februar 2027 und 2028 nie billiger (`zigarette_2027_nie_billiger`, `zigarette_2028_nie_billiger`):** Bei
+  gleichem Kleinverkaufspreis und gleichem Durchschnittspreis steigt der Stückbetrag um 2 Euro je 1 000 Stück (`stueckbetraege_steigen`),
+  die Untergrenze von 180 auf 185 und von 185 auf 190 Euro (der Durchschnittspreis ist eine Eingabe, Annahme 4); eine 20er-Packung zu
+  8,50 Euro kostet im Februar 2027 4 Cent mehr Tabaksteuer (447 statt 443 Cent, `packung_8_50_februar_2027`).
 * **Der Mindestsatz für Zigarren bleibt bei 120 Euro (`zigarre_mindestsatz_bleibt`):** Anders als bei Zigaretten, Feinschnitt und
   Tabak zum Erhitzen sieht das Gesetz für Zigarren keine Anhebung 2027 oder 2028 vor (Lit e hat kein Ende); der Mindestbetrag
   überwiegt bis 0,9230 Euro je Stück (`zigarre_mindest_bis_kvp_9230`).
@@ -447,6 +448,33 @@ theorem zigarette_2027_nie_billiger (kvp avg r1 r2 : Nat)
   have hG : 18000 * 100000 ≤ 18500 * 100000 := by decide
   exact max_le_max' hA (max_le_max' hB hG)
 
+/-- Zum 1. Februar 2028 werden Zigaretten bei gleichem Kleinverkaufspreis und gleichem Durchschnittspreis ebenfalls nie billiger (Stückbetrag
+    87,50 auf 89,50 Euro je 1 000 Stück, Untergrenze 185 auf 190 Euro; beide Fassungen des § 4 haben dieselben Sätze). -/
+theorem zigarette_2028_nie_billiger (kvp avg r1 r2 : Nat)
+    (h1 : zigaretteJe1000 (monat 2028 1) kvp avg = some r1) (h2 : zigaretteJe1000 (monat 2028 2) kvp avg = some r2) : r1 ≤ r2 := by
+  obtain ⟨p, c, hs1, hr1⟩ := zigarette_je1000_ist_maximum _ kvp avg r1 h1
+  obtain ⟨p', c', hs2, hr2⟩ := zigarette_je1000_ist_maximum _ kvp avg r2 h2
+  have e1 : satz .zigarette (monat 2028 1) = some (.prozentUndStueck 320 8750) := by decide
+  have e2 : satz .zigarette (monat 2028 2) = some (.prozentUndStueck 320 8950) := by decide
+  rw [e1] at hs1
+  rw [e2] at hs2
+  simp only [Option.some.injEq, Satz.prozentUndStueck.injEq] at hs1 hs2
+  obtain ⟨rfl, rfl⟩ := hs1
+  obtain ⟨rfl, rfl⟩ := hs2
+  rw [hr1, hr2]
+  have g1 : grenzeCent (monat 2028 1) = 18500 := by decide
+  have g2 : grenzeCent (monat 2028 2) = 19000 := by decide
+  unfold mindeststeuerJe1000 belastungJe1000 uJeCent
+  rw [g1, g2]
+  have c : 8750 * 100000 ≤ 8950 * 100000 := Nat.mul_le_mul_right 100000 (by decide)
+  have hA : 320 * kvp * 1000 + 8750 * 100000 ≤ 320 * kvp * 1000 + 8950 * 100000 := Nat.add_le_add_left c _
+  have hA' : 320 * avg * 1000 + 8750 * 100000 ≤ 320 * avg * 1000 + 8950 * 100000 := Nat.add_le_add_left c _
+  have hB : aufrunden4 (98 * (320 * avg * 1000 + 8750 * 100000) / 100) ≤
+      aufrunden4 (98 * (320 * avg * 1000 + 8950 * 100000) / 100) :=
+    aufrunden4_mono (Nat.div_le_div_right (Nat.mul_le_mul_left 98 hA'))
+  have hG : 18500 * 100000 ≤ 19000 * 100000 := by decide
+  exact max_le_max' hA (max_le_max' hB hG)
+
 /-- Die Mindeststeuer greift bei Zigaretten, wenn der Kleinverkaufspreis je Stück höchstens 0,3010 Euro beträgt (Durchschnittspreis
     0,3126 Euro, Satz ab Februar 2026): bei 3 010 ist die Steuer je 1 000 Stück die Mindeststeuer 181,8214 Euro, bei 3 011 (0,3011 Euro)
     die Normalsteuer (181,852 Euro, `1 818 520 000` `u`). -/
@@ -458,7 +486,7 @@ theorem mindeststeuer_greift_bis_kvp_3010 :
 /-- Die Packung zu 20 Stück zu 8,50 Euro (Stückpreis 0,4250 Euro): Normalsteuer 4,43 Euro, also 443 Cent (Mindeststeuer 181,8214 Euro je 1 000 Stück
     nicht erreicht); ab 1. Februar 2027 4,47 Euro bei gleichem Preis und gleichem Durchschnittspreis (87,50 Euro statt 85,50 Euro
     Stückbetrag: 4 Cent mehr). -/
-theorem packung_8_50_jaenner_2027 :
+theorem packung_8_50_februar_2027 :
     (zigaretteU (monat 2026 12) (kvpAusPackung20 850) 3126 80 20).map inCent = some 443 ∧
     (zigaretteU (monat 2027 2) (kvpAusPackung20 850) 3126 80 20).map inCent = some 447 := by
   decide
@@ -541,8 +569,8 @@ theorem festbetraege_sinken_nie :
       | _, _, _ => false) = true := by
   decide
 
-/-- Die Rundung auf ganze Cent weicht höchstens ein halbes Cent ab (50 000 `u`): der gerundete Betrag liegt nie mehr als 0,5 Cent
-    unter und nie ganz 0,5 Cent über dem genauen Betrag. -/
+/-- Die Rundung auf ganze Cent weicht höchstens ein halbes Cent ab (50 000 `u`): der gerundete Betrag liegt weniger als 0,5 Cent unter
+    und höchstens 0,5 Cent über dem genauen Betrag (bei genau 0,5 Cent wird aufgerundet: 50 000 `u` ergeben 1 Cent). -/
 theorem in_cent_hoechstens_halbcent (u : Nat) :
     inCent u * uJeCent ≤ u + 50000 ∧ u < inCent u * uJeCent + 50000 := by
   unfold inCent uJeCent

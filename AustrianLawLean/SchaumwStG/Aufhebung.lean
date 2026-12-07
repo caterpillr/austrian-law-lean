@@ -4,7 +4,7 @@ import AustrianLawLean.BierStG.SchaumweinWein
 # Schaumweinsteuergesetz 1995: Außerkrafttreten mit 31. Dezember 2021 und Weitergeltung für Altfälle (§ 48k SchaumwStG 1995)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Schaumweinsteuergesetz 1995 (SchaumwStG 1995, BGBl. Nr. 702/1994, zuletzt geändert
-durch BGBl. I Nr. 227/2021): Gesetzesnummer 11004928 (`NOR11004928`), § 3 (`NOR40223545`), § 41 (`NOR40223548`), § 42 (`NOR40217748`), § 45
+durch BGBl. I Nr. 227/2021): Gesetzesnummer 10004875 (Gesamtnorm `NOR11004928`), § 3 (`NOR40223545`), § 41 (`NOR40223548`), § 42 (`NOR40217748`), § 45
 (`NOR40217751`), § 2 (`NOR40178718`) und § 48k (`NOR40240464`). Das Biersteuergesetz 2022 (`NOR40240606`, § 53 Abs 7 und 8) und BGBl. I Nr. 227/2021
 (Artikel 6 Biersteuergesetz, Artikel 7 Schaumweinsteuergesetz) bestätigen die Überleitung.
 
