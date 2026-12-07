@@ -405,8 +405,10 @@ def stand(pfad: str, speichern: bool) -> int:
     fenster = (datetime.date.fromisoformat(seit) - datetime.timedelta(days=730)).isoformat()
     print("\nRechtsprechung:")
     for j in cfg["judikatur"]:
-        hits, docs = abfrage("Judikatur", {"Applikation": j["gericht"], "Norm": j["norm"],
-                                           "EntscheidungsdatumVon": fenster, "DokumenteProSeite": "OneHundred"})
+        # alle Seiten: bei mehr als 100 Treffern im Fenster (etwa ABGB § 879, B-VG Art 140) fehlten sonst Dokumente
+        docs = alle_seiten("Judikatur", {"Applikation": j["gericht"], "Norm": j["norm"],
+                                         "EntscheidungsdatumVon": fenster})
+        hits = len(docs)
         gesichtet = set(j.get("gesichtet", []))
         neu = []
         for d in docs:
@@ -422,8 +424,6 @@ def stand(pfad: str, speichern: bool) -> int:
         print(f"  {'OFFEN' if neu else 'ok   '} {j['norm']} ({j['gericht']}): {len(neu)} neu oder geändert")
         for x in neu:
             print(f"        {x['meldung']}  [{x['schluessel']}]")
-        if hits > len(docs):
-            print(f"        Achtung: {hits} Treffer im Fenster, nur {len(docs)} geprüft")
         offen += neu
 
     print(f"\n{len(offen)} offen. ({_ABFRAGEN} RIS-Abfragen)")
