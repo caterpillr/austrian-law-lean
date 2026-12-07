@@ -81,7 +81,8 @@ Abfrage beim VwGH (`ris.py judikatur` mit den Kurzbezeichnungen „BO für Wien 
   oder Bewilligungspflicht gemäß WElWG 2005 […], so ist diese bewilligungsfrei gemäß BO. - Unterliegt eine
   PV-Anlage eisenbahnrechtlichen, gewerberechtlichen, bergbaurechtlichen, luftfahrtrechtlichen,
   schifffahrtrechtlichen oder abfallrechtlichen Bestimmungen, so ist diese bewilligungsfrei gemäß BO.“ Es
-  genügt also eines von beiden. Die Richtlinie ist eine Verwaltungsrichtlinie und bindet die Gerichte nicht;
+  genügt also eines von beiden. Die Richtlinie ist eine Verwaltungsrichtlinie, eine Auslegungsquelle ohne Rang (`Grundlagen.Auslegungsquellen`), und bindet die
+  Gerichte nicht; **das Modell stützt diese Annahme nur auf sie**;
   Rechtsprechung (VwGH, LVwG Wien) und Materialien dazu fanden sich nicht. Die wörtliche Lesart („nicht beiden
   zugleich“) würde eine nach dem Elektrizitätsrecht ohnehin genehmigungspflichtige Anlage nur dann freistellen,
   wenn sie zugleich einem weiteren Fachrecht unterliegt; das widerspräche dem Zweck der Ausnahme (keine

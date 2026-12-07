@@ -19751,8 +19751,9 @@
       "nummer": "18",
       "dokumentnummer": "NOR40139660",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean",
-        "AustrianLawLean/Fragen/Stufenbau.lean"
+        "AustrianLawLean/Fragen/Stufenbau.lean",
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
     {
@@ -19773,8 +19774,9 @@
       "nummer": "89",
       "dokumentnummer": "NOR40152506",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean",
-        "AustrianLawLean/Fragen/Stufenbau.lean"
+        "AustrianLawLean/Fragen/Stufenbau.lean",
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
     {
@@ -19795,6 +19797,7 @@
       "nummer": "139",
       "dokumentnummer": "NOR40152547",
       "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -19805,8 +19808,9 @@
       "nummer": "140",
       "dokumentnummer": "NOR40152548",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean",
-        "AustrianLawLean/Fragen/Stufenbau.lean"
+        "AustrianLawLean/Fragen/Stufenbau.lean",
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
     {
@@ -19950,6 +19954,61 @@
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
       "notiz": "Nur Abs 7 zitiert (Übergang zu § 501, § 517 Abs 1, § 518 Abs 3 ab 2027-01-01: Entscheidung erster Instanz nach dem 31.12.2026)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "20",
+      "dokumentnummer": "NOR40260252",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "87",
+      "dokumentnummer": "NOR40139674",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "134",
+      "dokumentnummer": "NOR40263244",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 7"
+    },
+    {
+      "kurz": "BGBlG",
+      "gesetzesnummer": "20002988",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263272",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 1 Z 2"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "411",
+      "dokumentnummer": "NOR12020548",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
+      ],
+      "notiz": "Abs 1"
     }
   ],
   "judikatur": [
@@ -23847,6 +23906,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art139",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Auslegungsquellen.lean"
       ]
     }
   ],

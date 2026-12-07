@@ -85,7 +85,8 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   werden (FIFO-Verfahren).“ Kann der Steuerpflichtige den Bestand am 31. 12. 2010 (Aktien, Investmentfonds)
   bzw. 31. 3. 2012 (sonstige Wirtschaftsgüter, Derivate) „anhand geeigneter Dokumente (insbesondere
   Depotauszug) dokumentieren, kann eine Zuordnung durch den Steuerpflichtigen erfolgen“. Das Modell folgt
-  dem als Voreinstellung (`fifo_aus_altbestand`: zuerst der Altbestand); die Zuordnung bleibt Parameter
+  dem als Voreinstellung (`fifo_aus_altbestand`: zuerst der Altbestand), **gestützt nur auf eine Auslegungsquelle** (Richtlinie ohne Rang, siehe
+  `Grundlagen.Auslegungsquellen`; weder Wortlaut noch Rechtsprechung); die Zuordnung bleibt Parameter
   (`verkaufteAusAltbestand` im Fall 5.12), weil der Steuerpflichtige sie belegen kann. Eine Entscheidung
   eines Gerichts dazu fand sich nicht (RIS-Volltextsuche).
 * **Aktien und Investmentfonds haben 27,5 %, Anleihen und Immobilienfonds nur, wenn sie einem unbestimmten

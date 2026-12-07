@@ -54,7 +54,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Stiefkind dagegen ein Grundstück aus der Verlassenschaft (Rz 31), war das Verhältnis schon aufgelöst. Für
   den überlebenden Ehegatten („während aufrechter Ehe“) sagt die Richtlinie das nicht ausdrücklich; das
   Modell überträgt die Überlegung (Ehe und Schwägerschaft enden beide mit dem Tod) und nimmt ihn beim Erbfall
-  als begünstigt an.
+  als begünstigt an. Die Annahme für das Stiefkind ist **gestützt nur auf eine Auslegungsquelle** (Richtlinie ohne Rang,
+  `Grundlagen.Auslegungsquellen`), die für den überlebenden Ehegatten nur auf deren Übertragung.
 
 ## Befunde
 

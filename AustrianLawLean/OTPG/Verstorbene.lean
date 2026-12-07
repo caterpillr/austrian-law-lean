@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Auslegungsquellen
+
 /-!
 # Entnahme von Organen Verstorbener: Widerspruchslösung und Widerspruchsregister (§§ 5 bis 7 OTPG)
 
@@ -45,7 +47,7 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "OTPG §5"` und `ris.py judi
 "Organtransplantationsgesetz"` bei `Justiz`, `Vwgh` und `Vfgh`: jeweils 0 Treffer. Keine
 Rechtsprechung im RIS; die Anwendungen unten sind **Anwendung des Wortlauts**, nicht Rechtsprechung.
 
-Materialien: **ErläutRV 1935 BlgNR XXIV. GP** (`https://www.parlament.gv.at/dokument/XXIV/I/1935/fnameorig_271562.html`,
+**Gesetzesmaterialien** (Auslegungsquelle ohne Rang, `Grundlagen.Auslegungsquellen`, `Auslegungsart.materialien`): **ErläutRV 1935 BlgNR XXIV. GP** (`https://www.parlament.gv.at/dokument/XXIV/I/1935/fnameorig_271562.html`,
 Erläuterungen zu § 5): „Die Widerspruchslösung, wonach eine Organentnahme zu Transplantationszwecken nach dem Tod
 zulässig ist, sofern die/der Verstorbene oder deren/dessen gesetzlicher Vertreter ihr nicht zu Lebzeiten
 widersprochen hat, findet ihre Rechtsgrundlage nun unverändert in § 5 Abs. 1. […] Allerdings besteht für die
@@ -55,7 +57,8 @@ Erläuterungen nennen als Widersprechende nur die Verstorbene oder den Verstorbe
 zu Lebzeiten; Angehörige kommen nicht vor. Sie sagen aber nichts dazu, ob Angehörige eine mündliche Äußerung der
 oder des Verstorbenen wirksam weitergeben können.
 
-Verwaltungsinformation (kein Gesetz, keine Rechtsprechung, nicht bindend): Das Bundesministerium für Arbeit,
+**Informationsseite einer Behörde** (Auslegungsquelle ohne Rang, `Auslegungsart.informationsseite`; kein Gesetz, keine Rechtsprechung,
+nicht bindend, Entscheidung vom 7. 12. 2026 zu #47): Das Bundesministerium für Arbeit,
 Soziales, Gesundheit, Pflege und Konsumentenschutz schreibt auf `oesterreich.gv.at` (Seite „Widerspruch gegen
 die Organspende“, `https://www.oesterreich.gv.at/themen/gesundheit/organtransplantation/3/Seite.2510007.html`,
 letzte Aktualisierung 30. 7. 2026, am 6. 12. 2026 gelesen): „In Österreich wird ein Widerspruch gegen die
@@ -75,13 +78,15 @@ den Widerspruch als Botin/Bote überbringt.“
   Tod. Eine nach dem Tod von Angehörigen erklärte Ablehnung ändert im Modell nichts. Das ist
   ein **Schluss aus dem Wortlaut und dem Schweigen** des Gesetzes (es sagt nicht ausdrücklich, dass
   Angehörige keine Rolle spielen; die Erläuterungen nennen als Widersprechende nur die Verstorbene oder den
-  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer); im selben Sinn die Verwaltungsinformation
+  Verstorbenen und den gesetzlichen Vertreter zu Lebzeiten), ohne Rechtsprechung (RIS: keine Treffer); im selben Sinn die Informationsseite
   („Angehörige, die nicht gesetzlich zur Vertretung befugt sind, können keinen rechtswirksamen Widerspruch
   erheben“, „enge Widerspruchslösung“). Überbringen Angehörige eine
   mündliche Erklärung der oder des Verstorbenen als Botin oder Bote, ist es eine Erklärung der oder des
-  Verstorbenen, die den Ärzten vorliegt (`muendliche_erklaerung_ueber_angehoerige`, Quelle: Verwaltungsinformation
-  des Ministeriums, siehe oben, keine Rechtsprechung); nicht modelliert ist, wie die Ärztin oder der Arzt die
-  Echtheit prüft.
+  Verstorbenen, die den Ärzten vorliegt (`muendliche_erklaerung_ueber_angehoerige`). **Diese Annahme ist gestützt nur auf eine
+  Auslegungsquelle (Informationsseite des Ministeriums, siehe oben)**, nicht auf Wortlaut, Materialien oder Rechtsprechung
+  (`boten_annahme_nur_auslegung`, `Grundlagen.Auslegungsquellen.Gruendung.nurAuslegung`); der Wortlaut des § 5 Abs 1 Satz 3 und die
+  Erläuterungen sagen dazu nichts. Der Schluss, dass Angehörige selbst nichts bewirken, steht dagegen auf Wortlaut, Schweigen und
+  Materialien (`angehoerige_annahme_nicht_nur_auslegung`). Nicht modelliert ist, wie die Ärztin oder der Arzt die Echtheit prüft.
 * **Minderjährige (`vertreter_widerspruch_wirkt`):** Der Wortlaut nennt kein Mindestalter und
   schränkt den gesetzlichen Vertreter nicht auf Minderjährige ein. Nach dem Wortlaut wirkt die
   Erklärung des Vertreters vor dem Tod, wenn sie vorliegt oder eingetragen ist. Ob sie auch bei einer
@@ -112,7 +117,7 @@ dass das Organ medizinisch geeignet ist.
 * Die Todesfeststellung selbst (Kriterien, etwa Hirntod): § 5 Abs 2 sagt nur, dass eine Ärztin oder
   ein Arzt „den eingetretenen Tod festgestellt hat“. Die Kriterien stehen nicht im OTPG.
 * Wie die Ärztin oder der Arzt prüfen muss, ob eine überbrachte Erklärung echt ist und „vorliegt“ (Beweisfragen);
-  dass eine mündliche, über Angehörige überbrachte Erklärung zählt, steht nur in der Verwaltungsinformation.
+  dass eine mündliche, über Angehörige überbrachte Erklärung zählt, steht nur auf der Informationsseite (Auslegungsquelle ohne Rang).
 * Wer „gesetzlicher Vertreter“ ist (Eltern, Erwachsenenvertreter) und ob dessen Widerspruch bei
   Volljährigen ohne Entscheidungsfähigkeit gilt; wer das Register-Formular unterfertigt, wenn ein
   Vertreter handelt (§ 6 Abs 2 Satz 2).
@@ -216,15 +221,46 @@ theorem angehoerige_ohne_wirkung (e : Entnahme) (b : Bool) :
     { e with widerspruch := { e.widerspruch with vonAngehoerigen := b } }.ergebnis = e.ergebnis := by
   simp [Entnahme.ergebnis, Widerspruch.wirksam]
 
-/-- Zuordnung im Modell (Verwaltungsinformation des Ministeriums, keine Rechtsprechung): Überbringen
-    Angehörige die mündliche Erklärung der oder des Verstorbenen (Botin oder Bote), wird das als Erklärung der
-    oder des Verstorbenen gezählt, die den Ärzten vorliegt; die eigene Ablehnung der Angehörigen
-    (`angehoerige_ohne_wirkung`) wirkt nicht. Der Satz rechnet nur die Definition von `Widerspruch.wirksam`
-    aus; dass die Botenschaft so zu zählen ist, steht allein in der Verwaltungsinformation, der Satz belegt
-    es nicht. -/
+/-- Zuordnung im Modell, **gestützt nur auf eine Auslegungsquelle** (Informationsseite des Ministeriums; keine Rechtsprechung, kein
+    Wortlaut, keine Materialien; `boten_annahme_nur_auslegung`): Überbringen Angehörige die mündliche Erklärung der oder des
+    Verstorbenen (Botin oder Bote), wird das als Erklärung der oder des Verstorbenen gezählt, die den Ärzten vorliegt; die eigene
+    Ablehnung der Angehörigen (`angehoerige_ohne_wirkung`) wirkt nicht. Der Satz rechnet nur die Definition von
+    `Widerspruch.wirksam` aus; dass die Botenschaft so zu zählen ist, steht allein auf der Informationsseite, der Satz belegt es
+    nicht. -/
 theorem muendliche_erklaerung_ueber_angehoerige :
     ({ vomVerstorbenen := true, liegtAerztenVor := true } : Widerspruch).wirksam = true ∧
     ({ vonAngehoerigen := true } : Widerspruch).wirksam = false := by
+  decide
+
+open AustrianLawLean.Grundlagen.Auslegungsquellen in
+/-- Die Annahme hinter `muendliche_erklaerung_ueber_angehoerige`: Die Erklärung der oder des Verstorbenen, von Angehörigen als Boten
+    überbracht, zählt. Stütze: allein die Informationsseite des Ministeriums (`Auslegungsart.informationsseite`). -/
+def botenAnnahme : Annahme :=
+  { bezeichnung := "OTPG § 5 Abs 1: Erklärung über Boten zählt", stuetzen := [.auslegung .informationsseite] }
+
+open AustrianLawLean.Grundlagen.Auslegungsquellen in
+/-- Die Annahme hinter `angehoerige_ohne_wirkung`: Angehörige können nicht selbst widersprechen. Stützen: Wortlaut des § 5 Abs 1
+    Satz 3 (nennt nur die oder den Verstorbenen und den gesetzlichen Vertreter), Schluss aus dem Schweigen, Erläuterungen
+    (Gesetzesmaterialien) und Informationsseite. -/
+def angehoerigeAnnahme : Annahme :=
+  { bezeichnung := "OTPG § 5 Abs 1: Angehörige ohne Wirkung",
+    stuetzen := [.wortlaut, .schweigen, .auslegung .materialien, .auslegung .informationsseite] }
+
+open AustrianLawLean.Grundlagen.Auslegungsquellen in
+/-- **Ausweis:** Die Boten-Annahme beruht nur auf einer Auslegungsquelle; die Annahme, dass Angehörige selbst nichts bewirken,
+    nicht. `ausgewiesen` listet nur die erste. Die Informationsseite bindet weder Gerichte noch Rechtsunterworfene und hat keinen
+    Rang (`auslegung_ohne_rang`). -/
+theorem boten_annahme_nur_auslegung :
+    botenAnnahme.gruendung = .nurAuslegung ∧ angehoerigeAnnahme.gruendung = .nichtNurAuslegung ∧
+    ausgewiesen [botenAnnahme, angehoerigeAnnahme] = [botenAnnahme.bezeichnung] ∧
+    (Grundlage.auslegung informationsseiteMinisterium).rang? = none ∧
+    bindung informationsseiteMinisterium .gericht false false = .bindetNicht := by
+  decide
+
+open AustrianLawLean.Grundlagen.Auslegungsquellen in
+/-- Gegenstück zu `boten_annahme_nur_auslegung`: Die Annahme „Angehörige ohne Wirkung“ ist nicht nur auf Auslegungsquellen
+    gestützt. -/
+theorem angehoerige_annahme_nicht_nur_auslegung : angehoerigeAnnahme.gruendung = .nichtNurAuslegung := by
   decide
 
 /-- Befund: Auch bei einer minderjährigen Person wirkt die Erklärung des gesetzlichen Vertreters vor

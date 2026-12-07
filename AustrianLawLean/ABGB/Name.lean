@@ -78,7 +78,8 @@ Keine brauchbare Rechtsprechung zum heutigen Wortlaut; das Modell setzt nur den 
   ErläutRV 2004 BlgNR XXIV. GP (KindNamRÄG 2013) zu § 93b: „Das Wort „einmalig“ ist dabei in Beziehung auf
   einen Tatbestand und nicht numerisch zu verstehen.“ Die Wiederannahme
   nach Auflösung der Ehe (§ 93a Abs 2) gilt im Modell danach als eigener Tatbestand (Auslegung des
-  Erlasses, nicht ausdrücklich gesagt; Rechtsprechung fehlt). Beim Kind ist sie nur bei einem der Anlässe des § 157 Abs 2 möglich.
+  Erlasses, nicht ausdrücklich gesagt; Rechtsprechung fehlt; **gestützt nur auf Auslegungsquellen** ohne Rang, Erlass und
+  Erläuterungen, siehe `Grundlagen.Auslegungsquellen`). Beim Kind ist sie nur bei einem der Anlässe des § 157 Abs 2 möglich.
 
 **Annahmen:** Ein Name ist die Liste seiner Teile (Bindestrichnamen und getrennte Namen sind gleich
 behandelt). „Der gesamte Name oder dessen Teile“ heißt im Modell: eine nichtleere Auswahl verschiedener
