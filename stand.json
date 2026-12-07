@@ -3162,7 +3162,8 @@
       "nummer": "2",
       "dokumentnummer": "NOR40254708",
       "bekannt": [
-        "NOR40281605"
+        "NOR40281605",
+        "NOR40281630"
       ],
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
@@ -8796,7 +8797,9 @@
       ],
       "notiz": "gilt laut RIS bis 31.12.2028 (Abs 5 aufgehoben durch BGBl I 25/2025); NOR40272240 ab 2029-01-01: Abs 1 bis 4 wörtlich gleich, Abs 5 (Notar oder Rechtsanwalt vor allem bei vorwiegend Rechtskenntnissen) kehrt zurück (§ 1503 Abs 27, NOR40279769; bis 31.12.2028 steht der Inhalt in § 275 Abs 1, NOR40269690, ab 2029 NOR40272241); das Modell nutzt Abs 1 bis 4, Modell unverändert",
       "bekannt": [
-        "NOR40272240"
+        "NOR40272240",
+        "NOR40269690",
+        "NOR40272241"
       ]
     },
     {
@@ -9071,6 +9074,9 @@
       "dateien": [
         "AustrianLawLean/Faelle/RaufereiDiversion.lean",
         "AustrianLawLean/StPO/Diversion.lean"
+      ],
+      "bekannt": [
+        "NOR40281256"
       ],
       "befristet": "2028-12-31",
       "notiz": "Tritt mit Ablauf des 31.12.2028 außer Kraft (§ 514 Abs 35, NOR40281256: „§ 31 Abs. 6 Z 3 und § 199 in der Fassung des Bundesgesetzes BGBl. I Nr. 121/2016 treten mit Ablauf des 31. Dezember 2028 außer Kraft.“), ebenso §§ 209a und 209b (§ 514 Abs 50); im RIS keine Folgefassung ab 2029. Im Modell nur als „nicht modelliert“ (gerichtliche Diversion nach Anklage) erwähnt"

@@ -18,7 +18,9 @@ Das Gericht erlässt auf Tinas Klage (Zustellung des Zahlungsbefehls an Karl am 
 Zahlungsbefehl, Karl erhebt rechtzeitig Einspruch. Die beiden schließen keinen
 Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (im Sachverhalt vorgegeben)
 betragen 1 500 Euro, davon 436 Euro Pauschalgebühr, Karls sonstige Kosten 1 200 Euro. Das Urteil ist vom
-15. Oktober 2026 (Annahme, der Fall rechnet sonst mit Tageszahlen) und wird Karl am Tag 200 zugestellt. Karl hat nach Abzug des
+15. Oktober 2026 (Annahme, der Fall rechnet sonst mit Tageszahlen; passend zu den 436 Euro Pauschalgebühr, die erst
+für Gebührenpflichten ab dem 1. August 2026 gelten, die Klage also nicht vor diesem Tag; Zustellung des Zahlungsbefehls am Tag 100 danach;
+das Datum der Entscheidung ist das Urteilsdatum, nicht der Tag der Zustellung) und wird Karl am Tag 200 zugestellt. Karl hat nach Abzug des
 Unterhalts nur 100 Euro frei (Mittel 1 000 Euro, notwendiger Unterhalt für ihn und seine Familie, hier
 angenommen, 900 Euro) und will berufen; er beantragt Verfahrenshilfe samt Beigebung eines Anwalts, der
 Bescheid über die Bestellung wird dem Anwalt am Tag 215 zugestellt. Die Berufungskosten schätzt er auf
