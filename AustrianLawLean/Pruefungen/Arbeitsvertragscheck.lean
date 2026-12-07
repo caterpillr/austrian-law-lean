@@ -140,7 +140,11 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
 * Die gesetzliche Höchstbeitragsgrundlage je Kalendertag (§ 108 Abs 3 ASVG, Modul `ASVG.Beitragsgrundlage`)
   nimmt der Prüfer aus den Kundmachungen (je Art 1 § 1 Z 2): 2015 155,00 Euro (BGBl. II Nr. 288/2014), 2016
   162,00 Euro (BGBl. II Nr. 417/2015), 2026 231,00 Euro (BGBl. II Nr. 263/2025); für andere Abschlussjahre wurde
-  keine gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`). Welches Jahr
+  keine gelesen und die Entgeltgrenze ist dann nicht prüfbar (`Hinweis.entgeltgrenzeUnbekannt`). Für 2027
+  steht nach § 108 Abs 3 ASVG in der Fassung ab 1. Jänner 2027 (`NOR40279633`) nur die Formel (231 Euro mal
+  Aufwertungszahl 2027, plus 5 Euro, auf volle Euro gerundet; `ASVG.Beitragsgrundlage.hbg2027Euro`); die
+  Aufwertungszahl 2027 ist am 7. Dezember 2026 in keiner Kundmachung im RIS (die Verordnung für 2027 fehlt),
+  deshalb bleibt 2027 hier `none`, nie hochgerechnet (Issue #114). Welches Jahr
   maßgeblich ist, sagt das Gesetz nicht (es spricht vom Entgelt des letzten Monats des Arbeitsverhältnisses); der
   Prüfer nimmt das Jahr des Abschlusses (Annahme, `Hinweis.entgeltLetzterMonat`).
 
@@ -281,7 +285,9 @@ def entgeltFaktor (abschluss : Datum) : Nat := if ab2015 abschluss then 20 else 
 
 /-- Die tägliche Höchstbeitragsgrundlage nach § 108 Abs 3 ASVG in Cent für das Jahr, soweit sie in einer
     Kundmachung im RIS gelesen wurde: 2015 (BGBl. II Nr. 288/2014, Art 1 § 1 Z 2: 155,00 Euro), 2016
-    (BGBl. II Nr. 417/2015: 162,00 Euro), 2026 (BGBl. II Nr. 263/2025: 231,00 Euro). Andere Jahre: `none`. -/
+    (BGBl. II Nr. 417/2015: 162,00 Euro), 2026 (BGBl. II Nr. 263/2025: 231,00 Euro). Andere Jahre: `none`;
+    für 2027 fehlt die Kundmachung der Aufwertungszahl (§ 108 Abs 3 ASVG ab 1. Jänner 2027, `NOR40279633`),
+    der Betrag wird nicht hochgerechnet. -/
 def hbgTagFuer : Nat → Option Nat
   | 2015 => some 15500
   | 2016 => some 16200

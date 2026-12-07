@@ -3,7 +3,13 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 /-!
 # Dienstgeberbeitrag zum Familienlastenausgleichsfonds (§ 41 FLAG 1967)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. FLAG 1967 § 41 (`NOR40279689`).
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. FLAG 1967 § 41 (`NOR40279689`). Ab 1. Jänner 2028 gilt
+die Fassung `NOR40279691`: Abs 4 lit f ist aufgehoben („Anm.: lit. f aufgehoben durch Art. 1 Z 2, BGBl. I
+Nr. 62/2026“), nach § 55 Abs 72 Z 2 FLAG (`NOR40280955`): „§ 39 Abs. 2 lit. b in der Fassung des genannten
+Bundesgesetzes tritt mit 1. Jänner 2028 in Kraft. Gleichzeitig tritt § 41 Abs. 4 lit. f außer Kraft.“ Das
+Modell wendet die Ausnahme für Personen ab dem 60. Lebensjahr daher nur bis zum Kalenderjahr 2027 an
+(`beitrag`, `ab_60_nur_bis_2027`); die Fassung vom 5. Dezember 2026 (`NOR40279689`) ist die Grundlage der
+übrigen Zitate.
 
 Zitate:
 * **§ 41 Abs 1 FLAG:** „Den Dienstgeberbeitrag haben alle Dienstgeber zu leisten, die im Bundesgebiet
@@ -42,8 +48,9 @@ Gesellschafter-Geschäftsführer folgt aus dem Wortlaut von Abs 2.
 * **Wie die Kommunalsteuer eine Freigrenze mit Sprung (`sprung_bei_1460`):** Bei 1 460 Euro 365 Euro
   Beitragsgrundlage, bei 1 460,01 Euro die ganze. Der Beitrag wächst trotzdem mit dem Lohn
   (`beitrag_monoton`).
-* **Ab dem Monat nach dem 60. Geburtstag fällt der Beitrag weg (`ab_60_kein_beitrag`).** Die
-  Kommunalsteuer kennt diese Ausnahme nicht.
+* **Bis 2027: Ab dem Monat nach dem 60. Geburtstag fällt der Beitrag weg (`ab_60_kein_beitrag`); ab 2028
+  nicht mehr (`ab_60_nur_bis_2027`).** Abs 4 lit f tritt mit 1. Jänner 2028 außer Kraft, derselbe Tag, an dem
+  der Satz auf 2,7 % sinkt. Die Kommunalsteuer kennt diese Ausnahme nie.
 * **Gesellschafter-Geschäftsführerin (`wesentlich_beteiligt_beitragspflichtig`):** Wer über 25 % beteiligt
   ist, ist eine an Kapitalgesellschaften beteiligte Person im Sinne des § 22 Z 2 EStG, also Dienstnehmerin
   nach Abs 2, und der Beitrag fällt auf den Bezug an, auch bei GSVG-Versicherung (das Gegenstück zur
@@ -51,7 +58,9 @@ Gesellschafter-Geschäftsführer folgt aus dem Wortlaut von Abs 2.
 
 **Annahmen:** Beitragsgrundlage in Cent je Kalendermonat; die übrigen Ausnahmen des Abs 4 sind
 ausgeklammert. Der Monat der Vollendung des 60. Lebensjahres ist ein Parameter (Monate als Zahlen).
-Beitrag in Cent, auf volle Cent abgerundet.
+Beitrag in Cent, auf volle Cent abgerundet. Die Ausnahme der lit f gilt für Arbeitslöhne bis Dezember 2027
+(Außerkrafttreten mit 1. Jänner 2028); das Kalenderjahr `jahr` ist der Stichtag (Annahme: der Arbeitslohn
+zählt zum Kalenderjahr, in dem der Kalendermonat liegt).
 
 ## Nicht modelliert
 
@@ -81,13 +90,16 @@ def grundlage (lohn : Nat) : Nat := if lohn ≤ 146000 then lohn - 109500 else l
 
 /-- § 41 Abs 4 lit f: Arbeitslöhne, die ab dem Kalendermonat gewährt werden, der dem Monat folgt,
     in dem das 60. Lebensjahr vollendet wurde, gehören nicht zur Beitragsgrundlage. Monate als
-    Zahlen; `monat60` ist der Monat der Vollendung des 60. Lebensjahres. -/
+    Zahlen; `monat60` ist der Monat der Vollendung des 60. Lebensjahres. Die Bestimmung gilt nur bis
+    31. Dezember 2027 (siehe `beitrag`). -/
 def befreitAlter (monat60 lohnmonat : Nat) : Bool := decide (monat60 < lohnmonat)
 
 /-- Der Dienstgeberbeitrag in Cent für einen Monat. `lohn` Arbeitslohn in Cent, `jahr` das
-    Kalenderjahr, `alterBefreit` ob lit f zutrifft. -/
+    Kalenderjahr, `alterBefreit` ob lit f zutrifft. Abs 4 lit f ist mit 1. Jänner 2028 außer Kraft
+    getreten (§ 55 Abs 72 Z 2 FLAG, `NOR40280955`): Ab dem Kalenderjahr 2028 mindert die Altersgrenze
+    die Beitragsgrundlage nicht mehr, `alterBefreit` wird dann nicht beachtet. -/
 def beitrag (jahr lohn : Nat) (alterBefreit : Bool) : Nat :=
-  if alterBefreit then 0 else grundlage lohn * satz jahr / 1000
+  if alterBefreit && decide (jahr < 2028) then 0 else grundlage lohn * satz jahr / 1000
 
 /-! ## Sätze -/
 
@@ -115,13 +127,25 @@ theorem beitrag_monoton (jahr : Nat) {a b : Nat} (h : a ≤ b) :
     beitrag jahr a false ≤ beitrag jahr b false := by
   have hg : grundlage a ≤ grundlage b := by
     unfold grundlage; split <;> split <;> omega
-  simp only [beitrag, Bool.false_eq_true, ite_false]
+  simp only [beitrag, Bool.false_and, Bool.false_eq_true, ite_false]
   exact Nat.div_le_div_right (Nat.mul_le_mul_right _ hg)
 
-/-- Ab dem Monat nach dem 60. Geburtstag entfällt der Beitrag. -/
-theorem ab_60_kein_beitrag (jahr lohn monat60 lohnmonat : Nat) (h : monat60 < lohnmonat) :
-    beitrag jahr lohn (befreitAlter monat60 lohnmonat) = 0 := by
-  simp [beitrag, befreitAlter, h]
+/-- Ab dem Monat nach dem 60. Geburtstag entfällt der Beitrag, solange lit f gilt (bis zum Kalenderjahr
+    2027). -/
+theorem ab_60_kein_beitrag (jahr lohn monat60 lohnmonat : Nat) (hj : jahr < 2028)
+    (h : monat60 < lohnmonat) : beitrag jahr lohn (befreitAlter monat60 lohnmonat) = 0 := by
+  simp [beitrag, befreitAlter, h, hj]
+
+/-- Ab dem Kalenderjahr 2028 (lit f außer Kraft) ändert die Altersgrenze nichts mehr: Der Beitrag
+    ist derselbe, ob die Person über 60 ist oder nicht. -/
+theorem ab_60_nur_bis_2027 (jahr lohn : Nat) (hj : 2028 ≤ jahr) (b : Bool) :
+    beitrag jahr lohn b = beitrag jahr lohn false := by
+  have : ¬ jahr < 2028 := by omega
+  simp [beitrag, this]
+
+/-- Beispiel (Nicht-Leerheit): 4 000 Euro Monatsbezug einer Person über 60: im Jahr 2027 kein Beitrag, im
+    Jahr 2028 der volle Beitrag von 108 Euro. -/
+example : beitrag 2027 400000 true = 0 ∧ beitrag 2028 400000 true = 10800 := by decide
 
 /-- Im Monat der Vollendung selbst gilt die Ausnahme noch nicht. -/
 example : befreitAlter 100 100 = false ∧ befreitAlter 100 101 = true := by decide

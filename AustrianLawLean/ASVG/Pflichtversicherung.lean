@@ -129,6 +129,12 @@ Parameter.
 * Die Ausschlussgründe des § 123 Abs 9 und 10 ASVG bei § 19a, die Selbstversicherung nach § 18a
   (behindertes Kind), die Weiterversicherung nach § 17.
 * Die Grenze ab 2028: § 5 Abs 2 Satz 2 gilt dann wieder; die Aufwertung 2028 steht noch nicht fest.
+* Die Fassung ab 1. April 2027 (`NOR40281281`, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller und Zustellerinnen
+  von Zeitungen und sonstigen Druckwerken) ist als Ausnahme von der Vollversicherung aufgehoben (Anmerkung im
+  RIS: „Z 18 aufgehoben durch VfGH, BGBl. I Nr. 89/2026“). Das Modell nennt die sonstigen Ausnahmen
+  nur als Parameter (`sonstigeAusnahme`), ohne einzelne Ziffern: Es ändert sich daher nichts im Modell;
+  für Beschäftigungen ab dem 1. April 2027 darf `sonstigeAusnahme` wegen Z 18 nicht mehr gesetzt werden.
+  Abs 2 (Geringfügigkeitsgrenze) und Abs 3 bleiben im Wortlaut gleich.
 
 Keine Rechtsauskunft. Siehe README.
 -/

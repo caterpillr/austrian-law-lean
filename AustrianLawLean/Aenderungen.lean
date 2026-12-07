@@ -6,6 +6,11 @@ import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.Pruefungen.Mietvertrag
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.BEinstG.Beschaeftigungspflicht
+import AustrianLawLean.AlVG.Weiterbildungsgeld
+import AustrianLawLean.FLAG.Dienstgeberbeitrag
+import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -37,6 +42,17 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * KFG § 57a Abs 3: geltende Fassung bis 18. Mai 2027 (`NOR40279590`) vs. bereits kundgemachte
   Fassung ab 19. Mai 2027 (`NOR40279608`, BGBl. I Nr. 79/2026) samt Übergangsbestimmung § 132
   Abs 37 (`NOR40279611`)
+* ASVG § 108 Abs 3: Fassung bis 31. Dezember 2026 (`NOR40248131`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40279633`, BGBl. I Nr. 62/2026) samt § 824 Abs 2 (`NOR40279637`)
+* ASVG § 51 Abs 7: Fassung bis 31. Dezember 2026 (`NOR40264337`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40280816`, BGBl. I Nr. 88/2026) samt § 828 Abs 1 (`NOR40280818`)
+* Ausgleichstaxe nach BEinstG § 9 Abs 2: Verordnung für 2026 (`NOR40273186`, BGBl. II Nr. 280/2025) vs.
+  Verordnung für 2027 (BGBl. II Nr. 360/2026, im konsolidierten RIS noch ohne `NOR`-Nummer)
+* AlVG §§ 26, 26a: Fassung bis 31. März 2025 (`NOR40182408`, `NOR40190607`) vs. keine Fassung ab
+  1. April 2025 (§ 80 Abs 19, `NOR40280227`; erstmals in `NOR40268880` ab 19. März 2025,
+  BGBl. I Nr. 7/2025)
+* FLAG § 41 Abs 4 lit f: Fassung bis 31. Dezember 2027 (`NOR40279689`) vs. Fassung ab 1. Jänner 2028
+  (`NOR40279691`) samt § 55 Abs 72 Z 2 (`NOR40280955`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -264,6 +280,160 @@ theorem test_kfg_57a_2027 :
     KFG.Begutachtung.fristgerecht .ab19Mai2027 .z3PkwMotorrad (-4) = true ∧
     KFG.Begutachtung.begutachtungsjahre .bis18Mai2027 .z1Kraftfahrzeug 3 = [1, 2, 3] ∧
     KFG.Begutachtung.begutachtungsjahre .ab19Mai2027 .z1Kraftfahrzeug 3 = [1, 2, 3] := by
+  decide
+
+/-! ## ASVG § 108 Abs 3 (Höchstbeitragsgrundlage ab 1. Jänner 2027, BGBl. I Nr. 62/2026)
+
+Fassung bis 31. Dezember 2026 (`NOR40248131`), Satz 2: „Für jedes Folgekalenderjahr ergibt sich die
+Höchstbeitragsgrundlage aus der Vervielfachung der letztgültigen Höchstbeitragsgrundlage mit der
+Aufwertungszahl des jeweiligen Folgekalenderjahres.“
+
+Fassung ab 1. Jänner 2027 (`NOR40279633`), Satz 1: „Im Jahr 2027 beläuft sich die Höchstbeitragsgrundlage
+für den Kalendertag auf 231 Euro, vervielfacht mit der Aufwertungszahl für das Jahr 2027 und zuzüglich von
+5 Euro.“ Inkrafttreten: § 824 Abs 2 (`NOR40279637`): „§ 32a Abs. 4, § 44 Abs. 1 Z 13 lit. b, § 49 Abs. 3 Z 31,
+§ 108 Abs. 3 und § 459f in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten
+mit 1. Jänner 2027 in Kraft.“ Die Verordnung über Aufwertung und Anpassung für 2026 (BGBl. II Nr. 263/2025) gilt
+nur bis 31. Dezember 2026; die Aufwertungszahl 2027 ist am 7. Dezember 2026 nicht kundgemacht.
+-/
+
+/-- Änderungstest 9 (ASVG § 108 Abs 3 ab 1.1.2027, `NOR40248131` vs. `NOR40279633`): Die
+    Höchstbeitragsgrundlage 2027 ist bei jeder Aufwertungszahl genau 5 Euro höher als nach der bisherigen
+    Regel (231 Euro mal Aufwertungszahl); bei Aufwertungszahl 1,050 sind es 248 statt 243 Euro. Der Betrag
+    2026 (231 Euro) bleibt für Stichtage bis 31.12.2026 (`hbgTag2026`); für 2027 gibt es ohne
+    kundgemachte Aufwertungszahl keinen Betrag im Modell (`hbgTagFuer 2027 = none` im
+    Arbeitsvertrags-Check, nichts hochgerechnet). -/
+theorem test_asvg_108_hbg_2027 :
+    ASVG.Beitragsgrundlage.hbgFolgejahrEuro 231 1050 = 243 ∧
+    ASVG.Beitragsgrundlage.hbg2027Euro 1050 = 248 ∧
+    (∀ az, ASVG.Beitragsgrundlage.hbg2027Euro az =
+      ASVG.Beitragsgrundlage.hbgFolgejahrEuro 231 az + 5) ∧
+    ASVG.Beitragsgrundlage.hbgTag2026 = 23100 ∧
+    Pruefungen.Arbeitsvertragscheck.hbgTagFuer 2026 = some 23100 ∧
+    Pruefungen.Arbeitsvertragscheck.hbgTagFuer 2027 = none := by
+  refine ⟨by decide, by decide, ASVG.Beitragsgrundlage.hbg2027_ist_alt_plus_5, rfl, rfl, rfl⟩
+
+/-! ## ASVG § 51 Abs 7 (Pensionsversicherungsbeitrag neben der Pension, ab 1. Jänner 2027, BGBl. I Nr. 88/2026)
+
+Fassung bis 31. Dezember 2026 (`NOR40264337`): „Abweichend von Abs. 3 Z 2 ist für Personen, deren
+Alterspension sich wegen Aufschubes der Geltendmachung des Anspruches erhöht (§ 261c, § 5 Abs. 4 APG), für
+jeden für diese Erhöhung zu berücksichtigenden Monat die Hälfte des auf den Dienstgeber und die
+versicherte Person entfallenden Beitragsteiles aus Mitteln der Pensionsversicherung zu zahlen.“
+
+Fassung ab 1. Jänner 2027 (`NOR40280816`): „Abweichend von Abs. 3 Z 2 ist für Personen, 1. deren
+Alterspension sich wegen Aufschubes der Geltendmachung des Anspruches erhöht (§ 261c, § 5 Abs. 4 APG),
+für jeden für diese Erhöhung zu berücksichtigenden Monat oder 2. die neben dem Bezug einer
+Pensionsleistung aus eigener Pensionsversicherung ab dem Monatsersten nach Erreichung des
+Regelpensionsalters eine die Pflichtversicherung nach diesem Bundesgesetz begründende Erwerbstätigkeit
+ausüben, der auf die versicherte Person entfallende Beitragsteil aus Mitteln der Pensionsversicherung
+zu zahlen.“ Inkrafttreten: § 828 Abs 1 (`NOR40280818`): „§ 51 Abs. 7 und § 79c samt Überschrift in der
+Fassung des Bundesgesetzes BGBl. I Nr. 88/2026 treten mit 1. Jänner 2027 in Kraft.“
+-/
+
+/-- ASVG § 51 Abs 3 Z 2 und Abs 7 in der Fassung bis 31. Dezember 2026 (`NOR40264337`): Beitragsteile in
+    Cent, die die versicherte Person und der Dienstgeber selbst zahlen. Bei einer aufgeschobenen
+    Alterspension (`aufschub`) trägt die Pensionsversicherung die Hälfte beider Teile (hier abgerundet,
+    das Gesetz regelt die Rundung nicht, Annahme); sonst zahlen beide ihren ganzen Teil. -/
+def pvSelbstBis2026 (aufschub : Bool) (bgl : Nat) : Nat × Nat :=
+  if aufschub then
+    (ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDn -
+       ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDn / 2,
+     ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDg -
+       ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDg / 2)
+  else
+    (ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDn,
+     ASVG.Beitragsgrundlage.beitrag bgl ASVG.Beitragsgrundlage.pvDg)
+
+/-- Änderungstest 10 (ASVG § 51 Abs 7 ab 1.1.2027, `NOR40264337` vs. `NOR40280816`): Bei einer
+    Beitragsgrundlage von 4 000 Euro im Monat zahlte eine Person, die neben einer Pension ab dem
+    Regelpensionsalter arbeitet (Z 2, keine Aufschubpension), bis 2026 410 Euro Pensionsversicherungsbeitrag
+    selbst; ab 2027 nichts, die Pensionsversicherung zahlt die 410 Euro. Bei aufgeschobener Pension (Z 1)
+    zahlte die Person bis 2026 205 Euro und ihr Dienstgeber 251 Euro; ab 2027 zahlt die Person nichts
+    und der Dienstgeber nach dem Wortlaut seinen vollen Teil von 502 Euro (Lesart: Abs 7 nennt nur den
+    Teil der versicherten Person). Ohne Abs 7 ändert sich nichts. -/
+theorem test_asvg_51_abs7_2027 :
+    pvSelbstBis2026 false 400000 = (41000, 50200) ∧
+    pvSelbstBis2026 true 400000 = (20500, 25100) ∧
+    ASVG.Beitragsgrundlage.pvTragung2027 true 400000 = ⟨0, 41000, 50200⟩ ∧
+    ASVG.Beitragsgrundlage.pvTragung2027 false 400000 = ⟨41000, 0, 50200⟩ := by
+  decide
+
+/-! ## Ausgleichstaxe nach BEinstG § 9 Abs 2 (Kalenderjahr 2027, BGBl. II Nr. 360/2026)
+
+Verordnung für 2026 (`NOR40273186`, BGBl. II Nr. 280/2025, Art. 1): „[…] beträgt für das Kalenderjahr 2026
+für jede einzelne Person, die zu beschäftigen wäre, für Dienstgeber:innen mit 25 bis 99 Dienstnehmer:innen
+monatlich 344 Euro, für Dienstgeber:innen mit 100 bis 399 Dienstnehmer:innen monatlich 485 Euro und für
+Dienstgeber:innen mit 400 oder mehr Dienstnehmer:innen monatlich 512 Euro“ (außer Kraft mit Ablauf des
+31. Dezember 2026).
+
+Verordnung für 2027 (BGBl. II Nr. 360/2026, ausgegeben am 4. Dezember 2026): „[…] beträgt für das
+Kalenderjahr 2027 für jede einzelne Person, die zu beschäftigen wäre, für Dienstgeber:innen mit 25 bis 99
+Dienstnehmer:innen monatlich 356 Euro, für Dienstgeber:innen mit 100 bis 399 Dienstnehmer:innen monatlich
+501 Euro und für Dienstgeber:innen mit 400 oder mehr Dienstnehmer:innen monatlich 529 Euro.“
+-/
+
+/-- Änderungstest 11 (Ausgleichstaxe 2026 vs. 2027, `NOR40273186` vs. BGBl. II Nr. 360/2026): Die Taxe
+    je fehlender Person steigt in jeder Stufe (344, 485, 512 auf 356, 501, 529 Euro). Ein Betrieb mit 120
+    Dienstnehmern ohne begünstigte Person (vier fehlen) zahlt 2026 monatlich 1 940 Euro, 2027 2 004 Euro; ein
+    Betrieb mit 30 Dienstnehmern (eine Person fehlt) 344 Euro, dann 356 Euro; ein Betrieb mit 400
+    Dienstnehmern (16 fehlen) 8 192 Euro, dann 8 464 Euro. Für 2028 gibt es noch keinen Betrag (`none`). -/
+theorem test_ausgleichstaxe_2027 :
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2026 ⟨120, []⟩ = some 194000 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2027 ⟨120, []⟩ = some 200400 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2026 ⟨30, []⟩ = some 34400 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2027 ⟨30, []⟩ = some 35600 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2026 ⟨400, []⟩ = some 819200 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2027 ⟨400, []⟩ = some 846400 ∧
+    BEinstG.Beschaeftigungspflicht.taxeMonatCent 2028 ⟨120, []⟩ = none := by
+  decide
+
+/-! ## AlVG §§ 26 und 26a (Weiterbildungsgeld und Bildungsteilzeitgeld, außer Kraft seit 1. April 2025)
+
+Fassung bis 31. März 2025 (`NOR40182408`, `NOR40190607`): § 26 Abs 1 Einleitung: „Personen, die eine
+Bildungskarenz gemäß § 11 oder eine Freistellung gegen Entfall des Arbeitsentgeltes gemäß § 12 AVRAG in
+Anspruch nehmen und die Anwartschaft auf Arbeitslosengeld erfüllen, gebührt für die vereinbarte Dauer ein
+Weiterbildungsgeld in der Höhe des Arbeitslosengeldes, mindestens jedoch in der Höhe von 14,53 Euro
+täglich, bei Erfüllung der nachstehenden Voraussetzungen:“
+
+Ab 1. April 2025 keine Fassung im RIS (Abfrage mit `--datum 2025-04-01`: „Nichts gefunden“); § 80 Abs 19
+(`NOR40280227`, erstmals in `NOR40268880` ab 19. März 2025, BGBl. I Nr. 7/2025): „Die §§ 26 und 26a jeweils
+samt Überschrift treten mit Ablauf des 31. März 2025 außer Kraft.“ Übergangsrecht § 81 Abs 19
+(`NOR40269865`): „§ 26 und § 26a gelten für Personen, deren Bezug von Weiterbildungsgeld oder von
+Bildungsteilzeitgeld spätestens am 31. März 2025 begonnen hat, für die verbleibende, zuerkannte
+Bezugsdauer weiter.“
+-/
+
+/-- Änderungstest 12 (AlVG §§ 26, 26a, Stichtag 1.4.2025, `NOR40182408` vs. keine Fassung, § 80 Abs 19 und
+    § 81 Abs 19): Für einen Zeitraum bis 31. März 2025 gilt das alte Recht; ab 1. April 2025 gilt es nur
+    noch nach Übergangsrecht (Bezug spätestens am 31. März 2025 begonnen), sonst gibt es nur die
+    Weiterbildungsbeihilfe als Kann-Leistung (`nurBeihilfe`), auch ab 2027. -/
+theorem test_alvg_26_aufgehoben_2025 :
+    AlVG.Weiterbildungsgeld.rechtslage ⟨2025, 3, 31⟩ {} = .altesRecht ∧
+    AlVG.Weiterbildungsgeld.rechtslage ⟨2025, 4, 1⟩ {} = .nurBeihilfe ∧
+    AlVG.Weiterbildungsgeld.rechtslage ⟨2025, 4, 1⟩ { bezugBegonnen := some ⟨2025, 3, 15⟩ } =
+      .uebergangsrecht ∧
+    AlVG.Weiterbildungsgeld.rechtslage ⟨2027, 1, 1⟩ {} = .nurBeihilfe ∧
+    AlVG.Weiterbildungsgeld.anwendbar .altesRecht = true ∧
+    AlVG.Weiterbildungsgeld.anwendbar .nurBeihilfe = false := by
+  decide
+
+/-! ## FLAG § 41 Abs 4 lit f (Wegfall der Altersausnahme ab 1. Jänner 2028, BGBl. I Nr. 62/2026)
+
+Fassung bis 31. Dezember 2027 (`NOR40279689`): „f) Arbeitslöhne von Personen, die ab dem Kalendermonat
+gewährt werden, der dem Monat folgt, in dem sie das 60. Lebensjahr vollendet haben,“ gehören nicht zur
+Beitragsgrundlage. Fassung ab 1. Jänner 2028 (`NOR40279691`): lit f ist aufgehoben. Inkrafttreten:
+§ 55 Abs 72 Z 2 (`NOR40280955`): „§ 39 Abs. 2 lit. b in der Fassung des genannten Bundesgesetzes tritt mit
+1. Jänner 2028 in Kraft. Gleichzeitig tritt § 41 Abs. 4 lit. f außer Kraft.“
+-/
+
+/-- Änderungstest 13 (FLAG § 41 Abs 4 lit f ab 1.1.2028, `NOR40279689` vs. `NOR40279691`): Bei 4 000 Euro
+    Monatsbezug einer Person über 60 beträgt der Dienstgeberbeitrag 2027 nichts (lit f) und ab 2028 volle
+    108 Euro (2,7 % des Bezugs, lit f weggefallen); bei einer Person unter 60 sinkt er von 148 Euro (2027:
+    3,7 %) auf 108 Euro (2028). -/
+theorem test_flag_41_lit_f_2028 :
+    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 true = 0 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true = 10800 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false = 14800 ∧
+    FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false = 10800 := by
   decide
 
 end AustrianLawLean.Aenderungen

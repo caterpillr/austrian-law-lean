@@ -356,7 +356,9 @@ def stand(pfad: str, speichern: bool) -> int:
         else:
             f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat(), land)
         if f_ is None:
-            meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
+            # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
+            if not (n.get("ausser_kraft") and n["ausser_kraft"] < heute.isoformat()):
+                meldungen.append("gilt heute nicht mehr (aufgehoben oder umnummeriert?)")
         elif f_["nor"] not in bekannt:
             meldungen.append(f'neue geltende Fassung {f_["nor"]} ab {f_["ab"]} ({f_["kundmachung"]})')
         # Angekündigte Fassungen: der Kette der Außerkrafttretensdaten folgen (höchstens fünf Schritte).

@@ -41,7 +41,9 @@ Das Behinderteneinstellungsgesetz hat drei Teile, die hier zusammenkommen: die B
 * **Ohne Cem und Dora (`variante_ohne_cem_und_dora`):** Es bleiben 129 Dienstnehmer, zwei begünstigte, die
   Pflichtzahl ist (129 − 2) / 25 = 5, angerechnet werden 3, es fehlen 2 Personen. Für 2026 sind das
   mit 485 Euro (Stufe 100 bis 399 Dienstnehmer) 970 Euro im Monat, über zwölf Monate 11 640 Euro.
-  Für 2027 steht im Gesetz noch kein Betrag; das Modell rechnet nichts hoch (`none`).
+  Für das Kalenderjahr 2027 gilt die Verordnung BGBl. II Nr. 360/2026 (kundgemacht am 4. Dezember 2026):
+  501 Euro je Person und Monat, also 1 002 Euro im Monat und 12 024 Euro über zwölf Monate. Für 2028
+  steht noch kein Betrag; das Modell rechnet nichts hoch (`none`).
 * **Aigner ist geschützt (`aigner_kuendigung`):** Er ist seit mehr als vier Jahren im Betrieb (das
   Dienstverhältnis wurde nach 2010 begründet, sonst gälten nur sechs Monate, § 27 Abs 8), begünstigt und
   kein Betriebsratsmitglied, § 8 Abs 2 bis 4 gelten. Ohne vorherige Zustimmung des
@@ -67,7 +69,9 @@ Das Behinderteneinstellungsgesetz hat drei Teile, die hier zusammenkommen: die B
 RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 BEinstG § 1 (`NOR12116769`), § 2 (`NOR40149374`), § 4 (`NOR40066768`), § 5 (`NOR12096100`), § 9
 (`NOR40124735`), § 3 (`NOR40066767`), § 7b (`NOR40151328`), § 7f (`NOR40151330`), § 7k (`NOR40157306`), § 8
-(`NOR40232282`); Verordnung BGBl. II Nr. 280/2025 (`NOR40273186`); AngG § 20; EStG § 35.
+(`NOR40232282`); Verordnung BGBl. II Nr. 280/2025 (`NOR40273186`, Ausgleichstaxe 2026); Verordnung
+BGBl. II Nr. 360/2026 (Ausgleichstaxe 2027, Wortlaut im Modul `BEinstG.Beschaeftigungspflicht`); AngG § 20;
+EStG § 35.
 
 ## Nicht modelliert
 
@@ -118,13 +122,16 @@ theorem quote_uebererfuellt :
 
 /-- Teil 2: Ohne Cem und Dora: Pflichtzahl (129 − 2) / 25 = 5, angerechnet 3, es fehlen 2, Stufe 100
     bis 399, 2026 je 485 Euro: 970 Euro (97 000 Cent) im Monat, 11 640 Euro (1 164 000 Cent) im Jahr.
-    Für 2027 gibt das Modell keine Zahl. -/
+    Für 2027 je 501 Euro: 1 002 Euro (100 200 Cent) im Monat, 12 024 Euro (1 202 400 Cent) im Jahr; für
+    2028 gibt das Modell keine Zahl. -/
 theorem variante_ohne_cem_und_dora :
     firmaOhneCemUndDora.pflichtzahl = 5 ∧ angerechnet firmaOhneCemUndDora.behinderte = 3 ∧
     firmaOhneCemUndDora.fehlend = 2 ∧
     taxeMonatCent 2026 firmaOhneCemUndDora = some 97000 ∧
     taxeMonate 2026 (List.replicate 12 firmaOhneCemUndDora) = some 1164000 ∧
-    taxeMonatCent 2027 firmaOhneCemUndDora = none := by
+    taxeMonatCent 2027 firmaOhneCemUndDora = some 100200 ∧
+    taxeMonate 2027 (List.replicate 12 firmaOhneCemUndDora) = some 1202400 ∧
+    taxeMonatCent 2028 firmaOhneCemUndDora = none := by
   decide
 
 /-- Aigners Dienstverhältnis: 72 Monate, begünstigt, schon vor Dienstbeginn festgestellt. -/

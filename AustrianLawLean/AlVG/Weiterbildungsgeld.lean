@@ -11,6 +11,11 @@ letzte Fassung, **Fassung vom 31. März 2025** (Abfrage mit `--datum 2025-03-31`
 (`NOR40182408`), § 26a (`NOR40190607`). Für Zeiträume danach gilt das Übergangsrecht in § 80 Abs 19
 (`NOR40280227`) und § 81 Abs 19 (`NOR40269865`), geltende Fassung am 5. Dezember 2026. Eine Abfrage
 beider Paragraphen mit `--datum 2025-04-01`, `2025-12-31` und `2027-06-01` ergibt „Nichts gefunden“.
+Die Bestimmung des § 80 Abs 19 AlVG steht erstmals in der Fassung `NOR40268880` (ab 19. März 2025,
+Kundmachungsstand BGBl. I Nr. 7/2025; die Fassung davor, bis 18. März 2025, `NOR40255760`, hat
+keinen Abs 19). Am 7. Dezember 2026 meldet `ris.py stand` die §§ 26 und 26a als „gelten heute nicht mehr“:
+Das ist dieser Stand, das Modell bildet ihn ab (`rechtslage`, `rechtslage_nach_aufhebung`, Test in
+`Aenderungen`); eine Änderung war für AP 106 nicht nötig.
 Die heutige Förderung ist die Weiterbildungsbeihilfe nach § 37e AMSG (politisch „Weiterbildungszeit“), siehe `AMSG.Weiterbildungsbeihilfe`.
 
 Zitate:

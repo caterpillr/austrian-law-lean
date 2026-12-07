@@ -111,7 +111,12 @@ ein Parameter (`Option`: kein Anspruch oder Betrag pro Tag).
   Aufwertung älterer Beitragsgrundlagen (§ 21 Abs 1) und die Aussparung einzelner Monate (Abs 1 Z 1 bis
   8), die Sonderregeln für Altersgruppen (§ 21 Abs 8), Zuverdienst (§ 21a).
 * Die Verlängerung der Bezugsdauer durch Maßnahmen (§ 18 Abs 4 bis 10) und Weiterbildungsgeld.
-* Die Ausnahmen des § 1 Abs 2 AlVG außer der Geringfügigkeit (als Parameter `sonstigeAusnahme`).
+* Die Ausnahmen des § 1 Abs 2 AlVG außer der Geringfügigkeit (als Parameter `sonstigeAusnahme`). Dazu gehört
+  lit e (Personen mit Anspruch auf eine Leistung nach § 22 Abs 1 AlVG, Pensionisten): In der Fassung
+  ab 1. Jänner 2027 (`NOR40280219`) entfallen in lit e die Ausnahme für die Korridorpension („ausgenommen
+  die Korridorpension“) und die Altersgrenze (ein Jahr nach dem gesetzlichen Mindestalter für eine
+  Korridorpension). Abs 1 lit a und b, Abs 2 lit d und Abs 4 sind wörtlich gleich; die Änderung betrifft
+  nur den Parameter `sonstigeAusnahme`, nicht die Rechenregeln des Moduls.
 
 Keine Rechtsauskunft. Siehe README.
 -/

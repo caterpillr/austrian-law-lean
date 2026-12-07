@@ -7,6 +7,12 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. ASVG § 44 (`NOR4
 (`NOR12113450`), § 49 (`NOR40264389`), § 51 (`NOR40264337`), § 108 (`NOR40248131`), § 293
 (`NOR40270820`); Verordnung BGBl. II Nr. 263/2025, Art. 1 § 1 (`NOR40272988`).
 
+**Fassungen ab 1. Jänner 2027 (AP 106, Quelle A vom 7. Dezember 2026):** § 44 (`NOR40279631`), § 49
+(`NOR40279632`), § 51 (`NOR40280816`), § 108 (`NOR40279633`), Schlussbestimmungen § 824 (`NOR40279637`)
+und § 828 (`NOR40280818`). Die Zitate unten nennen die bis 31. Dezember 2026 geltende Fassung; was sich
+ab 1. Jänner 2027 ändert, steht bei den Zitaten zu § 108 Abs 3 und § 51 Abs 7. Von § 44 und § 49 ändert
+sich nichts, was das Modell verwendet (siehe `## Nicht modelliert`).
+
 Zitate:
 * **§ 44 Abs 1 ASVG:** „Grundlage für die Bemessung der allgemeinen Beiträge (allgemeine
   Beitragsgrundlage) ist für Pflichtversicherte, sofern im folgenden nichts anderes bestimmt wird, der
@@ -47,6 +53,33 @@ Zitate:
   Die Anmerkung nennt: „gemäß BGBl. II Nr. 263/2025 für 2026: 231,00 €“.
 * **Art. 1 § 1 Z 2 der Verordnung BGBl. II Nr. 263/2025:** „die tägliche Höchstbeitragsgrundlage auf
   Grund des § 108 Abs. 3 ASVG mit 231,00 €;“
+* **§ 108 Abs 3 Satz 1 bis 4 ASVG ab 1. Jänner 2027 (`NOR40279633`):** „Im Jahr 2027 beläuft sich die
+  Höchstbeitragsgrundlage für den Kalendertag auf 231 Euro, vervielfacht mit der Aufwertungszahl für
+  das Jahr 2027 und zuzüglich von 5 Euro. Für das Kalenderjahr 2028 ergibt sich die
+  Höchstbeitragsgrundlage aus der Vervielfachung der Höchstbeitragsbeitragsgrundlage im Jahr 2027 mit
+  der Aufwertungszahl des Kalenderjahres 2028 und zuzüglich von 1,67 Euro. Für jedes weitere
+  Folgekalenderjahr ergibt sich die Höchstbeitragsgrundlage aus der Vervielfachung der letztgültigen
+  Höchstbeitragsgrundlage mit der Aufwertungszahl des jeweiligen Folgekalenderjahres. Die
+  Höchstbeitragsgrundlage ist auf den vollen Eurobetrag zu runden.“ Der Satz „Für jedes Folgekalenderjahr
+  ergibt sich die Höchstbeitragsgrundlage aus der Vervielfachung der letztgültigen Höchstbeitragsgrundlage
+  mit der Aufwertungszahl des jeweiligen Folgekalenderjahres.“ der Fassung bis 31. Dezember 2026
+  (`NOR40248131`) galt damit auch für 2027 und 2028; jetzt kommen 5 Euro (2027) und 1,67 Euro (2028) dazu.
+* **§ 824 Abs 2 ASVG (`NOR40279637`):** „§ 32a Abs. 4, § 44 Abs. 1 Z 13 lit. b, § 49 Abs. 3 Z 31, § 108
+  Abs. 3 und § 459f in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten mit
+  1. Jänner 2027 in Kraft.“
+* **§ 51 Abs 7 ASVG bis 31. Dezember 2026 (`NOR40264337`):** „Abweichend von Abs. 3 Z 2 ist für Personen,
+  deren Alterspension sich wegen Aufschubes der Geltendmachung des Anspruches erhöht (§ 261c, § 5 Abs. 4
+  APG), für jeden für diese Erhöhung zu berücksichtigenden Monat die Hälfte des auf den Dienstgeber und
+  die versicherte Person entfallenden Beitragsteiles aus Mitteln der Pensionsversicherung zu zahlen.“
+* **§ 51 Abs 7 ASVG ab 1. Jänner 2027 (`NOR40280816`):** „Abweichend von Abs. 3 Z 2 ist für Personen, 1.
+  deren Alterspension sich wegen Aufschubes der Geltendmachung des Anspruches erhöht (§ 261c, § 5 Abs. 4
+  APG), für jeden für diese Erhöhung zu berücksichtigenden Monat oder 2. die neben dem Bezug einer
+  Pensionsleistung aus eigener Pensionsversicherung ab dem Monatsersten nach Erreichung des
+  Regelpensionsalters eine die Pflichtversicherung nach diesem Bundesgesetz begründende Erwerbstätigkeit
+  ausüben, der auf die versicherte Person entfallende Beitragsteil aus Mitteln der Pensionsversicherung
+  zu zahlen.“
+* **§ 828 Abs 1 ASVG (`NOR40280818`):** „§ 51 Abs. 7 und § 79c samt Überschrift in der Fassung des
+  Bundesgesetzes BGBl. I Nr. 88/2026 treten mit 1. Jänner 2027 in Kraft.“
 * **§ 293 Abs 1 lit a ASVG:** „Der Richtsatz beträgt unbeschadet des Abs. 2 a) für Pensionsberechtigte
   aus eigener Pensionsversicherung, aa) wenn sie mit dem Ehegatten/der Ehegattin oder dem/der
   eingetragenen Partner/in, der/die seinen/ihren rechtmäßigen Aufenthalt im Inland hat, im gemeinsamen
@@ -79,18 +112,45 @@ nicht modelliert.
   können die Teile zusammen einen Cent weniger als das Ganze ergeben (`rundung_anteile`,
   `anteile_nie_mehr_als_ganzes`); das Gesetz regelt die Rundung im zitierten Text nicht.
 * **Sonderzahlungen zählen nicht zur laufenden Grundlage (`sonderzahlung_nicht_laufend`).**
+* **Ab 2027 kommen zur aufgewerteten Höchstbeitragsgrundlage 5 Euro dazu (`hbg2027_ist_alt_plus_5`):** Nach
+  § 108 Abs 3 ASVG in der Fassung ab 1. Jänner 2027 ist die Höchstbeitragsgrundlage 2027 das 231fache
+  (Euro) der Aufwertungszahl 2027, plus 5 Euro, auf volle Euro gerundet; ohne die Novelle wäre es 231 Euro
+  mal Aufwertungszahl gewesen. Der Zuschlag hebt die Grenze bei jeder Aufwertungszahl um genau 5 Euro
+  (`hbg2027_ist_alt_plus_5`); bei einer Aufwertungszahl von mindestens 1,000 liegt sie nie unter 236 Euro
+  (`hbg2027_mindestens_236`). Die Aufwertungszahl 2027 steht am 7. Dezember 2026 in keiner Kundmachung;
+  deshalb gibt es keinen Betrag für 2027, nur die Formel (`hbg2027Euro`, Parameter `az`). Der Betrag 2026
+  folgt derselben Rundung: 215 Euro mal 1,073 sind 230,695 und ergeben 231 Euro
+  (`hbg2026_nachgerechnet`).
+* **Pensionsversicherungsbeitrag neben der Pension (`abs7_summe`):** Nach § 51 Abs 7 in der Fassung ab
+  1. Jänner 2027 trägt die Pensionsversicherung den auf die versicherte Person entfallenden Beitragsteil
+  (10,25 %) zur Gänze, wenn die Person ihre Alterspension aufgeschoben hat (Z 1) oder neben einer Pension
+  ab dem Monatsersten nach Erreichung des Regelpensionsalters erwerbstätig ist (Z 2). Der Dienstgeberteil
+  (12,55 %) bleibt nach dem Wortlaut unberührt (Lesart: Abs 7 nennt nur den Teil der versicherten Person).
+  Bis 31. Dezember 2026 galt für aufgeschobene Pensionen nur die Hälfte beider Teile
+  (`Aenderungen.pvSelbstBis2026`).
 
 **Annahmen:** (1) Beträge in Cent, Prozentsätze in Hundertstel Prozent (Basispunkten). (2) Beiträge
 werden abgerundet; der Normtext sagt dazu nichts (Annahme). (3) Die Höchstbeitragsgrundlage für 2027
-steht nicht im RIS-Text und ist ein Parameter (`hbgTag`); 2026 sind es 231 Euro. (4) „Auf den
+steht nicht im RIS-Text und ist ein Parameter (`hbgTag`); 2026 sind es 231 Euro. Für 2027 gibt § 108 Abs 3
+nur die Formel (231 Euro mal Aufwertungszahl 2027 plus 5 Euro); die Aufwertungszahl 2027 ist nicht
+kundgemacht (Stand 7. Dezember 2026), die Rundung „auf den vollen Eurobetrag“ ist als kaufmännische
+Rundung gelesen (Annahme, stimmt mit 2026 überein). Die Person nach § 51 Abs 7 ist ein Parameter. (4) „Auf den
 Kalendertag entfällt im Durchschnitt“ wird als `Beitragsgrundlage ≤ hbgTag · Tage` gerechnet (gleich
 gerechnet, ohne Rundung des Tagesdurchschnitts).
 
 ## Nicht modelliert
 
 * Beiträge zur Arbeitslosenversicherung (AMPFG), Wohnbauförderung, Mitarbeitervorsorge,
-  Arbeiterkammerumlage; Beitragsgruppen mit anderen Sätzen (Lehrlinge, Pensionisten, Ausnahmen des § 51
+  Arbeiterkammerumlage; Beitragsgruppen mit anderen Sätzen (Lehrlinge, Ausnahmen des § 51
   Abs 1 Z 1 lit g, Abs 4 und Abs 5), Beitragssatzänderungen bei Altersgrenzen und die Beitragszuschläge.
+  Von § 51 Abs 6 und 7 nur die Pensionsversicherung nach Abs 7 (siehe oben), nicht die Unfallversicherung
+  nach Abs 6.
+* Von der Fassung ab 1. Jänner 2027 (`NOR40279631`, `NOR40279632`) nichts, was das Modell nutzt: § 44 Abs 1
+  Z 13 lit b regelt jetzt die Beitragsgrundlage von Notstandshilfebeziehern mit 92 % des Wertes nach lit a
+  und 69 % nach Ablauf eines Jahres ab der erstmaligen Zuerkennung (Arbeitslose sind nicht modelliert);
+  § 49 Abs 3 Z 31 (ab 1. Jänner 2027 ohne das Telearbeitspauschale nach § 26 Z 9 lit a EStG 1988 in der
+  Aufzählung der Nicht-Entgelt-Bestandteile) gehört zu den Entgeltbestandteilen des § 49 Abs 3 bis 6, die
+  unten ebenfalls nicht modelliert sind. Abs 1 Z 1 und Abs 2 von § 44 bleiben wörtlich gleich.
 * Sonderzahlungen: Höchstbeitragsgrundlage und Beitragssatz der Sonderzahlungen (§ 54, § 51 Abs 1 Z 1
   lit f Sonderzahlungen), die Regeln der Entgeltbestandteile (§ 49 Abs 3 bis 6, 8, 9), die Fälligkeit.
 * Freie Dienstnehmer (monatliche Höchstbeitragsgrundlage nach § 45 Abs 3), die Beitragsgrundlagen für
@@ -107,6 +167,22 @@ namespace AustrianLawLean.ASVG.Beitragsgrundlage
 /-- Die tägliche Höchstbeitragsgrundlage für 2026 in Cent (Art. 1 § 1 Z 2 der Verordnung
     BGBl. II Nr. 263/2025; § 108 Abs 3 ASVG): 231,00 Euro. Jährlich neu festgestellt (Parameter). -/
 def hbgTag2026 : Nat := 23100
+
+/-- § 108 Abs 3 Satz 1 ASVG ab 1. Jänner 2027 (`NOR40279633`): Höchstbeitragsgrundlage 2027 je Kalendertag
+    in ganzen Euro: 231 Euro mal Aufwertungszahl 2027 (`az` in Tausendsteln, 1,073 ist 1073) plus 5 Euro,
+    auf den vollen Eurobetrag gerundet (kaufmännisch, Annahme). Die Aufwertungszahl 2027 ist nicht
+    kundgemacht; sie bleibt Parameter, das Modell rechnet sie nie hoch. -/
+def hbg2027Euro (az : Nat) : Nat := (231 * az + 5000 + 500) / 1000
+
+/-- § 108 Abs 3 Satz 3 ASVG (Fassung bis 31. Dezember 2026, `NOR40248131`, und weiter für jedes Folgejahr
+    ohne Zuschlag): Höchstbeitragsgrundlage des Folgejahres in ganzen Euro aus der letztgültigen
+    (`vorjahr`, ganze Euro) mal Aufwertungszahl (`az` in Tausendsteln), auf volle Euro gerundet. -/
+def hbgFolgejahrEuro (vorjahr az : Nat) : Nat := (vorjahr * az + 500) / 1000
+
+/-- § 108 Abs 3 Satz 2 ASVG ab 1. Jänner 2027: Höchstbeitragsgrundlage 2028 in ganzen Euro aus der von 2027
+    (`hbg2027`, ganze Euro) mal Aufwertungszahl 2028 (`az`, Tausendstel) plus 1,67 Euro, auf volle Euro
+    gerundet. -/
+def hbg2028Euro (hbg2027 az : Nat) : Nat := (hbg2027 * az + 1670 + 500) / 1000
 
 /-- Entgelt eines Beitragszeitraums in Cent, getrennt nach laufendem Entgelt und Sonderzahlungen
     (§ 49 Abs 1 und 2 ASVG). -/
@@ -157,6 +233,26 @@ def richtsatzAlleinstehend2026 : Nat := EO.Existenzminimum.richtsatz2026
     Ehegatten oder eingetragenen Partner), in Cent: 2 064,12 Euro. -/
 def richtsatzPaar2026 : Nat := 206412
 
+/-- § 51 Abs 3 Z 2 mit Abs 7 ASVG ab 1. Jänner 2027 (`NOR40280816`): Wer trägt den Pensionsversicherungsbeitrag
+    aus einer Beitragsgrundlage? Beträge in Cent. -/
+structure PvTragung where
+  /-- Beitragsteil der versicherten Person, den sie selbst zahlt. -/
+  versicherterSelbst : Nat
+  /-- Beitragsteil der versicherten Person, der „aus Mitteln der Pensionsversicherung“ gezahlt wird. -/
+  ausMittelnPv : Nat
+  /-- Beitragsteil des Dienstgebers (Abs 3 Z 2: 12,55 %). -/
+  dienstgeber : Nat
+  deriving DecidableEq, Repr
+
+/-- § 51 Abs 3 Z 2 und Abs 7 ASVG ab 1. Jänner 2027: Für eine Person nach Abs 7 (Z 1: aufgeschobene
+    Alterspension; Z 2: Erwerbstätigkeit neben einer eigenen Pension ab dem Monatsersten nach Erreichung
+    des Regelpensionsalters; Parameter `abs7`) zahlt die Pensionsversicherung den Beitragsteil der
+    versicherten Person (10,25 %); sonst zahlt ihn die Person selbst. Der Dienstgeberteil (12,55 %) wird
+    in beiden Fällen vom Dienstgeber getragen (Lesart des Wortlauts, Abs 7 nennt nur den Teil der
+    versicherten Person). -/
+def pvTragung2027 (abs7 : Bool) (bgl : Nat) : PvTragung :=
+  if abs7 then ⟨0, beitrag bgl pvDn, beitrag bgl pvDg⟩ else ⟨beitrag bgl pvDn, 0, beitrag bgl pvDg⟩
+
 /-- Befund: Die Beitragsteile ergeben die Gesamtsätze (Krankenversicherung und Pensionsversicherung). -/
 theorem anteile_summe : kvDn + kvDg = kvGesamt ∧ pvDn + pvDg = pvGesamt := by
   decide
@@ -202,6 +298,45 @@ theorem anteile_nie_mehr_als_ganzes (bgl : Nat) :
     1 Euro ergeben 3,87 % und 3,78 % je 3 Cent, 7,65 % aber 7 Cent. -/
 theorem rundung_anteile :
     beitrag 100 kvDn + beitrag 100 kvDg = 6 ∧ beitrag 100 kvGesamt = 7 := by
+  decide
+
+/-- Befund (§ 108 Abs 3 ASVG ab 1. Jänner 2027): Die Höchstbeitragsgrundlage 2027 ist bei jeder
+    Aufwertungszahl um genau 5 Euro höher, als sie ohne den Zuschlag (Fassung bis 31. Dezember 2026,
+    Vervielfachung der letztgültigen Grenze von 231 Euro mit der Aufwertungszahl) wäre. -/
+theorem hbg2027_ist_alt_plus_5 (az : Nat) : hbg2027Euro az = hbgFolgejahrEuro 231 az + 5 := by
+  simp only [hbg2027Euro, hbgFolgejahrEuro]
+  omega
+
+/-- Befund: Bei einer Aufwertungszahl von mindestens 1,000 (keine Verminderung) beträgt die
+    Höchstbeitragsgrundlage 2027 mindestens 236 Euro, und sie steigt nie, wenn die Aufwertungszahl steigt. -/
+theorem hbg2027_mindestens_236 (az az' : Nat) (h : 1000 ≤ az) (h' : az ≤ az') :
+    236 ≤ hbg2027Euro az ∧ hbg2027Euro az ≤ hbg2027Euro az' := by
+  simp only [hbg2027Euro]
+  omega
+
+/-- Befund: Die Rundung auf volle Euro, wie sie das Modell liest, ergibt für 2026 aus 215 Euro (2025) und der
+    Aufwertungszahl 1,073 genau die kundgemachten 231 Euro (BGBl. II Nr. 263/2025, Art. 1 § 1 Z 2; die
+    Zahl 215 Euro steht in der Anmerkung zu § 108 Abs 3 ASVG: „für 2025: 215,00 €“). Zur Veranschaulichung
+    (keine Prognose): Bei einer Aufwertungszahl von 1,000 wären es 2027 genau 236 Euro, bei 1,050 genau
+    248 Euro (231 mal 1,05 sind 242,55, plus 5 Euro 247,55). -/
+theorem hbg2026_nachgerechnet :
+    hbgFolgejahrEuro 215 1073 = 231 ∧ 100 * hbgFolgejahrEuro 215 1073 = hbgTag2026 ∧
+    hbg2027Euro 1000 = 236 ∧ hbg2027Euro 1050 = 248 ∧ hbg2028Euro 248 1020 = 255 := by
+  decide
+
+/-- Befund (§ 51 Abs 7 ASVG ab 1. Jänner 2027): Der Beitragsteil der versicherten Person ist entweder
+    ganz selbst zu zahlen oder ganz aus Mitteln der Pensionsversicherung; beides zusammen ergibt immer
+    10,25 % der Beitragsgrundlage, und der Dienstgeberteil bleibt gleich. -/
+theorem abs7_summe (abs7 : Bool) (bgl : Nat) :
+    (pvTragung2027 abs7 bgl).versicherterSelbst + (pvTragung2027 abs7 bgl).ausMittelnPv =
+      beitrag bgl pvDn ∧ (pvTragung2027 abs7 bgl).dienstgeber = beitrag bgl pvDg := by
+  cases abs7 <;> simp [pvTragung2027]
+
+/-- Beispiel (Nicht-Leerheit) für § 51 Abs 7: Bei 4 000 Euro Beitragsgrundlage zahlt eine übliche
+    Person 410 Euro Pensionsversicherungsbeitrag selbst, eine Person nach Abs 7 nichts (410 Euro aus Mitteln
+    der Pensionsversicherung); der Dienstgeber 502 Euro. -/
+example :
+    pvTragung2027 false 400000 = ⟨41000, 0, 50200⟩ ∧ pvTragung2027 true 400000 = ⟨0, 41000, 50200⟩ := by
   decide
 
 /-- Beispiel (Nicht-Leerheit): 3 000 Euro laufend und 3 000 Euro Sonderzahlung in einem Monat:

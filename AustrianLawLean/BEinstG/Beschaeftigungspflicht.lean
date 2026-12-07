@@ -4,8 +4,10 @@
 Fassung: RIS, geltende Fassung am 5. Dezember 2026 (BEinstG: Gesetzesnummer 10008253), CC BY 4.0.
 BEinstG § 1 (`NOR12116769`), § 2 (`NOR40149374`), § 4 (`NOR40066768`), § 5 (`NOR12096100`), § 7
 (`NOR12096102`), § 9 (`NOR40124735`), § 9a (`NOR40124736`); Ausgleichstaxe für das Kalenderjahr 2026: Verordnung BGBl. II
-Nr. 280/2025, Art. 1 (`NOR40273186`). Für § 9 und § 9a gibt es im RIS keine künftige Fassung (Abfrage
-mit `--datum 2027-06-01`).
+Nr. 280/2025, Art. 1 (`NOR40273186`; außer Kraft mit Ablauf des 31. Dezember 2026). Ausgleichstaxe für das
+Kalenderjahr 2027: Verordnung BGBl. II Nr. 360/2026 (ausgegeben am 4. Dezember 2026, RIS-Kundmachung
+`BGBLA_2026_II_360`; die konsolidierte Fassung mit `NOR`-Nummer war am 7. Dezember 2026 im RIS noch nicht
+eingestellt). Für § 9 und § 9a gibt es im RIS keine künftige Fassung (Abfrage mit `--datum 2027-06-01`).
 
 Zitate:
 * **§ 1 Abs 1 Satz 1 BEinstG:** „Alle Dienstgeber, die im Bundesgebiet 25 oder mehr Dienstnehmer
@@ -72,6 +74,13 @@ Zitate:
   Dienstnehmer:innen monatlich 344 Euro, für Dienstgeber:innen mit 100 bis 399 Dienstnehmer:innen
   monatlich 485 Euro und für Dienstgeber:innen mit 400 oder mehr Dienstnehmer:innen monatlich 512
   Euro“
+* **Verordnung BGBl. II Nr. 360/2026 (Kundmachung vom 4. Dezember 2026):** „Die Höhe der gemäß § 9 Abs. 2
+  des Behinderteneinstellungsgesetzes zu entrichtenden Ausgleichstaxe beträgt für das Kalenderjahr 2027
+  für jede einzelne Person, die zu beschäftigen wäre, für Dienstgeber:innen mit 25 bis 99
+  Dienstnehmer:innen monatlich 356 Euro, für Dienstgeber:innen mit 100 bis 399 Dienstnehmer:innen
+  monatlich 501 Euro und für Dienstgeber:innen mit 400 oder mehr Dienstnehmer:innen monatlich 529 Euro.“
+  Ermächtigung: „Auf Grund des § 9 Abs. 2 des Behinderteneinstellungsgesetzes, BGBl. Nr. 22/1970, zuletzt
+  geändert durch das Bundesgesetz BGBl. I Nr. 85/2026 wird verordnet:“
 * **§ 9a Abs 1 BEinstG:** „Dienstgeber erhalten aus Mitteln des Ausgleichstaxfonds (§ 10) für jeden
   beschäftigten, in Ausbildung stehenden begünstigten Behinderten (§ 2 Abs. 3) eine Prämie in Höhe der
   nach § 9 Abs. 2 1. Satz festgesetzten Ausgleichstaxe.“
@@ -124,7 +133,9 @@ Abgefragt: `ris.py judikatur "BEinstG §2"` bei `Justiz` und `Vwgh`, `"BEinstG �
 * **Erfüllt heißt null (`erfuellt_keine_taxe`):** Ist die Pflichtzahl erreicht, beträgt die monatliche
   Taxe 0 Euro; für ein Jahr ohne kundgemachte Beträge im Modell gibt es keine Zahl (`none`), nie 0.
 * **Die Stufen steigen (`stufen_steigen`):** Die Beträge der drei Stufen wachsen mit der Betriebsgröße
-  in allen drei Jahren 2024 bis 2026; 2026 stimmt mit der Verordnung überein (`satz_2026`).
+  in allen vier Jahren 2024 bis 2027; 2026 und 2027 stimmen mit den Verordnungen überein (`satz_2026`,
+  `satz_2027`). Von 2026 auf 2027 steigen alle drei Stufen (344, 485, 512 auf 356, 501, 529 Euro,
+  `taxe_steigt_2027`).
 
 **Annahmen:** (1) Die Pflichtzahl ist die ganzzahlige Division (Gesamtzahl abzüglich begünstigter
 Beschäftigter) durch 25; das Gesetz sagt „auf je 25 Dienstnehmer mindestens einen“, die Abrundung ist
@@ -146,8 +157,9 @@ nicht abgezogen, wohl aber auf die Pflichtzahl angerechnet (§ 5 Abs 1 mit § 2 
   und Fristen (§ 9 Abs 3 bis 5), Verzinsung und Fälligkeit, Verwendung der Mittel (§§ 10, 10a).
 * Ob das Entgelt nach § 7 entlohnt wird (die Anrechnung setzt es voraus, § 5 Abs 1), ist ein
   Parameter (`entlohnt`); die Prüfung des Entgelts selbst nicht.
-* Ausgleichstaxen für 2027 und später: noch nicht kundgemacht, sie werden nie hochgerechnet; für 2024
-  und 2025 nur die Beträge aus den Anmerkungen von § 9 Abs 2.
+* Ausgleichstaxen für 2028 und später: noch nicht kundgemacht, sie werden nie hochgerechnet; für 2024
+  und 2025 nur die Beträge aus den Anmerkungen von § 9 Abs 2; für 2027 steht der Betrag in der
+  Verordnung BGBl. II Nr. 360/2026, noch nicht in den Anmerkungen von § 9 Abs 2 im RIS.
 * Die Höhe der Prämie nach § 9a: Das Gesetz nennt eine Prämie „in Höhe der nach § 9 Abs. 2 1. Satz festgesetzten
   Ausgleichstaxe“, ohne den Zeitraum zu sagen; das Modell gibt nur den monatlichen Betrag der ersten
   Stufe an.
@@ -275,8 +287,10 @@ def Betrieb.stufe (b : Betrieb) : Stufe :=
   if 400 ≤ b.gesamt then .ab400 else if 100 ≤ b.gesamt then .von100 else .bis99
 
 /-- Monatliche Ausgleichstaxe je Person in ganzen Euro. Nur die kundgemachten Beträge der Jahre 2024
-    bis 2026 (§ 9 Abs 2 Anmerkungen; 2026 auch Verordnung BGBl. II Nr. 280/2025); sonst `none`
-    (nicht modelliert, nie hochgerechnet). -/
+    bis 2027 (§ 9 Abs 2 Anmerkungen; 2026 auch Verordnung BGBl. II Nr. 280/2025, 2027 Verordnung
+    BGBl. II Nr. 360/2026); sonst `none` (nicht modelliert, nie hochgerechnet). Für Zeiträume bis
+    31. Dezember 2026 gilt der Betrag 2026, für das Kalenderjahr 2027 der Betrag 2027: Das Jahr ist
+    der Stichtag. -/
 def satzEuro : Nat → Stufe → Option Nat
   | 2024, .bis99 => some 320
   | 2024, .von100 => some 451
@@ -287,6 +301,9 @@ def satzEuro : Nat → Stufe → Option Nat
   | 2026, .bis99 => some 344
   | 2026, .von100 => some 485
   | 2026, .ab400 => some 512
+  | 2027, .bis99 => some 356
+  | 2027, .von100 => some 501
+  | 2027, .ab400 => some 529
   | _, _ => none
 
 /-- § 9 Abs 1 und 2: Ausgleichstaxe eines Monats in Cent; `none`, wenn für das Jahr kein Betrag im
@@ -306,11 +323,18 @@ def taxeMonate (jahr : Nat) : List Betrieb → Option Nat
     § 9 Abs 2 Satz 1 (erste Stufe, monatlicher Betrag; der Zeitraum steht im Gesetz nicht). -/
 def praemieCent (jahr : Nat) : Option Nat := (satzEuro jahr .bis99).map (100 * ·)
 
-/-- Befund: Die Beträge von 2026 stimmen mit der Verordnung BGBl. II Nr. 280/2025 überein; für 2027
+/-- Befund: Die Beträge von 2026 stimmen mit der Verordnung BGBl. II Nr. 280/2025 überein; für 2028
     gibt das Modell keine Zahl. -/
 theorem satz_2026 :
     satzEuro 2026 .bis99 = some 344 ∧ satzEuro 2026 .von100 = some 485 ∧
-    satzEuro 2026 .ab400 = some 512 ∧ satzEuro 2027 .bis99 = none := by
+    satzEuro 2026 .ab400 = some 512 ∧ satzEuro 2028 .bis99 = none := by
+  decide
+
+/-- Befund: Die Beträge von 2027 stimmen mit der Verordnung BGBl. II Nr. 360/2026 überein (356, 501 und
+    529 Euro). -/
+theorem satz_2027 :
+    satzEuro 2027 .bis99 = some 356 ∧ satzEuro 2027 .von100 = some 501 ∧
+    satzEuro 2027 .ab400 = some 529 := by
   decide
 
 /-- Hilfsfunktion: Die drei Stufen eines Jahres sind bekannt und echt aufsteigend. -/
@@ -319,10 +343,25 @@ def stufenSteigen (jahr : Nat) : Bool :=
   | some a, some b, some c => decide (a < b) && decide (b < c)
   | _, _, _ => false
 
-/-- Befund: Die Stufen steigen mit der Betriebsgröße, in jedem der drei Jahre 2024 bis 2026. -/
+/-- Befund: Die Stufen steigen mit der Betriebsgröße, in jedem der vier Jahre 2024 bis 2027. -/
 theorem stufen_steigen :
-    stufenSteigen 2024 = true ∧ stufenSteigen 2025 = true ∧ stufenSteigen 2026 = true := by
+    stufenSteigen 2024 = true ∧ stufenSteigen 2025 = true ∧ stufenSteigen 2026 = true ∧
+    stufenSteigen 2027 = true := by
   decide
+
+/-- Befund: Von 2026 auf 2027 wird jede der drei Stufen der Ausgleichstaxe höher (Verordnungen
+    BGBl. II Nr. 280/2025 und Nr. 360/2026), und zwar um 12, 16 und 17 Euro im Monat. -/
+theorem taxe_steigt_2027 :
+    (∀ s : Stufe, ∃ a b, satzEuro 2026 s = some a ∧ satzEuro 2027 s = some b ∧ a < b) ∧
+    satzEuro 2027 .bis99 = (satzEuro 2026 .bis99).map (· + 12) ∧
+    satzEuro 2027 .von100 = (satzEuro 2026 .von100).map (· + 16) ∧
+    satzEuro 2027 .ab400 = (satzEuro 2026 .ab400).map (· + 17) := by
+  refine ⟨?_, rfl, rfl, rfl⟩
+  intro s
+  cases s
+  · exact ⟨344, 356, rfl, rfl, by decide⟩
+  · exact ⟨485, 501, rfl, rfl, by decide⟩
+  · exact ⟨512, 529, rfl, rfl, by decide⟩
 
 /-- Befund: Unter 50 vH ist niemand begünstigt. -/
 theorem unter_50_nie_beguenstigt (p : Person) (h : p.grad < 50) : p.beguenstigt = false := by
@@ -430,8 +469,8 @@ example :
   decide
 
 /-- Beispiele zur Taxe: 120 Dienstnehmer, keine begünstigte Person: Pflichtzahl 4, vier fehlen,
-    2026 je 485 Euro im Monat, also 1 940 Euro; mit zwei einfach angerechneten nur noch 970 Euro;
-    für 2027 keine Zahl; ein Betrieb mit 24 Dienstnehmern hat keine Pflicht (Taxe 0); die Prämie
+    2026 je 485 Euro im Monat, also 1 940 Euro, 2027 je 501 Euro, also 2 004 Euro; mit zwei einfach
+    angerechneten nur noch 970 Euro; für 2028 keine Zahl; ein Betrieb mit 24 Dienstnehmern hat keine Pflicht (Taxe 0); die Prämie
     2026 entspricht der ersten Stufe. -/
 example :
     taxeMonatCent 2026 ⟨120, []⟩ = some 194000 ∧
@@ -440,9 +479,11 @@ example :
     taxeMonatCent 2026 ⟨24, []⟩ = some 0 ∧
     taxeMonatCent 2026 ⟨30, []⟩ = some 34400 ∧
     taxeMonatCent 2026 ⟨400, []⟩ = some (100 * 512 * 16) ∧
-    taxeMonatCent 2027 ⟨120, []⟩ = none ∧
+    taxeMonatCent 2027 ⟨120, []⟩ = some 200400 ∧
+    taxeMonatCent 2028 ⟨120, []⟩ = none ∧
     taxeMonate 2026 [⟨120, []⟩, ⟨120, [{ grad := 60, alter := 40 }]⟩] = some (194000 + 145500) ∧
-    taxeMonate 2027 [⟨120, []⟩] = none ∧
+    taxeMonate 2027 [⟨120, []⟩] = some 200400 ∧
+    taxeMonate 2028 [⟨120, []⟩] = none ∧
     praemieCent 2026 = some 34400 := by
   decide
 
