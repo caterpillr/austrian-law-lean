@@ -73,6 +73,17 @@ keine Aussage zu § 33 Abs 2 AVG; gefunden in den Entscheidungstexten, siehe die
   unbekämpft gebliebenen Strafverfügung (ECLI:AT:VWGH:2026:RA2026170013.L02). Dauerdelikte sind nicht
   modelliert (die Tat hat einen Beginn der Frist, den der Aufrufer angibt).
 
+## Spannungen
+
+### Die Hemmung nach § 31 Abs 2 Z 4 VStG bei Abtretung durch den VfGH wird in der Rechtsprechung verschieden gezählt
+**Art:** Höchstgericht
+
+**Wortlaut:** § 31 Abs 2 VStG: „In die Verjährungsfrist werden nicht eingerechnet: […] 4. die Zeit eines Verfahrens vor dem Verwaltungsgerichtshof, vor dem Verfassungsgerichtshof oder vor dem Gerichtshof der Europäischen Union.“ (`NOR40205633`).
+
+**Rechtsprechung:** VwGH Ra 2021/17/0092, 15. 9. 2021, Randzahl 20 (Entscheidungstext): Die Zeit eines Verfahrens vor dem VfGH und nach Abtretung vor dem VwGH, „sohin die Zeit vom Einlangen der […] Beschwerde beim Verfassungsgerichtshof am selben Tag bis zur Zustellung des Erkenntnisses des Verwaltungsgerichtshofes […] an das LVwG am 16. März 2020“, wird nicht eingerechnet (365 Tage in einem Stück). Dagegen VwGH Ra 2021/02/0198, 27. 1. 2022 (RIS `JWR_2021020198_20220127L06`): „Bis zur Vorlage der Revision an den VwGH läuft die Verjährung weiter, um ab dem Tag der Vorlage bis zur Zustellung des aufhebenden Erkenntnisses des VwGH an das VwG wieder gehemmt zu sein. Die Zeiten, die nicht in die Verjährungsfrist eingerechnet werden, sind demnach im Falle einer Abtretung für das Verfahren beim Verfassungs- und beim Verwaltungsgerichtshof jeweils getrennt zu berechnen.“
+
+**Modell:** `pruefe` nimmt die nicht eingerechneten Tage als Eingabe und entscheidet die Zählweise nicht. Wie viel davon abhängt, zeigt `hemmung_tage_entscheiden`: Mit den 405 Tagen von Ra 2021/17/0092 (Praxisfall 1) ist ein Straferkenntnis vom 12. 4. 2021 rechtzeitig, mit 403 Tagen wäre es verjährt. Ob die spätere Zählweise dort weniger Tage ergäbe, hängt am Tag der Vorlage der Revision, den der Text nicht nennt; der Praxisfall setzt die Tage des Gerichts ein und prüft nur die Verschiebung des Fristendes.
+
 ## Befunde
 
 * **Ein Jahr für die erste Verfolgungshandlung, drei Jahre für das Straferkenntnis
@@ -166,7 +177,8 @@ def strafbarkeitsfristEnde (t : Tat) (nichtEingerechnet : Nat) : Tag :=
 
 /-- § 31 Abs 2 VStG mit § 33 Abs 2 AVG: Letzter Tag der Dreijahresfrist, wenn das rechnerische Ende auf einen
     Samstag, Sonntag oder freien Tag fällt, am nächsten Tag, der keiner davon ist (VwGH Ra 2021/17/0092,
-    Stammrechtssatz RS 1; VwSlg 9758 A/1979 zur Anwendbarkeit auf § 31 VStG). `kalender = none`: ohne
+    Randzahl 21, Entscheidungstext, dazu kein Rechtssatz im RIS; VwSlg 9758 A/1979 zur Anwendbarkeit auf
+    § 31 VStG; ebenso VwGH Ro 2022/02/0026). `kalender = none`: ohne
     Verschiebung (`strafbarkeitsfristEnde`). Behoben am 7. Dezember 2026 (Praxisfall 1): `pruefe` verschob
     zuvor nur die Jahresfrist des Abs 1, nicht die Frist des Abs 2. -/
 def strafbarkeitsfristEndeKal (kalender : Option Kalender) (t : Tat) (nichtEingerechnet : Nat) : Tag :=
@@ -282,6 +294,17 @@ theorem strafbarkeit_verschiebung :
     simp only [strafbarkeitsfristEndeKal]
     exact verschiebe_nie_frueher k maxVerschiebung _
   all_goals decide
+
+/-- Befund (Spannung zur Zählung der Hemmung, siehe Dateikopf): Das Ergebnis hängt an der Zahl der nicht
+    eingerechneten Tage. Dieselbe Tat (beendet am 2. 3. 2017) und derselbe Erlassungstag (12. 4. 2021): Mit 405 Tagen
+    ist das Straferkenntnis rechtzeitig, mit 403 Tagen (Fristende Freitag, 9. 4. 2021) verjährt. -/
+theorem hemmung_tage_entscheiden :
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 405 [tagNr 2017 3 20] (tagNr 2021 4 12)
+      = .nichtVerjaehrt ∧
+    wtNr (strafbarkeitsfristEnde { abgeschlossen := ⟨2017, 3, 2⟩ } 403) = 4 ∧
+    pruefe (some {}) { abgeschlossen := ⟨2017, 3, 2⟩ } 403 [tagNr 2017 3 20] (tagNr 2021 4 12)
+      = .strafbarkeitsverjaehrt := by
+  decide
 
 /-- Befund: Die Anonymverfügung unterbricht die Verjährung nicht, die Strafverfügung, Ladung und
     Vernehmung schon (wenn sie gegen eine bestimmte Person als Beschuldigten gerichtet sind). -/

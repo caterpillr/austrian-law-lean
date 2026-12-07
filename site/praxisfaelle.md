@@ -18,6 +18,8 @@ Darum gelten diese Regeln, alle zusammen:
    Grundlage eines Praxisfalls; ein amtliches Rechenbeispiel, das nur in einer Richtlinie steht, ist kein Praxisfall.
 2. **Nur gefestigte Rechtsprechung.** Die Entscheidung wendet einen Rechtssatz an, hinter dem mehrere Entscheidungen
    stehen. Keine Einzelentscheidung gegen die Linie, keine Entscheidung, zu der das RIS eine gegenteilige zeigt.
+   Wo das nur zum Teil erfüllt ist (der Rechtssatz hat bisher nur diese Entscheidung, oder die Linie ist neu), steht das
+   im Dateikopf des Falls mit der Stütze, die das RIS dazu zeigt; der Fall ist dann ein Test mit Vorbehalt.
 3. **Der Fall hängt nur an Modelliertem.** Sachverhalt und Wertungen lassen sich vollständig in vorhandene Funktionen
    einsetzen. Was das Gericht festgestellt oder gewertet hat, wird als Parameter eingesetzt und mit Fundstelle benannt
    (Randzahl), nicht vom Modell entschieden.

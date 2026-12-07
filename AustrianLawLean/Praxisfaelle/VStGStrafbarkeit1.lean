@@ -67,10 +67,16 @@ ergeben; die Funktion `strafbarkeitsfristEndeKal` (VStG/Verjaehrung.lean) versch
 * Ob die Revision zulässig war, die Bestimmtheit der Verfolgungshandlung (§ 44a VStG) und der „Austausch der
   Tat“ (Randzahl 23 bis 33): Die Entscheidung bejaht die Verfolgungshandlung innerhalb der Jahresfrist, ihr Tag
   steht im Text nicht; das Modell prüft hier nur die Dreijahresfrist.
-* Die Hemmung ist als Zahl von Tagen eingegeben. Die spätere Rechtsprechung (Ra 2021/02/0198, 27. 1. 2022, RS 6,
-  übernommen in Ra 2022/16/0034) rechnet bei Abtretung durch den VfGH die Zeiträume für VfGH und VwGH getrennt;
-  ob das die 365 Tage dieses Falls ändert, entscheidet der Entscheidungstext nicht und das Modell nicht. Der
-  getestete Punkt (Fristende am Sonntag, Erlassung am Montag) hängt nur an den eingesetzten 405 Tagen.
+* Die Hemmung ist als Zahl von Tagen eingegeben, und zwar so gezählt, wie Ra 2021/17/0092 sie zählt (VfGH- und
+  VwGH-Verfahren in einem Stück, 365 Tage). **Spannung:** Die spätere Entscheidung Ra 2021/02/0198 (27. 1. 2022,
+  RIS `JWR_2021020198_20220127L06`) rechnet bei Abtretung durch den VfGH die Zeiträume für VfGH und VwGH
+  getrennt (die Verjährung läuft bis zur Vorlage der Revision weiter); Ra 2022/16/0034 (19. 9. 2023) beruft sich
+  darauf für den Beginn der Hemmung beim VwGH, betrifft aber keine Abtretung. Ob die getrennte Zählung die 365 Tage
+  dieses Falls verringert, hängt am Tag der Vorlage der Revision, den der Entscheidungstext nicht nennt. Der Fall
+  ist deshalb nur für den getesteten Punkt belastbar (Fristende am Sonntag, Erlassung am Montag; dazu sind die
+  405 Tage Parameter des Gerichts), nicht für die Frage, ob die Strafbarkeit nach heutiger Zählung noch nicht
+  verjährt wäre; der Eintrag steht im Dateikopf von `VStG/Verjaehrung.lean` unter „Spannungen“ und der Satz
+  `hemmung_tage_entscheiden` zeigt, wie sehr das Ergebnis an der Zahl der Tage hängt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

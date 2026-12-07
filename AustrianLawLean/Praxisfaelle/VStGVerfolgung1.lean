@@ -28,10 +28,13 @@ der Beginn der Frist nach dieser Wertung eingesetzt wird.
 
 ## Sachverhalt
 
-Der Mitbeteiligte (Person A) musste ein erstmaliges Energieaudit bis zum 30. November 2015 durchführen lassen. Das
-Energieaudit wurde erst am 30. September 2016 fertiggestellt (Randzahl 17). Die Behörde forderte Person A mit
-Schreiben vom 16. Mai 2017 zur Rechtfertigung auf (Randzahl 17) und erließ am 15. Jänner 2018 ein Straferkenntnis
-(Spruch). Das Landesverwaltungsgericht stellte das Verfahren wegen Verfolgungsverjährung ein, weil es die Jahresfrist
+Person A ist Vorstandsmitglied und damit vertretungsbefugtes Organ einer Aktiengesellschaft; die Gesellschaft hatte
+ein erstmaliges externes Energieaudit bis zum 30. November 2015 durchzuführen (Randzahl 3; die Randzahl 16 nennt als
+Beginn der Jahresfrist nach der Ansicht des Landesverwaltungsgerichts den 1. Dezember 2015). Das Energieaudit wurde
+erst am 30. September 2016 fertiggestellt (Randzahl 17). Die Behörde forderte Person A am 16. Mai 2017 zur
+Rechtfertigung auf (Randzahl 17) und erließ am 15. Jänner 2018 ein Straferkenntnis (Randzahl 1). Person A wird
+die Tat als Organ der Gesellschaft zur Last gelegt (§ 9 VStG, Randzahl 1); die Verantwortlichkeit ist nicht
+modelliert. Das Landesverwaltungsgericht stellte das Verfahren wegen Verfolgungsverjährung ein, weil es die Jahresfrist
 schon mit dem Ablauf der Erfüllungsfrist laufen ließ (Randzahl 16).
 
 ## Wertungen des Gerichts

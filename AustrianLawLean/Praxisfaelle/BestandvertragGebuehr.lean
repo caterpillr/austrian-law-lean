@@ -3,7 +3,7 @@ import AustrianLawLean.GebG.Mietvertrag
 /-!
 # Praxisfall 12: Gebühr für einen Mietvertrag mit 25 Jahren Kündigungsverzicht, bemessen vom 21-fachen Jahreswert
 
-Der VwGH bemisst die Bestandvertragsgebühr bei 25 Jahren bestimmter und danach unbestimmter Vertragsdauer vom 18-fachen plus dem 3-fachen Jahreswert; das Modell rechnet auf den Cent die selbst berechnete Gebühr von 441.408,92 Euro aus.
+Der VwGH bemisst die Bestandvertragsgebühr bei 25 Jahren bestimmter und danach unbestimmter Vertragsdauer vom 18-fachen plus dem 3-fachen Jahreswert; das Modell rechnet auf den Cent die selbst berechnete Gebühr von 441.408,92 Euro aus. Die Rechtsfrage war zuvor nicht ausdrücklich entschieden (Randzahl 13) und im Schrifttum nicht einheitlich (Randzahl 14); die Linie ist neu und stützt sich auf zwei gleichlautende Erkenntnisse vom 15. 12. 2025 und den Beschluss Ra 2022/16/0042 vom 29. 8. 2024.
 
 ## Entscheidung
 
@@ -11,6 +11,7 @@ Der VwGH bemisst die Bestandvertragsgebühr bei 25 Jahren bestimmter und danach 
 * **ECLI:** ECLI:AT:VWGH:2025:RO2025160004.J00
 * **RIS-Dokumentnummer:** JWT_2025160004_20251215J00
 * **Angewandte Rechtssätze:** Ro 2025/16/0004, RS 5 (`ECLI:AT:VWGH:2025:RO2025160004.J05`), gleichlautend Ro 2025/16/0003, 15. 12. 2025 (`…J01`), mit Verweis auf VwGH 29. 8. 2024, Ra 2022/16/0042; und RS 9 (`ECLI:AT:VWGH:2025:RO2025160004.J09`). Wortlaut RS 5: „Damit besteht im Fall einer Kombination der bestimmten Vertragsdauer von mehr als 18 Jahren mit einer daran anschließenden unbestimmten Vertragsdauer im 18-fachen des Jahreswertes insgesamt keine Höchstbemessungsgrundlage der von beiden Komponenten zu berechnenden Bestandvertragsgebühr.“ Wortlaut RS 9: „Auf unbestimmte Zeit abgeschlossene Bestandverträge, bei denen aber zunächst für eine bestimmte Zeit ein beiderseitiger Kündigungsverzicht vereinbart wurde, sind für die Zeit des Kündigungsverzichtes als Verträge mit bestimmter Dauer und für anschließende unbestimmte Zeit als solche von unbestimmter Vertragsdauer zu vergebühren“.
+* **Gefestigtheit:** Der Rechtssatz RS 5 steht in zwei Erkenntnissen desselben Tages (Ro 2025/16/0003 und 0004); der VwGH nennt als weitere Stütze nur den Beschluss Ra 2022/16/0042 („vgl. auch“). Eine abweichende Entscheidung ist im RIS nicht zu finden, aber die Linie ist erst wenige Monate alt (AGENTS.md 4.12: nur gefestigte Rechtsprechung); der Fall ist deshalb ein Test mit diesem Vorbehalt. RS 9 (Kündigungsverzicht als bestimmte Dauer) geht dagegen auf das Erkenntnis des verstärkten Senats VwSlg 3.190/F (1964) zurück (Randzahl 33).
 * **Tragende Stelle (RIS-Volltext, Randzahl 40):** „Die Bestandvertragsgebühr für den Mietvertrag vom 29. Februar 2016 war daher anhand der Jahresentgelte, die während der bestimmten Dauer des Vertragsverhältnisses zu entrichten sind, höchstens jedoch mit dem 18-fachen Jahreswert, vermehrt um das dreifache Jahresentgelt für die unbestimmte Dauer, somit im Revisionsfall vom 21-fachen Jahreswert, zu bemessen.“
 
 ## Sachverhalt
@@ -49,7 +50,7 @@ def monatsentgeltCent : Nat := 17516227
 /-- Die Dauer: 25 Jahre Kündigungsverzicht (300 Monate), danach unbestimmte Zeit. -/
 def dauer : Dauer := Dauer.bestimmtDannUnbestimmt 300
 
-/-- **Frage:** Ein Mietvertrag auf unbestimmte Zeit mit 25 Jahren Kündigungsverzicht des Mieters, Monatsentgelt 175.162,27 Euro. Welche Gebühr nach § 33 TP 5 GebG ergibt sich, und von welcher Bemessungsgrundlage? **Antwort:** Ja, 441.408,92 Euro (44.140.892 Cent) vom 21-fachen Jahreswert, das sind 44.140.892,04 Euro (so entschieden: VwGH Ro 2025/16/0004; das Modell kommt auf dieselben Zahlen). -/
+/-- **Frage:** Ein Mietvertrag auf unbestimmte Zeit mit 25 Jahren Kündigungsverzicht des Mieters, Monatsentgelt 175.162,27 Euro. Beträgt die Gebühr nach § 33 TP 5 GebG 441.408,92 Euro, bemessen vom 21-fachen Jahreswert von 44.140.892,04 Euro? **Antwort:** Ja, 441.408,92 Euro (44.140.892 Cent) vom 21-fachen Jahreswert, das sind 44.140.892,04 Euro (so die Bemessung des VwGH in Ro 2025/16/0004, Randzahl 40; das Modell kommt auf dieselben Zahlen). -/
 theorem gebuehr_wie_entschieden :
     wert dauer monatsentgeltCent 0 = 4414089204 ∧
     gebuehr Vertragsart.sonstig dauer monatsentgeltCent 0 = Ergebnis.gebuehr 44140892 := by

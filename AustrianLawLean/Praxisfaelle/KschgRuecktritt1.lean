@@ -26,9 +26,9 @@ Modell kommt mit der Anbahnung als Parameter zum selben Ergebnis.
 ## Sachverhalt
 
 Ein Verbraucher (der Verkäufer) veräußerte als Verlassenschaftskurator und späterer Erbe ein Fahrzeug aus dem Nachlass seines Vaters. Person A wollte es
-kaufen, einigte sich aber nicht über den Preis; sie bot an, mögliche Käufer zu nennen, womit der Verbraucher einverstanden war. Person A erzählte einem
-Unternehmer (dem Käufer, einem Einzelunternehmer) davon und fragte den Verbraucher, ob sie dessen Telefonnummer an diesen Interessenten weitergeben dürfe;
-der Verbraucher stimmte zu. Der Unternehmer rief an, am 19. 6. 2020 folgte der Preis per Nachricht, am 21. 6. 2020 einigten sie sich nach einer
+kaufen, einigte sich aber nicht über den Preis; Person A bot an, mögliche Käufer zu nennen, womit der Verbraucher einverstanden war. Person A erzählte
+einem Unternehmer (dem Käufer, einem Einzelunternehmer) davon und fragte den Verbraucher, ob die Telefonnummer an diesen Interessenten weitergegeben
+werden dürfe; der Verbraucher stimmte zu. Der Unternehmer rief an, am 19. 6. 2020 folgte der Preis per Nachricht, am 21. 6. 2020 einigten sie sich nach einer
 Probefahrt am Wohnsitz des Verbrauchers auf 11.500 Euro und unterschrieben dort ein vorgefertigtes Kaufvertragsformular. Über ein Rücktrittsrecht wurde
 der Verbraucher nicht belehrt. Am 5. 11. 2020 erklärte er den Rücktritt nach § 3 KSchG.
 
@@ -70,7 +70,7 @@ def fahrzeugverkauf : Geschaeft :=
 /-- Vertragsabschluss am 21. 6. 2020; der Verkäufer erlangt keinen Besitz an einer Ware, es gibt keine Urkunde mit Belehrung. -/
 def fristen : Fristlage := { vertragstag := tagNr 2020 6 21 }
 
-/-- **Frage:** Hat der verkaufende Verbraucher, der den Kontakt zum Käufer durch eine Vermittlerin angebahnt hat, ein Rücktrittsrecht nach § 3 KSchG? **Antwort:** Nein, die Anbahnung nach § 3 Abs 3 Z 1 KSchG schließt es aus; so hat es der OGH entschieden (10 Ob 7/22k). -/
+/-- **Frage:** Hat der verkaufende Verbraucher, der den Kontakt zum Käufer durch Person A als Vermittler angebahnt hat, ein Rücktrittsrecht nach § 3 KSchG? **Antwort:** Nein, die Anbahnung nach § 3 Abs 3 Z 1 KSchG schließt es aus; so hat es der OGH entschieden (10 Ob 7/22k). -/
 theorem fahrzeugverkauf_wie_entschieden : hatRuecktrittsrecht fahrzeugverkauf = false := by
   decide
 

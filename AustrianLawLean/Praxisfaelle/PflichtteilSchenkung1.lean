@@ -3,8 +3,9 @@ import AustrianLawLean.ABGB.Schenkungsanrechnung
 /-!
 # Praxisfall 8: Enkel hat ein Grundstück geschenkt bekommen, die Tochter der Erblasserin verlangt ihren Pflichtteilsfehlbetrag von ihm
 
-Der OGH rechnet die Schenkungen an Enkel und Mutter der Verlassenschaft hinzu und lässt den Enkel anteilig mit 52,96 % des Fehlbetrags haften; das Modell
-kommt auf denselben Pflichtteil, denselben Fehlbetrag und denselben Anteil.
+Der OGH billigt die Rechenmethode der Vorinstanzen (Schenkungen an Enkel und Mutter der Verlassenschaft zuschlagen, Pflichtteil von der erhöhten
+Verlassenschaft, anteilige Haftung des Enkels für den Fehlbetrag); die Zahlen (Pflichtteil, Fehlbetrag, 52,96 %) nennt das Erstgericht (Rz 4), der OGH
+rechnet sie nicht selbst nach. Das Modell kommt auf denselben Pflichtteil, denselben Fehlbetrag und denselben Anteil.
 
 ## Entscheidung
 
@@ -39,10 +40,11 @@ Ablaufs der Zweijahresfrist nicht zu berücksichtigen, und rechnete anders, näm
 
 ## Ergebnis
 
-Spruch: Die Revision wird zurückgewiesen; die Vorinstanzen hatten der Klage stattgegeben (erhöhte Verlassenschaft 355.301,25 Euro, Pflichtteil 88.825,31 Euro,
-Ausfall 74.093,44 Euro, Haftung des Enkels 52,96 %, begehrt waren 35.000 Euro). Modell: Bemessungsgrundlage 355.301,25 Euro, Pflichtteil 88.825,31 Euro, Ausfall
+Spruch: Die Revision wird zurückgewiesen; die Vorinstanzen hatten der Klage stattgegeben. Die Zahlen stammen vom Erstgericht (Rz 4: erhöhte Verlassenschaft
+355.301,25 Euro, Pflichtteil 88.825,31 Euro, Ausfall 74.093,44 Euro, Haftung des Enkels 52,96 %, begehrt waren 35.000 Euro); der OGH prüft nur die Methode
+(Rz 12 und 13: Schenkungen zuschlagen, davon die Pflichtteile, so auch für den Fehlbetrag), die Zahlen bleiben unbeanstandet. Modell: Bemessungsgrundlage 355.301,25 Euro, Pflichtteil 88.825,31 Euro, Ausfall
 74.093,44 Euro, Anteil des Enkels 39.240,85 Euro, also mehr als die begehrten 35.000 Euro. Modell und Gericht stimmen überein; die Zahlen der Vorinstanzen sind
-aus dem RIS-Volltext (Rz 4) übernommen.
+aus dem RIS-Volltext (Rz 4) übernommen und werden vom OGH nicht eigens bestätigt.
 
 ## Verwendete Module
 
@@ -82,7 +84,7 @@ def schenkungAnEnkel : SchenkungPflichtteil :=
 def rechnung : PflichtteilMitSchenkung :=
   rechnePflichtteilMitSchenkung reinnachlassCent 0 geschenkeCent 0 Quote.viertel none 18037000
 
-/-- **Frage:** Ist die Schenkung an den Enkel trotz der mehr als zwei Jahre zurückliegenden Schenkung der Verlassenschaft hinzuzurechnen, und wie hoch sind erhöhte Verlassenschaft, Pflichtteil der Tochter, Ausfall und Anteil des Enkels? **Antwort:** Ja, die Schenkung ist unbefristet hinzuzurechnen (Enkel bei Schenkung und Tod pflichtteilsberechtigt); erhöhte Verlassenschaft 355.301,25 Euro, Pflichtteil 88.825,31 Euro, Ausfall 74.093,44 Euro (Haftung des Enkels 52,96 %, im Modell 39.240,85 Euro); so hat es der OGH bestätigt (2 Ob 166/20f). -/
+/-- **Frage:** Ist die Schenkung an den Enkel trotz der mehr als zwei Jahre zurückliegenden Schenkung der Verlassenschaft hinzuzurechnen, und wie hoch sind erhöhte Verlassenschaft, Pflichtteil der Tochter, Ausfall und Anteil des Enkels? **Antwort:** Ja, die Schenkung ist unbefristet hinzuzurechnen (Enkel bei Schenkung und Tod pflichtteilsberechtigt, so der OGH in 2 Ob 166/20f); erhöhte Verlassenschaft 355.301,25 Euro, Pflichtteil 88.825,31 Euro, Ausfall 74.093,44 Euro, Haftung des Enkels 52,96 %, im Modell 39.240,85 Euro: das sind die Zahlen des Erstgerichts, deren Rechenmethode der OGH billigt, ohne sie selbst nachzurechnen. -/
 theorem enkel_wie_entschieden :
     pruefeHinzurechnungPflichtteil schenkungAnEnkel false = .hinzuzurechnenUnbefristet783 ∧
     rechnung.bemessungsgrundlageCent = 35530125 ∧
@@ -91,7 +93,7 @@ theorem enkel_wie_entschieden :
     rechnung.haftungGeschenknehmer789Cent = 3924085 := by
   decide
 
-/-- **Frage:** Wäre die Schenkung nach zwei Jahren verfristet gewesen, wenn der Beschenkte bei der Schenkung noch nicht pflichtteilsberechtigt war? **Antwort:** Ja, dann wäre sie nur nach § 782 ABGB innerhalb von 24 Monaten hinzuzurechnen und wäre nach mehr als zwei Jahren verfristet (RS0133335). -/
+/-- **Frage:** Wäre die Schenkung nach zwei Jahren verfristet gewesen, wenn der Beschenkte bei der Schenkung noch nicht pflichtteilsberechtigt war? **Antwort:** Ja, dann wäre sie nur nach § 782 ABGB innerhalb von 24 Monaten hinzuzurechnen und wäre nach mehr als zwei Jahren verfristet; das ist die Rechnung des Modells, die Aussage von RS0133335 ist die Gegenrichtung (unbefristet nur bei Berechtigung zu beiden Zeitpunkten). -/
 theorem enkel_gegenstueck :
     pruefeHinzurechnungPflichtteil
       { schenkungAnEnkel with empfaengerBeiSchenkungPflichtteilsberechtigt := false } false

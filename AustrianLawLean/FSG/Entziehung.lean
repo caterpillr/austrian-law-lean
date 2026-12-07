@@ -46,10 +46,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   verkehrsunzuverlässig zu betrachten war -“ für den fixen Zeitraum bzw. Mindestzeitraum
   auszusprechen (`gesetzliche_dauer_unabhaengig_von_prognose`).
 
-**Abgrenzung (Wortlauttreue):** Der Rechtssatz Ra 2025/11/0054 spricht die Verlängerung über die
-Mindestdauer ausdrücklich nur für die Mindestentziehungszeiten des **§ 26 Abs 1 und 2** aus. Dass
-dasselbe für die Mindestdauern nach § 26 Abs 2a und Abs 3 Z 2 gilt, ist im Modell eine
-**Analogie** (beide verweisen auf die allgemeine Regel des § 25 Abs 3 FSG, die hier nicht
+**Abgrenzung (Wortlauttreue):** Der im RIS angezeigte Text des Rechtssatzes Ra 2025/11/0054 L01 spricht die
+Verlängerung über die Mindestdauer in seinem zweiten Satz für die Mindestentziehungszeiten des
+**§ 26 Abs 1 und 2** aus; der Hinweis auf den Stammrechtssatz vermerkt, dass der zweite Satz in
+Ra 2025/11/0054 selbst mit „Die in § 26 Abs. 1 bis 3 FSG“ beginnt, und der Entscheidungstext sagt in
+Randzahl 17 „Die in § 26 Abs. 1 bis 3 FSG normierten Mindestentziehungszeiten stehen […] dem Ausspruch
+einer Entziehung für einen längeren Zeitraum“ nicht entgegen und wendet das in Randzahl 20 auf § 26 Abs 3
+zweiter Satz (Wiederholung binnen vier Jahren) an (Praxisfall 11, `Praxisfaelle/EntziehungMindestdauer.lean`).
+Für diese Mindestdauer ist die Verlängerung durch die Prognose also belegt (so geprüft beim Review von AP 111).
+Dass dasselbe für die Mindestdauer nach § 26 Abs 2a und die übrigen Mindestdauern des Abs 3 gilt, ist im
+Modell weiter eine **Analogie** (alle verweisen auf die allgemeine Regel des § 25 Abs 3 FSG, die hier nicht
 modelliert ist). Eine fixe Dauer („für die Dauer von einem Monat“, „ein Monat“) wird im Modell
 weder verkürzt noch verlängert; das folgt aus dem Wortlaut „für die Dauer von“, nicht aus dem
 Rechtssatz.
@@ -98,7 +104,7 @@ def EntziehungsDauer.untergrenze : EntziehungsDauer → Option Nat
     * fixe Dauer: genau diese Dauer, unabhängig von der Prognose;
     * Mindestdauer: die Mindestdauer, verlängert nur so weit, wie die Behörde im
       Entscheidungszeitpunkt eine darüber hinausreichende Verkehrsunzuverlässigkeit prognostiziert
-      (`prognoseMonate`, Parameter; für § 26 Abs 2a und Abs 3 Z 2 Analogie, siehe Dateikopf);
+      (`prognoseMonate`, Parameter; für § 26 Abs 2a und Abs 3 außer dem zweiten Satz Analogie, siehe Dateikopf);
     * außerhalb des § 26: `none` (§ 25 FSG, nicht modelliert). -/
 def ausgesprocheneDauer (d : EntziehungsDauer) (prognoseMonate : Nat) : Option Nat :=
   match d with

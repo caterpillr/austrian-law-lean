@@ -3,9 +3,10 @@ import AustrianLawLean.BAO.Verjaehrung
 /-!
 # Praxisfall 2: Registerabfragen der Finanzpolizei verlängern die Verjährung der Normverbrauchsabgabe
 
-Der VwGH hält die Abfragen in öffentlichen Registern 2022 und die Erhebungen 2023 für Verlängerungshandlungen nach
-§ 209 Abs 1 BAO; die fünf Jahre ab 2017 enden dadurch erst mit Ablauf des Jahres 2024, der Bescheid vom
-30. August 2024 ist rechtzeitig, und das Modell rechnet ebenso.
+Der VwGH hält die Abfragen in öffentlichen Registern 2022 für Verlängerungshandlungen nach § 209 Abs 1 BAO (Randzahl 16);
+die Besichtigung und Einvernahmen 2023 hat das Bundesfinanzgericht festgestellt, der VwGH prüft sie nicht eigens, weil
+die Revision nur die Abfragen angreift. Nimmt man beide Jahre, enden die fünf Jahre ab 2017 erst mit Ablauf des Jahres
+2024, der Bescheid vom 30. August 2024 ist rechtzeitig, und das Modell rechnet ebenso.
 
 ## Entscheidung
 
@@ -33,20 +34,24 @@ Der Revisionswerber (Person A) erwarb am 13. April 2017 in Deutschland einen neu
 Österreich (Randzahl 3). Nach den Feststellungen des Bundesfinanzgerichts begann die Verjährungsfrist für die
 Festsetzung von Normverbrauchsabgabe und Umsatzsteuer mit Ablauf des Jahres 2017 zu laufen und endete
 „grundsätzlich mit Ablauf des Jahres 2022“ (Randzahl 6). Am 13. Dezember 2022 fragte die Finanzpolizei für das
-Finanzamt Firmenbuch, Grundbuch und Zentrales Melderegister ab; 2023 folgten eine Besichtigung der Wohnanlage und
-Einvernahmen (Randzahl 6). Das Finanzamt erließ am 30. August 2024 den neuen Bescheid (Randzahl 2).
+Finanzamt in Firmenbuch, Grundbuch und Zentralem Melderegister ab (Randzahl 6); 2023 folgten nach den Feststellungen
+des Bundesfinanzgerichts eine Besichtigung der Wohnanlage und Einvernahmen (Randzahl 7). Das Finanzamt erließ am 30. August 2024 den neuen Bescheid (Randzahl 2).
 
 ## Wertungen des Gerichts
 
 * Die Frist beträgt fünf Jahre (Randzahl 12; Abgabenart „sonstige“ im Modell).
-* Die Registerabfragen vom Dezember 2022 und die Ermittlungen des Jahres 2023 sind nach außen erkennbare
-  Amtshandlungen im Sinn des § 209 Abs 1 BAO (Randzahl 14 bis 16); im Modell stehen ihre Jahre in der Liste der
-  Amtshandlungen.
+* Die Registerabfragen vom Dezember 2022 sind nach außen erkennbare Amtshandlungen im Sinn des § 209 Abs 1 BAO
+  (Randzahl 14 bis 16, vom VwGH geprüft). Die Besichtigung und die Einvernahmen des Jahres 2023 stehen im
+  Entscheidungstext nur als Feststellung und Würdigung des Bundesfinanzgerichts (Randzahl 7); die Revision greift sie
+  nicht an, der VwGH sagt zu ihnen nichts. Im Modell stehen beide Jahre in der Liste der Amtshandlungen; ohne das
+  Jahr 2023 wäre die Festsetzung nach dem Modell verjährt (`gegenstueck_ohne_amtshandlung_2023`), das Ergebnis hängt
+  also an einer Wertung der Vorinstanz, die der VwGH hinnimmt.
 
 ## Ergebnis
 
-Spruch: Revision zurückgewiesen; die Festsetzung am 30. August 2024 war nicht verjährt. Das Modell kommt zum selben
-Ergebnis (`festsetzungsrecht` ist `moeglich`; Ende der relativen Frist: Ablauf 2024). **Übereinstimmend.**
+Spruch: Revision zurückgewiesen (Beschluss nach § 34 VwGG, weil keine Rechtsfrage grundsätzlicher Bedeutung
+aufgeworfen wird); damit bleibt es bei der Abweisung der Beschwerde, die Festsetzung am 30. August 2024 war nach den
+Vorinstanzen nicht verjährt. Das Modell kommt zum selben Ergebnis (`festsetzungsrecht` ist `moeglich`; Ende der relativen Frist: Ablauf 2024). **Übereinstimmend.**
 
 ## Verwendete Module
 
@@ -57,7 +62,8 @@ Ergebnis (`festsetzungsrecht` ist `moeglich`; Ende der relativen Frist: Ablauf 2
 * Die Normverbrauchsabgabepflicht selbst, die Umsatzsteuer (Fahrzeugeinzelbesteuerung) und ob ein Tag im Jahr 2017 der
   Tag der Entstehung war: Das Modell braucht für die Rechnung nur das Jahr, der eingesetzte Tag (der Erwerb) ist
   für das Ergebnis ohne Bedeutung.
-* Ob die einzelnen Amtshandlungen nach außen erkennbar waren, ist die Wertung des Gerichts (Randzahl 14 bis 16).
+* Ob die einzelnen Amtshandlungen nach außen erkennbar waren, ist die Wertung des Gerichts (Randzahl 14 bis 16 für
+  die Registerabfragen) bzw. des Bundesfinanzgerichts (Besichtigung, Einvernahmen 2023, Randzahl 7).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,7 +81,7 @@ def anspruch : Anspruch :=
 /-- Der Tag des neuen Bescheids: 30. August 2024. -/
 def bescheid : Tag := tagNr 2024 8 30
 
-/-- **Frage:** Endete die fünfjährige Verjährungsfrist für den Pkw-Erwerb vom April 2017 erst mit Ablauf des Jahres 2024, wenn die Finanzpolizei 2022 und das Finanzamt 2023 nach außen erkennbare Amtshandlungen gesetzt haben, und war der Bescheid vom 30. August 2024 daher rechtzeitig? **Antwort:** Ja, die Frist endet im Modell mit Ablauf des Jahres 2024 und das Festsetzungsrecht besteht am 30. August 2024, so wie es der VwGH in Ra 2026/15/0023 beurteilt hat. -/
+/-- **Frage:** Endete die fünfjährige Verjährungsfrist für den Pkw-Erwerb vom April 2017 erst mit Ablauf des Jahres 2024, wenn die Finanzpolizei 2022 und das Finanzamt 2023 nach außen erkennbare Amtshandlungen gesetzt haben, und war der Bescheid vom 30. August 2024 daher rechtzeitig? **Antwort:** Ja, die Frist endet im Modell mit Ablauf des Jahres 2024 und das Festsetzungsrecht besteht am 30. August 2024, so wie es die Vorinstanz festgestellt hat und der VwGH in Ra 2026/15/0023 hinnimmt (geprüft hat er die Registerabfragen 2022, nicht die Handlungen 2023). -/
 theorem bescheid_wie_entschieden :
     anspruch.relativesEndeJahr = 2024 ∧ festsetzungsrecht anspruch bescheid = .moeglich := by
   decide

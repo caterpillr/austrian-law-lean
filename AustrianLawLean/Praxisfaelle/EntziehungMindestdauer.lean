@@ -3,7 +3,7 @@ import AustrianLawLean.StVO.Geschwindigkeit
 /-!
 # Praxisfall 11: Entziehung der Lenkberechtigung nach der zweiten Raserei binnen vier Jahren, Mindestdauer drei Monate, ausgesprochen zwölf
 
-Der VwGH bestätigt die Entziehung für zwölf Monate bei einer Mindestentziehungsdauer von drei Monaten (zweite Geschwindigkeitsüberschreitung nach § 7 Abs 3 Z 4 FSG binnen vier Jahren); das Modell kommt auf dieselben Zahlen.
+Der VwGH weist die Revision gegen die Entziehung für zwölf Monate zurück: Die Mindestentziehungsdauer beträgt drei Monate (zweite Geschwindigkeitsüberschreitung nach § 7 Abs 3 Z 4 FSG binnen vier Jahren), und die Prognose von zwölf Monaten ist nach dem VwGH nicht unvertretbar (Randzahl 20). Das Modell kommt auf dieselben Zahlen; die Prognose ist Parameter.
 
 ## Entscheidung
 
@@ -24,7 +24,7 @@ Person A lenkte am 2. November 2024 außerhalb des Ortsgebiets einen Pkw und üb
 
 ## Ergebnis
 
-Spruch: Die Revision wird zurückgewiesen; es bleibt bei der Entziehung der Lenkberechtigung für zwölf Monate. Modell: Aus 54 km/h außerorts, Lasermessung und einer früheren, nicht qualifizierten Übertretung binnen vier Jahren folgt die Mindestdauer von drei Monaten (`Entziehung.dauer (.mindestens 3)`); mit der Prognose von zwölf Monaten ergibt `ausgesprocheneDauer` zwölf Monate. Übereinstimmung. Gegenstück: Bei Prognose null Monate bleibt es bei den drei Monaten, und ohne frühere Übertretung wäre die Dauer nach dem Modell ein Monat (fix).
+Spruch: Die Revision wird zurückgewiesen (Beschluss nach § 34 VwGG); es bleibt bei der Entziehung der Lenkberechtigung für zwölf Monate, weil die Revision keine Unvertretbarkeit der Prognose aufzeigt. Modell: Aus 54 km/h außerorts, Lasermessung und einer früheren, nicht qualifizierten Übertretung binnen vier Jahren folgt die Mindestdauer von drei Monaten (`Entziehung.dauer (.mindestens 3)`); mit der Prognose von zwölf Monaten ergibt `ausgesprocheneDauer` zwölf Monate. Übereinstimmung. Gegenstück: Bei Prognose null Monate bleibt es bei den drei Monaten, und ohne frühere Übertretung wäre die Dauer nach dem Modell ein Monat (fix).
 
 ## Verwendete Module
 
@@ -51,13 +51,13 @@ def umstaende : Umstaende :=
 /-- Die Überschreitung in km/h auf der Freilandstraße mit 100 km/h (Lasermessung). -/
 def ueberschreitung : Nat := 54
 
-/-- **Frage:** Person A überschreitet außerhalb des Ortsgebiets die erlaubten 100 km/h um 54 km/h (Lasermessung) und hatte binnen vier Jahren schon eine gleichartige, nicht qualifizierte Übertretung. Wie lang ist die Mindestentziehung, und wie lang wird bei einer Prognose von zwölf Monaten entzogen? **Antwort:** Ja, mindestens drei Monate, und bei der Prognose von zwölf Monaten genau zwölf (so entschieden: VwGH Ra 2025/11/0054; das Modell kommt zum selben Ergebnis). -/
+/-- **Frage:** Person A überschreitet außerhalb des Ortsgebiets die erlaubten 100 km/h um 54 km/h (Lasermessung) und hatte binnen vier Jahren schon eine gleichartige, nicht qualifizierte Übertretung. Beträgt die Mindestentziehung drei Monate, und wird bei einer Prognose von zwölf Monaten genau zwölf Monate entzogen? **Antwort:** Ja, mindestens drei Monate, und bei der Prognose von zwölf Monaten genau zwölf (die Mindestdauer nach dem VwGH in Ra 2025/11/0054, Randzahl 20; die zwölf Monate hat das Landesverwaltungsgericht prognostiziert und der VwGH nicht als unvertretbar beanstandet; das Modell kommt zu denselben Zahlen). -/
 theorem entziehung_wie_entschieden :
     entziehung .freilandstrasse ueberschreitung umstaende = Entziehung.dauer (EntziehungsDauer.mindestens 3) ∧
     ausgesprocheneDauer (EntziehungsDauer.mindestens 3) 12 = some 12 := by
   decide
 
-/-- **Frage:** Wie lang wäre dieselbe Entziehung gewesen, wenn die Behörde keine über die Mindestdauer hinausreichende Verkehrsunzuverlässigkeit prognostiziert hätte, und wie lang bei erstmaliger Übertretung gleicher Höhe? **Antwort:** Bei Prognose null Monate drei Monate (die Mindestdauer wird jedenfalls ausgesprochen), bei erstmaliger Übertretung ohne Qualifikation ein Monat fix (Gegenstück zur Entscheidung Ra 2025/11/0054, dort ist die Wiederholung der Grund der Mindestdauer von drei Monaten). -/
+/-- **Frage:** Wäre die Entziehung bei einer Prognose von null Monaten bei drei Monaten geblieben, und wäre sie bei erstmaliger Übertretung gleicher Höhe ein Monat fix gewesen? **Antwort:** Ja, bei Prognose null Monate drei Monate (die Mindestdauer wird jedenfalls ausgesprochen), bei erstmaliger Übertretung ohne Qualifikation ein Monat fix (Gegenstück zur Entscheidung Ra 2025/11/0054, dort ist die Wiederholung der Grund der Mindestdauer von drei Monaten). -/
 theorem entziehung_gegenstueck :
     ausgesprocheneDauer (EntziehungsDauer.mindestens 3) 0 = some 3 ∧
     entziehung .freilandstrasse ueberschreitung { technischGemessen := true } =

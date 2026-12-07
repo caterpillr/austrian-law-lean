@@ -20,7 +20,11 @@ Der Mieter mietete ab 1. 6. 2010 eine Wohnung in einem Zinshaus in Wien. Der sch
 ## Wertungen des Gerichts
 
 * Die Befristung ist wirksam vereinbart: Das Schriftformgebot ist gewahrt, weil der Hälfteeigentümer die Befristungsvereinbarung auch als wirksam bevollmächtigter Vertreter der anderen Hälfteeigentümerin unterzeichnet hat; eine schriftliche Vollmacht und ein schriftlicher Hinweis auf die Vertretung sind nicht nötig (Randzahlen 26 bis 31). Im Modell: `befristet := true`.
-* Die Entscheidung stellt den Antrag als fristgerecht fest (Randzahl 9, wiedergegeben als Ansicht des Erstgerichts, dem der OGH folgt, indem er dem Revisionsrekurs nicht Folge gibt).
+* **Erstmals entschiedener Punkt:** Dass es keinen schriftlichen Hinweis auf die Vertretung braucht, war nach dem Rekursgericht in der höchstgerichtlichen Rechtsprechung
+  „noch nicht geklärt“ (Randzahl 15); der OGH lässt den Revisionsrekurs „zur Klarstellung der Rechtslage“ zu (Randzahl 18) und entscheidet es in Randzahl 28 bis 30
+  (gestützt auf RS0017983, RS0068954, RS0104122, 1 Ob 569/94). Dieser Punkt ist also keine gefestigte Linie. Der Praxisfall prüft aber nur die Folge daraus für die Präklusion
+  (Frist ab Auflösung statt ab Vertragsabschluss, Randzahl 19 und 21), nicht die Wirksamkeit der Befristung selbst; sie geht als Parameter `befristet := true` ein.
+* Die Entscheidung stellt den Antrag als fristgerecht fest (Randzahl 9, wiedergegeben als Ansicht des Erstgerichts, dem der OGH folgt, indem er dem Revisionsrekurs nicht Folge gibt; der OGH prüft die Einwendung der Präklusion, weil die Befristung unwirksam gewesen sei, Randzahl 7 und 22 bis 31). Dass die Präklusivfrist bei durchsetzbarer Befristung erst sechs Monate nach der Auflösung endet, sagt der OGH in Randzahl 19 mit dem Gesetzeswortlaut; die zusammengerechnete Frist bei den Zusatzvereinbarungen (Randzahl 20, RS0119647) rechnet das Modell nicht.
 
 ## Ergebnis
 
