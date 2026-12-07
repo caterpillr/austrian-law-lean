@@ -123,6 +123,7 @@ prüfbar und aussagekräftig** ist:
        Name, der keine Deklaration oder kein Modul ist (Schlüsselwort, Feld, Beispiel), steht in
        `site/code-ohne-api.txt`; ein mehrdeutiger Name wird mit dem Modul davor geschrieben
        (`Wochengeld.neutraleTage`). Wer eine Deklaration umbenennt, muss die Texte nachziehen, der Bau meldet sie.
+       In den Codeblöcken verlinkt der Bau eindeutig auflösbare Namen der Bibliothek ohne Fehlermeldung.
 3. **Qualitätsprüfung (Pre-Commit-Gate):**
    Vor jedem Commit lokal (ohne RIS-Last):
    ```sh

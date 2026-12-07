@@ -28,6 +28,8 @@ Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der i
 (`mietzins_monoton`, `MRG.Mietzins`), wird mit `--api-index` (Datei aus `verify/ApiIndex.lean`) beim Bauen
 aufgelöst und zu einem relativen Link auf die API-Dokumentation (`docs/…#Name`). Existiert der Name nicht mehr
 oder ist er mehrdeutig, bricht der Bau mit einer Fehlerliste ab (Ausnahmen: `site/code-ohne-api.txt`).
+In den Codeblöcken (aus den Lean-Dateien, vom Compiler geprüft) werden Namen der Bibliothek verlinkt, soweit sie sich
+eindeutig auflösen lassen (`pre_links`); was sich nicht auflösen lässt, bleibt ohne Link und ist kein Fehler.
 Mit `--api-docs` wird zusätzlich geprüft, dass die Anker in der erzeugten doc-gen4-Seite stehen.
 
 Links auf Lean-Dateien werden zu Links in die API-Dokumentation, Links zwischen den Seiten bleiben auf
@@ -481,6 +483,54 @@ def importe_aus_datei(datei: str) -> set[str]:
     return set(re.findall(r"^import (AustrianLawLean\.\S+)", pfad.read_text(encoding="utf-8"), flags=re.M))
 
 
+PRE_NAME = re.compile(r'<span class="(?:n|nf|nn|nc|na|nv)">([^<]+)</span>'
+                      r'((?:<span class="(?:bp|o|p)">\.</span><span class="(?:n|nf|nn|nc|na|nv)">[^<]+</span>)*)')
+PRE_TEIL = re.compile(r'<span class="[a-z]+">([^<]*)</span>')
+
+
+def pre_links(block: str, basis: str, eigenes_modul: str, importe: frozenset[str], kontext: set[str]) -> str:
+    """Verlinkt die Namen der API in einem hervorgehobenen Codeblock (`<pre>`). Der Code stammt aus Lean-Dateien, die
+    der Compiler geprüft hat; ein Name, der sich nicht eindeutig auflösen lässt (Variable, Kern- oder Bibliotheksname,
+    mehrdeutig), bleibt deshalb ohne Link und ist kein Fehler. Nur Namen von der Form eines Deklarationsnamens oder
+    Typen mit großem Anfangsbuchstaben werden aufgelöst, damit eine lokale Variable `n` nicht auf ein Feld `X.n` zeigt;
+    Namen hinter einem Punkt (`x.feld`, `.konstruktor`) bleiben unverlinkt."""
+    assert API is not None
+    api = API
+
+    klartext = html.unescape(re.sub(r"<[^>]+>", "", block))
+    # `open A.B in` im Block: das Modul `A.B` gehört zum Kontext
+    for geoeffnet in re.findall(r"<span class=\"kn\">open</span>((?:<span class=\"[a-z]+\">[^<]*</span>)+?)(?:<span class=\"k\">in</span>|\n)", block):
+        text = "".join(html.unescape(t) for t in PRE_TEIL.findall(geoeffnet)).strip()
+        for name in text.split():
+            kontext.update(api.module_zu(name))
+
+    def ersetze(m: re.Match[str]) -> str:
+        if block[max(0, m.start() - 20):m.start()].endswith('.</span>'):
+            return m.group(0)
+        text = "".join(html.unescape(t) for t in PRE_TEIL.findall(m.group(0)))
+        if not NAME.fullmatch(text):
+            return m.group(0)
+        k = [n for n in api.kandidaten(text) if n.startswith("AustrianLawLean.")]  # Kern und Bibliotheken bleiben ohne Link
+        eigene = [n for n in k if api.modul[n] == eigenes_modul]
+        importiert = [n for n in k if api.modul[n] in importe]
+        im_kontext = [n for n in k if api.modul[n] in kontext]
+        if not (NAMENSFORM.search(text) or (text[0].isupper() and len(text) > 3)):
+            # ein einfaches kleingeschriebenes Wort (`streitwert`) nur, wenn es eindeutig im eigenen, einem
+            # importierten oder einem geöffneten Modul steht und lang genug ist, um keine Variable zu sein
+            if len(text) < 8:
+                return m.group(0)
+            if re.search(r"(?:\blet|\bfun|[∀∃(,])\s*" + re.escape(text) + r"\s*(?::|:=|=>|,|\))", klartext):
+                return m.group(0)  # im Block selbst als Variable gebunden
+            k = next((c for c in (eigene, importiert, im_kontext) if len(c) == 1), [])
+        elif len(k) > 1:
+            k = next((c for c in (eigene, importiert, im_kontext) if len(c) == 1), k)
+        if len(k) != 1 or not api.anker_vorhanden(k[0]):
+            return m.group(0)
+        return f'<a class="apiref" href="{api.verweis(k[0], basis)}">{m.group(0)}</a>'
+
+    return PRE_NAME.sub(ersetze, block)
+
+
 def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", importe: frozenset[str] = frozenset()) -> str:
     """Macht jede `<code>`-Angabe, die einen Namen der API bezeichnet, zum Link auf deren Dokumentation.
 
@@ -506,6 +556,10 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
     einheiten = re.split(r"(?=<li>|<li |<p>|<p |<tr>|<tr |<h[1-6][ >]|<pre\b)", body)
     aus: list[str] = []
     for einheit in einheiten:
+        marke = re.findall(r"<!--api-modul:([A-Za-z0-9_/]+)-->", einheit)
+        if marke:  # ab hier stammen die Codeblöcke aus dieser Lean-Datei
+            eigenes_modul = marke[-1].replace("/", ".")
+            importe = frozenset(importe_aus_datei(marke[-1] + ".lean"))
         teile = CODE_EINHEIT.split(einheit)
         kontext = kontext_module(einheit, eigenes_modul)
         eindeutig = {}
@@ -515,6 +569,9 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
                 eindeutig[i] = api.kandidaten(text)[0]
                 kontext.add(api.modul[eindeutig[i]])
         for i in range(1, len(teile), 2):
+            if teile[i].startswith("<pre"):
+                teile[i] = pre_links(teile[i], basis, eigenes_modul, importe, kontext)
+                continue
             text = kandidat(teile[i])
             if not text:
                 continue
@@ -631,7 +688,9 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
     if len(abschnitte) > 1 and abschnitte[0]["anzahl"] == 0:
         abschnitte[1]["teile"][:0] = abschnitte[0]["teile"]
         abschnitte.pop(0)
-    return [{"titel": a["titel"], "html": "\n".join(a["teile"]), "anzahl": a["anzahl"]}
+    # Marke für `api_links`: von welcher Lean-Datei die folgenden Codeblöcke stammen (unsichtbar im HTML)
+    marke = f"<!--api-modul:{modul}-->"
+    return [{"titel": a["titel"], "html": marke + "\n".join(a["teile"]), "anzahl": a["anzahl"]}
             for a in abschnitte if a["teile"]]
 
 

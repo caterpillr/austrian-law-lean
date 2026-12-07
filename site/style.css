@@ -190,3 +190,5 @@ table.steuern details p { margin: 0.3rem 0; }
 a.apiref { text-decoration: none; }
 a.apiref code { color: var(--accent); }
 a.apiref:hover code { text-decoration: underline; }
+.highlight a.apiref { color: inherit; }
+.highlight a.apiref:hover { text-decoration: underline dotted; }
