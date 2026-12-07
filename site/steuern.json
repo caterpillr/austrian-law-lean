@@ -434,14 +434,28 @@
    },
    {
     "kurz": "VersStG 1953",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124256/NOR40124256.html"
+   },
+   {
+    "kurz": "VersStG 1953",
     "norm": "§ 5",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268816/NOR40268816.html"
+   },
+   {
+    "kurz": "VersStG 1953",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254578/NOR40254578.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Bemessungsgrundlage ist regelmäßig das Versicherungsentgelt (§ 5 Abs 1 Z 1); die Steuersätze stehen nach Versicherungsart gestaffelt in § 5 und wurden hier nicht einzeln gelesen.",
+  "satz": "nach Versicherungsart (§ 5 Abs 5): Lebens- und Invaliditätsversicherung 11 % des Versicherungsentgeltes für Kapitalversicherungen mit kurzer Höchstlaufzeit (lit a), sonst 4 % (lit b); Pensionskassen, betriebliche Kollektivversicherung und Pensionszusatzversicherung 2,5 % der Beiträge; Krankenversicherung 1 %; andere Versicherungen 11 %; Pflanzen- und Nutztierversicherung 0,2 ‰ der Versicherungssumme je Versicherungsjahr (Abs 7) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/VersStG/Steuersatz.lean",
+   "AustrianLawLean/VersStG/Gegenstand.lean",
+   "AustrianLawLean/VersStG/Steuerschuld.lean"
+  ],
+  "satzname": "satzBp",
+  "anmerkung": "Bemessungsgrundlage ist regelmäßig das Versicherungsentgelt (§ 5 Abs 1 Z 1); die Feuerschutzsteuer, die gesondert in Rechnung gestellt wird, gehört nicht dazu (§ 3 Abs 1). Steuerschuldner ist der Versicherungsnehmer, der Versicherer haftet und entrichtet die Steuer für dessen Rechnung (§ 7 Abs 1).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Versicherungssteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Versicherungssteuer)"
  },
  {
@@ -453,14 +467,20 @@
     "kurz": "VersStG 1953",
     "norm": "§ 6",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268817/NOR40268817.html"
+   },
+   {
+    "kurz": "VersStG 1953",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268815/NOR40268815.html"
    }
   ],
-  "satz": "je Monat des Bestehens einer Kfz-Haftpflichtversicherung, nach Fahrzeugklasse, Antrieb, Leistung und Zulassungsdatum gestaffelt; Beispiel Pkw (Klasse M1 bis 3,5 t) mit anderem Antrieb als rein elektrisch, vor dem 1. 10. 2020 erstmals zugelassen (§ 6 Abs 1 Z 2 lit b): je Kilowatt der um 24 Kilowatt verringerten Leistung 0,62 Euro für die ersten 66 Kilowatt, 0,66 Euro für die weiteren 20 Kilowatt, 0,75 Euro darüber, mindestens 6,20 Euro – Stand RIS 7. 12. 2026",
+  "satz": "je Monat des Bestehens einer Kfz-Haftpflichtversicherung, nach Fahrzeugklasse, Antrieb, Leistung und Zulassungsdatum gestaffelt; Beispiel Pkw (Klasse M1 bis 3,5 t) mit anderem Antrieb als rein elektrisch, vor dem 1. 10. 2020 erstmals zugelassen (§ 6 Abs 1 Z 2 lit b): je Kilowatt der um 24 Kilowatt verringerten Leistung 0,62 Euro für die ersten 66 Kilowatt, 0,66 Euro für die weiteren 20 Kilowatt, 0,75 Euro darüber, mindestens 6,20 Euro; Krafträder mit rein elektrischem Antrieb (§ 6 Abs 1 Z 1 lit a), für bis 31. 12. 2026 abgeschlossene Versicherungsverhältnisse: 0,50 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung, mindestens 4 Kilowatt; für ab 1. 1. 2027 abgeschlossene: 0,40 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung sowie 0,04 Euro je Kilogramm des um 225 Kilogramm verringerten Eigengewichts, höchstens 40 Euro – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/VersStG/Motorbezogen.lean"
+   "AustrianLawLean/VersStG/Motorbezogen.lean",
+   "AustrianLawLean/VersStG/Kraftraeder.lean"
   ],
   "satzname": "steuerMonat",
-  "anmerkung": "Bei der Kfz-Haftpflichtversicherung erhöht sich die Versicherungssteuer um die motorbezogene Versicherungssteuer (§ 6 Abs 1).",
+  "anmerkung": "Bei der Kfz-Haftpflichtversicherung erhöht sich die Versicherungssteuer um die motorbezogene Versicherungssteuer (§ 6 Abs 1). Steuerschuldner ist der Versicherungsnehmer (§ 7 Abs 1). Für Krafträder gilt ab 1. Jänner 2027 für neu abgeschlossene Verträge eine neue Fassung (§ 12 Abs 3 Z 36).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Motorbezogene Versicherungssteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Motorbezogene Versicherungssteuer)"
  },
  {
@@ -475,14 +495,28 @@
    },
    {
     "kurz": "KfzStG 1992",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268866/NOR40268866.html"
+   },
+   {
+    "kurz": "KfzStG 1992",
     "norm": "§ 5",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273400/NOR40273400.html"
+   },
+   {
+    "kurz": "KfzStG 1992",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258736/NOR40258736.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Besteuert werden Kraftfahrzeuge mit mehr als 3,5 Tonnen höchstem zulässigem Gesamtgewicht, Zugmaschinen und Motorkarren (§ 1 Abs 1 Z 1 lit a und b) sowie die in § 1 weiter genannten Fälle. Die Steuer je Monat steht in § 5 Abs 1.",
+  "satz": "je Monat, nach Fahrzeugart gestaffelt (§ 5 Abs 1); Beispiel Kraftfahrzeuge mit einem höchsten zulässigen Gesamtgewicht von mehr als 3,5 Tonnen (Z 4), je angefangene Tonne: bis 12 Tonnen 1,55 Euro, mindestens 15 Euro; über 12 bis 18 Tonnen 1,70 Euro; über 18 Tonnen 1,90 Euro, höchstens 80 Euro, bei Anhängern höchstens 66 Euro – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KfzStG/Steuersatz.lean",
+   "AustrianLawLean/KfzStG/Steuerpflicht.lean",
+   "AustrianLawLean/KfzStG/Berechnung.lean"
+  ],
+  "satzname": "schwerMonat",
+  "anmerkung": "Besteuert werden Kraftfahrzeuge mit mehr als 3,5 Tonnen höchstem zulässigem Gesamtgewicht, Zugmaschinen und Motorkarren (§ 1 Abs 1 Z 1 lit a und b) sowie die in § 1 weiter genannten Fälle. Ein inländisch zugelassener Pkw bis 3,5 Tonnen mit Haftpflichtversicherung, auf die § 6 VersStG anzuwenden ist, ist nicht steuerbar (er zahlt die motorbezogene Versicherungssteuer); ohne diese Versicherung unterliegt er der Steuer (§ 1 Abs 1 Z 1 lit c). Die Steuer je Monat steht in § 5 Abs 1; Befreiungen in § 2 Abs 1, Wechselkennzeichen und Huckepack in § 2 Abs 2 und 3.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Kraftfahrzeugsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Kraftfahrzeugsteuer)"
  },
  {

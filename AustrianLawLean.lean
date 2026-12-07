@@ -720,3 +720,12 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
+import AustrianLawLean.Faelle.Pkwjahr
+import AustrianLawLean.Fragen.Kfzsteuern
+import AustrianLawLean.KfzStG.Berechnung
+import AustrianLawLean.KfzStG.Steuerpflicht
+import AustrianLawLean.KfzStG.Steuersatz
+import AustrianLawLean.VersStG.Gegenstand
+import AustrianLawLean.VersStG.Kraftraeder
+import AustrianLawLean.VersStG.Steuersatz
+import AustrianLawLean.VersStG.Steuerschuld

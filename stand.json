@@ -13632,8 +13632,9 @@
       "nummer": "4",
       "dokumentnummer": "NOR40268815",
       "dateien": [
-        "AustrianLawLean/VersStG/Motorbezogen.lean",
-        "AustrianLawLean/Faelle/Autokauf.lean"
+        "AustrianLawLean/Faelle/Autokauf.lean",
+        "AustrianLawLean/VersStG/Gegenstand.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
       ],
       "notiz": "nur Abs 3 Z 4 bis 9 zitiert; ab 1. Jänner 2028 neue Fassung",
       "bekannt": [
@@ -13647,8 +13648,10 @@
       "nummer": "6",
       "dokumentnummer": "NOR40268817",
       "dateien": [
-        "AustrianLawLean/VersStG/Motorbezogen.lean",
-        "AustrianLawLean/Faelle/Autokauf.lean"
+        "AustrianLawLean/Faelle/Autokauf.lean",
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
       ],
       "notiz": "Abs 1 Z 2 und Z 3 lit a, Abs 3, 5, 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
       "bekannt": [
@@ -19362,6 +19365,8 @@
       "dateien": [
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/KfzStG/Berechnung.lean",
+        "AustrianLawLean/KfzStG/Steuersatz.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean",
         "AustrianLawLean/NEHG/Literpreis.lean"
       ],
@@ -21783,6 +21788,183 @@
         "AustrianLawLean/SchaumwStG/Aufhebung.lean"
       ],
       "notiz": "Außerkrafttreten mit Ablauf 31.12.2021, Weitergeltung für Altfälle (Issue Nr. 120)"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40268811",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/KfzStG/Berechnung.lean",
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ],
+      "notiz": "Steuergegenstand (Abs 1), Anhänger und überzählige Anhänger (Abs 2)"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40268866",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Berechnung.lean",
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ],
+      "notiz": "Befreiungen (Abs 1 Z 1 bis 14), Wechselkennzeichen (Abs 2), Huckepack (Abs 3); Z 9 ist eine Lesart ohne Rechtsprechung"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12051642",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ],
+      "notiz": "Steuerschuldner"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12051643",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ],
+      "notiz": "Dauer der Steuerpflicht; Abs 3 Änderung der Verhältnisse"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40273400",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/KfzStG/Steuersatz.lean"
+      ],
+      "notiz": "Steuersatz je Monat (Abs 1 bis 6); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273407 (elektrische Krafträder mit Gewichtsanteil und Deckel 40 Euro)",
+      "bekannt": [
+        "NOR40273407"
+      ]
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258736",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/KfzStG/Berechnung.lean"
+      ],
+      "notiz": "Anzeige-, Aufzeichnungs- und Erklärungspflicht, Fälligkeit (Abs 3 Selbstberechnung, Quartal und Monat)"
+    },
+    {
+      "kurz": "KfzStG 1992",
+      "gesetzesnummer": "10004742",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273401",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuersatz.lean"
+      ],
+      "notiz": "nur Abs 1 Z 15 (Inkrafttreten § 5 Abs 1 Z 1 lit a und Abs 3 Z 1 am 1.1.2027, BGBl. I Nr. 97/2025)"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40105889",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ],
+      "notiz": "Steuergegenstand (Abs 1 und 2 Z 1 bis 4)"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40124256",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ],
+      "notiz": "Versicherungsentgelt: Feuerschutzsteuer, Sonderleistung, Gewinnanteil (Abs 1 und 2)"
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268816",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Steuersatz.lean"
+      ],
+      "notiz": "Steuerberechnung und Sätze (Abs 1, 2, 5, 6, 7); ab 1. Jänner 2028 NOR40280863 (zusätzlicher Satz in Abs 6 über den Einmalerlag)",
+      "bekannt": [
+        "NOR40280863"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254578",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuerschuldner und Haftung (Abs 1 bis 3); ab 1. Jänner 2027 NOR40273613 (Fiskalvertreter, Neufassung; Inkrafttreten verschiebbar bis 1.1.2028, § 12 Abs 3 Z 36)",
+      "bekannt": [
+        "NOR40273613"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40218888",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Steuererhebung, Fälligkeit, Sondervorauszahlung (Abs 1, 1a, 3); ab 1. Jänner 2027 NOR40280864 (elektronische Anmeldung, 5-Prozent-Grenze, Jahreserklärung; Inkrafttreten verschiebbar)",
+      "bekannt": [
+        "NOR40280864"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40007753",
+      "dateien": [
+        "AustrianLawLean/Faelle/Pkwjahr.lean",
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ],
+      "notiz": "Erstattung der Steuer (Abs 1 bis 3); ab 1. Jänner 2027 NOR40273615 (Abs 1 nur sprachlich)",
+      "bekannt": [
+        "NOR40273615"
+      ]
+    },
+    {
+      "kurz": "VersStG 1953",
+      "gesetzesnummer": "10003834",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280865",
+      "dateien": [
+        "AustrianLawLean/VersStG/Kraftraeder.lean"
+      ],
+      "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)"
     }
   ],
   "judikatur": [
@@ -23941,7 +24123,9 @@
       "norm": "VersStG 1953 §6",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/VersStG/Motorbezogen.lean"
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
+        "AustrianLawLean/VersStG/Motorbezogen.lean",
+        "AustrianLawLean/VersStG/Steuersatz.lean"
       ]
     },
     {
@@ -26127,6 +26311,111 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/TabMG/Handelsspanne.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Steuerpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Berechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KfzStG 1992 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KfzStG/Berechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean",
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Gegenstand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Steuerschuld.lean"
       ]
     }
   ],
