@@ -17,8 +17,8 @@ Anwalt auskommen. Wels liegt im Sprengel 2, Steyr im Sprengel 3 (im Modell: Kenn
 Das Gericht erlässt auf Tinas Klage (Zustellung des Zahlungsbefehls an Karl am Tag 100) einen
 Zahlungsbefehl, Karl erhebt rechtzeitig Einspruch. Die beiden schließen keinen
 Vergleich; das Gericht spricht Tina 3 600 der 4 800 Euro zu. Tinas Kosten (im Sachverhalt vorgegeben)
-betragen 1 500 Euro, davon 436 Euro Pauschalgebühr, Karls sonstige Kosten 1 200 Euro. Das Urteil wird Karl
-am Tag 200 zugestellt. Karl hat nach Abzug des
+betragen 1 500 Euro, davon 436 Euro Pauschalgebühr, Karls sonstige Kosten 1 200 Euro. Das Urteil ist vom
+15. Oktober 2026 (Annahme, der Fall rechnet sonst mit Tageszahlen) und wird Karl am Tag 200 zugestellt. Karl hat nach Abzug des
 Unterhalts nur 100 Euro frei (Mittel 1 000 Euro, notwendiger Unterhalt für ihn und seine Familie, hier
 angenommen, 900 Euro) und will berufen; er beantragt Verfahrenshilfe samt Beigebung eines Anwalts, der
 Bescheid über die Bestellung wird dem Anwalt am Tag 215 zugestellt. Die Berufungskosten schätzt er auf
@@ -50,8 +50,11 @@ Ein Zivilprozess von der Klage bis zur Berufung, mit allen Modulen von AP 31.
   des OGH (6 Ob 78/25a) erhält sie für ihre sonstigen Kosten (1 064 Euro) nur den Überhang von 50 %
   (532 Euro), für die Pauschalgebühr drei Viertel (327 Euro), und Karl bekommt für seine Kosten nichts;
   ihr Nettoanspruch gegen Karl sind 859 Euro (`kosten_netto`).
-* **Bagatellberufung (§ 501 ZPO):** Der Streitgegenstand 4 800 Euro liegt über 2 700 Euro; Karl kann die
-  Tatsachenrüge erheben. Bei 2 500 Euro wäre sie ausgeschlossen (`karl_berufung`).
+* **Bagatellberufung (§ 501 ZPO):** Der Streitgegenstand 4 800 Euro liegt über 2 700 Euro (Grenze für
+  Entscheidungen erster Instanz bis 31. Dezember 2026) und auch über 3 500 Euro (Grenze für Entscheidungen
+  danach); Karl kann die Tatsachenrüge erheben. Bei 2 500 Euro wäre sie ausgeschlossen (`karl_berufung`).
+  Bei 3 000 Euro käme es auf das Datum der Entscheidung erster Instanz an (Urteil 2026: Tatsachenrüge
+  zulässig, Urteil 2027: nicht; siehe `Aenderungen.lean`, Änderungstest 17).
 * **Verfahrenshilfe (§§ 63, 64, 464 Abs 3 ZPO):** Karl bekommt für die Berufungskosten teilweise
   Verfahrenshilfe (1 400 von 1 500 Euro befreit), der Anwalt kann beigegeben werden (die Berufung vor
   einem höheren Gericht erfordert einen), und die Berufungsfrist beginnt erst mit der Zustellung an den
@@ -64,7 +67,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 JN §§ 49 (`NOR40229287`), 54 (`NOR12020833`), 65 (`NOR12020844`), 66 (`NOR12020845`), 88
 (`NOR40070368`), 104 (`NOR12039784`); ZPO §§ 27 (`NOR40106053`), 43 (`NOR12020174`), 63
 (`NOR40132674`), 64 (`NOR40243638`), 244 (`NOR40106062`), 248 (`NOR40030230`), 464 (`NOR12039811`), 501
-(`NOR40106070`), 125 (`NOR12020258`), 126 (`NOR40138482`), 222 (`NOR40124564`); GGG Art 1 § 32 mit Tarifpost 1
+(`NOR40106070`, ab 1. Jänner 2027 `NOR40279836`, Übergang § 636 Abs 7 `NOR40279839`), 125 (`NOR12020258`), 126 (`NOR40138482`), 222 (`NOR40124564`); GGG Art 1 § 32 mit Tarifpost 1
 (`NOR40280379`), § 2 (`NOR40279819`).
 
 ## Nicht modelliert
@@ -140,9 +143,9 @@ theorem kosten_netto :
 /-- Teil 7: Berufung. Beim Streitgegenstand 4 800 Euro ist die Tatsachenrüge zulässig, bei 2 500 Euro
     nicht; Nichtigkeit und rechtliche Beurteilung gehen immer. -/
 theorem karl_berufung :
-    berufungsgrundZulaessig 480000 false .uebrige = true ∧
-    berufungsgrundZulaessig 250000 false .uebrige = false ∧
-    berufungsgrundZulaessig 250000 false .unrichtigeRechtlicheBeurteilung = true := by
+    berufungsgrundZulaessig ⟨2026, 10, 15⟩ 480000 false .uebrige = true ∧
+    berufungsgrundZulaessig ⟨2026, 10, 15⟩ 250000 false .uebrige = false ∧
+    berufungsgrundZulaessig ⟨2026, 10, 15⟩ 250000 false .unrichtigeRechtlicheBeurteilung = true := by
   decide
 
 /-- Teil 8: Verfahrenshilfe für Karl. Mittel 1 000 Euro, notwendiger Unterhalt 900 Euro (Annahme),

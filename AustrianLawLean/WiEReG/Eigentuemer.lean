@@ -4,7 +4,10 @@
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. WiEReG § 2 (`NOR40254708`, gültig ab
 10. Dezember 2024), § 5 (`NOR40281497`, gültig ab 5. November 2026). Das RIS führt beide Fassungen mit
 dem Vermerk „bis 2027-07-09“. Ab 10. Juli 2027 gilt das WiEReG 2027 (BGBl. I Nr. 94/2026, im RIS
-abrufbar mit `--datum`, § 2 `NOR40281605`, § 6 `NOR40281609`): Es verweist für das wirtschaftliche
+abrufbar mit `--datum`, § 2 `NOR40281605`, § 6 `NOR40281609`): Das WiEReG 2027 (Gesetzesnummer
+20013323) ist ein neues Gesetz; § 27 Abs 1 (`NOR40281630`): „Mit dem Inkrafttreten dieses Bundesgesetzes tritt
+das Wirtschaftliche Eigentümer Registergesetz, BGBl. I Nr. 136/2017, außer Kraft.“ Deshalb meldet das RIS beim
+alten Gesetz „keine Folgefassung“. Das WiEReG 2027 verweist für das wirtschaftliche
 Eigentum auf die Verordnung (EU) 2024/1624 (siehe `## Spannungen`). Alles unten gilt nur bis
 9. Juli 2027.
 

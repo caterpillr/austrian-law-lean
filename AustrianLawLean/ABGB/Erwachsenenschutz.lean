@@ -167,6 +167,11 @@ mit `Abs1 Z6`.
   verfügt; das Modell gibt dafür `none` (kennt die Vollmacht nicht).
 * Der Vorsorgefall beim Wegfall der Entscheidungsfähigkeit im Einzelnen (ärztliches Zeugnis, § 140h NO).
 * Übergangsrecht zum Zweiten Erwachsenenschutz-Gesetz und zur Fristverlängerung (§ 1503 Abs 27).
+* Die Fassung ab 1. Jänner 2029 (AP 108, `NOR40272240`): § 274 Abs 1 bis 4 sind wörtlich gleich, Abs 5 (Notar
+  oder Rechtsanwalt „vor allem dann“, wenn die Besorgung der Angelegenheiten vorwiegend Rechtskenntnisse
+  erfordert) steht wieder im Gesetz; bis 31. Dezember 2028 steht dieser Inhalt in § 275 Abs 1
+  (`NOR40269690`), ab 2029 hat § 275 eine andere Fassung (`NOR40272241`, nur noch Ablehnungsgründe;
+  § 1503 Abs 27, `NOR40279769`). Das Modell nutzt weder Abs 5 noch § 275 und bleibt gleich.
 
 Keine Rechtsauskunft. Siehe README.
 -/

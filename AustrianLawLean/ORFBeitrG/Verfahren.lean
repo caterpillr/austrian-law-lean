@@ -11,6 +11,10 @@ Zitate:
   erfolgen. Im betrieblichen Bereich hat die An- und Abmeldung bzw. eine Änderung der Daten bis spätestens
   15. April des jeweils darauffolgenden Kalenderjahres, in dem erstmals Kommunalsteuer zu entrichten war
   bzw. in dem die letzte Betriebsstätte aufgegeben wurde, zu erfolgen.“ (Auszug, gekürzt)
+* **§ 9 Abs 5 ORFBeitrG, Fassung ab 1. Jänner 2028** (`NOR40271880`, Abfrage mit `--datum 2028-01-01`): Satz 2
+  lautet im Schluss „in dem die letzte Betriebsstätte in einer Gemeinde aufgegeben wurde“ (statt „die letzte
+  Betriebsstätte aufgegeben wurde“), eine Folge des Beitrags je Gemeinde (§ 4 ab 2028). Der Stichtag
+  15. April ist unverändert; das Modell (`betrieblicheMeldungRechtzeitig`) bleibt gleich.
 * **§ 10 Abs 7 Satz 1 ORFBeitrG:** „Die Gesellschaft kann für die Einbringung der Beiträge und sonstiger
   damit verbundener Abgaben maximal 2,2% der eingehobenen Beträge als Vergütung für die Einbringung und zur
   Deckung der damit verbundenen Aufwendungen einbehalten […]“

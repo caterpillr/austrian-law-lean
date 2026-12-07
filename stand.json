@@ -3165,9 +3165,11 @@
         "NOR40281605"
       ],
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/WiEReG/Eigentuemer.lean"
       ],
-      "notiz": "Z 1 lit a und b; RIS-Fassung ab 2024-12-10, im RIS bis 2027-07-09 geführt; NOR40281605 (WiEReG 2027, BGBl. I Nr. 94/2026, ab 2027-07-10) verweist auf VO (EU) 2024/1624 (25 % oder mehr), als Spannung und Vergleich mindestensViertel vermerkt"
+      "notiz": "Z 1 lit a und b; RIS-Fassung ab 2024-12-10, im RIS bis 2027-07-09 geführt; NOR40281605 (WiEReG 2027, BGBl. I Nr. 94/2026, ab 2027-07-10) verweist auf VO (EU) 2024/1624 (25 % oder mehr), als Spannung und Vergleich mindestensViertel vermerkt; Das RIS meldet „keine Folgefassung“, weil ab 2027-07-10 das neue Wirtschaftliche Eigentümer Registergesetz 2027 (Gesetzesnummer 20013323, BGBl. I Nr. 94/2026) gilt; dessen § 27 Abs 1 (NOR40281630) hebt das WiEReG (BGBl. I Nr. 136/2017) mit seinem Inkrafttreten auf",
+      "befristet": "2027-07-09"
     },
     {
       "kurz": "WiEReG",
@@ -3181,7 +3183,8 @@
       "dateien": [
         "AustrianLawLean/WiEReG/Eigentuemer.lean"
       ],
-      "notiz": "Abs 1 (Meldepflicht und Fristen); RIS-Fassung ab 2026-11-05, bis 2027-07-09"
+      "notiz": "Abs 1 (Meldepflicht und Fristen); RIS-Fassung ab 2026-11-05, bis 2027-07-09; Das RIS meldet „keine Folgefassung“, weil ab 2027-07-10 das neue Wirtschaftliche Eigentümer Registergesetz 2027 (Gesetzesnummer 20013323, BGBl. I Nr. 94/2026) gilt; dessen § 27 Abs 1 (NOR40281630) hebt das WiEReG (BGBl. I Nr. 136/2017) mit seinem Inkrafttreten auf",
+      "befristet": "2027-07-09"
     },
     {
       "kurz": "EStG 1988",
@@ -3664,7 +3667,10 @@
         "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
         "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
-      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31."
+      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31; NOR40280380 ab 2034-01-01 (BGBl. Nr. 501/1984 idF BGBl. I Nr. 62/2026): nur Anmerkung 5 zur Tarifpost 1 (Abwehr von Störungen durch Kraftfahrzeuge, 70 Euro) entfällt, sonst im Satzvergleich unverändert; die Anmerkung 5 ist im Modell nicht modelliert, Modell unverändert",
+      "bekannt": [
+        "NOR40280380"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -8788,7 +8794,10 @@
       "dateien": [
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean"
       ],
-      "notiz": "gilt laut RIS bis 31.12.2028 (Abs 5 aufgehoben durch BGBl I 25/2025)"
+      "notiz": "gilt laut RIS bis 31.12.2028 (Abs 5 aufgehoben durch BGBl I 25/2025); NOR40272240 ab 2029-01-01: Abs 1 bis 4 wörtlich gleich, Abs 5 (Notar oder Rechtsanwalt vor allem bei vorwiegend Rechtskenntnissen) kehrt zurück (§ 1503 Abs 27, NOR40279769; bis 31.12.2028 steht der Inhalt in § 275 Abs 1, NOR40269690, ab 2029 NOR40272241); das Modell nutzt Abs 1 bis 4, Modell unverändert",
+      "bekannt": [
+        "NOR40272240"
+      ]
     },
     {
       "kurz": "PatVG",
@@ -9060,9 +9069,11 @@
       "nummer": "199",
       "dokumentnummer": "NOR40189463",
       "dateien": [
-        "AustrianLawLean/StPO/Diversion.lean",
-        "AustrianLawLean/Faelle/RaufereiDiversion.lean"
-      ]
+        "AustrianLawLean/Faelle/RaufereiDiversion.lean",
+        "AustrianLawLean/StPO/Diversion.lean"
+      ],
+      "befristet": "2028-12-31",
+      "notiz": "Tritt mit Ablauf des 31.12.2028 außer Kraft (§ 514 Abs 35, NOR40281256: „§ 31 Abs. 6 Z 3 und § 199 in der Fassung des Bundesgesetzes BGBl. I Nr. 121/2016 treten mit Ablauf des 31. Dezember 2028 außer Kraft.“), ebenso §§ 209a und 209b (§ 514 Abs 50); im RIS keine Folgefassung ab 2029. Im Modell nur als „nicht modelliert“ (gerichtliche Diversion nach Anklage) erwähnt"
     },
     {
       "kurz": "StPO",
@@ -9780,9 +9791,14 @@
       "nummer": "501",
       "dokumentnummer": "NOR40106070",
       "dateien": [
-        "AustrianLawLean/ZPO/Verfahrensgang.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
-      ]
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ],
+      "bekannt": [
+        "NOR40279836"
+      ],
+      "notiz": "Abs 1: Grenze der Bagatellberufung 2 700 auf 3 500 Euro, NOR40279836 ab 2027-01-01 (BGBl. I Nr. 62/2026), anzuwenden bei Entscheidung erster Instanz nach dem 31.12.2026 (§ 636 Abs 7, NOR40279839); Abs 2 wörtlich gleich; im Modell grenzeBagatelle mit Stichtag, Änderungstest 17"
     },
     {
       "kurz": "ZPO",
@@ -9793,7 +9809,10 @@
       "dateien": [
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
-      "notiz": "Abs 2 und 3 zitiert"
+      "notiz": "Abs 2 und 3 zitiert; NOR40243677 ab 2031-01-01 (BGBl. I Nr. 61/2022, § 636 Abs 1): Abs 2 und 3 (5 000 und 30 000 Euro) wörtlich gleich, nur Abs 5 Z 5 (Streitigkeiten nach § 549) entfällt für Klagen nach dem 31.12.2030; im Modell ist die Ausnahme nach Abs 5 ein Parameter, Modell unverändert",
+      "bekannt": [
+        "NOR40243677"
+      ]
     },
     {
       "kurz": "ZPO",
@@ -12789,7 +12808,11 @@
       "dokumentnummer": "NOR40271878",
       "dateien": [
         "AustrianLawLean/ORFBeitrG/Verfahren.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40271880"
+      ],
+      "notiz": "NOR40271880 ab 2028-01-01 (BGBl. I Nr. 112/2023): nur Abs 5 Satz 2 „in einer Gemeinde“ (statt „die letzte Betriebsstätte aufgegeben wurde“ jetzt „die letzte Betriebsstätte in einer Gemeinde aufgegeben wurde“); Stichtag 15. April unverändert; Modell unverändert"
     },
     {
       "kurz": "ORF-Beitrags-Gesetz 2024",
@@ -15836,10 +15859,11 @@
       "nummer": "5",
       "dokumentnummer": "NOR40247071",
       "dateien": [
-        "AustrianLawLean/NOeKGG/Anschluss.lean",
-        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean",
+        "AustrianLawLean/NOeKGG/Anschluss.lean"
       ],
-      "notiz": "Abs 1, 3 und 5 zitiert; Geltung für die Kindergartenjahre 2022/23 bis 2026/27"
+      "notiz": "Abs 1, 3 und 5 zitiert; Geltung für die Kindergartenjahre 2022/23 bis 2026/27; Die Vereinbarung gilt bis 31.8.2027; im RIS keine Nachfolgevereinbarung (Abfrage mit --datum 2027-09-01 und 2027-10-01, 7.12.2026)",
+      "befristet": "2027-08-31"
     },
     {
       "kurz": "Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)",
@@ -15848,10 +15872,11 @@
       "nummer": "6",
       "dokumentnummer": "NOR40247072",
       "dateien": [
-        "AustrianLawLean/NOeKGG/Anschluss.lean",
-        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean",
+        "AustrianLawLean/NOeKGG/Anschluss.lean"
       ],
-      "notiz": "nur Abs 1 Satz 1 zitiert"
+      "notiz": "nur Abs 1 Satz 1 zitiert; Die Vereinbarung gilt bis 31.8.2027; im RIS keine Nachfolgevereinbarung (Abfrage mit --datum 2027-09-01 und 2027-10-01, 7.12.2026)",
+      "befristet": "2027-08-31"
     },
     {
       "kurz": "Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)",
@@ -15860,10 +15885,11 @@
       "nummer": "13",
       "dokumentnummer": "NOR40247079",
       "dateien": [
-        "AustrianLawLean/NOeKGG/Anschluss.lean",
-        "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
+        "AustrianLawLean/Faelle/Kindergartenpflicht.lean",
+        "AustrianLawLean/NOeKGG/Anschluss.lean"
       ],
-      "notiz": "nur Abs 2 zitiert"
+      "notiz": "nur Abs 2 zitiert; Die Vereinbarung gilt bis 31.8.2027; im RIS keine Nachfolgevereinbarung (Abfrage mit --datum 2027-09-01 und 2027-10-01, 7.12.2026)",
+      "befristet": "2027-08-31"
     },
     {
       "kurz": "BAO",
@@ -19877,6 +19903,46 @@
         "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
       ],
       "notiz": "Abs 72 Z 2 zitiert (Außerkrafttreten § 41 Abs 4 lit f mit 2028-01-01)"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "517",
+      "dokumentnummer": "NOR40124573",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ],
+      "bekannt": [
+        "NOR40279837"
+      ],
+      "notiz": "Abs 1: Rekursgrenze 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7: bei Entscheidung erster Instanz nach dem 31.12.2026); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "518",
+      "dokumentnummer": "NOR40106075",
+      "dateien": [
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ],
+      "bekannt": [
+        "NOR40279838"
+      ],
+      "notiz": "Abs 3: Grenze für die Anfechtung des Endbeschlusses im Besitzstörungsverfahren 2 700 auf 3 500 Euro ab 2027-01-01 (BGBl. I Nr. 62/2026, § 636 Abs 7); im Modell nicht abgebildet, im Kopf von ZPO/Verfahrensgang.lean vermerkt"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "636",
+      "dokumentnummer": "NOR40279839",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
+      ],
+      "notiz": "Nur Abs 7 zitiert (Übergang zu § 501, § 517 Abs 1, § 518 Abs 3 ab 2027-01-01: Entscheidung erster Instanz nach dem 31.12.2026)"
     }
   ],
   "judikatur": [

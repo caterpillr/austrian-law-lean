@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.JN.Zustaendigkeit
 
 /-!
@@ -5,7 +6,11 @@ import AustrianLawLean.JN.Zustaendigkeit
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Zivilprozessordnung (Gesetzesnummer 10001699).
 § 27 (`NOR40106053`), § 244 (`NOR40106062`), § 248 (`NOR40030230`), § 464 (`NOR12039811`), § 501
-(`NOR40106070`), § 502 (`NOR40243637`).
+(`NOR40106070`, gilt bis 31. Dezember 2026), § 502 (`NOR40243637`). Aktualisierung vom 7. Dezember 2026
+(AP 108): § 501 in der Fassung ab 1. Jänner 2027 (`NOR40279836`, Budgetbegleitgesetz 2027-2028, BGBl. I
+Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40279839`); zur Kenntnis genommen (nicht
+modelliert) § 517 Abs 1 und § 518 Abs 3 (`NOR40124573`, `NOR40106075`, ab 1. Jänner 2027 `NOR40279837`,
+`NOR40279838`) und § 502 ab 1. Jänner 2031 (`NOR40243677`).
 
 Zitate:
 * **§ 27 Abs 1 ZPO:** „Vor den Bezirksgerichten in Sachen, deren Streitwert an Geld oder Geldeswert
@@ -39,11 +44,19 @@ Zitate:
   Gericht zuzustellen. Wird der rechtzeitig gestellte Antrag auf Beigebung eines Rechtsanwalts
   abgewiesen, so beginnt die Berufungsfrist mit dem Eintritt der Rechtskraft des abweisenden
   Beschlusses.“
-* **§ 501 Abs 1 und 2 ZPO:** „(1) Hat das Erstgericht über einen Streitgegenstand entschieden, der an
-  Geld oder Geldeswert 2 700 Euro nicht übersteigt, so kann das Urteil nur wegen Nichtigkeit und wegen
-  einer ihm zugrunde liegenden unrichtigen rechtlichen Beurteilung der Sache angefochten werden; der §
-  473a ist nicht anzuwenden. (2) Der Abs. 1 gilt nicht für die im § 502 Abs. 4 und 5 bezeichneten
-  Streitigkeiten.“
+* **§ 501 Abs 1 und 2 ZPO** (Fassung bis 31. Dezember 2026, `NOR40106070`): „(1) Hat das Erstgericht über
+  einen Streitgegenstand entschieden, der an Geld oder Geldeswert 2 700 Euro nicht übersteigt, so kann das
+  Urteil nur wegen Nichtigkeit und wegen einer ihm zugrunde liegenden unrichtigen rechtlichen Beurteilung
+  der Sache angefochten werden; der § 473a ist nicht anzuwenden. (2) Der Abs. 1 gilt nicht für die im §
+  502 Abs. 4 und 5 bezeichneten Streitigkeiten.“
+* **§ 501 Abs 1 ZPO** (Fassung ab 1. Jänner 2027, `NOR40279836`, Abfrage mit `--datum 2027-01-01`): „Hat das
+  Erstgericht über einen Streitgegenstand entschieden, der an Geld oder Geldeswert 3 500 Euro nicht
+  übersteigt, so kann das Urteil nur wegen Nichtigkeit und wegen einer ihm zugrunde liegenden unrichtigen
+  rechtlichen Beurteilung der Sache angefochten werden; der § 473a ist nicht anzuwenden.“ Abs 2 ist
+  wörtlich gleich.
+* **§ 636 Abs 7 ZPO** (`NOR40279839`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des
+  Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind
+  anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt.“
 * **§ 502 Abs 2 und 3 ZPO:** „(2) Die Revision ist jedoch jedenfalls unzulässig, wenn der
   Streitgegenstand, über den das Berufungsgericht entschieden hat, (Entscheidungsgegenstand) an Geld oder
   Geldeswert insgesamt 5 000 Euro nicht übersteigt. (3) Weiters ist die Revision – außer im Fall des §
@@ -108,14 +121,21 @@ abgefragt). Ergebnis zu § 501:
   die Einspruchsfrist nicht gilt. Eine Berufungsfrist, die in diesen Zeitraum fällt, endet daher
   nicht nach 28 Tagen. Mit Verfahrenshilfe-Antrag auf Beigebung eines
   Anwalts beginnt die Berufungsfrist später (`berufungsfrist_mit_beigabe`).
-* **Bagatellberufung bis 2 700 Euro (`bagatelle_nur_nichtigkeit_und_recht`):** Bei höchstens
-  2 700,00 Euro Streitgegenstand ist die Berufung auf Nichtigkeit und unrichtige rechtliche
-  Beurteilung beschränkt; die Tatsachenrüge entfällt, außer in den Fällen des § 502 Abs 4 und 5.
+* **Bagatellberufung bis 2 700 Euro, ab Entscheidungen 2027 bis 3 500 Euro
+  (`bagatelle_nur_nichtigkeit_und_recht`):** Bei höchstens 2 700,00 Euro Streitgegenstand (Entscheidung
+  erster Instanz bis 31. Dezember 2026) bzw. höchstens 3 500,00 Euro (Entscheidung erster Instanz nach
+  dem 31. Dezember 2026, § 636 Abs 7) ist die Berufung auf Nichtigkeit und unrichtige rechtliche
+  Beurteilung beschränkt; die Tatsachenrüge entfällt, außer in den Fällen des § 502 Abs 4 und 5. Maßgebend
+  ist das Datum der Entscheidung erster Instanz, nicht das der Klage oder der Berufung: Bei einem
+  Streitgegenstand von mehr als 2 700 und höchstens 3 500 Euro ist die Tatsachenrüge genau dann zulässig,
+  wenn die Entscheidung erster Instanz am 31. Dezember 2026 oder davor liegt
+  (`tatsachenruege_im_zwischenbereich`).
 * **Revision (`revision_unter_5000_nie`):** Bis 5 000 Euro Entscheidungsgegenstand ist die Revision
   jedenfalls unzulässig, sofern keine Ausnahme nach § 502 Abs 4 oder 5 vorliegt.
 
-**Annahmen:** Wertgrenzen wörtlich aus der RIS-Fassung vom 4. Dezember 2026 (kein Text zur
-Valorisierung in diesen Absätzen). Zeitpunkte sind Tage seit einem beliebigen Bezugstag; die Frist von
+**Annahmen:** Wertgrenzen wörtlich aus der RIS-Fassung vom 4. Dezember 2026, für § 501 zusätzlich aus der
+Fassung ab 1. Jänner 2027 (kein Text zur Valorisierung in diesen Absätzen). Das „Datum der Entscheidung
+erster Instanz“ ist das Datum des Urteils (Annahme: nicht seine Zustellung). Zeitpunkte sind Tage seit einem beliebigen Bezugstag; die Frist von
 vier Wochen endet am 28. Tag nach der Zustellung (§ 125 Abs 2: Ablauf des Tages gleicher Benennung in
 der letzten Woche; der Beginntag zählt nach Abs 1 nicht mit). § 126 Abs 2 und § 222 sind nicht eingerechnet.
 
@@ -128,6 +148,12 @@ der letzten Woche; der Beginntag zählt nach Abs 1 nicht mit). § 126 Abs 2 und 
   Zahlungsbefehls (§ 245); der Inhalt des Einspruchs (§ 248 Abs 1 Satz 2).
 * Abs 4 des § 502 und die Zulassungsrevision (§ 502 Abs 1, § 508 Abs 3), § 473a (Neuerungen); der
   Streitwert der Berufung, wenn nur ein Teil angefochten wird.
+* Die gleichzeitig auf 3 500 Euro angehobenen Grenzen des Rekurses (§ 517 Abs 1) und der Anfechtung des
+  Endbeschlusses im Besitzstörungsverfahren (§ 518 Abs 3), beide ab Entscheidungen erster Instanz nach
+  dem 31. Dezember 2026 (§ 636 Abs 7).
+* § 502 ab 1. Jänner 2031 (`NOR40243677`): Abs 2 und 3 (5 000 und 30 000 Euro) wörtlich gleich; geändert ist
+  nur Abs 5: Z 5 (Streitigkeiten nach § 549) entfällt für Klagen nach dem 31. Dezember 2030 (§ 636 Abs 1).
+  Die Ausnahmen des Abs 5 sind im Modell Parameter (`ausnahme`), das Modell bleibt gleich.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -142,8 +168,27 @@ def grenzeAnwaltspflicht : Nat := 500000
 /-- Wertgrenze des Mahnverfahrens: 75 000 Euro in Cent (§ 244 Abs 1). -/
 def grenzeMahnverfahren : Nat := 7500000
 
-/-- Wertgrenze der Bagatellberufung: 2 700 Euro in Cent (§ 501 Abs 1). -/
-def grenzeBagatelle : Nat := 270000
+/-- Kalendertag (`Grundlagen.Datum`). -/
+abbrev Datum := Grundlagen.Datum
+
+/-- Wertgrenze der Bagatellberufung bei Entscheidungen erster Instanz bis 31. Dezember 2026: 2 700 Euro
+    in Cent (§ 501 Abs 1, `NOR40106070`). -/
+def grenzeBagatelleBis2026 : Nat := 270000
+
+/-- Wertgrenze der Bagatellberufung bei Entscheidungen erster Instanz nach dem 31. Dezember 2026:
+    3 500 Euro in Cent (§ 501 Abs 1, `NOR40279836`, BGBl. I Nr. 62/2026). -/
+def grenzeBagatelleAb2027 : Nat := 350000
+
+/-- Letzter Tag der Entscheidung erster Instanz, für den noch die alte Grenze gilt: 31. Dezember 2026
+    (§ 636 Abs 7: anzuwenden, „wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026
+    liegt“). -/
+def letzterTagAlteBagatellgrenze : Datum := ⟨2026, 12, 31⟩
+
+/-- Wertgrenze der Bagatellberufung (§ 501 Abs 1 mit § 636 Abs 7): je nach dem Datum der Entscheidung
+    erster Instanz 2 700 oder 3 500 Euro in Cent. -/
+def grenzeBagatelle (entscheidungErsteInstanz : Datum) : Nat :=
+  if Grundlagen.Datum.le entscheidungErsteInstanz letzterTagAlteBagatellgrenze then grenzeBagatelleBis2026
+  else grenzeBagatelleAb2027
 
 /-- Grenze der absolut unzulässigen Revision: 5 000 Euro in Cent (§ 502 Abs 2). -/
 def grenzeRevision : Nat := 500000
@@ -277,12 +322,14 @@ inductive Berufungsgrund where
   | uebrige
   deriving DecidableEq, Repr
 
-/-- § 501 ZPO: Ist der Berufungsgrund zulässig? `ausnahme502` ist die Zuordnung zu den Streitigkeiten
-    des § 502 Abs 4 und 5 (§ 501 Abs 2). -/
-def berufungsgrundZulaessig (streitgegenstand : Nat) (ausnahme502 : Bool) : Berufungsgrund → Bool
+/-- § 501 ZPO mit § 636 Abs 7: Ist der Berufungsgrund zulässig? `entscheidung` ist das Datum der
+    Entscheidung erster Instanz (bestimmt die Wertgrenze), `ausnahme502` die Zuordnung zu den
+    Streitigkeiten des § 502 Abs 4 und 5 (§ 501 Abs 2). -/
+def berufungsgrundZulaessig (entscheidung : Datum) (streitgegenstand : Nat) (ausnahme502 : Bool) :
+    Berufungsgrund → Bool
   | .nichtigkeit => true
   | .unrichtigeRechtlicheBeurteilung => true
-  | .uebrige => ausnahme502 || decide (grenzeBagatelle < streitgegenstand)
+  | .uebrige => ausnahme502 || decide (grenzeBagatelle entscheidung < streitgegenstand)
 
 /-- § 502 Abs 2 und 3: Die Revision ist jedenfalls unzulässig. `ausnahme` bedeutet, dass die Abs 2 und 3
     nicht gelten (§ 502 Abs 4 und 5, Parameter); `nichtZugelassen` heißt, dass das Berufungsgericht die
@@ -359,10 +406,32 @@ theorem rechtzeitig_frueher (b e e' : Nat) (h : e' ≤ e) (hb : b ≤ e') (r : r
   have r' := of_decide_eq_true r
   exact decide_eq_true (by omega)
 
-theorem bagatelle_nur_nichtigkeit_und_recht (g : Nat) (hg : g ≤ 270000) (b : Berufungsgrund) :
-    berufungsgrundZulaessig g false b = true ↔
+/-- Bis zur jeweiligen Grenze (2 700 Euro bei Entscheidung bis 31. Dezember 2026, 3 500 Euro danach) sind
+    nur Nichtigkeit und unrichtige rechtliche Beurteilung zulässig. -/
+theorem bagatelle_nur_nichtigkeit_und_recht (d : Datum) (g : Nat) (hg : g ≤ grenzeBagatelle d)
+    (b : Berufungsgrund) :
+    berufungsgrundZulaessig d g false b = true ↔
       (b = .nichtigkeit ∨ b = .unrichtigeRechtlicheBeurteilung) := by
-  cases b <;> simp [berufungsgrundZulaessig, grenzeBagatelle, Nat.not_lt.mpr hg]
+  cases b <;> simp [berufungsgrundZulaessig, Nat.not_lt.mpr hg]
+
+/-- Zwischen 2 700,01 und 3 500,00 Euro Streitgegenstand entscheidet allein das Datum der Entscheidung
+    erster Instanz: Die Tatsachenrüge (übrige Berufungsgründe) ist zulässig genau dann, wenn es nicht
+    nach dem 31. Dezember 2026 liegt (§ 501 Abs 1, § 636 Abs 7). -/
+theorem tatsachenruege_im_zwischenbereich (d : Datum) (g : Nat) (h1 : 270000 < g) (h2 : g ≤ 350000) :
+    berufungsgrundZulaessig d g false .uebrige = Grundlagen.Datum.le d letzterTagAlteBagatellgrenze := by
+  unfold berufungsgrundZulaessig grenzeBagatelle
+  cases h : Grundlagen.Datum.le d letzterTagAlteBagatellgrenze
+  · simp [grenzeBagatelleAb2027]
+    omega
+  · simp [grenzeBagatelleBis2026]
+    omega
+
+/-- Die Grenze steigt nie: Wer nach dem Stichtag entschieden wurde, hat eine mindestens so hohe Grenze
+    wie davor (hier für zwei Tage auf je einer Seite des Stichtags). -/
+theorem grenze_steigt_2027 (a b : Datum) (ha : Grundlagen.Datum.le a letzterTagAlteBagatellgrenze = true)
+    (hb : Grundlagen.Datum.le b letzterTagAlteBagatellgrenze = false) :
+    grenzeBagatelle a = 270000 ∧ grenzeBagatelle b = 350000 ∧ grenzeBagatelle a < grenzeBagatelle b := by
+  simp [grenzeBagatelle, ha, hb, grenzeBagatelleBis2026, grenzeBagatelleAb2027]
 
 theorem revision_unter_5000_nie (g : Nat) (hg : g ≤ 500000) (z : Bool) :
     revisionJedenfallsUnzulaessig g z false = true := by
@@ -405,10 +474,15 @@ example : berufungsfristBeginn 200 .keine = 200 := by decide
 example : berufungsfristBeginn 200 (.bestellt 215) = 215 := by decide
 example : berufungsfristBeginn 200 (.abgewiesen 230) = 230 := by decide
 
-example : berufungsgrundZulaessig 480000 false .uebrige = true := by decide
-example : berufungsgrundZulaessig 250000 false .uebrige = false := by decide
-example : berufungsgrundZulaessig 250000 true .uebrige = true := by decide
-example : berufungsgrundZulaessig 250000 false .nichtigkeit = true := by decide
+example : berufungsgrundZulaessig ⟨2026, 10, 15⟩ 480000 false .uebrige = true := by decide
+example : berufungsgrundZulaessig ⟨2026, 10, 15⟩ 250000 false .uebrige = false := by decide
+example : berufungsgrundZulaessig ⟨2026, 10, 15⟩ 250000 true .uebrige = true := by decide
+example : berufungsgrundZulaessig ⟨2026, 10, 15⟩ 250000 false .nichtigkeit = true := by decide
+/-- Streitgegenstand 3 000 Euro: Entscheidung am 31. Dezember 2026 noch mit Tatsachenrüge, am 1. Jänner 2027
+    nicht mehr; bei 3 600 Euro auch 2027 mit Tatsachenrüge. -/
+example : berufungsgrundZulaessig ⟨2026, 12, 31⟩ 300000 false .uebrige = true := by decide
+example : berufungsgrundZulaessig ⟨2027, 1, 1⟩ 300000 false .uebrige = false := by decide
+example : berufungsgrundZulaessig ⟨2027, 1, 1⟩ 360000 false .uebrige = true := by decide
 
 example : revisionJedenfallsUnzulaessig 400000 false false = true := by decide
 example : revisionJedenfallsUnzulaessig 1000000 true false = true := by decide

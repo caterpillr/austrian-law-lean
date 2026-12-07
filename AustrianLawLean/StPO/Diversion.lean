@@ -122,7 +122,8 @@ ob eine Bestrafung aus spezial- oder generalpräventiven Gründen geboten ist, o
   Geldbetrags im Einzelfall, Pauschalkostenbeitrag (§ 388), Zahlungsaufschub im Einzelfall.
 * Haftung bei gemeinnützigen Leistungen (§ 202 Abs 2 bis 5), Rolle des Konfliktreglers (§ 204
   Abs 3, 4), Opferrechte nach § 206 und Information nach § 207, Zuständigkeit des Gerichts
-  (§§ 199, 209), Diversion nach dem JGG (siehe `JGG.Strafmuendigkeit`), Diversion bei
+  (§§ 199, 209; § 199 tritt mit Ablauf des 31. Dezember 2028 außer Kraft, § 514 Abs 35 `NOR40281256`, und hat
+  im RIS ab 2029 keine Folgefassung), Diversion nach dem JGG (siehe `JGG.Strafmuendigkeit`), Diversion bei
   Verbandsverantwortlichkeit (§ 19 VbVG).
 * Die Drei-Monats-Frist nach Anklage in § 205 Abs 2 Z 3, die Anrechnung von Leistungen nach § 205
   Abs 5, Änderung der Verpflichtung nach § 205 Abs 4.

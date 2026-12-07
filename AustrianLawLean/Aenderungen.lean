@@ -14,6 +14,8 @@ import AustrianLawLean.EStG.Werbungskosten
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
+import AustrianLawLean.ZPO.Verfahrensgang
+import AustrianLawLean.WiEReG.Eigentuemer
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -62,6 +64,19 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40279878`)
 * NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
   (`NOR40281985`, BGBl. I Nr. 104/2026) samt § 15 Abs 30 (`NOR40281986`)
+* ZPO § 501 Abs 1: Fassung bis 31. Dezember 2026 (`NOR40106070`, 2 700 Euro) vs. Fassung ab 1. Jänner 2027
+  (`NOR40279836`, 3 500 Euro, BGBl. I Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40279839`:
+  anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt)
+* WiEReG § 2 Z 1 lit a: „mehr als 25 vH“ (`NOR40254708`, bis 9. Juli 2027) vs. WiEReG 2027
+  (`NOR40281605`, ab 10. Juli 2027, mit Verordnung (EU) 2024/1624), samt § 27 Abs 1 WiEReG 2027
+  (`NOR40281630`, das alte WiEReG tritt außer Kraft)
+* Ohne Änderung im Modell, AP 108 (nur Dokumentnummern und Begründung im Kopf der Module und in `stand.json`):
+  ZPO § 502 (`NOR40243637` vs. `NOR40243677`, ab 1. Jänner 2031: nur Abs 5 Z 5 entfällt), GGG Art 1 § 32
+  (`NOR40280379` vs. `NOR40280380`, ab 1. Jänner 2034: Anmerkung 5 zur Tarifpost 1 entfällt), ABGB § 274
+  (`NOR40269689` vs. `NOR40272240`, ab 1. Jänner 2029: Abs 5 kehrt zurück), ORF-Beitrags-Gesetz 2024 § 9
+  (`NOR40271878` vs. `NOR40271880`, ab 1. Jänner 2028: Abs 5 „in einer Gemeinde“), StPO § 199 (außer Kraft mit
+  Ablauf des 31. Dezember 2028) und die Vereinbarung Elementarpädagogik Art 5, 6, 13 (außer Kraft mit Ablauf
+  des 31. August 2027)
 * Ohne Änderung im Modell (nur Dokumentnummern, Begründung im Kopf der Module und in `stand.json`): EStG § 2
   (`NOR40246516` vs. `NOR40280832`, ab 1. Jänner 2027), § 10 (`NOR40279887` vs. `NOR40279899`, ab 1. Jänner 2027),
   § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
@@ -542,6 +557,62 @@ theorem test_novag_3_einsatzfahrzeug_feuerwehr_2027 :
     NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
       { vorgangJahr := 2027, beguenstigteVerwendungProzent := some 81 }
       = .befreitImWegeDerVerguetung 205000 := by
+  decide
+
+/-! ## ZPO § 501 Abs 1 (Bagatellberufung, ab 1. Jänner 2027, BGBl. I Nr. 62/2026)
+
+Fassung bis 31. Dezember 2026 (`NOR40106070`): „(1) Hat das Erstgericht über einen Streitgegenstand entschieden, der
+an Geld oder Geldeswert 2 700 Euro nicht übersteigt, so kann das Urteil nur wegen Nichtigkeit und wegen einer ihm
+zugrunde liegenden unrichtigen rechtlichen Beurteilung der Sache angefochten werden; der § 473a ist nicht anzuwenden.“
+
+Fassung ab 1. Jänner 2027 (`NOR40279836`): wörtlich gleich, aber „3 500 Euro“ statt „2 700 Euro“. Übergang: § 636
+Abs 7 (`NOR40279839`): „§ 501 Abs. 1, § 517 Abs. 1 und § 518 Abs. 3 in der Fassung des Budgetbegleitgesetzes 2027-2028,
+BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind anzuwenden, wenn das Datum der Entscheidung erster
+Instanz nach dem 31. Dezember 2026 liegt.“
+-/
+
+/-- Änderungstest 17 (ZPO § 501 Abs 1 ab 1.1.2027, `NOR40106070` vs. `NOR40279836`, § 636 Abs 7): Bei einem
+    Streitgegenstand von 3 000 Euro ist die Tatsachenrüge zulässig, wenn die Entscheidung erster Instanz am
+    31. Dezember 2026 ergangen ist (Grenze 2 700 Euro), und unzulässig, wenn sie am 1. Jänner 2027 ergangen ist
+    (Grenze 3 500 Euro). Genau an den Grenzen: 2 700,00 Euro ist 2026 Bagatelle, 2 700,01 Euro nicht; 3 500,00 Euro ist
+    2027 Bagatelle, 3 500,01 Euro nicht. Nichtigkeit und unrichtige rechtliche Beurteilung gehen immer. Maßgebend ist
+    das Datum der Entscheidung, nicht das der Berufung: eine Berufung im Jahr 2027 gegen ein Urteil von 2026 hat die
+    alte Grenze. -/
+theorem test_zpo_501_bagatellberufung_2027 :
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2026, 12, 31⟩ 300000 false .uebrige = true ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2027, 1, 1⟩ 300000 false .uebrige = false ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2026, 6, 1⟩ 270000 false .uebrige = false ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2026, 6, 1⟩ 270001 false .uebrige = true ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2027, 3, 1⟩ 350000 false .uebrige = false ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2027, 3, 1⟩ 350001 false .uebrige = true ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2027, 3, 1⟩ 300000 false .unrichtigeRechtlicheBeurteilung = true ∧
+    ZPO.Verfahrensgang.berufungsgrundZulaessig ⟨2027, 3, 1⟩ 300000 true .uebrige = true ∧
+    ZPO.Verfahrensgang.grenzeBagatelle ⟨2026, 12, 31⟩ = 270000 ∧
+    ZPO.Verfahrensgang.grenzeBagatelle ⟨2027, 1, 1⟩ = 350000 := by
+  decide
+
+/-! ## WiEReG § 2 Z 1 lit a (25 % oder mehr, ab 10. Juli 2027, WiEReG 2027)
+
+Fassung bis 9. Juli 2027 (`NOR40254708`): „Direkter wirtschaftlicher Eigentümer: wenn eine natürliche Person einen Anteil
+von Aktien oder Stimmrechten von mehr als 25 vH oder eine Beteiligung von mehr als 25 vH an der Gesellschaft hält […]“.
+
+Ab 10. Juli 2027 gilt das Wirtschaftliche Eigentümer Registergesetz 2027 (BGBl. I Nr. 94/2026, `NOR40281605` ff.); es
+verweist für das wirtschaftliche Eigentum auf die Verordnung (EU) 2024/1624 (Art. 52: 25 % oder mehr, siehe
+`WiEReG/Eigentuemer.lean`, Abschnitt Spannungen). § 27 Abs 1 (`NOR40281630`): „Mit dem Inkrafttreten dieses Bundesgesetzes
+tritt das Wirtschaftliche Eigentümer Registergesetz, BGBl. I Nr. 136/2017, außer Kraft.“
+-/
+
+/-- Änderungstest 18 (WiEReG § 2 Z 1 lit a, `NOR40254708` vs. WiEReG 2027 und Verordnung (EU) 2024/1624): Genau 25 %
+    (2 500 von 10 000 Anteilen) sind bis 9. Juli 2027 kein wirtschaftliches Eigentum (`mehrAlsViertel`), ab 10. Juli 2027
+    schon (`mindestensViertel`); ein Anteil von 25,01 % ist nach beiden Fassungen ausreichend, einer von 24,99 % nach
+    keiner. Das Modell rechnet sonst nur mit der Fassung bis 9. Juli 2027 (kein Stichtag im Modul). -/
+theorem test_wiereg_viertel_2027 :
+    WiEReG.Eigentuemer.mehrAlsViertel 2500 10000 = false ∧
+    WiEReG.Eigentuemer.mindestensViertel 2500 10000 = true ∧
+    WiEReG.Eigentuemer.mehrAlsViertel 2501 10000 = true ∧
+    WiEReG.Eigentuemer.mindestensViertel 2501 10000 = true ∧
+    WiEReG.Eigentuemer.mehrAlsViertel 2499 10000 = false ∧
+    WiEReG.Eigentuemer.mindestensViertel 2499 10000 = false := by
   decide
 
 end AustrianLawLean.Aenderungen
