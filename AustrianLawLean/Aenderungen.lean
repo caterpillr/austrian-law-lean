@@ -10,6 +10,9 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.AlVG.Weiterbildungsgeld
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
+import AustrianLawLean.EStG.Werbungskosten
+import AustrianLawLean.KStG.Koerperschaftsteuer
+import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 
 /-!
@@ -53,6 +56,17 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   BGBl. I Nr. 7/2025)
 * FLAG § 41 Abs 4 lit f: Fassung bis 31. Dezember 2027 (`NOR40279689`) vs. Fassung ab 1. Jänner 2028
   (`NOR40279691`) samt § 55 Abs 72 Z 2 (`NOR40280955`)
+* EStG 1988 § 16 Abs 1 Z 7 und 7a: Fassung bis 31. Dezember 2026 (`NOR40274823`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40279888`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
+* KStG 1988 § 22 Abs 1: Fassung bis 31. Dezember 2027 (`NOR40269396`) vs. Fassung ab 1. Jänner 2028
+  (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40279878`)
+* NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40281985`, BGBl. I Nr. 104/2026) samt § 15 Abs 30 (`NOR40281986`)
+* Ohne Änderung im Modell (nur Dokumentnummern, Begründung im Kopf der Module und in `stand.json`): EStG § 2
+  (`NOR40246516` vs. `NOR40280832`, ab 1. Jänner 2027), § 10 (`NOR40279887` vs. `NOR40279899`, ab 1. Jänner 2027),
+  § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
+  KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
+  1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -434,6 +448,100 @@ theorem test_flag_41_lit_f_2028 :
     FLAG.Dienstgeberbeitrag.beitrag 2028 400000 true = 10800 ∧
     FLAG.Dienstgeberbeitrag.beitrag 2027 400000 false = 14800 ∧
     FLAG.Dienstgeberbeitrag.beitrag 2028 400000 false = 10800 := by
+  decide
+
+/-! ## EStG § 16 Abs 1 Z 7a (Mobiliar für den Arbeitsplatz in der Wohnung, ab 1. Jänner 2027, BGBl. I Nr. 62/2026)
+
+Fassung bis 31. Dezember 2026 (`NOR40274823`), lit a: „Ausgaben für ergonomisch geeignetes Mobiliar (insbesondere
+Schreibtisch, Drehstuhl, Beleuchtung) für einen vom Arbeitnehmer in der Wohnung eingerichteten Arbeitsplatz bis zu
+insgesamt 300 Euro (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer zumindest 26 Telearbeitstage gemäß § 26 Z 9
+lit. a im Kalenderjahr geleistet hat.“
+
+Fassung ab 1. Jänner 2027 (`NOR40279888`): „[…] für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl,
+Beleuchtung) für einen vom Arbeitnehmer in der Wohnung eingerichteten Arbeitsplatz bis zu insgesamt 300 Euro
+(Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
+berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat.“ Erstmals bei der Veranlagung für 2027 und für
+Lohnzahlungszeiträume, die nach dem 31. Dezember 2026 enden (§ 124b Z 497, `NOR40280839`).
+-/
+
+/-- Änderungstest 15 (EStG § 16 Abs 1 Z 7a ab 1.1.2027, `NOR40274823` vs. `NOR40279888`): Bis 2026 steht der Abzug
+    für Mobiliar (hier 250 Euro Ausgaben) erst ab 26 Telearbeitstagen zu: bei 20 Tagen nichts, bei 26 Tagen 250 Euro,
+    nie mehr als 300 Euro. Ab 2027 kommt es nicht mehr auf die Tage an, sondern auf die Vereinbarung mit dem
+    Arbeitgeber: mit Vereinbarung stehen die 250 Euro zu (auch bei wenigen Tagen), ohne Vereinbarung nichts (auch bei
+    30 Tagen); der Höchstbetrag von 300 Euro bleibt. -/
+theorem test_estg_16_z7a_mobiliar_2027 :
+    EStG.Werbungskosten.mobiliarCent 20 25000 = 0 ∧
+    EStG.Werbungskosten.mobiliarCent 26 25000 = 25000 ∧
+    EStG.Werbungskosten.mobiliarCent 30 40000 = 30000 ∧
+    EStG.Werbungskosten.mobiliarCent2027 true 25000 = 25000 ∧
+    EStG.Werbungskosten.mobiliarCent2027 false 25000 = 0 ∧
+    EStG.Werbungskosten.mobiliarCent2027 true 40000 = 30000 := by
+  decide
+
+/-! ## KStG § 22 Abs 1 (24 % über 1 000 000 Euro, ab 1. Jänner 2028, BGBl. I Nr. 62/2026)
+
+Fassung bis 31. Dezember 2027 (`NOR40269396`): „Die Körperschaftsteuer vom Einkommen (§ 7 Abs. 2) oder vom Gesamtbetrag der
+Einkünfte beschränkt Steuerpflichtiger im Sinne des § 21 beträgt für das Kalenderjahr 2023 24% und für die Kalenderjahre ab
+2024 23%.“
+
+Fassung ab 1. Jänner 2028 (`NOR40279875`): „[…] beträgt 23%. Für Einkommensteile über 1 000 000 Euro erhöht sich der
+Steuersatz auf 24%. Dies gilt sinngemäß für die Körperschaftsteuer vom Gesamtbetrag der Einkünfte beschränkt
+Steuerpflichtiger gemäß § 1 Abs. 3 Z 1. Dabei bleiben ausländische Einkünfte, die von der Besteuerung im Inland
+ausgenommen sind, außer Ansatz.“ Inkrafttreten: § 26c Z 102 lit a (`NOR40279878`): „§ 22 Abs. 1 und 1a, § 24 Abs. 2a sowie
+§ 24a Abs. 3, jeweils in der Fassung BGBl. I Nr. 62/2026, treten mit 1. Jänner 2028 in Kraft und sind erstmalig für
+Wirtschaftsjahre anzuwenden, die nach dem 31. Dezember 2027 beginnen.“
+-/
+
+/-- Änderungstest 16 (KStG § 22 Abs 1 ab 1.1.2028, `NOR40269396` vs. `NOR40279875`): Bis 2027 gilt für jedes Einkommen
+    23 % (2 000 000 Euro: 460 000 Euro Steuer); ab 2028 nur bis 1 000 000 Euro, für den Teil darüber 24 %
+    (2 000 000 Euro: 470 000 Euro). Genau an der Grenze (1 000 000 Euro) sind es 230 000 Euro, ein Euro darüber (100 Cent)
+    kostet 24 Cent mehr. Die Staffel setzt das Modell vereinfacht beim Jahr an (Wirtschaftsjahre, die nach dem
+    31. Dezember 2027 beginnen, nicht modelliert). -/
+theorem test_kstg_22_staffel_2028 :
+    KStG.Koerperschaftsteuer.steuerJahr 2027 200000000 = some 46000000 ∧
+    KStG.Koerperschaftsteuer.steuerJahr 2028 200000000 = some 47000000 ∧
+    KStG.Koerperschaftsteuer.steuerJahr 2028 100000000 = some 23000000 ∧
+    KStG.Koerperschaftsteuer.steuerJahr 2028 100000100 = some 23000024 ∧
+    KStG.Koerperschaftsteuer.steuerJahr 2027 100000100 = some 23000023 := by
+  decide
+
+/-! ## NoVAG § 3 Abs 2 Z 3 und Abs 3 Z 7 (Einsatzfahrzeuge der Feuerwehr, ab 1. Jänner 2027, BGBl. I Nr. 104/2026)
+
+Fassung bis 31. Dezember 2026 (`NOR40273766`): Abs 3: „Vorgänge in Bezug auf folgende Kraftfahrzeuge sind von der
+Normverbrauchsabgabe im Wege der Vergütung (§ 12) befreit, wenn die vorwiegende Verwendung (mehr als 80%) für den
+begünstigten Zweck nachgewiesen wird: […] 7. Einsatzfahrzeuge der Feuerwehren 8. Kraftfahrzeuge, die ausschließlich zu
+Erprobungs- und Entwicklungszwecken […]“; Abs 2 Z 3 nannte nur Fahrzeuge „durch eine Gebietskörperschaft im Bereich des
+öffentlichen Sicherheitsdienstes, des Amtes für Betrugsbekämpfung oder der Justizwache sowie durch das Bundesheer“.
+
+Fassung ab 1. Jänner 2027 (`NOR40281985`): Abs 2 Z 3: „Vorgänge in Bezug auf Kraftfahrzeuge, die als Einsatzfahrzeuge zur
+vorwiegenden Verwendung (mehr als 80%) – durch eine Gebietskörperschaft im Bereich des öffentlichen Sicherheitsdienstes,
+des Amtes für Betrugsbekämpfung, des Zollamtes Österreich, der Justizwache und des Bundesheeres oder – durch eine
+Feuerwehr, jeweils zur Erfüllung ihrer Aufgaben bestimmt sind, sofern die Zulassung für die jeweilige Organisation
+bescheinigt wird.“ Abs 3 hat nur noch sieben Ziffern (die frühere Z 7 ist entfallen). Inkrafttreten: § 15 Abs 30 (`NOR40281986`, BGBl. I
+Nr. 104/2026): „§ 3 Abs. 2 und 3 in der Fassung des Bundesgesetzes BGBl. I Nr. 104/2026 tritt mit 1. Jänner 2027 in Kraft.“
+-/
+
+/-- Änderungstest 14 (NoVAG § 3 Abs 2 Z 3 und Abs 3, `NOR40273766` vs. `NOR40281985`): Ein Feuerwehr-Einsatzfahrzeug
+    (Pkw, 133 g/km, 30 000 Euro Bemessungsgrundlage, Werte 2026: 2 050 Euro NoVA) mit 90 % Einsatzverwendung ist bei
+    einem Vorgang 2026 nur im Wege der Vergütung befreit (zuerst zahlen), bei einem Vorgang 2027 mit Bescheinigung
+    unmittelbar befreit. Ohne Bescheinigung und bei genau 80 % Verwendung gilt ab 2027 die Steuer, eine Vergütung gibt
+    es nicht mehr. Die übrigen Zwecke des Abs 3 (hier ein Taxi mit 81 %) bleiben im Vergütungsweg. -/
+theorem test_novag_3_einsatzfahrzeug_feuerwehr_2027 :
+    NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2026, feuerwehrEinsatzProzent := some 90, einsatzBescheinigung := true }
+      = .befreitImWegeDerVerguetung 205000 ∧
+    NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 90, einsatzBescheinigung := true }
+      = .befreit .einsatzfahrzeugFeuerwehr ∧
+    NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 90, einsatzBescheinigung := false }
+      = .steuerpflichtig 205000 ∧
+    NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 80, einsatzBescheinigung := true }
+      = .steuerpflichtig 205000 ∧
+    NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, beguenstigteVerwendungProzent := some 81 }
+      = .befreitImWegeDerVerguetung 205000 := by
   decide
 
 end AustrianLawLean.Aenderungen

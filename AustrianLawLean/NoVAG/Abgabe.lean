@@ -5,7 +5,7 @@ import AustrianLawLean.UStG.Steuersatz
 # NoVA: Vorgänge, Schuldner, Befreiungen und Vergütung (§§ 1 bis 5, § 6 Abs 9 NoVAG)
 
 Fassung: RIS, geltende Fassung vom 5. Dezember 2026, CC BY 4.0. NoVAG § 1 (`NOR40273764`), § 3 (`NOR40273766`; ab 1. Jänner 2027 `NOR40281985`, BGBl. I Nr. 104/2026), § 4
-(`NOR40273767`), § 5 (`NOR40273768`), § 6 (`NOR40279854`).
+(`NOR40273767`), § 5 (`NOR40273768`), § 6 (`NOR40279854`), § 15 (`NOR40281986`, ab 1. Jänner 2027).
 
 Zitate:
 * **§ 1 Z 1 NoVAG:** „Der Normverbrauchsabgabe unterliegen die folgenden Vorgänge: 1. Die Lieferung
@@ -33,6 +33,18 @@ Zitate:
   Normverbrauchsabgabe im Wege der Vergütung (§ 12) befreit, wenn die vorwiegende Verwendung (mehr
   als 80%) für den begünstigten Zweck nachgewiesen wird: 1. Begleitfahrzeuge für Sondertransporte 2.
   Fahrschulkraftfahrzeuge 3. Miet-, Taxi- und Gästewagen […]“
+* **§ 3 Abs 2 Z 3 und Z 4 lit a, b NoVAG, Fassung ab 1. Jänner 2027 (`NOR40281985`, BGBl. I Nr. 104/2026)**
+  (Auszug): „3. Vorgänge in Bezug auf Kraftfahrzeuge, die als Einsatzfahrzeuge zur vorwiegenden Verwendung (mehr als
+  80%) – durch eine Gebietskörperschaft im Bereich des öffentlichen Sicherheitsdienstes, des Amtes für
+  Betrugsbekämpfung, des Zollamtes Österreich, der Justizwache und des Bundesheeres oder – durch eine Feuerwehr,
+  jeweils zur Erfüllung ihrer Aufgaben bestimmt sind, sofern die Zulassung für die jeweilige Organisation bescheinigt
+  wird. 4. Für die Inanspruchnahme einer Befreiung gemäß Z 2 oder 3 gilt Folgendes: a) […] muss die Bescheinigung dem
+  Unternehmer – in Fällen der Z 2 innerhalb von zwei Wochen, – in Fällen der Z 3 innerhalb von drei Monaten, ab
+  Lieferung vorgelegt werden. […] b) In allen übrigen Fällen muss die Bescheinigung – in Fällen der Z 2 innerhalb von
+  zwei Wochen, – in Fällen der Z 3 innerhalb von drei Monaten, ab Zulassung dem zuständigen Finanzamt vorgelegt
+  werden.“ In Abs 3 entfällt die frühere Z 7 („Einsatzfahrzeuge der Feuerwehren“, Fassung bis 31. Dezember 2026,
+  `NOR40273766`); die frühere Z 8 wird Z 7. Inkrafttreten: § 15 Abs 30 (`NOR40281986`, BGBl. I Nr. 104/2026, Art. 1 Z 3): „§ 3 Abs. 2
+  und 3 in der Fassung des Bundesgesetzes BGBl. I Nr. 104/2026 tritt mit 1. Jänner 2027 in Kraft.“
 * **§ 4 NoVAG:** „Abgabenschuldner ist 1. in den Fällen der Lieferung (§ 1 Z 1 und 4 lit. a), des
   Eigenverbrauchs und der Nutzungsänderung (§ 1 Z 4 lit. b und c) der Unternehmer, der die Lieferung
   ausführt oder einen der sonstigen Tatbestände des § 1 Z 4 lit. b und c setzt, 1a. im Falle des
@@ -77,20 +89,31 @@ modelliert (Anwendung: der Aufrufer entscheidet, ob der Erwerber die Verfügungs
   die Umsatzsteuer unter Einbeziehung der verbleibenden NoVA bemisst (20 % wären nur beim Leasingnehmer
   nötig); der Zweck laut Rechtssatz `.J03` ist, dass „es wirtschaftlich zu keiner Mehrbelastung des
   Abnehmers kommt“. Ob die Mehrbelastung im Einzelfall wegfällt, rechnet das Modell nicht.
+* **Einsatzfahrzeuge der Feuerwehr: ab 2027 befreit statt vergütet (`feuerwehr_ab_2027_nie_im_wege_der_verguetung`,
+  `feuerwehr_vor_2027_nie_direkt_befreit`):** Bis 31. Dezember 2026 gehörten sie zu Abs 3 (Z 7): Bei Verwendung zu
+  mehr als 80 % für den Einsatz zahlte man und bekam die NoVA im Wege der Vergütung (§ 12) zurück. Ab 1. Jänner 2027
+  sind sie nach Abs 2 Z 3 befreit, wenn die Zulassung für die Feuerwehr bescheinigt wird (Z 4: drei Monate); die
+  Vergütung gibt es für sie nicht mehr. Die Gebietskörperschaften der Z 3 erster Gedankenstrich sind nicht
+  modelliert. Beispiele und Vorher/Nachher in `Aenderungen.lean` (Änderungstest 14).
 * **Bei der Lieferung des Händlers bemisst sich die Umsatzsteuer vom Nettoentgelt ohne NoVA
   (`nova_nicht_in_ust`)** (§ 5 Abs 3; VwGH Ro 2024/15/0031 `.J03`).
 
 **Annahme:** Welches Entgelt die Bemessungsgrundlage ist, steht als Eingabe in `Fahrzeug`
-(Cent, ohne NoVA und ohne Umsatzsteuer).
+(Cent, ohne NoVA und ohne Umsatzsteuer). Das Jahr des Vorgangs (`Sachverhalt.vorgangJahr`, maßgeblich für die Fassung
+des § 3 Abs 2 und 3) ist nicht das Jahr der Werte (`ergebnis`, erster Parameter): Wer die Werte 2026 anwendet
+(Altwerte, § 6 Abs 7), kann den Vorgang 2027 setzen. Ein Vorgang gilt nach der Fassung ab 1. Jänner 2027, wenn er in
+einem Jahr ab 2027 liegt (Jahresgenauigkeit, weil Stichtag der 1. Jänner ist).
 
 ## Nicht modelliert
 
 * § 3 Abs 1 Z 2 Satz 2: Wird die Tageszulassung von drei Monaten überschritten, entsteht die Steuerpflicht
   „mit dem Tag der Überschreitung“; das Modell kennt nur die Dauer in Monaten.
 * § 1 Z 3 lit b und Z 4 (Weiterlieferung befreit gewesener Fahrzeuge, Eigenverbrauch, Wegfall der
-  Befreiung), § 3 Abs 2 Z 1 und 3, Abs 4 (Ausfuhr, Einsatzfahrzeuge, Diplomaten), das Verfahren der
-  Bescheinigung (zwei Wochen, ab 1. Jänner 2027 teils drei Monate) und die Fassung ab 1. Jänner 2027
-  (`NOR40281985`), §§ 7 bis 16 (Entstehen der Steuerschuld, Fälligkeit, Vergütung nach §§ 12 ff,
+  Befreiung), § 3 Abs 2 Z 1 und Z 3 erster Gedankenstrich (Ausfuhr, Einsatzfahrzeuge von Gebietskörperschaften),
+  Abs 4 (Diplomaten), die Voraussetzung der Bekanntgabe der Fahrzeugidentifizierungsnummer und der Sperre in der
+  Genehmigungsdatenbank (Abs 2 Einleitung), das Verfahren der Bescheinigung nach § 3 Abs 2 Z 4 (Fristen, Übergang der
+  Steuerschuld, Verordnungsermächtigung: das Modell kennt nur „rechtzeitig vorgelegt“), die Befreiung bei
+  Lieferung zu Finanzierungszwecken, §§ 7 bis 16 (Entstehen der Steuerschuld, Fälligkeit, Vergütung nach §§ 12 ff,
   Leasing nach Anlage 1), § 4 Gesamtschuld bei mehreren Zulassungsbesitzern.
 
 Keine Rechtsauskunft. Siehe README.
@@ -156,6 +179,9 @@ inductive Befreiungsgrund where
   | tageszulassung
   /-- § 3 Abs 2 Z 2: Fahrzeug eines Menschen mit Behinderung (Bescheinigung vorgelegt). -/
   | behinderung
+  /-- § 3 Abs 2 Z 3 zweiter Gedankenstrich (ab 1. Jänner 2027): Einsatzfahrzeug der Feuerwehr, mehr als 80 %
+      Verwendung, Zulassung für die Feuerwehr bescheinigt. -/
+  | einsatzfahrzeugFeuerwehr
   deriving DecidableEq, Repr
 
 /-- Der Sachverhalt neben den Fahrzeugdaten. -/
@@ -166,8 +192,19 @@ structure Sachverhalt where
       vorgelegt. -/
   behindertenBescheinigung : Bool := false
   /-- § 3 Abs 3: Anteil der Verwendung für den begünstigten Zweck in Prozent (`none`: kein
-      begünstigter Zweck nach Z 1 bis 8). -/
+      begünstigter Zweck nach Z 1 bis 8 bis 31. Dezember 2026, nach Z 1 bis 7 ab 1. Jänner 2027; die
+      Einsatzfahrzeuge der Feuerwehren stehen ab 2027 nicht mehr in Abs 3, siehe `feuerwehrEinsatzProzent`). -/
   beguenstigteVerwendungProzent : Option Nat := none
+  /-- Jahr des Vorgangs, maßgeblich für die Fassung des § 3 Abs 2 und 3 (§ 15 Abs 30: ab 1. Jänner 2027 neue
+      Fassung). Standard 2026: Rechtslage bis 31. Dezember 2026. Nicht das Jahr der Werte. -/
+  vorgangJahr : Nat := 2026
+  /-- Verwendungsanteil in Prozent eines Einsatzfahrzeugs der Feuerwehr: bis 31. Dezember 2026 § 3 Abs 3 Z 7
+      (Vergütung), ab 1. Jänner 2027 § 3 Abs 2 Z 3 zweiter Gedankenstrich (Befreiung); `none`: kein solches
+      Fahrzeug. -/
+  feuerwehrEinsatzProzent : Option Nat := none
+  /-- § 3 Abs 2 Z 3 und Z 4 (ab 1. Jänner 2027): Die Zulassung für die Feuerwehr ist rechtzeitig
+      (drei Monate) bescheinigt. -/
+  einsatzBescheinigung : Bool := false
   deriving DecidableEq, Repr
 
 /-- Der Ausgang der Prüfung. -/
@@ -191,13 +228,27 @@ def vorwiegendBeguenstigt : Option Nat → Bool
   | some p => decide (80 < p)
   | none => false
 
-/-- § 3 Abs 1 Z 1, Abs 1 Z 2, Abs 2 Z 2 und Abs 3, dann § 6: die Prüfung in der Reihenfolge des
-    Gesetzes. Die Steuer rechnet `Tarif.steuer` für das Jahr der Werte. -/
+/-- § 3 Abs 2 Z 3 zweiter Gedankenstrich und Z 4 in der Fassung ab 1. Jänner 2027 (`NOR40281985`): Das
+    Einsatzfahrzeug der Feuerwehr ist befreit, wenn der Vorgang ab 2027 liegt, die Verwendung mehr als 80 %
+    beträgt und die Zulassung bescheinigt ist. -/
+def feuerwehrBefreit (vorgangJahr : Nat) (p : Option Nat) (bescheinigt : Bool) : Bool :=
+  decide (2027 ≤ vorgangJahr) && vorwiegendBeguenstigt p && bescheinigt
+
+/-- § 3 Abs 3 Z 7 in der Fassung bis 31. Dezember 2026 (`NOR40273766`): Das Einsatzfahrzeug der Feuerwehr ist
+    im Wege der Vergütung befreit, wenn der Vorgang vor 2027 liegt und die Verwendung mehr als 80 % beträgt. -/
+def feuerwehrVerguetung (vorgangJahr : Nat) (p : Option Nat) : Bool :=
+  decide (vorgangJahr < 2027) && vorwiegendBeguenstigt p
+
+/-- § 3 Abs 1 Z 1, Abs 1 Z 2, Abs 2 Z 2 und 3 (Feuerwehr, ab 2027) und Abs 3, dann § 6: die Prüfung in der
+    Reihenfolge des Gesetzes. Die Steuer rechnet `Tarif.steuer` für das Jahr der Werte. -/
 def ergebnis (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt) : Ergebnis :=
   if f.co2 = some 0 then .befreit .co2Null
   else if tageszulassungBefreit s.tageszulassungMonate then .befreit .tageszulassung
   else if s.behindertenBescheinigung then .befreit .behinderung
-  else if vorwiegendBeguenstigt s.beguenstigteVerwendungProzent then
+  else if feuerwehrBefreit s.vorgangJahr s.feuerwehrEinsatzProzent s.einsatzBescheinigung then
+    .befreit .einsatzfahrzeugFeuerwehr
+  else if vorwiegendBeguenstigt s.beguenstigteVerwendungProzent ||
+      feuerwehrVerguetung s.vorgangJahr s.feuerwehrEinsatzProzent then
     .befreitImWegeDerVerguetung (Tarif.steuer jahr f)
   else .steuerpflichtig (Tarif.steuer jahr f)
 
@@ -240,6 +291,22 @@ example :
       { beguenstigteVerwendungProzent := some 80 } = .steuerpflichtig 205000 := by
   decide
 
+/-- Einsatzfahrzeug der Feuerwehr (Verwendung 90 %, Bemessungsgrundlage 30 000 Euro, 133 g/km): Vorgang 2026
+    im Wege der Vergütung befreit (Abs 3 Z 7); Vorgang 2027 befreit mit Bescheinigung (Abs 2 Z 3), ohne
+    Bescheinigung und bei genau 80 % steuerpflichtig (keine Vergütung mehr). -/
+example :
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { feuerwehrEinsatzProzent := some 90 } = .befreitImWegeDerVerguetung 205000 ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 90, einsatzBescheinigung := true }
+      = .befreit .einsatzfahrzeugFeuerwehr ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 90 } = .steuerpflichtig 205000 ∧
+    ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
+      { vorgangJahr := 2027, feuerwehrEinsatzProzent := some 80, einsatzBescheinigung := true }
+      = .steuerpflichtig 205000 := by
+  decide
+
 /-- Schuldner und Bemessung je Vorgang. -/
 example : schuldner .lieferung = .unternehmer ∧ schuldner .innergemeinschaftlicherErwerb = .erwerber ∧
     schuldner .erstzulassung = .zulassungsbesitzer ∧
@@ -260,6 +327,37 @@ example : verguetung 205000 = 34173 ∧ verguetungAnErwerber true true 205000 = 
 theorem elektro_nie_steuerpflichtig (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt)
     (h : f.co2 = some 0) : ergebnis jahr f s = .befreit .co2Null := by
   simp [ergebnis, h]
+
+/-- Befund: Ab 1. Jänner 2027 ist ein Einsatzfahrzeug der Feuerwehr nie mehr im Wege der Vergütung befreit
+    (Abs 3 Z 7 ist weggefallen): Gibt es sonst keinen begünstigten Zweck nach Abs 3, ist das Ergebnis nie
+    `befreitImWegeDerVerguetung`, wie auch immer die übrigen Angaben sind. -/
+theorem feuerwehr_ab_2027_nie_im_wege_der_verguetung (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt)
+    (n : Nat) (hj : 2027 ≤ s.vorgangJahr) (hz : s.beguenstigteVerwendungProzent = none) :
+    ergebnis jahr f s ≠ .befreitImWegeDerVerguetung n := by
+  have h1 : feuerwehrVerguetung s.vorgangJahr s.feuerwehrEinsatzProzent = false := by
+    simp [feuerwehrVerguetung, Nat.not_lt.mpr hj]
+  have h2 : vorwiegendBeguenstigt s.beguenstigteVerwendungProzent = false := by
+    simp [vorwiegendBeguenstigt, hz]
+  unfold ergebnis
+  by_cases c1 : f.co2 = some 0 <;>
+  by_cases c2 : tageszulassungBefreit s.tageszulassungMonate = true <;>
+  by_cases c3 : s.behindertenBescheinigung = true <;>
+  by_cases c4 : feuerwehrBefreit s.vorgangJahr s.feuerwehrEinsatzProzent s.einsatzBescheinigung = true <;>
+  simp [c1, c2, c3, c4, h1, h2]
+
+/-- Befund: Vor 2027 ist ein Einsatzfahrzeug der Feuerwehr nie nach Abs 2 Z 3 befreit, auch nicht mit
+    Bescheinigung (die Befreiung gibt es erst ab 1. Jänner 2027). -/
+theorem feuerwehr_vor_2027_nie_direkt_befreit (jahr : Nat) (f : Tarif.Fahrzeug) (s : Sachverhalt)
+    (hj : s.vorgangJahr < 2027) : ergebnis jahr f s ≠ .befreit .einsatzfahrzeugFeuerwehr := by
+  have h : feuerwehrBefreit s.vorgangJahr s.feuerwehrEinsatzProzent s.einsatzBescheinigung = false := by
+    simp [feuerwehrBefreit, Nat.not_le.mpr hj]
+  unfold ergebnis
+  by_cases c1 : f.co2 = some 0 <;>
+  by_cases c2 : tageszulassungBefreit s.tageszulassungMonate = true <;>
+  by_cases c3 : s.behindertenBescheinigung = true <;>
+  by_cases c5 : (vorwiegendBeguenstigt s.beguenstigteVerwendungProzent ||
+      feuerwehrVerguetung s.vorgangJahr s.feuerwehrEinsatzProzent) = true <;>
+  simp [c1, c2, c3, c5, h]
 
 /-- Befund: Steuerpflichtig oder nur im Wege der Vergütung befreit ist ein Fahrzeug nur, wenn es
     nicht den CO2-Wert 0 g/km hat. -/

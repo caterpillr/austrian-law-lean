@@ -4,7 +4,9 @@ import AustrianLawLean.EStG.Tarif
 # Sonderzahlungen, Jahressechstel und Abfertigungen (§ 67 EStG 1988)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 67 (`NOR40280879`); für 2027
-Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`).
+Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Ab 1. Jänner 2028 gilt § 67 in der Fassung `NOR40280837` (BGBl. I Nr. 88/2026, § 124b Z 502): Abs 8
+lit e erfasst dann auch „Zahlungen für Pensionsabfindungen aus Pensionskassen auf Grundlage von § 7 Abs. 2a
+Pensionskassenvorsorgegesetz“ (Hälfte des Steuersatzes); Abs 8 ist nicht modelliert, der übrige Wortlaut ist gleich.
 
 Zitate:
 * **§ 67 Abs 1 EStG:** „Erhält der Arbeitnehmer neben dem laufenden Arbeitslohn von demselben

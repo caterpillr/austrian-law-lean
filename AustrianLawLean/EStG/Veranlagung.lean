@@ -5,7 +5,10 @@ import AustrianLawLean.EStG.Sonderzahlungen
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 41 (`NOR40274881`), § 42
 (`NOR40274892`); für 2027 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3
-(`NOR40280617`).
+(`NOR40280617`). Ab 1. Jänner 2027 gilt § 41 in der Fassung `NOR40280878` (BGBl. I Nr. 62/2026 und 88/2026): Der
+Wortlaut der hier zitierten Stellen (Abs 1 Z 1 bis 12 mit den Buchstaben d, g, h, i, Abs 2, 2a, 4) ist gleich; geändert
+sind nur Z 12 lit f (Telearbeitspauschale, aufgehoben) und ein neuer Buchstabe m (Aktivitätsfreibetrag nach § 105a,
+nicht modelliert), siehe § 124b Z 497 und 500 (`NOR40280839`).
 
 Zitate:
 * **§ 41 Abs 1 EStG:** „Sind im Einkommen lohnsteuerpflichtige Einkünfte enthalten, so ist der

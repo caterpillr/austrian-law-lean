@@ -3,8 +3,8 @@ import AustrianLawLean.EStG.Absetzbetraege
 /-!
 # Werbungskosten, Pauschbetrag und Pendlerpauschale (§ 16 Abs 1 Z 6, Z 7a und Abs 3 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 16 (`NOR40274823`), § 33
-(`NOR40279893`). Der Pendlereuro selbst steht in `Absetzbetraege.pendlereuroCent` (§ 33 Abs 5 Z 4,
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 16 (`NOR40274823`; ab 1. Jänner 2027
+`NOR40279888`, BGBl. I Nr. 62/2026, siehe unten), § 33 (`NOR40279893`). Der Pendlereuro selbst steht in `Absetzbetraege.pendlereuroCent` (§ 33 Abs 5 Z 4,
 dort modelliert, hier nicht doppelt); hier kommt nur die Anwendung der Fahrtage und des Dienstwagens
 auf ihn dazu.
 
@@ -42,7 +42,18 @@ Zitate:
 * **§ 16 Abs 1 Z 7a lit a EStG:** „Ausgaben für ergonomisch geeignetes Mobiliar (insbesondere
   Schreibtisch, Drehstuhl, Beleuchtung) für einen vom Arbeitnehmer in der Wohnung eingerichteten
   Arbeitsplatz bis zu insgesamt 300 Euro (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer
-  zumindest 26 Telearbeitstage gemäß § 26 Z 9 lit. a im Kalenderjahr geleistet hat.“
+  zumindest 26 Telearbeitstage gemäß § 26 Z 9 lit. a im Kalenderjahr geleistet hat.“ (Fassung bis
+  31. Dezember 2026, `NOR40274823`)
+* **§ 16 Abs 1 Z 7a EStG, Fassung ab 1. Jänner 2027 (`NOR40279888`):** „7a. Ausgaben und Beträge eines
+  Arbeitnehmers, bei dem keine Ausgaben für ein Arbeitszimmer gemäß § 20 Abs. 1 Z 2 lit. d berücksichtigt
+  werden, für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl, Beleuchtung) für einen
+  vom Arbeitnehmer in der Wohnung eingerichteten Arbeitsplatz bis zu insgesamt 300 Euro (Höchstbetrag pro
+  Kalenderjahr), wenn der Arbeitnehmer auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
+  berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat.“ Inkrafttreten: § 124b Z 497 (`NOR40280839`): „§ 16
+  Abs. 1 Z 7 und 7a, § 26 Z 9, § 33 Abs. 3a und § 41 Abs. 1 Z 12 in der Fassung des Budgetbegleitgesetzes
+  2027-2028, BGBl. I Nr. 62/2026, treten mit 1. Jänner 2027 in Kraft und sind erstmalig anzuwenden, […] wenn die
+  Einkommensteuer veranlagt wird, bei der Veranlagung für das Kalenderjahr 2027, […]“ Die Zeile „b) Soweit das
+  Telearbeitspauschale […]“ (Z 7a lit b) und die Kürzung digitaler Arbeitsmittel in Z 7 entfallen ebenfalls.
 * **§ 16 Abs 3 EStG:** „Für Werbungskosten, die bei nichtselbständigen Einkünften erwachsen, ist
   ohne besonderen Nachweis ein Pauschbetrag von 132 Euro jährlich abzusetzen. Dies gilt nicht, wenn
   diese Einkünfte den Anspruch auf den Pensionistenabsetzbetrag (§ 33 Abs. 6 und § 57 Abs. 4)
@@ -85,6 +96,11 @@ Abgefragt: `ris.py judikatur "EStG 1988 §16 Abs3" --gericht Vwgh` (8 Treffer).
 * **Pauschbetrag erzeugt nie einen Verlust (`pauschbetrag_kein_verlust`)** und wer mehr als 132 Euro
   nachweist, bekommt nur den Nachweis, nicht beides (`nachweis_ersetzt_pauschbetrag`, Analogie zu den
   Rechtssätzen).
+* **Mobiliar für den Arbeitsplatz in der Wohnung ab 2027 (`mobiliar2027_nur_vereinbarung`,
+  `mobiliar2027_hoechstens_300`):** Bis 2026 verlangt Z 7a mindestens 26 Telearbeitstage (`mobiliarCent`), ab 2027
+  eine Vereinbarung mit dem Arbeitgeber über die Tätigkeit (auch) in der Wohnung (`mobiliarCent2027`); der
+  Höchstbetrag von 300 Euro bleibt. Wer 2027 an 30 Tagen zu Hause arbeitet, aber nichts vereinbart hat, verliert den
+  Abzug; wer vereinbart hat und weniger als 26 Tage arbeitet, bekommt ihn (Änderungstest in `Aenderungen.lean`).
 
 **Annahmen:** Entfernungen in Metern (so sind „mindestens“ und „mehr als“ genau abbildbar); das
 Monatspauschale ist ein Zwölftel des Jahresbetrags in ganzen Cent (abgerundet); die Zumutbarkeit des
@@ -98,7 +114,9 @@ Massenverkehrsmittels ist ein Parameter (die Pendlerverordnung ist nicht modelli
   Satz) und Familienheimfahrten.
 * Alle übrigen Werbungskosten (Z 1 bis 5, 7 bis 10 und Abs 2) als Rechenwerte: Sie sind Parameter
   (`Eingabe.ohneAnrechnungCent`, `Eingabe.nachgewiesenCent`). Nicht modelliert sind das
-  Telearbeitspauschale (§ 26 Z 9) und die Abschreibung (Z 8) sowie die Durchschnittssätze (§ 17).
+  Telearbeitspauschale (§ 26 Z 9, ab 2027 ebenfalls geändert, siehe § 124b Z 497) und die Abschreibung (Z 8) sowie
+  die Durchschnittssätze (§ 17); die Kürzung digitaler Arbeitsmittel um das Telearbeitspauschale (Z 7 bis 2026) und
+  Z 7a lit b (Differenz auf drei Euro je Telearbeitstag, bis 2026).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -249,9 +267,11 @@ theorem beispiel_neun_tage :
 
 /-! ## Ergonomisches Mobiliar (§ 16 Abs 1 Z 7a lit a) -/
 
-/-- § 16 Abs 1 Z 7a lit a: Mobiliar für den Telearbeitsplatz bis 300 Euro je Kalenderjahr, wenn
-    mindestens 26 Telearbeitstage geleistet wurden (Cent). Was darüber hinausgeht, kann ab dem
-    Folgejahr geltend gemacht werden (nicht modelliert). -/
+/-- § 16 Abs 1 Z 7a lit a in der Fassung bis 31. Dezember 2026 (`NOR40274823`): Mobiliar für den
+    Telearbeitsplatz bis 300 Euro je Kalenderjahr, wenn mindestens 26 Telearbeitstage geleistet wurden
+    (Cent). Was darüber hinausgeht, kann ab dem Folgejahr geltend gemacht werden (nicht modelliert). Für
+    die Veranlagung bis 2026 und Lohnzahlungszeiträume bis 31. Dezember 2026 (§ 124b Z 497); ab 2027 gilt
+    `mobiliarCent2027`. -/
 def mobiliarCent (telearbeitstage ausgabenCent : Nat) : Nat :=
   if 26 ≤ telearbeitstage then min ausgabenCent 30000 else 0
 
@@ -259,6 +279,25 @@ def mobiliarCent (telearbeitstage ausgabenCent : Nat) : Nat :=
 theorem mobiliar_hoechstens_300 (t a : Nat) : mobiliarCent t a ≤ 30000 := by
   unfold mobiliarCent
   split <;> omega
+
+/-- § 16 Abs 1 Z 7a in der Fassung ab 1. Jänner 2027 (`NOR40279888`, BGBl. I Nr. 62/2026; erstmals bei der
+    Veranlagung für 2027, § 124b Z 497): Mobiliar für den Arbeitsplatz in der Wohnung bis 300 Euro je
+    Kalenderjahr, wenn der Arbeitnehmer „auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
+    berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat“ (Cent). Die Zahl der Telearbeitstage spielt keine
+    Rolle mehr. Das Modell kennt die Vereinbarung nur als Eingabe (`vereinbarung`). -/
+def mobiliarCent2027 (vereinbarung : Bool) (ausgabenCent : Nat) : Nat :=
+  if vereinbarung then min ausgabenCent 30000 else 0
+
+/-- Der Abzug ab 2027 übersteigt nie 300 Euro. -/
+theorem mobiliar2027_hoechstens_300 (v : Bool) (a : Nat) : mobiliarCent2027 v a ≤ 30000 := by
+  unfold mobiliarCent2027
+  split <;> omega
+
+/-- Ab 2027 hängt der Abzug nur an der Vereinbarung mit dem Arbeitgeber, nicht an der Zahl der
+    Telearbeitstage: Ohne Vereinbarung gibt es nichts, mit Vereinbarung die Ausgaben bis 300 Euro. -/
+theorem mobiliar2027_nur_vereinbarung (a : Nat) :
+    mobiliarCent2027 false a = 0 ∧ mobiliarCent2027 true a = min a 30000 := by
+  simp [mobiliarCent2027]
 
 /-! ## Pauschbetrag (Abs 3) -/
 

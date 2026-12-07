@@ -44,15 +44,16 @@ Ein Auto berührt drei Abgaben, die im Gesetz getrennt stehen, aber zusammen ger
 ## Verwendete Normen
 
 RIS, geltende Fassung am 5. Dezember 2026 (und Fassungen zum 1. Jänner 2027), CC BY 4.0. Der Wortlaut
-steht in den importierten Modulen: NoVAG § 1 (`NOR40273764`), § 3 (`NOR40273766`), § 4 (`NOR40273767`),
+steht in den importierten Modulen: NoVAG § 1 (`NOR40273764`), § 3 (`NOR40273766`, ab 2027 `NOR40281985`), § 4 (`NOR40273767`),
 § 5 (`NOR40273768`), § 6 (`NOR40279854`); VersStG § 4 (`NOR40268815`), § 6 (`NOR40268817`, ab 2027
 `NOR40273612`); Parkometergesetz 2006 § 2 (`LWI40002577`), § 4 (`LWI40018079`), § 5 (`LWI40018080`);
 VStG §§ 49a, 50 (über `VStG/Strafverfahren.lean`); UStG § 10 (über `UStG/Steuersatz.lean`).
 
 ## Nicht modelliert
 
-* Entstehung der Steuerschuld und Zeitpunkt (§ 7 NoVAG); ob 2027 die Fassung des § 3 NoVAG ab
-  1. Jänner 2027 etwas ändert (nicht für den Benziner).
+* Entstehung der Steuerschuld und Zeitpunkt (§ 7 NoVAG). Die Fassung des § 3 Abs 2 und 3 NoVAG ab 1. Jänner 2027
+  (BGBl. I Nr. 104/2026, `NOR40281985`) ändert für den Benziner und das E-Auto nichts (Vorgang 2027 in den Beispielen
+  als `vorgangJahr := 2027` gesetzt); sie betrifft Einsatzfahrzeuge (siehe `Aenderungen.lean`).
 * Die Steuer vom Versicherungsentgelt (§ 5 VersStG), die Prämie der Haftpflichtversicherung.
 * Die Höhe der Parkometerabgabe (Parkometerabgabeverordnung, nicht im RIS), Kurzparkzonen nach § 25
   StVO, Strafbemessung und ordentliches Verfahren; ob die Auskunft Lenkerauskunft nach § 103 Abs 2 KFG
@@ -82,8 +83,8 @@ theorem lena_altwerte : Tarif.altwerteAnwendbar 2026 11 2027 1 = true := by deci
 theorem lena_nova :
     Tarif.werteJahr 2027 true = 2026 ∧
     Tarif.satzPkw 2026 133 = 8 ∧ Tarif.satzPkw 2027 133 = 9 ∧
-    Abgabe.ergebnis (Tarif.werteJahr 2027 true) benziner {} = .steuerpflichtig 205000 ∧
-    Abgabe.ergebnis (Tarif.werteJahr 2027 false) benziner {} = .steuerpflichtig 235000 ∧
+    Abgabe.ergebnis (Tarif.werteJahr 2027 true) benziner { vorgangJahr := 2027 } = .steuerpflichtig 205000 ∧
+    Abgabe.ergebnis (Tarif.werteJahr 2027 false) benziner { vorgangJahr := 2027 } = .steuerpflichtig 235000 ∧
     Tarif.steuerPkw (Tarif.werteJahr 2027 true) 133 3000000
       ≤ Tarif.steuerPkw (Tarif.werteJahr 2027 false) 133 3000000 := by
   decide
@@ -91,7 +92,7 @@ theorem lena_nova :
 /-- Teil 2: Das E-Auto ist von der NoVA befreit, die Steuerschuld des Benziners trifft bei der
     Lieferung den Händler (§ 4 Z 1). -/
 theorem lena_elektro_nova :
-    Abgabe.ergebnis 2026 eAuto {} = .befreit .co2Null ∧
+    Abgabe.ergebnis 2026 eAuto { vorgangJahr := 2027 } = .befreit .co2Null ∧
     Abgabe.schuldner .lieferung = .unternehmer := by
   decide
 

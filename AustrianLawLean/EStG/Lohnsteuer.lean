@@ -7,6 +7,9 @@ import AustrianLawLean.EStG.Veranlagung
 # Die Jahresrechnung der Arbeitnehmerveranlagung (§§ 2, 16, 18, 33, 34, 39, 41 EStG 1988)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 2 (`NOR40246516`), § 39 (`NOR40263365`).
+Ab 1. Jänner 2027 gilt § 2 in der Fassung `NOR40280832` (BGBl. I Nr. 88/2026): Abs 2 nennt dann „der Freibeträge nach den
+§§ 105 und 105a“ statt „des Freibetrags nach § 105“ (neu: Aktivitätsfreibetrag, § 124b Z 500, `NOR40280839`); das Modell
+kennt keinen Freibetrag nach § 105 und keinen nach § 105a, die Rechenkette bleibt gleich.
 Dieses Modul bringt nur die Rechenkette zusammen; die einzelnen Bestimmungen stehen in
 `Werbungskosten`, `Sonderausgaben`, `Belastung`, `Sonderzahlungen`, `Veranlagung`, `Tarif` und
 `Absetzbetraege`.
@@ -52,7 +55,8 @@ besteuert; ein Teil nach Abs 10 (`tarifBasis`) wird dem Tarif unterworfen.
 
 ## Nicht modelliert
 
-* Verlustausgleich, andere Einkunftsarten, Freibetrag nach § 105, der Progressionsvorbehalt,
+* Verlustausgleich, andere Einkunftsarten, Freibetrag nach § 105 und ab 2027 der Aktivitätsfreibetrag nach § 105a
+  (BGBl. I Nr. 88/2026), der Progressionsvorbehalt,
   der Familienbonus Plus, der Alleinverdiener- und Alleinerzieherabsetzbetrag (Parameter im Aufrufer),
   der Kindermehrbetrag und die Negativsteuer (Erstattung der SV-Beiträge), sie stehen in
   `Absetzbetraege`.

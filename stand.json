@@ -4521,8 +4521,9 @@
       "bekannt": [
         "NOR40279875"
       ],
-      "notiz": "NOR40279875 (ab Wirtschaftsjahren nach 31.12.2027, BGBl. I Nr. 62/2026): Abs 1 Satz 2, 24 % für Einkommensteile über 1 000 000 Euro; in KStG/Koerperschaftsteuer.lean (satzObere, steuerJahr) modelliert.",
+      "notiz": "NOR40279875 (ab Wirtschaftsjahren nach 31.12.2027, BGBl. I Nr. 62/2026): Abs 1 Satz 2, 24 % für Einkommensteile über 1 000 000 Euro; in KStG/Koerperschaftsteuer.lean (satzObere, steuerJahr) modelliert (Änderungstest 16, Inkrafttreten § 26c Z 102 lit a NOR40279878).",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ]
@@ -4537,7 +4538,22 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
-      "notiz": "nur Abs 4 zitiert"
+      "notiz": "NOR40279876 (ab 2028-01-01, BGBl. I Nr. 62/2026, § 26c Z 102 lit a und c NOR40279878): neuer Abs 2a (Steuerabzug gilt unter Bedingung nicht als abgegolten) und Abs 7 Z 1 Abzugsteuer 7,75 % statt 7,5 %; Abs 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 4 zitiert.",
+      "bekannt": [
+        "NOR40279876"
+      ]
+    },
+    {
+      "kurz": "KStG 1988",
+      "gesetzesnummer": "10004569",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "NOR40279878",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ],
+      "notiz": "nur Z 102 lit a und c (Inkrafttreten § 22 Abs 1, § 24 Abs 2a und Abs 7 Z 1 am 1. Jänner 2028, BGBl. I Nr. 62/2026), Fassung ab 1. Jänner 2028"
     },
     {
       "kurz": "EStG 1988",
@@ -4977,7 +4993,10 @@
         "AustrianLawLean/EStG/Pauschalierung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
-      "notiz": "nur Abs 1 (Grundfreibetrag)"
+      "notiz": "NOR40279899 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 124b Z 496 NOR40280839): Abs 5 Z 2 und 3 Wohnbauanleihen zu Wertpapieren gemäß Abs 3 Z 2; Abs 1 (im Modell: Grundfreibetrag) wörtlich gleich, Modell unverändert. Davor: nur Abs 1 (Grundfreibetrag) zitiert.",
+      "bekannt": [
+        "NOR40279899"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -5002,7 +5021,10 @@
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean"
       ],
-      "notiz": "nur Abs 1 Z 1"
+      "notiz": "NOR40280878 (ab 2027-01-01, BGBl. I Nr. 62/2026 und 88/2026, § 124b Z 497 und 500 NOR40280839): Abs 1 Z 12 lit f (Telearbeitspauschale) aufgehoben, neue lit m (Aktivitätsfreibetrag nach § 105a); Abs 1 Z 1 und 2, Z 12 lit d, g, h, i, Abs 2, 2a und 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 1 Z 1 zitiert.",
+      "bekannt": [
+        "NOR40280878"
+      ]
     },
     {
       "kurz": "EheG",
@@ -6391,12 +6413,16 @@
       "nummer": "16",
       "dokumentnummer": "NOR40274823",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Abs 1 Z 8 lit b, d, e"
+      "notiz": "NOR40279888 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 124b Z 497 NOR40280839): Z 7 ohne Kürzung digitaler Arbeitsmittel um das Telearbeitspauschale, Z 7a ohne lit b; lit a (Mobiliar bis 300 Euro) verlangt statt 26 Telearbeitstagen eine Vereinbarung mit dem Arbeitgeber über die berufliche Tätigkeit (auch) in der Wohnung; im Modell als mobiliarCent2027 (Änderungstest 15). Abs 1 Z 6, Z 8 und Abs 3 (im Modell) wörtlich gleich.",
+      "bekannt": [
+        "NOR40279888"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -6417,18 +6443,24 @@
       "nummer": "124b",
       "dokumentnummer": "NOR40280839",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/GeerbteWohnung.lean",
+        "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Krypto.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
+        "AustrianLawLean/EStG/Lohnsteuer.lean",
         "AustrianLawLean/EStG/Sonderausgaben.lean",
+        "AustrianLawLean/EStG/Sonderzahlungen.lean",
+        "AustrianLawLean/EStG/Veranlagung.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/WegzugFolgen.lean",
+        "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean",
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude)"
+      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028)"
     },
     {
       "kurz": "PSG",
@@ -10839,7 +10871,10 @@
         "AustrianLawLean/EStG/Lohnsteuer.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
       ],
-      "notiz": "nur Abs 2 zitiert"
+      "notiz": "NOR40280832 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 124b Z 500 NOR40280839): Abs 2 nennt „Freibeträge nach den §§ 105 und 105a“ (Aktivitätsfreibetrag neu); im Modell kein Freibetrag nach § 105 und keiner nach § 105a, Modell unverändert. Davor: nur Abs 2 zitiert.",
+      "bekannt": [
+        "NOR40280832"
+      ]
     },
     {
       "kurz": "EStG 1988",
@@ -10895,7 +10930,11 @@
       "dateien": [
         "AustrianLawLean/EStG/Sonderzahlungen.lean",
         "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40280837"
+      ],
+      "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert."
     },
     {
       "kurz": "NAG",
@@ -13496,10 +13535,11 @@
       "nummer": "3",
       "dokumentnummer": "NOR40273766",
       "dateien": [
-        "AustrianLawLean/NoVAG/Abgabe.lean",
-        "AustrianLawLean/Faelle/Autokauf.lean"
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean",
+        "AustrianLawLean/NoVAG/Abgabe.lean"
       ],
-      "notiz": "Abs 1 Z 1 und 2, Abs 2 Z 2, Abs 3 zitiert; ab 1. Jänner 2027 neue Fassung (BGBl. I Nr. 104/2026)",
+      "notiz": "NOR40281985 (ab 2027-01-01, BGBl. I Nr. 104/2026, § 15 Abs 30): Abs 2 Z 2 ohne lit a, b und Schlussteil (jetzt Z 4), Z 3 Einsatzfahrzeuge (mehr als 80 %, Bescheinigung) auch der Feuerwehr, Abs 3 ohne Einsatzfahrzeuge der Feuerwehren (frühere Z 7); im Modell als einsatzfahrzeugFeuerwehr, feuerwehrBefreit, feuerwehrVerguetung (Änderungstest 14). Abs 1 und Abs 2 Z 2 Satz 1 wörtlich gleich.",
       "bekannt": [
         "NOR40281985"
       ]
@@ -13538,6 +13578,18 @@
         "AustrianLawLean/Faelle/Autokauf.lean"
       ],
       "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert"
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40281986",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/NoVAG/Abgabe.lean"
+      ],
+      "notiz": "nur Abs 30 (Inkrafttreten § 3 Abs 2 und 3 am 1. Jänner 2027, BGBl. I Nr. 104/2026), Fassung ab 1. Jänner 2027"
     },
     {
       "kurz": "VersStG 1953",
@@ -15846,7 +15898,11 @@
       "dokumentnummer": "NOR40274683",
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean"
-      ]
+      ],
+      "bekannt": [
+        "NOR40274685"
+      ],
+      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 98/2025): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, im Modell nur als offener Punkt erwähnt) wörtlich gleich, Modell unverändert."
     },
     {
       "kurz": "FinStrG",

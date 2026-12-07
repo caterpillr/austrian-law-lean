@@ -5,7 +5,10 @@ import AustrianLawLean.UGB.Rechnungslegung
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 4 (`NOR40279886`),
 § 10 (`NOR40279887`), § 41 (`NOR40274881`); BAO § 124 (`NOR40173915`) steht im Modul
-`UGB.Rechnungslegung`.
+`UGB.Rechnungslegung`. Ab 1. Jänner 2027 gelten § 10 in der Fassung `NOR40279899` (BGBl. I Nr. 62/2026) und § 41 in der
+Fassung `NOR40280878`: Der hier verwendete Wortlaut (§ 10 Abs 1, § 41 Abs 1 Z 1) ist unverändert; geändert sind in § 10
+Abs 5 Z 2 und 3 Wohnbauanleihen zu Wertpapieren gemäß Abs 3 Z 2 und in § 41 Abs 1 Z 12 lit f (aufgehoben) und m (neu),
+beides nicht modelliert.
 
 Zitate:
 * **§ 4 Abs 3 Satz 1 bis 3 EStG:** „Der Überschuß der Betriebseinnahmen über die Betriebsausgaben
