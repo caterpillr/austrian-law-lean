@@ -106,8 +106,10 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   dem Wortlaut der Urkunde selbst hervorgeht und nicht erst durch Zuhilfenahme der Auslegungsregeln der
   §§ 914 f ABGB oder der Vorschrift des § 863 ABGB erforscht werden muss“. Das Modell kennt die Schriftform
   der Z 5 nur als Parameter `spaetereSchriftlicheVereinbarung`; er ist nur dann `true`, wenn beide
-  Vertragsteile die Urkunde unterfertigt haben und der Hauptmietzins aus ihr selbst hervorgeht (**Anwendung**
-  der beiden Zitate auf den Parameter).
+  Vertragsteile die Urkunde unterfertigt haben (oder eine Partei sie unterfertigt hat und die andere
+  schriftlich zugestimmt hat, so der Rechtssatz) und der Hauptmietzins aus ihr selbst hervorgeht
+  (**Anwendung** der beiden Zitate auf den Parameter; eine einfache E-Mail genügt nach dem Beisatz T10 zu
+  RS0068994 nicht).
 
 ## Befunde
 
@@ -215,9 +217,10 @@ structure Abs1Lage where
   /-- Z 4: Nach der Räumung innerhalb von sechs Monaten an einen nicht Eintrittsberechtigten vermietet. -/
   neuvermietet6Monate : Bool := false
   /-- Z 5: Unbefristet, seit Übergabe über ein Jahr, Mietzinsvereinbarung in Schriftform. Schriftform heißt
-      nach OGH RS0124342 und 5Ob106/26p: Unterschrift beider Vertragsteile auf der Urkunde, aus der die Höhe
-      des Hauptmietzinses selbst hervorgeht (siehe Kopf, Rechtsprechung); ohne sie ist die Vereinbarung
-      unwirksam und es gilt Abs 2. -/
+      nach OGH RS0124342 und 5Ob106/26p: Unterschrift beider Vertragsteile auf der Urkunde (oder einer Partei
+      mit schriftlicher Zustimmung der anderen), aus der die Höhe des Hauptmietzinses selbst hervorgeht (siehe
+      Kopf, Rechtsprechung). Fehlt sie, greift Z 5 nicht; ob die Vereinbarung dann ganz unwirksam ist, sagt
+      5Ob106/26p für die bloß mündliche (Rz 13), dann gelten die Grenzen der Abs 2 bis 5. -/
   spaetereSchriftlicheVereinbarung : Bool := false
   deriving DecidableEq, Repr
 
