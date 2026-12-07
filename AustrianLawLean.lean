@@ -729,3 +729,11 @@ import AustrianLawLean.VersStG.Gegenstand
 import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Steuersatz
 import AustrianLawLean.VersStG.Steuerschuld
+import AustrianLawLean.Faelle.Wettanbieter
+import AustrianLawLean.Fragen.Gluecksspielabgaben
+import AustrianLawLean.GSpG.Abgabenschuld
+import AustrianLawLean.GSpG.Gluecksspielabgabe
+import AustrianLawLean.GSpG.Konzessionsabgabe
+import AustrianLawLean.GSpG.Landesabgaben
+import AustrianLawLean.GSpG.Spielbankabgabe
+import AustrianLawLean.GebG.Wettgebuehr

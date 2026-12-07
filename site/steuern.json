@@ -637,14 +637,27 @@
   "grundlage": [
    {
     "kurz": "GSpG",
-    "norm": "§ 57 Abs 1",
+    "norm": "§ 57 Abs 1 bis 7",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269942/NOR40269942.html"
+   },
+   {
+    "kurz": "GSpG",
+    "norm": "§ 58",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217921/NOR40217921.html"
+   },
+   {
+    "kurz": "GSpG",
+    "norm": "§ 59",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217922/NOR40217922.html"
    }
   ],
-  "satz": "17,5 vH vom Einsatz bei Ausspielungen, an denen die Teilnahme vom Inland aus erfolgt (§ 57 Abs 1); für elektronische Lotterien und Sonderfälle andere Sätze in § 57 Abs 2 bis 4 – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabenschuld entsteht nach § 59.",
+  "satz": "17,5 vH vom Einsatz bei Ausspielungen, an denen die Teilnahme vom Inland aus erfolgt (§ 57 Abs 1); 45 vH der Jahresbruttospieleinnahmen bei elektronischen Lotterien ohne Video-Lotterie-Terminals (Abs 2); 30 vH der um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen bei Glücksspielautomaten und Video-Lotterie-Terminals ohne Bewilligung oder Konzession (Abs 3); 7,5 vH vom Verwaltungskostenbeitrag (Abs 7); nach § 58 12 vH aller erzielbaren Einsätze bei Verlosungen und Lotterien ohne Erwerbszweck (5 vH bei gemeinnütziger Verwendung) und 5 vH der in Aussicht gestellten Gewinne bei Gewinnspielen ohne Einsatz – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+   "AustrianLawLean/GSpG/Abgabenschuld.lean"
+  ],
+  "satzname": "ergebnis",
+  "anmerkung": "Die Abgabenschuld entsteht nach § 59; Schuldner ist der Konzessionär oder Bewilligungsinhaber, ohne Berechtigung der Vertragspartner, der Veranstalter, der Vermittler und bei Automaten der wirtschaftliche Eigentümer zur ungeteilten Hand; fällig am 20. des Folgemonats. Die Sätze richten sich nach dem Zeitpunkt der Entstehung der Abgabenschuld (§ 60 Abs 47): bis 30. 6. 2025 16, 40 und 10 vH, vom 1. 7. bis 31. 12. 2025 17,5, 45 und 10 vH (dazu Abs 7), ab 1. 1. 2026 bei Abs 4 11 vH. Spielbanken, Automaten mit alter Landesbewilligung und die Ausnahmen aus dem Monopol (§ 4 Abs 3 bis 6) sind nach Abs 6 befreit.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Glücksspielabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgaben nach dem Glücksspielgesetz)"
  },
  {
@@ -659,9 +672,12 @@
    }
   ],
   "satz": "11 vH der um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen bei Glücksspielautomaten (landesrechtliche Bewilligung) und Video-Lotterie-Terminals (§ 57 Abs 4) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Teil der Glücksspielabgaben des GSpG (§ 57).",
+  "module": [
+   "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "ergebnis",
+  "anmerkung": "Teil der Glücksspielabgaben des GSpG (§ 57): bis 31. 12. 2025 10 vH, ab 1. 1. 2026 11 vH. Auf die Abgabe erheben acht Länder (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark, Tirol) einen Zuschlag von je 150 %; in Vorarlberg ist im RIS kein Zuschlagsgesetz gefunden (Suche nicht erschöpfend).",
   "quelle": "FAG 2024 § 15 (RIS NOR40258543); GSpG § 57 (RIS NOR40269942)"
  },
  {
@@ -675,10 +691,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269941/NOR40269941.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Konzessionär hat sie für die Überlassung des Rechts zur Durchführung der Glücksspiele zu entrichten (§ 17 Abs 1); die Sätze stehen in § 17 Abs 3.",
+  "satz": "Lotto, Toto und Zusatzspiel 18,5 vH für die ersten 400 Millionen Euro und 27,5 vH für alle weiteren Beträge (§ 17 Abs 3 Z 1); Sofortlotterien 17,5 vH; Klassenlotterie 2 vH; Zahlenlotto 27,5 vH; Nummernlotterien 17,5 vH; Bingo und Keno 27,5 vH; elektronische Lotterien (ohne Video-Lotterie-Terminals) 45 vH der Jahresbruttospieleinnahmen (bis 30. 6. 2025 40 vH) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Konzessionsabgabe.lean"
+  ],
+  "satzname": "lottoAbgabe",
+  "anmerkung": "Der Konzessionär hat sie für die Überlassung des Rechts zur Durchführung der Glücksspiele zu entrichten (§ 17 Abs 1); die Bemessungsgrundlage ist die Summe der Einsätze eines Kalenderjahres, bei elektronischen Lotterien die Jahresbruttospieleinnahmen (Abs 2); fällig am 20. des der Leistung der Einsätze folgenden Monats (Abs 5). Bei elektronischen Lotterien tritt sie an die Stelle der Glücksspielabgabe (§ 57 Abs 2 Satz 2); bei den übrigen Ausspielungen trägt der Konzessionär nach dem Wortlaut auch die Glücksspielabgabe (§ 17 Abs 6).",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Konzessionsabgabe); BMF, Verzeichnis der Abgabenarten (Konzessionsabgabe); GSpG § 17 (RIS NOR40269941)"
  },
  {
@@ -692,10 +710,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217904/NOR40217904.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Konzessionär hat sie zu entrichten; Bemessungsgrundlage sind die Jahresbruttospieleinnahmen eines Spielbankbetriebs (§ 28 Abs 1 und 2). Das Modul GSpG/Spielbank behandelt Zutritt und Haftung, nicht die Abgabe.",
+  "satz": "30 vH der Jahresbruttospieleinnahmen je Spielbankbetrieb, bei Glücksspielautomaten der um die Umsatzsteuer verminderten (§ 28 Abs 2 und 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+  ],
+  "satzname": "spielbankabgabe",
+  "anmerkung": "Der Konzessionär hat sie zu entrichten; Bemessungsgrundlage sind die Jahresbruttospieleinnahmen eines Spielbankbetriebs abzüglich der Sonderjetons-Einsätze oder eines festgesetzten Betrags je Spielbankbesuch (§ 28 Abs 1 und 2). Ausspielungen in konzessionierten Spielbanken sind von der Glücksspielabgabe befreit (§ 57 Abs 6 Z 1). Das Modul GSpG/Spielbank behandelt Zutritt und Haftung, nicht die Abgabe.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Spielbankabgabe); BMF, Verzeichnis der Abgabenarten (Spielbankabgabe); GSpG § 28 (RIS NOR40217904)"
  },
  {
@@ -1270,12 +1290,24 @@
     "kurz": "GebG 1957",
     "norm": "§ 33 TP 17 Abs 1 Z 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273691/NOR40273691.html"
+   },
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 16 Abs 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124242/NOR40124242.html"
+   },
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 28 Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40130701/NOR40130701.html"
    }
   ],
-  "satz": "5 vH vom Wetteinsatz bei im Inland abgeschlossenen Wetten, die nicht dem GSpG unterliegen, wenn zumindest eine mitwirkende Person Unternehmer im Sinn des § 2 Abs 2 GSpG ist (§ 33 TP 17 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Eine der Tarifposten für Glücksverträge.",
+  "satz": "5 vH vom Wetteinsatz (bei verschiedenen Einsätzen vom höheren) bei im Inland abgeschlossenen Wetten, die nicht dem GSpG unterliegen, wenn zumindest eine mitwirkende Person Unternehmer im Sinn des § 2 Abs 2 GSpG ist (§ 33 TP 17 Abs 1 Z 1; bis 31. 3. 2025 2 vH, § 37 Abs 51) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GebG/Wettgebuehr.lean"
+  ],
+  "satzname": "monatsgebuehr",
+  "anmerkung": "Eine der Tarifposten für Glücksverträge (Hoffnungskäufe und Leibrenten 2 vH). Die Gebührenschuld entsteht mit der Bezahlung des Wetteinsatzes (§ 16 Abs 5); Schuldner sind die gewerbsmäßig Wetten Abschließenden und Vermittelnden zur ungeteilten Hand (§ 28 Abs 3); fällig am 20. des Folgemonats, ab 1. 1. 2028 (verschiebbar bis 1. 1. 2029) nur elektronische Abrechnung.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Wettgebühren)"
  },
  {
@@ -1905,8 +1937,10 @@
    }
   ],
   "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
   "anmerkung": "Gilt für Ausspielungen, an denen die Teilnahme vom Gebiet des Landes Wien aus erfolgt.",
   "quelle": "FAG 2024 § 15 (RIS NOR40258543); Wr. Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1 (RIS LWI40002425)",
   "land": "Wien"
@@ -2152,13 +2186,20 @@
     "kurz": "Tiroler VergnügungssteuerG 2017",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40040187/LTI40040187.html"
+   },
+   {
+    "kurz": "Tiroler VergnügungssteuerG 2017",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40044611/LTI40044611.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Ermächtigung betrifft das Aufstellen von Spielautomaten, Glücksspielautomaten und Wettterminals. Die FAG 2024 behandelt Lustbarkeitsabgaben in § 16 Abs 1 Z 9 und § 17 Abs 3 Z 1.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 9); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 1); Tiroler Vergnügungssteuergesetz 2017 § 1 (RIS LTI40040187)",
+  "satz": "Steuer für jeden angefangenen Monat nach festen Sätzen, höchstens 50 Euro je Spielautomat nach Abs 2 lit a, höchstens 700 Euro je Spielautomat nach Abs 2 lit b und je Glücksspielautomat, höchstens 300 Euro je Wettterminal und Eingabegerät (§ 2 Abs 5); die Sätze der lit a und b können bei mehr als drei Automaten in einer organisatorischen Einheit um bis zu 100 v. H. erhöht werden (Abs 6) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "hoechstTirol",
+  "anmerkung": "Die Ermächtigung betrifft das Aufstellen von Spielautomaten, Glücksspielautomaten und Wettterminals. Die FAG 2024 behandelt Lustbarkeitsabgaben in § 16 Abs 1 Z 9 und § 17 Abs 3 Z 1. Für Wettterminals und Eingabegeräte ist die Steuer erst ab drei Geräten in derselben Betriebsstätte zu entrichten (§ 2 Abs 4); ob dann alle oder nur die Geräte ab dem dritten zahlen, sagt der Text nicht (Lesart im Modul).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 9); FAG 2024 § 17 (RIS NOR40258545) (Abs 3 Z 1); Tiroler Vergnügungssteuergesetz 2017 § 1 (RIS LTI40040187); Tiroler Vergnügungssteuergesetz 2017 § 2 (RIS LTI40044611)",
   "land": "Tirol"
  },
  {
@@ -2465,8 +2506,10 @@
    }
   ],
   "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
   "anmerkung": "Der Zuschlag gilt für Ausspielungen, an denen die Teilnahme vom Gebiet des Burgenlandes aus erfolgt; der Ertrag wird zwischen Land und Gemeinden je zur Hälfte geteilt (§ 2 Abs 1).",
   "quelle": "Erhebung eines Zuschlags zur Bundesautomaten- und VLT-Abgabe §§ 1, 2 (RIS LBG40011472, LBG40011473)"
  },
@@ -2777,8 +2820,10 @@
    }
   ],
   "satz": "150 v. H. der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
   "anmerkung": "Der Zuschlag gilt für Ausspielungen, an denen die Teilnahme vom Gebiet Kärntens aus erfolgt; der Ertrag wird 70 v. H. Land und 30 v. H. Gemeinden geteilt (§ 2 Abs 1).",
   "quelle": "K-WZG §§ 1, 2 (RIS LKT40020913, LKT40009808)"
  },
@@ -3036,6 +3081,31 @@
   "quelle": "NÖ SeuchenvorsorgeabgabeG §§ 1, 3 (RIS LNO40004029, LNO40021092)"
  },
  {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Niederösterreich (§ 14 NÖ Spielautomatengesetz 2011)",
+  "grundlage": [
+   {
+    "kurz": "NÖ Spielautomatengesetz 2011",
+    "norm": "§ 14",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40005222/LNO40005222.html"
+   },
+   {
+    "kurz": "NÖ Spielautomatengesetz 2011",
+    "norm": "§ 16",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40039522/LNO40039522.html"
+   }
+  ],
+  "satz": "150 % der Stammabgabe des Bundes (§ 14) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen mit Glücksspielautomaten und für elektronische Lotterien mit Video-Lotterie-Terminals, an denen die Teilnahme vom Gebiet des Landes Niederösterreich aus erfolgt; der Ertrag wird zwischen Land und Gemeinden geteilt, die Anteile setzt eine Verordnung der Landesregierung fest (§ 16 Abs 1, § 17).",
+  "quelle": "NÖ Spielautomatengesetz 2011 §§ 14, 16 (RIS LNO40005222, LNO40039522)",
+  "land": "Niederösterreich"
+ },
+ {
   "name": "Landes- und Gemeindeverwaltungsabgaben (Niederösterreich)",
   "gruppe": "Landesabgaben",
   "land": "Niederösterreich",
@@ -3205,6 +3275,31 @@
   "quelle": "Oö. LandschaftsabgabeG §§ 1, 4 (RIS LOO40024441, LOO40018276)"
  },
  {
+  "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Oberösterreich (§ 21 Oö. Glücksspielautomatengesetz)",
+  "grundlage": [
+   {
+    "kurz": "Oö. Glücksspielautomatengesetz",
+    "norm": "§ 21",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40011206/LOO40011206.html"
+   },
+   {
+    "kurz": "Oö. Glücksspielautomatengesetz",
+    "norm": "§ 22",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40011207/LOO40011207.html"
+   }
+  ],
+  "satz": "150 % der Bundesautomaten- und VLT-Abgabe (§ 21) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen mit Glücksspielautomaten und für elektronische Lotterien mit Video-Lotterie-Terminals, an denen die Teilnahme vom Gebiet des Landes Oberösterreich aus erfolgt; der Ertrag wird zwischen Land und Gemeinden im Verhältnis 60 : 40 geteilt (§ 22 Abs 1).",
+  "quelle": "Oö. Glücksspielautomatengesetz §§ 21, 22 (RIS LOO40011206, LOO40011207)",
+  "land": "Oberösterreich"
+ },
+ {
   "name": "Landesumlage (Oberösterreich)",
   "gruppe": "Landesabgaben",
   "land": "Oberösterreich",
@@ -3340,8 +3435,10 @@
    }
   ],
   "satz": "für den Betrieb von Spielapparaten höchstens 69 Euro je Apparat für jeden angefangenen Kalendermonat, in Betriebsstätten mit mehr als acht Apparaten höchstens 103 Euro je Apparat (§ 2 Abs 1); für den Betrieb von Wettterminals höchstens 343 Euro je Apparat für jeden angefangenen Kalendermonat (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "hoechstOoeSpielapparat",
   "anmerkung": "Das Gesetz ermächtigt die Gemeinden zur Abgabe für den Betrieb von Spielapparaten an frei zugänglichen Orten und von Wettterminals (§ 1 Abs 1).",
   "quelle": "Oö. LustbG 2015 §§ 1, 2 (RIS LOO40016942, LOO40026446)"
  },
@@ -3468,10 +3565,32 @@
    }
   ],
   "satz": "150 % der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Zuschlag gilt für elektronische Lotterien über Video-Lotterie-Terminals, an denen die Teilnahme vom Bundesland Salzburg aus erfolgt.",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
+  "anmerkung": "Der Zuschlag gilt für elektronische Lotterien über Video-Lotterie-Terminals, an denen die Teilnahme vom Bundesland Salzburg aus erfolgt. Für Glücksspielautomaten in Automatensalons gilt § 66 Salzburger Glücksspielautomatengesetz 2026 mit ebenfalls 150 %.",
   "quelle": "Sbg. VLT-ZuschlagsabgabeG § 1 (RIS LSB40030492)"
+ },
+ {
+  "name": "Zuschlag zur Bundesautomatenabgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Salzburg (§ 66 Salzburger Glücksspielautomatengesetz 2026)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. GSpAutG 2026",
+    "norm": "§ 66",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029812/LSB40029812.html"
+   }
+  ],
+  "satz": "150 % des auf das Bundesland Salzburg entfallenden Aufkommens aus der Stammabgabe des Bundes (§ 66) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
+  "anmerkung": "Der Zuschlag gilt für Ausspielungen mit Glücksspielautomaten in Automatensalons; für Video-Lotterie-Terminals gilt das Salzburger VLT-Zuschlagsabgabegesetz.",
+  "quelle": "Salzburger Glücksspielautomatengesetz 2026 § 66 (RIS LSB40029812)",
+  "land": "Salzburg"
  },
  {
   "name": "Landes-Rundfunkabgabe (Salzburg)",
@@ -3780,9 +3899,11 @@
    }
   ],
   "satz": "350 Euro je Wettterminal und Kalendermonat (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe ist für das Aufstellen oder den Betrieb von Wettterminals nach dem Steiermärkischen Wettengesetz 2018 zu entrichten (§ 1).",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "satzStmk",
+  "anmerkung": "Die Abgabe ist für das Aufstellen oder den Betrieb von Wettterminals nach dem Steiermärkischen Wettengesetz 2018 zu entrichten (§ 1). Bis 31. 8. 2026 175 Euro; die jährliche Inflationsanpassung (§ 3 Abs 2) ist nicht modelliert.",
   "quelle": "Stmk. WtAG 2018 §§ 1, 3 (RIS LST40022246, LST40036623)"
  },
  {
@@ -3798,8 +3919,10 @@
    }
   ],
   "satz": "150 % der Bundesabgabe (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
   "anmerkung": "Der Zuschlag gilt für Ausspielungen mit Glücksspielautomaten und über Video-Lotterie-Terminals, an denen die Teilnahme vom Gebiet der Steiermark aus erfolgt.",
   "quelle": "Stmk. BA-VLT-ZuschlagsG § 1 (RIS LST40019466)"
  },
@@ -4082,8 +4205,10 @@
    }
   ],
   "satz": "150 v. H. der Stammabgabe des Bundes (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "zuschlagLage",
   "anmerkung": "Der Ertrag wird zwischen Land und Gemeinden im Verhältnis 75 v. H. zu 25 v. H. geteilt (§ 2 Abs 1).",
   "quelle": "Tir. ZuschlagsabgabeG §§ 1, 2 (RIS LTI40039464, LTI40039465)"
  },
@@ -4298,6 +4423,31 @@
   "quelle": "Vbg. NaturschutzG §§ 12, 13 (RIS LVB40006403, LVB40038792)"
  },
  {
+  "name": "Wettterminal- und Glücksspielgeräteabgabe (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "erhebung": "Land Vorarlberg (§ 1 Wettterminal- und Glücksspielgeräteabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. WGAG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041056/LVB40041056.html"
+   },
+   {
+    "kurz": "Vbg. WGAG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041059/LVB40041059.html"
+   }
+  ],
+  "satz": "700 Euro je Wettterminal und 1.000 Euro je Glücksspielgerät für jeden angefangenen Kalendermonat (§ 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "satzVbgLand",
+  "anmerkung": "Die Abgabe trifft das Aufstellen oder den Betrieb von Wettterminals und Glücksspielgeräten; abgabepflichtig ist, wer eine Bewilligung nach dem Wettengesetz hat oder haben müsste, bei Glücksspielgeräten, wer eine Konzession nach §§ 14 oder 21 GSpG haben müsste (§ 3). Konzessionäre sind befreit (§ 2).",
+  "quelle": "Vorarlberger Wettterminal- und Glücksspielgeräteabgabegesetz §§ 1 bis 4 (RIS LVB40041056, LVB40041059)",
+  "land": "Vorarlberg"
+ },
+ {
   "name": "Landesumlage (Vorarlberg)",
   "gruppe": "Landesabgaben",
   "land": "Vorarlberg",
@@ -4379,8 +4529,10 @@
    }
   ],
   "satz": "für jedes Wettterminal höchstens 700 Euro und für jedes Glücksspielgerät höchstens 1.000 Euro im Kalendermonat (§ 6) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "hoechstVbgWettterminal",
   "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Lustbarkeitsabgaben als Vergnügungssteuer und sind überdies berechtigt, für das Aufstellen oder den Betrieb von Wettterminals und Glücksspielgeräten eine Steuer zu erheben (§ 1 Abs 1).",
   "quelle": "Vbg. GemeindevergnügungssteuerG §§ 1, 6 (RIS LVB40041069, LVB40041074)"
  },
@@ -4512,9 +4664,11 @@
    }
   ],
   "satz": "525 Euro je Wettterminal und begonnenem Kalendermonat; der Magistrat passt den Betrag nach einem Index an (§ 3 Abs 1 und 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe trifft das Halten von Wettterminals im Gebiet der Stadt Wien (§ 1).",
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "satzWienWettterminal",
+  "anmerkung": "Die Abgabe trifft das Halten von Wettterminals im Gebiet der Stadt Wien (§ 1). Die Valorisierung nach dem Verbraucherpreisindex (§ 3 Abs 2 und 3) ist nicht modelliert.",
   "quelle": "Wr. WettterminalabgabeG §§ 1, 3 (RIS LWI40011192, LWI40018000)"
  },
  {
@@ -4530,8 +4684,10 @@
    }
   ],
   "satz": "1.400 Euro je Apparat und begonnenem Kalendermonat (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GSpG/Landesabgaben.lean"
+  ],
+  "satzname": "satzWienAutomat",
   "anmerkung": "Die Steuer trifft das Halten von Spielapparaten mit Geld- oder Warengewinn, für die keine Bewilligung oder Konzession nach dem Glücksspielgesetz erteilt wurde (§ 1).",
   "quelle": "Wr. GlücksspielautomatenabgabeG § 1 (RIS LWI40011485)"
  },

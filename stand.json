@@ -4975,6 +4975,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ],
@@ -15781,12 +15783,17 @@
       "nummer": "33",
       "dokumentnummer": "NOR40273691",
       "dateien": [
+        "AustrianLawLean/Faelle/Mietshaus.lean",
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
         "AustrianLawLean/GebG/Mietvertrag.lean",
-        "AustrianLawLean/Faelle/Mietshaus.lean"
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
       ],
       "notiz": "nur Tarifpost 5 zitiert; ab 2028-01-01 NOR40273692 (Tarifpost 5 gleich, nur Anmeldung elektronisch)",
       "bekannt": [
         "NOR40273692"
+      ],
+      "historisch": [
+        "NOR40254883"
       ]
     },
     {
@@ -19365,6 +19372,8 @@
       "dateien": [
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean",
         "AustrianLawLean/KfzStG/Berechnung.lean",
         "AustrianLawLean/KfzStG/Steuersatz.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean",
@@ -20143,6 +20152,8 @@
       "nummer": "15",
       "dokumentnummer": "NOR40258543",
       "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -21965,6 +21976,393 @@
         "AustrianLawLean/VersStG/Kraftraeder.lean"
       ],
       "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40269942",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean",
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "historisch": [
+        "NOR40217920",
+        "NOR40269944"
+      ],
+      "notiz": "Fassung ab 1.1.2026 (Abs 1 17,5 vH, Abs 2 45 vH, Abs 3 30 vH, Abs 4 11 vH, Abs 6 Befreiungen, Abs 7 Verwaltungskostenbeitrag); Altfassungen für die Entstehung der Abgabenschuld davor (§ 60 Abs 47)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40217921",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ],
+      "notiz": "Abs 1 bis 3 (12 vH, 5 vH gemeinnützig, Gewinnspiele 5 vH mit Bagatelle von 500 Euro)"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40217922",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Abgabenschuld.lean"
+      ],
+      "notiz": "Schuldner, Haftung (Abs 4), Vermittler (Abs 5), Fälligkeit am 20. des Folgemonats"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40279918",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ],
+      "notiz": "Abs 47: Fassung nach dem Zeitpunkt der Entstehung der Abgabenschuld"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40269941",
+      "dateien": [
+        "AustrianLawLean/GSpG/Abgabenschuld.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean"
+      ],
+      "historisch": [
+        "NOR40248331"
+      ],
+      "notiz": "Konzessionsabgabe (Lotto 18,5 und 27,5 vH, elektronische Lotterien 45 vH) ab 1.7.2025"
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40217904",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ],
+      "notiz": "Spielbankabgabe (30 vH der Jahresbruttospieleinnahmen je Betrieb, Abzug Sonderjetons oder Besuchsbetrag)"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40124242",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 5: Entstehung der Gebührenschuld bei Wetten"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40130701",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 3: Gebührenschuldner bei Wetten"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40218848",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 2: Gebührenerhöhung trifft die Wettgebühr nicht"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40281471",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
+      ],
+      "notiz": "Abs 51 und 53: Inkrafttreten der Sätze und der elektronischen Abrechnung"
+    },
+    {
+      "kurz": "Wr BA-VLT-ZuschlagsabgabenG",
+      "land": "Wien",
+      "gesetzesnummer": "20000124",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002425",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    },
+    {
+      "kurz": "WWAG",
+      "land": "Wien",
+      "gesetzesnummer": "20000514",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40018000",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Wettterminal 525 Euro je Terminal und Kalendermonat ab 1.3.2026"
+    },
+    {
+      "kurz": "Wr GlücksspielautomatenabgabeG",
+      "land": "Wien",
+      "gesetzesnummer": "20000130",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40011485",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "1 400 Euro je Apparat ohne Bewilligung und Kalendermonat"
+    },
+    {
+      "kurz": "Bgld BA-VLT-Zuschlag",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000810",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40011472",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    },
+    {
+      "kurz": "Bgld BA-VLT-Zuschlag",
+      "land": "Burgenland",
+      "gesetzesnummer": "20000810",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40011473",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 50 zu 50"
+    },
+    {
+      "kurz": "K-WZG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020913",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 v. H."
+    },
+    {
+      "kurz": "K-WZG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009808",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 70 zu 30"
+    },
+    {
+      "kurz": "Stmk BA-VLT-ZuschlagsG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001272",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40019466",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 %"
+    },
+    {
+      "kurz": "StWtAG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001419",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40036623",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "350 Euro je Wettterminal und Kalendermonat ab 1.9.2026",
+      "historisch": [
+        "LST40022248"
+      ]
+    },
+    {
+      "kurz": "Tiroler ZuschlagsabgabeG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000464",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40039464",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 v. H."
+    },
+    {
+      "kurz": "Tiroler ZuschlagsabgabeG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000464",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40039465",
+      "dateien": [
+        "AustrianLawLean/Faelle/Wettanbieter.lean",
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 75 zu 25"
+    },
+    {
+      "kurz": "Tiroler VergnügungssteuerG 2017",
+      "land": "Tirol",
+      "gesetzesnummer": "20000687",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40044611",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Abs 4 bis 6: Höchstsätze der Gemeinden; „ab drei Geräten“ als Lesart"
+    },
+    {
+      "kurz": "NÖ SpielautomatenG 2011",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40005222",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Landeszuschlag 150 %"
+    },
+    {
+      "kurz": "NÖ SpielautomatenG 2011",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40039522",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung Land und Gemeinden; Anteile durch Verordnung"
+    },
+    {
+      "kurz": "Oö. GSpAutG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000641",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40011206",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Landeszuschlag 150 %"
+    },
+    {
+      "kurz": "Oö. GSpAutG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000641",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40011207",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Teilung 60 zu 40"
+    },
+    {
+      "kurz": "Oö. LAbgG 2015",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000841",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40026446",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Höchstsätze: Spielapparat 69 und 103 Euro, Wettterminal 343 Euro"
+    },
+    {
+      "kurz": "S. GSpAutG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001565",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LSB40029812",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 % für Automaten in Automatensalons"
+    },
+    {
+      "kurz": "Sbg VLT-ZuschlagsabgabeG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000742",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030492",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Zuschlag 150 % für VLT"
+    },
+    {
+      "kurz": "WGAG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20001608",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40041059",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "700 Euro je Wettterminal, 1 000 Euro je Glücksspielgerät und Kalendermonat"
+    },
+    {
+      "kurz": "Vbg GemeindevergnügungssteuerG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000348",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40041074",
+      "dateien": [
+        "AustrianLawLean/GSpG/Landesabgaben.lean"
+      ],
+      "notiz": "Höchstsätze 700 und 1 000 Euro der Gemeinden"
     }
   ],
   "judikatur": [
@@ -26416,6 +26814,48 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/VersStG/Steuerschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GSpG/Konzessionsabgabe.lean",
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Abgabenschuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSpG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSpG/Spielbankabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG 1957 §33 TP17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Wettgebuehr.lean"
       ]
     }
   ],
