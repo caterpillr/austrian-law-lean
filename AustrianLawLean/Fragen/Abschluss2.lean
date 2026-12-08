@@ -17,8 +17,9 @@ open AustrianLawLean.Abgaben.Lebenslage AustrianLawLean.Faelle.Abgabenjahr
 
 /-- **Frage:** Treffen einen Haushalt ohne Pkw Mineralölsteuer, CO2-Bepreisung, motorbezogene Versicherungssteuer,
     NoVA, Parkabgabe oder Vignette?
-    **Antwort:** Nein: Im Modell hängen Tankfüllung, Kauf, Parken und Vignette am Pkw des Haushalts; ohne Pkw steht keine dieser sechs
-    Abgaben in der Liste (kein Mietwagen und keine Fahrten im Pkw anderer im Modell). Die Familie des Falls (erfundene Zahlen) hat ohne Pkw 6.045,47 Euro
+    **Antwort:** Im Modell nein (Modellfolge, keine Rechtsaussage): Tankfüllung, Kauf, Parken und Vignette hängen am Pkw des Haushalts;
+    ohne Pkw steht keine dieser sechs Abgaben in der Liste. Ein Mietwagen, ein Carsharing-Fahrzeug oder ein fremder Pkw sind nicht
+    modelliert, dafür könnten dieselben Abgaben anfallen. Die Familie des Falls (erfundene Zahlen) hat ohne Pkw 6.045,47 Euro
     berechenbare Abgaben statt 6.690,01 Euro, und ihre Versicherungssteuer sinkt von 112 Euro auf 46 Euro (die Haftpflicht fällt weg). -/
 theorem frage_ohne_pkw :
     (∀ n ∈ kfzAbgaben, n ∉ namen familieOhnePkw) ∧
@@ -32,9 +33,10 @@ theorem frage_ohne_pkw :
 /-! ## Die Jahresvignette 2027 -/
 
 /-- **Frage:** Kostet die Jahresvignette 2027 (erster Gültigkeitstag 1. Dezember 2026) so viel wie die für 2026?
-    **Antwort:** Nein, und im Modell hat sie keinen Preis: Die Vignettenpreisverordnung für 2026 ist im RIS (Stand 7. 12. 2026)
-    nicht kundgemacht, die Liste sagt `nichtBerechenbar` (nicht gelesen), nicht den Vorjahrespreis. Die Jahresvignette 2026 kostet im Modell 106,80 Euro
-    (Vignettenpreisverordnung 2025). Ob der Preis 2027 höher oder gleich ist, sagt das Modell nicht. -/
+    **Antwort:** Das sagt das Modell nicht: Die Jahresvignette 2027 hat im Modell keinen Preis, weil die Vignettenpreisverordnung für 2026
+    im RIS (Stand 7. 12. 2026) nicht kundgemacht ist; die Liste sagt `nichtBerechenbar` (nicht gelesen), nicht den Vorjahrespreis.
+    Die Jahresvignette 2026 kostet im Modell 106,80 Euro (Vignettenpreisverordnung 2025). Ob der Preis 2027 höher, gleich oder
+    niedriger ist, ist offen. -/
 theorem frage_vignette_2027 :
     betrag .vignette familie = .cent 10680 ∧
     betrag .vignette familie2027 = .nichtBerechenbar .satzNichtGelesen := by
@@ -55,9 +57,10 @@ theorem frage_mieter_summe :
 /-! ## Die Umsatzsteuer auf Mineralölsteuer und CO2-Kosten -/
 
 /-- **Frage:** Fällt beim Tanken die Umsatzsteuer nur auf den Produktpreis an?
-    **Antwort:** Nein: Entgelt im Sinn der Umsatzsteuer ist auch das, was der Leistungsempfänger für Mineralölsteuer und CO2-Kosten zahlt
-    (§ 4 Abs 1 UStG); bei 40 Litern Benzin zu 30 Euro Produktpreis sind es 10,71 Euro Umsatzsteuer statt 6 Euro. Die Umsatzsteuer
-    trifft also Abgaben mit. -/
+    **Antwort:** Im Modell nein: Es nimmt an, dass Mineralölsteuer und CO2-Kosten im Literpreis weitergegeben werden und der Umsatzsteuer
+    unterliegen (Annahme 1 im Dateikopf von `NEHG.Literpreis`; Entgelt ist nach § 4 Abs 1 UStG alles, was der
+    Leistungsempfänger aufwendet). Bei 40 Litern Benzin zu 30 Euro Produktpreis sind es 10,71 Euro Umsatzsteuer statt 6 Euro, wenn die
+    Verordnung nach § 5aa Preisgesetz erlassen ist (`fuellung`). -/
 theorem frage_ust_beim_tanken :
     UStG.Steuersatz.steuer .normal fuellung.produktCent = 600 ∧
     NEHG.Literpreis.ustCent fuellung = 1071 := by
@@ -69,9 +72,9 @@ theorem frage_ust_beim_tanken :
     **Antwort:** Nein: Tarif und Absetzbeträge liegen im Modell nur für 2026 und 2027 vor; für ein anderes Kalenderjahr steht in der Liste
     `nichtBerechenbar` (nicht gelesen), nicht null und nicht der Wert von 2027. -/
 theorem frage_lohnsteuer_2028 :
-    betrag .lohnsteuer familie = .cent 487700 ∧
-    betrag .lohnsteuer familie2027 = .cent 475400 ∧
-    betrag .lohnsteuer { familie with jahr := 2028 } = .nichtBerechenbar .satzNichtGelesen := by
+    betrag .lohnsteuerJahresrechnung familie = .cent 487700 ∧
+    betrag .lohnsteuerJahresrechnung familie2027 = .cent 475400 ∧
+    betrag .lohnsteuerJahresrechnung { familie with jahr := 2028 } = .nichtBerechenbar .satzNichtGelesen := by
   decide
 
 end AustrianLawLean.Fragen.Abschluss2

@@ -18,7 +18,8 @@ Kind (9 Jahre), alle mit Hauptwohnsitz an der Adresse. Eine Person arbeitet nich
 * verbraucht 150 Kubikmeter Wasser (Gebühr 2 Euro je Kubikmeter, eingegeben) und 3 500 kWh Strom für
   1 000 Euro ohne Abgabe,
 * fährt einen Pkw (Erstzulassung 2024, 90 kW, 120 g/km CO2, 12 Monate haftpflichtversichert, Prämie 600 Euro ohne
-  motorbezogene Steuer), tankt im Juni einmal 40 Liter Benzin (Produktpreis 30 Euro), parkt 10 Stunden in der
+  motorbezogene Steuer), tankt im Juni einmal 40 Liter Benzin (Produktpreis 30 Euro, die Verordnung nach § 5aa Preisgesetz
+  ist erlassen, `fuellung`), parkt 10 Stunden in der
   Kurzparkzone (Satz 1 Euro je Viertelstunde, eingegeben) und kauft die Jahresvignette 2026,
 * beantragt einen Reisepass.
 
@@ -40,10 +41,12 @@ Was trifft die Familie an Abgaben, und was weiß das Modell nicht?
   Annahme 3) sind es 6 690,01 Euro (alle Posten), 5 901,51 Euro (nur die vom Haushalt selbst geschuldeten), 5 946,21
   Euro (nur die laufenden) und 5 642,71 Euro (laufende und selbst geschuldete). Das Gesetz sagt nicht, welche Summe
   gemeint ist.
-* **Das Kalenderjahr entscheidet (`lohnsteuer_2026_2027`, `vignette_2027`, `lohnsteuer_2028`):** Dieselbe Familie
-  zahlt 2027 weniger Steuer (4 754 Euro statt 4 877 Euro). Die Jahresvignette 2027 (gültig ab 1. 12. 2026) hat im
-  Modell keinen Preis, die Vignettenpreisverordnung für 2026 ist im RIS nicht kundgemacht: `nichtBerechenbar`, nicht
-  der Vorjahrespreis. Für 2028 liegen Tarif und Absetzbeträge nicht vor.
+* **Das Kalenderjahr entscheidet (`lohnsteuer_2026_2027`, `abgaben_2026_2027`, `vignette_2027`, `lohnsteuer_2028`):** Dieselbe
+  Familie (mit den Daten der Vorgänge im Juni 2027, `familie2027`) zahlt 2027 weniger Lohnsteuer (4 754 Euro statt 4 877 Euro),
+  aber mehr Elektrizitätsabgabe (52,50 statt 3,50 Euro) und mehr Mineralölsteuer (19,28 statt 18,60 Euro); die berechenbaren
+  Posten ergeben ohne Vignette 6 519,83 Euro statt 6 583,21 Euro. Die Jahresvignette 2027 (gültig ab 1. 12. 2026) hat im Modell
+  keinen Preis, die Vignettenpreisverordnung für 2026 ist im RIS nicht kundgemacht: `nichtBerechenbar`, nicht der
+  Vorjahrespreis. Für 2028 liegen Tarif und Absetzbeträge nicht vor.
 * **Ohne Pkw (`ohne_pkw`):** Hat die Familie keinen Pkw, fallen die Kfz-Abgaben weg (hier fünf, die NoVA hat die Familie nicht)
   (`Lebenslage.ohne_pkw_keine_kfz_abgaben`); die Summe der berechenbaren Posten sinkt auf 6 045,47 Euro, die
   Versicherungssteuer auf die der beiden anderen Versicherungen.
@@ -62,9 +65,12 @@ namespace AustrianLawLean.Faelle.Abgabenjahr
 
 open AustrianLawLean.Abgaben.Lebenslage AustrianLawLean.Grundlagen AustrianLawLean
 
-/-- Die Tankfüllung: 40 Liter Benzin im Juni 2026, Produktpreis 30 Euro. -/
+/-- Die Tankfüllung: 40 Liter Benzin im Juni 2026, Produktpreis 30 Euro. Angenommen (Eingabe): Die Verordnung nach § 5aa
+    Preisgesetz ist für den Juni 2026 erlassen, es gilt also der Satz der Treibstoffpreisabfederungsverordnung (465 Euro je
+    1 000 Liter, `MinStG.Steuersaetze.abfederung`); ohne sie wären es 482 Euro je 1 000 Liter (19,28 Euro statt 18,60 Euro). -/
 def fuellung : NEHG.Literpreis.Tankfuellung :=
-  { jahr := 2026, monat := 6, ware := .benzinZ1, beschaffenheit := ⟨100, 10, true⟩, liter := 40, produktCent := 3000 }
+  { jahr := 2026, monat := 6, ware := .benzinZ1, beschaffenheit := ⟨100, 10, true⟩, liter := 40, produktCent := 3000,
+    preisgesetzVerordnung := true }
 
 /-- Der Pkw der Familie. -/
 def pkw : Kfz :=
@@ -95,7 +101,7 @@ def familie : Lebenslage :=
 /-- Die Namen der Liste: 15 Abgaben. -/
 theorem liste_familie :
     namen familie =
-      [.lohnsteuer, .umsatzsteuer, .mineraloelsteuer, .co2Bepreisung, .versicherungssteuer,
+      [.lohnsteuerJahresrechnung, .umsatzsteuer, .mineraloelsteuer, .co2Bepreisung, .versicherungssteuer,
        .motorbezogeneVersicherungssteuer, .grundsteuer, .hundeabgabe, .wasserbezugsgebuehr, .abfallgebuehr,
        .orfBeitrag, .parkabgabe, .vignette, .reisedokumentgebuehr, .elektrizitaetsabgabe] := by
   decide
@@ -128,13 +134,33 @@ theorem lesarten_familie :
       [669001, 590151, 594621, 564271] := by
   decide
 
-/-- Die Lebenslage im Jahr 2027 (sonst gleich). -/
+/-- Die Tankfüllung im Juni 2027 (sonst gleich; für 2027 gibt es keine Verordnung nach § 64 MinStG, es gilt der Grundsatz). -/
+def fuellung2027 : NEHG.Literpreis.Tankfuellung := { fuellung with jahr := 2027 }
+
+/-- Die Lebenslage im Jahr 2027: Kalenderjahr, Vignette (gültig ab 1. 12. 2026) **und** die Daten der Vorgänge (Tankfüllung und
+    Stromlieferung im Juni 2027) umgestellt, sonst gleich. Bliebe der Strom bei Juni 2026, rechnete die Liste weiter mit dem
+    Satz von 2026 (Annahme 1 von `Abgaben.Lebenslage`). -/
 def familie2027 : Lebenslage :=
-  { familie with jahr := 2027, pkw := some { pkw with vignette := some (BStMG.Vignette.jahresvignette 2027) } }
+  { familie with
+    jahr := 2027
+    strom := familie.strom.map fun s => { s with zeitpunkt := ⟨2027, 6⟩ }
+    pkw := some { pkw with tankfuellungen := [fuellung2027], vignette := some (BStMG.Vignette.jahresvignette 2027) } }
 
 /-- Dieselbe Familie zahlt 2027 weniger Lohnsteuer (4 754 Euro statt 4 877 Euro). -/
 theorem lohnsteuer_2026_2027 :
-    betrag .lohnsteuer familie = .cent 487700 ∧ betrag .lohnsteuer familie2027 = .cent 475400 := by
+    betrag .lohnsteuerJahresrechnung familie = .cent 487700 ∧ betrag .lohnsteuerJahresrechnung familie2027 = .cent 475400 := by
+  decide
+
+/-- Dieselbe Familie zahlt 2027 weniger Lohnsteuer, aber mehr Elektrizitätsabgabe (52,50 Euro statt 3,50 Euro: ab 1. 1. 2027
+    wieder 0,015 Euro je kWh) und mehr Mineralölsteuer (19,28 Euro statt 18,60 Euro: der Grundsatz von 482 Euro je 1 000 Liter
+    statt der Abfederung von 465 Euro); die CO2-Kosten bleiben (55 Euro je Tonne). Die Summe der berechenbaren Posten ist 2027
+    6 519,83 Euro (ohne die Vignette, die 2027 keinen Preis hat), 2026 ohne Vignette 6 583,21 Euro (mit Vignette 6 690,01 Euro). -/
+theorem abgaben_2026_2027 :
+    betrag .elektrizitaetsabgabe familie = .cent 350 ∧ betrag .elektrizitaetsabgabe familie2027 = .cent 5250 ∧
+    betrag .mineraloelsteuer familie = .cent 1860 ∧ betrag .mineraloelsteuer familie2027 = .cent 1928 ∧
+    betrag .co2Bepreisung familie = .cent 499 ∧ betrag .co2Bepreisung familie2027 = .cent 499 ∧
+    summeBekannt (abgaben familie2027) = 651983 ∧
+    summeBekannt (abgaben { familie with pkw := some { pkw with vignette := none } }) = 658321 := by
   decide
 
 /-- Die Jahresvignette 2027 (erster Gültigkeitstag 1. 12. 2026) hat keine Preisgrundlage. -/
@@ -143,7 +169,7 @@ theorem vignette_2027 : betrag .vignette familie2027 = .nichtBerechenbar .satzNi
 
 /-- Für das Jahr 2028 liegen Tarif und Absetzbeträge nicht vor. -/
 theorem lohnsteuer_2028 :
-    betrag .lohnsteuer { familie with jahr := 2028 } = .nichtBerechenbar .satzNichtGelesen := by
+    betrag .lohnsteuerJahresrechnung { familie with jahr := 2028 } = .nichtBerechenbar .satzNichtGelesen := by
   decide
 
 /-- Die Familie ohne Pkw. -/

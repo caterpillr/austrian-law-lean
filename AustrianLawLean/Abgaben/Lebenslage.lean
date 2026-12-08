@@ -34,10 +34,11 @@ steht nur, welche Funktion für welche Abgabe aufgerufen wird.
 
 ## Die 20 Abgaben der Liste (Name, Modul, Funktion, Zeile in `site/steuern.json`)
 
-* `Name.lohnsteuer`: `EStG.Lohnsteuer.rechne` (Zeile „Lohnsteuer“), nur Kalenderjahre 2026 und 2027 (Tarif,
+* `Name.lohnsteuerJahresrechnung`: `EStG.Lohnsteuer.rechne` (Zeile „Lohnsteuer“), nur Kalenderjahre 2026 und 2027 (Tarif,
   Absetzbeträge und Werte sind für diese Jahre angelegt). Das ist die Jahresrechnung der
   Arbeitnehmerveranlagung (Steuer des Jahres auf volle Euro gerundet), nicht die monatlich einbehaltene
-  Lohnsteuer; eine Gutschrift (negative Steuer) zählt als null Cent, die Liste kennt keine negative Abgabe.
+  Lohnsteuer (darum der Name); eine Gutschrift (negative Steuer) zählt als null Cent (**Lesart**, `lohnsteuer_gutschrift_null`):
+  Die Liste kennt keine negative Abgabe, eine Erstattung mindert die Summe nicht.
 * `Name.umsatzsteuer`: `UStG.Steuersatz.steuerAusBrutto` (Einkäufe im Inland, Brutto als Eingabe),
   `NEHG.Literpreis.ustCent` (Kraftstoff), Umsatzsteuer auf Strom und Gas (Zeile „Umsatzsteuer“).
 * `Name.mineraloelsteuer`: `NEHG.Literpreis.moestCent`; `Name.co2Bepreisung`: `NEHG.Literpreis.co2Cent`.
@@ -71,20 +72,25 @@ Abgaben treffen mich?“ als Frage gibt es keine Entscheidung.
 ## Befunde
 
 * **Nichts aus einem Satz, der nicht gelesen ist (`vignette_ab_dezember_2026`, `lohnsteuer_andere_jahre`,
-  `hund_vorarlberg`):** Wo das RIS (7. 12. 2026) keinen Satz hergibt, steht in der Liste
-  `Betrag.nichtBerechenbar`, nie eine Null und nie ein hochgerechneter Wert: bei einer Vignette mit erstem
-  Gültigkeitstag ab dem 1. 12. 2026 (die Vignettenpreisverordnung für 2026 ist nicht kundgemacht; die Grenze
-  nach unten, `betrag_ohne_gelesenen_satz`), bei der Lohnsteuer für ein Kalenderjahr außer 2026 und 2027 und bei
-  der Hundeabgabe in Vorarlberg (kein Landesgesetz gefunden; für Salzburg das Modul ebenso,
-  `GemeindeAbg.Hundeabgabe`). „Nicht gefunden“ heißt nicht „gibt es nicht“.
+  `hund_vorarlberg`, `nova_vor_2022`, `zoll_ohne_rechtslage`, `co2_nur_modellierte_ware`):** Wo das RIS (7. 12. 2026) keinen Satz
+  hergibt, steht in der Liste `Betrag.nichtBerechenbar`, nie eine Null und nie ein hochgerechneter Wert: bei einer Vignette
+  mit erstem Gültigkeitstag ab dem 1. 12. 2026 (die Vignettenpreisverordnung für 2026 ist nicht kundgemacht; die Grenze
+  nach unten, `vignette_preisgrundlage_grenzen`), bei der Lohnsteuer für ein Kalenderjahr außer 2026 und 2027, bei der
+  Hundeabgabe in Vorarlberg (kein Landesgesetz gefunden; für Salzburg das Modul ebenso, `GemeindeAbg.Hundeabgabe`), bei der
+  NoVA für ein Kalenderjahr vor 2022, beim Zoll und der Einfuhrumsatzsteuer einer Einfuhr ab Juli 2028 (die Rechtslage nach der
+  Pauschale ist im Modul `Einfuhr.Zoll` nur eine Annahme) und bei CO2-Kosten für Waren, die `NEHG.Literpreis` nicht kennt.
+  „Nicht gefunden“ heißt nicht „gibt es nicht“. Wo ein Modul einen Fall nicht modelliert, steht ebenso `nichtBerechenbar`, nicht
+  null: die Befreiungen der Wiener Hundeabgabe und Ortstaxe und der Wiener Parkometerabgabe (`hund_wien_befreiung`).
 * **Eine Summe ist nur vollständig, wenn jeder Posten berechenbar ist (`summeBetrag_cent_iff`):** Ein einziger
   Posten ohne Betrag macht die Summe der Liste zu „nicht berechenbar“; die Summe der berechenbaren Posten
   (`summeBekannt`) ist dann eine untere Schranke, kein Gesamtergebnis.
-* **Ohne Pkw keine Kfz-Abgaben (`ohne_pkw_keine_kfz_abgaben`):** Hat die Lebenslage keinen Pkw, steht keine der
+* **Ohne Pkw keine Kfz-Abgaben (`ohne_pkw_keine_kfz_abgaben`, Modellfolge):** Hat die Lebenslage keinen Pkw, steht keine der
   Abgaben Mineralölsteuer, CO2-Bepreisung, motorbezogene Versicherungssteuer, NoVA, Parkabgabe und Vignette in
-  der Liste (im Modell hängen Tankfüllungen, Parken und Vignette am Pkw).
-* **Der Mieter hat nie eine vollständige Liste (`mieter_nie_vollstaendig`):** Die Grundsteuer steht in seiner Liste,
-  ihr Betrag ist mangels Einheitswert und Hebesatz des Hauses `nichtBerechenbar`.
+  der Liste (im Modell hängen Tankfüllungen, Parken und Vignette am Pkw). Das heißt nicht, dass ein Haushalt ohne Pkw nie
+  Mineralölsteuer oder CO2-Kosten trägt (Heizöl, Flüssiggas, Treibstoff im Preis anderer Waren sind nicht modelliert).
+* **Der Mieter hat im Modell nie eine vollständige Liste (`mieter_nie_vollstaendig`):** Die Grundsteuer steht in seiner
+  Liste, ihr Betrag ist mangels Einheitswert und Hebesatz des Hauses `nichtBerechenbar`. Das ist eine Folge des Aufbaus der
+  Lebenslage (Modellfolge), keine Aussage, dass ein Mieter keine Grundsteuer zahlt.
 * **Die Lesart bestimmt, was „treffen mich“ zählt (`lesart_nur_laufende_le`, `lesart_geschuldete_le`):** Die
   Summe nur der laufenden Abgaben und die der vom Haushalt selbst geschuldeten sind nie höher als die Summe aller
   Posten der Liste; welche Summe gemeint ist, sagt das Gesetz nicht, es ist eine Lesart (Dateikopf, Annahme 3).
@@ -99,7 +105,12 @@ Abgaben treffen mich?“ als Frage gibt es keine Entscheidung.
 Sätze der Gemeinden (Hundeabgabe, Wasser, Abfall, Parken) sind Eingaben der Lebenslage. Fehlt eine Eingabe, steht
 in der Liste `Grund.eingabeFehlt`, nicht null. Kalenderjahr der Lebenslage (`jahr`): bestimmt den Tarif der
 Lohnsteuer, die Fassung der Wiener Hundeabgabe (bis und ab 1. 1. 2027), die NoVA-Werte und den Rahmen der
-Parkabgaben.
+Parkabgaben. **Die übrigen Vorgänge tragen ihr eigenes Datum** (Tankfüllung, Strom, Gas, Urlaub, Bestellung, Vignette)
+und der Satz richtet sich nach diesem Datum, nicht nach `jahr`; die Liste prüft nicht, dass es im Kalenderjahr der Lebenslage
+liegt. Wer die Lebenslage auf ein anderes Jahr umstellt, muss die Daten dieser Vorgänge mitnehmen (`Faelle.Abgabenjahr.familie2027`).
+Die Altwerte der NoVA (§ 6 Abs 7 letzter Satz NoVAG: Vertrag vor dem 1. Dezember, Lieferung vor dem 1. April des
+Folgejahres) sind nicht vorgesehen: Die NoVA wird mit den Werten von `jahr` gerechnet. Voreinstellungen mit `true` hat die Lebenslage nicht; auch die
+Verordnung nach § 5aa Preisgesetz ist je Tankfüllung eine Eingabe (`NEHG.Literpreis.Tankfuellung.preisgesetzVerordnung`).
 
 **Annahme 2 (Überwälzung):** `Schuldner.imPreisUeberwaelzt` heißt: Gesetzlich schuldet ein anderer die Abgabe (der
 Unternehmer die Umsatzsteuer, der Händler die NoVA, der Steuerlagerinhaber die Mineralölsteuer, der Lieferer die
@@ -130,7 +141,8 @@ Siehe `nichtModelliert` (Zeilen von `site/steuern.json` ohne Modul, die einen Ha
 vom ORF-Beitrag), Zeiträume ohne Haftpflichtversicherung (dann Kraftfahrzeugsteuer, `KfzStG`), Zahlungsfristen,
 Säumniszuschläge, Strafen, Rundung der Gesamtsumme, Abgaben der Arbeitgeberseite, Umsatzsteuer auf den Fahrzeugkauf
 (als Einkauf mit Brutto einzugeben), Verbrauchsteuern auf Tabak und Alkohol (`TabStG`, `AlkStG`) und Abgaben auf
-Kapitalerträge.
+Kapitalerträge. Mineralölsteuer und CO2-Kosten für Heizöl und Flüssiggas, für Heizen mit Erdgas (CO2-Bepreisung) und
+für Treibstoff, der im Preis anderer Waren steckt; Fahrten ohne eigenen Pkw (Mietwagen, Carsharing).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -159,7 +171,8 @@ def landVon : Bundesland → Land
 
 /-- Warum die Liste keinen Betrag nennt. -/
 inductive Grund where
-  /-- Eine Eingabe der Lebenslage fehlt (Gemeindesatz, Verbrauch, Hebesatz, Einheitswert). -/
+  /-- Eine Eingabe der Lebenslage fehlt oder ist unbrauchbar (Gemeindesatz, Verbrauch, Hebesatz, Einheitswert,
+      Zeiteinheit des Tarifs null). -/
   | eingabeFehlt
   /-- Der Satz oder Preis ist im RIS (Stand 7. 12. 2026) für diesen Zeitraum nicht gelesen oder nicht kundgemacht. -/
   | satzNichtGelesen
@@ -195,7 +208,10 @@ def summeBetrag (bs : List Betrag) : Betrag := bs.foldl Betrag.plus (.cent 0)
 
 /-- Die Abgaben der Liste. -/
 inductive Name where
-  | lohnsteuer
+  /-- Die Steuer des Jahres aus nichtselbständiger Arbeit nach der Jahresrechnung der Arbeitnehmerveranlagung
+      (`EStG.Lohnsteuer.rechne`), **nicht** die vom Arbeitgeber monatlich einbehaltene Lohnsteuer: Die beiden fallen
+      auseinander, wenn der Lohnzettel mehr oder weniger einbehielt, als die Jahresrechnung ergibt. -/
+  | lohnsteuerJahresrechnung
   | umsatzsteuer
   | mineraloelsteuer
   | co2Bepreisung
@@ -219,7 +235,7 @@ inductive Name where
 
 /-- Alle Namen, in der Reihenfolge der Liste. -/
 def Name.alle : List Name :=
-  [.lohnsteuer, .umsatzsteuer, .mineraloelsteuer, .co2Bepreisung, .versicherungssteuer,
+  [.lohnsteuerJahresrechnung, .umsatzsteuer, .mineraloelsteuer, .co2Bepreisung, .versicherungssteuer,
    .motorbezogeneVersicherungssteuer, .nova, .grundsteuer, .hundeabgabe, .wasserbezugsgebuehr, .abfallgebuehr,
    .orfBeitrag, .ortstaxe, .zoll, .einfuhrumsatzsteuer, .parkabgabe, .vignette, .reisedokumentgebuehr,
    .elektrizitaetsabgabe, .erdgasabgabe]
@@ -231,7 +247,7 @@ theorem mem_alle (n : Name) : n ∈ Name.alle := by
 /-- Die Norm, auf der die Abgabe beruht (Gesetz und Paragraph; die Länderabgaben je nach Land im Landesrecht,
     siehe das Modul). -/
 def Name.norm : Name → String
-  | .lohnsteuer => "EStG 1988 §§ 2, 16, 18, 33, 34, 39, 41"
+  | .lohnsteuerJahresrechnung => "EStG 1988 §§ 2, 16, 18, 33, 34, 39, 41"
   | .umsatzsteuer => "UStG 1994 §§ 4, 10"
   | .mineraloelsteuer => "MinStG 2022 § 3"
   | .co2Bepreisung => "NEHG 2022 §§ 3, 10, 19, Anlage 1"
@@ -262,7 +278,7 @@ inductive Rhythmus where
 
 /-- Der Rhythmus je Abgabe. -/
 def Name.rhythmus : Name → Rhythmus
-  | .lohnsteuer => .laufend
+  | .lohnsteuerJahresrechnung => .laufend
   | .umsatzsteuer => .beiVorgang
   | .mineraloelsteuer => .beiVorgang
   | .co2Bepreisung => .beiVorgang
@@ -481,6 +497,15 @@ def lohnsteuerBetrag (l : Lebenslage) : Betrag :=
         EStG.Sonderzahlungen.werte2027 f).steuer.toNat
     else .nichtBerechenbar .satzNichtGelesen
 
+/-- Die Ware einer Tankfüllung, für die `NEHG.Literpreis` Mineralölsteuer und CO2-Kosten rechnet: Benzin und Gasöl (die
+    Liste kennt Tankfüllungen von Pkw; für andere Waren, etwa Flüssiggas in Kilogramm oder Heizöl, nennt sie keinen Betrag). -/
+def tankwareModelliert (w : MinStG.Steuersaetze.Ware) : Bool :=
+  match w with
+  | .benzinZ1 => true
+  | .benzinZ2 => true
+  | .gasoel => true
+  | _ => false
+
 /-- Der Haushalt tankt (Pkw mit mindestens einer Tankfüllung). -/
 def tankt (l : Lebenslage) : Bool :=
   match l.pkw with
@@ -506,7 +531,10 @@ def umsatzsteuerBetrag (l : Lebenslage) : Betrag :=
     (l.einkaeufe.map (fun e => Betrag.cent (UStG.Steuersatz.steuerAusBrutto e.1 e.2)) ++
      (match l.pkw with
       | none => []
-      | some p => p.tankfuellungen.map fun f => Betrag.cent (NEHG.Literpreis.ustCent f)) ++
+      | some p =>
+        p.tankfuellungen.map fun f =>
+          if tankwareModelliert f.ware then Betrag.cent (NEHG.Literpreis.ustCent f)
+          else Betrag.nichtBerechenbar .modulOhneBetrag) ++
      (match l.strom with
       | none => []
       | some s =>
@@ -524,16 +552,21 @@ def umsatzsteuerBetrag (l : Lebenslage) : Betrag :=
 def mineraloelsteuerBetrag (l : Lebenslage) : Betrag :=
   match l.pkw with
   | none => .cent 0
-  | some p => summeBetrag (p.tankfuellungen.map fun f => Betrag.cent (NEHG.Literpreis.moestCent f))
+  | some p =>
+    summeBetrag (p.tankfuellungen.map fun f =>
+      if tankwareModelliert f.ware then Betrag.cent (NEHG.Literpreis.moestCent f)
+      else Betrag.nichtBerechenbar .modulOhneBetrag)
 
 /-- Die CO2-Kosten aller Tankfüllungen; in einem Monat ohne nationalen Handel (`NEHG.Preis.ausgabewert` ist
-    `none`) nicht berechenbar (das Modell sagt dann nicht, ob andere Kosten anfallen). -/
+    `none`) nicht berechenbar (das Modell sagt dann nicht, ob andere Kosten anfallen), ebenso für eine Ware, die
+    `tankwareModelliert` nicht kennt (`NEHG.Literpreis.co2Cent` gäbe dort null Cent, kein Betrag). -/
 def co2Betrag (l : Lebenslage) : Betrag :=
   match l.pkw with
   | none => .cent 0
   | some p =>
     summeBetrag (p.tankfuellungen.map fun f =>
-      if (NEHG.Preis.ausgabewert f.jahr f.monat).isSome then Betrag.cent (NEHG.Literpreis.co2Cent f)
+      if !tankwareModelliert f.ware then Betrag.nichtBerechenbar .modulOhneBetrag
+      else if (NEHG.Preis.ausgabewert f.jahr f.monat).isSome then Betrag.cent (NEHG.Literpreis.co2Cent f)
       else Betrag.nichtBerechenbar .satzNichtGelesen)
 
 /-- Die Versicherungssteuer auf alle Versicherungsentgelte, auch auf die Kfz-Haftpflicht (11 Prozent). -/
@@ -553,7 +586,9 @@ def motorbezogenBetrag (l : Lebenslage) : Betrag :=
     .cent (VersStG.Motorbezogen.inCent
       (min p.versicherungsmonate 12 * VersStG.Motorbezogen.steuerMonat p.ausnahmen p.motor p.zahlweise))
 
-/-- Die NoVA beim Neuwagenkauf (bei Befreiung null, bei Befreiung im Wege der Vergütung zunächst der volle Betrag). -/
+/-- Die NoVA beim Neuwagenkauf (bei Befreiung null, bei Befreiung im Wege der Vergütung zunächst der volle Betrag).
+    Die Werte des Tarifs (`NoVAG.Tarif.abzugPkw`, `NoVAG.Tarif.malusgrenzePkw`) gelten für Jahre ab 2022; für ein früheres
+    Kalenderjahr nennt die Liste keinen Betrag. -/
 def novaBetrag (l : Lebenslage) : Betrag :=
   match l.pkw with
   | none => .cent 0
@@ -561,10 +596,12 @@ def novaBetrag (l : Lebenslage) : Betrag :=
     match p.kauf with
     | none => .cent 0
     | some k =>
-      match NoVAG.Abgabe.ergebnis l.jahr k.fahrzeug { k.sachverhalt with vorgangJahr := l.jahr } with
-      | .steuerpflichtig c => .cent c
-      | .befreit _ => .cent 0
-      | .befreitImWegeDerVerguetung c => .cent c
+      if l.jahr < 2022 then .nichtBerechenbar .satzNichtGelesen
+      else
+        match NoVAG.Abgabe.ergebnis l.jahr k.fahrzeug { k.sachverhalt with vorgangJahr := l.jahr } with
+        | .steuerpflichtig c => .cent c
+        | .befreit _ => .cent 0
+        | .befreitImWegeDerVerguetung c => .cent c
 
 /-- Die Grundsteuer: beim Eigentümer berechnet, beim Mieter fehlt der Einheitswert des Hauses (Eingabe fehlt). -/
 def grundsteuerBetrag (l : Lebenslage) : Betrag :=
@@ -578,15 +615,17 @@ def grundsteuerBetrag (l : Lebenslage) : Betrag :=
       | none => .nichtBerechenbar .nichtFestgestellt
       | some c => .cent c
 
-/-- Die Hundeabgabe eines Hundes: Wien (der Satz muss im Höchstbetrag liegen, Hunde bis drei Monate zahlen nichts),
-    sonst nach dem Landesgesetz (Befreiung null, Satz außerhalb des Rahmens und fehlende Landesgesetze als Grund). -/
+/-- Die Hundeabgabe eines Hundes: Wien (der Satz muss im Höchstbetrag liegen, Hunde bis drei Monate zahlen nichts; die
+    Befreiungen des § 4 HAG sind nicht modelliert, ein angegebener Befreiungsgrund gibt keinen Betrag), sonst nach dem
+    Landesgesetz (Befreiung null, Satz außerhalb des Rahmens und fehlende Landesgesetze als Grund). -/
 def hundBetrag (l : Lebenslage) (h : Hund) : Betrag :=
   match l.hundesatzCent with
   | none => .nichtBerechenbar .eingabeFehlt
   | some satz =>
     match l.land with
     | .wien =>
-      if HAG.Hundeabgabe.hundAbgabepflichtig h.alterMonate then
+      if h.hund.grund.isSome then .nichtBerechenbar .modulOhneBetrag
+      else if HAG.Hundeabgabe.hundAbgabepflichtig h.alterMonate then
         if satz ≤ HAG.Hundeabgabe.hoechstbetrag (if l.jahr < 2027 then .bis2026 else .ab2027) h.hund.nr
             h.fuehrscheinpflichtig then .cent satz
         else .nichtBerechenbar .satzUnzulaessig
@@ -623,9 +662,9 @@ def orfPflichtig (l : Lebenslage) : Bool :=
   ORFBeitrG.Beitragspflicht.adresseBeitragspflichtig { personen := l.personen } &&
     !(ORFBeitrG.Beitragspflicht.schuldner { personen := l.personen }).isEmpty
 
-/-- Der ORF-Beitrag des Jahres: der Monatsbeitrag der Adresse mal Monate (einmal je Adresse). -/
+/-- Der ORF-Beitrag des Jahres: der Monatsbeitrag der Adresse mal Monate (einmal je Adresse, höchstens zwölf Monate). -/
 def orfBetrag (l : Lebenslage) : Betrag :=
-  .cent (ORFBeitrG.Beitragspflicht.privatMonat { personen := l.personen } * l.orfMonate)
+  .cent (ORFBeitrG.Beitragspflicht.privatMonat { personen := l.personen } * min l.orfMonate 12)
 
 /-- Der Grund, aus dem die Ortstaxe außerhalb Wiens nicht berechenbar ist. -/
 def ortstaxeGrund (u : Urlaub) : Grund :=
@@ -635,31 +674,48 @@ def ortstaxeGrund (u : Urlaub) : Grund :=
   | .satzUnzulaessig => if u.satzCent.isNone then .eingabeFehlt else .satzUnzulaessig
   | _ => .modulOhneBetrag
 
-/-- Die Ortstaxe des Urlaubs: Wien Prozent des Entgelts, sonst je Nächtigung und Person nach dem Land. -/
+/-- Die Ortstaxe des Urlaubs: Wien Prozent des Entgelts (die Befreiungen des § 11 Abs 3 Wiener Tourismusförderungsgesetz sind
+    hier nicht modelliert: Gibt ein Gast einen Befreiungsgrund an, nennt die Liste keinen Betrag), sonst je Nächtigung und
+    Person nach dem Land. -/
 def ortstaxeBetrag (l : Lebenslage) : Betrag :=
   match l.urlaub with
   | none => .cent 0
   | some u =>
     match u.land with
-    | .wien => .cent (TourismusAbg.Naechtigungsabgabe.wienOrtstaxe u.monat u.entgeltCent)
+    | .wien =>
+      if u.gaeste.any (fun g => g.grund.isSome) then .nichtBerechenbar .modulOhneBetrag
+      else .cent (TourismusAbg.Naechtigungsabgabe.wienOrtstaxe u.monat u.entgeltCent)
     | _ =>
       match TourismusAbg.Naechtigungsabgabe.summe u.land u.monat u.kategorie u.quelle u.satzCent u.tag u.naechte
           u.gaeste with
       | some c => .cent c
       | none => .nichtBerechenbar (ortstaxeGrund u)
 
-/-- Der Zoll aller Bestellungen. -/
+/-- Die Rechtslage der Wertfreigrenze im Monat der Einfuhr, wenn sie gelesen ist: bis 30. Juni 2026 die Befreiung, danach
+    die Pauschale bis zum 1. Juli 2028. Für Einfuhren danach (`Einfuhr.Zoll.Rechtslage.nachPauschale`, eine Annahme des
+    Moduls, nicht gelesen) gibt es keine Rechtslage. -/
+def bestellRechtslage (b : Bestellung) : Option Einfuhr.Zoll.Rechtslage :=
+  match Einfuhr.Zoll.rechtslageAm (Einfuhr.Zoll.monat b.jahr b.monat) with
+  | .nachPauschale => none
+  | r => some r
+
+/-- Der Zoll aller Bestellungen (für Einfuhren ab Juli 2028 nicht berechenbar, `bestellRechtslage`). -/
 def zollBetrag (l : Lebenslage) : Betrag :=
   summeBetrag (l.bestellungen.map fun b =>
-    Betrag.cent (Einfuhr.Zoll.zoll (Einfuhr.Zoll.rechtslageAm (Einfuhr.Zoll.monat b.jahr b.monat)) b.sendung))
+    match bestellRechtslage b with
+    | none => Betrag.nichtBerechenbar .satzNichtGelesen
+    | some r => Betrag.cent (Einfuhr.Zoll.zoll r b.sendung))
 
-/-- Die Einfuhrumsatzsteuer aller Bestellungen. -/
+/-- Die Einfuhrumsatzsteuer aller Bestellungen (für Einfuhren ab Juli 2028 nicht berechenbar, `bestellRechtslage`). -/
 def eustBetrag (l : Lebenslage) : Betrag :=
   summeBetrag (l.bestellungen.map fun b =>
-    Betrag.cent (Einfuhr.Einfuhrabgaben.eust (Einfuhr.Zoll.rechtslageAm (Einfuhr.Zoll.monat b.jahr b.monat))
-      b.sendung b.zuschlaege b.eustBefreit))
+    match bestellRechtslage b with
+    | none => Betrag.nichtBerechenbar .satzNichtGelesen
+    | some r => Betrag.cent (Einfuhr.Einfuhrabgaben.eust r b.sendung b.zuschlaege b.eustBefreit))
 
-/-- Die Parkabgabe: Wien nach dem Tarif der Gemeinde, sonst nach dem Rahmen des Landes. -/
+/-- Die Parkabgabe: Wien nach dem Tarif der Gemeinde (nur mehrspurige Fahrzeuge in Kurzparkzonen, § 1 Parkometergesetz 2006;
+    die Befreiungen der Verordnung sind nicht modelliert; eine Zeiteinheit von null Minuten ist keine Eingabe), sonst nach dem
+    Rahmen des Landes (der Rahmen ist für Jahre ab 2022 gelesen, `GemeindeAbg.Parkabgabe.rahmen`). -/
 def parkenBetrag (l : Lebenslage) : Betrag :=
   match l.pkw with
   | none => .cent 0
@@ -671,15 +727,22 @@ def parkenBetrag (l : Lebenslage) : Betrag :=
       | none => .nichtBerechenbar .eingabeFehlt
       | some satz =>
         match l.land with
-        | .wien => .cent (WrParkG.Parkometer.abgabeCent ⟨satz, pk.tarifEinheitMinuten⟩ pk.minuten)
+        | .wien =>
+          if pk.fahrzeug.mehrspurig = false then .cent 0
+          else if pk.ort = .ausserhalb then .nichtBerechenbar .landesgesetzRegeltNicht
+          else if pk.fahrzeug.grund.isSome then .nichtBerechenbar .modulOhneBetrag
+          else if pk.tarifEinheitMinuten = 0 then .nichtBerechenbar .eingabeFehlt
+          else .cent (WrParkG.Parkometer.abgabeCent ⟨satz, pk.tarifEinheitMinuten⟩ pk.minuten)
         | land =>
-          match GemeindeAbg.Parkabgabe.abgabe (landVon land) l.jahr pk.ort pk.fahrzeug satz pk.minuten with
-          | .betrag c => .cent c
-          | .befreit _ => .cent 0
-          | .nichtMehrspurig => .cent 0
-          | .satzUnzulaessig => .nichtBerechenbar .satzUnzulaessig
-          | .nichtGeregelt => .nichtBerechenbar .landesgesetzRegeltNicht
-          | .anderesModul => .nichtBerechenbar .modulOhneBetrag
+          if l.jahr < 2022 then .nichtBerechenbar .satzNichtGelesen
+          else
+            match GemeindeAbg.Parkabgabe.abgabe (landVon land) l.jahr pk.ort pk.fahrzeug satz pk.minuten with
+            | .betrag c => .cent c
+            | .befreit _ => .cent 0
+            | .nichtMehrspurig => .cent 0
+            | .satzUnzulaessig => .nichtBerechenbar .satzUnzulaessig
+            | .nichtGeregelt => .nichtBerechenbar .landesgesetzRegeltNicht
+            | .anderesModul => .nichtBerechenbar .modulOhneBetrag
 
 /-- Die Preisgrundlage der Vignette: nur für Vignetten mit erstem Gültigkeitstag ab 1. 12. 2025 und vor dem
     1. 12. 2026 gelesen (Vignettenpreisverordnung 2025); danach ist keine Verordnung kundgemacht. -/
@@ -723,7 +786,7 @@ def erdgasabgabeBetrag (l : Lebenslage) : Betrag :=
 
 /-- Der Betrag je Abgabe. -/
 def betrag : Name → Lebenslage → Betrag
-  | .lohnsteuer => lohnsteuerBetrag
+  | .lohnsteuerJahresrechnung => lohnsteuerBetrag
   | .umsatzsteuer => umsatzsteuerBetrag
   | .mineraloelsteuer => mineraloelsteuerBetrag
   | .co2Bepreisung => co2Betrag
@@ -748,7 +811,7 @@ def betrag : Name → Lebenslage → Betrag
 
 /-- Die Bedingung, unter der die Abgabe in der Liste steht (Tabelle der Aufnahme). -/
 def bedingung : Name → Lebenslage → Bool
-  | .lohnsteuer, l => l.lohn.isSome
+  | .lohnsteuerJahresrechnung, l => l.lohn.isSome
   | .umsatzsteuer, l => !l.einkaeufe.isEmpty || tankt l || l.strom.isSome || l.gas.isSome
   | .mineraloelsteuer, l => tankt l
   | .co2Bepreisung, l => tankt l
@@ -836,7 +899,7 @@ def summeNach (le : Lesart) (as : List Abgabe) : Nat := summeBekannt (as.filter 
 /-- Die Zeile von `site/steuern.json` (Feld `name`), in der die Abgabe für das Land steht; `none`, wo die Seite
     für das Land keine Zeile hat (Zeilen nach Wortlaut des Namens in der Datei). -/
 def Name.zeile : Name → Bundesland → Option String
-  | .lohnsteuer, _ => some "Lohnsteuer"
+  | .lohnsteuerJahresrechnung, _ => some "Lohnsteuer"
   | .umsatzsteuer, _ => some "Umsatzsteuer"
   | .mineraloelsteuer, _ => some "Mineralölsteuer"
   | .co2Bepreisung, _ => some "CO2-Bepreisung (nationaler Emissionszertifikatehandel)"
@@ -902,7 +965,7 @@ def nichtInListe : List (String × String) :=
    ("Arbeitslosenversicherungsbeitrag", "Sozialversicherungsbeitrag, in der Lohnsteuer-Jahresrechnung nur als Eingabe"),
    ("Wohnbauförderungsbeitrag", "Beitrag vom Lohn, im Modul nur als Tarifbeispiele, nicht je Haushalt"),
    ("Arbeiterkammerumlage", "Umlage vom Lohn, Höchstsatz je Jahr, kein Satz je Haushalt"),
-   ("Einkommensteuer", "die Jahresrechnung für nichtselbständige Einkünfte steht unter Name.lohnsteuer, andere Einkünfte nicht"),
+   ("Einkommensteuer", "die Jahresrechnung für nichtselbständige Einkünfte steht unter Name.lohnsteuerJahresrechnung, andere Einkünfte nicht"),
    ("Kapitalertragsteuer", "Wertpapiere und Krypto gehören nicht zu dieser Lebenslage"),
    ("Immobilienertragsteuer", "Vorgang beim Verkauf, nicht Teil der Lebenslage"),
    ("Grunderwerbsteuer", "Vorgang beim Erwerb von Grundstücken (Vermoegen/Belastung)"),
@@ -956,7 +1019,7 @@ theorem laenge_hoechstens_20 (l : Lebenslage) : (abgaben l).length ≤ 20 := by
 
 /-- Ausgewiesen: Die Lohnsteuer steht in der Liste, wenn ein Einkommen aus nichtselbständiger Arbeit angegeben
     ist. -/
-theorem lohnsteuer_in_liste (l : Lebenslage) : Name.lohnsteuer ∈ namen l ↔ l.lohn.isSome = true := by
+theorem lohnsteuer_in_liste (l : Lebenslage) : Name.lohnsteuerJahresrechnung ∈ namen l ↔ l.lohn.isSome = true := by
   rw [in_liste_iff]; rfl
 
 /-- Ausgewiesen: Die Hundeabgabe steht in der Liste, wenn die Lebenslage einen Hund hat. -/
@@ -1055,9 +1118,11 @@ theorem gemeindeabgaben_immer (l : Lebenslage) :
 def kfzAbgaben : List Name :=
   [.mineraloelsteuer, .co2Bepreisung, .motorbezogeneVersicherungssteuer, .nova, .parkabgabe, .vignette]
 
-/-- **Befund:** Ohne Pkw enthält die Liste keine Kfz-Abgaben (Mineralölsteuer, CO2-Bepreisung, motorbezogene
-    Versicherungssteuer, NoVA, Parkabgabe, Vignette). Im Modell hängen Tankfüllungen, Kauf, Parken und
-    Vignette am Pkw (Annahme: kein Mietwagen). -/
+/-- **Befund (Modellfolge, folgt aus `bedingung`):** Ohne Pkw enthält die Liste keine Kfz-Abgaben (Mineralölsteuer,
+    CO2-Bepreisung, motorbezogene Versicherungssteuer, NoVA, Parkabgabe, Vignette). Im Modell hängen Tankfüllungen, Kauf,
+    Parken und Vignette am Pkw (Annahme: kein Mietwagen, keine Fahrten im Pkw anderer). Das ist keine Aussage darüber,
+    dass ein Haushalt ohne Pkw nie Mineralölsteuer oder CO2-Kosten trägt: Heizöl, Flüssiggas und Treibstoff im Preis anderer
+    Waren sind nicht modelliert. -/
 theorem ohne_pkw_keine_kfz_abgaben (l : Lebenslage) (h : l.pkw = none) :
     ∀ n ∈ kfzAbgaben, n ∉ namen l := by
   intro n hn hmem
@@ -1089,10 +1154,12 @@ theorem vignette_ab_dezember_2026 (l : Lebenslage) (p : Kfz) (hp : l.pkw = some 
     vignetteBetrag l = .nichtBerechenbar .satzNichtGelesen := by
   simp [vignetteBetrag, hp, hv, vignettePreise, h]
 
-/-- **Befund (Mieter):** Die Liste eines Mieters ist nie vollständig: Die Grundsteuer steht in der Liste (im Modell
-    trägt sie der Mieter über die Betriebskosten, Annahme 2), aber der Einheitswert und der Hebesatz des Hauses
-    sind keine Eingaben der Lebenslage, ihr Betrag ist `nichtBerechenbar`. Ein Betrag für den Mieter wäre eine
-    Lesart des Anteils an den Betriebskosten (`GrStG.Steuer.abwaelzung`), die das Modell nicht trifft. -/
+/-- **Befund (Mieter, Modellfolge):** Die Liste eines Mieters ist im Modell nie vollständig: Die Grundsteuer steht in
+    der Liste (im Modell trägt sie der Mieter über die Betriebskosten, Annahme 2), aber der Einheitswert und der Hebesatz
+    des Hauses sind keine Eingaben der Lebenslage, ihr Betrag ist `nichtBerechenbar`. Das folgt aus dem Aufbau der
+    Lebenslage, nicht aus dem Gesetz: Es sagt nichts darüber, ob und wie viel Grundsteuer ein Mieter zahlt (das hängt vom
+    Vertrag und von § 21 MRG ab, `GrStG.Steuer.abwaelzung`); ein Betrag für den Mieter wäre eine Lesart des Anteils an den
+    Betriebskosten, die das Modell nicht trifft. -/
 theorem mieter_nie_vollstaendig (l : Lebenslage) (h : l.wohnen = .miete) : vollstaendig (abgaben l) = false := by
   have hm : (⟨.grundsteuer, betrag .grundsteuer l, schuldnerVon .grundsteuer l⟩ : Abgabe) ∈ abgaben l := by
     unfold abgaben
@@ -1121,9 +1188,10 @@ theorem hund_vorarlberg (l : Lebenslage) (h : Hund) (s : Nat) (hl : l.land = .vo
     hundBetrag l h = .nichtBerechenbar .keinLandesgesetzGefunden := by
   simp [hundBetrag, hs, hl, GemeindeAbg.Hundeabgabe.abgabe, landVon]
 
-/-- Betrag ohne gelesenen Satz, zusammengefasst: Die drei Fälle von oben (Vignette, Lohnsteuer, Hundeabgabe in
-    Vorarlberg) liefern nie eine Zahl. -/
-theorem betrag_ohne_gelesenen_satz :
+/-- Die Grenzen der Preisgrundlage der Vignette: für einen ersten Gültigkeitstag am 1. 12. 2026 keine, am 1. 12. 2025
+    die der Verordnung 2025, am 30. 11. 2025 keine (der Preis der Vorverordnung wird hier nicht angewendet). Die Fälle
+    der Lohnsteuer und der Hundeabgabe in Vorarlberg stehen in `lohnsteuer_andere_jahre` und `hund_vorarlberg`. -/
+theorem vignette_preisgrundlage_grenzen :
     vignettePreise ⟨.jahres, ⟨2026, 12, 1⟩⟩ = none ∧
     (vignettePreise ⟨.jahres, ⟨2025, 12, 1⟩⟩).isSome = true ∧
     (vignettePreise ⟨.jahres, ⟨2025, 11, 30⟩⟩) = none := by
@@ -1202,5 +1270,75 @@ theorem ust_auf_abgaben_enthalten (f : NEHG.Literpreis.Tankfuellung) :
   rw [h]
   simp only [UStG.Steuersatz.steuer, UStG.Steuersatz.Satz.promille]
   omega
+
+/-- Eine Gutschrift der Jahresrechnung (Steuer nicht positiv) zählt in der Liste als null Cent (**Lesart**, Dateikopf):
+    Die Liste hat keine negative Abgabe, eine Erstattung mindert die Summe nicht. Für das Kalenderjahr 2026; für 2027 gilt
+    dasselbe mit den Werten von 2027. -/
+theorem lohnsteuer_gutschrift_null (l : Lebenslage) (f : EStG.Lohnsteuer.Jahresfall) (hf : l.lohn = some f)
+    (hj : l.jahr = 2026)
+    (h : (EStG.Lohnsteuer.rechne EStG.Tarif.tarif2026 EStG.Absetzbetraege.betraege2026
+      EStG.Sonderzahlungen.werte2026 f).steuer ≤ 0) :
+    lohnsteuerBetrag l = .cent 0 := by
+  simp only [lohnsteuerBetrag, hf, hj, ite_true]
+  rw [Int.toNat_of_nonpos h]
+
+/-- Die NoVA für ein Kalenderjahr vor 2022 nennt die Liste nicht (die Werte des Tarifs gelten für Jahre ab 2022). -/
+theorem nova_vor_2022 (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p) (k : Kauf) (hk : p.kauf = some k)
+    (hj : l.jahr < 2022) : novaBetrag l = .nichtBerechenbar .satzNichtGelesen := by
+  simp [novaBetrag, hp, hk, hj]
+
+/-- Wiener Hundeabgabe: Gibt der Hund einen Befreiungsgrund an, nennt die Liste keinen Betrag (die Befreiungen des § 4 HAG
+    sind nicht modelliert), weder den Satz noch null. -/
+theorem hund_wien_befreiung (l : Lebenslage) (h : Hund) (s : Nat) (hl : l.land = .wien)
+    (hs : l.hundesatzCent = some s) (hg : h.hund.grund.isSome = true) :
+    hundBetrag l h = .nichtBerechenbar .modulOhneBetrag := by
+  simp [hundBetrag, hs, hl, hg]
+
+/-- Einfuhren ab Juli 2028 haben keine gelesene Rechtslage der Wertfreigrenze. -/
+theorem bestellRechtslage_ab_juli_2028 (b : Bestellung) (h : 202807 ≤ b.jahr * 100 + b.monat) :
+    bestellRechtslage b = none := by
+  unfold bestellRechtslage Einfuhr.Zoll.rechtslageAm Einfuhr.Zoll.monat
+  have h1 : ¬ (b.jahr * 100 + b.monat < 2026 * 100 + 7) := by omega
+  have h2 : ¬ (b.jahr * 100 + b.monat < 2028 * 100 + 7) := by omega
+  simp [h1, h2]
+
+/-- Zoll und Einfuhrumsatzsteuer sind nie eine Zahl, wenn eine Bestellung der Lebenslage ohne gelesene Rechtslage ist
+    (Einfuhr ab Juli 2028). -/
+theorem zoll_ohne_rechtslage (l : Lebenslage) (b : Bestellung) (hb : b ∈ l.bestellungen)
+    (h : bestellRechtslage b = none) : (∀ n, zollBetrag l ≠ .cent n) ∧ (∀ n, eustBetrag l ≠ .cent n) := by
+  constructor
+  · intro n hn
+    obtain ⟨m, hm⟩ := (summeBetrag_cent_iff _).1 ⟨n, hn⟩ _ (List.mem_map.mpr ⟨b, hb, rfl⟩)
+    simp [h] at hm
+  · intro n hn
+    obtain ⟨m, hm⟩ := (summeBetrag_cent_iff _).1 ⟨n, hn⟩ _ (List.mem_map.mpr ⟨b, hb, rfl⟩)
+    simp [h] at hm
+
+/-- Die CO2-Kosten sind nie eine Zahl, wenn der Pkw eine Tankfüllung mit einer Ware hat, die die Liste nicht rechnet
+    (zum Beispiel Heizöl): Es gibt keine Null als Ersatz. -/
+theorem co2_nur_modellierte_ware (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p)
+    (f : NEHG.Literpreis.Tankfuellung) (hf : f ∈ p.tankfuellungen) (hw : tankwareModelliert f.ware = false) :
+    ∀ n, co2Betrag l ≠ .cent n := by
+  intro n hn
+  simp only [co2Betrag, hp] at hn
+  obtain ⟨m, hm⟩ := (summeBetrag_cent_iff _).1 ⟨n, hn⟩ _ (List.mem_map.mpr ⟨f, hf, rfl⟩)
+  simp [hw] at hm
+
+/-- Wiener Parkometerabgabe: Eine Zeiteinheit von null Minuten ist keine Eingabe (es gibt keine Abgabe von null Cent durch
+    Division durch null), außerhalb einer Kurzparkzone regelt das Gesetz nichts, ein einspuriges Fahrzeug zahlt nichts. -/
+theorem park_wien_grenzfaelle (l : Lebenslage) (p : Kfz) (hp : l.pkw = some p) (pk : Parken) (hpk : p.parken = some pk)
+    (satz : Nat) (hs : pk.satzCent = some satz) (hl : l.land = .wien) :
+    (pk.fahrzeug.mehrspurig = true → pk.ort = .kurzparkzone → pk.fahrzeug.grund = none → pk.tarifEinheitMinuten = 0 →
+      parkenBetrag l = .nichtBerechenbar .eingabeFehlt) ∧
+    (pk.fahrzeug.mehrspurig = true → pk.ort = .ausserhalb →
+      parkenBetrag l = .nichtBerechenbar .landesgesetzRegeltNicht) ∧
+    (pk.fahrzeug.mehrspurig = false → parkenBetrag l = .cent 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro h1 h2 h3 h4
+    simp [parkenBetrag, hp, hpk, hs, hl, h1, h2, h3, h4]
+  · intro h1 h2
+    simp [parkenBetrag, hp, hpk, hs, hl, h1, h2]
+  · intro h1
+    simp [parkenBetrag, hp, hpk, hs, hl, h1]
 
 end AustrianLawLean.Abgaben.Lebenslage

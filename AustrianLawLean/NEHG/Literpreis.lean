@@ -85,8 +85,9 @@ structure Tankfuellung where
   liter : Nat
   /-- Der Preis der Füllung ohne Mineralölsteuer, CO2-Kosten und Umsatzsteuer in Cent (Produkt, Marge, Vertrieb). -/
   produktCent : Nat
-  /-- Hat die Bundesregierung für den Monat die Verordnung nach § 5aa Preisgesetz erlassen (§ 64 MinStG)? -/
-  preisgesetzVerordnung : Bool := true
+  /-- Hat die Bundesregierung für den Monat die Verordnung nach § 5aa Preisgesetz erlassen (§ 64 MinStG)? Eingabe ohne
+      Voreinstellung: Sie entscheidet, ob der abgesenkte Satz der Treibstoffpreisabfederungsverordnung des Monats gilt. -/
+  preisgesetzVerordnung : Bool
   deriving DecidableEq, Repr
 
 /-- Anlage 1 NEHG: der Energieträger zur Ware (nur Benzin und Gasöl; sonst `none`). -/
@@ -121,17 +122,20 @@ def bruttoCent (f : Tankfuellung) : Nat := UStG.Steuersatz.brutto .normal (netto
 def abgabenCent (f : Tankfuellung) : Nat := moestCent f + co2Cent f
 
 /-- Die Füllung eines Kunden im Dezember 2026: 40 Liter Diesel mit Beimischung (70 l biogene Stoffe je 1 000 l, 10 mg/kg Schwefel,
-    gleichmäßig verteilt), Produktpreis 32 Euro (fiktiv). -/
+    gleichmäßig verteilt), Produktpreis 32 Euro (fiktiv); die Verordnung nach § 5aa Preisgesetz ist erlassen
+    (`preisgesetzVerordnung`, Eingabe). -/
 def diesel40Dezember : Tankfuellung :=
-  { jahr := 2026, monat := 12, ware := .gasoel, beschaffenheit := ausreichend, liter := 40, produktCent := 3200 }
+  { jahr := 2026, monat := 12, ware := .gasoel, beschaffenheit := ausreichend, liter := 40, produktCent := 3200,
+    preisgesetzVerordnung := true }
 
 /-- Dieselbe Füllung im Jänner 2027 (Steuerschuld nach dem 31. Dezember 2026). -/
 def diesel40Jaenner : Tankfuellung := { diesel40Dezember with jahr := 2027, monat := 1 }
 
 /-- Die Füllung 40 Liter Benzin mit Beimischung (100 l biogene Stoffe je 1 000 l, E10), Produktpreis 30 Euro (fiktiv), Dezember
-    2026. -/
+    2026; die Verordnung nach § 5aa Preisgesetz ist erlassen (`preisgesetzVerordnung`, Eingabe). -/
 def benzin40Dezember : Tankfuellung :=
-  { jahr := 2026, monat := 12, ware := .benzinZ1, beschaffenheit := ⟨100, 10, true⟩, liter := 40, produktCent := 3000 }
+  { jahr := 2026, monat := 12, ware := .benzinZ1, beschaffenheit := ⟨100, 10, true⟩, liter := 40, produktCent := 3000,
+    preisgesetzVerordnung := true }
 
 /-! ## Sätze und Beispiele -/
 
