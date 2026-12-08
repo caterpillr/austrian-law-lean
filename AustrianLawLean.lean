@@ -804,3 +804,8 @@ import AustrianLawLean.GemeindeAbg.Aufschliessung
 import AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
 import AustrianLawLean.GemeindeAbg.Kanal
 import AustrianLawLean.GemeindeAbg.Wasser
+import AustrianLawLean.Faelle.Landesabgaben1
+import AustrianLawLean.Fragen.Landesabgaben1
+import AustrianLawLean.LandesAbg.Naturabgaben
+import AustrianLawLean.LandesAbg.Sonderabgaben
+import AustrianLawLean.LandesAbg.Wohnsitzabgaben

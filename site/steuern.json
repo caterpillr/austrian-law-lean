@@ -2828,13 +2828,25 @@
     "kurz": "Tiroler Freizeitwohnsitz- und LeerstandsabgabeG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055435/LTI40055435.html"
+   },
+   {
+    "kurz": "Tiroler Freizeitwohnsitz- und LeerstandsabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40048099/LTI40048099.html"
+   },
+   {
+    "kurz": "Tiroler Freizeitwohnsitz- und LeerstandsabgabeG",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40055436/LTI40055436.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt des Gesetzes regelt die Leerstandsabgabe, er wurde hier nicht gelesen.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435)",
+  "satz": "Freizeitwohnsitzabgabe: jährlich nach Nutzfläche in sieben Stufen, Mindest- und Höchstbetrag (Gesetz § 4 Abs 3: bis 30 m² 115 bis 280 Euro, über 250 m² 1.060 bis 2.530 Euro); die Verordnung der Landesregierung LGBl. Nr. 85/2025 setzt die Höchstbeträge ab 1. 1. 2026 auf 309 bis 2.788 Euro (Mindestbeträge unverändert); Leerstandsabgabe: je Monat und m² Nutzfläche bis zu 30 v.H. des Basismietwerts der Gemeinde (§ 9 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt (Leerstandsabgabe, §§ 6 bis 10) ist gelesen: Wohnungen ohne Hauptwohnsitzmeldung über sechs Monate durchgehend, Ausnahmen in § 7, Schuldner der Eigentümer (§ 8). Die Verordnungen der Gemeinden und die Basismietwerteverordnung (LGBl. Nr. 47/2025) sind nicht gelesen; der VfGH hat am 21. 9. 2026 (V236/2025) Sätze einer Gemeinde aufgehoben (zu hoher Satz ohne Begründung, rückwirkende Inkraftsetzung).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 4, 9 (RIS LTI40048099, LTI40055436); Verordnung LGBl. Nr. 85/2025",
   "land": "Tirol"
  },
  {
@@ -2846,13 +2858,20 @@
     "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
     "norm": "§ 1 Z 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029464/LST40029464.html"
+   },
+   {
+    "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029470/LST40029470.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Gemeinsames Gesetz mit der Wohnungsleerstandsabgabe.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4); StZWAG § 1 (RIS LST40029464)",
+  "satz": "Höhe für eine Wohnung mit 100 m² Nutzfläche höchstens 1000 Euro im Kalenderjahr, für größere und kleinere Wohnungen entsprechend (§ 7 Abs 2); den Satz setzt der Gemeinderat durch Verordnung fest – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Gemeinsames Gesetz mit der Wohnungsleerstandsabgabe. Schuldner ist der Eigentümer, bei Überlassung unbefristet oder für mindestens sechs Monate der Inhaber (§ 5); der VfGH hat die Wahl des Höchstsatzes durch eine Gemeinde bei hinreichender Begründung nicht beanstandet (2. 3. 2026, V220/2025).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4); StZWAG § 1 (RIS LST40029464); StZWAG § 7 (RIS LST40029470)",
   "land": "Steiermark"
  },
  {
@@ -2864,13 +2883,25 @@
     "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
     "norm": "§ 1 Z 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029464/LST40029464.html"
+   },
+   {
+    "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029471/LST40029471.html"
+   },
+   {
+    "kurz": "Stmk. ZweitwohnsitzabgabeG (StZWAG)",
+    "norm": "§ 12",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029475/LST40029475.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Abgabe auf Wohnungen ohne Wohnsitz.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4a); StZWAG § 1 (RIS LST40029464)",
+  "satz": "Wohnungen, an denen mehr als 26 Kalenderwochen im Jahr weder Haupt- noch sonstiger Wohnsitz gemeldet ist (§ 8); Höhe für 100 m² Nutzfläche höchstens 1000 Euro im Kalenderjahr (§ 12 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Abgabe auf Wohnungen ohne Wohnsitz. Schuldner ist der Eigentümer (§ 10); Ausnahmen in § 9 (u. a. gemeinnützige Bauvereinigungen, Gebietskörperschaften, Bauten mit bis zu drei Wohnungen mit Hauptwohnsitz des Eigentümers).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4a); StZWAG § 1 (RIS LST40029464); StZWAG §§ 8, 12 (RIS LST40029471, LST40029475)",
   "land": "Steiermark"
  },
  {
@@ -3085,13 +3116,20 @@
     "kurz": "Bgld. NG",
     "norm": "§ 75a",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023016/LBG40023016.html"
+   },
+   {
+    "kurz": "Bgld. NG",
+    "norm": "§ 75c",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023018/LBG40023018.html"
    }
   ],
-  "satz": "0,52 Euro pro m³ des verwerteten Materials (Landschaftsschutzabgabe, Neufestsetzung, LGBl. Nr. 100/2022, § 1 in der Fassung LGBl. Nr. 8/2025) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land erhebt die Abgabe für den Abbau oder die Entnahme von Bodenmaterialien (Kies, Sand, Schotter, Stein, Lehm, Torf) aus Anlagen zur Gewinnung (§ 75a Abs 1); der Ertrag fällt zu 60 % dem Land und zu 40 % der Gemeinde des Abbaus zu (§ 75a Abs 2). Die Betragsverordnung ist LGBl. Nr. 100/2022 in der Fassung LGBl. Nr. 8/2025; sie beruht nach ihrem Eingang auf § 75c Abs 5 Bgld. NG 1990.",
-  "quelle": "Bgld. NG § 75a (RIS LBG40023016); Landschaftsschutzabgabe, Neufestsetzung § 1 (RIS LBG40027629)"
+  "satz": "0,52 Euro pro m³ des verwerteten Materials (Neufestsetzung, LGBl. Nr. 100/2022, § 1 in der Fassung LGBl. Nr. 8/2025); das Gesetz nennt 0,43 Euro (§ 75c Abs 4 Bgld. NG) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Das Land erhebt die Abgabe für den Abbau oder die Entnahme von Bodenmaterialien (Kies, Sand, Schotter, Stein, Lehm, Torf) aus Anlagen zur Gewinnung (§ 75a Abs 1); der Ertrag fällt zu 60 % dem Land und zu 40 % der Gemeinde des Abbaus zu (§ 75a Abs 2). Die Betragsverordnung ist LGBl. Nr. 100/2022 in der Fassung LGBl. Nr. 8/2025; sie beruht nach ihrem Eingang auf § 75c Abs 5 Bgld. NG 1990. Abgabenpflichtig ist der oder die Bergbauberechtigte nach dem MinroG, bei Torf der Inhaber der Anlage (§ 75c Abs 1).",
+  "quelle": "Bgld. NG § 75a (RIS LBG40023016); Landschaftsschutzabgabe, Neufestsetzung § 1 (RIS LBG40027629); Bgld. NG § 75c (RIS LBG40023018)"
  },
  {
   "name": "Windkraft- und Photovoltaikabgabe (Burgenland)",
@@ -3581,8 +3619,10 @@
    }
   ],
   "satz": "Das Gesetz nennt in der Fassung bis 31. 12. 2026 monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6 Abs 1); die aktuelle Höhe setzt nach dem Hinweis im RIS die Verordnung LGBl. Nr. 93/2024 fest (ihr Text ist im RIS nicht lesbar, die Beträge wurden nicht gelesen); in der Fassung ab 1. 1. 2027 nennt das Gesetz 2,46 Euro und 3,74 Euro pro kW – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "motorboot",
   "anmerkung": "Die Abgabe trifft schifffahrtsbehördlich zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb, die auf den in den Anlagen genannten Gewässern in Kärnten verwendet werden (§ 1 Abs 1); das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 2). Die Landesregierung hat die Beträge nach dem Verbraucherpreisindex durch Verordnung neu festzusetzen, wenn sich der Index um mindestens 5 vH ändert (§ 6 Abs 3).",
   "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568); § 6 in der Fassung ab 1. 1. 2027 (RIS LKT40021125)"
  },
@@ -3596,13 +3636,20 @@
     "kurz": "K-NSG 2002",
     "norm": "§ 50a",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011207/LKT40011207.html"
+   },
+   {
+    "kurz": "K-NSG 2002",
+    "norm": "§ 50c",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011208/LKT40011208.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe trifft die Inanspruchnahme der Natur durch die Gewinnung von Bodenschätzen aus bewilligungspflichtigen Anlagen und von mineralischen Rohstoffen nach dem Mineralrohstoffgesetz; auch die Entnahme aus Gewässern gilt als Gewinnung (§ 50a Abs 1). Beträge wurden nicht gelesen.",
-  "quelle": "K-NSG 2002 § 50a (RIS LKT40011207)"
+  "satz": "11 Cent je Tonne aus Gewässern entnommenen Materials, 40 Cent je Tonne Torf, 21 Cent je Tonne sonstiger Bodenschätze (§ 50c Abs 1); eine Neufestsetzung durch Verordnung bei VPI-Anstieg von mindestens 10 v. H. (Abs 2) ist im RIS nicht zu finden, ob der geltende Wert dem Gesetzestext entspricht, ist offen – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Die Abgabe trifft die Inanspruchnahme der Natur durch die Gewinnung von Bodenschätzen aus bewilligungspflichtigen Anlagen und von mineralischen Rohstoffen nach dem Mineralrohstoffgesetz; auch die Entnahme aus Gewässern gilt als Gewinnung (§ 50a Abs 1). Schuldner ist, wer die Maßnahme durchführt (§ 50b Abs 1); die Überweisung entfällt bei einer Jahressumme bis 20 Euro (§ 50d Abs 2); mindestens 20 v. H. des Ertrags aus dem Gemeindegebiet werden Gemeinden auf Ansuchen zur Verfügung gestellt (§ 50a Abs 5).",
+  "quelle": "K-NSG 2002 § 50a (RIS LKT40011207); K-NSG 2002 § 50c (RIS LKT40011208)"
  },
  {
   "name": "Förderbeitrag für den Musikschulaufwand (Kärnten)",
@@ -3622,9 +3669,11 @@
    }
   ],
   "satz": "30 vH der Bemessungsgrundlage, der nach dem ORF-Beitrags-Gesetz 2024 zu entrichtenden ORF-Beiträge (§ 3 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land erhebt die Abgabe auf Wohnsitze und Betriebsstätten im Sinn des ORF-Beitrags-Gesetzes 2024; das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 1 und 2).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "orfLandesabgabe",
+  "anmerkung": "Das Land erhebt die Abgabe auf Wohnsitze und Betriebsstätten im Sinn des ORF-Beitrags-Gesetzes 2024; das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 1 und 2). Die Abgabenbeträge sind auf volle zehn Cent gerundet (§ 3 Abs 4); die Landesregierung kann die Bemessungsgrundlage durch Verordnung anpassen (§ 3 Abs 5, keine gefunden).",
   "quelle": "K-LMFG 2024 §§ 1, 3 (RIS LKT40018501, LKT40018503)"
  },
  {
@@ -3922,6 +3971,31 @@
   "quelle": "K-GWVG §§ 12, 13, 24 (RIS LKT12004629, LKT12004630, LKT40018516)"
  },
  {
+  "name": "Zweitwohnsitzabgabe und Zweitwohnungsabgabe (Kärnten)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Kärnten",
+  "erhebung": "Die Gemeinden werden ermächtigt, durch Verordnung des Gemeinderates eine Abgabe auszuschreiben (§ 1 K-ZWAG; ab 1. 1. 2027 § 1 K-ZWAG 2027); ausschließliche Gemeindeabgabe (FAG 2024 § 16 Abs 1 Z 4)",
+  "grundlage": [
+   {
+    "kurz": "K-ZWAG",
+    "norm": "§ 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40004694/LKT40004694.html"
+   },
+   {
+    "kurz": "K-ZWAG 2027",
+    "norm": "§ 8 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021118/LKT40021118.html"
+   }
+  ],
+  "satz": "Bis 31. 12. 2026 je Monat nach Nutzfläche bis 30 m² 10 Euro, bis 60 m² 20 Euro, bis 90 m² 35 Euro, darüber 55 Euro (§ 7 Abs 2 K-ZWAG), nach der Höchstsatzverordnung LGBl. Nr. 87/2013 11,80, 23,60, 41,30 und 64,80 Euro; ab 1. 1. 2027 bis 30 m² 24 Euro, bis 60 m² 47 Euro, bis 90 m² 83 Euro, ab 90 m² 130 Euro (§ 8 Abs 1 K-ZWAG 2027), Index erstmals im ersten Quartal 2028 – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Das K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft; das Kärntner Zweitwohnungsabgabegesetz 2027 (LGBl. Nr. 40/2026) knüpft an mehr als zwölf Wochen ohne Hauptwohnsitzmeldung an (§ 2) und kennt Abschläge für fehlende Ausstattung (§ 8 Abs 3) und für die pauschalierte Aufenthaltsabgabe (Abs 4). Eine Leerstandsabgabe steht in beiden Gesetzen nicht. Der VfGH hob 2023 eine Gemeindeverordnung auf, die ohne Differenzierung rund 68 % der Höchstbeträge festlegte (9. 3. 2023, V260/2022).",
+  "quelle": "K-ZWAG § 7 (RIS LKT40004694); K-ZwaHV (RIS LKT40017634); K-ZWAG 2027 § 8 (RIS LKT40021118); FAG 2024 § 16 (RIS NOR40261443) (Z 4)"
+ },
+ {
   "name": "Nächtigungstaxe (Niederösterreich)",
   "gruppe": "Landesabgaben",
   "land": "Niederösterreich",
@@ -3971,13 +4045,20 @@
     "kurz": "NÖ LandschaftsabgabeG 2007",
     "norm": "§ 6",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004063/LNO40004063.html"
+   },
+   {
+    "kurz": "NÖ Landschaftsabgabeverordnung 2024",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40070470/LNO40070470.html"
    }
   ],
-  "satz": "Hebesatz je Tonne gewonnenen Materials: 0,18 Euro für grundeigene mineralische Rohstoffe (Kies, Sand, Schotter, Steine) und für bestimmten Kalkstein, 0,05 Euro für Kalkstein mit mindestens 95 % CaCO3-Anteil für Zement-, Kalk- oder Putzerzeugung (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land erhebt eine gemeinschaftliche Landesabgabe für landschaftsverbrauchende Maßnahmen und Tätigkeiten (§ 1 Abs 1); die Gemeinde mit der Gewinnungsstätte erhält 10 % (§ 1 Abs 2). Die Hebesätze bestimmt die Landschaftsabgabeverordnung 2024 (RIS LNO40070470).",
-  "quelle": "NÖ LandschaftsabgabeG 2007 §§ 1, 6 (RIS LNO40004058, LNO40004063)"
+  "satz": "Hebesatz je Tonne gewonnenen Materials nach der Landschaftsabgabeverordnung 2024: 0,246 Euro für grundeigene mineralische Rohstoffe (Kies, Sand, Schotter, Steine) und für Kalkstein, 0,067 Euro für Kalkstein mit mindestens 95 % CaCO3-Anteil für Zement-, Kalk- oder Putzerzeugung und für andere bergfreie Rohstoffe (§ 1 der Verordnung, für ab 1. 1. 2024 gewonnene Rohstoffe); das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Das Land erhebt eine gemeinschaftliche Landesabgabe für landschaftsverbrauchende Maßnahmen und Tätigkeiten (§ 1 Abs 1); die Gemeinde mit der Gewinnungsstätte erhält 10 % (§ 1 Abs 2). Die Hebesätze bestimmt die Landschaftsabgabeverordnung 2024 (RIS LNO40070470). Berichtigung (AP 128a): Die bisherige Zeile nannte 0,18 und 0,05 Euro als geltenden Satz; das ist der Grundbetrag des Gesetzes. Befreit sind Betreiber, deren Abgabenschuld im Kalendervierteljahr unter 30 Euro liegt (§ 5).",
+  "quelle": "NÖ LandschaftsabgabeG 2007 §§ 1, 6 (RIS LNO40004058, LNO40004063); NÖ Landschaftsabgabeverordnung 2024 § 1 (RIS LNO40070470)"
  },
  {
   "name": "Seuchenvorsorgeabgabe (Niederösterreich)",
@@ -3994,13 +4075,25 @@
     "kurz": "NÖ SeuchenvorsorgeabgabeG",
     "norm": "§ 3",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40021092/LNO40021092.html"
+   },
+   {
+    "kurz": "NÖ SeuchenvorsorgeabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40063387/LNO40063387.html"
+   },
+   {
+    "kurz": "Kundmachung Abgabenhöhe ab 1. 1. 2027",
+    "norm": "LGBl. Nr. 53/2026",
+    "url": "https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_NI_20261116_53/LGBLA_NI_20261116_53.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Gesetz regelt die Seuchenvorsorgeabgabe als ausschließliche Landesabgabe (§ 1). Sie wird für das zugeteilte Restmüllbehältervolumen eines Grundstücks im Pflichtbereich nach § 3 NÖ AWG 1992 entrichtet (§ 3); der Hebesatz ist im Landesgesetzblatt kundzumachen (§ 4). Beträge wurden nicht gelesen.",
-  "quelle": "NÖ SeuchenvorsorgeabgabeG §§ 1, 3 (RIS LNO40004029, LNO40021092)"
+  "satz": "15,00 Euro für ein angefangenes jährliches Behältervolumen von 3.500 Liter und 4,40 Euro für jede weiteren angefangenen 1.000 Liter (§ 4 Abs 2, bis 31. 12. 2026); ab 1. 1. 2027 16,90 Euro und 5,00 Euro (Kundmachung LGBl. Nr. 53/2026) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "seuche",
+  "anmerkung": "Das Gesetz regelt die Seuchenvorsorgeabgabe als ausschließliche Landesabgabe (§ 1). Sie wird für das zugeteilte Restmüllbehältervolumen eines Grundstücks im Pflichtbereich nach § 3 NÖ AWG 1992 entrichtet (§ 3); der Hebesatz ist im Landesgesetzblatt kundzumachen (§ 4). Schuldner ist der Grundstückseigentümer (§ 5); der Anspruch entsteht mit der Zuteilung des Restmüllbehältervolumens (VwGH 26. 9. 2024, Ra 2022/13/0106).",
+  "quelle": "NÖ SeuchenvorsorgeabgabeG §§ 1, 3 (RIS LNO40004029, LNO40021092); NÖ SeuchenvorsorgeabgabeG § 4 (RIS LNO40063387); Kundmachung LGBl. Nr. 53/2026"
  },
  {
   "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Niederösterreich)",
@@ -4235,13 +4328,20 @@
     "kurz": "Oö. LandschaftsabgabeG",
     "norm": "§ 4",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018276/LOO40018276.html"
+   },
+   {
+    "kurz": "Oö. LandschaftsabgabeG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024442/LOO40024442.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land erhebt eine Landschaftsabgabe für das obertägige Gewinnen mineralischer Rohstoffe (§ 1 Abs 1); Betreiber mit einer Abgabenschuld unter 120 Euro im Kalenderjahr sind befreit (§ 4). Beträge je Menge wurden nicht gelesen.",
-  "quelle": "Oö. LandschaftsabgabeG §§ 1, 4 (RIS LOO40024441, LOO40018276)"
+  "satz": "15,95 Cent je Tonne gewonnenen und verwerteten Rohstoffs im Gesetz (§ 5 Abs 1); geltend ab 1. 1. 2026 20,74 Cent (Kundmachung LGBl. Nr. 36/2025), ab 1. 1. 2027 21,46 Cent (Kundmachung LGBl. Nr. 54/2026) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Das Land erhebt eine Landschaftsabgabe für das obertägige Gewinnen mineralischer Rohstoffe (§ 1 Abs 1); Betreiber mit einer Abgabenschuld unter 120 Euro im Kalenderjahr sind befreit (§ 4). Der Gemeinde mit der Gewinnungsstätte stehen 20 % der Abgabe zu (§ 1 Abs 3).",
+  "quelle": "Oö. LandschaftsabgabeG §§ 1, 4 (RIS LOO40024441, LOO40018276); Oö. LandschaftsabgabeG § 5 (RIS LOO40024442); Kundmachungen LGBl. Nr. 36/2025 und 54/2026"
  },
  {
   "name": "Zuschlag zur Bundesautomaten- und VLT-Abgabe (Oberösterreich)",
@@ -4572,10 +4672,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028672/LSB40028672.html"
    }
   ],
-  "satz": "23,40 Cent je Tonne für Lockergesteine und Festgesteine, 46,80 Cent je m³ Torf (Verordnung LGBl. Nr. 86/2024, § 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe wird von der Gewinnung von Bodenschätzen (Erze, Steine, Schotter, Kiese, Sande, mineralische Erden, Abbaumaterial aus fossilen Lagerstätten) erhoben (§ 59 Abs 2).",
+  "satz": "14,6 Cent je Tonne für Lockergesteine und Festgesteine, 29,1 Cent je m³ Torf im Gesetz (§ 59 Abs 3); geltend 23,40 Cent je Tonne und 46,80 Cent je m³ Torf (Verordnung LGBl. Nr. 86/2024, § 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Die Abgabe wird von der Gewinnung von Bodenschätzen (Erze, Steine, Schotter, Kiese, Sande, mineralische Erden, Abbaumaterial aus fossilen Lagerstätten) erhoben (§ 59 Abs 2). Keine Abgabepflicht, wenn die Abgabensumme eines Jahres 36 Euro nicht übersteigt (§ 59 Abs 2).",
   "quelle": "Sbg. NSchG 1999 § 59 (RIS LSB40023990); Neufestsetzung der Höhe der Naturschutzabgabe § 1 (RIS LSB40028672)"
  },
  {
@@ -4628,13 +4730,20 @@
     "kurz": "Sbg. RundfunkabgabeG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40001037/LSB40001037.html"
+   },
+   {
+    "kurz": "Sbg. RundfunkabgabeG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015637/LSB40015637.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
+  "satz": "monatlich je Standort für Radioempfangseinrichtungen 1,60 Euro, für Fernsehempfangseinrichtungen 4,70 Euro (bei ermäßigtem Programmentgelt 3,30 Euro), für Radio und Fernsehen am selben Standort 4,70 Euro (§ 2); die Abgabe knüpft an das Rundfunkgebührengesetz an – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "salzburgRundfunkGesetz",
   "anmerkung": "Das Land erhebt von den nach dem Rundfunkgebührengesetz Abgabepflichtigen eine Landes-Rundfunkabgabe als ausschließliche Landesabgabe (§ 1). Das Gesetz steht im konsolidierten Landesrecht; ob es heute angewendet wird, wurde nicht geprüft.",
-  "quelle": "Sbg. RundfunkabgabeG § 1 (RIS LSB40001037)"
+  "quelle": "Sbg. RundfunkabgabeG § 1 (RIS LSB40001037); Sbg. RundfunkabgabeG § 2 (RIS LSB40015637)"
  },
  {
   "name": "Landes- und Gemeindeverwaltungsabgaben (Salzburg)",
@@ -4674,13 +4783,20 @@
     "kurz": "Sbg. ZWAG",
     "norm": "Höchstbeträge ab 1. 1. 2027 § 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032063/LSB40032063.html"
+   },
+   {
+    "kurz": "Sbg. ZWAG",
+    "norm": "§ 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026221/LSB40026221.html"
    }
   ],
-  "satz": "Höchstbetrag der Kommunalabgabe Zweitwohnsitz je Kalenderjahr nach Nutzfläche: für 2025 und 2026 (Verordnung LGBl. Nr. 88/2024, § 1) bis 40 m² 420 Euro, über 40 bis 70 m² 735 Euro, über 70 bis 100 m² 1.050 Euro, über 220 m² 2.625 Euro; ab 1. 1. 2027 (Verordnung LGBl. Nr. 114/2026, § 1) bis 40 m² 441 Euro, über 40 bis 70 m² 772 Euro, über 70 bis 100 m² 1.103 Euro, über 220 m² 2.756 Euro – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe auf Zweitwohnsitze und eine Abgabe auf Wohnungen ohne Wohnsitz als ausschließliche Gemeindeabgabe zu erheben (§ 1).",
-  "quelle": "Sbg. ZWAG § 1 (RIS LSB40026209); Höchstbeträge ab 1. 1. 2025 § 1 (RIS LSB40028685); Höchstbeträge ab 1. 1. 2027 § 1 (RIS LSB40032063)"
+  "satz": "Höchstbetrag je Kalenderjahr nach Nutzfläche in acht Stufen: Gesetz (§ 7 Abs 2) bis 40 m² 400 Euro bis über 220 m² 2.500 Euro; Verordnung LGBl. Nr. 88/2024 für 2025 und 2026 420 Euro bis 2.625 Euro; Verordnung LGBl. Nr. 114/2026 ab 1. 1. 2027 441 Euro bis 2.756 Euro (alle acht Stufen im Modul); Leerstand: Neubauwohnungen mit höheren Beträgen (§ 13 Abs 2, ab 2027 nicht überall das Doppelte) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe auf Zweitwohnsitze und eine Abgabe auf Wohnungen ohne Wohnsitz als ausschließliche Gemeindeabgabe zu erheben (§ 1). Die Leerstandsabgabe (mehr als 26 Kalenderwochen ohne gemeldeten Wohnsitz) hat in der Verordnung eigene Höchstbeträge für Neubauwohnungen und sonstige Wohnungen (LGBl. Nr. 88/2024 § 2, LGBl. Nr. 114/2026 § 2).",
+  "quelle": "Sbg. ZWAG § 1 (RIS LSB40026209); Höchstbeträge ab 1. 1. 2025 § 1 (RIS LSB40028685); Höchstbeträge ab 1. 1. 2027 § 1 (RIS LSB40032063); Sbg. ZWAG § 13 (RIS LSB40026221)"
  },
  {
   "name": "Gebrauchsabgabe für gemeindeeigene Versorgungsunternehmungen (Salzburg)",
@@ -4944,9 +5060,11 @@
    }
   ],
   "satz": "im Gesetz höchstens ein Euro je Nächtigung (§ 3 Abs 1 Kurabgabegesetz 1980); die Verordnung setzt je Kurort 0,40 bis 1,00 Euro fest (z. B. Die Krakau 0,40 Euro, Gröbming-Mitterberg 0,75 Euro, Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro) (§ 1 der Verordnung) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 wurde gelesen (§ 3: Höchstbetrag ein Euro; Befreiung bis zur Vollendung des 15. Lebensjahres, § 2 Abs 2 lit b); im Modell nicht abgebildet (`AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`, Abschnitt „Nicht modelliert“).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "kurabgabe",
+  "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 wurde gelesen (§ 3: Höchstbetrag ein Euro; Befreiung bis zur Vollendung des 15. Lebensjahres, § 2 Abs 2 lit b); im Modell abgebildet (Rahmen von höchstens einem Euro und Befreiung der unter 15-Jährigen, `AustrianLawLean/LandesAbg/Sonderabgaben.lean`; das Modul `AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean` nennt sie unter „Nicht modelliert“).",
   "quelle": "Landes-Kurabgabeverordnung 2024 § 1 (RIS LST40033238); Kurabgabegesetz 1980 § 3 (RIS LST40010272)"
  },
  {
@@ -5002,8 +5120,10 @@
    }
   ],
   "satz": "monatlich 4,70 Euro je zu entrichtendem ORF-Beitrag (§ 2); für Unternehmer mit verringerter Beitragszahl gilt eine eigene Regel im selben Paragraphen – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "orfLandesabgabe",
   "anmerkung": "Das Land erhebt die Abgabe von natürlichen Personen und Unternehmern, die ORF-Beiträge nach dem ORF-Beitrags-Gesetz 2024 entrichten; sie ist eine ausschließliche Landesabgabe (§ 1 Abs 1 und 2).",
   "quelle": "Stmk. KSAG §§ 1, 2 (RIS LST40031701, LST40031702)"
  },
@@ -5270,10 +5390,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40034248/LST40034248.html"
    }
   ],
-  "satz": "Einheitssatz 13,04 Euro je m² (Anpassung der Bauabgabe, LGBl. Nr. 23/2025, § 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Anlässlich der Baubewilligung ist dem Bauwerber von der Abgabenbehörde eine Bauabgabe vorzuschreiben (§ 15 Abs 1); darauf haftet ein gesetzliches Pfandrecht. Bisher vorgeschriebene Aufschließungsbeiträge sind bei der Vorschreibung der Bauabgabe anzurechnen (§ 119 Abs 8).",
+  "satz": "Einheitssatz je m² Bruttogeschoßfläche (Erdgeschoss zur Gänze, übrige Geschosse zur Hälfte): 11,40 Euro im Gesetz (§ 15 Abs 4), 13,04 Euro nach der Anpassung der Bauabgabe (LGBl. Nr. 23/2025, § 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "bauabgabe",
+  "anmerkung": "Anlässlich der Baubewilligung ist dem Bauwerber von der Abgabenbehörde eine Bauabgabe vorzuschreiben (§ 15 Abs 1); darauf haftet ein gesetzliches Pfandrecht. Bisher vorgeschriebene Aufschließungsbeiträge sind bei der Vorschreibung der Bauabgabe anzurechnen (§ 119 Abs 8). Betriebsobjekte der Land- und Forstwirtschaft: für nicht dem Wohnen dienende Geschoßflächen nur 25 % (§ 15 Abs 7); bei Wiedererrichtung und Nebengebäuden entfällt die Vorschreibung (Abs 8).",
   "quelle": "Stmk. BauG § 15 (RIS LST40031259); Anpassung der Bauabgabe § 1 (RIS LST40034248)"
  },
  {
@@ -5338,10 +5460,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053568/LTI40053568.html"
    }
   ],
-  "satz": "2026: 29 Cent je Kubikmeter für den maschinellen Abbau mineralischer Rohstoffe, 2,34 Euro je Meter Trasse für die Errichtung oder den Ausbau von Seilbahnen, 1,17 Euro je Quadratmeter (höchstens 46.815,56 Euro) für Sportanlagen, 35,11 Euro je tausend Kubikmeter jährlicher Wasserentnahmemenge für Anlagen zur Erzeugung von Schnee, 1,17 Euro je Sekundenliter Ausbauwassermenge für Stromerzeugungsanlagen (Verordnung LGBl. Nr. 84/2025, § 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung.",
+  "satz": "Gesetz (§ 19 Abs 3): 27,50 Cent je m³ für den maschinellen Abbau mineralischer Rohstoffe, 2,20 Euro je Meter Trasse für Seilbahnen, 1,10 Euro je m² (höchstens 44.000 Euro) für Sportanlagen, 33 Euro je tausend m³ jährlicher Wasserentnahme für Schneeanlagen, 1,10 Euro je Sekundenliter für Stromerzeugungsanlagen; geltend 2026: 29 Cent, 2,34 Euro, 1,17 Euro (höchstens 46.815,56 Euro), 35,11 Euro, 1,17 Euro (Verordnung LGBl. Nr. 84/2025, § 1); eine Verordnung für 2027 ist nicht kundgemacht – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
+  "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung. Maßgeblich ist die in der Bewilligung festgesetzte Menge (VwGH 19. 4. 2023, Ra 2023/13/0005).",
   "quelle": "Tir. NaturschutzG 2005 § 19 (RIS LTI40053222); Naturschutzabgabe, Höhe für das Jahr 2026 § 1 (RIS LTI40053568)"
  },
  {
@@ -5362,9 +5486,11 @@
    }
   ],
   "satz": "monatlich 20 v. H. der Bemessungsgrundlage, des auf das Land Tirol entfallenden Anteils der zu leistenden ORF-Beiträge (§ 2 Abs 1 und 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Abgabenschuldner ist, wer auf Grund eines Hauptwohnsitzes oder einer Betriebsstätte in Tirol ORF-Beiträge nach dem ORF-Beitrags-Gesetz 2024 zu entrichten hat (§ 1 Abs 2).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "orfLandesabgabe",
+  "anmerkung": "Abgabenschuldner ist, wer auf Grund eines Hauptwohnsitzes oder einer Betriebsstätte in Tirol ORF-Beiträge nach dem ORF-Beitrags-Gesetz 2024 zu entrichten hat (§ 1 Abs 2). Die Abgabenbeträge sind auf volle zehn Cent gerundet (§ 2 Abs 3).",
   "quelle": "Tir. KulturförderungsabgabeG 2006 §§ 1, 2 (RIS LTI40054346, LTI40054347)"
  },
  {
@@ -5730,9 +5856,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038792/LVB40038792.html"
    }
   ],
-  "satz": "20,70 Cent pro t bei Steinen, 41,40 Cent pro t bei Sand, Kies und Schuttmaterial (§ 13 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "20,70 Cent je Tonne Steine, 41,40 Cent je Tonne Sand, Kies und Schuttmaterial im Gesetz (§ 13 Abs 2); die Sätze ändern sich jährlich mit dem Baukostenindex und werden im Amtsblatt für das Land Vorarlberg verlautbart (§ 13 Abs 4), der verlautbarte Wert steht nicht im RIS-Landesrecht – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+  ],
+  "satzname": "betrag",
   "anmerkung": "Zur Entrichtung ist verpflichtet, wer Steine, Sand, Kies sowie Schuttmaterial aller Art in einer Bodenabbauanlage abbaut oder aus Gewässern entnimmt (§ 13 Abs 1); 35 v.H. des Ertrags fallen der Gemeinde des Abbaus zu, der Rest dem Naturschutzfonds (§ 12 Abs 2).",
   "quelle": "Vbg. NaturschutzG §§ 12, 13 (RIS LVB40006403, LVB40038792)"
  },
@@ -5819,10 +5947,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40043985/LVB40043985.html"
    }
   ],
-  "satz": "jährlich je Quadratmeter der Geschoßfläche höchstens 18,50 Euro in Gemeinden, in denen bei mehr als 30 % der Wohnungen keine Meldung als Hauptwohnsitz vorliegt; für Gemeinden mit geringerem Anteil gelten niedrigere Höchstbeträge (§ 5) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe von Zweitwohnungen zu erheben (§ 1).",
+  "satz": "jährlich je Quadratmeter der Geschoßfläche höchstens 18,50 Euro in Gemeinden, in denen bei mehr als 30 % der Wohnungen keine Meldung als Hauptwohnsitz vorliegt (Kategorie a), 14,10 Euro bei mehr als 15 % (b), 8,20 Euro bis 15 % (c) und zusätzlich höchstens 2.775, 2.115 bzw. 1.230 Euro im Jahr (§ 5 Abs 1); die Beträge ändern sich jährlich mit dem VPI 2020 (§ 5 Abs 3), die Kategorie der Gemeinde veröffentlicht das Land auf seiner Homepage (Abs 2), beides nicht im RIS-Landesrecht gelesen – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe von Zweitwohnungen zu erheben (§ 1). Wohnungen mit mehr als 26 Wochen im Kalenderjahr ohne Hauptwohnsitzmeldung (§ 2 Abs 2 lit a) gelten als Zweitwohnungen; das Gesetz regelt damit auch den Leerstand. Schuldner ist der Eigentümer (§ 3), fällig am 15. Februar des Folgejahres (§ 6).",
   "quelle": "Vbg. ZweitwohnungsabgabeG §§ 1, 5 (RIS LVB40043709, LVB40043985)"
  },
  {
@@ -6054,9 +6184,11 @@
    }
   ],
   "satz": "12,5 vH des Entgeltes für die Teilnahme an der Sportveranstaltung, ermäßigbar bis auf 6 vH (§ 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Beitrag wird bei den im Gebiet der Stadt Wien gegen Entgelt zugänglichen Sportveranstaltungen eingehoben (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "sportBeitrag",
+  "anmerkung": "Der Beitrag wird bei den im Gebiet der Stadt Wien gegen Entgelt zugänglichen Sportveranstaltungen eingehoben (§ 1 Abs 1). Der Satz beträgt seit 1. 3. 2026 12,5 vH, ermäßigbar bis auf 6 vH (LGBl. Nr. 3/2026); vorher 10 vH und 5 vH. Steuerpflichtig ist der Unternehmer der Sportveranstaltung (§ 4).",
   "quelle": "Wr. SportförderungsbeitragsG 2012 §§ 1, 3 (RIS LWI40002454, LWI40018001)"
  },
  {
@@ -6077,9 +6209,11 @@
    }
   ],
   "satz": "Höhe durch Verordnung der Landesregierung, höchstens so, dass der Gesamtertrag 120 % des Aufwandes für Erhaltung und Betrieb der städtischen Wasserversorgungsanlagen und Wasserzähler nicht übersteigt (§ 4) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Wasser, das in Wien aus öffentlichen Wasserversorgungsanlagen abgegeben wird, sowie die Bereitstellung von Wasserzählern unterliegen einer Abgabe (§ 1); das Gesetz regelt auch eine Abgabe auf Abwasser.",
+  "module": [
+   "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+  ],
+  "satzname": "umweltRahmenEingehalten",
+  "anmerkung": "Wasser, das in Wien aus öffentlichen Wasserversorgungsanlagen abgegeben wird, sowie die Bereitstellung von Wasserzählern unterliegen einer Abgabe (§ 1); das Gesetz regelt auch eine Abgabe auf Abwasser. Wasserabnehmer ist Abgabeschuldner (§ 6 Abs 1). Eine Verordnung der Landesregierung mit den Beträgen ist im RIS nicht zu finden (nicht gefunden, nicht „gibt es nicht“); das Modell prüft nur den Rahmen des § 4.",
   "quelle": "Wr. UmweltabgabenG §§ 1, 4 (RIS LWI40002597, LWI40002600)"
  },
  {

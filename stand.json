@@ -12950,6 +12950,7 @@
       "nummer": "1",
       "dokumentnummer": "LSB40001037",
       "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/Rundfunkabgabe.lean"
       ],
       "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
@@ -12962,6 +12963,7 @@
       "nummer": "2",
       "dokumentnummer": "LSB40015637",
       "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/Rundfunkabgabe.lean"
       ],
       "notiz": "nur zitiert, nicht modelliert (Anknüpfung an RGG unklar)"
@@ -25009,6 +25011,7 @@
       "nummer": "2",
       "dokumentnummer": "LST40022624",
       "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
       "land": "Steiermark"
@@ -25020,6 +25023,7 @@
       "nummer": "3",
       "dokumentnummer": "LST40010272",
       "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
       "land": "Steiermark",
@@ -27771,6 +27775,1332 @@
       "dokumentnummer": "LWI40018070",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Bgld. Landschaftsschutzabgabe-Neufestsetzung",
+      "gesetzesnummer": "20001394",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40027629",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75a",
+      "dokumentnummer": "LBG40023016",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75b",
+      "dokumentnummer": "LBG40023017",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. NG 1990",
+      "gesetzesnummer": "10000254",
+      "art": "§",
+      "nummer": "75c",
+      "dokumentnummer": "LBG40023018",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40018501",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40018502",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40018503",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LMFG 2024",
+      "gesetzesnummer": "20000697",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40018504",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009760",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40010567",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-MBAG",
+      "gesetzesnummer": "10000167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40010568",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten",
+      "historisch": [
+        "LKT40021125"
+      ]
+    },
+    {
+      "kurz": "K-MBAG Verordnung Höhe der Abgabe",
+      "gesetzesnummer": "20000955",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40019993",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "LKT40011207",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50c",
+      "dokumentnummer": "LKT40011208",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "LKT40011629",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-NSG 2002",
+      "gesetzesnummer": "20000118",
+      "art": "§",
+      "nummer": "50d",
+      "dokumentnummer": "LKT40011630",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40004687",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40004688",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40004689",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40004692",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40004693",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40004694",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG",
+      "gesetzesnummer": "20000191",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009630",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021111",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40021112",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40021113",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40021114",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40021115",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021116",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40021117",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40021118",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZWAG 2027",
+      "gesetzesnummer": "20001047",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40021122",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ZwaHV",
+      "gesetzesnummer": "20000530",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LKT40017634",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004058",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40004060",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40004061",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004062",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ LandschaftsabgabeG 2007",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40004063",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Landschaftsabgabeverordnung 2024",
+      "gesetzesnummer": "20000564",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40070470",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004029",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004033",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40021092",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ SeuchenvorsorgeabgabeG",
+      "gesetzesnummer": "20000561",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40063387",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018275",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40018276",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40018278",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40024441",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LandschaftsabgabeG",
+      "gesetzesnummer": "20000943",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40024442",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LSB40023990",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LSB40028669",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. Naturschutzabgabe-Neufestsetzung",
+      "gesetzesnummer": "20001501",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028672",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. RundfunkabgabeG",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40006408",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40026209",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40026211",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40026212",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40026213",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40026215",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40026217",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40026218",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40026219",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40026221",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG",
+      "gesetzesnummer": "20001389",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40027832",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
+      "gesetzesnummer": "20001505",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028685",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
+      "gesetzesnummer": "20001505",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40028686",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2027",
+      "gesetzesnummer": "20001618",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40032063",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ZWAG-Höchstbeträge 2027",
+      "gesetzesnummer": "20001618",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40032064",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "StKSAG",
+      "gesetzesnummer": "20001782",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40031701",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StKSAG",
+      "gesetzesnummer": "20001782",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40031702",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StKSAG",
+      "gesetzesnummer": "20001782",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40031704",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40029464",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40029466",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40029467",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40029468",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40029470",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40029471",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StZWAG",
+      "gesetzesnummer": "20001700",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40029475",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. Anpassung der Bauabgabe",
+      "gesetzesnummer": "20001882",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40034248",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40031259",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40010270",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40010273",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. Landes-Kurabgabeverordnung 2024",
+      "gesetzesnummer": "20001837",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40033238",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40048097",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40048098",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40048099",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40051374",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052278",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40052279",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40052280",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40052282",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055435",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TFLAG",
+      "gesetzesnummer": "20000923",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40055436",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40053222",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TNSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40053223",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40050253",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40054346",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40054347",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler KFAG 2006",
+      "gesetzesnummer": "20000219",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40054348",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tiroler Naturschutzabgabe 2026",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053568",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40006403",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40006428",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. NatSchG",
+      "gesetzesnummer": "20000466",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40038792",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40043709",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40043711",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40043712",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40043714",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40043984",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40043985",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ZAG",
+      "gesetzesnummer": "20001747",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043986",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Wr. SportförderungsbeitragsG 2012",
+      "gesetzesnummer": "20000128",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002454",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. SportförderungsbeitragsG 2012",
+      "gesetzesnummer": "20000128",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002455",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. SportförderungsbeitragsG 2012",
+      "gesetzesnummer": "20000128",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40002456",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien",
+      "historisch": [
+        "LWI40018001"
+      ]
+    },
+    {
+      "kurz": "Wr. SportförderungsbeitragsG 2012",
+      "gesetzesnummer": "20000128",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40002457",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. SportförderungsbeitragsG 2012",
+      "gesetzesnummer": "20000128",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40002458",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002597",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002598",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40002599",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40002600",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40002602",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40002605",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. UAG",
+      "gesetzesnummer": "20000139",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40002607",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
       "land": "Wien"
     }
@@ -32806,6 +34136,62 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StZWAG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-ZWAG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler Naturschutzgesetz 2005 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Gesetz über Naturschutz und Landschaftsentwicklung §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ Seuchenvorsorgeabgabegesetz §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-MBAG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ]
     }
   ],
