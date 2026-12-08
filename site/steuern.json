@@ -1665,13 +1665,20 @@
     "kurz": "ASVG",
     "norm": "§ 51 Abs 1 Z 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264337/NOR40264337.html"
+   },
+   {
+    "kurz": "ASVG",
+    "norm": "§ 74 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264339/NOR40264339.html"
    }
   ],
-  "satz": "1,1 % der allgemeinen Beitragsgrundlage (§ 51 Abs 1 Z 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Satz gilt nach § 51 Abs 1 Z 2 für vollversicherte Dienstnehmer und Lehrlinge.",
-  "quelle": "ASVG § 51 (RIS NOR40264337)"
+  "satz": "1,1 % der allgemeinen Beitragsgrundlage für Dienstnehmer und Lehrlinge (§ 51 Abs 1 Z 2); für teilversicherte selbständig Erwerbstätige ein fester Betrag im Monat, 2026 12,95 Euro (§ 74 Abs 1 Z 1, aufgewertet; Verordnung BGBl. II Nr. 263/2025) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+  ],
+  "satzname": "dienstgeber",
+  "anmerkung": "Der Satz von 1,1 % gilt nach § 51 Abs 1 Z 2 für vollversicherte Dienstnehmer und Lehrlinge. Die Selbständigen zahlen nach § 74 Abs 1 Z 1 einen Monatsbetrag, der mit der Aufwertungszahl vervielfacht wird; die Aufwertungszahl 2027 ist nicht kundgemacht und deshalb im Modell ein Parameter.",
+  "quelle": "ASVG § 51 (RIS NOR40264337); ASVG § 74 (RIS NOR40264339); Verordnung BGBl. II Nr. 263/2025 Art. 1 § 2 (RIS NOR40272989)"
  },
  {
   "name": "Arbeitslosenversicherungsbeitrag",
@@ -1682,13 +1689,25 @@
     "kurz": "AMPFG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257466/NOR40257466.html"
+   },
+   {
+    "kurz": "AMPFG",
+    "norm": "§ 2a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40227682/NOR40227682.html"
+   },
+   {
+    "kurz": "AMPFG",
+    "norm": "§ 11 Abs 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280212/NOR40280212.html"
    }
   ],
   "satz": "5,9 vH der Beitragsgrundlage, für Lehrlinge 2,3 vH (§ 2; nach dem dort wiedergegebenen Wortlaut) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2).",
-  "quelle": "AMPFG § 2 (RIS NOR40257466)"
+  "module": [
+   "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2). Bis 31. 12. 2026 mindert § 2a den Anteil der Dienstnehmer mit niedrigem Entgelt (0, 1 oder 2 vH je Stufe); § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, § 11 Abs 6 regelt einen Übergang. Selbständige können sich nach § 3 AlVG für die Arbeitslosenversicherung entscheiden (Viertel, Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach dem GSVG; Lesart im Modul).",
+  "quelle": "AMPFG § 2 (RIS NOR40257466); AMPFG § 2a (RIS NOR40227682); AMPFG § 11 (RIS NOR40280212)"
  },
  {
   "name": "Zuschlag nach dem Insolvenz-Entgeltsicherungsgesetz",
@@ -1699,13 +1718,20 @@
     "kurz": "IESG",
     "norm": "§ 12 Abs 1 Z 4 und Abs 3",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40248364/NOR40248364.html"
+   },
+   {
+    "kurz": "IESG",
+    "norm": "§ 12 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280192/NOR40280192.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Arbeitgeber haben einen Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des Arbeitslosenversicherungsbeitrags zu entrichten (§ 12 Abs 1 Z 4). Die Höhe wird nach § 12 Abs 3 vom zuständigen Bundesminister angepasst, deshalb hier nicht angegeben.",
-  "quelle": "IESG § 12 (RIS NOR40248364)"
+  "satz": "0,1 vH bis 31. 12. 2026 (IESG-Zuschlagsverordnung BGBl. II Nr. 580/2021), 0,185 vH ab 1. 1. 2027 (Verordnung BGBl. II Nr. 338/2026) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/IESG/Zuschlag.lean"
+  ],
+  "satzname": "satz2026",
+  "anmerkung": "Arbeitgeber haben einen Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des Arbeitslosenversicherungsbeitrags zu entrichten (§ 12 Abs 1 Z 4). Die Höhe setzt nach § 12 Abs 3 der zuständige Bundesminister durch Verordnung fest; der gesetzliche Höchstsatz im Modell ist 0,45 vH. Ab 1. 1. 2027 entfällt die Ausnahme für Dienstnehmer ab dem 63. Lebensjahr; die Bezugsgröße (Beitragsgrundlage oder Dienstgeberanteil) ist eine Lesart im Modul.",
+  "quelle": "IESG § 12 (RIS NOR40248364, NOR40280192); Verordnung BGBl. II Nr. 580/2021 und BGBl. II Nr. 338/2026 (Text im Modul)"
  },
  {
   "name": "Beitrag zur Betrieblichen Vorsorge (Abfertigung neu)",
@@ -1735,13 +1761,26 @@
     "kurz": "GSVG",
     "norm": "§ 27 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218736/NOR40218736.html"
+   },
+   {
+    "kurz": "GSVG",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190640/NOR40190640.html"
+   },
+   {
+    "kurz": "GSVG",
+    "norm": "§ 25a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40178451/NOR40178451.html"
    }
   ],
   "satz": "Krankenversicherung 7,65 %, Pensionsversicherung 22,8 % der Beitragsgrundlage (§ 27 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Pflichtversicherte nach § 2 Abs 1 GSVG zahlen die Beiträge für die Dauer der Pflichtversicherung (§ 27 Abs 1).",
-  "quelle": "GSVG § 27 (RIS NOR40218736)"
+  "module": [
+   "AustrianLawLean/GSVG/Beitragsgrundlage.lean",
+   "AustrianLawLean/GSVG/Beitrag.lean"
+  ],
+  "satzname": "saetze_summe",
+  "anmerkung": "Die Beitragsgrundlage ist der Gewinn (zuzüglich der Beiträge) je Monat, mindestens die Mindest- und höchstens die Höchstbeitragsgrundlage (§ 25); vorläufig gilt die aufgewertete Grundlage des drittvorangegangenen Jahres (§ 25a) und wird nachbemessen. Der Pensionsversicherungsbeitrag ist für Pflichtversicherte mit Aufschub oder Erwerbstätigkeit neben der Pension in § 27 Abs 6 anders aufgeteilt; die Beitragsgutschrift (§ 27f) gibt es nur 2026 und 2027. Modell mit Rundungsannahmen, siehe Module.",
+  "quelle": "GSVG § 27 (RIS NOR40218736); GSVG § 25 (RIS NOR40190640); GSVG § 25a (RIS NOR40178451)"
  },
  {
   "name": "Beiträge zur Pflichtversicherung nach dem BSVG",
@@ -1752,13 +1791,26 @@
     "kurz": "BSVG",
     "norm": "§ 23",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40225019/NOR40225019.html"
+   },
+   {
+    "kurz": "BSVG",
+    "norm": "§ 24",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40219099/NOR40219099.html"
+   },
+   {
+    "kurz": "BSVG",
+    "norm": "§ 30",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217519/NOR40217519.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Gelesen wurde nur die Beitragsgrundlage (§ 23); die Beitragssätze stehen an anderer Stelle des Gesetzes.",
-  "quelle": "BSVG § 23 (RIS NOR40225019)"
+  "satz": "Krankenversicherung 7,65 %, Pensionsversicherung 22,8 % der Beitragsgrundlage, davon die Betriebsführer 2026 6,8 und 17,0 %, ab 2027 6,8 und 17,4 % (§ 24 Abs 2 bis 31. 12. 2026 und ab 1. 1. 2027); Unfallversicherung 1,9 vH der Beitragsgrundlage (§ 30) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/BSVG/Beitragsgrundlage.lean",
+   "AustrianLawLean/BSVG/Beitrag.lean"
+  ],
+  "satzname": "saetze2026_summe",
+  "anmerkung": "Die Beitragsgrundlage ist bei Betriebsführern der Versicherungswert aus dem Einheitswert (nach Hundertsätzen, Stufenlesart im Modul), mindestens die Mindest- und höchstens die Höchstbeitragsgrundlage, oder bei Option die Einkünfte (§ 23). Die Fassung ab 1. 1. 2027 hat in § 24 Abs 6 eine Aufteilung (9,36 plus 7,64 vH), die zusammen 17,0 vH und nicht 17,4 vH ergibt (Spannung im Modul). Zu den Beiträgen gehört außerdem der Zuschlag nach § 30 Abs 3 (300 vH des Grundsteuermessbetrags).",
+  "quelle": "BSVG § 23 (RIS NOR40225019); BSVG § 24 (RIS NOR40219099, NOR40280824); BSVG § 30 (RIS NOR40217519)"
  },
  {
   "name": "Dienstgeberbeitrag zum Ausgleichsfonds für Familienbeihilfen",
@@ -1795,10 +1847,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218260/NOR40218260.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Bemessungsgrundlage ist bei Dienstnehmern die allgemeine Beitragsgrundlage in der Krankenversicherung oder Pensionsversicherung (§ 2 Abs 1); der Hundertsatz wurde hier nicht gelesen.",
+  "satz": "Der Tarif ist Landesrecht; in den gelesenen Ländern je Dienstnehmer und Dienstgeber 0,5 % der Bemessungsgrundlage, in Wien 0,75 % (siehe die Zeilen je Land; Vorarlberg nicht gelesen) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Bemessungsgrundlage ist bei Dienstnehmern die allgemeine Beitragsgrundlage in der Krankenversicherung oder Pensionsversicherung (§ 2 Abs 1), je Dienstverhältnis höchstens die Höchstbeitragsgrundlage; Selbständige, Lehrlinge, geringfügig Beschäftigte und Dienstnehmer in der Land- und Forstwirtschaft nach dem Landarbeitsgesetz sind ausgenommen. Die Länderzeilen sind nicht vollständig (GitHub-Issue 119).",
   "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 3); WFBG 2018 § 2 (RIS NOR40218260)"
  },
  {
@@ -2584,10 +2638,152 @@
    }
   ],
   "satz": "je 0,5 % der Bemessungsgrundlage für Dienstnehmer und Dienstgeber (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
   "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes.",
   "quelle": "Bgld. WBFBTG § 1 (RIS LBG40019740)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "K-WZG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020911/LKT40020911.html"
+   }
+  ],
+  "satz": "je 5 vT (0,5 %) der Bemessungsgrundlage für Dienstgeber und Dienstnehmer (§ 3) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "K-WZG § 3 (RIS LKT40020911)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land Niederösterreich (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "NÖ WBFBTG",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40026145/LNO40026145.html"
+   }
+  ],
+  "satz": "0,5 % für Abgabepflichtige in Niederösterreich (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "NÖ WBFBTG § 1 (RIS LNO40026145)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land Oberösterreich (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Oö. Wohnbauförderungsbeitragsgesetz",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40019013/LOO40019013.html"
+   }
+  ],
+  "satz": "einheitlich 0,5 % der Bemessungsgrundlage (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Oö. Wohnbauförderungsbeitragsgesetz § 1 (RIS LOO40019013)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Gesetz über die Festsetzung der Höhe des Wohnbauförderungsbeitrags",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020354/LSB40020354.html"
+   }
+  ],
+  "satz": "einheitlich 0,5 % der Bemessungsgrundlage (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Gesetz über die Festsetzung der Höhe des Wohnbauförderungsbeitrags § 1 (RIS LSB40020354)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Gesetz über die Höhe des Tarifs des Wohnbauförderungsbeitrags",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40022557/LST40022557.html"
+   }
+  ],
+  "satz": "0,5 % der Bemessungsgrundlage für Dienstnehmerinnen/Dienstnehmer und Dienstgeberinnen/Dienstgeber (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Gesetz über die Höhe des Tarifs des Wohnbauförderungsbeitrags § 1 (RIS LST40022557)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Tiroler Wohnbauförderungsbeitragsgesetz",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042083/LTI40042083.html"
+   }
+  ],
+  "satz": "einheitlich 0,5 % der Bemessungsgrundlage (§ 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Tiroler Wohnbauförderungsbeitragsgesetz § 1 (RIS LTI40042083)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Wien)",
+  "gruppe": "Landesabgaben",
+  "land": "Wien",
+  "erhebung": "Land Wien (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Wiener Wohnbauförderungsbeitragstarif 2018",
+    "norm": "§ 1 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017920/LWI40017920.html"
+   }
+  ],
+  "satz": "je 0,75 % der Bemessungsgrundlage für Dienstnehmerinnen/Dienstnehmer und Dienstgeberinnen/Dienstgeber (§ 1 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "tarif_beispiele",
+  "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Wiener Wohnbauförderungsbeitragstarif 2018 § 1 Abs 1 (RIS LWI40017920)"
  },
  {
   "name": "Landesumlage (Burgenland)",

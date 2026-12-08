@@ -3228,6 +3228,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40264392",
       "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean",
         "AustrianLawLean/GmbHG/GesellschafterGeschaeftsfuehrer.lean"
       ],
       "notiz": "Abs 1 Z 3 (Auszug)"
@@ -8197,6 +8198,7 @@
       "dokumentnummer": "NOR40264337",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/Aenderungen.lean"
       ],
       "bekannt": [
@@ -19148,6 +19150,7 @@
       "dokumentnummer": "NOR40272989",
       "dateien": [
         "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
       ],
       "notiz": "Verordnung, gültig bis 31.12.2026; feste Beträge § 2 Z 35 bis 41 (§§ 181, 181b ASVG); die Verordnung für 2027 (Aufwertung und Anpassung 2027) ist am 2026-12-07 im RIS nicht kundgemacht (Titelsuche BgblAuth, ris.py aenderungen --teil 2), Werte für 2027 nicht hochgerechnet; ASVG § 108 Abs 3 ab 2027 siehe NOR40279633",
@@ -22831,6 +22834,367 @@
         "AustrianLawLean/FlugAbgG/Abgabe.lean"
       ],
       "notiz": "Zielflugplätze Mittelstrecke (nur Wegweiser, Zone ist Eingabe)"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40210875",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Abs 1 Z 5: Versicherungsgrenze der Neuen Selbständigen"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40190640",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Beitragsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40178451",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "vorläufige Beitragsgrundlage, Neuzugangsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40218736",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitrag.lean"
+      ],
+      "bekannt": [
+        "NOR40281004"
+      ],
+      "notiz": "Beitragssätze; bis 31.12.2026"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "27f",
+      "dokumentnummer": "NOR40244697",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitrag.lean"
+      ],
+      "bekannt": [
+        "NOR40280102"
+      ],
+      "notiz": "Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027)"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40060141",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Anmerkung zur Höchstbeitragsgrundlage"
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12098523",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Anmerkung zur Höchstbeitragsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40276429",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Z 3 lit a: Teilversicherung der selbständig Erwerbstätigen in der Unfallversicherung; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40264339",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Monatsbetrag der selbständig Erwerbstätigen; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "108a",
+      "dokumentnummer": "NOR40114513",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Aufwertungszahlen (Anmerkung 1)"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 3",
+      "dokumentnummer": "NOR40272990",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Beträge nach dem GSVG 2026"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 5",
+      "dokumentnummer": "NOR40272992",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Hundertsätze zur Ermittlung des Versicherungswerts 2026 (BSVG)"
+    },
+    {
+      "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
+      "gesetzesnummer": "20013024",
+      "art": "Art",
+      "nummer": "1 § 6",
+      "dokumentnummer": "NOR40272993",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "feste Beträge des BSVG 2026"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264412",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Pflichtversicherung der Betriebsführer; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40225019",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ],
+      "notiz": "Beitragsgrundlage; Fassung ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40219099",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ],
+      "bekannt": [
+        "NOR40280824"
+      ],
+      "notiz": "Beitragssätze; bis 31.12.2026"
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40217519",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ],
+      "notiz": "Unfallversicherungsbeitrag und Zuschlag (in beiden Zeiträumen gleich)"
+    },
+    {
+      "kurz": "AMPFG",
+      "gesetzesnummer": "10008903",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40257466",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ],
+      "notiz": "Beitragssätze; ab 2027 im RIS gleichlautend"
+    },
+    {
+      "kurz": "AMPFG",
+      "gesetzesnummer": "10008903",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40227682",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ],
+      "notiz": "Staffel des Dienstnehmeranteils; tritt mit Ablauf des 31.12.2026 außer Kraft"
+    },
+    {
+      "kurz": "AMPFG",
+      "gesetzesnummer": "10008903",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40280212",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ],
+      "notiz": "Abs 6: Außerkrafttreten des § 2a und Übergang"
+    },
+    {
+      "kurz": "IESG",
+      "gesetzesnummer": "10008418",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40248364",
+      "dateien": [
+        "AustrianLawLean/IESG/Zuschlag.lean"
+      ],
+      "bekannt": [
+        "NOR40280192"
+      ],
+      "notiz": "Zuschlag; bis 31.12.2026"
+    },
+    {
+      "kurz": "WFBG 2018",
+      "gesetzesnummer": "20010012",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40198320",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "notiz": "Abgabepflichtige; ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "WFBG 2018",
+      "gesetzesnummer": "20010012",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218260",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Tarifvorbehalt; ab 2027 gleichlautend"
+    },
+    {
+      "kurz": "Bgld. WbfbtG",
+      "gesetzesnummer": "20001159",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40019740",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "K-WZG",
+      "gesetzesnummer": "20000258",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020911",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Tarif 5 vT"
+    },
+    {
+      "kurz": "NÖ WBFBTG",
+      "gesetzesnummer": "20001174",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40026145",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "Oö. Wohnbauförderungsbeitragsgesetz",
+      "gesetzesnummer": "20000979",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40019013",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "Festsetzung der Höhe des Wohnbauförderungsbeitrags",
+      "gesetzesnummer": "20001130",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40020354",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "Höhe des Tarifs des Wohnbauförderungsbeitrags",
+      "gesetzesnummer": "20001426",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40022557",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "Tiroler Wohnbauförderungsbeitragsgesetz",
+      "gesetzesnummer": "20000762",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40042083",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Tarif 0,5 Prozent"
+    },
+    {
+      "kurz": "Wiener Wohnbauförderungsbeitragstarif 2018",
+      "gesetzesnummer": "20000563",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017920",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 1: Tarif 0,75 Prozent; Fassung ab 1.1.2026"
     }
   ],
   "judikatur": [
@@ -27332,6 +27696,78 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSVG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSVG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSVG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSVG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BSVG §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §2a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IESG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IESG/Zuschlag.lean"
       ]
     }
   ],
