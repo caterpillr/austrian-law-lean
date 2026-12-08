@@ -2443,9 +2443,11 @@
    }
   ],
   "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1).",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "ooe_kundmachung",
+  "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1). Im Modell befreit sind Gäste bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden; der Satz kann durch Kundmachung bis zum Dreifachen erhöht werden (AP 125, `AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`).",
   "quelle": "Oö. TourismusG 2018 § 47 (RIS LOO40024546); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)",
   "land": "Oberösterreich"
  },
@@ -2463,13 +2465,20 @@
     "kurz": "Tiroler TourismusG 2006",
     "norm": "§ 31",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051512/LTI40051512.html"
+   },
+   {
+    "kurz": "Tiroler TourismusG 2006",
+    "norm": "§ 35",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051513/LTI40051513.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der beitragspflichtige Umsatz ist die Summe der steuerbaren Umsätze im Sinn des § 1 Abs 1 Z 1 UStG 1994 mit den in § 31 Abs 1 genannten Ausnahmen. Beitragssätze wurden nicht gelesen. Die Einordnung als Fremdenverkehrsabgabe folgt der FAG 2024 (§ 16 Abs 1 Z 6).",
-  "quelle": "Tiroler TourismusG 2006 § 31 (RIS LTI40051512); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben)",
+  "satz": "Grundzahl: Prozentsatz des beitragspflichtigen Umsatzes nach Beitragsgruppe I bis VII (100, 80, 50, 35, 15, 7,5 und 2,5 v. H.), Promillesatz je Tourismusverband von der Vollversammlung zwischen 6 und 15,8 v. T. festgesetzt, Mindestbeitrag 30 Euro einschließlich des Beitrags an den Tourismusförderungsfonds; Kleinunternehmer (Gesamtumsatz bis 55.000 Euro) zahlen je nach Ortsklasse und Beitragsgruppe 30 bis 54 Euro (§ 35 Abs 2, 3, 6 bis 8) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "tirol_beispiel",
+  "anmerkung": "Der beitragspflichtige Umsatz ist die Summe der steuerbaren Umsätze im Sinn des § 1 Abs 1 Z 1 UStG 1994 mit den in § 31 Abs 1 genannten Ausnahmen. Die Promillesätze der einzelnen Tourismusverbände, die Beitragsgruppenordnung und der Beitrag an den Fonds wurden nicht gelesen. Die Einordnung als Fremdenverkehrsabgabe folgt der FAG 2024 (§ 16 Abs 1 Z 6).",
+  "quelle": "Tiroler TourismusG 2006 § 31 (RIS LTI40051512); FAG 2024 § 16 (RIS NOR40261443) (Z 6 Fremdenverkehrsabgaben); § 35 (RIS LTI40051513)",
   "land": "Tirol"
  },
  {
@@ -2948,9 +2957,11 @@
    }
   ],
   "satz": "4,50 Euro pro Person und Tag der entgeltlichen Beherbergung (§ 21 Abs 1); der Betrag ist wertgesichert (§ 21 Abs 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Abgabepflichtig sind Gäste, die im Gemeindegebiet gegen Entgelt beherbergt werden oder in Wohnmobilen oder Wohnwägen auf für den ruhenden Verkehr bestimmten Flächen über Nacht bleiben (§ 20 Abs 3); Befreiungen in § 20 Abs 4.",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Abgabepflichtig sind Gäste, die im Gemeindegebiet gegen Entgelt beherbergt werden oder in Wohnmobilen oder Wohnwägen auf für den ruhenden Verkehr bestimmten Flächen über Nacht bleiben (§ 20 Abs 3); Befreiungen in § 20 Abs 4 (im Modell: Kinder und Jugendliche, die das 18. Lebensjahr noch nicht vollendet haben, Lesart des Wortlauts „bis zum vollendeten 18. Lebensjahr“).",
   "quelle": "Bgld. TourismusG 2021 §§ 20, 21 (RIS LBG40029013, LBG40029030); FAG 2024 § 16 (RIS NOR40261443) (Z 6)"
  },
  {
@@ -2965,9 +2976,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029031/LBG40029031.html"
    }
   ],
-  "satz": "Ferienwohnung in den Ortsklassen I und II: 150 Euro pro Kalenderjahr bei bebauter Fläche bis 100 m², 350 Euro bei mehr als 100 m² (§ 22 Abs 3); für die Ortsklassen III und IV gilt eine eigene Regel – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "Ferienwohnung in den Ortsklassen I und II: 150 Euro pro Kalenderjahr bei bebauter Fläche bis 100 m², 350 Euro bei mehr als 100 m² (§ 22 Abs 3); in den Ortsklassen III und IV ein Abschlag von 25 % – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "bgld_ferienwohnung",
   "anmerkung": "Der Beitrag trifft nicht gewerblich genutzte Ferienwohnungen, Mobilheime auf einem Mobilheimplatz und Schwimmkörper oder Wasserfahrzeuge über sechs Meter Länge (§ 22 Abs 1).",
   "quelle": "Bgld. TourismusG 2021 § 22 (RIS LBG40029031)"
  },
@@ -2993,10 +3006,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029034/LBG40029034.html"
    }
   ],
-  "satz": "Beitragsgruppe A 1,5 ‰ der Bemessungsgrundlage, B 1,25 ‰ (höchstens 800 Euro), C 1 ‰ (höchstens 400 Euro), D 0,75 ‰ (höchstens 200 000 Euro); die Gruppen legt die Landesregierung durch Verordnung fest (§ 25 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Bemessungsgrundlage ist der beitragspflichtige Jahresumsatz, die Summe der steuerbaren Umsätze nach § 1 Abs 1 Z 1 UStG 1994 im zweitvorangegangenen Veranlagungsjahr (§ 24 Abs 1).",
+  "satz": "Beitragsgruppe A 1,5 ‰ der Bemessungsgrundlage, B 1,25 ‰ (höchstens 800 Euro), C 1 ‰ (höchstens 400 Euro), D 0,75 ‰ (höchstens 200 000 Euro); die Gruppen legt die Landesregierung durch Verordnung fest (§ 25 Abs 1) ; Ortsklasse I bis IV zahlen 100, 80, 70 und 50 % des Promillesatzes (nur Beitragsgruppen A, B und C, die Höchstbeträge ebenso verkleinert), unter 20 Euro keine Vorschreibung (§ 25 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "bgld_hoechst_b",
+  "anmerkung": "Die Bemessungsgrundlage ist der beitragspflichtige Jahresumsatz, die Summe der steuerbaren Umsätze nach § 1 Abs 1 Z 1 UStG 1994 im zweitvorangegangenen Veranlagungsjahr (§ 24 Abs 1). Privatzimmervermieter zahlen ein Pauschale von 200, 150, 125 und 100 Euro je Jahr in den Ortsklassen I bis IV (§ 25 Abs 3); die Beitragsgruppen und Ortsklassen der Verordnung wurden nicht gelesen.",
   "quelle": "Bgld. TourismusG 2021 §§ 23–25 (RIS LBG40029032–LBG40029034)"
  },
  {
@@ -3413,10 +3428,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021099/LKT40021099.html"
    }
   ],
-  "satz": "Aufenthaltsabgabe 3,60 Euro und Infrastruktur- und Mobilitätsbeitrag 0,90 Euro je Aufenthaltstag oder Nächtigung (§ 4 Abs 1); abweichende Sätze stehen im selben Absatz – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe wird für den Aufenthalt in Unterkünften im Rahmen des Tourismus erhoben und ist eine gemeinschaftliche Landesabgabe (§ 1 Abs 1 und 2); Befreiungen in § 3.",
+  "satz": "Aufenthaltsabgabe 3,60 Euro und Infrastruktur- und Mobilitätsbeitrag 0,90 Euro je Aufenthaltstag oder Nächtigung (§ 4 Abs 1); abweichende Sätze stehen im selben Absatz ; ein geltender Wert nach einer Kundmachung wurde nicht gefunden, das Modell meldet ihn als unbekannt und setzt den Betrag im Gesetz nicht stillschweigend ein – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "kaernten_satz",
+  "anmerkung": "Die Abgabe wird für den Aufenthalt in Unterkünften im Rahmen des Tourismus erhoben und ist eine gemeinschaftliche Landesabgabe (§ 1 Abs 1 und 2); Befreiungen in § 3 (im Modell: Gäste bis zum Ende des Kalenderjahres, in dem sie das 16. Lebensjahr vollenden, sind befreit).",
   "quelle": "K-AAG §§ 1, 4 (RIS LKT40021096, LKT40021099)"
  },
  {
@@ -3436,9 +3453,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020064/LKT40020064.html"
    }
   ],
-  "satz": "Promillesätze des abgabepflichtigen Jahresumsatzes nach Gemeindegruppen, mindestens 16,35 Euro (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "Promillesätze des abgabepflichtigen Umsatzes des zweitvorangegangenen Jahres nach Abgabegruppe A bis G und Nächtigungen je Einwohner (bis 40, 40 bis 80, über 80): A 3,58, 3,78 und 3,98 ‰ bis G 0,29, 0,31 und 0,32 ‰, mindestens 16,35 Euro (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "ktag_beispiel",
   "anmerkung": "Die Tourismusabgabe fließt dem Land zu, Abgabenbehörde ist die Landesregierung (§ 1 Abs 1 und 3).",
   "quelle": "K-TAG §§ 1, 6 (RIS LKT40011683, LKT40020064)"
  },
@@ -3737,11 +3756,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40067463/LNO40067463.html"
    }
   ],
-  "satz": "pro Person und Nächtigung für Kurortgemeinden 3,00 Euro, für Nicht-Kurortgemeinden 2,60 Euro (§ 15 Abs 1); die Beträge verändern sich jährlich mit dem Verbraucherpreisindex 2020, erstmals mit Beginn des Jahres 2026, und die Landesregierung macht den valorisierten Betrag im Landesgesetzblatt kund (§ 15 Abs 2); eine Kundmachung wurde nicht gefunden; in der Fassung ab 1. 1. 2027 nennt § 15 Abs 1 3,10 Euro und 2,70 Euro – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabenpflicht unterliegen Personen, die in Gästeunterkünften nächtigen, sofern sie in der Gemeinde nicht ihren Hauptwohnsitz haben (§ 13 Abs 1). Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1). Die Verordnung über die Wertsicherung der Nächtigungstaxe (LGBl. Nr. 60/2015, zuletzt geändert durch LGBl. Nr. 30/2018; RIS LNO40034594) nennt andere Beträge nach Ortsklassen (2,40 bis 0,50 Euro); sie stammt aus der Zeit des NÖ Tourismusgesetzes 2010 und wird hier nicht mehr als Satz genannt, weil das Gesetz 2023 die Beträge selbst bestimmt. Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1).",
-  "quelle": "NÖ TourismusG 2023 §§ 8, 13, 15, 27 (RIS LNO40067463, LNO40083506, LNO40081634, LNO40087789, LNO40083521); Wertsicherung der Nächtigungstaxe § 1 (RIS LNO40034594)"
+  "satz": "pro Person und Nächtigung für Kurortgemeinden 3,00 Euro, für Nicht-Kurortgemeinden 2,60 Euro (§ 15 Abs 1); die Beträge verändern sich jährlich mit dem Verbraucherpreisindex 2020, erstmals mit Beginn des Jahres 2026, und die Landesregierung macht den valorisierten Betrag im Landesgesetzblatt kund (§ 15 Abs 2); die Kundmachungen im Landesgesetzblatt nennen für 2026 3,00 Euro und 2,60 Euro (LGBl. Nr. 66/2025) und für 2027 3,10 Euro und 2,70 Euro (LGBl. Nr. 40/2026), das sind dieselben Beträge wie im Gesetz (§ 15 Abs 1 in der Fassung bis 31. 12. 2026 und ab 1. 1. 2027); die Landesregierung kann den Betrag bis zum Doppelten erhöhen (Modell: Erhöhungsfaktor 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "noe_kundmachung_gleich_gesetz",
+  "anmerkung": "Der Abgabenpflicht unterliegen Personen, die in Gästeunterkünften nächtigen, sofern sie in der Gemeinde nicht ihren Hauptwohnsitz haben (§ 13 Abs 1). Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1). Die Verordnung über die Wertsicherung der Nächtigungstaxe (LGBl. Nr. 60/2015, zuletzt geändert durch LGBl. Nr. 30/2018; RIS LNO40034594) nennt andere Beträge nach Ortsklassen (2,40 bis 0,50 Euro); sie stammt aus der Zeit des NÖ Tourismusgesetzes 2010 und wird hier nicht mehr als Satz genannt, weil das Gesetz 2023 die Beträge selbst bestimmt. Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1); mit dem NÖ Tourismusgesetz 2023 (in Kraft seit 1. 1. 2024) ist er abgeschafft, das Gesetz 2010 trat außer Kraft (§ 28 Abs 1): Niederösterreich hat keinen Pflichtbeitrag der Unternehmen (`AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean`, `kein_pflichtbeitrag`).",
+  "quelle": "NÖ TourismusG 2023 §§ 8, 13, 15, 27, 28 (RIS LNO40067463, LNO40083506, LNO40081634, LNO40087789, LNO40083521, LNO40083522); Wertsicherung der Nächtigungstaxe § 1 (RIS LNO40034594)"
  },
  {
   "name": "Landschaftsabgabe (Niederösterreich)",
@@ -3952,13 +3973,20 @@
     "kurz": "Oö. TourismusG 2018",
     "norm": "§ 36",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018496/LOO40018496.html"
+   },
+   {
+    "kurz": "Oö. TourismusG 2018",
+    "norm": "§ 43",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024543/LOO40024543.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Unternehmerinnen und Unternehmer zahlen pro beitragspflichtiger Tätigkeit für jedes Kalenderjahr einen Tourismusbeitrag für die Tourismusgemeinde ihres Sitzes oder ihrer Betriebsstätte (§ 36 Abs 1); die Landesregierung vollzieht als Tourismusbeitragsstelle (§ 33). Beitragssätze wurden nicht gelesen.",
-  "quelle": "Oö. TourismusG 2018 §§ 33, 36 (RIS LOO40024541, LOO40018496)"
+  "satz": "Prozentsatz des beitragspflichtigen Umsatzes nach Ortsklasse (A, B, C, Statutarstadt) und Beitragsgruppe 1 bis 7, in Ortsklasse A von 0,50 % (Gruppe 1) bis 0,05 % (Gruppe 6); Höchstbemessungsgrundlage 4.280.000 Euro je Unternehmer und Tourismusgemeinde für alle Beitragsgruppen zusammen; Mindestbeitrag 34,50 bis 69 Euro (§ 43 Abs 1 bis 3, Grundbeträge im Gesetz; Indexierung nach Abs 4 nur mit Kundmachung im Landesgesetzblatt, eine Kundmachung wurde nicht gefunden) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "ooe_hoechstbemessung_gesamt",
+  "anmerkung": "Unternehmerinnen und Unternehmer zahlen pro beitragspflichtiger Tätigkeit für jedes Kalenderjahr einen Tourismusbeitrag für die Tourismusgemeinde ihres Sitzes oder ihrer Betriebsstätte (§ 36 Abs 1); die Landesregierung vollzieht als Tourismusbeitragsstelle (§ 33). Die Beitragsgruppen und Ortsklassen der Verordnungen wurden nicht gelesen.",
+  "quelle": "Oö. TourismusG 2018 §§ 33, 36 (RIS LOO40024541, LOO40018496); § 43 (RIS LOO40024543)"
  },
  {
   "name": "Landschaftsabgabe (Oberösterreich)",
@@ -4232,11 +4260,38 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028520/LSB40028520.html"
    }
   ],
-  "satz": "Die allgemeine Nächtigungsabgabe setzen die Tourismusverbände oder die Bürgermeisterin oder der Bürgermeister durch Verordnung fest (§ 5 Abs 1); das Gesetz gibt je Nächtigung Obergrenzen vor (§ 5 Abs 2): in Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C 3,00 Euro, in Ortsklasse B oder A 4,00 Euro bis 30. 9. 2026, ab 1. 10. 2026 3,50 Euro bzw. 5,00 Euro; die Verordnung LGBl. Nr. 83/2023 (§ 1, in Kraft seit 1. 12. 2023) nennt 1,95 Euro bzw. 2,65 Euro; wie beide Angaben zusammenhängen (§ 5 Abs 6), wurde nicht geklärt – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "Die allgemeine Nächtigungsabgabe setzen die Tourismusverbände oder die Bürgermeisterin oder der Bürgermeister durch Verordnung fest (§ 5 Abs 1); das Gesetz gibt je Nächtigung Obergrenzen vor (§ 5 Abs 2): in Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C 3,00 Euro, in Ortsklasse B oder A 4,00 Euro bis 30. 9. 2026, ab 1. 10. 2026 3,50 Euro bzw. 5,00 Euro; die Verordnung LGBl. Nr. 83/2023 (§ 1, in Kraft seit 1. 12. 2023) nennt 1,95 Euro bzw. 2,65 Euro; wie beide Angaben zusammenhängen (§ 5 Abs 6), wurde nicht geklärt; dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (§ 5a), ab 1. 5. 2027 1,10 Euro, und der Gemeindesatz darf nicht unter 20 vH des Höchstbetrags liegen – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "salzburg_verordnung_unter_gesetz",
   "anmerkung": "Das Land erhebt im Landesgebiet eine allgemeine Nächtigungsabgabe samt Mobilitätsbeitrag und eine besondere Nächtigungsabgabe (§ 1 Abs 1); in den Kurbezirken von Bad Gastein und Bad Hofgastein überdies eine Abgabe zur Erhaltung des Forschungsinstituts (§ 1 Abs 2). Die Höchstbeträge stehen in der Verordnung über die Höhe der Beträge (RIS LSB40027625).",
   "quelle": "Sbg. NAG §§ 1, 5 (RIS LSB40028518, LSB40028520); Höhe der Beträge der allgemeinen Nächtigungsabgabe, LGBl. Nr. 83/2023, § 1 (RIS LSB40027625)"
+ },
+ {
+  "name": "Verbandsbeitrag (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Tourismusverbände nach dem Salzburger Tourismusgesetz 2003 (§ 39)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. TourismusG 2003",
+    "norm": "§ 39",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40019118/LSB40019118.html"
+   },
+   {
+    "kurz": "Sbg. TourismusG 2003",
+    "norm": "§ 39 (Fassung ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40032041/LSB40032041.html"
+   }
+  ],
+  "satz": "Promillesatz des beitragspflichtigen Umsatzes nach Beitragsgruppe 1 bis 7: 3,6, 3, 1,8, 1,2, 0,9, 0,6 und 0,3 ‰ (§ 39 Abs 1); Mindestbetrag 25 Euro bis 31. 12. 2026, ab 1. 1. 2027 Schwellenwert von 50 Euro (§ 39 Abs 2; was erreicht sein muss, steht nicht im Wortlaut, das Modell führt zwei Lesarten); die Vollversammlung kann bis zur vierfachen Höhe erhöhen – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "sbg_schwellenwert_lesarten_2027",
+  "anmerkung": "Die Beitragsgruppen der Berufe wurden nicht gelesen.",
+  "quelle": "Sbg. TourismusG 2003 § 39 (RIS LSB40019118, ab 2027 LSB40032041)"
  },
  {
   "name": "Naturschutzabgabe (Salzburg)",
@@ -4516,8 +4571,10 @@
    }
   ],
   "satz": "pro Person und Nächtigung 1,70 Euro in Schutzhäusern und Schutzhütten, 2,20 Euro auf Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätzen, 2,80 Euro in allen sonstigen Beherbergungsbetrieben (Verordnung LGBl. Nr. 75/2026, § 1 Abs 1, anzuwenden auf alle Unterkunftnahmen ab 1. 12. 2026, § 2 Z 1); im Gesetz stehen in § 4 Abs 1 noch 1,50, 2 und 2,50 Euro; für dauernd abgestellte mobile Unterkünfte nennt § 4 Abs 2a des Gesetzes 120 Euro jährlich, die Verordnung ab 1. 1. 2027 132,20 Euro (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "stmk_verordnung_ueber_gesetz",
   "anmerkung": "Die Abgabe ist eine gemeinschaftliche Landesabgabe im Sinn des § 6 Z 4 lit a F-VG 1948 (§ 1). Die Verordnung nach § 4 Abs 4 setzt die Höhe fest; ihr Abs 2 tritt erst mit 1. 1. 2027 in Kraft (§ 2 Z 2).",
   "quelle": "Stmk. NAG §§ 1, 4 (RIS LST40029458, LST40029456); Festsetzung der Nächtigungsabgabe § 1 (RIS LST40036431)"
  },
@@ -4531,13 +4588,18 @@
     "kurz": "Stmk. Landes-Kurabgabe-VO 2024",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033238/LST40033238.html"
+   },
+   {
+    "kurz": "Stmk. Kurabgabegesetz 1980",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40010272/LST40010272.html"
    }
   ],
-  "satz": "pro Person und Nächtigung je nach Kurort 0,40 bis 1,00 Euro (z. B. Die Krakau 0,40 Euro, Gröbming-Mitterberg 0,75 Euro, Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro) (§ 1) – Stand RIS 7. 12. 2026",
+  "satz": "im Gesetz höchstens ein Euro je Nächtigung (§ 3 Abs 1 Kurabgabegesetz 1980); die Verordnung setzt je Kurort 0,40 bis 1,00 Euro fest (z. B. Die Krakau 0,40 Euro, Gröbming-Mitterberg 0,75 Euro, Aflenz Kurort 0,80 Euro, Altaussee 1,00 Euro) (§ 1 der Verordnung) – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 selbst wurde hier nicht gelesen.",
-  "quelle": "Landes-Kurabgabeverordnung 2024 § 1 (RIS LST40033238)"
+  "anmerkung": "Die Verordnung setzt die Höhe der Kurabgabe nach dem Kurabgabegesetz 1980 fest; die Liste der Orte steht in § 1 der Verordnung. Das Kurabgabegesetz 1980 wurde gelesen (§ 3: Höchstbetrag ein Euro; Befreiung bis zur Vollendung des 15. Lebensjahres, § 2 Abs 2 lit b); im Modell nicht abgebildet (`AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`, Abschnitt „Nicht modelliert“).",
+  "quelle": "Landes-Kurabgabeverordnung 2024 § 1 (RIS LST40033238); Kurabgabegesetz 1980 § 3 (RIS LST40010272)"
  },
  {
   "name": "Tourismus-Interessentenbeitrag (Steiermark)",
@@ -4559,13 +4621,20 @@
     "kurz": "Stmk. TourismusG 1992",
     "norm": "Verordnung § 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035448/LST40035448.html"
+   },
+   {
+    "kurz": "Stmk. TourismusG 1992",
+    "norm": "§ 34",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40027844/LST40027844.html"
    }
   ],
-  "satz": "Beiträge nach Ortsklasse, Beitragsgruppe und Umsatzstufe in der Interessentenbeitragstabelle (Tourismusinteressentenbeitrags-Verordnung 2026, § 1); in der Ortsklasse A zwischen 59 Euro (Mindestbeitrag der Beitragsgruppe 7) und 28.232 Euro (Beitragsgruppe 1 ab der höchsten Umsatzstufe) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "Beiträge nach Ortsklasse, Beitragsgruppe und Umsatzstufe in der Interessentenbeitragstabelle (Tourismusinteressentenbeitrags-Verordnung 2026, § 1); in der Ortsklasse A zwischen 59 Euro (Mindestbeitrag der Beitragsgruppe 7) und 28.232 Euro (Beitragsgruppe 1 ab der höchsten Umsatzstufe) ; die Beträge im Gesetz (§ 34 Abs 1, Grundbeträge) liegen darunter: Mindeststufe der Ortsklasse A 31,98 bis 80,67 Euro im Gesetz gegenüber 59 bis 152 Euro in der Verordnung – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "stmk_verordnung_werte",
   "anmerkung": "Die Tourismusinteressenten haben für jedes Kalenderjahr Interessentenbeiträge zu entrichten (§ 27 Abs 1); der Beitrag ist für jede Tourismusgemeinde zu berechnen, in der die Tätigkeit ausgeübt wird (§ 28 Abs 1).",
-  "quelle": "Stmk. TourismusG 1992 §§ 27, 28 (RIS LST40034480, LST40016686); StTIB-VO 2026 § 1 (RIS LST40035448)"
+  "quelle": "Stmk. TourismusG 1992 §§ 27, 28 (RIS LST40034480, LST40016686); StTIB-VO 2026 § 1 (RIS LST40035448); § 34 (RIS LST40027844)"
  },
  {
   "name": "Kultur- und Sportförderungsabgabe (Steiermark)",
@@ -4845,9 +4914,11 @@
    }
   ],
   "satz": "2,60 Euro je Person und Nächtigung in Beherbergungsbetrieben (§ 6 Abs 1); die Landesregierung kann für das Gebiet eines Tourismusverbandes durch Verordnung höchstens fünf Euro festsetzen (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Zur Förderung des Tourismus in Tirol wird eine Aufenthaltsabgabe erhoben (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "tirol_satz",
+  "anmerkung": "Zur Förderung des Tourismus in Tirol wird eine Aufenthaltsabgabe erhoben (§ 1 Abs 1). Im Modell befreit sind Gäste bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden; die Verordnungen der Landesregierung für einzelne Tourismusverbände wurden nicht gelesen.",
   "quelle": "Tir. AufenthaltsabgabeG 2003 §§ 1, 6 (RIS LTI40030194, LTI40051516)"
  },
  {
@@ -5109,6 +5180,71 @@
   "quelle": "Tir. AbfallgebührenG §§ 1, 2 (RIS LTI12003346, LTI40051380)"
  },
  {
+  "name": "Gästetaxe (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Gemeinden durch Verordnung der Gemeindevertretung (Taxordnung) (§ 13 Vbg. Tourismusgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 13",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40033105/LVB40033105.html"
+   },
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 14",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041482/LVB40041482.html"
+   },
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 16",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40033106/LVB40033106.html"
+   }
+  ],
+  "satz": "feststehender Betrag je Nächtigung, höchstens 3,80 Euro; der Höchstbetrag ändert sich ab 2018 jährlich mit dem Lebenshaltungskostenindex (Basis 2015), die Landesregierung verlautbart ihn im Amtsblatt (§ 16 Abs 3); der verlautbarte Wert wurde nicht gefunden – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "vorarlberg_hoechstsatz",
+  "anmerkung": "Abgabepflichtig sind alle Gäste, die im Gemeindegebiet nächtigen; befreit sind unter anderem Personen, die das 14. Lebensjahr noch nicht vollendet haben (§ 14, im Modell: Lesart „noch nicht 14 Jahre alt“). Der Unterkunftsgeber hebt die Gästetaxe ein und haftet (§ 17 Abs 2).",
+  "quelle": "Vbg. Tourismusgesetz §§ 13, 14, 16 (RIS LVB40033105, LVB40041482, LVB40033106)"
+ },
+ {
+  "name": "Tourismusbeitrag (Vorarlberg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Tourismusgemeinden (§ 6 Vbg. Tourismusgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008925/LVB40008925.html"
+   },
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008927/LVB40008927.html"
+   },
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008928/LVB40008928.html"
+   },
+   {
+    "kurz": "Vbg. Tourismusgesetz",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008936/LVB40008936.html"
+   }
+  ],
+  "satz": "Bemessungsgrundlage ist ein Hundertsatz des abgabepflichtigen Umsatzes des zweitvorangegangenen Jahres nach Abgabegruppe 1 bis 7 (90, 70, 50, 30, 15, 10 und 5 v. H.), vervielfacht mit dem Hebesatz der Gemeinde (§ 8); das veranschlagte Gesamtaufkommen ist nach oben begrenzt (§ 11 Abs 2 und 4); unter 30 Euro darf die Entrichtung unterbleiben (§ 12 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+  ],
+  "satzname": "vbg_beispiel",
+  "anmerkung": "Abgabepflichtig sind alle Personen, die von einem Standort in der Gemeinde aus eine selbständige Erwerbstätigkeit ausüben (§ 7 Abs 1). Die Abgabegruppen und Ortsklassen legt die Landesregierung fest (§ 9); die Hebesätze der einzelnen Gemeinden wurden nicht gelesen.",
+  "quelle": "Vbg. Tourismusgesetz §§ 6, 8, 9, 11 (RIS LVB40008925, LVB40008927, LVB40008928, LVB40008936)"
+ },
+ {
   "name": "Naturschutzabgabe (Vorarlberg)",
   "gruppe": "Landesabgaben",
   "land": "Vorarlberg",
@@ -5350,9 +5486,11 @@
    }
   ],
   "satz": "5 vH der Bemessungsgrundlage je Aufenthalt (§ 14), ab 1. 7. 2027 8 vH (§ 14 in der Fassung ab 1. 7. 2027); Bemessungsgrundlage ist das Entgelt für den Aufenthalt ohne Umsatzsteuer und ohne das Frühstücksentgelt im ortsüblichen Ausmaß (§ 12) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Alle Gäste, die im Gebiet der Stadt Wien in einer Unterkunft gegen Entgelt Aufenthalt nehmen, haben die Ortstaxe zu entrichten (§ 11 Abs 1); die Unterkunftgeber heben sie ein und führen sie an den Magistrat ab (§ 13 Abs 1).",
+  "module": [
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+  ],
+  "satzname": "wien_satz_stichtag",
+  "anmerkung": "Alle Gäste, die im Gebiet der Stadt Wien in einer Unterkunft gegen Entgelt Aufenthalt nehmen, haben die Ortstaxe zu entrichten (§ 11 Abs 1); die Unterkunftgeber heben sie ein und führen sie an den Magistrat ab (§ 13 Abs 1). Eine Altersbefreiung kennt das gelesene Gesetz nicht: Kinder zahlen mit (`AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`, `wien_keine_altersbefreiung`). Einen Pflichtbeitrag der Unternehmen enthält das gelesene Gesetz nicht (§ 10: Der Verband wird auch aus der Ortstaxe finanziert).",
   "quelle": "Wr. TourismusförderungsG §§ 11–14 (RIS LWI40011548, LWI40017989); § 14 in der Fassung ab 1. 7. 2027 (RIS LWI40017990)"
  },
  {

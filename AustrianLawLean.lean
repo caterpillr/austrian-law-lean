@@ -787,3 +787,7 @@ import AustrianLawLean.Praxisfaelle.VerwaltungskostenbeitragMaengel
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.VfGG.Eingabengebuehr
 import AustrianLawLean.VwGG.Eingabengebuehr
+import AustrianLawLean.Faelle.Tourismusabgaben
+import AustrianLawLean.Fragen.Tourismusabgaben
+import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
+import AustrianLawLean.TourismusAbg.Tourismusbeitrag

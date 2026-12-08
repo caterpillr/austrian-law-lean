@@ -24440,6 +24440,1107 @@
       "historisch": [
         "NOR40273418"
       ]
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40030196",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40051515",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40030198",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051516",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40030200",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40051517",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AufenthaltsabgabeG 2003",
+      "gesetzesnummer": "10000125",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40042971",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40011683",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40007237",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12002745",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12002746",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12002747",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-TAG",
+      "gesetzesnummer": "10000171",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020064",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40049640",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Beitragspflicht, Bemessungszeitraum (Abs 4)"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40051512",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "beitragspflichtiger Umsatz"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40039584",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Beitragsgruppen"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40051513",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Grundzahl, Prozentsätze, Promillesatz, Mindestbeitrag, Kleinunternehmer, Aufrunden des Umsatzes"
+    },
+    {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40049643",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Rundung auf zehn Cent"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40019621",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032036"
+      ],
+      "notiz": "ab 1. 1. 2027 Ausnahme bei Unterschreiten des Schwellenwerts"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40027726",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032037"
+      ]
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40019105",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40025925",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. TourismusG 2003",
+      "gesetzesnummer": "20000248",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40019118",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Salzburg",
+      "bekannt": [
+        "LSB40032041"
+      ],
+      "notiz": "Promillesätze, Mindestbetrag; ab 1. 1. 2027 Schwellenwert 50 Euro"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40014671",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Kosten des Verbandes aus der Ortstaxe"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40011548",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017988",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40014672",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017989",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien",
+      "bekannt": [
+        "LWI40017990"
+      ],
+      "notiz": "Satz 5 vH, ab 1. 7. 2027 8 vH"
+    },
+    {
+      "kurz": "Wr. TourismusförderungsG",
+      "gesetzesnummer": "20000355",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40014673",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40034480",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40016686",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40006644",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. TourismusG 1992",
+      "gesetzesnummer": "20000407",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40027844",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Interessentenbeitragstabelle, Index"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40008925",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Ermächtigung zur Einhebung des Tourismusbeitrags"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40043720",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40008927",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Bemessungsgrundlage und Hebesatz"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40008928",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abgabegruppen und Ortsklassen"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40043721",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40008936",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Hebesatz und Obergrenze des Gesamtaufkommens"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40043722",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 4: Entrichtung unter 30 Euro"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40033105",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40041482",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40043988",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40033106",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Gästetaxe, Höchstbetrag 3,80 Euro mit Index, Abs 3"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LVB40041483",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40033107",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. TourismusG",
+      "gesetzesnummer": "20000639",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LVB40043989",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40022624",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KurabgabeG 1980",
+      "gesetzesnummer": "20000710",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40010272",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Höchstbetrag ein Euro, Befreiung nach § 2 Abs 2"
+    },
+    {
+      "kurz": "StNAG",
+      "gesetzesnummer": "20000711",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40033172",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNAG",
+      "gesetzesnummer": "20000711",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40033085",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNAG",
+      "gesetzesnummer": "20000711",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40029456",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StNAG",
+      "gesetzesnummer": "20000711",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40022111",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40018496",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40018497",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40019288",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "mehrere Beitragsgruppen, Abs 3"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LOO40018501",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO40024543",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Prozentsätze, Höchstbemessungsgrundlage, Mindestbeiträge"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40024546",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LOO40024547",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LOO40018509",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO40024548",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40024549",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. TourismusG 2018",
+      "gesetzesnummer": "20000953",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40018512",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021096",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40021097",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40021098",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40021099",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40021100",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021101",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40021102",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028518",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40028519",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40028520",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LSB40028747",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40028522",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. NAG",
+      "gesetzesnummer": "20001237",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40028524",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40029013",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LBG40029030",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40029031",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Ferienwohnungen"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40029032",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029033",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. TourismusG 2021",
+      "gesetzesnummer": "20001302",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40029034",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Promillesätze, Ortsklassen, Höchstbeträge, Grenze 20 Euro"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40083506",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40067469",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40081634",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "bekannt": [
+        "LNO40087789"
+      ],
+      "notiz": "Beträge 2026 und ab 1. 1. 2027; Erhöhung mit Kundmachung"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40067471",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40067472",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40067474",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40067475",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40083521",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abschaffung des Interessentenbeitrags"
+    },
+    {
+      "kurz": "NÖ TourismusG 2023",
+      "gesetzesnummer": "20001381",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40083522",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Inkrafttreten, Außerkrafttreten des Gesetzes 2010"
+    },
+    {
+      "kurz": "Sbg. NAG-Betragsverordnung",
+      "gesetzesnummer": "20001447",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40027625",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Höchstbeträge 1,95 und 2,65 Euro; Verhältnis zum Gesetz ungeklärt"
+    },
+    {
+      "kurz": "StTIB-VO 2026",
+      "gesetzesnummer": "20001906",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40035448",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Beiträge 2026"
+    },
+    {
+      "kurz": "Stmk. Nächtigungsabgabe-Festsetzungsverordnung",
+      "gesetzesnummer": "20001947",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036431",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "bekannt": [
+        "LST40036434"
+      ],
+      "notiz": "Sätze 2026 und ab 1. 1. 2027 (LST40036434)"
+    },
+    {
+      "kurz": "Stmk. Nächtigungsabgabe-Festsetzungsverordnung",
+      "gesetzesnummer": "20001947",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40036432",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Steiermark"
     }
   ],
   "judikatur": [
@@ -29337,6 +30438,30 @@
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/FSchStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tiroler TourismusG 2006 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. TourismusG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. TourismusförderungsG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ]
     }
   ],

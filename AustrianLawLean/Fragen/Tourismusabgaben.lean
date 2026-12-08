@@ -1,0 +1,62 @@
+import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
+import AustrianLawLean.TourismusAbg.Tourismusbeitrag
+
+/-!
+# Fragen: Tourismusabgaben der Länder
+
+Beispielfragen an die Module von AP 125 (Nächtigungsabgaben der neun Länder, Tourismusbeiträge und Pflichtbeiträge der Unternehmen).
+Die Antworten gelten im Modell (siehe Dateikopf der Module; die Altersgrenzen „bis zum vollendeten N. Lebensjahr“ sind Lesarten, die Beträge sind Grundbeträge im Gesetz, geltende Werte nach Verordnung oder Kundmachung wurden nur teilweise gefunden), Stand 7.12.2026, Fassung ab 1.1.2027. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Tourismusabgaben
+
+/-! ## Ein Jugendlicher auf Urlaub -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Ich bin 15 Jahre alt (geboren am 1. August 2011) und übernachte am 1. Februar 2027 mit meinen Eltern in einer Pension in Kärnten. Bin ich dort von der Aufenthaltsabgabe befreit?
+    **Antwort:** Ja: In Kärnten sind Gäste bis zum Ende des Kalenderjahres befreit, in dem sie das 16. Lebensjahr vollenden (Lesart des Wortlauts). In Tirol endet die Befreiung mit dem Kalenderjahr, in dem das 15. Lebensjahr vollendet wird, dort zahlst du im Februar 2027 die 2,60 Euro je Nacht (Betrag im Gesetz). -/
+theorem frage_jugendlicher :
+    jeNachtPerson .kaernten 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ ⟨⟨2011, 8, 1⟩, false, none⟩ = .befreit .alter ∧
+    jeNachtPerson .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ ⟨⟨2011, 8, 1⟩, false, none⟩ = .betrag 260 0 := by
+  decide
+
+/-! ## Kinder und die Wiener Ortstaxe -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Mein Kind ist acht Jahre alt. Muss für das Kind bei einem Aufenthalt in Wien Ortstaxe bezahlt werden?
+    **Antwort:** Ja: Die Wiener Ortstaxe bemisst sich als Hundertsatz des Entgelts und kennt im gelesenen Gesetz keine Altersbefreiung (in Tirol und Kärnten wäre das Kind befreit). Sie beträgt bis 30. Juni 2027 5 vH, ab 1. Juli 2027 8 vH des Entgelts ohne Umsatzsteuer: bei 300 Euro im Februar 2027 15 Euro, im August 2027 24 Euro. -/
+theorem frage_wien_kind :
+    altersBefreit (abgabe .wien).altersgrenze ⟨2018, 9, 1⟩ ⟨2027, 2, 1⟩ = false ∧
+    altersBefreit (abgabe .tirol).altersgrenze ⟨2018, 9, 1⟩ ⟨2027, 2, 1⟩ = true ∧
+    wienOrtstaxe 202702 30000 = 1500 ∧ wienOrtstaxe 202708 30000 = 2400 := by
+  decide
+
+/-! ## Der Satz für das Gebiet eines Tourismusverbandes -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Darf die Aufenthaltsabgabe für das Gebiet eines Tiroler Tourismusverbandes auf 5,50 Euro je Nächtigung festgesetzt werden?
+    **Antwort:** Nein: Nach dem Gesetz beträgt die Abgabe 2,60 Euro, die Landesregierung kann sie durch Verordnung für das Gebiet eines Tourismusverbandes höchstens mit 5 Euro festsetzen, wenn das zur Erfüllung der Aufgaben des Verbandes erforderlich ist (§ 6 Abs 2). 3,50 Euro wären zulässig. Welche Verordnung gilt, wurde nicht gelesen. -/
+theorem frage_tirol_satz :
+    betragOhneBefreiung .tirol 202702 .beherbergung .gesetz (some 550) = .satzUnzulaessig ∧
+    betragOhneBefreiung .tirol 202702 .beherbergung .gesetz (some 350) = .betrag 350 0 := by
+  decide
+
+/-! ## Der Interessentenbeitrag in Niederösterreich -/
+
+open TourismusAbg.Tourismusbeitrag in
+/-- **Frage:** Ich führe ein Unternehmen in Niederösterreich. Muss ich dort einen Interessentenbeitrag an den Tourismus zahlen?
+    **Antwort:** Nein: Das NÖ Tourismusgesetz 2023 hat den Interessentenbeitrag abgeschafft (in Kraft seit 1. Jänner 2024). Auch das gelesene Wiener Tourismusförderungsgesetz enthält keinen Pflichtbeitrag (der Verband wird aus der Ortstaxe finanziert; das ist ein Befund aus dem gelesenen Text, kein Beweis). In den anderen sieben Ländern gibt es einen Beitrag nach dem Umsatz. -/
+theorem frage_noe_interessentenbeitrag :
+    rahmen .niederoesterreich = none ∧ rahmen .wien = none ∧ (rahmen .tirol).isSome = true ∧ (rahmen .kaernten).isSome = true := by
+  decide
+
+/-! ## Der Mindestbetrag der Kärntner Tourismusabgabe -/
+
+open TourismusAbg.Tourismusbeitrag in
+/-- **Frage:** Mein Unternehmen in Kärnten (Abgabegruppe G) hatte im zweitvorangegangenen Jahr nur 10 000 Euro Umsatz. Muss ich trotzdem Tourismusabgabe zahlen?
+    **Antwort:** Ja: Der Satz von 0,29 bis 0,32 Promille ergäbe unter 4 Euro, die Abgabe beträgt aber mindestens 16,35 Euro (§ 6 Abs 1 K-TAG, unabhängig von der Gruppe). Die Zuordnung deines Berufs zur Abgabegruppe wurde nicht gelesen. -/
+theorem frage_kaernten_mindestens :
+    ktagBeitrag 7 0 1000000 = 1635 ∧ ktagBeitrag 7 2 1000000 = 1635 := by
+  decide
+
+end AustrianLawLean.Fragen.Tourismusabgaben
