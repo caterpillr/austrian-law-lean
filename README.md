@@ -63,7 +63,7 @@ Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 ## Papers
 
 Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/paper.yml`). Der Link auf
-`<paper>-neueste` zeigt immer auf die neueste Version; jede Version hat außerdem ein eigenes Release.
+`<paper>-neueste` zeigt immer auf die neueste Version (stabiler Link auf das PDF); jede Version hat außerdem ein eigenes Release.
 
 * **Technischer Bericht:** *Österreichisches Recht in Lean 4. Eine formale Bibliothek und ihre Anwendung auf die
   Prüfung von Wohnungsmietverträgen* (Harald Schilly, Claude). Quelle: [`paper/`](paper/), neueste Version:
@@ -74,6 +74,10 @@ Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/pa
   zu Dual-Use-Verträgen, ALJ 2018). Quelle: [`Literatur/huber-2018/`](Literatur/huber-2018/), neueste Version:
   [dual-use-vertraege-formalisiert.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)
   (Tag `huber-2018-vN.M`).
+* **Vignette:** *Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1. Dezember 2026* (Harald
+  Schilly, Claude). Quelle: [`paper/vignette/`](paper/vignette/), neueste Version:
+  [vergessene-uebergangsregel.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/vignette-neueste/vergessene-uebergangsregel.pdf)
+  (Tag `vignette-vN.M`).
 
 ## Bauen
 
