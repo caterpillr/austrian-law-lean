@@ -110,29 +110,14 @@
 
 \begin{abstract}
   Wir beschreiben eine Bibliothek, die Teile des österreichischen Bundes- und Landesrechts im
-  Beweisassistenten Lean~4 formalisiert. Sie umfasst \ZahlDateien{} Dateien mit rund \ZahlZeilenRund{} Zeilen in \ZahlGesetzesverzeichnisse{} Gesetzesverzeichnissen, rund \ZahlSaetzeRund{} bewiesene
-  Sätze und \ZahlNormen{} Normen aus \ZahlRechtsvorschriften{} Rechtsvorschriften, die über ihre Dokumentnummer im
-  Rechtsinformationssystem des Bundes (RIS) belegt sind, dazu \ZahlRechtssaetze{} Rechtssätze aus dem RIS Justiz. Die
-  Bibliothek spielt für das Recht die Rolle, die Mathlib für die Mathematik spielt: Sie stellt
-  Definitionen, Fristen, Beträge und Fassungen so bereit, dass Anwendungen darauf aufbauen können. Wir
-  beschreiben ihre Modellierungsregeln (Geld in Cent, Wertungen als Parameter, ehrliche Ergebnistypen,
-  Fassungen nach Stichtag), den Stufenbau der Rechtsordnung mit dem Vorrang des Unionsrechts und das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden.
-  Als Anwendung stellen wir eine Prüfung von Wohnungsmietverträgen nach dem MRG, dem ABGB, dem KSchG und dem
-  Mieten-Wertsicherungsgesetz vor. Sie nimmt einen Vertrag mit seinen Tatsachen, seinem Abschlusstag und
-  seinen Klauseln und liefert einen lesbaren Prüfbericht, in dem jeder Befund Norm, Rechtssätze, Rechtsfolge
-  und das Ende der gesetzlichen Frist nennt. Über den Prüfer selbst sind Sätze bewiesen: Er findet alles,
-  was die beiden älteren Teilprüfungen für die abgeleitete Eingabe finden (die Mindestdauer der Befristung
-  ausgenommen, die er nach dem Abschlusstag rechnet); eine unzulässige Klausel durch die vorgesehene
-  Ersatzklausel zu ersetzen, erzeugt keinen neuen Mangel; und für Befristungen von 36 bis 59 Monaten bei
-  unternehmerischen Vermietern hängt der Mangel \enquote{zu kurz} genau am Stichtag des 1.~Jänner 2026. Als zweite Anwendung bilden wir die Steuern und Abgaben ab: Von den \ZSteuernZeilen{} Zeilen der Übersicht
-  \enquote{Steuern und Abgaben} hat \ZSteuernModell{} ein Modul; eine Aggregation liefert zu einer Lebenslage die
-  Liste der Abgaben und nennt \enquote{nicht berechenbar} statt eines erfundenen Betrags, wo dem Modell ein Satz oder
-  eine Eingabe fehlt. \ZPraxisfaelle{} Praxisfälle rechnen entschiedene Fälle von OGH und VwGH im Modell
-  nach; wo eine Auslegungsfrage offen ist, steht die Lesart als Parameter oder Satz da, nicht als stille Entscheidung.
-  Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
-  öffentliche Issues führen, und Fehler, die erst die \ZahlReviews{} Reviews gefunden haben, darunter Klassen, die
-  immer wiederkehren (Rundung, Voreinstellungen, Stichtage von Beträgen). Die Bibliothek ist inoffiziell;
-  ein Beweis zeigt nur, dass ein Satz im Modell gilt.
+  Beweisassistenten Lean~4 formalisiert: rund \ZahlZeilenRund{} Zeilen, rund \ZahlSaetzeRund{} bewiesene Sätze, alle
+  Normen mit ihrer Dokumentnummer im Rechtsinformationssystem des Bundes (RIS) belegt. Die Bibliothek stellt
+  Definitionen, Fristen, Beträge und Fassungen bereit, auf denen Anwendungen aufbauen können. Wir beschreiben ihre
+  Modellierungsregeln, das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden, und zwei
+  Anwendungen: eine Prüfung von Wohnungsmietverträgen, die einen lesbaren Prüfbericht liefert, und eine Übersicht der
+  Steuern und Abgaben, die zu einer Lebenslage die Abgaben auflistet. Wir berichten auch, was die Formalisierung
+  sichtbar gemacht hat: offene Auslegungsfragen und Fehler, die erst Reviews gefunden haben. Die Bibliothek ist
+  inoffiziell; ein Beweis zeigt nur, dass ein Satz im Modell gilt.
 \end{abstract}
 
 \section{Einleitung}
