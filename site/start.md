@@ -57,33 +57,18 @@ ist, steht auf der Seite [Fragen](fragen.html).
 
 ## Fälle
 
-Ein Sachverhalt wie in einer Prüfung im Jusstudium, gelöst über mehrere Gesetze: Im ersten Fall leiht eine
-Großmutter ihrem 15-jährigen Enkel ein E-Bike, der verkauft es nachts als seines, die Käuferin verschenkt es
-weiter. Im zweiten Fall will ein 16-Jähriger an seinem Geburtstag eine Lehre beginnen und sich vom eigenen
-Einkommen ein Moped kaufen — quer durch acht Bundesrechtsmodule. Im dritten Fall bricht ein 15-Jähriger ein
-und wird von der überraschten Bewohnerin im Schrecken mit einem Besen abgewehrt — zwischen StGB (Notwehr,
-Rücktritt, Körperverletzung, Sachbeschädigung, Einbruch) und § 4 JGG. Im vierten Fall wird das künstliche Bein
-(Prothese) einer Person zerstört — ein Entscheidungsbaum durch StGB (§§ 5–7, 15, 28, 83–88, 125–126), ABGB
-(§§ 1295, 1323, 1325) und OGH-Rechtsprechung (RS0092466: Implantat vs. abnehmbare Sache, RS0115363: relativ
-untauglicher Versuch, RS0031108: vermehrte Bedürfnisse). Im fünften Fall wird ein Patchwork-Nachlass von
-360 000 € über gesetzliche Erbfolge, Pflichtteilsminderung (§ 776 ABGB, OGH RS0133874, RS0142811, RS0134105),
-Testierfähigkeit einer 16-Jährigen (§ 569 ABGB), die 5/6-Falle des § 744 Abs 1 Satz 2 ABGB und das
-außerordentliche Erbrecht des Lebensgefährten (§ 748 ABGB) exakt in Brüchen und Cent durchgerechnet.
-Im sechsten Fall prallen **„grober Undank“ (§§ 948, 949 ABGB)**, **Erbunwürdigkeit (§§ 539–542)**,
-**Enterbung (§§ 770–773)** und **Familiendiebstahl (§ 166 StGB, OGH RS0134679)** aufeinander — samt
-Eintrittsrecht der Enkel (§ 542), Rücktritt vom Versuch (OGH RS0133137) und Asymmetrie der Verzeihung
-(§ 773 Abs 1 vs. Abs 2). Im siebten Fall geht es um eine **100 000-€-Schenkung an einen von zwei Söhnen**
-`N` Jahre vor dem Tod und um einen **unentgeltlichen Fruchtgenuss** (§§ 509, 752–755, 758 Abs 3,
-781–791 ABGB): unbefristete Hinzurechnung bei Kindern (§ 783), VPI-Aufwertung (§ 788), 2-Jahres-Frist
-bei Dritten samt Fruchtgenuss-Wende (OGH RS0133711), Pflichtteilsschutz auch bei gesetzlicher Erbfolge
-(§ 758 Abs 3 iVm Sachhaftung § 789 Abs 3, §§ 790–791) sowie Mieteinnahmen zu Lebzeiten vs.
-fortbestehender Fruchtgenuss (OGH RS0143694, RS0133516). Im achten Fall gerät eine
-Probeführerscheinbesitzerin nach der Weihnachtsfeier in eine **Verkehrskontrolle**: 0,6 ‰, 23 km/h zu
-schnell im Ortsgebiet, ein zweites Vormerkdelikt und ein überfälliges Pickerl — Geldstrafen nach § 37a FSG
-und § 99 StVO, eine Nachschulung, die die besondere Maßnahme des Vormerksystems verdrängt (§ 30b Abs 2
-FSG), und die Nachfrist des § 57a KFG, die es ab 19. Mai 2027 nicht mehr gibt. Bewiesen wird nicht nur die Lösung,
-sondern auch, wie sie von offenen Umständen abhängt, und Aussagen über alle Varianten des Falls. Mehr auf
-der Seite [Fälle](faelle.html).
+Ein Fall ist ein Sachverhalt wie in einer Prüfung im Jusstudium, gelöst quer über mehrere Gesetze; jeder Schritt der
+Lösung ist ein Satz, den Lean beweist. Beispiele aus den sieben Themen:
+
+- **Familie und Erbe:** [Patchwork-Nachlass](faelle/erbfall-patchwork.html), [Schenkung vor dem Tod](faelle/schenkung-vor-dem-tod.html), [Namensrecht](faelle/namensrecht.html)
+- **Ausbildung, Arbeit und Soziales:** [Lehre mit 16](faelle/lehrling.html), [Krankenstand und Kündigung](faelle/krankenstand-kuendigung.html), [Pflegegeld](faelle/pflegegeld.html)
+- **Wohnen und Bauen:** [Erste Wohnung](faelle/erste-wohnung.html), [Altbauwohnung](faelle/altbauwohnung.html), [Wallbox in der Tiefgarage](faelle/wallbox.html)
+- **Kauf, Eigentum und Schulden:** [E-Bike der Großmutter](faelle/e-bike.html), [Lohnpfändung](faelle/lohnpfaendung.html), [Phishing](faelle/phishing.html)
+- **Unternehmen und Steuern:** [FlexCo gründen](faelle/flex-co.html), [Bitcoin und der Stichtag 1. März 2021](faelle/kryptowaehrungen.html), [Wegzugsbesteuerung](faelle/wegzugsbesteuerung.html)
+- **Strafe und Verwaltung:** [Notwehr und der 15-jährige Komplize](faelle/einbruch-und-notwehr.html), [Verkehrskontrolle](faelle/verkehrskontrolle.html), [Neues Auto in Wien](faelle/autokauf.html)
+- **Staat und Bürger:** [Weg zur Staatsbürgerschaft](faelle/einbuergerung.html), [Untersagte Versammlung](faelle/versammlung.html), [Zivildienst](faelle/zivildienst.html)
+
+Alle Fälle stehen auf der Seite [Fälle](faelle.html).
 
 ## Praxisfälle
 
