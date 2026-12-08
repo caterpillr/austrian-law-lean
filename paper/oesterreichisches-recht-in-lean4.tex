@@ -7,7 +7,7 @@
 % Neuer Stand: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann
 % zahlen.tex committen. Die CI prüft vor jedem Build mit `--pruefen`, dass zahlen.tex zu seinem Commit passt.
 % Axiom-Check und Issues lassen sich nicht aus dem Git-Baum zählen und werden nur mit diesen Optionen erneuert.
-% Die wenigen Zahlen, die zahlen.tex nicht kennt (Praxisfälle, Zeilen der Steuerübersicht, Reviews eines Rings), stehen
+% Die wenigen Zahlen, die zahlen.tex nicht kennt (Praxisfälle, Zeilen der Steuerübersicht, Reviews der Abgabenmodule), stehen
 % unten als \Z...-Makros mit dem Befehl, der sie zählt; nach einem neuen Stand von zahlen.tex sind sie nachzuzählen.
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
   headings=small,numbers=noenddot]{scrartcl}
@@ -87,14 +87,11 @@
 %   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
 %   ZSteuernZeilen:       Länge der Liste in site/steuern.json
 %   ZSteuernModell:       Zeilen mit nichtleerem Feld "module"; ZSteuernAbgeschafft: Gruppe "Abgeschaffte Abgaben"
-%   ZSteuernZeilenVorher, ZSteuernModellVorher: dieselbe Zählung am Commit 678d7d4 (nach AP 113, vor Ring 11)
-%   ZReviewsRing:         reviews/2026-12-07-ap114.md bis -ap129b.md (AP 114 bis 127, 128a, 128b, 129a, 129b)
+%   ZReviewsRing:         reviews/2026-12-07-ap114.md bis -ap129b.md (die Module zu den Steuern und Abgaben)
 \newcommand{\ZPraxisfaelle}{15}
 \newcommand{\ZSteuernZeilen}{269}
 \newcommand{\ZSteuernModell}{258}
 \newcommand{\ZSteuernAbgeschafft}{10}
-\newcommand{\ZSteuernZeilenVorher}{212}
-\newcommand{\ZSteuernModellVorher}{32}
 \newcommand{\ZReviewsRing}{18}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\datei}[1]{\texttt{\small #1}}
@@ -540,7 +537,7 @@ Einzelperson im Versammlungsrecht hielt dem Review nicht stand: Die gefundenen E
 (B706/89 über fünf Personen mit Plakaten, B970/87 über zwei Personen) betrafen nie eine einzelne Person. Das
 Ergebnis folgt aus der Definition, nicht aus der Rechtsprechung, und ist jetzt so gekennzeichnet.
 
-Die \ZReviewsRing{} Reviews zu Ring 11, den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}), zeigen, welche
+Die \ZReviewsRing{} Reviews der Module zu den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) zeigen, welche
 Fehlerklassen wiederkehren. Jede Klasse nennt ein Beispiel, das der Reviewer an Code und Quelle belegt hat; alle
 sind behoben.
 
@@ -783,16 +780,14 @@ Gemeindeabgaben und die abgeschafften Abgaben; Landes- und Gemeindeabgaben stehe
 Die Liste hat \ZSteuernZeilen{} Zeilen; das ist die Zahl der Zeilen, keine amtliche Zählung. Eine Veröffentlichung, die
 die oft genannte Zahl \enquote{über 100 Steuern} belegt, haben wir nicht gefunden, und sie hängt davon ab, was man
 mitzählt. \ZSteuernAbgeschafft{} Zeilen sind abgeschaffte Abgaben; sie stehen drin, weil das FAG 2024 manche noch
-nennt. Beim Beginn von Ring~11 hatten \ZSteuernModellVorher{} von \ZSteuernZeilenVorher{} Zeilen ein Modul, jetzt sind
-es \ZSteuernModell{} von \ZSteuernZeilen. Ohne Modul sind elf Zeilen: neun abgeschaffte Abgaben und zwei Kammerumlagen
+nennt. Davon haben \ZSteuernModell{} ein Modul. Ohne Modul sind elf Zeilen: neun abgeschaffte Abgaben und zwei Kammerumlagen
 (Ziviltechniker, Rechtsanwälte), jeweils mit Begründung in der Anmerkung. \enquote{Modelliert} heißt nur, dass die
 Regeln der Abgabe oder ein Teil davon in einem Modul stehen; was fehlt, nennt der Dateikopf. Die Liste ist nicht
 vollständig: Sie verzeichnet, was im RIS als geltendes Landesrecht gelesen wurde (Gemeinderecht nur beispielhaft).
 
-\subsection{Regeln des Rings}
+\subsection{Regeln für die Module}
 
-Die Arbeitspakete des Projekts sind in Ringen geordnet, von innen (Alltag natürlicher Personen) nach außen. Ring~11
-(Arbeitspakete 114 bis 129) schloss die Lücken dieser Liste. Neben den allgemeinen Regeln legte der Plan unter anderem drei fest, die für jedes seiner Pakete gelten.
+Für die Module zu den Abgaben gelten neben den allgemeinen Modellierungsregeln (Abschnitt~\ref{sec:aufbau}) drei weitere.
 
 \begin{itemize}
   \item \textbf{Rechenregel statt Satz.} Das Modul rechnet vom Sachverhalt (Menge, Fahrzeug, Aufenthalt) zum Betrag,
@@ -805,10 +800,10 @@ Die Arbeitspakete des Projekts sind in Ringen geordnet, von innen (Alltag natür
     Ermächtigung und die Obergrenze des Landes; der Satz der einzelnen Gemeinde ist eine Eingabe.
   \item \textbf{Praxisfall nur, wo es ihn gibt.} Wo gefestigte Rechtsprechung mit Zahlen vorliegt, entsteht ein
     Praxisfall (Abschnitt~\ref{sec:praxis}); sonst keiner. Bei den Tourismus-, Gemeinde- und Landesabgaben fand sich
-    meist nur Einzelrechtsprechung ohne durchgerechnete Zahlen; diese Pakete haben deshalb keinen.
+    meist nur Einzelrechtsprechung ohne durchgerechnete Zahlen; dort gibt es deshalb keinen.
 \end{itemize}
 
-Zwei weitere Regeln haben sich in den Paketen und ihren Reviews herausgebildet und stehen bei den Modellierungsregeln
+Zwei weitere Regeln haben sich in den Reviews herausgebildet und stehen bei den Modellierungsregeln
 (Abschnitt~\ref{sec:aufbau}): \enquote{nicht gefunden} ist nicht \enquote{gibt es nicht} (für ein Land ohne gefundenes
 Landesgesetz liefert das Modul einen eigenen Ausgang, \code{nichtGefunden}; wo die Suche fehlte, haben die Reviews sie
 nachgeholt), und Grundbetrag und geltender Wert sind getrennt (Auszug~\ref{lst:stufe}).
@@ -868,37 +863,6 @@ Abgabe der Aufstellung steht nicht in der Liste, ein Posten steht mehrfach, der 
 keinen Betrag. Der letzte Befund ist kein Fehler der Aufstellung und kein Beweis ihrer Richtigkeit. \enquote{Fehlt}
 heißt: fehlt gegenüber dem Modell, nicht gegenüber dem Gesetz.
 
-\subsection{Befunde aus Ring 11}
-
-Die Seite \datei{site/befunde.md} sammelt die Befunde zu den Abgaben. Vier davon, jeder mit Beleg im Modul:
-
-\begin{enumerate}
-  \item \textbf{Der Grundbetrag ist nicht der geltende Wert.} Tirol nennt im Gesetz für die Freizeitwohnsitzabgabe
-    Höchstbeträge von 280 bis 2\,530~Euro; die Verordnung LGBl.~Nr.~85/2025 setzt sie ab 1.~Jänner 2026 auf 309 bis
-    2\,788~Euro (\code{tirol\_staffel}, \code{tirol\_geltend\_beide\_fassungen} in
-    \datei{LandesAbg/Wohnsitzabgaben.lean}). Ebenso weichen die Kärntner Naturschutzabgabe und die niederösterreichische
-    Landschaftsabgabe vom Gesetzestext ab (\datei{LandesAbg/Naturabgaben.lean}). Wer nur den Gesetzestext liest,
-    findet nicht den geltenden Betrag.
-  \item \textbf{Das Schaumweinsteuergesetz~1995 ist seit 1.~Jänner 2022 außer Kraft und gilt nur noch für Altfälle,} obwohl
-    das RIS es ohne Außerkrafttretensdatum führt: Die Auskunft steht in §~48k Abs~1 des Gesetzes und in BGBl.~I Nr.~227/2021. Die
-    Sätze blieben gleich (0~Euro für Schaumwein und Wein, 80~Euro je Hektoliter für Zwischenerzeugnisse) und stehen jetzt
-    im Biersteuergesetz~2022 (\code{saetze\_gleich}, \code{betrag\_unabhaengig\_von\_fassung} in
-    \datei{SchaumwStG/Aufhebung.lean}). Der Befund steckt im Wortlaut des §~48k; \code{altes\_gesetz\_bis\_2021} ist ein
-    ausgewiesener Definitionssatz.
-  \item \textbf{Ein inländisch zugelassener Pkw bis 3,5 Tonnen zahlt nie zugleich die motorbezogene
-    Versicherungssteuer und die Kraftfahrzeugsteuer.} Das KfzStG trifft ihn nur, solange keine Haftpflichtversicherung
-    nach §~6 VersStG besteht (§~1 Abs~1 Z~1 lit~c); in einem Jahr mit Versicherungslücke fallen beide nacheinander an.
-    Belege: \code{pkw\_mit\_haftpflicht\_\allowbreak nicht\_\allowbreak steuerbar} und
-    \code{pkw\_ohne\_haftpflicht\_\allowbreak steuerbar} in \datei{KfzStG/Steuerpflicht.lean} sowie
-    \code{mara\_nicht\_beides} in \datei{Faelle/Pkwjahr.lean}.
-  \item \textbf{\enquote{Keine Tarifpost} ist nicht \enquote{null Euro}.} \enquote{Luftsteuer} ist ein Sprachgebrauch
-    der Presse, kein Begriff des Gesetzes. In Wien stehen Sonnenschutz, Vordächer und Lampen in Anlage~I zum
-    Gebrauchsabgabegesetz, und der Tarif enthält dafür keine Tarifpost. Für bestehende Erlaubnisse entfällt die
-    Abgabepflicht ausdrücklich (§~18 Abs~16 Z~3 und Abs~18 Z~2); ob für neue Nutzungen etwas zu zahlen ist, sagt
-    der Wortlaut nicht, und das Modell meldet \code{keinTarifpost}, nicht null (\code{anlageI\_ohne\_tarifpost}
-    in \datei{GemeindeAbg/Gebrauchsabgabe.lean}).
-\end{enumerate}
-
 \section{Grenzen}\label{sec:grenzen}
 
 \begin{itemize}
@@ -952,7 +916,7 @@ nötig ist und dass beides Fehler findet, die das jeweils andere übersehen hät
 
 \section{Ausblick}
 
-Ring~11 ist abgeschlossen (Abschnitt~\ref{sec:steuern}), und jedes seiner Pakete hatte ein Review. Offen bleibt einiges. Die Höhe der beiden Kammerumlagen
+Die Module zu den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) sind fertig, soweit die Quellen gelesen wurden, und jedes Paket hatte ein Review. Offen bleibt einiges. Die Höhe der beiden Kammerumlagen
 ist ein Beschluss der Kammern und steht nicht im RIS; die Übersicht ist im Landes- und Gemeinderecht nicht vollständig; die Beträge
 für 2027 folgen, sobald die Kundmachungen im RIS stehen, und die Auslegungsfragen, die die Module als Lesarten
 ausweisen, warten auf Fundstellen (\ZahlIssuesOffen{} Issues sind offen, \ZahlIssuesGeschlossen{} geschlossen). Darüber
