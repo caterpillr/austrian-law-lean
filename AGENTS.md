@@ -259,7 +259,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Jedes Paper und jede neue Fassung bekommt vor dem Tag ein Review (`reviews/<datum>-paper-<thema>.md`).
    Ein Tag `bericht-vN.M` bzw. `<kurzname>-vN.M` baut das PDF und veröffentlicht es als Release
    (`.github/workflows/paper.yml`, dazu `<name>-neueste`). **Auf aiXiv wird erst nach Haralds
-   ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`).
+   ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`), nie mit Agentensitzungen: `--no-sessions`; Kategorie math.LO, da aiXiv keine Rechtskategorie hat, Sprache deutsch, `ai-authored`).
 
 12. **Praxisfälle und Privatpersonen** (seit 7. 12. 2026). Neben den Beweisen gibt es Tests aus der echten
    Welt: entschiedene Fälle mit bekanntem Ergebnis, im Modell nachgerechnet (`AustrianLawLean/Praxisfaelle/`,
