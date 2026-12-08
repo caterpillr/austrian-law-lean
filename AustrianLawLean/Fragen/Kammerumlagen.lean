@@ -40,7 +40,7 @@ theorem frage_aelterer_mitarbeiter :
 open AKG.Umlage ASVG.Beitragsgrundlage in
 /-- **Frage:** Ich verdiene 8 000 Euro brutto im Monat (kein Lehrling, kammerzugehörig). Zahle ich mehr Arbeiterkammerumlage als eine Kollegin mit 6 930 Euro?
     **Antwort:** Nein: Die Umlage wird nur bis zur Höchstbeitragsgrundlage der Krankenversicherung berechnet (2026: 6 930 Euro im Monat; § 61 Abs 2 AKG), beide zahlen bei einem Satz von 0,5 Prozent 34,65 Euro. Bei 3 000 Euro wären es 15,00 Euro, ein Lehrling zahlt nichts (§ 17 Abs 2 AKG).
-    Der Satz ist der Höchstsatz; den tatsächlichen Satz beschließt die Hauptversammlung der Bundesarbeitskammer. -/
+    Der Satz ist der Höchstsatz; den tatsächlichen Satz beschließt die Hauptversammlung der Bundesarbeitskammer. Gerechnet ist nur das laufende Entgelt; ob und bis zu welcher Grenze Sonderzahlungen (13. und 14. Gehalt) einbezogen sind, ist offen (siehe `AKG.Umlage`). -/
 theorem frage_ak_umlage :
     umlageMonat ⟨true, false, false, true⟩ hoechstBp hbgTag2026 ⟨800000, 0⟩ = 3465 ∧
     umlageMonat ⟨true, false, false, true⟩ hoechstBp hbgTag2026 ⟨693000, 0⟩ = 3465 ∧
@@ -63,9 +63,10 @@ theorem frage_grundumlage_erstjahr :
 /-! ## Landwirtschaftskammer in Niederösterreich -/
 
 open LWKammer.Umlage in
-/-- **Frage:** Mir gehört in Niederösterreich ein kleiner land- und forstwirtschaftlicher Betrieb mit 8 000 Quadratmetern. Bin ich umlagepflichtig bei der Landwirtschaftskammer?
-    **Antwort:** Nein: In Niederösterreich ist die Umlage (§ 29 Abs 1 NÖ Landwirtschaftskammergesetz) erst von Eigentümern mit mindestens einem Hektar zu entrichten; mit 10 000 Quadratmetern wäre ich es. Im Burgenland gibt es diese Mindestgröße im gelesenen Gesetz nicht
-    (§ 25 Burgenländisches Landwirtschaftskammergesetz). -/
+/-- **Frage:** Mir gehört in Niederösterreich ein kleiner land- und forstwirtschaftlicher Betrieb mit 8 000 Quadratmetern, den ich verpachtet habe und nicht selbst bewirtschafte. Bin ich als Eigentümer umlagepflichtig bei der Landwirtschaftskammer?
+    **Antwort:** Nein: Die Eigentümerumlage in Niederösterreich (§ 29 Abs 1 lit a und b NÖ Landwirtschaftskammergesetz) ist erst von Eigentümern mit mindestens einem Hektar zu entrichten; mit 10 000 Quadratmetern wäre ich es. Wer den Betrieb selbst bewirtschaftet, kann
+    nach lit c (Einheitswert(anteil) von mindestens 150 Euro) oder lit d (Betriebsführer nach dem BSVG, nur Grundbetrag) auch unter einem Hektar pflichtig sein; das ist nicht modelliert. Im Burgenland gibt es diese Mindestgröße in § 25 des Burgenländischen Landwirtschaftskammergesetzes nicht
+    (die Mitgliedschaft nach § 3 ist nicht geprüft). -/
 theorem frage_landwirtschaftskammer_hektar :
     pflichtig .niederoesterreich true 8000 = false ∧ pflichtig .niederoesterreich true 10000 = true ∧
     pflichtig .burgenland true 8000 = true := by

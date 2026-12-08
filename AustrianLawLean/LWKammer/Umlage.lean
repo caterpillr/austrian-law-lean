@@ -12,7 +12,7 @@ gesetzliche Höchstgrenze. Die Länder und ihre RIS-Dokumentnummern der gelesene
 | Land | Gesetz, Bestimmung | RIS-Dokument |
 |---|---|---|
 | Burgenland | Burgenländisches Landwirtschaftskammergesetz, § 25 Kammerumlagen; Verordnung LGBl. Nr. 100/2025 (Grundbetrag) | `LBG40015707`; `LBG40028894` |
-| Kärnten | Kärntner Landwirtschaftskammergesetz 1991, § 32 Kammerumlage | `LKT40018533` |
+| Kärnten | Kärntner Landwirtschaftskammergesetz 1991, § 32 Kammerumlage; Verordnung LGBl. Nr. 80/2026 (Grundbetrag ab 1. 1. 2027, nur im Landesgesetzblatt `LGBLA_KA_20261202_80`, noch nicht im konsolidierten Landesrecht) | `LKT40018533` |
 | Niederösterreich | NÖ Landwirtschaftskammergesetz, § 29 Kammerumlagen | `LNO40032071` |
 | Oberösterreich | Oö. Landwirtschaftskammergesetz 1967, § 40 Kammerumlage | `LOO40014317` |
 | Salzburg | Salzburger Landwirtschaftskammergesetz 2000, § 38 Kammerumlage | `LSB40028412` |
@@ -26,7 +26,7 @@ Zitate:
   mit Verordnung der Landesregierung unter Berücksichtigung der Lebenshaltungskosten, ausgehend von einem Betrag von 27 Euro zum 1. Jänner 2012, festzusetzen.“ „Der Hebesatz der Beitragsgrundlage wird alljährlich von der Vollversammlung festgesetzt.“
   Beitragsgrundlage (Abs 4) ist „der für Zwecke der Grundsteuer ermittelte Messbetrag“. Verordnung LGBl. Nr. 100/2025 (`LBG40028894`): „Der Grundbetrag der Kammerumlagen wird mit 40,16 Euro festgesetzt.“ In Kraft ab 1. Jänner 2026 (`LBG40028895`).
 * **Kärnten, § 32 Abs 2, 2a, 3 und 4 (`LKT40018533`):** „Die Kammerumlage ist jeweils für ein Kalenderjahr (Erhebungszeitraum) zu erheben und setzt sich aus einem Grundbetrag in der Höhe von 49,00 Euro und einem Hundertsatz (Hebesatz) der Beitragsgrundlage zusammen.“
-  „Der in Abs. 2 festgesetzte Grundbetrag vermindert oder erhöht sich, beginnend mit dem 1. Jänner 2024, jährlich in dem Maß, das sich aus der Veränderung des von der Bundesanstalt Statistik Österreich verlautbarten Verbraucherpreisindex 2020 […] ergibt“; „Beitragsgrundlage ist
+  „Der in Abs. 2 festgesetzte Grundbetrag vermindert oder erhöht sich, beginnend mit dem 1. Jänner 2024, jährlich in dem Maß, das sich aus der Veränderung des von der Bundesanstalt Statistik Österreich verlautbarten Verbraucherpreisindex 2020 […] ergibt“ (Abs 2a; „Ändert sich der Grundbetrag, so ist dieser […] durch Verordnung der Landesregierung im Landesgesetzblatt kundzumachen“). Die Verordnung der Landesregierung vom 1. Dezember 2026, LGBl. Nr. 80/2026 (kundgemacht am 2. Dezember 2026): „Der Grundbetrag der Kammerumlage gemäß § 32 Abs. 2 Kärntner Landwirtschaftskammergesetz 1991 beträgt € 53,17.“ In Kraft ab 1. Jänner 2027. „Beitragsgrundlage ist
   a) hinsichtlich der im § 4 Abs. 1 lit. a und c angeführten Betriebe der für Zwecke der Grundsteuer ermittelte Meßbetrag“; „Der Hebesatz darf 1200 Prozent des Grundsteuermessbetrages nicht übersteigen.“
 * **Niederösterreich, § 29 Abs 2, 3 und 4 (`LNO40032071`):** „Die Kammerumlagen werden jeweils für ein Kalenderjahr (Erhebungszeitraum) erhoben a) als Hundertsatz (Hebesatz) der Beitragsgrundlage von den in Abs. 1 lit.a) bis c) genannten Kammerumlagepflichtigen, b) als Grundbetrag von
   den in Abs. 1 lit.d) genannten Kammerumlagepflichtigen.“ „Der Grundbetrag wird zum 1. 1. 2000 mit einem Betrag von € 23,62 festgesetzt. Er ist von der Vollversammlung der Landes-Landwirtschaftskammer unter Berücksichtigung der Lebenshaltungskosten mit Wirkung ab 1. Jänner eines Folgejahres neu
@@ -53,19 +53,19 @@ Abfrage `ris.py judikatur "LKG §25"` (VwGH und VfGH) und die Suche nach den Lan
 
 ## Spannungen
 
-Keine aus Rechtsprechung oder Materialien belegt. Zwei Unstimmigkeiten im Wortlaut ändern das Modell nicht: Das Burgenländische Gesetz nennt als Ausgangswert 27 Euro zum 1. Jänner 2012, die Verordnung LGBl. Nr. 100/2025 setzt 40,16 Euro fest (das Modell nimmt den Verordnungswert); die
-Verordnung zur Indexierung des Kärntner Grundbetrags ist im RIS nicht gelesen, 49,00 Euro ist der Ausgangswert vom 1. Jänner 2024.
+Keine aus Rechtsprechung oder Materialien belegt. Zwei Unstimmigkeiten im Wortlaut ändern das Modell nicht: Das Burgenländische Gesetz nennt als Ausgangswert 27 Euro zum 1. Jänner 2012, die Verordnung LGBl. Nr. 100/2025 setzt 40,16 Euro fest (das Modell nimmt den Verordnungswert); für Kärnten gilt 49,00 Euro bis 31. Dezember 2026 und nach der Verordnung LGBl. Nr. 80/2026 ab 1. Jänner 2027 53,17 Euro (`kaernten_grundbetrag_2027`). Die Verordnung steht im Landesgesetzblatt (Applikation `LgblAuth` der RIS-Schnittstelle), nicht im
+konsolidierten Landesrecht, das die Titelsuche von `tools/ris.py` durchsucht.
 
 ## Befunde
 
-* **Alle neun Länder erheben die Umlage vom Grundsteuermessbetrag, fünf nennen einen Grundbetrag mit Zahl (`rahmen`, `grundbetrag_tabelle`):** Burgenland 40,16 Euro (Verordnung 2026), Kärnten 49,00 Euro (Ausgangswert 2024), Niederösterreich 23,62 Euro (Ausgangswert 2000, Neufestsetzung bei fünf Prozent Änderung der Lebenshaltungskosten),
+* **Alle neun Länder erheben die Umlage vom Grundsteuermessbetrag, fünf nennen einen Grundbetrag mit Zahl (`rahmen`, `grundbetrag_tabelle`):** Burgenland 40,16 Euro (Verordnung 2026), Kärnten 49,00 Euro (bis 2026; 53,17 Euro ab 1. 1. 2027), Niederösterreich 23,62 Euro (Ausgangswert 2000, Neufestsetzung bei fünf Prozent Änderung der Lebenshaltungskosten),
   Oberösterreich 14,50 Euro (bis zum Dreifachen, aber erst bei 750 Prozent Hebesatz), Tirol 40,00 Euro (bis zum Dreifachen); in Wien höchstens 145,34 Euro; in Salzburg legt die Vollversammlung den Grundbetrag fest, ohne Betrag im Gesetz; die Steiermark und Vorarlberg haben in der gelesenen Bestimmung keinen Grundbetrag.
 * **Gesetzliche Höchstgrenzen des Hebesatzes (`hebesatz_tabelle`):** Kärnten 1 200, Oberösterreich 750, Tirol 1 500 und Vorarlberg 1 200 Prozent des Messbetrags; in Burgenland, Niederösterreich (Anzeigepflicht ab 400 Prozent für die Landeskammer und 100 Prozent für die Bezirkskammern, § 29 Abs 5), Salzburg und Wien nennt das Gesetz keine Grenze; die Steiermark begrenzt die Umlage mit drei Prozent des Einheitswerts (`stmk_drei_prozent`).
-* **Niederösterreich und Steiermark: erst ab einem Hektar (`unter_ein_hektar_frei`).**
+* **Niederösterreich und Steiermark: Eigentümer erst ab einem Hektar (`unter_ein_hektar_frei`):** nur die Umlage der Eigentümer (Niederösterreich § 29 Abs 1 lit a und b, Steiermark § 32 Abs 1). Wer in Niederösterreich bewirtschaftet (lit c, Einheitswert(anteil) ab 150 Euro) oder als Betriebsführer nach dem BSVG zahlt (lit d, nur Grundbetrag), ist auch unter einem Hektar pflichtig; in der Steiermark zahlen Eigentümer unter einem Hektar statt der Umlage den Kammerbeitrag A (mindestens 7,00 Euro, § 33). Beides ist nicht modelliert; `pflichtig` sagt `false` nur für die Eigentümerumlage.
 * **Oberösterreich bindet die Erhöhung des Grundbetrags an den Höchst-Hebesatz (`ooe_erhoehung_nur_bei_750`).**
 
 **Annahmen:** (1) Beträge in Cent; der Hebesatz in Prozent des Messbetrags (wie `GrStG.Steuer.jahresbetragCent`), abgerundet. (2) Die Grundbeträge sind die im RIS gelesenen Werte; wo sie nach dem Gesetz fortgeschrieben werden (Kärnten, Niederösterreich), ist es der Ausgangswert
-(`Rahmen.veraenderlich`), der nicht der heute geltende sein muss. (3) Salzburg, Steiermark und Vorarlberg: kein Grundbetrag im Gesetz, der Eingabewert ist frei (Salzburg) beziehungsweise fehlt (Steiermark, Vorarlberg: Grundbetrag null). (4) Die Mindestfläche von einem Hektar (Niederösterreich, Steiermark)
+(`Rahmen.veraenderlich`), der nicht der heute geltende sein muss. (3) Salzburg, Steiermark und Vorarlberg: kein Grundbetrag im Gesetz, der Eingabewert ist frei (Salzburg) beziehungsweise fehlt (Steiermark, Vorarlberg: Grundbetrag null). Niederösterreich: Den Grundbetrag zahlen nur Betriebsführer nach dem BSVG (Abs 1 lit d, Abs 2 lit b), die Eigentümer nach lit a bis c nur den Hebesatz; `umlage` summiert beides für einen Eigentümer, der zugleich Betriebsführer ist, sonst ist der Grundbetrag null einzusetzen. Burgenland: Den Grundbetrag zahlen nur Mitglieder, die nach dem BSVG einen Betriebsbeitrag schulden (Abs 3 letzter Satz). (4) Die Mindestfläche von einem Hektar (Niederösterreich, Steiermark)
 wird nach den Quadratmetern des Betriebs geprüft (10 000 Quadratmeter). (5) Die Steiermark-Grenze von drei Prozent des Einheitswerts bezieht sich auf die Umlage insgesamt (Wortlaut: „Sie darf 3% des Einheitswertes … nicht übersteigen“). (6) Zu den Eingaben: Messbetrag, Einheitswert, Hebesatz und Grundbetrag
 sind Eingaben ohne Vorgabe.
 
@@ -118,7 +118,8 @@ def rahmen : Land → Rahmen
 /-- Die Umlage in Cent: Grundbetrag plus Messbetrag mal Hebesatz (Prozent), abgerundet (`GrStG.Steuer.jahresbetragCent`). -/
 def umlage (messbetrag hebesatz grundbetrag : Nat) : Nat := grundbetrag + GrStG.Steuer.jahresbetragCent messbetrag hebesatz
 
-/-- Ist der Eigentümer eines Betriebs mit `flaeche` Quadratmetern umlagepflichtig? Eigentümer und mindestens die Mindestfläche des Landes, soweit es eine nennt. -/
+/-- Ist der **Eigentümer** eines Betriebs mit `flaeche` Quadratmetern nach der Eigentümerbestimmung des Landes umlagepflichtig (Niederösterreich § 29 Abs 1 lit a und b, Steiermark § 32 Abs 1)? Eigentümer und mindestens die
+    Mindestfläche des Landes, soweit es eine nennt. `false` heißt nur, dass die Eigentümerbestimmung nicht greift, nicht dass der Betrieb überhaupt frei ist: Bewirtschafter, Betriebsführer und der Kammerbeitrag A der Steiermark sind nicht modelliert. -/
 def pflichtig (l : Land) (eigentuemer : Bool) (flaeche : Nat) : Bool :=
   eigentuemer && (match (rahmen l).mindestflaeche with
     | some m => decide (m ≤ flaeche)
@@ -173,9 +174,17 @@ theorem umlage_monoton_hebesatz (m g : Nat) {h1 h2 : Nat} (hh : h1 ≤ h2) : uml
   have := GrStG.Steuer.jahresbetrag_monoton_hebesatz m hh
   omega
 
-/-- Salzburg und Burgenland nennen keine Höchstgrenze für Hebesatz oder Grundbetrag (Definitionssatz, ausgewiesen): Jeder Beschluss ist im Rahmen des Modells gültig. -/
+/-- Salzburg nennt weder für den Hebesatz noch für den Grundbetrag eine Höchstgrenze (Definitionssatz, ausgewiesen): Jeder Beschluss ist im Rahmen des Modells gültig (Burgenland: Hebesatz ohne Grenze, der Grundbetrag steht in einer Verordnung). -/
 theorem salzburg_keine_grenze (m e h g : Nat) : gueltig .salzburg m e h g = true := by
   simp [gueltig, rahmen]
+
+/-- Der Grundbetrag Kärntens ab 1. Jänner 2027 in Cent (Verordnung der Landesregierung LGBl. Nr. 80/2026): 53,17 Euro. -/
+def kaerntenGrundbetrag2027 : Nat := 5317
+
+/-- Die Verordnung für 2027 ist mit dem Gesetz verträglich: 53,17 Euro liegen mehr als 5 Prozent über 49,00 Euro (Abs 2a: Änderungen bis 5 Prozent bleiben unberücksichtigt); `rahmen` behält den Wert des Gesetzes (bis 2026). -/
+theorem kaernten_grundbetrag_2027 :
+    kaerntenGrundbetrag2027 = 5317 ∧ 4900 * 105 / 100 < kaerntenGrundbetrag2027 ∧ (rahmen .kaernten).ausgangswert = some 4900 := by
+  decide
 
 /-- Kärnten: Hebesatz 1 200 Prozent ist erlaubt, 1 201 nicht. -/
 theorem kaernten_1200 : gueltig .kaernten 10000 0 1200 4900 = true ∧ gueltig .kaernten 10000 0 1201 4900 = false := by
@@ -206,7 +215,8 @@ theorem stmk_drei_prozent :
     gueltig .steiermark 2000 1000000 1500 0 = true ∧ gueltig .steiermark 2000 1000000 1501 0 = false := by
   decide
 
-/-- Niederösterreich und Steiermark: erst ab einem Hektar (10 000 Quadratmeter); Burgenland ohne Mindestfläche; wer nicht Eigentümer ist, ist nicht pflichtig. -/
+/-- Niederösterreich und Steiermark: die Eigentümerumlage erst ab einem Hektar (10 000 Quadratmeter); Burgenland ohne Mindestfläche in § 25 (die Mitgliedschaft nach § 3 ist nicht geprüft); wer nicht Eigentümer ist, ist nicht nach der Eigentümerbestimmung pflichtig
+    (Definitionssatz, ausgewiesen: wertet `pflichtig` aus). -/
 theorem unter_ein_hektar_frei :
     pflichtig .niederoesterreich true 9999 = false ∧ pflichtig .niederoesterreich true 10000 = true ∧
     pflichtig .steiermark true 9999 = false ∧ pflichtig .steiermark true 10000 = true ∧

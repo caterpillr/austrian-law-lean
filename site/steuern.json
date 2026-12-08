@@ -1876,7 +1876,7 @@
    "AustrianLawLean/WKG/Kammerumlage.lean"
   ],
   "satzname": "saetze_gueltig",
-  "anmerkung": "Das BMF-Verzeichnis führt die Kammerumlage als eigene Abgabenart. Die tatsächlichen Hundertsätze und die Schwellenwerte beschließt das Erweiterte Präsidium der Bundeskammer; sie stehen nicht im RIS (Modell: Parameter, geprüft gegen die Höchstsätze). Die Staffel ist als relative Minderung des Hundertsatzes gelesen (Lesart). Von der Bemessungsgrundlage wird die Umsatzsteuer auf Investitionen abgezogen (Abs 2); Kreditinstitute und Versicherungsunternehmen haben eigene Bemessungsgrundlagen (Abs 3, nur Versicherungen modelliert).",
+  "anmerkung": "Das BMF-Verzeichnis führt die Kammerumlage als eigene Abgabenart. Die tatsächlichen Hundertsätze und die Schwellenwerte beschließt das Erweiterte Präsidium der Bundeskammer; sie stehen nicht im RIS (Modell: Parameter, geprüft gegen die Höchstsätze). Die Staffel ist als relative Minderung des Hundertsatzes gelesen (Lesart). Ob steuerfreie Umsätze die Umsatzgrenze von 150 000 Euro mitbestimmen, ist nicht entschieden (nach dem Wortlaut „Umsätze gemäß § 1 Abs. 1 Z 1 UStG“ eher ja, keine Rechtsprechung). Von der Bemessungsgrundlage wird die Umsatzsteuer auf Investitionen abgezogen (Abs 2); Kreditinstitute und Versicherungsunternehmen haben eigene Bemessungsgrundlagen (Abs 3, nur Versicherungen modelliert).",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Kammerumlage); WKG § 122 (RIS NOR40193339)"
  },
  {
@@ -1987,12 +1987,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40018533/LKT40018533.html"
    }
   ],
-  "satz": "Grundbetrag 49,00 Euro (Ausgangswert, ab 1. 1. 2024 nach dem Verbraucherpreisindex 2020 angepasst) plus Hebesatz bis höchstens 1 200 % des Grundsteuermessbetrags (Abs 2 bis 4) – Stand RIS 7. 12. 2026",
+  "satz": "Grundbetrag 49,00 Euro bis 31. 12. 2026 und 53,17 Euro ab 1. 1. 2027 (Verordnung LGBl. Nr. 80/2026; nach dem Verbraucherpreisindex 2020 angepasst) plus Hebesatz bis höchstens 1 200 % des Grundsteuermessbetrags (Abs 2 bis 4) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/LWKammer/Umlage.lean"
   ],
   "satzname": "grundbetrag_tabelle",
-  "anmerkung": "Die Verordnung der Landesregierung über den indexierten Grundbetrag steht im RIS nicht in der gelesenen Fassung; 49,00 Euro ist der Wert des Gesetzes.",
+  "anmerkung": "Die Verordnung der Landesregierung vom 1. Dezember 2026 (LGBl. Nr. 80/2026, kundgemacht am 2. 12. 2026) setzt den Grundbetrag ab 1. Jänner 2027 mit 53,17 Euro fest; sie steht im Landesgesetzblatt, noch nicht im konsolidierten Landesrecht. 49,00 Euro ist der Wert des Gesetzes (bis 2026).",
   "quelle": "Kärntner Landwirtschaftskammergesetz 1991 § 32 (RIS LKT40018533)"
  },
  {
@@ -2063,7 +2063,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013512/LST40013512.html"
    }
   ],
-  "satz": "Hebesatz mal Grundsteuermessbetrag (Vollversammlung), die Umlage darf 3 % des Einheitswerts nicht übersteigen (Abs 2); Eigentümer ab einem Hektar – Stand RIS 7. 12. 2026",
+  "satz": "Hebesatz mal Grundsteuermessbetrag (Vollversammlung), die Umlage darf 3 % des Einheitswerts nicht übersteigen (Abs 2); Eigentümer ab einem Hektar (darunter Kammerbeitrag A) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/LWKammer/Umlage.lean"
   ],
@@ -2174,7 +2174,7 @@
    "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
   ],
   "satzname": "hoechstsatz_tabelle",
-  "anmerkung": "Burgenland und Wien sind nicht gelesen (die Suche im RIS fand keine Norm über eine Landarbeiterkammer; das belegt nicht, dass es dort keine gibt). Die tatsächlichen Hundertsätze stehen nicht im RIS.",
+  "anmerkung": "Für Burgenland und Wien fand die Suche im RIS keine Norm über eine Landarbeiterkammer; nach Wegweisern (keine Belege) haben diese Länder keine errichtet, die land- und forstwirtschaftlichen Arbeitnehmer gehören dort der Arbeiterkammer an (vgl. § 10 Abs 2 Z 6 und § 101 Abs 2 AKG). Die tatsächlichen Hundertsätze stehen nicht im RIS.",
   "quelle": "Landarbeiterkammergesetze und Landwirtschaftskammergesetze der Länder (RIS LKT40009393, LNO40009378, LOO40015626, LSB40015693, LST40005089, LTI40044717, LVB40008606)"
  },
  {

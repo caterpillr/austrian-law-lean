@@ -50,13 +50,15 @@ Keine aus Rechtsprechung oder Materialien belegt.
 
 **Annahmen:** (1) Beträge in Cent, der Satz in Basispunkten (0,5 Prozent sind 50), wie `ASVG.Beitragsgrundlage.beitrag`; auf Cent abgerundet (der Normtext regelt die Rundung nicht). (2) Lesart: Die allgemeine Beitragsgrundlage des § 61 Abs 2
 ist das laufende Entgelt bis zur Höchstbeitragsgrundlage (30 Tage mal der täglichen Höchstbeitragsgrundlage, `ASVG.Beitragsgrundlage.beitragsgrundlageMonat`); Sonderzahlungen sind nicht einbezogen (offen, ob und mit welcher Höchstgrenze die Umlage von
-Sonderzahlungen zu erheben ist; keine Rechtsprechung dazu gefunden). (3) Kammerzugehörigkeit (§ 10), Lehrling und Arbeitslosigkeit sind Eingaben ohne Vorgabe; wer ohne Krankenversicherungspflicht (geringfügig beschäftigt) arbeitet, hat keine Grundlage nach
+Sonderzahlungen zu erheben ist; keine Rechtsprechung dazu gefunden; § 54 ASVG regelt Sonderbeiträge mit eigener Höchstgrenze, das AKG nennt nur die „allgemeine Beitragsgrundlage“). Der Verweis auf „§ 45 Abs. 1 lit. a“ ASVG
+geht ins Leere: § 45 Abs 1 ASVG hat heute keine Litera, die Höchstbeitragsgrundlage steht in § 45 Abs 1 in Verbindung mit § 108 ASVG; das Modell liest den Verweis so. (3) Kammerzugehörigkeit (§ 10), Lehrling und Arbeitslosigkeit sind Eingaben ohne Vorgabe; wer ohne Krankenversicherungspflicht (geringfügig beschäftigt) arbeitet, hat keine Grundlage nach
 § 61 Abs 2 und zahlt keine Umlage (Lesart: der Wortlaut knüpft an die „für die gesetzliche Krankenversicherung geltenden allgemeinen Beitragsgrundlage“ an). (4) Die Vergütung von 1,5 Prozent wird auf Cent abgerundet.
 
 ## Nicht modelliert
 
 * Die Kammerzugehörigkeit im Einzelnen (§ 10, Ausnahmen in Abs 2), die Zuständigkeit der einzelnen Arbeiterkammern, der Beschluss der Hauptversammlung, die Haftung des Dienstgebers bei Nichtabzug und das eingeschränkte Abzugsrecht (§ 60 Abs 1 und § 67 Abs 10 ASVG), die Fälligkeit und Verzugszinsen, die
-  Sonderzahlungen, die Beiträge für Personen ohne Krankenversicherung, die Landarbeiterkammern (siehe `LWKammer.Landarbeiterkammer`).
+  Sonderzahlungen, die Beiträge für Personen ohne Krankenversicherung, die Landarbeiterkammern (siehe `LWKammer.Landarbeiterkammer`). § 10 Abs 2 Z 6 AKG nimmt land- und forstwirtschaftliche Arbeiter und Angestellte von der Kammerzugehörigkeit aus, „unbeschadet des § 101 Abs. 2“
+  (Zugehörigkeit nach dem Verfassungsgesetz von 1945 bleibt unberührt); dort, wo es keine Landarbeiterkammer gibt (nach Wegweisern Burgenland und Wien), gehören sie danach wohl der Arbeiterkammer an. Das Modell setzt die Kammerzugehörigkeit als Eingabe voraus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -138,17 +140,17 @@ theorem hoechst_2026 :
     umlage hoechstBp hbgTag2026 ⟨750000, 0⟩ = 3465 := by
   decide
 
-/-- Lehrlinge zahlen keine Umlage (§ 17 Abs 2 Z 1), gleich wie viel sie verdienen. -/
+/-- Lehrlinge zahlen keine Umlage (§ 17 Abs 2 Z 1), gleich wie viel sie verdienen (Definitionssatz, ausgewiesen: entfaltet `umlagepflichtig`). -/
 theorem lehrling_frei (bp hbgTag : Nat) (e : Entgelt) (kz kv : Bool) :
     umlageMonat ⟨kz, true, false, kv⟩ bp hbgTag e = 0 := by
   simp [umlageMonat, umlagepflichtig]
 
-/-- Arbeitslose zahlen keine Umlage (§ 17 Abs 2 Z 2). -/
+/-- Arbeitslose zahlen keine Umlage (§ 17 Abs 2 Z 2; Definitionssatz, ausgewiesen: entfaltet `umlagepflichtig`). -/
 theorem arbeitslos_frei (bp hbgTag : Nat) (e : Entgelt) (kz kv : Bool) :
     umlageMonat ⟨kz, false, true, kv⟩ bp hbgTag e = 0 := by
   simp [umlageMonat, umlagepflichtig]
 
-/-- Ein Arbeitnehmer ohne Krankenversicherungs-Beitragsgrundlage (zum Beispiel geringfügig beschäftigt) zahlt keine Umlage (Lesart, siehe Annahmen). -/
+/-- Ein Arbeitnehmer ohne Krankenversicherungs-Beitragsgrundlage (zum Beispiel geringfügig beschäftigt) zahlt keine Umlage (Lesart, siehe Annahmen; Definitionssatz, ausgewiesen: entfaltet `umlagepflichtig`). -/
 theorem ohne_krankenversicherung_frei (bp hbgTag : Nat) (e : Entgelt) (kz l a : Bool) :
     umlageMonat ⟨kz, l, a, false⟩ bp hbgTag e = 0 := by
   simp [umlageMonat, umlagepflichtig]
@@ -158,10 +160,10 @@ theorem pflichtig_zahlt :
     umlageMonat ⟨true, false, false, true⟩ hoechstBp hbgTag2026 ⟨300000, 0⟩ = 1500 := by
   decide
 
-/-- Wer den Versichertenbeitrag schuldet, behält die Umlage ein (Abs 3), sonst zahlt der Arbeitnehmer selbst (Abs 4). -/
+/-- Wer den Versichertenbeitrag schuldet, behält die Umlage ein (Abs 3), sonst zahlt der Arbeitnehmer selbst (Abs 4; Definitionssatz, ausgewiesen: entfaltet `einhebung`). -/
 theorem abzug_arbeitgeber : einhebung true = .abzugDurchArbeitgeber := by decide
 
-/-- Der Arbeitnehmer, der selbst zur Abfuhr verpflichtet ist, zahlt die Umlage selbst (Abs 4). -/
+/-- Der Arbeitnehmer, der selbst zur Abfuhr verpflichtet ist, zahlt die Umlage selbst (Abs 4; Definitionssatz, ausgewiesen: entfaltet `einhebung`). -/
 theorem selbst_abfuhr : einhebung false = .selbstAbfuhr := by decide
 
 /-- Vergütung und abgeführter Betrag ergeben zusammen die eingehobene Umlage; bei 34,65 Euro sind es 0,51 Euro Vergütung und 34,14 Euro für die Kammer. -/

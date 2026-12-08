@@ -68,33 +68,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Abs 7 Umlage der Landeskammern, Abs 8 Umlage der Bundeskammer mit demselben Verweis auf Abs 7). Das Modell liest ihn als Verweis auf die Umlage 2 der Landeskammern (Lesart);
   die Höchstgrenze der Bundeskammer ist 0,15 vH statt 0,29 vH.
 * **§ 1 Z 7 NeuFöG verweist auf „§ 122 Abs. 7 und 8 WKG“** (alte Zählung); heute stehen dort die Überweisung (Abs 7) und die Umlage der Landeskammern (Abs 8).
-  Siehe `WKG.Neugruendung`. Auch VwGH Ra 2021/13/0097 (17. Jänner 2023), Rechtssatz L04, schreibt: „§ 122 Abs. 7 und 8 WKG 1998 verweisen auf diese Bestimmung“ (nämlich § 41 FamLAG 1967), also in der früheren
-  Zählung; die Normenkette von 2009/15/0169 (31. Mai 2011) nennt ebenfalls Abs 7 und Abs 8 (zum Beihilfenvorwurf, ohne Aussage zur Zählung).
+  Siehe `WKG.Neugruendung`. VwGH Ra 2021/13/0097 (17. Jänner 2023), Rechtssatz L04, schreibt: „§ 122 Abs. 7 und 8 WKG 1998 verweisen auf diese Bestimmung“ (nämlich § 41 FamLAG 1967); die Entscheidung betrifft aber den
+  Dienstgeberbeitrag und den Zuschlag der Jahre 2010 bis 2012, als die frühere Zählung galt, und sagt nichts über die heutige Zählung. Ebenso VwGH 2009/15/0169 (31. Mai 2011, Monate November und Dezember 2008): Der Entscheidungstext
+  sagt: „Die im Beschwerdefall anzuwendende Regelung des § 122 Abs. 7 und 8 WKG“ (beim Zuschlag nach der Bemessungsgrundlage der Arbeitslöhne), und der Rechtssatz X02 spricht vom „Fall der Kammerumlage 2 nach dem WKG“; das stützt, dass in der früheren Zählung Abs 7 und 8 die Umlage 2 waren.
 
 ## Befunde
 
-* **Die Staffel macht die Umlage 1 nie teurer als der flache Satz (`staffel_nie_teurer`, `staffel_monoton`):** Bis zum niedrigeren Schwellenwert
+* **Die Staffel macht die Umlage 1 nie teurer als der flache Satz (`staffel_nie_teurer`, `staffel_monoton`; bei gültigen Schwellen, der niedrigere nicht über dem höheren):** Bis zum niedrigeren Schwellenwert
   (mindestens 2 Millionen Euro Bemessungsgrundlage) zahlt jeder den vollen Hundertsatz (`unter_schwelle_flach`); darüber sinkt der Satz auf 95 beziehungsweise 88 Prozent
   des Hundertsatzes, nur für den Teil über der jeweiligen Schwelle. Bei Schwellen von 2 und 4 Millionen Euro und 5 Millionen Euro Bemessungsgrundlage zahlt ein
-  Mitglied 95,6 Prozent des flachen Betrags (`staffel_beispiel`, erfundene Schwellen).
+  Mitglied 95,6 Prozent des flachen Betrags (`staffel_beispiel`, erfundene Schwellen). Die Schwellen messen die Bemessungsgrundlage (die Vorsteuern), nicht den Umsatz; die Erhebungsgrenze von 150 000 Euro misst den Umsatz.
 * **Erhebungsgrenze 150 000 Euro Umsatz (`unter_grenze_nichts`, `ueber_grenze_voll`):** Bis 150 000 Euro Jahresumsatz wird die Umlage 1 nicht erhoben, bei einem Cent mehr voll
   (Sprung, kein Einschleifen).
 * **Die Umlage 2 folgt dem Dienstgeberbeitrag (`ku2_grundlage_wie_db`):** Gleiche Grundlage samt Freigrenze (bis 1 460 Euro im Monat verringert um 1 095 Euro) und bis Ende 2027
   samt der Ausnahme für Personen ab dem 60. Lebensjahr; mit dem Außerkrafttreten von § 41 Abs 4 lit f FLAG am 1. Jänner 2028 fällt die Ausnahme auch für die Umlage 2 weg
   (`ku2_ab_2028_ohne_alterausnahme`).
-* **Höchstgrenzen der Umlage 2 (`ku2_hoechst_land`, `ku2_hoechst_bund`):** höchstens 0,29 vH (Landeskammer) und 0,15 vH (Bundeskammer) der Beitragsgrundlage; beide zusammen höchstens 0,44 vH,
+* **Höchstgrenzen der Umlage 2 (`ku2_hoechst_land`, `ku2_hoechst_bund`, Definitionssätze, ausgewiesen):** höchstens 0,29 vH (Landeskammer) und 0,15 vH (Bundeskammer) der Beitragsgrundlage; beide zusammen höchstens 0,44 vH,
   neben dem Dienstgeberbeitrag von 3,7 vH (2026).
 
 **Annahmen:** (1) Beträge in Cent; Hundertsätze in Hunderttausendsteln (0,13 vH sind 130, 0,19 vH sind 190, 0,29 vH sind 290). (2) Die Beträge werden auf Cent abgerundet; der Normtext regelt die
 Rundung nicht. (3) Lesart: „der um 5 vH verminderte Teil des Hundertsatzes“ ist das 0,95fache des Hundertsatzes (relative Minderung), „um 12 vH vermindert“ das 0,88fache; eine Minderung um
 Prozentpunkte ergäbe keinen Sinn (0,13 vH minus 5 Prozentpunkte). (4) Die Schwellenwerte und die tatsächlichen Hundertsätze sind Eingaben. Die gesetzlichen Grenzen (nur geringere Hundertsätze, Schwelle mindestens 2 Millionen Euro)
 prüft `Saetze.gueltig` und `Staffel.gueltig`. (5) Der Abzug der Umsatzsteuer auf Investitionen (Abs 2) darf die Summe der Z 1 bis 3 nicht unter null bringen (Abschneiden). (6) Die Umsatzgrenze von 150 000 Euro
-ist der Jahresumsatz nach § 1 Abs 1 Z 1 UStG 1994 als Eingabe; ob steuerfreie Umsätze mitzählen, ist nicht entschieden (Wortlaut: „Umsätze gemäß § 1 Abs. 1 Z 1“, steuerbare Umsätze). (7) Der Lohnmonat
+ist der Jahresumsatz nach § 1 Abs 1 Z 1 UStG 1994 als Eingabe. Ob steuerfreie Umsätze mitzählen, ist nicht entschieden (keine Rechtsprechung): § 1 UStG trägt die Überschrift „Steuerbare Umsätze“, die Befreiungen stehen in § 6 UStG und schließen die Steuerbarkeit nicht aus; nach dem Wortlaut („Umsätze gemäß § 1 Abs. 1 Z 1“) zählen steuerfreie Umsätze im Inland daher eher mit (Wortlautlesart, nicht Rechtsprechung); das Modell nimmt die Zahl als Eingabe. (7) Der Lohnmonat
 bestimmt das Kalenderjahr (wie `FLAG.Dienstgeberbeitrag.beitrag`).
 
 ## Nicht modelliert
 
-* Die Bemessungsgrundlage der Kreditinstitute (Abs 3 Z 1: Bruttoprovisionen plus mit einem Faktor vervielfachte Nettozinserträge; den Faktor und die Ausscheidung des Auslandsgeschäfts legt das Erweiterte
+* Die Staffel der Versicherungsunternehmen (Abs 3 Z 2: zwei Schwellenwerte, der niedrigere mindestens 16 Millionen Euro, darüber 95 und 88 Prozent des Hundertsatzes; `versicherung_beispiel` rechnet daher ohne Staffel und ist ein Höchstwert),
+  die Bemessungsgrundlage der Kreditinstitute (Abs 3 Z 1: Bruttoprovisionen plus mit einem Faktor vervielfachte Nettozinserträge; den Faktor und die Ausscheidung des Auslandsgeschäfts legt das Erweiterte
   Präsidium fest, nicht im RIS), die Beschlüsse nach Abs 4, 5 und 10 (Teile der Bemessungsgrundlage außer Betracht, Pauschalierung, Alten- und Pflegeheime), Gesellschaften bürgerlichen Rechts (Abs 1 zweiter Satz),
   die Vierteljahresberechnung und Fälligkeit (Abs 6 Z 2), der Finanzausgleich zwischen den Landeskammern (Abs 7, Abs 8 letzter Satz), die Vergütung an den Bund (§ 126 Abs 1: höchstens vier Prozent), das Verfahren
   (Unterbrechung nach Abs 11), Arbeitsgemeinschaften und Komplementärgesellschaften bei der Umlage 2 (Abs 8), die Zuordnung von Personen mit Dienstleistung gegen Kostenersatz.
@@ -185,8 +187,8 @@ def ku1Gesamt (s : Staffel) (sz : Saetze) (jahresumsatz g : Nat) : Nat :=
   ku1 s sz.bund jahresumsatz g + ku1 s sz.land jahresumsatz g
 
 /-- Bemessungsgrundlage der Versicherungsunternehmen (§ 122 Abs 3 Z 2): das Prämienvolumen des direkten inländischen Geschäfts, abzüglich 80 vH des
-    Prämienvolumens aus Geschäften nach § 6 Abs 1 Z 1 VersStG 1953 (`teil` ist darin enthalten, Annahme; sonst Abschneiden bei null). -/
-def grundlageVersicherung (praemien teil : Nat) : Nat := praemien - 80 * teil / 100
+    Prämienvolumens aus Geschäften nach § 6 Abs 1 Z 1 VersStG 1953 (`teil` ist darin enthalten, Annahme; sonst Abschneiden bei null; auf Cent abgerundet, Annahme 2). -/
+def grundlageVersicherung (praemien teil : Nat) : Nat := (100 * praemien - 80 * teil) / 100
 
 /-- Aufteilung des Aufkommens aus der Versicherungs-Grundlage im Verhältnis der Hebesätze nach Abs 1 (Bundeskammer, Landeskammern). Der Anteil der Bundeskammer wird
     abgerundet, der Rest geht an die Landeskammern (Annahme: der Normtext regelt die Rundung nicht). -/
@@ -221,7 +223,7 @@ theorem gewicht_hoechstens_flach (s : Staffel) (h : s.unten ≤ s.oben) (g : Nat
 theorem gewicht_monoton (s : Staffel) {g g' : Nat} (h : g ≤ g') : gewicht s g ≤ gewicht s g' := by
   unfold gewicht; omega
 
-/-- Bis zur unteren Schwelle zählt jeder Cent voll: das Gewicht ist das Hundertfache. -/
+/-- Bis zur unteren Schwelle zählt jeder Cent voll: das Gewicht ist das Hundertfache (Definitionssatz, ausgewiesen: entfaltet `gewicht`). -/
 theorem gewicht_unten (s : Staffel) (g : Nat) (h : g ≤ s.unten) (h2 : s.unten ≤ s.oben) : gewicht s g = 100 * g := by
   unfold gewicht; omega
 
@@ -253,19 +255,19 @@ theorem umlage_monoton_satz (s : Staffel) (g : Nat) {a b : Nat} (h : a ≤ b) : 
   unfold umlage
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
-/-- Bis 150 000 Euro Jahresumsatz wird nichts erhoben (Abs 6 Z 4), gleich wie hoch die Bemessungsgrundlage ist. -/
+/-- Bis 150 000 Euro Jahresumsatz wird nichts erhoben (Abs 6 Z 4), gleich wie hoch die Bemessungsgrundlage ist (Definitionssatz, ausgewiesen: entfaltet `ku1`). -/
 theorem unter_grenze_nichts (s : Staffel) (satz u g : Nat) (h : u ≤ 15000000) : ku1 s satz u g = 0 := by
   unfold ku1 nichtErhoben
   simp [h]
 
-/-- Über 150 000 Euro Jahresumsatz wird die Umlage voll erhoben (Sprung bei einem Cent mehr). -/
+/-- Über 150 000 Euro Jahresumsatz wird die Umlage voll erhoben (Sprung bei einem Cent mehr; Definitionssatz, ausgewiesen: entfaltet `ku1`). -/
 theorem ueber_grenze_voll (s : Staffel) (satz u g : Nat) (h : 15000000 < u) : ku1 s satz u g = umlage s satz g := by
   unfold ku1 nichtErhoben
   have : ¬ u ≤ 15000000 := by omega
   simp [this]
 
 /-- Die Staffel mit den gesetzlichen Mindestwerten und ein Beispiel mit erfundenen Schwellen von 2 und 4 Millionen Euro (Cent): bei 5 Millionen Euro
-    Bemessungsgrundlage ist das Gewicht 478 Millionen Euro statt 500 Millionen (95,6 Prozent des flachen Betrags). -/
+    Bemessungsgrundlage (500 Millionen Cent) ist das Gewicht in Hundertsteln 47 800 Millionen, also gewogen 478 Millionen Cent (4,78 Millionen Euro) statt 500 Millionen Cent (95,6 Prozent des flachen Betrags). -/
 theorem staffel_beispiel :
     (Staffel.mk 200000000 400000000).gueltig = true ∧
     gewicht ⟨200000000, 400000000⟩ 500000000 = 47800000000 ∧
@@ -305,12 +307,12 @@ theorem investitionen_abzug :
     grundlage ⟨1000000, 200000, 50000, 400000⟩ = 850000 ∧ grundlage ⟨1000, 0, 0, 5000⟩ = 0 := by
   decide
 
-/-- Der Abzug verkleinert die Grundlage nie. -/
+/-- Der Abzug verkleinert die Grundlage nie (Definitionssatz, ausgewiesen: entfaltet `grundlage`). -/
 theorem abzug_nie_mehr (v : Vorsteuer) : grundlage v ≤ v.lieferer + v.uebergang + v.einfuhr := by
   unfold grundlage; omega
 
 /-- Versicherungsunternehmen: bei 100 Millionen Euro Prämienvolumen, davon 40 Millionen aus Geschäften nach § 6 Abs 1 Z 1 VersStG, ist die Grundlage
-    68 Millionen Euro (100 − 32); bei höchstens 0,041 vH sind das 27 880 Euro, aufgeteilt im Verhältnis 130 : 190 (Bund : Länder). -/
+    68 Millionen Euro (100 − 32); bei höchstens 0,041 vH sind das ohne die Staffel des Abs 3 Z 2 (Schwellenwerte ab 16 Millionen Euro, nicht modelliert) höchstens 27 880 Euro, aufgeteilt im Verhältnis 130 : 190 (Bund : Länder). -/
 theorem versicherung_beispiel :
     grundlageVersicherung 10000000000 4000000000 = 6800000000 ∧
     6800000000 * hoechstVersicherung / NENNER = 2788000 ∧
@@ -338,24 +340,24 @@ theorem ku2_grundlage_wie_db (jahr lohn : Nat) (b : Bool) :
   unfold FLAG.Dienstgeberbeitrag.beitrag ku2Grundlage
   by_cases h : (b && decide (jahr < 2028)) = true <;> simp [h]
 
-/-- Bis 2027 fällt für Personen ab dem 60. Lebensjahr keine Umlage 2 an (Grundlage null, § 41 Abs 4 lit f FLAG). -/
+/-- Bis 2027 fällt für Personen ab dem 60. Lebensjahr keine Umlage 2 an (Grundlage null, § 41 Abs 4 lit f FLAG; Definitionssatz, ausgewiesen: entfaltet `ku2Grundlage`). -/
 theorem ku2_bis_2027_alter (jahr lohn : Nat) (h : jahr < 2028) : ku2Grundlage jahr lohn true = 0 := by
   simp [ku2Grundlage, h]
 
-/-- Ab 2028 ist die Ausnahme für Personen ab dem 60. Lebensjahr aufgehoben: Die Umlage 2 fällt auch für sie an (Grundlage wie für jeden anderen). -/
+/-- Ab 2028 ist die Ausnahme für Personen ab dem 60. Lebensjahr aufgehoben: Die Umlage 2 fällt auch für sie an (Grundlage wie für jeden anderen; Definitionssatz, ausgewiesen: entfaltet `ku2Grundlage`, der Gehalt liegt in FLAG § 41 und § 55 Abs 72 Z 2 FLAG). -/
 theorem ku2_ab_2028_ohne_alterausnahme (jahr lohn : Nat) (b : Bool) (h : 2028 ≤ jahr) :
     ku2Grundlage jahr lohn b = FLAG.Dienstgeberbeitrag.grundlage lohn := by
   have : ¬ jahr < 2028 := by omega
   simp [ku2Grundlage, this]
 
-/-- Die Höchstgrenze der Landeskammern: bei gültigem Beschluss höchstens 0,29 vH der Beitragsgrundlage. -/
+/-- Die Höchstgrenze der Landeskammern: bei gültigem Beschluss höchstens 0,29 vH der Beitragsgrundlage (Definitionssatz, ausgewiesen: folgt aus `ku2LandGueltig`; der Gehalt liegt in § 122 Abs 8). -/
 theorem ku2_hoechst_land (jahr lohn : Nat) (b : Bool) {satz : Nat} (h : ku2LandGueltig satz = true) :
     ku2 jahr lohn b satz ≤ ku2Grundlage jahr lohn b * hoechstKu2Land / NENNER := by
   unfold ku2
   have h' : satz ≤ hoechstKu2Land := by simpa [ku2LandGueltig] using h
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h')
 
-/-- Die Höchstgrenze der Bundeskammer: bei gültigem Beschluss höchstens 0,15 vH der Beitragsgrundlage. -/
+/-- Die Höchstgrenze der Bundeskammer: bei gültigem Beschluss höchstens 0,15 vH der Beitragsgrundlage (Definitionssatz, ausgewiesen: folgt aus `ku2BundGueltig`; der Gehalt liegt in § 122 Abs 9). -/
 theorem ku2_hoechst_bund (jahr lohn : Nat) (b : Bool) {satz : Nat} (h : ku2BundGueltig satz = true) :
     ku2 jahr lohn b satz ≤ ku2Grundlage jahr lohn b * hoechstKu2Bund / NENNER := by
   unfold ku2
@@ -378,7 +380,7 @@ theorem ku2_beispiele :
     ku2 2027 400000 true hoechstKu2Land = 0 ∧ ku2 2028 400000 true hoechstKu2Land = 1160 := by
   decide
 
-/-- Die Gesamtbelastung durch beide Höchstgrenzen der Umlage 2: 0,44 vH. -/
+/-- Die Gesamtbelastung durch beide Höchstgrenzen der Umlage 2: 0,44 vH (Definitionssatz, ausgewiesen: Summe der beiden Konstanten). -/
 theorem ku2_beide_hoechst : hoechstKu2Land + hoechstKu2Bund = 440 := by decide
 
 end AustrianLawLean.WKG.Kammerumlage

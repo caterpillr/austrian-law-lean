@@ -34,14 +34,14 @@ Zeitregeln liegt keine Entscheidung vor** (die Lesarten unten sind Wortlautausle
 
 * **Veralteter Verweis „§ 122 Abs. 7 und 8 WKG“:** Heute ist Abs 7 die Überweisung der Umlage an die Bundeskammer und Abs 8 die Umlage der Landeskammern; die Umlage der Bundeskammer steht in Abs 9. Die Umlage der Landeskammern stand
   nach der Fassung vom 31. Dezember 2018 (`NOR40152463`) in Abs 7, die der Bundeskammer in Abs 8. Das Modell liest den Verweis als die **Umlage 2 beider Körperschaften** (heute Abs 8 und 9; Lesart nach der früheren Zählung); wörtlich nach
-  heutiger Zählung wäre die Umlage der Bundeskammer (Abs 9) nicht erfasst. Die Umlage 1 (Abs 1) ist in keiner Lesart erfasst. Auch VwGH Ra 2021/13/0097 (17. Jänner 2023), Rechtssatz L04, schreibt: „§ 122 Abs. 7 und 8 WKG 1998 verweisen auf diese Bestimmung“ (§ 41 FamLAG 1967), das Gericht verwendet die Zählung also noch so; die Normenkette von 2009/15/0169 nennt ebenfalls Abs 7 und Abs 8.
+  heutiger Zählung wäre die Umlage der Bundeskammer (Abs 9) nicht erfasst. Die Umlage 1 (Abs 1) ist in keiner Lesart erfasst. VwGH Ra 2021/13/0097 (17. Jänner 2023), Rechtssatz L04, schreibt: „§ 122 Abs. 7 und 8 WKG 1998 verweisen auf diese Bestimmung“ (§ 41 FamLAG 1967); das betrifft aber Zuschläge der Jahre 2010 bis 2012, als die frühere Zählung galt, und sagt nichts über die heutige Zählung. VwGH 2009/15/0169 (Monate November und Dezember 2008) nennt Abs 7 und 8 als die „im Beschwerdefall anzuwendende Regelung“ der „Kammerumlage 2“ (Rechtssatz X02), ebenfalls in der damaligen Zählung.
 * **Drei Zeitregeln, zwei Lesarten (`je_dienstnehmer_grosszuegiger`, `lesarten_klaffen`):** Der Wortlaut „in dem erstmals ein Arbeitnehmer (Dienstnehmer) beschäftigt wird“ kann den ersten Arbeitnehmer des Betriebs meinen (Lesart B: ein
   Zeitraum von zwölf Monaten für den Betrieb) oder für jeden Arbeitnehmer gelten (Lesart A: zwölf Monate ab seiner Beschäftigung). In beiden Lesarten gelten die 36 Monate seit der Neugründung und ab dem zwölften Monat nach der
   Neugründung die Beschränkung auf die ersten drei Arbeitnehmer. Lesart A ist für den Arbeitnehmer nie ungünstiger; wer nach Monaten eingestellt wird, gewinnt oder verliert die Befreiung je nach Lesart.
 
 ## Befunde
 
-* **Befreit ist nur die Umlage 2, nicht die Umlage 1:** Neugründer zahlen die Umlage 1 (Vorsteuer, ab 150 000 Euro Umsatz) trotz Förderung; nur der Zuschlag zum Dienstgeberbeitrag entfällt für die begünstigten Arbeitnehmer.
+* **Befreit ist nur die Umlage 2, nicht die Umlage 1:** Neugründer zahlen die Umlage 1 (Vorsteuer, bei Jahresumsätzen über 150 000 Euro) trotz Förderung; nur der Zuschlag zum Dienstgeberbeitrag entfällt für die begünstigten Arbeitnehmer. Das ist Wortlautauslegung: § 1 Z 7 nennt „die in diesem Zeitraum für beschäftigte Arbeitnehmer anfallende Kammerumlage“ nach den (früheren) Absätzen der Umlage 2, die Umlage 1 hängt nicht an Arbeitnehmern; Rechtsprechung dazu gibt es nicht.
 * **Ohne amtliches Formular keine Befreiung (`ohne_formular_nichts`).**
 * **Nach 36 Monaten ist Schluss (`nach_36_monaten_nichts`); ab dem zwölften Monat nur noch für die ersten drei Arbeitnehmer (`ab_monat_12_nur_drei`).**
 
@@ -101,15 +101,15 @@ def ku2Neu (befreit : Bool) (jahr lohn : Nat) (alterBefreit : Bool) (satz : Nat)
 
 /-! ## Sätze -/
 
-/-- Ohne amtliches Formular tritt die Befreiung nicht ein (§ 4 Abs 2), gleich wie die Zeitregeln. -/
+/-- Ohne amtliches Formular tritt die Befreiung nicht ein (§ 4 Abs 2), gleich wie die Zeitregeln (Definitionssatz, ausgewiesen: entfaltet `befreit`). -/
 theorem ohne_formular_nichts (v : Voraussetzungen) (zeit : Bool) : befreit v false zeit = false := by
   simp [befreit]
 
-/-- Ohne Neugründung (§ 2) keine Befreiung. -/
+/-- Ohne Neugründung (§ 2) keine Befreiung (Definitionssatz, ausgewiesen: entfaltet `befreit`). -/
 theorem ohne_neugruendung_nichts (v : Voraussetzungen) (h : neugruendung v = false) (f zeit : Bool) : befreit v f zeit = false := by
   simp [befreit, h]
 
-/-- Nach den 36 Monaten (Neugründungsmonat und die folgenden 35) gibt es in keiner Lesart eine Begünstigung. -/
+/-- Nach den 36 Monaten (Neugründungsmonat und die folgenden 35) gibt es in keiner Lesart eine Begünstigung (Definitionssatz, ausgewiesen: entfaltet `fenster`; der Gehalt liegt im ersten Strich von § 1 Z 7). -/
 theorem nach_36_monaten_nichts (g e m rang : Nat) (h : g + 35 < m) :
     lesartJeDienstnehmer g e m rang = false ∧ lesartErsterDienstnehmer g e e m rang = false := by
   constructor
@@ -118,7 +118,7 @@ theorem nach_36_monaten_nichts (g e m rang : Nat) (h : g + 35 < m) :
   · simp only [lesartErsterDienstnehmer, fenster, Bool.and_eq_false_iff, decide_eq_false_iff_not]
     left; right; omega
 
-/-- Ab dem zwölften Kalendermonat nach der Neugründung bekommt der vierte und jeder weitere Arbeitnehmer in keiner Lesart eine Begünstigung. -/
+/-- Ab dem zwölften Kalendermonat nach der Neugründung bekommt der vierte und jeder weitere Arbeitnehmer in keiner Lesart eine Begünstigung (Definitionssatz, ausgewiesen: entfaltet `hoechstensDrei`; der Gehalt liegt im dritten Strich von § 1 Z 7). -/
 theorem ab_monat_12_nur_drei (g e m rang : Nat) (hm : g + 12 ≤ m) (hr : 4 ≤ rang) :
     lesartJeDienstnehmer g e m rang = false ∧ lesartErsterDienstnehmer g e e m rang = false := by
   have h : hoechstensDrei g m rang = false := by
@@ -132,7 +132,7 @@ theorem erste_zwoelf_monate_alle (g m rang : Nat) (h : m ≤ g + 11) (h0 : g ≤
   simp only [lesartJeDienstnehmer, fenster, hoechstensDrei, Nat.max_self, Bool.and_eq_true, decide_eq_true_eq]
   omega
 
-/-- Beginnt die Beschäftigung vor der Neugründung, beginnt der Begünstigungszeitraum mit dem Monat der Neugründung (zweiter Strich, zweiter Satz). -/
+/-- Beginnt die Beschäftigung vor der Neugründung, beginnt der Begünstigungszeitraum mit dem Monat der Neugründung (zweiter Strich, zweiter Satz; Definitionssatz, ausgewiesen: rechnet nur `max`). -/
 theorem beschaeftigung_vor_gruendung (g e : Nat) (h : e ≤ g) : max g e = g := by
   omega
 

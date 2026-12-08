@@ -64,7 +64,7 @@ Die Neugründungsförderung (§ 1 Z 7 NeuFöG, siehe `WKG.Neugruendung`) nennt d
   übersteigt; ein fester Betrag allein darf 6 500 Euro nie übersteigen (`fest_deckel`).
 
 **Annahmen:** (1) Beträge in Cent; Hundertsätze der Grundumlage in Hunderttausendsteln (1 vH sind 1 000). (2) Beträge werden auf Cent abgerundet. (3) Lesart: Die Höchstgrenzen des Abs 13 gelten für den
-festgesetzten Betrag (bei festen Beträgen den Normalsatz), nicht für den nach Abs 12 verdoppelten Betrag der juristischen Personen; der Wortlaut sagt „die Grundumlage“ ohne Unterscheidung; keine Rechtsprechung gefunden.
+festgesetzten Betrag (bei festen Beträgen den Normalsatz), nicht für den nach Abs 12 verdoppelten Betrag der juristischen Personen; der Wortlaut sagt „die Grundumlage“ ohne Unterscheidung; keine Rechtsprechung gefunden (die Gegenlesart zeigt `deckel_lesarten`: bei 4 000 Euro Normalsatz hielte der Beschluss den Deckel nur in der Lesart des Modells ein).
 (4) Lesart: Ruht die Berechtigung die ganze Mitgliedschaftsdauer im Jahr, ist die Grundumlage „höchstens“ halb; das Modell gibt dann nur die Obergrenze an (`Anteil.hoechstensHalb`), auch bei kurzer Mitgliedschaft (die
 Beschlüsse der Fachorganisation können weniger vorsehen). (5) Die Tage der Mitgliedschaft im Kalenderjahr und die Jahreslänge (365 oder 366) sind Eingaben; die Hälfte des Jahres ist `2 · Tage ≤ Jahrestage`.
 (6) Das Merkmal „erstmalig“ ohne Rechtsformänderung oder Umgründung ist die Eingabe `erstmalig` (ohne Vorgabe).
@@ -163,7 +163,7 @@ def zulaessig (art : Art) (lohnsumme gesamtumsatz umlage : Nat) : Bool :=
 
 /-! ## Sätze -/
 
-/-- Bis 31 Tage Mitgliedschaft im ganzen Kalenderjahr entfällt die Grundumlage zur Gänze, gleich wie hoch sie ist. -/
+/-- Bis 31 Tage Mitgliedschaft im ganzen Kalenderjahr entfällt die Grundumlage zur Gänze, gleich wie hoch sie ist (Definitionssatz, ausgewiesen: entfaltet `anteil`). -/
 theorem entfaellt_31_tage (jahrestage tage : Nat) (ruht : Bool) (h : tage ≤ 31) :
     anteil tage jahrestage ruht = .entfaellt := by
   simp [anteil, h]
@@ -174,7 +174,7 @@ theorem halb_bei_halbjahr :
     anteil 32 365 false = .halb := by
   decide
 
-/-- Über dem halben Jahr zahlt, wer nicht ruht, die ganze Jahresumlage. -/
+/-- Über dem halben Jahr zahlt, wer nicht ruht, die ganze Jahresumlage (Definitionssatz, ausgewiesen: entfaltet `anteil`). -/
 theorem ganz_ueber_halbjahr (tage jahrestage : Nat) (h : jahrestage < 2 * tage) (h2 : 31 < tage) :
     anteil tage jahrestage false = .ganz := by
   have h3 : ¬ tage ≤ 31 := by omega
@@ -185,15 +185,15 @@ theorem ganz_ueber_halbjahr (tage jahrestage : Nat) (h : jahrestage < 2 * tage) 
 theorem hoechstbetrag_le (b : Nat) (a : Anteil) : hoechstbetrag b a ≤ b := by
   cases a <;> simp [hoechstbetrag] <;> omega
 
-/-- Juristische Personen zahlen den festen Betrag in doppelter Höhe, außer der Beschluss schließt das aus (Abs 12); alle anderen den Normalsatz. -/
+/-- Juristische Personen zahlen den festen Betrag in doppelter Höhe, außer der Beschluss schließt das aus (Abs 12); alle anderen den Normalsatz (Definitionssatz, ausgewiesen: entfaltet `festbetrag`). -/
 theorem jur_doppelt (n : Nat) : festbetrag n false .juristischePerson = 2 * n := by
   simp [festbetrag]
 
-/-- Schließt der Beschluss die Verdopplung aus, zahlen alle den Normalsatz. -/
+/-- Schließt der Beschluss die Verdopplung aus, zahlen alle den Normalsatz (Definitionssatz, ausgewiesen: entfaltet `festbetrag`). -/
 theorem jur_einfach_wenn_ausgeschlossen (n : Nat) (rf : Rechtsform) : festbetrag n true rf = n := by
   cases rf <;> simp [festbetrag]
 
-/-- Das Folgejahr nach erstmaligem Erwerb ist befreit, das Erwerbsjahr selbst und das übernächste nicht; bei Umgründung nie. -/
+/-- Das Folgejahr nach erstmaligem Erwerb ist befreit, das Erwerbsjahr selbst und das übernächste nicht; bei Umgründung nie (Definitionssatz, ausgewiesen: wertet `befreitErstjahr` aus). -/
 theorem befreit_nur_folgejahr :
     befreitErstjahr 2025 2026 true = true ∧ befreitErstjahr 2025 2025 true = false ∧ befreitErstjahr 2025 2027 true = false ∧
     befreitErstjahr 2025 2026 false = false := by
@@ -209,17 +209,17 @@ theorem erstjahr_befreit :
     hoechstbetragFest 12000 false .juristischePerson 2020 2027 false 365 365 false = 24000 := by
   decide
 
-/-- Bis 6 500 Euro ist jede Grundumlage zulässig, gleich wie festgesetzt. -/
+/-- Bis 6 500 Euro ist jede Grundumlage zulässig, gleich wie festgesetzt (Definitionssatz, ausgewiesen: entfaltet `zulaessig`). -/
 theorem sechstausendfuenfhundert_immer_zulaessig (art : Art) (l u umlage : Nat) (h : umlage ≤ hoechstFest) :
     zulaessig art l u umlage = true := by
   cases art <;> simp [zulaessig, h]
 
-/-- Ein ausschließlich fester Betrag darf 6 500 Euro nicht übersteigen. -/
+/-- Ein ausschließlich fester Betrag darf 6 500 Euro nicht übersteigen (Definitionssatz, ausgewiesen: entfaltet `zulaessig`; der Gehalt liegt in § 123 Abs 13). -/
 theorem fest_deckel (l u umlage : Nat) : zulaessig .festerBetrag l u umlage = true ↔ umlage ≤ 650000 := by
   simp only [zulaessig]
   exact decide_eq_true_iff
 
-/-- Über 6 500 Euro ist eine variable Grundumlage nur innerhalb der Höchstgrenze zulässig. -/
+/-- Über 6 500 Euro ist eine variable Grundumlage nur innerhalb der Höchstgrenze zulässig (Definitionssatz, ausgewiesen: entfaltet `zulaessig` und `deckel`). -/
 theorem ueber_6500_nur_mit_deckel (art : Art) (hart : art ≠ .festerBetrag) (l u umlage : Nat) (h : hoechstFest < umlage) :
     zulaessig art l u umlage = true ↔ umlage ≤ deckel art l u := by
   cases art with
@@ -241,6 +241,14 @@ theorem deckel_beispiele :
     deckel .lohnsumme 200000000 0 = 2000000 ∧ deckel .sonstigeVariable 0 1000000000 = 4000000 ∧
     zulaessig .lohnsumme 10000000 0 700000 = false ∧ zulaessig .lohnsumme 100000000 0 700000 = true ∧
     zulaessig .festerBetrag 0 0 650001 = false ∧ zulaessig .festerBetrag 0 0 650000 = true := by
+  decide
+
+/-- **Lesarten des Deckels bei juristischen Personen (Annahme 3 und ihre Gegenlesart):** Bei einem Normalsatz von 4 000 Euro ist der Deckel von 6 500 Euro eingehalten, wenn er für den Normalsatz
+    gilt (Lesart des Modells); gälte er für den nach Abs 12 verdoppelten Betrag einer juristischen Person (8 000 Euro), wäre derselbe Beschluss unzulässig. Der Wortlaut („darf sie 6 500 Euro, nicht übersteigen“, so das RIS)
+    entscheidet das nicht, Rechtsprechung gibt es nicht. -/
+theorem deckel_lesarten :
+    zulaessig .festerBetrag 0 0 400000 = true ∧
+    zulaessig .festerBetrag 0 0 (festbetrag 400000 false .juristischePerson) = false := by
   decide
 
 end AustrianLawLean.WKG.Grundumlage

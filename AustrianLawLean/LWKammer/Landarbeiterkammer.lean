@@ -4,7 +4,7 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 /-!
 # Umlage der Landarbeiterkammern (Landesrecht): Höchstsätze auf die Krankenversicherungs-Beitragsgrundlage
 
-Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026 (gleichlautend mit dem Abruf vom 8. Dezember), CC BY 4.0. Die Paragraphenfassungen lauten im RIS zum 1. Jänner 2027 und zum 1. Jänner 2028 gleich. Gelesen sind die Bestimmungen über die Kammerumlage (Kammerbeitrag) der Landarbeiterkammern von **sieben Ländern**; **keine Vollständigkeitsbehauptung**. Die Hundertsätze
+Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026 (gleichlautend mit dem Abruf vom 8. Dezember), CC BY 4.0. Die Paragraphenfassungen lauten im RIS zum 1. Jänner 2027 und zum 1. Jänner 2028 gleich. Gelesen sind die Bestimmungen über die Kammerumlage (Kammerbeitrag) der Landarbeiterkammern von **sieben Ländern** (Burgenland und Wien: keine Landarbeiterkammer im RIS, siehe unten); **keine Vollständigkeitsbehauptung**. Die Hundertsätze
 beschließen die Vollversammlungen und stehen nicht im RIS; das Modell prüft nur gegen die gesetzlichen Höchstsätze. Die gelesenen Bestimmungen (RIS-Dokumentnummern):
 
 | Land | Gesetz, Bestimmung | RIS-Dokument |
@@ -17,8 +17,11 @@ beschließen die Vollversammlungen und stehen nicht im RIS; das Modell prüft nu
 | Tirol | Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz, § 51 Umlage der Landarbeiterkammer | `LTI40044717` |
 | Vorarlberg | Landwirtschaftskammergesetz, § 27 Abs 3 (Beiträge der Sektion der land- und forstwirtschaftlichen Dienstnehmer) | `LVB40008606` |
 
-**Burgenland und Wien:** Die Suche im Landesrecht (Suchworte „Landarbeiterkammer“ und „Landarbeiterkammern“, `--land Burgenland` und `--land Wien`) fand keine Norm über eine Landarbeiterkammer (nur die frühere Burgenländische Landarbeitsordnung, § 111, ohne Bezug zur Umlage); das ist kein Beleg dafür,
-dass dort keine Interessenvertretung der land- und forstwirtschaftlichen Dienstnehmer besteht, die Länder sind **nicht gelesen**.
+**Burgenland und Wien:** Die Suche im Landesrecht (Suchworte „Landarbeiterkammer“, „Landarbeiterkammergesetz“, „Landarbeiter“, `--land Burgenland` und `--land Wien`, konsolidiertes Landesrecht und Landesgesetzblatt) fand keine Norm über eine Landarbeiterkammer; gefunden
+wurden nur das Burgenländische Landarbeitsrechtsorganisationsgesetz 2022 und Wiener Verordnungen und Berufsausbildungsordnungen ohne Bezug zur Umlage. Die Länder haben nach Wegweisern (Austria-Forum, Arbeiterkammer Wien; keine Belege) keine Landarbeiterkammer errichtet; die land- und
+forstwirtschaftlichen Arbeitnehmer gehören dort der Arbeiterkammer an. Im RIS stützt das nur mittelbar § 10 Abs 2 Z 6 AKG: Land- und forstwirtschaftliche Arbeiter und Angestellte gehören der Arbeiterkammer nicht an, „unbeschadet des § 101 Abs. 2“; nach dieser Übergangsbestimmung bleibt die
+„sich aus dem Verfassungsgesetz vom 12. Oktober 1945, StGBl. Nr. 196, in Verbindung mit dem Arbeiterkammergesetz, StGBl. Nr. 95/1945, ergebende Zugehörigkeit von land- und forstwirtschaftlichen Arbeitnehmern zur Arbeiterkammer […] unberührt“. Das Modell gibt für beide Länder `none` (keine
+Landarbeiterkammerumlage im RIS gefunden), nicht „keine Umlage“: Die Arbeiterkammerumlage (`AKG.Umlage`) kommt dort in Betracht.
 
 Zitate:
 * **Kärnten, § 34 Abs 2 (`LKT40009393`):** „Bemessungsgrundlage der Kammerumlage ist das krankenversicherungspflichtige Entgelt. Die Höhe der Umlage bestimmt die Vollversammlung. Ist eine höhere Umlage als 3/4 Prozent der Bemessungsgrundlage erforderlich, muß die Zustimmung der Landesregierung eingeholt werden, welche
@@ -56,7 +59,7 @@ Höchstbeitragsgrundlage ausdrücklich, in den übrigen Ländern folgt sie aus d
 
 ## Nicht modelliert
 
-* Die Ausnahmen von der Umlagepflicht (Lehrlinge, Arbeitslose, Karenz; die gelesenen Bestimmungen nennen sie ungleich), die Einhebung durch die Krankenversicherungsträger und die Haftung der Dienstgeber, Burgenland und Wien (nicht gelesen), die tatsächlichen Umlagesätze.
+* Die Ausnahmen von der Umlagepflicht (Lehrlinge, Arbeitslose, Karenz; die gelesenen Bestimmungen nennen sie ungleich), die Einhebung durch die Krankenversicherungsträger und die Haftung der Dienstgeber, Burgenland und Wien (keine Landarbeiterkammer im RIS), die tatsächlichen Umlagesätze.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -68,7 +71,7 @@ open ASVG.Beitragsgrundlage
 /-- Das Land (wie beim Wohnbauförderungsbeitrag, `WFBG.Wohnbaufoerderungsbeitrag.Land`). -/
 abbrev Land := WFBG.Wohnbaufoerderungsbeitrag.Land
 
-/-- Der Höchstsatz der Umlage in Basispunkten der Beitragsgrundlage nach dem gelesenen Landesrecht; `none`: nicht gelesen (Burgenland, Wien). Kärnten: 75 (3/4 Prozent) ohne Zustimmung der Landesregierung. -/
+/-- Der Höchstsatz der Umlage in Basispunkten der Beitragsgrundlage nach dem gelesenen Landesrecht; `none`: keine Landarbeiterkammer im RIS gefunden (Burgenland, Wien). Kärnten: 75 (3/4 Prozent) ohne Zustimmung der Landesregierung. -/
 def hoechstsatz : Land → Option Nat
   | .kaernten => some 75
   | .niederoesterreich => some 100
@@ -83,7 +86,7 @@ def hoechstsatz : Land → Option Nat
 /-- Kärnten: mit Zustimmung der Landesregierung bis 1 1/2 Prozent (150 Basispunkte). -/
 def kaerntenMitZustimmung : Nat := 150
 
-/-- Ist ein Beschluss (Satz in Basispunkten) im Rahmen des gelesenen Landesrechts zulässig? `zustimmung`: in Kärnten hat die Landesregierung einer höheren Umlage zugestimmt; `none`: Land nicht gelesen. -/
+/-- Ist ein Beschluss (Satz in Basispunkten) im Rahmen des gelesenen Landesrechts zulässig? `zustimmung`: in Kärnten hat die Landesregierung einer höheren Umlage zugestimmt; `none`: keine Landarbeiterkammer im RIS gefunden (Burgenland, Wien). -/
 def zulaessig (l : Land) (bp : Nat) (zustimmung : Bool) : Option Bool :=
   match hoechstsatz l with
   | none => none
@@ -97,14 +100,14 @@ def umlage (bp hbgTag : Nat) (e : Entgelt) : Nat := beitrag (beitragsgrundlageMo
 
 /-! ## Sätze -/
 
-/-- Die gelesenen Höchstsätze: ein Prozent in Niederösterreich, Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg, 0,75 Prozent in Kärnten (Definitionssatz, ausgewiesen: setzt die Tabelle ein); Burgenland und Wien nicht gelesen. -/
+/-- Die gelesenen Höchstsätze: ein Prozent in Niederösterreich, Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg, 0,75 Prozent in Kärnten (Definitionssatz, ausgewiesen: setzt die Tabelle ein); Burgenland und Wien: keine Landarbeiterkammer im RIS gefunden. -/
 theorem hoechstsatz_tabelle :
     hoechstsatz .kaernten = some 75 ∧ hoechstsatz .niederoesterreich = some 100 ∧ hoechstsatz .oberoesterreich = some 100 ∧
     hoechstsatz .salzburg = some 100 ∧ hoechstsatz .steiermark = some 100 ∧ hoechstsatz .tirol = some 100 ∧
     hoechstsatz .vorarlberg = some 100 ∧ hoechstsatz .burgenland = none ∧ hoechstsatz .wien = none := by
   decide
 
-/-- Kärnten: 0,75 Prozent ohne Zustimmung der Landesregierung, mit Zustimmung bis 1,5 Prozent, nie darüber; in Tirol 1 Prozent, 1,01 Prozent nicht; Burgenland ist nicht gelesen. -/
+/-- Kärnten: 0,75 Prozent ohne Zustimmung der Landesregierung, mit Zustimmung bis 1,5 Prozent, nie darüber; in Tirol 1 Prozent, 1,01 Prozent nicht; Burgenland: keine Landarbeiterkammer im RIS gefunden. -/
 theorem kaernten_zustimmung :
     zulaessig .kaernten 75 false = some true ∧ zulaessig .kaernten 76 false = some false ∧
     zulaessig .kaernten 150 true = some true ∧ zulaessig .kaernten 151 true = some false ∧
@@ -112,7 +115,7 @@ theorem kaernten_zustimmung :
     zulaessig .burgenland 50 false = none := by
   decide
 
-/-- In allen gelesenen Ländern außer Kärnten ist jeder Satz bis ein Prozent zulässig (Definitionssatz, ausgewiesen). -/
+/-- In allen gelesenen Ländern außer Kärnten ist jeder Satz bis ein Prozent zulässig (Definitionssatz, ausgewiesen: entfaltet `zulaessig`). -/
 theorem ein_prozent_zulaessig (l : Land) (m : Nat) (h : hoechstsatz l = some m) (hk : l ≠ .kaernten) (bp : Nat) (hb : bp ≤ m) :
     zulaessig l bp false = some true := by
   cases l <;> simp_all [zulaessig, hoechstsatz]
