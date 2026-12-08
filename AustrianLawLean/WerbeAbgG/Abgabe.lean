@@ -66,13 +66,18 @@ Gesetz in der Normenkette als „WerbeabgabeG 2000“.
 * **Eigenwerbung und Herstellungskosten sind nicht in der Abgabe (`unentgeltlich_nicht_steuerbar`,
   `herstellung_aendert_nichts`):** Die Abgabe fällt nur auf entgeltliche Werbeleistungen im Inland an, und die
   Bemessungsgrundlage ist nur das Entgelt für die Veröffentlichung, nicht das für die Herstellung des Werbemittels.
-* **Die Grenze von 10 000 Euro ist im Wortlaut eine Freigrenze, kein Freibetrag (Lesart, `sprung_an_der_grenze`):**
+* **Die Grenze von 10 000 Euro liest das Modell als Freigrenze, nicht als Freibetrag (Lesart, `sprung_an_der_grenze`):**
   Bei 9 999,99 Euro abgabepflichtigem Entgelt im Jahr sind es 0 Euro Abgabe, bei 10 000,00 Euro 500,00 Euro. Das Modell
   liest § 4 Abs 4 so, dass die Summe des Veranlagungszeitraums entscheidet („Wenn die Summe […] 10 000 Euro nicht
-  erreicht“) und bei Erreichen die gesamte Summe belastet wird; das ist eine Lesart des Wortlauts. Rechtsprechung dazu fand
-  sich nicht (VwGH-Abfrage zu § 4 ohne Treffer). Die Abgabe ist trotzdem monoton im Entgelt (`abgabeJahr_monoton`).
-* **Abgrenzung zur Digitalsteuer:** Online-Werbung ist keine Werbeleistung nach § 1 Abs 2 (die Veröffentlichung auf
-  einer digitalen Schnittstelle ist dort nicht genannt); sie unterliegt der Digitalsteuer (siehe `DigiStG.Steuer`).
+  erreicht“; ebenso Satz 2 zur Jahresabgabenerklärung) und bei Erreichen die gesamte Summe belastet wird. Der Wortlaut entscheidet das nicht: Satz 1
+  („Solange […] nicht erreicht, sind diese Werbeleistungen […] befreit“) und § 4 Abs 1 („sobald die Summe […] erreicht“) lassen auch die Lesart
+  zu, dass nur die Leistungen ab Erreichen der Grenze belastet werden (zweite Lesart, nicht modelliert). Rechtsprechung dazu fand
+  sich nicht (VwGH-Abfrage zu § 4 ohne Treffer); die Websites von WKO und USP geben den Wortlaut wieder und entscheiden es auch nicht (Wegweiser,
+  kein Beleg). Die Abgabe ist in der gewählten Lesart trotz Sprung monoton im Entgelt (`abgabeJahr_monoton`).
+* **Abgrenzung zur Digitalsteuer:** Die Werbeeinschaltung auf einer digitalen Schnittstelle ist in § 1 Abs 2 nicht genannt; was als
+  Onlinewerbeleistung der Digitalsteuer unterliegt, grenzt § 1 Abs 2 Satz 2 DiStG 2020 ab: Was der Werbeabgabe unterliegt, ist keine
+  Onlinewerbeleistung (siehe `DigiStG.Steuer`). Ob einzelne Online-Einschaltungen (etwa in einem Fernsehprogramm, das auch im Netz verbreitet wird)
+  dennoch unter § 1 Abs 2 Z 2 fallen, prüft das Modell nicht; es ist die Eingabe `Leistung.art`.
 
 **Annahmen:** Beträge in Cent, ohne Umsatzsteuer; die Abgabe wird nach § 204 Abs 2 BAO auf volle Cent kaufmännisch
 gerundet (die Summe, nicht jede Leistung). Das Modell kennt nur die Abgabe eines Veranlagungszeitraums (Kalenderjahr).
@@ -87,8 +92,8 @@ das ist eine Eingabe (`Werbeleistung.druckwerk`).
   (§ 5), die Haftung des inländischen Auftraggebers (§ 3 Abs 1 Sätze 2 und 3).
 * Ob eine Einschaltung ein Druckwerk im Sinne des Mediengesetzes ist, ob „zum Empfang in Österreich bestimmt“ vorliegt und
   was „weitaus überwiegend“ (Abs 2a) heißt, sind Eingaben.
-* Ob die Befreiung des § 4 Abs 4 bei Überschreiten der Grenze rückwirkend alle früheren Leistungen des Jahres erfasst oder nur
-  die Leistung, mit der die Grenze erreicht wird, und alle späteren (zweite Lesart): offen.
+* Ob die Befreiung des § 4 Abs 4 bei Erreichen der Grenze rückwirkend alle früheren Leistungen des Jahres erfasst (so rechnet das Modell) oder nur
+  die Leistung, mit der die Grenze erreicht wird, und alle späteren (zweite Lesart, nicht gerechnet): offen (Issue-Kandidat, siehe das Review zu AP 123).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -254,7 +259,7 @@ example :
 /-! ## Sätze -/
 
 /-- Befund: Wer ohne Entgelt für sich selbst wirbt (Eigenwerbung), löst keine Werbeabgabe aus; das gilt für jede
-    Art der Leistung, die in § 1 Abs 2 genannt ist (VwGH 2005/17/0053, `.X03`). -/
+    Art der Leistung, die in § 1 Abs 2 genannt ist (VwGH 2005/17/0053, `.X03`). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem unentgeltlich_nicht_steuerbar (l : Leistung) (h : l.entgeltlich = false) :
     ergebnis l ≠ .steuerbar := by
   unfold ergebnis
@@ -264,12 +269,12 @@ theorem unentgeltlich_nicht_steuerbar (l : Leistung) (h : l.entgeltlich = false)
   simp [c1, c2, c3, h]
 
 /-- Befund: Das Entgelt für die Herstellung des Werbemittels ändert die Bemessungsgrundlage nicht (VwGH 2010/17/0104,
-    2013/17/0093): Gleiche Veröffentlichung, gleiche Bemessungsgrundlage, gleich hohe Herstellungskosten oder nicht. -/
+    2013/17/0093): Gleiche Veröffentlichung, gleiche Bemessungsgrundlage, gleich hohe Herstellungskosten oder nicht. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem herstellung_aendert_nichts (r : Rechnung) (h : Nat) :
     bemessungsgrundlage { r with herstellung := h } = bemessungsgrundlage r := rfl
 
 /-- Befund: Steuerbar ist nur, was eine Werbeleistung nach § 1 Abs 2 ist, gegen Entgelt erbracht wird, nicht unter
-    § 1 Abs 3 fällt und im Inland erbracht gilt. -/
+    § 1 Abs 3 fällt und im Inland erbracht gilt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem steuerbar_nur_wenn (l : Leistung) (h : ergebnis l = .steuerbar) :
     l.entgeltlich = true ∧ l.gluecksspielUnterstuetzung = false ∧ l.art ≠ .sonstige ∧
     alsImInlandErbracht l = true := by
@@ -289,12 +294,12 @@ theorem steuerbar_nur_wenn (l : Leistung) (h : ergebnis l = .steuerbar) :
     simp [c1, c2, c3, c4] at h
 
 /-- Befund: Unter der Freigrenze von 10 000 Euro Entgelt im Veranlagungszeitraum fällt (in der Lesart der
-    Freigrenze) keine Werbeabgabe an. -/
+    Freigrenze) keine Werbeabgabe an. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem unter_freigrenze_nichts (summe : Nat) (h : summe < freigrenze) : abgabeJahr summe = 0 := by
   simp [abgabeJahr, h]
 
 /-- Befund: Die Freigrenze wirkt als Sprung: Bei 9 999,99 Euro fällt nichts an, bei 10 000,00 Euro 500,00 Euro
-    (in der Lesart der Freigrenze, siehe Dateikopf). -/
+    (in der Lesart der Freigrenze, siehe Dateikopf). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem sprung_an_der_grenze : abgabeJahr (freigrenze - 1) = 0 ∧ abgabeJahr freigrenze = 50000 := by
   decide
 
@@ -323,7 +328,7 @@ theorem ab_freigrenze_mindestens_500 (summe : Nat) (h : freigrenze ≤ summe) : 
   omega
 
 /-- Befund: § 1 Abs 2a kann nur bei Flächenwerbung eingreifen; bei Druckwerken oder Rundfunk allein bleibt die
-    Leistung steuerbar, wenn sie im Inland erbracht wird und entgeltlich ist. -/
+    Leistung steuerbar, wenn sie im Inland erbracht wird und entgeltlich ist. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem abs2a_nur_bei_flaechen (l : Leistung) (h : l.art ≠ .flaechenUndRaeume) : abs2a l = false := by
   simp [abs2a, h]
 

@@ -166,12 +166,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279876/NOR40279876.html"
    }
   ],
-  "satz": "20 %; 27,5 % bei Einkünften nach § 99 Abs 1 Z 6 und 7; bei Gewinnanteilen (Z 2) 20 % bis 20 000 Euro im Kalenderjahr, darüber 25 %; ist der Empfänger eine Körperschaft, bei Gewinnanteilen 23 % ab 2024 (24 % für 2023) (§ 100 Abs 1 und 1a EStG) – Stand RIS 7. 12. 2026",
+  "satz": "20 %; 27,5 % bei Einkünften nach § 99 Abs 1 Z 6 und 7; in den Fällen des Nettoabzugs (§ 99 Abs 2 Z 2) 20 % der zugeflossenen Einkünfte bis 20 000 Euro im Kalenderjahr, darüber 25 %; ist der Empfänger eine Körperschaft, dann in diesen Fällen 23 % ab 2024 (24 % für 2023) (§ 100 Abs 1 und 1a EStG) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/EStG/Abzugsteuer.lean"
   ],
   "satzname": "steuer",
-  "anmerkung": "Betrifft zum Beispiel Vergütungen an im Ausland ansässige Künstler und Sportler (§ 99 Abs 1 Z 1) und Beratung (Z 5). Der Körperschaftsteuer-Abzug (Abgabenart „Körperschaftsteuer im Abzugswege“) ist im Modul nur über die Abgeltung nach § 24 KStG erfasst (ab 2028 Abs 2a); die Lesart des Verweises in § 24 Abs 2a KStG auf „§ 99 Abs. 2 Z 1“ ist im Modul ausgewiesen. Doppelbesteuerungsabkommen, Entlastung an der Quelle und Rückerstattung sind nicht modelliert.",
+  "anmerkung": "Betrifft zum Beispiel Vergütungen an im Ausland ansässige Künstler und Sportler (§ 99 Abs 1 Z 1) und Beratung (Z 5). Der Körperschaftsteuer-Abzug (Abgabenart „Körperschaftsteuer im Abzugswege“) ist im Modul nur über die Abgeltung nach § 24 KStG erfasst (ab 2028 Abs 2a); die Lesart des Verweises in § 24 Abs 2a KStG auf „§ 99 Abs. 2 Z 1“ (Fälle des Bruttoabzugs) ist im Modul ausgewiesen. Doppelbesteuerungsabkommen, Entlastung an der Quelle und Rückerstattung sind nicht modelliert.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Einkommensteuer im Abzugswege von beschränkt steuerpflichtigen Einkünften); EStG § 99 (RIS NOR40274901)"
  },
  {

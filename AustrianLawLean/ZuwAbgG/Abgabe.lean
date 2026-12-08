@@ -15,7 +15,9 @@ Zitate:
   Körperschaftsteuergesetzes 1966 fallen.“ „Die Abgabe ist vom Zuwendenden spätestens am 10. Tage nach Ablauf des Kalendermonates, in dem die
   Zuwendung erfolgte, an sein Betriebsfinanzamt (§ 59 der Bundesabgabenordnung) abzuführen.“
 * **Art 2 Abs 2:** „Die Abgabe im Sinne des Abs. 1 stellt eine ausschließliche Bundesabgabe dar.“
-* **Inkrafttreten (Art II BGBl. Nr. 739/1988):** „Art. I ist auf Zuwendungen anzuwenden, die nach dem 31. Dezember 1988 erfolgen.“
+* **Inkrafttreten (Art II BGBl. Nr. 739/1988):** „Art. I ist auf Zuwendungen anzuwenden, die nach dem 31. Dezember 1988 erfolgen.“ Die Anmerkung des RIS
+  sagt, dass die Bestimmung aus BGBl. Nr. 739/1988 stammt und zu BGBl. Nr. 391/1975 gehört; dieses „Art. I“ ist daher der Artikel der Novelle von 1988
+  (aus der Anmerkung geschlossen, die Novelle selbst nicht gelesen), nicht der „Art. I“, auf den Art 2 Abs 1 verweist.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -123,11 +125,11 @@ theorem abgabe_monoton {a b : Nat} (h : a ≤ b) : abgabeBetrag a ≤ abgabeBetr
   unfold abgabeBetrag rundeKaufm
   exact Nat.div_le_div_right (by omega)
 
-/-- Befund: Ohne freiwillige Interessenvertretung als Zuwendenden ist die Zuwendung nicht erfasst. -/
+/-- Befund: Ohne freiwillige Interessenvertretung als Zuwendenden ist die Zuwendung nicht erfasst. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem nur_freiwillige (z : Zuwendung) (h : z.vonFreiwilligerInteressenvertretung = false) : ergebnis z = .nichtErfasst := by
   simp [ergebnis, h]
 
-/-- Befund: Eine Zuwendung an eine Person ohne Abzugsverbot ist nicht erfasst. -/
+/-- Befund: Eine Zuwendung an eine Person ohne Abzugsverbot ist nicht erfasst. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem person_ohne_abzugsverbot (z : Zuwendung) (h : z.empfaenger = .person) (h2 : z.unterAbzugsverbot = false) :
     ergebnis z = .nichtErfasst := by
   simp [ergebnis, h, h2]

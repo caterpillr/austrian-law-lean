@@ -58,9 +58,9 @@ theorem frage_ergaenzungssteuer :
 
 open EStG.Abzugsteuer in
 /-- **Frage:** Ich zahle einem im Ausland ansässigen Berater 10 000 Euro für eine kaufmännische Beratung, die er im Inland ausübt. Muss ich Steuer einbehalten?
-    **Antwort:** Ja: Für Einkünfte aus im Inland ausgeübter kaufmännischer oder technischer Beratung beschränkt Steuerpflichtiger gilt der Steuerabzug nach § 99 Abs 1 Z 5 EStG; er beträgt 20 Prozent, hier 2 000 Euro. Der Schuldner der Einkünfte haftet für Einbehaltung und Abfuhr (§ 100 Abs 2 EStG), die Abfuhr ist bis zum 15. des Folgemonats fällig (§ 101 Abs 1). -/
+    **Antwort:** Ja, nach dem Gesetz ohne Doppelbesteuerungsabkommen (die das Modell nicht kennt und die den Abzug ausschließen oder die Steuer an der Quelle entlasten können): Für Einkünfte aus im Inland ausgeübter kaufmännischer oder technischer Beratung beschränkt Steuerpflichtiger gilt der Steuerabzug nach § 99 Abs 1 Z 5 EStG; er beträgt 20 Prozent, hier 2 000 Euro (von den vollen 10 000 Euro; der Abzug von Ausgaben setzt nach § 99 Abs 2 Z 2 eine EU- oder EWR-Ansässigkeit und eine schriftliche Mitteilung vor dem Zufließen voraus). Der Schuldner der Einkünfte haftet für Einbehaltung und Abfuhr (§ 100 Abs 2 EStG), die Abfuhr ist bis zum 15. des Folgemonats fällig (§ 101 Abs 1). -/
 theorem frage_abzugsteuer_beratung :
-    steuer 2026 false false 0 .beratung 1000000 = some 200000 ∧
+    steuer 2026 false false false 0 .beratung 1000000 = some 200000 ∧
     inanspruchnahme false false false false = .schuldnerHaftet ∧
     abfuhrMonat 2026 5 = (2026, 6) := by
   decide

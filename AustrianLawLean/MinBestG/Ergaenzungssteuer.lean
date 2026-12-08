@@ -80,10 +80,14 @@ Mindestbesteuerungsgesetz gibt es im RIS keine Rechtsprechung (Stand 8. Dezember
   (§ 47 Abs 4) kommen aber hinzu.
 * **Ein Verzicht auf den Substanzfreibetrag ist nie günstiger (`freibetrag_senkt_betrag`):** Der Betrag sinkt mit steigendem
   Freibetrag; der Freibetrag kann unterlassen werden (§ 48 Abs 2), das kostet nie weniger.
-* **Der Freibetrag wird bis 2033 kleiner (`prozente_sinken`):** Die Sätze der Tabelle sinken von 10,0 % und 8,0 % (2023) auf 5,8 % und 5,4 %
+* **Die Sätze des Freibetrags sinken bis 2033 (`prozente_sinken`):** Die Sätze der Tabelle sinken von 10,0 % und 8,0 % (2023) auf 5,8 % und 5,4 %
   (2032) und ab 2033 gleichbleibend auf 5 % und 5 %; sie hängen vom Beginn des Geschäftsjahres ab, nicht vom Ende.
 * **Bei einem Effektivsteuersatz ab 15 % keine Ergänzungssteuer (`ab_15_keine_ergaenzung`):** Genau 15 % genügen; § 6 Abs 1 und § 47
-  Abs 1 verlangen „weniger als“ bzw. „unter“ dem Mindeststeuersatz.
+  Abs 1 verlangen „weniger als“ bzw. „unter“ dem Mindeststeuersatz. Lesart nach dem Wortlaut des § 47 Abs 1: Dann wird kein Betrag ermittelt, auch
+  kein zusätzlicher Ergänzungssteuerbetrag nach § 49 (`Gebiet.zusaetzlich`) und keine nicht fristgerecht entrichtete NES (`nichtFristgerecht`);
+  das Ergebnis `keineErgaenzungssteuer` sagt das, nicht „null Euro in jedem Fall“. § 49 Abs 2 und § 47 Abs 6 zeigen, dass die Formel des
+  Abs 4 auch außerhalb von Abs 1 (kein Nettogewinn im laufenden Jahr) gilt; ob ein zusätzlicher Betrag bei einem Effektivsteuersatz ab 15 % anfällt,
+  sagt das Gesetz nicht ausdrücklich (offen, Issue-Kandidat).
 * **Der Umsatzgrenze genügen zwei von vier Jahren (`zwei_von_vier`):** Es zählen mindestens zwei der vier vorangegangenen
   Geschäftsjahre mit mindestens 750 Mio. Euro Umsatzerlösen; ein Geschäftsjahr mit nur zehn Monaten hat eine auf 10/12 gekürzte Grenze
   (625 Mio. Euro).
@@ -144,7 +148,7 @@ structure Geschaeftsjahr where
 def grenzeErreicht (g : Geschaeftsjahr) : Bool := decide (umsatzgrenze * g.monate ≤ 12 * g.umsatz)
 
 /-- § 3 Abs 1: Die Gruppe unterliegt der Mindeststeuer, wenn in mindestens zwei der (bis zu) vier vorangegangenen
-    Geschäftsjahre die Umsatzgrenze erreicht ist. -/
+    Geschäftsjahre die Umsatzgrenze erreicht ist. Die Liste soll höchstens diese vier Geschäftsjahre enthalten (Eingabe; die Funktion zählt alle). -/
 def unterliegt (vorjahre : List Geschaeftsjahr) : Bool :=
   decide (2 ≤ (vorjahre.filter grenzeErreicht).length)
 
@@ -339,7 +343,7 @@ theorem rundeKaufm_monoton {z1 z2 : Nat} (n : Nat) (h : z1 ≤ z2) : rundeKaufm 
   unfold rundeKaufm
   exact Nat.div_le_div_right (by omega)
 
-/-- Befund: Bei einem Effektivsteuersatz von mindestens 15 % fällt keine Ergänzungssteuer an (genau 15 % genügen). -/
+/-- Befund: Bei einem Effektivsteuersatz von mindestens 15 % fällt keine Ergänzungssteuer an (genau 15 % genügen). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ab_15_keine_ergaenzung (g : Gebiet) (h0 : 0 < g.nettogewinn)
     (h : 15 * g.nettogewinn ≤ 100 * (g.steuern : Int)) : ergebnis g = .keineErgaenzungssteuer := by
   have h1 : ¬ g.nettogewinn ≤ 0 := by omega
@@ -382,13 +386,13 @@ theorem ergaenzung_monoton_uebergewinn (g : Gebiet) {u1 u2 : Nat} (h : u1 ≤ u2
   rundeKaufm_monoton _ (Nat.mul_le_mul_left _ h)
 
 /-- Befund: Die NES eines anderen Staates mindert den Betrag aus Satz mal Übergewinn und zusätzlichem Betrag, aber nie unter null
-    (§ 47 Abs 4 Z 2); der Ausgang ist ein Betrag, wenn Nettogewinn und Effektivsteuersatz unter 15 % vorliegen. -/
+    (§ 47 Abs 4 Z 2); der Ausgang ist ein Betrag, wenn Nettogewinn und Effektivsteuersatz unter 15 % vorliegen. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem betrag_reihenfolge (g : Gebiet) (h0 : 0 < g.nettogewinn) (h : etrUnterMindest g = true) :
     ergebnis g = .betrag (((basisbetrag g + g.zusaetzlich) - g.nesAnderes) + g.nichtFristgerecht) := by
   have h1 : ¬ g.nettogewinn ≤ 0 := by omega
   simp [ergebnis, h1, h]
 
-/-- Befund: Die Sätze der Tabelle des § 48 Abs 3 Z 2 sinken von Jahr zu Jahr (schwach), 2023 bis 2033: kein Satz steigt. -/
+/-- Befund: Die Sätze der Tabelle des § 48 Abs 3 Z 2 sinken von Jahr zu Jahr (schwach), 2023 bis 2033: kein Satz steigt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem prozente_sinken :
     (List.range 10).all (fun i =>
       match prozente (2023 + i), prozente (2024 + i) with
@@ -396,12 +400,12 @@ theorem prozente_sinken :
       | _, _ => false) = true := by
   decide
 
-/-- Befund: Der Freibetrag hängt vom Beginn des Geschäftsjahres ab; vor 2023 gibt es keinen Satz (`none`), nicht null. -/
+/-- Befund: Der Freibetrag hängt vom Beginn des Geschäftsjahres ab; vor 2023 gibt es keinen Satz (`none`), nicht null. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem vor_2023_kein_satz (j lohn buch : Nat) (h : j < 2023) : substanzfreibetrag j lohn buch = none := by
   simp [substanzfreibetrag, prozente, h]
 
 /-- Befund: Zwei von vier Jahren genügen: Wer der Umsatzgrenze unterliegt, hat mindestens in zwei der angegebenen Jahre die
-    Grenze erreicht. -/
+    Grenze erreicht. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem zwei_von_vier (vorjahre : List Geschaeftsjahr) (h : unterliegt vorjahre = true) :
     2 ≤ (vorjahre.filter grenzeErreicht).length := by
   unfold unterliegt at h

@@ -6,7 +6,7 @@ Stabilitätsabgabegesetz § 1 (`NOR40124206`), § 2 (`NOR40190064`), § 3 (Fassu
 1. Jänner 2027 `NOR40279858`, BGBl. I Nr. 62/2026), § 4 (bis 31. Dezember 2029 `NOR40268871`; ab 1. Jänner 2030
 `NOR40279859`), § 5 (bis 31. Dezember 2026 `NOR40268872`; ab 1. Jänner 2027 `NOR40279860`), § 6 (`NOR40162351`), § 9 Abs 12
 (`NOR40279861`); Bundesabgabenordnung § 204 (`NOR40246305`).
-Das Modell rechnet die Fassungen nach dem Kalenderjahr, für das die Abgabe zu entrichten ist (§ 9 Abs 12: die Fassungen
+Das Modell rechnet die Fassungen nach dem Kalenderjahr, für das die Abgabe zu entrichten ist; es gilt für Kalenderjahre ab 2025, frühere Jahre gibt es nicht (`none`) (§ 9 Abs 12: die Fassungen
 ab 2027 gelten „erstmals für Zahlungen […], die für Abgabenschulden geleistet werden, die nach dem 31. Dezember 2026
 entstehen“; die Abgabenschuld entsteht nach § 6 Abs 2 mit 1. Jänner des Kalenderjahres).
 
@@ -99,7 +99,7 @@ Abgefragt: `ris.py judikatur "StabilitätsabgabeG §3" --gericht Vfgh --text` (4
   (Z 1) noch die Belastungsobergrenze (Z 2) übersteigen, außer wegen des Mindestbeitrags (Z 3): Sie ist höchstens
   das Größere aus Mindestbeitrag und jeder der beiden Grenzen; im Verlust (alle drei Jahresergebnisse höchstens null) zahlt das Institut
   nur den Mindestbeitrag von 5 % der errechneten Abgabe (`verlust_nur_mindestbeitrag`).
-* **Die Abgabe sinkt ab 2030 für jedes Institut nicht (`fassung_2030_nie_teurer`):** Bei gleicher Bemessungsgrundlage und
+* **Die Abgabe steigt ab 2030 für kein Institut (`fassung_2030_nie_teurer`):** Bei gleicher Bemessungsgrundlage und
   gleichen Jahresergebnissen ist die Abgabe nach der Fassung ab 2030 (0,024 % und 0,029 %, Grenzen 20 % und 50 %) nie höher als die
   der Jahre bis 2029 (0,033 % und 0,041 %, Grenzen 35 % und 65 %).
 * **Bis 300 Millionen Euro nichts (`unter_300_mio_nichts`):** Nur die Teile der Bemessungsgrundlage über 300 Millionen Euro
@@ -109,7 +109,8 @@ Abgefragt: `ris.py judikatur "StabilitätsabgabeG §3" --gericht Vfgh --text` (4
 * **Die Sonderzahlung hat keine Begrenzung (`sonderzahlung_ohne_begrenzung`):** § 5 Abs 1 Z 2 schließt § 4 aus; ein Institut im
   Verlust zahlt die Sonderzahlung voll, die Stabilitätsabgabe nur den Mindestbeitrag.
 
-**Annahmen:** Beträge in Cent. Die Bemessungsgrundlage ist das Mittel aus den drei Quartalsmeldungen und dem Jahresabschluss,
+**Annahmen:** Beträge in Cent. **Das Modell gilt für Kalenderjahre ab 2025:** `tarif`, `sonderTarif`, `rohAbgabe`, `sonderzahlung` und `gesamtbelastung` geben für frühere Jahre `none`
+(nicht modelliert); `grenzen` und `abgabe` rechnen für ein Jahr vor 2025 nur mit den Werten bis 2029 und sind dafür nicht gedacht. Die Bemessungsgrundlage ist das Mittel aus den drei Quartalsmeldungen und dem Jahresabschluss,
 nach Abzug der Beträge des § 2 Abs 2 je Stichtag; der Mittelwert wird auf volle Cent abgerundet. Die Abzüge nach § 2 Abs 2 Z 1 und
 Z 2 sind je Stichtag eigene Eingaben, die übrigen Posten zusammen eine Eingabe. Das Jahresergebnis nach Z 1 (einschließlich des Aufwands für die Abgabe und
 die Sonderzahlung, ohne das außerordentliche Ergebnis aus dem Fonds für allgemeine Bankrisiken) ist eine Eingabe; ein Fehlbetrag
@@ -334,7 +335,7 @@ theorem abgabe_hoechstens_roh (jahr : Nat) (n : Bool) (roh : Nat) (e : Ergebniss
   have hm : rundeKaufm (5 * roh) 100 ≤ roh := by unfold rundeKaufm; omega
   cases n <;> simp <;> omega
 
-/-- Befund: Mindestens der Mindestbeitrag von 5 % der errechneten Abgabe, auch im Verlust. -/
+/-- Befund: Mindestens der Mindestbeitrag von 5 % der errechneten Abgabe, auch im Verlust. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem abgabe_mindestens_mindestbeitrag (jahr : Nat) (roh : Nat) (e : Ergebnisse) :
     mindestbeitrag roh ≤ abgabe jahr false roh e := by
   unfold abgabe
@@ -342,7 +343,7 @@ theorem abgabe_mindestens_mindestbeitrag (jahr : Nat) (roh : Nat) (e : Ergebniss
   omega
 
 /-- Befund: Die Begrenzungen gelten zusammen. Die Abgabe ist höchstens das Größere aus Mindestbeitrag und
-    Zumutbarkeitsgrenze, und ebenso höchstens das Größere aus Mindestbeitrag und Belastungsobergrenze. -/
+    Zumutbarkeitsgrenze, und ebenso höchstens das Größere aus Mindestbeitrag und Belastungsobergrenze. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem beide_grenzen_zusammen (jahr : Nat) (roh : Nat) (e : Ergebnisse) :
     abgabe jahr false roh e ≤ max (mindestbeitrag roh) (obergrenzeZ1 (grenzen jahr).zumutbar e) ∧
     abgabe jahr false roh e ≤ max (mindestbeitrag roh) (obergrenzeZ2 (grenzen jahr).belastung e) := by
@@ -351,7 +352,7 @@ theorem beide_grenzen_zusammen (jahr : Nat) (roh : Nat) (e : Ergebnisse) :
   constructor <;> omega
 
 /-- Befund: Im Verlust (keines der drei Jahresergebnisse positiv) zahlt das Institut nur den Mindestbeitrag, und nur wenn
-    nicht im Jahr der Neugründung: 5 % der errechneten Abgabe, nicht null. -/
+    nicht im Jahr der Neugründung: 5 % der errechneten Abgabe, nicht null. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verlust_nur_mindestbeitrag (jahr : Nat) (roh : Nat) (e : Ergebnisse)
     (h1 : e.j1 ≤ 0) (h2 : e.j2 ≤ 0) (h3 : e.j3 ≤ 0) :
     abgabe jahr false roh e = mindestbeitrag roh := by
@@ -379,7 +380,7 @@ theorem fassung_2030_nie_teurer (b : Nat) (e : Ergebnisse) (n : Bool) :
   · simpa using hs
 
 /-- Befund: Der Fonds für allgemeine Bankrisiken ändert die Bemessungsgrundlage nie: Wer ihn ausweist oder auflöst, hat dieselbe
-    Bilanzsumme nach Abzug (VwGH Ro 2025/13/0009, `.J03`; die Dotierung wirkt nur auf das Jahresergebnis nach Z 1). -/
+    Bilanzsumme nach Abzug (VwGH Ro 2025/13/0009, `.J03`; die Dotierung wirkt nur auf das Jahresergebnis nach Z 1). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem fonds_nicht_abziehbar (s : Stichtag) (f : Nat) : netto { s with fondsAllgemeineBankrisiken := f } = netto s := rfl
 
 /-- Beispiel: Die Abgabe 2027 beruht auf dem Geschäftsjahr, das 2026 endet; die Bemessungsgrundlage mit Abzügen (Quartale gleich
@@ -400,7 +401,7 @@ def gesamtbelastung (jahr : Nat) (neugruendung : Bool) (b : Nat) (e : Ergebnisse
 
 /-- Befund: Die Sonderzahlung ist nicht begrenzt (§ 5 Abs 1 Z 2): Im Verlust (alle drei Jahresergebnisse höchstens null)
     zahlt ein Institut von der Stabilitätsabgabe nur den Mindestbeitrag, die Sonderzahlung aber voll. Die Gesamtbelastung
-    ist Mindestbeitrag der errechneten Abgabe plus die ungekürzte Sonderzahlung. -/
+    ist Mindestbeitrag der errechneten Abgabe plus die ungekürzte Sonderzahlung. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem sonderzahlung_ohne_begrenzung (jahr b : Nat) (h : 2025 ≤ jahr) (e : Ergebnisse)
     (h1 : e.j1 ≤ 0) (h2 : e.j2 ≤ 0) (h3 : e.j3 ≤ 0) :
     ∃ roh s, rohAbgabe jahr b = some roh ∧ sonderzahlung jahr b = some s ∧
@@ -420,7 +421,7 @@ theorem sonderzahlung_ohne_begrenzung (jahr b : Nat) (h : 2025 ≤ jahr) (e : Er
   simp [rohAbgabe, ht, hs, verlust_nur_mindestbeitrag jahr (staffel t b) e h1 h2 h3]
 
 /-- Befund: Die Sonderzahlung sinkt 2029 gegenüber 2028 und entfällt ab 2030 (Fassung ab 1. Jänner 2027): bei 10 Milliarden
-    Euro 4 850 000, 1 455 000 und 0 Euro. -/
+    Euro 4 850 000, 1 455 000 und 0 Euro. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem sonderzahlung_laeuft_aus :
     sonderzahlung 2028 1000000000000 = some 485000000 ∧ sonderzahlung 2029 1000000000000 = some 145500000 ∧
     sonderzahlung 2030 1000000000000 = some 0 := by

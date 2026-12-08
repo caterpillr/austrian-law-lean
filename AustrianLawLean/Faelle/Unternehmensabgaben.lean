@@ -24,8 +24,10 @@ Werbeabgabe, und was wäre bei weniger Anzeigen? Und was ändert sich, wenn man 
 * **Digitalsteuer der Bannerwerbung:** Der Konzern erreicht beide Schwellen (12 Milliarden Euro weltweit, 35 Millionen Euro im Inland nach Abzug der
   Vorleistungen); die Bemessungsgrundlage ist das Entgelt abzüglich der Vorleistungen, 1 700 000 Euro, die Steuer 5 %: 85 000 Euro
   (`fall_banner`).
-* **Das Magazin unterliegt der Werbeabgabe, nicht der Digitalsteuer:** Werbeleistungen, die der Werbeabgabe unterliegen, sind keine Onlinewerbeleistungen
-  (§ 1 Abs 2 Satz 2 DiStG 2020); der Ausgang ist `nichtSteuerbar werbeabgabe`, nicht null Euro Digitalsteuer (`fall_magazin_digital`).
+* **Das Magazin unterliegt der Werbeabgabe, nicht der Digitalsteuer:** Das gedruckte Magazin hat keine digitale Schnittstelle, ist also keine
+  Onlinewerbeleistung (`nichtSteuerbar keineOnlinewerbeleistung`). Würde dieselbe Einschaltung zugleich auf einer digitalen Schnittstelle (etwa einer
+  digitalen Ausgabe) veröffentlicht, gälte, was der Werbeabgabe unterliegt, nach § 1 Abs 2 Satz 2 DiStG 2020 nicht als Onlinewerbeleistung; der Ausgang
+  wäre `nichtSteuerbar werbeabgabe`, nicht null Euro Digitalsteuer (Gedankenexperiment, `fall_magazin_digital`).
 * **Werbeabgabe des Magazins:** Von der Rechnung zählt nur das Entgelt für die Veröffentlichung, 12 000 Euro (die Gestaltung nicht, Rechtsprechung des
   VwGH zu § 2 WerbeAbgG). Das liegt über der Freigrenze von 10 000 Euro, die Abgabe beträgt 5 %: 600 Euro (`fall_magazin_werbeabgabe`). Bei nur 9 999,99 Euro
   wäre es null, bei 10 000,00 Euro 500 Euro (Lesart der Freigrenze, siehe `WerbeAbgG.Abgabe`, `fall_freigrenze`).
@@ -58,10 +60,15 @@ theorem fall_banner :
   decide
 
 open DigiStG.Steuer WerbeAbgG.Abgabe in
-/-- Teil 2: Das Magazin (Druckwerk, Inland, gegen Entgelt) unterliegt der Werbeabgabe: Der Konzern schuldet dafür keine Digitalsteuer. -/
+/-- Teil 2: Das gedruckte Magazin (Druckwerk, Inland, gegen Entgelt, 12 000 Euro = 1 200 000 Cent) hat keine digitale Schnittstelle: keine Onlinewerbeleistung,
+    keine Digitalsteuer. Gedankenexperiment: Wird dieselbe Einschaltung zugleich auf einer digitalen Schnittstelle veröffentlicht, schließt die Werbeabgabe
+    die Digitalsteuer aus (§ 1 Abs 2 Satz 2 DiStG 2020). -/
 theorem fall_magazin_digital :
     ergebnis ⟨true, 1200000000000, 4000000000, 500000000⟩
-      ⟨true, some ⟨.druckwerk, true, true, false, false, false, false⟩, true, true, true, 120000000, 0⟩
+      ⟨false, some ⟨.druckwerk, true, true, false, false, false, false⟩, true, true, true, 1200000, 0⟩
+      = .nichtSteuerbar .keineOnlinewerbeleistung ∧
+    ergebnis ⟨true, 1200000000000, 4000000000, 500000000⟩
+      ⟨true, some ⟨.druckwerk, true, true, false, false, false, false⟩, true, true, true, 1200000, 0⟩
       = .nichtSteuerbar .werbeabgabe := by
   decide
 

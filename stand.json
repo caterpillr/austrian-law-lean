@@ -23919,6 +23919,17 @@
         "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
       ],
       "notiz": "Beitrag von land- und forstwirtschaftlichen Betrieben, Abs 1 und 2"
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40176589",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ],
+      "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe"
     }
   ],
   "judikatur": [

@@ -2,9 +2,13 @@
 # Beitrag von land- und forstwirtschaftlichen Betrieben (§ 44 FLAG 1967)
 
 Fassung: RIS, geltende Fassung vom 8. Dezember 2026 (Stichtag des Pakets 7. Dezember 2026), CC BY 4.0. Familienlastenausgleichsgesetz 1967
-(FLAG 1967, Gesetzesnummer 10008220) § 44 (`NOR40217822`); die Fassung ab 1. Jänner 2027 hat dieselbe Dokumentnummer (keine Änderung).
+(FLAG 1967, Gesetzesnummer 10008220) § 44 (`NOR40217822`) und § 39 (`NOR40176589`, Aufbringung der Mittel); die Fassung ab 1. Jänner 2027 hat für § 44 dieselbe
+Dokumentnummer (keine Änderung).
 
 Zitate:
+* **§ 39 Abs 2 lit d und Abs 3 FLAG 1967:** Die Mittel des Ausgleichsfonds für Familienbeihilfen werden aufgebracht „durch Beiträge von land- und
+  forstwirtschaftlichen Betrieben“; „Die im Abs. 2 lit. a und lit. d angeführten Beiträge sind ausschließliche Bundesabgaben im Sinne des § 6 Abs. 1 Z 1 des
+  Finanz-Verfassungsgesetzes 1948.“
 * **§ 44 Abs 1 FLAG 1967:** „Der Beitrag von land- und forstwirtschaftlichen Betrieben ist a) von allen land- und forstwirtschaftlichen Betrieben
   im Sinne des § 1 Abs. 2 Z. 1 des Grundsteuergesetzes 1955, BGBl. Nr. 149, b) von Grundstücken im Sinne des § 1 Abs. 2 Z. 2 des
   Grundsteuergesetzes 1955, soweit es sich um unbebaute Grundstücke handelt, die nachhaltig land- und forstwirtschaftlich genutzt werden, im
@@ -101,7 +105,7 @@ theorem beitrag_monoton {a b : Nat} (h : a ≤ b) : beitragBetrag a ≤ beitragB
   unfold beitragBetrag rundeKaufm
   exact Nat.div_le_div_right (by omega)
 
-/-- Befund: Beide Beitragsobjekte tragen denselben Satz; der Unterschied liegt nur in der Beitragsgrundlage. -/
+/-- Befund: Beide Beitragsobjekte tragen denselben Satz; der Unterschied liegt nur in der Beitragsgrundlage. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem gleicher_satz (m : Nat) : ergebnis .betrieb m = ergebnis .unbebautesGrundstueck m := rfl
 
 end AustrianLawLean.FLAG.BeitragLandwirtschaft

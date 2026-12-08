@@ -222,7 +222,7 @@ example :
 /-! ## Sätze -/
 
 /-- Befund: Onlinewerbeleister ist nur, wer beide Schwellen erreicht: weltweit mindestens 750 Mio. Euro und im
-    Inland (nach Abzug der Vorleistungen) mindestens 25 Mio. Euro Onlinewerbeumsatz. -/
+    Inland (nach Abzug der Vorleistungen) mindestens 25 Mio. Euro Onlinewerbeumsatz. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem schwellen_beide (u : Unternehmen) (h : onlinewerbeleister u = true) :
     schwelleWelt ≤ u.weltumsatz ∧ schwelleInland ≤ inlandsumsatzNetto u := by
   unfold onlinewerbeleister at h
@@ -230,7 +230,7 @@ theorem schwellen_beide (u : Unternehmen) (h : onlinewerbeleister u = true) :
   exact ⟨h.1.2, h.2⟩
 
 /-- Befund: Wer Digitalsteuer zahlt, ist Onlinewerbeleister: Unter einer der beiden Schwellen ergibt kein Auftrag eine Steuer,
-    wie hoch Entgelt und Vorleistungen auch sind. -/
+    wie hoch Entgelt und Vorleistungen auch sind. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem unter_schwelle_keine_steuer (u : Unternehmen) (a : Auftrag) (cent : Nat)
     (h : ergebnis u a = .steuer cent) : onlinewerbeleister u = true := by
   by_cases c5 : onlinewerbeleister u = true
@@ -241,7 +241,7 @@ theorem unter_schwelle_keine_steuer (u : Unternehmen) (a : Auftrag) (cent : Nat)
     by_cases c3 : a.entgeltlich = true <;> by_cases c4 : imInland a = true <;> simp [c1, c2, c3, c4, c5] at h
 
 /-- Befund: Nie Werbeabgabe und Digitalsteuer für dieselbe Leistung. Unterliegt der Auftrag der Werbeabgabe, ist er keine
-    Onlinewerbeleistung und die Digitalsteuer beträgt nichts, weil er nicht steuerbar ist. -/
+    Onlinewerbeleistung und die Digitalsteuer beträgt nichts, weil er nicht steuerbar ist. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem nie_beide (u : Unternehmen) (a : Auftrag) (h : unterliegtWerbeabgabe a = true) :
     onlinewerbeleistung a = false ∧ ∀ cent, ergebnis u a ≠ .steuer cent := by
   refine ⟨by simp [onlinewerbeleistung, h], ?_⟩

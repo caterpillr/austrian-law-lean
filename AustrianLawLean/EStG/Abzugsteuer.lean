@@ -83,13 +83,17 @@ Kein Praxisfall mit Beträgen: Die Rechtssätze nennen keine Zahlen.
 
 ## Befunde
 
-* **Die Staffel des § 100 Abs 1 Satz 2 hat keinen Sprung (`z2_monoton`, `z2_staffel_teilt`):** Bei Gewinnanteilen (§ 99 Abs 1 Z 2, natürliche
-  Person als Empfänger) beträgt der Satz 20 % bis 20 000 Euro im Kalenderjahr und nur für den übersteigenden Teil 25 %, nicht für das Ganze.
-* **Ist der Empfänger eine Körperschaft, gilt Abs 1a (`koerperschaft_z2_ab_2024`):** 24 % für 2023, 23 % ab 2024, ohne Staffel. Abs 1a sagt
-  „Schuldner der Abzugsteuer (§ 100 Abs. 2 erster Satz)“; das ist nach Abs 2 erster Satz der Empfänger der Einkünfte, nicht der Schuldner der
-  Vergütung. Für Jahre vor 2023 gibt das Modell kein Ergebnis (`none`, die Vorschrift nennt nur 2023 und ab 2024).
+* **Die Staffel des § 100 Abs 1 Satz 2 gilt für die Fälle des Nettoabzugs und hat keinen Sprung (`netto_staffel_monoton`,
+  `netto_staffel_teilt`):** „In den Fällen des § 99 Abs. 2 Z 2“ meint die Nettoabzugsbesteuerung (Abzug der unmittelbar zusammenhängenden
+  Ausgaben vom vollen Betrag; so nennt es auch VwGH Ra 2020/13/0089, RS L02), nicht die Gewinnanteile des § 99 Abs 1 Z 2. Dort beträgt die
+  Abzugsteuer 20 % der zugeflossenen Einkünfte bis 20 000 Euro im Kalenderjahr und nur für den übersteigenden Teil 25 %, nicht für das Ganze. Die
+  Gewinnanteile (Abs 1 Z 2) tragen ohne Nettoabzug den Satz von 20 % (`gewinnanteile_zwanzig`).
+* **Ist der Empfänger eine Körperschaft, gilt in den Fällen des Nettoabzugs Abs 1a Z 1 (`koerperschaft_netto_ab_2024`):** 24 % für 2023, 23 % ab
+  2024, ohne Staffel. Abs 1a sagt „Schuldner der Abzugsteuer (§ 100 Abs. 2 erster Satz)“; das ist nach Abs 2 erster Satz der Empfänger der
+  Einkünfte, nicht der Schuldner der Vergütung. Für Jahre vor 2023 gibt das Modell kein Ergebnis (`none`, die Vorschrift nennt nur 2023 und ab 2024).
 * **Bei Z 6 und 7 darf eine Körperschaft als Empfänger mit dem niedrigeren Satz einbehalten werden (`z67_koerperschaft_wahl`):** Abs 1a Z 2 sagt
-  „kann“; das Modell nimmt die Wahl als Eingabe (`waehltNiedrigen`).
+  „kann“; das Modell nimmt die Wahl als Eingabe (`waehltNiedrigen`). Trifft bei Z 6 oder 7 zugleich der Nettoabzug zu, geht Satz 2 des Abs 1
+  („In den Fällen des § 99 Abs. 2 Z 2“) dem Satz von 27,5 % vor (Lesart; der Wortlaut sagt nicht, welcher Satz bei einer Überschneidung gilt).
 * **Übernommene Abzugsteuer erhöht die Bemessungsgrundlage (`uebernommen_nie_weniger`):** Wer vereinbart, dass der Schuldner die Steuer trägt,
   schuldet auf den hochgerechneten Betrag; `netto × 1000 / (1000 − Satz)`, kaufmännisch gerundet. Bei 20 % werden aus 80 000 Euro netto
   100 000 Euro brutto und 20 000 Euro Steuer.
@@ -102,11 +106,11 @@ Kein Praxisfall mit Beträgen: Die Rechtssätze nennen keine Zahlen.
 * **Ab 2028 gilt die Abgeltung bei Körperschaften nur noch bei ausreichendem Abzug (`abgeltung_ab_2028`):** § 24 Abs 2a KStG nimmt der
   Körperschaft die Abgeltungswirkung, wenn die abgezogenen Steuern niedriger sind als die Steuer, die sich bei Veranlagung mit dem Satz des
   § 22 Abs 1 KStG ergäbe. Vor 2028 gilt § 24 Abs 2 KStG: abgegolten, außer die Veranlagung ist vorgeschrieben.
-* **Lesart (Verweis in § 24 Abs 2a KStG):** Die Ausnahme „in den Fällen des § 99 Abs. 2 Z 1 des Einkommensteuergesetzes 1988“ verweist auf eine
-  Bestimmung über die Bemessung (voller Betrag der Einnahmen), nicht auf einen Tatbestand; gemeint ist vermutlich § 99 Abs 1 Z 1 (Künstler,
-  Vortragende und Ähnliche). Das Modell liest die Ausnahme so, als nehme sie die Tatbestände der Z 1 aus (`ausnahmeKuenstler`) und weist die Lesart
-  aus; bei der anderen Lesart (die Ausnahme fällt in jedem Fall mit der Bruttobemessung zusammen und nimmt alles aus) bliebe Abs 2a ohne
-  Anwendungsbereich. Offene Rechtsfrage.
+* **Lesart (Verweis in § 24 Abs 2a KStG):** Die Ausnahme „in den Fällen des § 99 Abs. 2 Z 1 des Einkommensteuergesetzes 1988“ liest das Modell
+  als die Fälle der Bruttoabzugsbesteuerung (voller Betrag der Einnahmen, Abs 2 Z 1; so benennt VwGH Ra 2020/13/0089, RS L02, die Z 1, und
+  § 100 Abs 1 und 1a sprechen von „den Fällen des § 99 Abs. 2 Z 2“ für den Nettoabzug); Abs 2a trifft danach die Fälle, in denen der Nettoabzug nach
+  Z 2 angewendet wurde (`bruttoabzug`). Die Gegenlesart, die Ausnahme meine den Tatbestand § 99 Abs 1 Z 1 (Künstler, Vortragende und
+  Ähnliche), ist nicht ausgeschlossen. Materialien und Rechtsprechung dazu gibt es nicht gefunden (Issue-Kandidat).
 * **Die Vorschriften der Entlastung an der Quelle, die der VwGH in Ra 2020/13/0089 (RS L05, L08, L09) anwendet, sind aufgehoben:** § 5 Abs 1 Z 4
   und Abs 3 der DBA-Entlastungsverordnung (Gesetzesnummer 20004176, NOR40246888) sind durch BGBl. II Nr. 318/2022 aufgehoben (Anmerkung im
   RIS-Text). Die Rechtssätze zur Arbeitskräftegestellung werden deshalb hier nicht verwendet.
@@ -114,7 +118,8 @@ Kein Praxisfall mit Beträgen: Die Rechtssätze nennen keine Zahlen.
 **Annahmen:** Beträge in Cent. Die Zuordnung der Einkünfte zu einem Tatbestand des § 99 Abs 1 ist Eingabe; ebenso, ob der Empfänger eine
 Körperschaft im Sinn des § 1 Abs 1 KStG ist, ob er in der EU oder im EWR ansässig ist und ob die Mitteilung rechtzeitig war. Die Steuer wird nach
 § 204 Abs 2 BAO kaufmännisch auf Cent gerundet. Die Steuerschuld nach § 24 Abs 2a KStG verwendet die geltende Körperschaftsteuer-Berechnung des
-Moduls `KStG.Koerperschaftsteuer` (ganze Cent, abgerundet).
+Moduls `KStG.Koerperschaftsteuer` (ganze Cent, abgerundet) auf die übergebenen Einkünfte allein; die Staffel ab 1 Million Euro (24 %) trifft
+nach dem Gesetz das ganze Einkommen des Jahres, nicht die einzelne Einkunft, und ist hier nicht abgebildet.
 
 ## Nicht modelliert
 
@@ -157,33 +162,37 @@ inductive Tatbestand where
 
 /-! ## Satz (§ 100 Abs 1 und 1a) -/
 
-/-- § 100 Abs 1: der Satz in Tausendstel (200 sind 20 %), für alle Fälle außer Z 2 und 1a. Z 6 und 7: 27,5 %. -/
+/-- § 100 Abs 1 Satz 1: der Satz in Tausendstel (200 sind 20 %), für alle Fälle ohne Nettoabzug. Z 6 und 7: 27,5 %. -/
 def grundsatz (t : Tatbestand) : Nat :=
   if t = .immobilien ∨ t = .stilleBeteiligung then 275 else 200
 
-/-- § 100 Abs 1a Z 1: der Satz für Gewinnanteile, wenn der Empfänger eine Körperschaft ist: 24 % für 2023, 23 % ab 2024; vorher `none`. -/
-def satzKoerperschaftZ2 (jahr : Nat) : Option Nat :=
+/-- § 100 Abs 1a Z 1: der Satz in den Fällen des § 99 Abs 2 Z 2 (Nettoabzug), wenn der Empfänger eine Körperschaft ist: 24 % für 2023,
+    23 % ab 2024; vorher `none`. Abs 1a Z 2 nennt dieselben Sätze für Z 6 und 7 (Wahl). -/
+def satzKoerperschaftNetto (jahr : Nat) : Option Nat :=
   if jahr = 2023 then some 240 else if 2024 ≤ jahr then some 230 else none
 
 /-- § 100 Abs 1 Satz 2: die Grenze von 20 000 Euro im Kalenderjahr, in Cent. -/
 def grenzeStaffel : Nat := 2000000
 
-/-- § 100 Abs 1 Satz 2: Steuer auf Gewinnanteile einer natürlichen Person, in Cent: 20 % bis 20 000 Euro im Kalenderjahr (einschließlich der
-    schon in diesem Jahr zugeflossenen Einkünfte `schon`), 25 % für den übersteigenden Teil; auf Cent gerundet. -/
-def steuerZ2Staffel (schon zufluss : Nat) : Nat :=
+/-- § 100 Abs 1 Satz 2: Steuer in den Fällen des § 99 Abs 2 Z 2 (Nettoabzug), wenn der Empfänger keine Körperschaft ist, in Cent: 20 % der
+    zugeflossenen Einkünfte bis 20 000 Euro im Kalenderjahr (einschließlich der schon in diesem Jahr zugeflossenen Einkünfte `schon`), 25 % für
+    den übersteigenden Teil; auf Cent gerundet. `zufluss` sind die Einkünfte nach Abzug der Ausgaben (siehe `bemessung`). -/
+def steuerNettoStaffel (schon zufluss : Nat) : Nat :=
   let platz := grenzeStaffel - min schon grenzeStaffel
   let unten := min zufluss platz
   rundeKaufm (unten * 200 + (zufluss - unten) * 250) 1000
 
-/-- Die Steuer in Cent aus der Bemessungsgrundlage `b`. Eingaben: ob der Empfänger eine Körperschaft ist (Abs 1a), ob bei Z 6 und 7 und
-    einer Körperschaft als Empfänger der niedrigere Satz gewählt wird (Abs 1a Z 2), und die schon im Jahr zugeflossenen Einkünfte bei Z 2.
-    `none` bei Z 2 und einer Körperschaft vor 2023 (nicht modelliert). -/
-def steuer (jahr : Nat) (koerperschaft waehltNiedrigen : Bool) (schon : Nat) (t : Tatbestand) (b : Nat) : Option Nat :=
-  if t = .gewinnanteile then
-    if koerperschaft then (satzKoerperschaftZ2 jahr).map (fun s => rundeKaufm (b * s) 1000)
-    else some (steuerZ2Staffel schon b)
+/-- Die Steuer in Cent aus der Bemessungsgrundlage `b`. Eingaben: ob der Nettoabzug nach § 99 Abs 2 Z 2 angewendet wurde (`nettoabzug`; dann
+    gilt § 100 Abs 1 Satz 2 und Abs 1a Z 1, siehe `bemessung`), ob der Empfänger eine Körperschaft ist (Abs 1a), ob bei Z 6 und 7 und einer
+    Körperschaft als Empfänger der niedrigere Satz gewählt wird (Abs 1a Z 2), und die schon im Jahr zugeflossenen Einkünfte beim Nettoabzug. Ohne
+    Nettoabzug gilt der Satz des Abs 1 Satz 1 (20 %, bei Z 6 und 7 27,5 %); trifft der Nettoabzug mit Z 6 oder 7 zusammen, geht Satz 2 vor (Lesart).
+    `none` beim Nettoabzug oder bei der Wahl und einer Körperschaft vor 2023 (nicht modelliert). -/
+def steuer (jahr : Nat) (koerperschaft waehltNiedrigen nettoabzug : Bool) (schon : Nat) (t : Tatbestand) (b : Nat) : Option Nat :=
+  if nettoabzug then
+    if koerperschaft then (satzKoerperschaftNetto jahr).map (fun s => rundeKaufm (b * s) 1000)
+    else some (steuerNettoStaffel schon b)
   else if koerperschaft ∧ waehltNiedrigen ∧ (t = .immobilien ∨ t = .stilleBeteiligung) then
-    (satzKoerperschaftZ2 jahr).map (fun s => rundeKaufm (b * s) 1000)
+    (satzKoerperschaftNetto jahr).map (fun s => rundeKaufm (b * s) 1000)
   else some (rundeKaufm (b * grundsatz t) 1000)
 
 /-! ## Bemessung (§ 99 Abs 2) -/
@@ -263,37 +272,41 @@ def antragBis (jahr : Nat) : Nat := jahr + 5
 
 /-- § 24 Abs 2 und 2a KStG: Gilt die Körperschaftsteuer durch den Steuerabzug als abgegolten? Bis 2027: ja (soweit keine Veranlagung vorgeschrieben ist).
     Ab 2028 nicht, wenn die abgezogenen Steuern (`abgezogen`) niedriger sind als die Steuer auf die zugrunde liegenden Einkünfte nach § 22 Abs 1
-    KStG; ausgenommen die Fälle von § 99 Abs 1 Z 1 (Lesart, siehe Befunde, `ausnahmeKuenstler`). `none`, wenn die Steuer nach § 22 Abs 1 KStG für das
-    Jahr nicht modelliert ist (ab 2028 kommt das nicht vor). -/
-def abgegolten (jahr : Nat) (ausnahmeKuenstler : Bool) (abgezogen einkuenfte : Nat) : Option Bool :=
+    KStG; ausgenommen die Fälle von § 99 Abs 2 Z 1 EStG (Lesart: Bruttoabzug, `bruttoabzug`, siehe Befunde). `none`, wenn die Steuer nach
+    § 22 Abs 1 KStG für das Jahr nicht modelliert ist (ab 2028 kommt das nicht vor). -/
+def abgegolten (jahr : Nat) (bruttoabzug : Bool) (abgezogen einkuenfte : Nat) : Option Bool :=
   if jahr < 2028 then some true
   else match steuerJahr jahr einkuenfte with
-    | some soll => some (ausnahmeKuenstler || decide (soll ≤ abgezogen))
+    | some soll => some (bruttoabzug || decide (soll ≤ abgezogen))
     | none => none
 
 /-! ## Beispiele (jeder Ausgang) -/
 
-/-- Z 5 (Beratung) 100 000 Euro, 20 %: 20 000 Euro; Z 7 (stille Beteiligung) 100 000 Euro, 27,5 %: 27 500 Euro. -/
+/-- Ohne Nettoabzug: Z 5 (Beratung) 100 000 Euro, 20 %: 20 000 Euro; Z 7 (stille Beteiligung) 100 000 Euro, 27,5 %: 27 500 Euro; Z 2 (Gewinnanteile)
+    30 000 Euro: 20 %, also 6 000 Euro, auch bei einer Körperschaft als Empfänger (Abs 1a gilt nur in den Fällen des Nettoabzugs). -/
 example :
-    steuer 2026 false false 0 .beratung 10000000 = some 2000000 ∧
-    steuer 2026 false false 0 .stilleBeteiligung 10000000 = some 2750000 := by decide
+    steuer 2026 false false false 0 .beratung 10000000 = some 2000000 ∧
+    steuer 2026 false false false 0 .stilleBeteiligung 10000000 = some 2750000 ∧
+    steuer 2026 false false false 0 .gewinnanteile 3000000 = some 600000 ∧
+    steuer 2026 true false false 0 .gewinnanteile 3000000 = some 600000 := by decide
 
-/-- Z 2, natürliche Person: 30 000 Euro Gewinnanteile: 20 % von 20 000 Euro und 25 % von 10 000 Euro: 4 000 + 2 500 = 6 500 Euro. Wenn 15 000
-    Euro im Jahr schon zugeflossen sind: 20 % von 5 000 Euro und 25 % von 25 000 Euro: 1 000 + 6 250 = 7 250 Euro. -/
+/-- Nettoabzug, Empfänger keine Körperschaft: 30 000 Euro zugeflossene Einkünfte (nach Abzug der Ausgaben): 20 % von 20 000 Euro und 25 % von
+    10 000 Euro: 4 000 + 2 500 = 6 500 Euro. Wenn 15 000 Euro im Jahr schon zugeflossen sind: 20 % von 5 000 Euro und 25 % von 25 000 Euro:
+    1 000 + 6 250 = 7 250 Euro. -/
 example :
-    steuer 2026 false false 0 .gewinnanteile 3000000 = some 650000 ∧
-    steuer 2026 false false 1500000 .gewinnanteile 3000000 = some 725000 := by decide
+    steuer 2026 false false true 0 .beratung 3000000 = some 650000 ∧
+    steuer 2026 false false true 1500000 .beratung 3000000 = some 725000 := by decide
 
-/-- Z 2, Körperschaft als Empfänger: 23 % ab 2024, 24 % für 2023, vorher nicht modelliert. -/
+/-- Nettoabzug, Körperschaft als Empfänger: 23 % ab 2024, 24 % für 2023, vorher nicht modelliert. -/
 example :
-    steuer 2026 true false 0 .gewinnanteile 3000000 = some 690000 ∧
-    steuer 2023 true false 0 .gewinnanteile 3000000 = some 720000 ∧
-    steuer 2022 true false 0 .gewinnanteile 3000000 = none := by decide
+    steuer 2026 true false true 0 .beratung 3000000 = some 690000 ∧
+    steuer 2023 true false true 0 .beratung 3000000 = some 720000 ∧
+    steuer 2022 true false true 0 .beratung 3000000 = none := by decide
 
 /-- Z 6 und 7, Körperschaft als Empfänger: Wahl des niedrigeren Satzes (23 %). -/
 example :
-    steuer 2026 true true 0 .immobilien 10000000 = some 2300000 ∧
-    steuer 2026 true false 0 .immobilien 10000000 = some 2750000 := by decide
+    steuer 2026 true true false 0 .immobilien 10000000 = some 2300000 ∧
+    steuer 2026 true false false 0 .immobilien 10000000 = some 2750000 := by decide
 
 /-- Nettoabzug: Ausgaben von 30 000 Euro bei EU-Ansässigkeit und rechtzeitiger Mitteilung mindern von 100 000 Euro auf 70 000 Euro; ohne
     Mitteilung oder bei Ansässigkeit in einem Drittstaat bleibt es bei 100 000 Euro; eine Ausgabe über der Grenze an einen nicht erfassten
@@ -331,7 +344,7 @@ example :
     veranlagung .immobilien false = .aufAntrag ∧ antragBis 2026 = 2031 := by decide
 
 /-- Abgeltung bei Körperschaften: 2027 immer, 2028 nur bei ausreichendem Abzug (23 % von 100 000 Euro sind 23 000 Euro),
-    mit der Ausnahme der Z 1 (Lesart) immer. -/
+    in den Fällen des Bruttoabzugs (Lesart) immer. -/
 example :
     abgegolten 2027 false 0 10000000 = some true ∧
     abgegolten 2028 false 2299999 10000000 = some false ∧
@@ -345,42 +358,48 @@ theorem rundeKaufm_monoton {z1 z2 : Nat} (n : Nat) (h : z1 ≤ z2) : rundeKaufm 
   unfold rundeKaufm
   exact Nat.div_le_div_right (by omega)
 
-/-- Befund: Die Staffel hat keinen Sprung: Mit dem Zufluss steigt die Steuer (schwach). -/
-theorem z2_monoton (schon : Nat) {a b : Nat} (h : a ≤ b) : steuerZ2Staffel schon a ≤ steuerZ2Staffel schon b := by
-  unfold steuerZ2Staffel
+/-- Befund: Die Staffel des Nettoabzugs hat keinen Sprung: Mit dem Zufluss steigt die Steuer (schwach). -/
+theorem netto_staffel_monoton (schon : Nat) {a b : Nat} (h : a ≤ b) : steuerNettoStaffel schon a ≤ steuerNettoStaffel schon b := by
+  unfold steuerNettoStaffel
   apply rundeKaufm_monoton
   simp only [grenzeStaffel]
   omega
 
 /-- Befund: Die Staffel teilt den Betrag: Bei einem Zufluss, der in den Raum bis 20 000 Euro passt, gilt nur der Satz von 20 %. -/
-theorem z2_staffel_teilt (schon zufluss : Nat) (h : schon + zufluss ≤ grenzeStaffel) :
-    steuerZ2Staffel schon zufluss = rundeKaufm (zufluss * 200) 1000 := by
-  unfold steuerZ2Staffel
+theorem netto_staffel_teilt (schon zufluss : Nat) (h : schon + zufluss ≤ grenzeStaffel) :
+    steuerNettoStaffel schon zufluss = rundeKaufm (zufluss * 200) 1000 := by
+  unfold steuerNettoStaffel
   simp only [grenzeStaffel] at h ⊢
   have h1 : min zufluss (2000000 - min schon 2000000) = zufluss := by omega
   simp only [h1, Nat.sub_self, Nat.zero_mul, Nat.add_zero]
 
-/-- Befund: Ist der Empfänger eine Körperschaft, gilt bei Gewinnanteilen ab 2024 ein Satz von 23 %, ohne Staffel. -/
-theorem koerperschaft_z2_ab_2024 (jahr schon b : Nat) (h : 2024 ≤ jahr) :
-    steuer jahr true false schon .gewinnanteile b = some (rundeKaufm (b * 230) 1000) := by
+/-- Befund: Ist der Empfänger eine Körperschaft, gilt in den Fällen des Nettoabzugs ab 2024 ein Satz von 23 %, ohne Staffel (§ 100 Abs 1a Z 1). -/
+theorem koerperschaft_netto_ab_2024 (jahr schon b : Nat) (t : Tatbestand) (h : 2024 ≤ jahr) :
+    steuer jahr true false true schon t b = some (rundeKaufm (b * 230) 1000) := by
   have h1 : jahr ≠ 2023 := by omega
-  simp [steuer, satzKoerperschaftZ2, h1, h]
+  simp [steuer, satzKoerperschaftNetto, h1, h]
+
+/-- Befund: Gewinnanteile (§ 99 Abs 1 Z 2) tragen ohne Nettoabzug den Satz von 20 %, auch bei einer Körperschaft als Empfänger; die Staffel und der
+    Satz der Körperschaft des § 100 Abs 1 Satz 2 und Abs 1a Z 1 gelten nur in den Fällen des § 99 Abs 2 Z 2. (Definitionssatz, ausgewiesen: wertet die
+    Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+theorem gewinnanteile_zwanzig (jahr : Nat) (k w : Bool) (schon b : Nat) :
+    steuer jahr k w false schon .gewinnanteile b = some (rundeKaufm (b * 200) 1000) := by
+  simp [steuer, grundsatz]
 
 /-- Befund: Bei Z 6 und 7 mit einer Körperschaft als Empfänger ist der niedrigere Satz nie höher als der Grundsatz von 27,5 % (die Wahl nützt oder
     ändert nichts); ab 2023 gibt es ein Ergebnis. -/
 theorem z67_koerperschaft_wahl (jahr b : Nat) (t : Tatbestand) (ht : t = .immobilien ∨ t = .stilleBeteiligung) (hj : 2023 ≤ jahr) :
-    ∃ x y, steuer jahr true true 0 t b = some x ∧ steuer jahr true false 0 t b = some y ∧ x ≤ y := by
-  have hne : t ≠ .gewinnanteile := by rcases ht with h | h <;> simp [h]
-  have hs : ∃ s, satzKoerperschaftZ2 jahr = some s ∧ s ≤ 275 := by
-    unfold satzKoerperschaftZ2
+    ∃ x y, steuer jahr true true false 0 t b = some x ∧ steuer jahr true false false 0 t b = some y ∧ x ≤ y := by
+  have hs : ∃ s, satzKoerperschaftNetto jahr = some s ∧ s ≤ 275 := by
+    unfold satzKoerperschaftNetto
     by_cases h : jahr = 2023
     · exact ⟨240, by simp [h], by omega⟩
     · exact ⟨230, by simp [h, show 2024 ≤ jahr by omega], by omega⟩
   obtain ⟨s, hs1, hs2⟩ := hs
   have hg : grundsatz t = 275 := by simp [grundsatz, ht]
   refine ⟨rundeKaufm (b * s) 1000, rundeKaufm (b * 275) 1000, ?_, ?_, ?_⟩
-  · simp [steuer, hne, ht, hs1]
-  · simp [steuer, hne, hg]
+  · simp [steuer, ht, hs1]
+  · simp [steuer, hg]
   · exact rundeKaufm_monoton _ (Nat.mul_le_mul_left _ hs2)
 
 /-- Befund: Übernommene Abzugsteuer macht den Betrag nie kleiner als den Nettobetrag (bei Satz unter 100 %). -/
@@ -394,7 +413,7 @@ theorem uebernommen_nie_weniger (netto satz : Nat) (h : satz < 1000) : netto ≤
       _ = 2 * (netto * 1000) := Nat.mul_left_comm netto 2 1000
   omega
 
-/-- Befund: Ohne EU- oder EWR-Ansässigkeit oder ohne rechtzeitige Mitteilung ist der volle Betrag die Bemessungsgrundlage. -/
+/-- Befund: Ohne EU- oder EWR-Ansässigkeit oder ohne rechtzeitige Mitteilung ist der volle Betrag die Bemessungsgrundlage. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ohne_mitteilung_brutto (grenze : Nat) (euEwr mitgeteilt : Bool) (e : Nat) (as : List Ausgabe)
     (h : ¬ (euEwr = true ∧ mitgeteilt = true)) : bemessung grenze euEwr mitgeteilt e as = e := by
   unfold bemessung
@@ -406,18 +425,18 @@ theorem ohne_mitteilung_brutto (grenze : Nat) (euEwr mitgeteilt : Bool) (e : Nat
     simp [h1, h2]
   · simp [Bool.eq_false_iff.2 h1]
 
-/-- Befund: Die Bemessungsgrundlage ist nie höher als der volle Betrag. -/
+/-- Befund: Die Bemessungsgrundlage ist nie höher als der volle Betrag. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem netto_nie_mehr_als_brutto (grenze : Nat) (euEwr mitgeteilt : Bool) (e : Nat) (as : List Ausgabe) :
     bemessung grenze euEwr mitgeteilt e as ≤ e := by
   unfold bemessung
   split <;> omega
 
-/-- Befund: Z 2 und Z 7 sind immer zu veranlagen. -/
+/-- Befund: Die Tatbestände Z 2 (Gewinnanteile) und Z 7 (stille Beteiligung) des § 99 Abs 1 sind immer zu veranlagen (§ 102 Abs 1 Z 2 lit a). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem z2_z7_pflicht (b : Bool) : veranlagung .gewinnanteile b = .pflicht ∧ veranlagung .stilleBeteiligung b = .pflicht := by
   simp [veranlagung]
 
 /-- Befund: Auf Antrag und nur auf Antrag veranlagt wird bei den Tatbeständen Z 1, 3, 4, 5, 6, soweit die Einkünfte nicht zu den Betriebseinnahmen
-    eines inländischen Betriebes gehören. -/
+    eines inländischen Betriebes gehören. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem antrag_nur_bei (t : Tatbestand) (b : Bool) (h : veranlagung t b = .aufAntrag) :
     b = false ∧ t ≠ .gewinnanteile ∧ t ≠ .stilleBeteiligung := by
   unfold veranlagung at h
@@ -426,11 +445,11 @@ theorem antrag_nur_bei (t : Tatbestand) (b : Bool) (h : veranlagung t b = .aufAn
   · simp only [Bool.or_eq_true, decide_eq_true_eq, not_or] at h1
     exact ⟨by simpa using h1.1.1, h1.1.2, h1.2⟩
 
-/-- Befund: Bis einschließlich 2027 gilt die Körperschaftsteuer durch den Steuerabzug als abgegolten. -/
+/-- Befund: Bis einschließlich 2027 gilt die Körperschaftsteuer durch den Steuerabzug als abgegolten. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem abgeltung_vor_2028 (jahr : Nat) (h : jahr < 2028) (k : Bool) (a e : Nat) : abgegolten jahr k a e = some true := by
   simp [abgegolten, h]
 
-/-- Befund: Ab 2028 gilt die Abgeltung nicht, wenn der Abzug niedriger ist als die Steuer nach § 22 Abs 1 KStG (und die Ausnahme der Z 1 nicht greift). -/
+/-- Befund: Ab 2028 gilt die Abgeltung nicht, wenn der Abzug niedriger ist als die Steuer nach § 22 Abs 1 KStG (und kein Bruttoabzug vorliegt, Lesart). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem abgeltung_ab_2028 (jahr abgezogen einkuenfte soll : Nat) (h : 2028 ≤ jahr)
     (hs : steuerJahr jahr einkuenfte = some soll) (hl : abgezogen < soll) : abgegolten jahr false abgezogen einkuenfte = some false := by
   have h1 : ¬ jahr < 2028 := by omega
