@@ -169,7 +169,8 @@ THEMA_GESETZ = {
        "NOeJagdG OoeJagdG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG "
        "VbVG VerG WiEReG UWG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
-       "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG",
+       "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
+       "WKG AKG LWKammer",
     6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeHHG WrTHG TNRSG VOG",
     7: "BVG EMRK StGG DSG DSGVO NRWO VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG IFG ORFBeitrG ZDG WG "
@@ -783,7 +784,7 @@ FRAGEN_GRUPPE = {
     # AustrianLawLean/Fragen/<Datei>.lean
     "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
     "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
-    "Nachbarn": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Sozialversicherung": 2, "Studium": 2,
+    "Nachbarn": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3,
 }
 

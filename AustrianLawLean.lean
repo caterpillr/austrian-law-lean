@@ -757,3 +757,11 @@ import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
 import AustrianLawLean.IESG.Zuschlag
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
+import AustrianLawLean.AKG.Umlage
+import AustrianLawLean.Faelle.Kammerumlagen
+import AustrianLawLean.Fragen.Kammerumlagen
+import AustrianLawLean.LWKammer.Landarbeiterkammer
+import AustrianLawLean.LWKammer.Umlage
+import AustrianLawLean.WKG.Grundumlage
+import AustrianLawLean.WKG.Kammerumlage
+import AustrianLawLean.WKG.Neugruendung

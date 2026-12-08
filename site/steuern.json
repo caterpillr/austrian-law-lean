@@ -1862,14 +1862,21 @@
   "grundlage": [
    {
     "kurz": "WKG 1998",
-    "norm": "§ 122 Abs 1",
+    "norm": "§ 122 Abs 1 und 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193339/NOR40193339.html"
+   },
+   {
+    "kurz": "WKG 1998",
+    "norm": "§ 122 Abs 6 Z 4",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193339/NOR40193339.html"
    }
   ],
-  "satz": "Hundertsatz 0,13 vH für die Bundeskammer und 0,19 vH für alle Landeskammern der Bemessungsgrundlagen nach § 122 Abs 1 Z 1 bis 3 (das Erweiterte Präsidium der Bundeskammer kann geringere Sätze beschließen) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das BMF-Verzeichnis führt die Kammerumlage als eigene Abgabenart.",
+  "satz": "Hundertsatz der Vorsteuer-Bemessungsgrundlage: höchstens 0,13 vH für die Bundeskammer und 0,19 vH für alle Landeskammern (das Erweiterte Präsidium der Bundeskammer kann geringere Sätze beschließen); ab zwei Schwellenwerten (der niedrigere mindestens 2 Millionen Euro) 95 % beziehungsweise 88 % des Hundertsatzes; bei Jahresumsätzen bis 150 000 Euro wird die Umlage nicht erhoben (Abs 6 Z 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WKG/Kammerumlage.lean"
+  ],
+  "satzname": "saetze_gueltig",
+  "anmerkung": "Das BMF-Verzeichnis führt die Kammerumlage als eigene Abgabenart. Die tatsächlichen Hundertsätze und die Schwellenwerte beschließt das Erweiterte Präsidium der Bundeskammer; sie stehen nicht im RIS (Modell: Parameter, geprüft gegen die Höchstsätze). Die Staffel ist als relative Minderung des Hundertsatzes gelesen (Lesart). Von der Bemessungsgrundlage wird die Umsatzsteuer auf Investitionen abgezogen (Abs 2); Kreditinstitute und Versicherungsunternehmen haben eigene Bemessungsgrundlagen (Abs 3, nur Versicherungen modelliert).",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Kammerumlage); WKG § 122 (RIS NOR40193339)"
  },
  {
@@ -1881,47 +1888,328 @@
     "kurz": "WKG 1998",
     "norm": "§ 122 Abs 8 und 9",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193339/NOR40193339.html"
+   },
+   {
+    "kurz": "NeuFöG",
+    "norm": "§ 1 Z 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40130996/NOR40130996.html"
    }
   ],
-  "satz": "Bemessungsgrundlage ist die Beitragsgrundlage nach § 41 FLAG; für die Bundeskammer höchstens 0,15 vH dieser Grundlage (§ 122 Abs 9) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das BMF-Verzeichnis führt die Abgabenart „Zuschlag zum Dienstgeberbeitrag“.",
+  "satz": "Hundertsatz der Beitragsgrundlage nach § 41 FLAG: von der Landeskammer festgesetzt, höchstens 0,29 vH (Abs 8); die Bundeskammer höchstens 0,15 vH (Abs 9) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WKG/Kammerumlage.lean",
+   "AustrianLawLean/WKG/Neugruendung.lean"
+  ],
+  "satzname": "ku2_hoechst_land",
+  "anmerkung": "Das BMF-Verzeichnis führt die Abgabenart „Zuschlag zum Dienstgeberbeitrag“. Die Grundlage ist die des Dienstgeberbeitrags samt Freigrenze (1 460 Euro) und bis Ende 2027 samt Ausnahme ab dem 60. Lebensjahr; ab 2028 fällt die Ausnahme weg (FLAG § 41 Abs 4 lit f). Neugründer sind für beschäftigte Arbeitnehmer befreit (§ 1 Z 7 NeuFöG, dort noch mit der alten Zählung „§ 122 Abs. 7 und 8“; Lesart). Die tatsächlichen Hundertsätze stehen nicht im RIS.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Zuschlag zum Dienstgeberbeitrag); WKG § 122 (RIS NOR40193339)"
  },
  {
   "name": "Grundumlage der Fachgruppen (Wirtschaftskammern)",
   "gruppe": "Kammerumlagen und Pflichtbeiträge",
-  "erhebung": null,
+  "erhebung": "Die Fachgruppentagung beschließt die Grundumlage je Fachgruppe (Fachverband), die Landeskammer genehmigt (§ 123 Abs 3); die Einhebung erfolgt durch die Kammer (§ 127 WKG, nicht gelesen)",
   "grundlage": [
    {
     "kurz": "WKG 1998",
-    "norm": "§ 123 Abs 1",
+    "norm": "§ 123 Abs 1 und 7",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193340/NOR40193340.html"
+   },
+   {
+    "kurz": "WKG 1998",
+    "norm": "§ 123 Abs 9 bis 14",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193340/NOR40193340.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Mitglieder der Fachgruppen und Fachverbände haben eine Grundumlage zu entrichten (§ 123 Abs 1).",
+  "satz": "Die Höhe beschließen die Fachorganisationen (nicht im RIS); gesetzliche Höchstgrenzen: fester Betrag höchstens 6 500 Euro, Hundertsatz der Lohnsumme höchstens 1 vH, sonst höchstens 0,4 vH der Gesamtumsätze (Überschreitung nur bis 6 500 Euro); juristische Personen zahlen den festen Betrag doppelt (Abs 12, 13) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WKG/Grundumlage.lean"
+  ],
+  "satzname": "fest_deckel",
+  "anmerkung": "Die Mitglieder der Fachgruppen und Fachverbände haben eine Grundumlage zu entrichten (§ 123 Abs 1). Im Erwerbsjahr anteilig (bis 31 Tage nichts, bis zum halben Jahr die Hälfte), im Folgejahr nach erstmaligem Erwerb nichts (Abs 9, 14).",
   "quelle": "WKG § 123 (RIS NOR40193340)"
  },
  {
   "name": "Arbeiterkammerumlage",
   "gruppe": "Kammerumlagen und Pflichtbeiträge",
-  "erhebung": null,
+  "erhebung": "Der Arbeitgeber behält die Umlage vom Lohn ein; die Krankenversicherungsträger heben sie ein und führen sie an die Arbeiterkammer ab, gegen 1,5 % Vergütung (§ 61 Abs 3 und 4 AKG; Verordnung BGBl. II Nr. 286/2008)",
   "grundlage": [
    {
     "kurz": "AKG 1992",
     "norm": "§ 61 Abs 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40114698/NOR40114698.html"
+   },
+   {
+    "kurz": "AKG 1992",
+    "norm": "§ 17",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12105789/NOR12105789.html"
    }
   ],
-  "satz": "von der Hauptversammlung der Bundesarbeitskammer beschlossen, höchstens 0,5 % der allgemeinen Beitragsgrundlage der Krankenversicherung (§ 61 Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "von der Hauptversammlung der Bundesarbeitskammer beschlossen, höchstens 0,5 % der allgemeinen Beitragsgrundlage der Krankenversicherung bis zur Höchstbeitragsgrundlage (§ 61 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/AKG/Umlage.lean"
+  ],
+  "satzname": "hoechst_2026",
+  "anmerkung": "Der Arbeitnehmer trägt die Umlage, der Arbeitgeber behält sie ein und haftet bei Nichtabzug (VwGH 2003/08/0015). Ausgenommen sind Lehrlinge und Arbeitslose (§ 17 Abs 2). Der tatsächliche Satz steht nicht im RIS; eine eigene Befreiung für Geringverdiener nennt das AKG nicht.",
+  "quelle": "AKG § 61 (RIS NOR40114698)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Burgenland",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage der Eigentümer land- und forstwirtschaftlicher Betriebe; dem Bund gebühren 4 % (§ 25 Abs 8)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. LWKG",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40015707/LBG40015707.html"
+   },
+   {
+    "kurz": "Verordnung Grundbetrag",
+    "norm": "LGBl. Nr. 100/2025 § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40028894/LBG40028894.html"
+   }
+  ],
+  "satz": "Grundbetrag 40,16 Euro (Verordnung LGBl. Nr. 100/2025, ab 1. 1. 2026) plus Hebesatz mal Grundsteuermessbetrag; den Hebesatz setzt die Vollversammlung alljährlich fest (nicht im RIS), keine gesetzliche Höchstgrenze – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Das Gesetz nennt als Ausgangswert für den Grundbetrag 27 Euro zum 1. Jänner 2012; die Landesregierung setzt ihn mit Verordnung unter Berücksichtigung der Lebenshaltungskosten fest.",
+  "quelle": "Burgenländisches Landwirtschaftskammergesetz § 25 (RIS LBG40015707)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Kärnten",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage; dem Bund gebühren 1,5 % (§ 32 Abs 6 und 9)",
+  "grundlage": [
+   {
+    "kurz": "Ktn. LWKG",
+    "norm": "§ 32",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40018533/LKT40018533.html"
+   }
+  ],
+  "satz": "Grundbetrag 49,00 Euro (Ausgangswert, ab 1. 1. 2024 nach dem Verbraucherpreisindex 2020 angepasst) plus Hebesatz bis höchstens 1 200 % des Grundsteuermessbetrags (Abs 2 bis 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Die Verordnung der Landesregierung über den indexierten Grundbetrag steht im RIS nicht in der gelesenen Fassung; 49,00 Euro ist der Wert des Gesetzes.",
+  "quelle": "Kärntner Landwirtschaftskammergesetz 1991 § 32 (RIS LKT40018533)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Niederösterreich",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage; dem Bund gebühren 1,5 % (§ 29 Abs 8)",
+  "grundlage": [
+   {
+    "kurz": "NÖ LWKG",
+    "norm": "§ 29",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40032071/LNO40032071.html"
+   }
+  ],
+  "satz": "Hebesatz mal Grundsteuermessbetrag für Eigentümer ab einem Hektar und Bewirtschafter (Landes- und Bezirkskammerumlage, Anzeige an die Landesregierung ab 400 % und 100 %); Grundbetrag 23,62 Euro (Ausgangswert 1. 1. 2000, bei fünf Prozent Änderung der Lebenshaltungskosten neu festzusetzen) für Betriebsführer nach dem BSVG – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Die Hebesätze beschließen die Vollversammlungen (nicht im RIS); der aktuelle Grundbetrag steht nicht im Gesetz.",
+  "quelle": "NÖ Landwirtschaftskammergesetz § 29 (RIS LNO40032071)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Oberösterreich",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage der Eigentümer; die Landwirtschaftskammer zahlt dem Bund bis zu 1,5 % (§ 40 Abs 5)",
+  "grundlage": [
+   {
+    "kurz": "Oö. LWKG",
+    "norm": "§ 40",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40014317/LOO40014317.html"
+   }
+  ],
+  "satz": "Grundbetrag 14,50 Euro (bis zum Dreifachen, aber erst bei 750 % Hebesatz) plus Hebesatz bis höchstens 750 % des Grundsteuermessbetrags (Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Daneben bestehen Umlagen nach Umsatz (bis 5 vom Tausend, Abs 3) und für Dienstnehmer (höchstens 1 % der Krankenversicherungs-Beitragsgrundlage, Abs 7); nicht modelliert.",
+  "quelle": "Oö. Landwirtschaftskammergesetz 1967 § 40 (RIS LOO40014317)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Salzburg",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage; dem Bund gebühren 1,5 % (§ 38 Abs 5 und 8)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. LWKG",
+    "norm": "§ 38",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40028412/LSB40028412.html"
+   }
+  ],
+  "satz": "Grundbetrag und Hebesatz auf den Grundsteuermessbetrag beschließt die Vollversammlung (weder Betrag noch Höchstgrenze im Gesetz) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "salzburg_keine_grenze",
+  "anmerkung": "Die Umlage trifft auch Bewirtschafter mit einem Einheitswert(anteil) von mindestens 150 Euro (§ 37 Z 2).",
+  "quelle": "Salzburger Landwirtschaftskammergesetz 2000 § 38 (RIS LSB40028412)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Steiermark",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage; dem Bund gebühren höchstens 1,5 % (§ 32 Abs 7 und 10)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. LWKG",
+    "norm": "§ 32",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40013512/LST40013512.html"
+   }
+  ],
+  "satz": "Hebesatz mal Grundsteuermessbetrag (Vollversammlung), die Umlage darf 3 % des Einheitswerts nicht übersteigen (Abs 2); Eigentümer ab einem Hektar – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "stmk_drei_prozent",
+  "anmerkung": "Andere Mitglieder zahlen Kammerbeitrag A (Mindestbetrag 7,00 Euro, § 33) oder B (höchstens 10,00 Euro, § 34); nicht modelliert.",
+  "quelle": "Landwirtschaftskammergesetz (Steiermark) § 32 (RIS LST40013512)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Tirol",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Abgabenbehörden des Bundes erheben die Umlage der Eigentümer; dem Bund gebühren 1,5 % (§ 25 Abs 4 und 6)",
+  "grundlage": [
+   {
+    "kurz": "Tir. LWKG",
+    "norm": "§ 25",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40044712/LTI40044712.html"
+   }
+  ],
+  "satz": "Grundbetrag 40,00 Euro (bis zum Dreifachen) plus Hebesatz bis höchstens 1 500 % des Grundsteuermessbetrags (Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Mitglieder ohne Grundsteuermessbetrag zahlen den Grundbetrag als Beitrag (§ 26 Abs 2); nicht modelliert.",
+  "quelle": "Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz § 25 (RIS LTI40044712)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Vorarlberg",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Gemeinden heben den Beitrag zugleich mit der Grundsteuer ein; ihnen gebühren 4 v.H. (§ 27 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. LWKG",
+    "norm": "§ 27",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008606/LVB40008606.html"
+   }
+  ],
+  "satz": "Zuschlag auf die Bemessungsgrundlage der Grundsteuer, von der Sektion der Land- und Forstwirte jährlich festgesetzt, höchstens 1 200 v.H. (Abs 1); kein Grundbetrag – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "hebesatz_tabelle",
+  "anmerkung": "Andere Berufsangehörige zahlen Beiträge nach Umsatz (bis 1 v.T., Abs 2) oder Krankenversicherungs-Bemessungsgrundlage (bis 1 v.H., Abs 3); nicht modelliert.",
+  "quelle": "Landwirtschaftskammergesetz (Vorarlberg) § 27 (RIS LVB40008606)"
+ },
+ {
+  "name": "Kammerumlage der Landwirtschaftskammer Wien",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Landwirtschaftskammer schreibt die Beiträge alljährlich vor (§ 24 Abs 1)",
+  "grundlage": [
+   {
+    "kurz": "Wr. LWKG",
+    "norm": "§ 24",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015064/LWI40015064.html"
+   }
+  ],
+  "satz": "Beiträge in Hundertteilen der Grundsteuermeßbeträge nach der Beitragsordnung der Vollversammlung (Genehmigung der Landesregierung); dazu ein gleich hoher Grundbetrag von höchstens 145,34 Euro (Abs 1 lit a und e) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Umlage.lean"
+  ],
+  "satzname": "grundbetrag_tabelle",
+  "anmerkung": "Die Beitragsordnung der Wiener Landwirtschaftskammer ist im RIS nicht gelesen; die Höhe der Beiträge steht deshalb nicht in der Zeile.",
+  "quelle": "Wiener Landwirtschaftskammergesetz § 24 (RIS LWI40015064)"
+ },
+ {
+  "name": "Umlage der Landarbeiterkammern",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": "Die Arbeitgeber behalten die Umlage vom Lohn ein; die Krankenversicherungsträger heben sie ein und führen sie an die Landarbeiterkammer ab (zum Beispiel § 34 Abs 3 Kärntner, § 51 Abs 4 Tiroler Gesetz)",
+  "grundlage": [
+   {
+    "kurz": "Ktn. LAKG 1979",
+    "norm": "§ 34",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009393/LKT40009393.html"
+   },
+   {
+    "kurz": "NÖ LAKG",
+    "norm": "§ 30",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40009378/LNO40009378.html"
+   },
+   {
+    "kurz": "Oö. LAKG 1996",
+    "norm": "§ 50",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40015626/LOO40015626.html"
+   },
+   {
+    "kurz": "Sbg. LAKG 2000",
+    "norm": "§ 40",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40015693/LSB40015693.html"
+   },
+   {
+    "kurz": "Stmk. LAKG 1991",
+    "norm": "§ 27",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40005089/LST40005089.html"
+   },
+   {
+    "kurz": "Tir. LWKG",
+    "norm": "§ 51",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40044717/LTI40044717.html"
+   },
+   {
+    "kurz": "Vbg. LWKG",
+    "norm": "§ 27 Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40008606/LVB40008606.html"
+   }
+  ],
+  "satz": "Hundertsatz der Beitragsgrundlage der Krankenversicherung, von der Vollversammlung festgesetzt: höchstens 1 % in Niederösterreich, Oberösterreich, Salzburg, der Steiermark, Tirol und Vorarlberg; in Kärnten 3/4 %, mit Zustimmung der Landesregierung bis 1 1/2 % – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+  ],
+  "satzname": "hoechstsatz_tabelle",
+  "anmerkung": "Burgenland und Wien sind nicht gelesen (die Suche im RIS fand keine Norm über eine Landarbeiterkammer; das belegt nicht, dass es dort keine gibt). Die tatsächlichen Hundertsätze stehen nicht im RIS.",
+  "quelle": "Landarbeiterkammergesetze und Landwirtschaftskammergesetze der Länder (RIS LKT40009393, LNO40009378, LOO40015626, LSB40015693, LST40005089, LTI40044717, LVB40008606)"
+ },
+ {
+  "name": "Umlage der Länderkammern der Ziviltechniker",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "ZTG 2019",
+    "norm": "§ 91 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40232118/NOR40232118.html"
+   }
+  ],
+  "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "§ 61 Abs 3 regelt die Pflichten der Arbeitgeber für die bei ihnen Beschäftigten.",
-  "quelle": "AKG § 61 (RIS NOR40114698)"
+  "anmerkung": "Die Länderkammern heben von ihren Mitgliedern Umlagen und sonstige Beiträge ein (§ 91 Abs 1 ZTG 2019); die Höhe ist unter Bedachtnahme auf den Jahresvoranschlag und die wirtschaftliche Leistungsfähigkeit festzusetzen und steht nicht im RIS gelesen. Nicht modelliert.",
+  "quelle": "ZTG 2019 § 91 (RIS NOR40232118)"
+ },
+ {
+  "name": "Jahresbeiträge der Rechtsanwaltskammern",
+  "gruppe": "Kammerumlagen und Pflichtbeiträge",
+  "erhebung": null,
+  "grundlage": [
+   {
+    "kurz": "RAO",
+    "norm": "§ 27 Abs 1 lit d",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280260/NOR40280260.html"
+   }
+  ],
+  "satz": null,
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Plenarversammlung der Rechtsanwaltskammer setzt die Jahresbeiträge der Kammermitglieder fest (§ 27 Abs 1 lit d RAO); die Höhe ist Beschluss der Kammer und steht nicht im RIS gelesen. Nicht modelliert.",
+  "quelle": "RAO § 27 (RIS NOR40280260)"
  },
  {
   "name": "Studierendenbeitrag (Hochschülerschaft)",

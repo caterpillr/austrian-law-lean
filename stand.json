@@ -4777,7 +4777,8 @@
       "dokumentnummer": "NOR40279689",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
-        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean"
+        "AustrianLawLean/FLAG/Dienstgeberbeitrag.lean",
+        "AustrianLawLean/WKG/Kammerumlage.lean"
       ],
       "notiz": "Abs 5: 2,7 v.H. ab 2028 im geltenden Text; NOR40279691 (ab 2028-01-01, BGBl. I Nr. 62/2026): Abs 4 lit f (Altersausnahme ab 60) aufgehoben, § 55 Abs 72 Z 2 (NOR40280955); im Modell ab dem Kalenderjahr 2028 nicht mehr angewendet (Dienstgeberbeitrag.beitrag)",
       "bekannt": [
@@ -23207,6 +23208,314 @@
       ],
       "land": "Wien",
       "notiz": "Abs 1: Tarif 0,75 Prozent; Fassung ab 1.1.2026"
+    },
+    {
+      "kurz": "WKG",
+      "gesetzesnummer": "10007962",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40193339",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean",
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "historisch": [
+        "NOR40152463"
+      ],
+      "notiz": "Umlage 1 und 2, Abs 8 und 9 (Landes- und Bundeskammer), Höchstsätze, Staffel; Fassung ab 2027 und 2028 gleichlautend"
+    },
+    {
+      "kurz": "WKG",
+      "gesetzesnummer": "10007962",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40193340",
+      "dateien": [
+        "AustrianLawLean/WKG/Grundumlage.lean"
+      ],
+      "notiz": "Grundumlage; Fassung ab 2027 und 2028 gleichlautend"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130996",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Voraussetzungen, Z 7: Befreiung von der Umlage nach § 122 WKG (alte Zählung der Absätze)"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062131",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Neugründung, Begriffe"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12057928",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Formular, Bestätigung"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40220732",
+      "dateien": [
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ],
+      "notiz": "Zeitliche Begrenzung"
+    },
+    {
+      "kurz": "AKG",
+      "gesetzesnummer": "10008787",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40114698",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "Arbeiterkammerumlage, höchstens 0,5 Prozent; Fassung ab 2027 und 2028 gleichlautend"
+    },
+    {
+      "kurz": "AKG",
+      "gesetzesnummer": "10008787",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12105789",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "Kammerzugehörigkeit"
+    },
+    {
+      "kurz": "Verordnung Einhebungsvergütung AK-Umlage",
+      "gesetzesnummer": "20005948",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40101273",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
+      ],
+      "notiz": "BGBl. II Nr. 286/2008, Vergütung 1,5 Prozent"
+    },
+    {
+      "kurz": "Burgenländisches Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000343",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40015707",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Kammerumlagen: Grundbetrag und Hebesatz auf den Grundsteuermessbetrag"
+    },
+    {
+      "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)",
+      "gesetzesnummer": "20001548",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028894",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "LGBl. Nr. 100/2025: Grundbetrag 40,16 Euro"
+    },
+    {
+      "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)",
+      "gesetzesnummer": "20001548",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028895",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Inkrafttreten 1. Jänner 2026"
+    },
+    {
+      "kurz": "Kärntner Landwirtschaftskammergesetz 1991",
+      "gesetzesnummer": "20000016",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40018533",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Kammerumlage, Grundbetrag 49,00 Euro, Hebesatz höchstens 1200 Prozent"
+    },
+    {
+      "kurz": "NÖ Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000558",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40032071",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Kammerumlagen, Grundbetrag 23,62 Euro, ab 1 Hektar"
+    },
+    {
+      "kurz": "Oö. Landwirtschaftskammergesetz 1967",
+      "gesetzesnummer": "10000080",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LOO40014317",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Kammerumlage, Grundbetrag 14,50 Euro, Hebesatz höchstens 750 Prozent"
+    },
+    {
+      "kurz": "Salzburger Landwirtschaftskammergesetz 2000",
+      "gesetzesnummer": "20000032",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40028412",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Kammerumlage, Grundbetrag und Hebesatz ohne gesetzliche Zahl"
+    },
+    {
+      "kurz": "Steiermärkisches Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000187",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LST40013512",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Kammerumlage, höchstens 3 Prozent des Einheitswertes, ab 1 Hektar"
+    },
+    {
+      "kurz": "Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000183",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40044712",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Umlage der Landwirtschaftskammer, Grundbetrag 40 Euro, Hebesatz höchstens 1500 Prozent"
+    },
+    {
+      "kurz": "Vorarlberger Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40008606",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean",
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 1: Zuschlag zur Grundsteuer (Landwirtschaftskammer), Abs 3: Sektion der Dienstnehmer"
+    },
+    {
+      "kurz": "Wiener Landwirtschaftskammergesetz",
+      "gesetzesnummer": "20000445",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40015064",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Umlage.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Beiträge der Kammerzugehörigen, Grundbetrag höchstens 145,34 Euro"
+    },
+    {
+      "kurz": "Kärntner Landarbeiterkammergesetz 1979",
+      "gesetzesnummer": "10000070",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40009393",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Kammerumlage, 0,75 Prozent, mit Zustimmung der Landesregierung bis 1,5 Prozent"
+    },
+    {
+      "kurz": "NÖ Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000941",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40009378",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Kammerbeiträge, Höchstsatz 1 Prozent"
+    },
+    {
+      "kurz": "Oö. Landarbeiterkammergesetz 1996",
+      "gesetzesnummer": "10000531",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LOO40015626",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Kammerumlage, Höchstsatz 1 Prozent"
+    },
+    {
+      "kurz": "Salzburger Landarbeiterkammergesetz 2000",
+      "gesetzesnummer": "20000033",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40015693",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Kammerumlage, Höchstsatz 1 Prozent"
+    },
+    {
+      "kurz": "Steiermärkisches Landarbeiterkammergesetz 1991",
+      "gesetzesnummer": "20000316",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40005089",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Kammerbeiträge, höchstens 1 Prozent"
+    },
+    {
+      "kurz": "Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz",
+      "gesetzesnummer": "20000183",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40044717",
+      "dateien": [
+        "AustrianLawLean/LWKammer/Landarbeiterkammer.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Umlage der Landarbeiterkammer, Höchstsatz 1 Prozent"
     }
   ],
   "judikatur": [
@@ -27780,6 +28089,39 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/IESG/Zuschlag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKG §122",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean",
+        "AustrianLawLean/WKG/Neugruendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKG §122",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Kammerumlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKG §123",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKG/Grundumlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AKG §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AKG/Umlage.lean"
       ]
     }
   ],
