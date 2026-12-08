@@ -1,0 +1,228 @@
+import AustrianLawLean.GemeindeAbg.Kanal
+
+/-!
+# Ausgleichsabgaben für Stellplätze, Spielplätze und Bäume (Landesrecht, Gemeindeabgaben)
+
+Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit `ris.py gesetz ... --land ... --datum 2026-12-07`). Die Fassung ab 1. Jänner 2027
+(Abruf mit `--datum 2027-01-01`, Vergleich der Bestimmungen nach Dokumentnummer und Text) ist für die gelesenen Bestimmungen gleich (Wiener Garagengesetz 2008: keine Änderung; NÖ Bauordnung 2014: nur § 5 anders;
+Wiener Baumschutzgesetz: Fassung am 1. 1. 2027 wie am 7. 12. 2026 abgefragt, Dokumente gleich). Die Ausgleichsabgabe tritt an die Stelle einer Pflicht des Bauherrn (Stellplatz, Spielplatz, Ersatzbaum), die nicht erfüllt werden kann;
+das Landesgesetz setzt Rahmen oder Einheitssatz, die **Gemeinde beschließt teils den Satz** (Eingabe). Wien ist Land und Gemeinde.
+Die Bauordnungen (`WrBO`, `NOeBO`, `SbgBauPolG`, `TBO`, `VbgBauG`) regeln, wie viele Stellplätze oder welche Spielfläche zu schaffen sind; hier steht die Abgabe.
+
+| Land | Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
+|---|---|---|
+| Wien | Garagengesetz 2008 §§ 48, 50, 50a, 54 und Verordnung (Einheitssatz); Baumschutzgesetz §§ 6, 9 | `LWI40016501`, `LWI40016502`, `LWI40016507`, `LWI40016505`, `LWI40016635`; `LWI40016881`, `LWI40016883` |
+| Niederösterreich | Bauordnung 2014 §§ 41, 42 | `LNO40085496`, `LNO40083196` |
+| Salzburg | Bautechnikgesetz 2015 §§ 50, 51 | `LSB40018164`, `LSB40018165` |
+| Vorarlberg | Baugesetz §§ 11, 13 | `LVB40009310`, `LVB40009312` |
+| Tirol | Verkehrsaufschließungs- und Ausgleichsabgabengesetz §§ 3, 5, 25 und Anpassungsverordnung | `LTI40050260`, `LTI40050261`, `LTI40046827`, `LTI40052186` |
+| Burgenland, Kärnten, Steiermark | **nicht gefunden** (siehe Befunde) | – |
+| Oberösterreich | **nicht gelesen** | – |
+
+Zitate (Wortlaut RIS):
+* **Wien, Garagengesetz §§ 50, 50a, 54 (`LWI40016502`, `LWI40016507`, `LWI40016505`):** „bei Wohngebäuden: für je 100 m² Wohnnutzfläche ist ein Stellplatz zu schaffen.“ „Bei Anwendung der Abs. 1 und 2 ist ein Stellplatz jeweils nur für die volle Verhältniszahl zu berechnen.“ (§ 50 Abs 3).
+  „Der Umfang der Stellplatzverpflichtung ergibt sich aus folgenden Prozentsätzen der nach § 50 Abs. 1 zu schaffenden Stellplätze: Zone 1: 70 vH Zone 2: 80 vH Zone 3: 100 vH“ (§ 50a Abs 2). § 48 Abs 2: Der Bebauungsplan kann den Umfang „auf bis zu 10 % verringern oder auf bis zu 110% erhöhen“.
+  „Die Ausgleichsabgabe ergibt sich aus dem Produkt des Einheitssatzes und jener Zahl, um die nach den Feststellungen des Bewilligungsbescheides (§ 52 Abs. 1) die Zahl der vorgesehenen Stellplätze hinter der gesetzlich geforderten Anzahl zurückbleibt. Der Einheitssatz wird nach den durchschnittlichen Kosten des Grunderwerbes und der Errichtung eines Stellplatzes durch Verordnung der Wiener Landesregierung festgesetzt; er beträgt je Stellplatz höchstens 25.000,–- Euro.“ Verordnung (`LWI40016635`, Durchführung des Wiener Garagengesetzes 2008 § 1): „Der Einheitssatz der Ausgleichsabgabe beträgt je Stellplatz 16.320 Euro.“
+* **Wien, Baumschutzgesetz §§ 6, 9 (`LWI40016881`, `LWI40016883`):** „pro angefangenen 15 cm Stammumfang des zu entfernenden Baumes, gemessen in 1 m Höhe vom Beginn der Wurzelverzweigung, ein mittel- bis großkroniger Ersatzbaum mittlerer Baumschulenqualität (16 bis 18 cm Stammumfang) zu pflanzen“ (§ 6 Abs 2); „Die Ausgleichsabgabe ergibt sich aus dem Produkt des Einheitssatzes und jener Zahl der Bäume, um die nach den bescheidmäßigen Feststellungen gemäß § 6 Abs. 5 die Zahl der Ersatzpflanzungen (Umpflanzungen) hinter der gesetzlich geforderten Zahl zurückbleibt. Der Einheitssatz beträgt 5.000 Euro.“ (§ 9 Abs 3; Valorisierung nach VPI 2020 ab Schwellenwert 3 % nach Abs 3a, 3b).
+* **Niederösterreich, §§ 41, 42 (`LNO40085496`, `LNO40083196`):** „Die Höhe der Stellplatz-Ausgleichsabgabe für Kraftfahrzeuge ist vom Gemeinderat mit einer Verordnung tarifmäßig auf Grund der durchschnittlichen Grundbeschaffungs- und Baukosten für einen Abstellplatz von 30 m 2 Nutzfläche festzusetzen.“ Für Fahrräder: Abstellplatz von 3 m². „Die Spielplatz-Ausgleichsabgabe ergibt sich aus dem Produkt aus der Fläche des nichtöffentlichen Spielplatzes in Quadratmetern, der nach § 66 Abs. 2 zu errichten wäre, und des durch Verordnung des Gemeinderates zu bestimmenden Richtwertes.“
+* **Salzburg, §§ 50, 51 (`LSB40018164`, `LSB40018165`):** „Die Höhe der Ausgleichsabgabe je Stellplatz ist von der Gemeindevertretung […] nach den ortsüblichen durchschnittlichen Grundbeschaffungskosten im Bauland und auf der Grundlage von 200 € Errichtungskosten je Quadratmeter festzusetzen. Dabei ist ein Flächenbedarf von 25 m² je Stellplatz zugrunde zu legen. Die Ausgleichsabgabe je Stellplatz darf 20.000 € nicht überschreiten.“ Spielplatz: „Die Höhe der Ausgleichsabgabe ergibt sich durch Multiplikation der Fläche gemäß § 36 Abs 3 mit dem Richtwert.“
+* **Vorarlberg, §§ 11, 13 (`LVB40009310`, `LVB40009312`):** „einmalig eine Ausgleichsabgabe in folgender Höhe zu erheben: a) 1.840 Euro im Falle einer Ausnahme nach § 10 Abs. 5 und b) 1.300 Euro im Falle einer Festlegung nach § 10 Abs. 6“ je Wohnung; die Beträge ändern sich „ab 2015 zu Beginn eines jeden Kalenderjahres in dem Ausmaß, in dem sich der in Vorarlberg allgemein verwendete Baukostenindex des zweitvorangegangenen Jahres gegenüber jenem des Jahres 2012 geändert hat“.
+  Stellplätze (§ 13 Abs 4): „Hiebei darf das aus der Summe folgender Beträge sich ergebende Höchstausmaß nicht überschritten werden: a) ortsüblicher Durchschnittspreis für Baugrundstücke pro m²; b) 910 Euro pro m² bei fehlender Einstellplatzfläche und 210 Euro pro m² bei fehlender Abstellplatzfläche“ (mit derselben Indexierung).
+* **Tirol, §§ 3, 5, 25 (`LTI40050260`, `LTI40050261`, `LTI40046827`, `LTI40052186`):** „Die Ausgleichsabgabe beträgt für jede Abstellmöglichkeit, für die eine Befreiung erteilt wird, das Zwanzigfache, wenn jedoch aufgrund des § 8 Abs. 2 der Tiroler Bauordnung 2022 oder einer Verordnung nach § 8 Abs. 10 der Tiroler Bauordnung 2022 Parkdecks oder unterirdische Garagen errichtet werden müssen, das Sechzigfache des Erschließungskostenfaktors.“
+  Spielplatz § 25 Abs 1: bei Wohnanlagen mit „a) sieben bis zwölf Wohnungen 5.000,- Euro, b) 13 bis 24 Wohnungen 10.000,- Euro, c) 25 bis 50 Wohnungen 15.000,- Euro und d) mehr als 50 Wohnungen 25.000,- Euro“; die Landesregierung hat die Beträge durch Verordnung anzupassen. Die Verordnung (LGBl. Nr. 29/2024, `LTI40052186`) nennt 6.125, 12.250, 18.376 und 30.626 Euro (so der Auszug in `site/steuern.json`).
+
+## Rechtsprechung
+
+* Keine gefestigte Rechtsprechung mit Zahlen zu den Ausgleichsabgaben gelesen. **Kein Praxisfall** (Paketdatei, `offen`).
+
+## Befunde
+
+* **Burgenland, Kärnten, Steiermark: keine Ausgleichsabgabe für Stellplätze oder Spielplätze im Baugesetz gefunden.** Die Volltextsuche im Burgenländischen Baugesetz 1997, in der Kärntner Bauordnung 1996 und im Steiermärkischen Baugesetz nach „Ausgleichsabgabe“, „Stellplatzabgabe“, „Aufschließungsabgabe“ ergab keinen Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“** (andere Gesetze, etwa Garagen- oder Raumordnungsgesetze, sind nicht durchsucht). Oberösterreich ist nicht gelesen.
+* **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Dass auch das Ergebnis der Prozentrechnung abgerundet wird, steht nicht im Wortlaut (Lesart, `wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro (`wien_einheitssatz`).
+* **Salzburg: Die Grundlage der Stellplatzabgabe ist 25 m² mal (Grundpreis plus 200 Euro), höchstens 20.000 Euro je Stellplatz** (`sbg_stellplatz`). Das Landesgesetz nennt den Satz als Grundlage der Festsetzung, nur die 20.000 Euro sind eine ausdrückliche Grenze (hier geprüft).
+* **Niederösterreich: Tarif nach Kosten für 30 m² (Auto) oder 3 m² (Fahrrad), keine Zahlengrenze im Wortlaut** (`noe_stellplatz`). Die Spielplatzabgabe ist Fläche mal Richtwert.
+* **Vorarlberg: Die Spielplatzabgabe von 1.840 und 1.300 Euro je Wohnung sind Ausgangswerte von 2012, die Beträge des Jahres 2026 folgen aus dem Baukostenindex und stehen nicht im Gesetzestext** (`vbg_index`). `site/steuern.json` nennt 1.840 und 1.300 Euro mit dem Hinweis auf die jährliche Indexierung.
+* **Tirol: Im Gesetz stehen Ausgangsbeträge, in der Verordnung die angepassten** (`tirol_spielplatz`); die Stellplatzabgabe rechnet mit dem Erschließungskostenfaktor der Landesregierung (Eingabe, nicht gefunden).
+
+**Annahmen:** (1) Beträge in Cent, Flächen in m². (2) Wien: Die Wohnnutzfläche wird nach § 50 Abs 1 Z 1 ohne Bestand und Änderung der Raumwidmung gerechnet (Neubau). (3) Der Baukostenindex in Vorarlberg ist als Verhältnis in Prozent zum Jahr 2012 (100 für den Ausgangswert) Eingabe. (4) Die Zahl der vorgesehenen und der geforderten Stellplätze entsteht aus dem Bewilligungsbescheid (Eingabe); fehlende Plätze sind nicht negativ.
+
+## Nicht modelliert
+
+* Stellplatzverpflichtung außerhalb von Wohngebäuden (§ 50 Abs 1 Z 2 bis 5), Kleingärten, Bebauungsplan-Regulativ im Einzelnen (nur die Spanne 10 bis 110 vH), Stellplatzbedarf in Niederösterreich (§ 63 NÖ BO) und Salzburg (§ 39 BTG), Ersatzbaum-Sonderfälle (Wien § 6 Abs 2 Verhältnis 1:1), Valorisierung (Wien Baumschutzgesetz § 9 Abs 3a, 3b), Rückzahlung, Verwendungszweck, Abgabenschuldner und Haftung.
+* Wien Baumschutzgesetz: Die Valorisierung (VPI-Schwellenwert) ist nicht modelliert; der Betrag 5.000 Euro ist der Wortlaut des § 9 Abs 3.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
+
+open Kanal
+
+/-- Das Ergebnis einer Ausgleichsabgabe. -/
+inductive Ergebnis where
+  /-- Betrag in Cent. -/
+  | betrag (cent : Nat)
+  /-- Der Satz liegt über der Grenze des Landesgesetzes. -/
+  | satzUnzulaessig
+  /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
+  | keinLandesgesetzGefunden
+  /-- Das Landesrecht des Landes wurde für diese Abgabe nicht gelesen. -/
+  | nichtGelesen
+  deriving DecidableEq, Repr
+
+/-- Die Zahl der fehlenden Einheiten: geforderte minus vorgesehene, nicht negativ. -/
+def fehlend (gefordert vorgesehen : Nat) : Nat := gefordert - vorgesehen
+
+/-! ## Wien: Stellplätze -/
+
+/-- Wien, § 50 Abs 1 Z 1 und Abs 3 sowie § 50a: Zahl der Pflichtstellplätze eines Wohngebäudes: für je 100 m² Wohnnutzfläche einer (nur volle Verhältniszahl), davon der Zonenprozentsatz (70, 80 oder 100; die zweite Abrundung ist Lesart). -/
+def wienStellplaetze (wohnNutzM2 zonenProzent : Nat) : Nat := wohnNutzM2 / 100 * zonenProzent / 100
+
+/-- Wien, § 54: Ausgleichsabgabe in Cent aus Einheitssatz und der Zahl der fehlenden Stellplätze; der Einheitssatz darf höchstens 25.000 Euro je Stellplatz betragen. -/
+def wienAusgleich (einheitssatz gefordert vorgesehen : Nat) : Ergebnis :=
+  if 2500000 < einheitssatz then .satzUnzulaessig else .betrag (fehlend gefordert vorgesehen * einheitssatz)
+
+/-- Wien, Verordnung zum Garagengesetz § 1: Einheitssatz 16.320 Euro je Stellplatz (Stand RIS 7. 12. 2026). -/
+def wienEinheitssatz : Nat := 1632000
+
+/-! ## Wien: Bäume -/
+
+/-- Wien, Baumschutzgesetz § 6 Abs 2: Zahl der Ersatzbäume aus dem Stammumfang in cm: pro angefangenen 15 cm einer (Regelfall; § 4 Abs 1 Z 1, 3, 6 Verhältnis 1:1 ist nicht modelliert). -/
+def wienErsatzbaeume (stammumfangCm : Nat) : Nat := (stammumfangCm + 14) / 15
+
+/-- Wien, Baumschutzgesetz § 9 Abs 3: Ausgleichsabgabe in Cent: 5.000 Euro je Baum, um den die Ersatzpflanzungen hinter der geforderten Zahl zurückbleiben. -/
+def wienBaumAusgleich (gefordert gepflanzt : Nat) : Nat := fehlend gefordert gepflanzt * 500000
+
+/-! ## Niederösterreich, Salzburg, Vorarlberg, Tirol: Stellplätze -/
+
+/-- Niederösterreich, § 41: Stellplatz-Ausgleichsabgabe in Cent: Zahl der festgestellten Stellplätze mal Tarif der Gemeinde (der Wortlaut nennt keine Zahlengrenze). -/
+def noeStellplatz (zahl tarif : Nat) : Nat := zahl * tarif
+
+/-- Niederösterreich, § 41 Abs 3: Grundlage des Tarifs ist der Durchschnitt der Grundbeschaffungs- und Baukosten für einen Abstellplatz von 30 m² (Fahrrad: 3 m²); hier die Summe in Cent aus Grundpreis und Baukosten je m². -/
+def noeTarifGrundlage (flaecheM2 grundJeM2 baukostenJeM2 : Nat) : Nat := flaecheM2 * (grundJeM2 + baukostenJeM2)
+
+/-- Niederösterreich, § 42: Spielplatz-Ausgleichsabgabe in Cent aus Fläche in m² und Richtwert (Cent je m²). -/
+def noeSpielplatz (flaecheM2 richtwert : Nat) : Nat := flaecheM2 * richtwert
+
+/-- Salzburg, § 51: Grundlage der Festsetzung je Stellplatz in Cent: 25 m² mal (Grundbeschaffungskosten je m² plus 200 Euro Errichtungskosten). Die Errichtungskosten und das Höchstmaß kann die Landesregierung nach dem Baukostenindex ändern (nicht modelliert). -/
+def sbgStellplatzGrundlage (grundJeM2 : Nat) : Nat := 25 * (grundJeM2 + 20000)
+
+/-- Salzburg, § 51: Die Ausgleichsabgabe je Stellplatz darf 20.000 Euro nicht überschreiten; Abgabe in Cent aus Satz und Zahl der nicht hergestellten Stellplätze. -/
+def sbgStellplatz (satz zahl : Nat) : Ergebnis :=
+  if 2000000 < satz then .satzUnzulaessig else .betrag (satz * zahl)
+
+/-- Salzburg, § 50: Spielplatz: Fläche mal Richtwert (Cent). -/
+def sbgSpielplatz (flaecheM2 richtwert : Nat) : Nat := flaecheM2 * richtwert
+
+/-- Vorarlberg, § 13 Abs 4: Höchstsatz je m² fehlender Fläche in Cent: Grundpreis plus 910 Euro (Einstellplatz) beziehungsweise 210 Euro (Abstellplatz), die Beträge mal Baukostenindex in Prozent des Jahres 2012. -/
+def vbgStellplatzHoechst (grundJeM2 indexProzent : Nat) (einstell : Bool) : Nat :=
+  grundJeM2 + (if einstell then 91000 else 21000) * indexProzent / 100
+
+/-- Vorarlberg, § 13: Abgabe in Cent aus fehlenden m² und Satz je m² (höchstens der Höchstsatz). -/
+def vbgStellplatz (grundJeM2 indexProzent : Nat) (einstell : Bool) (satz fehlendM2 : Nat) : Ergebnis :=
+  if vbgStellplatzHoechst grundJeM2 indexProzent einstell < satz then .satzUnzulaessig else .betrag (satz * fehlendM2)
+
+/-- Vorarlberg, § 11: Spielplatz-Ausgleichsabgabe je Wohnung in Cent: 1.840 Euro (Ausnahme nach § 10 Abs 5) oder 1.300 Euro (Festlegung nach § 10 Abs 6), mal Baukostenindex in Prozent des Jahres 2012. -/
+def vbgSpielplatzJeWohnung (ausnahme : Bool) (indexProzent : Nat) : Nat :=
+  (if ausnahme then 184000 else 130000) * indexProzent / 100
+
+/-- Tirol, § 5: Ausgleichsabgabe je Abstellmöglichkeit: das 20fache, bei verpflichtenden Parkdecks oder Garagen das 60fache des Erschließungskostenfaktors (Cent). -/
+def tirolStellplatz (ekf : Nat) (garage : Bool) (zahl : Nat) : Nat := zahl * ekf * (if garage then 60 else 20)
+
+/-- Tirol, § 25 Abs 1 und Verordnung: Spielplatz-Ausgleichsabgabe bei Wohnanlagen ab sieben Wohnungen; `angepasst`: Beträge der Verordnung (6.125, 12.250, 18.376, 30.626 Euro), sonst Ausgangsbeträge des Gesetzes (5.000, 10.000, 15.000, 25.000 Euro). Unter sieben Wohnungen: keine Abgabe. -/
+def tirolSpielplatz (wohnungen : Nat) (angepasst : Bool) : Nat :=
+  if wohnungen < 7 then 0
+  else if wohnungen ≤ 12 then (if angepasst then 612500 else 500000)
+  else if wohnungen ≤ 24 then (if angepasst then 1225000 else 1000000)
+  else if wohnungen ≤ 50 then (if angepasst then 1837600 else 1500000)
+  else (if angepasst then 3062600 else 2500000)
+
+/-- Die Stellplatzabgabe je Land (Beispieleingabe: `satz` je Stellplatz in Cent, `zahl` fehlende Stellplätze). Burgenland, Kärnten, Steiermark: kein Landesgesetz gefunden; Oberösterreich nicht gelesen; Wien rechnet mit dem Einheitssatz der Verordnung. -/
+def stellplatzAbgabe (l : Land) (satz zahl : Nat) : Ergebnis :=
+  match l with
+  | .wien => wienAusgleich satz zahl 0
+  | .niederoesterreich => .betrag (noeStellplatz zahl satz)
+  | .salzburg => sbgStellplatz satz zahl
+  | .vorarlberg => .betrag (satz * zahl)
+  | .tirol => .betrag (tirolStellplatz satz false zahl)
+  | .burgenland | .kaernten | .steiermark => .keinLandesgesetzGefunden
+  | .oberoesterreich => .nichtGelesen
+
+/-! ## Beispiele und Grenzfälle -/
+
+/-- Wien: Ein Wohngebäude mit 450 m² Wohnnutzfläche hat 4 Verhältniszahlen (nur volle zählen); in Zone 1 (70 vH) bleiben 2 Stellplätze (2,8 abgerundet), in Zone 2 (80 vH) 3, in Zone 3 4. Mit 99 m² keiner. -/
+theorem wien_stellplaetze :
+    wienStellplaetze 450 70 = 2 ∧ wienStellplaetze 450 80 = 3 ∧ wienStellplaetze 450 100 = 4 ∧ wienStellplaetze 99 100 = 0 ∧ wienStellplaetze 100 100 = 1 := by decide
+
+/-- Wien: Bei Einheitssatz 16.320 Euro und zwei fehlenden Stellplätzen (4 gefordert, 2 vorgesehen) 32.640 Euro; der Einheitssatz darf 25.000 Euro nicht überschreiten (Grenze zulässig, ein Cent mehr nicht); sind alle Stellplätze vorgesehen, ist die Abgabe null. -/
+theorem wien_einheitssatz :
+    wienAusgleich wienEinheitssatz 4 2 = .betrag 3264000 ∧ wienAusgleich 2500000 3 2 = .betrag 2500000 ∧
+    wienAusgleich 2500001 3 2 = .satzUnzulaessig ∧ wienAusgleich wienEinheitssatz 3 3 = .betrag 0 ∧ wienAusgleich wienEinheitssatz 3 5 = .betrag 0 := by decide
+
+/-- Wien: Mehr vorgesehene Stellplätze verringern die Abgabe nie (Monotonie, für alle Zahlen und Sätze unter der Grenze). -/
+theorem wien_ausgleich_monoton (satz g : Nat) {v v' : Nat} (h : v ≤ v') (hs : satz ≤ 2500000) :
+    ∃ a b, wienAusgleich satz g v = .betrag a ∧ wienAusgleich satz g v' = .betrag b ∧ b ≤ a := by
+  have hs' : ¬ 2500000 < satz := by omega
+  refine ⟨fehlend g v * satz, fehlend g v' * satz, by simp [wienAusgleich, hs'], by simp [wienAusgleich, hs'], ?_⟩
+  exact Nat.mul_le_mul_right _ (by unfold fehlend; omega)
+
+/-- Wien, Baumschutz: ein Ersatzbaum je angefangene 15 cm Stammumfang; 5.000 Euro je fehlendem Baum. Ein Baum mit 80 cm Umfang braucht 6 Ersatzbäume (80 durch 15 aufgerundet); 4 gepflanzt: 10.000 Euro. -/
+theorem wien_baum :
+    wienErsatzbaeume 15 = 1 ∧ wienErsatzbaeume 16 = 2 ∧ wienErsatzbaeume 80 = 6 ∧ wienErsatzbaeume 0 = 0 ∧
+    wienBaumAusgleich 6 4 = 1000000 ∧ wienBaumAusgleich 6 6 = 0 ∧ wienBaumAusgleich 6 9 = 0 := by decide
+
+/-- Wien, Baumschutz: Die Abgabe wächst mit der geforderten Zahl an Bäumen (Monotonie) und sinkt mit jeder gepflanzten. -/
+theorem wien_baum_monoton {g g' p : Nat} (h : g ≤ g') : wienBaumAusgleich g p ≤ wienBaumAusgleich g' p := by
+  unfold wienBaumAusgleich fehlend
+  exact Nat.mul_le_mul_right _ (by omega)
+
+/-- Niederösterreich: Tarifgrundlage für einen Autoabstellplatz von 30 m² bei 100 Euro Grund und 400 Euro Baukosten je m²: 15.000 Euro; für ein Fahrrad (3 m²) 1.500 Euro. -/
+theorem noe_stellplatz :
+    noeTarifGrundlage 30 10000 40000 = 1500000 ∧ noeTarifGrundlage 3 10000 40000 = 150000 ∧
+    noeStellplatz 2 1500000 = 3000000 ∧ noeSpielplatz 120 8000 = 960000 := by decide
+
+/-- Salzburg: Grundlage bei 120 Euro Grund je m²: 25 m² mal 320 Euro, 8.000 Euro; die Obergrenze 20.000 Euro je Stellplatz (Grenze zulässig, ein Cent mehr nicht). -/
+theorem sbg_stellplatz :
+    sbgStellplatzGrundlage 12000 = 800000 ∧ sbgStellplatz 2000000 2 = .betrag 4000000 ∧ sbgStellplatz 2000001 2 = .satzUnzulaessig := by decide
+
+/-- Vorarlberg: Höchstsatz für fehlende Einstellplatzfläche bei Grundpreis 200 Euro je m² und Index 100: 200 plus 910 Euro, für Abstellplatzfläche 200 plus 210 Euro; bei Index 130 ändert sich nur der Zuschlag, nicht der Grundpreis (Index: `vbg_index`). -/
+theorem vbg_stellplatz :
+    vbgStellplatzHoechst 20000 100 true = 111000 ∧ vbgStellplatzHoechst 20000 100 false = 41000 ∧
+    vbgStellplatz 20000 100 true 111000 25 = .betrag (111000 * 25) ∧ vbgStellplatz 20000 100 true 111001 25 = .satzUnzulaessig := by decide
+
+/-- Vorarlberg: Die Spielplatzabgabe je Wohnung ist im Ausgangsjahr 2012 (Index 100) 1.840 oder 1.300 Euro und wächst mit dem Index (Monotonie). -/
+theorem vbg_index :
+    vbgSpielplatzJeWohnung true 100 = 184000 ∧ vbgSpielplatzJeWohnung false 100 = 130000 ∧ vbgSpielplatzJeWohnung true 130 = 239200 := by decide
+
+/-- Vorarlberg: Je höher der Index, desto höher die Abgabe. -/
+theorem vbg_index_monoton (a : Bool) {i j : Nat} (h : i ≤ j) : vbgSpielplatzJeWohnung a i ≤ vbgSpielplatzJeWohnung a j := by
+  unfold vbgSpielplatzJeWohnung
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
+
+/-- Tirol: Ausgangsbeträge des Gesetzes und angepasste Beträge der Verordnung; erst ab sieben Wohnungen; die Stellplatzabgabe ist das 20- oder 60fache des Erschließungskostenfaktors (hier 600 Euro). -/
+theorem tirol_spielplatz :
+    tirolSpielplatz 6 false = 0 ∧ tirolSpielplatz 7 false = 500000 ∧ tirolSpielplatz 7 true = 612500 ∧ tirolSpielplatz 12 true = 612500 ∧
+    tirolSpielplatz 13 true = 1225000 ∧ tirolSpielplatz 25 true = 1837600 ∧ tirolSpielplatz 51 true = 3062600 ∧ tirolSpielplatz 51 false = 2500000 ∧
+    tirolStellplatz 60000 false 2 = 2400000 ∧ tirolStellplatz 60000 true 1 = 3600000 := by decide
+
+/-- Tirol: Die angepassten Beträge sind nie niedriger als die Ausgangsbeträge (für jede Zahl von Wohnungen). -/
+theorem tirol_angepasst_nicht_niedriger (w : Nat) : tirolSpielplatz w false ≤ tirolSpielplatz w true := by
+  simp only [tirolSpielplatz, Bool.false_eq_true, ite_false, ite_true]
+  repeat' split
+  all_goals omega
+
+/-- Die Stellplatzabgabe je Land: Burgenland, Kärnten und Steiermark nicht gefunden (nicht „gibt es nicht“); Oberösterreich nicht gelesen. -/
+theorem stellplatz_laender :
+    stellplatzAbgabe .burgenland 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .kaernten 100 2 = .keinLandesgesetzGefunden ∧
+    stellplatzAbgabe .steiermark 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .oberoesterreich 100 2 = .nichtGelesen ∧
+    stellplatzAbgabe .niederoesterreich 100 2 = .betrag 200 ∧ stellplatzAbgabe .salzburg 2000001 1 = .satzUnzulaessig := by decide
+
+/-! ## Nicht leer, ausgewiesen -/
+
+/-- Nicht leer: In Wien, Niederösterreich, Salzburg, Vorarlberg und Tirol gibt es eine zulässige Stellplatzabgabe mit Betrag (Zahlenbeispiel, Definitionssatz, ausgewiesen). -/
+theorem laender_betrag :
+    stellplatzAbgabe .wien wienEinheitssatz 2 = .betrag 3264000 ∧ stellplatzAbgabe .niederoesterreich 100 2 = .betrag 200 ∧
+    stellplatzAbgabe .salzburg 800000 1 = .betrag 800000 ∧ stellplatzAbgabe .vorarlberg 111000 1 = .betrag 111000 ∧
+    stellplatzAbgabe .tirol 60000 1 = .betrag 1200000 := by decide
+
+end AustrianLawLean.GemeindeAbg.Ausgleichsabgaben

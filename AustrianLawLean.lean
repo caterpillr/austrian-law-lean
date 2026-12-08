@@ -797,3 +797,10 @@ import AustrianLawLean.GemeindeAbg.Gebrauchsabgabe
 import AustrianLawLean.GemeindeAbg.Hundeabgabe
 import AustrianLawLean.GemeindeAbg.Parkabgabe
 import AustrianLawLean.GemeindeAbg.Vergnuegungssteuer
+import AustrianLawLean.Faelle.Gemeindeabgaben2
+import AustrianLawLean.Fragen.Gemeindeabgaben2
+import AustrianLawLean.GemeindeAbg.Abfall
+import AustrianLawLean.GemeindeAbg.Aufschliessung
+import AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
+import AustrianLawLean.GemeindeAbg.Kanal
+import AustrianLawLean.GemeindeAbg.Wasser

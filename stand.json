@@ -26755,6 +26755,991 @@
         "LWI40018346"
       ],
       "notiz": "§ 18 mit Tarif in der Fassung vom 7. 12. 2026 (gültig 1. 8. bis 31. 12. 2026); Abs 16 Z 3, Abs 18 Z 2 und 4; ab 1. 1. 2027 LWI40018346"
+    },
+    {
+      "kurz": "Bgld. AWG 1993",
+      "gesetzesnummer": "10000365",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LBG40000616",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. WasserleitungsabgabeG",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40002020",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40015018",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40015022",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40016962",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. AWG 1993",
+      "gesetzesnummer": "10000365",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40020635",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40027116",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KanalabgabeG",
+      "gesetzesnummer": "10000169",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40027117",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. WasserleitungsabgabeG",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40027460",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "K-GWVG",
+      "gesetzesnummer": "10000243",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12004629",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GWVG",
+      "gesetzesnummer": "10000243",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT12004630",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GWVG",
+      "gesetzesnummer": "10000243",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT12004644",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40000131",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AWO",
+      "gesetzesnummer": "20000168",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40004153",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AWO",
+      "gesetzesnummer": "20000168",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40015052",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GWVG",
+      "gesetzesnummer": "10000243",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40018516",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "LKT40019826",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019833",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40019834",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40019836",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GKG",
+      "gesetzesnummer": "20000011",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40019838",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GWVG",
+      "gesetzesnummer": "10000243",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40019842",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004761",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40004767",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ AWG 1992",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40007025",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40010235",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40010238",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KanalG 1977",
+      "gesetzesnummer": "20000985",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LNO40010239",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40016051",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GWLG 1978",
+      "gesetzesnummer": "20000614",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40016055",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ AWG 1992",
+      "gesetzesnummer": "20000752",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40062560",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LNO40083196",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40085469",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40085470",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40085496",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "Oö. IBG 1958",
+      "gesetzesnummer": "10000040",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO12000393",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40016689",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40021972",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40022859",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40023759",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12001063",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB12001064",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB12003083",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12013049",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12013050",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BenützungsgebührenG",
+      "gesetzesnummer": "10000111",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB12013051",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40002238",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40002239",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. IBG 2015",
+      "gesetzesnummer": "20000974",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40017578",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BauTG 2015",
+      "gesetzesnummer": "20001000",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40018164",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. BauTG 2015",
+      "gesetzesnummer": "20001000",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LSB40018165",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. AWG 1998",
+      "gesetzesnummer": "10001126",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40020663",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. AWG 1998",
+      "gesetzesnummer": "10001126",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40020664",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Stmk. KanalabgabenG 1955",
+      "gesetzesnummer": "20000656",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40009936",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. KanalabgabenG 1955",
+      "gesetzesnummer": "20000656",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40013436",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. WasserleitungsbeitragsG",
+      "gesetzesnummer": "20000655",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40020571",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. GWLG 1971",
+      "gesetzesnummer": "20000878",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40032760",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40032762",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Tir. AbfallgebührenG",
+      "gesetzesnummer": "10000122",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI12003348",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40046824",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LTI40046827",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40050260",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40050261",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean",
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. VAAG",
+      "gesetzesnummer": "20000475",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40050263",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. AbfallgebührenG",
+      "gesetzesnummer": "10000122",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40051380",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. Spielplatz-Ausgleichsabgabe-Anpassung",
+      "gesetzesnummer": "20001013",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052186",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Vbg. Landes-AWG",
+      "gesetzesnummer": "20000536",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40006911",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40006964",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. Baugesetz",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40009310",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. Baugesetz",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40009312",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40028090",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40044076",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. KanalisationsG",
+      "gesetzesnummer": "20000540",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40045536",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Wr. AWG",
+      "gesetzesnummer": "20000141",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40002712",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. KanalräumungsG",
+      "gesetzesnummer": "20000142",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40002746",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. KanalräumungsG",
+      "gesetzesnummer": "20000142",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40011283",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. AWG",
+      "gesetzesnummer": "20000141",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40013912",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. WVG",
+      "gesetzesnummer": "20000140",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40015098",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LWI40016501",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LWI40016502",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LWI40016505",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "LWI40016507",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. GarageG-DV 2008",
+      "gesetzesnummer": "20000694",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016635",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40016881",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016883",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. BO",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LWI40017998",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. KanalanlagenG",
+      "gesetzesnummer": "20000025",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40018005",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. WVG",
+      "gesetzesnummer": "20000140",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40018008",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Wasser.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. Anliegerbeitrag-Einheitssatz",
+      "gesetzesnummer": "20000746",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40018070",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
+      ],
+      "land": "Wien"
     }
   ],
   "judikatur": [
@@ -31764,6 +32749,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ KanalG 1977 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Stmk KanalabgabenG 1955 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ AWG 1992 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean"
       ]
     }
   ],
