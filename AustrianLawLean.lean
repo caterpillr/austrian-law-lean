@@ -765,3 +765,12 @@ import AustrianLawLean.LWKammer.Umlage
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
+import AustrianLawLean.DigiStG.Steuer
+import AustrianLawLean.EStG.Abzugsteuer
+import AustrianLawLean.FLAG.BeitragLandwirtschaft
+import AustrianLawLean.Faelle.Unternehmensabgaben
+import AustrianLawLean.Fragen.Unternehmensabgaben
+import AustrianLawLean.MinBestG.Ergaenzungssteuer
+import AustrianLawLean.StabAbgG.Abgabe
+import AustrianLawLean.WerbeAbgG.Abgabe
+import AustrianLawLean.ZuwAbgG.Abgabe

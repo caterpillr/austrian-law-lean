@@ -144,12 +144,34 @@
     "kurz": "EStG 1988",
     "norm": "§ 99 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274901/NOR40274901.html"
+   },
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 100 Abs 1 und 1a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254931/NOR40254931.html"
+   },
+   {
+    "kurz": "EStG 1988",
+    "norm": "§ 102 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274903/NOR40274903.html"
+   },
+   {
+    "kurz": "KStG 1988",
+    "norm": "§ 24 Abs 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269397/NOR40269397.html"
+   },
+   {
+    "kurz": "KStG 1988",
+    "norm": "§ 24 Abs 2a (ab 1. 1. 2028)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279876/NOR40279876.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Betrifft zum Beispiel Vergütungen an im Ausland ansässige Künstler und Sportler (§ 99 Abs 1 Z 1). Der Körperschaftsteuer-Abzug (Abgabenart „Körperschaftsteuer im Abzugswege“) steht im BMF-Verzeichnis, wurde hier nicht eigens gelesen.",
+  "satz": "20 %; 27,5 % bei Einkünften nach § 99 Abs 1 Z 6 und 7; bei Gewinnanteilen (Z 2) 20 % bis 20 000 Euro im Kalenderjahr, darüber 25 %; ist der Empfänger eine Körperschaft, bei Gewinnanteilen 23 % ab 2024 (24 % für 2023) (§ 100 Abs 1 und 1a EStG) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/EStG/Abzugsteuer.lean"
+  ],
+  "satzname": "steuer",
+  "anmerkung": "Betrifft zum Beispiel Vergütungen an im Ausland ansässige Künstler und Sportler (§ 99 Abs 1 Z 1) und Beratung (Z 5). Der Körperschaftsteuer-Abzug (Abgabenart „Körperschaftsteuer im Abzugswege“) ist im Modul nur über die Abgeltung nach § 24 KStG erfasst (ab 2028 Abs 2a); die Lesart des Verweises in § 24 Abs 2a KStG auf „§ 99 Abs. 2 Z 1“ ist im Modul ausgewiesen. Doppelbesteuerungsabkommen, Entlastung an der Quelle und Rückerstattung sind nicht modelliert.",
   "quelle": "BMF, Verzeichnis der Abgabenarten (Einkommensteuer im Abzugswege von beschränkt steuerpflichtigen Einkünften); EStG § 99 (RIS NOR40274901)"
  },
  {
@@ -161,12 +183,34 @@
     "kurz": "MinBestG",
     "norm": "§ 1 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273513/NOR40273513.html"
+   },
+   {
+    "kurz": "MinBestG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258635/NOR40258635.html"
+   },
+   {
+    "kurz": "MinBestG",
+    "norm": "§ 47",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258679/NOR40258679.html"
+   },
+   {
+    "kurz": "MinBestG",
+    "norm": "§ 48",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258680/NOR40258680.html"
+   },
+   {
+    "kurz": "MinBestG",
+    "norm": "§ 50",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40258682/NOR40258682.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Setzt die Richtlinie (EU) 2022/2523 um (§ 1 Abs 1 Z 1); Steuerpflichtig sind große Unternehmensgruppen. Die Höhe der Mindeststeuer wurde nicht gelesen.",
+  "satz": "Mindeststeuersatz 15 % (§ 2 Z 15); Ergänzungssteuerbetrag = (15 % minus Effektivsteuersatz) mal Übergewinn, das ist der Mindeststeuer-Nettogewinn nach Substanzfreibetrag (§ 47 Abs 2 bis 4); Substanzfreibetrag für Geschäftsjahre 2026: 9,4 % der berücksichtigungsfähigen Lohnkosten und 7,4 % des Buchwerts der materiellen Vermögenswerte, ab 2033 je 5 % (§ 48 Abs 3); Umsatzgrenze 750 Mio. Euro in mindestens zwei der vier vorangegangenen Geschäftsjahre (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+  ],
+  "satzname": "ergebnis",
+  "anmerkung": "Setzt die Richtlinie (EU) 2022/2523 um (§ 1 Abs 1 Z 1); steuerpflichtig sind große Unternehmensgruppen. Das Modul rechnet nur den Kern (Anwendungsbereich, Effektivsteuersatz, Ergänzungssteuerbetrag, Substanzfreibetrag, De-minimis, Fälligkeit); die Gewinnermittlung, die angepassten erfassten Steuern, PES und SES, Safe-Harbour-Regeln und Sonderfälle sind nicht modelliert, der Fall ohne Nettogewinn ist als nicht modelliert ausgewiesen. Ein Verweisfehler in § 47 Abs 2 („§ 3 Z 15“ statt „§ 2 Z 15“) ist im Modul vermerkt. Zum MinBestG gibt es im RIS keine Rechtsprechung.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937) (Mindeststeuer); MinBestG § 1 (RIS NOR40273513)"
  },
  {
@@ -183,12 +227,39 @@
     "kurz": "StabAbgG",
     "norm": "§ 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190064/NOR40190064.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 3 (bis 31. 12. 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268870/NOR40268870.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 3 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279858/NOR40279858.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 4 (bis 31. 12. 2029)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268871/NOR40268871.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 4 (ab 1. 1. 2030)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279859/NOR40279859.html"
+   },
+   {
+    "kurz": "StabAbgG",
+    "norm": "§ 5 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279860/NOR40279860.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegt der Betrieb von Kreditinstituten mit Konzession nach dem BWG (§ 1). Bemessungsgrundlage ist die durchschnittliche unkonsolidierte Bilanzsumme abzüglich bestimmter Beträge (§ 2 Abs 1).",
+  "satz": "0,033 % des Teils der Bemessungsgrundlage über 300 Mio. Euro bis 20 Mrd. Euro, 0,041 % darüber; für Kalenderjahre ab 2030 0,024 % und 0,029 % (§ 3, Fassung ab 1. 1. 2027); begrenzt auf 35 % des Jahresergebnisses und 65 % des Dreijahresmittels (ab 2030: 20 % und 50 %), mindestens 5 % der errechneten Abgabe (§ 4); zusätzlich Sonderzahlung für 2025 bis 2029 (§ 5) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/StabAbgG/Abgabe.lean"
+  ],
+  "satzname": "abgabe",
+  "anmerkung": "Der Abgabe unterliegt der Betrieb von Kreditinstituten mit Konzession nach dem BWG (§ 1). Bemessungsgrundlage ist die durchschnittliche unkonsolidierte Bilanzsumme abzüglich bestimmter Beträge (§ 2 Abs 1); die Fassung ab 1. 1. 2027 (BGBl. I Nr. 62/2026) ist im Modul mitgerechnet. Das Modul rechnet für Kalenderjahre ab 2025; für frühere Jahre gibt es kein Ergebnis (nicht modelliert, nicht „keine Abgabe“). Der Fonds für allgemeine Bankrisiken ist nach VwGH Ro 2025/13/0009 in die Bemessungsgrundlage einzubeziehen und kein Abzugsposten.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Stabilitätsabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Stabilitätsabgabe)"
  },
  {
@@ -281,14 +352,21 @@
    },
    {
     "kurz": "DiStG 2020",
+    "norm": "§ 2 Abs 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218641/NOR40218641.html"
+   },
+   {
+    "kurz": "DiStG 2020",
     "norm": "§ 3 Abs 2",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218642/NOR40218642.html"
    }
   ],
   "satz": "5 % der Bemessungsgrundlage (§ 3 Abs 2 DiStG 2020) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Digitalsteuer unterliegen Onlinewerbeleistungen, die von Onlinewerbeleistern im Inland gegen Entgelt erbracht werden (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/DigiStG/Steuer.lean"
+  ],
+  "satzname": "steuerBetrag",
+  "anmerkung": "Der Digitalsteuer unterliegen Onlinewerbeleistungen, die von Onlinewerbeleistern im Inland gegen Entgelt erbracht werden (§ 1 Abs 1). Onlinewerbeleister ist nur, wer weltweit mindestens 750 Mio. Euro und im Inland mindestens 25 Mio. Euro Umsatz aus Onlinewerbeleistungen erzielt (§ 2 Abs 1); was der Werbeabgabe unterliegt, ist keine Onlinewerbeleistung (§ 1 Abs 2). Ob die Vorleistungen bei der Schwelle von 25 Mio. Euro abzuziehen sind, ist im Modul als Lesart ausgewiesen (Wortlaut: dafür). Zur Digitalsteuer gibt es im RIS keine Rechtsprechung.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Digitalsteuer); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Digitalsteuer)"
  },
  {
@@ -303,9 +381,11 @@
    }
   ],
   "satz": "15 vH der zugewendeten Beträge (Art 2 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Betrifft Zuwendungen von Interessenvertretungen mit freiwilliger Mitgliedschaft an politische Parteien und diesen nahestehende Organisationen.",
+  "module": [
+   "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+  ],
+  "satzname": "abgabeBetrag",
+  "anmerkung": "Betrifft Zuwendungen von Interessenvertretungen mit freiwilliger Mitgliedschaft an politische Parteien und diesen nahestehende Organisationen (Art 2 Abs 1); Schuldner ist der Zuwendende, fällig bis zum 10. Tag des Folgemonats. Der Verweis auf Interessenvertretungen „im Sinne des Art. I“ führt im RIS ins Leere (nur § 0 und Art 2 sind eingetragen); das Modul nimmt die Eigenschaft als Eingabe. Zu dieser Abgabe gibt es im RIS keine Rechtsprechung.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Abgabe von Zuwendungen); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgabe von Zuwendungen)"
  },
  {
@@ -665,14 +745,26 @@
    },
    {
     "kurz": "WerbeAbgG 2000",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40007900/NOR40007900.html"
+   },
+   {
+    "kurz": "WerbeAbgG 2000",
     "norm": "§ 3",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40007901/NOR40007901.html"
+   },
+   {
+    "kurz": "WerbeAbgG 2000",
+    "norm": "§ 4 (Abs 4)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218376/NOR40218376.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegen Werbeleistungen gegen Entgelt im Inland (§ 1 Abs 1), etwa Werbeeinschaltungen in Druckwerken, Hörfunk und Fernsehen (§ 1 Abs 2).",
+  "satz": "5 % der Bemessungsgrundlage, das ist das Entgelt, das der Auftragnehmer dem Auftraggeber in Rechnung stellt (§ 2 Abs 1 und 2 WerbeAbgG 2000); Werbeleistungen sind befreit, solange die Summe der abgabepflichtigen Entgelte im Veranlagungszeitraum 10 000 Euro nicht erreicht (§ 4 Abs 4; das Modell liest das als Freigrenze) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+  ],
+  "satzname": "abgabe",
+  "anmerkung": "Der Abgabe unterliegen Werbeleistungen gegen Entgelt im Inland (§ 1 Abs 1), etwa Werbeeinschaltungen in Druckwerken, Hörfunk und Fernsehen (§ 1 Abs 2). Das Modul unterscheidet „nicht steuerbar“ (zum Beispiel unentgeltlich, nicht im Inland, mediale Unterstützung nach dem Glücksspielgesetz) von der Befreiung unter 10 000 Euro. Ob § 4 Abs 4 eine Freigrenze (bei Erreichen die ganze Summe) oder einen Freibetrag meint, ist nicht geklärt und im Modul als Lesart ausgewiesen.",
   "quelle": "FAG 2024 § 10 Abs 1 (RIS NOR40279937); BMF, Verzeichnis der Abgabenarten (Werbeabgabe); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Werbeabgabe)"
  },
  {
@@ -5476,9 +5568,11 @@
    }
   ],
   "satz": "125 v. H. der Beitragsgrundlage (§ 44 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Beitragspflichtig sind land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes 1955 und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke; die Beitragsgrundlage ist der für die Grundsteuer ermittelte Messbetrag (§ 44 Abs 1). Zu entrichten sind die Beiträge vom Grundstückseigentümer (§ 44 Abs 2).",
+  "module": [
+   "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+  ],
+  "satzname": "beitragBetrag",
+  "anmerkung": "Beitragspflichtig sind land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes 1955 und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke; die Beitragsgrundlage ist der für die Grundsteuer ermittelte Messbetrag (§ 44 Abs 1). Zu entrichten sind die Beiträge vom Grundstückseigentümer (§ 44 Abs 2). Das Modul rechnet 125 v. H. des Messbetrags; die Ermittlung des Messbetrags ist nicht modelliert. Zu § 44 gibt es im RIS keine Rechtsprechung.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); FLAG 1967 § 44 (RIS NOR40217822)"
  },
  {

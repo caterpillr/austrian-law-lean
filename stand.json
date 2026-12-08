@@ -4543,6 +4543,7 @@
       "nummer": "24",
       "dokumentnummer": "NOR40269397",
       "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
@@ -18734,6 +18735,7 @@
       "nummer": "98",
       "dokumentnummer": "NOR40205210",
       "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/EStG/WegzugBetrieb.lean",
         "AustrianLawLean/Faelle/Wegzugsbesteuerung.lean"
       ],
@@ -19383,6 +19385,7 @@
       "nummer": "204",
       "dokumentnummer": "NOR40246305",
       "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
@@ -19390,8 +19393,11 @@
         "AustrianLawLean/GebG/Wettgebuehr.lean",
         "AustrianLawLean/KfzStG/Berechnung.lean",
         "AustrianLawLean/KfzStG/Steuersatz.lean",
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean",
-        "AustrianLawLean/NEHG/Literpreis.lean"
+        "AustrianLawLean/NEHG/Literpreis.lean",
+        "AustrianLawLean/StabAbgG/Abgabe.lean",
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
       "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
     },
@@ -23516,6 +23522,403 @@
       ],
       "land": "Tirol",
       "notiz": "Umlage der Landarbeiterkammer, Höchstsatz 1 Prozent"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273625",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand; Abs 2a und 3; keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40007900",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Satz 5 %"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40007901",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "nur Abs 1 (Abgabenschuldner, Haftung) zitiert"
+    },
+    {
+      "kurz": "WerbeAbgG 2000",
+      "gesetzesnummer": "20000689",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218376",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 und 4: Abfuhr und Grenze von 10 000 Euro (Lesart Freigrenze)"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218640",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Steuergegenstand, Onlinewerbeleistung"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218641",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Onlinewerbeleister, Schwellen 750 Mio. Euro und 25 Mio. Euro"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218642",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Bemessungsgrundlage und Satz 5 %"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218643",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert; Entstehen und Schuldner nicht modelliert"
+    },
+    {
+      "kurz": "DiStG 2020",
+      "gesetzesnummer": "20010780",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40224234",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert; Fälligkeit nicht modelliert"
+    },
+    {
+      "kurz": "Verordnung zur Umsetzung des DiStG 2020",
+      "gesetzesnummer": "20010833",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40219536",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Fiskalvertreter), BGBl. II Nr. 378/2019"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40124206",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Steuergegenstand"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40190064",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Bemessungsgrundlage"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40268870",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279858"
+      ],
+      "notiz": "Tarif; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40268871",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279859"
+      ],
+      "notiz": "Begrenzung (Zumutbarkeitsgrenze, Belastungsobergrenze, Mindestbeitrag); Fassung bis 31. 12. 2029"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40268872",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "bekannt": [
+        "NOR40279860"
+      ],
+      "notiz": "Sonderzahlung; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40162351",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 2 und 3: Entstehen und unterjährige Abgabepflicht"
+    },
+    {
+      "kurz": "StabAbgG",
+      "gesetzesnummer": "20007050",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279861",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ],
+      "notiz": "nur Abs 12 zitiert (Inkrafttreten der Fassungen ab 2027 und 2030)"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40273514",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "nur Z 15 und 16 (Mindeststeuersatz, Ergänzungssteuerbetrag) zitiert"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40258635",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Umsatzgrenze 750 Mio. Euro, Abs 1 und 2"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258638",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Abs 1 und 2: NES"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40258678",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Effektivsteuersatz, Abs 1 (Auszug)"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40258679",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Ergänzungssteuerbetrag; Verweisfehler in Abs 2 („§ 3 Z 15“)"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40258680",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Substanzfreibetrag, Abs 1 bis 3 mit Tabelle"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40258682",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "De-minimis, Abs 1"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40273529",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "Entstehen und Abgabepflichtiger, Abs 1, 2 und 7"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40258709",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "nur Abs 1 (Fälligkeit) zitiert"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40273532",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ],
+      "notiz": "nur Abs 2 (zeitlicher Anwendungsbereich) zitiert"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40274901",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "Steuerabzug in besonderen Fällen; Betrag in Abs 2 Z 2 für 2027: 2 519 Euro (BGBl. II Nr. 260/2026), im Text als Anmerkung"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40254931",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "Höhe, Haftung, Zeitpunkt des Steuerabzugs"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40217581",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Abfuhr bis zum 15. des Folgemonats)"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40274903",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert"
+    },
+    {
+      "kurz": "DBA-Entlastungsverordnung",
+      "gesetzesnummer": "20004176",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40246888",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ],
+      "notiz": "Z 4 und Abs 3 aufgehoben durch BGBl. II Nr. 318/2022; nur als Befund zitiert"
+    },
+    {
+      "kurz": "Abgabe von Zuwendungen",
+      "gesetzesnummer": "10004219",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11004255",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert; BGBl. Nr. 391/1975"
+    },
+    {
+      "kurz": "Abgabe von Zuwendungen",
+      "gesetzesnummer": "10004219",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40141488",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ],
+      "notiz": "Abs 1 und 2: Tatbestand, 15 vH, Abfuhr, ausschließliche Bundesabgabe",
+      "historisch": [
+        "NOR40141489"
+      ]
+    },
+    {
+      "kurz": "FLAG 1967",
+      "gesetzesnummer": "10008220",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40217822",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ],
+      "notiz": "Beitrag von land- und forstwirtschaftlichen Betrieben, Abs 1 und 2"
     }
   ],
   "judikatur": [
@@ -28122,6 +28525,134 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AKG/Umlage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WerbeabgabeG 2000",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/WerbeAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DiStG 2020 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DiStG 2020 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/DigiStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StabAbgG 2011 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StabilitätsabgabeG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StabAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinBestG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MinBestG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/Abzugsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Abgabe von Zuwendungen",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Abgabe von Zuwendungen",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ZuwAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FLAG 1967 §44",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
       ]
     }
   ],
