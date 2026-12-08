@@ -5,12 +5,13 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 
 Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Wohnbauförderungsbeitragsgesetz 2018 (WFBG 2018, BGBl. I Nr. 144/2017):
 § 1 (`NOR40198320`), § 2 (`NOR40218260`); beide Paragraphen lauten im RIS ab 1. Jänner 2027 gleich. Tarife der Länder (Landesrecht
-im RIS, soweit gefunden und gelesen): Burgenland (`LBG40019740`), Kärnten (`LKT40020911`), Niederösterreich (`LNO40026145`),
-Oberösterreich (`LOO40019013`), Salzburg (`LSB40020354`), Steiermark (`LST40022557`), Tirol (`LTI40042083`), Wien (`LWI40017920`).
-Für **Vorarlberg** wurde im RIS kein Tarifgesetz gefunden (mehrere Titelsuchen ohne Treffer); der Tarif ist nicht gelesen und
-nicht modelliert. **Keine Vollständigkeitsbehauptung** (GitHub-Issue 119): die Tabelle enthält genau die gelesenen Länder, und
-auch bei diesen ist nicht geprüft, ob daneben Sondertarife bestehen. Zu den Fassungen ab 2027 wurde nur das Bundesgesetz
-verglichen; die Landesgesetze sind im Stand vom 7. Dezember 2026 gelesen.
+im RIS): Burgenland (`LBG40019740`), Kärnten (`LKT40020911`), Niederösterreich (`LNO40026145`),
+Oberösterreich (`LOO40019013`), Salzburg (`LSB40020354`), Steiermark (`LST40022557`), Tirol (`LTI40042083`), Vorarlberg
+(`LVB40033348`), Wien (`LWI40017920`). Der Tarif für **Vorarlberg** steht nicht in einem eigenen Tarifgesetz, sondern im 7. Abschnitt
+des Vorarlberger Wohnbauförderungsgesetzes (§ 24, Fassung LGBl. Nr. 13/2018); die Titelsuche nach „Wohnbauförderungsbeitrag“ findet ihn
+nicht (Review AP 121). **Keine Vollständigkeitsbehauptung** (GitHub-Issue 119): Gelesen ist je Land das Tarifgesetz; ob daneben Sondertarife
+bestehen, ist nicht geprüft. Zu den Fassungen ab 2027 wurde nur das Bundesgesetz verglichen (gleichlautend); Vorarlberg § 24 lautet im RIS
+mit Stichtag 1. Jänner 2027 gleich, die übrigen Landesgesetze sind im Stand vom 7. Dezember 2026 gelesen.
 
 Zitate:
 * **§ 1 Abs 1 WFBG 2018:** „Der Pflicht zur Entrichtung des Wohnbauförderungsbeitrags unterliegen: 1. Dienstnehmer: Personen,
@@ -51,6 +52,9 @@ Zitate:
   gemäß § 2 Abs. 1 des Wohnbaufördungerungsbeitragsgesetzes 2018 festgelegt.“
 * **Tirol, § 1 Tiroler Wohnbauförderungsbeitragsgesetz (`LTI40042083`):** „Die Höhe des Tarifs wird einheitlich mit 0,5 % der
   Bemessungsgrundlage gemäß § 2 Abs. 1 des Wohnbauförderungsbeitragsgesetzes 2018, BGBl. I Nr. 144/2017, festgelegt.“
+* **Vorarlberg, § 24 Vorarlberger Wohnbauförderungsgesetz (`LVB40033348`, 7. Abschnitt „Wohnbauförderungsbeitrag, Tarif“):** „Der Tarif für
+  Dienstnehmer und Dienstgeber beträgt 0,5 %. Im Übrigen gilt für die Erhebung und Verwaltung des Wohnbauförderungsbeitrags die einschlägige
+  Regelung des Bundes.“
 * **Wien, § 1 Abs 1 Wiener Wohnbauförderungsbeitragstarif 2018 (`LWI40017920`):** „Die Höhe des Tarifs des Wohnbauförderungsbeitrags in Wien
   beträgt für Dienstnehmerinnen bzw. Dienstnehmer und Dienstgeberinnen bzw. Dienstgeber (§ 1 Wohnbauförderungsbeitragsgesetz 2018,
   BGBl. I Nr. 144/2017) jeweils 0,75 % der Bemessungsgrundlage gemäß § 2 Wohnbauförderungsbeitragsgesetz 2018.“
@@ -71,13 +75,13 @@ nach Abs 1 (Lesart).
 
 ## Befunde
 
-* **Sieben Länder verlangen 0,5 Prozent, Wien 0,75 Prozent (`tarif_beispiele`, `wien_hoeher`):** Burgenland, Kärnten (5 vT), Niederösterreich,
-  Oberösterreich, Salzburg, Steiermark und Tirol je 0,5 Prozent für Dienstnehmer und Dienstgeber, Wien je 0,75 Prozent. Bei 3 000 Euro
+* **Acht Länder verlangen 0,5 Prozent, Wien 0,75 Prozent (`tarif_beispiele`, `wien_hoeher`):** Burgenland, Kärnten (5 vT), Niederösterreich,
+  Oberösterreich, Salzburg, Steiermark, Tirol und Vorarlberg je 0,5 Prozent für Dienstnehmer und Dienstgeber, Wien je 0,75 Prozent. Bei 3 000 Euro
   Bemessungsgrundlage sind das 15,00 Euro je Seite, in Wien 22,50 Euro; auf der Höchstbeitragsgrundlage (6 930 Euro, 2026) 34,65 Euro und 51,97
-  Euro (`hoechst_wien`). Der Tarif für Vorarlberg ist nicht gelesen (`vorarlberg_nicht_gelesen`).
+  Euro (`hoechst_wien`). Der Tarif für Vorarlberg steht im Wohnbauförderungsgesetz des Landes (`vorarlberg_tarif`).
 * **Dienstnehmer und Dienstgeber zahlen gleich viel (Modell: ein Tarif je Land, `tarif`):** § 2 Abs 3 verlangt vom Dienstgeber eine Abgabe in gleicher Höhe; der Dienstnehmer
   trägt seinen Teil über den Abzug vom Entgelt (§ 3).
-* **Selbständige, Lehrlinge und Geringfügige zahlen nicht (`selbstaendig_frei`, `ausnahmen_frei`):** Abgabepflichtig sind nur Dienstnehmer und ihre
+* **Selbständige, Lehrlinge und Geringfügige zahlen nicht (`selbstaendig_frei`, `ausnahmen_frei`; Definitionssätze, ausgewiesen):** Abgabepflichtig sind nur Dienstnehmer und ihre
   Dienstgeber. Selbständige nach dem GSVG und dem BSVG sind keine Dienstnehmer und tragen den Wohnbauförderungsbeitrag nicht (Befund aus dem
   Wortlaut von § 1 Abs 1). Lehrlinge, Dienstnehmer in Betrieben der Land- und Forstwirtschaft nach dem Landarbeitsgesetz,
   geringfügig Beschäftigte und Dienstnehmer mit Exterritorialität sind ausgenommen (§ 1 Abs 2 Z 1, 2, 5, 6).
@@ -91,7 +95,7 @@ Abgabenhoheit nach § 2 Abs 4 (Ort der Beschäftigung, Zuständigkeit des Kranke
 
 ## Nicht modelliert
 
-* Vorarlberg (Tarif nicht gelesen), die Abgrenzung der Abgabenhoheit der Länder (§ 2 Abs 4 bis 6), Einhebung, Abfuhr und Vergütung an die Träger
+* Die Abgrenzung der Abgabenhoheit der Länder (§ 2 Abs 4 bis 6), Einhebung, Abfuhr und Vergütung an die Träger
   (§ 4: 0,7 Prozent der eingehobenen Abgabe), die Haftung des Dienstgebers (§ 3), Sonderzahlungen, die Verwendung des Aufkommens (zweckgebunden in einzelnen Ländern).
 * Die weiteren Länderabgaben, die FAG 2024 § 16 erwähnt (Jagd- und Fischereiabgaben, Mautabgaben): Issue 119.
 
@@ -118,14 +122,14 @@ inductive Land where
   | steiermark
   /-- Tirol. -/
   | tirol
-  /-- Vorarlberg: Tarif nicht gelesen. -/
+  /-- Vorarlberg: Tarif in § 24 des Wohnbauförderungsgesetzes des Landes. -/
   | vorarlberg
   /-- Wien. -/
   | wien
   deriving DecidableEq, Repr
 
-/-- Der Tarif in Hundertstel Prozent (je Dienstnehmer und Dienstgeber) nach dem Landesrecht im RIS; `none` für
-    Vorarlberg (nicht gelesen). -/
+/-- Der Tarif in Hundertstel Prozent (je Dienstnehmer und Dienstgeber) nach dem Landesrecht im RIS; `none` hieße „Tarif nicht
+    gelesen“ (derzeit hat jedes Land einen gelesenen Tarif). Definition, die die gelesenen Werte einsetzt. -/
 def tarif : Land → Option Nat
   | .burgenland => some 50
   | .kaernten => some 50
@@ -134,7 +138,7 @@ def tarif : Land → Option Nat
   | .salzburg => some 50
   | .steiermark => some 50
   | .tirol => some 50
-  | .vorarlberg => none
+  | .vorarlberg => some 50
   | .wien => some 75
 
 /-- Wer ist abgabepflichtig (§ 1 WFBG 2018)? Nur Dienstnehmer; Ausnahmen nach § 1 Abs 2 sind Eingaben. -/
@@ -162,42 +166,45 @@ def bemessung (hbgTag laufend : Nat) : Nat :=
   ASVG.Beitragsgrundlage.beitragsgrundlageMonat hbgTag { laufend := laufend }
 
 /-- Der Beitrag einer Seite (Dienstnehmer oder Dienstgeber) in Cent aus der Bemessungsgrundlage `bgl` im Land `l`,
-    abgerundet (Annahme); `none` für Länder ohne gelesenen Tarif. -/
+    abgerundet (Annahme); `none` für Länder ohne gelesenen Tarif (derzeit keines). -/
 def beitrag (l : Land) (bgl : Nat) : Option Nat := (tarif l).map (fun bp => bgl * bp / 10000)
 
-/-- Befund: Die gelesenen Tarife: sieben Länder 0,5 Prozent, Wien 0,75 Prozent. -/
+/-- Befund (Definitionssatz, ausgewiesen: gibt die gelesenen Tarife wieder, die Aussage steht im Landesrecht): Acht Länder 0,5 Prozent,
+    Wien 0,75 Prozent. -/
 theorem tarif_beispiele :
     tarif .burgenland = some 50 ∧ tarif .kaernten = some 50 ∧ tarif .niederoesterreich = some 50 ∧
     tarif .oberoesterreich = some 50 ∧ tarif .salzburg = some 50 ∧ tarif .steiermark = some 50 ∧
-    tarif .tirol = some 50 ∧ tarif .wien = some 75 := by
+    tarif .tirol = some 50 ∧ tarif .vorarlberg = some 50 ∧ tarif .wien = some 75 := by
   decide
 
-/-- Befund: Wien verlangt mehr als jedes andere Land mit gelesenem Tarif: 0,75 gegenüber 0,5 Prozent, bei 3 000 Euro 22,50 gegenüber
-    15,00 Euro je Seite. -/
+/-- Befund: Wien verlangt mehr als jedes andere Land: 0,75 gegenüber 0,5 Prozent, bei 3 000 Euro 22,50 gegenüber 15,00 Euro je
+    Seite. -/
 theorem wien_hoeher :
-    (∀ l : Land, l ≠ .wien → l ≠ .vorarlberg → tarif l = some 50) ∧
+    (∀ l : Land, l ≠ .wien → tarif l = some 50) ∧
     beitrag .wien 300000 = some 2250 ∧ beitrag .tirol 300000 = some 1500 := by
   refine ⟨?_, by decide, by decide⟩
-  intro l hw hv
+  intro l hw
   cases l <;> simp_all [tarif]
 
 /-- Befund: Auf der Höchstbeitragsgrundlage eines Monats (6 930 Euro, 2026) zahlt jede Seite in Wien 51,97 Euro, in den
-    anderen gelesenen Ländern 34,65 Euro. -/
+    anderen Ländern 34,65 Euro (Beispiel Oberösterreich). -/
 theorem hoechst_wien :
     beitrag .wien (bemessung ASVG.Beitragsgrundlage.hbgTag2026 1000000) = some 5197 ∧
     beitrag .oberoesterreich (bemessung ASVG.Beitragsgrundlage.hbgTag2026 1000000) = some 3465 := by
   decide
 
-/-- Befund: Der Tarif für Vorarlberg ist nicht gelesen, das Modell gibt keinen Betrag. -/
-theorem vorarlberg_nicht_gelesen (bgl : Nat) : tarif .vorarlberg = none ∧ beitrag .vorarlberg bgl = none := by
-  simp [tarif, beitrag]
+/-- Befund: Vorarlberg verlangt 0,5 Prozent (§ 24 Vorarlberger Wohnbauförderungsgesetz): bei 3 000 Euro 15,00 Euro je Seite. -/
+theorem vorarlberg_tarif : tarif .vorarlberg = some 50 ∧ beitrag .vorarlberg 300000 = some 1500 := by
+  decide
 
-/-- Befund: Selbständige sind keine Dienstnehmer und nicht abgabepflichtig. -/
+/-- Befund (Definitionssatz, ausgewiesen: wertet `abgabepflichtig` aus, die Aussage steht in § 1 Abs 1): Selbständige sind keine
+    Dienstnehmer und nicht abgabepflichtig. -/
 theorem selbstaendig_frei : abgabepflichtig { dienstnehmer := false } = false := by
   decide
 
-/-- Befund: Lehrlinge, Dienstnehmer in Land- und Forstwirtschaft nach dem Landarbeitsgesetz, geringfügig Beschäftigte und
-    Exterritoriale sind ausgenommen; ein gewöhnlicher Dienstnehmer ist abgabepflichtig. -/
+/-- Befund (Definitionssatz, ausgewiesen: wertet `abgabepflichtig` aus, die Aussage steht in § 1 Abs 2): Lehrlinge, Dienstnehmer in
+    Land- und Forstwirtschaft nach dem Landarbeitsgesetz, geringfügig Beschäftigte und Exterritoriale sind ausgenommen; ein
+    gewöhnlicher Dienstnehmer ist abgabepflichtig. -/
 theorem ausnahmen_frei :
     abgabepflichtig { dienstnehmer := true, lehrling := true } = false ∧
     abgabepflichtig { dienstnehmer := true, landwirtschaft := true } = false ∧

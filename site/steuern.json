@@ -1847,7 +1847,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218260/NOR40218260.html"
    }
   ],
-  "satz": "Der Tarif ist Landesrecht; in den gelesenen Ländern je Dienstnehmer und Dienstgeber 0,5 % der Bemessungsgrundlage, in Wien 0,75 % (siehe die Zeilen je Land; Vorarlberg nicht gelesen) – Stand RIS 7. 12. 2026",
+  "satz": "Der Tarif ist Landesrecht; in acht Ländern je Dienstnehmer und Dienstgeber 0,5 % der Bemessungsgrundlage, in Wien 0,75 % (siehe die Zeilen je Land) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
   ],
@@ -2764,6 +2764,26 @@
   "satzname": "tarif_beispiele",
   "anmerkung": "Das Landesgesetz bestimmt nur die Höhe des Tarifs; Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
   "quelle": "Tiroler Wohnbauförderungsbeitragsgesetz § 1 (RIS LTI40042083)"
+ },
+ {
+  "name": "Wohnbauförderungsbeitrag (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Land Vorarlberg (Tarif nach WFBG 2018)",
+  "grundlage": [
+   {
+    "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+    "norm": "§ 24",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40033348/LVB40033348.html"
+   }
+  ],
+  "satz": "je 0,5 % der Bemessungsgrundlage für Dienstnehmer und Dienstgeber (§ 24) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+  ],
+  "satzname": "vorarlberg_tarif",
+  "anmerkung": "Der Tarif steht im 7. Abschnitt des Wohnbauförderungsgesetzes des Landes, nicht in einem eigenen Tarifgesetz; Erhebung und Verwaltung richten sich nach dem Bundesgesetz. Bemessungsgrundlage ist § 2 Abs 1 des Wohnbauförderungsbeitragsgesetzes 2018 des Bundes. Nur der gelesene Tarif; ob daneben Sondertarife bestehen, ist nicht geprüft.",
+  "quelle": "Vorarlberger Wohnbauförderungsgesetz § 24 (RIS LVB40033348)"
  },
  {
   "name": "Wohnbauförderungsbeitrag (Wien)",

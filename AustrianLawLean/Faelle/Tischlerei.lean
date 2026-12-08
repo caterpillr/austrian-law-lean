@@ -18,9 +18,11 @@ Privatpersonen und keine Angaben eines Betriebs.
 Lena führt seit 2018 eine Tischlerei in Tirol als Einzelunternehmerin (Pflichtversicherung nach dem GSVG). Sie
 beschäftigt eine Gesellin mit 2 400 Euro brutto im Monat. 2023 hatte Lena zwölf Beitragsmonate mit
 Beitragsgrundlagen von zusammen 36 000 Euro. Für 2026 hat die Sozialversicherung deshalb eine vorläufige
-Beitragsgrundlage vorgeschrieben. Der Gewinn 2026 (Einkünfte nach dem EStG 1988) ist 66 000 Euro, die im Jahr
-vorgeschriebenen Beiträge, die als Betriebsausgabe gelten, sind 12 000 Euro; Lena war zwölf Monate tätig. Lena hat
-sich auch für die Arbeitslosenversicherung entschieden (Hälfte der Höchstbeitragsgrundlage). Ihr Bruder Jonas
+Beitragsgrundlage vorgeschrieben. Lena hat sich auch für die Arbeitslosenversicherung entschieden (Hälfte der
+Höchstbeitragsgrundlage). Der Gewinn 2026 (Einkünfte nach dem EStG 1988) ist 66 000 Euro; die im Jahr vorgeschriebenen
+Beiträge zur Kranken-, Arbeitslosen- und Pensionsversicherung, die als Betriebsausgabe gelten, sind 13 614 Euro (zwölfmal
+896,00 Euro Eigenleistung aus der vorläufigen Beitragsgrundlage und zwölfmal 238,50 Euro Arbeitslosenversicherung);
+Lena war zwölf Monate tätig. Ihr Bruder Jonas
 bewirtschaftet einen Hof (Einheitswert 10 000 Euro, pflichtversichert nach dem BSVG) und hat seine Alterspension
 aufgeschoben.
 
@@ -32,8 +34,9 @@ Pensionsversicherung?
 ## Was der Fall zeigt
 
 * **Vorläufig und endgültig:** Aus 36 000 Euro in zwölf Monaten 2023 folgt für 2026 die vorläufige Beitragsgrundlage
-  3 541,56 Euro im Monat (`lena_vorlaeufig`). Endgültig sind es (66 000 + 12 000) / 12 = 6 500 Euro; die
-  Eigenleistung steigt von 896,00 auf 1 644,50 Euro im Monat, Nachzahlung für zwölf Monate 8 982,00 Euro
+  3 541,56 Euro im Monat (`lena_vorlaeufig`). Endgültig sind es (66 000 + 13 614) / 12 = 6 634,50 Euro (§ 25 Abs 2 Z 2
+  GSVG rechnet die vorgeschriebenen Beiträge zur Kranken-, Arbeitslosen- und Pensionsversicherung zu den Einkünften); die
+  Eigenleistung steigt von 896,00 auf 1 678,52 Euro im Monat, Nachzahlung für zwölf Monate 9 390,24 Euro
   (`lena_nachzahlung`).
 * **Arbeitslosenversicherung:** Mit der Hälfte der Höchstbeitragsgrundlage zahlt sie 238,50 Euro im Monat
   (`lena_alv`); die Grundlage ist eine Lesart, siehe `AMPFG/Arbeitslosenversicherung.lean`.
@@ -57,7 +60,9 @@ RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 * Dass die Beitragsgrundlage 2023 festgestellt ist, ist Annahme; ebenso die Rundungen (siehe Module).
 * Die Aufwertungszahl 2027 und die tägliche Höchstbeitragsgrundlage 2027: nicht kundgemacht, hier nicht
   verwendet; für den IESG-Zuschlag 2027 wird die Höchstbeitragsgrundlage 2026 verwendet, was bei 2 400 Euro im Monat
-  ohne Folge ist.
+  ohne Folge ist. Für Jonas wird die Beitragsgrundlage 2026 (2 739,13 Euro) für 2027 fortgeschrieben, weil die
+  aufgewerteten Hundertsätze und Mindestbeträge 2027 nicht kundgemacht sind; der Unterschied 2026 zu 2027 ist hier nur der des
+  Beitragssatzes.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,11 +77,13 @@ theorem lena_vorlaeufig :
     vorlaeufig mindest2026 hbgMonat2026 (some ⟨3600000, 12⟩) produkt2026 = 354156 := by
   decide
 
-/-- Teil 2: Die endgültige Beitragsgrundlage 2026 ist 6 500 Euro im Monat (Gewinn plus Beiträge, durch zwölf); die
-    Eigenleistung steigt von 896,00 auf 1 644,50 Euro im Monat, in zwölf Monaten sind es 8 982,00 Euro mehr. -/
+/-- Teil 2: Die vorgeschriebenen Beiträge sind zwölfmal Eigenleistung 896,00 Euro und Arbeitslosenversicherung 238,50 Euro, also
+    13 614 Euro; die endgültige Beitragsgrundlage 2026 ist dann 6 634,50 Euro im Monat (Gewinn plus Beiträge, durch zwölf); die
+    Eigenleistung steigt von 896,00 auf 1 678,52 Euro im Monat, in zwölf Monaten sind es 9 390,24 Euro mehr. -/
 theorem lena_nachzahlung :
-    endgueltig mindest2026 hbgMonat2026 ⟨6600000, 12, 1200000, 0⟩ = 650000 ∧
-    selbst 354156 = 89600 ∧ selbst 650000 = 164450 ∧ nachbemessung 354156 650000 12 = 898200 := by
+    12 * (selbst 354156 + AMPFG.Arbeitslosenversicherung.beitragSelbst .haelfte hbgMonat2026) = 1361400 ∧
+    endgueltig mindest2026 hbgMonat2026 ⟨6600000, 12, 1361400, 0⟩ = 663450 ∧
+    selbst 354156 = 89600 ∧ selbst 663450 = 167852 ∧ nachbemessung 354156 663450 12 = 939024 := by
   decide
 
 /-- Teil 3: Arbeitslosenversicherung mit der Hälfte der Höchstbeitragsgrundlage: 238,50 Euro im Monat. -/

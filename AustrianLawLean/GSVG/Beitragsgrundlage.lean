@@ -117,8 +117,8 @@ Höhe der Einkünfte, nicht für die Frage der Versicherungspflicht).
 * **Die Beitragsgrundlage liegt immer zwischen Mindest- und Höchstbeitragsgrundlage
   (`endgueltig_zwischen`, `vorlaeufig_zwischen`, `aenderung_zwischen`):** Ein Verlust führt zur
   Mindestbeitragsgrundlage (`verlust_mindest`), hohe Einkünfte werden gedeckelt (`klemme_deckel`).
-* **Ab 6 613,20 Euro Jahreseinkünften besteht Pflichtversicherung als Neuer Selbständiger
-  (`jahresgrenze_wert`):** Das Zwölffache der Mindestbeitragsgrundlage; wer erklärt, darüber zu liegen, ist
+* **Erst über 6 613,20 Euro Jahreseinkünften besteht Pflichtversicherung als Neuer Selbständiger
+  (`jahresgrenze_wert`, `neuer_selbstaendiger_erklaerung`):** Das Zwölffache der Mindestbeitragsgrundlage; wer erklärt, darüber zu liegen, ist
   schon vorher versichert (`neuer_selbstaendiger_erklaerung`). Kammermitglieder sind unabhängig davon
   pflichtversichert (`kammer_immer`).
 * **Die vorläufige Beitragsgrundlage 2026 aus den Beitragsgrundlagen 2023 (`vorlaeufig_beispiel`):** Aus
@@ -128,7 +128,9 @@ Höhe der Einkünfte, nicht für die Frage der Versicherungspflicht).
   (`vorlaeufig_ohne_vorjahre`).
 * **Neuzugangsgrundlage (`neuzugang_nur_erste_zwei_jahre`):** In den ersten zwei Kalenderjahren ohne
   Vorversicherung in den letzten 120 Kalendermonaten gilt die Mindestbeitragsgrundlage als vorläufige und
-  endgültige Grundlage in der Krankenversicherung; im dritten Jahr oder mit Vorversicherung nicht.
+  endgültige Grundlage in der Krankenversicherung; im dritten Jahr oder mit Vorversicherung nicht. Das Gesetz
+  nennt nur die Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3 (Kammermitglieder), nicht die Neuen Selbständigen
+  der Z 4; `neuzugang` prüft die Gruppe nicht (Eingabe, siehe die Annahmen).
 * **Betriebsgründungsinvestition (`gruendung_erhoeht`):** Auf Antrag steigt die Pensionsversicherungsgrundlage im
   Gründungsjahr und in den zwei folgenden Jahren auf die Höchstbeitragsgrundlage, nie darunter; vom vierten
   Jahr an nicht.
@@ -146,7 +148,8 @@ runden“, die Art der Rundung steht nicht im Text, Annahme); gerechnet wird mit
 Summe und Monaten. (4) Die Höchstbeitragsgrundlage 2027 ist 35mal der gemäß § 108 Abs 3 ASVG ab 1. Jänner 2027
 errechneten täglichen (`ASVG.Beitragsgrundlage.hbg2027Euro`), mit Parameter Aufwertungszahl. (5) Ob
 Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3 besteht, ist Eingabe (Kammermitgliedschaft); die Ausnahmen des § 4
-außer Z 5 sind nicht modelliert.
+außer Z 5 sind nicht modelliert; die Neuzugangsgrundlage (§ 25a Abs 4) gilt nur für Z 1 bis 3, `neuzugang` nimmt
+die Gruppe nicht entgegen.
 
 ## Nicht modelliert
 
@@ -248,7 +251,9 @@ def aenderung (mind hoechst antrag : Nat) : Nat := min hoechst (max mind antrag)
 
 /-- Neuzugangsgrundlage in der Krankenversicherung (§ 25a Abs 4): `jahrNr` ist die Nummer des Kalenderjahres
     der Pflichtversicherung (1 für das Jahr des Beginns), `vorversichert`: in den letzten 120 Kalendermonaten
-    vor Beginn bestand Kranken- oder Pensionsversicherung nach dem GSVG. -/
+    vor Beginn bestand Kranken- oder Pensionsversicherung nach dem GSVG. Das Gesetz gilt nur für die
+    Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3; die Gruppe ist nicht Parameter, der Aufrufer darf `neuzugang` nur
+    dafür verwenden (Annahme). -/
 def neuzugang (jahrNr : Nat) (vorversichert : Bool) : Bool := decide (jahrNr ≤ 2) && !vorversichert
 
 /-- Pensionsversicherungsgrundlage bei Betriebsgründungsinvestition (§ 25 Abs 6a): Auf Antrag im Kalenderjahr

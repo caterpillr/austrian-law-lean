@@ -23185,6 +23185,18 @@
       "notiz": "Tarif 0,5 Prozent"
     },
     {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40033348",
+      "dateien": [
+        "AustrianLawLean/WFBG/Wohnbaufoerderungsbeitrag.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Tarif 0,5 Prozent (7. Abschnitt); Fassung ab 15.2.2018"
+    },
+    {
       "kurz": "Wiener Wohnbauförderungsbeitragstarif 2018",
       "gesetzesnummer": "20000563",
       "art": "§",

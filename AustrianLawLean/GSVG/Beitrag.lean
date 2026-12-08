@@ -79,7 +79,10 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
 * **Höchst- und Mindestbeitrag 2026 (`hoechstbeitrag2026`, `mindestbeitrag2026`):** Auf der Höchstbeitragsgrundlage
   von 8 085 Euro zahlt der Selbständige im Monat 549,78 Euro Krankenversicherung und 1 495,72 Euro
   Pensionsversicherung, zusammen 2 045,50 Euro; auf der Mindestbeitragsgrundlage von 551,10 Euro 37,47 Euro und
-  101,95 Euro, zusammen 139,42 Euro. Die Unfallversicherung kommt dazu (`ASVG.Unfallversicherungsbeitrag`).
+  101,95 Euro, zusammen 139,42 Euro. Die Unfallversicherung kommt dazu (`ASVG.Unfallversicherungsbeitrag`). Die
+  Beträge hängen an der Rundungsannahme (Annahme 2): Die Beitragstabelle der SVS für 2026 (Wegweiser, kein Beleg)
+  nennt für die Krankenversicherung 37,48 und 549,79 Euro, je einen Cent mehr; weder Abrunden noch kaufmännisches
+  Runden des Modells ergibt diese Werte, warum sie abweichen, ist nicht geklärt (Issue-Kandidat, Review AP 121).
 * **Die Eigenleistung steigt nie, wenn die Beitragsgrundlage sinkt (`selbst_monoton`)**, und eine Nachbemessung
   gleicht den Unterschied zwischen vorläufigem und endgültigem Beitrag aus (`nachbemessung_nullsumme`): Ist die
   endgültige Grundlage höher, ist nachzuzahlen (`nachzahlung_vorzeichen`), ist sie niedriger, gibt es eine Gutschrift.

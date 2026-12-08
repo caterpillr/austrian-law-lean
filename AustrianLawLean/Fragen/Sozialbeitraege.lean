@@ -42,7 +42,7 @@ theorem frage_nachzahlung :
 open GSVG.Beitragsgrundlage GSVG.Beitrag in
 /-- **Frage:** Ich verdiene als Selbständiger 240 000 Euro im Jahr 2026 (zwölf Monate, keine Beiträge zum Abzug). Muss ich dann im Monat über 2 045,50 Euro an Kranken- und Pensionsversicherung zahlen?
     **Antwort:** Nein, die Beitragsgrundlage endet bei der Höchstbeitragsgrundlage von 8 085 Euro im Monat; dafür sind es
-    höchstens 2 045,50 Euro Eigenanteil (§ 25 Abs 4 und § 27 GSVG). -/
+    höchstens 2 045,50 Euro Eigenanteil (§ 25 Abs 4 und § 27 GSVG; auf Cent abgerundet, Annahme, siehe `GSVG.Beitrag`). -/
 theorem frage_hoechstbeitrag :
     endgueltig mindest2026 hbgMonat2026 ⟨24000000, 12, 0, 0⟩ = 808500 ∧
     selbst (endgueltig mindest2026 hbgMonat2026 ⟨24000000, 12, 0, 0⟩) = 204550 := by
@@ -54,7 +54,7 @@ open GSVG.Beitrag in
 /-- **Frage:** Ich habe meine Alterspension aufgeschoben und arbeite als Selbständiger weiter, mit 4 000 Euro
     Beitragsgrundlage. Zahle ich ab 2027 in der Pensionsversicherung mehr selbst als 2026?
     **Antwort:** Ja, 407,20 Euro im Monat statt 370,00 Euro (10,18 % statt 9,25 %); der Rest bis zu den 18,5 % kommt
-    weiter aus Mitteln der Pensionsversicherung (§ 27 Abs 6 GSVG). -/
+    weiter aus Mitteln der Pensionsversicherung (§ 27 Abs 6 GSVG; Lesart des „Beitragsteils“, siehe `GSVG.Beitrag`). -/
 theorem frage_aufschub_2027 :
     (pvPerson2026 true 400000).selbst = 37000 ∧ (pvPerson2027 true 400000).selbst = 40720 ∧
     (pvPerson2026 true 400000).selbst < (pvPerson2027 true 400000).selbst := by

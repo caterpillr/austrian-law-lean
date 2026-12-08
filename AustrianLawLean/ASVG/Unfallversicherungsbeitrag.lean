@@ -5,7 +5,8 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 
 Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. ASVG § 8 (`NOR40276429`), § 51 (`NOR40264337`), § 74
 (`NOR40264339`); Verordnung BGBl. II Nr. 263/2025, Art. 1 § 2 Z 10 und 11 (`NOR40272989`). Die Fassungen von § 8 und § 74
-ab 1. Jänner 2027 lauten im RIS gleich (Abfrage mit Stichtag 1. Jänner 2027). Die Unfallversicherung ist für Selbständige eine
+ab 1. Jänner 2027 lauten im RIS gleich (Abfrage mit Stichtag 1. Jänner 2027); § 51 lautet ab 2027 (`NOR40280816`) in Abs 1 Z 2 und
+Abs 3 gleich, geändert ist nur Abs 7 (Pensionsversicherung), ohne Bedeutung für die Unfallversicherung. Die Unfallversicherung ist für Selbständige eine
 Teilversicherung nach dem ASVG bei der Allgemeinen Unfallversicherungsanstalt; ihre Beiträge sind keine Beiträge nach
 dem GSVG. Der Unfallversicherungsbeitrag der Bauern steht in `BSVG.Beitrag`.
 

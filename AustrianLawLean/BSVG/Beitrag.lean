@@ -98,14 +98,19 @@ noch Rechtsprechung (keine gelesen, Materialien nicht gelesen).
   153,62 Euro im Monat (2026). Der Zuschlag auf den Grundsteuermessbetrag beträgt das Dreifache (`zuschlag_dreifach`).
 * **Bei Option gilt für den Betriebsbeitrag die Mindestgrundlage der Krankenversicherung (`uv_option_mindest`):** Der
   Wortlaut des § 30 Abs 1 verweist auf „die Mindestbeitragsgrundlage in der Krankenversicherung“ (551,10 Euro) und nicht auf
-  die höhere der Unfallversicherung (2 050,52 Euro); Lesart: Der Verweis ist wörtlich genommen (Annahme 4).
+  die höhere der Unfallversicherung (2 050,52 Euro); Lesart: Der Verweis ist wörtlich genommen (Annahme 4). Die
+  Sublit. bb, auf die verwiesen wird, nennt beide Beträge (Krankenversicherung: Betrag nach § 5 Abs 2 ASVG,
+  Unfallversicherung: 1 549,35 Euro, 2026 durch Verordnung 2 050,52 Euro); die Beitragstabelle der SVS (Wegweiser, kein
+  Beleg) führt bei Option für die Unfallversicherung 2 050,52 Euro. Wortlaut und Tabelle gehen auseinander
+  (Issue-Kandidat, Review AP 121).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent (Basispunkten). (2) Die Beiträge werden je Teil kaufmännisch
 auf Cent gerundet (Abs 5 sagt nur „zu runden“; die Art der Rundung steht nicht im Text, Annahme; das GSVG kennt keine
 Rundungsregel, `GSVG.Beitrag` rundet ab). (3) Die Hälfte „aus Mitteln der Pensionsversicherung“ bei Aufschub bis 2026 ist
 als Hälfte des Eigenanteils von 17 Prozent gelesen (Lesart). (4) § 30 Abs 1 Satz 1: Die Mindestbeitragsgrundlage bei
 Option ist der Betrag der Krankenversicherung nach § 23 Abs 10 lit a erster Satz zweiter Halbsatz sublit bb, also der
-Betrag nach § 5 Abs 2 ASVG (Lesart des Wortlauts). (5) Der Messbetrag nach dem Grundsteuergesetz ist Eingabe.
+Betrag nach § 5 Abs 2 ASVG (Lesart des Wortlauts; die SVS-Tabelle rechnet mit dem Betrag der Unfallversicherung
+aus derselben Sublit., Wegweiser). (5) Der Messbetrag nach dem Grundsteuergesetz ist Eingabe.
 
 ## Nicht modelliert
 
@@ -203,7 +208,7 @@ theorem saetze2027_summe :
   decide
 
 /-- Befund: Der Eigenanteil in der Pensionsversicherung steigt 2027 um 0,4 Prozentpunkte; bei 4 000 Euro
-    Beitragsgrundlage zahlt ein Bauer 16 Euro im Monat mehr (680,00 statt 696,00 Euro). -/
+    Beitragsgrundlage zahlt ein Bauer 16 Euro im Monat mehr (696,00 statt 680,00 Euro). -/
 theorem eigenanteil_steigt :
     pvSelbst2026 < pvSelbst2027 ∧ beitrag 400000 pvSelbst2026 = 68000 ∧ beitrag 400000 pvSelbst2027 = 69600 ∧
     selbst pvSelbst2027 400000 - selbst pvSelbst2026 400000 = 1600 := by

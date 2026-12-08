@@ -92,7 +92,9 @@ dann nicht mehr anzuwenden ist (Lesart; `nicht_genannt_normal`). Keine Rechtspre
   (`uebergang_neu`). Der Satz sinkt nie von Jahr zu Jahr (`uebergang_nie_sinkend`).
 * **Selbständige mit freiwilliger Arbeitslosenversicherung tragen den Beitrag zur Gänze (`selbstaendig_wahl`):** Zur Wahl stehen
   ein Viertel, die Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach § 48 GSVG (2026: 8 085 Euro, also 2 021,25, 4 042,50 oder
-  6 063,75 Euro). Der Beitrag beträgt dann (5,9 Prozent) 119,25, 238,50 oder 357,76 Euro im Monat.
+  6 063,75 Euro). Der Beitrag beträgt dann (5,9 Prozent, ohne Staffel) 119,25, 238,50 oder 357,76 Euro im Monat. Liegt die
+  Beitragsgrundlage innerhalb der Grenzen des § 2a (2026 nicht kundgemacht), mindert § 2a Abs 5 den Beitrag
+  (`selbstaendig_staffel`, Lesart); ob schon das Viertel dort liegt, ist ohne die Grenzen nicht zu sagen.
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent. (2) Der Beitrag wird auf Cent abgerundet (der Normtext regelt die
 Rundung nicht, Annahme). (3) Die Beitragsgrundlage ist die allgemeine Beitragsgrundlage bis zur Höchstbeitragsgrundlage (30 mal
@@ -327,8 +329,8 @@ theorem uebergang_nie_sinkend :
   decide
 
 /-- Befund: Die Selbständigen mit freiwilliger Arbeitslosenversicherung wählen ein Viertel, die Hälfte oder drei Viertel der
-    Höchstbeitragsgrundlage nach § 48 GSVG (2026): 2 021,25, 4 042,50, 6 063,75 Euro; Beitrag 119,25, 238,50, 357,76 Euro im
-    Monat. -/
+    Höchstbeitragsgrundlage nach § 48 GSVG (2026): 2 021,25, 4 042,50, 6 063,75 Euro; Beitrag ohne Staffel (`beitragSelbst`) 119,25,
+    238,50, 357,76 Euro im Monat. -/
 theorem selbstaendig_wahl :
     bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 = 202125 ∧
     bglSelbst .haelfte GSVG.Beitragsgrundlage.hbgMonat2026 = 404250 ∧
