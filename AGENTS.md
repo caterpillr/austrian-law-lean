@@ -253,6 +253,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
      Zahl von Hand.
    * Formalisierungen von Aufsätzen in `Literatur/<kurzname>/` (Punkt 9). Den Aufsatz wählt Harald aus
      drei bis fünf Kandidaten, die ein Agent vorschlägt; ein neues Literatur-Paper nur auf seinen Wunsch.
+   Jedes Paper endet mit dem Abschnitt „Haftungsausschluss“ (Hobbyprojekt, keine Rechtsauskunft, Modelle können falsch
+   sein, nicht für die juristische Praxis; Wortlaut wie in den bestehenden Papers), damit aus einem einzelnen Paper
+   nie der falsche Eindruck entsteht (Haralds Vorgabe 8. 12. 2026).
    Jedes Paper und jede neue Fassung bekommt vor dem Tag ein Review (`reviews/<datum>-paper-<thema>.md`).
    Ein Tag `bericht-vN.M` bzw. `<kurzname>-vN.M` baut das PDF und veröffentlicht es als Release
    (`.github/workflows/paper.yml`, dazu `<name>-neueste`). **Auf aiXiv wird erst nach Haralds
