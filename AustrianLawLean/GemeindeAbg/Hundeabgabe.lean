@@ -6,8 +6,7 @@ import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit `ris.py gesetz ... --land ... --datum 2026-12-07`). Die Fassung ab 1. Jänner 2027
 (Abruf mit `--datum 2027-01-01`, Vergleich der Dokumente und ihrer Inkrafttretensdaten) ist bei allen gelesenen Hundeabgabegesetzen gleich: keine kundgemachte Änderung.
 Wien ist `HAG.Hundeabgabe` (nicht verändert; das Modell gibt für Wien nur `anderesModul` zurück).
-Rechtsgrundlage der Ermächtigung der Gemeinden ist § 17 Abs 3 Z 2 FAG 2024 (`NOR40258545`): Abgaben auf das Halten von Hunden „ohne Rücksicht auf ihre Höhe“, ausgenommen Wachhunde,
-Assistenzhunde (§ 39a BBG) und Berufs- oder Erwerbshunde; die Länder regeln im Landesgesetz den Rahmen, die Gemeinde setzt den Satz **durch Verordnung oder Beschluss**. Der Satz ist deshalb im Modell eine **Eingabe**.
+Rechtsgrundlage der Ermächtigung der Gemeinden ist § 17 Abs 3 Z 2 FAG 2024 (`NOR40258545`): Die Gemeinden werden ermächtigt, „vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“ Abgaben „ohne Rücksicht auf ihre Höhe“ auszuschreiben „für das Halten von Hunden, die nicht als Wachhunde, Assistenzhunde gemäß § 39a des Bundesbehindertengesetzes, BGBl. Nr. 283/1990, oder in Ausübung eines Berufes oder Erwerbes gehalten werden“; die Länder regeln im Landesgesetz den Rahmen, die Gemeinde setzt den Satz **durch Verordnung oder Beschluss**. Der Satz ist deshalb im Modell eine **Eingabe**.
 
 | Land | Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
@@ -45,7 +44,7 @@ Zitate (Wortlaut RIS):
 
 * VwGH 10. 8. 2010, 2008/17/0092 (NÖ Hundeabgabegesetz 1979 § 3): Rechtssatz: „Die Aufzählung in § 3 NÖ Hundeabgabegesetz 1979 ist nur eine demonstrative.“ Die Abgrenzung des Wachhundes folgt einer „sich von der üblicherweise bestehenden Gefahrensituation unterscheidende[n] Sondersituation“; ein Gebäude innerhalb einer Siedlung schließt die Anerkennung nicht von vornherein aus. Das Modell prüft die Nutzhundeigenschaft nicht (sie ist Eingabe `Art.nutzhund`).
 * VwGH 27. 5. 2008, 2006/17/0137 (derselbe Bereich): Wertgegenstände in einem vermieteten Gebäudeteil begründen keinen Wachhund; ein Anstieg von Einbruchsdiebstählen in der Region ändert daran nichts (Rechtssatz). Keine Zahlen, deshalb **kein Praxisfall**.
-* VwGH 30. 9. 2025, Ra 2025/13/0051 (Oö. Hundehaltegesetz 2002, Hundeabgabeordnung Linz): Die Meldepflicht des § 2 Abs 1 „zielt offenkundig nicht auf juristische Personen ab“ (Rechtssatz). Das Oö. Hundehaltegesetz 2024 ist im RIS-Stand von heute die Rechtsgrundlage; die Entscheidung betrifft das Gesetz 2002 und ist nur Hinweis.
+* VwGH 30. 9. 2025, Ra 2025/13/0051 (Oö. Hundehaltegesetz 2002, Hundeabgabeordnung Linz): Zur Meldepflicht des § 2 Abs 1: Da juristische Personen keinen Hauptwohnsitz haben, „zielt diese lediglich an eine ‚Person‘ gerichtete Bestimmung offenkundig nicht auf juristische Personen ab“ (Rechtssatz). Das Oö. Hundehaltegesetz 2024 ist im RIS-Stand von heute die Rechtsgrundlage; die Entscheidung betrifft das Gesetz 2002 und ist nur Hinweis.
 * VfGH 2. 10. 1998, V126/97 (Hundeabgabeverordnung der Marktgemeinde Hard, FAG 1997 § 15 Abs 3 Z 3): Verordnung der Gemeinde, Rechtssatz zu Art 18 Abs 2 B-VG; nicht im Einzelnen gelesen.
 * Eine gefestigte Rechtsprechung mit Zahlen zu den Sätzen liegt nicht vor. **Kein Praxisfall** (genannt in der Paketdatei unter `offen`).
 
@@ -56,19 +55,21 @@ Zitate (Wortlaut RIS):
   Zur Orientierung, nicht modelliert: Die Stadt Salzburg hat im RIS-Gemeinderecht eine Hundesteuerordnung (`GEMRE_SA_50101_MA_4_03_Hundesteuerordnung`, konsolidierte Fassung vom 15. 12. 2021) mit 50 Euro für den ersten, 90 Euro für den zweiten und 120 Euro für jeden weiteren Hund im Jahr (§ 3 Abs 1). Für Vorarlberg lieferte die Suche im Gemeinderecht einen Serverfehler (nicht ausgewertet).
 * **Kärnten: Der Satz für gewöhnliche Hunde ist nicht begrenzt, die 58 Euro gelten nur für Wach- und Berufshunde** (§ 5 Abs 1 und 2, `ktn_gewoehnlich_unbegrenzt`, `ktn_nutz_grenze`); die frühere Zeile der Übersicht nannte nur die 58 Euro.
 * **Niederösterreich: Mindestsätze statt Höchstsätze.** Für Nutzhunde gilt ein Höchstbetrag (6,54 Euro), für auffällige Hunde das mindestens Zehnfache und für alle übrigen Hunde das mindestens Doppelte des Nutzhundesatzes; ein Höchstbetrag für gewöhnliche Hunde steht im Wortlaut nicht (`noe_mindestsaetze`).
-* **Steiermark: der erste Hund mindestens 60 und höchstens 100 Euro, weitere Hunde dürfen unter 60 Euro bleiben, nie über 100 Euro** (`stmk_weitere_hunde`); 50 vH Ermäßigung bei bestandener Begleithundeprüfung, doppelter Satz ohne Hundekundenachweis (`stmk_ermaessigung_erhoehung`).
+* **Steiermark: der erste Hund mindestens 60 und höchstens 100 Euro, weitere Hunde dürfen unter 60 Euro bleiben, nie über 100 Euro** (`stmk_weitere_hunde`); **Jagdhunde** nennt § 2 neben den Wach- und Nutzhunden mit höchstens 30 Euro, das Modell bildet sie als `Art.nutzhund` ab (in den anderen Ländern nennt der Wortlaut den Jagdhund nicht); 50 vH Ermäßigung bei bestandener Begleithundeprüfung, doppelter Satz ohne Hundekundenachweis (`stmk_ermaessigung_erhoehung`).
 * **Tirol: das Landesgesetz erfasst den Familienhund nicht** (nur Wach- und Berufshunde bis 45 Euro, `tirol_gewoehnlich_nicht_geregelt`).
 * **Burgenland: Nutzhunde 7,20 bis 14,50 Euro, andere Hunde ab 14,50 Euro ohne Höchstbetrag; im Jahr des Erwerbs anteilig ab dem nächsten Monatsersten** (`bgld_rahmen`, `bgld_erwerbsjahr`).
+
+* **Spannung (nicht geklärt): Landesgrenzen für gewöhnliche Hunde und das FAG.** § 17 Abs 3 Z 2 FAG 2024 ermächtigt die Gemeinden „ohne Rücksicht auf ihre Höhe“, „vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“ (Wortlaut: eine Erweiterung durch das Land ist vorbehalten, von einer Einschränkung ist keine Rede). Die Landesgesetze setzen aber Grenzen für gewöhnliche Hunde (Burgenland Mindestbetrag 14,50 Euro, Niederösterreich Mindestvielfache, Steiermark Höchstbetrag 100 Euro). Das Modell wendet die Landesgrenzen als verbindlich an; ob das Land die Ermächtigung des Bundes einschränken kann, ist hier nicht entschieden.
 
 **Annahmen:** (1) Beträge in Cent. (2) Der Satz `satz` ist der von der Gemeinde festgesetzte Jahresbetrag je Hund vor Ermäßigung und Erhöhung; der Rahmen gilt für diesen Satz (Lesart, in der Steiermark gilt die Verdoppelung nach § 6 Abs 1 danach).
 (3) Die Steiermark ermäßigt um 50 vH (abgerundet auf ganze Cent, im Wortlaut ist keine Rundung geregelt). (4) Kärnten kennt außer den Hunden nach § 2 Abs 3 keine Befreiung im Landesgesetz (§ 6 erlaubt weitere Befreiungen durch Verordnung des Gemeinderates, nicht modelliert). (5) Ein behaupteter Befreiungsgrund ist **Eingabe**, das Modell prüft ihn nicht.
 (6) Niederösterreich: Die Vielfachen beziehen sich auf den Nutzhundesatz der Gemeinde (`nutzsatz`, bei gestaffelten Nutzhundesätzen Lesart: der Satz des ersten Nutzhundes). (7) Tirol: Assistenzhunde sind ausgenommen, weil § 17 Abs 3 Z 2 FAG 2024 sie ausnimmt (Lesart; das Tiroler Gesetz nennt sie nicht).
-(8) Im Erwerbsjahr (`imErwerbsjahr`): Burgenland rechnet je volle Monate ab dem Monatsersten nach dem Erwerb (abgerundet); wo der Wortlaut den Betrag offen lässt (Kärnten, Niederösterreich, Steiermark), meldet das Modell `wortlautOffen`.
+(8) Im Erwerbsjahr (`imErwerbsjahr`): Burgenland rechnet je volle Monate ab dem Monatsersten nach dem Erwerb (abgerundet); Oberösterreich verlangt den vollen Jahresbetrag, solange der Gemeinderat keine Aliquotierung durch Verordnung festlegt (§ 17 Abs 3 dritter Satz; die Verordnung ist nicht modelliert); wo der Wortlaut den Betrag offen lässt (Kärnten, Niederösterreich, Steiermark), meldet das Modell `wortlautOffen`.
 
 ## Nicht modelliert
 
 * Mindestalter des Hundes (Burgenland: unter 6 Wochen befreit; Kärnten, Niederösterreich, Steiermark und Tirol: über drei Monate alt), Halter und Gesamtschuld, Fälligkeitstage (Burgenland Jänner, Kärnten 15. Februar, Niederösterreich 15. Februar, Oberösterreich 31. März, Steiermark 15. April), Anmeldefristen (Burgenland zwei Wochen, Kärnten ein Monat, Steiermark vier Wochen), Anrechnung bei Ersatzhunden, Hundemarke, Strafen.
-* Die Verordnungen der Gemeinden, die Befreiungen durch Verordnung (Kärnten § 6), die Halbierung für Wachhunde im Burgenland (§ 2 Abs 4), Zuchtbegünstigung (Steiermark § 5 Abs 1 und 2), Aliquotierung nach Verordnung (Oberösterreich § 17 Abs 3), die Unterscheidung der einzelnen Nutzhundearten.
+* Die Verordnungen der Gemeinden, die Befreiungen durch Verordnung (Kärnten § 6), die Halbierung für Wachhunde im Burgenland (§ 2 Abs 4), Zuchtbegünstigung (Steiermark § 5 Abs 1 und 2), Aliquotierung nach Verordnung (Oberösterreich § 17 Abs 3), die Unterscheidung der einzelnen Nutzhundearten (in der Steiermark gilt der Jagdhund als Nutzhund, siehe `Art.nutzhund`).
 * Wien ist ein eigenes Modul (`HAG.Hundeabgabe`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -83,7 +84,7 @@ abbrev Land := WFBG.Wohnbaufoerderungsbeitrag.Land
 inductive Art where
   /-- Ein Hund, der weder Wachhund noch Berufs- oder Erwerbshund ist (der Familienhund). -/
   | gewoehnlich
-  /-- Ein Wachhund oder ein in Ausübung eines Berufes oder Erwerbes gehaltener Hund (Nutzhund). -/
+  /-- Ein Wachhund oder ein in Ausübung eines Berufes oder Erwerbes gehaltener Hund (Nutzhund); in der Steiermark gehört auch der Jagdhund hierher (§ 2 Abs 1 Z 2: Hunde nach § 1 Abs 2 „und Jagdhunde“ höchstens 30 Euro), der Jagdhund ist dort als `nutzhund` einzugeben. -/
   | nutzhund
   /-- Ein Hund mit erhöhtem Gefährdungspotential oder ein auffälliger Hund (nur Niederösterreich unterscheidet ihn). -/
   | auffaellig
@@ -219,7 +220,7 @@ inductive Erwerbsjahr where
   | wortlautOffen
   deriving DecidableEq, Repr
 
-/-- Die Abgabe im Jahr des Erwerbs bei einem Jahresbetrag `j`. -/
+/-- Die Abgabe im Jahr des Erwerbs bei einem Jahresbetrag `j` (Oberösterreich: ohne Aliquotierungsverordnung der Gemeinde, § 17 Abs 3). -/
 def imErwerbsjahr (l : Land) (m j : Nat) : Erwerbsjahr :=
   match l with
   | .burgenland => .betrag (j * (12 - m) / 12)
@@ -329,7 +330,7 @@ theorem diensthund_bund :
 theorem bgld_erwerbsjahr :
     imErwerbsjahr .burgenland 7 1450 = .betrag 604 ∧ imErwerbsjahr .burgenland 12 1450 = .betrag 0 := by decide
 
-/-- Oberösterreich: voller Jahresbetrag, auch bei kürzerer Haltung (§ 17 Abs 3). Niederösterreich: nach dem 30. November keine Abgabe; Steiermark: nach dem 30. September keine Abgabe (bei Nachweis). -/
+/-- Oberösterreich: voller Jahresbetrag, auch bei kürzerer Haltung, solange der Gemeinderat keine Aliquotierung durch Verordnung festlegt (§ 17 Abs 3, die Verordnung ist nicht modelliert). Niederösterreich: nach dem 30. November keine Abgabe; Steiermark: nach dem 30. September keine Abgabe (bei Nachweis). -/
 theorem erwerbsjahr_stichtage :
     imErwerbsjahr .oberoesterreich 12 3000 = .betrag 3000 ∧
     imErwerbsjahr .niederoesterreich 11 600 = .wortlautOffen ∧ imErwerbsjahr .niederoesterreich 12 600 = .keineAbgabe ∧

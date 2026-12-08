@@ -30,7 +30,7 @@ Zitate (Wortlaut RIS):
   Tarif A Post 7 „je Fahrzeug und je begonnenen Monat 181,60 Euro“, ab 1. 1. 2027 „190 Euro“.
 * **Wien, § 18 Abs 16 Z 3 und Abs 18 Z 2 und 4 (`LWI40018244`):** „Die am 1. Jänner 2023 bestehenden Gebrauchserlaubnisse nach den verschobenen Tarifposten gelten im bewilligten Umfang weiter, jedoch entfällt die Abgabepflicht ab 1. Jänner 2023 von Gesetzes wegen; sonstige Endigungsgründe bleiben unberührt.“
   Abs 18 Z 4: „Die Gebrauchsabgabe für zum Zeitpunkt des Inkrafttretens der Tarifänderungen durch das Landesgesetz LGBl. für Wien Nr. 3/2026 aufrechte Gebrauchserlaubnisse nach den Tarifposten B 24, D 1, D 3, D 4 und D 5 bemisst sich für 2026 weiterhin nach diesen Tarifposten in der Fassung vor dem Landesgesetz LGBl. für Wien Nr. 3/2026 und ab 1. Jänner 2027 nach diesen Tarifposten in der Fassung LGBl. für Wien Nr. 3/2026.“
-* **Wien, Anlage I (RIS-Anhang `LWI40018020`, LGBl. Nr. 3/2026, Z 1 bis 22):** Z 17 „für Rollbalkenkasten und einziehbare oder lamellenartige Sonnenschutzvorrichtungen, ausgenommen für Räume, die ausschließlich oder überwiegend Wohnzwecken dienen“; Z 20 „für Wetterschutz und Vordächer“; Z 22 „für Lampen oder Scheinwerfer“ (neu mit LGBl. Nr. 3/2026, bisher Tarif B Post 20). Die Z 15 bis 21 stehen seit LGBl. Nr. 47/2022 in Anlage I.
+* **Wien, Anlage I (RIS-Anhang `LWI40018020`, Datei `Anlage_I.pdf`, im authentischen LGBl. für Wien Nr. 47/2022 und Nr. 3/2026 ebenso; Fassung Z 1 bis 22):** Z 17 „für Rollbalkenkasten und einziehbare oder lamellenartige Sonnenschutzvorrichtungen, ausgenommen für Räume, die ausschließlich oder überwiegend Wohnzwecken dienen“; Z 20 „für Wetterschutz und Vordächer“; Z 22 „für Lampen oder Scheinwerfer“ (neu mit LGBl. Nr. 3/2026, bisher Tarif B Post 20). Die Z 15 bis 21 stehen seit LGBl. Nr. 47/2022 in Anlage I.
 * **Kärnten, § 6 Abs 3 und 5 (`LKT12000146`):** „Die Abgabe ist für vorübergehenden Gebrauch nach Tagen, ansonsten nach Monaten, bei baulichen Anlagen nach Jahren, festzusetzen.“ „Die Abgabe darf 22 Euro für den Tag und 109 Euro für den Monat und 363 Euro für das Jahr nicht übersteigen.“
   § 5 Abs 1 (`LKT12000145`): „Der Bund, das Land und die Gemeinden sind von der Abgabe befreit.“
 * **Niederösterreich, § 9 Abs 4 (`LNO40013370`):** „In der Verordnung sind jene Gebrauchsarten des angeschlossenen Tarifes, für die in der Gemeinde eine Gebrauchsabgabe zu entrichten ist, anzuführen und der Abgabesatz, der den im Tarif angeführten Höchstsatz nicht übersteigen darf, festzusetzen.“ Tarif 2025 Post 2 (`LNO40073434`): „Für Vorgärten (Aufstellung von Tischen, Stühlen u.ä., sogenannte Schanigärten) vor Geschäftslokalen aller Art je angefangenen zehn m² der bewilligten Fläche und je begonnenem Monat höchstens € 185,--“.
@@ -51,12 +51,12 @@ Zitate (Wortlaut RIS):
 
 ## Befunde
 
-* **Wien, Anlage I (Issue #118): Die Nutzungen „Luftsteuer“ sind in Anlage I verschoben, ohne Tarifpost.** Die Z 15 bis 21 (LGBl. Nr. 47/2022, in Kraft seit 1. 1. 2023) entsprechen den bisherigen Tarifposten A 2, A 4, B 1 bis 5, die entfallen sind: Z 17 (Rollbalkenkasten, Sonnenschutzvorrichtungen) war B 2 mit 16,50 Euro für den ersten Längenmeter,
-  Z 20 (Wetterschutz und Vordächer) war B 5 mit 25,50 Euro je erstem m²; Z 22 (Lampen und Scheinwerfer) war B 20 (34,90 Euro; LGBl. Nr. 3/2026). Für bestehende Erlaubnisse **entfiel die Abgabepflicht von Gesetzes wegen** (§ 18 Abs 16 Z 3: ab 1. 1. 2023; Abs 18 Z 2: für B 20 ab 1. 1. 2026).
+* **Wien, Anlage I (Issue #118): Die Nutzungen „Luftsteuer“ sind in Anlage I verschoben, ohne Tarifpost.** Die Z 15 bis 21 (LGBl. Nr. 47/2022, in Kraft seit 1. 1. 2023) entsprechen den bisherigen Tarifposten A 2, A 4, B 1 bis 5, die entfallen sind: Z 17 (Rollbalkenkasten, Sonnenschutzvorrichtungen, **ausgenommen für Räume, die ausschließlich oder überwiegend Wohnzwecken dienen**; wie schon in B 2) war B 2 mit 16,50 Euro für den ersten Längenmeter (Fassung 2022),
+  Z 20 (Wetterschutz und Vordächer) war B 5 mit 25,50 Euro je erstem m² (Fassung 2022); Z 22 (Lampen und Scheinwerfer) war B 20 (34,90 Euro; LGBl. Nr. 3/2026). Für bestehende Erlaubnisse **entfiel die Abgabepflicht von Gesetzes wegen** (§ 18 Abs 16 Z 3: ab 1. 1. 2023; Abs 18 Z 2: für B 20 ab 1. 1. 2026).
   Für Nutzungen der Anlage I genügt eine Anzeige, die Erlaubnis gilt nach vier Wochen als erteilt (§ 1 Abs 3), und der Tarif enthält dafür keine Tarifpost; § 10 Abs 2 richtet Form und Höhe nach dem Tarif. Das Modell meldet deshalb `keinTarifpost`, **nicht** „null Euro“ (`anlageI_ohne_tarifpost`). Ob für neue Nutzungen nach Anlage I eine Abgabe entsteht, folgt aus dem Wortlaut nicht ausdrücklich (nicht geklärt).
-* **Wien: Die Beträge ändern sich am 1. 1. 2027 nach § 17b (Abl. Nr. 38/2026), mit Ausnahme der Tarifposten, deren Valorisierung ausgesetzt ist (B 24, D 1, D 3, D 4, D 5, § 17b Abs 3 Z 4).** Tarif D Post 2 (Schanigarten) steigt von 24,50/12,40/2,60 auf 25,70/13/2,80 Euro je m² und Monat, Tarif A Post 11 von 19,10/16,70/14,80 auf 20/17,50/15,50 Euro (`satz_monoton`, `schanigarten_fassungen`).
+* **Wien: Die Beträge ändern sich am 1. 1. 2027 nach § 17b (Abl. Nr. 38/2026); die Posten B 24, D 1, D 3, D 4 und D 5 stehen im konsolidierten Text ab 1. 1. 2027 unverändert.** Für sie ist nach § 17b Abs 3 Z 4 der Vergleichswert der Monatserste nach der Kundmachung von LGBl. Nr. 3/2026 (1. 3. 2026), und die Valorisierung „wird bis zur nächstfolgenden Valorisierung nach Abs 1 und 2 ausgesetzt und erfolgt mit dieser zu demselben Stichtag“; ob das Modell daraus mehr als den konsolidierten Text schließen darf, sagt der Wortlaut nicht (Beträge der Fassung sind Eingabe). Tarif D Post 2 (Schanigarten) steigt von 24,50/12,40/2,60 auf 25,70/13/2,80 Euro je m² und Monat, Tarif A Post 11 von 19,10/16,70/14,80 auf 20/17,50/15,50 Euro (`satz_monoton`, `schanigarten_fassungen`).
   Die Amtsblattkundmachung selbst steht nicht im RIS (nur der konsolidierte Text mit den neuen Beträgen).
-* **Wien, gedeckte Vorbauten (D 3): bestehende Erlaubnisse zahlen 2026 noch 24,50/12,40/2,60 Euro, ab 2027 30/20/10 Euro; neue Erlaubnisse seit LGBl. Nr. 3/2026 zahlen schon 2026 30/20/10 Euro** (§ 18 Abs 18 Z 4, `d3_uebergang`).
+* **Wien, gedeckte Vorbauten (D 3): bestehende Erlaubnisse zahlen 2026 noch 24,50/12,40/2,60 Euro, ab 2027 30/20/10 Euro; neue Erlaubnisse zahlen nach dem Inkrafttreten von LGBl. Nr. 3/2026 (Monatserster nach der Kundmachung vom 24. 2. 2026, also 1. 3. 2026) schon 2026 30/20/10 Euro** (§ 18 Abs 18 Z 1 und 4, `d3_uebergang`; das Modell fragt die Fassung vom 7. 12. 2026, nicht Jänner und Februar 2026).
 * **Kärnten: drei Obergrenzen nach der Zeitbasis (22 Euro je Tag, 109 Euro je Monat, 363 Euro je Jahr), nicht zusammen** (`ktn_deckel`); ob mehrere Abgaben desselben Schuldners zusammen gedeckelt werden, sagt der Wortlaut nicht.
 * **Niederösterreich: Der Tarif nennt Höchstsätze; die Gemeinde setzt den Satz** (`noe_hoechstsatz`); der Schanigarten (Post 2) höchstens 185 Euro je angefangene 10 m² und Monat.
 * **Oberösterreich, Steiermark, Salzburg und Tirol erfassen nur Unternehmen** (Versorgung, in Tirol und der Steiermark auch öffentlicher Verkehr) mit 3, 3, 6 und 6 v.H. der Roheinnahmen oder Bemessungsgrundlage; ein Gastgarten ist dort kein Gegenstand dieser Landesgesetze (`unternehmen_hoechstsatz`). Die Steiermark bemisst nach den Bruttoeinnahmen im Gemeindegebiet, Salzburg nach den Roheinnahmen im Jahr vor der Abgabepflicht, Tirol nach den Entgelten ohne Umsatzsteuer, Oberösterreich nach den Roheinnahmen im Gemeindegebiet: im Modell ist die Bemessungsgrundlage eine Eingabe.
@@ -251,7 +251,7 @@ inductive Nutzung where
   | karitativerStand
   /-- Tarif A Post 7: Fahrzeuge ohne Kennzeichen (je Fahrzeug und begonnenen Monat). -/
   | fahrzeugOhneKennzeichen
-  /-- Anlage I Z 17: Rollbalkenkasten und Sonnenschutzvorrichtungen (früher Tarif B Post 2). -/
+  /-- Anlage I Z 17: Rollbalkenkasten und einziehbare oder lamellenartige Sonnenschutzvorrichtungen, ausgenommen für Räume, die ausschließlich oder überwiegend Wohnzwecken dienen (früher Tarif B Post 2); die Wohnraum-Ausnahme ist nicht modelliert. -/
   | sonnenschutz
   /-- Anlage I Z 20: Wetterschutz und Vordächer (früher Tarif B Post 5). -/
   | vordach
@@ -413,7 +413,7 @@ theorem schanigarten_fassungen :
     wienBetrag .dez2026 .z1 .schanigarten 20 8 = .betrag 392000 ∧ wienBetrag .ab2027 .z1 .schanigarten 20 8 = .betrag 411200 ∧
     wienBetrag .dez2026 .z3 .schanigarten 20 8 = .betrag 41600 ∧ wienBetrag .ab2027 .z3 .schanigarten 20 8 = .betrag 44800 := by decide
 
-/-- Wien: Die Sätze steigen von der Fassung vom 7. 12. 2026 zur Fassung ab 1. 1. 2027 nicht ab, in jeder Zone und für jede Nutzung (Monotonie in der Fassung; D 3 bleibt gleich, § 17b Abs 3 Z 4). -/
+/-- Wien: Die Sätze steigen von der Fassung vom 7. 12. 2026 zur Fassung ab 1. 1. 2027 nicht ab, in jeder Zone und für jede Nutzung (Monotonie in der Fassung; D 3 steht im konsolidierten Text ab 2027 gleich, vgl. § 17b Abs 3 Z 4). -/
 theorem satz_monoton (z : Zone) (n : Nutzung) : (satz .dez2026 z n).getD 0 ≤ (satz .ab2027 z n).getD 0 := by
   cases z <;> cases n <;> decide
 
@@ -427,7 +427,7 @@ theorem anlageI_ohne_tarifpost (f : Fassung) (z : Zone) (m t : Nat) :
     wienBetrag f z .sonnenschutz m t = .keinTarifpost 17 ∧ wienBetrag f z .vordach m t = .keinTarifpost 20 ∧
     wienBetrag f z .lampe m t = .keinTarifpost 22 := ⟨rfl, rfl, rfl⟩
 
-/-- Wien: Gedeckte Vorbauten (D 3), Zone 2: bestehende Erlaubnisse 12,40 Euro in 2026 und 20 Euro ab 2027, neue Erlaubnisse 20 Euro schon 2026 (§ 18 Abs 18 Z 4). -/
+/-- Wien: Gedeckte Vorbauten (D 3), Zone 2: bestehende Erlaubnisse 12,40 Euro in 2026 und 20 Euro ab 2027, neue Erlaubnisse 20 Euro schon 2026 (§ 18 Abs 18 Z 4; neu seit dem Inkrafttreten am 1. 3. 2026). -/
 theorem d3_uebergang :
     d3Satz .dez2026 .z2 true = 1240 ∧ d3Satz .dez2026 .z2 false = 2000 ∧ d3Satz .ab2027 .z2 true = 2000 ∧ d3Satz .ab2027 .z2 false = 2000 := by decide
 

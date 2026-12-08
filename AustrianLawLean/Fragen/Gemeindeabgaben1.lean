@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Gemeindeabgaben1
 
 open GemeindeAbg.Hundeabgabe in
 /-- **Frage:** Meine Gemeinde in der Steiermark will für meinen ersten Hund (ein Familienhund) 120 Euro Hundeabgabe im Jahr. Ist das zulässig?
-    **Antwort:** Nein: Nach dem Steiermärkischen Hundeabgabegesetz 2013 muss der Satz für den ersten Hund zwischen 60 und 100 Euro liegen, 120 Euro sind unzulässig. 100 Euro wären gerade noch zulässig, 59,99 Euro nicht. Die Befreiungen und die Ermäßigung mit Begleithundeprüfung wurden hier nicht angewendet. -/
+    **Antwort:** Nein: Nach dem Steiermärkischen Hundeabgabegesetz 2013 muss der Satz für den ersten Hund zwischen 60 und 100 Euro liegen, 120 Euro sind unzulässig. 100 Euro wären gerade noch zulässig, 59,99 Euro nicht. Die Befreiungen und die Ermäßigung mit Begleithundeprüfung wurden hier nicht angewendet. Ob das Land die Gemeinden unter die Ermächtigung „ohne Rücksicht auf ihre Höhe“ des § 17 Abs 3 Z 2 FAG 2024 drücken darf, ist nicht geklärt; das Modell wendet die Landesgrenzen an. -/
 theorem frage_hund_stmk :
     abgabe .steiermark familienhund 0 12000 = .satzUnzulaessig ∧ abgabe .steiermark familienhund 0 10000 = .betrag 10000 ∧
     abgabe .steiermark familienhund 0 5999 = .satzUnzulaessig := by

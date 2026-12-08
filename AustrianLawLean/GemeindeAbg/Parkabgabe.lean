@@ -12,7 +12,7 @@ und Fahrzeuge, die nur zum Aus- und Einsteigen oder zum Laden halten. Der **Satz
 | Land | Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
 | Burgenland | Kurzparkzonengebührengesetz (KPZGG), §§ 1, 2, 6 | `LBG40007187`, `LBG40007188`, `LBG40012804` |
-| Kärnten | Parkgebührengesetz (K-PStG), §§ 1, 2, 4 | `LKT40009848`, `LKT40020055`, `LKT40009851` |
+| Kärnten | Kärntner Parkraum- und Straßenaufsichtsgesetz (K-PStG), §§ 1, 2, 4 | `LKT40009848`, `LKT40020055`, `LKT40009851` |
 | Niederösterreich | Kraftfahrzeugabstellabgabegesetz, §§ 1, 4, 8 | `LNO40004090`, `LNO40050489`, `LNO40050493` |
 | Oberösterreich | Parkgebühren- und Straßenaufsichtsorganegesetz, §§ 1, 3, 5 | `LOO40025115`, `LOO40018968`, `LOO40018970` |
 | Salzburg | Parkgebührengesetz, §§ 1 bis 3 | `LSB40025911`, `LSB40006950`, `LSB40006951` |
@@ -49,14 +49,14 @@ Zitate (Wortlaut RIS):
 * **Die Höchstgrenzen gelten nur außerhalb von Kurzparkzonen.** In Kurzparkzonen kennt keines der gelesenen Landesgesetze eine Grenze für die Gemeinde (nur Oberösterreich für Fahrzeuge des Bundes und ähnliche: 20 Cent bis 1 Euro je halbe Stunde, `ooe_bund_im_rahmen`); `kurzparkzone_ohne_grenze`.
   Der Eintrag der Kärntner Zeile in der Steuerübersicht, die 0,90 Euro gälten für die Kurzparkzonengebühr, war falsch (`ktn_hoechstsatz`).
 * **Burgenland und Oberösterreich regeln die Abgabe nur in Kurzparkzonen**, Kärnten, Niederösterreich, Salzburg, Steiermark, Tirol und Vorarlberg auch außerhalb (`aussen_nicht_geregelt`). Die Steiermark und Tirol regeln die Höhe außerhalb von Kurzparkzonen, nicht in ihnen.
-* **Vorarlberg: Mindest- und Höchstsatz außerhalb von Kurzparkzonen seit 1. 1. 2026 1 Euro und 2,70 Euro je Stunde** (davor 0,90 und 2,50 Euro); eine Verlautbarung der indexierten Beträge (§ 4 Abs 3) wurde **nicht gefunden** (`vbg_stichtag_2026`).
-* **Oberösterreich: der Wortlaut nimmt Fahrzeuge der Gebietskörperschaften nicht aus** (§ 5 Abs 1 Z 1 bis 6), während § 17 Abs 3 Z 5 lit f FAG 2024 sie ausnimmt (außer Pkw) und § 3 Abs 1 für sie 20 Cent bis 1 Euro je halbe Stunde vorsieht. Das ist eine **Spannung**, deren Auflösung nicht geklärt ist (`ooe_befreiung_abweichung`).
+* **Vorarlberg: Mindest- und Höchstsatz außerhalb von Kurzparkzonen seit 1. 1. 2026 1 Euro und 2,70 Euro je Stunde** (davor, RIS-Fassungen 1. 6. 2022 bis 11. 12. 2025, 0,70 und 2 Euro; die Novelle LGBl. Nr. 79/2025 gilt nach der RIS-Fassung ab 14. 12. 2025, ihr § 9 setzt für die Tage bis 31. 12. 2025 0,90 und 2,50 Euro; das Jahresmodell nimmt die Fassung am 1. Jänner); eine Verlautbarung der indexierten Beträge (§ 4 Abs 3) wurde **nicht gefunden** (`vbg_stichtag_2026`).
+* **Oberösterreich: der Wortlaut nimmt Fahrzeuge der Gebietskörperschaften nicht aus** (§ 5 Abs 1 Z 1 bis 6), während § 17 Abs 3 Z 5 lit f FAG 2024 sie ausnimmt (außer Pkw) und § 3 Abs 1 für sie 20 Cent bis 1 Euro je halbe Stunde vorsieht. Das ist eine **Spannung**, deren Auflösung nicht geklärt ist (`ooe_befreiung_abweichung`); das Modell wendet für diese Fahrzeuge den Rahmen des § 3 Abs 1 an (`rahmenFuer`, `ooe_bund_abgabe`).
   Eine Verordnung der Landesregierung nach § 3 Abs 2 (Änderung nach dem VPI 2015 ab 20 vH) wurde nicht gefunden (Landesrecht und Landesgesetzblattsuche).
-* **Salzburg: Tagespauschale höchstens das Zwölffache von 0,70 Euro, also 8,40 Euro** (`sbg_tagespauschale`).
+* **Salzburg: Tagespauschale höchstens das Zwölffache des Höchstsatzes von 0,70 Euro, also 8,40 Euro, nur außerhalb von Kurzparkzonen** (`sbg_tagespauschale`, aus dem Rahmen ausgewiesen).
 
 **Annahmen:** (1) Beträge in Cent je Zeiteinheit: „angefangene halbe Stunde“ (Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol) oder „angefangene Stunde“ (Niederösterreich, Vorarlberg, dort gewählt; Niederösterreich lässt halbe oder ganze Stunden zu, hier ganze). Die Abgabe ist Satz mal Zahl der angefangenen Einheiten (Aufrundung, keine Rundung von Beträgen).
 (2) Die Befreiungen nach § 17 Abs 3 Z 5 FAG 2024 gelten in jeder Kurzparkzone in jedem Land außer der Fahrzeuge der Gebietskörperschaften in Oberösterreich (Wortlaut des § 5, Spannung). Außerhalb von Kurzparkzonen gelten die Befreiungen der Landesgesetze (Kärnten verweist auf die des FAG, Niederösterreich, Salzburg, Steiermark, Tirol und Vorarlberg nennen dieselben sieben Gruppen).
-(3) Der behauptete Befreiungsgrund und die Kennzeichnung sind **Eingaben**; das Modell prüft sie nicht. Einspurige Fahrzeuge sind nicht abgabepflichtig (alle Gesetze sprechen von „mehrspurigen“ Kraftfahrzeugen). (4) Die Fassung ist das Kalenderjahr; nur Vorarlberg hat vor 2026 andere Beträge.
+(3) Der behauptete Befreiungsgrund und die Kennzeichnung sind **Eingaben**; das Modell prüft sie nicht. Die Kennzeichnung ist nur bei Ärzten, ambulantem Pflegedienst und Parkausweis nach § 29b verlangt (`verlangtKennzeichnung`; die anderen Gruppen nennen den Wortlaut ohne Kennzeichnung). Einspurige Fahrzeuge sind nicht abgabepflichtig (alle Gesetze sprechen von „mehrspurigen“ Kraftfahrzeugen). (4) Die Fassung ist die am 1. Jänner des Kalenderjahres; nur Vorarlberg hat vor 2026 andere Beträge (unterjährige Änderung 2025: siehe Befund).
 
 ## Nicht modelliert
 
@@ -146,7 +146,7 @@ inductive Ergebnis where
   | anderesModul
   deriving DecidableEq, Repr
 
-/-- Der Rahmen je Land, Kalenderjahr und Ort (`none`: das Landesgesetz regelt diesen Ort nicht). Nur Vorarlberg hat vor 2026 andere Beträge (0,90 bis 2,50 Euro, § 9). -/
+/-- Der Rahmen je Land, Kalenderjahr (Fassung am 1. Jänner) und Ort (`none`: das Landesgesetz regelt diesen Ort nicht). Nur Vorarlberg hat vor 2026 andere Beträge: bis zur Novelle LGBl. Nr. 79/2025 (RIS-Fassungen 1. 6. 2022 bis 11. 12. 2025) mindestens 70 Cent und höchstens 2 Euro je Stunde; ab dem Inkrafttreten der Novelle (RIS-Fassung ab 14. 12. 2025) gilt § 9 mit 0,90 und 2,50 Euro bis 31. 12. 2025, danach 1 und 2,70 Euro. Das Modell nimmt die Fassung am 1. Jänner des Jahres: 2025 also 0,70 bis 2 Euro. Vor 2022 wurde die Fassung nicht gelesen. -/
 def rahmen (l : Land) (jahr : Nat) (o : Ort) : Option Rahmen :=
   match l, o with
   | .burgenland, .kurzparkzone => some ⟨.halbeStunde, 0, none⟩
@@ -164,7 +164,7 @@ def rahmen (l : Land) (jahr : Nat) (o : Ort) : Option Rahmen :=
   | .tirol, .kurzparkzone => some ⟨.halbeStunde, 0, none⟩
   | .tirol, .ausserhalb => some ⟨.halbeStunde, 0, some 110⟩
   | .vorarlberg, .kurzparkzone => some ⟨.stunde, 0, none⟩
-  | .vorarlberg, .ausserhalb => if jahr < 2026 then some ⟨.stunde, 90, some 250⟩ else some ⟨.stunde, 100, some 270⟩
+  | .vorarlberg, .ausserhalb => if jahr < 2026 then some ⟨.stunde, 70, some 200⟩ else some ⟨.stunde, 100, some 270⟩
   | .wien, _ => none
 
 /-- Ist die Gruppe in diesem Land an diesem Ort befreit? Oberösterreich nimmt Fahrzeuge der Gebietskörperschaften nicht aus (§ 5 Abs 1 Z 1 bis 6, Spannung zum FAG 2024). -/
@@ -180,7 +180,23 @@ def imRahmen (r : Rahmen) (satz : Nat) : Bool :=
 /-- Die Zahl der angefangenen Einheiten bei einer Parkdauer in Minuten (aufgerundet). -/
 def einheiten (e : Einheit) (minuten : Nat) : Nat := (minuten + e.minuten - 1) / e.minuten
 
-/-- Die Abgabe in Cent für einen Parkvorgang: Satz der Gemeinde je Einheit mal Zahl der angefangenen Einheiten, wenn der Satz im Rahmen liegt und keine Befreiung besteht. -/
+/-- Der Rahmen für Fahrzeuge des Bundes und ähnlicher Halter in Oberösterreich (§ 3 Abs 1): 20 Cent bis 1 Euro je halbe Stunde. -/
+def ooeBundRahmen : Rahmen := ⟨.halbeStunde, 20, some 100⟩
+
+/-- Verlangt die Befreiung eine Kennzeichnung? Ja bei Ärzten (Tafel nach § 24 Abs 5 StVO 1960), beim ambulanten Pflegedienst (Tafel nach § 24 Abs 5a) und bei Inhabern eines Parkausweises nach § 29b (Ausweis hinter der Windschutzscheibe); die übrigen Gruppen nennen das Gesetz ohne Kennzeichnung (§ 17 Abs 3 Z 5 lit a, b, f, g FAG 2024, Oö. § 5 Abs 1 Z 1, 2, 6). -/
+def verlangtKennzeichnung : Befreiung → Bool
+  | .arzt => true
+  | .pflegedienst => true
+  | .behindertenausweis => true
+  | _ => false
+
+/-- Der Rahmen für den Parkvorgang eines Fahrzeugs: In Oberösterreich gilt für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Pkw) der Rahmen des § 3 Abs 1 (20 Cent bis 1 Euro je halbe Stunde), sonst der Rahmen des Landes. Wo das Land den Ort nicht regelt, bleibt es bei `none`. -/
+def rahmenFuer (l : Land) (jahr : Nat) (o : Ort) (g : Option Befreiung) : Option Rahmen :=
+  match rahmen l jahr o with
+  | none => none
+  | some r => if l = .oberoesterreich ∧ g = some .gebietskoerperschaft then some ooeBundRahmen else some r
+
+/-- Die Abgabe in Cent für einen Parkvorgang: Satz der Gemeinde je Einheit mal Zahl der angefangenen Einheiten, wenn der Satz im Rahmen liegt und keine Befreiung besteht. Eine Befreiung, die eine Kennzeichnung verlangt, gilt nur bei gekennzeichnetem Fahrzeug. -/
 def abgabe (l : Land) (jahr : Nat) (o : Ort) (f : Fahrzeug) (satz minuten : Nat) : Ergebnis :=
   match l with
   | .wien => .anderesModul
@@ -188,17 +204,15 @@ def abgabe (l : Land) (jahr : Nat) (o : Ort) (f : Fahrzeug) (satz minuten : Nat)
     if f.mehrspurig = false then .nichtMehrspurig
     else
       match f.grund with
-      | some b => if befreit l b && f.gekennzeichnet then .befreit b else
-          match rahmen l jahr o with
+      | some b =>
+        if befreit l b && (f.gekennzeichnet || !verlangtKennzeichnung b) then .befreit b else
+          match rahmenFuer l jahr o f.grund with
           | none => .nichtGeregelt
           | some r => if imRahmen r satz then .betrag (satz * einheiten r.einheit minuten) else .satzUnzulaessig
       | none =>
-        match rahmen l jahr o with
+        match rahmenFuer l jahr o none with
         | none => .nichtGeregelt
         | some r => if imRahmen r satz then .betrag (satz * einheiten r.einheit minuten) else .satzUnzulaessig
-
-/-- Der Rahmen für Fahrzeuge des Bundes und ähnlicher Halter in Oberösterreich (§ 3 Abs 1): 20 Cent bis 1 Euro je halbe Stunde. -/
-def ooeBundRahmen : Rahmen := ⟨.halbeStunde, 20, some 100⟩
 
 /-- Ein Pkw, mehrspurig, ohne Befreiung. -/
 def pkw : Fahrzeug := ⟨true, none, false⟩
@@ -226,9 +240,10 @@ theorem aussen_hoechstsaetze :
 theorem aussen_nicht_geregelt :
     abgabe .burgenland 2027 .ausserhalb pkw 100 30 = .nichtGeregelt ∧ abgabe .oberoesterreich 2027 .ausserhalb pkw 100 30 = .nichtGeregelt := by decide
 
-/-- Vorarlberg: Außerhalb von Kurzparkzonen 2025 mindestens 0,90 und höchstens 2,50 Euro, ab 1. 1. 2026 1 und 2,70 Euro je Stunde (Gültigkeitsbeginn nach § 9 der Novelle). -/
+/-- Vorarlberg: Außerhalb von Kurzparkzonen am 1. 1. 2025 mindestens 0,70 und höchstens 2 Euro, ab 1. 1. 2026 1 und 2,70 Euro je Stunde (die Übergangsbestimmung § 9 mit 0,90 und 2,50 Euro gilt nur für die Tage vom Inkrafttreten der Novelle im Dezember 2025 bis 31. 12. 2025 und ist im Jahresmodell nicht abgebildet). -/
 theorem vbg_stichtag_2026 :
-    abgabe .vorarlberg 2025 .ausserhalb pkw 90 60 = .betrag 90 ∧ abgabe .vorarlberg 2025 .ausserhalb pkw 251 60 = .satzUnzulaessig ∧
+    abgabe .vorarlberg 2025 .ausserhalb pkw 70 60 = .betrag 70 ∧ abgabe .vorarlberg 2025 .ausserhalb pkw 201 60 = .satzUnzulaessig ∧
+    abgabe .vorarlberg 2025 .ausserhalb pkw 69 60 = .satzUnzulaessig ∧
     abgabe .vorarlberg 2026 .ausserhalb pkw 90 60 = .satzUnzulaessig ∧ abgabe .vorarlberg 2026 .ausserhalb pkw 100 60 = .betrag 100 ∧
     abgabe .vorarlberg 2026 .ausserhalb pkw 270 60 = .betrag 270 ∧ abgabe .vorarlberg 2027 .ausserhalb pkw 271 60 = .satzUnzulaessig := by decide
 
@@ -244,8 +259,20 @@ theorem vbg_beitraege_monoton :
   simp at ha hb
   omega
 
-/-- Salzburg: Die Tagespauschale darf höchstens das Zwölffache des Satzes von 0,70 Euro betragen: 8,40 Euro (Befund, Rechnung auf den Zahlen des Wortlauts). -/
-theorem sbg_tagespauschale : 12 * 70 = 840 := by decide
+/-- Salzburg § 1 Abs 3 zweiter Satz: Die Tagespauschale darf das Zwölffache des Höchstsatzes je halbe Stunde nicht überschreiten (nur außerhalb von Kurzparkzonen; ohne Höchstsatz keine Grenze). -/
+def sbgTagespauschaleHoechst (r : Rahmen) : Option Nat := r.max.map (12 * ·)
+
+/-- Salzburg: Aus dem Höchstsatz von 0,70 Euro je halbe Stunde folgt eine Tagespauschale von höchstens 8,40 Euro (Rechnung mit `sbgTagespauschaleHoechst` auf dem Rahmen von `rahmen`; die Höchstgrenze der Pauschale ist damit ausgewiesen, nicht unabhängig geprüft). -/
+theorem sbg_tagespauschale :
+    ∃ r, rahmen .salzburg 2027 .ausserhalb = some r ∧ sbgTagespauschaleHoechst r = some 840 :=
+  ⟨_, rfl, rfl⟩
+
+/-- Oberösterreich: Für Fahrzeuge des Bundes und ähnlicher Halter (ausgenommen Pkw) gilt der Rahmen von 20 Cent bis 1 Euro je halbe Stunde (§ 3 Abs 1), weil § 5 sie nicht befreit: Ein Satz von 1,01 Euro oder 19 Cent ist für sie unzulässig, für andere Fahrzeuge in der Kurzparkzone nicht. -/
+theorem ooe_bund_abgabe :
+    abgabe .oberoesterreich 2027 .kurzparkzone ⟨true, some .gebietskoerperschaft, false⟩ 100 60 = .betrag 200 ∧
+    abgabe .oberoesterreich 2027 .kurzparkzone ⟨true, some .gebietskoerperschaft, false⟩ 101 60 = .satzUnzulaessig ∧
+    abgabe .oberoesterreich 2027 .kurzparkzone ⟨true, some .gebietskoerperschaft, false⟩ 19 60 = .satzUnzulaessig ∧
+    abgabe .oberoesterreich 2027 .kurzparkzone pkw 101 60 = .betrag 202 := by decide
 
 /-- Oberösterreich: Für Fahrzeuge des Bundes und ähnlicher Halter 20 Cent bis 1 Euro je halbe Stunde. -/
 theorem ooe_bund_im_rahmen :
@@ -268,6 +295,13 @@ theorem befreit_zahlt_nichts (l : Land) (jahr : Nat) (o : Ort) (b : Befreiung) (
 theorem ungekennzeichnet_zahlt :
     abgabe .oberoesterreich 2027 .kurzparkzone ⟨true, some .behindertenausweis, false⟩ 100 60 = .betrag 200 ∧
     abgabe .oberoesterreich 2027 .kurzparkzone ⟨true, some .behindertenausweis, true⟩ 100 60 = .befreit .behindertenausweis := by decide
+
+/-- Die Kennzeichnung ist nur bei Ärzten, ambulantem Pflegedienst und Parkausweis nach § 29b verlangt: Ein Einsatzfahrzeug ist auch ohne Tafel befreit, ein Arzt ohne Tafel nicht. -/
+theorem kennzeichnung_nur_wo_verlangt :
+    abgabe .burgenland 2027 .kurzparkzone ⟨true, some .einsatz, false⟩ 100 60 = .befreit .einsatz ∧
+    abgabe .burgenland 2027 .kurzparkzone ⟨true, some .ausEinsteigenLaden, false⟩ 100 60 = .befreit .ausEinsteigenLaden ∧
+    abgabe .burgenland 2027 .kurzparkzone ⟨true, some .arzt, false⟩ 100 60 = .betrag 200 ∧
+    abgabe .burgenland 2027 .kurzparkzone ⟨true, some .pflegedienst, false⟩ 100 60 = .betrag 200 := by decide
 
 /-- Einspurige Fahrzeuge sind nicht abgabepflichtig. -/
 theorem einspurig_nicht_pflichtig (l : Land) (jahr : Nat) (o : Ort) (g : Option Befreiung) (k : Bool) (satz m : Nat) (h : l ≠ .wien) :

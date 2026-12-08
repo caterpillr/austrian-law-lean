@@ -38,22 +38,24 @@ Zur Vergnügungssteuer für **Veranstaltungen** (Eintrittsgeld) wurde im RIS kei
 
 ## Befunde
 
-* **Salzburg bemisst vom Preis einschließlich der Abgabe, die anderen Länder ohne Abgabe.** Bei gleichem Kartenpreis und gleichem Satz ist die Abgabe in Salzburg höher: bei 25 % und einem Kartenpreis von 10 Euro (ohne Umsatzsteuer, einschließlich der Abgabe) in Salzburg 2,50 Euro, in Burgenland, Kärnten, der Steiermark und Vorarlberg 2 Euro (`karte_gleicher_preis`).
+* **Salzburg bemisst vom Preis einschließlich der Abgabe, die anderen Länder ohne Abgabe.** Bei gleichem Kartenpreis und gleichem Satz ist die Abgabe in Salzburg höher: bei 25 % und einem Kartenpreis von 10 Euro (einschließlich der Abgabe; die Umsatzsteuer ist, wo das Gesetz sie ausnimmt, nicht darin gerechnet) in Salzburg 2,50 Euro, in Burgenland, Kärnten, der Steiermark und Vorarlberg 2 Euro (`karte_gleicher_preis`).
   Das Höchstausmaß von 25 % vom Preis mit Abgabe entspricht einem Satz von 33,3 % der Bemessungsgrundlage ohne Abgabe und liegt damit über dem Höchstausmaß von 25 % des Eintrittsgeldes „mit Ausschluss der Abgabe“ nach § 17 Abs 3 Z 1 FAG 2024 (`sbg_ueber_fag`). **Spannung zwischen Landesgesetz und FAG, nicht geklärt;** das Modell folgt dem Landesgesetz und weist die Spannung aus.
+* **Umsatzsteuer: Ausdrücklich außer Betracht bleibt sie nur in Kärnten (§ 5 Abs 1), der Steiermark (§ 4 Abs 1) und Salzburg (§ 10 Abs 4).** Burgenland (§ 7: Eintrittspreis „ausschließlich Lustbarkeitsabgabe, Opferfürsorgezuschlag, Aufführungsentgelte für Musik“) und Vorarlberg (§ 6 Abs 2: „ausschließlich der Vergnügungssteuer selbst“) nennen die Umsatzsteuer nicht; der gelesene Wortlaut sagt dort nicht, ob sie zum Eintrittsgeld zählt (**nicht geklärt**). Das FAG 2024 nennt nur den Ausschluss der Abgabe. Die Grundlage ist im Modell Eingabe; wer sie berechnet, muss das für Burgenland und Vorarlberg selbst klären.
 * **Vorarlberg: Das Landesgesetz nennt keinen Höchstsatz in Hundertteilen;** die Gemeinde „setzt die Höhe fest“ (§ 1 Abs 3). Das Modell verwendet nur den Rahmen des FAG 2024 (25 %, Film 10 % des Eintrittsgeldes ohne Abgabe; `rahmen_quelle`); der Pauschalrahmen des Landesgesetzes (700 und 1.000 Euro) betrifft nur Wettterminals und Glücksspielgeräte, nicht modelliert.
 * **Befreiungen: Burgenland zählt Befreiungen im Gesetz auf, Kärnten, Salzburg (Abs 2), die Steiermark und (nach § 1 Abs 3, Lesart) Vorarlberg überlassen sie der Gemeinde.** Gesetzlich befreit sind Theater mit regelmäßigen Zuschüssen (alle fünf Länder) und GSpG-Ausspielungen der Konzessionäre (Burgenland, Kärnten, Salzburg, Vorarlberg; in der Steiermark nur die Theater, § 1 Abs 4) (`theater_befreit`, `gspg_befreit`, `unterricht_befreiung`).
 * **Kärnten und Steiermark: Die Pauschalbeträge sind Gesetzeswerte, die eine Verordnung der Landesregierung nach dem Verbraucherpreisindex neu festsetzen kann.** Eine solche Verordnung (Kärnten § 5 Abs 9, Steiermark § 4 Abs 7) wurde **nicht gefunden**; die Beträge 510/339 Euro und 440/300 Euro sind Grundbeträge nach dem Gesetzestext, nicht geprüft als geltende Werte (`pauschal_rahmen`).
-* **Burgenland: Freikarten und verbilligte Karten werden zum normalen Preis besteuert (§ 8 Abs 4); Salzburg nimmt Freikarten bis 25 % (Beruf, öffentliche Aufgabe) und sonstige bis 5 %, höchstens 50 Stück, aus der Bemessung** (`freikarten_beispiele`). Die Regel für Kärnten, Steiermark und Vorarlberg steht in den gelesenen Bestimmungen **nicht**; das Modell gibt dort kein Ergebnis.
+* **Burgenland: Freikarten und verbilligte Karten werden zum normalen Preis besteuert (§ 8 Abs 4); Salzburg nimmt Freikarten bis 25 % (Beruf, öffentliche Aufgabe) und sonstige bis 5 %, höchstens 50 Stück, aus der Bemessung** (`freikarten_beispiele`). Vorarlberg (§ 6 Abs 5) lässt unentgeltlich ausgegebene Eintrittskarten „auf Antrag“ unberücksichtigt, wenn sie als solche kenntlich gemacht sind und die Unentgeltlichkeit nachgewiesen ist, und besteuert verbilligte Karten nach dem aufgedruckten Preis, ohne Zahlenmaß wie Salzburg; Antrag und Nachweis sind nicht modelliert (`kartenInBemessung` gibt dort kein Ergebnis). Für Kärnten und Steiermark steht in den gelesenen Bestimmungen (Kärnten §§ 2, 5, Steiermark §§ 3, 4) keine Regel.
 * **Niederösterreich, Oberösterreich und Tirol: für Veranstaltungen kein Landesgesetz gefunden.** In Oberösterreich regelt das Lustbarkeitsabgabengesetz 2015 nur Spielapparate und Wettterminals und beendet die Verpflichtung für Veranstaltungs-Lustbarkeiten nach dem Gesetz von 1979 (§ 3 Abs 3); das Tiroler Vergnügungssteuergesetz 2017 erfasst nur Spielautomaten und Wettterminals; für Niederösterreich wurde nichts gefunden. **Nicht gefunden, nicht „gibt es nicht“;** der Rahmen des FAG 2024 besteht dennoch (`nicht_gefunden`).
 
-**Annahmen:** (1) Beträge in Cent; die Gemeinde gibt den Hundertsatz in ganzen Hundertteilen ein (die gebrochenen Hundertteile sind nicht modelliert, nur Burgenland verlangt ausdrücklich „volle Hundertteile“). (2) Die Bemessungsgrundlage ist **Eingabe**: der Eintrittspreis ohne Umsatzsteuer, in Salzburg einschließlich, sonst ohne die Abgabe (`Bemessung`); `abgabeAusKartenpreis` rechnet einen Kartenpreis ohne Umsatzsteuer, aber einschließlich der Abgabe auf die Grundlage um (Lesart: Die Abgabe ist im Kartenpreis enthalten).
+**Annahmen:** (1) Beträge in Cent; die Gemeinde gibt den Hundertsatz in ganzen Hundertteilen ein (die gebrochenen Hundertteile sind nicht modelliert, nur Burgenland verlangt ausdrücklich „volle Hundertteile“). (2) Die Bemessungsgrundlage ist **Eingabe**: der Eintrittspreis, in Salzburg einschließlich, sonst ohne die Abgabe (`Bemessung`); die Umsatzsteuer bleibt nur in Kärnten, der Steiermark und Salzburg ausdrücklich außer Betracht (siehe Befund). `abgabeAusKartenpreis` rechnet einen Kartenpreis einschließlich der Abgabe auf die Grundlage um (Lesart: Die Abgabe ist im Kartenpreis enthalten); sie rundet zweimal ab (Grundlage, dann Abgabe), sodass Grundlage und Abgabe zusammen um bis zu 2 Cent unter dem Kartenpreis liegen können (`kartenpreis_rundung`, Befund, kein Wortlaut).
+(2a) Die Flächenabgabe im Freien ist die Hälfte des Betrags, abgerundet; der Wortlaut regelt weder die Rundung noch, ob der Satz oder der Betrag halbiert wird (Burgenland § 10 Abs 3: „für Veranstaltungen im Freien die Hälfte“; Salzburg § 18 Abs 1: „für die im Freien gelegenen Teile mit der Hälfte dieses Satzes“, das Modell kennt nur ganz im Freien oder ganz im Raum).
 (3) Abrundung auf ganze Cent, in Salzburg auf 10 Cent nach § 7 Abs 4 (je Veranstaltung gerechnet, das Gesetz rundet die Abgabensumme). (4) Ein Hundertsatz der Gemeinde über dem Rahmen ist unzulässig. (5) „Film“ meint die Filmvorführung nach dem jeweiligen Gesetz (Salzburg § 2 Abs 2 Z 8, Videofilme gehören nicht dazu).
 (6) Die Zuordnung einer Veranstaltung zu einem Befreiungsgrund ist Eingabe.
 
 ## Nicht modelliert
 
 * Automaten, Spielapparate, Musikautomaten, Wettterminals und Geldspielapparate (AP 119; Kärnten § 5 Abs 4 bis 6a, Salzburg § 17, Steiermark § 4 Abs 5, Vorarlberg § 6 Abs 1).
-* Burgenland § 10 Abs 5 und Salzburg § 15 (Hundertteile der Bruttoeinnahmen, Roheinnahmen ohne Umsatzsteuer), Salzburg § 18 Abs 3 (vier Stunden als eine Veranstaltung), Kärnten § 5 Abs 3 (Pauschbetrag bei fehlendem Eintrittsgeld, nur Obergrenze modelliert).
+* Burgenland § 10 Abs 1 (Pauschalabgabe für Volksbelustigungen: „das Zwanzigfache des Einzelpreises oder Einsatzes“ je Tag) und Salzburg § 16 (Bauschabgabe täglich bis zum Zwanzigfachen des Einzelpreises), Burgenland § 10 Abs 5 und Salzburg § 15 (Hundertteile der Bruttoeinnahmen, Roheinnahmen ohne Umsatzsteuer), Salzburg § 18 Abs 3 (vier Stunden als eine Veranstaltung), Kärnten § 5 Abs 3 (Pauschbetrag bei fehlendem Eintrittsgeld, nur Obergrenze modelliert).
 * Fälligkeit, Anmeldung, Sicherheitsleistung, Abgabenerklärung, Verwaltungsstrafen, Vereinbarungen nach Burgenland § 6 Abs 3, die Zuordnung nach Salzburg § 4 Abs 2 (Kartensteuer oder Bauschabgabe).
 * Das Eintrittsgeld bei Speisen und Getränken im Entgelt (Salzburg § 10 Abs 2, Vorarlberg § 6 Abs 2), Sonderzahlungen, Programme und Kataloge, Wiener Vergnügungssteuergesetz 2005.
 
@@ -75,9 +77,9 @@ inductive Rahmenquelle where
 
 /-- Die Bemessungsgrundlage der Kartensteuer. -/
 inductive Bemessung where
-  /-- Eintrittspreis ohne die Abgabe (und ohne Umsatzsteuer): Burgenland, Kärnten, Steiermark, Vorarlberg. -/
+  /-- Eintrittspreis ohne die Abgabe: Burgenland, Kärnten, Steiermark, Vorarlberg (Umsatzsteuer: Kärnten und Steiermark nehmen sie aus, Burgenland und Vorarlberg nennen sie nicht). -/
   | ohneAbgabe
-  /-- Preis einschließlich der Abgabe (ohne Umsatzsteuer): Salzburg. -/
+  /-- Preis einschließlich der Abgabe (die Umsatzsteuer zählt nicht zur Bemessungsgrundlage, § 10 Abs 4): Salzburg. -/
   | mitAbgabe
   deriving DecidableEq, Repr
 
@@ -166,13 +168,13 @@ def kartenabgabe (l : Land) (grundlageCent satz : Nat) : Nat :=
   | .salzburg => runde10 (grundlageCent * satz / 100)
   | _ => grundlageCent * satz / 100
 
-/-- Die Grundlage aus einem Kartenpreis (ohne Umsatzsteuer, einschließlich der Abgabe): in Salzburg der Preis selbst, sonst der Preis ohne die Abgabe `p = preis · 100 / (100 + satz)` (abgerundet). Lesart: Die Abgabe ist im Kartenpreis enthalten. -/
+/-- Die Grundlage aus einem Kartenpreis (einschließlich der Abgabe): in Salzburg der Preis selbst, sonst der Preis ohne die Abgabe `p = preis · 100 / (100 + satz)` (abgerundet). Lesart: Die Abgabe ist im Kartenpreis enthalten; die Umsatzsteuer ist, wo das Gesetz sie ausnimmt, nicht im Preis gerechnet. -/
 def grundlageAusKartenpreis (l : Land) (preisCent satz : Nat) : Nat :=
   match bemessung l with
   | .mitAbgabe => preisCent
   | .ohneAbgabe => preisCent * 100 / (100 + satz)
 
-/-- Die Kartensteuer aus einem Kartenpreis (ohne Umsatzsteuer, einschließlich der Abgabe). -/
+/-- Die Kartensteuer aus einem Kartenpreis (einschließlich der Abgabe): doppelt abgerundet (Grundlage, dann Abgabe; Salzburg zuletzt auf 10 Cent gerundet), Grundlage und Abgabe zusammen können daher bis zu 2 Cent unter dem Preis liegen (`kartenpreis_rundung`). -/
 def abgabeAusKartenpreis (l : Land) (preisCent satz : Nat) : Nat :=
   kartenabgabe l (grundlageAusKartenpreis l preisCent satz) satz
 
@@ -218,7 +220,7 @@ def flaechenabgabe (l : Land) (m2 : Nat) (imFreien : Bool) (satz : Nat) : Option
       some (if l = .salzburg then runde10 h else h)
     else none
 
-/-- Die Zahl der Karten in der Bemessung nach dem Umgang mit Freikarten: Burgenland zählt alle (§ 8 Abs 4), Salzburg lässt Berufs- und öffentliche-Aufgaben-Freikarten bis 25 % und sonstige bis 5 %, höchstens 50 Stück, aus; sonst nicht gelesen (`none`). -/
+/-- Die Zahl der Karten in der Bemessung nach dem Umgang mit Freikarten: Burgenland zählt alle (§ 8 Abs 4), Salzburg lässt Berufs- und öffentliche-Aufgaben-Freikarten bis 25 % und sonstige bis 5 %, höchstens 50 Stück, aus; Vorarlberg lässt unentgeltliche Karten auf Antrag und Nachweis aus (§ 6 Abs 5, kein Zahlenmaß, nicht modelliert: `none`); Kärnten und Steiermark: keine Regel in den gelesenen Bestimmungen (`none`). -/
 def kartenInBemessung (l : Land) (ausgegeben berufsFrei sonstFrei : Nat) : Option Nat :=
   match l with
   | .burgenland => some ausgegeben
@@ -227,21 +229,28 @@ def kartenInBemessung (l : Land) (ausgegeben berufsFrei sonstFrei : Nat) : Optio
 
 /-! ## Sätze -/
 
-/-- Burgenland, Kärnten, Salzburg, Steiermark und Vorarlberg: Höchstsatz 25 Hundertteile, bei Film 10; ein Hundertteil mehr ist unzulässig, die Grenze selbst zulässig (Grenzfall). -/
-theorem hoechstsaetze_grenzen (l : Land) (h : gelesen l = true) :
-    hoechstProzent l false = some 25 ∧ hoechstProzent l true = some 10 := by
-  simp [hoechstProzent, h]
+/-- Burgenland, Kärnten, Salzburg, Steiermark und Vorarlberg: Höchstsatz 25 Hundertteile, bei Film 10; ein Hundertteil mehr ist unzulässig, die Grenze selbst zulässig (Grenzfall, für die Abgabe einer nicht befreiten Veranstaltung). Der erste Teil ist ein Definitionssatz (ausgewiesen). -/
+theorem hoechstsaetze_grenzen (l : Land) (h : gelesen l = true) (g : Nat) :
+    (hoechstProzent l false = some 25 ∧ hoechstProzent l true = some 10) ∧
+    abgabe l ⟨false, none, false⟩ g 25 = .betrag (kartenabgabe l g 25) ∧ abgabe l ⟨false, none, false⟩ g 26 = .satzUnzulaessig ∧
+    abgabe l ⟨true, none, false⟩ g 10 = .betrag (kartenabgabe l g 10) ∧ abgabe l ⟨true, none, false⟩ g 11 = .satzUnzulaessig := by
+  simp [hoechstProzent, abgabe, befreit, h]
 
 /-- Beispiel: Burgenland, Kartensteuer 25 Hundertteile von 10 Euro: 2,50 Euro; 26 Hundertteile sind unzulässig; Film 10 zulässig, 11 unzulässig. -/
 theorem burgenland_beispiel :
     abgabe .burgenland ⟨false, none, false⟩ 1000 25 = .betrag 250 ∧ abgabe .burgenland ⟨false, none, false⟩ 1000 26 = .satzUnzulaessig ∧
     abgabe .burgenland ⟨true, none, false⟩ 1000 10 = .betrag 100 ∧ abgabe .burgenland ⟨true, none, false⟩ 1000 11 = .satzUnzulaessig := by decide
 
-/-- Salzburg bemisst vom Preis mit Abgabe, die anderen Länder ohne: bei gleichem Kartenpreis (10 Euro ohne Umsatzsteuer, mit Abgabe) und 25 Hundertteilen beträgt die Abgabe in Salzburg 2,50 Euro, im Burgenland, in Kärnten, der Steiermark und Vorarlberg 2 Euro. Das ist ein Befund über die Bemessung, kein Definitionssatz. -/
+/-- Salzburg bemisst vom Preis mit Abgabe, die anderen Länder ohne: bei gleichem Kartenpreis (10 Euro, mit Abgabe) und 25 Hundertteilen beträgt die Abgabe in Salzburg 2,50 Euro, im Burgenland, in Kärnten, der Steiermark und Vorarlberg 2 Euro. Das ist ein Befund über die Bemessung, kein Definitionssatz. -/
 theorem karte_gleicher_preis :
     abgabeAusKartenpreis .salzburg 1000 25 = 250 ∧ abgabeAusKartenpreis .burgenland 1000 25 = 200 ∧
     abgabeAusKartenpreis .kaernten 1000 25 = 200 ∧ abgabeAusKartenpreis .steiermark 1000 25 = 200 ∧
     abgabeAusKartenpreis .vorarlberg 1000 25 = 200 := by decide
+
+/-- Befund (Rundung, kein Wortlaut): `abgabeAusKartenpreis` rundet zweimal ab. Beim Kartenpreis 9,01 Euro und 25 Hundertteilen sind die Grundlage 7,20 und die Abgabe 1,80 Euro, zusammen 9 Euro; bei einem Preis von 0,35 Euro und 3 Hundertteilen sind es 0,33 Euro und 0 Cent, zwei Cent weniger als der Preis (die Abgabe nach der Formel `preis · satz / (100 + satz)` wäre 1 Cent). -/
+theorem kartenpreis_rundung :
+    grundlageAusKartenpreis .burgenland 901 25 = 720 ∧ abgabeAusKartenpreis .burgenland 901 25 = 180 ∧
+    grundlageAusKartenpreis .burgenland 35 3 = 33 ∧ abgabeAusKartenpreis .burgenland 35 3 = 0 := by decide
 
 /-- Befund (Spannung, nicht geklärt): 25 Hundertteile des Preises mit Abgabe sind in Salzburg ein Drittel der Grundlage ohne Abgabe und damit mehr als die 25 Hundertteile des FAG 2024 („mit Ausschluss der Abgabe“). Beispiel ohne Rundung: Kartenpreis 75 Euro mit Abgabe, Abgabe 18,75 Euro, Grundlage ohne Abgabe 56,25 Euro, 25 Hundertteile davon sind 14,06 Euro, weniger als 18,75 Euro. -/
 theorem sbg_ueber_fag : 7500 * 25 / 100 = 1875 ∧ 7500 - 1875 = 5625 ∧ 1875 * 3 = 5625 ∧ 5625 * 25 / 100 = 1406 ∧ 1406 < 1875 := by decide
