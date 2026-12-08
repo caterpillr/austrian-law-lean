@@ -9,7 +9,7 @@
 # --new-version und veröffentlicht trotzdem. Dieses Skript lehnt --dry-run deshalb ab. Zum Testen:
 # `npx aixiv publish --dry-run --source ARCHIV --category cs.LO` ohne --new-version.
 #
-# Das Archiv enthält oesterreichisches-recht-in-lean4.tex und zahlen.tex (keine Bibliographiedatei, die Zitate
+# Das Archiv enthält oesterreichisches-recht-in-lean4.tex, zahlen.tex und haftungsausschluss.tex (keine Bibliographiedatei, die Zitate
 # stehen in den Fußnoten). Die Zusammenfassung geht als reiner Text mit, die Zahlenmakros werden dafür
 # eingesetzt; sonst übernimmt aiXiv den LaTeX-Quelltext. Sitzungen werden nie angehängt.
 set -euo pipefail
@@ -20,7 +20,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir "$work/src"
-cp "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" "$work/src/"
+cp "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" "$here/haftungsausschluss.tex" "$work/src/"
 tar czf "$work/source.tar.gz" -C "$work/src" .
 python3 - "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" > "$work/abstract.txt" <<'EOF'
 import re, sys
