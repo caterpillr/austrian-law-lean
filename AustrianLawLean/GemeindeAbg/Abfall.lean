@@ -5,7 +5,7 @@ import AustrianLawLean.GemeindeAbg.Kanal
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit `ris.py gesetz ... --land ... --datum 2026-12-07`). Die Fassung ab 1. Jänner 2027
 (Abruf mit `--datum 2027-01-01`, Textvergleich je Gesetz) ist bei den gelesenen Abfallgesetzen gleich bis auf eine Umordnung im Burgenländischen Abfallwirtschaftsgesetz (kein Zahlenunterschied).
-Rechtsgrundlage ist § 17 Abs 3 Z 4 FAG 2024 (Gebühren für die Benützung von Gemeindeeinrichtungen bis zum doppelten Jahreserfordernis). Das Landesgesetz setzt den Rahmen
+Rechtsgrundlage ist § 17 Abs 3 Z 4 FAG 2024 (Gebühren für die Benützung von Gemeindeeinrichtungen bis zum doppelten Jahreserfordernis, vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung). Das Landesgesetz setzt den Rahmen
 (Gebührenarten, Grundgebühr und mengenabhängige Gebühr, Deckel), die **Gemeinde setzt Tarif und Grundbetrag durch Verordnung (Abfuhrordnung, Abfallgebührenordnung) fest**; die Sätze sind Eingaben.
 Typen `Pruefung`, `Land` aus `GemeindeAbg.Kanal`.
 
@@ -22,18 +22,19 @@ Typen `Pruefung`, `Land` aus `GemeindeAbg.Kanal`.
 | Wien | Abfallwirtschaftsgesetz §§ 34, 36 | `LWI40002712`, `LWI40013912` |
 
 Zitate (Wortlaut RIS):
-* **Burgenland, §§ 64, 66 (`LBG40020635`, `LBG40000616`):** Die Beiträge für die Abfallbewirtschaftung setzt der Verband fest: „Die Höhe der Beiträge ist vom Verband […] in einer Tarifverordnung festzusetzen.“ Für die Benützung von Gemeindeeinrichtungen (Sammelstelle, Behandlungsanlage): „Das Entgelt darf jenes Ausmaß nicht übersteigen, welches bundesgesetzlich als Höchstgrenze für die Bemessung der Gebühr gilt.“
+* **Burgenland, §§ 64, 66 (`LBG40020635`, `LBG40000616`):** Die Beiträge für die Abfallbewirtschaftung setzt der Verband fest: „Die Höhe der Beiträge ist vom Verband […] in einer Tarifverordnung festzusetzen.“ Sie sind so festzulegen, „daß der mutmaßliche Jahresertrag das jährliche Erfordernis“ für die Aufgaben des Verbandes „nicht übersteigt“ (§ 64 Abs 3); „Die Tarifeinnahmen dürfen insgesamt jene Kosten, die dem Verband bei einer sparsamen, wirtschaftlichen und zweckmäßigen Führung seiner Aufgaben erwachsen, nicht übersteigen.“ (§ 64 Abs 7). Für die Benützung von Gemeindeeinrichtungen (Sammelstelle, Behandlungsanlage): „Das Entgelt darf jenes Ausmaß nicht übersteigen, welches bundesgesetzlich als Höchstgrenze für die Bemessung der Gebühr gilt.“
 * **Kärnten, §§ 56, 57 (`LKT40015052`, `LKT40004153`):** „Die Abfallgebühren umfassen den durch die Entsorgung und die Umweltberatung entstehenden Aufwand.“ „Werden die Abfallgebühren geteilt nach der Bereitstellungsgebühr und nach der Entsorgungsgebühr ausgeschrieben, hat das Gebührenaufkommen aus der Entsorgungsgebühr mindestens 50 v. H. des gesamten jährlichen Aufkommens an Abfallgebühren zu betragen.“
   „Erfolgt die Berechnung der Entsorgungsgebühr nicht nach der Masse des entsorgten Abfalls, hat die Gemeinde in der Abfuhrordnung vorzusehen, dass die Eigentümer eines bebauten Grundstückes, sofern dieses zumindest drei Monate ununterbrochen unbewohnt ist, spätestens nach dem Ablauf des dritten Monats lediglich die Bereitstellungsgebühr zu entrichten haben.“ Einen Faktor („doppeltes Jahreserfordernis“) nennt § 56 nicht.
 * **Niederösterreich, § 24 (`LNO40062560`):** „Der voraussichtliche Jahresertrag der Abfallwirtschaftsgebühr und die Summe der Erträgnisse aus der Erfassung und Behandlung von Abfällen dürfen den voraussichtlichen doppelten Jahresaufwand der Abfallwirtschaft nicht überschreiten.“
   Behandlungsanteil: „Bei Verwendung von Müllbehältern für eine wiederkehrende Benützung (Tonnen) ist die Grundgebühr für einen Müllbehälter mit der Anzahl der aufgestellten Müllbehälter und mit der Zahl der Abfuhrtermine oder mit der Zahl der tatsächlichen Abfuhren zu vervielfachen.“ „Bei Verwendung von Müllbehältern für eine einmalige Benützung (Säcke) ist die Grundgebühr mit der Zahl der jährlich zugeteilten Müllbehälter zu vervielfachen.“
 * **Oberösterreich, § 18 (`LOO40022859`):** „Die Abfallgebühr setzt sich zusammen aus 1. dem Abfallsammlungsbeitrag (Abs. 2), 2. dem Abfallwirtschaftsbeitrag (Abs. 3) und 3. dem Abfallbehandlungsbeitrag (Abs. 4).“ Abs 9: „Die Gemeinden haben die Abfallgebühr in der Abfallgebührenordnung gemäß § 17 Finanzausgleichsgesetz 2017, BGBl. I Nr. 116/2016, in der Fassung des Bundesgesetzes BGBl. I Nr. 29/2021 und der Kundmachung BGBl. I Nr. 32/2021, festzusetzen.“ Das Landesgesetz nennt selbst keinen Faktor.
 * **Salzburg, §§ 18, 19 (`LSB40020663`, `LSB40020664`):** „Die Tarife für die Abfallwirtschaftsgebühr sind so festzusetzen, dass das für das Kalenderjahr zu erwartende Aufkommen an Abfallwirtschaftsgebühren das zu erwartende Jahreserfordernis für folgende Leistungen nicht mehr überschreitet, als sich aus einer auf Grund des § 7 Abs. 5 des Finanz-Verfassungsgesetzes 1948 erlassenen bundesgesetzlichen Ermächtigung ergibt“ (Abs 3).
+  § 19 Abs 4: „Mit dem Gesamtaufkommen an Bereitstellungsgebühren dürfen höchstens 70 % des zu erwartenden Jahreserfordernisses bedeckt werden.“
   „Für Liegenschaftseigentümer, die gemäß § 12 Abs 5 von der Pflicht zur Teilnahme an der Erfassung durch die Gemeinde befreit sind, hat die Gemeinde die Höhe der zu entrichtenden Gebühren mit mindestens 20 % und höchstens 40 % der sich ohne Befreiung ergebenden Abfallwirtschaftsgebühr und allfälligen Zusatzgebühr festzusetzen.“ (Abs 7)
 * **Steiermark, § 13 (`LST40032762`):** „Die Höhe der Gebühr ist in der Abfuhrordnung der Gemeinde getrennt für die Bereitstellung der Einrichtung und für die Möglichkeit ihrer Benützung (Grundgebühr) und für die tatsächliche Inanspruchnahme der Einrichtungen (variable Gebühr) festzulegen.“ „Die Gebühr […] kann bis zu einem Ausmaß festgelegt werden, bei dem der voraussichtliche Jahresertrag der Gebühr das doppelte Jahreserfordernis für den Betrieb und Erhaltung der Einrichtungen und Anlagen gemäß Abs. 1 nicht übersteigt.“
 * **Tirol, §§ 2, 3 (`LTI40051380`, `LTI12003348`):** „Die Abfallgebühren dürfen höchstens so hoch festgesetzt werden, dass das zu erwartende Aufkommen an Abfallgebühren das doppelte Jahreserfordernis nicht übersteigt.“ „Die Abfallgebühren sind als Grundgebühr und als weitere Gebühr zu erheben.“
 * **Vorarlberg, § 17 (`LVB40006911`):** „Das zu erwartende Aufkommen an Abfallgebühren darf das doppelte Jahreserfordernis nicht übersteigen.“ „Erlöse aus der Verwertung sowie Beiträge Dritter sind zu berücksichtigen.“ Die Kosten der Bereitstellung, der Verwaltung und sonstige nicht mengenabhängig verrechenbare Kosten sind „im Verhältnis zu den bei den Gebührenschuldnern üblicherweise anfallenden Abfallvolumen oder -massen aufzuteilen (Grundgebühr)“, die übrigen Kosten nach Volumen oder Masse (mengenabhängige Gebühr).
-* **Wien, §§ 34, 36 (`LWI40002712`, `LWI40013912`):** „Der mutmaßliche Jahresertrag dieser Abgabe darf das doppelte Jahreserfordernis für die Erhaltung und den Betrieb der benützten Einrichtungen sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der Einrichtungen entsprechenden Lebensdauer nicht übersteigen.“
+* **Wien, §§ 34, 36 (`LWI40002712`, `LWI40013912`):** „Der mutmaßliche Jahresertrag dieser Abgabe darf das doppelte Jahreserfordernis für die Erhaltung und den Betrieb der benützten Einrichtungen sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der Einrichtungen entsprechenden Lebensdauer nicht übersteigen.“ § 34 Abs 2: „Die Ermächtigung nach Abs. 1 ist nur anwendbar, sofern die auf Basis des § 7 Abs. 5 des Finanz-Verfassungsgesetzes 1948 […] bundesgesetzlich bestehende Ermächtigung […] entfällt oder eingeschränkt wird.“
   Jahresabgabe im Umleersystem: Anzahl der Sammelbehälter mal Anzahl der Entleerungen mal Grundbetrag mal Fassungsvermögen in Kubikmeter; „für Sammelbehälter mit 120 Liter bzw. 0,12 Kubikmeter Fassungsvermögen ein fiktives Fassungsvermögen von 110 Litern bzw. 0,11 Kubikmetern und für Sammelbehälter mit 240 Liter bzw. 0,24 Kubikmeter Fassungsvermögen ein fiktives Fassungsvermögen von 220 Litern bzw. 0,22 Kubikmetern anzunehmen“. Der Grundbetrag ist „durch Verordnung des Gemeinderates festzusetzen“.
 
 ## Rechtsprechung
@@ -42,9 +43,10 @@ Zitate (Wortlaut RIS):
 
 ## Befunde
 
-* **Der Faktor 2 steht nicht in allen Landesgesetzen.** Ausdrücklich: Niederösterreich, Steiermark, Tirol, Vorarlberg, Wien; Salzburg verweist auf die bundesgesetzliche Ermächtigung, ohne den Faktor zu nennen; Kärnten nennt nur den Aufwand und den Mindestanteil der Entsorgungsgebühr; Oberösterreich verweist für die Abfallgebührenordnung auf § 17 FAG 2017; Burgenland: Beiträge des Verbandes, die Gemeinde nur für Sammelstellen und Behandlungsanlagen (`deckel`, `faktor_nicht_ueberall`).
+* **Der Faktor 2 steht nicht in allen Landesgesetzen.** Ausdrücklich: Niederösterreich, Steiermark, Tirol, Vorarlberg; Wien nennt ihn ebenfalls, die Landesermächtigung ist aber nach § 34 Abs 2 nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (`doppeltNachrangig`); Salzburg verweist auf die bundesgesetzliche Ermächtigung, ohne den Faktor zu nennen; Kärnten nennt nur den Aufwand und den Mindestanteil der Entsorgungsgebühr; Oberösterreich verweist für die Abfallgebührenordnung auf § 17 FAG 2017; Burgenland: **Beiträge des Verbandes nur bis zur Kostendeckung (Faktor 1, § 64 Abs 3 und 7)**, die Gemeinde nur für Sammelstellen und Behandlungsanlagen mit der bundesgesetzlichen Höchstgrenze (`deckel`, `faktor_nicht_ueberall`).
+* **Niederösterreich: Die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung ist gedeckelt** (§ 24), nicht die Gebühr allein; `aufkommenPruefen` erwartet dort die Summe beider als `aufkommen`.
 * **Oberösterreich: veralteter Verweis.** § 18 Abs 9 verweist auf § 17 des Finanzausgleichsgesetzes 2017 in der Fassung 2021; die Ermächtigung steht heute in § 17 Abs 3 Z 4 FAG 2024. Ob der Verweis dynamisch auf das aktuelle FAG zu lesen ist, ist offen (Issue-Kandidat, in der Paketdatei unter `offen`).
-* **Salzburg: Wer von der Teilnahme befreit ist, zahlt 20 bis 40 vH** (`sbg_befreite`); **Kärnten: unbewohnte Grundstücke zahlen nach drei Monaten nur die Bereitstellungsgebühr**, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird (`ktn_unbewohnt`).
+* **Salzburg: Wer von der Teilnahme befreit ist, zahlt 20 bis 40 vH** (`sbg_befreite`); **bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 vH des Jahreserfordernisses** (`sbgBereitstellung`, § 19 Abs 4); **Kärnten: unbewohnte Grundstücke zahlen nach drei Monaten nur die Bereitstellungsgebühr**, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird (`ktn_unbewohnt`).
 * **Wien: fiktives Fassungsvermögen 110 und 220 Liter** für 120- und 240-Liter-Behälter (`wien_fiktiv`); der Grundbetrag steht in einer Verordnung des Gemeinderates, die im RIS nicht gefunden wurde.
 
 **Annahmen:** (1) Beträge in Cent, Mengen in Litern und Stück, abgerundet (keine Rundung im Wortlaut). (2) `Gebuehr` fasst die Gebühr in einen Grundteil und einen mengenabhängigen Teil; Oberösterreich (drei Beiträge) und Burgenland (Verbandsbeiträge) sind nicht in diese Teile zerlegt. (3) Die Zeit der Gebührenpflicht und Aliquotierung im Jahr ist nicht modelliert. (4) Das Jahreserfordernis wird als Eingabe nach Abzug von Erlösen und Beiträgen Dritter geführt (Vorarlberg § 17 Abs 2; Kärnten § 56 Abs 2).
@@ -63,32 +65,40 @@ open Kanal
 
 /-- Woher stammt die Obergrenze der Abfallgebühr im Landesgesetz? -/
 inductive Deckel where
-  /-- Das Landesgesetz nennt das doppelte Jahreserfordernis (Jahresaufwand) ausdrücklich. -/
+  /-- Das Landesgesetz nennt das doppelte Jahreserfordernis (Jahresaufwand) ausdrücklich. Niederösterreich: für die Summe aus Gebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
   | doppeltAusdruecklich
+  /-- Das Landesgesetz nennt das doppelte Jahreserfordernis ausdrücklich, die Landesermächtigung ist aber nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (Wien § 34 Abs 2); solange sie besteht, gilt Faktor 2 nach § 17 Abs 3 Z 4 FAG 2024. -/
+  | doppeltNachrangig
   /-- Das Landesgesetz verweist auf die bundesgesetzliche Ermächtigung (Faktor 2 nach § 17 Abs 3 Z 4 FAG 2024, Lesart). -/
   | doppeltVerweisFag
   /-- Kärnten: Die Gebühren umfassen den Aufwand; kein Faktor im Wortlaut. -/
   | aufwandOhneFaktor
   /-- Oberösterreich: Die Abfallgebührenordnung folgt § 17 FAG 2017 (veralteter Verweis); das Landesgesetz nennt keinen Faktor. -/
   | verweisFag2017
-  /-- Burgenland: Beiträge des Verbandes nach Tarifverordnung; für Gemeindeeinrichtungen gilt die bundesgesetzliche Höchstgrenze. -/
-  | verband
+  /-- Burgenland: Die Beiträge des Verbandes dürfen das jährliche Erfordernis (Kosten bei sparsamer Führung) nicht übersteigen (Faktor 1, § 64 Abs 3 und 7); für Gemeindeeinrichtungen gilt die bundesgesetzliche Höchstgrenze (§ 66, nicht modelliert). -/
+  | verbandKostendeckung
   deriving DecidableEq, Repr
 
 /-- Die Obergrenze je Land. -/
 def deckel (l : Land) : Deckel :=
   match l with
-  | .niederoesterreich | .steiermark | .tirol | .vorarlberg | .wien => .doppeltAusdruecklich
+  | .niederoesterreich | .steiermark | .tirol | .vorarlberg => .doppeltAusdruecklich
+  | .wien => .doppeltNachrangig
   | .salzburg => .doppeltVerweisFag
   | .kaernten => .aufwandOhneFaktor
   | .oberoesterreich => .verweisFag2017
-  | .burgenland => .verband
+  | .burgenland => .verbandKostendeckung
 
-/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter): doppelt, wo das Landesgesetz oder die Ermächtigung es ausdrücklich nennt. -/
+/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter): doppelt, wo das Landesgesetz oder die Ermächtigung es nennt; Burgenland: das Aufkommen der Verbandsbeiträge höchstens das einfache Erfordernis des Verbandes. Niederösterreich: `aufkommen` ist die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
 def aufkommenPruefen (l : Land) (erfordernis aufkommen : Nat) : Pruefung :=
   match deckel l with
-  | .doppeltAusdruecklich | .doppeltVerweisFag => if aufkommen ≤ 2 * erfordernis then .zulaessig else .unzulaessig
+  | .doppeltAusdruecklich | .doppeltNachrangig | .doppeltVerweisFag => if aufkommen ≤ 2 * erfordernis then .zulaessig else .unzulaessig
+  | .verbandKostendeckung => if aufkommen ≤ erfordernis then .zulaessig else .unzulaessig
   | _ => .keineRegelGelesen
+
+/-- Salzburg, § 19 Abs 4: Bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 vH des zu erwartenden Jahreserfordernisses (Cent). -/
+def sbgBereitstellung (bereitstellung erfordernis : Nat) : Pruefung :=
+  if 100 * bereitstellung ≤ 70 * erfordernis then .zulaessig else .unzulaessig
 
 /-- Das Jahreserfordernis nach Abzug von Erlösen aus der Verwertung und Beiträgen Dritter (nicht negativ). -/
 def erfordernisNetto (aufwand erloese : Nat) : Nat := aufwand - erloese
@@ -132,14 +142,18 @@ def wienJahresabgabe (behaelter entleerungen grundbetragJeM3 liter : Nat) : Nat 
 
 /-! ## Der Rahmen der Länder: Beispiele und Grenzfälle -/
 
-/-- Der Faktor 2 steht ausdrücklich in fünf Ländern; Salzburg verweist auf das FAG, Kärnten, Oberösterreich und Burgenland nennen keinen Faktor im Landesgesetz. Das Aufkommen bis zum Doppelten ist zulässig, ein Cent mehr nicht. -/
+/-- Der Faktor 2 steht ausdrücklich in fünf Ländern (Wien nachrangig zur bundesgesetzlichen Ermächtigung); Salzburg verweist auf das FAG, Kärnten und Oberösterreich nennen keinen Faktor im Landesgesetz; Burgenland deckelt die Verbandsbeiträge mit dem einfachen Erfordernis. Das Aufkommen bis zur Grenze ist zulässig, ein Cent mehr nicht. -/
 theorem faktor_nicht_ueberall :
     aufkommenPruefen .wien 1000000 2000000 = .zulaessig ∧ aufkommenPruefen .wien 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .niederoesterreich 1000000 2000001 = .unzulaessig ∧ aufkommenPruefen .steiermark 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .tirol 1000000 2000000 = .zulaessig ∧ aufkommenPruefen .vorarlberg 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .salzburg 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .kaernten 1000000 3000000 = .keineRegelGelesen ∧ aufkommenPruefen .oberoesterreich 1 99 = .keineRegelGelesen ∧
-    aufkommenPruefen .burgenland 1 99 = .keineRegelGelesen := by decide
+    aufkommenPruefen .burgenland 100 100 = .zulaessig ∧ aufkommenPruefen .burgenland 100 101 = .unzulaessig := by decide
+
+/-- Salzburg: Die Bereitstellungsgebühren decken höchstens 70 vH des Jahreserfordernisses; die Grenze selbst ist zulässig, ein Cent mehr nicht. -/
+theorem sbg_bereitstellung :
+    sbgBereitstellung 70 100 = .zulaessig ∧ sbgBereitstellung 71 100 = .unzulaessig := by decide
 
 /-- Die Obergrenze wächst mit dem Jahreserfordernis: Was bei einem Erfordernis zulässig ist, bleibt bei einem höheren zulässig (Monotonie, alle Länder). -/
 theorem aufkommen_monoton (l : Land) {e e' a : Nat} (h : e ≤ e') (hz : aufkommenPruefen l e a = .zulaessig) :
@@ -188,7 +202,7 @@ theorem wien_abgabe_monoton {e e' : Nat} (h : e ≤ e') (b g l : Nat) :
 
 /-! ## Nicht leer, ausgewiesen -/
 
-/-- Nicht leer: In sechs Ländern ist ein Aufkommen im Rahmen zulässig; es gibt also in jedem dieser Länder zulässige Gebühren (Zahlenbeispiel, ausgewiesen: Definitionssatz). Kärnten, Oberösterreich und Burgenland: keine Regel im Landesgesetz gelesen. -/
+/-- Nicht leer: In sechs Ländern ist ein Aufkommen im Rahmen zulässig; es gibt also in jedem dieser Länder zulässige Gebühren (Zahlenbeispiel, ausgewiesen: Definitionssatz). Kärnten und Oberösterreich: keine Regel im Landesgesetz gelesen. -/
 theorem sechs_laender_zulaessig :
     aufkommenPruefen .niederoesterreich 100 150 = .zulaessig ∧ aufkommenPruefen .steiermark 100 150 = .zulaessig ∧
     aufkommenPruefen .tirol 100 150 = .zulaessig ∧ aufkommenPruefen .vorarlberg 100 150 = .zulaessig ∧

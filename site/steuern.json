@@ -2715,12 +2715,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40010232/LNO40010232.html"
    }
   ],
-  "satz": "Einheitssatz der Kanaleinmündungsabgabe höchstens 5 vH der Baukosten je Meter der Kanalanlage (§ 3 Abs 3); Kanalbenützungsgebühr aus Berechnungsfläche mal Einheitssatz, der Einheitssatz höchstens der doppelte Jahresaufwand je m² abzüglich des Ertrags des schmutzfrachtbezogenen Anteils (§ 5a Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "Einheitssatz der Kanaleinmündungsabgabe höchstens 5 vH der Baukosten je Meter der Kanalanlage (§ 3 Abs 3); Kanalbenützungsgebühr aus der Summe der angeschlossenen Geschoßflächen mal Einheitssatz (§ 5 Abs 2 und 3), der Einheitssatz höchstens der doppelte Jahresaufwand je m² abzüglich des Ertrags des schmutzfrachtbezogenen Anteils (§ 5a Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Kanal.lean"
   ],
   "satzname": "noe_grenze",
-  "anmerkung": "Der Landesgesetzgeber nennt Kanaleinmündungs-, Kanalergänzungs- und Kanalsonderabgaben sowie Kanalbenützungsgebühren. Regelungen anderer Länder sind hier nicht einzeln erfasst. Modell: Berechnungsfläche (Hälfte der bebauten Fläche mal Geschoße plus 1, dazu 15 vH der unbebauten Fläche bis 500 m²), Grenzen und Gebührenrahmen; die Sätze der Gemeinde sind Eingaben.",
+  "anmerkung": "Der Landesgesetzgeber nennt Kanaleinmündungs-, Kanalergänzungs- und Kanalsonderabgaben sowie Kanalbenützungsgebühren. Regelungen anderer Länder sind hier nicht einzeln erfasst. Modell: Berechnungsfläche der Einmündungsabgabe (Hälfte der bebauten Fläche mal Geschoße plus 1, dazu 15 vH der unbebauten Fläche bis 500 m², § 3 Abs 2); die Benützungsgebühr rechnet dagegen mit der Summe der angeschlossenen Geschoßflächen (§ 5 Abs 3); Grenzen und Gebührenrahmen; die Sätze der Gemeinde sind Eingaben.",
   "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 15 und 16); NÖ Kanalgesetz 1977 § 1 (RIS LNO40010232)",
   "land": "Niederösterreich"
  },
@@ -2740,7 +2740,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002646/LWI40002646.html"
    }
   ],
-  "satz": "Die Wasserbezugsgebühr ist Kubikmeter mal Gebühr je Kubikmeter; der mutmaßliche Jahresertrag darf das doppelte Jahreserfordernis nicht übersteigen (§ 20 Abs 2); den Betrag je Kubikmeter setzt der Gemeinderat fest, die Verordnung wurde nicht gefunden – Stand RIS 7. 12. 2026",
+  "satz": "Die Wasserbezugsgebühr ist Kubikmeter mal Gebühr je Kubikmeter; der mutmaßliche Jahresertrag darf das doppelte Jahreserfordernis nicht übersteigen (§ 20 Abs 2); die Ermächtigung ist nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 20 Abs 3); den Betrag je Kubikmeter setzt der Gemeinderat fest, die Verordnung wurde nicht gefunden – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Wasser.lean"
   ],
@@ -2761,7 +2761,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018008/LWI40018008.html"
    }
   ],
-  "satz": "Anschlussabgabe aus Kennzahl nach Innendurchmesser (7, 17, 50, 78, 176) mal Einheitssatz (§ 6a Abs 4, 6); Einheitssatz 30 vH der durchschnittlichen Kosten je Laufmeter Versorgungsleitung DN 100 (§ 6a Abs 7); bezahlter Anliegerbeitrag wird anteilig angerechnet (§ 6a Abs 8) – Stand RIS 7. 12. 2026",
+  "satz": "Anschlussabgabe aus Kennzahl nach Innendurchmesser (7, 17, 50, 78, 176) mal Einheitssatz (§ 6a Abs 4, 6); Einheitssatz 30 vH der durchschnittlichen Kosten je Laufmeter Versorgungsleitung DN 100 (§ 6a Abs 7), bei Vorliegen einer bundesgesetzlichen Ermächtigung nicht anzuwenden, dann Verordnung des Gemeinderates, gegebenenfalls mit Wertsicherung (§ 6a Abs 11); bezahlter Anliegerbeitrag wird anteilig angerechnet (§ 6a Abs 8) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Wasser.lean"
   ],
@@ -2786,7 +2786,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40013912/LWI40013912.html"
    }
   ],
-  "satz": "Jahresertrag höchstens das doppelte Jahreserfordernis (§ 34 Abs 1); Jahresabgabe im Umleersystem aus Behälterzahl, Entleerungen, Grundbetrag und Fassungsvermögen in m³, 120-Liter-Behälter als 110 Liter, 240-Liter-Behälter als 220 Liter (§ 36 Abs 1); Grundbetrag durch Verordnung des Gemeinderates – Stand RIS 7. 12. 2026",
+  "satz": "Jahresertrag höchstens das doppelte Jahreserfordernis (§ 34 Abs 1); die Ermächtigung ist nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 34 Abs 2); Jahresabgabe im Umleersystem aus Behälterzahl, Entleerungen, Grundbetrag und Fassungsvermögen in m³, 120-Liter-Behälter als 110 Liter, 240-Liter-Behälter als 220 Liter (§ 36 Abs 1); Grundbetrag durch Verordnung des Gemeinderates – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean"
   ],
@@ -3455,7 +3455,7 @@
    "AustrianLawLean/GemeindeAbg/Wasser.lean"
   ],
   "satzname": "bgld_grenze",
-  "anmerkung": "Gemeinden mit Wasserleitung sind ermächtigt, von Wasserabnehmern oder Anschlusspflichtigen eine einmalige Wasserleitungsabgabe für die Bereitstellung des Wassers einzuheben (§ 1 Abs 1); bei Wohngebäuden bis zu zwei Wohnungen dürfen höchstens 70 % des Einheitssatzes angewendet werden (§ 4 Abs 4). Ein Landesgesetz über die laufende Wasserbezugsgebühr wurde im RIS-Landesrecht nicht gefunden (nicht: es gibt keines).",
+  "anmerkung": "Gemeinden mit Wasserleitung sind ermächtigt, von Wasserabnehmern oder Anschlusspflichtigen eine einmalige Wasserleitungsabgabe für die Bereitstellung des Wassers einzuheben (§ 1 Abs 1); bei Wohngebäuden bis zu zwei Wohnungen dürfen höchstens 70 % des Einheitssatzes angewendet werden, bei Anschlüssen nur für Löschwasser ist die Abgabe auf 25 % des errechneten Betrags begrenzt (§ 4 Abs 4). Ein Landesgesetz über die laufende Wasserbezugsgebühr wurde im RIS-Landesrecht nicht gefunden (nicht: es gibt keines).",
   "quelle": "Einhebung einer Wasserleitungsabgabe durch die Gemeinden §§ 1, 4 (RIS LBG40002019, LBG40027460)"
  },
  {
@@ -3475,7 +3475,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40000616/LBG40000616.html"
    }
   ],
-  "satz": "Beiträge des Verbandes nach Tarifverordnung (§ 64 Abs 1), Grundbeitrag und Entsorgungsbeitrag (§ 64 Abs 2); für Gemeindeeinrichtungen darf das Entgelt die bundesgesetzliche Höchstgrenze der Gebühr nicht übersteigen (§ 66) – Stand RIS 7. 12. 2026",
+  "satz": "Beiträge des Verbandes nach Tarifverordnung (§ 64 Abs 1), Grundbeitrag und Entsorgungsbeitrag (§ 64 Abs 2); der mutmaßliche Jahresertrag darf das jährliche Erfordernis nicht übersteigen, die Tarifeinnahmen nicht die Kosten bei sparsamer Führung (§ 64 Abs 3 und 7); für Gemeindeeinrichtungen darf das Entgelt die bundesgesetzliche Höchstgrenze der Gebühr nicht übersteigen (§ 66) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean"
   ],
@@ -3828,7 +3828,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015052/LKT40015052.html"
    }
   ],
-  "satz": "Gebühren umfassen den Aufwand der Entsorgung (§ 56 Abs 1); bei geteilter Gebühr mindestens 50 vH des Aufkommens aus der Entsorgungsgebühr (§ 56 Abs 3); einen Faktor wie „doppeltes Jahreserfordernis“ nennt § 56 nicht – Stand RIS 7. 12. 2026",
+  "satz": "Gebühren umfassen den Aufwand der Entsorgung (§ 56 Abs 1); bei geteilter Gebühr muss die Entsorgungsgebühr mindestens 50 vH des gesamten jährlichen Aufkommens an Abfallgebühren ausmachen (§ 56 Abs 3); einen Faktor wie „doppeltes Jahreserfordernis“ nennt § 56 nicht – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean"
   ],
@@ -3858,7 +3858,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019838/LKT40019838.html"
    }
   ],
-  "satz": "Beitragssatz höchstens 3.500 Euro je Bewertungseinheit (§ 14 Abs 1); Bewertungseinheiten nach Anlage II, Wohnraum 0,01 je m², mindestens die Grundeinheit 1; bei geteilter Gebühr mindestens 50 vH des Aufkommens aus der Benützungsgebühr (§ 25 Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "Beitragssatz höchstens 3.500 Euro je Bewertungseinheit (§ 14 Abs 1); Bewertungseinheiten nach Anlage II, Wohnraum 0,01 je m², mindestens die Grundeinheit 1; bei geteilter Gebühr muss die Benützungsgebühr mindestens 50 vH des Aufkommens an Kanalgebühren ausmachen (§ 25 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Kanal.lean"
   ],
@@ -3867,24 +3867,29 @@
   "quelle": "K-GKG §§ 13, 14, 25 (RIS LKT40019833, LKT40019834, LKT40019838)"
  },
  {
-  "name": "Aufschließungsbeitrag für den Kanal (Kärnten)",
+  "name": "Aufschließungsbeitrag für Kanal und Wasser (Kärnten)",
   "gruppe": "Gemeindeabgaben",
   "land": "Kärnten",
-  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (K-GKG § 21)",
+  "erhebung": "Gemeinden durch Verordnung des Gemeinderates (K-GKG § 21, K-GWVG § 20)",
   "grundlage": [
    {
     "kurz": "K-GKG",
     "norm": "§ 21",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40019836/LKT40019836.html"
+   },
+   {
+    "kurz": "K-GWVG",
+    "norm": "§ 20",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016617/LKT40016617.html"
    }
   ],
-  "satz": "einheitliche Sätze von mindestens 0,70 und höchstens 1,40 Euro je Quadratmeter des Grundstücks oder Grundstücksteils (§ 21 Abs 1) – Stand RIS 7. 12. 2026",
+  "satz": "einheitliche Sätze von mindestens 0,70 und höchstens 1,40 Euro je Quadratmeter des Grundstücks oder Grundstücksteils (§ 21 Abs 1 K-GKG); beim Wasser mindestens 0,27 und höchstens 0,54 Euro je Quadratmeter (§ 20 Abs 1 K-GWVG); die Sätze sind so festzusetzen, dass die Hälfte des voraussichtlichen Anschlussbeitrags nicht überschritten wird (§ 21 Abs 2 K-GKG, § 20 Abs 2 K-GWVG) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
   ],
   "satzname": "kanal_erschliessung",
-  "anmerkung": "Der Aufschließungsbeitrag wird auf den Kanalanschlussbeitrag angerechnet (§ 13 Abs 3).",
-  "quelle": "K-GKG § 21 (RIS LKT40019836)"
+  "anmerkung": "Der Aufschließungsbeitrag wird auf den Kanalanschlussbeitrag angerechnet (§ 13 Abs 3 K-GKG).",
+  "quelle": "K-GKG § 21 (RIS LKT40019836); K-GWVG § 20 (RIS LKT40016617)"
  },
  {
   "name": "Wasseranschlussbeitrag und Wasserbezugsgebühren (Kärnten)",
@@ -3908,7 +3913,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40018516/LKT40018516.html"
    }
   ],
-  "satz": "Beitrag aus Bewertungseinheiten mal Beitragssatz (§ 12 Abs 1); für den Beitragssatz nennt § 13 keinen Höchstbetrag; bei geteilter Gebühr mindestens 50 vH des Aufkommens aus der Benützungsgebühr (§ 24 Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "Beitrag aus Bewertungseinheiten mal Beitragssatz (§ 12 Abs 1); für den Beitragssatz nennt § 13 keinen Höchstbetrag; bei geteilter Gebühr muss die Benützungsgebühr mindestens 50 vH des Aufkommens an Wasserbezugsgebühren ausmachen (§ 24 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Wasser.lean"
   ],
@@ -4840,7 +4845,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020664/LSB40020664.html"
    }
   ],
-  "satz": "Aufkommen höchstens das Jahreserfordernis, soweit die bundesgesetzliche Ermächtigung es erlaubt (§ 19 Abs 3); wer von der Teilnahme befreit ist, zahlt mindestens 20 und höchstens 40 vH der Gebühr (§ 19 Abs 7) – Stand RIS 7. 12. 2026",
+  "satz": "Aufkommen höchstens das Jahreserfordernis, soweit die bundesgesetzliche Ermächtigung es erlaubt (§ 19 Abs 3); bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 % des Jahreserfordernisses (§ 19 Abs 4); wer von der Teilnahme befreit ist, zahlt mindestens 20 und höchstens 40 vH der Gebühr (§ 19 Abs 7) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean"
   ],
@@ -5508,15 +5513,20 @@
     "kurz": "Tir. VAAG",
     "norm": "§ 7",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046824/LTI40046824.html"
+   },
+   {
+    "kurz": "Tir. VAAG",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050263/LTI40050263.html"
    }
   ],
-  "satz": "Erschließungsbeitragssatz höchstens 7 vH des Erschließungskostenfaktors (§ 7 Abs 3); Beitrag aus Bauplatzfläche mal 150 vH des Satzes plus Baumasse mal 70 vH des Satzes (§ 9 Abs 2, 4) – Stand RIS 7. 12. 2026",
+  "satz": "Erschließungsbeitragssatz höchstens 7 vH des Erschließungskostenfaktors (§ 7 Abs 3); Beitrag aus Fläche des Bauplatzes (bei Freiland und Sonderflächen die überbaute Fläche samt Rand) mal 150 vH des Satzes plus Baumasse in m³ mal 70 vH des Satzes (§ 9 Abs 2, 4) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
   ],
   "satzname": "tirol_beitrag",
   "anmerkung": "Die Gemeinden sind ermächtigt, im Fall des Neubaus eines Gebäudes oder der Änderung eines Gebäudes, durch die seine Baumasse vergrößert wird, einen Erschließungsbeitrag zu erheben (§ 7 Abs 1). Beträge wurden nicht gelesen. Der Erschließungskostenfaktor wird je Gemeinde durch Verordnung der Landesregierung festgelegt (§ 5 Abs 2); die Verordnung wurde nicht gefunden.",
-  "quelle": "Tir. VAAG § 7 (RIS LTI40046824)"
+  "quelle": "Tir. VAAG §§ 7, 9 (RIS LTI40046824, LTI40050263)"
  },
  {
   "name": "Ausgleichsabgabe für Abstellmöglichkeiten (Tirol)",
@@ -6119,7 +6129,7 @@
    "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
   ],
   "satzname": "wien_baum",
-  "anmerkung": "Wird die Entfernung von Bäumen bewilligt, ohne dass die Ersatzpflanzung oder Umpflanzung voll erfüllt werden kann, ist eine Ausgleichsabgabe zu entrichten (§ 9 Abs 1); der Ertrag ist zweckgebunden für Ausgleichsmaßnahmen zu verwenden (§ 9 Abs 2). Beträge wurden nicht gelesen.",
+  "anmerkung": "Wird die Entfernung von Bäumen bewilligt, ohne dass die Ersatzpflanzung oder Umpflanzung voll erfüllt werden kann, ist eine Ausgleichsabgabe zu entrichten (§ 9 Abs 1); der Ertrag ist zweckgebunden für Ausgleichsmaßnahmen zu verwenden (§ 9 Abs 2). Der Betrag von 5.000 Euro ist der Gesetzeswortlaut; der Magistrat valorisiert ihn nach dem VPI 2020 (§ 9 Abs 3a, 3b), eine Kundmachung mit einem neuen Betrag wurde nicht gefunden.",
   "quelle": "Wr. BaumschutzG §§ 6, 9 (RIS LWI40016881, LWI40016883)"
  },
  {
@@ -6159,7 +6169,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018005/LWI40018005.html"
    }
   ],
-  "satz": "Kanaleinmündungsgebühr aus halber Frontgebühr und halber Flächengebühr, Einheitssatz ein Drittel der durchschnittlichen Herstellungskosten je Laufmeter Mischwasserkanal mal 1,10, einschließlich Umsatzsteuer (§ 8 Kanalanlagen- und Einmündungsgebührengesetz); Abwassergebühr je Kubikmeter, mutmaßlicher Jahresertrag höchstens das doppelte Jahreserfordernis (§ 10 Abs 1, § 11 Abs 2 Kanalgebührengesetz) – Stand RIS 7. 12. 2026",
+  "satz": "Kanaleinmündungsgebühr aus halber Frontgebühr und halber Flächengebühr, Einheitssatz ein Drittel der durchschnittlichen Herstellungskosten je Laufmeter Mischwasserkanal mal 1,10, einschließlich Umsatzsteuer (§ 8 Kanalanlagen- und Einmündungsgebührengesetz); die Regel zum Einheitssatz gilt nicht, solange eine bundesgesetzliche Ermächtigung besteht, dann setzt ihn der Gemeinderat durch Verordnung fest, gegebenenfalls mit Wertsicherung (§ 8 Abs 10); Abwassergebühr je Kubikmeter, mutmaßlicher Jahresertrag höchstens das doppelte Jahreserfordernis (§ 10 Abs 1, § 11 Abs 2 Kanalgebührengesetz), die Ermächtigung nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 10 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Kanal.lean"
   ],

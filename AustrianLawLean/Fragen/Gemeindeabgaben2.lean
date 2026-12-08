@@ -52,7 +52,7 @@ theorem frage_stellplatz_wien :
 
 open GemeindeAbg.Aufschliessung in
 /-- **Frage:** Darf eine oberösterreichische Gemeinde den Aufschließungsbeitrag für den Kanal auf 60 Cent je Quadratmeter festsetzen, weil ihre Kosten niedrig sind?
-    **Antwort:** Nein: Das Gesetz setzt 1,45 Euro je Quadratmeter fest (§ 26 Abs 2 Oö. Raumordnungsgesetz 1994); die Gemeinde darf nur bis auf die Hälfte herabsetzen, also nicht unter 73 Cent (72,5 Cent aufgerundet). 73 Cent sind zulässig, 72 Cent nicht. -/
+    **Antwort:** Nein: Das Gesetz setzt 1,45 Euro je Quadratmeter fest (§ 26 Abs 2 Oö. Raumordnungsgesetz 1994); die Gemeinde darf nur bis auf die Hälfte herabsetzen, also nicht unter 72,5 Cent. Das Modell rechnet nur in ganzen Cent: 73 Cent sind zulässig, 72 Cent nicht (die Hälfte selbst, 72,5 Cent, ist im Gesetz zulässig, im Modell aber nicht darstellbar). -/
 theorem frage_aufschliessung_ooe :
     ooeAufschliessung .abwasser false 800 2000 60 = .satzUnzulaessig ∧ ooeAufschliessung .abwasser false 800 2000 73 = .betrag (800 * 73) ∧
     ooeAufschliessung .abwasser false 800 2000 72 = .satzUnzulaessig := by

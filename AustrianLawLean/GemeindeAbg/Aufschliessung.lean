@@ -16,7 +16,7 @@ regeln `NOeBO`, `OoeBauO`, `TBO`, `WrBO`, `SbgBauPolG` und die anderen Baugesetz
 | Tirol | Verkehrsaufschließungs- und Ausgleichsabgabengesetz §§ 5, 7, 9 (Erschließungsbeitrag) | `LTI40050261`, `LTI40046824`, `LTI40050263` |
 | Wien | Bauordnung für Wien § 51 (Anliegerbeitrag) | `LWI40017998` |
 | Salzburg | Anliegerleistungsgesetz §§ 3, 6, 11 (Beleuchtung, Gehsteig, Hauptkanal) | `LSB40002238`, `LSB40002239`, `LSB12003083` |
-| Kärnten, Burgenland, Vorarlberg | Aufschließungs- und Erschließungsbeitrag für den Kanal (K-GKG § 21; Kanalabgabegesetz § 4; Kanalisationsgesetz § 13) | `LKT40019836`; `LBG40027117`; `LVB40045536` |
+| Kärnten, Burgenland, Vorarlberg | Aufschließungs- und Erschließungsbeitrag für den Kanal (K-GKG § 21; Kanalabgabegesetz § 4; Kanalisationsgesetz § 13); Kärnten auch für das Wasser (K-GWVG §§ 18, 20) | `LKT40019836`; `LBG40027117`; `LVB40045536`; `LKT12004635`, `LKT40016617` |
 | Steiermark | **nicht gefunden** (siehe Befunde) | – |
 
 Zitate (Wortlaut RIS):
@@ -33,7 +33,7 @@ Zitate (Wortlaut RIS):
   „Der Bauplatzanteil ist […] das Produkt aus der Fläche des Bauplatzes in Quadratmetern und 150 v. H. des Erschließungsbeitragssatzes.“ Der Baumassenanteil ist das Produkt aus der Baumasse in Kubikmetern „und 70 v. H. des Erschließungsbeitragssatzes“. Der Erschließungskostenfaktor setzt sich aus den Kosten für einen Quadratmeter Fahrbahn „im landesweiten Durchschnitt“ und „10 v. H. des ortsüblichen Durchschnittspreises für einen Quadratmeter bebaubaren Grundes“ zusammen und wird durch Verordnung der Landesregierung je Gemeinde festgelegt (§ 5 Abs 2).
 * **Wien, § 51 (`LWI40017998`):** „Die Höhe des Beitrages ergibt sich aus der anrechenbaren Breite der Fahrbahn, der anrechenbaren Frontlänge des Bauplatzes oder Bauloses und dem für den Quadratmeter festgesetzten Einheitssatz.“ „In keinem Falle darf die anrechenbare Breite folgende Höchstmaße überschreiten: a) in der Bauklasse I und im Gartensiedlungsgebiet: 3 m; b) in der Bauklasse II und in Industriegebieten: 4 m; c) in der Bauklasse III: 5 m; d) in den Bauklasse IV, V und VI: 6 m.“ „Der Einheitssatz ist von der Landesregierung nach den Durchschnittskosten der Herstellung einer Fahrbahn […] festzustellen und durch Verordnung kundzumachen.“ (Der Einheitssatz 45,85 Euro der Verordnung LGBl. Nr. 16/2026 steht in `site/steuern.json`, Dokument `LWI40018070`.)
 * **Salzburg (`LSB40002238`, `LSB40002239`, `LSB12003083`):** Straßenbeleuchtung: „einen Beitrag von je einem Viertel der Kosten“ (beiderseits bebaut); Gehsteig: „einen Beitrag in der Höhe der Hälfte der Herstellungskosten“, bei beiderseitiger Lage je ein Viertel; Hauptkanal: „einen Beitrag von je einem Viertel der Kosten“. Der Beitrag wird „nach der Seitenlänge eines mit dem Grundstück flächengleichen Quadrates“ berechnet (Beleuchtung, Gehsteig), beim Hauptkanal nach der Längenausdehnung des Bauplatzes.
-* **Kärnten, § 21 Abs 1 K-GKG (`LKT40019836`):** Aufschließungsbeitrag mit „einheitliche[n] Sätze[n] in der Höhe von mindestens 0,70 Euro, höchstens jedoch von 1,40 Euro je Quadratmeter des Grundstücks oder Grundstücksteils“. **Burgenland, § 4 (`LBG40027117`):** Erschließungsbeitrag für unbebaute Bauland-Grundstücke bis 30 m vom Sammelkanal; „Die Berechnungsfläche hat 10 v.H. der als Bauland gewidmeten Anschlußgrundfläche zu betragen.“ **Vorarlberg, § 13 Abs 2 (`LVB40045536`):** Die Bewertungseinheit „darf 5 v.H. der in den Einzugsbereich fallenden Grundstücksfläche (m²) nicht übersteigen“.
+* **Kärnten, § 21 Abs 1 und 2 K-GKG (`LKT40019836`):** Aufschließungsbeitrag mit „einheitliche[n] Sätze[n] in der Höhe von mindestens 0,70 Euro, höchstens jedoch von 1,40 Euro je Quadratmeter des Grundstücks oder Grundstücksteils“; Abs 2: „Die Festsetzung der Sätze nach Abs. 1 hat so zu erfolgen, daß im Hinblick auf den zu erwartenden Anfall an Abwässern die Hälfte des voraussichtlichen Kanalanschlußbeitrages nicht überschritten wird.“ **K-GWVG § 20 (`LKT40016617`):** Wasser „mindestens 0,27 Euro, höchstens jedoch von 0,54 Euro je Quadratmeter des Grundstückes oder Grundstücksteiles“, ebenfalls höchstens die Hälfte des voraussichtlichen Wasseranschlußbeitrages. **Burgenland, § 4 (`LBG40027117`):** Erschließungsbeitrag für unbebaute Bauland-Grundstücke bis 30 m vom Sammelkanal; „Die Berechnungsfläche hat 10 v.H. der als Bauland gewidmeten Anschlußgrundfläche zu betragen.“ **Vorarlberg, § 13 Abs 2 (`LVB40045536`):** Die Bewertungseinheit „darf 5 v.H. der in den Einzugsbereich fallenden Grundstücksfläche (m²) nicht übersteigen“.
 
 ## Rechtsprechung
 
@@ -41,13 +41,15 @@ Zitate (Wortlaut RIS):
 
 ## Befunde
 
-* **Steiermark und (außer dem Kanal) Kärnten und Burgenland: kein Landesgesetz über Aufschließungsabgaben gefunden.** Volltextsuche im RIS-Landesrecht (7. 12. 2026) nach „Aufschließungsabgabe“, „Aufschließungsbeitrag“, „Anliegerbeitrag“ ohne Treffer in einem eigenen Gesetz; die Baugesetze von Steiermark, Kärnten, Burgenland (und das Steiermärkische und Burgenländische Raumordnungsgesetz) nennen keinen solchen Beitrag (das Burgenländische Raumplanungsgesetz 2019 enthält in § 24a eine Abgabenregelung für Bauland, die nicht gelesen wurde). Das heißt: **nicht gefunden, nicht „gibt es nicht“**; Verkehrsflächenbeiträge können in Verträgen mit der Gemeinde stehen (Steiermark § 43 Raumordnungsgesetz 2010: Vereinbarungen über Infrastrukturbeiträge; nicht gelesen im Einzelnen).
+* **Steiermark sowie (außer Kanal und, in Kärnten, Wasser) Kärnten und Burgenland: kein Landesgesetz über Aufschließungsabgaben gefunden.** Volltextsuche im RIS-Landesrecht (7. 12. 2026) nach „Aufschließungsabgabe“, „Aufschließungsbeitrag“, „Anliegerbeitrag“ ohne Treffer in einem weiteren Gesetz; die Baugesetze von Steiermark, Kärnten, Burgenland (und das Steiermärkische und Burgenländische Raumordnungsgesetz) nennen keinen solchen Beitrag. Das Burgenländische Raumplanungsgesetz 2019 regelt in § 24a die **Baulandmobilisierungsabgabe**, eine gemeinschaftliche Landesabgabe (50 vH an die Gemeinde) für unbebaute Baulandgrundstücke; sie ist keine Aufschließungsabgabe der Gemeinde und nicht modelliert.
+* **Kärnten: Der Aufschließungsbeitrag gilt für Kanal und Wasser und ist an die Hälfte des Anschlussbeitrags gebunden.** Kanal 0,70 bis 1,40 Euro (§ 21 Abs 1 K-GKG), Wasser 0,27 bis 0,54 Euro je m² (§ 20 Abs 1 K-GWVG); die Sätze sind so festzusetzen, dass die Hälfte des voraussichtlichen Anschlussbeitrags nicht überschritten wird (§ 21 Abs 2 K-GKG, § 20 Abs 2 K-GWVG; `ktnHaelftePasst`). Das heißt: **nicht gefunden, nicht „gibt es nicht“**; Verkehrsflächenbeiträge können in Verträgen mit der Gemeinde stehen (Steiermark § 43 Raumordnungsgesetz 2010: Vereinbarungen über Infrastrukturbeiträge; nicht gelesen im Einzelnen).
 * **Niederösterreich: Die Aufschließungsabgabe hängt von der Bauplatzfläche nur mit der Wurzel ab** (`BL = √BF`): Vervierfacht sich die Fläche, verdoppelt sich die Abgabe (`noe_wurzel_beispiele`); der Einheitssatz ist nur beschrieben (durchschnittliche Herstellungskosten je Laufmeter), nicht gedeckelt.
 * **Oberösterreich: Die Beträge stehen im Gesetz, nicht in einer Verordnung** (1,45 Euro und 73 Cent je Quadratmeter für Kanal und Wasser; 33 und 15 Cent Erhaltungsbeitrag seit 1. 1. 2024, `ooe_einheitssaetze`); die Gemeinde darf nur bis auf die Hälfte herabsetzen. Der geleistete Aufschließungsbeitrag ist auf den späteren Anschlussbeitrag anzurechnen (`GemeindeAbg.Kanal`).
 * **Tirol: Die Gemeinde setzt nur den Prozentsatz bis 7 vH fest, den Erschließungskostenfaktor setzt das Land je Gemeinde fest;** die Verordnung mit den Faktoren wurde im RIS nicht gefunden (nicht modelliert, Eingabe `ekf`).
+* **Niederösterreich: In Industriegebieten und verkehrsbeschränkten Industriegebieten ohne Bauklassenfestlegung beträgt der Bauklassenkoeffizient 2,00** (`noeBKKIndustrie`).
 * **Wien: Der Anliegerbeitrag rechnet mit der anrechenbaren Fahrbahnbreite bis höchstens 3 bis 6 m je Bauklasse** (`wien_breite`); die Ermäßigungen nach § 52 sind nicht gelesen.
 
-**Annahmen:** (1) Beträge in Cent, Flächen in m², Längen in cm für die Wurzel, abgerundet (keine Rundung im Wortlaut). (2) `isqrt` ist die abgerundete ganzzahlige Quadratwurzel (Newton-Verfahren mit 64 Schritten, genau für `n` unter 2^60; im Beweis nur durch Zahlenbeispiele geprüft, ausgewiesen). (3) Der Bauklassenkoeffizient wird in Hundertsteln geführt. (4) Salzburg: Die Längenausdehnung des Hauptkanals ist Eingabe. (5) Die Erhöhung der Grundflächen für die 500-m²-Regel (Oberösterreich) gilt nur für den Anschlussbereich; die Berechnung der Fläche im Bereich ist Eingabe.
+**Annahmen:** (1) Beträge in Cent, Flächen in m², Längen in cm für die Wurzel, abgerundet (keine Rundung im Wortlaut). (2) `isqrt` ist die abgerundete ganzzahlige Quadratwurzel (Newton-Verfahren mit 64 Schritten, genau für `n` unter 2^60; im Beweis nur durch Zahlenbeispiele geprüft, ausgewiesen). (3) Der Bauklassenkoeffizient wird in Hundertsteln geführt; die Bauklassen sind Eingaben (`noeBKK` rechnet für Bauklasse I bis VI nach der Formel: je weitere Bauklasse um 0,25 mehr). (4) Salzburg: Die Längenausdehnung des Hauptkanals ist Eingabe. (5) Die Erhöhung der Grundflächen für die 500-m²-Regel (Oberösterreich) gilt nur für den Anschlussbereich; die Berechnung der Fläche im Bereich ist Eingabe. (6) Oberösterreich: Sätze in ganzen Cent; die Hälfte des Gesetzessatzes von 1,45 Euro (72,5 Cent) ist im Gesetz zulässig, im Modell nicht darstellbar (`ooeAufschliessung` verlangt `2 * satz ≥ Gesetzessatz` und ganze Cent, also mindestens 73 Cent).
 
 ## Nicht modelliert
 
@@ -74,6 +76,9 @@ def seitenlaengeCm (flaecheM2 : Nat) : Nat := isqrt (flaecheM2 * 10000)
 
 /-- Niederösterreich: Bauklassenkoeffizient in Hundertsteln: Bauklasse I 100, je weitere Bauklasse um 25 mehr (Bauklasse ab 1). -/
 def noeBKK (bauklasse : Nat) : Nat := 100 + 25 * (bauklasse - 1)
+
+/-- Niederösterreich, § 38 Abs 5: In Industriegebieten und verkehrsbeschränkten Industriegebieten ohne Bauklassenfestlegung beträgt der Bauklassenkoeffizient 2,00 (200 Hundertstel). -/
+def noeBKKIndustrie : Nat := 200
 
 /-- Niederösterreich: Im Baulandbereich ohne Bebauungsplan mindestens 1,25 (125 Hundertstel), sofern nicht eine höhere Bauklasse als II zulässig ist oder bewilligt wird (dann gilt deren Koeffizient). -/
 def noeBKKOhnePlan (bauklasse : Nat) : Nat := if bauklasse ≤ 2 then max 125 (noeBKK bauklasse) else noeBKK bauklasse
@@ -150,8 +155,15 @@ def sbgAnliegerbeitrag (anteilProzent kostenJeM flaecheM2 : Nat) : Nat :=
 def ktnKanalAufschliessung (satz flaecheM2 : Nat) : Beitrag :=
   if satz < 70 ∨ 140 < satz then .satzUnzulaessig else .betrag (satz * flaecheM2)
 
-/-- Burgenland, § 4 Kanalabgabegesetz: Die Berechnungsfläche des Erschließungsbeitrags ist 10 vH der Bauland-Anschlussgrundfläche; Beitrag mit dem Beitragssatz (Cent je m²) der Gemeinde. -/
-def bgldKanalErschliessung (anschlussflaecheM2 satz : Nat) : Nat := anschlussflaecheM2 / 10 * satz
+/-- Kärnten, § 20 K-GWVG: Die einheitlichen Sätze des Aufschließungsbeitrags für das Wasser liegen zwischen 27 und 54 Cent je m²; Beitrag aus Satz und Fläche. -/
+def ktnWasserAufschliessung (satz flaecheM2 : Nat) : Beitrag :=
+  if satz < 27 ∨ 54 < satz then .satzUnzulaessig else .betrag (satz * flaecheM2)
+
+/-- Kärnten, § 21 Abs 2 K-GKG und § 20 Abs 2 K-GWVG: Der Aufschließungsbeitrag darf die Hälfte des voraussichtlichen Anschlussbeitrags (Cent) nicht überschreiten. -/
+def ktnHaelftePasst (aufschliessung anschlussbeitrag : Nat) : Bool := decide (2 * aufschliessung ≤ anschlussbeitrag)
+
+/-- Burgenland, § 4 Kanalabgabegesetz: Die Berechnungsfläche des Erschließungsbeitrags ist 10 vH der Bauland-Anschlussgrundfläche; Beitrag mit dem Beitragssatz (Cent je m²) der Gemeinde (Berechnungsfläche nicht vorab auf ganze m² gerundet, Ergebnis abgerundet). -/
+def bgldKanalErschliessung (anschlussflaecheM2 satz : Nat) : Nat := anschlussflaecheM2 * satz / 10
 
 /-- Vorarlberg, § 13 Abs 2 Kanalisationsgesetz: Die Bewertungseinheit darf 5 vH der Grundstücksfläche im Einzugsbereich nicht überschreiten. -/
 def vbgBewertungseinheitPasst (flaecheM2 einheitM2 : Nat) : Bool := decide (20 * einheitM2 ≤ flaecheM2)
@@ -165,7 +177,7 @@ theorem noe_wurzel_beispiele :
 
 /-- Niederösterreich: Bauklassenkoeffizient 1,00 für Bauklasse I, 1,25 für II, 1,50 für III; ohne Bebauungsplan mindestens 1,25 (bei Bauklasse I und II), bei höherer Bauklasse deren Wert. -/
 theorem noe_bauklassenkoeffizient :
-    noeBKK 1 = 100 ∧ noeBKK 2 = 125 ∧ noeBKK 3 = 150 ∧ noeBKKOhnePlan 1 = 125 ∧ noeBKKOhnePlan 2 = 125 ∧ noeBKKOhnePlan 3 = 150 := by decide
+    noeBKK 1 = 100 ∧ noeBKK 2 = 125 ∧ noeBKK 3 = 150 ∧ noeBKKOhnePlan 1 = 125 ∧ noeBKKOhnePlan 2 = 125 ∧ noeBKKOhnePlan 3 = 150 ∧ noeBKKIndustrie = 200 := by decide
 
 /-- Niederösterreich: Die Abgabe wächst mit dem Einheitssatz und dem Bauklassenkoeffizienten (Monotonie). -/
 theorem noe_aufschliessung_monoton (bf : Nat) {b b' e e' : Nat} (hb : b ≤ b') (he : e ≤ e') :
@@ -231,7 +243,14 @@ theorem sbg_beleuchtung : sbgAnliegerbeitrag 25 3000 900 = 22500 ∧ sbgAnlieger
 theorem kanal_erschliessung :
     ktnKanalAufschliessung 70 1000 = .betrag 70000 ∧ ktnKanalAufschliessung 69 1000 = .satzUnzulaessig ∧
     ktnKanalAufschliessung 140 1000 = .betrag 140000 ∧ ktnKanalAufschliessung 141 1000 = .satzUnzulaessig ∧
-    bgldKanalErschliessung 1000 5000 = 100 * 5000 ∧ vbgBewertungseinheitPasst 1000 50 = true ∧ vbgBewertungseinheitPasst 1000 51 = false := by decide
+    bgldKanalErschliessung 1000 5000 = 100 * 5000 ∧ bgldKanalErschliessung 1005 5000 = 502500 ∧
+    vbgBewertungseinheitPasst 1000 50 = true ∧ vbgBewertungseinheitPasst 1000 51 = false := by decide
+
+/-- Kärnten, Wasser: 27 bis 54 Cent je m² (Grenzen zulässig); der Aufschließungsbeitrag höchstens die Hälfte des Anschlussbeitrags. -/
+theorem ktn_wasser_aufschliessung :
+    ktnWasserAufschliessung 27 1000 = .betrag 27000 ∧ ktnWasserAufschliessung 26 1000 = .satzUnzulaessig ∧
+    ktnWasserAufschliessung 54 1000 = .betrag 54000 ∧ ktnWasserAufschliessung 55 1000 = .satzUnzulaessig ∧
+    ktnHaelftePasst 50 100 = true ∧ ktnHaelftePasst 51 100 = false := by decide
 
 /-! ## Nicht leer, ausgewiesen -/
 
@@ -239,6 +258,6 @@ theorem kanal_erschliessung :
 theorem laender_zulaessig :
     noeAufschliessung 900 100 25000 > 0 ∧ ooeAufschliessung .wasser false 800 2000 73 = .betrag (800 * 73) ∧
     (tirolSatz 60000 70).isSome = true ∧ wienAnliegerbeitrag 3 500 2000 4585 > 0 ∧ sbgAnliegerbeitrag 25 3000 900 > 0 ∧
-    ktnKanalAufschliessung 100 1000 = .betrag 100000 ∧ bgldKanalErschliessung 1000 5000 > 0 ∧ vbgBewertungseinheitPasst 1000 50 = true := by decide
+    ktnKanalAufschliessung 100 1000 = .betrag 100000 ∧ ktnWasserAufschliessung 40 1000 = .betrag 40000 ∧ bgldKanalErschliessung 1000 5000 > 0 ∧ vbgBewertungseinheitPasst 1000 50 = true := by decide
 
 end AustrianLawLean.GemeindeAbg.Aufschliessung

@@ -5,9 +5,10 @@ import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit `ris.py gesetz ... --land ... --datum 2026-12-07`). Die Fassung ab 1. Jänner 2027
 (Abruf mit `--datum 2027-01-01`, Textvergleich je Gesetz) ist bei allen gelesenen Kanalgesetzen gleich: keine kundgemachte Änderung.
-Rechtsgrundlage der Ermächtigung der Gemeinden sind § 16 Abs 1 Z 15 und § 17 Abs 3 Z 4 FAG 2024 (Interessentenbeiträge und Gebühren für die Benützung von Gemeindeeinrichtungen
-bis zum doppelten Jahreserfordernis; Wortlaut und Vorbehalt siehe `GemeindeAbg.Hundeabgabe` für die Ermächtigungsnorm § 17 Abs 3 FAG 2024). Das Landesgesetz setzt den Rahmen, die **Gemeinde setzt Beitragssatz oder Einheitssatz
-und Gebührensatz durch Verordnung (Kanalabgabenordnung)** fest; diese Sätze sind im Modell Eingaben. Wien ist Land und Gemeinde: Die Wiener Regeln stehen hier unter `wien`.
+Rechtsgrundlage der Ermächtigung der Gemeinden sind § 16 Abs 1 Z 15 FAG 2024 (Interessentenbeiträge von Grundstückseigentümern und Anrainern als ausschließliche Gemeindeabgaben, **ohne Höhenbegrenzung im FAG**; die Grenzen setzt das Landesgesetz)
+und § 17 Abs 3 Z 4 FAG 2024 (Gebühren für die Benützung von Gemeindeeinrichtungen „bis zu einem Ausmaß, bei dem der mutmaßliche Jahresertrag der Gebühren das doppelte Jahreserfordernis“ nicht übersteigt, „vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“;
+Wortlaut siehe `GemeindeAbg.Hundeabgabe` für die Ermächtigungsnorm § 17 Abs 3 FAG 2024). Das Landesgesetz setzt den Rahmen, die **Gemeinde setzt Beitragssatz oder Einheitssatz
+und Gebührensatz durch Verordnung (Kanalabgabenordnung)** fest; diese Sätze sind im Modell Eingaben. Wien ist Land und Gemeinde: Die Wiener Regeln stehen hier unter `wien`; die Wiener Landesermächtigungen sind aber nachrangig zur bundesgesetzlichen (Kanaleinmündungsgebühr § 8 Abs 10, Abwassergebühr § 10 Abs 2).
 
 | Land | Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
@@ -18,7 +19,7 @@ und Gebührensatz durch Verordnung (Kanalabgabenordnung)** fest; diese Sätze si
 | Salzburg | Interessentenbeiträgegesetz 2015 § 3; Benützungsgebührengesetz §§ 1, 2, 9 | `LSB40017578`; `LSB12013049`, `LSB12013050`, `LSB12013051` |
 | Steiermark | Kanalabgabengesetz 1955, §§ 4, 6 | `LST40013436`, `LST40009936` |
 | Vorarlberg | Kanalisationsgesetz, §§ 12, 13, 14, 22 | `LVB40006964`, `LVB40045536`, `LVB40044076`, `LVB40028090` |
-| Wien | Kanalanlagen- und Einmündungsgebührengesetz § 8; Kanalräumungs- und Kanalgebührengesetz §§ 10, 11 | `LWI40018005`; `LWI40002746`, `LWI40011283` |
+| Wien | Kanalanlagen- und Einmündungsgebührengesetz § 8 (auch Abs 10); Kanalräumungs- und Kanalgebührengesetz §§ 10, 11 | `LWI40018005`; `LWI40002746`, `LWI40011283` |
 | Tirol | **nicht gefunden** (siehe Befunde) | – |
 
 Zitate (Wortlaut RIS):
@@ -45,24 +46,26 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-* VwGH 24. 1. 2022, Ra 2021/13/0022 (NÖ Kanalgesetz 1977 § 3 Abs 2), Rechtssatz: „Es ist - bei Vorliegen eines einheitlichen Gebäudes - für die Berechnung der Kanaleinmündungsabgabe nach § 3 NÖ KanalG 1977 ohne Bedeutung, ob die Fläche des jeweiligen Geschoßes nur einen Teil der verbauten Fläche des Gebäudes ausmacht“; zur Geschoßzahl heißt es in demselben Erkenntnis, den Bestimmungen komme „ein vereinfachender, einer Pauschalierung mit all ihren Vorteilen, aber auch Nachteilen für den Abgabepflichtigen entsprechender Charakter“ zu. Das stimmt mit dem Modell überein: Die Berechnungsfläche hängt nur von der bebauten Fläche, der Geschoßzahl und der unbebauten Fläche ab (`noe_pauschal`).
-* VwGH 15. 4. 2025, Ra 2021/13/0021 (NÖ Kanalgesetz 1977 §§ 1a, 3, 5), Rechtssatz: Das Gesetz sieht für die Kanalbenützungsgebühr und die Kanaleinmündungsabgabe „zwei unterschiedliche Berechnungsmethoden“ vor; der Begriff der „bebauten Fläche“ stimmt nicht mit dem der „Geschoßfläche“ überein. VwGH 28. 3. 2025, Ra 2024/13/0013: „einheitliches Gebäude“, wenn die Teile durch gemeinsame Wände mit Öffnungen verbunden sind (Stammrechtssatz 2011/17/0284).
+* VwGH 24. 1. 2022, Ra 2021/13/0022 (NÖ Kanalgesetz 1977 § 3 Abs 2), Rechtssatz: „Es ist - bei Vorliegen eines einheitlichen Gebäudes - für die Berechnung der Kanaleinmündungsabgabe nach § 3 NÖ KanalG 1977 ohne Bedeutung, ob die Fläche des jeweiligen Geschoßes nur einen Teil der verbauten Fläche des Gebäudes ausmacht“; zur Geschoßzahl heißt es in demselben Erkenntnis, den Bestimmungen komme „ein vereinfachender, einer Pauschalierung mit all ihren Vorteilen, aber auch Nachteilen für den Abgabepflichtigen entsprechender Charakter“ zu. Das stimmt mit dem Modell überein: Die Berechnungsfläche der **Einmündungsabgabe** (§ 3 Abs 2) hängt nur von der bebauten Fläche, der Geschoßzahl und der unbebauten Fläche ab (`noe_pauschal`). Die **Benützungsgebühr** rechnet dagegen mit der Summe der angeschlossenen Geschoßflächen (§ 5 Abs 3, Feld `geschossflaeche`, `noeGebuehr`).
+* VwGH 15. 4. 2025, Ra 2021/13/0021 (NÖ Kanalgesetz 1977 §§ 1a, 3, 5), Rechtssatz: Das Gesetz sieht für die Kanalbenützungsgebühr und die Kanaleinmündungsabgabe „zwei unterschiedliche Berechnungsmethoden“ vor; der Begriff der „bebauten Fläche“ stimmt nicht mit dem der „Geschoßfläche“ überein (das Modell trennt beide: `noeBerechnungsflaeche` für die Einmündungsabgabe, `Objekt.geschossflaeche` für die Gebühr). VwGH 28. 3. 2025, Ra 2024/13/0013: „einheitliches Gebäude“, wenn die Teile durch gemeinsame Wände mit Öffnungen verbunden sind (Stammrechtssatz 2011/17/0284).
 * VwGH 30. 9. 2025, Ra 2024/13/0098 (Stmk Kanalabgabengesetz 1955 §§ 2, 4): Rechtssatz: Der Verweis des § 4 Abs 6 auf das Steiermärkische Baugesetz betrifft nach dem Wortlaut die baurechtlichen Bestimmungen dieses Paragrafen, diese sind aber in gleicher Weise zur Auslegung des § 2 heranzuziehen; nicht weiter gelesen.
-* Die Rechtssätze nennen keine Zahlen zu Beitrags- oder Gebührensätzen. **Kein Praxisfall** (Paketdatei, `offen`).
+* Die Rechtssätze nennen keine Zahlen zu Beitrags- oder Gebührensätzen; die Entscheidungstexte zweier Beschlüsse nennen aber Zahlen zur Kanaleinmündungsabgabe: VwGH 28. 3. 2025, Ra 2024/13/0013 (Regenwasserkanal, 8.141,20 Euro zuzüglich Umsatzsteuer bei Berechnungsfläche 785,83 m² und Einheitssatz 10,36 Euro; Revision zurückgewiesen) und VwGH 15. 4. 2025, Ra 2021/13/0021 (Wiederaufnahme; Berechnungsfläche 7.723,33 m², 196.079,91 Euro; Revision zurückgewiesen). **Praxisfall-Kandidat, nicht angelegt** (Paketdatei, `offen`): Der Streit geht um das „einheitliche Gebäude“ und die Geschoßzahl, die Berechnung im Einzelnen (Regenwasserkanal, Teile der Fläche) ist nicht Teil des Modells.
 
 ## Befunde
 
 * **Tirol: kein Landesgesetz über Kanalanschlussbeiträge oder Kanalgebühren gefunden.** Das Tiroler Kanalisationsgesetz 2000 (Gesetzesnummer 20000068, 20 Bestimmungen, gelesen am 7. 12. 2026) enthält nach Volltextsuche nach „Abgabe“, „Gebühr“ und „Beitrag“ keine Abgabenregelung. Das heißt: **nicht gefunden, nicht „gibt es nicht“**; die Gemeinden können sich auf die Ermächtigung im FAG 2024 stützen, ihre Verordnungen sind nicht gelesen (`Beitrag.keinLandesgesetzGefunden`).
 * **Oberösterreich und Salzburg: kein fester Rechenweg für den einzelnen Beitrag.** Beide Gesetze verlangen einen „einheitlichen objektiven Teilungsschlüssel“ und decken nur die Gesamtsumme mit den Kosten (`Beitrag.schluesselOffen`, `summe_deckel_bgld_ooe_sbg`). Für Oberösterreich ist im gelesenen Landesrecht kein Gesetz über die laufende Kanalbenützungsgebühr gefunden (das Oö. Abwasserentsorgungsgesetz 2001 regelt keine Gebühr), die Gebühr beruht dort unmittelbar auf dem FAG.
-* **Faktor 2 stammt aus dem FAG, nicht aus jedem Landesgesetz.** Ausdrücklich nennen das doppelte Jahreserfordernis Burgenland, Niederösterreich (je Quadratmeter), Steiermark, Vorarlberg und Wien. Salzburg und Kärnten verweisen auf die bundesgesetzliche Ermächtigung, ohne den Faktor zu nennen (`gebuehrRegel`, Quelle `verweisFag`; die Zahl 2 ist dort Lesart nach § 17 Abs 3 Z 4 FAG 2024).
+* **Faktor 2 stammt aus dem FAG, nicht aus jedem Landesgesetz.** Ausdrücklich nennen das doppelte Jahreserfordernis Burgenland, Niederösterreich (je Quadratmeter), Steiermark und Vorarlberg; Wien nennt es ebenfalls, die Landesermächtigung ist aber nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 10 Abs 2 Kanalräumungs- und Kanalgebührengesetz; Quelle `ausdruecklichNachrangig`, der Faktor 2 gilt dort über § 17 Abs 3 Z 4 FAG 2024). Salzburg und Kärnten verweisen auf die bundesgesetzliche Ermächtigung, ohne den Faktor zu nennen (`gebuehrRegel`, Quelle `verweisFag`; die Zahl 2 ist dort Lesart nach § 17 Abs 3 Z 4 FAG 2024).
 * **Kärnten, Burgenland, Vorarlberg: Beitragssatz mit Höchstgrenze nach Kosten; Kärnten mit festem Eurobetrag** (3.500 Euro je Bewertungseinheit, `ktn_deckel`). Kärnten verlangt bei geteilter Gebühr mindestens 50 vH Benützungsgebühr (`ktn_benuetzungsanteil`).
-* **Wien: Die Kanaleinmündungsgebühr schließt die Umsatzsteuer ein; der Einheitssatz ist vorgegeben, nicht nur gedeckelt** (11/30 der Meterkosten, `wien_einheitssatz`). Die Verordnung mit dem Einheitssatz wurde im RIS nicht gefunden (nicht modelliert). Die Wiener Abwassergebühr je Kubikmeter steht in keiner gefundenen Verordnung; gelesen ist nur der Rahmen (doppeltes Jahreserfordernis).
+* **Wien: Die Kanaleinmündungsgebühr schließt die Umsatzsteuer ein; der Einheitssatz nach § 8 Abs 4 (11/30 der Meterkosten, `wienEinheitssatzAbs4`) gilt nach § 8 Abs 10 nicht, solange eine bundesgesetzliche Ermächtigung besteht.** Dann setzt der Gemeinderat den Einheitssatz durch Verordnung fest und kann eine Wertsicherung (Baupreisindex) vorsehen; eine Grenze nennt der Wortlaut nicht (`satzgrenze .wien = keine`, `wien_einheitssatz`). Die Verordnung mit dem Einheitssatz wurde im RIS nicht gefunden (nicht modelliert). Die Wiener Abwassergebühr je Kubikmeter steht in keiner gefundenen Verordnung; gelesen ist nur der Rahmen (doppeltes Jahreserfordernis).
 
-**Annahmen:** (1) Beträge in Cent, Flächen in ganzen m², Rundung abgerundet (der Wortlaut regelt keine Rundung). (2) `Objekt` ist ein Eingabesatz: jedes Land liest nur die Felder, die sein Wortlaut verwendet (`bebaut`, `geschosse`, `unbebaut`, `wohnNutz`, `brutto`, `befestigt`, `front`, `bebauungsfaktor` in Hundertsteln). Es werden nur die Hauptfälle (Wohnnutzfläche, Geschoßfläche) abgebildet. (3) Kärnten: Die Bewertungseinheiten sind mindestens 1 (Grundeinheit, Lesart: „anzurechnen“ als Untergrenze); bei Wohnraum 0,01 je m² (10 Tausendstel). (4) Burgenland: Die Berechnungsfläche eines Wohnhauses ist die Hälfte der bebauten Fläche und die Wohnnutzfläche mit Faktor 1; weitere Bewertungsfaktoren (Betriebe, Heime) sind nicht modelliert. (5) Vorarlberg: `brutto` ist die Geschoßfläche nach § 14 Abs 2 lit a. (6) Die Höchstgrenzen rechnen mit den Kosten der gesamten Anlage, ohne die Zuschüsse abzuziehen (Burgenland § 2 Abs 2 und Steiermark § 4 Abs 2 verlangen den Abzug; der Abzug ist Sache des Eingabewertes `errichtung`).
+**Annahmen:** (1) Beträge in Cent, Flächen in ganzen m², Rundung abgerundet (der Wortlaut regelt keine Rundung). (2) `Objekt` ist ein Eingabesatz: jedes Land liest nur die Felder, die sein Wortlaut verwendet (`bebaut`, `geschosse`, `unbebaut`, `wohnNutz`, `brutto`, `befestigt`, `front`, `bebauungsfaktor` in Hundertsteln, `geschossflaeche`). Es werden nur die Hauptfälle (Wohnnutzfläche, Geschoßfläche) abgebildet. (3) Kärnten: Die Bewertungseinheiten sind mindestens 1 (Grundeinheit, Lesart: „anzurechnen“ als Untergrenze); bei Wohnraum 0,01 je m² (10 Tausendstel). (4) Burgenland: Die Berechnungsfläche eines Wohnhauses ist die Hälfte der bebauten Fläche und die Wohnnutzfläche mit Faktor 1; weitere Bewertungsfaktoren (Betriebe, Heime) sind nicht modelliert. (5) Vorarlberg: `brutto` ist die Geschoßfläche nach § 14 Abs 2 lit a. (6) Die Höchstgrenzen rechnen mit den Kosten der gesamten Anlage, ohne die Zuschüsse abzuziehen (Burgenland § 2 Abs 2 und Steiermark § 4 Abs 2 verlangen den Abzug; der Abzug ist Sache des Eingabewertes `errichtung`).
 
 ## Nicht modelliert
 
 * Erschließungs- und Aufschließungsbeiträge für unbebaute Grundstücke (Burgenland § 4, Kärnten §§ 19 bis 22, Vorarlberg § 13: siehe `GemeindeAbg.Aufschliessung`), Ergänzungs-, Nachtrags- und Sonderbeiträge, vorläufige Beiträge, Vorauszahlungen (Oberösterreich bis 80 vH).
+* Niederösterreich, Benützungsgebühr: die Geschoßfläche ist Eingabe (Kellergeschoße, nicht angeschlossene Gebäudeteile und der schmutzfrachtbezogene Anteil nach § 5 Abs 3 und 4 sind nicht gerechnet). Wien: Wertsicherung des Einheitssatzes (§ 8 Abs 10), Bauklassen- und Bauweisenregeln für den Bebauungsfaktor (§ 8 Abs 7 bis 9).
+* Vorarlberg, § 14 Abs 4 bis 6: Mindestfläche (höchstens das Doppelte, nicht mehr als 130 m²), Entfall der Teileinheiten bei reiner Niederschlags- oder reiner Schmutzwassereinleitung, Minderung bei geringem Schmutzwasseranfall; das Modell rechnet immer alle drei Teileinheiten.
 * Die Verordnungen der Gemeinden, Abgabenschuldner, Fälligkeit, Härtefälle (Niederösterreich § 5b: Minderung bis 80 vH), Wasserverbrauchsmessung, Mindestgebühren (Vorarlberg § 20 Abs 7), Fäkalienabfuhr (Niederösterreich § 8).
 * Zusammenhang mit den Bauordnungen: Die Anschlusspflicht regeln `WrBO`, `NOeBO`, `OoeBauO`, `TBO`, `SbgBauPolG`, `StmkBauG`, `VbgBauG` und `BgldBauG` nur im Baurecht, nicht hier; hier steht allein die Abgabe.
 
@@ -78,7 +81,7 @@ abbrev Land := WFBG.Wohnbaufoerderungsbeitrag.Land
 structure Objekt where
   /-- Bebaute Fläche in m². -/
   bebaut : Nat
-  /-- Zahl der an die Kanalanlage angeschlossenen Geschoße (Niederösterreich). -/
+  /-- Zahl der an die Kanalanlage angeschlossenen Geschoße (Niederösterreich, Einmündungsabgabe § 3 Abs 2). -/
   geschosse : Nat
   /-- Unbebaute Fläche in m² (Niederösterreich: nur bis 500 m² gezählt). -/
   unbebaut : Nat
@@ -92,6 +95,8 @@ structure Objekt where
   front : Nat
   /-- Bebauungsfaktor in Hundertsteln (Wien, § 8 Abs 6: 5 bis 25 und mehr). -/
   bebauungsfaktor : Nat
+  /-- Summe aller an die Kanalanlage angeschlossenen Geschoßflächen in m² (Niederösterreich, Benützungsgebühr § 5 Abs 3; angeschlossene Kellergeschoße zählen nur bei gewerblicher Nutzung, nicht angeschlossene Gebäudeteile nie). -/
+  geschossflaeche : Nat
   deriving DecidableEq, Repr
 
 /-- Kosten- und Mengenangaben der Gemeinde für die Grenze des Satzes. -/
@@ -118,17 +123,18 @@ inductive Beitrag where
   | keinLandesgesetzGefunden
   deriving DecidableEq, Repr
 
-/-- Die Grenze für den Satz je Einheit (Cent): höchstens, genau oder keine im Wortlaut. -/
+/-- Die Grenze für den Satz je Einheit (Cent): höchstens oder keine im Wortlaut. -/
 inductive Satzgrenze where
   /-- Der Satz darf den Wert nicht überschreiten. -/
   | hoechstens (cent : Nat)
-  /-- Der Satz ist durch das Gesetz bestimmt (Wien: Einheitssatz, festgesetzt durch Verordnung in dieser Höhe). -/
-  | genau (cent : Nat)
   /-- Das Landesgesetz nennt keine Grenze für den Satz je Einheit (nur für die Summe). -/
   | keine
   deriving DecidableEq, Repr
 
-/-- Die Grenze des Satzes je Einheit aus den Kosten; `gemeinsameARA`: Vorarlberg, gemeinsame Abwasserreinigungsanlage mit Einleitung ungeklärter Schmutzwässer (12 statt 8 vH). Nenner null: Der Wortlaut lässt die Rechnung offen, das Modell gibt `keine`. -/
+/-- Wien, § 8 Abs 4 Kanalanlagen- und Einmündungsgebührengesetz: Der Einheitssatz beträgt ein Drittel der durchschnittlichen Herstellungskosten je Laufmeter Mischwasserkanal, vervielfacht mit 1,10 (in Cent, abgerundet). **Nach § 8 Abs 10 nicht anzuwenden, solange eine bundesgesetzliche Ermächtigung besteht** (FAG 2024); dann setzt der Gemeinderat den Einheitssatz durch Verordnung fest, `satzgrenze .wien` ist deshalb `keine`. -/
+def wienEinheitssatzAbs4 (k : Kosten) : Nat := k.lfmKosten * 11 / 30
+
+/-- Die Grenze des Satzes je Einheit aus den Kosten; `gemeinsameARA`: Vorarlberg, gemeinsame Abwasserreinigungsanlage mit Einleitung ungeklärter Schmutzwässer (12 statt 8 vH). Nenner null: Der Wortlaut lässt die Rechnung offen, das Modell gibt `keine`. Wien: `keine` (siehe `wienEinheitssatzAbs4`). -/
 def satzgrenze (l : Land) (k : Kosten) (gemeinsameARA : Bool) : Satzgrenze :=
   match l with
   | .burgenland => if k.summeFlaeche = 0 then .keine else .hoechstens (k.errichtung * 10 / (11 * k.summeFlaeche))
@@ -136,14 +142,13 @@ def satzgrenze (l : Land) (k : Kosten) (gemeinsameARA : Bool) : Satzgrenze :=
   | .niederoesterreich => if k.laenge = 0 then .keine else .hoechstens (k.errichtung * 5 / (100 * k.laenge))
   | .steiermark => if k.laenge = 0 then .keine else .hoechstens (k.errichtung * 75 / (1000 * k.laenge))
   | .vorarlberg => .hoechstens (k.lfmKosten * (if gemeinsameARA then 12 else 8) / 100)
-  | .wien => .genau (k.lfmKosten * 11 / 30)
+  | .wien => .keine
   | _ => .keine
 
 /-- Passt der Satz zur Grenze? -/
 def satzPasst (g : Satzgrenze) (satz : Nat) : Bool :=
   match g with
   | .hoechstens m => decide (satz ≤ m)
-  | .genau m => decide (satz = m)
   | .keine => true
 
 /-- Der Anschlussbeitrag eines Wohnhauses oder Gebäudes für den Satz `satz` je Einheit (Cent). Die Einheiten: Burgenland m² Berechnungsfläche, Kärnten Bewertungseinheit, Niederösterreich m² Berechnungsfläche,
@@ -190,6 +195,8 @@ inductive Quelle where
   | ausdruecklich
   /-- Das Landesgesetz verweist auf die bundesgesetzliche Ermächtigung (Faktor 2 nach § 17 Abs 3 Z 4 FAG 2024, Lesart). -/
   | verweisFag
+  /-- Das Landesgesetz nennt den Faktor 2 ausdrücklich, die Landesermächtigung ist aber nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (Wien); solange sie besteht, gilt der Faktor 2 nach § 17 Abs 3 Z 4 FAG 2024. -/
+  | ausdruecklichNachrangig
   deriving DecidableEq, Repr
 
 /-- Regel der Gebühr: Vielfaches des Jahreserfordernisses, Quelle und Mindestanteil der Benützungsgebühr in vH. -/
@@ -211,7 +218,7 @@ def gebuehrRegel (l : Land) : Option GebuehrRegel :=
   | .salzburg => some ⟨2, .verweisFag, 0⟩
   | .steiermark => some ⟨2, .ausdruecklich, 0⟩
   | .vorarlberg => some ⟨2, .ausdruecklich, 0⟩
-  | .wien => some ⟨2, .ausdruecklich, 0⟩
+  | .wien => some ⟨2, .ausdruecklichNachrangig, 0⟩
   | _ => none
 
 /-- Prüfung des Gebührenaufkommens gegen das Jahreserfordernis (Cent). -/
@@ -227,22 +234,22 @@ def benuetzungsanteil (l : Land) (benuetzung gesamt : Nat) : Pruefung :=
   | some r => if r.benuetzungMindest = 0 then .keineRegelGelesen else
       if r.benuetzungMindest * gesamt ≤ 100 * benuetzung then .zulaessig else .unzulaessig
 
-/-- Niederösterreich, § 5a Abs 2: Der größte Einheitssatz der Kanalbenützungsgebühr in Cent je m² Berechnungsfläche ist der doppelte Jahresaufwand abzüglich des voraussichtlichen Ertrags des schmutzfrachtbezogenen Anteils, geteilt durch die Berechnungsfläche aller angeschlossenen Geschoße. -/
+/-- Niederösterreich, § 5a Abs 2: Der größte Einheitssatz der Kanalbenützungsgebühr in Cent je m² ist der doppelte Jahresaufwand abzüglich des voraussichtlichen Ertrags des schmutzfrachtbezogenen Anteils, geteilt durch die Summe aller angeschlossenen Geschoßflächen (Berechnungsfläche nach § 5 Abs 3). Der Nenner `flaeche` ist die Geschoßfläche der ganzen Gemeinde in m². -/
 def noeEinheitssatzGrenze (jahresaufwand schmutzErtrag flaeche : Nat) : Nat :=
   if flaeche = 0 then 0 else (2 * jahresaufwand - schmutzErtrag) / flaeche
 
-/-- Niederösterreich, Berechnungsfläche in m² (abgerundet): die Hälfte der bebauten Fläche mal die um 1 erhöhte Zahl der Geschoße, vermehrt um 15 vH der unbebauten Fläche (höchstens 500 m²). -/
+/-- Niederösterreich, Berechnungsfläche der **Kanaleinmündungsabgabe** (§ 3 Abs 2) in m² (abgerundet): die Hälfte der bebauten Fläche mal die um 1 erhöhte Zahl der Geschoße, vermehrt um 15 vH der unbebauten Fläche (höchstens 500 m²). -/
 def noeBerechnungsflaeche (o : Objekt) : Nat :=
   (o.bebaut * (o.geschosse + 1) * 100 + 30 * min o.unbebaut 500) / 200
 
-/-- Die jährliche Kanalbenützungsgebühr in Niederösterreich: Berechnungsfläche mal Einheitssatz (ohne schmutzfrachtbezogenen Anteil, der hier nicht modelliert ist), bei Einleitung von Schmutz- und Niederschlagswasser mit einem um 10 vH erhöhten Einheitssatz (§ 5 Abs 2). -/
+/-- Die jährliche Kanalbenützungsgebühr in Niederösterreich (§ 5 Abs 2 und 3): **Summe aller angeschlossenen Geschoßflächen** mal Einheitssatz (nicht die Berechnungsfläche der Einmündungsabgabe nach § 3 Abs 2, vgl. VwGH Ra 2021/13/0021), ohne schmutzfrachtbezogenen Anteil (nicht modelliert); bei Einleitung von Schmutz- und Niederschlagswasser mit einem um 10 vH erhöhten Einheitssatz (§ 5 Abs 2, abgerundet). -/
 def noeGebuehr (o : Objekt) (einheitssatz : Nat) (auchNiederschlag : Bool) : Nat :=
-  noeBerechnungsflaeche o * (if auchNiederschlag then einheitssatz * 110 / 100 else einheitssatz)
+  o.geschossflaeche * (if auchNiederschlag then einheitssatz * 110 / 100 else einheitssatz)
 
 /-! ## Der Rahmen der Länder: Beispiele und Grenzfälle -/
 
-/-- Ein Beispielobjekt: 100 m² bebaut, zwei Geschoße, 400 m² unbebaut, 120 m² Wohnnutzfläche, 200 m² Bruttogeschoßfläche, 150 m² befestigt, 30 m Front, Bebauungsfaktor 0,08. -/
-def haus : Objekt := ⟨100, 2, 400, 120, 200, 150, 30, 8⟩
+/-- Ein Beispielobjekt: 100 m² bebaut, zwei Geschoße, 400 m² unbebaut, 120 m² Wohnnutzfläche, 200 m² Bruttogeschoßfläche, 150 m² befestigt, 30 m Front, Bebauungsfaktor 0,08, 200 m² angeschlossene Geschoßfläche. -/
+def haus : Objekt := ⟨100, 2, 400, 120, 200, 150, 30, 8, 200⟩
 
 /-- Beispielkosten: 3 Millionen Euro Errichtung, 10 000 m Netz, 20 000 m² Berechnungsfläche, 500 Euro je Laufmeter. -/
 def kosten : Kosten := ⟨300000000, 10000, 20000, 50000⟩
@@ -290,11 +297,11 @@ theorem vbg_gemeinsame_ara_hoeher (k : Kosten) :
   refine ⟨k.lfmKosten * 8 / 100, k.lfmKosten * 12 / 100, rfl, rfl, ?_⟩
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
 
-/-- Wien: Der Einheitssatz ist genau ein Drittel mal 1,10 der Meterkosten (hier 500 Euro: 183,33 Euro); ein anderer Satz ist unzulässig. Die Gebühr aus Front (30 m) und bebauter Fläche (100 m² bei Faktor 0,08) ist die Hälfte der Summe. -/
+/-- Wien: Der Wortlaut des § 8 Abs 4 (ein Drittel mal 1,10 der Meterkosten, hier bei 500 Euro 183,33 Euro) gilt nur ohne bundesgesetzliche Ermächtigung (§ 8 Abs 10); das Modell nennt deshalb keine Grenze für den Satz, jeder Satz der Gemeinde rechnet. Die Gebühr aus Front (30 m) und bebauter Fläche (100 m² bei Faktor 0,08) ist die Hälfte der Summe. -/
 theorem wien_einheitssatz :
-    satzgrenze .wien kosten false = .genau 18333 ∧
+    wienEinheitssatzAbs4 kosten = 18333 ∧ satzgrenze .wien kosten false = .keine ∧
     beitragGeprueft .wien kosten false haus 18333 = .betrag ((30 * 18333 + 100 * 8 * 18333 / 100) / 2) ∧
-    beitragGeprueft .wien kosten false haus 18332 = .satzUnzulaessig := by decide
+    beitragGeprueft .wien kosten false haus 18332 = .betrag ((30 * 18332 + 100 * 8 * 18332 / 100) / 2) := by decide
 
 /-- Oberösterreich und Salzburg: kein Rechenweg für den einzelnen Beitrag; Tirol: kein Landesgesetz gefunden. -/
 theorem schluessel_offen_und_nicht_gefunden (k : Kosten) (a : Bool) (o : Objekt) (s : Nat) :
@@ -308,7 +315,7 @@ theorem summe_deckel_bgld_ooe_sbg :
     summePruefen .oberoesterreich 100 101 = .unzulaessig ∧ summePruefen .salzburg 100 99 = .zulaessig ∧
     summePruefen .kaernten 100 101 = .keineRegelGelesen ∧ summePruefen .steiermark 100 101 = .keineRegelGelesen := by decide
 
-/-- Niederösterreich, VwGH Ra 2021/13/0022: Die Berechnungsfläche ist pauschal; sie hängt nur von der bebauten Fläche, der Geschoßzahl und der unbebauten Fläche ab, nicht von der Fläche der einzelnen Geschoße (Definitionssatz, ausgewiesen). -/
+/-- Niederösterreich, VwGH Ra 2021/13/0022: Die Berechnungsfläche der Einmündungsabgabe ist pauschal; sie hängt nur von der bebauten Fläche, der Geschoßzahl und der unbebauten Fläche ab, nicht von der Fläche der einzelnen Geschoße (Definitionssatz, ausgewiesen). -/
 theorem noe_pauschal (o p : Objekt) (h1 : o.bebaut = p.bebaut) (h2 : o.geschosse = p.geschosse) (h3 : o.unbebaut = p.unbebaut) :
     noeBerechnungsflaeche o = noeBerechnungsflaeche p := by
   simp only [noeBerechnungsflaeche, h1, h2, h3]
@@ -325,7 +332,7 @@ theorem noe_beitrag_monoton (o : Objekt) (m satz : Nat) :
 
 /-! ## Gebühren -/
 
-/-- Das doppelte Jahreserfordernis als Obergrenze: Aufkommen bis genau zum Doppelten ist zulässig, ein Cent mehr nicht (Burgenland, Steiermark, Vorarlberg, Wien, Niederösterreich ausdrücklich; Kärnten und Salzburg Verweis auf das FAG). -/
+/-- Das doppelte Jahreserfordernis als Obergrenze: Aufkommen bis genau zum Doppelten ist zulässig, ein Cent mehr nicht (Burgenland, Steiermark, Vorarlberg, Niederösterreich ausdrücklich; Wien ausdrücklich, aber nachrangig zur bundesgesetzlichen Ermächtigung; Kärnten und Salzburg Verweis auf das FAG). -/
 theorem gebuehr_doppeltes_erfordernis :
     gebuehrPruefen .burgenland 1000000 2000000 = .zulaessig ∧ gebuehrPruefen .burgenland 1000000 2000001 = .unzulaessig ∧
     gebuehrPruefen .steiermark 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .vorarlberg 1000000 2000000 = .zulaessig ∧
@@ -341,10 +348,10 @@ theorem ktn_benuetzungsanteil :
     benuetzungsanteil .kaernten 50 100 = .zulaessig ∧ benuetzungsanteil .kaernten 49 100 = .unzulaessig ∧
     benuetzungsanteil .steiermark 1 100 = .keineRegelGelesen := by decide
 
-/-- Niederösterreich: Bei 300 000 Euro Jahresaufwand, 10 000 Euro schmutzfrachtbezogenem Ertrag und 100 000 m² Berechnungsfläche ist der Einheitssatz höchstens 5,90 Euro je m². -/
+/-- Niederösterreich: Bei 300 000 Euro Jahresaufwand, 10 000 Euro schmutzfrachtbezogenem Ertrag und 100 000 m² Geschoßfläche ist der Einheitssatz höchstens 5,90 Euro je m². Das Haus hat 200 m² angeschlossene Geschoßfläche; die Berechnungsfläche der Einmündungsabgabe (210 m²) ist eine andere Größe. -/
 theorem noe_gebuehr_grenze :
-    noeEinheitssatzGrenze 30000000 1000000 100000 = 590 ∧ noeGebuehr haus 590 false = 210 * 590 ∧
-    noeGebuehr haus 590 true = 210 * 649 := by decide
+    noeEinheitssatzGrenze 30000000 1000000 100000 = 590 ∧ noeGebuehr haus 590 false = 200 * 590 ∧
+    noeGebuehr haus 590 true = 200 * 649 ∧ noeBerechnungsflaeche haus ≠ haus.geschossflaeche := by decide
 
 /-- Niederösterreich: Je höher der Jahresaufwand, desto höher die Grenze des Einheitssatzes (Monotonie). -/
 theorem noe_einheitssatz_monoton {a b : Nat} (h : a ≤ b) (s f : Nat) :

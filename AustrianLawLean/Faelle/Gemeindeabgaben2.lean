@@ -27,10 +27,10 @@ Was darf die Gemeinde einmalig verlangen, was laufend, und was bedeuten die Gren
 * **Stellplatz-Ausgleichsabgabe (NÖ Bauordnung 2014 § 41):** Der Tarif der Gemeinde richtet sich nach den Grundbeschaffungs- und Baukosten für 30 m²; bei angenommenen 80 Euro Grund und 150 Euro Baukosten je m² sind das 6.900 Euro für den einen fehlenden Stellplatz.
   Der Wortlaut nennt keine Zahlengrenze (`fall_stellplatz`).
 * **Einmalig insgesamt:** 16.762,50 Euro (`fall_einmalig`).
-* **Kanalbenützungsgebühr (§§ 5, 5a):** 225 m² mal 2,30 Euro je m² sind 517,50 Euro; die Grenze des Einheitssatzes ist 2,35 Euro (doppelter Jahresaufwand von 480 000 Euro abzüglich 20 000 Euro Ertrag des schmutzfrachtbezogenen Anteils, bei 400 000 m²); 2,40 Euro wären unzulässig (`fall_kanalgebuehr`).
+* **Kanalbenützungsgebühr (§§ 5, 5a):** Berechnungsfläche der Gebühr ist die Summe der angeschlossenen Geschoßflächen (§ 5 Abs 3), hier 200 m² (zwei Geschoße zu je 100 m², ohne Keller), nicht die 225 m² der Einmündungsabgabe; 200 m² mal 2,30 Euro je m² sind 460 Euro. Die Grenze des Einheitssatzes ist 2,35 Euro (doppelter Jahresaufwand von 480 000 Euro abzüglich 20 000 Euro Ertrag des schmutzfrachtbezogenen Anteils, bei 400 000 m² Geschoßfläche der Gemeinde); 2,40 Euro wären unzulässig (`fall_kanalgebuehr`).
 * **Wassergebühren (§§ 9, 10):** Der Zähler bis 5 m³/h hat die Verrechnungsgröße 3; bei 2 Euro Bereitstellungsbetrag (mindestens 1,80 Euro) sind es 6 Euro, bei 150 m³ zu 2,20 Euro 330 Euro Bezugsgebühr (`fall_wassergebuehr`).
 * **Abfallgebühr (§ 24):** Tonne mit 8,50 Euro Grundgebühr und 26 Abfuhren: 221 Euro; der Jahresertrag der Gemeinde darf das Doppelte des Jahresaufwandes nicht überschreiten (`fall_abfall`).
-* **Im ersten Jahr laufend:** 1.074,50 Euro (`fall_laufend`).
+* **Im ersten Jahr laufend:** 1.017 Euro (`fall_laufend`).
 
 ## Verwendete Normen
 
@@ -40,7 +40,7 @@ NÖ Gemeindewasserleitungsgesetz 1978 §§ 6, 9, 10, NÖ Abfallwirtschaftsgesetz
 ## Nicht modelliert
 
 * Die Anrechnung früherer Leistungen auf die Aufschließungsabgabe (§ 38 Abs 7), die Vorauszahlungen, der schmutzfrachtbezogene Gebührenanteil der Kanalgebühr, die Befreiungen, die Bereitstellungsgebühr des Abfalls, Fälligkeiten und Umsatzsteuer, Verordnungen der Gemeinde (Sätze sind erfundene Eingaben).
-* Kein Praxisfall: zu diesen Abgaben wurde keine gefestigte Rechtsprechung mit Zahlen gefunden. Die Zahlen und der Sachverhalt sind erfunden.
+* Kein Praxisfall angelegt: Rechtssätze ohne Zahlen; zwei VwGH-Beschlüsse zur Kanaleinmündungsabgabe nennen Zahlen (Ra 2024/13/0013, Ra 2021/13/0021, Vorschlag unter `GemeindeAbg.Kanal`, Rechtsprechung). Die Zahlen und der Sachverhalt dieses Falls sind erfunden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -49,7 +49,7 @@ namespace AustrianLawLean.Faelle.Gemeindeabgaben2
 
 open GemeindeAbg
 
-/-- Das Haus für die Kanalabgabe: 100 m² bebaut, zwei Geschoße, 800 m² unbebaut (zählt bis 500 m²). -/
+/-- Das Haus für die Kanalabgabe: 100 m² bebaut, zwei Geschoße (200 m² angeschlossene Geschoßfläche), 800 m² unbebaut (zählt bis 500 m²). -/
 def hausKanal : Kanal.Objekt := { Kanal.haus with unbebaut := 800 }
 
 /-- Das Haus für die Wasserabgabe (Wohngebäude, zwei Geschoße). -/
@@ -78,9 +78,9 @@ theorem fall_stellplatz :
 theorem fall_einmalig :
     Aufschliessung.noeAufschliessung 900 100 25000 + Kanal.noeBerechnungsflaeche hausKanal * 650 + 225 * 400 + Ausgleichsabgaben.noeStellplatz 1 690000 = 1676250 := by decide
 
-/-- **Frage:** Was kostet die Kanalbenützungsgebühr bei 2,30 Euro Einheitssatz, und wie hoch darf der Satz sein? **Antwort:** 517,50 Euro; der Satz darf höchstens 2,35 Euro betragen, 2,40 Euro wären unzulässig. -/
+/-- **Frage:** Was kostet die Kanalbenützungsgebühr bei 2,30 Euro Einheitssatz, und wie hoch darf der Satz sein? **Antwort:** 460 Euro (200 m² Geschoßfläche mal 2,30 Euro); der Satz darf höchstens 2,35 Euro betragen, 2,40 Euro wären unzulässig. -/
 theorem fall_kanalgebuehr :
-    Kanal.noeGebuehr hausKanal 230 false = 51750 ∧ Kanal.noeEinheitssatzGrenze 48000000 2000000 400000 = 235 ∧
+    Kanal.noeGebuehr hausKanal 230 false = 46000 ∧ Kanal.noeEinheitssatzGrenze 48000000 2000000 400000 = 235 ∧
     ¬ (240 ≤ Kanal.noeEinheitssatzGrenze 48000000 2000000 400000) := by decide
 
 /-- **Frage:** Was kosten Bereitstellung und Bezug des Wassers im ersten Jahr? **Antwort:** 6 Euro Bereitstellungsgebühr (Verrechnungsgröße 3 mal 2 Euro; mindestens 1,80 Euro) und 330 Euro Bezugsgebühr (150 m³ zu 2,20 Euro). -/
@@ -93,8 +93,8 @@ theorem fall_abfall :
     Abfall.noeTonnen 850 1 26 = 22100 ∧ Abfall.aufkommenPruefen .niederoesterreich 100000000 200000000 = .zulaessig ∧
     Abfall.aufkommenPruefen .niederoesterreich 100000000 200000001 = .unzulaessig := by decide
 
-/-- **Frage:** Was zahlt die Familie im ersten Jahr laufend? **Antwort:** 1.074,50 Euro (517,50 plus 6 plus 330 plus 221 Euro). -/
+/-- **Frage:** Was zahlt die Familie im ersten Jahr laufend? **Antwort:** 1.017 Euro (460 plus 6 plus 330 plus 221 Euro). -/
 theorem fall_laufend :
-    Kanal.noeGebuehr hausKanal 230 false + Wasser.noeBereitstellung 5 200 + Wasser.bezugsgebuehr 150 220 + Abfall.noeTonnen 850 1 26 = 107450 := by decide
+    Kanal.noeGebuehr hausKanal 230 false + Wasser.noeBereitstellung 5 200 + Wasser.bezugsgebuehr 150 220 + Abfall.noeTonnen 850 1 26 = 101700 := by decide
 
 end AustrianLawLean.Faelle.Gemeindeabgaben2

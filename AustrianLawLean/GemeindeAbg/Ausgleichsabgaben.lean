@@ -16,8 +16,7 @@ Die Bauordnungen (`WrBO`, `NOeBO`, `SbgBauPolG`, `TBO`, `VbgBauG`) regeln, wie v
 | Salzburg | Bautechnikgesetz 2015 §§ 50, 51 | `LSB40018164`, `LSB40018165` |
 | Vorarlberg | Baugesetz §§ 11, 13 | `LVB40009310`, `LVB40009312` |
 | Tirol | Verkehrsaufschließungs- und Ausgleichsabgabengesetz §§ 3, 5, 25 und Anpassungsverordnung | `LTI40050260`, `LTI40050261`, `LTI40046827`, `LTI40052186` |
-| Burgenland, Kärnten, Steiermark | **nicht gefunden** (siehe Befunde) | – |
-| Oberösterreich | **nicht gelesen** | – |
+| Burgenland, Kärnten, Steiermark, Oberösterreich | **nicht gefunden** (siehe Befunde); Steiermark: Baumschutzgesetz 1989 § 2a Abs 3 und 4 (Ausgleichszahlung, `LST40027989`) | – |
 
 Zitate (Wortlaut RIS):
 * **Wien, Garagengesetz §§ 50, 50a, 54 (`LWI40016502`, `LWI40016507`, `LWI40016505`):** „bei Wohngebäuden: für je 100 m² Wohnnutzfläche ist ein Stellplatz zu schaffen.“ „Bei Anwendung der Abs. 1 und 2 ist ein Stellplatz jeweils nur für die volle Verhältniszahl zu berechnen.“ (§ 50 Abs 3).
@@ -37,8 +36,10 @@ Zitate (Wortlaut RIS):
 
 ## Befunde
 
-* **Burgenland, Kärnten, Steiermark: keine Ausgleichsabgabe für Stellplätze oder Spielplätze im Baugesetz gefunden.** Die Volltextsuche im Burgenländischen Baugesetz 1997, in der Kärntner Bauordnung 1996 und im Steiermärkischen Baugesetz nach „Ausgleichsabgabe“, „Stellplatzabgabe“, „Aufschließungsabgabe“ ergab keinen Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“** (andere Gesetze, etwa Garagen- oder Raumordnungsgesetze, sind nicht durchsucht). Oberösterreich ist nicht gelesen.
+* **Burgenland, Kärnten, Steiermark, Oberösterreich: keine Ausgleichsabgabe für Stellplätze oder Spielplätze gefunden.** Die Volltextsuche im Burgenländischen Baugesetz 1997, in der Kärntner Bauordnung 1996 und im Steiermärkischen Baugesetz nach „Ausgleichsabgabe“, „Stellplatzabgabe“, „Aufschließungsabgabe“ ergab keinen Treffer; für Oberösterreich ergab die Volltextsuche im gesamten konsolidierten Landesrecht (7. 12. 2026) nach „Ausgleichsabgabe“, „Stellplatzabgabe“ und „Spielplatzabgabe“ 0 Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“** (andere Gesetze, etwa Garagen- oder Raumordnungsgesetze, sind für die ersten drei Länder nicht durchsucht).
+* **Steiermark: Das Baumschutzgesetz 1989 kennt eine Ausgleichszahlung** (§ 2a Abs 3 und 4, `LST40027989`): Kann die Ersatzpflanzung nicht erfüllt werden, ist im Bescheid eine Ausgleichszahlung vorzuschreiben, die sich „an den jeweiligen durchschnittlichen Anschaffungs- und Pflanzungskosten für einen Baum“ orientiert und der Gemeinde zufließt. Der Wortlaut nennt keine Zahl; nicht modelliert.
 * **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Dass auch das Ergebnis der Prozentrechnung abgerundet wird, steht nicht im Wortlaut (Lesart, `wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro (`wien_einheitssatz`).
+* **Wien, Baumschutz: Der Betrag von 5.000 Euro je Baum wird nach VPI 2020 valorisiert** (§ 9 Abs 3a und 3b: ab 3 vH Änderung seit 1. 1. 2025, Stichtag 30. Juni, Anpassung zum folgenden 1. Jänner); der Betrag des Jahres 2026 steht nicht im Gesetzestext, eine Kundmachung wurde nicht gefunden (`wienBaumAusgleich` nimmt den Einheitssatz als Eingabe, `wienBaumEinheitssatzWortlaut` ist der Wortlaut).
 * **Salzburg: Die Grundlage der Stellplatzabgabe ist 25 m² mal (Grundpreis plus 200 Euro), höchstens 20.000 Euro je Stellplatz** (`sbg_stellplatz`). Das Landesgesetz nennt den Satz als Grundlage der Festsetzung, nur die 20.000 Euro sind eine ausdrückliche Grenze (hier geprüft).
 * **Niederösterreich: Tarif nach Kosten für 30 m² (Auto) oder 3 m² (Fahrrad), keine Zahlengrenze im Wortlaut** (`noe_stellplatz`). Die Spielplatzabgabe ist Fläche mal Richtwert.
 * **Vorarlberg: Die Spielplatzabgabe von 1.840 und 1.300 Euro je Wohnung sind Ausgangswerte von 2012, die Beträge des Jahres 2026 folgen aus dem Baukostenindex und stehen nicht im Gesetzestext** (`vbg_index`). `site/steuern.json` nennt 1.840 und 1.300 Euro mit dem Hinweis auf die jährliche Indexierung.
@@ -48,8 +49,8 @@ Zitate (Wortlaut RIS):
 
 ## Nicht modelliert
 
-* Stellplatzverpflichtung außerhalb von Wohngebäuden (§ 50 Abs 1 Z 2 bis 5), Kleingärten, Bebauungsplan-Regulativ im Einzelnen (nur die Spanne 10 bis 110 vH), Stellplatzbedarf in Niederösterreich (§ 63 NÖ BO) und Salzburg (§ 39 BTG), Ersatzbaum-Sonderfälle (Wien § 6 Abs 2 Verhältnis 1:1), Valorisierung (Wien Baumschutzgesetz § 9 Abs 3a, 3b), Rückzahlung, Verwendungszweck, Abgabenschuldner und Haftung.
-* Wien Baumschutzgesetz: Die Valorisierung (VPI-Schwellenwert) ist nicht modelliert; der Betrag 5.000 Euro ist der Wortlaut des § 9 Abs 3.
+* Stellplatzverpflichtung außerhalb von Wohngebäuden (§ 50 Abs 1 Z 2 bis 5), Kleingärten, Bebauungsplan-Regulativ im Einzelnen (nur die Spanne 10 bis 110 vH), Stellplatzbedarf in Niederösterreich (§ 63 NÖ BO) und Salzburg (§ 39 BTG), Ersatzbaum-Sonderfälle (Wien § 6 Abs 2 Verhältnis 1:1), Rückzahlung, Verwendungszweck, Abgabenschuldner und Haftung.
+* Wien Baumschutzgesetz: Die Valorisierung (VPI-Schwellenwert) ist nicht gerechnet; der Betrag 5.000 Euro ist der Wortlaut des § 9 Abs 3, der valorisierte Betrag ist Eingabe. Salzburg: Die Landesregierung kann die 200 Euro Errichtungskosten und das Höchstmaß 20.000 Euro nach dem Baukostenindex ändern (§ 51); eine Verordnung wurde nicht gefunden. Wien Garagengesetz: Der Einheitssatz der Verordnung ist die Eingabe `wienEinheitssatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -66,8 +67,6 @@ inductive Ergebnis where
   | satzUnzulaessig
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | keinLandesgesetzGefunden
-  /-- Das Landesrecht des Landes wurde für diese Abgabe nicht gelesen. -/
-  | nichtGelesen
   deriving DecidableEq, Repr
 
 /-- Die Zahl der fehlenden Einheiten: geforderte minus vorgesehene, nicht negativ. -/
@@ -90,8 +89,11 @@ def wienEinheitssatz : Nat := 1632000
 /-- Wien, Baumschutzgesetz § 6 Abs 2: Zahl der Ersatzbäume aus dem Stammumfang in cm: pro angefangenen 15 cm einer (Regelfall; § 4 Abs 1 Z 1, 3, 6 Verhältnis 1:1 ist nicht modelliert). -/
 def wienErsatzbaeume (stammumfangCm : Nat) : Nat := (stammumfangCm + 14) / 15
 
-/-- Wien, Baumschutzgesetz § 9 Abs 3: Ausgleichsabgabe in Cent: 5.000 Euro je Baum, um den die Ersatzpflanzungen hinter der geforderten Zahl zurückbleiben. -/
-def wienBaumAusgleich (gefordert gepflanzt : Nat) : Nat := fehlend gefordert gepflanzt * 500000
+/-- Wien, Baumschutzgesetz § 9 Abs 3: Einheitssatz nach dem Wortlaut, 5.000 Euro je Baum (Cent). **Nach Abs 3a und 3b valorisiert der Magistrat den Betrag** nach dem VPI 2020 (Schwellenwert 3 vH, Stichtag 30. Juni, erstmals seit 1. Jänner 2025, aufgerundet auf 10 Cent); eine Kundmachung mit einem neuen Betrag wurde nicht gefunden. -/
+def wienBaumEinheitssatzWortlaut : Nat := 500000
+
+/-- Wien, Baumschutzgesetz § 9 Abs 3: Ausgleichsabgabe in Cent: Einheitssatz (Wortlaut 5.000 Euro, gegebenenfalls valorisiert, Eingabe) je Baum, um den die Ersatzpflanzungen hinter der geforderten Zahl zurückbleiben. -/
+def wienBaumAusgleich (einheitssatz gefordert gepflanzt : Nat) : Nat := fehlend gefordert gepflanzt * einheitssatz
 
 /-! ## Niederösterreich, Salzburg, Vorarlberg, Tirol: Stellplätze -/
 
@@ -137,7 +139,7 @@ def tirolSpielplatz (wohnungen : Nat) (angepasst : Bool) : Nat :=
   else if wohnungen ≤ 50 then (if angepasst then 1837600 else 1500000)
   else (if angepasst then 3062600 else 2500000)
 
-/-- Die Stellplatzabgabe je Land (Beispieleingabe: `satz` je Stellplatz in Cent, `zahl` fehlende Stellplätze). Burgenland, Kärnten, Steiermark: kein Landesgesetz gefunden; Oberösterreich nicht gelesen; Wien rechnet mit dem Einheitssatz der Verordnung. -/
+/-- Die Stellplatzabgabe je Land (Beispieleingabe: `satz` je Stellplatz in Cent, `zahl` fehlende Stellplätze). Burgenland, Kärnten, Steiermark, Oberösterreich: kein Landesgesetz gefunden; Wien rechnet mit dem Einheitssatz der Verordnung. -/
 def stellplatzAbgabe (l : Land) (satz zahl : Nat) : Ergebnis :=
   match l with
   | .wien => wienAusgleich satz zahl 0
@@ -145,8 +147,7 @@ def stellplatzAbgabe (l : Land) (satz zahl : Nat) : Ergebnis :=
   | .salzburg => sbgStellplatz satz zahl
   | .vorarlberg => .betrag (satz * zahl)
   | .tirol => .betrag (tirolStellplatz satz false zahl)
-  | .burgenland | .kaernten | .steiermark => .keinLandesgesetzGefunden
-  | .oberoesterreich => .nichtGelesen
+  | .burgenland | .kaernten | .steiermark | .oberoesterreich => .keinLandesgesetzGefunden
 
 /-! ## Beispiele und Grenzfälle -/
 
@@ -166,13 +167,14 @@ theorem wien_ausgleich_monoton (satz g : Nat) {v v' : Nat} (h : v ≤ v') (hs : 
   refine ⟨fehlend g v * satz, fehlend g v' * satz, by simp [wienAusgleich, hs'], by simp [wienAusgleich, hs'], ?_⟩
   exact Nat.mul_le_mul_right _ (by unfold fehlend; omega)
 
-/-- Wien, Baumschutz: ein Ersatzbaum je angefangene 15 cm Stammumfang; 5.000 Euro je fehlendem Baum. Ein Baum mit 80 cm Umfang braucht 6 Ersatzbäume (80 durch 15 aufgerundet); 4 gepflanzt: 10.000 Euro. -/
+/-- Wien, Baumschutz: ein Ersatzbaum je angefangene 15 cm Stammumfang; 5.000 Euro (Wortlaut) je fehlendem Baum. Ein Baum mit 80 cm Umfang braucht 6 Ersatzbäume (80 durch 15 aufgerundet); 4 gepflanzt: 10.000 Euro; bei einem valorisierten Einheitssatz von 5.150 Euro 10.300 Euro. -/
 theorem wien_baum :
     wienErsatzbaeume 15 = 1 ∧ wienErsatzbaeume 16 = 2 ∧ wienErsatzbaeume 80 = 6 ∧ wienErsatzbaeume 0 = 0 ∧
-    wienBaumAusgleich 6 4 = 1000000 ∧ wienBaumAusgleich 6 6 = 0 ∧ wienBaumAusgleich 6 9 = 0 := by decide
+    wienBaumAusgleich wienBaumEinheitssatzWortlaut 6 4 = 1000000 ∧ wienBaumAusgleich wienBaumEinheitssatzWortlaut 6 6 = 0 ∧
+    wienBaumAusgleich wienBaumEinheitssatzWortlaut 6 9 = 0 ∧ wienBaumAusgleich 515000 6 4 = 1030000 := by decide
 
 /-- Wien, Baumschutz: Die Abgabe wächst mit der geforderten Zahl an Bäumen (Monotonie) und sinkt mit jeder gepflanzten. -/
-theorem wien_baum_monoton {g g' p : Nat} (h : g ≤ g') : wienBaumAusgleich g p ≤ wienBaumAusgleich g' p := by
+theorem wien_baum_monoton (e : Nat) {g g' p : Nat} (h : g ≤ g') : wienBaumAusgleich e g p ≤ wienBaumAusgleich e g' p := by
   unfold wienBaumAusgleich fehlend
   exact Nat.mul_le_mul_right _ (by omega)
 
@@ -211,10 +213,10 @@ theorem tirol_angepasst_nicht_niedriger (w : Nat) : tirolSpielplatz w false ≤ 
   repeat' split
   all_goals omega
 
-/-- Die Stellplatzabgabe je Land: Burgenland, Kärnten und Steiermark nicht gefunden (nicht „gibt es nicht“); Oberösterreich nicht gelesen. -/
+/-- Die Stellplatzabgabe je Land: Burgenland, Kärnten, Steiermark und Oberösterreich nicht gefunden (nicht „gibt es nicht“). -/
 theorem stellplatz_laender :
     stellplatzAbgabe .burgenland 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .kaernten 100 2 = .keinLandesgesetzGefunden ∧
-    stellplatzAbgabe .steiermark 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .oberoesterreich 100 2 = .nichtGelesen ∧
+    stellplatzAbgabe .steiermark 100 2 = .keinLandesgesetzGefunden ∧ stellplatzAbgabe .oberoesterreich 100 2 = .keinLandesgesetzGefunden ∧
     stellplatzAbgabe .niederoesterreich 100 2 = .betrag 200 ∧ stellplatzAbgabe .salzburg 2000001 1 = .satzUnzulaessig := by decide
 
 /-! ## Nicht leer, ausgewiesen -/
