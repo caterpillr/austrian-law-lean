@@ -24645,6 +24645,17 @@
       "notiz": "Rundung auf zehn Cent"
     },
     {
+      "kurz": "Tiroler TourismusG 2006",
+      "gesetzesnummer": "20000163",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40049646",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
       "kurz": "Sbg. TourismusG 2003",
       "gesetzesnummer": "20000248",
       "art": "§",
@@ -25248,6 +25259,17 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "LKT40021102",
+      "dateien": [
+        "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-AAG",
+      "gesetzesnummer": "20001046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40021109",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],

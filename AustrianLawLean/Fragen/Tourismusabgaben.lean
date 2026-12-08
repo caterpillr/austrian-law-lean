@@ -24,7 +24,7 @@ theorem frage_jugendlicher :
 
 open TourismusAbg.Naechtigungsabgabe in
 /-- **Frage:** Mein Kind ist acht Jahre alt. Muss für das Kind bei einem Aufenthalt in Wien Ortstaxe bezahlt werden?
-    **Antwort:** Ja: Die Wiener Ortstaxe bemisst sich als Hundertsatz des Entgelts und kennt im gelesenen Gesetz keine Altersbefreiung (in Tirol und Kärnten wäre das Kind befreit). Sie beträgt bis 30. Juni 2027 5 vH, ab 1. Juli 2027 8 vH des Entgelts ohne Umsatzsteuer: bei 300 Euro im Februar 2027 15 Euro, im August 2027 24 Euro. -/
+    **Antwort:** Ja: Die Wiener Ortstaxe bemisst sich als Hundertsatz des Entgelts und kennt im gelesenen Gesetz keine Altersbefreiung (in Tirol und Kärnten wäre das Kind befreit); befreit sind nur Minderjährige zum Schulbesuch, zur Berufsausbildung und in Jugendherbergen (§ 11 Abs 3). Sie beträgt bis 30. Juni 2027 5 vH, ab 1. Juli 2027 8 vH des Entgelts ohne Umsatzsteuer: bei 300 Euro im Februar 2027 15 Euro, im August 2027 24 Euro. -/
 theorem frage_wien_kind :
     altersBefreit (abgabe .wien).altersgrenze ⟨2018, 9, 1⟩ ⟨2027, 2, 1⟩ = false ∧
     altersBefreit (abgabe .tirol).altersgrenze ⟨2018, 9, 1⟩ ⟨2027, 2, 1⟩ = true ∧

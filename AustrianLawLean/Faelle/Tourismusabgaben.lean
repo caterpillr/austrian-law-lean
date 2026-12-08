@@ -20,7 +20,7 @@ Was kostet die Familie das Wochenende in Wien? Was zahlt sie in Tirol und in Kä
 * **Tirol:** Gäste sind bis zum Ende des Kalenderjahres befreit, in dem sie das 15. Lebensjahr vollenden. Die Kinder (8 und 12) sind befreit, der Jugendliche (Kalenderjahr der Vollendung des 15. Lebensjahres ist 2026) zahlt. Nach dem Betrag im Gesetz zahlen drei Personen
   7 Nächte mal 2,60 Euro, das sind 54,60 Euro (`fall_tirol`). Eine Verordnung der Landesregierung für das Gebiet des Tourismusverbandes (bis 5 Euro) wurde nicht gelesen; der Betrag ist der Betrag im Gesetz.
 * **Kärnten:** Gäste sind bis zum Ende des Kalenderjahres befreit, in dem sie das 16. Lebensjahr vollenden. Der Jugendliche ist 2027 noch befreit; die zwei Erwachsenen zahlen 7 Nächte mal (3,60 Euro Aufenthaltsabgabe und 0,90 Euro Infrastruktur- und Mobilitätsbeitrag),
-  das sind 63 Euro (`fall_kaernten`). Ein geltender Wert nach der Kundmachung wurde nicht gefunden, das Modell meldet das (`fall_kaernten_geltend`).
+  das sind 63 Euro (`fall_kaernten`). Eine Kundmachung zur Indexanpassung gibt es noch nicht (erstmals im ersten Quartal 2028, § 14 Abs 2 K-AAG); der geltende Wert ist der Betrag im Gesetz (`fall_kaernten_geltend`).
 * **Derselbe Jugendliche, zwei Länder:** Der Unterschied zwischen Tirol und Kärnten kommt allein von der Altersgrenze (`fall_jugendlicher`).
 * **Lesart:** Die Altersgrenzen nach dem Wortlaut „bis zum vollendeten N. Lebensjahr“ (Burgenland, Niederösterreich, Salzburg, Steiermark, Vorarlberg) sind als „noch nicht N Jahre alt“ gelesen; die beiden Länder mit Kalenderjahr (Tirol, Kärnten) stehen ausdrücklich im Gesetz.
 
@@ -53,8 +53,8 @@ theorem fall_tirol : summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 
 /-- **Frage:** Was zahlt die Familie in Kärnten für sieben Nächte (Betrag im Gesetz, Februar 2027)? **Antwort:** 63 Euro: nur die zwei Erwachsenen zahlen 7 mal 4,50 Euro, die Kinder und der Jugendliche sind befreit (Kalenderjahr der Vollendung des 16. Lebensjahres). -/
 theorem fall_kaernten : summe .kaernten 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 7 gaeste = some 6300 := by decide
 
-/-- **Frage:** Kennt das Modell den geltenden Wert der Kärntner Abgabe nach der Kundmachung? **Antwort:** Nein, er wurde nicht gefunden; das Modell meldet „unbekannt“ und setzt den Betrag im Gesetz nicht stillschweigend ein. -/
-theorem fall_kaernten_geltend : summe .kaernten 202702 .beherbergung .geltend none ⟨2027, 2, 1⟩ 7 gaeste = none := by decide
+/-- **Frage:** Gilt in Kärnten im Februar 2027 ein anderer Wert als der Betrag im Gesetz? **Antwort:** Nein, die erste Indexanpassung (§ 4 Abs 4 K-AAG) ist erstmals im ersten Quartal 2028 anzuwenden (§ 14 Abs 2 K-AAG); geltender Wert und Betrag im Gesetz stimmen überein, 63 Euro. -/
+theorem fall_kaernten_geltend : summe .kaernten 202702 .beherbergung .geltend none ⟨2027, 2, 1⟩ 7 gaeste = some 6300 := by decide
 
 /-- **Frage:** Warum ist der Jugendliche in Kärnten befreit und in Tirol nicht? **Antwort:** Nach dem Gesetz endet die Befreiung in Kärnten mit dem Kalenderjahr, in dem das 16. Lebensjahr vollendet wird (2027), in Tirol mit dem Kalenderjahr des 15. Lebensjahres (2026). -/
 theorem fall_jugendlicher :

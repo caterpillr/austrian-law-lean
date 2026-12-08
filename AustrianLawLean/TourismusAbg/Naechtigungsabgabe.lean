@@ -8,15 +8,19 @@ Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.
 Fassungen ab 1. Jänner 2027 (Niederösterreich § 15, Salzburg § 5a Mobilitätsbeitrag ab 1. Mai 2027, Steiermark Verordnung Abs 2 ab 1. Jänner 2027, Wien § 14 ab 1. Juli 2027).
 **Beträge, die nur im Landesgesetzblatt (Applikation `LgblAuth` der RIS-Schnittstelle) stehen**, sind gelesen, wo sie auffindbar waren: Niederösterreich (Kundmachungen
 LGBl. Nr. 66/2025 und LGBl. Nr. 40/2026), Oberösterreich (Kundmachung LGBl. Nr. 63/2026). Nicht gefunden (**nicht gefunden, nicht „gibt es nicht“**): ein Tarifblatt des Burgenlandes
-nach § 21 Abs 3, eine Kundmachung zur Indexanpassung in Kärnten nach § 4 Abs 4 K-AAG, die Verordnungen der Tourismusverbände nach § 6 Abs 2 des Tiroler Aufenthaltsabgabegesetzes
-(Tirol: Verordnungsblatt), die Verlautbarung des Höchstbetrags der Gästetaxe im Amtsblatt (Vorarlberg) und die Sätze der Gemeinden (Taxordnungen).
+nach § 21 Abs 3 (auch eine Websuche im Review vom 8. Dezember 2026 fand keines), die Verordnungen der Tourismusverbände nach § 6 Abs 2 des Tiroler Aufenthaltsabgabegesetzes
+(Tirol: Verordnungsblatt), die Verlautbarung des Höchstbetrags der Gästetaxe im Amtsblatt (Vorarlberg; ebenfalls ohne Fund bei der Websuche) und die Sätze der Gemeinden (Taxordnungen).
+**Kärnten:** Eine Kundmachung zur Indexanpassung nach § 4 Abs 4 K-AAG gibt es noch nicht, weil sie nach § 14 Abs 2 K-AAG „erstmals im ersten Quartal 2028“ anzuwenden ist; bis dahin gilt der Betrag im Gesetz
+(`LKT40021109`). Das K-AAG ist am 1. November 2026 in Kraft getreten (§ 14 Abs 1) und hat das Kärntner Orts- und Nächtigungstaxengesetz (K-ONTG) ersetzt (§ 14 Abs 4); für frühere Monate liefert das Modell für Kärnten keinen Satz.
+**Konsolidierter Text:** Das RIS führt die jährlich valorisierten Beträge im konsolidierten Gesetzestext (Niederösterreich: Stammfassung 2,90 und 2,50 Euro, ab 1. 1. 2026 3,00 und 2,60 Euro nach der Kundmachung; Salzburg: bis 30. 11. 2023 1,80 und 2,45 Euro, ab 1. 12. 2023 1,95 und 2,65 Euro nach
+der Verordnung LGBl. Nr. 83/2023, ab 1. 10. 2024 3,00 und 4,00 Euro nach einer Novelle des Jahres 2024); „Betrag im Gesetz“ meint hier immer den konsolidierten Text.
 **Keine Vollständigkeitsbehauptung:** Gelesen ist je Land das Gesetz der Abgabe auf die Nächtigung (Bestimmungen über Abgabepflicht, Befreiungen, Höhe, Einhebung, Haftung und Meldung);
 Ausführungsverordnungen sind nur gelesen, wo unten genannt.
 
 | Land | Abgabe, Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
 | Burgenland | Ortstaxe, Burgenländisches Tourismusgesetz 2021, §§ 20 und 21 | `LBG40029013`, `LBG40029030` |
-| Kärnten | Aufenthaltsabgabe samt Infrastruktur- und Mobilitätsbeitrag, K-AAG, §§ 1 bis 7 | `LKT40021096`, `LKT40021097`, `LKT40021098`, `LKT40021099`, `LKT40021100`, `LKT40021101`, `LKT40021102` |
+| Kärnten | Aufenthaltsabgabe samt Infrastruktur- und Mobilitätsbeitrag, K-AAG, §§ 1 bis 7 und § 14 | `LKT40021096`, `LKT40021097`, `LKT40021098`, `LKT40021099`, `LKT40021100`, `LKT40021101`, `LKT40021102`; `LKT40021109` |
 | Niederösterreich | Nächtigungstaxe, NÖ Tourismusgesetz 2023, §§ 13 bis 20 | `LNO40083506`, `LNO40067469`, `LNO40081634` (ab 1. 1. 2027 `LNO40087789`), `LNO40067471`, `LNO40067472`, `LNO40067474`, `LNO40067475` |
 | Oberösterreich | Ortstaxe, Oö. Tourismusgesetz 2018, §§ 47 bis 52 | `LOO40024546`, `LOO40024547`, `LOO40018509`, `LOO40024548`, `LOO40024549`, `LOO40018512` |
 | Salzburg | Allgemeine Nächtigungsabgabe samt Mobilitätsbeitrag, Salzburger Nächtigungsabgabengesetz, §§ 1, 4 bis 8; Verordnung LGBl. Nr. 83/2023 | `LSB40028518`, `LSB40028519`, `LSB40028520`, `LSB40028747`, `LSB40028522`, `LSB40028524`; `LSB40027625` |
@@ -65,17 +69,18 @@ Zitate (Wortlaut RIS):
 ## Spannungen
 
 * **Salzburg: Höchstbeträge im Gesetz und in der Verordnung weichen ab.** Das Gesetz nennt 3,00/4,00 Euro (ab 1. Oktober 2026 3,50/5,00 Euro), die Verordnung LGBl. Nr. 83/2023 (im RIS in der geltenden Fassung) 1,95/2,65 Euro. Nach § 5 Abs 6 setzt die Landesregierung die Beträge „durch Verordnung entsprechend den
-  Änderungen des … Verbraucherpreisindex 2020 … neu fest“. Wie beide Angaben zusammenhängen, ist **nicht geklärt**; das Modell führt beide und bestimmt keinen geltenden Wert (`satz` hat für Salzburg `geltend = none`). `salzburg_verordnung_unter_gesetz` weist die Zahlen aus.
+  Änderungen des … Verbraucherpreisindex 2020 … neu fest“. Die Fassungen im RIS zeigen, woher die Zahlen kommen: Bis 30. 11. 2023 stand im Gesetz 1,80 und 2,45 Euro, die Verordnung (Rechtsgrundlage §§ 5 Abs 6 und 15 Abs 2 SNAG) hob den konsolidierten Text ab 1. 12. 2023 auf 1,95 und 2,65 Euro, und ab 1. 10. 2024 steht im Gesetz 3,00 und 4,00 Euro (Novelle des Jahres 2024).
+Die Beträge der Verordnung sind also der frühere Gesetzeswert. Ob die nicht aufgehobene Verordnung neben dem späteren Gesetzestext noch etwas bestimmt, ist **nicht geklärt** (Rechtsfrage); das Modell führt beide und bestimmt keinen geltenden Wert (`satz` hat für Salzburg `geltend = none`). `salzburg_verordnung_unter_gesetz` weist die Zahlen aus.
 * **Altersgrenzen ‚bis zum vollendeten N. Lebensjahr‘ (Niederösterreich, Salzburg, Burgenland) und ‚bis zur Vollendung‘ (Steiermark) sind nicht ausdrücklich geregelt: Lesart.** Das Modell liest: befreit ist, wer das N. Lebensjahr am Tag der Nächtigung noch nicht vollendet hat (`Altersgrenze.unterVollendetem`).
   Wer am Tag der Nächtigung genau N Jahre alt wird, zahlt danach. Nach der Gegenlesart (‚bis einschließlich zum N. Geburtstag‘) wäre er noch befreit. Im Gesetzestext von Salzburg steht „vom vollendeten 15. bis zum vollendeten 21. Lebensjahr“ (§ 4 Abs 1 Z 9), was die Lesart stützt (Lesart, nicht belegt).
-* **Kärnten: Der Verweis des K-TAG auf das Kärntner Orts- und Nächtigungstaxengesetz** (siehe `TourismusAbg.Tourismusbeitrag`) und das K-AAG: Das K-AAG ist die Abgabe auf die Nächtigung; die Ortstaxe der Gemeinden kennt das Modell nicht.
+* **Kärnten: Der Verweis des K-TAG auf das Kärntner Orts- und Nächtigungstaxengesetz** (siehe `TourismusAbg.Tourismusbeitrag`) und das K-AAG: Das K-AAG ist die Abgabe auf die Nächtigung und seit 1. November 2026 in Kraft; es hat das K-ONTG außer Kraft gesetzt (§ 14 Abs 4 K-AAG). § 6 Abs 3 K-TAG nennt das K-ONTG im RIS-Stand vom 7. Dezember 2026 weiterhin. Die Ortstaxe der Gemeinden kennt das Modell nicht.
 
 ## Befunde
 
-* **Wien kennt keine Altersgrenze und bemisst nach dem Entgelt (`abgabe`, `wienOrtstaxe`).** In den anderen acht Ländern gilt ein fester Betrag je Nacht und Person mit Altersbefreiung (14 bis 18 Jahre); in Wien zahlen Kinder mit, weil der Aufenthalt, nicht die Person, besteuert wird (5 vH, ab 1. 7. 2027 8 vH des Entgelts ohne Umsatzsteuer und ohne Frühstück).
+* **Wien kennt keine Altersgrenze und bemisst nach dem Entgelt (`abgabe`, `wienOrtstaxe`).** In den anderen acht Ländern gilt ein fester Betrag je Nacht und Person mit Altersbefreiung (14 bis 18 Jahre); in Wien zahlen Kinder mit (5 vH, ab 1. 7. 2027 8 vH des Entgelts ohne Umsatzsteuer und ohne Frühstück), befreit sind nur Minderjährige zum Schulbesuch, zur Berufsausbildung und in Jugendherbergen (§ 11 Abs 3, im Modell als Gründe `Grund.schulAusbildung` und `Grund.jugendeinrichtung`, ohne Altersprüfung).
 * **Altersgrenzen reichen von 14 Jahren (Vorarlberg) bis 18 Jahren (Burgenland); Tirol und Oberösterreich befreien bis zum Ende des Kalenderjahres der Vollendung des 15., Kärnten des 16. Lebensjahres (`altersgrenze`, `jugendlicher_unterschied`).**
 * **Salzburg: zwei Beträge nebeneinander (Gesetz, Verordnung, `salzburg_verordnung_unter_gesetz`); Mobilitätsbeitrag steigt am 1. Mai 2027 von 0,50 auf 1,10 Euro (`mobilitaet_steigt_mai_2027`).**
-* **Niederösterreich: Die Kundmachungen LGBl. Nr. 66/2025 und LGBl. Nr. 40/2026 bestätigen die Beträge im Gesetzestext (3,00/2,60 Euro für 2026, 3,10/2,70 Euro für 2027); der geltende Wert stimmt mit dem Gesetz überein (`noe_kundmachung_gleich_gesetz`).**
+* **Niederösterreich: Die Beträge ändern sich jährlich nach § 15 Abs 2; die Kundmachungen LGBl. Nr. 66/2025 und LGBl. Nr. 40/2026 nennen 3,00/2,60 Euro für 2026 und 3,10/2,70 Euro für 2027, und der konsolidierte Gesetzestext des RIS führt dieselben Beträge (Stammfassung: 2,90/2,50 Euro); `Satz.gesetz` und `Satz.geltend` sind hier gleich (`noe_kundmachung_gleich_gesetz`).**
 * **Steiermark: Die Verordnung erhöht alle drei Sätze ab Unterkunftnahmen vom 1. 12. 2026 um 30 Cent, 20 Cent und 20 Cent über das Gesetz (`stmk_verordnung_ueber_gesetz`), der Pauschbetrag für abgestellte mobile Unterkünfte von 120 Euro auf 132,20 Euro ab 1. 1. 2027 (`stmkPauschale`).**
 * **Kärnten: Das Pauschale für Ferienwohnungen ist ein Vielfaches der Aufenthaltsabgabe von 3,60 Euro (75, 150, 225 und 300 Nächte, `kaernten_pauschale_vielfaches`).**
 
@@ -86,9 +91,9 @@ wo die Gemeinde oder der Tourismusverband festsetzt (Salzburg, Vorarlberg), nenn
 
 ## Nicht modelliert
 
-* Die Zusatzabgaben nach dem Steiermärkischen Kurabgabegesetz 1980 (Kurort, Höchstbetrag ein Euro, Befreiung bis zur Vollendung des 15. Lebensjahres, § 3 Abs 1 und § 2 Abs 2 lit b; Landes-Kurabgabeverordnung 2024 mit 0,40 bis 1,00 Euro je Kurort), die Forschungsinstitutsabgabe und die besondere Nächtigungsabgabe in Salzburg, die Freizeitwohnsitz- und Campingpauschalen in Tirol, die Ferienwohnungen im Übrigen (nur das Kärntner Pauschale als Beispiel), die Ortstaxen der Gemeinden in Kärnten.
+* Die Zusatzabgaben nach dem Steiermärkischen Kurabgabegesetz 1980 (Kurort, Höchstbetrag ein Euro, Befreiung bis zur Vollendung des 15. Lebensjahres, § 3 Abs 1 und § 2 Abs 2 lit b; Landes-Kurabgabeverordnung 2024 mit 0,40 bis 1,00 Euro je Kurort), die Forschungsinstitutsabgabe und die besondere Nächtigungsabgabe in Salzburg, die Freizeitwohnsitz- und Campingpauschalen in Tirol, die Ferienwohnungen im Übrigen (nur das Kärntner Pauschale als Beispiel), die Ortstaxen der Gemeinden in Kärnten, das Pauschale für dauernd abgestellte Wohnwägen in Kärnten (190 Euro je Kalenderjahr, § 4 Abs 3 K-AAG), die Festsetzung in den Kurbezirken in Salzburg (§ 5 Abs 5 SNAG, abweichende Zuständigkeit), die Voraussetzung für den Satz auf Campingplätzen in Kärnten.
 * Die Erhöhung durch Verordnung der Landesregierung (Tirol bis fünf Euro, Niederösterreich bis zum Doppelten, Oberösterreich bis zum Dreifachen) ist nur als Eingabe zugelassen, nicht die Verordnungen selbst (nicht gelesen). Die Tourismusverbands- und Gemeindesätze (Salzburg, Vorarlberg) sind Eingaben.
-* Befreiungen im Einzelnen (Dauer, Nachweis, Mindestgrenzen, Personenkreise), die Dauer des Aufenthalts (Tirol: Abgabe ab der ersten Nächtigung; Burgenland und Oberösterreich enden nach 60 beziehungsweise 61 Tagen, Niederösterreich nach 60 Nächten), Fälligkeit, Verfahren, Strafen, Datenübermittlung, Diensteanbieter.
+* Befreiungen im Einzelnen (Dauer, Nachweis, Mindestgrenzen, Personenkreise), die Dauer des Aufenthalts (Tirol: Abgabe ab der ersten Nächtigung; Burgenland endet nach 61 Tagen, Niederösterreich nach 60 Nächten; eine Höchstdauer fand sich in Oberösterreich in den gelesenen Bestimmungen nicht), Fälligkeit, Verfahren, Strafen, Datenübermittlung, Diensteanbieter.
 * Die Aufteilung des Aufkommens (Burgenland 20, 22 und 58 vH; Niederösterreich Land und Gemeinde).
 
 Keine Rechtsauskunft. Siehe README.
@@ -144,7 +149,7 @@ inductive Grund where
   | jugendeinrichtung
   /-- Einsatzkräfte und Katastrophenfall. -/
   | einsatzKatastrophe
-  /-- Langer Aufenthalt (Wien länger als drei Monate; Vorarlberg, Kärnten drei Monate; Steiermark ab dem dritten Monat; Niederösterreich ab dem dritten Monat). -/
+  /-- Langer Aufenthalt als Befreiungsgrund (Wien länger als drei Monate; Vorarlberg, Kärnten drei Monate; Steiermark ab dem dritten Monat; Niederösterreich ab dem dritten Monat; nicht Burgenland, dort endet die Abgabepflicht nach 61 Tagen). -/
   | langaufenthalt
   /-- Asylwerber und Grundversorgung (Niederösterreich, Steiermark). -/
   | asylGrundversorgung
@@ -193,7 +198,7 @@ structure Abgabe where
 def abgabe : Land → Abgabe
   | .burgenland =>
     { name := "Ortstaxe", bemessung := .jeNaechtigung, altersgrenze := .unterVollendetem 18, hauptwohnsitzBefreit := false,
-      gruende := [.krankenanstaltSozial, .behinderung, .einsatzKatastrophe, .schulAusbildung, .langaufenthalt],
+      gruende := [.krankenanstaltSozial, .behinderung, .einsatzKatastrophe, .schulAusbildung],
       schuldner := .gast, unterkunftgeberHebtEin := true, unterkunftgeberWirdSchuldner := true, haftung := .voll,
       meldepflicht := "Digitales Meldewesen: An- und Abreise binnen 24 Stunden, monatlich bis zum 10. Tag des Folgemonats Abgabenerklärung (§ 20 Abs 7)" }
   | .kaernten =>
@@ -247,7 +252,7 @@ inductive Kategorie where
   | kurortgemeinde
   /-- Salzburg: Gemeinde mit Tourismusverband der Ortsklasse B oder A. -/
   | hoehereOrtsklasse
-  /-- Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätze (Steiermark, Kärnten). -/
+  /-- Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätze (Steiermark, Kärnten; zur Voraussetzung in Kärnten steht nichts im Modell). -/
   | camping
   /-- Schutzhäuser und Schutzhütten (Steiermark). -/
   | schutzhuette
@@ -294,27 +299,29 @@ def Satz.massgeblich (s : Satz) : Quelle → Option Nat
 /-- Der Satz je Land, Fassung (`Monat`) und Kategorie (`none`: das Land kennt in der gelesenen Bestimmung diese Kategorie nicht oder bemisst nicht je Nächtigung). -/
 def satz (l : Land) (m : Monat) (k : Kategorie) : Option Satz :=
   match l, k with
-  | .burgenland, .beherbergung => some ⟨.fester, 450, none, 0, 0, 1, none⟩
-  | .kaernten, .beherbergung => some ⟨.fester, 360, none, 90, 0, 1, none⟩
-  | .kaernten, .camping => some ⟨.fester, 310, none, 90, 0, 1, none⟩
+  | .burgenland, .beherbergung => some ⟨.fester, if m < 202602 then 250 else 450, none, 0, 0, 1, none⟩
+  | .kaernten, .beherbergung => if m < 202611 then none else some ⟨.fester, 360, some 360, 90, 0, 1, none⟩
+  | .kaernten, .camping => if m < 202611 then none else some ⟨.fester, 310, some 310, 90, 0, 1, none⟩
   | .niederoesterreich, .beherbergung =>
-    if m < 202701 then some ⟨.fester, 260, some 260, 0, 0, 2, none⟩ else some ⟨.fester, 270, some 270, 0, 0, 2, none⟩
+    if m < 202601 then some ⟨.fester, 250, some 250, 0, 0, 2, none⟩
+    else if m < 202701 then some ⟨.fester, 260, some 260, 0, 0, 2, none⟩ else some ⟨.fester, 270, some 270, 0, 0, 2, none⟩
   | .niederoesterreich, .kurortgemeinde =>
-    if m < 202701 then some ⟨.fester, 300, some 300, 0, 0, 2, none⟩ else some ⟨.fester, 310, some 310, 0, 0, 2, none⟩
+    if m < 202601 then some ⟨.fester, 290, some 290, 0, 0, 2, none⟩
+    else if m < 202701 then some ⟨.fester, 300, some 300, 0, 0, 2, none⟩ else some ⟨.fester, 310, some 310, 0, 0, 2, none⟩
   | .oberoesterreich, .beherbergung =>
-    some ⟨.fester, 240, if m < 202611 then none else some 260, 0, 0, 3, none⟩
+    some ⟨.fester, 240, if m < 202611 then some 240 else some 260, 0, 0, 3, none⟩
   | .salzburg, .beherbergung =>
     some ⟨.hoechstsatz, if m < 202610 then 300 else 350, none, if m < 202705 then 50 else 110, 20, 1, none⟩
   | .salzburg, .hoehereOrtsklasse =>
     some ⟨.hoechstsatz, if m < 202610 then 400 else 500, none, if m < 202705 then 50 else 110, 20, 1, none⟩
-  | .steiermark, .beherbergung => some ⟨.fester, 250, if m < 202612 then none else some 280, 0, 0, 1, none⟩
-  | .steiermark, .camping => some ⟨.fester, 200, if m < 202612 then none else some 220, 0, 0, 1, none⟩
-  | .steiermark, .schutzhuette => some ⟨.fester, 150, if m < 202612 then none else some 170, 0, 0, 1, none⟩
+  | .steiermark, .beherbergung => some ⟨.fester, 250, if m < 202612 then some 250 else some 280, 0, 0, 1, none⟩
+  | .steiermark, .camping => some ⟨.fester, 200, if m < 202612 then some 200 else some 220, 0, 0, 1, none⟩
+  | .steiermark, .schutzhuette => some ⟨.fester, 150, if m < 202612 then some 150 else some 170, 0, 0, 1, none⟩
   | .tirol, .beherbergung => some ⟨.fester, 260, none, 0, 0, 1, some 500⟩
   | .vorarlberg, .beherbergung => some ⟨.hoechstsatz, 380, none, 0, 0, 1, none⟩
   | _, _ => none
 
-/-- Die Wiener Ortstaxe in Hundertstel Prozent des Entgelts: 5 vH bis Ende Juni 2027, ab 1. 7. 2027 8 vH (Wortlaut „5 vH“, „8 vH“). -/
+/-- Die Wiener Ortstaxe in Prozent des Entgelts: 5 vH bis Ende Juni 2027, ab 1. 7. 2027 8 vH (Wortlaut „5 vH“, „8 vH“). -/
 def wienSatz (m : Monat) : Nat := if m < 202707 then 5 else 8
 
 /-- Die Wiener Ortstaxe in Cent für einen Aufenthalt: Hundertsatz des Entgelts ohne Umsatzsteuer und ohne Frühstück im ortsüblichen Ausmaß (abgerundet, ohne Rundungsvorschrift im Wortlaut). -/
@@ -407,7 +414,7 @@ def kaerntenPauschale (qm : Nat) : Nat :=
 
 /-- Der jährliche Pauschbetrag der Steiermark für eine dauernd abgestellte mobile Unterkunft (§ 4 Abs 2a StNAG, Verordnung § 1 Abs 2): `(Gesetz, geltend)` in Cent;
     der Betrag der Verordnung ab 1. 1. 2027. -/
-def stmkPauschale (m : Monat) : Nat × Option Nat := (12000, if m < 202701 then none else some 13220)
+def stmkPauschale (m : Monat) : Nat × Option Nat := (12000, if m < 202701 then some 12000 else some 13220)
 
 /-! ## Sätze ohne Verordnung der Gemeinde: Beispiele für die Fassungen -/
 
@@ -434,8 +441,8 @@ theorem stmk_verordnung_ueber_gesetz :
     (satz .steiermark 202612 .camping).map (fun s => (s.gesetz, s.geltend)) = some (200, some 220) ∧
     (satz .steiermark 202612 .schutzhuette).map (fun s => (s.gesetz, s.geltend)) = some (150, some 170) := by decide
 
-/-- Steiermark: Der Pauschbetrag von 120 Euro steht im Gesetz, die Verordnung nennt ab 1. 1. 2027 132,20 Euro (davor wurde keine Verordnung gelesen). -/
-theorem stmk_pauschale : stmkPauschale 202612 = (12000, none) ∧ stmkPauschale 202701 = (12000, some 13220) := by decide
+/-- Steiermark: Der Pauschbetrag von 120 Euro steht im Gesetz, die Verordnung nennt ab 1. 1. 2027 132,20 Euro (davor gilt der Betrag im Gesetz). -/
+theorem stmk_pauschale : stmkPauschale 202612 = (12000, some 12000) ∧ stmkPauschale 202701 = (12000, some 13220) := by decide
 
 /-- Salzburg: Höchstsatz im Gesetz ab 1. 10. 2026 3,50 und 5,00 Euro (davor 3,00 und 4,00 Euro). -/
 theorem salzburg_hoechstsatz :
@@ -483,8 +490,8 @@ theorem altersgrenze_tabelle :
     (abgabe .tirol).altersgrenze = .bisEndeKalenderjahr 15 ∧ (abgabe .vorarlberg).altersgrenze = .unterVollendetem 14 ∧
     (abgabe .wien).altersgrenze = .keine := by decide
 
-/-- Befund: Ein Jugendlicher, der im Jahr 2027 15 Jahre alt wird (geboren 2011-08-01) und am 1. 2. 2027 15 Jahre alt ist, ist in Kärnten befreit (Ende des Kalenderjahres der Vollendung des 16. Lebensjahres:
-    2027), in Tirol (bis Ende des Jahres der Vollendung des 15. Lebensjahres: 2026) und in Vorarlberg nicht. -/
+/-- Befund: Ein Jugendlicher, geboren 2011-08-01, ist am 1. 2. 2027 15 Jahre alt (er vollendet das 16. Lebensjahr am 1. 8. 2027). Er ist in Kärnten befreit (Ende des Kalenderjahres der Vollendung des 16. Lebensjahres: 2027),
+    im Burgenland befreit (noch nicht 18 Jahre alt), in Tirol nicht (bis Ende des Jahres der Vollendung des 15. Lebensjahres: 2026) und in Vorarlberg nicht (14 Jahre vollendet). -/
 theorem jugendlicher_unterschied :
     altersBefreit (abgabe .kaernten).altersgrenze ⟨2011, 8, 1⟩ ⟨2027, 2, 1⟩ = true ∧
     altersBefreit (abgabe .tirol).altersgrenze ⟨2011, 8, 1⟩ ⟨2027, 2, 1⟩ = false ∧
@@ -513,9 +520,16 @@ theorem erwachsener :
     jeNachtPerson .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ ⟨⟨1985, 1, 1⟩, false, none⟩ = .betrag 260 0 ∧
     jeNachtPerson .kaernten 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ ⟨⟨1985, 1, 1⟩, false, none⟩ = .betrag 360 90 := by decide
 
-/-- Kärnten: Der geltende Wert wurde nicht gefunden; mit `Quelle.geltend` meldet das Modell das, statt den Gesetzesbetrag einzusetzen. -/
-theorem kaernten_geltend_unbekannt :
-    jeNachtPerson .kaernten 202702 .beherbergung .geltend none ⟨2027, 2, 1⟩ ⟨⟨1985, 1, 1⟩, false, none⟩ = .wertUnbekannt := by decide
+/-- Kärnten: Bis zur ersten Indexanpassung (erstmals im ersten Quartal 2028, § 14 Abs 2 K-AAG) gilt der Betrag im Gesetz; geltender Wert und Grundbetrag stimmen überein, vor dem 1. 11. 2026 kennt das Modell keinen Satz. -/
+theorem kaernten_geltend_gleich_gesetz :
+    jeNachtPerson .kaernten 202702 .beherbergung .geltend none ⟨2027, 2, 1⟩ ⟨⟨1985, 1, 1⟩, false, none⟩ = .betrag 360 90 ∧
+    satz .kaernten 202610 .beherbergung = none := by decide
+
+/-- Wo kein geltender Wert gefunden wurde (Salzburg: Verhältnis der Verordnung zum Gesetz ungeklärt; Vorarlberg: Verlautbarung nicht gefunden; Burgenland: kein Tarifblatt), meldet das Modell mit `Quelle.geltend` „unbekannt“, statt den Betrag im Gesetz einzusetzen. -/
+theorem geltend_unbekannt :
+    betragOhneBefreiung .salzburg 202701 .beherbergung .geltend (some 100) = .wertUnbekannt ∧
+    betragOhneBefreiung .vorarlberg 202701 .beherbergung .geltend (some 100) = .wertUnbekannt ∧
+    betragOhneBefreiung .burgenland 202701 .beherbergung .geltend none = .wertUnbekannt := by decide
 
 /-- Tirol: Ein Satz der Verordnung der Landesregierung für das Gebiet eines Tourismusverbandes über fünf Euro (550 Cent) oder unter dem Gesetzesbetrag (200 Cent) ist unzulässig, 3,50 Euro ist zulässig. -/
 theorem tirol_verordnung_rahmen :

@@ -6,7 +6,8 @@ import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026 (Abruf mit `ris.py ... --land ... --datum`) und die Fassungen ab 1. Jänner 2027, soweit im RIS kundgemacht: Das Salzburger Tourismusgesetz 2003 ändert ab 1. Jänner 2027 § 2 und § 39 (aus dem Mindestbetrag von
 25 Euro wird ein Schwellenwert von 50 Euro); die Paragraphen der übrigen Länder lauten mit Stichtag 1. Jänner 2027 gleich (verglichen). **Nur Rahmen und gelesene Sätze:** Gelesen sind die Bestimmungen über Beitragspflicht, Bemessung, Beitragsgruppen, Mindest- und Höchstbeitrag; **nicht gelesen** sind
 die Beitragsgruppenverordnungen und Ortsklassenverordnungen der Länder (welcher Beruf in welche Beitragsgruppe fällt), die Promillesätze der einzelnen Tourismusverbände (Tirol), die Hebesätze der Gemeinden (Vorarlberg) und die Kundmachungen der indexierten Beträge (Burgenland: Tarifblatt; Oberösterreich: Landesgesetzblatt;
-in Oberösterreich nach § 43 Abs 4 Höchstbemessungsgrundlage und Mindestbeiträge, in Burgenland nach § 25 Abs 4): **nicht gefunden, nicht „gibt es nicht“**; die Beträge sind der Grundbetrag im Gesetz, der geltende Wert kann abweichen.
+in Oberösterreich nach § 43 Abs 4 Höchstbemessungsgrundlage und Mindestbeiträge, in Burgenland nach § 25 Abs 4; in Salzburg ein durch Verordnung neu festgesetzter Mindestbetrag nach § 39 Abs 2): **nicht gefunden, nicht „gibt es nicht“**; die Beträge sind der Grundbetrag im Gesetz, der geltende Wert kann abweichen.
+Dass Niederösterreich keinen Pflichtbeitrag mehr kennt, folgt aus der Überschrift des § 27 („Abschaffung Interessentenbeitrag“), aus § 28 Abs 1 (Außerkrafttreten des NÖ Tourismusgesetzes 2010) und daraus, dass das NÖ Tourismusgesetz 2023 keine Beitragsbestimmung enthält (Befund aus dem gelesenen Gesetz, nicht ausdrücklich ausgesprochen).
 
 | Land | Abgabe, Gesetz | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|
@@ -16,16 +17,16 @@ in Oberösterreich nach § 43 Abs 4 Höchstbemessungsgrundlage und Mindestbeitr�
 | Oberösterreich | Tourismusbeitrag, Oö. Tourismusgesetz 2018, §§ 36 bis 43 | `LOO40018496`, `LOO40018497`, `LOO40019288`, `LOO40018501`, `LOO40024543` |
 | Salzburg | Verbandsbeitrag, Salzburger Tourismusgesetz 2003, §§ 30, 32, 34, 39 (Fassung 2026 und ab 1. 1. 2027) | `LSB40027726` (ab 2027 `LSB40032037`), `LSB40019105`, `LSB40025925`, `LSB40019118` (ab 2027 `LSB40032041`), `LSB40019621` (ab 2027 `LSB40032036`) |
 | Steiermark | Interessentenbeitrag, Steiermärkisches Tourismusgesetz 1992, §§ 27 bis 34; Tourismusinteressentenbeitrags-Verordnung 2026 | `LST40034480`, `LST40016686`, `LST40006644`, `LST40027844`; `LST40035448` |
-| Tirol | Pflichtbeitrag, Tiroler Tourismusgesetz 2006, §§ 30 bis 36 | `LTI40049640`, `LTI40051512`, `LTI40039584`, `LTI40051513`, `LTI40049643` |
+| Tirol | Pflichtbeitrag, Tiroler Tourismusgesetz 2006, §§ 30 bis 36 und § 43 Abs 4 (Fonds) | `LTI40049640`, `LTI40051512`, `LTI40039584`, `LTI40051513`, `LTI40049643`; `LTI40049646` |
 | Vorarlberg | Tourismusbeitrag, Tourismusgesetz, §§ 6 bis 12 | `LVB40008925`, `LVB40043720`, `LVB40008927`, `LVB40008928`, `LVB40043721`, `LVB40008936`, `LVB40043722` |
-| Wien | kein Pflichtbeitrag im gelesenen Wiener Tourismusförderungsgesetz (§§ 1 bis 15); der Wiener Tourismusverband wird nach § 10 aus der Ortstaxe finanziert | `LWI40014671` |
+| Wien | kein Pflichtbeitrag im gelesenen Wiener Tourismusförderungsgesetz (alle 25 Bestimmungen, §§ 1 bis 23; das Wort „Beitrag“ kommt nicht vor); der Wiener Tourismusverband wird nach § 10 aus der Ortstaxe finanziert | `LWI40014671` |
 
 Zitate (Wortlaut RIS):
 * **Tirol, § 35 Abs 2, 3, 6 und 7 (`LTI40051513`):** „Die Grundzahl ist ein Prozentsatz des im Bemessungszeitraum in Tirol erzielten beitragspflichtigen Umsatzes oder der sonstigen Bemessungsgrundlage. Dieser Prozentsatz beträgt für die a) Beitragsgruppe I 100 v. H.“ (II 80, III 50, IV 35, V 15, VI 7,5, VII 2,5 v. H.).
   „Er ist von der Vollversammlung mit höchstens einer Dezimalstelle festzusetzen und darf nicht niedriger als 6 v. T. und nicht höher als 15,8 v. T sein.“ „Die Multiplikation des Promillesatzes mit der Grundzahl des Pflichtmitgliedes ergibt seinen Beitrag in Euro. Liegt der so ermittelte Betrag einschließlich des Beitrages an den Tiroler
   Tourismusförderungsfonds nach § 43 Abs. 4 unter 30,– Euro, so ist die Grundzahl in dem Maß zu erhöhen, dass ihre Multiplikation mit dem Promillesatz einschließlich des Beitrages an den Tiroler Tourismusförderungsfonds diesen Beitrag ergibt (Mindestbeitrag).“ „Die der Ermittlung des Beitrages zugrunde zu legenden Umsätze sind, soweit sie nicht
   auf einen vollen Betrag von zehn Euro enden, auf den nächst höheren Zehnerbetrag aufzurunden.“ Abs 8: Kleinunternehmer (Gesamtumsatz bis 55.000 Euro) zahlen in der Ortsklasse A in den Beitragsgruppen I bis III 54 Euro und IV bis VII 46 Euro, in der Ortsklasse B und im Gebiet des Tourismusverbandes Innsbruck 46 und 38 Euro, in der Ortsklasse C 38 und 30 Euro
-  (einschließlich des Beitrages an den Fonds). § 36 Abs 2 (`LTI40049643`): „Sie sind auf einen Betrag von zehn Cent zu runden. Dabei sind Beträge unter fünf Cent abzurunden und Beträge ab fünf Cent aufzurunden.“ § 30 Abs 4 (`LTI40049640`): Bemessungszeitraum ist „das Kalenderjahr, das dem Haushaltsjahr des Tourismusverbandes entspricht“.
+  (einschließlich des Beitrages an den Fonds). § 36 Abs 2 (`LTI40049643`): „Sie sind auf einen Betrag von zehn Cent zu runden. Dabei sind Beträge unter fünf Cent abzurunden und Beträge ab fünf Cent aufzurunden.“ § 30 Abs 4 (`LTI40049640`): Bemessungszeitraum ist „das Kalenderjahr, das dem Haushaltsjahr des Tourismusverbandes entspricht“. § 43 Abs 4 (`LTI40049646`): Die Mitglieder haben an den Fonds „einen Beitrag in der Höhe von 1,2 v. T. der Grundzahl nach § 35 Abs. 2, der Mindestgrundzahl nach § 35 Abs. 6 oder der fiktiven Grundzahl, die dem Beitrag von Kleinunternehmern nach § 35 Abs. 8 entspricht, zu leisten“.
 * **Vorarlberg, § 8 Abs 1 und 2, § 11 Abs 2 und 4, § 12 Abs 4 (`LVB40008927`, `LVB40008936`, `LVB40043722`):** „Die Höhe des Tourismusbeitrages ergibt sich aus der Vervielfachung der Bemessungsgrundlage mit dem Hebesatz.“ Die Bemessungsgrundlage beträgt für Abgabenschuldner der Abgabegruppe 1 90 v.H., 2 70, 3 50, 4 30, 5 15, 6 10, 7 5 v.H.
   „des abgabepflichtigen Umsatzes des zweitvorangegangenen Kalenderjahres“. § 11 Abs 2: Das veranschlagte Gesamtaufkommen darf nicht übersteigen: „a) der Anzahl der Gästenächtigungen in der Gemeinde, vervielfacht mit 50 v.H. des in diesem Zeitraum für die Gästetaxe gemäß § 16 Abs. 3 höchstzulässigen Betrages, b) 0,5 v.H. des Ertrages an
   gemeindeeigenen Steuern zuzüglich 0,5 v.H. der Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben und der von der Landesregierung nach einem festen Schlüssel verteilten Bedarfszuweisungen“; Abs 4: „statt mit 50 v.H. mit 130 v.H. des höchstzulässigen Betrages zu vervielfachen, wenn in der Gemeinde im zweitvorangegangenen Jahr auf je einen Einwohner mindestens
@@ -42,7 +43,7 @@ Zitate (Wortlaut RIS):
 * **Kärnten, K-TAG § 6 Abs 1 bis 3 (`LKT40020064`):** „Die Höhe der Abgabe beträgt für den Abgabepflichtigen in Gemeinden mit Nächtigungen je Einwohner: der Abgabegruppe: bis zu 40 von 40 bis 80 über 80 A 3,58 ‰ 3,78 ‰ 3,98 ‰ B 2,18 ‰ 2,30 ‰ 2,41 ‰ …“ „ihres im Land Kärnten im zweitvorangegangenen Jahr erzielten abgabepflichtigen Umsatzes, mindestens jedoch 16,35 Euro.“
   „Die Landeshauptstadt Klagenfurt am Wörthersee und die Stadt Villach gelten abweichend von Abs. 1 unabhängig von ihren Nächtigungszahlen als Gemeinden mit von 40 bis 80 Nächtigungen je Einwohner.“
 * **Salzburg, § 39 Abs 1 und 2 (`LSB40019118`, ab 2027 `LSB40032041`):** „Die Höhe des vom Pflichtmitglied an den Tourismusverband zu leistenden Verbandsbeitrags beträgt unter Berücksichtigung der für das Pflichtmitglied zutreffenden Beitragsgruppe den nachstehenden Promillesatz des beitragspflichtigen Umsatzes (§§ 35 bis 38): Beitragsgruppe Promillesatz 1 3,6 2 3 3 1,8 4 1,2 5 0,9 6 0,6 7 0,3“.
-  Fassung 2026: „Der Mindestbetrag beträgt 25 €.“ Ab 1. Jänner 2027: „Der Schwellenwert beträgt 50 €.“ Die Vollversammlung kann „eine Erhöhung des Promillesatzes bis zur vierfachen Höhe“ beschließen (Abs 3). § 2 Abs 2 ab 2027: „Keine Unternehmer im Sinn dieses Gesetzes sind Personen (Abs. 1) deren Umsätze zur Gänze gemäß § 35 von der Beitragspflicht ausgenommen sind bzw bei denen der Schwellenwert von 50 € (§ 39 Abs 2) im jeweiligen Beitragsjahr nicht erreicht wurde.“ (davor endet der Satz nach „ausgenommen sind“).
+  Fassung 2026: „Der Mindestbetrag beträgt 25 €.“ und (Abs 3 letzter Satz) „Die Änderung des Promillesatzes wirkt auch für den Mindestbeitrag gemäß Abs 2.“ Ab 1. Jänner 2027 (dieser Satz steht dann nicht mehr im Gesetz): „Der Schwellenwert beträgt 50 €.“ Die Vollversammlung kann „eine Erhöhung des Promillesatzes bis zur vierfachen Höhe“ beschließen (Abs 3). § 2 Abs 2 ab 2027: „Keine Unternehmer im Sinn dieses Gesetzes sind Personen (Abs. 1) deren Umsätze zur Gänze gemäß § 35 von der Beitragspflicht ausgenommen sind bzw bei denen der Schwellenwert von 50 € (§ 39 Abs 2) im jeweiligen Beitragsjahr nicht erreicht wurde.“ (davor endet der Satz nach „ausgenommen sind“).
 * **Steiermark, § 34 Abs 1 und 2 (`LST40027844`) und Verordnung § 1 (`LST40035448`):** „Die Höhe des Interessentenbeitrages ergibt sich unter Berücksichtigung der für den Tourismusinteressenten zutreffenden Beitragsgruppe, Umsatzstufe und der Ortsklasse, in der jene Tourismusgemeinde eingestuft ist, in der die Beitragspflicht des Tourismusinteressenten (§ 28 Abs. 1) besteht, aus nachstehender Interessentenbeitragstabelle“ (Ortsklassen A, B, C; Beitragsgruppen 1 bis 7; 15 Umsatzstufen).
   „Die Landesregierung hat die Interessentenbeiträge gemäß Abs. 1 entsprechend dem von der Bundesanstalt Statistik Österreich kundgemachten Verbraucherpreisindex 1986 … durch Verordnung zu ändern. Dies hat erst zu erfolgen, wenn das Ausmaß der Änderung 10 % gegenüber den bisher maßgebenden Beiträgen beträgt.“ Die Verordnung (Tourismusinteressentenbeitrags-Verordnung 2026, in Kraft seit 1. Jänner 2026): „Die Höhe des Interessentenbeitrages wird wie folgt festgesetzt“.
 * **Niederösterreich, § 27 Abs 1 und § 28 Abs 1 (`LNO40083521`, `LNO40083522`):** § 27 trägt die Überschrift „Übergangsbestimmung, Abschaffung Interessentenbeitrag“: „Für das Kalenderjahr 2023 ist entgegen § 13 Abs. 4 NÖ Tourismusgesetz 2010, LGBl. 7400 in der Fassung LGBl. Nr. 27/2022, kein Interessentenbeitrag zu entrichten.“ „Dieses Gesetz tritt am 1. Jänner 2024 in Kraft. Mit dem Inkrafttreten dieses Gesetzes tritt das NÖ Tourismusgesetz 2010, LGBl. 7400, außer Kraft.“
@@ -57,8 +58,11 @@ Zitate (Wortlaut RIS):
 
 * **Salzburg 2027: „Schwellenwert“ statt „Mindestbetrag“: Lesart.** Das Gesetz sagt ab 1. 1. 2027 „Der Schwellenwert beträgt 50 €“ und nimmt in § 2 Abs 2 Personen aus, bei denen „der Schwellenwert von 50 € … im jeweiligen Beitragsjahr nicht erreicht wurde“. Was erreicht sein muss (der berechnete Beitrag oder der Umsatz), steht nicht im Wortlaut.
   Das Modell führt beide Lesarten (`SbgLesart`): Lesart 1 (`keinBeitragUnterSchwelle`): Wer mit dem berechneten Beitrag unter 50 Euro bleibt, ist kein Unternehmer im Sinn des Gesetzes und zahlt nichts; Lesart 2 (`schwelleAlsMindest`): Der Schwellenwert ist der neue Mindestbetrag (50 statt 25 Euro). Welche zutrifft, ist nicht belegt.
-* **Tirol: Mindestbeitrag von 30 Euro „einschließlich des Beitrages an den Tiroler Tourismusförderungsfonds“.** Der Fondsbeitrag (§ 43 Abs 4) wurde nicht gelesen; das Modell setzt den Mindestbetrag von 30 Euro für den Beitrag ohne Fondsbeitrag an (Lesart); der tatsächliche Mindestbeitrag ist um den Fondsbeitrag höher oder der Beitrag nach Abzug des Fonds niedriger.
-* **Kärnten, K-TAG § 6 Abs 3:** Die Anzahl der Nächtigungen ist „nach der dem Land im vorangegangenen Kalenderjahr übermittelten Nächtigungstaxe nach dem Kärntner Orts- und Nächtigungstaxengesetz zu ermitteln“; das Kärntner Aufenthaltsabgabegesetz (K-AAG) erhebt seit seinem Inkrafttreten die Aufenthaltsabgabe. Ob das K-ONTG noch gilt, wurde nicht geprüft; das Modell bezieht das Verhältnis aus den Nächtigungszahlen als Eingabe (`ktagBeitrag`).
+* **Salzburg 2026: Der Mindestbetrag wirkt mit dem erhöhten Promillesatz mit: Lesart.** § 39 Abs 3 letzter Satz (Fassung 2026) sagt: „Die Änderung des Promillesatzes wirkt auch für den Mindestbeitrag gemäß Abs 2.“ Das Modell liest: Bei einem Faktor der Vollversammlung von 4 beträgt der Mindestbetrag 4 mal 25 Euro (`sbgBeitrag`); ob der Mindestbetrag im selben Verhältnis wächst, sagt der Satz nicht ausdrücklich.
+  Der Satz steht in der Fassung ab 1. 1. 2027 nicht mehr im Gesetz; dort wird der Schwellenwert nicht mit dem Faktor vervielfacht.
+* **Tirol: Mindestbeitrag von 30 Euro „einschließlich des Beitrages an den Tiroler Tourismusförderungsfonds“.** Der Fondsbeitrag beträgt nach § 43 Abs 4 1,2 v. T. der Grundzahl (der Mindestgrundzahl, der fiktiven Grundzahl der Kleinunternehmer). Das Modell liest den Mindestbeitrag so: Liegt der Beitrag zusammen mit dem Fondsbeitrag unter 30 Euro, ist die Grundzahl so zu erhöhen, dass Verbandsbeitrag und Fondsbeitrag zusammen 30 Euro ergeben; der Verbandsbeitrag ist dann 30 Euro mal p/(p+1,2) (p der Promillesatz), der Fondsbeitrag 30 Euro mal 1,2/(p+1,2) (`tirolBeitrag`, `tirolFonds`).
+  Bei den Kleinunternehmern ist der Fondsbeitrag im Betrag der Tabelle enthalten (§ 35 Abs 8); die Aufteilung nach der „fiktiven Grundzahl“ ist Lesart (`tirolFonds`). Ob beide Beträge einzeln auf zehn Cent gerundet werden (§ 43 Abs 5 verweist sinngemäß auf § 36), steht nicht im Wortlaut (Lesart: einzeln).
+* **Kärnten, K-TAG § 6 Abs 3:** Die Anzahl der Nächtigungen ist „nach der dem Land im vorangegangenen Kalenderjahr übermittelten Nächtigungstaxe nach dem Kärntner Orts- und Nächtigungstaxengesetz zu ermitteln“; das Kärntner Aufenthaltsabgabegesetz (K-AAG) erhebt seit seinem Inkrafttreten die Aufenthaltsabgabe. Das K-AAG ist am 1. November 2026 in Kraft getreten und hat das K-ONTG außer Kraft gesetzt (§ 14 Abs 1 und 4 K-AAG, siehe `TourismusAbg.Naechtigungsabgabe`); § 6 Abs 3 K-TAG nennt das K-ONTG im RIS-Stand vom 7. Dezember 2026 trotzdem weiter (Verweis auf ein aufgehobenes Gesetz). Das Modell bezieht das Verhältnis aus den Nächtigungszahlen als Eingabe (`ktagBeitrag`) und entscheidet das nicht.
 * **Kärnten: Grenzfälle der Spalten „bis zu 40“, „von 40 bis 80“, „über 80“:** Die Zugehörigkeit von genau 40 und genau 80 Nächtigungen je Einwohner ist nicht ausdrücklich geregelt. Lesart: bis einschließlich 40 die erste, bis einschließlich 80 die zweite Spalte (`ktagSpalte`).
 
 ## Befunde
@@ -77,8 +81,9 @@ Zitate (Wortlaut RIS):
 ## Nicht modelliert
 
 * Die Zuordnung der Berufe zu den Beitragsgruppen (Beitragsgruppenordnungen, Anlage des K-TAG, Anhang des Burgenländischen Gesetzes), die Ortsklassen der Gemeinden und Tourismusverbände, die Erhöhung und Senkung der Interessentenbeiträge durch die Vollversammlung (Steiermark § 34 Abs 3 und 4), die Anfangsjahre und die Beendigung der Tätigkeit, die Pauschalierung, die Zweigstellen und die Aufteilung des Umsatzes auf Gemeinden,
-  die Sonderfälle des Umsatzes (Banken, Versicherungen, Reisebüros), der Beitrag an den Tiroler Tourismusförderungsfonds, die Befreiungen der Kleinunternehmer außerhalb der gelesenen Tabellen, die Vorschreibung, Fälligkeit und Einhebung.
+  die Sonderfälle des Umsatzes (Banken, Versicherungen, Reisebüros), die Befreiungen der Kleinunternehmer außerhalb der gelesenen Tabellen, die Vorschreibung, Fälligkeit und Einhebung.
 * Die Höchstgrenzen der Salzburger Promillesätze der Vollversammlung (vierfach) sind als Faktor 1 bis 4 zugelassen, die Beschlüsse selbst nicht gelesen.
+* Oberösterreich: Nach § 43 Abs 5 kann die Vollversammlung die Prozentsätze (allenfalls einschließlich der Mindestbeiträge) für ein oder mehrere Kalenderjahre bis zur dreifachen Höhe anheben (nicht gelesen, nicht modelliert; das Modell rechnet mit den Sätzen des Gesetzes).
 * Die Pflichtbeiträge der Kammern (Wirtschaftskammer, Landwirtschaftskammer) stehen in anderen Modulen (`WKG.Kammerumlage`, `LWKammer.Umlage.Land`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -153,12 +158,33 @@ def aufZehnEuro (umsatzCent : Nat) : Nat := (umsatzCent + 999) / 1000 * 1000
 /-- Auf zehn Cent runden: Beträge unter fünf Cent ab, ab fünf Cent auf (§ 36 Abs 2). -/
 def aufZehnCent (cent : Nat) : Nat := (cent + 5) / 10 * 10
 
-/-- Der Pflichtbeitrag in Tirol in Cent (Beitragsgruppe 1 bis 7, Promillesatz in Zehntelpromille zwischen 60 und 158); `none` bei einem unzulässigen Promillesatz oder einer Gruppe außerhalb 1 bis 7.
-    Kleinunternehmer (Gesamtumsatz bis 55.000 Euro) zahlen den Betrag der Tabelle; sonst Grundzahl (Umsatz auf zehn Euro aufgerundet mal Prozentsatz), mal Promillesatz, mindestens 30 Euro (ohne Fondsbeitrag, Lesart), auf zehn Cent gerundet. -/
+/-- Die Grundzahl in Cent (Umsatz auf zehn Euro aufgerundet mal Prozentsatz der Beitragsgruppe). -/
+def tirolGrundzahl (gruppe umsatzCent : Nat) : Nat := aufZehnEuro umsatzCent * tirolProzent gruppe / 1000
+
+/-- Der Beitragssatz ist zulässig: Promillesatz in Zehntelpromille zwischen 60 und 158, Beitragsgruppe 1 bis 7. -/
+def tirolZulaessig (gruppe promilleZehntel : Nat) : Bool :=
+  !(promilleZehntel < 60 || 158 < promilleZehntel || gruppe < 1 || 7 < gruppe)
+
+/-- Der Pflichtbeitrag an den Tourismusverband in Tirol in Cent (Beitragsgruppe 1 bis 7, Promillesatz in Zehntelpromille zwischen 60 und 158); `none` bei einem unzulässigen Promillesatz oder einer Gruppe außerhalb 1 bis 7.
+    Kleinunternehmer (Gesamtumsatz bis 55.000 Euro) zahlen den Betrag der Tabelle (**einschließlich** des Fondsbeitrags, § 35 Abs 8); sonst Grundzahl mal Promillesatz auf zehn Cent gerundet. Liegt dieser Beitrag zusammen mit dem Fondsbeitrag (`tirolFonds`) unter 30 Euro,
+    ist die Grundzahl so zu erhöhen, dass beide zusammen 30 Euro ergeben (Mindestbeitrag, § 35 Abs 6): der Verbandsbeitrag ist dann 30 Euro mal p/(p+1,2) (Lesart, siehe Spannungen). -/
 def tirolBeitrag (ok : TirolOrtsklasse) (gruppe : Nat) (umsatzCent gesamtumsatzCent promilleZehntel : Nat) : Option Nat :=
-  if promilleZehntel < 60 ∨ 158 < promilleZehntel ∨ gruppe < 1 ∨ 7 < gruppe then none
+  if !tirolZulaessig gruppe promilleZehntel then none
   else if gesamtumsatzCent ≤ 5500000 then some (tirolKlein ok gruppe)
-  else some (aufZehnCent (max (aufZehnEuro umsatzCent * tirolProzent gruppe / 1000 * promilleZehntel / 10000) 3000))
+  else
+    let g := tirolGrundzahl gruppe umsatzCent
+    if g * promilleZehntel / 10000 + g * 12 / 10000 < 3000 then some (aufZehnCent (3000 * promilleZehntel / (promilleZehntel + 12)))
+    else some (aufZehnCent (g * promilleZehntel / 10000))
+
+/-- Der Beitrag an den Tiroler Tourismusförderungsfonds in Cent (§ 43 Abs 4): 1,2 v. T. der Grundzahl, im Mindestbeitragsfall 30 Euro mal 1,2/(p+1,2) (die Differenz auf 30 Euro), bei Kleinunternehmern der Anteil 1,2/(p+1,2) am Betrag der Tabelle (Lesart der „fiktiven Grundzahl“);
+    auf zehn Cent gerundet; `none` bei einem unzulässigen Promillesatz oder einer Gruppe außerhalb 1 bis 7. -/
+def tirolFonds (ok : TirolOrtsklasse) (gruppe : Nat) (umsatzCent gesamtumsatzCent promilleZehntel : Nat) : Option Nat :=
+  if !tirolZulaessig gruppe promilleZehntel then none
+  else if gesamtumsatzCent ≤ 5500000 then some (aufZehnCent (tirolKlein ok gruppe * 12 / (promilleZehntel + 12)))
+  else
+    let g := tirolGrundzahl gruppe umsatzCent
+    if g * promilleZehntel / 10000 + g * 12 / 10000 < 3000 then some (aufZehnCent (3000 * 12 / (promilleZehntel + 12)))
+    else some (aufZehnCent (g * 12 / 10000))
 
 /-! ## Vorarlberg -/
 
@@ -354,12 +380,12 @@ def sbgSatz : Nat → Nat
   | 7 => 3
   | _ => 0
 
-/-- Der Verbandsbeitrag in Salzburg in Cent für die Fassung `m` (Jahr mal 100 plus Monat): Promillesatz mal Faktor der Vollversammlung (1 bis 4) mal Umsatz; bis Ende 2026 mindestens 25 Euro, ab 2027 mit dem Schwellenwert von 50 Euro nach der gewählten Lesart. `none` bei einem Faktor außerhalb 1 bis 4. -/
+/-- Der Verbandsbeitrag in Salzburg in Cent für die Fassung `m` (Jahr mal 100 plus Monat): Promillesatz mal Faktor der Vollversammlung (1 bis 4) mal Umsatz; bis Ende 2026 mindestens 25 Euro, mit dem Faktor mal vervielfacht (§ 39 Abs 3 letzter Satz: „Die Änderung des Promillesatzes wirkt auch für den Mindestbeitrag“, Lesart: der Mindestbetrag wächst im selben Verhältnis), ab 2027 mit dem Schwellenwert von 50 Euro nach der gewählten Lesart (der Satz über den Mindestbeitrag steht dann nicht mehr im Gesetz). `none` bei einem Faktor außerhalb 1 bis 4. -/
 def sbgBeitrag (m : Nat) (lesart : SbgLesart) (gruppe : Nat) (umsatzCent faktor : Nat) : Option Nat :=
   if faktor < 1 ∨ 4 < faktor then none
   else
     let roh := umsatzCent * (sbgSatz gruppe * faktor) / 10000
-    if m < 202701 then some (max roh 2500)
+    if m < 202701 then some (max roh (2500 * faktor))
     else
       match lesart with
       | .keinBeitragUnterSchwelle => some (if roh < 5000 then 0 else roh)
@@ -505,8 +531,13 @@ theorem tirol_kleinunternehmer :
     tirolBeitrag .c 1 5000000 5000000 100 = some 3800 ∧ tirolBeitrag .c 7 5000000 5000000 100 = some 3000 ∧
     tirolBeitrag .innsbruck 1 5000000 5000000 100 = tirolBeitrag .b 1 5000000 5000000 100 := by decide
 
-/-- Tirol: Knapp über 55.000 Euro Gesamtumsatz entfällt die Tabelle; in der Gruppe VII (2,5 v. H.) ergibt sich bei 55.001 Euro Umsatz weniger als der Mindestbetrag, daher 30 Euro (Mindestbeitrag, ohne Fondsbeitrag). -/
-theorem tirol_mindestbeitrag : tirolBeitrag .a 7 5500100 5500100 100 = some 3000 := by decide
+/-- Tirol: Knapp über 55.000 Euro Gesamtumsatz entfällt die Tabelle; in der Gruppe VII (2,5 v. H.) ergibt sich bei 55.001 Euro Umsatz weniger als der Mindestbetrag. Bei 10,0 Promille sind es 30 Euro mal 10/11,2, das sind 26,80 Euro an den Verband,
+    und 30 Euro mal 1,2/11,2, das sind 3,20 Euro an den Fonds (zusammen 30 Euro, Lesart des Mindestbeitrags einschließlich Fondsbeitrag). -/
+theorem tirol_mindestbeitrag :
+    tirolBeitrag .a 7 5500100 5500100 100 = some 2680 ∧ tirolFonds .a 7 5500100 5500100 100 = some 320 := by decide
+
+/-- Tirol: Der Fondsbeitrag beträgt 1,2 v. T. der Grundzahl: bei 100.000 Euro Grundzahl (Gruppe III, 200.000 Euro Umsatz) 120 Euro neben dem Verbandsbeitrag von 1.000 Euro bei 10,0 Promille. -/
+theorem tirol_fonds_beispiel : tirolFonds .a 3 20000000 20000000 100 = some 12000 := by decide
 
 /-- Tirol: Mit gleichem Umsatz zahlt eine höhere Beitragsgruppe (kleinere Nummer) mindestens so viel (Gruppe 1 gegenüber Gruppe 2, 3, 4, 5, 6, 7). -/
 theorem tirol_gruppe_monoton :
@@ -576,7 +607,7 @@ theorem ooe_reihenfolge : ooeBeitrag .a [(2, 300000000), (1, 300000000)] = ooeBe
 /-- Oberösterreich: Der Mindestbeitrag gilt: Ortsklasse A, Gruppe 1, Umsatz 1.000 Euro ergibt 0,50 vH, das sind 5 Euro, also den Mindestbeitrag von 69 Euro; Gruppe 7 in Ortsklasse A zahlt nichts. -/
 theorem ooe_mindest : ooeBeitrag .a [(1, 100000)] = 6900 ∧ ooeBeitrag .a [(7, 100000000)] = 0 := by decide
 
-/-- Oberösterreich, mehrere Gruppen: Der Mindestbeitrag kommt nur zur Anwendung, wenn die Summe unter dem höchsten Mindestbeitrag der angewendeten Gruppen (69 Euro in Gruppe 1, 51 Euro in Gruppe 2) liegt: Summe 60 Euro und 20 Euro bleibt unter 69 Euro, ergibt 69 Euro (nicht 120 Euro), Summe über 69 Euro bleibt. -/
+/-- Oberösterreich, mehrere Gruppen: Der Mindestbeitrag kommt nur zur Anwendung, wenn die Summe unter dem höchsten Mindestbeitrag der angewendeten Gruppen (69 Euro in Gruppe 1, 51 Euro in Gruppe 2) liegt: Umsatz je 6.000 Euro ergibt 30 Euro (Gruppe 1) und 21 Euro (Gruppe 2), zusammen 51 Euro und damit unter 69 Euro, also 69 Euro (nicht die Summe der beiden Mindestbeiträge, 120 Euro); Summen über 69 Euro bleiben (je 30.000 Euro: 255 Euro). -/
 theorem ooe_mindest_mehrere :
     ooeBeitrag .a [(1, 600000), (2, 600000)] = 6900 ∧ ooeBeitrag .a [(1, 3000000), (2, 3000000)] = 25500 := by decide
 
@@ -603,6 +634,9 @@ theorem ktag_spalten_monoton : ∀ g ∈ [1, 2, 3, 4, 5, 6, 7], ktagSatz g 0 ≤
 /-- Salzburg 2026: Mindestens 25 Euro: Gruppe 7 (0,3 Promille) bei 10.000 Euro Umsatz ergibt 3 Euro, daher 25 Euro. -/
 theorem sbg_mindestbetrag_2026 :
     sbgBeitrag 202612 .keinBeitragUnterSchwelle 7 1000000 1 = some 2500 ∧ sbgBeitrag 202612 .schwelleAlsMindest 7 1000000 1 = some 2500 := by decide
+
+/-- Salzburg 2026: Bei einer Erhöhung des Promillesatzes auf das Vierfache steigt auch der Mindestbetrag auf das Vierfache (100 Euro; Lesart): Gruppe 7, 10.000 Euro Umsatz, Faktor 4 ergeben 12 Euro berechnet, 100 Euro Mindestbetrag. -/
+theorem sbg_mindestbetrag_faktor_2026 : sbgBeitrag 202612 .schwelleAlsMindest 7 1000000 4 = some 10000 := by decide
 
 /-- Salzburg ab 1. 1. 2027: Die beiden Lesarten unterscheiden sich unter 50 Euro (Gruppe 7, 10.000 Euro Umsatz: 3 Euro berechnet): Lesart 1 null, Lesart 2 50 Euro; über 50 Euro stimmen sie überein (Gruppe 1, 100.000 Euro: 360 Euro). -/
 theorem sbg_schwellenwert_lesarten_2027 :
