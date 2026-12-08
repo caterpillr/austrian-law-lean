@@ -98,6 +98,14 @@ Dienstzettel (AngG, ABGB § 1159 inkl. freie Dienstnehmer 2026, UrlG, AZG, AVRAG
 OGH-Rechtssätzen). Mehr auf der Seite
 [Prüfungen](pruefungen.html).
 
+## Papers
+
+Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der neuesten Version):
+
+- [Technischer Bericht: Österreichisches Recht in Lean 4](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
+- [Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1. Dezember 2026](https://github.com/haraldschilly/austrian-law-lean/releases/download/vignette-neueste/vergessene-uebergangsregel.pdf)
+- [Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)
+
 ## Was bisher erfasst ist
 
 Aktuell umfasst das Projekt <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Die vollständige, laufend
