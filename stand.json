@@ -12426,8 +12426,9 @@
       "dokumentnummer": "LNO40010860",
       "land": "Niederösterreich",
       "dateien": [
-        "AustrianLawLean/NOeFischG/Fischerkarte.lean",
-        "AustrianLawLean/Faelle/Angelurlaub.lean"
+        "AustrianLawLean/Faelle/Angelurlaub.lean",
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/NOeFischG/Fischerkarte.lean"
       ]
     },
     {
@@ -29103,6 +29104,979 @@
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12004871",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12004872",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "LVAV 2012",
+      "gesetzesnummer": "20000888",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40013532",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2014",
+      "gesetzesnummer": "20000965",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40015328",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "LVAV 2012",
+      "gesetzesnummer": "20000888",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40020643",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",
+      "gesetzesnummer": "10000075",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40022449",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. JagdG 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40023464",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2014",
+      "gesetzesnummer": "20000965",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LBG40023472",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. FischG 2022",
+      "gesetzesnummer": "20001350",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40024447",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40026263",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landesumlagegesetz",
+      "gesetzesnummer": "10000353",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40027466",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Burgenländische Jagdkartenabgabenverordnung 2026",
+      "gesetzesnummer": "20001537",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028753",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Burgenländische Jagdkartenabgabenverordnung 2026",
+      "gesetzesnummer": "20001537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028754",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Burgenländische Fischereikartenabgabenverordnung 2026",
+      "gesetzesnummer": "20001538",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028757",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Burgenländische Fischereikartenabgabenverordnung 2026",
+      "gesetzesnummer": "20001538",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40028758",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",
+      "gesetzesnummer": "10000075",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029784",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000120",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000121",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000310",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LKT12000312",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-JAG",
+      "gesetzesnummer": "10000047",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40011973",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LVAG",
+      "gesetzesnummer": "10000039",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40016143",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GVAV 2024",
+      "gesetzesnummer": "20000937",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40019585",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LUG",
+      "gesetzesnummer": "10000032",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020081",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Landesverwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001019",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020921",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40063399",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ JVO",
+      "gesetzesnummer": "20001057",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LNO40070400",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Gemeinde-Verwaltungsabgabentarif 2026",
+      "gesetzesnummer": "20001473",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40083566",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Landes-Verwaltungsabgabentarif 2026",
+      "gesetzesnummer": "20001480",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40084068",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ JG",
+      "gesetzesnummer": "20000559",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LNO40085773",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "Oö. Jagdabgabegesetz",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40001942",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Jagdabgabegesetz",
+      "gesetzesnummer": "10000082",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40001943",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Landesumlagegesetz 2008",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40008433",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Verwaltungsabgabengesetz 1974",
+      "gesetzesnummer": "10000113",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40011601",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Landesumlagegesetz 2008",
+      "gesetzesnummer": "20000497",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40017421",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. Verwaltungsabgabengesetz 1974",
+      "gesetzesnummer": "10000113",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40021239",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BUG 1960",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40022455",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BUG 1960",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40022456",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. GVV 2012",
+      "gesetzesnummer": "20000683",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LOO40024988",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. LVV 2011",
+      "gesetzesnummer": "20000669",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LOO40027135",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB12002025",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LSB40011199",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40016257",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40024865",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969",
+      "gesetzesnummer": "10000180",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40024866",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "S. VuK-VO 2023",
+      "gesetzesnummer": "20001422",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LSB40030656",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40009688",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark",
+      "historisch": [
+        "LST40036618"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Jagdabgabegesetz",
+      "gesetzesnummer": "20000631",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40009800",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Steiermärkisches Jagdabgabegesetz",
+      "gesetzesnummer": "20000631",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40009805",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Landesumlage",
+      "gesetzesnummer": "20000712",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40010300",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Landesumlage",
+      "gesetzesnummer": "20000712",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40010301",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Festsetzung der Höhe der Landesumlage",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40021532",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Landes-Verwaltungsabgabenverordnung 2016",
+      "gesetzesnummer": "20001312",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LST40032757",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40035343",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark",
+      "historisch": [
+        "LST40036621"
+      ]
+    },
+    {
+      "kurz": "LGVAG 1968",
+      "gesetzesnummer": "20000643",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036614",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40036619",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "JKAG",
+      "gesetzesnummer": "20000622",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LST40036620",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40036622",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Fischereiabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40004819",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Jagdabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000166",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40009618",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Jagdabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000166",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40009620",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Landesumlage, Einhebung, Gesetz",
+      "gesetzesnummer": "20000081",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40023058",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Landesumlage, Einhebung, Gesetz",
+      "gesetzesnummer": "20000081",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40023059",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Fischereiabgabegesetz, Tiroler",
+      "gesetzesnummer": "20000167",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40035575",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Verwaltungsabgabengesetz 2019, Tiroler",
+      "gesetzesnummer": "20000775",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40042255",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "GVAV",
+      "gesetzesnummer": "20001021",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052544",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "LVAV",
+      "gesetzesnummer": "20001022",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LTI40052549",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Jagdabgabegesetz",
+      "gesetzesnummer": "20000341",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40004798",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Jagdabgabegesetz",
+      "gesetzesnummer": "20000341",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004799",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "LUmlG.",
+      "gesetzesnummer": "20000350",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40028073",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000344",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40041020",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "LUmlG.",
+      "gesetzesnummer": "20000350",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40041267",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Verwaltungsabgabenverordnung",
+      "gesetzesnummer": "20000345",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045404",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Landesumlage 2026",
+      "gesetzesnummer": "20001834",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045446",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Wiener Verwaltungsabgabengesetz 1985",
+      "gesetzesnummer": "20000126",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002437",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wiener Verwaltungsabgabengesetz 1985",
+      "gesetzesnummer": "20000126",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40002440",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40002541",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40002542",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40002544",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40002545",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40002548",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40015633",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40015634",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "WDGAG",
+      "gesetzesnummer": "20000133",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015635",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wiener Verwaltungsabgabengesetz 1985",
+      "gesetzesnummer": "20000126",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40018002",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wiener Verwaltungsabgabengesetz 1985",
+      "gesetzesnummer": "20000126",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40018003",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Verwaltungsabgaben und Kommissionsgebühren",
+      "gesetzesnummer": "20000127",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LWI40018077",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40258535",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -34192,6 +35166,54 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wiener Verwaltungsabgabengesetz 1985 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. Landesumlagegesetz 2008 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Landesumlagegesetz §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. Jagdabgabegesetz §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Steiermärkisches Jagdabgabegesetz §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. Dienstgeberabgabegesetz §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
       ]
     }
   ],

@@ -809,3 +809,9 @@ import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.Wohnsitzabgaben
+import AustrianLawLean.Faelle.Landesabgaben2
+import AustrianLawLean.Fragen.Landesabgaben2
+import AustrianLawLean.LandesAbg.Dienstgeberabgabe
+import AustrianLawLean.LandesAbg.JagdFischerei
+import AustrianLawLean.LandesAbg.Umlagen
+import AustrianLawLean.LandesAbg.Verwaltungsabgaben

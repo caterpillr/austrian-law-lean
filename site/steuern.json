@@ -2510,13 +2510,30 @@
     "kurz": "Wr. DienstgeberabgabeG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002541/LWI40002541.html"
+   },
+   {
+    "kurz": "Wr. DienstgeberabgabeG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015633/LWI40015633.html"
+   },
+   {
+    "kurz": "Wr. DienstgeberabgabeG",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002545/LWI40002545.html"
+   },
+   {
+    "kurz": "Wr. DienstgeberabgabeG",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40015635/LWI40015635.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe gilt für Dienstverhältnisse in Wien.",
-  "quelle": "Wr. Dienstgeberabgabegesetz § 1 (RIS LWI40002541)",
+  "satz": "2 Euro je Dienstnehmer und angefangene Woche eines bestehenden Dienstverhältnisses (§ 5); befreit sind u. a. Dienstnehmer über 55 Jahre, Lehrlinge, Arbeitszeit höchstens zehn Wochenstunden (§ 3); Rückerstattung bei Kleinstentgelt (§ 7) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+  ],
+  "satzname": "abgabe_52_wochen",
+  "anmerkung": "Die Abgabe gilt für Dienstverhältnisse in Wien. Die Einzahlungen sind zur Errichtung einer Untergrundbahn zu verwenden (§ 9).",
+  "quelle": "Wr. Dienstgeberabgabegesetz §§ 1, 3, 5, 9 (RIS LWI40002541, LWI40015633, LWI40002545, LWI40015635)",
   "land": "Wien"
  },
  {
@@ -2528,13 +2545,25 @@
     "kurz": "Wr. VerwaltungsabgabenG 1985",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40002437/LWI40002437.html"
+   },
+   {
+    "kurz": "Wr. VerwaltungsabgabenG 1985",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018002/LWI40018002.html"
+   },
+   {
+    "kurz": "Wr. Verwaltungsabgabentarif",
+    "norm": "Tarif I",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018077/LWI40018077.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgaben fallen für Amtshandlungen im selbständigen Wirkungsbereich des Landes und im eigenen und übertragenen Wirkungsbereich der Gemeinde an (§ 1).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 17 Landes- und Gemeindeverwaltungsabgaben); Wr. Verwaltungsabgabengesetz 1985 § 1 (RIS LWI40002437)",
+  "satz": "Höchstbetrag im Einzelfall 4.000 Euro (§ 2 Abs 1); Tarif I (ein Tarif für Landes- und Gemeindeverwaltung, Verordnung LGBl. Nr. 15/2026, seit 1. 9. 2026): Bescheid über Berechtigung oder Bewilligung 11,00 Euro, Bescheinigung 5,00 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "ein_tarif",
+  "anmerkung": "Die Abgaben fallen für Amtshandlungen im selbständigen Wirkungsbereich des Landes und im eigenen und übertragenen Wirkungsbereich der Gemeinde an (§ 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 17 Landes- und Gemeindeverwaltungsabgaben); Wr. Verwaltungsabgabengesetz 1985 § 1 (RIS LWI40002437); Wr. VerwaltungsabgabenG 1985 § 2 (RIS LWI40018002); Wr. Verwaltungsabgabentarif Tarif I (RIS LWI40018077)",
   "land": "Wien"
  },
  {
@@ -2550,7 +2579,8 @@
   ],
   "satz": "Ausgangswert 15 Euro zum 1. 1. 2002, seither jährlich durch Verordnung des Landesfischereiverbands angepasst (§ 15 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/NOeFischG/Fischerkarte.lean"
+   "AustrianLawLean/NOeFischG/Fischerkarte.lean",
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
   ],
   "satzname": "abgabeAusgangswert2002",
   "anmerkung": "Neben der Abgabe ist ein Verbandsbeitrag zu zahlen (§ 15 Abs 1).",
@@ -3372,9 +3402,11 @@
    }
   ],
   "satz": "7,6 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben für 2024 bis 2028 (§ 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden (einschließlich der Städte mit eigenem Statut) entrichten die Umlage an das Land (§ 1).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "satz_laender_2026",
+  "anmerkung": "Die Gemeinden (einschließlich der Städte mit eigenem Statut) entrichten die Umlage an das Land (§ 1). Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Bgld. LUmlG §§ 1, 2 (RIS LBG12004871, LBG40026263)"
  },
  {
@@ -3387,13 +3419,20 @@
     "kurz": "Bgld. L-GVAG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12001337/LBG12001337.html"
+   },
+   {
+    "kurz": "Bgld. L-GVAG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40029784/LBG40029784.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen besondere Verwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen.",
-  "quelle": "Bgld. L-GVAG § 1 (RIS LBG12001337)"
+  "satz": "Höchstbetrag im Einzelfall 3.000 Euro (§ 3 Abs 1), jährlich valorisiert (Abs 4; ab 2027 mit Februar, ein Betrag für 2027 wurde nicht gefunden); Tarif 2026 Landesverwaltung: Berechtigung oder Bewilligung 8,90 Euro, Bescheinigung 4,40 Euro; Gemeindeverwaltung 9,70 und 4,80 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "bgld_zwei_tarife",
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen besondere Verwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen. Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Bgld. L-GVAG § 1 (RIS LBG12001337); Bgld. L-GVAG § 3 (RIS LBG40029784)"
  },
  {
   "name": "Hundeabgabe (Burgenland)",
@@ -3714,9 +3753,11 @@
    }
   ],
   "satz": "7,0 vH der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (§ 1 Abs 2); die Höhe wird für 2025 um 40 vH, für 2026 um 30 vH, für 2027 um 20 vH und für 2028 um 10 vH vermindert (§ 1 Abs 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden des Landes leisten an das Land eine Umlage (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "ktn_abschlaege",
+  "anmerkung": "Die Gemeinden des Landes leisten an das Land eine Umlage (§ 1 Abs 1). Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "K-LUG § 1 (RIS LKT40020081)"
  },
  {
@@ -3729,13 +3770,25 @@
     "kurz": "K-LVAG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016143/LKT40016143.html"
+   },
+   {
+    "kurz": "K-LVAG",
+    "norm": "§ 1 Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016143/LKT40016143.html"
+   },
+   {
+    "kurz": "K-LVAV 2026",
+    "norm": "Tarif",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020921/LKT40020921.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landes- oder Gemeindeverwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen.",
-  "quelle": "K-LVAG § 1 (RIS LKT40016143)"
+  "satz": "Höchstbetrag im Einzelfall im Gesetz 872 Euro (§ 1 Abs 3), nach der Höchstbetragsverordnung LGBl. Nr. 75/2025 seit 1. 1. 2026 1.567 Euro; Landestarif: Berechtigung 13,00 Euro, Bescheinigung 7,00 Euro; Gemeindetarif 6,80 und 4,00 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "ktn_posten_ueber_grundbetrag",
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landes- oder Gemeindeverwaltungsabgaben (§ 1 Abs 1); die Beträge stehen in Verordnungen. Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "K-LVAG § 1 (RIS LKT40016143); K-LVAG § 1 Abs 3 (RIS LKT40016143); K-LVAV 2026 Tarif (RIS LKT40020921)"
  },
  {
   "name": "Gebrauchsabgabe (Kärnten)",
@@ -4130,13 +4183,25 @@
     "kurz": "NÖ L-GVAG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004112/LNO40004112.html"
+   },
+   {
+    "kurz": "NÖ L-GVAG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40063399/LNO40063399.html"
+   },
+   {
+    "kurz": "NÖ Landes-Verwaltungsabgabentarif 2026",
+    "norm": "Tarif",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40084068/LNO40084068.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "NÖ L-GVAG § 1 (RIS LNO40004112)"
+  "satz": "Höchstbetrag im Einzelfall im Gesetz 1.000 Euro (§ 2 Abs 1), 2026 nach jährlicher Valorisierung (Abs 5) 1.417 Euro; Tarif 2026 Landesverwaltung: Berechtigung 11,20 Euro, Bescheinigung 2,85 Euro; Gemeindeverwaltung 11,20 und 4,15 Euro; die Beträge für 2027 wurden nicht gefunden – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "noe_ab_2027_nicht_gelesen",
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "NÖ L-GVAG § 1 (RIS LNO40004112); NÖ L-GVAG § 2 (RIS LNO40063399); NÖ Landes-Verwaltungsabgabentarif 2026 Tarif (RIS LNO40084068)"
  },
  {
   "name": "Hundeabgabe (Niederösterreich)",
@@ -4381,9 +4446,11 @@
    }
   ],
   "satz": "6,93 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben, zuzüglich 3 Mio. Euro jährlich bis zum Jahr 2043 (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land hebt die Umlage von den Gemeinden einschließlich der Städte mit eigenem Statut ein (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "ooe_beispiel",
+  "anmerkung": "Das Land hebt die Umlage von den Gemeinden einschließlich der Städte mit eigenem Statut ein (§ 1 Abs 1). Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Oö. LUmlG 2008 § 1 (RIS LOO40017421)"
  },
  {
@@ -4396,13 +4463,25 @@
     "kurz": "Oö. VerwAbgG 1974",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40021239/LOO40021239.html"
+   },
+   {
+    "kurz": "Oö. VerwAbgG 1974",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40011601/LOO40011601.html"
+   },
+   {
+    "kurz": "Oö. Landesverwaltungsabgabenverordnung 2011",
+    "norm": "Tarif",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027135/LOO40027135.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "Oö. VerwAbgG 1974 § 1 (RIS LOO40021239)"
+  "satz": "Höchstbetrag im Einzelfall 1.200 Euro (§ 2 Abs 1); Landestarif: Verleihung einer Berechtigung 14 Euro, Bescheinigung 6 Euro; Gemeindetarif 16,40 und 6,50 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "tarifposten_im_rahmen",
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Oö. VerwAbgG 1974 § 1 (RIS LOO40021239); Oö. VerwAbgG 1974 § 2 (RIS LOO40011601); Oö. Landesverwaltungsabgabenverordnung 2011 Tarif (RIS LOO40027135)"
  },
  {
   "name": "Interessentenbeiträge für Kanal- und Wasserleitungsanschluss (Oberösterreich)",
@@ -4597,13 +4676,20 @@
     "kurz": "Oö. BezUmlG 1960",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40022455/LOO40022455.html"
+   },
+   {
+    "kurz": "Oö. BezUmlG 1960",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40022456/LOO40022456.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
+  "satz": "Hebesatz höchstens 25 v. H. der Berechnungsgrundlage am Beginn des Verwaltungsjahres (§ 3 Abs 2); bei nicht gedecktem Bedarf kann die Landesregierung durch Verordnung einen höheren Hebesatz festsetzen (Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "bezirks_hebesatz",
   "anmerkung": "Die Gemeinden mit Ausnahme der Städte mit eigenem Statut sind verpflichtet, den Bezirksgemeindeverbänden zur Bestreitung des nicht anders gedeckten Finanzbedarfes eine Umlage zu entrichten (§ 1 Abs 1).",
-  "quelle": "Oö. BezUmlG 1960 § 1 (RIS LOO40022455)"
+  "quelle": "Oö. BezUmlG 1960 § 1 (RIS LOO40022455); Oö. BezUmlG 1960 § 3 (RIS LOO40022456)"
  },
  {
   "name": "Nächtigungsabgabe (Salzburg)",
@@ -4755,13 +4841,20 @@
     "kurz": "Sbg. L-GVAG 1969",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40016257/LSB40016257.html"
+   },
+   {
+    "kurz": "Sbg. L-GVAG 1969",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024865/LSB40024865.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen für die Erteilung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen in den Angelegenheiten der Landes- und der Gemeindeverwaltung Verwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "Sbg. L-GVAG 1969 § 1 (RIS LSB40016257)"
+  "satz": "Das Gesetz nennt keinen Höchstbetrag im Einzelfall (§ 3); Tarif (Verwaltungsabgaben- und Kommissionsgebührenverordnung 2023, Anlage, ein Tarif für Land und Gemeinde): Bescheid im Privatinteresse 46 Euro, Bestätigung 24 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "sbg_kein_hoechstbetrag",
+  "anmerkung": "Die Parteien zahlen für die Erteilung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen in den Angelegenheiten der Landes- und der Gemeindeverwaltung Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Sbg. L-GVAG 1969 § 1 (RIS LSB40016257); Sbg. L-GVAG 1969 § 3 (RIS LSB40024865)"
  },
  {
   "name": "Kommunalabgaben Zweitwohnsitz und Wohnungsleerstand (Salzburg)",
@@ -5190,9 +5283,11 @@
    }
   ],
   "satz": "7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile an den gemeinschaftlichen Bundesabgaben (Verordnung LGBl. Nr. 92/2012, § 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden haben eine Landesumlage zu entrichten; die Landesregierung setzt die Höhe im finanzausgleichsgesetzlich festgelegten Höchstsatz durch Verordnung fest (§ 1 des Gesetzes).",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "stmk_hoechstsatz",
+  "anmerkung": "Die Gemeinden haben eine Landesumlage zu entrichten; die Landesregierung setzt die Höhe im finanzausgleichsgesetzlich festgelegten Höchstsatz durch Verordnung fest (§ 1 des Gesetzes). Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Stmk. Landesumlage § 1 (RIS LST40010300); Festsetzung der Höhe der Landesumlage § 1 (RIS LST40021532)"
  },
  {
@@ -5205,13 +5300,20 @@
     "kurz": "Stmk. L-GVAG 1968",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036614/LST40036614.html"
+   },
+   {
+    "kurz": "Stmk. L-GVAG 1968",
+    "norm": "§ 1 Abs 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036614/LST40036614.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "Stmk. L-GVAG 1968 § 1 (RIS LST40036614)"
+  "satz": "Höchstbetrag im Einzelfall 1.826 Euro (§ 1 Abs 3); Landestarif nach LGBl. Nr. 99/2026 seit 1. 12. 2026: Berechtigung 18,00 Euro, Bescheinigung 8,00 Euro (die konsolidierte Verordnung 2016 im RIS nennt noch 13,50 und 6,20 Euro); Gemeindetarif nach LGBl. Nr. 92/2026 seit 1. 11. 2026: 18,00 und 8,00 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "stmk_drei_werte",
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige auch im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Stmk. L-GVAG 1968 § 1 (RIS LST40036614); Stmk. L-GVAG 1968 § 1 Abs 3 (RIS LST40036614)"
  },
  {
   "name": "Hundeabgabe (Steiermark)",
@@ -5531,9 +5633,11 @@
    }
   ],
   "satz": "7,46 v. H. der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben mit Ausnahme der Spielbankabgabe, der Werbeabgabe und des Ausgleichs für die Abschaffung der Selbstträgerschaft (§ 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land hebt die Umlage jährlich von den Gemeinden ein.",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "satz_laender_2026",
+  "anmerkung": "Das Land hebt die Umlage jährlich von den Gemeinden ein. Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Tir. LandesumlageG § 1 (RIS LTI40023058)"
  },
  {
@@ -5546,13 +5650,20 @@
     "kurz": "Tir. VerwaltungsabgabenG 2019",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40044313/LTI40044313.html"
+   },
+   {
+    "kurz": "Tir. VerwaltungsabgabenG 2019",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042255/LTI40042255.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "Tir. VerwaltungsabgabenG 2019 § 1 (RIS LTI40044313)"
+  "satz": "Höchstbetrag im Einzelfall 1.100 Euro (§ 2); Tarif der Verordnungen 2025: Berechtigung 18 Euro, Bescheinigung 6 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "tarifposten_im_rahmen",
+  "anmerkung": "Die Parteien zahlen in den Angelegenheiten der Landes- und der Gemeindeverwaltung für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Tir. VerwaltungsabgabenG 2019 § 1 (RIS LTI40044313); Tir. VerwaltungsabgabenG 2019 § 2 (RIS LTI40042255)"
  },
  {
   "name": "Hundesteuer (Tirol)",
@@ -5906,10 +6017,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045446/LVB40045446.html"
    }
   ],
-  "satz": "2026: 7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (Verordnung LGBl. Nr. 92/2025, § 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Land hebt von den Gemeinden eine Landesumlage ein (§ 1); das Ausmaß wird jährlich durch Verordnung festgesetzt.",
+  "satz": "2026: 7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (Verordnung LGBl. Nr. 92/2025, § 1) – Stand RIS 7. 12. 2026; für 2027 wurde keine Verordnung gefunden",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "vbg_2027_nicht_gelesen",
+  "anmerkung": "Das Land hebt von den Gemeinden eine Landesumlage ein (§ 1); das Ausmaß wird jährlich durch Verordnung festgesetzt. Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Vbg. LandesumlageG § 1 (RIS LVB40004884); Landesumlage 2026 § 1 (RIS LVB40045446)"
  },
  {
@@ -5922,13 +6035,20 @@
     "kurz": "Vbg. VerwaltungsabgabenG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004834/LVB40004834.html"
+   },
+   {
+    "kurz": "Vbg. VerwaltungsabgabenG",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40041020/LVB40041020.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1).",
-  "quelle": "Vbg. VerwaltungsabgabenG § 1 (RIS LVB40004834)"
+  "satz": "Höchstbetrag im Einzelfall 1.090 Euro (§ 2; Grundverkehr und Baupolizei 3.600 Euro, UVP 5.400 Euro); ein Tarif für Land und Gemeinde: Berechtigung 9,80 Euro, Bescheinigung 4,10 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+  ],
+  "satzname": "ein_tarif",
+  "anmerkung": "Die Parteien zahlen für die Verleihung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen Landesverwaltungsabgaben und Gemeindeverwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
+  "quelle": "Vbg. VerwaltungsabgabenG § 1 (RIS LVB40004834); Vbg. VerwaltungsabgabenG § 2 (RIS LVB40041020)"
  },
  {
   "name": "Zweitwohnungsabgabe (Vorarlberg)",
@@ -6472,5 +6592,300 @@
   "satzname": null,
   "anmerkung": "Juristische Personen, die vermögensteuerpflichtig waren, hatten als Ausgleich für das Fehlen einer erbschaftssteuerlichen Belastung eine Abgabe zu entrichten (§ 1). Das RIS führt das Erbschaftssteueräquivalentgesetz als aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt das Erbschaftssteueräquivalent in § 9 weiterhin.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10003916"
+ },
+ {
+  "name": "Jagdkartenabgabe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (§ 68 Bgld. JagdG 2017)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. JagdG 2017",
+    "norm": "§ 68",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023464/LBG40023464.html"
+   },
+   {
+    "kurz": "Jagdkartenabgabenverordnung 2026",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40028753/LBG40028753.html"
+   }
+  ],
+  "satz": "Gesetz: Jagdkarte 57,40 Euro, Jagdgastkarte einen Tag 18,00 Euro, einen Monat 34,90 Euro; geltend 2026 nach Verordnung 77,40, 24,30 und 46,90 Euro; ab 1. 1. 2027 (LGBl. Nr. 78/2026) 79,90, 25,10 und 48,40 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "bgld_grund_und_geltend",
+  "anmerkung": "Die Landesregierung setzt die Höhe unter Berücksichtigung der Lebenshaltungskosten durch Verordnung fest; die Verordnung gilt für Jagdkarten des jeweiligen Kalenderjahres.",
+  "quelle": "Bgld. JagdG 2017 § 68 (RIS LBG40023464); Jagdkartenabgabenverordnung 2026 § 1 (RIS LBG40028753); Jagdkartenabgabenverordnung 2027, LGBl. Nr. 78/2026 (Landesgesetzblatt Burgenland, ausgegeben am 23. 11. 2026)"
+ },
+ {
+  "name": "Jagdkartenabgabe (Niederösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Niederösterreich",
+  "erhebung": "Land Niederösterreich (§ 63 NÖ JG 1974)",
+  "grundlage": [
+   {
+    "kurz": "NÖ JG 1974",
+    "norm": "§ 63",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085773/LNO40085773.html"
+   },
+   {
+    "kurz": "NÖ Jagdverordnung",
+    "norm": "§ 43",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40070400/LNO40070400.html"
+   }
+  ],
+  "satz": "Das Gesetz nennt nur den Ausgangswert 13,08 Euro zum 1. 1. 1980; die Jagdverordnung setzt 37,90 Euro ab 1. 1. 2024 fest, die Verordnung LGBl. Nr. 62/2026 40,40 Euro ab 1. 1. 2027 – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "noe_jagdkarte_2027",
+  "anmerkung": "Die Höhe wird durch Verordnung der Landesregierung unter Berücksichtigung der Verbraucherpreise festgesetzt.",
+  "quelle": "NÖ JG 1974 § 63 (RIS LNO40085773); NÖ Jagdverordnung § 43 (RIS LNO40070400); Verordnung LGBl. Nr. 62/2026 Art. 2 (Landesgesetzblatt Niederösterreich, ausgegeben am 4. 12. 2026)"
+ },
+ {
+  "name": "Jagdkartenabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (Stmk. Jagdkartenabgabegesetz 1999)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. Jagdkartenabgabegesetz 1999",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036618/LST40036618.html"
+   },
+   {
+    "kurz": "Stmk. Jagdkartenabgabegesetz 1999",
+    "norm": "§ 1 (bis 31. 8. 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009688/LST40009688.html"
+   }
+  ],
+  "satz": "Für das Jagdjahr 2026/27 noch 27,50 Euro (EU und EWR), 209,00 Euro (übrige Staaten) und 13,00 Euro (ermäßigt, Jagdschutzpersonal); 38,40 Euro und 18,20 Euro erst für das am 1. 4. 2027 beginnende Jagdjahr (§ 5 Abs 7) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "stmk_jagdkarte_erst_ab_2027",
+  "anmerkung": "Der konsolidierte Gesetzestext im RIS nennt schon die späteren Beträge; die Landesregierung kann jährlich durch Verordnung anpassen (§ 1a), eine Verordnung wurde nicht gelesen.",
+  "quelle": "Stmk. Jagdkartenabgabegesetz 1999 § 1 (RIS LST40036618, LST40009688); § 5 Abs 7 (RIS LST40036619)"
+ },
+ {
+  "name": "Fischereikartenabgabe (Burgenland)",
+  "gruppe": "Landesabgaben",
+  "land": "Burgenland",
+  "erhebung": "Land Burgenland (§ 31 Bgld. FischG 2022)",
+  "grundlage": [
+   {
+    "kurz": "Bgld. FischG 2022",
+    "norm": "§ 31",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40024447/LBG40024447.html"
+   },
+   {
+    "kurz": "Fischereikartenabgabenverordnung 2026",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40028757/LBG40028757.html"
+   }
+  ],
+  "satz": "Gesetz: Jahresfischereikarte 25 Euro (dreijährige Bezahlung 50 Euro), Gastkarte 15 Euro; geltend 2026 25,30, 50,70 und 15,20 Euro; ab 1. 1. 2027 (LGBl. Nr. 80/2026) 26,10, 52,30 und 15,70 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "bgld_grund_und_geltend",
+  "anmerkung": "Die Landesregierung passt die Abgabe jährlich der Preissteigerungsrate an (§ 31 Abs 2).",
+  "quelle": "Bgld. FischG 2022 § 31 (RIS LBG40024447); Verordnung 2026 (RIS LBG40028757); Verordnung 2027, LGBl. Nr. 80/2026 (Landesgesetzblatt Burgenland, ausgegeben am 27. 11. 2026)"
+ },
+ {
+  "name": "Fischerkartenabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (§ 9 Stmk. FischG 2000)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. FischG 2000",
+    "norm": "§ 9",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036621/LST40036621.html"
+   },
+   {
+    "kurz": "Stmk. FischG 2000",
+    "norm": "§ 9 (bis 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40035343/LST40035343.html"
+   }
+  ],
+  "satz": "Im Kalenderjahr 2026 29,00 Euro; 40,50 Euro erst für das Kalenderjahr 2027 (§ 30 Abs 9); der geltende Wert 2027 nach einer Anpassungsverordnung wurde nicht gelesen – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "stmk_fischerkarte_erst_ab_2027",
+  "anmerkung": "Der konsolidierte Gesetzestext im RIS nennt schon den späteren Betrag.",
+  "quelle": "Stmk. FischG 2000 § 9 (RIS LST40036621, LST40035343); § 30 Abs 9 (RIS LST40036622)"
+ },
+ {
+  "name": "Jagdabgabe (Kärnten)",
+  "gruppe": "Landesabgaben",
+  "land": "Kärnten",
+  "erhebung": "Land Kärnten (§§ 4 bis 6a K-JAG)",
+  "grundlage": [
+   {
+    "kurz": "K-JAG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011973/LKT40011973.html"
+   },
+   {
+    "kurz": "K-JAG",
+    "norm": "§ 6a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000312/LKT12000312.html"
+   }
+  ],
+  "satz": "22 vH des Jagdwerts für Staatsangehörige von EU- und EWR-Staaten (und Personen mit Hauptwohnsitz in Österreich hinsichtlich ihrer Kärntner Eigenjagdgebiete), 30 vH für alle übrigen Abgabenschuldner; Mindestjagdwert 75 vH des Landesdurchschnitts je Hektar (§ 6a) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "ktn_beispiel_drittstaat",
+  "anmerkung": "Der Jagdwert ist bei verpachteten Jagden der jährliche Pachtzins ohne Umsatzsteuer; der Wortlaut der Schuldnergruppen ist im Modell auf zwei Gruppen verkürzt.",
+  "quelle": "K-JAG §§ 4, 6a (RIS LKT40011973, LKT12000312)"
+ },
+ {
+  "name": "Jagdabgabe (Oberösterreich)",
+  "gruppe": "Landesabgaben",
+  "land": "Oberösterreich",
+  "erhebung": "Land Oberösterreich (Oö. Jagdabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Oö. Jagdabgabegesetz",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40001942/LOO40001942.html"
+   },
+   {
+    "kurz": "Oö. Jagdabgabegesetz",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40001943/LOO40001943.html"
+   }
+  ],
+  "satz": "30 v. H. des Jagdwerts je Jagdjahr (1. April bis 31. März); Neubemessung, wenn sich der Jagdwert bis zum 31. März um mehr als 75 Euro ändert (§ 4 Abs 2) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "ooe_neubemessung_grenze",
+  "anmerkung": "VfGH G36/11: Die Jagdabgabe ist eine Steuer, keine Gebühr für behördliches Einschreiten.",
+  "quelle": "Oö. Jagdabgabegesetz §§ 3, 4 (RIS LOO40001942, LOO40001943); VfGH 29. 2. 2012, G36/11"
+ },
+ {
+  "name": "Jagdabgabe (Steiermark)",
+  "gruppe": "Landesabgaben",
+  "land": "Steiermark",
+  "erhebung": "Land Steiermark (Stmk. Jagdabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Stmk. Jagdabgabegesetz",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009800/LST40009800.html"
+   },
+   {
+    "kurz": "Stmk. Jagdabgabegesetz",
+    "norm": "§ 8",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40009805/LST40009805.html"
+   }
+  ],
+  "satz": "28 % des Jagdwerts jährlich (§ 3 Abs 1); die Erträge verpachteter Jagden fließen zu 85 % dem Land und zu 15 % der Landesjägerschaft zu (§ 8) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "stmk_ertrag_verteilung",
+  "anmerkung": "VfGH G212/98: Die Durchschnittsbetrachtung für nicht verpachtete Jagden ist nicht gleichheitswidrig.",
+  "quelle": "Stmk. Jagdabgabegesetz §§ 3, 8 (RIS LST40009800, LST40009805)"
+ },
+ {
+  "name": "Jagdabgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol (Tiroler Jagdabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. Jagdabgabegesetz",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40009620/LTI40009620.html"
+   },
+   {
+    "kurz": "Tir. Jagdabgabegesetz",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40009618/LTI40009618.html"
+   }
+  ],
+  "satz": "20 v. H. der Bemessungsgrundlage (§ 6) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "jagdabgabe_laender",
+  "anmerkung": "Ausschließliche Landesabgabe.",
+  "quelle": "Tir. Jagdabgabegesetz §§ 4, 6 (RIS LTI40009618, LTI40009620)"
+ },
+ {
+  "name": "Jagdabgabe (Vorarlberg)",
+  "gruppe": "Landesabgaben",
+  "land": "Vorarlberg",
+  "erhebung": "Land Vorarlberg (Jagdabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Vbg. Jagdabgabegesetz",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004799/LVB40004799.html"
+   },
+   {
+    "kurz": "Vbg. Jagdabgabegesetz",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40004798/LVB40004798.html"
+   }
+  ],
+  "satz": "15 v. H. der Bemessungsgrundlage für Personen mit Hauptwohnsitz im Inland und Unionsbürger, 35 v. H. für alle anderen (§ 4) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "vbg_zwei_saetze",
+  "anmerkung": "Ausschließliche Landesabgabe.",
+  "quelle": "Vbg. Jagdabgabegesetz §§ 3, 4 (RIS LVB40004798, LVB40004799)"
+ },
+ {
+  "name": "Fischereiabgabe (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol (Tiroler Fischereiabgabegesetz)",
+  "grundlage": [
+   {
+    "kurz": "Tir. Fischereiabgabegesetz",
+    "norm": "§ 5",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40004819/LTI40004819.html"
+   },
+   {
+    "kurz": "Tir. Fischereiabgabegesetz",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40035575/LTI40035575.html"
+   }
+  ],
+  "satz": "20 v. H. der Bemessungsgrundlage (§ 5); die Umsatzsteuer gehört nicht zur Bemessungsgrundlage (§ 4 Abs 2) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "fischereiabgabe_laender",
+  "anmerkung": "Die Abgabe trifft die fischereiwirtschaftliche Nutzung, nicht die Karte.",
+  "quelle": "Tir. Fischereiabgabegesetz §§ 4, 5 (RIS LTI40035575, LTI40004819)"
+ },
+ {
+  "name": "Fischereiabgabe (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg (§ 50 Sbg. Fischereigesetz 2002)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. FischG 2002",
+    "norm": "§ 50",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40011199/LSB40011199.html"
+   }
+  ],
+  "satz": "10 % der von den Abgabepflichtigen jährlich zu entrichtenden Fischereiumlage (§ 50 Abs 3) – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+  ],
+  "satzname": "fischereiabgabe_laender",
+  "anmerkung": "Die Bemessungsgrundlage ist die Fischereiumlage; das Salzburger Landesrecht kennt keine Jagdabgabe (nicht gefunden).",
+  "quelle": "Sbg. FischG 2002 § 50 (RIS LSB40011199)"
  }
 ]
