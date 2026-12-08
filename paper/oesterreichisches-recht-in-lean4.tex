@@ -7,6 +7,8 @@
 % Neuer Stand: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann
 % zahlen.tex committen. Die CI prüft vor jedem Build mit `--pruefen`, dass zahlen.tex zu seinem Commit passt.
 % Axiom-Check und Issues lassen sich nicht aus dem Git-Baum zählen und werden nur mit diesen Optionen erneuert.
+% Die wenigen Zahlen, die zahlen.tex nicht kennt (Praxisfälle, Zeilen der Steuerübersicht, Reviews eines Rings), stehen
+% unten als \Z...-Makros mit dem Befehl, der sie zählt; nach einem neuen Stand von zahlen.tex sind sie nachzuzählen.
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
   headings=small,numbers=noenddot]{scrartcl}
 \usepackage[T1]{fontenc}
@@ -81,6 +83,19 @@
 \renewcommand{\lstlistingname}{Auszug}
 
 \input{zahlen}
+% Zahlen ohne Makro in zahlen.tex, gezählt am Commit 4ded081 (Arbeitsverzeichnis wie HEAD, außer zahlen.tex):
+%   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
+%   ZSteuernZeilen:       Länge der Liste in site/steuern.json
+%   ZSteuernModell:       Zeilen mit nichtleerem Feld "module"; ZSteuernAbgeschafft: Gruppe "Abgeschaffte Abgaben"
+%   ZSteuernZeilenVorher, ZSteuernModellVorher: dieselbe Zählung am Commit 678d7d4 (nach AP 113, vor Ring 11)
+%   ZReviewsRing:         reviews/2026-12-07-ap114.md bis -ap129b.md (AP 114 bis 127, 128a, 128b, 129a, 129b)
+\newcommand{\ZPraxisfaelle}{15}
+\newcommand{\ZSteuernZeilen}{269}
+\newcommand{\ZSteuernModell}{258}
+\newcommand{\ZSteuernAbgeschafft}{10}
+\newcommand{\ZSteuernZeilenVorher}{212}
+\newcommand{\ZSteuernModellVorher}{32}
+\newcommand{\ZReviewsRing}{18}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\datei}[1]{\texttt{\small #1}}
 
@@ -91,7 +106,7 @@
     \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
   \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
     dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
-\date{Version 1.1, 6.~Dezember 2026}
+\date{Version 1.2, 8.~Dezember 2026}
 
 \begin{document}
 \maketitle
@@ -112,8 +127,14 @@
   was die beiden älteren Teilprüfungen für die abgeleitete Eingabe finden (die Mindestdauer der Befristung
   ausgenommen, die er nach dem Abschlusstag rechnet); eine unzulässige Klausel durch die vorgesehene
   Ersatzklausel zu ersetzen, erzeugt keinen neuen Mangel; und für Befristungen von 36 bis 59 Monaten bei
-  unternehmerischen Vermietern hängt der Mangel \enquote{zu kurz} genau am Stichtag des 1.~Jänner 2026. Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
-  öffentliche Issues führen, und Fehler, die erst die Reviews gefunden haben. Die Bibliothek ist inoffiziell;
+  unternehmerischen Vermietern hängt der Mangel \enquote{zu kurz} genau am Stichtag des 1.~Jänner 2026. Als zweite Anwendung bilden wir die Steuern und Abgaben ab: Von den \ZSteuernZeilen{} Zeilen der Übersicht
+  \enquote{Steuern und Abgaben} hat \ZSteuernModell{} ein Modul; eine Aggregation liefert zu einer Lebenslage die
+  Liste der Abgaben und nennt \enquote{nicht berechenbar} statt eines erfundenen Betrags, wo dem Modell ein Satz oder
+  eine Eingabe fehlt. \ZPraxisfaelle{} Praxisfälle rechnen entschiedene Fälle von OGH und VwGH im Modell
+  nach; wo eine Auslegungsfrage offen ist, steht die Lesart als Parameter oder Satz da, nicht als stille Entscheidung.
+  Wir berichten auch, was die Formalisierung sichtbar gemacht hat: offene Auslegungsfragen, die wir als
+  öffentliche Issues führen, und Fehler, die erst die \ZahlReviews{} Reviews gefunden haben, darunter Klassen, die
+  immer wiederkehren (Rundung, Voreinstellungen, Stichtage von Beträgen). Die Bibliothek ist inoffiziell;
   ein Beweis zeigt nur, dass ein Satz im Modell gilt.
 \end{abstract}
 
@@ -137,16 +158,19 @@ Novelle nie sinkt.
 Für die Mathematik gibt es mit Mathlib eine gemeinsame Bibliothek, auf der neue Resultate aufbauen.\footnote{%
 \emph{The mathlib Community}, The Lean Mathematical Library, in: Proceedings of the 9th ACM SIGPLAN
 International Conference on Certified Programs and Proofs (CPP 2020) 367--381.} Dieses Paper vertritt die These,
-dass eine solche Bibliothek auch für das Recht sinnvoll ist, und zeigt das an einer Anwendung, die auf sie
-angewiesen ist: einer Prüfung von Wohnungsmietverträgen. Der Prüfer verwendet den Anwendungsbereich des
+dass eine solche Bibliothek auch für das Recht sinnvoll ist, und zeigt das an zwei Anwendungen, die auf sie
+angewiesen sind: einer Prüfung von Wohnungsmietverträgen und einer Übersicht über die Steuern und Abgaben mit
+ihrer Aggregation zu den Abgaben einer Lebenslage. Zuerst der Mietvertrags-Check. Der Prüfer verwendet den Anwendungsbereich des
 MRG, die Fassungen des §~29 MRG vor und nach dem 1.~Jänner 2026, den Richtwertmietzins, die Rückforderung
 nach §~27 MRG, die Klauselkontrolle nach ABGB und KSchG, das Mieten-Wertsicherungsgesetz und die
 Fristenrechnung der Bibliothek. Er modelliert diese Regeln im Wesentlichen nicht neu, sondern ruft sie auf.
 
-\paragraph{Beiträge.} Wir beschreiben (1) den Aufbau der Bibliothek und ihre Modellierungsregeln
-(Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden
-(Abschnitt~\ref{sec:quellen}), (3) den Mietvertrags-Check mit den über ihn bewiesenen Sätzen
-(Abschnitt~\ref{sec:miete}) und (4) die Grenzen des Ansatzes (Abschnitt~\ref{sec:grenzen}).
+\paragraph{Beiträge.} Wir beschreiben (1) den Aufbau der Bibliothek und ihre Modellierungsregeln, darunter die
+Lesarten als Mittel gegen verdeckte Wertungen (Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate,
+Rechtsprechung und Modelle geprüft werden, mit den Praxisfällen als Tests an entschiedenen Fällen und den
+wiederkehrenden Fehlerklassen der Reviews (Abschnitt~\ref{sec:quellen}), (3) den Mietvertrags-Check mit den über ihn
+bewiesenen Sätzen (Abschnitt~\ref{sec:miete}), (4) die Steuern und Abgaben als zweite Anwendung
+(Abschnitt~\ref{sec:steuern}) und (5) die Grenzen des Ansatzes (Abschnitt~\ref{sec:grenzen}).
 
 \paragraph{Was die Bibliothek nicht ist.} Sie ist ein privates Projekt, keine Rechtsauskunft und keine
 verbindliche Auslegung. Ein Lean-Beweis zeigt, dass ein Satz \emph{im Modell} gilt, nicht, dass das Modell
@@ -173,11 +197,11 @@ Bibliothek ist in \ZahlTage{} Tagen entstanden, in \ZahlCommits{} Commits; Absch
 
 \begin{table}[ht]
   \centering
-  \begin{tabular}{@{}lr@{}}
+  \begin{tabular}{@{}p{0.8\textwidth}r@{}}
     \toprule
     Lean-Dateien & \ZahlDateien \\
     Zeilen & \ZahlZeilen \\
-    Gesetzesverzeichnisse (ohne Fälle, Fragen, Prüfungen, Grundlagen, Vermögen) & \ZahlGesetzesverzeichnisse \\
+    Gesetzesverzeichnisse (alle Verzeichnisse unter \datei{AustrianLawLean/} außer Fälle, Fragen, Prüfungen, Grundlagen, Vermögen und Literatur; Sammelverzeichnisse wie \datei{LandesAbg} und \datei{Praxisfaelle} zählen mit) & \ZahlGesetzesverzeichnisse \\
     Bewiesene Sätze (\code{theorem}) & \ZahlSaetze \\
     Geprüfte Beispiele (\code{example}) & \ZahlBeispiele \\
     Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & \ZahlDefinitionen \\
@@ -185,6 +209,8 @@ Bibliothek ist in \ZahlTage{} Tagen entstanden, in \ZahlCommits{} Commits; Absch
     Verschiedene Rechtssätze aus dem RIS Justiz (RS-Nummern) & \ZahlRechtssaetze \\
     Module mit dem Abschnitt \enquote{Spannungen} & \ZahlSpannungen \\
     Fälle, Fragen-Module, Prüfungen von Dokumenten & \ZahlFaelle{} / \ZahlFragen{} / \ZahlPruefungen \\
+    Praxisfälle (\datei{Praxisfaelle/}) & \ZPraxisfaelle \\
+    Zeilen der Übersicht \enquote{Steuern und Abgaben} (davon mit Modul) & \ZSteuernZeilen{} (\ZSteuernModell) \\
     Reviews (\datei{reviews/}) & \ZahlReviews \\
     Öffentliche Issues (offen / geschlossen) & \ZahlIssuesOffen{} / \ZahlIssuesGeschlossen \\
     \bottomrule
@@ -199,7 +225,9 @@ Gemessen an allen Paragraphen des österreichischen Rechts ist das wenig. Gemess
 Menschen im Alltag an das Recht haben (Familie und Erbe, Arbeit und Sozialversicherung, Wohnen, Kauf und
 Schulden, Unternehmen und Steuern, Strafe und Verwaltung, Staat und Bürger), ist erst ein
 Anfang gemacht: Für jede dieser Gruppen gibt es einzelne durchgerechnete Fälle und beantwortete Fragen, aber
-keine Vollständigkeit.
+keine Vollständigkeit. Eine Ausnahme als Ziel ist das Abgabenrecht: Dort hat jede geltende Abgabe der Übersicht in
+Abschnitt~\ref{sec:steuern} ein Modul oder einen genannten Grund, warum nicht, auch wenn die Übersicht selbst nicht
+vollständig ist.
 
 \subsection{Modellierungsregeln}
 
@@ -222,9 +250,15 @@ spezifisch sind:
   \item[Ehrliche Ergebnistypen.] \enquote{Nicht geregelt} oder \enquote{nicht modelliert} darf nie als
     \enquote{erlaubt} oder \enquote{straflos} ausgegeben werden. Dafür gibt es eigene Konstruktoren oder
     \code{Option}, wobei \code{none} heißt: Das weiß das Modell nicht.
-  \item[Lesarten nebeneinander.] Wo der Wortlaut mehrdeutig ist und keine Rechtsprechung die Frage
-    entscheidet, stehen beide Lesarten im Modell, mit einem Satz, der zeigt, wo sie verschieden ausgehen.
-    Die Frage wird ein öffentliches Issue.
+  \item[Lesarten ausweisen.] Wo der Wortlaut mehrdeutig ist und keine Rechtsprechung die Frage
+    entscheidet, steht die Lesart als Parameter oder eigener Satz im Modell, nicht als stille Entscheidung, und ein
+    Satz zeigt, wo die Lesarten verschieden ausgehen. Die Frage wird ein öffentliches Issue
+    (Abschnitt~\ref{sec:lesarten}).
+  \item[Nicht gefunden ist nicht \enquote{gibt es nicht}.] Hat die Suche im RIS keinen Satz, keine Verordnung oder
+    keine Entscheidung ergeben, sagt das Modell \enquote{nicht gefunden} (ein eigener Konstruktor oder \code{none}),
+    nie \enquote{gibt es nicht} und nie einen hochgerechneten Wert; das Modul weist die Auskunft als solche aus.
+  \item[Grundbetrag und geltender Wert.] Ein Betrag, den eine Verordnung oder Kundmachung anpasst, steht zweimal im
+    Modell: als Grundbetrag des Gesetzes und als geltender Wert mit seiner Fundstelle (Abschnitt~\ref{sec:steuern}).
 \end{description}
 
 \subsection{Zeit: Fassungen, Stichtage und Fristen}
@@ -235,7 +269,9 @@ Tageszählung, Wochentag und Monatsrechnung (\datei{Grundlagen/Datum.lean}) und 
 Funktionen des Stichtags. Fristen werden tagesgenau gerechnet, mit den Regeln der jeweiligen Norm (§§~902
 und~903 ABGB, §~32 AVG, §~108 BAO). Wo eine Frist auf einen Samstag, Sonntag oder Feiertag fällt, hängt das
 Ergebnis an der anwendbaren Regel; auch das ist modelliert und, wo die Rechtsprechung den Wortlaut
-erweitert, als Spannung vermerkt (Abschnitt~\ref{sec:spannungen}).
+erweitert, als Spannung vermerkt (Abschnitt~\ref{sec:spannungen}). Steht eine Fassung ab dem 1.~Jänner 2027 schon
+fest, führen die Module beide Fassungen, und ein Änderungstest hält den Unterschied fest (etwa in \datei{Aenderungen.lean});
+ist der Betrag für 2027 noch nicht kundgemacht, bleibt er ein Parameter.
 
 \subsection{Stufenbau und Unionsrecht}\label{sec:stufenbau}
 
@@ -322,14 +358,56 @@ Art~31 Abs~2 GRC. Auf welchem dieser Wege der OGH die Verjährung des
 Urlaubs nach §~4 Abs~5 UrlG zurückdrängt, sagt seine Entscheidung nicht;\footnote{OGH 8~ObA~23/23z, im Anschluss an
 EuGH 22.~9.~2022, C-120/21, \emph{LB}.} das Modell zeigt nur einen möglichen Weg und führt die Frage als Issue.
 
+\subsection{Lesarten statt verdeckter Wertungen}\label{sec:lesarten}
+
+Jede Formalisierung entscheidet, oft ohne es zu bemerken. Wer \enquote{ab dem 1.~Dezember 2026} als Datumsvergleich
+schreibt, hat eine Auslegung gewählt, und wer einem Parameter den Standardwert \code{true} gibt, hat eine Wertung
+zum Normalfall gemacht. Die Bibliothek verlangt, dass solche Wahlen sichtbar sind: Wo eine Auslegungsfrage offen
+ist, steht die Lesart als Parameter oder als eigener Satz da, jede Lesart mit ihrer Stütze, und ein Satz zeigt,
+bei welchen Eingaben sie verschieden ausgehen.
+
+Das Beispiel, an dem die Regel entstand, ist die Klebevignette (sie hat ein eigenes kleines Paper).\footnote{%
+\emph{Schilly/Claude}, Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1.~Dezember 2026,
+Version~1.0 (2026), \path{paper/vignette/} im Repository.} Nach §~11 Abs~2 Satz~2 BStMG erfolgt die Entrichtung für
+Eintagesvignetten und für Zehntages-, Zweimonats- und Jahresvignetten, \enquote{die ab dem 1.~Dezember 2026 zur Benützung der Mautstrecken
+berechtigen}, ausschließlich durch Registrierung des Kennzeichens. Ob das auch die Jahresvignette 2026 trifft, die am 1.~Dezember 2025 beginnt und
+bis 31.~Jänner 2027 gilt, sagt das Gesetz nicht; die Mautordnung der ASFINAG lässt sie gelten, und ob sie damit dem
+Gesetz entspricht, ist offen. Das Modul \datei{BStMG/Vignette.lean} führt die Formel als Typ \code{LesartAb} mit
+zwei Konstruktoren: \code{wortlaut} erfasst jede Vignette, die an irgendeinem Tag ab dem Stichtag berechtigt
+(\code{erfasst\_wortlaut\_iff}), \code{beginn} nur die, deren erster Gültigkeitstag der Stichtag oder später ist
+(\code{erfasst\_beginn\_iff}). Bewiesen ist, dass sie genau bei den Zehntages-, Zweimonats- und Jahresvignetten
+abweichen, die vor dem 1.~Dezember 2026 beginnen und an diesem Tag oder später noch gelten
+(\code{lesarten\_weichen\_ab\_gdw}), und dass die wörtliche Lesart nie eine Klebevignette zulässt, die die andere
+verbietet (\code{wortlaut\_strenger}). Die Voreinstellung des Parameters ist \code{beginn}; das ist selbst eine
+Wertung und im Modul als solche ausgewiesen. Das Review fand trotzdem eine Frage, die ihre Antwort mit dieser
+Voreinstellung bewies und als Tatsache hinstellte (\datei{Fragen/Maut.lean}); sie nennt jetzt beide Lesarten.
+
+Eine Lesart auszuweisen heißt nicht immer, beide zu rechnen. Bei der Werbeabgabe liest das Modul die Grenze von
+10\,000~Euro (§~4 Abs~4 WerbeAbgG) als Freigrenze: Ist sie erreicht, wird die ganze Summe belastet. Der Wortlaut lässt
+auch zu, dass nur die Leistungen ab Erreichen der Grenze belastet werden; diese Lesart ist nicht modelliert, eine
+Entscheidung dazu haben wir nicht gefunden, und das Modul sagt beides (\code{sprung\_an\_der\_grenze}: bei
+9\,999,99~Euro nichts, bei 10\,000,00~Euro 500,00~Euro).
+
+Aus den Reviews zu den Steuermodulen (Abschnitt~\ref{sec:reviews}) kamen zwei weitere Regeln. Erstens heißen Sätze,
+die nur eine Definition entfalten (\code{sprung\_an\_der\_grenze} ist so einer: Die Aussage steckt im Wortlaut und in
+der Definition), im Docstring \emph{ausgewiesen}, damit niemand sie für einen Befund über das Recht hält. Zweitens ist
+\enquote{nicht gelesen} nicht \enquote{im Rahmen}: Funktionen, die einen Satz gegen eine Grenze prüfen
+(\code{imFagRahmen} und \code{satzImRahmen} in \datei{LandesAbg/Umlagen.lean}), gaben \code{true}, wo kein Satz gelesen
+war, und ein Satz darüber bewies für Wien \enquote{im Rahmen}. Sie geben jetzt \code{Option Bool} zurück, und
+\code{satz\_im\_fag\_rahmen} weist \code{none} für Wien 2026 aus.
+
 \subsection{Anwendungen: Fragen, Fälle und Prüfungen}
 
 Auf den Gesetzesmodulen bauen drei Arten von Anwendungen auf. \emph{Fragen} beantworten eine Alltagsfrage
 mit einem Satz (\enquote{Muss eine einzelne Person, die auf der Straße protestiert, das anzeigen?}).
 \emph{Fälle} rechnen einen erfundenen Sachverhalt durch mehrere Gesetze, wie in einer Klausur. \emph{Prüfungen}
 nehmen ein Dokument (Vereinsstatuten, Mietvertrag, Arbeitsvertrag, Rechnung, Gesellschaftsvertrag) und
-liefern eine Liste von Mängeln. Abschnitt~\ref{sec:miete} beschreibt die jüngste und umfangreichste
-Prüfung.
+liefern eine Liste von Mängeln. Abschnitt~\ref{sec:miete} beschreibt den Mietvertrags-Check (Prüfung~10), die
+umfangreichste Prüfung; nach demselben Muster ist der Arbeitsvertrags-Check (Prüfung~11) gebaut, der den
+Vertrag ebenfalls so nimmt, wie er vorliegt, und nach der Fassung des Abschlusstags rechnet. Die zwölfte Prüfung
+prüft keinen Vertrag, sondern die Aufstellung der Abgaben eines Haushalts (Abschnitt~\ref{sec:steuern}). Als vierte
+Art kommen die \emph{Praxisfälle} dazu: Sie rechnen nicht erfundene, sondern entschiedene Fälle nach
+(Abschnitt~\ref{sec:praxis}).
 
 \section{Quellen und Prüfverfahren}\label{sec:quellen}
 
@@ -340,13 +418,28 @@ Bundeskanzleramts, nie aus dem Gedächtnis eines Sprachmodells. Das Werkzeug \da
 Gesetzestexte in einer bestimmten Fassung und Rechtsprechung. Die Datei \datei{stand.json} verzeichnet für
 jede verwendete Norm ihre Dokumentnummer und die Dateien, die sie verwenden; ein Abgleich mit dem RIS meldet,
 wenn sich eine Norm seither geändert hat. Vor jedem Commit laufen der Build ohne Warnungen, eine Prüfung, dass
-jedes Modul seine Quellen nennt, der Axiom-Check, Tests des RIS-Werkzeugs und der Bau der Webseite.
+jedes Modul seine Quellen nennt, der Axiom-Check, Tests des RIS-Werkzeugs und der Bau der Webseite, der jeden Namen
+im Text gegen die API auflöst (nächster Abschnitt).
 
 Für Rechtsprechung gilt eine strenge Regel: Was einem Rechtssatz zugeschrieben wird, muss in seinem
 Wortlaut stehen. Weitergehende Schlüsse sind als Analogie oder Lehrmeinung zu kennzeichnen. Sekundärquellen
 (Kanzleiseiten, Zeitungen, Kommentare) dienen nur als Wegweiser; zitiert wird nur, was an der Quelle selbst
 gelesen wurde, mit Geschäftszahl, Datum und Gericht. Erlässe der Ministerien werden im Original gelesen und
 als Erlass gekennzeichnet, weil sie Gerichte nicht binden.
+
+\subsection{Die Webseite und die API}\label{sec:api}
+
+Die Webseite der Bibliothek (Fragen, Fälle, Prüfungen, Befunde, Spannungen, Praxisfälle, Steuern und Abgaben) wird aus
+den Lean-Dateien und aus Textdateien gebaut (\datei{site/build.py}). Jeder Name einer Deklaration oder eines Moduls,
+der im Text in Code-Schrift steht, wird dabei gegen einen Index aller Deklarationen aufgelöst und zu einem Link auf die
+API-Dokumentation. Den Index schreibt \datei{verify/ApiIndex.lean} aus den gebauten Moduldateien; das Skript
+\datei{verify/check\_links.sh} baut die Seite damit und bricht ab, wenn ein Name nicht mehr existiert oder
+mehrdeutig ist. Namen, die keine Deklaration sind (Schlüsselwörter, Felder, Beispiele), stehen in einer Ausnahmeliste
+(\datei{site/code-ohne-api.txt}); ein mehrdeutiger Name wird mit dem Modul davor geschrieben. Das Skript gehört zu den
+Prüfungen vor jedem Commit und läuft in der CI. Wer eine Deklaration umbenennt, bekommt die Liste der Texte, die er
+nachziehen muss; ohne die Prüfung könnten Befunde nach einem Umbau auf Sätze verweisen, die es nicht mehr gibt. Die Grenze
+ist klar: Der Bau prüft, dass ein Name existiert, nicht, dass der Satz das beweist, was der Text sagt. Das bleibt
+Sache der Reviews.
 
 \subsection{Spannungen}\label{sec:spannungen}
 
@@ -370,10 +463,65 @@ Wortlaut allein gäbe es dann keine Verlängerung. Der OGH hat anders entschiede
 Der Mietvertrags-Check folgt dem OGH (Abschnitt~\ref{sec:miete}). Ob ein Eintrag eine Spannung ist,
 prüfen die Reviews nach einer festen Regel: Eine Spannung liegt nur vor, wenn der Wortlaut allein zu einem
 anderen Ergebnis führt. Eine bloße Präzisierung eines unbestimmten Begriffs (\enquote{grob fahrlässig}) gehört
-nicht dazu, ebenso wenig eine Entscheidung, die im Instanzenzug aufgehoben wurde. In den Reviews dieser Woche
+nicht dazu, ebenso wenig eine Entscheidung, die im Instanzenzug aufgehoben wurde. In den Reviews der ersten Tage
 wurden mehrere Einträge aus diesen Gründen wieder verschoben.
 
-\subsection{Reviews und Issues}
+\subsection{Praxisfälle: Tests an entschiedenen Fällen}\label{sec:praxis}
+
+Ein Beweis in Lean zeigt, dass das Modell in sich stimmt; ob es mit der Wirklichkeit übereinstimmt, zeigt er nicht. Ein
+\emph{Praxisfall} prüft das gegen einen entschiedenen Fall. Er nimmt eine Entscheidung eines Höchstgerichts (bisher OGH und VwGH) mit
+bekanntem Ergebnis, setzt den Sachverhalt, wie ihn das Gericht festgestellt hat, und die Wertungen, wie das Gericht
+sie getroffen hat, in die Funktionen des Modells ein und vergleicht das Ergebnis mit dem Spruch oder der tragenden
+Aussage. Stimmt beides überein, ist das ein Satz, den Lean prüft, meist mit einem Gegenstück, in dem eine Tatsache
+anders ist und das Ergebnis kippt. Es gibt \ZPraxisfaelle{} Praxisfälle (\datei{AustrianLawLean/Praxisfaelle/}), unter
+anderem zu Verwaltungsstrafverfahren, Mietrecht, Pflichtteil, Verjährung und Bundesgebühren. Fünf Regeln gelten
+gemeinsam:
+
+\begin{enumerate}
+  \item \textbf{Nur bindende Quellen:} Entscheidungen der Höchstgerichte oder Kundmachungen, nie Erlässe, Richtlinien
+    oder Informationsseiten.
+  \item \textbf{Nur gefestigte Rechtsprechung:} Die Entscheidung wendet einen Rechtssatz an, hinter dem mehrere
+    Entscheidungen stehen. Widersprechen sich Entscheidungen, wird daraus eine Spannung
+    (Abschnitt~\ref{sec:spannungen}), kein Test. Bei drei Fällen (12, 14 und 15) hält der Dateikopf einen Vorbehalt
+    zur Gefestigtheit oder zur geltenden Rechtslage fest.
+  \item \textbf{Der Fall hängt nur an Modelliertem:} Was das Gericht festgestellt oder gewertet hat, ist ein Parameter
+    mit der Randzahl der Entscheidung, keine Entscheidung des Modells.
+  \item \textbf{Kein Anpassen:} Geht ein Fall nicht auf, ist entweder das Modell falsch und wird korrigiert, oder es
+    liegt eine Spannung vor; der Fall wird nicht passend gemacht.
+  \item \textbf{Keine Namen von Privatpersonen,} auch keine erfundenen: Die Beteiligten heißen nach ihrer Rolle.
+\end{enumerate}
+
+Kein anderes Modul importiert einen Praxisfall (\datei{verify/check\_sources.sh} prüft das): Sie sind Tests, nie Beleg.
+
+Das Beispiel ist Praxisfall~1. Ein Dauerdelikt endete am 2.~März 2017; die Strafbarkeitsverjährung beträgt drei Jahre
+(§~31 Abs~2 VStG) und war gehemmt, vom Einlangen der Beschwerde beim VfGH bis zur Zustellung des aufhebenden
+Erkenntnisses des VwGH (365 Tage) und durch die COVID-19-Regelung (40 Tage). Die Frage: Wann endete die Frist, und war
+ein Erkenntnis, das am Montag, dem 12.~April 2021 zugestellt wurde, noch rechtzeitig? Der VwGH ließ die Frist
+rechnerisch mit Ablauf des Sonntags, 11.~April 2021, enden, verschob das Fristende nach §~33 Abs~2 AVG auf den
+Montag und wies die Revision zurück.\footnote{VwGH 15.~9.~2021, Ra~2021/17/0092, Rz~21; ebenso VwGH 8.~5.~2025,
+Ro~2022/02/0026.} Das Modell wich ab: Es verschob nur die Jahresfrist und hätte \enquote{verjährt} ergeben. Der Fehler
+ist im Modul behoben; \code{ohne\_verschiebung\_verjaehrt} hält fest, was das Modell vorher ergeben hätte
+(Auszug~\ref{lst:praxis}).
+
+\begin{lstlisting}[caption={Praxisfall 1: Die Rechnung des VwGH im Modell (\datei{Praxisfaelle/VStGStrafbarkeit1.lean}, gekürzt).},label=lst:praxis]
+theorem fristende_wie_entschieden :
+    hemmung = 405 ∧
+    strafbarkeitsfristEnde tat hemmung = tagNr 2021 4 11 ∧
+    strafbarkeitsfristEndeKal (some kalender) tat hemmung = tagNr 2021 4 12
+
+theorem ohne_verschiebung_verjaehrt :   -- so rechnete das Modell vor der Korrektur
+    pruefe none tat hemmung [tagNr 2018 3 2] erlassen = .strafbarkeitsverjaehrt
+\end{lstlisting}
+
+Derselbe Fall zeigt die Grenze des Tests. Eine spätere Entscheidung rechnet bei Abtretung der Beschwerde durch den VfGH
+die Zeiträume vor VfGH und VwGH getrennt;\footnote{VwGH 27.~1.~2022, Ra~2021/02/0198.} ob das die 365 Tage verringert,
+hängt an einem Tag, den der Entscheidungstext nicht nennt. Belastbar ist der Fall deshalb nur für den getesteten Punkt
+(Fristende am Sonntag, Erlassung am Montag); die Abweichung steht als Spannung im Kopf von
+\datei{VStG/Verjaehrung.lean}. Die übrigen vierzehn Fälle haben keine Korrektur des Modells verlangt. Das ist eine
+bescheidene Aussage: Sie sind wenige, bei Fall~14 bleibt eine Abweichung von 50~Cent im Bescheid der Behörde unerklärt (der
+VwGH nennt keinen Betrag), und für viele Gebiete gibt es keine gefestigte Rechtsprechung mit Zahlen.
+
+\subsection{Reviews und Issues}\label{sec:reviews}
 
 Jedes Paket wird nach dem Bau von einem zweiten Agenten geprüft, nach einer festen Anleitung, die nach
 Fehlerklassen sortiert: verdrehte Ungleichungen und falsche Rundungsrichtungen, direkte sachliche
@@ -393,6 +541,39 @@ dargestellt waren, obwohl der OGH eine einzige Linie vertritt (eine Ablaufhemmun
 Einzelperson im Versammlungsrecht hielt dem Review nicht stand: Die gefundenen Entscheidungen des VfGH
 (B706/89 über fünf Personen mit Plakaten, B970/87 über zwei Personen) betrafen nie eine einzelne Person. Das
 Ergebnis folgt aus der Definition, nicht aus der Rechtsprechung, und ist jetzt so gekennzeichnet.
+
+Die \ZReviewsRing{} Reviews zu Ring 11, den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}), zeigen, welche
+Fehlerklassen wiederkehren. Jede Klasse nennt ein Beispiel, das der Reviewer an Code und Quelle belegt hat; alle
+sind behoben.
+
+\begin{description}[leftmargin=1em]
+  \item[Rundung.] Rundet man jeden Betrag für sich und zieht dann ab, kann die Differenz um einen Cent von der
+    gerundeten Differenz abweichen: \code{steuerdifferenzCent} in \datei{MinStG/Steuerschuld.lean} gab für einen Liter
+    (entrichtet 425 Euro je 1\,000~l, vorgesehen 128 Euro) 42 minus 12, also 30 Cent; die Differenz der Sätze ist 29,7 Cent,
+    abgerundet 29. Zweimal stand im Docstring das Gegenteil dessen, was der Satz bewies: Die Richtung, in der ein halber
+    Cent gerundet wird, war verdreht (\datei{Energieabgaben/Gemeinsam.lean}, ähnlich \datei{TabStG/Steuer.lean}).
+  \item[Parameter mit Voreinstellung \code{true}.] In der \code{Befreiungslage} machte \code{schiffGasoelGekennzeichnet := true} aus
+    \enquote{Kennzeichnung nicht angegeben} die Befreiung der Schifffahrt, obwohl §~4 Abs~1 Z~2 MinStG sie nur bei
+    gekennzeichnetem Gasöl zulässt: \enquote{nicht geregelt} wurde zu \enquote{erlaubt}.
+  \item[\enquote{Nicht gefunden} und \enquote{gibt es nicht}.] Das Modell der Kärntner Aufenthaltsabgabe meldete, der
+    geltende Wert nach der Kundmachung sei nicht gefunden. Tatsächlich gibt es noch keine Kundmachung, weil die erste
+    Indexanpassung erst im ersten Quartal 2028 anzuwenden ist; bis dahin gilt der Betrag im Gesetz. Umgekehrt stand
+    Oberösterreich bei den Stellplatzabgaben als \enquote{nicht gelesen}, bis eine Volltextsuche im konsolidierten
+    Landesrecht (null Treffer) \enquote{kein Landesgesetz gefunden} ergab.
+  \item[Grundbetrag statt geltender Wert.] Das Modell führte den geltenden Wert der Kärntner Naturschutzabgabe als
+    \enquote{nicht gelesen}, obwohl eine Verordnung im Landesgesetzblatt ihn festsetzt (15, 54 und 29 Cent je Tonne statt
+    11, 40 und 21 Cent im Gesetz); für die niederösterreichische Landschaftsabgabe rechnete es ab 2027 mit dem Wert von
+    2026, obwohl eine Verordnung ihn ändert.
+  \item[Stichtag eines Betrags.] Das Modell wandte einen Betrag auf alle Fassungen an, obwohl er erst ab einem Tag
+    gilt: die 4,50~Euro der burgenländischen Ortstaxe erst seit 1.~Februar 2026 (davor 2,50~Euro), die Gemeindebeträge
+    der burgenländischen Windkraftabgabe erst seit 20.~Dezember 2024.
+  \item[Sätze, die nur Definitionen entfalten.] Sechs Sätze zur Mineralölsteuer und zum CO2-Preis waren \code{rfl} oder
+    folgten aus einer Definition, ohne dass das gesagt war; sie heißen seither \emph{ausgewiesen}
+    (Abschnitt~\ref{sec:lesarten}). In den folgenden Reviews kehrte der Fund wieder.
+\end{description}
+
+Dass die Klassen sich wiederholen, spricht dafür, sie schon beim Schreiben eines Pakets zu prüfen. Die Anleitung des
+Reviewers nennt Rundung und Voreinstellungen; die übrigen vier sind unser Vorschlag für die Checkliste der Paketautoren.
 
 \section{Anwendung: der Mietvertrags-Check}\label{sec:miete}
 
@@ -583,6 +764,143 @@ zweite Fehler lag in einem Modul, auf dem der neue Prüfer aufbaut; er ist dort 
 alle Anwendungen, die das Modul verwenden. Das ist der Vorteil einer gemeinsamen Bibliothek, und zugleich ihr
 Risiko: Ein Fehler in einem Grundmodul wirkt ebenso weit.
 
+Bei den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) blieben ebenfalls Auslegungsfragen offen, etwa bei der Grenze
+der Werbeabgabe (Abschnitt~\ref{sec:lesarten}); die Fehler, die die Reviews dort fanden, zählt Abschnitt~\ref{sec:reviews} auf.
+
+\section{Zweite Anwendung: Steuern und Abgaben}\label{sec:steuern}
+
+\subsection{Die Übersicht}
+
+Die Seite \enquote{Steuern und Abgaben} der Webseite (\datei{site/steuern.json}) zählt auf, welche Abgaben es in
+Österreich gibt. Jede Zeile nennt das Gesetz mit Paragraph und Link in den Text im RIS, die Fundstelle in einer
+amtlichen Übersicht (FAG 2024, Verzeichnis der Abgabenarten des Finanzministeriums oder das Gesetz selbst) und ob die
+Bibliothek die Abgabe nachrechnet. Die Gliederung folgt dem Finanzverfassungsrecht: F-VG~1948 und FAG~2024 teilen die
+Abgaben nach Berechtigtem und Ertragshoheit ein, und \datei{Grundlagen/Abgabenarten.lean} bildet das ab (eine Gemeinde
+braucht für eine Abgabe durch Beschluss eine Ermächtigung durch Bundes- oder Landesgesetz, §~7 Abs~5 und §~8 Abs~5
+F-VG). Die zehn Gruppen sind die Steuern vom Einkommen und Ertrag, vom Umsatz, Verkehr und Vermögen, die
+Verbrauchsteuern und Umweltabgaben, die Zölle, die Gebühren, Verwaltungsabgaben und Beiträge des Bundes, die
+Sozialversicherungsbeiträge, die Kammerumlagen, die Landesabgaben (darunter die Tourismusabgaben), die
+Gemeindeabgaben und die abgeschafften Abgaben; Landes- und Gemeindeabgaben stehen je Land in einer eigenen Tabelle.
+
+Die Liste hat \ZSteuernZeilen{} Zeilen; das ist die Zahl der Zeilen, keine amtliche Zählung. Eine Veröffentlichung, die
+die oft genannte Zahl \enquote{über 100 Steuern} belegt, haben wir nicht gefunden, und sie hängt davon ab, was man
+mitzählt. \ZSteuernAbgeschafft{} Zeilen sind abgeschaffte Abgaben; sie stehen drin, weil das FAG 2024 manche noch
+nennt. Beim Beginn von Ring~11 hatten \ZSteuernModellVorher{} von \ZSteuernZeilenVorher{} Zeilen ein Modul, jetzt sind
+es \ZSteuernModell{} von \ZSteuernZeilen. Ohne Modul sind elf Zeilen: neun abgeschaffte Abgaben und zwei Kammerumlagen
+(Ziviltechniker, Rechtsanwälte), jeweils mit Begründung in der Anmerkung. \enquote{Modelliert} heißt nur, dass die
+Regeln der Abgabe oder ein Teil davon in einem Modul stehen; was fehlt, nennt der Dateikopf. Die Liste ist nicht
+vollständig: Sie verzeichnet, was im RIS als geltendes Landesrecht gelesen wurde (Gemeinderecht nur beispielhaft).
+
+\subsection{Regeln des Rings}
+
+Die Arbeitspakete des Projekts sind in Ringen geordnet, von innen (Alltag natürlicher Personen) nach außen. Ring~11
+(Arbeitspakete 114 bis 129) schloss die Lücken dieser Liste. Neben den allgemeinen Regeln legte der Plan unter anderem drei fest, die für jedes seiner Pakete gelten.
+
+\begin{itemize}
+  \item \textbf{Rechenregel statt Satz.} Das Modul rechnet vom Sachverhalt (Menge, Fahrzeug, Aufenthalt) zum Betrag,
+    mit Fassungsstichtag und, wo die Sätze zum 1.~Jänner 2027 gesetzlich feststehen, mit beiden Fassungen. Beträge
+    stammen aus dem RIS im Wortlaut; Aufwertungs- und Valorisierungswerte nur aus der Kundmachung. Die Verordnung
+    \enquote{Aufwertung und Anpassung 2027} war am 7.~Dezember 2026 im RIS nicht kundgemacht; die Module führen
+    die betroffenen Werte als Parameter.
+  \item \textbf{Landesrecht als Tabelle.} Die neun Länder sind Parameter eines Moduls, mit der Fundstelle je Eintrag,
+    nicht neun Module. Wo die Gemeinde frei regelt (Hundeabgabe, Parkabgabe, Gebühren), modelliert das Modul die
+    Ermächtigung und die Obergrenze des Landes; der Satz der einzelnen Gemeinde ist eine Eingabe.
+  \item \textbf{Praxisfall nur, wo es ihn gibt.} Wo gefestigte Rechtsprechung mit Zahlen vorliegt, entsteht ein
+    Praxisfall (Abschnitt~\ref{sec:praxis}); sonst keiner. Bei den Tourismus-, Gemeinde- und Landesabgaben fand sich
+    meist nur Einzelrechtsprechung ohne durchgerechnete Zahlen; diese Pakete haben deshalb keinen.
+\end{itemize}
+
+Zwei weitere Regeln haben sich in den Paketen und ihren Reviews herausgebildet und stehen bei den Modellierungsregeln
+(Abschnitt~\ref{sec:aufbau}): \enquote{nicht gefunden} ist nicht \enquote{gibt es nicht} (für ein Land ohne gefundenes
+Landesgesetz liefert das Modul einen eigenen Ausgang, \code{nichtGefunden}; wo die Suche fehlte, haben die Reviews sie
+nachgeholt), und Grundbetrag und geltender Wert sind getrennt (Auszug~\ref{lst:stufe}).
+
+\begin{lstlisting}[caption={Zweitwohnsitzabgabe: Grundbetrag und geltender Wert (\datei{LandesAbg/Wohnsitzabgaben.lean}, gekürzt). Das Gesetz nennt für Tirol bis 280~Euro, die Verordnung LGBl.~Nr.~85/2025 ab 1.~Jänner 2026 bis 309~Euro (für 30~m²).},label=lst:stufe]
+inductive Stufe where
+  | grundbetrag   -- der im Landesgesetz genannte Betrag
+  | geltend       -- der Wert nach Verordnung der Landesregierung
+
+inductive Ergebnis where
+  | rahmen (r : Rahmen)         -- Mindest- und Höchstbetrag in Cent
+  | geltenderWertNichtGelesen
+  | nichtGefunden               -- nicht gefunden, nicht „gibt es nicht“
+
+theorem tirol_staffel :
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 28000⟩
+theorem tirol_geltend_beide_fassungen :
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 30900⟩
+\end{lstlisting}
+
+\subsection{Welche Abgaben treffen mich?}
+
+Das Modul \datei{Abgaben/Lebenslage.lean} bringt nichts Neues aus dem Gesetz. Es führt die Rechenfunktionen der
+Module an einer Stelle zusammen: Zu einer \emph{Lebenslage} (Wohnsitz und Wohnform, Einkommen, Hund, Pkw, Urlaub im
+Inland, Bestellung aus dem Ausland, Versicherungen, Strom und Gas, Gemeindesätze als Eingaben) liefert \code{abgaben}
+die Liste der Abgaben, die das Modell für sie kennt, höchstens zwanzig. Jede Abgabe ruft die Rechenfunktion ihres
+Moduls auf. Der Betrag einer Abgabe ist Cent oder der Grund, warum es keinen gibt (Auszug~\ref{lst:betrag}). Ein
+nicht berechenbarer Betrag ist nicht null.
+
+\begin{lstlisting}[caption={Betrag einer Abgabe in der Liste (\datei{Abgaben/Lebenslage.lean}, Kommentare gekürzt).},label=lst:betrag]
+inductive Betrag where
+  | cent (n : Nat)
+  | nichtBerechenbar (grund : Grund)
+
+inductive Grund where
+  | eingabeFehlt | satzNichtGelesen | satzUnzulaessig | keinLandesgesetzGefunden
+  | landesgesetzRegeltNicht | nichtFestgestellt | modulOhneBetrag
+\end{lstlisting}
+
+Bewiesen ist, was daraus für die Summe folgt: Eine Summe über alle Posten ist nur berechenbar, wenn jeder Posten
+es ist (\code{summeBetrag\_cent\_iff}); eine Mieterin hat nie eine vollständige Liste, weil die Grundsteuer des Hauses
+in ihrer Liste steht, Einheitswert und Hebesatz des Hauses aber fehlen (\code{mieter\_nie\_vollstaendig}; eine
+Folge des Modells, keine Aussage des Gesetzes). Die Summe der berechenbaren Posten ist nur eine untere Schranke. Was
+\enquote{treffen mich} zählt, sagt das Gesetz nicht; das Modul führt vier Lesarten (alle Posten, nur die selbst
+geschuldeten, nur die laufenden, beides). Zwei Sätze halten fest, dass die Summe der laufenden und die der selbst geschuldeten Abgaben nie höher
+ist als die Summe aller Posten (\code{lesart\_nur\_laufende\_le}, \code{lesart\_geschuldete\_le}); sie folgen aus dem Bau
+der Summe und sagen nicht, welche Lesart gemeint ist. Im erfundenen Fall einer Wiener Familie zur Miete (\datei{Faelle/Abgabenjahr.lean})
+stehen 15 Abgaben in der Liste, zwei davon (Grundsteuer, Abfallgebühr) sind mangels Eingabe nicht berechenbar. Die
+berechenbaren Posten ergeben 6\,690,01~Euro als untere Schranke (\code{summe\_bekannt\_2026}); je nach Lesart sind es
+zwischen 5\,642,71 und 6\,690,01~Euro (\code{lesarten\_familie}), und die Summe über alle Posten ist nicht berechenbar
+(\code{summe\_nicht\_berechenbar}). Ebenso gibt es keinen Preis der Jahresvignette 2027, weil die Preisverordnung im RIS
+nicht kundgemacht ist: \code{nichtBerechenbar}, nicht der Preis des Vorjahres.
+
+Die zwölfte Prüfung (\datei{Pruefungen/Abgabenliste.lean}) nimmt die Aufstellung, die ein Haushalt selbst führt, und
+vergleicht sie mit dieser Liste. Sie kennt fünf Befunde: Eine Abgabe der Liste fehlt in der Aufstellung, eine
+Abgabe der Aufstellung steht nicht in der Liste, ein Posten steht mehrfach, der Betrag weicht ab, oder das Modell nennt
+keinen Betrag. Der letzte Befund ist kein Fehler der Aufstellung und kein Beweis ihrer Richtigkeit. \enquote{Fehlt}
+heißt: fehlt gegenüber dem Modell, nicht gegenüber dem Gesetz.
+
+\subsection{Befunde aus Ring 11}
+
+Die Seite \datei{site/befunde.md} sammelt die Befunde zu den Abgaben. Vier davon, jeder mit Beleg im Modul:
+
+\begin{enumerate}
+  \item \textbf{Der Grundbetrag ist nicht der geltende Wert.} Tirol nennt im Gesetz für die Freizeitwohnsitzabgabe
+    Höchstbeträge von 280 bis 2\,530~Euro; die Verordnung LGBl.~Nr.~85/2025 setzt sie ab 1.~Jänner 2026 auf 309 bis
+    2\,788~Euro (\code{tirol\_staffel}, \code{tirol\_geltend\_beide\_fassungen} in
+    \datei{LandesAbg/Wohnsitzabgaben.lean}). Ebenso weichen die Kärntner Naturschutzabgabe und die niederösterreichische
+    Landschaftsabgabe vom Gesetzestext ab (\datei{LandesAbg/Naturabgaben.lean}). Wer nur den Gesetzestext liest,
+    findet nicht den geltenden Betrag.
+  \item \textbf{Das Schaumweinsteuergesetz~1995 ist seit 1.~Jänner 2022 außer Kraft und gilt nur noch für Altfälle,} obwohl
+    das RIS es ohne Außerkrafttretensdatum führt: Die Auskunft steht in §~48k Abs~1 des Gesetzes und in BGBl.~I Nr.~227/2021. Die
+    Sätze blieben gleich (0~Euro für Schaumwein und Wein, 80~Euro je Hektoliter für Zwischenerzeugnisse) und stehen jetzt
+    im Biersteuergesetz~2022 (\code{saetze\_gleich}, \code{betrag\_unabhaengig\_von\_fassung} in
+    \datei{SchaumwStG/Aufhebung.lean}). Der Befund steckt im Wortlaut des §~48k; \code{altes\_gesetz\_bis\_2021} ist ein
+    ausgewiesener Definitionssatz.
+  \item \textbf{Ein inländisch zugelassener Pkw bis 3,5 Tonnen zahlt nie zugleich die motorbezogene
+    Versicherungssteuer und die Kraftfahrzeugsteuer.} Das KfzStG trifft ihn nur, solange keine Haftpflichtversicherung
+    nach §~6 VersStG besteht (§~1 Abs~1 Z~1 lit~c); in einem Jahr mit Versicherungslücke fallen beide nacheinander an.
+    Belege: \code{pkw\_mit\_haftpflicht\_\allowbreak nicht\_\allowbreak steuerbar} und
+    \code{pkw\_ohne\_haftpflicht\_\allowbreak steuerbar} in \datei{KfzStG/Steuerpflicht.lean} sowie
+    \code{mara\_nicht\_beides} in \datei{Faelle/Pkwjahr.lean}.
+  \item \textbf{\enquote{Keine Tarifpost} ist nicht \enquote{null Euro}.} \enquote{Luftsteuer} ist ein Sprachgebrauch
+    der Presse, kein Begriff des Gesetzes. In Wien stehen Sonnenschutz, Vordächer und Lampen in Anlage~I zum
+    Gebrauchsabgabegesetz, und der Tarif enthält dafür keine Tarifpost. Für bestehende Erlaubnisse entfällt die
+    Abgabepflicht ausdrücklich (§~18 Abs~16 Z~3 und Abs~18 Z~2); ob für neue Nutzungen etwas zu zahlen ist, sagt
+    der Wortlaut nicht, und das Modell meldet \code{keinTarifpost}, nicht null (\code{anlageI\_ohne\_tarifpost}
+    in \datei{GemeindeAbg/Gebrauchsabgabe.lean}).
+\end{enumerate}
+
 \section{Grenzen}\label{sec:grenzen}
 
 \begin{itemize}
@@ -597,10 +915,24 @@ Risiko: Ein Fehler in einem Grundmodul wirkt ebenso weit.
     Projekt; seine Fehler lägen außerhalb dessen, was sich beweisen lässt.
   \item \textbf{Der Umfang ist klein.} \ZahlNormen{} Normen sind ein kleiner Bruchteil des geltenden Rechts. Wo
     eine Regel fehlt, sagt der Prüfer nicht \enquote{zulässig}, sondern prüft sie nicht; das ist eine der
-    Modellierungsregeln, aber der Leser des Berichts muss es wissen.
+    Modellierungsregeln, aber der Leser des Berichts muss es wissen. Auch die Übersicht der Steuern und Abgaben ist
+    nicht vollständig, besonders im Landes- und Gemeinderecht; \enquote{modelliert} heißt nicht, dass jede Bestimmung
+    des Gesetzes erfasst ist.
+  \item \textbf{\enquote{Nicht gefunden} ist eine Auskunft über die Suche.} Verordnungen und Kundmachungen der Länder
+    stehen oft nur im Landesgesetzblatt und nicht im konsolidierten Landesrecht; eine Suche im RIS kann sie
+    übersehen, und die Reviews haben solche Lücken gefunden (Abschnitt~\ref{sec:reviews}). Das Modell sagt deshalb nie
+    \enquote{gibt es nicht}, aber auch ein \enquote{nicht gefunden} ist nur so gut wie die Suche.
+  \item \textbf{Praxisfälle sind wenige und prüfen nur einen Punkt.} Es gibt \ZPraxisfaelle{} davon, drei mit
+    Vorbehalt (Abschnitt~\ref{sec:praxis}). Ein Praxisfall zeigt, dass das Modell an einer Stelle mit einer Entscheidung
+    übereinstimmt, nicht, dass es das Gebiet richtig abbildet.
+  \item \textbf{Die Abgabenliste kennt nur einfache Haushalte.} Die Lebenslage hat eine Jahresrechnung der Lohnsteuer,
+    einen Pkw und einen Urlaub; mehrere davon müssten als Liste von Lebenslagen gerechnet und addiert werden.
+    Gemeindesätze sind Eingaben, und Abgaben wie die Sozialversicherungsbeiträge oder die Grunderwerbsteuer führt die
+    Liste nicht; das Modul nennt sie samt Grund.
   \item \textbf{Aktualität.} Gesetze ändern sich; der Stand ist an Dokumentnummern gebunden und wird
     regelmäßig gegen das RIS abgeglichen. Beträge, die jährlich kundgemacht werden, stehen erst im Modell,
-    wenn die Kundmachung vorliegt.
+    wenn die Kundmachung vorliegt: Die Aufwertungszahl und die Höchstbeitragsgrundlage für 2027 waren am
+    7.~Dezember 2026 nicht kundgemacht und sind Parameter.
 \end{itemize}
 
 \section{Einsatz von KI}\label{sec:ki}
@@ -622,10 +954,15 @@ nötig ist und dass beides Fehler findet, die das jeweils andere übersehen hät
 
 \section{Ausblick}
 
-Drei Richtungen liegen nahe. Erstens weitere Prüfungen von Dokumenten nach dem Muster des Mietvertrags-Checks,
-die auf vorhandene Module aufbauen, etwa für Arbeitsverträge oder Kaufverträge über Eigentumswohnungen.
-Zweitens die laufende Pflege: neue Kundmachungen im Bundesgesetzblatt werden mit Änderungstests
-nachgezogen, die zeigen, was sich durch eine Novelle ändert. Drittens die Formalisierung juristischer
+Ring~11 ist abgeschlossen (Abschnitt~\ref{sec:steuern}), und jedes seiner Pakete hatte ein Review. Offen bleibt einiges. Die Höhe der beiden Kammerumlagen
+ist ein Beschluss der Kammern und steht nicht im RIS; die Übersicht ist im Landes- und Gemeinderecht nicht vollständig; die Beträge
+für 2027 folgen, sobald die Kundmachungen im RIS stehen, und die Auslegungsfragen, die die Module als Lesarten
+ausweisen, warten auf Fundstellen (\ZahlIssuesOffen{} Issues sind offen, \ZahlIssuesGeschlossen{} geschlossen). Darüber
+hinaus liegen drei Richtungen nahe. Erstens weitere Prüfungen von Dokumenten nach dem Muster des Mietvertrags-Checks
+und des Arbeitsvertrags-Checks, die den Vertrag so nehmen, wie er vorliegt, und nach der Fassung des Abschlusstags
+rechnen. Zweitens die laufende Pflege: neue Kundmachungen im Bundesgesetzblatt werden mit Änderungstests
+nachgezogen, die zeigen, was sich durch eine Novelle ändert; neue Entscheidungen der Höchstgerichte können
+Praxisfälle werden, wenn sie auf gefestigter Rechtsprechung stehen und Zahlen enthalten. Drittens die Formalisierung juristischer
 Argumentation selbst: Ein Aufsatz, der zu einer offenen Frage eine Lesart begründet, lässt sich als Kette von
 Prämissen und Folgerungen in Lean nachbauen. Dann zeigt sich, ob die Folgerung aus den genannten Prämissen
 folgt oder eine weitere stillschweigend mitläuft. Eine erste solche Arbeit liegt vor: Sie formalisiert
@@ -636,9 +973,10 @@ Bedingung folgt, für die der Aufsatz keine Brücke liefert.\footnote{\emph{Schi
 \section*{Verfügbarkeit}
 
 Quellcode, Reviews und Issues: \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0).
-Die Gesetzestexte stammen aus dem RIS (CC~BY~4.0). Webseite mit Fragen, Fällen, Befunden, Spannungen und
-API-Dokumentation: \url{https://dev.harald.schil.ly/austrian-law-lean/}. Der Mietvertrags-Check steht in
-\path{AustrianLawLean/Pruefungen/Mietvertragscheck.lean}; der Prüfbericht erscheint beim Bauen als Ausgabe
-der \code{\#eval}-Befehle am Ende der Datei.
+Die Gesetzestexte stammen aus dem RIS (CC~BY~4.0). Webseite mit Fragen, Fällen, Praxisfällen, Befunden, Spannungen, der Übersicht der Steuern und
+Abgaben und API-Dokumentation: \url{https://dev.harald.schil.ly/austrian-law-lean/}.
+
+Der Mietvertrags-Check steht in \path{AustrianLawLean/Pruefungen/Mietvertragscheck.lean}; der Prüfbericht erscheint
+beim Bauen als Ausgabe der \code{\#eval}-Befehle am Ende der Datei.
 
 \end{document}
