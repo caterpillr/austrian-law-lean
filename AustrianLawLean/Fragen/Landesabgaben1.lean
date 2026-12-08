@@ -32,8 +32,8 @@ open LandesAbg.Wohnsitzabgaben in
     **Antwort:** Ja, ab 1. 1. 2027: Nach § 2 des Kärntner Zweitwohnungsabgabegesetzes 2027 liegt eine Zweitwohnung vor, wenn in Summe mehr als zwölf Wochen im Abgabenzeitraum keine Meldung als Hauptwohnsitz besteht
     (vorbehaltlich der Ausnahmen des § 3). Das bis 31. 12. 2026 geltende K-ZWAG kennt keine solche Wochenschwelle; es stellt auf die Verwendung als Zweitwohnsitz ab. Zwölf Wochen genügen nicht. -/
 theorem frage_kaernten_schwelle :
-    ueberSchwelle .kaernten .zweitwohnsitz .ab2027 14 = true ∧ ueberSchwelle .kaernten .zweitwohnsitz .ab2027 12 = false ∧
-    ueberSchwelle .kaernten .zweitwohnsitz .stichtag2026 14 = false := by
+    ueberSchwelle .kaernten .zweitwohnsitz .ab2027 14 = some true ∧ ueberSchwelle .kaernten .zweitwohnsitz .ab2027 12 = some false ∧
+    ueberSchwelle .kaernten .zweitwohnsitz .stichtag2026 14 = none := by
   decide
 
 /-! ## Die Salzburger Leerstandsabgabe für eine Neubauwohnung ab 2027 -/
@@ -53,10 +53,11 @@ theorem frage_salzburg_neubau :
 open LandesAbg.Naturabgaben in
 /-- **Frage:** Beträgt die Niederösterreichische Landschaftsabgabe für 1.000 Tonnen gewonnenen Kies 180 Euro?
     **Antwort:** Nein: Das Gesetz nennt 0,18 Euro je Tonne (§ 6 Abs 2 des NÖ Landschaftsabgabegesetzes 2007), die Landschaftsabgabeverordnung 2024 setzt für ab 1. 1. 2024 gewonnene Rohstoffe 0,246 Euro fest;
-    das sind 246 Euro für 1.000 Tonnen. -/
+    das sind 246 Euro für 1.000 Tonnen. Ab 1. 1. 2027 setzt die Verordnung (LGBl. Nr. 62/2026) 0,262 Euro fest, also 262 Euro für 1.000 Tonnen. -/
 theorem frage_noe_landschaftsabgabe :
     betrag .niederoesterreich .stichtag2026 .grundbetrag .lockergestein 1000 = .cent 18000 ∧
-    betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1000 = .cent 24600 := by
+    betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1000 = .cent 24600 ∧
+    betrag .niederoesterreich .ab2027 .geltend .lockergestein 1000 = .cent 26200 := by
   decide
 
 /-! ## Der Wiener Sportförderungsbeitrag -/

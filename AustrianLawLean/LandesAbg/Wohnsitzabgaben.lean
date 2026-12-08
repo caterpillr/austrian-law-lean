@@ -88,13 +88,17 @@ Zitate (Wortlaut RIS):
 * **Vorarlberg: nur Grundbetrag.** Die Beträge ändern sich jährlich mit dem VPI 2020 (§ 5 Abs 3), und die Landesregierung veröffentlicht die Kategorie der Gemeinde auf ihrer
   Homepage (§ 5 Abs 2); beides steht nicht im RIS-Landesrecht. Für den geltenden Wert antwortet das Modell mit `geltenderWertNichtGelesen`.
 * **Steiermark: der Höchstbetrag wächst linear mit der Nutzfläche** („erhöht bzw. vermindert sich dieser Betrag entsprechend“): 10 Euro je m² (`stmk_linear`).
-* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe.
+* **Tirol Leerstandsabgabe: der Höchstsatz hängt vom Basismietwert der Gemeinde ab,** den die Verordnung LGBl. Nr. 47/2025 enthält; das Modell nimmt ihn als Eingabe. Fehlt die Eingabe (`basismietwert = 0`), antwortet es mit `geltenderWertNichtGelesen`
+  (`tirol_leerstand_ohne_basismietwert`), nicht mit einem Höchstbetrag von null.
 
 **Annahmen:** (1) Beträge in Cent; Flächen in ganzen m² (die Gesetze sprechen von Nutzfläche, in Vorarlberg von Geschoßfläche). (2) `rahmen` gibt den Rahmen für die **Jahresabgabe**
 (Kärnten und Tirol-Leerstand: Monatsbetrag mal `monate`); der Rahmen gilt für den Betrag der Gemeinde vor Abschlägen. (3) Tirol-Leerstand: der Höchstsatz je m² und Monat ist 30 v.H. des Basismietwerts,
 kaufmännisch auf ganze Cent gerundet (§ 9 Abs 4 letzter Satz: „nötigenfalls auf ganze Cent kaufmännisch zu runden“). (4) Steiermark: lineare Skalierung auf ganze m²; Rundung nicht geregelt (bei ganzen m² entfällt sie).
 (5) Kärnten 2027: die Abschläge für fehlende Ausstattung (10, 15 oder 20 %) und für die pauschalierte Aufenthaltsabgabe (25 %) beziehen sich jeweils auf den festgelegten Betrag (Lesart: Summe der Prozentsätze);
-der Abzug wird abgerundet (der Wortlaut regelt keine Rundung). (6) `schuldner`: `none` als Dauer heißt „unbefristet überlassen“; Tirol-Leerstand: jede Überlassung macht den Inhaber zum Schuldner.
+der Abzug wird abgerundet (der Wortlaut regelt keine Rundung). (6) `schuldner`: `none` als Dauer heißt „unbefristet überlassen“; Tirol-Leerstand: jede Überlassung macht den Inhaber zum Schuldner; Vorarlberg-Zweitwohnsitz, Salzburg- und Steiermark-Leerstand: vereinfachend der Eigentümer bzw. bei Überlassung der Inhaber
+(Lesart, die Gesetze stellen feiner auf Nutzungsberechtigte, Mieter und Bauberechtigte ab). (7) `stmk_linear` ist eine Lesart: § 7 Abs 2 StZWAG nennt den Höchstbetrag für eine Bezugsgröße und lässt ihn „entsprechend“ wachsen oder sinken;
+die Skalierung mit 10 Euro je m² folgt daraus, ist aber nicht ausdrücklich geregelt. (8) Kärnten bis 2026: § 4 Abs 2 K-ZWAG (alt) macht den Inhaber nur bei **entgeltlicher** Überlassung (länger als ein Jahr) zum Schuldner, bei unentgeltlicher Überlassung bleibt der Eigentümer Schuldner (§ 4 Abs 1); `schuldner` unterscheidet das nicht und
+nimmt für jede Überlassung den Inhaber.
 
 ## Nicht modelliert
 
@@ -103,6 +107,7 @@ der Abzug wird abgerundet (der Wortlaut regelt keine Rundung). (6) `schuldner`: 
 * Die Kürzung in Tirol und Salzburg bei gleichzeitiger Nächtigungs- oder Ferienwohnungsabgabe (Salzburg § 7 Abs 3: höchstens 50 %; Steiermark § 17 nur für 2022), die Mindestbeträge außerhalb Tirols (es gibt keine).
 * Wohnwagen (Vorarlberg § 7: 127,40 Euro je Halbjahr; Kärnten: Wohnwagen sind ausgenommen).
 * Die VPI-Anpassung in Vorarlberg und ab 2028 in Kärnten (Index nicht gelesen).
+* Kärnten bis 31. 12. 2026: der Abschlag von je 10 vH der festgesetzten Beträge bei fehlender Zentralheizung, elektrischer Energieversorgung oder Wasserentnahmestelle (§ 7 Abs 4 K-ZWAG alt), die Haftung des Eigentümers (§ 4 Abs 3 und 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -173,7 +178,7 @@ structure Rahmen where
 inductive Ergebnis where
   /-- Der Rahmen der Jahresabgabe in Cent. -/
   | rahmen (r : Rahmen)
-  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie). -/
+  /-- Der geltende Wert steht nicht im gelesenen Landesrecht (Vorarlberg: VPI und Kategorie; Tirol-Leerstand: Basismietwert der Gemeinde nicht angegeben, `basismietwert = 0`). -/
   | geltenderWertNichtGelesen
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | nichtGefunden
@@ -236,7 +241,8 @@ def rahmen (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w : Wohnung) : Ergebn
       let i := stufe tirolGrenzen w.nutzflaeche
       .rahmen ⟨wert tirolMin i, wert (match s with | .grundbetrag => tirolMaxGrund | .geltend => tirolMaxGeltend) i⟩
   | .tirol, .leerstand =>
-      .rahmen ⟨0, ((30 * w.basismietwert + 50) / 100) * w.nutzflaeche * w.monate⟩
+      if w.basismietwert = 0 then .geltenderWertNichtGelesen
+      else .rahmen ⟨0, ((30 * w.basismietwert + 50) / 100) * w.nutzflaeche * w.monate⟩
   | .steiermark, _ => .rahmen ⟨0, 1000 * w.nutzflaeche⟩
   | .salzburg, art =>
       let i := stufe sbgGrenzen w.nutzflaeche
@@ -293,11 +299,11 @@ def schwelleWochen (l : Land) (a : Art) (f : Fassung) : Option Nat :=
   | .kaernten, .zweitwohnsitz, .ab2027 => some 12
   | _, _, _ => none
 
-/-- Liegen `wochen` über der Schwelle des Landes? (`false`, wenn das Gesetz keine Wochenschwelle nennt.) -/
-def ueberSchwelle (l : Land) (a : Art) (f : Fassung) (wochen : Nat) : Bool :=
+/-- Liegen `wochen` über der Schwelle des Landes? (`none`, wenn das Gesetz keine Wochenschwelle nennt: **nicht geregelt, nicht „nein“**.) -/
+def ueberSchwelle (l : Land) (a : Art) (f : Fassung) (wochen : Nat) : Option Bool :=
   match schwelleWochen l a f with
-  | some s => decide (s < wochen)
-  | none => false
+  | some s => some (decide (s < wochen))
+  | none => none
 
 /-- Der Schuldner: Eigentümer oder (bei Überlassung) der Inhaber. -/
 inductive Schuldner where
@@ -421,11 +427,16 @@ theorem nicht_gefunden (a : Art) (f : Fassung) (s : Stufe) (w : Wohnung) :
     rahmen .wien a f s w = .nichtGefunden := by
   cases a <;> simp [rahmen]
 
-/-- Schwellen: Vorarlberg 26 Wochen, Kärnten 2027 zwölf Wochen (2026: keine Wochenschwelle im Gesetz). -/
+/-- Schwellen: Vorarlberg 26 Wochen, Kärnten 2027 zwölf Wochen; Kärnten 2026 hat keine Wochenschwelle im Gesetz (`none`, nicht „nein“). -/
 theorem schwelle_ktn_2027 :
-    ueberSchwelle .vorarlberg .zweitwohnsitz .stichtag2026 26 = false ∧ ueberSchwelle .vorarlberg .zweitwohnsitz .stichtag2026 27 = true ∧
-    ueberSchwelle .kaernten .zweitwohnsitz .ab2027 12 = false ∧ ueberSchwelle .kaernten .zweitwohnsitz .ab2027 13 = true ∧
-    ueberSchwelle .kaernten .zweitwohnsitz .stichtag2026 52 = false ∧ ueberSchwelle .steiermark .leerstand .ab2027 27 = true := by decide
+    ueberSchwelle .vorarlberg .zweitwohnsitz .stichtag2026 26 = some false ∧ ueberSchwelle .vorarlberg .zweitwohnsitz .stichtag2026 27 = some true ∧
+    ueberSchwelle .kaernten .zweitwohnsitz .ab2027 12 = some false ∧ ueberSchwelle .kaernten .zweitwohnsitz .ab2027 13 = some true ∧
+    ueberSchwelle .kaernten .zweitwohnsitz .stichtag2026 52 = none ∧ ueberSchwelle .steiermark .leerstand .ab2027 27 = some true := by decide
+
+/-- Tirol-Leerstand: ohne Angabe des Basismietwerts (`basismietwert = 0`) liefert das Modell keinen Rahmen, statt eines Höchstbetrags von null. -/
+theorem tirol_leerstand_ohne_basismietwert :
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, 0⟩ = .geltenderWertNichtGelesen ∧
+    pruefe .tirol .leerstand .stichtag2026 .geltend ⟨65, 12, false, .c, 0⟩ 100 = .geltenderWertNichtGelesen := by decide
 
 /-- Schuldner: Tirol Inhaber erst bei Überlassung für länger als zwölf Monate, Steiermark und Salzburg ab sechs Monaten, unbefristet immer. -/
 theorem schuldner_ueberlassung :

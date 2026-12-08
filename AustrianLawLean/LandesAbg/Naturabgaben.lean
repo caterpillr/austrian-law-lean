@@ -6,7 +6,8 @@ import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit
 `ris.py gesetz ... --land ... --datum 2026-12-07`; die Kundmachungen im Landesgesetzblatt über die Landesgesetzblatt-Suche des RIS). Die Fassung ab
 1. Jänner 2027 (Abruf mit `--datum 2027-01-01`) ist bei allen gelesenen Gesetzen gleich (gleiche Dokumente, gleiche Inkrafttretensdaten);
-**Änderungen der Beträge liegen in Kundmachungen und Verordnungen**: Oberösterreich ab 1. 1. 2027 (Kundmachung LGBl. Nr. 54/2026),
+**Änderungen der Beträge liegen in Kundmachungen und Verordnungen**: Niederösterreich ab 1. 1. 2027 (Verordnung LGBl. Nr. 62/2026, im konsolidierten
+Landesrecht des RIS noch nicht eingearbeitet), Oberösterreich ab 1. 1. 2027 (Kundmachung LGBl. Nr. 54/2026),
 Tirol (die Verordnung für 2026, LGBl. Nr. 84/2025, tritt am 31. 12. 2026 außer Kraft; eine für 2027 ist nicht kundgemacht).
 
 Alle sieben Abgaben sind **ausschließliche oder gemeinschaftliche Landesabgaben** (Abgabenerfindungsrecht der Länder, § 8 Abs 3 F-VG 1948); die Länder setzen die Sätze selbst.
@@ -15,8 +16,8 @@ Das Modell führt je Land den **Grundbetrag** (Wortlaut des Gesetzes) und den **
 | Land | Abgabe und Gesetz | Menge | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|---|
 | Burgenland | Landschaftsschutzabgabe, Bgld. Naturschutz- und Landschaftspflegegesetz (NG 1990) §§ 75a bis 75c; Verordnung LGBl. Nr. 100/2022 (i. d. F. LGBl. Nr. 8/2025) | je m³ verwerteten Materials | `LBG40023016`, `LBG40023017`, `LBG40023018`, `LBG40027629` |
-| Kärnten | Naturschutzabgabe, K-NSG 2002 §§ 50a bis 50d | je Tonne (Gewässer, Torf, sonstige Bodenschätze) | `LKT40011207`, `LKT40011629`, `LKT40011208`, `LKT40011630` |
-| Niederösterreich | Landschaftsabgabe, NÖ Landschaftsabgabegesetz 2007 §§ 1 bis 6; Landschaftsabgabeverordnung 2024 | je Tonne gewonnenen Materials | `LNO40004058`, `LNO40004060`, `LNO40004061`, `LNO40004062`, `LNO40004063`, `LNO40070470` |
+| Kärnten | Naturschutzabgabe, K-NSG 2002 §§ 50a bis 50d; Verordnung LGBl. Nr. 74/2025 | je Tonne (Gewässer, Torf, sonstige Bodenschätze) | `LKT40011207`, `LKT40011629`, `LKT40011208`, `LKT40011630` |
+| Niederösterreich | Landschaftsabgabe, NÖ Landschaftsabgabegesetz 2007 §§ 1 bis 6; Landschaftsabgabeverordnung 2024; Verordnung LGBl. Nr. 62/2026 (ab 1. 1. 2027) | je Tonne gewonnenen Materials | `LNO40004058`, `LNO40004060`, `LNO40004061`, `LNO40004062`, `LNO40004063`, `LNO40070470` |
 | Oberösterreich | Landschaftsabgabe, Oö. Landschaftsabgabegesetz §§ 1 bis 6; Kundmachungen LGBl. Nr. 36/2025 und 54/2026 | je Tonne gewonnenen und verwerteten Rohstoffs | `LOO40024441`, `LOO40018275`, `LOO40018276`, `LOO40024442`, `LOO40018278` |
 | Salzburg | Naturschutzabgabe, Sbg. Naturschutzgesetz 1999 §§ 59 und 60; Verordnung LGBl. Nr. 86/2024 | je Tonne (Lockergestein, Festgestein), je m³ Torf | `LSB40023990`, `LSB40028669`, `LSB40028672` |
 | Tirol | Naturschutzabgabe, Tiroler Naturschutzgesetz 2005 §§ 19 und 20; Verordnung LGBl. Nr. 84/2025 | je m³ (Abbau), je Meter Trasse, je m² u. a. | `LTI40053222`, `LTI40053223`, `LTI40053568` |
@@ -38,6 +39,7 @@ Das Modell führt je Land den **Grundbetrag** (Wortlaut des Gesetzes) und den **
 Zitate (Wortlaut RIS):
 * **Burgenland, § 75c Abs 1 (`LBG40023018`):** „Abgabenpflichtige oder Abgabenpflichtiger ist die oder der Bergbauberechtigte im Sinne des § 1 Z 20 Mineralrohstoffgesetz“; Neufestsetzung (`LBG40027629`): „Die Höhe der Landschaftsschutzabgabe beträgt 0,52 Euro“.
 * **Kärnten, § 50c Abs 1 (`LKT40011208`):** „Die Naturschutzabgabe beträgt: 1. 11 Cent/Tonne des aus Gewässern entnommenen Materials, 2. 40 Cent/Tonne abgebauten Torfes und 3. 21 Cent/Tonne sonstiger abgebauter Bodenschätze.“
+* **Kärnten, Verordnung LGBl. Nr. 74/2025 (Landesgesetzblatt-Suche, `LGBLA_KA_20251210_74`):** „1. 15 Cent/Tonne des aus Gewässern entnommenen Materials, 2. 54 Cent/Tonne abgebauten Torfes und 3. 29 Cent/Tonne sonstiger abgebauter Bodenschätze“, in Kraft ab 1. Jänner 2026.
 * **Niederösterreich, § 6 Abs 3 (`LNO40004063`):** „Die Landesregierung hat durch Verordnung die Hebesätze entsprechend den Änderungen der Verbraucherpreise (Verbraucherpreisindex) zu Beginn eines Jahres neu festzusetzen, wenn die Änderung der Verbraucherpreise bis Juli des Vorjahres seit der letzten Festsetzung mehr als 5 % beträgt.“
 * **Oberösterreich, § 5 Abs 1 (`LOO40024442`):** „Die Höhe der Landschaftsabgabe beträgt 15,95 Cent pro Tonne gewonnenen und verwerteten mineralischen Rohstoffs.“
 * **Salzburg, § 59 Abs 2 (`LSB40023990`):** „Die Abgabepflicht besteht nicht, wenn die jeweilige Abgabensumme eines Jahres den Betrag von 36 € nicht übersteigt.“
@@ -56,16 +58,18 @@ Zitate (Wortlaut RIS):
 
 * **Burgenland: 0,43 Euro im Gesetz, 0,52 Euro nach der Verordnung.** Der Satz ist je m³ des verwerteten Materials (nicht je Tonne). Grundbetrag und geltender Wert:
   `bgld_grund_und_geltend`. Das bestehende Verzeichnis nannte nur den geltenden Wert.
-* **Niederösterreich: Hebesätze 0,246 und 0,067 Euro nach der Landschaftsabgabeverordnung 2024, nicht 0,18 und 0,05 Euro.** Das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2); das
-  bisherige Verzeichnis führte sie als geltenden Satz. Die Verordnung (gilt für ab 1. 1. 2024 gewonnene Rohstoffe, § 2) hebt sie an (`noe_geltend_hoeher`). Z 1 und Z 2 haben denselben Satz, Z 3 und Z 4 ebenfalls.
+* **Niederösterreich: Hebesätze 0,246 und 0,067 Euro nach der Landschaftsabgabeverordnung 2024 (bis 31. 12. 2026), ab 1. 1. 2027 0,262 und 0,071 Euro; im Gesetz stehen 0,18 und 0,05 Euro.** Das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2); das
+  bisherige Verzeichnis führte sie als geltenden Satz. Die Verordnung (gilt für ab 1. 1. 2024 gewonnene Rohstoffe, § 2) hebt sie an; die Verordnung LGBl. Nr. 62/2026 (Artikel 4, Landesgesetzblatt vom 4. 12. 2026) ersetzt „0,246“ durch „0,262“
+  und „0,067“ durch „0,071“ ab 1. 1. 2027 (`noe_geltend_hoeher`). Das konsolidierte Landesrecht des RIS zeigt am 1. 1. 2027 noch 0,246 und 0,067; maßgeblich ist die Kundmachung. Z 1 und Z 2 haben denselben Satz, Z 3 und Z 4 ebenfalls.
 * **Oberösterreich: drei Werte.** Gesetz 15,95 Cent je Tonne, geltend 2026 nach Kundmachung LGBl. Nr. 36/2025 (so die RIS-Anmerkung zu § 5) 20,74 Cent, ab 1. 1. 2027 nach Kundmachung LGBl. Nr. 54/2026 21,46 Cent
   (`ooe_drei_werte`). Die RIS-Anmerkung zu § 5 nennt den Wert 2027 noch nicht.
 * **Salzburg: 14,6 Cent im Gesetz, 23,40 Cent nach der Verordnung LGBl. Nr. 86/2024.** Torf je m³: 29,1 und 46,80 Cent. Die Verordnung nennt keine Befristung.
 * **Tirol: Grundbetrag 27,50 Cent je m³, 2026 geltend 29 Cent (Verordnung LGBl. Nr. 84/2025),** für 2027 ist keine Verordnung kundgemacht (`tirol_2027_nicht_gelesen`). Sportanlagen: 1,10 Euro je m², höchstens 44.000 Euro im Gesetz, 2026 1,17 Euro und 46.815,56 Euro.
 * **Vorarlberg: nur die Beträge des Gesetzes,** die sich jährlich mit dem Baukostenindex ändern (§ 13 Abs 4) und im Amtsblatt für das Land Vorarlberg verlautbart werden. Der Gesetzestext nennt zudem „Steine“ mit der Hälfte des Satzes für Sand, Kies und Schutt (§ 13 Abs 4 zweiter Satz).
   Der verlautbarte Wert steht nicht im RIS-Landesrecht: Das Modell antwortet `geltenderWertNichtGelesen`.
-* **Kärnten: Gesetzesbeträge 11, 40 und 21 Cent je Tonne;** § 50c Abs 2 verlangt eine Neufestsetzung durch Verordnung, wenn der VPI seit der letzten Festsetzung um mindestens 10 v. H. gestiegen ist. Im RIS (Landesrecht und
-  Landesgesetzblatt-Suche nach „Naturschutzabgabe“) ist keine Verordnung zu finden; ob der geltende Wert dem Gesetzestext entspricht, ist offen (`geltenderWertNichtGelesen`).
+* **Kärnten: Gesetzesbeträge 11, 40 und 21 Cent je Tonne, geltend seit 1. 1. 2026 15, 54 und 29 Cent.** § 50c Abs 2 verlangt eine Neufestsetzung durch Verordnung, wenn der VPI seit der letzten Festsetzung um mindestens 10 v. H. gestiegen ist;
+  die Verordnung LGBl. Nr. 74/2025 (10. 12. 2025) setzt 15, 54 und 29 Cent fest (davor LGBl. Nr. 98/2022: 14, 49 und 26 Cent). Sie ist nicht befristet; eine Verordnung für 2027 ist nicht kundgemacht, das Modell rechnet für 2027 mit dem Wert 2026 (`ktn_grundbetrag_und_geltend`).
+  Die Verordnung steht nur in der Landesgesetzblatt-Suche des RIS, nicht im konsolidierten Landesrecht.
 * **Steiermark und Wien: nicht gefunden.** Suche nach „Naturschutzabgabe“, „Landschaftsabgabe“, „Landschaftsschutzabgabe“ und „Bodenschätze“ im Landesrecht und nach „Naturschutzabgabe“ in der Landesgesetzblatt-Suche: kein Treffer
   außer dem Geodateninfrastrukturgesetz. **Nicht gefunden, nicht „gibt es nicht“** (`Satz.nichtGefunden`).
 * **Bagatellgrenzen sind verschieden gebaut:** Niederösterreich befreit bei einer Schuld unter 30 Euro im Kalendervierteljahr, Oberösterreich unter 120 Euro im Kalenderjahr, Salzburg bis einschließlich 36 Euro im Jahr, Kärnten nimmt nur
@@ -75,8 +79,8 @@ Zitate (Wortlaut RIS):
 (der Wortlaut regelt die Rundung des Betrags nicht; der Satz selbst wird in Kärnten, Oberösterreich und Tirol gerundet). (3) `Stoff`: `lockergestein` (Kies, Sand, Schotter, Lehm), `festgestein` (Steine, Kalkstein),
 `kalkZement` (NÖ Z 3), `bergfrei` (NÖ Z 4), `torf`, `gewaesser` (Kärnten: Entnahme aus Gewässern), `schutt` (Vorarlberg). Wo der Wortlaut den Stoff nicht nennt, antwortet das Modell `nichtGeregelt`.
 (4) Salzburg: `kalkZement` und `bergfrei` zählen zu den Festgesteinen (die Fußnote der Verordnung nennt Kalksteine, Tone, Quarzite, Erze und mineralische Erden dort). (5) Tirol: `lockergestein`, `festgestein`, `kalkZement`, `bergfrei` und `schutt` zählen
-zum „maschinellen Abbau von mineralischen Rohstoffen“ (Lesart); die Menge ist die bewilligte (VwGH Ra 2023/13/0005). (6) Die Bagatellgrenze (`faelltAn`) bezieht sich auf die Schuld im Bezugszeitraum des Landes (Vierteljahr, Jahr).
-(7) Der Gemeindeanteil (`gemeindeAnteil`) gilt für den Ertrag der Abgabe; Kärnten (mindestens 20 v. H. auf Ansuchen) und Salzburg (mindestens 50 % des Fondsertrags zweckgebunden) sind kein fester Anteil und daher `none`.
+zum „maschinellen Abbau von mineralischen Rohstoffen“ (Lesart); die Menge ist die bewilligte (VwGH Ra 2023/13/0005); maßgeblich ist der Satz des Jahres, in dem der Abgabenanspruch mit der Rechtskraft der Bewilligung entsteht (§ 19 Abs 4; Lesart, der Wortlaut sagt nicht, welches Jahr für welchen Anspruch gilt). (6) Die Bagatellgrenze (`faelltAn`) bezieht sich auf die Schuld im Bezugszeitraum des Landes (Vierteljahr, Jahr).
+(7) Der Gemeindeanteil (`gemeindeAnteil`) gilt für den Ertrag der Abgabe; Kärnten (mindestens 20 v. H. auf Ansuchen) und Salzburg (vom Ertrag der Abgabe jedenfalls 50 % zweckgebunden für Förderungsvorhaben der Gemeinden, über den Naturschutzfonds, § 60 Abs 4) sind kein fester Anteil und daher `none`.
 
 ## Nicht modelliert
 
@@ -133,24 +137,32 @@ def satz (l : Land) (f : Fassung) (s : Stufe) (st : Stoff) : Satz :=
           | .geltend => .satz 5200
       | _ => .nichtGeregelt
   | .kaernten =>
-      match s with
-      | .geltend => .geltenderWertNichtGelesen
-      | .grundbetrag =>
-          match st with
-          | .gewaesser => .satz 1100
-          | .torf => .satz 4000
-          | .schutt => .nichtGeregelt
-          | _ => .satz 2100
+      match st with
+      | .schutt => .nichtGeregelt
+      | .gewaesser =>
+          match s with
+          | .grundbetrag => .satz 1100
+          | .geltend => .satz 1500
+      | .torf =>
+          match s with
+          | .grundbetrag => .satz 4000
+          | .geltend => .satz 5400
+      | _ =>
+          match s with
+          | .grundbetrag => .satz 2100
+          | .geltend => .satz 2900
   | .niederoesterreich =>
       match st with
       | .lockergestein | .festgestein =>
-          match s with
-          | .grundbetrag => .satz 1800
-          | .geltend => .satz 2460
+          match s, f with
+          | .grundbetrag, _ => .satz 1800
+          | .geltend, .stichtag2026 => .satz 2460
+          | .geltend, .ab2027 => .satz 2620
       | .kalkZement | .bergfrei =>
-          match s with
-          | .grundbetrag => .satz 500
-          | .geltend => .satz 670
+          match s, f with
+          | .grundbetrag, _ => .satz 500
+          | .geltend, .stichtag2026 => .satz 670
+          | .geltend, .ab2027 => .satz 710
       | _ => .nichtGeregelt
   | .oberoesterreich =>
       match st with
@@ -275,13 +287,17 @@ theorem bgld_grund_und_geltend :
     betrag .burgenland .stichtag2026 .geltend .lockergestein 1000 = .cent 52000 ∧
     betrag .burgenland .ab2027 .geltend .torf 1000 = .cent 52000 := by decide
 
-/-- Niederösterreich: 1000 t Kies: Gesetz 180 Euro, Verordnung 2024 246 Euro; 1000 t Kalkstein für Zement (Z 3) 50 Euro nach dem Gesetz (0,05 je Tonne), 67 Euro nach der Verordnung (0,067 je Tonne). -/
+/-- Niederösterreich: 1000 t Kies: Gesetz 180 Euro, Verordnung 2024 246 Euro, ab 2027 (LGBl. Nr. 62/2026) 262 Euro; 1000 t Kalkstein für Zement (Z 3) 50 Euro nach dem Gesetz (0,05 je Tonne),
+    67 Euro nach der Verordnung (0,067 je Tonne), ab 2027 71 Euro (0,071). -/
 theorem noe_geltend_hoeher :
     betrag .niederoesterreich .stichtag2026 .grundbetrag .lockergestein 1000 = .cent 18000 ∧
     betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1000 = .cent 24600 ∧
     betrag .niederoesterreich .stichtag2026 .grundbetrag .kalkZement 1000 = .cent 5000 ∧
     betrag .niederoesterreich .stichtag2026 .geltend .kalkZement 1000 = .cent 6700 ∧
-    betrag .niederoesterreich .stichtag2026 .geltend .festgestein 1000 = betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1000 := by decide
+    betrag .niederoesterreich .stichtag2026 .geltend .festgestein 1000 = betrag .niederoesterreich .stichtag2026 .geltend .lockergestein 1000 ∧
+    betrag .niederoesterreich .ab2027 .geltend .lockergestein 1000 = .cent 26200 ∧
+    betrag .niederoesterreich .ab2027 .geltend .bergfrei 1000 = .cent 7100 ∧
+    betrag .niederoesterreich .ab2027 .grundbetrag .lockergestein 1000 = .cent 18000 := by decide
 
 /-- Oberösterreich: 10.000 t: Gesetz 1.595 Euro, 2026 geltend 2.074 Euro, ab 2027 2.146 Euro. -/
 theorem ooe_drei_werte :
@@ -318,12 +334,17 @@ theorem vbg_steine_halb :
     2070 * 2 = 4140 ∧
     betrag .vorarlberg .stichtag2026 .geltend .lockergestein 1000 = .geltenderWertNichtGelesen := by decide
 
-/-- Kärnten: 1000 t aus Gewässern 110 Euro, Torf 400 Euro, sonstige Bodenschätze 210 Euro; der geltende Wert steht nicht im RIS. -/
-theorem ktn_grundbetrag :
+/-- Kärnten: 1000 t aus Gewässern 110 Euro, Torf 400 Euro, sonstige Bodenschätze 210 Euro nach dem Gesetz; geltend seit 1. 1. 2026 (Verordnung LGBl. Nr. 74/2025) 150, 540 und 290 Euro;
+    für 2027 ist keine Verordnung kundgemacht, es gilt der Wert 2026 weiter. -/
+theorem ktn_grundbetrag_und_geltend :
     betrag .kaernten .stichtag2026 .grundbetrag .gewaesser 1000 = .cent 11000 ∧
     betrag .kaernten .stichtag2026 .grundbetrag .torf 1000 = .cent 40000 ∧
     betrag .kaernten .stichtag2026 .grundbetrag .festgestein 1000 = .cent 21000 ∧
-    betrag .kaernten .stichtag2026 .geltend .festgestein 1000 = .geltenderWertNichtGelesen := by decide
+    betrag .kaernten .stichtag2026 .geltend .gewaesser 1000 = .cent 15000 ∧
+    betrag .kaernten .stichtag2026 .geltend .torf 1000 = .cent 54000 ∧
+    betrag .kaernten .stichtag2026 .geltend .festgestein 1000 = .cent 29000 ∧
+    betrag .kaernten .ab2027 .geltend .festgestein 1000 = .cent 29000 ∧
+    betrag .kaernten .stichtag2026 .geltend .schutt 1000 = .nichtGeregelt := by decide
 
 /-- Steiermark und Wien: kein Landesgesetz gefunden (nicht gefunden, nicht „gibt es nicht“). -/
 theorem stmk_wien_nicht_gefunden (f : Fassung) (s : Stufe) (st : Stoff) (m : Nat) :

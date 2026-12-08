@@ -2845,7 +2845,7 @@
    "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
   ],
   "satzname": "rahmen",
-  "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt (Leerstandsabgabe, §§ 6 bis 10) ist gelesen: Wohnungen ohne Hauptwohnsitzmeldung über sechs Monate durchgehend, Ausnahmen in § 7, Schuldner der Eigentümer (§ 8). Die Verordnungen der Gemeinden und die Basismietwerteverordnung (LGBl. Nr. 47/2025) sind nicht gelesen; der VfGH hat am 21. 9. 2026 (V236/2025) Sätze einer Gemeinde aufgehoben (zu hoher Satz ohne Begründung, rückwirkende Inkraftsetzung).",
+  "anmerkung": "Der Abgabe unterliegt die Verwendung eines Wohnsitzes als Freizeitwohnsitz (§ 1 Abs 1). Der zweite Abschnitt (Leerstandsabgabe, §§ 6 bis 10) ist gelesen: Wohnungen ohne Hauptwohnsitzmeldung über sechs Monate durchgehend, Ausnahmen in § 7, Schuldner der Eigentümer (§ 8). Die Verordnungen der Gemeinden und die Basismietwerteverordnung (LGBl. Nr. 47/2025) sind nicht gelesen: das Modell nimmt den Basismietwert als Eingabe und antwortet ohne ihn mit „geltender Wert nicht gelesen“; der VfGH hat am 21. 9. 2026 (V236/2025) Sätze einer Gemeinde aufgehoben (zu hoher Satz ohne Begründung, rückwirkende Inkraftsetzung).",
   "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 4 und 4a); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz § 1 (RIS LTI40055435); Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 4, 9 (RIS LTI40048099, LTI40055436); Verordnung LGBl. Nr. 85/2025",
   "land": "Tirol"
  },
@@ -3618,13 +3618,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40021125/LKT40021125.html"
    }
   ],
-  "satz": "Das Gesetz nennt in der Fassung bis 31. 12. 2026 monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6 Abs 1); die aktuelle Höhe setzt nach dem Hinweis im RIS die Verordnung LGBl. Nr. 93/2024 fest (ihr Text ist im RIS nicht lesbar, die Beträge wurden nicht gelesen); in der Fassung ab 1. 1. 2027 nennt das Gesetz 2,46 Euro und 3,74 Euro pro kW – Stand RIS 7. 12. 2026",
+  "satz": "Das Gesetz nennt in der Fassung bis 31. 12. 2026 monatlich 1,25 Euro für Motorfahrzeuge mit ausschließlich elektrischem Akkumulatorenantrieb, sonst 1,90 Euro pro kW Antriebsleistung (§ 6 Abs 1); geltend seit 1. 1. 2025 nach der Verordnung LGBl. Nr. 93/2024: 1,64 Euro und 2,49 Euro pro kW (Mindestbetrag nach § 3 Abs 2 Z 3 6.540 Euro); in der Fassung ab 1. 1. 2027 nennt das Gesetz 2,46 Euro und 3,74 Euro pro kW, eine spätere Verordnung wurde nicht gefunden – Stand RIS und Landesgesetzblatt 7. 12. 2026",
   "module": [
    "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
   ],
   "satzname": "motorboot",
   "anmerkung": "Die Abgabe trifft schifffahrtsbehördlich zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb, die auf den in den Anlagen genannten Gewässern in Kärnten verwendet werden (§ 1 Abs 1); das Gesetz nennt sie eine ausschließliche Landesabgabe (§ 1 Abs 2). Die Landesregierung hat die Beträge nach dem Verbraucherpreisindex durch Verordnung neu festzusetzen, wenn sich der Index um mindestens 5 vH ändert (§ 6 Abs 3).",
-  "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568); § 6 in der Fassung ab 1. 1. 2027 (RIS LKT40021125)"
+  "quelle": "K-MBAG 1992 §§ 1, 6 (RIS LKT40009760, LKT40010568); § 6 in der Fassung ab 1. 1. 2027 (RIS LKT40021125); Verordnung LGBl. Nr. 93/2024 (Landesgesetzblatt Kärnten, Jahrgang 2024, ausgegeben am 11. 12. 2024)"
  },
  {
   "name": "Naturschutzabgabe (Kärnten)",
@@ -3643,13 +3643,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40011208/LKT40011208.html"
    }
   ],
-  "satz": "11 Cent je Tonne aus Gewässern entnommenen Materials, 40 Cent je Tonne Torf, 21 Cent je Tonne sonstiger Bodenschätze (§ 50c Abs 1); eine Neufestsetzung durch Verordnung bei VPI-Anstieg von mindestens 10 v. H. (Abs 2) ist im RIS nicht zu finden, ob der geltende Wert dem Gesetzestext entspricht, ist offen – Stand RIS 7. 12. 2026",
+  "satz": "Gesetz (§ 50c Abs 1): 11 Cent je Tonne aus Gewässern entnommenen Materials, 40 Cent je Tonne Torf, 21 Cent je Tonne sonstiger Bodenschätze; geltend ab 1. 1. 2026 nach der Verordnung LGBl. Nr. 74/2025 (Neufestsetzung nach § 50c Abs 2): 15 Cent, 54 Cent und 29 Cent je Tonne; eine Verordnung für 2027 wurde nicht gefunden – Stand RIS und Landesgesetzblatt 7. 12. 2026",
   "module": [
    "AustrianLawLean/LandesAbg/Naturabgaben.lean"
   ],
   "satzname": "betrag",
   "anmerkung": "Die Abgabe trifft die Inanspruchnahme der Natur durch die Gewinnung von Bodenschätzen aus bewilligungspflichtigen Anlagen und von mineralischen Rohstoffen nach dem Mineralrohstoffgesetz; auch die Entnahme aus Gewässern gilt als Gewinnung (§ 50a Abs 1). Schuldner ist, wer die Maßnahme durchführt (§ 50b Abs 1); die Überweisung entfällt bei einer Jahressumme bis 20 Euro (§ 50d Abs 2); mindestens 20 v. H. des Ertrags aus dem Gemeindegebiet werden Gemeinden auf Ansuchen zur Verfügung gestellt (§ 50a Abs 5).",
-  "quelle": "K-NSG 2002 § 50a (RIS LKT40011207); K-NSG 2002 § 50c (RIS LKT40011208)"
+  "quelle": "K-NSG 2002 § 50a (RIS LKT40011207); K-NSG 2002 § 50c (RIS LKT40011208); Verordnung LGBl. Nr. 74/2025 (Landesgesetzblatt Kärnten, Jahrgang 2025, ausgegeben am 10. 12. 2025)"
  },
  {
   "name": "Förderbeitrag für den Musikschulaufwand (Kärnten)",
@@ -4052,7 +4052,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40070470/LNO40070470.html"
    }
   ],
-  "satz": "Hebesatz je Tonne gewonnenen Materials nach der Landschaftsabgabeverordnung 2024: 0,246 Euro für grundeigene mineralische Rohstoffe (Kies, Sand, Schotter, Steine) und für Kalkstein, 0,067 Euro für Kalkstein mit mindestens 95 % CaCO3-Anteil für Zement-, Kalk- oder Putzerzeugung und für andere bergfreie Rohstoffe (§ 1 der Verordnung, für ab 1. 1. 2024 gewonnene Rohstoffe); das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
+  "satz": "Hebesatz je Tonne gewonnenen Materials nach der Landschaftsabgabeverordnung 2024: 0,246 Euro für grundeigene mineralische Rohstoffe (Kies, Sand, Schotter, Steine) und für Kalkstein, 0,067 Euro für Kalkstein mit mindestens 95 % CaCO3-Anteil für Zement-, Kalk- oder Putzerzeugung und für andere bergfreie Rohstoffe (§ 1 der Verordnung, für ab 1. 1. 2024 gewonnene Rohstoffe); das Gesetz nennt 0,18 und 0,05 Euro (§ 6 Abs 2) ; ab 1. 1. 2027 setzt die Verordnung LGBl. Nr. 62/2026 (Landesgesetzblatt vom 4. 12. 2026, im konsolidierten Landesrecht noch nicht eingearbeitet) 0,262 Euro und 0,071 Euro fest – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/LandesAbg/Naturabgaben.lean"
   ],
@@ -5465,7 +5465,7 @@
    "AustrianLawLean/LandesAbg/Naturabgaben.lean"
   ],
   "satzname": "betrag",
-  "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung. Maßgeblich ist die in der Bewilligung festgesetzte Menge (VwGH 19. 4. 2023, Ra 2023/13/0005).",
+  "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung. Maßgeblich ist die in der Bewilligung festgesetzte Menge (VwGH 19. 4. 2023, Ra 2023/13/0005). Welches Jahr für den Satz zählt (Jahr der Anspruchsentstehung mit der Rechtskraft der Bewilligung, § 19 Abs 4, oder ein anderes), ist eine Lesart des Modells.",
   "quelle": "Tir. NaturschutzG 2005 § 19 (RIS LTI40053222); Naturschutzabgabe, Höhe für das Jahr 2026 § 1 (RIS LTI40053568)"
  },
  {

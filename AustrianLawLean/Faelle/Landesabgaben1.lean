@@ -10,7 +10,7 @@ keine Verordnung einer Tiroler Gemeinde. Geprüft wird nur, ob er in den Rahmen 
 ## Sachverhalt
 
 Eine Person besitzt in einer Tiroler Gemeinde eine Ferienwohnung mit 80 m² Nutzfläche, die sie nur im Urlaub und an Wochenenden nutzt (Freizeitwohnsitz). Die Gemeinde hat die Abgabe durch Verordnung mit 800 Euro im Jahr festgesetzt (angenommen).
-Dieselbe Person ist Inhaberin der rechtskräftigen naturschutzrechtlichen Bewilligung für einen Kiesabbau auf einem Grundstück in Tirol; bewilligt sind 20.000 m³, bis Jahresende abgebaut sind erst 12.000 m³.
+Dieselbe Person ist Inhaberin der naturschutzrechtlichen Bewilligung für einen Kiesabbau auf einem Grundstück in Tirol, die im Jahr 2026 rechtskräftig geworden ist (angenommen); bewilligt sind 20.000 m³, bis Jahresende abgebaut sind erst 12.000 m³.
 
 Was verlangen Gemeinde und Land, und was ändert sich, wenn sie die Wohnung länger als ein Jahr vermietet?
 
@@ -21,7 +21,7 @@ Was verlangen Gemeinde und Land, und was ändert sich, wenn sie die Wohnung län
 * **Wer schuldet die Abgabe (§ 3):** Der Eigentümer. Vermietet die Person die Wohnung für mehr als ein Jahr (13 Monate), ist der Inhaber der Schuldner und der Eigentümer haftet neben ihm als Gesamtschuldner; bei zwölf Monaten bleibt es beim Eigentümer (`fall_schuldner`).
 * **Naturschutzabgabe (Tiroler Naturschutzgesetz 2005 § 19):** Maßgeblich ist die **bewilligte** Menge, nicht die bisher abgebaute: Die Abgabenbehörde ist an den Bewilligungsbescheid und die dort festgesetzte Abbaumenge gebunden
   (VwGH 19. 4. 2023, Ra 2023/13/0005). 20.000 m³ zu 29 Cent (Verordnung LGBl. Nr. 84/2025 für 2026) sind 5.800 Euro; nach dem Grundbetrag des Gesetzes (27,50 Cent) wären es 5.500 Euro (`fall_naturschutz`).
-  Der Anspruch entsteht mit der Rechtskraft der Bewilligung und wird mit dem Beginn der Ausführung fällig (§ 19 Abs 4): einmalig, nicht jährlich. Für Anspruchsentstehung im Jahr 2027 ist keine Verordnung kundgemacht (`fall_2027`).
+  Der Anspruch entsteht mit der Rechtskraft der Bewilligung und wird mit dem Beginn der Ausführung fällig (§ 19 Abs 4): einmalig, nicht jährlich. Der Fall nimmt die Rechtskraft im Jahr 2026 an und rechnet daher mit der Verordnung für 2026 (Lesart: für den Satz zählt das Jahr der Anspruchsentstehung, nicht das des Abbaus oder der Fälligkeit). Für Anspruchsentstehung im Jahr 2027 ist keine Verordnung kundgemacht (`fall_2027`).
 * **Zusammen:** 800 Euro jährlich an die Gemeinde und 5.800 Euro einmalig an das Land (`fall_summe`).
 
 ## Verwendete Normen
@@ -70,6 +70,8 @@ theorem fall_2027 :
     Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .geltenderWertNichtGelesen := by decide
 
 /-- **Frage:** Was zahlt die Person insgesamt? **Antwort:** 800 Euro im Jahr an die Gemeinde und einmalig 5.800 Euro an das Land, zusammen 6.600 Euro im Jahr der Fälligkeit der Naturschutzabgabe. -/
-theorem fall_summe : 80000 + 580000 = 660000 := by decide
+theorem fall_summe :
+    ∃ n, Naturabgaben.betrag .tirol .stichtag2026 .geltend .lockergestein 20000 = .cent n ∧ 80000 + n = 660000 :=
+  ⟨580000, by decide, by decide⟩
 
 end AustrianLawLean.Faelle.Landesabgaben1
