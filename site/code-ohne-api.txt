@@ -6,3 +6,13 @@ native_decide  # Lean-Taktik, hier als verbotene Taktik genannt
 kVorher  # Variable im Text zu einer Spannung, keine Deklaration
 kNachher  # Variable im Text zu einer Spannung, keine Deklaration
 lebensbeduerfnisseNichtGefaehrdet  # Parameter eines Falls (Feld im Text), keine eigene Deklaration
+beantragtAm  # Konstruktorargument von Verfahrenshilfe.bewilligt (VfGG), keine eigene Deklaration
+inAngelegenheitArt138b  # Konstruktorargument von Partei.nationalratsmitglied (VfGG), keine eigene Deklaration
+indexAlt  # Parameter von neuerSatz (VfGG), keine eigene Deklaration
+indexNeu  # Parameter von neuerSatz (VfGG), keine eigene Deklaration
+inArt130Abs1a  # Konstruktorargument von Partei.untersuchungsausschuss (VwGG), keine eigene Deklaration
+verarbeitungNach35a  # Konstruktorargument von Partei.verantwortlicher (VwGG), keine eigene Deklaration
+abgabeFliesstIhrZu  # Konstruktorargument von Partei.gebietskoerperschaft (BVwAbgV), keine eigene Deklaration
+unmittelbareVoraussetzung  # Konstruktorargument von Partei.vollziehungstraeger (BVwAbgV), keine eigene Deklaration
+monateSeitGeburt  # Konstruktorargument von Befreiung.geburt (KGG), keine eigene Deklaration
+landOderGemeinde  # Parameter von anteilLandGemeinde (GebG.Reisedokumente), keine eigene Deklaration

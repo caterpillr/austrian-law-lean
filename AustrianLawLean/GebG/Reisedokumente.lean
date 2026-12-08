@@ -67,9 +67,10 @@ Lesart des Modells (siehe `PassG/Ausstellung.lean`).
 
 * Fremdenpass, Konventionsreisepass und Identitätsausweis als eigene Dokumente (Betrag nur als
   Funktionswert zu Z 8), Dienstpässe und Diplomatenpässe (nicht in Tarifpost 9; § 23 PassG nimmt sie
-  von Bundes-Verwaltungsabgaben aus), Konsulargebühren im Ausland (Konsulargebührengesetz).
-* Die Gebühr für die Beilagen und Eingaben (Tarifpost 5 und 6), die Verwaltungsabgaben nach der
-  Bundesverwaltungsabgabenverordnung (nach Abs 3 befreit), § 241 BAO sinngemäß, Aushändigung nur
+  von Bundes-Verwaltungsabgaben aus), Konsulargebühren im Ausland (Konsulargebührengesetz, siehe
+  `AustrianLawLean.KGG.Konsulargebuehren`).
+* Die Gebühr für die Beilagen und Eingaben (Tarifpost 5 und 6, siehe `AustrianLawLean.GebG.Eingaben`), die Verwaltungsabgaben nach der
+  Bundesverwaltungsabgabenverordnung (siehe `AustrianLawLean.BVwAbgV.Tarif`; nach Abs 3 befreit), § 241 BAO sinngemäß, Aushändigung nur
   nach Zahlung (Abs 4 letzter Satz), Rundung und Fälligkeit.
 * Ob Land oder Gemeinde ausstellt (Parameter `landOderGemeinde`); bei einer Vertretungsbehörde im
   Ausland ist die Verteilung nicht modelliert.

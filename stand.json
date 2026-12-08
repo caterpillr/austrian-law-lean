@@ -4846,8 +4846,9 @@
       "nummer": "221",
       "dokumentnummer": "NOR40275559",
       "dateien": [
-        "AustrianLawLean/UGB/Rechnungslegung.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/UGB/Rechnungslegung.lean"
       ]
     },
     {
@@ -9888,8 +9889,10 @@
       "nummer": "64",
       "dokumentnummer": "NOR40243638",
       "dateien": [
-        "AustrianLawLean/ZPO/Verfahrenshilfe.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean",
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean",
+        "AustrianLawLean/ZPO/Verfahrenshilfe.lean"
       ],
       "notiz": "Abs 1, 2 und 4 zitiert"
     },
@@ -14230,11 +14233,19 @@
       "nummer": "14",
       "dokumentnummer": "NOR40278450",
       "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean",
+        "AustrianLawLean/Faelle/Bundesgebuehren.lean",
+        "AustrianLawLean/Faelle/Reisepaesse.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean",
+        "AustrianLawLean/GebG/Eingaben.lean",
         "AustrianLawLean/GebG/Reisedokumente.lean",
-        "AustrianLawLean/Faelle/Reisepaesse.lean"
+        "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
       ],
       "notiz": "nur Tarifpost 9 (Reisedokumente) zitiert; ab 2027-07-10 NOR40281470 mit gleichen Beträgen",
       "bekannt": [
+        "NOR40281470"
+      ],
+      "historisch": [
         "NOR40281470"
       ]
     },
@@ -20229,12 +20240,16 @@
       "nummer": "6",
       "dokumentnummer": "NOR40217563",
       "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "bekannt": [
         "NOR40273404"
       ],
-      "notiz": "nur als Verweis (Finanzamt Österreich als Erhebungsstelle); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273404"
+      "notiz": "nur als Verweis (Finanzamt Österreich als Erhebungsstelle); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273404",
+      "historisch": [
+        "NOR40273404"
+      ]
     },
     {
       "kurz": "MinStG 2022",
@@ -23930,6 +23945,501 @@
         "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
       ],
       "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe"
+    },
+    {
+      "kurz": "VfGG 1953",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40270777",
+      "dateien": [
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean",
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Eingabengebühr 340 Euro, Befreiung, Valorisierungsklausel; keine künftige Fassung kundgemacht",
+      "historisch": [
+        "NOR40218006",
+        "NOR40269428"
+      ]
+    },
+    {
+      "kurz": "VfGG 1953",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40270779",
+      "dateien": [
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Abs 41 und 42: Inkrafttreten, Stichtag 1. 7. 2025"
+    },
+    {
+      "kurz": "VfGG 1953",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40147804",
+      "dateien": [
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Anträge, für die die Gebühr gilt"
+    },
+    {
+      "kurz": "VfGG 1953",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40166292",
+      "dateien": [
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Verfahrenshilfe, Verweis auf ZPO"
+    },
+    {
+      "kurz": "VwGG",
+      "gesetzesnummer": "10000795",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40270770",
+      "dateien": [
+        "AustrianLawLean/Faelle/Bundesgebuehren.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean",
+        "AustrianLawLean/Praxisfaelle/EingabengebuehrFristsetzung.lean",
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Eingabengebühr 340 Euro (nicht § 24 Abs 3, wie der Auftrag sagte); keine künftige Fassung kundgemacht",
+      "historisch": [
+        "NOR40262713",
+        "NOR40269426"
+      ]
+    },
+    {
+      "kurz": "VwGG",
+      "gesetzesnummer": "10000795",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40270771",
+      "dateien": [
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Abs 28 und 29: Inkrafttreten, Stichtag 1. 7. 2025"
+    },
+    {
+      "kurz": "VwGG",
+      "gesetzesnummer": "10000795",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40189080",
+      "dateien": [
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean"
+      ],
+      "notiz": "Verfahrenshilfe, Verweis auf ZPO"
+    },
+    {
+      "kurz": "VwGH-Aufwandersatzverordnung 2014",
+      "gesetzesnummer": "20008715",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40159201",
+      "dateien": [
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean",
+        "AustrianLawLean/Praxisfaelle/EingabengebuehrFristsetzung.lean"
+      ],
+      "notiz": "Z 1 lit a: Schriftsatzaufwand 1 106,40 Euro, bei Fristsetzungsantrag 553,20 Euro (nur als Konstante im Praxisfall)"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40273664",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Gebührenschuld bei Eingaben und Beilagen mit Zustellung der Erledigung"
+    },
+    {
+      "kurz": "GebG 1957",
+      "gesetzesnummer": "10003882",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40246225",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ],
+      "notiz": "Abs 1 Z 1: Gebührenschuldner bei Eingaben und Beilagen"
+    },
+    {
+      "kurz": "AVG 1991",
+      "gesetzesnummer": "10005768",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40148235",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean",
+        "AustrianLawLean/Faelle/Bundesgebuehren.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
+      ],
+      "notiz": "Abs 1 und 2: Verwaltungsabgaben, Befreiungen, Höchstbetrag 1 090 Euro"
+    },
+    {
+      "kurz": "BVwAbgV 1983",
+      "gesetzesnummer": "10005545",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12060862",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean"
+      ],
+      "notiz": "Anwendungsbereich, Abs 2: Straf- und Vollstreckungsverfahren"
+    },
+    {
+      "kurz": "BVwAbgV 1983",
+      "gesetzesnummer": "10005545",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40096060",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean"
+      ],
+      "notiz": "Zeitpunkt der Pflicht zur Entrichtung"
+    },
+    {
+      "kurz": "BVwAbgV 1983",
+      "gesetzesnummer": "10005545",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12060865",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean"
+      ],
+      "notiz": "Ausmaß: Tarif maßgebend"
+    },
+    {
+      "kurz": "BVwAbgV 1983",
+      "gesetzesnummer": "10005545",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12060866",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean"
+      ],
+      "notiz": "Besonderer Teil: Änderung der Rechtsvorschriften"
+    },
+    {
+      "kurz": "BVwAbgV 1983",
+      "gesetzesnummer": "10005545",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40166500",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
+      ],
+      "notiz": "Tarif, Allgemeiner Teil Tarifposten 1 bis 7, gültig ab 6. 10. 2006; Besonderer Teil nicht modelliert"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40269416",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Abs 1: Konsulargebühren; Anlage = Tarif"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40269450",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Befreiungen"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12013765",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Entstehung des Abgabenanspruchs mit Beginn der Amtshandlung"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12013766",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Abgabenschuldner"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40269418",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Bemessung (Bogen)"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12013772",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Festsetzung durch Abgabenbescheid"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12013773",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Fälligkeit"
+    },
+    {
+      "kurz": "KGG 1992",
+      "gesetzesnummer": "10001162",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40273611",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ],
+      "notiz": "Konsulargebührentarif, Tarifposten 1 bis 7, 9 und 15, gültig ab 1. 1. 2026"
+    },
+    {
+      "kurz": "PunzG 2000",
+      "gesetzesnummer": "20001211",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40269848",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Abs 1 und 3: Kostenersatz für Feingehaltsprüfung als Bundesverwaltungsabgabe; keine künftige Fassung kundgemacht",
+      "historisch": [
+        "NOR40218989"
+      ]
+    },
+    {
+      "kurz": "PunzG 2000",
+      "gesetzesnummer": "20001211",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40269853",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Abs 7: § 13 Abs 2 und § 20 entfallen seit 1. 1. 2020"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40026893",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Tarif der Feingehaltsüberprüfung in Euro (gilt seit 1. 1. 2002)"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40026895",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "Verordnungsparagraph beruht auf § 13 Abs 2 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40026897",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40017549",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "PunzGebV",
+      "gesetzesnummer": "20001244",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40051852",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ],
+      "notiz": "beruht auf § 20 PunzG (aufgehoben), nicht modelliert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40254848",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026",
+      "historisch": [
+        "NOR40274640"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40104644",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40274629",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ],
+      "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027)"
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12056033",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean"
+      ],
+      "notiz": "Abs 1 und 3: Steuergegenstand, bäuerliche Vereine"
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12056034",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ],
+      "notiz": "Versicherungsentgelt, Gewinnanteil"
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12056035",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Steuerberechnung (bis 2026)",
+      "historisch": [
+        "NOR40273402"
+      ]
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12056036",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean",
+        "AustrianLawLean/Fragen/Bundesgebuehren.lean"
+      ],
+      "notiz": "Steuersatz 8 vH"
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40018868",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Steuerschuldner und Weiterverrechnung bis 4 vH (bis 2026)",
+      "historisch": [
+        "NOR40273403"
+      ]
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12057818",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Erstattung (bis 2026)",
+      "historisch": [
+        "NOR40273405"
+      ]
+    },
+    {
+      "kurz": "FSchStG 1952",
+      "gesetzesnummer": "10003831",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40273406",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "Inkrafttreten (bis 2026)",
+      "historisch": [
+        "NOR40273418"
+      ]
     }
   ],
   "judikatur": [
@@ -28664,6 +29174,169 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VfGG §17a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VwGG §24a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VwGG/Eingabengebuehr.lean",
+        "AustrianLawLean/Praxisfaelle/EingabengebuehrFristsetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebG 1957 §14 TP6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebG/Eingaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVG §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BVwAbgV/Tarif.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungsabgabeFeldstuecke.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGG 1992",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGG 1992",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KGG 1992",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KGG/Konsulargebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PunzierungsG 2000",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PunzG/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
+        "AustrianLawLean/Praxisfaelle/VerwaltungskostenbeitragMaengel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118 Abs10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §118 Abs11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSchStG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSchStG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSchStG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSchStG",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FSchStG/Steuer.lean"
       ]
     }
   ],

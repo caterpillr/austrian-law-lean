@@ -1402,14 +1402,20 @@
     "kurz": "GebG 1957",
     "norm": "§ 14",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html"
+   },
+   {
+    "kurz": "GebG 1957",
+    "norm": "§ 14 TP 5 und 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278450/NOR40278450.html"
    }
   ],
-  "satz": "Beispiel Tarifpost 1: amtliche Abschriften 21 Euro je Bogen (§ 14 TP 1 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
+  "satz": "Beispiele: Eingabe an Behörden im Privatinteresse 21 Euro (§ 14 TP 6 Abs 1), Beilagen 6 Euro je Bogen, höchstens 36 Euro je Beilage (TP 5 Abs 1), amtliche Abschriften 21 Euro je Bogen (TP 1 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GebG/Reisedokumente.lean"
+   "AustrianLawLean/GebG/Reisedokumente.lean",
+   "AustrianLawLean/GebG/Eingaben.lean"
   ],
-  "satzname": "gebuehrCent",
-  "anmerkung": "Das Modul behandelt nur die Gebühren für Reisedokumente (§ 14 TP 9).",
+  "satzname": "gebuehr_beispiele",
+  "anmerkung": "Die Module behandeln die Gebühren für Reisedokumente (§ 14 TP 9, Modul Reisedokumente) sowie Eingaben (TP 6) und Beilagen (TP 5, Modul Eingaben; Gleichschriften nach TP 6 Abs 4 als Lesart). Die übrigen Tarifposten (zum Beispiel TP 1 Abschriften, TP 2 Zeugnisse) sind nicht modelliert.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Gebühren); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben)"
  },
  {
@@ -1523,13 +1529,25 @@
     "kurz": "KGG 1992",
     "norm": "§ 1 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269416/NOR40269416.html"
+   },
+   {
+    "kurz": "KGG 1992",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269450/NOR40269450.html"
+   },
+   {
+    "kurz": "KGG 1992",
+    "norm": "Konsulargebührentarif (Anlage)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273611/NOR40273611.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Für Amtshandlungen österreichischer Vertretungsbehörden in konsularischen Angelegenheiten sind Konsulargebühren nach dem Gesetz und dem Konsulargebührentarif zu entrichten (§ 1 Abs 1).",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537); KGG 1992 § 1 (RIS NOR40269416)"
+  "satz": "Beispiele nach dem Konsulargebührentarif: Reisepass 112 Euro (Tarifpost 6 Abs 1), Zuschlag von 50 % auf die anwendbare Tarifpost bei Amtshandlungen außerhalb der Dienstzeit (Tarifpost 15), Befreiungen nach § 2 – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/KGG/Konsulargebuehren.lean"
+  ],
+  "satzname": "gebuehr_beispiele",
+  "anmerkung": "Das Modul rechnet die Tarifposten 1 bis 7 und 9 mit den Befreiungen des § 2 KGG und dem Zuschlag; die übrigen Tarifposten sind nicht modelliert. Keine Rechtsprechung im RIS gefunden (VwGH, VfGH, OGH: 0 Treffer).",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); KGG 1992 § 1 (RIS NOR40269416); KGG 1992 § 2 (RIS NOR40269450); Konsulargebührentarif (RIS NOR40273611)"
  },
  {
   "name": "Punzierungsgebühren (Feingehaltsprüfung von Edelmetall)",
@@ -1540,13 +1558,20 @@
     "kurz": "Punzierungsgesetz 2000",
     "norm": "§ 13 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269848/NOR40269848.html"
+   },
+   {
+    "kurz": "Punzierungsgebührenverordnung",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40026893/NOR40026893.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Für Feingehaltsprüfungen an Edelmetallgegenständen wird ein Kostenersatz eingehoben, dessen Höhe als Bundesverwaltungsabgabe durch Verordnung in einem Tarif festgelegt wird (§ 13 Abs 1). Ob dieser Kostenersatz die im FAG genannten „Punzierungsgebühren“ sind, wurde nicht weiter geprüft.",
-  "quelle": "FAG 2024 § 9 Z 2 (RIS NOR40258537) (nennt Punzierungsgebühren); Punzierungsgesetz 2000 § 13 (RIS NOR40269848)"
+  "satz": "Strichprobe 10,90 Euro, Analyse mit Röntgenfluoreszenz 11,99 Euro, Scheidgut Gold 27,98 Euro je Stück (§ 1 Punzierungsgebührenverordnung); kein Kostenersatz, wenn die Untersuchung eines von einem Konsumenten eingereichten Gegenstandes Anlass zu einer Anzeige gegeben hat (§ 13 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/PunzG/Gebuehren.lean"
+  ],
+  "satzname": "kostenersatz_beispiele",
+  "anmerkung": "Der Kostenersatz nach § 13 Abs 1 PunzG ist als Bundesverwaltungsabgabe nach dem Tarif der Punzierungsgebührenverordnung festgelegt; ob er die im FAG genannten „Punzierungsgebühren“ sind, wurde nicht weiter geprüft. Die Punzierungskontrollgebühr (§ 20 PunzG) und § 13 Abs 2 entfallen seit 1. 1. 2020 (§ 33 Abs 7); die §§ 2 bis 5 der Verordnung stehen im RIS noch, haben aber keine Grundlage mehr und sind nicht modelliert.",
+  "quelle": "FAG 2024 § 9 Z 2 (RIS NOR40258537) (nennt Punzierungsgebühren); Punzierungsgesetz 2000 § 13 (RIS NOR40269848); Punzierungsgebührenverordnung § 1 (RIS NOR40026893); Punzierungsgesetz 2000 § 33 Abs 7 (RIS NOR40269853)"
  },
  {
   "name": "Eingabengebühr beim Verfassungsgerichtshof",
@@ -1559,10 +1584,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270777/NOR40270777.html"
    }
   ],
-  "satz": "340 Euro für Anträge nach § 15 Abs 1 VfGG einschließlich der Beilagen (§ 17a Z 1); Valorisierung durch Verordnung vorgesehen – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Eine der Eingabengebühren der Höchstgerichte.",
+  "satz": "340 Euro für Anträge nach § 15 Abs 1 VfGG einschließlich der Beilagen (§ 17a Z 1; bis 30. 6. 2025 240 Euro); Befreiung für Gebietskörperschaften und Verfahrenshilfe (§ 35 VfGG iVm § 64 ZPO); Valorisierung durch Verordnung vorgesehen, keine Verordnung gefunden – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/VfGG/Eingabengebuehr.lean"
+  ],
+  "satzname": "gebuehr_beispiele",
+  "anmerkung": "Eine der Eingabengebühren der Höchstgerichte. Das Modul rechnet den Satz nach dem Tag der Gebührenschuld (240 Euro bis 30. 6. 2025, 340 Euro danach), die Befreiungen und die Verfahrenshilfe (die verspätete Verfahrenshilfe ist eine Lesart) sowie die Anpassung des Satzes mit einem Index (Grundbetrag und aktueller Wert getrennt).",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Eingabengebühren nach dem VfGG); VfGG § 17a (RIS NOR40270777)"
  },
  {
@@ -1572,15 +1599,17 @@
   "grundlage": [
    {
     "kurz": "VwGG",
-    "norm": "§ 24",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235322/NOR40235322.html"
+    "norm": "§ 24a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270770/NOR40270770.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gebührenpflicht für Schriftsätze steht in § 24 VwGG; die Höhe wurde hier nicht gelesen.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Eingabengebühren nach dem VwGG); VwGG § 24 (RIS NOR40235322)"
+  "satz": "340 Euro für Revisionen, Fristsetzungsanträge, Anträge auf Wiederaufnahme und Wiedereinsetzung (§ 24a Z 1; bis 30. 6. 2025 240 Euro); Befreiung für Gebietskörperschaften, Untersuchungsausschüsse und Verantwortliche nach § 35a DSG, Verfahrenshilfe (§ 61 VwGG iVm § 64 ZPO) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/VwGG/Eingabengebuehr.lean"
+  ],
+  "satzname": "gebuehr_beispiele",
+  "anmerkung": "Die Gebührenpflicht und die Höhe stehen in § 24a VwGG (nicht in § 24). Bei einem gemeinsamen Fristsetzungsantrag ist die Gebühr nur einmal zu entrichten und zuzuerkennen (VwGH Fr 2025/18/0011, Praxisfall 13). Keine Valorisierungsverordnung im RIS gefunden.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Eingabengebühren nach dem VwGG); VwGG § 24a (RIS NOR40270770)"
  },
  {
   "name": "Bundesverwaltungsabgaben",
@@ -1596,13 +1625,20 @@
     "kurz": "BVwAbgV 1983",
     "norm": "§ 1 Abs 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12060862/NOR12060862.html"
+   },
+   {
+    "kurz": "BVwAbgV 1983",
+    "norm": "Anlage 1 (Tarif)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40166500/NOR40166500.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Den Parteien können für die Verleihung von Berechtigungen oder sonstige wesentlich in ihrem Privatinteresse liegende Amtshandlungen Bundesverwaltungsabgaben auferlegt werden (§ 78 Abs 1 AVG); die Sätze enthält die Bundesverwaltungsabgabenverordnung 1983.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben); AVG § 78 (RIS NOR40148235)"
+  "satz": "Allgemeiner Teil: Bescheide über Bewilligungen (Tarifpost 1) und sonstige Bescheide (Tarifpost 2) 6,50 Euro, Bescheinigungen (3) 2,10 Euro, Niederschriften und Abschriften 2,10 Euro je Bogen, Beglaubigungen und Vidierungen 3,20 Euro; im einzelnen Fall höchstens 1 090 Euro (§ 78 Abs 2 AVG, Lesart) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/BVwAbgV/Tarif.lean"
+  ],
+  "satzname": "abgabe_beispiele",
+  "anmerkung": "Das Modul rechnet den Allgemeinen Teil des Tarifs (Tarifposten 1 bis 7) mit den Befreiungen des § 78 Abs 1 AVG; der Besondere Teil (Tarifpost 8 ff) ist nicht modelliert. Die Eingabengebühr nach TP 6 GebG ist keine Bundesverwaltungsabgabe (VwGH Ra 2017/16/0122); Praxisfall 14 (Feldstücke) zählt die Bewilligungen nach Feldstücken.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Gebühren und Bundesverwaltungsabgaben); AVG § 78 (RIS NOR40148235); BVwAbgV 1983 Anlage 1 (RIS NOR40166500)"
  },
  {
   "name": "Verwaltungskostenbeitrag für Auskunftsbescheide",
@@ -1611,15 +1647,22 @@
   "grundlage": [
    {
     "kurz": "BAO",
-    "norm": "§ 118",
+    "norm": "§ 118 Abs 10 und 11 (bis 31. 12. 2026)",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254848/NOR40254848.html"
+   },
+   {
+    "kurz": "BAO",
+    "norm": "§ 118 Abs 10 und 11 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274640/NOR40274640.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Beitrag fällt für Auskunftsbescheide an (§ 118 BAO); die Höhe wurde hier nicht gelesen. Die BAO zählt Verwaltungskostenbeiträge in § 3 Abs 2 lit c zu den Nebenansprüchen; die Zeile steht trotzdem in der Liste, weil das FAG 2024 (§ 9 Z 2) den Verwaltungskostenbeitrag nach § 118 BAO ausdrücklich als ausschließliche Bundesabgabe nennt.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Verwaltungskostenbeitrag); BAO § 118 (RIS NOR40254848)"
+  "satz": "1 500 Euro, bei Umsatzerlösen über 400 000 Euro 3 000 Euro, über 700 000 Euro 5 000 Euro, über dem Betrag nach § 221 Abs 1 Z 2 UGB 10 000 Euro, über dem Betrag nach § 221 Abs 2 Z 2 UGB oder bei Konzernabschlusspflicht 20 000 Euro; 500 Euro bei Zurückweisung oder Zurücknahme (Abs 11) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
+  ],
+  "satzname": "betrag_beispiele",
+  "anmerkung": "Die Beträge sind in der Fassung bis 2026 und ab 1. 1. 2027 gleich (nur der Verweis in Abs 11 lit b wechselt von § 85 Abs 2 auf § 86 Abs 1). Ob die UGB-Schwellen mit dem Grundbetrag (10 und 40 Mio. Euro) oder dem verordneten Wert (12,5 und 50 Mio. Euro) gelten, ist eine Lesart. Mängel des Auskunftsbescheids ändern den Beitrag nicht (VwGH Ro 2024/15/0020, Praxisfall 15). Die BAO zählt Verwaltungskostenbeiträge in § 3 Abs 2 lit c zu den Nebenansprüchen; die Zeile steht trotzdem in der Liste, weil das FAG 2024 (§ 9 Z 2) den Verwaltungskostenbeitrag nach § 118 BAO ausdrücklich als ausschließliche Bundesabgabe nennt.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Verwaltungskostenbeitrag); BAO § 118 (RIS NOR40254848 und NOR40274640); UGB § 221 (RIS NOR40275559)"
  },
  {
   "name": "Maut und Vignette (Bundesstraßen-Mautgesetz)",
@@ -2334,15 +2377,27 @@
    },
    {
     "kurz": "FStG 1952",
-    "norm": "§ 6",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12056036/NOR12056036.html"
+   },
+   {
+    "kurz": "FStG 1952",
+    "norm": "§ 6 (bis 31. 12. 2026)",
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217563/NOR40217563.html"
+   },
+   {
+    "kurz": "FStG 1952",
+    "norm": "§ 6 (ab 1. 1. 2027)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273404/NOR40273404.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Steuer unterliegt die Entgegennahme von Versicherungsentgelten aus Feuerversicherungen für Gegenstände im Inland (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz.",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 5); BMF, Verzeichnis der Abgabenarten (Feuerschutzsteuer); FStG § 1 (RIS NOR12056033)",
+  "satz": "8 vH des Gesamtbetrages des Versicherungsentgeltes (§ 4); Steuerschuldner ist der Versicherer (§ 5 Abs 1); ab 1. 1. 2027 Pauschalanteile bei nicht ermittelbarem Feuerteil (§ 3 Abs 4) und Toleranz von fünf statt einem Prozent (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/FSchStG/Steuer.lean"
+  ],
+  "satzname": "steuer_beispiele",
+  "anmerkung": "Der Steuer unterliegt die Entgegennahme von Versicherungsentgelten aus Feuerversicherungen für Gegenstände im Inland (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz. Die Fassung ab 1. 1. 2027 ist kundgemacht (BGBl. I Nr. 97/2025); § 9 Abs 11 erlaubt eine Verschiebung des Inkrafttretens bis 1. 1. 2028 durch Verordnung (im RIS keine gefunden). Die Rundung der Steuer ist im Gesetz nicht geregelt (Lesart).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 5); BMF, Verzeichnis der Abgabenarten (Feuerschutzsteuer); FStG § 1 (RIS NOR12056033); FStG § 4 (RIS NOR12056036); FStG § 3 Abs 4 und § 6 (RIS NOR40273402, NOR40273404)",
   "land": "Bundesweit"
  },
  {
