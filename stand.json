@@ -20196,6 +20196,7 @@
       "nummer": "16",
       "dokumentnummer": "NOR40261443",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und 2 im Auszug"
@@ -20207,6 +20208,9 @@
       "nummer": "17",
       "dokumentnummer": "NOR40258545",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug"
@@ -22406,7 +22410,8 @@
       "nummer": "6",
       "dokumentnummer": "LVB40041074",
       "dateien": [
-        "AustrianLawLean/GSpG/Landesabgaben.lean"
+        "AustrianLawLean/GSpG/Landesabgaben.lean",
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
       ],
       "notiz": "Höchstsätze 700 und 1 000 Euro der Gemeinden"
     },
@@ -25563,6 +25568,1193 @@
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG12000348",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12000349",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12001378",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG12001379",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12001381",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12001383",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG12001384",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12001385",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40002063",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40002102",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40007187",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40007188",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40009913",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. HundeAG",
+      "gesetzesnummer": "10000022",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40010222",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. KPZGG",
+      "gesetzesnummer": "10000297",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40012804",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. LAG 1969",
+      "gesetzesnummer": "10000079",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40021002",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000141",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000145",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GAbgG",
+      "gesetzesnummer": "10000035",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT12000146",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Obergrenzen 22/109/363 Euro (Abs 5), Zeitbasis (Abs 3)"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000231",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT12000232",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12000235",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000236",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-VStG",
+      "gesetzesnummer": "10000086",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000726",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-VStG",
+      "gesetzesnummer": "10000086",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40008529",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-VStG",
+      "gesetzesnummer": "10000086",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40008532",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Höchstausmaß, Pauschbeträge 510 und 339 Euro (Abs 7), VPI-Verordnung (Abs 9)"
+    },
+    {
+      "kurz": "K-VStG",
+      "gesetzesnummer": "10000086",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40008533",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40009848",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009851",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "0,90 Euro je halbe Stunde gilt für die Parkgebühr außerhalb von Kurzparkzonen"
+    },
+    {
+      "kurz": "K-HAG",
+      "gesetzesnummer": "10000042",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020049",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-PStG",
+      "gesetzesnummer": "10000200",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020055",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40004076",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40004077",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40004078",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004079",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ HundeabgabeG 1979",
+      "gesetzesnummer": "20000565",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40004080",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004090",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40013361",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40013370",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Satz der Gemeinde höchstens Höchstsatz (Abs 4)"
+    },
+    {
+      "kurz": "NÖ GAG 1973",
+      "gesetzesnummer": "20000766",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40013371",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40050489",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ KfzAbstellabgabeG",
+      "gesetzesnummer": "20000566",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40050493",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Gebrauchsabgabetarif 2025",
+      "gesetzesnummer": "20001412",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40073434",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Höchstsätze des Tarifs 2025 (Art. 1)"
+    },
+    {
+      "kurz": "Oö. GAG",
+      "gesetzesnummer": "10000081",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO12000847",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. GAG",
+      "gesetzesnummer": "10000081",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO12000848",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018968",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40018970",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ParkGebG",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40025115",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40025304",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO40025305",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. HundehalteG 2024",
+      "gesetzesnummer": "20001317",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40025306",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Sbg. GAG",
+      "gesetzesnummer": "10000685",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12007348",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB12013863",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB12013864",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12013866",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB12013871",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Höchstausmaß vom Preis unter Einschluss der Abgabe; Freikarten"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB12013872",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Preis und Entgelt unter Einschluss der Abgabe"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB12013877",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB12013878",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. GAG",
+      "gesetzesnummer": "10000685",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40001049",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40002318",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40006950",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40006951",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ParkGebG",
+      "gesetzesnummer": "10000656",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40025911",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40030597",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. VStG 1998",
+      "gesetzesnummer": "10001115",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40030599",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40000146",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40000148",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000150",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40000151",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40000153",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40000626",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BenützungsabgabeG",
+      "gesetzesnummer": "20000600",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40009561",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. BenützungsabgabeG",
+      "gesetzesnummer": "20000600",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40009562",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "3 v. H. der Bruttoeinnahmen"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40015649",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40019478",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. LAG 2003",
+      "gesetzesnummer": "20000046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40019480",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Höchstausmaß, Pauschalbetrag 440 und 300 Euro (Abs 4)"
+    },
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40020580",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40030975",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "1,60 Euro je halbe Stunde nur für gebührenpflichtige Parkplätze außerhalb von Kurzparkzonen"
+    },
+    {
+      "kurz": "Stmk. ParkgebührenG 2006",
+      "gesetzesnummer": "20000629",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40030977",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. HundeabgabeG 2013",
+      "gesetzesnummer": "20000019",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40032764",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40005285",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40005287",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. GebrauchsabgabeG",
+      "gesetzesnummer": "10000142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40009607",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. GebrauchsabgabeG",
+      "gesetzesnummer": "10000142",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40009610",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40017427",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40036228",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40036229",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40036230",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. ParkabgabeG 2006",
+      "gesetzesnummer": "20000185",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40036231",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40051381",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "nur Wach- und Berufshunde"
+    },
+    {
+      "kurz": "Tir. HundesteuerG",
+      "gesetzesnummer": "20000184",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40051382",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40004896",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. GemeindevergnügungssteuerG",
+      "gesetzesnummer": "20000348",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40041069",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. GemeindevergnügungssteuerG",
+      "gesetzesnummer": "20000348",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40041070",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. GemeindevergnügungssteuerG",
+      "gesetzesnummer": "20000348",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40041071",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40045418",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "seit 1. 1. 2026 1 bis 2,70 Euro je Stunde"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40045420",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LVB40045421",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Vbg. ParkabgabeG",
+      "gesetzesnummer": "20000353",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40045424",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40013694",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Höhe nach dem Tarif (Abs 2)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40015629",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abgabepflicht mit und ohne Gebrauchserlaubnis (Abs 1 und 1a)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016410",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Gebrauchserlaubnis, Anlagen-Anzeige (Abs 3)"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "17b",
+      "dokumentnummer": "LWI40018018",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Valorisierung nach dem VPI 2010, Schwellenwert 3 %, Aufrunden auf 10 Cent"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "Anl.",
+      "nummer": "I",
+      "dokumentnummer": "LWI40018020",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Anlage I (RIS-Anhang, PDF) Z 1 bis 22: Z 17 Sonnenschutz, Z 20 Wetterschutz und Vordächer, Z 22 Lampen oder Scheinwerfer; ohne Tarifpost"
+    },
+    {
+      "kurz": "Wr. GebrauchsabgabeG 1966",
+      "gesetzesnummer": "20000131",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40018244",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ],
+      "land": "Wien",
+      "bekannt": [
+        "LWI40018346"
+      ],
+      "notiz": "§ 18 mit Tarif in der Fassung vom 7. 12. 2026 (gültig 1. 8. bis 31. 12. 2026); Abs 16 Z 3, Abs 18 Z 2 und 4; ab 1. 1. 2027 LWI40018346"
     }
   ],
   "judikatur": [
@@ -30484,6 +31676,94 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ HundeabgabeG 1979 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. HundehalteG 2002 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FAG 1997 §15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. ParkGebG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Sbg. ParkGebG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir. ParkabgabeG 2006 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GebrauchsabgabeG 1966 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GebrauchsabgabeG 1966 Tarif D Post 2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GebrauchsabgabeG 1966 §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. VergnügungssteuerG 2005 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vbg. GemeindevergnügungssteuerG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
       ]
     }
   ],

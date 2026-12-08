@@ -791,3 +791,9 @@ import AustrianLawLean.Faelle.Tourismusabgaben
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
+import AustrianLawLean.Faelle.Gemeindeabgaben1
+import AustrianLawLean.Fragen.Gemeindeabgaben1
+import AustrianLawLean.GemeindeAbg.Gebrauchsabgabe
+import AustrianLawLean.GemeindeAbg.Hundeabgabe
+import AustrianLawLean.GemeindeAbg.Parkabgabe
+import AustrianLawLean.GemeindeAbg.Vergnuegungssteuer

@@ -2678,13 +2678,25 @@
     "kurz": "Wr. GebrauchsabgabeG 1966",
     "norm": "§ 18 Abs 7 Z 3, Abs 16 und 18, Tarif",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018244/LWI40018244.html"
+   },
+   {
+    "kurz": "Wr. GebrauchsabgabeG 1966",
+    "norm": "§ 18 (Tarif), Fassung ab 1. 1. 2027",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018346/LWI40018346.html"
+   },
+   {
+    "kurz": "Wr. GebrauchsabgabeG 1966",
+    "norm": "Anlage I (LGBl. Nr. 3/2026)",
+    "url": "https://ogd.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018020/Anlage_I.pdf"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der als Verkehrsfläche dem öffentlichen Verkehr dient, samt Untergrund und darüber befindlichem Luftraum ist vorher eine Gebrauchserlaubnis zu erwirken, wenn die Art des Gebrauches im angeschlossenen Tarif (Sondernutzung) angegeben ist (§ 1 Abs 1); wer eine Gebrauchserlaubnis hat, hat eine Gebrauchsabgabe zu entrichten (§ 9 Abs 1), als bescheidmäßige Abgabe oder als Selbstbemessungsabgabe in Hundertsätzen der Einnahmen (§ 10 Abs 1). Die Novelle LGBl. Nr. 47/2022 trat mit 1. Jänner 2023 in Kraft (§ 18 Abs 16 Z 1); der Tarif führt die Jahresabgaben B 1 bis 5 seither als „entfällt“, und für am 1. Jänner 2023 bestehende Gebrauchserlaubnisse nach Tarifposten, die in die Anlage I verschoben wurden, entfällt die Abgabepflicht ab 1. Jänner 2023 von Gesetzes wegen (§ 18 Abs 16 Z 3). Welche Tarifposten das waren, steht in der Anlage I, die das RIS nur als PDF führt und die hier nicht gelesen wurde. Davon getrennt bestimmt § 18 Abs 7 Z 3 (Übergangsbestimmung zur Tarifänderung vom 1. März 2013), dass am 28. Februar 2013 aufrechte Gebrauchserlaubnisse nach Tarif B Post 7 oder einer sonstigen Regelung für den dort umschriebenen Gebrauch samt den damit zusammenhängenden, etwa für Sonnenschutzvorrichtungen und Leitungen, spätestens am 31. Dezember 2022 außer Kraft treten. Ab 1. Jänner 2027 bemisst sich die Abgabe für bestehende Erlaubnisse nach den Tarifposten B 24, D 1, D 3, D 4 und D 5 nach der Fassung LGBl. Nr. 3/2026 (§ 18 Abs 18 Z 4). Die Tarifbeträge stehen im Tarif nach § 18 und sind hier nicht wiedergegeben. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes; er bezeichnete nach wien.ORF.at die Abgabe für Sonnenschutz (Markisen, Vordächer).",
-  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. GebrauchsabgabeG 1966 §§ 1, 9, 10, 18 (RIS LWI40016410, LWI40015629, LWI40013694, LWI40018244)",
+  "satz": "Tarif nach Arten des Gebrauchs im Tarif nach § 18; Schanigarten (Tarif D Post 2) je begonnenen m² und Monat in Zone 1/2/3 24,50/12,40/2,60 Euro, ab 1. 1. 2027 25,70/13/2,80 Euro (§ 17b); Straßenstand (A 11) je Stand und Tag 19,10/16,70/14,80 Euro, ab 1. 1. 2027 20/17,50/15,50 Euro; gedeckte Vorbauten (D 3) 30/20/10 Euro, bestehende Erlaubnisse 2026 noch 24,50/12,40/2,60 Euro (§ 18 Abs 18 Z 4) – Stand RIS 7. 12. 2026 und kundgemachte Fassung ab 1. 1. 2027 (LWI40018346)",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "satz",
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund, der als Verkehrsfläche dem öffentlichen Verkehr dient, samt Untergrund und darüber befindlichem Luftraum ist vorher eine Gebrauchserlaubnis zu erwirken, wenn die Art des Gebrauches im angeschlossenen Tarif (Sondernutzung) angegeben ist (§ 1 Abs 1); wer eine Gebrauchserlaubnis hat, hat eine Gebrauchsabgabe zu entrichten (§ 9 Abs 1), als bescheidmäßige Abgabe oder als Selbstbemessungsabgabe in Hundertsätzen der Einnahmen (§ 10 Abs 1). Die Novelle LGBl. Nr. 47/2022 trat mit 1. Jänner 2023 in Kraft (§ 18 Abs 16 Z 1); der Tarif führt die Jahresabgaben B 1 bis 5 seither als „entfällt“, und für am 1. Jänner 2023 bestehende Gebrauchserlaubnisse nach Tarifposten, die in die Anlage I verschoben wurden, entfällt die Abgabepflicht ab 1. Jänner 2023 von Gesetzes wegen (§ 18 Abs 16 Z 3). Die Anlage I (RIS-Anhang LWI40018020, LGBl. Nr. 3/2026, Z 1 bis 22) wurde gelesen (Issue 118): Die Z 15 bis 21 (seit LGBl. Nr. 47/2022) entsprechen den bisherigen Tarifposten A 2, A 4 und B 1 bis 5 (Z 17 Rollbalkenkasten und Sonnenschutzvorrichtungen war B 2, Z 20 Wetterschutz und Vordächer war B 5), Z 22 (Lampen oder Scheinwerfer) ist seit LGBl. Nr. 3/2026 in Anlage I (bisher B 20; die Abgabepflicht für bestehende Erlaubnisse entfällt ab 1. Jänner 2026 von Gesetzes wegen, § 18 Abs 18 Z 2). Für Nutzungen der Anlage I genügt eine Anzeige (§ 1 Abs 3), und der Tarif enthält dafür keine Tarifpost; ob für neue Nutzungen eine Abgabe entsteht, folgt aus dem Wortlaut nicht ausdrücklich (nicht geklärt; das Modell meldet `keinTarifpost`, nicht null Euro). Davon getrennt bestimmt § 18 Abs 7 Z 3 (Übergangsbestimmung zur Tarifänderung vom 1. März 2013), dass am 28. Februar 2013 aufrechte Gebrauchserlaubnisse nach Tarif B Post 7 oder einer sonstigen Regelung für den dort umschriebenen Gebrauch samt den damit zusammenhängenden, etwa für Sonnenschutzvorrichtungen und Leitungen, spätestens am 31. Dezember 2022 außer Kraft treten. Ab 1. Jänner 2027 bemisst sich die Abgabe für bestehende Erlaubnisse nach den Tarifposten B 24, D 1, D 3, D 4 und D 5 nach der Fassung LGBl. Nr. 3/2026 (§ 18 Abs 18 Z 4). Die Tarifbeträge stehen im Tarif nach § 18; modelliert sind A 7, A 8, A 11, A 12, D 2 und D 3 in beiden Fassungen (Valorisierung nach § 17b, Abl. Nr. 38/2026), die übrigen Tarifposten nicht. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch, kein Begriff des Gesetzes; er bezeichnete nach wien.ORF.at die Abgabe für Sonnenschutz (Markisen, Vordächer).",
+  "quelle": "FAG 2024 § 16 (RIS NOR40261443) (Z 14); Wr. GebrauchsabgabeG 1966 §§ 1, 9, 10, 18 (RIS LWI40016410, LWI40015629, LWI40013694, LWI40018244, LWI40018346; Anlage I LWI40018020)",
   "volksmund": [
    "Luftsteuer"
   ],
@@ -3314,9 +3326,11 @@
    }
   ],
   "satz": "Nutzhunde mindestens 7,20 und höchstens 14,50 Euro im Jahr, andere Hunde mindestens 14,50 Euro im Jahr; den genauen Betrag setzt der Gemeinderat fest (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe trifft das Halten von Hunden; die Gemeinden schreiben sie auf Grund bundesgesetzlicher Ermächtigung durch Verordnung aus (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
+  "anmerkung": "Die Abgabe trifft das Halten von Hunden; die Gemeinden schreiben sie auf Grund bundesgesetzlicher Ermächtigung durch Verordnung aus (§ 1 Abs 1). Im Jahr des Erwerbs wird anteilig ab dem nächsten Monatsersten abgerechnet (Modul).",
   "quelle": "Bgld. HundeAG §§ 1, 2 (RIS LBG40010222, LBG40002063)"
  },
  {
@@ -3336,10 +3350,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG12001384/LBG12001384.html"
    }
   ],
-  "satz": "bis zu 25 vH des Eintrittspreises, bei Filmvorführungen bis zu 10 vH (§ 7) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Lustbarkeitsabgaben (Vergnügungssteuern) in Hundertteilen des Eintrittsgeldes (§ 1 Abs 1); für Spielapparate gelten Pauschalbeträge (§ 10).",
+  "satz": "in vollen Hundertteilen des Eintrittspreises (ausschließlich Lustbarkeitsabgabe, Opferfürsorgezuschlag und Aufführungsentgelte für Musik) bis zu 25 vH, bei Filmvorführungen bis zu 10 vH (§ 7); Freikarten und verbilligte Karten zum normalen Preis (§ 8 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+  ],
+  "satzname": "hoechstProzent",
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Lustbarkeitsabgaben (Vergnügungssteuern) in Hundertteilen des Eintrittsgeldes (§ 1 Abs 1); für Spielapparate gelten Pauschalbeträge (§ 10). Automaten und Spielapparate stehen nicht im Modul (AP 119).",
   "quelle": "Bgld. LAG 1969 §§ 1, 7 (RIS LBG12001378, LBG12001384)"
  },
  {
@@ -3405,9 +3421,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40007188/LBG40007188.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
+  "satz": "Die Höhe setzt der Gemeinderat durch Verordnung fest (§ 2); eine Höchstgrenze nennt der gelesene Wortlaut nicht – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
   "anmerkung": "Die Gemeinden erheben eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1); die Höhe setzt der Gemeinderat durch Verordnung fest (§ 2).",
   "quelle": "Bgld. KPZGG §§ 1, 2 (RIS LBG40007187, LBG40007188)"
  },
@@ -3609,8 +3627,10 @@
    }
   ],
   "satz": "Tarif in Eurobeträgen je Art des Gebrauchs; den Tarif setzt der Gemeinderat in der Verordnung fest (§ 6 Abs 1); die Abgabe darf höchstens 22 Euro je Tag, 109 Euro je Monat und 363 Euro je Jahr betragen (§ 6 Abs 5) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "ktnDeckel",
   "anmerkung": "Die Gemeinden sind ermächtigt, Abgaben für den Gebrauch von Gemeindestraßengrund und des darüber befindlichen Luftraumes auszuschreiben (§ 1 Abs 1).",
   "quelle": "K-GAbgG §§ 1, 6 (RIS LKT12000141, LKT12000146)"
  },
@@ -3654,10 +3674,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000232/LKT12000232.html"
    }
   ],
-  "satz": "für Wachhunde und beruflich oder erwerblich gehaltene Hunde höchstens 58 Euro jährlich je Hund (§ 5) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung durch Verordnung Abgaben für das Halten von Hunden aus (§ 1 Abs 1).",
+  "satz": "für gewöhnliche Hunde ist die Höhe nicht begrenzt (§ 5 Abs 1); für Wachhunde und beruflich oder erwerblich gehaltene Hunde höchstens 58 Euro jährlich je Hund (§ 5 Abs 2) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
+  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung durch Verordnung Abgaben für das Halten von Hunden aus (§ 1 Abs 1). Die frühere Fassung dieser Zeile nannte nur die 58 Euro; sie gelten nicht für gewöhnliche Hunde.",
   "quelle": "K-HAG §§ 1, 5 (RIS LKT12000228, LKT12000232)"
  },
  {
@@ -3677,10 +3699,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40008532/LKT40008532.html"
    }
   ],
-  "satz": "bis 25 v. H. des Eintrittsgeldes, bei Filmvorführungen bis 10 v. H. (§ 5) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung Vergnügungssteuern in Hundertsätzen des Eintrittsgeldes aus (§ 1 Abs 1).",
+  "satz": "bis 25 v. H. des Eintrittsgeldes ohne Umsatzsteuer und Vergnügungssteuer, bei Filmvorführungen bis 10 v. H. (§ 5 Abs 1); Pauschbetrag bei regelmäßigen Veranstaltungen höchstens 510 Euro monatlich, bei fallweisen 339 Euro je Veranstaltung (§ 5 Abs 7, Grundbetrag; eine Verordnung der Landesregierung nach § 5 Abs 9 wurde nicht gefunden) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+  ],
+  "satzname": "hoechstProzent",
+  "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung Vergnügungssteuern in Hundertsätzen des Eintrittsgeldes aus (§ 1 Abs 1). Befreiungen schafft nur der Gemeinderat (§ 6). Automaten stehen nicht im Modul (AP 119).",
   "quelle": "K-VStG §§ 1, 5 (RIS LKT12000726, LKT40008532)"
  },
  {
@@ -3700,10 +3724,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009851/LKT40009851.html"
    }
   ],
-  "satz": "höchstens 0,90 Euro für jede angefangene halbe Stunde der Abstelldauer (§ 4 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1).",
+  "satz": "Parkgebühr außerhalb von Kurzparkzonen höchstens 0,90 Euro für jede angefangene halbe Stunde (§ 4 Abs 1), Pauschalgebühr höchstens 50 Euro je Monat; für die Kurzparkzonengebühr nach § 1 nennt der gelesene Wortlaut keine Höchstgrenze – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1). Die frühere Fassung dieser Zeile ordnete die 0,90 Euro der Kurzparkzonengebühr zu; die Höchstgrenze steht in § 4 für die Parkgebühr nach § 2 (außerhalb von Kurzparkzonen).",
   "quelle": "K-PStG §§ 1, 4 (RIS LKT40009848, LKT40009851)"
  },
  {
@@ -3865,11 +3891,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004075/LNO40004075.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe trifft das Halten von Hunden, die nicht als Wachhunde, Blindenführerhunde oder beruflich oder erwerblich (Nutzhunde) gehalten werden; sie wird auf Grund bundesgesetzlicher Ermächtigung durch Verordnung des Gemeinderates erhoben (§ 1 Abs 1). Beträge wurden nicht gelesen.",
-  "quelle": "NÖ HundeabgabeG 1979 § 1 (RIS LNO40004075)"
+  "satz": "Nutzhunde höchstens 6,54 Euro jährlich je Hund; Hunde mit erhöhtem Gefährdungspotential und auffällige Hunde mindestens das Zehnfache, alle übrigen Hunde mindestens das Doppelte des für Nutzhunde festgesetzten Betrags (§§ 2, 5, 6); ein Höchstbetrag für übrige Hunde steht im Wortlaut nicht – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
+  "anmerkung": "Die Abgabe trifft das Halten von Hunden, die nicht als Wachhunde, Blindenführerhunde oder beruflich oder erwerblich (Nutzhunde) gehalten werden; sie wird auf Grund bundesgesetzlicher Ermächtigung durch Verordnung des Gemeinderates erhoben (§ 1 Abs 1).",
+  "quelle": "NÖ HundeabgabeG 1979 § 1 (RIS LNO40004075); §§ 2, 5, 6 (RIS LNO40004076, LNO40004079, LNO40004080)"
  },
  {
   "name": "Gebrauchsabgabe (Niederösterreich)",
@@ -3888,10 +3916,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40063427/LNO40063427.html"
    }
   ],
-  "satz": "Tarif nach Arten des Gebrauchs im angeschlossenen Tarif (§ 1 Abs 2); er wird nach dem Verbraucherpreisindex valorisiert, wenn die Indexveränderung mehr als 10 % beträgt (Tarif, ausgehend von Juni 2022) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Für den Gebrauch von öffentlichem Grund in der Gemeinde einschließlich seines Untergrundes und des darüber befindlichen Luftraumes ist vorher ein Gebrauchsrecht zu erwirken, wenn der Gebrauch über die widmungsmäßigen Zwecke hinausgeht (§ 1 Abs 1).",
+  "satz": "Tarif nach Arten des Gebrauchs im angeschlossenen Tarif (§ 1 Abs 2); die Gemeinde setzt den Satz fest, höchstens den Höchstsatz des Tarifs (§ 9 Abs 4), zum Beispiel für Vorgärten (Schanigärten) je angefangene 10 m² und Monat höchstens 185 Euro (Gebrauchsabgabetarif 2025); der Tarif wird nach dem Verbraucherpreisindex valorisiert, wenn die Indexveränderung mehr als 10 % beträgt (Tarif, ausgehend von Juni 2022) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "noePosten",
+  "anmerkung": "Für den Gebrauch von öffentlichem Grund in der Gemeinde einschließlich seines Untergrundes und des darüber befindlichen Luftraumes ist vorher ein Gebrauchsrecht zu erwirken, wenn der Gebrauch über die widmungsmäßigen Zwecke hinausgeht (§ 1 Abs 1). Modelliert sind nur die Höchstsätze, nicht die Mindestbeträge einzelner Posten.",
   "quelle": "NÖ GAG 1973 §§ 1, 17 (RIS LNO40013361, LNO40063427)"
  },
  {
@@ -3904,13 +3934,20 @@
     "kurz": "NÖ KfzAbstellabgabeG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40004090/LNO40004090.html"
+   },
+   {
+    "kurz": "NÖ KfzAbstellabgabeG",
+    "norm": "§ 4",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40050489/LNO40050489.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960; sie können auch das Parken mehrspuriger Kraftfahrzeuge auf Straßen darüber hinaus erfassen (§ 1 Abs 1 und 2). Beträge wurden nicht gelesen.",
-  "quelle": "NÖ KfzAbstellabgabeG § 1 (RIS LNO40004090)"
+  "satz": "Parkabgabe außerhalb von Kurzparkzonen höchstens 2 Euro pro Stunde (§ 4 Abs 1); für die Kurzparkzonenabgabe nennt der Absatz keine Grenze – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960; sie können auch das Parken mehrspuriger Kraftfahrzeuge auf Straßen darüber hinaus erfassen (§ 1 Abs 1 und 2).",
+  "quelle": "NÖ KfzAbstellabgabeG § 1 (RIS LNO40004090); § 4 (RIS LNO40050489)"
  },
  {
   "name": "Aufschließungsabgabe und Ergänzungsabgabe (Niederösterreich)",
@@ -4149,8 +4186,10 @@
    }
   ],
   "satz": "darf 3 v.H. der Roheinnahmen der Unternehmung nicht übersteigen (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "unternehmensabgabe",
   "anmerkung": "Die Gemeinden sind ermächtigt, für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Unternehmungen eine Gebrauchsabgabe zu erheben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Unternehmungen.",
   "quelle": "Oö. GAG § 1 (RIS LOO12000847)"
  },
@@ -4197,9 +4236,11 @@
    }
   ],
   "satz": "Die Höhe der Parkgebühr pro Zeiteinheit steht in der Verordnung des Gemeinderates (§ 1 Abs 3 Z 1); § 3 Abs 1 begrenzt die Gebühr nur für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Personenkraftwagen) auf nicht weniger als 20 Cent und nicht mehr als 1 Euro je angefangene halbe Stunde; die Landesregierung kann dieses Ausmaß nach dem Verbraucherpreisindex 2015 durch Verordnung ändern (§ 3 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung des Gemeinderates eine Abgabe (Parkgebühr) für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1).",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung des Gemeinderates eine Abgabe (Parkgebühr) für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1). Das Gesetz regelt die Abgabe nur in Kurzparkzonen; § 5 Abs 1 nimmt die Fahrzeuge der Gebietskörperschaften nicht aus, § 17 Abs 3 Z 5 FAG 2024 nimmt sie aus (Spannung, nicht geklärt).",
   "quelle": "Oö. ParkGebG §§ 1, 3 (RIS LOO40025115, LOO40018968)"
  },
  {
@@ -4219,9 +4260,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025305/LOO40025305.html"
    }
   ],
-  "satz": "für Wachhunde und für Hunde, die zur Ausübung eines Berufs oder Erwerbs notwendig sind, höchstens 30 Euro (§ 16 Abs 2); den Betrag setzt der Gemeinderat fest (§ 16 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "für Wachhunde und für Hunde, die zur Ausübung eines Berufs oder Erwerbs notwendig sind, höchstens 30 Euro (§ 16 Abs 2); für gewöhnliche Hunde nennt der Wortlaut keine Höchstgrenze; den Betrag setzt der Gemeinderat fest (§ 16 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
   "anmerkung": "Auf Grund des § 8 Abs 5 und 6 F-VG 1948 und des § 17 Abs 3 Z 2 FAG 2024 werden die Gemeinden ermächtigt, eine Abgabe für das Halten von Hunden zu erheben (§ 15 Abs 1).",
   "quelle": "Oö. HundehalteG 2024 §§ 15, 16 (RIS LOO40025304, LOO40025305)"
  },
@@ -4438,8 +4481,10 @@
    }
   ],
   "satz": "darf 6 v.H. der Bemessungsgrundlage jährlich nicht überschreiten (§ 2 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "unternehmensabgabe",
   "anmerkung": "Die Gemeinden sind ermächtigt, eine Abgabe für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Versorgungsunternehmungen auszuschreiben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Versorgungsunternehmungen.",
   "quelle": "Sbg. GAG §§ 1, 2 (RIS LSB40001049, LSB12007348)"
  },
@@ -4455,10 +4500,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40025911/LSB40025911.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden einschließlich der Stadt Salzburg sind ermächtigt, eine Abgabe (Parkgebühr) für das Abstellen von mehrspurigen Kraftfahrzeugen auf öffentlichen Straßen auszuschreiben (§ 1 Abs 1). Beträge setzt die Gemeinde in der Verordnung fest und wurden nicht gelesen.",
+  "satz": "außerhalb von Kurzparkzonen höchstens 0,70 Euro für jede halbe Stunde, Tagespauschale höchstens das Zwölffache (§ 1 Abs 3); für Kurzparkzonen nennt der gelesene Wortlaut keine Grenze – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden einschließlich der Stadt Salzburg sind ermächtigt, eine Abgabe (Parkgebühr) für das Abstellen von mehrspurigen Kraftfahrzeugen auf öffentlichen Straßen auszuschreiben (§ 1 Abs 1). Die Gemeinde setzt den Betrag in der Verordnung fest (Eingabe im Modell).",
   "quelle": "Sbg. ParkGebG § 1 (RIS LSB40025911)"
  },
  {
@@ -4473,11 +4520,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12013863/LSB12013863.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, für die Durchführung von Vergnügungen im Gemeindegebiet eine Abgabe auszuschreiben (§ 1 Abs 1). Beträge wurden nicht gelesen.",
-  "quelle": "Sbg. VStG 1998 § 1 (RIS LSB12013863)"
+  "satz": "Kartensteuer höchstens 25 % des Preises einschließlich der Abgabe, bei Filmvorführungen (§ 2 Abs 2 Z 8) höchstens 10 % (§ 9 Abs 1); Bauschabgabe nach der Roheinnahme bis 25 % (§ 15), bis zum Zwanzigfachen des Einzelpreises täglich (§ 16), bis 1,34 Euro je angefangene 10 m² (§ 18); Abgabensumme auf 10 Cent gerundet (§ 7 Abs 4) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+  ],
+  "satzname": "hoechstProzent",
+  "anmerkung": "Die Gemeinden sind ermächtigt, für die Durchführung von Vergnügungen im Gemeindegebiet eine Abgabe auszuschreiben (§ 1 Abs 1). Salzburg bemisst vom Preis mit Abgabe, die anderen gelesenen Länder ohne Abgabe; das Höchstausmaß von 25 % vom Preis mit Abgabe liegt über 25 % der Grundlage ohne Abgabe nach § 17 Abs 3 Z 1 FAG 2024 (Spannung, nicht geklärt). Automaten stehen nicht im Modul (AP 119).",
+  "quelle": "Sbg. VStG 1998 § 1 (RIS LSB12013863); §§ 7, 9, 15, 16, 18 (RIS LSB40002318, LSB12013871, LSB12013877, LSB12013878, LSB40030599)"
  },
  {
   "name": "Benützungsgebühren für Trinkwasserversorgung und Abwasserbeseitigung (Salzburg)",
@@ -4542,6 +4591,26 @@
   "satzname": null,
   "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Beträge wurden nicht gelesen.",
   "quelle": "Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
+ },
+ {
+  "name": "Hundesteuer (Stadt Salzburg)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Salzburg",
+  "erhebung": "Stadt Salzburg durch Hundesteuerordnung des Gemeinderates (§ 17 Abs 3 Z 2 FAG 2024)",
+  "grundlage": [
+   {
+    "kurz": "Stadt Salzburg, Hundesteuerordnung",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Gemeinderecht/GEMRE_SA_50101_MA_4_03_Hundesteuerordnung/GEMRE_SA_50101_MA_4_03_Hundesteuerordnung.html"
+   }
+  ],
+  "satz": "50 Euro jährlich für den ersten Hund, 90 Euro für den zweiten und 120 Euro für jeden weiteren Hund (§ 3 Abs 1; konsolidierte Fassung der Ordnung vom 15. 12. 2021) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "salzburg_vorarlberg_nicht_gefunden",
+  "anmerkung": "Ein Landesgesetz über die Hundeabgabe in Salzburg wurde nicht gefunden (nicht: gibt es nicht); die Stadt stützt sich auf die Ermächtigung des FAG 2024 und regelt Höhe und Befreiungen selbst. Gelesen ist nur die Ordnung der Stadt Salzburg; für andere Salzburger Gemeinden und für Vorarlberg (Gemeinderecht-Suche lieferte einen Serverfehler) wurde nichts ausgewertet.",
+  "quelle": "Stadt Salzburg, Hundesteuerordnung (RIS GEMRE_SA_50101_MA_4_03_Hundesteuerordnung)"
  },
  {
   "name": "Nächtigungsabgabe (Steiermark)",
@@ -4757,11 +4826,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40033801/LST40033801.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden schreiben auf Grund finanzausgleichsgesetzlicher Ermächtigung mit Verordnung Abgaben für das Halten von Hunden aus und sind darüber hinaus ermächtigt, auch Wach- und Nutzhunde zu erfassen (§ 1 Abs 1 und 2). Beträge wurden nicht gelesen.",
-  "quelle": "Stmk. HundeabgabeG 2013 § 1 (RIS LST40033801)"
+  "satz": "für den ersten Hund mindestens 60 und höchstens 100 Euro jährlich, für weitere Hunde gestaffelt, der Mindestbetrag darf unterschritten, der Höchstbetrag nicht überschritten werden; Wach-, Nutz- und Jagdhunde höchstens 30 Euro (§§ 2, 5, 6, 9); 50 % Ermäßigung mit Begleithundeprüfung, doppelter Satz ohne Hundekundenachweis – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
+  "anmerkung": "Die Gemeinden schreiben auf Grund finanzausgleichsgesetzlicher Ermächtigung mit Verordnung Abgaben für das Halten von Hunden aus und sind darüber hinaus ermächtigt, auch Wach- und Nutzhunde zu erfassen (§ 1 Abs 1 und 2).",
+  "quelle": "Stmk. HundeabgabeG 2013 § 1 (RIS LST40033801); §§ 2, 5, 6, 9 (RIS LST40015649, LST40032764, LST40000148, LST40000151)"
  },
  {
   "name": "Lustbarkeitsabgabe (Steiermark)",
@@ -4780,10 +4851,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40019480/LST40019480.html"
    }
   ],
-  "satz": "bis 25 Prozent des Eintrittsgeldes, bei Filmvorführungen bis 10 Prozent (§ 4 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Das Gesetz legt die Rahmenbedingungen fest, unter denen die Gemeinden durch Verordnung eine Lustbarkeitsabgabe für Veranstaltungen einheben (§ 1 Abs 1).",
+  "satz": "bis 25 Prozent des Eintrittsgeldes ohne Umsatzsteuer und Lustbarkeitsabgabe, bei Filmvorführungen bis 10 Prozent (§ 4 Abs 1); Pauschalbetrag bei regelmäßigen Veranstaltungen höchstens 440 Euro monatlich, bei fallweisen 300 Euro je Veranstaltung (§ 4 Abs 4, Grundbetrag; eine Verordnung der Landesregierung nach § 4 Abs 7 wurde nicht gefunden) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+  ],
+  "satzname": "hoechstProzent",
+  "anmerkung": "Das Gesetz legt die Rahmenbedingungen fest, unter denen die Gemeinden durch Verordnung eine Lustbarkeitsabgabe für Veranstaltungen einheben (§ 1 Abs 1). Befreiungen bestimmt die Gemeinde in der Verordnung (§ 5). Spielapparate stehen nicht im Modul (AP 119).",
   "quelle": "Stmk. LAG 2003 §§ 1, 4 (RIS LST40019478, LST40019480)"
  },
  {
@@ -4803,10 +4876,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40030975/LST40030975.html"
    }
   ],
-  "satz": "je halbe Stunde bis zum Ausmaß von 1,60 Euro, durch Verordnung festzusetzen (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1).",
+  "satz": "für gebührenpflichtige Parkplätze außerhalb von Kurzparkzonen je halbe Stunde bis zum Ausmaß von 1,60 Euro, durch Verordnung festzusetzen (§ 3 Abs 1); für Kurzparkzonen nennt der gelesene Wortlaut keine Höchstgrenze – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1). Die 1,60 Euro stehen in § 3 für die gebührenpflichtigen Parkplätze nach § 1 Abs 2, nicht für die Kurzparkzonen nach § 1 Abs 1 (die frühere Fassung dieser Zeile bezog sie auf Kurzparkzonen).",
   "quelle": "Stmk. ParkgebührenG 2006 §§ 1, 3 (RIS LST40020580, LST40030975)"
  },
  {
@@ -4827,9 +4902,11 @@
    }
   ],
   "satz": "darf 3 v. H. der Bruttoeinnahmen des Versorgungsunternehmens im Gemeindegebiet nicht übersteigen (§ 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, von ihren gemeindeeigenen Versorgungsunternehmen, die den öffentlichen Gemeindegrund und den darüber befindlichen Luftraum ausgedehnt in Anspruch nehmen, eine Abgabe zu erheben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Versorgungsunternehmen.",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "unternehmensabgabe",
+  "anmerkung": "Die Gemeinden sind ermächtigt, von ihren gemeindeeigenen Versorgungsunternehmen, die den öffentlichen Gemeindegrund und den darüber befindlichen Luftraum ausgedehnt in Anspruch nehmen, eine Abgabe zu erheben (§ 1 Abs 1). Das Gesetz erfasst nur gemeindeeigene Versorgungsunternehmen. Im Modul zu den Gebrauchsabgaben: Ein Landesgesetz für Gastgärten wurde in der Steiermark nicht gefunden.",
   "quelle": "Stmk. BenützungsabgabeG §§ 1, 2 (RIS LST40009561, LST40009562)"
  },
  {
@@ -4895,6 +4972,26 @@
   "satzname": null,
   "anmerkung": "Anlässlich der Baubewilligung ist dem Bauwerber von der Abgabenbehörde eine Bauabgabe vorzuschreiben (§ 15 Abs 1); darauf haftet ein gesetzliches Pfandrecht. Bisher vorgeschriebene Aufschließungsbeiträge sind bei der Vorschreibung der Bauabgabe anzurechnen (§ 119 Abs 8).",
   "quelle": "Stmk. BauG § 15 (RIS LST40031259); Anpassung der Bauabgabe § 1 (RIS LST40034248)"
+ },
+ {
+  "name": "Entgelte für die Benützung öffentlichen Gutes (Graz)",
+  "gruppe": "Gemeindeabgaben",
+  "land": "Steiermark",
+  "erhebung": "Stadt Graz durch Richtlinie des Gemeinderates (§ 45 Abs 2 Z 14 Statut der Landeshauptstadt Graz 1967)",
+  "grundlage": [
+   {
+    "kurz": "Graz, Richtlinie Entgelte für die Benützung öffentlichen Gutes",
+    "norm": "Anhang Post 1.5 (Indexanpassung 2026)",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Gemeinderecht/GEMRE_ST_60101_A10_1_073072_2004_0076/GEMRE_ST_60101_A10_1_073072_2004_0076.html"
+   }
+  ],
+  "satz": "Gastgärten je m² und Monat (Mindestentgelt 10 m²) Zone A 19,70, B1 14,80, B2 9,90, C 4,90 Euro (Post 1.5, Indexanpassung 2026, Amtsblatt Nr. 01/2026) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "grazGastgarten",
+  "anmerkung": "Die Stadt Graz hebt nach der Richtlinie für die Sondernutzung öffentlichen Gutes ein Entgelt ein; sie spricht von Gestattungsverträgen und nicht von einer Abgabe. Ob das Entgelt rechtlich eine Abgabe ist, ist nicht geklärt (keine Entscheidung gefunden). Die Entgelte sind an den Verbraucherpreisindex gebunden und werden jährlich angepasst; eine Indexanpassung für 2027 wurde im RIS nicht gefunden. Ein Landesgesetz für Gastgärten wurde in der Steiermark nicht gefunden. Modelliert ist nur Post 1.5 (Gastgärten).",
+  "quelle": "Graz, Richtlinie Entgelte für die Benützung öffentlichen Gutes, Indexanpassung 2026 (RIS GEMRE_ST_60101_A10_1_073072_2004_0076)"
  },
  {
   "name": "Aufenthaltsabgabe (Tirol)",
@@ -5045,9 +5142,11 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40005287/LTI40005287.html"
    }
   ],
-  "satz": "bis 45 Euro jährlich je Hund (§ 4) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "satz": "bis 45 Euro jährlich je Hund (§ 4), nur für Wach- und Berufshunde; für den Familienhund regelt das Landesgesetz nichts – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+  ],
+  "satzname": "grenze",
   "anmerkung": "Die Gemeinden sind ermächtigt, für das Halten von Wachhunden und von Hunden, die in Ausübung eines Berufes oder Erwerbes gehalten werden, eine Abgabe zu erheben (§ 1 Abs 1).",
   "quelle": "Tir. HundesteuerG §§ 1, 4 (RIS LTI40051381, LTI40005287)"
  },
@@ -5069,8 +5168,10 @@
    }
   ],
   "satz": "darf 6 v.H. der Bemessungsgrundlage nicht übersteigen (§ 4 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "unternehmensabgabe",
   "anmerkung": "Die Gemeinden sind ermächtigt, für den Gebrauch von öffentlichem Grund und des darüber befindlichen Luftraumes durch bestimmte Betriebe (gemeindeeigene Versorgungs- und Verkehrsbetriebe und weitere in § 1 Abs 1 genannte Unternehmen) eine Abgabe auszuschreiben.",
   "quelle": "Tir. GebrauchsabgabeG §§ 1, 4 (RIS LTI40009607, LTI40009610)"
  },
@@ -5092,8 +5193,10 @@
    }
   ],
   "satz": "höchstens 1,1 Euro je angefangene halbe Stunde des Abstellens (§ 5 Abs 1), soweit die weiteren Absätze nichts anderes bestimmen – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
   "anmerkung": "Das Gesetz gilt für Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge auf öffentlichen Straßen für die Parkraumbewirtschaftung, ausgenommen in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1).",
   "quelle": "Tir. ParkabgabeG 2006 §§ 1, 5 (RIS LTI40036228, LTI40036229)"
  },
@@ -5398,10 +5501,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045418/LVB40045418.html"
    }
   ],
-  "satz": "auf Verkehrsflächen, die keine Kurzparkzonen sind, für jede angefangene Stunde mindestens 1 Euro und höchstens 2,70 Euro (§ 4 Abs 2) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Gemeinden sind ermächtigt, für das Abstellen mehrspuriger Kraftfahrzeuge auf Straßen mit öffentlichem Verkehr eine Abgabe zu erheben (§ 1 Abs 1).",
+  "satz": "auf Verkehrsflächen, die keine Kurzparkzonen sind, für jede angefangene Stunde mindestens 1 Euro und höchstens 2,70 Euro (§ 4 Abs 2; bis 31. 12. 2025 mindestens 0,90 und höchstens 2,50 Euro) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+  ],
+  "satzname": "rahmen",
+  "anmerkung": "Die Gemeinden sind ermächtigt, für das Abstellen mehrspuriger Kraftfahrzeuge auf Straßen mit öffentlichem Verkehr eine Abgabe zu erheben (§ 1 Abs 1). Die Beträge von 1 bis 2,70 Euro gelten seit 1. 1. 2026; eine Verlautbarung der Indexanpassung wurde nicht gefunden.",
   "quelle": "Vbg. ParkabgabeG §§ 1, 4 (RIS LVB40004896, LVB40045418)"
  },
  {
@@ -5684,9 +5789,11 @@
    }
   ],
   "satz": "Tarife mit jährlicher Dynamisierung nach dem Verbraucherpreisindex 2020; zum 1. 1. 2025 um 5,2 % erhöht (Kundmachung, Amtsblatt Linz Nr. 23/2024); in das öffentliche Gut ragende Geschäftsportale, Vitrinen, bewegliche Sonnendächer und Markisen sowie Warenkörbe sind von den Entgelten befreit (Pkt. II) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Tarifordnung heißt seit dem Gemeinderatsbeschluss vom 24. 5. 2023 „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ und spricht von „Entgelten“, nicht von einer Abgabe; ob und wie sie rechtlich als Abgabe einzuordnen ist, wurde nicht geprüft. Wird für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung der Stadt Linz fällig, gilt die Tarifordnung nicht (Pkt. XXV). Für andere in das öffentliche Gut ragende Gegenstände (etwa Geschäftsschilder) fallen nach Tips (23. 5. 2023) weiter Entgelte an; die Tarife wurden nicht gelesen. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch.",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "linzSchanigarten",
+  "anmerkung": "Die Tarifordnung heißt seit dem Gemeinderatsbeschluss vom 24. 5. 2023 „Tarifordnung für die Sondernutzung des öffentlichen Gutes“ und spricht von „Entgelten“, nicht von einer Abgabe; ob sie rechtlich eine Abgabe ist, ist nicht geklärt: Eine Entscheidung des VfGH, des VwGH, der Landesverwaltungsgerichte oder der ordentlichen Gerichte dazu wurde im RIS nicht gefunden. Das Modul nennt die Schanigarten-Entgelte (TP 7: im Innenstadtbereich 29,63 Euro je m² und Saison netto) als Entgelt. Wird für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung der Stadt Linz fällig, gilt die Tarifordnung nicht (Pkt. XXV). Für andere in das öffentliche Gut ragende Gegenstände (etwa Geschäftsschilder) fallen nach Tips (23. 5. 2023) weiter Entgelte an; die Tarife wurden nicht gelesen. Der Name „Luftsteuer“ ist ein Presse- und Sprachgebrauch.",
   "quelle": "Linz, Kundmachung Tarife Sondernutzung ab 1. 1. 2025 (RIS GEMRE_OB_40101_501_B_ZS61001ZF_2025)",
   "volksmund": [
    "Luftsteuer"
@@ -5709,8 +5816,10 @@
    }
   ],
   "satz": "3 v.H. der Roheinnahmen der Unternehmung im Gemeindegebiet; bei geringerem Umfang des Gebrauchs von öffentlichem Gemeindegrund gestaffelt von 0,5 v.H. bis 2,5 v.H. (§ 1 Abs 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
+  ],
+  "satzname": "linzPromille",
   "anmerkung": "Die Gebrauchsabgabe wird für den Gebrauch von öffentlichem Gemeindegrund und des darüber befindlichen Luftraumes durch gemeindeeigene Unternehmungen erhoben, das sind Unternehmungen, an denen die Gemeinde mit mehr als 50 v.H. beteiligt ist (§ 1 Abs 1 und 2). Sie ist von den Entgelten nach der Sondernutzungs-Tarifordnung zu unterscheiden.",
   "quelle": "Linz, Gebrauchsabgabenordnung § 1 (RIS GEMRE_OB_40101_201_a_1_PI)"
  },
