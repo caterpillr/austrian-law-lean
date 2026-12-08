@@ -37,7 +37,8 @@
   "satz": null,
   "module": [
    "AustrianLawLean/EStG/Lohnsteuer.lean",
-   "AustrianLawLean/EStG/Sonderzahlungen.lean"
+   "AustrianLawLean/EStG/Sonderzahlungen.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rechne",
   "anmerkung": "Der Tarif ist der der Einkommensteuer (§ 33 EStG). Das Modul rechnet die Jahressteuer der Arbeitnehmerveranlagung (§§ 2, 39, 41) samt Sonderzahlungen (§ 67), nicht den laufenden Lohnsteuerabzug des Arbeitgebers nach § 47 ff.",
@@ -432,7 +433,8 @@
   "module": [
    "AustrianLawLean/UStG/Steuersatz.lean",
    "AustrianLawLean/UStG/Kleinunternehmer.lean",
-   "AustrianLawLean/UStG/Vorsteuer.lean"
+   "AustrianLawLean/UStG/Vorsteuer.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "steuer",
   "anmerkung": "Das Verzeichnis der Finanzverwaltung führt mehrere Abgabenarten der Umsatzsteuer (Fahrzeugeinzelbesteuerung, OSS, IOSS); sie sind hier eine Zeile.",
@@ -473,7 +475,8 @@
   "module": [
    "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
    "AustrianLawLean/Einfuhr/Befreiungen.lean",
-   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean"
+   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "einfuhrumsatzsteuer",
   "anmerkung": "Der Umsatzsteuer unterliegt die Einfuhr von Gegenständen (Einfuhrumsatzsteuer, § 1 Abs 1 Z 3); der Steuersatz richtet sich nach § 10, die Bemessung nach § 5, die Erhebung nach § 26 (Zollamt Österreich; das Finanzamt unter drei Voraussetzungen, ab 1. Jänner 2027 mit Sperre durch Bescheid). Der Zoll erhöht die Bemessungsgrundlage.",
@@ -558,7 +561,8 @@
   "module": [
    "AustrianLawLean/VersStG/Steuersatz.lean",
    "AustrianLawLean/VersStG/Gegenstand.lean",
-   "AustrianLawLean/VersStG/Steuerschuld.lean"
+   "AustrianLawLean/VersStG/Steuerschuld.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "satzBp",
   "anmerkung": "Bemessungsgrundlage ist regelmäßig das Versicherungsentgelt (§ 5 Abs 1 Z 1); die Feuerschutzsteuer, die gesondert in Rechnung gestellt wird, gehört nicht dazu (§ 3 Abs 1). Steuerschuldner ist der Versicherungsnehmer, der Versicherer haftet und entrichtet die Steuer für dessen Rechnung (§ 7 Abs 1).",
@@ -583,7 +587,8 @@
   "satz": "je Monat des Bestehens einer Kfz-Haftpflichtversicherung, nach Fahrzeugklasse, Antrieb, Leistung und Zulassungsdatum gestaffelt; Beispiel Pkw (Klasse M1 bis 3,5 t) mit anderem Antrieb als rein elektrisch, vor dem 1. 10. 2020 erstmals zugelassen (§ 6 Abs 1 Z 2 lit b): je Kilowatt der um 24 Kilowatt verringerten Leistung 0,62 Euro für die ersten 66 Kilowatt, 0,66 Euro für die weiteren 20 Kilowatt, 0,75 Euro darüber, mindestens 6,20 Euro; Krafträder mit rein elektrischem Antrieb (§ 6 Abs 1 Z 1 lit a), für bis 31. 12. 2026 abgeschlossene Versicherungsverhältnisse: 0,50 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung, mindestens 4 Kilowatt; für ab 1. 1. 2027 abgeschlossene: 0,40 Euro je Kilowatt der um 5 Kilowatt verringerten Leistung sowie 0,04 Euro je Kilogramm des um 225 Kilogramm verringerten Eigengewichts, höchstens 40 Euro – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/VersStG/Motorbezogen.lean",
-   "AustrianLawLean/VersStG/Kraftraeder.lean"
+   "AustrianLawLean/VersStG/Kraftraeder.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "steuerMonat",
   "anmerkung": "Bei der Kfz-Haftpflichtversicherung erhöht sich die Versicherungssteuer um die motorbezogene Versicherungssteuer (§ 6 Abs 1). Steuerschuldner ist der Versicherungsnehmer (§ 7 Abs 1). Für Krafträder gilt ab 1. Jänner 2027 für neu abgeschlossene Verträge eine neue Fassung (§ 12 Abs 3 Z 36).",
@@ -639,7 +644,8 @@
   "satz": null,
   "module": [
    "AustrianLawLean/NoVAG/Abgabe.lean",
-   "AustrianLawLean/NoVAG/Tarif.lean"
+   "AustrianLawLean/NoVAG/Tarif.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "steuerPkw",
   "anmerkung": "Das Verzeichnis führt auch die NoVA bei Eigenimport; sie ist hier mit eingeschlossen.",
@@ -898,7 +904,8 @@
    "AustrianLawLean/MinStG/Steuersaetze.lean",
    "AustrianLawLean/MinStG/Steuerschuld.lean",
    "AustrianLawLean/MinStG/Agrardiesel.lean",
-   "AustrianLawLean/NEHG/Literpreis.lean"
+   "AustrianLawLean/NEHG/Literpreis.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "satzAm",
   "anmerkung": "Die Steuer wird auf Mineralöl, Kraftstoffe und Heizstoffe erhoben, die im Steuergebiet hergestellt oder eingebracht werden (§ 1 Abs 1). Bei Diesel und Benzin aus einem Steuerlager entsteht die Steuerschuld mit der Entnahme (§ 21 Abs 1 Z 1, Abs 6 Z 1), Schuldner ist der Inhaber des Steuerlagers (§ 22 Abs 1 Z 1), nicht der Tankkunde. Die Agrardieselvergütung des § 7 (7 Cent je Liter) gab es nur für Juli 2023 bis Dezember 2025; für 2026 und 2027 gibt es die Entlastung nach § 25 NEHG 2022 (siehe CO2-Bepreisung), deren Betrag je Liter durch Verordnung festzulegen ist.",
@@ -1185,7 +1192,8 @@
   "satz": "Regelsatz 0,015 Euro je kWh (§ 4 Abs 2); für Vorgänge nach dem 30. 4. 2022 und vor dem 1. 1. 2025 0,001 Euro je kWh (§ 7 Abs 11); für Vorgänge im Jahr 2026 bei der Lieferung an natürliche Personen, die die Voraussetzungen des § 4 Abs 1 SKZG erfüllen (Zählpunkt mit Haushalts-Lastprofil), 0,001 Euro je kWh, sonst 0,0082 Euro je kWh (§ 7 Abs 16); ab 1. 1. 2027 wieder 0,015 Euro je kWh – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/ElAbgG/Abgabe.lean",
-   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "satz",
   "anmerkung": "Der Abgabe unterliegen die Lieferung von elektrischer Energie im Steuergebiet (Schuldner ist der Lieferer, der Netzbetreiber haftet) und der Verbrauch von selbst hergestellter oder verbrachter Energie (§ 1 Abs 1, § 3); die Abgabe wird monatlich selbst berechnet (§ 5 Abs 1). Befreit sind unter anderem selbst erzeugte Energie bis 5 000 kWh im Jahr (nach der Lesart des Modells eine Freigrenze: darüber keine kWh befreit) und aus erneuerbaren Energieträgern selbst erzeugte und selbst verbrauchte Energie (§ 2 Abs 1 Z 3 und 4); ist die Steuerschuld eines Jahres nicht höher als 50 Euro, wird die Abgabe nicht erhoben (§ 5 Abs 7). Das SKZG, auf das § 7 Abs 16 verweist, ist mit Ablauf des 31. 12. 2025 außer Kraft getreten; das Modell liest den Verweis als statisch (offene Frage).",
@@ -1225,7 +1233,8 @@
   "satz": "0,066 Euro je m³ Erdgas, für Wasserstoff 0,021 Euro je m³ (§ 5 Abs 2 und 4; Wasserstoff derzeit nicht anwendbar, siehe Anmerkung); für Vorgänge nach dem 30. 4. 2022 und vor dem 1. 1. 2025 0,01196 Euro je m³ beziehungsweise 0,0038 Euro (§ 8 Abs 6); ab 1. 1. 2025 wieder 0,066 Euro; keine Absenkung für Haushalte – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
-   "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+   "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "satz",
   "anmerkung": "Erdgas im Sinn des Gesetzes sind Erdgas der Unterposition 2711 21 00, Biogas und Wasserstoff (§ 2 Abs 1); die Anwendung auf Biogas und Wasserstoff ist nach § 8 Abs 5 und 8 und der Kundmachung BGBl. II Nr. 440/2019 bis zur Erfüllung beihilferechtlicher Verpflichtungen verschoben (im RIS wurde kein Beginn gefunden). Die Abgabe schuldet der Lieferer, der Netzbetreiber haftet (§ 4); befreit sind Herstellung, Transport und Speicherung von Erdgas und Transport und Verarbeitung von Mineralöl, eine Vergütung gibt es für andere Zwecke als Treibstoff und Verheizen und für die Stromerzeugung (§ 3). Eine Bagatellgrenze wie bei der Elektrizitätsabgabe kennt das Gesetz nicht.",
@@ -1362,7 +1371,8 @@
    "AustrianLawLean/NEHG/Preis.lean",
    "AustrianLawLean/NEHG/Inverkehrbringen.lean",
    "AustrianLawLean/NEHG/Entlastung.lean",
-   "AustrianLawLean/NEHG/Literpreis.lean"
+   "AustrianLawLean/NEHG/Literpreis.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "ausgabewert",
   "anmerkung": "Das Gesetz führt den nationalen Zertifikatehandel für Treibhausgasemissionen stufenweise ein (§ 1: Ziel; ab 2028 soll er in das EU ETS II überführt werden). Handelsteilnehmer ist, wer die Mineralölsteuer (oder Erdgas- und Kohleabgabe) schuldet (§ 3 Abs 1 Z 4), nicht der Tankkunde; die Kosten je Liter sind eine Rechnung des Modells (Ausgabewert mal Faktor), nicht Gesetzestext. Die Faktoren der Anlage 1 gelten dem Wortlaut nach nur für die Einführungsphase bis 2024; für ab 2025 verweist das Gesetz auf IPCC-Leitlinien (Anlage 3 ohne Faktoren). Entlastung der Land- und Forstwirtschaft nach § 25 für Gasöl (2025: 16,50 Cent je Liter; für 2026 und 2027 durch Verordnung festzulegen, im RIS steht dazu kein Betrag; die Regelung gilt nach der Kundmachung BGBl. I Nr. 102/2026 seit 6. 11. 2026). Ob die Zertifikatspflicht eine Abgabe im Sinn der BAO ist, wurde nicht geprüft; die FAG 2024 führt die Bepreisung unter den ausschließlichen Bundesabgaben.",
@@ -1392,7 +1402,8 @@
   "satz": "Zollsatz nach dem Zolltarif (Unionsrecht, im Modell Eingabe); für Waren in Sendungen bis 150 Euro vom 1. Juli 2026 bis 1. Juli 2028 ein Pauschalzoll von 3 Euro je Ware (Verordnung (EU) 2026/382, im Amtsblatt der EU gelesen, nicht im RIS), bis 30. Juni 2026 Zollfreiheit bis 150 Euro – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/Einfuhr/Zoll.lean",
-   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean"
+   "AustrianLawLean/Einfuhr/Einfuhrabgaben.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "zoll",
   "anmerkung": "Das Zollrecht umfasst die zollrechtlichen Vorschriften der Europäischen Union, das ZollR-DG und die darauf beruhenden Verordnungen (§ 1 Abs 2). Die Zollsätze selbst stehen im Unionsrecht (Zolltarif, Verordnung (EWG) Nr. 2658/87) und sind hier nicht erfasst; das Modell rechnet den Satz als Eingabe und die Wertgrenze von 150 Euro samt Pauschalzoll nach der Verordnung (EU) 2026/382 (im Amtsblatt gelesen); „je Ware“ als Zolltarifposition, der Sachwert und das Recht nach dem 1. Juli 2028 sind ausgewiesene Annahmen.",
@@ -1417,7 +1428,8 @@
   "satz": "Beispiele: Eingabe an Behörden im Privatinteresse 21 Euro (§ 14 TP 6 Abs 1), Beilagen 6 Euro je Bogen, höchstens 36 Euro je Beilage (TP 5 Abs 1), amtliche Abschriften 21 Euro je Bogen (TP 1 Abs 1 Z 1) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GebG/Reisedokumente.lean",
-   "AustrianLawLean/GebG/Eingaben.lean"
+   "AustrianLawLean/GebG/Eingaben.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "gebuehr_beispiele",
   "anmerkung": "Die Module behandeln die Gebühren für Reisedokumente (§ 14 TP 9, Modul Reisedokumente) sowie Eingaben (TP 6) und Beilagen (TP 5, Modul Eingaben; Gleichschriften nach TP 6 Abs 4 als Lesart). Die übrigen Tarifposten (zum Beispiel TP 1 Abschriften, TP 2 Zeugnisse) sind nicht modelliert.",
@@ -1688,7 +1700,8 @@
   "satz": null,
   "module": [
    "AustrianLawLean/BStMG/Vignette.lean",
-   "AustrianLawLean/BStMG/Mautschuldner.lean"
+   "AustrianLawLean/BStMG/Mautschuldner.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "jahresvignette",
   "anmerkung": "Die Benützung von Mautstrecken mit mehrspurigen Kraftfahrzeugen über 3,5 Tonnen unterliegt der fahrleistungsabhängigen Maut (§ 6); für leichtere Fahrzeuge gilt die zeitabhängige Maut (Vignette). Die FAG 2024 nennt eine „Straßenbenützungsabgabe“ (§ 9 Z 2); ob die Maut darunter fällt, wurde nicht entschieden. Der VfGH hat die fahrleistungsabhängige Maut als privatrechtliches Entgelt für die Benützung bestimmter Straßen beurteilt, nicht als Abgabe im Sinn des F-VG 1948 (VfGH G 26/05, Beschluss vom 13. 10. 2005); für die Vignette ist das nicht entschieden.",
@@ -1752,7 +1765,8 @@
   "module": [
    "AustrianLawLean/ORFBeitrG/Beitragspflicht.lean",
    "AustrianLawLean/ORFBeitrG/Befreiung.lean",
-   "AustrianLawLean/ORFBeitrG/Verfahren.lean"
+   "AustrianLawLean/ORFBeitrG/Verfahren.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "beitragMonat",
   "anmerkung": "Beitragspflichtig ist jede im Inland gelegene Adresse, an der mindestens eine volljährige Person mit Hauptwohnsitz gemeldet ist (§ 3 Abs 1); für Betriebsstätten gilt § 4. Die Höhe steht in § 31 ORF-G (laut Modul). Der ORF-Beitrag ist nach dem VfGH keine Abgabe im finanzverfassungsrechtlichen Sinn, weil die Ertragssphäre einer Gebietskörperschaft nicht berührt wird (VfGH E 4624/2024, 24. 6. 2025).",
@@ -2449,7 +2463,8 @@
   ],
   "satz": "2,60 Euro je Nächtigung seit 1. 11. 2026 (Kundmachung der Landesregierung nach § 48 Abs 3, LGBl. Nr. 63/2026); im Gesetzestext steht in § 48 Abs 1 noch 2,40 Euro – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "ooe_kundmachung",
   "anmerkung": "Das Land erhebt die Abgabe auf die Nächtigung in einer Gästeunterkunft (§ 47 Abs 1). Im Modell befreit sind Gäste bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden; der Satz kann durch Kundmachung bis zum Dreifachen erhöht werden (AP 125, `AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`).",
@@ -2611,7 +2626,8 @@
   "satz": "Steuermessbetrag (Steuermesszahl mal Einheitswert) mal Hebesatz; die Gemeinden dürfen den Hebesatz bis zu 500 % festsetzen (FAG 2024 § 17 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GrStG/Steuer.lean",
-   "AustrianLawLean/GrStG/Befreiung.lean"
+   "AustrianLawLean/GrStG/Befreiung.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grundsteuer",
   "anmerkung": "Der Grundsteuer unterliegt der inländische Grundbesitz (§ 1 Abs 1). Das Gesetz ist ein Bundesgesetz, der Ertrag steht den Gemeinden zu.",
@@ -2661,7 +2677,8 @@
   ],
   "satz": "Höchstbetrag 72,67 Euro je Kalenderjahr für einen Hund, 109 Euro für den zweiten und jeden weiteren Hund (§ 3, Fassung bis 31. 12. 2026); ab 1. 1. 2027 Höchstbetrag 120 Euro und 160 Euro, für hundeführscheinpflichtige Hunde das Doppelte (§ 3 Abs 1 in der kundgemachten Fassung, LWI40018012) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/HAG/Hundeabgabe.lean"
+   "AustrianLawLean/HAG/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "hoechstbetrag",
   "anmerkung": "Das Wiener Gesetz betrifft Wachhunde und Hunde, die in Ausübung eines Berufes oder Erwerbes gehalten werden (§ 1). Für andere Hunde ermächtigt § 17 Abs 3 Z 2 FAG 2024 die Gemeinden; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
@@ -2681,7 +2698,8 @@
   ],
   "satz": null,
   "module": [
-   "AustrianLawLean/WrParkG/Parkometer.lean"
+   "AustrianLawLean/WrParkG/Parkometer.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "abgabeCent",
   "anmerkung": "Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960. Die Ermächtigung der Gemeinden folgt aus FAG 2024 § 17 Abs 3 Z 5; Regelungen anderer Länder sind hier nicht einzeln erfasst.",
@@ -2777,7 +2795,8 @@
   ],
   "satz": "Die Wasserbezugsgebühr ist Kubikmeter mal Gebühr je Kubikmeter; der mutmaßliche Jahresertrag darf das doppelte Jahreserfordernis nicht übersteigen (§ 20 Abs 2); die Ermächtigung ist nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 20 Abs 3); den Betrag je Kubikmeter setzt der Gemeinderat fest, die Verordnung wurde nicht gefunden – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Wasser.lean"
+   "AustrianLawLean/GemeindeAbg/Wasser.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "wasser_gebuehr_doppeltes_erfordernis",
   "anmerkung": "Die Gebühr wird nach Wahl der Behörde jährlich, vierteljährlich oder monatlich ermittelt (§ 23 Abs 1). Die FAG 2024 nennt allgemein Gebühren für die Benützung von Gemeindeeinrichtungen (§ 16 Abs 1 Z 16).",
@@ -2823,7 +2842,8 @@
   ],
   "satz": "Jahresertrag höchstens das doppelte Jahreserfordernis (§ 34 Abs 1); die Ermächtigung ist nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (§ 34 Abs 2); Jahresabgabe im Umleersystem aus Behälterzahl, Entleerungen, Grundbetrag und Fassungsvermögen in m³, 120-Liter-Behälter als 110 Liter, 240-Liter-Behälter als 220 Liter (§ 36 Abs 1); Grundbetrag durch Verordnung des Gemeinderates – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "wien_fiktiv",
   "anmerkung": "Die Verordnung mit dem Grundbetrag wurde im RIS nicht gefunden.",
@@ -3085,7 +3105,8 @@
   ],
   "satz": "4,50 Euro pro Person und Tag der entgeltlichen Beherbergung (§ 21 Abs 1; seit 1. 2. 2026, davor 2,50 Euro); der Betrag ist wertgesichert (§ 21 Abs 3), ein Tarifblatt wurde nicht gefunden – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "satz",
   "anmerkung": "Abgabepflichtig sind Gäste, die im Gemeindegebiet gegen Entgelt beherbergt werden oder in Wohnmobilen oder Wohnwägen auf für den ruhenden Verkehr bestimmten Flächen über Nacht bleiben (§ 20 Abs 3); Befreiungen in § 20 Abs 4 (im Modell: Kinder und Jugendliche, die das 18. Lebensjahr noch nicht vollendet haben, Lesart des Wortlauts „bis zum vollendeten 18. Lebensjahr“).",
@@ -3460,7 +3481,8 @@
   ],
   "satz": "Nutzhunde mindestens 7,20 und höchstens 14,50 Euro im Jahr, andere Hunde mindestens 14,50 Euro im Jahr; den genauen Betrag setzt der Gemeinderat fest (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Die Abgabe trifft das Halten von Hunden; die Gemeinden schreiben sie auf Grund bundesgesetzlicher Ermächtigung durch Verordnung aus (§ 1 Abs 1). Im Jahr des Erwerbs wird anteilig ab dem nächsten Monatsersten abgerechnet (Modul).",
@@ -3561,7 +3583,8 @@
   ],
   "satz": "Beiträge des Verbandes nach Tarifverordnung (§ 64 Abs 1), Grundbeitrag und Entsorgungsbeitrag (§ 64 Abs 2); der mutmaßliche Jahresertrag darf das jährliche Erfordernis nicht übersteigen, die Tarifeinnahmen nicht die Kosten bei sparsamer Führung (§ 64 Abs 3 und 7); für Gemeindeeinrichtungen darf das Entgelt die bundesgesetzliche Höchstgrenze der Gebühr nicht übersteigen (§ 66) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Im Burgenland setzt der Verband die Beiträge fest, die Gemeinde nur Gebühren für Sammelstellen und Behandlungsanlagen; keine Abfallgebühr der Gemeinde im Sinn der anderen Länder.",
@@ -3586,7 +3609,8 @@
   ],
   "satz": "Die Höhe setzt der Gemeinderat durch Verordnung fest (§ 2); eine Höchstgrenze nennt der gelesene Wortlaut nicht – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden erheben eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1); die Höhe setzt der Gemeinderat durch Verordnung fest (§ 2).",
@@ -3611,7 +3635,8 @@
   ],
   "satz": "Aufenthaltsabgabe 3,60 Euro und Infrastruktur- und Mobilitätsbeitrag 0,90 Euro je Aufenthaltstag oder Nächtigung (§ 4 Abs 1); abweichende Sätze stehen im selben Absatz; das K-AAG ist am 1. 11. 2026 in Kraft getreten (§ 14 Abs 1), die erste Indexanpassung nach § 4 Abs 4 ist erstmals im ersten Quartal 2028 anzuwenden (§ 14 Abs 2), bis dahin gilt der Betrag im Gesetz – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "kaernten_satz",
   "anmerkung": "Die Abgabe wird für den Aufenthalt in Unterkünften im Rahmen des Tourismus erhoben und ist eine gemeinschaftliche Landesabgabe (§ 1 Abs 1 und 2); Befreiungen in § 3 (im Modell: Gäste bis zum Ende des Kalenderjahres, in dem sie das 16. Lebensjahr vollenden, sind befreit).",
@@ -3866,7 +3891,8 @@
   ],
   "satz": "für gewöhnliche Hunde ist die Höhe nicht begrenzt (§ 5 Abs 1); für Wachhunde und beruflich oder erwerblich gehaltene Hunde höchstens 58 Euro jährlich je Hund (§ 5 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Die Gemeinden schreiben auf Grund bundesgesetzlicher Ermächtigung durch Verordnung Abgaben für das Halten von Hunden aus (§ 1 Abs 1). Die frühere Fassung dieser Zeile nannte nur die 58 Euro; sie gelten nicht für gewöhnliche Hunde.",
@@ -3916,7 +3942,8 @@
   ],
   "satz": "Parkgebühr außerhalb von Kurzparkzonen höchstens 0,90 Euro für jede angefangene halbe Stunde (§ 4 Abs 1), Pauschalgebühr höchstens 50 Euro je Monat; für die Kurzparkzonengebühr nach § 1 nennt der gelesene Wortlaut keine Höchstgrenze – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1). Die frühere Fassung dieser Zeile ordnete die 0,90 Euro der Kurzparkzonengebühr zu; die Höchstgrenze steht in § 4 für die Parkgebühr nach § 2 (außerhalb von Kurzparkzonen).",
@@ -3941,7 +3968,8 @@
   ],
   "satz": "Gebühren umfassen den Aufwand der Entsorgung (§ 56 Abs 1); bei geteilter Gebühr muss die Entsorgungsgebühr mindestens 50 vH des gesamten jährlichen Aufkommens an Abfallgebühren ausmachen (§ 56 Abs 3); einen Faktor wie „doppeltes Jahreserfordernis“ nennt § 56 nicht – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Das Gesetz regelt die Ausschreibung von Abfallgebühren zur Deckung des Aufwandes der Bewirtschaftung der Abfälle (§ 1 Abs 1); die Gebühren umfassen den Aufwand für Entsorgung und Umweltberatung (§ 56 Abs 1). Beträge setzen die Gemeinden fest und wurden nicht gelesen. Bei mindestens drei Monaten Leerstand nach dem dritten Monat nur Bereitstellungsgebühr, wenn nicht nach der Masse bemessen wird (§ 56 Abs 4).",
@@ -4026,7 +4054,8 @@
   ],
   "satz": "Beitrag aus Bewertungseinheiten mal Beitragssatz (§ 12 Abs 1); für den Beitragssatz nennt § 13 keinen Höchstbetrag; bei geteilter Gebühr muss die Benützungsgebühr mindestens 50 vH des Aufkommens an Wasserbezugsgebühren ausmachen (§ 24 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Wasser.lean"
+   "AustrianLawLean/GemeindeAbg/Wasser.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "ktn_kein_deckel",
   "anmerkung": "Anders als beim Kanal (3.500 Euro je Bewertungseinheit) steht beim Wasser kein Eurohöchstbetrag im gelesenen Wortlaut.",
@@ -4086,7 +4115,8 @@
   ],
   "satz": "pro Person und Nächtigung für Kurortgemeinden 3,00 Euro, für Nicht-Kurortgemeinden 2,60 Euro (§ 15 Abs 1); die Beträge verändern sich jährlich mit dem Verbraucherpreisindex 2020, erstmals mit Beginn des Jahres 2026, und die Landesregierung macht den valorisierten Betrag im Landesgesetzblatt kund (§ 15 Abs 2); die Kundmachungen im Landesgesetzblatt nennen für 2026 3,00 Euro und 2,60 Euro (LGBl. Nr. 66/2025) und für 2027 3,10 Euro und 2,70 Euro (LGBl. Nr. 40/2026), das sind dieselben Beträge wie im konsolidierten Gesetzestext des RIS (§ 15 Abs 1 in der Fassung bis 31. 12. 2026 und ab 1. 1. 2027; die Stammfassung nannte 2,90 und 2,50 Euro); die Landesregierung kann den Betrag bis zum Doppelten erhöhen (Modell: Erhöhungsfaktor 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "noe_kundmachung_gleich_gesetz",
   "anmerkung": "Der Abgabenpflicht unterliegen Personen, die in Gästeunterkünften nächtigen, sofern sie in der Gemeinde nicht ihren Hauptwohnsitz haben (§ 13 Abs 1). Die Erträge aus der Nächtigungstaxe sind für touristische Zwecke zu verwenden (§ 8 Abs 1). Die Verordnung über die Wertsicherung der Nächtigungstaxe (LGBl. Nr. 60/2015, zuletzt geändert durch LGBl. Nr. 30/2018; RIS LNO40034594) nennt andere Beträge nach Ortsklassen (2,40 bis 0,50 Euro); sie stammt aus der Zeit des NÖ Tourismusgesetzes 2010 und wird hier nicht mehr als Satz genannt, weil das Gesetz 2023 die Beträge selbst bestimmt. Der Interessentenbeitrag nach dem NÖ Tourismusgesetz 2010 war für 2023 nicht zu entrichten (§ 27 Abs 1); mit dem NÖ Tourismusgesetz 2023 (in Kraft seit 1. 1. 2024) ist er abgeschafft, das Gesetz 2010 trat außer Kraft (§ 28 Abs 1): Niederösterreich hat keinen Pflichtbeitrag der Unternehmen (`AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean`, `kein_pflichtbeitrag`).",
@@ -4226,7 +4256,8 @@
   ],
   "satz": "Nutzhunde höchstens 6,54 Euro jährlich je Hund; Hunde mit erhöhtem Gefährdungspotential und auffällige Hunde mindestens das Zehnfache, alle übrigen Hunde mindestens das Doppelte des für Nutzhunde festgesetzten Betrags (§§ 2, 5, 6); ein Höchstbetrag für übrige Hunde steht im Wortlaut nicht – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Die Abgabe trifft das Halten von Hunden, die nicht als Wachhunde, Blindenführerhunde oder beruflich oder erwerblich (Nutzhunde) gehalten werden; sie wird auf Grund bundesgesetzlicher Ermächtigung durch Verordnung des Gemeinderates erhoben (§ 1 Abs 1).",
@@ -4276,7 +4307,8 @@
   ],
   "satz": "Parkabgabe außerhalb von Kurzparkzonen höchstens 2 Euro pro Stunde (§ 4 Abs 1); für die Kurzparkzonenabgabe nennt der Absatz keine Grenze – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden erheben auf Grund bundesgesetzlicher Ermächtigung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen nach § 25 StVO 1960; sie können auch das Parken mehrspuriger Kraftfahrzeuge auf Straßen darüber hinaus erfassen (§ 1 Abs 1 und 2).",
@@ -4326,7 +4358,8 @@
   ],
   "satz": "Einheitssatz der Wasseranschlussabgabe höchstens 5 vH der Baukosten je Meter (§ 6 Abs 5); Bereitstellungsbetrag mindestens 1,80 Euro je m³/h, Ertrag höchstens 50 vH des Jahresaufwandes (§ 9 Abs 2); Ertrag aus Abgaben und Gebühren zusammen höchstens der doppelte Jahresaufwand (§ 10 Abs 5) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Wasser.lean"
+   "AustrianLawLean/GemeindeAbg/Wasser.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "noe_grenze",
   "anmerkung": "Die Gemeinden sind ermächtigt, Wasserversorgungsabgaben (Wasseranschlussabgabe, Ergänzungsabgabe, Sonderabgabe) anlässlich des Anschlusses zu erheben (§ 5 Abs 1); für den Wasserbezug ist eine Wasserbezugsgebühr zu entrichten (§ 10 Abs 1). Beträge wurden nicht gelesen. Modell: Berechnungsfläche mit Geschoßfaktor bei Wohngebäuden, bei anderen Gebäuden verdoppelte halbe bebaute Fläche (§ 6 Abs 3).",
@@ -4351,7 +4384,8 @@
   ],
   "satz": "Jahresertrag der Abfallwirtschaftsgebühr und Erträgnisse aus Erfassung und Behandlung höchstens der doppelte Jahresaufwand (§ 24 Abs 3); Behandlungsanteil mit Tonnen aus Grundgebühr mal Behälter mal Abfuhren, mit Säcken aus Grundgebühr mal Säcken (§ 24 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "noe_behandlungsanteil",
   "anmerkung": "Daneben ermächtigt § 23 Abs 1 Z 2 zu einer Abfallwirtschaftsabgabe (nicht modelliert).",
@@ -4586,7 +4620,8 @@
   ],
   "satz": "Abfallgebühr aus Abfallsammlungs-, Abfallwirtschafts- und Abfallbehandlungsbeitrag (§ 18 Abs 1); das Landesgesetz nennt keinen Faktor, die Abfallgebührenordnung verweist auf § 17 FAG 2017 in der Fassung 2021 (§ 18 Abs 9) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Der Verweis auf das FAG 2017 ist veraltet; die Ermächtigung steht heute in § 17 Abs 3 Z 4 FAG 2024.",
@@ -4656,7 +4691,8 @@
   ],
   "satz": "Die Höhe der Parkgebühr pro Zeiteinheit steht in der Verordnung des Gemeinderates (§ 1 Abs 3 Z 1); § 3 Abs 1 begrenzt die Gebühr nur für Fahrzeuge des Bundes, einer anderen Gebietskörperschaft oder eines Gemeindeverbandes (ausgenommen Personenkraftwagen) auf nicht weniger als 20 Cent und nicht mehr als 1 Euro je angefangene halbe Stunde; die Landesregierung kann dieses Ausmaß nach dem Verbraucherpreisindex 2015 durch Verordnung ändern (§ 3 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung des Gemeinderates eine Abgabe (Parkgebühr) für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1). Das Gesetz regelt die Abgabe nur in Kurzparkzonen; § 5 Abs 1 nimmt die Fahrzeuge der Gebietskörperschaften nicht aus, § 17 Abs 3 Z 5 FAG 2024 nimmt sie aus (Spannung, nicht geklärt).",
@@ -4681,7 +4717,8 @@
   ],
   "satz": "für Wachhunde und für Hunde, die zur Ausübung eines Berufs oder Erwerbs notwendig sind, höchstens 30 Euro (§ 16 Abs 2); für gewöhnliche Hunde nennt der Wortlaut keine Höchstgrenze; den Betrag setzt der Gemeinderat fest (§ 16 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Auf Grund des § 8 Abs 5 und 6 F-VG 1948 und des § 17 Abs 3 Z 2 FAG 2024 werden die Gemeinden ermächtigt, eine Abgabe für das Halten von Hunden zu erheben (§ 15 Abs 1).",
@@ -4731,7 +4768,8 @@
   ],
   "satz": "Die allgemeine Nächtigungsabgabe setzen die Tourismusverbände oder die Bürgermeisterin oder der Bürgermeister durch Verordnung fest (§ 5 Abs 1); das Gesetz gibt je Nächtigung Obergrenzen vor (§ 5 Abs 2): in Gemeinden ohne Tourismusverband oder mit Tourismusverband der Ortsklasse C 3,00 Euro, in Ortsklasse B oder A 4,00 Euro bis 30. 9. 2026, ab 1. 10. 2026 3,50 Euro bzw. 5,00 Euro; die Verordnung LGBl. Nr. 83/2023 (§ 1, seit 1. 12. 2023, im RIS noch in der geltenden Fassung) nennt 1,95 Euro bzw. 2,65 Euro, das waren die gegenüber dem Gesetzestext bis 30. 11. 2023 (1,80 und 2,45 Euro) angehobenen Beträge und liegen unter dem heutigen Gesetzeswert; ob die nicht aufgehobene Verordnung daneben noch etwas bestimmt (§ 5 Abs 6), ist nicht geklärt; dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (§ 5a), ab 1. 5. 2027 1,10 Euro, und der Gemeindesatz darf nicht unter 20 vH des Höchstbetrags liegen – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "salzburg_verordnung_unter_gesetz",
   "anmerkung": "Das Land erhebt im Landesgebiet eine allgemeine Nächtigungsabgabe samt Mobilitätsbeitrag und eine besondere Nächtigungsabgabe (§ 1 Abs 1); in den Kurbezirken von Bad Gastein und Bad Hofgastein überdies eine Abgabe zur Erhaltung des Forschungsinstituts (§ 1 Abs 2). Die Höchstbeträge stehen im Gesetz (§ 5 Abs 2); die Verordnung über die Höhe der Beträge (LGBl. Nr. 83/2023, RIS LSB40027625) nennt niedrigere Beträge.",
@@ -4951,7 +4989,8 @@
   ],
   "satz": "außerhalb von Kurzparkzonen höchstens 0,70 Euro für jede halbe Stunde, Tagespauschale höchstens das Zwölffache (§ 1 Abs 3); für Kurzparkzonen nennt der gelesene Wortlaut keine Grenze – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden einschließlich der Stadt Salzburg sind ermächtigt, eine Abgabe (Parkgebühr) für das Abstellen von mehrspurigen Kraftfahrzeugen auf öffentlichen Straßen auszuschreiben (§ 1 Abs 1). Die Gemeinde setzt den Betrag in der Verordnung fest (Eingabe im Modell).",
@@ -4997,7 +5036,8 @@
   "satz": "Höchstmaß nach der bundesgesetzlichen Ermächtigung (Kosten für Erhaltung, Betrieb, Verzinsung und Tilgung, § 2 Abs 2); das Gesetz nennt den Faktor nicht; Wasseranschlussgebühr als Pauschsatz (§ 6 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Kanal.lean",
-   "AustrianLawLean/GemeindeAbg/Wasser.lean"
+   "AustrianLawLean/GemeindeAbg/Wasser.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "gebuehr_doppeltes_erfordernis",
   "anmerkung": "Das Gesetz regelt die Erhebung von Gebühren für die Benützung von Gemeindeeinrichtungen zur Trinkwasserversorgung und Abwasserbeseitigung (§ 1 Abs 1); die Gemeindevertretung setzt die Gebühren in einem Tarif fest (§ 2 Abs 1). Beträge wurden nicht gelesen.",
@@ -5047,7 +5087,8 @@
   ],
   "satz": "Aufkommen höchstens das Jahreserfordernis, soweit die bundesgesetzliche Ermächtigung es erlaubt (§ 19 Abs 3); bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 % des Jahreserfordernisses (§ 19 Abs 4); wer von der Teilnahme befreit ist, zahlt mindestens 20 und höchstens 40 vH der Gebühr (§ 19 Abs 7) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "sbg_befreite",
   "anmerkung": "Das Gesetz nennt den Faktor nicht, sondern verweist auf die bundesgesetzliche Ermächtigung.",
@@ -5113,7 +5154,8 @@
   ],
   "satz": "50 Euro jährlich für den ersten Hund, 90 Euro für den zweiten und 120 Euro für jeden weiteren Hund (§ 3 Abs 1; konsolidierte Fassung der Ordnung vom 15. 12. 2021) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "salzburg_vorarlberg_nicht_gefunden",
   "anmerkung": "Ein Landesgesetz über die Hundeabgabe in Salzburg wurde nicht gefunden (nicht: gibt es nicht); die Stadt stützt sich auf die Ermächtigung des FAG 2024 und regelt Höhe und Befreiungen selbst. Gelesen ist nur die Ordnung der Stadt Salzburg; für andere Salzburger Gemeinden und für Vorarlberg (Gemeinderecht-Suche lieferte einen Serverfehler) wurde nichts ausgewertet.",
@@ -5148,7 +5190,8 @@
   ],
   "satz": "pro Person und Nächtigung 1,70 Euro in Schutzhäusern und Schutzhütten, 2,20 Euro auf Camping-, Wohnwagen-, Wohnmobil- und Mobilheimplätzen, 2,80 Euro in allen sonstigen Beherbergungsbetrieben (Verordnung LGBl. Nr. 75/2026, § 1 Abs 1, anzuwenden auf alle Unterkunftnahmen ab 1. 12. 2026, § 2 Z 1); im Gesetz stehen in § 4 Abs 1 noch 1,50, 2 und 2,50 Euro; für dauernd abgestellte mobile Unterkünfte nennt § 4 Abs 2a des Gesetzes 120 Euro jährlich, die Verordnung ab 1. 1. 2027 132,20 Euro (§ 1 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "stmk_verordnung_ueber_gesetz",
   "anmerkung": "Die Abgabe ist eine gemeinschaftliche Landesabgabe im Sinn des § 6 Z 4 lit a F-VG 1948 (§ 1). Die Verordnung nach § 4 Abs 4 setzt die Höhe fest; ihr Abs 2 tritt erst mit 1. 1. 2027 in Kraft (§ 2 Z 2).",
@@ -5348,7 +5391,8 @@
   ],
   "satz": "für den ersten Hund mindestens 60 und höchstens 100 Euro jährlich, für weitere Hunde gestaffelt, der Mindestbetrag darf unterschritten, der Höchstbetrag nicht überschritten werden; Wach-, Nutz- und Jagdhunde höchstens 30 Euro (§§ 2, 5, 6, 9); 50 % Ermäßigung mit Begleithundeprüfung, doppelter Satz ohne Hundekundenachweis – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Die Gemeinden schreiben auf Grund finanzausgleichsgesetzlicher Ermächtigung mit Verordnung Abgaben für das Halten von Hunden aus und sind darüber hinaus ermächtigt, auch Wach- und Nutzhunde zu erfassen (§ 1 Abs 1 und 2).",
@@ -5398,7 +5442,8 @@
   ],
   "satz": "für gebührenpflichtige Parkplätze außerhalb von Kurzparkzonen je halbe Stunde bis zum Ausmaß von 1,60 Euro, durch Verordnung festzusetzen (§ 3 Abs 1); für Kurzparkzonen nennt der gelesene Wortlaut keine Höchstgrenze – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden sind ermächtigt, durch Verordnung eine Abgabe für das Abstellen mehrspuriger Kraftfahrzeuge in Kurzparkzonen auszuschreiben (§ 1 Abs 1). Die 1,60 Euro stehen in § 3 für die gebührenpflichtigen Parkplätze nach § 1 Abs 2, nicht für die Kurzparkzonen nach § 1 Abs 1 (die frühere Fassung dieser Zeile bezog sie auf Kurzparkzonen).",
@@ -5488,7 +5533,8 @@
   ],
   "satz": "Grundgebühr und variable Gebühr (§ 13 Abs 4); der voraussichtliche Jahresertrag darf das doppelte Jahreserfordernis nicht übersteigen (§ 13 Abs 5) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Sonderleistungen bei der Abholung können mit einem Kostenersatz verrechnet werden (§ 13 Abs 4).",
@@ -5558,7 +5604,8 @@
   ],
   "satz": "2,60 Euro je Person und Nächtigung in Beherbergungsbetrieben (§ 6 Abs 1); die Landesregierung kann für das Gebiet eines Tourismusverbandes durch Verordnung höchstens fünf Euro festsetzen (§ 6 Abs 2) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "tirol_satz",
   "anmerkung": "Zur Förderung des Tourismus in Tirol wird eine Aufenthaltsabgabe erhoben (§ 1 Abs 1). Im Modell befreit sind Gäste bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden; die Verordnungen der Landesregierung für einzelne Tourismusverbände wurden nicht gelesen.",
@@ -5723,7 +5770,8 @@
   ],
   "satz": "bis 45 Euro jährlich je Hund (§ 4), nur für Wach- und Berufshunde; für den Familienhund regelt das Landesgesetz nichts – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "grenze",
   "anmerkung": "Die Gemeinden sind ermächtigt, für das Halten von Wachhunden und von Hunden, die in Ausübung eines Berufes oder Erwerbes gehalten werden, eine Abgabe zu erheben (§ 1 Abs 1).",
@@ -5773,7 +5821,8 @@
   ],
   "satz": "höchstens 1,1 Euro je angefangene halbe Stunde des Abstellens (§ 5 Abs 1), soweit die weiteren Absätze nichts anderes bestimmen – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Das Gesetz gilt für Abgaben für das Abstellen mehrspuriger Kraftfahrzeuge auf öffentlichen Straßen für die Parkraumbewirtschaftung, ausgenommen in Kurzparkzonen nach § 25 StVO 1960 (§ 1 Abs 1).",
@@ -5918,7 +5967,8 @@
   ],
   "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2); Grundgebühr und weitere Gebühr (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Die Gemeinden sind ermächtigt, zur Deckung des Aufwandes für die Entsorgung von Abfällen und die Abfallberatung Abfallgebühren zu erheben (§ 1); die Gemeinde setzt sie durch Verordnung fest (§ 2 Abs 1).",
@@ -5948,7 +5998,8 @@
   ],
   "satz": "feststehender Betrag je Nächtigung, höchstens 3,80 Euro; der Höchstbetrag ändert sich ab 2018 jährlich mit dem Lebenshaltungskostenindex (Basis 2015), die Landesregierung verlautbart ihn im Amtsblatt (§ 16 Abs 3); der verlautbarte Wert wurde nicht gefunden – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "vorarlberg_hoechstsatz",
   "anmerkung": "Abgabepflichtig sind alle Gäste, die im Gemeindegebiet nächtigen; befreit sind unter anderem Personen, die das 14. Lebensjahr noch nicht vollendet haben (§ 14, im Modell: Lesart „noch nicht 14 Jahre alt“). Der Unterkunftsgeber hebt die Gästetaxe ein und haftet (§ 17 Abs 2).",
@@ -6158,7 +6209,8 @@
   ],
   "satz": "auf Verkehrsflächen, die keine Kurzparkzonen sind, für jede angefangene Stunde mindestens 1 Euro und höchstens 2,70 Euro (§ 4 Abs 2; davor mindestens 0,70 und höchstens 2 Euro, nach der Novelle LGBl. Nr. 79/2025 nur für die Tage bis 31. 12. 2025 gemäß § 9 mindestens 0,90 und höchstens 2,50 Euro) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean"
+   "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "rahmen",
   "anmerkung": "Die Gemeinden sind ermächtigt, für das Abstellen mehrspuriger Kraftfahrzeuge auf Straßen mit öffentlichem Verkehr eine Abgabe zu erheben (§ 1 Abs 1). Die Beträge von 1 bis 2,70 Euro gelten seit 1. 1. 2026; eine Verlautbarung der Indexanpassung wurde nicht gefunden.",
@@ -6178,7 +6230,8 @@
   ],
   "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 17 Abs 2); Erlöse aus der Verwertung und Beiträge Dritter sind zu berücksichtigen; Grundgebühr nach Volumen oder Masse, mengenabhängige Gebühr (§ 17 Abs 3) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/GemeindeAbg/Abfall.lean"
+   "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "faktor_nicht_ueberall",
   "anmerkung": "Das Ausmaß der Abfallgebühr ist durch Verordnung tarifmäßig festzusetzen (§ 17 Abs 1).",
@@ -6274,7 +6327,8 @@
   ],
   "satz": "5 vH der Bemessungsgrundlage je Aufenthalt (§ 14), ab 1. 7. 2027 8 vH (§ 14 in der Fassung ab 1. 7. 2027); Bemessungsgrundlage ist das Entgelt für den Aufenthalt ohne Umsatzsteuer und ohne das Frühstücksentgelt im ortsüblichen Ausmaß (§ 12) – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean"
+   "AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean",
+   "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
   "satzname": "wien_satz_stichtag",
   "anmerkung": "Alle Gäste, die im Gebiet der Stadt Wien in einer Unterkunft gegen Entgelt Aufenthalt nehmen, haben die Ortstaxe zu entrichten (§ 11 Abs 1); die Unterkunftgeber heben sie ein und führen sie an den Magistrat ab (§ 13 Abs 1). Eine Altersbefreiung kennt das gelesene Gesetz nicht: Kinder zahlen mit; befreit sind nur Minderjährige zum Schulbesuch, zur Berufsausbildung und in Jugendherbergen, Studierende und Personen mit mehr als drei Monaten Aufenthalt (§ 11 Abs 3) (`AustrianLawLean/TourismusAbg/Naechtigungsabgabe.lean`, `wien_keine_altersbefreiung`). Einen Pflichtbeitrag der Unternehmen enthält das gelesene Gesetz nicht (§ 10: Der Verband wird auch aus der Ortstaxe finanziert).",

@@ -824,3 +824,7 @@ import AustrianLawLean.GemeindeAbg.Gemeindegrundbenuetzung
 import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
 import AustrianLawLean.LFAbgabe.Betriebe
 import AustrianLawLean.LandesAbg.Windkraft
+import AustrianLawLean.Abgaben.Lebenslage
+import AustrianLawLean.Faelle.Abgabenjahr
+import AustrianLawLean.Fragen.Abschluss2
+import AustrianLawLean.Pruefungen.Abgabenliste
