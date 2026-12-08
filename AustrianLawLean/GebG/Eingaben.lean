@@ -72,6 +72,10 @@ Abfrage `ris.py judikatur "GebG 1957 §14 TP6" --gericht Vwgh --anzahl 20 --text
   Bundesverwaltungsgericht ausgedehnt worden; für Eingaben an die Verwaltungsgerichte gilt die Befreiung nach Abs 5 Z 1 nicht
   (Abs 5 Z 1 lit b); das Modell behandelt sie deshalb nicht (Nicht modelliert).
 
+## Anwendungsdatum
+
+Die Tarifposten 5 und 6 in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (die Beträge 21 und 6 Euro, 36 Euro je Beilage, 70 und 163 Euro) gelten ab 1. Juli 2025 und sind auf Eingaben und Ansuchen anzuwenden, die nach dem 30. Juni 2025 gestellt werden, und auf Beilagen, die nach dem 30. Juni 2025 eingebracht werden (§ 37 Abs 52 GebG, Z 1 und 2). Bis 30. Juni 2025 galten 14,30 Euro (Abs 1), 47,30 Euro (Abs 2), 3,90 Euro je Bogen und höchstens 21,80 Euro je Beilage (Fassung mit `--datum 2025-06-30` abgefragt). Das Modul rechnet nur mit den heutigen Beträgen und hat keinen Zeitparameter; für Eingaben vor dem 1. Juli 2025 sind die Ergebnisse nicht gültig. Die Tarifpost 6 Abs 3 lit d gilt für Ansuchen nach dem 30. September 2023 (§ 37 Abs 47 Z 1).
+
 ## Modellannahmen
 
 * Beträge in ganzen Euro. Die Eingabengebühr ist eine feste Gebühr (§ 3 Abs 1 GebG), ohne Rundung.
@@ -102,7 +106,7 @@ Abfrage `ris.py judikatur "GebG 1957 §14 TP6" --gericht Vwgh --anzahl 20 --text
 ## Nicht modelliert
 
 * Eingaben an Gerichte (Abs 5 Z 1 lit a) und an die Verwaltungsgerichte (Pauschalgebühren nach der
-  Verordnung des Bundesministers für Finanzen, BuLVwG-EGebV 2015; nicht gelesen), die übrigen Ausnahmen des Abs 5 (Z 1, 3, 5, 6,
+  VwG-Eingabengebührverordnung, BGBl. II Nr. 387/2014, § 2: 50 Euro für Beschwerden und verfahrenseinleitende Anträge, 25 Euro für Vorlageanträge, Anträge auf Verfahrenshilfe und gesonderte Anträge auf aufschiebende Wirkung; Stand der Verordnung 8. 12. 2026), die übrigen Ausnahmen des Abs 5 (Z 1, 3, 5, 6,
   8 bis 13, 15, 16, 18 bis 24, 26 und 29), die Beilagenbefreiung nach Tarifpost 5 Abs 3 Z 4, die Gebührenbefreiungen des § 2
   und der Folgebestimmungen, die Gebührenschuld nach § 11 und die Entrichtung nach § 13 Abs 4, die Gebührenerhöhung nach § 9.
 * Die gemeinsame Gebühr bei mehreren Antragstellern (§ 13 Abs 2: ungeteilte Hand).

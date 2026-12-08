@@ -893,7 +893,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Rechtsprechung über alle Seiten). Noch nicht kundgemacht: Verordnung „Aufwertung und Anpassung 2027“
   (dann AP 106 nachziehen, #114). Neues Gesetz WiEReG 2027 ab 10. 7. 2027 (Modul `WiEReG/Eigentuemer.lean`
   gilt nur bis 9. 7. 2027).
-- Als Nächstes: Ring 11 (AP 114 bis AP 129, Steuern und Abgaben: die Lücken der Seite „Steuern und Abgaben“ schließen), AP 114 bis AP 123 sind erledigt, als Nächstes AP 124 (Bundesgebühren und -abgaben). AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` ist als `vignette-v1.0` getaggt (aiXiv-Upload später durch Harald). AP 104 und AP 111 sind erledigt und reviewt.
+- Als Nächstes: Ring 11 (AP 114 bis AP 129, Steuern und Abgaben: die Lücken der Seite „Steuern und Abgaben“ schließen), AP 114 bis AP 124 sind erledigt, als Nächstes AP 125 (Tourismusabgaben der Länder). AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` ist als `vignette-v1.0` getaggt (aiXiv-Upload später durch Harald). AP 104 und AP 111 sind erledigt und reviewt.
 
 ### Querschnitt (laufend)
 

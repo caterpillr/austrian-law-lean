@@ -339,7 +339,7 @@ theorem steuerVon_monoton {a b : Nat} (h : a ≤ b) : steuerVon a ≤ steuerVon 
   unfold steuerVon rundeKaufm
   omega
 
-/-- Die Steuer ist höchstens 8 vH (aufgerundet um höchstens einen halben Cent, also höchstens 8 vH plus ein Cent) und mindestens 8 vH abzüglich eines Cents. -/
+/-- Die Rundung (Lesart) ändert die Steuer um weniger als einen Cent: Sie liegt höchstens einen halben Cent über 8 vH des Entgelts (Beträge in Cent) und um höchstens 0,49 Cent darunter. -/
 theorem steuerVon_naeherung (b : Nat) : 100 * steuerVon b ≤ 8 * b + 50 ∧ 8 * b ≤ 100 * steuerVon b + 49 := by
   unfold steuerVon rundeKaufm
   omega

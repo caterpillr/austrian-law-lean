@@ -5,7 +5,7 @@ import AustrianLawLean.BVwAbgV.Tarif
 
 Der VwGH hebt ein Erkenntnis auf, das die Verwaltungsabgabe für einen Antrag auf rückwirkende Anerkennung von Umstellungszeiten (Biolandbau) mit 6,50 Euro festsetzte, und stellt klar: Maßgeblich ist die Zahl der zu beurteilenden Feldstücke, nicht die der Grundstücke und nicht der Antrag als Einheit. Das Modell der Tarifpost 1 rechnet die Beträge auf den Cent: 91 Bewilligungen kosten nach dem Modell 591,50 Euro (die Behörde schrieb 591,00 Euro vor, vom VwGH verworfen), ein Antrag 6,50 Euro (so das Verwaltungsgericht, vom VwGH verworfen), 15 Feldstücke 97,50 Euro. Die letzte Zahl steht nicht in der Entscheidung; sie ist aus der Zählregel abgeleitet.
 
-**Vorbehalt zur geltenden Rechtslage:** Das Gebührengesetz nennt heute in Tarifpost 6 Abs 3 lit d GebG eine erhöhte Eingabengebühr von 44 Euro je Feldstück für Ansuchen um rückwirkende Anerkennung früherer Zeiträume als Teil des Umstellungszeitraumes (siehe `AustrianLawLean.GebG.Eingaben`). Ob diese Bestimmung schon im Dezember 2021 galt, wurde nicht geprüft; die Eingabengebühr ist keine Bundesverwaltungsabgabe (VwGH Ra 2017/16/0122), beide Abgaben sind nach dem Wortlaut also nebeneinander denkbar. Der Fall bildet die Entscheidung zur Verwaltungsabgabe ab und ist ein Test der Tarifpost 1 mit dieser Einschränkung.
+**Vorbehalt zur geltenden Rechtslage:** Tarifpost 6 Abs 3 lit d GebG (Eingabengebühr von 44 Euro je Feldstück für Ansuchen um rückwirkende Anerkennung früherer Zeiträume als Teil des Umstellungszeitraumes, siehe `AustrianLawLean.GebG.Eingaben`) gilt erst seit 1. Oktober 2023 (BGBl. I Nr. 110/2023, § 37 Abs 47 Z 1 GebG: anzuwenden auf Ansuchen, die nach dem 30. September 2023 gestellt werden). Der Antrag vom 27. September 2021 und die Entscheidung des Verwaltungsgerichtshofs vom 19. September 2023 liegen vor diesem Tag. Die Bestimmung sagt außerdem: „Die in dem Verfahren ausgestellten Schriften und vorgenommenen Amtshandlungen sind von den Verwaltungsabgaben des Bundes befreit.“ Für Ansuchen nach dem 30. September 2023 fällt die Verwaltungsabgabe nach Tarifpost 1 BVwAbgV daher nicht mehr an, das Ergebnis der Entscheidung (Zählung nach Feldstücken) entsteht für solche neuen Fälle nicht. Der Fall bildet die Entscheidung zur damaligen Rechtslage ab und ist ein Test der Tarifpost 1 mit dieser Einschränkung.
 
 ## Entscheidung
 
@@ -37,7 +37,7 @@ Spruch: Das Erkenntnis wird aufgehoben, soweit die Verwaltungsabgaben mit 6,50 E
 
 * Die Einordnung des Antrags als Bewilligung nach Tarifpost 1 und die Befreiungen (§ 78 Abs 1 AVG); die Unionsrechtsfragen zu Art 10 Abs 3 der Verordnung (EU) 2018/848 und zur Horizontalen GAP-Verordnung.
 * Die Gebühren nach dem Gebührengesetz 1957, die der Betrieb ebenfalls bekämpfte (das Verwaltungsgericht hielt sich dafür für unzuständig, Randzahl 7).
-* Der Zeitablauf (Gebührenschuld, Zahlungsfrist von zwei Wochen) und das Verhältnis zu Tarifpost 6 Abs 3 lit d GebG (Eingabengebühr je Feldstück), das nicht geprüft wurde.
+* Der Zeitablauf (Gebührenschuld, Zahlungsfrist von zwei Wochen) und die Wirkung der erst seit 1. Oktober 2023 geltenden Tarifpost 6 Abs 3 lit d GebG (Eingabengebühr je Feldstück, Befreiung des Verfahrens von den Verwaltungsabgaben des Bundes; siehe Vorbehalt), die im Modell nicht abgebildet ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/

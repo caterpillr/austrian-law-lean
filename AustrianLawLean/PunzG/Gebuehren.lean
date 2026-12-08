@@ -63,8 +63,9 @@ führt das RIS die Norm), `--gericht Vfgh` und `--gericht Justiz` (je 0 Treffer)
   Punzierungskontrollgebühr 0,15 Euro je Gramm Platin und Gold, 0,02 Euro je Gramm Silber steht dort noch, hat aber im Gesetz keine Grundlage mehr).
 * **Gold und Silber zusammen sind billiger als einzeln (`beide_metalle_billiger`):** Beim Scheidgut kostet „Gold und Silber (einfach)“ 35,25 Euro,
   getrennt wären es 27,98 und 17,44 Euro, zusammen 45,42 Euro.
-* **Gekrätz ist teurer als Scheidgut, Bäder wie Gekrätz (`gekraetz_nicht_billiger`):** Für Gold, Silber, Gold und Silber, Platin und Palladium kostet die
-  Analyse von Gekrätz mehr als die von Scheidgut.
+* **Gekrätz ist teurer als Scheidgut (`gekraetz_teurer_als_scheidgut`), Bäder kosten wie Gekrätz (`baeder_wie_gekraetz`):** Für Gold, Silber, Gold und
+  Silber, Platin und Palladium kostet die Analyse von Gekrätz mehr als die von Scheidgut. Bäder kosten für Gold, Silber, Platin und Palladium
+  dasselbe wie Gekrätz; für Gold und Silber (einfach) steht bei Bädern keine Zeile, Rhodium steht nur bei Scheidgut und Bädern.
 * **Nicht alle Metalle stehen in jeder Zeile (`rhodium_gekraetz_nicht_im_tarif`):** Rhodium und Iridium fehlen bei Gekrätz; Gold und Silber, Iridium fehlen
   bei den Bädern. Das Modell nennt dann keinen Betrag (`nichtImTarif`), statt null Euro auszugeben.
 
@@ -196,9 +197,16 @@ theorem beide_metalle_billiger :
     3525 < 2798 + 1744 := by
   decide
 
-/-- Gekrätz kostet für Gold, Silber, Gold und Silber, Platin und Palladium je Stück mindestens so viel wie Scheidgut desselben Metalls. -/
-theorem gekraetz_nicht_billiger :
-    ∀ m : Metall, ∀ a b : Nat, betragJeStueck (.scheidgut m) = some a → betragJeStueck (.gekraetz m) = some b → a ≤ b := by
+/-- Gekrätz kostet je Stück mehr als Scheidgut desselben Metalls, überall dort, wo der Tarif beide Zeilen hat (Gold, Silber, Gold und Silber,
+Platin, Palladium). -/
+theorem gekraetz_teurer_als_scheidgut :
+    ∀ m : Metall, ∀ a b : Nat, betragJeStueck (.scheidgut m) = some a → betragJeStueck (.gekraetz m) = some b → a < b := by
+  intro m a b ha hb
+  cases m <;> simp [betragJeStueck] at ha hb <;> omega
+
+/-- Bäder kosten je Stück dasselbe wie Gekrätz, überall dort, wo der Tarif beide Zeilen hat (Gold, Silber, Platin, Palladium). -/
+theorem baeder_wie_gekraetz :
+    ∀ m : Metall, ∀ a b : Nat, betragJeStueck (.baeder m) = some a → betragJeStueck (.gekraetz m) = some b → a = b := by
   intro m a b ha hb
   cases m <;> simp [betragJeStueck] at ha hb <;> omega
 

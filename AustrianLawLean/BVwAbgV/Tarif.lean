@@ -93,7 +93,9 @@ Abfrage `ris.py judikatur "AVG §78" --gericht Vwgh --anzahl 20 --text` (80 Tref
 * **Lesart 1 (Höchstbetrag je Amtshandlung):** Das Modell liest „bis zum Höchstbetrag von 1 090 Euro im einzelnen Fall“ als Obergrenze
   je Amtshandlung (`betrag`): Bei einer Niederschrift mit mehr als 519 Bogen (2,10 Euro je Bogen) deckelt es bei 1 090 Euro. Der Wortlaut
   richtet sich an den Verordnungsgeber (der Tarif darf nicht darüber hinausgehen); ob die Obergrenze auch den Einzelfall begrenzt, wenn
-  der Tarif je Bogen rechnet, ist offen.
+  der Tarif je Bogen rechnet, ist offen. Gegenlesart: „im einzelnen Fall“ meint den Fall im Sinn des Verfahrens oder der Sache, die
+  Obergrenze gilt dann für die Summe aller Abgaben desselben Falls (mehrere Amtshandlungen, mehrere Bewilligungen) und nicht je
+  Amtshandlung; `betrag` und `betrag_waechst_mit_anzahl` zählen dann zu viel. Der Wortlaut entscheidet es nicht; als offene Frage vermerkt.
 * **Lesart 2 (Zwei Prüfungen für Gebietskörperschaften):** Die Befreiung nach § 78 Abs 1 Satz 2 (Vollziehungsträger) und Satz 3 (Abgabe
   fließt der Gebietskörperschaft selbst zu) sind getrennte Tatbestände; `Partei` unterscheidet sie.
 
@@ -109,7 +111,9 @@ Abfrage `ris.py judikatur "AVG §78" --gericht Vwgh --anzahl 20 --text` (80 Tref
 * **Mehrere Bewilligungen, mehrere Abgaben (`betrag_waechst_mit_anzahl`):** Wird in einem Schriftsatz mehr als eine selbständige Bewilligung
   beantragt, fällt die Abgabe je Bewilligung an (Ro 2022/07/0015; Praxisfall).
 * **Eingabengebühr und Verwaltungsabgabe laufen nebeneinander:** Die Eingabengebühr nach dem Gebührengesetz ist keine
-  Bundesverwaltungsabgabe (Ra 2017/16/0122); wo das GebG befreit (Tarifpost 9 Abs 3, Tarifpost 6 Abs 3 lit d), gilt `gesetzlichBefreit`.
+  Bundesverwaltungsabgabe (Ra 2017/16/0122); wo das GebG befreit (Tarifpost 9 Abs 3, Tarifpost 6 Abs 3 lit d), gilt `gesetzlichBefreit`. Tarifpost 6 Abs 3 lit d gilt erst für
+  Ansuchen nach dem 30. September 2023 (§ 37 Abs 47 Z 1 GebG); für frühere Ansuchen, etwa den Praxisfall zu Feldstücken, gab es diese
+  Befreiung noch nicht.
 
 ## Nicht modelliert
 

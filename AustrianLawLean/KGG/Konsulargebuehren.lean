@@ -90,6 +90,10 @@ liefert `--gericht Bvwg` fünf Entscheidungstexte (unter anderem zu § 12 KGG 19
 ist kein Höchstgericht, die Entscheidungen sind nicht herangezogen (AGENTS.md 4.12). Zu den Tarifposten gibt es also im RIS keine
 Entscheidung eines Höchstgerichts; das Modell setzt nur den Wortlaut um.
 
+## Anwendungsdatum
+
+Die Tarifposten in der Fassung des Bundesgesetzes BGBl. I Nr. 20/2025 (unter anderem Tarifposten 1, 2 Abs 1, 5, 6, 7 Abs 1 und 4, 9 Abs 1) und § 2 Abs 1 Z 5 gelten ab 1. Juli 2025 und sind auf alle Vorgänge anzuwenden, für die der Abgabenanspruch ab diesem Zeitpunkt entstanden ist (§ 17 Abs 19 KGG; Abs 20 für Tarifpost 1a ab 1. Jänner 2026). Das Modul hat keinen Zeitparameter und rechnet nur mit den heutigen Beträgen; für Amtshandlungen, deren Abgabenanspruch (§ 3: Beginn der Amtshandlung) vor dem 1. Juli 2025 entstanden ist, sind die Ergebnisse nicht gültig.
+
 ## Modellannahmen
 
 * Beträge in Cent (Euro mal 100). Die Anlage nennt ganze Euro; nur der Zuschlag nach Tarifpost 15 (50 Prozent) erzeugt halbe Euro, also
@@ -104,7 +108,9 @@ Entscheidung eines Höchstgerichts; das Modell setzt nur den Wortlaut um.
   Staatsbürgerschaft ausgestellt werden“ gilt nach dem Modell für alle Ausstellungen der Tarifpost 5 (`staatsbuergerschaftszweck`). Der
   Wortlaut nennt „Bescheinigungen“, die Überschrift „Bestätigungen und Bescheinigungen“.
 * **Lesart 2 (Befreiung nach § 2 Abs 1 Z 5, zwei Jahre ab der Geburt):** Die Frist von zwei Jahren ist als 24 Monate einschließlich des
-  letzten Monats gelesen (`Befreiung.geburt`).
+  letzten Monats gelesen (`Befreiung.geburt`); der Parameter zählt Monate, nicht Tage. Gegenlesart: „innerhalb von zwei Jahren ab der
+  Geburt“ endet mit dem Tag vor dem zweiten Geburtstag, dann wäre eine Amtshandlung im 25. Monat nach der Geburt (und je nach Zählung
+  schon am Tag des zweiten Geburtstags) nicht mehr befreit. Der Wortlaut sagt es nicht; offen.
 * **Lesart 3 (Tarifpost 15):** Der Zuschlag von 50 Prozent liegt auf dem Betrag der jeweils anwendbaren Tarifpost; wo die Gebühr durch
   Befreiung nach § 2 oder durch den Tarif entfällt, entfällt auch der Zuschlag (`gebuehr`).
 
@@ -121,6 +127,12 @@ Entscheidung eines Höchstgerichts; das Modell setzt nur den Wortlaut um.
 
 ## Nicht modelliert
 
+* Die Gebührenfreiheit nach Tarifpost 5 Abs 5 für Lebensbestätigungen zum Bezug von Ruhe- oder Versorgungsgenüssen, Erziehungsbeiträgen,
+  Pensionen oder Renten (das Modell kennt nur den Teil für Zwecke der Verleihung der Staatsbürgerschaft, `staatsbuergerschaftszweck`),
+  die Gebührenfreiheit nach Tarifpost 2 Abs 2 (Quittungen und Verpflichtungserklärungen zu Unterstützungs- und Heimsendungsdarlehen,
+  die das Modell nicht als Amtshandlung kennt) und nach Tarifpost 7 Abs 2 (Visum D für Forscher aus Drittstaaten, Vertreter
+  gemeinnütziger Organisationen bis 18 Jahre und begünstigte Drittstaatsangehörige; `visumD` kostet im Modell immer 195 Euro, auch für
+  diese Gruppen).
 * Die Tarifposten 10 bis 14 (Vernehmung, Verwahrnisse, Amtshandlungen außerhalb des Amtes, Depoterrichtungen, Rechtshilfeersuchen), die
   Tarifpost 1a (Aufenthaltstitel), Tarifpost 7 Abs 3 (Abstandnahme im Einzelfall) und die Auslagenersätze (§ 1 Abs 2 bis 5, Tarifpost 4
   Abs 4, Tarifpost 6 Abs 7).
