@@ -35,7 +35,7 @@ den Betrag aus Satz und Bemessungsgrundlage. Alle Abgaben sind **ausschließlich
   (§ 68 Abs 1); Niederösterreich nennt den Betrag von 13,08 Euro zum 1. Jänner 1980 und lässt die Höhe durch Verordnung „unter Berücksichtigung der Verbraucherpreise“ festsetzen
   (§ 63 Abs 1); die Steiermark nennt die Beträge im Gesetz (§ 1) und ermächtigt die Landesregierung zur jährlichen Inflationsanpassung durch Verordnung (§ 1a).
 * **Jagdabgabe** (Kärnten, Oberösterreich, Steiermark, Tirol, Vorarlberg): jährliche Abgabe für die **Ausübung des Jagdrechts** in einem Jagdgebiet,
-  Schuldner ist Pächter, bei nicht verpachteten Jagden der Eigenjagdberechtigte oder die Gemeinde bzw. Jagdgenossenschaft; Bemessung nach dem
+  Schuldner ist im Allgemeinen der Pächter, bei nicht verpachteten Jagden der Berechtigte (Eigenjagdberechtigter, Gemeinde oder Jagdgenossenschaft); die Schuldnerregeln der fünf Länder unterscheiden sich im Einzelnen (in Kärnten und Vorarlberg zudem nach Staatsangehörigkeit, siehe Annahme 4); Bemessung nach dem
   **Jagdwert**, das ist bei verpachteten Jagden der jährliche Pachtzins einschließlich Nebenleistungen.
 * **Fischereiabgabe** (Tirol, Salzburg): Abgabe für die **fischereiwirtschaftliche Nutzung** (nicht für die Karte), Tirol 20 vH von Pachtzins oder Pachtwert, Salzburg 10 vH der Fischereiumlage.
   **Fischerkartenabgabe** (Burgenland, Steiermark, Niederösterreich): Abgabe für die Fischerkarte.
@@ -86,6 +86,7 @@ Zitate (Wortlaut RIS):
 * **Nicht gefunden (nicht „gibt es nicht“):** Jagdabgabe oder Jagdkartenabgabe in Salzburg (die Suche nach „Jagdabgabe“, „Jagdkartenabgabe“ und „Fischereikarte Abgabe“ im Landesrecht ergab keinen Treffer; das Salzburger Jagdgesetz 1993 kennt nur einen Jahresbeitrag
   an die Salzburger Jägerschaft, und das Salzburger Verwaltungsabgabengesetz befreit die Ausstellung einer Jahresjagdkarte für bestimmte Personen, § 2 Abs 1 Z 6, `sbg_jagd_nicht_gefunden`), Jagdabgaben in Burgenland, Niederösterreich und Wien, Jagdkartenabgabe in Kärnten, Oberösterreich, Tirol, Vorarlberg und Wien,
   Fischerei- oder Fischerkartenabgaben in Kärnten, Oberösterreich, Vorarlberg und Wien. Der Auftrag nannte eine Jagdabgabe in Salzburg; sie wurde nicht gefunden.
+  **Wien:** „nicht gefunden“ gilt für eine eigene Abgabe der Jagd- oder Fischereigesetze; die **Landesjagdkarte** (Tarifpost 84: 60 Euro, ermäßigt 22 Euro; Jagdgastkarte 20 Euro) und die **Fischerkarte** (Tarifpost 91: 20 Euro einjährig, 50 Euro dreijährig, Gastkarte 10 Euro, für Berufsfischer und Fischereiaufseher die Hälfte) unterliegen aber der **Verwaltungsabgabe** nach Tarif I der Verordnung LGBl. Nr. 104/2001 in der Fassung LGBl. Nr. 15/2026 (`LWI40018077`; § 28 Abs 1 Wiener Fischereigesetz, `LWI40014707`, setzt für Fischereiaufseher und Bewirtschafter eine ermäßigte Verwaltungsabgabe voraus). Das Modell führt diese Beträge nicht.
 * **Zwei Arten von „Fischereiabgabe“.** Tirol und Salzburg besteuern die **Nutzung** (Prozentsatz vom Pachtzins bzw. von der Fischereiumlage), das Burgenland, die Steiermark und Niederösterreich die **Karte** (fester Betrag je Karte);
   das Modell führt beide getrennt (`fischereiAbgabeProzent`, `fischkartenabgabe`).
 
@@ -93,7 +94,7 @@ Zitate (Wortlaut RIS):
 Niederösterreich Kalenderjahr (Jagdjahr = Kalenderjahr, Bgld.-Verordnung § 2; NÖ: „jährliche“ Abgabe mit Datum ab 1. Jänner), Steiermark das Jagdjahr, das am 1. April des genannten Jahres beginnt, bei der Fischerkarte das Kalenderjahr.
 (3) Die Jagdkartenabgabe des Burgenlandes und der Steiermark hat die Arten Jahreskarte, ermäßigte Karte (nur Steiermark), Gastkarte kurz und lang; die steirische Drittstaaten-Jahreskarte (209 Euro) gibt es nur im Gesetz bis 31. 8. 2026 (Jagdjahr 2026/27). Die Gastkarte kurz ist burgenländisch „einen Tag“ und steirisch „dreitägig“,
 lang „einen Monat“ und „vierwöchig“ (Lesart: gleiche Kategorie). (4) Bei der Jagdabgabe sind die Schuldnergruppen auf zwei Gruppen verkürzt (`Schuldner`): Kärnten 22 vH für Staatsangehörige von EU/EWR-Staaten, Personen mit Hauptwohnsitz in Österreich nur hinsichtlich ihrer Kärntner Eigenjagdgebiete,
-juristische Personen und Vereine mit Sitz in der EU/im EWR (hier verkürzt auf `euEwr` oder, bei Eigenjagd, Hauptwohnsitz im Inland), 30 vH für alle übrigen; Vorarlberg 15 vH für Hauptwohnsitz im Inland oder Unionsbürger, sonst 35 vH.
+juristische Personen mit Hauptniederlassung in Österreich oder einem EU/EWR-Staat (Z 4) und Vereine im Sinn des § 18 Abs 4 Kärntner Jagdgesetz 2000 (Z 5; der Verein wird im Modell nicht eigens geprüft, er gilt als `euEwr`, Lesart), hier verkürzt auf `euEwr` oder, bei Eigenjagd, Hauptwohnsitz im Inland, 30 vH für alle übrigen; Vorarlberg 15 vH für Hauptwohnsitz im Inland, Unionsbürger oder nach dem Recht der Union Gleichgestellte (der Wortlaut nennt den EWR nicht; Lesart: EWR-Angehörige sind den Unionsbürgern gleichgestellt), sonst 35 vH.
 (5) Mindestjagdwert in Kärnten: 75 vH des Durchschnittspachtzinses je Hektar mal Hektar, auf ganze Cent abgerundet; der Antrag auf 20 vH bei Schalenwildbeschränkung (§ 6a Abs 2) ist nicht modelliert.
 
 ## Nicht modelliert

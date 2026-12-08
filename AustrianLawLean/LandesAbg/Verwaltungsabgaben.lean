@@ -77,7 +77,8 @@ Zitate (Wortlaut RIS):
 * **Burgenland: Valorisierung erst ab 2027.** Das Gesetz sieht seit der Kundmachung LGBl. Nr. 77/2026 (17. 11. 2026) eine jährliche Anpassung „mit Februar“ ab 2027 vor; die kundgemachten Beträge gelten „ab dem der Kundmachung folgenden Kalenderjahr“.
   Ob der Betrag am 1. 1. 2027 ein anderer ist, lässt der Wortlaut offen: das Modell antwortet für 2027 `geltenderWertNichtGelesen`. Landes- und Gemeindetarif haben verschiedene Beträge (8,90 und 9,70 Euro, `bgld_zwei_tarife`).
 * **Salzburg: kein Höchstbetrag im Gesetz.** Das Gesetz ermächtigt die Landesregierung zum Tarif mit festen Beträgen und lässt nur „allenfalls den Betrag, der in diesem Fall für den einzelnen abgabepflichtigen Tatbestand nicht überschritten werden darf“, im Tarif festlegen (§ 3 Abs 1 Z 2 lit b);
-  eine gesetzliche Obergrenze gibt es nicht (`sbg_kein_hoechstbetrag`). Die Tarifpost für Bescheide im Privatinteresse beträgt 46 Euro, für Bescheinigungen 24 Euro (die Tarifposten 1 und 2 der Anlage).
+  eine gesetzliche Obergrenze gibt es nicht (`sbg_kein_hoechstbetrag`). Die Tarifpost für Bescheide im Privatinteresse beträgt 46 Euro, für Bescheinigungen 24 Euro (die Tarifposten 1 und 2 der Anlage; so seit der Valorisierung 2024, LGBl. Nr. 89/2023).
+  **Die Beträge sind wertgesichert:** Nach § 3 Abs 6 verändern sich die Tarifbeträge mit Wirkung ab 1. Jänner eines Jahres, wenn der Verbraucherpreisindex 2005 (Juni des Vorjahres) gegenüber dem Basisjahr um mehr als 5 % gestiegen ist; die neuen Beträge sind im Landesgesetzblatt kundzumachen. Eine Kundmachung für 1. 1. 2027 wurde bis 7. 12. 2026 nicht gefunden; ob die Schwelle erreicht ist, wurde nicht gerechnet. Das Modell antwortet für 2027 daher `geltenderWertNichtGelesen`, nicht „unverändert“.
 * **Befreiung bei Geburt: fünf Länder, fünf Reichweiten.** Burgenland und Steiermark befreien nur die **Landes**verwaltungsabgaben (Staatsbürgerschaftsnachweis, Burgenland auch Schriften); Kärnten und Oberösterreich alle Amtshandlungen, die unmittelbar durch die Geburt veranlasst sind,
   ausgenommen die Verleihung der Staatsbürgerschaft; Salzburg nur Bestätigungen (`geburt_reichweiten`). In Niederösterreich, Tirol, Vorarlberg und Wien wurde im gelesenen Gesetz keine Befreiung gefunden (nicht „gibt es nicht“, der Tarif könnte sie enthalten).
 * **Zusammentreffen mehrerer Tarifposten.** Das Burgenland nimmt bei **einer** Amtshandlung nur den höchsten Satz (Verordnung § 1 Abs 3); Salzburg verlangt bei mehreren Amtshandlungen eines Geschäftsfalls alle Abgaben nebeneinander (§ 5 Abs 2). Das sind verschiedene Fälle
@@ -167,6 +168,7 @@ def tarifbetrag (l : Land) (e : Ebene) (f : Fassung) (t : Tarifpost) : Wert :=
   | .oberoesterreich, .land, _, .bescheinigung => .cent 600
   | .oberoesterreich, .gemeinde, _, .berechtigung => .cent 1640
   | .oberoesterreich, .gemeinde, _, .bescheinigung => .cent 650
+  | .salzburg, _, .ab2027, _ => .geltenderWertNichtGelesen
   | .salzburg, _, _, .berechtigung => .cent 4600
   | .salzburg, _, _, .bescheinigung => .cent 2400
   | .steiermark, _, _, .berechtigung => .cent 1800

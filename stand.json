@@ -29648,6 +29648,28 @@
       "land": "Steiermark"
     },
     {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40014707",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "Allgemeines Landeshaushaltsgesetz 2018",
+      "gesetzesnummer": "20001146",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40020584",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
       "kurz": "Landesumlage",
       "gesetzesnummer": "20000712",
       "art": "§",
@@ -30064,6 +30086,7 @@
       "nummer": "1",
       "dokumentnummer": "LWI40018077",
       "dateien": [
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
       "land": "Wien"

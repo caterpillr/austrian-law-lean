@@ -4518,13 +4518,23 @@
     "kurz": "Oö. BauO 1994",
     "norm": "§ 19",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40007171/LOO40007171.html"
+   },
+   {
+    "kurz": "Oö. BauO 1994",
+    "norm": "§ 20",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40027090/LOO40027090.html"
+   },
+   {
+    "kurz": "Oö. BauO 1994",
+    "norm": "§ 21",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40013664/LOO40013664.html"
    }
   ],
-  "satz": null,
+  "satz": "Anrechenbare Breite 3 Meter mal anrechenbare Frontlänge (Seite eines flächengleichen Quadrats, bei land- und forstwirtschaftlichen Grundstücken höchstens 40 Meter, bei betrieblich genutzten Grundstücken je nach Fläche höchstens 40 bis 120 Meter) mal Einheitssatz je Quadratmeter (§ 20 Abs 2 bis 4); den Einheitssatz setzt die Landesregierung durch Verordnung fest, die Gemeinde kann für ihre Verkehrsflächen einen niedrigeren oder höheren festsetzen (§ 20 Abs 5); Beitrag entfällt in den Fällen des § 21 Abs 1 und ermäßigt sich in den Fällen des § 21 Abs 2 um 60 % – Stand RIS 7. 12. 2026",
   "module": [],
   "satzname": null,
-  "anmerkung": "Anlässlich der Baubewilligung für den Neu-, Zu- oder Umbau von Gebäuden, die durch eine öffentliche Verkehrsfläche aufgeschlossen sind, schreibt die Gemeinde dem Eigentümer mit Bescheid einen Beitrag zu den Kosten der Herstellung dieser Verkehrsfläche vor (§ 19 Abs 1). Beträge wurden nicht gelesen.",
-  "quelle": "Oö. BauO 1994 § 19 (RIS LOO40007171)"
+  "anmerkung": "Anlässlich der Baubewilligung für den Neu-, Zu- oder Umbau von Gebäuden, die durch eine öffentliche Verkehrsfläche aufgeschlossen sind, schreibt die Gemeinde dem Eigentümer mit Bescheid einen Beitrag zu den Kosten der Herstellung dieser Verkehrsfläche vor (§ 19 Abs 1). Der Einheitssatz (Betrag je Quadratmeter) wurde nicht gelesen.",
+  "quelle": "Oö. BauO 1994 §§ 19 bis 21 (RIS LOO40007171, LOO40027090, LOO40013664)"
  },
  {
   "name": "Aufschließungsbeitrag und Erhaltungsbeitrag im Bauland (Oberösterreich)",
@@ -4845,16 +4855,16 @@
    {
     "kurz": "Sbg. L-GVAG 1969",
     "norm": "§ 3",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024865/LSB40024865.html"
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40024866/LSB40024866.html"
    }
   ],
-  "satz": "Das Gesetz nennt keinen Höchstbetrag im Einzelfall (§ 3); Tarif (Verwaltungsabgaben- und Kommissionsgebührenverordnung 2023, Anlage, ein Tarif für Land und Gemeinde): Bescheid im Privatinteresse 46 Euro, Bestätigung 24 Euro – Stand RIS und Landesgesetzblatt 7. 12. 2026",
+  "satz": "Das Gesetz nennt keinen Höchstbetrag im Einzelfall (§ 3); Tarif (Verwaltungsabgaben- und Kommissionsgebührenverordnung 2023, Anlage, ein Tarif für Land und Gemeinde): Bescheid im Privatinteresse 46 Euro, Bestätigung 24 Euro (Valorisierung 2024, LGBl. Nr. 89/2023); die Beträge sind nach § 3 Abs 6 wertgesichert (VPI 2005, Schwelle 5 %), eine Kundmachung für 2027 wurde nicht gefunden – Stand RIS und Landesgesetzblatt 7. 12. 2026",
   "module": [
    "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
   ],
   "satzname": "sbg_kein_hoechstbetrag",
   "anmerkung": "Die Parteien zahlen für die Erteilung von Berechtigungen und sonstige wesentlich im Privatinteresse liegende Amtshandlungen in den Angelegenheiten der Landes- und der Gemeindeverwaltung Verwaltungsabgaben (§ 1 Abs 1). Das Modell führt den Höchstbetrag und die zwei allgemeinen Tarifposten (Berechtigung, Bescheinigung); weitere Tarifposten sind nicht modelliert.",
-  "quelle": "Sbg. L-GVAG 1969 § 1 (RIS LSB40016257); Sbg. L-GVAG 1969 § 3 (RIS LSB40024865)"
+  "quelle": "Sbg. L-GVAG 1969 § 1 (RIS LSB40016257); Sbg. L-GVAG 1969 § 3 (RIS LSB40024866)"
  },
  {
   "name": "Kommunalabgaben Zweitwohnsitz und Wohnungsleerstand (Salzburg)",
@@ -5639,6 +5649,26 @@
   "satzname": "satz_laender_2026",
   "anmerkung": "Das Land hebt die Umlage jährlich von den Gemeinden ein. Obergrenze: § 7 FAG 2024 (7,66 % der ungekürzten Ertragsanteile, RIS NOR40258535); alle gelesenen Sätze liegen darin.",
   "quelle": "Tir. LandesumlageG § 1 (RIS LTI40023058)"
+ },
+ {
+  "name": "Landesumlage (Salzburg)",
+  "gruppe": "Landesabgaben",
+  "land": "Salzburg",
+  "erhebung": "Land Salzburg von den Gemeinden (§ 36 Salzburger Allgemeines Landeshaushaltsgesetz 2018)",
+  "grundlage": [
+   {
+    "kurz": "Sbg. ALHG 2018",
+    "norm": "§ 36",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40020584/LSB40020584.html"
+   }
+  ],
+  "satz": "7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben (§ 36 Abs 1) – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Umlagen.lean"
+  ],
+  "satzname": "satz_laender_2026",
+  "anmerkung": "Aufteilung auf die Gemeinden nach der Finanzkraft des Vorjahres (Grundsteuer-Messbeträge zu 360 %, dazu 39 % der Kommunalsteuer des zweitvorangegangenen Jahres, § 36 Abs 2 und 3). Der Satz steht nicht in einem eigenen Landesumlagegesetz, sondern im Landeshaushaltsgesetz; die Titelsuche allein findet ihn nicht. Der Satz entspricht dem Höchstsatz des § 7 FAG 2024 (RIS NOR40258535).",
+  "quelle": "Sbg. ALHG 2018 § 36 (RIS LSB40020584)"
  },
  {
   "name": "Landes- und Gemeindeverwaltungsabgaben (Tirol)",

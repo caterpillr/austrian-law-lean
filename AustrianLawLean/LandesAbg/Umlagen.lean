@@ -20,7 +20,7 @@ Die **Bezirksumlage** (Oberösterreich) ist eine Umlage der Gemeinden an die Bez
 | Kärnten | K-LUG §§ 1 bis 3 | 7,0 vH, vermindert für 2025 um 40 vH, 2026 um 30 vH, 2027 um 20 vH, 2028 um 10 vH | `LKT40020081`, `LKT12000120`, `LKT12000121` |
 | Niederösterreich | **Gemeindeumlage nicht gefunden** | – | – |
 | Oberösterreich | Oö. Landesumlagegesetz 2008 §§ 1, 2; Oö. Bezirksumlagegesetz 1960 §§ 1, 3 | 6,93 % zuzüglich 3 Mio. Euro jährlich bis 2043; Bezirksumlage höchstens 25 v. H. der Berechnungsgrundlage | `LOO40017421`, `LOO40008433`, `LOO40022455`, `LOO40022456` |
-| Salzburg | **nicht gefunden** | – | – |
+| Salzburg | Allgemeines Landeshaushaltsgesetz 2018 (ALHG) § 36 Abs 1 bis 3 | 7,66 % (im Gesetz festgelegt) | `LSB40020584` |
 | Steiermark | Gesetz über die Landesumlage §§ 1, 2; Verordnung LGBl. Nr. 92/2012 (i. d. F. LGBl. Nr. 92/2017) | 7,66 % durch Verordnung im Ausmaß des finanzausgleichsgesetzlichen Höchstsatzes | `LST40010300`, `LST40010301`, `LST40021532` |
 | Tirol | Landesumlage, Einhebung, Gesetz §§ 1, 2 | 7,46 v. H. (ohne Spielbankabgabe, Werbeabgabe und Ausgleich für die Selbstträgerschaft) | `LTI40023058`, `LTI40023059` |
 | Vorarlberg | Landesumlagegesetz §§ 2, 3; Verordnung Landesumlage 2026 (LGBl. Nr. 92/2025) | 7,66 % für 2026; jährlich durch Verordnung | `LVB40028073`, `LVB40041267`, `LVB40045446` |
@@ -37,6 +37,7 @@ Zitate (Wortlaut RIS):
 * **Tirol, § 1 (`LTI40023058`):** „Das Land Tirol hat von den Gemeinden jährlich eine Landesumlage in der Höhe von 7,46 v. H. der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben mit Ausnahme der Spielbankabgabe, der Werbeabgabe und des Ausgleichs für die Abschaffung der Selbstträgerschaft einzuheben.“
 * **Vorarlberg, § 2 Abs 1 und 3 (`LVB40028073`):** „Die Landesregierung muss das Ausmaß der Landesumlage alljährlich durch Verordnung mit einem Hundertsatz festsetzen.“ und „Der Hundertsatz darf das Höchstausmaß, das durch Bundesgesetz festgelegt ist, nicht überschreiten.“;
   Verordnung Landesumlage 2026 § 1 (`LVB40045446`): „Das Ausmaß der von den Gemeinden im Jahr 2026 einzuhebenden Landesumlage wird mit 7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben festgesetzt.“
+* **Salzburg, § 36 Abs 1 und 3 ALHG 2018 (`LSB40020584`):** „Die Landesumlage beträgt 7,66 % der ungekürzten rechnungsmäßigen Ertragsanteile der Gemeinden an den gemeinschaftlichen Bundesabgaben.“ und „Die Finanzkraft des Vorjahres gemäß Abs 2 wird ermittelt durch Heranziehung der Grundsteuer für Steuergegenstände gemäß § 1 Abs 2 des Grundsteuergesetzes 1955 unter Zugrundelegung der Messbeträge des Vorjahres und eines Hebesatzes von 360 % sowie von 39 % der tatsächlichen Erträge der Kommunalsteuer des zweitvorangegangenen Jahres.“
 * **Finanzkraft:** Kärnten § 2 Abs 2 (`LKT12000120`): „a) der Grundsteuer für Steuergegenstände gemäß § 1 Abs. 2 des Grundsteuergesetzes 1955, BGBl Nr 149, unter Zugrundelegung der Messbeträge des Vorjahres und eines Hebesatzes von 360 vH und b) von 39 vH der tatsächlichen Erträge der Kommunalsteuer und der Lohnsummensteuer des zweitvorangegangenen Jahres.“;
   Oberösterreich § 2 (`LOO40008433`): „1. der Grundsteuer für Steuergegenstände gemäß § 1 Abs. 2 des Grundsteuergesetzes 1955, BGBl. Nr. 149, unter Zugrundelegung der Messbeträge des Vorjahres und eines Hebesatzes von 360%; 2. von 39% der tatsächlichen Erträge der Kommunalsteuer des zweitvorangegangenen Jahres.“;
   Vorarlberg § 3 Abs 2 (`LVB40041267`): „a) Grundsteuer für Steuergegenstände gemäß § 1 Abs. 2 des Grundsteuergesetzes 1955 unter Zugrundelegung eines Hebesatzes von 500 %; b) 100 % des Aufkommens an Kommunalsteuer“.
@@ -50,14 +51,14 @@ Zitate (Wortlaut RIS):
 ## Befunde
 
 * **Die Obergrenze steht in § 7 FAG 2024, nicht in § 6 Abs 2.** Der Arbeitsauftrag nannte „§ 6 Abs 2“; § 6 FAG 2024 regelt den Ersatz der Besoldungskosten der Landeslehrer. Die Landesumlage deckelt **§ 7 FAG 2024: 7,66 %** der ungekürzten rechnungsmäßigen Ertragsanteile.
-* **Alle gelesenen Sätze liegen im Rahmen.** Burgenland 7,6 %, Kärnten 4,9 % (2026) und 5,6 % (2027) nach den Abschlägen, Tirol 7,46 %, Oberösterreich 6,93 % plus 3 Mio. Euro; Steiermark und Vorarlberg (2026) schöpfen den Höchstsatz mit 7,66 % voll aus (`satz_im_fag_rahmen`, `stmk_hoechstsatz`).
+* **Alle gelesenen Sätze liegen im Rahmen.** Burgenland 7,6 %, Kärnten 4,9 % (2026) und 5,6 % (2027) nach den Abschlägen, Tirol 7,46 %, Oberösterreich 6,93 % plus 3 Mio. Euro; Salzburg, Steiermark und Vorarlberg (2026) schöpfen den Höchstsatz mit 7,66 % voll aus (`satz_im_fag_rahmen`, `stmk_hoechstsatz`).
 * **Kärnten: der Satz des Gesetzes (7,0 vH) gilt nur ab 2029.** In den Jahren 2025 bis 2028 wird er stufenweise vermindert (4,2, 4,9, 5,6 und 6,3 vH); die Verminderung läuft mit Ablauf des 31. 12. 2028 aus (`ktn_abschlaege`).
 * **Oberösterreich: der feste Zusatzbetrag von 3 Mio. Euro kann den Rahmen sprengen.** Der Satz 6,93 % liegt unter dem Höchstsatz, die Summe mit den 3 Mio. Euro aber nur bei Ertragsanteilen von mindestens rund 410,96 Mio. Euro (Lesart: Der Höchstsatz gilt für die Landesumlage insgesamt, auch für den Festbetrag; der Wortlaut des § 7 FAG 2024 spricht von „der Landesumlage“).
   Das ist bei oberösterreichischen Gemeinden mit Milliarden an Ertragsanteilen so (`ooe_rahmen_haengt_von_ertragsanteilen`).
 * **Vorarlberg: Satz jährlich durch Verordnung.** Das Gesetz legt den Hundertsatz nicht fest; er ergibt sich aus dem Verhältnis zwischen den erwarteten Ertragsanteilen und dem Voranschlagsansatz „Ertrag der Landesumlage“, begrenzt durch das Bundesgesetz (§ 2 Abs 2 und 3). Für 2026 sind es 7,66 %; für 2027 wurde keine Verordnung gefunden (`vbg_2027_nicht_gelesen`).
 * **Steiermark: Satz im Ausmaß des Höchstsatzes.** Das Gesetz nennt keinen Prozentsatz, es verpflichtet die Landesregierung, den jeweiligen Höchstsatz des Finanzausgleichs durch Verordnung festzusetzen; die Verordnung nennt 7,66 % seit 1. 1. 2017.
-* **Nicht gefunden (nicht „gibt es nicht“):** Landesumlage oder Gemeindeumlage in Niederösterreich (die Suche nach „Landesumlage“ und „Gemeindeumlage“ im Landesrecht ergab nur Haftungsobergrenzen und Landeshaushaltsgesetze), Landesumlage in Salzburg und in Wien. Der Auftrag nannte eine niederösterreichische Gemeindeumlage; sie wurde nicht gefunden.
-* **Finanzkraft: drei Schlüssel.** Kärnten, Oberösterreich, Steiermark und Tirol nehmen die Grundsteuer zu 360 vH und 39 vH der Kommunalsteuer (Kärnten, Steiermark und Tirol dazu der Lohnsummensteuer); Vorarlberg nimmt die Grundsteuer zu 500 vH und 100 vH der Kommunalsteuer (`finanzkraft_schluessel`);
+* **Nicht gefunden (nicht „gibt es nicht“):** Landesumlage oder Gemeindeumlage in Niederösterreich (die Suche nach „Landesumlage“ und „Gemeindeumlage“ im Landesrecht ergab nur Haftungsobergrenzen und Landeshaushaltsgesetze), Landesumlage in Wien (Wien ist zugleich Gemeinde; die Volltextsuche nach „Landesumlage“ ergab nur die Art.-15a-Vereinbarungen). **Salzburg:** die Landesumlage steht nicht in einem eigenen Gesetz, sondern in § 36 ALHG 2018 (Unterabschnitt „Landesumlage“); sie wurde über die Volltextsuche nach „Landesumlage“ gefunden, die Titelsuche nach „Landesumlagegesetz“ ergibt nichts. Der Auftrag nannte eine niederösterreichische Gemeindeumlage; sie wurde nicht gefunden.
+* **Finanzkraft: drei Schlüssel.** Kärnten, Oberösterreich, Salzburg (§ 36 Abs 2 und 3 ALHG 2018: 360 vH und 39 vH der Kommunalsteuer), Steiermark und Tirol nehmen die Grundsteuer zu 360 vH und 39 vH der Kommunalsteuer (Kärnten, Steiermark und Tirol dazu der Lohnsummensteuer); Vorarlberg nimmt die Grundsteuer zu 500 vH und 100 vH der Kommunalsteuer (`finanzkraft_schluessel`);
   Burgenland verweist auf § 27 Abs 2 Z 2 FAG 2024 (nicht modelliert).
 
 **Annahmen:** (1) Sätze in Hundertstel Prozent (7,6 % = 760), Beträge in Cent, der Betrag ist Ertragsanteile mal Satz, auf ganze Cent **abgerundet** (der Wortlaut regelt die Rundung nicht; Lesart). (2) Die Kärntner Verminderung wirkt auf den Satz: 7,0 vH × (100 − 30) / 100 = 4,9 vH (Lesart von ‚die darin vorgesehene Höhe der Umlage … um 30 vH vermindert‘; die Höhe der Umlage ist hier der Satz). (3) Oberösterreich: „bis zum Jahr 2043“ schließt das Jahr 2043 ein (Lesart).
@@ -103,6 +104,7 @@ def landesumlageSatz (l : Land) (jahr : Nat) : Satz :=
       else if 2029 ≤ jahr then .hundertstelProzent 700
       else .geltenderWertNichtGelesen
   | .oberoesterreich => .hundertstelProzent 693
+  | .salzburg => .hundertstelProzent 766
   | .steiermark => .hundertstelProzent 766
   | .tirol => .hundertstelProzent 746
   | .vorarlberg => if jahr = 2026 then .hundertstelProzent 766 else .geltenderWertNichtGelesen
@@ -121,17 +123,18 @@ def landesumlage (l : Land) (jahr ertragsanteile : Nat) : Option Nat :=
       some (ertragsanteile * n / 10000 + festbetrag)
   | _ => none
 
-/-- Die Landesumlage liegt im Rahmen des § 7 FAG 2024 (Kreuzmultiplikation, ohne Rundung): Betrag mal 10.000 höchstens Ertragsanteile mal 766. -/
-def imFagRahmen (l : Land) (jahr ertragsanteile : Nat) : Bool :=
+/-- Die Landesumlage liegt im Rahmen des § 7 FAG 2024 (Kreuzmultiplikation, ohne Rundung): Betrag mal 10.000 höchstens Ertragsanteile mal 766.
+`none`, wo der Satz nicht gelesen ist (**nicht** „im Rahmen“). -/
+def imFagRahmen (l : Land) (jahr ertragsanteile : Nat) : Option Bool :=
   match landesumlage l jahr ertragsanteile with
-  | some b => decide (b * 10000 ≤ ertragsanteile * fagHoechstsatz)
-  | none => true
+  | some b => some (decide (b * 10000 ≤ ertragsanteile * fagHoechstsatz))
+  | none => none
 
-/-- Ist der Satz (ohne Festbetrag) höchstens der Höchstsatz? -/
-def satzImRahmen (l : Land) (jahr : Nat) : Bool :=
+/-- Ist der Satz (ohne Festbetrag) höchstens der Höchstsatz? `none`, wo der Satz nicht gelesen ist oder nicht gefunden wurde (**nicht** „im Rahmen“). -/
+def satzImRahmen (l : Land) (jahr : Nat) : Option Bool :=
   match landesumlageSatz l jahr with
-  | .hundertstelProzent n => decide (n ≤ fagHoechstsatz)
-  | _ => true
+  | .hundertstelProzent n => some (decide (n ≤ fagHoechstsatz))
+  | _ => none
 
 /-- Oberösterreich, Bezirksumlage: Ist der Hebesatz (v. H. der Berechnungsgrundlage) zulässig? Bis 25 v. H.; darüber nur durch Verordnung der Landesregierung bei
 unbedingt notwendigem Bedarf (§ 3 Abs 4). `verordnung`: es besteht eine Verordnung der Landesregierung nach Abs 4. -/
@@ -144,7 +147,7 @@ def bezirksumlage (grundlage hebesatzVh : Nat) : Nat := grundlage * hebesatzVh /
 /-- Der Schlüssel der Finanzkraft: Hebesatz für die Grundsteuer-Messbeträge (vH) und Anteil der Kommunalsteuer (vH). -/
 def finanzkraftSchluessel (l : Land) : Option (Nat × Nat) :=
   match l with
-  | .kaernten | .oberoesterreich | .steiermark | .tirol => some (360, 39)
+  | .kaernten | .oberoesterreich | .salzburg | .steiermark | .tirol => some (360, 39)
   | .vorarlberg => some (500, 100)
   | _ => none
 
@@ -159,21 +162,21 @@ def anteil (gesamt fk summe : Nat) : Nat := if summe = 0 then 0 else gesamt * fk
 
 /-! ## Sätze und Rahmen -/
 
-/-- Die gelesenen Sätze 2026: Burgenland 7,6 %, Kärnten 4,9 %, Oberösterreich 6,93 %, Steiermark 7,66 %, Tirol 7,46 %, Vorarlberg 7,66 %. -/
+/-- Die gelesenen Sätze 2026: Burgenland 7,6 %, Kärnten 4,9 %, Oberösterreich 6,93 %, Salzburg 7,66 %, Steiermark 7,66 %, Tirol 7,46 %, Vorarlberg 7,66 %. -/
 theorem satz_laender_2026 :
     landesumlageSatz .burgenland 2026 = .hundertstelProzent 760 ∧
     landesumlageSatz .kaernten 2026 = .hundertstelProzent 490 ∧
     landesumlageSatz .oberoesterreich 2026 = .hundertstelProzent 693 ∧
+    landesumlageSatz .salzburg 2026 = .hundertstelProzent 766 ∧
     landesumlageSatz .steiermark 2026 = .hundertstelProzent 766 ∧
     landesumlageSatz .tirol 2026 = .hundertstelProzent 746 ∧
     landesumlageSatz .vorarlberg 2026 = .hundertstelProzent 766 := by decide
 
-/-- Nicht gefunden (nicht „gibt es nicht“): Niederösterreich, Salzburg und Wien. -/
+/-- Nicht gefunden (nicht „gibt es nicht“): Niederösterreich und Wien. -/
 theorem umlage_nicht_gefunden :
     (∀ j, landesumlageSatz .niederoesterreich j = .nichtGefunden) ∧
-    (∀ j, landesumlageSatz .salzburg j = .nichtGefunden) ∧
     (∀ j, landesumlageSatz .wien j = .nichtGefunden) :=
-  ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
+  ⟨fun _ => rfl, fun _ => rfl⟩
 
 /-- Kärnten: die Verminderung läuft aus: 4,2 vH (2025), 4,9 (2026), 5,6 (2027), 6,3 (2028), danach 7,0 vH. -/
 theorem ktn_abschlaege :
@@ -188,27 +191,31 @@ theorem vbg_2027_nicht_gelesen :
     landesumlageSatz .vorarlberg 2027 = .geltenderWertNichtGelesen ∧
     landesumlageSatz .burgenland 2023 = .geltenderWertNichtGelesen := by decide
 
-/-- Steiermark und Vorarlberg (2026) schöpfen den Höchstsatz des FAG 2024 § 7 voll aus. -/
+/-- Salzburg, Steiermark und Vorarlberg (2026) schöpfen den Höchstsatz des FAG 2024 § 7 voll aus. -/
 theorem stmk_hoechstsatz :
+    landesumlageSatz .salzburg 2027 = .hundertstelProzent fagHoechstsatz ∧
     landesumlageSatz .steiermark 2027 = .hundertstelProzent fagHoechstsatz ∧
     landesumlageSatz .vorarlberg 2026 = .hundertstelProzent fagHoechstsatz := by decide
 
-/-- Ausgewiesen (Prüfung durch Berechnung): Alle gelesenen Sätze liegen 2026 und 2027 im Rahmen des § 7 FAG 2024. -/
+/-- Ausgewiesen (Prüfung durch Berechnung): Kein gelesener Satz liegt 2026 oder 2027 über dem Höchstsatz des § 7 FAG 2024; wo kein Satz gelesen ist
+(Niederösterreich, Wien, Vorarlberg 2027), ist die Antwort `none`, nicht „im Rahmen“. -/
 theorem satz_im_fag_rahmen :
-    (∀ l, satzImRahmen l 2026 = true) ∧ (∀ l, satzImRahmen l 2027 = true) := by
-  refine ⟨fun l => ?_, fun l => ?_⟩ <;> cases l <;> decide
+    (∀ l, satzImRahmen l 2026 ≠ some false) ∧ (∀ l, satzImRahmen l 2027 ≠ some false) ∧
+    satzImRahmen .tirol 2026 = some true ∧ satzImRahmen .salzburg 2027 = some true ∧
+    satzImRahmen .wien 2026 = none ∧ satzImRahmen .vorarlberg 2027 = none := by
+  refine ⟨fun l => ?_, fun l => ?_, by decide, by decide, by decide, by decide⟩ <;> cases l <;> decide
 
 /-- Oberösterreich: der Festbetrag von 3 Mio. Euro hält den Rahmen nur bei genügend Ertragsanteilen ein: bei 2 Mrd. Euro ja, bei 400 Mio. Euro nein (Lesart). -/
 theorem ooe_rahmen_haengt_von_ertragsanteilen :
-    imFagRahmen .oberoesterreich 2026 200000000000 = true ∧
-    imFagRahmen .oberoesterreich 2026 40000000000 = false := by decide
+    imFagRahmen .oberoesterreich 2026 200000000000 = some true ∧
+    imFagRahmen .oberoesterreich 2026 40000000000 = some false := by decide
 
-/-- Burgenland, Kärnten, Tirol: ohne Festbetrag liegt die Umlage bei jedem Betrag im Rahmen. -/
+/-- Ausgewiesen (Beispiel mit erfundener Zahl, kein Beweis für jeden Betrag): Burgenland, Kärnten, Steiermark und Tirol (ohne Festbetrag): bei Ertragsanteilen von 1.234.567,89 Euro liegt die Umlage im Rahmen; für alle Beträge folgt das aus Satz höchstens 7,66 % (`satz_im_fag_rahmen`). -/
 theorem ohne_festbetrag_im_rahmen :
-    imFagRahmen .burgenland 2026 123456789 = true ∧ imFagRahmen .kaernten 2026 123456789 = true ∧
-    imFagRahmen .tirol 2026 123456789 = true ∧ imFagRahmen .steiermark 2026 123456789 = true := by decide
+    imFagRahmen .burgenland 2026 123456789 = some true ∧ imFagRahmen .kaernten 2026 123456789 = some true ∧
+    imFagRahmen .tirol 2026 123456789 = some true ∧ imFagRahmen .steiermark 2026 123456789 = some true := by decide
 
-/-- Die Obergrenze 2027 für Kärnten ist 5,6 vH, deutlich unter dem Höchstsatz. -/
+/-- Der Kärntner Satz 2027 (7,0 vH vermindert um 20 vH: 5,6 vH) liegt deutlich unter dem Höchstsatz des § 7 FAG 2024 (Satz, nicht Obergrenze). -/
 theorem ktn_2027_unter_hoechstsatz : ktnSatz 20 < fagHoechstsatz := by decide
 
 /-! ## Beträge -/
@@ -238,7 +245,7 @@ theorem bezirksumlage_beispiel : bezirksumlage 4000000000 20 = 800000000 := by d
 
 /-! ## Finanzkraft und Aufteilung -/
 
-/-- Der Schlüssel der Finanzkraft: 360 und 39 vH (Kärnten, Oberösterreich, Steiermark, Tirol), 500 und 100 vH (Vorarlberg); sonst nicht gelesen. -/
+/-- Der Schlüssel der Finanzkraft: 360 und 39 vH (Kärnten, Oberösterreich, Salzburg, Steiermark, Tirol), 500 und 100 vH (Vorarlberg); sonst nicht gelesen. -/
 theorem finanzkraft_schluessel :
     finanzkraftSchluessel .kaernten = some (360, 39) ∧ finanzkraftSchluessel .tirol = some (360, 39) ∧
     finanzkraftSchluessel .vorarlberg = some (500, 100) ∧ finanzkraftSchluessel .burgenland = none := by decide

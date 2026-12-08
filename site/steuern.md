@@ -103,7 +103,7 @@ wurden (Stand 7. Dezember 2026).
   Betriebsstätten im Land anknüpft, mit unterschiedlichen Namen und Sätzen: 30 % der Bemessungsgrundlage im Burgenland (Kulturförderungsbeitrag) und in Kärnten
   (Förderbeitrag für den Musikschulaufwand), 20 % in Tirol (Kulturförderungsabgabe), 4,70 Euro monatlich je zu entrichtendem ORF-Beitrag in der Steiermark
   (Kultur- und Sportförderungsabgabe).
-* **Umlagen unter Gebietskörperschaften.** Im Burgenland, in Kärnten, Oberösterreich, der Steiermark, Tirol und Vorarlberg zahlen die Gemeinden eine Landesumlage an das Land
+* **Umlagen unter Gebietskörperschaften.** Im Burgenland, in Kärnten, Oberösterreich, Salzburg, der Steiermark, Tirol und Vorarlberg zahlen die Gemeinden eine Landesumlage an das Land
   (Sätze zwischen 6,93 % und 7,66 % der Ertragsanteile; in Kärnten 7,0 %, für 2026 um 30 vH vermindert; in Oberösterreich zuzüglich 3 Mio. Euro jährlich),
   in Oberösterreich zusätzlich eine Bezirksumlage an die Bezirksgemeindeverbände.
 * **Steuersatz null.** Die Weinsteuer und die Schaumweinsteuer sind im Bundesrecht mit 0 Euro je Hektoliter bestimmt.
