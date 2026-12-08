@@ -59,7 +59,7 @@ Zitate (Wortlaut RIS):
 * **Wien, gedeckte Vorbauten (D 3): bestehende Erlaubnisse zahlen 2026 noch 24,50/12,40/2,60 Euro, ab 2027 30/20/10 Euro; neue Erlaubnisse zahlen nach dem Inkrafttreten von LGBl. Nr. 3/2026 (Monatserster nach der Kundmachung vom 24. 2. 2026, also 1. 3. 2026) schon 2026 30/20/10 Euro** (§ 18 Abs 18 Z 1 und 4, `d3_uebergang`; das Modell fragt die Fassung vom 7. 12. 2026, nicht Jänner und Februar 2026).
 * **Kärnten: drei Obergrenzen nach der Zeitbasis (22 Euro je Tag, 109 Euro je Monat, 363 Euro je Jahr), nicht zusammen** (`ktn_deckel`); ob mehrere Abgaben desselben Schuldners zusammen gedeckelt werden, sagt der Wortlaut nicht.
 * **Niederösterreich: Der Tarif nennt Höchstsätze; die Gemeinde setzt den Satz** (`noe_hoechstsatz`); der Schanigarten (Post 2) höchstens 185 Euro je angefangene 10 m² und Monat.
-* **Oberösterreich, Steiermark, Salzburg und Tirol erfassen nur Unternehmen** (Versorgung, in Tirol und der Steiermark auch öffentlicher Verkehr) mit 3, 3, 6 und 6 v.H. der Roheinnahmen oder Bemessungsgrundlage; ein Gastgarten ist dort kein Gegenstand dieser Landesgesetze (`unternehmen_hoechstsatz`). Die Steiermark bemisst nach den Bruttoeinnahmen im Gemeindegebiet, Salzburg nach den Roheinnahmen im Jahr vor der Abgabepflicht, Tirol nach den Entgelten ohne Umsatzsteuer, Oberösterreich nach den Roheinnahmen im Gemeindegebiet: im Modell ist die Bemessungsgrundlage eine Eingabe.
+* **Oberösterreich, Steiermark, Salzburg und Tirol erfassen nur Unternehmen** (Versorgung, in Tirol und der Steiermark auch öffentlicher Verkehr) mit 3, 3, 6 und 6 v.H. der Roheinnahmen oder Bemessungsgrundlage; ein Gastgarten ist dort kein Gegenstand dieser Landesgesetze (`unternehmen_hoechstsatz`). Die Steiermark bemisst nach den Bruttoeinnahmen im Gemeindegebiet, Salzburg nach den Roheinnahmen im Jahr vor der Abgabepflicht, Tirol nach den Entgelten ohne Umsatzsteuer, Oberösterreich nach den Roheinnahmen im Gemeindegebiet: im Modell ist die Bemessungsgrundlage eine Eingabe. Kärnten (K-GGBG, Höchstsatz 6 v.H. der Nettoerlöse) steht im Modul `GemeindeAbg.Gemeindegrundbenuetzung`; dieses Modul rechnet dafür nicht (`nichtErfasst`).
 * **Burgenland und Vorarlberg: kein Gebrauchsabgabegesetz gefunden; in der Steiermark nur das Benützungsabgabegesetz für gemeindeeigene Versorgungsunternehmen, kein Gesetz für Gastgärten.** Suche im RIS (Landesrecht, geltende Fassung am 7. Dezember 2026) mit den Suchworten „Gebrauchsabgabe“, „Gebrauchsabgaben“ und „Sondernutzung“ und in der Landesgesetzblattsuche; im RIS-Landesrecht der drei Länder kam in Burgenland und Vorarlberg kein Gesetz dieses Titels oder Gegenstands vor, in der Steiermark nur das Benützungsabgabegesetz (nur Versorgungsunternehmen, Gastgärten nicht).
   **Nicht gefunden, nicht „gibt es nicht“.** Ob und wie die Gemeinden dort auf Grundlage des § 16 Abs 1 Z 14 FAG 2024 Abgaben erheben, ist nicht geklärt; ihre Verordnungen und privatrechtliche Entgelte sind nicht gelesen.
 * **Graz: Für Gastgärten gibt es kein Landesgesetz, aber eine Entgelt-Richtlinie der Stadt (Zonen A, B1, B2, C, Mindestentgelt für 10 m²).** Sie spricht von „Entgelt“ und von Gestattungsverträgen; ob das eine Abgabe oder ein privatrechtliches Entgelt ist, ist **nicht geklärt** (keine Entscheidung dazu gefunden). Eine Indexanpassung für 2027 wurde im RIS **nicht gefunden**; das Modell nimmt die Beträge der Fassung 2026 (`graz_gastgarten`). Die Zone der Straße nach dem Plan zur Richtlinie ist Eingabe.
@@ -123,7 +123,7 @@ inductive UErgebnis where
   | betrag (cent : Nat)
   /-- Der Satz der Gemeinde in Promille liegt über dem Höchstsatz. -/
   | satzUnzulaessig
-  /-- Das Land kennt diese Abgabe nach dem gelesenen Gesetz nicht (Tarif oder kein Gesetz gefunden). -/
+  /-- In diesem Modul nicht modelliert: kein Höchstsatz hier gelesen. Für Kärnten steht die Abgabe der Gemeindeunternehmen im eigenen Gesetz (K-GGBG, `GemeindeAbg.Gemeindegrundbenuetzung`, Höchstsatz 6 v.H. der Nettoerlöse), für die übrigen Länder wurde hier kein Gesetz über diese Abgabe gelesen (nicht: es gibt keines). -/
   | nichtErfasst
   deriving DecidableEq, Repr
 
@@ -338,7 +338,7 @@ def grazGastgartenEntgelt (z : GrazZone) (m2 monate : Nat) : Nat := grazGastgart
 /-- Welches Land hat welches Gesetz: Burgenland und Vorarlberg nicht gefunden (Definitionssatz, ausgewiesen). -/
 theorem nicht_gefunden : gesetz .burgenland = .nichtGefunden ∧ gesetz .vorarlberg = .nichtGefunden := ⟨rfl, rfl⟩
 
-/-- Oberösterreich, Steiermark, Salzburg und Tirol: Höchstsatz 3, 3, 6 und 6 v.H.; ein Promille mehr ist unzulässig, die Grenze selbst zulässig; bei einem Satz im Rahmen ist die Abgabe der Hundertsatz der Roheinnahmen. -/
+/-- Oberösterreich, Steiermark, Salzburg und Tirol: Höchstsatz 3, 3, 6 und 6 v.H.; ein Promille mehr ist unzulässig, die Grenze selbst zulässig; bei einem Satz im Rahmen ist die Abgabe der Hundertsatz der Roheinnahmen. Für Kärnten rechnet dieses Modul nicht (`nichtErfasst` heißt: hier nicht modelliert; das K-GGBG steht in `GemeindeAbg.Gemeindegrundbenuetzung`). -/
 theorem unternehmen_hoechstsatz :
     unternehmensabgabe .oberoesterreich 100000000 30 = .betrag 3000000 ∧ unternehmensabgabe .oberoesterreich 100000000 31 = .satzUnzulaessig ∧
     unternehmensabgabe .salzburg 100000000 60 = .betrag 6000000 ∧ unternehmensabgabe .salzburg 100000000 61 = .satzUnzulaessig ∧

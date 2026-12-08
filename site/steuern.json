@@ -2972,14 +2972,14 @@
    {
     "kurz": "VStG 1954",
     "norm": "Gesetz insgesamt (RIS: aufgehoben)",
-    "url": "https://www.ris.bka.gv.at/eli/bgbl/1954/192/P3/NOR12052318"
+    "url": "https://www.ris.bka.gv.at/eli/bgbl/1954/192/P0/NOR11003873"
    }
   ],
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "RIS führt das Vermögensteuergesetz 1954 als durch BGBl. I Nr. 61/2018 aufgehoben (außer Kraft seit 31. 12. 2018). Wann die Erhebung tatsächlich endete, wurde nicht geprüft. Die FAG 2024 nennt die Vermögensteuer in § 9 Z 1 weiterhin.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Steuer noch); RIS Bundesrecht, Gesetzesnummer 10003838"
+  "anmerkung": "Erhebung endete mit den Sachverhalten bis 31. 12. 1993: Nach § 25a VStG 1954 (eingefügt durch Art. XII BGBl. Nr. 818/1993) ist das Gesetz „auf Sachverhalte nicht mehr anzuwenden, die nach dem 31. Dezember 1993 liegen“. Rechtsgrund der Aufhebung des Gesetzes: BGBl. I Nr. 61/2018 (RIS: außer Kraft seit 31. 12. 2018, Zweites Bundesrechtsbereinigungsgesetz). Die FAG 2024 nennt die Vermögensteuer in § 9 Z 1 weiterhin.",
+  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Steuer noch); VStG 1954 § 25a (RIS NOR12052953); RIS Bundesrecht, Gesetzesnummer 10003838"
  },
  {
   "name": "Gewerbesteuer",
@@ -2995,8 +2995,8 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "RIS führt das Gewerbesteuergesetz 1953 als durch BGBl. I Nr. 61/2018 aufgehoben (außer Kraft seit 31. 12. 2018). Wann die Erhebung tatsächlich endete, wurde nicht geprüft.",
-  "quelle": "RIS Bundesrecht, Gesetzesnummer 10003844"
+  "anmerkung": "Erhebung endete mit den Erhebungszeiträumen bis 31. 12. 1993: Das Gewerbesteuergesetz 1953 „ist vorbehaltlich der Z 2 für Erhebungszeiträume ab 1. Jänner 1994 nicht mehr anzuwenden“ (Art. VII Z 1 BGBl. Nr. 818/1993); Z 2: Bei einem vom Kalenderjahr abweichenden, im Kalenderjahr 1994 endenden Wirtschaftsjahr wird auf den bis 31. 12. 1993 angefallenen Gewerbeertrag noch Gewerbesteuer erhoben. Rechtsgrund der Aufhebung des Gesetzes: BGBl. I Nr. 61/2018 (RIS: außer Kraft seit 31. 12. 2018).",
+  "quelle": "GewStG 1953 § 0 (RIS NOR11003879, Hinweis auf Art. VII BGBl. Nr. 818/1993); BGBl. Nr. 818/1993 Art. VII; RIS Bundesrecht, Gesetzesnummer 10003844"
  },
  {
   "name": "Sonderabgabe von Erdöl",
@@ -3012,8 +3012,8 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt die Abgabe in § 9 Z 2 weiterhin.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004326"
+  "anmerkung": "Erhebung endete am 30. 4. 1995: Nach § 8 Abs 1 sind die Bestimmungen in den Fällen des § 1 Abs 1 Z 1 und 3 auf Vorgänge anzuwenden, die „nach dem 31. Dezember 1980 und vor dem 1. Mai 1995 bewirkt werden“ (Z 2: auf Vorgänge mit maßgeblichem Zeitpunkt vor dem 1. Mai 1995); für Lagerbestände am 30. April 1995 wird die Abgabe auf Antrag erstattet (§ 8 Abs 4). Rechtsgrund der Aufhebung des Gesetzes: BGBl. I Nr. 61/2018 (RIS: außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt die Abgabe in § 9 Z 2 weiterhin.",
+  "quelle": "Erdöl-SAG § 8 (RIS NOR12054458); FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004326"
  },
  {
   "name": "Straßenverkehrsbeitrag",
@@ -3029,8 +3029,8 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Aufgehoben durch BGBl. I Nr. 61/2018 (außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt den Beitrag in § 9 Z 2 weiterhin.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt den Beitrag noch); RIS Bundesrecht, Gesetzesnummer 10004282"
+  "anmerkung": "Erhebung endete mit den Güterbeförderungen bis 31. 12. 1994: Das Straßenverkehrsbeitragsgesetz „ist auf Güterbeförderungen nach dem 31. Dezember 1994 nicht mehr anzuwenden“ (Art. II BGBl. Nr. 629/1994). Rechtsgrund der Aufhebung des Gesetzes: BGBl. I Nr. 61/2018 (RIS: außer Kraft seit 31. 12. 2018). Die FAG 2024 nennt den Beitrag in § 9 Z 2 weiterhin.",
+  "quelle": "BGBl. Nr. 629/1994 Art. II (RIS NOR11004318, Hinweis); FAG 2024 § 9 (RIS NOR40258537) (nennt den Beitrag noch); RIS Bundesrecht, Gesetzesnummer 10004282"
  },
  {
   "name": "Kunstförderungsbeitrag",
@@ -3183,7 +3183,7 @@
    "AustrianLawLean/LandesAbg/Windkraft.lean"
   ],
   "satzname": "erhoehung_2025",
-  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2); die Landesregierung setzt die Höhe durch Verordnung fest, im Gesetz stehen dafür Höchstbeträge von 3 000 und 1 400 Euro pro Megawatt (§ 22e Abs 5). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567), die in den Fassungen LGBl. Nr. 76/2025 und 58/2026 gilt. Das Modell rechnet die Erhöhung je Jahr auf die Grundabgabe (Lesart, nicht kumuliert; die erhöhten Beträge überschreiten die gesetzlichen Höchstbeträge, Lesart: Die Höchstbeträge begrenzen die Grundabgabe der Verordnung). Photovoltaik vor 2025 ist nicht modelliert (die Verordnung rechnete bis 19. 12. 2024 je Hektar); der Gemeindeanteil der Altanlagen (400 bis 1 500 beziehungsweise 350 bis 700 Euro je Megawatt) ist nicht modelliert, weil die Stufen weder im Gesetz noch in der Verordnung stehen.",
+  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2); die Landesregierung setzt die Höhe durch Verordnung fest, im Gesetz stehen dafür Höchstbeträge von 3 000 und 1 400 Euro pro Megawatt (§ 22e Abs 5). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567), die in den Fassungen LGBl. Nr. 76/2025 und 58/2026 gilt. Das Modell rechnet die Erhöhung je Jahr auf die Grundabgabe (Lesart, nicht kumuliert; die erhöhten Beträge überschreiten die gesetzlichen Höchstbeträge, Lesart: Die Höchstbeträge begrenzen die Grundabgabe der Verordnung). Photovoltaik vor 2025 ist nicht modelliert (die Verordnung rechnete bis 19. 12. 2024 je Hektar); der Gemeindeanteil der Altanlagen (400 bis 1 500 beziehungsweise 350 bis 700 Euro je Megawatt) ist nicht modelliert, weil die Stufen weder im Gesetz noch in der Verordnung stehen. Die Gemeindebeträge von 1 500 und 700 Euro je Megawatt (§ 22e Abs 2) gelten in dieser Fassung seit 20. 12. 2024 (LGBl. Nr. 107/2024); davor stand die Abgabe in § 53b Bgld. RPG 2019 und fiel zu 50 % dem Land und zu 50 % der Gemeinde zu, die Teilung für 2023 und 2024 ist im Modell nicht modelliert.",
   "quelle": "Bgld. RPG 2019 § 22e (RIS LBG40027529); VO Bemessungsgrundlage § 2 (RIS LBG40029567)"
  },
  {
@@ -5078,6 +5078,16 @@
     "kurz": "Sbg. ALG",
     "norm": "§ 11",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12003083/LSB12003083.html"
+   },
+   {
+    "kurz": "Sbg. ALG",
+    "norm": "§ 11a",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002241/LSB40002241.html"
+   },
+   {
+    "kurz": "Sbg. ALG",
+    "norm": "§ 15",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12003088/LSB12003088.html"
    }
   ],
   "satz": "Beleuchtung ein Viertel der Kosten (§ 3), Gehsteig die Hälfte, bei einseitigem Gehsteig beiderseits je ein Viertel (§ 6), Berechnung nach den von der Gemeindevertretung festgestellten Durchschnittskosten je Laufmeter und der Seitenlänge des flächengleichen Quadrates; Hauptkanal ein Viertel der Durchschnittskosten je Längenmeter mal Längenausdehnung des Bauplatzes (1 200 m² gleich Seite des Quadrats, bis 2 000 m² verhältnisgleich, darüber Staffel mit 3 600 m²; Zuschlag 20 oder 30 v.H. nach Höhe oder Geschossen; 60 v.H. bei reinem Schmutzwasserkanal), nur in der Landeshauptstadt Salzburg (§ 15 Abs 1); in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
@@ -5086,8 +5096,8 @@
    "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
   ],
   "satzname": "sbg_beleuchtung",
-  "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Die Durchschnittskosten je Laufmeter stellen die Gemeinden durch Beschluss fest; sie stehen nicht im RIS-Landesrecht und sind im Modell Eingabe. Beleuchtung und Gehsteig gelten in allen Gemeinden, die Hauptkanalbestimmungen nur in der Stadt Salzburg (§ 15 Abs 1). Nicht modelliert sind Verordnungen über Erfordernis und Zeitpunkt, Schuldner und Haftung, Verfahren und Verjährung.",
-  "quelle": "Sbg. ALG §§ 3, 6, 11 (RIS LSB40002238, LSB40002239, LSB12003083); Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
+  "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Die Durchschnittskosten je Laufmeter stellen die Gemeinden durch Beschluss fest; sie stehen nicht im RIS-Landesrecht und sind im Modell Eingabe. Beleuchtung und Gehsteig gelten in allen Gemeinden, die Hauptkanalbestimmungen nur in der Stadt Salzburg (§ 15 Abs 1). Bei Bauplätzen mit landwirtschaftlicher Viehhaltung und Senkgrube bleibt die Fläche über 1 200 m² vorläufig außer Anschlag und wird bei Aufgabe der Viehhaltung nachträglich ermittelt (§ 11a). Nicht modelliert sind Verordnungen über Erfordernis und Zeitpunkt, Schuldner und Haftung, Verfahren und Verjährung.",
+  "quelle": "Sbg. ALG §§ 3, 6, 11, 11a, 15 (RIS LSB40002238, LSB40002239, LSB12003083, LSB40002241, LSB12003088); Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
  },
  {
   "name": "Hundesteuer (Stadt Salzburg)",
@@ -6575,8 +6585,8 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Der Abgabe unterlag die Benützung von Straßen mit öffentlichem Verkehr durch schwere Lastfahrzeuge (§ 1 Abs 1 StraBAG). Das RIS führt das Straßenbenützungsabgabegesetz als außer Kraft seit 31. 12. 2003 (Beachte: § 11 Abs 7 in Verbindung mit der Kundmachung BGBl. II Nr. 568/2003). Die FAG 2024 nennt die Straßenbenützungsabgabe in § 9 weiterhin.",
-  "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004909"
+  "anmerkung": "Der Abgabe unterlag die Benützung von Straßen mit öffentlichem Verkehr durch schwere Lastfahrzeuge (§ 1 Abs 1 StraBAG). Erhebung endete am 31. 12. 2003: Das Gesetz tritt „mit dem Beginn der Einhebung einer fahrleistungsabhängigen Maut gemäß § 6 Bundesstraßen-Mautgesetz 2002 außer Kraft“ und ist „letztmalig auf alle abgabepflichtigen Straßenbenützungen anzuwenden, die vor dem Beginn der Einhebung“ der Maut erfolgen (§ 11 Abs 7); den Beginn legt die Verordnung BGBl. II Nr. 568/2003 mit 1. Jänner 2004 fest. Das RIS führt das Gesetz als außer Kraft seit 31. 12. 2003. Die FAG 2024 nennt die Straßenbenützungsabgabe in § 9 weiterhin.",
+  "quelle": "StraBAG § 11 Abs 7 (RIS NOR40043823); BGBl. II Nr. 568/2003; FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); RIS Bundesrecht, Gesetzesnummer 10004909"
  },
  {
   "name": "Sicherheitsabgabe (Luftfahrt)",
@@ -6602,7 +6612,7 @@
   "satz": null,
   "module": [],
   "satzname": null,
-  "anmerkung": "Für den Antritt eines Fluges von einem inländischen Zivilflugplatz war eine Sicherheitsabgabe zu entrichten, Abgabenschuldner war der Zivilflugplatzhalter (§ 11 Abs 1 und 3 LSG 1992); sie betrug 7,964 Euro, für Transferpassagiere 3,982 Euro (§ 13 Abs 1, Fassung bis 31. 12. 2010). Das RIS führt das Luftfahrtsicherheitsgesetz 1992 als aufgehoben durch BGBl. I Nr. 111/2010 (außer Kraft seit 31. 12. 2010); der 4. Abschnitt ist letztmalig auf Abgabenschulden anzuwenden, die vor dem 1. 1. 2011 entstanden sind (§ 20 LSG 2011). Im Luftfahrtsicherheitsgesetz 2011 kommt das Wort „Sicherheitsabgabe“ nicht vor. Die FAG 2024 nennt die Sicherheitsabgabe in § 9 weiterhin.",
+  "anmerkung": "Für den Antritt eines Fluges von einem inländischen Zivilflugplatz war eine Sicherheitsabgabe zu entrichten, Abgabenschuldner war der Zivilflugplatzhalter (§ 11 Abs 1 und 3 LSG 1992); sie betrug 7,964 Euro, für Transferpassagiere 3,982 Euro (§ 13 Abs 1, Fassung bis 31. 12. 2010). Erhebung endete mit den Abgabenschulden bis 31. 12. 2010; Rechtsgrund der Aufhebung des Luftfahrtsicherheitsgesetzes 1992: BGBl. I Nr. 111/2010 (RIS: außer Kraft seit 31. 12. 2010). Der 4. Abschnitt ist letztmalig auf Abgabenschulden anzuwenden, die vor dem 1. 1. 2011 entstanden sind (§ 20 LSG 2011). Im Luftfahrtsicherheitsgesetz 2011 kommt das Wort „Sicherheitsabgabe“ nicht vor. Die FAG 2024 nennt die Sicherheitsabgabe in § 9 weiterhin.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (nennt die Abgabe noch); BMF, Verzeichnis der Abgabenarten (Sicherheitsbeitrag); RIS Bundesrecht, Gesetzesnummer 10012183"
  },
  {

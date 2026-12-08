@@ -17,12 +17,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (8. 12. 2026): `ris.py judikatur "K-GGBG"` beim VwGH, VfGH und Landesverwaltungsgericht: je 0 Treffer. **Keine Rechtsprechung** zum K-GGBG gefunden (nicht „es gibt keine“: nur die Abfrage nach der Norm; eine Volltextsuche wurde nicht gemacht). **Kein Praxisfall.**
+Abgefragt (8. 12. 2026): `ris.py judikatur "K-GGBG"` beim VwGH, VfGH und Landesverwaltungsgericht: je 0 Treffer. **Keine Rechtsprechung** zum K-GGBG gefunden (nicht „es gibt keine“: nur die Abfrage nach der Norm; Volltextsuche mit den Suchworten `Gemeindegrund-Benützungsabgabegesetz` und `Gemeindegrund-Benützungsabgabe Kärnten` bei VfGH, VwGH und Landesverwaltungsgerichten: je 0 Treffer). **Kein Praxisfall.**
 
 ## Befunde
 
 * **Das Gesetz ist eine Ermächtigung mit Obergrenze, kein Tarif (`satz_im_rahmen`):** „berechtigt“ (§ 1 Abs 1), der Hundertsatz darf 6 v.H. der Nettoerlöse nicht überschreiten (§ 2 Abs 1); den Satz selbst nennt das Gesetz nicht (Eingabe). Ohne Satz ist die Frage nach dem Rahmen weder „ja“ noch „nein“ (`imRahmen none = none`).
-* **Das Gesetz kennt keine Befreiung und keinen Ermäßigungstatbestand:** Es hat nur die drei Paragraphen oben (kein „Befreiungen“-Paragraph; das ist „nicht geregelt“, nicht „nicht gefunden“). Der Auftrag nannte „Befreiungen“; im Gesetz stehen keine.
+* **Das Gesetz kennt keine Befreiung und keinen Ermäßigungstatbestand:** Es hat nur die drei Paragraphen oben (kein „Befreiungen“-Paragraph; das ist „nicht geregelt“, nicht „nicht gefunden“).
 * **Der Rahmen von 6 v.H. ist eine Obergrenze je Jahr und je Bemessungsgrundlage (`abgabe_hoechstens_6_prozent`):** Die Abgabe liegt bei jedem Hundertsatz im Rahmen und jedem Betrag der Nettoerlöse nie über sechs Hundertstel der Nettoerlöse.
 * **Durchleitung: Wer fremde Leistungen durch seine Leitungen führt, zahlt auch dafür (§ 3 Abs 2).** Der Wortlaut sagt, es sei „die Abgabe zugrunde zu legen, welche der Abgabenpflichtige gemäß Abs. 1 für die von ihm selbst erbrachten Leistungen zu entrichten hat“; das Modell liest das als **Lesart** so, dass derselbe Hundertsatz auf die Nettoerlöse der fremden Leistungen angewendet wird (`durchleitung_gleicher_satz`).
   Offen bleibt, welche Nettoerlöse für die fremde Leistung maßgeblich sind (Entgelt des Dritten oder Systemnutzungsentgelt), weil der Wortlaut dazu nichts sagt.

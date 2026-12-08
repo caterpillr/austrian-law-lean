@@ -62,7 +62,7 @@ theorem frage_ooe_dachausbau :
 
 open LandesAbg.Windkraft in
 /-- **Frage:** Ist die Windkraftabgabe einer neuen Anlage im Burgenland 2025 höher als die 3.000 Euro je Megawatt, die das Gesetz als Höchstbetrag der Verordnung nennt?
-    **Antwort:** Ja (nach der Lesart, dass die Höchstbeträge nur die Grundabgabe der Verordnung begrenzen): Die Verordnung erhöht die 3.000 Euro für 2025 um 36,61 %, das sind 4.098,30 Euro je Megawatt.
+    **Antwort:** Ja (nach der Lesart, dass die Höchstbeträge nur die Grundabgabe der Verordnung begrenzen): Die Verordnung erhöht die 3.000 Euro für 2025 um 36,61 %, das sind 4.098,30 Euro je Megawatt; § 22e Abs 6 schreibt die jährliche marktpreisabhängige Erhöhung ausdrücklich vor, ob sie den Höchstbetrag des Abs 5 überschreiten darf, sagt das Gesetz nicht.
     Für 2026 steht im RIS keine Erhöhung (die Verordnung nennt sie nur bis 2025), das Modell sagt dafür `erhoehungNichtGelesen`, nicht 4.098,30 Euro. -/
 theorem frage_bgld_windkraft_2025 :
     centJeMW .wind .neu 2025 = .cent 409830 ∧ 300000 < 409830 ∧

@@ -4,6 +4,7 @@
 Fassung: RIS, Landesrecht Burgenland in der geltenden Fassung am 7. Dezember 2026 (Abruf am 8. 12. 2026), CC BY 4.0. Burgenländisches Raumplanungsgesetz 2019 (Gesetzesnummer 20001224, LGBl. Nr. 49/2019) § 22e (`LBG40027529`; Inkrafttreten der Fassung 20. 12. 2024, LGBl. Nr. 107/2024).
 Verordnung der Burgenländischen Landesregierung vom 29. Juni 2023, mit der die Bemessungsgrundlage für die Berechnung der Windkraft- und Photovoltaikabgabe festgelegt wird (Gesetzesnummer 20001418, LGBl. Nr. 47/2023, in der Fassung LGBl. Nr. 76/2025 und 58/2026): § 1 (`LBG40028607`), § 2 (`LBG40029567`, ab 1. 1. 2025), § 3 (`LBG40029568`, ab 25. 7. 2026).
 Die Fassung ab 1. Jänner 2027 (Abruf mit `--datum 2027-01-01`) ist für § 22e und die Verordnung gleich (dieselben Dokumente, derselbe Text): **keine Änderung zum 1. 1. 2027**. Das Gesetz LGBl. Nr. 72/2026 (Raumplanungsgesetz, ausgegeben 28. 10. 2026; Batterie-Energiespeicheranlagen) ändert § 22e nicht.
+**Frühere Fassungen:** Bis 19. 12. 2024 stand die Abgabe in § 53b Bgld. RPG 2019 (Fassungen vom 1. 6. 2023 und 1. 6. 2024, abgerufen mit `ris.py ... --datum`): Dort fielen die Abgaben zu 50 % dem Land und zu 50 % der Gemeinde der Anlage zu, die Höchstbeträge standen noch in Euro „pro Hektar beanspruchter Fläche“ (Photovoltaik) und „pro Megawatt“ (Windkraft), und die Anpassung folgte dem Verbraucherpreisindex 2020 (Abs 6 der Fassung 2023: „mindestens 5%“, Auf- und Abrunden auf den vollen Cent). Die Gemeindebeträge von 1 500 und 700 Euro je Megawatt (§ 22e Abs 2) und die marktpreisabhängige Erhöhung (EPEX-Durchschnitt, Abs 6) gelten erst seit LGBl. Nr. 107/2024.
 Im RIS steht **keine Verordnung für 2026**: Die Erhöhung für 2026 (§ 22e Abs 6 verlangt sie jährlich) ist weder in der Verordnung (letzte Erhöhung: 2025, § 2 Abs 6) noch in einer weiteren Kundmachung gefunden (Landesgesetzblatt-Suche nach Windkraft und Photovoltaikabgabe, 8. 12. 2026): Das Modell sagt `Luecke.erhoehungNichtGelesen`, nicht „gleich wie 2025“.
 
 Zitate (Wortlaut RIS):
@@ -28,9 +29,9 @@ Abgefragt (8. 12. 2026): `ris.py judikatur "RPG 2019 §22e"` und `"Bgld. RPG 201
 ## Befunde
 
 * **Eine neue Windkraftanlage zahlt 2025 nicht 3 000, sondern 4 098,30 Euro je Megawatt, eine neue Photovoltaikanlage 1 912,54 Euro (`erhoehung_2025`).** Die Verordnung setzt die Beträge von 3 000 und 1 400 Euro fest und erhöht sie für 2025 um 36,61 %; für Windkraft gab es 2023 +62,28 % (4 868,40 Euro) und 2024 +19,41 % (3 582,30 Euro, `erhoehung_wind_2023_2024`).
-* **Die Erhöhungen übersteigen die gesetzliche „maximale“ Abgabe von 3 000 und 1 400 Euro** (`erhoehung_ueber_hoechstbetrag`). Das ist die **Lesart**, dass die Höchstbeträge des Abs 5 die in der Verordnung festgesetzte Grundabgabe begrenzen und Abs 6 darauf aufbaut („Beträge nach der Verordnung gemäß Abs. 5 zweiter Satz“); ein Wortlaut, der die erhöhten Beträge ausdrücklich ausnimmt, steht nicht im Gesetz. Das Modell rechnet so, wie die Verordnung es festlegt.
+* **Die Erhöhungen übersteigen die gesetzliche „maximale“ Abgabe von 3 000 und 1 400 Euro** (`erhoehung_ueber_hoechstbetrag`). Das ist die **Lesart**, dass die Höchstbeträge des Abs 5 die in der Verordnung festgesetzte Grundabgabe begrenzen und Abs 6 darauf aufbaut („Beträge nach der Verordnung gemäß Abs. 5 zweiter Satz“); ein Wortlaut, der die erhöhten Beträge ausdrücklich ausnimmt, steht nicht im Gesetz. Für diese Lesart spricht, dass Abs 6 die Erhöhung seit der Fassung LGBl. Nr. 107/2024 ausdrücklich als „jährlich marktpreisabhängig“ vorschreibt (Beginn 1. Jänner 2023 für Windkraft) und der Höchstbetrag selbst im selben Absatz 5 genannt wird; gegen sie, dass „maximal“ und „bis zur maximalen Abgabe“ (Abs 5 vierter Satz, Altanlagen) betragsmäßig gelesen werden können. Die Fassungen vor 2024 kannten stattdessen die Anpassung nach dem Verbraucherpreisindex. Das Modell rechnet so, wie die Verordnung es festlegt.
 * **Für Anlagen, die schon vor LGBl. Nr. 42/2022 genehmigt und fertiggestellt waren, steigt die Abgabe in fünf Stufen** (Windkraft 800, 1 350, 1 900, 2 450, 3 000 Euro je Megawatt; Photovoltaik 700, 875, 1 050, 1 225, 1 400 Euro; `bestand_staffel_linear`, gleiche Stufenhöhe: 550 und 175 Euro).
-* **Das Gesetz verteilt die Abgabe: Gemeinde 1 500 Euro je Megawatt Windkraft oder 700 Euro Photovoltaik, der Rest dem Land** (`verteilung_neuanlage`); für Altanlagen steigt der Gemeindeanteil in vier Jahren linear von 400 auf 1 500 (Windkraft) und von 350 auf 700 (Photovoltaik), die Stufen stehen aber weder im Gesetz noch in der Verordnung: `Teilung.altanlageNichtModelliert`.
+* **Ab 2025 verteilt das Gesetz die Abgabe so (Lesart): Gemeinde 1 500 Euro je Megawatt Windkraft oder 700 Euro Photovoltaik, der Rest dem Land** (`verteilung_neuanlage`). Abs 2 sagt, die Abgaben fielen „nach Maßgabe einer Verordnung gemäß Abs. 5“ in dieser Höhe der Gemeinde zu; die Verordnung enthält keine Gemeindebeträge, das Modell wendet die Beträge des Abs 2 unmittelbar an. Für 2023 und 2024 galt noch § 53b alter Fassung mit der Teilung 50 : 50: `Teilung.luecke .nichtModelliert` (`verteilung_vor_2025`). Für Altanlagen steigt der Gemeindeanteil in vier Jahren linear von 400 auf 1 500 (Windkraft) und von 350 auf 700 (Photovoltaik), die Stufen stehen aber weder im Gesetz noch in der Verordnung: `Teilung.altanlageNichtModelliert`.
 * **Die Erhöhung wirkt auf die Grundabgabe, nicht kumuliert (Lesart).** Rechnete man 2025 die drei Erhöhungen der Windkraftabgabe hintereinander auf, ergäben sich 7 941,61 statt 4 098,30 Euro je Megawatt (`kumulativ_unterschied`). Die Verordnung erhöht jeweils die im betreffenden Jahr zu entrichtende Abgabe um einen Prozentsatz und nennt für jedes Jahr einen eigenen Prozentsatz zur Grundabgabe; die Staffel für Altanlagen wird zuerst bestimmt (Abs 2 und 3) und dann erhöht.
 * **Der Abgabenanspruch entsteht mit der Fertigstellung; die erste Abgabe ist drei Monate nach Ablauf des Fertigstellungsmonats fällig** (Lesart: am Ende des dritten Folgemonats, `erstfaelligkeit_beispiele`); jede weitere am 30. Juni.
 
@@ -39,7 +40,7 @@ Abgefragt (8. 12. 2026): `ris.py judikatur "RPG 2019 §22e"` und `"Bgld. RPG 201
 
 ## Nicht modelliert
 
-* Die Anlagenarten nach § 22e Abs 1 Z 1 bis 4 (Anlagen nach § 22d Abs 3 und § 22f, Grünflächen mit gesonderter Ausweisung nach § 40 Abs 2), die Feststellung der Leistung der Anlage, die Gemeindestufen der Altanlagen (Abs 2 dritter Satz), die Bescheidwirkung für Folgejahre (Abs 7), die Teilung der Abgabenverwaltung (Amt der Landesregierung), die Zweckbindung der Landesabgabe (Klima- und Sozialfonds, Abs 2), das Außerkrafttreten der Verordnung bei Absinken der Tarifförderung unter die Sätze des § 3 Abs 2 (Eingabe nicht modelliert), der Abgabenanspruch nach Abbruch der Anlage (Abs 4 erster Satz: endet mit dem Abbruch), die anteilige Abgabe im Jahr der Fertigstellung (im Gesetz nicht geregelt).
+* Die Herleitung der Prozentsätze der Verordnung aus dem Durchschnitt des „EPEX Österreich Spot Base Monthly“ der vorangegangenen zehn Jahre (Abs 6 zweiter und dritter Satz; die Sätze sind Eingaben der Verordnung), die Abgabe für 2023 und 2024 nach § 53b alter Fassung (Teilung 50 : 50 von Land und Gemeinde, Anpassung nach dem Verbraucherpreisindex), die Anlagenarten nach § 22e Abs 1 Z 1 bis 4 (Anlagen nach § 22d Abs 3 und § 22f, Grünflächen mit gesonderter Ausweisung nach § 40 Abs 2), die Feststellung der Leistung der Anlage, die Gemeindestufen der Altanlagen (Abs 2 dritter Satz), die Bescheidwirkung für Folgejahre (Abs 7), die Teilung der Abgabenverwaltung (Amt der Landesregierung), die Zweckbindung der Landesabgabe (Klima- und Sozialfonds, Abs 2), das Außerkrafttreten der Verordnung bei Absinken der Tarifförderung unter die Sätze des § 3 Abs 2 (Eingabe nicht modelliert), der Abgabenanspruch nach Abbruch der Anlage (Abs 4 erster Satz: endet mit dem Abbruch), die anteilige Abgabe im Jahr der Fertigstellung (im Gesetz nicht geregelt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -141,16 +142,18 @@ def gemeindeCentJeMW (a : Anlage) : Nat :=
   | .wind => 150000
   | .photovoltaik => 70000
 
-/-- Die Verteilung der Jahresabgabe einer Neuanlage: Gemeinde- und Landesanteil in Cent. Altanlagen: nicht modelliert (die Gemeindestufen stehen weder im Gesetz noch in der Verordnung). Lesart: Die Beträge des Abs 2 gelten ohne weitere Verordnung. -/
+/-- Die Verteilung der Jahresabgabe einer Neuanlage: Gemeinde- und Landesanteil in Cent. Altanlagen: nicht modelliert (die Gemeindestufen stehen weder im Gesetz noch in der Verordnung). Vor 2025: nicht modelliert (§ 53b alter Fassung teilte 50 : 50). Lesart: Die Beträge des Abs 2 gelten ohne weitere Verordnung. -/
 def verteilung (a : Anlage) (g : Genehmigung) (jahr leistungKW : Nat) : Teilung :=
   match g with
   | .bestand _ => .altanlageNichtModelliert
   | .neu =>
-    match centJeMW a .neu jahr with
-    | .luecke l => .luecke l
-    | .cent c =>
-      let gem := leistungKW * min (gemeindeCentJeMW a) c / 1000
-      .geteilt gem (leistungKW * c / 1000 - gem)
+    if jahr < 2025 then .luecke .nichtModelliert
+    else
+      match centJeMW a .neu jahr with
+      | .luecke l => .luecke l
+      | .cent c =>
+        let gem := leistungKW * min (gemeindeCentJeMW a) c / 1000
+        .geteilt gem (leistungKW * c / 1000 - gem)
 
 /-- Lesart (nicht gewählt): Die Erhöhungen wirken kumuliert, jede auf den Betrag des Vorjahres (Windkraft 2023, 2024 und 2025 hintereinander); nur zur Gegenüberstellung. -/
 def windKumuliert2025 : Nat :=
@@ -224,6 +227,9 @@ theorem beispiel_bestand_2025 :
 theorem gemeinde_plus_land (a : Anlage) (jahr kw gem land : Nat) (h : verteilung a .neu jahr kw = .geteilt gem land) :
     jahresabgabe a .neu jahr kw = .cent (gem + land) := by
   unfold verteilung at h
+  by_cases hj : jahr < 2025
+  · simp [hj] at h
+  simp only [hj, ↓reduceIte] at h
   cases hc : centJeMW a .neu jahr with
   | luecke l => simp [hc] at h
   | cent c =>
@@ -239,6 +245,11 @@ theorem gemeinde_plus_land (a : Anlage) (jahr kw gem land : Nat) (h : verteilung
 theorem verteilung_neuanlage :
     verteilung .wind .neu 2025 1000 = .geteilt 150000 259830 ∧ jahresabgabe .wind .neu 2025 1000 = .cent 409830 ∧
     verteilung .photovoltaik .neu 2025 1000 = .geteilt 70000 121254 ∧ jahresabgabe .photovoltaik .neu 2025 1000 = .cent 191254 := by decide
+
+/-- Befund: Für 2023 und 2024 gibt das Modell keine Teilung an (galt § 53b alter Fassung mit 50 : 50), obwohl die Jahresabgabe selbst gelesen ist. -/
+theorem verteilung_vor_2025 :
+    verteilung .wind .neu 2024 1000 = .luecke .nichtModelliert ∧ verteilung .wind .neu 2023 1000 = .luecke .nichtModelliert ∧
+    jahresabgabe .wind .neu 2024 1000 = .cent 358230 := by decide
 
 /-- Befund (Lesart): Rechnete man die Erhöhungen kumuliert, ergäben sich 2025 für Windkraft 7 941,61 statt 4 098,30 Euro je Megawatt. -/
 theorem kumulativ_unterschied : windKumuliert2025 = 794161 ∧ windKumuliert2025 ≠ 409830 := by decide
