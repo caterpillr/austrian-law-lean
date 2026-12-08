@@ -815,3 +815,12 @@ import AustrianLawLean.LandesAbg.Dienstgeberabgabe
 import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.Umlagen
 import AustrianLawLean.LandesAbg.Verwaltungsabgaben
+import AustrianLawLean.ALSAG.Befreiungen
+import AustrianLawLean.ALSAG.Beitrag
+import AustrianLawLean.Faelle.Abschluss1
+import AustrianLawLean.Fragen.Abschluss1
+import AustrianLawLean.GemeindeAbg.Anliegerleistungen
+import AustrianLawLean.GemeindeAbg.Gemeindegrundbenuetzung
+import AustrianLawLean.GemeindeAbg.Verkehrsflaechenbeitrag
+import AustrianLawLean.LFAbgabe.Betriebe
+import AustrianLawLean.LandesAbg.Windkraft

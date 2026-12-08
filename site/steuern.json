@@ -404,10 +404,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40137508/NOR40137508.html"
    }
   ],
-  "satz": "600 vH der Bemessungsgrundlage ab 1. 1. 2013 (Art I § 3) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Der Abgabe unterliegen land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke (Art I § 1 Z 1 und 2).",
+  "satz": "600 vH der Bemessungsgrundlage (Grundsteuermessbetrag, Art I § 2) ab 1. 1. 2013, davor 400 vH (ab 1985), 345 vH (ab 1968), 245 vH (ab 1967), 225 vH (ab 1965), 200 vH (ab 1963), 175 vH (ab 1962) und 150 vH (ab 1960); in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LFAbgabe/Betriebe.lean"
+  ],
+  "satzname": "abgabe_ist_600",
+  "anmerkung": "Der Abgabe unterliegen land- und forstwirtschaftliche Betriebe im Sinn des Grundsteuergesetzes und nachhaltig land- und forstwirtschaftlich genutzte unbebaute Grundstücke (Art I § 1 Z 1 und 2). Die Abgabe ist das Sechsfache des Grundsteuermessbetrags; sie ist nicht der Beitrag nach § 44 FLAG 1967 (125 vH), beide knüpfen am selben Messbetrag an und fallen nach der Lesart des Modells nebeneinander an. Schuldner ist der Grundsteuerschuldner (Art I § 4). Nicht modelliert sind die Ermittlung des Einheitswerts und Messbetrags und die Frage, ob Grundsteuerbefreiungen auf die Abgabe durchschlagen (nicht gelesen).",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537); BMF, Verzeichnis der Abgabenarten (Beiträge/Abgabe v. land- u. forstw. Betr.); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Abgabe von land- und forstwirtschaftlichen Betrieben)"
  },
  {
@@ -1320,10 +1322,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40261231/NOR40261231.html"
    }
   ],
-  "satz": "Beispiel § 6 Abs 1: für Aushubmaterial, Baurestmassen und bestimmte mineralische Abfälle ab 1. 1. 2025 10,60 Euro je angefangene Tonne, für alle übrigen Abfälle 100,10 Euro (Sätze für Deponien in § 6 Abs 4) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Beitragspflichtige Tätigkeiten nennt § 3 Abs 1 (zum Beispiel das Ablagern von Abfällen).",
+  "satz": "Je angefangene Tonne Rohgewicht (§ 6): Ablagern auf einer Deponie nach § 6 Abs 4 – Z 1 (Bodenaushub-, Inertabfall- und Baurestmassendeponie) 10,60 Euro, Z 2 (Reststoffdeponie) 23,70 Euro, Z 3 (Massenabfalldeponie, Deponie für gefährliche Abfälle) 34,30 Euro; Ablagern außerhalb einer Deponie nach § 6 Abs 1 – 10,60 Euro (Aushubmaterial, Baurestmassen, bestimmte mineralische Abfälle), 100,10 Euro (alle übrigen Abfälle); Verbrennen, Ersatzbrennstoffe und Hochofen 9,20 Euro (§ 6 Abs 4a und 4b); alle Sätze ab 1. 1. 2025, 2026 und in der Fassung ab 1. 1. 2027 gleich – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/ALSAG/Beitrag.lean",
+   "AustrianLawLean/ALSAG/Befreiungen.lean"
+  ],
+  "satzname": "satz_stufen",
+  "anmerkung": "Beitragspflichtige Tätigkeiten nennt § 3 Abs 1 (zum Beispiel das Ablagern von Abfällen, auch das Befördern zu einem Vorgang außerhalb des Bundesgebietes, Z 4). Modelliert sind Satz und Beitrag je Tätigkeit (Lesart: einmal aufgerundet auf angefangene Tonnen der Gesamtmenge; die strengere Lesart je Lieferung ist als Alternative ausgewiesen), Schuldner (§ 4) und Fälligkeit (§§ 7, 9) sowie die Ausnahmen des § 3 für Umlagern in der Deponie, bereits entrichteten Beitrag, Aushub (Abs 1a Z 5a und 5b), Abbruchabfälle (Abs 3b) und Katastrophenfälle (Abs 4). Nicht modelliert sind Abs 1a Z 1, 3, 4, 6 bis 11, Abs 3a, 3c und Abs 5 (Ergebnis \"Ausnahme nicht modelliert\", nicht \"beitragsfrei\"), Feststellungsbescheide (§ 10) und Haftungen.",
   "quelle": "FAG 2024 § 9 (RIS NOR40258537) (Altlastenbeitrag); BMF, Abgabenerfolg UG 16 (Dezember 2024) (Altlastenbeitrag); ALSAG § 6 (RIS NOR40261231)"
  },
  {
@@ -3173,10 +3178,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027529/LBG40027529.html"
    }
   ],
-  "satz": "Jährliche Abgabe nach der Verordnung LGBl. Nr. 47/2023 (§ 2 Abs 1): Windkraftanlagen 3 000 Euro pro Megawatt, Photovoltaikanlagen 1 400 Euro pro Megawatt; für vor dem Inkrafttreten von LGBl. Nr. 42/2022 genehmigte und fertiggestellte Anlagen gilt eine Staffel (Windkraft 800 bis 3 000 Euro, Photovoltaik 700 bis 1 400 Euro, jeweils im fünften Jahr der Abgabenpflicht erreicht; § 2 Abs 2 und 3); die Beträge werden jährlich marktpreisabhängig erhöht (§ 22e Abs 6 Bgld. RPG 2019; Verordnung § 2 Abs 4 bis 6: Windkraft 2023 um 62,28 %, Windkraft und Photovoltaik 2024 um 19,41 % und 2025 um 36,61 %); eine Erhöhung für 2026 steht im RIS nicht – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2); die Landesregierung setzt die Höhe durch Verordnung fest, im Gesetz stehen dafür Höchstbeträge von 3 000 und 1 400 Euro pro Megawatt (§ 22e Abs 5). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567), die in den Fassungen LGBl. Nr. 76/2025 und 58/2026 gilt.",
+  "satz": "Jährliche Abgabe nach der Verordnung LGBl. Nr. 47/2023 (§ 2 Abs 1): Windkraftanlagen 3 000 Euro pro Megawatt, Photovoltaikanlagen 1 400 Euro pro Megawatt; für vor dem Inkrafttreten von LGBl. Nr. 42/2022 genehmigte und fertiggestellte Anlagen gilt eine Staffel (Windkraft 800 bis 3 000 Euro, Photovoltaik 700 bis 1 400 Euro, jeweils im fünften Jahr der Abgabenpflicht erreicht; § 2 Abs 2 und 3); die Beträge werden jährlich marktpreisabhängig erhöht (§ 22e Abs 6 Bgld. RPG 2019; Verordnung § 2 Abs 4 bis 6: Windkraft 2023 um 62,28 %, Windkraft und Photovoltaik 2024 um 19,41 % und 2025 um 36,61 %); eine Erhöhung für 2026 steht im RIS nicht (im Modell nicht gelesen, nicht „keine Erhöhung“); § 22e und die Verordnung in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/LandesAbg/Windkraft.lean"
+  ],
+  "satzname": "erhoehung_2025",
+  "anmerkung": "Die Abgabe gleicht die Belastung des Landschaftsbildes aus (§ 22e Abs 1). Das Gesetz nennt sie eine gemeinschaftliche Landesabgabe im Sinn des § 6 Abs 1 Z 4 lit a F-VG 1948 (§ 22e Abs 2); die Landesregierung setzt die Höhe durch Verordnung fest, im Gesetz stehen dafür Höchstbeträge von 3 000 und 1 400 Euro pro Megawatt (§ 22e Abs 5). Die Beträge stehen in der Verordnung zur Bemessungsgrundlage (RIS LBG40029567), die in den Fassungen LGBl. Nr. 76/2025 und 58/2026 gilt. Das Modell rechnet die Erhöhung je Jahr auf die Grundabgabe (Lesart, nicht kumuliert; die erhöhten Beträge überschreiten die gesetzlichen Höchstbeträge, Lesart: Die Höchstbeträge begrenzen die Grundabgabe der Verordnung). Photovoltaik vor 2025 ist nicht modelliert (die Verordnung rechnete bis 19. 12. 2024 je Hektar); der Gemeindeanteil der Altanlagen (400 bis 1 500 beziehungsweise 350 bis 700 Euro je Megawatt) ist nicht modelliert, weil die Stufen weder im Gesetz noch in der Verordnung stehen.",
   "quelle": "Bgld. RPG 2019 § 22e (RIS LBG40027529); VO Bemessungsgrundlage § 2 (RIS LBG40029567)"
  },
  {
@@ -3832,10 +3839,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40009269/LKT40009269.html"
    }
   ],
-  "satz": "bis 6 v.H. der Nettoerlöse aus den Versorgungsleistungen des Unternehmens im Gemeindegebiet (§ 2 Abs 1) – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Die Abgabe gilt für die Benützung öffentlichen Gemeindegrundes und des darüber befindlichen Luftraumes durch Anlagen eigener Versorgungs- und Verkehrsunternehmen der Gemeinde (§ 1 Abs 1).",
+  "satz": "bis 6 v.H. der Nettoerlöse aus den Versorgungsleistungen des Unternehmens im Gemeindegebiet (§ 2 Abs 1); den Hundertsatz selbst nennt das Gesetz nicht, er ist Eingabe und nur auf den Rahmen von 6 v.H. geprüft; in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+  ],
+  "satzname": "satz_im_rahmen",
+  "anmerkung": "Die Abgabe gilt für die Benützung öffentlichen Gemeindegrundes und des darüber befindlichen Luftraumes durch Anlagen eigener Versorgungs- und Verkehrsunternehmen der Gemeinde (§ 1 Abs 1). Das Gesetz ermächtigt die Gemeinde mit einer Obergrenze, es legt keinen Tarif fest; ohne Satz ist die Frage nach dem Rahmen im Modell weder ja noch nein. Durchleitung und Pauschalvereinbarung sind als Lesart modelliert. Nicht modelliert sind die Feststellung der Anlagen und der Leistungsart, das Verfahren und die Aufteilung auf mehrere Gemeinden.",
   "quelle": "K-GGBG §§ 1, 2 (RIS LKT12000051, LKT40009269)"
  },
  {
@@ -4530,10 +4539,12 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40013664/LOO40013664.html"
    }
   ],
-  "satz": "Anrechenbare Breite 3 Meter mal anrechenbare Frontlänge (Seite eines flächengleichen Quadrats, bei land- und forstwirtschaftlichen Grundstücken höchstens 40 Meter, bei betrieblich genutzten Grundstücken je nach Fläche höchstens 40 bis 120 Meter) mal Einheitssatz je Quadratmeter (§ 20 Abs 2 bis 4); den Einheitssatz setzt die Landesregierung durch Verordnung fest, die Gemeinde kann für ihre Verkehrsflächen einen niedrigeren oder höheren festsetzen (§ 20 Abs 5); Beitrag entfällt in den Fällen des § 21 Abs 1 und ermäßigt sich in den Fällen des § 21 Abs 2 um 60 % – Stand RIS 7. 12. 2026",
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Anlässlich der Baubewilligung für den Neu-, Zu- oder Umbau von Gebäuden, die durch eine öffentliche Verkehrsfläche aufgeschlossen sind, schreibt die Gemeinde dem Eigentümer mit Bescheid einen Beitrag zu den Kosten der Herstellung dieser Verkehrsfläche vor (§ 19 Abs 1). Der Einheitssatz (Betrag je Quadratmeter) wurde nicht gelesen.",
+  "satz": "Anrechenbare Breite 3 Meter mal anrechenbare Frontlänge (Seite eines flächengleichen Quadrats, bei land- und forstwirtschaftlichen Grundstücken höchstens 40 Meter, bei betrieblich genutzten Grundstücken je nach Fläche höchstens 40 bis 120 Meter) mal Einheitssatz je Quadratmeter (§ 20 Abs 2 bis 4); den Einheitssatz setzt die Landesregierung durch Verordnung fest, die Gemeinde kann für ihre Verkehrsflächen einen niedrigeren oder höheren festsetzen (§ 20 Abs 5); Beitrag entfällt in den Fällen des § 21 Abs 1 und ermäßigt sich in den Fällen des § 21 Abs 2 um 60 %; Einheitssatz der Landesregierung 95 Euro je Quadratmeter seit 1. 5. 2023 (Kundmachung LGBl. Nr. 26/2023, davor 81 Euro seit 1. 5. 2022; Grundbetrag der Verordnung 65 Euro), eine Anpassung am 1. 5. 2027 ist möglich und bis 7. 12. 2026 nicht kundgemacht; §§ 19 bis 21 in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+  ],
+  "satzname": "beitrag_efh",
+  "anmerkung": "Anlässlich der Baubewilligung für den Neu-, Zu- oder Umbau von Gebäuden, die durch eine öffentliche Verkehrsfläche aufgeschlossen sind, schreibt die Gemeinde dem Eigentümer mit Bescheid einen Beitrag zu den Kosten der Herstellung dieser Verkehrsfläche vor (§ 19 Abs 1). Der Einheitssatz steht in der Oö. Einheitssatz-Verordnung 2011 mit jährlicher Indexanpassung (wirksam nur bei Kundmachung vor dem 1. Mai); für 2027 ab 1. Mai ist im Modell kein Wert gelesen. Der Einheitssatz der einzelnen Gemeinden (Verordnung des Gemeinderats) ist Eingabe, nicht gelesen. Nicht modelliert sind Bauplatz- und Grundstücksgrenzen, die erneute Vorschreibung bei Veränderung des Bauplatzes und die Neuberechnung bei Wegfall der Ermäßigung.",
   "quelle": "Oö. BauO 1994 §§ 19 bis 21 (RIS LOO40007171, LOO40027090, LOO40013664)"
  },
  {
@@ -5018,36 +5029,6 @@
   "quelle": "Sbg. IBG 2015 §§ 2, 3 (RIS LSB40017577, LSB40017578)"
  },
  {
-  "name": "Anliegerleistungen für Beleuchtung, Gehsteig und Hauptkanal (Salzburg)",
-  "gruppe": "Gemeindeabgaben",
-  "land": "Salzburg",
-  "erhebung": "Gemeinden (Sbg. ALG)",
-  "grundlage": [
-   {
-    "kurz": "Sbg. ALG",
-    "norm": "§ 3",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002238/LSB40002238.html"
-   },
-   {
-    "kurz": "Sbg. ALG",
-    "norm": "§ 6",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002239/LSB40002239.html"
-   },
-   {
-    "kurz": "Sbg. ALG",
-    "norm": "§ 11",
-    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12003083/LSB12003083.html"
-   }
-  ],
-  "satz": "Straßenbeleuchtung ein Viertel der Kosten (§ 3), Gehsteig die Hälfte, beiderseits ein Viertel (§ 6), Hauptkanal ein Viertel (§ 11); Berechnung nach der Seitenlänge des flächengleichen Quadrates (Beleuchtung, Gehsteig) und den durchschnittlichen Kosten je Laufmeter – Stand RIS 7. 12. 2026",
-  "module": [
-   "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
-  ],
-  "satzname": "sbg_beleuchtung",
-  "anmerkung": "Die Verwendung im Modell beschränkt sich auf Beleuchtung und Gehsteig; der Hauptkanal rechnet nach der Längenausdehnung des Bauplatzes.",
-  "quelle": "Sbg. ALG §§ 3, 6, 11 (RIS LSB40002238, LSB40002239, LSB12003083)"
- },
- {
   "name": "Abfallwirtschaftsgebühr (Salzburg)",
   "gruppe": "Gemeindeabgaben",
   "land": "Salzburg",
@@ -5073,7 +5054,7 @@
   "quelle": "Sbg. AWG 1998 §§ 18, 19 (RIS LSB40020663, LSB40020664)"
  },
  {
-  "name": "Anliegerleistungen (Salzburg)",
+  "name": "Anliegerleistungen für Beleuchtung, Gehsteig und Hauptkanal (Salzburg)",
   "gruppe": "Gemeindeabgaben",
   "land": "Salzburg",
   "erhebung": "Gemeinden im eigenen Wirkungsbereich (§ 1 Sbg. Anliegerleistungsgesetz)",
@@ -5082,13 +5063,31 @@
     "kurz": "Sbg. AnliegerleistungsG",
     "norm": "§ 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002236/LSB40002236.html"
+   },
+   {
+    "kurz": "Sbg. ALG",
+    "norm": "§ 3",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002238/LSB40002238.html"
+   },
+   {
+    "kurz": "Sbg. ALG",
+    "norm": "§ 6",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40002239/LSB40002239.html"
+   },
+   {
+    "kurz": "Sbg. ALG",
+    "norm": "§ 11",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12003083/LSB12003083.html"
    }
   ],
-  "satz": null,
-  "module": [],
-  "satzname": null,
-  "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Beträge wurden nicht gelesen.",
-  "quelle": "Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
+  "satz": "Beleuchtung ein Viertel der Kosten (§ 3), Gehsteig die Hälfte, bei einseitigem Gehsteig beiderseits je ein Viertel (§ 6), Berechnung nach den von der Gemeindevertretung festgestellten Durchschnittskosten je Laufmeter und der Seitenlänge des flächengleichen Quadrates; Hauptkanal ein Viertel der Durchschnittskosten je Längenmeter mal Längenausdehnung des Bauplatzes (1 200 m² gleich Seite des Quadrats, bis 2 000 m² verhältnisgleich, darüber Staffel mit 3 600 m²; Zuschlag 20 oder 30 v.H. nach Höhe oder Geschossen; 60 v.H. bei reinem Schmutzwasserkanal), nur in der Landeshauptstadt Salzburg (§ 15 Abs 1); in der Fassung ab 1. 1. 2027 unverändert – Stand RIS 7. 12. 2026",
+  "module": [
+   "AustrianLawLean/GemeindeAbg/Aufschliessung.lean",
+   "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+  ],
+  "satzname": "sbg_beleuchtung",
+  "anmerkung": "Bei der Errichtung von Straßenbeleuchtungen, Gehsteigen und Hauptkanälen durch die Gemeinde haben Anrainer Beiträge zu leisten (§ 1 Abs 1); die Beiträge sind Gemeindeabgaben (§ 1 Abs 2). Die Durchschnittskosten je Laufmeter stellen die Gemeinden durch Beschluss fest; sie stehen nicht im RIS-Landesrecht und sind im Modell Eingabe. Beleuchtung und Gehsteig gelten in allen Gemeinden, die Hauptkanalbestimmungen nur in der Stadt Salzburg (§ 15 Abs 1). Nicht modelliert sind Verordnungen über Erfordernis und Zeitpunkt, Schuldner und Haftung, Verfahren und Verjährung.",
+  "quelle": "Sbg. ALG §§ 3, 6, 11 (RIS LSB40002238, LSB40002239, LSB12003083); Sbg. AnliegerleistungsG § 1 (RIS LSB40002236)"
  },
  {
   "name": "Hundesteuer (Stadt Salzburg)",

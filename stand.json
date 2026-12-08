@@ -27255,6 +27255,7 @@
       "nummer": "11",
       "dokumentnummer": "LSB12003083",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
         "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
       ],
       "land": "Salzburg"
@@ -27300,6 +27301,7 @@
       "nummer": "3",
       "dokumentnummer": "LSB40002238",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
         "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
       ],
       "land": "Salzburg"
@@ -27311,6 +27313,7 @@
       "nummer": "6",
       "dokumentnummer": "LSB40002239",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean",
         "AustrianLawLean/GemeindeAbg/Aufschliessung.lean"
       ],
       "land": "Salzburg"
@@ -30100,6 +30103,389 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Umlagen.lean"
       ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40279921",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean",
+        "AustrianLawLean/ALSAG/Befreiungen.lean"
+      ],
+      "notiz": "Abs 1, 1a, 2, 3b, 4 zitiert; Fassung ab 30. 7. 2026"
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40261229",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40261230",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40261231",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40096279",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261232",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "ALSAG",
+      "gesetzesnummer": "10010583",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217613",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12043569",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12043570",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40137508",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ],
+      "notiz": "Satz 600 vH seit 1. 1. 2013, Fassung ab 1. 4. 2012"
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12043572",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR12043573",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR12043575",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "AbglufBG",
+      "gesetzesnummer": "10003917",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR12043576",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000051",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40009269",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40005896",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-GGBG",
+      "gesetzesnummer": "10000019",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40005898",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Inkrafttretensbestimmung"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40007171",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40027090",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Fassung ab 1. 9. 2026 (LGBl. Nr. 62/2026, nur redaktionell)"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40013664",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40022377",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "nur Abs 2 Z 5 zitiert (Verweis des § 21 Abs 1 Z 1)"
+    },
+    {
+      "kurz": "Oö. Einheitssatz-Verordnung 2011",
+      "gesetzesnummer": "20000619",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40010775",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Grundbetrag 65 Euro; Kundmachungen LGBl. Nr. 41/2022 (81 Euro) und 26/2023 (95 Euro) über die Landesgesetzblatt-Suche ohne Dokumentnummer"
+    },
+    {
+      "kurz": "Oö. Einheitssatz-Verordnung 2011",
+      "gesetzesnummer": "20000619",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40010776",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "22e",
+      "dokumentnummer": "LBG40027529",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40028607",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40029567",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40025743",
+        "LBG40028610"
+      ],
+      "notiz": "Fassungen LGBl. Nr. 76/2025 und 58/2026; Altfassungen mit Photovoltaik je Hektar (bis 19. 12. 2024) zum Vergleich"
+    },
+    {
+      "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
+      "gesetzesnummer": "20001418",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029568",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40002236",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB12003076",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40020021",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LSB40002241",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB12003085",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40011217",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Sbg. ALG",
+      "gesetzesnummer": "10000256",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB12003088",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ],
+      "land": "Salzburg"
     }
   ],
   "judikatur": [
@@ -35237,6 +35623,143 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/LandesAbg/Dienstgeberabgabe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ALSAG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean",
+        "AustrianLawLean/ALSAG/Befreiungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ALSAG 1989 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ALSAG 1989 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ALSAG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbglufBG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbglufBG Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LFAbgabe/Betriebe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "K-GGBG",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Gemeindegrundbenuetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauO OÖ 1994 §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Verkehrsflaechenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPG 2019 §22e",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Anliegerleistungsgesetz",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
       ]
     }
   ],
