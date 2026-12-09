@@ -6982,6 +6982,90 @@
   "quelle": "Sbg. FischG 2002 § 50 (RIS LSB40011199)"
  },
  {
+  "name": "Maut Zillertaler Höhenstraße (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol: Maut als Landesabgabe für die Benützung des öffentlichen Interessentenweges „Zillertaler Höhenstraße“, nur vom 1. Mai bis 31. Oktober; die Einnahmen überweist die Landesregierung der Weggemeinschaft (§ 1 Abs 1 und 2, § 5 Zillertaler Höhenstraße-Mautgesetz)",
+  "grundlage": [
+   {
+    "kurz": "Zillertaler Höhenstraße-Mautgesetz",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40004673/LTI40004673.html"
+   },
+   {
+    "kurz": "Zillertaler Höhenstraße-Mautgesetz",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40004674/LTI40004674.html"
+   },
+   {
+    "kurz": "Maut-Erhöhungsverordnung Zillertaler Höhenstraße",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050657/LTI40050657.html"
+   }
+  ],
+  "satz": "Gesetz (§ 2 Abs 1 bis 3): einmalige Benützung Pkw bis sechs Sitzplätze 6,50 Euro, bis neun Sitzplätze 13 Euro, Krafträder 3,50 Euro, Omnibusse 18 Euro; Halbjahreskarte 72 Euro (Krafträder 36 Euro), Monatskarte 19 Euro (Krafträder 11 Euro). Die Landesregierung kann die Tarife bis zum doppelten Betrag erhöhen (§ 2 Abs 4); die Verordnung VBl. Tirol Nr. 15/2024 setzt 10, 20, 7 und 25 Euro, Halbjahreskarte Pkw 100 Euro und Monatskarte Pkw 30 Euro fest (Stand RIS 9. 12. 2026). Für Halbjahres- und Monatskarten der Krafträder nennt die Verordnung keinen Betrag; der gelesene Gesetzesbetrag wird dort nicht ersetzt.",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabepflicht entsteht mit der Hinfahrt und ist sofort fällig; die Rückfahrt ist gegen Vorweis der Mautkarte frei (§ 1 Abs 3, § 3 Abs 3). Befreit sind unter anderem Fahrzeuge des Bundes, des Landes und der Anrainergemeinden, Feuerwehr und Rettung, land- und forstwirtschaftliche und gewerbliche Gütertransporte (§ 4). Nicht modelliert.",
+  "quelle": "FAG 2024 § 16 Abs 1 Z 8 (RIS NOR40261443); Zillertaler Höhenstraße-Mautgesetz LGBl. Nr. 37/1975 §§ 1, 2 (RIS LTI40004673, LTI40004674); Verordnung VBl. Tirol Nr. 15/2024 § 1 (RIS LTI40050657)"
+ },
+ {
+  "name": "Maut Hinterriß-Eng (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol: Maut als Landesabgabe für die Benützung der öffentlichen Interessentenstraße von Hinterriß durch das Rißtal in die Eng; zu entrichten vom Lenker an der Mautstelle in Hinterriß (§ 1 Abs 1, § 3 Mautgesetz Hinterriß-Eng); 80 v.H. des Ertrags gehen an die Straßeninteressentschaft (§ 5)",
+  "grundlage": [
+   {
+    "kurz": "Mautgesetz Hinterriß-Eng",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042320/LTI40042320.html"
+   },
+   {
+    "kurz": "Mautgesetz Hinterriß-Eng",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042321/LTI40042321.html"
+   },
+   {
+    "kurz": "Maut-Erhöhungsverordnung Hinterriß-Eng",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049225/LTI40049225.html"
+   }
+  ],
+  "satz": "Gesetz (§ 2 Abs 1 und 2), Hin- und Rückfahrt: Krafträder 2,50 Euro, Pkw und Kombi 3,50 Euro, Omnibusse je Person 0,80 Euro (Schülerausflug 0,40 Euro), Wohnmobile 6 Euro; Zeitmautkarte für Feriengäste 5 Euro. Die Landesregierung kann bis zum doppelten Betrag erhöhen (§ 2 Abs 3); die Verordnung VBl. Tirol Nr. 48/2023 setzt 5, 7, 1 (0,50), 12 und 10 Euro fest (Stand RIS 9. 12. 2026).",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabepflicht entsteht mit der Hinfahrt und ist sofort fällig (§ 1 Abs 2). Befreit sind unter anderem Fahrzeuge mit Hauptwohnsitz oder Berufstätigkeit in Hinterriß, land- und forstwirtschaftliche und gewerbliche Gütertransporte, Einsatzfahrzeuge (§ 4). Nicht modelliert.",
+  "quelle": "FAG 2024 § 16 Abs 1 Z 8 (RIS NOR40261443); Mautgesetz Hinterriß-Eng LGBl. Nr. 39/2019 §§ 1, 2 (RIS LTI40042320, LTI40042321); Verordnung VBl. Tirol Nr. 48/2023 § 1 (RIS LTI40049225)"
+ },
+ {
+  "name": "Maut Kaiserbachtalweg (Tirol)",
+  "gruppe": "Landesabgaben",
+  "land": "Tirol",
+  "erhebung": "Land Tirol: Maut als Landesabgabe für die Benützung des öffentlichen Interessentenweges „Kaiserbachtalweg“ (KG Kirchdorf in Tirol); zu entrichten vom Lenker an einer Mautstelle bei der Abzweigung von der Schwendter Straße; die Einnahmen überweist die Landesregierung der Weggemeinschaft (§ 1 Abs 1, §§ 3 und 6 Mautgesetz Kaiserbachtalweg)",
+  "grundlage": [
+   {
+    "kurz": "Mautgesetz Kaiserbachtalweg",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042312/LTI40042312.html"
+   },
+   {
+    "kurz": "Mautgesetz Kaiserbachtalweg",
+    "norm": "§ 2",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40042313/LTI40042313.html"
+   },
+   {
+    "kurz": "Maut-Erhöhungsverordnung Kaiserbachtalweg",
+    "norm": "§ 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40049345/LTI40049345.html"
+   }
+  ],
+  "satz": "Gesetz (§ 2 Abs 1 und 2), Hin- und Rückfahrt: Krafträder 1 Euro, Pkw und Kombi 3 Euro, Omnibusse bis 14 Sitzplätze 5 Euro, größere Omnibusse je Person 0,50 Euro (Schülerausflug 0,25 Euro), Wohnmobile 5 Euro; Mautkartenblock für zehn Fahrten (Pkw) 20 Euro. Die Landesregierung kann bis zum doppelten Betrag erhöhen (§ 2 Abs 3); die Verordnung VBl. Tirol Nr. 76/2023 setzt 2, 6, 10 und 10 Euro und den Zehnerblock mit 40 Euro fest (Stand RIS 9. 12. 2026). Die Verordnung nennt für größere Omnibusse keinen Betrag je Person; der gelesene Gesetzesbetrag wird dort nicht ersetzt.",
+  "module": [],
+  "satzname": null,
+  "anmerkung": "Die Abgabepflicht entsteht mit der Hinfahrt und ist sofort fällig (§ 1 Abs 2). Befreit sind land- und forstwirtschaftliche und gewerbliche Gütertransporte sowie Dienstfahrten (§ 4). Über Streitigkeiten entscheidet die Bezirkshauptmannschaft Kitzbühel (§ 5). Nicht modelliert.",
+  "quelle": "FAG 2024 § 16 Abs 1 Z 8 (RIS NOR40261443); Mautgesetz Kaiserbachtalweg LGBl. Nr. 38/2019 §§ 1, 2 (RIS LTI40042312, LTI40042313); Verordnung VBl. Tirol Nr. 76/2023 § 1 (RIS LTI40049345)"
+ },
+ {
   "name": "Gebühren für Schlachttier- und Fleischuntersuchung (LMSVG)",
   "gruppe": "Landesabgaben",
   "erhebung": "Landes(Gemeinde)abgabe kraft ausdrücklicher Anordnung (LMSVG § 64 Abs 2 Satz 1); die Gebühren fließen der Gebietskörperschaft zu, die den Aufwand der einhebenden Behörde trägt, oder der in § 24 Abs 3 genannten juristischen Person (§ 64 Abs 2 Satz 2)",
