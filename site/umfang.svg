@@ -146,8 +146,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="528.2" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Gebührenanspruchsgesetz (81 Dokumente)</title></rect>
 <rect class="k" x="573.1" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Gehaltskassengesetz 2002 (81 Dokumente)</title></rect>
 <rect class="k" x="588.1" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Medizinischer Masseur- und Heilmasseur-Ausbildungsverordnung (81 Dokumente)</title></rect>
-<rect class="k" x="603.1" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Personenstandsgesetz 2013 (81 Dokumente)</title></rect>
-<rect class="k" x="618.1" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Personenstandsgesetz-Durchführungsverordnung 2013 (81 Dokumente)</title></rect>
 <rect class="k" x="633.1" y="132.5" width="15.0" height="15.5" fill="var(--zelle)"><title>Druckgerätegesetz (81 Dokumente)</title></rect>
 <rect class="k" x="677.5" y="132.5" width="14.6" height="15.5" fill="var(--zelle)"><title>Zollabkommen über den internationalen Warentransport mit Carnets TIR ( (79 Dokumente)</title></rect>
 <rect class="k" x="692.1" y="132.5" width="14.6" height="15.5" fill="var(--zelle)"><title>Nationalbankgesetz 1984 (79 Dokumente)</title></rect>
@@ -1220,6 +1218,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="467.7" y="132.5" width="15.2" height="15.5" fill="#67a871"><title>WaffG: 20 von 82 Dokumenten im Modell (24%); Waffengesetz 1996</title></rect>
 <rect class="m" x="543.2" y="132.5" width="15.0" height="15.5" fill="#65a66f"><title>KSchG: 21 von 81 Dokumenten im Modell (26%); Konsumentenschutzgesetz</title></rect>
 <rect class="m" x="558.2" y="132.5" width="15.0" height="15.5" fill="#6fae78"><title>GSpG: 15 von 81 Dokumenten im Modell (19%); Glücksspielgesetz</title></rect>
+<rect class="m" x="603.1" y="132.5" width="15.0" height="15.5" fill="#5da067"><title>PStG 2013: 27 von 81 Dokumenten im Modell (33%); Personenstandsgesetz 2013</title></rect>
+<rect class="m" x="618.1" y="132.5" width="15.0" height="15.5" fill="#97cc9b"><title>PStG-DV 2013: 1 von 81 Dokumenten im Modell (1%); Personenstandsgesetz-Durchführungsverordnung 2013</title></rect>
 <rect class="m" x="648.1" y="132.5" width="14.8" height="15.5" fill="#91c796"><title>BAG: 2 von 80 Dokumenten im Modell (2%); Berufsausbildungsgesetz</title></rect>
 <rect class="m" x="662.9" y="132.5" width="14.6" height="15.5" fill="#79b580"><title>MedienG: 10 von 79 Dokumenten im Modell (13%); Mediengesetz</title></rect>
 <rect class="m" x="120.1" y="163.3" width="14.8" height="15.3" fill="#80ba86"><title>AZG: 7 von 79 Dokumenten im Modell (9%); Arbeitszeitgesetz</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 558 von 269 513 Dokumenten (1.32%) in 531 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 586 von 269 513 Dokumenten (1.33%) in 533 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

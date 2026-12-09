@@ -1122,3 +1122,11 @@ import AustrianLawLean.LAG.Ruhezeit
 import AustrianLawLean.LAG.Ueberstundenentgelt
 import AustrianLawLean.LAG.Urlaub
 import AustrianLawLean.LAG.Urlaubsersatz
+import AustrianLawLean.Faelle.Personenstand
+import AustrianLawLean.Fragen.Personenstand
+import AustrianLawLean.PStG.Anzeige
+import AustrianLawLean.PStG.Berichtigung
+import AustrianLawLean.PStG.Eheschliessung
+import AustrianLawLean.PStG.Urkunden
+import AustrianLawLean.PStG.Vornamen
+import AustrianLawLean.PStG.Zustaendigkeit
