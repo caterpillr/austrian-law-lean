@@ -9744,9 +9744,10 @@
       "nummer": "125",
       "dokumentnummer": "NOR12020258",
       "dateien": [
-        "AustrianLawLean/ZPO/Verfahrensgang.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/UbG/Fristen.lean",
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
       "notiz": "Abs 2 zitiert"
     },
@@ -9757,9 +9758,10 @@
       "nummer": "126",
       "dokumentnummer": "NOR40138482",
       "dateien": [
-        "AustrianLawLean/ZPO/Verfahrensgang.lean",
         "AustrianLawLean/EO/Gewaltschutz.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/UbG/Fristen.lean",
+        "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
       "notiz": "Abs 2 zitiert"
     },
@@ -31207,6 +31209,643 @@
         "AustrianLawLean/GuKG/Pflichten.lean"
       ],
       "notiz": "Pflegeassistenz: Ausbildung in Stunden und Jahren"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40172388",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 1 bis 4: Monatsbezug, Sonderzahlung, Referenzbetrag"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40213828",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "Kinderzuschuss"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40145383",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anfall und Wirksamkeit, Auszahlung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40266953",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Auszahlung, Teilbeschäftigung, Rundung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40206466",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Vorrückung (Abs 1 und 2)"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40172392",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ],
+      "notiz": "Hemmung der Vorrückung"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40265630",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ],
+      "notiz": "Besoldungsdienstalter, Anrechnung von Vordienstzeiten"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "12e",
+      "dokumentnummer": "NOR40274313",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "in Kraft seit 1. Jänner 2026"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40103624",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ],
+      "notiz": "Ersatz zu Unrecht empfangener Leistungen"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40274359",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Gehaltsansätze Allgemeiner Verwaltungsdienst, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "GehG 1956",
+      "gesetzesnummer": "10008163",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40274360",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Dienstalterszulage, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40172464",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Abs 1 und 2: Einstufung, Vorrückung"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40133907",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Abs 1: Teilentgelt"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40145409",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Entgeltfortzahlung bei Dienstverhinderung, Ende nach einem Jahr"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40249705",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Kündigung durch den Dienstgeber"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12108372",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "notiz": "Kündigungsfristen"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40274556",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "Monatsentgelt Entlohnungsschema v, Fassung seit 1. Juli 2026"
+    },
+    {
+      "kurz": "VBG",
+      "gesetzesnummer": "10008115",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40172501",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ],
+      "notiz": "besonderer Vorbildungsausgleich v1"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229519",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 14: Anwendungsbereich (PG oder ASVG/APG)"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40265370",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ruhegenussberechnungsgrundlage"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40215185",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ruhegenussbemessungsgrundlage, Abschläge"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40031246",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ],
+      "notiz": "Abs 3: Gesamtdienstzeit in vollen Jahren und Monaten"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40043307",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß des Ruhegenusses"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40163046",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Pensionssicherungsbeitrag; Abs 2c in der Fassung ab 1. 1. 2027 anders",
+      "bekannt": [
+        "NOR40279740"
+      ]
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40134141",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anspruch des überlebenden Ehegatten"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40229522",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß der Witwen- und Witwerversorgung"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40265371",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Anspruch auf Waisenversorgungsgenuss"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40229525",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Ausmaß des Waisenversorgungsgenusses"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40066922",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean"
+      ],
+      "notiz": "Abfindung bei Wiederverehelichung, Wiederaufleben"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40245841",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ],
+      "notiz": "nur Abs 3 Z 12 (Bereich, Räume) zitiert"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40245842",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean",
+        "AustrianLawLean/Faelle/Unterbringung.lean"
+      ],
+      "notiz": "Voraussetzungen der Unterbringung; OGH RS0075921, RS0075908, RS0075933"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245843",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ],
+      "notiz": "Unterbringung auf Verlangen"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245845",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ],
+      "notiz": "Dauer der Unterbringung auf Verlangen (sechs, höchstens zehn Wochen)"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40245846",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme: ärztliches Zeugnis"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40245848",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Abs 3: zweite Untersuchung spätestens am Vormittag des auf das Verlangen folgenden Werktags"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245852",
+      "dateien": [
+        "AustrianLawLean/UbG/Aufnahme.lean"
+      ],
+      "notiz": "Vertretung durch den Verein"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40254146",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Abs 1: Anhörung binnen vier Tagen ab Kenntnis; OGH RS0131695"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40245857",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "erste Entscheidung, Verhandlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40245862",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Beschluss, Frist höchstens drei Monate ab Beginn"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40245864",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ],
+      "notiz": "Rekurs und Rekursbeantwortung"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40245866",
+      "dateien": [
+        "AustrianLawLean/UbG/Fortdauer.lean"
+      ],
+      "notiz": "weitere Unterbringung, Höchstfristen, Gutachten"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40245868",
+      "dateien": [
+        "AustrianLawLean/UbG/Entlassung.lean"
+      ],
+      "notiz": "Aufhebung der Unterbringung, Fernbleiben, 24 Stunden"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40245870",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ],
+      "notiz": "Beschränkungen der Bewegungsfreiheit"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40192834",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean",
+        "AustrianLawLean/Faelle/Unterbringung.lean"
+      ],
+      "notiz": "Geltungsbereich"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192835",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Begriff der Freiheitsbeschränkung; OGH RS0121227, RS0121221"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40116527",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Zulässigkeit"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40192836",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Anordnungsbefugnis, ärztliches Dokument ab 48 Stunden; OGH RS0135232"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40050320",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 1: Dokumentation"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40116529",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 1 und 2: Aufklärung und Verständigung"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40192839",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Abs 1: Antragsberechtigte"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254165",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Abs 1: Anhörung binnen sieben Tagen ab Einlangen"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40116533",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "erste Entscheidung, Verhandlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40116535",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Beschluss, Frist höchstens sechs Monate; OGH RS0132278, RS0132722, RS0123718"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40116536",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "Rekurs und Rekursbeantwortung"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40116538",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
+      ],
+      "notiz": "länger dauernde Freiheitsbeschränkung, Jahresfrist"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40254169",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ],
+      "notiz": "Abs 2: Inkrafttreten der Fassung BGBl. I Nr. 18/2010 (Spannung 24 gegen 48 Stunden)"
     }
   ],
   "judikatur": [
@@ -36657,6 +37296,158 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/GuKG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GehG 1956 §13a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GehG 1956 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Bezuege.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GehG 1956 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GehG/Gehaltsschema.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VBG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §13a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §13a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PG 1965 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PG1965/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Kontrolle.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Fortdauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UbG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UbG/Beschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Gericht.lean"
       ]
     }
   ],
