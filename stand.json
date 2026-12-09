@@ -6884,8 +6884,9 @@
       "nummer": "17",
       "dokumentnummer": "LBG40029791",
       "dateien": [
+        "AustrianLawLean/Bauordnung.lean",
         "AustrianLawLean/BgldBauG/Querschnitt.lean",
-        "AustrianLawLean/Bauordnung.lean"
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
       "notiz": "Abs 1"
     },
@@ -7928,6 +7929,7 @@
       "nummer": "7",
       "dokumentnummer": "NOR40235305",
       "dateien": [
+        "AustrianLawLean/BFAVG/Beschwerde.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/VwGVG/Beschwerde.lean"
@@ -31893,6 +31895,1170 @@
         "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
       ],
       "notiz": "Abs 2: Inkrafttreten der Fassung BGBl. I Nr. 18/2010 (Spannung 24 gegen 48 Stunden)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40141263",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Fassung seit 1.1.2014 (BGBl. I 87/2012), seither nicht geändert: EWR-Bürger und Schweizer: Anzeige und Aufenthalt über drei Monate"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40278231",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean",
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Rechtmäßiger Aufenthalt; Abs 1 Z 1 bis 4"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40278239",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Abschiebung, Abs 1 (Anlassfälle)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "NOR40278240",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean",
+        "AustrianLawLean/FPG/Aufenthalt.lean",
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Duldung, Karte für Geduldete (Abs 1, 3, 5)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40278241",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Verbot der Abschiebung in einen Staat (Zielstaat)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40278242",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Rückkehrentscheidung, Abs 1 bis 5 und Abs 8 (Durchsetzbarkeit)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40278244",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ],
+      "notiz": "Einreiseverbot, Abs 1 bis 4"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40278245",
+      "dateien": [
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Frist für die freiwillige Ausreise"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40278248",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Ausreisefrist.lean"
+      ],
+      "notiz": "Abs 1, 2, 4: Zulässigkeit, Wirkung"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40278249",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean",
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ],
+      "notiz": "Aufhebung, Verkürzung, Gegenstandslosigkeit (Abs 1 bis 3)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40278250",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ],
+      "notiz": "Anordnung zur Außerlandesbringung (nur die Dauer von 18 Monaten, Abs 4)"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40141265",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Ausweisung von EWR-Bürgern; Fassung seit 1.1.2014 (BGBl. I 87/2012), seither nicht geändert"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40278251",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Aufenthaltsverbot gegen EWR-Bürger"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40278253",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ],
+      "notiz": "Durchsetzbarkeit, Durchsetzungsaufschub"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40278254",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean"
+      ],
+      "notiz": "Schubhaft: Voraussetzungen und Altersgrenzen"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40278255",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean",
+        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+      ],
+      "notiz": "Gelinderes Mittel; Abs 4 Unterkunft"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40278258",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+      ],
+      "notiz": "Dauer der Schubhaft"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40278259",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+      ],
+      "notiz": "Sonderbestimmungen für Minderjährige, Freilassung"
+    },
+    {
+      "kurz": "FPG",
+      "gesetzesnummer": "20004241",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40278272",
+      "dateien": [
+        "AustrianLawLean/FPG/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmungen (Abs 1 bis 1c, 5, 7 bis 9; Abs 11 nicht modelliert)"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278181",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Privatleben.lean"
+      ],
+      "notiz": "Schutz des Privat- und Familienlebens, Abs 1 bis 6"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40278188",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Beschwerde.lean"
+      ],
+      "notiz": "Beschwerdefristen (Abs 1)"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40278189",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Beschwerde.lean"
+      ],
+      "notiz": "Aufschiebende Wirkung, Aberkennung"
+    },
+    {
+      "kurz": "BFA-VG",
+      "gesetzesnummer": "20007944",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40171261",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Schubhaftkontrolle.lean"
+      ],
+      "notiz": "Rechtsschutz bei Festnahme, Anhaltung und Schubhaft; Fassung seit 19.6.2015 (BGBl. I 70/2015), seither nicht geändert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40205364",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Aufenthaltsrecht für EWR-Bürger (Anschluss); Fassung seit 1.9.2018, seither nicht geändert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40149045",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Anmeldebescheinigung (Anschluss); Fassung seit 18.4.2013, seither nicht geändert"
+    },
+    {
+      "kurz": "NAG",
+      "gesetzesnummer": "20004242",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40198416",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ],
+      "notiz": "Bleiberecht (Anschluss); Fassung seit 19.10.2017, seither nicht geändert"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40021150",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 2, 3: Erwerbsfrist fünf Jahre, Löschung auf Antrag"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40025544",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "LBG40025547",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 5: Verordnung über den Quadratmeterpreis im RIS nicht gefunden"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LBG40026196",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 2, 5, 6, 12: Baulandmobilisierungsabgabe; Z 10 und Abs 7, 13, 14 nicht modelliert"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40027578",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40027579",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029737",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40015821",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LKT40015837",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Abs 4: Einlösung nach vier Jahren"
+    },
+    {
+      "kurz": "K-ROG 2021",
+      "gesetzesnummer": "20000386",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40015843",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40019707",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-BO 1996",
+      "gesetzesnummer": "10000201",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40019708",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40012632",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 2, 4: Erwerbsfrist fünf Jahre, Löschung auf Antrag"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LNO40053678",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40070656",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Abs 1, 2: Befristung, Folgewidmung, Verlängerung um höchstens drei Jahre"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40083247",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ BO 2014",
+      "gesetzesnummer": "20001079",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40085458",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40016682",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 2, 3: Einlösung nach sechs Jahren"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40021966",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. ROG 1994",
+      "gesetzesnummer": "10000370",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO40021978",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. BauO 1994",
+      "gesetzesnummer": "10000411",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40022394",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40010273",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 4, 5: Einlösung und Löschung nach fünf Jahren, einmal um drei Jahre verlängerbar"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40019977",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40019978",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 2, 3: zehn Jahre, einmalige Verlängerung um bis zu fünf Jahre; Abs 4 nicht modelliert"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40019987",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40025134",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "LSB40025143",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40029638",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 3, 4: Vorbehalt für förderbaren Wohnbau, zehn Jahre statt fünf"
+    },
+    {
+      "kurz": "ROG 2009",
+      "gesetzesnummer": "20000615",
+      "art": "§",
+      "nummer": "77b",
+      "dokumentnummer": "LSB40029645",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Abs 2 bis 6: Infrastruktur-Bereitstellungsbeitrag, Tarife 1 bis 4; Verordnung nach Abs 5a nicht gefunden"
+    },
+    {
+      "kurz": "BauPolG",
+      "gesetzesnummer": "10001005",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40029653",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40001048",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40029411",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40029416",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40029418",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Abs 1 bis 6: Bebauungsfrist und Raumordnungsabgabe"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40034452",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "StROG",
+      "gesetzesnummer": "20000069",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40035792",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40051972",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LTI40051981",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Abs 2, 5: Vorbehaltszweck und Einlösung"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LTI40051983",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TBO 2022",
+      "gesetzesnummer": "20000911",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40055075",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TROG 2022",
+      "gesetzesnummer": "20000910",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40055134",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "BauG.",
+      "gesetzesnummer": "20000734",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LVB40042504",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40043680",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LVB40043687",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40043689",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Vorbehalt.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Abs 1, 4, 10: Vorbehaltsflächen, Einlösung, Löschung"
+    },
+    {
+      "kurz": "RPG",
+      "gesetzesnummer": "20000653",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40044472",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40000089",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40013164",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Plan.lean",
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "BO für Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016426",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Plan.lean"
+      ],
+      "land": "Wien"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12095204",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Geltungsbereich: Dienstnehmer, Lehrlinge, Heimarbeiter, Arbeitnehmerähnliche; Organe in Vollziehung ausgenommen"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264543",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Mäßigung oder Erlass, entschuldbare Fehlleistung; Abs 4 Telearbeit nicht eigens modelliert"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12095206",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ],
+      "notiz": "Vergütung des Dienstnehmers bei Inanspruchnahme durch Dritte"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12095207",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ],
+      "notiz": "Rückgriff des Dienstgebers, Streitverkündigung"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12095208",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ],
+      "notiz": "Abdingbarkeit nur durch Kollektivvertrag"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12095209",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ],
+      "notiz": "Sechsmonatsfrist für Ansprüche aus minderem Grad (Lesart: Fristbeginn, § 903 Satz 3 ABGB analog)"
+    },
+    {
+      "kurz": "DHG",
+      "gesetzesnummer": "10008209",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12095210",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ],
+      "notiz": "Aufrechnung während des Dienstverhältnisses, Widerspruch binnen 14 Tagen"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214642",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Gerichtsstände in Arbeitsrechtssachen (Z 1 bis 3)"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40214644",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Arbeitsrechtssachen Abs 1 Z 1, 3, 5, 7; die übrigen Ziffern und Abs 2 nicht modelliert"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40244525",
+      "dateien": [
+        "AustrianLawLean/BUAG/Geltung.lean"
+      ],
+      "notiz": "Geltungsbereich, Ausnahmen"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263574",
+      "dateien": [
+        "AustrianLawLean/BUAG/Geltung.lean"
+      ],
+      "notiz": "Mischbetriebe"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40225163",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Urlaubsanspruch, Anwartschaftswochen (Lesart: Schwelle 1040 Wochen)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40144376",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Schichturlaub"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40119892",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Beschäftigungswoche, Teilwochen"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40153926",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ],
+      "notiz": "Verbrauch und Verfall des Urlaubs (Karenzverlängerung nicht modelliert)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40244526",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Urlaubsentgelt aus der Kasse (Lesart: anteilig, kaufmännisch gerundet)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40217507",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Urlaubsersatzleistung"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40232185",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Abfindung"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40194415",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Anlässe der Abfertigung; Z 1 noch mit ungleichem Pensionsalter; Abs 2 bis 4 Eltern"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40040270",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Wartezeit (156 Wochen oder 92 in 156), Angestelltenabgrenzung Abs 8 und 9"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13c",
+      "dokumentnummer": "NOR40270682",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Beendigungsart, Dienst- und Lehrzeiten, Fristen Abs 8"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13d",
+      "dokumentnummer": "NOR40279651",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Höhe: Staffel der Monatsentgelte, Monatsentgelt (Stunden und Sonderzahlungen als Parameter)"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13e",
+      "dokumentnummer": "NOR40040273",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Neuer Anspruch nach Auszahlung, Überhang"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "13g",
+      "dokumentnummer": "NOR40040275",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ],
+      "notiz": "Verfall nach drei Jahren"
+    },
+    {
+      "kurz": "BUAG",
+      "gesetzesnummer": "10008275",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40194420",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Zuschlag: Stundenlohn mal 1,2, tageweise, Rundung auf zwei Dezimalstellen"
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40199384",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Faktor 11,85, 11,55 bei 39 Stunden, 11,4 unter 39 Stunden"
+    },
+    {
+      "kurz": "BUAG-Zuschlagsverordnung",
+      "gesetzesnummer": "20007039",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40123583",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaubsentgelt.lean"
+      ],
+      "notiz": "Anwartschaft 649,35 und 779,22 je 1000"
+    },
+    {
+      "kurz": "ASGG",
+      "gesetzesnummer": "10000813",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40279872",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -37495,6 +38661,184 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HeimAufG/Gericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Aufenthalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §46a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Abschiebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §52",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Rueckkehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §53",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Einreiseverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/EWRMassnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Schubhaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FPG §120",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FPG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BFA-VG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BFAVG/Privatleben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ROG 2009 §77b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/Flaechenwidmung.lean",
+        "AustrianLawLean/Raumordnung/Befristung.lean",
+        "AustrianLawLean/Raumordnung/Mobilisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. BauO 1994 §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §2 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Rueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DHG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASGG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASGG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §13b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BUAG §13d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BUAG/Abfertigung.lean"
       ]
     }
   ],

@@ -1,0 +1,67 @@
+import AustrianLawLean.DHG.Haftung
+import AustrianLawLean.DHG.Rueckgriff
+import AustrianLawLean.DHG.Fristen
+import AustrianLawLean.BUAG.Abfertigung
+
+/-!
+# Fragen: Dienstnehmerhaftung und Bauarbeiter-Abfertigung
+
+Beispielfragen an die Module von AP 138 (Dienstnehmerhaftpflichtgesetz, Bauarbeiter-Urlaubs- und Abfertigungsgesetz).
+Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Dienstnehmerhaftung
+
+open AustrianLawLean.DHG.Haftung in
+/-- **Frage:** Ich bin Angestellter in einer Tischlerei und habe aus Unachtsamkeit eine Maschine meines Chefs beschädigt (Schaden 5.000 Euro, leichte Fahrlässigkeit, den Chef trifft kein Mitverschulden). Muss ich den ganzen Schaden zahlen?
+    **Antwort:** Nein, nicht zwingend: Das Gericht kann den Ersatz aus Billigkeit mäßigen und bei einem minderen Grad des Versehens (das ist die leichte Fahrlässigkeit) auch ganz erlassen (§ 2 Abs 1 DHG). Im Modell liegt der zulässige Betrag
+    zwischen 0 und 5.000 Euro; wie viel das Gericht zuspricht, ist sein Ermessen (Verantwortung, Wagnis im Entgelt, Ausbildung, Arbeitsbedingungen nach § 2 Abs 2). -/
+theorem frage_maschine_beschaedigt :
+    let s : Sachverhalt :=
+      { person := .dienstnehmer, organInVollziehung := false, beiDienstleistung := true, grad := .mindererGrad, schadenCent := 500000, quote := some (0, 4) }
+    pruefe s = .erlassOderMaessigung 500000 ∧ zulaessig (pruefe s) 0 = some true ∧ zulaessig (pruefe s) 500000 = some true ∧
+    zulaessig (pruefe s) 500001 = some false := by
+  decide
+
+open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Rueckgriff in
+/-- **Frage:** Mein Chef hat einem Kunden, dem ich bei der Arbeit leicht fahrlässig 8.000 Euro Schaden verursacht habe, den Betrag samt 1.200 Euro Kosten freiwillig ersetzt, ohne mich zu fragen und ohne Urteil. Kann er das von mir zurückverlangen?
+    **Antwort:** Nein, so nicht: Der Rückgriff des Dienstgebers setzt voraus, dass er im Einverständnis mit mir oder auf Grund eines rechtskräftigen Urteils gezahlt hat (§ 4 Abs 2 DHG mit RS0054917). Hätte er nach einem rechtskräftigen Urteil gezahlt, könnte er höchstens
+    9.200 Euro verlangen, und davon könnte das Gericht noch mäßigen oder bei leichter Fahrlässigkeit alles erlassen. -/
+theorem frage_freiwillig_gezahlt :
+    let r : Regress :=
+      { geltung := .unmittelbar, grad := .mindererGrad, zahlungsgrund := .ohneEinverstaendnisOderUrteil, geleistetCent := 800000, kostenCent := 120000 }
+    rueckgriff r = .keiner .ohneEinverstaendnisOderUrteil ∧
+    rueckgriff { r with zahlungsgrund := .rechtskraeftigesUrteil } = .zwischen 0 920000 := by
+  decide
+
+open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
+open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+/-- **Frage:** Im April 2026 (der Schaden war am 1. April bekannt) habe ich meinem Chef leicht fahrlässig einen Schaden zugefügt. Heute, am 9. Dezember 2026, hat er noch nicht geklagt. Kann er noch Schadenersatz verlangen?
+    **Antwort:** Nein, im Modell ist der Anspruch erloschen: Ein auf minderem Grad des Versehens beruhender Anspruch erlischt, wenn er nicht binnen sechs Monaten gerichtlich geltend gemacht wird (§ 6 DHG), hier mit Ablauf des 1. Oktober 2026.
+    Bei grobem Versehen gilt diese Frist nicht, dann gelten die allgemeinen Fristen. -/
+theorem frage_frist_sechs_monate :
+    ausgang kalender2026 .mindererGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .erloschen ∧
+    ausgang kalender2026 .groberGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .keinParagraph6 := by
+  decide
+
+open AustrianLawLean.DHG.Fristen in
+open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+/-- **Frage:** Mein Chef hat mir am 1. Dezember 2026 mitgeteilt, dass er einen Schaden mit meinem Lohn aufrechnet. Das Dienstverhältnis läuft weiter. Darf er das einfach tun?
+    **Antwort:** Nein, nicht sofort: Solange das Dienstverhältnis aufrecht ist, ist die Aufrechnung zulässig, wenn ich nicht binnen 14 Tagen widerspreche (§ 7 Abs 1 DHG). Am 9. Dezember läuft die Frist noch (bis 15. Dezember 2026);
+    widerspreche ich am 10. Dezember, ist die Aufrechnung unzulässig; ohne Widerspruch ist sie ab dem 16. Dezember zulässig. -/
+theorem frage_aufrechnung_lohn :
+    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 9⟩ : Datum).toTag = .frist14TageLaeuft ∧
+    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag (some (⟨2026, 12, 10⟩ : Datum).toTag) (⟨2026, 12, 16⟩ : Datum).toTag = .unzulaessigWegenWiderspruch ∧
+    aufrechnung kalender2026 false true false (⟨2026, 12, 1⟩ : Datum).toTag none (⟨2026, 12, 16⟩ : Datum).toTag = .zulaessig := by
+  decide
+
+open AustrianLawLean.BUAG.Abfertigung in
+/-- **Frage:** Ich bin Bauarbeiter, werde 65 Jahre alt, habe 800 Beschäftigungswochen und mein Arbeitgeber kündigt mir zur Pension. Habe ich Anspruch auf Abfertigung aus der Urlaubs- und Abfertigungskasse, und wie viele Monatsentgelte?
+    **Antwort:** Ja: Mit Vollendung des 65. Lebensjahres (bei Männern) liegt ein Anlass nach § 13a Abs 1 Z 1 BUAG vor, die Wartezeit von 156 Wochen ist erfüllt (§ 13b), und nach 780 Beschäftigungswochen betragen die Monatsentgelte sechs (§ 13d Abs 1).
+    Mit 64 Jahren gäbe es noch keinen Anlass. -/
+theorem frage_bauarbeiter_abfertigung :
+    pruefe { lageOhneAnlass with alterJahre := 65 } ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .anspruch 6 [.alter] ∧
+    pruefe lageOhneAnlass ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .keinAnspruch .keinAnlass := by
+  decide
+
+end AustrianLawLean.Fragen.Dienstnehmerhaftung

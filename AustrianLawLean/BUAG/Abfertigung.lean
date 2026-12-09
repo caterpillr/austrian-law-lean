@@ -1,0 +1,566 @@
+import AustrianLawLean.BUAG.Urlaubsentgelt
+import AustrianLawLean.ABGB.VerjaehrungHemmung
+
+/-!
+# Bauarbeiter-Urlaubs- und Abfertigungsgesetz: Abfertigung (§§ 13a, 13b, 13c, 13d, 13e, 13g BUAG)
+
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Bauarbeiter-Urlaubs- und Abfertigungsgesetz (Gesetzesnummer 10008275), § 13a (`NOR40194415`), § 13b (`NOR40040270`), § 13c (`NOR40270682`), § 13d (`NOR40279651`), § 13e (`NOR40040273`), § 13g (`NOR40040275`). Eine Abfrage mit `--datum 2027-06-01` liefert für diese Bestimmungen dieselben
+Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
+
+Zitate:
+* **§ 13a Abs 1 BUAG:** „Arbeitnehmer haben bei Auflösung des Arbeitsverhältnisses und Erfüllung der Voraussetzungen gemäß §§ 13b und 13c Anspruch auf Abfertigung: 1. Männer nach Vollendung des 65. Lebensjahres, Frauen nach Vollendung des 60. Lebensjahres;“ Und Z 6: „wenn der Arbeitnehmer nach Beendigung des letzten Arbeitsverhältnisses
+  mindestens zwölf Monate in keinem Arbeitsverhältnis mehr steht, auf das die Abfertigungsbestimmungen dieses Bundesgesetzes anzuwenden sind und er in diesem Zeitraum kein Überbrückungsgeld gemäß § 13l bezieht“.
+* **§ 13a Abs 2 BUAG:** „Arbeitnehmerinnen haben bei Erfüllung der Voraussetzungen gemäß § 13b und Vorliegen von mindestens 260 Beschäftigungswochen Anspruch auf die Hälfte der zustehenden Abfertigung (§§ 13b Abs. 7, 13d), höchstens jedoch auf drei Monatsentgelte“. **Abs 4:** „Ein Abfertigungsanspruch gebührt nicht, wenn der männliche Arbeitnehmer
+  seinen Austritt im Sinne des Abs. 3 erklärt, nachdem der gemeinsame Haushalt mit dem Kind aufgehoben oder die überwiegende Betreuung des Kindes beendet wurde.“
+* **§ 13b Abs 1 BUAG:** „Voraussetzung für den Erwerb eines Anspruches auf Abfertigung ist 1. das Vorliegen eines ununterbrochenen Arbeitsverhältnisses im Ausmaß von drei Jahren (156 Beschäftigungswochen; §§ 5 und 6) bei einem Arbeitgeber oder 2. das Vorliegen von mindestens 92 Beschäftigungswochen innerhalb eines Zeitraumes von 156 Wochen“ und
+  „sofern zwischen den Beschäftigungswochen jeweils keine Unterbrechungen von mehr als 22 Wochen liegen und am Ende des Zeitraumes von 156 Wochen ein Arbeitsverhältnis zu einem dieser Arbeitgeber besteht.“
+* **§ 13b Abs 2 BUAG:** „Die Voraussetzung des Abs. 1 Z 2 ist auch dann erfüllt, wenn der Arbeitnehmer nach Vorliegen von mindestens 92 Beschäftigungswochen während der letzten 22 Wochen des Zeitraumes von 156 Wochen gekündigt wird und der Arbeitgeber“ in den Fällen der Z 1 (schriftliche Zusage auf Wiedereinstellung, der der Arbeitnehmer zeitgerecht nachkommt),
+  Z 2 (Nichteinstellung entgegen der Zusage) und Z 3 (keine Zusage).
+* **§ 13b Abs 8 und 9 BUAG:** „Beschäftigungszeiten nach diesem Bundesgesetz, die gemäß § 23 Abs. 1 Angestelltengesetz, BGBl. Nr. 292/1921, in der jeweils geltenden Fassung für eine Abfertigung nach dem Angestelltengesetz berücksichtigt werden, sind für die Erfüllung der Anspruchsvoraussetzungen gemäß Abs. 1 sowie für die Anrechnung gemäß § 13c
+  nicht heranzuziehen.“ Und Abs 9: „Beschäftigungszeiten nach diesem Bundesgesetz, die nicht gemäß § 23 Abs. 1 Angestelltengesetz für eine Abfertigung berücksichtigt werden, sind einem Anspruch auf Abfertigung nach diesem Bundesgesetz zugrunde zu legen.“
+* **§ 13c Abs 2 BUAG:** „Zeiten des Grundwehr- oder Ausbildungs- oder ordentlichen Zivildienstes sind jedoch sowohl für die Erfüllung der Voraussetzung des § 13b als auch für die Anrechnung gemäß Abs. 1 nur heranzuziehen, wenn der Grundwehr- oder Ausbildungs- oder ordentliche Zivildienst während eines aufrechten Arbeitsverhältnisses geleistet wurde
+  und die Art der Auflösung dieses Arbeitsverhältnisses nicht gemäß Abs. 4 Z 1 bis 4 erfolgte.“
+* **§ 13c Abs 4 BUAG:** „Beschäftigungszeiten aus einem Arbeitsverhältnis bleiben sowohl für die Erfüllung der Voraussetzungen des § 13b als auch bei der Anrechnung gemäß Abs. 1 unberücksichtigt, wenn dieses Arbeitsverhältnis durch 1. Einvernehmen zwischen Arbeitgeber und Arbeitnehmer, 2. Kündigung seitens des Arbeitnehmers, 3. vorzeitigen Austritt des
+  Arbeitnehmers ohne wichtigen Grund oder 4. Entlassung aus Verschulden des Arbeitnehmers aufgelöst wird, soweit im folgenden nicht anderes bestimmt ist.“
+* **§ 13c Abs 5 BUAG:** „Endet ein Arbeitsverhältnis in den Fällen des § 13a Abs. 1 Z 1 bis 5 sowie 7 bis 12 durch Kündigung seitens des Arbeitnehmers, so sind die Beschäftigungszeiten aus diesem Arbeitsverhältnis sowohl für die Erfüllung der Voraussetzung des § 13b als auch bei der Anrechnung gemäß Abs. 1 zu berücksichtigen.“ Und: „Dasselbe gilt,
+  wenn das Arbeitsverhältnis wegen Inanspruchnahme des Überbrückungsgeldes durch Kündigung seitens des Arbeitnehmers oder durch Einvernehmen zwischen Arbeitgeber und Arbeitnehmer endet.“
+* **§ 13c Abs 6 BUAG:** „Zeiten eines Lehrverhältnisses sind dann zu berücksichtigen, wenn die Zahl der Beschäftigungswochen einschließlich der Lehrzeit 364 Beschäftigungswochen beträgt.“
+* **§ 13c Abs 8 BUAG:** „Bestreitet der Arbeitnehmer die vom Arbeitgeber der Urlaubs- und Abfertigungskasse bekannt gegebene Beendigungsart, so hat er dies binnen drei Jahren ab Beendigung des Arbeitsverhältnisses gegenüber der Urlaubs- und Abfertigungskasse geltend zu machen.“ Und: „Die gerichtliche Geltendmachung der unrichtigen Beendigungsart
+  ist binnen vier Jahren ab Beendigung des Arbeitsverhältnisses zulässig.“
+* **§ 13d Abs 1 BUAG:** „Der Abfertigungsanspruch beträgt nach 156 Beschäftigungswochen 2 Monatsentgelte, nach 260 Beschäftigungswochen 3 Monatsentgelte, nach 520 Beschäftigungswochen 4 Monatsentgelte, nach 780 Beschäftigungswochen 6 Monatsentgelte, nach 1040 Beschäftigungswochen 9 Monatsentgelte, nach 1300 Beschäftigungswochen 12 Monatsentgelte.“
+  Und: „Insgesamt darf bei mehrmaliger Geltendmachung von Ansprüchen der Höchstanspruch von zwölf Monatsentgelten nicht überschritten werden.“
+* **§ 13d Abs 2 BUAG:** „Die Grundlage für die Berechnung der Monatsentgelte ist unabhängig vom Zeitpunkt der Geltendmachung der im Zeitpunkt der Entstehung des Anspruches (§ 13a) für den Arbeitnehmer in den letzten 52 Wochen vor Beendigung des letzten Arbeitsverhältnisses geltende kollektivvertragliche Stundenlohn zuzüglich eines Zuschlages von 20 vH.“
+* **§ 13d Abs 4 BUAG:** „Für die Berechnung des Monatsentgelts sind ferner die anteiligen gesetzlichen oder kollektivvertraglichen Sonderzahlungen heranzuziehen.“
+* **§ 13e BUAG:** „Wird ein Anspruch auf Abfertigung durch Auszahlung abgegolten, so sind für den Erwerb eines neuen Anspruches die Anspruchsvoraussetzungen des § 13b neuerlich zu erfüllen.“ Und Abs 2: „Übersteigen bei Abgeltung eines Abfertigungsanspruches die erworbenen anrechenbaren Beschäftigungszeiten die Zahl der für diesen Abfertigungsanspruch
+  erforderlichen Beschäftigungswochen (§ 13d Abs. 1), so sind diese Beschäftigungszeiten bei der Bemessung eines neuen Anspruchs zu berücksichtigen, sofern sich dieser auf Grund von mindestens 260 neuerlichen Beschäftigungswochen ergibt.“
+* **§ 13g BUAG:** „Der Abfertigungsanspruch verfällt innerhalb von drei Jahren nach Fälligkeit, es sei denn, der Arbeitnehmer nimmt innerhalb dieser Frist neuerlich eine Beschäftigung in einem diesem Bundesgesetz unterliegenden Arbeitsverhältnis auf.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "BUAG §13b" --gericht Justiz --text` (sechs Rechtssätze), `"BUAG §13d"` (keine Treffer).
+* **RS0052540** (OGH 9 ObA 116/90, 23.5.1990, zu § 13b): „Werden aber die Beschäftigungszeiten aus einem den Abfertigungsbestimmungen des BUAG unterliegenden Arbeitsverhältnis bei der Übernahme ins Angestelltenverhältnis als Vordienstzeiten gemäß § 23 Abs 1 AngG angerechnet und in die Berechnung der Angestelltenabfertigung einbezogen,
+  so können sie nicht mehr für die Berechnung einer Abfertigung nach dem BUAG herangezogen werden.“ (in `zaehltFuerBuag` modelliert)
+* **RS0029058** (OGH 9 ObA 182/94 u. a., zu § 13b): „Die Zeiten der Aussetzung der Arbeitspflicht und Entgeltpflicht während der Winterszeit sind für den Erwerb eines Abfertigungsanspruches nicht anzurechnen“ (nicht modelliert: betrifft Zeiten vor dem 1.10.1987, Art V Abs 4).
+Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
+
+## Annahmen (Lesart)
+
+* **Ein Arbeitsverhältnis:** `pruefe` prüft Anlass, Wartezeit und Beendigungsart des letzten Arbeitsverhältnisses und nimmt die anrechenbaren Beschäftigungswochen als Zahl (Parameter). Die Anrechnung früherer Arbeitsverhältnisse (§ 13c Abs 1), die Konzernzurechnung (§ 13b Abs 6), Personalbereitstellung und Mischbetriebe (Abs 7) sind nicht modelliert.
+* **Unterbrechung:** In `wartezeit` ist die längste Unterbrechung zwischen den Beschäftigungswochen Parameter; die Zählung der Wochen selbst (§§ 5, 6) ist nicht modelliert.
+* **Beendigungsart (§ 13c Abs 4, 5):** Die Auflösung gilt entweder als unschädlich (Zeiten zählen) oder nicht. Das Gesetz sagt nur, die Zeiten „bleiben unberücksichtigt“; das Modell macht daraus: ohne anrechenbare Zeiten kein Anspruch (`Mangel.beendigungsart`). Die Teilpension des Abs 5 Satz 3 ist als Kündigung durch den Arbeitnehmer mit Teilpension beim anderen Arbeitgeber modelliert.
+* **Lehrzeit (§ 13c Abs 6):** „364 Beschäftigungswochen beträgt“ wird als „erreicht mindestens 364“ gelesen.
+* **Monatsentgelt (§ 13d):** Stundenlohn mal 1,2 mal Stunden je Monat plus anteilige Sonderzahlungen, kaufmännisch gerundet auf Cent. Die Stunden je Monat (Abs 3) und die Sonderzahlungen (Abs 4) sind Parameter, weil das Gesetz sie nicht beziffert.
+* **Hälfte der Abfertigung (§ 13a Abs 2):** Die Hälfte wird kaufmännisch auf den Cent gerundet.
+* **Fristen (§ 13c Abs 8, § 13g):** Drei oder vier Jahre nach § 902 Abs 2 ABGB (`plusJahre`); die Verschiebung des Fristendes auf einen Werktag nach § 903 Satz 3 ABGB ist wie bei `DHG.Fristen` Lesart (`fristendeMitFeiertag`, Kalender als Parameter). Fristbeginn ist der Tag der Beendigung beziehungsweise der Fälligkeit selbst.
+
+## Befunde
+
+* § 13a Abs 1 Z 1 knüpft noch an das ungleiche Pensionsalter von Männern (65) und Frauen (60) an; der Wortlaut ist so modelliert, wie er lautet (`anlaesse`).
+* § 13a Abs 1 Z 6 verlangt zwölf Monate ohne Arbeitsverhältnis und ohne Bezug von Überbrückungsgeld; wer in dieser Zeit Überbrückungsgeld bezieht, hat aus Z 6 keinen Anlass (`kein_anlass_ohne_gruende`).
+* Die Staffel steigt nie und übersteigt nie zwölf Monatsentgelte (`monatsentgelte_monoton`, `monatsentgelte_hoechstens_zwoelf`); unter 156 Beschäftigungswochen gibt es nichts (`unter_156_keine_monatsentgelte`).
+* Bei mehrmaliger Geltendmachung bleibt die Summe aller Monatsentgelte bei höchstens zwölf (`restanspruch_hoechstens_zwoelf`).
+* Die Abfertigung der Mutter ist nie höher als drei Monatsentgelte (`eltern_hoechstens_drei_monatsentgelte`); der Vater verliert den Anspruch, wenn er erst nach Aufhebung des gemeinsamen Haushalts austritt (`vater_nach_haushaltsaufloesung_nichts`).
+* Ein Anspruch besteht nur mit Anlass, Wartezeit und unschädlicher Beendigungsart (`anspruch_voraussetzungen`).
+* § 13e Abs 2: Überhangszeiten gehen nur in einen neuen Anspruch ein, wenn dieser auf mindestens 260 neuen Wochen beruht (`neue_wochen_ohne_260`, `neue_wochen_mit_260`).
+
+## Nicht modelliert
+
+* § 13a Abs 1a (Alterspension nach Überbrückungsgeld), Abs 5 (Teilzeit nach MSchG oder VKG), Abs 3 im Einzelnen (Karenz nach VKG: nur als Parameter); die Fristen des Austritts nach Abs 2 (Schutzfrist, acht Wochen, drei Monate vor Ende der Karenz) sind in `Austritt` nur als Ergebnis (fristgerecht oder nicht) abgebildet.
+* § 13b Abs 3 (zeitgerechte Wiederaufnahme: nur als Fallgruppe in `Wiedereinstellung`), Abs 4 (Beschäftigungszeiten bei anderen Arbeitgebern in Unterbrechungen), Abs 5 (Meldung), Abs 6 (Konzern), Abs 7 (Personalbereitstellung, Mischbetriebe), Abs 8 (Refundierung an den Arbeitgeber, Bemessung).
+* § 13c Abs 1 (Anrechnung der nachfolgenden Zeiten, acht Zuschlagszeiträume), Abs 3 (Kalenderwoche als Beschäftigungswoche), Abs 7.
+* § 13d Abs 2 Satz 2 und 3 (überwiegende Einstufung, Lohnerhöhung, vereinbarter Stundenlohn), Abs 3, 3a und 3b (Stundenzahl bei Teilzeit, Teilpension), Abs 4 Satz 2 und 3 (kollektivvertragliche Regelung der Sonderzahlungen).
+* § 13e Abs 3 (Insolvenz des Arbeitgebers), § 13g Satz 2 und 3 (Verlust der Zeiten nach dem Verfall), § 13f (Zahlung), die Verwaltung der Auszahlung durch die Kasse.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.BUAG.Abfertigung
+
+open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusJahre)
+open AustrianLawLean.ABGB.VerjaehrungHemmung (endeMitFeiertag)
+open AustrianLawLean.BUAG.Urlaubsentgelt (runde)
+
+/-! ## § 13a: Anlässe -/
+
+/-- Das Geschlecht, auf das § 13a Abs 1 Z 1 und Abs 3 abstellen. -/
+inductive Geschlecht where
+  | mann
+  | frau
+  deriving DecidableEq, Repr
+
+/-- Die Anlässe des § 13a Abs 1 (Z 11 und 12 sind aufgehoben). -/
+inductive Anlass where
+  /-- Z 1: Alter (Männer 65, Frauen 60). -/
+  | alter
+  /-- Z 2: vorzeitige Alterspension bei langer Versicherungsdauer. -/
+  | vorzeitigeAlterspension
+  /-- Z 3: Sonderruhegeld nach dem Nachtschicht-Schwerarbeitsgesetz. -/
+  | sonderruhegeld
+  /-- Z 4: Sonderunterstützung. -/
+  | sonderunterstuetzung
+  /-- Z 5: Invaliditätspension (§ 254 ASVG). -/
+  | invaliditaetspension
+  /-- Z 6: mindestens zwölf Monate in keinem Arbeitsverhältnis mehr, ohne Überbrückungsgeld. -/
+  | zwoelfMonateOhneArbeitsverhaeltnis
+  /-- Z 7: Alterspension nach § 4 Abs 2 APG. -/
+  | alterspensionApg2
+  /-- Z 8: Alterspension nach § 4 Abs 3 APG. -/
+  | alterspensionApg3
+  /-- Z 9: voraussichtlich mindestens sechs Monate andauernde Invalidität (§ 367 Abs 4 ASVG). -/
+  | invaliditaetFestgestellt
+  /-- Z 10: Arbeitsverhinderung nach Ende der Entgeltfortzahlung und des Krankengeldes während eines Leistungsstreitverfahrens über Invalidität. -/
+  | leistungsstreit
+  deriving DecidableEq, Repr
+
+/-- Die Lage des Arbeitnehmers bei Auflösung des Arbeitsverhältnisses, soweit § 13a Abs 1 daran anknüpft. -/
+structure Lage where
+  geschlecht : Geschlecht
+  alterJahre : Nat
+  vorzeitigeAlterspension : Bool
+  sonderruhegeld : Bool
+  sonderunterstuetzung : Bool
+  invaliditaetspension : Bool
+  /-- Volle Monate seit Beendigung des letzten Arbeitsverhältnisses ohne ein dem BUAG unterliegendes Arbeitsverhältnis. -/
+  monateOhneArbeitsverhaeltnis : Nat
+  /-- Ob in diesem Zeitraum Überbrückungsgeld (§ 13l) bezogen wurde. -/
+  ueberbrueckungsgeldBezogen : Bool
+  alterspensionApg2 : Bool
+  alterspensionApg3 : Bool
+  invaliditaetFestgestellt : Bool
+  leistungsstreit : Bool
+
+/-- § 13a Abs 1 Z 1 bis 10: Alle Anlässe, die auf die Lage zutreffen. Eine leere Liste heißt: kein Anlass. -/
+def anlaesse (l : Lage) : List Anlass :=
+  (if (l.geschlecht == .mann && decide (65 ≤ l.alterJahre)) || (l.geschlecht == .frau && decide (60 ≤ l.alterJahre)) then [Anlass.alter] else []) ++
+  (if l.vorzeitigeAlterspension then [Anlass.vorzeitigeAlterspension] else []) ++
+  (if l.sonderruhegeld then [Anlass.sonderruhegeld] else []) ++
+  (if l.sonderunterstuetzung then [Anlass.sonderunterstuetzung] else []) ++
+  (if l.invaliditaetspension then [Anlass.invaliditaetspension] else []) ++
+  (if decide (12 ≤ l.monateOhneArbeitsverhaeltnis) && !l.ueberbrueckungsgeldBezogen then [Anlass.zwoelfMonateOhneArbeitsverhaeltnis] else []) ++
+  (if l.alterspensionApg2 then [Anlass.alterspensionApg2] else []) ++
+  (if l.alterspensionApg3 then [Anlass.alterspensionApg3] else []) ++
+  (if l.invaliditaetFestgestellt then [Anlass.invaliditaetFestgestellt] else []) ++
+  (if l.leistungsstreit then [Anlass.leistungsstreit] else [])
+
+/-- Eine Lage ganz ohne Anlass: 64 Jahre alter Mann, nichts davon. -/
+def lageOhneAnlass : Lage :=
+  { geschlecht := .mann, alterJahre := 64, vorzeitigeAlterspension := false, sonderruhegeld := false, sonderunterstuetzung := false,
+    invaliditaetspension := false, monateOhneArbeitsverhaeltnis := 0, ueberbrueckungsgeldBezogen := false, alterspensionApg2 := false,
+    alterspensionApg3 := false, invaliditaetFestgestellt := false, leistungsstreit := false }
+
+/-- Befund (§ 13a Abs 1): Wer nur Überbrückungsgeld bezieht und sonst nichts erfüllt, hat keinen Anlass; ohne Überbrückungsgeld nach zwölf Monaten schon (Z 6). Ein Mann mit 64 hat noch keinen Altersanlass, mit 65 schon; eine Frau schon mit 60. -/
+theorem kein_anlass_ohne_gruende :
+    anlaesse lageOhneAnlass = [] ∧
+    anlaesse { lageOhneAnlass with monateOhneArbeitsverhaeltnis := 12, ueberbrueckungsgeldBezogen := true } = [] ∧
+    anlaesse { lageOhneAnlass with monateOhneArbeitsverhaeltnis := 12 } = [.zwoelfMonateOhneArbeitsverhaeltnis] ∧
+    anlaesse { lageOhneAnlass with monateOhneArbeitsverhaeltnis := 11 } = [] ∧
+    anlaesse { lageOhneAnlass with alterJahre := 65 } = [.alter] ∧
+    anlaesse { lageOhneAnlass with geschlecht := .frau, alterJahre := 60 } = [.alter] ∧
+    anlaesse { lageOhneAnlass with geschlecht := .frau, alterJahre := 59 } = [] := by
+  decide
+
+/-! ## § 13b: Wartezeit -/
+
+/-- Was der Arbeitgeber einem in den letzten 22 Wochen des Zeitraums gekündigten Arbeitnehmer zugesagt hat (§ 13b Abs 2). -/
+inductive Wiedereinstellung where
+  /-- Z 1: schriftliche Zusage; der Arbeitnehmer kommt der Aufforderung zeitgerecht nach (oder nur deshalb nicht, weil ihn das Arbeitsamt vermittelt hat). -/
+  | zusageUndAufnahme
+  /-- Z 2: Zusage, aber der Arbeitgeber stellt entgegen der Zusage ohne Verschulden des Arbeitnehmers nicht mehr ein. -/
+  | zusageNichtEingehalten
+  /-- Z 3: keine Zusage. -/
+  | keineZusage
+  /-- Zusage, der Arbeitnehmer kommt der Aufforderung aber aus eigenem Grund nicht zeitgerecht nach (keine der Fallgruppen Z 1 bis 3). -/
+  | zusageNichtGefolgt
+  deriving DecidableEq, Repr
+
+/-- Die Zahlen und Umstände für die Wartezeit nach § 13b Abs 1 und 2. -/
+structure Wartelage where
+  /-- Ununterbrochenes Arbeitsverhältnis bei einem Arbeitgeber in Beschäftigungswochen (Z 1). -/
+  ununterbrochenWochen : Nat
+  /-- Beschäftigungswochen innerhalb eines Zeitraums von 156 Wochen (Z 2). -/
+  wochenImZeitraum : Nat
+  /-- Längste Unterbrechung zwischen den Beschäftigungswochen in Wochen (Z 2). -/
+  laengsteUnterbrechung : Nat
+  /-- Ob am Ende des Zeitraums von 156 Wochen ein Arbeitsverhältnis zu einem dieser Arbeitgeber besteht. -/
+  arbeitsverhaeltnisAmEnde : Bool
+  /-- Ob der Arbeitnehmer in den letzten 22 Wochen gekündigt wurde, und was zugesagt wurde (Abs 2). -/
+  gekuendigtInLetzten22 : Option Wiedereinstellung
+
+/-- Durch welche Ziffer des § 13b Abs 1 die Wartezeit erfüllt ist. -/
+inductive Wartezeit where
+  /-- Z 1: 156 Beschäftigungswochen ununterbrochen. -/
+  | durchZ1
+  /-- Z 2 (auch über Abs 2): mindestens 92 Beschäftigungswochen innerhalb von 156 Wochen. -/
+  | durchZ2
+  /-- Nicht erfüllt. -/
+  | nichtErfuellt
+  deriving DecidableEq, Repr
+
+/-- § 13b Abs 2: Ob die Voraussetzung des Abs 1 Z 2 auch ohne Arbeitsverhältnis am Ende des Zeitraums erfüllt ist: bei Kündigung in den letzten 22 Wochen in den Fällen der Z 1, 2 und 3. -/
+def ausnahmeAbsatz2 : Option Wiedereinstellung → Bool
+  | some .zusageUndAufnahme => true
+  | some .zusageNichtEingehalten => true
+  | some .keineZusage => true
+  | _ => false
+
+/-- § 13b Abs 1 und 2: Die Wartezeit. -/
+def wartezeit (w : Wartelage) : Wartezeit :=
+  if 156 ≤ w.ununterbrochenWochen then .durchZ1
+  else if 92 ≤ w.wochenImZeitraum && decide (w.laengsteUnterbrechung ≤ 22) && (w.arbeitsverhaeltnisAmEnde || ausnahmeAbsatz2 w.gekuendigtInLetzten22) then .durchZ2
+  else .nichtErfuellt
+
+/-- Befund (§ 13b Abs 1): 156 ununterbrochene Wochen genügen; 155 nicht. -/
+theorem wartezeit_z1 (w : Wartelage) (h : 156 ≤ w.ununterbrochenWochen) : wartezeit w = .durchZ1 := by
+  simp [wartezeit, h]
+
+/-- Befund (§ 13b Abs 1 Z 2): Eine Unterbrechung über 22 Wochen schadet Z 2 (bei weniger als 156 ununterbrochenen Wochen). -/
+theorem lange_unterbrechung_schadet (w : Wartelage) (h1 : w.ununterbrochenWochen < 156) (h2 : 22 < w.laengsteUnterbrechung) :
+    wartezeit w = .nichtErfuellt := by
+  unfold wartezeit
+  have h3 : ¬ 156 ≤ w.ununterbrochenWochen := by omega
+  have h4 : ¬ w.laengsteUnterbrechung ≤ 22 := by omega
+  simp [h3, h4]
+
+/-- Beispiele (§ 13b): 156 ununterbrochene Wochen; 100 Wochen in 156 mit kurzen Unterbrechungen und Arbeitsverhältnis am Ende; dasselbe ohne Arbeitsverhältnis am Ende, aber nach Kündigung in den letzten 22 Wochen ohne Zusage (Abs 2 Z 3) beziehungsweise bei Zusage, der der Arbeitnehmer nicht folgt; nur 91 Wochen. -/
+theorem beispiele_wartezeit :
+    wartezeit ⟨156, 156, 0, true, none⟩ = .durchZ1 ∧
+    wartezeit ⟨155, 100, 20, true, none⟩ = .durchZ2 ∧
+    wartezeit ⟨155, 100, 20, false, none⟩ = .nichtErfuellt ∧
+    wartezeit ⟨155, 100, 20, false, some .keineZusage⟩ = .durchZ2 ∧
+    wartezeit ⟨155, 100, 20, false, some .zusageNichtGefolgt⟩ = .nichtErfuellt ∧
+    wartezeit ⟨155, 91, 20, true, none⟩ = .nichtErfuellt ∧
+    wartezeit ⟨155, 100, 23, true, none⟩ = .nichtErfuellt := by
+  decide
+
+/-! ## § 13b Abs 8 und 9: Abgrenzung zum Angestelltengesetz -/
+
+/-- § 13b Abs 8 und 9 mit RS0052540: Beschäftigungszeiten nach dem BUAG zählen für die BUAG-Abfertigung nur, wenn sie nicht für eine Abfertigung nach dem Angestelltengesetz (§ 23 Abs 1 AngG) berücksichtigt werden. -/
+def zaehltFuerBuag (fuerAngGBeruecksichtigt : Bool) : Bool := !fuerAngGBeruecksichtigt
+
+/-! ## § 13c: Beendigungsart und Anrechnung -/
+
+/-- Die Art der Auflösung des Arbeitsverhältnisses (§ 13c Abs 4). -/
+inductive Beendigungsart where
+  /-- Einvernehmen zwischen Arbeitgeber und Arbeitnehmer (Z 1). -/
+  | einvernehmen
+  /-- Kündigung seitens des Arbeitnehmers (Z 2). -/
+  | kuendigungArbeitnehmer
+  /-- Vorzeitiger Austritt des Arbeitnehmers ohne wichtigen Grund (Z 3). -/
+  | austrittOhneWichtigenGrund
+  /-- Entlassung aus Verschulden des Arbeitnehmers (Z 4). -/
+  | entlassungVerschuldet
+  /-- Jede andere Auflösung (Kündigung durch den Arbeitgeber, begründeter Austritt, unverschuldete Entlassung, Zeitablauf und anderes). -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 13c Abs 4: Ob die Auflösung zu den vier schädlichen Arten gehört. -/
+def schaedlich : Beendigungsart → Bool
+  | .andere => false
+  | _ => true
+
+/-- Die Umstände der Beendigung, die § 13c Abs 5 beachtet. -/
+structure Beendigungsfall where
+  art : Beendigungsart
+  /-- Ob das Arbeitsverhältnis wegen Inanspruchnahme des Überbrückungsgeldes endet (Abs 5 Satz 2). -/
+  wegenUeberbrueckungsgeld : Bool
+  /-- Ob der Arbeitnehmer kündigt, um bei einem anderen Arbeitgeber eine Teilpension nach § 4a APG in Anspruch zu nehmen (Abs 5 Satz 3). -/
+  fuerTeilpensionBeiAnderem : Bool
+
+/-- § 13c Abs 4 und 5: Ob die Beschäftigungszeiten trotz der Beendigungsart berücksichtigt werden. Ohne schädliche Art zählen sie immer. Bei schädlicher Art zählen sie nur bei Kündigung durch den Arbeitnehmer in den Fällen des § 13a Abs 1 Z 1 bis 5 und 7 bis 10 (Satz 1), bei Beendigung wegen Überbrückungsgeld durch Kündigung oder Einvernehmen (Satz 2) und bei Kündigung für eine Teilpension beim anderen Arbeitgeber (Satz 3). -/
+def beruecksichtigt (b : Beendigungsfall) (as : List Anlass) : Bool :=
+  !schaedlich b.art ||
+  (b.art == .kuendigungArbeitnehmer && as.any (fun a => a != .zwoelfMonateOhneArbeitsverhaeltnis)) ||
+  ((b.art == .kuendigungArbeitnehmer || b.art == .einvernehmen) && b.wegenUeberbrueckungsgeld) ||
+  (b.art == .kuendigungArbeitnehmer && b.fuerTeilpensionBeiAnderem)
+
+/-- § 13c Abs 2: Zeiten des Grundwehr-, Ausbildungs- oder ordentlichen Zivildienstes zählen nur, wenn der Dienst während eines aufrechten Arbeitsverhältnisses geleistet wurde und dieses nicht durch eine der Arten des Abs 4 Z 1 bis 4 aufgelöst wurde. -/
+def dienstzeitZaehlt (waehrendArbeitsverhaeltnis : Bool) (art : Beendigungsart) : Bool :=
+  waehrendArbeitsverhaeltnis && !schaedlich art
+
+/-- § 13c Abs 6 Satz 1: Zeiten eines Lehrverhältnisses sind zu berücksichtigen, wenn die Zahl der Beschäftigungswochen einschließlich der Lehrzeit 364 erreicht (Lesart: mindestens 364). -/
+def lehrzeitBeruecksichtigt (wochenInklusiveLehre : Nat) : Bool := decide (364 ≤ wochenInklusiveLehre)
+
+/-- Befund (§ 13c Abs 4): Eine Kündigung durch den Arbeitnehmer ohne besonderen Anlass lässt die Zeiten unberücksichtigt; mit einem Alters- oder Pensionsanlass (Abs 5 Satz 1) zählen sie; der Anlass allein aus Z 6 genügt nicht. Bei einer Kündigung des Arbeitgebers zählen sie immer. -/
+theorem beendigung_beispiele :
+    beruecksichtigt ⟨.kuendigungArbeitnehmer, false, false⟩ [] = false ∧
+    beruecksichtigt ⟨.kuendigungArbeitnehmer, false, false⟩ [.alter] = true ∧
+    beruecksichtigt ⟨.kuendigungArbeitnehmer, false, false⟩ [.zwoelfMonateOhneArbeitsverhaeltnis] = false ∧
+    beruecksichtigt ⟨.einvernehmen, false, false⟩ [.alter] = false ∧
+    beruecksichtigt ⟨.einvernehmen, true, false⟩ [] = true ∧
+    beruecksichtigt ⟨.austrittOhneWichtigenGrund, true, false⟩ [] = false ∧
+    beruecksichtigt ⟨.entlassungVerschuldet, false, false⟩ [.alter] = false ∧
+    beruecksichtigt ⟨.kuendigungArbeitnehmer, false, true⟩ [] = true ∧
+    beruecksichtigt ⟨.andere, false, false⟩ [] = true := by
+  decide
+
+/-- Befund (§ 13c Abs 4): Bei einer Auflösung, die keine der vier schädlichen Arten ist, zählen die Zeiten immer. -/
+theorem andere_immer_beruecksichtigt (b : Beendigungsfall) (as : List Anlass) (h : b.art = .andere) : beruecksichtigt b as = true := by
+  simp [beruecksichtigt, schaedlich, h]
+
+/-- Beispiele (§ 13c Abs 2 und 6): Ein Zivildienst während des Arbeitsverhältnisses zählt, nach Einvernehmen nicht; 363 Wochen mit Lehre zählen nicht, 364 schon. -/
+theorem beispiele_dienst_lehre :
+    dienstzeitZaehlt true .andere = true ∧ dienstzeitZaehlt true .einvernehmen = false ∧ dienstzeitZaehlt false .andere = false ∧
+    lehrzeitBeruecksichtigt 363 = false ∧ lehrzeitBeruecksichtigt 364 = true ∧ zaehltFuerBuag true = false ∧ zaehltFuerBuag false = true := by
+  decide
+
+/-! ## § 13d: Höhe -/
+
+/-- § 13d Abs 1: Die Zahl der Monatsentgelte nach `wochen` Beschäftigungswochen. -/
+def monatsentgelte (wochen : Nat) : Nat :=
+  if 1300 ≤ wochen then 12
+  else if 1040 ≤ wochen then 9
+  else if 780 ≤ wochen then 6
+  else if 520 ≤ wochen then 4
+  else if 260 ≤ wochen then 3
+  else if 156 ≤ wochen then 2
+  else 0
+
+/-- Befund (§ 13d Abs 1): Mit mehr Beschäftigungswochen sind es nie weniger Monatsentgelte. -/
+theorem monatsentgelte_monoton {a b : Nat} (h : a ≤ b) : monatsentgelte a ≤ monatsentgelte b := by
+  unfold monatsentgelte
+  repeat' split
+  all_goals omega
+
+/-- Befund (§ 13d Abs 1): Nie mehr als zwölf Monatsentgelte. -/
+theorem monatsentgelte_hoechstens_zwoelf (w : Nat) : monatsentgelte w ≤ 12 := by
+  unfold monatsentgelte
+  repeat' split
+  all_goals omega
+
+/-- Befund (§ 13d Abs 1): Unter 156 Beschäftigungswochen gibt es nichts. -/
+theorem unter_156_keine_monatsentgelte (w : Nat) (h : w < 156) : monatsentgelte w = 0 := by
+  unfold monatsentgelte
+  repeat' split
+  all_goals omega
+
+/-- Beispiele (§ 13d Abs 1): die Stufen an den Rändern. -/
+theorem beispiele_staffel :
+    monatsentgelte 155 = 0 ∧ monatsentgelte 156 = 2 ∧ monatsentgelte 259 = 2 ∧ monatsentgelte 260 = 3 ∧ monatsentgelte 520 = 4 ∧
+    monatsentgelte 780 = 6 ∧ monatsentgelte 1039 = 6 ∧ monatsentgelte 1040 = 9 ∧ monatsentgelte 1300 = 12 ∧ monatsentgelte 2000 = 12 := by
+  decide
+
+/-- § 13d Abs 1 Satz 2 und 3: Was bei der nächsten Geltendmachung noch zusteht, wenn insgesamt gesamtWochen Beschäftigungswochen anrechenbar sind und `bisherMonate` Monatsentgelte schon abgegolten wurden: die Zahl der Monatsentgelte aus den Gesamtzeiten, höchstens zwölf, abzüglich der bisherigen. -/
+def restanspruch (gesamtWochen bisherMonate : Nat) : Nat :=
+  min 12 (monatsentgelte gesamtWochen) - bisherMonate
+
+/-- Befund (§ 13d Abs 1): Die Summe aller Monatsentgelte bei mehrmaliger Geltendmachung bleibt bei höchstens zwölf (soweit die bisherigen nicht schon darüber lagen). -/
+theorem restanspruch_hoechstens_zwoelf (g b : Nat) (h : b ≤ 12) : b + restanspruch g b ≤ 12 := by
+  unfold restanspruch
+  omega
+
+/-- Befund (§ 13d Abs 1 Satz 2): Die Summe bleibt auch unter der Zahl, die sich aus allen Zeiten ergibt (soweit die bisherigen nicht schon darüber lagen). -/
+theorem restanspruch_hoechstens_gesamt (g b : Nat) (h : b ≤ monatsentgelte g) : b + restanspruch g b ≤ monatsentgelte g := by
+  unfold restanspruch
+  omega
+
+/-- § 13d Abs 2 bis 4: Das Monatsentgelt in Cent: der um 20 % erhöhte Stundenlohn (stundenlohnCent mal 1,2) mal die Stunden je Monat plus die anteiligen Sonderzahlungen, kaufmännisch auf Cent gerundet. Stunden je Monat und Sonderzahlungen sind Parameter. -/
+def monatsentgeltCent (stundenlohnCent stundenJeMonat sonderzahlungenCent : Nat) : Nat :=
+  runde (stundenlohnCent * 12 * stundenJeMonat) 10 + sonderzahlungenCent
+
+/-- § 13d Abs 1: Der Abfertigungsanspruch in Cent: Zahl der Monatsentgelte mal Monatsentgelt. -/
+def abfertigungCent (wochen monatsentgelt : Nat) : Nat := monatsentgelte wochen * monatsentgelt
+
+/-- Befund (§ 13d Abs 2): Ein höherer Stundenlohn bringt nie ein niedrigeres Monatsentgelt. -/
+theorem monatsentgelt_monoton (h s s' sz : Nat) (hs : s ≤ s') : monatsentgeltCent s h sz ≤ monatsentgeltCent s' h sz := by
+  unfold monatsentgeltCent
+  have : runde (s * 12 * h) 10 ≤ runde (s' * 12 * h) 10 := by
+    apply Urlaubsentgelt.runde_mono
+    exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hs)
+  omega
+
+/-- Beispiel (§ 13d): Stundenlohn 20,00 Euro, 169 Stunden je Monat, Sonderzahlungen 500,00 Euro je Monat: Monatsentgelt 4 556,00 Euro. Nach 800 Beschäftigungswochen (6 Monatsentgelte) sind das 27 336,00 Euro; nach 155 Wochen nichts. -/
+theorem beispiel_abfertigung :
+    monatsentgeltCent 2000 169 50000 = 455600 ∧ abfertigungCent 800 455600 = 2733600 ∧ abfertigungCent 155 455600 = 0 := by
+  decide
+
+/-- § 13a Abs 2 und 3: Wer vorzeitig austritt. -/
+inductive Austritt where
+  /-- Der Austritt wurde in der Frist des Abs 2 (Schutzfrist, acht Wochen, drei Monate vor Ende der Karenz) erklärt. -/
+  | fristgerecht
+  /-- Der Austritt wurde nicht fristgerecht erklärt. -/
+  | verspaetet
+  /-- Der Vater erklärt den Austritt, nachdem der gemeinsame Haushalt mit dem Kind aufgehoben oder die überwiegende Betreuung beendet wurde (Abs 4). -/
+  | nachHaushaltsaufloesung
+  deriving DecidableEq, Repr
+
+/-- Der Anspruch auf Abfertigung in Cent oder keiner. -/
+inductive Anspruch where
+  | cent (betrag : Nat)
+  | keiner
+  deriving DecidableEq, Repr
+
+/-- § 13a Abs 2 bis 4: Die halbe Abfertigung bei vorzeitigem Austritt wegen Geburt, Annahme oder Pflege eines Kindes: für Arbeitnehmerinnen (Abs 2), für Väter in Karenz (Abs 3, inKarenz), je mit mindestens 260 Beschäftigungswochen; die Hälfte der Abfertigung, höchstens drei Monatsentgelte. -/
+def elternAbfertigung (g : Geschlecht) (inKarenz : Bool) (austritt : Austritt) (wochen monatsentgelt : Nat) : Anspruch :=
+  if 260 ≤ wochen && austritt == .fristgerecht && (g == .frau || inKarenz) then
+    .cent (min (runde (abfertigungCent wochen monatsentgelt) 2) (3 * monatsentgelt))
+  else .keiner
+
+/-- Befund (§ 13a Abs 2): Die Abfertigung der Mutter ist nie höher als drei Monatsentgelte. -/
+theorem eltern_hoechstens_drei_monatsentgelte (g : Geschlecht) (k : Bool) (a : Austritt) (w me b : Nat)
+    (h : elternAbfertigung g k a w me = .cent b) : b ≤ 3 * me := by
+  unfold elternAbfertigung at h
+  split at h
+  · cases h
+    exact Nat.min_le_right _ _
+  · cases h
+
+/-- Befund (§ 13a Abs 4): Ein Vater, der erst nach Aufhebung des gemeinsamen Haushalts austritt, hat keinen Anspruch. -/
+theorem vater_nach_haushaltsaufloesung_nichts (k : Bool) (w me : Nat) : elternAbfertigung .mann k .nachHaushaltsaufloesung w me = .keiner := by
+  simp [elternAbfertigung]
+
+/-- Beispiele (§ 13a Abs 2 und 3): Eine Frau mit 260 Wochen und einem Monatsentgelt von 4 556,00 Euro: 3 Monatsentgelte, die Hälfte also 6 834,00 Euro; mit 800 Wochen: Hälfte von 27 336,00 Euro wäre 13 668,00 Euro, gedeckelt auf 13 668,00 Euro (drei Monatsentgelte); verspätet nichts; ein Vater ohne Karenz nichts, mit Karenz dasselbe wie die Frau. -/
+theorem beispiele_eltern :
+    elternAbfertigung .frau false .fristgerecht 260 455600 = .cent 683400 ∧
+    elternAbfertigung .frau false .fristgerecht 800 455600 = .cent 1366800 ∧
+    elternAbfertigung .frau false .verspaetet 800 455600 = .keiner ∧
+    elternAbfertigung .frau false .fristgerecht 259 455600 = .keiner ∧
+    elternAbfertigung .mann false .fristgerecht 800 455600 = .keiner ∧
+    elternAbfertigung .mann true .fristgerecht 260 455600 = .cent 683400 := by
+  decide
+
+/-! ## § 13e: neuer Anspruch nach Auszahlung -/
+
+/-- § 13d Abs 1, § 13e Abs 2: Die Zahl der Wochen der höchsten Stufe, die `wochen` erreicht (null unter 156). -/
+def schwelle (wochen : Nat) : Nat :=
+  if 1300 ≤ wochen then 1300
+  else if 1040 ≤ wochen then 1040
+  else if 780 ≤ wochen then 780
+  else if 520 ≤ wochen then 520
+  else if 260 ≤ wochen then 260
+  else if 156 ≤ wochen then 156
+  else 0
+
+/-- § 13e Abs 2: Die Überhangszeiten, die über die für den abgegoltenen Anspruch erforderlichen Wochen hinausgehen. -/
+def ueberhang (wochen : Nat) : Nat := wochen - schwelle wochen
+
+/-- § 13e Abs 1 und 2: Die für einen neuen Anspruch anrechenbaren Wochen nach Auszahlung eines Anspruchs aus `alt` Wochen, wenn danach `neu` Wochen zurückgelegt wurden: nur `neu` (die abgegoltenen Zeiten dürfen nicht mehr zugerechnet werden), mit dem Überhang nur, wenn sich der neue Anspruch auf mindestens 260 neuen Wochen gründet. -/
+def neueWochen (alt neu : Nat) : Nat := if 260 ≤ neu then ueberhang alt + neu else neu
+
+/-- Befund (§ 13e Abs 2): Der Überhang ist höchstens die Zahl der Wochen. -/
+theorem ueberhang_le (w : Nat) : ueberhang w ≤ w := by
+  unfold ueberhang
+  omega
+
+/-- Befund (§ 13e Abs 1): Unter 260 neuen Wochen zählt kein Überhang. -/
+theorem neue_wochen_ohne_260 (alt neu : Nat) (h : neu < 260) : neueWochen alt neu = neu := by
+  unfold neueWochen
+  have : ¬ 260 ≤ neu := by omega
+  simp [this]
+
+/-- Befund (§ 13e Abs 2): Ab 260 neuen Wochen zählt der Überhang dazu. -/
+theorem neue_wochen_mit_260 (alt neu : Nat) (h : 260 ≤ neu) : neueWochen alt neu = ueberhang alt + neu := by
+  simp [neueWochen, h]
+
+/-- Beispiel (§ 13e Abs 2): Ausgezahlt nach 800 Wochen (Stufe 780): Überhang 20 Wochen; nach 259 neuen Wochen zählen 259, nach 260 neuen Wochen 280. -/
+theorem beispiel_ueberhang : ueberhang 800 = 20 ∧ neueWochen 800 259 = 259 ∧ neueWochen 800 260 = 280 ∧ ueberhang 155 = 155 := by
+  decide
+
+/-! ## Fristen: § 13c Abs 8 und § 13g -/
+
+/-- § 13c Abs 8, § 13g, § 902 Abs 2 ABGB: Das Ende einer Frist von `jahre` Jahren ab dem Tag `beginn` nach dem bloßen Wortlaut (derselbe Tag, sonst der letzte Tag des Monats). -/
+def fristendeWortlaut (beginn : Datum) (jahre : Nat) : Tag := (plusJahre beginn jahre).toTag
+
+/-- § 13c Abs 8, § 13g mit § 903 Satz 3 ABGB (Lesart wie bei `DHG.Fristen`): Das Fristende, das bei einem Sonntag oder Feiertag auf den nächsten Werktag verschoben wird (Kalender `k`). -/
+def fristendeMitFeiertag (k : Kalender) (beginn : Datum) (jahre : Nat) : Tag := endeMitFeiertag k (fristendeWortlaut beginn jahre)
+
+/-- § 13c Abs 8: Ob die Bestreitung der Beendigungsart am Tag `tag` gegenüber der Kasse (drei Jahre, `gericht := false`) oder gerichtlich (vier Jahre, `gericht := true`) rechtzeitig ist. -/
+def bestreitungRechtzeitig (k : Kalender) (beendigung : Datum) (gericht : Bool) (tag : Tag) : Bool :=
+  decide (tag ≤ fristendeMitFeiertag k beendigung (if gericht then 4 else 3))
+
+/-- § 13g: Ob der Abfertigungsanspruch am Tag `heute` verfallen ist: nach Ablauf von drei Jahren ab der Fälligkeit, außer der Arbeitnehmer hat innerhalb der Frist wieder eine BUAG-Beschäftigung aufgenommen (neueBeschaeftigung: Tag der Aufnahme). -/
+def abfertigungVerfallen (k : Kalender) (faelligkeit : Datum) (neueBeschaeftigung : Option Tag) (heute : Tag) : Bool :=
+  let ende := fristendeMitFeiertag k faelligkeit 3
+  decide (ende < heute) && !(match neueBeschaeftigung with
+    | some t => decide (t ≤ ende)
+    | none => false)
+
+/-- Befund: Das Fristende mit Verschiebung liegt nie vor dem Wortlaut-Ende. -/
+theorem feiertag_nie_frueher (k : Kalender) (b : Datum) (j : Nat) : fristendeWortlaut b j ≤ fristendeMitFeiertag k b j := by
+  unfold fristendeMitFeiertag
+  exact AustrianLawLean.ABGB.VerjaehrungHemmung.endeMitFeiertag_nie_frueher k _
+
+/-- Befund (§ 13g): Wer innerhalb der Frist wieder in einem BUAG-Arbeitsverhältnis steht, verliert den Anspruch nicht. -/
+theorem neue_beschaeftigung_verhindert_verfall (k : Kalender) (f : Datum) (t heute : Tag) (h : t ≤ fristendeMitFeiertag k f 3) :
+    abfertigungVerfallen k f (some t) heute = false := by
+  simp [abfertigungVerfallen, h]
+
+/-- Befund (§ 13g): Innerhalb der Frist ist der Anspruch nie verfallen. -/
+theorem innerhalb_frist_nicht_verfallen (k : Kalender) (f : Datum) (n : Option Tag) (heute : Tag) (h : heute ≤ fristendeMitFeiertag k f 3) :
+    abfertigungVerfallen k f n heute = false := by
+  have : ¬ fristendeMitFeiertag k f 3 < heute := Nat.not_lt.mpr h
+  simp [abfertigungVerfallen, this]
+
+/-- Beispiele (§ 13c Abs 8, § 13g mit dem Kalender 2026 und 2027): Beendigung am 14.3.2024: drei Jahre enden am Sonntag 14.3.2027, die Frist läuft bis Montag 15.3.2027; gerichtlich vier Jahre bis 14.3.2028 (Kalender kennt nur 2026 und 2027, daher hier nur der Wortlaut). Fälligkeit am 14.3.2024: am 16.3.2027 verfallen, am 15.3.2027 noch nicht; mit neuer Beschäftigung am 1.3.2027 nie. -/
+theorem beispiele_fristen :
+    bestreitungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ false (⟨2027, 3, 15⟩ : Datum).toTag = true ∧
+    bestreitungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ false (⟨2027, 3, 16⟩ : Datum).toTag = false ∧
+    fristendeWortlaut ⟨2024, 3, 14⟩ 3 = (⟨2027, 3, 14⟩ : Datum).toTag ∧
+    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ none (⟨2027, 3, 16⟩ : Datum).toTag = true ∧
+    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ none (⟨2027, 3, 15⟩ : Datum).toTag = false ∧
+    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ (some (⟨2027, 3, 1⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag = false := by
+  decide
+
+/-! ## Gesamtprüfung -/
+
+/-- Warum kein Anspruch besteht. -/
+inductive Mangel where
+  /-- Kein Anlass nach § 13a Abs 1. -/
+  | keinAnlass
+  /-- Wartezeit nach § 13b nicht erfüllt. -/
+  | wartezeitFehlt
+  /-- Die Beendigungsart schließt die Zeiten aus (§ 13c Abs 4). -/
+  | beendigungsart
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung. -/
+inductive Ergebnis where
+  /-- Anspruch auf die angegebene Zahl der Monatsentgelte (§ 13d Abs 1) aus den angegebenen Anlässen. -/
+  | anspruch (monate : Nat) (gruende : List Anlass)
+  /-- Kein Anspruch aus dem angegebenen Grund. -/
+  | keinAnspruch (grund : Mangel)
+  deriving DecidableEq, Repr
+
+/-- § 13a Abs 1 bis § 13d Abs 1: Die Prüfung der Abfertigung des letzten Arbeitsverhältnisses: Anlass, Wartezeit, Beendigungsart, dann Zahl der Monatsentgelte aus den anrechenbaren Wochen `wochen`. -/
+def pruefe (l : Lage) (w : Wartelage) (b : Beendigungsfall) (wochen : Nat) : Ergebnis :=
+  if (anlaesse l).isEmpty then .keinAnspruch .keinAnlass
+  else if wartezeit w = .nichtErfuellt then .keinAnspruch .wartezeitFehlt
+  else if !beruecksichtigt b (anlaesse l) then .keinAnspruch .beendigungsart
+  else .anspruch (monatsentgelte wochen) (anlaesse l)
+
+/-- Befund (§ 13a Abs 1): Ohne Anlass kein Anspruch. -/
+theorem ohne_anlass_kein_anspruch (l : Lage) (w : Wartelage) (b : Beendigungsfall) (n : Nat) (h : anlaesse l = []) :
+    pruefe l w b n = .keinAnspruch .keinAnlass := by
+  simp [pruefe, h]
+
+/-- Befund (§ 13a, § 13b, § 13c): Ein Anspruch besteht nur mit Anlass, erfüllter Wartezeit und unschädlicher Beendigungsart. -/
+theorem anspruch_voraussetzungen (l : Lage) (w : Wartelage) (b : Beendigungsfall) (n m : Nat) (gs : List Anlass)
+    (h : pruefe l w b n = .anspruch m gs) :
+    gs = anlaesse l ∧ anlaesse l ≠ [] ∧ wartezeit w ≠ .nichtErfuellt ∧ beruecksichtigt b (anlaesse l) = true := by
+  unfold pruefe at h
+  split at h
+  · cases h
+  · split at h
+    · cases h
+    · split at h
+      · cases h
+      · rename_i h1 h2 h3
+        cases h
+        refine ⟨rfl, ?_, h2, ?_⟩
+        · intro hl
+          apply h1
+          simp [hl]
+        · simpa using h3
+
+/-- Beispiele (§§ 13a bis 13d): Mann mit 65 nach 800 Wochen, Kündigung durch den Arbeitgeber: 6 Monatsentgelte aus Z 1; derselbe mit Kündigung durch ihn selbst: ebenfalls (Abs 5 Satz 1); Mann mit 64: kein Anlass; Wartezeit fehlt; Einvernehmen schadet; Frau mit 60 nach 156 Wochen: 2 Monatsentgelte. -/
+theorem beispiele_pruefung :
+    pruefe { lageOhneAnlass with alterJahre := 65 } ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .anspruch 6 [.alter] ∧
+    pruefe { lageOhneAnlass with alterJahre := 65 } ⟨800, 800, 0, true, none⟩ ⟨.kuendigungArbeitnehmer, false, false⟩ 800 = .anspruch 6 [.alter] ∧
+    pruefe lageOhneAnlass ⟨800, 800, 0, true, none⟩ ⟨.andere, false, false⟩ 800 = .keinAnspruch .keinAnlass ∧
+    pruefe { lageOhneAnlass with alterJahre := 65 } ⟨80, 80, 0, true, none⟩ ⟨.andere, false, false⟩ 80 = .keinAnspruch .wartezeitFehlt ∧
+    pruefe { lageOhneAnlass with alterJahre := 65 } ⟨800, 800, 0, true, none⟩ ⟨.einvernehmen, false, false⟩ 800 = .keinAnspruch .beendigungsart ∧
+    pruefe { lageOhneAnlass with geschlecht := .frau, alterJahre := 60 } ⟨156, 156, 0, true, none⟩ ⟨.andere, false, false⟩ 156 = .anspruch 2 [.alter] := by
+  decide
+
+end AustrianLawLean.BUAG.Abfertigung

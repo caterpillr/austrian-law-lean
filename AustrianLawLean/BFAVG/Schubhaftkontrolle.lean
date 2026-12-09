@@ -1,0 +1,96 @@
+import AustrianLawLean.AVG.Fristen
+
+/-!
+# Gerichtliche Kontrolle der Schubhaft (§ 22a BFA-VG)
+
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. BFA-Verfahrensgesetz (BFA-VG) § 22a (`NOR40171261`). Eine Abfrage mit `--datum 2030-01-01` liefert dieselbe Dokumentnummer; eine kundgemachte künftige Fassung gibt es nicht.
+
+Zitate:
+* **§ 22a Abs 1 BFA-VG** (Einleitung und Z 3): „Der Fremde hat das Recht, das Bundesverwaltungsgericht mit der Behauptung der Rechtswidrigkeit des Schubhaftbescheides, der Festnahme oder der Anhaltung anzurufen, wenn […] 3. gegen ihn Schubhaft gemäß dem 8. Hauptstück des FPG angeordnet wurde.“
+* **§ 22a Abs 2 BFA-VG:** „Die Entscheidung des Bundesverwaltungsgerichtes über die Fortsetzung der Schubhaft hat binnen einer Woche zu ergehen, es sei denn, die Anhaltung des Fremden hätte vorher geendet. Hat das Bundesverwaltungsgericht dem Beschwerdeführer gemäß § 13 Abs. 3 AVG aufgetragen,
+  innerhalb bestimmter Frist einen Mangel der Beschwerde zu beheben, wird der Lauf der Entscheidungsfrist bis zur Behebung des Mangels oder bis zum fruchtlosen Ablauf der Frist gehemmt.“
+* **§ 22a Abs 4 BFA-VG** (Sätze 1 bis 3): „Soll ein Fremder länger als vier Monate durchgehend in Schubhaft angehalten werden, so ist die Verhältnismäßigkeit der Anhaltung nach dem Tag, an dem das vierte Monat überschritten wurde, und danach alle vier Wochen vom Bundesverwaltungsgericht zu überprüfen. Das Bundesamt hat die Verwaltungsakten so rechtzeitig vorzulegen, dass dem Bundesverwaltungsgericht
+  eine Woche zur Entscheidung vor den gegenständlichen Terminen bleibt. Mit Vorlage der Verwaltungsakten gilt die Beschwerde als für den in Schubhaft befindlichen Fremden eingebracht.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (je die ersten zehn Rechtssätze). Zur Berechnung der Fristen des § 22a gibt es dort keinen Rechtssatz. Zum Prüfungsumfang: **VwGH Ra 2025/21/0094 (ECLI:AT:VWGH:2026:RA2025210094.L01, Stammrechtssatz)** sagt, das Verwaltungsgericht prüfe „(Erst) beim Ausspruch nach § 22a Abs. 3 BFA-VG 2014 […] die Zulässigkeit der Fortsetzung der Schubhaft nach allen
+Richtungen“; das ist eine Aussage über den Umfang der Prüfung, nicht über Fristen, und bleibt hier außerhalb des Modells.
+
+## Modellannahmen (Lesart)
+
+* **Beginn der Wochenfrist des Abs 2.** Der Gesetzestext sagt nicht, wann die Woche beginnt. Das Modell nimmt den Tag der Einbringung der Beschwerde (bei der Überprüfung nach Abs 4 den Tag der Vorlage der Verwaltungsakten, denn damit „gilt die Beschwerde als … eingebracht“). Das ist eine Lesart; der Gesetzestext in § 81 Abs 1 Z 3 FPG nennt „Einbringung der Beschwerde oder Vorlage der Verwaltungsakten“ ausdrücklich.
+* **Fristrechnung nach §§ 32, 33 AVG.** Die Wochenfrist rechnet das Modell nach den Regeln des AVG (der Tag der Einbringung zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich); das ist Lesart nach § 17 VwGVG, siehe `VwGVG.Beschwerde`. `entscheidungRohEnde` zeigt das Ende ohne Verschiebung (Beispiel `entscheidung_beispiele`: Ein Ende am Feiertag verlängert die zulässige Anhaltung um das Wochenende).
+* **Die Hemmung ist ein Parameter.** `gehemmteTage` sind die Tage zwischen Mängelbehebungsauftrag und Behebung (oder fruchtlosem Fristablauf); das Modell zählt sie einfach hinzu.
+* **Die Termine der Überprüfung nach Abs 4.** Der erste Termin ist der Tag nach dem Ende des vierten Monats (`plusMonate` nach der Klemmregel, § 32 Abs 2 AVG sinngemäß) ab Beginn der Schubhaft: der „Tag, an dem das vierte Monat überschritten wurde“. Die folgenden Termine liegen je vier Wochen (28 Tage) später. Ob der „Termin“ dieser Tag oder der Tag davor ist, sagt das Gesetz nicht (Lesart, Issue-Kandidat). Beginn der
+  Schubhaft ist der Beginn der Anhaltung; „durchgehend“ setzt der Aufrufer voraus.
+
+## Befunde
+
+* **Die Akten sind eine Woche vor jedem Termin vorzulegen (`vorlage_eine_woche_vor_termin`):** Das Modell rechnet jeden Termin minus sieben Tage; die Termine liegen genau 28 Tage auseinander (`termine_abstand_vier_wochen`).
+* **Ein Ende der Entscheidungsfrist am Feiertag verlängert die Haft (`entscheidung_beispiele`):** Eine Beschwerde, die am Freitag, 18. Dezember 2026, einlangt, hat rechnerisch den 25. Dezember (Feiertag) als Ende; im Modell endet die Frist erst am Montag, 28. Dezember 2026 (`entscheidung_nie_frueher`, `entscheidung_nie_vor_einer_woche`).
+  Diese Verschiebung bei einer Frist, die eine Haft begrenzt, ist die Lesart; der Wortlaut des § 22a sagt dazu nichts.
+
+## Nicht modelliert
+
+* Der Inhalt der Überprüfung (Verhältnismäßigkeit, Fortsetzungsausspruch nach Abs 3), die Zuständigkeit, die Vorlagepflicht des Bundesamtes im Einzelnen (Darlegungspflicht, Satz 4), Abs 5 (keine Vorstellung), Beschwerden gegen Festnahme und Anhaltung nach § 39 FPG (§ 82 FPG), die Entscheidung nach Ende der Anhaltung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.BFAVG.Schubhaftkontrolle
+
+open AustrianLawLean.AVG.Fristen
+
+/-- § 22a Abs 2 Satz 1 ohne Verschiebung: Eine nach einer Woche bestimmte Frist endet am selben Wochentag, `einbringung + 7`, hier mit den gehemmten Tagen des Satzes 2 (`gehemmteTage`). -/
+def entscheidungRohEnde (einbringung gehemmteTage : Tag) : Tag := einbringung + 7 + gehemmteTage
+
+/-- § 22a Abs 2: Spätestens bis zu diesem Tag hat das Bundesverwaltungsgericht über die Fortsetzung der Schubhaft zu entscheiden (Fristende nach §§ 32, 33 AVG: Verschiebung auf den nächsten freien Tag). -/
+def entscheidungSpaetestens (einbringung gehemmteTage : Tag) : Tag :=
+  verschiebe kalender2026 maxVerschiebung (entscheidungRohEnde einbringung gehemmteTage)
+
+/-- § 22a Abs 4 Satz 1: Der erste Termin der Überprüfung ist der Tag, an dem das vierte Monat überschritten wurde: der Tag nach dem Ende von vier Monaten ab Beginn der Schubhaft. -/
+def ersterTermin (beginn : Datum) : Tag := (plusMonate beginn 4).toTag + 1
+
+/-- § 22a Abs 4 Satz 1: Der `k`-te Termin (`k = 0` der erste): „danach alle vier Wochen“. -/
+def termin (beginn : Datum) (k : Nat) : Tag := ersterTermin beginn + 28 * k
+
+/-- § 22a Abs 4 Satz 2: Die Verwaltungsakten sind so rechtzeitig vorzulegen, dass dem Bundesverwaltungsgericht eine Woche zur Entscheidung vor dem Termin bleibt: spätestens sieben Tage davor. -/
+def aktenvorlageSpaetestens (t : Tag) : Tag := t - 7
+
+/-- Das Verschieben macht die Frist nie kürzer: Das Ende liegt nie vor dem rechnerischen Ende. -/
+theorem entscheidung_nie_frueher (e h : Tag) : entscheidungRohEnde e h ≤ entscheidungSpaetestens e h :=
+  verschiebe_nie_frueher kalender2026 maxVerschiebung _
+
+/-- Das Gericht hat nie weniger als eine Woche Zeit: Das Ende liegt mindestens sieben Tage nach dem Einbringungstag. -/
+theorem entscheidung_nie_vor_einer_woche (e h : Tag) : e + 7 ≤ entscheidungSpaetestens e h :=
+  Nat.le_trans (by unfold entscheidungRohEnde; omega) (entscheidung_nie_frueher e h)
+
+/-- Aufeinanderfolgende Termine liegen genau vier Wochen (28 Tage) auseinander. -/
+theorem termine_abstand_vier_wochen (b : Datum) (k : Nat) : termin b (k + 1) = termin b k + 28 := by
+  unfold termin
+  have h : ∀ x : Nat, x + 28 * (k + 1) = x + 28 * k + 28 := by intro x; omega
+  exact h _
+
+/-- Die Akten sind eine Woche vor jedem Termin vorzulegen: Vorlage und sieben Tage ergeben den Termin (der Termin liegt nie in der ersten Woche nach Tag 0). -/
+theorem vorlage_eine_woche_vor_termin (t : Tag) (h : 7 ≤ t) : aktenvorlageSpaetestens t + 7 = t := by
+  unfold aktenvorlageSpaetestens
+  have h' : ∀ x : Nat, 7 ≤ x → x - 7 + 7 = x := by intro x hx; omega
+  exact h' t h
+
+/-- Beispiele: Beschwerde am Donnerstag, 14. Jänner 2027: Entscheidung spätestens Donnerstag, 21. Jänner; mit drei gehemmten Tagen Sonntag, 24. Jänner, also Montag, 25. Jänner; Beschwerde am Freitag, 18. Dezember 2026: rechnerisch Freitag, 25. Dezember (Feiertag),
+    verschoben auf Montag, 28. Dezember 2026. Schubhaft ab 11. Jänner 2027: erster Termin der Überprüfung Mittwoch, 12. Mai 2027 (der 11. Mai ist das Ende des vierten Monats), zweiter Termin Mittwoch, 9. Juni 2027; Vorlage der Akten spätestens am 5. Mai 2027. -/
+theorem entscheidung_beispiele :
+    entscheidungSpaetestens (tagNr 2027 1 14) 0 = tagNr 2027 1 21 ∧
+    entscheidungRohEnde (tagNr 2027 1 14) 3 = tagNr 2027 1 24 ∧
+    entscheidungSpaetestens (tagNr 2027 1 14) 3 = tagNr 2027 1 25 ∧
+    entscheidungRohEnde (tagNr 2026 12 18) 0 = tagNr 2026 12 25 ∧
+    entscheidungSpaetestens (tagNr 2026 12 18) 0 = tagNr 2026 12 28 ∧
+    ersterTermin ⟨2027, 1, 11⟩ = tagNr 2027 5 12 ∧
+    termin ⟨2027, 1, 11⟩ 1 = tagNr 2027 6 9 ∧
+    aktenvorlageSpaetestens (ersterTermin ⟨2027, 1, 11⟩) = tagNr 2027 5 5 := by
+  decide
+
+end AustrianLawLean.BFAVG.Schubhaftkontrolle

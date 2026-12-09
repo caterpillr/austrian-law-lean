@@ -81,12 +81,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="82.8" y="478.2" width="19.5" height="19.4" fill="var(--zelle)"><title>Römisches Statut des Internationalen Strafgerichtshofs (132 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="497.6" width="19.5" height="19.2" fill="var(--zelle)"><title>Gemeinsamer Meldestandard-Gesetz (131 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="516.8" width="19.5" height="19.1" fill="var(--zelle)"><title>Vornahme der gerichtlichen Totenbeschau (130 Dokumente)</title></rect>
-<rect class="k" x="82.8" y="535.9" width="19.5" height="19.1" fill="var(--zelle)"><title>Fremdenpolizeigesetz 2005 (130 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="555.0" width="19.5" height="19.1" fill="var(--zelle)"><title>Partnerschafts- und Kooperationsabkommen zwischen EU, Mitgliedstaaten  (130 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="611.2" width="19.5" height="18.4" fill="var(--zelle)"><title>Ziviltechnikergesetz 2019 (125 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="629.6" width="19.5" height="18.2" fill="var(--zelle)"><title>Vermögensrechtliche Beziehungen – Regelung (BRD) (124 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="647.8" width="19.5" height="18.2" fill="var(--zelle)"><title>Wertpapieraufsichtsgesetz 2018 (124 Dokumente)</title></rect>
-<rect class="k" x="82.8" y="666.0" width="19.5" height="18.1" fill="var(--zelle)"><title>Arbeits- und Sozialgerichtsgesetz (123 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="684.0" width="19.5" height="18.1" fill="var(--zelle)"><title>Europa-Abkommen zur Gründung einer Assoziation EG - Algerien (123 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="702.1" width="19.5" height="17.9" fill="var(--zelle)"><title>Schulorganisationsgesetz (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="115.9" width="17.7" height="19.8" fill="var(--zelle)"><title>Zivilflugplatz-Verordnung (122 Dokumente)</title></rect>
@@ -123,7 +121,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="205.6" y="115.9" width="16.8" height="16.6" fill="var(--zelle)"><title>Europawahlordnung (97 Dokumente)</title></rect>
 <rect class="k" x="222.4" y="115.9" width="16.8" height="16.6" fill="var(--zelle)"><title>Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter (97 Dokumente)</title></rect>
 <rect class="k" x="255.9" y="115.9" width="16.8" height="16.6" fill="var(--zelle)"><title>Europa-Mittelmeer-Assoziationsabkommen EG - Libanon (97 Dokumente)</title></rect>
-<rect class="k" x="289.3" y="115.9" width="16.6" height="16.6" fill="var(--zelle)"><title>Bauarbeiter-Urlaubs- und Abfertigungsgesetz (96 Dokumente)</title></rect>
 <rect class="k" x="305.9" y="115.9" width="16.6" height="16.6" fill="var(--zelle)"><title>Außenwirtschaftsgesetz 2011 (96 Dokumente)</title></rect>
 <rect class="k" x="322.4" y="115.9" width="16.6" height="16.6" fill="var(--zelle)"><title>Verwertungsgesellschaftengesetz 2016 (96 Dokumente)</title></rect>
 <rect class="k" x="339.0" y="115.9" width="16.6" height="16.6" fill="var(--zelle)"><title>Tierarzneimittelgesetz (96 Dokumente)</title></rect>
@@ -257,7 +254,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="134.9" y="425.8" width="13.5" height="13.6" fill="var(--zelle)"><title>Hebammengesetz (64 Dokumente)</title></rect>
 <rect class="k" x="134.9" y="439.4" width="13.5" height="13.6" fill="var(--zelle)"><title>Schutz von Kindern (64 Dokumente)</title></rect>
 <rect class="k" x="134.9" y="453.0" width="13.5" height="13.6" fill="var(--zelle)"><title>Ökostromgesetz 2012 (64 Dokumente)</title></rect>
-<rect class="k" x="134.9" y="466.5" width="13.5" height="13.6" fill="var(--zelle)"><title>BFA-Verfahrensgesetz (64 Dokumente)</title></rect>
 <rect class="k" x="134.9" y="493.7" width="13.5" height="13.6" fill="var(--zelle)"><title>Luftverkehrsregeln 2014 (64 Dokumente)</title></rect>
 <rect class="k" x="134.9" y="507.3" width="13.5" height="13.4" fill="var(--zelle)"><title>Auslieferungs- und Rechtshilfeverordnung (63 Dokumente)</title></rect>
 <rect class="k" x="134.9" y="520.6" width="13.5" height="13.4" fill="var(--zelle)"><title>Afrikanischer Entwicklungsfonds (63 Dokumente)</title></rect>
@@ -1185,7 +1181,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="52.9" y="401.4" width="30.0" height="29.1" fill="#87bf8c"><title>FinStrG: 18 von 304 Dokumenten im Modell (6%); Finanzstrafgesetz</title></rect>
 <rect class="m" x="52.9" y="430.6" width="30.0" height="28.6" fill="#91c795"><title>ÄrzteG 1998: 8 von 299 Dokumenten im Modell (3%); Ärztegesetz 1998</title></rect>
 <rect class="m" x="52.9" y="543.8" width="30.0" height="27.2" fill="#9bce9e"><title>ArbVG: 2 von 284 Dokumenten im Modell (1%); Arbeitsverfassungsgesetz</title></rect>
-<rect class="m" x="52.9" y="597.4" width="30.0" height="25.6" fill="#8cc391"><title>AußStrG: 11 von 267 Dokumenten im Modell (4%); Außerstreitgesetz</title></rect>
+<rect class="m" x="52.9" y="597.4" width="30.0" height="25.6" fill="#8bc290"><title>AußStrG: 12 von 267 Dokumenten im Modell (4%); Außerstreitgesetz</title></rect>
 <rect class="m" x="52.9" y="623.0" width="30.0" height="24.7" fill="#90c795"><title>VersVG: 7 von 258 Dokumenten im Modell (3%); Versicherungsvertragsgesetz</title></rect>
 <rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#79b580"><title>B-VG: 28 von 223 Dokumenten im Modell (13%); Bundes-Verfassungsgesetz</title></rect>
 <rect class="m" x="319.1" y="69.0" width="25.2" height="25.0" fill="#9dd0a0"><title>InvFG 2011: 1 von 219 Dokumenten im Modell (0%); Investmentfondsgesetz 2011</title></rect>
@@ -1198,7 +1194,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="94.0" width="24.4" height="21.9" fill="#7db884"><title>KFG 1967: 19 von 186 Dokumenten im Modell (10%); Kraftfahrgesetz 1967</title></rect>
 <rect class="m" x="107.2" y="94.0" width="23.7" height="21.9" fill="#98cc9b"><title>WKG: 2 von 181 Dokumenten im Modell (1%); Wirtschaftskammergesetz 1998</title></rect>
 <rect class="m" x="263.1" y="94.0" width="21.0" height="21.9" fill="#89c18e"><title>JN: 8 von 160 Dokumenten im Modell (5%); Jurisdiktionsnorm</title></rect>
-<rect class="m" x="409.0" y="94.0" width="20.6" height="21.9" fill="#84bd8a"><title>PG 1965: 11 von 157 Dokumenten im Modell (7%); Pensionsgesetz 1965</title></rect>
+<rect class="m" x="409.0" y="94.0" width="20.6" height="21.9" fill="#81bb87"><title>PG 1965: 13 von 157 Dokumenten im Modell (8%); Pensionsgesetz 1965</title></rect>
 <rect class="m" x="490.7" y="94.0" width="20.2" height="21.9" fill="#79b580"><title>GmbHG: 19 von 154 Dokumenten im Modell (12%); GmbH-Gesetz</title></rect>
 <rect class="m" x="570.8" y="94.0" width="19.8" height="21.9" fill="#88c08e"><title>StVO 1960: 8 von 151 Dokumenten im Modell (5%); Straßenverkehrsordnung 1960</title></rect>
 <rect class="m" x="649.3" y="94.0" width="19.3" height="21.9" fill="#80ba86"><title>GBG 1955: 13 von 147 Dokumenten im Modell (9%); Allgemeines Grundbuchsgesetz 1955</title></rect>
@@ -1210,8 +1206,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="261.1" width="19.5" height="20.1" fill="#83bd89"><title>ASchG: 10 von 137 Dokumenten im Modell (7%); ArbeitnehmerInnenschutzgesetz</title></rect>
 <rect class="m" x="82.8" y="341.1" width="19.5" height="19.8" fill="#83bc89"><title>SchUG: 10 von 135 Dokumenten im Modell (7%); Schulunterrichtsgesetz</title></rect>
 <rect class="m" x="82.8" y="458.8" width="19.5" height="19.4" fill="#96ca99"><title>BewG 1955: 2 von 132 Dokumenten im Modell (2%); Bewertungsgesetz 1955</title></rect>
+<rect class="m" x="82.8" y="535.9" width="19.5" height="19.1" fill="#75b27d"><title>FPG: 19 von 130 Dokumenten im Modell (15%); Fremdenpolizeigesetz 2005</title></rect>
 <rect class="m" x="82.8" y="574.1" width="19.5" height="18.6" fill="#7fb985"><title>MSchG: 12 von 127 Dokumenten im Modell (9%); Markenschutzgesetz 1970</title></rect>
 <rect class="m" x="82.8" y="592.7" width="19.5" height="18.5" fill="#84bd8a"><title>ZaDiG 2018: 9 von 126 Dokumenten im Modell (7%); Zahlungsdienstegesetz 2018</title></rect>
+<rect class="m" x="82.8" y="666.0" width="19.5" height="18.1" fill="#91c796"><title>ASGG: 3 von 123 Dokumenten im Modell (2%); Arbeits- und Sozialgerichtsgesetz</title></rect>
 <rect class="m" x="102.4" y="175.0" width="17.7" height="19.4" fill="#7fba86"><title>EheG: 11 von 120 Dokumenten im Modell (9%); Ehegesetz</title></rect>
 <rect class="m" x="102.4" y="194.4" width="17.7" height="19.3" fill="#85be8a"><title>FLAG 1967: 8 von 119 Dokumenten im Modell (7%); Familienlastenausgleichsgesetz 1967</title></rect>
 <rect class="m" x="102.4" y="307.6" width="17.7" height="18.3" fill="#99cd9d"><title>EAG: 1 von 113 Dokumenten im Modell (1%); Erneuerbaren-Ausbau-Gesetz</title></rect>
@@ -1222,11 +1220,12 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="188.7" y="115.9" width="16.9" height="16.6" fill="#98cd9c"><title>ORF-G: 1 von 98 Dokumenten im Modell (1%); ORF-Gesetz</title></rect>
 <rect class="m" x="239.2" y="115.9" width="16.8" height="16.6" fill="#71af79"><title>AlkStG 2022: 17 von 97 Dokumenten im Modell (18%); Alkoholsteuergesetz 2022</title></rect>
 <rect class="m" x="272.7" y="115.9" width="16.6" height="16.6" fill="#81bb87"><title>GenG: 8 von 96 Dokumenten im Modell (8%); Genossenschaftsgesetz</title></rect>
+<rect class="m" x="289.3" y="115.9" width="16.6" height="16.6" fill="#72b07a"><title>BUAG: 16 von 96 Dokumenten im Modell (17%); Bauarbeiter-Urlaubs- und Abfertigungsgesetz</title></rect>
 <rect class="m" x="388.5" y="115.9" width="16.2" height="16.6" fill="#75b27d"><title>MRG: 14 von 94 Dokumenten im Modell (15%); Mietrechtsgesetz</title></rect>
 <rect class="m" x="404.7" y="115.9" width="16.2" height="16.6" fill="#98cc9c"><title>AMSG: 1 von 94 Dokumenten im Modell (1%); Arbeitsmarktservicegesetz</title></rect>
 <rect class="m" x="453.4" y="115.9" width="16.2" height="16.6" fill="#88c08e"><title>BMSVG: 5 von 94 Dokumenten im Modell (5%); Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz</title></rect>
 <rect class="m" x="485.9" y="115.9" width="16.1" height="16.6" fill="#7cb783"><title>AlVG 1977: 10 von 93 Dokumenten im Modell (11%); Arbeitslosenversicherungsgesetz 1977</title></rect>
-<rect class="m" x="613.3" y="115.9" width="15.7" height="16.6" fill="#80ba86"><title>NAG: 8 von 91 Dokumenten im Modell (9%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
+<rect class="m" x="613.3" y="115.9" width="15.7" height="16.6" fill="#7ab581"><title>NAG: 11 von 91 Dokumenten im Modell (12%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
 <rect class="m" x="675.8" y="115.9" width="15.6" height="16.6" fill="#7bb782"><title>MinBestG: 10 von 90 Dokumenten im Modell (11%); Mindestbesteuerungsgesetz</title></rect>
 <rect class="m" x="691.4" y="115.9" width="15.4" height="16.6" fill="#8ec593"><title>VwGG: 3 von 89 Dokumenten im Modell (3%); Verwaltungsgerichtshofgesetz 1985</title></rect>
 <rect class="m" x="120.1" y="132.5" width="16.5" height="15.5" fill="#7bb682"><title>VStG: 10 von 89 Dokumenten im Modell (11%); Verwaltungsstrafgesetz 1991</title></rect>
@@ -1249,11 +1248,12 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="293.1" y="148.0" width="14.2" height="14.2" fill="#69a972"><title>WEG 2002: 16 von 70 Dokumenten im Modell (23%); Wohnungseigentumsgesetz 2002</title></rect>
 <rect class="m" x="543.9" y="148.0" width="13.6" height="14.2" fill="#72b07a"><title>UWG: 11 von 67 Dokumenten im Modell (16%); Bundesgesetz gegen den unlauteren Wettbewerb</title></rect>
 <rect class="m" x="557.5" y="148.0" width="13.6" height="14.2" fill="#7ab681"><title>GGG: 8 von 67 Dokumenten im Modell (12%); Gerichtsgebührengesetz</title></rect>
-<rect class="m" x="571.0" y="148.0" width="13.6" height="14.2" fill="#6cab75"><title>UbG: 14 von 67 Dokumenten im Modell (21%); Unterbringungsgesetz</title></rect>
+<rect class="m" x="571.0" y="148.0" width="13.6" height="14.2" fill="#6aaa73"><title>UbG: 15 von 67 Dokumenten im Modell (22%); Unterbringungsgesetz</title></rect>
 <rect class="m" x="611.8" y="148.0" width="13.6" height="14.2" fill="#7ab681"><title>AuslBG: 8 von 67 Dokumenten im Modell (12%); Ausländerbeschäftigungsgesetz</title></rect>
 <rect class="m" x="666.0" y="148.0" width="13.6" height="14.2" fill="#83bc89"><title>TSchG: 5 von 67 Dokumenten im Modell (7%); Tierschutzgesetz</title></rect>
 <rect class="m" x="134.9" y="371.5" width="13.5" height="13.6" fill="#8ac28f"><title>MRK: 3 von 64 Dokumenten im Modell (5%); Europäische Menschenrechtskonvention</title></rect>
 <rect class="m" x="134.9" y="385.1" width="13.5" height="13.6" fill="#6fad77"><title>MinStG 2022: 12 von 64 Dokumenten im Modell (19%); Mineralölsteuergesetz 2022</title></rect>
+<rect class="m" x="134.9" y="466.5" width="13.5" height="13.6" fill="#86be8c"><title>BFA-VG: 4 von 64 Dokumenten im Modell (6%); BFA-Verfahrensgesetz</title></rect>
 <rect class="m" x="134.9" y="480.1" width="13.5" height="13.6" fill="#86be8c"><title>VwGVG: 4 von 64 Dokumenten im Modell (6%); Verwaltungsgerichtsverfahrensgesetz</title></rect>
 <rect class="m" x="134.9" y="547.3" width="13.5" height="13.4" fill="#76b27d"><title>MSchG: 9 von 63 Dokumenten im Modell (14%); Mutterschutzgesetz 1979</title></rect>
 <rect class="m" x="134.9" y="574.1" width="13.5" height="13.4" fill="#73b17b"><title>SMG: 10 von 63 Dokumenten im Modell (16%); Suchtmittelgesetz</title></rect>
@@ -1350,6 +1350,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="497.1" y="399.3" width="6.2" height="6.0" fill="#60a26a"><title>EFZG: 4 von 13 Dokumenten im Modell (31%); Entgeltfortzahlungsgesetz</title></rect>
 <rect class="m" x="398.4" y="461.0" width="6.0" height="6.2" fill="#499156"><title>EKBSG: 7 von 13 Dokumenten im Modell (54%); Energiekrisenbeitrag-Strom</title></rect>
 <rect class="m" x="398.4" y="548.2" width="6.0" height="6.2" fill="#74b17c"><title>NEHG-Entlastungsmaßnahmenverordnung für die Land- und Forstwirtschaft: 2 von 13 Dokumenten im Modell (15%); NEHG-Entlastungsmaßnahmenverordnung für die Land- und Forstwirtschaft</title></rect>
+<rect class="m" x="404.4" y="522.3" width="5.9" height="5.8" fill="#468e53"><title>DHG: 7 von 12 Dokumenten im Modell (58%); Dienstnehmerhaftpflichtgesetz</title></rect>
 <rect class="m" x="410.3" y="539.8" width="5.9" height="5.8" fill="#468e53"><title>StabAbgG: 7 von 12 Dokumenten im Modell (58%); Stabilitätsabgabegesetz</title></rect>
 <rect class="m" x="416.2" y="580.3" width="5.7" height="5.6" fill="#64a56e"><title>RichtWG: 3 von 11 Dokumenten im Modell (27%); Richtwertgesetz</title></rect>
 <rect class="m" x="416.2" y="619.4" width="5.7" height="5.6" fill="#418b4f"><title>AbglufBG: 7 von 11 Dokumenten im Modell (64%); Abgabe von land- und forstwirtschaftlichen Betrieben</title></rect>
@@ -1368,6 +1369,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="550.3" y="472.7" width="5.0" height="5.1" fill="#7bb782"><title>Verordnung zur Umsetzung des DiStG 2020: 1 von 9 Dokumenten im Modell (11%); Nähere Regelung der Umsetzung des Digitalsteuergesetzes 2020</title></rect>
 <rect class="m" x="692.5" y="477.8" width="4.7" height="4.8" fill="#4d9459"><title>WerbeAbgG 2000: 4 von 8 Dokumenten im Modell (50%); Werbeabgabegesetz 2000</title></rect>
 <rect class="m" x="469.3" y="511.1" width="4.8" height="4.7" fill="#428c50"><title>PunzGebV: 5 von 8 Dokumenten im Modell (62%); Punzierungsgebührenverordnung</title></rect>
+<rect class="m" x="588.1" y="482.6" width="4.7" height="4.8" fill="#66a770"><title>BUAG-Zuschlagsverordnung: 2 von 8 Dokumenten im Modell (25%); BUAG-Zuschlagsverordnung</title></rect>
 <rect class="m" x="592.9" y="487.4" width="4.7" height="4.8" fill="#307e40"><title>KryptowährungsVO: 7 von 8 Dokumenten im Modell (88%); Kryptowährungsverordnung</title></rect>
 <rect class="m" x="532.7" y="501.3" width="4.5" height="4.5" fill="#76b27d"><title>DBA-Entlastungsverordnung: 1 von 7 Dokumenten im Modell (14%); DBA-Entlastungsverordnung</title></rect>
 <rect class="m" x="604.1" y="501.3" width="4.5" height="4.5" fill="#478f54"><title>StiftEG 2008: 4 von 7 Dokumenten im Modell (57%); Stiftungseingangssteuergesetz</title></rect>
@@ -1415,7 +1417,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="731.0" y="162.8" width="17.0" height="16.8" fill="var(--zelle)"><title>Steiermärkisches Jagdgesetz 1986 (106 Dokumente)</title></rect>
 <rect class="k" x="731.0" y="179.6" width="17.0" height="16.1" fill="var(--zelle)"><title>Geschäftsordnung des Landtages Steiermark 2005 (101 Dokumente)</title></rect>
 <rect class="k" x="731.0" y="195.7" width="17.0" height="14.9" fill="var(--zelle)"><title>Pensionsgesetz 2009, St. PG 2009 (94 Dokumente)</title></rect>
-<rect class="k" x="731.0" y="210.6" width="17.0" height="14.8" fill="var(--zelle)"><title>Steiermärkisches Raumordnungsgesetz 2010 (93 Dokumente)</title></rect>
 <rect class="k" x="731.0" y="225.4" width="17.0" height="14.8" fill="var(--zelle)"><title>Landwirtschaftskammer-Wahlordnung 2005 (93 Dokumente)</title></rect>
 <rect class="k" x="748.0" y="69.0" width="15.0" height="16.4" fill="var(--zelle)"><title>Landes-Verfassungsgesetz 2010 (91 Dokumente)</title></rect>
 <rect class="k" x="748.0" y="85.4" width="15.0" height="15.9" fill="var(--zelle)"><title>Grazer Gemeindevertragsbedienstetengesetz (88 Dokumente)</title></rect>
@@ -1505,7 +1506,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="799.0" y="126.4" width="9.0" height="9.0" fill="var(--zelle)"><title>Steiermärkisches Güter- und Seilwege-Landesgesetz (30 Dokumente)</title></rect>
 <rect class="k" x="799.0" y="144.4" width="9.0" height="9.0" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG über die Elementarpädagogik für die K (30 Dokumente)</title></rect>
 <rect class="k" x="799.0" y="153.3" width="9.0" height="9.0" fill="var(--zelle)"><title>Erhöhung der Gehälter, Monatsentgelte, Zulagen und Nebengebühren der z (30 Dokumente)</title></rect>
-<rect class="m" x="706.8" y="192.9" width="24.2" height="16.4" fill="#90c695"><title>Stmk. BauG: 4 von 147 Dokumenten im Modell (3%); Steiermärkisches Baugesetz</title></rect>
+<rect class="m" x="706.8" y="192.9" width="24.2" height="16.4" fill="#8ec593"><title>Stmk. BauG: 5 von 147 Dokumenten im Modell (3%); Steiermärkisches Baugesetz</title></rect>
+<rect class="m" x="731.0" y="210.6" width="17.0" height="14.8" fill="#88c08d"><title>StROG: 5 von 93 Dokumenten im Modell (5%); Steiermärkisches Raumordnungsgesetz 2010</title></rect>
 <rect class="m" x="763.0" y="215.3" width="13.4" height="12.7" fill="#95ca99"><title>Steiermärkisches Landwirtschaftskammergesetz: 1 von 63 Dokumenten im Modell (2%); Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="776.4" y="132.8" width="12.5" height="12.3" fill="#84bd8a"><title>Stmk. TourismusG 1992: 4 von 57 Dokumenten im Modell (7%); Steiermärkisches Tourismusgesetz 1992</title></rect>
 <rect class="m" x="788.9" y="103.7" width="10.1" height="11.2" fill="#92c796"><title>Steiermärkisches Landarbeiterkammergesetz 1991: 1 von 42 Dokumenten im Modell (2%); Steiermärkisches Landarbeiterkammergesetz 1991</title></rect>
@@ -1634,7 +1636,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="956.9" y="144.2" width="23.5" height="19.7" fill="#9bcf9f"><title>Bgld. JagdG 2017: 1 von 172 Dokumenten im Modell (1%); Burgenländisches Jagdgesetz 2017</title></rect>
 <rect class="m" x="980.4" y="88.9" width="19.3" height="19.1" fill="#92c897"><title>Bgld. NG 1990: 3 von 136 Dokumenten im Modell (2%); Burgenländisches Naturschutz- und Landschaftspflegegesetz</title></rect>
 <rect class="m" x="980.4" y="208.8" width="19.3" height="15.8" fill="#99cd9d"><title>Burgenländisches Landwirtschaftskammergesetz: 1 von 113 Dokumenten im Modell (1%); Burgenländisches Landwirtschaftskammergesetz</title></rect>
-<rect class="m" x="999.7" y="170.9" width="16.1" height="14.1" fill="#97cc9b"><title>Bgld. RPG 2019: 1 von 84 Dokumenten im Modell (1%); Burgenländisches Raumplanungsgesetz 2019</title></rect>
+<rect class="m" x="999.7" y="170.9" width="16.1" height="14.1" fill="#7eb985"><title>Bgld. RPG 2019: 8 von 84 Dokumenten im Modell (10%); Burgenländisches Raumplanungsgesetz 2019</title></rect>
 <rect class="m" x="1015.7" y="69.0" width="13.5" height="15.8" fill="#91c795"><title>Bgld. AWG 1993: 2 von 79 Dokumenten im Modell (3%); Bgld. Abfallwirtschaftsgesetz 1993</title></rect>
 <rect class="m" x="1172.4" y="69.0" width="10.8" height="11.8" fill="#8bc390"><title>Bgld. BauG 1997: 2 von 47 Dokumenten im Modell (4%); Burgenländisches Baugesetz 1997</title></rect>
 <rect class="m" x="1029.2" y="170.8" width="10.5" height="10.5" fill="#91c796"><title>Bgld. FischG 2022: 1 von 41 Dokumenten im Modell (2%); Burgenländisches Fischereigesetz 2022</title></rect>
@@ -1673,7 +1675,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="767.1" y="276.9" width="19.7" height="17.2" fill="var(--zelle)"><title>Landes-Vertragsbedienstetengesetz 2000 (123 Dokumente)</title></rect>
 <rect class="k" x="786.8" y="276.9" width="18.4" height="17.2" fill="var(--zelle)"><title>Salzburger Stadtrecht 1966 (115 Dokumente)</title></rect>
 <rect class="k" x="805.2" y="276.9" width="16.8" height="17.2" fill="var(--zelle)"><title>Landtags-Geschäftsordnungsgesetz (105 Dokumente)</title></rect>
-<rect class="k" x="822.1" y="276.9" width="16.5" height="17.2" fill="var(--zelle)"><title>Salzburger Raumordnungsgesetz 2009 (103 Dokumente)</title></rect>
 <rect class="k" x="838.6" y="276.9" width="16.0" height="17.2" fill="var(--zelle)"><title>Veranstaltungsstätten-Verordnung (100 Dokumente)</title></rect>
 <rect class="k" x="854.6" y="276.9" width="15.7" height="17.2" fill="var(--zelle)"><title>Landesbeamten-Pensionsgesetz (98 Dokumente)</title></rect>
 <rect class="k" x="706.8" y="294.2" width="17.6" height="14.9" fill="var(--zelle)"><title>Salzburger Gemeindebeamtengesetz 1968 (95 Dokumente)</title></rect>
@@ -1749,6 +1750,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="727.4" y="344.0" width="9.7" height="8.8" fill="var(--zelle)"><title>Richtlinien für die Errichtung, die Ausstattung und den Betrieb von Se (31 Dokumente)</title></rect>
 <rect class="k" x="737.1" y="344.0" width="9.7" height="8.8" fill="var(--zelle)"><title>Salzburger Vergabekontrollgesetz 2018 (31 Dokumente)</title></rect>
 <rect class="k" x="746.8" y="344.0" width="9.4" height="8.8" fill="var(--zelle)"><title>Weideschutzgebietsverordnung (30 Dokumente)</title></rect>
+<rect class="m" x="822.1" y="276.9" width="16.5" height="17.2" fill="#82bc88"><title>ROG 2009: 8 von 103 Dokumenten im Modell (8%); Salzburger Raumordnungsgesetz 2009</title></rect>
 <rect class="m" x="758.3" y="294.2" width="15.0" height="14.9" fill="#91c796"><title>Sbg. NSchG 1999: 2 von 81 Dokumenten im Modell (2%); Salzburger Naturschutzgesetz 1999</title></rect>
 <rect class="m" x="787.9" y="294.2" width="14.6" height="14.9" fill="#97cb9b"><title>S. GSpAutG 2026: 1 von 79 Dokumenten im Modell (1%); Salzburger Glücksspielautomatengesetz 2026</title></rect>
 <rect class="m" x="844.6" y="294.2" width="13.1" height="14.9" fill="#84bd8a"><title>Sbg. TourismusG 2003: 5 von 71 Dokumenten im Modell (7%); Salzburger Tourismusgesetz 2003</title></rect>
@@ -1758,7 +1760,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="756.1" y="321.8" width="11.8" height="12.0" fill="#93c998"><title>Salzburger Landarbeiterkammergesetz 2000: 1 von 51 Dokumenten im Modell (2%); Salzburger Landarbeiterkammergesetz 2000</title></rect>
 <rect class="m" x="814.0" y="321.8" width="11.3" height="12.0" fill="#86bf8c"><title>S.JG: 3 von 49 Dokumenten im Modell (6%); Salzburger Jugendgesetz</title></rect>
 <rect class="m" x="847.9" y="321.8" width="11.3" height="12.0" fill="#93c997"><title>Allgemeines Landeshaushaltsgesetz 2018: 1 von 49 Dokumenten im Modell (2%); Allgemeines Landeshaushaltsgesetz 2018</title></rect>
-<rect class="m" x="717.9" y="333.7" width="10.8" height="10.2" fill="#91c796"><title>Sbg. BauPolG 1997: 1 von 40 Dokumenten im Modell (2%); Baupolizeigesetz 1997</title></rect>
+<rect class="m" x="717.9" y="333.7" width="10.8" height="10.2" fill="#89c18e"><title>Sbg. BauPolG 1997: 2 von 40 Dokumenten im Modell (5%); Baupolizeigesetz 1997</title></rect>
 <rect class="m" x="860.8" y="333.7" width="9.4" height="10.2" fill="#87c08d"><title>Sbg. AWG 1998: 2 von 35 Dokumenten im Modell (6%); Salzburger Abfallwirtschaftsgesetz 1998</title></rect>
 <rect class="m" x="819.2" y="344.0" width="8.8" height="8.8" fill="#6baa74"><title>Sbg. NAG: 6 von 28 Dokumenten im Modell (21%); Salzburger Nächtigungsabgabengesetz</title></rect>
 <rect class="m" x="727.4" y="395.4" width="8.3" height="7.9" fill="#6cab75"><title>Sbg. BenützungsgebührenG: 5 von 24 Dokumenten im Modell (21%); Benützungsgebührengesetz</title></rect>
@@ -1812,7 +1814,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="706.8" y="659.0" width="14.5" height="12.5" fill="var(--zelle)"><title>NÖ Spitalsärztegesetz 1992 (66 Dokumente)</title></rect>
 <rect class="k" x="706.8" y="671.5" width="14.5" height="12.3" fill="var(--zelle)"><title>NÖ Hochwasserschutzzonenplan für das Gewässer „Kleine Erlauf“ (65 Dokumente)</title></rect>
 <rect class="k" x="706.8" y="683.8" width="14.5" height="12.1" fill="var(--zelle)"><title>Nationalpark Donau-Auen (64 Dokumente)</title></rect>
-<rect class="k" x="706.8" y="695.9" width="14.5" height="12.1" fill="var(--zelle)"><title>NÖ Raumordnungsgesetz 2014 (64 Dokumente)</title></rect>
 <rect class="k" x="706.8" y="708.1" width="14.5" height="11.9" fill="var(--zelle)"><title>NÖ Bautechnikverordnung 2014 (63 Dokumente)</title></rect>
 <rect class="k" x="721.3" y="558.5" width="13.4" height="12.3" fill="var(--zelle)"><title>NÖ Land- und forstwirtschaftliche Berufsausbildungsordnung 1991 (60 Dokumente)</title></rect>
 <rect class="k" x="734.6" y="558.5" width="13.4" height="12.3" fill="var(--zelle)"><title>NÖ Gemeindeärztegesetz 1977 (60 Dokumente)</title></rect>
@@ -1869,7 +1870,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="817.3" y="582.1" width="9.1" height="9.1" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG über die Elementarpädagogik für die K (30 Dokumente)</title></rect>
 <rect class="m" x="833.1" y="502.2" width="19.9" height="22.6" fill="#89c18f"><title>NÖ Jagdgesetz 1974: 8 von 164 Dokumenten im Modell (5%); NÖ Jagdgesetz 1974</title></rect>
 <rect class="m" x="726.6" y="524.8" width="19.4" height="18.3" fill="#9ace9d"><title>NÖ JVO: 1 von 129 Dokumenten im Modell (1%); NÖ Jagdverordnung</title></rect>
-<rect class="m" x="824.6" y="543.1" width="15.6" height="15.5" fill="#82bb88"><title>NÖ BO 2014: 7 von 88 Dokumenten im Modell (8%); NÖ Bauordnung 2014</title></rect>
+<rect class="m" x="824.6" y="543.1" width="15.6" height="15.5" fill="#7fba86"><title>NÖ BO 2014: 8 von 88 Dokumenten im Modell (9%); NÖ Bauordnung 2014</title></rect>
+<rect class="m" x="706.8" y="695.9" width="14.5" height="12.1" fill="#86be8c"><title>NÖ ROG 2014: 4 von 64 Dokumenten im Modell (6%); NÖ Raumordnungsgesetz 2014</title></rect>
 <rect class="m" x="774.0" y="558.5" width="12.7" height="12.3" fill="#94ca98"><title>NÖ Landwirtschaftskammergesetz: 1 von 57 Dokumenten im Modell (2%); NÖ Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="745.3" y="570.9" width="12.0" height="11.2" fill="#93c997"><title>NÖ Landarbeiterkammergesetz: 1 von 49 Dokumenten im Modell (2%); NÖ Landarbeiterkammergesetz</title></rect>
 <rect class="m" x="757.3" y="570.9" width="11.8" height="11.2" fill="#79b580"><title>NÖ Kindergartengesetz 2006: 6 von 48 Dokumenten im Modell (12%); NÖ Kindergartengesetz 2006</title></rect>
@@ -1982,10 +1984,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="907.3" y="327.5" width="8.9" height="9.2" fill="var(--zelle)"><title>Oö. Feuerwehr-Ausrüstungs- und Planungsverordnung (30 Dokumente)</title></rect>
 <rect class="m" x="870.3" y="311.1" width="15.4" height="16.3" fill="#7eb985"><title>Oö. Jagdgesetz 2024: 9 von 92 Dokumenten im Modell (10%); Oö. Jagdgesetz 2024</title></rect>
 <rect class="m" x="870.3" y="343.5" width="15.4" height="15.9" fill="#79b581"><title>Oö. TourismusG 2018: 11 von 90 Dokumenten im Modell (12%); Oö. Tourismusgesetz 2018</title></rect>
-<rect class="m" x="870.3" y="443.1" width="15.4" height="12.6" fill="#7eb884"><title>Oö. BauO 1994: 7 von 71 Dokumenten im Modell (10%); Oö. Bauordnung 1994</title></rect>
+<rect class="m" x="870.3" y="443.1" width="15.4" height="12.6" fill="#7bb682"><title>Oö. BauO 1994: 8 von 71 Dokumenten im Modell (11%); Oö. Bauordnung 1994</title></rect>
 <rect class="m" x="1005.9" y="294.6" width="11.6" height="13.4" fill="#94ca98"><title>Oö. Landarbeiterkammergesetz 1996: 1 von 57 Dokumenten im Modell (2%); Oö. Landarbeiterkammergesetz 1996</title></rect>
 <rect class="m" x="885.7" y="334.1" width="11.4" height="12.7" fill="#94c998"><title>Oö. Landwirtschaftskammergesetz 1967: 1 von 53 Dokumenten im Modell (2%); Oö. Landwirtschaftskammergesetz 1967</title></rect>
-<rect class="m" x="885.7" y="384.7" width="11.4" height="12.4" fill="#87bf8d"><title>Oö. ROG 1994: 3 von 52 Dokumenten im Modell (6%); Oö. Raumordnungsgesetz 1994</title></rect>
+<rect class="m" x="885.7" y="384.7" width="11.4" height="12.4" fill="#7bb682"><title>Oö. ROG 1994: 6 von 52 Dokumenten im Modell (12%); Oö. Raumordnungsgesetz 1994</title></rect>
 <rect class="m" x="885.7" y="409.5" width="11.4" height="12.2" fill="#77b37e"><title>Oö. Fischereigesetz 2020: 7 von 51 Dokumenten im Modell (14%); Oö. Fischereigesetz 2020</title></rect>
 <rect class="m" x="897.1" y="308.1" width="12.0" height="10.5" fill="#7cb783"><title>Oö. SOHAG: 5 von 46 Dokumenten im Modell (11%); Oö. Sozialhilfe-Ausführungsgesetz</title></rect>
 <rect class="m" x="907.3" y="318.5" width="10.0" height="9.0" fill="#8fc694"><title>Oö. AWG 2009: 1 von 33 Dokumenten im Modell (3%); Oö. Abfallwirtschaftsgesetz 2009</title></rect>
@@ -2016,7 +2018,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1154.8" y="255.2" width="19.8" height="21.8" fill="var(--zelle)"><title>Innsbrucker Gemeindebeamtengesetz 1970 (158 Dokumente)</title></rect>
 <rect class="k" x="1174.6" y="255.2" width="19.4" height="21.8" fill="var(--zelle)"><title>Musiklehrpersonen-Dienstrechtsgesetz (155 Dokumente)</title></rect>
 <rect class="k" x="1040.2" y="277.0" width="22.5" height="18.6" fill="var(--zelle)"><title>Gemeindeordnung 2001, Tiroler (153 Dokumente)</title></rect>
-<rect class="k" x="1062.7" y="277.0" width="21.3" height="18.6" fill="var(--zelle)"><title>Raumordnungsgesetz 2022, Tiroler (145 Dokumente)</title></rect>
 <rect class="k" x="1084.0" y="277.0" width="20.1" height="18.6" fill="var(--zelle)"><title>Landwirtschaftliches Schulgesetz 2012, Tiroler (137 Dokumente)</title></rect>
 <rect class="k" x="1104.2" y="277.0" width="18.8" height="18.6" fill="var(--zelle)"><title>Innsbrucker Stadtrecht 1975, Gesetz (128 Dokumente)</title></rect>
 <rect class="k" x="1123.0" y="277.0" width="18.2" height="18.6" fill="var(--zelle)"><title>Flurverfassungslandesgesetz 1996, Tiroler (124 Dokumente)</title></rect>
@@ -2098,8 +2099,9 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1076.9" y="353.7" width="9.2" height="8.9" fill="var(--zelle)"><title>Lehrer-Personalvertreter-Geschäftsordnung 2012 (30 Dokumente)</title></rect>
 <rect class="k" x="1076.9" y="362.6" width="9.2" height="8.9" fill="var(--zelle)"><title>Gemeinde-Haushaltsverordnung 2020 (30 Dokumente)</title></rect>
 <rect class="k" x="1076.9" y="371.6" width="9.2" height="8.9" fill="var(--zelle)"><title>Elementarpädagogik für die Kindergartenjahre 2018/19 bis 2021/22, Vere (30 Dokumente)</title></rect>
+<rect class="m" x="1062.7" y="277.0" width="21.3" height="18.6" fill="#90c695"><title>TROG 2022: 4 von 145 Dokumenten im Modell (3%); Raumordnungsgesetz 2022, Tiroler</title></rect>
 <rect class="m" x="1176.5" y="277.0" width="17.5" height="18.6" fill="#95ca99"><title>Tiroler Landwirtschaftskammer- und Landarbeiterkammergesetz: 2 von 119 Dokumenten im Modell (2%); Landwirtschaftskammer- und Landarbeiterkammergesetz, Tiroler</title></rect>
-<rect class="m" x="1040.2" y="326.8" width="14.7" height="15.4" fill="#97cc9b"><title>TBO 2022: 1 von 83 Dokumenten im Modell (1%); Bauordnung 2022, Tiroler</title></rect>
+<rect class="m" x="1040.2" y="326.8" width="14.7" height="15.4" fill="#92c796"><title>TBO 2022: 2 von 83 Dokumenten im Modell (2%); Bauordnung 2022, Tiroler</title></rect>
 <rect class="m" x="1182.3" y="311.0" width="11.7" height="13.3" fill="#8ec492"><title>TNSchG 2005: 2 von 57 Dokumenten im Modell (4%); Naturschutzgesetz 2005, Tiroler</title></rect>
 <rect class="m" x="1055.0" y="362.4" width="12.2" height="12.3" fill="#7cb783"><title>Tiroler TourismusG 2006: 6 von 55 Dokumenten im Modell (11%); Tourismusgesetz 2006, Tiroler</title></rect>
 <rect class="m" x="1106.8" y="335.3" width="9.9" height="9.1" fill="#74b17c"><title>TJG: 5 von 33 Dokumenten im Modell (15%); Jugendgesetz, Tiroler</title></rect>
@@ -2155,7 +2157,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="944.1" y="485.1" width="14.0" height="13.8" fill="var(--zelle)"><title>Kärntner Bauvorschriften- K-BV (74 Dokumente)</title></rect>
 <rect class="k" x="944.1" y="498.9" width="14.0" height="13.8" fill="var(--zelle)"><title>Kärntner Fischereigesetz-K-FG (74 Dokumente)</title></rect>
 <rect class="k" x="944.1" y="512.7" width="14.0" height="13.2" fill="var(--zelle)"><title>Kärntner Kinder- und Jugendhilfegesetz - K-KJHG (71 Dokumente)</title></rect>
-<rect class="k" x="944.1" y="538.7" width="14.0" height="12.8" fill="var(--zelle)"><title>Kärntner Raumordnungsgesetz 2021 – K-ROG 2021 (69 Dokumente)</title></rect>
 <rect class="k" x="944.1" y="551.5" width="14.0" height="12.3" fill="var(--zelle)"><title>Kärntner Informations- und Statistikgesetz - K-ISG (66 Dokumente)</title></rect>
 <rect class="k" x="944.1" y="563.8" width="14.0" height="12.1" fill="var(--zelle)"><title>Kärntner Wald- und Weidenutzungsrechte - Landesgesetz - K-WWLG (65 Dokumente)</title></rect>
 <rect class="k" x="944.1" y="575.9" width="14.0" height="12.1" fill="var(--zelle)"><title>Kärntner Bedienstetenschutzgesetz 2005 - K-BSG (65 Dokumente)</title></rect>
@@ -2206,7 +2207,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1069.6" y="481.1" width="9.1" height="8.9" fill="var(--zelle)"><title>Kärntner Ausgleichszahlungs-Fonds-Gesetz (31 Dokumente)</title></rect>
 <rect class="m" x="929.0" y="470.6" width="15.2" height="17.0" fill="#8cc391"><title>K-NSG 2002: 4 von 99 Dokumenten im Modell (4%); Kärntner Naturschutzgesetz 2002 - K-NSG 2002</title></rect>
 <rect class="m" x="944.1" y="525.9" width="14.0" height="12.8" fill="#90c694"><title>K-AWO: 2 von 69 Dokumenten im Modell (3%); Kärntner Abfallwirtschaftsordnung 2004 - K-AWO</title></rect>
-<rect class="m" x="958.1" y="498.7" width="12.0" height="13.3" fill="#8ec593"><title>K-BO 1996: 2 von 61 Dokumenten im Modell (3%); Kärntner Bauordnung 1996 - K-BO 1996</title></rect>
+<rect class="m" x="944.1" y="538.7" width="14.0" height="12.8" fill="#8bc290"><title>K-ROG 2021: 3 von 69 Dokumenten im Modell (4%); Kärntner Raumordnungsgesetz 2021 – K-ROG 2021</title></rect>
+<rect class="m" x="958.1" y="498.7" width="12.0" height="13.3" fill="#85be8b"><title>K-BO 1996: 4 von 61 Dokumenten im Modell (7%); Kärntner Bauordnung 1996 - K-BO 1996</title></rect>
 <rect class="m" x="1004.2" y="470.6" width="11.2" height="10.4" fill="#92c897"><title>Kärntner Landwirtschaftskammergesetz 1991: 1 von 45 Dokumenten im Modell (2%); Kärntner Landwirtschaftskammergesetz 1991</title></rect>
 <rect class="m" x="1015.4" y="470.6" width="10.5" height="10.4" fill="#92c796"><title>Kärntner Landarbeiterkammergesetz 1979: 1 von 42 Dokumenten im Modell (2%); Landarbeiterkammergesetz 1979</title></rect>
 <rect class="m" x="1041.5" y="481.1" width="9.6" height="8.9" fill="#70ae78"><title>K-GKG: 6 von 33 Dokumenten im Modell (18%); Kärntner Gemeindekanalisationsgesetz, K-GKG</title></rect>
@@ -2242,7 +2244,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="891.7" y="603.0" width="15.4" height="19.3" fill="var(--zelle)"><title>Gemeindegesetz (114 Dokumente)</title></rect>
 <rect class="k" x="891.7" y="622.2" width="15.4" height="18.9" fill="var(--zelle)"><title>Landes-Volksabstimmungsgesetz (112 Dokumente)</title></rect>
 <rect class="k" x="891.7" y="641.2" width="15.4" height="18.1" fill="var(--zelle)"><title>Landwirtschaftliches Schulgesetz (107 Dokumente)</title></rect>
-<rect class="k" x="891.7" y="659.3" width="15.4" height="15.7" fill="var(--zelle)"><title>Raumplanungsgesetz (93 Dokumente)</title></rect>
 <rect class="k" x="891.7" y="675.0" width="15.4" height="15.2" fill="var(--zelle)"><title>Landtagswahlgesetz (90 Dokumente)</title></rect>
 <rect class="k" x="891.7" y="690.2" width="15.4" height="15.2" fill="var(--zelle)"><title>Gemeindewahlgesetz (90 Dokumente)</title></rect>
 <rect class="k" x="891.7" y="705.5" width="15.4" height="14.5" fill="var(--zelle)"><title>Elektrizitätswirtschaftsgesetz (86 Dokumente)</title></rect>
@@ -2297,8 +2298,9 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="965.6" y="621.9" width="8.8" height="9.5" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG Zielsteuerung-Gesundheit (32 Dokumente)</title></rect>
 <rect class="k" x="965.6" y="631.4" width="8.8" height="9.2" fill="var(--zelle)"><title>Rettungsgesetz (31 Dokumente)</title></rect>
 <rect class="k" x="965.6" y="649.8" width="8.8" height="9.2" fill="var(--zelle)"><title>Bodenseefischereigesetz (31 Dokumente)</title></rect>
+<rect class="m" x="891.7" y="659.3" width="15.4" height="15.7" fill="#8bc390"><title>RPG: 4 von 93 Dokumenten im Modell (4%); Raumplanungsgesetz</title></rect>
 <rect class="m" x="907.1" y="618.8" width="13.8" height="15.1" fill="#97cb9b"><title>Vorarlberger Landwirtschaftskammergesetz: 1 von 80 Dokumenten im Modell (1%); Landwirtschaftskammergesetz</title></rect>
-<rect class="m" x="907.1" y="633.9" width="13.8" height="14.9" fill="#86be8b"><title>Vbg. BauG: 5 von 79 Dokumenten im Modell (6%); Baugesetz</title></rect>
+<rect class="m" x="907.1" y="633.9" width="13.8" height="14.9" fill="#83bc89"><title>Vbg. BauG: 6 von 79 Dokumenten im Modell (8%); Baugesetz</title></rect>
 <rect class="m" x="907.1" y="648.8" width="13.8" height="14.7" fill="#8cc491"><title>Vbg. NatSchG: 3 von 78 Dokumenten im Modell (4%); Gesetz über Naturschutz und Landschaftsentwicklung</title></rect>
 <rect class="m" x="965.6" y="603.0" width="8.8" height="9.5" fill="#8fc594"><title>Vorarlberger Wohnbauförderungsgesetz: 1 von 32 Dokumenten im Modell (3%); Wohnbauförderungsgesetz</title></rect>
 <rect class="m" x="965.6" y="640.6" width="8.8" height="9.2" fill="#78b47f"><title>Vbg. KanalisationsG: 4 von 31 Dokumenten im Modell (13%); Kanalisationsgesetz</title></rect>
@@ -2381,7 +2383,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1123.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Geschäftsordnung für den Umwelt- und Naturschutzbeirat (29 Dokumente)</title></rect>
 <rect class="k" x="1132.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Landschaftsschutzgebiet Donaustadt (29 Dokumente)</title></rect>
 <rect class="k" x="1141.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG zwischen dem Bund und den Ländern übe (29 Dokumente)</title></rect>
-<rect class="m" x="1148.3" y="470.6" width="24.1" height="22.5" fill="#93c997"><title>BO für Wien: 4 von 196 Dokumenten im Modell (2%); Bauordnung für Wien</title></rect>
+<rect class="m" x="1148.3" y="470.6" width="24.1" height="22.5" fill="#8dc492"><title>BO für Wien: 7 von 196 Dokumenten im Modell (4%); Bauordnung für Wien</title></rect>
 <rect class="m" x="1139.1" y="493.1" width="20.2" height="18.7" fill="#9ace9e"><title>Wr. KAG 1987: 1 von 136 Dokumenten im Modell (1%); Wiener Krankenanstaltengesetz 1987</title></rect>
 <rect class="m" x="1148.2" y="511.8" width="16.1" height="17.2" fill="#98cd9c"><title>Wiener Landwirtschaftskammergesetz: 1 von 100 Dokumenten im Modell (1%); Wiener Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="1096.2" y="528.9" width="15.6" height="14.0" fill="#91c795"><title>Wr. AWG: 2 von 79 Dokumenten im Modell (3%); Wiener Abfallwirtschaftsgesetz</title></rect>
@@ -2415,6 +2417,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 2 758 von 269 513 Dokumenten (1.02%) in 453 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 2 865 von 269 513 Dokumenten (1.06%) in 465 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
