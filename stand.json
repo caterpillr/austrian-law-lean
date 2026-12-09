@@ -37062,6 +37062,9 @@
       "art": "§",
       "nummer": "29",
       "dokumentnummer": "NOR40180741",
+      "historisch": [
+        "NOR40076137"
+      ],
       "dateien": [
         "AustrianLawLean/ApothekenG/Hausapotheke.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
