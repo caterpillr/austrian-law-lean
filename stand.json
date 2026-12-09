@@ -108,8 +108,9 @@
       "nummer": "26",
       "dokumentnummer": "NOR40188240",
       "dateien": [
-        "AustrianLawLean/NRWO/Wahlrecht.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/NRWO/Wahlrecht.lean"
       ]
     },
     {
@@ -19927,7 +19928,8 @@
       "nummer": "99",
       "dokumentnummer": "NOR12002773",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -39366,6 +39368,1109 @@
         "AustrianLawLean/EPG/Begruendung.lean"
       ],
       "notiz": "Grade der Verwandtschaft (nur Satz 1 zitiert)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LBG12002359",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 4. 10. 1982)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LBG40005499",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 7. 2005)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "67",
+      "dokumentnummer": "LBG40005506",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 7. 2005)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "LBG40016826",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "30",
+      "dokumentnummer": "LBG40016829",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 9. 7. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "53",
+      "dokumentnummer": "LBG40016832",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 6. 2015)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "51",
+      "dokumentnummer": "LBG40016841",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 17. 2. 2020)"
+    },
+    {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LBG40022582",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 9. 7. 2020)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LKT12003978",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 1997)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "LKT12003979",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 1997)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LKT40007630",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 14. 8. 2012)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "LKT40011466",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Wahlalter und Wahlperiode (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "31",
+      "dokumentnummer": "LKT40011475",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "43",
+      "dokumentnummer": "LKT40011479",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 30. 6. 2017)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "49",
+      "dokumentnummer": "LKT40011483",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 4. 2018)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "46",
+      "dokumentnummer": "LKT40016063",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2022)"
+    },
+    {
+      "kurz": "K-LVG",
+      "gesetzesnummer": "10000208",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "LKT40019465",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Kärnten",
+      "notiz": "Untersuchungsausschuss (geltend seit 8. 3. 2024)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "LNO40000238",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LNO40000266",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LNO40025597",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Untersuchungsausschuss (geltend seit 22. 3. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LNO40025598",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 22. 3. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LNO40026478",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 30. 12. 2017)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "26",
+      "dokumentnummer": "LNO40029398",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "27",
+      "dokumentnummer": "LNO40029399",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "LNO40029400",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "47a",
+      "dokumentnummer": "LNO40029424",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 8. 2018)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40060635",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 1. 6. 2022)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "LOO12008784",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "20",
+      "dokumentnummer": "LOO12008786",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "21",
+      "dokumentnummer": "LOO12008787",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "43",
+      "dokumentnummer": "LOO12008810",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 28. 3. 1998)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "35a",
+      "dokumentnummer": "LOO12009767",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Untersuchungsausschuss (geltend seit 1. 1. 2000)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "60",
+      "dokumentnummer": "LOO40013489",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 16. 2. 2013)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "42",
+      "dokumentnummer": "LOO40013495",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LOO40013592",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 30. 3. 2013)"
+    },
+    {
+      "kurz": "Oö. L-VG",
+      "gesetzesnummer": "10000595",
+      "art": "Art",
+      "nummer": "59",
+      "dokumentnummer": "LOO40016970",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 23. 10. 2015) – Art 59 Abs 3 (Initiative 2 %) und Abs 5, 6 (Befragung ab 4 %)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LSB12014064",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "LSB12014065",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LSB12014067",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "21",
+      "dokumentnummer": "LSB12014072",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "29",
+      "dokumentnummer": "LSB12014080",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 27. 4. 1999)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "22",
+      "dokumentnummer": "LSB40014699",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 3. 2013)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "LSB40018519",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 8. 4. 2016)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LSB40019530",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 15. 6. 2017)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "LSB40026410",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 12. 2022)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "LSB40029494",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Untersuchungsausschuss (geltend seit 1. 9. 2025)"
+    },
+    {
+      "kurz": "Sbg. L-VG 1999",
+      "gesetzesnummer": "10001123",
+      "art": "Art",
+      "nummer": "34",
+      "dokumentnummer": "LSB40029495",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Salzburg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 9. 2025)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "LST40003764",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Wahlalter und Wahlperiode (geltend seit 20. 10. 2010)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "LST40003821",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 20. 10. 2010)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "70",
+      "dokumentnummer": "LST40003822",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 3. 2011)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "72",
+      "dokumentnummer": "LST40017342",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "74",
+      "dokumentnummer": "LST40017343",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2015)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "LST40020242",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 19. 8. 2016)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "24",
+      "dokumentnummer": "LST40020247",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Untersuchungsausschuss (geltend seit 19. 8. 2016)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "36",
+      "dokumentnummer": "LST40022044",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 23. 12. 2017)"
+    },
+    {
+      "kurz": "Stmk. L-VG 2010",
+      "gesetzesnummer": "20000229",
+      "art": "Art",
+      "nummer": "37",
+      "dokumentnummer": "LST40022045",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Steiermark",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 23. 12. 2017)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LTI40025275",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 3. 1989)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "37",
+      "dokumentnummer": "LTI40025296",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 30. 3. 1999)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "45",
+      "dokumentnummer": "LTI40025304",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 1999)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "LTI40034467",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 21. 12. 2012)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "LTI40036236",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 28. 6. 2014)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "23",
+      "dokumentnummer": "LTI40037472",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Untersuchungsausschuss (geltend seit 1. 9. 2015)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "LTI40047242",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 26. 3. 2022)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "39",
+      "dokumentnummer": "LTI40047248",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 3. 2022)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "44",
+      "dokumentnummer": "LTI40047249",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 26. 3. 2022)"
+    },
+    {
+      "kurz": "Tiroler Landesordnung 1989",
+      "gesetzesnummer": "10000103",
+      "art": "Art",
+      "nummer": "60",
+      "dokumentnummer": "LTI40052229",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 10. 5. 2025)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "35",
+      "dokumentnummer": "LVB40000019",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 2. 1999)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "41",
+      "dokumentnummer": "LVB40000023",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 26. 2. 1999)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "LVB40000049",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 21. 5. 2008)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "LVB40000050",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 21. 5. 2008)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "33",
+      "dokumentnummer": "LVB40000059",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 20. 1. 2012)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "58",
+      "dokumentnummer": "LVB40000066",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 26. 6. 2009)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "66",
+      "dokumentnummer": "LVB40000071",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Untersuchungsausschuss (geltend seit 18. 7. 2014)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "LVB40041549",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Wahlalter und Wahlperiode (geltend seit 9. 4. 2021)"
+    },
+    {
+      "kurz": "Vlbg. LV",
+      "gesetzesnummer": "20000001",
+      "art": "Art",
+      "nummer": "27",
+      "dokumentnummer": "LVB40041550",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 9. 4. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40005604",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40005607",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean",
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Auflösung des Landtages, Neuwahlfristen; Doppelrolle der Wiener Organe, Untersuchungsantrag; Wahlalter und Wahlperiode (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LWI40005628",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "112a",
+      "dokumentnummer": "LWI40005741",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014) – nur verwiesen: gilt für die Gemeinde, nicht für das Land"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "LWI40005749",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "LWI40005750",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "LWI40005779",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "131c",
+      "dokumentnummer": "LWI40005780",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "LWI40005781",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Größe von Landtag und Landesregierung, Wahlmodus (geltend seit 1. 1. 2014)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "LWI40014967",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Untersuchungsausschuss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "129c",
+      "dokumentnummer": "LWI40014972",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Untersuchungsausschuss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016234",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag (geltend seit 1. 1. 2024)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "100",
+      "dokumentnummer": "NOR40045811",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "notiz": "Abs 2: Auflösung durch den Bundespräsidenten, Neuwahl binnen drei Wochen auszuschreiben"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "108",
+      "dokumentnummer": "NOR40045817",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "notiz": "Wien: Gemeinderat, Stadtsenat, Bürgermeister und Magistratsdirektor zugleich Landtag, Landesregierung, Landeshauptmann, Landesamtsdirektor (nur verwiesen)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "95",
+      "dokumentnummer": "NOR40180898",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ],
+      "notiz": "Abs 2: Landtagswahlordnungen dürfen Wahlrecht und Wählbarkeit nicht enger ziehen als die Bundesverfassung"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "101",
+      "dokumentnummer": "NOR40180899",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "notiz": "Abs 3: Zusammensetzung der Landesregierung"
     }
   ],
   "judikatur": [
@@ -46675,6 +47780,36 @@
         "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
       ],
       "notiz": "RS0133880 wörtlich zitiert (Untreue als möglicher Auflösungsgrund; Spannung zum Wortlaut des Abs 1 Satz 2). Ohne Treffer abgefragt: EPG §§ 4, 5, 8, 9, 11, 12, 14, 16, 19, 20, 21, 24, 25, 38; zu § 8 nur RS0129043 (aufgehobener Abs 4, nicht verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art99",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean",
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "notiz": "11 Treffer, nur die Normenlisten gelesen (Anfechtung von Volksabstimmungen und Volksbefragungen nach Art 141 Abs 3 B-VG, Verordnungen); keine Entscheidung zu den Quoren oder zur Auflösung. Zitiert ist nur WI-15/91 (11. 6. 1992, ECLI:AT:VFGH:1992:WI15.1991, VfSlg 13076): Zahl der Mitglieder und Wahl der Landesregierung regeln die Landesverfassungsgesetzgeber; der Wortlaut ist gegen den RIS-Text des Rechtssatzes geprüft."
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art101",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean"
+      ],
+      "notiz": "WI-15/91 (siehe oben) trägt Art 101; weitere Rechtssätze zur Wahl der Landesregierung (Kärnten, Burgenland) gesehen, nicht zitiert."
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art108",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Organe.lean",
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "notiz": "6 Treffer, nur die Normenlisten gelesen (Verordnungen des Magistrats und Stadtsenats, Verwaltungsverfahren in Wien); keine Entscheidung zur Doppelrolle der Organe, keine zitiert."
     }
   ],
   "abdeckung": [

@@ -1099,3 +1099,12 @@ import AustrianLawLean.EPG.Pflichten
 import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.Faelle.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
+import AustrianLawLean.Faelle.Landesverfassungen
+import AustrianLawLean.Fragen.Landesverfassungen
+import AustrianLawLean.Landesverfassung.Aufloesung
+import AustrianLawLean.Landesverfassung.Organe
+import AustrianLawLean.Landesverfassung.Tabelle
+import AustrianLawLean.Landesverfassung.Untersuchung
+import AustrianLawLean.Landesverfassung.Volksrechte
+import AustrianLawLean.Landesverfassung.Wahlrecht
+import AustrianLawLean.Landesverfassung.Wien
