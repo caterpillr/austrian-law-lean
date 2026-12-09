@@ -43619,6 +43619,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "UWG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Ansprueche.lean",
+        "AustrianLawLean/Faelle/Sonnenbrot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "MSchG §33a",
       "gericht": "Justiz",
       "dateien": [
