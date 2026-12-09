@@ -8,7 +8,7 @@ Bundesgesetz) § 19 (`NOR40243410`, ab 9. April 2022) und § 19b (`NOR40195292`,
 2. Jänner 2027 und 2. Jänner 2028 gleich (mit `--datum` geprüft; ab 1. 1. 2028 kommt § 19c dazu, siehe `PKG.Standardprodukt`).
 
 Zitate:
-* **§ 19 Abs 4 Satz 1, 3 und 4 PKG:** „Die Pensionskasse hat die Leistungsberechtigten jährlich zum Stand 31. Dezember des vorangegangenen Geschäftsjahres über die Kapitalentwicklung und die einbehaltenen Verwaltungskosten zu informieren. […] Zusätzlich sind die Leistungsberechtigten bei jeder Änderung der Pensionsleistungen zu informieren. Die Pensionsleistung darf erst mit Ende des dritten Monats, nach dem die Information über eine Kürzung der Pensionsleistung dem Leistungsberechtigten zur Verfügung gestellt wurde, gekürzt werden.“
+* **§ 19 Abs 4 Satz 1, 4 und 5 PKG:** „Die Pensionskasse hat die Leistungsberechtigten jährlich zum Stand 31. Dezember des vorangegangenen Geschäftsjahres über die Kapitalentwicklung und die einbehaltenen Verwaltungskosten zu informieren. […] Zusätzlich sind die Leistungsberechtigten bei jeder Änderung der Pensionsleistungen zu informieren. Die Pensionsleistung darf erst mit Ende des dritten Monats, nach dem die Information über eine Kürzung der Pensionsleistung dem Leistungsberechtigten zur Verfügung gestellt wurde, gekürzt werden.“
 * **§ 19 Abs 5a PKG:** „Die Pensionskasse hat den Anwartschafts- und Leistungsberechtigten auf deren Verlangen für jene VRG, Sub-VG oder Sicherheits-VRG, in der die Pensionskassenzusage verwaltet wird, binnen angemessener Frist für höchstens die letzten drei Geschäftsjahre 1. eine Kennzahl für die Gesamtkostenquote in der Form, dass alle Kosten, die durch die Pensionskasse oder Dritte dem der VRG zugeordneten Vermögen angelastet werden, als Prozentsatz bezogen auf das der VRG zugeordnete Vermögen zu berechnen sind, und 2. einen repräsentativen Performancevergleich anzugeben.“
 * **§ 19b Abs 1 PKG:** „Die Pensionskasse hat einem Anwartschaftsberechtigten, Hinterbliebenen oder Versicherten (§ 93 VAG 2016) auf Anfrage vor einer Entscheidung gemäß § 12 Abs. 7 oder § 12a Abs. 2 dieses Bundesgesetzes oder § 5 Abs. 5, § 5a Abs. 1, § 6c Abs. 5 oder § 6e Abs. 1 BPG auf einem dauerhaften Datenträger gemäß Art. 3 Abs. 1 der delegierten Verordnung (EU) 2017/565 zu informieren. Die Pensionskasse hat über die Information und Entscheidung des Anwartschaftsberechtigten Aufzeichnungen zu führen und diese mindestens sieben Jahre aufzubewahren.“
 * **§ 19b Abs 2 Z 7 PKG:** „auf Basis der bisher erworbenen Anwartschaft oder des Unverfallbarkeitsbetrages gemäß § 6c Abs. 1 BPG unter Annahme des Gleichbleibens der zuletzt geleisteten Beiträge oder Prämienleistungen des Arbeitgebers und Arbeitnehmers Prognosen der jeweils künftigen Entwicklung der Anwartschaft und der Pensionsleistung, wobei den Berechnungen neben dem geschäftsplanmäßigen Rechnungszins auch mindestens drei unterschiedliche Annahmen über die Ertragsentwicklung zu Grunde zu legen sind“ (in der Aufzählung dessen, was die Information „abhängig von der Art der beabsichtigten Entscheidung“ zu enthalten hat).
@@ -50,12 +50,12 @@ def monatsletzterNach (d : Datum) (n : Nat) : Datum :=
   let m := gm % 12 + 1
   ⟨j, m, Datum.tageImMonat j m⟩
 
-/-- § 19 Abs 4 Satz 4: Das Ende des dritten Monats, nach dem die Information über die Kürzung dem
+/-- § 19 Abs 4 Satz 5: Das Ende des dritten Monats, nach dem die Information über die Kürzung dem
     Leistungsberechtigten zur Verfügung gestellt wurde: der Monatsletzte des dritten Kalendermonats nach dem
     Monat der Information (Lesart). -/
 def kuerzungsende (information : Datum) : Datum := monatsletzterNach information 3
 
-/-- § 19 Abs 4 Satz 4: Darf die Pensionsleistung ab `wirksamAb` gekürzt werden? Erst für Zeiträume nach dem
+/-- § 19 Abs 4 Satz 5: Darf die Pensionsleistung ab `wirksamAb` gekürzt werden? Erst für Zeiträume nach dem
     Ende des dritten Monats nach der Information (Lesart). -/
 def kuerzungZulaessig (information wirksamAb : Datum) : Bool := Datum.lt (kuerzungsende information) wirksamAb
 

@@ -4421,6 +4421,17 @@
       "kurz": "BMSVG",
       "gesetzesnummer": "20002088",
       "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40280923",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur Abs 43 zitiert (Inkrafttreten von § 17 Abs 4 BMSVG am 1. 1. 2028, keine Übergangsregel)"
+    },
+    {
+      "kurz": "BMSVG",
+      "gesetzesnummer": "20002088",
+      "art": "§",
       "nummer": "46",
       "dokumentnummer": "NOR40094128",
       "dateien": [
@@ -50707,6 +50718,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "PKG §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "PKG §17",
       "gericht": "Justiz",
       "dateien": [
@@ -50719,6 +50738,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/PKG/Information.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PensionskassenG §15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PKG/Vertrag.lean"
       ]
     }
   ],

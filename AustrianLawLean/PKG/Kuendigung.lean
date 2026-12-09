@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §17" --gericht Justiz` (1 Treffer, gelesen), beim VwGH nicht abgefragt; `"PKG §15"` beim OGH (3 Treffer, gelesen).
 * **OGH RS0127722 (9 ObA 147/11z, 29. 3. 2012, ECLI:AT:OGH0002:2012:RS0127722):** „Die Wirkung der Kündigung eines Pensionskassenvertrages iSd § 17 Abs 1 PKG erfasst auch jene Anwartschaftsberechtigten, deren Dienstverhältnis zum Arbeitgeber bereits beendet ist.“ Das Modell lässt die Kündigung deshalb auch auf beitragsfrei gestellte Anwartschaftsberechtigte wirken (`ausgeschiedene_erfasst`).
-* **OGH RS0128271 (8 ObA 64/11m, 21. 2. 2013, ECLI:AT:OGH0002:2012:RS0128271):** „Eine Kündigung oder vorzeitige Auflösung des Pensionskassenvertrags aus wichtigem Grund steht den einzelnen Leistungsberechtigten nicht zu.“ Der Rechtssatz betrifft die Leistungsberechtigten; für die Anwartschaftsberechtigten folgt dasselbe nur aus dem Wortlaut („durch den Arbeitgeber oder durch die Pensionskasse“), das ist keine Aussage des Rechtssatzes (`kuendigungsberechtigt`).
+* **OGH RS0128271 (8 ObA 64/11m, 21. 2. 2013, ECLI:AT:OGH0002:2012:RS0128271):** „Eine Kündigung oder vorzeitige Auflösung des Pensionskassenvertrags aus wichtigem Grund steht den einzelnen Leistungsberechtigten nicht zu.“ Der Rechtssatz betrifft nur die Leistungsberechtigten und nur die Kündigung oder vorzeitige Auflösung aus wichtigem Grund; dass die (ordentliche) Kündigung nur dem Arbeitgeber und der Pensionskasse zusteht, folgt für beide Gruppen aus dem Wortlaut („durch den Arbeitgeber oder durch die Pensionskasse“), das ist keine Aussage des Rechtssatzes (`kuendigungsberechtigt`).
 * **OGH RS0121810 (9 ObA 18/06x u. a., 25. 11. 2014):** „Pensionskassenverträge sind wie ein Gesetz objektiv auszulegen.“ (Sachverhalt: zwei Kassen als Konsortium; hier nur als Hinweis, das Modell trifft keine Auslegung.)
 
 ## Befunde
@@ -52,8 +52,8 @@ namespace AustrianLawLean.PKG.Kuendigung
 open Grundlagen
 
 /-- Wer den Pensionskassenvertrag kündigen oder einvernehmlich beenden kann (§ 17 Abs 1: Arbeitgeber oder
-    Pensionskasse); die Anwartschafts- und Leistungsberechtigten nicht (Wortlaut; für die Leistungsberechtigten
-    auch OGH RS0128271). -/
+    Pensionskasse); die Anwartschafts- und Leistungsberechtigten nicht (Wortlaut; zur Kündigung oder Auflösung aus
+    wichtigem Grund durch Leistungsberechtigte auch OGH RS0128271). -/
 inductive Partei where
   | arbeitgeber
   | pensionskasse

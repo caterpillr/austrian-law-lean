@@ -22,9 +22,10 @@ open PKG.Abfindung in
 /-- **Frage:** Ab 2028 hat meine künftige Pension einen Barwert von 15 000,00 Euro, den mein Arbeitgeber finanziert hat, und
     10 000,00 Euro stammen aus meinen Eigenbeiträgen. Kann ich sie abfinden lassen, wenn die Grenze 20 000,00 Euro beträgt?
     **Antwort:** Ja, in der Lesart des Modells zählen ab 2028 nur die Beiträge des Arbeitgebers (15 000,00 Euro, § 1 Abs 2 Z 1
-    PKG in der Fassung ab 2028); nach der Fassung bis 2027 zählte der Gesamtbarwert von 25 000,00 Euro, und die Abfindung wäre
-    unzulässig. Die Grenze von 20 000,00 Euro ist der Grundbetrag ab 2028; der Betrag, der davor gilt, steht in einer
-    Kundmachung der FMA, die das Modell nicht kennt (`fassung2028_gegen_2026`). -/
+    PKG in der Fassung ab 2028). Zum Vergleich, bei derselben (nur angenommenen) Grenze: Nach der Fassung bis 2027 zählte der
+    Gesamtbarwert von 25 000,00 Euro, und die Abfindung wäre unzulässig. Die Grenze von 20 000,00 Euro ist der Grundbetrag ab 2028;
+    der Betrag, der bis 2027 gilt (Grundbetrag 9 300 Euro, valorisiert), steht in einer Kundmachung der FMA, die das Modell nicht
+    kennt (`fassung2028_gegen_2026`). -/
 theorem frage_abfindung_eigenbeitraege :
     abfindung2028 grenze2028 false ⟨1500000, 1000000⟩ false false = .zulaessigBarwertGrenze ∧
     abfindung2027 (some 2000000) ⟨1500000, 1000000⟩ false false = .unzulaessig := by
@@ -82,8 +83,12 @@ theorem frage_kostenbeitrag :
 open PKG.Standardprodukt in
 /-- **Frage:** Ab 1. Jänner 2028 gibt es ein Standardprodukt zur Übertragung von Vorsorgeansprüchen. Kann ich meine
     Abfertigung schon mit einer Beendigung meines Arbeitsverhältnisses am 31. Dezember 2027 kostenfrei dorthin übertragen?
-    **Antwort:** Nein, der Rechtsanspruch nach § 17 Abs 4 BMSVG in der Fassung ab 2028 besteht erst bei einer Beendigung ab dem
-    1. Jänner 2028 (und nicht in den Fällen des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig, `anspruch_uebertragung_stichtag`). -/
+    **Antwort:** Nein, in der Lesart des Modells: der Rechtsanspruch nach § 17 Abs 4 BMSVG in der Fassung ab 2028 besteht bei einer
+    Beendigung ab dem 1. Jänner 2028 (und nicht in den Fällen des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig,
+    `anspruch_uebertragung_stichtag`). § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten, eine Übergangsregel
+    steht dort nicht; ob eine Beendigung am 31. Dezember 2027 mit Verfügungsfrist in 2028 erfasst ist, bleibt offen. Die
+    bis 2027 geltende Überweisung an eine Pensionskasse, bei der man schon Berechtigter ist (§ 17 Abs 1 Z 4 lit b BMSVG), bleibt
+    davon unberührt. -/
 theorem frage_standardprodukt :
     anspruchUebertragung ⟨2027, 12, 31⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 1⟩ false = true := by
   decide

@@ -17,16 +17,16 @@ Geschäftsjahr der Pensionskasse ist das Kalenderjahr (Bilanzstichtag 31. Dezemb
 die Kündigung des Vertrags durch die GmbH zu. Die Betriebsvereinbarung legt fest, dass die Leistungsberechtigten bei der
 Pensionskasse verbleiben, die beitragsfrei gestellten Anwartschaftsberechtigten aber nicht. Frau Anna Beispiel ist
 Leistungsberechtigte (Eigenpension), Herr Bruno Beispiel Hinterbliebener des verstorbenen Kollegen (Hinterbliebenenpension),
-Frau Clara Beispiel Anwartschaftsberechtigte (noch im Betrieb). Die Pensionskasse hat Anna am 15. Jänner 2027
-mitgeteilt, dass sie ihre Pension kürzen muss. Clara verlangt am 15. Jänner 2027 die Übertragung
-ihres Unverfallbarkeitsbetrags von 12 345,60 Euro.
+Frau Clara Beispiel Anwartschaftsberechtigte, die ihr Arbeitsverhältnis zum 31. Dezember 2026 beendet hat. Die Pensionskasse hat
+Anna am 15. Jänner 2027 mitgeteilt, dass sie ihre Pension kürzen muss. Clara verlangt am 15. Jänner 2027 die Übertragung
+ihres Unverfallbarkeitsbetrags von 12 345,60 Euro (§ 17 Abs 5 PKG setzt die Beendigung des Arbeitsverhältnisses voraus).
 
 ## Was der Fall zeigt
 
 * **Wirkung der Kündigung (§ 17 Abs 2 PKG):** Die Frist von einem Jahr endet am 15. März 2028, wirksam wird die Kündigung zum
   Bilanzstichtag 31. Dezember 2028 (`kuendigung_zum_bilanzstichtag`).
-* **Wer verbleibt (§ 17 Abs 1 letzter Satz PKG):** Die Leistungsberechtigten verbleiben bei der Pensionskasse, die beitragleistende
-  Anwartschaftsberechtigte nicht (`verbleib_laut_betriebsvereinbarung`).
+* **Wer verbleibt (§ 17 Abs 1 letzter Satz PKG):** Die Leistungsberechtigten verbleiben bei der Pensionskasse, die beitragsfrei gestellten
+  Anwartschaftsberechtigten (wie Clara) und die beitragleistenden nicht (`verbleib_laut_betriebsvereinbarung`).
 * **Wer ist leistungsberechtigt und zur Hauptversammlung einzuladen (§§ 5, 29 PKG):** Anna und Bruno sind beide Leistungsberechtigte;
   Bruno ist als Hinterbliebener zur Hauptversammlung einzuladen, aber nicht wahlberechtigt für den Aufsichtsrat
   (`berechtigte_im_fall`).
@@ -73,8 +73,9 @@ theorem verbleib_laut_betriebsvereinbarung :
     Kuendigung.verbleibt .alleLeistungsberechtigte false .beitragleistend = false := by
   decide
 
-/-- Teil 3: Anna (Eigenpension), Bruno (Hinterbliebenenpension) und Clara (Anwartschaftsberechtigte, im Betrieb) in
-    den Beispiellagen von `PKG.Berechtigte` (Pensionist, Witwe, aktive Arbeitnehmerin); Anna und Bruno sind
+/-- Teil 3: Anna (Eigenpension), Bruno (Hinterbliebenenpension) und Clara (Anwartschaftsberechtigte, ausgeschieden) in
+    den Beispiellagen von `PKG.Berechtigte` (Pensionist, Witwe, Anwartschaftsberechtigte `aktive`; die Lage kennt nur den
+    Anspruch auf eine künftige Leistung, nicht den Stand des Arbeitsverhältnisses); Anna und Bruno sind
     leistungsberechtigt, Clara nicht (sie hat noch keine Pension zu erbringen). -/
 theorem berechtigte_im_fall :
     Berechtigte.leistungsberechtigt Berechtigte.pensionist = true ∧

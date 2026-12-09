@@ -1207,7 +1207,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="388.5" y="115.9" width="16.2" height="16.6" fill="#75b27d"><title>MRG: 14 von 94 Dokumenten im Modell (15%); Mietrechtsgesetz</title></rect>
 <rect class="m" x="404.7" y="115.9" width="16.2" height="16.6" fill="#98cc9c"><title>AMSG: 1 von 94 Dokumenten im Modell (1%); Arbeitsmarktservicegesetz</title></rect>
 <rect class="m" x="420.9" y="115.9" width="16.2" height="16.6" fill="#83bc89"><title>ApoG: 7 von 94 Dokumenten im Modell (7%); Apothekengesetz</title></rect>
-<rect class="m" x="453.4" y="115.9" width="16.2" height="16.6" fill="#88c08e"><title>BMSVG: 5 von 94 Dokumenten im Modell (5%); Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz</title></rect>
+<rect class="m" x="453.4" y="115.9" width="16.2" height="16.6" fill="#85be8b"><title>BMSVG: 6 von 94 Dokumenten im Modell (6%); Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz</title></rect>
 <rect class="m" x="485.9" y="115.9" width="16.1" height="16.6" fill="#7cb783"><title>AlVG 1977: 10 von 93 Dokumenten im Modell (11%); Arbeitslosenversicherungsgesetz 1977</title></rect>
 <rect class="m" x="613.3" y="115.9" width="15.7" height="16.6" fill="#7ab581"><title>NAG: 11 von 91 Dokumenten im Modell (12%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
 <rect class="m" x="675.8" y="115.9" width="15.6" height="16.6" fill="#7bb782"><title>MinBestG: 10 von 90 Dokumenten im Modell (11%); Mindestbesteuerungsgesetz</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 699 von 269 513 Dokumenten (1.37%) in 537 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 700 von 269 513 Dokumenten (1.37%) in 537 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

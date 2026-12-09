@@ -22,8 +22,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §2"` beim OGH (0 Treffer) und beim VwGH (1 Treffer, gelesen); `"PKG §12a"` und `"PKG §24"` beim OGH und VwGH (0 Treffer).
-* **VwGH 2009/17/0024 (8. 9. 2009, ECLI:AT:VWGH:2009:2009170024.X01):** „Durch die genannte Novelle wurde die Möglichkeit geschaffen, auf diese Mindestertragsgarantie zu verzichten.“ (gemeint die Novelle BGBl. I Nr. 8/2005) und: „Weder aus dem Gesetzestext des PKG noch aus den Materialien gibt es Anhaltspunkte dafür, dass der Gesetzgeber vor oder nach der genannten Novelle auch andere Garantiezusagen für zulässig hätte erklären wollen.“ Das Modell kennt deshalb als Garantie nur die Mindestertragsgarantie oder keine; eine Kapitalgarantie ist keine zulässige Zusage (`Zusage`, `kapitalgarantie_unzulaessig`; zur Folge für den Vertrag siehe `PKG.Vertrag`).
+Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §2"` beim OGH (0 Treffer) und beim VwGH (1 Treffer, gelesen); `"PKG §12a"` und `"PKG §24"` beim OGH und VwGH (0 Treffer). Verfassungsgerichtshof: Norm „PensionskassenG“ (5 Treffer, gelesen; `"PKG §2"` findet dort nichts).
+* **VfGH B 143/09 ua (1. 7. 2009, ECLI:AT:VFGH:2009:B143.2009):** Der Rechtssatz sagt: „Keine Ermächtigung zur Erlassung von Verordnungen über andere Garantien als der Mindestertragsgarantie im PensionskassenG“ und, zur Verfassungsmäßigkeit: „Wenn daher der Gesetzgeber Mindestertragsgarantien unter Einhaltung besonderer Bedingungen, aber keine Kapitalgarantien zulässt, so handelt er damit im Rahmen seiner rechtspolitischen Gestaltungsmöglichkeit.“ **Grenze:** Rechtslage 2009 (§ 12a gab es noch nicht); der Rechtssatz betrifft die Kapitalgarantie, nicht die Pensionsgarantie der Sicherheits-VRG. Das Modell übernimmt daraus nur, dass eine Kapitalgarantie keine zulässige Zusage ist (`kapitalgarantie_unzulaessig`).
+* **VwGH 2009/17/0024 (8. 9. 2009, ECLI:AT:VWGH:2009:2009170024.X01):** „Durch die genannte Novelle wurde die Möglichkeit geschaffen, auf diese Mindestertragsgarantie zu verzichten.“ (gemeint die Novelle BGBl. I Nr. 8/2005) und: „Weder aus dem Gesetzestext des PKG noch aus den Materialien gibt es Anhaltspunkte dafür, dass der Gesetzgeber vor oder nach der genannten Novelle auch andere Garantiezusagen für zulässig hätte erklären wollen.“ Das Modell kennt deshalb als Garantie des Pensionskassenvertrags nur die Mindestertragsgarantie oder keine; eine Kapitalgarantie ist keine zulässige Zusage (`Zusage`, `kapitalgarantie_unzulaessig`; zur Folge für den Vertrag siehe `PKG.Vertrag`). **Grenze des Rechtssatzes:** Er stammt von 2009 und betrifft Garantien, die das PKG nicht regelt; § 12a gab es am 8. 9. 2009 noch nicht (`ris.py … § 12a --datum 2009-09-08`: kein Treffer, `--datum 2013-06-01`: Treffer), und die dort später aufgenommene Pensionsgarantie der Sicherheits-VRG (§ 12a Abs 1 Z 2, siehe unten) ist eine gesetzlich vorgesehene Garantie und fällt nicht unter `andereGarantie`.
 
 ## Befunde
 
@@ -34,7 +35,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §2"` beim OGH (0 Treffer) und b
 * **Differenz gutschreiben (`zuschuss_grenze`):** Unterschreitet die neu berechnete Pension die garantierte erste Monatspension und führt das Ergebnis zu einer Entnahme, wird die Differenz gutgeschrieben; liegt sie gleich oder darüber, nichts.
 * **Sollwert 10 bis 20 vH (`sollwert_grenzen`):** Der Sollwert der Schwankungsrückstellung darf höchstens 20 vH und nicht weniger als 10 vH des Vermögens betragen; beide Grenzen sind eingeschlossen.
 
-**Annahmen:** Die Renditen und Erträge sind Parameter in Hundertstel Prozentpunkten (Basispunkten); der Mindestertrag des Gesetzes wird als die Hälfte der Rendite abzüglich 0,75 Prozentpunkte nachgerechnet, ohne die Rundung der FMA-Verordnung (§ 2 Abs 4). Die Aufzinsung der garantierten Monatspension (Z 3: ob der Satz des vorangegangenen Jahres fünfmal, einmal oder wie sonst zu verwenden ist) ist **nicht modelliert**; nur der Satz selbst (**Issue-Kandidat**, keine Rechtsprechung gefunden). Dass ein Ausschluss ohne die verlangte Vereinbarung unwirksam ist und die Garantie dann bleibt, ist Lesart des Modells (`Satz 4`: „muss … vereinbart werden“; keine Rechtsprechung).
+**Annahmen:** Die Renditen und Erträge sind Parameter in Hundertstel Prozentpunkten (Basispunkten); der Mindestertrag des Gesetzes wird als die Hälfte der Rendite abzüglich 0,75 Prozentpunkte nachgerechnet (Lesart des Modells: erst halbieren, dann 0,75 Prozentpunkte abziehen, nicht die Hälfte von „Rendite abzüglich 0,75“; der Wortlaut „die Hälfte der … Sekundärmarktrendite … abzüglich 0,75 Prozentpunkte“ ist an dieser Stelle nicht eindeutig gegliedert; keine Rechtsprechung gefunden), ohne die Rundung der FMA-Verordnung (§ 2 Abs 4). Die Aufzinsung der garantierten Monatspension (Z 3: ob der Satz des vorangegangenen Jahres fünfmal, einmal oder wie sonst zu verwenden ist) ist **nicht modelliert**; nur der Satz selbst (**Issue-Kandidat**, keine Rechtsprechung gefunden). Dass ein Ausschluss ohne die verlangte Vereinbarung unwirksam ist und die Garantie dann bleibt, ist Lesart des Modells (`Satz 4`: „muss … vereinbart werden“; keine Rechtsprechung).
 
 ## Nicht modelliert
 
@@ -57,12 +58,14 @@ inductive Zusage where
   | mitMindestertragsgarantie
   /-- Pensionskassenzusage ohne Mindestertragsgarantie (§ 2 Abs 1 Satz 3). -/
   | ohneMindestertragsgarantie
-  /-- Eine Kapitalgarantie oder andere Garantiezusage (VwGH 2009/17/0024). -/
+  /-- Eine Kapitalgarantie oder andere Garantiezusage, die das PKG nicht regelt (VwGH 2009/17/0024); nicht gemeint ist
+      die gesetzlich geregelte Pensionsgarantie der Sicherheits-VRG (§ 12a Abs 1 Z 2). -/
   | andereGarantie
   deriving DecidableEq, Repr
 
 /-- VwGH 2009/17/0024 (Rechtssatz): Anhaltspunkte für andere Garantiezusagen als die Mindestertragsgarantie
-    gibt es nicht; eine andere Garantiezusage ist im Modell nicht zulässig. -/
+    gibt es nicht; eine andere Garantiezusage ist im Modell nicht zulässig (ausgenommen die gesetzlich geregelte Garantie
+    der Sicherheits-VRG nach § 12a, die der Rechtssatz von 2009 nicht erfasst). -/
 def zusageZulaessig : Zusage → Bool
   | .mitMindestertragsgarantie => true
   | .ohneMindestertragsgarantie => true
