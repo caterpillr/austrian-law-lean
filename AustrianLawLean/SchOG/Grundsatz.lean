@@ -43,7 +43,16 @@ trägt anders als §§ 11 bis 13, 30 bis 32 und 48 bis 50 keinen Zusatz „(Grun
 trugen alle drei den Zusatz (§ 14 `NOR40197617`: „Klassenschülerzahl § 14. (Grundsatzbestimmung) (1) Die Zahl der Schüler in einer
 Volksschulklasse […]“; § 33 `NOR40197643` und § 51 `NOR40197651` ebenso); mit der Neufassung zum 1. September 2018, die die Festlegung der
 Schulleitung übertrug (`SchOG.Festlegung`), ist der Zusatz entfallen, § 131 Abs 1 lit a nennt die Paragraphen weiterhin. Eine Entscheidung dazu
-wurde nicht gefunden, daher ist das keine Spannung, sondern eine offene Frage. `Grundsatz.kennzeichnung` gibt für
+wurde nicht gefunden, daher ist das keine Spannung, sondern eine offene Frage.
+
+*Indiz (Wortlaut, keine Entscheidung):* § 131 Abs 1 lit a ist eine Regel von 1962 über das Inkrafttreten „gegenüber den Ländern“; die Neufassung 2018 steht
+in § 131 Abs 36 Z 3: „( Verfassungsbestimmung betreffend § 1 Abs. 2, § 8g Abs. 1 sowie lit. c des II. Hauptstückes Teil A Abschnitt I Unterabschnitt 3 )
+§ 1 Abs. 1 und 2, […] § 14 samt Überschrift, […] § 21h samt Überschrift, […] § 33 samt Überschrift, […] § 43 samt Überschrift, § 51 samt Überschrift, […]
+§ 57 samt Überschrift, […] § 71 samt Überschrift treten mit 1. September 2018 in Kraft“. Anders als Z 5 („( Grundsatzbestimmung ) § 8d Abs. 3 und § 49
+Abs. 4 treten gegenüber den Ländern mit Ablauf des Tages der Kundmachung im Bundesgesetzblatt in Kraft. Die Ausführungsgesetze sind binnen einem Jahr zu
+erlassen […]“) sagt Z 3 weder „Grundsatzbestimmung“ noch „gegenüber den Ländern“ und setzt keine Frist für Ausführungsgesetze. Das spricht dafür, dass die
+Paragraphen seit 2018 unmittelbar anwendbar sind, und gegen eine Fortgeltung der Kennzeichnung über § 131 Abs 1 lit a; es ist aber nur ein Indiz: Z 3 regelt das Inkrafttreten der
+Neufassung, nicht die Natur der Bestimmung. `Grundsatz.kennzeichnung` gibt für
 diese drei Paragraphen `nichtGekennzeichnet` zurück, nicht „unmittelbar anwendbar“ und nicht „Grundsatz“; der Satz
 `lit_a_ungekennzeichnet` hält fest, welche Paragraphen aus § 131 Abs 1 lit a betroffen sind. Ob die Festlegung der
 Klassenschülerzahl an öffentlichen Pflichtschulen eine Grundsatzbestimmung mit Ausführungsgesetzen der Länder ist oder

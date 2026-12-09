@@ -134,7 +134,7 @@ def ablehnungsgruende (b : Bewerbung) : List Ablehnungsgrund :=
 def darfAblehnen (b : Bewerbung) : Bool := !(ablehnungsgruende b).isEmpty
 
 /-- Befund (VwGH 93/10/0071, Rechtssatz X02, Gründe erschöpfend aufgezählt): Liegt keiner der drei Gründe vor, darf die
-    Aufnahme nicht abgelehnt werden. -/
+    Aufnahme nicht abgelehnt werden. *Ausgewiesen:* entfaltet die Definition `darfAblehnen`; der Satz des VwGH steckt in der Liste der Gründe. -/
 theorem ohne_grund_keine_ablehnung (b : Bewerbung) (h : ablehnungsgruende b = []) :
     darfAblehnen b = false := by
   simp [darfAblehnen, h]
@@ -224,7 +224,7 @@ def mittelschule (b : MsBewerber) : Ergebnis :=
     | .nichtAbgelegt => .eignungspruefungAbzulegen
     | .nichtBestanden => .nichtErfuellt
 
-/-- Befund: Die Mittelschule verlangt nie eine Aufnahmsprüfung. -/
+/-- Befund: Die Mittelschule verlangt nie eine Aufnahmsprüfung. *Ausgewiesen:* entfaltet die Definition `mittelschule`. -/
 theorem mittelschule_ohne_pruefung (b : MsBewerber) : mittelschule b ≠ .aufnahmsprueungAbzulegen := by
   unfold mittelschule
   split <;> try (intro h; cases h; done)

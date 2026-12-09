@@ -82,7 +82,7 @@ theorem berufstaetige_grenze :
     berufstaetigeAufnahme true 2010 2027 true false = true := by decide
 
 /-- Befund: Wer das 17. Lebensjahr im Aufnahmejahr noch nicht vollendet (Aufnahmejahr vor Geburtsjahr plus 17), wird nie
-    aufgenommen, was immer sonst erfüllt ist. -/
+    aufgenommen, was immer sonst erfüllt ist. *Ausgewiesen:* entfaltet die Definition. -/
 theorem berufstaetige_zu_jung (g a : Nat) (h : a < g + 17) (e b : Bool) :
     berufstaetigeAufnahme e g a b b = false := by
   simp [berufstaetigeAufnahme, Nat.not_le.mpr h]

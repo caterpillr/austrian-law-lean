@@ -42,11 +42,13 @@ im Einzelnen gilt.
 
 **Annahmen:** (1) „mindestens zwei halben Schultagen in der Woche“ ist als Zahl der halben Schultage gelesen, die an den Tagen der Woche anfallen. (2)
 Die Stundenrechnung ist `10 · tatsächlich ≥ 9 · vorgesehen` (Fehlbetrag höchstens ein Zehntel, ohne Rundung); wie das Gesetz mit
-einem Zehntel, das keine ganze Stunde ist, umgeht, sagt es nicht.
+einem Zehntel, das keine ganze Stunde ist, umgeht, sagt es nicht. (3) § 49 Abs 4 gilt nach seinem Wortlaut für den Fall einer Unterbrechung des Lehrganges an einer
+lehrgangsmäßigen Berufsschule; `stundenZulaessig` rechnet nur die Grenze und prüft die Unterbrechung und die Schulform nicht. Wer sie auf eine ganzjährige oder
+saisonmäßige Berufsschule anwendet, wendet sie über den Wortlaut hinaus an.
 
 ## Nicht modelliert
 
-* Die Verteilung auf vorhergehende Schulstufen (Abs 2 lit b zweiter Halbsatz), der blockmäßige Unterricht (Abs 3), die Dauer des
+* Ob eine Unterbrechung vorliegt und ob die Schule lehrgangsmäßig ist (Abs 4), die Verteilung auf vorhergehende Schulstufen (Abs 2 lit b zweiter Halbsatz), der blockmäßige Unterricht (Abs 3), die Dauer des
   Lehrverhältnisses selbst (Berufsausbildungsgesetz), die Klassenzahl je Schulstufe (§ 48 Abs 1: soweit die Schülerzahl es zulässt).
 
 Keine Rechtsauskunft. Siehe README.
@@ -63,7 +65,8 @@ def ganzjaehrigZulaessig (volleTage halbeTage : Nat) : Bool := decide (1 ≤ vol
 def lehrgangZulaessig (halbjahresStufe : Bool) (wochen : Nat) : Bool :=
   if halbjahresStufe then decide (4 ≤ wochen) else decide (8 ≤ wochen)
 
-/-- § 49 Abs 4: Darf die Zahl der tatsächlich erteilten Unterrichtsstunden die vorgesehene um nicht mehr als ein Zehntel unterschreiten? -/
+/-- § 49 Abs 4: Darf die Zahl der tatsächlich erteilten Unterrichtsstunden die vorgesehene um nicht mehr als ein Zehntel unterschreiten? Das Gesetz sagt das für den
+    Fall einer Unterbrechung des Lehrganges an einer lehrgangsmäßigen Berufsschule; die Funktion rechnet nur die Grenze (Annahme 3). -/
 def stundenZulaessig (vorgesehen tatsaechlich : Nat) : Bool := decide (9 * vorgesehen ≤ 10 * tatsaechlich)
 
 /-- Befund (beidseitig): Ein voller Schultag genügt; zwei halbe auch; ein halber allein nicht. Acht Wochen sind in der Regel genug,

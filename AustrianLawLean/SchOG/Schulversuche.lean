@@ -66,7 +66,7 @@ open AustrianLawLean.SchOG.Mindestzahlen (zweiDrittel)
 def hoechstdauer (schulstufen : Nat) (verlaengert : Bool) : Nat :=
   2 * schulstufen + 2 + (if verlaengert then 2 else 0)
 
-/-- Befund: Die Verlängerung erhöht die Höchstdauer genau um zwei Schuljahre. -/
+/-- Befund: Die Verlängerung erhöht die Höchstdauer genau um zwei Schuljahre. *Ausgewiesen:* entfaltet die Definition. -/
 theorem hoechstdauer_formel (n : Nat) :
     hoechstdauer n false = 2 * n + 2 ∧ hoechstdauer n true = hoechstdauer n false + 2 := by
   simp [hoechstdauer]

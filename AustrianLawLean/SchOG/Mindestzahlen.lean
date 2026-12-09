@@ -47,8 +47,8 @@ Zeugnissen von Privatschulen; VwGH Ro 2024/15/0019 (2. 9. 2026) betrifft die Ums
 ## Befunde
 
 * **Ab 15, in Notfällen ab 12 (`tagesbetreuung_grenze`):** 14 angemeldete Schüler lösen die Pflicht nach § 8d Abs 3 nicht aus,
-  15 jedenfalls; 12 bis 14 nur, wenn sonst keine schulische Tagesbetreuung zustande käme. Unter 12 gibt es nach dieser Regel
-  keine Pflicht.
+  15 jedenfalls; 12 bis 14 nur, wenn sonst keine schulische Tagesbetreuung zustande käme (Lesart, siehe Annahme 1: Die 12 gilt hier für jede Führung). Unter 12 gibt es nach dieser Regel
+  keine Pflicht. Da § 8d Abs 3 eine Grundsatzbestimmung ist, gilt für die einzelne Schule das Ausführungsgesetz des Landes (nicht modelliert).
 * **Zwei Drittel sind „aufgerundet“ (`zweidrittel_grenze`):** Bei 20 betroffenen Schülern genügen 14 zustimmende
   Erziehungsberechtigte (14 sind mehr als 13,3), 13 genügen nicht.
 * **Die Frist für Sprachförderkonzepte war 2026 länger (`konzept_2026_laenger`):** Für das Schuljahr 2026/27 gilt nach § 130e der
@@ -61,7 +61,7 @@ Zeugnissen von Privatschulen; VwGH Ro 2024/15/0019 (2. 9. 2026) betrifft die Ums
 **Annahmen:** (1) § 8d Abs 3 wird als Mindestzahl „jedenfalls“ verstanden: ab 15 immer, ab 12 bei sonstigem Nichtzustandekommen;
 unterhalb gibt es keine Pflicht aus dieser Regel (der Ausgang `nichtAusDieserRegel` heißt nicht „verboten“). Ob die Zahl 12 nur
 für die schulartenübergreifende Führung gilt (Wortlaut „auch bei schulartenübergreifender Führung“), ist als Lesart
-offen. (2) „Zu geringe Schülerzahl“ in § 8h Abs 2 wird als „unter acht“ gelesen; das Gesetz sagt nur „jedenfalls ab acht“.
+offen; das Modell wendet sie auf jede Führung an und entscheidet die Frage nicht. (2) „Zu geringe Schülerzahl“ in § 8h Abs 2 wird als „unter acht“ gelesen; das Gesetz sagt nur „jedenfalls ab acht“.
 (3) „Zwei Drittel“ heißt `2 · gesamt ≤ 3 · zustimmende` (mindestens). (4) Das Sprachförderkonzept wird nach der Kalenderjahr-
 Regel gerechnet: das vorangehende Schuljahr des Schuljahres, das im September `jahr` beginnt, enthält den 31. März `jahr`;
 die Zählweise der Tage ist nicht geregelt, die Frist wird als Datum geprüft. Für Schuljahre vor 2026/27 ist die Frist nicht

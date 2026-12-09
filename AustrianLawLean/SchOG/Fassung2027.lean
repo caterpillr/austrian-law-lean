@@ -63,10 +63,12 @@ Abs 52), nicht das Schuljahr; für klassenweise aufsteigendes Inkrafttreten (§ 
 
 ## Nicht modelliert
 
-* § 39 Abs 1 (Lehrplan der AHS): Die geltende Fassung (`NOR40279922`) und die Fassung ab 1. September 2027 (`NOR40279923`) unterscheiden sich in der
-  Aufzählung der Pflichtgegenstände; nach § 131 Abs 53 Z 2 (BGBl. I Nr. 76/2026) tritt eine Änderung des Abs 1 klassenweise aufsteigend in Kraft (5.
-  Klassen am 1. September 2027, 6. Klassen am 1. September 2028, weitere jeweils am 1. September der Folgejahre). Die Pflichtgegenstände sind kein
-  Gegenstand des Pakets.
+* § 39 (Lehrplan der AHS): Die geltende Fassung (`NOR40279922`) und die Fassung ab 1. September 2027 (`NOR40279923`) unterscheiden sich (a) in der
+  Aufzählung der Pflichtgegenstände in Abs 1 und (b) in Abs 5: Der Verweis auf das Werkschulheim lautet ab 2027 „§ 37 Abs. 2“ statt „§ 37 Abs. 6“ (Wortlaut,
+  nicht modelliert). Für Abs 1 gilt nach § 131 Abs 53 (BGBl. I Nr. 76/2026) ein gestaffeltes Inkrafttreten: die Fassung der Z 1 mit Ablauf des Tages der
+  Kundmachung, die der Z 2 klassenweise aufsteigend (5. Klassen am 1. September 2027, 6. Klassen am 1. September 2028, weitere jeweils am
+  1. September der Folgejahre), die der Z 3 am 1. September 2027. Welche Zeile der RIS-Fassung ab 1. September 2027 welcher Z entspricht, ist nicht
+  untersucht. Die Pflichtgegenstände sind kein Gegenstand des Pakets.
 * § 35 Abs 4, § 40 Abs 6 und § 45 Abs 2 in der Fassung ab 2027 nur insoweit, als sie den Wegfall des Aufbaugymnasiums nachvollziehen (Bezeichnungen,
   Aufnahme nach § 40 Abs 6 Satz 1), die Übergangsregeln für Schüler, die am 1. September 2027 im Aufbaugymnasium sind (keine gefunden).
 
@@ -77,7 +79,8 @@ namespace AustrianLawLean.SchOG.Fassung2027
 
 open AustrianLawLean.Grundlagen
 
-/-- Die Fassung der Sonderformen der AHS: bis 31. August 2027 oder ab 1. September 2027 (§ 131 Abs 52 Z 4). -/
+/-- Die Fassung der Sonderformen der AHS: bis 31. August 2027 oder ab 1. September 2027 (§ 131 Abs 52 Z 4: §§ 35 Abs 4, 37, 39 Abs 5, 40 Abs 6, 45 Abs 2). Für die
+    Semestrierung gilt der 1. August 2027 (§ 131 Abs 52 Z 3, § 6 Abs 2 bis 2b; `semestrierungsfrist`), nicht diese Grenze. -/
 inductive Fassung where
   | bis2027
   | ab2027

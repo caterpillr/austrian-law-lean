@@ -21,13 +21,13 @@ Tagesbetreuung führen? Und ab wann wird Jonas zur Studienberechtigungsprüfung 
 
 ## Was der Fall zeigt
 
-* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung. Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
+* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung (*Lesart:* Der Wortlaut setzt für das höhere und das niedrigere Leistungsniveau dieselbe Schwelle an; das Modell rechnet mit der Note allein und lässt das Leistungsniveau außer Acht, der Fall nennt es nicht). Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
   (§ 40 Abs 2 und 3 SchOG). Mit „Gut“ in Mathematik und besuchtem Französisch wäre Mia berechtigt.
 * **Aufnahme in die 1. Klasse (`noah_aufnahme`):** Mit „Befriedigend“ in Mathematik gibt es die Aufnahme ohne Prüfung nur mit der Feststellung der Schulkonferenz (§ 40 Abs 1); ohne sie die Aufnahmsprüfung.
 * **Ablehnung (`ablehnung`):** Die Aufnahme darf nur aus den Gründen des § 4 Abs 2 abgelehnt werden: Aufnahmsbedingungen nicht erfüllt, Schulsprengel nicht angehörig oder Überfüllung bei einer Schule ohne Sprengel. Hier ist es die Überfüllung; hätte die
   AHS einen Sprengel, in dem die Kinder wohnen, wäre die Ablehnung wegen Überfüllung nicht zulässig (Lage zum Sprengel ist Landesrecht und nur Eingabe).
-* **Tagesbetreuung (`tagesbetreuung`):** 14 Anmeldungen führen nur bei sonstigem Nichtzustandekommen zu der Pflicht, 15 immer (§ 8d Abs 3; Grundsatzbestimmung).
-* **Studienberechtigungsprüfung (`jonas`):** Zulassung ab dem 20. Geburtstag (12. Dezember 2026, Lesart des § 903 ABGB), ein Tag davor noch nicht; zwei Pflicht- und zwei Wahlfächer sind zulässig, vier Pflichtfächer nicht (§ 8c Abs 2 und 3).
+* **Tagesbetreuung (`tagesbetreuung`):** 14 Anmeldungen führen nur bei sonstigem Nichtzustandekommen zu der Pflicht, 15 immer (§ 8d Abs 3). *Lesart:* Das Modell wendet die 12 auf jede Führung an; der Wortlaut nennt sie „auch bei schulartenübergreifender Führung“, ob sie nur dafür gilt, ist offen. Die Bestimmung ist eine Grundsatzbestimmung: Was an der einzelnen Volksschule gilt, regelt das Ausführungsgesetz des Landes (nicht modelliert).
+* **Studienberechtigungsprüfung (`jonas`):** Zulassung ab dem 20. Geburtstag (12. Dezember 2026, Lesart: Nach § 903 Satz 1 ABGB gilt das 20. Lebensjahr mit Beginn des Geburtstags als vollendet; das SchOG sagt dazu nichts), ein Tag davor noch nicht; zwei Pflicht- und zwei Wahlfächer sind zulässig, vier Pflichtfächer nicht (§ 8c Abs 2 und 3).
 
 ## Verwendete Normen
 

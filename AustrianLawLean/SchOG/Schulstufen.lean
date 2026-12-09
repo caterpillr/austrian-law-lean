@@ -64,11 +64,12 @@ Landes-Ausführungsgesetze sind nicht modelliert.
 * **Primar endet mit der 4. Schulstufe (`primar_gdw_bis_vierte_stufe`):** Nach dem Modell ist eine Schulart genau
   dann Primarschule (§ 3 Abs 3), wenn ihre letzte Schulstufe höchstens die 4. ist; die Einteilung nach Bildungshöhe
   und die Schulstufenzahlen der §§ 11 bis 66 passen zusammen.
-* **Pflichtschulen enden mit der 9. Schulstufe (`pflichtschule_endet_spaetestens_neunte`):** Die
+* **Allgemeinbildende Pflichtschulen enden mit der 9. Schulstufe (`pflichtschule_endet_spaetestens_neunte`):** Die
   allgemeinbildenden Pflichtschulen des Modells reichen von der 1. bis höchstens zur 9. Schulstufe. Der Weg
   Grundschule, Mittelschule, Polytechnische Schule umfasst genau neun Schulstufen (`pflichtschulweg_neun_stufen`),
   so viele Schuljahre wie die allgemeine Schulpflicht dauert (`SchPflG.Schulpflicht`, § 3 SchPflG).
-* **Alle weiterführenden Schulen schließen an die 4. oder 8. Schulstufe an (`anschluss_vierte_oder_achte`).**
+* **Alle weiterführenden Schularten mit festem Stufenband schließen an die 4. oder 8. Schulstufe an (`anschluss_vierte_oder_achte`):** Die Berufsschule hat im
+  Modell kein festes Stufenband (ihre Dauer hängt am Lehrverhältnis, § 48 Abs 1) und ist von dem Satz nicht erfasst.
 
 **Annahmen:** Die Vorschulstufe zählt nicht als Schulstufe (`§ 11 Abs 2`: sie umfasst bei Bedarf die Vorschulstufe
 und „jedenfalls“ die 1. und 2. Schulstufe). Die Oberstufe der Volksschule gibt es nur „bei Bedarf“ (§ 11 Abs 1 Z 2);
@@ -78,7 +79,9 @@ das Modell führt sie als Schulart, sagt aber nicht, wo sie geführt wird.
 
 * Sonderschulen (§§ 22 ff), Sonderformen und Übergangsstufen (§ 35 Abs 2 Satz 2, § 37), die Dauer der
   Berufsschule (§ 48 Abs 1: so viele Schulstufen wie die Dauer des Lehrverhältnisses; `berufsschuleStufenzahl`
-  ist nur die Weitergabe der Eingabe), Aufbaulehrgänge, Kollegs und Schulen für Berufstätige (§ 66 Abs 3), Modulform.
+  ist nur die Weitergabe der Eingabe), Aufbaulehrgänge, Kollegs und Schulen für Berufstätige (§ 66 Abs 3), Modulform. Die Ausnahme in § 53 Abs 3
+  („Die Bestimmung des Abs. 1 gilt nicht für die in den folgenden Bestimmungen vorgesehenen Sonderformen sowie für die Fachschulen für Sozialberufe“):
+  `bmsStufenband` rechnet die Regel des Abs 1 für die Art der Schule, die Sonderformen und die Fachschulen für Sozialberufe nicht.
 * Die Zahl der Klassen je Schulstufe (§ 11 Abs 5, § 21d Abs 2, § 35 Abs 3: „Jeder Schulstufe hat eine Klasse zu
   entsprechen“, bei geringer Schülerzahl Zusammenfassung); sie hängt am Ermessen der Behörde.
 
@@ -181,8 +184,8 @@ theorem pflichtschulweg_neun_stufen :
     stufenband .grundschule = some (1, 4) ∧ stufenband .mittelschule = some (5, 8) ∧
     stufenband .polytechnischeSchule = some (9, 9) := by decide
 
-/-- Befund: Jede weiterführende Schulart mit festem Stufenband beginnt mit der 5. oder der 9. Schulstufe, also nach
-    der 4. oder der 8. (die Grundschule beginnt mit der 1.). -/
+/-- Befund: Jede Schulart des Moduls mit festem Stufenband (also nicht die Berufsschule) beginnt mit der 1., der 5. oder der 9. Schulstufe, also (außer der
+    Grundschule) nach der 4. oder der 8. -/
 theorem anschluss_vierte_oder_achte :
     alle.all (fun a => match stufenband a with
       | some (von, _) => decide (a = .grundschule ∨ von = 5 ∨ von = 9)

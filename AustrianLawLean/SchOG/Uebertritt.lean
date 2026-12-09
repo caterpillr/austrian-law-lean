@@ -5,7 +5,7 @@ import AustrianLawLean.SchOG.Zugang
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026 (CC BY 4.0). Schulorganisationsgesetz (SchOG, Gesetzesnummer
 10009265): § 40 (`NOR40247631`; ab 1. September 2027 `NOR40275493`, Abs 2 und 3 unverändert, siehe `SchOG.Fassung2027`), § 55
-(`NOR40212173`).
+(`NOR40212173`), § 58 (`NOR12126518`, nur Abs 3a, siehe Annahme 3a).
 
 Zitate:
 * **§ 40 Abs 2 SchOG:** „Eine Schülerin oder ein Schüler der Mittelschule, die oder der 1. die 1. Klasse erfolgreich
@@ -64,7 +64,10 @@ relevanten Fächer liefert der Aufrufer: Bei der 1. Klasse (Abs 2 Z 1) Deutsch, 
 leistungsdifferenzierten Pflichtgegenstände (6. bis 8. Schulstufe: Deutsch, Mathematik, Lebende Fremdsprache). (3) Ein
 „Standard AHS“-Beurteilung genügt nach dem Wortlaut unabhängig von der Note (§ 55 Abs 1a); dass der erfolgreiche Abschluss
 der 8. Schulstufe zugleich verlangt wird, schließt „Nicht genügend“ im Regelfall aus (Ausnahmen nach dem
-Schulunterrichtsgesetz sind nicht modelliert). (4) Eine Aufnahmsprüfung aus der 8. Stufe der Volksschule hat keine
+Schulunterrichtsgesetz sind nicht modelliert). (3a) § 55 Abs 1a gilt für die „mindestens dreijährige“ BMS; für eine ein- oder zweijährige BMS gibt `bmsUebertritt` nur
+`berechtigt` aus, weil Abs 1a nichts verlangt. Andere Aufnahmebedingungen in den Bestimmungen über die einzelnen BMS (etwa die Eignungsprüfung an
+kunstgewerblichen Fachschulen nach § 58 Abs 3a: „An den kunstgewerblichen Fachschulen ist durch eine Eignungsprüfung festzustellen, ob der
+Aufnahmsbewerber den Anforderungen der zu vermittelnden Berufsausbildung in künstlerischer Hinsicht entspricht“) sind nicht modelliert. (4) Eine Aufnahmsprüfung aus der 8. Stufe der Volksschule hat keine
 Fächerliste (`aufnahmsprueungAllgemein`).
 
 ## Nicht modelliert
@@ -72,7 +75,7 @@ Fächerliste (`aufnahmsprueungAllgemein`).
 * Die Aufnahmsprüfung selbst, Wiederholung und Zeitpunkt (Schulunterrichtsgesetz), die Ausnahme für Schüler mit
   sonderpädagogischem Förderbedarf (§ 40 Abs 2 und 3 enthalten sie nicht in dieser Form, nur Abs 2 letzter Satz), die
   Sonderformen (§ 40 Abs 6), Schüler der Sonderschule, ausländische Zeugnisse, die Aufnahme in mindestens dreijährige
-  BMS bei Aufstieg aus einer anderen Schulart (z. B. AHS-Unterstufe).
+  BMS bei Aufstieg aus einer anderen Schulart (z. B. AHS-Unterstufe), die Eignungsprüfung der kunstgewerblichen Fachschulen (§ 58 Abs 3a).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -251,7 +254,8 @@ theorem bms_niveau_grenze :
       .aufnahmsprueung ["Mathematik"] := by decide
 
 /-- Befund: Herkunft und Dauer: Aus der 8. Stufe der Volksschule immer Aufnahmsprüfung (bei mindestens dreijähriger BMS), nach
-    der 1. Klasse einer BMS oder der Polytechnischen Schule nie; eine ein- oder zweijährige BMS verlangt nur den Abschluss. -/
+    der 1. Klasse einer BMS oder der Polytechnischen Schule nie; eine ein- oder zweijährige BMS verlangt nach § 55 Abs 1a nur den Abschluss
+    (andere Aufnahmebedingungen, etwa § 58 Abs 3a, sind nicht modelliert, Annahme 3a). -/
 theorem bms_herkunft :
     bmsUebertritt 3 .volksschule8 true [] = .aufnahmsprueungAllgemein ∧
     bmsUebertritt 3 .bmsErsteKlasseOderPolytechnischeSchule true [] = .berechtigt ∧
