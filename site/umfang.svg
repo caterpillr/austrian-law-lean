@@ -71,7 +71,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="82.8" y="611.2" width="19.5" height="18.4" fill="var(--zelle)"><title>Ziviltechnikergesetz 2019 (125 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="629.6" width="19.5" height="18.2" fill="var(--zelle)"><title>Vermögensrechtliche Beziehungen – Regelung (BRD) (124 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="684.0" width="19.5" height="18.1" fill="var(--zelle)"><title>Europa-Abkommen zur Gründung einer Assoziation EG - Algerien (123 Dokumente)</title></rect>
-<rect class="k" x="82.8" y="702.1" width="19.5" height="17.9" fill="var(--zelle)"><title>Schulorganisationsgesetz (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="115.9" width="17.7" height="19.8" fill="var(--zelle)"><title>Zivilflugplatz-Verordnung (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="135.6" width="17.7" height="19.8" fill="var(--zelle)"><title>Bäderhygieneverordnung 2012 (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="155.4" width="17.7" height="19.6" fill="var(--zelle)"><title>Land- und Forstarbeiter-Dienstrechtsgesetz (121 Dokumente)</title></rect>
@@ -1191,6 +1190,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="592.7" width="19.5" height="18.5" fill="#84bd8a"><title>ZaDiG 2018: 9 von 126 Dokumenten im Modell (7%); Zahlungsdienstegesetz 2018</title></rect>
 <rect class="m" x="82.8" y="647.8" width="19.5" height="18.2" fill="#7bb682"><title>WAG: 14 von 124 Dokumenten im Modell (11%); Wertpapieraufsichtsgesetz 2018</title></rect>
 <rect class="m" x="82.8" y="666.0" width="19.5" height="18.1" fill="#91c796"><title>ASGG: 3 von 123 Dokumenten im Modell (2%); Arbeits- und Sozialgerichtsgesetz</title></rect>
+<rect class="m" x="82.8" y="702.1" width="19.5" height="17.9" fill="#5a9e65"><title>SchOG: 44 von 122 Dokumenten im Modell (36%); Schulorganisationsgesetz</title></rect>
 <rect class="m" x="102.4" y="175.0" width="17.7" height="19.4" fill="#7fba86"><title>EheG: 11 von 120 Dokumenten im Modell (9%); Ehegesetz</title></rect>
 <rect class="m" x="102.4" y="194.4" width="17.7" height="19.3" fill="#85be8a"><title>FLAG 1967: 8 von 119 Dokumenten im Modell (7%); Familienlastenausgleichsgesetz 1967</title></rect>
 <rect class="m" x="102.4" y="213.7" width="17.7" height="19.3" fill="#72af7a"><title>KartG: 20 von 119 Dokumenten im Modell (17%); Kartellgesetz 2005</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 586 von 269 513 Dokumenten (1.33%) in 533 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 630 von 269 513 Dokumenten (1.35%) in 534 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

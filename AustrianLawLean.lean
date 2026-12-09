@@ -1130,3 +1130,16 @@ import AustrianLawLean.PStG.Eheschliessung
 import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
+import AustrianLawLean.Faelle.Schulorganisation
+import AustrianLawLean.Fragen.Schulorganisation
+import AustrianLawLean.SchOG.Berufsschule
+import AustrianLawLean.SchOG.Erwachsene
+import AustrianLawLean.SchOG.Fassung2027
+import AustrianLawLean.SchOG.Festlegung
+import AustrianLawLean.SchOG.Grundsatz
+import AustrianLawLean.SchOG.Mindestzahlen
+import AustrianLawLean.SchOG.Schulgeld
+import AustrianLawLean.SchOG.Schulstufen
+import AustrianLawLean.SchOG.Schulversuche
+import AustrianLawLean.SchOG.Uebertritt
+import AustrianLawLean.SchOG.Zugang
