@@ -392,7 +392,8 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Grundlagen/Lebensalter.lean"
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
     },
     {
