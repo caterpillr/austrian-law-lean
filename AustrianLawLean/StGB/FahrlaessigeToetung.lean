@@ -64,7 +64,7 @@ zumindest zwei Personen – zu Tode kommen.“
 
 Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §80“ (78 Treffer), „StGB §81“ (130), „StGB §6 Abs3“
 (3), „StGB §81 Abs3“ (1; nur ein Rechtssatz des LG Klagenfurt von 2006 zu § 88 und dem alten § 81 Abs 1 Z 2),
-„StGB §80 Abs2“ (0). Rechtssätze und, wo genannt, Entscheidungstexte im RIS selbst gelesen.
+„StGB §80 Abs2“ (0); Volltextsuche nach „größere Zahl von Menschen“ (Issue #101). Rechtssätze und, wo genannt, Entscheidungstexte im RIS selbst gelesen.
 
 * **Objektive Sorgfaltswidrigkeit und erlaubtes Risiko (OGH RS0114575, `ECLI:AT:OGH0002:2000:RS0114575`;
   11 Os 57/00, 1. 8. 2000, und 12 Os 99/07m, 27. 9. 2007):** „Nach herrschender Lehre und Rechtsprechung ist das
@@ -118,6 +118,30 @@ Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §80“ (78 Treffer)
   bildet § 177 StGB nicht ab; es hält nur fest, dass der Rechtssatz für die alte Fassung (`Fassung.bis2015`) ein
   anderes Konkurrenzverhältnis beschrieb als die Entscheidung von 2024 für die neue (`Fassung.ab2016`).
 
+* **„Größere Zahl von Menschen“ im StGB, Richtwert etwa zehn (OGH RS0066542,
+  `ECLI:AT:OGH0002:1978:RS0066542`; Rechtssatz zu 10 Os 99/78, 19. 7. 1978; Normen dort § 169 StGB, § 280 StGB,
+  LMG; Issue #101, teilweise):** „Eine stringente ziffernmäßige Abgrenzung des Begriffs der „größeren Zahl“ (zum
+  Beispiel zehn) ist bedenklich, weil der Gesetzgeber selbst eine bestimmte Zahl hätte angeben können.“ Die
+  Beisätze nennen für andere Tatbestände: § 177 Abs 2 StGB, „größere Zahl bejaht bei neun“ (12 Os 42/80,
+  28. 4. 1980, T1); § 280 Abs 1 StGB, „Rechtsbelehrung wonach eine Anzahl von etwa zehn Menschen jedenfalls als
+  „größere Zahl“ anzusehen sei gebilligt“ (9 Os 201/82, 8. 3. 1983, T2; ebenso 12 Os 99/83: „Nicht erst ab
+  zwanzig Personen“, T3); „Die Zahl zehn kann insoweit nur als Richtwert verstanden werden.“ (14 Os 95/89, T5;
+  ebenso 14 Os 23/97, 13 Os 96/97 zu § 12 Abs 3 Z 2 SGG mit „unter Umständen genügen 8 bis 9 Personen“, T7); § 278a StGB: „ab einem
+  Richtwert von etwa zehn Personen“ (15 Os 116/08k, T9). Im Entscheidungstext 11 Os 89/21d (14. 9. 2021, Rn 6,
+  `JJT_20210914_OGH0002_0110OS00089_21D0000_000`; Gemeingefährdung nach § 176 StGB, Massenkarambolage auf der
+  Autobahn) heißt es: „[…] dass zwar in der Regel eine „größere Zahl von Menschen“ bei etwa zehn Personen
+  angenommen wird, aber mit Blick auf die Intensität der Gefahr (den Wahrscheinlichkeitsgrad sowie die Schwere der
+  drohenden Verletzung) – wie hier – eine niedrigere Zahl für die Annahme einer Gemeingefahr ausreichen kann“.
+  Zu § 155 StGB (Sachwucher, gleiche Wendung „größere Zahl von Menschen“ und gleicher Strafrahmen sechs Monate bis
+  fünf Jahre): „[…] wenn eine größere Zahl von Menschen, somit zumindest zehn Personen, eine schwere Schädigung
+  erleidet“ (OGH RS0129650, `ECLI:AT:OGH0002:2014:RS0129650`; 12 Os 87/14g, 25. 9. 2014). **Keine dieser
+  Entscheidungen betrifft § 80 Abs 2 oder § 81 Abs 3 StGB;** der OGH sagt nicht, dass die Auslegung auf diese
+  Bestimmungen zu übertragen ist. Die Übertragung des Richtwerts „etwa zehn“ auf § 81 Abs 3 ist daher eine
+  **Analogie** (gleiche Wendung im selben Gesetz); eine Entscheidung zur fahrlässigen Tötung wurde nicht gefunden.
+  Das Modell nimmt keinen Richtwert auf (`groessereZahl` bleibt Parameter): nach den Entscheidungen ist die Zahl
+  weder starr noch eindeutig bestimmt (8 bis 9 können genügen, die Intensität der Gefahr zählt mit), und eine
+  feste Schwelle würde mehr behaupten, als der OGH zu § 81 Abs 3 gesagt hat.
+
 ## Spannungen
 
 Keine. Die Entscheidungen oben konkretisieren die unbestimmten Begriffe „grob fahrlässig“ und „herbeiführen“
@@ -153,13 +177,15 @@ Urteil (AGENTS.md 4.8).
   Fahrlässigkeitsdelikten nicht strafbar, siehe `StGB.AllgemeinerTeil.kein_versuch_bei_fahrlaessigkeit`).
 * Kausalität, objektive Zurechnung und Risikozusammenhang (Parameter `zurechenbar`), die Beurteilung der
   Sorgfaltswidrigkeit, der Vorhersehbarkeit und der Befähigung (Parameter), die Zahl der Menschen, die eine
-  „größere Zahl“ ausmacht (RIS-Abfrage ohne Rechtssatz; Wertung, Parameter `groessereZahl`). Die Erläuterungen
+  „größere Zahl“ ausmacht (kein Rechtssatz zu § 81 Abs 3; Richtwert etwa zehn nur aus Entscheidungen zu anderen
+  Tatbeständen, siehe Rechtsprechung oben; Wertung, Parameter `groessereZahl`). Die Erläuterungen
   der Regierungsvorlage (689 BlgNR XXV. GP, zu Artikel 1 (Änderung des Strafgesetzbuches), S. 6 von 53) sagen nur: „[…] jedoch erscheint
   eine derart hohe Strafdrohung nur im Falle der Tötung/Verletzung einer größeren Zahl von Menschen
   gerechtfertigt.“ Eine Zahl nennen sie für § 81 Abs 3 nicht; einen Richtwert „etwa 10“ nennen sie nur bei anderen
   Tatbeständen (§ 107c; bei § 283 „ab etwa zehn Personen“ für die einfache Öffentlichkeit) und für die
   Scheinanmeldungen in § 153d StGB („Für die ‚größere Zahl‘ ist wie im Fall des § 153e Abs. 1 Z 2 StGB von einem
-  Richtwert von zehn Personen auszugehen“), nicht für die fahrlässige Tötung (Issue 101, offen).
+  Richtwert von zehn Personen auszugehen“), nicht für die fahrlässige Tötung (Issue 101, teilweise: Rechtsprechung zu anderen Tatbeständen nennt „etwa
+  zehn“ als Richtwert, siehe Rechtsprechung oben; für § 81 Abs 3 selbst offen).
 * Der alte § 81 Abs 1 Z 3 (gefährliche Tiere) und Abs 2 (Unkenntnis der Rechtsvorschrift) nur als Parameter
   `gefaehrlichesTier`; Gemeingefährdung (§ 177), Vollrausch (§ 287), Imstichlassen eines Verletzten (§ 94),
   Beitragstäterschaft, Fahrlässigkeit mehrerer Beteiligter, Mitverschulden des Opfers (strafrechtlich
@@ -219,7 +245,9 @@ structure Sachverhalt where
   taetigkeitVorhersehbar : Bool := true
   /-- Der Rausch war für den Unfall ursächlich. Das Modell wertet das Feld nicht aus (OGH RS0092367). -/
   rauschUrsaechlich : Bool := false
-  /-- § 81 Abs 3: „größere Zahl von Menschen“ (Wertung, Parameter; setzt zumindest zwei Tote voraus). -/
+  /-- § 81 Abs 3: „größere Zahl von Menschen“ (Wertung, Parameter; setzt zumindest zwei Tote voraus).
+      Die Rechtsprechung zu derselben Wendung in anderen Tatbeständen nennt als Richtwert etwa zehn Personen,
+      der nicht starr ist (OGH RS0066542, RS0129650; für § 81 Abs 3 nur Analogie, Issue #101, teilweise). -/
   groessereZahl : Bool := false
   /-- Nur Fassung bis 2015, § 81 Abs 1 Z 1: „unter besonders gefährlichen Verhältnissen“. -/
   besondersGefaehrlich : Bool := false

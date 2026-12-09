@@ -50065,6 +50065,22 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §176",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §155",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/FahrlaessigeToetung.lean"
+      ]
     }
   ],
   "abdeckung": [
