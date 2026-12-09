@@ -31,18 +31,25 @@ Abgefragt: `ris.py judikatur "PartG 2012 §12" --gericht Vwgh` (zwei Treffer, be
 
 ## Befunde
 
-* **Der Rahmen der Geldbuße für unzulässige Spenden hat einen Mindestbetrag (`spende_rahmen_wohlgeformt`):** Anders als bei den Mängeln im Rechenschaftsbericht („bis zu € 50.000,-“) reicht die Geldbuße nach § 12 Abs 3 vom einfachen bis zum Dreifachen des erlangten Betrages; sie kann nicht unter dem erlangten Betrag liegen. Eine unzulässig angenommene Spende kostet die Partei mindestens die Spende.
-* **Eine richtig ausgewiesene kleine Spende bleibt für den Meldeverstoß folgenlos (`meldeverstoss_beispiele`):** Wer eine zu meldende Spende nicht meldet, bleibt ohne Geldbuße, wenn sie bis 2 500 Euro beträgt und im Rechenschaftsbericht richtig ausgewiesen ist; über 2 500 Euro hilft das Ausweisen nicht.
+* **Der Rahmen der Geldbuße für unzulässige Spenden hat einen Mindestbetrag (`spende_rahmen_wohlgeformt`), aber nur für die Partei, die die Spende nicht abwickelt (`geldbusse_nur_ohne_abwicklung`):** Anders als bei den Mängeln im Rechenschaftsbericht („bis zu € 50.000,-“) reicht die Geldbuße nach § 12 Abs 3 vom einfachen bis zum Dreifachen des erlangten Betrages; sie kann nicht unter dem erlangten Betrag liegen. Der Tatbestand verlangt für das Annehmen
+  nach § 6 Abs 1a, 5 oder 6 aber, dass die Spende „nicht gemäß § 6 Abs. 7 rückerstattet oder weitergeleitet“ wurde; wer fristgerecht rückerstattet oder an den Rechnungshof weiterleitet, wird nach § 12 Abs 3 nicht bestraft (§ 6 Abs 7: Weiterleitung mit sanktionsbefreiender Wirkung). Die Auslegung, dass dieses Merkmal nur zum Annehmen gehört und nicht zum Nichtausweisen oder
+  Nichtmelden, ist Lesart (Grammatik des Satzes, keine Rechtsprechung).
+* **Eine richtig ausgewiesene kleine Spende bleibt für den Meldeverstoß ohne Geldbuße (`meldeverstoss_beispiele`):** Wer eine zu meldende Spende nicht meldet, bekommt nach § 12 Abs 3 Satz 2 keine Geldbuße, wenn sie bis 2 500 Euro beträgt und im Rechenschaftsbericht richtig ausgewiesen ist; über 2 500 Euro hilft das Ausweisen nicht. Die Verwaltungsstrafe nach § 12a Abs 2 Z 1 für vorsätzliches Nichtmelden
+  (`strafe`) ist davon unberührt: Satz 2 spricht nur von der Geldbuße.
 * **Die Kürzung der Parteienförderung läuft pro Tag und ist nach 365 Tagen die ganze Förderung (`kuerzung_ganzes_jahr`, `kuerzung_mono`):** Der 365. Teil pro Tag der Verspätung, auf ganze Cent abgerundet. Eine Obergrenze nennt § 12 Abs 5 nicht; mit höchstens 365 Tagen bleibt die Kürzung unter der Förderung (`kuerzung_le`).
-* **Am 1. Jänner 2023 gilt nach dem Wortlaut keine Fassung (`luecke_am_1_1_2023`):** § 15a Abs 3 wendet die alte Fassung auf Sachverhalte „vor Inkrafttreten“ (1. Jänner 2023) an und die neue auf solche „nach 1.1. 2023“; der Sachverhalt am 1. Jänner 2023 selbst steht in keinem der beiden Sätze. Das Modell liefert dafür `ungeregelt`, nicht eine der beiden Fassungen. Praktisch liegt der Tag lange zurück; er zeigt aber, wie ein Wortlaut eine Lücke lassen kann.
-* **Die Frist für die Geldbuße läuft vom Berichtstermin, nicht von der Tat (`geldbusse_frist_beispiel`):** Wurde das verbotene Verhalten im Berichtsjahr 2026 beendet, ist der Termin der 30. September 2027 und die Geldbuße nur bis zum 30. September 2030 zulässig, unabhängig davon, wann im Jahr 2026 es geschah.
+* **§ 15a Abs 3 ordnet für den 1. Jänner 2023 keine Fassung an (`luecke_am_1_1_2023`):** § 15a Abs 3 wendet die alte Fassung auf Sachverhalte „vor Inkrafttreten“ (1. Jänner 2023, § 16 Abs 11) an und die neue auf solche „nach 1.1. 2023“; der Sachverhalt am 1. Jänner 2023 selbst steht in keinem der beiden Sätze. Das Modell liefert dafür `ungeregelt`, nicht eine der beiden Fassungen. Die neue Fassung ist am 1. Jänner 2023 in Kraft (§ 16 Abs 11), und für Verwaltungsstrafen richtet sich die Strafe nach dem Recht zur Tatzeit (§ 1 Abs 2 VStG); beides spricht dafür, dass für diesen Tag die neue Fassung gilt, ist aber nicht
+  in § 15a Abs 3 gesagt. Praktisch liegt der Tag lange zurück; er zeigt aber, wie ein Wortlaut eine Lücke lassen kann.
+* **Die Frist für die Geldbuße läuft vom Berichtstermin, nicht von der Tat (`geldbusse_frist_beispiel`):** Wurde das verbotene Verhalten im Berichtsjahr 2026 beendet, ist der Termin der 30. September 2027 und die Geldbuße nach dem Modell nur bis zum 30. September 2030 zulässig, unabhängig davon, wann im Jahr 2026 es geschah. Das ist eine Lesart:
+  § 12b Abs 2 sagt, der Lauf der Frist „beginnt mit jenem Datum“; zählt der 30. September 2027 selbst mit, endet die Frist am 29. September 2030. Das Modell rechnet wie bei einer Frist „nach“ einem Ereignis (§ 902 Abs 2 ABGB, wie `Datum.plusJahre`).
 
 ## Nicht modelliert
 
 * Die Höhe der Geldbuße im Einzelfall („je nach Schwere des Vergehens“): Ermessen des Unabhängigen Parteien-Transparenz-Senats; das Modell liefert den Rahmen. Die Strafbemessung nach § 19 VStG (§ 12a Abs 6), die Verfolgungs- und Strafbarkeitsverjährung nach § 31 VStG (§ 12b Abs 1), die Zuständigkeit (§ 11) und das Verfahren (§ 10 Abs 4 bis 8).
 * Die Geldbuße gegen nahestehende Organisationen und Gliederungen mit Rechtspersönlichkeit (§ 12 Abs 2 Satz 3, Abs 3 Satz 3): Die Höhe ist gleich, das Modell gibt keinen Adressaten an.
-* Die Voraussetzungen des Mangels („konnten diese Mängel weder durch die politische Partei noch durch die Erhebungen des Rechnungshofs beseitigt werden“, § 12 Abs 2) und der Fehlbetrag (§ 12a Abs 4 Z 1): `Delikt` nimmt den Fehlbetrag als Eingabe. Der Verfall nach § 12a Abs 2a (Wahlwerber meldet der Partei eine Spende nicht) kommt als `Delikt.verfallAbgeordneter` ohne Geldstrafe.
-* Die Frist nach § 12b Abs 2 rechnet das Modell mit `Datum.plusJahre` (Lesart); das PartG ordnet keine Berechnung an.
+* Die Voraussetzungen des Mangels („konnten diese Mängel weder durch die politische Partei noch durch die Erhebungen des Rechnungshofs beseitigt werden“, § 12 Abs 2) und der Fehlbetrag (§ 12a Abs 4 Z 1): `Delikt` nimmt den Fehlbetrag als Eingabe. Der Verfall nach § 12a Abs 2a (Abgeordneter oder Wahlwerber meldet der Partei eine Spende nicht) kommt als `Delikt.verfallAbgeordneter` ohne Geldstrafe, mit der Ausnahme des Satzes 2 (richtig und vollständig im Rechenschaftsbericht nach § 5 Abs 4a Z 3 ausgewiesen).
+  Die Umgehungsabsicht („um ... zu umgehen“, § 12a Abs 2 Z 3, Abs 3, Abs 4) steckt in der Eingabe `vorsaetzlich`; das Modell trennt Vorsatz und Absicht nicht.
+* Die Frist nach § 12b Abs 2 rechnet das Modell mit `Datum.plusJahre` (Lesart, siehe Befund); das PartG ordnet keine Berechnung an.
+* Die Registrierung der Personenkomitees beim Rechnungshof (§ 10a Abs 1) und der Widerspruch der Partei: Das Modell kennt nur die Strafe für die Unterstützung ohne vorangehende Registrierung (Abs 2); ob registriert ist, ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,8 +68,14 @@ inductive Geldbusse where
   | rahmen (mindest hoechst : Nat)
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 3 Satz 1 PartG: Geldbuße für unzulässig angenommene, nicht ausgewiesene oder nicht gemeldete Spenden: mindestens der erlangte Betrag, höchstens das Dreifache. -/
+/-- § 12 Abs 3 Satz 1 PartG: der Rahmen der Geldbuße für unzulässig angenommene, nicht ausgewiesene oder nicht gemeldete Spenden: mindestens der erlangte Betrag, höchstens das Dreifache. Für angenommene Spenden gilt er nur, wenn sie
+    nicht gemäß § 6 Abs 7 rückerstattet oder weitergeleitet wurden (`geldbusseAngenommen`). -/
 def geldbusseSpende (erlangt : Nat) : Geldbusse := .rahmen erlangt (3 * erlangt)
+
+/-- § 12 Abs 3 Satz 1 PartG für eine unter Verstoß gegen § 6 Abs 1a, 5 oder 6 angenommene Spende: eine Geldbuße gibt es nur, wenn die Spende nicht gemäß § 6 Abs 7 rückerstattet oder weitergeleitet wurde (`abgewickelt`);
+    sonst `keine` (sanktionsbefreiende Wirkung). Lesart: Das Merkmal „und nicht ... rückerstattet oder weitergeleitet“ gehört zum Annehmen, nicht zum Nichtausweisen oder Nichtmelden. -/
+def geldbusseAngenommen (erlangt : Nat) (abgewickelt : Bool) : Geldbusse :=
+  if abgewickelt then .keine else geldbusseSpende erlangt
 
 /-- § 12 Abs 3 Satz 1 und 2 PartG für den Verstoß gegen die Meldepflicht des § 6 Abs 2: keine Geldbuße, wenn die Spende im Rechenschaftsbericht richtig und vollständig ausgewiesen ist (§ 5 Abs 4a Z 3) und 2 500 Euro nicht übersteigt;
     sonst der Rahmen nach Satz 1. -/
@@ -79,7 +92,8 @@ def geldbusseVerspaetung : Geldbusse := .rahmen 0 5000000
 def geldbusseWahlwerbung (h u : Nat) : Geldbusse :=
   if u = 0 then .keine else .rahmen 0 (rahmenGeldbusse h u)
 
-/-- § 12 Abs 5 Satz 2 PartG: Die Kürzung der Auszahlung der Parteienförderung für das laufende Kalenderjahr um den 365. Teil pro Tag bis zur Übermittlung (Cent, auf ganze Cent abgerundet). -/
+/-- § 12 Abs 5 Satz 2 PartG: Die Kürzung der Auszahlung der Parteienförderung für das laufende Kalenderjahr um den 365. Teil pro Tag bis zur Übermittlung (Cent, auf ganze Cent abgerundet). Voraussetzung (nicht Teil der Funktion): Die Partei hat den
+    Bericht „auch nach Verhängung einer Geldbuße“ nach Satz 1 nicht übermittelt. Eine Obergrenze nennt das Gesetz nicht; bei mehr als 365 Tagen wäre die Kürzung größer als die Jahresförderung (`kuerzungFoerderung 100000000 366 = 100273972`). -/
 def kuerzungFoerderung (jahresfoerderung tage : Nat) : Nat := jahresfoerderung * tage / 365
 
 /-- § 12b Abs 3 PartG: Rechtskräftige Geldbußen werden von den Auszahlungen nach dem Parteien-Förderungsgesetz in Abzug gebracht: abgezogen wird höchstens die Auszahlung; der Rest der Geldbuße bleibt offen (Lesart:
@@ -87,7 +101,7 @@ def kuerzungFoerderung (jahresfoerderung tage : Nat) : Nat := jahresfoerderung *
 def abzugVonFoerderung (auszahlung geldbusse : Nat) : Nat := min auszahlung geldbusse
 
 /-- § 12b Abs 2 PartG: Letzter Tag, an dem eine Geldbuße verhängt werden darf, wenn das verbotene Verhalten im Berichtsjahr `j` beendet wurde: drei Jahre ab dem Tag, zu dem der Rechenschaftsbericht für `j` ohne Nachfrist
-    zu übermitteln ist (30. September des Folgejahres, § 5 Abs 7). Lesart: `Datum.plusJahre`. -/
+    zu übermitteln ist (30. September des Folgejahres, § 5 Abs 7). Lesart: `Datum.plusJahre` (wie eine Frist „nach“ einem Ereignis, § 902 Abs 2 ABGB); zählt der Tag selbst mit, wäre das Ende einen Tag früher (siehe Befund). -/
 def geldbusseFristEnde (berichtsjahr : Nat) : Datum := (rechenschaftsberichtFrist berichtsjahr).plusJahre 3
 
 /-- § 12b Abs 2 PartG: Die Verhängung ist zulässig, wenn der Bescheid spätestens am Fristende erlassen wird. -/
@@ -115,8 +129,9 @@ inductive Strafe where
 inductive Delikt where
   /-- § 12a Abs 2 Z 1 bis 3: Spende nicht ausgewiesen oder nicht gemeldet, weiterzuleitende Spende behalten oder Spende zerlegt (Partei, Gliederung, Wahlwerber). -/
   | spendeNichtAusgewiesenBehaltenZerlegt
-  /-- § 12a Abs 2a: ein Abgeordneter oder Wahlwerber meldet eine Spende seiner Partei nicht (kein Vorsatzerfordernis im Wortlaut). -/
-  | verfallAbgeordneter
+  /-- § 12a Abs 2a: ein Abgeordneter oder Wahlwerber meldet eine Spende seiner Partei nicht (kein Vorsatzerfordernis im Wortlaut); `richtigAusgewiesen`: die Spende ist richtig und vollständig im Rechenschaftsbericht nach § 5 Abs 4a Z 3 ausgewiesen
+      (Satz 2: dann kein Verfall). -/
+  | verfallAbgeordneter (richtigAusgewiesen : Bool)
   /-- § 12a Abs 3: ein Spender zerlegt eine Spende zur Umgehung des Spendenlimits. -/
   | spenderZerlegt
   /-- § 12a Abs 4 Z 1: unrichtiger Rechenschaftsbericht mit Umgehungsabsicht; `fehlbetrag` muss mindestens 50 000 Euro erreichen. -/
@@ -133,7 +148,7 @@ inductive Delikt where
     § 10a Abs 2 verlangen im Wortlaut keinen Vorsatz. Die Schwellen der Abs 4 Z 1 und Z 2 (Fehlbetrag mindestens 50 000 Euro, Spende über 7 500 Euro) gehören zum Tatbestand. -/
 def strafe (vorsaetzlich : Bool) : Delikt → Strafe
   | .spendeNichtAusgewiesenBehaltenZerlegt => if vorsaetzlich then .strafe 2000000 .uebererlaubterBetrag else .nichtStrafbar
-  | .verfallAbgeordneter => .strafe 0 .spendenbetrag
+  | .verfallAbgeordneter richtigAusgewiesen => if richtigAusgewiesen then .nichtStrafbar else .strafe 0 .spendenbetrag
   | .spenderZerlegt => if vorsaetzlich then .strafe 1500000 .uebererlaubterBetrag else .nichtStrafbar
   | .unrichtigerBericht fehlbetrag => if vorsaetzlich && decide (5000000 ≤ fehlbetrag) then .strafe 5000000 .keiner else .nichtStrafbar
   | .spendeUmgeleitet s => if vorsaetzlich && decide (750000 < s) then .strafe 5000000 .keiner else .nichtStrafbar
@@ -148,7 +163,7 @@ inductive Fassung where
   | bglI247_2021
   /-- Fassung BGBl. I Nr. 125/2022 (Sachverhalt nach 1. 1. 2023). -/
   | bglI125_2022
-  /-- Der Wortlaut ordnet keine Fassung an (Sachverhalt genau am 1. 1. 2023). -/
+  /-- § 15a Abs 3 ordnet keine Fassung an (Sachverhalt genau am 1. 1. 2023); die neue Fassung ist an diesem Tag in Kraft (§ 16 Abs 11), siehe Befund. -/
   | ungeregelt
   deriving DecidableEq, Repr
 
@@ -160,14 +175,19 @@ def anzuwendendeFassung (sachverhalt : Datum) : Fassung :=
 
 /-! ## Sätze -/
 
-/-- Der Rahmen der Geldbuße für unzulässige Spenden ist wohlgeformt und hat einen Mindestbetrag: Mindestbetrag der erlangte Betrag, Höchstbetrag das Dreifache; der Mindestbetrag überschreitet den Höchstbetrag nie. -/
+/-- Der Rahmen der Geldbuße für unzulässige Spenden ist wohlgeformt und hat einen Mindestbetrag: Mindestbetrag der erlangte Betrag, Höchstbetrag das Dreifache; der Mindestbetrag überschreitet den Höchstbetrag nie. (ausgewiesen: entfaltet die Definition) -/
 theorem spende_rahmen_wohlgeformt (e : Nat) :
     geldbusseSpende e = .rahmen e (3 * e) ∧ e ≤ 3 * e := by
   constructor
   · rfl
   · omega
 
-/-- Mit der Ausnahme des Abs 3 Satz 2 gibt es nur dann keine Geldbuße, wenn die Spende richtig ausgewiesen ist und 2 500 Euro nicht übersteigt; sonst gilt der volle Rahmen. -/
+/-- Wer die angenommene Spende nach § 6 Abs 7 rückerstattet oder weiterleitet, bekommt keine Geldbuße nach Abs 3; wer das unterlässt, den Rahmen vom einfachen bis zum Dreifachen des erlangten Betrages. (ausgewiesen: entfaltet die Definition) -/
+theorem geldbusse_nur_ohne_abwicklung (e : Nat) :
+    geldbusseAngenommen e true = .keine ∧ geldbusseAngenommen e false = .rahmen e (3 * e) := by
+  simp [geldbusseAngenommen, geldbusseSpende]
+
+/-- Mit der Ausnahme des Abs 3 Satz 2 gibt es nur dann keine Geldbuße, wenn die Spende richtig ausgewiesen ist und 2 500 Euro nicht übersteigt; sonst gilt der volle Rahmen. (ausgewiesen: entfaltet die Definition) -/
 theorem meldeverstoss_keine_iff (e : Nat) (a : Bool) :
     geldbusseMeldeverstoss e a = .keine ↔ a = true ∧ e ≤ 250000 := by
   unfold geldbusseMeldeverstoss geldbusseSpende
@@ -177,7 +197,7 @@ theorem meldeverstoss_keine_iff (e : Nat) (a : Bool) :
 theorem kuerzung_mono (f : Nat) {t u : Nat} (h : t ≤ u) : kuerzungFoerderung f t ≤ kuerzungFoerderung f u :=
   Nat.div_le_div_right (Nat.mul_le_mul_left f h)
 
-/-- Nach 365 Tagen ist die ganze Jahresförderung gekürzt (der 365. Teil mal 365). -/
+/-- Nach 365 Tagen ist die ganze Jahresförderung gekürzt (der 365. Teil mal 365). (ausgewiesen: entfaltet die Definition) -/
 theorem kuerzung_ganzes_jahr (f : Nat) : kuerzungFoerderung f 365 = f := by
   simp [kuerzungFoerderung]
 
@@ -187,7 +207,7 @@ theorem kuerzung_le (f t : Nat) (h : t ≤ 365) : kuerzungFoerderung f t ≤ f :
   rw [kuerzung_ganzes_jahr] at this
   exact this
 
-/-- Der Abzug von der Förderung übersteigt weder die Auszahlung noch die Geldbuße. -/
+/-- Der Abzug von der Förderung übersteigt weder die Auszahlung noch die Geldbuße. (ausgewiesen: entfaltet die Definition) -/
 theorem abzug_le (a g : Nat) : abzugVonFoerderung a g ≤ a ∧ abzugVonFoerderung a g ≤ g :=
   ⟨Nat.min_le_left a g, Nat.min_le_right a g⟩
 
@@ -197,10 +217,10 @@ theorem luecke_am_1_1_2023 :
     anzuwendendeFassung ⟨2023, 1, 2⟩ = .bglI125_2022 := by
   decide
 
-/-- Beispiele zur Geldbuße für Spenden: Eine Partei erlangt unzulässig 20 000 Euro: Geldbuße von 20 000 bis 60 000 Euro. Beim Meldeverstoß mit 2 000 Euro, richtig ausgewiesen: keine Geldbuße; mit 3 000 Euro richtig ausgewiesen: der volle Rahmen;
+/-- Beispiele zur Geldbuße für Spenden: Eine Partei erlangt unzulässig 20 000 Euro und wickelt sie nicht ab: Geldbuße von 20 000 bis 60 000 Euro; wickelt sie ab (Rückerstattung oder Weiterleitung), keine. Beim Meldeverstoß mit 2 000 Euro, richtig ausgewiesen: keine Geldbuße; mit 3 000 Euro richtig ausgewiesen: der volle Rahmen;
     mit 2 000 Euro nicht ausgewiesen: der volle Rahmen. -/
 theorem meldeverstoss_beispiele :
-    geldbusseSpende 2000000 = .rahmen 2000000 6000000 ∧
+    geldbusseSpende 2000000 = .rahmen 2000000 6000000 ∧ geldbusseAngenommen 2000000 false = .rahmen 2000000 6000000 ∧ geldbusseAngenommen 2000000 true = .keine ∧
     geldbusseMeldeverstoss 200000 true = .keine ∧
     geldbusseMeldeverstoss 300000 true = .rahmen 300000 900000 ∧
     geldbusseMeldeverstoss 200000 false = .rahmen 200000 600000 := by
@@ -225,7 +245,7 @@ theorem geldbusse_frist_beispiel :
   decide
 
 /-- Beispiele der Verwaltungsstrafen: Vorsätzliches Nichtmelden einer Spende: bis 20 000 Euro und Verfall; ohne Vorsatz nicht strafbar. Fehlbetrag 49 999 Euro: nicht strafbar (unter 50 000 Euro), 50 000 Euro: bis 50 000 Euro. Eine umgeleitete
-    Spende von 7 500 Euro: nicht strafbar (nicht „über“ 7 500 Euro), 7 501 Euro: bis 50 000 Euro. Verfall des Abgeordneten: ohne Geldstrafe, auch ohne Vorsatz. Personenkomitee ohne Registrierung mit 10 000 Euro: bis 30 000 Euro. -/
+    Spende von 7 500 Euro: nicht strafbar (nicht „über“ 7 500 Euro), 7 501 Euro: bis 50 000 Euro. Verfall des Abgeordneten: ohne Geldstrafe, auch ohne Vorsatz, außer die Spende ist richtig ausgewiesen. Personenkomitee ohne Registrierung mit 10 000 Euro: bis 30 000 Euro. -/
 theorem verwaltungsstrafen_beispiele :
     strafe true .spendeNichtAusgewiesenBehaltenZerlegt = .strafe 2000000 .uebererlaubterBetrag ∧
     strafe false .spendeNichtAusgewiesenBehaltenZerlegt = .nichtStrafbar ∧
@@ -233,7 +253,7 @@ theorem verwaltungsstrafen_beispiele :
     strafe true (.unrichtigerBericht 5000000) = .strafe 5000000 .keiner ∧
     strafe true (.spendeUmgeleitet 750000) = .nichtStrafbar ∧
     strafe true (.spendeUmgeleitet 750100) = .strafe 5000000 .keiner ∧
-    strafe false .verfallAbgeordneter = .strafe 0 .spendenbetrag ∧
+    strafe false (.verfallAbgeordneter false) = .strafe 0 .spendenbetrag ∧ strafe false (.verfallAbgeordneter true) = .nichtStrafbar ∧
     strafe false (.komiteeOhneRegistrierung 1000000) = .strafe 3000000 .keiner := by
   decide
 

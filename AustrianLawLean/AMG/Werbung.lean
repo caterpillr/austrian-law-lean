@@ -30,6 +30,8 @@ Begriff „Laienwerbung“ ist in § 50 Abs 1 geregelt (Werbung an Personen, die
 
 ## Befunde
 
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`rezeptpflichtig_nie_an_laien`, `ohne_status_keine_werbung`); die übrigen Sätze und die Beispiele zeigen mehr.
+
 * **Rezeptpflichtiges nie an Laien (`rezeptpflichtig_nie_an_laien`):** Für eine rezeptpflichtige Arzneispezialität ist Laienwerbung unzulässig, außer in einer Impfkampagne einer Gebietskörperschaft, die weiter den übrigen Regeln unterliegt.
 * **Ohne Status keine Werbung (`ohne_status_keine_werbung`):** Für Arzneispezialitäten, die keinen der fünf Status des § 50a Abs 1 haben, ist jede Werbung unzulässig, auch Fachwerbung.
 * **Die Impfkampagne ist eine enge Ausnahme (`impfkampagne_nur_fuer_rezeptpflicht`):** Sie ändert nur das Ergebnis der Z 1; ist die Spezialität auch homöopathisch registriert (Z 3), bleibt die Laienwerbung verboten.
@@ -105,12 +107,12 @@ def pruefeWerbung (s : Spezialitaet) (z : Zielgruppe) (impfkampagne : Bool) : We
         else if s.status = .registriertHomoeopathisch then .unzulaessigHomoeopathischAnLaien
         else .zulaessig
 
-/-- Befund: Für eine rezeptpflichtige Arzneispezialität mit Status ist Laienwerbung außerhalb einer Impfkampagne nie zulässig. -/
+/-- Befund: Für eine rezeptpflichtige Arzneispezialität mit Status ist Laienwerbung außerhalb einer Impfkampagne nie zulässig. (ausgewiesen: entfaltet die Definition) -/
 theorem rezeptpflichtig_nie_an_laien (s : Spezialitaet) (h : s.rezeptpflichtig = true) (hs : s.status ≠ .keinStatus) :
     pruefeWerbung s .laien false = .unzulaessigRezeptpflichtigAnLaien := by
   simp [pruefeWerbung, h, hs]
 
-/-- Befund: Ohne einen Status des § 50a Abs 1 ist jede Werbung unzulässig, an Laien wie an Fachkreise. -/
+/-- Befund: Ohne einen Status des § 50a Abs 1 ist jede Werbung unzulässig, an Laien wie an Fachkreise. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_status_keine_werbung (s : Spezialitaet) (h : s.status = .keinStatus) (z : Zielgruppe) (i : Bool) :
     pruefeWerbung s z i = .unzulaessigOhneStatus := by
   simp [pruefeWerbung, h]

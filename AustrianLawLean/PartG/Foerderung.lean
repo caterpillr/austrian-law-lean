@@ -28,12 +28,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "PartG 2012 §3" --gericht Vfgh` und `--gericht Vwgh`; `ris.py judikatur "PartFörG §1" --gericht Vwgh`.
-* **VwGH Ro 2021/03/0002** (ECLI:AT:VWGH:2022:RO2021030002.J02, zu § 3 PartG): „Nicht als Spende im Sinne des § 2 Z 5 PartG 2012 anzusehen ist jedenfalls die Parteienförderung im Sinne der Verfassungsbestimmung des § 3 PartG 2012“. Die Parteienförderung ist also nie eine Spende und fällt nicht unter die Grenzen von `PartG.Spenden`.
+* **VwGH Ro 2021/03/0002** (ECLI:AT:VWGH:2022:RO2021030002.J02, zu § 3 PartG): „Nicht als Spende im Sinne des § 2 Z 5 PartG 2012 anzusehen ist jedenfalls die Parteienförderung im Sinne der Verfassungsbestimmung des § 3 PartG 2012“. Die Förderung nach § 3 PartG ist also keine Spende und fällt nicht unter die Grenzen von `PartG.Spenden`; für andere Förderungen aus öffentlichen Mitteln enthält das PartG nach demselben Rechtssatz „keine ausdrückliche Regelung“.
 Zur Rechenregel des PartFörG wurde keine Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Die Aussetzung der Valorisierung gilt für drei Jahre und gilt auch für später (`satz_stopp`, `satz_stopp_unabhaengig_vom_index`):** Für 2026 bis 2028 bleibt der Satz des Vorjahres unverändert, gleich wie sich der Verbraucherpreisindex entwickelt. Die Fassung mit nur einem Stoppjahr (2026) hätte den Satz für 2027 mit dem Index erhöht (`stopp_fassungen_vergleich`).
+* **Die Aussetzung der Valorisierung gilt für drei Jahre (`satz_stopp`, `satz_stopp_unabhaengig_vom_index`):** Für 2026 bis 2028 bleibt der Satz des Vorjahres unverändert, gleich wie sich der Verbraucherpreisindex entwickelt. Die Fassung mit nur einem Stoppjahr (2026) hätte den Satz für 2027 mit dem Index erhöht (`stopp_fassungen_vergleich`).
+  § 5 Abs 2 Satz 2 sagt außerdem, dass die ausgesetzten Veränderungen „auch bei zukünftigen Valorisierungen außer Betracht“ bleiben (kein Nachholen). Das Modell setzt das voraus: `satzImJahr` für 2029 und später nimmt als `promille` die Indexänderung des einen Jahres, nicht die
+  aufgestaute; bewiesen ist das nicht. Auch ein Sinken des Index („vermindern“, § 5 Abs 1) kennt `promille : Nat` nicht.
 * **Der Grundbetrag geht vor dem Verhältnis der Stimmen (`summe_auszahlungen_le`):** Die Fördermittel werden zuerst durch die Grundbeträge der Parteien mit Klubstärke vermindert, der Rest nach Stimmen verteilt. Mit abgerundeten Cent wird nie mehr ausgezahlt, als das Gesetz errechnet; der Rest durch Rundung bleibt beim Bund.
 * **Eine kleine Partei kann in einem Wahljahr Förderung bekommen, ohne im Nationalrat zu sein (`kleinpartei_beispiele`):** Bei mehr als 1 vH der gültigen Stimmen (aber unter der Eintrittsschwelle von 4 % nach `NRWO.Mandatsverteilung.ueberSperrklausel`, ohne Grundmandat) erhält sie 2,5 Euro je Stimme, einmalig für das Wahljahr. Bei genau 1 vH gibt es nichts („mehr als“, `kleinpartei_schwelle`).
 * **Die Förderung aus der Europawahl ist durch die Ausgaben gedeckelt (`europa_auszahlung_le`):** Es gibt höchstens, was die Partei nachweisbar für die Wahlwerbung ausgegeben hat.
@@ -47,6 +49,7 @@ Zur Rechenregel des PartFörG wurde keine Rechtsprechung gefunden.
 ## Nicht modelliert
 
 * Die Länderförderung (§ 3 PartG: die doppelten Rahmenbeträge der Länder, Förderung durch Gemeinden) und die Valorisierung des Rahmens nach § 14 Abs 1 PartG (Index 2010): nicht belegt gefunden. § 3 PartG ist nur als Rahmenprüfung (`rahmenEingehalten`) modelliert, die Beträge sind Eingabe.
+* Dass die Förderung ein Begehren voraussetzt (§ 3 Abs 1: beim Bundeskanzleramt; `antragsfrist`, `antragsfristWahl` nennen nur die Fristen); `foerderung` und `kleinparteiFoerderung` rechnen den Anspruch, nicht die Auszahlung ohne Begehren.
 * Die Rate-Höhen (§ 1 Abs 4: der Wortlaut nennt nur die Fälligkeit), Besonderheiten der Auszahlung 2012 (§ 7 Abs 2), die Kürzung bei fehlendem Bericht (siehe `PartG.Sanktionen.kuerzungFoerderung`), die Verwendungsnachweise (§ 4) und der Wirtschaftsprüfer (§ 2 Abs 4 Satz 2).
 * Die Zahl der Wahlberechtigten und der Stimmen sind Eingaben; die Wahlergebnisse stehen in `NRWO`.
 
@@ -137,7 +140,7 @@ def rahmenEingehalten (mindest hoechst wahlberechtigte summe : Nat) : Bool :=
   decide (wahlberechtigte * mindest ≤ summe ∧ summe ≤ wahlberechtigte * hoechst)
 
 /-- § 5 PartFörG (Fassung ab 30. 7. 2026, BGBl. I Nr. 62/2026): Der Satz im Jahr `jahr`, wenn der Satz des Vorjahres `vorjahr` ist und sich der Verbraucherpreisindex gegenüber dem Vorjahr um `promille` Promille ändert; für 2026, 2027 und 2028 bleibt der Satz unverändert (Abs 2),
-    sonst steigt er um den Index (Abs 1, auf ganze Cent abgerundet). -/
+    sonst steigt er um den Index (Abs 1, auf ganze Cent abgerundet; `promille` ist die Änderung eines Jahres, ein Sinken des Index ist nicht abgebildet; die nach Abs 2 Satz 2 nicht nachzuholenden Änderungen hat der Aufrufer wegzulassen). -/
 def satzImJahr (vorjahr jahr promille : Nat) : Nat :=
   if 2026 ≤ jahr ∧ jahr ≤ 2028 then vorjahr else vorjahr * (1000 + promille) / 1000
 
@@ -199,16 +202,16 @@ theorem kleinpartei_schwelle (g : Nat) (h : g % 100 = 0) :
   simp only [kleinparteiAnspruch, decide_eq_false_iff_not, decide_eq_true_eq]
   omega
 
-/-- Die Förderung aus der Europawahl übersteigt weder den Anteil an der Gesamtsumme noch die tatsächlichen Ausgaben. -/
+/-- Die Förderung aus der Europawahl übersteigt weder den Anteil an der Gesamtsumme noch die tatsächlichen Ausgaben. (ausgewiesen: entfaltet die Definition) -/
 theorem europa_auszahlung_le (gesamt stimmen alle ausgaben : Nat) :
     europaAuszahlung gesamt stimmen alle ausgaben ≤ gesamt * stimmen / alle ∧ europaAuszahlung gesamt stimmen alle ausgaben ≤ ausgaben :=
   ⟨Nat.min_le_left _ _, Nat.min_le_right _ _⟩
 
-/-- Die Aussetzung nach § 5 Abs 2 PartFörG: Für 2026, 2027 und 2028 bleibt der Satz des Vorjahres unverändert, gleich wie sich der Index ändert. -/
+/-- Die Aussetzung nach § 5 Abs 2 PartFörG: Für 2026, 2027 und 2028 bleibt der Satz des Vorjahres unverändert, gleich wie sich der Index ändert. (ausgewiesen: entfaltet die Definition) -/
 theorem satz_stopp (v j p : Nat) (h1 : 2026 ≤ j) (h2 : j ≤ 2028) : satzImJahr v j p = v := by
   simp [satzImJahr, h1, h2]
 
-/-- Der Satz in den Stoppjahren hängt nicht vom Index ab: Zwei verschiedene Indexänderungen führen zum selben Satz. -/
+/-- Der Satz in den Stoppjahren hängt nicht vom Index ab: Zwei verschiedene Indexänderungen führen zum selben Satz. (ausgewiesen: entfaltet die Definition) -/
 theorem satz_stopp_unabhaengig_vom_index (v j p q : Nat) (h1 : 2026 ≤ j) (h2 : j ≤ 2028) :
     satzImJahr v j p = satzImJahr v j q := by
   rw [satz_stopp v j p h1 h2, satz_stopp v j q h1 h2]

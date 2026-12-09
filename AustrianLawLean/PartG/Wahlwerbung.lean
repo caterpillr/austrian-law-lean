@@ -22,7 +22,7 @@ wurde keine Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Die Staffel ist progressiv (`rahmen_mono`, `rahmen_beispiele`):** Je größer die Überschreitung, desto größer die Höchstgrenze der Geldbuße, und jeder Teil kostet mehr als der davor (25, 75, 150, 200 vH). Die Höchstgrenze bleibt aber unter dem Doppelten der Überschreitung, denn der höchste Satz ist 200 vH (`rahmen_le_doppelt`).
+* **Die Staffel ist progressiv (`rahmen_mono`, `rahmen_beispiele`):** Eine größere Überschreitung hat nie eine kleinere Höchstgrenze der Geldbuße (schwach: durch das Abrunden auf ganze Cent kann ein Cent mehr Überschreitung dieselbe Höchstgrenze ergeben), und jeder Teil kostet mehr als der davor (25, 75, 150, 200 vH). Die Höchstgrenze ist höchstens das Doppelte der Überschreitung, denn der höchste Satz ist 200 vH (`rahmen_le_doppelt`).
 * **Die Bagatelle des Wahlwerbers (`angerechnet_freibetrag`):** Für jeden Wahlwerber werden die Aufwendungen für eigene, auf seine Person abgestimmte Wahlwerbung bis zum Freibetrag (2026: 19 795 Euro) nicht angerechnet; wer mehr aufwendet, dem wird nur der Mehrbetrag angerechnet.
 * **Die Höchstsumme 2026 ist 9 234 680 Euro, nicht 7 Millionen (`hoechstsumme_2026_ueber_wortlaut`):** Der Gesetzestext nennt 7 Millionen Euro; maßgeblich ist der nach § 14 Abs 2 valorisierte Betrag (`PartG.Valorisierung`).
 
@@ -76,7 +76,7 @@ def staffel (s10 s25 s50 u : Nat) : Nat :=
 /-- § 12 Abs 4 PartG: die Höchstgrenze der Geldbuße in Cent bei Überschreitung `u` der Höchstsumme `h` (Teilbeträge, siehe Lesarten im Dateikopf). Die Grenzen 10, 25 und 50 vH rechnet das Modell von `h`. -/
 def rahmenGeldbusse (h u : Nat) : Nat := staffel (h * 10 / 100) (h * 25 / 100) (h * 50 / 100) u
 
-/-- Ohne Überschreitung keine Geldbuße (Höchstgrenze 0). -/
+/-- Ohne Überschreitung keine Geldbuße (Höchstgrenze 0). (ausgewiesen: entfaltet die Definition) -/
 theorem rahmen_null (h : Nat) : rahmenGeldbusse h 0 = 0 := by
   simp [rahmenGeldbusse, staffel]
 
@@ -109,21 +109,21 @@ theorem staffel_le_doppelt (s10 s25 s50 : Nat) (h1 : s10 ≤ s25) (h2 : s25 ≤ 
   simp only [staffel]
   omega
 
-/-- Die Höchstgrenze wächst mit der Überschreitung: Eine größere Überschreitung hat nie eine kleinere Höchstgrenze der Geldbuße. -/
+/-- Die Höchstgrenze wächst schwach mit der Überschreitung: Eine größere Überschreitung hat nie eine kleinere Höchstgrenze der Geldbuße. -/
 theorem rahmen_mono (h : Nat) {u v : Nat} (huv : u ≤ v) : rahmenGeldbusse h u ≤ rahmenGeldbusse h v :=
   staffel_mono _ _ _ huv
 
-/-- Jeder Satz der Staffel ist höchstens 200 vH: Die Höchstgrenze der Geldbuße übersteigt nie das Doppelte des Überschreitungsbetrages. -/
+/-- Jeder Satz der Staffel ist höchstens 200 vH: Die Höchstgrenze der Geldbuße übersteigt nie das Doppelte des Überschreitungsbetrages (`≤`, nicht „unter“). -/
 theorem rahmen_le_doppelt (h u : Nat) : rahmenGeldbusse h u ≤ 2 * u :=
   staffel_le_doppelt _ _ _ (by omega) (by omega) u
 
-/-- Ein Wahlwerber, der weniger als den Freibetrag aufwendet, erhöht die angerechneten Aufwendungen nicht; wer mehr aufwendet, dem wird nur der Mehrbetrag angerechnet. -/
+/-- Ein Wahlwerber, der weniger als den Freibetrag aufwendet, erhöht die angerechneten Aufwendungen nicht; wer mehr aufwendet, dem wird nur der Mehrbetrag angerechnet. (ausgewiesen: entfaltet die Definition) -/
 theorem angerechnet_freibetrag (b : Betraege) (x : Nat) :
     (x ≤ b.freibetragWahlwerber → angerechnetWahlwerber b x = 0) ∧
     (b.freibetragWahlwerber < x → angerechnetWahlwerber b x = x - b.freibetragWahlwerber) := by
   constructor <;> intro h <;> simp [angerechnetWahlwerber] <;> omega
 
-/-- Die Höchstsumme des Jahres 2026 ist 9 234 680 Euro und liegt über den 7 Millionen Euro des Gesetzestextes. -/
+/-- Die Höchstsumme des Jahres 2026 ist 9 234 680 Euro und liegt über den 7 Millionen Euro des Gesetzestextes. (ausgewiesen: Vergleich der Tabellenwerte) -/
 theorem hoechstsumme_2026_ueber_wortlaut :
     betraege2026.wahlwerbungHoechst = 923468000 ∧ wortlaut.wahlwerbungHoechst < betraege2026.wahlwerbungHoechst := by
   decide

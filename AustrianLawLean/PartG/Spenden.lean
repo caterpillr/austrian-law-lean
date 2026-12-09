@@ -30,7 +30,7 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
 
 ## Befunde
 
-* **Spenden zwischen 150 und 180 Euro sind Spenden, aber nicht meldepflichtig (`bagatell_luecke_zur_meldeschwelle`):** § 2 Z 5b lit h nimmt Einzelzuwendungen „bis zu € 150,-“ aus dem Spendenbegriff, § 14 Abs 2 nennt „§ 2 Z 5“ unter den
+* **Im Modell sind Spenden zwischen 150 und 180 Euro Spenden, aber nicht meldepflichtig; ob lit h mitwächst, ist offen (`bagatell_luecke_zur_meldeschwelle`):** § 2 Z 5b lit h nimmt Einzelzuwendungen „bis zu € 150,-“ aus dem Spendenbegriff, § 14 Abs 2 nennt „§ 2 Z 5“ unter den
   valorisierten Beträgen, doch die Verlautbarung führt dafür keine Zeile; die Meldeschwelle des § 6 Abs 2 steigt dagegen auf 180 Euro (2026). Das Modell rechnet lit h mit 150 Euro (Wortlaut); offen ist, ob lit h mitwächst.
 * **Ein Verweis in § 6 Abs 5 passt nicht zum Wortlaut von Abs 1a (`PartG.Spenden.spenderGrenze`):** Abs 5 Satz 3 nennt für „neu antretende wahlwerbende Parteien“ den „Abs. 1a dritter Satz“; die neuen Parteien stehen aber im zweiten Satz, der dritte Satz betrifft den Landtagszuschlag. Das Modell folgt dem Sinn (neu antretend: Fünffaches).
 * **Über der Gesamtgrenze und über dem Verbot: dieselbe Spende kann zweimal unzulässig sein (`abwicklung_verbot_vor_grenze`):** Abs 7 sieht für Grenzüberschreitung die Rückerstattung binnen vier Monaten vor, für Verbotsfälle die unverzügliche Weiterleitung an den Rechnungshof. Trifft beides zu, ordnet das Gesetz nicht an, was gilt; das Modell wählt die strengere Rechtsfolge (Rechnungshof). Das ist eine Lesart ohne Rechtsprechung.
@@ -42,7 +42,9 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
 * Ob eine Zuwendung Mitgliedsbeitrag, Sponsoring oder Inserat und damit keine Spende ist (§ 2 Z 5b lit a bis g, i bis l, Z 6, 7); Eingabe ist eine echte Spende.
 * Die Ausnahme der zulässigen Öffentlichkeitsarbeit von Klubs (Abs 6 Z 1 letzter Halbsatz) und die Landesgesetzgebung (Abs 10).
 * Fristberechnung der vier Monate in Abs 7: das PartG regelt die Berechnung nicht; `rueckerstattungBis` rechnet als Monatsfrist ohne Verschiebung (Lesart, wie § 902 Abs 2 ABGB).
-* Abs 8 (Weiterleitung an mildtätige Zwecke im Folgejahr), Abs 9 (Parteien ohne Rechenschaftspflicht).
+* Abs 8 (Weiterleitung an mildtätige Zwecke im Folgejahr), Abs 9 (Parteien ohne Rechenschaftspflicht); Abs 7 Satz 3 (für Parteien ohne Rechenschaftspflicht gilt die sanktionsbefreiende Wirkung der unaufgeforderten Weiterleitung bis 30. September des Folgejahres).
+* § 2 Z 5b lit j: Der Verfassungsgerichtshof hat sie mit Erkenntnis vom 6. Oktober 2026 (G 136/2025-26) aufgehoben (Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026; Spruch Z 3: die aufgehobenen Bestimmungen sind nicht mehr anzuwenden); der RIS-Text vom 7. 12. 2026
+  enthält lit j noch. Das Modell nimmt Mitgliedsbeiträge, Sponsoring usw. als Eingabe (`Spende` ist eine echte Spende), lit j berührt es nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,7 +160,7 @@ def rueckerstattungBis (erhalten : Datum) : Datum := erhalten.plusMonate 4
 /-- § 2 Z 5b lit h PartG: Einzelzuwendungen und Sachleistungen im Einzelfall im Wert von bis zu 150 Euro sind keine Spende (Wortlaut; ob der Betrag nach § 14 Abs 2 mitwächst, ist offen). -/
 def keineSpendeBagatell (betrag : Nat) : Bool := decide (betrag ≤ 15000)
 
-/-- Zulässig heißt genau: kein Verbotsgrund und keine Grenze überschritten. -/
+/-- Zulässig heißt genau: kein Verbotsgrund und keine Grenze überschritten. (ausgewiesen: entfaltet die Definition) -/
 theorem abwicklung_keine_iff (p : Pruefung) :
     abwicklung p = .keine ↔ p.verbote = [] ∧ p.ueberSpendergrenze = false ∧ p.ueberGesamtgrenze = false := by
   unfold abwicklung
@@ -166,12 +168,12 @@ theorem abwicklung_keine_iff (p : Pruefung) :
   · simp [h]
   · simp [h]
 
-/-- Ein Verbotsgrund des Abs 6 geht vor: Ist ein Verbotsgrund erfüllt, lautet die Rechtsfolge Weiterleitung an den Rechnungshof, gleichgültig, ob eine Grenze überschritten ist (Lesart). -/
+/-- Ein Verbotsgrund des Abs 6 geht vor: Ist ein Verbotsgrund erfüllt, lautet die Rechtsfolge Weiterleitung an den Rechnungshof, gleichgültig, ob eine Grenze überschritten ist (Lesart). (ausgewiesen: entfaltet die Definition) -/
 theorem abwicklung_verbot_vor_grenze (p : Pruefung) (h : p.verbote ≠ []) : abwicklung p = .anRechnungshof := by
   simp [abwicklung, h]
 
-/-- Die Verbote nach Abs 6 Z 6 bis 9 knüpfen an die einzelne Spende an, nicht an die Jahressumme: Eine anonyme Barspende von 100 Euro ist erlaubt, auch wenn der Spender im Jahr schon
-    mehr gegeben hat. Die Verbotsliste hängt von Summen nicht ab (`pruefe` setzt die Summen nur in die Grenzen ein). -/
+/-- Die Verbote nach Abs 6 Z 6 bis 9 knüpfen an die einzelne Spende an, nicht an die Jahressumme: Eine anonyme Barspende von 100 Euro ist nach Abs 6 nicht verboten, auch wenn der Spender im Jahr schon
+    mehr gegeben hat (die Spendergrenze des Abs 5 ist davon getrennt zu prüfen). Die Verbotsliste hängt von Summen nicht ab (`pruefe` setzt die Summen nur in die Grenzen ein). (ausgewiesen: entfaltet die Definition) -/
 theorem verbot_einzelfall_nicht_summe (b : Betraege) (l : Lage) (z : Bool) (s : Spende) (a a' c c' : Nat) :
     (pruefe b l z s a c).verbote = (pruefe b l z s a' c').verbote := rfl
 
@@ -181,7 +183,7 @@ theorem spendergrenze_mono (b : Betraege) (l : Lage) (z : Bool) (s : Spende) {a 
   simp only [pruefe, decide_eq_true_eq] at hu ⊢
   omega
 
-/-- Beim ersten Antreten verdoppelt sich die Gesamtgrenze (Satz 2) und verfünffacht sich die Spendergrenze (Abs 5 Satz 3). -/
+/-- Beim ersten Antreten verdoppelt sich die Gesamtgrenze (Satz 2) und verfünffacht sich die Spendergrenze (Abs 5 Satz 3, ohne Zweckwidmung für Landtagswahlen). (ausgewiesen: entfaltet die Definition) -/
 theorem erstes_antreten (b : Betraege) :
     gesamtgrenze b { erstesAntreten := true } = 2 * b.spendenGesamt ∧
     spenderGrenze b { erstesAntreten := true } false = 5 * b.spenderJahr := by
@@ -221,7 +223,7 @@ theorem abwicklung_beispiele :
     abwicklung (pruefe betraege2026 {} false { betrag := 1000, klub := true } 1000 10000000) = .anRechnungshof := by
   decide
 
-/-- Die Gesamtgrenze 2026: 989 435 Euro. Überschreitung durch die Summe 1 000 000 Euro führt zur Rückerstattung; die Grenze beim ersten Antreten ist das Doppelte (1 978 870 Euro) und lässt 1 000 000 Euro zu. -/
+/-- Die Gesamtgrenze 2026: 989 435 Euro. Überschreitung durch die Summe 1 000 000 Euro ist über der Grenze (`ueberGesamtgrenze`); die Grenze beim ersten Antreten ist das Doppelte (1 978 870 Euro) und lässt 1 000 000 Euro zu. -/
 theorem gesamtgrenze_beispiele :
     gesamtgrenze betraege2026 {} = 98943500 ∧
     (pruefe betraege2026 {} false { betrag := 1000 } 1000 100000000).ueberGesamtgrenze = true ∧

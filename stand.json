@@ -36689,6 +36689,28 @@
       "kurz": "AMG",
       "gesetzesnummer": "10010441",
       "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40256803",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Registrierte homöopathische Arzneispezialitäten dürfen abgegeben werden (Abs 2); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40071219",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Registrierte traditionelle pflanzliche Arzneispezialitäten dürfen abgegeben werden (Abs 1); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
       "nummer": "10c",
       "dokumentnummer": "NOR40153261",
       "dateien": [

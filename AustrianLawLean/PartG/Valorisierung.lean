@@ -12,7 +12,7 @@ Die Beträge im Gesetzestext sind Ausgangswerte. § 4 und § 6 tragen den Hinwei
 ordnet an, dass sie sich jährlich mit dem Verbraucherpreisindex ändern. Die geltenden Euro-Beträge stehen deshalb nicht im
 RIS-Text des Gesetzes, sondern in der Verlautbarung von Statistik Austria (§ 14 Abs 2 Satz 2: „von der Bundesanstalt Statistik Österreich unverzüglich zu
 verlautbaren“). Dieses Modul überträgt die Tabelle dieser Verlautbarung („Valorisierung nach dem Parteiengesetz“, Statistik Austria,
-Datei vom 13. Februar 2026, abgerufen am 9. Dezember 2026 unter
+Datei vom 13. Februar 2026 (PDF-Datum), abgerufen am 9. Dezember 2026 unter
 `https://www.rechnungshof.gv.at/rh/home/home_1/home_6/Valorisierte_Betraege_Parteiengesetz_2012_2026.pdf`) Zeile für Zeile; kein Betrag ist
 selbst hochgerechnet. Sie ist keine RIS-Quelle; eine Kundmachung im Bundesgesetzblatt dazu wurde nicht gefunden (Websuche vom 9. 12. 2026).
 
@@ -37,20 +37,23 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
 ## Befunde
 
 * **Der Gesetzestext nennt nicht die geltenden Beträge (`gesamtgrenze_2026_ueber_wortlaut`):** Die Spendenobergrenze je Partei und Jahr steht im Gesetz mit 750 000 Euro; für
-  2026 verlautbart Statistik Austria 989 435 Euro. Wer nur den Gesetzestext liest, rechnet mit einer um knapp ein Drittel zu niedrigen Grenze.
-* **Jeder verlautbarte Betrag liegt ab 2022 mindestens auf dem Wortlaut und steigt von Jahr zu Jahr nie (`alle_ueber_wortlaut`, `jahr_zu_jahr_steigend`).** Die Aufwertung gibt es also nur nach oben; ein Sinken des
+  2026 verlautbart Statistik Austria 989 435 Euro. Wer nur den Gesetzestext liest, rechnet mit einer Grenze, die um 239 435 Euro (rund 24 % der geltenden) zu niedrig ist.
+* **Jeder verlautbarte Betrag liegt ab 2022 mindestens auf dem Wortlaut und sinkt von Jahr zu Jahr nie (`alle_ueber_wortlaut`, `jahr_zu_jahr_steigend`).** Die Aufwertung gibt es also nur nach oben (schwach: Die Schwellen von § 6 Abs 2 und 6 sowie § 7 bleiben 2022 und 2023 gleich); ein Sinken des
   Index (§ 14 Abs 2: „vermindern oder erhöhen“) ist in der Tabelle nicht vorgekommen.
 * **Aufrundung auf 5 Euro ab 2023 (`ab_2023_durch_fuenf_euro_teilbar`):** Alle Werte ab 2023 sind durch 5 Euro teilbar, wie § 14 Abs 2 verlangt. Die Werte für 2022 (793 520,91 Euro, 15 870,42 Euro,
   7 935,21 Euro) sind es nicht: Sie sind die Ausgangswerte der Rechnung, nicht aufgerundet.
 * **Die Zeile „Erstmaliges Antreten einer politischen Partei (zusätzlich)“ ist der Zuschlag je Landtagswahl:** 2022 verlautbart sind 211 600 Euro, das ist der Betrag von 200 000 Euro in § 6 Abs 1a Satz 3 (Landtagswahl, in dem die
   Partei noch nicht vertreten ist) mal 1,058; das erste Antreten einer neuen wahlwerbenden Partei (Satz 2) verdoppelt dagegen die Grenze und hat keinen eigenen Betrag. Das Modell führt den Betrag als `landtagZuschlag`.
+* **Für 2022 liefert `betraege` nichts (`betraege_2022_unbekannt`):** Die Tabelle von Statistik Austria führt für 2022 nur die Zeilen zu § 4 Abs 1, § 6 Abs 1a und Abs 5. Die Schwellen von § 6 Abs 2 und Abs 6 (150 und 500 Euro)
+  stehen erst seit BGBl. I Nr. 125/2022 im Gesetz (in Kraft 1. 1. 2023, § 16 Abs 11); bis Ende 2022 galten andere Regeln (RIS, Fassung 31. 12. 2022: § 6 Abs 4: Ausweis über 2 500 Euro; Abs 6 Z 6: alle ausländischen Spender verboten; Z 8 und 9: Schwelle 500 Euro). `betraege2022` bleibt als Abschrift der
+  Tabelle stehen, seine Schwellenfelder sind für 2022 nicht das geltende Recht.
 * **Für 2027 gibt es noch keinen verlautbarten Betrag (`betraege_2027_unbekannt`):** Er hängt vom Jahresdurchschnitt 2026 des Verbraucherpreisindex ab, den Statistik Austria erst im Jänner 2027 meldet. Das Modell liefert dafür `none`, nicht den Wert von 2026.
 
 ## Nicht modelliert
 
 * Die Rechnung selbst (Index des Vorjahres, Aufrundung auf den nächsthöheren 5-Euro-Betrag); modelliert ist nur das Ergebnis, die verlautbarten Beträge.
 * Die Beträge, die § 14 Abs 2 nennt, aber die Verlautbarung nicht führt: § 2 Z 5b lit h (Einzelzuwendungen bis 150 Euro, siehe `PartG.Spenden.keineSpendeBagatell`); sie rechnen mit dem Wortlaut.
-* Beträge ab 2027 und vor 2022; die Verlautbarung vor 2022 erfolgte durch den Rechnungshof und liegt nicht vor. § 14 Abs 1 (Verfassungsbestimmung, Fördermittel nach § 3, Index 2010): nicht verlautbart gefunden, siehe `PartG.Foerderung`.
+* Beträge ab 2027 und vor 2023 (die Rechtslage bis Ende 2022 war eine andere, siehe oben); die Verlautbarung vor 2022 erfolgte durch den Rechnungshof und liegt nicht vor. § 14 Abs 1 (Verfassungsbestimmung, Fördermittel nach § 3, Index 2010): nicht verlautbart gefunden, siehe `PartG.Foerderung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -107,8 +110,9 @@ def wortlaut : Betraege where
   sponsoringSchwelle := 750000
   inseratSchwelle := 250000
 
-/-- Verlautbarte Beträge 2022 (Tabelle von Statistik Austria; bei den Schwellen von § 6 Abs 2 und Abs 6 sowie § 7 nimmt das Modell für 2022 und 2023 den
-    Wortlaut, denn die Tabelle führt dort erst ab 1. 1. 2024 einen neuen Betrag). -/
+/-- Abschrift der Zeilen der Tabelle von Statistik Austria für 2022 (§ 4 Abs 1, § 6 Abs 1a und Abs 5). Die Schwellen von § 6 Abs 2 und Abs 6 sowie § 7 sind hier mit dem heutigen Wortlaut gefüllt, weil die Tabelle für sie
+    erst ab 1. 1. 2024 einen neuen Betrag führt; **für 2022 war das nicht das geltende Recht** (die Schwellen stehen erst seit BGBl. I Nr. 125/2022, in Kraft seit 1. 1. 2023, im Gesetz). Deshalb liefert `betraege` für 2022 `none`;
+    dieser Wert dient nur den Vergleichssätzen. -/
 def betraege2022 : Betraege where
   wahlwerbungHoechst := 740619500
   freibetragWahlwerber := 1587042
@@ -190,10 +194,9 @@ def betraege2026 : Betraege where
   sponsoringSchwelle := 862500
   inseratSchwelle := 288000
 
-/-- Die für ein Kalenderjahr verlautbarten Beträge: 2022 bis 2026 aus der Tabelle von Statistik Austria; `none` für alle anderen Jahre (vor 2022 liegt keine Verlautbarung vor,
-    für 2027 und später ist sie noch nicht ergangen). `none` heißt „nicht bekannt“, nie „kein Betrag“. -/
+/-- Die für ein Kalenderjahr geltenden verlautbarten Beträge: 2023 bis 2026 aus der Tabelle von Statistik Austria; `none` für alle anderen Jahre (2022 und früher galt für die Schwellen
+    anderes Recht, siehe `betraege2022`; für 2027 und später ist die Verlautbarung noch nicht ergangen). `none` heißt „nicht bekannt“, nie „kein Betrag“. -/
 def betraege : Nat → Option Betraege
-  | 2022 => some betraege2022
   | 2023 => some betraege2023
   | 2024 => some betraege2024
   | 2025 => some betraege2025
@@ -239,8 +242,12 @@ theorem gesamtgrenze_2026_ueber_wortlaut :
     wortlaut.spendenGesamt < betraege2026.spendenGesamt ∧ betraege2026.spendenGesamt = 98943500 := by
   decide
 
-/-- Für 2027 und später ist noch nichts verlautbart, ebenso nichts vor 2022: `none`. -/
+/-- Für 2027 und später ist noch nichts verlautbart, für 2022 und früher galt anderes Recht: `none`. (ausgewiesen: entfaltet die Definition) -/
 theorem betraege_2027_unbekannt : betraege 2027 = none ∧ betraege 2021 = none ∧ betraege 2026 = some betraege2026 := by
+  decide
+
+/-- Für 2022 liefert `betraege` nichts, obwohl `betraege2022` die Zeilen der Tabelle hält; für 2023 ist der Wert des Wortlauts gesetzt. (ausgewiesen: entfaltet die Definition) -/
+theorem betraege_2022_unbekannt : betraege 2022 = none ∧ betraege 2023 = some betraege2023 := by
   decide
 
 end AustrianLawLean.PartG.Valorisierung

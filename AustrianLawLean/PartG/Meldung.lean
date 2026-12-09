@@ -36,6 +36,10 @@ Abgefragt: `ris.py judikatur "PartG 2012 §5" --gericht Vwgh --text` (7 Treffer,
 
 ## Nicht modelliert
 
+* Die Rechtslage für Spenden vor dem 1. Juli 2025: § 6 Abs 2 verlangte bis 30. Juni 2025 die Meldung spätestens vier Wochen nach Ablauf eines Kalendervierteljahres (RIS, Fassung 30. 6. 2025, nicht des Kalenderjahres); die Fassung des Budgetbegleitgesetzes 2025 (BGBl. I Nr. 25/2025, § 16 Abs 12: in Kraft 1. 7. 2025)
+  macht daraus das Kalenderjahr. `spendenmeldungFrist` gilt nur für Kalenderjahre ab 2026; wie die Meldung für Spenden des Jahres 2025 zu berechnen ist (Übergang mitten im Jahr), sagt das Gesetz nicht.
+* Wer zur Meldung verpflichtet ist: der Wahlwerbungsbericht nur für Parteien mit Anspruch auf Förderung nach dem PartFörG aufgrund der Wahl (§ 4 Abs 2), der Rechenschaftsbericht nur für Parteien, die im Berichtsjahr im Nationalrat, in einem Landtag oder im Europäischen Parlament vertreten waren (§ 5 Abs 1);
+  die Fristfunktionen setzen die Pflicht voraus.
 * Die Fristberechnung: Das PartG ordnet keine an. „Vier Wochen nach Ablauf eines Kalenderjahres“ rechnet das Modell als 28 Tage nach dem 31. Dezember, Monatsfristen mit Klemmregel (`Datum.plusMonate`), ohne Verschiebung bei Samstag, Sonntag oder Feiertag. Ob für die Meldung an den Rechnungshof die Regel des § 33 Abs 2 AVG gilt, ist hier nicht entschieden.
 * Der Inhalt der Berichte (§ 4 Abs 3, § 5 Abs 3 bis 6a), Prüfung durch den Wirtschaftsprüfer (§§ 8, 9), Prüfung durch den Rechnungshof (§ 10 Abs 4 bis 9), Veröffentlichungen (§ 7a); die Verlängerung ist Ermessen des Rechnungshofs und kommt als Eingabe (`gewaehrteMonate`, `gewaehrteTage`).
 * Ob ein bestimmter Betrag Einzelspende, Jahressumme oder Mitgliedsbeitrag ist; `Spende` und Summen sind Eingaben.
@@ -105,7 +109,8 @@ def rechenschaftsberichtTermin (berichtsjahr gewaehrteMonate : Nat) (eingelangt 
 def veroeffentlichung (berichtsjahr : Nat) : Datum := ⟨berichtsjahr + 2, 1, 1⟩
 
 /-- § 5 Abs 8 PartG: Bücher, Aufzeichnungen und Belege eines Rechenschaftsjahres sind sieben Jahre ab dem Tag aufzubewahren, zu dem der Bericht ohne Nachfrist zu übermitteln ist (§ 5 Abs 7 letzter Satz erster Fall): Ende nach
-    sieben Jahren (`Datum.plusJahre`, Lesart zur Berechnung des Endes). -/
+    sieben Jahren (`Datum.plusJahre`, Lesart zur Berechnung des Endes: wie bei einer Frist „nach“ einem Ereignis, § 902 Abs 2 ABGB, der 30. September; da das Gesetz sagt, die Frist „beginnt mit“ diesem Datum, könnte der Tag selbst
+    mitzählen und die Frist am 29. September enden). -/
 def aufbewahrungBis (berichtsjahr : Nat) : Datum := (rechenschaftsberichtFrist berichtsjahr).plusJahre 7
 
 /-- § 4 Abs 2 Satz 1 PartG: der Wahlwerbungsbericht ist innerhalb von sechs Monaten nach dem Wahltag zu übermitteln. Monatsfrist mit Klemmregel. -/

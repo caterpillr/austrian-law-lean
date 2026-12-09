@@ -37,6 +37,8 @@ Verwaltungsstrafrecht (§ 44a VStG), nicht die Strafhöhe; zur Höhe der Strafra
 
 ## Befunde
 
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`wiederholung_nie_weniger`, `schwere_tatbestaende`, `verfall_nur_nach_84`); die übrigen Sätze und die Beispiele zeigen mehr.
+
 * **Der Wiederholungsfall hat stets den höheren Rahmen (`wiederholung_nie_weniger`):** Im Wiederholungsfall ist der Höchstbetrag höher als beim ersten Mal (um 6 500 Euro in § 83, um 25 000 Euro in § 84).
 * **Zulassung, Parallelimport und Werbung stehen im höheren Rahmen als Abgabe und Fernabsatz (`schwere_tatbestaende`):** Selbst der Wiederholungsrahmen des § 83 liegt unter dem Rahmen des § 84 beim ersten Mal. Abgabe ohne Zulassung (§ 84 Abs 1 Z 5), ohne Parallelimport-Genehmigung (Z 9) und unzulässige Werbung (Z 19) kosten bis 25 000 Euro (50 000 Euro bei
   Wiederholung); die Abgabe entgegen § 59 (§ 83 Abs 1 Z 5) und das Anbieten im Fernabsatz ohne Anzeige (Z 5a) nur bis 7 500 Euro (14 000 Euro).
@@ -115,18 +117,18 @@ def strafbarkeit (t : Tatbestand) (gerichtlichStrafbar wiederholung : Bool) : St
   if gerichtlichStrafbar then .gerichtlichStrafbar
   else .verwaltungsstrafe (if wiederholung then (rahmen t).wiederholung else (rahmen t).hoechstens) (rahmen t).verfallMoeglich
 
-/-- Befund: Im Wiederholungsfall ist der Höchstbetrag stets höher als beim ersten Mal. -/
+/-- Befund: Im Wiederholungsfall ist der Höchstbetrag stets höher als beim ersten Mal. (ausgewiesen: entfaltet die Definition) -/
 theorem wiederholung_nie_weniger (t : Tatbestand) : (rahmen t).hoechstens < (rahmen t).wiederholung := by
   cases t <;> decide
 
-/-- Befund: Die Tatbestände des § 84 haben einen höheren Rahmen als die des § 83. -/
+/-- Befund: Die Tatbestände des § 84 haben einen höheren Rahmen als die des § 83. (ausgewiesen: entfaltet die Definition) -/
 theorem schwere_tatbestaende (t : Tatbestand) (h : t ∈ [.schaedlichesArzneimittel, .ohneZulassungAbgeben, .parallelimportOhneGenehmigung, .werbungUnzulaessig, .vorteilFordernOderAnnehmen])
     (u : Tatbestand) (hu : u ∈ [.parallelimportAnzeigeUnterlassen, .kennzeichnungMangelhaft, .abgabeEntgegenParagraph59, .fernabsatzOhneAnzeige]) :
     (rahmen u).wiederholung < (rahmen t).hoechstens := by
   simp only [List.mem_cons, List.not_mem_nil, or_false] at h hu
   rcases h with h | h | h | h | h <;> rcases hu with hu | hu | hu | hu <;> subst h hu <;> decide
 
-/-- Befund: Verfall der Arzneimittel ist nur bei Tatbeständen des § 84 möglich, und dort nicht bei unzulässiger Werbung und bei Vorteilen. -/
+/-- Befund: Verfall der Arzneimittel ist nur bei Tatbeständen des § 84 möglich, und dort nicht bei unzulässiger Werbung und bei Vorteilen. (ausgewiesen: entfaltet die Definition) -/
 theorem verfall_nur_nach_84 (t : Tatbestand) (h : (rahmen t).verfallMoeglich = true) :
     t = .schaedlichesArzneimittel ∨ t = .ohneZulassungAbgeben ∨ t = .parallelimportOhneGenehmigung := by
   cases t <;> simp_all [rahmen, rahmen83, rahmen84]

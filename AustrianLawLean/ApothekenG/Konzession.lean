@@ -40,9 +40,11 @@ Abgefragt: `ris.py judikatur "ApG §10" --gericht Vwgh` (im RIS heißt das Geset
 * **Entfernung:** in Metern, die Entfernung nach Abs 2 Z 2 ist die kürzere der Strecken; das Gesetz sagt nicht, wie sie gemessen wird (Luftlinie oder Straße); hier ein Zahlenwert.
 * **Umkreis:** „aus einem Umkreis von vier Straßenkilometern“ wird als höchstens 4 000 m Straßenstrecke gelesen (`imUmkreis`).
 * **Mehrere umliegende Apotheken:** Der Grund Abs 2 Z 3 trifft zu, wenn er für mindestens eine der umliegenden Apotheken zutrifft („einer der umliegenden“); Zählung „vorher“ und „nachher“ nach Abs 4 und 5.
-* **Ausnahmen (Abs 6, 6a):** Der Anwender gibt an, ob „besondere örtliche Verhältnisse“ die Unterschreitung dringend gebieten bzw. verlangen; das Gesetz lässt der Behörde dabei eine Wertung, die nicht modelliert wird. Abs 6a sagt „ist zu unterschreiten“ (zwingend), Abs 6 „darf … unterschritten werden“; beide wirken im Modell als Ausnahme, wenn `besondereVerhaeltnisse` gesetzt ist.
+* **Ausnahmen (Abs 6, 6a):** Der Anwender gibt getrennt an, ob „besondere örtliche Verhältnisse“ die Unterschreitung der 500 m dringend gebieten (`ausnahmeEntfernung`, Abs 6) und ob sie die Unterschreitung der 5 500 Personen gebieten (`ausnahmeZahl`, Abs 6a); die Voraussetzungen der beiden Absätze sind verschieden („dringend gebieten“ gegenüber „geboten ist“ unter Berücksichtigung des Versorgungsangebots) und können nur für den einen Grund vorliegen. Das Gesetz lässt der Behörde dabei eine Wertung, die nicht modelliert wird. Abs 6a sagt „ist zu unterschreiten“ (zwingend), Abs 6 „darf … unterschritten werden“; beide wirken im Modell als Ausnahme, wenn ihr Feld gesetzt ist.
 
 ## Befunde
+
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`ohne_arzt_keine_konzession`, `hausapotheke_trotz_verhaeltnissen`, `ausnahme_ueberwindet_zahlen`); die übrigen Sätze und die Beispiele zeigen mehr.
 
 * **Hausapotheken-Gründe sind nicht ausnahmefähig (`hausapotheke_trotz_verhaeltnissen`):** Die Ausnahmen der Abs 6 und 6a betreffen nur die 500 m (Z 2) und die 5 500 Personen (Z 3), nicht den Grund Abs 2 Z 1.
 * **Genau 500 m genügen (`fuenfhundert_meter_genuegen`):** Der Grund Abs 2 Z 2 verlangt „weniger als 500 m“; 500 m sind kein Grund.
@@ -114,8 +116,10 @@ structure Sachverhalt where
   entfernungMeter : Option Nat
   /-- § 10 Abs 2 Z 3: Die umliegenden bestehenden öffentlichen Apotheken. -/
   umliegende : List Umliegende
-  /-- § 10 Abs 6, 6a: Besondere örtliche Verhältnisse gebieten die Unterschreitung. -/
-  besondereVerhaeltnisse : Bool
+  /-- § 10 Abs 6: Besondere örtliche Verhältnisse gebieten die Unterschreitung der 500 m dringend. -/
+  ausnahmeEntfernung : Bool
+  /-- § 10 Abs 6a: Besondere örtliche Verhältnisse gebieten die Unterschreitung der Zahl von 5 500 Personen. -/
+  ausnahmeZahl : Bool
   deriving Repr
 
 /-- § 10 Abs 2 Z 1, Abs 3, Abs 3a: Besteht wegen einer ärztlichen Hausapotheke kein Bedarf? -/
@@ -152,8 +156,8 @@ inductive Ergebnis where
 def pruefe (s : Sachverhalt) : Ergebnis :=
   if !s.arztImOrt then .keinArzt
   else if grundHausapotheke s then .keinBedarfHausapotheke
-  else if grundEntfernung s && !s.besondereVerhaeltnisse then .keinBedarfEntfernung
-  else if grundZahl s && !s.besondereVerhaeltnisse then .keinBedarfPersonen
+  else if grundEntfernung s && !s.ausnahmeEntfernung then .keinBedarfEntfernung
+  else if grundZahl s && !s.ausnahmeZahl then .keinBedarfPersonen
   else .sachlichErfuellt
 
 /-- Ein Standardfall ohne Hindernisse: Arzt im Ort, keine Hausapotheke, nächste Apotheke 1 200 m entfernt, eine Umliegende verliert nichts. -/
@@ -168,21 +172,22 @@ def grundfall : Sachverhalt where
   hausapothekeIrgendeine := false
   entfernungMeter := some 1200
   umliegende := [⟨6000, 0, 5800, 0⟩]
-  besondereVerhaeltnisse := false
+  ausnahmeEntfernung := false
+  ausnahmeZahl := false
 
-/-- Befund: Ohne ständigen ärztlichen Berufssitz in der Gemeinde (Abs 1 Z 1) gibt es keine Konzession, was auch sonst gilt. -/
+/-- Befund: Ohne ständigen ärztlichen Berufssitz in der Gemeinde (Abs 1 Z 1) gibt es keine Konzession, was auch sonst gilt. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_arzt_keine_konzession (s : Sachverhalt) (h : s.arztImOrt = false) : pruefe s = .keinArzt := by
   simp [pruefe, h]
 
-/-- Befund: Besondere örtliche Verhältnisse überwinden den Hausapotheken-Grund (Abs 2 Z 1) nicht: Liegt er vor, gibt es keinen Bedarf, ob die Verhältnisse gesetzt sind oder nicht. -/
+/-- Befund: Besondere örtliche Verhältnisse überwinden den Hausapotheken-Grund (Abs 2 Z 1) nicht: Liegt er vor, gibt es keinen Bedarf, ob die Verhältnisse gesetzt sind oder nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem hausapotheke_trotz_verhaeltnissen (s : Sachverhalt) (h : s.arztImOrt = true) (g : grundHausapotheke s = true) :
     pruefe s = .keinBedarfHausapotheke := by
   simp [pruefe, h, g]
 
-/-- Befund: Mit besonderen örtlichen Verhältnissen (Abs 6, 6a) fällt der Grund der Entfernung und der Personenzahl weg: Gibt es keinen Hausapotheken-Grund, sind die sachlichen Voraussetzungen erfüllt. -/
+/-- Befund: Mit besonderen örtlichen Verhältnissen für beide Gründe (Abs 6 und 6a) fällt der Grund der Entfernung und der Personenzahl weg: Gibt es keinen Hausapotheken-Grund, sind die sachlichen Voraussetzungen erfüllt. (ausgewiesen: entfaltet die Definition) -/
 theorem ausnahme_ueberwindet_zahlen (s : Sachverhalt) (h : s.arztImOrt = true) (g : grundHausapotheke s = false)
-    (b : s.besondereVerhaeltnisse = true) : pruefe s = .sachlichErfuellt := by
-  simp [pruefe, h, g, b]
+    (b1 : s.ausnahmeEntfernung = true) (b2 : s.ausnahmeZahl = true) : pruefe s = .sachlichErfuellt := by
+  simp [pruefe, h, g, b1, b2]
 
 /-- Befund: Genau 500 m sind kein Grund nach Abs 2 Z 2. -/
 theorem fuenfhundert_meter_genuegen : grundEntfernung { grundfall with entfernungMeter := some 500 } = false ∧
@@ -194,16 +199,18 @@ theorem fuenftausendfuenfhundert_genuegen :
     grundPersonen ⟨6000, 0, 5500, 0⟩ = false ∧ grundPersonen ⟨6000, 0, 5499, 0⟩ = true := by
   decide
 
-/-- Beispiele (fiktive Zahlen), jeder Ausgang einmal: Grundfall erfüllt; kein Arzt; Hausapotheke mit weniger als zwei vollen Planstellen; 400 m ohne und mit besonderen Verhältnissen; Personenzahl 5 400 ohne und mit Verhältnissen; Gruppenpraxis mit 1,5 Stellen; Abs 3a ohne Gesamtvertrag. -/
+/-- Beispiele (fiktive Zahlen), jeder Ausgang einmal: Grundfall erfüllt; kein Arzt; Hausapotheke mit weniger als zwei vollen Planstellen; 400 m ohne und mit der Ausnahme des Abs 6 (die Ausnahme des Abs 6a hilft dort nicht); Personenzahl 5 400 ohne und mit der Ausnahme des Abs 6a (die des Abs 6 hilft dort nicht); Gruppenpraxis mit 1,5 Stellen; Abs 3a ohne Gesamtvertrag. -/
 theorem pruefe_beispiele :
     pruefe grundfall = .sachlichErfuellt ∧
     pruefe { grundfall with arztImOrt := false } = .keinArzt ∧
     pruefe { grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 3 } = .keinBedarfHausapotheke ∧
     pruefe { grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 4 } = .sachlichErfuellt ∧
     pruefe { grundfall with entfernungMeter := some 400 } = .keinBedarfEntfernung ∧
-    pruefe { grundfall with entfernungMeter := some 400, besondereVerhaeltnisse := true } = .sachlichErfuellt ∧
+    pruefe { grundfall with entfernungMeter := some 400, ausnahmeEntfernung := true } = .sachlichErfuellt ∧
     pruefe { grundfall with umliegende := [⟨6000, 0, 5400, 0⟩] } = .keinBedarfPersonen ∧
-    pruefe { grundfall with umliegende := [⟨6000, 0, 5400, 0⟩], besondereVerhaeltnisse := true } = .sachlichErfuellt ∧
+    pruefe { grundfall with umliegende := [⟨6000, 0, 5400, 0⟩], ausnahmeZahl := true } = .sachlichErfuellt ∧
+    pruefe { grundfall with entfernungMeter := some 400, ausnahmeZahl := true } = .keinBedarfEntfernung ∧
+    pruefe { grundfall with umliegende := [⟨6000, 0, 5400, 0⟩], ausnahmeEntfernung := true } = .keinBedarfPersonen ∧
     pruefe { grundfall with hausapothekeVertragsarzt := true, gruppenpraxisHalbe := some 3 } = .keinBedarfHausapotheke ∧
     pruefe { grundfall with hausapothekeVertragsarzt := true, gruppenpraxisHalbe := some 3, weitereVertragsstelle := true } = .sachlichErfuellt ∧
     pruefe { grundfall with gesamtvertragBesteht := false, aerzteAllgemeinmedizin := 1, hausapothekeIrgendeine := true } = .keinBedarfHausapotheke ∧

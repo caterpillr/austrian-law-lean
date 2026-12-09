@@ -5,8 +5,8 @@ import AustrianLawLean.BAO.Fristen
 # Arzneimittel: Zulassung, Parallelimport, Entscheidungsfrist, Gültigkeit, Erlöschen (§§ 7, 10c, 18, 20, 22 AMG)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Arzneimittelgesetz (AMG, Gesetzesnummer 10010441):
-§ 7 (`NOR40256794`), § 10c (`NOR40153261`), § 18 (`NOR40256809`), § 20 (`NOR40256813`), § 22 (`NOR40256815`). Eine Abfrage der
-Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert für diese fünf Paragraphen dieselben Dokumentnummern; eine kundgemachte
+§ 7 (`NOR40256794`), § 11 (`NOR40256803`), § 12 (`NOR40071219`), § 10c (`NOR40153261`), § 18 (`NOR40256809`), § 20 (`NOR40256813`), § 22 (`NOR40256815`). Eine Abfrage der
+Paragraphenliste mit Fassungsdatum 1. Juni 2028 liefert für diese fünf (§§ 7, 10c, 18, 20, 22; für §§ 11 und 12 ebenso) Paragraphen dieselben Dokumentnummern; eine kundgemachte
 künftige Fassung gibt es nicht (anders bei §§ 94k und 94l, siehe `AMG.Bevorratung`).
 
 Zitate:
@@ -25,6 +25,9 @@ Zitate:
 * **§ 7 Abs 12 AMG:** „Abs. 2 gilt nicht für 1. Arzneispezialitäten im Sinne des § 26, 2. Arzneispezialitäten zur Injektion, 3. sterile,
   pyrogenfreie Spülflüssigkeiten, 4. radioaktive Arzneispezialitäten und 5. Arzneispezialitäten, die gemäß § 2 Abs. 1 des Rezeptpflichtgesetzes
   oder nach suchtgiftrechtlichen Bestimmungen der Rezeptpflicht unterliegen.“
+* **§ 11 Abs 2 AMG:** „Homöopathische Arzneispezialitäten im Sinne des Abs. 1 dürfen im Inland nur abgegeben oder für die Abgabe bereitgehalten werden, wenn sie beim Bundesamt für Sicherheit im Gesundheitswesen angemeldet und gemäß § 27 Abs. 1 Z 2 registriert wurden.“
+* **§ 12 Abs 1 AMG:** „Traditionelle pflanzliche Arzneispezialitäten dürfen im Inland nur abgegeben oder für die Abgabe bereitgehalten werden, wenn sie beim Bundesamt für Sicherheit im Gesundheitswesen angemeldet und gemäß § 27 Abs. 1 Z 3 registriert wurden.“
+* **§ 22 Abs 2 AMG:** „Das Bundesamt für Sicherheit im Gesundheitswesen kann aus Gründen des Gesundheitsschutzes Ausnahmen von Abs. 1 vorsehen.“
 * **§ 10c Abs 1 AMG:** „Arzneispezialitäten, 1. die einer in Österreich auf der Grundlage dieses Bundesgesetzes zugelassenen bzw. registrierten
   Arzneispezialität (Bezugszulassung) entsprechen, 2. die aus einer anderen Vertragspartei des Abkommens über den Europäischen Wirtschaftsraum
   eingeführt werden, und 3. bei denen die für die schon zugelassene bzw. registrierte Arzneispezialität erfolgte Beurteilung der Sicherheit und der
@@ -69,7 +72,7 @@ Abgefragt (VwGH, `ris.py judikatur`): „AMG §7“ (2 Treffer), „AMG §18“ 
 Fassung (damals Versagungsgründe, nicht das Erlöschen) und werden nicht verwendet.
 * **VwGH 2008/04/0104, 14. 4. 2011** (ECLI:AT:VWGH:2011:2008040104.X02), zu § 7 Abs 1 Z 1: „Daher ersetzt die Zulassung nach der genannten Verordnung die
   nationale Zulassung der Arzneispezialität.“ Das Modell führt die zentrale Zulassung als eigenen Grund (`Grund.zentralZugelassen`).
-Zu den Fristen (§§ 18, 20, 22) wurde keine Entscheidung gefunden, die die Fristrechnung betrifft.
+Zu den Fristen (§§ 20, 22) wurde keine Entscheidung gefunden, die die Fristrechnung betrifft. Zu § 18 gibt es nur eine Analogie: **VwGH Fr 2025/20/0024, 8. 1. 2026** (ECLI:AT:VWGH:2026:FR2025200024.F03, Rechtssatz): „Bei der Berechnung, ob die einem Verwaltungsgericht für die Entscheidung zur Verfügung stehende Frist abgelaufen ist, ist im Anwendungsbereich des VwGVG aufgrund des § 17 VwGVG, sofern gesetzlich nicht anderes bestimmt ist, auf § 32 und § 33 AVG abzustellen“. Das betrifft die Entscheidungsfrist eines Verwaltungsgerichts, nicht die des Bundesamts; die Übertragung auf § 18 AMG ist eine Analogie (Lesart).
 
 ## Annahmen (Lesart)
 
@@ -82,7 +85,10 @@ Zu den Fristen (§§ 18, 20, 22) wurde keine Entscheidung gefunden, die die Fris
   es sich nicht um eine Verfahrensfrist handelt (Lesart, keine Rechtsprechung dazu gefunden). Das Erlöschen nach § 22 tritt mit Ablauf der Frist
   ein; der Bescheid „stellt dies fest“ (deklarativ, wörtlich „festzustellen“).
 * **Verlängerungsantrag (§ 20 Abs 2):** „neun Monate vor Ablauf von fünf Jahren“ ist als Datum die Rückrechnung vom Ende der Fünfjahresfrist um neun
-  Monate (`monateVor`, fehlt der Tag, der letzte Tag des Monats). Der späteste Antragstag zählt mit.
+  Monate (`monateVor`, fehlt der Tag, der letzte Tag des Monats). Der späteste Antragstag zählt mit. Der Antrag gehört zu einem Verwaltungsverfahren; ob ein freier Tag (Samstag, Sonntag, Feiertag) als spätester Tag nach § 33 Abs 2 AVG zum nächsten Werktag verschiebt, ist
+  offen (eine Rückwärtsfrist; keine Rechtsprechung gefunden). Das Modell verschiebt nicht und ist hier strenger, als es das Gesetz vielleicht verlangt (Lesart); das widerspricht der Verschiebung bei § 18 nicht, weil dort eine Vorwärtsfrist des Bundesamts gerechnet wird.
+* **Registrierte Spezialitäten (§ 11 Abs 2, § 12 Abs 1):** Eine registrierte homöopathische oder traditionelle pflanzliche Arzneispezialität darf im Inland abgegeben werden, ohne zugelassen zu sein; das Modell führt das als eigenen Grund (`Grund.registrierung`, Feld `registriert`). Die Registrierung apothekeneigener Spezialitäten (§ 11a) hat keine eigene
+  Abgabeklausel im Text und ist nicht gesondert modelliert; der Aufrufer setzt `registriert`, wenn die Voraussetzungen des § 11 oder § 12 erfüllt sind.
 * **§ 22 Abs 1:** Der Wortlaut „eine zugelassene oder registrierte traditionelle pflanzliche oder apothekeneigene Arzneispezialität“ wird so gelesen,
   dass zugelassene, registrierte traditionelle pflanzliche und registrierte apothekeneigene Arzneispezialitäten erfasst sind; registrierte
   homöopathische Arzneispezialitäten nennt der Absatz nicht (`Art.homoeopathisch`, Ergebnis `nichtErfasst`).
@@ -95,17 +101,19 @@ Zu den Fristen (§§ 18, 20, 22) wurde keine Entscheidung gefunden, die die Fris
   Abs 12 nie, etwa nicht bei einer Injektion oder einer rezeptpflichtigen Arzneispezialität.
 * **Parallelimport nur mit Genehmigung oder Meldung (`parallelimport_stets_genehmigung_oder_meldung`):** Erfüllt ein Produkt die drei Voraussetzungen des
   § 10c Abs 1, braucht es immer eine Genehmigung; bei zentral zugelassenen Arzneispezialitäten tritt die Meldung nach Abs 4 an ihre Stelle.
+* **Sätze, die nur die Definition entfalten**, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`ohne_grund_verboten`, `zulassung_genuegt`, `zentrale_zulassung_genuegt`, `apothekenherstellung_nie_bei_rezeptpflicht`, `ohne_antrag_abgelaufen`, `erloeschen_nur_bei_nichtvermarktung`); mehr als die Definition zeigen `parallelimport_stets_genehmigung_oder_meldung`, `fristende_hemmung_mono` und die Beispiele.
 * **Hemmung kürzt nie (`fristende_hemmung_mono`):** Mehr gehemmte Tage führen nie zu einem früheren Ende der Entscheidungsfrist.
 * **Antragsfenster (`verlaengerung_fenster_beispiel`):** Bei Rechtskraft am 15. März 2025 läuft die Fünfjahresgültigkeit bis 15. März 2030; der Antrag
   auf Verlängerung ist vom 15. März 2029 bis 15. Juni 2029 möglich.
-* **Erlöschen nur bei Nichtvermarktung (`erloeschen_nur_bei_nichtvermarktung`):** Der Dreijahres-Zeitraum nach § 22 Abs 1 führt nur dann zum Erlöschen,
-  wenn die Arzneispezialität in der Zeit nicht in Verkehr war; das Patenthindernis des Abs 4 verschiebt den Beginn.
+* **Erlöschen nie vor Ablauf der drei Jahre (`erloeschen_nur_bei_nichtvermarktung`):** Das Modell rechnet ab dem Tag `fristbeginn`, an dem die Nichtvermarktung begann (Rechtskraft, Marktaustritt oder Wegfall des Patenthindernisses nach Abs 4); vor Ablauf von drei Jahren ab diesem Tag erlischt nichts. Ob die Spezialität in der Zeit
+  tatsächlich nicht in Verkehr war, legt der Aufrufer mit der Wahl von `fristbeginn` fest; das Modell prüft es nicht.
 
 ## Nicht modelliert
 
 * Der Arzneimittelbegriff (§ 1) und die Frage, ob eine Spezialität „Arzneispezialität“ ist (Parameter), die Zulassungsvoraussetzungen und Versagungsgründe, die
   Registrierung homöopathischer, pflanzlicher und apothekeneigener Spezialitäten im Einzelnen, die Zulassungsunterlagen (§ 9a), Auflagen (§ 18 Abs 3 bis 5), die
-  Gebühren (§ 79), das Unionsrecht der zentralen Zulassung und des Parallelimports im Einzelnen, Abs 5 bis 11 des § 7.
+  Gebühren (§ 79), das Unionsrecht der zentralen Zulassung und des Parallelimports im Einzelnen, Abs 4 bis 11 des § 7 (Arzneimittel für neuartige Therapien, lebende Tiere, Blut, neuverblisterte Arzneimittel und radioaktive Arzneispezialitäten gelten nicht als zulassungspflichtige Arzneispezialitäten; das Modell setzt voraus, dass der
+  Aufrufer solche Fälle nicht mit „kein Grund“ zum Verbot einstuft), die Änderung des Verlängerungszeitraums (§ 20 Abs 3), die Ausnahmen vom Erlöschen aus Gründen des Gesundheitsschutzes (§ 22 Abs 2: das Bundesamt „kann“ sie vorsehen; `erloschen` kennt sie nicht, das Ergebnis `erloschen` gilt vorbehaltlich einer solchen Ausnahme).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -129,6 +137,8 @@ inductive Grund where
   | apothekenherstellung
   /-- Hausrezeptur einer Apotheke auf Grund der Herstellungsanweisung eines Arztes (§ 7 Abs 3). -/
   | arztRezeptur
+  /-- Registrierte homöopathische oder traditionelle pflanzliche Arzneispezialität (§ 11 Abs 2, § 12 Abs 1). -/
+  | registrierung
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Zulassungsprüfung: ein Grund oder das Verbot. Ein fehlender Grund ist ein eigenes Ergebnis, nie „erlaubt“. -/
@@ -166,6 +176,8 @@ structure Spezialitaet where
   rezeptpflichtig : Bool := false
   /-- Abs 3: Hausrezeptur auf Grund der Herstellungsanweisung eines Arztes oder Zahnarztes, wegen vorhersehbar wiederkehrenden Bedarfs bereitgehalten. -/
   arztRezeptur : Bool := false
+  /-- Beim Bundesamt angemeldet und registriert als homöopathische (§ 11 Abs 2) oder traditionelle pflanzliche (§ 12 Abs 1) Arzneispezialität. -/
+  registriert : Bool := false
 
 /-- Abs 12: Einer der fünf Fälle, in denen Abs 2 nicht gilt. -/
 def ausschlussAbs12 (s : Spezialitaet) : Bool :=
@@ -184,29 +196,30 @@ def pruefeZulassung (s : Spezialitaet) : Zulassungsergebnis :=
   else if s.einfuhrNachAWEG then .erlaubt .einfuhrNachAWEG
   else if apothekenherstellungGreift s then .erlaubt .apothekenherstellung
   else if s.arztRezeptur then .erlaubt .arztRezeptur
+  else if s.registriert then .erlaubt .registrierung
   else .verbotenOhneZulassung
 
-/-- Befund: Ohne jeden Grund ist die Abgabe verboten (der Normalfall einer Spezialität ohne Zulassung). -/
+/-- Befund: Ohne jeden Grund ist die Abgabe verboten (der Normalfall einer Spezialität ohne Zulassung). (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_grund_verboten : pruefeZulassung {} = .verbotenOhneZulassung := by
   decide
 
-/-- Befund: Die Zulassung genügt, was immer sonst zutrifft. -/
+/-- Befund: Die Zulassung genügt, was immer sonst zutrifft. (ausgewiesen: entfaltet die Definition) -/
 theorem zulassung_genuegt (s : Spezialitaet) (h : s.zugelassen = true) :
     pruefeZulassung s = .erlaubt .zulassung := by
   simp [pruefeZulassung, h]
 
-/-- Befund: Die zentrale Zulassung ersetzt die nationale (VwGH 2008/04/0104, ECLI:AT:VWGH:2011:2008040104.X02). -/
+/-- Befund: Die zentrale Zulassung ersetzt die nationale (VwGH 2008/04/0104, ECLI:AT:VWGH:2011:2008040104.X02). (ausgewiesen: entfaltet die Definition) -/
 theorem zentrale_zulassung_genuegt (s : Spezialitaet) (h : s.zentralZugelassen = true) :
     pruefeZulassung { s with zugelassen := false } = .erlaubt .zentralZugelassen := by
   simp [pruefeZulassung, h]
 
-/-- Befund: Die Apothekenherstellung (Abs 2) greift bei keinem der fünf Fälle des Abs 12 (etwa Injektion oder Rezeptpflicht). -/
+/-- Befund: Die Apothekenherstellung (Abs 2) greift bei keinem der fünf Fälle des Abs 12 (etwa Injektion oder Rezeptpflicht). (ausgewiesen: entfaltet die Definition) -/
 theorem apothekenherstellung_nie_bei_rezeptpflicht (s : Spezialitaet) (h : ausschlussAbs12 s = true) :
     apothekenherstellungGreift s = false := by
   simp [apothekenherstellungGreift, h]
 
 /-- Beispiele: Jeder Ausgang der Entscheidungsfunktion wird erreicht. Eine Salbe nach Monographie, in der Apotheke hergestellt und dort abgegeben, braucht keine
-    Zulassung; als Injektion greift Abs 2 nicht; ohne Grund ist die Abgabe verboten; zentral zugelassen und zugelassen sind eigene Gründe. -/
+    Zulassung; als Injektion greift Abs 2 nicht; ohne Grund ist die Abgabe verboten; zentral zugelassen, zugelassen, Einfuhr nach dem Arzneiwareneinfuhrgesetz, Hausrezeptur und Registrierung sind eigene Gründe. -/
 theorem zulassung_beispiele :
     pruefeZulassung { monographie := true, inApothekeHergestellt := true, direktAnVerbraucher := true } = .erlaubt .apothekenherstellung ∧
     pruefeZulassung { monographie := true, inApothekeHergestellt := true, direktAnVerbraucher := true, injektion := true } =
@@ -215,6 +228,7 @@ theorem zulassung_beispiele :
     pruefeZulassung { zentralZugelassen := true } = .erlaubt .zentralZugelassen ∧
     pruefeZulassung { einfuhrNachAWEG := true } = .erlaubt .einfuhrNachAWEG ∧
     pruefeZulassung { arztRezeptur := true } = .erlaubt .arztRezeptur ∧
+    pruefeZulassung { registriert := true } = .erlaubt .registrierung ∧
     pruefeZulassung {} = .verbotenOhneZulassung := by
   decide
 
@@ -351,7 +365,7 @@ def gueltigkeit (rechtskraft heute : Datum) (verlaengert weitereBefristung antra
   else if antragRechtzeitigVollstaendig then .gueltigBisEntscheidung
   else .abgelaufen
 
-/-- Befund: Ein rechtzeitiger Antrag hält die Zulassung gültig, ein verspäteter oder unvollständiger nicht (Wortlaut „rechtzeitig und vollständig“). -/
+/-- Befund: Ohne Verlängerung und ohne rechtzeitigen und vollständigen Antrag mit konsolidierter Fassung ist die Zulassung nach Ablauf der fünf Jahre abgelaufen; ob ein Antrag „rechtzeitig und vollständig“ ist, bestimmt der Aufrufer (Parameter, keine Verbindung zu `antragImFenster`). (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_antrag_abgelaufen (rechtskraft heute : Datum) (h : Datum.le heute (gueltigBis rechtskraft) = false) :
     gueltigkeit rechtskraft heute false false false = .abgelaufen := by
   simp [gueltigkeit, h]
@@ -413,8 +427,7 @@ def erloschen (art : Art) (zweckNachParagraph9a4 : Bool) (fristbeginn heute : Da
   else if Datum.lt (Datum.plusJahre fristbeginn 3) heute then .erloschen
   else .nichtErloschen
 
-/-- Befund: Wer nach der Rechtskraft drei Jahre nicht in Verkehr bringt, verliert die Zulassung (außer für Zwecke nach § 9a Abs 4); ein Patenthindernis schiebt nur den Beginn der Frist hinaus (Abs 4:
-    `fristbeginn` ist der Tag des Wegfalls). -/
+/-- Befund: Vor Ablauf von drei Jahren ab `fristbeginn` (Rechtskraft, Marktaustritt oder Wegfall eines Patenthindernisses nach Abs 4) erlischt die Zulassung nie; ob die Spezialität in der Zeit in Verkehr war, legt der Aufrufer mit `fristbeginn` fest. (ausgewiesen: entfaltet die Definition) -/
 theorem erloeschen_nur_bei_nichtvermarktung (art : Art) (fb heute : Datum) (h : Datum.lt (Datum.plusJahre fb 3) heute = false) :
     erloschen art false fb heute ≠ .erloschen := by
   simp [erloschen, h]

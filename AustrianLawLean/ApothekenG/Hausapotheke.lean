@@ -39,9 +39,12 @@ Abgefragt: `ris.py judikatur "ApG §29" --gericht Vwgh` und `"ApG §28"`, 9. Dez
 * **Gesamtvertrag (Abs 1 Satz 2):** Der Satz steht in Abs 1 und nimmt nur die Z 1 des Abs 1 aus; beim Nachfolger nach Abs 1a (Verweis „nach Abs. 1 Z 1“) wird das Vertragsverhältnis stets verlangt (Lesart, keine Rechtsprechung gefunden).
 * **Nachfolger:** Abs 1a „abweichend von Abs. 1 Z 2 oder 3“ ersetzt beide Voraussetzungen durch die Entfernung von mehr als 4 000 m.
 * **Abs 4, Einstellung:** der Tag, drei Jahre nach Rechtskraft der Konzession (Jahrestag mit Klemmregel, Lesart wie in `AMG.Zulassung.gueltigBis`), oder, wenn die Apotheke später in Betrieb geht, der Tag der Inbetriebnahme. Ob an diesem Tag oder erst mit dessen Ablauf eingestellt wird, sagt das Gesetz nicht; hier: der Einstellungstag ist der genannte Tag.
+* **Übergangsbetrieb (§ 30 Abs 1a):** Eine nach § 29 Abs 4 noch in Betrieb bleibende Hausapotheke gilt als rechtmäßig bestehend; auch die Umkreis-Einschränkung des § 30 Abs 1 Satz 2 gilt für sie nicht (Lesart, der Abs 1a nennt nur den Ort mit Apotheke; keine Rechtsprechung).
 * **Abs 3 und 4:** Die Zurücknahme erfolgt „auf Antrag des Inhabers der öffentlichen Apotheke“; das Modul sagt nur, ob und wann sie zurückzunehmen ist, wenn der Antrag gestellt ist.
 
 ## Befunde
+
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`verlegung_andere_gemeinde_erlischt`); die übrigen Sätze und die Beispiele zeigen mehr.
 
 * **Einstellung nie vor drei Jahren (`einstellung_nicht_vor_drei_jahren`):** Der Hausapothekenbetrieb endet nie früher als drei Jahre nach Rechtskraft der Konzession.
 * **Einstellung nie vor der Inbetriebnahme (`einstellung_nicht_vor_inbetriebnahme`):** Er endet nie vor der Inbetriebnahme der neuen Apotheke.
@@ -160,10 +163,11 @@ inductive Verabreichung where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 1, 1a: Darf der Arzt Arzneimittel an Personen in seiner Behandlung verabreichen? `ortMitApotheke`: Die Behandlung findet an einem Ort mit öffentlicher Apotheke statt; `entfernungMeter`: Entfernung des Behandlungsortes von der Betriebsstätte der nächsten öffentlichen Apotheke;
-    `bestehendRechtmaessig`: rechtmäßig bestehende Hausapotheke innerhalb des Umkreises (Satz 2); `uebergang`: Die Hausapotheke darf nach § 29 Abs 4 noch in Betrieb bleiben (Abs 1a). -/
+    `bestehendRechtmaessig`: rechtmäßig bestehende Hausapotheke innerhalb des Umkreises (Satz 2); `uebergang`: Die Hausapotheke darf nach § 29 Abs 4 noch in Betrieb bleiben (Abs 1a). Eine solche Hausapotheke besteht noch rechtmäßig (sie darf in Betrieb bleiben), die
+    Umkreis-Einschränkung des Satzes 2 gilt für sie deshalb ebenfalls nicht (Lesart: der Wortlaut des Abs 1a nennt nur den Ort mit Apotheke). -/
 def verabreichung (ortMitApotheke : Bool) (entfernungMeter : Option Nat) (bestehendRechtmaessig uebergang : Bool) : Verabreichung :=
   if ortMitApotheke && !uebergang then .ortMitApotheke
-  else if !mehrAls entfernungMeter vierKilometerMeter && !bestehendRechtmaessig && entfernungMeter.isSome then .umkreis
+  else if !mehrAls entfernungMeter vierKilometerMeter && !(bestehendRechtmaessig || uebergang) && entfernungMeter.isSome then .umkreis
   else .erlaubt
 
 /-- Befund: Der Hausapothekenbetrieb endet nie früher als drei Jahre nach Rechtskraft der Konzession. -/
@@ -193,7 +197,7 @@ theorem einstellung_nicht_vor_inbetriebnahme (rk i : Datum) :
     simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h ⊢
     omega
 
-/-- Befund: Bei Verlegung in eine andere Gemeinde erlischt die Bewilligung, unabhängig von Entfernung und Art der Bewilligung. -/
+/-- Befund: Bei Verlegung in eine andere Gemeinde erlischt die Bewilligung, unabhängig von Entfernung und Art der Bewilligung. (ausgewiesen: entfaltet die Definition) -/
 theorem verlegung_andere_gemeinde_erlischt (n : Bool) (e : Option Nat) : verlegung true n e = .erloschen := by
   simp [verlegung]
 
@@ -245,14 +249,14 @@ theorem ruecknahme_beispiele :
     einstellung ⟨2024, 2, 29⟩ none = ⟨2027, 2, 28⟩ := by
   decide
 
-/-- Beispiele zu § 30: Behandlung an einem Ort mit Apotheke: nicht erlaubt; 3 000 m von einer Apotheke, ohne Ausnahme: nicht erlaubt; 3 000 m, aber rechtmäßig bestehende Hausapotheke: erlaubt; 8 000 m: erlaubt; Ort mit Apotheke bei Übergangsbetrieb nach § 29 Abs 4: erlaubt. -/
+/-- Beispiele zu § 30: Behandlung an einem Ort mit Apotheke: nicht erlaubt; 3 000 m von einer Apotheke, ohne Ausnahme: nicht erlaubt; 3 000 m, aber rechtmäßig bestehende Hausapotheke: erlaubt; 8 000 m: erlaubt; Ort mit Apotheke bei Übergangsbetrieb nach § 29 Abs 4: erlaubt (auch ohne die Angabe „rechtmäßig bestehend“, weil der Übergangsbetrieb rechtmäßig ist; Lesart). -/
 theorem verabreichung_beispiele :
     verabreichung true (some 0) false false = .ortMitApotheke ∧
     verabreichung false (some 3000) false false = .umkreis ∧
     verabreichung false (some 3000) true false = .erlaubt ∧
     verabreichung false (some 8000) false false = .erlaubt ∧
     verabreichung true (some 0) true true = .erlaubt ∧
-    verabreichung true (some 0) false true = .umkreis := by
+    verabreichung true (some 0) false true = .erlaubt := by
   decide
 
 end AustrianLawLean.ApothekenG.Hausapotheke

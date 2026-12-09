@@ -24,7 +24,7 @@ Die „Bürgerliste Altenberg“ ist im Landtag vertreten und tritt im Jahr 2026
 ## Was der Fall zeigt
 
 * **Jahressumme je Spender:** 8 000 plus 3 000 Euro ergeben 11 000 Euro, über der Höchstsumme von 9 900 Euro je Spender und Jahr; die zweite Spende überschreitet sie, der Betrag über 9 900 Euro (1 100 Euro) ist unzulässig. Rückerstattung bis 28. Februar 2027, sonst an den Rechnungshof
-  (`spende_ueber_spendergrenze`, `rueckerstattung_frist`). Die Partei darf also die ersten 8 000 Euro und 1 900 Euro der zweiten behalten.
+  (`spende_ueber_spendergrenze`, `rueckerstattung_frist`). Nach dem Modell darf die Partei also die ersten 8 000 Euro und 1 900 Euro der zweiten behalten (Lesart: Abs 7 spricht von „unzulässigen Spenden“; siehe „Nicht modelliert“).
 * **Bar und anonym:** Die Barspende von 700 Euro liegt über der Schwelle von 580 Euro und darf nicht angenommen werden (Z 7); die anonyme Spende von 200 Euro liegt über 180 Euro und ebenso nicht (Z 8), die von 150 Euro darf angenommen werden
   (`bar_und_anonym`).
 * **Fristen:** Die Spenden des Jahres 2026 sind bis 28. Jänner 2027 zu melden, der Rechenschaftsbericht bis 30. September 2027 (mit Nachfrist bis 30. Dezember 2027), die Veröffentlichung geschieht am 1. Jänner 2028 (`fristen`).

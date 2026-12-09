@@ -53,6 +53,8 @@ gefunden.
 
 ## Befunde
 
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; das gilt für alle Sätze dieses Moduls außer den Beispielen.
+
 * **Formmangel und Ablauf schließen die Abgabe aus (`ohne_form_nie_zulaessig`, `abgelaufen_nie_zulaessig`):** Ein Rezept, das nicht formgerecht oder abgelaufen ist, berechtigt nie zur Abgabe; maßgeblich für den Ablauf ist der
   Tag der Abgabe, nicht der Tag der ersten Abgabe.
 * **Höchstens sechs Abgaben (`wiederholung_hoechstens_fuenf`):** Ohne anderen Vermerk des Verschreibenden gibt es nach der Erstabgabe höchstens fünf Wiederholungen.
@@ -61,7 +63,7 @@ gefunden.
 
 ## Nicht modelliert
 
-* Der Inhalt des Rezepts im Einzelnen (§ 3, `NOR40258991`), die Einstufung der Arzneimittel als rezeptpflichtig (Verordnung nach § 1 Abs 1; Bescheid nach § 2 Abs 1), Rezepte für Tiere, grenzüberschreitende Rezepte (§ 3a, § 4 Abs 5),
+* Die Vermerke auf dem Rezept bei jeder Abgabe (§ 4 Abs 3), der Inhalt des Rezepts im Einzelnen (§ 3, `NOR40258991`), die Einstufung der Arzneimittel als rezeptpflichtig (Verordnung nach § 1 Abs 1; Bescheid nach § 2 Abs 1), Rezepte für Tiere, grenzüberschreitende Rezepte (§ 3a, § 4 Abs 5),
   elektronische Rezepte im Einzelnen, Dopingverbot (§§ 2a, 6a), Abgabe an Hebammen und Viehschneider (§ 1 Abs 2, 2a), Verschreibungsrechte der Gesundheitsberufe (§ 1 Abs 1a, 1b), Suchtgift (§ 7: das Gesetz ist dann nicht anwendbar;
   geregelt ist es im Suchtmittelrecht, `SMG.Suchtgift`), Rezeptgebühr (`ASVG.Rezeptgebuehr`).
 
@@ -127,19 +129,19 @@ def pruefeAbgabe (r : Rezept) (heute : Datum) (bisherigeAbgaben : Nat) (wiederho
   else if bisherigeAbgaben ≤ zulaessigeWiederholungen r then .zulaessig
   else .verbotenWiederholungenErschoepft
 
-/-- Befund: Ein Rezept, das den Vorschriften des § 3 nicht entspricht, trägt keine Abgabe. -/
+/-- Befund: Ein Rezept, das den Vorschriften des § 3 nicht entspricht, trägt keine Abgabe. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_form_nie_zulaessig (r : Rezept) (h : r.formgerecht = false) (heute : Datum) (n : Nat) (v : Bool) :
     pruefeAbgabe r heute n v ≠ .zulaessig := by
   simp [pruefeAbgabe, h]
 
-/-- Befund: Ein Rezept, dessen Gültigkeit am Tag der Abgabe abgelaufen ist, trägt keine Abgabe. -/
+/-- Befund: Ein Rezept, dessen Gültigkeit am Tag der Abgabe abgelaufen ist, trägt keine Abgabe. (ausgewiesen: entfaltet die Definition) -/
 theorem abgelaufen_nie_zulaessig (r : Rezept) (heute : Datum) (h : Datum.le heute (gueltigBis r) = false) (n : Nat) (v : Bool) :
     pruefeAbgabe r heute n v ≠ .zulaessig := by
   unfold pruefeAbgabe
   cases hf : r.formgerecht <;> simp [h]
 
 /-- Befund: Ohne anderen Vermerk gibt es nach der Erstabgabe höchstens fünf Wiederholungen: Hat das Rezept schon sechs Abgaben getragen (die erste und fünf Wiederholungen), ist
-    die nächste verboten (soweit nicht schon ein anderer Grund greift). -/
+    die nächste verboten (soweit nicht schon ein anderer Grund greift). (ausgewiesen: entfaltet die Definition) -/
 theorem wiederholung_hoechstens_fuenf (r : Rezept) (hw : r.wiederholungen = none) (heute : Datum) (v : Bool) :
     pruefeAbgabe r heute 6 v ≠ .zulaessig := by
   unfold pruefeAbgabe zulaessigeWiederholungen
@@ -189,18 +191,22 @@ def notfall (kleinstePackung : Bool) : Notfallabgabe :=
 
 /-- Wer ein Arzneimittel bereithält, anbietet oder abgibt. -/
 inductive Anbieter where
-  /-- Eine Apotheke. -/
+  /-- Eine öffentliche Apotheke oder eine Anstaltsapotheke. -/
   | apotheke
+  /-- Eine ärztliche oder tierärztliche Hausapotheke: § 28 Abs 1 ApoG gestattet Ärzten die Abgabe; ob sie „Apotheke“ im Sinn des § 1 Abs 5 ist, sagt das Gesetz nicht, das Modell entscheidet es nicht. -/
+  | hausapotheke
   /-- Hersteller, Depositeur oder Arzneimittelgroßhändler (§§ 57 und 58 AMG). -/
   | herstellerDepositeurGrosshaendler
-  /-- Jeder andere, etwa eine Drogerie, ein Supermarkt oder eine Privatperson. -/
+  /-- Jeder andere, etwa eine Drogerie, ein Supermarkt oder eine Privatperson (keine Hausapotheke). -/
   | andere
   deriving DecidableEq, Repr
 
 /-- Ergebnis zum Apothekenvorbehalt der rezeptpflichtigen Arzneimittel. -/
 inductive Vorbehalt where
-  /-- Bereithalten, Anbieten und Abgeben ist zulässig. -/
+  /-- § 1 Abs 5 schließt das Bereithalten, Anbieten und Abgeben nicht aus (an wen Hersteller, Depositeure und Großhändler abgeben dürfen, regelt § 57 AMG, `AMG.Abgabe.belieferung`). -/
   | zulaessig
+  /-- Eine Hausapotheke: ob § 1 Abs 5 sie ausschließt, ist nicht entschieden (nicht „verboten“, nicht „zulässig“). -/
+  | hausapothekeNichtGeprueft
   /-- Verboten: nur Apotheken (§ 1 Abs 5); Verwaltungsübertretung nach § 6 Abs 1 Z 2, Verfall nach Abs 2. -/
   | nurApotheken
   /-- Das Gesetz ist nicht anwendbar, weil das Arzneimittel ein Suchtgift enthält (§ 7); das Suchtmittelrecht gilt. -/
@@ -212,15 +218,17 @@ def apothekenvorbehalt (a : Anbieter) (enthaeltSuchtgift : Bool) : Vorbehalt :=
   if enthaeltSuchtgift then .gesetzNichtAnwendbar
   else match a with
     | .apotheke => .zulaessig
+    | .hausapotheke => .hausapothekeNichtGeprueft
     | .herstellerDepositeurGrosshaendler => .zulaessig
     | .andere => .nurApotheken
 
-/-- Beispiele: Alle drei Ausgänge. -/
+/-- Beispiele: Alle Ausgänge. -/
 theorem vorbehalt_beispiele :
     apothekenvorbehalt .apotheke false = .zulaessig ∧
     apothekenvorbehalt .herstellerDepositeurGrosshaendler false = .zulaessig ∧
     apothekenvorbehalt .andere false = .nurApotheken ∧
-    apothekenvorbehalt .andere true = .gesetzNichtAnwendbar := by
+    apothekenvorbehalt .andere true = .gesetzNichtAnwendbar ∧
+    apothekenvorbehalt .hausapotheke false = .hausapothekeNichtGeprueft := by
   decide
 
 /-! ## § 6: Verwaltungsstrafe -/
@@ -246,7 +254,7 @@ def verfall (t : Tat) : Bool := decide (t = .bereithaltenAusserhalbApotheke)
 /-- § 6 Abs 3: Wer außerhalb einer Apotheke erwirbt, ist nicht wegen Anstiftung oder Beihilfe zu Z 2 strafbar (der Verfall kann dennoch selbständig ausgesprochen werden). -/
 def erwerberStrafbarNachZ2 : Bool := false
 
-/-- Befund: Die Höchststrafe beträgt für jeden Tatbestand 3 600 Euro. -/
+/-- Befund: Die Höchststrafe beträgt für jeden Tatbestand 3 600 Euro. (ausgewiesen: entfaltet die Definition) -/
 theorem strafe_hoechstens (t : Tat) : hoechststrafeCent t = 360000 := rfl
 
 /-- Beispiele: Verfall nur bei Z 2; der Erwerber außerhalb der Apotheke ist nicht strafbar. -/

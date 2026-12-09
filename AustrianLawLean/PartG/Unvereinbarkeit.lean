@@ -27,7 +27,7 @@ Abgefragt: `ris.py judikatur "Unv-Transparenz-G §2"`, `"… §3"` und `"… §6
 
 ## Befunde
 
-* **Die Einkommenskategorien lassen Lücken zwischen den ganzen Euro (`kategorie_luecke_cent`):** Die Kategorien sind in ganzen Euro angegeben („von 1 bis 1 150 Euro“, „von 1 151 bis 4 000 Euro“); ein durchschnittliches Monatseinkommen von 1 150,50 Euro liegt nach dem Wortlaut in keiner. Das Modell rechnet deshalb in ganzen Euro; ein Einkommen von 0 Euro liefert keine Kategorie (`none`).
+* **Die Einkommenskategorien lassen nach dem Wortlaut Lücken zwischen den ganzen Euro (`kategorie_luecke_cent`):** Die Kategorien sind in ganzen Euro angegeben („von 1 bis 1 150 Euro“, „von 1 151 bis 4 000 Euro“); ein durchschnittliches Monatseinkommen von 1 150,50 Euro liegt nach dem Wortlaut in keiner (Lesart; denkbar ist auch, die Kategorie 1 bis unter 1 151 Euro zu lesen). Das Modell rechnet deshalb in ganzen Euro; ein Einkommen von 0 Euro liefert keine Kategorie (`none`).
 * **Die Kategorie wächst mit dem Einkommen (`kategorie_mono`):** Mehr Einkommen führt nie in eine niedrigere Kategorie.
 * **Eine Beteiligung von genau 25 vH löst kein Auftragsverbot aus (`auftragsverbot_beispiele`):** Das Verbot gilt bei einer Beteiligung „über 25 vH“, gerechnet einschließlich des Ehegatten; wer allein 20 vH hält, der Ehegatte 6 vH, liegt darüber. Das Modell rechnet in Promille (ganzzahlig).
 * **Das Auftragsverbot bleibt nur ohne Ausnahme (`auftragsverbot_beispiele`):** Der Ausschuss kann Ausnahmen zulassen (§ 3 Abs 3); mit der Zulassung ist die Rechtsfolge `ausnahmeZugelassen`, nicht „kein Verbot“.
@@ -35,6 +35,8 @@ Abgefragt: `ris.py judikatur "Unv-Transparenz-G §2"`, `"… §3"` und `"… §6
 ## Nicht modelliert
 
 * Alle weiteren Bestimmungen des Gesetzes (§§ 1a, 3a, 4, 5, 6a, 8 bis 14): Lobbyingverbot, Vermögensoffenlegung, Verbot leitender Stellungen, Mandatsverlust.
+* Die Anzeige- und Genehmigungspflichten selbst: § 2 Abs 2 Satz 1 und Abs 3 (Anzeige des Berufs unverzüglich nach Amtsantritt, Genehmigung vor Beginn einer Berufstätigkeit), § 3 Abs 1 Satz 1 (Anzeige von Eigentum und Anteilsrechten bei Amtsantritt oder unverzüglich nach Erwerb),
+  § 3 Abs 2 (sinngemäß für Aufträge an freiberuflich tätige Mitglieder), § 6 Abs 2 Inhalt der Meldung, § 6 Abs 4 Satz 2 (Kategorie im Jahr des Eintritts aus den vollen Monaten) und § 7 Abs 2 (Aufforderung, binnen drei Monaten Nachweis zu führen).
 * Wer unter „Mitglieder der Bundesregierung“ usw. fällt; ob ein Beruf „mit Erwerbsabsicht“ ausgeübt wird (§ 2 Abs 4: Verwaltung eigenen Vermögens und Parteifunktionen gelten nicht als Beruf); die Genehmigung durch den Ausschuss.
 * Die Berechnung der Fristen: Das Gesetz ordnet keine an. Monatsfristen rechnet das Modell mit `Datum.plusMonate` (Klemmregel), ohne Verschiebung auf einen Werktag.
 * Die Hemmung nach § 7 Abs 3: `beschlussfrist` verlängert um die Dauer der gesetzten Frist (Lesart; „hemmt“ heißt hier: die Zeit zählt nicht mit).

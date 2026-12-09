@@ -33,6 +33,8 @@ Abgefragt: `ris.py judikatur "ApG §13" --gericht Vwgh` und `"ApG §41"`, 9. Dez
 
 ## Befunde
 
+Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet (`wiederholung_verdoppelt`, `rahmen_abgestuft`, `betriebsurlaub_verletzt`); die übrigen Sätze und die Beispiele zeigen mehr.
+
 * **Wiederholung verdoppelt den Rahmen (`wiederholung_verdoppelt`):** In jedem Absatz ist die Höchststrafe im Wiederholungsfall das Doppelte.
 * **Rahmen abgestuft (`rahmen_abgestuft`):** Abs 1 sieht höhere Höchststrafen vor als Abs 2, Abs 2 höhere als Abs 3.
 * **Betriebsurlaub ist keine zulässige Unterbrechung (`betriebsurlaub_verletzt`):** Die vorübergehende Einstellung, etwa wegen Betriebsurlaubs, ist nach der zitierten Rechtsprechung nicht zulässig; die Schließung außerhalb der Öffnungszeiten ist dagegen kein Verstoß gegen § 13 Abs 1.
@@ -141,17 +143,17 @@ def einordnung (t : Tat) (wiederholung : Bool) : Strafbarkeit :=
   else if t.sonstigeZuwiderhandlung then .strafbar .abs3 (hoechststrafe .abs3 wiederholung)
   else .keineUebertretung
 
-/-- Befund: In jedem Absatz ist die Höchststrafe im Wiederholungsfall das Doppelte. -/
+/-- Befund: In jedem Absatz ist die Höchststrafe im Wiederholungsfall das Doppelte. (ausgewiesen: entfaltet die Definition) -/
 theorem wiederholung_verdoppelt (a : Absatz) : hoechststrafe a true = 2 * hoechststrafe a false := by
   cases a <;> rfl
 
-/-- Befund: Abs 1 sieht höhere Höchststrafen vor als Abs 2, Abs 2 höhere als Abs 3 (ohne und mit Wiederholung). -/
+/-- Befund: Abs 1 sieht höhere Höchststrafen vor als Abs 2, Abs 2 höhere als Abs 3 (ohne und mit Wiederholung). (ausgewiesen: entfaltet die Definition) -/
 theorem rahmen_abgestuft (w : Bool) :
     hoechststrafe .abs3 w < hoechststrafe .abs2 w ∧ hoechststrafe .abs2 w < hoechststrafe .abs1z1 w ∧
     hoechststrafe .abs1z1 w = hoechststrafe .abs1z2 w := by
   cases w <;> decide
 
-/-- Befund: Betriebsurlaub verletzt die Betriebspflicht, die Schließung außerhalb der Öffnungszeiten nicht. -/
+/-- Befund: Betriebsurlaub verletzt die Betriebspflicht, die Schließung außerhalb der Öffnungszeiten nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem betriebsurlaub_verletzt :
     betriebspflicht .betriebsurlaub = .verletzt ∧ betriebspflicht .ausserhalbOeffnungszeiten = .erfuellt := by
   decide

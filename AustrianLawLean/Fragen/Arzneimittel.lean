@@ -55,7 +55,7 @@ open ApothekenG.Konzession in
     7 800 m entfernt. Bekomme ich die Konzession, wenn besondere örtliche Verhältnisse für eine Apotheke sprechen? **Antwort:** Nein, nach § 10 Abs 2 Z 1 ApoG besteht kein Bedarf, wenn in der Gemeinde ein Vertragsarzt eine Hausapotheke führt und der Stellenplan weniger als zwei volle Planstellen
     enthält; die Ausnahmen für besondere örtliche Verhältnisse (§ 10 Abs 6 und 6a) betreffen nur die Entfernung von 500 m und die Zahl von 5 500 Personen, nicht diesen Grund. -/
 theorem frage_konzession_hausapotheke :
-    pruefe { grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 3, entfernungMeter := some 7800, besondereVerhaeltnisse := true } =
+    pruefe { grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 3, entfernungMeter := some 7800, ausnahmeEntfernung := true, ausnahmeZahl := true } =
       .keinBedarfHausapotheke ∧
     pruefe { grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 4, entfernungMeter := some 7800 } = .sachlichErfuellt := by
   decide

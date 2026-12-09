@@ -28,7 +28,7 @@ theorem frage_barspende :
 open PartG.Spenden PartG.Valorisierung in
 /-- **Frage:** Ein Unternehmer hat einer Partei im Jahr 2026 schon 7 000 Euro gespendet und will 5 000 Euro nachlegen. Ist das zulässig?
     **Antwort:** Nein, pro Spender sind im Jahr 2026 nur insgesamt 9 900 Euro zulässig (§ 6 Abs 5 PartG; im Gesetzestext stehen noch 7 500 Euro, valorisiert nach § 14 Abs 2). Mit 12 000 Euro ist die Summe überschritten;
-    der überschießende Betrag ist spätestens vier Monate nach Erhalt rückzuerstatten, sonst an den Rechnungshof weiterzuleiten (Abs 7). -/
+    der überschießende Betrag (2 100 Euro) ist spätestens vier Monate nach Erhalt rückzuerstatten, sonst an den Rechnungshof weiterzuleiten (Abs 7; dass nur der Überschuss und nicht die ganze Spende gemeint ist, ist Lesart: Abs 7 sagt „unzulässige Spenden“). -/
 theorem frage_spendergrenze :
     (pruefe betraege2026 {} false { betrag := 500000 } 1200000 10000000).ueberSpendergrenze = true ∧
     (pruefe betraege2026 {} false { betrag := 200000 } 900000 10000000).ueberSpendergrenze = false ∧
@@ -63,7 +63,7 @@ theorem frage_rechenschaftsbericht_verspaetet :
 
 open PartG.Foerderung in
 /-- **Frage:** Eine Partei erreicht bei der Nationalratswahl 3 Prozent der gültigen Stimmen, bekommt aber kein Grundmandat und zieht nicht in den Nationalrat ein. Erhält sie trotzdem Parteienförderung des Bundes?
-    **Antwort:** Ja, für das Wahljahr, denn sie hat mehr als 1 vH der gültigen Stimmen erhalten (§ 1 Abs 3 PartFörG); sie bekommt je Stimme einen Betrag, im Gesetzestext 2,5 Euro (hier zum Ausgangsbetrag gerechnet: bei 150 000 Stimmen 375 000 Euro), und zwar nur einmal, innerhalb von sechs Monaten nach der Wahl.
+    **Antwort:** Ja, für das Wahljahr, denn sie hat mehr als 1 vH der gültigen Stimmen erhalten (§ 1 Abs 3 PartFörG); sie bekommt je Stimme einen Betrag, im Gesetzestext 2,5 Euro (hier zum Ausgangsbetrag gerechnet: bei 150 000 Stimmen 375 000 Euro), und zwar nur einmal, innerhalb von sechs Monaten nach der Wahl, wenn die Partei das Begehren beim Bundeskanzleramt bis spätestens zum letzten Tag des dritten auf die Wahl folgenden Monats stellt (§ 3 Abs 1 PartFörG; die Frist ist hier nicht geprüft, siehe `antragsfristWahl`).
     Mit genau 1 vH der Stimmen gäbe es nichts. -/
 theorem frage_kleinpartei :
     kleinparteiAnspruch 5000000 150000 = true ∧ kleinparteiFoerderung ausgangsbetraege 5000000 150000 = 37500000 ∧

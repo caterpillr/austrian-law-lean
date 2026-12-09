@@ -69,7 +69,7 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- Teil A, Frage 1: Anderthalb Planstellen (drei halbe) und eine Vertragsarzt-Hausapotheke in der Gemeinde, nächste Apotheke 7 800 m entfernt, besondere Verhältnisse gesetzt: kein Bedarf. -/
 theorem bedarf_hausapotheke :
-    ApothekenG.Konzession.pruefe { ApothekenG.Konzession.grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 3, entfernungMeter := some 7800, besondereVerhaeltnisse := true } = .keinBedarfHausapotheke := by
+    ApothekenG.Konzession.pruefe { ApothekenG.Konzession.grundfall with hausapothekeVertragsarzt := true, planstellenHalbe := 3, entfernungMeter := some 7800, ausnahmeEntfernung := true, ausnahmeZahl := true } = .keinBedarfHausapotheke := by
   decide
 
 /-- Frage 2: Zwei volle Planstellen: kein Grund nach Abs 2 Z 1. Die Nachbarapotheke: vorher 4 800 Einwohner und 900 weitere (5 700), nachher 4 300 und 800 (5 100): verringert sich, unter 5 500: kein Bedarf;
