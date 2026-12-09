@@ -1034,3 +1034,14 @@ import AustrianLawLean.ApothekenG.Hausapotheke
 import AustrianLawLean.ApothekenG.Konzession
 import AustrianLawLean.Faelle.Arzneimittel
 import AustrianLawLean.Fragen.Arzneimittel
+import AustrianLawLean.Fragen.Gelegenheitsverkehr
+import AustrianLawLean.Faelle.Gelegenheitsverkehr
+import AustrianLawLean.GelverkG.Ausuebung
+import AustrianLawLean.GelverkG.Berufszugang
+import AustrianLawLean.GelverkG.Betriebsordnung
+import AustrianLawLean.GelverkG.Konzession
+import AustrianLawLean.GelverkG.Lenker
+import AustrianLawLean.GelverkG.Strafen
+import AustrianLawLean.GelverkG.Tarif
+import AustrianLawLean.KflG.Betrieb
+import AustrianLawLean.KflG.Konzession

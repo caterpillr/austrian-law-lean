@@ -190,7 +190,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="120.1" y="664.1" width="14.8" height="14.0" fill="var(--zelle)"><title>Europäisches Übereinkommen über die internationale Geltung von Strafur (72 Dokumente)</title></rect>
 <rect class="k" x="120.1" y="692.0" width="14.8" height="14.0" fill="var(--zelle)"><title>Errichtung der Multilateralen Investitions-Garantie Agentur (MIGA) (72 Dokumente)</title></rect>
 <rect class="k" x="120.1" y="706.0" width="14.8" height="14.0" fill="var(--zelle)"><title>Kulturelle, wissenschaftliche Zusammenarbeit 1990 – 1993 (Russische F) (72 Dokumente)</title></rect>
-<rect class="k" x="134.9" y="148.0" width="14.6" height="14.2" fill="var(--zelle)"><title>Kraftfahrliniengesetz (72 Dokumente)</title></rect>
 <rect class="k" x="164.0" y="148.0" width="14.6" height="14.2" fill="var(--zelle)"><title>Übereinkommen der Vereinten Nationen gegen Korruption (72 Dokumente)</title></rect>
 <rect class="k" x="193.2" y="148.0" width="14.4" height="14.2" fill="var(--zelle)"><title>Statut des Internationalen Gerichtshofes (71 Dokumente)</title></rect>
 <rect class="k" x="207.6" y="148.0" width="14.4" height="14.2" fill="var(--zelle)"><title>KommAustria-Gesetz (71 Dokumente)</title></rect>
@@ -725,7 +724,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="266.9" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Doppelbesteuerung – Einkommen- und Vermögensteuern, Verhinderung der S (35 Dokumente)</title></rect>
 <rect class="k" x="277.0" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Doppelbesteuerung – Einkommen- und Vermögensteuern (Niederlande) (35 Dokumente)</title></rect>
 <rect class="k" x="287.1" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Vorübergehende Verwendung (35 Dokumente)</title></rect>
-<rect class="k" x="297.2" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Gelegenheitsverkehrs-Gesetz 1996 (35 Dokumente)</title></rect>
 <rect class="k" x="307.4" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Diplomatische Akademie-Gesetz (35 Dokumente)</title></rect>
 <rect class="k" x="317.5" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Internationales Institut für Kältetechnik (35 Dokumente)</title></rect>
 <rect class="k" x="327.6" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Privatschulgesetz (35 Dokumente)</title></rect>
@@ -1234,6 +1232,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="120.1" y="550.7" width="14.8" height="14.2" fill="#69a972"><title>BEinstG: 17 von 73 Dokumenten im Modell (23%); Behinderteneinstellungsgesetz</title></rect>
 <rect class="m" x="120.1" y="593.3" width="14.8" height="14.2" fill="#81bb87"><title>WG 2001: 6 von 73 Dokumenten im Modell (8%); Wehrgesetz 2001</title></rect>
 <rect class="m" x="120.1" y="678.1" width="14.8" height="14.0" fill="#90c695"><title>JGG 1988: 2 von 72 Dokumenten im Modell (3%); Jugendgerichtsgesetz 1988</title></rect>
+<rect class="m" x="134.9" y="148.0" width="14.6" height="14.2" fill="#76b37e"><title>KflG: 10 von 72 Dokumenten im Modell (14%); Kraftfahrliniengesetz</title></rect>
 <rect class="m" x="149.5" y="148.0" width="14.6" height="14.2" fill="#81bb87"><title>GlBG: 6 von 72 Dokumenten im Modell (8%); Gleichbehandlungsgesetz</title></rect>
 <rect class="m" x="178.6" y="148.0" width="14.6" height="14.2" fill="#96cb9a"><title>HSG 2014: 1 von 72 Dokumenten im Modell (1%); Hochschülerinnen- und Hochschülerschaftsgesetz 2014</title></rect>
 <rect class="m" x="293.1" y="148.0" width="14.2" height="14.2" fill="#69a972"><title>WEG 2002: 16 von 70 Dokumenten im Modell (23%); Wohnungseigentumsgesetz 2002</title></rect>
@@ -1296,6 +1295,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="206.2" y="313.7" width="10.1" height="10.5" fill="#6fad77"><title>FAG 2024: 7 von 37 Dokumenten im Modell (19%); Finanzausgleichsgesetz 2024</title></rect>
 <rect class="m" x="206.2" y="446.9" width="10.1" height="10.2" fill="#90c695"><title>IESG: 1 von 36 Dokumenten im Modell (3%); Insolvenz-Entgeltsicherungsgesetz</title></rect>
 <rect class="m" x="246.7" y="219.6" width="10.1" height="9.9" fill="#76b27d"><title>URG: 5 von 35 Dokumenten im Modell (14%); Unternehmensreorganisationsgesetz</title></rect>
+<rect class="m" x="297.2" y="219.6" width="10.1" height="9.9" fill="#448d52"><title>GelverkG: 21 von 35 Dokumenten im Modell (60%); Gelegenheitsverkehrs-Gesetz 1996</title></rect>
 <rect class="m" x="479.2" y="219.6" width="10.1" height="9.9" fill="#76b27d"><title>FAGG: 5 von 35 Dokumenten im Modell (14%); Fern- und Auswärtsgeschäfte-Gesetz</title></rect>
 <rect class="m" x="305.2" y="229.5" width="9.9" height="9.9" fill="#7ab681"><title>VKG: 4 von 34 Dokumenten im Modell (12%); Väter-Karenzgesetz</title></rect>
 <rect class="m" x="315.1" y="229.5" width="9.9" height="9.9" fill="#68a872"><title>SchPflG: 8 von 34 Dokumenten im Modell (24%); Schulpflichtgesetz 1985</title></rect>
@@ -2406,6 +2406,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1170.4" y="607.1" width="8.0" height="8.7" fill="#68a871"><title>Wr. TourismusförderungsG: 6 von 25 Dokumenten im Modell (24%); Wiener Tourismusförderungsgesetz</title></rect>
 <rect class="m" x="1145.8" y="615.8" width="8.1" height="7.9" fill="#80ba87"><title>Wr. BaumschutzG: 2 von 23 Dokumenten im Modell (9%); Wiener Baumschutzgesetz</title></rect>
 <rect class="m" x="1096.2" y="656.0" width="7.5" height="8.1" fill="#64a56e"><title>Wiener Tierhaltegesetz: 6 von 22 Dokumenten im Modell (27%); Wiener Tierhaltegesetz</title></rect>
+<rect class="m" x="1134.4" y="623.6" width="7.7" height="7.6" fill="#589c63"><title>LBO Wien: 8 von 21 Dokumenten im Modell (38%); Wiener Landesbetriebsordnung für das Personenbeförderungsgewerbe mit Pkw – LBO</title></rect>
 <rect class="m" x="1149.8" y="623.6" width="7.7" height="7.6" fill="#62a46c"><title>WWBG: 6 von 21 Dokumenten im Modell (29%); Wiener Wohnbeihilfegesetz</title></rect>
 <rect class="m" x="1157.4" y="623.6" width="7.3" height="7.6" fill="#89c18e"><title>Wr. KanalanlagenG: 1 von 20 Dokumenten im Modell (5%); Kanalanlagen und Einmündungsgebührengesetz</title></rect>
 <rect class="m" x="1111.1" y="667.3" width="6.8" height="6.9" fill="#4a9257"><title>WrJSchG 2002: 9 von 17 Dokumenten im Modell (53%); Wiener Jugendschutzgesetz 2002</title></rect>
@@ -2426,6 +2427,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 193 von 269 513 Dokumenten (1.18%) in 495 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 232 von 269 513 Dokumenten (1.20%) in 498 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

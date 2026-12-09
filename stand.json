@@ -37006,6 +37006,444 @@
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
       "notiz": "Strafbestimmungen: 10 000, 5 000, 3 500 Euro, jeweils doppelt im Wiederholungsfall"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40147505",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Konzessionspflicht, Entscheidungsfrist drei Monate"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40216002",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Gewerbearten: Ausflugswagen, Mietwagen mit Omnibussen, Taxi, Gästewagen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40147506",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Fahrzeugzahl der Konzession, Genehmigung bei Vermehrung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40270578",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "Voraussetzungen, Zuverlässigkeit, Nachweise, Fristen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40216004",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "Staatsangehörigkeit und Sitz, Entziehung, Gesellschaftereintritt"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40216005",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Ausflugsfahrten, Platzvergabe, Bezeichnung, Verwendungsbestimmung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40270589",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Meldung der Kennzeichen von Mietfahrzeugen M2, M3, O1 bis O4"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40229010",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Grenzüberschreitende Beförderung durch ausländische Unternehmer, Genehmigung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40229013",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "Abs 3a: Beförderungspflicht für Assistenzhunde"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40229025",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Tarif.lean"
+      ],
+      "notiz": "Tarife, Ausnahmen Abs 1a, Preisband Abs 1b, geteilte Fahrt Abs 1c, Omnibus-Mietwagen Abs 3, Preisnachlässe Abs 4"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40270580",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Fahrerqualifizierungsnachweis: Mitführpflicht, Stichtage 2008 und 2013"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40270582",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Weiterbildung alle fünf Jahre, Ermächtigung der Ausbildungsstätten"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40242619",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean"
+      ],
+      "notiz": "Strafrahmen, Mindeststrafen, Verfall, Ausland, Geschäftsführer"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40270584",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean"
+      ],
+      "notiz": "Vorläufige Sicherheit: Lenker als Vertreter"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40229020",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Zuständigkeit: Landeshauptmann, Bezirksverwaltungsbehörde"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40147522",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Begriffe des selbstständigen Kraftfahrers (Nachtzeit, Nachtarbeit)"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40147523",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Wochenarbeitszeit 48 und 60 Stunden"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40147524",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Ruhepausen 30 und 45 Minuten, Teilung"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "18e",
+      "dokumentnummer": "NOR40147525",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "Nachtarbeit: zehn Stunden, Ausgleich binnen 14 Tagen"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40222689",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean",
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Übergang: Umwandlung 2021 (Abs 7, 8), erste Nachweise (Abs 9)"
+    },
+    {
+      "kurz": "GelverkG",
+      "gesetzesnummer": "10007795",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40270587",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "Inkrafttreten (Abs 8: 1. Jänner 2021)"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40170307",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Konzessionsantrag, Antragsfrist 12 bis 6 Monate"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40259181",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Anhörung bei sonstiger Nichtigkeit, Äußerungsfrist 30 bis 60 Tage"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40170308",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Voraussetzungen der Konzession und Ausschließungsgründe"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40170311",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Dauer der Konzession: höchstens zehn, ausnahmsweise 15 Jahre"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40147469",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Frist zur Aufnahme des Betriebes, Widerruf"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40170312",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Betriebspflicht, Beförderungspflicht, Tarifpflicht, Genehmigungspflicht für Besondere Preise"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40074078",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Betriebsführung und Auftragsfahrten"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40147473",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "Widerruf nach wiederholter Zuwiderhandlung trotz zwei Verwarnungen"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40074084",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Beförderungspreise, Förderung durch Dritte (Abs 5), Besondere Preise (Abs 6)"
+    },
+    {
+      "kurz": "KflG",
+      "gesetzesnummer": "20000098",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40270600",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "Strafrahmen"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016633",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Beschaffenheit: Maße, Türen, Euro 6, Elektropflicht für neue Taxis ab 2025"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40014428",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Taxameter"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40014429",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Taxischild"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40014430",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Ersatzfahrzeuge: vier Wochen"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016630",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Beförderungspflicht"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40014435",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Ausschließung von Fahrgästen, Hunde"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40014437",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Halten außerhalb von Standplätzen"
+    },
+    {
+      "kurz": "LBO Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000610",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40014439",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "Strafbestimmung (Verweis auf § 15 GelverkG)"
     }
   ],
   "judikatur": [
@@ -43797,6 +44235,143 @@
         "AustrianLawLean/ApothekenG/Betrieb.lean"
       ],
       "notiz": "6 Treffer; VwGH 84/08/0117 (ECLI:AT:VWGH:1986:1984080117.X02) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer; VwGH Ra 2016/04/0002 (ECLI:AT:VWGH:2017:RA2016040002.L02) und Ra 2022/03/0201 (ECLI:AT:VWGH:2022:RA2022030201.L01) wörtlich zitiert: keine Konzession ohne Fahrzeugzahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelverkG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Berufszugang.lean"
+      ],
+      "notiz": "1112 Treffer, die ersten zehn Rechtssätze gelesen; VwGH Ra 2019/03/0022 (ECLI:AT:VWGH:2019:RA2019030022.L02 bis L05) wörtlich zitiert, Stammrechtssätze Ra 2015/03/0001 RS 3 und Ra 2016/03/0086 RS 2 bis 4"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "1 Treffer (Ra 2023/09/0023, betrifft die Betriebsstätte nach den COVID-19-Maßnahmen, nicht verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Ausuebung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH Ra 2020/03/0074 (ECLI:AT:VWGH:2020:RA2020030074.L01) wörtlich zitiert: nicht kundgemachtes Protokoll ist keine Rechtsnorm"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelverkG §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Tarif.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gelesen: Entscheidungen 1995 und 1996 zu § 14 Abs 1 Z 6 in früherer Fassung (Betriebsordnung); keine zur geltenden Fassung. Die Abfrage `GelVerkG 1996 §14` brachte 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 18c und § 18d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §14c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Lenker.lean"
+      ],
+      "notiz": "2 Treffer, beide Ra 2016/03/0063; ECLI:AT:VWGH:2017:RA2016030063.L09 wörtlich zitiert (Widerruf der Ermächtigung nicht wegen Qualitätssicherungssystem allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GelVerkG 1996 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GelverkG/Strafen.lean",
+        "AustrianLawLean/GelverkG/Betriebsordnung.lean"
+      ],
+      "notiz": "17 Treffer, die ersten zehn gesehen: Ra 2020/03/0074 und Ra 2016/04/0002 anderswo verwendet, die übrigen (2005 bis 2015) betreffen § 15 Abs 1 Z 6 in früherer Fassung (Landesbetriebsordnungen); keine Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "80 Treffer, die ersten zehn gesehen (Ro 2024/03/0012, Ra 2019/03/0065 und andere); kein Rechtssatz zur Erteilung als Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "22 Treffer; VwGH 2012/03/0076 (ECLI:AT:VWGH:2015:2012030076.X01) wörtlich zitiert: Begründungspflicht bei Verkürzung (damals Höchstdauer acht Jahre, heute zehn)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean",
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "5 Treffer; Ro 2024/03/0012 (ECLI:AT:VWGH:2025:RO2024030012.J04) zu § 5 Abs 1 Z 8, VwGH 2004/03/0007 (ECLI:AT:VWGH:2008:2004030007.X03, X04) zum Betriebsführer, VwGH 2004/03/0217 (ECLI:AT:VWGH:2007:2004030217.X01, X02) zur Verwarnung wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "4 Treffer (2004/03/0007 und 2004/03/0217), verwendet wie bei § 20"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Betrieb.lean"
+      ],
+      "notiz": "2 Treffer (Ra 2019/11/0073, 2004/03/0007); letzterer verwendet; Ra 2019/11/0073 nicht gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "3 Treffer (Ra 2019/03/0048, Ra 2017/03/0064, 2013/03/0002), nicht gelesen; keine Regel übernommen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KflG 1999 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KflG/Konzession.lean"
+      ],
+      "notiz": "0 Treffer"
     }
   ],
   "abdeckung": [
