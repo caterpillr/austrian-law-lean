@@ -31,6 +31,11 @@ Er verbindet die Bausteine des ZaDiG 2018 mit Schadenersatz- und Strafrecht (`Za
   Schadensteilung nach § 68 Abs 4 ist aber möglich (`lena_grob`). Bei leichter Fahrlässigkeit höchstens
   50 Euro (`lena_leicht`). Das RIS enthält zu § 68 ZaDiG 2018 keinen Rechtssatz, der das Preisgeben von
   Zugangsdaten auf einer gefälschten Seite einordnet; die Antwort hängt daher an der Einzelfallbeurteilung.
+  Auch die Entscheidungen zu ähnlichen Phishing-Fällen (OGH 8 Ob 115/25g: Weitergabe eines QR-Codes,
+  Vorinstanzen nahmen grobes Verschulden an, der OGH unterbrach bis zum EuGH-Urteil C-70/25; OGH
+  7 Ob 95/24g: Kläger ging selbst von autorisierten Zahlungen aus) geben keinen Maßstab; siehe
+  das Modul ZaDiG/NichtAutorisiert, Abschnitt Rechtsprechung. Der EuGH hat in C-70/25 entschieden, dass die Erstattung
+  nicht mit dem Vorwurf grober Fahrlässigkeit verweigert werden darf, wie hier (`lena_erstattung`).
 * **Die Bank trägt die Beweislast:** Der Nachweis, dass das Zahlungsinstrument benutzt wurde, genügt
   für den Vorwurf grober Fahrlässigkeit nicht; fehlen unterstützende Beweismittel, bleibt es bei
   `.nachweisFehlt` (`lena_ohne_beweismittel`).
