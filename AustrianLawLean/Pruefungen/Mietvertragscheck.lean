@@ -81,8 +81,17 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   Rückforderung der entgegen den Bestimmungen der §§ 15 bis 26 vereinnahmten Leistungen verjährt in drei
   Jahren; der Anspruch auf Rückforderung der entgegen den Bestimmungen des Abs. 1 vereinnahmten Leistungen
   verjährt in zehn Jahren.“ Beginn mit der Zahlung (RS0034454). Dass die Überwälzung der Erhaltung (Therme)
-  und der Vertragserrichtungskosten „entgegen Abs 1“ geleistet ist, folgt aus RS0069983 (Z 1) und RS0112440;
-  eine Entscheidung, die dafür die zehn Jahre nennt, wurde nicht gefunden (Lesart des Wortlauts). Die
+  und der Vertragserrichtungskosten „entgegen Abs 1“ geleistet ist, folgt aus RS0069983 (Z 1) und RS0112440
+  (Norm „MRG §27 Abs1 Z1“; in 5Ob224/99y, aus der RS0112440 stammt, sahen die Vorinstanzen den Rückzahlungsanspruch
+  „gemäß § 27 Abs 1 Z 1 und Abs 3 MRG“; der OGH wies den Revisionsrekurs zurück). Satz 3 knüpft die zehn Jahre an alle „entgegen den Bestimmungen des Abs. 1 vereinnahmten
+  Leistungen“, ohne nach der Ziffer zu unterscheiden; die Ziffer 1 ist damit erfasst. Issue #109 gelöst durch den
+  Wortlaut: eine Entscheidung, die die zehn Jahre eigens für Vertragserrichtungs- oder überwälzte Erhaltungskosten nennt,
+  wurde nicht gefunden (gelesen: 5Ob72/87, 5Ob224/99y, 5Ob287/06a, 3Ob268/09x; 6Ob193/23k Rz 21 nennt sie nur für
+  Z 3, Vermittlungsentgelt). Die Zuordnung zu Abs 1 folgt aus dem Wortlaut und der Einordnung der Rechtssätze
+  unter Z 1; die Anwendung von Satz 3 auf diese Posten ist deshalb Wortlaut, nicht Analogie. Der Anspruch
+  nach § 27 Abs 3 „schließt in seinem Anwendungsbereich eine Leistungskondiktion nach § 1431 ABGB aus“
+  (RS0033661); „andere Leistungen“ als die des § 27 Abs 3 richten sich nach den allgemeinen Kondiktionen
+  (RS0114593 T3, 5Ob22/08h). Die
   Betriebskosten außerhalb des Katalogs fallen unter §§ 15 bis 26 (§ 21): drei Jahre (RS0034990, § 27 Abs 3
   gilt für Betriebskosten).
 * **§ 4 Abs 3 MieWeG** (`NOR40274269`): „Ist bei einem vor dem 1. Jänner 2026 geschlossenen
@@ -815,10 +824,10 @@ def fristen (v : Vertrag) : Mangel → List Frist
   | .befristungsabschlagNichtBeachtet => zinsFristen v
   | .thermeUeberwaelzung =>
       if istVoll v
-      then [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0069983; zehn Jahre ist die Lesart des Wortlauts, keine Entscheidung dazu gelesen)"]
+      then [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0069983; zehn Jahre nach dem Wortlaut von Satz 3, Issue #109)"]
       else []
   | .vertragserrichtungskosten =>
-      [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (RS0112440 zur Rückforderbarkeit; zehn Jahre ist die Lesart des Wortlauts, keine Entscheidung dazu gelesen)"]
+      [zehnJahre v "§ 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0112440; zehn Jahre nach dem Wortlaut von Satz 3, Issue #109)"]
   | .abloeseVerboten => [zehnJahre v "§ 27 Abs 3 Satz 3 MRG (Leistungen nach Abs 1)"]
   | .betriebskostenAusserhalbKatalog =>
       [{ art := .verjaehrung, stelle := "§ 27 Abs 3 Satz 3 MRG (§§ 15 bis 26; für Betriebskosten RS0034990)"
@@ -1584,6 +1593,17 @@ theorem muster_zulaessig : maengel musterVertrag = [] ∧ befunde musterVertrag 
 
 /-- Das Formular mit Mängeln hat vierzehn Mängel, darunter die unten genannten. -/
 theorem beispiel_vierzehn_befunde : (befunde beispielVertrag).length = 14 := by
+  decide
+
+set_option maxRecDepth 20000 in
+/-- Issue #109, beide Richtungen: Vertragserrichtungskosten (480 Euro, gezahlt am 1. 3. 2026, § 27 Abs 1 Z 1
+    MRG) verjähren nach § 27 Abs 3 Satz 3 MRG in zehn Jahren, der letzte Tag ist der 1. 3. 2036; Betriebskosten
+    außerhalb des Katalogs (§§ 15 bis 26) verjähren dagegen in drei Jahren, der letzte Tag ist der 1. 3. 2029. -/
+example :
+    (fristen { beispielVertrag with abschluss := ⟨2026, 3, 1⟩, vertragserrichtungCent := 48000 }
+        .vertragserrichtungskosten).map (fun f => (f.jahre, f.ende)) = [(10, some ⟨2036, 3, 1⟩)] ∧
+    (fristen { beispielVertrag with abschluss := ⟨2026, 3, 1⟩ }
+        .betriebskostenAusserhalbKatalog).map (fun f => (f.jahre, f.ende)) = [(3, some ⟨2029, 3, 1⟩)] := by
   decide
 
 /-- Die Mängel des Formulars im Einzelnen (in der Reihenfolge des Berichts). -/
