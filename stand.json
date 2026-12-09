@@ -6450,6 +6450,10 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "NOR40120153",
+      "historisch": [
+        "NOR40045370"
+      ],
+      "notiz": "Stammfassung NOR40045370 (Zwangsausgleich und Ausgleich statt Sanierungsplan) zum Vergleich zitiert, weil die Erläuterungen (124 BlgNR XXII. GP) zu ihr geschrieben sind.",
       "dateien": [
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/Faelle/Insolvenzantrag.lean"
