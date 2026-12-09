@@ -19,7 +19,7 @@ Berta ist Rechtsanwältin und führt eine Einzelkanzlei. Ihre Berufshaftpflichtv
 1. Genügt ihre Versicherung als Einzelanwältin? Und für die GmbH? Wie weit haften die Gesellschafter bei einem Schaden von 2 000 000 Euro?
 2. Berta vereinbart mit einem Mandanten, dass sie 30 % des ihm zugesprochenen Betrags von 30 000 Euro erhält (Tarif 5 400 Euro). Was kann sie fordern? Wie wäre es bei einem Pauschalhonorar von 4 800 Euro?
 3. Im Jahr 2026 war sie als bestellte Verfahrenshelferin tätig: elf Verhandlungstage; ein anderes Mal zehn Verhandlungstage, 40 Verhandlungsstunden und zwei Wochen Verlängerung der Rechtsmittelfrist. Hat sie Anspruch auf Vergütung? Bis wann muss sie den Antrag stellen?
-4. Ihre Berechtigung ruht ab 10. Jänner 2028. Wem muss sie das mitteilen? Sie stellt am 15. Dezember 2027 einen Antrag auf Leistungen aus der Versorgungseinrichtung; wann endet die Entscheidungsfrist?
+4. Ihre Berechtigung ruht ab 10. Jänner 2028, und die Rechtsanwaltskammer verständigt davon am 12. Jänner 2028. Wem muss die Rechtsanwaltskammer das mitteilen? Berta stellt am 15. Dezember 2027 einen Antrag auf Leistungen aus der Versorgungseinrichtung; wann endet die Entscheidungsfrist?
 
 Cornelius ist Notar. Er verletzt am 15. Mai 2027 fahrlässig eine Berufspflicht; der Schaden, zu dem das geeignet war, beträgt 3 000 Euro.
 
@@ -40,9 +40,9 @@ Dagmar ist Steuerberaterin und übt den Beruf selbständig aus.
   persönlich zu tragen: 1 000 000 Euro (`haftpflicht_berta`).
 * **Honorar (Teil 2):** Die Quota litis ist nichtig, es gebührt nur der Tarif von 5 400 Euro; das Pauschalhonorar von 4 800 Euro ist frei vereinbar (`honorar_berta`).
 * **Vergütung (Teil 3):** Elf Verhandlungstage genügen (mehr als zehn). Bei zehn Tagen und 40 Stunden kommen 20 gleichgehaltene Stunden für zwei Wochen Fristverlängerung dazu: 60 Stunden, mehr als 50. Der Antrag für Leistungen im Jahr 2026 ist bis 31. März 2027 zu stellen (`verguetung_berta`).
-* **Fassung 2028 (Teil 4):** Ab 1. Jänner 2028 ist auch die Versorgungseinrichtung zu verständigen, bis 31. Dezember 2027 nur der Rechtsanwaltskammertag; die Entscheidungsfrist endet nach der Lesart des Modells am 15. März 2028, in beiden Fassungen gleich (`fassung_berta`).
+* **Fassung 2028 (Teil 4):** Ab 1. Jänner 2028 hat die Rechtsanwaltskammer auch die Versorgungseinrichtung zu verständigen, bis 31. Dezember 2027 nur den Rechtsanwaltskammertag; die Entscheidungsfrist endet nach der Lesart des Modells am 15. März 2028, in beiden Fassungen gleich (`fassung_berta`).
 * **Notar (Teil 5):** Mit 3 000 Euro Schaden liegt die Verletzung unter der Grenze von 3 600 Euro; ohne Wiederholung bleibt es eine Ordnungswidrigkeit. Die Vorstrafe mit Geldbuße über 3 600 Euro zählt drei Jahre ab Rechtskraft: Tat im Mai 2027 liegt bei Rechtskraft Dezember 2025 innerhalb, bei Rechtskraft Dezember 2023
-  außerhalb. Dann ist die Verletzung ein Disziplinarvergehen (`notar_cornelius`).
+  außerhalb. Im ersten Fall (Rechtskraft Dezember 2025) ist die Verletzung ein Disziplinarvergehen, im zweiten eine Ordnungswidrigkeit (`notar_cornelius`).
 * **Strafen und Verjährung (Teil 6):** Die Geldbuße von 12 000 Euro liegt im Rahmen bis 50 000 Euro, die Suspension von 13 Monaten über dem Höchstmaß von einem Jahr. Das Verfahren ist nach der kumulativen Lesart bis 15. Mai 2032 einzuleiten (fünf Jahre nach der Beendigung), am 16. Mai 2032 ist die Verfolgung ausgeschlossen
   (`strafe_cornelius`).
 * **Versicherung (Teil 7):** Mindestens 72 673 Euro, ein Cent weniger genügt nicht; für Wirtschaftstreuhänder ist die Mindestsumme weit unter der der Anwälte (`versicherung_dagmar`).
@@ -91,9 +91,9 @@ theorem verguetung_berta :
   decide
 
 open RAO.Fassung2028 in
-/-- Teil 4: Ruhen ab 10. Jänner 2028: Fassung ab 2028, Versorgungseinrichtung ist mitzuverständigen, bis 2027 nicht. Der Antrag vom 15. Dezember 2027 wird nach beiden Fassungen mit gleichem Fristende (15. März 2028, Lesart) behandelt. -/
+/-- Teil 4: Mitteilung der Kammer am 12. Jänner 2028: Fassung ab 2028, die Versorgungseinrichtung ist mitzuverständigen, bis 2027 nicht. Der Antrag vom 15. Dezember 2027 wird nach beiden Fassungen mit gleichem Fristende (15. März 2028, Lesart) behandelt. -/
 theorem fassung_berta :
-    fassungAm ⟨2028, 1, 10⟩ = .ab2028 ∧ Stelle.versorgungseinrichtung ∈ mitteilungsempfaenger .ab2028 ∧
+    fassungAm ⟨2028, 1, 12⟩ = .ab2028 ∧ Stelle.versorgungseinrichtung ∈ mitteilungsempfaenger .ab2028 ∧
     Stelle.versorgungseinrichtung ∉ mitteilungsempfaenger .bis2027 ∧ fassungAm ⟨2027, 12, 15⟩ = .bis2027 ∧
     entscheidungsfristEnde .bis2027 ⟨2027, 12, 15⟩ = ⟨2028, 3, 15⟩ ∧ entscheidungsfristEnde .ab2028 ⟨2027, 12, 15⟩ = ⟨2028, 3, 15⟩ := by
   decide

@@ -25,7 +25,7 @@ Abgefragt: `ris.py judikatur "RAO §16" --gericht Justiz --text` (17 Treffer, di
 
 ## Befunde
 
-* Der **Anteil am Zuerkannten** (Quota litis) und das **Ansichlösen** der Streitsache sind verboten, ein **reines Erfolgshonorar** nicht ohne Weiteres: es ist nur dann verboten, wenn es einer Streitanteilsvereinbarung gleichkommt (RS0038371, Parameter `gleichtStreitanteil`). Das Modell kennt dafür drei Ausgänge statt „erlaubt“ und „verboten“ (`Beurteilung`); „frei vereinbar“ sagt nicht, dass das Honorar auch sittengemäß ist (RS0038770: § 879 Abs 2 Z 4 ABGB bleibt offen).
+* Der **Anteil am Zuerkannten** (Quota litis) und das **Ansichlösen** der Streitsache sind verboten, ein **reines Erfolgshonorar** nicht ohne Weiteres: es ist verboten, wenn es einer Streitanteilsvereinbarung gleichkommt (RS0038371, Parameter `gleichtStreitanteil`); nach demselben Rechtssatz darf es außerdem zum Entgelt für den Misserfolg nicht in krassem Missverhältnis stehen. Diese zweite Schranke ist nicht modelliert; `erfolgshonorar false` heißt deshalb nur „frei vereinbar nach § 16 Abs 1“, nicht „unbedenklich“. Das Modell kennt dafür drei Ausgänge statt „erlaubt“ und „verboten“ (`Beurteilung`); „frei vereinbar“ sagt nicht, dass das Honorar auch sittengemäß ist (RS0038770: § 879 Abs 2 Z 4 ABGB bleibt offen).
 * Bei einer Quota-litis-Vereinbarung bleibt nach RS0038729 nur der Tarif (`anspruch_quota_litis_tarif`); für das Ansichlösen sagt das Modell dazu nichts (`none`).
 * Die **Zehn-Stunden-Regel** des Abs 4 macht aus einer Fristverlängerung von drei vollen Wochen allein 30 Verhandlungsstunden (`wochen_stunden`): sie bringt schon einen Teil der 50 Stunden, ohne dass ein Verhandlungstag stattgefunden hat.
 * Sätze, die nur Definitionen entfalten (ausgewiesen): `frei_nur_ohne_verbot`, `ohne_bestellung_keine_obergrenze`, `bestellter_hoechstens_ersatz`, `antrag_am_31_maerz_rechtzeitig`.
@@ -34,7 +34,7 @@ Abgefragt: `ris.py judikatur "RAO §16" --gericht Justiz --text` (17 Treffer, di
 
 * Beträge in Cent. „Tarif“ ist ein Parameter (der Anspruch nach dem Rechtsanwaltstarifgesetz oder den Autonomen Honorar-Kriterien ist nicht modelliert).
 * **Frist nach Abs 4 Satz 3:** „bis spätestens zum 31. März“ ist der 31. März des auf das Leistungsjahr folgenden Jahres, einschließlich dieses Tages. Das Gesetz nennt keine Verlängerung bei Samstag, Sonntag oder Feiertag; ob § 125 oder § 126 ZPO sinngemäß gilt, ist offen (**Issue-Kandidat**). Das Modell verschiebt nicht.
-* **Verhandlungsstunden:** Abs 4 sagt „mehr als zehn Verhandlungstage oder insgesamt mehr als 50 Verhandlungsstunden“; das Modell zählt ganze Verhandlungstage und volle Stunden und lässt Teilstunden und die Zählung innerhalb eines Jahres ab dem ersten Verhandlungstag als Eingabe. Zur Gleichhaltung der Rechtsmittelfrist rechnet es volle Wochen mal zehn Stunden, wie im Wortlaut.
+* **Verhandlungsstunden:** Abs 4 sagt „mehr als zehn Verhandlungstage oder insgesamt mehr als 50 Verhandlungsstunden“; das Modell zählt ganze Verhandlungstage und volle Stunden und lässt Teilstunden und die Zählung innerhalb eines Jahres ab dem ersten Verhandlungstag als Eingabe. Zur Gleichhaltung der Rechtsmittelfrist rechnet es volle Wochen mal zehn Stunden, wie im Wortlaut; dass die Gleichhaltung „auf Antrag des Rechtsanwalts“ erfolgt (Abs 4 Satz 2), ist nicht modelliert (die Wochen sind Eingabe).
 * **Bestellter Rechtsanwalt:** Die Obergrenze nach Abs 2 Satz 2 steht unter dem Vorbehalt „weitergehender verfahrensrechtlicher Vorschriften“; `none` heißt deshalb nicht „unbegrenzt“, sondern von dieser Bestimmung nicht begrenzt.
 
 ## Nicht modelliert
@@ -53,7 +53,7 @@ open AustrianLawLean.Grundlagen
 inductive Vereinbarung where
   /-- Honorar nach Zeit, Pauschale oder festem Betrag: „frei vereinbaren“. -/
   | zeitOderPauschale
-  /-- Erfolgshonorar; `gleichtStreitanteil` sagt, ob es so gestaffelt ist, dass es einer Streitanteilsvereinbarung gleichkommt (OGH RS0038371). -/
+  /-- Erfolgshonorar; `gleichtStreitanteil` sagt, ob es so gestaffelt ist, dass es einer Streitanteilsvereinbarung gleichkommt (OGH RS0038371; das krasse Missverhältnis zum Entgelt bei Misserfolg ist nicht modelliert). -/
   | erfolgshonorar (gleichtStreitanteil : Bool)
   /-- Der Rechtsanwalt lässt sich einen bestimmten Teil des der Partei zuerkannten Betrags versprechen (Quota litis). -/
   | anteilAmZuerkannten
@@ -111,7 +111,7 @@ theorem ohne_bestellung_keine_obergrenze (ersatz : Nat) : obergrenzeGegenPartei 
 theorem bestellter_hoechstens_ersatz (ersatz : Nat) : obergrenzeGegenPartei true ersatz = some ersatz := by
   simp [obergrenzeGegenPartei]
 
-/-- § 16 Abs 4 Satz 2 RAO: Verhandlungsstunden, die einer Fristverlängerung gleichgehalten werden: zehn Stunden je voller Woche der Verlängerung der Rechtsmittelfrist und der Frist für die Gegenausführung. -/
+/-- § 16 Abs 4 Satz 2 RAO: Verhandlungsstunden, die einer Fristverlängerung gleichgehalten werden: zehn Stunden je voller Woche der Verlängerung der Rechtsmittelfrist und der Frist für die Gegenausführung (nach dem Gesetz „auf Antrag des Rechtsanwalts“; der Antrag ist nicht modelliert, die Wochen sind Eingabe). -/
 def gleichgehalteneStunden (wochenRechtsmittel wochenGegenausfuehrung : Nat) : Nat :=
   10 * (wochenRechtsmittel + wochenGegenausfuehrung)
 

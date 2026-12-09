@@ -29,9 +29,9 @@ Abgefragt: `ris.py judikatur "WTBG 2017 §9"`, `"§10"`, `"§11"`, `"§13"` (Jus
 
 ## Befunde
 
-* **Alle fünf allgemeinen Voraussetzungen sind kumulativ** (§ 8 Abs 1); die Befreiungen von Versicherung und Berufssitz (Abs 3 und 4) gelten nur bei ausschließlicher Tätigkeit im Dienstverhältnis (Versicherung: bei einem *anderen Wirtschaftstreuhänder*, Berufssitz: in einem Dienstverhältnis allgemein) und beim Berufssitz zusätzlich beim Ruhen. Der Unterschied ist im Modell sichtbar (`dienstverhaeltnis_andere_befreiungen`).
+* **Alle fünf allgemeinen Voraussetzungen sind kumulativ** (§ 8 Abs 1); die Befreiungen von Versicherung und Berufssitz nach § 8 Abs 3 und 4 gelten nur bei ausschließlicher Tätigkeit im Dienstverhältnis (Versicherung: bei einem *anderen Wirtschaftstreuhänder*, Berufssitz: in einem Dienstverhältnis allgemein) und beim Berufssitz zusätzlich beim Ruhen. Der Unterschied ist im Modell sichtbar (`dienstverhaeltnis_andere_befreiungen`). Die Ausnahme der Versicherungspflicht für einzelne Tätigkeiten nach § 11 Abs 2 (ein anderer Berufsberechtigter haftet und ist mitversichert) ist nicht modelliert.
 * **Mindestversicherungssumme 72 673 Euro** je Versicherungsfall, im Modell 7 267 300 Cent (`mindestsummeCent`). Das ist weniger als die 400 000 Euro, die § 21a RAO für die Einzelanwaltskanzlei verlangt (siehe `RAO.Haftpflicht`). Eine Obergrenze für alle Versicherungsfälle eines Jahres regelt § 11 Abs 3 Satz 2 nur durch Verweis auf § 158c VersVG; sie ist nicht modelliert.
-* **Fachprüfung (§ 13):** Die Zulassung ist ohne Praxis nicht möglich; die teilweise Anrechnung von Teilzeittätigkeit (Abs 3) rechnet das Modell ohne Rundung als Bruchteil der Vollzeit (`zeitErfuellt`, Lesart). Teilzeit wird höchstens bis zur Vollzeit angerechnet.
+* **Fachprüfung (§ 13):** Die Zulassung ist ohne Praxis nicht möglich (bei einer festgesetzten Vollzeit von mehr als null Stunden, siehe `zeitErfuellt`); die teilweise Anrechnung von Teilzeittätigkeit (Abs 3) rechnet das Modell ohne Rundung als Bruchteil der Vollzeit (`zeitErfuellt`, Lesart). Teilzeit wird höchstens bis zur Vollzeit angerechnet.
 * Sätze, die nur Definitionen entfalten (ausgewiesen): `dienstverhaeltnis_andere_befreiungen`, `zeitErfuellt_vollzeit`, `kein_berufssitz_im_ruhen`.
 
 ## Annahmen und Lesarten
@@ -45,7 +45,7 @@ Abgefragt: `ris.py judikatur "WTBG 2017 §9"`, `"§10"`, `"§11"`, `"§13"` (Jus
 
 ## Nicht modelliert
 
-* Die „Vertrauenswürdigkeit“ jenseits der Verurteilungen des § 9, Handlungsfähigkeit, Gesellschaften (Anerkennung, §§ 41 ff), Dienstleistungs- und Niederlassungsfreiheit (§§ 6, 7), Berufssitz (§ 12), das Verfahren (§§ 14 bis 16), das Fachprüfungsverfahren selbst, die Bestellungsurkunde, das Ruhen und Erlöschen (§§ 18 ff) und der Verordnungsinhalt zu § 13 Abs 4.
+* Die Ausnahme von der Versicherungspflicht nach § 11 Abs 2, die Meldepflicht der Versicherer (§ 11 Abs 5), die „Vertrauenswürdigkeit“ jenseits der Verurteilungen des § 9, Handlungsfähigkeit, Gesellschaften (Anerkennung, §§ 41 ff), Dienstleistungs- und Niederlassungsfreiheit (§§ 6, 7), Berufssitz (§ 12), das Verfahren (§§ 14 bis 16), das Fachprüfungsverfahren selbst, die Bestellungsurkunde, das Ruhen und Erlöschen (§§ 18 ff) und der Verordnungsinhalt zu § 13 Abs 4.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -192,7 +192,7 @@ inductive Ausuebung where
   | dienstverhaeltnisSonst
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 3 WTBG 2017: Von der Versicherung befreit ist nur, wer ausschließlich bei einem anderen Wirtschaftstreuhänder im Dienstverhältnis tätig ist. -/
+/-- § 8 Abs 3 WTBG 2017: Von der Aufrechterhaltung der Versicherung befreit ist, wer ausschließlich bei einem anderen Wirtschaftstreuhänder im Dienstverhältnis tätig ist (die Ausnahme der Versicherungspflicht für einzelne Tätigkeiten nach § 11 Abs 2 ist nicht modelliert). -/
 def versicherungBefreit (a : Ausuebung) : Bool := a == .dienstverhaeltnisWirtschaftstreuhaender
 
 /-- § 8 Abs 4 WTBG 2017: Vom Berufssitz befreit ist, wer ausschließlich in einem Dienstverhältnis tätig ist, und wer sich im Ruhen der Befugnis befindet. -/
@@ -323,19 +323,19 @@ inductive Weg where
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 3 WTBG 2017: Eine Tätigkeit zählt höchstens im Verhältnis ihrer Wochenarbeitszeit zur bei Wirtschaftstreuhändern festgesetzten Vollzeit (Lesart ohne Rundung): Die erforderlichen
-    `erforderlichMonate` sind erfüllt, wenn `erforderlichMonate * vollzeit ≤ monate * min wochenstunden vollzeit`. -/
+    `erforderlichMonate` sind erfüllt, wenn `erforderlichMonate * vollzeit ≤ monate * min wochenstunden vollzeit`. Eine festgesetzte Vollzeit von null Stunden gibt es nicht; dann ist nichts erfüllt (sonst wäre jede Zeit, auch keine, genug). -/
 def zeitErfuellt (monate wochenstunden vollzeit erforderlichMonate : Nat) : Bool :=
-  erforderlichMonate * vollzeit ≤ monate * min wochenstunden vollzeit
+  0 < vollzeit && erforderlichMonate * vollzeit ≤ monate * min wochenstunden vollzeit
 
 /-- (ausgewiesen: entfaltet `zeitErfuellt`) Bei Vollzeit zählen die Monate ungekürzt. -/
-theorem zeitErfuellt_vollzeit (m v e : Nat) : zeitErfuellt m v v e = decide (e * v ≤ m * v) := by
-  simp [zeitErfuellt]
+theorem zeitErfuellt_vollzeit (m v e : Nat) (hv : 0 < v) : zeitErfuellt m v v e = decide (e * v ≤ m * v) := by
+  simp [zeitErfuellt, hv]
 
 /-- Befund: Mehr als Vollzeit zählt nicht mehr als Vollzeit. -/
 theorem zeitErfuellt_nicht_ueber_vollzeit (m w v e : Nat) (h : zeitErfuellt m w v e = true) : zeitErfuellt m v v e = true := by
   unfold zeitErfuellt at *
-  simp only [decide_eq_true_eq] at *
-  exact Nat.le_trans h (Nat.mul_le_mul_left m (by omega))
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at *
+  exact ⟨h.1, Nat.le_trans h.2 (Nat.mul_le_mul_left m (by omega))⟩
 
 /-- Ein Bewerber um die Zulassung zur Fachprüfung. -/
 structure Zulassungswerber where
@@ -382,6 +382,11 @@ theorem ohne_studium_kein_weg_abs1 (w : Zulassungswerber) (v : Nat) (h : w.ects 
     (h3 : zeitErfuellt w.monateBilanzbuchhalter w.stundenBilanzbuchhalter v 42 = false) : zulassung w v = .nichtZugelassen := by
   have : ¬ (180 ≤ w.ects) := by omega
   simp [zulassung, this, h2, h3]
+
+/-- Gegenbeispiel zur Nullstunden-Falle: Bei einer festgesetzten Vollzeit von null Stunden ist keine Zeit genug, auch nicht mit Monaten. -/
+example : zeitErfuellt 0 0 0 18 = false ∧ zeitErfuellt 36 20 0 18 = false ∧
+    zulassung ⟨180, 0, 0, 0, 0, false, 0, 0, false⟩ 0 = .nichtZugelassen := by
+  decide
 
 example : zeitErfuellt 18 40 40 18 = true ∧ zeitErfuellt 17 40 40 18 = false ∧ zeitErfuellt 36 20 40 18 = true ∧ zeitErfuellt 35 20 40 18 = false ∧
     zeitErfuellt 18 60 40 18 = true := by

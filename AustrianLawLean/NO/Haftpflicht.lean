@@ -21,7 +21,7 @@ Abgefragt: `ris.py judikatur "NO §30" --gericht Justiz --text`: 0 Treffer. Kein
 
 ## Befunde
 
-* Die Mindestversicherungssumme des Notars ist dieselbe wie die des Einzelanwalts, 400 000 Euro je Versicherungsfall (`gleich_wie_einzelanwalt`); anders als bei der Rechtsanwalts-GmbH gibt es für Notare keine höhere Summe und keine persönliche Haftung der Gesellschafter „in Höhe des fehlenden Versicherungsschutzes“ im Wortlaut des § 30 (`kleiner_als_anwaltsgesellschaft`).
+* Die Mindestversicherungssumme des Notars ist dieselbe wie die des Einzelanwalts, 400 000 Euro je Versicherungsfall (`gleich_wie_einzelanwalt`); anders als bei der Rechtsanwalts-GmbH (§ 21a Abs 4 RAO) gibt es für Notare keine höhere Summe und keine ausdrückliche persönliche Haftung der Gesellschafter für den fehlenden Versicherungsschutz im Wortlaut des § 30 (`kleiner_als_anwaltsgesellschaft`).
 * Bei fehlender Versicherung trotz Aufforderung ist **die Suspension zu verhängen**; anders als bei Rechtsanwälten (Untersagung bis zum Nachweis, § 21a Abs 2 RAO) nennt § 30 Abs 2 keine Befristung bis zum Nachweis (`folge`). Das Modell sagt zur Dauer nichts.
 * Sätze, die nur Definitionen entfalten (ausgewiesen): `genuegt_iff`, `ohne_aufforderung_keine_suspension`.
 

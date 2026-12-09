@@ -65,7 +65,7 @@ inductive Stelle where
   | vorstandVersorgungseinrichtung
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 3 Satz 2 RAO: Empfänger der unverzüglichen Mitteilung über Ruhen oder Erlöschen der Berechtigung, in beiden Fassungen. -/
+/-- § 21 Abs 3 Satz 2 RAO: Empfänger der unverzüglichen Mitteilung über Ruhen oder Erlöschen der Berechtigung, in beiden Fassungen. Mitteilen muss sie die Rechtsanwaltskammer, nicht die Rechtsanwältin oder der Rechtsanwalt. -/
 def mitteilungsempfaenger : Fassung → List Stelle
   | .bis2027 => [.rechtsanwaltskammertag]
   | .ab2028 => [.rechtsanwaltskammertag, .versorgungseinrichtung]

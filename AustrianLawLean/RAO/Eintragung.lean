@@ -47,7 +47,7 @@ Abgefragt: `ris.py judikatur "RAO §5"`, `"RAO §2"` und `"RAO §34"` beim OGH (
 
 ## Nicht modelliert
 
-* Die Gleichstellung der Staatsangehörigkeiten (§ 1 Abs 3), die Eintragung im Firmenbuch (§ 1 Abs 4 und 5), die Anrechnung und Gleichhaltung von Zeiten im Einzelnen (§ 2 Abs 1, 3, 4), das Studium im Ausland (§ 3 Abs 4), das Gutachten nach § 5 Abs 1a, die Veröffentlichung der Eintragung (Abs 5), die Rechtsanwaltsprüfung (§ 4 und Rechtsanwaltsprüfungsgesetz), das Verfahren der Berufung (§ 34 Abs 3), die Rechtsfolgen des Ruhens im Übrigen, Streichung von Rechtsanwaltsanwärtern (§ 34 Abs 4) und die Eintragung nach einem Disziplinarerkenntnis (§ 5 Abs 4, Disziplinarstatut).
+* Die Gleichstellung der Staatsangehörigkeiten (§ 1 Abs 3) und ihre Wirkung beim Verlust der Staatsbürgerschaft (§ 34 Abs 5: kein Erlöschen, wenn die Staatsangehörigkeit eines gleichgestellten Staates bleibt; `Erloeschensgrund.verlustStaatsbuergerschaft` ist deshalb nur der Verlust ohne diese Ausnahme), die Eintragung im Firmenbuch (§ 1 Abs 4 und 5), die Anrechnung und Gleichhaltung von Zeiten im Einzelnen (§ 2 Abs 1, 3, 4), das Studium im Ausland (§ 3 Abs 4), das Gutachten nach § 5 Abs 1a, die Veröffentlichung der Eintragung (Abs 5), die Rechtsanwaltsprüfung (§ 4 und Rechtsanwaltsprüfungsgesetz), das Verfahren der Berufung (§ 34 Abs 3), die Rechtsfolgen des Ruhens im Übrigen, Streichung von Rechtsanwaltsanwärtern (§ 34 Abs 4) und die Eintragung nach einem Disziplinarerkenntnis (§ 5 Abs 4, Disziplinarstatut).
 
 Keine Rechtsauskunft. Siehe README.
 -/

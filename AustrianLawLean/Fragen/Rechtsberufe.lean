@@ -17,7 +17,7 @@ namespace AustrianLawLean.Fragen.Rechtsberufe
 
 open RAO.Honorar in
 /-- **Frage:** Ich bin Rechtsanwalt und habe mit meiner Mandantin vereinbart, dass ich 25 % des ihr zugesprochenen Betrags als Honorar erhalte. Es werden 40 000 Euro zugesprochen; mein Tarifhonorar wäre 6 500 Euro. Kann ich die vereinbarten 10 000 Euro fordern?
-    **Antwort:** Nein, die Vereinbarung eines Anteils am Zuerkannten ist ein verbotenes Erfolgshonorar (Quota litis, § 879 Abs 2 Z 2 ABGB) und nichtig; nach dem Modell (Anwendung von OGH RS0038729) gebührt nur der Tarif, hier 6 500 Euro.
+    **Antwort:** Nein, die Vereinbarung eines Anteils am Zuerkannten ist die verbotene Quota litis (§ 879 Abs 2 Z 2 ABGB, § 16 RAO) und nichtig (ein bloßes Erfolgshonorar ist dagegen nicht schon deshalb verboten); nach dem Modell (Anwendung von OGH RS0038729) gebührt nur der Tarif, hier 6 500 Euro.
     Eine Vereinbarung nach Zeit oder ein Pauschalhonorar wäre dagegen nach § 16 Abs 1 RAO frei vereinbar gewesen; ob sie sittenwidrig ist, bleibt davon unberührt. -/
 theorem frage_quota_litis :
     beurteile .anteilAmZuerkannten = .quotaLitisVerboten ∧ anspruchCent .anteilAmZuerkannten 1000000 650000 = some 650000 ∧
@@ -35,11 +35,11 @@ theorem frage_gmbh_summe :
   decide
 
 open RAO.Fassung2028 in
-/-- **Frage:** Meine Berechtigung zur Rechtsanwaltschaft ruht ab dem 10. Jänner 2028. Muss ich das auch der Versorgungseinrichtung der österreichischen Rechtsanwaltschaft mitteilen?
-    **Antwort:** Ja, nach der Fassung des § 21 Abs 3 RAO ab 1. Jänner 2028 (kundgemacht, nicht die geltende) ist das Ruhen unverzüglich dem Österreichischen Rechtsanwaltskammertag und der Versorgungseinrichtung mitzuteilen. Nach der Fassung bis 31. Dezember 2027
-    war nur der Rechtsanwaltskammertag zu verständigen. Am 10. Jänner 2028 gilt die Fassung ab 2028 (`fassungAm`). -/
+/-- **Frage:** Meine Berechtigung zur Rechtsanwaltschaft ruht ab dem 10. Jänner 2028, und meine Rechtsanwaltskammer verständigt davon am 12. Jänner 2028. Muss die Rechtsanwaltskammer das auch der Versorgungseinrichtung der österreichischen Rechtsanwaltschaft mitteilen?
+    **Antwort:** Ja, nach der Fassung des § 21 Abs 3 RAO ab 1. Jänner 2028 (kundgemacht, nicht die geltende) hat die Rechtsanwaltskammer das Ruhen unverzüglich dem Österreichischen Rechtsanwaltskammertag und der Versorgungseinrichtung mitzuteilen; die Pflicht trifft die Kammer, nicht die Rechtsanwältin oder den Rechtsanwalt.
+    Nach der Fassung bis 31. Dezember 2027 war nur der Rechtsanwaltskammertag zu verständigen. Am 12. Jänner 2028 gilt die Fassung ab 2028 (`fassungAm`). -/
 theorem frage_mitteilung_2028 :
-    fassungAm ⟨2028, 1, 10⟩ = .ab2028 ∧ Stelle.versorgungseinrichtung ∈ mitteilungsempfaenger .ab2028 ∧
+    fassungAm ⟨2028, 1, 12⟩ = .ab2028 ∧ Stelle.versorgungseinrichtung ∈ mitteilungsempfaenger .ab2028 ∧
     Stelle.versorgungseinrichtung ∉ mitteilungsempfaenger .bis2027 := by
   decide
 

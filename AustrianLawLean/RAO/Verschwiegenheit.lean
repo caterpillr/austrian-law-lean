@@ -30,12 +30,12 @@ Abgefragt: `ris.py judikatur "RAO §9" --gericht Justiz --text` (10 Rechtssätze
 
 * Im **Strafverfahren** hängt das Recht der drei Berufe nur daran, dass das Wissen „in dieser Eigenschaft“ bekannt geworden ist; eine Entbindung durch die Partei kommt im Wortlaut von § 157 Abs 1 Z 2 StPO nicht vor (`strafverfahren_unabhaengig_von_entbindung`). Im **Zivilprozess** wirkt die Entbindung bei Notar und Wirtschaftstreuhänder (Z 3, `zivil_notar_entbindung`), beim Rechtsanwalt nach dem Wortlaut von Z 4 für das von der Partei Anvertraute nicht (`zivil_anwalt_anvertraut_trotz_entbindung`).
 * Eine **bösgläubige oder sonstige Weitergabe** wird von § 9 Abs 7 RAO nicht beurteilt: das Modell sagt dazu „nicht geregelt“, nicht „verletzt“ (`weitergabe_nur_gutglaeubig_geregelt`).
-* Sätze, die nur Definitionen entfalten (ausgewiesen): `strafverfahren_unabhaengig_von_entbindung`, `zivil_notar_entbindung`, `zivil_anwalt_anvertraut_trotz_entbindung`, `weitergabe_nur_gutglaeubig_geregelt`, `umgehung_geschuetzt`.
+* Sätze, die nur Definitionen entfalten (ausgewiesen): `strafverfahren_unabhaengig_von_entbindung`, `zivil_notar_entbindung`, `zivil_anwalt_anvertraut_trotz_entbindung`, `zivil_notar_ohne_z4`, `weitergabe_nur_gutglaeubig_geregelt`, `umgehung_geschuetzt`.
 
 ## Annahmen und Lesarten
 
 * **Tatsache unter der Pflicht** (`Wissen.unterPflicht`): Ob eine Tatsache von der Verschwiegenheitspflicht des Berufs erfasst ist (Rechtsanwalt: anvertraut oder sonst bekannt und im Interesse der Partei; Notar: Verhandlungen vor ihm; Wirtschaftstreuhänder: anvertraute Angelegenheiten), ist ein Parameter, keine Rechenregel.
-* **Zivilprozess, Rechtsanwalt, Z 4:** Der Wortlaut nennt keine Entbindung; das Modell folgt dem Wortlaut. Ob die Entbindung durch die Partei das Verweigerungsrecht dennoch beseitigt, ist eine Auslegungsfrage, die das Modell nicht entscheidet (**Issue-Kandidat**; im RIS wurde dazu nicht gesucht).
+* **Zivilprozess, Rechtsanwalt, Z 4:** Der Wortlaut nennt keine Entbindung; das Modell folgt dem Wortlaut. Ob die Entbindung durch die Partei das Verweigerungsrecht dennoch beseitigt, ist eine Auslegungsfrage, die das Modell nicht entscheidet (**Issue-Kandidat**). Abgefragt: `ris.py judikatur "ZPO §321 Abs1 Z4" --gericht Justiz --text` (2 Rechtssätze). **OGH RS0040559** sagt nur, dass ein Anwalt, der im Auftrag von Vertragsparteien einen Vertrag verfasst, sich nicht auf eine fehlende Entbindung durch einen der Vertragspartner berufen kann, wenn er über Vereinbarungen anlässlich der Abfassung aussagen soll: Was in seiner Gegenwart zwischen den Parteien vereinbart wird, sei nicht von einem Vertragspartner „anvertraut“ (das betrifft den Parameter `anvertraut`, nicht die Wirkung einer Entbindung). **OGH RS0122810** nennt nur den Zweck der Z 3, 4 und 4a (Vertraulichkeit freier Berufe). Zur Wirkung einer Entbindung bei Z 4 fand sich kein Rechtssatz.
 * **Verwaltungs- und Abgabenverfahren:** Das Berufsgesetz verweist auf das Verfahrensgesetz; das Modell nennt dafür `richtetSichNachVerfahrensrecht`. Nur für den Wirtschaftstreuhänder im Abgabenverfahren vor den Finanzbehörden sagt § 80 Abs 3 WTBG 2017 selbst: dieselben Rechte wie ein Rechtsanwalt (`wieRechtsanwaltImAbgabenverfahren`).
 * Die Berufe der Patentanwälte, Verteidiger und anderer in § 157 StPO und § 321 ZPO Genannten sind nicht modelliert.
 
@@ -122,7 +122,7 @@ theorem zivil_anwalt_anvertraut_trotz_entbindung (w : Wissen) (h : w.anvertraut 
     aussagerecht .rechtsanwalt .zivilprozess { w with entbunden := true } = .darfVerweigern := by
   simp [aussagerecht, h]
 
-/-- Befund: Der Notar hat im Zivilprozess für anvertraut gewordene Tatsachen kein Recht aus Z 4; die Z 4 gilt nur dem Rechtsanwalt. Ohne Pflicht nach Z 3 gibt es kein Recht aus dieser Norm. -/
+/-- (ausgewiesen: entfaltet `aussagerecht`) Der Notar hat im Zivilprozess für anvertraut gewordene Tatsachen kein Recht aus Z 4; die Z 4 gilt nur dem Rechtsanwalt. Ohne Pflicht nach Z 3 gibt es kein Recht aus dieser Norm. -/
 theorem zivil_notar_ohne_z4 (w : Wissen) (h : w.unterPflicht = false) :
     aussagerecht .notar .zivilprozess { w with anvertraut := true } = .keinRechtAusDieserNorm := by
   simp [aussagerecht, h]
