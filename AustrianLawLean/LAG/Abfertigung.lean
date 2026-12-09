@@ -48,6 +48,12 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
   Arbeitnehmers ist auch die Lehrzeit zu berücksichtigen.“ Das betrifft die Vorgängerbestimmung; ob und wie die Lehrzeit bei § 111 Abs 3 LAG 2021 zählt, ist hier nicht modelliert
   (Analogie; die vollen Arbeitsjahre sind Eingabe).
 
+**Issue #177, teilweise (Fristberechnung, § 902 und § 903 ABGB):** Weder § 111 Abs 7 Z 4 („spätestens drei Monate nach der Geburt“) noch § 95 Abs 2 („binnen sechs Monaten nach Beendigung“) sagt, wie die Frist zu rechnen ist; § 902 Abs 1 und 2 ABGB (`NOR12018626`) gilt für „eine durch Vertrag oder Gesetz bestimmte Frist“. Eine Entscheidung über die Berechnung einer Frist „nach der Geburt“ zu § 111 Abs 7 Z 4 LAG, zu § 31 LAG 1984 oder zur Parallelnorm § 23a Abs 3 AngG fand sich im RIS nicht (Abfragen `AngG §23a Abs3`, `ABGB §902`, `ABGB §903`). Die folgenden Rechtssätze betreffen die allgemeinen Regeln; ihre Übertragung auf die LAG-Fristen ist Analogie bzw. Lesart:
+* **OGH RS0017517** (`ECLI:AT:OGH0002:1977:RS0017517`, 2 Ob 213/77): „Beginnt die Verjährungsfrist - wie hier - am Unfallstag, dem 4.11.1973 zu laufen, dann wurde die am 4.11.1976 eingelangte Klage gemäß der Vorschrift des § 902 Abs 2 ABGB am letzten Tage der gemäß § 1489 ABGB anzuwendenden Verjährungsfrist und daher noch rechtzeitig bei Gericht eingebracht.“ Das ist der Tag gleicher Benennung für eine nach Jahren bestimmte Frist; zum fehlenden Tag im Zielmonat steht nur der Wortlaut des § 902 Abs 2 („auf den letzten Tag dieses Monats“).
+* **OGH RS0028133** (`ECLI:AT:OGH0002:1975:RS0028133`, 4 Ob 18/75, Norm „AngG §20“): „Gemäß § 902 ABGB ist der letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs Wochen jener Wochentag, der seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“ (Kündigungsfrist des AngG, nicht Abfertigungsfrist.)
+* **OGH RS0017537** (`ECLI:AT:OGH0002:1992:RS0017537`, 4 Ob 546/92, 1 Ob 37/93, 9 ObA 44/08y, 9 ObA 149/15z): „§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).“ Im Arbeitsrecht: **OGH 9 ObA 149/15z, 21. 12. 2015** (`ECLI:AT:OGH0002:2015:009OBA00149.15Z.1221.000`, `JJT_20151221_OGH0002_009OBA00149_15Z0000_000`): „Diese Regelung gilt, sofern gesetzlich nicht anderes bestimmt ist, für alle materiell-rechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie die Setzung einer Rücktrittsfrist“. Fällt der letzte Tag einer Erklärungsfrist auf einen Sonntag oder anerkannten Feiertag, gilt nach § 903 Satz 3 ABGB (`NOR12018627`) der nächstfolgende Werktag (ein Samstag ist im Wortlaut nicht genannt).
+Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erklärungen mit gesetzlicher Frist; das Modell rechnet sie nach § 902 Abs 2 (`Datum.plusMonate`). Dass gerade Abs 7 Z 4 oder § 95 Abs 2 LAG so zu rechnen sind, hat der OGH nach den Abfragen nicht entschieden (Analogie); § 903 Satz 3 ist im Modell nicht abgebildet (siehe „Nicht modelliert“).
+
 ## Befunde
 
 * **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. 12. 2019 unter das alte Recht fielen, solange kein Übertritt nach § 96 erfolgt ist
@@ -73,10 +79,11 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
    (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue-Kandidat).
 3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
 4. Der erste Tag der Raten ist der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Lesart: „drittfolgend“ = Monat der Auflösung plus drei).
-5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`).
+5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`; Ereignistag ist die Beendigung). **Issue #177, teilweise:** Die allgemeine Regel stützen OGH RS0017517 und, für Erklärungsfristen im Arbeitsrecht, § 903 Satz 3 ABGB nach OGH 9 ObA 149/15z (siehe Rechtsprechung); eine Entscheidung gerade zu § 95 Abs 2 oder § 111 Abs 7 Z 4 LAG fand sich nicht (Analogie). Für „spätestens drei Monate nach der Geburt“ gälte dieselbe Rechnung (`frist_nach_geburt`: Geburt 31. 5. 2027, Ende 31. 8. 2027; Geburt 30. 11. 2026, Ende 28. 2. 2027); Abs 7 Z 4 selbst ist nicht modelliert (nur `abs7Fall`).
 
 ## Nicht modelliert
 
+* § 903 Satz 3 ABGB (fällt das Fristende auf einen Sonntag oder anerkannten Feiertag, gilt der nächste Werktag; Issue #177): `verfuegungsfristEnde` rechnet ohne diese Verschiebung und nennt dann ein um Tage zu frühes Ende; Kalender und Feiertage sind nicht modelliert.
 * § 111a (Abfertigung bei Teilpension), Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
   Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
@@ -283,5 +290,10 @@ theorem verfuegungsfrist_grenzen :
     weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 7, 31⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 8, 1⟩ = true ∧
     weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 9, 30⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 10, 1⟩ = true ∧
     weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2027, 1, 15⟩) ⟨2027, 8, 1⟩ = true := by decide +kernel
+
+/-- Befund (§ 111 Abs 7 Z 4, Lesart § 902 Abs 2 ABGB; Issue #177, beidseitig): „Spätestens drei Monate nach der Geburt“ endet am Tag gleicher Benennung: Geburt 31. 5. 2027 gibt 31. 8. 2027 (nicht 30. 8.); fehlt der Tag im Zielmonat, am letzten Tag des Monats (30. 11. 2026 gibt 28. 2. 2027); der Tag nach dem Ende liegt außerhalb. Ohne § 903 Satz 3 ABGB (Sonntag, Feiertag). -/
+theorem frist_nach_geburt :
+    (⟨2027, 5, 31⟩ : Datum).plusMonate 3 = ⟨2027, 8, 31⟩ ∧ (⟨2026, 11, 30⟩ : Datum).plusMonate 3 = ⟨2027, 2, 28⟩ ∧
+    Datum.le ⟨2027, 8, 31⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) ∧ ¬ Datum.le ⟨2027, 9, 1⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) := by decide +kernel
 
 end AustrianLawLean.LAG.Abfertigung
