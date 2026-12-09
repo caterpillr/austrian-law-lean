@@ -2257,6 +2257,7 @@
       "dokumentnummer": "NOR40137145",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/BUAG/Urlaub.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
@@ -33228,7 +33229,11 @@
       "dateien": [
         "AustrianLawLean/BUAG/Urlaub.lean"
       ],
-      "notiz": "Verbrauch und Verfall des Urlaubs (Karenzverlängerung nicht modelliert)"
+      "notiz": "Verbrauch und Verfall des Urlaubs (Karenzverlängerung nicht modelliert); Altfassungen NOR40040260 (2. 7. 2001 bis 31. 12. 2010) und NOR40119893 (2011 bis 2014) in der Normgeschichte zitiert (Issue #136).",
+      "historisch": [
+        "NOR40040260",
+        "NOR40119893"
+      ]
     },
     {
       "kurz": "BUAG",
