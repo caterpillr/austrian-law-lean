@@ -54,6 +54,39 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
   es früher auf oder die sichergestellten Gegenstände werden zu einem früheren Zeitpunkt wieder
   ausgefolgt (§ 13 Abs. 4).“ Als Beendigungsgründe nennen die Materialien nur die Aufhebung durch die
   Behörde (Abs 2, 3) und die Ausfolgung, nicht die Aufhebung des Betretungsverbots.
+* **Issue #14, teilweise (Stand 9. 12. 2026):** Eine Entscheidung zur Frage, ob das mit dem
+  Betretungsverbot als ausgesprochen geltende vorläufige Waffenverbot mit dessen vorzeitiger Aufhebung
+  (§ 38a Abs 7 SPG) endet, wurde auch jetzt nicht gefunden. Abgefragt: Vwgh und Lvwg seit 1. 1. 2020
+  („vorläufiges Waffenverbot Betretungsverbot aufgehoben“, „Waffenverbot Betretungs- und
+  Annäherungsverbot vier Wochen“; beim VwGH keine Treffer, beim LVwG rund 40 Entscheidungen, die
+  einschlägigen im Volltext gelesen), VfGH, Volltexte von Ra 2023/01/0038 und Ro 2023/01/0010,
+  Wortlaut § 13 in der Fassung vom 1. 12. 2019 (ohne den zweiten Satz von Abs 1, der erst mit
+  BGBl. I Nr. 211/2021 kam) und in der geltenden Fassung (Abs 4 unverändert).
+  * **LVwG Niederösterreich, Beschluss vom 27. 11. 2023, LVwG-M-34/003-2023** (Gesetzesprüfungsantrag
+    nach Art 140 B-VG, RIS-Dokument LVWGT_NI_20231127_LVwG_M_34_003_2023_00; nicht bindend, Praxis eines
+    Landesverwaltungsgerichts): „Während argumentiert werden könnte, dass es mit der Dauer des
+    Betretungs- und Annäherungsverbotes gemäß § 38 Abs. 10 SPG (also grundsätzlich zwei Wochen)
+    begrenzt ist und nur im Falle einer Aufhebung des Betretungs- und Annäherungsverbotes durch die
+    Behörde wegfällt, scheint es nach dem Wortlaut des § 13 Abs. 4 WaffG [...] eine Geltungsdauer von
+    vier Wochen zu haben und könnte auch von der Behörde nach § 13 Abs. 2 oder 3 WaffG, unabhängig
+    davon, ob das Betretungs- und Annäherungsverbot fortbesteht, aufgehoben werden.“ Das Gericht hält
+    die Geltungsdauer wegen des „zwangsläufig“ geteilten Schicksals für „offen“ und stellt beide
+    Lesarten nebeneinander; es entscheidet sie nicht. Die Lesart des Modells (Wortlaut Abs 4, vier
+    Wochen) ist dort die, die dem Wortlaut „scheint“ zu entsprechen.
+  * **VfGH 10. 6. 2024, G 3063/2023 ua** (ECLI:AT:VFGH:2024:G3063.2023, RIS
+    `JFT_20240610_23G03063_00`): weist den Antrag auf Aufhebung des § 13 Abs 1 zweiter Satz WaffG ab,
+    behandelt aber nur die Geschlossenheit des Rechtsquellensystems und den Rechtsschutz. Zur Dauer
+    sagt er nichts; die Bundesregierung und das Gericht nehmen nur an, dass „§13 Abs2 bis 4 WaffG“
+    unter Umständen auf die Fälle des Abs 1 zweiter Satz anwendbar sind.
+  * **VwGH Ra 2023/01/0038** (Volltext, Rn 39) und **Ro 2023/01/0010** (Rn 13, Aufhebung nach § 38a
+    Abs 7 SPG als „contrarius actus“ zur Anordnung): Beide Entscheidungen äußern sich nicht zum Ende
+    des Waffenverbots; Ro 2023/01/0010 erwähnt das Waffenverbot nicht. Hinweis: Die Aufhebung nach
+    § 38a Abs 7 SPG setzt voraus, dass das Verbot „nicht hätte angeordnet werden dürfen“. Ob das
+    „zwangsläufig geteilte Schicksal“ (Ra 2023/01/0038) gerade für diese Aufhebung die Rechtswidrigkeit
+    des Waffenverbots und damit sein Ende mit sich bringt, ist ungeklärt; das Modell nimmt es nicht an.
+  Offen bleibt die Antwort auf die Beispielfrage (Betretungsverbot Tag 10, aufgehoben Tag 12);
+  geholfen hätte eine Entscheidung des VwGH oder eine Äußerung der Materialien zur Aufhebung nach
+  § 38a Abs 7 SPG.
 * **VwGH Ro 2023/01/0009** (ECLI:AT:VWGH:2024:RO2023010009.J07): Auch das in § 13 Abs 1 zweiter Satz
   WaffG vorgesehene vorläufige Waffenverbot ist von der Zurechnungsfähigkeit des Adressaten im
   Zeitpunkt der Anordnung nicht abhängig.
@@ -94,7 +127,8 @@ Abfrage: `ris.py judikatur "WaffG §13" --gericht Vwgh` (23 Treffer, die ersten 
   (Abs 2 Satz 1), die Ausfolgung nach Abs 3.
 * Eine Entscheidung dazu, ob das mit dem Betretungsverbot als ausgesprochen geltende vorläufige
   Waffenverbot mit dessen vorzeitiger Aufhebung (§ 38a Abs 7 SPG) endet (Issue #14): Wortlaut und
-  Materialien sprechen dagegen, Rechtsprechung fehlt.
+  Materialien sprechen dagegen, Rechtsprechung fehlt (Issue #14, teilweise: LVwG NÖ LVwG-M-34/003-2023 hält die
+  Dauer für offen, VfGH G 3063/2023 äußert sich nicht dazu; siehe Rechtsprechung).
 * Ob das „im sozialen Nahraum“ in Abs 5 für alle drei Gruppen von Delikten gilt: das Modell nimmt als
   Parameter, ob eine Verständigung über ein Katalogdelikt vorliegt.
 * Das Waffenverbot nach § 12 WaffG (siehe `WaffG.Waffenverbot`), die Verständigung des Gerichts
@@ -211,6 +245,17 @@ theorem annahmen_der_befunde_noetig :
     endeBefristet (beginn 10 (some 8)) none = 36 ∧
     SPG.Betretungsverbot.ende 10 (.antrag 11 38) = 38 ∧
     endeBefristet (beginn 10 none) (some 20) = 20 := by
+  decide
+
+/-- Issue #14 (teilweise): das Beispiel aus dem Issue. Betretungsverbot am Tag 10 angeordnet und am
+    Tag 12 nach § 38a Abs 7 SPG aufgehoben, ohne Aufhebung des Waffenverbots durch die Behörde nach
+    § 13 Abs 2 oder 3 und ohne Ausfolgung: Nach dem Wortlaut des Abs 4 (Modell) gilt das vorläufige
+    Waffenverbot bis zum Tag 38. Die andere Lesart, das Waffenverbot ende mit der Aufhebung des
+    Betretungsverbots, ergäbe den Tag 12 (`endeBefristet` mit Aufhebung am Tag 12); das Modell folgt ihr nicht,
+    weil keine Entscheidung sie trägt. Beide Ausgänge liegen auseinander, die Frage ist offen. -/
+theorem vorzeitige_aufhebung_betretungsverbot_beispiel :
+    endeBefristet (beginn 10 none) none = 38 ∧ endeBefristet (beginn 10 none) (some 12) = 12 ∧
+    dauer .betretungsverbot 10 none = .bisTag 38 := by
   decide
 
 /-- Befund: Dauer je Anlass für ein konkretes Beispiel (Anordnung am Tag 10). -/
