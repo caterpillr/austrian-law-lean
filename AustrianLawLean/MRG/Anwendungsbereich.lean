@@ -59,6 +59,47 @@ Abgefragt: `ris.py judikatur "MRG §1"` (Justiz).
   sein werden, ist nicht auf den baulichen Zustand beim Abschluss, sondern auf jenen beim Mietbeginn
   abzustellen (zu Abs 2 Z 5; im Modell ist `selbstaendigeObjekte` der Wert zum Mietbeginn).
 
+**Zu § 1 Abs 5 (Wirtschaftspark; Issue #3, teilweise).** Abgefragt (Stand 9. 12. 2026): `ris.py` mit
+`--datum` vor und nach der Einfügung, BGBl-PDF, Ausschussberichte auf parlament.gv.at, Entscheidungstexte
+des OGH.
+* **Normgeschichte:** Abs 5 wurde durch Art II I. Abschn Z 4 des 3. WÄG, BGBl 800/1993, „angefügt“ (BGBl-PDF) und steht im RIS erstmals in der Fassung vom 1. März 1994 (Fassung vom 1. Februar 1994
+  ohne Abs 5), im Wortlaut seither unverändert. Der Katalog des Abs 4 lautete damals schon „§§ 14, 29 bis 36,
+  45, 46 und 49“, umfasste also den des Abs 5 („§§ 14 und 29 bis 36“). Erst die WRN 2009, BGBl I 25/2009,
+  fügte § 16b nur in Abs 4 ein (Fassung vom 1. 4. 2009; Initiativantrag 513/A, Ausschussbericht 122 BlgNR
+  24. GP: „Die Bestimmung des § 16b MRG über die Kaution soll auch im Teilanwendungsbereich des MRG gelten.“).
+  Beide Materialien erwähnen Abs 5 nicht; sie sagen nichts zum Zusammentreffen.
+* **Materialien zu Abs 5** (Ausschussbericht 1268 BlgNR 18. GP, S 9 f, zugleich in OGH 1 Ob 34/99b zitiert):
+  „Zur Sicherstellung dieser übergeordneten wirtschaftlichen Interessen sind auch für die sonst dem MRG voll
+  unterliegenden Gebäude, die vor dem 1. Juli 1953 oder danach unter Zuhilfenahme öffentlicher Mittel
+  errichtet worden sind, Ausnahmen vom Geltungsbereich des Mietrechtsgesetzes, insbesondere zusätzliche
+  Befristungsmöglichkeiten (§ 29 Abs. 1 Z 3 lit. a), deshalb erforderlich“. Der Gesetzgeber hatte also
+  Gebäude vor Augen, die nicht schon unter Abs 4 Z 1 fallen; ein Wort zum Fall, dass beide zutreffen, steht
+  dort nicht. Auch § 29 Abs 1 Z 3 lit a in der Fassung des 3. WÄG nennt „einen Wirtschaftspark (§ 1 Abs. 5)“
+  und „eine Wohnung in einem Wohnhaus mit nicht mehr als zwei selbständigen Wohnungen (§ 1 Abs. 4 Z 2)“
+  nebeneinander als gleichrangige Fälle; das ist keine Aussage über das Zusammentreffen.
+* **OGH 1 Ob 34/99b** (23. 3. 1999, Rechtssatz RS0111792, `JJT_19990323_OGH0002_0010OB00034_99B0000_000`)
+  und **4 Ob 76/17f** (30. 5. 2017, `ECLI:AT:OGH0002:2018:E118298`, `JJT_20170530_OGH0002_0040OB00076_17F0000_000`):
+  Der OGH folgt Dirnbacher, wonach „§ 1 Abs 5 MRG auf Liegenschaften mit bestehenden (vor dem 1. 3. 1994
+  begründeten) Bestandverhältnissen nicht anwendbar (ist)“ (so 4 Ob 76/17f, Pkt 2, zu 1 Ob 34/99b). Das
+  betrifft den Zeitpunkt, nicht das Zusammentreffen mit Abs 4; das Modell hat dafür keinen Parameter und
+  setzt `wirtschaftspark` als erfüllt voraus (Nicht modelliert).
+* **OGH 3 Ob 87/25b** (24. 9. 2025, `ECLI:AT:OGH0002:2025:0030OB00087.25B.0924.000`,
+  `JJT_20250924_OGH0002_0030OB00087_25B0000_000`, Rz 26): „gemäß § 1 Abs 5 MRG für Mietgegenstände in einem
+  Wirtschaftspark […] nur die §§ 14 und 29 bis 36, nicht jedoch die übrigen Bestimmungen des I. und II.
+  Hauptstücks des MRG gelten“. Der Fall prüft nur Abs 5.
+* **OGH 5 Ob 79/20h** (2. 10. 2020, `ECLI:AT:OGH0002:2021:E129780`, `JJT_20201002_OGH0002_0050OB00079_20H0000_000`,
+  Pkt 3): „Wenn eine Vollausnahme von der Anwendbarkeit des MRG vorliegt, sind die Voraussetzungen für die
+  Annahme einer Teilausnahme gar nicht erst zu prüfen.“ Das betrifft Abs 2 (Vollausnahme) gegen Abs 5
+  (Wirtschaftspark) und stützt `vollausnahme_geht_vor`. Auf das Verhältnis Abs 4 zu Abs 5 (zwei Teilausnahmen)
+  lässt es sich nur als **Analogie** übertragen, und auch das nur schwach: Der Satz sagt, dass eine Teilausnahme
+  neben einer Vollausnahme nicht zu prüfen ist, nicht, dass eine Teilausnahme eine andere verdrängt.
+* **Ergebnis:** Keine bindende Entscheidung und kein Material findet sich zu einem Gebäude, das Abs 4 und
+  Abs 5 zugleich erfüllt. Offen bleibt, ob für den Geschäftsraum im Wirtschaftspark eines Neubaus § 16b gilt
+  (Modell: ja, weil beide Absätze „gelten für“ sagen und Abs 4 den Katalog des Abs 5 umfasst und um § 16b
+  erweitert; Gegenlesart: Abs 5 schließe mit „nicht jedoch die übrigen Bestimmungen“ § 16b für Wirtschaftsparks
+  aus). Die Gegenlesart ist nicht belegt; gesucht wurde in Rechtssätzen und Entscheidungstexten des OGH
+  (Suchworte Wirtschaftspark, Norm MRG § 1) ohne Treffer zum Zusammentreffen.
+
 ## Befunde
 
 * **Ein Gebäude mit Baubewilligung nach dem 30. Juni 1953 ohne öffentliche Mittel liegt nie im
@@ -288,6 +329,23 @@ theorem teil_gilt_kein_richtwert :
 theorem vollausnahme_geht_vor (o : Objekt) (hr : o.raummiete = true) (h : o.selbstaendigeObjekte ≤ 2) :
     bereich o = .vollausnahme := by
   simp [bereich, vollausnahmeGilt, hr, h]
+
+/-- Abs 4 und Abs 5: Alles, was im Wirtschaftspark gilt (§§ 14, 29 bis 36), gilt auch im Teilanwendungsbereich;
+    der Teilanwendungsbereich kennt darüber hinaus § 16b, § 45, § 46 und § 49. Das ist die Grundlage für die
+    Lesart, dass bei Zusammentreffen beider Absätze `.teil` herauskommt (Issue #3, Lesart). Im Wirtschaftspark
+    allein gilt § 16b nicht (`wirtschaftspark_ohne_kaution`). -/
+theorem teil_umfasst_wirtschaftspark (v : Vorschrift) :
+    gilt .wirtschaftspark v = some true → gilt .teil v = some true := by
+  cases v <;> decide
+
+/-- Der Unterschied zwischen den Katalogen: Unter anderem § 16b, § 45, § 46 und § 49 gelten im Teilanwendungsbereich,
+    nicht aber im Wirtschaftspark. -/
+theorem teil_gegen_wirtschaftspark :
+    gilt .teil .kaution16b = some true ∧ gilt .wirtschaftspark .kaution16b = some false ∧
+    gilt .teil .p45 = some true ∧ gilt .wirtschaftspark .p45 = some false ∧
+    gilt .teil .p46 = some true ∧ gilt .wirtschaftspark .p46 = some false ∧
+    gilt .teil .p49 = some true ∧ gilt .wirtschaftspark .p49 = some false := by
+  decide
 
 /-- In der Vollausnahme (und außerhalb des MRG) gilt keine einzige der Vorschriften des MRG. -/
 theorem ausnahme_ohne_mrg_schutz (v : Vorschrift) :
