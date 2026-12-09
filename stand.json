@@ -3574,10 +3574,12 @@
       "dokumentnummer": "NOR40273537",
       "dateien": [
         "AustrianLawLean/Faelle/ErsteWohnung.lean",
+        "AustrianLawLean/Faelle/Umgruendung.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
-        "AustrianLawLean/GrEStG/Steuer.lean"
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
       ],
       "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert"
     },
@@ -3614,12 +3616,14 @@
       "dateien": [
         "AustrianLawLean/Faelle/ErsteWohnung.lean",
         "AustrianLawLean/Faelle/HertasSchenkungen.lean",
+        "AustrianLawLean/Faelle/Umgruendung.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
         "AustrianLawLean/PSG/Grunderwerb.lean",
-        "AustrianLawLean/StiftEG/Fassungen.lean"
+        "AustrianLawLean/StiftEG/Fassungen.lean",
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
       ],
       "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert; Fassung vom 1. 5. 2013 (NOR40133322): Abs 1 Z 1 und 3, Abs 2",
       "historisch": [
@@ -14275,7 +14279,8 @@
       "dokumentnummer": "NOR12043881",
       "dateien": [
         "AustrianLawLean/BAO/Fristen.lean",
-        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
       ]
     },
     {
@@ -34002,6 +34007,1114 @@
         "AustrianLawLean/FMGwG/Meldung.lean"
       ],
       "notiz": "Auskunftsverlangen der Staatsanwaltschaft, Bankarbeitstag"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40216513",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung",
+      "historisch": [
+        "NOR40276837"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40216514",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean",
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt)",
+      "historisch": [
+        "NOR40276838"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40276839",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Ausnahmen von der Prospektpflicht (100 000 Euro, 150 Personen, zwei Millionen Euro in zwölf Monaten, sieben Jahre Laufzeit); in beiden Fassungen gleich"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40276840",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Wertpapiere und Veranlagungen bis zwölf Millionen Euro; in beiden Fassungen gleich"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40216518",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist)",
+      "historisch": [
+        "NOR40276842"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216519",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Nachtrag: Frist; bis 31.12.2026 geltende Fassung",
+      "historisch": [
+        "NOR40276843"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216520",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung",
+      "historisch": [
+        "NOR40276844"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40276847",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ],
+      "notiz": "Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung",
+      "historisch": [
+        "NOR40276848"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40216533",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospekthaftung: Ersatz höchstens Erwerbspreis ohne Vorsatz, Rücktritt, Zurückziehen sieben Arbeitstage; unverändert"
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40276853",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung",
+      "historisch": [
+        "NOR40276854"
+      ]
+    },
+    {
+      "kurz": "KMG",
+      "gesetzesnummer": "20010729",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40276858",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ],
+      "notiz": "Inkrafttreten: Änderungen und Außerkrafttreten zum 1.1.2027 (BGBl. I Nr. 27/2026)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40203229",
+      "dateien": [
+        "AustrianLawLean/WAG/Aufzeichnung.lean"
+      ],
+      "notiz": "Aufzeichnung: Mitteilung einmal vor Erbringung, mindestens jährlich (Abs 5); kein telefonisches Geschäft ohne Information (Abs 6); Aufbewahrung fünf Jahre, FMA-Verordnung bis höchstens sieben (Abs 9); keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40195436",
+      "dateien": [
+        "AustrianLawLean/WAG/Aufzeichnung.lean"
+      ],
+      "notiz": "Gelder bei Unternehmen der Gruppe höchstens 20 vH der Kundengelder (Abs 8)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40244331",
+      "dateien": [
+        "AustrianLawLean/WAG/Kosten.lean"
+      ],
+      "notiz": "Kosteninformation: Gesamtkosten, mindestens jährlich während der Laufzeit (Abs 1 Z 3); Nachholen bei Fernkommunikation (Abs 3)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40244333",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Geeignetheitsprüfung bei Anlageberatung (Abs 1); nicht gegenüber professionellen Kunden (Abs 4)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40195453",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Angemessenheitsprüfung und Warnung bei unzureichenden Informationen (Abs 2, 3)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40195454",
+      "dateien": [
+        "AustrianLawLean/WAG/Beratung.lean"
+      ],
+      "notiz": "Ausnahme von der Angemessenheitsprüfung bei nicht komplexen Instrumenten ohne Beratung (alle Voraussetzungen)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40244334",
+      "dateien": [
+        "AustrianLawLean/WAG/Kosten.lean"
+      ],
+      "notiz": "Geeignetheitserklärung vor dem Geschäft auf dauerhaftem Datenträger; Nachholen nach Zustimmung (Abs 2, 3); nicht gegenüber professionellen Kunden (Abs 5)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40279200",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Professionelle Kunden kraft Gesetzes, große Unternehmen (zwei von drei Kriterien)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40195463",
+      "dateien": [
+        "AustrianLawLean/WAG/Kundeneinstufung.lean"
+      ],
+      "notiz": "Professionelle Kunden auf Antrag (Portfolio 500 000 Euro) und höheres Schutzniveau"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40195490",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 5 Mio Euro oder Zweifaches des Nutzens (\"oder\" ohne \"höher\": Lesart); Verfolgungsverjährung 18 Monate nach § 102"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40281429",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Feste Beträge: 20 000 Euro (Abs 4 Z 1 und 2), 100 000 Euro (Abs 4 Z 3 bis 5) und weitere Rahmen (Abs 3 bis 8)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40270935",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen: 5 Mio Euro, Zweifaches des Nutzens oder 10 vH des Gesamtumsatzes (Lesart zu \"oder\"); Umsatz nach dem letzten geprüften Jahresabschluss"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40279203",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Bekanntmachung bleibt fünf Jahre auf der Internetseite zugänglich (Abs 6)"
+    },
+    {
+      "kurz": "WAG",
+      "gesetzesnummer": "20009943",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40281430",
+      "dateien": [
+        "AustrianLawLean/WAG/Strafen.lean"
+      ],
+      "notiz": "Verfolgungsverjährung 18 Monate; Verschiebung nach § 33 Abs 2 AVG ist Lesart"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40195652",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Meldepflicht bei Stimmrechtsschwellen 4, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 75 und 90 vH; Frist zwei Handelstage (Lesart: Arbeitstage Montag bis Freitag)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40195653",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Gleichgestellte Instrumente: Stimmrechte delta-angepasst bei Barausgleich; Erwerbs- und Veräußerungspositionen nicht verrechnet"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40195654",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Zusammenrechnung von Aktien und Instrumenten für die Schwelle"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40195657",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Eigene Aktien: Meldepflicht des Emittenten bei 5 vH und 10 vH"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40195659",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ],
+      "notiz": "Ruhen der Stimmrechte in Höhe der Differenz; wieder ausübbar nach sechs Monaten ab Erfüllung; Ausnahme unter 15 vH und 3 vH"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40195663",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Geldstrafe bis 2 Mio Euro oder Zweifaches des Nutzens, \"je nachdem welcher Betrag höher ist\" (einzige ausdrückliche Höher-Regel)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40195664",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen für § 141: zehn Millionen Euro oder 5 vH des Gesamtnettoumsatzes oder Zweifaches des Nutzens (Abs 3, Lesart)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40195676",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Marktmissbrauch: bis 5 Mio Euro oder Dreifaches des Nutzens (Abs 1)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40276893",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Verstöße nach Art 16 bis 20 MAR: 60 000, 1 Mio und 500 000 Euro (Abs 1); Anhebung oder Senkung des Schwellenwerts Art 19 Abs 8 MAR auf 50 000 oder 10 000 Euro (Abs 3)"
+    },
+    {
+      "kurz": "BörseG",
+      "gesetzesnummer": "20009944",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40276894",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ],
+      "notiz": "Juristische Personen: 15 vH des Gesamtumsatzes, 15 Mio Euro oder Dreifaches des Nutzens (Abs 3 Z 1); nennt Art 21a MAR nicht (Lücke)"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40275927",
+      "dateien": [
+        "AustrianLawLean/VAG/Grossrisiken.lean"
+      ],
+      "notiz": "Begriffsbestimmungen, Großrisiken (Z 34: 6,6 Mio Bilanz, 13,6 Mio Umsatz, 250 Arbeitnehmer)"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40244523",
+      "dateien": [
+        "AustrianLawLean/VAG/Mindestkapital.lean"
+      ],
+      "notiz": "Mindestkapital nach Unternehmensart"
+    },
+    {
+      "kurz": "VAG",
+      "gesetzesnummer": "20009095",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40169115",
+      "dateien": [
+        "AustrianLawLean/VAG/Mindestkapital.lean"
+      ],
+      "notiz": "Bedeckung des Mindestkapitals, Komposit"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40065786",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ],
+      "notiz": "Kartellverbot; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40236029",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ],
+      "notiz": "Ausnahmen vom Kartellverbot (Bagatellkartell, Freistellung); keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40236030",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Marktbeherrschung, Vermutungen; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40236053",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Relative Marktmacht; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40146402",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ],
+      "notiz": "Missbrauch einer marktbeherrschenden Stellung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40146403",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ],
+      "notiz": "Zusammenschluss, Tatbestände; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277131",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ],
+      "notiz": "Medienzusammenschlüsse, Begriffe; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40277132",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ],
+      "notiz": "Anmeldeschwellen, Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40236031"
+      ]
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40277133",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "nur Abs 4 (Äußerung Dritter, 14 Tage); Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40277134",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Prüfungsantrag, Frist vier/sechs/acht Wochen; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40236033",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Entscheidung über den Zusammenschluss"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40277135",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Medienvielfalt; Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40277136",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Entscheidungsfrist fünf/sechs Monate, Rekursfrist; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40065802",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Durchführungsverbot"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40065807",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ],
+      "notiz": "Berechnung der Umsatzerlöse; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40236036",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ],
+      "notiz": "Zusammenarbeit mit der Behörde, Geldbuße; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40236037",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Geldbußen; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40192499",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Bemessung der Geldbuße"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40236039",
+      "dateien": [
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ],
+      "notiz": "Verjährung der Antragsberechtigung; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "KartG",
+      "gesetzesnummer": "20004174",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40236041",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ],
+      "notiz": "Zwangsgeld"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277145",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "BWB, Zuständigkeiten; Fassung seit 24. 4. 2026"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40277151",
+      "dateien": [
+        "AustrianLawLean/WettbG/Anmeldegebuehr.lean",
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ],
+      "notiz": "Anmeldegebühr, Fristbeginn; Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)",
+      "historisch": [
+        "NOR40236076"
+      ]
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40258001",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "Ermittlungsbefugnisse, Geldstrafen"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "NOR40277152",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ],
+      "notiz": "Kronzeugenregelung (Bonusantrag); Fassung seit 24. 4. 2026; keine künftige Fassung kundgemacht (Abfrage mit --datum 2028-01-01 liefert dieselbe Dokumentnummer)"
+    },
+    {
+      "kurz": "WettbG",
+      "gesetzesnummer": "20001898",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40146392",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ],
+      "notiz": "Hausdurchsuchung, Auskunft"
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254337",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12055741",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40205137",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40043773",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40254338",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40218440",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean",
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254339",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40013745",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40241741",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ],
+      "bekannt": [
+        "NOR40279852"
+      ],
+      "notiz": "Abs 1 Z 3 letzter Teilstrich: bis 31.12.2027 25/24/23 Prozent nach Stichtag, ab 1.1.2028 (NOR40279852, BGBl. I Nr. 62/2026) 23 Prozent und 24 Prozent über 1 000 000 Euro; beide Fassungen modelliert"
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254340",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40254341",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40072168",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40218442",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40254343",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40254344",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40218444",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40218445",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40072175",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40254345",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40118920",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40178816",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40254346",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40254349",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40254350",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40143794",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12055780",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40254351",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40133319",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "kurz": "UmgrStG",
+      "gesetzesnummer": "10004679",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279853",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ],
+      "notiz": "3. Teil Z 42: Anwendung der neuen Fassung des § 9 Abs 1 Z 3 auf Stichtage nach dem 31.12.2027"
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40070271",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254320",
+      "dateien": [
+        "AustrianLawLean/Faelle/Umgruendung.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UmwG",
+      "gesetzesnummer": "10003417",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40070274",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40070163",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "NOR40109366",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12038612",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR12038613",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GmbHG",
+      "gesetzesnummer": "10001720",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12038614",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -39992,6 +41105,342 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BWG/Bankgeheimnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KMG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KMG/Prospektverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BörseG §130",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Beteiligungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BörseG §141",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BörseG §154",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BoerseG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Kartellverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Marktbeherrschung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Anmeldeschwellen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Pruefverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KartG 2005 §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KartG/Geldbusse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §10a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Anmeldegebuehr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §11a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §11b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Kronzeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettbG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WettbG/Ermittlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Verschmelzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Umwandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Einbringung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Zusammenschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Spaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmgrStG 1991 §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Allgemein.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AktG §220",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GmbHG §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UmwG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UmwG/Umwandlung.lean"
       ]
     }
   ],

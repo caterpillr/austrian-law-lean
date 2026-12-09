@@ -15,7 +15,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="6.0" y="595.6" width="46.9" height="26.8" fill="var(--zelle)"><title>Landarbeitsgesetz 2021 (437 Dokumente)</title></rect>
 <rect class="k" x="6.0" y="671.3" width="46.9" height="24.4" fill="var(--zelle)"><title>Abkommen über eine umfassende und verstärkte Partnerschaft zwischen de (398 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="69.0" width="30.0" height="37.3" fill="var(--zelle)"><title>Eisenbahngesetz 1957 (389 Dokumente)</title></rect>
-<rect class="k" x="52.9" y="106.3" width="30.0" height="36.4" fill="var(--zelle)"><title>Versicherungsaufsichtsgesetz 2016 (380 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="142.7" width="30.0" height="35.7" fill="var(--zelle)"><title>Beamten-Kranken- und Unfallversicherungsgesetz (373 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="178.4" width="30.0" height="34.4" fill="var(--zelle)"><title>Vertrag über die Arbeitsweise der Europäischen Union (359 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="247.1" width="30.0" height="31.6" fill="var(--zelle)"><title>Staatsvertrag von St. Germain (330 Dokumente)</title></rect>
@@ -39,7 +38,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="464.4" y="69.0" width="22.6" height="25.0" fill="var(--zelle)"><title>Patentgesetz 1970 (197 Dokumente)</title></rect>
 <rect class="k" x="509.6" y="69.0" width="22.3" height="25.0" fill="var(--zelle)"><title>Landeslehrer-Dienstrechtsgesetz (194 Dokumente)</title></rect>
 <rect class="k" x="554.0" y="69.0" width="22.0" height="25.0" fill="var(--zelle)"><title>Kommunikationsparameter-, Entgelt- und Mehrwertdiensteverordnung 2009 (192 Dokumente)</title></rect>
-<rect class="k" x="576.1" y="69.0" width="22.0" height="25.0" fill="var(--zelle)"><title>Börsegesetz 2018 (192 Dokumente)</title></rect>
 <rect class="k" x="620.1" y="69.0" width="21.8" height="25.0" fill="var(--zelle)"><title>Land- und forstwirtschaftliches Landeslehrpersonen-Dienstrechtsgesetz (190 Dokumente)</title></rect>
 <rect class="k" x="641.9" y="69.0" width="21.8" height="25.0" fill="var(--zelle)"><title>Seeschifffahrts-Verordnung (190 Dokumente)</title></rect>
 <rect class="k" x="685.3" y="69.0" width="21.5" height="25.0" fill="var(--zelle)"><title>Arzneimittelgesetz (187 Dokumente)</title></rect>
@@ -80,13 +78,11 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="82.8" y="555.0" width="19.5" height="19.1" fill="var(--zelle)"><title>Partnerschafts- und Kooperationsabkommen zwischen EU, Mitgliedstaaten  (130 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="611.2" width="19.5" height="18.4" fill="var(--zelle)"><title>Ziviltechnikergesetz 2019 (125 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="629.6" width="19.5" height="18.2" fill="var(--zelle)"><title>Vermögensrechtliche Beziehungen – Regelung (BRD) (124 Dokumente)</title></rect>
-<rect class="k" x="82.8" y="647.8" width="19.5" height="18.2" fill="var(--zelle)"><title>Wertpapieraufsichtsgesetz 2018 (124 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="684.0" width="19.5" height="18.1" fill="var(--zelle)"><title>Europa-Abkommen zur Gründung einer Assoziation EG - Algerien (123 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="702.1" width="19.5" height="17.9" fill="var(--zelle)"><title>Schulorganisationsgesetz (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="115.9" width="17.7" height="19.8" fill="var(--zelle)"><title>Zivilflugplatz-Verordnung (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="135.6" width="17.7" height="19.8" fill="var(--zelle)"><title>Bäderhygieneverordnung 2012 (122 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="155.4" width="17.7" height="19.6" fill="var(--zelle)"><title>Land- und Forstarbeiter-Dienstrechtsgesetz (121 Dokumente)</title></rect>
-<rect class="k" x="102.4" y="213.7" width="17.7" height="19.3" fill="var(--zelle)"><title>Kartellgesetz 2005 (119 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="232.9" width="17.7" height="18.9" fill="var(--zelle)"><title>Eisenbahnkreuzungsverordnung 2012 (117 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="251.9" width="17.7" height="18.8" fill="var(--zelle)"><title>Notarversorgungsgesetz (116 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="270.7" width="17.7" height="18.6" fill="var(--zelle)"><title>Zahnärztekammergesetz (115 Dokumente)</title></rect>
@@ -282,7 +278,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="148.4" y="420.5" width="13.0" height="13.3" fill="var(--zelle)"><title>Übereinkommen über den internationalen Schutz von Erwachsenen (60 Dokumente)</title></rect>
 <rect class="k" x="148.4" y="433.8" width="13.0" height="13.3" fill="var(--zelle)"><title>Patronenprüfordnung 2013 (60 Dokumente)</title></rect>
 <rect class="k" x="148.4" y="460.3" width="13.0" height="13.3" fill="var(--zelle)"><title>Land- und forstwirtschaftliche Betriebsrats-Wahlordnung (60 Dokumente)</title></rect>
-<rect class="k" x="148.4" y="473.6" width="13.0" height="13.1" fill="var(--zelle)"><title>Umgründungssteuergesetz (59 Dokumente)</title></rect>
 <rect class="k" x="148.4" y="486.7" width="13.0" height="13.1" fill="var(--zelle)"><title>EFTA - Abkommen zwischen EFTA und Bulgarien (59 Dokumente)</title></rect>
 <rect class="k" x="148.4" y="499.7" width="13.0" height="13.1" fill="var(--zelle)"><title>EFTA - Abkommen zwischen EFTA und Ungarn (59 Dokumente)</title></rect>
 <rect class="k" x="148.4" y="512.8" width="13.0" height="13.1" fill="var(--zelle)"><title>Suchtgiftkonvention 1961 (59 Dokumente)</title></rect>
@@ -659,7 +654,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="195.9" y="420.2" width="10.3" height="10.6" fill="var(--zelle)"><title>Bildungsdirektionen-Einrichtungsgesetz (38 Dokumente)</title></rect>
 <rect class="k" x="195.9" y="430.8" width="10.3" height="10.6" fill="var(--zelle)"><title>Protokoll von Nagoya über den Zugang zu genetischen Ressourcen zum Übe (38 Dokumente)</title></rect>
 <rect class="k" x="195.9" y="441.3" width="10.3" height="10.6" fill="var(--zelle)"><title>Konsulargesetz (38 Dokumente)</title></rect>
-<rect class="k" x="195.9" y="451.9" width="10.3" height="10.6" fill="var(--zelle)"><title>Kapitalmarktgesetz 2019 (38 Dokumente)</title></rect>
 <rect class="k" x="195.9" y="462.4" width="10.3" height="10.6" fill="var(--zelle)"><title>Europa-Mittelmeer-Luftverkehrsabkommen zwischen der Europäischen Union (38 Dokumente)</title></rect>
 <rect class="k" x="195.9" y="483.5" width="10.3" height="10.3" fill="var(--zelle)"><title>Staatsgrenze Österreich - Deutschland (37 Dokumente)</title></rect>
 <rect class="k" x="195.9" y="493.8" width="10.3" height="10.3" fill="var(--zelle)"><title>Konsularkonvention (Estland) (37 Dokumente)</title></rect>
@@ -1012,7 +1006,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="235.6" y="673.7" width="9.3" height="9.3" fill="var(--zelle)"><title>Doppelbesteuerung und Verhinderung der Steuerumgehung – Einkommen- und (30 Dokumente)</title></rect>
 <rect class="k" x="235.6" y="683.0" width="9.3" height="9.3" fill="var(--zelle)"><title>Sortenschutzgesetz 2001 (30 Dokumente)</title></rect>
 <rect class="k" x="235.6" y="692.2" width="9.3" height="9.3" fill="var(--zelle)"><title>Doppelbesteuerung – Einkommensteuer samt Protokoll (Nepal) (30 Dokumente)</title></rect>
-<rect class="k" x="235.6" y="701.5" width="9.3" height="9.3" fill="var(--zelle)"><title>Wettbewerbsgesetz (30 Dokumente)</title></rect>
 <rect class="k" x="235.6" y="710.7" width="9.3" height="9.3" fill="var(--zelle)"><title>Internationales Übereinkommen zur Bekämpfung der Finanzierung des Terr (30 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="248.9" width="9.4" height="9.2" fill="var(--zelle)"><title>Durchführung der Alpenkonvention von 1991 – Protokoll „Tourismus“ (P1) (30 Dokumente)</title></rect>
 <rect class="k" x="254.2" y="248.9" width="9.4" height="9.2" fill="var(--zelle)"><title>Durchführung der Alpenkonvention von 1991 – Protokoll „Naturschutz und (30 Dokumente)</title></rect>
@@ -1165,9 +1158,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="622.4" width="46.9" height="24.5" fill="#94ca98"><title>BVergG 2018: 7 von 400 Dokumenten im Modell (2%); Bundesvergabegesetz 2018</title></rect>
 <rect class="m" x="6.0" y="646.9" width="46.9" height="24.4" fill="#85be8b"><title>IO: 26 von 399 Dokumenten im Modell (7%); Insolvenzordnung</title></rect>
 <rect class="m" x="6.0" y="695.7" width="46.9" height="24.3" fill="#84bd8a"><title>BAO: 27 von 397 Dokumenten im Modell (7%); Bundesabgabenordnung</title></rect>
+<rect class="m" x="52.9" y="106.3" width="30.0" height="36.4" fill="#9ace9d"><title>VAG: 3 von 380 Dokumenten im Modell (1%); Versicherungsaufsichtsgesetz 2016</title></rect>
 <rect class="m" x="52.9" y="212.8" width="30.0" height="34.3" fill="#92c897"><title>GewO 1994: 8 von 358 Dokumenten im Modell (2%); Gewerbeordnung 1994</title></rect>
 <rect class="m" x="52.9" y="310.3" width="30.0" height="30.7" fill="#93c897"><title>VBG: 7 von 321 Dokumenten im Modell (2%); Vertragsbedienstetengesetz 1948</title></rect>
-<rect class="m" x="52.9" y="341.0" width="30.0" height="30.4" fill="#8bc290"><title>AktG: 14 von 317 Dokumenten im Modell (4%); Aktiengesetz</title></rect>
+<rect class="m" x="52.9" y="341.0" width="30.0" height="30.4" fill="#89c18e"><title>AktG: 16 von 317 Dokumenten im Modell (5%); Aktiengesetz</title></rect>
 <rect class="m" x="52.9" y="371.4" width="30.0" height="30.1" fill="#8ec492"><title>GehG 1956: 11 von 314 Dokumenten im Modell (4%); Gehaltsgesetz 1956</title></rect>
 <rect class="m" x="52.9" y="401.4" width="30.0" height="29.1" fill="#87bf8c"><title>FinStrG: 18 von 304 Dokumenten im Modell (6%); Finanzstrafgesetz</title></rect>
 <rect class="m" x="52.9" y="430.6" width="30.0" height="28.6" fill="#91c795"><title>ÄrzteG 1998: 8 von 299 Dokumenten im Modell (3%); Ärztegesetz 1998</title></rect>
@@ -1182,6 +1176,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="369.4" y="69.0" width="24.9" height="25.0" fill="#9dd0a0"><title>KDV: 1 von 217 Dokumenten im Modell (0%); Kraftfahrgesetz-Durchführungsverordnung 1967</title></rect>
 <rect class="m" x="487.1" y="69.0" width="22.5" height="25.0" fill="#89c18e"><title>UG: 10 von 196 Dokumenten im Modell (5%); Universitätsgesetz 2002</title></rect>
 <rect class="m" x="531.9" y="69.0" width="22.2" height="25.0" fill="#87c08d"><title>UrhG: 11 von 193 Dokumenten im Modell (6%); Urheberrechtsgesetz</title></rect>
+<rect class="m" x="576.1" y="69.0" width="22.0" height="25.0" fill="#88c18e"><title>BörseG: 10 von 192 Dokumenten im Modell (5%); Börsegesetz 2018</title></rect>
 <rect class="m" x="598.1" y="69.0" width="21.9" height="25.0" fill="#82bc88"><title>ElWG: 15 von 191 Dokumenten im Modell (8%); Elektrizitätswirtschaftsgesetz</title></rect>
 <rect class="m" x="663.7" y="69.0" width="21.6" height="25.0" fill="#6ead77"><title>EStG 1988: 36 von 188 Dokumenten im Modell (19%); Einkommensteuergesetz 1988</title></rect>
 <rect class="m" x="82.8" y="94.0" width="24.4" height="21.9" fill="#7db884"><title>KFG 1967: 19 von 186 Dokumenten im Modell (10%); Kraftfahrgesetz 1967</title></rect>
@@ -1190,7 +1185,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="263.1" y="94.0" width="21.0" height="21.9" fill="#89c18e"><title>JN: 8 von 160 Dokumenten im Modell (5%); Jurisdiktionsnorm</title></rect>
 <rect class="m" x="409.0" y="94.0" width="20.6" height="21.9" fill="#81bb87"><title>PG 1965: 13 von 157 Dokumenten im Modell (8%); Pensionsgesetz 1965</title></rect>
 <rect class="m" x="429.6" y="94.0" width="20.6" height="21.9" fill="#85be8b"><title>ForstG: 10 von 157 Dokumenten im Modell (6%); Forstgesetz 1975</title></rect>
-<rect class="m" x="490.7" y="94.0" width="20.2" height="21.9" fill="#79b580"><title>GmbHG: 19 von 154 Dokumenten im Modell (12%); GmbH-Gesetz</title></rect>
+<rect class="m" x="490.7" y="94.0" width="20.2" height="21.9" fill="#76b27d"><title>GmbHG: 22 von 154 Dokumenten im Modell (14%); GmbH-Gesetz</title></rect>
 <rect class="m" x="570.8" y="94.0" width="19.8" height="21.9" fill="#88c08e"><title>StVO 1960: 8 von 151 Dokumenten im Modell (5%); Straßenverkehrsordnung 1960</title></rect>
 <rect class="m" x="649.3" y="94.0" width="19.3" height="21.9" fill="#80ba86"><title>GBG 1955: 13 von 147 Dokumenten im Modell (9%); Allgemeines Grundbuchsgesetz 1955</title></rect>
 <rect class="m" x="668.6" y="94.0" width="19.1" height="21.9" fill="#8cc391"><title>KAKuG: 6 von 146 Dokumenten im Modell (4%); Krankenanstalten- und Kuranstaltengesetz</title></rect>
@@ -1204,9 +1199,11 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="535.9" width="19.5" height="19.1" fill="#75b27d"><title>FPG: 19 von 130 Dokumenten im Modell (15%); Fremdenpolizeigesetz 2005</title></rect>
 <rect class="m" x="82.8" y="574.1" width="19.5" height="18.6" fill="#7fb985"><title>MSchG: 12 von 127 Dokumenten im Modell (9%); Markenschutzgesetz 1970</title></rect>
 <rect class="m" x="82.8" y="592.7" width="19.5" height="18.5" fill="#84bd8a"><title>ZaDiG 2018: 9 von 126 Dokumenten im Modell (7%); Zahlungsdienstegesetz 2018</title></rect>
+<rect class="m" x="82.8" y="647.8" width="19.5" height="18.2" fill="#7bb682"><title>WAG: 14 von 124 Dokumenten im Modell (11%); Wertpapieraufsichtsgesetz 2018</title></rect>
 <rect class="m" x="82.8" y="666.0" width="19.5" height="18.1" fill="#91c796"><title>ASGG: 3 von 123 Dokumenten im Modell (2%); Arbeits- und Sozialgerichtsgesetz</title></rect>
 <rect class="m" x="102.4" y="175.0" width="17.7" height="19.4" fill="#7fba86"><title>EheG: 11 von 120 Dokumenten im Modell (9%); Ehegesetz</title></rect>
 <rect class="m" x="102.4" y="194.4" width="17.7" height="19.3" fill="#85be8a"><title>FLAG 1967: 8 von 119 Dokumenten im Modell (7%); Familienlastenausgleichsgesetz 1967</title></rect>
+<rect class="m" x="102.4" y="213.7" width="17.7" height="19.3" fill="#72af7a"><title>KartG: 20 von 119 Dokumenten im Modell (17%); Kartellgesetz 2005</title></rect>
 <rect class="m" x="102.4" y="307.6" width="17.7" height="18.3" fill="#99cd9d"><title>EAG: 1 von 113 Dokumenten im Modell (1%); Erneuerbaren-Ausbau-Gesetz</title></rect>
 <rect class="m" x="102.4" y="344.0" width="17.7" height="18.0" fill="#8dc492"><title>ZDG: 4 von 111 Dokumenten im Modell (4%); Zivildienstgesetz 1986</title></rect>
 <rect class="m" x="102.4" y="450.9" width="17.7" height="17.5" fill="#85be8b"><title>AVG: 7 von 108 Dokumenten im Modell (6%); Allgemeines Verwaltungsverfahrensgesetz 1991</title></rect>
@@ -1258,6 +1255,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="148.4" y="217.0" width="13.0" height="13.7" fill="#70ae79"><title>KBGG: 11 von 62 Dokumenten im Modell (18%); Kinderbetreuungsgeldgesetz</title></rect>
 <rect class="m" x="148.4" y="339.7" width="13.0" height="13.5" fill="#6bab74"><title>AsylG 2005: 13 von 61 Dokumenten im Modell (21%); Asylgesetz 2005</title></rect>
 <rect class="m" x="148.4" y="447.1" width="13.0" height="13.3" fill="#77b47f"><title>FM-GwG: 8 von 60 Dokumenten im Modell (13%); Finanzmarkt-Geldwäschegesetz</title></rect>
+<rect class="m" x="148.4" y="473.6" width="13.0" height="13.1" fill="#4d945a"><title>UmgrStG: 29 von 59 Dokumenten im Modell (49%); Umgründungssteuergesetz</title></rect>
 <rect class="m" x="148.4" y="525.9" width="13.0" height="13.1" fill="#6fad78"><title>FSG: 11 von 59 Dokumenten im Modell (19%); Führerscheingesetz</title></rect>
 <rect class="m" x="148.4" y="617.3" width="13.0" height="12.8" fill="#95ca99"><title>GenRevG: 1 von 58 Dokumenten im Modell (2%); Genossenschaftsrevisionsgesetz 1997</title></rect>
 <rect class="m" x="570.5" y="162.2" width="12.4" height="12.5" fill="#75b27d"><title>GebG 1957: 8 von 54 Dokumenten im Modell (15%); Gebührengesetz 1957</title></rect>
@@ -1290,6 +1288,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="281.5" y="208.9" width="10.5" height="10.6" fill="#78b480"><title>MeldeG: 5 von 39 Dokumenten im Modell (13%); Meldegesetz 1991</title></rect>
 <rect class="m" x="522.2" y="208.9" width="10.3" height="10.6" fill="#5fa169"><title>PassG: 12 von 38 Dokumenten im Modell (32%); Passgesetz 1992</title></rect>
 <rect class="m" x="542.7" y="208.9" width="10.3" height="10.6" fill="#65a66f"><title>AÜG: 10 von 38 Dokumenten im Modell (26%); Arbeitskräfteüberlassungsgesetz</title></rect>
+<rect class="m" x="195.9" y="451.9" width="10.3" height="10.6" fill="#62a36c"><title>KMG: 11 von 38 Dokumenten im Modell (29%); Kapitalmarktgesetz 2019</title></rect>
 <rect class="m" x="195.9" y="473.0" width="10.3" height="10.6" fill="#569b62"><title>NEHG 2022: 15 von 38 Dokumenten im Modell (39%); Nationales Emissionszertifikatehandelsgesetz 2022</title></rect>
 <rect class="m" x="195.9" y="617.2" width="10.3" height="10.3" fill="#53985f"><title>HeizKG: 16 von 37 Dokumenten im Modell (43%); Heiz- und Kältekostenabrechnungsgesetz</title></rect>
 <rect class="m" x="195.9" y="658.3" width="10.3" height="10.3" fill="#88c08d"><title>PunzG 2000: 2 von 37 Dokumenten im Modell (5%); Punzierungsgesetz 2000</title></rect>
@@ -1308,6 +1307,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="226.0" y="258.6" width="9.6" height="9.6" fill="#63a46d"><title>EKHG: 9 von 32 Dokumenten im Modell (28%); Eisenbahn- und Kraftfahrzeughaftpflichtgesetz</title></rect>
 <rect class="m" x="226.0" y="460.5" width="9.6" height="9.6" fill="#6baa74"><title>APSG: 7 von 32 Dokumenten im Modell (22%); Arbeitsplatz-Sicherungsgesetz 1991</title></rect>
 <rect class="m" x="622.3" y="239.4" width="9.4" height="9.5" fill="#85be8b"><title>ECG: 2 von 31 Dokumenten im Modell (6%); E-Commerce-Gesetz</title></rect>
+<rect class="m" x="235.6" y="701.5" width="9.3" height="9.3" fill="#72b07a"><title>WettbG: 5 von 30 Dokumenten im Modell (17%); Wettbewerbsgesetz</title></rect>
 <rect class="m" x="479.3" y="248.9" width="9.4" height="9.2" fill="#61a36b"><title>FlexKapGG: 9 von 30 Dokumenten im Modell (30%); Flexible-Kapitalgesellschafts-Gesetz</title></rect>
 <rect class="m" x="465.4" y="258.1" width="9.2" height="9.1" fill="#7db884"><title>Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder): 3 von 29 Dokumenten im Modell (10%); Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)</title></rect>
 <rect class="m" x="492.9" y="258.1" width="9.2" height="9.1" fill="#84bd8a"><title>PfandV: 2 von 29 Dokumenten im Modell (7%); Pfandverordnung für Einweggetränkeverpackungen</title></rect>
@@ -1353,6 +1353,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="404.4" y="522.3" width="5.9" height="5.8" fill="#468e53"><title>DHG: 7 von 12 Dokumenten im Modell (58%); Dienstnehmerhaftpflichtgesetz</title></rect>
 <rect class="m" x="410.3" y="539.8" width="5.9" height="5.8" fill="#468e53"><title>StabAbgG: 7 von 12 Dokumenten im Modell (58%); Stabilitätsabgabegesetz</title></rect>
 <rect class="m" x="416.2" y="580.3" width="5.7" height="5.6" fill="#64a56e"><title>RichtWG: 3 von 11 Dokumenten im Modell (27%); Richtwertgesetz</title></rect>
+<rect class="m" x="416.2" y="597.1" width="5.7" height="5.6" fill="#64a56e"><title>UmwG: 3 von 11 Dokumenten im Modell (27%); Umwandlungsgesetz</title></rect>
 <rect class="m" x="416.2" y="619.4" width="5.7" height="5.6" fill="#418b4f"><title>AbglufBG: 7 von 11 Dokumenten im Modell (64%); Abgabe von land- und forstwirtschaftlichen Betrieben</title></rect>
 <rect class="m" x="416.2" y="653.0" width="5.7" height="5.6" fill="#418b4f"><title>KfzStG 1992: 7 von 11 Dokumenten im Modell (64%); Kraftfahrzeugsteuergesetz 1992</title></rect>
 <rect class="m" x="416.2" y="669.7" width="5.7" height="5.6" fill="#5a9d65"><title>NeuFöG: 4 von 11 Dokumenten im Modell (36%); Neugründungs-Förderungsgesetz</title></rect>
@@ -2417,6 +2418,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 2 947 von 269 513 Dokumenten (1.09%) in 475 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 047 von 269 513 Dokumenten (1.13%) in 483 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
