@@ -28,11 +28,74 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 AUS = ROOT / "paper" / "zahlen.tex"
-KEINE_GESETZE = {"Faelle", "Fragen", "Pruefungen", "Grundlagen", "Vermoegen", "Literatur"}
+# Praxisfaelle (Tests an entschiedenen Fällen) und Abgaben (Zusammenstellung der Lebenslage) sind keine Gesetze.
+KEINE_GESETZE = {"Faelle", "Fragen", "Pruefungen", "Praxisfaelle", "Grundlagen", "Vermoegen", "Abgaben", "Literatur"}
 SATZ = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
 BEISPIEL = re.compile(r"^\s*example\b", re.M)
 DEF = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
                  r"(def|structure|inductive|abbrev|instance|class)\s", re.M)
+
+
+# Funde der Reviews: grobe Zählung unter den Überschriften „Klasse 1“ bis „Klasse 4“ der Review-Anleitung
+# (.agents/skills/semantische-pruefung/SKILL.md). Ein Fund ist
+#   * eine Zeile, die am Rand mit „1. “, „* “, „- “, „**2.1“, „**F3.“ oder „**A-1.“ beginnt,
+#   * eine tiefere Überschrift unter der Klassenüberschrift („#### 2. …“; die Punkte darunter zählen dann nicht), oder
+#   * die Klassenüberschrift selbst, wenn sie statt des Klassennamens den Fund nennt und keine Aufzählung folgt
+#     („### Klasse 4: Dateikopf …“).
+# Zeilen wie „Keine.“ oder „Geprüft ohne Fund“ zählen nicht. Die Einteilung trifft der jeweilige Reviewer, und ältere
+# Reviews sind anders gegliedert. Wo eine Überschrift die Zahl selbst nennt („Klasse 2 … (3)“), vergleicht
+# `review_funde` beides; die Übereinstimmung geht als Zahl ins Paper.
+KLASSE = re.compile(r"^(#{2,4})\s+Klasse\s+([1-4])\b[\s:.–—-]*(.*)$", re.M)
+ANGABE = re.compile(r"\((\d+)\)\s*$")
+KLASSENNAME = re.compile(r"(\(|verdreht|direkt|überzogen|überbehaupt|kleiner|kleinigkeit|unschärf|\d|$|.*\(\d+\)\s*$)", re.I)
+FUND = re.compile(r"(?:\d+\.\s|[*-]\s+|\*\*(?:[A-Z]-?)?\d+(?:\.\d+)?\.?\s*)\S")
+KEIN_FUND = re.compile(r"^\W*(?:keine?\b[^A-Za-zÄÖÜäöü]*$|keine\s+(?:Funde|weiteren)|kein\s+(?:Fund|Widerspruch))|ohne Fund", re.I)
+
+
+def review_funde(text: str) -> tuple[dict[int, int], list[tuple[int, int]]]:
+    """Funde je Klasse und die Paare (angegebene Zahl, gezählte Zahl) der Abschnitte mit Zahl in der Überschrift."""
+    klasse = None
+    ebene = 0
+    unterfund = False  # in einem Fund mit eigener Überschrift zählen die Aufzählungspunkte nicht extra
+    titel = ""  # Text der Klassenüberschrift, wenn er kein Klassenname ist (möglicher Fund)
+    im_abschnitt = 0
+    funde = {1: 0, 2: 0, 3: 0, 4: 0}
+    abschnitte: list[tuple[int, int, int]] = []  # (Klasse, angegeben, Stand vorher)
+
+    def abschliessen() -> None:
+        # Eine Klassenüberschrift ohne Aufzählung darunter, die statt des Klassennamens einen Satz trägt, ist der Fund.
+        if klasse and titel and im_abschnitt == 0 and not re.match(r"(keine|und|bis)\b", titel, re.I):
+            funde[klasse] += 1
+
+    for zeile in text.splitlines() + ["# Ende"]:
+        m = KLASSE.match(zeile)
+        if m:
+            abschliessen()
+            klasse, ebene, unterfund, im_abschnitt = int(m.group(2)), len(m.group(1)), False, 0
+            titel = "" if KLASSENNAME.match(m.group(3)) else m.group(3)
+            a = ANGABE.search(zeile)
+            if a:
+                abschnitte.append((klasse, int(a.group(1)), funde[klasse]))
+            continue
+        h = re.match(r"(#{1,6})\s", zeile)
+        if h:
+            if klasse and len(h.group(1)) > ebene:
+                funde[klasse] += 1
+                im_abschnitt += 1
+                unterfund = True
+            else:
+                abschliessen()
+                klasse, titel = None, ""
+            continue
+        if klasse and not unterfund and FUND.match(zeile) and not KEIN_FUND.search(zeile[:80]):
+            funde[klasse] += 1
+            im_abschnitt += 1
+    # Ein Abschnitt endet bei der nächsten Überschrift derselben Klasse; gezählt wird über die Differenz.
+    vergleich = []
+    for i, (k, angabe, vorher) in enumerate(abschnitte):
+        nachher = next((v for k2, _, v in abschnitte[i + 1:] if k2 == k), funde[k])
+        vergleich.append((angabe, nachher - vorher))
+    return funde, vergleich
 
 
 def git(*args: str) -> str:
@@ -62,6 +125,22 @@ def zaehlen(rev: str) -> dict[str, str]:
     def anzahl(prefix: str) -> int:
         return sum(1 for f in lean if f.startswith(prefix) and f.count("/") == 2)
     reviews = sum(1 for f in dateien if f.startswith("reviews/") and f.endswith(".md"))
+    # Reviews von Paketen (nicht von Papers) mit Fundklassen.
+    funde = {1: 0, 2: 0, 3: 0, 4: 0}
+    pakete = mit_schwerem_fund = angegeben = stimmt = 0
+    for f in dateien:
+        if not (f.startswith("reviews/") and f.endswith(".md")) or "paper" in f:
+            continue
+        t = git("show", f"{rev}:{f}")
+        if not KLASSE.search(t):
+            continue
+        r, vergleich = review_funde(t)
+        angegeben += len(vergleich)
+        stimmt += sum(1 for a, g in vergleich if a == g)
+        pakete += 1
+        mit_schwerem_fund += 1 if r[1] + r[2] > 0 else 0
+        for k in funde:
+            funde[k] += r[k]
     commits = int(git("rev-list", "--count", rev).strip())
     erster = git("log", "--reverse", "--format=%cs", rev).splitlines()[0]
     datum = git("log", "-1", "--format=%cs", rev).strip()
@@ -97,6 +176,15 @@ def zaehlen(rev: str) -> dict[str, str]:
         "Fragen": str(anzahl("AustrianLawLean/Fragen/")),
         "Pruefungen": str(anzahl("AustrianLawLean/Pruefungen/")),
         "Reviews": str(reviews),
+        "ReviewsPakete": str(pakete),
+        "FundeEins": str(funde[1]),
+        "FundeZwei": str(funde[2]),
+        "FundeDrei": str(funde[3]),
+        "FundeVier": str(funde[4]),
+        "FundeGesamt": str(sum(funde.values())),
+        "ReviewsSchwererFund": str(mit_schwerem_fund),
+        "KlassenAngegeben": str(angegeben),
+        "KlassenStimmt": str(stimmt),
     }
 
 

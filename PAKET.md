@@ -202,6 +202,25 @@ die Fragen.
   ausgesetzt (AP 17: Geringfügigkeitsgrenze 2026). Gesetzesnummern nie aus dem Gedächtnis, sondern mit
   `ris.py gesetz` bestätigen (AP 16: VwGVG).
 
+Aus den Reviews der Steuer- und Abgabenmodule (Ring 11) kamen sechs Fehlerklassen, die immer wieder auftraten
+(technischer Bericht, Abschnitt „Reviews und Issues“). Sie gelten für alle Pakete:
+
+* **Rundung.** Jeden Betrag für sich runden und dann abziehen ist nicht dasselbe wie die Differenz runden.
+  Die Norm, die rundet, steht beim Rundungsschritt; die Richtung eines halben Cents prüfst du an einem Beispiel.
+* **Voreinstellung `true`.** Ein Feld mit Voreinstellung darf nie aus „nicht angegeben“ eine Befreiung, Erlaubnis
+  oder Zulässigkeit machen. Im Zweifel keine Voreinstellung oder die strengere.
+* **„Nicht gefunden“ ist nicht „gibt es nicht“.** Ergibt die Suche im RIS keinen Satz, keine Verordnung oder
+  Entscheidung, sagt das Modell „nicht gefunden“ (eigener Konstruktor oder `none`), nie „gibt es nicht“ und nie
+  einen hochgerechneten Wert. Umgekehrt: Bevor du „nicht gelesen“ schreibst, suche im Volltext (auch im
+  Landesgesetzblatt); null Treffer sind dann ein Befund „nicht gefunden“ mit der Suche als Beleg.
+* **Grundbetrag und geltender Wert.** Ein Betrag, den eine Verordnung oder Kundmachung anpasst, steht zweimal im
+  Modell: als Grundbetrag des Gesetzes und als geltender Wert mit seiner Fundstelle. Der geltende Wert stammt aus
+  der Kundmachung, nie aus einer eigenen Rechnung.
+* **Stichtag eines Betrags.** Jeder Betrag gilt ab einem Tag. Prüfe im RIS die Fassungen: Der Betrag von heute
+  darf nicht auf frühere Stichtage durchschlagen.
+* **Sätze, die nur eine Definition entfalten** (`rfl`, oder sie folgen unmittelbar aus einer `def`), heißen im
+  Docstring *ausgewiesen*, damit niemand sie für einen Befund über das Recht hält.
+
 ## Abschlussbericht an den Hauptagenten
 
 Höchstens 15 Zeilen: angelegte Dateien, Zahl der Bestimmungen, wichtigste Sätze, Befunde, Ergebnis

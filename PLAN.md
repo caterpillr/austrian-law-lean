@@ -1013,9 +1013,17 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   (wie sie formalisieren, was sie haben und wir nicht, umgekehrt, was wir mitnehmen). Ergebnis kurz: Die drei prüfen
   Struktur und Verweise eines ganzen Rechtssystems, wir den Inhalt ausgewählter Bestimmungen; übertragbar sind
   Arbeitsweisen (Präzision an Stichproben messen, Abdeckung je Paragraph beweisen, Entwürfe vor dem Beschluss prüfen,
-  Art des Befunds) und eine eigene Verweisprüfung über das RIS. Offen: Verlinkung im technischen Bericht (nächste
-  Fassung). Haralds Entscheidung zu den vier blinden Flecken der Seite (9. 12. 2026): Punkte 1, 3 und 4 als
+  Art des Befunds) und eine eigene Verweisprüfung über das RIS. Im technischen Bericht seit Version 1.3 (siehe unten).
+  Haralds Entscheidung zu den vier blinden Flecken der Seite (9. 12. 2026): Punkte 1, 3 und 4 als
   die folgenden drei TODOs, Punkt 2 zurückgestellt (letzter Punkt dieser Liste).
+- **Technischer Bericht Version 1.3 (Haralds Auftrag 9. 12. 2026, ohne AP-Nummer):** *Text und Review erledigt
+  (`reviews/2026-12-09-paper-bericht-v1.3.md`), Tag `bericht-v1.3` und aiXiv-Upload stehen aus (Haralds Freigabe).*
+  Anlass: Review der Version 1.2 im Licht der drei verwandten Projekte. Geändert: Zusammenfassung („jede zitierte
+  Fassung“ statt „alle Normen“), Verwandte Arbeiten um die drei Projekte ergänzt, `tools/zitate.py` und die Grenzen von
+  `stand.json` in der Quellendisziplin, Funde der Reviews gezählt (`tools/paper_zahlen.py`, Makros `\ZahlFunde…`),
+  Regel „Grenzen beidseitig“, vier neue Grenzen (Unabhängigkeit, Fehlerquote, Mutationstests, Gesetzestext ungeprüft),
+  Ausblick mit den vier Vorhaben, neue Zahlen. Dazu die sechs Fehlerklassen aus Ring 11 in `PAKET.md` („Häufige Fehler“)
+  und im Review-Skill (Prüfachse 1, Punkt 6), damit Bericht und Regeln übereinstimmen.
 - **TODO (Haralds Freigabe 9. 12. 2026, noch ohne AP-Nummer): Zitierte Bestimmungen gegen das RIS prüfen.** Die
   Lean-Dateien zitieren über 4 000 verschiedene Bestimmungen; `stand.json` verfolgt nur Fassungen mit
   Dokumentnummer, ob jede zitierte Bestimmung am Stichtag existiert und gilt, prüft nichts. Werkzeug (eigenes Skript

@@ -34,7 +34,9 @@ Budgetbegleitgesetz): 276 Änderungsanordnungen auf das Modell des Einkommensteu
 ob die Ziele existieren und die neuen Verweise auflösbar sind. Ein Pilot der Regelschicht (Strafgesetzbuch,
 Einkommensteuergesetz) kennt Kanten zwischen Bestimmungen: „subject to“, „notwithstanding“, „for greater certainty“,
 Ausnahme, Fiktion; Beträge als exakte Brüche, Formeln als Ausdrücke. Erzeuger, Prüfer und Richter sind getrennte
-Agenten.
+Agenten. Seit 9. 12. 2026 gibt es eine erste Stufe dieser Regelschicht für eine ganze Leistung, den Canada Workers
+Benefit (41 Regeln mit Formeln): Eine unabhängige zweite Lesung fand in 5,2 % der Felder Fehler, die danach behoben
+wurden, und neun Fälle, die unabhängig aus dem Gesetz gerechnet sind, gehen in Lean genau auf.
 
 **Italien: [dg996/dvns-law](https://github.com/dg996/dvns-law)**, mit der Seite
 [dovevannoinostrisoldi.com/studi/dvns-law](https://dovevannoinostrisoldi.com/studi/dvns-law). Staatliches Recht seit
@@ -46,7 +48,7 @@ auf Aufgehobenes gibt es billige Textprüfungen: wiederholte Wörter („di di�
 die bei der Kundmachung schon abgelaufen waren, und Verweise, die 2027 brechen, weil ihr Ziel schon mit einem
 Ablaufdatum aufgehoben ist. Die Hochrechnung (rund 17 400 Absätze mit Fehler, 9 000 bis 32 900) stammt aus einer
 Doppellesung von 400 Absätzen, die beide Male derselbe KI-Agent gemacht hat; das Projekt sagt selbst, dass die
-Lesungen nicht unabhängig sind.
+Unabhängigkeit der Lesungen begrenzt ist.
 
 ## Was anders ist
 
@@ -61,7 +63,7 @@ Dieses Projekt prüft das Gesetz **von innen**: was es für einen Sachverhalt an
 Bestimmungen) und tief: Rechenregeln, Fristen, Rechtsfolgen, Sätze über das Modell (Grenzen, Monotonie, Summen),
 Rechtsprechung des OGH, VwGH und VfGH, Lesarten, die offen als solche markiert sind, Fragen und Fälle, und ein Review
 je Arbeitspaket. Nichts davon haben die drei anderen; ihre Regelschichten halten Regeln als Daten mit Zitat fest,
-rechnen aber nicht mit ihnen (ausgenommen der kanadische Pilot mit Formeln). Umgekehrt fehlt hier jede Prüfung über
+rechnen aber nicht mit ihnen (ausgenommen die kanadische Regelschicht mit Formeln für den Canada Workers Benefit). Umgekehrt fehlt hier jede Prüfung über
 das ganze Rechtssystem.
 
 Gemeinsam ist allen vier: Jede Aussage hängt an einem wörtlichen Zitat, das gegen den amtlichen Text geprüft wird
@@ -81,7 +83,7 @@ Die drei Projekte zeigen vier blinde Flecken dieses Projekts.
    darüber stolpert (§ 19 Abs 2 Z 4 EPG, das Redaktionsversehen im WTBG in AP 148g). Die Lean-Dateien zitieren über
    4 000 verschiedene Bestimmungen; ob jede davon am Stichtag existiert und gilt, prüft kein Werkzeug. stand.json
    verfolgt nur die Fassungen mit Dokumentnummer.
-2. **Unsere Prüfung ist nicht unabhängig.** Italien räumt ein, dass zwei Lesungen desselben Agenten nicht
+2. **Unsere Prüfung ist nicht unabhängig.** Italien räumt ein, dass zwei Lesungen desselben Agenten nur begrenzt
    unabhängig sind. Für die Reviews hier gilt Ähnliches: Ein Sprachmodell liest Code und Text, den ein Sprachmodell
    geschrieben hat, und kennt dabei die Lesart des Modells. Kanada trennt Erzeuger, Prüfer und Richter, und der Prüfer
    schreibt eigenen Code, ohne den des Erzeugers zu benutzen. Übertragen hieße das: Ein zweiter Agent rechnet eine

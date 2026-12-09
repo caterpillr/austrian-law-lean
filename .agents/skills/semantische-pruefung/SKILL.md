@@ -55,6 +55,11 @@ Prüfe für jede zu auditierende Datei die Definitionen (`def`, `structure`, `in
 5. **Struktur-Defaults und verdeckte Zweige:**
    * Lies alle Default-Werte von `structure`-Feldern (z. B. `vorstudiumErfolg := true`, `ausnahmen := {}`). Fixiert ein Default heimlich eine Bedingung, die der Docstring als „nicht erforderlich“ oder „allgemein“ darstellt?
    * Prüfe `if / else if`-Ketten: Verdeckt ein früherer Zweig einen späteren Fall, den ein Beispiel eigentlich vorführen will?
+6. **Beträge, Fundstellen und Suchergebnisse** (Fehlerklassen aus Ring 11, PAKET.md „Häufige Fehler“):
+   * „Nicht gefunden“ darf nie als „gibt es nicht“ oder als hochgerechneter Wert erscheinen; „nicht gelesen“ ohne Volltextsuche ist ein Fund.
+   * Ein angepasster Betrag steht als Grundbetrag des Gesetzes und als geltender Wert mit Fundstelle; fehlt die Verordnung oder Kundmachung, die ihn ändert, ist das ein Fund.
+   * Jeder Betrag gilt ab einem Tag: Prüfe, ob ein heutiger Betrag auf frühere Stichtage durchschlägt.
+   * Sätze, die nur eine Definition entfalten, müssen im Docstring *ausgewiesen* sein.
 
 ### 3. Prüfachse 2 — Prosa (`## Befunde`, Docstrings, Fragen) ↔ Lean-Satz
 

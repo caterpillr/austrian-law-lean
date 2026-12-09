@@ -1,12 +1,12 @@
 % Das technische Paper zur Bibliothek. Ein Tag `bericht-vN.M` baut diese Datei und veröffentlicht das PDF
-% (.github/workflows/paper.yml). Hochgeladen auf aiXiv wird erst nach Haralds Freigabe (aixiv-new-version.sh
-% bzw. ein erstes `npx aixiv publish`).
+% (.github/workflows/paper.yml). Hochgeladen auf aiXiv wird erst nach Haralds Freigabe (paper/aixiv-publish.sh).
 %
 % Alle Zahlen über die Bibliothek (Umfang, Commit, Datum) stehen in zahlen.tex und werden von
 % tools/paper_zahlen.py aus den Quellen am genannten Commit gezählt; von Hand steht keine im Text.
 % Neuer Stand: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann
 % zahlen.tex committen. Die CI prüft vor jedem Build mit `--pruefen`, dass zahlen.tex zu seinem Commit passt.
 % Axiom-Check und Issues lassen sich nicht aus dem Git-Baum zählen und werden nur mit diesen Optionen erneuert.
+% Die Funde der Reviews (\ZahlFunde...) zählt tools/paper_zahlen.py grob aus den Klassenüberschriften der Review-Dateien.
 % Die wenigen Zahlen, die zahlen.tex nicht kennt (Praxisfälle, Zeilen der Steuerübersicht, Reviews der Abgabenmodule), stehen
 % unten als \Z...-Makros mit dem Befehl, der sie zählt; nach einem neuen Stand von zahlen.tex sind sie nachzuzählen.
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
@@ -83,7 +83,7 @@
 \renewcommand{\lstlistingname}{Auszug}
 
 \input{zahlen}
-% Zahlen ohne Makro in zahlen.tex, gezählt am Commit 4ded081 (Arbeitsverzeichnis wie HEAD, außer zahlen.tex):
+% Zahlen ohne Makro in zahlen.tex, nachgezählt am 9. Dezember 2026 (Commit ad45a0d, unverändert gegenüber 4ded081):
 %   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
 %   ZSteuernZeilen:       Länge der Liste in site/steuern.json
 %   ZSteuernModell:       Zeilen mit nichtleerem Feld "module"; ZSteuernAbgeschafft: Gruppe "Abgeschaffte Abgaben"
@@ -103,24 +103,25 @@
     \href{mailto:harald.schilly@gmail.com}{\texttt{harald.schilly@gmail.com}}}
   \and Claude (Opus 5.5)\thanks{Ein KI-System (großes Sprachmodell) von Anthropic. Zum Einsatz von KI in
     dieser Arbeit siehe Abschnitt~\ref{sec:ki}.}}
-\date{Version 1.2, 8.~Dezember 2026}
+\date{Version 1.3, 9.~Dezember 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
   Wir beschreiben eine Bibliothek, die Teile des österreichischen Bundes- und Landesrechts im
-  Beweisassistenten Lean~4 formalisiert: rund \ZahlZeilenRund{} Zeilen, rund \ZahlSaetzeRund{} bewiesene Sätze, alle
-  Normen mit ihrer Dokumentnummer im Rechtsinformationssystem des Bundes (RIS) belegt. Die Bibliothek stellt
+  Beweisassistenten Lean~4 formalisiert: rund \ZahlZeilenRund{} Zeilen, rund \ZahlSaetzeRund{} bewiesene Sätze, jede
+  zitierte Fassung mit ihrer Dokumentnummer im Rechtsinformationssystem des Bundes (RIS) verzeichnet. Die Bibliothek stellt
   Definitionen, Fristen, Beträge und Fassungen bereit, auf denen Anwendungen aufbauen können. Wir beschreiben ihre
   Modellierungsregeln, das Verfahren, mit dem Zitate, Rechtsprechung und Modelle geprüft werden, und zwei
   Anwendungen: eine Prüfung von Wohnungsmietverträgen, die einen lesbaren Prüfbericht liefert, und eine Übersicht der
   Steuern und Abgaben, die zu einer Lebenslage die Abgaben auflistet. Wir berichten auch, was die Formalisierung
-  sichtbar gemacht hat: offene Auslegungsfragen und Fehler, die erst Reviews gefunden haben. Die Bibliothek ist
+  sichtbar gemacht hat: offene Auslegungsfragen und Fehler, die erst Reviews gefunden haben. Wir vergleichen den
+  Ansatz außerdem mit drei zeitgleichen Projekten, die das Recht ganzer Länder in Lean erfassen. Die Bibliothek ist
   inoffiziell; ein Beweis zeigt nur, dass ein Satz im Modell gilt.
 \end{abstract}
 
-\section{Einleitung}
+\section{Einleitung}\label{sec:einleitung}
 
 Gesetze bestehen zu einem großen Teil aus Definitionen und Regeln, die aufeinander verweisen. Wer sie in
 einer Programmiersprache mit Beweisprüfer aufschreibt, muss genau sein: Jede Zahl, jede Frist und jeder
@@ -168,7 +169,23 @@ wurde, Gesetzestexte (vor allem Steuer- und Sozialrecht) Absatz für Absatz in a
 Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77 (29 Seiten).} Unsere Arbeit unterscheidet sich
 in drei Punkten: Sie verwendet einen allgemeinen Beweisassistenten und beweist Sätze \emph{über} die Regeln,
 nicht nur Ergebnisse einzelner Fälle; sie bezieht die Rechtsprechung ausdrücklich ein, samt den Stellen, an
-denen sie vom Wortlaut abweicht; und sie bindet jede Norm an ihre Fundstelle im RIS.
+denen sie vom Wortlaut abweicht; und sie bindet die modellierten Normen an ihre Fassung im RIS.
+
+Anfang Dezember 2026, zeitgleich mit dieser Bibliothek, sind drei Projekte erschienen, die das Recht eines ganzen
+Landes in Lean~4 erfassen: für die USA,\footnote{\url{https://github.com/lexifina/lean-us-law}.} für
+Kanada\footnote{\url{https://github.com/richardsondx/lean-canadian-law}.} und für
+Italien.\footnote{\url{https://github.com/dg996/dvns-law}; \url{https://dovevannoinostrisoldi.com/studi/dvns-law}.}
+Sie lesen die amtlichen Texte ein, jede Bestimmung als Lean-Wert, und beweisen mit \code{decide}, welche Verweise ins
+Leere gehen oder auf Aufgehobenes zeigen. Dazu kommen mechanische Prüfungen von Nummerierung und Wortlaut, in den USA
+auch Wortlaut- und Logikfehler, die beim Lesen gefunden und festgehalten, aber nicht bewiesen sind. Kanada misst die
+Präzision seiner Prüfungen an geschichteten Stichproben, deren Urteile es veröffentlicht; Italien sagt offen, dass seine
+Hochrechnung auf zwei Lesungen desselben KI-Agenten beruht, deren Unabhängigkeit begrenzt ist. Diese Projekte prüfen das
+Recht vor allem von außen, breit und flach: seine Struktur und seine Verweise. Mit dem Inhalt rechnet nur Kanada, in
+einem Pilot für eine Sozialleistung (Canada Workers Benefit) mit Formeln, nachgerechneten Fällen und einer gemessenen
+Fehlerquote der Kodierung. Diese Bibliothek prüft das Recht von innen, schmal und tief: Rechenregeln, Fristen und Rechtsfolgen,
+Sätze über sie und die Rechtsprechung dazu. Eine Prüfung über das ganze Rechtssystem fehlt ihr dagegen. Was wir aus dem
+Vergleich übernehmen, steht in den Abschnitten~\ref{sec:grenzen} und~\ref{sec:ausblick}; eine ausführlichere
+Gegenüberstellung steht auf der Webseite.\footnote{\url{https://dev.harald.schil.ly/austrian-law-lean/verwandte.html}.}
 
 \section{Aufbau der Bibliothek}\label{sec:aufbau}
 
@@ -183,21 +200,21 @@ Bibliothek ist in \ZahlTage{} Tagen entstanden, in \ZahlCommits{} Commits; Absch
     \toprule
     Lean-Dateien & \ZahlDateien \\
     Zeilen & \ZahlZeilen \\
-    Gesetzesverzeichnisse (alle Verzeichnisse unter \datei{AustrianLawLean/} außer Fälle, Fragen, Prüfungen, Grundlagen, Vermögen und Literatur; Sammelverzeichnisse wie \datei{LandesAbg} und \datei{Praxisfaelle} zählen mit) & \ZahlGesetzesverzeichnisse \\
+    Gesetzesverzeichnisse (alle Verzeichnisse unter \datei{AustrianLawLean/} außer Fälle, Fragen, Prüfungen, Praxisfälle, Grundlagen, Vermögen, Abgaben und Literatur; Sammelverzeichnisse wie \datei{LandesAbg} zählen mit) & \ZahlGesetzesverzeichnisse \\
     Bewiesene Sätze (\code{theorem}) & \ZahlSaetze \\
     Geprüfte Beispiele (\code{example}) & \ZahlBeispiele \\
     Definitionen (\code{def}, \code{structure}, \code{inductive} u.\,a.) & \ZahlDefinitionen \\
-    Normen mit RIS-Dokumentnummer (\datei{stand.json}), aus \ZahlRechtsvorschriften{} Rechtsvorschriften & \ZahlNormen \\
+    Normen mit zitierter RIS-Dokumentnummer (\datei{stand.json}), aus \ZahlRechtsvorschriften{} Rechtsvorschriften & \ZahlNormen \\
     Verschiedene Rechtssätze aus dem RIS Justiz (RS-Nummern) & \ZahlRechtssaetze \\
     Module mit dem Abschnitt \enquote{Spannungen} & \ZahlSpannungen \\
     Fälle, Fragen-Module, Prüfungen von Dokumenten & \ZahlFaelle{} / \ZahlFragen{} / \ZahlPruefungen \\
     Praxisfälle (\datei{Praxisfaelle/}) & \ZPraxisfaelle \\
     Zeilen der Übersicht \enquote{Steuern und Abgaben} (davon mit Modul) & \ZSteuernZeilen{} (\ZSteuernModell) \\
-    Reviews (\datei{reviews/}) & \ZahlReviews \\
+    Reviews (\datei{reviews/}), davon von Paketen mit Fundklassen & \ZahlReviews{} (\ZahlReviewsPakete) \\
     Öffentliche Issues (offen / geschlossen) & \ZahlIssuesOffen{} / \ZahlIssuesGeschlossen \\
     \bottomrule
   \end{tabular}
-  \caption{Umfang der Bibliothek am \ZahlCommitDatum{} (Commit \code{\ZahlCommit}). Der Axiom-Check meldet
+  \caption{Umfang der Bibliothek am \ZahlCommitDatum{} (Commit \code{\ZahlCommit}, Lean \code{\ZahlLean}). Der Axiom-Check meldet
     \ZahlDeklarationen{} Deklarationen, alle innerhalb der Standardaxiome \code{propext}, \code{Classical.choice} und
     \code{Quot.sound}.}
   \label{tab:umfang}
@@ -241,6 +258,10 @@ spezifisch sind:
     nie \enquote{gibt es nicht} und nie einen hochgerechneten Wert; das Modul weist die Auskunft als solche aus.
   \item[Grundbetrag und geltender Wert.] Ein Betrag, den eine Verordnung oder Kundmachung anpasst, steht zweimal im
     Modell: als Grundbetrag des Gesetzes und als geltender Wert mit seiner Fundstelle (Abschnitt~\ref{sec:steuern}).
+  \item[Grenzen beidseitig.] Zu jeder Schwelle, Frist und Altersgrenze gibt es einen Satz für den letzten Wert, der noch
+    passt, und einen für den ersten, der nicht mehr passt, beide genau an der Grenze; ein Betrag in einer Formel bekommt ein
+    Rechenbeispiel, in dem er das Ergebnis bestimmt. Die Regel gilt seit dem 9.~Dezember 2026; ältere Module sollen Ring für
+    Ring nachgerüstet werden (Abschnitt~\ref{sec:grenzen}).
 \end{description}
 
 \subsection{Zeit: Fassungen, Stichtage und Fristen}
@@ -310,7 +331,8 @@ angewendet wird (\code{anlassfall\_nie\_anwendbar}). Dass die Rangwidrigkeit all
 kein Ergebnis, sondern eine Modellierungsentscheidung: Die Funktion liest die Rangwidrigkeit gar nicht. Solche
 Sätze kennzeichnet das Modul selbst, damit niemand sie für Erkenntnisse hält.
 
-Das Unionsrecht steht in diesem Modell außerhalb der Rangordnung. Es hat Anwendungsvorrang, keinen
+Das Unionsrecht ist in diesem Modell nicht an die österreichische Rangordnung angeschlossen: Zwischen den beiden
+Unionsstufen und der Bundesverfassung gibt es keine Rangbeziehung. Es hat Anwendungsvorrang, keinen
 Geltungsvorrang: Eine widersprechende österreichische Norm bleibt in Kraft, wird aber nicht angewendet.\footnote{EuGH
 15.~7.~1964, 6/64; EuGH 9.~3.~1978, 106/77, Rn~21/23; VfGH E~4329/2019.}
 Dass das auch gegenüber der Bundesverfassung gilt, sagt der EuGH,\footnote{EuGH 17.~12.~1970, 11/70, Rn~3.} einen Rechtssatz des VfGH dazu haben wir nicht gefunden; das
@@ -395,9 +417,16 @@ Art kommen die \emph{Praxisfälle} dazu: Sie rechnen nicht erfundene, sondern en
 
 Jede Norm wird vor der Modellierung im RIS gelesen, über die offene Schnittstelle (OGD) des
 Bundeskanzleramts, nie aus dem Gedächtnis eines Sprachmodells. Das Werkzeug \datei{tools/ris.py} holt
-Gesetzestexte in einer bestimmten Fassung und Rechtsprechung. Die Datei \datei{stand.json} verzeichnet für
-jede verwendete Norm ihre Dokumentnummer und die Dateien, die sie verwenden; ein Abgleich mit dem RIS meldet,
-wenn sich eine Norm seither geändert hat. Vor jedem Commit laufen der Build ohne Warnungen, eine Prüfung, dass
+Gesetzestexte in einer bestimmten Fassung und Rechtsprechung. Die Datei \datei{stand.json} verzeichnet jede
+Dokumentnummer einer Rechtsvorschrift, die ein Modul zitiert (NOR\dots{} im Bundesrecht, LWI\dots, LNO\dots{} usw.\ im
+Landesrecht), mit den Dateien, die sie verwenden; die CI prüft, dass keine fehlt, und ein
+Abgleich mit dem RIS meldet, wenn sich eine solche Norm seither geändert hat. Bestimmungen, die nur als Verweis
+genannt werden (etwa §~68 AVG in einem Modul zum Zivildienst), haben oft keine Dokumentnummer und werden nicht
+verfolgt. Wörtliche Zitate prüft das Werkzeug \datei{tools/zitate.py} gegen den RIS-Text der Dokumente, die die Datei
+zitiert: Jedes Zitat über 25~Zeichen muss dort stehen, Auslassungen trennen Bruchstücke. Das findet erfundene und
+verfälschte Zitate, keine falsch zugeordneten oder falsch verstandenen. Zitate aus Entscheidungen kann es nicht
+bestätigen; es meldet sie, und der Autor prüft sie am Entscheidungstext. Das Werkzeug läuft beim Bau eines Pakets, nicht
+in der CI. Vor jedem Commit laufen der Build ohne Warnungen, eine Prüfung, dass
 jedes Modul seine Quellen nennt, der Axiom-Check, Tests des RIS-Werkzeugs und der Bau der Webseite, der jeden Namen
 im Text gegen die API auflöst (nächster Abschnitt).
 
@@ -522,6 +551,18 @@ Einzelperson im Versammlungsrecht hielt dem Review nicht stand: Die gefundenen E
 (B706/89 über fünf Personen mit Plakaten, B970/87 über zwei Personen) betrafen nie eine einzelne Person. Das
 Ergebnis folgt aus der Definition, nicht aus der Rechtsprechung, und ist jetzt so gekennzeichnet.
 
+Wie oft das vorkommt, lässt sich aus den Review-Dateien grob zählen.\footnote{\datei{tools/paper\_zahlen.py} zählt die
+Aufzählungspunkte und Unterüberschriften unter den Überschriften der vier Klassen. Die Einteilung trifft der jeweilige
+Reviewer, und ältere Reviews sind anders gegliedert. Wo eine Überschrift die Zahl ihrer Funde selbst nennt (nur in den
+neueren Reviews), stimmt die Zählung in \ZahlKlassenStimmt{} von \ZahlKlassenAngegeben{} Fällen damit überein, sonst liegt
+sie um eins daneben.} Die \ZahlReviewsPakete{} Reviews von Paketen, die ihre Funde nach den vier Klassen ordnen, nennen zusammen \ZahlFundeGesamt{} Funde: \ZahlFundeEins{} verdrehte Ungleichungen
+oder Rundungsrichtungen, \ZahlFundeZwei{} direkte sachliche Widersprüche, \ZahlFundeDrei{} überzogene Behauptungen und
+\ZahlFundeVier{} kleinere Unschärfen. In \ZahlReviewsSchwererFund{} der \ZahlReviewsPakete{} Reviews stand mindestens ein Fund
+der ersten beiden Klassen. Das ist keine Fehlerquote der Bibliothek: Gezählt sind Funde vor ihrer Korrektur, ein Review
+deckt oft mehrere Pakete, und was auch das Review übersehen hat, steht in keiner Zählung. Es zeigt aber, dass fast jedes
+Review in den Paketen, die es prüfte, mindestens einen Fund der Klassen 1 oder 2 meldete. Wie viele Fehler nach dem Review bleiben, ist nicht gemessen
+(Abschnitt~\ref{sec:grenzen}).
+
 Die \ZReviewsRing{} Reviews der Module zu den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) zeigen, welche
 Fehlerklassen wiederkehren. Jede Klasse nennt ein Beispiel, das der Reviewer an Code und Quelle belegt hat; alle
 sind behoben.
@@ -552,8 +593,8 @@ sind behoben.
     (Abschnitt~\ref{sec:lesarten}). In den folgenden Reviews kehrte der Fund wieder.
 \end{description}
 
-Dass die Klassen sich wiederholen, spricht dafür, sie schon beim Schreiben eines Pakets zu prüfen. Die Anleitung des
-Reviewers nennt Rundung und Voreinstellungen; die übrigen vier sind unser Vorschlag für die Checkliste der Paketautoren.
+Dass die Klassen sich wiederholen, spricht dafür, sie schon beim Schreiben eines Pakets zu prüfen. Seit dem
+9.~Dezember 2026 stehen alle sechs in der Anleitung für Pakete und in der Anleitung des Reviewers.
 
 \section{Anwendung: der Mietvertrags-Check}\label{sec:miete}
 
@@ -852,8 +893,24 @@ heißt: fehlt gegenüber dem Modell, nicht gegenüber dem Gesetz.
 
 \begin{itemize}
   \item \textbf{Das Modell ist nicht das Gesetz.} Ein Beweis zeigt, dass ein Satz aus den Definitionen folgt.
-    Ob die Definitionen das Gesetz richtig wiedergeben, prüfen Menschen und Modelle in Reviews, nicht der
+    Ob die Definitionen das Gesetz richtig wiedergeben, prüfen Reviews durch Sprachmodelle, nicht der
     Kernel. Reviews irren ebenfalls; sie werden ihrerseits gegen Code und RIS geprüft.
+  \item \textbf{Die Prüfung ist nicht unabhängig.} Paket, Review und die Nachprüfung des Reviews schreiben Sprachmodelle
+    derselben Familie. Sie lesen dieselben Quellen und kennen die Lesart des Modells; ihre Fehler können gleichgerichtet
+    sein, und dann findet das Review sie nicht. Eine unabhängige Nachrechnung, bei der ein zweiter Agent nur aus dem Wortlaut
+    rechnet, ohne den Code des ersten zu sehen, ist vorgesehen, aber zurückgestellt.
+  \item \textbf{Die eigene Fehlerquote ist unbekannt.} Abschnitt~\ref{sec:reviews} zählt Funde, nicht verbliebene Fehler.
+    Eine Messung an einer Zufallsstichprobe, etwa beantworteter Fragen, die jemand ohne Kenntnis des Modells gegen das RIS
+    nachprüft, steht aus.
+  \item \textbf{Ob die Sätze das Modell festlegen, ist nicht gemessen.} Ein Satz kann grün bleiben, wenn man eine Schwelle im
+    Modell um eins verschiebt oder \enquote{kleiner} durch \enquote{kleiner oder gleich} ersetzt. Die Regel, Grenzen beidseitig
+    abzusichern (Abschnitt~\ref{sec:aufbau}), ist neu und noch nicht in allen Modulen umgesetzt. Mutationstests, die solche
+    Änderungen automatisch vornehmen und prüfen, ob dann ein Satz, ein Fall oder eine Frage fehlschlägt, gibt es noch nicht.
+  \item \textbf{Der Gesetzestext selbst wird nicht geprüft.} Die Module setzen voraus, dass der Text stimmig ist. Ein Verweis
+    ins Leere fällt nur auf, wenn ein Agent darüber stolpert: §~19 Abs~2 Z~4 EPG verweist auf §~5 Abs~1 Z~3; seit dem EPaRÄG~2025
+    hat §~5 Abs~1 nur zwei Ziffern, das Verwandtenverbot steht in Z~2. Für Partnerschaften, die vor dem 1.~August 2025
+    begründet wurden, gilt die alte Fassung mit Z~3 nach §~45 Abs~5 Z~2 EPG weiter. Das Beispiel zeigt auch, dass eine
+    rein strukturelle Prüfung das Übergangsrecht nicht sieht; ihre Treffer wären Kandidaten.
   \item \textbf{Wertungen bleiben Wertungen.} Ob eine Klausel unklar ist oder gröblich benachteiligt,
     entscheidet ein Gericht. Der Prüfer nimmt diese Wertungen als Parameter und sagt, was aus ihnen folgt.
     Er ersetzt die Wertung nicht.
@@ -896,10 +953,10 @@ vorgegeben und es durchgesehen.
 
 Der Kernel macht die Beweise unabhängig davon, wer sie geschrieben hat, überprüfbar. Für alles, was der
 Kernel nicht prüft, also die Treue der Modelle zum Gesetz und die Richtigkeit der Zitate, verlassen wir uns
-auf die Quellendisziplin und die Reviews. Die Beispiele in Abschnitt~\ref{sec:quellen} zeigen, dass beides
-nötig ist und dass beides Fehler findet, die das jeweils andere übersehen hätte.
+auf die Quellendisziplin, die Praxisfälle und die Reviews. Auch diese Prüfungen schreiben und führen Sprachmodelle
+derselben Familie; was daraus für ihre Unabhängigkeit folgt, steht in Abschnitt~\ref{sec:grenzen}.
 
-\section{Ausblick}
+\section{Ausblick}\label{sec:ausblick}
 
 Die Module zu den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) sind fertig, soweit die Quellen gelesen wurden, und jedes Paket hatte ein Review. Offen bleibt einiges. Die Höhe der beiden Kammerumlagen
 ist ein Beschluss der Kammern und steht nicht im RIS; die Übersicht ist im Landes- und Gemeinderecht nicht vollständig; die Beträge
@@ -916,6 +973,14 @@ folgt oder eine weitere stillschweigend mitläuft. Eine erste solche Arbeit lieg
 Hubers Aufsatz zu Dual-Use-Verträgen (ALJ 2018, 89) und zeigt unter anderem, dass seine These erst unter einer
 Bedingung folgt, für die der Aufsatz keine Brücke liefert.\footnote{\emph{Schilly/Claude}, Dual-Use-Verträge,
   formalisiert, Version~1.0 (2026), \path{Literatur/huber-2018/} im Repository.}
+
+Aus dem Vergleich mit den Projekten für die USA, Kanada und Italien (Abschnitt~\ref{sec:einleitung}) folgen vier
+Vorhaben, die die Grenzen aus Abschnitt~\ref{sec:grenzen} angehen. Erstens eine Verweisprüfung: Ein Werkzeug sammelt
+die zitierten Bestimmungen und prüft im RIS, ob jede am Stichtag existiert und gilt; in einem zweiten Schritt auch
+die Verweise im Text der modellierten Paragraphen, deren Treffer gegen das Übergangsrecht zu prüfen sind. Österreich
+fehlt bisher in der Reihe der Länder, deren Verweise so geprüft sind. Zweitens eine gemessene Fehlerquote an einer
+Zufallsstichprobe, veröffentlicht mit allen Urteilen, nach dem Vorbild Kanadas. Drittens Mutationstests für die Frage,
+ob die Sätze das Modell festlegen. Viertens, wenn die Mittel reichen, eine unabhängige Nachrechnung aus dem Wortlaut.
 
 \section*{Verfügbarkeit}
 
