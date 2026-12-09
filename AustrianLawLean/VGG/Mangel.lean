@@ -62,6 +62,10 @@ Rechtsprechung vor. Zur Parallele im ABGB (§ 922 Abs 2, öffentliche Äußerung
   vertraglich bereitzustellen ist, muss trotzdem 24 Monate lang aktualisiert werden; bei einem reinen Abo gilt das nicht.
 * **Der Verbraucher, der ein angebotenes Update nicht installiert, verliert nur dann den Anspruch, wenn er vorab
   informiert wurde (`ohne_information_haftet_unternehmer`).**
+* **Ausgewiesen:** `zustimmung_braucht_alle_merkmale`, `objektive_abweichung_ohne_zustimmung`,
+  `warenmitdigitalem_mindestens_zwei_jahre` und `ohne_information_haftet_unternehmer` entfalten nur die Definitionen
+  (`Zustimmung.wirksam`, `befund`, `aktualisierungMonate`, `haftetFuerUnterlasseneAktualisierung`); die Rechtsaussage
+  steckt in ihnen. Die Fassungen des § 6 (vor und ab 1. Oktober 2026) unterscheidet das Modell nicht (nur ein Wort).
 
 ## Nicht modelliert
 
@@ -103,7 +107,10 @@ structure Objektiv where
   probeEntspricht : Bool := true
   /-- Z 4: mit dem erwartbaren Zubehör einschließlich Verpackung und Anleitungen ausgestattet. -/
   zubehoerVollstaendig : Bool := true
-  /-- Z 5: übliche Menge, Qualität, Haltbarkeit, Reparierbarkeit usw. (ohne öffentliche Erklärungen). -/
+  /-- Z 5: übliche Menge, Qualität, Haltbarkeit, Reparierbarkeit usw. (ohne öffentliche Erklärungen). Die
+      „Reparierbarkeit“ nennt § 6 Abs 2 Z 5 erst in der Fassung für Verträge nach dem 30. September 2026
+      (§ 29 Abs 4); bei älteren Verträgen fällt sie unter „sonstige Merkmale“. Das Modell unterscheidet die Fassungen
+      nicht. -/
   uebrigeMerkmale : Bool := true
   /-- Z 5: Eine öffentliche Erklärung des Unternehmers oder seiner Vormänner wird nicht erfüllt. -/
   erklaerungVerfehlt : Bool := false

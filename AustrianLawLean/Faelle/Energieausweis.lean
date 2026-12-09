@@ -18,7 +18,7 @@ import AustrianLawLean.EWG.Verbot
 **Teil 1: Der Verkauf.** Karin verkauft ihre Eigentumswohnung in Linz (die Wohnung ist ein Nutzungsobjekt in einem Mehrparteienhaus,
 keine Ausnahme des § 5 EAVG trifft zu). Ihre Maklerin stellt am 2. September 2026 ein Inserat auf einer Plattform ein, ohne
 Energiekennzahlen. Die Maklerin hatte Karin vorher auf die Pflicht zur Angabe hingewiesen und sie aufgefordert, die Werte zu nennen oder
-einen Energieausweis einzuholen; Karin hat nichts geliefert. Ihr Energieausweis wurde am 15. März 2016 nach der Richtlinie 2010/31/EU
+einen Energieausweis einzuholen; Karin hat nichts geliefert. Ihr Energieausweis wurde am 15. September 2016 nach der Richtlinie 2010/31/EU
 ausgestellt und betrifft die Wohnung selbst. Karin legt ihn dem Käufer Jonas am 10. Oktober 2026 vor; Jonas gibt seine
 Vertragserklärung am 20. Oktober 2026 ab, der Kaufvertrag kommt am 27. Oktober 2026 zustande. Karin händigt nie einen Ausweis aus. Jonas
 fordert ihn auf; am 15. November 2026 hat er noch nichts. Er holt selbst einen Energieausweis ein (Kosten 480 Euro, angemessen wären 420 Euro)
@@ -43,7 +43,7 @@ welcher Höhe? Ist die Klausel wirksam? Und: Darf der Bauträger die Gasheizung 
   nach der Richtlinie 2010/31/EU genügten Heizwärmebedarf und Gesamtenergieeffizienz-Faktor; beides fehlt. Die Maklerin hat aufgeklärt und aufgefordert,
   Karin ist nicht nachgekommen: Der Verstoß der Maklerin ist entschuldigt (§ 9 Abs 1 Satz 2). Karin selbst ist strafbar mit einer
   Geldstrafe bis zu 1 450 Euro.
-* **Der Ausweis war bei der Vorlage zu alt (`ausweis_zu_alt`):** Er wurde am 15. März 2016 ausgestellt und war am 15. März 2026 zehn Jahre alt;
+* **Der Ausweis war bei der Vorlage zu alt (`ausweis_zu_alt`):** Er wurde am 15. September 2016 ausgestellt und war am 15. September 2026 zehn Jahre alt (beim Inserat am 2. September 2026 noch gültig);
   am 10. Oktober 2026 ist er älter. Die Vorlage erfüllt § 4 Abs 1 nicht (§ 9 Abs 2 Z 1 EAVG); weder § 6 noch § 7 Abs 1 gibt
   eine eindeutige Folge, das Gesetz lässt es offen (`folge_offen`).
 * **Die Aushändigung war versäumt (`aushaendigung_versaeumt`):** Die 14 Tage nach dem 27. Oktober 2026 endeten am Dienstag, 10. November 2026; am
@@ -83,8 +83,8 @@ open EWG
 /-- Die Feiertage im Fall: keine (das Fristende am 10. November 2026 ist ein Dienstag und kein Feiertag). -/
 def keineFeiertage : Datum → Bool := fun _ => false
 
-/-- Der Ausweis von Karin: am 15. März 2016 nach der Richtlinie 2010/31/EU für die Wohnung selbst ausgestellt. -/
-def karinsAusweis : Vorlage.Ausweis := { ausgestellt := ⟨2016, 3, 15⟩, herkunft := .rl2010 }
+/-- Der Ausweis von Karin: am 15. September 2016 nach der Richtlinie 2010/31/EU für die Wohnung selbst ausgestellt. -/
+def karinsAusweis : Vorlage.Ausweis := { ausgestellt := ⟨2016, 9, 15⟩, herkunft := .rl2010 }
 
 /-- Die neue Fassung gilt für das Inserat am 2. September 2026 und für den Vertrag am 27. Oktober 2026; die Pflichten treffen
     den Verkauf einer Wohnung ohne Ausnahme. -/
@@ -108,14 +108,15 @@ theorem inserat_ohne_angaben :
       { aufgeklaert := true, aufgefordert := true } = .strafbar 145000 := by
   decide
 
-/-- Der Ausweis vom 15. März 2016 war am 10. Oktober 2026 zu alt: Die Vorlage verletzt § 4 (Mangel `zuAlt`), die Übertretung nach
-    § 9 Abs 2 Z 1 liegt vor. Am 15. März 2026, dem zehnten Jahrestag, wäre er noch gut gewesen. -/
+/-- Der Ausweis vom 15. September 2016 war am 10. Oktober 2026 zu alt: Die Vorlage verletzt § 4 (Mangel `zuAlt`), die Übertretung nach
+    § 9 Abs 2 Z 1 liegt vor. Am 15. September 2026, dem zehnten Jahrestag, wäre er noch gut gewesen (auch beim Inserat am 2. September 2026). -/
 theorem ausweis_zu_alt :
     Vorlage.vorlageErgebnis .nutzungsobjekt ⟨2026, 10, 20⟩ (some ⟨karinsAusweis, ⟨2026, 10, 10⟩⟩)
       = .verletzt [.zuAlt] ∧
     Strafe.uebertretungVorlage (Vorlage.vorlageErgebnis .nutzungsobjekt ⟨2026, 10, 20⟩
       (some ⟨karinsAusweis, ⟨2026, 10, 10⟩⟩)) = some .ausweisNichtRechtzeitigVorgelegt ∧
-    Vorlage.hoechstensZehnJahreAlt ⟨2016, 3, 15⟩ ⟨2026, 3, 15⟩ = true := by
+    Vorlage.hoechstensZehnJahreAlt ⟨2016, 9, 15⟩ ⟨2026, 9, 15⟩ = true ∧
+    Vorlage.hoechstensZehnJahreAlt ⟨2016, 9, 15⟩ ⟨2026, 9, 2⟩ = true := by
   decide
 
 /-- Die Folge der Vorlage des zu alten Ausweises lässt das Gesetz offen: § 6 (vorgelegt, aber ohne Altersgrenze) oder § 7 Abs 1

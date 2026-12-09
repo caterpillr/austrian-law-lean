@@ -77,7 +77,12 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §20" --gericht Justiz` und `"VG
   und zwei Monate eine halb so gute Leistung bekommt, mindert um 12,90 Euro (zwei Monate mal halber Preis).
 * **Änderung des Dienstes: 30 Tage zur Kündigung (`aufloesungsfrist_mindestens_30_tage`):** Bei später erteilter
   Information beginnt die Frist erst mit dem Zugang der Information; wird gar nicht informiert, beginnt sie nicht zu
-  laufen (`none`).
+  laufen (`none`; Lesart: Der Wortlaut nennt für die Frist nur den Zeitpunkt der Änderung und den Zugang der Information).
+* **Ausgewiesen:** `unbezahlt_aufloesung_auch_bei_geringfuegigem_mangel`, `abo_unternehmer_beweislast`,
+  `download_nach_einem_jahr_verbraucher` und `umgebung_nimmt_beweislast` entfalten nur `behelfe` und `beweislage`;
+  `minderung_fortlaufend_monate` und `aufloesungsfrist_mindestens_30_tage` haben etwas Gehalt (Null bei null Monaten,
+  schwache Monotonie in den Monaten; Fristende nie vor Änderung plus 30). Bei zwei unmöglichen Abhilfen gilt dasselbe wie
+  in `VGG.Behelfe` (Modellannahmen).
 
 ## Modellannahmen
 

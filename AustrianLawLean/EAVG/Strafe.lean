@@ -49,9 +49,9 @@ Strafbestimmungen des EAVG.
   (Vorlage und Aushändigung sind deren Pflichten).
 * **Die Fassung 2026 lässt die gerichtlich strafbare Handlung als Verdrängungsgrund weg
   (`gerichtlich_strafbar_nur_alte_fassung`):** Die Stammfassung nahm Taten aus, die den Tatbestand einer gerichtlich strafbaren
-  Handlung erfüllen; die Fassung 2026 nennt nur noch die Tat, die „nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht“ ist. Das Modell
-  folgt dem Wortlaut; ob das Verhältnis zu gerichtlich strafbaren Handlungen sich geändert hat oder aus anderen Regeln folgt,
-  ist offen.
+  Handlung erfüllen; die Fassung 2026 nennt nur noch die Tat, die „nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht“ ist. Ob das Verhältnis zu
+  gerichtlich strafbaren Handlungen sich geändert hat oder aus anderen Regeln folgt (Verbot der Doppelbestrafung), sagt das Gesetz nicht;
+  das Modell gibt für die Fassung 2026 deshalb `offenGerichtlichStrafbar` zurück, nicht „strafbar“.
 * **Der Text spricht auch nach der Novelle von „den beiden Werten“:** § 9 Abs 1 Satz 2 stammt aus der Zeit, als § 3 zwei Angaben
   verlangte (Heizwärmebedarf und Gesamtenergieeffizienz-Faktor); seit 1. Juli 2026 sind es Heizwärmebedarf, Endenergiebedarf
   und Gesamtenergieeffizienzklasse. Das Modell nimmt als Entschuldigungsgrund auch dann die Aufforderung, alle nach § 3
@@ -134,6 +134,9 @@ inductive Strafbarkeit where
   | entschuldigt
   /-- Die Tat ist nach der Stammfassung wegen einer gerichtlich strafbaren Handlung nicht nach § 9 zu bestrafen. -/
   | zuruecktrittGerichtlichStrafbar
+  /-- Fassung 2026 und gerichtlich strafbare Handlung: Der Wortlaut nennt sie als Verdrängungsgrund nicht mehr; ob § 9 daneben
+      anwendbar bleibt (Doppelbestrafung), sagt das Gesetz nicht. Das Modell entscheidet nicht. -/
+  | offenGerichtlichStrafbar
   /-- Die Tat ist nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht: Diese geht vor. -/
   | zuruecktrittStrengereVerwaltungsstrafe
   /-- Verwaltungsübertretung, Geldstrafe bis zum angegebenen Betrag in Cent. -/
@@ -149,7 +152,7 @@ def strafbarkeit (f : Fassung) (u : Uebertretung) (t : Taeter) (k : Konkurrenz) 
     | .gerichtlichStrafbar =>
       match f with
       | .alt2012 => .zuruecktrittGerichtlichStrafbar
-      | .neu2026 => .strafbar hoechstgeldstrafeCent
+      | .neu2026 => .offenGerichtlichStrafbar
     | .keine => .strafbar hoechstgeldstrafeCent
 
 /-- Die Übertretung, die ein Ergebnis der Anzeigeprüfung (`Anzeige.anzeigePruefung`) begründet. -/
@@ -170,39 +173,40 @@ def uebertretungAushaendigung : Aushaendigungsstand → Option Uebertretung
   | _ => none
 
 /-- Befund: Der Strafrahmen beträgt in beiden Fassungen 1 450 Euro (145 000 Cent) und gilt für jede Übertretung, jeden
-    Täter und jede Fassung, solange keine Subsidiaritäts-, Entschuldigungs- oder Täterklausel greift. -/
+    Täter und jede Fassung, solange keine Subsidiaritäts-, Entschuldigungs- oder Täterklausel greift. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem hoechstgeldstrafe_beide_fassungen (f : Fassung) (u : Uebertretung) :
     strafbarkeit f u .verkaeuferOderBestandgeber .keine {} = .strafbar 145000 := by
   simp [strafbarkeit, hoechstgeldstrafeCent]
 
-/-- Befund: Der Verkäufer oder Bestandgeber ist nie entschuldigt, gleich was der Makler getan hat. -/
+/-- Befund: Der Verkäufer oder Bestandgeber ist nie entschuldigt, gleich was der Makler getan hat. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verkaeufer_nie_entschuldigt (f : Fassung) (u : Uebertretung) (k : Konkurrenz) (m : Maklerhandeln) :
     strafbarkeit f u .verkaeuferOderBestandgeber k m ≠ .entschuldigt := by
   cases k <;> cases f <;> simp [strafbarkeit]
 
 /-- Befund: Die Entschuldigung des Maklers verlangt alle drei Voraussetzungen: aufgeklärt, aufgefordert und der
-    Auftraggeber nicht nachgekommen (§ 9 Abs 1 Satz 2). -/
+    Auftraggeber nicht nachgekommen (§ 9 Abs 1 Satz 2). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem entschuldigung_verlangt_alle_drei (m : Maklerhandeln) :
     maklerEntschuldigt m = true ↔
       (m.aufgeklaert = true ∧ m.aufgefordert = true ∧ m.auftraggeberNachgekommen = false) := by
   simp [maklerEntschuldigt, and_assoc]
 
-/-- Befund: Bei Abs 2 (Vorlage, Aushändigung) ist ein Makler kein Täter, selbst wenn er alles getan hat. -/
+/-- Befund: Bei Abs 2 (Vorlage, Aushändigung) ist ein Makler kein Täter, selbst wenn er alles getan hat. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem makler_nicht_taeter_nach_abs_2 (f : Fassung) (u : Uebertretung) (hu : u ≠ .anzeigeOhneAngaben)
     (k : Konkurrenz) (m : Maklerhandeln) : strafbarkeit f u .immobilienmakler k m = .keinTaeterDerNorm := by
   simp [strafbarkeit, hu]
 
-/-- Befund: Nach der Stammfassung tritt § 9 hinter eine gerichtlich strafbare Handlung zurück, nach der Fassung 2026
-    (nach dem Wortlaut) nicht; bei strengerer Verwaltungsstrafe in beiden Fassungen. -/
+/-- Befund: Nach der Stammfassung tritt § 9 hinter eine gerichtlich strafbare Handlung zurück; nach der Fassung 2026 nennt der
+    Wortlaut das nicht mehr, das Modell sagt dann weder „strafbar“ noch „tritt zurück“ (`offenGerichtlichStrafbar`); bei
+    strengerer Verwaltungsstrafe tritt § 9 in beiden Fassungen zurück. -/
 theorem gerichtlich_strafbar_nur_alte_fassung (u : Uebertretung) :
     strafbarkeit .alt2012 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {}
       = .zuruecktrittGerichtlichStrafbar ∧
-    strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {} = .strafbar 145000 ∧
+    strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {} = .offenGerichtlichStrafbar ∧
     strafbarkeit .alt2012 u .verkaeuferOderBestandgeber .strengereVerwaltungsstrafe {}
       = .zuruecktrittStrengereVerwaltungsstrafe ∧
     strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .strengereVerwaltungsstrafe {}
       = .zuruecktrittStrengereVerwaltungsstrafe := by
-  simp [strafbarkeit, hoechstgeldstrafeCent]
+  simp [strafbarkeit]
 
 /-- Nicht-Leerheit: Alle Ausgänge werden erreicht: Makler aufgeklärt und aufgefordert, Auftraggeber nicht nachgekommen
     (entschuldigt); Makler nur aufgeklärt, nicht aufgefordert (strafbar bis 1 450 Euro); Makler nach Abs 2 (kein Täter);

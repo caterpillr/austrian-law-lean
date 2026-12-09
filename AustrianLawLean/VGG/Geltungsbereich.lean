@@ -48,9 +48,14 @@ kein Rechtssatz vor, der über den Gesetzeswortlaut hinausgeht.
 * **Ein Datenträger ist je nach Zweck Ware oder digitale Leistung (`datentraeger_ist_digitale_leistung`):** Eine
   DVD, die nur die Software trägt, ist nicht Ware im Sinn des 2. Abschnitts (§ 9 Abs 3), sondern fällt unter den
   3. Abschnitt (§ 16 Abs 3).
-* **Zwischen zwei Unternehmern gilt nur die Aktualisierungspflicht (`b2b_hoechstens_aktualisierung`):**
-  Das VGG gilt nach § 1 Abs 1 nur im Verbrauchervertrag; § 7 (Aktualisierungen bei Waren mit digitalen Elementen)
-  wirkt nach § 1 Abs 3 auch im Unternehmergeschäft. Alles andere regelt dort das ABGB.
+* **Zwischen zwei Unternehmern gilt nur die Aktualisierungspflicht (`b2b_hoechstens_aktualisierung`,
+  `b2b_digitale_leistung_aktualisierung`):** Das VGG gilt nach § 1 Abs 1 nur im Verbrauchervertrag; § 7
+  (Aktualisierungen bei Waren mit digitalen Elementen und bei digitalen Leistungen) wirkt nach § 1 Abs 3 auch im
+  Unternehmergeschäft, also auch für ein Abo, das ein Unternehmer von einem Unternehmer bezieht (Modell: gegen Zahlung
+  oder Daten wie in Abs 1 Z 2; Lesart des Wortlauts „Verträge nach Abs. 1“). Alles andere regelt dort das ABGB.
+* **Ausgewiesen:** `tier_nie_erfasst`, `b2b_hoechstens_aktualisierung`, `b2b_digitale_leistung_aktualisierung`,
+  `ware_mit_digitalem_element_zweiter_abschnitt` und `datentraeger_ist_digitale_leistung` entfalten nur die Fallunterscheidung
+  in `anwendung`; die Rechtsaussage steckt in ihr, nicht in den Beweisen.
 * **Lebende Tiere sind nie erfasst (`tier_nie_erfasst`):** Für sie bleibt § 922 ABGB und die Tiervermutung der
   §§ 925 bis 927 ABGB.
 
@@ -63,6 +68,8 @@ kein Rechtssatz vor, der über den Gesetzeswortlaut hinausgeht.
 * Gemischte Verträge (§ 16 Abs 2: nur der digitale Teil unterliegt dem 3. Abschnitt) und Zeitpunkt der Anwendbarkeit
   (§ 29 Abs 2 und 3: Verträge ab 1. Jänner 2022).
 * Die Ziffern 3 bis 9 des § 1 Abs 2 einzeln.
+* Ob die Ausnahmen des § 1 Abs 2 auch die Aktualisierungspflicht im Unternehmergeschäft ausschließen (Abs 3 verweist auf
+  „Verträge nach Abs. 1“); ob ein Datenträger im Unternehmergeschäft unter § 7 fällt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,11 +128,15 @@ inductive Anwendung where
 def digitaleLeistungErfasst (v : Vertrag) : Bool := v.gegenZahlung || v.datenAlsGegenleistung
 
 /-- Anwendung des VGG auf einen Vertrag nach § 1 Abs 1 bis 3, § 9 Abs 1 bis 3 und § 16 Abs 1, 3 und 4 VGG.
-    Zwischen Unternehmern gilt höchstens § 7 (bei Waren mit digitalen Elementen); sonst entscheiden Ausnahmen
-    (§ 1 Abs 2) und der Gegenstand. -/
+    Zwischen Unternehmern gilt höchstens § 7: bei Waren mit digitalen Elementen und bei digitalen Leistungen, die
+    gegen Zahlung oder Daten bereitgestellt werden (§ 1 Abs 3 mit Abs 1 Z 1 und 2, § 7 Abs 1 spricht von beiden);
+    sonst entscheiden Ausnahmen (§ 1 Abs 2) und der Gegenstand. Im Unternehmergeschäft prüft das Modell die Ausnahmen
+    des Abs 2 nicht (Parameter `sonstigeAusnahme` und `gerichtlicherVerkauf` wirken nur im Verbrauchergeschäft). -/
 def anwendung (v : Vertrag) : Anwendung :=
   if !v.verbrauchergeschaeft then
-    (if v.gegenstand = .wareMitDigitalemElement then .nurAktualisierungspflicht else .nichtAnwendbar)
+    (if v.gegenstand = .wareMitDigitalemElement ||
+        (v.gegenstand = .digitaleLeistung && digitaleLeistungErfasst v) then .nurAktualisierungspflicht
+     else .nichtAnwendbar)
   else if v.sonstigeAusnahme then .nichtAnwendbar
   else
     match v.gegenstand with
@@ -147,7 +158,17 @@ theorem b2b_hoechstens_aktualisierung (v : Vertrag) (h : v.verbrauchergeschaeft 
     anwendung v = .nurAktualisierungspflicht ∨ anwendung v = .nichtAnwendbar := by
   unfold anwendung
   simp only [h]
-  by_cases hg : v.gegenstand = .wareMitDigitalemElement <;> simp [hg]
+  by_cases hg : (v.gegenstand = .wareMitDigitalemElement ||
+      (v.gegenstand = .digitaleLeistung && digitaleLeistungErfasst v)) = true <;> simp [hg]
+
+/-- Befund (§ 1 Abs 3, § 7 Abs 1): Auch eine digitale Leistung, die ein Unternehmer einem Unternehmer gegen Zahlung
+    bereitstellt, unterliegt der Aktualisierungspflicht des § 7 (§ 7 Abs 1 nennt Waren mit digitalen Elementen
+    „sowie“ digitale Leistungen), sonst aber nicht dem VGG. -/
+theorem b2b_digitale_leistung_aktualisierung (v : Vertrag) (h : v.verbrauchergeschaeft = false)
+    (hg : v.gegenstand = .digitaleLeistung) (hz : v.gegenZahlung = true) :
+    anwendung v = .nurAktualisierungspflicht := by
+  unfold anwendung
+  simp [h, hg, hz, digitaleLeistungErfasst]
 
 /-- Befund (§ 9 Abs 2, § 16 Abs 4): Eine Ware mit digitalem Element unterliegt, wenn das VGG gilt, immer dem 2.
     Abschnitt und nie dem 3. -/
@@ -176,6 +197,10 @@ theorem beispiele_anwendung :
       .digitaleLeistung ∧
     anwendung { verbrauchergeschaeft := false, gegenstand := .wareMitDigitalemElement } =
       .nurAktualisierungspflicht ∧
+    -- digitale Leistung gegen Zahlung zwischen zwei Unternehmern: ebenfalls nur § 7
+    anwendung { verbrauchergeschaeft := false, gegenstand := .digitaleLeistung, gegenZahlung := true } =
+      .nurAktualisierungspflicht ∧
+    anwendung { verbrauchergeschaeft := false, gegenstand := .ware } = .nichtAnwendbar ∧
     anwendung { verbrauchergeschaeft := true, gegenstand := .lebendesTier } = .nichtAnwendbar ∧
     -- kostenlose App ohne Datenhingabe: nicht erfasst
     anwendung { verbrauchergeschaeft := true, gegenstand := .digitaleLeistung } = .nichtAnwendbar ∧

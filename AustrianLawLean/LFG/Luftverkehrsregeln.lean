@@ -62,7 +62,9 @@ LVR 2014 (Flugbeschränkungsgebiete); es ist ein Entscheidungstext, kein Rechtss
   oder ob dort nur die 120 m des Unionsrechts gelten, ist offen; das Modell gibt für `sonstigesUAS` bei Abs 1 kein Erfordernis (**Lesart**; Kandidat für ein Issue).
 * **„von 120 m über Grund aufwärts“** heißt: ab 120 m einschließlich (nicht erst über 120 m). Beim Ausnahmetatbestand des Abs 6 Z 1 heißt „weniger als 250 g“: unter 250 g, und „bis zu einer maximalen
   Flughöhe von 30 Meter“: bis einschließlich 30 m.
-* **Die Ausnahme des Abs 6 Z 1** gilt nur für unbemannte Luftfahrzeuge, nicht für Luftfahrtgerät (Drachen); die Startmasse in Gramm ist die höchstzulässige Startmasse.
+* **Die Ausnahmen des Abs 6 Z 1 und Z 2** gelten nur für unbemannte Luftfahrzeuge, nicht für Luftfahrtgerät (Drachen): beide Ziffern sprechen vom „Betrieb von unbemannten
+  Luftfahrzeugen“. Ein Drachen im Modellflugplatz bleibt deshalb nach dem Wortlaut zustimmungspflichtig (**Lesart**: ob der Verordnungsgeber das so wollte, ist offen). Die Startmasse in Gramm
+  ist die höchstzulässige Startmasse. Dass der Modellflugplatz vor der Festlegung der Kontrollzone bestand und ausgewiesen und genehmigt ist, ist Parameter (`modellflugplatzAusnahme`).
 * **Abs 5.** Das Modell nennt für die Betriebszeiten nur, dass Berechtigung (Z 1 bis 4) nötig ist (`betriebszeitenBerechtigung`); ob jemand berechtigt ist, ist Parameter.
 * **Das Ergebnis** „Paragraph 18 erfüllt“ heißt nur, dass diese Verordnungsstelle nichts mehr verlangt; Unionsrecht, § 24m LFG, Flugbeschränkungsgebiete (Anhang B) und andere Bestimmungen bleiben
   (Abs 9: kumulative Anwendung).
@@ -72,7 +74,7 @@ LVR 2014 (Flugbeschränkungsgebiete); es ist ein Entscheidungstext, kein Rechtss
 * `abs1_grenze_120`: Eine Drohne der Klasse 1 braucht ab 120 m über Grund eine Bewilligung, bei 119 m nicht (`hoehe_monoton`: wer niedriger eine Bewilligung braucht, braucht sie höher
   erst recht).
 * `kleine_drohne_in_kontrollzone`: In einer Kontrollzone braucht eine Drohne unter 250 g und bis einschließlich 30 m keine Zustimmung der Flugverkehrskontrollstelle; bei 250 g oder bei 31 m
-  schon. Luftfahrtgerät hat diese Ausnahme nie (`luftfahrtgeraet_ohne_ausnahme`).
+  schon. Luftfahrtgerät hat diese Ausnahme und die des Modellflugplatzes nie (`luftfahrtgeraet_ohne_ausnahme`).
 * `kumulativ`: Liegt ein Flug in mehreren Zonen, gelten alle Erfordernisse nebeneinander (Abs 9).
 * `kategorie7_verweis_ins_leere`: § 18b Z 7 LVR 2014 verweist auf § 24f Abs 6 LFG; diese Bestimmung ist seit 1. Oktober 2026 aufgehoben (§ 173 Abs 49 LFG), seither gibt es § 24m LFG (Zustimmung der
   Militärflugleitung, `LFG.Gebiete`). Die Verordnung ist dazu bis zum Stichtag nicht angepasst; das Modell zeigt den Verweis, ordnet ihn aber nicht um.
@@ -125,7 +127,7 @@ structure Flug where
   waehrendBetriebszeiten : Bool := false
   /-- Innerhalb einer Kontrollzone (Abs 6). -/
   inKontrollzone : Bool := false
-  /-- Innerhalb eines Modellflugplatzes mit Ausweisung und Genehmigung (Abs 6 Z 2). -/
+  /-- Innerhalb eines bereits vor der Kontrollzone bestehenden Modellflugplatzes mit Ausweisung und Genehmigung (Abs 6 Z 2; gilt nur für unbemannte Luftfahrzeuge, nicht für Luftfahrtgerät). -/
   modellflugplatzAusnahme : Bool := false
   /-- Innerhalb militärischer Nahkontrollbezirke, Kontrollzonen oder Flugplatzverkehrszonen (Abs 8). -/
   inMilitaerischerZone : Bool := false
@@ -169,8 +171,11 @@ def abs5 (f : Flug) : Bool := f.imUmkreisOhneZone && f.waehrendBetriebszeiten
 def kleineDrohneAusnahme (f : Flug) : Bool :=
   f.gegenstand != .luftfahrtgeraet && decide (f.startmasseG < 250) && decide (f.hoeheM ≤ 30)
 
+/-- § 18 Abs 6 Z 2: Ausgenommen ist der Betrieb von unbemannten Luftfahrzeugen (nicht Luftfahrtgerät) im Modellflugplatz mit Ausweisung und Genehmigung. -/
+def modellflugplatzAusnahmeGilt (f : Flug) : Bool := f.gegenstand != .luftfahrtgeraet && f.modellflugplatzAusnahme
+
 /-- § 18 Abs 6: In Kontrollzonen Zustimmung der Flugverkehrskontrollstelle, außer bei den Ausnahmen der Z 1 und Z 2. -/
-def abs6 (f : Flug) : Bool := f.inKontrollzone && !kleineDrohneAusnahme f && !f.modellflugplatzAusnahme
+def abs6 (f : Flug) : Bool := f.inKontrollzone && !kleineDrohneAusnahme f && !modellflugplatzAusnahmeGilt f
 
 /-- § 18 Abs 8: In militärischen Zonen Zustimmung der Militärflugleitung. -/
 def abs8 (f : Flug) : Bool := f.inMilitaerischerZone
@@ -231,10 +236,10 @@ theorem kleine_drohne_in_kontrollzone :
       [.zustimmungFlugverkehrskontrollstelle] := by
   decide
 
-/-- Befund: Die Ausnahme für kleine unbemannte Luftfahrzeuge gilt nicht für Luftfahrtgerät: ein Drachen in der Kontrollzone braucht immer die Zustimmung (außer im Modellflugplatz). -/
-theorem luftfahrtgeraet_ohne_ausnahme (f : Flug) (hg : f.gegenstand = .luftfahrtgeraet) (hk : f.inKontrollzone = true)
-    (hm : f.modellflugplatzAusnahme = false) : abs6 f = true := by
-  simp [abs6, kleineDrohneAusnahme, hg, hk, hm]
+/-- Befund: Die Ausnahmen des Abs 6 gelten nicht für Luftfahrtgerät: ein Drachen in der Kontrollzone braucht immer die Zustimmung, auch im Modellflugplatz (Lesart nach dem Wortlaut „unbemannte Luftfahrzeuge“). -/
+theorem luftfahrtgeraet_ohne_ausnahme (f : Flug) (hg : f.gegenstand = .luftfahrtgeraet) (hk : f.inKontrollzone = true) :
+    abs6 f = true := by
+  simp [abs6, kleineDrohneAusnahme, modellflugplatzAusnahmeGilt, hg, hk]
 
 /-- Befund (Abs 9, kumulativ): Liegt ein Flug in einer Flugplatzzone, einer Kontrollzone ohne Ausnahme und einer militärischen Zone, so gelten alle drei Erfordernisse nebeneinander. -/
 theorem kumulativ (f : Flug) (h4 : abs4 f = true) (h6 : abs6 f = true) (h8 : abs8 f = true) :

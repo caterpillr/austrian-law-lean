@@ -72,6 +72,14 @@ Rechtsprechung vor (Bestimmungen seit 1. Oktober 2026).
   EU-Anforderungen an die Reparierbarkeit gelten und der Hersteller sie noch sicherstellen muss (`beispiele_reparaturpflicht`).
 * **Wer haftet, wenn der Hersteller nicht in der EU sitzt?** Der Bevollmächtigte, sonst der Importeur, sonst der Vertreiber
   (`kette_bevollmaechtigter_vor_importeur`); ein Hersteller in der EU bleibt selbst verpflichtet.
+* **Der Ablauf der Gewährleistungsfrist ist im Modell nur der Maßstab für „außerhalb der Gewährleistungspflicht“ (Lesart).**
+  § 9b Abs 3 Z 2 sagt „außerhalb der Gewährleistungspflicht des Verkäufers“, nicht „nach Ablauf der Frist“: Ein Defekt, der
+  schon im 18. Monat auftritt, aber nicht bei Übergabe vorlag (Verschleiß, Bedienungsfehler), liegt auch innerhalb der
+  Frist außerhalb der Gewährleistung. Die Hilfsfunktion `ausserhalbGewaehrleistung` kennt nur den zeitlichen Fall, die
+  Pflicht selbst (`reparaturpflicht`) nimmt den Wahrheitswert als Eingabe.
+* **Ausgewiesen:** `garantie_bleibt_verbindlich` (`rfl`), `fehlende_angaben_haftung`,
+  `reparaturpflicht_nicht_innerhalb_gewaehrleistung` und `kette_bevollmaechtigter_vor_importeur` entfalten nur `folge`,
+  `reparaturpflicht` und `verpflichteter`; `werbung_schlaegt_schlechtere_karte` hat Gehalt (untere Schranken für die Dauer).
 
 ## Modellannahmen
 

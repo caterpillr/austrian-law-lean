@@ -52,7 +52,11 @@ Anzeigepflicht.
 * **Die Strafbestimmung spricht noch von „den beiden Werten“:** § 9 Abs 1 Satz 2 spricht (auch in der Fassung 2026) von der
   „Bekanntgabe der beiden Werte“, obwohl § 3 nun Heizwärmebedarf, Endenergiebedarf und die Klasse nennt; siehe `EAVG.Strafe`.
 
-**Annahmen:** Ob eine Werbung ein „Druckwerk“ oder „elektronisches Medium“ ist (Plakat, Aushang, Schaufenster, Messenger),
+**Annahmen:** Die Herkunft (`Herkunft`) des Ausweises zählt nur, solange der Ausweis am Tag der Veröffentlichung noch höchstens zehn Jahre alt ist
+(§ 10 Abs 3: „höchstens zehn Jahre alten“; § 10a Abs 2 Satz 2: „behalten … ihre Gültigkeit“, Satz 3: „diesfalls“); das prüft `anzeigePruefung` nicht,
+der Aufrufer übergibt für einen älteren Ausweis `.rl2024`. Ein Ausweis nach der Richtlinie 2002/91/EG kann seit Ende 2022 nicht mehr höchstens
+zehn Jahre alt sein (erstellt bis November 2012, § 10 Abs 2); der Zweig `.rl2002` hat für Anzeigen seit 2026 keinen Anwendungsfall und steht nur
+wegen des Wortlauts des § 10 Abs 3. Ob eine Werbung ein „Druckwerk“ oder „elektronisches Medium“ ist (Plakat, Aushang, Schaufenster, Messenger),
 beantwortet der Aufrufer über `Medium`; das Modell trifft dazu keine Aussage. Die Angaben gelten als gemacht, wenn die Anzeige
 sie enthält; ihre Richtigkeit steht nicht in § 3 und ist nicht modelliert. Die Anzeige wird nach der Fassung beurteilt, die am Tag
 ihrer Veröffentlichung gilt (`Uebergang.fassungAnzeige`). § 10 Abs 3 (Angabe des Heizwärmebedarfs genügt bei einem Ausweis nach

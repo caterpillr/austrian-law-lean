@@ -194,7 +194,7 @@ theorem dekarbonisierungsplan_beispiele :
   decide
 
 /-- Befund: Qualitätsgesichert ist eine Fernwärme nur, wenn alle drei Kriterien erfüllt sind (`fehlendeKriterien` leer);
-    fehlt eines, nennt das Ergebnis genau dieses. -/
+    fehlt eines, nennt das Ergebnis genau dieses. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem alle_kriterien_noetig (a : Angaben) :
     fehlendeKriterien a = [] ↔
       (a.ausreichendeLeistungUndMenge = true ∧ a.preisregelung = true ∧ herkunftErfuellt a = true) := by

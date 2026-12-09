@@ -293,7 +293,7 @@ theorem zu_alt_nie_erfuellt (g : Gegenstand) (erklaerung : Datum) (a : Ausweis) 
     vorlageErgebnis g erklaerung (some ⟨a, am⟩) ≠ .erfuellt := by
   simp [vorlageErgebnis, maengel, h]
 
-/-- Befund: Ohne vorgelegten Ausweis ist die Pflicht verletzt. -/
+/-- Befund: Ohne vorgelegten Ausweis ist die Pflicht verletzt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem kein_ausweis_verletzt (g : Gegenstand) (erklaerung : Datum) :
     vorlageErgebnis g erklaerung none = .verletzt [.nichtVorgelegt] := by
   simp [vorlageErgebnis, maengel]
@@ -318,7 +318,7 @@ theorem verschiebe_nie_frueher (feiertag : Nat → Bool) : ∀ (n t : Nat), t �
     · exact Nat.le_refl t
 
 /-- Befund: Fällt der letzte Tag weder auf einen Sonntag noch auf einen Feiertag, so bleibt es beim 14. Tag
-    (§ 903 Satz 3 ABGB greift nicht). -/
+    (§ 903 Satz 3 ABGB greift nicht). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ende_ohne_feiertag (feiertag : Nat → Bool) (n t : Nat)
     (hSo : (t + 5) % 7 ≠ 6) (hF : feiertag t = false) :
     verschiebeAufWerktag feiertag (n + 1) t = t := by

@@ -69,9 +69,12 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
   Privat nicht.
 * **Verkürzte Frist bei Gebrauchtwagen (`gebrauchtwagen_verkuerzung_nur_nach_einem_jahr`):** Auf ein Jahr verkürzen
   darf man nur im Einzelnen Ausgehandeltes und beim Kfz nur, wenn die Erstzulassung länger als ein Jahr zurückliegt.
-* **Verjährung drei Monate nach der Frist (`verjaehrung_nach_frist`):** Die Rechte verjähren erst drei Monate nach
-  dem Ende der Gewährleistungsfrist; wer den Mangel angezeigt hat, kann ihn danach noch einredeweise geltend machen
-  (`einrede_nach_anzeige`).
+* **Verjährung drei Monate nach der Frist (`verjaehrung_nach_frist`, an Beispielen):** Die Rechte verjähren erst drei
+  Monate nach dem Ende der Gewährleistungsfrist; wer den Mangel angezeigt hat, kann ihn danach noch einredeweise
+  geltend machen (`einrede_nach_anzeige`).
+* **Ausgewiesen:** `verbesserung_verlaengert_einmalig`, `alter_vertrag_keine_verlaengerung`, `verlaengerung_nie_kuerzer`
+  und `vermutung_vgg_laenger_als_abgb` entfalten nur `fristMonate` und `vermutungsMonate`; die Rechtsaussage steckt in den
+  Definitionen und im Stichtag der Fassung (`fassung`).
 
 ## Modellannahmen
 
@@ -80,7 +83,11 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
   Monate, zweimal gerechnet), nicht auf den Übergabetag.
 * **Kfz-Frist:** „seit dem Tag der ersten Zulassung mehr als ein Jahr verstrichen“: Das Gesetz nennt keinen
   Bezugszeitpunkt (Vertragsabschluss, Übergabe); das Modell nimmt den Vertragsabschluss (Lesart, nicht durch
-  Rechtsprechung belegt).
+  Rechtsprechung belegt). Das Modell rechnet mit Tagen: Es muss nach `Datum.plusJahre` der Tag der ersten Zulassung
+  plus ein Jahr vor dem Vertragsabschluss liegen. `FAGG.Verbraucherkauf.verkuerzungAuf1JahrZulaessig` rechnet dagegen mit
+  einer Zahl von Monaten (`12 < monate`); beide stimmen überein, wenn dort angefangene Monate eingesetzt werden (genau ein
+  Jahr = 12, ein Tag mehr = 13). Mit ganzen Monaten (Zulassung 31. Jänner 2026, Vertrag 15. Februar 2027: 12 ganze Monate)
+  fiele dort ein Vertrag heraus, den dieses Modul zulässt (`#eval` im Review `reviews/2026-12-09-ap149.md`).
 * **Gewährleistungsfrist bei verkürzter Gebrauchtware:** Die Verlängerung nach Abs 2a addiert sich zu den 12 Monaten
   (Wortlaut: „verlängert sich die Gewährleistungsfrist“; nicht durch Rechtsprechung belegt).
 
@@ -219,9 +226,9 @@ theorem gebrauchtwagen_verkuerzung_nur_nach_einem_jahr :
     verkuerzungWirksam true true none ⟨2027, 3, 2⟩ = true := by
   decide
 
-/-- Befund (§ 28 Abs 1): Die Verjährung endet nach dem Ende der Gewährleistungsfrist (nie vorher, wenn die Frist
-    gültig rechnet); Beispiel: Übergabe am 20. November 2026: Frist bis 20. November 2028, Verjährung bis
-    20. Februar 2029. -/
+/-- Befund (§ 28 Abs 1), an Beispielen (kein allgemeiner Satz; `verjaehrungEnde` hängt drei Monate an `fristEnde`): Übergabe
+    am 20. November 2026: Frist bis 20. November 2028, Verjährung bis 20. Februar 2029; bei 36 Monaten bis
+    20. Februar 2030. -/
 theorem verjaehrung_nach_frist :
     fristEnde ⟨2026, 11, 20⟩ 24 = ⟨2028, 11, 20⟩ ∧
     verjaehrungEnde ⟨2026, 11, 20⟩ 24 = ⟨2029, 2, 20⟩ ∧

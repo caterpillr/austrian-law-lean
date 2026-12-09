@@ -79,8 +79,19 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   also der Abzug auf ganze Cent aufgerundet), und die Minderung wächst, je weniger die Ware wert ist.
 * **Beim eingebauten Gerät zahlt der Händler auch den Aus- und Einbau (`montage_kosten_unternehmer`).**
 * **Rückzahlung binnen 14 Tagen nach Zugang der Erklärung (`rueckzahlung_frist`).**
+* **Ausgewiesen:** `ohne_mangel_kein_behelf`, `zunaechst_nur_herstellung`, `geringfuegig_nur_minderung`,
+  `zweifel_zu_lasten_unternehmer` und `wahl_nur_wenn_beide_moeglich` entfalten nur `behelfe`; `rueckzahlung_frist` und
+  `montage_kosten_unternehmer` sind Zahlenbeispiele. Inhalt haben `minderung_hoechstens_preis`,
+  `minderung_bei_gleichem_wert_null` und `minderung_monoton` (Richtung: kleinerer Wert der Ware, größere oder gleiche
+  Minderung).
 
 ## Modellannahmen
+
+* **Beide Abhilfen unmöglich:** Sind Verbesserung und Austausch beide unmöglich und hat der Unternehmer nicht ausdrücklich
+  verweigert, liefert `behelfe` `[]` (Beispiel in `beispiele_behelfe`). Das heißt ›aus den Eingaben nicht abgeleitet‹, nicht
+  „kein Behelf“: Ist keine Abhilfe möglich, liegt regelmäßig § 12 Abs 4 Z 3 vor („nach den Umständen offensichtlich …
+  gar nicht“ herstellen wird), das ist im Modell die Eingabe `offensichtlichErfolglos` und wird nicht aus `moeglich`
+  abgeleitet (Lesart).
 
 * **Rundung der Preisminderung:** Das Gesetz sagt nichts zur Rundung (§ 14 Abs 2). Das Modell rechnet den geminderten Preis
   mit ganzzahliger Division auf ganze Cent ab; die Minderung ist daher der Rest und wird nie kleiner als nach genauer
@@ -296,7 +307,9 @@ def beideMoeglich : Abhilfelage := {}
 def unmoeglich : Abhilfelage := { moeglich := false }
 
 /-- Jeder Ausgang von `behelfe` kommt vor: mangelfrei, nur Herstellung nach Wahl, nur Austausch, Herstellung nach Wahl
-    mit Minderung und Auflösung, Minderung ohne Auflösung (geringfügig). -/
+    mit Minderung und Auflösung, Minderung ohne Auflösung (geringfügig). Das Beispiel mit zwei unmöglichen Abhilfen
+    und ohne Grund des Abs 4 (`[]`) zeigt nur, dass das Modell Z 3 nicht aus der Unmöglichkeit ableitet (siehe
+    Modellannahmen), nicht dass der Verbraucher dann rechtlos wäre. -/
 theorem beispiele_behelfe :
     behelfe false beideMoeglich beideMoeglich {} false = [] ∧
     behelfe true beideMoeglich beideMoeglich {} false = [.verbesserung, .austausch] ∧

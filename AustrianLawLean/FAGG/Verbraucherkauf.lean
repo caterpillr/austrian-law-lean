@@ -75,7 +75,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   nach § 4 Abs 1 Z 9 ab (`ruecksendekosten_unabhaengig_von_ruecktrittsbelehrung`).
 * **Informationspflicht nach § 12 Abs 2a VGG erst im Mangelfall (`abhilfe_hinweis_im_mangelfall`):**
   Der Unternehmer muss über Wahlrecht (Verbesserung/Austausch) und die 1-Jahres-Verlängerung nach
-  § 10 Abs 2a erst informieren, „bevor er die Abhilfe erbringt“ — es handelt sich nicht um eine
+  § 10 Abs 2a erst informieren, wenn er die Abhilfe erbringen will (§ 12 Abs 2a: „Bevor der Unternehmer die Abhilfe erbringt“) — es handelt sich nicht um eine
   vorvertragliche AGB-Pflicht.
 * **Gebrauchtwaren-Verkürzung nie per AGB (`gebraucht_verkuerzung_nie_in_agb`):** Eine Verkürzung
   der Gewährleistungsfrist für gebrauchte Waren auf 1 Jahr (§ 10 Abs 4 VGG) ist in AGB ohne
@@ -92,7 +92,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Aktualisierungspflicht (§ 7 VGG).
 * Allgemeine Rücktrittsrechte nach § 3 KSchG, Rücktrittsknopf-Detailtechnik und gerichtliche
   Fristenberechnung nach Kalendertagen (§ 902 ABGB).
-* Schadenersatz statt Gewährleistung (§ 933a ABGB) und Händlerregress (§ 933b ABGB).
+* Schadenersatz statt Gewährleistung (§ 933a ABGB); der Händlerregress (§ 933b ABGB) steht in `VGG.Rueckgriff`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -225,13 +225,19 @@ theorem messestand_kein_fagg_ruecktritt (k : FernabsatzKauf)
 inductive Kaufgegenstand where
   | beweglicheNeuware
   | beweglicheGebrauchtware
+  /-- Gebrauchtes Kraftfahrzeug; `monateSeitErstzulassung` zählt angefangene Monate seit dem Tag der ersten Zulassung
+      (genau ein Jahr = 12, ein Tag mehr = 13), damit `12 < monate` dem „mehr als ein Jahr verstrichen“ des § 10 Abs 4
+      VGG entspricht (mit Daten: `VGG.Frist.verkuerzungWirksam`; ganze Monate gäben für 12 Monate und einige Tage `false`
+      statt `true`). -/
   | gebrauchtesKfz (monateSeitErstzulassung : Nat)
   | unbeweglicheSache
   deriving DecidableEq, Repr
 
 /-- Gewährleistungsfrist in Monaten nach § 10 Abs 1, 2a, 4 VGG bzw. § 933 Abs 1 ABGB.
     `einmalVerbessert`: Gab es im Verbraucherkauf bereits eine Verbesserung nach § 12 Abs 2 VGG
-    (§ 10 Abs 2a VGG, Fassung 2026: einmalige Verlängerung um 12 Monate)? -/
+    (§ 10 Abs 2a VGG, Fassung 2026: einmalige Verlängerung um 12 Monate)? Die Verlängerung gilt nur für Verträge nach dem
+    30. September 2026 (§ 29 Abs 4 VGG); die Funktion kennt kein Vertragsdatum und rechnet immer die neue Fassung
+    (mit Datum und beiden Fassungen: `VGG.Frist.fristMonate`). -/
 def gewaehrleistungsfristMonate (verbrauchergeschaeft : Bool) (g : Kaufgegenstand)
     (einmalVerbessert : Bool) : Nat :=
   let basis :=

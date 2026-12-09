@@ -38,6 +38,10 @@ Abgefragt: `python3 tools/ris.py judikatur "KSchG §9" --gericht Justiz --text` 
 * **Nach der Verständigung ist alles verhandelbar (`nach_verstaendigung_wirksam`):** Ein Vergleich über die
   Gewährleistung nach der Mängelanzeige ist wirksam, auch wenn er nachteilig ist.
 * **Ohne Nachteil keine Unwirksamkeit (`ohne_nachteil_wirksam`).**
+* **Ausgewiesen:** `vgg_strenger_als_kschg`, `nach_verstaendigung_wirksam`, `ohne_nachteil_wirksam` und
+  `warenkauf_vor_verstaendigung_unwirksam` entfalten nur `beurteile`; die Rechtsaussage steckt in dieser Entscheidungsfunktion
+  (und in den Eingaben „nachteilig“ und „Zeitpunkt“). Dieselbe Regel des § 9 KSchG steht als `KSchG.Geltungsbereich.ausschlussUnwirksam`;
+  beide stimmen überein.
 
 ## Nicht modelliert
 

@@ -22,12 +22,13 @@ Zustimmung der Flugverkehrskontrollstelle hat sie nicht eingeholt. Die Drohne st
 ## Was der Fall zeigt
 
 * **Zustimmung (`lena_zustimmung`):** Bei 1 800 Gramm greift die Ausnahme für Drohnen unter 250 Gramm nicht; im Flug in der Kontrollzone braucht Lena die Zustimmung der Flugverkehrskontrollstelle (§ 18 Abs 6 Luftverkehrsregeln 2014).
-  Hat sie sie nicht, fehlt eine Erlaubnis. Wäre sie auf dem Modellflugplatz geflogen, wäre die Zustimmung entbehrlich gewesen.
+  Hat sie sie nicht, fehlt eine Erlaubnis. Wäre sie in einem schon vor der Kontrollzone bestehenden, ausgewiesenen und genehmigten Modellflugplatz geflogen (Z 2), wäre die Zustimmung entbehrlich gewesen.
 * **Registrierung und Versicherung (`lena_registrierung`):** Die Registrierung vom 15. März 2025 gilt bis 15. März 2028 (§ 24j Abs 5), der Flug liegt in der Frist. Der Betrieb ist versicherungspflichtig, die Mindestsumme ist der
-  Höchstbetrag von 500 000 SZR (§ 164 Abs 1 mit § 151 Abs 2), Lenas Versicherung reicht.
+  Höchstbetrag von 500 000 SZR (§ 164 Abs 1 mit § 151 Abs 2), Lenas Versicherung reicht, wenn die Drohne als Luftfahrtgerät unter 20 kg gilt (so rechnet das Modell); gälte sie als Luftfahrzeug, wären es
+  750 000 SZR (§ 151 Abs 1) und die Versicherung wäre zu niedrig; das Gesetz sagt nicht ausdrücklich, was für Drohnen gilt.
 * **Haftung (`lena_haftung`):** Der Höchstbetrag von 500 000 SZR sind bei 125 000 Cent je 1 000 SZR 62 500 000 Cent. Ersatz für den Fußgänger 2 250 000 Cent (drei Viertel von 3 000 000 Cent, § 161 LFG), für das Auto 840 000 Cent,
   alles unter dem Höchstbetrag. Der Versicherer haftet für die Summe, ein Rest bei Lena bleibt nicht.
-* **Höchstbetrag trifft (`lena_haftung_hoechstbetrag`):** Hätte der Fußgänger einen Dauerschaden von 80 000 000 Cent, würde der Höchstbetrag die Summe der Ersätze auf 62 500 000 Cent begrenzen; die Personenschäden nützen den vom
+* **Höchstbetrag trifft (`lena_haftung_hoechstbetrag`):** Hätte der Fußgänger einen Ersatzanspruch von 80 000 000 Cent (nach Abzug seines Mitverschuldens; § 161 sagt nicht, ob das Mitverschulden vor oder nach dem Höchstbetrag abgezogen wird, das Modell zieht es vorher ab: das wäre ein Schaden von rund 106,7 Millionen Cent), würde der Höchstbetrag die Summe der Ersätze auf 62 500 000 Cent begrenzen; die Personenschäden nützen den vom
   Sachschaden frei gelassenen Teil des Drittels (61 660 000 Cent), die Sachschäden 840 000 Cent (§ 151 Abs 3).
 * **Anzeige (`lena_anzeige`):** Kenntnis am 13. Oktober 2026 (Dienstag), Frist drei Monate bis Mittwoch, 13. Jänner 2027 (§ 155). Anzeige am 13. Jänner ist rechtzeitig, am 14. Jänner wäre der Anspruch nach dem LFG verloren,
   es sei denn, die Anzeige unterblieb aus einem Grund, den der Fußgänger nicht zu vertreten hat.
@@ -68,7 +69,7 @@ def lenasFlug : LFG.Luftverkehrsregeln.Flug :=
   { gegenstand := .sonstigesUAS, hoeheM := 60, startmasseG := 1800, inKontrollzone := true }
 
 /-- **Frage:** Braucht Lena für den Flug in der Kontrollzone eine Zustimmung, und fehlt sie ihr? **Antwort:** Ja, bei 1 800 Gramm gilt die Ausnahme für Drohnen unter 250 Gramm nicht; ohne Zustimmung der
-    Flugverkehrskontrollstelle fehlt die Erlaubnis nach § 18 Abs 6 der Luftverkehrsregeln 2014. Mit der Zustimmung wäre § 18 erfüllt; auf dem Modellflugplatz mit Genehmigung wäre keine Zustimmung nötig. -/
+    Flugverkehrskontrollstelle fehlt die Erlaubnis nach § 18 Abs 6 der Luftverkehrsregeln 2014. Mit der Zustimmung wäre § 18 erfüllt; in einem bestehenden, ausgewiesenen und nach Art 16 genehmigten Modellflugplatz wäre keine Zustimmung nötig (Z 2). -/
 theorem lena_zustimmung :
     LFG.Luftverkehrsregeln.pruefe lenasFlug [] =
       .erlaubnisFehlt [.zustimmungFlugverkehrskontrollstelle] ∧
@@ -98,7 +99,7 @@ theorem lena_haftung :
     LFG.Versicherung.restHalter (2250000 + 840000) (LFG.Haftung.inCent kurs 500000) = 0 := by
   decide
 
-/-- **Frage:** Wäre der Höchstbetrag erreicht, wenn der Fußgänger einen Dauerschaden von 80 000 000 Cent hätte? **Antwort:** Ja, die Summe der Ersätze beträgt nur den Höchstbetrag von 62 500 000 Cent; für die Personenschäden
+/-- **Frage:** Wäre der Höchstbetrag erreicht, wenn der Ersatzanspruch des Fußgängers nach Abzug des Mitverschuldens 80 000 000 Cent betrüge (Schaden rund 106,7 Millionen Cent)? **Antwort:** Ja, die Summe der Ersätze beträgt nur den Höchstbetrag von 62 500 000 Cent; für die Personenschäden
     bleiben 61 660 000 Cent (das Drittel für Sachschäden ist nur zu 840 000 Cent ausgeschöpft), für die Sachschäden 840 000 Cent (§ 151 Abs 3 LFG). -/
 theorem lena_haftung_hoechstbetrag :
     LFG.Haftung.verteilung 62500000 80000000 840000 = (61660000, 840000) ∧

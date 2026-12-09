@@ -88,12 +88,19 @@ Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
   § 146 Abs 2 LFG nennt nur den Zeitpunkt der Umrechnung (Zahlung, bei Klage das Urteil). Das Modell rechnet deshalb in SZR und
   wandelt mit einem Parameter `Kurs` um (Cent je 1000 SZR). Der Kurs in den Beispielen ist **erfunden**, kein Wert aus einer Quelle.
 * **Rundung.** § 151 Abs 3 sagt „ein Drittel“ und „zwei Drittel“. Das Modell rundet den Anteil für Sachschäden ab (`H / 3`) und gibt
-  den Rest den Personenschäden; beide Teile ergeben immer die ganze Summe. Die Rundung steht nicht im Gesetz.
+  den Rest den Personenschäden; beide Teile ergeben immer die ganze Summe. Die Rundung steht nicht im Gesetz; sie wirkt, wo der Höchstbetrag nicht
+  durch drei teilbar ist (etwa 500 000 SZR: 166 666 für Sachschäden, 333 334 für Personenschäden; 7 000 000 SZR: 2 333 333 und 4 666 667), und
+  je nach Einheit, in der `verteilung` aufgerufen wird (SZR oder Cent). Ebenso rundet `kuerzung` (§ 152 Abs 2) jeden gekürzten Betrag ab
+  (zugunsten des Halters, höchstens um einen Cent je Geschädigtem) und `inCent` den Umrechnungsbetrag auf ganze Cent ab.
 * **Gewicht und MTOM.** Abs 2 spricht vom „Gewicht“, Abs 1 von der höchstzulässigen Abflugmasse. Das Modell führt beide Größen
   getrennt (`gewichtGramm`, `mtomGramm`); Abs 2 entscheidet nach dem Gewicht, die Staffel des Abs 1 nach der MTOM.
 * **Drohne als Luftfahrtgerät.** Ob eine Drohne ein Luftfahrzeug oder ein „selbständig im Fluge verwendbares Luftfahrtgerät“ ist,
   gibt das Gesetz nicht vor; die Wahl ist ein Parameter (`Art`). § 24f Abs 1 LFG (`NOR40280129`) beschreibt unbemannte Luftfahrzeuge als
-  Fahrzeuge, „die selbständig im Fluge verwendet werden können“.
+  Fahrzeuge, „die selbständig im Fluge verwendet werden können“; § 11 Abs 1 LFG (`NOR40236136`) verweist für unbemannte Luftfahrzeuge auf
+  §§ 24f und 24g, und § 24f Abs 4 und § 24j Abs 3 wenden „die für Luftfahrzeuge geltenden Bestimmungen“ der §§ 146 bis 168 an. **Das ändert
+  das Ergebnis:** Als Luftfahrtgerät unter 20 kg gilt Abs 2 (500 000 SZR), als Luftfahrzeug die Staffel des Abs 1 (750 000 SZR bei weniger als
+  500 kg MTOM). Die Beispiele und Fragen dieses Pakets rechnen mit „Luftfahrtgerät“ (**Lesart**, Kandidat für ein Issue); `hoechstbetrag_beispiele`
+  zeigt beide Werte.
 * **Anzeigefrist.** § 155 LFG nennt drei Monate ab Kenntnis, aber keine Rechenregel. Das Modell nimmt § 902 Abs 2 ABGB (Ende am
   gleich bezifferten Tag des dritten Monats, fehlt er, am letzten Tag des Monats). Eine Verschiebung bei Sonntag oder Feiertag
   (§ 903 ABGB) ist **nicht modelliert**; die Beispiele meiden solche Tage.
@@ -106,7 +113,7 @@ Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
 * `verteilung_summe`: Sach- und Personenschäden zusammen werden nie über den Höchstbetrag ersetzt, und ein Höchstbetrag, den die
   eine Schadenart nicht ausschöpft, geht an die andere (`verteilung_summe`, `person_nutzt_freien_sachanteil`).
 * `zwei_geschaedigte_summe_hoechstens`: Die verhältnismäßige Kürzung nach § 152 Abs 2 lässt die Summe nie über den Höchstbetrag
-  wachsen.
+  wachsen (die Kürzung rundet jeden Betrag ab; das steht nicht im Gesetz, siehe Annahme „Rundung“).
 * `bundesheer_ohne_grenze`: Für Geräte des Bundesheers oder der Sicherheitsbehörden gibt es keinen Höchstbetrag (§ 153); eine
   Polizeidrohne haftet nach dem LFG der Höhe nach unbegrenzt.
 * `unbefugter_benutzer_haftet_statt_halter`: Wer eine Drohne ohne den Willen des Halters benutzt, haftet an dessen Stelle; der Halter
@@ -261,13 +268,16 @@ theorem kleine_drohne_unter_staffel (g : Geraet) (h : g.art = .luftfahrtgeraet) 
   · simp [staffel, hm]
 
 /-- Beispiele: 900 g Luftfahrtgerät (MTOM 1 kg): 500 000 SZR; 25 kg Luftfahrtgerät (MTOM 30 kg): 750 000 SZR (Staffel, Stufe 1); ein
-    Luftfahrzeug mit MTOM 600 kg: 1 500 000 SZR; ein Paragleiter: 500 000 SZR; MTOM 500 000 kg: 700 000 000 SZR. -/
+    Luftfahrzeug mit MTOM 600 kg: 1 500 000 SZR; ein Paragleiter: 500 000 SZR; MTOM 500 000 kg: 700 000 000 SZR. Dieselbe 3-kg-Drohne wäre als
+    Luftfahrzeug (statt Luftfahrtgerät) mit 750 000 SZR belastet; Luftfahrtgerät mit genau 20 kg: Staffel (750 000 SZR), mit 19,999 kg: 500 000 SZR. -/
 theorem hoechstbetrag_beispiele :
     hoechstbetragSZR ⟨.luftfahrtgeraet, 1000, 900⟩ = 500000 ∧
     hoechstbetragSZR ⟨.luftfahrtgeraet, 30000, 25000⟩ = 750000 ∧
     hoechstbetragSZR ⟨.luftfahrzeug, 600000, 600000⟩ = 1500000 ∧
     hoechstbetragSZR ⟨.gleiter, 150000, 150000⟩ = 500000 ∧
-    hoechstbetragSZR ⟨.luftfahrzeug, 500000000, 500000000⟩ = 700000000 := by
+    hoechstbetragSZR ⟨.luftfahrzeug, 500000000, 500000000⟩ = 700000000 ∧
+    hoechstbetragSZR ⟨.luftfahrzeug, 3000, 3000⟩ = 750000 ∧
+    hoechstbetragSZR ⟨.luftfahrtgeraet, 30000, 20000⟩ = 750000 ∧ hoechstbetragSZR ⟨.luftfahrtgeraet, 30000, 19999⟩ = 500000 := by
   decide
 
 /-! ## Umrechnung von SZR in Cent -/
@@ -346,9 +356,9 @@ theorem kuerzung_le (e gesamt h : Nat) : kuerzung e gesamt h ≤ e := by
         _ = gesamt * e := Nat.mul_comm _ _
 
 /-- Befund: Bei zwei Geschädigten mit den Entschädigungen `a` und `b` bleibt die Summe der gekürzten Beträge höchstens beim Höchstbetrag
-    `h`. -/
+    `h` (bleiben `a + b` unter `h`, wird nicht gekürzt, und die Summe ist `a + b ≤ h`; darüber wird abgerundet gekürzt). -/
 theorem zwei_geschaedigte_summe_hoechstens (a b h : Nat) :
-    kuerzung a (a + b) h + kuerzung b (a + b) h ≤ max h (a + b) := by
+    kuerzung a (a + b) h + kuerzung b (a + b) h ≤ h := by
   unfold kuerzung
   by_cases hg : a + b ≤ h
   · simp [hg]
@@ -361,9 +371,7 @@ theorem zwei_geschaedigte_summe_hoechstens (a b h : Nat) :
           = a * h / (a + b) * (a + b) + b * h / (a + b) * (a + b) := Nat.add_mul _ _ _
         _ ≤ a * h + b * h := Nat.add_le_add h1 h2
         _ = h * (a + b) := by rw [Nat.mul_comm h (a + b), Nat.add_mul]
-    have h4 := Nat.le_of_mul_le_mul_right h3 hpos
-    have : h ≤ max h (a + b) := Nat.le_max_left _ _
-    omega
+    exact Nat.le_of_mul_le_mul_right h3 hpos
 
 /-- Beispiel: Höchstbetrag 100 000, Entschädigungen 90 000 und 60 000 (zusammen 150 000): gekürzt auf 60 000 und 40 000. Bleiben sie
     zusammen unter dem Höchstbetrag, wird nicht gekürzt. -/

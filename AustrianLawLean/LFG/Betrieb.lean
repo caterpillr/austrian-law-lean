@@ -53,6 +53,8 @@ Rechtsprechung zu den Klassen 1 und 2, zum Alter des Betreibers oder zum Einflug
 * **Zuordnung zu Klasse 1 oder 2.** Der Wortlaut kennt „in direkter, ohne technische Hilfsmittel bestehender Sichtverbindung“ (Klasse 1) und „ohne
   Sichtverbindung“ (Klasse 2). Wer nur mit technischem Hilfsmittel (Fernglas, Kamerabild) sieht, erfüllt nach dem Wortlaut keines von beiden;
   das Modell gibt dafür das Ergebnis `Einordnung.luecke`, nicht eine der beiden Klassen. Ob das Ergebnis Klasse 2 sein soll, ist offen.
+* **„Ist zu erteilen, wenn“ als „nur, wenn“.** § 24f Abs 2 Satz 2 sagt, die Bewilligung „ist zu erteilen, wenn“ beide Voraussetzungen vorliegen; dass sie sonst zu
+  versagen ist, folgt aus dem Zusammenhang (Abs 3 Satz 2: Widerruf bei Wegfall der „Bewilligungsvoraussetzungen“), steht aber nicht wörtlich da (**Lesart**).
 * **Parameter.** `unterliegtUnionsrecht`, `militaerdienst` und `selbstaendigImFluge` sind Tatsachen, die das Modell nicht prüft.
   „Glaubhaft gemacht“ und „das öffentliche Interesse der Sicherheit der Luftfahrt nicht gefährdet“ (Abs 2) sind Parameter, keine Berechnung.
 

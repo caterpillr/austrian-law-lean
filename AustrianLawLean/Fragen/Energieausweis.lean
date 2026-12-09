@@ -28,7 +28,7 @@ theorem frage_ausweis_zehn_jahre :
 
 open EAVG.Anzeige in
 /-- **Frage:** Ich stelle am 15. September 2026 ein Inserat für die Vermietung meiner Wohnung auf einer Plattform ein. Mein Energieausweis ist von 2019 und wurde nach der Richtlinie 2010/31/EU erstellt. Reichen im Inserat der Heizwärmebedarf und der Gesamtenergieeffizienz-Faktor?
-    **Antwort:** Ja, bei einem Ausweis nach der Richtlinie 2010/31/EU (höchstens zehn Jahre alt) „kann wie bisher“ der Heizwärmebedarf und der Gesamtenergieeffizienz-Faktor angegeben werden (§ 10a Abs 2 EAVG). Bei einem Ausweis, der nach der Richtlinie (EU) 2024/1275 erstellt wurde, brauchte das Inserat seit 1. Juli 2026 den Heizwärmebedarf, den Endenergiebedarf und die Gesamtenergieeffizienzklasse (§ 3 EAVG). -/
+    **Antwort:** Ja, bei einem Ausweis nach der Richtlinie 2010/31/EU (höchstens zehn Jahre alt) „kann diesfalls wie bisher“ der Heizwärmebedarf und der Gesamtenergieeffizienz-Faktor angegeben werden (§ 10a Abs 2 EAVG). Bei einem Ausweis, der nach der Richtlinie (EU) 2024/1275 erstellt wurde, brauchte das Inserat seit 1. Juli 2026 den Heizwärmebedarf, den Endenergiebedarf und die Gesamtenergieeffizienzklasse (§ 3 EAVG). -/
 theorem frage_inserat_alter_ausweis :
     anzeigePruefung ⟨2026, 9, 15⟩ .bestandgabe {} .elektronisch .rl2010 false
       { heizwaermebedarf := true, gesamtenergieeffizienzFaktor := true } = .erfuellt ∧

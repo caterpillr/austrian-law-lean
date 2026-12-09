@@ -151,14 +151,14 @@ theorem anlagenart_beispiele :
   decide
 
 /-- Befund: Eine Anlage, die mehrere Nutzungseinheiten versorgt und nicht nur einzelne Räume, ist nie dezentral
-    (Z 9: „mehrere oder alle“), gleich in welchem Haus. -/
+    (Z 9: „mehrere oder alle“), gleich in welchem Haus. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem mehrere_einheiten_zentral (v g : Nat) (h : 2 ≤ v) : anlagenart v g false = .zentral := by
   unfold anlagenart
   have : ¬ (v = 1 ∧ 2 ≤ g) := by omega
   simp [this]
 
 /-- Befund: Eine Anlage kann nur dann fossil betrieben werden, wenn der Katalog mindestens einen fossilen Brennstoff
-    enthält; eine reine Wärmepumpe (nur `nichtFossil`) nie. -/
+    enthält; eine reine Wärmepumpe (nur `nichtFossil`) nie. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem waermepumpe_nicht_fossil : kannFossilBetreiben [.nichtFossil] = false := by
   decide
 

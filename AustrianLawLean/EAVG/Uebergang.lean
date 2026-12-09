@@ -133,7 +133,7 @@ theorem fassung_nach_stichtag (d : Datum) (h : Datum.le stichtag d = true) :
     fassungAnzeige d = .neu2026 ∧ fassungGeschaeft d = .neu2026 := by
   simp [fassungAnzeige, fassungGeschaeft, h]
 
-/-- Befund: Wer vor dem Stichtag liegt, fällt unter die Stammfassung. -/
+/-- Befund: Wer vor dem Stichtag liegt, fällt unter die Stammfassung. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem fassung_vor_stichtag (d : Datum) (h : Datum.lt d stichtag = true) :
     fassungAnzeige d = .alt2012 ∧ fassungGeschaeft d = .alt2012 := by
   have : Datum.le stichtag d = false := Datum.le_eq_false_of_lt stichtag d h

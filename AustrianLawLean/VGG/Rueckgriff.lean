@@ -44,6 +44,9 @@ Rechtsprechungssätze im Modell.
   (`aufwand_nur_nach_aufforderung`).** Hat er einfach selbst repariert, bleiben ihm die Reparaturkosten.
 * **In AGB kann man den Rückgriff nicht ausschließen (`agb_nie_verbindlich`):** Ein Ausschluss oder eine Beschränkung wirkt nur,
   wenn sie im Einzelnen ausgehandelt ist und den Übergeber nicht gröblich benachteiligt.
+* **Ausgewiesen:** `aufwand_nur_nach_aufforderung`, `aufwand_erhoeht_anspruch` und `agb_nie_verbindlich` entfalten nur
+  `rueckgriffCent` und `ausschlussVerbindlich`; `verjaehrung_hoechstens_fuenf_jahre` und `verjaehrung_hoechstens_drei_monate`
+  sind die beiden Schranken aus `min`. Rückgriff über mehrere Glieder der Kette (§ 933b Abs 1 Satz 2) ist nicht modelliert.
 
 ## Modellannahmen
 
@@ -70,7 +73,9 @@ open AustrianLawLean.Grundlagen
     Aufwand der Verbesserung oder des Austauschs, wenn der Übergeber durch Verbesserung oder Austausch Gewähr geleistet hat,
     unverzüglich nach Bekanntgabe des Mangels seinen Vormann zur Herstellung aufgefordert hat und der Vormann der Aufforderung
     nicht innerhalb einer angemessenen Frist nachgekommen ist. Ist der Vormann kein Unternehmer oder hat der Übergeber nicht
-    als Unternehmer gegenüber einem Verbraucher geleistet, gibt es den Anspruch nach Abs 1 nicht (0). -/
+    als Unternehmer gegenüber einem Verbraucher geleistet, gibt es den Anspruch im Modell nicht (0). Das ist für den
+    letzten Übergeber der Kette richtig (Abs 1 Satz 1); frühere Übergeber, die ihrem Nachmann Gewähr geleistet haben
+    (Abs 1 Satz 2), sind nicht modelliert (Modell: ein Vormann). -/
 def rueckgriffCent (vormannUnternehmer gewaehrAnVerbraucherGeleistet : Bool) (nachteilCent aufwandCent : Nat)
     (gewaehrDurchVerbesserungOderAustausch unverzueglichAufgefordert vormannNichtInFrist : Bool) : Nat :=
   if vormannUnternehmer && gewaehrAnVerbraucherGeleistet then

@@ -57,7 +57,9 @@ Abgefragt: `ris.py judikatur "EAVG 2012 §6"`, `"EAVG 2012 §7"`, `"EAVG 2012 §
   des Ausweiserstellers) schützt, sagt der Wortlaut („Rechtsfolge der Ausweisvorlage nach § 6“) nicht eindeutig; das Modell gibt
   `offen`.
 
-**Annahmen:** Die „angemessenen Kosten“ des § 7 Abs 2 sind ein Parameter; als Ersatz gilt der niedrigere Betrag von entstandenen
+**Annahmen:** Wurde der Ausweis nach dem Fristende, aber vor dem Begehren doch noch ausgehändigt, gibt das Modell keinen Anspruch
+(`keinAnspruchInzwischenAusgehaendigt`): Lesart des Wortlauts „kein Energieausweis ausgehändigt“, das Gesetz sagt es nicht ausdrücklich.
+Die „angemessenen Kosten“ des § 7 Abs 2 sind ein Parameter; als Ersatz gilt der niedrigere Betrag von entstandenen
 und angemessenen Kosten. Das Begehren am dritten Jahrestag des Vertragsabschlusses ist noch rechtzeitig (§ 902 Abs 2 ABGB: Das
 Ende der Jahresfrist fällt auf den Tag mit derselben Zahl; fehlt er, auf den Monatsletzten); die Verschiebung nach § 903 Satz 3
 ABGB bei einem Fristende am Sonntag oder Feiertag ist hier nicht modelliert. Die Bandbreite und die Kennzahlen sind
@@ -108,7 +110,7 @@ def vorlagefolge (g : Gegenstand) (erklaerung : Datum) : Option Vorgelegt → Vo
          then .kennzahlenAlsBedungeneEigenschaft
     else .offenZuAlterOderUngenuegenderAusweis
 
-/-- Befund: Wer nichts vorlegt, bekommt die Folge des § 7 Abs 1. -/
+/-- Befund: Wer nichts vorlegt, bekommt die Folge des § 7 Abs 1. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem keine_vorlage_abs_1 (g : Gegenstand) (erklaerung : Datum) :
     vorlagefolge g erklaerung none = .gesamtenergieeffizienzNachAlterUndArt := rfl
 
@@ -303,7 +305,7 @@ def abrede (g : Abredegegenstand) (w : Abredewirkung) : Wirksamkeit :=
     | .anzeigepflicht => .vonParagraph8NichtErfasst
     | .sonstiges => .vonParagraph8NichtErfasst
 
-/-- Befund: Eine Erweiterung des Schutzes macht § 8 nie unwirksam. -/
+/-- Befund: Eine Erweiterung des Schutzes macht § 8 nie unwirksam. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem erweiterung_nie_unwirksam (g : Abredegegenstand) : abrede g .erweitern ≠ .unwirksam := by
   simp [abrede]
 

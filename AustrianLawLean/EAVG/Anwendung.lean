@@ -214,7 +214,7 @@ theorem schenkung_nie_erfasst (f : Fassung) (g : Gebaeude) :
   simp [geltung, geschaeftErfasst]
 
 /-- Befund: Ist das Geschäft ein erfasstes Geschäft und trifft eine Ausnahme zu, so ist das Ergebnis nie
-    `pflichtenGelten` (§ 5: „von der Informationspflicht nach § 3 sowie der Vorlage- und Aushändigungspflicht sind folgende Gebäudekategorien ausgenommen“). -/
+    `pflichtenGelten` (§ 5: „von der Informationspflicht nach § 3 sowie der Vorlage- und Aushändigungspflicht sind folgende Gebäudekategorien ausgenommen“). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ausnahme_schliesst_pflichten_aus (f : Fassung) (a : Geschaeftsart) (g : Gebaeude)
     (h : ausnahmen a g ≠ []) : geltung f a g ≠ .pflichtenGelten := by
   unfold geltung
@@ -224,7 +224,7 @@ theorem ausnahme_schliesst_pflichten_aus (f : Fassung) (a : Geschaeftsart) (g : 
     | cons x xs => simp
   · simp
 
-/-- Befund (Gegenstück): Ohne zutreffende Ausnahme gelten die Pflichten bei jedem erfassten Geschäft. -/
+/-- Befund (Gegenstück): Ohne zutreffende Ausnahme gelten die Pflichten bei jedem erfassten Geschäft. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem keine_ausnahme_pflichten_gelten (f : Fassung) (a : Geschaeftsart) (g : Gebaeude)
     (hA : geschaeftErfasst f a = true) (h : ausnahmen a g = []) : geltung f a g = .pflichtenGelten := by
   simp [geltung, hA, h]

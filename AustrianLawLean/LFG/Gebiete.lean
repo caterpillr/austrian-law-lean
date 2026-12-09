@@ -49,6 +49,10 @@ Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh
   modelliert.
 * **Wer darf festlegen.** Die drei Behörden des Abs 2 stehen im Gesetz nebeneinander, jede „soweit“ ihr Zweck es erfordert; das Modell ordnet je Zweck genau eine Behörde zu und lässt offen, ob zwei Behörden denselben Raum
   festlegen dürfen.
+* **Wer in § 171 Abs 1 nur im militärisch reservierten Luftraum verbieten darf.** Der Satz lautet: „…, in für die militärische Nutzung reservierten Lufträumen (§ 121) den in Betracht
+  kommenden militärischen Dienststellen und den Organen des öffentlichen Sicherheitsdienstes, die Durchführung von Flügen zu verbieten.“ Die Wendung „in für die militärische Nutzung
+  reservierten Lufträumen“ kann sich nach der Wortstellung nur auf die Dienststellen oder auf beide Gruppen beziehen (kein Komma vor „und“). Das Modell bezieht sie nur auf die militärischen
+  Dienststellen; die Organe des öffentlichen Sicherheitsdienstes dürfen danach überall verbieten (**Lesart**, keine Rechtsprechung gefunden; Kandidat für ein Issue).
 * **„insbesondere“ in § 171 Abs 1.** Die Aufzählung ist beispielhaft. Das Modell kennt deshalb nur die Fälle Regelbeispiel erfüllt oder kein gelesenes Regelbeispiel erfüllt; Letzteres heißt **nicht**, dass keine Gefährdung
   vorliegt.
 
@@ -57,7 +61,7 @@ Abgefragt: `ris.py judikatur "LFG §171" --gericht Vwgh` und `"LFG §24j"` (Vwgh
 * `gebiet_je_zweck`: Je Zweck genau eine Behörde: Luftsicherheit der Bundesminister für Mobilität, öffentliche Ordnung die Landespolizeidirektion, Landesverteidigung der Bundesminister für Landesverteidigung, anderes Wirkungsgebiet das jeweilige Bundesministerium.
 * `keine_gebiete_vor_oktober_2026`: Vor dem 1. Oktober 2026 gibt das Modell weder eine Behörde für UAS-Gebiete noch eine Zustimmungspflicht in Sicherheitszonen (Fassung nicht modelliert).
 * `modellflugplatz_nur_mit_genehmigung`: Als Modellflugplatz darf eine Fläche nur ausgewiesen werden, wenn eine ortspolizeiliche Genehmigung oder eine Ausweisung im Flächenwidmungsplan besteht.
-* `militaer_nur_im_reservierten_luftraum`: Militärische Dienststellen dürfen Flüge nur in für die militärische Nutzung reservierten Lufträumen verbieten; die anderen genannten Organe überall (Organe des öffentlichen Sicherheitsdienstes eingeschlossen, damit auch die Polizei bei Drohnen).
+* `militaer_nur_im_reservierten_luftraum`: Militärische Dienststellen dürfen Flüge nur in für die militärische Nutzung reservierten Lufträumen verbieten; die anderen genannten Organe überall (nach der **Lesart** der Annahmen auch die Organe des öffentlichen Sicherheitsdienstes, damit die Polizei bei Drohnen; ob die Einschränkung auch für sie gilt, ist offen).
 * `uspace_informationsdienst`: Bei der Ausweisung eines U-Space-Luftraums ist die Austro Control GmbH exklusiver Anbieter der Informationsdienste, es sei denn, die Verordnung bestimmt Abweichendes.
 
 ## Nicht modelliert
@@ -205,7 +209,7 @@ def darfVerbieten (o : Organ) (imMilitaerischReserviertenLuftraum : Bool) : Bool
   | .militaerischeDienststelle => imMilitaerischReserviertenLuftraum
   | _ => true
 
-/-- Befund: Die Organe des öffentlichen Sicherheitsdienstes dürfen überall verbieten, die militärische Dienststelle nur im reservierten Luftraum. -/
+/-- Befund (Lesart, siehe Annahmen): Die Organe des öffentlichen Sicherheitsdienstes dürfen überall verbieten, die militärische Dienststelle nur im reservierten Luftraum. -/
 theorem militaer_nur_im_reservierten_luftraum :
     darfVerbieten .militaerischeDienststelle false = false ∧ darfVerbieten .militaerischeDienststelle true = true ∧
     darfVerbieten .sicherheitsdienst false = true ∧ darfVerbieten .austroControlOrgan false = true := by

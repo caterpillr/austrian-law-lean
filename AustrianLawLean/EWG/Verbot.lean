@@ -211,7 +211,7 @@ theorem zentrale_oelheizung_nie_ausgenommen (b : Baulichkeit) (hb : istNeueBauli
     simp [zulaessigkeit, hb, verbotsgrund, kannFossilBetreiben, istFossil, abs2Gruppe]
 
 /-- Befund: Eine Anlage, die nur mit nicht fossilen Energieträgern betrieben werden kann (Wärmepumpe, Biomasse), erfüllt
-    im Neubau keinen Verbotstatbestand. -/
+    im Neubau keinen Verbotstatbestand. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem waermepumpe_kein_verbotstatbestand (b : Baulichkeit) (hb : istNeueBaulichkeit b = true) (a : Anlagenart)
     (u : Uebergang) (eg : Bool) :
     zulaessigkeit { baulichkeit := b, wesen := .brennstoffAnlage a [.nichtFossil], uebergang := u,
@@ -219,14 +219,14 @@ theorem waermepumpe_kein_verbotstatbestand (b : Baulichkeit) (hb : istNeueBaulic
   simp [zulaessigkeit, hb, verbotsgrund, kannFossilBetreiben, istFossil]
 
 /-- Befund: Ein bestehendes Gebäude ist keine neue Baulichkeit; § 3 EWG sagt dazu nichts (kein Austauschverbot nach diesem
-    Gesetz), gleich welche Anlage eingebaut wird. -/
+    Gesetz), gleich welche Anlage eingebaut wird. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem bestehendes_gebaeude_keine_neue_baulichkeit (w : Wesen) (u : Uebergang) (eg : Bool) :
     zulaessigkeit { baulichkeit := .bestehendesGebaeude, wesen := w, uebergang := u, eigenerzeugungDirekteLeitung := eg }
       = .keineNeueBaulichkeit := by
   simp [zulaessigkeit, istNeueBaulichkeit]
 
 /-- Befund: Eine Übergangsausnahme gibt es nur für Anlagen der drei Gruppen des Abs 2: Jedes Vorhaben, das keine
-    dieser Gruppen ist, ist im Neubau (ohne Eigenerzeugung) bei Verbotsgrund unzulässig. -/
+    dieser Gruppen ist, ist im Neubau (ohne Eigenerzeugung) bei Verbotsgrund unzulässig. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ausnahme_nur_fuer_drei_gruppen (v : Vorhaben) (hb : istNeueBaulichkeit v.baulichkeit = true)
     (hg : abs2Gruppe v.wesen = false) (hE : v.eigenerzeugungDirekteLeitung = false) (g : Verbotsgrund)
     (hv : verbotsgrund v.wesen = some g) : zulaessigkeit v = .unzulaessig g := by

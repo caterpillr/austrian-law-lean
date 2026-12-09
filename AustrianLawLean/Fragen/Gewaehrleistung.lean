@@ -31,10 +31,10 @@ theorem frage_vermutung_geschirrspueler :
 open VGG.Frist in
 /-- **Frage:** Ich habe am 5. November 2026 ein Handy gekauft (übernommen am 10. November 2026). Im April 2027 repariert der Händler
     den Akku. Gilt meine Gewährleistung danach bis 10. November 2029? Und wie wäre es, wenn ich schon am 29. September 2026
-    gekauft hätte?
+    gekauft (und am 2. Oktober 2026 übernommen) hätte?
     **Antwort:** Ja: Bei Verträgen ab 1. Oktober 2026 verlängert eine Verbesserung die Gewährleistungsfrist einmal um ein Jahr,
     also von 24 auf 36 Monate ab Übergabe (§ 10 Abs 2a VGG, § 29 Abs 4 VGG). Nein beim Kauf am 29. September 2026 (übernommen
-    am 2. Oktober 2026): Dort gilt die neue Regel nicht, die Frist bleibt bei 24 Monaten, also bis 2. Oktober 2028. -/
+    am 2. Oktober 2026): Dort gilt die neue Regel nicht (maßgebend ist der Vertragsabschluss), die Frist bleibt bei 24 Monaten, also bis 2. Oktober 2028. -/
 theorem frage_verlaengerung_nach_reparatur :
     fristEnde ⟨2026, 11, 10⟩ (fristMonate (fassung ⟨2026, 11, 5⟩) false 1) = ⟨2029, 11, 10⟩ ∧
     fristEnde ⟨2026, 10, 2⟩ (fristMonate (fassung ⟨2026, 9, 29⟩) false 1) = ⟨2028, 10, 2⟩ := by

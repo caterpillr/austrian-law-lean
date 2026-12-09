@@ -35146,6 +35146,16 @@
       "kurz": "LFG",
       "gesetzesnummer": "10011306",
       "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40236136",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
       "nummer": "13",
       "dokumentnummer": "NOR12159870",
       "dateien": [
