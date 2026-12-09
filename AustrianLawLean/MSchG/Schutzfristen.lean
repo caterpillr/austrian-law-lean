@@ -68,9 +68,15 @@ Abgefragt am 6. Dezember 2026 beim Gericht `Justiz` unter dem alten Kurztitel **
   nur als Frist, nicht als Voraussetzung eines Rechts.)
 * Zu § 10 (Kündigungsschutz, Abfrage `"MuttSchG §10"`, 62 Treffer) und § 12 siehe
   `MSchG/Entlassungsschutz`. Zum **Ende der Viermonatsfrist** (Fristende am Tag, der dem Entbindungstag
-  entspricht, oder einen Tag früher) wurde kein Rechtssatz gefunden; ergänzende Abfragen mit Volltextsuche
-  (Fristende, Entbindung, vier Monate) blieben ohne Treffer. Das Modul rechnet daher streng nach § 902
-  Abs 2 ABGB (`volleMonateSeit`, `geschuetztNachEntbindungAm`).
+  entspricht, oder einen Tag früher) wurde kein Rechtssatz und keine Entscheidung gefunden (Issue #99,
+  teilweise, Stand 9. Dezember 2026): ergänzende Volltextsuchen im RIS (Entscheidungstexte, Gericht `Justiz`,
+  Wortkombinationen aus Entbindung, Kündigungsschutz, Monate, Fristende, Tag) ergaben keine Entscheidung, die
+  das Fristende des § 10 Abs 1 an einem Datum festmacht; auch die Websuche und die Entscheidungstexte
+  9ObA207/93, 8ObS25/04s, 9ObA274/99f, 8Ob2092/96x, 9ObA133/19b nennen die Frist nur im Gesetzeswortlaut oder
+  im Vorbringen der Parteien (in 8ObS25/04s trägt die Klägerin vor, bei Entbindung am 9. 1. 2001 hätte
+  „frühestens per 10. 5. 2001“ gekündigt werden können; das ist Parteivorbringen, der OGH entscheidet darüber
+  nicht). Das Modul rechnet daher streng nach § 902 Abs 2 ABGB (`volleMonateSeit`,
+  `geschuetztNachEntbindungAm`) und kennzeichnet den Gegenpunkt unter „Spannungen“.
 * Zu § 15 (Abfrage `"MuttSchG §15"`, 57 Treffer): kein Rechtssatz zur Berechnung des Endes des 22.
   Lebensmonats gefunden. Im Entscheidungstext **10ObS117/14z** (im RIS im Volltext gelesen) zitiert der OGH
   zur Karenz Materialien zum KBGG: die gesetzliche Karenz „endet daher spätestens am Tag vor dem zweiten
@@ -79,7 +85,16 @@ Abgefragt am 6. Dezember 2026 beim Gericht `Justiz` unter dem alten Kurztitel **
 
 ## Spannungen
 
-Keine. Dass der Wortlaut des § 5 Abs 1 bei Früh-, Mehrlings- und Kaiserschnittgeburt mit verkürzter
+### Issue #99: Ende der Viermonatsfrist nach der Entbindung, Vortag oder entsprechender Tag (offen)
+**Art:** Analogie
+
+**Wortlaut:** § 10 Abs 1 MSchG: „bis zum Ablauf von vier Monaten nach der Entbindung“ (`NOR40178133`); § 902 Abs 2 ABGB: „Das Ende einer nach Wochen, Monaten oder Jahren bestimmten Frist fällt auf denjenigen Tag der letzten Woche oder des letzten Monats, welcher nach seiner Benennung oder Zahl dem Tage des Ereignisses entspricht“ (`NOR12018626`).
+
+**Rechtsprechung:** Zum Fristende des § 10 Abs 1 MSchG gibt es keine gefundene Entscheidung. Gegenpunkt nur als **Analogie** (nicht zu § 10 MSchG): OGH 10ObS148/14h, 22. 10. 2015 (`ECLI:AT:OGH0002:2015:010OBS00148.14H.1022.000`, `JJT_20151022_OGH0002_010OBS00148_14H0000_000`, Kinderbetreuungsgeld): „Ein Lebensmonat endet an dem Tag, der dem nach seiner Zahl dem Geburtstag entsprechenden Tag vorangeht (vgl ErläutRV 620 BlgNR 21. GP 62 zum KBGG). Denn die Berechnung von Altersstufen ist nicht nach § 902 Abs 2 ABGB vorzunehmen; der Tag der Geburt wird mitgerechnet“. Ebenso OGH 10ObS160/20g, 26. 2. 2021 (`JJT_20210226_OGH0002_010OBS00160_20G0000_000`): „Die Berechnung von Altersstufen ist nicht nach § 902 Abs 2 ABGB vorzunehmen: Der Tag der Geburt wird mitgerechnet.“ Beide betreffen die Vollendung von Lebensmonaten des Kindes (Altersstufe), nicht eine Frist „nach der Entbindung“; sie stützen daher die Annahme (4) zur Karenz (22. Lebensmonat), nicht ohne Weiteres das Ende der Frist des § 10 Abs 1. Dieselbe Gedankenlinie bei VwGH 95/08/0240 (siehe `Grundlagen/Lebensalter`): bei Dauerzuständen sei der fristauslösende Tag einzubeziehen; wer § 10 Abs 1 so versteht (Schutz als Dauerzustand bis zum Alter des Kindes von vier Monaten), käme zum Ende am Vortag des entsprechenden Tages. Der OGH hat das für § 10 Abs 1 nicht ausgesprochen.
+
+**Modell:** Das Modell folgt dem Wortlaut mit § 902 Abs 2 ABGB: Der entsprechende Tag ist noch geschützt (`geschuetztNachEntbindungAm`). Die andere Lesart zeigt `lesart_vortag_unterschied` am Grenztag.
+
+Sonst keine Spannung: Dass der Wortlaut des § 5 Abs 1 bei Früh-, Mehrlings- und Kaiserschnittgeburt mit verkürzter
 Achtwochenfrist die Dauer offen lässt und der OGH (RS0106549, RS0106550, RS0106548) addiert, ist eine
 Präzisierung einer Lücke, keine Abweichung vom Wortlaut: Der Satz „verlängert sich ... im Ausmaß dieser
 Verkürzung“ sagt nicht, wozu sie hinzukommt. Das Modell (`Mutterschutz.schutzfristNachWochen`,
@@ -376,6 +391,17 @@ theorem schutzende_beispiele :
     geschuetztNachEntbindungAm ⟨2026, 10, 14⟩ ⟨2027, 2, 15⟩ = false ∧
     geschuetztNachFehlgeburtAm ⟨2026, 5, 1⟩ ⟨2026, 5, 29⟩ = true ∧
     geschuetztNachFehlgeburtAm ⟨2026, 5, 1⟩ ⟨2026, 5, 30⟩ = false := by
+  decide +kernel
+
+/-- Issue #99 (offen): Die andere Lesart (Ende am Vortag des entsprechenden Tages, Analogie zu OGH
+    10ObS148/14h) ließe den Schutz einen Tag früher enden als das Modell: Bei Entbindung am 15. 3. 2026 ist der
+    15. 7. nach dem Modell noch geschützt, nach dieser Lesart nicht mehr, der 14. 7. in beiden. -/
+theorem lesart_vortag_unterschied :
+    let b : Datum := ⟨2026, 3, 15⟩
+    let vortagLesart (k : Datum) : Bool := Datum.le k (vortag (plusMonate b 4))
+    geschuetztNachEntbindungAm b ⟨2026, 7, 15⟩ = true ∧ vortagLesart ⟨2026, 7, 15⟩ = false ∧
+    geschuetztNachEntbindungAm b ⟨2026, 7, 14⟩ = true ∧ vortagLesart ⟨2026, 7, 14⟩ = true ∧
+    geschuetztNachEntbindungAm b ⟨2026, 7, 16⟩ = false ∧ vortagLesart ⟨2026, 7, 16⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.MSchG.Schutzfristen
