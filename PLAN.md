@@ -957,6 +957,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
 ### Querschnitt (laufend)
 
+- **TODO (Haralds Idee, 9. 12. 2026, noch nicht begonnen): Vergleich mit ähnlichen Projekten für angelsächsisches Recht.**
+  Zwei Projekte: [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Kanada) und
+  [lean-us-law](https://github.com/lexifina/lean-us-law) (USA). Aufgabe: beide verlinken (README, Abschnitt „Verwandte
+  Arbeiten“, und im technischen Bericht), oberflächlich ansehen: wie formalisieren sie (Modellierung, Umgang mit
+  Rechtsprechung, Quellenbindung, Tests, Review), was übersehen wir, was haben wir, was sie nicht haben, was können wir
+  mitnehmen. Haralds Erwartung: Ansatz ganz anders, nur wenig übertragbar; das Ergebnis ehrlich festhalten, auch wenn es
+  „wenig“ lautet. Eine Seite oder ein Abschnitt als Ergebnis, kein Arbeitspaket mit Modulen. Zurückgestellt wie die übrige
+  Recherche (nur auf Haralds Freigabe; AGENTS.md 4.7 Websuche zuerst, nur öffentliche Quellen, keine privaten Daten).
 - Bestehende ältere Module nachrüsten (`BVG/Kompetenz`, `NRWO/Wahlrecht`), EStG-Progressionsvorbehalt
   (VwGH Ra 2024/15/0009), weitere Prüfungsfälle (`Faelle/`) und Dokumentenprüfungen (`Pruefungen/`),
   sowie fortlaufende Aufarbeitung neuer BGBl.-Kundmachungen über `tools/ris.py aenderungen` samt
