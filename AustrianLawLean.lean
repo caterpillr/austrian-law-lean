@@ -1153,3 +1153,12 @@ import AustrianLawLean.LMSVG.Strafrahmen
 import AustrianLawLean.LMSVG.Valorisierung
 import AustrianLawLean.LMSVG.Verbote
 import AustrianLawLean.LMSVG.Verfolgung
+import AustrianLawLean.Faelle.Lehrerdienstrecht
+import AustrianLawLean.Fragen.Lehrerdienstrecht
+import AustrianLawLean.LDG.Berufsschule
+import AustrianLawLean.LDG.Disziplinar
+import AustrianLawLean.LDG.Ernennung
+import AustrianLawLean.LDG.Freistellung
+import AustrianLawLean.LDG.Lehrverpflichtung
+import AustrianLawLean.LDG.Mehrdienst
+import AustrianLawLean.LDG.Ruhestand

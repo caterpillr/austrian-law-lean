@@ -30,7 +30,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="418.9" y="69.0" width="22.9" height="25.0" fill="var(--zelle)"><title>Sanierungs- und Abwicklungsgesetz (199 Dokumente)</title></rect>
 <rect class="k" x="441.7" y="69.0" width="22.7" height="25.0" fill="var(--zelle)"><title>Gaswirtschaftsgesetz 2011 (198 Dokumente)</title></rect>
 <rect class="k" x="464.4" y="69.0" width="22.6" height="25.0" fill="var(--zelle)"><title>Patentgesetz 1970 (197 Dokumente)</title></rect>
-<rect class="k" x="509.6" y="69.0" width="22.3" height="25.0" fill="var(--zelle)"><title>Landeslehrer-Dienstrechtsgesetz (194 Dokumente)</title></rect>
 <rect class="k" x="554.0" y="69.0" width="22.0" height="25.0" fill="var(--zelle)"><title>Kommunikationsparameter-, Entgelt- und Mehrwertdiensteverordnung 2009 (192 Dokumente)</title></rect>
 <rect class="k" x="620.1" y="69.0" width="21.8" height="25.0" fill="var(--zelle)"><title>Land- und forstwirtschaftliches Landeslehrpersonen-Dienstrechtsgesetz (190 Dokumente)</title></rect>
 <rect class="k" x="641.9" y="69.0" width="21.8" height="25.0" fill="var(--zelle)"><title>Seeschifffahrts-Verordnung (190 Dokumente)</title></rect>
@@ -1132,7 +1131,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="308.5" width="46.9" height="38.6" fill="#94c998"><title>EO: 12 von 631 Dokumenten im Modell (2%); Exekutionsordnung</title></rect>
 <rect class="m" x="6.0" y="347.1" width="46.9" height="35.0" fill="#89c18e"><title>StPO: 29 von 571 Dokumenten im Modell (5%); Strafprozeßordnung 1975</title></rect>
 <rect class="m" x="6.0" y="382.1" width="46.9" height="32.5" fill="#9ace9d"><title>BSVG: 4 von 531 Dokumenten im Modell (1%); Bauern-Sozialversicherungsgesetz</title></rect>
-<rect class="m" x="6.0" y="414.6" width="46.9" height="31.7" fill="#85be8b"><title>BDG 1979: 34 von 517 Dokumenten im Modell (7%); Beamten-Dienstrechtsgesetz 1979</title></rect>
+<rect class="m" x="6.0" y="414.6" width="46.9" height="31.7" fill="#84be8a"><title>BDG 1979: 35 von 517 Dokumenten im Modell (7%); Beamten-Dienstrechtsgesetz 1979</title></rect>
 <rect class="m" x="6.0" y="508.2" width="46.9" height="30.7" fill="#95ca99"><title>GSVG: 8 von 501 Dokumenten im Modell (2%); Gewerbliches Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="567.7" width="46.9" height="27.9" fill="#80bb87"><title>StGB: 39 von 456 Dokumenten im Modell (9%); Strafgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="595.6" width="46.9" height="26.8" fill="#83bc89"><title>LAG 2021: 33 von 437 Dokumenten im Modell (8%); Landarbeitsgesetz 2021</title></rect>
@@ -1154,13 +1153,14 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="52.9" y="623.0" width="30.0" height="24.7" fill="#90c795"><title>VersVG: 7 von 258 Dokumenten im Modell (3%); Versicherungsvertragsgesetz</title></rect>
 <rect class="m" x="52.9" y="696.3" width="30.0" height="23.7" fill="#89c18f"><title>WTBG 2017: 12 von 247 Dokumenten im Modell (5%); Wirtschaftstreuhandberufsgesetz 2017</title></rect>
 <rect class="m" x="138.1" y="69.0" width="26.8" height="25.0" fill="#7db884"><title>StVG: 24 von 233 Dokumenten im Modell (10%); Strafvollzugsgesetz</title></rect>
-<rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#74b17c"><title>B-VG: 34 von 223 Dokumenten im Modell (15%); Bundes-Verfassungsgesetz</title></rect>
+<rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#73b17b"><title>B-VG: 35 von 223 Dokumenten im Modell (16%); Bundes-Verfassungsgesetz</title></rect>
 <rect class="m" x="243.3" y="69.0" width="25.4" height="25.0" fill="#7eb884"><title>LFG: 22 von 221 Dokumenten im Modell (10%); Luftfahrtgesetz</title></rect>
 <rect class="m" x="293.9" y="69.0" width="25.2" height="25.0" fill="#89c18e"><title>WRG: 11 von 219 Dokumenten im Modell (5%); Wasserrechtsgesetz 1959</title></rect>
 <rect class="m" x="319.1" y="69.0" width="25.2" height="25.0" fill="#9dd0a0"><title>InvFG 2011: 1 von 219 Dokumenten im Modell (0%); Investmentfondsgesetz 2011</title></rect>
 <rect class="m" x="344.2" y="69.0" width="25.2" height="25.0" fill="#8dc492"><title>TKG 2021: 8 von 219 Dokumenten im Modell (4%); Telekommunikationsgesetz 2021</title></rect>
 <rect class="m" x="369.4" y="69.0" width="24.9" height="25.0" fill="#9dd0a0"><title>KDV: 1 von 217 Dokumenten im Modell (0%); Kraftfahrgesetz-Durchführungsverordnung 1967</title></rect>
 <rect class="m" x="487.1" y="69.0" width="22.5" height="25.0" fill="#89c18e"><title>UG: 10 von 196 Dokumenten im Modell (5%); Universitätsgesetz 2002</title></rect>
+<rect class="m" x="509.6" y="69.0" width="22.3" height="25.0" fill="#77b47f"><title>LDG 1984: 26 von 194 Dokumenten im Modell (13%); Landeslehrer-Dienstrechtsgesetz</title></rect>
 <rect class="m" x="531.9" y="69.0" width="22.2" height="25.0" fill="#87c08d"><title>UrhG: 11 von 193 Dokumenten im Modell (6%); Urheberrechtsgesetz</title></rect>
 <rect class="m" x="576.1" y="69.0" width="22.0" height="25.0" fill="#88c18e"><title>BörseG: 10 von 192 Dokumenten im Modell (5%); Börsegesetz 2018</title></rect>
 <rect class="m" x="598.1" y="69.0" width="21.9" height="25.0" fill="#7fb985"><title>ElWG: 18 von 191 Dokumenten im Modell (9%); Elektrizitätswirtschaftsgesetz</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 654 von 269 513 Dokumenten (1.36%) in 535 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 682 von 269 513 Dokumenten (1.37%) in 536 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
