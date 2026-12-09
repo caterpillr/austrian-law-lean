@@ -33631,6 +33631,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LOO40027015",
+      "historisch": [
+        "LOO40002248"
+      ],
       "dateien": [
         "AustrianLawLean/Naturschutz/Tabelle.lean",
         "AustrianLawLean/Faelle/WasserWald.lean"
