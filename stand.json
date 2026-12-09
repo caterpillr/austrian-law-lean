@@ -23169,6 +23169,17 @@
       "notiz": "Aufwertungszahlen (Anmerkung 1)"
     },
     {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40211072",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Aufnahmepflicht der Krankenanstalten (Z 1); zitiert zu Issue #128 (ErläutRV 546 BlgNR XVII. GP)."
+    },
+    {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
       "gesetzesnummer": "20013024",
       "art": "Art",
@@ -31367,6 +31378,18 @@
       ],
       "notiz": "Kostenbeitrag in Wien, ermäßigter Beitrag",
       "land": "Wien"
+    },
+    {
+      "kurz": "Wr. KAG 1987",
+      "land": "Wien",
+      "gesetzesnummer": "20000282",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40005284",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme der Patienten (Ausführungsgesetz, Issue #128)."
     },
     {
       "kurz": "Wr. Kostenbeitragsverordnung",
@@ -42625,6 +42648,30 @@
       "dateien": [
         "AustrianLawLean/BDG/Ruhestand.lean"
       ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LOO40012496",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme von Patienten; Abs 8 „soweit die Voraussetzungen nach Abs. 1 bis 7 gegeben sind“ (Ausführungsgesetz, Issue #128)."
+    },
+    {
+      "kurz": "NÖ KAG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001038",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LNO40011537",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme von Patienten (Ausführungsgesetz, Issue #128)."
     }
   ],
   "judikatur": [
@@ -50484,6 +50531,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ASVG §145",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
       ]
     }
   ],

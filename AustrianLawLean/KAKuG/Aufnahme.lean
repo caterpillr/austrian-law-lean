@@ -59,6 +59,34 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
   Untergebrachter) fand sich nichts, was die Auslegung der hier modellierten Sätze trägt. Die Verbindung von
   Abs 2 Satz 4 mit Satz 1 („weiters“) ist daher **Lesart**.
 
+**Issue #128, teilweise (Normgeschichte, Materialien, Landesrecht; keine bindende Entscheidung der Frage):**
+* **Normgeschichte:** Abs 2 Satz 4 steht nicht im KAG, BGBl. Nr. 1/1957 (Stammfassung, Abs 2: „Die Aufnahme von
+  Pfleglingen ist auf anstaltsbedürftige Personen beschränkt. Bei der Aufnahme ist auf den Zweck der Krankenanstalt
+  und auf den Umfang der Anstaltseinrichtungen Bedacht zu nehmen. Unabweisbare Kranke müssen in Anstaltspflege
+  genommen werden.“), auch nicht in der Fassung der 2. Novelle, BGBl. Nr. 281/1974. Er wurde durch Art I Z 14
+  des BGBl. Nr. 282/1988 angefügt: „§ 22 Abs. 2 wird folgender Satz angefügt: ‚Öffentliche Krankenanstalten sind
+  weiters verpflichtet, Personen, für die Leistungsansprüche aus der sozialen Krankenversicherung bestehen, als
+  Pfleglinge aufzunehmen.‘“ (Gelesen im Bundesgesetzblatt-PDF des RIS, 102. Stück, 15. Juni 1988, S. 2253.)
+* **Materialien (binden Gerichte nicht):** ErläutRV 546 BlgNR XVII. GP, „Zu Art. I Z 14 (§ 22 Abs. 2)“: „Der Klarheit
+  halber soll § 22 Abs. 2 KAG, der generell die Aufnahme von Pfleglingen in öffentliche Krankenanstalten regelt, durch
+  die Wiederholung der sich aus § 148 Z 1 ASVG ergebenden Pflicht zur Aufnahme krankenversicherter Pfleglinge ergänzt
+  werden.“ Satz 4 soll danach nur wiederholen („der Klarheit halber“), was § 148 Z 1 ASVG ohnehin vorsieht; heute
+  (`NOR40211072`, Grundsatzbestimmung): „Die Krankenanstalten sind verpflichtet, die nach § 145 eingewiesenen
+  Erkrankten in die allgemeine Gebührenklasse aufzunehmen.“ Die Materialien nennen weder eine Ausnahme noch einen
+  Vorrang gegenüber Satz 2; dass Abs 2 „generell“ die Aufnahme regelt, passt zur Lesart, entscheidet sie aber nicht.
+* **Landesrecht (Ausführungsgesetze, kein Grundsatzgesetz, kein Beleg für die Auslegung des Bundesgesetzes):**
+  § 46 Abs 8 Oö. KAG 1997 (`LOO40012496`, Fassung ab 1. 8. 2012): „Fondskrankenanstalten
+  sind, soweit die Voraussetzungen nach Abs. 1 bis 7 gegeben sind, verpflichtet, Personen als Patienten aufzunehmen,
+  für die Leistungsansprüche aus der Sozialversicherung bestehen.“ (Abs 2 desselben Paragraphen enthält die Bedachtnahme auf Zweck
+  und Umfang.) § 36 Abs 1 Satz 2 Wr. KAG 1987 (`LWI40005284`) stellt die Bedachtnahme auf Zweck und Umfang an den
+  Anfang, für alle Patienten; die Wiener Fassung hat keinen eigenen Satz zur Aufnahme Sozialversicherter. § 39 Abs 2 NÖ KAG (`LNO40011537`)
+  hat keinen eigenen Satz für öffentliche Anstalten (Satz 2 dort wie im Bundesgesetz). Ob ein Land mit „soweit“ die Vorgabe des Bundes korrekt umsetzt, ist
+  damit nicht gesagt.
+* **Bindende Quelle fehlt weiterhin:** Zu Abs 2 Satz 4 und Satz 2 hat die Suche in RIS Justiz und RIS Landesverwaltungsgerichte
+  (Stichworte Krankenanstalt, Aufnahmepflicht, Anstaltszweck) nichts ergeben. OGH RS0106690 (`ECLI:AT:OGH0002:1996:RS0106690`,
+  zu § 145 ASVG) sagt nur, § 145 Abs 2 ASVG habe „nicht eine Aufnahmepflicht für öffentliche Krankenanstalten im Auge“; das
+  trägt die Frage nicht. Die Lesart bleibt; Materialien und das Oö. Ausführungsgesetz stützen sie, entscheiden sie aber nicht.
+
 ## Befunde
 
 * **Unabweisbare nimmt jede Anstalt auf (`unabweisbar_wird_aufgenommen`):** Wer wegen Lebensgefahr oder schwerer
