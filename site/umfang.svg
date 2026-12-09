@@ -80,7 +80,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="102.4" y="362.0" width="17.7" height="18.0" fill="var(--zelle)"><title>Seilbahngesetz 2003 (111 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="380.0" width="17.7" height="17.8" fill="var(--zelle)"><title>Bundes-Bedienstetenschutzgesetz (110 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="397.8" width="17.7" height="17.8" fill="var(--zelle)"><title>Partnerschafts- und Kooperationsabkommen zur Gründung einer Partnersch (110 Dokumente)</title></rect>
-<rect class="k" x="102.4" y="415.6" width="17.7" height="17.6" fill="var(--zelle)"><title>Pensionskassengesetz (109 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="485.9" width="17.7" height="17.5" fill="var(--zelle)"><title>Soziale Sicherheit - Zusatzvereinbarung (108 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="503.4" width="17.7" height="17.3" fill="var(--zelle)"><title>Europäischer Gerichtshof für Menschenrechte (Verfahrensordnung) (107 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="520.7" width="17.7" height="17.0" fill="var(--zelle)"><title>Schutz der Opfer bewaffneter Konflikte (Protokoll I) (105 Dokumente)</title></rect>
@@ -1196,6 +1195,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="102.4" y="251.9" width="17.7" height="18.8" fill="#74b17c"><title>NVG: 18 von 116 Dokumenten im Modell (16%); Notarversorgungsgesetz</title></rect>
 <rect class="m" x="102.4" y="307.6" width="17.7" height="18.3" fill="#6ead76"><title>EAG: 22 von 113 Dokumenten im Modell (19%); Erneuerbaren-Ausbau-Gesetz</title></rect>
 <rect class="m" x="102.4" y="344.0" width="17.7" height="18.0" fill="#8dc492"><title>ZDG: 4 von 111 Dokumenten im Modell (4%); Zivildienstgesetz 1986</title></rect>
+<rect class="m" x="102.4" y="415.6" width="17.7" height="17.6" fill="#74b17c"><title>PKG: 17 von 109 Dokumenten im Modell (16%); Pensionskassengesetz</title></rect>
 <rect class="m" x="102.4" y="433.2" width="17.7" height="17.6" fill="#6fae78"><title>LMSVG: 20 von 109 Dokumenten im Modell (18%); Lebensmittelsicherheits- und Verbraucherschutzgesetz</title></rect>
 <rect class="m" x="102.4" y="450.9" width="17.7" height="17.5" fill="#85be8b"><title>AVG: 7 von 108 Dokumenten im Modell (6%); Allgemeines Verwaltungsverfahrensgesetz 1991</title></rect>
 <rect class="m" x="102.4" y="468.4" width="17.7" height="17.5" fill="#7db884"><title>GuKG: 11 von 108 Dokumenten im Modell (10%); Gesundheits- und Krankenpflegegesetz</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 682 von 269 513 Dokumenten (1.37%) in 536 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 699 von 269 513 Dokumenten (1.37%) in 537 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

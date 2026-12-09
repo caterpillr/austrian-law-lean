@@ -1162,3 +1162,14 @@ import AustrianLawLean.LDG.Freistellung
 import AustrianLawLean.LDG.Lehrverpflichtung
 import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Ruhestand
+import AustrianLawLean.Faelle.Pensionskasse
+import AustrianLawLean.Fragen.Pensionskasse
+import AustrianLawLean.PKG.Abfindung
+import AustrianLawLean.PKG.Berechtigte
+import AustrianLawLean.PKG.Ertrag
+import AustrianLawLean.PKG.Gemeinschaft
+import AustrianLawLean.PKG.Information
+import AustrianLawLean.PKG.Kosten
+import AustrianLawLean.PKG.Kuendigung
+import AustrianLawLean.PKG.Standardprodukt
+import AustrianLawLean.PKG.Vertrag
