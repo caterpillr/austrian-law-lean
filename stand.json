@@ -33071,6 +33071,937 @@
       "dateien": [
         "AustrianLawLean/DHG/Arbeitsgericht.lean"
       ]
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12141085",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Gemeingebrauch an öffentlichen Gewässern (Abs 1), private Gewässer (Abs 2)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12141150",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Bewilligungspflicht für Benutzung öffentlicher und privater Tagwässer"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12141151",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Grundwasser, Handpumpe, artesische Brunnen"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40044082",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ],
+      "notiz": "Fassung seit 22.12.2003: bestehende Rechte, Gemeingebrauch ausgenommen"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40208951",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 23.11.2018: Befristung (25 bzw. 90 Jahre), Antrag auf Wiederverleihung (fünf Jahre bis sechs Monate vor Ablauf)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12141094",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Erlöschen bei Unterbrechung über drei Jahre (lit g), Wiederaufnahmefrist mindestens ein Jahr"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40127546",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 31.3.2011: Düngung 175 bzw. 210 kg Stickstoff je Hektar und Jahr (Abs 2 lit f)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40127550",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 31.3.2011: Bauten an Ufern und im Hochwasserabflussgebiet (30jährliches Hochwasser, 3 m lichte Höhe)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40067040",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 11.8.2005: Entwässerung (3 ha, 20 l/s, 10 Prozent)"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12141176",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean"
+      ],
+      "notiz": "Fassung seit 1.10.1997: Schutz- und Regulierungswasserbauten"
+    },
+    {
+      "kurz": "WRG",
+      "gesetzesnummer": "10010290",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40191823",
+      "dateien": [
+        "AustrianLawLean/WRG/Strafen.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 26.4.2017: Strafrahmen 3 630 / 14 530 / 36 340 Euro, Verjährung (Abs 7)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40256546",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean"
+      ],
+      "notiz": "Fassung seit 17.11.2023: Waldbegriff, Mindestgröße 1 000 m² und 10 m Breite, Ausnahmen"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40054054",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean"
+      ],
+      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40029310",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Wiederbewaldung (fünftes Kalenderjahr, Verlängerung um zwei bzw. fünf Jahre)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40172729",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+      ],
+      "notiz": "Fassung seit 14.8.2015: Waldverwüstung, Abfall im Wald"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40029313",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Rodungsverbot und Bewilligung (Abs 2, 3, 6)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40089488",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.8.2007: Ersatzleistung, Sicherheitsleistung, Erlöschen der Rodungsbewilligung"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12132163",
+      "dateien": [
+        "AustrianLawLean/ForstG/Betreten.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 1.1.1988: Betreten des Waldes zu Erholungszwecken, Zustimmung für Zelten und andere Nutzungen"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40029325",
+      "dateien": [
+        "AustrianLawLean/ForstG/Betreten.lean"
+      ],
+      "notiz": "Fassung seit 1.6.2002: Sperren des Waldes (befristet, dauernd, Eigengebrauch)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12132213",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+      ],
+      "notiz": "Fassung seit 1.1.1976: Kahlhiebe, Großkahlhieb (50 m, 600 m, 2 ha)"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40256566",
+      "dateien": [
+        "AustrianLawLean/ForstG/Strafen.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 17.11.2023: Strafen Abs 1 (7 270 / 3 630 / 360 Euro), Abs 3 (150 / 730 / 3 630 Euro), Pilze über 2 kg pro Tag"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40027014",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Seeuferschutzbereich 500 m, Versiegelung über 5 m²",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40027015",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Fließgewässeruferschutzbereich (Donau, Inn, Salzach 200 m, sonst 50 m)",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. NSchG 2001",
+      "gesetzesnummer": "20000147",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LOO40027026",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean",
+        "AustrianLawLean/Faelle/WasserWald.lean"
+      ],
+      "notiz": "Fassung seit 31.7.2026: Strafen 2 000 Euro, 600 bis 10 000 Euro, 1 000 bis 35 000 Euro",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Tiroler NSchG 2005",
+      "gesetzesnummer": "20000252",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40021023",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 20.4.2005: Gewässerschutz, 5 m Uferstreifen, 500 m bei Seen über 2 000 m²",
+      "land": "Tirol"
+    },
+    {
+      "kurz": "Salzburger NSchG 1999",
+      "gesetzesnummer": "20000003",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40028860",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "Fassung seit 1.1.2025: geschützte Lebensräume (Gewässer ab 20 m², Feuchtwiesen über 2 000 m²); in der Fassung vom 1.1.2030 gleich",
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40239295",
+      "dateien": [
+        "AustrianLawLean/AWG/Hierarchie.lean"
+      ],
+      "notiz": "Abs 2 und 2a: Abfallhierarchie und Abweichung"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40239296",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ],
+      "notiz": "Abs 1 bis 3a: Abfallbegriff, Neuware, Nebenprodukt"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40239299",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ],
+      "notiz": "Abs 1 und 1a: Ende der Abfalleigenschaft, Aufbewahrung"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40239301",
+      "dateien": [
+        "AustrianLawLean/AWG/Ausstufung.lean"
+      ],
+      "notiz": "Abs 1 und 4: Ausstufungsanzeige, Sechswochenfrist, Fiktion"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126483",
+      "dateien": [
+        "AustrianLawLean/AWG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Abfallwirtschaftskonzept: Schwelle 20 Arbeitnehmer, Fristen"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239307",
+      "dateien": [
+        "AustrianLawLean/AWG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Abfallbeauftragter: Schwelle 100 Arbeitnehmer"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "13q",
+      "dokumentnummer": "NOR40239386",
+      "dateien": [
+        "AustrianLawLean/AWG/Mehrweg.lean"
+      ],
+      "notiz": "Auszeichnung von Einweg- und Mehrweggetränkeverpackungen (unter 400 m²)"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40263164",
+      "dateien": [
+        "AustrianLawLean/AWG/Mehrweg.lean"
+      ],
+      "notiz": "Mehrwegquoten und Verkaufsstellen über 400 m²"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40263185",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Pfand auf Einweggetränkeverpackungen"
+    },
+    {
+      "kurz": "AWG 2002",
+      "gesetzesnummer": "20002086",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40253087",
+      "dateien": [
+        "AustrianLawLean/AWG/Strafen.lean",
+        "AustrianLawLean/Faelle/Abfall.lean"
+      ],
+      "notiz": "Verwaltungsstrafen: Rahmen Abs 1 bis 7, Mehrweg-Staffel"
+    },
+    {
+      "kurz": "PfandV",
+      "gesetzesnummer": "20012363",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40255776",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Pfandpflicht, Pfandhöhe 25 Cent, Übergang 2025"
+    },
+    {
+      "kurz": "PfandV",
+      "gesetzesnummer": "20012363",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40255777",
+      "dateien": [
+        "AustrianLawLean/AWG/Pfand.lean"
+      ],
+      "notiz": "Rückgabe, Auszahlung; Abs 4 Gastgewerbe"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40270611",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1, 2, 4, 6, 7: UVP-Pflicht, Kumulierung, Einzelfallprüfung, Feststellung"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40209015",
+      "dateien": [
+        "AustrianLawLean/UVPG/Aenderung.lean"
+      ],
+      "notiz": "Änderungen: 100 %, 50 %, 25 %, fünf Jahre"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40251321",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "Entscheidungsfristen neun und sechs Monate, Verkürzung um drei Monate"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40251322",
+      "dateien": [
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Auflage mindestens sechs Wochen), nicht modelliert"
+    },
+    {
+      "kurz": "UVP-G 2000",
+      "gesetzesnummer": "10010767",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40251356",
+      "dateien": [
+        "AustrianLawLean/Faelle/Abfall.lean",
+        "AustrianLawLean/UVPG/Abfallanlagen.lean"
+      ],
+      "notiz": "Anhang 1 Z 1 bis 3 (Abfallwirtschaft) als Rechenregel"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192299",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Grenzwerte und Alarmwerte (Abs 1, 2)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40192316",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Anlage 1a und 1b: Immissionsgrenzwerte, PM-10-Überschreitungstage"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40120352",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Alarmwerte Schwefeldioxid und Stickstoffdioxid"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "Anl.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40192318",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Anlage 6 lit a und c: Überschreitung, Rundung, Mindestdatenmenge"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40019222",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Information der Bevölkerung im Alarmfall (Abs 1, 4)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40192301",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Ausweisung der Überschreitung (Berichtsart)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40192302",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Statuserhebung: neun Monate, Ausnahmeursachen, Unterbleiben (Abs 1, 5, 6, 7)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192304",
+      "dateien": [
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ],
+      "notiz": "Maßnahmenverordnung: 21 Monate nach Ablauf des Jahres (Abs 1)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40208921",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Beschränkungen für Kraftfahrzeuge, Ausnahmen, Dauer"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40120338",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean"
+      ],
+      "notiz": "Abs 1 und 2: zusätzliche Maßnahmen, Fahrverbote, Ausnahmen"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40208922",
+      "dateien": [
+        "AustrianLawLean/IGL/Strafen.lean"
+      ],
+      "notiz": "Strafbestimmungen Abs 1, 3: Rahmen, Organstrafverfügung, vorläufige Sicherheit"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40239154",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Begriffe: Einlage, erstattungsfähige und gedeckte Einlage (100 000 Euro je Einleger und Institut); keine künftige Fassung kundgemacht"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40174303",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Sicherungsfall und Feststellung (Arbeitstage)"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40174304",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Sicherungsfall: Antragsfrist und Erlöschen des Anspruchs"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40189910",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Ausgeschlossene Einlagen (Z 1 bis 11), Identifizierung zwölf Monate nachholbar"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40189911",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Gemeinschaftskonto (gleiche Teile), Gesellschafterkonten, Aufrechnung nach Information"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40174307",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ],
+      "notiz": "Zeitlich begrenzt gedeckte Einlagen bis 500 000 Euro, zwölf Monate"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40174308",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Erstattung: sieben Arbeitstage, Zinsen, Antrag nur für § 12"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40189912",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ],
+      "notiz": "Aufschubgründe Z 1 bis 7 und Aussetzung bei Strafverfahren oder Geldwäschemeldestelle"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40249834",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Ab 1.1.2028 neue Fassung (NOR40280870, BGBl. I Nr. 88/2026, § 61 Abs 9); Modul rechnet beide (Fassung.stand2026 / ab2028)",
+      "bekannt": [
+        "NOR40280870"
+      ]
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40195176",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Entschädigung höchstens 20 000 Euro, Auszahlung drei Monate, Anmeldung ein Jahr; keine künftige Fassung"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40195183",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "90 vH für Nichtnatürliche, Ausschlüsse"
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40195179",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Ab 1.1.2028 neue Fassung (NOR40280872): Abs 2 (Vorsorgekassengeschäft) entfällt; Modul rechnet beide",
+      "bekannt": [
+        "NOR40280872"
+      ]
+    },
+    {
+      "kurz": "ESAEG",
+      "gesetzesnummer": "20009251",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40281422",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ],
+      "notiz": "Abs 9: Inkrafttreten der Änderung zum 1.1.2028 (BGBl. I Nr. 88/2026)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40266448",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Anlässe für Sorgfaltspflichten (15 000 Euro, Geldtransfer über 1 000 Euro)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40266456",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Identifizierung natürlicher Personen, Verfahren Abs 2 und 4"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216650",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Zeitpunkt der Identifizierung"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40266449",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Risikobasierter Ansatz, vereinfachte Sorgfaltspflichten"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40216651",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Verstärkte Sorgfaltspflichten"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40230839",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ],
+      "notiz": "Aufbewahrung zehn Jahre"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40234457",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean",
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Meldepflicht (Abs 1), Auskunft (Abs 2), Sparauszahlung mit Sperre von sieben Kalendertagen (Abs 3)"
+    },
+    {
+      "kurz": "FM-GwG",
+      "gesetzesnummer": "20009769",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40189678",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Abwicklung der Transaktion, Anordnung der Geldwäschemeldestelle (sechs Monate)"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263584",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ],
+      "notiz": "Katalog der Bankgeschäfte; ab 1.1.2028 Z 21 (Vorsorgekassengeschäft) aufgehoben (NOR40280866)",
+      "bekannt": [
+        "NOR40280866"
+      ]
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40281342",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ],
+      "notiz": "Konzession, Antragspflicht ab 30 Milliarden Euro (Abs 1a)"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40189823",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ],
+      "notiz": "Spareinlage, Sparurkunde, Losungswort, Verlustmeldung (vier Wochen); keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40189824",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ],
+      "notiz": "Auszahlung gegen Vorlage, Z 1 bis 3, Zinsen 30/360, Vorschusszinsen; keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40278467",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeheimnis.lean"
+      ],
+      "notiz": "Bankgeheimnis und Ausnahmen; keine künftige Fassung"
+    },
+    {
+      "kurz": "BWG",
+      "gesetzesnummer": "10004827",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40189826",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ],
+      "notiz": "Auskunftsverlangen der Staatsanwaltschaft, Bankarbeitstag"
     }
   ],
   "judikatur": [
@@ -38851,6 +39782,216 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BUAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Benutzung.lean",
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Anlagen.lean",
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WRG §137",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WRG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wald.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AWG 2002 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AWG 2002 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AWG/Abfallbegriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVPG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UVPG §3a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UVPG/Abfallanlagen.lean",
+        "AustrianLawLean/UVPG/Aenderung.lean",
+        "AustrianLawLean/UVPG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IG-L §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Grenzwerte.lean",
+        "AustrianLawLean/IGL/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IG-L §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IG-L §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IGL/Fahrverbot.lean",
+        "AustrianLawLean/IGL/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Deckung.lean",
+        "AustrianLawLean/ESAEG/Erstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ESAEG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ESAEG/Anlegerentschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Sorgfaltspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FM-GwG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FMGwG/Meldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeschaefte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Sparbuch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BWG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BWG/Bankgeheimnis.lean"
       ]
     }
   ],
