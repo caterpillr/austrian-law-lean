@@ -22,11 +22,19 @@ des Landarbeitsgesetzes 1984 nennt § 111 Abs 1 (Abfertigung alt) und § 147 Abs
 * **§ 430 Abs 3 LAG** (`NOR40280861`): „Mit Ablauf des 30. Juni 2021 treten, soweit § 428 nicht anderes bestimmt, die Bestimmungen
   folgender Rechtsvorschriften außer Kraft, soweit sie seit 1. Jänner 2020 als Bundesrecht weitergelten: 1. Burgenländische
   Landarbeitsordnung 1977 […]“ (alle neun Landarbeitsordnungen). § 429 LAG (`NOR40233048`): „[…] 2. soweit sie dem Land zukommt, die Landesregierung.“
+* **Art 151 Abs 63 Z 4 B-VG** (`NOR40277967`, Fassung BGBl. I Nr. 14/2019): „In den Angelegenheiten des bisherigen Art. 12 erlassene Grundsatzgesetze treten außer Kraft; in
+  diesen Angelegenheiten erlassene Landesgesetze werden, je nachdem, ob die Gesetzgebung in diesen Angelegenheiten auf Grund der Bestimmungen dieses Bundesverfassungsgesetzes
+  Bundessache oder Landessache ist, entweder für das Land, in dem sie erlassen worden sind, Bundesgesetze oder bleiben weiter Landesgesetze.“ Die Landarbeitsordnungen (Ausführungsgesetze
+  zum LAG 1984) galten daher ab 1. 1. 2020 als Bundesrecht (je Land), und § 430 Abs 3 LAG hat sie mit Ablauf des 30. 6. 2021 aufgehoben. **Issue #180 gelöst:** Landesrecht im Sinn eigener
+  Landesgesetze zum LAG 2021 gibt es nicht; fort gilt aus den Landarbeitsordnungen, was das LAG selbst aufrecht hält, nämlich die „sonstigen Feiertage“ (§ 163 Abs 8 Satz 3), Ansprüche
+  aus der Zeit bis 30. 6. 2021 (§ 428 Abs 1) und bis zur Neuerlassung die auf Grund der Landarbeitsordnungen erlassenen Verordnungen (§ 430 Abs 4 Satz 3: „Bis zur Erlassung neuer Verordnungen
+  gelten die bisherigen, in Ausführung der in Abs. 3 genannten Rechtsvorschriften erlassenen Verordnungen.“). Die sonstigen Feiertage je Land sind in `LAG.Ruhezeit` modelliert
+  (`LAG.Ruhezeit.sonstigerFeiertag`, Abschnitt Sonstige Feiertage der Länder); die Verordnungen und Ansprüche nach § 428 und § 430 Abs 4 sind nicht modelliert. Vollziehung: Landesregierung (§ 429 Z 2).
 * Vor dem 1. Jänner 2020 lag die Gesetzgebung nach Art 12 Abs 1 Z 6 B-VG alter Fassung beim Bund nur in den Grundsätzen; OGH
   RS0133121 (siehe unten) bezieht sich auf Art 12 Abs 1 Z 6 B-VG (in der damaligen Fassung).
 
-Was bleibt, ist Landesrecht an den Rändern (die „sonstigen Feiertage“ der Ausführungsgesetze zum LAG 1984 nach § 163 Abs 8 und die
-Vollziehung durch die Landesregierung); beides ist nicht modelliert (siehe „Nicht modelliert“).
+Was bleibt, sind an den Rändern die „sonstigen Feiertage“ der Ausführungsgesetze zum LAG 1984 nach § 163 Abs 8 (modelliert in `LAG.Ruhezeit`), die Fortgeltung bisheriger Verordnungen
+(§ 430 Abs 4) und die Vollziehung durch die Landesregierung (nicht modelliert, siehe „Nicht modelliert“).
 
 ## Zitate
 
@@ -99,8 +107,8 @@ Abgefragt beim VwGH: `ris.py judikatur "LAG 2021" --gericht Vwgh` (7 Treffer am 
   Einschränkungen des § 160 Abs 5 bis 7, Mehrarbeit bei Teilzeit (§ 30), die Zulässigkeit der Überstundenarbeit (§ 159 Abs 2 und 3,
   berücksichtigungswürdige Interessen, Elementarereignisse), Arbeitszeitaufzeichnungen (§ 168), die Heranziehung von Jugendlichen
   (§ 182).
-* Landesrecht: Ausführungsgesetze gibt es nicht (siehe oben). Die „sonstigen Feiertage“ der Länder (§ 163 Abs 8) und die Vollziehung
-  durch die Landesregierung (§ 429 Z 2) sind nicht modelliert.
+* Landesrecht: Ausführungsgesetze gibt es nicht (siehe oben). Die „sonstigen Feiertage“ der Länder (§ 163 Abs 8) sind in `LAG.Ruhezeit` modelliert; die Vollziehung
+  durch die Landesregierung (§ 429 Z 2) und die fortgeltenden Verordnungen (§ 430 Abs 4) sind nicht modelliert.
 * Der Vierteljahreszeitraum „vier Monate“ des § 160 Abs 3 ist nicht kalendarisch gerechnet: der Aufrufer liefert die Wochen des Zeitraums.
 
 Keine Rechtsauskunft. Siehe README.
