@@ -131,13 +131,14 @@ inductive Rolle where
   | auftragnehmer
   deriving DecidableEq, Repr
 
-/-- VwGH 2004/03/0007 (RS X03, X04) zu § 22 Abs 2 KflG: Nur der Konzessionsinhaber ist Berechtigungsinhaber im Sinn des § 20; der Betriebsführer und der Auftragnehmer sind es nicht. -/
+/-- VwGH 2004/03/0007 (RS X03, X04) zu § 22 Abs 2 KflG: Nur der Konzessionsinhaber ist Berechtigungsinhaber im Sinn des § 20; der Betriebsführer ist es nicht. Dass auch der Auftragnehmer nach § 22 Abs 3 es nicht ist, überträgt das Modell
+nach Analogie (**Lesart**; die Rechtssätze betreffen den Betriebsführer). -/
 def istBerechtigungsinhaber (r : Rolle) : Bool := decide (r = .konzessionsinhaber)
 
 /-- § 47 Abs 1 KflG: Strafbar nach Abs 1 als Berechtigungsinhaber ist nur der Konzessionsinhaber, auch wenn der Betrieb übertragen wurde. -/
 def strafbarNachAbs1 (r : Rolle) : Bool := istBerechtigungsinhaber r
 
-/-- Befund: Der Konzessionsinhaber bleibt Berechtigungsinhaber nach Übertragung des Betriebs; Betriebsführer und Auftragnehmer sind es nicht. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `istBerechtigungsinhaber`.) Befund: Der Konzessionsinhaber bleibt Berechtigungsinhaber nach Übertragung des Betriebs; Betriebsführer sind es nicht (Auftragnehmer: Analogie, Lesart). -/
 theorem strafbarNachAbs1_beispiele :
     strafbarNachAbs1 .konzessionsinhaber = true ∧ strafbarNachAbs1 .betriebsfuehrer = false ∧ strafbarNachAbs1 .auftragnehmer = false := by
   decide
@@ -180,7 +181,7 @@ def fahrgastZahlt (regelpreis foerderung : Nat) : Nat := regelpreis - foerderung
 /-- § 31 Abs 5 Satz 2 KflG: Der Konzessionsinhaber erhält jedenfalls den Regelbeförderungspreis; der Dritte trägt den Teil der Förderung bis zu diesem Preis. -/
 def dritterTraegt (regelpreis foerderung : Nat) : Nat := min foerderung regelpreis
 
-/-- Befund: Fahrgast und Dritter zusammen zahlen den Regelbeförderungspreis; der Konzessionsinhaber erhält ihn. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet die Preisaufteilung.) Befund: Fahrgast und Dritter zusammen zahlen den Regelbeförderungspreis; der Konzessionsinhaber erhält ihn. -/
 theorem unternehmer_erhaelt_regelpreis (regelpreis foerderung : Nat) :
     fahrgastZahlt regelpreis foerderung + dritterTraegt regelpreis foerderung = regelpreis := by
   unfold fahrgastZahlt dritterTraegt
@@ -222,17 +223,17 @@ def pruefeStrafe (t : Tatbestand) (wiederholung : Bool) (cent : Nat) : GelverkG.
   else if (rahmen t wiederholung).bis < cent then GelverkG.Strafen.Strafpruefung.ueberHoechststrafe
   else GelverkG.Strafen.Strafpruefung.imRahmen
 
-/-- Befund: Bei keinem Tatbestand liegt die Mindeststrafe über der Höchststrafe. -/
+/-- (Tabellenprobe, ausgewiesen: prüft jede Zeile von `rahmen`.) Befund: Bei keinem Tatbestand liegt die Mindeststrafe über der Höchststrafe. -/
 theorem mindeststrafe_hoechstens_hoechststrafe (t : Tatbestand) (w : Bool) : (rahmen t w).von ≤ (rahmen t w).bis := by
   cases t <;> cases w <;> simp [rahmen]
 
-/-- Befund: Die Strafrahmen der selbstständigen Kraftfahrer im KflG stimmen mit denen des GelverkG (§ 15 Abs 7 und 8) überein. -/
+/-- (Tabellenprobe, ausgewiesen: entfaltet `rahmen`.) Befund: Die Strafrahmen der selbstständigen Kraftfahrer im KflG stimmen mit denen des GelverkG (§ 15 Abs 7 und 8) überein. -/
 theorem kraftfahrer_wie_gelverkg (w : Bool) :
     rahmen .kraftfahrerArbeitszeit w = GelverkG.Strafen.rahmen .kraftfahrerArbeitszeit w ∧
     rahmen .kraftfahrerAufzeichnung w = GelverkG.Strafen.rahmen .kraftfahrerAufzeichnung w := by
   cases w <;> decide
 
-/-- Befund: Wer ohne Berechtigung fährt, zahlt mindestens 218 000 Cent (2 180 Euro), mehr als das Dreifache der Mindeststrafe nach Abs 1 (3 · 72 600 = 217 800 Cent); die Höchststrafe ist dieselbe. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `rahmen`.) Befund: Wer ohne Berechtigung fährt, zahlt mindestens 218 000 Cent (2 180 Euro), mehr als das Dreifache der Mindeststrafe nach Abs 1 (3 · 72 600 = 217 800 Cent); die Höchststrafe ist dieselbe. -/
 theorem ohne_berechtigung_mindeststrafe :
     3 * (rahmen .berechtigungsinhaber false).von < (rahmen .ohneBerechtigung false).von ∧
     (rahmen .ohneBerechtigung false).bis = (rahmen .berechtigungsinhaber false).bis := by

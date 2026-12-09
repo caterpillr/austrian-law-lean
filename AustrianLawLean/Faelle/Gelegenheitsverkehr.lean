@@ -78,7 +78,7 @@ def fahrzeug : GelverkG.Betriebsordnung.Fahrzeug where
   antrieb := .andere
   erstzulassung := ⟨2026, 3, 15⟩
   verwendungsbestimmung25 := true
-  nurRollstuhlgerechteFahrten := false
+  befoerdertMitRollstuhlFahrzeug := false
 
 /-- Teil 1b: Das Hybridfahrzeug hat nur den Mangel „kein reiner Elektroantrieb“. -/
 theorem hybrid_mangel :

@@ -53,12 +53,12 @@ Strafrahmen. Zu den Beträgen, Mindeststrafen und zum Verfall wurde kein Rechtss
 
 ## Befunde
 
-* **Rahmen und höchste Mindeststrafe (`mindeststrafe_hoechstens_hoechststrafe`, `hoechste_mindeststrafe`):** In keinem Fall liegt die Mindeststrafe über der Höchststrafe; die höchste Mindeststrafe von 1 453 Euro gilt nur für die
+* **Rahmen und höchste Mindeststrafe (`mindeststrafe_hoechstens_hoechststrafe`, `hoechste_mindeststrafe`; beide nur Tabellenproben, ausgewiesen):** In keinem Fall liegt die Mindeststrafe über der Höchststrafe; die höchste Mindeststrafe von 1 453 Euro gilt nur für die
   Beförderung ohne Genehmigung (Z 3), Verstöße gegen das Unionsrecht (Z 7) und § 366 Abs 1 Z 1 GewO.
 * **Kraftfahrer-Rahmen steigen im Wiederholungsfall (`wiederholung_hebt_untergrenze`):** Bei Abs 7 und Abs 8 hebt der Wiederholungsfall die Untergrenze von 72 auf 145 Euro; die Obergrenze bleibt bei Abs 7 gleich, bei
   Abs 8 steigt sie von 1 000 auf 1 500 Euro.
 * **Lenker und Unternehmer (`lenker_rahmen_kleiner_als_unternehmer`):** Der Höchstbetrag für Lenker (726 Euro) liegt unter dem für Unternehmer (7 267 Euro).
-* **Verfall nur bei Tarifverstoß (`verfall_nur_bei_tarifverstoss`):** Nur Z 4 löst den Verfall aus.
+* **Verfall nur bei Tarifverstoß (`verfall_nur_bei_tarifverstoss`, Definitionssatz, ausgewiesen):** Nur Z 4 löst den Verfall aus.
 
 ## Nicht modelliert
 
@@ -138,23 +138,23 @@ def pruefeStrafe (t : Tatbestand) (wiederholung : Bool) (cent : Nat) : Strafprue
   else if (rahmen t wiederholung).bis < cent then .ueberHoechststrafe
   else .imRahmen
 
-/-- Befund: Bei keinem Tatbestand liegt die Mindeststrafe über der Höchststrafe. -/
+/-- (Tabellenprobe, ausgewiesen: prüft jede Zeile von `rahmen`, beweist nichts über das Gesetz hinaus.) Befund: Bei keinem Tatbestand liegt die Mindeststrafe über der Höchststrafe. -/
 theorem mindeststrafe_hoechstens_hoechststrafe (t : Tatbestand) (w : Bool) : (rahmen t w).von ≤ (rahmen t w).bis := by
   cases t <;> cases w <;> simp [rahmen]
 
-/-- Befund: Die höchste Mindeststrafe (145 300 Cent = 1 453 Euro) trifft nur die Tatbestände nach Z 3, Z 7 und § 366 Abs 1 Z 1 GewO. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `rahmen`.) Befund: Die höchste Mindeststrafe (145 300 Cent = 1 453 Euro) trifft nur die Tatbestände nach Z 3, Z 7 und § 366 Abs 1 Z 1 GewO. -/
 theorem hoechste_mindeststrafe (t : Tatbestand) (w : Bool) : (rahmen t w).von = 145300 ↔
     (t = .beforderungOhneGenehmigung ∨ t = .unionsrecht ∨ t = .gewO366) := by
   cases t <;> cases w <;> simp [rahmen]
 
-/-- Befund: Beim selbstständigen Kraftfahrer hebt der Wiederholungsfall die Untergrenze von 7 200 auf 14 500 Cent; die Obergrenze bleibt bei Abs 7 gleich und steigt bei Abs 8 von 100 000 auf 150 000 Cent. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `rahmen`.) Befund: Beim selbstständigen Kraftfahrer hebt der Wiederholungsfall die Untergrenze von 7 200 auf 14 500 Cent; die Obergrenze bleibt bei Abs 7 gleich und steigt bei Abs 8 von 100 000 auf 150 000 Cent. -/
 theorem wiederholung_hebt_untergrenze :
     (rahmen .kraftfahrerArbeitszeit false).von = 7200 ∧ (rahmen .kraftfahrerArbeitszeit true).von = 14500 ∧
     (rahmen .kraftfahrerArbeitszeit false).bis = (rahmen .kraftfahrerArbeitszeit true).bis ∧
     (rahmen .kraftfahrerAufzeichnung false).bis = 100000 ∧ (rahmen .kraftfahrerAufzeichnung true).bis = 150000 := by
   decide
 
-/-- Befund: Der Höchstbetrag für Lenker (72 600 Cent) liegt unter dem für Unternehmer (726 700 Cent). -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `rahmen`.) Befund: Der Höchstbetrag für Lenker (72 600 Cent) liegt unter dem für Unternehmer (726 700 Cent). -/
 theorem lenker_rahmen_kleiner_als_unternehmer : (rahmen .lenker false).bis < (rahmen .tarifverstoss false).bis := by
   decide
 
@@ -173,7 +173,7 @@ theorem strafe_beispiele :
 /-- § 15 Abs 3 GelverkG: Bei Übertretungen nach Abs 1 Z 4 (Tarifverstoß) ist das gewährte unzulässige Entgelt für verfallen zu erklären (Höhe: Lesart, siehe Dateikopf). -/
 def verfallZuErklaeren (t : Tatbestand) : Bool := decide (t = .tarifverstoss)
 
-/-- Befund: Nur der Tarifverstoß löst den Verfall aus. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `verfallZuErklaeren`.) Befund: Nur der Tarifverstoß löst den Verfall aus. -/
 theorem verfall_nur_bei_tarifverstoss (t : Tatbestand) : verfallZuErklaeren t = true ↔ t = .tarifverstoss := by
   simp [verfallZuErklaeren]
 

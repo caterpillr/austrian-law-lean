@@ -64,12 +64,12 @@ Abgefragt: `ris.py judikatur "GelVerkG 1996 §4" --gericht Vwgh --text` (4 Treff
 
 ## Befunde
 
-* **Behörde nach Fahrzeug (`pkw_gewerbe_bezirksverwaltungsbehoerde`):** Alle Gewerbe mit Pkw (Taxi, Gästewagen mit Pkw) erteilt die Bezirksverwaltungsbehörde, die
+* **Behörde nach Fahrzeug (`pkw_gewerbe_bezirksverwaltungsbehoerde`, Definitionssatz, ausgewiesen):** Alle Gewerbe mit Pkw (Taxi, Gästewagen mit Pkw) erteilt die Bezirksverwaltungsbehörde, die
   Gewerbe mit Omnibussen für Ausflugs- und Mietwagenfahrten die Landeshauptfrau oder der Landeshauptmann; das Gästewagen-Gewerbe mit Omnibussen fällt wegen des
   Wortlauts von § 16 Abs 2 unter die Bezirksverwaltungsbehörde.
 * **Frist drei Monate nur für drei Gewerbe (`entscheidungsfrist_beispiele`):** Die kürzere Frist von drei Monaten ab vollständigen Belegen gilt für das
   Ausflugswagen-, Stadtrundfahrten- und Mietwagen-Gewerbe mit Omnibussen; für Taxi und Gästewagen bleibt es bei § 73 AVG (sechs Monate ab Einlangen des Antrags).
-* **Weniger Fahrzeuge einsetzen ändert den Nachweis nicht (`nachweisUmfang_ohne_antrag`):** Wer weniger Fahrzeuge einsetzt, braucht keine Genehmigung, muss aber die
+* **Weniger Fahrzeuge einsetzen ändert den Nachweis nicht (`nachweisUmfang_ohne_antrag`, Definitionssatz, ausgewiesen):** Wer weniger Fahrzeuge einsetzt, braucht keine Genehmigung, muss aber die
   finanzielle Leistungsfähigkeit weiter für den vollen Konzessionsumfang nachweisen, bis eine Änderung beantragt ist.
 * **Mietwagen mit Pkw gibt es seit 2021 nicht mehr (`altkonzessionen_werden_taxi`):** Bestehende Konzessionen für das Mietwagen-Gewerbe mit Pkw und für das Taxi-Gewerbe
   gelten seit 1. Jänner 2021 als Konzessionen für das Personenbeförderungsgewerbe mit Pkw; neue Mietwagen-Konzessionen mit Pkw dürfen nicht mehr erteilt werden.
@@ -79,7 +79,8 @@ Abgefragt: `ris.py judikatur "GelVerkG 1996 §4" --gericht Vwgh --text` (4 Treff
 * Antragsinhalt (§ 2 Abs 3 Satz 2: Belege nach § 339 Abs 3 Z 1 bis 3 GewO und Nachweise nach § 5), Zuständigkeit nach dem beabsichtigten Standort, Verkehr aufgrund einer
   Konzession nach dem Kraftfahrliniengesetz (§ 2 Abs 2), Beförderung von Sachen und geschlossenem Teilnehmerkreis beim Taxi (§ 3 Abs 1 Z 3), Kombinationskraftwagen (Abs 3).
 * Die Genehmigung der Vermehrung selbst (§ 4 Abs 2: gleiche Vorschriften wie bei der Konzession; siehe `GelverkG.Berufszugang`), überzählige Abschriften der Gemeinschaftslizenz (§ 4 Abs 3 Satz 3).
-* Die weiteren Zuständigkeiten der Konzessionsbehörde nach § 16 Abs 3 bis 7, die Verwendungsbestimmungen und Pächter (§ 19 Abs 1 bis 6).
+* Die weiteren Zuständigkeiten der Konzessionsbehörde nach § 16 Abs 3 bis 7, die Verwendungsbestimmungen und Pächter (§ 19 Abs 1 bis 6); § 19 Abs 8 Satz 2 (Konzessionen, bei deren Erteilung von § 6 Abs 1 in der Fassung vor
+  BGBl. I Nr. 83/2019 befreit wurde, „bleiben aufrecht“; das Modell kennt die Befreiung nur als Parameter `befreitGegenseitigkeit` in `GelverkG.Berufszugang`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,7 +125,7 @@ def konzessionsbehoerde : Gewerbeart → Behoerde
   | .ausflugswagen | .mietwagenOmnibus => .landeshauptmann
   | .taxi | .gaestewagenPkw | .gaestewagenOmnibus => .bezirksverwaltungsbehoerde
 
-/-- Befund: Alle Gewerbe mit Pkw erteilt die Bezirksverwaltungsbehörde. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `konzessionsbehoerde`.) Befund: Alle Gewerbe mit Pkw erteilt die Bezirksverwaltungsbehörde. -/
 theorem pkw_gewerbe_bezirksverwaltungsbehoerde (a : Gewerbeart) (h : a.mitOmnibus = false) :
     konzessionsbehoerde a = .bezirksverwaltungsbehoerde := by
   cases a <;> simp_all [Gewerbeart.mitOmnibus, konzessionsbehoerde]
@@ -189,7 +190,7 @@ def Konzession.nachweisUmfang (k : Konzession) (beantragterUmfang : Option Nat) 
   | none => k.umfang
   | some n => n
 
-/-- Befund: Wer höchstens so viele Fahrzeuge einsetzt, wie die Konzession umfasst, muss die finanzielle Leistungsfähigkeit trotzdem für den vollen
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeFahrzeugzahl` und `nachweisUmfang`.) Befund: Wer höchstens so viele Fahrzeuge einsetzt, wie die Konzession umfasst, muss die finanzielle Leistungsfähigkeit trotzdem für den vollen
     Umfang nachweisen, solange keine Änderung beantragt ist: Der Nachweisumfang ist nie kleiner als die Zahl der eingesetzten Fahrzeuge und gleich dem
     Konzessionsumfang. -/
 theorem nachweisUmfang_ohne_antrag (k : Konzession) (eingesetzt : Nat) (h : k.pruefeFahrzeugzahl eingesetzt = .imUmfang) :

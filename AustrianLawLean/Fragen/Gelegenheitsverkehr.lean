@@ -27,7 +27,7 @@ theorem frage_pauschale :
 open GelverkG.Tarif in
 /-- **Frage:** Eine Fahrt wird über eine App bestellt, Fahrpreis sowie Abfahrts- und Zielort sind vereinbart. Die Landesverordnung legt kein Mindestentgelt fest; das Grundentgelt beträgt 4,00 Euro, die
     Zuschläge für die Fahrt 1,50 Euro. Darf ich 5,00 Euro vereinbaren? **Antwort:** Nein. Bei Bestellung über einen Kommunikationsdienst darf zwar vom verbindlichen Tarif abgewichen werden (§ 14 Abs 1b Satz 1
-    GelverkG), aber ohne festgelegtes Mindestentgelt beträgt das Mindestentgelt jedenfalls die Summe aus Grundentgelt und Zuschlägen, hier 5,50 Euro; der vereinbarte Preis darf im Nachhinein nicht überschritten werden. -/
+    GelverkG), aber ohne festgelegtes Mindestentgelt beträgt das Mindestentgelt jedenfalls die Summe aus Grundentgelt und Zuschlägen, hier 5,50 Euro; der vereinbarte Preis darf im Nachhinein nicht überschritten werden. Dass diese Untergrenze auch neben der Abweichungsmöglichkeit des Abs 1b gilt, ist Lesart (siehe `GelverkG.Tarif`). -/
 theorem frage_app_preis :
     tarifbindung { Fahrt.gewoehnlich with perKommunikationsdienst := true, fahrpreisUndOrteVereinbart := true } = .abweichungNachAbs1bMoeglich ∧
     ({ grundentgelt := 400, zuschlaege := 150, mindestentgelt := none, hoechstentgelt := none } : Preisband).pruefe 500 = .unterMindestentgelt ∧

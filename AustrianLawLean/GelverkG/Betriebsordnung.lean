@@ -47,6 +47,9 @@ Steiermark 2007), nicht zur geltenden LBO von 2020. Die LBO selbst kam im RIS be
 
 ## Annahmen (Lesart)
 
+* **Rollstuhlfahrzeuge (§ 4 Abs 1b):** Der Wortlaut nimmt Fahrzeuge aus, „mit denen Fahrten im Rahmen der Beförderung von Menschen mit … rollstuhlgerechten Fahrzeugen“ durchgeführt werden; er sagt nicht „ausschließlich“. Das Modell nimmt das Fahrzeug aus,
+  sobald es solche Fahrten durchführt (Parameter `befoerdertMitRollstuhlFahrzeug`); ob auch gemischter Einsatz genügt, ist nicht entschieden: **Lesart**.
+
 * **Türen (§ 4 Abs 1 Z 2):** Eine Schiebetüre darf „anstelle von zwei Türen“ angebracht werden. Das Modell zählt höchstens eine Schiebetüre doppelt (`tuerenGezaehlt`); ob mehrere Schiebetüren je zwei Türen ersetzen, sagt der
   Wortlaut nicht: **Lesart**.
 * **Vier Wochen (§ 7 Abs 1):** Das Modell zählt wie § 32 Abs 2 AVG (Wochenfrist: der Tag, der durch seine Benennung dem Anfangstag entspricht) 28 Tage ab dem ersten Tag der Verwendung, der Tag 28 Tage später ist der
@@ -61,7 +64,8 @@ Steiermark 2007), nicht zur geltenden LBO von 2020. Die LBO selbst kam im RIS be
 * **Elektropflicht für neue Taxis (`mangel_ohne_elektroantrieb`):** Ein ab 2025 erstmals zugelassenes Taxi mit Verwendungsbestimmung 25 muss rein elektrisch fahren; dafür entfällt die Euro-6-Pflicht. Ausgenommen sind die
   rollstuhlgerechten Fahrten nach Abs 1b.
 * **Mindestmaße (`mangel_beispiele`):** Länge 4,2 m und Breite 1,56 m sind Mindestmaße (4 200 und 1 560 mm); ein Millimeter weniger ist ein Mangel.
-* **Assistenzhund (`assistenzhund_nie_ausschliessbar`):** Wegen § 12 Abs 3 LBO und § 13 Abs 3a GelverkG darf ein Assistenzhund nie wegen fehlenden Maulkorbs ausgeschlossen werden.
+* **Assistenzhund (`assistenzhund_nie_ausschliessbar`, Definitionssatz, ausgewiesen):** Wegen § 12 Abs 3 Satz 2 LBO und § 13 Abs 3a GelverkG darf ein Assistenzhund nie wegen fehlenden Maulkorbs ausgeschlossen werden; andere Ausschließungsgründe
+  (Sicherheitsbedenken, Pflichtverletzung des Fahrgasts, § 12 Abs 2 und Abs 3 Satz 1) bleiben unberührt.
 * **Strafe (`lbo_strafe_beispiele`):** Der Verstoß gegen die LBO kostet den Unternehmer bis 7 267 Euro (§ 15 Abs 1 Z 5, keine Mindeststrafe), den Lenker bis 726 Euro (§ 15 Abs 5 Z 1).
 
 ## Nicht modelliert
@@ -109,8 +113,8 @@ structure Fahrzeug where
   erstzulassung : Datum
   /-- Das Fahrzeug trägt die Verwendungsbestimmung 25 (Taxi) nach Anlage 4 ZustV. -/
   verwendungsbestimmung25 : Bool
-  /-- Es werden ausschließlich Fahrten im Rahmen der Beförderung von Menschen mit einem nach § 33 KFG genehmigten rollstuhlgerechten Fahrzeug durchgeführt (Abs 1b). -/
-  nurRollstuhlgerechteFahrten : Bool
+  /-- Mit dem Fahrzeug werden Fahrten im Rahmen der Beförderung von Menschen mit einem nach § 33 KFG genehmigten rollstuhlgerechten Fahrzeug durchgeführt (Abs 1b; der Wortlaut sagt nicht „ausschließlich“, siehe Dateikopf, Lesart). -/
+  befoerdertMitRollstuhlFahrzeug : Bool
   deriving DecidableEq, Repr
 
 /-- Der Stichtag 1. Jänner 2025 (§ 4 Abs 1a). -/
@@ -119,9 +123,9 @@ def stichtagElektro : Datum := ⟨2025, 1, 1⟩
 /-- § 4 Abs 1 Z 2 LBO: Gezählte Türen; eine Schiebetüre zählt für zwei (höchstens eine, Lesart siehe Dateikopf). -/
 def tuerenGezaehlt (f : Fahrzeug) : Nat := f.tueren + 2 * min f.schiebetueren 1
 
-/-- § 4 Abs 1a, 1b LBO: Muss das Fahrzeug rein elektrisch betrieben werden? Ab 1. 1. 2025 erstzugelassen, Verwendungsbestimmung 25, und nicht ausschließlich rollstuhlgerechte Fahrten. -/
+/-- § 4 Abs 1a, 1b LBO: Muss das Fahrzeug rein elektrisch betrieben werden? Ab 1. 1. 2025 erstzugelassen, Verwendungsbestimmung 25, und keine Fahrten nach Abs 1b. -/
 def elektroPflicht (f : Fahrzeug) : Bool :=
-  f.verwendungsbestimmung25 && Datum.le stichtagElektro f.erstzulassung && !f.nurRollstuhlgerechteFahrten
+  f.verwendungsbestimmung25 && Datum.le stichtagElektro f.erstzulassung && !f.befoerdertMitRollstuhlFahrzeug
 
 /-- Ein Mangel nach § 4 LBO. -/
 inductive Mangel where
@@ -155,7 +159,7 @@ def Fahrzeug.beispiel : Fahrzeug where
   antrieb := .andere
   erstzulassung := ⟨2023, 5, 1⟩
   verwendungsbestimmung25 := true
-  nurRollstuhlgerechteFahrten := false
+  befoerdertMitRollstuhlFahrzeug := false
 
 /-- Befund: Beispiele zu den Mindestmaßen und Türen. -/
 theorem mangel_beispiele :
@@ -167,13 +171,12 @@ theorem mangel_beispiele :
     maengel { Fahrzeug.beispiel with euro6 := false } = [Mangel.abgasklasse] := by
   decide
 
-/-- Befund: Elektropflicht: Ein Taxi mit Erstzulassung am 2. 1. 2025 und Verbrennungsmotor hat den Mangel `Mangel.keinReinerElektroantrieb` (und keine Euro-6-Prüfung); vor dem 1. 1. 2025 oder bei ausschließlich rollstuhlgerechten
-Fahrten nicht; ein Elektrotaxi hat keinen Mangel, auch ohne Euro-6-Angabe. -/
+/-- Befund: Elektropflicht: Ein Taxi mit Erstzulassung am 2. 1. 2025 und Verbrennungsmotor hat den Mangel `Mangel.keinReinerElektroantrieb` (und keine Euro-6-Prüfung); vor dem 1. 1. 2025 oder bei Fahrten nach Abs 1b (Rollstuhlbeförderung) nicht; ein Elektrotaxi hat keinen Mangel, auch ohne Euro-6-Angabe. -/
 theorem mangel_ohne_elektroantrieb :
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 1, 2⟩ } = [Mangel.keinReinerElektroantrieb] ∧
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 1, 2⟩, euro6 := false } = [Mangel.keinReinerElektroantrieb] ∧
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2024, 12, 31⟩ } = [] ∧
-    maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 1, 2⟩, nurRollstuhlgerechteFahrten := true } = [] ∧
+    maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 1, 2⟩, befoerdertMitRollstuhlFahrzeug := true } = [] ∧
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2026, 3, 1⟩, antrieb := .reinElektrisch, euro6 := false } = [] := by
   decide
 
@@ -280,7 +283,7 @@ def befoerderung (art : Fahrtart) (ausschluss : Option Ausschlussgrund) : Befoer
 /-- § 12 Abs 3 Satz 2 LBO: Kann ein Hund ausgeschlossen werden? Ein Hund ohne Maulkorb, ausgenommen Assistenzhunde nach § 39a BBG. -/
 def hundAusschliessbar (maulkorb assistenzhund : Bool) : Bool := !maulkorb && !assistenzhund
 
-/-- Befund: Ein Assistenzhund kann nie wegen fehlenden Maulkorbs ausgeschlossen werden, und nach § 13 Abs 3a GelverkG besteht Beförderungspflicht ohne Maulkorb- und Leinenpflicht. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `hundAusschliessbar`.) Befund: Ein Assistenzhund kann nie wegen fehlenden Maulkorbs ausgeschlossen werden (andere Gründe nach § 12 Abs 2 und Abs 3 Satz 1 bleiben, nicht modelliert), und nach § 13 Abs 3a GelverkG besteht Beförderungspflicht ohne Maulkorb- und Leinenpflicht. -/
 theorem assistenzhund_nie_ausschliessbar (maulkorb : Bool) :
     hundAusschliessbar maulkorb true = false ∧
     Ausuebung.hundebefoerderung true = .befoerderungspflichtOhneMaulkorb := by

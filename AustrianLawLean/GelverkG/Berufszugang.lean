@@ -110,6 +110,7 @@ Abgefragt: `ris.py judikatur "GelverkG §5" --gericht Vwgh --text` (1112 Treffer
 * Die allgemeinen Voraussetzungen der GewO für reglementierte Gewerbe (Entziehung nach §§ 87 bis 91 GewO, Geschäftsführer, Pächter), die Beteiligung der Kammer (§ 5 Abs 1 letzter Satz), die Zuverlässigkeit nach
   Art. 6 Abs. 1 der Verordnung (EG) Nr. 1071/09, die finanzielle Leistungsfähigkeit im Einzelnen (Abs 4: Geschäftsdaten und Mittel durch Verordnung), die Prüfungskommissionen und Prüfungsverordnung
   (Abs 6 und 8), die Befreiung nach § 17 Abs 1 GewO (Abs 7), die Rückstände Zahl und Höhe (`keineRueckstaende` ist ein Parameter).
+* Dass Überprüfungen im Rahmen der Erteilung einer Gemeinschaftslizenz nach Art. 4 der Verordnung (EG) Nr. 1073/09 als Überprüfung der Voraussetzungen gelten (§ 5 Abs 2a Satz 2: das Modell zählt den Termin nur ab der Erteilung der Konzession).
 * Der Verkehrsleiter (§ 6a GelverkG), die Weiterführung nach Abs 4 im Einzelnen (Bescheid nach Abs 5) und die Befreiung nach § 6 Abs 2 (Ermessen: `befreitGegenseitigkeit` ist ein Parameter).
 * Der Wegfall einer Voraussetzung während der Verhältnismäßigkeitsprüfung außerhalb des Abs 3 (siehe Rechtsprechung).
 
@@ -203,7 +204,7 @@ inductive Folge where
 def laufendePruefung (a : Gewerbeart) (l : Lage) : Folge :=
   if fehlend a l = [] then .bestehtFort else .entziehen
 
-/-- Befund: Entziehung und Versagung hängen an derselben Prüfung: Die Konzession ist zu entziehen genau dann, wenn sie nicht erteilt werden dürfte. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `laufendePruefung` und `pruefeErteilung`.) Befund: Entziehung und Versagung hängen an derselben Prüfung: Die Konzession ist zu entziehen genau dann, wenn sie nicht erteilt werden dürfte. -/
 theorem entziehen_gdw_nicht_erteilbar (a : Gewerbeart) (l : Lage) :
     laufendePruefung a l = .entziehen ↔ ∃ f, pruefeErteilung a l = .nichtErteilbar f := by
   unfold laufendePruefung pruefeErteilung
@@ -366,7 +367,7 @@ theorem taxiNachweis_beispiele :
     nachfristZulaessig 12 = true ∧ nachfristZulaessig 13 = false := by
   decide
 
-/-- Nachfrist gibt es nie ohne Zuverlässigkeit: ist die Zuverlässigkeit nicht gegeben, ist die Gewerbeberechtigung zu entziehen. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeTaxiNachweis`.) Nachfrist gibt es nie ohne Zuverlässigkeit: ist die Zuverlässigkeit nicht gegeben, ist die Gewerbeberechtigung zu entziehen. -/
 theorem keine_nachfrist_ohne_zuverlaessigkeit (n : TaxiNachweis) (h : n.zuverlaessig = false) :
     pruefeTaxiNachweis n = .entziehen := by
   simp [pruefeTaxiNachweis, h]

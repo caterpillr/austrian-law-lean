@@ -46,6 +46,8 @@ Rechtsprechung gefunden.
 * **Gästewagen-Kennzeichnung (Abs 5):** Das Modell verlangt alle vier Merkmale (Name, Art des Betriebs, Standort, vollständig sichtbare, lesbare und unverwischbare Schrift); was als
   „vollständig sichtbar“ gilt, ist eine Wertung des Aufrufers.
 * **Fahrgastaufnahme nach Abs 5:** Die Anordnung der Bundesministerin oder des Bundesministers, die die Genehmigung entbehrlich macht, ist ein Parameter; das Modell kennt weder Inhalt noch Gegenseitigkeit.
+* **Verweis in § 11 Abs 2 Satz 3:** „Eine Genehmigung ist jedoch nicht erforderlich, wenn eine anderslautende Anordnung nach Abs. 4 ergangen ist.“ Die Ermächtigung zur Anordnung, dass die Genehmigung entbehrlich ist, steht in Abs 5; Abs 4 betrifft die Ermächtigung nachgeordneter
+  Behörden zur Ausgabe der Genehmigung. Das Modell folgt Abs 5 (Parameter `anordnungNachAbs5`); der Verweis „Abs. 4“ im Wortlaut ist vermutlich ein Verweisfehler: **Lesart**.
 * **Fahrzeugklassen:** Die Klassen M1 bis M3, N1 bis N3 und O1 bis O4 sind die Klassen der Fahrzeugkategorien; ihre Definition steht nicht im GelverkG und wird nicht geprüft.
 
 ## Befunde
@@ -54,8 +56,9 @@ Rechtsprechung gefunden.
   nicht für Personenkraftwagen (M1) und Lastwagen (N1 bis N3).
 * **Mietwagen mit Omnibussen: Platzvergabe nur mit Reisebüro-Berechtigung (`platzvergabe_nur_mit_reisebuero`):** Das Mietwagen-Gewerbe darf Plätze weder einzeln noch in Gruppen vergeben, außer mit der Berechtigung
   eines Reisebüros; die Berechtigung hilft nur dort, wo Plätze vergeben werden.
-* **Assistenzhund: Beförderungspflicht ohne Maulkorb (`assistenzhund_immer_befoerdern`):** Für Hunde, auf deren Begleitung die Person als Assistenzhund angewiesen ist, besteht Beförderungspflicht
-  ohne Maulkorb- und Leinenpflicht, auch wenn eine Landesverordnung anderes vorsieht (siehe `GelverkG.Betriebsordnung`).
+* **Assistenzhund: Beförderungspflicht ohne Maulkorb (`assistenzhund_immer_befoerdern`, Definitionssatz, ausgewiesen):** Für Hunde, auf deren Begleitung die Person als Assistenzhund angewiesen ist, besteht nach § 13 Abs 3a Beförderungspflicht
+  ohne Maulkorb- und Leinenpflicht, „unbeschadet der aufgrund von Abs. 2 und 3 erlassenen Verordnungen“. Das Wort „unbeschadet“ lässt die Verordnungen (hier die Wiener LBO, siehe `GelverkG.Betriebsordnung`) bestehen; ob sie Ausschließungsgründe
+  gegen die Beförderungspflicht durchsetzen können (etwa Sicherheitsbedenken), sagt Abs 3a nicht: Das Modell sagt „besteht“ nur für die Frage des Maulkorbs und der Leine, nicht für jeden Fall.
 * **Ausländische Unternehmer (`grenzverkehr_beispiele`, `kabotage_braucht_genehmigung`):** Ausländische Unternehmer dürfen grenzüberschreitend fahren, wenn sie im Heimatstaat befugt sind und einen der genannten Titel haben;
   neue Fahrgäste im Bundesgebiet dürfen sie auch bei einer Anordnung nach Abs 5 nur mit Genehmigung aufnehmen.
 
@@ -144,7 +147,7 @@ def meldepflichtigeMiete : Fahrzeugklasse → Bool
   | .m2 | .m3 | .o1 | .o2 | .o3 | .o4 => true
   | .m1 | .n1 | .n2 | .n3 => false
 
-/-- Befund: Genau die Busklassen M2 und M3 und die Anhängerklassen O1 bis O4 sind meldepflichtig; ein gemieteter Pkw (M1) oder Lastwagen (N1 bis N3) nicht. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `meldepflichtigeMiete`.) Befund: Genau die Busklassen M2 und M3 und die Anhängerklassen O1 bis O4 sind meldepflichtig; ein gemieteter Pkw (M1) oder Lastwagen (N1 bis N3) nicht. -/
 theorem meldepflichtig_nur_grosse_klassen (k : Fahrzeugklasse) :
     meldepflichtigeMiete k = true ↔ (k = .m2 ∨ k = .m3 ∨ k = .o1 ∨ k = .o2 ∨ k = .o3 ∨ k = .o4) := by
   cases k <;> simp [meldepflichtigeMiete]
@@ -208,7 +211,7 @@ def genehmigungsbedarf (anordnungNachAbs5 neueFahrgaesteImBundesgebiet : Bool) :
   else if anordnungNachAbs5 then .durchAnordnungEntbehrlich
   else .genehmigungNoetig
 
-/-- Befund: Mit neuen Fahrgästen im Bundesgebiet ist die Genehmigung auch bei einer Anordnung nach Abs 5 nötig. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `genehmigungsbedarf`.) Befund: Mit neuen Fahrgästen im Bundesgebiet ist die Genehmigung auch bei einer Anordnung nach Abs 5 nötig. -/
 theorem kabotage_braucht_genehmigung (anordnung : Bool) :
     genehmigungsbedarf anordnung true = .genehmigungJedenfalls := by
   simp [genehmigungsbedarf]
@@ -236,7 +239,7 @@ inductive Hundebefoerderung where
 def hundebefoerderung (aufAssistenzhundAngewiesen : Bool) : Hundebefoerderung :=
   if aufAssistenzhundAngewiesen then .befoerderungspflichtOhneMaulkorb else .durchAbs3aNichtGeregelt
 
-/-- Befund: Für einen Assistenzhund besteht die Pflicht immer; für andere Hunde regelt Abs 3a nichts. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `hundebefoerderung`.) Befund: Für einen Assistenzhund, auf den die Person angewiesen ist, besteht die Pflicht nach Abs 3a (unbeschadet der Verordnungen nach Abs 2 und 3, siehe Dateikopf); für andere Hunde regelt Abs 3a nichts. -/
 theorem assistenzhund_immer_befoerdern :
     hundebefoerderung true = .befoerderungspflichtOhneMaulkorb ∧ hundebefoerderung false = .durchAbs3aNichtGeregelt := by
   decide

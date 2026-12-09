@@ -55,8 +55,9 @@ Weiterbildung nicht hinreichend nachweisen kann.“ Das Modell übernimmt das in
 * **Zwei Stichtage (`mitfuehrpflicht_beispiele`):** Wer die Lenkberechtigung nach dem 9. September 2008 erstmals erhielt, muss den Nachweis sofort mitführen; wer sie früher erhielt, erst ab 10. September 2013.
 * **Qualitätssicherung allein genügt nicht für den Widerruf (`qualitaetssicherung_allein_kein_widerruf`):** Nach dem Rechtssatz darf die Ermächtigung nicht widerrufen werden, wenn nur das Qualitätssicherungssystem nicht
   nachgewiesen wird.
-* **Pause und Ausgleich (`ruhepause_beispiele`, `nachtarbeit_beispiele`):** Ab mehr als neun Stunden Tagesarbeitszeit sind 45 Minuten Pause nötig; in der Nachtzeit (0.00 bis 4.00 Uhr) geleistete Minuten sind durch Ruhezeit
-  im selben Ausmaß binnen 14 Tagen auszugleichen.
+* **Pause und Ausgleich (`ruhepause_beispiele`, `nachtarbeit_beispiele`):** Ab mehr als neun Stunden Tagesarbeitszeit sind 45 Minuten Pause nötig; unter sechs Stunden schreibt § 18d keine Pause vor
+  (`keineVorschriftNachParagraph18d`, nicht „zulässig“). In der Nachtzeit (0.00 bis 4.00 Uhr) geleistete Minuten, auch bei einem Dienst über Mitternacht, sind durch Ruhezeit im selben Ausmaß binnen 14 Tagen
+  auszugleichen; die Tagesgrenze von zehn Stunden gilt nur an Tagen mit Nachtarbeit (an anderen Tagen `keineGrenzeNachParagraph18e`).
 * **Wochenarbeitszeit (`jede_woche_bis_48_stunden_zulaessig`, `zulaessig_hoechstens_60_stunden_je_woche`):** Wer in keiner Woche über 48 Stunden arbeitet, erfüllt den Durchschnitt immer; keine Woche darf über 60 Stunden liegen.
 
 ## Nicht modelliert
@@ -65,7 +66,9 @@ Weiterbildung nicht hinreichend nachweisen kann.“ Das Modell übernimmt das in
   Modell nach Richtlinie (EU) 2022/2561).
 * § 14b (Grundqualifikation, Prüfungskommission), § 14d und § 14e, die Verordnung zur Weiterbildung (Stundenumfang) und die Ermächtigung der Ausbildungsstätten außer dem Widerruf; § 18a (Verkehrsunternehmensregister),
   § 18f (Kontrolle). Die Arbeitszeitgrenzen für angestellte Lenker, Ruhezeiten nach der Verordnung (EG) Nr. 561/2006.
-* Die Wochenrechnung (Montag 0.00 bis Sonntag 24.00 Uhr, § 18b Z 4) wird dem Aufrufer überlassen; die Minutenwerte setzt er ein.
+* Die Wochenrechnung (Montag 0.00 bis Sonntag 24.00 Uhr, § 18b Z 4) wird dem Aufrufer überlassen; die Minutenwerte setzt er ein. Die Minuten der Arbeitszeit setzt der Aufrufer ein (ohne Ruhepausen, § 18b Z 3);
+  ein Dienst dauert höchstens 24 Stunden (Tagesarbeitszeit, § 18b Z 5); die Nachtarbeit zählt am Beginntag und am Folgetag (`nachtarbeitMinuten`).
+* § 14c Abs 1 Satz 2 (Lenker mit Lenkberechtigung vor dem 10. September 2008: Weiterbildung spätestens bis 10. September 2013) und die Pflicht der Ausbildungsstätten zur Bescheinigung (§ 14c Abs 2 Satz 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,7 +127,7 @@ theorem mitfuehrpflicht_beispiele :
     mitfuehrpflicht ⟨.mitgliedstaat, ⟨2008, 9, 10⟩, false⟩ ⟨2010, 1, 1⟩ = true := by
   decide
 
-/-- Eine Ausnahme nach § 14a Abs 3 hebt die Pflicht in jedem Fall auf. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `mitfuehrpflicht`.) Eine Ausnahme nach § 14a Abs 3 hebt die Pflicht in jedem Fall auf. -/
 theorem ausnahme_keine_pflicht (l : Lenker) (am : Datum) (h : l.ausnahmeAbs3 = true) : mitfuehrpflicht l am = false := by
   simp [mitfuehrpflicht, h]
 
@@ -160,17 +163,18 @@ theorem weiterbildung_beispiele :
     pruefeWeiterbildung ⟨2020, 2, 29⟩ none ⟨2025, 2, 28⟩ = .offenBis ⟨2025, 2, 28⟩ := by
   decide
 
-/-- Befund: Mit nachgewiesener Weiterbildung am oder vor dem Prüftag ist die Pflicht nie offen. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeWeiterbildung`.) Befund: Mit nachgewiesener Weiterbildung am oder vor dem Prüftag ist die Pflicht nie offen. -/
 theorem nachweis_erfuellt (a n h : Datum) (hn : Datum.le n h = true) :
     pruefeWeiterbildung a (some n) h = .erfuellt := by
   simp [pruefeWeiterbildung, hn]
 
-/-- § 14c Abs 2 Satz 3 GelverkG nach VwGH Ra 2016/03/0063 (L09): Die Ermächtigung darf nur widerrufen werden, wenn eine Voraussetzung für die Erteilung weggefallen ist; ein nicht hinreichend nachgewiesenes
-Qualitätssicherungssystem allein (`qsNichtNachweisbar`) ist kein Widerrufsgrund. `weitereVoraussetzungFehlt`: eine andere Voraussetzung ist weggefallen. -/
+/-- § 14c Abs 2 Satz 3 GelverkG nach VwGH Ra 2016/03/0063 (L09): Der Widerruf der Ermächtigung ist nur zulässig, wenn eine Voraussetzung für die Erteilung weggefallen ist; ein nicht hinreichend nachgewiesenes
+Qualitätssicherungssystem allein (`qsNichtNachweisbar`) ist kein Widerrufsgrund. `weitereVoraussetzungFehlt`: eine andere Voraussetzung ist weggefallen. Das Gesetz sagt mehr als „zulässig“: Die Ermächtigung „ist zu widerrufen“,
+wenn die Voraussetzungen nicht mehr gegeben sind; das Modell gibt nur die notwendige Bedingung (`true` heißt: Widerruf nicht ausgeschlossen, nicht: Widerruf geboten). -/
 def widerrufZulaessig (weitereVoraussetzungFehlt _qsNichtNachweisbar : Bool) : Bool :=
   weitereVoraussetzungFehlt
 
-/-- Befund: Fehlt nur der Nachweis des Qualitätssicherungssystems, darf nicht widerrufen werden; fehlt eine andere Voraussetzung, darf widerrufen werden. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `widerrufZulaessig`.) Befund: Fehlt nur der Nachweis des Qualitätssicherungssystems, darf nicht widerrufen werden; fehlt eine andere Voraussetzung, ist der Widerruf nicht ausgeschlossen (das Gesetz gebietet ihn). -/
 theorem qualitaetssicherung_allein_kein_widerruf :
     widerrufZulaessig false true = false ∧ widerrufZulaessig true false = true ∧ widerrufZulaessig true true = true := by
   decide
@@ -184,7 +188,7 @@ def stunde : Nat := 60
 def wochenarbeitszeitZulaessig (wochen : List Nat) : Bool :=
   wochen.all (fun w => decide (w ≤ 60 * stunde)) && decide (wochen.sum ≤ 48 * stunde * wochen.length)
 
-/-- Befund: Zulässig heißt: keine Woche über 60 Stunden. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `wochenarbeitszeitZulaessig`.) Befund: Zulässig heißt: keine Woche über 60 Stunden. -/
 theorem zulaessig_hoechstens_60_stunden_je_woche (wochen : List Nat) (h : wochenarbeitszeitZulaessig wochen = true) (w : Nat) (hw : w ∈ wochen) :
     w ≤ 60 * stunde := by
   unfold wochenarbeitszeitZulaessig at h
@@ -227,6 +231,8 @@ def mindestRuhepause (tagesarbeitszeit : Nat) : Nat :=
 inductive Ruhepause where
   /-- Die Pause entspricht § 18d. -/
   | zulaessig
+  /-- Die Tagesarbeitszeit ist kürzer als sechs Stunden: § 18d schreibt keine Pause vor (von § 18d nicht geregelt, also nicht etwa „erlaubt“ oder „entbehrlich“). -/
+  | keineVorschriftNachParagraph18d
   /-- Die Summe der Pausenteile ist kürzer als die Mindestdauer. -/
   | zuKurz
   /-- Bei geteilter Pause ist ein Teil kürzer als 15 Minuten (Abs 2). -/
@@ -237,13 +243,13 @@ inductive Ruhepause where
 
 /-- § 18d GelverkG: Prüft die Ruhepausen eines Tages. `teile`: Dauer der Pausenteile in Minuten; `beginnErsterTeil`: Minuten seit Arbeitsbeginn bis zum Beginn des ersten Teils. -/
 def pruefeRuhepause (tagesarbeitszeit : Nat) (teile : List Nat) (beginnErsterTeil : Nat) : Ruhepause :=
-  if mindestRuhepause tagesarbeitszeit = 0 then .zulaessig
+  if mindestRuhepause tagesarbeitszeit = 0 then .keineVorschriftNachParagraph18d
   else if teile.sum < mindestRuhepause tagesarbeitszeit then .zuKurz
   else if 2 ≤ teile.length ∧ ¬ teile.all (fun t => decide (15 ≤ t)) then .teilKuerzerAls15Minuten
   else if 6 * stunde < beginnErsterTeil then .zuSpaet
   else .zulaessig
 
-/-- Beispiele: 9 Stunden 30 Minuten Arbeit brauchen 45 Minuten Pause; 9 Stunden genau 30; 5 Stunden 59 Minuten keine; geteilt 20 + 25 Minuten nach 5 Stunden zulässig, 10 + 35 Minuten wegen des kurzen Teils nicht; Beginn nach 6 Stunden
+/-- Beispiele: 9 Stunden 30 Minuten Arbeit brauchen 45 Minuten Pause; 9 Stunden genau 30; 5 Stunden 59 Minuten keine Vorschrift; geteilt 20 + 25 Minuten nach 5 Stunden zulässig, 10 + 35 Minuten wegen des kurzen Teils nicht; Beginn nach 6 Stunden
 1 Minute zu spät. -/
 theorem ruhepause_beispiele :
     mindestRuhepause (9 * 60 + 30) = 45 ∧ mindestRuhepause (9 * 60) = 30 ∧ mindestRuhepause (6 * 60) = 30 ∧ mindestRuhepause (5 * 60 + 59) = 0 ∧
@@ -251,23 +257,39 @@ theorem ruhepause_beispiele :
     pruefeRuhepause (9 * 60 + 30) [10, 35] (5 * 60) = .teilKuerzerAls15Minuten ∧
     pruefeRuhepause (9 * 60 + 30) [40] (5 * 60) = .zuKurz ∧
     pruefeRuhepause (9 * 60 + 30) [45] (6 * 60 + 1) = .zuSpaet ∧
-    pruefeRuhepause (5 * 60) [] 0 = .zulaessig := by
+    pruefeRuhepause (5 * 60) [] 0 = .keineVorschriftNachParagraph18d := by
   decide
 
-/-- Befund: Wird die Pause ungeteilt in einem Stück genommen und reicht sie, ist die Prüfung nur noch eine Frage des Beginns. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeRuhepause`.) Befund: Wird die Pause ungeteilt in einem Stück genommen und reicht sie, ist die Prüfung nur noch eine Frage des Beginns. -/
 theorem ungeteilte_pause_nur_beginn (t : Nat) (p b : Nat) (hm : mindestRuhepause t ≠ 0) (hp : mindestRuhepause t ≤ p) :
     pruefeRuhepause t [p] b = (if 6 * stunde < b then .zuSpaet else .zulaessig) := by
   unfold pruefeRuhepause
   have h1 : ¬ (p < mindestRuhepause t) := by omega
   simp [hm, h1]
 
-/-- § 18b Z 6, 7 GelverkG: Minuten der Arbeit zwischen `beginn` und `ende` (Minuten seit 0.00 Uhr desselben Tages), die in die Nachtzeit (0.00 bis 4.00 Uhr) fallen. -/
-def nachtarbeitMinuten (beginn ende : Nat) : Nat :=
-  if beginn < 4 * stunde then (min ende (4 * stunde)) - beginn else 0
+/-- Minuten, die das Intervall von `a` bis `b` mit dem Intervall von `c` bis `d` gemeinsam hat (Minuten seit 0.00 Uhr des Tages, an dem der Dienst beginnt). -/
+def ueberlappung (a b c d : Nat) : Nat := min b d - max a c
 
-/-- § 18e Abs 1 GelverkG: Die Tagesarbeitszeit (Minuten) darf an Tagen mit Nachtarbeit zehn Stunden nicht überschreiten; für Tage ohne Nachtarbeit enthält § 18e keine Grenze (nicht geregelt, daher zulässig). -/
-def tagesarbeitszeitZulaessig (nachtarbeitMin tagesarbeitszeit : Nat) : Bool :=
-  decide (nachtarbeitMin = 0) || decide (tagesarbeitszeit ≤ 10 * stunde)
+/-- § 18b Z 6, 7 GelverkG: Minuten der Arbeit von `beginn` bis `ende` (Minuten seit 0.00 Uhr des Tages, an dem der Dienst beginnt; ein Dienst über Mitternacht hat `ende` über 1 440), die in die
+    Nachtzeit (0.00 bis 4.00 Uhr des Beginntags und des Folgetags) fallen. Der Dienst dauert höchstens 24 Stunden (Tagesarbeitszeit, § 18b Z 5). -/
+def nachtarbeitMinuten (beginn ende : Nat) : Nat :=
+  ueberlappung beginn ende 0 (4 * stunde) + ueberlappung beginn ende (24 * stunde) (28 * stunde)
+
+/-- Ergebnis der Prüfung nach § 18e Abs 1. -/
+inductive Tagesgrenze where
+  /-- Es wurde Nachtarbeit geleistet und die Tagesarbeitszeit beträgt höchstens zehn Stunden. -/
+  | eingehalten
+  /-- Es wurde Nachtarbeit geleistet und die Tagesarbeitszeit überschreitet zehn Stunden. -/
+  | ueberschritten
+  /-- Kein Tag mit Nachtarbeit: § 18e Abs 1 enthält keine Grenze (von § 18e nicht geregelt, nicht „zulässig“; andere Vorschriften sind nicht modelliert). -/
+  | keineGrenzeNachParagraph18e
+  deriving DecidableEq, Repr
+
+/-- § 18e Abs 1 GelverkG: Die Tagesarbeitszeit (Minuten) darf an Tagen mit Nachtarbeit zehn Stunden nicht überschreiten; für Tage ohne Nachtarbeit enthält § 18e keine Grenze. -/
+def pruefeTagesarbeitszeit (nachtarbeitMin tagesarbeitszeit : Nat) : Tagesgrenze :=
+  if nachtarbeitMin = 0 then .keineGrenzeNachParagraph18e
+  else if tagesarbeitszeit ≤ 10 * stunde then .eingehalten
+  else .ueberschritten
 
 /-- § 18e Abs 2 GelverkG: Spätester Tag für den Ausgleich der Nachtarbeit vom Tag `tag` (Lesart: 14 Tage nach dem Tag der Nachtarbeit). -/
 def ausgleichSpaetestens (tag : Datum) : Datum := tag.plusTage 14
@@ -277,22 +299,23 @@ def ausgleichGenuegt (nachtarbeitMin verlaengerungMin : Nat) (tag erledigtAm : D
   decide (nachtarbeitMin ≤ verlaengerungMin) && Datum.le erledigtAm (ausgleichSpaetestens tag)
 
 set_option maxRecDepth 20000 in
-/-- Beispiele: Dienst von 2.00 bis 11.00 Uhr: 120 Minuten Nachtarbeit, 9 Stunden Arbeitszeit, zulässig; 2.00 bis 13.30 Uhr (11 Stunden 30): unzulässig; Dienst ab 4.00 Uhr: keine Nachtarbeit. Nachtarbeit am 3. 11. 2026: Ausgleich
-bis 17. 11. 2026; 120 Minuten Ruhezeit am 17. 11. genügen, 100 Minuten nicht, am 18. 11. zu spät. -/
+/-- Beispiele: Dienst von 2.00 bis 11.00 Uhr: 120 Minuten Nachtarbeit, 9 Stunden Arbeitszeit, eingehalten; 2.00 bis 13.30 Uhr (11 Stunden 30): überschritten; Dienst ab 4.00 Uhr: keine Nachtarbeit, keine Grenze
+nach § 18e. Dienst über Mitternacht von 22.00 bis 3.00 Uhr des Folgetags: 180 Minuten Nachtarbeit; von 20.00 bis 2.00 Uhr: 120. Nachtarbeit am 3. 11. 2026: Ausgleich bis 17. 11. 2026; 120 Minuten Ruhezeit am
+17. 11. genügen, 100 Minuten nicht, am 18. 11. zu spät. -/
 theorem nachtarbeit_beispiele :
     nachtarbeitMinuten (2 * 60) (11 * 60) = 120 ∧ nachtarbeitMinuten (4 * 60) (11 * 60) = 0 ∧ nachtarbeitMinuten (0) (2 * 60) = 120 ∧
-    tagesarbeitszeitZulaessig 120 (9 * 60) = true ∧ tagesarbeitszeitZulaessig 120 (11 * 60 + 30) = false ∧ tagesarbeitszeitZulaessig 0 (11 * 60 + 30) = true ∧
+    nachtarbeitMinuten (22 * 60) (27 * 60) = 180 ∧ nachtarbeitMinuten (20 * 60) (26 * 60) = 120 ∧
+    pruefeTagesarbeitszeit 120 (9 * 60) = .eingehalten ∧ pruefeTagesarbeitszeit 120 (11 * 60 + 30) = .ueberschritten ∧
+    pruefeTagesarbeitszeit 0 (11 * 60 + 30) = .keineGrenzeNachParagraph18e ∧
     ausgleichSpaetestens ⟨2026, 11, 3⟩ = ⟨2026, 11, 17⟩ ∧
     ausgleichGenuegt 120 120 ⟨2026, 11, 3⟩ ⟨2026, 11, 17⟩ = true ∧ ausgleichGenuegt 120 100 ⟨2026, 11, 3⟩ ⟨2026, 11, 17⟩ = false ∧
     ausgleichGenuegt 120 120 ⟨2026, 11, 3⟩ ⟨2026, 11, 18⟩ = false := by
   decide
 
-/-- Befund: Die Nachtarbeit eines Dienstes ist nie länger als die Nachtzeit (vier Stunden) und nie länger als der Dienst. -/
-theorem nachtarbeit_hoechstens_nachtzeit (b e : Nat) : nachtarbeitMinuten b e ≤ 4 * stunde ∧ nachtarbeitMinuten b e ≤ e := by
-  unfold nachtarbeitMinuten stunde
-  by_cases h : b < 4 * 60
-  · simp only [h, ite_true]
-    omega
-  · simp [h]
+/-- Befund: Die Nachtarbeit eines Dienstes von höchstens 24 Stunden (Beginn am Beginntag, `ende ≤ beginn + 24 Stunden`) ist nie länger als die Nachtzeit (vier Stunden) und nie länger als der Dienst. -/
+theorem nachtarbeit_hoechstens_nachtzeit (b e : Nat) (hb : b < 24 * stunde) (he : e ≤ b + 24 * stunde) :
+    nachtarbeitMinuten b e ≤ 4 * stunde ∧ nachtarbeitMinuten b e ≤ e - b := by
+  unfold nachtarbeitMinuten ueberlappung stunde at *
+  omega
 
 end AustrianLawLean.GelverkG.Lenker

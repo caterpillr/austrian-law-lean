@@ -30,7 +30,7 @@ Zitate:
   Voraussetzung des Art. 4 Abs. 3 Satz 2 der Verordnung (EG) Nr. 1370/2007 jedoch auch auf höchstens fünfzehn Jahre erteilt.“ „Eine ohne nähere Bestimmung erteilte Konzession gilt für den Betrieb während des ganzen Jahres.“
 * **§ 18 Abs 1 KflG:** „Im Konzessionsbescheid hat die Aufsichtsbehörde eine angemessene Frist für die Aufnahme des Betriebes festzusetzen; wird der Betrieb bis zum Ablauf dieser Frist nicht im vollen Umfang der Konzession
   aufgenommen und vermag der Konzessionsinhaber nicht nachzuweisen, daß ihn an dieser Verzögerung kein Verschulden trifft, so kann die Aufsichtsbehörde die Konzession widerrufen. Andernfalls ist die Frist angemessen zu erstrecken.“
-* **§ 25 KflG:** „Außer bei Entzug der Zulassung zum Beruf des Personenkraftverkehrsunternehmers (§ 8 Abs. 3) kann die Aufsichtsbehörde die Berechtigung zum Betrieb einer Kraftfahrlinie auch dann widerrufen, wenn der
+* **§ 25 KflG (Satz 1):** „Außer bei Entzug der Zulassung zum Beruf des Personenkraftverkehrsunternehmers (§ 8 Abs. 3) kann die Aufsichtsbehörde die Berechtigung zum Betrieb einer Kraftfahrlinie auch dann widerrufen, wenn der
   Inhaber der Berechtigung den Bestimmungen des § 20 Abs. 1 wiederholt trotz mindestens zweimaliger schriftlicher Verwarnung zuwiderhandelt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -49,7 +49,8 @@ Abgefragt: `ris.py judikatur "KflG 1999 §7"` (80 Treffer, die ersten zehn geseh
 ## Annahmen (Lesart)
 
 * **Monate der Antragsfrist (§ 2 Abs 5):** Das Gesetz sagt nicht, wie die Monate gezählt werden. Das Modell zählt wie § 32 Abs 2 AVG (`Datum.plusMonate` mit Klemmregel am Monatsende) vorwärts vom Antragstag: Der Antrag ist
-  rechtzeitig, wenn Antragstag plus sechs Monate nicht nach dem Beginn und Antragstag plus zwölf Monate nicht vor dem Beginn liegt; § 32 AVG gilt für diese Frist nicht unmittelbar: **Lesart**, nicht entschieden.
+  rechtzeitig, wenn Antragstag plus sechs Monate nicht nach dem Beginn und Antragstag plus zwölf Monate nicht vor dem Beginn liegt; § 32 AVG gilt für diese Frist nicht unmittelbar: **Lesart**, nicht entschieden. Am Monatsende kann die Klemmregel die Grenzen verschieben (Beispiel: Antrag am 30. 8. 2027, Beginn 29. 2. 2028: „30. 8. plus sechs Monate“ wäre der 30. 2., die Klemmregel macht daraus den 29. 2. 2028; der Antrag gilt als rechtzeitig. Zählt man dagegen zurück vom Beginn,
+  kann dieselbe Konstellation anders ausgehen): Lesart.
 * **Letzter Tag der Konzession (§ 15):** Eine Konzession für `n` Jahre ab dem Beginn gilt bis zum Tag vor dem `n`-ten Jahrestag des Beginns: **Lesart**.
 * **Verkürzung (§ 15 Abs 1 Satz 2):** Eine Verkürzung gegenüber der beantragten Dauer ist nur zulässig, wenn ein Grund nach lit a oder b vorliegt und (nach dem Rechtssatz) begründet ist. Ob eine Verkürzung auch bei Anträgen auf
   weniger als die Höchstdauer an diese Gründe gebunden ist, sagt das Gesetz nicht; das Modell prüft nur, wenn die erteilte Dauer unter der beantragten liegt.
@@ -122,7 +123,7 @@ theorem antragsfrist_beispiele :
     pruefeAntragsfrist false ⟨2027, 12, 1⟩ ⟨2028, 1, 1⟩ false = .keineFrist := by
   decide
 
-/-- Befund: Ohne die Ausnahme des Abs 5 gibt es nie den Ausgang „keine Frist“. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeAntragsfrist`.) Befund: Ohne die Ausnahme des Abs 5 gibt es nie den Ausgang „keine Frist“. -/
 theorem fristpflichtig_nie_keineFrist (a b : Datum) (u : Bool) : pruefeAntragsfrist true a b u ≠ .keineFrist := by
   unfold pruefeAntragsfrist
   by_cases h1 : Datum.lt b (a.plusMonate 6) = true <;> by_cases h2 : Datum.lt (a.plusMonate 12) b = true <;> by_cases h3 : u = true <;> simp [h1, h2, h3]
@@ -276,7 +277,7 @@ def Antrag.vollstaendig : Antrag where
   verbesserungsfristMonate := 6
   sonstigerGrund := false
 
-/-- Befund: Ein vollständiger Antrag ist zu erteilen, in beiden Verfahrensarten. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet die Erteilungsprüfung.) Befund: Ein vollständiger Antrag ist zu erteilen, in beiden Verfahrensarten. -/
 theorem vollstaendiger_antrag_zu_erteilen :
     erteilung .konzession Antrag.vollstaendig = .zuErteilen ∧ erteilung .genehmigung Antrag.vollstaendig = .zuErteilen := by
   decide
@@ -360,7 +361,7 @@ theorem dauer_beispiele :
     letzterTag ⟨2028, 3, 1⟩ 10 = ⟨2038, 2, 28⟩ ∧ betriebsmonate none = 12 ∧ betriebsmonate (some 7) = 7 := by
   decide
 
-/-- Befund: Mit einer Dauer über der Höchstdauer ist die Erteilung nie zulässig. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pruefeDauer`.) Befund: Mit einer Dauer über der Höchstdauer ist die Erteilung nie zulässig. -/
 theorem ueber_hoechstdauer_nie_zulaessig (h b e : Nat) (k : Option Kuerzung) (hh : h < e) : pruefeDauer h b e k = .ueberHoechstdauer := by
   simp [pruefeDauer, hh]
 
@@ -397,7 +398,7 @@ Zuwiderhandlung nach der zweiten Verwarnung). -/
 def widerrufMoeglich (verwarnungen : List Verwarnung) (zuwiderhandlungenNachZweiterVerwarnung : Nat) : Bool :=
   decide (2 ≤ (verwarnungen.filter Verwarnung.zaehlt).length) && decide (1 ≤ zuwiderhandlungenNachZweiterVerwarnung)
 
-/-- Befund: Die Verwarnung muss nicht als Bescheid ergehen: Zwei schriftliche Verwarnungen ohne Bescheid genügen; eine mündliche zählt nicht. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `verwarnungZaehlt`.) Befund: Die Verwarnung muss nicht als Bescheid ergehen: Zwei schriftliche Verwarnungen ohne Bescheid genügen; eine mündliche zählt nicht. -/
 theorem bescheid_nicht_noetig :
     widerrufMoeglich [⟨true, false⟩, ⟨true, false⟩] 1 = true ∧
     widerrufMoeglich [⟨true, false⟩, ⟨false, false⟩] 1 = false ∧
