@@ -28,11 +28,7 @@ der Zeilen dieser Liste**, nicht eine amtliche Zählung. Dabei zählt jede Zeile
 (etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte Landesrecht im RIS sie regelt, in einer eigenen Zeile. Die
 Liste ist auch nicht vollständig: Aufgenommen ist, was für diese Seite im RIS als geltendes Landesrecht (und für Linz als
 Gemeinderecht) gelesen wurde; Abgaben, die eine Gemeinde allein durch Verordnung und ohne Landesgesetz regelt, sind nur beispielhaft
-erfasst (Linz), und was in einem Land nicht gefunden wurde, fehlt. Namentlich fehlen, obwohl das FAG 2024 sie in § 16 Abs 1 nennt und
-das Landesrecht im RIS dazu Gesetze oder Verordnungen enthält: die **Jagd- und Fischereiabgaben** (Z 7; aufgenommen ist nur die
-Fischerkartenabgabe Niederösterreichs), die **Wohnbauförderungsbeitrags-Tarife** (Z 3; aufgenommen ist nur das Burgenland) und die
-**Mautabgaben** für Höhenstraßen (Z 8; Tirol). Zu den Abgaben von freiwilligen Feilbietungen (Z 13) und den Eingabengebühren im Vergabe-Nachprüfungsverfahren (Z 18) wurde kein
-Landesgesetz gelesen. Kammerumlagen und Beiträge gibt es in jeder Kammer in eigener Form.
+erfasst (Linz), und was in einem Land nicht gefunden wurde, fehlt. Namentlich fehlen, obwohl das FAG 2024 sie in § 16 Abs 1 nennt: die **Mautabgaben** für Höhenstraßen (Z 8). Jagd- und Fischereiabgaben (Z 7) und die Wohnbauförderungsbeiträge (Z 3) sind für die Länder aufgenommen, deren Landesrecht im RIS sie regelt. Zu den Abgaben von freiwilligen Feilbietungen (Z 13) und den Eingabengebühren im Vergabe-Nachprüfungsverfahren (Z 18) wurde kein Landesgesetz gelesen. Kammerumlagen und Beiträge gibt es in jeder Kammer in eigener Form.
 
 ## Wie die Liste aufgebaut ist
 
