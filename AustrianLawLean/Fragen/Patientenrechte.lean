@@ -1,0 +1,66 @@
+import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.KAKuG.Kostenbeitrag
+import AustrianLawLean.GuKG.Kompetenz
+
+/-!
+# Fragen: Patientenrechte, Ärztinnen und Ärzte, Pflege
+
+Beispielfragen an die Module von AP 134 (Ärztegesetz 1998, Krankenanstalten- und Kuranstaltengesetz, Gesundheits- und Krankenpflegegesetz).
+Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Patientenrechte
+
+/-! ## Patientenrechte: Krankengeschichte, Behandlung, Verschwiegenheit -/
+
+open AerzteG.Dokumentation in
+/-- **Frage:** Ich bin Patientin und will eine Kopie meiner Krankengeschichte. Muss ich dafür zahlen?
+    **Antwort:** Nein, jedenfalls nicht für die erste Kopie: Auf Verlangen ist mir eine erste Kopie der Dokumentation unentgeltlich zur
+    Verfügung zu stellen (§ 51 Abs 1 ÄrzteG). Für weitere Abschriften darf die Ärztin Kostenersatz verlangen (Lesart des Satzes „eine erste Kopie“). -/
+theorem frage_kopie_krankengeschichte :
+    kopieEntgelt 1 = .unentgeltlich ∧ kopieEntgelt 2 = .kostenersatz := by
+  decide
+
+open AerzteG.Heilbehandlung in
+/-- **Frage:** Eine Operation, die nicht dringend war, wurde ohne meine Aufklärung und Zustimmung durchgeführt. Ist das strafbar?
+    **Antwort:** Ja, als eigenmächtige Heilbehandlung (§ 110 Abs 1 StGB; bis zu sechs Monate Freiheitsstrafe oder 360 Tagessätze),
+    aber nur dann verfolgt, wenn ich es verlange (Abs 3). Ohne wirksame Einwilligung entfällt die Strafbarkeit nur bei (vermeintlicher)
+    Gefahr im Verzug (Abs 2), die hier nicht vorlag. -/
+theorem frage_operation_ohne_aufklaerung :
+    pruefung { einwilligungErklaert := false, aufgeklaert := false, annahmeGefahrImVerzug := false, gefahrBestanden := false,
+               haetteIrrtumErkennenKoennen := false } = .eigenmaechtig ∧
+    verfolgbar .eigenmaechtig true = true ∧ verfolgbar .eigenmaechtig false = false := by
+  decide
+
+open AerzteG.Verschwiegenheit in
+/-- **Frage:** Ich bin Ärztin und vermute, dass ein Kind von seinen Eltern misshandelt wird. Muss ich Anzeige erstatten?
+    **Antwort:** Ja, grundsätzlich: Bei begründetem Verdacht, dass eine minderjährige Person misshandelt, gequält, vernachlässigt oder
+    sexuell missbraucht wird, besteht Anzeigepflicht (§ 54 Abs 4 Z 2 ÄrzteG). Sie entfällt oder kann unterbleiben nur bei den Ausnahmen der Abs 5 und 6, etwa wenn der
+    Verdacht gegen Angehörige geht, das Wohl des Kindes es erfordert und die Jugendhilfe verständigt wird. -/
+theorem frage_kindesmisshandlung_anzeige :
+    anzeige (ohneAusnahme (some .kinderJugendliche)) = .pflicht ∧ anzeige kindAngehoerige = .kannUnterbleibenAbs6 := by
+  decide
+
+/-! ## Krankenanstalt und Pflege -/
+
+open KAKuG.Kostenbeitrag in
+/-- **Frage:** Ich bin Erwachsene, sozialversichert und liege 10 Tage in einem Wiener Fondsspital in der allgemeinen Gebührenklasse. Muss ich dafür zahlen?
+    **Antwort:** Ja, ein Kostenbeitrag fällt an, im Modell 15,59 Euro je Verpflegstag (13,41 Kostenbeitrag, 1,45 Fondsbeitrag, 0,73 Entschädigungsbeitrag
+    nach § 46a Wr. KAG und der Kostenbeitragsverordnung), also 155,90 Euro für 10 Tage. Eingehoben werden höchstens 28 Tage im Kalenderjahr
+    (§ 27a Abs 5 KAKuG); Kinder unter 18 zahlen nichts. -/
+theorem frage_wien_kostenbeitrag :
+    wienTagessatz wien erwachsene = 1559 ∧ betrag 1559 10 0 = 15590 := by
+  decide
+
+open GuKG.Kompetenz in
+/-- **Frage:** Darf eine diplomierte Pflegeperson im Spital ohne ärztliche Anordnung eine Infusion anhängen?
+    **Antwort:** Nein, eine medizinische Therapie wie eine Infusion darf nur nach ärztlicher Anordnung durchgeführt werden (§ 15 GuKG), im Einzelfall
+    schriftlich oder, bei standardisierter Diagnostik, generell; ohne Anordnung ist sie nicht zulässig. Bei Anordnung im Einzelfall darf sie die Pflegeperson
+    durchführen, sofern die Maßnahme im Berufsbild liegt (Befund des Modells). -/
+theorem frage_infusion_ohne_anordnung :
+    zulaessigkeit { infusion with anordnung := .keine } = .anordnungFehlt ∧ zulaessigkeit infusion = .nachAnordnung := by
+  decide
+
+end AustrianLawLean.Fragen.Patientenrechte

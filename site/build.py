@@ -159,7 +159,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "EheG KBGG FLAG PatVG OTPG NAeG UVG VKG AussStrG ErbStG",
+    1: "EheG KBGG FLAG PatVG OTPG NAeG UVG VKG AussStrG ErbStG AerzteG KAKuG GuKG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG StudFG UG HSG UrlG SHGG WMG SOHAG NOeKGG "
        "WrJSchG BgldJSchG WFBG BDG",
@@ -783,7 +783,7 @@ FRAGEN_GRUPPE = {
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     # AustrianLawLean/Fragen/<Datei>.lean
     "Dienstrecht": 2, "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5,
-    "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
+    "Patientenrechte": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3,
     "Nachbarn": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3,
 }
@@ -1100,6 +1100,18 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
 """
 
 
+def umfang_karte_block() -> str:
+    """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
+    (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
+    if not (ROOT / "site" / "umfang.json").exists():
+        return "<p><em>Die Zählung (site/umfang.json) fehlt noch.</em></p>"
+    sys.path.insert(0, str(ROOT / "tools"))
+    import umfang_karte
+    umfang = json.loads((ROOT / "site" / "umfang.json").read_text(encoding="utf-8"))
+    stand = json.loads((ROOT / "stand.json").read_text(encoding="utf-8"))
+    return umfang_karte.interaktiv(umfang, stand)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("ausgabe", type=Path)
@@ -1123,6 +1135,8 @@ def main() -> None:
     (aus / "style.css").write_text((ROOT / "site" / "style.css").read_text(encoding="utf-8") + highlight_css(),
                                    encoding="utf-8")
     shutil.copy(ROOT / "stand.json", aus / "stand.json")
+    if (ROOT / "site" / "umfang.svg").exists():
+        shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -1160,6 +1174,8 @@ def main() -> None:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
         body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
+        if "<!-- UMFANG_KARTE -->" in body:
+            body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
         (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
     # Eigene Unterseiten pro Fall und pro Prüfung

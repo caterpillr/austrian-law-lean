@@ -838,3 +838,15 @@ import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.Verwendung
 import AustrianLawLean.Faelle.Dienstrecht
 import AustrianLawLean.Fragen.Dienstrecht
+import AustrianLawLean.AerzteG.Berufsberechtigung
+import AustrianLawLean.AerzteG.Berufspflichten
+import AustrianLawLean.AerzteG.Dokumentation
+import AustrianLawLean.AerzteG.Heilbehandlung
+import AustrianLawLean.AerzteG.Verschwiegenheit
+import AustrianLawLean.Faelle.Behandlung
+import AustrianLawLean.Fragen.Patientenrechte
+import AustrianLawLean.GuKG.Kompetenz
+import AustrianLawLean.GuKG.Pflichten
+import AustrianLawLean.KAKuG.Aufnahme
+import AustrianLawLean.KAKuG.Kostenbeitrag
+import AustrianLawLean.KAKuG.Krankengeschichte

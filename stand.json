@@ -30861,6 +30861,352 @@
         "AustrianLawLean/BDG/Disziplinar.lean"
       ],
       "notiz": "Disziplinarstrafen gegen Beamte des Ruhestandes"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40260657",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1: Erfordernisse für die Ausübung des ärztlichen Berufes"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260674",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1: Erfordernisse für die selbständige Berufsausübung, Eintragung in die Ärzteliste"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40279703",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Eintragung und Ausübung; Nachweis frisch"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40279712",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Abs 1 Z 3: Erlöschen nach länger als sechs Monaten Einstellung (Lesart der Zählung)"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12142686",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Heilbehandlung.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Erste Hilfe bei drohender Lebensgefahr"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40279709",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufspflichten.lean",
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Abs 2c, 3 bis 5: Übertragung ärztlicher Tätigkeiten, Studierende, Meldung"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40279710",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Dokumentation.lean",
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Pflichten.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Dokumentation: erste Kopie unentgeltlich, Aufbewahrung zehn Jahre"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40217871",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Verschwiegenheit.lean",
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Pflichten.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Verschwiegenheit, Ausnahmen, Anzeigepflicht bei Verdacht (Abs 4 bis 6)"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12029653",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Heilbehandlung.lean",
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean"
+      ],
+      "notiz": "Eigenmächtige Heilbehandlung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40203839",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Wartezeiten (Sonderfächer, elektive Operationen)"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40134463",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Aufnahme"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40211928",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ],
+      "notiz": "Entlassung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40271164",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Krankengeschichte, Pflichtinhalt"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40203841",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ],
+      "notiz": "Aufbewahrung der Krankengeschichte, Geheimhaltung"
+    },
+    {
+      "kurz": "KAKuG",
+      "gesetzesnummer": "10010285",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40190593",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Kostenbeitrag je Verpflegstag, höchstens 28 Tage; Lesart: 0,73 Euro je Verpflegstag"
+    },
+    {
+      "kurz": "Wr. KAG 1987",
+      "gesetzesnummer": "20000282",
+      "art": "§",
+      "nummer": "46a",
+      "dokumentnummer": "LWI40012480",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Kostenbeitrag in Wien, ermäßigter Beitrag",
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. Kostenbeitragsverordnung",
+      "gesetzesnummer": "20000739",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40017893",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Beträge 13,41 und 9,90 Euro (LGBl. Nr. 71/2025)",
+      "land": "Wien"
+    },
+    {
+      "kurz": "Wr. Kostenbeitragsverordnung",
+      "gesetzesnummer": "20000739",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017894",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Beträge: Fassung ab 1. Jänner 2026",
+      "land": "Wien"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40264584",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Dokumentation, Aufbewahrung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40217991",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Verschwiegenheit"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40217992",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Anzeigepflicht bei Verdacht"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40264586",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Kompetenzbereich (Kern, medizinische Diagnostik und Therapie, multiprofessionell)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40185023",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Kernkompetenz; Vergleich mit der Fassung bis 1. August 2016 (NOR40113498)",
+      "historisch": [
+        "NOR40113498"
+      ]
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40264587",
+      "dateien": [
+        "AustrianLawLean/Faelle/Behandlung.lean",
+        "AustrianLawLean/Fragen/Patientenrechte.lean",
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Medizinische Diagnostik und Therapie nach ärztlicher Anordnung, Delegierbarkeit"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40185026",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Multiprofessionelle Versorgung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40244593",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Berufsberechtigung, Eintragung"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40185031",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ],
+      "notiz": "Abs 2: Überlassung (Lesart der Basis der 15 v.H.)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40264600",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Fortbildung: 60 Stunden in fünf Jahren (Lesart)"
+    },
+    {
+      "kurz": "GuKG",
+      "gesetzesnummer": "10011026",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40185050",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
+      ],
+      "notiz": "Pflegeassistenz: Ausbildung in Stunden und Jahren"
     }
   ],
   "judikatur": [
@@ -36223,6 +36569,94 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Berufspflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Dokumentation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ÄrzteG 1998 §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Verschwiegenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §110",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AerzteG/Heilbehandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Aufnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Krankengeschichte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KAKuG §27a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GuKG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GuKG/Kompetenz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GuKG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GuKG/Pflichten.lean"
       ]
     }
   ],

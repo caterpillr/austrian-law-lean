@@ -1,0 +1,341 @@
+import AustrianLawLean.AerzteG.Berufspflichten
+
+/-!
+# Gehobener Dienst für Gesundheits- und Krankenpflege: Kompetenzbereich und Berufsberechtigung (§§ 13 bis 16, 27, 35 GuKG)
+
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Gesundheits- und Krankenpflegegesetz (GuKG,
+Gesetzesnummer 10011026): § 13 (`NOR40264586`), § 14 (`NOR40185023`), § 15 (`NOR40264587`), § 16 (`NOR40185026`), § 27
+(`NOR40244593`), § 35 (`NOR40185031`). Zum Vergleich die frühere Fassung des § 14 (bis 1. August 2016, `NOR40113498`). Eine
+kundgemachte künftige Fassung gibt es nicht (Abfrage von § 15 mit Fassungsdatum 1. Jänner 2028 liefert dieselbe
+Dokumentnummer; für §§ 13, 14, 16, 27 und 35 mit Fassungsdatum 1. Jänner 2027 und 1. Jänner 2030 ebenso).
+
+**Auffällig:** Der Auftrag nennt die Tätigkeitsbereiche „eigenverantwortlich, mitverantwortlich, interdisziplinär“. So
+heißt es im GuKG nicht mehr. Bis zum 1. August 2016 hieß § 14 „Eigenverantwortlicher Tätigkeitsbereich“ („Die Ausübung des
+gehobenen Dienstes für Gesundheits- und Krankenpflege umfaßt die eigenverantwortliche Diagnostik, Planung, Organisation,
+Durchführung und Kontrolle aller pflegerischen Maßnahmen“); die geltende Fassung kennt den **Kompetenzbereich** mit sechs
+Teilen (§ 13).
+
+Zitate:
+* **§ 13 GuKG:** „Der Kompetenzbereich des gehobenen Dienstes für Gesundheits- und Krankenpflege umfasst 1. die
+  pflegerischen Kernkompetenzen (§ 14), 2. Kompetenz bei Notfällen (§ 14a), 3. Kompetenzen bei medizinischer Diagnostik und
+  Therapie (§ 15), 4. Verordnung von Medizinprodukten (§ 15a) und Verordnung von Arzneimitteln (§ 15b), 5. Kompetenzen im
+  multiprofessionellen Versorgungsteam (§ 16), 6. Spezialisierungen (§ 17).“
+* **§ 14 Abs 1 GuKG:** „Die pflegerischen Kernkompetenzen des gehobenen Dienstes für Gesundheits- und Krankenpflege umfassen
+  die eigenverantwortliche Erhebung des Pflegebedarfes sowie Beurteilung der Pflegeabhängigkeit, die Diagnostik, Planung,
+  Organisation, Durchführung, Kontrolle und Evaluation aller pflegerischen Maßnahmen (Pflegeprozess) in allen Versorgungsformen
+  und Versorgungsstufen, die Prävention, Gesundheitsförderung und Gesundheitsberatung im Rahmen der Pflege sowie die
+  Pflegeforschung.“
+* **§ 15 Abs 1 GuKG:** „Die Kompetenzen des gehobenen Dienstes für Gesundheits- und Krankenpflege bei medizinischer
+  Diagnostik und Therapie umfassen die eigenverantwortliche Durchführung von bzw. Mitwirkung bei medizinisch-diagnostischen
+  und medizinisch-therapeutischen Maßnahmen und Tätigkeiten zur Behandlung, Betreuung und Beratung in allen Versorgungsformen
+  und Versorgungsstufen nach ärztlicher Anordnung. Für die Durchführung standardisierter diagnostischer Maßnahmen als
+  Vorbereitung des medizinischen Behandlungspfads oder als Überwachungsmaßnahme einer medizinischen Behandlung kann eine
+  generelle ärztliche Anordnung erfolgen.“
+* **§ 15 Abs 3 GuKG:** „Nicht delegierbar gemäß Abs. 1 ist die eigenverantwortliche Durchführung von medizinischen Maßnahmen,
+  1. die nicht vom Berufsbild der Gesundheits- und Krankenpflege bzw. gegebenenfalls vorliegender Höherqualifizierungen in der
+  Gesundheits- und Krankenpflege erfasst sind oder 2. für deren fachgerechte Durchführung das Vorliegen einer ärztlichen
+  Qualifikation bzw. berufsspezifischen Qualifikation in einem anderen Gesundheitsberuf Voraussetzung ist.“
+* **§ 16 Abs 2 GuKG:** „Im multiprofessionellen Kompetenzbereich haben Angehörige des gehobenen Dienstes für Gesundheits- und
+  Krankenpflege im multiprofessionellen Versorgungsteam das Vorschlags- und Mitwirkungsrecht. Sie tragen die
+  Durchführungsverantwortung für alle von ihnen in diesen Bereichen gesetzten pflegerischen Maßnahmen.“
+* **§ 27 Abs 1 GuKG:** „Zur Ausübung des gehobenen Dienstes für Gesundheits- und Krankenpflege sind Personen berechtigt, die
+  1. handlungsfähig in allen Belangen im Hinblick auf die Berufsausübung sind, 2. die für die Erfüllung der Berufspflichten
+  erforderliche gesundheitliche Eignung und Vertrauenswürdigkeit besitzen, 3. einen Qualifikationsnachweis (§§ 28 bis 31)
+  erbringen, 4. über die für die Berufsausübung erforderlichen Kenntnisse der deutschen Sprache verfügen und 5. in das
+  Gesundheitsberuferegister gemäß Gesundheitsberuferegister-Gesetz (GBRG), BGBl. I Nr. 87/2016, eingetragen sind.“
+* **§ 27 Abs 2 GuKG:** „Nicht vertrauenswürdig ist jedenfalls, 1. wer wegen einer oder mehrerer mit Vorsatz begangener strafbarer
+  Handlungen zu einer mehr als einjährigen Freiheitsstrafe verurteilt wurde, solange die Verurteilung nicht getilgt ist und 2.
+  wenn nach der Eigenart der strafbaren Handlung und nach der Persönlichkeit des Verurteilten die Begehung der gleichen oder
+  einer ähnlichen strafbaren Handlung bei Ausübung des gehobenen Dienstes für Gesundheits- und Krankenpflege zu befürchten
+  ist.“
+* **§ 35 Abs 2 GuKG:** „Eine Berufsausübung im gehobenen Dienst für Gesundheits- und Krankenpflege ist auch im Wege der
+  Arbeitskräfteüberlassung nach den Bestimmungen des Arbeitskräfteüberlassungsgesetzes – AÜG, BGBl. Nr. 196/1988, unter der
+  Voraussetzung zulässig, dass Beschäftiger im Sinne des § 3 Abs. 3 AÜG 1. nicht mehr als 15 v.H. des Pflegepersonals durch
+  Arbeitskräfteüberlassung einsetzen sowie 2. die Pflegequalität und Pflegekontinuität nach Maßgabe der Struktur der Einrichtung
+  und des Pflege- und Betreuungsbedarfs der Patienten, Klienten oder pflegebedürftigen Menschen gewährleisten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "GuKG §14" --gericht Justiz --text` (0 Treffer). Zu den Kompetenzen (§§ 13 bis 16) liegt dem
+Paket daher keine Rechtsprechung vor; die Einordnung der Maßnahmen im Einzelfall ist Wertung.
+
+## Befunde
+
+* **Ohne Anordnung keine medizinische Maßnahme (`ohne_anordnung_keine_medizinische_massnahme`):** Eine medizinische Diagnostik
+  oder Therapie darf die Pflegeperson nur nach ärztlicher Anordnung durchführen (§ 15 Abs 1); für standardisierte diagnostische
+  Maßnahmen kann die Anordnung generell erfolgen. Pflegerische Kernkompetenzen führt sie ohne Anordnung eigenverantwortlich durch
+  (`kern_ohne_anordnung`).
+* **Nicht delegierbar geht vor (`nicht_delegierbar_geht_vor`):** Ist eine ärztliche Qualifikation Voraussetzung oder die Maßnahme nicht vom
+  Berufsbild erfasst, hilft auch eine Anordnung nicht (§ 15 Abs 3).
+* **Gleichlauf mit dem Ärztegesetz (`uebertragung_gleichlauf`):** Wo das GuKG die Durchführung nach Anordnung zulässt, ist die
+  Übertragung nach § 49 Abs 3 ÄrzteG nicht unzulässig, weil sie vom Tätigkeitsbereich des Gesundheitsberufs umfasst ist; wo das
+  GuKG sie als nicht delegierbar ausschließt, wäre sie unzulässig (siehe `AerzteG.Berufspflichten`).
+* **Höchstens 15 Prozent überlassene Kräfte (`ueberlassung_15_prozent`):** Eine Einrichtung darf bis zu 15 von 100
+  Pflegekräften durch Arbeitskräfteüberlassung einsetzen, 16 nicht.
+* **Vertrauenswürdigkeit (`verurteilung_ueber_einem_jahr_nie_vertrauenswuerdig`):** Wer wegen Vorsatzdelikten zu mehr als einem Jahr
+  Freiheitsstrafe verurteilt ist, die Verurteilung nicht getilgt und die Wiederholung bei Ausübung des Berufs zu befürchten ist, ist
+  nicht vertrauenswürdig und daher nicht berechtigt.
+
+**Annahmen:** (1) „Mehr als einjährig“ heißt mehr als zwölf Monate. (2) Lesart zu § 35 Abs 2: Die Berechnungsbasis der 15 v.H. ist das
+gesamte Pflegepersonal der Einrichtung einschließlich der überlassenen Kräfte (der Wortlaut „des Pflegepersonals“ sagt es nicht
+ausdrücklich); es gibt keine Rechtsprechung dazu. (3) Die Einstufung einer Maßnahme (Kern, medizinische Diagnostik und Therapie,
+multiprofessionell) und ob sie „vom Berufsbild erfasst“ ist, sind Wertungen (Parameter). (4) Z 1 und Z 2 des § 27 Abs 2 werden als
+gemeinsame Voraussetzung gelesen („und“).
+
+## Nicht modelliert
+
+* Die Kompetenz bei Notfällen (§ 14a), die Verordnung von Medizinprodukten und Arzneimitteln (§§ 15a, 15b), die Spezialisierungen
+  (§§ 17 bis 22b), die Weiterübertragung an Pflegeassistenz und andere (§ 15 Abs 4 und 5), die Qualifikationsnachweise im Einzelnen
+  (§§ 28 bis 31, Ausland, EWR), das Gesundheitsberuferegister (GBRG), die Berufsausübung als freiberufliche Tätigkeit (§ 36) und die
+  Haftung.
+* Der Kompetenzbereich der Pflegeassistenzberufe (§§ 82 bis 83a).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GuKG.Kompetenz
+
+/-! ## Kompetenzbereich (§§ 13 bis 16) -/
+
+/-- Der Kompetenzbereich, dem eine Maßnahme zuzuordnen ist (§ 13 Z 1, 3 und 5; die anderen Teile sind nicht modelliert). -/
+inductive Bereich where
+  /-- § 14: pflegerische Kernkompetenzen. -/
+  | kernkompetenz
+  /-- § 15: medizinische Diagnostik und Therapie. -/
+  | medizinischeDiagnostikTherapie
+  /-- § 16: multiprofessionelles Versorgungsteam. -/
+  | multiprofessionell
+  deriving DecidableEq, Repr
+
+/-- Die ärztliche Anordnung. -/
+inductive Anordnung where
+  /-- Keine Anordnung. -/
+  | keine
+  /-- Eine Anordnung für den Einzelfall. -/
+  | einzelfall
+  /-- Eine generelle Anordnung (§ 15 Abs 1 Satz 2). -/
+  | generell
+  deriving DecidableEq, Repr
+
+/-- Die Maßnahme mit den Merkmalen, auf die es ankommt. Keine Voreinstellungen. -/
+structure Massnahme where
+  /-- Der Kompetenzbereich. -/
+  bereich : Bereich
+  /-- Die ärztliche Anordnung. -/
+  anordnung : Anordnung
+  /-- § 15 Abs 1 Satz 2: Die Maßnahme ist eine standardisierte diagnostische Maßnahme als Vorbereitung des medizinischen
+      Behandlungspfads oder als Überwachungsmaßnahme einer medizinischen Behandlung (Wertung). -/
+  standardisierteDiagnostik : Bool
+  /-- § 15 Abs 3 Z 1: Die Maßnahme ist vom Berufsbild der Gesundheits- und Krankenpflege (gegebenenfalls einer
+      Höherqualifizierung) erfasst (Wertung). -/
+  imBerufsbild : Bool
+  /-- § 15 Abs 3 Z 2: Für die fachgerechte Durchführung ist eine ärztliche oder berufsspezifische Qualifikation in einem
+      anderen Gesundheitsberuf Voraussetzung (Wertung). -/
+  andereQualifikationNoetig : Bool
+  deriving DecidableEq, Repr
+
+/-- Was die Pflegeperson tun darf. -/
+inductive Zulaessigkeit where
+  /-- Eigenverantwortlich ohne Anordnung (pflegerische Kernkompetenz, § 14). -/
+  | eigenverantwortlich
+  /-- Durchführung nach ärztlicher Anordnung (§ 15 Abs 1). -/
+  | nachAnordnung
+  /-- Eine nötige ärztliche Anordnung fehlt (§ 15 Abs 1); die Maßnahme darf nicht durchgeführt werden. -/
+  | anordnungFehlt
+  /-- Nicht delegierbar (§ 15 Abs 3): nicht vom Berufsbild erfasst oder andere Qualifikation nötig. -/
+  | nichtDelegierbar
+  /-- Mitwirkung im Team mit Vorschlags- und Mitwirkungsrecht und Durchführungsverantwortung für die eigenen Maßnahmen
+      (§ 16 Abs 2). -/
+  | mitwirkungImTeam
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 3: Die Maßnahme ist nicht delegierbar. -/
+def Massnahme.nichtDelegierbar (m : Massnahme) : Bool := !m.imBerufsbild || m.andereQualifikationNoetig
+
+/-- Die Maßnahme ist vom Tätigkeitsbereich des Gesundheitsberufs umfasst (für § 49 Abs 3 ÄrzteG). -/
+def Massnahme.imTaetigkeitsbereich (m : Massnahme) : Bool := m.imBerufsbild && !m.andereQualifikationNoetig
+
+/-- §§ 14 bis 16: Die Kernkompetenz führt die Pflegeperson eigenverantwortlich durch; im multiprofessionellen Bereich wirkt
+    sie mit; medizinische Diagnostik und Therapie nur, wenn die Maßnahme delegierbar ist und eine Anordnung vorliegt (für
+    standardisierte diagnostische Maßnahmen genügt eine generelle Anordnung, sonst nur eine für den Einzelfall). -/
+def zulaessigkeit (m : Massnahme) : Zulaessigkeit :=
+  match m.bereich with
+  | .kernkompetenz => .eigenverantwortlich
+  | .multiprofessionell => .mitwirkungImTeam
+  | .medizinischeDiagnostikTherapie =>
+    if m.nichtDelegierbar then .nichtDelegierbar
+    else match m.anordnung with
+      | .keine => .anordnungFehlt
+      | .einzelfall => .nachAnordnung
+      | .generell => if m.standardisierteDiagnostik then .nachAnordnung else .anordnungFehlt
+
+/-- Befund (§ 15 Abs 1): Eine medizinische Maßnahme ohne ärztliche Anordnung wird nie durchgeführt. -/
+theorem ohne_anordnung_keine_medizinische_massnahme (m : Massnahme)
+    (hb : m.bereich = .medizinischeDiagnostikTherapie) (ha : m.anordnung = .keine) :
+    zulaessigkeit m ≠ .nachAnordnung := by
+  simp [zulaessigkeit, hb, ha]
+  split <;> simp
+
+/-- Befund (§ 14): Pflegerische Kernkompetenzen führt die Pflegeperson ohne ärztliche Anordnung eigenverantwortlich durch. -/
+theorem kern_ohne_anordnung (m : Massnahme) (hb : m.bereich = .kernkompetenz) :
+    zulaessigkeit m = .eigenverantwortlich := by
+  simp [zulaessigkeit, hb]
+
+/-- Befund (§ 15 Abs 3): Ist die Maßnahme nicht delegierbar, hilft auch eine Anordnung nicht. -/
+theorem nicht_delegierbar_geht_vor (m : Massnahme) (hb : m.bereich = .medizinischeDiagnostikTherapie)
+    (hd : m.nichtDelegierbar = true) : zulaessigkeit m = .nichtDelegierbar := by
+  simp [zulaessigkeit, hb, hd]
+
+/-- Befund (§ 15 Abs 1 Satz 2): Eine generelle Anordnung genügt nur für standardisierte diagnostische Maßnahmen. -/
+theorem generelle_anordnung_nur_fuer_standardisierte_diagnostik (m : Massnahme)
+    (hb : m.bereich = .medizinischeDiagnostikTherapie) (hd : m.nichtDelegierbar = false)
+    (hg : m.anordnung = .generell) :
+    zulaessigkeit m = .nachAnordnung ↔ m.standardisierteDiagnostik = true := by
+  cases h : m.standardisierteDiagnostik <;> simp [zulaessigkeit, hb, hd, hg, h]
+
+/-- Hilfssatz: Zum Tätigkeitsbereich gehört, was nicht „nicht delegierbar“ ist. -/
+theorem imTaetigkeitsbereich_eq (m : Massnahme) : m.imTaetigkeitsbereich = !m.nichtDelegierbar := by
+  unfold Massnahme.imTaetigkeitsbereich Massnahme.nichtDelegierbar
+  cases m.imBerufsbild <;> cases m.andereQualifikationNoetig <;> rfl
+
+/-- Hilfssatz: Nach Anordnung ist nur eine delegierbare Maßnahme zulässig. -/
+theorem nachAnordnung_delegierbar (m : Massnahme) (hb : m.bereich = .medizinischeDiagnostikTherapie)
+    (h : zulaessigkeit m = .nachAnordnung) : m.nichtDelegierbar = false := by
+  cases hd : m.nichtDelegierbar
+  · rfl
+  · simp [zulaessigkeit, hb, hd] at h
+
+/-- Hilfssatz: „Nicht delegierbar“ im Ergebnis gibt es nur für eine nicht delegierbare Maßnahme. -/
+theorem nichtDelegierbar_ergebnis (m : Massnahme) (hb : m.bereich = .medizinischeDiagnostikTherapie)
+    (h : zulaessigkeit m = .nichtDelegierbar) : m.nichtDelegierbar = true := by
+  cases hd : m.nichtDelegierbar
+  · cases ha : m.anordnung <;> simp_all [zulaessigkeit] <;> split at h <;> simp at h
+  · rfl
+
+/-- Befund (§ 15 Abs 1 und 3 GuKG, § 49 Abs 3 ÄrzteG): Wo das GuKG die Durchführung nach Anordnung zulässt, ist die Übertragung
+    nach dem Ärztegesetz nicht unzulässig; wo sie nicht delegierbar ist, ist sie unzulässig. -/
+theorem uebertragung_gleichlauf (m : Massnahme) (hb : m.bereich = .medizinischeDiagnostikTherapie)
+    (a : Bool) :
+    (zulaessigkeit m = .nachAnordnung →
+      AerzteG.Berufspflichten.uebertragung m.imTaetigkeitsbereich a ≠ .unzulaessig) ∧
+    (zulaessigkeit m = .nichtDelegierbar →
+      AerzteG.Berufspflichten.uebertragung m.imTaetigkeitsbereich a = .unzulaessig) := by
+  constructor
+  · intro h
+    have hd := nachAnordnung_delegierbar m hb h
+    simp only [imTaetigkeitsbereich_eq, hd]
+    cases a <;> simp [AerzteG.Berufspflichten.uebertragung]
+  · intro h
+    have hd := nichtDelegierbar_ergebnis m hb h
+    simp [imTaetigkeitsbereich_eq, hd, AerzteG.Berufspflichten.uebertragung]
+
+/-- Eine Infusion nach Einzelanordnung: medizinische Therapie, vom Berufsbild erfasst. -/
+def infusion : Massnahme :=
+  { bereich := .medizinischeDiagnostikTherapie, anordnung := .einzelfall, standardisierteDiagnostik := false,
+    imBerufsbild := true, andereQualifikationNoetig := false }
+
+/-- Beispiele für alle Ausgänge von `zulaessigkeit`. -/
+example :
+    zulaessigkeit { infusion with bereich := .kernkompetenz } = .eigenverantwortlich ∧
+    zulaessigkeit infusion = .nachAnordnung ∧
+    zulaessigkeit { infusion with anordnung := .keine } = .anordnungFehlt ∧
+    zulaessigkeit { infusion with andereQualifikationNoetig := true } = .nichtDelegierbar ∧
+    zulaessigkeit { infusion with bereich := .multiprofessionell } = .mitwirkungImTeam ∧
+    zulaessigkeit { infusion with anordnung := .generell } = .anordnungFehlt ∧
+    zulaessigkeit { infusion with anordnung := .generell, standardisierteDiagnostik := true } = .nachAnordnung := by
+  decide
+
+/-! ## Berufsberechtigung (§ 27) -/
+
+/-- Die Bewerberin oder der Bewerber. Keine Voreinstellungen. -/
+structure Bewerber where
+  /-- Abs 1 Z 1: Handlungsfähigkeit in allen Belangen im Hinblick auf die Berufsausübung. -/
+  handlungsfaehig : Bool
+  /-- Abs 1 Z 2: gesundheitliche Eignung (Wertung). -/
+  gesundheitlichGeeignet : Bool
+  /-- Abs 1 Z 2: Vertrauenswürdigkeit im Übrigen (Wertung); Abs 2 kommt dazu. -/
+  vertrauenswuerdigImUebrigen : Bool
+  /-- Abs 1 Z 3: Qualifikationsnachweis nach §§ 28 bis 31. -/
+  qualifikationsnachweis : Bool
+  /-- Abs 1 Z 4: erforderliche Kenntnisse der deutschen Sprache. -/
+  deutschKenntnisse : Bool
+  /-- Abs 1 Z 5: Eintragung im Gesundheitsberuferegister. -/
+  eingetragen : Bool
+  deriving DecidableEq, Repr
+
+/-- Das Ergebnis. -/
+inductive Berechtigung where
+  /-- Zur Ausübung berechtigt. -/
+  | berechtigt
+  /-- Alle Voraussetzungen außer der Eintragung im Gesundheitsberuferegister sind erfüllt. -/
+  | eintragungFehlt
+  /-- Nicht berechtigt (eine andere Voraussetzung fehlt). -/
+  | nichtBerechtigt
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 2: „Nicht vertrauenswürdig ist jedenfalls“, wer wegen vorsätzlicher strafbarer Handlungen zu einer mehr als
+    einjährigen Freiheitsstrafe (mehr als zwölf Monate) verurteilt ist, solange die Verurteilung nicht getilgt ist, und
+    wenn die Begehung der gleichen oder einer ähnlichen Handlung bei Ausübung des Berufs zu befürchten ist. -/
+def jedenfallsNichtVertrauenswuerdig (vorsatz : Bool) (freiheitsstrafeMonate : Nat) (getilgt wiederholungZuBefuerchten : Bool) :
+    Bool :=
+  vorsatz && decide (12 < freiheitsstrafeMonate) && !getilgt && wiederholungZuBefuerchten
+
+/-- § 27 Abs 1: Berechtigt ist, wer alle fünf Voraussetzungen erfüllt; ohne die Eintragung allein fehlt nur die Eintragung. -/
+def berechtigung (b : Bewerber) (jedenfallsNichtVertrauenswuerdig : Bool) : Berechtigung :=
+  if b.handlungsfaehig && b.gesundheitlichGeeignet && (b.vertrauenswuerdigImUebrigen && !jedenfallsNichtVertrauenswuerdig) &&
+      b.qualifikationsnachweis && b.deutschKenntnisse then
+    (if b.eingetragen then .berechtigt else .eintragungFehlt)
+  else .nichtBerechtigt
+
+/-- Befund (§ 27 Abs 2): Wer jedenfalls nicht vertrauenswürdig ist, ist nicht berechtigt. -/
+theorem verurteilung_ueber_einem_jahr_nie_vertrauenswuerdig (b : Bewerber) :
+    berechtigung b true = .nichtBerechtigt := by
+  simp [berechtigung]
+
+/-- Befund (§ 27 Abs 1 Z 5): Ohne Eintragung im Gesundheitsberuferegister ist man nie „berechtigt“. -/
+theorem ohne_eintragung_nie_berechtigt (b : Bewerber) (j : Bool) (h : b.eingetragen = false) :
+    berechtigung b j ≠ .berechtigt := by
+  unfold berechtigung
+  split <;> simp [h]
+
+/-- Beispiele (§ 27 Abs 2): Eine Verurteilung zu genau zwölf Monaten genügt nicht, zu 13 Monaten bei nicht getilgter Verurteilung und
+    befürchteter Wiederholung schon; ist die Verurteilung getilgt, nicht. -/
+example :
+    jedenfallsNichtVertrauenswuerdig true 12 false true = false ∧
+    jedenfallsNichtVertrauenswuerdig true 13 false true = true ∧
+    jedenfallsNichtVertrauenswuerdig true 13 true true = false := by
+  decide
+
+/-- Eine Bewerberin, die alle Voraussetzungen erfüllt. -/
+def pflegerin : Bewerber :=
+  { handlungsfaehig := true, gesundheitlichGeeignet := true, vertrauenswuerdigImUebrigen := true,
+    qualifikationsnachweis := true, deutschKenntnisse := true, eingetragen := true }
+
+/-- Beispiele für alle Ausgänge von `berechtigung`. -/
+example :
+    berechtigung pflegerin false = .berechtigt ∧
+    berechtigung { pflegerin with eingetragen := false } false = .eintragungFehlt ∧
+    berechtigung { pflegerin with deutschKenntnisse := false } false = .nichtBerechtigt := by
+  decide
+
+/-! ## Arbeitskräfteüberlassung (§ 35 Abs 2) -/
+
+/-- § 35 Abs 2 Z 1: Der Beschäftiger setzt „nicht mehr als 15 v.H. des Pflegepersonals“ durch Arbeitskräfteüberlassung ein
+    (Lesart: bezogen auf das gesamte Pflegepersonal einschließlich der überlassenen Kräfte). -/
+def ueberlassungsquoteOk (ueberlassene gesamtesPflegepersonal : Nat) : Bool :=
+  decide (100 * ueberlassene ≤ 15 * gesamtesPflegepersonal)
+
+/-- Befund (§ 35 Abs 2 Z 1): Bei 100 Pflegekräften dürfen 15 überlassen sein, 16 nicht. -/
+theorem ueberlassung_15_prozent :
+    ueberlassungsquoteOk 15 100 = true ∧ ueberlassungsquoteOk 16 100 = false := by
+  decide
+
+/-- Befund (§ 35 Abs 2 Z 1): Wird die Quote bei `u` überlassenen Kräften eingehalten, dann auch bei weniger. -/
+theorem weniger_ueberlassene_bleibt_ok (u u' g : Nat) (h : u' ≤ u) (hu : ueberlassungsquoteOk u g = true) :
+    ueberlassungsquoteOk u' g = true := by
+  simp [ueberlassungsquoteOk] at hu ⊢
+  omega
+
+end AustrianLawLean.GuKG.Kompetenz
