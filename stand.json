@@ -37875,6 +37875,460 @@
         "AustrianLawLean/StVG/Arbeitsverguetung.lean"
       ],
       "notiz": "Verordnung BGBl. II Nr. 340/2025, in Kraft seit 1.1.2026: 8,15 bis 12,22 Euro; nur als Wortlaut zitiert, das Modell rechnet mit § 52 Abs 1 StVG"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40276456",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Versicherte Personengruppen (Beamte Z 1, Ruhe- und Versorgungsbezieher Z 7 lit a, Vertragsbedienstete Z 17); übrige Gruppen als nichtModelliert"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264444",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Ausnahmen von der Krankenversicherung (Krankenfürsorge, Geringfügigkeit, Kurzarbeit Abs 3)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264445",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "Ausnahmen von der Unfallversicherung (keine Geringfügigkeitsausnahme, Ruhegenuss)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40243377",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragsgrundlage, Höchstbeitragsgrundlage (6 930 Euro für 2026 in der Anmerkung), Beitragszeitraum 30 Tage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40269486",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragssätze 7,635 %, 7,65 %, 9,05 %, 3,35 % (Abs 1, 1a, 1b, 1c), Sonderzahlungen, Zusatzbeitrag Ruhebezug 1,9 %"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40174441",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Selbstversicherung: Betrag 2026 23,65 Euro, Folgejahr mit Aufwertungszahl"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40211873",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "Beitragslast: Versicherter und Dienstgeber (4,1 : 3,535 u. a.), Rundung jedes Teils, Waisenversorgungsgenuss"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40275116",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "Zusatzbeitrag für Ehegatten: 3,4 %, Ausnahmen (Kindererziehung, Pflegegeld ab Stufe 3), Abs 6"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40275120",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "Anspruch der Angehörigen: eigener Schutz geht vor, Kinder bis 18 und in Ausbildung bis 27, Erwerbslose 24 Monate"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12095513",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Verfall: Leistungen zwei Jahre, Kostenerstattung 42 Monate, nachträgliche Feststellung, Rentenraten ein Jahr"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40125164",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Abs 1a: Leistungsanspruch sechs Wochen nach Ende der Anspruchsberechtigung (Nachwirkung)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40276457",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Abs 4: Behandlungsbeitrag, höchstens ein Fünftel der Kosten, verspätet plus 10 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40167915",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "Krankengeld: Bemessungsgrundlage 7/180 der monatlichen Beitragsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40264459",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Dienstunfall.lean"
+      ],
+      "notiz": "Dienstunfall (Abs 1, 1a, 2 Z 1 und 2, 3): Handlungstendenz im Homeoffice (RS0133633), eigenwirtschaftliche Unterbrechung (RS0084686)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR12095575",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Abfindung der Versehrtenrente: bis 25 v. H. mit Zustimmung, darüber auf Antrag"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12095587",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Anspruch auf Versehrtenrente ab 20 v. H. Minderung über drei Monate, Berufskrankheit nach § 92 Abs 3 ab 50 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR12095589",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Vollrente 66⅔ v. H. der Bemessungsgrundlage, Teilrente, Schwerversehrte ab 50 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40016206",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Zusatzrente für Schwerversehrte: 20 % unter 70 v. H., 50 % ab 70 v. H."
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40151015",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "Kinderzuschuss 10 v. H., höchstens 76,31 Euro, Gesamtgrenze Bemessungsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40114677",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Teilersatz der Bestattungskosten in Höhe der Bemessungsgrundlage"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12095598",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Witwen(Witwer)rente 20 oder 40 v. H., Abfertigung 35-fach, Wiederaufleben nach 2,5 Jahren"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12095601",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Waisenrente 20 v. H. einfach, 30 v. H. doppelt verwaist (OGH RS0084457)"
+    },
+    {
+      "kurz": "BKUVG",
+      "gesetzesnummer": "10008215",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12095602",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "Höchstausmaß 80 v. H. der Bemessungsgrundlage, verhältnismäßige Kürzung"
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40210736",
+      "notiz": "Mindestbeitrag 297,43 Euro, Zuschlag 29,73 Euro je vollem Prozentpunkt über 10 %, Anpassung (Betrag von 2020, Faktoren Parameter)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40210737",
+      "notiz": "Abs 2: Fremdleistung, Minderung der Beitragsgrundlage 75 % (Unternehmen nach § 5 Abs 3)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40210738",
+      "notiz": "Solidaritätsbeitrag höchstens 2,3 %, nicht unter den Mindestbetrag der Berufsunfähigkeitspension",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40210749",
+      "notiz": "Anpassungsfaktor (nur Faktor auf drei Dezimalen als Parameter; Faktoren selbst nicht im RIS)",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40210751",
+      "notiz": "Anpassung fester Beträge: Vervielfachung des Vorjahresbetrags, Rundung auf Cent",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40210769",
+      "notiz": "Stichtag: der Monatserste (Abs 2)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40210778",
+      "notiz": "Berufsunfähigkeitspension: Grundbetrag 1 028,74 Euro, Steigerungsbetrag 3,11 Euro, höchstens 540 Monate, Zusatzpension 16 % mit Stufen, Dienstunfall, Mindestbetrag 2 955,17 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40239100",
+      "notiz": "Alterspension: Regelpensionsalter 70 für Stichtage nach dem 1. September 2027; Lücke am 1. September 2027; Staffel davor nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40210782",
+      "notiz": "Vorzeitige Alterspension ab 65",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40210783",
+      "bekannt": [
+        "NOR40278439"
+      ],
+      "notiz": "Alterspension, Ausmaß: Fassung bis 31. Dezember 2026 (BU-Pension samt Mindestbetrag, mit Abschlägen)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40210784",
+      "notiz": "Pensionsabschläge 0,40 % je Monat, höchstens 24,00 %, bei Berufsunfähigkeitspension unter 65 höchstens 14,40 %",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40278440",
+      "notiz": "Schlussbestimmung zu BGBl. I Nr. 50/2026: § 57 Abs 1 und 2 neu ab 1. Jänner 2027 (nur Inkrafttreten, keine Übergangsregel)",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40210786",
+      "notiz": "Nur zitiert (Witwen(Witwer)pension: § 62 Abs 1 Z 1 verweist auf § 60 Abs 1 Z 1); Anspruchsvoraussetzungen nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40210788",
+      "notiz": "Witwen(Witwer)pension 60 %/50 %, Dienstunfall +360 Monate, Höchstausmaß 80 %, Mindestbetrag 2 045,87 Euro, Abs 6 Voraussetzungen",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40210790",
+      "notiz": "Nur zitiert (Kinder im Sinne des § 64 Abs 2 für §§ 67 und 68); Kindeseigenschaft nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40239101",
+      "notiz": "Waisenpension 15 % einfach, 30 % doppelt verwaist, Mindestbeträge 795,75 und 1 591,22 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40210793",
+      "notiz": "Bestattungskostenbeitrag: Neunfaches beziehungsweise Viereinhalbfaches des Grundbetrags, bis zur Höhe der Kosten, Rest an Witwe, Kinder, Anstalt",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
+    },
+    {
+      "kurz": "NVG",
+      "gesetzesnummer": "20010533",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40210794",
+      "notiz": "Kinderzuschuss 10 % der Pension, mindestens 431,86 Euro",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -44916,6 +45370,123 @@
       "dateien": [
         "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Angehoerige.lean"
+      ],
+      "notiz": "3 Treffer; OGH RS0086022 (ECLI:AT:OGH0002:1990:RS0086022) wörtlich zitiert: eigener Anspruch der Angehörigen; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "OGH RS0112720 (ECLI:AT:OGH0002:1999:RS0112720, 3 Ob 306/98s) wörtlich zitiert: Behandlungsbeitrag trifft den Versicherten, nicht den Angehörigen; RS0112721 und RS0112722 (Unterhaltsanrechnung) nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Dienstunfall.lean"
+      ],
+      "notiz": "42 Treffer, die ersten zehn gelesen; OGH RS0084686 (ECLI:AT:OGH0002:1988:RS0084686) und RS0133633 (ECLI:AT:OGH0002:2021:RS0133633) wörtlich zitiert; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Hinterbliebenenrente.lean"
+      ],
+      "notiz": "1 Treffer: OGH RS0084457 (ECLI:AT:OGH0002:1981:RS0084457) wörtlich zitiert (höhere Sätze für doppelt Verwaiste auch bei nicht sozialversichertem zweiten Elternteil); §§ 111, 112, 116 0 Treffer; VwGH 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "12 Treffer, alle zum NVG 1972 (RIS „NVG 1972 §10“), nicht zum NVG 2020; nicht verwendet. Justiz 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "2 Treffer (85/08/0126), beide zum NVG 1972; nicht verwendet. Justiz 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §25",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 23)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §52",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 55, 56, 57, 58)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §62",
+      "gericht": "Justiz und Vwgh",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
     }
   ],
   "abdeckung": [

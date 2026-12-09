@@ -1055,3 +1055,15 @@ import AustrianLawLean.StVG.BedingteEntlassung
 import AustrianLawLean.StVG.Hausarrest
 import AustrianLawLean.StVG.Strafzeit
 import AustrianLawLean.StVG.Vollzugsformen
+import AustrianLawLean.BKUVG.Angehoerige
+import AustrianLawLean.BKUVG.Beitraege
+import AustrianLawLean.BKUVG.Dienstunfall
+import AustrianLawLean.BKUVG.Hinterbliebenenrente
+import AustrianLawLean.BKUVG.Leistungen
+import AustrianLawLean.BKUVG.Pflichtversicherung
+import AustrianLawLean.BKUVG.Versehrtenrente
+import AustrianLawLean.Faelle.Beamtenversicherung
+import AustrianLawLean.Fragen.Beamtenversicherung
+import AustrianLawLean.NVG.Beitrag
+import AustrianLawLean.NVG.Hinterbliebene
+import AustrianLawLean.NVG.Pension
