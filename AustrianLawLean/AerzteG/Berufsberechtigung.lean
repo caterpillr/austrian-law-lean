@@ -89,7 +89,9 @@ Erfordernisse sind Wahrheitswerte; ob jemand „vertrauenswürdig“ oder „ges
 Wertung. (3) Lesart zu § 59 Abs 1 Z 3: Die Einstellung beginnt am ersten Tag ohne Berufsausübung; sie dauert
 „länger als sechs Monate“, wenn sie den Tag erreicht, der sechs Monate nach ihrem Beginn liegt (Monatsfrist mit
 Klemmregel, `Grundlagen.Datum.plusMonate`). Beginnt sie am 1. Jänner, dauert sie bis einschließlich 30. Juni genau
-sechs Monate und ab dem 1. Juli länger. (4) Die Fristen von drei Monaten in § 27 Abs 4 und 5 rechnen ebenso mit
+sechs Monate und ab dem 1. Juli länger. Beginnt sie an einem 29., 30. oder 31., klemmt `plusMonate` auf den Monatsletzten (31. August:
+28. Februar); ob die Pause dann am 27. oder am 28. Februar sechs Monate dauert, entscheiden weder Wortlaut noch Rechtsprechung, das Modell
+nimmt den Klemmtag (Randfall der Lesart). (4) Die Fristen von drei Monaten in § 27 Abs 4 und 5 rechnen ebenso mit
 `plusMonate`: der Tag drei Monate nach der Ausstellung ist noch zulässig.
 
 ## Nicht modelliert
@@ -254,7 +256,7 @@ inductive Grund where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 Z 3 lit a bis f: Die Pause „stellt keine Einstellung der Berufsausübung dar“; ein
+/-- § 59 Abs 1 Z 3 lit a bis f: Die dort genannten Zeiten „keine Einstellung der Berufsausübung darstellen“; ein
     Studienaufenthalt im Ausland nur bis zu einem Jahr, im begründeten Ausnahmefall bis zu zwei Jahren
     (zwölf bzw. 24 Monate). Wahr heißt: Die Pause ist eine Einstellung im Sinn der Z 3. -/
 def Grund.istEinstellung : Grund → Bool

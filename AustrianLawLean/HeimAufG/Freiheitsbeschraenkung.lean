@@ -51,23 +51,22 @@ Abgefragt: `ris.py judikatur "HeimAufG §3" --gericht Justiz --text` (14 Treffer
   sondern „keine Freiheitsbeschränkung“ (`Beurteilung.keineFreiheitsbeschraenkung`); das HeimAufG regelt sie dann nicht (Abs 3 des § 2: keine Regelung der Pflege im Übrigen).
 * **Zustimmung nur des entscheidungsfähigen Bewohners (`zustimmung_schliesst_beschraenkung_aus`):** Nach § 3 Abs 2 schließt nur die Zustimmung des entscheidungsfähigen Bewohners selbst den Begriff aus; die Zustimmung eines Vertreters genügt nicht („kann nur der Bewohner selbst erteilen“). Das Modell hat dafür genau einen Parameter, die Zustimmung des entscheidungsfähigen Bewohners.
 * **Wer anordnen darf, hängt von der Art der Maßnahme ab (`pflege_nur_dgkp_mit_betrauung`):** Für Maßnahmen im Rahmen der Pflege nur ein dazu betrauter Angehöriger des gehobenen Dienstes für Gesundheits- und Krankenpflege, nicht ein Arzt, nicht eine Heimhilfe, nicht der nicht einschlägig ausgebildete Einrichtungsleiter (RS0135232);
-  für ärztlich vorbehaltene Maßnahmen ein Arzt; für die Behindertenhilfe die pädagogische Leitung und ihr Vertreter. Dass auch der Arzt für Pflegemaßnahmen nicht genannt ist, ist Wortlaut der Z 2 (Lesart: kein Umkehrschluss auf eine eigene Anordnungsbefugnis des Arztes für Pflegemaßnahmen).
+  für ärztlich vorbehaltene Maßnahmen ein Arzt; für die Behindertenhilfe die pädagogische Leitung und ihr Vertreter. Der Arzt ist in Z 2 nicht genannt; das Modell liest das als Wortlaut so, dass er für rein pflegerische Maßnahmen nicht anordnungsbefugt ist (Lesart; die Sätze sind insoweit nur ausgewiesen: Sie entfalten die Tabelle `anordnungsbefugt`).
 * **48 Stunden bis zum ärztlichen Dokument (`dokument_ab_48_stunden`):** Wird der Bewohner länger als 48 Stunden dauernd oder wiederholt über diesen Zeitraum hinaus beschränkt, muss der Leiter unverzüglich ein ärztliches Dokument einholen; genau 48 Stunden genügen nicht (`dokument_bei_genau_48_stunden`).
+
+**Annahmen und Lesarten:** „über diesen Zeitraum hinaus wiederholt“ wird so gelesen, dass die Beschränkungen wiederholt vorkommen und zusammen länger als 48 Stunden dauern (Parameter `wiederholt` und `gesamtStunden`); der Wortlaut sagt das nicht ausdrücklich (Issue-Kandidat). `ununterbrochenStunden` und `gesamtStunden` zählen ganze Stunden: 48 heißt genau 48 Stunden (Zwischenwerte hat das Modell nicht: alles über 48 Stunden zählt wie 49, alles unter 48 Stunden wie 47). Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
+medikamentöse Maßnahmen sowie deren Androhung; weitere Mittel sind nicht modelliert. Welche Einrichtung als „andere Einrichtung“ mit mindestens drei Plätzen gilt, ist ein Zahlenparameter.
 
 ## Spannungen
 
-### Zeitgrenze für die ärztliche Anordnung bei längerer Freiheitsbeschränkung: 24 Stunden (Rechtssatz von 2008) gegen 48 Stunden (Wortlaut)
+### Rechtssatz von 2008: 24 Stunden für die Anordnung durch den Arzt, geltender Wortlaut: 48 Stunden für das ärztliche Dokument
 **Art:** Novelle
 
-**Wortlaut:** § 5 Abs 2 HeimAufG „Sofern der Bewohner länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt in seiner Freiheit beschränkt wird […]“ (`NOR40192836`); § 22 Abs 2 HeimAufG: „§ 5 Abs. 1 und 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 18/2010 ist auf Freiheitsbeschränkungen anzuwenden, die nach dem 30. Juni 2010 vorgenommen werden“ (`NOR40254169`)
+**Wortlaut:** § 5 Abs 2 HeimAufG „Sofern der Bewohner länger als 48 Stunden dauernd oder über diesen Zeitraum hinaus wiederholt in seiner Freiheit beschränkt wird […]“ (`NOR40192836`); § 22 Abs 2 HeimAufG: „§ 5 Abs. 1 und 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 18/2010 ist auf Freiheitsbeschränkungen anzuwenden, die nach dem 30. Juni 2010 vorgenommen werden“ (`NOR40254169`). Die Fassung bis 30. Juni 2010 (RIS, Abfrage mit `--datum 2008-06-01`) lautete in § 5 Abs 2: „Wenn eine Freiheitsbeschränkung voraussichtlich länger als 24 Stunden oder wiederholt erforderlich sein wird, darf sie nur von einem Arzt angeordnet werden.“
 
-**Rechtsprechung:** OGH 2 Ob 77/08z, 29. Mai 2008 (RS0123874): „Bei einer voraussichtlich länger als 24Stunden dauernden oder wiederholt erforderlichen (sonstigen) Freiheitsbeschränkung muss deren Anordnung nicht für jede dieser Einzelmaßnahmen gesondert erfolgen, sondern genügt die einmalige Anordnung durch den Arzt.“
+**Rechtsprechung:** OGH 2 Ob 77/08z, 29. Mai 2008 (RS0123874): „Bei einer voraussichtlich länger als 24Stunden dauernden oder wiederholt erforderlichen (sonstigen) Freiheitsbeschränkung muss deren Anordnung nicht für jede dieser Einzelmaßnahmen gesondert erfolgen, sondern genügt die einmalige Anordnung durch den Arzt.“ Der Rechtssatz trägt im RIS auch 7 Ob 235/11a (25. Jänner 2012); dessen Entscheidungstext wurde nicht gelesen.
 
-**Modell:** Das Modell nimmt die 48 Stunden des geltenden Wortlauts (`aerztlichesDokumentNoetig`); der Rechtssatz stammt aus der Zeit vor der Novelle BGBl. I Nr. 18/2010 (Inkrafttreten 1. Juli 2010, § 22 Abs 2) und nennt 24 Stunden. Der Rechtssatz handelt von der Anordnung durch den Arzt, der Wortlaut von der Einholung des ärztlichen Dokuments; ob die Novelle auch die Zeitgrenze geändert hat,
-wurde im RIS nicht geprüft. `dokument_bei_30_stunden` zeigt den Unterschied: Bei 30 Stunden ununterbrochener Beschränkung braucht der Leiter nach dem Wortlaut noch kein Dokument.
-
-**Annahmen und Lesarten:** „über diesen Zeitraum hinaus wiederholt“ wird so gelesen, dass die Beschränkungen wiederholt vorkommen und zusammen länger als 48 Stunden dauern (Parameter `wiederholt` und `gesamtStunden`); der Wortlaut sagt das nicht ausdrücklich (Issue-Kandidat). Stunden sind volle Stunden. Als Mittel der Freiheitsbeschränkung gelten mechanische, elektronische und
-medikamentöse Maßnahmen sowie deren Androhung; weitere Mittel sind nicht modelliert. Welche Einrichtung als „andere Einrichtung“ mit mindestens drei Plätzen gilt, ist ein Zahlenparameter.
+**Modell:** Das Modell nimmt die 48 Stunden des geltenden Wortlauts (`aerztlichesDokumentNoetig`). Der Rechtssatz knüpft an die frühere Fassung des § 5 Abs 2 an (24 Stunden, Anordnung nur durch einen Arzt), die die Novelle BGBl. I Nr. 18/2010 (Inkrafttreten 1. Juli 2010, § 22 Abs 2) durch die Anordnungsbefugnis nach Abs 1 Z 1 bis 3 und das ärztliche Dokument nach 48 Stunden ersetzt hat; ob der Rechtssatz darüber hinaus noch eine Aussage zur geltenden Fassung enthält, ist offen. `dokument_bei_30_stunden` zeigt den Unterschied im Zahlenwert: Bei 30 Stunden ununterbrochener Beschränkung braucht der Leiter nach dem Wortlaut noch kein Dokument.
 
 ## Nicht modelliert
 
@@ -196,7 +195,7 @@ theorem begriff_iff (m : Massnahme) :
   | medikamentoes b => cases b <;> cases o <;> cases a <;> cases z <;> simp [begriff, physisch]
   | _ => cases o <;> cases a <;> cases z <;> simp [begriff, physisch]
 
-/-- OGH RS0121227: Eine medikamentöse Maßnahme, die nicht unmittelbar den Bewegungsdrang unterbinden soll, ist nie eine Freiheitsbeschränkung, auch wenn der Bewohner tatsächlich weniger beweglich ist. -/
+/-- OGH RS0121227: Eine medikamentöse Maßnahme, die nicht unmittelbar den Bewegungsdrang unterbinden soll, ist nie eine Freiheitsbeschränkung, auch wenn der Bewohner tatsächlich weniger beweglich ist (ausgewiesen: entfaltet `begriff`). -/
 theorem medikament_ohne_zweck_nie (o a z : Bool) :
     begriff ⟨.medikamentoes false, o, a, z⟩ ≠ .freiheitsbeschraenkung := by
   cases a <;> simp [begriff]
@@ -287,7 +286,7 @@ def beurteile (e : Einrichtung) (m : Massnahme) (s : Sachverhalt) : Beurteilung 
   else if zulaessigkeit s = .zulaessig then .zulaessig
   else .unzulaessig (zulaessigkeit s)
 
-/-- Wo keine Freiheitsbeschränkung vorliegt (oder das Gesetz nicht gilt), lautet das Ergebnis nie „zulässig“. -/
+/-- Wo keine Freiheitsbeschränkung vorliegt (oder das Gesetz nicht gilt), lautet das Ergebnis nie „zulässig“ (ausgewiesen: entfaltet `beurteile`). -/
 theorem keine_beschraenkung_nie_zulaessig (e : Einrichtung) (m : Massnahme) (s : Sachverhalt) (h : begriff m ≠ .freiheitsbeschraenkung) :
     beurteile e m s ≠ .zulaessig := by
   unfold beurteile
@@ -295,7 +294,7 @@ theorem keine_beschraenkung_nie_zulaessig (e : Einrichtung) (m : Massnahme) (s :
   · simp [hg]
   · simp [hg, h]
 
-/-- „Zulässig“ heißt: Das Gesetz gilt, es liegt eine Freiheitsbeschränkung vor und die Voraussetzungen des § 4 sind erfüllt. -/
+/-- „Zulässig“ heißt: Das Gesetz gilt, es liegt eine Freiheitsbeschränkung vor und die Voraussetzungen des § 4 sind erfüllt (ausgewiesen: entfaltet `beurteile`). -/
 theorem zulaessig_nur_wenn_alles (e : Einrichtung) (m : Massnahme) (s : Sachverhalt) (h : beurteile e m s = .zulaessig) :
     geltung e = .gilt ∧ begriff m = .freiheitsbeschraenkung ∧ zulaessigkeit s = .zulaessig := by
   unfold beurteile at h
@@ -337,7 +336,7 @@ inductive Anordnender where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 HeimAufG: Ist die Person für diese Art der Maßnahme anordnungsbefugt? `false` heißt: Die Freiheitsbeschränkung darf auf Grund dieser Anordnung nicht vorgenommen werden. -/
+/-- § 5 Abs 1 HeimAufG: Ist die Person für diese Art der Maßnahme anordnungsbefugt? `false` heißt: Die Freiheitsbeschränkung darf auf Grund dieser Anordnung nicht vorgenommen werden. Wen die Ziffer nicht nennt, hat keine Befugnis (Lesart des Wortlauts; das gilt auch für den Arzt bei rein pflegerischen Maßnahmen). -/
 def anordnungsbefugt : Massnahmeart → Anordnender → Bool
   | .aerztlichVorbehalten, .arzt => true
   | .pflege, .gehobenerDienstMitBetrauung => true
@@ -345,8 +344,8 @@ def anordnungsbefugt : Massnahmeart → Anordnender → Bool
   | .betreuungBehindertenhilfe, .vertreterPaedagogischeLeitung => true
   | _, _ => false
 
-/-- § 5 Abs 1 Z 2: Für Maßnahmen im Rahmen der Pflege sind nur die dazu betrauten Angehörigen des gehobenen Dienstes befugt; ein Arzt, ein nicht betrauter Angehöriger des gehobenen Dienstes, ein nicht einschlägig ausgebildeter Einrichtungsleiter
-    und jede andere Person nicht. -/
+/-- § 5 Abs 1 Z 2: Für Maßnahmen im Rahmen der Pflege sind nur die dazu betrauten Angehörigen des gehobenen Dienstes befugt; ein nicht betrauter Angehöriger des gehobenen Dienstes, ein nicht einschlägig ausgebildeter Einrichtungsleiter
+    und jede andere Person nicht (RS0135232 für den Einrichtungsleiter). Dass auch ein Arzt nicht anordnen darf, ist Lesart des Wortlauts (Z 2 nennt ihn nicht). Ausgewiesen: entfaltet die Tabelle `anordnungsbefugt`. -/
 theorem pflege_nur_dgkp_mit_betrauung (a : Anordnender) :
     anordnungsbefugt .pflege a = true ↔ a = .gehobenerDienstMitBetrauung := by
   cases a <;> simp [anordnungsbefugt]

@@ -4,15 +4,22 @@ import AustrianLawLean.BAO.Fristen
 # Unterbringung und Heimaufenthalt: Fristrechnung im gerichtlichen Verfahren (§§ 125, 126 ZPO sinngemäß)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Zivilprozessordnung (ZPO) § 125
-(`NOR12020258`) und § 126 (`NOR40138482`). Eine Abfrage mit `--datum 2030-01-01` liefert für die Paragraphen
+(`NOR12020258`) und § 126 (`NOR40138482`), Außerstreitgesetz (AußStrG) § 23 (`NOR40124990`), Unterbringungsgesetz § 12
+(`NOR40245850`), Heimaufenthaltsgesetz § 11 (`NOR40192839`). Eine Abfrage mit `--datum 2030-01-01` liefert für die Paragraphen
 dieses Pakets dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
 Das Unterbringungsgesetz und das Heimaufenthaltsgesetz nennen viele Fristen („binnen vier Tagen“, „14 Tagen ab
-Zustellung“, „drei Monate ab Beginn“), aber keine Berechnung. Dieses Hilfsmodul legt die Berechnung fest, die alle
-Module von AP 135 (`UbG.Voraussetzungen`, `UbG.Aufnahme`, `UbG.Kontrolle`, `UbG.Fortdauer`, `UbG.Entlassung`,
-`UbG.Beschraenkung`, `HeimAufG.Freiheitsbeschraenkung`, `HeimAufG.Gericht`) benutzen.
+Zustellung“, „drei Monate ab Beginn“), aber keine Berechnung. Sie erklären das Außerstreitgesetz für anwendbar (§ 12 Abs 2
+UbG, § 11 Abs 3 HeimAufG), und dieses ordnet für Fristen die Zivilprozessordnung an (§ 23 Abs 1 AußStrG). Dieses Hilfsmodul legt
+danach die Berechnung fest, die alle Module von AP 135 (`UbG.Voraussetzungen`, `UbG.Aufnahme`, `UbG.Kontrolle`, `UbG.Fortdauer`,
+`UbG.Entlassung`, `UbG.Beschraenkung`, `HeimAufG.Freiheitsbeschraenkung`, `HeimAufG.Gericht`) benutzen.
 
 Zitate:
+* **§ 12 Abs 2 UbG:** „Das Gericht entscheidet im Verfahren außer Streitsachen. Soweit im Folgenden nichts anderes bestimmt wird, sind auf das
+  Verfahren die allgemeinen Bestimmungen des Außerstreitgesetzes, BGBl. I Nr. 111/2003, anzuwenden.“ Gleich **§ 11 Abs 3 Satz 1 HeimAufG:** „Soweit im
+  Folgenden nichts anderes bestimmt wird, sind auf das Verfahren die allgemeinen Bestimmungen des Außerstreitgesetzes anzuwenden.“
+* **§ 23 Abs 1 AußStrG:** „Die Bestimmungen der Zivilprozessordnung über die Fristen, ausgenommen § 222 ZPO , sind sinngemäß anzuwenden.“ **Abs 2:**
+  „Die Fristen für die Einbringung und Beantwortung eines Rechtsmittels und die Anbringung eines Abänderungsantrags sind Notfristen.“
 * **§ 125 Abs 1 ZPO:** „Bei Berechnung einer Frist, welche nach Tagen bestimmt ist, wird der Tag nicht
   mitgerechnet, in welchen der Zeitpunkt oder die Ereignung fällt, nach der sich der Anfang der Frist richten
   soll.“
@@ -30,16 +37,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "ZPO §125" --gericht Justiz --text` (die ersten zehn Rechtssätze; keiner davon betrifft die
-Fristrechnung nach dem Unterbringungsgesetz oder dem Heimaufenthaltsgesetz). Eine Rechtsprechungsstelle zur Frage, ob
-die Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG gelten, wurde nicht gefunden.
+Fristrechnung nach dem Unterbringungsgesetz oder dem Heimaufenthaltsgesetz). Eine Rechtsprechungsstelle zur Frage, wie die
+Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzelnen angewendet werden („sinngemäß“), wurde nicht gefunden.
 
 ## Annahmen (Lesart)
 
-* Das Außerstreitgesetz regelt die Fristberechnung nicht ausdrücklich (§ 21 AußStrG verweist nur für die Wiedereinsetzung
-  auf die ZPO). Das Modell wendet die §§ 125 und 126 ZPO sinngemäß an: Der Tag des Ereignisses wird nicht mitgerechnet, und fällt
-  das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere Tag der letzte Tag. Das ist eine Lesart,
-  keine entschiedene Rechtsfrage (Issue-Kandidat). Anders als das AVG kennt die ZPO den 24. Dezember nicht als freien Tag;
-  `kalenderFrist` führt ihn deshalb nicht.
+* Dass die Fristen der ZPO gelten, ordnet das Gesetz an: Das UbG und das HeimAufG erklären das AußStrG für anwendbar, und § 23 Abs 1 AußStrG
+  erklärt die Bestimmungen der ZPO über die Fristen (ausgenommen § 222 ZPO, die Hemmung der Notfristen im Rekursverfahren vom 15. Juli bis 17. August und vom 24. Dezember bis 6. Jänner) für sinngemäß anwendbar. Das Modell wendet
+  die §§ 125 und 126 ZPO an: Der Tag des Ereignisses wird nicht mitgerechnet, und fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der
+  nächste andere Tag der letzte Tag. Lesart bleibt nur das „sinngemäß“ im Einzelnen (etwa für Fristen des Gerichts, siehe unten, und für Höchstdauern, die keine
+  Fristen für eine Handlung sind). Anders als das AVG kennt die ZPO den 24. Dezember nicht als freien Tag; `kalenderFrist` führt ihn deshalb nicht. Eine Hemmung
+  in diesen Zeiten gibt es nach § 23 Abs 1 AußStrG nicht (§ 222 ZPO ist ausgenommen), das Modell hemmt nichts.
 * Die Verschiebung wird auch auf Fristen des Gerichts („binnen vier Tagen“) angewendet; der Wortlaut des § 126 ZPO spricht von „gesetzlichen und
   richterlichen Fristen“. Ohne Verschiebung ist der rechnerische Endtag das Ende (`rohEnde`); `fristende_nie_frueher` zeigt, dass die Verschiebung nie kürzt.
 * Welche Tage Feiertage sind, liefert der Kalender (Beispielkalender für 2026 und 2027, aus dem Beispielkalender des AVG gebildet, nicht aus dem

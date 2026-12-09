@@ -10911,6 +10911,17 @@
       ]
     },
     {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40124990",
+      "dateien": [
+        "AustrianLawLean/UbG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Fristen der ZPO sinngemäß, ausgenommen § 222; Abs 2: Notfristen"
+    },
+    {
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
@@ -31478,6 +31489,30 @@
       "kurz": "PG 1965",
       "gesetzesnummer": "10008210",
       "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40168603",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 1: Übergangsrecht zu § 7 (nicht modelliert, nur genannt)"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40058590",
+      "dateien": [
+        "AustrianLawLean/PG1965/Ruhegenuss.lean",
+        "AustrianLawLean/Faelle/Beamtengehalt.lean"
+      ],
+      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt"
+    },
+    {
+      "kurz": "PG 1965",
+      "gesetzesnummer": "10008210",
+      "art": "§",
       "nummer": "13a",
       "dokumentnummer": "NOR40163046",
       "dateien": [
@@ -31704,6 +31739,17 @@
       "notiz": "Beschränkungen der Bewegungsfreiheit"
     },
     {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245850",
+      "dateien": [
+        "AustrianLawLean/UbG/Fristen.lean"
+      ],
+      "notiz": "Abs 2: Außerstreitgesetz anzuwenden (Fristen, Review 9. 12. 2026)"
+    },
+    {
       "kurz": "HeimAufG",
       "gesetzesnummer": "20003231",
       "art": "§",
@@ -31777,7 +31823,8 @@
       "nummer": "11",
       "dokumentnummer": "NOR40192839",
       "dateien": [
-        "AustrianLawLean/HeimAufG/Gericht.lean"
+        "AustrianLawLean/HeimAufG/Gericht.lean",
+        "AustrianLawLean/UbG/Fristen.lean"
       ],
       "notiz": "Abs 1: Antragsberechtigte"
     },

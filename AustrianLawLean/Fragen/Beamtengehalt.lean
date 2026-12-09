@@ -44,16 +44,18 @@ theorem frage_kuendigung_acht_monate :
 /-! ## Pension: Ruhegenuss und Abschläge -/
 
 open PG1965.Ruhegenuss in
-/-- **Frage:** Ich bin Bundesbeamter (1992 aufgenommen, 1968 geboren) und gehe nach 40 ruhegenussfähigen Dienstjahren ohne Abschlag in den Ruhestand. Bekomme ich 80 % meiner Berechnungsgrundlage als Ruhegenuss?
+/-- **Frage:** Ich bin Bundesbeamter (am 1. März 1996 aufgenommen, am 15. Februar 1971 geboren) und gehe am 1. März 2036 nach 40 ruhegenussfähigen Dienstjahren, ohne Abschlag (mit Ablauf des Monats, in dem ich 65 werde), in den Ruhestand. Bekomme ich 80 % meiner Berechnungsgrundlage als Ruhegenuss?
     **Antwort:** Nein, 80 % sind nur die Bemessungsgrundlage (§ 5 Abs 1 PG); der Ruhegenuss ist davon das Prozentausmaß nach § 7 Abs 1 PG: 40 Jahre mal 2,2222 % sind 88,888 %, auf zwei Kommastellen gerundet 88,89 %. Das sind 71,11 % der Berechnungsgrundlage
-    (bei 4 500,00 Euro 3 200,04 Euro). Das gilt für die Grundregel; die Übergangsvorschriften (§§ 90 ff PG, Parallelrechnung) sind im Modell nicht abgebildet. -/
+    (bei 4 500,00 Euro 3 200,04 Euro). Das gilt für die Grundregel; die Übergangsvorschriften (§§ 90a, 92 bis 94 PG, Vergleichsberechnung) sind im Modell nicht abgebildet. Wer vor dem 1. Mai 1995 aufgenommen wurde und am 31. Dezember 2003 mindestens zehn Jahre Gesamtdienstzeit hatte,
+    wird nicht nach § 7, sondern nach § 90 Abs 1 PG bemessen; deshalb ist hier ein Beamter gewählt, auf den § 90 nicht zutrifft. -/
 theorem frage_ruhegenuss_40_jahre :
-    altersvorsorge ⟨1992, 3, 1⟩ ⟨1968, 5, 20⟩ = .pg1965 ∧ ausmass 40 0 = 8889 ∧ ruhegenuss 450000 8000 40 0 = 320004 := by
+    altersvorsorge ⟨1996, 3, 1⟩ ⟨1971, 2, 15⟩ = .pg1965 ∧ kuerzungsmonate ⟨1971, 2, 15⟩ ⟨2036, 3, 1⟩ = 0 ∧ erhoehungsmonate ⟨1971, 2, 15⟩ ⟨2036, 3, 1⟩ = 0 ∧
+    ausmass 40 0 = 8889 ∧ ruhegenuss 450000 8000 40 0 = 320004 := by
   decide
 
 open PG1965.Ruhegenuss in
 /-- **Frage:** Ich werde zwölf Monate vor dem Ablauf des Monats, in dem ich 65 werde, wegen Dienstunfähigkeit in den Ruhestand versetzt (kein Dienstunfall). Wird das Prozentausmaß der Bemessungsgrundlage um 3,36 Prozentpunkte gekürzt?
-    **Antwort:** Ja, für jeden Monat zwischen der Wirksamkeit der Versetzung und dem Ablauf des Monats, in dem ich das 65. Lebensjahr vollende, sind 0,28 Prozentpunkte zu kürzen (§ 5 Abs 2 PG): 12 mal 0,28 sind 3,36, also 76,64 statt 80 %.
+    **Antwort:** Ja, für jeden Monat zwischen der Wirksamkeit der Versetzung und dem Ablauf des Monats, in dem ich das 65. Lebensjahr vollende, sind 0,28 Prozentpunkte zu kürzen (§ 5 Abs 2 PG): 12 mal 0,28 sind 3,36, also 76,64 statt 80 % (Grundregel; das Übergangsrecht der §§ 90 ff PG ist im Modell nicht abgebildet).
     Wäre die Dienstunfähigkeit überwiegend Folge eines Dienstunfalls mit zuerkannter Versehrtenrente, gäbe es keine Kürzung (§ 5 Abs 4 PG); eine Untergrenze von 62 % gilt nach 65 Monaten (Abs 5). -/
 theorem frage_abschlag_zwoelf_monate :
     bemessungsprozent 28 12 0 = 7664 ∧ bemessungsprozent 28 0 0 = 8000 ∧ bemessungsprozent 28 65 0 = 6200 := by

@@ -323,20 +323,29 @@ example : teilbezug 352235 20 40 = 176118 ∧ teilbezug 352235 30 40 = 264176 �
 
 /-! ## Aufhebung einer Kündigung (§ 6 Abs 6) -/
 
-/-- § 6 Abs 6 GehG: Nachzahlung nach Aufhebung einer Kündigung oder Entlassung in Cent: Monatsbezug für `monate` Monate des aufgelösten Dienstverhältnisses
-    abzüglich dessen, was durch anderweitige Verwendung erworben wurde (`anderweitigJeMonat` je Monat); für die ersten drei Monate unterbleibt die Anrechnung.
-    Der Betrag wird nicht negativ. -/
+/-- § 6 Abs 6 GehG: Nachzahlung nach Aufhebung einer Kündigung oder Entlassung in Cent: Monatsbezug für `monate` Monate des aufgelösten Dienstverhältnisses; für die ersten drei Monate
+    unterbleibt die Anrechnung (sie gebühren voll), für jeden weiteren Monat wird abgezogen, was durch anderweitige Verwendung erworben wurde (`anderweitigJeMonat`). Ein Monat
+    nach dem dritten bringt nie einen negativen Betrag und mindert die ersten drei Monate nicht. -/
 def nachzahlungNachAufhebung (monatsbezug monate anderweitigJeMonat : Nat) : Nat :=
-  monatsbezug * monate - anderweitigJeMonat * (monate - 3)
+  monatsbezug * min monate 3 + (monatsbezug * (monate - 3) - anderweitigJeMonat * (monate - 3))
 
 /-- Befund: Innerhalb der ersten drei Monate wird nichts angerechnet; es gebührt der volle Monatsbezug. -/
 theorem nachzahlung_drei_monate_ungekuerzt (b m a : Nat) (h : m ≤ 3) : nachzahlungNachAufhebung b m a = b * m := by
   unfold nachzahlungNachAufhebung
-  have : m - 3 = 0 := by omega
-  simp [this]
+  have h1 : m - 3 = 0 := by omega
+  have h2 : min m 3 = m := by omega
+  simp [h1, h2]
 
-/-- Beispiele: Sechs Monate zu 3 000 Euro, anderweitig 1 000 Euro je Monat: 18 000 Euro minus 3 000 Euro (drei angerechnete Monate) ergibt 15 000 Euro. -/
-example : nachzahlungNachAufhebung 300000 6 100000 = 1500000 ∧ nachzahlungNachAufhebung 300000 3 100000 = 900000 := by decide
+/-- Befund: Die ersten drei Monate gebühren immer voll, wie hoch der anderweitige Erwerb auch ist (Gegenbeispiel zur Rechnung ohne Untergrenze: 3 000 Euro Monatsbezug, 10 000 Euro
+    anderweitig je Monat, sechs Monate: 9 000 Euro, nicht 0). -/
+theorem nachzahlung_mindestens_drei_monate (b m a : Nat) : b * min m 3 ≤ nachzahlungNachAufhebung b m a := by
+  unfold nachzahlungNachAufhebung
+  omega
+
+/-- Beispiele: Sechs Monate zu 3 000 Euro, anderweitig 1 000 Euro je Monat: 9 000 Euro für die ersten drei Monate und 3 mal 2 000 Euro, zusammen 15 000 Euro; bei hohem anderweitigem
+    Erwerb (10 000 Euro je Monat) bleiben die 9 000 Euro der ersten drei Monate. -/
+example : nachzahlungNachAufhebung 300000 6 100000 = 1500000 ∧ nachzahlungNachAufhebung 300000 3 100000 = 900000 ∧
+    nachzahlungNachAufhebung 300000 6 1000000 = 900000 := by decide
 
 /-! ## Übergenuss (§ 13a Abs 1, 2 und 5) -/
 

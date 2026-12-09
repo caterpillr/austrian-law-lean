@@ -41,7 +41,7 @@ Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, al
 
 * **Vier Tage ab Kenntnis, nicht ab Aufnahme (`kenntnis_nach_amtsende_spaeter`):** Die Frist des § 19 Abs 1 beginnt mit der Kenntnis des Gerichts. Geht die Verständigung nach Ende der Amtsstunden ein,
   tritt die Kenntnis erst am nächsten Werktag ein (RS0131695); die vier Tage laufen dann später (`anhoerung_beispiele`). Das Fristende ist nach dem Modell der rechnerische Endtag, bei einem Samstag,
-  Sonntag oder Feiertag der nächste andere Tag (`UbG.Fristen`, Lesart); ohne diese Verschiebung wäre es ein Samstag.
+  Sonntag oder Feiertag der nächste andere Tag (`UbG.Fristen`, § 126 Abs 2 ZPO); ohne diese Verschiebung wäre es ein Samstag.
 * **Aufhebung ist die Regel, Aufschub die Ausnahme (`aufschub_nur_mit_beiden`):** Erklärt das Gericht die Unterbringung für unzulässig, ist sie sogleich aufzuheben; sie bleibt nur dann bis zur
   Entscheidung über den Rekurs bestehen, wenn der Abteilungsleiter Rekurs erhebt und das Gericht dem Rekurs aufschiebende Wirkung zuerkennt (§ 20 Abs 2, § 26 Abs 3).
 * **Die erste Genehmigung reicht höchstens drei Monate ab Beginn (`beschluss_hoechstens_drei_monate`):** Die gerichtlich festgesetzte Frist darf drei Monate ab dem Beginn der Unterbringung nicht übersteigen
@@ -49,8 +49,8 @@ Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, al
 * **Der Abteilungsleiter hat die kürzere Rekursfrist (`abteilungsleiter_frist_kuerzer`):** Sieben Tage gegen vierzehn Tage des Patienten, bei gleichem Zustelltag.
 
 **Annahmen und Lesarten:**
-* Die Fristen sind nach § 125 Abs 2 und § 126 ZPO gerechnet (`UbG.Fristen`): Der Ereignistag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere
-  Tag der letzte Tag (Lesart für das Außerstreitverfahren). Tage sind Tageszahlen ab dem 1. Jänner 2000.
+* Die Fristen sind nach § 125 und § 126 ZPO gerechnet (`UbG.Fristen`; § 12 Abs 2 UbG erklärt das Außerstreitgesetz für anwendbar, § 23 Abs 1 AußStrG die Fristregeln der ZPO sinngemäß): Der Ereignistag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere
+  Tag der letzte Tag. Lesart ist nur das „sinngemäß“ für die einzelne Frist. Tage sind Tageszahlen ab dem 1. Jänner 2000.
 * Die Frist des Abteilungsleiters nach § 28 Abs 2 („innerhalb von sieben Tagen“) nennt keinen Beginn; das Modell rechnet ab Zustellung, wie es § 16 Abs 2 HeimAufG ausdrücklich sagt (Lesart, Issue-Kandidat).
 * „Werktag“ ist für den Eingang nach Amtsende Montag bis Freitag ohne gesetzliche Feiertage (`UbG.Fristen.kalenderWerktag`); RS0131695 sagt „nächstfolgender Werktag“ ohne Definition.
 * Die Höchstfrist der ersten Genehmigung (drei Monate ab Beginn) wird nach § 125 Abs 2 ZPO als derselbe Tag drei Monate später gerechnet (mit Klemmung am Monatsende) und nicht verschoben, denn sie ist eine
@@ -82,7 +82,7 @@ def kenntnisTag (eingelangt : Nat) (nachAmtsende : Bool) : Nat :=
   if nachAmtsende = true then naechsterWerktag eingelangt else eingelangt
 
 /-- § 19 Abs 1 Satz 1 UbG: Spätestens an diesem Tag hat sich das Gericht einen persönlichen Eindruck vom Patienten zu verschaffen: vier Tage ab Kenntnis (Ereignistag nicht mitgezählt,
-    Verschiebung bei freiem Tag, Lesart siehe `UbG.Fristen`). -/
+    Verschiebung bei freiem Tag, siehe `UbG.Fristen`). -/
 def anhoerungSpaetestens (kenntnis : Nat) : Nat := fristendeTage kenntnis 4
 
 /-- § 20 Abs 1 UbG: Spätestens an diesem Tag hat die mündliche Verhandlung stattzufinden: 14 Tage nach der Anhörung. -/
@@ -159,7 +159,7 @@ theorem beschluss_hoechstens_drei_monate (s : Sachverhalt) (beginn : Datum) (f :
     · cases h
   · cases h
 
-/-- Sind die Voraussetzungen nicht erfüllt, kann der Beschluss nie „zulässig“ lauten. -/
+/-- Sind die Voraussetzungen nicht erfüllt, kann der Beschluss nie „zulässig“ lauten (ausgewiesen: entfaltet `beschluss`). -/
 theorem ohne_voraussetzungen_nie_zulaessig (s : Sachverhalt) (hs : pruefe s ≠ .erfuellt) (beginn : Datum) (f : Nat) (r a : Bool) (e : Nat) :
     beschluss s beginn f r a ≠ .zulaessigBis e := by
   simp [beschluss, hs]
@@ -208,7 +208,7 @@ def beantwortung (wer : Beteiligter) (zustellungDesRekurses : Nat) : Recht :=
   | .vertreter => .bis (fristendeTage zustellungDesRekurses 7)
   | .abteilungsleiter => .keinRecht
 
-/-- Der Patient hat gegen einen Beschluss, mit dem die Unterbringung für unzulässig erklärt wird, kein Rekursrecht (er ist nicht beschwert), der Abteilungsleiter keines gegen „zulässig“. -/
+/-- Der Patient hat gegen einen Beschluss, mit dem die Unterbringung für unzulässig erklärt wird, kein Rekursrecht (er ist nicht beschwert), der Abteilungsleiter keines gegen „zulässig“ (ausgewiesen: entfaltet `rekurs`). -/
 theorem rekurs_nur_gegen_beschwerenden_beschluss (z : Nat) :
     rekurs .patient .unzulaessig z = .keinRecht ∧ rekurs .abteilungsleiter .zulaessig z = .keinRecht := by
   simp [rekurs]

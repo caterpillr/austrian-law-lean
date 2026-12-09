@@ -8,7 +8,7 @@ import AustrianLawLean.HeimAufG.Gericht
 /-!
 # Fall: Zwei Wege zum Gericht, in der psychiatrischen Abteilung und im Pflegeheim
 
-**Fiktiver Fall.** Alle Personen, Einrichtungen und Zahlen sind erfunden; es gibt keinen Bezug zu einem wirklichen Fall. Die Fristen sind nach den Lesarten der Module gerechnet (siehe die Dateiköpfe von `UbG.Fristen` und `HeimAufG.Gericht`).
+**Fiktiver Fall.** Alle Personen, Einrichtungen und Zahlen sind erfunden; es gibt keinen Bezug zu einem wirklichen Fall. Die Fristen sind nach den Regeln der Module gerechnet (siehe die Dateiköpfe von `UbG.Fristen` und `HeimAufG.Gericht`; die Höchstdauern und der Beginn der Jahresfrist sind Lesarten).
 
 ## Sachverhalt
 
@@ -27,7 +27,7 @@ Gesundheits- und Krankenpflege, den die Einrichtung dazu betraut hat, ordnet an,
 6. Gilt das HeimAufG für das Pflegeheim, ist das eine Freiheitsbeschränkung, wer durfte sie anordnen, und wäre sie zulässig, wenn die Gefahr durch andere Maßnahmen abgewendet werden könnte?
 7. Das Bettgitter bleibt länger als 48 Stunden hochgezogen: Braucht der Leiter ein ärztliches Dokument?
 8. Der Vertreter von Person B beantragt am Dienstag, 12. Jänner 2027, die gerichtliche Überprüfung. Bis wann muss das Gericht sie anhören, bis wann muss die mündliche Verhandlung stattfinden, wenn die Anhörung am Dienstag, 19. Jänner, stattfindet?
-9. Der Beschluss wird am Dienstag, 2. Februar 2027, verkündet. Wie lange darf die Freiheitsbeschränkung höchstens für zulässig erklärt werden, und wie viel kürzer wäre die Höchstdauer bei einer Unterbringung nach dem UbG?
+9. Der Beschluss wird am Dienstag, 2. Februar 2027, verkündet. Wie lange darf die Freiheitsbeschränkung höchstens für zulässig erklärt werden, und wie viel kürzer wäre die Höchstdauer nach dem UbG, wenn die Unterbringung am selben Tag begonnen hätte (im UbG zählt der Beginn der Unterbringung, nicht die Verkündung)?
 10. Wann muss der Leiter Vertreter und Vertrauensperson verständigen, wenn die Frist am Montag, 2. August 2027, abläuft und die Freiheitsbeschränkung länger dauern soll?
 
 ## Was der Fall zeigt
@@ -35,7 +35,7 @@ Gesundheits- und Krankenpflege, den die Einrichtung dazu betraut hat, ordnet an,
 * **Voraussetzungen der Unterbringung (Teil A, Frage 1):** Psychische Krankheit, ernstliche und erhebliche Gefährdung im Zusammenhang damit und fehlende andere Behandlung ergeben „erfüllt“ (`voraussetzungen_erfuellt`); eine
   bloße geistige Behinderung ohne psychische Krankheit genügt im UbG nicht, im Heim nach § 4 HeimAufG dagegen (`behinderung_nur_im_heim`).
 * **Anhörung und Verhandlung (Frage 2):** Die Verständigung nach Ende der Amtsstunden gilt erst am nächsten Werktag als bekannt (Dienstag, 12. Jänner, OGH RS0131695); vier Tage ab Kenntnis führen auf Samstag, 16. Jänner, und damit
-  (Lesart) auf Montag, 18. Jänner; am 14. Jänner ist die Anhörung rechtzeitig, die Verhandlung spätestens am Donnerstag, 28. Jänner (`anhoerung_und_verhandlung`).
+  (§ 126 Abs 2 ZPO) auf Montag, 18. Jänner; am 14. Jänner ist die Anhörung rechtzeitig, die Verhandlung spätestens am Donnerstag, 28. Jänner (`anhoerung_und_verhandlung`).
 * **Höchstdauer der Genehmigung (Frage 3):** Drei Monate ab Beginn der Unterbringung ergeben Sonntag, 11. April 2027; die Frist bis Freitag, 9. April ist zulässig, bis Montag, 12. April zu lang (`hoechstdauer_ubg`).
 * **Rekurs (Frage 4):** Person A kann bis Montag, 15. Februar 2027, Rekurs erheben; der Abteilungsleiter hat gegen „zulässig“ kein Rekursrecht (`rekurs_person_a`).
 * **Fortdauer (Frage 5):** Die Mitteilung ist spätestens am 5. April 2027 fällig (vier Tage vor dem 9. April); die weitere Frist darf bei einer Gesamtdauer innerhalb eines Jahres höchstens sechs Monate betragen (`fortdauer_ubg`).
@@ -43,13 +43,13 @@ Gesundheits- und Krankenpflege, den die Einrichtung dazu betraut hat, ordnet an,
   Dienstes für Gesundheits- und Krankenpflege; die Gesamtbeurteilung lautet „zulässig“, könnte die Gefahr aber anders abgewendet werden, „unzulässig, anderweitig abwendbar“ (`heim_beurteilung`).
 * **Ärztliches Dokument (Frage 7):** Nach mehr als 48 Stunden braucht der Leiter unverzüglich ein ärztliches Dokument, bei genau 48 Stunden noch nicht (`heim_dokument`).
 * **Gericht im Heim (Fragen 8 und 9):** Anhörung binnen sieben Tagen ab Einlangen (spätestens Dienstag, 19. Jänner), Verhandlung innerhalb von 14 Tagen nach der Anhörung (spätestens Dienstag, 2. Februar), Höchstdauer sechs Monate ab Verkündung
-  (Montag, 2. August 2027; RS0132278), im UbG wären es nur drei Monate, also der 2. Mai 2027 (`heim_gericht`).
+  (Montag, 2. August 2027; RS0132278); im UbG wären es nur drei Monate ab dem Beginn der Unterbringung, bei einem Beginn am 2. Februar also der 2. Mai 2027 (`heim_gericht`).
 * **Fortdauer im Heim (Frage 10):** Die Verständigung von Vertreter und Vertrauensperson ist spätestens 14 Tage vor Ablauf fällig, also am 19. Juli 2027 (`heim_fortdauer`).
 
 ## Verwendete Normen
 
 RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: UbG §§ 3, 4, 7, 19, 20, 26, 28, 30 (`NOR40245842` und folgende); HeimAufG §§ 2 bis 7, 11, 12, 13, 15, 16, 19 (`NOR40192834` und folgende);
-ZPO §§ 125 und 126 (Fristenrechnung, Lesart); die NOR-Nummern stehen in den Dateiköpfen von `UbG.Voraussetzungen`, `UbG.Kontrolle`, `UbG.Fortdauer`, `HeimAufG.Freiheitsbeschraenkung` und `HeimAufG.Gericht`.
+ZPO §§ 125 und 126 (Fristenrechnung; sinngemäß nach § 23 Abs 1 AußStrG, den § 12 Abs 2 UbG und § 11 Abs 3 HeimAufG für anwendbar erklären); die NOR-Nummern stehen in den Dateiköpfen von `UbG.Voraussetzungen`, `UbG.Kontrolle`, `UbG.Fortdauer`, `HeimAufG.Freiheitsbeschraenkung` und `HeimAufG.Gericht`.
 
 ## Nicht modelliert
 
@@ -125,8 +125,8 @@ theorem heim_dokument :
     HeimAufG.Freiheitsbeschraenkung.aerztlichesDokumentNoetig 48 false 48 = false := by
   decide
 
-/-- Fragen 8 und 9: Antrag eingelangt Dienstag, 12. Jänner 2027: Anhörung spätestens Dienstag, 19. Jänner; Verhandlung spätestens Dienstag, 2. Februar; Verkündung am 2. Februar: Höchstende Montag, 2. August 2027 (sechs Monate), im UbG
-    nur der 2. Mai 2027 (drei Monate). -/
+/-- Fragen 8 und 9: Antrag eingelangt Dienstag, 12. Jänner 2027: Anhörung spätestens Dienstag, 19. Jänner; Verhandlung spätestens Dienstag, 2. Februar; Verkündung am 2. Februar: Höchstende Montag, 2. August 2027 (sechs Monate ab Verkündung), im UbG
+    bei einem Beginn der Unterbringung am 2. Februar nur der 2. Mai 2027 (drei Monate ab Beginn). -/
 theorem heim_gericht :
     HeimAufG.Gericht.anhoerungSpaetestens (tagNr 2027 1 12) = tagNr 2027 1 19 ∧
     HeimAufG.Gericht.verhandlungSpaetestens (tagNr 2027 1 19) = tagNr 2027 2 2 ∧
@@ -134,7 +134,7 @@ theorem heim_gericht :
     UbG.Kontrolle.hoechstesEnde ⟨2027, 2, 2⟩ = tagNr 2027 5 2 := by
   decide
 
-/-- Frage 10: Ablauf am Montag, 2. August 2027: Verständigung spätestens am 19. Juli 2027; Höchstende der Fortdauer ein Jahr später (Lesart, siehe Spannung zu § 19 Abs 3). -/
+/-- Frage 10: Ablauf am Montag, 2. August 2027: Verständigung spätestens am 19. Juli 2027; Höchstende der Fortdauer ein Jahr später (Lesart, siehe die Annahmen in `HeimAufG.Gericht`). -/
 theorem heim_fortdauer :
     HeimAufG.Gericht.mitteilungSpaetestens (tagNr 2027 8 2) = tagNr 2027 7 19 ∧
     HeimAufG.Gericht.hoechstesEndeFortdauer ⟨2027, 8, 2⟩ = tagNr 2028 8 2 := by

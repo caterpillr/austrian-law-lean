@@ -111,12 +111,12 @@ def bringung (b : Bringung) : BringungErgebnis :=
   else if b.ausnahmeNachParagraph9 = true then .zulaessigNachAusnahme
   else .unzulaessig
 
-/-- § 8 Abs 1: Bescheinigt ein nicht befugter Arzt und liegt keine Ausnahme vor, ist die Bringung unzulässig. -/
+/-- § 8 Abs 1: Bescheinigt ein nicht befugter Arzt und liegt keine Ausnahme vor, ist die Bringung unzulässig (ausgewiesen: entfaltet `bringung`). -/
 theorem ohne_befugte_bescheinigung_unzulaessig (b : Bringung) (h : befugt b.arzt = false) (hA : b.ausnahmeNachParagraph9 = false) :
     bringung b = .unzulaessig := by
   simp [bringung, h, hA]
 
-/-- Die Bescheinigung eines befugten Arztes macht die Bringung nie unzulässig. -/
+/-- Die Bescheinigung eines befugten Arztes macht die Bringung nie unzulässig (ausgewiesen: entfaltet `bringung`). -/
 theorem befugte_bescheinigung_genuegt (b : Bringung) (h : befugt b.arzt = true) (hb : b.bescheinigt = true) :
     bringung b = .zulaessigMitBescheinigung := by
   simp [bringung, h, hb]
@@ -166,7 +166,7 @@ def zweitesZeugnisFolge (anhoerungSchonErfolgt schonAufgehoben vorliegenNachZwei
 theorem zweitesZeugnis_nach_verlangen (verlangtAm : Nat) : verlangtAm < zweitesZeugnisSpaetestens verlangtAm :=
   UbG.Fristen.naechsterWerktag_gt verlangtAm
 
-/-- Verneint das zweite Zeugnis die Voraussetzungen und ist die Sache noch offen, ist die Unterbringung aufzuheben (§ 10 Abs 3 Satz 2). -/
+/-- Verneint das zweite Zeugnis die Voraussetzungen und ist die Sache noch offen, ist die Unterbringung aufzuheben (§ 10 Abs 3 Satz 2) (ausgewiesen: entfaltet `zweitesZeugnisFolge`). -/
 theorem zweitesZeugnis_negativ_hebt_auf :
     zweitesZeugnisFolge false false false = .unterbringungAufheben := by
   decide
@@ -189,10 +189,10 @@ def vereinsVertretung (art : Aufnahmeart) (zustimmungDesPatienten : Bool) : Vert
   | .ohneVerlangen => .kraftGesetzes
   | .aufVerlangen => if zustimmungDesPatienten = true then .mitZustimmung else .keine
 
-/-- § 14 Abs 1: Bei einer Unterbringung ohne Verlangen ist der Verein immer kraft Gesetzes Vertreter, auch gegen den Willen des Patienten. -/
+/-- § 14 Abs 1: Bei einer Unterbringung ohne Verlangen ist der Verein immer kraft Gesetzes Vertreter, auch gegen den Willen des Patienten (ausgewiesen: entfaltet `vereinsVertretung`). -/
 theorem ohne_verlangen_immer_vertreten (z : Bool) : vereinsVertretung .ohneVerlangen z = .kraftGesetzes := rfl
 
-/-- § 14 Abs 6: Bei einer Unterbringung auf Verlangen vertritt der Verein nur mit Zustimmung des Patienten. -/
+/-- § 14 Abs 6: Bei einer Unterbringung auf Verlangen vertritt der Verein nur mit Zustimmung des Patienten (ausgewiesen: entfaltet `vereinsVertretung`). -/
 theorem auf_verlangen_nur_mit_zustimmung (z : Bool) :
     vereinsVertretung .aufVerlangen z ≠ .kraftGesetzes := by
   cases z <;> simp [vereinsVertretung]

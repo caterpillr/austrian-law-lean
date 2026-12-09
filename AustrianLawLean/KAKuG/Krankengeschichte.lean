@@ -58,7 +58,8 @@ Abgefragt: `ris.py judikatur "KAKuG §10" --gericht Justiz --text` (1 Treffer).
   ist ausdrücklich Pflichtinhalt der Krankengeschichte (Abs 1 Z 2 lit a).
 * **Der Arzt im Spital (`aerztegesetz_ausnahme_wirkt_im_spital`):** Gilt für eine Ärztin im Spital eine Ausnahme von der
   Verschwiegenheit nach § 54 Abs 2 ÄrzteG, so ist auch die Geheimhaltungspflicht nach § 9 KAKuG durchbrochen, denn die
-  Durchbrechungen bestimmen sich nach den berufsrechtlichen Vorschriften.
+  Durchbrechungen bestimmen sich nach den berufsrechtlichen Vorschriften. Der Satz ist **ausgewiesen**: Er setzt das Ergebnis
+  von `AerzteG.Verschwiegenheit.offenbarung` als Wahrheitswert in `geheimhaltung` ein und entfaltet damit § 9 Abs 2 Satz 1.
 
 **Annahmen:** (1) Zehn, 30 Jahre usw. sind ganze Jahre; wann die Frist beginnt, sagt § 10 nicht (siehe
 `AerzteG.Dokumentation` zur Lesart). (2) Ob die Beweiskraft eines Bestandteils 30 Jahre gegeben ist, ist eine
@@ -68,8 +69,12 @@ Wertung (Parameter).
 
 * Die Landesausführungsgesetze und die tatsächlich vorgesehenen Fristen je Land (Landesrecht, Tabelle nicht gelesen),
   die Mikrofilmung und Lesbarkeit, die Übermittlung von Kopien an Gerichte und Behörden (Z 4), die Aufbewahrung bei
-  Dritten (Abs 5), Kosten der Kopien nach Art 15 Abs 3 DSGVO (die DSGVO selbst ist nicht modelliert).
-* Die Ahndung von Zuwiderhandlungen gegen die Geheimhaltung (§ 9 Abs 3), das Verhältnis zum Datenschutzrecht.
+  Dritten (Abs 5), Kosten der Kopien nach Art 15 Abs 3 DSGVO (Satz 1: eine Kopie ist zur Verfügung zu stellen; Satz 2: für weitere Kopien kann ein
+  angemessenes Entgelt verlangt werden; das Modul `DSGVO.Betroffenenrechte` kennt nur die erste Kopie ohne Kosten, § 10 Abs 1 Z 4a
+  verweist darauf und gibt nicht selbst eine Regel für das Entgelt).
+* Die Ahndung von Zuwiderhandlungen gegen die Geheimhaltung (§ 9 Abs 3), das Verhältnis zum Datenschutzrecht, die Z 1, 4, 5, 6 und 8 des
+  § 10 Abs 1 (Vormerke, Übermittlung an Gerichte und Behörden, Mitteilungen, Entnahmen, Widersprüche) und § 10 Abs 3 und 4 (wer die
+  Krankengeschichte führt; keine Aufzeichnung psychologischer und psychotherapeutischer Geheimnisse).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -160,8 +165,9 @@ inductive Geheimhaltung where
 def geheimhaltung (berufsrechtlicheDurchbrechung oeffentlichesInteresseGerechtfertigt : Bool) : Geheimhaltung :=
   if berufsrechtlicheDurchbrechung || oeffentlichesInteresseGerechtfertigt then .durchbrochen else .gilt
 
-/-- Befund (§ 9 Abs 2, § 54 Abs 2 ÄrzteG): Eine Ausnahme von der ärztlichen Verschwiegenheit durchbricht auch die
-    Geheimhaltung der Ärztin oder des Arztes in der Krankenanstalt. -/
+/-- Befund (§ 9 Abs 2, § 54 Abs 2 ÄrzteG), ausgewiesen (entfaltet nur § 9 Abs 2 Satz 1: das Ergebnis der Prüfung nach dem
+    Ärztegesetz wird als berufsrechtliche Durchbrechung eingesetzt): Eine Ausnahme von der ärztlichen Verschwiegenheit
+    durchbricht auch die Geheimhaltung der Ärztin oder des Arztes in der Krankenanstalt. -/
 theorem aerztegesetz_ausnahme_wirkt_im_spital (o : AerzteG.Verschwiegenheit.Offenbarung)
     (h : AerzteG.Verschwiegenheit.offenbarung o ≠ .verschwiegenheitGilt) :
     geheimhaltung (decide (AerzteG.Verschwiegenheit.offenbarung o ≠ .verschwiegenheitGilt)) false = .durchbrochen := by

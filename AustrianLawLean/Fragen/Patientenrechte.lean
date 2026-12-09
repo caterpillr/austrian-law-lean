@@ -16,9 +16,11 @@ namespace AustrianLawLean.Fragen.Patientenrechte
 /-! ## Patientenrechte: Krankengeschichte, Behandlung, Verschwiegenheit -/
 
 open AerzteG.Dokumentation in
-/-- **Frage:** Ich bin Patientin und will eine Kopie meiner Krankengeschichte. Muss ich dafür zahlen?
-    **Antwort:** Nein, jedenfalls nicht für die erste Kopie: Auf Verlangen ist mir eine erste Kopie der Dokumentation unentgeltlich zur
-    Verfügung zu stellen (§ 51 Abs 1 ÄrzteG). Für weitere Abschriften darf die Ärztin Kostenersatz verlangen (Lesart des Satzes „eine erste Kopie“). -/
+/-- **Frage:** Ich war bei meiner Hausärztin in Behandlung und will eine Kopie ihrer Aufzeichnungen über mich. Muss ich dafür zahlen?
+    **Antwort:** Nein, jedenfalls nicht für die erste Kopie: Die Ärztin hat mir Einsicht in die Dokumentation zu gewähren oder gegen Kostenersatz
+    Abschriften zu ermöglichen, wobei eine erste Kopie unentgeltlich zur Verfügung zu stellen ist (§ 51 Abs 1 ÄrzteG). Für weitere Abschriften darf sie
+    Kostenersatz verlangen (Lesart des Satzes „eine erste Kopie“). Im Spital gilt für die Krankengeschichte § 10 Abs 1 Z 4a KAKuG mit Art 15 Abs 3 DSGVO
+    (nicht modelliert). -/
 theorem frage_kopie_krankengeschichte :
     kopieEntgelt 1 = .unentgeltlich ∧ kopieEntgelt 2 = .kostenersatz := by
   decide
@@ -46,19 +48,20 @@ theorem frage_kindesmisshandlung_anzeige :
 /-! ## Krankenanstalt und Pflege -/
 
 open KAKuG.Kostenbeitrag in
-/-- **Frage:** Ich bin Erwachsene, sozialversichert und liege 10 Tage in einem Wiener Fondsspital in der allgemeinen Gebührenklasse. Muss ich dafür zahlen?
+/-- **Frage:** Ich bin Erwachsene, sozialversichert und liege im Jahr 2026 10 Tage in einem Wiener Fondsspital in der allgemeinen Gebührenklasse. Muss ich dafür zahlen?
     **Antwort:** Ja, ein Kostenbeitrag fällt an, im Modell 15,59 Euro je Verpflegstag (13,41 Kostenbeitrag, 1,45 Fondsbeitrag, 0,73 Entschädigungsbeitrag
-    nach § 46a Wr. KAG und der Kostenbeitragsverordnung), also 155,90 Euro für 10 Tage. Eingehoben werden höchstens 28 Tage im Kalenderjahr
-    (§ 27a Abs 5 KAKuG); Kinder unter 18 zahlen nichts. -/
+    nach § 46a Wr. KAG und der Kostenbeitragsverordnung für 2026), also 155,90 Euro für 10 Tage. Eingehoben werden höchstens 28 Tage im Kalenderjahr
+    (§ 46a Abs 1, 5 und 6 Wr. KAG; im Grundsatzgesetz § 27a KAKuG); Kinder unter 18 zahlen nichts. -/
 theorem frage_wien_kostenbeitrag :
     wienTagessatz wien erwachsene = 1559 ∧ betrag 1559 10 0 = 15590 := by
   decide
 
 open GuKG.Kompetenz in
 /-- **Frage:** Darf eine diplomierte Pflegeperson im Spital ohne ärztliche Anordnung eine Infusion anhängen?
-    **Antwort:** Nein, eine medizinische Therapie wie eine Infusion darf nur nach ärztlicher Anordnung durchgeführt werden (§ 15 GuKG), im Einzelfall
-    schriftlich oder, bei standardisierter Diagnostik, generell; ohne Anordnung ist sie nicht zulässig. Bei Anordnung im Einzelfall darf sie die Pflegeperson
-    durchführen, sofern die Maßnahme im Berufsbild liegt (Befund des Modells). -/
+    **Antwort:** Nein, eine medizinische Therapie wie eine Infusion darf die Pflegeperson nur nach ärztlicher Anordnung durchführen (§ 15 Abs 1 GuKG);
+    eine generelle Anordnung nennt das Gesetz nur für standardisierte diagnostische Maßnahmen, ohne Anordnung ist die Infusion nicht zulässig. Bei einer
+    Anordnung im Einzelfall darf sie die Pflegeperson durchführen, sofern die Maßnahme im Berufsbild liegt und keine andere Qualifikation verlangt (§ 15 Abs 3;
+    Befund des Modells). -/
 theorem frage_infusion_ohne_anordnung :
     zulaessigkeit { infusion with anordnung := .keine } = .anordnungFehlt ∧ zulaessigkeit infusion = .nachAnordnung := by
   decide

@@ -50,7 +50,7 @@ Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (34 Treffer, die
   (`erneutes_verlangen_verlaengert_nur`).
 
 **Annahmen:** Die Wochen werden vom Tag des Beginns der Unterbringung an gezählt: Sechs Wochen enden mit Ablauf des Tages, der durch seine Benennung dem Beginntag entspricht
-(Lesart nach § 125 Abs 2 ZPO, `UbG.Fristen`); der letzte Tag der Unterbringung auf Verlangen ist also der Beginntag plus 42 beziehungsweise 70 Tage. Ob auch der Wortlaut des § 7
+(§ 125 Abs 2 ZPO, nach § 23 Abs 1 AußStrG sinngemäß anwendbar, `UbG.Fristen`); der letzte Tag der Unterbringung auf Verlangen ist also der Beginntag plus 42 beziehungsweise 70 Tage. Ob auch der Wortlaut des § 7
 (eine Höchstdauer, keine Frist für eine Handlung) so zu rechnen ist, ist Lesart; eine Verschiebung wegen eines Wochenendes gibt es für eine Höchstdauer nicht. Tage sind Tageszahlen
 ab dem 1. Jänner 2000 (`AVG.Fristen.tagNr`).
 
@@ -116,12 +116,12 @@ theorem pruefe_erfuellt_iff (s : Sachverhalt) :
   obtain ⟨a, b, c⟩ := s
   cases a <;> cases b <;> cases c <;> simp [pruefe]
 
-/-- Ohne psychische Krankheit liegen die Voraussetzungen der Unterbringung nie vor, wie schwer die Gefährdung auch ist (§ 3 Z 1). -/
+/-- Ohne psychische Krankheit liegen die Voraussetzungen der Unterbringung nie vor, wie schwer die Gefährdung auch ist (§ 3 Z 1) (ausgewiesen: entfaltet `pruefe`). -/
 theorem ohne_krankheit_nie_unterbringung (s : Sachverhalt) (h : s.psychischeKrankheit = false) :
     pruefe s ≠ .erfuellt := by
   simp [pruefe, h]
 
-/-- Ist eine ausreichende Behandlung in anderer Weise möglich, liegen die Voraussetzungen nie vor, auch bei Krankheit und Gefährdung (§ 3 Z 2). -/
+/-- Ist eine ausreichende Behandlung in anderer Weise möglich, liegen die Voraussetzungen nie vor, auch bei Krankheit und Gefährdung (§ 3 Z 2) (ausgewiesen: entfaltet `pruefe`). -/
 theorem andere_behandlung_geht_vor (s : Sachverhalt) (h : s.anderweitigAusreichendBehandelbar = true) :
     pruefe s ≠ .erfuellt := by
   obtain ⟨a, b, c⟩ := s
@@ -166,7 +166,7 @@ def aufVerlangen (s : Sachverhalt) (v : Verlangen) : AufVerlangen :=
   else if v.widerrufen = true then .widerrufen
   else .zulaessig
 
-/-- § 4 Abs 1 Satz 2: Wer nicht entscheidungsfähig ist, wird nie auf Verlangen untergebracht, gleichgültig, wie das Verlangen gestellt wurde. -/
+/-- § 4 Abs 1 Satz 2: Wer nicht entscheidungsfähig ist, wird nie auf Verlangen untergebracht, gleichgültig, wie das Verlangen gestellt wurde (ausgewiesen: entfaltet `aufVerlangen`). -/
 theorem nicht_entscheidungsfaehig_nie_zulaessig (s : Sachverhalt) (v : Verlangen) (h : v.entscheidungsfaehig = false) :
     aufVerlangen s v ≠ .zulaessig := by
   unfold aufVerlangen
@@ -183,7 +183,7 @@ theorem aufVerlangen_zulaessig_iff (s : Sachverhalt) (v : Verlangen) :
   obtain ⟨a, b, c, d, e⟩ := v
   by_cases hp : pruefe s = .erfuellt <;> cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [aufVerlangen, hp]
 
-/-- Ein Widerruf beendet die Unterbringung auf Verlangen, auch wenn alles andere in Ordnung war (§ 4 Abs 3). -/
+/-- Ein Widerruf beendet die Unterbringung auf Verlangen, auch wenn alles andere in Ordnung war (§ 4 Abs 3) (ausgewiesen: entfaltet `aufVerlangen`). -/
 theorem widerruf_beendet (s : Sachverhalt) (v : Verlangen) (hs : pruefe s = .erfuellt) (he : v.entscheidungsfaehig = true)
     (hf1 : v.eigenhaendigSchriftlich = true) (hf2 : v.inGegenwartDesAbteilungsleiters = true) (hf3 : v.vorDerUnterbringung = true)
     (hw : v.widerrufen = true) :
@@ -198,7 +198,7 @@ inductive Dauer where
   | innerhalbSechsWochen
   /-- Der Tag liegt nach den sechs Wochen, aber innerhalb der zehn Wochen, und ein erneutes Verlangen (§§ 3 bis 6 sinngemäß) liegt vor. -/
   | innerhalbZehnWochenMitErneutemVerlangen
-  /-- Der Tag liegt hinter der zulässigen Dauer; eine Verlängerung ist nicht zulässig (§ 7 Satz 2). -/
+  /-- Der Tag liegt hinter der zulässigen Dauer; eine Verlängerung der Unterbringung auf Verlangen ist nicht zulässig (§ 7 Satz 2). Eine Fortsetzung ohne Verlangen, wenn die Voraussetzungen weiter vorliegen, regelt § 11 Z 2 UbG (nicht modelliert). -/
   | ueberschritten
   deriving DecidableEq, Repr
 
@@ -225,7 +225,7 @@ theorem dauer_hoechstens_zehn_wochen (beginn heute : Nat) (e : Bool) (h : pruefe
       apply h
       simp [pruefeDauer, letzterTag, h1, h2]
 
-/-- § 7: Ohne erneutes Verlangen endet die Unterbringung auf Verlangen mit dem 42. Tag nach dem Beginn; am 43. Tag ist die Dauer überschritten. -/
+/-- § 7: Ohne erneutes Verlangen endet die Unterbringung auf Verlangen mit dem 42. Tag nach dem Beginn; am 43. Tag ist die Dauer überschritten (ausgewiesen: entfaltet `pruefeDauer`). -/
 theorem sechs_wochen_ohne_erneutes_verlangen (beginn : Nat) :
     pruefeDauer beginn (beginn + 42) false = .innerhalbSechsWochen ∧ pruefeDauer beginn (beginn + 43) false = .ueberschritten := by
   simp [pruefeDauer, letzterTag]

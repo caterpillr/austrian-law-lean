@@ -25,7 +25,7 @@ Eine Bundesbeamtin der Verwendungsgruppe A 2 im Allgemeinen Verwaltungsdienst is
 * **Pensionssystem:** Aufnahme 1992 und Geburt 1965 liegen vor dem 1. Jänner 2005 und dem 1. Jänner 1976: Das Pensionsgesetz 1965 gilt (§ 1 Abs 14 PG, `pensionssystem`).
 * **Gehalt:** Beginn des Besoldungsdienstalters am 1. März 1992: 17 Vorrückungen bis 1. März 2026, also Gehaltsstufe 18 mit 5 246,20 Euro; die letzte Stufe 19 ist am 1. März 2028 erreicht, die kleine Dienstalterszulage (352,50 Euro) ab 1. März 2030, die große
   (468,10 Euro) ab 1. März 2032 (`gehalt_stufe_18`, `vorrueckung_und_zulage`). Die Sonderzahlung für das vierte Quartal beträgt 50 % des Monatsbezugs: 2 623,10 Euro (`sonderzahlung_q4`). Ein Gehaltsabschluss für 2027 ist im RIS nicht kundgemacht; die Zahlen gelten deshalb auch für Jänner 2027 (`gehalt_jaenner_2027`).
-* **Ruhegenuss bei Versetzung am 1. Jänner 2027:** Das 65. Lebensjahr vollendet sie mit Ablauf des 14. Juli 2030; zwischen dem 1. Jänner 2027 und dem Ablauf des Juli 2030 liegen 43 Monate, die Kürzung beträgt 43 mal 0,28 Prozentpunkte, das Prozentausmaß der Bemessungsgrundlage also 67,96 % statt 80 %. Die Dienstzeit
+* **Ruhegenuss bei Versetzung am 1. Jänner 2027 (Grundregel, siehe „Nicht modelliert“: für diese Beamtin gilt § 90 PG):** Das 65. Lebensjahr vollendet sie mit Ablauf des 14. Juli 2030; zwischen dem 1. Jänner 2027 und dem Ablauf des Juli 2030 liegen 43 Monate, die Kürzung beträgt 43 mal 0,28 Prozentpunkte, das Prozentausmaß der Bemessungsgrundlage also 67,96 % statt 80 %. Die Dienstzeit
   von 1. März 1992 bis 31. Dezember 2026 sind 418 Monate, 34 Jahre und 10 Monate; das Ausmaß beträgt 34 mal 2,2222 plus 10 mal 0,1852 Prozent, gerundet 77,41 %. Mit einer Berechnungsgrundlage von 4 750,00 Euro ergibt das 2 498,87 Euro monatlich, etwa 48 % des Monatsbezugs
   (`ruhegenuss_ruhestand_2027`). Der Beitrag nach § 13a Abs 2 und 2a PG beträgt 3,3 %, also 82,46 Euro; weil der Ruhegenuss weit unter der Höchstbeitragsgrundlage (2026: 6 930 Euro im Monat) liegt, ändert die Neufassung des § 13a Abs 2c ab 2027 nichts (`sicherungsbeitrag_gleich`).
 * **Vergleich ohne Kürzung:** Bei Ruhestand ab 1. August 2030 gibt es keine Kürzung (Prozentausmaß 80 %), die Dienstzeit beträgt 38 Jahre und 5 Monate (85,37 %); bei gleicher Berechnungsgrundlage 3 244,06 Euro (`ruhegenuss_ohne_kuerzung`). Die höhere Berechnungsgrundlage bei längerem Dienst ist nicht berücksichtigt.
@@ -39,8 +39,11 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 
 ## Nicht modelliert
 
-* **Das Übergangsrecht des PG** (§§ 90, 90a, 92 bis 94: Ruhestandsversetzungen und Parallelrechnung für Beamte, die vor 1976 geboren sind): **Das Modell rechnet die Grundregel; der tatsächliche Ruhegenuss einer 1965 geborenen Beamtin kann davon abweichen.** Auch Ruhegenussvordienstzeiten, die Aufwertung der Beitragsgrundlagen
-  (die Berechnungsgrundlage ist hier ein erfundener Betrag), Zulagen, der Kinderzuschuss und das Ruhen von Leistungen.
+* **Das Übergangsrecht des PG** (§§ 90, 90a, 91, 92 bis 94): **Das Modell rechnet die Grundregel; der tatsächliche Ruhegenuss dieser Beamtin weicht davon ab.** Sie wurde vor dem 1. Mai 1995 aufgenommen und hatte am 31. Dezember 2003 mehr als zehn Jahre Gesamtdienstzeit (11 Jahre 10 Monate):
+  Auf sie trifft **§ 90 Abs 1 PG** zu („Abweichend von § 7“: für die Zeiten vor 2004 gelten 2 % je Dienstjahr, für die Zeiten danach 1,429 % je Dienstjahr, die ersten zehn Jahre zählen mit 50 %), also nicht die 2,2222 % des § 7. Die Zahlen oben zeigen, wie die Grundregel rechnet, nicht ihren Ruhegenuss.
+  Ebenso gilt für ihre Berechnungsgrundlage § 91 Abs 3 (bei einem Ruhegenuss, der 2027 erstmals gebührt, 457 statt 480 Beitragsmonate, `PG1965.Ruhegenuss.beitragsmonateGrenze`), und der Beitrag nach § 13a Abs 2 kann nach § 91 Abs 5 und 6 niedriger sein oder entfallen (die 3,3 % unten sind die Grundregel des § 13a).
+  Auch das Besoldungsdienstalter einer 1992 Eingetretenen ergibt sich nicht aus zweijährigen Schritten ab Aufnahme, sondern aus der Überleitung nach § 169c GehG (nicht modelliert): Die Stufe 18 oben ist die Rechnung des Modells.
+  Nicht berücksichtigt sind ferner Ruhegenussvordienstzeiten, die Aufwertung der Beitragsgrundlagen (die Berechnungsgrundlage ist hier ein erfundener Betrag), Zulagen, der Kinderzuschuss und das Ruhen von Leistungen.
 * Ob die Voraussetzungen für die Versetzung in den Ruhestand wegen Dienstunfähigkeit vorliegen (`BDG.Ruhestand` regelt sie; hier vorausgesetzt) und das Verfahren.
 * Der Praxisfall: Es gibt dazu keinen Fall mit gefestigter Rechtsprechung mit Zahlen; die Zahlen sind erfunden.
 * Lohn- und Einkommensteuer (EStG) und die Sozialversicherung des Ehemannes.
@@ -103,10 +106,10 @@ theorem ruhegenuss_ohne_kuerzung :
     ausmass 38 5 = 8537 ∧ ruhegenuss 475000 8000 38 5 = 324406 := by
   decide
 
-/-- Hinterbliebene: Der Ehemann hat Anspruch (30 Jahre Ehe, 58 Jahre alt); Satz 58,63 %, Witwergenuss 1 465,09 Euro; das Kind (20 Jahre, Ausbildung) bekommt als Halbwaise 24 %, 599,73 Euro. Der Versorgungsgenuss fällt bei Tod am 9. 12. 2027 am 1. 1. 2028 an. -/
+/-- Hinterbliebene: Der Ehemann hat Anspruch (30 Jahre Ehe, 58 Jahre alt, drei Jahre jünger als die Beamtin; die Ehe wurde nicht im Ruhestand geschlossen); Satz 58,63 %, Witwergenuss 1 465,09 Euro; das Kind (20 Jahre, Ausbildung) bekommt als Halbwaise 24 %, 599,73 Euro. Der Versorgungsgenuss fällt bei Tod am 9. 12. 2027 am 1. 1. 2028 an. -/
 theorem hinterbliebene :
     witwenAnspruch { ruhegenussAnspruch := true, alterBeiTod := 58, dienstunfallTod := false, eheDauerJahre := 30, kindAusEhe := false, kindImHaushalt := false,
-                     eheImRuhestand := false, altersunterschied := 7, wiederImDienststand := false } = true ∧
+                     eheImRuhestand := false, altersunterschied := 3, wiederImDienststand := false } = true ∧
     witwensatz 180000 475000 = 5863 ∧ witwengenuss 249887 180000 475000 = 146509 ∧
     waisenAnspruch true 20 true false false = true ∧ waisengenuss 249887 false = 59973 ∧
     versorgungBeginn ⟨2027, 12, 9⟩ = ⟨2028, 1, 1⟩ := by

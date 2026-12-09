@@ -75,12 +75,18 @@ Abgefragt: `ris.py judikatur "KAKuG §27a" --gericht Justiz --text` (0 Treffer).
 
 **Annahmen:** (1) Die Beträge sind in Cent angegeben. (2) Lesart: Der Beitrag von 0,73 Euro (§ 27a Abs 5 KAKuG, § 46a Abs 6
 Wr. KAG) wird je Verpflegstag eingehoben, weil das Gesetz die Einhebung auf höchstens 28 Kalendertage im Jahr begrenzt; der Wortlaut
-sagt „ein Beitrag von 0,73 Euro“ ohne ausdrücklich „pro Verpflegstag“ zu sagen. (3) Die Ausnahmen (Mutterschaft, Organspende, anderer
+sagt „ein Beitrag von 0,73 Euro“ ohne ausdrücklich „pro Verpflegstag“ zu sagen. Dafür spricht, dass § 27a Abs 2 KAKuG die „Summe aller
+Kostenbeiträge nach Abs. 1 bis 6“ mit zehn Euro begrenzt (Abs 1 und 3 gelten je Verpflegstag) und § 46a Abs 4 Satz 2 Wr. KAG die Summe der
+Beiträge nach Abs 1, 5 und 6 mit „10 Euro pro Kalendertag“ vergleicht; Rechtsprechung dazu fand sich nicht. (3) Die Ausnahmen (Mutterschaft, Organspende, anderer
 bundesgesetzlicher Kostenbeitrag, besondere soziale Schutzbedürftigkeit) sind ein Wahrheitswert; die soziale Schutzbedürftigkeit ist
-eine Wertung. (4) Die Einkommensgrenzen des § 46a Abs 2a Wr. KAG gelten im Wortlaut des Gesetzes; ob sie valorisiert werden (Abs 4
-nennt „den Kostenbeitrag nach Abs. 1 in Verbindung mit Abs. 1a sowie nach Abs. 2a“), wurde nicht geprüft. (5) Die Wiener Zahlen gelten
-für die Fassung vom 9. Dezember 2026; die Valorisierung zum 1. Jänner 2027 steht (noch) nicht im RIS (Verordnungen werden zum
-Jahreswechsel kundgemacht).
+eine Wertung. (4) Die Einkommensgrenzen des § 46a Abs 2a Wr. KAG gelten im Wortlaut des Gesetzes (853,06, 1 200 und 127 Euro); die Verordnung
+(§§ 1 und 2) setzt nur die beiden Kostenbeiträge fest (13,41 statt 3,63 und 7,82 Euro in Abs 1 und 1a; 9,90 statt 6,09 Euro in Abs 2a),
+nicht die Einkommensgrenzen, und Abs 4 nennt nur „den Kostenbeitrag nach Abs. 1 in Verbindung mit Abs. 1a sowie nach Abs. 2a“. Ob die
+Einkommensgrenzen mitvalorisiert werden, steht weder im Gesetz noch in der Verordnung (nicht entschieden). (4a) Der ermäßigte Kostenbeitrag
+(Abs 2a) wird wie ein Kostenbeitrag nach Abs 1 behandelt: Die 1,45 Euro (Abs 5: „für jeden Verpflegungstag, für den ein Kostenbeitrag
+gemäß Abs. 1 eingehoben wird“) und die 0,73 Euro (Abs 6) kommen dazu (Lesart, keine Rechtsprechung). (5) Die Wiener Zahlen gelten
+für das Jahr 2026 (Fassung vom 9. Dezember 2026); die Valorisierung zum 1. Jänner 2027 steht (noch) nicht im RIS (Verordnungen werden zum
+Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen daher mit Verpflegstagen im Jahr 2026.
 
 ## Nicht modelliert
 

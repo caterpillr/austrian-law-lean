@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Fristen
 
 Wie beim UbG (siehe `UbG.Fristen`): Die Fristen laufen „binnen“ oder „ab“ einem Ereignis; das Modell zählt den Ereignistag nicht mit (§ 125 Abs 1 ZPO) und verschiebt ein auf einen Samstag, Sonntag, Feiertag oder Karfreitag fallendes Ende auf den nächsten anderen Tag (§ 126 Abs 2 ZPO),
-weil § 11 Abs 3 HeimAufG das Außerstreitgesetz für anwendbar erklärt und dieses für Fristen auf die Zivilprozessordnung verweist (**Lesart**, keine Regel des HeimAufG selbst, Issue-Kandidat). Die Höchstdauer der Frist nach § 15 Abs 2 und § 19 Abs 3 (sechs Monate, ein Jahr) ist eine vom Gericht zu setzende Frist und wird ohne Verschiebung gerechnet.
+weil § 11 Abs 3 HeimAufG das Außerstreitgesetz für anwendbar erklärt und § 23 Abs 1 AußStrG die Fristregeln der ZPO (ausgenommen § 222 ZPO) sinngemäß anordnet (keine Regel des HeimAufG selbst; Lesart ist nur das „sinngemäß“ im Einzelnen). Die Höchstdauer der Frist nach § 15 Abs 2 und § 19 Abs 3 (sechs Monate, ein Jahr) ist eine vom Gericht zu setzende Frist und wird ohne Verschiebung gerechnet.
 
 ## Rechtsprechung
 
@@ -48,18 +48,8 @@ Abgefragt: `ris.py judikatur "HeimAufG §15" --gericht Justiz --text` (fünf Tre
 * **Die Vertrauensperson des Bewohners rekurriert gegen „zulässig“ und beantwortet den Rekurs des Leiters (`rekurs_beispiele`):** Anders als im UbG, wo § 28 nur Patient und Vertreter nennt, ist die Vertrauensperson im HeimAufG ausdrücklich genannt (§ 16 Abs 1 und 3).
 * **Fortdauer: Die Mitteilung an den Vertreter braucht den 14. Tag vor Ablauf (`mitteilung_vierzehn_tage_vor_ablauf`):** Der Leiter hat spätestens 14 Tage vor Ablauf der Frist zu verständigen; das UbG nennt vier Tage (`UbG.Fortdauer.mitteilungSpaetestens`). Ob 14 Tage vor Ablauf „am“ oder „vor“ dem Tag gerechnet wird, sagt der Wortlaut nicht: das Modell rechnet ablauf minus 14 Tage als letzten Tag.
 
-## Spannungen
-
-### Beginn der Jahresfrist bei länger dauernder Freiheitsbeschränkung (§ 19 Abs 3)
-**Art:** Auslegung
-
-**Wortlaut:** § 19 Abs 3 HeimAufG „Im Beschluss, mit dem eine länger dauernde Freiheitsbeschränkung für zulässig erklärt wird, kann das Gericht eine Frist festsetzen, die ein Jahr nicht übersteigt.“ (`NOR40116538`)
-
-**Rechtsprechung:** Zum Beginn der Jahresfrist wurde im RIS keine Rechtsprechung abgefragt; RS0132278 betrifft die Sechsmonatsfrist des § 15 Abs 2 und rechnet ab der mündlichen Verkündung.
-
-**Modell:** Das Modell rechnet die Jahresfrist ab dem Ablauf der bisherigen Frist (`laengerDauernd`, Parameter ablaufBisherigeFrist), nicht ab der Verkündung; die Lesart folgt daraus, dass die Verlängerung an die bisherige Frist anschließt.
-
-**Annahmen und Lesarten:** Gäbe es keine Anknüpfung an die Verkündung, wäre die Frist anders zu rechnen. Der Wortlaut nennt keinen Beginn (Issue-Kandidat). Die Rechnung ohne Verschiebung bei Fristende am Wochenende ist eine Lesart, denn das Gericht setzt die Frist selbst.
+**Annahmen und Lesarten:** Der Beginn der Jahresfrist des § 19 Abs 3 ist offen: Das Modell rechnet sie ab dem Ablauf der bisherigen Frist (Parameter `ablaufBisherigeFrist`, `laengerDauernd`), nicht ab der Verkündung wie bei § 15 Abs 2 (RS0132278); die Lesart folgt daraus, dass die Verlängerung an die bisherige Frist anschließt. Der Wortlaut nennt keinen Beginn, und zu § 19 HeimAufG fand das RIS (`ris.py judikatur "HeimAufG §19" --gericht Justiz --text`) keine Rechtsprechung
+(Issue-Kandidat). Die Rechnung ohne Verschiebung bei Fristende am Wochenende ist ebenfalls Lesart, denn das Gericht setzt die Frist selbst.
 
 ## Nicht modelliert
 
@@ -111,14 +101,14 @@ def antrag (wer : Beteiligter) (vertrauenspersonAngegeben : Bool) : Antrag :=
   | .vertrauensperson => .zulaessig
   | _ => if vertrauenspersonAngegeben = true then .zulaessig else .vertrauenspersonNichtAngegeben
 
-/-- § 11 Abs 1: Außer den vier genannten Personen ist niemand antragsberechtigt. -/
+/-- § 11 Abs 1: Außer den vier genannten Personen ist niemand antragsberechtigt (ausgewiesen: entfaltet `antrag`). -/
 theorem nur_die_vier_berechtigt (w : Beteiligter) (v : Bool) :
     antrag w v = .nichtBerechtigt ↔ w = .andere := by
   cases w <;> cases v <;> simp [antrag]
 
 /-! ## Anhörung binnen sieben Tagen (§ 12 Abs 1) und erste Entscheidung (§ 13) -/
 
-/-- § 12 Abs 1 Satz 1: Spätestens an diesem Tag hat sich das Gericht einen persönlichen Eindruck vom Bewohner zu verschaffen: sieben Tage ab dem Einlangen des Antrags (Ereignistag nicht mitgezählt, Verschiebung bei freiem Tag, Lesart siehe Kopf). -/
+/-- § 12 Abs 1 Satz 1: Spätestens an diesem Tag hat sich das Gericht einen persönlichen Eindruck vom Bewohner zu verschaffen: sieben Tage ab dem Einlangen des Antrags (Ereignistag nicht mitgezählt, Verschiebung bei freiem Tag, siehe Kopf). -/
 def anhoerungSpaetestens (eingelangt : Nat) : Nat := fristendeTage eingelangt 7
 
 /-- § 13 Abs 1: Spätestens an diesem Tag hat die mündliche Verhandlung stattzufinden: 14 Tage nach der Anhörung. -/
@@ -149,7 +139,7 @@ theorem anhoerung_heim_nicht_frueher_als_ubg (t : Nat) :
 theorem anhoerung_nie_vor_ablauf (t : Nat) : t + 7 ≤ anhoerungSpaetestens t :=
   UbG.Fristen.fristende_nie_frueher t 7
 
-/-- § 13 Abs 1, 2: Die Freiheitsbeschränkung wird nur „vorläufig zulässig“, wenn die Voraussetzungen des § 4 vorliegen; ohne sie lautet das Ergebnis nie „zulässig“. -/
+/-- § 13 Abs 1, 2: Die Freiheitsbeschränkung wird nur „vorläufig zulässig“, wenn die Voraussetzungen des § 4 vorliegen; ohne sie lautet das Ergebnis nie „zulässig“ (ausgewiesen: entfaltet `ersteEntscheidung`). -/
 theorem ohne_voraussetzungen_nie_zulaessig (a : Nat) (s : Sachverhalt) (hs : zulaessigkeit s ≠ .zulaessig) (r b : Bool) (e : Nat) :
     ersteEntscheidung a s r b ≠ .vorlaeufigZulaessig e := by
   simp [ersteEntscheidung, hs]
@@ -190,7 +180,7 @@ theorem beschluss_hoechstens_sechs_monate (s : Sachverhalt) (v : Datum) (f : Nat
     · cases h
   · cases h
 
-/-- Sind die Voraussetzungen nicht erfüllt, kann der Beschluss nie „zulässig“ lauten. -/
+/-- Sind die Voraussetzungen nicht erfüllt, kann der Beschluss nie „zulässig“ lauten (ausgewiesen: entfaltet `beschluss`). -/
 theorem beschluss_ohne_voraussetzungen_nie_zulaessig (s : Sachverhalt) (hs : zulaessigkeit s ≠ .zulaessig) (v : Datum) (f : Nat) (r a : Bool) (e : Nat) :
     beschluss s v f r a ≠ .zulaessigBis e := by
   simp [beschluss, hs]
@@ -218,12 +208,12 @@ def beantwortung (wer : Beteiligter) (zustellungDesRekurses : Nat) : Recht :=
   | .vertrauensperson => .bis (fristendeTage zustellungDesRekurses 7)
   | _ => .keinRecht
 
-/-- RS0123718: Der Leiter hat gegen „unzulässig“ ein Rekursrecht genau dann, wenn er den Rekurs in der Verhandlung angemeldet hat. -/
+/-- RS0123718: Der Leiter hat gegen „unzulässig“ ein Rekursrecht genau dann, wenn er den Rekurs in der Verhandlung angemeldet hat (ausgewiesen: entfaltet `rekurs`). -/
 theorem leiter_rekurs_nur_mit_anmeldung (z : Nat) :
     rekurs .leiter .unzulaessig z false = .keinRecht ∧ ∃ e, rekurs .leiter .unzulaessig z true = .bis e :=
   ⟨by simp [rekurs], fristendeTage z 7, by simp [rekurs]⟩
 
-/-- Bewohner und Leiter haben nur gegen den jeweils beschwerenden Beschluss ein Rekursrecht: Der Bewohner nicht gegen „unzulässig“, der Leiter nicht gegen „zulässig“. -/
+/-- Bewohner und Leiter haben nur gegen den jeweils beschwerenden Beschluss ein Rekursrecht: Der Bewohner nicht gegen „unzulässig“, der Leiter nicht gegen „zulässig“ (ausgewiesen: entfaltet `rekurs`). -/
 theorem rekurs_nur_gegen_beschwerenden_beschluss (z : Nat) (a : Bool) :
     rekurs .bewohner .unzulaessig z a = .keinRecht ∧ rekurs .leiter .zulaessig z a = .keinRecht := by
   simp [rekurs]
@@ -243,7 +233,7 @@ inductive Fortdauer where
   | unzulaessig
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 3: Das äußerste Ende der Frist bei länger dauernder Freiheitsbeschränkung: ein Jahr ab dem Ablauf der bisherigen Frist (Lesart, siehe Spannungen; ohne Verschiebung). -/
+/-- § 19 Abs 3: Das äußerste Ende der Frist bei länger dauernder Freiheitsbeschränkung: ein Jahr ab dem Ablauf der bisherigen Frist (Lesart, siehe die Annahmen im Dateikopf; ohne Verschiebung). -/
 def hoechstesEndeFortdauer (ablaufBisherigeFrist : Datum) : Nat := (Datum.plusMonate ablaufBisherigeFrist 12).toTag
 
 /-- § 19 HeimAufG: Beschluss über die länger dauernde Freiheitsbeschränkung: Bei Voraussetzungen des § 4 zulässig mit Frist festgesetztBis (höchstens ein Jahr ab dem Ablauf der bisherigen Frist), sonst unzulässig. -/

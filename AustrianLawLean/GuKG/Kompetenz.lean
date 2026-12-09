@@ -9,8 +9,9 @@ Gesetzesnummer 10011026): § 13 (`NOR40264586`), § 14 (`NOR40185023`), § 15 (`
 kundgemachte künftige Fassung gibt es nicht (Abfrage von § 15 mit Fassungsdatum 1. Jänner 2028 liefert dieselbe
 Dokumentnummer; für §§ 13, 14, 16, 27 und 35 mit Fassungsdatum 1. Jänner 2027 und 1. Jänner 2030 ebenso).
 
-**Auffällig:** Der Auftrag nennt die Tätigkeitsbereiche „eigenverantwortlich, mitverantwortlich, interdisziplinär“. So
-heißt es im GuKG nicht mehr. Bis zum 1. August 2016 hieß § 14 „Eigenverantwortlicher Tätigkeitsbereich“ („Die Ausübung des
+**Auffällig:** Die frühere Planung dieses Pakets sprach von den drei Tätigkeitsbereichen eigenverantwortlich, mitverantwortlich und
+interdisziplinär. So heißt es für den gehobenen Dienst im GuKG nicht mehr (die Pflegeassistenzberufe haben weiter einen „Tätigkeitsbereich“,
+§§ 83 und 83a). Bis zum 1. August 2016 hieß § 14 „Eigenverantwortlicher Tätigkeitsbereich“ („Die Ausübung des
 gehobenen Dienstes für Gesundheits- und Krankenpflege umfaßt die eigenverantwortliche Diagnostik, Planung, Organisation,
 Durchführung und Kontrolle aller pflegerischen Maßnahmen“); die geltende Fassung kennt den **Kompetenzbereich** mit sechs
 Teilen (§ 13).
@@ -58,14 +59,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "GuKG §14" --gericht Justiz --text` (0 Treffer). Zu den Kompetenzen (§§ 13 bis 16) liegt dem
-Paket daher keine Rechtsprechung vor; die Einordnung der Maßnahmen im Einzelfall ist Wertung.
+Abgefragt: `ris.py judikatur "GuKG §14" --gericht Justiz --text` (0 Treffer) und `"GuKG §15"` (1 Treffer).
+* **OGH RS0106558** (10Ob2348/96h; 9ObA75/22b, `ECLI:AT:OGH0002:1996:RS0106558`, zu § 15 GuKG, MTD-Gesetz und KrankenpflegeG 1990):
+  „Unter ärztlicher Anordnung ist keine generelle Überweisung oder Zuweisung durch den behandelnden Arzt zu verstehen, vielmehr hat die
+  Anwendung der entsprechenden medizinisch-technischen Maßnahme nach eingehender Untersuchung und Beurteilung der Zustände durch den Arzt
+  zu erfolgen.“ Der Rechtssatz betrifft den gehobenen medizinisch-technischen Dienst (Physiotherapie) und eine frühere Fassung; er stützt die
+  Lesart, dass „ärztliche Anordnung“ mehr ist als eine generelle Zuweisung (Analogie, siehe Annahmen 5).
+Zu den Kompetenzen (§§ 13, 14 und 16) liegt dem Paket keine Rechtsprechung vor; die Einordnung der Maßnahmen im Einzelfall ist Wertung.
 
 ## Befunde
 
 * **Ohne Anordnung keine medizinische Maßnahme (`ohne_anordnung_keine_medizinische_massnahme`):** Eine medizinische Diagnostik
   oder Therapie darf die Pflegeperson nur nach ärztlicher Anordnung durchführen (§ 15 Abs 1); für standardisierte diagnostische
-  Maßnahmen kann die Anordnung generell erfolgen. Pflegerische Kernkompetenzen führt sie ohne Anordnung eigenverantwortlich durch
+  Maßnahmen kann die Anordnung generell erfolgen (für andere verlangt das Modell eine Anordnung im Einzelfall: Umkehrschluss, Annahme 5,
+  `generelle_anordnung_nur_fuer_standardisierte_diagnostik`). Pflegerische Kernkompetenzen führt sie ohne Anordnung eigenverantwortlich durch
   (`kern_ohne_anordnung`).
 * **Nicht delegierbar geht vor (`nicht_delegierbar_geht_vor`):** Ist eine ärztliche Qualifikation Voraussetzung oder die Maßnahme nicht vom
   Berufsbild erfasst, hilft auch eine Anordnung nicht (§ 15 Abs 3).
@@ -82,10 +89,16 @@ Paket daher keine Rechtsprechung vor; die Einordnung der Maßnahmen im Einzelfal
 gesamte Pflegepersonal der Einrichtung einschließlich der überlassenen Kräfte (der Wortlaut „des Pflegepersonals“ sagt es nicht
 ausdrücklich); es gibt keine Rechtsprechung dazu. (3) Die Einstufung einer Maßnahme (Kern, medizinische Diagnostik und Therapie,
 multiprofessionell) und ob sie „vom Berufsbild erfasst“ ist, sind Wertungen (Parameter). (4) Z 1 und Z 2 des § 27 Abs 2 werden als
-gemeinsame Voraussetzung gelesen („und“).
+gemeinsame Voraussetzung gelesen („und“). (5) Lesart zu § 15 Abs 1 Satz 2: Der Wortlaut sagt nur, dass für standardisierte diagnostische
+Maßnahmen „eine generelle ärztliche Anordnung erfolgen“ kann; dass für jede andere medizinische Maßnahme (Therapie, nicht standardisierte
+Diagnostik) eine generelle Anordnung nicht genügt, ist ein Umkehrschluss, den das Modell zieht (`Zulaessigkeit.anordnungFehlt`). Nach
+RS0106558 (zum früheren Recht und zu einem anderen Gesundheitsberuf) ist die Anordnung keine generelle Zuweisung; zu § 15 GuKG in der geltenden
+Fassung gibt es keine Entscheidung.
 
 ## Nicht modelliert
 
+* § 15 Abs 2 (der Umfang der Kompetenzen folgt aus Ausbildung, Weiterbildung und Höherqualifizierung; im Modell der Wahrheitswert
+  `imBerufsbild`),
 * Die Kompetenz bei Notfällen (§ 14a), die Verordnung von Medizinprodukten und Arzneimitteln (§§ 15a, 15b), die Spezialisierungen
   (§§ 17 bis 22b), die Weiterübertragung an Pflegeassistenz und andere (§ 15 Abs 4 und 5), die Qualifikationsnachweise im Einzelnen
   (§§ 28 bis 31, Ausland, EWR), das Gesundheitsberuferegister (GBRG), die Berufsausübung als freiberufliche Tätigkeit (§ 36) und die
@@ -171,7 +184,7 @@ def zulaessigkeit (m : Massnahme) : Zulaessigkeit :=
       | .einzelfall => .nachAnordnung
       | .generell => if m.standardisierteDiagnostik then .nachAnordnung else .anordnungFehlt
 
-/-- Befund (§ 15 Abs 1): Eine medizinische Maßnahme ohne ärztliche Anordnung wird nie durchgeführt. -/
+/-- Befund (§ 15 Abs 1): Eine medizinische Maßnahme ohne ärztliche Anordnung ist nie als „nach Anordnung“ zulässig. -/
 theorem ohne_anordnung_keine_medizinische_massnahme (m : Massnahme)
     (hb : m.bereich = .medizinischeDiagnostikTherapie) (ha : m.anordnung = .keine) :
     zulaessigkeit m ≠ .nachAnordnung := by
@@ -188,7 +201,8 @@ theorem nicht_delegierbar_geht_vor (m : Massnahme) (hb : m.bereich = .medizinisc
     (hd : m.nichtDelegierbar = true) : zulaessigkeit m = .nichtDelegierbar := by
   simp [zulaessigkeit, hb, hd]
 
-/-- Befund (§ 15 Abs 1 Satz 2): Eine generelle Anordnung genügt nur für standardisierte diagnostische Maßnahmen. -/
+/-- Befund (§ 15 Abs 1 Satz 2, Lesart durch Umkehrschluss, siehe Annahmen 5): Eine generelle Anordnung genügt nur für standardisierte
+    diagnostische Maßnahmen. -/
 theorem generelle_anordnung_nur_fuer_standardisierte_diagnostik (m : Massnahme)
     (hb : m.bereich = .medizinischeDiagnostikTherapie) (hd : m.nichtDelegierbar = false)
     (hg : m.anordnung = .generell) :

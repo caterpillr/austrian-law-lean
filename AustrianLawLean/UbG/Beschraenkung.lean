@@ -114,16 +114,16 @@ def pruefe (b : Beschraenkung) : Pruefung :=
     else .zulaessig
   else .zulaessig
 
-/-- § 33 Abs 1: Ist die Beschränkung nicht unerlässlich, ist sie nie zulässig, auch bei Anordnung, Dokumentation und Mitteilung. -/
+/-- § 33 Abs 1: Ist die Beschränkung nicht unerlässlich, ist sie nie zulässig, auch bei Anordnung, Dokumentation und Mitteilung (ausgewiesen: entfaltet `pruefe`). -/
 theorem unerlaesslichkeit_geht_vor (b : Beschraenkung) (h : b.unerlaesslich = false) : pruefe b = .nichtUnerlaesslich := by
   simp [pruefe, h]
 
-/-- § 33 Abs 2 mit OGH RS0105729: Eine unerlässliche und verhältnismäßige Beschränkung auf mehrere Räume oder bestimmte Bereiche ist zulässig, gleichgültig, ob angeordnet, dokumentiert und mitgeteilt wurde. -/
+/-- § 33 Abs 2 mit OGH RS0105729: Eine unerlässliche und verhältnismäßige Beschränkung auf mehrere Räume oder bestimmte Bereiche ist zulässig, gleichgültig, ob angeordnet, dokumentiert und mitgeteilt wurde (ausgewiesen: entfaltet `pruefe`). -/
 theorem bereich_ohne_abs3_pflichten (a d m : Bool) :
     pruefe ⟨.mehrereRaeume, true, true, a, d, m⟩ = .zulaessig := by
   simp [pruefe, abs3Gilt]
 
-/-- § 33 Abs 3: Eine unerlässliche und verhältnismäßige Beschränkung auf einen Raum oder innerhalb eines Raumes ohne ärztliche Anordnung hat die Pflicht zur Anordnung nicht erfüllt. -/
+/-- § 33 Abs 3: Eine unerlässliche und verhältnismäßige Beschränkung auf einen Raum oder innerhalb eines Raumes ohne ärztliche Anordnung hat die Pflicht zur Anordnung nicht erfüllt (ausgewiesen: entfaltet `pruefe`). -/
 theorem raum_ohne_anordnung_nicht_zulaessig (u : Umfang) (hu : u ≠ .mehrereRaeume) (d m : Bool) :
     pruefe ⟨u, true, true, false, d, m⟩ = .pflichtNichtErfuellt .anordnung := by
   cases u <;> simp_all [pruefe, abs3Gilt]
@@ -147,7 +147,7 @@ def gerichtskontrolle : Umfang → Gerichtskontrolle
   | .einRaum => .aufVerlangenUnverzueglich
   | .imRaum => .aufVerlangenUnverzueglich
 
-/-- Die Pflichten des Abs 3 und die gerichtliche Überprüfung gelten für genau dieselben Beschränkungen. -/
+/-- Die Pflichten des Abs 3 und die gerichtliche Überprüfung gelten für genau dieselben Beschränkungen (ausgewiesen: entfaltet `gerichtskontrolle` und `abs3Gilt`). -/
 theorem gerichtskontrolle_nur_im_raum (u : Umfang) :
     gerichtskontrolle u = .aufVerlangenUnverzueglich ↔ abs3Gilt u = true := by
   cases u <;> simp [gerichtskontrolle, abs3Gilt]

@@ -58,9 +58,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GuKG §6" --gericht Justiz --text` (1 Treffer).
-* **OGH RS0131709** (2Ob162/16m, `ECLI:AT:OGH0002:2017:RS0131709`): nennt GuKG § 6 gemeinsam mit § 54 ÄrzteG; der Rechtssatz wurde
-  nicht im Wortlaut ausgewertet und trägt hier nichts bei. Zu §§ 5, 7, 63 und 92 wurde nicht abgefragt; für die hier gesetzten
-  Lesarten (siehe Annahmen) gibt es keine Rechtsprechung im Paket.
+* **OGH RS0131709** (2Ob162/16m, `ECLI:AT:OGH0002:2017:RS0131709`, zu GuKG § 6 und § 54 ÄrzteG): „Die Aussage‑(verweigerungs‑)pflicht des
+  Arztes in einem Verfahren, in welchem die Testierfähigkeit des Erblassers geklärt werden muss, richtet sich nach dem feststellbaren oder
+  mutmaßlichen Willen des Erblassers, den Arzt von seiner Verschwiegenheitspflicht zu entbinden.“ Der Rechtssatz betrifft die Entbindung nach dem
+  Willen einer verstorbenen Person im Verfahren über die Testierfähigkeit; das Modell hat die Entbindung nur als Wahrheitswert
+  (`entbunden`), diese Wertung und der mutmaßliche Wille sind nicht modelliert. Zu § 7 ergab die Abfrage `ris.py judikatur "GuKG §7"
+  --gericht Justiz` keinen Treffer; zu §§ 5, 63 und 92 wurde nicht abgefragt. Für die hier gesetzten Lesarten (siehe Annahmen) gibt es keine
+  Rechtsprechung im Paket.
 
 ## Befunde
 
@@ -68,8 +72,10 @@ Abgefragt: `ris.py judikatur "GuKG §6" --gericht Justiz --text` (1 Treffer).
   handlungsfähige Patientin, die die Anzeige ausdrücklich nicht will, befreit die Pflegeperson von der Anzeigepflicht, wenn keine
   unmittelbare Gefahr besteht (§ 7 Abs 2 Z 1 GuKG). Bei Ärztinnen und Ärzten verlangt § 54 Abs 5 Z 1 ÄrzteG zusätzlich, dass die
   klinisch-forensischen Spuren ärztlich gesichert sind; das steht im GuKG nicht. Wo für Ärzte eine Ausnahme gilt, gilt sie auch für Pflegepersonen.
-* **Gleiche Kopienregel und gleiche Frist (`kopie_wie_aerztegesetz`, `aufbewahrung_wie_aerztegesetz`):** Die erste Kopie der Dokumentation
-  ist unentgeltlich, die Aufbewahrung beträgt bei freiberuflicher Tätigkeit mindestens zehn Jahre, wie bei Ärzten (§ 51 ÄrzteG).
+* **Gleiche erste Kopie und gleiche Frist (`kopie_wie_aerztegesetz`, `aufbewahrung_wie_aerztegesetz`):** Die erste Kopie der Dokumentation
+  ist unentgeltlich, die Aufbewahrung beträgt bei freiberuflicher Tätigkeit mindestens zehn Jahre, wie bei Ärzten (§ 51 ÄrzteG). Zu weiteren
+  Kopien sagt § 5 Abs 3 GuKG nichts (anders § 51 Abs 1 ÄrzteG: „gegen Kostenersatz“); `kopie_wie_aerztegesetz` ist **ausgewiesen** und
+  verwendet für sie die Regel des Ärztegesetzes (Analogie).
   Für Pflegepersonen im Dienstverhältnis regelt § 5 GuKG die Aufbewahrungsdauer nicht (`angestellt_keine_frist_in_para5`).
 * **Entbindung wirkt überall (`entbindung_wirkt_in_beiden_gesetzen`):** Die Entbindung von der Verschwiegenheit durch die betroffene Person
   hebt die Verschwiegenheitspflicht sowohl nach § 6 GuKG als auch nach § 54 ÄrzteG auf.
@@ -115,8 +121,9 @@ theorem aufbewahrung_wie_aerztegesetz :
 theorem angestellt_keine_frist_in_para5 : aufbewahrungJahre false = none := by
   decide
 
-/-- Befund (§ 5 Abs 3 GuKG, § 51 Abs 1 ÄrzteG): Die Kopie der Pflegedokumentation: die erste ist unentgeltlich, jede weitere darf Kostenersatz
-    verlangen (Lesart wie beim Ärztegesetz: „eine erste Kopie“). -/
+/-- Befund (§ 5 Abs 3 GuKG, § 51 Abs 1 ÄrzteG), ausgewiesen (wiederholt die Regel der Funktion `Dokumentation.kopieEntgelt`): Die erste
+    Kopie der Pflegedokumentation ist unentgeltlich (§ 5 Abs 3 GuKG, Wortlaut). Dass jede weitere Kostenersatz verlangen darf, steht nur
+    im Ärztegesetz; für die Pflege ist es eine Analogie (§ 5 GuKG schweigt). -/
 theorem kopie_wie_aerztegesetz :
     Dokumentation.kopieEntgelt 1 = .unentgeltlich ∧ Dokumentation.kopieEntgelt 2 = .kostenersatz := by
   decide

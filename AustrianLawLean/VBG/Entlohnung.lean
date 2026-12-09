@@ -46,7 +46,7 @@ Die Stufe im besonderen Vorbildungsausgleich wird nur für eine nicht gedeckelte
 
 ## Nicht modelliert
 
-* Die Entlohnungsschemata I, II (§§ 11, 14), h (§ 71 Abs 2) und die fixen Monatsentgelte (§ 74), Funktionszulagen, Verwaltungsdienstzulage, Leistungsprämie, Ergänzungszulage und andere Zulagen.
+* Die Entlohnungsstufe in der höheren Gruppe bei vorübergehender Verwendung (§ 71 Abs 1a Satz 2 mit §§ 15, 77: Parameter), die Entlohnungsschemata I, II (§§ 11, 14), h (§ 71 Abs 2) und die fixen Monatsentgelte (§ 74), Funktionszulagen, Verwaltungsdienstzulage, Leistungsprämie, Ergänzungszulage und andere Zulagen.
 * Der Vorbildungsausgleich nach § 15 (fester und individueller Ausgleich, Master- und Bachelorbereich) und die Anrechnung von Vordienstzeiten (§§ 26 ff. VBG), die Einstufung in die Entlohnungsgruppe selbst.
 * Die Hemmung der Vorrückung für Vertragsbedienstete (§ 19 Abs 3 und folgende, sinngemäß GehG § 10), das Ruhen und die Sonderzahlung des Vertragsbediensteten, die Pensionsversicherung (ASVG, nicht PG 1965).
 * Die Anpassung der Entgelte nach 2026 (Gehaltsabschlüsse): im RIS nicht kundgemacht.
@@ -121,12 +121,15 @@ theorem teilentgelt_nie_mehr_als_voll (e t v : Nat) (hv : 0 < v) (ht : t ≤ v) 
 /-- Beispiel: Halbe Arbeitszeit in v2 Stufe 4 ergibt 1 581,00 Euro. -/
 example : teilentgelt 316200 20 40 = 158100 := by decide
 
-/-- § 71 Abs 1a VBG: Das Monatsentgelt bei vorübergehender Betrauung mit einem Arbeitsplatz der höheren Entlohnungsgruppe: erst nach **mehr als** sechs Monaten das der höheren Gruppe (`hoeher`), davor das eigene (`eigenes`). -/
+/-- § 71 Abs 1a VBG: Das Monatsentgelt bei vorübergehender Betrauung mit einem Arbeitsplatz der höheren Entlohnungsgruppe: erst nach **mehr als** sechs Monaten das der höheren Gruppe (`hoeher`), davor das eigene (`eigenes`).
+    Die Entlohnungsstufe in der höheren Gruppe ist nach § 71 Abs 1a Satz 2 „nach Maßgabe der §§ 15 und 77 zu ermitteln“ (nicht modelliert, `hoeher` ist ein Parameter). -/
 def hoehereVerwendungEntgelt (eigenes hoeher dauerMonate : Nat) : Nat := if 6 < dauerMonate then hoeher else eigenes
 
-/-- Beispiele (beide Ausgänge): Nach genau sechs Monaten gilt noch das eigene Entgelt, nach sieben das der höheren Gruppe. -/
+/-- Beispiele (beide Ausgänge): Wer in v2 Stufe 4 (3 162,00 Euro) mit einem Arbeitsplatz der Gruppe v1 betraut ist, hat nach genau sechs Monaten noch das eigene Entgelt, nach sieben das der höheren Gruppe (hier v1 Stufe 4: 4 490,70 Euro; die Stufe ist
+    nach Abs 1a Satz 2 zu ermitteln, hier zur Veranschaulichung dieselbe). -/
 theorem hoehereVerwendungEntgelt_beispiele :
-    hoehereVerwendungEntgelt 316200 330230 6 = 316200 ∧ hoehereVerwendungEntgelt 316200 330230 7 = 330230 := by decide
+    hoehereVerwendungEntgelt 316200 449070 6 = 316200 ∧ hoehereVerwendungEntgelt 316200 449070 7 = 449070 ∧
+    monatsentgelt .v2 4 = some 316200 ∧ monatsentgelt .v1 4 = some 449070 := by decide
 
 /-! ## Besonderer Vorbildungsausgleich (§ 77) -/
 

@@ -62,7 +62,8 @@ Tag danach. (2) Ob eine Eintragung „wesentlich“ oder ein Umstand „erheblic
 
 ## Nicht modelliert
 
-* Der Inhalt der Aufzeichnung im Einzelnen (Abs 1 Satz 1, Abs 1a: Diagnosenklassifikation), die Preisinformation
+* Der Inhalt der Aufzeichnung im Einzelnen (Abs 1 Satz 1, Satz 2: Aufzeichnung der den Verdacht nach § 54 Abs 4 begründenden Wahrnehmungen,
+  Abs 1a: Diagnosenklassifikation), die Preisinformation
   für Patienten aus EU-Staaten (Abs 1b), die Verarbeitung und Übermittlung der Daten (Abs 2), die Übernahme
   durch Nachfolger und Rechtsnachfolger (Abs 4 und 5), die Höhe des Kostenersatzes für weitere Kopien.
 * Die Beweislast nach den allgemeinen Regeln (§§ 1298, 1299 ABGB) und der Behandlungsvertrag im Übrigen; die

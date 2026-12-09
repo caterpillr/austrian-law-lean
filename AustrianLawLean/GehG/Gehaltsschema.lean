@@ -46,7 +46,7 @@ Zitate:
   Verwendungsgruppen als `gehaltstabelle` im Modell; die Beträge stammen aus dem RIS-Text vom 9. 12. 2026).
 * **§ 28 Abs 3 GehG (Auszug):** „An die Stelle der in Abs. 1 vorgesehenen Beträge treten bei Beamtinnen und Beamten der Verwendungsgruppe A 1, die das
   Ernennungserfordernis der Hochschulbildung ausschließlich gemäß Z 1.12a der Anlage 1 zum BDG 1979 erfüllen, folgende Beträge: in der Gehaltsstufe Euro 1 3 101,9
-  2 3 198,0 3 3 299,5“ (alle 17 Stufen als `gehaltstabelleA1Bachelor`).
+  2 3 198,0 3 3 299,5“ (alle 17 Stufen als `gehaltstabelle .a1Bachelor`).
 * **§ 29 Abs 1 und 2 GehG (Auszug):** „Der Beamtin oder dem Beamten gebührt nach zwei Jahren, die sie oder er in der jeweils höchsten Gehaltsstufe verbracht hat,
   eine ruhegenussfähige Dienstalterszulage („kleine Daz“). Die Dienstalterszulage erhöht sich nach vier in der jeweils höchsten Gehaltsstufe verbrachten Jahren
   („große Daz“). (2) Die Dienstalterszulage beträgt: in der Verwendungsgruppe A 1 (§ 28 Abs. 1) A 1 (§ 28 Abs. 3) A 2 A 3 A 4 A 5 A 6 A 7 Euro kleine Daz 140,3 131,6

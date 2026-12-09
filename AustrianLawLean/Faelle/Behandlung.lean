@@ -13,7 +13,7 @@ import AustrianLawLean.GuKG.Kompetenz
 
 ## Sachverhalt
 
-Jonas (40, sozialversichert, Wien) wird am 3. März 2027 bewusstlos in ein Wiener Fondsspital gebracht. Er wird ohne
+Jonas (40, sozialversichert, Wien) wird am 3. März 2026 bewusstlos in ein Wiener Fondsspital gebracht. Er wird ohne
 Zustimmung behandelt und bleibt zwölf Tage in der allgemeinen Gebührenklasse. In diesem Kalenderjahr waren für frühere
 Spitalsaufenthalte bei ihm schon 20 Verpflegstage verrechnet worden. Später fragt er sich:
 
@@ -22,7 +22,7 @@ Spitalsaufenthalte bei ihm schon 20 Verpflegstage verrechnet worden. Später fra
 3. Was zahlt er für die zwölf Tage?
 4. Auf der Station will eine diplomierte Pflegeperson eine Infusion anhängen. Darf sie das ohne ärztliche Anordnung, mit einer Anordnung für den Einzelfall?
 5. Sein Arbeitgeber ruft an und fragt nach der Diagnose. Darf das Spital sie nennen? Und wenn Jonas es erlaubt?
-6. Jonas verlangt später eine Kopie der Krankengeschichte, zuerst die erste, dann die zweite. Wie lange muss das Spital die Krankengeschichte
+6. Jonas verlangt später von seinem niedergelassenen Arzt eine Kopie der Dokumentation, zuerst die erste, dann die zweite. Wie lange muss das Spital die Krankengeschichte
    aufbewahren? Ein niedergelassener Arzt, bei dem er Ende 2026 war: Ab wann darf er die Unterlagen vernichten?
 
 ## Was der Fall zeigt
@@ -31,11 +31,13 @@ Spitalsaufenthalte bei ihm schon 20 Verpflegstage verrechnet worden. Später fra
   (`aufnahme_unabweisbar`).
 * **Behandlung ohne Zustimmung:** Bestand die angenommene Gefahr im Verzug tatsächlich, ist die Behandlung ohne wirksame Einwilligung nach § 110 Abs 2 StGB nicht zu bestrafen
   (`operation_straflos`); wäre keine Gefahr gewesen und der Irrtum erkennbar, wäre sie eigenmächtig (`operation_ohne_gefahr`).
-* **Kostenbeitrag:** Ein Tag kostet in Wien 15,59 Euro; von den zwölf Tagen sind wegen der 20 schon verrechneten nur acht einhebbar (höchstens 28 Tage im Jahr), also 124,72 Euro
+* **Kostenbeitrag:** Ein Tag kostet in Wien (Beträge 2026, Spitalsaufenthalt im März 2026) 15,59 Euro; von den zwölf Tagen sind wegen der 20 schon verrechneten nur acht einhebbar (höchstens 28 Tage im Jahr), also 124,72 Euro
   (`kostenbeitrag_acht_tage`). Wären im Jahr schon 28 Tage verrechnet gewesen, gäbe es nichts mehr (`kostenbeitrag_ausgeschoepft`).
 * **Pflege:** Die Infusion ist medizinische Therapie: ohne Anordnung nicht zulässig, mit Einzelanordnung zulässig (`infusion_anordnung`).
 * **Verschwiegenheit:** Ohne Grund darf die Diagnose dem Arbeitgeber nicht genannt werden, mit Entbindung durch Jonas ja (`arbeitgeber_diagnose`).
-* **Krankengeschichte:** Die erste Kopie ist unentgeltlich, die zweite gegen Kostenersatz (`kopien`); für die Krankengeschichte im Spital gilt nach dem Grundsatzgesetz eine Frist
+* **Kopien:** Beim niedergelassenen Arzt ist die erste Kopie der Dokumentation unentgeltlich, die zweite gegen Kostenersatz (`kopien`, § 51 Abs 1 ÄrzteG);
+  für die Krankengeschichte im Spital gilt § 10 Abs 1 Z 4a KAKuG mit Art 15 Abs 3 DSGVO (nicht modelliert).
+* **Krankengeschichte:** Für die Krankengeschichte im Spital gilt nach dem Grundsatzgesetz eine Frist
   von mindestens 30 Jahren, kürzer nur für Teile ohne dauerhafte Beweiskraft und ambulante Behandlung (`spital_frist`). Der niedergelassene Arzt mit Behandlungsende am 15. Dezember 2026 darf am
   15. Dezember 2036 noch nicht, am 16. Dezember 2036 vernichten (`vernichtung_niedergelassen`).
 
@@ -49,7 +51,9 @@ RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 
 * Ob Gefahr im Verzug tatsächlich bestand, ob die Pflegeperson die Infusion im Einzelfall beherrscht, ob die Ärztin sorgfältig aufgeklärt hat (Wertungen, Bool-Eingaben).
 * Die Schadenersatz- und Haftungsfragen nach einem Behandlungsfehler und die Beweislast (`AerzteG.Dokumentation.beweislast` bildet nur die Umkehr ab).
-* Die Kostenbeiträge anderer Länder, die ermäßigte Wiener Stufe und die Sonderklasse im Einzelnen.
+* Die Kostenbeiträge anderer Länder, die ermäßigte Wiener Stufe und die Sonderklasse im Einzelnen; die Beträge des Jahres 2027 (die
+  Verordnung zum 1. Jänner 2027 liegt im RIS noch nicht vor).
+* Die Kopie der Krankengeschichte im Spital (§ 10 Abs 1 Z 4a KAKuG, Art 15 Abs 3 DSGVO).
 * Die Wiener Landesvorschriften über die Krankengeschichte und ihre Aufbewahrung; hier gilt nur die Untergrenze des Grundsatzgesetzes.
 
 Keine Rechtsauskunft. Siehe README.
@@ -110,7 +114,7 @@ theorem arbeitgeber_diagnose :
     Verschwiegenheit.offenbarung { Verschwiegenheit.keinGrund with entbunden := true } = .erlaubt .entbindung := by
   decide
 
-/-- Teil 6: Erste Kopie unentgeltlich, zweite gegen Kostenersatz. -/
+/-- Teil 6: Beim niedergelassenen Arzt: erste Kopie unentgeltlich, zweite gegen Kostenersatz (§ 51 Abs 1 ÄrzteG). -/
 theorem kopien : Dokumentation.kopieEntgelt 1 = .unentgeltlich ∧ Dokumentation.kopieEntgelt 2 = .kostenersatz := by
   decide
 

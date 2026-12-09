@@ -233,7 +233,7 @@ theorem kuendigung_beispiele :
     dienstgeberKuendigung 18 true true false false = .ohneGrund := by
   decide
 
-/-- § 32 Abs 2 Z 4 lit a VBG: Die Grundfrist (in Jahren ab Dienstbeginn), nach der die Dienstgeberin wegen nicht absolvierter Grundausbildung kündigen darf, je Entlohnungsgruppe (Abs 3, Verlängerungen, nicht modelliert). -/
+/-- Die Entlohnungsgruppen, für die § 32 Abs 2 Z 4 lit a VBG eine Frist für die Grundausbildung nennt. -/
 inductive GrundausbildungGruppe where
   | v1
   | v2
@@ -244,6 +244,7 @@ inductive GrundausbildungGruppe where
   | h3
   deriving DecidableEq, Repr
 
+/-- § 32 Abs 2 Z 4 lit a VBG: Die Grundfrist in Jahren ab Dienstbeginn, nach der der Dienstgeber wegen nicht absolvierter Grundausbildung kündigen darf, je Entlohnungsgruppe (Verlängerungen nach Abs 3 nicht modelliert). -/
 def grundausbildungFristJahre : GrundausbildungGruppe → Nat
   | .v1 | .v2 => 4
   | .v3 | .h1 => 2

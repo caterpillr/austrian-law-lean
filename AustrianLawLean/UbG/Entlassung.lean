@@ -24,13 +24,13 @@ Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (die ersten zehn
 ## Befunde
 
 * **Die Grenze von 24 Stunden bei der Behandlung außerhalb ist im Wortlaut eine Lücke (`grenze_24_stunden_behandlung`):** Bei einem Patienten, der außerhalb der Abteilung behandelt wird, verlangt Z 2 „länger als 24 Stunden“ und Z 3 „noch nicht
-  24 Stunden“. Genau 24 Stunden fallen nach dem Wortlaut in keine der beiden Ziffern. Bei einem eigenmächtig ferngebliebenen Patienten ist es anders: Z 1 verlangt, dass „24 Stunden vergangen sind“, dort greift die Aufhebungspflicht schon bei
-  genau 24 Stunden (`fernbleiben_24_stunden`). Das Modell folgt dem Wortlaut; ob die Lücke gewollt ist, ist offen (Issue-Kandidat). Die Pflicht ist deshalb in der Zahl der Stunden nicht monoton (`behandlung_nicht_monoton`): Sie besteht bei 23 Stunden ohne rechtzeitige
-  Rückführung, entfällt bei 24 und besteht wieder bei 25.
-* **Fernbleiben gilt nur ohne Verlangen (`fernbleiben_nur_ohne_verlangen`):** Z 1 nennt ausdrücklich den „ohne Verlangen untergebrachten Patienten“; ein auf Verlangen Untergebrachter, der fernbleibt, löst Abs 3 Z 1 nicht aus (die Unterbringung auf Verlangen endet mit dem Widerruf, siehe `UbG.Voraussetzungen`).
+  24 Stunden“. Genau 24 Stunden (der Augenblick, in dem die 24 Stunden ablaufen) fallen nach dem Wortlaut in keine der beiden Ziffern. Bei einem eigenmächtig ferngebliebenen Patienten ist es anders: Z 1 verlangt, dass „24 Stunden vergangen sind“, dort greift die Aufhebungspflicht schon bei
+  genau 24 Stunden (`fernbleiben_24_stunden`). Das Modell folgt dem Wortlaut; ob die Lücke gewollt ist, ist offen. Sie ist ein Augenblick, praktisch ohne Gewicht (schon eine Minute später gilt „länger als 24 Stunden“), und im Modell nur wegen der Rechnung in ganzen Stunden ein eigener Wert: Die Pflicht ist deshalb in der Zahl der Stunden nicht monoton (`behandlung_nicht_monoton`): Sie besteht bei 23 Stunden ohne rechtzeitige
+  Rückführung, entfällt bei genau 24 und besteht wieder ab 25.
+* **Fernbleiben gilt nur ohne Verlangen (`fernbleiben_nur_ohne_verlangen`):** Z 1 nennt ausdrücklich „ein ohne Verlangen untergebrachter Patient“; ein auf Verlangen Untergebrachter, der fernbleibt, löst Abs 3 Z 1 nicht aus (die Unterbringung auf Verlangen endet mit dem Widerruf, siehe `UbG.Voraussetzungen`).
 * **Wegfall der Voraussetzungen hebt jederzeit auf (`wegfall_hebt_auf`):** Liegen die Voraussetzungen des § 3 nicht mehr vor, hat der Abteilungsleiter die Unterbringung aufzuheben, ohne eine gerichtliche Entscheidung abzuwarten (Abs 2).
 
-**Annahmen und Lesarten:** Stunden sind volle Stunden seit Bekanntwerden des Fernbleibens beziehungsweise seit Beginn der Behandlung außerhalb. „Über sechs Monate andauern“ heißt: Die Unterbringung dauert länger als sechs Monate ab Beginn (derselbe Tag sechs Monate später als Ende der Sechs-Monats-Zeit,
+**Annahmen und Lesarten:** `stunden` ist die Zeit seit Bekanntwerden des Fernbleibens beziehungsweise seit Beginn der Behandlung außerhalb, in ganzen Stunden gezählt: 24 heißt genau 24 Stunden (Zwischenwerte hat das Modell nicht: alles über 24 Stunden zählt wie 25, alles unter 24 Stunden wie 23). „Über sechs Monate andauern“ heißt: Die Unterbringung dauert länger als sechs Monate ab Beginn (derselbe Tag sechs Monate später als Ende der Sechs-Monats-Zeit,
 Klemmregel nach § 125 Abs 2 ZPO analog, Lesart). Die Dokumentationsfrist „wöchentlich“ ist sieben Tage nach der letzten Dokumentation, „monatlich“ ein Monat danach, ohne Verschiebung (eine Dokumentationspflicht, keine Frist für ein Vorbringen). Für die „rechtzeitige Rückführung bis zur gerichtlichen
 Entscheidung“ ist ein Parameter nötig (Wertung).
 
@@ -74,7 +74,7 @@ inductive Aufhebung where
 def aufhebungNachAbs2 (s : Sachverhalt) : Aufhebung :=
   if pruefe s = .erfuellt then .keinePflicht else .mussAufheben
 
-/-- § 32 Abs 2: Wegfall der Voraussetzungen führt zur Pflicht, die Unterbringung aufzuheben. -/
+/-- § 32 Abs 2: Wegfall der Voraussetzungen führt zur Pflicht, die Unterbringung aufzuheben (ausgewiesen: entfaltet `aufhebungNachAbs2`). -/
 theorem wegfall_hebt_auf (s : Sachverhalt) (h : pruefe s ≠ .erfuellt) : aufhebungNachAbs2 s = .mussAufheben := by
   simp [aufhebungNachAbs2, h]
 
@@ -112,12 +112,12 @@ theorem behandlung_nicht_monoton (art : Aufnahmeart) :
     aufhebungNachAbs3 art .ausserhalbBehandelt 25 false = .mussAufheben := by
   simp [aufhebungNachAbs3]
 
-/-- § 32 Abs 3 Z 1 gilt nur für einen ohne Verlangen Untergebrachten: Bleibt ein auf Verlangen Untergebrachter fern, besteht nach Abs 3 keine Aufhebungspflicht, wie viele Stunden auch vergangen sind. -/
+/-- § 32 Abs 3 Z 1 gilt nur für einen ohne Verlangen Untergebrachten: Bleibt ein auf Verlangen Untergebrachter fern, besteht nach Abs 3 keine Aufhebungspflicht, wie viele Stunden auch vergangen sind (ausgewiesen: entfaltet `aufhebungNachAbs3`). -/
 theorem fernbleiben_nur_ohne_verlangen (stunden : Nat) (r : Bool) :
     aufhebungNachAbs3 .aufVerlangen .eigenmaechtigFerngeblieben stunden r = .keinePflicht := by
   simp [aufhebungNachAbs3]
 
-/-- Wer länger als 24 Stunden außerhalb der Abteilung behandelt wurde, bei dem besteht die Aufhebungspflicht in jeder Art der Unterbringung. -/
+/-- Wer länger als 24 Stunden außerhalb der Abteilung behandelt wurde, bei dem besteht die Aufhebungspflicht in jeder Art der Unterbringung (ausgewiesen: entfaltet `aufhebungNachAbs3`). -/
 theorem laenger_als_24_stunden_hebt_auf (art : Aufnahmeart) (stunden : Nat) (h : 24 < stunden) (r : Bool) :
     aufhebungNachAbs3 art .ausserhalbBehandelt stunden r = .mussAufheben := by
   simp [aufhebungNachAbs3, h]

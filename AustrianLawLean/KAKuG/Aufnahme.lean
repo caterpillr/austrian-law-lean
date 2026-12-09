@@ -64,7 +64,8 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
 * **Unabweisbare nimmt jede Anstalt auf (`unabweisbar_wird_aufgenommen`):** Wer wegen Lebensgefahr oder schwerer
   Gesundheitsschädigung sofortige Behandlung braucht, eine Frau mit unmittelbar bevorstehender Entbindung oder eine von
   einer Behörde eingewiesene Person, muss aufgenommen werden (nach der Untersuchung durch den Anstaltsarzt); die
-  Zweck- und Umfangsprüfung entfällt.
+  Zweck- und Umfangsprüfung entfällt. Für alle anderen gilt sie (die Pflicht der öffentlichen Anstalt, Sozialversicherte aufzunehmen,
+  besteht nur, soweit Zweck und Umfang es zulassen; Lesart).
 * **Platzmangel geht nicht zu Lasten der Unabweisbaren (`platzmangel_sonderklasse_ohne_mehrkosten`):** Ist in der
   allgemeinen Gebührenklasse kein Platz, kommt die unabweisbar kranke Person ohne Mehrkosten in die Sonderklasse.
 * **Vorzeitige Entlassung (`behoerdlich_eingewiesen_nie_vorzeitig`):** Auf Wunsch kann vorzeitig entlassen werden,
@@ -76,10 +77,18 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
 
 **Annahmen:** (1) Vier Wochen sind 28 Tage; „überschreitet“ heißt mehr als 28 Tage. (2) „Anstaltsbedürftig“ und „unabweisbar“
 sind Wertungen und stehen als Wahrheitswerte im Antrag. (3) Lesart zu Abs 2 Satz 4: Die Pflicht der öffentlichen
-Krankenanstalt gilt für Personen, die nach Satz 1 aufgenommen werden dürfen (anstaltsbedürftig oder Operation).
+Krankenanstalt gilt für Personen, die nach Satz 1 aufgenommen werden dürfen (anstaltsbedürftig oder Operation), und nur
+soweit Zweck und Umfang der Anstalt es zulassen (Satz 2 gilt „bei der Aufnahme“ allgemein; Ausnahme ist allein Satz 3,
+die Unabweisbaren). Eine öffentliche Fachanstalt muss danach eine sozialversicherte Person, die ihrem Zweck nicht
+entspricht, nicht aufnehmen; der Wortlaut sagt es nicht ausdrücklich (keine Rechtsprechung).
 
 ## Nicht modelliert
 
+* § 22 Abs 1 Satz 2 (tagesklinische Aufnahme in einem Sonderfach ohne Abteilung), § 22 Abs 3 im Einzelnen (anstaltsbedürftig sind auch
+  Personen, die ein Sozialversicherungsträger oder ein Gericht zur Befundung oder Begutachtung einweist, gesunde Personen zur klinischen
+  Prüfung und Personen für Maßnahmen der Fortpflanzungsmedizin; das Modell hat dafür nur den Wahrheitswert), § 24 Abs 1 Satz 2 und 3
+  (Entlassung bei notwendiger und gesicherter Überstellung, Feststellung geheilt, gebessert oder ungeheilt), die Kreise der Träger nach
+  § 5a Abs 2 (öffentliche und private gemeinnützige Krankenanstalten nach § 16 Abs 1) und die Kriterien des Wartelistenregimes (Abs 2 Satz 2).
 * Die Ausführungsgesetze der Länder (Aufnahme im Einzelnen, Wartelistenregime, Wartezeiten je Land), die Aufnahme
   von Personen ohne Wohnsitz im Bundesgebiet (§ 29), Gebührenklassen im Übrigen, die Überstellung in eine andere
   Krankenanstalt, Inhalt und Übermittlung des Entlassungsbriefs im Einzelnen, die Entlassung bei Unterbringung nach
@@ -99,7 +108,8 @@ structure Antrag where
   /-- Abs 1: Der Anstaltsarzt hat die Person untersucht. -/
   untersucht : Bool
   /-- Abs 3: Die Person ist anstaltsbedürftig (ihr Zustand erfordert nach ärztlicher Untersuchung die Aufnahme in
-      Krankenanstaltspflege; Wertung) oder soll sich einem operativen Eingriff unterziehen (Abs 2 Satz 1). -/
+      Krankenanstaltspflege; Wertung; Abs 3 nennt weitere Gruppen, siehe „Nicht modelliert“) oder soll sich einem operativen
+      Eingriff unterziehen (Abs 2 Satz 1). -/
   anstaltsbeduerftigOderOperation : Bool
   /-- Abs 4 Satz 1: Wegen Lebensgefahr oder Gefahr einer sonst nicht vermeidbaren schweren Gesundheitsschädigung
       ist sofortige Anstaltsbehandlung erforderlich (Wertung). -/
@@ -122,7 +132,8 @@ inductive Entscheidung where
   | untersuchungFehlt
   /-- Die Person ist unabweisbar; die Krankenanstalt muss sie aufnehmen (Abs 2 Satz 3, Abs 4). -/
   | muss
-  /-- Die öffentliche Krankenanstalt muss die sozialversicherte Person aufnehmen (Abs 2 Satz 4, Lesart). -/
+  /-- Die öffentliche Krankenanstalt muss die sozialversicherte Person aufnehmen, sofern Zweck und Umfang der Anstalt
+      es zulassen (Abs 2 Satz 4, Lesart). -/
   | mussOeffentlichSozialversichert
   /-- Die Aufnahme ist zulässig, aber nicht geboten (Abs 2 Satz 1 und 2). -/
   | darf
@@ -138,12 +149,14 @@ def Antrag.unabweisbar (a : Antrag) : Bool :=
   a.sofortigeBehandlungErforderlich || a.entbindungUnmittelbar || a.behoerdlichEingewiesen
 
 /-- § 22 Abs 1 bis 4: Aufnahme nach Untersuchung; Unabweisbare müssen, öffentliche Anstalten müssen
-    sozialversicherte Anstaltsbedürftige (oder zu Operierende), sonst darf aufgenommen werden, wenn die Person
+    sozialversicherte Anstaltsbedürftige (oder zu Operierende) aufnehmen, wenn Zweck und Umfang der Anstalt es zulassen
+    (Satz 2 gilt für alle außer die Unabweisbaren; Lesart, siehe Annahmen), sonst darf aufgenommen werden, wenn die Person
     anstaltsbedürftig ist oder operiert wird und Zweck und Umfang der Anstalt es zulassen. -/
 def aufnahme (a : Antrag) : Entscheidung :=
   if !a.untersucht then .untersuchungFehlt
   else if a.unabweisbar then .muss
-  else if a.anstaltsbeduerftigOderOperation && a.oeffentlicheAnstalt && a.leistungsanspruchSozialversicherung then
+  else if a.anstaltsbeduerftigOderOperation && a.oeffentlicheAnstalt && a.leistungsanspruchSozialversicherung &&
+      a.zweckUndUmfangPassen then
     .mussOeffentlichSozialversichert
   else if a.anstaltsbeduerftigOderOperation && a.zweckUndUmfangPassen then .darf
   else .nichtAufnehmbar
@@ -189,6 +202,13 @@ example :
       .mussOeffentlichSozialversichert ∧
     aufnahme alltag = .darf ∧
     aufnahme { alltag with zweckUndUmfangPassen := false } = .nichtAufnehmbar := by
+  decide
+
+/-- Beispiel (§ 22 Abs 2 Satz 2 und 4, Lesart): Auch eine öffentliche Krankenanstalt muss eine sozialversicherte, nicht
+    unabweisbare Person nicht aufnehmen, wenn Zweck und Umfang der Anstalt nicht passen. -/
+example :
+    aufnahme { alltag with oeffentlicheAnstalt := true, leistungsanspruchSozialversicherung := true,
+                           zweckUndUmfangPassen := false } = .nichtAufnehmbar := by
   decide
 
 /-! ## Entlassung (§ 24) -/

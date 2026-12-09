@@ -7,7 +7,7 @@ import AustrianLawLean.ASVG.Beitragsgrundlage
 # Pensionsgesetz 1965: Ruhegenuss der Bundesbeamten (Berechnungsgrundlage, Bemessungsgrundlage, Ausmaß, Pensionssicherungsbeitrag; §§ 1 Abs 14, 4, 5, 6, 7, 13a PG 1965)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Pensionsgesetz 1965 (PG 1965, Gesetzesnummer 10008210)
-§ 1 (`NOR40229519`), § 4 (`NOR40265370`), § 5 (`NOR40215185`), § 6 (`NOR40031246`), § 7 (`NOR40043307`) und § 13a (`NOR40163046`).
+§ 1 (`NOR40229519`), § 4 (`NOR40265370`), § 5 (`NOR40215185`), § 6 (`NOR40031246`), § 7 (`NOR40043307`), § 13a (`NOR40163046`), § 91 Abs 3 (`NOR40058590`, Tabelle der Zahl der Beitragsmonate statt 480; Abs 5 und 6 nur genannt) und § 90 (`NOR40168603`, nur genannt).
 **Änderung ab 1. Jänner 2027, schon kundgemacht:** § 13a Abs 2c lautet in der Fassung ab 1. Jänner 2027 (`NOR40279740`) anders: Der erste Teil der Beitragsstaffel beginnt bei 100 % statt bei 150 %
 der Höchstbeitragsgrundlage. Beide Fassungen sind in `Beitragsfassung` und `sicherungsbeitrag` modelliert. Alle anderen hier genannten Paragraphen lauten für das Fassungsdatum
 1. Juni 2027 gleich (gleiche Dokumentnummern). Ein Gehaltsabschluss 2027 ist nicht kundgemacht und nicht modelliert.
@@ -22,6 +22,7 @@ Zitate:
   Die Anzahl von 180 Beitragsmonaten darf dadurch nicht unterschritten werden.“
 * **§ 4 Abs 1 Z 5 PG:** „Zeiten einer Dienstfreistellung auf Grund einer Familienhospizkarenz verringern die zur Ermittlung der Ruhegenussberechnungsgrundlage heranzuziehenden Beitragsmonate um die Anzahl der vollen Monate der
   Dienstfreistellung. Die Anzahl von 180 Beitragsmonaten darf dadurch nicht unterschritten werden.“
+* **§ 91 Abs 3 PG (Auszug):** „Gebührt ein Ruhebezug oder ein Versorgungsbezug nach einem im Dienststand verstorbenen Beamten erstmals in einem in der folgenden Tabelle angeführten Jahr, so sind die Zahlen „480“ in § 4 Abs. 1 Z 3 jeweils durch folgende Zahlen zu ersetzen: Jahr Zahl 2004 24 2005 36 2006 48 2007 60 2008 72 2009 84 2010 96 2011 110 2012 126 2013 144 2014 164 2015 186 2016 208 2017 230 2018 252 2019 274 2020 296 2021 319 2022 342 2023 365 2024 388 2025 411 2026 434 2027 457“
 * **§ 5 Abs 1 bis 3 PG:** „80% der Ruhegenußberechnungsgrundlage bilden die volle Ruhegenußbemessungsgrundlage. (2) Für jeden Monat, der zwischen dem Zeitpunkt der Wirksamkeit der Versetzung in den Ruhestand und dem Ablauf des
   Monats liegt, in dem die Beamtin oder der Beamte das 65. Lebensjahr vollendet, ist das Prozentausmaß der Ruhegenussbemessungsgrundlage um 0,28 Prozentpunkte zu kürzen. (2a) Bei einer Ruhestandsversetzung nach § 15b BDG 1979
   beträgt das Ausmaß der Kürzung abweichend von Abs. 2 0,12 Prozentpunkte pro Monat. […] (3) Bleibt der Beamte nach Vollendung seines 65. Lebensjahres im Dienststand, so ist die Ruhegenussbemessungsgrundlage für jeden vollen Monat, der zwischen
@@ -70,8 +71,9 @@ Zur Rundung der Berechnungsgrundlage oder des Ruhegenusses auf den Cent und zur 
 * **Die 62 %-Untergrenze ist nach 65 Monaten Vorverlegung erreicht (`bemessungsprozent_beispiele`, `bemessungsprozent_in_grenzen`):** 80 − 65 · 0,28 = 61,8 %. Wer nach 65 im Dienst bleibt, erreicht die Obergrenze 90,08 % nach genau 36 Monaten
   (80 + 36 · 0,28 = 90,08). Je mehr Kürzungsmonate, desto weniger (`bemessungsprozent_mono_kuerzung`); der Prozentsatz liegt immer zwischen 62 % und 90,08 %.
 * **Der Ruhegenuss hat eine Untergrenze (`ruhegenuss_mindestens_40_prozent`):** nie weniger als 40 % der Berechnungsgrundlage, auch wenn Kürzung und kurze Dienstzeit weniger ergäben.
-* **Die Neufassung 2027 trifft den Teil zwischen 100 % und 150 % der Höchstbeitragsgrundlage (`fassung2027_nie_weniger`, `bis_hbgl_kein_unterschied`):** Bis zur Höchstbeitragsgrundlage ändert sich nichts; darüber zahlt man ab 2027 nie weniger. Bei einer
-  Leistung von 9 000 Euro (HBGL 6 930 Euro) steigt der Beitrag von 297,00 auf 435,69 Euro (`sicherungsbeitrag_beispiele`).
+* **Die Neufassung 2027 trifft den Teil zwischen 100 % und 150 % der Höchstbeitragsgrundlage (`fassung2027_nie_weniger`, `bis_hbgl_kein_unterschied`):** Beim Monatsbezug ändert sich bis zur Höchstbeitragsgrundlage nichts; darüber zahlt man ab 2027 nie weniger. Bei einer
+  Leistung von 9 000 Euro (HBGL 6 930 Euro) steigt der Beitrag von 297,00 auf 435,69 Euro (`sicherungsbeitrag_beispiele`). **Bei der Sonderzahlung wirkt die Neufassung schon früher:** Die Schwellen sind halbiert (75 % statt 50 % bis 2026, ab 2027 50 %), eine
+  Sonderzahlung von 5 000 Euro (unter der Höchstbeitragsgrundlage) zahlt ab 2027 267,85 statt 165,00 Euro (`sonderzahlung_neufassung_frueher`). Die Höchstbeitragsgrundlage für 2027 steht noch nicht fest (§ 108 Abs 3 ASVG: Aufwertungszahl 2027 nicht kundgemacht); die Beispiele rechnen mit dem Wert 2026.
 * **Wer nach 2004 aufgenommen oder nach 1975 geboren ist, fällt nicht unter das PG (`altersvorsorge_beispiele`):** Für diese gelten ASVG und APG (Pensionskonto); das Modul `APG.Pensionskonto` ist der Anschluss.
 
 **Lesarten und Rundung:**
@@ -84,8 +86,11 @@ Zur Rundung der Berechnungsgrundlage oder des Ruhegenusses auf den Cent und zur 
 
 ## Nicht modelliert
 
-* Die Übergangs- und Sonderregeln für Beamte mit Ruhestandsversetzung vor dem Jahr 2025 oder in der Parallelrechnung (§§ 90, 90a, 92 bis 94 PG), die Verlustbegrenzung, der Zeitraum § 91 Abs 3 (weniger Beitragsmonate) und § 5 Abs 2b (Schwerarbeit vor 2014),
+* Die Übergangs- und Sonderregeln für Beamte mit Ruhestandsversetzung vor dem Jahr 2025 oder in der Parallelrechnung (§§ 90, 90a, 92 bis 94 PG), die Verlustbegrenzung, § 5 Abs 2b (Schwerarbeit vor 2014),
   die Verringerung nach § 5 Abs 2a Satz 2 (Korridorpension, § 15c BDG), die Zurechnung (§ 9), die Ruhegenussvordienstzeiten (§§ 53 bis 63) und der Teil des Ruhegenusses nach dem APG. **Das Modell rechnet nur die Grundregel der §§ 4, 5 und 7 und passt nicht auf jeden Ruhestandsfall.**
+  Besonders: **§ 90 Abs 1 PG** ersetzt § 7 („Abweichend von § 7“) für Beamte, die am 31. Dezember 2003 mindestens 15 Jahre ruhegenussfähige Gesamtdienstzeit hatten oder, bei Aufnahme vor dem 1. Mai 1995 und ununterbrochenem Dienstverhältnis, mindestens zehn
+  (alle bis etwa 1995 Aufgenommenen); **§ 91 Abs 5 und 6 PG** senken den Beitragssatz nach § 13a Abs 2 für Ruhegenüsse, die ab 2003 erstmals gebühren, und lassen den Beitrag für ab 1. Jänner 2020 gebührende Ruhegenüsse, auf die §§ 92 bis 94 nicht anzuwenden sind, entfallen: Die 3,1 oder 3,3 %
+  der Funktion `sicherungsbeitrag` sind daher die Grundregel des § 13a, nicht der Beitrag jedes Ruhegenusses.
 * Die Aufwertung der Beitragsgrundlagen (§ 4 Abs 1 Z 2, Aufwertungsfaktoren nach §§ 108 Abs 4, 108c ASVG): Die Beitragsgrundlagen werden bereits aufgewertet übergeben. Die Ermittlung der Beitragsgrundlage nach § 22 GehG und die Beträge von 1 350 Euro (Abs 2, 2a, 2b) für Karenz und Dienstfreistellung.
 * Die Verminderung des Zusatzbeitrags nach § 13a Abs 2b um ein Drittel je Dienstjahr, der Entfall bei Ergänzungszulage (Abs 5), die Mindestsatzgrenze (Abs 6), der Kinderzuschuss und die Zulage nach § 25 Abs 3 (Abs 3: Sie bleiben außer Betracht; das Modell
   erhält die Bemessungsgrundlage ohne sie).
@@ -136,19 +141,34 @@ def sortiereAbsteigend : List Nat → List Nat
 /-- Die Summe der `k` höchsten Werte der Liste. -/
 def hoechsteSumme (l : List Nat) (k : Nat) : Nat := ((sortiereAbsteigend l).take k).sum
 
-/-- § 4 Abs 1 Z 3 bis 5 PG: Die Zahl der heranzuziehenden Beitragsmonate (Divisor): höchstens 480, verringert um die Kindererziehungszeiten (je Kind höchstens 36 Monate, Z 4) und die vollen Monate einer Familienhospizkarenz (Z 5), nie unter 180. -/
-def heranzuziehendeMonate (kindererziehungMonate : List Nat) (hospizMonate : Nat) : Nat :=
-  max 180 (480 - (kindererziehungMonate.map (fun m => min m 36)).sum - hospizMonate)
+/-- § 91 Abs 3 PG: Die Zahl, die für einen Ruhebezug, der erstmals im Jahr `anfallsjahr` gebührt, an die Stelle von 480 tritt (Tabelle für 2004 bis 2027; ab 2028 gilt 480). Für Jahre vor 2004 gilt § 4 in der
+    Fassung vom 31. Dezember 2002 (§ 91 Abs 1), das ist nicht modelliert: Das Modell gibt 0 (keine Berechnung). -/
+def beitragsmonateGrenze (anfallsjahr : Nat) : Nat :=
+  if anfallsjahr < 2004 then 0
+  else (([24, 36, 48, 60, 72, 84, 96, 110, 126, 144, 164, 186, 208, 230, 252, 274, 296, 319, 342, 365, 388, 411, 434, 457] : List Nat)[anfallsjahr - 2004]?).getD 480
 
-/-- Befund: Der Divisor liegt immer zwischen 180 und 480. -/
-theorem heranzuziehende_zwischen (k : List Nat) (h : Nat) : 180 ≤ heranzuziehendeMonate k h ∧ heranzuziehendeMonate k h ≤ 480 := by
+/-- Beispiele (Tabelle und beide Seiten ihrer Grenzen): 2003 keine Berechnung, 2004 24 Monate, 2026 434, 2027 457, ab 2028 wieder 480. -/
+theorem beitragsmonateGrenze_beispiele :
+    beitragsmonateGrenze 2003 = 0 ∧ beitragsmonateGrenze 2004 = 24 ∧ beitragsmonateGrenze 2011 = 110 ∧ beitragsmonateGrenze 2026 = 434 ∧
+    beitragsmonateGrenze 2027 = 457 ∧ beitragsmonateGrenze 2028 = 480 ∧ beitragsmonateGrenze 2050 = 480 := by
+  decide
+
+/-- § 4 Abs 1 Z 3 bis 5 PG: Die Zahl der heranzuziehenden Beitragsmonate (Divisor): die `grenze` (480, nach § 91 Abs 3 in den Jahren 2004 bis 2027 weniger: `beitragsmonateGrenze`), verringert um die Kindererziehungszeiten
+    (je Kind höchstens 36 Monate, Z 4) und die vollen Monate einer Familienhospizkarenz (Z 5), durch diese Verringerung nie unter 180 (liegt die `grenze` selbst unter 180, bleibt sie). -/
+def heranzuziehendeMonate (grenze : Nat) (kindererziehungMonate : List Nat) (hospizMonate : Nat) : Nat :=
+  if grenze ≤ 180 then grenze
+  else max 180 (grenze - (kindererziehungMonate.map (fun m => min m 36)).sum - hospizMonate)
+
+/-- Befund: Der Divisor ist nie größer als die Grenze und nie kleiner als 180 oder die Grenze selbst, wenn diese kleiner ist. -/
+theorem heranzuziehende_zwischen (g : Nat) (k : List Nat) (h : Nat) :
+    min g 180 ≤ heranzuziehendeMonate g k h ∧ heranzuziehendeMonate g k h ≤ g := by
   unfold heranzuziehendeMonate
-  omega
+  split <;> omega
 
-/-- § 4 Abs 1 Z 3 PG: Die Ruhegenussberechnungsgrundlage in Cent aus den (bereits aufgewerteten) monatlichen Beitragsgrundlagen `bg`: ein Vierhundertachtzigstel der Summe der 480 höchsten (bei Kindererziehung oder Familienhospiz weniger Monate, nie unter 180); gibt es weniger Beitragsmonate als nötig,
-    die Summe aller geteilt durch deren Zahl. Kaufmännisch gerundet (**Lesart 1**); `none` ohne Beitragsmonate. -/
-def berechnungsgrundlage (bg : List Nat) (kindererziehungMonate : List Nat) (hospizMonate : Nat) : Option Nat :=
-  let n := min (heranzuziehendeMonate kindererziehungMonate hospizMonate) bg.length
+/-- § 4 Abs 1 Z 3 PG: Die Ruhegenussberechnungsgrundlage in Cent aus den (bereits aufgewerteten) monatlichen Beitragsgrundlagen `bg`: ein Vierhundertachtzigstel der Summe der 480 höchsten (`grenze`: nach § 91 Abs 3 für Ruhebezüge, die 2004 bis 2027 erstmals gebühren, weniger,
+    siehe `beitragsmonateGrenze`; bei Kindererziehung oder Familienhospiz weniger Monate, nie unter 180); gibt es weniger Beitragsmonate als nötig, die Summe aller geteilt durch deren Zahl. Kaufmännisch gerundet (**Lesart 1**); `none` ohne Beitragsmonate. -/
+def berechnungsgrundlage (grenze : Nat) (bg : List Nat) (kindererziehungMonate : List Nat) (hospizMonate : Nat) : Option Nat :=
+  let n := min (heranzuziehendeMonate grenze kindererziehungMonate hospizMonate) bg.length
   if n = 0 then none else some (rundeKaufm (hoechsteSumme bg n) n)
 
 /-! ## Ruhegenussbemessungsgrundlage (§ 5) -/
@@ -266,7 +286,7 @@ theorem beitragssatzBp_werte (e : Datum) : beitragssatzBp e = 310 ∨ beitragssa
   unfold beitragssatzBp
   split <;> simp
 
-/-- Befund: Bis zur Höchstbeitragsgrundlage ändert die Neufassung 2027 nichts (beim Monatsbezug liegt die Leistung unter beiden Schwellen: 100 % und 150 %). -/
+/-- Befund: Beim Monatsbezug (nicht bei der Sonderzahlung, deren Schwellen halbiert sind) ändert die Neufassung 2027 bis zur Höchstbeitragsgrundlage nichts: Die Leistung liegt unter beiden Schwellen (100 % und 150 %). -/
 theorem bis_hbgl_kein_unterschied (hbgl leistung : Nat) (h : leistung ≤ hbgl) (e : Datum) :
     sicherungsbeitrag .bis2026 hbgl leistung false e = sicherungsbeitrag .ab2027 hbgl leistung false e := by
   have a1 : min (leistung * 10000) (hbgl * 150 * 100) = leistung * 10000 := by omega
@@ -292,9 +312,19 @@ theorem sicherungsbeitrag_beispiele :
     sicherungsbeitrag .bis2026 693000 500000 false ⟨1998, 6, 1⟩ = 15500 := by
   decide
 
-/-- Beispiele für die Ruhegenussberechnung (Grundregel): Berechnungsgrundlage aus fünf Monaten 4 000, 4 400, 4 200, 4 600 und 4 800 Euro ohne Kinder: die fünf höchsten, Summe 22 000, durch 5: 4 400 Euro. -/
+/-- Befund: Bei der Sonderzahlung wirkt die Neufassung 2027 schon unter der Höchstbeitragsgrundlage, weil die Schwellen halbiert sind: Eine Sonderzahlung von 5 000 Euro (HBGL 6 930 Euro) zahlt bis 2026 3,3 % = 165,00 Euro,
+    ab 2027 267,85 Euro; beim Monatsbezug von 5 000 Euro ändert sich nichts. -/
+theorem sonderzahlung_neufassung_frueher :
+    sicherungsbeitrag .bis2026 693000 500000 true ⟨2005, 1, 1⟩ = 16500 ∧ sicherungsbeitrag .ab2027 693000 500000 true ⟨2005, 1, 1⟩ = 26785 ∧
+    sicherungsbeitrag .bis2026 693000 500000 false ⟨2005, 1, 1⟩ = sicherungsbeitrag .ab2027 693000 500000 false ⟨2005, 1, 1⟩ := by
+  decide
+
+/-- Beispiele für die Ruhegenussberechnungsgrundlage: Aus fünf Monaten 4 000, 4 400, 4 200, 4 600 und 4 800 Euro: Gibt es weniger Beitragsmonate als nötig, zählt die Summe aller geteilt durch deren Zahl (22 000 : 5 = 4 400 Euro);
+    mit der Grenze 3 zählen nur die drei höchsten (4 800, 4 600, 4 400: 4 600 Euro); ohne Beitragsmonate und für Jahre vor 2004 (Grenze 0) keine Berechnung. -/
 theorem berechnungsgrundlage_beispiel :
-    berechnungsgrundlage [400000, 440000, 420000, 460000, 480000] [] 0 = some 440000 ∧ berechnungsgrundlage [] [] 0 = none := by
+    berechnungsgrundlage 480 [400000, 440000, 420000, 460000, 480000] [] 0 = some 440000 ∧ berechnungsgrundlage 480 [] [] 0 = none ∧
+    berechnungsgrundlage 3 [400000, 440000, 420000, 460000, 480000] [] 0 = some 460000 ∧
+    berechnungsgrundlage (beitragsmonateGrenze 2003) [400000] [] 0 = none := by
   decide
 
 end AustrianLawLean.PG1965.Ruhegenuss

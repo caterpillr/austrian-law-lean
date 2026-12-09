@@ -61,6 +61,8 @@ Einwilligung). Die Wertungen „Gefahr ernstlich“, „nötige Sorgfalt“ sind
 
 ## Nicht modelliert
 
+* Die ausdrückliche Ablehnung der Behandlung, auch in einer verbindlichen Patientenverfügung (§ 253 Abs 4 ABGB, PatVG): `pruefung` kennt
+  sie nicht; `gefahr_bestanden_straflos` und `notfall_beide_ohne_zustimmung` gelten daher nur, wenn keine Ablehnung vorliegt.
 * Weitere Rechtfertigungsgründe (Notstand, mutmaßliche Einwilligung), die Frage, was eine Behandlung ist, und
   die Rechtsfolge im Einzelnen (Strafzumessung, Schadenersatz nach ABGB, Haftung für Aufklärungsfehler).
 * Hilfeleistungspflichten außerhalb des ÄrzteG (etwa im StGB) und die Verteilung der Beweislast im
@@ -197,9 +199,10 @@ example :
     pruefung notfall = .straflosNachAbs2 := by
   decide
 
-/-- Befund (Verbindung zu § 253 Abs 3 ABGB): Im Notfall ist bei einer nicht entscheidungsfähigen Person weder die
-    Zustimmung des Vertreters erforderlich noch die Behandlung nach § 110 Abs 2 StGB strafbar, wenn die Gefahr
-    bestand und eine Patientenverfügung nicht entgegensteht. -/
+/-- Befund an einem Beispiel (Verbindung zu § 253 Abs 3 ABGB): Bei einer nicht entscheidungsfähigen Person im Notfall
+    ist weder die Zustimmung des Vertreters erforderlich noch die Behandlung nach § 110 Abs 2 StGB strafbar, wenn
+    die Gefahr bestand (der Satz zeigt es für `notfall` und eine Person ohne verbindliche Patientenverfügung, nicht für alle
+    Fälle; eine ablehnende Patientenverfügung kennt `pruefung` nicht). -/
 theorem notfall_beide_ohne_zustimmung :
     ({ entscheidungsfaehig := false, notfall := true } : ABGB.ErwachsenenschutzBehandlung.Behandlung).zustimmung
         = .keineZustimmungNoetigNotfall ∧
