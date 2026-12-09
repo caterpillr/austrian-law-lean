@@ -29132,6 +29132,19 @@
       "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft; am 9. 12. 2026 keine Verordnung für 2027 im RIS, das Modell antwortet für 2027 mit geltenderWertNichtGelesen (Grundbetrag des Gesetzes bleibt)."
     },
     {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40041369",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 9.5.2019 bis 30.6.2021; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, „3 % des Jahresentgeltes“, Issue #175)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
       "kurz": "Vbg. NatSchG",
       "gesetzesnummer": "20000466",
       "art": "§",
@@ -42333,6 +42346,18 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Verfolgung.lean"
       ]
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40212567",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 16.1.2019 bis 31.12.2019; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, Normgeschichte zu § 111 Abs 3 LAG 2021, Issue #175)",
+      "ausser_kraft": "2019-12-31"
     }
   ],
   "judikatur": [
