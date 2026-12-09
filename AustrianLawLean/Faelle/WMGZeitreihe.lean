@@ -26,9 +26,9 @@ Wie viel Mindeststandard hat sie im Dezember 2025 und im Dezember 2026?
   Cent je Person, Zahlenbeispiel), läge der Mindeststandard des Haushalts um 123 Euro im Monat höher; die Leistung wäre
   entsprechend höher. Die Verordnung 2026 nimmt 70 Prozent, wie das Sozialhilfe-Grundsatzgesetz für Personen in
   Haushaltsgemeinschaft (`hoechstsatz_2019_und_2026`: 2019 lag der Paarbetrag je Person um 44,27 Euro über dem Höchstsatz, 2026 nicht).
-* **Teil B (`wohngemeinschaft_2025_2026`):** Die Person bekommt 2025 mit der Zeile der Alleinstehenden 1 209,01 Euro, 2026 mit
-  der Zeile für Wohngemeinschaften 860,92 Euro, das sind 348,09 Euro weniger im Monat; ohne Einkommen sinkt ihre
-  Monatsleistung um denselben Betrag.
+* **Teil B (`wohngemeinschaft_2025_2026`):** Die Person bekommt nach der Lesart des Modells 2025 mit der Zeile der
+  Alleinstehenden 1 209,01 Euro, 2026 mit der Zeile für Wohngemeinschaften 860,92 Euro, das sind 348,09 Euro weniger im
+  Monat; ohne Einkommen sinkt ihre Monatsleistung um denselben Betrag.
 
 ## Verwendete Normen
 
@@ -87,8 +87,8 @@ theorem hoechstsatz_2019_und_2026 :
     ueberHoechstsatz true .paar hoechstPaarPromille 2019 = some true ∧
     ueberHoechstsatz true .paar hoechstPaarPromille 2026 = some false := by decide
 
-/-- Teil B: Die Person in der Wohngemeinschaft hat 2025 den Mindeststandard 1 209,01 Euro, 2026 860,92 Euro; ohne Einkommen
-    sinkt ihre Monatsleistung um 348,09 Euro. -/
+/-- Teil B (nach der Lesart in `wert`): Die Person in der Wohngemeinschaft hat 2025 den Mindeststandard 1 209,01 Euro, 2026
+    860,92 Euro; ohne Einkommen sinkt ihre Monatsleistung um 348,09 Euro. -/
 theorem wohngemeinschaft_2025_2026 :
     wert 2025 .wohngemeinschaft = some 120901 ∧ wert 2026 .wohngemeinschaft = some 86092 ∧
     monatsleistung 120901 0 = 120901 ∧ monatsleistung 86092 0 = 86092 ∧ 120901 - 86092 = 34809 := by decide

@@ -1131,7 +1131,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="244.9" y="622.7" width="8.8" height="9.1" fill="var(--zelle)"><title>Übereinkommen der Konvention über die polizeiliche Zusammenarbeit in S (28 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="631.8" width="8.8" height="9.1" fill="var(--zelle)"><title>Verteilernetzentwicklungsplanverordnung (28 Dokumente)</title></rect>
 <rect class="m" x="6.0" y="69.0" width="46.9" height="84.5" fill="#70ae78"><title>ABGB: 247 von 1380 Dokumenten im Modell (18%); Allgemeines bürgerliches Gesetzbuch</title></rect>
-<rect class="m" x="6.0" y="153.5" width="46.9" height="68.6" fill="#8cc391"><title>ASVG: 45 von 1121 Dokumenten im Modell (4%); Allgemeines Sozialversicherungsgesetz</title></rect>
+<rect class="m" x="6.0" y="153.5" width="46.9" height="68.6" fill="#8cc391"><title>ASVG: 46 von 1121 Dokumenten im Modell (4%); Allgemeines Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="222.2" width="46.9" height="47.4" fill="#90c795"><title>UGB: 21 von 774 Dokumenten im Modell (3%); Unternehmensgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="269.5" width="46.9" height="38.9" fill="#8ec593"><title>ZPO: 21 von 636 Dokumenten im Modell (3%); Zivilprozessordnung</title></rect>
 <rect class="m" x="6.0" y="308.5" width="46.9" height="38.6" fill="#94c998"><title>EO: 12 von 631 Dokumenten im Modell (2%); Exekutionsordnung</title></rect>
@@ -2441,6 +2441,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 522 von 269 513 Dokumenten (1.31%) in 530 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 523 von 269 513 Dokumenten (1.31%) in 530 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

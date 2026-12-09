@@ -5690,6 +5690,20 @@
       ]
     },
     {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40269463",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Abs 1: Einbehalt für die Krankenversicherung der Pensionisten, 5,1 Prozent bis 31.5.2025, 6 Prozent seit 1.6.2025",
+      "historisch": [
+        "NOR40216116"
+      ]
+    },
+    {
       "kurz": "IO",
       "gesetzesnummer": "10001736",
       "art": "§",
@@ -11278,6 +11292,7 @@
       "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)",
       "historisch": [
         "NOR40214604",
+        "NOR40219804",
         "NOR40244678",
         "NOR40260607"
       ]
@@ -11321,7 +11336,12 @@
         "AustrianLawLean/WMG/Mindeststandards.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7)"
+      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018)",
+      "historisch": [
+        "LWI40004560",
+        "LWI40012415",
+        "LWI40016850"
+      ]
     },
     {
       "kurz": "WMG",
@@ -40825,7 +40845,7 @@
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung vom 1.6.2025 (LWI40016849) für das Jahr 2025"
+      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025"
     },
     {
       "kurz": "SH-GG",

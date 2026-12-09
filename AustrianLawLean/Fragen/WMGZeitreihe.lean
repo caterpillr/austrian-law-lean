@@ -35,9 +35,10 @@ theorem frage_paar_2024_nicht_weniger :
 open WMG.Zeitreihe in
 /-- **Frage:** Ich bin 30 und wohne mit anderen Erwachsenen in einer Wohngemeinschaft in Wien. Bekomme ich 2026 mindestens so
     viel Mindeststandard wie 2025?
-    **Antwort:** Nein, im Modell weniger: 2025 galt für mich die Zeile der Alleinstehenden mit 1 209,01 Euro (§ 7 Abs 2 Z 1 WMG:
-    jede Volljährige bildet auch in der Wohngemeinschaft eine eigene Bedarfsgemeinschaft), 2026 gibt es für Wohngemeinschaften
-    eine eigene Zeile mit 860,92 Euro, also 348,09 Euro im Monat weniger. -/
+    **Antwort:** Nein, nach der Lesart des Modells weniger: Die Verordnung 2025 nennt die Wohngemeinschaft nicht; das Modell
+    nimmt für 2025 die Zeile der Alleinstehenden mit 1 209,01 Euro, weil nach § 7 Abs 2 Z 1 WMG jede Volljährige auch in der
+    Wohngemeinschaft eine eigene Bedarfsgemeinschaft bildet (Lesart, keine Entscheidung gefunden). 2026 gibt es für
+    Wohngemeinschaften eine eigene Zeile mit 860,92 Euro, also 348,09 Euro im Monat weniger. -/
 theorem frage_wg_2026_weniger :
     wert 2025 .wohngemeinschaft = some 120901 ∧ wert 2026 .wohngemeinschaft = some 86092 ∧
     steigt (wert 2025 .wohngemeinschaft) (wert 2026 .wohngemeinschaft) = false ∧ 120901 - 86092 = 34809 := by
@@ -49,7 +50,8 @@ open WMG.Zeitreihe in
 /-- **Frage:** Die Ausgleichszulage (Richtsatz für Alleinstehende) stieg 2026 um 2,7 Prozent. Ist die Wiener Mindestsicherung für
     Alleinstehende 2026 gleich stark gestiegen?
     **Antwort:** Nein, nur um 1,7 Prozent (von 1 209,01 auf 1 229,89 Euro): Der Richtsatz stieg von 1 273,99 auf 1 308,39 Euro,
-    der Abzug für die Krankenversicherung von 64,98 auf 78,50 Euro. -/
+    der Abzug für die Krankenversicherung von 64,98 auf 78,50 Euro. § 8 Abs 6 Satz 1 WMG sagt, der Mindeststandard erhöhe
+    sich „mit dem gleichen Prozentsatz wie der Ausgleichszulagenrichtsatz“; ob der Abzug vorgeht, ist offen (siehe Modul). -/
 theorem frage_2026_wie_richtsatz :
     promillePlus 120901 122989 = 17 ∧ promillePlus 127399 130839 = 27 ∧
     richtsatz 2025 = some 127399 ∧ richtsatz 2026 = some 130839 ∧ kvAbzug 2025 = some 6498 ∧ kvAbzug 2026 = some 7850 := by
