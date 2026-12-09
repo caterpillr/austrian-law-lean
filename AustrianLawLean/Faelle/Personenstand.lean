@@ -43,8 +43,10 @@ darzutun. Fragen:
   (§ 9 Abs 2). Sie ist nach sieben Tagen (22. März) noch rechtzeitig, nach acht (23. März) nicht mehr (§ 9 Abs 1,
   Lesart). Eingetragen wird bei der Behörde am Geburtsort Graz (§ 10 Abs 1).
 * **Vornamen (Frage 3, `vornamen`):** Eine Erklärung am Tag 36 mit versichertem Einverständnis genügt (§ 13 Abs 1);
-  die Vornamen sind einzutragen. Ohne Erklärung ist am Tag 40 noch abzuwarten, am Tag 41 das Pflegschaftsgericht zu
-  verständigen (§ 13 Abs 3).
+  die Vornamen sind einzutragen. Die Vorlagefrist von einer Woche nach § 2 Abs 2 Z 1 PStG-DV 2013 war am Tag 36 allerdings
+  schon überschritten; das Gesetz knüpft daran nichts (siehe `PStG.Vornamen`, `zwischen_woche_und_40_tagen`). Ohne Erklärung ist am
+  Tag 40 noch abzuwarten, am Tag 41 das Pflegschaftsgericht zu verständigen (§ 13 Abs 3; nach der Zählung des Modells, Lesart,
+  `PStG.Vornamen`, Annahme 1).
 * **Todesanzeige (Frage 4, `todesanzeige`):** Der Arzt hat die Totenbeschau gemacht; ihm obliegt die Anzeige
   (§ 28 Abs 1). Der Tod trat an einem Freitag ein: Nach der Lesart „Montag bis Freitag“ ist der Montag der letzte Tag,
   nach der Lesart „Samstag ist Werktag“ der Samstag, 12. Dezember; die Anzeige am Montag ist nur nach der ersten
@@ -63,7 +65,7 @@ darzutun. Fragen:
 
 RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: PStG §§ 9
 (`NOR40258626`), 10 (`NOR40147081`), 13 (`NOR40258628`), 17 (`NOR40147088`), 28 (`NOR40257133`), 42
-(`NOR40211761`), 52 (`NOR40202701`), 54 (`NOR40147125`), 71 (`NOR40154734`); VwGH Ra 2022/01/0044.
+(`NOR40211761`), 52 (`NOR40202701`), 54 (`NOR40147125`), 71 (`NOR40154734`); PStG-DV 2013 § 2 (`NOR40258479`); VwGH Ra 2022/01/0044.
 
 ## Nicht modelliert
 
@@ -99,11 +101,12 @@ theorem geburt :
     Zustaendigkeit.geburtseintragung (.ermittelt "Graz") = "Graz" := by
   decide
 
-/-- Frage 3: Erklärung am Tag 36 genügt mit Versicherung des Einverständnisses; ohne Erklärung Tag 40 abwarten, Tag 41 Pflegschaftsgericht. -/
+/-- Frage 3: Erklärung am Tag 36 genügt mit Versicherung des Einverständnisses (die Wochenfrist der Verordnung ist überschritten); ohne Erklärung Tag 40 abwarten, Tag 41 Pflegschaftsgericht. -/
 theorem vornamen :
     tagNr 2027 4 20 - tagNr 2027 3 15 = 36 ∧
     tagNr 2027 4 25 - tagNr 2027 3 15 = 41 ∧
     Vornamen.vornamenErklaerungGenuegt false true = true ∧
+    Vornamen.dvVorlagefristVersaeumt 36 = true ∧
     Vornamen.vornamen { erklaerungen := 1, uebereinstimmend := true, vornamenGegeben := true, abs2Widerspruch := false, tageSeitGeburt := 36 } = .eintragen ∧
     Vornamen.vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 40 } = .abwarten ∧
     Vornamen.vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 41 } = .pflegschaftsgerichtVerstaendigen := by

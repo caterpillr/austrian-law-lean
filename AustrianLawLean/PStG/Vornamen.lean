@@ -35,7 +35,7 @@ Namensbestimmung mit E-ID wurde nicht gefunden; das Modell setzt den Wortlaut um
 ## Annahmen (Lesart)
 
 1. **Die 40 Tage (§ 13 Abs 3):** „Innerhalb von 40 Tagen ab dem Zeitpunkt der Geburt“ wird nach ganzen Tagen gerechnet: Am 40. Tag nach dem Geburtstag ist noch „innerhalb“, am 41. nicht mehr (`tage > 40`). Das PStG ordnet keine Fristberechnung an
-   (vgl. `PStG/Anzeige.lean`, Annahme 1). Ob die Frist an einem Samstag, Sonntag oder Feiertag verlängert wird, ist nicht geregelt (keine Verschiebung im Modell).
+   (vgl. `PStG/Anzeige.lean`, Annahme 1). Ob die Frist an einem Samstag, Sonntag oder Feiertag verlängert wird, ist nicht geregelt (keine Verschiebung im Modell; zu § 903 Satz 3 ABGB und RS0117587 siehe `PStG/Anzeige.lean`, Annahme 1). Die Zählung „40 Tage ab dem Zeitpunkt der Geburt“ ist eine Lesart: Zählt der Geburtstag als erster Tag mit, wäre schon der 40. Tag nach der Geburt der 41. Tag, und das Gericht wäre einen Tag früher zu verständigen.
 2. **„Bis zum vollendeten ersten Lebensjahr“ (§ 38 Abs 6):** Das Gesetz sagt nicht, ob die Bestimmung noch am ersten Geburtstag zulässig ist. Das Modell führt beide Lesarten als Parameter (`Lesart`): Nach der ersten ist das Lebensjahr vollendet, sobald der
    erste Geburtstag beginnt (`Lebensalter.vollendetAmAnfang`, § 902 Abs 2 und § 903 Satz 1 ABGB), die Bestimmung also bis zum Vortag des Geburtstags zulässig; nach der zweiten ist sie noch am ersten Geburtstag zulässig (Vollendung mit Ablauf des Geburtstags,
    `Lebensalter.vollendetNachAblauf`). Rechtsprechung dazu: keine.
@@ -45,8 +45,8 @@ Namensbestimmung mit E-ID wurde nicht gefunden; das Modell setzt den Wortlaut um
 
 ## Befunde
 
-* **Vornamen: erst nach 40 Tagen Gericht (`vornamen_40_tage_grenze`):** Gibt niemand eine Erklärung ab, wartet die Behörde 40 Tage ab der Geburt; am 41. Tag verständigt sie das Pflegschaftsgericht. Die Durchführungsverordnung verlangt die Vorlage der Erklärung aber
-  schon „spätestens eine Woche nach der Geburt“ (§ 2 Abs 2 Z 1 PStG-DV); zwischen dem 8. und dem 40. Tag ist die Frist der Verordnung versäumt, ohne dass das Gesetz das Gericht einschaltet (`zwischen_woche_und_40_tagen`). Die Verordnung knüpft an das Versäumnis keine Rechtsfolge.
+* **Vornamen: erst nach 40 Tagen Gericht (`vornamen_40_tage_grenze`):** Gibt niemand eine Erklärung ab, wartet die Behörde 40 Tage ab der Geburt; am 41. Tag verständigt sie das Pflegschaftsgericht (Lesart der Zählung, Annahme 1). Die Durchführungsverordnung verlangt die Vorlage der Erklärung aber
+  schon „spätestens eine Woche nach der Geburt“ (§ 2 Abs 2 Z 1 PStG-DV); zwischen dem 8. und dem 40. Tag ist die Frist der Verordnung versäumt, ohne dass das Gesetz das Gericht einschaltet (`zwischen_woche_und_40_tagen`). Die Verordnung knüpft an das Versäumnis keine Rechtsfolge. Das ist eine Abweichung der beiden Fristen, kein logischer Widerspruch: Die Verordnung regelt die Vorlage durch die mit Pflege und Erziehung betraute Person, das Gesetz den Zeitpunkt, ab dem die Behörde das Gericht verständigt; ob die kürzere Frist der Verordnung durch das Gesetz gedeckt ist, wurde nicht geprüft (nicht entschieden, kein Beleg in der Rechtsprechung).
 * **Uneinigkeit geht an das Gericht (`vornamen_beispiele`):** Stimmen mehrere Erklärungen nicht überein, oder gibt es keine Vornamen oder solche, die die Behörde für unzulässig hält, wird das Pflegschaftsgericht verständigt, unabhängig von der Zeit.
 * **Familienname mit E-ID bis zum ersten Lebensjahr (`eid_familienname_grenze`, `lesarten_eid_unterscheiden_sich`):** Die Mutter kann den Familiennamen des Kindes mit E-ID bestimmen, der Vater oder andere Elternteil nur mit Obsorge nach § 177 Abs 1 ABGB. Bei Geburt am 4. 12. 2026 ist das nach
   der ersten Lesart bis 3. 12. 2027 möglich, nach der zweiten auch noch am 4. 12. 2027.

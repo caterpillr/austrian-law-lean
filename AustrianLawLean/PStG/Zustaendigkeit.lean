@@ -80,7 +80,8 @@ in `PStG/Berichtigung.lean`. Rechtsprechung zu den Auslandsfällen des § 35 Abs
 
 * Die Bestimmung der Personenstandsbehörde aus der Gemeinde (Standesamtsverbände, §§ 3 bis 6), die Anknüpfung im Fall einer Totgeburt und der Zeitpunkt des Todes (Uhrzeit).
 * Wer „Flüchtling im Sinne der Konvention“ ist und wann „vergleichbar schwerwiegenden Gründen“ vorliegen, die Dauer des gewöhnlichen Aufenthalts: Parameter.
-* Das Verfahren der Namensfestsetzung (§ 66 Abs 4: Widerruf, Verfahren, Rechtsmittel nach § 4: Beschwerde an das Landesverwaltungsgericht).
+* Das Verfahren der Namensfestsetzung (§ 66 Abs 4: Widerruf, Verfahren, Rechtsmittel nach § 4: Beschwerde an das Landesverwaltungsgericht) und § 66 Abs 2 Satz 2 („Ist die Person unter einem Namen bekannt, ist dieser auf Antrag als Familienname festzusetzen.“).
+* Eheschließung und Partnerschaft auf einem Seeschiff: § 35 Abs 4 nennt nur Geburten und Todesfälle; das Modell wendet dort § 35 Abs 2 an (Modellannahme, nicht im Wortlaut).
 
 Keine Rechtsauskunft. Siehe README.
 -/

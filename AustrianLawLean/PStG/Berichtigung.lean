@@ -36,7 +36,7 @@ Abgefragt: `ris.py judikatur` zu „PStG 2013 §41“ (21 Treffer), „§42“ (
   Geschlechtseintrags im ZPR für sich genommen nicht aus.“ Rechtssatz J02 (Ro 2023/01/0004, `ECLI:AT:VWGH:2026:RO2023010004.J02`): „[…] Davon ausgehend ist der Eintrag "nicht-binär" im ZPR zulässig.“ Rechtssatz J03: Der Eintrag „divers“ im ZPR ist „zulässig, sofern das Vorliegen von Transidentität/Geschlechtsinkongruenz bei der antragstellenden Person auf der
   Grundlage geeigneter (medizinischer) Sachverständigengutachten nachgewiesen wird.“
 * **VwGH Ra 2026/01/0095, 29. 7. 2026** (Rechtssatz L01, `ECLI:AT:VWGH:2026:RA2026010095.L01`): Die Frage, ob Transidentität/Geschlechtsinkongruenz vorliegt, ist „eine von der Personenstandsbehörde bzw. dem VwG zu klärende medizinisch-wissenschaftliche Fachfrage, die auf der Grundlage geeigneter (medizinischer) Sachverständigengutachten zu beurteilen ist“.
-  Der VwGH verweist auf VfGH 18. 12. 2025, E 1297/2025; dieses Erkenntnis wurde nicht selbst gelesen (der Rechtssatz wird nur nach den Rechtssätzen des VwGH wiedergegeben).
+  Der Rechtssatz verweist auf VwGH 12. 3. 2026, Ro 2023/01/0005; auf VfGH 18. 12. 2025, E 1297/2025 verweisen die Rechtssätze von Ro 2023/01/0005 (J05, J06, J10, J11, J12, J17). Dieses Erkenntnis des VfGH und der Entscheidungstext von Ra 2026/01/0095 wurden nicht selbst gelesen (das RIS-Werkzeug liefert hier nur Rechtssätze).
 
 ## Spannungen
 
@@ -47,16 +47,18 @@ Abgefragt: `ris.py judikatur` zu „PStG 2013 §41“ (21 Treffer), „§42“ (
 
 **Rechtsprechung:** VwGH Ra 2022/01/0044, 9. 5. 2022 (Rechtssatz L01, `ECLI:AT:VWGH:2022:RA2022010044.L01`): „Aus dem Wortlaut dieser Bestimmung (arg.: "dem Betroffenen") ergibt sich in Zusammenhalt mit den Materialien […], dass ein Antrag auf Berichtigung nach § 42 Abs. 3 PStG 2013 nur vom Betroffenen gestellt werden kann.“
 
-**Modell:** Das Modell folgt dem VwGH: Ein Antrag auf Berichtigung ist nur zulässig, wenn ihn der Betroffene stellt (`antragZulaessig`); ein Dritter kann die Berichtigung nur anregen, von Amts wegen bleibt sie möglich. `antrag_dritter_unzulaessig` zeigt den Unterschied zum bloßen Wortlaut („auf Antrag“, ohne Antragsteller).
+**Modell:** Das Modell folgt dem VwGH: Ein Antrag auf Berichtigung ist nur zulässig, wenn ihn der Betroffene stellt (`antragZulaessig`); von Amts wegen bleibt die Berichtigung möglich (Wortlaut „oder von Amts wegen“); dass ein Dritter sie anregen kann, ist unsere Annahme, kein Teil des Rechtssatzes. `antrag_dritter_unzulaessig` zeigt den Unterschied zum bloßen Wortlaut („auf Antrag“, ohne Antragsteller).
 
-### Das Geschlecht ist nicht mehr zwingend einzutragen, und der Eintrag ist mit Gutachten änderbar
+### Das Geschlecht ist bei Transidentität nicht mehr zwingend einzutragen, und der Eintrag ist mit Gutachten änderbar
 **Art:** Höchstgericht
 
 **Wortlaut:** § 2 Abs 2 Z 3 PStG: „Allgemeine Personenstandsdaten sind: […] 3. Geschlecht;“ (`NOR40189607`); § 35 Abs 1 PStG: „Jeder im Inland eingetretene Personenstandsfall sowie Änderungen, Ergänzungen und Berichtigungen des Personenstandes sind einzutragen.“ (`NOR40257146`)
 
 **Rechtsprechung:** VwGH Ro 2023/01/0005, 12. 3. 2026 (Rechtssätze J05 und J06, `ECLI:AT:VWGH:2026:RO2023010005.J05`): „Transidente Menschen sind durch die Regelungen des PStG 2013 nicht gezwungen, ihr Geschlecht […] anzugeben.“ und „[…] sieht sich der VwGH veranlasst, von seiner jüngeren Rechtsprechung abzugehen, wonach das Geschlecht eines Menschen verpflichtend im ZPR einzutragen ist“. Als Grund nennt der VwGH die Rechtsauffassung des VfGH im Erkenntnis vom 18. 12. 2025, E 1297/2025 (nicht selbst gelesen).
 
-**Modell:** Das Modell unterscheidet den Stand der Rechtsprechung (`Rechtsprechungsstand`): Bis zum 11. 3. 2026 war nach der im Rechtssatz J06 so bezeichneten jüngeren Rechtsprechung das Geschlecht verpflichtend einzutragen (der Schluss, dass eine Streichung dann nicht möglich war, ist unser Schluss aus diesem Satz, keine Aussage des Rechtssatzes); seit 12. 3. 2026 ist die Streichung (oder Änderung) bei festgestellter Geschlechtsinkongruenz möglich (`streichungMoeglich`, `streichung_frueher_nie_spaeter_immer_bei_inkongruenz`).
+**Rechtsprechung (zuvor):** VwGH Ro 2023/01/0008, 5. 12. 2024 (Rechtssatz J05, `ECLI:AT:VWGH:2024:RO2023010008.J05`): „Eine (ersatzlose) Streichung des Eintrags des Geschlechts ist nach Maßgabe des PStG 2013 unzulässig“; und Ro 2023/01/0007, 19. 12. 2024 (Rechtssatz J01, `ECLI:AT:VWGH:2024:RO2023010007.J01`): „Diese Verpflichtung schließt eine (ersatzlose) Streichung des Geschlechts bzw. das Unterlassen einer diesbezüglichen Eintragung aus“.
+
+**Modell:** Das Modell unterscheidet den Stand der Rechtsprechung (`Rechtsprechungsstand`): Bis zum 11. 3. 2026 war nach der im Rechtssatz J06 so bezeichneten jüngeren Rechtsprechung (Ro 2023/01/0008, Ro 2023/01/0007) das Geschlecht verpflichtend einzutragen und eine Streichung unzulässig; seit 12. 3. 2026 ist die Streichung (oder Änderung) bei festgestellter Geschlechtsinkongruenz möglich (die Rechtssätze J05 und J06 betreffen transidente Menschen; für intersexuelle Personen gilt anderes, Annahme 1) (`streichungMoeglich`, `streichung_frueher_nie_spaeter_immer_bei_inkongruenz`).
 
 ## Annahmen (Lesart)
 
@@ -70,14 +72,14 @@ Abgefragt: `ris.py judikatur` zu „PStG 2013 §41“ (21 Treffer), „§42“ (
 * **Berichtigung oder Änderung (`korrektur_beispiele`):** Eine von Anfang an unrichtige Eintragung ist zu berichtigen (§ 42 Abs 1), eine später unrichtig gewordene zu ändern (§ 41 Abs 1), eine unvollständige zu ergänzen, sobald der Sachverhalt ermittelt ist (§ 41 Abs 2). Die Berichtigung ist dem Betroffenen mitzuteilen (Abs 5).
 * **Wer berichtigt (`berichtigung_zustaendig_beispiele`):** Die Behörde, die die unrichtige Eintragung vorgenommen hat; offenkundige Schreibfehler kann jede Behörde berichtigen, auch ohne Einbindung des Betroffenen.
 * **Beweiskraft (`beweiskraft_beispiele`):** Die Eintragung zu den allgemeinen und besonderen Personenstandsdaten begründet vollen Beweis im Sinne des § 292 Abs 1 ZPO, nicht aber zur Staatsangehörigkeit; Verfahrenshinweise begründen keinen Beweis in diesem Sinn. Das heißt nicht, dass der Gegenbeweis ausgeschlossen ist (§ 292 Abs 2 ZPO ist nicht modelliert).
-* **Geschlechtseintrag (`erledigung_beispiele`, `willenserklaerung_genuegt_nicht`):** Ohne Gutachten ist die Änderung nie durchzuführen, auch wenn die Person es erklärt (nach VwGH Ro 2023/01/0005, J11): Die Behörde hat das Gutachten einzuholen, die Beweislast liegt bei ihr, die antragstellende Person muss mitwirken. Verweigert sie die Mitwirkung und liegt kein Gutachten vor, kann
+* **Geschlechtseintrag (`erledigung_beispiele`, `willenserklaerung_genuegt_nicht`):** Ohne Gutachten ist die Änderung nie durchzuführen, auch wenn die Person es erklärt (nach VwGH Ro 2023/01/0005, J11): Die Behörde hat das Gutachten einzuholen (amtswegige Ermittlung, J12), die Beweislast liegt nach J12 nicht bei der antragstellenden Person, diese muss aber mitwirken (J15). Verweigert sie die Mitwirkung und liegt kein Gutachten vor, kann
   die Änderung nicht durchgeführt werden (J17); das ist nach dem VwGH kein Verstoß gegen Art 8 EMRK.
 
 ## Nicht modelliert
 
 * Die Rechtsfolgen der Änderung für Namen und Familienstand, die Mitteilung an andere Behörden (§ 48), die Zuständigkeit für Berichtigungen bei Eintragungen, die eine andere Behörde vorgenommen hat, das rechtliche Gehör, Bescheid und Beschwerde (§ 4: Landesverwaltungsgericht), die Gegenbeweisregel des § 292 Abs 2 ZPO.
 * Intersexuelle Personen (Variante der Geschlechtsentwicklung) und die älteren Entscheidungen VfGH E 2918/2016 und VwGH Ro 2018/01/0015 (im RS J03 erwähnt, nicht gelesen), Namensänderung nach Geschlechtsänderung (§ 93a Abs 3 ABGB), Abstammung (Mutter, Vater).
-* Welche Fachrichtungen Gutachten erstellen und wie viele Gutachten nötig sind (J10: „psychiatrische, klinisch-psychologische, urologisch-gynäkologische und/oder endokrinologische Fachexpertisen in Betracht“): nicht modelliert.
+* Der Vorbehalt in J10 („soweit das entscheidende Organ über das erforderliche besondere Fachwissen nicht selbst verfügt“): Das Modell verlangt für die Änderung stets ein Gutachten (J01, J11); ob das entscheidende Organ ausnahmsweise selbst über das Fachwissen verfügen kann, ist nicht modelliert und nicht entschieden. Welche Fachrichtungen Gutachten erstellen und wie viele Gutachten nötig sind (J10: „psychiatrische, klinisch-psychologische, urologisch-gynäkologische und/oder endokrinologische Fachexpertisen in Betracht“): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -164,7 +166,7 @@ def antragZulaessig : Antragsteller → Bool
 inductive Erledigung where
   /-- Die Streichung, Änderung oder Berichtigung ist durchzuführen: Das Gutachten bejaht die Geschlechtsinkongruenz. -/
   | aenderungDurchfuehren
-  /-- Es liegt kein Gutachten vor: Die Behörde hat es einzuholen (die Beweislast liegt bei ihr; die antragstellende Person muss mitwirken). -/
+  /-- Es liegt kein Gutachten vor: Die Behörde hat es einzuholen (die Beweislast liegt nach J12 nicht bei der antragstellenden Person; sie muss mitwirken, J15). -/
   | gutachtenEinholen
   /-- Das Gutachten verneint die Geschlechtsinkongruenz: Die Voraussetzung ist nicht erfüllt. -/
   | voraussetzungNichtErfuellt
@@ -240,7 +242,7 @@ theorem erledigung_beispiele :
     erledigung (some true) true = .aenderungDurchfuehren := by
   decide
 
-/-- Die Änderung wird genau dann durchgeführt, wenn ein bejahendes Gutachten vorliegt (nicht-trivialer Satz zu den Rechtssätzen J01 und J11). -/
+/-- Im Modell wird die Änderung genau dann durchgeführt, wenn ein bejahendes Gutachten vorliegt. Die Rechtssätze nennen das Gutachten als Voraussetzung („hat unter der Voraussetzung zu erfolgen“, Ro 2024/01/0006 J01; J11: eine bloße Willenserklärung genügt nicht), also als notwendig; dass es auch hinreicht, ist Modellannahme (weitere Voraussetzungen wie die Antragsberechtigung sind nicht modelliert). -/
 theorem aenderung_iff_bejahendes_gutachten (g : Option Bool) (v : Bool) :
     erledigung g v = .aenderungDurchfuehren ↔ g = some true := by
   cases g with

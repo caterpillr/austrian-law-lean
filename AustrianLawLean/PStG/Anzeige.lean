@@ -51,7 +51,12 @@ setzt den Wortlaut um.
 1. **Fristende:** Das PStG ordnet keine Fristberechnung an. „Spätestens eine Woche nach der Geburt“ wird nach der Lesart des
    § 902 Abs 2 ABGB gerechnet: Der Tag der Geburt zählt nicht mit, die Frist endet am Tag der nächsten Woche mit derselben Benennung,
    das sind sieben Tage nach der Geburt (`geburtsanzeigeEnde`). Eine Verschiebung bei einem Samstag, Sonntag oder Feiertag (wie § 33 Abs 2
-   AVG) kennt das Modell nicht, weil das PStG sie nicht anordnet. Der OGH hält die §§ 902 f ABGB für materiell-rechtliche Fristen des
+   AVG) kennt das Modell nicht, weil das PStG sie nicht anordnet. Käme die analoge Anwendung der §§ 902 f ABGB (OGH RS0117587, nächster Satz) auch für
+   § 903 Satz 3 ABGB in Betracht („Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder
+   anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag“), endete die Frist bei
+   einer Geburt an einem Sonntag (6. 12. 2026) erst am Montag, 14. 12., nicht am Sonntag, 13. 12.; ob eine Anzeige eine „Erklärung“ in diesem Sinn ist
+   und ob § 903 Satz 3 hier analog gilt, ist nicht entschieden und im Modell nicht abgebildet (ebenso bei den Fristen in `Zustaendigkeit` und
+   `Vornamen`). Der OGH hält die §§ 902 f ABGB für materiell-rechtliche Fristen des
    Verwaltungsrechts „an sich“ für analog anwendbar (OGH RS0117587, wörtlich in `Grundlagen/Lebensalter.lean`); ob die Anzeigefrist
    eine solche Frist ist, ist nicht entschieden.
 2. **Werktag:** „Am auf den Todesfall folgenden Werktag“ (§ 28 Abs 1): Das PStG sagt nicht, ob der Samstag ein Werktag ist; es nennt
@@ -62,6 +67,9 @@ setzt den Wortlaut um.
    nach Lesart der Samstag oder der Montag.
 4. **„Der Reihe nach“:** Anzeigepflichtig ist die erste Person der Liste, die es im Fall gibt; die Umstände (Krankenanstalt, anwesender Arzt,
    Imstandesein) sind Parameter.
+5. **Verspätete Anzeige:** § 9 Abs 1 und § 28 Abs 1 legen die Pflicht samt Frist fest („hat spätestens … zu erfolgen“). Das Modell liest eine verspätete
+   Anzeige als Nichterfüllung der Pflicht im Sinn des § 71 Abs 1 Z 1 (`Verstoss.anzeigeVerletzt`); eine Entscheidung dazu wurde nicht gefunden (siehe oben,
+   keine Rechtsprechung zu § 71).
 
 ## Befunde
 

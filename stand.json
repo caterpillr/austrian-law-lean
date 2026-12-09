@@ -41281,7 +41281,7 @@
         "AustrianLawLean/Faelle/Personenstand.lean",
         "AustrianLawLean/PStG/Vornamen.lean"
       ],
-      "notiz": "Vornamen; Abs 1 bis 3"
+      "notiz": "Vornamen; Abs 1 bis 4"
     },
     {
       "kurz": "PStG 2013",
@@ -41536,7 +41536,7 @@
       "dateien": [
         "AustrianLawLean/PStG/Vornamen.lean"
       ],
-      "notiz": "PStG-DV 2013 § 2 Abs 2: Vorlagefrist für die Vornamenserklärung (eine Woche); Spannung zu § 13 Abs 3 PStG im Dateikopf"
+      "notiz": "PStG-DV 2013 § 2 Abs 2: Vorlagefrist für die Vornamenserklärung (eine Woche); Abweichung zu § 13 Abs 3 PStG (40 Tage) in den Befunden des Dateikopfs"
     }
   ],
   "judikatur": [

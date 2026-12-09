@@ -15,7 +15,7 @@ namespace AustrianLawLean.Fragen.Personenstand
 /-! ## Anzeige -/
 
 open PStG.Anzeige AVG.Fristen in
-/-- **Frage:** Meine Mutter ist am Freitag, 4. Dezember 2026, gestorben. Die Todesanzeige muss „am folgenden Werktag“ einlangen. Ist die Anzeige am Montag, 7. Dezember 2026, auf jeden Fall noch
+/-- **Frage:** Meine Mutter ist am Freitag, 4. Dezember 2026, gestorben. Die Todesanzeige hat „spätestens am auf den Todesfall folgenden Werktag“ zu erfolgen. Ist die Anzeige am Montag, 7. Dezember 2026, auf jeden Fall noch
     rechtzeitig?
     **Antwort:** Nein, im Modell nicht auf jeden Fall: Zählt der Samstag als Werktag, endet die Frist am Samstag, 5. Dezember, und der Montag wäre zu spät; zählt er nicht (Montag bis Freitag), ist der Montag
     der letzte Tag (§ 28 Abs 1 PStG). Das Gesetz entscheidet das nicht; wer sicher gehen will, zeigt den Tod spätestens am Samstag an. -/
@@ -49,7 +49,7 @@ theorem frage_zeugnis_sechs_monate :
 
 open PStG.Vornamen in
 /-- **Frage:** Unser Kind ist vor 41 Tagen geboren, wir haben noch keine Vornamen erklärt. Muss die Personenstandsbehörde das Pflegschaftsgericht verständigen?
-    **Antwort:** Ja, im Modell: Wurde innerhalb von 40 Tagen ab der Geburt keine Erklärung abgegeben, ist das Pflegschaftsgericht zu verständigen (§ 13 Abs 3 PStG). Am 40. Tag war noch abzuwarten. -/
+    **Antwort:** Ja, im Modell: Wurde innerhalb von 40 Tagen ab der Geburt keine Erklärung abgegeben, ist das Pflegschaftsgericht zu verständigen (§ 13 Abs 3 PStG). Am 40. Tag war noch abzuwarten. Das gilt nach der Zählung des Modells (Geburtstag zählt nicht mit); zählt er mit, wäre die Frist einen Tag früher abgelaufen (Lesart, `PStG.Vornamen`, Annahme 1). -/
 theorem frage_vornamen_41_tage :
     vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 41 } = .pflegschaftsgerichtVerstaendigen ∧
     vornamen { erklaerungen := 0, uebereinstimmend := true, vornamenGegeben := false, abs2Widerspruch := false, tageSeitGeburt := 40 } = .abwarten := by
@@ -60,7 +60,7 @@ theorem frage_vornamen_41_tage :
 open PStG.Berichtigung in
 /-- **Frage:** Ich möchte den Geschlechtseintrag im Personenstandsregister ändern lassen und erkläre das der Behörde. Genügt meine bloße Erklärung?
     **Antwort:** Nein, im Modell: Nach den Rechtssätzen des VwGH von 2026 (Ro 2023/01/0005, Ro 2024/01/0006) reicht eine bloße Willenserklärung nicht; die Änderung setzt voraus, dass die Geschlechtsinkongruenz
-    aufgrund eines geeigneten Sachverständigengutachtens festgestellt ist. Die Behörde holt das Gutachten ein, die antragstellende Person muss mitwirken; mit bejahendem Gutachten ist zu ändern. -/
+    aufgrund eines geeigneten Sachverständigengutachtens festgestellt ist. Die Behörde hat das Gutachten zu veranlassen, die antragstellende Person muss mitwirken; mit bejahendem Gutachten ist im Modell zu ändern (die Rechtssätze nennen das Gutachten als Voraussetzung; weitere Voraussetzungen sind nicht modelliert). Die Rechtssätze betreffen transidente Menschen. -/
 theorem frage_geschlechtseintrag :
     erledigung none false = .gutachtenEinholen ∧
     erledigung (some true) false = .aenderungDurchfuehren := by

@@ -23,7 +23,7 @@ Abgefragt: `ris.py judikatur` zu „PStG 2013 §52“ und „§54“ beim VwGH u
 Zu § 54: beim VwGH drei Rechtssätze:
 * **VwGH Ro 2015/01/0011, 15. 12. 2015** (Rechtssatz J01, `ECLI:AT:VWGH:2015:RO2015010011.J01`): „Die gesetzliche Verpflichtung der Personenstandsbehörde zur Ausstellung einer Geburtsurkunde erfährt ihre nähere Konkretisierung durch § 28 Abs. 1 iVm Anlagen 4, 5, und 5a der PStG-DV 2013 dahingehend, dass dadurch die Ausgestaltung der Urkunde festgeschrieben wird.“
   Rechtssatz J02: Die Namen der Eltern sind „in die vorgesehenen Rubriken "Mutter/Elternteil" bzw. "Vater/Elternteil" gemäß dem Muster der Anlage 5 bzw. 5a der PStG-DV 2013 einzutragen“ (zwei Frauen als Eltern; nicht modelliert).
-* **VwGH Ro 2023/01/0008, 5. 12. 2024** (Rechtssatz zu § 54, `ECLI:AT:VWGH:2024:RO2023010008.J09`): „Nach dem PStG 2013 besteht eine (verfassungsrechtlich grundsätzlich unbedenkliche) Verpflichtung zum Eintrag des Geschlechts im ZPR (sowie auf der Geburtsurkunde).“ Diese Rechtsprechung hat der VwGH am 12. 3. 2026 verlassen (Ro 2023/01/0005, Rechtssatz J06; siehe `PStG.Berichtigung`).
+* **VwGH Ro 2023/01/0008, 5. 12. 2024** (Rechtssatz zu § 54, `ECLI:AT:VWGH:2024:RO2023010008.J09`; das Suffix .J09 steht im ECLI, die Dokumentnummer im RIS-Link endet auf J08; zitiert wird nach dem ECLI): „Nach dem PStG 2013 besteht eine (verfassungsrechtlich grundsätzlich unbedenkliche) Verpflichtung zum Eintrag des Geschlechts im ZPR (sowie auf der Geburtsurkunde).“ Zum Eintrag im ZPR hat der VwGH diese Rechtsprechung am 12. 3. 2026 verlassen (Ro 2023/01/0005, Rechtssätze J05 und J06, die von transidenten Menschen sprechen; siehe `PStG.Berichtigung`); zur Geburtsurkunde sagen die gelesenen Rechtssätze nichts.
 OGH: kein Treffer zu § 52 und § 54.
 
 ## Annahmen (Lesart)

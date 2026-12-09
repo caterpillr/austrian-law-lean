@@ -72,7 +72,7 @@ Treffer, die Rechtssätze im Wortlaut:
 
 * Die Ermittlung der Ehefähigkeit und der Fähigkeit zur Begründung einer eingetragenen Partnerschaft selbst (`EheG/`, `EPG/Begruendung.lean`), Urkunden und Nachweise (§§ 15, 22), die Niederschrift (§ 18 Abs 4 und 5, § 25), der Trauungsort und die
   Form der Trauung (§ 18 Abs 1: „der Bedeutung der Ehe entsprechen“; Wertungsbegriff, kein Rechtsanspruch auf einen bestimmten Ort nach VwGH Ra 2018/01/0264), Dolmetscher, Zustimmung des gesetzlichen Vertreters (§ 67 Abs 1 Z 2).
-* Die Begründung der eingetragenen Partnerschaft (§ 25: die Partnerschaft gilt mit der Unterschrift unter die Niederschrift als begründet) ist nicht modelliert; der Zeitpunkt der Rechtswirkungen steht im EPG.
+* Die Begründung der eingetragenen Partnerschaft (§ 25: die Partnerschaft gilt mit der Unterschrift unter die Niederschrift als begründet) ist nicht modelliert; für den Zeitpunkt, in dem die Partnerschaft zustande kommt, stellt § 6 Abs 2 EPG auf das Protokollieren der Erklärungen („wodurch die eingetragene Partnerschaft zustande kommt“) und § 25 Abs 1 PStG auf die Unterschrift unter der Niederschrift („Damit gilt die eingetragene Partnerschaft als begründet“) ab; ob das einen Unterschied macht, ist nicht entschieden und nicht modelliert.
 * Fristen vor Eheschließung außerhalb der sechs Monate (Aufgebot gibt es im PStG nicht), die Gültigkeit ausländischer Ehefähigkeitszeugnisse und Verfahren vor ausländischen Behörden.
 
 Keine Rechtsauskunft. Siehe README.
