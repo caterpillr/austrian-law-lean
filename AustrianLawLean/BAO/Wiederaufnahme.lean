@@ -44,6 +44,21 @@ Abfrage: `ris.py judikatur "BAO §303" --gericht Vwgh` (1 352 Treffer, die erste
   Finanzamt behaupteten Tatsachen oder Beweismittel vorliegen und ob diese Tatsachen oder Beweismittel zu
   einem anders lautenden Bescheid geführt hätten“ (Kausalität, `anderslautend`). Das Verfahren dort ist
   nicht modelliert.
+* **VwGH 96/14/0176** (26. 4. 2000, JWR_1996140176_20000426X01) und **VwGH 2002/15/0017** (2. 3. 2006,
+  JWR_2002150017_20060302X02), Issue #40, teilweise: Beide Rechtssätze sprechen allgemein von den
+  Wiederaufnahmsgründen, nicht von einer Litera. 96/14/0176: „Die Wiederaufnahmsgründe müssen geeignet sein,
+  einen im Spruch anders lautenden Bescheid herbeizuführen.“ 2002/15/0017: „Nach § 303 Abs. 1 letzter
+  Halbsatz BAO führt ein - wenn auch tauglicher - Wiederaufnahmegrund nur dann zur Wiederaufnahme, wenn die
+  Kenntnis dieses Umstandes seinerzeit einen im Spruch anders lautenden Bescheid herbeigeführt hätte.“
+  Ein weiterer Rechtssatz zu 2002/15/0017 (X03) nennt lit b; ob 96/14/0176 lit a betraf, sagt der Rechtssatz
+  nicht. Dass der letzte Halbsatz auch für lit a gilt, folgt daraus nur durch den
+  allgemeinen Wortlaut, ausdrücklich ausgesprochen wird es nicht. Zum Verhältnis von Spruch und neuem
+  Sachbescheid: VwGH Ra 2024/13/0123 (JWR_2024130123_20261029L08): Die Voraussetzung ist „jedenfalls dann
+  nicht erfüllt, wenn der Spruch des neuen Sachbescheides … nicht anders lautet als der Spruch des im
+  abgeschlossenen Verfahren ergangenen Bescheides“ (Rechtssatz zu „§ 303 Abs. 1 BAO“, ohne Litera).
+* **VwGH 85/13/0050** (4. 6. 1986, JWR_1985130050_19860604X01) zu lit a, kein Kausalitätssatz: Das
+  „sonstwie erschlichen“ „setzt nicht die Strafbarkeit des Verhaltens voraus“ und kann „nur von der Partei
+  oder einem Dritten, nicht aber von dem Behördenorgan verwirklicht werden“.
 * Ältere Rechtssätze (etwa VwGH 90/13/0071 von 1994) nennen einen „Abs. 4“ des § 303; die geltende Fassung
   hat nur die Abs 1 bis 3. Die Rechtsprechung zum Ermessen ist daher nicht übernommen.
 
@@ -68,7 +83,17 @@ Gründe. Im RIS-Dokument `NOR40145134` steht der Satz nicht als Teil der Aufzäh
 Schlussteil (HTML-Klasse `SchlussteilE0`) nach der Aufzählung a) bis c); das spricht dafür, dass er für alle
 drei Gründe gilt. Eine VwGH-Entscheidung, die das für lit a ausspricht, wurde nicht gefunden (35 Rechtssätze zu
 lit a gesichtet: keiner äußert sich zum Spruch; Ra 2021/15/0073 Rn 20 nennt die Kausalität für eine Tatsache nach lit b, zu lit a nicht), das ist also
-eine Lesart des Aufbaus der Norm. Die Verjährung
+eine Lesart des Aufbaus der Norm.
+Issue #40, teilweise: Die Rechtssätze VwGH 96/14/0176 („Die Wiederaufnahmsgründe müssen geeignet sein, einen
+im Spruch anders lautenden Bescheid herbeizuführen“) und 2002/15/0017 (Rechtssatz zu „§ 303 Abs. 1 letzter
+Halbsatz BAO“, „ein - wenn auch tauglicher - Wiederaufnahmegrund“) stützen die Lesart durch ihren
+allgemeinen Wortlaut, ohne lit a ausdrücklich zu nennen. In der Fassung vor 1. 1. 2014 (NOR40032049,
+Stand 31. 12. 2013) stand der Halbsatz am Ende der lit c; für die amtswegige Wiederaufnahme sagte Abs 4
+„unter den Voraussetzungen des Abs. 1 lit. a und c“ und „in allen Fällen“ neuer Tatsachen, „und die Kenntnis
+dieser Umstände … einen im Spruch anders lautenden Bescheid herbeigeführt hätte“; VwGH 98/13/0096 (28. 6.
+2000) las das als „weitere Voraussetzung“. Abgefragt (Stand 9. 12. 2026): VwGH-Rechtssätze mit „erschlichen“,
+„Erschleichung“, „Kausalität“, „anders lautenden Bescheid“ (Norm BAO § 303); Entscheidungstexte zu lit a
+liegen im RIS nicht vor (Bundesfinanzgericht über die OGD-API nicht abfragbar). Die Verjährung
 beurteilt `Verjaehrung.festsetzungsrecht` am Tag der Beantragung bzw. Durchführung. Die Drei-Jahres-Frist
 des § 304 lit b rechnet nach § 108 BAO (`BAO.Fristen`, mit Verschieben auf den nächsten freien Tag).
 
@@ -139,6 +164,16 @@ def pruefe (k : Kalender) (a : Anspruch) (grund : Option Grund) (anderslautend a
 theorem ohne_kausalitaet_keine_wiederaufnahme (k : Kalender) (a : Anspruch) (g : Grund) (v : Bool)
     (r : Datum) (z : Tag) : pruefe k a (some g) false v r z = .keinAndererSpruch := by
   simp [pruefe]
+
+/-- Issue #40: Lesart des Schlussteils für lit a: Auch eine erschlichene Entscheidung führt ohne anders
+    lautenden Spruch nicht zur Wiederaufnahme (`keinAndererSpruch`); mit anders lautendem Spruch liegt sie
+    im Ermessen. Beide Seiten für `Grund.erschlichen`. -/
+theorem erschlichen_braucht_anderen_spruch :
+    let a : Anspruch := { entstehung := ⟨2021, 12, 31⟩ }
+    let rk : Datum := ⟨2022, 3, 15⟩
+    pruefe kalender2026 a (some .erschlichen) false false rk (tagNr 2026 12 5) = .keinAndererSpruch ∧
+    pruefe kalender2026 a (some .erschlichen) true false rk (tagNr 2026 12 5) = .ermessen := by
+  decide
 
 /-- Befund: Vor Eintritt der Verjährung gibt es keine Zeitgrenze: Mit einem Grund und Kausalität liegt die
     Wiederaufnahme im Ermessen, gleich wann der Bescheid rechtskräftig wurde. -/
