@@ -37954,6 +37954,17 @@
       "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
       "gesetzesnummer": "20013082",
       "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40274978",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Promulgationsklausel (Grundlage § 52 Abs 1 und 2 StVG idF BGBl. I Nr. 31/2025), nur zitiert (Issue #164)"
+    },
+    {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40274976",
       "dateien": [
