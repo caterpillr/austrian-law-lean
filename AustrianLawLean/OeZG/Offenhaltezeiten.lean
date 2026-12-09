@@ -130,7 +130,27 @@ Landesrecht entnommen, auch Tourismuszonen sind nur das Kennzeichen `imTourismus
 Montag bis Freitag; am Samstag bleibt Abs 2. Das stützt der Wortlaut („soweit der Landeshauptmann keine Festlegung […] trifft“;
 die Festlegung nach Z 1 gilt nur „an Werktagen ausgenommen Samstag“); die ErläutRV 140 sagen zu dieser Frage
 nur, die Regelung zu den Bäckereien ab 5.30 Uhr werde „wieder ins Gesetz übernommen (Abs. 2)“. Rechtsprechung
-dazu gibt es im RIS nicht; entschieden ist die Frage nicht. (5) Die Gesamtoffenhaltezeit
+dazu gibt es im RIS nicht; entschieden ist die Frage nicht. **Issue #51 (Teil 2), teilweise:** Der Wortlaut
+entscheidet die Frage für den Samstag schon im Gesetz (§ 4a Abs 1: „an Werktagen ausgenommen Samstag 1. ab 5
+Uhr“; eine Festlegung nach Z 1 kann den Samstag also nicht erfassen). Die Landesverordnungen im RIS zeigen
+diese Aufteilung: NÖ Öffnungszeitenverordnung 2003, LGBl. 7010, § 2 Abs 1 (LNO40009150, Fassung vom 9. 12.
+2026): „An Montagen bis Freitagen dürfen alle Verkaufsstellen ab 5.00 Uhr offen gehalten werden.“ (also eine
+Festlegung nach Z 1 nur für Montag bis Freitag; für Samstag trifft die Verordnung keine Festlegung ab 5 Uhr).
+Wien (Wiener Öffnungszeitenverordnung 2008, LGBl. 41/2007, §§ 1 bis 16) und Tirol (Tiroler
+Öffnungszeitenverordnung 2008, LGBl. 97/2007, §§ 1 bis 9) enthalten keine Festlegung ab 5 Uhr. Steiermark
+(Steiermärkische Öffnungszeitenverordnung 2008, LGBl. 101/2007, § 1 Abs 1, LST40010247): „Bäckereibetriebe
+dürfen für den Verkauf von Backwaren werktags ab 5.30 Uhr offen gehalten werden; ihre wöchentliche
+Gesamtoffenhaltezeit darf 87,5 Stunden betragen.“ („werktags“, also mit Samstag).
+Salzburg (Öffnungszeitenverordnung 2008, § 2 Abs 2, LSB40008999: „Bäckereibetriebe dürfen ab 5:30 Uhr offen
+gehalten werden.“) und Vorarlberg (Werktag-Öffnungszeitenverordnung, § 2 Abs 2 und § 3 Abs 2, LVB40008987 und
+LVB40008988: „Bäckereibetriebe dürfen ab 5.30 Uhr offen gehalten werden.“, auch für die Samstage) wiederholen
+die 5.30 Uhr. In den durchgesehenen Verordnungen (NÖ, Wien, Steiermark, Tirol, Salzburg, Vorarlberg; Burgenland,
+Kärnten und Oberösterreich nicht durchgesehen) verlegt keine den Samstag für Bäckereien auf 5 Uhr vor. Für Issue
+#51 wurde die Rechtsprechung nicht neu abgefragt (frühere Abfragen VwGH und OGH ohne Treffer, siehe oben); die
+Antwort folgt aus dem Gesetzeswortlaut, nicht aus einer Entscheidung (`beginnSamstag`,
+`baeckerei_samstag_trotz_ab5Uhr`). ErläutRV 140 BlgNR XXIII. GP zu Z 5 (§ 4a): Die Z 1 diene „der Deckung des
+typischen frühmorgendlichen Einkaufsbedarfes von Pendler/innen und Schichtarbeiter/innen“ (zum Samstag nichts).
+(5) Die Gesamtoffenhaltezeit
 des Abs 3 zählt nur Zeiten „gemäß Abs. 1 und 2“ (`anrechenbar`): Nach den ErläutRV 140 BlgNR XXIII. GP (zu Z 4,
 § 4) sind „die tatsächlichen Öffnungszeiten gemäß Abs. 1 und 2 einzurechnen. Legt der Landeshauptmann besondere
 Öffnungszeiten gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.“ Zeiten, die erst eine
@@ -138,6 +158,25 @@ Verordnung nach § 4a Abs 1 eröffnet (ab 5 Uhr, nach 21 Uhr in Tourismusorten o
 nicht. Für die Samstagszeit nach 18 Uhr nach § 4a Abs 2 (nur die vier Waren) rechnet das Modell sie mit, weil
 diese Verordnung gerade die Gesamtoffenhaltezeit über 72 Stunden anhebt (Vermutung; die Materialien sagen dazu
 nichts). Sonn- und Feiertage zählen im Modell nicht (kein Abs 1 oder 2). (6) Der Strafrahmen nach § 11 Satz 1 ist der des § 368 GewO (bis 1 090 Euro; siehe Befund), nach Satz 2 der des § 27 Abs 1 ARG.
+
+## Spannungen
+
+### Landesverordnung rechnet Zeiten nach § 4a in die 72 Stunden ein, die Materialien tun es nicht
+**Art:** Materialien
+
+**Wortlaut:** § 4 Abs 3 ÖZG: „Die Gesamtoffenhaltezeit gemäß Abs. 1 und 2 darf innerhalb einer Kalenderwoche 72
+Stunden nicht überschreiten.“ (NOR40090392)
+
+**Materialien:** ErläutRV 140 BlgNR XXIII. GP zu Z 4 (§ 4): „Legt der Landeshauptmann besondere Öffnungszeiten
+gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.“ Dagegen NÖ Öffnungszeitenverordnung 2003, § 2
+Abs 6 (LNO40009150): „Offenhaltezeiten gemäß Abs. 1 bis 4 sind in die Gesamtoffenhaltezeit gemäß § 4 des
+Öffnungszeitengesetzes 2003, BGBl. I Nr. 48/2003 in der Fassung BGBl. I Nr. 62/2007, bzw. in die
+Gesamtoffenhaltezeit gemäß Abs. 5 einzurechnen.“ (Abs 1 ist die Festlegung ab 5 Uhr an Montagen bis Freitagen.)
+
+**Modell:** Das Modell folgt dem Gesetzeswortlaut und den Materialien (`anrechenbar`, `verordnungszeit_zaehlt_nicht`):
+Zeiten ab 5 Uhr nach § 4a Abs 1 Z 1 zählen nicht mit. Die Verordnung des Landes Niederösterreich sagt für ihr
+Gebiet das Gegenteil; ob sie damit vom Gesetz gedeckt ist, hat kein Gericht entschieden, soweit ersichtlich
+(Rechtsprechung dazu nicht eigens abgefragt).
 
 ## Nicht modelliert
 
@@ -507,6 +546,16 @@ theorem anrechenbar_le (v : Verordnung) (s : Verkaufsstelle) (art : Tagesart) (b
 theorem verordnungszeit_zaehlt_nicht (v : Verordnung) (s : Verkaufsstelle) (h : s.ware ≠ .baeckerei) :
     anrechenbar v s .montagBisFreitag (5 * 60) werktagEnde = anrechenbar v s .montagBisFreitag (6 * 60) werktagEnde := by
   simp [anrechenbar, ueberschneidung, h, werktagEnde]
+
+/-- Issue #51 (Teil 2): Eine Festlegung nach § 4a Abs 1 Z 1 („an Werktagen ausgenommen Samstag … ab 5 Uhr“) verlegt
+    den Beginn einer Bäckerei nur Montag bis Freitag auf 5 Uhr (und damit vor 5.30 Uhr); am Samstag bleibt es
+    für jede Verordnung bei § 4 Abs 2 (5.30 Uhr). -/
+theorem baeckerei_samstag_trotz_ab5Uhr (v : Verordnung) (b : Betrieb) :
+    beginnSamstag { betrieb := b, ware := .baeckerei } = 5 * 60 + 30 ∧
+    beginnMoFr { v with ab5Uhr := true } { betrieb := b, ware := .baeckerei } = 5 * 60 ∧
+    beginnMoFr { v with ab5Uhr := true } { betrieb := b, ware := .baeckerei } <
+      beginnSamstag { betrieb := b, ware := .baeckerei } := by
+  simp [beginnSamstag, beginnMoFr]
 
 /-- Ohne Verordnung nach § 5 sind die Verkaufsstellen an jedem Tag mit Wochenend- oder Feiertagsruhe nach dem
     Arbeitsruhegesetz (`ARG.Feiertage.ruhe`) geschlossen zu halten (§ 3 mit § 7 Abs 2 ARG), sofern das Gesetz

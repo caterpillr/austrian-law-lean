@@ -61,4 +61,15 @@ theorem frage_72_stunden :
       [(360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1260), (360, 1080)] = false := by
   decide
 
+open OeZG.Geltung OeZG.Offenhaltezeiten in
+/-- **Frage:** Der Landeshauptmann hat festgelegt, dass die Verkaufsstellen ab 5 Uhr offen gehalten werden dürfen.
+    Darf meine Bäckerei dann auch am Samstag, dem 5. Dezember 2026, schon um 5 Uhr aufsperren? **Antwort:** Nein,
+    erst um 5.30 Uhr (§ 4 Abs 2 ÖZG). Die Festlegung nach § 4a Abs 1 Z 1 ÖZG gilt nur „an Werktagen ausgenommen
+    Samstag“; sie verlegt den Beginn Montag bis Freitag auf 5 Uhr (am Montag, dem 7. Dezember, ab 5 Uhr). Das folgt
+    aus dem Wortlaut des Gesetzes; eine Gerichtsentscheidung dazu gibt es nicht. -/
+theorem frage_baeckerei_samstag :
+    fenster { ab5Uhr := true } { betrieb := blumenladen, ware := .baeckerei } ⟨2026, 12, 5⟩ = .offen 330 1080 ∧
+    fenster { ab5Uhr := true } { betrieb := blumenladen, ware := .baeckerei } ⟨2026, 12, 7⟩ = .offen 300 1260 := by
+  decide
+
 end AustrianLawLean.Fragen.Oeffnungszeiten

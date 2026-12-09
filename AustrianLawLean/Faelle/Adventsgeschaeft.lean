@@ -39,8 +39,10 @@ des Arbeitsruhegesetzes (`ARG.Feiertage`).
   setzt kein `samstagEnde`. Eine Öffnung, die erst eine Verordnung nach § 4a Abs 1 (ab 5 Uhr, nach 21 Uhr)
   eröffnet, zählt für die 72 Stunden nicht mit (ErläutRV 140 BlgNR XXIII. GP zu § 4; `anrechenbar`).
 * **Bernd (Bäckerei):** Die Bäckerei darf ab 5.30 Uhr aufsperren (§ 4 Abs 2), mit einer Festlegung nach § 4a
-  Abs 1 Z 1 Montag bis Freitag ab 5 Uhr, am Samstag weiter ab 5.30 Uhr (Annahme 4 in `Offenhaltezeiten`,
-  `bernd_baeckerei`).
+  Abs 1 Z 1 Montag bis Freitag ab 5 Uhr, am Samstag weiter ab 5.30 Uhr, weil Z 1 nur „an Werktagen ausgenommen
+  Samstag“ gilt (Annahme 4 und Issue #51 in `Offenhaltezeiten`; so auch die NÖ Öffnungszeitenverordnung 2003, § 2
+  Abs 1: „An Montagen bis Freitagen dürfen alle Verkaufsstellen ab 5.00 Uhr offen gehalten werden.“;
+  `bernd_baeckerei`, `baeckerei_samstag_trotz_ab5Uhr`).
 * **Automat:** Die Warenabgabe aus dem Automaten ist nach § 2 Z 1 ausgenommen; das Gesetz sagt dazu nichts über
   „erlaubt“, das Modell liefert `none` (`anita_automat`).
 * **Strafe:** Das Offenhalten am Feiertag ohne Verordnung ist nach der GewO zu bestrafen (§ 11 Satz 1): nach § 376 Z 39 mit § 368 GewO

@@ -42822,6 +42822,67 @@
         "AustrianLawLean/PKG/Gemeinschaft.lean",
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40009150",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "notiz": "Abs 1 (ab 5 Uhr Montag bis Freitag) und Abs 6 (Einrechnung) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Stmk. Öffnungszeitenverordnung 2008",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000709",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40010247",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 1 (Bäckereien werktags ab 5.30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40008999",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien ab 5:30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40008987",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien ab 5.30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40008988",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "Abs 2 (Bäckereien Samstag ab 5.30 Uhr) zitiert (Issue #51)"
     }
   ],
   "judikatur": [
