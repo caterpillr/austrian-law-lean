@@ -1067,3 +1067,16 @@ import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Hinterbliebene
 import AustrianLawLean.NVG.Pension
+import AustrianLawLean.Faelle.Rechtsberufe
+import AustrianLawLean.Fragen.Rechtsberufe
+import AustrianLawLean.NO.Beurkundung
+import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.Ernennung
+import AustrianLawLean.NO.Haftpflicht
+import AustrianLawLean.RAO.Eintragung
+import AustrianLawLean.RAO.Fassung2028
+import AustrianLawLean.RAO.Haftpflicht
+import AustrianLawLean.RAO.Honorar
+import AustrianLawLean.RAO.Verschwiegenheit
+import AustrianLawLean.WTBG.Berufsberechtigung
+import AustrianLawLean.WTBG.Disziplinar

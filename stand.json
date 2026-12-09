@@ -1037,7 +1037,8 @@
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/RAO/Honorar.lean"
       ]
     },
     {
@@ -8013,8 +8014,9 @@
       "nummer": "31",
       "dokumentnummer": "NOR40205633",
       "dateien": [
+        "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/VStG/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Strafverfuegung.lean"
+        "AustrianLawLean/WTBG/Disziplinar.lean"
       ]
     },
     {
@@ -38329,6 +38331,408 @@
       "dateien": [
         "AustrianLawLean/NVG/Hinterbliebene.lean"
       ]
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40229635",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Erfordernisse zur Ausübung der Rechtsanwaltschaft (Studium, Praxis, Prüfung)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40271320",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Praktische Verwendung: Gesamtzeit fünf Jahre, Gerichtspraxis, Anwaltszeit"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263823",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Studium des österreichischen Rechts"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40094709",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Eintragung in die Liste: Ansuchen, Entscheidung, Neuansuchen nach Sperrfrist (Lesart)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40263825",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Berufspflichten, Verschwiegenheit, Entbindung, Umgehungsverbot (Abs 2 bis 7)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40221681",
+      "dateien": [
+        "AustrianLawLean/RAO/Honorar.lean"
+      ],
+      "notiz": "Honorar frei vereinbar, Verbot des Ansichlösens, Entlohnung bestellter Rechtsanwälte (Obergrenze, Vergütung ab zehn Verhandlungstagen, Antragsfrist 31. März)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40244474",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "Kanzleisitz; Mitteilung von Ruhen und Erlöschen an den Rechtsanwaltskammertag (geltende Fassung bis 31. 12. 2027)",
+      "historisch": [
+        "NOR40280252"
+      ]
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR40280253",
+      "dateien": [
+        "AustrianLawLean/RAO/Haftpflicht.lean"
+      ],
+      "notiz": "Berufshaftpflichtversicherung: Mindestsummen 400 000 und 2 400 000 Euro, Untersagung, persönliche Haftung"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40244481",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "Erlöschen und Ruhen der Rechtsanwaltschaft (Ruhen wegen Kinderbetreuung)"
+    },
+    {
+      "kurz": "RAO",
+      "gesetzesnummer": "10001673",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40012494",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "Entscheidung über Leistungen der Versorgungseinrichtung binnen drei Monaten (geltende Fassung bis 31. 12. 2027)",
+      "historisch": [
+        "NOR40280272"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40244390",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Voraussetzungen der Ernennung zum Notar, Praxis, Höchstalter"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263733",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Unvereinbarkeit des Notaramts mit anderen Tätigkeiten"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40015658",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "Verordnung über Notarstellen und Verordnungslage"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40021902",
+      "dateien": [
+        "AustrianLawLean/NO/Haftpflicht.lean"
+      ],
+      "notiz": "Berufshaftpflichtversicherung der Notare: Mindestsumme 400 000 Euro, Suspension"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40263739",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Verschwiegenheit des Notars"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40263742",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Beiziehung von Aktszeugen"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40015706",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Eignung und Ausschluss der Aktszeugen"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40280249",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "Beglaubigung von Unterschriften und der Echtheit der Schrift"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40015834",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Standespflichtverletzung, Absehen von Strafe (Abs 3)"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40021904",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarvergehen und Ordnungswidrigkeit (3 600 Euro, Wiederholung)"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40263761",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarstrafen (Geldbuße bis 50 000 und 1 000 000 Euro, Suspension bis ein Jahr), Ordnungsstrafen bis 10 000 Euro"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40154379",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Verjährung der Verfolgung (ein, fünf, zehn Jahre; kumulative Lesart), Hemmung"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40197353",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Öffentliche Bestellung und Anerkennung"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40197356",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Voraussetzungen der öffentlichen Bestellung, Befreiungen von Versicherung und Berufssitz"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40197357",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Besondere Vertrauenswürdigkeit (Verurteilungen, Tilgung, Lesart)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40197358",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Geordnete wirtschaftliche Verhältnisse (Insolvenzverfahren, zehn Jahre)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40197359",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Vermögensschaden-Haftpflichtversicherung: Mindestsumme 72 673 Euro, Versicherung für fremde Rechnung"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40275636",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean"
+      ],
+      "notiz": "Zulassung zur Fachprüfung (180 ECTS, 18 Monate, 42 Monate Bilanzbuchhalter, anteilige Anrechnung)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40275644",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Verschwiegenheitspflicht der Berufsberechtigten"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40252060",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Strafarten und Geldbußenrahmen, ersatzweise Untersagung (Lücke bei genau 25 000 Euro)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40252061",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Berufsvergehen (Ziffern 2, 9, 10, 30 unterschieden)"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40197486",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Anzeige, Stellungnahme in zwei Wochen, Ordnungsstrafe bis 1 500 Euro, Einspruch in zwei Wochen"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40197496",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Verfahrenskosten: Angezeigter bei Schuldspruch, sonst Kammer"
+    },
+    {
+      "kurz": "WTBG 2017",
+      "gesetzesnummer": "20009983",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40240987",
+      "dateien": [
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "Anwendung von AVG und VStG im Disziplinarverfahren (Verjährung nach § 31 VStG)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "157",
+      "dokumentnummer": "NOR40181042",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Entschlagungsrecht der Berufsgeheimnisträger im Strafverfahren"
+    },
+    {
+      "kurz": "ZPO",
+      "gesetzesnummer": "10001699",
+      "art": "§",
+      "nummer": "321",
+      "dokumentnummer": "NOR40192652",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "Aussageverweigerung im Zivilprozess"
     }
   ],
   "judikatur": [
@@ -45487,6 +45891,88 @@
         "AustrianLawLean/NVG/Hinterbliebene.lean"
       ],
       "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Verschwiegenheit.lean"
+      ],
+      "notiz": "RS0055060 wörtlich zitiert (Verschwiegenheit als Grundlage der Berufsausübung)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §16 / ABGB §879",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Honorar.lean"
+      ],
+      "notiz": "RS0038729 (Quota litis, nur Tarif), RS0038371 (Erfolgshonorar wie Streitanteil), RS0024529 (Ansichlösen), RS0038770 (Sittenwidrigkeit zu hohen Honorars offen), RS0119465 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §21a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Haftpflicht.lean"
+      ],
+      "notiz": "RS0129673 und RS0133397 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §§ 2, 5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Eintragung.lean"
+      ],
+      "notiz": "RS0071662, RS0117212, RS0132900, RS0133317 wörtlich zitiert (Mindestdauer der Verwendung, Vertrauenswürdigkeit nicht durch Zeitablauf)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RAO §§ 21, 54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RAO/Fassung2028.lean"
+      ],
+      "notiz": "RS0125924 und RS0072107 wörtlich zitiert (§ 21 als Ordnungsvorschrift)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 56, 57, 79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Beurkundung.lean"
+      ],
+      "notiz": "RS0029461, RS0040482, RS0056621, RS0070947 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 6, 7, 9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Ernennung.lean"
+      ],
+      "notiz": "RS0026334, RS0071112, RS0142785 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NO §§ 155, 156",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "RS0070901, RS0070930, RS0070928 wörtlich zitiert (Schaden im Sinn des § 156 Abs 1 Z 2 ist Vermögensschaden); NO § 160: 1 Treffer ohne Bedeutung für das Modell"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WTBG 2017 §§ 9, 10, 11, 13, 127, 128, 150",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WTBG/Berufsberechtigung.lean",
+        "AustrianLawLean/WTBG/Disziplinar.lean"
+      ],
+      "notiz": "0 Treffer (Justiz und Vwgh); Bvwg: 1 Entscheidung ohne Rechtssatz (W187 2190398-2) zu § 127 Abs 1 bis 3 und § 128 Z 4, nicht zitiert"
     }
   ],
   "abdeckung": [
