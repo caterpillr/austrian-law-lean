@@ -7952,6 +7952,9 @@
       "dateien": [
         "AustrianLawLean/ZustG/Zustellung.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ],
+      "historisch": [
+        "NOR12060678"
       ]
     },
     {

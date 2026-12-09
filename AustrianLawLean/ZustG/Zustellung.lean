@@ -95,7 +95,8 @@ Abholfrist“, an dem das Dokument behoben werden könnte; fällt dieser Tag nac
 lässt das Modell nicht zustellen (Anwendung).
 Issue #7, teilweise (Stand 9. 12. 2026): Ob ein Feiertag, Samstag oder Sonntag am Ende der zweiwöchigen
 Abholfrist diese hinausschiebt, ist offen. Gelesen (RIS): (a) Der Wortlaut des § 17 Abs 3 ZustG
-(unverändert seit BGBl. Nr. 200/1982, RIS NOR12060678, Fassungen 1990 und 2000 gleich) und das ganze
+(dem Inhalt nach gleich seit BGBl. Nr. 200/1982, Fassung RIS NOR12060678 bis 31. 12. 2007, dort
+„Sendung“ statt „Dokument“) und das ganze
 ZustG enthalten keine Regel zum Fristende an Samstag, Sonntag oder Feiertag; ein Verweis auf § 33 AVG
 steht nicht darin.
 (b) VwGH 28. 11. 1996, 96/11/0143 (RIS JWR_1996110143_19961128X02): Für die Zustellung nach § 17 Abs 3
