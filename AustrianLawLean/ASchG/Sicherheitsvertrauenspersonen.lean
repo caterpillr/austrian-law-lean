@@ -77,6 +77,16 @@ Abgefragt: `ris.py judikatur "ASchG §10" --gericht Justiz` (keine Treffer) und 
   des rechtmäßigen Zustands auf und erstattet bei Nichtentsprechen Anzeige wegen der Übertretung der
   Vorschrift, die hier nach Z 12 nicht strafbar ist. Ob jemals nach Abs 2 gestraft werden kann, bleibt daher
   offen (kein Bescheid im Modell; keine Rechtsprechung gefunden).
+  Issue #53, Beispiel: Betrieb mit 20 Arbeitnehmern, ohne Betriebsrat, ohne Sicherheitsvertrauensperson
+  (`beispiel_20_arbeitnehmer`): Die Pflicht besteht, nach Z 12 ist die Nichtbestellung nicht strafbar.
+  Abgefragt (Issue #53, Stand 9. 12. 2026): VwGH, VfGH und OGH mit den Suchworten „Sicherheitsvertrauenspersonen“
+  und „Sicherheitsvertrauensperson Bestellung Arbeitsinspektorat Bescheid“ (nur die Rechtssätze VwGH
+  2005/02/0198 und 2007/09/0151, Letzterer zur Sicherheitsfachkraft und nicht einschlägig; OGH-Rechtssätze
+  nur zum Haftungsrecht); LVwG (10 Treffer zu „Sicherheitsvertrauensperson Bestellung 130“, Entscheidungen
+  2014 bis 2026) und BVwG (2 Treffer): keine betrifft die Nichtbestellung oder eine Strafe nach § 130 Abs 2
+  wegen einer nicht bestellten Sicherheitsvertrauensperson. Erlässe des Zentral-Arbeitsinspektorats: keine
+  gefunden. Die Websuche fand nur Hinweise der Arbeitsinspektion, die die Strafbarkeit erst ab mehr als 50
+  Arbeitnehmern nennen (Wegweiser, kein Beleg).
 * **Das Drittel (`einwand_bei_genau_einem_drittel`):** Genau ein Drittel der Arbeitnehmer genügt für
   den Einwand (mindestens ein Drittel); ein Arbeitnehmer weniger nicht.
 * **Gesonderte Bestellung (`gesondert_pflicht_iff`):** Nur im Betrieb mit Belegschaftsorgan muss für
@@ -202,6 +212,15 @@ theorem einwand_bei_genau_einem_drittel :
 theorem gesondert_pflicht_iff (s : Stelle) :
     gesondertPflicht s = true ↔ s.belegschaftsorgan = true ∧ 51 ≤ s.arbeitnehmer := by
   simp [gesondertPflicht]; omega
+
+/-- Issue #53, Beispiel: Betrieb mit 20 Arbeitnehmern ohne Betriebsrat und ohne Sicherheitsvertrauensperson.
+    Die Pflicht besteht, die Nichtbestellung ist nach Z 12 nicht strafbar; ein Bescheid, an dem § 130 Abs 2
+    anknüpfen könnte, ist im Modell nicht vorgesehen. Zur Gegenprobe: Mit 51 Arbeitnehmern ist sie strafbar. -/
+theorem beispiel_20_arbeitnehmer :
+    pflicht { arbeitnehmer := 20, belegschaftsorgan := false } = true ∧
+    strafbarNachZ12 { arbeitnehmer := 20, belegschaftsorgan := false } false = false ∧
+    strafbarNachZ12 { arbeitnehmer := 51, belegschaftsorgan := false } false = true := by
+  decide
 
 /-- Beispiele, damit beide Ausgänge jeder Entscheidung vorkommen. -/
 example :
