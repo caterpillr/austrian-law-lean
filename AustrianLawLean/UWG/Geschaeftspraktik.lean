@@ -117,12 +117,31 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
   unlauter sind und daher ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9
   der Richtlinie als unlauter gelten können“. Art 5 Abs 2 der Richtlinie (berufliche Sorgfalt und
   wesentliche Beeinflussung) gehört zu diesen Bestimmungen; § 1 Abs 1 Z 2 UWG gibt ihn wieder.
-* Eine österreichische Entscheidung, die ausdrücklich sagt, ob bei einer Praktik des Anhangs der
-  Unterlassungsanspruch nach § 1 Abs 1 Z 2 UWG zusätzlich Sorgfaltswidrigkeit und wesentliche Beeinflussung
-  verlangt, wurde nicht gefunden (Issue 29). Aus dem Unionsrecht (EuGH, siehe oben) folgt keine Prüfung nach
-  Art 5 Abs 2 der Richtlinie; dem folgt das Modell (`anspruchZ2`, siehe Spannungen). Dass das
-  österreichische Gericht § 1 Abs 1 Z 2 UWG so anwendet, ist damit nicht durch eine inländische
-  Entscheidung belegt.
+* **OGH, 29.5.2018, 4 Ob 68/18f (Z 29, Anhang), ECLI:AT:OGH0002:2018:0040OB00068.18F.0529.000
+  (`JJT_20180529_OGH0002_0040OB00068_18F0000_000`, Rechtliche Beurteilung 1.):** „Nach den
+  unionsrechtlichen Vorgaben gelten die im Anhang zum UWG genannten Geschäftspraktiken jedenfalls als
+  unlauter, ohne dass eine weitere Beurteilung nach den allgemeinen Verbotsnormen erforderlich wäre
+  (4 Ob 183/13k).“ Das gilt nach dem Wortlaut für den ganzen Anhang einschließlich der aggressiven Z 29.
+  Dass die Sorgfaltswidrigkeit und die wesentliche Beeinflussung des § 1 Abs 1 Z 2 UWG gemeint sind,
+  steht dort nicht ausdrücklich (die „allgemeinen Verbotsnormen“ sind nicht einzeln benannt); die
+  Generalklausel mit Z 2 gehört dazu (**Auslegung**).
+* **OGH, 11.8.2015, 4 Ob 121/15w (Forellenfilets, Z 2 und Z 4), ECLI:AT:OGH0002:2015:0040OB00121.15W.0811.000
+  (`JJT_20150811_OGH0002_0040OB00121_15W0000_000`, A.1.):** „Eine weitere Prüfung von
+  Tatbestandsvoraussetzungen oder Abwägungen im Einzelfall ist daher nicht erforderlich. Dementsprechend
+  entfällt auch die Prüfung der Spürbarkeit gemäß § 1 Abs 1 UWG sowie die Relevanzprüfung nach § 2 Abs 1
+  UWG. Somit sind auch Geschäftspraktiken unterhalb der Erheblichkeitsschwelle als unlauter zu
+  qualifizieren“. Enger **OGH, 28.9.2021, 4 Ob 86/21g (Z 7), Rn 51** (ECLI:AT:OGH0002:2021:E133084,
+  `JJT_20210928_OGH0002_0040OB00086_21G0000_000`), der 4 Ob 121/15w zitiert, aber nur sagt: „ebenso
+  entfällt die Relevanzprüfung nach § 2 Abs 1 UWG“. Diese Entscheidungen sprechen von der Spürbarkeit
+  nach § 1 Abs 1 UWG (nur 4 Ob 121/15w) und von § 2 Abs 1 (Relevanz), nicht ausdrücklich von der
+  beruflichen Sorgfalt nach § 1 Abs 1 Z 2.
+* **OGH, 17.12.2024, 4 Ob 76/24s (Z 20)** (`JJT_20241217_OGH0002_0040OB00076_24S0000_000`, Rn 20): „Nach Z 20
+  des Anhangs zum UWG ist eine irreführende Geschäftspraktik, die unter allen Umständen als unlauter gilt“.
+* **Issue 29, Stand 9. 12. 2026:** Eine inländische Entscheidung, die § 1 Abs 1 Z 2 UWG bei einer Praktik
+  des Anhangs ausdrücklich nennt, wurde nicht gefunden (Volltextsuche OGH und OLG im RIS; Suchworte Anhang,
+  jedenfalls unlauter, per se, schwarze Liste, berufliche Sorgfalt, Spürbarkeit). Die drei Entscheidungen
+  oben tragen die Lesart des Modells (`anspruchZ2`, siehe Spannungen) für die Ziffern des Anhangs I der
+  Richtlinie; für die Z 31a und Z 32 (nicht im Anhang I) gibt es nichts.
 
 ## Spannungen
 
@@ -131,9 +150,9 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
 
 **Wortlaut:** § 1 Abs 1 Z 2 UWG: „eine unlautere Geschäftspraktik anwendet, die den Erfordernissen der beruflichen Sorgfalt widerspricht und in Bezug auf das jeweilige Produkt geeignet ist, das wirtschaftliche Verhalten des Durchschnittsverbrauchers […] wesentlich zu beeinflussen“ (`NOR40279746`).
 
-**Rechtsprechung:** EuGH C-435/11 (CHS Tour Services), Rn 38: Die Geschäftspraktiken des Anhangs I könnten „ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9 der Richtlinie als unlauter gelten“; ebenso EuGH C-515/12 (4finance), Rn 31. Eine österreichische Entscheidung zu § 1 Abs 1 Z 2 UWG bei Anhangpraktiken wurde nicht gefunden.
+**Rechtsprechung:** EuGH C-435/11 (CHS Tour Services), Rn 38: Die Geschäftspraktiken des Anhangs I könnten „ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9 der Richtlinie als unlauter gelten“; ebenso EuGH C-515/12 (4finance), Rn 31. Inländisch: OGH 4 Ob 68/18f: Anhangpraktiken „gelten … jedenfalls als unlauter, ohne dass eine weitere Beurteilung nach den allgemeinen Verbotsnormen erforderlich wäre“ (ebenso 4 Ob 121/15w: es „entfällt auch die Prüfung der Spürbarkeit gemäß § 1 Abs 1 UWG“); § 1 Abs 1 Z 2 UWG nennen sie nicht ausdrücklich.
 
-**Modell:** Folgt dem Unionsrecht: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (Z 1 bis 31 mit allen Buchstabenziffern; EUR-Lex, konsolidierte Fassung vom 27. 9. 2026), verlangt `anspruchZ2` weder Sorgfaltswidrigkeit noch wesentliche Beeinflussung (`anhang_ohne_relevanzpruefung`). Die Z 31a (Finanzdienstleistungen, Online-Schnittstelle) und die Z 32 (Buchungsplattform) stehen nicht im Anhang I der Richtlinie; für sie gilt der Wortlaut (`anspruchZ2Wortlaut`), ob die Lesart auch dort gilt, ist offen. Der Wortlaut allein ergäbe das Ergebnis für die übrigen Ziffern nicht; der Unterschied zeigt sich an der Z 20 ohne Sorgfaltswidrigkeit (`anspruchZ2_anders_als_wortlaut`). Dass ein österreichisches Gericht so entscheidet, ist nicht belegt. Stütze im Gesetz: § 16 Abs 1 UWG trennt die „nach Z 1 bis 31 des Anhangs“ aggressive oder irreführende Praktik von der „sonst nach § 1 Abs 1 Z 2 … unlauteren“.
+**Modell:** Folgt dem Unionsrecht: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (Z 1 bis 31 mit allen Buchstabenziffern; EUR-Lex, konsolidierte Fassung vom 27. 9. 2026), verlangt `anspruchZ2` weder Sorgfaltswidrigkeit noch wesentliche Beeinflussung (`anhang_ohne_relevanzpruefung`). Die Z 31a (Finanzdienstleistungen, Online-Schnittstelle) und die Z 32 (Buchungsplattform) stehen nicht im Anhang I der Richtlinie; für sie gilt der Wortlaut (`anspruchZ2Wortlaut`), ob die Lesart auch dort gilt, ist offen. Der Wortlaut allein ergäbe das Ergebnis für die übrigen Ziffern nicht; der Unterschied zeigt sich an der Z 20 ohne Sorgfaltswidrigkeit (`anspruchZ2_anders_als_wortlaut`). Dass der OGH die Anhangpraktiken ohne weitere Prüfung nach den allgemeinen Verbotsnormen als unlauter behandelt, steht in 4 Ob 68/18f (Issue 29, teilweise: die Z 2 nennt der OGH nicht ausdrücklich; die Z 31a und Z 32 bleiben offen). Stütze im Gesetz: § 16 Abs 1 UWG trennt die „nach Z 1 bis 31 des Anhangs“ aggressive oder irreführende Praktik von der „sonst nach § 1 Abs 1 Z 2 … unlauteren“.
 
 ## Befunde
 
@@ -142,7 +161,7 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
   Abs 1 oder § 1a Abs 1 sonst ergäbe. Ob für einen Unterlassungsanspruch bei Anhangpraktiken zusätzlich
   Sorgfaltswidrigkeit und wesentliche Beeinflussung (§ 1 Abs 1 Z 2) verlangt werden, folgt das Modell dem
   Unionsrecht (EuGH C-435/11, C-515/12): bei Anhangpraktiken nein (`anhang_ohne_relevanzpruefung`, siehe
-  Spannungen); eine inländische Entscheidung dazu fehlt.
+  Spannungen); inländisch: OGH 4 Ob 68/18f, 4 Ob 121/15w (ohne ausdrückliche Nennung der Z 2).
 * **Fehlende Fracht-, Liefer- und Zustellkosten (`fehlende_pflichtangabe_irrefuehrend`):** Ein Angebot ohne Fracht- und
   Zustellkosten (§ 2 Abs 6 Z 4) ist, wenn die Angabe dem Verbraucher fehlt und sie ihn zu einer
   Entscheidung veranlasst, irreführend; vollständige Angaben schließen die Auslassung aus
@@ -161,7 +180,7 @@ Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht. Das Model
 der Auslegung des EuGH (Anhangpraktiken gelten „unter allen Umständen“ als unlauter, ohne Beurteilung des
 Einzelfalls nach Art 5 bis 9): Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (nicht Z 31a und Z 32),
 genügt die Einordnung; bei allen anderen Praktiken bleiben Sorgfaltswidrigkeit und wesentliche Beeinflussung
-Parameter. Eine österreichische Entscheidung dazu wurde nicht gefunden.
+Parameter. Stütze im inländischen Recht: OGH 4 Ob 68/18f (ohne weitere Beurteilung nach den allgemeinen Verbotsnormen); eine Entscheidung, die § 1 Abs 1 Z 2 ausdrücklich nennt, wurde nicht gefunden.
 
 ## Nicht modelliert
 
