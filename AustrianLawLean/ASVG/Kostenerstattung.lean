@@ -66,8 +66,36 @@ das Modell folgt ihnen als Regelhöhe):**
 * **Satzung ÖGK 2025, § 31 Abs 7 (Zahnbehandlung):** Kosten bei Wahlzahnärzten „werden in der Höhe von 80 % des
   Betrages erstattet, der bei Inanspruchnahme des/der entsprechenden Vertragspartners/Vertragspartnerin […]
   aufzuwenden gewesen wäre, jedoch nicht mehr als die tatsächlichen Kosten.“
+* **Weitere Satzungen mit demselben Deckel (Issue #55, teilweise; am 9. 12. 2026 im RIS gelesen):**
+  Mustersatzung des Dachverbands, Fassung avsv Nr. 88/2020 (Kundmachung 19. 11. 2020, AVSV_2020_0088),
+  § 23 Abs 1: „jedenfalls aber das Honorar, das dem/der Wahlarzt/Wahlärztin oder der Wahl-Gruppenpraxis
+  tatsächlich entrichtet wurde, nicht übersteigen.“ Wortgleich in der Satzung 2016 der OÖGKK (Nr. 173/2016),
+  der KGKK (Nr. 139/2016), der BGKK (Nr. 71/2016) und, mit leicht anderem Wortlaut, der TGKK (Nr. 132/2016: „Die
+  Kostenerstattung darf jedenfalls aber das Honorar […] nicht übersteigen“), der NÖGKK (Nr. 104/2016) und der StGKK
+  (Nr. 42/2016: „Der Erstattungsbetrag darf 80 % der so ermittelten Kosten, jedenfalls aber das Honorar […]
+  nicht übersteigen“). Die Satzung 2016 der SGKK (Nr. 112/2016) setzt statt 80 Prozent Pauschbeträge an (etwa
+  17,90 Euro für die erste Ordination beim Arzt für Allgemeinmedizin) und sagt: „Der Erstattungsbetrag darf das
+  Honorar, das dem Wahlarzt tatsächlich entrichtet wurde, keinesfalls übersteigen.“ Diese Pauschbeträge (Satz 3)
+  stehen nicht im Modell; die Satzungen der Vorarlberger Gebietskrankenkasse und der Betriebskrankenkassen
+  wurden nicht gelesen. Die ÖGK-Satzung 2025 verweist für die Höhe auf diese Satzungstexte vom 31. 12. 2019
+  (die Neufassung vom 20. 12. 2019, Nr. 186/2019, § 23 Abs 1, enthält denselben Verweis, keine eigene Regel).
+* **OGH zum Grundgedanken (RS0073064, 10ObS327/91 vom 26. 11. 1991, zuletzt 10ObS65/23s):** „Der Grundgedanke
+  dieser Regelung ist es, dass der Krankenversicherungsträger nicht mit höheren (aber auch nicht mit niedrigeren)
+  Kosten belastet sein soll, als wenn der Versicherte einen Vertragsarzt in Anspruch genommen hätte.“ Das
+  Urteil entscheidet die Frage der Kappung am Honorar nicht; es betraf die wahlzahnärztliche Behandlung der Klägerin
+  durch ihren Ehegatten, einen Nichtvertragsarzt, und nennt als Kern: „Entscheidend ist nun, welches Honorar die Klägerin bei Inanspruchnahme eines
+  Wahlarztes aufzuwenden hatte.“ (RIS-Dokumentnummer des Rechtssatzes: JJR_19911126_OGH0002_010OBS00327_9100000_001).
+  Eine OGH-Entscheidung, die ausdrücklich die Erstattung beim Wahlarzt mit dem tatsächlich bezahlten Honorar
+  deckelt, wurde nicht gefunden.
 Danach deckelt die Satzung beim Wahlarzt die Erstattung mit dem tatsächlich gezahlten Honorar; das Modell
 übernimmt das (`erstattung` mit `honorar`).
+
+Issue #55, teilweise: Der Deckel steht in der Mustersatzung 2016 und 2020 und in den Satzungen von sechs
+Gebietskrankenkassen (Fassungen 2016), nicht im Gesetz; gerichtlich entschieden ist er nach den Abfragen nicht.
+Abgefragt (Stand 9. 12. 2026): OGH (Justiz) mit den Suchworten „Wahlarzt Kostenerstattung“, „Wahlarzt Honorar
+Kostenersatz Satzung“, „Wahlarzt“ (22 Treffer, alle Rechtssätze zu ASVG § 131 gesichtet), Avsv (SVS, BVAEB, ÖGK,
+Gebietskrankenkassen) mit „Wahlarzt Honorar tatsächlich entrichtet“. Die Satzung der SVS (avsv Nr. 153/2019, § 40
+Abs 1) verweist für Kostenzuschüsse bei Wahlärzten auf § 88 Abs 1 BSVG; dessen Text wurde nicht gelesen.
 
 ## Befunde
 
@@ -190,6 +218,14 @@ example :
 
 /-- Beispiel zur Deckelung (Satzung): Tarif 60 Euro, Honorar 30 Euro: erstattet werden 30 Euro, nicht 48. -/
 example : erstattung .wahlarzt true false 80 6000 3000 = .erstattung 3000 := by decide
+
+/-- Grenze der Deckelung (Satzung, Issue #55): Liegt das Honorar unter 80 Prozent des Tarifs (Tarif 60 Euro,
+    80 Prozent sind 48 Euro), zahlt die Kasse das Honorar (47,99 Euro); ab 48 Euro ist es die Erstattung
+    von 48 Euro, auch bei 48,01 Euro oder 120 Euro Honorar. -/
+example : erstattung .wahlarzt true false 80 6000 4799 = .erstattung 4799 ∧
+    erstattung .wahlarzt true false 80 6000 4800 = .erstattung 4800 ∧
+    erstattung .wahlarzt true false 80 6000 4801 = .erstattung 4800 ∧
+    erstattung .wahlarzt true false 80 6000 12000 = .erstattung 4800 := by decide
 
 /-- Die Erstattung beim Wahlarzt übersteigt nie das tatsächlich bezahlte Honorar (Satzung, siehe Dateikopf). -/
 theorem erstattung_hoechstens_honorar (b v : Bool) (s t h c : Nat)
