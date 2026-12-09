@@ -1080,3 +1080,14 @@ import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Verschwiegenheit
 import AustrianLawLean.WTBG.Berufsberechtigung
 import AustrianLawLean.WTBG.Disziplinar
+import AustrianLawLean.EGovG.Identifikation
+import AustrianLawLean.EGovG.Stammzahl
+import AustrianLawLean.EGovG.Verkehr
+import AustrianLawLean.Faelle.Digitales
+import AustrianLawLean.Fragen.Digitales
+import AustrianLawLean.KDDG.Strafen
+import AustrianLawLean.NISG.Aufsicht
+import AustrianLawLean.NISG.Einstufung
+import AustrianLawLean.NISG.Meldung
+import AustrianLawLean.NISG.Registrierung
+import AustrianLawLean.NISG.Strafen

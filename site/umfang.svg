@@ -299,7 +299,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="330.6" y="162.2" width="12.8" height="12.5" fill="var(--zelle)"><title>Marktordnungsgesetz 2021 (56 Dokumente)</title></rect>
 <rect class="k" x="343.5" y="162.2" width="12.8" height="12.5" fill="var(--zelle)"><title>Rahmenabkommen EU - Korea (56 Dokumente)</title></rect>
 <rect class="k" x="356.3" y="162.2" width="12.8" height="12.5" fill="var(--zelle)"><title>Universitäts- und Hochschulstatistik- und Bildungsdokumentationsverord (56 Dokumente)</title></rect>
-<rect class="k" x="369.2" y="162.2" width="12.8" height="12.5" fill="var(--zelle)"><title>Netz- und Informationssystemsicherheitsgesetz 2026 (56 Dokumente)</title></rect>
 <rect class="k" x="382.0" y="162.2" width="12.6" height="12.5" fill="var(--zelle)"><title>Verbotsgesetz 1947 (55 Dokumente)</title></rect>
 <rect class="k" x="394.6" y="162.2" width="12.6" height="12.5" fill="var(--zelle)"><title>Wiener Übereinkommen über diplomatische Beziehungen samt Fakultativpro (55 Dokumente)</title></rect>
 <rect class="k" x="407.2" y="162.2" width="12.6" height="12.5" fill="var(--zelle)"><title>Staatsanwaltschaftsgesetz-DV (55 Dokumente)</title></rect>
@@ -474,7 +473,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="173.7" y="575.6" width="11.3" height="11.2" fill="var(--zelle)"><title>Stadterneuerungsgesetz (44 Dokumente)</title></rect>
 <rect class="k" x="173.7" y="586.8" width="11.3" height="11.2" fill="var(--zelle)"><title>Öffentlicher Personennah- und Regionalverkehrsgesetz 1999 (44 Dokumente)</title></rect>
 <rect class="k" x="173.7" y="598.0" width="11.3" height="11.2" fill="var(--zelle)"><title>Übereinkommen über die biologische Vielfalt – Protokoll (44 Dokumente)</title></rect>
-<rect class="k" x="173.7" y="609.2" width="11.3" height="11.2" fill="var(--zelle)"><title>E-Government-Gesetz (44 Dokumente)</title></rect>
 <rect class="k" x="173.7" y="620.4" width="11.3" height="11.2" fill="var(--zelle)"><title>Elektroaltgeräteverordnung (44 Dokumente)</title></rect>
 <rect class="k" x="173.7" y="631.6" width="11.3" height="11.2" fill="var(--zelle)"><title>Übereinkommen über die Rechtsstellung der Staatenlosen (44 Dokumente)</title></rect>
 <rect class="k" x="173.7" y="642.7" width="11.3" height="11.2" fill="var(--zelle)"><title>Aquakultur-Seuchenverordnung (44 Dokumente)</title></rect>
@@ -1256,6 +1254,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="148.4" y="473.6" width="13.0" height="13.1" fill="#4d945a"><title>UmgrStG: 29 von 59 Dokumenten im Modell (49%); Umgründungssteuergesetz</title></rect>
 <rect class="m" x="148.4" y="525.9" width="13.0" height="13.1" fill="#6fad78"><title>FSG: 11 von 59 Dokumenten im Modell (19%); Führerscheingesetz</title></rect>
 <rect class="m" x="148.4" y="617.3" width="13.0" height="12.8" fill="#95ca99"><title>GenRevG: 1 von 58 Dokumenten im Modell (2%); Genossenschaftsrevisionsgesetz 1997</title></rect>
+<rect class="m" x="369.2" y="162.2" width="12.8" height="12.5" fill="#64a56e"><title>NISG 2026: 15 von 56 Dokumenten im Modell (27%); Netz- und Informationssystemsicherheitsgesetz 2026</title></rect>
 <rect class="m" x="570.5" y="162.2" width="12.4" height="12.5" fill="#75b27d"><title>GebG 1957: 8 von 54 Dokumenten im Modell (15%); Gebührengesetz 1957</title></rect>
 <rect class="m" x="595.3" y="162.2" width="12.4" height="12.5" fill="#61a36b"><title>BierStG 2022: 16 von 54 Dokumenten im Modell (30%); Biersteuergesetz 2022</title></rect>
 <rect class="m" x="620.1" y="162.2" width="12.4" height="12.5" fill="#6aaa73"><title>IG-L: 12 von 54 Dokumenten im Modell (22%); Immissionsschutzgesetz – Luft</title></rect>
@@ -1280,6 +1279,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="616.4" y="186.6" width="11.3" height="11.7" fill="#7cb783"><title>ZustG: 5 von 46 Dokumenten im Modell (11%); Zustellgesetz</title></rect>
 <rect class="m" x="661.6" y="186.6" width="11.3" height="11.7" fill="#74b17c"><title>ALSAG: 7 von 46 Dokumenten im Modell (15%); Altlastensanierungsgesetz</title></rect>
 <rect class="m" x="173.7" y="530.9" width="11.3" height="11.2" fill="#69a973"><title>UStG 1994: 10 von 44 Dokumenten im Modell (23%); Umsatzsteuergesetz 1994</title></rect>
+<rect class="m" x="173.7" y="609.2" width="11.3" height="11.2" fill="#69a973"><title>E-GovG: 10 von 44 Dokumenten im Modell (23%); E-Government-Gesetz</title></rect>
 <rect class="m" x="185.0" y="198.3" width="10.9" height="11.3" fill="#599d64"><title>GrStG 1955: 16 von 43 Dokumenten im Modell (37%); Grundsteuergesetz 1955</title></rect>
 <rect class="m" x="185.0" y="209.5" width="10.9" height="11.3" fill="#66a66f"><title>ErbStG 1955: 11 von 43 Dokumenten im Modell (26%); Erbschafts- und Schenkungssteuergesetz 1955</title></rect>
 <rect class="m" x="185.0" y="254.6" width="10.9" height="11.3" fill="#7ab681"><title>KJBG 1987: 5 von 43 Dokumenten im Modell (12%); Kinder- und Jugendlichen-Beschäftigungsgesetz 1987</title></rect>
@@ -1364,6 +1364,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="416.2" y="669.7" width="5.7" height="5.6" fill="#5a9d65"><title>NeuFöG: 4 von 11 Dokumenten im Modell (36%); Neugründungs-Förderungsgesetz</title></rect>
 <rect class="m" x="427.5" y="446.4" width="5.7" height="5.6" fill="#70ae78"><title>WFBG 2018: 2 von 11 Dokumenten im Modell (18%); Wohnbauförderungsbeitragsgesetz 2018</title></rect>
 <rect class="m" x="427.5" y="496.6" width="5.7" height="5.6" fill="#51975d"><title>SH-GG: 5 von 11 Dokumenten im Modell (45%); Sozialhilfe-Grundsatzgesetz</title></rect>
+<rect class="m" x="427.5" y="602.7" width="5.7" height="5.6" fill="#64a56e"><title>KDD-G: 3 von 11 Dokumenten im Modell (27%); Koordinator-für-digitale-Dienste-Gesetz</title></rect>
 <rect class="m" x="607.0" y="446.4" width="5.3" height="5.5" fill="#358245"><title>Feuerschutzsteuergesetz 1952: 8 von 10 Dokumenten im Modell (80%); Feuerschutzsteuergesetz 1952</title></rect>
 <rect class="m" x="649.0" y="446.4" width="5.3" height="5.5" fill="#3c874b"><title>ElAbgG: 7 von 10 Dokumenten im Modell (70%); Elektrizitätsabgabegesetz</title></rect>
 <rect class="m" x="654.3" y="446.4" width="5.3" height="5.5" fill="#358245"><title>ErdgasAbgG: 8 von 10 Dokumenten im Modell (80%); Erdgasabgabegesetz</title></rect>
@@ -2429,6 +2430,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 346 von 269 513 Dokumenten (1.24%) in 507 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 374 von 269 513 Dokumenten (1.25%) in 510 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

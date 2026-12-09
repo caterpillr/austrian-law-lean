@@ -38733,6 +38733,314 @@
         "AustrianLawLean/RAO/Verschwiegenheit.lean"
       ],
       "notiz": "Aussageverweigerung im Zivilprozess"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273885",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Wesentliche und wichtige Einrichtungen (Abs 1, 2, 6)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40273886",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Größenklassen: groß ab 250 Mitarbeitern oder Umsatz über 50 und Bilanzsumme über 43 Mio Euro, mittel ab 50 oder über 10 und 10 Mio Euro"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40273887",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Einstufung durch Bescheid (Abs 1, 2); der Grund nach Abs 3 ist Parameter"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40273889",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean"
+      ],
+      "notiz": "Territorialität (Abs 1, 2); nur Abs 1 und 2 modelliert"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40273890",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Registrierung binnen drei Monaten ab Inkrafttreten, Änderungen binnen zwei Wochen oder drei Monaten; Fristende als Lesart"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40273894",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Selbstdeklaration zwölf Monate, Nachweis zwei Monate oder zwei Jahre, Prüfplan einen Monat im Voraus"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40273895",
+      "dateien": [
+        "AustrianLawLean/NISG/Meldung.lean"
+      ],
+      "notiz": "Meldepflichten: Frühwarnung 24 Stunden, Meldung 72 Stunden (24 bei Vertrauensdiensten), Abschluss- und Fortschrittsbericht"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40273896",
+      "dateien": [
+        "AustrianLawLean/NISG/Meldung.lean"
+      ],
+      "notiz": "Erheblicher Cybersicherheitsvorfall (Abs 1; die Kriterien des Abs 2 sind Wertung des Aufrufers)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40273899",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Aufsichtsmaßnahmen bei wesentlichen Einrichtungen (Abs 1) und anlassbezogen bei wichtigen (Abs 2)"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40273900",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Durchsetzungsmaßnahmen: Aufforderung, Bescheid, Überwachungsbeauftragter, Untersagung der Leitung; Abs 7 als Liste der schweren Verstöße"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40273902",
+      "dateien": [
+        "AustrianLawLean/NISG/Aufsicht.lean"
+      ],
+      "notiz": "Beschwerdegericht: Bundesverwaltungsgericht oder Verwaltungsgerichte der Länder"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273905",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Verhängung durch die Bezirksverwaltungsbehörde, Strafbarkeit juristischer Personen, Sperre durch DSGVO-Geldbuße (Abs 7), Jahresbericht bis 31. März"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40273906",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Höchststrafen: wesentlich 10 Mio Euro oder 2 %, wichtig 7 Mio Euro oder 1,4 %, sonst 50 000 Euro, bei Wiederholung 100 000 Euro"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40273907",
+      "dateien": [
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Stellen der öffentlichen Verwaltung: Feststellungsbescheid statt Strafe (Abs 2, Verfassungsbestimmung); Abs 1 und Veröffentlichung nicht modelliert"
+    },
+    {
+      "kurz": "NISG 2026",
+      "gesetzesnummer": "20013065",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40273912",
+      "dateien": [
+        "AustrianLawLean/NISG/Registrierung.lean"
+      ],
+      "notiz": "Inkrafttreten 1. Oktober 2026 (nach neun Monaten mit dem nächstfolgenden Monatsersten); Abs 1 und 4 bis 9 nicht modelliert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40263220",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Recht auf elektronischen Verkehr (Abs 1), Wahlfreiheit der Kommunikationsart (Abs 3); VwGH Ro 2022/03/0041 zitiert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40229656",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Teilnahme von Unternehmen an der elektronischen Zustellung, Unzumutbarkeit, Widerspruch seit 2020 nur unter der Umsatzgrenze"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263221",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Funktion E-ID; nur Abs 6 (Speicherdauer zwölf Monate) modelliert; VwGH Ra 2023/02/0023 zum Echtbetrieb ab 5. Dezember 2023"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40263222",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Registrierung des E-ID: Staatsbürger ab 14, Fremde auf Verlangen mit Inlandsbezug, Zertifikat höchstens drei Jahre bei Fremden ohne Hauptwohnsitz"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40246988",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Stammzahl: ZMR-Zahl, Ergänzungsregister, Firmenbuchnummer, Vereinsregisterzahl, GLN (Abs 2, 3, 3a); VwGH Ro 2025/13/0001 zitiert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40211849",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "bPK je staatlichem Tätigkeitsbereich (Abs 1); Abs 2 und 3 nicht modelliert"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40203361",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Speicherung unverschlüsselter bPK nur mit der Kennung des eigenen Bereichs (Abs 3)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40229662",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "bPK im privaten Bereich: nur das eigene bPK (Abs 2)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40192213",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "Aktenvorlage über Zustelldienst: bewirkt am Tag nach der Absendung der Verständigung (Abs 3)"
+    },
+    {
+      "kurz": "E-GovG",
+      "gesetzesnummer": "20003230",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40203369",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 20 000 Euro (Abs 1 Z 1 bis 4), subsidiär; Z 5 und Verfall nicht modelliert"
+    },
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40258862",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsübertretungen von Vermittlungsdiensten; nur als Gegenstand der Rahmen in § 6 geführt, die rund siebzig Tatbestände nicht einzeln"
+    },
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258863",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Geldstrafe bis 1 % oder 6 % des Umsatzes, Zwangsgeld bis 5 % des Tagesumsatzes je Tag, Verteilung an die RTR-GmbH"
+    },
+    {
+      "kurz": "KDD-G",
+      "gesetzesnummer": "20012478",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40258867",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "Inkrafttreten 17. Februar 2024, gleichzeitig Außerkrafttreten des KoPl-G (Abs 1)"
     }
   ],
   "judikatur": [
@@ -45973,6 +46281,65 @@
         "AustrianLawLean/WTBG/Disziplinar.lean"
       ],
       "notiz": "0 Treffer (Justiz und Vwgh); Bvwg: 1 Entscheidung ohne Rechtssatz (W187 2190398-2) zu § 127 Abs 1 bis 3 und § 128 Z 4, nicht zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NISG",
+      "gericht": "Vwgh und Vfgh",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean",
+        "AustrianLawLean/NISG/Registrierung.lean",
+        "AustrianLawLean/NISG/Meldung.lean",
+        "AustrianLawLean/NISG/Aufsicht.lean",
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Abfragen \"NISG\", \"NISG §34\", \"NISG 2026 §34\": je 0 Treffer (das Gesetz gilt seit 1. Oktober 2026); Keine Rechtsprechung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "Ra 2023/02/0023, Rechtssätze L06 und L07 (ECLI:AT:VWGH:2025:RA2023020023.L06 und .L07) wörtlich zitiert: Echtbetrieb des E-ID ab 5. Dezember 2023"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean",
+        "AustrianLawLean/EGovG/Identifikation.lean"
+      ],
+      "notiz": "1 Treffer: Ro 2022/03/0041, Rechtssatz J03 (ECLI:AT:VWGH:2022:RO2022030041.J03) wörtlich zitiert: kein Mindestalter 14 für den elektronischen Verkehr"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1b",
+      "gericht": "Vwgh und Vfgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 21; BVwG ebenfalls 0)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Stammzahl.lean"
+      ],
+      "notiz": "Ro 2025/13/0001, Rechtssatz J03 (ECLI:AT:VWGH:2025:RO2025130001.J03) wörtlich zitiert: Betroffene nach § 6 Abs 3 sind auch Unternehmer; Entscheidung zum KontRegG"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KDD-G",
+      "gericht": "Vwgh und Vfgh",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
     }
   ],
   "abdeckung": [
