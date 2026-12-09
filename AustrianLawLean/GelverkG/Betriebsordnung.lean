@@ -49,6 +49,11 @@ Steiermark 2007), nicht zur geltenden LBO von 2020. Die LBO selbst kam im RIS be
 
 * **Rollstuhlfahrzeuge (§ 4 Abs 1b):** Der Wortlaut nimmt Fahrzeuge aus, „mit denen Fahrten im Rahmen der Beförderung von Menschen mit … rollstuhlgerechten Fahrzeugen“ durchgeführt werden; er sagt nicht „ausschließlich“. Das Modell nimmt das Fahrzeug aus,
   sobald es solche Fahrten durchführt (Parameter `befoerdertMitRollstuhlFahrzeug`); ob auch gemischter Einsatz genügt, ist nicht entschieden: **Lesart**.
+  Issue #156, teilweise: Eingeführt wurden Abs 1a und 1b durch die Verordnung LGBl. für Wien Nr. 49/2023 vom 21. Dezember 2023 (RIS LGBLA_WI_20231221_49, Art I Z 3 und 4, Inkrafttreten nach Art III Z 2 am 1. Jänner 2025);
+  die Kundmachung gibt denselben Wortlaut ohne Begründung wieder (Art II: notifiziert nach der Richtlinie (EU) 2015/1535, 2023/0532/AT). Gegenüberstellung: § 5 Abs 2 und § 4 Abs 3 Z 3 sagen ausdrücklich „ausschließlich“, Abs 1b nicht; das entscheidet
+  die Frage nicht (Wortlautargument, kein Beleg). Abgefragt (Issue #156, Stand 9. 12. 2026): § 4 LBO in der Fassung vom 1. 6. 2024 (`LWI40014427`, ohne Abs 1a und 1b) und geltend (`LWI40016633`); § 3 Abs 1 Z 2 (verweist seit 1. 1. 2025 auf „§ 4 Abs. 1 bis 1b“);
+  Lvwg-Volltextsuche (Suchworte Betriebsordnung Elektroantrieb, rollstuhlgerecht Taxi Elektroantrieb, Landesbetriebsordnung Taxi; drei VGW-Entscheidungen 2025/2026 zur LBO gelesen, keine zu § 4 Abs 1a oder 1b); Websuche
+  (Wirtschaftskammer Wien nennt die Ausnahme ohne Begründung; der Entwurf im EU-TRIS und Erläuterungen waren aus dieser Umgebung nicht abrufbar).
 
 * **Türen (§ 4 Abs 1 Z 2):** Eine Schiebetüre darf „anstelle von zwei Türen“ angebracht werden. Das Modell zählt höchstens eine Schiebetüre doppelt (`tuerenGezaehlt`); ob mehrere Schiebetüren je zwei Türen ersetzen, sagt der
   Wortlaut nicht: **Lesart**.
@@ -178,6 +183,13 @@ theorem mangel_ohne_elektroantrieb :
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2024, 12, 31⟩ } = [] ∧
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 1, 2⟩, befoerdertMitRollstuhlFahrzeug := true } = [] ∧
     maengel { Fahrzeug.beispiel with erstzulassung := ⟨2026, 3, 1⟩, antrieb := .reinElektrisch, euro6 := false } = [] := by
+  decide
+
+/-- Issue #156, Beispiel: Ein Hybrid-Taxi mit Rampe (Erstzulassung 2025, Verwendungsbestimmung 25), das zu etwa 30 Prozent für Rollstuhlfahrten, sonst normal eingesetzt wird. Das Modell setzt `befoerdertMitRollstuhlFahrzeug` schon bei einer solchen Fahrt
+(Lesart: gemischter Einsatz genügt) und gibt dann keinen Mangel aus; ohne jede Rollstuhlfahrt gilt die Elektropflicht. Folgte man der strengen Lesart („ausschließlich“ wie in § 5 Abs 2), wäre dasselbe Fahrzeug mangelhaft; das Modell bildet sie nicht ab. -/
+theorem hybrid_taxi_gemischter_einsatz :
+    maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 6, 1⟩, antrieb := .andere, befoerdertMitRollstuhlFahrzeug := true } = [] ∧
+    maengel { Fahrzeug.beispiel with erstzulassung := ⟨2025, 6, 1⟩, antrieb := .andere, befoerdertMitRollstuhlFahrzeug := false } = [Mangel.keinReinerElektroantrieb] := by
   decide
 
 /-- Befund: Ohne Elektropflicht oder mit reinem Elektroantrieb gibt es keinen Mangel `Mangel.keinReinerElektroantrieb`. -/
