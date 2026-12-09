@@ -62,6 +62,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zu § 200 Abs 1 Z 3 und gemeinsamer Annahme durch Lebensgefährten: VfGH G247/2021 (Pkt 2.5.4, 2.6) äußert sich nur zu § 191 Abs 2, siehe „Spannungen“ in `Adoption.lean`.
 
+**Herkunft der Z 3 (Issue #92, teilweise, 9. 12. 2026; Normtext im RIS gelesen):** Der Widerrufsgrund ist älter als die
+Öffnung der gemeinsamen Annahme und wurde bei keiner der späteren Änderungen angepasst. In der Fassung vom 1. 1. 2012
+stand er wortgleich in § 184 Abs 1 Z 3 ABGB (`NOR12017905`): „wenn das Wahlkind durch mehr als eine Person angenommen
+worden ist, außer die Annehmenden sind im Zeitpunkt der Bewilligung miteinander verheiratet gewesen“. Ihm entsprach
+damals das Verbot in § 179 Abs 2 Satz 1 ABGB (`NOR12017895`): „Die Annahme eines Wahlkindes durch mehr als eine Person,
+sei es gleichzeitig, sei es, solange die Wahlkindschaft besteht, nacheinander, ist nur zulässig, wenn die Annehmenden
+miteinander verheiratet sind.“ Das Verbot ist seither geändert (§ 191 Abs 2, VfGH G119-120/2014 und G247/2021), der
+Widerrufsgrund in § 200 Abs 1 Z 3 (`NOR40192997`) nicht. Dass Z 3 deshalb als Gegenstück des alten Verbots zu lesen ist
+(`z3Lesart`), ist eine eigene Überlegung aus dem Normvergleich, keine Aussage eines Gerichts oder der Materialien. Im Verfahren
+G247/2021 kommt Z 3 nur in der Äußerung der Bundesregierung vor: Der VfGH habe in VfSlg 19.942/2014 (Rz 30 ff) einen
+untrennbaren Zusammenhang zwischen § 191 Abs 2 erster Satz idF BGBl I Nr 15/2013 „und den §§193, 197 und 200 Abs1 Z3 ABGB
+ausdrücklich verneint“. Eine Entscheidung zur Anwendung der Z 3 auf Lebensgefährten fehlt (OGH-Volltextsuche ab 6. 12. 2021
+zu „Lebensgefährten“, „Wahlkind“, „Annahme an Kindes statt“, „G 247/2021“; VfGH-Volltext „200 Abs 1 Z 3“: keine Treffer).
+
 Abgefragt wurde beim OGH (Justiz) zu `ABGB §193` bis `§195` und `§199`; zu §§ 200 bis 203 keine eigene
 Abfrage, weil die Bestimmungen die Wirkungen der Annahme nur beenden und im Modul nichts über den Wortlaut
 hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adoption.lean`).

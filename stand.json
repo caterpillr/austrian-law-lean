@@ -39438,6 +39438,30 @@
       "notiz": "Grade der Verwandtschaft (nur Satz 1 zitiert)"
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR12017895",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean"
+      ],
+      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar",
+      "ausser_kraft": "2013-01-31"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR12017905",
+      "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean"
+      ],
+      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar",
+      "ausser_kraft": "2013-01-31"
+    },
+    {
       "kurz": "Bgld. L-VG",
       "gesetzesnummer": "10000141",
       "art": "Art",
