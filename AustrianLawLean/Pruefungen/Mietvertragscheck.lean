@@ -174,6 +174,39 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   gilt (und ein längerer Verzicht daher unwirksam ist), wenn die Befristung selbst nicht wirkt, ist nicht
   entschieden; die Parteien bleiben an die vereinbarte Dauer gebunden (RS0109759). Der Prüfer meldet beide
   Mängel.
+  Issue #110, teilweise: **Wortlaut:** § 29 Abs 2 MRG gilt „[i]m Fall eines nach Abs. 1 Z 3 befristeten Haupt-
+  oder Untermietvertrags über eine Wohnung“ (NOR40273695); § 29 Abs 3 lit a: Verträge auf bestimmte Zeit,
+  „deren Ablauf wegen eines Verstoßes gegen die Regelungen des Abs. 1 Z 3 oder des Abs. 4 nicht durchgesetzt
+  werden kann, gelten als auf unbestimmte Zeit abgeschlossen oder erneuert“. Ob der Vertrag mit nicht
+  durchsetzbarer Befristung ein „nach Abs. 1 Z 3 befristeter“ ist, sagt der Wortlaut nicht.
+  **Rechtsprechung:** In OGH 8Ob79/22h vom 30. 8. 2022 (ECLI:AT:OGH0002:2022:0080OB00079.22H.0830.000,
+  `JJT_20220830_OGH0002_0080OB00079_22H0000_000`) war die Befristung (18 Monate) nicht durchsetzbar; der
+  Vertrag enthielt die Klausel „Dem Mieter kommt – entsprechend dem Gesetz – das Recht zur schriftlichen
+  Aufkündigung des Mietverhältnisses nach Ablauf eines Jahres unter Einhaltung einer dreimonatigen
+  Kündigungsfrist zum Monatsletzten zu.“ Der OGH (Rz 11) hält fest, dass beide Parteien „trotzdem für die
+  gesamte vereinbarte Vertragsdauer gebunden“ bleiben (RS0109759), und (Rz 13): „Wohl aber haben die
+  Parteien vereinbart, dass die Beklagte ‚entsprechend dem Gesetz (…) nach Ablauf eines Jahres unter
+  Einhaltung einer dreimonatigen Kündigungsfrist zum Monatsletzten‘ zur Aufkündigung des Mietverhältnisses
+  berechtigt ist. Diese Vereinbarung entspricht § 29 Abs 2 MRG“. Der OGH stützt das Kündigungsrecht also auf
+  die Vereinbarung; ob § 29 Abs 2 MRG ohne eine solche Klausel bei nicht durchsetzbarer Befristung unmittelbar
+  gilt (und ein 24 Monate langer Verzicht daher unwirksam wäre), sagt er nicht (Wortlaut der Gründe gelesen,
+  Rz 10 bis 17). Die Rechtssätze RS0134890 (6Ob68/24d vom 18. 6. 2024: § 29 Abs 2 sei „weder verzichtbar noch
+  zu Lasten des Mieters beschränkbar“; Vertrag dort mit wirksamer dreijähriger Befristung, das Recht sei
+  „hier unstrittig anzuwenden“, Rz 23) und RS0134093 (8Ob79/22h: verfrühte Kündigung wirkt zum frühestmöglichen
+  Zeitpunkt, § 33 Abs 1 MRG analog) setzen einen nach Abs 1 Z 3 befristeten Vertrag voraus. Gegen eine
+  Ausdehnung auf Verträge ohne wirksame Befristung spricht der Rechtssatz RS0121742 (9Ob141/06k vom 1. 2. 2007;
+  2Ob85/07z; 4Ob9/13x, Vgl): „Keine analoge Anwendung der Kündigungsmöglichkeit befristeter Mietverträge des
+  § 29 Abs 2 MRG auf einen unbefristeten Bestandvertrag mit 5-jährigem Kündigungsverzicht des Mieters.“ (Dort
+  war der Vertrag von vornherein unbefristet und der Verzicht eigens vereinbart, nicht Folge einer
+  unwirksamen Befristung; Analogie zu unserem Fall, keine Entscheidung.) Für die Bindung des Mieters an die
+  kürzere, nicht durchsetzbare Befristung RS0110327 (6Ob160/98t vom 25. 6. 1998, Ausbildungsmietvertrag, vor
+  dem heutigen Abs 2): „An die Unkündbarkeit während der kürzeren Befristung ist aber mangels gegenteiliger
+  Vereinbarung auch der Mieter gebunden“. Keine Entscheidung zu § 6 Abs 1 Z 1 KSchG oder § 879 ABGB bei langem
+  Kündigungsverzicht im Verbrauchermietvertrag gefunden (Justiz, Suchen „Kündigungsverzicht“ und „Befristung“ mit
+  MRG § 29 Abs 2, Abs 3 und Abs 1 Z 3, Entscheidungen bis 2026 durchgesehen). Das Modell meldet den Verzicht
+  von 24 Monaten bei nicht durchsetzbarer Befristung als Mangel, mit dem Hinweis „nicht entschieden“
+  (`detail`); die Lesart, dass Abs 2 auch hier die Bindung auf ein Jahr begrenzt, ist eine **eigene Lesart (Analogie)**,
+  kein Rechtssatz.
 
 ## Nicht modelliert
 
