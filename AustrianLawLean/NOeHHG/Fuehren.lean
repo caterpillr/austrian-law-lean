@@ -84,7 +84,10 @@ Wahlpflicht: „nach den allgemeinen Bestimmungen des Gesetzes in diesen Gebiete
 mit Maulkorb oder an der Leine zu führen“; das stützt, dass ohne Maulkorbpflicht die Leine bleibt, ist aber
 kein Wort zum Attest. Das LVwG Niederösterreich wendet Abs 3 an (LVwG-S-582/001-2025 vom 2. 6. 2025,
 LVwG-S-2267/001-2025 vom 20. 10. 2026; `ris.py judikatur "NÖ HundehalteG §8" --gericht Lvwg`, 16 Treffer, in den
-Entscheidungstexten kommen „Attest“ und „Atemwege“ nicht vor); eine Entscheidung zu Abs 6 gibt es danach nicht. „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
+Entscheidungstexten kommen „Attest“ und „Atemwege“ nicht vor); eine Entscheidung zu Abs 6 gibt es danach nicht.
+Abgefragt (Issue #66, Stand 9. 12. 2026): OGD-Volltextsuche (Judikatur) bei LVwG und VwGH mit den Suchworten
+„Hundehaltegesetz Atemwege Maulkorb“, „Hundehaltegesetz Maulkorb Attest“ und „Hundehaltegesetz Leinenpflicht Tierarzt
+Atembeschwerden“: je 0 Treffer; eine Entscheidung zu Abs 6 wurde nicht gefunden. „Im Ortsbereich“ und die Orte nach Abs 5 sind Parameter; die Zahl der Personen bei
 „größere Menschenansammlungen“ (nach der authentischen Interpretation zumindest 150) ist nicht
 modelliert. Beträge in Cent.
 
@@ -248,6 +251,18 @@ example :
     verletzt {} { oeffentlichImOrtsbereich := false, abs5 := true } ⟨false, true⟩ = [5] ∧
     fristErweiterteSachkunde false 3 = 6 ∧ fristErweiterteSachkunde true 8 = 4 ∧
     verfallMoeglich .ohneHaftpflicht = true ∧ verfallMoeglich .fuehrenAbs1Bis3 = false := by
+  decide
+
+/-- Beispiel (Issue #66): Hund mit Atemwegs-Attest (Abs 6) ohne Maulkorb. Ohne Leine verletzt er in jedem Fall
+    die jeweils einschlägige Pflicht (Abs 3 als gewöhnlicher Hund, Abs 4 als Listenhund, Abs 5 an einem Ort
+    nach Abs 5); an der Leine verletzt er keinen Absatz (Lesart: Attest befreit nur vom Maulkorb). -/
+example :
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [3] ∧
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [] ∧
+    verletzt { attestAtemwege := true, listenhund := true } { oeffentlichImOrtsbereich := true } ⟨false, false⟩ = [3, 4] ∧
+    verletzt { attestAtemwege := true, listenhund := true } { oeffentlichImOrtsbereich := true } ⟨false, true⟩ = [] ∧
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, false⟩ = [3, 5] ∧
+    verletzt { attestAtemwege := true } { oeffentlichImOrtsbereich := true, abs5 := true } ⟨false, true⟩ = [] := by
   decide
 
 end AustrianLawLean.NOeHHG.Fuehren
