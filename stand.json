@@ -8045,7 +8045,10 @@
       "nummer": "31",
       "dokumentnummer": "NOR40205633",
       "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean",
         "AustrianLawLean/VStG/Verjaehrung.lean",
         "AustrianLawLean/WTBG/Disziplinar.lean"
       ]
@@ -19187,7 +19190,9 @@
       "nummer": "5",
       "dokumentnummer": "NOR40205627",
       "dateien": [
-        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
       ]
     },
     {
@@ -42030,6 +42035,262 @@
         "AustrianLawLean/SchOG/Fassung2027.lean",
         "AustrianLawLean/SchOG/Grundsatz.lean"
       ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40279501",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verbote.lean"
+      ],
+      "historisch": [
+        "NOR40240854"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40259006",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40279507",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Probenahme.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40279495",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40279509",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40095646",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40259018",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ],
+      "bekannt": [
+        "NOR40279512"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40240883",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ],
+      "bekannt": [
+        "NOR40279513"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40259019",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ],
+      "bekannt": [
+        "NOR40279499"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40153560",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40074178",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40074179",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40080948",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40163942",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40074184",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40279514",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Massnahmen.lean",
+        "AustrianLawLean/LMSVG/Registrierung.lean",
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "historisch": [
+        "NOR40259021",
+        "NOR40240893",
+        "NOR40192363",
+        "NOR40153561",
+        "NOR40122351"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40074189",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40074190",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40279515",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean",
+        "AustrianLawLean/LMSVG/Verbote.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40147705",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/Fragen/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40095483",
+      "dateien": [
+        "AustrianLawLean/Faelle/Lebensmittel.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40205631",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -49600,6 +49861,167 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/SchOG/Zugang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verbote.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verbote.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Probenahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Registrierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Registrierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §62",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §64",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LMSVG §66",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Valorisierung.lean"
       ]
     }
   ],

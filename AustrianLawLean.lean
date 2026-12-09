@@ -1143,3 +1143,13 @@ import AustrianLawLean.SchOG.Schulstufen
 import AustrianLawLean.SchOG.Schulversuche
 import AustrianLawLean.SchOG.Uebertritt
 import AustrianLawLean.SchOG.Zugang
+import AustrianLawLean.Faelle.Lebensmittel
+import AustrianLawLean.Fragen.Lebensmittel
+import AustrianLawLean.LMSVG.Gerichtlich
+import AustrianLawLean.LMSVG.Massnahmen
+import AustrianLawLean.LMSVG.Probenahme
+import AustrianLawLean.LMSVG.Registrierung
+import AustrianLawLean.LMSVG.Strafrahmen
+import AustrianLawLean.LMSVG.Valorisierung
+import AustrianLawLean.LMSVG.Verbote
+import AustrianLawLean.LMSVG.Verfolgung
