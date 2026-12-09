@@ -65,6 +65,32 @@ Abgefragt: `ris.py judikatur "GuKG §14" --gericht Justiz --text` (0 Treffer) un
   Anwendung der entsprechenden medizinisch-technischen Maßnahme nach eingehender Untersuchung und Beurteilung der Zustände durch den Arzt
   zu erfolgen.“ Der Rechtssatz betrifft den gehobenen medizinisch-technischen Dienst (Physiotherapie) und eine frühere Fassung; er stützt die
   Lesart, dass „ärztliche Anordnung“ mehr ist als eine generelle Zuweisung (Analogie, siehe Annahmen 5).
+* **VwGH Ra 2023/11/0117** (13. 6. 2024, `ECLI:AT:VWGH:2024:RA2023110117.L01`, Rechtssatz `JWR_2023110117_20240613L01`, Entscheidungstext
+  `JWT_2023110117_20240613L00`, Rn 58; Abfrage `ris.py judikatur "GuKG §15" --gericht Vwgh --text`): Antigen-Schnelltests einer
+  Krankenpflegerin bei „betrieblichen Testungen“ ohne ärztliche Anordnung im Sinn von § 15 GuKG, „weil ‚generelle Delegationen‘ eines
+  Arztes nicht als ärztliche Anordnung gemäß § 15 GuKG gelten (siehe RV 709 BlgNR 20. GP, 54 f.; vgl. zudem Müller/Falch in
+  Neumayr/Resch/Wallner [Hrsg], Gmundner Kommentar zum Gesundheitsrecht 2, 2022, § 15 GuKG, Rn. 2)“. Der Fall betraf eine
+  Diagnostik und die bis Juni 2024 geltende Fassung des § 15 (ohne Satz 2 des Abs 1; deren Abs 4 Z 20 nannte Interventionen „insbesondere
+  nach Standard Operating Procedures (SOP)“). Der Gerichtshof legt „ärztliche Anordnung“ in § 15 selbst aus; Satz 1 hat die heutige Fassung
+  in diesem Punkt unverändert. Eine Ausnahme von der Einzelanordnung kennt das Gesetz seither nur für standardisierte diagnostische
+  Maßnahmen (Satz 2). Zur Therapie sagt die Entscheidung nichts; dass dort eine generelle Anordnung nicht genügt, ist ein Schluss aus Satz 1 und Satz 2.
+* **Materialien zu § 15 Abs 1 Satz 1 (Fassung 1997):** RV 709 BlgNR 20. GP, S. 54 f. (gelesen: parlament.gv.at, 709 der Beilagen XX. GP, Volltext
+  S. 54 von 154 und 55 von 154): „Zum Begriff ‚ärztliche Anordnung‘ wird klargestellt, daß darunter keine generelle Delegation durch die
+  behandelnde Ärztin/den behandelnden Arzt zu verstehen ist, vielmehr hat die Vornahme der diagnostischen oder therapeutischen Maßnahmen nach
+  eingehender Untersuchung und Beurteilung des Zustandes der Patientin/des Patienten durch die Ärztin/den Arzt zu erfolgen.“ (S. 54); „Die
+  Anordnungsverantwortung bleibt also bei der Ärztin/beim Arzt“ (S. 55). Das sind Materialien, kein bindendes Recht; der VwGH (Ra 2023/11/0117)
+  macht sie sich zu eigen.
+* **Materialien zur Novelle BGBl I Nr 109/2024** (in Kraft 20. 7. 2024; § 15 Abs 1 Satz 2 stammt aus dem Abänderungsantrag der Abgeordneten
+  Smolle und Schallmeiner in der 272. Sitzung des Nationalrats, 4. und 5. 7. 2024, XXVII. GP; gelesen: Stenographisches Protokoll,
+  parlament.gv.at/dokument/XXVII/NRSITZ/272/fnameorig_1677420.html, Begründung zu § 15 GuKG, S. 221 f.). S. 221: „Die ärztliche Anordnung für die
+  medizinische Diagnostik und Therapie wird im Sinne des § 49 Abs. 3 Ärztegesetz 1998 beibehalten. Hinsichtlich bestimmter standardisierter
+  diagnostischer Maßnahmen, die zur Vorbereitung des medizinischen Behandlungspfads oder als Überwachungsmaßnahme … durchzuführen sind, wie
+  beispielsweise Harnstreifentests oder Blutzuckerkontrolle, ist es bereits derzeit gelebte Praxis, dass … nicht … ohne ausdrückliche
+  vorhergehende ärztliche Anordnung im Einzelfall tätig werden, sondern in diesen Fällen eine generelle Anordnung ausreichend ist. … Diese
+  Regelung ist als lex specialis zu § 49 Abs. 3 ÄrzteG 1998 anzusehen.“ S. 222: „Selbstredend sind ärztliche Anordnungen, die in Form von
+  Standard Operating Procedures (SOP) erfolgen, weiterhin für alle in Frage kommenden Delegationsprozesse von medizinisch-diagnostischen und
+  medizinisch-therapeutischen Maßnahmen grundsätzlich möglich.“ Die Materialien sagen nicht, ob eine SOP-Anordnung eine „generelle“ Anordnung im
+  Sinn des Satzes 2 ist (siehe Spannungen).
 Zu den Kompetenzen (§§ 13, 14 und 16) liegt dem Paket keine Rechtsprechung vor; die Einordnung der Maßnahmen im Einzelfall ist Wertung.
 
 ## Befunde
@@ -92,8 +118,26 @@ multiprofessionell) und ob sie „vom Berufsbild erfasst“ ist, sind Wertungen 
 gemeinsame Voraussetzung gelesen („und“). (5) Lesart zu § 15 Abs 1 Satz 2: Der Wortlaut sagt nur, dass für standardisierte diagnostische
 Maßnahmen „eine generelle ärztliche Anordnung erfolgen“ kann; dass für jede andere medizinische Maßnahme (Therapie, nicht standardisierte
 Diagnostik) eine generelle Anordnung nicht genügt, ist ein Umkehrschluss, den das Modell zieht (`Zulaessigkeit.anordnungFehlt`). Nach
-RS0106558 (zum früheren Recht und zu einem anderen Gesundheitsberuf) ist die Anordnung keine generelle Zuweisung; zu § 15 GuKG in der geltenden
-Fassung gibt es keine Entscheidung.
+RS0106558 (zum früheren Recht und zu einem anderen Gesundheitsberuf) ist die Anordnung keine generelle Zuweisung. Issue #126, teilweise: Nach
+VwGH Ra 2023/11/0117 (13. 6. 2024, Rn 58) gelten „generelle Delegationen“ eines Arztes nicht als ärztliche Anordnung gemäß § 15 GuKG; die
+Materialien 1997 und 2024 stützen das (siehe Rechtsprechung), und eine ausdrückliche generelle Anordnung kennt das Gesetz nur für standardisierte
+Diagnostik (Satz 2). Offen bleibt, wie weit ärztliche Anordnungen „in Form von Standard Operating Procedures (SOP)“ (Materialien 2024, S. 222)
+bei Therapie tragen: ob eine schriftliche Standardanordnung einer Station (Infusion bei Dehydratation) eine Einzelanordnung ersetzt, entscheiden
+weder Gesetz noch Rechtsprechung. Die VwGH-Entscheidung erging zur Fassung vor 2024 und zu einer Diagnostik; zu Satz 2 der heutigen Fassung
+gibt es keine Entscheidung.
+
+## Spannungen
+
+### Standard Operating Procedures bei Therapie: Materialien lassen SOP-Anordnungen zu, der Wortlaut nennt die generelle Anordnung nur für Diagnostik
+**Art:** Materialien
+
+**Wortlaut:** § 15 Abs 1 GuKG: „Für die Durchführung standardisierter diagnostischer Maßnahmen als Vorbereitung des medizinischen Behandlungspfads oder als Überwachungsmaßnahme einer medizinischen Behandlung kann eine generelle ärztliche Anordnung erfolgen.“ (`NOR40264587`)
+
+**Materialien:** Abänderungsantrag zu BGBl I Nr 109/2024, Stenographisches Protokoll 272. Sitzung NR XXVII. GP, S. 222: „Selbstredend sind ärztliche Anordnungen, die in Form von Standard Operating Procedures (SOP) erfolgen, weiterhin für alle in Frage kommenden Delegationsprozesse von medizinisch-diagnostischen und medizinisch-therapeutischen Maßnahmen grundsätzlich möglich.“
+
+**Rechtsprechung:** VwGH Ra 2023/11/0117, 13. 6. 2024, Rn 58 (zur Fassung vor 2024, Diagnostik): „generelle Delegationen“ eines Arztes gelten „nicht als ärztliche Anordnung gemäß § 15 GuKG“.
+
+**Modell:** Folgt dem Wortlaut und dem VwGH: Eine generelle Anordnung genügt nur für standardisierte Diagnostik (`generelle_anordnung_nur_fuer_standardisierte_diagnostik`); eine SOP, die den Einzelfall nicht erfasst, ist als `Anordnung.generell` eingeordnet. Eine SOP, die der Arzt für den einzelnen Patienten in Kraft setzt, ist als `Anordnung.einzelfall` zu modellieren (Wertung).
 
 ## Nicht modelliert
 
@@ -201,8 +245,8 @@ theorem nicht_delegierbar_geht_vor (m : Massnahme) (hb : m.bereich = .medizinisc
     (hd : m.nichtDelegierbar = true) : zulaessigkeit m = .nichtDelegierbar := by
   simp [zulaessigkeit, hb, hd]
 
-/-- Befund (§ 15 Abs 1 Satz 2, Lesart durch Umkehrschluss, siehe Annahmen 5): Eine generelle Anordnung genügt nur für standardisierte
-    diagnostische Maßnahmen. -/
+/-- Befund (§ 15 Abs 1 Satz 2; Satz 1 nach VwGH Ra 2023/11/0117, Rn 58, „generelle Delegationen“ sind keine ärztliche Anordnung, siehe
+    Annahmen 5): Eine generelle Anordnung genügt nur für standardisierte diagnostische Maßnahmen. -/
 theorem generelle_anordnung_nur_fuer_standardisierte_diagnostik (m : Massnahme)
     (hb : m.bereich = .medizinischeDiagnostikTherapie) (hd : m.nichtDelegierbar = false)
     (hg : m.anordnung = .generell) :
