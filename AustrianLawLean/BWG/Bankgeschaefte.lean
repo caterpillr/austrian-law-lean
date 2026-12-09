@@ -66,7 +66,9 @@ ersten drei gelesen: zu Stop-Loss-Aufträgen und Depotgeschäft, nicht zum Konze
   wie es dann geregelt ist, sagt dieses Modul nicht. Alle anderen Bankgeschäfte sind in beiden Fassungen gleich.
 * **Schwelle von 30 Milliarden Euro (`antrag_ab_30_milliarden`):** Wertpapierfirmen im Sinn des Art 4 Abs 1 Nr 1 Buchstabe b CRR müssen den Konzessionsantrag
   als Kreditinstitut stellen, wenn die Vermögenswerte im Zwölfmonatsdurchschnitt 30 Milliarden Euro erreichen oder überschreiten, oder wenn das
-  Unternehmen zu einer Gruppe gehört, die diese Schwelle erreicht (im Modell: Gruppe oder Unternehmen reicht).
+  Unternehmen unter der Schwelle liegt und zu einer Gruppe gehört, deren einschlägige Unternehmen (einzeln unter der Schwelle, mit Eigenhandel oder Übernahme von Emissionen) zusammen die Schwelle erreichen
+  (im Modell: Zahl der Gruppe oder des Unternehmens reicht; wie die Gruppenzahl entsteht, gibt der Aufrufer an).
+* **Ausgewiesen:** `ohne_konzession_nicht_zulaessig`, `nicht_gewerblich_kein_bankgeschaeft`, `vorsorgekasse_fassungen_verschieden`, `andere_geschaefte_gleich`, `vorsorgekasse_ab_2028` und `egeld_wie_kartenzahlung` entfalten die Definitionen `lage`, `imKatalog` und `eGeldBerechtigt`.
 
 **Annahmen:** Beträge in Euro (Schwelle als Ganzzahl). Wer „gewerblich“ handelt, sagt der Aufrufer (§ 1 Abs 1 Satz 2). Der Katalog umfasst im Modell die Z 1 bis 13a, 15 bis 18, 21
 und 22; die Z 7 und 18 haben Unterfälle, die das Modell nicht trennt.
@@ -75,6 +77,7 @@ und 22; die Z 7 und 18 haben Unterfälle, die das Modell nicht trennt.
 
 * Die Unterfälle der Z 7 (lit a bis f), der Z 7a und der Z 18 (lit a bis d), die Ausnahme der Unternehmen nach § 3 Abs 2 WAG 2018 (Satz nach Z 22), § 1 Abs 2 (Finanzinstitute) und Abs 3
   außer den Zahlungsdiensten und dem E-Geld (Wechselstubengeschäft, Safes, Kryptowerte).
+* Berechtigungen zum Betrieb von Bankgeschäften ohne Konzession nach § 4 Abs 1 auf Grund „besonderer bundesgesetzlicher Regelungen“ oder § 103 Z 5 BWG (§ 1 Abs 1 Satz 1): `Lage.konzessionFehlt` heißt nur, dass im Konzessionsumfang des Aufrufers die Konzession fehlt.
 * Die Konzessionsvoraussetzungen (§ 5), das Verfahren (§ 4 Abs 3 ff), Bedingungen und Auflagen, das Erlöschen der Konzession (§ 7), die Strafen (§ 98) und die
   Ausnahme nach § 4 Abs 1b bis 1d.
 * Die ZaDiG-Seite der Berechtigung (siehe `ZaDiG.NichtAutorisiert`) und das Basiskonto (siehe `VZKG.Basiskonto`).
@@ -185,7 +188,8 @@ def eGeldBerechtigt (umfang : List Bankgeschaeft) : Bool :=
 def schwelleMilliardenEuro : Nat := 30000000000
 
 /-- Antragspflicht auf Konzessionierung als Kreditinstitut nach § 4 Abs 1a BWG: Der Zwölfmonatsdurchschnitt der Vermögenswerte des Unternehmens (Z 1) oder
-    der Gesamtwert der Gruppe (Z 2) erreicht 30 Milliarden Euro oder überschreitet sie (in Euro). Das Modell beurteilt nur die Zahlen. -/
+    der Gesamtwert der Gruppe (Z 2) erreicht 30 Milliarden Euro oder überschreitet sie (in Euro). Das Modell beurteilt nur die Zahlen. Die Gruppenzahl `gruppeEuro` ist der Gesamtwert der konsolidierten Bilanzsumme der in der Union niedergelassenen
+    Unternehmen der Gruppe, die einzeln unter 30 Milliarden Euro liegen und Eigenhandel oder Übernahme und Platzierung von Finanzinstrumenten betreiben; diese Eingrenzung prüft das Modell nicht. -/
 def antragspflicht (unternehmenEuro gruppeEuro : Nat) : Bool :=
   decide (schwelleMilliardenEuro ≤ unternehmenEuro) || decide (schwelleMilliardenEuro ≤ gruppeEuro)
 

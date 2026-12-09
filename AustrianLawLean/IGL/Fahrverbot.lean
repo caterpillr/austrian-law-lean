@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Zwei Schwellen für PM 10 (`zusatzmassnahmen_pm10`):** Beim PM-10-Tagesmittelwert gilt für zusätzliche Maßnahmen die Zahl 35 (nicht die 25 der Anlage 1a ab 2010); siehe `IGL.Grenzwerte.pm10_zulaessige_tage`. Der Wortlaut des § 16 Abs 1 verweist zwar für die Überschreitung auf die Anlage 1a, nennt aber ausdrücklich „mehr als 35“.
 * **Ohne Prognose keine Pflicht (`ohne_prognose_keine_pflicht`):** Zusätzliche Maßnahmen setzen voraus, dass trotz der Maßnahmen nach §§ 13 bis 15 weitere Überschreitungen zu erwarten sind (Prognose, Eingabe).
 * **Andere Schadstoffe (`andere_schadstoffe_150_prozent`):** Mehr als 50 v.H. über dem Grenzwert, also mehr als das Eineinhalbfache, in mehr als einem Beurteilungszeitraum; per Kreuzmultiplikation `3 · g < 2 · m`.
-* **Die Ausnahme dauert höchstens 36 Monate (`ausnahme_ende_beispiele`):** Das Ende liegt kalendermäßig 36 Monate nach der Erteilung (mit Klemmregel am Monatsende, z. B. Erteilung am 29. 2. 2028: 28. 2. 2031).
+* **Die Ausnahme dauert höchstens 36 Monate (`ausnahme_ende_beispiele`):** Das Ende liegt kalendermäßig 36 Monate nach der Erteilung (mit Klemmregel am Monatsende, z. B. Erteilung am 29. 2. 2028: 28. 2. 2031). „Höchstens“ steht im Wortlaut nur für Fahrzeuge nach Abs 2 Z 3; für Z 4 (Euroklasse 1 und höher) ist die Ausnahme „für jeweils 36 Monate ab Erteilung … zu gewähren“, für Euroklasse 0 gilt eine feste Frist ab Inkrafttreten (nicht modelliert).
 
 **Annahmen:** (1) Die Messwerte sind ganze µg/m³ ohne Anwendung der Rundungsregel der Anlage 6 (Eingabe nach Anlage 6; die Stufe „um mehr als 10“ ist `Grenzwert.no2Jmw.wert + 10 < Messwert`). (2) Die Prognose und die Zuordnung eines Fahrzeugs zu einer Gruppe des § 14 Abs 2 (z. B. „Haupttätigkeit“, „Einzelfall geprüft“) sind Eingaben. (3) „Ab Erteilung der Ausnahme“ ist der Tag der Erteilung (Eingabe), 36 Monate kalendermäßig, ohne Verschiebung auf einen Werktag (das Gesetz ordnet nichts an). (4) Die bis zu drei Monate dauernden Beschränkungen auf Autobahnen und Schnellstraßen rechnen ab dem Tag der Anordnung (Lesart).
 
@@ -70,6 +70,8 @@ inductive Fahrzeug where
   | landForstHaupttaetigkeit
   /-- § 14 Abs 2 Z 3: überwiegendes öffentliches Interesse im Sanierungsgebiet; `gekennzeichnet`: nach der Verordnung gekennzeichnet; `ausgeschlossen`: Die Verordnung nach § 10 schließt die Ausnahme für diese Gruppe wegen ihres Emissionsbeitrags aus. -/
   | ueberwiegendesInteresse (gekennzeichnet ausgeschlossen : Bool)
+  /-- § 14 Abs 2 Z 4: Fahrzeuge der Klassen N1 und N2 im Werkverkehr (Güterbeförderungsgesetz § 10) im Sanierungsgebiet durch Unternehmer mit höchstens 4 Lastkraftwagen; `gekennzeichnet`: nach der Verordnung nach Abs 4 gekennzeichnet (die übrigen Kriterien sind im Einzelfall zu prüfen, Eingabe). -/
+  | werkverkehrKleinunternehmen (gekennzeichnet : Bool)
   /-- § 14 Abs 2 Z 5: monovalenter Methangasantrieb, rein elektrisch oder Plug-in-Hybrid mit mindestens 50 km elektrischer Reichweite. -/
   | emobil
   /-- § 14 Abs 2 Z 6: Ärzte, Tierärzte, Bestatter, Personenbeförderung, Ladetätigkeit, Kombinierter Verkehr; Euroklasse. -/
@@ -84,7 +86,7 @@ inductive Fahrzeug where
   | unaufschiebbareLandwirtschaft
   /-- § 16 Abs 2 Z 3: mobile Hilfsdienste. -/
   | mobileHilfsdienste
-  /-- Alle anderen Fahrzeuge. -/
+  /-- Ein Fahrzeug, bei dem keines der hier aufgezählten Merkmale zutrifft (Eingabe: der Aufrufer ordnet jedes zutreffende Merkmal einzeln zu; es steht für „kein Merkmal angegeben“, nicht dafür, dass das Gesetz keine Ausnahme kennt). -/
   | sonstiges
   deriving DecidableEq, Repr
 
@@ -98,12 +100,13 @@ inductive Ausnahme where
   | verordnungMassgebend
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 2: Ausnahmen von zeitlichen und räumlichen Beschränkungen nach § 14 (nicht von Geschwindigkeitsbeschränkungen). Z 3 braucht Kennzeichnung (und darf nicht durch die Verordnung ausgeschlossen sein), Z 6 die Euroklasse 5 oder höher. Die Kategorien des § 16 Abs 2 Z 1 bis 3 gehören nicht zu § 14 Abs 2. -/
+/-- § 14 Abs 2: Ausnahmen von zeitlichen und räumlichen Beschränkungen nach § 14 (nicht von Geschwindigkeitsbeschränkungen) für ein Fahrzeug mit dem angegebenen Merkmal. Z 3 und Z 4 brauchen die Kennzeichnung (Z 3 darf nicht durch die Verordnung ausgeschlossen sein), Z 6 die Euroklasse 5 oder höher. `nichtAusgenommen` heißt nur: Dieses Merkmal begründet keine Ausnahme nach § 14 Abs 2; hat das Fahrzeug mehrere Merkmale (etwa ein Lieferwagen für verderbliche Waren im Werkverkehr), ist jedes einzeln zu prüfen. Die Merkmale des § 16 Abs 2 Z 1 bis 3 gehören nicht zu § 14 Abs 2. -/
 def ausnahme14 : Fahrzeug → Ausnahme
   | .einsatzUndOeffentlich => .ausgenommen
   | .landForstHaupttaetigkeit => .ausgenommen
   | .ueberwiegendesInteresse gekennzeichnet ausgeschlossen =>
       if gekennzeichnet && !ausgeschlossen then .ausgenommen else .nichtAusgenommen
+  | .werkverkehrKleinunternehmen gekennzeichnet => if gekennzeichnet then .ausgenommen else .nichtAusgenommen
   | .emobil => .ausgenommen
   | .berufsfahrzeug e => if 5 ≤ e then .ausgenommen else .nichtAusgenommen
   | .flugplatz => .ausgenommen
@@ -132,7 +135,7 @@ theorem zusatzmassnahmen_pm10 :
     zusatzmassnahmen 0 26 true = .nurGrundmassnahmen := by
   decide
 
-/-- Ohne Prognose weiterer Überschreitungen gibt es keine Pflicht zu zusätzlichen Maßnahmen, auch bei hohen Werten. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `zusatzmassnahmen`.) Ohne Prognose weiterer Überschreitungen gibt es keine Pflicht zu zusätzlichen Maßnahmen, auch bei hohen Werten. -/
 theorem ohne_prognose_keine_pflicht (no2 tage : Nat) :
     zusatzmassnahmen no2 tage false = .nurGrundmassnahmen := by
   simp [zusatzmassnahmen]
@@ -149,6 +152,12 @@ theorem andere_schadstoffe_150_prozent :
     zusatzmassnahmenAndere 50 76 1 true = .nurGrundmassnahmen ∧ zusatzmassnahmenAndere 50 76 2 false = .nurGrundmassnahmen := by
   decide
 
+/-- Z 4 (Werkverkehr, gekennzeichnet) ist nach § 14 ausgenommen, nach § 16 nicht kraft Gesetzes; ohne Kennzeichnung nicht ausgenommen. -/
+theorem werkverkehr_z4 :
+    ausnahme14 (.werkverkehrKleinunternehmen true) = .ausgenommen ∧ ausnahme14 (.werkverkehrKleinunternehmen false) = .nichtAusgenommen ∧
+    ausnahme16 (.werkverkehrKleinunternehmen true) = .verordnungMassgebend := by
+  decide
+
 /-- Elektrofahrzeuge sind in beiden Regelungen ausgenommen; das Berufsfahrzeug mit Euro 5 ist von der Beschränkung nach § 14 ausgenommen, vom Fahrverbot nach § 16 aber nicht kraft Gesetzes (die Verordnung des Landeshauptmanns entscheidet), mit Euro 4 gar nicht. -/
 theorem ausnahme16_enger :
     ausnahme14 .emobil = .ausgenommen ∧ ausnahme16 .emobil = .ausgenommen ∧
@@ -160,7 +169,7 @@ theorem ausnahme16_enger :
     ausnahme16 .sonstiges = .verordnungMassgebend := by
   decide
 
-/-- Die Fahrzeuge des § 14 Abs 2 Z 1 und 5 sind nach beiden Bestimmungen „jedenfalls“ ausgenommen. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `ausnahme14` und `ausnahme16`.) Die Fahrzeuge des § 14 Abs 2 Z 1 und 5 sind nach beiden Bestimmungen „jedenfalls“ ausgenommen. -/
 theorem jedenfalls_ausgenommen (f : Fahrzeug) (h : f = .einsatzUndOeffentlich ∨ f = .emobil) :
     ausnahme14 f = .ausgenommen ∧ ausnahme16 f = .ausgenommen := by
   rcases h with rfl | rfl <;> decide

@@ -94,6 +94,8 @@ den Rechtssatz RS0134239 (siehe `ESAEG.Deckung`), zur Anlegerentschädigung kein
 * **Ein Jahr zur Anmeldung (`beispiel_anmeldung`):** Wer seine Ansprüche anmelden will, hat ein Jahr ab der Kundmachung des
   Sicherungsfalls Zeit (Kundmachung 9. Dezember 2026, Ende 9. Dezember 2027 im Modell).
 
+* **Ausgewiesen:** `ausgeschlossen_nichts`, `konto_zuerst_einlagensicherung`, `vorsorgekasse_nur_bis_2027`, `vorsorgekasse_fassungen_verschieden` und `andere_dienstleistungen_gleich` entfalten die Definitionen; die Aussage steckt in der Übersetzung des Wortlauts.
+
 **Annahmen:** Beträge sind Euro in Cent, Fremdwährung ist schon umgerechnet. Die 90 vH werden auf ganze Cent abgerundet (das
 Gesetz sagt nichts zur Rundung; Lesart). Das Fristende der Anmeldefrist (ein Jahr „ab der Kundmachung“) ist der Tag gleicher Zahl
 im Folgejahr (`Grundlagen.Datum.plusJahre`); das ESAEG ordnet eine Fristregel nicht an (Lesart, keine Rechtsprechung gefunden).

@@ -21,9 +21,9 @@ ohne Bewilligung mit einer Motorpumpe Wasser aus demselben Bach auf sein Feld ge
 Lena hat 2026 im Hochwald am Hang einen Kahlhieb gemacht: 70 Meter breit und 250 Meter lang (17 500 m²). Sie will außerdem 2 000 m² Wald für eine Weide roden. Sie
 fragt, was gilt, wenn der Kahlhieb 300 Meter lang gewesen wäre, bis wann sie die Fläche wiederbewalden muss und wie lange die Frist verlängert werden kann.
 
-Im Wald sammelt Paul an einem Tag drei Kilogramm Pilze für sich, und die Wanderin Mira will auf einer freien Waldfläche zelten.
+Im Wald eines fremden Eigentümers sammelt Paul an einem Tag drei Kilogramm Pilze für sich, und die Wanderin Mira will auf einer freien Waldfläche zelten.
 
-Lena will auf ihrer Wiese 150 Meter von der Donau (Oberösterreich, Grünland) einen Lagerplatz von 12 m² befestigen.
+Lena will auf ihrer Wiese 150 Meter von der Donau (Oberösterreich, Grünland, außerhalb einer geschlossenen Ortschaft und ohne Bebauungsplan) einen Lagerplatz von 12 m² befestigen (versiegeln).
 
 Muss Lena rechtzeitig die Wiederverleihung beantragen? Was droht Paul? Was kostet die Rodung? Darf Mira zelten? Muss Lena für den Lagerplatz zur Behörde?
 
@@ -35,7 +35,7 @@ Muss Lena rechtzeitig die Wiederverleihung beantragen? Was droht Paul? Was koste
 * **Pauls Pumpe (`paul_pumpe`):** Mit einer Pumpanlage ist die Benutzung kein Gemeingebrauch, sondern bewilligungspflichtig (§ 8 Abs 1, § 9 Abs 1 WRG). Ohne Bewilligung
   drohen nach § 137 Abs 2 bis 14 530 Euro und bis zu vier Wochen Ersatzfreiheitsstrafe; bei erheblicher Schädigung des Wasserhaushalts nach Abs 3 bis 36 340 Euro und sechs Wochen.
 * **Der Kahlhieb (`lena_kahlhieb`):** Bei einer Breite über 50 Metern ist ein Großkahlhieb erst über 2 ha (20 000 m²) gegeben: 17 500 m² sind keiner, 21 000 m²
-  (300 Meter lang) wären einer, im Hochwald verboten, es sei denn mit Ausnahmebewilligung (§ 82 Abs 2 und 3 ForstG).
+  (300 Meter lang) wären einer, im Hochwald verboten, es sei denn mit Ausnahmebewilligung (§ 82 Abs 2 und 3 ForstG). Dass der Kahlhieb kein Großkahlhieb ist, heißt nicht, dass er erlaubt ist: Kahlhiebe am Hang können nach § 82 Abs 1 lit a verboten sein (Abschwemmung, Produktionskraft; nicht modelliert).
 * **Wiederbewaldung (`lena_wiederbewaldung`):** Fristende ist das Ende des fünften dem Entstehen folgenden Kalenderjahrs (2031, im Modell angenommen); 2032 ist zu spät. Verlängerung
   wegen Notlage um höchstens zwei Jahre, bei großflächigem Schaden um höchstens fünf (§ 13 Abs 5 und 6).
 * **Die Rodung (`lena_rodung`):** Besteht kein besonderes öffentliches Interesse an der Erhaltung des Waldes, ist die Bewilligung nach § 17 Abs 2 möglich; bei einer unbefristeten Rodung ist
@@ -44,7 +44,7 @@ Muss Lena rechtzeitig die Wiederverleihung beantragen? Was droht Paul? Was koste
 * **Pilze und Zelten (`wald_besucher`):** Drei Kilogramm Pilze pro Tag sind für Unbefugte über der Grenze von zwei Kilogramm (bis zu 150 Euro, § 174 Abs 3 lit b Z 2); Zelten braucht die Zustimmung
   des Waldeigentümers (§ 33 Abs 3), das Betreten nicht.
 * **Naturschutz (`lena_lagerplatz`):** 150 Meter von der Donau liegen im Fließgewässeruferschutzbereich (200 Meter), 250 Meter nicht; die Versiegelung von mehr als 5 m² ist dort im Grünland
-  bewilligungspflichtig (§ 10 Abs 2 Oö. NSchG 2001). Ohne Bewilligung droht 1 000 bis 35 000 Euro statt 600 bis 10 000 Euro (§ 56 Abs 3 Z 1, Abs 2 Z 1).
+  bewilligungspflichtig, wenn nicht die Ausnahme der Ortslage greift (§ 10 Abs 2 Oö. NSchG 2001; hier angenommen: außerhalb einer geschlossenen Ortschaft und ohne Bebauungsplan). Ohne Bewilligung droht 1 000 bis 35 000 Euro statt 600 bis 10 000 Euro (§ 56 Abs 3 Z 1, Abs 2 Z 1).
 
 ## Verwendete Normen
 
@@ -53,7 +53,7 @@ Forstgesetz 1975 § 13 (`NOR40029310`), § 17 (`NOR40029313`), § 18 (`NOR400894
 
 ## Nicht modelliert
 
-* Die Verjährung der Strafbarkeit von Paul (Frist und Verfolgungshandlungen), die Strafbemessung im Rahmen, die Verbindung mit der Jagd (Wildschäden im jungen Bestand), der Fischerei (Fischereirecht am Bach) und der Bauordnung (Lagerplatz).
+* Die Verjährung der Strafbarkeit von Paul (Frist und Verfolgungshandlungen; `WRG.Strafen.verfolgungsverjaehrt` rechnet sie), die Strafbemessung im Rahmen, die Verbindung mit der Jagd (Wildschäden im jungen Bestand), der Fischerei (Fischereirecht am Bach) und der Bauordnung (Lagerplatz).
 * Ob Lenas Bewilligung eine Bewilligung des Landeshauptmanns oder der Bezirksverwaltungsbehörde ist, die Zuständigkeit der Behörden und das Verfahren.
 
 Keine Rechtsauskunft. Siehe README.
@@ -120,11 +120,11 @@ theorem wald_besucher :
   decide
 
 /-- Teil 7 (der Lagerplatz in Oberösterreich): 150 m von der Donau liegen im Schutzbereich (bis 200 m), 250 m nicht. Die Versiegelung von 12 m² im Grünland im Schutzbereich ist bewilligungspflichtig
-    (mehr als 5 m²); ohne Bewilligung 1 000 bis 35 000 Euro, abseits der Ufer 600 bis 10 000 Euro. -/
+    (mehr als 5 m²), außerhalb einer geschlossenen Ortschaft ohne Bebauungsplan (angenommen); ohne Bewilligung 1 000 bis 35 000 Euro, abseits der Ufer 600 bis 10 000 Euro. -/
 theorem lena_lagerplatz :
     AustrianLawLean.Naturschutz.Tabelle.ooeImSchutzbereich .donauInnSalzach false 150 = true ∧
     AustrianLawLean.Naturschutz.Tabelle.ooeImSchutzbereich .donauInnSalzach false 250 = false ∧
-    AustrianLawLean.Naturschutz.Tabelle.ooeVersiegelungBewilligungspflichtig true true 12 = true ∧
+    AustrianLawLean.Naturschutz.Tabelle.ooeVersiegelungBewilligungspflichtig true true false 12 = true ∧
     AustrianLawLean.Naturschutz.Tabelle.ooeStrafrahmenOhneBewilligung .fliessgewaesserufer = ⟨100000, 3500000⟩ ∧
     AustrianLawLean.Naturschutz.Tabelle.ooeStrafrahmenOhneBewilligung .sonst = ⟨60000, 1000000⟩ := by
   decide

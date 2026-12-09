@@ -98,11 +98,14 @@ Abgefragt: `ris.py judikatur "ESAEG §13" --gericht Justiz --text` (0 Treffer) u
   Verbindlichkeiten vermindern die gedeckte Einlage nur, wenn das Institut den Einleger vor Vertragsabschluss
   informiert hat.
 * **Zeitlich begrenzte Deckung bis 500 000 Euro (`zeitlich_begrenzt_nie_ueber_500000`,
-  `beispiel_wohnungsverkauf`):** Wer eine Wohnung um 350 000 Euro verkauft hat und den Kaufpreis höchstens zwölf
+  `beispiel_wohnungsverkauf`):** Wer eine privat genutzte Wohnung um 350 000 Euro verkauft hat und den Kaufpreis höchstens zwölf
   Monate vor dem Sicherungsfall auf dem Konto hat, hat 350 000 Euro gedeckt; danach nur noch 100 000 Euro
   (`beispiel_wohnungsverkauf_zu_spaet`).
 * **Zinsen (`erstattung_le_grenze`, `erstattung_le_grenze_ohne_sonder`):** Aufgelaufene, noch nicht gutgeschriebene Zinsen werden nur erstattet, soweit
   die Auszahlungssumme 100 000 Euro (in Fällen des § 12: 500 000 Euro) nicht übersteigt.
+
+* **Ausgewiesen:** `gemeinschaftskonto_gleiche_teile`, `gemeinschaftskonto_regelung`, `aufrechnung_ohne_information_wirkungslos`, `aufrechnung_mit_information`,
+  `nicht_erstattungsfaehig_zaehlt_nicht`, `erstattungsfaehiges_konto_zaehlt` und `zu_spaet_nur_grundregel` entfalten die Definitionen; die Aussage steckt in der Übersetzung des Wortlauts.
 
 **Annahmen:** Beträge sind Euro in Cent, Fremdwährung ist schon zum Devisenmittelkurs des Stichtags (§ 13 Abs 2)
 umgerechnet. Die Aufteilung gleicher Teile bei Gemeinschaftskonten rundet auf ganze Cent ab (das Gesetz sagt nichts zu
@@ -240,7 +243,7 @@ theorem beispiel_aufteilen :
   decide
 
 /-- Ohne die Information vor Vertragsabschluss ändert eine fällige aufrechenbare Verbindlichkeit die gedeckte Einlage
-    nicht (§ 11 Abs 4: nur nach Information gelten die Einlagen als nicht gedeckt). -/
+    nicht (§ 11 Abs 4: nur nach Information gelten die Einlagen als nicht gedeckt); ausgewiesen: Der Satz entfaltet `zaehlendCent`. -/
 theorem aufrechnung_ohne_information_wirkungslos (e v : Nat) :
     zaehlendCent e v false = e := by
   unfold zaehlendCent aufrechnungCent
@@ -259,7 +262,7 @@ theorem aufrechnung_nie_mehr (e v : Nat) (i : Bool) : zaehlendCent e v i ≤ e :
 
 /-! ## Gemeinschaftskonto und Gesellschaftskonto -/
 
-/-- Ohne schriftliche Aufteilung entfällt auf jeden Einleger ein gleicher Teil (§ 11 Abs 1 Satz 2). -/
+/-- Ohne schriftliche Aufteilung entfällt auf jeden Einleger ein gleicher Teil (§ 11 Abs 1 Satz 2); ausgewiesen: Der Satz entfaltet `gemeinschaftsanteilCent`. -/
 theorem gemeinschaftskonto_gleiche_teile (g n : Nat) :
     gemeinschaftsanteilCent g n none = g / n := rfl
 

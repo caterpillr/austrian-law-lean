@@ -132,7 +132,7 @@ def abs3Rahmen : Abs3Tatbestand → Strafrahmen
 def aneignungPilzeStrafbar (unbefugt : Bool) (pilzeGrammProTag : Nat) (fruechteOderSamenZuErwerbszwecken : Bool) : Bool :=
   unbefugt && (decide (2000 < pilzeGrammProTag) || fruechteOderSamenZuErwerbszwecken)
 
-/-- Die drei Stufen des Abs 1 sind der Höhe nach geordnet: lit a über lit b über lit c (Geldstrafe und Freiheitsstrafe). -/
+/-- Die drei Stufen des Abs 1 sind der Höhe nach geordnet: lit a über lit b über lit c (Geldstrafe und Freiheitsstrafe; Zahlenvergleich, ausgewiesen). -/
 theorem abs1_stufen :
     stufeA.geldCent = 7270 * 100 ∧ stufeB.geldCent = 3630 * 100 ∧ stufeC.geldCent = 360 * 100 ∧
     stufeC.geldCent < stufeB.geldCent ∧ stufeB.geldCent < stufeA.geldCent ∧
@@ -141,9 +141,10 @@ theorem abs1_stufen :
 /-- Die Rodung ohne Bewilligung steht auf der obersten Stufe, die verbotene Sperre auf der mittleren (§ 174 Abs 1 lit a Z 6, lit b Z 5). -/
 theorem rodung_oberste_stufe : abs1Rahmen .rodungOhneBewilligung = stufeA ∧ abs1Rahmen .sperreEntgegenParagraph34 = stufeB := by decide
 
-/-- Jede Übertretung nach Abs 3 ist mit höchstens 3 630 Euro strafbar (Stufe lit b des Abs 1), mit höchstens zwei Wochen Freiheitsstrafe, wenn eine genannt ist. -/
-theorem abs3_hoechstens_stufe_b (t : Abs3Tatbestand) : (abs3Rahmen t).geldCent ≤ stufeB.geldCent := by
-  cases t <;> decide
+/-- Jede Übertretung nach Abs 3 ist mit höchstens 3 630 Euro strafbar (Stufe lit b des Abs 1), mit höchstens zwei Wochen Freiheitsstrafe, wenn eine genannt ist (Zahlenvergleich, ausgewiesen). -/
+theorem abs3_hoechstens_stufe_b (t : Abs3Tatbestand) :
+    (abs3Rahmen t).geldCent ≤ stufeB.geldCent ∧ ∀ w, (abs3Rahmen t).freiheitWochen = some w → w ≤ 2 := by
+  cases t <;> simp [abs3Rahmen, stufeB]
 
 /-- Alle drei Stufen des Abs 3 kommen vor: Abfall wegwerfen bis 150 Euro ohne Freiheitsstrafe, Bäume beschädigen bis 730 Euro oder eine Woche, Kennzeichnungen zerstören bis 3 630 Euro oder zwei Wochen. -/
 theorem abs3_stufen :

@@ -54,7 +54,7 @@ stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrech
 
 ## Nicht modelliert
 
-* Die Naturverjüngung (§ 13 Abs 3 und 4), die Nachbesserung (Abs 7), die Feststellung bei Waldweiderechten (Abs 9), Leitungstrassen (Abs 10), die Wiederbewaldung im Schutzwald nach § 22 Abs 3, behördliche Vorschreibungen bei Waldverwüstung (§ 16 Abs 3), wildbedingte
+* Die Naturverjüngung (§ 13 Abs 3 und 4), die Ausnahme von Abs 5 für Wälder, auf die die §§ 21, 25 Abs 1 und 27 Abs 1 Anwendung finden (Abs 5 Satz 2; die Verlängerung wegen Notlage gilt dort nicht), die Nachbesserung (Abs 7), die Feststellung bei Waldweiderechten (Abs 9), Leitungstrassen (Abs 10), die Wiederbewaldung im Schutzwald nach § 22 Abs 3, behördliche Vorschreibungen bei Waldverwüstung (§ 16 Abs 3), wildbedingte
   Verwüstungen (Abs 5), der Bericht (Abs 6 und 7), die Ausnahmen vom Kahlhiebverbot im Einzelnen (§ 82 Abs 3), der Begriff des Hochwalds und der Kahlhiebe nach lit a Z 1 bis 4 (Wertungen).
 * Strafen (siehe `ForstG.Strafen`).
 
@@ -181,7 +181,7 @@ theorem notlage_hoechstens_zwei : verlaengerungZulaessig .notlage 2 = true ∧ v
 /-- Bei großflächigem Schaden sind fünf Jahre noch zulässig, sechs nicht. -/
 theorem schaden_hoechstens_fuenf : verlaengerungZulaessig .grossflaechigerSchaden 5 = true ∧ verlaengerungZulaessig .grossflaechigerSchaden 6 = false := by decide
 
-/-- Die Höchstdauer der Verlängerung bei Notlage (zwei Jahre) ist kürzer als die bei großflächigem Schaden (fünf Jahre): Eine Verlängerung um drei Jahre ist nur bei großflächigem Schaden zulässig. -/
+/-- Die Höchstdauer der Verlängerung bei Notlage (zwei Jahre) ist kürzer als die bei großflächigem Schaden (fünf Jahre): Eine Verlängerung um drei Jahre ist nur bei großflächigem Schaden zulässig (Zahlenvergleich, ausgewiesen). -/
 theorem notlage_kuerzer : hoechstverlaengerungJahre .notlage < hoechstverlaengerungJahre .grossflaechigerSchaden := by decide
 
 /-- Der Waldzustand: ohne Bewuchs Kahlfläche, mit 29 % Überschirmung Räumde, mit 30 % bestockt (§ 1a Abs 7: „weniger als drei Zehnteln“). Nur Kahlflächen und Räumden sind wiederzubewalden (§ 13 Abs 1). Alle drei Zustände kommen vor. -/
@@ -194,11 +194,11 @@ theorem gesichert_grenzen :
     verjuengungGesichert 3 true true = true ∧ verjuengungGesichert 2 true true = false ∧
     verjuengungGesichert 3 false true = false ∧ verjuengungGesichert 3 true false = false := by decide
 
-/-- Ohne Grund liegt keine Waldverwüstung vor; ein Grund genügt; der Abfall ist ein Grund (§ 16 Abs 2). -/
+/-- Ohne Grund liegt keine Waldverwüstung vor; ein Grund genügt; der Abfall ist ein Grund (§ 16 Abs 2; Definitionssatz, ausgewiesen: entfaltet `istWaldverwuestung`). -/
 theorem verwuestung_nur_mit_grund :
     istWaldverwuestung [] = false ∧ istWaldverwuestung [.abfallAbgelagert] = true ∧ istWaldverwuestung [.rutschgefahr, .produktionskraft] = true := by decide
 
-/-- Aus der Waldverwüstung folgt, dass mindestens ein Grund vorliegt (Umkehrung). -/
+/-- Aus der Waldverwüstung folgt, dass mindestens ein Grund vorliegt (Umkehrung; Definitionssatz, ausgewiesen: entfaltet `istWaldverwuestung`). -/
 theorem verwuestung_hat_grund (gruende : List Verwuestungsgrund) (h : istWaldverwuestung gruende = true) : gruende ≠ [] := by
   intro e
   simp [istWaldverwuestung, e] at h

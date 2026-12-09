@@ -103,7 +103,7 @@ theorem berichte_pm10 :
     berichte .halbjahr false = [.jahresbericht] := by
   decide
 
-/-- Jede Überschreitung wird in mindestens einem Bericht ausgewiesen. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `berichte`.) Jede Überschreitung wird in mindestens einem Bericht ausgewiesen. -/
 theorem berichte_nicht_leer (m : Mittelwert) (j : Bool) : berichte m j ≠ [] := by
   cases m <;> cases j <;> decide
 
@@ -117,7 +117,7 @@ theorem statuserhebung_beispiele :
     statuserhebung true .keine false ⟨2027, 3, 15⟩ = .erstellenBis ⟨2027, 12, 15⟩ := by
   decide +kernel
 
-/-- Das Unterbleiben setzt alle vier Voraussetzungen voraus. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `unterbleibenMoeglich`.) Das Unterbleiben setzt alle vier Voraussetzungen voraus. -/
 theorem unterbleiben_alle_vier (a b c d : Bool) :
     unterbleibenMoeglich a b c d = true ↔ a = true ∧ b = true ∧ c = true ∧ d = true := by
   cases a <;> cases b <;> cases c <;> cases d <;> simp [unterbleibenMoeglich]

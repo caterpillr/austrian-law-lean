@@ -30,15 +30,21 @@ Nicht abgefragt. Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder.
 
 * Nur Tabelle: Pro Land eine Auswahl der Zahlen aus dem Wortlaut. Es sind keine vollständigen Genehmigungsregeln. Die Entscheidungen über die Bewilligung selbst (Interessenabwägung, Ausnahmen, Verordnungen der Landesregierung) fehlen.
 * Entfernungen sind Eingaben in ganzen Metern, Flächen in ganzen Quadratmetern; „bis zu 500 m“ wird als `≤ 500` gelesen, „mehr als 2.000 m²“ als `2000 <`. Wo die Messung in der Natur strittig ist (ab Uferlinie oder Böschungskrone), gilt die Eingabe, die der Wortlaut nennt.
-* Oö.: Die Regeln des § 9 und § 10 gelten „im Grünland“ (Eingabe); Fließgewässer außer Donau, Inn und Salzach gehören nur dazu, wenn sie in der Verordnung der Landesregierung stehen (Eingabe).
+* Oö.: Die Regeln des § 9 und § 10 gelten „im Grünland“ (Eingabe); Fließgewässer außer Donau, Inn und Salzach gehören nur dazu, wenn sie in der Verordnung der Landesregierung stehen (Eingabe). Die Bewilligungspflicht für die Versiegelung entfällt nach
+  § 10 Abs 2 „außerhalb von geschlossenen Ortschaften oder außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist“ (die Verbindung mit „oder“ ist wörtlich nicht eindeutig) und nach § 9 Abs 4 für Vorhaben, die die Verordnung für geschlossene Ortschaften
+  angibt; das Modell nimmt die Eingabe `ortslageAusnahme` (die Ausnahme der Ortslage greift) und liest „außerhalb“ als weder in einer geschlossenen Ortschaft noch in einem Gebiet mit Bebauungsplan (Lesart).
+* Salzburg: Geschützt sind nur „natürliche oder naturnahe“ stehende Gewässer; die Ausnahmen (Landschaftsschutzgebiete, Bade- und Zierteiche, Löschwasser-, Klär-, Garten-, Schwimm- und Fischteiche, Schneespeicher oder ähnliche künstlich angelegte Gewässer) und § 24a sind eine
+  Eingabe (`naturnahOhneAusnahme`). Bei Feuchtwiesen zählen Teilflächen, die nur durch schmale lineare Strukturen (Gräben, Wege, Bäche) geteilt sind, als ein Lebensraum (Flächenberechnung des Aufrufers).
 * Strafrahmen in Cent: 600 bis 10 000 Euro sind 60 000 bis 1 000 000 Cent, 1 000 bis 35 000 Euro sind 100 000 bis 3 500 000 Cent.
 
 ## Befunde
 
-* **Doppelte Strafe am Ufer (`ufer_strenger`):** Wer in Oberösterreich am Seeufer oder an der Donau ein bewilligungspflichtiges Vorhaben ohne Bewilligung ausführt, kann mit 1 000 bis 35 000 Euro bestraft werden; dieselbe Tat abseits der Ufer ist mit 600 bis 10 000 Euro bedroht. Die Mindeststrafe steigt um 400 Euro, die Höchststrafe auf das Dreieinhalbfache.
+* **Strengere Strafe am Ufer (`ufer_strenger`):** Wer in Oberösterreich am Seeufer oder an der Donau ein bewilligungspflichtiges Vorhaben ohne Bewilligung ausführt, kann mit 1 000 bis 35 000 Euro bestraft werden; dieselbe Tat abseits der Ufer ist mit 600 bis 10 000 Euro bedroht. Die Mindeststrafe steigt um 400 Euro, die Höchststrafe auf das Dreieinhalbfache.
 * **500 Meter und 501 Meter (`ooe_see_grenzen`):** Am See endet der Schutzbereich nach Wortlaut bei 500 m; 501 m landeinwärts ist nicht mehr erfasst.
-* **Tirol: Seen erst ab mehr als 2 000 m² (`tirol_grenzen`):** Ein Teich mit genau 2 000 m² Wasserfläche hat keinen 500-m-Streifen; bei Fließgewässern gilt der 5-m-Streifen ab der Böschungskrone.
-* **Salzburg: Gewässer ab 20 m², Feuchtwiesen erst über 2 000 m² (`sbg_grenzen`):** Die Untergrenzen sind unterschiedlich geschnitten: „mindestens 20 m² groß“ schließt 20 m² ein, „2.000 m² übersteigt“ schließt 2 000 m² aus.
+* **Tirol: Seen erst ab mehr als 2 000 m² (`tirol_grenzen`):** Ein Teich mit genau 2 000 m² Wasserfläche hat keinen 500-m-Streifen nach Abs 2 lit b; bei Fließgewässern nennt Abs 2 lit a den 5-m-Streifen ab der Böschungskrone. Abs 1 verlangt für Ausbaggern, Anlagen und die
+  Wasserentnahme für Stromerzeugung eine Bewilligung „im Bereich“ der Gewässer, ohne Breite (nicht modelliert).
+* **Salzburg: natürliche stehende Gewässer ab 20 m², Feuchtwiesen erst über 2 000 m² (`sbg_grenzen`):** Die Untergrenzen sind unterschiedlich geschnitten: „mindestens 20 m² groß“ schließt 20 m² ein, „2.000 m² übersteigt“ schließt 2 000 m² aus. Ein künstlich angelegter
+  Teich (zum Beispiel ein Gartenteich) ist auch ab 20 m² nicht geschützt (`kuenstlich_nie_geschuetzt`).
 
 ## Nicht modelliert
 
@@ -93,9 +99,10 @@ def ooeImSchutzbereich (g : OoeGewaesser) (inVerordnung : Bool) (abstandMeter : 
   | .donauInnSalzach => decide (abstandMeter ≤ 200)
   | .sonstigerFluss => inVerordnung && decide (abstandMeter ≤ 50)
 
-/-- § 9 Abs 2 Z 2 lit b und § 10 Abs 2 Z 2 lit c Oö. NSchG 2001: Eine Versiegelung des gewachsenen Bodens auf mehr als 5 m² ist im Grünland im Schutzbereich bewilligungspflichtig. -/
-def ooeVersiegelungBewilligungspflichtig (gruenland imSchutzbereich : Bool) (quadratmeter : Nat) : Bool :=
-  gruenland && imSchutzbereich && decide (5 < quadratmeter)
+/-- § 9 Abs 2 Z 2 lit b und § 10 Abs 2 Z 2 lit c Oö. NSchG 2001: Eine Versiegelung des gewachsenen Bodens auf mehr als 5 m² ist im Grünland im Schutzbereich bewilligungspflichtig, es sei denn, die Ausnahme der Ortslage greift
+    (`ortslageAusnahme`: geschlossene Ortschaft oder Gebiet mit rechtswirksamem Bebauungsplan nach § 10 Abs 2, Verordnung nach § 9 Abs 4; siehe Modellannahmen). -/
+def ooeVersiegelungBewilligungspflichtig (gruenland imSchutzbereich ortslageAusnahme : Bool) (quadratmeter : Nat) : Bool :=
+  gruenland && imSchutzbereich && !ortslageAusnahme && decide (5 < quadratmeter)
 
 /-- Wo ein bewilligungspflichtiges Vorhaben ohne Bewilligung ausgeführt wird (§ 56 Abs 2 und 3 Oö. NSchG 2001). -/
 inductive OoeOrt where
@@ -129,13 +136,14 @@ def tirolImStreifen (ausserhalbGeschlossenerOrtschaft : Bool) (fliessend : Bool)
   ausserhalbGeschlossenerOrtschaft &&
     (if fliessend then decide (abstandMeter ≤ 5) else decide (2000 < wasserflaecheQm) && decide (abstandMeter ≤ 500))
 
-/-- Salzburg § 24 Abs 1 lit c: Ein stehendes Gewässer ist geschützt, wenn es mindestens 20 m² groß ist. -/
-def sbgStehendesGewaesserGeschuetzt (quadratmeter : Nat) : Bool := decide (20 ≤ quadratmeter)
+/-- Salzburg § 24 Abs 1 lit c: Ein oberirdisches, natürliches oder naturnahes stehendes Gewässer ist geschützt, wenn es mindestens 20 m² groß ist und keine der Ausnahmen (aa, bb: zu Landschaftsschutzgebieten erklärte Gewässer, Bade- und Zierteiche und andere künstlich
+    angelegte Gewässer) zutrifft (`naturnahOhneAusnahme`, Eingabe; § 24a nicht modelliert). -/
+def sbgStehendesGewaesserGeschuetzt (naturnahOhneAusnahme : Bool) (quadratmeter : Nat) : Bool := naturnahOhneAusnahme && decide (20 ≤ quadratmeter)
 
-/-- Salzburg § 24 Abs 1 lit d: Feuchtwiesen sowie Trocken- und Magerstandorte sind geschützt, wenn ihre Fläche 2 000 m² übersteigt. -/
+/-- Salzburg § 24 Abs 1 lit d: Feuchtwiesen sowie Trocken- und Magerstandorte sind geschützt, wenn ihre Fläche 2 000 m² übersteigt (Teilflächen, die nur durch schmale lineare Strukturen geteilt sind, zählen als ein Lebensraum: Flächenberechnung des Aufrufers). -/
 def sbgFeuchtwieseGeschuetzt (quadratmeter : Nat) : Bool := decide (2000 < quadratmeter)
 
-/-- Jede Zeile der Tabelle gehört zu einem der drei Länder Oberösterreich, Tirol, Salzburg. -/
+/-- Jede Zeile der Tabelle gehört zu einem der drei Länder Oberösterreich, Tirol, Salzburg (Tabellensatz, ausgewiesen). -/
 theorem tabelle_nur_drei_laender : ∀ z ∈ tabelle, z.land = .oberoesterreich ∨ z.land = .tirol ∨ z.land = .salzburg := by decide
 
 /-- Oö. am See: 500 m sind im Schutzbereich, 501 m nicht; an der Donau 200 m ja und 201 m nein; ein Bach nur, wenn er in der Verordnung steht. Beide Ausgänge kommen vor. -/
@@ -145,12 +153,13 @@ theorem ooe_see_grenzen :
     ooeImSchutzbereich .sonstigerFluss true 50 = true ∧ ooeImSchutzbereich .sonstigerFluss true 51 = false ∧
     ooeImSchutzbereich .sonstigerFluss false 10 = false := by decide
 
-/-- Oö.: Versiegelung von 5 m² ist frei, 6 m² im Schutzbereich bewilligungspflichtig, außerhalb des Grünlands oder des Schutzbereichs nicht. -/
+/-- Oö.: Versiegelung von 5 m² ist frei, 6 m² im Schutzbereich bewilligungspflichtig, außerhalb des Grünlands oder des Schutzbereichs und bei Ausnahme der Ortslage nicht. -/
 theorem ooe_versiegelung_grenzen :
-    ooeVersiegelungBewilligungspflichtig true true 5 = false ∧ ooeVersiegelungBewilligungspflichtig true true 6 = true ∧
-    ooeVersiegelungBewilligungspflichtig false true 100 = false ∧ ooeVersiegelungBewilligungspflichtig true false 100 = false := by decide
+    ooeVersiegelungBewilligungspflichtig true true false 5 = false ∧ ooeVersiegelungBewilligungspflichtig true true false 6 = true ∧
+    ooeVersiegelungBewilligungspflichtig false true false 100 = false ∧ ooeVersiegelungBewilligungspflichtig true false false 100 = false ∧
+    ooeVersiegelungBewilligungspflichtig true true true 100 = false := by decide
 
-/-- Oö. § 56: Am Ufer ist der Strafrahmen strenger als sonst: höhere Mindest- und höhere Höchststrafe. Die Mindeststrafe steigt um 400 Euro. -/
+/-- Oö. § 56: Am Ufer ist der Strafrahmen strenger als sonst: höhere Mindest- und höhere Höchststrafe. Die Mindeststrafe steigt um 400 Euro (Zahlenvergleich, ausgewiesen). -/
 theorem ufer_strenger (o : OoeOrt) (h : o ≠ .sonst) :
     (ooeStrafrahmenOhneBewilligung .sonst).vonCent < (ooeStrafrahmenOhneBewilligung o).vonCent ∧
     (ooeStrafrahmenOhneBewilligung .sonst).bisCent < (ooeStrafrahmenOhneBewilligung o).bisCent := by
@@ -167,9 +176,13 @@ theorem tirol_grenzen :
     tirolImStreifen true false 2000 100 = false ∧ tirolImStreifen true false 2001 500 = true ∧
     tirolImStreifen true false 2001 501 = false ∧ tirolImStreifen false true 0 1 = false := by decide
 
-/-- Salzburg: 19 m² sind kein geschütztes stehendes Gewässer, 20 m² schon; eine Feuchtwiese mit 2 000 m² nicht, mit 2 001 m² schon. -/
+/-- Salzburg: 19 m² sind kein geschütztes stehendes Gewässer, 20 m² schon (natürlich oder naturnah); eine Feuchtwiese mit 2 000 m² nicht, mit 2 001 m² schon. -/
 theorem sbg_grenzen :
-    sbgStehendesGewaesserGeschuetzt 19 = false ∧ sbgStehendesGewaesserGeschuetzt 20 = true ∧
+    sbgStehendesGewaesserGeschuetzt true 19 = false ∧ sbgStehendesGewaesserGeschuetzt true 20 = true ∧
     sbgFeuchtwieseGeschuetzt 2000 = false ∧ sbgFeuchtwieseGeschuetzt 2001 = true := by decide
+
+/-- Ein künstlich angelegtes Gewässer (Ausnahme bb, etwa ein Gartenteich) ist nie geschützt, wie groß es auch ist (§ 24 Abs 1 lit c; Definitionssatz, ausgewiesen: entfaltet `sbgStehendesGewaesserGeschuetzt`). -/
+theorem kuenstlich_nie_geschuetzt (quadratmeter : Nat) : sbgStehendesGewaesserGeschuetzt false quadratmeter = false := by
+  simp [sbgStehendesGewaesserGeschuetzt]
 
 end AustrianLawLean.Naturschutz.Tabelle

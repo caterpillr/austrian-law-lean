@@ -140,7 +140,7 @@ inductive DauernderGrund where
 
 /-- Eine Sperre. -/
 inductive Sperre where
-  /-- Befristete Sperre mit Grund, Beginn und Ende (§ 34 Abs 2). -/
+  /-- Befristete Sperre mit Grund, Beginn und Ende (§ 34 Abs 2). `ende` ist der Tag, an dem die Sperre aufgehoben wird (erster Tag ohne Sperre); eine Sperre vom 1. 3. bis zum 30. 6. einschließlich hat `ende = 1. 7.` und dauert genau vier Monate. -/
   | befristet (grund : BefristeterGrund) (beginn ende : Datum)
   /-- Dauernde Sperre mit Grund, gesperrter Fläche und Gesamtwaldfläche des Eigentümers, beides in Quadratmetern (§ 34 Abs 3). -/
   | dauernd (grund : DauernderGrund) (flaecheM2 gesamtwaldflaecheM2 : Nat)
@@ -190,12 +190,13 @@ theorem aufforstung_bis_drei_meter :
     beurteile .betretenUndAufenthalt ⟨false, false, none, true⟩ false = .gesperrt ∧
     beurteile .betretenUndAufenthalt ⟨true, false, none, false⟩ false = .verbotenNachAbs2 := by decide
 
-/-- Eine Fläche, die nach Abs 2 verboten ist, ist es für jede Benutzung (Modellannahme „Abs 2 geht vor“), auch mit Zustimmung. -/
+/-- Eine Fläche, die nach Abs 2 verboten ist, ist es für jede Benutzung (Modellannahme „Abs 2 geht vor“), auch mit Zustimmung (Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
 theorem abs2_geht_vor (n : Nutzung) (f : Waldflaeche) (z : Bool) (h : verbotenNachAbs2 f = true) : beurteile n f z = .verbotenNachAbs2 := by
   unfold beurteile
   simp [h]
 
-/-- Eine befristete Sperre bis zu vier Monaten braucht keine Bewilligung, darüber schon (§ 34 Abs 4): 1. 3. bis 30. 6. ist genau vier Monate (Beginn plus vier Monate = 1. 7., Ende davor), bis 2. 7. darüber. Beide Ausgänge kommen vor. -/
+/-- Eine befristete Sperre bis zu vier Monaten braucht keine Bewilligung, darüber schon (§ 34 Abs 4): Beginn 1. 3., Ende (erster Tag ohne Sperre) 1. 7., also die Sperre vom 1. 3. bis zum 30. 6. einschließlich, ist genau vier Monate (Beginn plus vier Monate = 1. 7., das Ende
+    nicht danach); Ende 2. 7. (Sperre bis 1. 7. einschließlich) ist darüber. Beide Ausgänge kommen vor. -/
 theorem sperre_grenzen :
     beurteileSperre (.befristet .windwurf ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩) = .zulaessigOhneBewilligung ∧
     beurteileSperre (.befristet .windwurf ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩) = .bewilligungErforderlich ∧
@@ -222,7 +223,7 @@ theorem eigengebrauch_mono (s1 s2 g : Nat) (h : s1 ≤ s2) (e : eigengebrauchZul
   · simp only [hg, ite_false, Bool.and_eq_true, decide_eq_true_eq] at *
     omega
 
-/-- Beispiele zur Dauer: Eine Sperre vom 1. 3. 2027 bis 2. 7. oder bis 15. 8. 2027 übersteigt vier Monate, bis 1. 6. 2027 nicht. Beide Ausgänge kommen vor. -/
+/-- Beispiele zur Dauer (`ende` ist der erste Tag ohne Sperre): Eine Sperre ab 1. 3. 2027 mit Ende 2. 7. oder 15. 8. 2027 übersteigt vier Monate, mit Ende 1. 6. 2027 nicht. Beide Ausgänge kommen vor. -/
 theorem befristet_bewilligung_beispiele :
     befristetBewilligungspflichtig ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = true ∧ befristetBewilligungspflichtig ⟨2027, 3, 1⟩ ⟨2027, 8, 15⟩ = true ∧
     befristetBewilligungspflichtig ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = false := by decide

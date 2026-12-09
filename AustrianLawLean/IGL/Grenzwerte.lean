@@ -31,7 +31,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `.
 
 ## Nicht modelliert
 
-* Die Anlage 2 (weitere Immissionsgrenzwerte), die Anlagen 5, 5a bis 5c (Zielwerte), 7 und 8 (AEI), der Schwefeldioxid-Sonderfall der Fußnote *) (drei Halbstundenmittelwerte pro Tag bis 350 µg/m³, höchstens 48 im Kalenderjahr), die Toleranzmarge der Fußnote **) für Stickstoffdioxid (seit 2012 entfallen), Kennwerte wie Winter- und Perzentilwerte, die Verordnungsermächtigung des § 3 Abs 5, das Messkonzept (§ 4) und die Messstellen (§ 5).
+* Die Anlage 2 (weitere Immissionsgrenzwerte), die Anlagen 5, 5a bis 5c (Zielwerte), 7 und 8 (AEI), der Schwefeldioxid-Sonderfall der Fußnote *) (drei Halbstundenmittelwerte pro Tag bis 350 µg/m³, höchstens 48 im Kalenderjahr), die Toleranzmarge der Fußnote **) für Stickstoffdioxid (Wortlaut: 5 µg/m³ „gleich bleibend ab 1. Jänner 2010“, Entfall nur „gegebenenfalls … mit Verordnung“ nach einer Evaluierung 2012; eine Entfalls-Verordnung wurde im RIS nicht gefunden; das Modell rechnet ohne Toleranzmarge mit 30 µg/m³), die Grenzwerte für Arsen, Kadmium, Nickel und Benzo(a)pyren (Anlage 1a, ng/m³), Kennwerte wie Winter- und Perzentilwerte, die Verordnungsermächtigung des § 3 Abs 5, das Messkonzept (§ 4) und die Messstellen (§ 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/

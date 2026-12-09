@@ -32,14 +32,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten zehn Treffer gelesen), zu § 21: nicht abgefragt (die Zahlen stehen im Wortlaut).
+Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten zehn Treffer gelesen) und `ris.py judikatur "WRG 1959 §27 Abs2" --gericht Vwgh --text` (sechs Treffer), zu § 21: nicht abgefragt (die Zahlen stehen im Wortlaut).
 * **VwGH Ra 2024/07/0106 (9. 7. 2024), Rechtssatz L06 (Stammrechtssatz, GRS wie 2013/07/0092):** „Es bedarf keines aktiven Einschreitens der Behörde, um den in § 27 Abs. 1 lit. g WRG 1959
   dargestellten Sachverhalt zu verwirklichen. Das Wasserrecht erlischt vielmehr nach Eintritt der Tatbestandsvorrausetzungen bereits ex lege durch Fristablauf.“ Das Modell rechnet
   deshalb ohne Bescheid: `erloschenDurchUnterbrechung` gilt vom Eintritt der Voraussetzungen an (der Bescheid nach § 29 stellt es nur fest).
+* **Ebenda, Rechtssatz L03 (GRS wie Ro 2016/07/0002):** „Für das Erlöschen eines Wasserbenutzungsrechtes im Grunde des § 27 Abs. 1 lit. g WRG 1959 ist allein der Umstand maßgebend, ob sich die zur Wasserbenützung erforderlichen Anlagen schon über
+  drei Jahre in einem betriebsunfähigen Zustand befinden“. Der Maßstab ist also die Betriebsunfähigkeit der Anlage (Wegfall oder Zerstörung wesentlicher Teile), nicht jede Nichtbenutzung; bloße Nichtbenutzung einer betriebsfähigen Anlage fällt unter Abs 3.
 * **Ebenda, Rechtssatz L04 (GRS wie 2003/07/0131):** „Von einer ununterbrochenen Wasserbenutzung im Sinne des § 27 Abs 1 lit g WRG 1959 kann nur solange gesprochen werden, als die Berechtigten
   bzw. ihre Rechtsnachfolger in der Lage sind, die Wasserbenutzung in der bewilligten Weise mit Hilfe der bewilligten Anlage auszuüben“, und **L05:** „[…] die Renovierung einer betriebsunfähig
   gewordenen Wasserbenutzungsanlage [kann] nicht als deren „Nutzung“ angesehen werden“. Daraus folgt für das Modell: Die Betriebsunfähigkeit der Anlage zählt als Unterbrechung; eine
   Renovierung unterbricht die Zeit nicht (`betriebsunfaehigkeit_beispiel`, Anwendung der Rechtssätze auf die Eingabe ‚Monate der Betriebsunfähigkeit‘).
+* **VwGH Ro 2016/07/0013 (14. 12. 2017), Rechtssatz J01:** „Im WRG 1959 ist keine Bestimmung vorgesehen, nach der die gemäß § 27 Abs. 3 WRG 1959 gesetzte Frist zur Wiederaufnahme des ordnungsgemäßen Betriebs einer Anlage verlängert werden kann.
+  § 27 Abs. 2 WRG 1959 bezieht sich ausdrücklich nur auf die Möglichkeit der Verlängerung der gesetzlich bestimmten dreijährigen Erlöschensfrist nach § 27 Abs. 1 lit. g WRG 1959“. Im Modell: `fristMonate` betrifft nur lit g; die Frist nach Abs 3 ist nicht verlängerbar
+  (nicht modelliert). Der Satz nennt die Verlängerung der dreijährigen Frist, entscheidet aber nicht, ob „bis zu fünf Jahren“ die Gesamtdauer oder die Verlängerung meint.
 
 ## Modellannahmen
 
@@ -51,6 +56,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
   des Gesetzes, ob die Verschiebung gilt, wurde nicht geprüft.
 * **Ergänzung (§ 21 Abs 2):** „binnen drei Monaten ab Erlassung“ wird als Monatsfrist nach dem Muster des § 32 Abs 2 AVG gerechnet (Monat endet mit Ablauf des Tages gleicher Zahl, Klemmregel);
   ob das AVG auf diese Frist der Behörde anzuwenden ist, wurde nicht geprüft (Annahme).
+* **Eingabe `monate` (§ 27 Abs 1 lit g):** die Monate, in denen die zur Wasserbenutzung nötigen Vorrichtungen weggefallen, zerstört oder (wesentliche Teile) betriebsunfähig sind (Rechtssatz L03); wer eine betriebsfähige Anlage bloß nicht benutzt, erfüllt
+  lit g nicht (dafür § 27 Abs 3: Fristsetzung zur Wiederaufnahme, `wiederaufnahmefristZulaessig`).
 * **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ kann die Gesamtdauer der Frist oder die Verlängerung meinen. Das Modell nimmt die geltende Frist als Eingabe (`fristMonate`, 36 ohne Verlängerung);
   zu dieser Frage wurde im RIS keine Rechtsprechung gefunden (Abfrage siehe oben), sie ist als offene Rechtsfrage vermerkt.
 
@@ -59,10 +66,10 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 * **Bewässerung kürzer (`bewaesserung_kuerzer`):** Die höchste Dauer einer Bewilligung ist bei der Entnahme für Bewässerung 25, sonst 90 Jahre (§ 21 Abs 1); `befristung_bewaesserung_mono` zeigt, dass jede Frist, die für
   Bewässerung zulässig ist, auch sonst zulässig ist.
 * **Das Fenster für die Wiederverleihung (`antragszeitpunkt_drei_ausgaenge`):** Der Antrag auf Wiederverleihung ist nur im Fenster von fünf Jahren bis sechs Monaten vor Ablauf rechtzeitig;
-  `rechtzeitig_hemmt_ablauf` verbindet die Rechtzeitigkeit mit der Hemmung des Ablaufs, `verspaetet_hemmt_nicht` zeigt, dass ein verspäteter oder zu früher Antrag den Ablauf nicht hemmt (Modell: nur der rechtzeitige Antrag
-  hat die Folge des Satzes 3, der Wortlaut knüpft sie an „in diesem Fall“).
-* **Drei Jahre über (`erloschen_ueber_drei_jahre`):** Das Recht erlischt bei Unterbrechung über drei Jahre, also erst im 37. Monat (`nicht_erloschen_genau_drei_jahre`). Die Verlängerung der Frist
-  verschiebt das Erlöschen (`verlaengerung_verschiebt`).
+  `rechtzeitig_hemmt_ablauf` verbindet die Rechtzeitigkeit mit der Hemmung des Ablaufs: Nur der rechtzeitige Antrag hemmt, ein zu früher oder verspäteter nicht (Modell: Der Wortlaut des Satzes 3 knüpft die Hemmung an „in diesem Fall“);
+  `verspaetet_hemmt_nicht` ist das Beispiel zum verspäteten Antrag.
+* **Drei Jahre über (`erloschen_ueber_drei_jahre`):** Ist die Anlage (wesentliche Teile weggefallen, zerstört, betriebsunfähig) über drei Jahre nicht nutzbar, erlischt das Recht, also erst im 37. Monat (`nicht_erloschen_genau_drei_jahre`). Wer eine
+  betriebsfähige Anlage nur nicht benutzt, erfüllt § 27 Abs 1 lit g nicht. Die Verlängerung der Frist verschiebt das Erlöschen (`verlaengerung_verschiebt`).
 
 ## Nicht modelliert
 
@@ -141,8 +148,8 @@ def wiederverleihung (antrag ablauf : Datum) (oeffentlicheInteressenImWeg beacht
   else .keinAnspruchNachAbs3
 
 /-- § 27 Abs 1 lit g WRG: Das Wasserbenutzungsrecht erlischt, wenn die Unterbrechung der Wasserbenutzung wegen Wegfall oder Zerstörung der Vorrichtungen „über drei Jahre“ gedauert hat. `monate` zählt
-    die Monate der Unterbrechung, `fristMonate` ist die geltende Frist (36, bei einer Verlängerung nach Abs 2 mehr, siehe Annahmen). Erlöschen mit Eintritt der Voraussetzungen, ohne Bescheid
-    (VwGH Ra 2024/07/0106). -/
+    die Monate, in denen die Vorrichtungen weggefallen, zerstört oder betriebsunfähig sind (VwGH Ra 2024/07/0106, Rechtssatz L03: maßgebend ist der betriebsunfähige Zustand); die Nichtbenutzung einer betriebsfähigen Anlage zählt nicht
+    (dafür Abs 3). `fristMonate` ist die geltende Frist (36, bei einer Verlängerung nach Abs 2 mehr, siehe Annahmen). Erlöschen mit Eintritt der Voraussetzungen, ohne Bescheid (VwGH Ra 2024/07/0106, Rechtssatz L06). -/
 def erloschenDurchUnterbrechung (monate fristMonate : Nat) : Bool := decide (fristMonate < monate)
 
 /-- § 27 Abs 3 Satz 1 WRG: Die Frist zur Wiederaufnahme des Betriebs ist angemessen und „mindestens mit einem Jahre zu bemessen“ (hier in Monaten): zulässig ab zwölf Monaten. -/
@@ -170,10 +177,10 @@ def istBestehendesRecht : Rechtsposition → Bool
   | .grundeigentum => true
   | .rechtswidrigeWassernutzung => false
 
-/-- Die Höchstdauer bei Bewässerung ist kürzer als sonst. -/
+/-- Die Höchstdauer bei Bewässerung ist kürzer als sonst (Zahlenvergleich 25 gegen 90, ausgewiesen). -/
 theorem bewaesserung_kuerzer : hoechstdauerJahre .bewaesserung < hoechstdauerJahre .sonstiger := by decide
 
-/-- Eine Frist, die für Bewässerung zulässig ist, ist auch für jeden anderen Zweck zulässig (§ 21 Abs 1: 25 gegen 90 Jahre). -/
+/-- Eine Frist, die für Bewässerung zulässig ist, ist auch für jeden anderen Zweck zulässig (§ 21 Abs 1: 25 gegen 90 Jahre; Zahlenvergleich, ausgewiesen). -/
 theorem befristung_bewaesserung_mono (jahre : Nat) (h : befristungZulaessig .bewaesserung jahre = true) :
     befristungZulaessig .sonstiger jahre = true := by
   unfold befristungZulaessig hoechstdauerJahre at *
@@ -185,7 +192,7 @@ theorem befristung_grenzen :
     befristungZulaessig .bewaesserung 25 = true ∧ befristungZulaessig .bewaesserung 26 = false ∧
     befristungZulaessig .sonstiger 90 = true ∧ befristungZulaessig .sonstiger 91 = false := by decide
 
-/-- Ohne Bestimmung der Bewilligungsdauer gilt die Höchstdauer (§ 21 Abs 2 Satz 3). -/
+/-- Ohne Bestimmung der Bewilligungsdauer gilt die Höchstdauer (§ 21 Abs 2 Satz 3; Definitionssatz, ausgewiesen: entfaltet `geltendeDauerJahre`). -/
 theorem ohne_bestimmung_gilt_hoechstdauer (z : Zweck) : geltendeDauerJahre z none = hoechstdauerJahre z := rfl
 
 /-- Beispiele zum Fenster des § 21 Abs 3: Bewilligung bis 31. 12. 2040. Antrag am 31. 12. 2035 (genau fünf Jahre vorher): rechtzeitig; am 30. 12. 2035: zu früh; am 30. 6. 2040 (sechs Monate vorher):
@@ -196,7 +203,7 @@ theorem antragszeitpunkt_drei_ausgaenge :
     antragszeitpunkt ⟨2040, 6, 30⟩ ⟨2040, 12, 31⟩ = .rechtzeitig ∧
     antragszeitpunkt ⟨2040, 7, 1⟩ ⟨2040, 12, 31⟩ = .verspaetet := by decide
 
-/-- Nur ein rechtzeitiger Antrag hemmt den Ablauf (§ 21 Abs 3 Satz 3, „in diesem Fall“). -/
+/-- Nur ein rechtzeitiger Antrag hemmt den Ablauf (§ 21 Abs 3 Satz 3, „in diesem Fall“; Definitionssatz, ausgewiesen: entfaltet `ablaufGehemmt`). -/
 theorem rechtzeitig_hemmt_ablauf (antrag ablauf : Datum) :
     ablaufGehemmt antrag ablauf = true ↔ antragszeitpunkt antrag ablauf = .rechtzeitig := by
   unfold ablaufGehemmt
@@ -205,7 +212,7 @@ theorem rechtzeitig_hemmt_ablauf (antrag ablauf : Datum) :
 /-- Ein verspäteter Antrag hemmt den Ablauf nicht (Beispiel: Antrag am 1. 7. 2040 bei Ablauf 31. 12. 2040). -/
 theorem verspaetet_hemmt_nicht : ablaufGehemmt ⟨2040, 7, 1⟩ ⟨2040, 12, 31⟩ = false := by decide
 
-/-- Der Anspruch auf Wiederverleihung setzt den rechtzeitigen Antrag voraus (§ 21 Abs 3 Satz 2: „Wird das Ansuchen rechtzeitig gestellt“). -/
+/-- Der Anspruch auf Wiederverleihung setzt den rechtzeitigen Antrag voraus (§ 21 Abs 3 Satz 2: „Wird das Ansuchen rechtzeitig gestellt“; Definitionssatz, ausgewiesen: entfaltet `wiederverleihung`). -/
 theorem anspruch_nur_bei_rechtzeitigem_antrag (antrag ablauf : Datum) (i s : Bool)
     (h : wiederverleihung antrag ablauf i s = .anspruch) : antragszeitpunkt antrag ablauf = .rechtzeitig := by
   unfold wiederverleihung at h
@@ -233,7 +240,7 @@ theorem verlaengerung_verschiebt (monate f1 f2 : Nat) (h : f1 ≤ f2) (e : erlos
   simp only [decide_eq_true_eq] at *
   omega
 
-/-- Die Betriebsunfähigkeit zählt als Unterbrechung, eine Renovierung nicht als Nutzung (VwGH Ra 2024/07/0106, Rechtssätze L04 und L05, Anwendung auf die Eingabe): Ist die Anlage
+/-- Die Betriebsunfähigkeit zählt als Unterbrechung, eine Renovierung nicht als Nutzung (VwGH Ra 2024/07/0106, Rechtssätze L03 bis L05, Anwendung auf die Eingabe `monate`; Zahlenbeispiel, ausgewiesen): Ist die Anlage
     38 Monate betriebsunfähig (auch wenn sie renoviert wird), ist das Recht erloschen. -/
 theorem betriebsunfaehigkeit_beispiel : erloschenDurchUnterbrechung 38 36 = true := by decide
 

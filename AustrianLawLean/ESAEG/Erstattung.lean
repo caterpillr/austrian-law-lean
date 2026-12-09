@@ -85,6 +85,8 @@ OGH 11 Os 74/22z, RS0134239, siehe `ESAEG.Deckung`). Zu den Fristen und zum Aufs
   identifiziert wurde, bleibt erstattungsfähig, wenn die Identifizierung binnen zwölf Monaten nach dem
   Sicherungsfall nachgeholt wird.
 
+* **Ausgewiesen:** `ohne_grund_sieben_arbeitstage`, `aussetzung_hat_vorrang`, `drei_monate_ende`, `antrag_nur_bei_paragraph12`, `sicherungsfall_nur_mit_anlass` und `erlischt_nur_ohne_mitgliedschaft` entfalten die Definitionen; die Vorrangordnung Aussetzung vor Aufschub ist eine Lesart des Modells.
+
 **Annahmen:** „Arbeitstag“ ist im ESAEG nicht erklärt; das Modell rechnet Montag bis Freitag ohne gesetzliche
 Feiertage (Liste vom Aufrufer), Samstag zählt nicht (Lesart, keine Rechtsprechung gefunden). Die Zwölfmonatsfristen
 enden am Tag gleicher Zahl (`Grundlagen.Datum.plusMonate`, Klemmregel); die Dreimonatsfrist ebenso. Mehrere
@@ -255,11 +257,11 @@ def einlagenberechtigung (sitzInOesterreich : Bool) (m : Mitgliedschaft) : Einla
 
 /-! ## Sätze -/
 
-/-- Ohne Aussetzung und ohne Aufschubgrund gilt die Frist von sieben Arbeitstagen (§ 13 Abs 1). -/
+/-- Ohne Aussetzung und ohne Aufschubgrund gilt die Frist von sieben Arbeitstagen (§ 13 Abs 1); ausgewiesen: Der Satz entfaltet `auszahlungsfrist`. -/
 theorem ohne_grund_sieben_arbeitstage (f : List Datum) (d : Datum) :
     auszahlungsfrist f d false none = .binnenArbeitstagen (plusArbeitstage f 7 d) := rfl
 
-/-- Die Aussetzung (§ 14 Abs 3) geht jedem Aufschubgrund vor. -/
+/-- Die Aussetzung (§ 14 Abs 3) geht jedem Aufschubgrund vor (Lesart des Modells: Abs 3 sagt „ist auszusetzen“, Abs 2 nur „kann aufgeschoben werden“); ausgewiesen: Der Satz entfaltet die erste Zeile von `auszahlungsfrist`. -/
 theorem aussetzung_hat_vorrang (f : List Datum) (d : Datum) (g : Option Aufschubgrund) :
     auszahlungsfrist f d true g = .ausgesetzt := rfl
 

@@ -221,7 +221,7 @@ theorem duenger_mono (f : Flaeche) (m1 m2 w : Nat) (h : m1 ≤ m2) (e : duengerE
 theorem hochwasserabfluss_beispiele :
     imHochwasserabflussgebiet 30 = true ∧ imHochwasserabflussgebiet 10 = true ∧ imHochwasserabflussgebiet 100 = false := by decide
 
-/-- Was schon bei einem häufigeren Hochwasser überflutet wird, liegt im Hochwasserabflussgebiet, wenn der Ort bei einem seltenen schon darin liegt (`≤` ist monoton): Aus `a ≤ b` und `b ≤ 30` folgt `a ≤ 30`. -/
+/-- Was schon bei einem häufigeren Hochwasser überflutet wird, liegt im Hochwasserabflussgebiet, wenn der Ort bei einem seltenen schon darin liegt (`≤` ist monoton): Aus `a ≤ b` und `b ≤ 30` folgt `a ≤ 30` (Transitivität von `≤`, ausgewiesen). -/
 theorem hochwasserabfluss_monoton (a b : Nat) (h : a ≤ b) (hb : imHochwasserabflussgebiet b = true) : imHochwasserabflussgebiet a = true := by
   unfold imHochwasserabflussgebiet at *
   simp only [decide_eq_true_eq] at *
@@ -245,7 +245,7 @@ theorem befreiungen_abs2 :
 theorem entwaesserung_grenzen :
     entwaesserung 30000 false = .keineBewilligungNachParagraph40 ∧ entwaesserung 30001 false = .bewilligungspflichtig := by decide
 
-/-- Bei zu befürchtender nachteiliger Beeinflussung ist jede Entwässerungsanlage bewilligungspflichtig, auch eine kleine (§ 40 Abs 1). -/
+/-- Bei zu befürchtender nachteiliger Beeinflussung ist jede Entwässerungsanlage bewilligungspflichtig, auch eine kleine (§ 40 Abs 1; Definitionssatz, ausgewiesen: entfaltet `entwaesserung`). -/
 theorem nachteil_macht_pflichtig (flaeche : Nat) : entwaesserung flaeche true = .bewilligungspflichtig := by
   unfold entwaesserung
   simp

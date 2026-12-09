@@ -112,12 +112,12 @@ def pfandCent (anzahl : Nat) : Nat := pfandJeVerpackungCent * anzahl
 /-- Die Auszahlung bei Rückgabe von `anzahl` restentleerten bepfandeten Verpackungen in Cent (§ 5 Abs 1 PfandV). -/
 def auszahlungCent (anzahl : Nat) : Nat := pfandJeVerpackungCent * anzahl
 
-/-- Das Pfand ist linear in der Zahl der Verpackungen: zwei Käufe kosten so viel Pfand wie ein Kauf mit der Summe. -/
+/-- (Definitionssatz, ausgewiesen: Distributivgesetz.) Das Pfand ist linear in der Zahl der Verpackungen: zwei Käufe kosten so viel Pfand wie ein Kauf mit der Summe. -/
 theorem pfand_linear (a b : Nat) : pfandCent (a + b) = pfandCent a + pfandCent b := by
   unfold pfandCent
   exact Nat.mul_add _ _ _
 
-/-- Die Auszahlung bei der Rückgabe ist gleich dem eingehobenen Pfand für dieselbe Zahl von Verpackungen: Wer alle zurückbringt, bekommt sein Pfand zurück. -/
+/-- (Definitionssatz, ausgewiesen: beide Beträge sind in § 4 Abs 1 und § 5 Abs 1 PfandV mit € 0,25 je Verpackung festgelegt, `pfandCent` und `auszahlungCent` definieren dasselbe.) Die Auszahlung bei der Rückgabe ist gleich dem eingehobenen Pfand für dieselbe Zahl von Verpackungen: Wer alle zurückbringt, bekommt sein Pfand zurück. -/
 theorem rueckgabe_gleich_einhebung (n : Nat) : auszahlungCent n = pfandCent n := rfl
 
 /-- Beispiele für den Pfandstatus am 11. Jänner 2027: PET-Flasche 1,5 Liter: 25 Cent; Dose 0,33 Liter: 25 Cent; Glasflasche: kein Pfand (Packstoff); Getränkekarton: kein Pfand; Mehrweg: kein Pfand (nicht Einweg);

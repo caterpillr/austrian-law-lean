@@ -77,8 +77,8 @@ theorem kumulierung_unter_viertel :
 
 /-- Frage 3: Antrag am 31. 8. 2027, Spalte 2: sechs Monate (29. 2. 2028, Schaltjahr), mit Verkürzung drei Monate (30. 11. 2027). -/
 theorem entscheidungsfristen :
-    UVPG.Verfahren.entscheidungsfrist .zweiOderDrei false ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
-    UVPG.Verfahren.entscheidungsfrist .zweiOderDrei true ⟨2027, 8, 31⟩ = ⟨2027, 11, 30⟩ := by
+    UVPG.Verfahren.entscheidungsfrist .zwei false ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
+    UVPG.Verfahren.entscheidungsfrist .zwei true ⟨2027, 8, 31⟩ = ⟨2027, 11, 30⟩ := by
   decide +kernel
 
 /-- Frage 4: Sechs Wochen ab dem Antrag am 11. 1. 2027: 22. 2. 2027. -/

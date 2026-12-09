@@ -47,7 +47,8 @@ open AustrianLawLean.UVPG.Aenderung
 def entscheidungsfristMonate (s : Spalte) (kenntnisseAusAnderenVerfahren : Bool) : Nat :=
   (match s with
    | .eins => 9
-   | .zweiOderDrei => 6) - (if kenntnisseAusAnderenVerfahren then 3 else 0)
+   | .zwei => 6
+   | .drei => 6) - (if kenntnisseAusAnderenVerfahren then 3 else 0)
 
 /-- Das Ende der Entscheidungsfrist: Antragstellung plus die Monate nach § 7 Abs 2 bis 4 (kalendermäßig, ohne Verschiebung). -/
 def entscheidungsfrist (s : Spalte) (kenntnisse : Bool) (antrag : Datum) : Datum :=
@@ -79,21 +80,22 @@ def nichtigerklaerung (vorAbschluss : Bool) (genehmigt heute : Datum) : Nichtigk
 /-- Spalte 1: neun Monate, Spalte 2 oder 3: sechs; die Verkürzung nimmt drei Monate weg. -/
 theorem verkuerzung_drei_monate :
     entscheidungsfristMonate .eins false = 9 ∧ entscheidungsfristMonate .eins true = 6 ∧
-    entscheidungsfristMonate .zweiOderDrei false = 6 ∧ entscheidungsfristMonate .zweiOderDrei true = 3 := by
+    entscheidungsfristMonate .zwei false = 6 ∧ entscheidungsfristMonate .zwei true = 3 ∧
+    entscheidungsfristMonate .drei false = 6 ∧ entscheidungsfristMonate .drei true = 3 := by
   decide
 
 /-- Die Verkürzung macht die Frist nie länger; Spalte 1 hat nie eine kürzere Frist als Spalte 2 oder 3. -/
 theorem fristen_geordnet (k : Bool) :
-    entscheidungsfristMonate .eins k ≥ entscheidungsfristMonate .zweiOderDrei k ∧
+    entscheidungsfristMonate .eins k ≥ entscheidungsfristMonate .zwei k ∧
     entscheidungsfristMonate .eins true ≤ entscheidungsfristMonate .eins false ∧
-    entscheidungsfristMonate .zweiOderDrei true ≤ entscheidungsfristMonate .zweiOderDrei false := by
+    entscheidungsfristMonate .zwei true ≤ entscheidungsfristMonate .zwei false := by
   cases k <;> decide
 
 /-- Beispiele zur Monatsfrist: Antrag 31. 1. 2027, Spalte 1: 31. 10. 2027; Antrag 31. 5. 2027, Spalte 1: 29. 2. 2028 (Schaltjahr, Monatsende); Antrag 31. 8. 2027, Spalte 2, sechs Monate: 29. 2. 2028. Am Fristende ist eine Entscheidung rechtzeitig, einen Tag später nicht. -/
 theorem entscheidungsfrist_beispiele :
     entscheidungsfrist .eins false ⟨2027, 1, 31⟩ = ⟨2027, 10, 31⟩ ∧
     entscheidungsfrist .eins false ⟨2027, 5, 31⟩ = ⟨2028, 2, 29⟩ ∧
-    entscheidungsfrist .zweiOderDrei false ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
+    entscheidungsfrist .zwei false ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ ∧
     rechtzeitig .eins false ⟨2027, 1, 31⟩ ⟨2027, 10, 31⟩ = true ∧
     rechtzeitig .eins false ⟨2027, 1, 31⟩ ⟨2027, 11, 1⟩ = false := by
   decide +kernel

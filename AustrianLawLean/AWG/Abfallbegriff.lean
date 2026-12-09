@@ -128,7 +128,7 @@ def einstufung (s : Sache) (n : Nebenprodukt) (a : Abfallende) : Einstufung :=
 /-- Aufbewahrung der Nachweise (§ 2 Abs 3a Satz 3 und 4, § 5 Abs 1a Satz 2 AWG): mindestens sieben Jahre. -/
 def aufbewahrungGenuegt (jahre : Nat) : Bool := decide (7 ≤ jahre)
 
-/-- Ein Nebenprodukt im Sinn des Abs 3a ist nie Abfall. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `einstufung`.) Ein Nebenprodukt im Sinn des Abs 3a ist nie Abfall. -/
 theorem nebenprodukt_nie_abfall (s : Sache) (n : Nebenprodukt) (a : Abfallende) (h : n.istNebenprodukt = true) :
     einstufung s n a = .nebenprodukt := by
   simp [einstufung, h]
@@ -141,17 +141,17 @@ theorem nebenprodukt_unvollstaendig (s : Sache) (n : Nebenprodukt) (a : Abfallen
   by_cases h1 : abfallNachAbs1 s = true <;> by_cases h2 : a.verordnungVorhanden = true <;>
     by_cases h3 : abfallEndeErreicht a = true <;> simp [h1, h2, h3]
 
-/-- Eine neue Sache ohne Entledigungswillen und ohne anderes öffentliches Interesse ist kein Abfall (Abs 3 Z 1 nimmt die Z 2 zurück). -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `abfallNachAbs1`.) Eine neue Sache ohne Entledigungswillen ist kein Abfall (Abs 3 Z 1 nimmt die Z 2 zurück). -/
 theorem neue_sache_ohne_entledigung_kein_abfall (s : Sache) (hn : s.neu = true) (he : s.entledigungBeiIrgendeinemBesitzer = false) :
     abfallNachAbs1 s = false := by
   simp [abfallNachAbs1, z2Erfuellt, hn, he]
 
-/-- Wer sich einer neuen Sache entledigen will, hat Abfall: Abs 3 nimmt nur die Z 2 zurück, nicht die Z 1. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `abfallNachAbs1`.) Wer sich einer neuen Sache entledigen will, hat Abfall: Abs 3 nimmt nur die Z 2 zurück, nicht die Z 1. -/
 theorem neue_sache_mit_entledigung_abfall (s : Sache) (hb : s.beweglich = true) (_hn : s.neu = true)
     (he : s.entledigungBeiIrgendeinemBesitzer = true) : abfallNachAbs1 s = true := by
   simp [abfallNachAbs1, hb, he]
 
-/-- Ohne Produktanforderungen endet die Abfalleigenschaft nicht (§ 5 Abs 1 Satz 3), auch wenn der Stoff als Rohstoffersatz verwendet wird. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `abfallEndeErreicht`.) Ohne Produktanforderungen endet die Abfalleigenschaft nicht (§ 5 Abs 1 Satz 3), auch wenn der Stoff als Rohstoffersatz verwendet wird. -/
 theorem abfallende_braucht_produktanforderungen (a : Abfallende) (h : a.produktanforderungenEingehalten = false) :
     abfallEndeErreicht a = false := by
   simp [abfallEndeErreicht, h]

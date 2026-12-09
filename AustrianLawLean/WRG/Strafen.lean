@@ -44,7 +44,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §9" --gericht Vwgh --text` und `ris.py j
   „Erheblich“ (Wasserverheerungen, Schädigung des Wasserhaushalts, Verunreinigung) ist eine Eingabe.
 * Der Abs 1 nennt keine Ersatzfreiheitsstrafe (`ersatzfreiheitWochen = none`); sie bestimmt sich dann nach dem VStG, das hier nicht modelliert ist. `none` heißt ‚im § 137 Abs 1 nicht genannt‘, nicht ‚keine‘.
 * Die Verjährung nach Abs 7 Satz 1 und 2: Beginn der Frist ist bei einer konsenslosen Anlage der Tag der Beseitigung (Annahme: „nach Beseitigung“ als der Tag der Beseitigung, die VStG-Rechnung `VStG.Verjaehrung` beginnt an
-  diesem Tag); Fristende nach § 31 Abs 1 VStG ohne Verschiebung (`kalender = none`, die Verschiebung nach § 33 Abs 2 AVG ist dort als Vergleich geführt). Die Strafbarkeitsverjährung nach § 31 Abs 3 VStG (Abs 7 Satz 3) steht in `VStG.Verjaehrung`.
+  diesem Tag); das Fristende rechnet `verfolgungsverjaehrt` wie `VStG.Verjaehrung`: Der Aufrufer gibt den Kalender mit (`some kalender`: Verschiebung nach § 33 Abs 2 AVG auf den nächsten Werktag, so rechnet der VwGH, siehe dort; `none`: nur als Vergleich, ohne Verschiebung).
+  Die Strafbarkeitsverjährung nach § 31 Abs 3 VStG (Abs 7 Satz 3) steht in `VStG.Verjaehrung`.
 
 ## Befunde
 
@@ -121,15 +122,16 @@ def verjaehrungsbeginn (tatende : Datum) (konsenslosAnlage : Bool) (beseitigung 
   if konsenslosAnlage then beseitigung else some tatende
 
 /-- § 137 Abs 7 WRG mit § 31 Abs 1 VStG: Ist die Verfolgung wegen Verfolgungsverjährung unzulässig? Sie ist es, wenn die Jahresfrist abgelaufen ist (letzter Tag vor `heute`) und binnen der Frist keine Verfolgungshandlung
-    vorgenommen wurde. Beginnt die Frist (noch) nicht, ist die Verfolgung nicht verjährt. -/
-def verfolgungsverjaehrt (tatende : Datum) (konsenslosAnlage : Bool) (beseitigung : Option Datum) (handlungen : List Tag) (heute : Tag) : Bool :=
+    vorgenommen wurde. Beginnt die Frist (noch) nicht, ist die Verfolgung nicht verjährt. `kalender = some k`: Das Fristende wird nach § 33 Abs 2 AVG auf den nächsten Werktag verschoben (so rechnet der VwGH, siehe
+    `VStG.Verjaehrung.verfolgungsfristEnde`); `none`: ohne Verschiebung (nur Vergleichswert, das Ende ist nie später als mit Verschiebung). -/
+def verfolgungsverjaehrt (kalender : Option Kalender) (tatende : Datum) (konsenslosAnlage : Bool) (beseitigung : Option Datum) (handlungen : List Tag) (heute : Tag) : Bool :=
   match verjaehrungsbeginn tatende konsenslosAnlage beseitigung with
   | none => false
   | some beginn =>
       let t : Tat := { abgeschlossen := beginn }
-      !verfolgungszeitig none t handlungen && decide (verfolgungsfristEnde none t < heute)
+      !verfolgungszeitig kalender t handlungen && decide (verfolgungsfristEnde kalender t < heute)
 
-/-- Die Erheblichkeit macht den Strafrahmen nie milder: Für jeden Tatbestand ist der Höchstbetrag mit „erheblich“ mindestens so hoch wie ohne (§ 137 Abs 3 gegen Abs 1 und 2). -/
+/-- Die Erheblichkeit macht den Strafrahmen nie milder: Für jeden Tatbestand ist der Höchstbetrag mit „erheblich“ mindestens so hoch wie ohne (§ 137 Abs 3 gegen Abs 1 und 2; Zahlenvergleich der Rahmen, ausgewiesen). -/
 theorem erheblich_nie_milder (t : Tatbestand) : (strafrahmen t false).hoechstCent ≤ (strafrahmen t true).hoechstCent := by
   cases t <;> decide
 
@@ -138,7 +140,7 @@ theorem erheblich_hebt_bei_38_und_41 :
     strafrahmen .ohneBewilligungParagraph38 false = abs1 ∧ strafrahmen .ohneBewilligungParagraph38 true = abs3 ∧
     strafrahmen .ohneBewilligungParagraph41 false = abs1 ∧ strafrahmen .ohneBewilligungParagraph41 true = abs3 := by decide
 
-/-- Bei der Entwässerung (§ 40) und bei der Anzeige hat die Erheblichkeit keine Wirkung: Abs 3 nennt diese Fälle nicht. -/
+/-- Bei der Entwässerung (§ 40) und bei der Anzeige hat die Erheblichkeit keine Wirkung: Abs 3 nennt diese Fälle nicht (Definitionssatz, ausgewiesen: entfaltet `strafrahmen`). -/
 theorem entwaesserung_ohne_stufe_3 :
     strafrahmen .ohneBewilligungParagraph40 true = abs1 ∧ strafrahmen .anzeigepflichtigeMassnahmeOhneAnzeige true = abs2 := by decide
 
@@ -148,23 +150,32 @@ theorem stufen_beispiele :
     (strafrahmen .einwirkungOhneBewilligung true).hoechstCent = 36340 * 100 ∧ (strafrahmen .ohneBewilligungTagwasser false).ersatzfreiheitWochen = some 4 ∧
     (strafrahmen .ohneBewilligungTagwasser true).ersatzfreiheitWochen = some 6 ∧ (strafrahmen .ohneBewilligungParagraph40 false).ersatzfreiheitWochen = none := by decide
 
-/-- Wer eine Wasserbenutzung ohne Bewilligung betreibt, riskiert mehr als bei einem Bau nach § 38, § 40 oder § 41 ohne Bewilligung, solange der Bau keine erhebliche Wirkung hat (14 530 € gegen 3 630 €, § 137 Abs 2 gegen Abs 1). -/
+/-- Wer eine Wasserbenutzung ohne Bewilligung betreibt, riskiert mehr als bei einem Bau nach § 38, § 40 oder § 41 ohne Bewilligung, solange der Bau keine erhebliche Wirkung hat (14 530 € gegen 3 630 €, § 137 Abs 2 gegen Abs 1; Zahlenvergleich, ausgewiesen). -/
 theorem benutzung_strenger_als_bau :
     (strafrahmen .ohneBewilligungParagraph38 false).hoechstCent < (strafrahmen .ohneBewilligungTagwasser false).hoechstCent ∧
     (strafrahmen .ohneBewilligungParagraph40 false).hoechstCent < (strafrahmen .ohneBewilligungGrundwasser false).hoechstCent := by decide
 
-/-- Bei einer konsenslosen Anlage, die nicht beseitigt ist, ist die Verfolgung nie verjährt, wann auch immer `heute` ist (§ 137 Abs 7 Satz 2: Verjährung beginnt erst nach Beseitigung). -/
-theorem konsenslos_nie_verjaehrt_vor_beseitigung (tatende : Datum) (handlungen : List Tag) (heute : Tag) :
-    verfolgungsverjaehrt tatende true none handlungen heute = false := by
+/-- Bei einer konsenslosen Anlage, die nicht beseitigt ist, ist die Verfolgung nie verjährt, wann auch immer `heute` ist (§ 137 Abs 7 Satz 2: Verjährung beginnt erst nach Beseitigung; Definitionssatz, ausgewiesen:
+    entfaltet `verfolgungsverjaehrt` und `verjaehrungsbeginn`). -/
+theorem konsenslos_nie_verjaehrt_vor_beseitigung (k : Option Kalender) (tatende : Datum) (handlungen : List Tag) (heute : Tag) :
+    verfolgungsverjaehrt k tatende true none handlungen heute = false := by
   simp [verfolgungsverjaehrt, verjaehrungsbeginn]
 
-/-- Beispiele: Bau ohne Bewilligung 2024 abgeschlossen (15. 6. 2024), nicht beseitigt, keine Verfolgungshandlung: am 1. 12. 2026 nicht verjährt (Beginn fehlt); Anlage am 1. 3. 2026 beseitigt, keine Handlung, am 1. 12. 2026 noch nicht
-    verjährt, am 10. 3. 2027 verjährt; mit einer Verfolgungshandlung am 1. 9. 2026 am 10. 3. 2027 nicht verjährt; eine andere Tat (Tatende 15. 6. 2024, keine Anlage) ist am 1. 12. 2026 verjährt. Beide Ausgänge kommen vor. -/
+/-- Beispiele (ohne Verschiebung, `kalender = none`): Bau ohne Bewilligung 2024 abgeschlossen (15. 6. 2024), nicht beseitigt, keine Verfolgungshandlung: am 1. 12. 2026 nicht verjährt (Beginn fehlt); Anlage am 1. 3. 2026
+    beseitigt, keine Handlung, am 1. 12. 2026 noch nicht verjährt, am 10. 3. 2027 verjährt; mit einer Verfolgungshandlung am 1. 9. 2026 am 10. 3. 2027 nicht verjährt; eine andere Tat (Tatende 15. 6. 2024, keine Anlage)
+    ist am 1. 12. 2026 verjährt. Beide Ausgänge kommen vor. -/
 theorem verjaehrung_beispiele :
-    verfolgungsverjaehrt ⟨2024, 6, 15⟩ true none [] (tagNr 2026 12 1) = false ∧
-    verfolgungsverjaehrt ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [] (tagNr 2026 12 1) = false ∧
-    verfolgungsverjaehrt ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [] (tagNr 2027 3 10) = true ∧
-    verfolgungsverjaehrt ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [tagNr 2026 9 1] (tagNr 2027 3 10) = false ∧
-    verfolgungsverjaehrt ⟨2024, 6, 15⟩ false none [] (tagNr 2026 12 1) = true := by decide
+    verfolgungsverjaehrt none ⟨2024, 6, 15⟩ true none [] (tagNr 2026 12 1) = false ∧
+    verfolgungsverjaehrt none ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [] (tagNr 2026 12 1) = false ∧
+    verfolgungsverjaehrt none ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [] (tagNr 2027 3 10) = true ∧
+    verfolgungsverjaehrt none ⟨2024, 6, 15⟩ true (some ⟨2026, 3, 1⟩) [tagNr 2026 9 1] (tagNr 2027 3 10) = false ∧
+    verfolgungsverjaehrt none ⟨2024, 6, 15⟩ false none [] (tagNr 2026 12 1) = true := by decide
+
+/-- Das Fristende am Wochenende (Review AP 139): Die Tat endet am Freitag, 4. 12. 2026; die Jahresfrist endet rechnerisch am Samstag, 4. 12. 2027, mit der Verschiebung nach § 33 Abs 2 AVG am Montag, 6. 12. 2027
+    (so der VwGH, siehe `VStG.Verjaehrung.fristende_samstag`). Ohne Verschiebung wäre die Verfolgung am Montag schon verjährt, mit Verschiebung ist sie es erst am Dienstag, 7. 12. 2027. Beide Rechnungen kommen vor. -/
+theorem verjaehrung_wochenende :
+    verfolgungsverjaehrt none ⟨2026, 12, 4⟩ false none [] (tagNr 2027 12 6) = true ∧
+    verfolgungsverjaehrt (some {}) ⟨2026, 12, 4⟩ false none [] (tagNr 2027 12 6) = false ∧
+    verfolgungsverjaehrt (some {}) ⟨2026, 12, 4⟩ false none [] (tagNr 2027 12 7) = true := by decide
 
 end AustrianLawLean.WRG.Strafen

@@ -5,7 +5,7 @@ import AustrianLawLean.BWG.Sparbuch
 import AustrianLawLean.BWG.Bankgeheimnis
 
 /-!
-# Fall 4.15: Die Bank geht pleite, das Sparbuch hat kein Konto und das Finanzamt fragt
+# Fall 4.15: Die Bank geht pleite, das Sparbuch hat keinen Namen und das Finanzamt fragt
 
 **Fiktiver Fall.** Alle Personen, die Bank und alle Zahlen sind frei erfunden; die Rechenregeln stammen aus den Modulen
 von AP 141. Keine Rechtsauskunft.
@@ -19,8 +19,8 @@ vor Vertragsabschluss über die Aufrechnung informiert. Am Mittwoch, dem 9. Deze
 der Konkurs eröffnet (Sicherungsfall). Die Feiertage am 25. und 26. Dezember liegen nach der Frist. Noch nicht
 gutgeschriebene Zinsen: 500 Euro.
 
-Bei einer zweiten Bank, der „Bergsparkasse“ (erfunden), liegt ein Sparbuch ohne Namen mit 14 000 Euro; Hannas
-Schwester kennt das Losungswort. Im Jänner 2027 haben Zinsgutschriften das Guthaben auf 15 020 Euro gehoben, und die Schwester
+Bei einer zweiten Bank, der „Bergsparkasse“ (erfunden), liegt ein altes Sparbuch ohne Namen mit 14 000 Euro, für das bisher
+keine Identität festgestellt wurde; Hannas Schwester kennt das Losungswort. Im Jänner 2027 haben Zinsgutschriften das Guthaben auf 15 020 Euro gehoben, und die Schwester
 verlangt am 9. Februar 2027 die Auszahlung, ohne dass das Sparbuch zwischendurch vorgelegt worden wäre. Zuletzt fragt das
 Finanzamt über das Kontenregister nach dem Konto, und Hannas Nachbar möchte vom Bankberater wissen, wie viel Hanna angespart hat.
 

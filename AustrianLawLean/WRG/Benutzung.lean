@@ -162,31 +162,32 @@ def beurteileGrundwasser (g : Grundwassernutzung) : GrundwasserErgebnis :=
     .keineBewilligungNachParagraph10
   else .bewilligungspflichtig
 
-/-- § 8 Abs 1 und § 9 Abs 1 WRG: Für ein öffentliches Gewässer ist die Benutzung genau dann Gemeingebrauch, wenn alle sieben Merkmale zutreffen. -/
-theorem gemeingebrauch_oeffentlich_iff (b : Benutzung) :
-    beurteile .oeffentlich b false = .gemeingebrauch ↔ istGemeingebrauchOeffentlich b = true := by
+/-- § 8 Abs 1 und § 9 Abs 1 WRG: Für ein öffentliches Gewässer ist die Benutzung genau dann Gemeingebrauch, wenn alle sieben Merkmale zutreffen, gleich ob Einflüsse im Sinn des § 9 Abs 2 möglich sind (die gelten nur für
+    private Gewässer; Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
+theorem gemeingebrauch_oeffentlich_iff (b : Benutzung) (e : Bool) :
+    beurteile .oeffentlich b e = .gemeingebrauch ↔ istGemeingebrauchOeffentlich b = true := by
   unfold beurteile
   cases h : istGemeingebrauchOeffentlich b <;> simp
 
-/-- Verwendet die Benutzung besondere Vorrichtungen, so ist sie an einem öffentlichen Gewässer nie Gemeingebrauch, sondern bewilligungspflichtig (§ 8 Abs 1, § 9 Abs 1). -/
+/-- Verwendet die Benutzung besondere Vorrichtungen, so ist sie an einem öffentlichen Gewässer nie Gemeingebrauch, sondern bewilligungspflichtig (§ 8 Abs 1, § 9 Abs 1; Definitionssatz, ausgewiesen: entfaltet `beurteile`). -/
 theorem ohne_vorrichtungen_nie_gemeingebrauch (b : Benutzung) (h : b.ohneBesondereVorrichtungen = false) (e : Bool) :
     beurteile .oeffentlich b e = .bewilligungspflichtig := by
   unfold beurteile istGemeingebrauchOeffentlich
   simp [h]
 
-/-- § 10 Abs 3 WRG: Ein artesischer Brunnen ist bewilligungspflichtig, welche Merkmale des Abs 1 auch vorliegen. -/
+/-- § 10 Abs 3 WRG: Ein artesischer Brunnen ist bewilligungspflichtig, welche Merkmale des Abs 1 auch vorliegen (Definitionssatz, ausgewiesen: entfaltet `beurteileGrundwasser`). -/
 theorem artesisch_immer_bewilligungspflichtig (g : Grundwassernutzung) (h : g.artesisch = true) :
     beurteileGrundwasser g = .bewilligungspflichtig := by
   unfold beurteileGrundwasser
   simp [h]
 
-/-- § 10 Abs 1 WRG: Wer nicht Grundeigentümer ist, hat die Befreiung nicht. -/
+/-- § 10 Abs 1 WRG: Wer nicht Grundeigentümer ist, hat die Befreiung nicht (Definitionssatz, ausgewiesen: entfaltet `beurteileGrundwasser`). -/
 theorem nichtEigentuemer_bewilligungspflichtig (g : Grundwassernutzung) (h : g.grundeigentuemer = false) :
     beurteileGrundwasser g = .bewilligungspflichtig := by
   unfold beurteileGrundwasser
   simp [h]
 
-/-- Befreit ist nur, wer Grundeigentümer ist, den notwendigen Haus- und Wirtschaftsbedarf deckt und keinen artesischen Brunnen hat (Umkehrung der Befreiung nach § 10 Abs 1 und 3). -/
+/-- Befreit ist nur, wer Grundeigentümer ist, den notwendigen Haus- und Wirtschaftsbedarf deckt und keinen artesischen Brunnen hat (Umkehrung der Befreiung nach § 10 Abs 1 und 3; Definitionssatz, ausgewiesen: Fallunterscheidung über `beurteileGrundwasser`). -/
 theorem befreit_nur_unter_bedingungen (g : Grundwassernutzung) (h : beurteileGrundwasser g = .keineBewilligungNachParagraph10) :
     g.grundeigentuemer = true ∧ g.notwendigerHausUndWirtschaftsbedarf = true ∧ g.artesisch = false := by
   unfold beurteileGrundwasser at h

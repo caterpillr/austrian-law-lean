@@ -78,14 +78,15 @@ zu identifizieren, sind nicht modelliert.
 * **Losungswort nur bei kleinen, nicht namentlichen Sparbüchern (`losungswort_nur_unter_15000_oder_zinsen`):** Gegen Nennung des Losungswortes wird nur ausbezahlt, wenn das Sparbuch
   nicht auf den Namen des identifizierten Kunden lautet und das Guthaben unter 15 000 Euro liegt (Z 1) oder die Schwelle seit der letzten Vorlage nur durch Zinsgutschriften
   erreicht wurde (Z 3). Bei einem namentlichen Sparbuch genügt das Losungswort nie (`namentlich_nie_losungswort`); ab 15 000 Euro (ohne Zinsfall) nur der identifizierte Kunde
-  (`ab_15000_nur_identifizierter_kunde`). Beispiel: 9 999 Euro auf einem Sparbuch ohne Namen: auszahlbar gegen Losungswort an den identifizierten Vorleger
+  (`ab_15000_nur_identifizierter_kunde`; allgemein wird an den Kunden nur an ihn selbst oder seinen Vertreter ausbezahlt, `an_kunden_nur_kunde_oder_vertreter`). Beispiel: 9 999 Euro auf einem Sparbuch ohne Namen: auszahlbar gegen Losungswort an den identifizierten Vorleger
   (`beispiel_auszahlung`).
 * **Hemmung geht vor (`hemmung_geht_vor`):** Eine Verlustmeldung, ein behördliches Verbot oder eine behördliche Sperre hemmt die Auszahlung in jedem Fall; nach einer Verlustmeldung ist vier Wochen keine
-  Auszahlung zulässig (`verlustmeldung_vier_wochen`: Meldung am 1. Dezember 2026, Sperre bis 29. Dezember 2026, Auszahlung frühestens am 30. Dezember 2026, im Modell).
+  Auszahlung zulässig (`verlustmeldung_vier_wochen`: Meldung am 1. Dezember 2026, Sperre bis 29. Dezember 2026, Auszahlung frühestens am 30. Dezember 2026, im Modell). Die Verlustmeldung hemmt nur in diesen vier Wochen (§ 31 Abs 4); danach setzt der Aufrufer `hemmung` nicht mehr auf wahr (ein behördliches Verbot oder eine Sperre kann weiter hemmen).
 * **Ohne Sparurkunde keine Auszahlung (`ohne_urkunde_keine_auszahlung`).** Zusammen mit § 16 Abs 3 FM-GwG (siehe `FMGwG.Meldung.sparauszahlung`) ergibt sich bei einem nicht identifizierten Sparbuch ab
   15 000 Euro zusätzlich die Meldung an die Geldwäschemeldestelle und die Sperre von sieben Kalendertagen (`beispiel_meldung_und_auszahlung`).
 * **Zinsen: Monat 30, Jahr 360 (`zinsen_beispiel`, `innerhalb_14_tage_keine_zinsen`):** Auf 10 000 Euro zu 2 vH Jahreszins sind für 90 Tage (drei Monate zu je 30 Tagen) 50 Euro Zinsen; was innerhalb von
   14 Tagen wieder abgehoben wird, wird nicht verzinst. Mehr Zinssatz, mehr Tage oder mehr Betrag bringen nie weniger Zinsen (`zinsen_mono`).
+* **Ausgewiesen:** `ohne_urkunde_keine_auszahlung` und `hemmung_geht_vor` entfalten die Reihenfolge der Prüfung in `auszahlungMit`; `zinsen_beispiel` und `vorschusszinsen_beispiel` sind Rechenbeispiele, keine Sätze über das Gesetz.
 * **Vorschusszinsen (`vorschusszinsen_le_habenzinsen`, `vorschusszinsen_beispiel`):** Bei vorzeitiger Auszahlung einer gebundenen Spareinlage sind 1 vT je vollem Monat der nicht eingehaltenen Bindung zu berechnen,
   aber nie mehr als die Habenzinsen: 10 000 Euro, fünf Monate zu kurz: 50 Euro; bei nur 30 Euro Habenzinsen nur 30 Euro.
 
@@ -101,6 +102,7 @@ zählt vom Tag der Verlustmeldung 28 Tage (der Tag der Meldung zählt nicht; das
   nur die Berechtigung zur Auszahlung.
 * Die Einlagensicherung für das Sparbuch (siehe `ESAEG.Deckung`), die Anscheinsvollmacht (RS0122157), die Beweislast für die Kundeneigenschaft (RS0102509: „Der Beweis der Kundeneigenschaft obliegt demjenigen,
   der sich darauf gegenüber der Bank beruft und Auskunft erhalten will.“) und die Rechtsfolgen einer Zahlung an den falschen Vorleger.
+* Der zweite Halbsatz des § 32 Abs 7 Satz 2 (Auszahlungen stets zu Lasten der zuletzt einbezahlten Beträge): Die Zinsrechnung bekommt `tageBisAbhebung` und den Betrag vom Aufrufer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,7 +132,8 @@ structure Vorlage where
   vorlegerVertreter : Bool
   /-- Das Losungswort wird genannt. -/
   losungswortGenannt : Bool
-  /-- Eine Verlustmeldung, ein behördliches Verbot oder eine behördliche Sperre hemmt die Auszahlung (§ 32 Abs 4 letzter Satz). -/
+  /-- Eine Verlustmeldung, ein behördliches Verbot oder eine behördliche Sperre hemmt die Auszahlung (§ 32 Abs 4 letzter Satz);
+      eine Verlustmeldung nur innerhalb der vier Wochen des § 31 Abs 4 (siehe `verlustmeldungSperreBis`), danach setzt der Aufrufer `false`. -/
   hemmung : Bool
   /-- § 32 Abs 4 Z 3: Das Guthaben hat seit der letzten Vorlage 15 000 Euro ausschließlich durch Zinsgutschriften erreicht; es ist die erste Vorlage danach. -/
   schwelleNurDurchZinsen : Bool
@@ -196,12 +199,12 @@ def vorschusszinsenCent (vorschussCent monateNichtEingehalten habenzinsenCent : 
 
 /-! ## Sätze zur Auszahlung -/
 
-/-- Ohne Vorlage der Sparurkunde wird nie ausbezahlt (§ 32 Abs 2 Satz 1). -/
+/-- Ohne Vorlage der Sparurkunde wird nie ausbezahlt (§ 32 Abs 2 Satz 1); ausgewiesen: Der Satz entfaltet die erste Zeile von `auszahlungMit`. -/
 theorem ohne_urkunde_keine_auszahlung (b : Bool) (s : Sparurkunde) (v : Vorlage) (h : v.urkundeVorgelegt = false) :
     auszahlungMit b s v = .keineSparurkunde := by
   simp [auszahlungMit, h]
 
-/-- Eine Verlustmeldung, ein Verbot oder eine Sperre hemmt die Auszahlung in jedem Fall (wenn die Urkunde vorliegt). -/
+/-- Eine Verlustmeldung, ein Verbot oder eine Sperre hemmt die Auszahlung in jedem Fall (wenn die Urkunde vorliegt); ausgewiesen: Der Satz entfaltet die zweite Zeile von `auszahlungMit`. -/
 theorem hemmung_geht_vor (b : Bool) (s : Sparurkunde) (v : Vorlage) (hu : v.urkundeVorgelegt = true) (hh : v.hemmung = true) :
     auszahlungMit b s v = .gehemmt := by
   simp [auszahlungMit, hu, hh]
@@ -213,15 +216,33 @@ theorem namentlich_nie_losungswort (b : Bool) (g : Nat) (v : Vorlage) :
   cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases b <;>
     cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;> simp
 
-/-- Ab 15 000 Euro (ohne den Zinsfall der Z 3) wird nur an den identifizierten Kunden (oder seinen Vertreter) ausbezahlt, nie gegen Losungswort. -/
+/-- Ab 15 000 Euro (ohne den Zinsfall der Z 3) wird nie gegen Losungswort ausbezahlt, und an den identifizierten Kunden
+    (`anIdentifiziertenKunden`) nur, wenn der Vorleger der Kunde selbst ist oder (nach der Rechtsprechung, `b = true`) sein
+    bevollmächtigter Vertreter. -/
 theorem ab_15000_nur_identifizierter_kunde (b : Bool) (g : Nat) (n : Bool) (v : Vorlage) (hg : 1500000 ≤ g)
     (hz : v.schwelleNurDurchZinsen = false) :
-    auszahlungMit b ⟨g, n⟩ v ≠ .gegenLosungswort := by
+    auszahlungMit b ⟨g, n⟩ v ≠ .gegenLosungswort ∧
+      (auszahlungMit b ⟨g, n⟩ v = .anIdentifiziertenKunden →
+        v.vorlegerIstKunde = true ∨ (b = true ∧ v.vorlegerVertreter = true)) := by
   have hg' : ¬ g < schwelleCent := by unfold schwelleCent; omega
   unfold auszahlungMit
   cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases b <;> cases n <;>
     cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;>
     cases hi : v.vorlegerIdentifiziert <;> cases hl : v.losungswortGenannt <;> simp [hg', hz]
+
+/-- In jedem Fall (auch bei kleinen oder namentlichen Sparbüchern und im Zinsfall) wird an den identifizierten Kunden
+    (`anIdentifiziertenKunden`) nur ausbezahlt, wenn der Vorleger der Kunde selbst ist oder (nach der Rechtsprechung,
+    `b = true`) sein bevollmächtigter Vertreter. -/
+theorem an_kunden_nur_kunde_oder_vertreter (b : Bool) (s : Sparurkunde) (v : Vorlage)
+    (h : auszahlungMit b s v = .anIdentifiziertenKunden) :
+    v.vorlegerIstKunde = true ∨ (b = true ∧ v.vorlegerVertreter = true) := by
+  obtain ⟨g, n⟩ := s
+  unfold auszahlungMit schwelleCent at h
+  simp only at h
+  cases b <;> cases hu : v.urkundeVorgelegt <;> cases hh : v.hemmung <;> cases hn : n <;>
+    cases hz : v.schwelleNurDurchZinsen <;> cases hi : v.vorlegerIdentifiziert <;> cases hl : v.losungswortGenannt <;>
+    cases hk : v.vorlegerIstKunde <;> cases hv : v.vorlegerVertreter <;>
+    by_cases hg : g < 1500000 <;> simp_all
 
 /-- Gegen Losungswort wird nur ausbezahlt, wenn das Sparbuch nicht namentlich ist und das Guthaben unter 15 000 Euro liegt oder die Schwelle nur durch Zinsen
     erreicht wurde, und wenn der Vorleger identifiziert ist und das Losungswort nennt. -/

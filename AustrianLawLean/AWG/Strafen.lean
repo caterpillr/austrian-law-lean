@@ -24,13 +24,13 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "AWG 2002 §79" --gericht Vwgh --text
 
 ## Befunde
 
-* **Je schwerer die Pflicht, desto höher der Rahmen (`hoechststrafe_geordnet`):** Der Höchstbetrag fällt von 41 200 € (Abs 1) über 8 400 € (Abs 2), 4 200 € (Abs 6), 3 400 € (Abs 3), 360 € (Abs 4) und 180 € (Littering, Abs 5a) auf 70 € (Altspeisefette im Haushalt, Abs 5). Haushalte zahlen für Fehler beim Sammeln und Wegwerfen höchstens 360 €.
+* **Je schwerer die Pflicht, desto höher der Rahmen (`hoechststrafe_geordnet`):** Der Höchstbetrag fällt von 41 200 € (Abs 1) über 8 400 € (Abs 2), 4 200 € (Abs 6), 3 400 € (Abs 3), 360 € (Abs 4) und 180 € (Littering, Abs 5a) auf 70 € (Altspeisefette im Haushalt, Abs 5). Für Problemstoffe aus Haushalten (Abs 4), Altspeisefette (Abs 5) und Littering (Abs 5a) zahlen Haushalte höchstens 360 €; andere Verstöße von Haushalten (etwa gegen eine Verordnung nach § 14 Abs 1, Abs 3 Z 4) können bis 3 400 € kosten, sind aber nicht modelliert.
 * **Gewerbsmäßig Tätige haben eine höhere Mindeststrafe (`gewerbsmaessig_hoeher`)**, nur in Abs 1 und Abs 2: 4 200 € statt 850 € und 2 100 € statt 450 €. In den übrigen Absätzen gibt es keine Mindeststrafe im Wortlaut (`keine_mindeststrafe`).
 * **Der Betrag für das fehlende Mehrweg-Angebot hängt an der Größe des Unternehmens (`mehrweg_abgabe_staffel`):** bis 10 Verkaufsstellen höchstens 4 500 €, bis 500 höchstens 50 000 €, darüber höchstens 100 000 €; ist das ausreichende Angebot nach § 14b Abs 2 und 3 verfehlt, gilt dagegen der allgemeine Rahmen des Abs 2.
 * **Die Strafe nach Abs 7 ist an das Entgelt gebunden (`beteiligung_hoechstens_zweifach`):** höchstens das Zweifache des Entgelts einer Beteiligung an einem bestehenden System.
 
 **Annahmen:** (1) Die Zuordnung eines Verhaltens zu einem Absatz ist die Eingabe `Gruppe`; die Tatbestände `Tatbestand` ordnen nur die im Dateikopf angeführten Ziffern zu. (2) Ob die Tat gerichtlich strafbar ist oder nach einer anderen Bestimmung strenger bedroht ist, ist Eingabe (`nachrangig`). Ist das so, tritt die Verwaltungsübertretung zurück (Subsidiarität nach dem Wortlaut). (3) „Gewerbsmäßig im Bereich der Abfallwirtschaft tätig“ ist Eingabe.
-(4) Die Strafe selbst bemisst die Behörde nach § 19 VStG (Ermessen); das Modell prüft nur den Rahmen. (5) Abs 3 (bis 3 400 €), Abs 4 bis 6 haben im Wortlaut keinen Mindestbetrag; ein Mindestbetrag nach dem VStG (§ 10 VStG) wird nicht angewendet.
+(4) Die Strafe selbst bemisst die Behörde nach § 19 VStG (Ermessen); das Modell prüft nur den Rahmen. (5) Abs 3 (bis 3 400 €), Abs 4 bis 6 haben im Wortlaut keinen Mindestbetrag; ein Mindestbetrag nach dem VStG (§ 10 VStG) wird nicht angewendet. (6) **Lesart:** Für die Mehrweg-Abgabe nach § 14b Abs 4 (Staffel nach Verkaufsstellen) nennt der letzte Halbsatz des Abs 2 nur Höchstbeträge; das Modell behält die Mindeststrafe des Abs 2 (450 €) bei, der Wortlaut ordnet das nicht ausdrücklich an (`beurteile (.mehrwegAbgabeFehlt n)` gibt `rahmenCent 45000 …`).
 
 ## Nicht modelliert
 
@@ -161,10 +161,13 @@ def zulaessig (t : Tatbestand) (gewerbsmaessig : Bool) (strafeCent : Nat) : Bool
 /-- § 79 Abs 7: Die Strafe für die ungerechtfertigte Unterlassung der Beteiligung an einem Sammel- und Verwertungssystem beträgt höchstens das Zweifache des Entgelts. -/
 def beteiligungHoechststrafe (entgeltCent : Nat) : Nat := 2 * entgeltCent
 
-/-- Der Höchstbetrag fällt von Absatz 1 bis Absatz 5; Abs 6 liegt zwischen Abs 2 und Abs 3 (4 200 € gegenüber 8 400 € und 3 400 €). -/
+/-- Der Höchstbetrag fällt von Absatz 1 bis Absatz 5; Abs 6 liegt zwischen Abs 2 und Abs 3 (4 200 € gegenüber 8 400 € und 3 400 €). Die Werte und die strenge Rangfolge 70 € < 180 € < 360 € < 3 400 € < 4 200 € < 8 400 € < 41 200 €. -/
 theorem hoechststrafe_geordnet :
     (rahmen .abs1).hoechst = 4120000 ∧ (rahmen .abs2).hoechst = 840000 ∧ (rahmen .abs6).hoechst = 420000 ∧
-    (rahmen .abs3).hoechst = 340000 ∧ (rahmen .abs4).hoechst = 36000 ∧ (rahmen .abs5a).hoechst = 18000 ∧ (rahmen .abs5).hoechst = 7000 := by
+    (rahmen .abs3).hoechst = 340000 ∧ (rahmen .abs4).hoechst = 36000 ∧ (rahmen .abs5a).hoechst = 18000 ∧ (rahmen .abs5).hoechst = 7000 ∧
+    (rahmen .abs5).hoechst < (rahmen .abs5a).hoechst ∧ (rahmen .abs5a).hoechst < (rahmen .abs4).hoechst ∧
+    (rahmen .abs4).hoechst < (rahmen .abs3).hoechst ∧ (rahmen .abs3).hoechst < (rahmen .abs6).hoechst ∧
+    (rahmen .abs6).hoechst < (rahmen .abs2).hoechst ∧ (rahmen .abs2).hoechst < (rahmen .abs1).hoechst := by
   decide
 
 /-- Gewerbsmäßig Tätige haben in Abs 1 und 2 eine höhere Mindeststrafe als andere. -/
@@ -195,7 +198,7 @@ theorem mehrweg_staffel_monoton (m n : Nat) (h : m ≤ n) :
   by_cases h1 : m ≤ 10 <;> by_cases h2 : m ≤ 500 <;> by_cases h3 : n ≤ 10 <;> by_cases h4 : n ≤ 500 <;>
     simp [h1, h2, h3, h4] <;> omega
 
-/-- Die Strafe nach Abs 7 ist höchstens das Zweifache des Entgelts: bei 1 000 000 Cent (10 000 €) Entgelt höchstens 20 000 €. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `beteiligungHoechststrafe`.) Die Strafe nach Abs 7 ist höchstens das Zweifache des Entgelts: bei 1 000 000 Cent (10 000 €) Entgelt höchstens 20 000 €. -/
 theorem beteiligung_hoechstens_zweifach (e : Nat) : beteiligungHoechststrafe e = 2 * e ∧ beteiligungHoechststrafe 1000000 = 2000000 := by
   exact ⟨rfl, by decide⟩
 

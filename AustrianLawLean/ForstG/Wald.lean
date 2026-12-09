@@ -47,8 +47,8 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (60 Treff
 
 * **Mindestmaß 1 000 m² und 10 m (`mindestmass_grenzen`):** 1 000 m² und 10 m genügen, 999 m² oder 9 m nicht. Mit angrenzendem Wald kann auch eine kleine Fläche Wald sein, die für sich zu klein wäre (`angrenzender_wald_hilft`, VwGH Ro 2014/10/0047).
 * **Die Ausnahmen sind Gründe, nicht Wald (`waldeigenschaft` mit `Waldeigenschaft.keinWald`):** Ist eine Ausnahme des Abs 4 oder 5 gegeben, ist die Fläche kein Wald, auch wenn das Mindestmaß erreicht ist (`ausnahme_geht_vor`).
-* **Aufforstung wird nach zehn Jahren Wald (`aufforstung_nach_zehn_jahren`):** Eine Aufforstung vom 15. April 2020 unterliegt dem Forstgesetz ab 16. April 2030, nicht am 15. April 2030; ohne Meldung der Betriebsform (Kurzumtrieb, Christbäume) gilt § 4, mit
-  Meldung ist die Fläche kein Wald (`kurzumtrieb_gemeldet`).
+* **Eine Aufforstung unterliegt nach zehn Jahren dem Forstgesetz (`aufforstung_nach_zehn_jahren`):** Eine Aufforstung vom 15. April 2020 unterliegt dem Forstgesetz ab 16. April 2030, nicht am 15. April 2030 (die Bestimmungen des IV. Abschnitts gelten schon ab dem
+  Vorhandensein des Bewuchses, § 4 Abs 1 Satz 2, nicht modelliert); ohne Meldung der Betriebsform (Kurzumtrieb, Christbäume) gilt § 4, mit Meldung ist die Fläche kein Wald (`kurzumtrieb_gemeldet`).
 
 ## Nicht modelliert
 
@@ -144,7 +144,7 @@ theorem angrenzend_mono (e a1 a2 b : Nat) (h : a1 ≤ a2) (m : mindestmassErreic
   simp only [Bool.and_eq_true, decide_eq_true_eq] at *
   omega
 
-/-- Eine zutreffende Ausnahme geht vor: Auch wenn das Mindestmaß erreicht ist, ist die Fläche dann kein Wald (§ 1a Abs 4 und 5). -/
+/-- Eine zutreffende Ausnahme geht vor: Auch wenn das Mindestmaß erreicht ist, ist die Fläche dann kein Wald (§ 1a Abs 4 und 5; Definitionssatz, ausgewiesen: entfaltet `waldeigenschaft`). -/
 theorem ausnahme_geht_vor (b : Bool) (e a w : Nat) (x : Ausnahme) : waldeigenschaft b e a w (some x) = .keinWald x := rfl
 
 /-- Beispiele zur Waldeigenschaft: Bewuchs mit Mindestmaß ohne Ausnahme: Wald; zu schmal: kein Wald wegen Mindestmaß; Baumreihe: kein Wald wegen der Ausnahme. Alle drei Ausgänge kommen vor. -/

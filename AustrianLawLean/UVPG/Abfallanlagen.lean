@@ -28,14 +28,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Spalte 1 geht vor Spalte 2 vor Spalte 3 (`wahl_prioritaet`):** Erreicht ein Vorhaben mehrere Tatbestände, gilt der strengste (UVP; vereinfachtes Verfahren; Einzelfallprüfung). So ist eine Massenabfalldeponie mit 500 000 m³ in einem Gebiet der Kategorie A schon nach Spalte 1 UVP-pflichtig und nicht nur nach Spalte 3 (`schutzgebiet_beispiele`).
 * **Schutzgebiet macht nie milder (`massenabfalldeponie_schutzgebiet_nie_milder`)**: Die Schwellen für Gebiete sind niedriger (250 000 m³ in Kategorie A, 375 000 m³ in D oder E) als im Normalfall (500 000 m³).
 * **Gefährliche Abfälle ohne Schwelle (`gefaehrlich_ohne_schwelle`):** Deponien für gefährliche Abfälle und thermisch oder chemisch behandelnde Anlagen für gefährliche Abfälle sind unabhängig von der Größe UVP-pflichtig (Ausnahme: ausschließlich stoffliche Verwertung bei Z 1 lit. c).
-* **Mischdeponien (`mischdeponie_summe`):** Die Summe der Prozentsätze wird ohne Rundung durch Kreuzmultiplikation geprüft: 400 000 m³ Massenabfall (80 % von 500 000) und 200 000 m³ Baurestmassen (20 % von 1 000 000) erreichen genau 100 %.
+* **Mischdeponien (`mischdeponie_summe`, `mischdeponie_schutzgebiet`):** Die Summe der Prozentsätze wird ohne Rundung durch Kreuzmultiplikation geprüft: 400 000 m³ Massenabfall (80 % von 500 000) und 200 000 m³ Baurestmassen (20 % von 1 000 000) erreichen genau 100 % (lit a und d). In Gebieten der Kategorie A (lit f und h: 250 000 und 500 000 m³) genügt schon die Hälfte der Mengen, in D oder E (375 000 und 750 000 m³) drei Viertel.
 * **Kumulierung (`kumulierung_beispiele`):** Unter 25 % der Schwelle gibt es keine Einzelfallprüfung, auch wenn die Summe mit anderen Vorhaben die Schwelle erreicht (z. B. bei 100 t/a gegenüber einer Schwelle von 35 000 t/a).
 
-**Annahmen:** (1) Die Zuordnung des Vorhabens zu einem Tatbestand (Deponie, Behandlungsanlage, Lager) und die Kategorie des schutzwürdigen Gebiets sind Eingaben. (2) Es werden nur Neuerrichtungen beurteilt; Änderungen stehen in `UVPG.Aenderung`. (3) Der Ausgang der Einzelfallprüfung (wesentliche Beeinträchtigung zu erwarten oder nicht) ist Entscheidung der Behörde; das Modell gibt nur an, dass geprüft werden muss (`einzelfallpruefung`). (4) „Kapazität“ in t/a und t/d und das Gesamtvolumen in m³ sind ganze Zahlen; Rundungsfragen entstehen nicht. (5) Beim Schlusssatz zu lit. a, d, f und h ist die Rechtsfolge des Wortlauts („UVP im vereinfachten Verfahren bzw. eine Einzelfallprüfung“) nicht je Litera eindeutig zugeordnet; das Modell gibt deshalb nur `mischSummeErreicht` aus.
+**Annahmen:** (1) Die Zuordnung des Vorhabens zu einem Tatbestand (Deponie, Behandlungsanlage, Lager) und die Kategorie des schutzwürdigen Gebiets sind Eingaben. (2) Es werden nur Neuerrichtungen beurteilt; Änderungen stehen in `UVPG.Aenderung`. (3) Der Ausgang der Einzelfallprüfung (wesentliche Beeinträchtigung zu erwarten oder nicht) ist Entscheidung der Behörde; das Modell gibt nur an, dass geprüft werden muss (`einzelfallpruefung`). (4) „Kapazität“ in t/a und t/d und das Gesamtvolumen in m³ sind ganze Zahlen; Rundungsfragen entstehen nicht. (5) Beim Schlusssatz zu lit. a, d, f und h ist die Rechtsfolge des Wortlauts („UVP im vereinfachten Verfahren bzw. eine Einzelfallprüfung“) nicht je Litera eindeutig zugeordnet (nahe liegt: lit a und d vereinfachtes Verfahren, lit f und h Einzelfallprüfung); das Modell gibt deshalb nur die erreichte Summe aus (`mischSummeErreicht`, `mischSummeSchutzgebiet`). Die Untertagedeponien (lit b und g) sind im Schlusssatz nicht genannt und werden nicht addiert. (6) **Lesart:** Beantragt der Projektwerber die UVP, entfällt nach Satz 6 die Einzelfallprüfung; das Modell gibt dann `uvpAufAntrag` aus, auch wenn das Vorhaben unter 25 % des Schwellenwerts liegt (der Antrag geht in `kumulierung` der 25-%-Regel vor); der Wortlaut ordnet das Verhältnis der beiden Sätze nicht.
 
 ## Nicht modelliert
 
-* Die übrigen Ziffern des Anhangs 1 (Energie, Straßen, Wasser usw.), die Kategorien des Anhangs 2 selbst und ihre Ausweisung zum Stichtag (§ 3 Abs 4 Satz 2), die Feststellung nach § 3 Abs 7 (siehe `UVPG.Verfahren`), die Verordnungsermächtigung § 3 Abs 5 letzter Satz, die Einzelfallkriterien des § 3 Abs 5 Z 1 bis 3, das konzentrierte Verfahren (§ 3 Abs 3).
+* Z 1 lit d (Änderung von thermisch oder chemisch behandelnden Anlagen für gefährliche Abfälle bis 10 000 t/a, Ausweitung um mindestens 5 000 t/a), der Vorbehalt der ausschließlich stofflichen Verwertung bei Z 1 lit d und die Vorzerkleinerung bei Z 2 lit c (Untergruppe 571 und Schlüssel-Nummer 91207; in `ausgenommen` enthalten), die übrigen Ziffern des Anhangs 1 (Energie, Straßen, Wasser usw.), die Kategorien des Anhangs 2 selbst und ihre Ausweisung zum Stichtag (§ 3 Abs 4 Satz 2), die Feststellung nach § 3 Abs 7 (siehe `UVPG.Verfahren`), die Verordnungsermächtigung § 3 Abs 5 letzter Satz, die Einzelfallkriterien des § 3 Abs 5 Z 1 bis 3, das konzentrierte Verfahren (§ 3 Abs 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -137,11 +137,19 @@ def pflicht (a : Anlage) (g : Gebiet) : Pflicht :=
 /-- Schlusssatz Anhang 1 Z 2: Summe der Prozentsätze bei Mischdeponien (Massenabfall `a` m³ gegen 500 000 m³, Baurestmassen `d` m³ gegen 1 000 000 m³), ohne Rundung. Der Bruch `a/500000 + d/1000000 ≥ 1` wird mit 1 000 000 multipliziert. -/
 def mischSummeErreicht (a d : Nat) : Bool := decide (1000000 ≤ 2 * a + d)
 
-/-- Strengste Wahl gilt: Ist Spalte 1 erfüllt, ist es eine UVP, unabhängig von den anderen Spalten. -/
+/-- Schlusssatz Anhang 1 Z 2 für die Deponien in schutzwürdigen Gebieten (lit f und h): Massenabfall `a` m³ und Baurestmassen `d` m³ gegen die Schwellen des Gebiets (Kategorie A: 250 000 und 500 000, D oder E: 375 000 und 750 000), ohne Rundung: `a/sa + d/sd ≥ 1` ist `2a + d ≥ sd` mit `sd = 2 · sa`. In anderen Gebieten gibt es keine Schwelle in Spalte 3 (`false`). -/
+def mischSummeSchutzgebiet (g : Gebiet) (a d : Nat) : Bool :=
+  match g with
+  | .kategorieA => decide (500000 ≤ 2 * a + d)
+  | .kategorieD => decide (750000 ≤ 2 * a + d)
+  | .kategorieE => decide (750000 ≤ 2 * a + d)
+  | _ => false
+
+/-- (Definitionssatz, ausgewiesen: entfaltet `wahl`.) Strengste Wahl gilt: Ist Spalte 1 erfüllt, ist es eine UVP, unabhängig von den anderen Spalten. -/
 theorem wahl_prioritaet (s2 s3 : Bool) : wahl true s2 s3 = .uvp := by
   simp [wahl]
 
-/-- Gefährliche Deponien und thermisch/chemische Behandlung gefährlicher Abfälle haben keine Schwelle. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `pflicht`.) Gefährliche Deponien und thermisch/chemische Behandlung gefährlicher Abfälle haben keine Schwelle. -/
 theorem gefaehrlich_ohne_schwelle (g : Gebiet) :
     pflicht .deponieGefaehrlich g = .uvp ∧ pflicht (.behandlungGefaehrlichThermChem false) g = .uvp ∧
     pflicht (.behandlungGefaehrlichThermChem true) g = .keinTatbestand := by
@@ -190,6 +198,13 @@ theorem anlagen_beispiele :
 theorem mischdeponie_summe :
     mischSummeErreicht 400000 200000 = true ∧ mischSummeErreicht 400000 199999 = false ∧
     mischSummeErreicht 500000 0 = true ∧ mischSummeErreicht 0 1000000 = true := by
+  decide
+
+/-- Mischdeponien im Schutzgebiet: In Kategorie A sind 125 000 m³ Massenabfall (50 % von 250 000) und 250 000 m³ Baurestmassen (50 % von 500 000) genau 100 %, ein Kubikmeter weniger bleibt darunter; in D oder E 187 500 m³ und 375 000 m³ (je 50 %); ohne Schutzgebiet gibt es keine Summe. -/
+theorem mischdeponie_schutzgebiet :
+    mischSummeSchutzgebiet .kategorieA 125000 250000 = true ∧ mischSummeSchutzgebiet .kategorieA 125000 249999 = false ∧
+    mischSummeSchutzgebiet .kategorieD 187500 375000 = true ∧ mischSummeSchutzgebiet .kategorieE 187500 374999 = false ∧
+    mischSummeSchutzgebiet .keines 1000000 1000000 = false := by
   decide
 
 /-- Ausgang der Prüfung der Kumulierung nach § 3 Abs 2. -/

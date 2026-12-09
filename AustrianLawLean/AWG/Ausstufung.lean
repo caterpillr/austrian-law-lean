@@ -88,12 +88,12 @@ def ausgang (k : Kalender) (a : Anzeige) (heute : Tag) : Ausgang :=
 theorem fristende_nie_frueher (k : Kalender) (a : Anzeige) : rohEnde a ≤ fristende k a :=
   verschiebe_nie_frueher k maxVerschiebung _
 
-/-- Jeder zusätzliche Tag Parteiengehör verschiebt das Fristende ohne Verschiebung um genau einen Tag. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `rohEnde`.) Jeder zusätzliche Tag Parteiengehör verschiebt das Fristende ohne Verschiebung um genau einen Tag. -/
 theorem parteiengehoer_verlaengert (a : Anzeige) :
     rohEnde { a with parteiengehoerTage := a.parteiengehoerTage + 1 } = rohEnde a + 1 := by
   rfl
 
-/-- Ohne Äußerung nach Fristablauf gilt der Abfall als nicht gefährlich, aber nur, wenn die Beurteilung nicht falsch oder verfälscht ist. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `ausgang`.) Ohne Äußerung nach Fristablauf gilt der Abfall als nicht gefährlich, aber nur, wenn die Beurteilung nicht falsch oder verfälscht ist. -/
 theorem fiktion_nur_ohne_falsche_beurteilung (k : Kalender) (a : Anzeige) (heute : Tag)
     (h1 : a.beurteilungsmengeUebergeben = false) (h2 : a.aeusserungAm = none) (h3 : fristende k a < heute) :
     ausgang k a heute = (if a.falscheOderVerfaelschteBeurteilung then .keineFiktionWegenFalscherBeurteilung else .giltNichtGefaehrlich) := by

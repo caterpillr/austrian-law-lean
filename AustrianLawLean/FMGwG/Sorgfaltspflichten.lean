@@ -115,6 +115,10 @@ Abgefragt: `ris.py judikatur "FM-GwG §6" --gericht Vwgh --text` (6 Treffer), `"
 * **Aufbewahrung zehn Jahre (`beispiel_aufbewahrung`):** Die Unterlagen sind zehn Jahre nach Ende der Geschäftsbeziehung aufzubewahren; endet sie am
   31. Dezember 2026, bis 31. Dezember 2036 (im Modell), dann zu löschen, außer ein Verfahren ist anhängig und dem Verpflichteten bekannt.
 
+* **Ausgewiesen:** `unter_schwelle_kein_anlass`, `an_schwelle_anlass`, `verdacht_ohne_schwelle`, `spareinlage_ist_geschaeftsbeziehung`, `persoenlich_nur_lichtbildausweis`,
+  `ohne_identifizierung_nie_freigegeben`, `erhoehtes_risiko_verstaerkt`, `gering_nur_ohne_gegenhinweis` und `einstufung_fehlt` entfalten die Definitionen
+  (`anlaesse`, `pruefung`, `geschaeftsbeginn`, `stufe`); die Aussage steckt in der Übersetzung des Wortlauts. `gelegentlich_mono` ist der einzige Satz über eine Eigenschaft der Schwelle.
+
 **Annahmen:** Beträge sind Euro in Cent. Die Summe verbundener Vorgänge bildet der Aufrufer (`verbundeneSummeCent`); wann eine Verbindung
 „offenkundig“ ist, bleibt offen. Die zehn Jahre enden am Tag gleicher Zahl nach `Grundlagen.Datum.plusJahre` (Klemmregel); das FM-GwG ordnet keine
 Fristregel an (Lesart, keine Rechtsprechung gefunden). Als „persönlicher Kontakt“ gilt, wenn der Kunde dem Verpflichteten (oder einem Beauftragten) leibhaftig
@@ -413,7 +417,7 @@ theorem beispiel_geschaeftsbeginn :
 
 /-! ## Sätze zu den Risikoklassen -/
 
-/-- Ein erhöhtes Risiko verlangt verstärkte Sorgfaltspflichten (§ 9 Abs 1), unabhängig von weiteren Hinweisen. -/
+/-- Ein erhöhtes Risiko verlangt verstärkte Sorgfaltspflichten (§ 9 Abs 1), unabhängig von weiteren Hinweisen; ausgewiesen: Der Satz entfaltet `stufe`. -/
 theorem erhoehtes_risiko_verstaerkt (b : Bool) : stufe (some .erhoeht) b = .verstaerktPflicht := rfl
 
 /-- Vereinfachte Sorgfaltspflichten sind nur bei geringem Risiko möglich und nur ohne Gegenhinweis (§ 8 Abs 2 Satz 2). -/
@@ -423,7 +427,7 @@ theorem gering_nur_ohne_gegenhinweis (r : Option Risiko) (b : Bool) :
   | none => simp [stufe]
   | some r => cases r <;> cases b <;> simp [stufe]
 
-/-- Fehlt die Einstufung, ist das ein eigener Ausgang und nie „normal“ oder „vereinfacht“ (§ 6 Abs 5 Satz 3). -/
+/-- Fehlt die Einstufung, ist das ein eigener Ausgang und nie „normal“ oder „vereinfacht“ (§ 6 Abs 5 Satz 3); ausgewiesen: Der Satz entfaltet `stufe`. -/
 theorem einstufung_fehlt (b : Bool) : stufe none b = .einstufungFehlt := rfl
 
 /-- Jeder Ausgang kommt vor. -/

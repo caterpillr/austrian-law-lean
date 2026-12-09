@@ -51,7 +51,8 @@ open BWG.Sparbuch in
     **Antwort:** Ja, bei 9 999 Euro, wenn er sich ausweist und das Losungswort nennt, wenn das Sparbuch nicht auf den
     Namen des identifizierten Kunden lautet und nicht gesperrt ist (§ 32 Abs 4 Z 1 BWG). Nein, bei 20 000 Euro: ab
     15 000 Euro darf nur an den identifizierten Kunden ausbezahlt werden, das Losungswort allein genügt nicht
-    (§ 32 Abs 4 Z 2 BWG). Hat die Bank eine Verlustmeldung bekommen, gibt es in beiden Fällen nichts. -/
+    (§ 32 Abs 4 Z 2 BWG). Hat die Bank innerhalb der letzten vier Wochen eine Verlustmeldung bekommen, gibt es in beiden Fällen nichts
+    (§ 31 Abs 4 BWG). -/
 theorem frage_sparbuch_losungswort :
     auszahlung ⟨999900, false⟩ ⟨true, true, false, false, true, false, false⟩ = .gegenLosungswort ∧
     auszahlung ⟨2000000, false⟩ ⟨true, true, false, false, true, false, false⟩ = .nichtBerechtigt ∧
@@ -81,7 +82,8 @@ open FMGwG.Sorgfaltspflichten in
 /-- **Frage:** Ich zahle 16 000 Euro in bar auf mein bestehendes Sparbuch ein. Muss die Bank meine Identität prüfen?
     Und bei 14 999 Euro?
     **Antwort:** Ja, bei 16 000 Euro: Bei der Einzahlung auf eine Spareinlage ab 15 000 Euro sind die Sorgfaltspflichten
-    anzuwenden (§ 5 Z 3 FM-GwG). Nein, bei 14 999 Euro, wenn sonst nichts auffällt: Unter der Schwelle gibt es
+    anzuwenden (§ 5 Z 3 FM-GwG); dazu gehört die Feststellung und Überprüfung der Identität (§ 6 Abs 1 Z 1), ob bei einem schon
+    identifizierten Kunden erneut ausgewiesen werden muss, sagt das Modell nicht. Nein, bei 14 999 Euro, wenn sonst nichts auffällt: Unter der Schwelle gibt es
     keinen Anlass (wohl aber bei Verdacht auf Geldwäscherei). -/
 theorem frage_sparbuch_einzahlung :
     sorgfaltspflichtenAnzuwenden (.einzahlungSpareinlage 1600000) false false = true ∧

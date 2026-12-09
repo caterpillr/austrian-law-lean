@@ -107,20 +107,21 @@ theorem rodung_vier_ausgaenge :
     entscheidung true false true true = .keineBewilligungNoetigAbs6 ∧ entscheidung false false false false = .bewilligungsfaehigNachAbs2 ∧
     entscheidung false false true true = .bewilligungsfaehigNachAbs3 ∧ entscheidung false false true false = .verboten := by decide
 
-/-- Der Truppenübungsplatz befreit nicht im Schutz- oder Bannwald (§ 17 Abs 6 Satz 2): Dann gilt die allgemeine Regel. -/
+/-- Der Truppenübungsplatz befreit nicht im Schutz- oder Bannwald (§ 17 Abs 6 Satz 2): Dann gilt die allgemeine Regel (Definitionssatz, ausgewiesen: entfaltet `entscheidung`). -/
 theorem schutzwald_keine_befreiung (b1 b2 : Bool) :
     entscheidung true true b1 b2 = entscheidung false false b1 b2 := by
   cases b1 <;> cases b2 <;> rfl
 
-/-- Die Prüfung nach Abs 3 kommt nur, wenn Abs 2 nicht zum Ziel führt: Ist die Bewilligung nach Abs 3 möglich, steht ein besonderes öffentliches Interesse an der Erhaltung entgegen und es ist kein Truppenübungsplatz-Fall (§ 17 Abs 3). -/
+/-- Die Prüfung nach Abs 3 kommt nur, wenn Abs 2 nicht zum Ziel führt: Ist die Bewilligung nach Abs 3 möglich, steht ein besonderes öffentliches Interesse an der Erhaltung entgegen (`b`), das andere öffentliche Interesse überwiegt (`a`)
+    und es ist kein Truppenübungsplatz-Fall (nicht `t` ohne Schutz- oder Bannwald `s`; § 17 Abs 3 und 6; Definitionssatz, ausgewiesen: entfaltet `entscheidung`). -/
 theorem abs3_nur_wenn_abs2_nicht (t s b a : Bool) (h : entscheidung t s b a = .bewilligungsfaehigNachAbs3) :
-    b = true ∧ a = true := by
+    b = true ∧ a = true ∧ ¬(t = true ∧ s = false) := by
   cases t <;> cases s <;> cases b <;> cases a <;> simp_all [entscheidung]
 
-/-- Ohne anderes überwiegendes Interesse und bei besonderem Interesse an der Erhaltung bleibt es beim Verbot (Abs 1), außer im Fall des Abs 6. -/
+/-- Ohne anderes überwiegendes Interesse und bei besonderem Interesse an der Erhaltung bleibt es beim Verbot (Abs 1), außer im Fall des Abs 6 (Definitionssatz, ausgewiesen: entfaltet `entscheidung`). -/
 theorem verbot_bleibt (s : Bool) : entscheidung false s true false = .verboten := by cases s <;> rfl
 
-/-- Befristete Rodungen haben keine Ersatzleistung (Abs 5), welche Eingaben sonst vorliegen. -/
+/-- Befristete Rodungen haben keine Ersatzleistung (Abs 5), welche Eingaben sonst vorliegen (Definitionssatz, ausgewiesen: entfaltet `ersatzleistung`). -/
 theorem befristete_rodung_keine_ersatzleistung (m : Bool) (k : Nat) : ersatzleistung true m k = .keine := rfl
 
 /-- Die Ersatzleistung: Befristet: keine; unbefristet mit möglicher und zumutbarer Vorschreibung: Ersatzaufforstung oder Verbesserung des Waldzustands; sonst der Geldbetrag (hier 1 200 Euro, 120 000 Cent). Alle drei Ausgänge kommen vor. -/

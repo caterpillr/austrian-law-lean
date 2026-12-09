@@ -122,7 +122,7 @@ theorem vermeidung_immer_befolgt (o : Variante) (h : o.stufe = .vermeidung) (moe
     exact hr x hx.1
   simp [beurteile, hany]
 
-/-- Ohne zumutbare höhere Option ist die Hierarchie eingehalten: Auch wenn eine höhere Option vorhanden ist, genügt es, dass eine der vier Bedingungen der Z 1 fehlt. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `beurteile`.) Ohne zumutbare höhere Option ist die Hierarchie eingehalten: Auch wenn eine höhere Option vorhanden ist, genügt es, dass eine der vier Bedingungen der Z 1 fehlt. -/
 theorem ohne_zumutbare_hoehere_befolgt (gewaehlt : Variante) (moegliche : List Variante) (g : Bool)
     (h : ∀ o ∈ moegliche, o.zumutbar = false ∨ ¬ (o.stufe.rang < gewaehlt.stufe.rang)) :
     beurteile gewaehlt moegliche g = .hierarchieBefolgt := by
@@ -135,13 +135,13 @@ theorem ohne_zumutbare_hoehere_befolgt (gewaehlt : Variante) (moegliche : List V
     · exact h1 hxx.1
   simp [beurteile, hany]
 
-/-- Eine Abweichung von einer zumutbaren höheren Option ohne tragende gesamthafte Betrachtung ist unzulässig. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `beurteile`.) Eine Abweichung von einer zumutbaren höheren Option ohne tragende gesamthafte Betrachtung ist unzulässig. -/
 theorem abweichung_ohne_gesamtbetrachtung_unzulaessig (gewaehlt hoeher : Variante) (rest : List Variante)
     (hr : hoeher.stufe.rang < gewaehlt.stufe.rang) (hz : hoeher.zumutbar = true) :
     beurteile gewaehlt (hoeher :: rest) false = .abweichungUnzulaessig := by
   simp [beurteile, hr, hz]
 
-/-- Mit tragender gesamthafter Betrachtung ist dieselbe Abweichung zulässig (§ 1 Abs 2a Z 2). -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `beurteile`.) Mit tragender gesamthafter Betrachtung ist dieselbe Abweichung zulässig (§ 1 Abs 2a Z 2). -/
 theorem abweichung_mit_gesamtbetrachtung_zulaessig (gewaehlt hoeher : Variante) (rest : List Variante)
     (hr : hoeher.stufe.rang < gewaehlt.stufe.rang) (hz : hoeher.zumutbar = true) :
     beurteile gewaehlt (hoeher :: rest) true = .abweichungZulaessig := by

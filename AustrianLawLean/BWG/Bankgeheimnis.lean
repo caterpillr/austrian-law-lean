@@ -38,8 +38,9 @@ Abgefragt: `ris.py judikatur "BWG §38" --gericht Justiz --text` (31 Treffer, di
   nachgewiesen werden, ist die Bank vertraglich nicht zur Auskunft über die aktuellen Einlage- bzw Buchstände verpflichtet.“
 * **OGH RS0130973 (2 Ob 183/15y u. a., ECLI:AT:OGH0002:2016:RS0130973):** „§ 38 Abs 2 Z 3 BWG differenziert nicht zwischen Geheimnissen des verstorbenen Kunden und
   solchen anderer Personen, die Berufung der Bank auf das Bankgeheimnis wird dadurch gegenüber dem Gerichtskommissär und dem Abhandlungsgericht grundsätzlich
-  ausgeschlossen. Mit dem Hinweis auf Rechte Dritter oder von Kontomitinhabern kann die Auskunft nicht verweigert werden […].“ Das Modell lässt den Einwand eines Mitinhabers
-  deshalb außer Acht (`mitinhaber_einwand_egal`).
+  ausgeschlossen. Mit dem Hinweis auf Rechte Dritter oder von Kontomitinhabern kann die Auskunft nicht verweigert werden […].“ Das Modell wertet den Einwand eines Mitinhabers
+  in keinem Fall (`mitinhaber_einwand_egal`); der Rechtssatz betrifft aber nur die Ausnahme der Z 3 (Abhandlungsgericht und Gerichtskommissär). Bei den anderen Ausnahmen
+  (etwa der Zustimmung nur eines Kontoinhabers nach Z 5) ist das eine Annahme des Moduls (siehe Nicht modelliert).
 
 ## Befunde
 
@@ -49,7 +50,8 @@ Abgefragt: `ris.py judikatur "BWG §38" --gericht Justiz --text` (31 Treffer, di
 * **Die Zustimmung (Z 5) wirkt nur mit Form (`zustimmung_formlos_unwirksam`, `ska_nur_bei_fernkommunikation`):** Ausdrücklich, mit deutlich umschriebenen Anwendungsfällen und schriftlich oder mit eindeutig bestätigender Handlung elektronisch.
   Die starke Kundenauthentifizierung ersetzt die Schriftlichkeit nur, wenn Fernkommunikationsmittel vereinbart sind (Abs 6).
 * **Das Abhandlungsgericht fragt nach dem Tod des Kunden (`abhandlung_nach_tod`):** Ausnahme Z 3, unabhängig vom Einwand eines Mitinhabers (OGH RS0130973).
-* **Finanzstrafbehörde nur bei vorsätzlichem Finanzvergehen (`finanzstrafbehoerde_nur_vorsatz`):** Bei bloßer Finanzordnungswidrigkeit bleibt es beim Geheimnis.
+* **Finanzstrafbehörde nur bei vorsätzlichem Finanzvergehen (`finanzstrafbehoerde_nur_vorsatz`):** Bei bloßer Finanzordnungswidrigkeit gilt die Ausnahme der Z 1 nicht; es bleibt beim Geheimnis, wenn auch keine andere Ausnahme zutrifft (im Beispiel keine).
+* **Ausgewiesen:** `kunde_nie_geheimnis`, `kunde_ohne_nachweis`, `zustimmung_formlos_unwirksam`, `ska_nur_bei_fernkommunikation` und `mitinhaber_einwand_egal` entfalten die Definitionen `pruefung` und `zustimmungGueltig` (das Feld `mitinhaberWiderspricht` wird nie gelesen); die Aussage steckt in der Übersetzung des Wortlauts.
 
 **Annahmen:** Die Verfahrensvoraussetzungen (Maßgabe der §§ 116, 210 Abs 3 StPO, der §§ 89, 99 Abs 6 FinStrG, des § 8 KontRegG und die Verpflichtung zur Auskunftserteilung an die FMA) prüft das Modell
 nicht, sie sind im Feld `massgabeErfuellt` Angaben des Aufrufers. „Ausnahme“ heißt: Die Verpflichtung zur Wahrung besteht nicht, die Bank darf offenbaren; ob sie dazu verpflichtet ist, ordnet die jeweils zugrunde liegende Norm an
@@ -59,6 +61,7 @@ nicht, sie sind im Feld `massgabeErfuellt` Angaben des Aufrufers. „Ausnahme“
 
 * Die Ausnahmen Z 2, 8, 10, 12 bis 17 (Auskunftspflichten nach § 41, § 61, § 93, § 93a BWG, Erbschafts- und Schenkungssteuer, GMSG, KontRegG, Kapitalabfluss-Meldegesetz, FM-GwG, UStG, SanktG, EU-Meldepflichtgesetz):
   nur der Sammelschalter `sonstigeAusnahme`.
+* Ob der Widerspruch eines Kontomitinhabers bei anderen Ausnahmen als Z 3 zählt, etwa wenn nur ein Mitinhaber nach Z 5 zustimmt: Das Modell wertet ihn nie (RS0130973 betrifft nur Z 3).
 * Die Verfassungsbestimmung des Abs 5, die Geltung für Finanzinstitute und Sicherungseinrichtungen (Abs 4), der Verwertungsbegriff und die Frage, wer Dritter ist (etwa Konto-Mitinhaber, Bevollmächtigte), die Haftung
   bei Verstößen (§ 101 BWG) und die Reichweite des Auskunftsanspruchs des Kunden gegen die Bank (siehe OGH RS0134594).
 
@@ -143,7 +146,7 @@ structure Sachverhalt where
   eigeneAbgabepflicht : Bool
   /-- Eine der hier nicht einzeln modellierten Ausnahmen (Z 2, 8, 10, 12 bis 17) trifft zu. -/
   sonstigeAusnahme : Bool
-  /-- Ein Kontomitinhaber oder Dritter widerspricht der Auskunft (für das Ergebnis ohne Bedeutung, OGH RS0130973). -/
+  /-- Ein Kontomitinhaber oder Dritter widerspricht der Auskunft (im Modell ohne Bedeutung für das Ergebnis; gedeckt durch OGH RS0130973 nur für die Ausnahme der Z 3, sonst Annahme). -/
   mitinhaberWiderspricht : Bool
   deriving DecidableEq, Repr
 
@@ -250,7 +253,7 @@ theorem ska_nur_bei_fernkommunikation (z : Zustimmung) (h : z.form = .starkeKund
     zustimmungGueltig z = false := by
   simp [zustimmungGueltig, h, hf]
 
-/-- Der Einwand eines Mitinhabers ändert das Ergebnis nicht (OGH RS0130973). -/
+/-- Der Einwand eines Mitinhabers ändert das Ergebnis nicht; ausgewiesen: Das Feld wird in `pruefung` nie gelesen. Gedeckt durch OGH RS0130973 nur für die Ausnahme der Z 3, für andere Anfrager ist das eine Annahme des Moduls. -/
 theorem mitinhaber_einwand_egal (s : Sachverhalt) (b : Bool) : pruefung { s with mitinhaberWiderspricht := b } = pruefung s := by
   rfl
 

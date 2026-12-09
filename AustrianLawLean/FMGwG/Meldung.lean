@@ -67,13 +67,15 @@ Abgefragt: `ris.py judikatur "FM-GwG §16" --gericht Vwgh --text` (3 Treffer, al
   durchgeführt werden, Aufträge über Geldausgänge sind zu unterlassen.
 * **Anfrage an die Geldwäschemeldestelle (`beispiel_bankarbeitstag`):** Schweigt die Geldwäschemeldestelle bis zum Ende des folgenden Bankarbeitstages, darf die
   Transaktion abgewickelt werden: Anfrage am Freitag, 11. Dezember 2026, Ende am Montag, 14. Dezember 2026.
-* **Anordnung sechs Monate (`beispiel_anordnung`):** Die Anordnung der Geldwäschemeldestelle tritt nach sechs Monaten außer Kraft (Erlassung 9. Dezember 2026: wirksam
-  bis 8. Juni 2027, außer Kraft ab 9. Juni 2027, im Modell), früher mit der rechtskräftigen Entscheidung des Gerichts über die Beschlagnahme.
+* **Anordnung sechs Monate (`beispiel_anordnung`):** Die Anordnung der Geldwäschemeldestelle tritt außer Kraft, wenn seit ihrer Erlassung sechs Monate vergangen sind (Erlassung 9. Dezember 2026: wirksam
+  bis einschließlich 9. Juni 2027, außer Kraft ab 10. Juni 2027, im Modell), früher mit der rechtskräftigen Entscheidung des Gerichts über die Beschlagnahme.
+* **Ausgewiesen:** `meldepflicht_nur_bei_verdachtsgrund`, `sparbuch_identifiziert_keine_sperre`, `sparbuch_unter_schwelle_keine_sperre` und `unterlassen_wenn_moeglich` entfalten die Definitionen; die Aussage steckt in der Übersetzung des Wortlauts.
 
 **Annahmen:** „Bankarbeitstag“ erklärt das FM-GwG nicht; das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage an (`ESAEG.Erstattung.plusArbeitstage`; Lesart).
 „Nach Ablauf von sieben Kalendertagen ab dem Auszahlungsantrag“ ist so gerechnet, dass der Tag des Antrags nicht mitzählt und die Auszahlung am Tag nach dem siebenten Kalendertag
-frühestens möglich ist (Lesart; das FM-GwG ordnet keine Fristregel an, keine Rechtsprechung gefunden). „Seit ihrer Erlassung sechs Monate vergangen sind“: außer Kraft ab dem Tag
-gleicher Zahl sechs Monate nach der Erlassung (`Grundlagen.Datum.plusMonate`, Lesart). Der Aufschub der Kundenverständigung (Abs 4 Satz 3) zählt vom Tag der Anordnung (Lesart).
+frühestens möglich ist (Lesart; das FM-GwG ordnet keine Fristregel an, keine Rechtsprechung gefunden). „Seit ihrer Erlassung sechs Monate vergangen sind“: Die Frist endet mit dem Tag
+gleicher Zahl sechs Monate nach der Erlassung (`Grundlagen.Datum.plusMonate`; der Erlassungstag zählt nicht mit, wie bei den sieben Kalendertagen), die Anordnung ist am
+Tag danach außer Kraft (Lesart). Der Aufschub der Kundenverständigung (Abs 4 Satz 3) zählt vom Tag der Anordnung (Lesart).
 
 ## Nicht modelliert
 
@@ -149,12 +151,13 @@ def abwicklung (unterlassungMoeglich zweifel : Bool) (r : Richtung) : Abwicklung
     | .geldausgang => .unterlassen
   else .abwickelnUndUmgehendMelden
 
-/-- Frühestens zulässiger Auszahlungstag nach § 17 Abs 3 FM-GwG, wenn die Geldwäschemeldestelle schweigt: der Arbeitstag nach der
-    Anfrage (Ende des folgenden Bankarbeitstages; als Arbeitstag mit `plusArbeitstage` gerechnet). -/
+/-- Das Datum des folgenden Bankarbeitstages nach § 17 Abs 3 FM-GwG (als Arbeitstag mit `plusArbeitstage` gerechnet): Bis zum Ende dieses Tages
+    kann sich die Geldwäschemeldestelle äußern; schweigt sie, darf die Transaktion erst nach dem Ende dieses Tages abgewickelt werden. -/
 def bankarbeitstagNachAnfrage (feiertage : List Datum) (anfrage : Datum) : Datum := plusArbeitstage feiertage 1 anfrage
 
-/-- Der Tag, ab dem eine Anordnung nach § 17 Abs 4 FM-GwG nach § 17 Abs 5 Z 1 außer Kraft ist: sechs Monate nach der Erlassung. -/
-def anordnungAusserKraftAb (erlassen : Datum) : Datum := Datum.plusMonate erlassen 6
+/-- Der Tag, ab dem eine Anordnung nach § 17 Abs 4 FM-GwG nach § 17 Abs 5 Z 1 außer Kraft ist: Die sechs Monate seit der Erlassung enden mit dem Tag gleicher
+    Zahl (`plusMonate`, der Erlassungstag zählt nicht mit); außer Kraft ist die Anordnung am Tag danach. -/
+def anordnungAusserKraftAb (erlassen : Datum) : Datum := Datum.folgetag (Datum.plusMonate erlassen 6)
 
 /-- Ist die Anordnung am Tag `heute` wegen Zeitablaufs (sechs Monate) noch wirksam? Die Gründe des Abs 5 Z 2 und Satz 1 sind nicht
     modelliert. -/
@@ -228,7 +231,7 @@ theorem sparbuch_schwelle_inklusive :
     sparauszahlung false 1499999 ⟨2026, 12, 9⟩ none = .keineMeldungKeineSperre := by
   decide
 
-/-- Ist die Unterlassung möglich, ist zu unterlassen, gleich ob Geldeingang oder Geldausgang und gleich ob Zweifel besteht. -/
+/-- Ist die Unterlassung möglich, ist zu unterlassen, gleich ob Geldeingang oder Geldausgang und gleich ob Zweifel besteht; ausgewiesen: Der Satz entfaltet die erste Zeile von `abwicklung`. -/
 theorem unterlassen_wenn_moeglich (z : Bool) (r : Richtung) : abwicklung true z r = .unterlassen := rfl
 
 /-- Im Zweifel dürfen Aufträge über Geldeingänge durchgeführt werden, Aufträge über Geldausgänge sind zu unterlassen
@@ -248,11 +251,11 @@ theorem beispiel_bankarbeitstag :
     bankarbeitstagNachAnfrage [⟨2026, 12, 14⟩] ⟨2026, 12, 11⟩ = ⟨2026, 12, 15⟩ := by
   decide
 
-/-- Erlassung der Anordnung am 9. Dezember 2026: am 8. Juni 2027 noch wirksam, ab 9. Juni 2027 außer Kraft. -/
+/-- Erlassung der Anordnung am 9. Dezember 2026: am 9. Juni 2027 noch wirksam, ab 10. Juni 2027 außer Kraft. -/
 theorem beispiel_anordnung :
-    anordnungWirksam ⟨2026, 12, 9⟩ ⟨2027, 6, 8⟩ = true ∧
-    anordnungWirksam ⟨2026, 12, 9⟩ ⟨2027, 6, 9⟩ = false ∧
-    anordnungAusserKraftAb ⟨2026, 12, 9⟩ = ⟨2027, 6, 9⟩ := by
+    anordnungWirksam ⟨2026, 12, 9⟩ ⟨2027, 6, 9⟩ = true ∧
+    anordnungWirksam ⟨2026, 12, 9⟩ ⟨2027, 6, 10⟩ = false ∧
+    anordnungAusserKraftAb ⟨2026, 12, 9⟩ = ⟨2027, 6, 10⟩ := by
   decide
 
 /-- Aufschub der Verständigung des Kunden: Anordnung am Montag, 14. Dezember 2026, längstens bis Montag, 21. Dezember 2026
