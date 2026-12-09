@@ -624,9 +624,10 @@ Ab 1. 1. 2027 (`LKT40021124`): „die jährlichen Einnahmen 7.000 Euro und die j
 Bis 31. 12. 2026 gilt als Mindestbetrag die Verordnung LGBl. Nr. 93/2024 mit 6.540 Euro.
 -/
 
-/-- Änderungstest AP 147b (K-MBAG § 3 Abs 2 Z 3, `LKT40010567` vs. `LKT40021124`): Einnahmen von 6.800 Euro und 71 Betriebsstunden begründen bis 31. 12. 2026
-    nach dem Gesetzestext (5.000 Euro) und nach der Verordnung (6.540 Euro) eine ausschließlich gewerbsmäßige Verwendung, ab 1. 1. 2027 nicht mehr (7.000 Euro);
-    genau 7.000 Euro und genau 70 Betriebsstunden genügen nie („übersteigen“). -/
+/-- Änderungstest AP 147b (K-MBAG § 3 Abs 2 Z 3, `LKT40010567` vs. `LKT40021124`): Einnahmen von 6.800 Euro und 71 Betriebsstunden erfüllen bis 31. 12. 2026
+    nach dem Gesetzestext (5.000 Euro) und nach der Verordnung (6.540 Euro) die Einnahmen- und Stundengrenze der ausschließlich gewerbsmäßigen Verwendung, ab 1. 1. 2027 nicht mehr (7.000 Euro);
+    genau 7.000 Euro oder genau 70 Betriebsstunden genügen nie („übersteigen“). Konzessionsbetrieb und Absicht (Z 1, Z 2) sind hier mit true vorausgesetzt;
+    die Funktion beschreibt die notwendige Bedingung des Abs 2, nicht die ganze Ausnahme (Abs 3 und Konzession nach § 77 Schifffahrtsgesetz nicht modelliert). -/
 theorem test_motorboot_gewerbe_2027 :
     LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag true true 6800 71 = true ∧
     LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 6800 71 = true ∧

@@ -66,7 +66,7 @@ Zitate (Wortlaut RIS):
 
 ## Nicht modelliert
 
-* Die Befristung des FAG 2024 (§ 7, Höchstsatz der Landesumlage): § 33 Abs 1 Z 1 FAG 2024 (`NOR40258562`): „Es treten außer Kraft: 1. dieses Bundesgesetz mit Ausnahme des Abs. 2 dieses Paragrafen und des § 32 Abs. 2 mit Ablauf des 31. Dezember 2028;“. Das Modell hat dafür keinen Stichtag (die Sätze der Länder gehen ohnehin nur bis 2028).
+* Die Befristung des FAG 2024 (§ 7, Höchstsatz der Landesumlage): § 33 Abs 1 Z 1 FAG 2024 (`NOR40258562`): „Es treten außer Kraft: 1. dieses Bundesgesetz mit Ausnahme des Abs. 2 dieses Paragrafen und des § 32 Abs. 2 mit Ablauf des 31. Dezember 2028;“. Das Modell hat dafür keinen Stichtag: `imFagRahmen` und `satzImRahmen` vergleichen auch Jahre ab 2029 mit 7,66 % (Kärnten hat für 2029 und später 7,0 vH, die Sätze von Oberösterreich, Salzburg, der Steiermark und Tirol haben keine Jahresgrenze). Ob 7,66 % nach 2028 noch gilt, hängt am Nachfolgegesetz oder an der vorläufigen Weitergeltung nach § 33 Abs 2 FAG 2024 (Lesart, keine Rechtsprechung).
 * Einbehaltung in monatlichen Teilbeträgen und endgültige Abrechnung, Berechnung der Ertragsanteile (§ 13 FAG 2024), die Finanzkraft nach § 27 Abs 2 Z 2 FAG 2024 (Burgenland), die Ausnahmen der Tiroler Bemessungsgrundlage (Spielbankabgabe, Werbeabgabe, Selbstträgerschaft) als Beträge, Hebesatz-Festsetzung der Bezirksgemeindeverbände im Einzelnen, Bezirksumlage anderer Länder (Sozialhilfeverbände Niederösterreich, Steiermark und andere), die Berechnungsgrundlage der Oö. Bezirksumlage (§ 3 Abs 1) als Eingabe.
 * Die Landesumlage vor 2024 (Burgenland), vor 2025 (Kärnten) und die Vorarlberger Verordnungen 2024 und 2025 (im RIS als „Landesumlage 2024“ und „Landesumlage 2025“ vorhanden).
 

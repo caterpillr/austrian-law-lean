@@ -118,12 +118,18 @@ Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
   `personalausweis_nie_weiter_als_reisepass`):** Entziehungsverfahren betreffen bei Personalausweisen
   nur gültige; die Entziehung eines Personalausweises ist nie weiter reichend als die eines
   Reisepasses.
-* **Fünf Jahre nach Ablauf (`abs1_nach_fuenf_jahren_nicht_mehr`):** Die Entziehung nach Abs 1 geht
-  bis zum fünften Jahrestag des Ablaufs, die nach Abs 2 nicht an diese Frist gebunden.
+* **Fünf Jahre nach Ablauf (`abs1_nach_fuenf_jahren_nicht_mehr`, `abs3_nach_fuenf_jahren_nicht_mehr`):**
+  Die Entziehung nach Abs 1 geht bis zum fünften Jahrestag des Ablaufs, die nach Abs 2 ist nicht an diese
+  Frist gebunden. Die nach Abs 3 (nicht zur Entwertung vorgelegter Pass) geht seit VwGH Ra 2026/01/0124
+  ebenfalls nur bis dahin; der Wortlaut des Abs 3 sagt das nicht, es ist die Auslegung des VwGH in Anlehnung an
+  § 10a Abs 1 (Rechtssatz L08).
 
 **Annahmen:** (1) Alle Tatsachenfragen („Tatsachen die Annahme rechtfertigen“) sind Bool-Parameter;
 das Modell entscheidet nur, welche Folge aus den Gründen entsteht. (2) „Nicht länger als fünf Jahre
-abgelaufen“ heißt: bis zum fünften Jahrestag des letzten Gültigkeitstages einschließlich.
+abgelaufen“ heißt: bis zum fünften Jahrestag des letzten Gültigkeitstages einschließlich. (3) Für Abs 3 ist
+der Bezugstag der Tag der Entziehung (`stichtag`); der Rechtssatz sagt in der Gegenwart, länger als fünf Jahre
+abgelaufene Pässe seien „nicht mehr“ zu entziehen (L09). Ob stattdessen der Tag der Ausstellung des neuen Passes
+(§ 10a Abs 1) maßgeblich wäre, sagt er nicht ausdrücklich; das Modell nimmt den Tag der Entziehung (Lesart).
 
 ## Nicht modelliert
 

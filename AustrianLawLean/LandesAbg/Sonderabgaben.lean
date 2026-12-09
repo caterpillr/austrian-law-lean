@@ -70,7 +70,7 @@ Zitate (Wortlaut RIS):
 * **Wien: für die Umweltabgabe ist im RIS keine Verordnung der Landesregierung zu finden** (Suche nach „Umweltabgabe“ im Landesrecht und in der Landesgesetzblatt-Suche); das Modell prüft nur den Rahmen des § 4 (Gesamtertrag höchstens 120 % des Aufwands, `wien_umwelt_rahmen`).
   Nicht gefunden, nicht „gibt es nicht“.
 * **Kärnten, Motorbootabgabe: drei Werte.** Das Gesetz nennt bis 31. 12. 2026 1,25 Euro (E-Boote) und 1,90 Euro je kW; die Verordnung LGBl. Nr. 93/2024 (neue Festsetzung ab 1. 1. 2025) setzt 1,64 Euro und 2,49 Euro je kW fest (im konsolidierten Landesrecht
-  steht nur der Titel, der Wortlaut in der Landesgesetzblatt-Suche); ab 1. 1. 2027 nennt das Gesetz selbst 2,46 Euro und 3,74 Euro je kW, das Modell nimmt das auch als geltenden Wert 2027 (keine spätere Verordnung gefunden; `motorboot_drei_werte`).
+  steht nur der Titel, der Wortlaut in der Landesgesetzblatt-Suche); ab 1. 1. 2027 nennt das Gesetz selbst 2,46 Euro und 3,74 Euro je kW, das Modell nimmt das auch als geltenden Wert 2027 (keine spätere Verordnung gefunden; die Verordnung LGBl. Nr. 93/2024 steht im RIS am 1. 1. 2027 noch ohne Außerkrafttreten, Lesart: das Gesetz nennt die Beträge selbst und geht vor; `motorboot_drei_werte`).
 * **Niederösterreich, Seuchenvorsorgeabgabe: Die Kundmachung LGBl. Nr. 53/2026 setzt die Beträge ab 1. 1. 2027 auf 16,90 und 5,00 Euro** (bisher 15,00 und 4,40 Euro, `noe_seuche_stufen`); das bestehende Verzeichnis nannte keinen Betrag.
 * **Steiermark, Bauabgabe: Grundbetrag 11,40 Euro, geltend 13,04 Euro je m²** (Verordnung LGBl. Nr. 23/2025, `stmk_bau_einheitssatz`); der Betrag richtet sich nach der Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte).
 * **Steiermark, Kurabgabe:** Im Modul `TourismusAbg.Naechtigungsabgabe` war sie ausdrücklich nicht modelliert; hier ist der Rahmen (höchstens 1 Euro) und die Befreiung der unter 15-Jährigen abgebildet. Die Sätze je Kurort stehen in der Verordnung (z. B. 0,40 Euro Die Krakau, 1,00 Euro Altaussee), das Modell nimmt den Satz als Eingabe.
@@ -183,7 +183,8 @@ def motorboot (f : Fassung) (s : Stufe) (elektro : Bool) (kwZehntel : Nat) : Mot
 
 /-- Kärnten, § 3 Abs 2 Z 3 K-MBAG: Grenze der jährlichen Einnahmen in Euro, die für eine ausschließlich gewerbsmäßige Verwendung **überstiegen**
     werden muss. Grundbetrag: Gesetz, 5.000 Euro bis 31. 12. 2026, 7.000 Euro ab 1. 1. 2027. Geltender Wert: bis 31. 12. 2026 der Mindestbetrag
-    der Verordnung LGBl. Nr. 93/2024 (6.540 Euro, ab 1. 1. 2025), ab 1. 1. 2027 der Betrag des Gesetzes (Lesart: keine spätere Verordnung gefunden, wie beim Monatsbetrag je kW). -/
+    der Verordnung LGBl. Nr. 93/2024 (6.540 Euro, ab 1. 1. 2025), ab 1. 1. 2027 der Betrag des Gesetzes (Lesart wie beim Monatsbetrag je kW: keine spätere Verordnung gefunden; die Verordnung LGBl. Nr. 93/2024 steht im RIS am 1. 1. 2027 noch ohne
+    Außerkrafttreten, das Gesetz nennt die Beträge ab 2027 aber selbst und geht als jüngere Regelung vor). -/
 def gewerbeEinnahmenGrenze : Fassung → Stufe → Nat
   | .stichtag2026, .grundbetrag => 5000
   | .stichtag2026, .geltend => 6540

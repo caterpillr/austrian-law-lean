@@ -90,9 +90,10 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die 
 * **VwGH Ra 2026/20/0329** (12. November 2026, ECLI:AT:VWGH:2026:RA2026200329.L04, §§ 3 und 8 Abs 1 AsylG, mit
   Geschäftsverteilung des BVwG): „Da es sich dabei um unterschiedliche Prozessgegenstände handelt“, beziehen sich
   Verfahren über den Asylstatus und über den Status des subsidiär Schutzberechtigten nicht auf dieselbe
-  Rechtssache (zur rechtlichen Trennbarkeit der Spruchpunkte Ra 2014/20/0121). Das entspricht der getrennten
-  Entscheidung über Asyl und subsidiären Schutz im Modell (`entscheidung`); die Zuständigkeit des BVwG nach der
-  Geschäftsverteilung ist nicht modelliert.
+  Rechtssache (zur rechtlichen Trennbarkeit der Spruchpunkte Ra 2014/20/0121). Das Modell kennt die beiden
+  Status als verschiedene Ergebnisse von `entscheidung` und ändert sich dadurch
+  nicht; der Rechtssatz betrifft die Frage, ob ein Wiederaufnahmeverfahren dieselbe Rechtssache wie das abgeschlossene
+  Verfahren betrifft (Annexität nach der Geschäftsverteilung des BVwG), und die ist nicht modelliert.
 
 **Statusverordnung und Materialien zur Dauer des ersten Titels (Asyl):**
 * **Art 24 Abs 4 UAbs 1 und 2 der Verordnung (EU) 2024/1347** (ABl. L 22.5.2024, gelesen auf EUR-Lex,

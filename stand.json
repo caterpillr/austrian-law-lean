@@ -36130,6 +36130,17 @@
         "AustrianLawLean/EAVG/Strafe.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
+    },
+    {
+      "kurz": "IG-L",
+      "gesetzesnummer": "10011027",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40120322",
+      "dateien": [
+        "AustrianLawLean/IGL/Grenzwerte.lean"
+      ],
+      "notiz": "Abs 13: Begriff der Toleranzmarge (Stützung der Toleranzmarge beim NO2-Jahresmittelwert)"
     }
   ],
   "judikatur": [

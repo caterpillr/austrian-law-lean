@@ -52,7 +52,7 @@ inductive Folge where
   | nurGrundmassnahmen
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 Satz 1: Stickstoffdioxid-Jahresmittelwert um mehr als 10 µg/m³ über 30 (also mehr als 40), oder mehr als 35 PM-10-Überschreitungstage; und es ist zu erwarten, dass trotz der Maßnahmen nach §§ 13 bis 15 weitere solche Überschreitungen auftreten (`prognose`). -/
+/-- § 16 Abs 1 Satz 1: Stickstoffdioxid-Jahresmittelwert um mehr als 10 µg/m³ über 30 (also mehr als 40; **Lesart**, ohne die Toleranzmarge der Anlage 1a Fußnote **): Mit der Marge, die `IGL.Grenzwerte` für die Überschreitung rechnet, wären es mehr als 45; Issue 140), oder mehr als 35 PM-10-Überschreitungstage; und es ist zu erwarten, dass trotz der Maßnahmen nach §§ 13 bis 15 weitere solche Überschreitungen auftreten (`prognose`). -/
 def zusatzmassnahmen (no2Jmw pm10Tage : Nat) (prognose : Bool) : Folge :=
   if prognose && (decide (Grenzwert.no2Jmw.wert + 10 < no2Jmw) || decide (35 < pm10Tage)) then .zusaetzlichAnzuordnen
   else .nurGrundmassnahmen

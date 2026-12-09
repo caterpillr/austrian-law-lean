@@ -88,7 +88,8 @@ Abfrage: `ris.py judikatur "WaffG §12" --gericht Vwgh` (die ersten zehn Treffer
   Übereinkommen „unmittelbar anwendbar“). Beide Wege führen zur Verschiebung auf den nächsten Werktag.
   Ob die Fristen des Abs 4 und des Abs 5 Z 2 verfahrensrechtlich oder materiellrechtlich sind, wurde
   nicht entschieden und ist für das Ergebnis egal. (Analogie: Die Entscheidungen betreffen andere
-  Gesetze; zu § 12 WaffG selbst gibt es keine Entscheidung.)
+  Gesetze; ob die Fristen des § 12 Abs 4 und 5 verfahrens- oder materiellrechtlich sind, hat der VwGH zu § 12 WaffG
+  nicht entschieden; Ra 2026/03/0044 setzt die Jahresfrist ab Rechtskraft nur voraus.)
 * **Verfall nur ohne Ausnahme (`verfall_nur_ohne_ausnahme`):** Waffen verfallen mit der Rechtskraft,
   außer das Gericht verfügt die Ausfolgung an den Eigentümer oder ein Dritter macht binnen sechs Monaten
   sein Eigentum glaubhaft und darf die Gegenstände besitzen.

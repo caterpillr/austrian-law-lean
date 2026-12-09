@@ -88,7 +88,7 @@ Abgefragt: `ris.py judikatur "IFG §11"` beim VwGH (8 Rechtssätze), `"IFG §6"`
   Beschwerde unter Anschluss der Akten des Verwaltungsverfahrens unverzüglich vorzulegen.“ F03: „Ein auf einem
   rechtlich nicht zugelassenen Weg eingebrachtes Anbringen gilt als nicht eingebracht“ (E-Mail ist beim BVwG kein
   zulässiger Weg). F06: Legt die Behörde nicht unverzüglich auf zulässigem Weg vor, hat die Partei die Möglichkeit
-  zur Vorlage der Beschwerde „mit der Rechtsfolge, dass die Entscheidungsfrist zu laufen beginnt“. Das Modell hat
+  zur Vorlage der Beschwerde „mit der Rechtsfolge zu, dass die Entscheidungsfrist zu laufen beginnt“. Das Modell hat
   die Zwei-Monats-Frist des Verwaltungsgerichts nur gegenüber Privaten (§ 14 Abs 8); Vorlage und Beginn der Frist
   nach § 11 Abs 2 sind nicht modelliert (siehe „Nicht modelliert“).
 
@@ -128,7 +128,9 @@ ein Parameter.
 
 ## Nicht modelliert
 
-* Die Beschwerdevorentscheidung (drei Wochen, Abs 2), die Vorlagepflicht, der Instanzenzug über das
+* Die Beschwerdevorentscheidung (drei Wochen, Abs 2), die Vorlagepflicht, die Entscheidungsfrist des
+  Verwaltungsgerichts nach § 11 Abs 2 (zwei Monate; Beginn mit der Vorlage, auch durch die Partei, Fr 2026/09/0007),
+  der Instanzenzug über das
   Verwaltungsgericht hinaus (Revision, Beschwerde an den VfGH), Wiedereinsetzung im Verfahren gegen
   Private (§ 14 Abs 2 Satz 2 mit § 71 AVG), der Inhalt des Antrags (§ 14 Abs 4), das Verfahren vor dem
   Verwaltungsgericht (§ 14 Abs 3, 6, 7), die Pflicht zur Herstellung des Rechtszustands (Abs 8 Satz 3).

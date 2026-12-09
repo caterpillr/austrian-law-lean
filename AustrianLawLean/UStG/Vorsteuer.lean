@@ -67,7 +67,9 @@ Abfrage: `ris.py judikatur "UStG 1994 §12" --gericht Vwgh` (599 Treffer, die er
   Rechnung geschuldete Umsatzsteuer, berechtigt nicht zum Vorsteuerabzug“ (zu § 11 Abs 12 und § 12).
   Im Modell: `steuerTatsaechlichGeschuldet = false`.
 * VwGH 2. 9. 2026, Ra 2023/15/0056, Rechtssätze L01 bis L05, L07, L09 und L10 (ECLI:AT:VWGH:2026:RA2023150056.L01 usw.;
-  Normen: KStG § 8 Abs 2, § 12 Abs 2 Z 2 lit a), Stammrechtssatz L01: „wird eine mit der Vermietung in
+  Normen: KStG § 8 Abs 2, § 12 Abs 2 Z 2 lit a), Stammrechtssatz L01: Erreicht die tatsächliche Miete bei
+  der Überlassung von nicht dem Betriebsvermögen zuzuordnenden Wohngebäuden „nicht eine (nahezu) fremdübliche Höhe“,
+  „wird eine mit der Vermietung in
   Zusammenhang stehende Vorleistung vom Vermieter zur Gänze für verdeckte Ausschüttungen iSd § 8 Abs. 2
   KStG 1988 bezogen und tritt damit der Vorsteuerausschluss des § 12 Abs. 2 Z 2 lit. a UStG 1994 ein“;
   L03: „Kommt es zum Vorsteuerausschluss gemäß § 12 Abs. 2 Z 2 lit. a UStG 1994, unterliegt die

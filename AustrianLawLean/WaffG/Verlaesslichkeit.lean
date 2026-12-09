@@ -81,7 +81,10 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   1998 lasse sich „grundsätzlich kein generelles Erfordernis dafür ableiten“, bei einer allein bewohnten Wohnung
   neben dem Versperren „die Waffe noch durch ein zusätzliches ein- bzw aufbruchsicheres Behältnis zu sichern“.
   Das Modell nimmt die Sorgfalt der Verwahrung als Eingabe (`prognoseGut`); die Rechtssätze bestätigen, dass
-  sie nach objektiven Umständen beurteilt wird, und sind nicht weiter modelliert.
+  sie nach objektiven Umständen beurteilt wird, und sind nicht weiter modelliert. (L01 zitiert „§ 16b“ in der
+  Stammfassung BGBl. I Nr. 12/1997; das RIS hat in keiner abrufbaren Fassung (1998, 2000, 2010, heute) einen § 16b,
+  die Pflicht, Schusswaffen und Munition sicher zu verwahren, steht heute in § 15 Satz 1, siehe
+  `WaffG/Registrierung.lean`.)
 
 * **VwGH 2000/20/0396** (19. 2. 2004, Waffenpass, ECLI:AT:VWGH:2004:2000200396.X01 bis .X03): Der
   Beschwerdeführer „wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1
