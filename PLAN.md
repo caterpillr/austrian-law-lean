@@ -1016,8 +1016,10 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Art des Befunds) und eine eigene Verweisprüfung über das RIS. Im technischen Bericht seit Version 1.3 (siehe unten).
   Haralds Entscheidung zu den vier blinden Flecken der Seite (9. 12. 2026): Punkte 1, 3 und 4 als
   die folgenden drei TODOs, Punkt 2 zurückgestellt (letzter Punkt dieser Liste).
-- **Technischer Bericht Version 1.3 (Haralds Auftrag 9. 12. 2026, ohne AP-Nummer):** *Text und Review erledigt
-  (`reviews/2026-12-09-paper-bericht-v1.3.md`), Tag `bericht-v1.3` und aiXiv-Upload stehen aus (Haralds Freigabe).*
+- **Technischer Bericht Version 1.3 (Haralds Auftrag 9. 12. 2026, ohne AP-Nummer):** *Erledigt: Text und Review
+  (`reviews/2026-12-09-paper-bericht-v1.3.md`), Tag `bericht-v1.3`, auf aiXiv als Version 2 von 2612.02726 (Haralds
+  Freigabe 9. 12. 2026; aiXiv kann den deutschen Bericht nicht übersetzen, `paper/aixiv-publish.sh` schickt deshalb das
+  lokal gebaute PDF mit).*
   Anlass: Review der Version 1.2 im Licht der drei verwandten Projekte. Geändert: Zusammenfassung („jede zitierte
   Fassung“ statt „alle Normen“), Verwandte Arbeiten um die drei Projekte ergänzt, `tools/zitate.py` und die Grenzen von
   `stand.json` in der Quellendisziplin, Funde der Reviews gezählt (`tools/paper_zahlen.py`, Makros `\ZahlFunde…`),

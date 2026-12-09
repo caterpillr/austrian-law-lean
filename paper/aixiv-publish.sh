@@ -22,11 +22,15 @@ trap 'rm -rf "$work"' EXIT
 mkdir "$work/src"
 cp "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" "$here/haftungsausschluss.tex" "$work/src/"
 tar czf "$work/source.tar.gz" -C "$work/src" .
+# Der Server von aiXiv hat kein ngerman für babel und kann den Bericht nicht übersetzen (9. 12. 2026). Deshalb geht ein
+# lokal gebautes PDF mit; der Quelltext im Archiv bleibt der Quelltext dieses PDFs.
+(cd "$work/src" && latexmk -pdf -interaction=nonstopmode -halt-on-error -quiet oesterreichisches-recht-in-lean4.tex >/dev/null)
+pdf="$work/src/oesterreichisches-recht-in-lean4.pdf"
 python3 - "$here/oesterreichisches-recht-in-lean4.tex" "$here/zahlen.tex" > "$work/abstract.txt" <<'EOF'
 import re, sys
 s = open(sys.argv[1], encoding="utf-8").read()
 z = dict(re.findall(r"\\newcommand\{\\(Zahl\w+)\}\{([^}]*)\}", open(sys.argv[2], encoding="utf-8").read()))
-s = re.sub(r"\\(Zahl\w+)(\{\})?", lambda m: z[m.group(1)], s)
+s = re.sub(r"\\(Zahl\w+)(\{\})?", lambda m: z.get(m.group(1), m.group(0)), s)
 a = " ".join(s.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
 a = re.sub(r"\\(emph|code|datei)\{([^}]*)\}", r"\2", a)
 a = re.sub(r"\\enquote\{([^}]*)\}", r"„\1“", a)
@@ -36,8 +40,8 @@ echo "Archiv: $(tar tzf "$work/source.tar.gz" | grep -v '^\./$' | tr '\n' ' ')"
 if [ "${1:-}" = --new-version ]; then
   id=${2:?ID fehlt}; changelog=${3:?Changelog fehlt}; shift 3
   npx -y aixiv@latest publish --yes --new-version "$id" --changelog "$changelog" \
-    --source "$work/source.tar.gz" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
+    --source "$work/source.tar.gz" --pdf "$pdf" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
 else
   npx -y aixiv@latest publish --yes --category cs.LO \
-    --source "$work/source.tar.gz" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
+    --source "$work/source.tar.gz" --pdf "$pdf" --abstract "$(cat "$work/abstract.txt")" --no-sessions "$@"
 fi
