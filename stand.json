@@ -4340,6 +4340,7 @@
       "dokumentnummer": "NOR40216910",
       "dateien": [
         "AustrianLawLean/AngG/Entgeltfortzahlung.lean",
+        "AustrianLawLean/EFZG/Krankenstand.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
       ]

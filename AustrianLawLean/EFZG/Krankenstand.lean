@@ -82,6 +82,25 @@ Abgefragt (Review 6. 12. 2026): OGH zu § 2 EFZG.
   gibt § 5 EFZG trotz weiterdauernden Krankenstandes keine geeignete Grundlage dafür ab, einen neuen
   Entgeltfortzahlungsanspruch nach § 2 Abs 1 EFZG entstehen zu lassen (Abgehen von 9 ObA 115/05k).“
 
+Abgefragt (Issue #93, 9. 12. 2026, teilweise): Gilt der Anspruch auf halbes Entgelt (Abs 1 Satz 3) auch bei
+Arbeitsunfall und Berufskrankheit? Keine Entscheidung gefunden, die es ausspricht oder verneint. Was die
+Quellen stützen (Lesart des Modells bleibt: nein):
+* **Wortlaut** (`NOR40198617`): Abs 5 Satz 3 begrenzt wiederholte Verhinderungen auf die Dauer „nach dem ersten
+  oder zweiten Satz“ des Abs 5, nennt also nur die Wochen mit vollem Entgelt; Abs 8 lit b nennt „Abs. 1 zweiter
+  Satz und Abs. 5 zweiter Satz“. Für Angestellte entsprechend § 8 Abs 2a AngG (`NOR40216910`). Ein Satz über
+  halbes Entgelt steht nur in Abs 1 (Satz 3), bei „Krankheit (Unglücksfall)“.
+* **Materialien:** 1105 BlgNR XIII. GP (Regierungsvorlage, Zu § 2, Scan auf parlament.gv.at): „Für Arbeitsunfall
+  und Berufskrankheit bestehen jedoch Sonderregelungen“; der Anspruch könne „längstens jedoch bis zu zehn
+  Wochen je Arbeitsunfall oder Berufskrankheit“ ausgeschöpft werden. Die Vorlage kannte für Arbeiter noch kein
+  halbes Entgelt (nach Dauer 4, 6, 8, 10 Wochen; halbes Entgelt nannte sie nur für das Angestelltengesetz).
+  Der Satz über das halbe Entgelt kam erst später in das Gesetz; Ausschussbericht nicht gelesen.
+* **Rechtsprechung:** OGH 4 Ob 52/76 (15. 6. 1976, SZ 49/80, RS0058468) stützt sich auf diese Materialien für
+  die Sonderstellung des Abs 5; OGH 8 ObA 44/08s (14. 10. 2008) beschreibt den Anspruch nach Abs 5 als „mit der
+  sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt“ (RS0124306, siehe oben). OGH 10 ObS 261/95
+  (26. 3. 1996, SZ 69/79, RS0104901) sagt zu § 17a BAG, der Gesetzgeber habe eine dem § 2 Abs 5 Satz 3 EFZG entsprechende Beschränkung „bewußt unterlassen hat und
+  damit die Lehrlinge bessergestellt hat als die Arbeitnehmer, für die das EFZG gilt“. Keine dieser Stellen entscheidet ausdrücklich, ob nach acht (zehn) Wochen Arbeitsunfall
+  noch halbes Entgelt zusteht. Der Schluss auf „nein“ ist **Lesart** aus Wortlaut und Systematik.
+
 ## Spannungen
 
 ### Bei fortdauerndem Krankenstand entsteht mit dem neuen Arbeitsjahr ein neuer Anspruch
@@ -119,12 +138,13 @@ Abgefragt (Review 6. 12. 2026): OGH zu § 2 EFZG.
 für das der Anspruch gezählt wird (Arbeitsjahr = Dienstjahr, ohne Umstellung nach Abs 8; Zusammenrechnung nach Abs 3 ist als Entscheidung `zusammenrechnung` nachgebildet). Wochen werden
 ganz gezählt (Wochenmitte nicht modelliert). Ein Anspruch auf halbes Entgelt nach Abs 1 Satz 3 wird
 nur für den Krankheitsfall angesetzt; der Wortlaut von Abs 5 (Arbeitsunfall) enthält diesen Satz
-nicht.
+nicht (Issue #93, teilweise: Wortlaut von Abs 5 Satz 3 und Abs 8 lit b, Materialien und OGH stützen die
+Lesart, entscheiden aber nicht ausdrücklich; Quellen im Abschnitt Rechtsprechung).
 
 ## Nicht modelliert
 
 * Der Anspruch auf halbes Entgelt bei Arbeitsunfall (Abs 1 Satz 3 steht vor Abs 5; ob er dort
-  entsprechend gilt, ist hier offen und wird ohne Beleg nicht angenommen), die wiederholte
+  entsprechend gilt, ist hier Lesart „nein“ ohne ausdrückliche Entscheidung, siehe Issue #93), die wiederholte
   Verhinderung wegen Arbeitsunfalls (§ 2 Abs 5 Satz 3) und die Fortsetzung über das Arbeitsjahr bei
   Arbeitsunfall (RS0124306).
 * Kur- und Rehabilitationsaufenthalte (§ 2 Abs 2 und 6), Übergang des Unternehmens (§ 2 Abs 3a),
@@ -332,6 +352,15 @@ theorem wiederholt_verbraucht_vorrat (k : Krankenstand) (v n : Nat) :
   split
   · simp [Anspruch.rang]
   · split <;> (try split) <;> (try split) <;> (try split) <;> (try simp [Anspruch.rang]) <;> omega
+
+/-- Lesart des Modells (Issue #93, teilweise belegt, keine ausdrückliche Entscheidung): Bei Arbeitsunfall
+    nach drei Dienstjahren gibt es acht Wochen volles Entgelt und danach keines; bei Krankheit schon in
+    Woche 9 bis 12 halbes. Beidseitige Grenze: Woche 8 voll, Woche 9 bei Unfall `.keiner`. -/
+example :
+    anspruchInWoche { ursache := .arbeitsunfallOderBerufskrankheit, dienstjahre := 3 } 8 = .voll ∧
+    anspruchInWoche { ursache := .arbeitsunfallOderBerufskrankheit, dienstjahre := 3 } 9 = .keiner ∧
+    anspruchInWoche { ursache := .krankheit, dienstjahre := 3 } 9 = .halb := by
+  decide
 
 /-- Nach dem Ende des Vorrats besteht kein Anspruch mehr. -/
 theorem anspruch_endet (k : Krankenstand) (n : Nat)
