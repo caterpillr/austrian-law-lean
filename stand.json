@@ -50065,6 +50065,14 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
     }
   ],
   "abdeckung": [
