@@ -51,10 +51,12 @@ Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertrag
 * **Preisminderung:** Vier von acht Tagen mit 30 Prozent gemindert vom Pauschalpreis: 360 Euro; die
   entgangene Urlaubsfreude kommt beim Schadenersatz bei erheblicher Vertragswidrigkeit dazu. Die
   unterlassene Mitteilung kann beim **Schadenersatz** als Mitverschulden angerechnet werden (§ 12 Abs 2
-  Satz 3 PRG; so auch ErläutRV 1513 BlgNR XXV. GP zu § 11); die Preisminderung bleibt im Modell
-  ungekürzt, die Materialien nennen keine Kürzung (Erwägungsgrund 34 der Richtlinie (EU) 2015/2302 nennt die
-  Berücksichtigung auch bei der Preisminderung, siehe Spannungen in `PRG.Gewaehrleistung`). Ob die Rechtsprechung die Nichtmitteilung als Ursache
-  in der Sphäre des Reisenden wertet (Abs 1 Satz 2), ist offen (`laerm_preisminderung`).
+  Satz 3 PRG; so auch ErläutRV 1513 BlgNR XXV. GP zu § 11). Bei der **Preisminderung** nennt das Gesetz
+  keine Kürzung, der EuGH aber schon: Sie kann berücksichtigt werden, soweit eine Meldung die Dauer der
+  Vertragswidrigkeit hätte begrenzen können (EuGH 12. 1. 2023, C-396/21, Rn 40, zu Art 14 Abs 1 der Richtlinie
+  (EU) 2015/2302; siehe Spannungen in `PRG.Gewaehrleistung`). Hätte Anna den Lärm gleich gemeldet und wäre er
+  dann nach einem Tag abgestellt worden (drei vermeidbare Tage), blieben 90 Euro; hätte die Meldung nichts
+  geändert, bleiben 360 Euro (`laerm_preisminderung`).
 * **Obliegenheit:** Die leicht fahrlässige Verletzung der Sicherungsobliegenheit (Gefahrminderung) hatte
   keinen Einfluss auf den Einbruch: keine Leistungsfreiheit (§ 6 Abs 2 VersVG). Hätte das Schloss den
   Einbruch erschwert, wäre die Leistungsfreiheit nur „soweit“ eingetreten (§ 6 Abs 1 Satz 3,
@@ -77,9 +79,8 @@ PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`N
 ## Nicht modelliert
 
 * Die Wirkung der Kündigung des Versicherers vom 22. März auf Annas
-  eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die Rechtsprechung die unterlassene
-  Mitteilung als Ursache in der Sphäre des Reisenden (§ 12 Abs 1 Satz 2 PRG) wertet und die
-  Preisminderung deshalb kürzt (die Materialien sehen nur den Schadenersatz).
+  eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die Meldung den Lärm tatsächlich
+  verkürzt hätte (Annahme: Parameter `vermeidbareTage`); eine Entscheidung des OGH dazu gibt es im RIS nicht.
 * Ob die Umstände am Reiseziel (Ausbuchung) „unvermeidbare und außergewöhnliche Umstände“ nach § 10
   Abs 2 PRG sind; hier angenommen: nein.
 * § 9 PRG (Rechte bei Preiserhöhung über 8 Prozent), die Höhe des Ersatzes der entgangenen Urlaubsfreude
@@ -133,9 +134,13 @@ theorem ruecktritt_mit_pauschale :
 
 /-- Teil 4: Lärm an vier von acht Tagen, 30 Prozent: 36 000 Cent Preisminderung; Schadenersatz mit
     entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann beim
-    Schadenersatz als Mitverschulden angerechnet werden (die Preisminderung bleibt im Modell ungekürzt, Issue #24). -/
+    Schadenersatz als Mitverschulden angerechnet werden. Bei der Preisminderung kürzt die unterlassene
+    Mitteilung nach EuGH C-396/21 Rn 40 nur um die Tage, die eine Meldung erspart hätte: bei drei
+    vermeidbaren Tagen 9 000 Cent, wenn die Meldung nichts begrenzt hätte, bleiben es 36 000 Cent. -/
 theorem laerm_preisminderung :
     PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
+    PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 3 = 9000 ∧
+    PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 0 = 36000 ∧
     PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
     PRG.Gewaehrleistung.mitverschuldenAnrechenbar true = true := by
   decide
