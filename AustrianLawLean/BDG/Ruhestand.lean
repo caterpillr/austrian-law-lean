@@ -95,12 +95,20 @@ Abgefragt: `ris.py judikatur "BDG 1979 §13" --gericht Vwgh --text` (19 Treffer,
 
 **Annahmen:** Zeiten sind ganze Tage und Monate. Der Aufschub verschiebt den Übertritt um die gewährten Monate. Auf die Korridorpension
 wendet das Modell die Sechs-Monats-Frist des § 15b Abs 4 Satz 3 nicht an, weil es dort keine Feststellung von Schwerarbeitsmonaten
-gibt (sinngemäß, § 15c Abs 2). Das ist eine Lesart ohne Rechtsprechungsfund.
+gibt (sinngemäß, § 15c Abs 2). Das ist eine Lesart ohne Rechtsprechungsfund. Die Zwölf-Monats-Grenze für die Erklärung
+(§ 15b Abs 6 Satz 1) rechnet nach Monaten (`erklaerungZuFrueh`: Wirksamkeitsmonat minus Abgabemonat über 12); sie
+lässt also eine Erklärung am Ersten des Monats zu, die nach dem Tag gerechnet (zwölf Monate vor dem Monatsletzten) zu früh wäre.
 
 ## Nicht modelliert
 
 * Die Höhe von Ruhegenuss und Abschlägen (Pensionsgesetz 1965, AP 133), die Zeiten, die zur ruhegenussfähigen Gesamtdienstzeit zählen
   (§ 15b Abs 1 verweist auf § 1 Abs 14 PG 1965), und die Verordnung der Bundesregierung, was Schwerarbeit ist (§ 15b Abs 2 Satz 2).
+* Die Wahrung der Anspruchsvoraussetzungen, die zum 60. Lebensjahr oder danach erfüllt waren, bei späterer Ruhestandsversetzung
+  (§ 15b Abs 1 Satz 3): Das Modell prüft die Voraussetzungen stets zum Wirksamkeitstermin; die 240-Kalendermonate-Grenze für die
+  Schwerarbeitsmonate (Satz 1) ist Teil der Parameter.
+* Den Widerruf der Erklärung nach § 15b Abs 6 Satz 3 und 4 (später nur mit ausdrücklicher Zustimmung der Dienstbehörde;
+  bei (vorläufiger) Suspendierung jederzeit; Satz 2 ist mit `widerrufBisMonat` modelliert) und die Rechtsfolgen des § 14 Abs 5
+  Satz 3 und 4 (Wirksamwerden der Ruhestandsversetzung nach Ende der Zuweisung mit dem Monatsletzten).
 * Die Feststellung der Schwerarbeitsmonate mit Bescheid (§ 15b Abs 3), die Wirkung der Erklärung während einer Suspendierung
   (§ 15b Abs 5) und die Übergangsrechte für Geburtsjahrgänge vor 1954 (§ 236b) und andere Altersgrenzen älterer Beamtengruppen.
 * Das wichtige dienstliche Interesse (§ 13 Abs 2), die Gutachten der Versicherungsanstalt (§ 14 Abs 3), die Beurlaubung während des

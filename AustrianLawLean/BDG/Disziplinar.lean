@@ -109,7 +109,7 @@ Abgefragt: `ris.py judikatur "BDG 1979 §92" --gericht Vwgh --text` (581 Treffer
 
 ## Nicht modelliert
 
-* Das Verfahren im Übrigen: Disziplinaranzeige (§ 111), Einleitung (§ 123), Disziplinarverfügung (§ 125a ff. bis auf Abs 1), Disziplinarerkenntnis (§ 126 im Übrigen),
+* Das Verfahren im Übrigen: Disziplinaranzeige (§ 111), Einleitung (§ 123), Disziplinarverfügung (§§ 131, 132), Verhandlung (§§ 124, 125a im Übrigen), Disziplinarerkenntnis (§ 126 im Übrigen),
   Beschwerde (§ 135a), Wiederaufnahme, Strafaussprüche und das Absehen von der Strafe (§ 115), Tilgung (§ 134a), Verjährung der Strafvollstreckung.
 * Die Hemmungsgründe des § 94 Abs 2 und 3 im Einzelnen (nur die Summe der Hemmungstage), die Bundesdisziplinarbehörde als Behörde und Disziplinaranwalt.
 * Die Verminderung der Kürzung nach § 112 Abs 4 Satz 4 und § 26 Abs 5 PG 1965, die Rückforderung nach § 13a GehG (AP 133), § 112 Abs 3, 6 bis 8.
@@ -382,8 +382,11 @@ theorem auszahlung_gekuerzt_hoechstens_zwei_drittel (m : Nat) (b : Bool) (e : Op
 theorem vorlaeufig_ungekuerzt (m : Nat) (b : Bool) (e : Option Nat) : auszahlung m .vorlaeufig b e = m := by
   simp [auszahlung]
 
-/-- § 112 Abs 4 Satz 3: Der nach Verfügung der Suspendierung hereinzubringende, über die gekürzten Bezüge hinaus ausgezahlte Betrag eines Monats. -/
-def rueckforderungJeMonat (monatsbezug : Nat) : Nat := monatsbezug - 2 * monatsbezug / 3
+/-- § 112 Abs 4 Satz 3: Der nach Verfügung der Suspendierung hereinzubringende, über die gekürzten Bezüge hinaus ausgezahlte Betrag eines
+    Monats: der in der vorläufigen Suspendierung ungekürzt ausgezahlte Monatsbezug minus der nach Verfügung gekürzten Auszahlung (`auszahlung`,
+    mit der Erhöhung der Kürzung nach Abs 5). -/
+def rueckforderungJeMonat (monatsbezug : Nat) (nebenbeschaeftigung : Bool) (nebeneinkuenfte : Option Nat) : Nat :=
+  monatsbezug - auszahlung monatsbezug .verfuegt nebenbeschaeftigung nebeneinkuenfte
 
 example :
     suspendierungspflicht ⟨true, false, false, false⟩ = .vorlaeufigZuVerfuegen ∧
@@ -396,7 +399,9 @@ example :
     auszahlung 300000 .verfuegt true (some 150000) = 150000 ∧
     -- Nebeneinkünfte nicht bekannt gegeben: der Monatsbezug gilt als Einkommen, Auszahlung auf 0
     auszahlung 300000 .verfuegt true none = 0 ∧
-    rueckforderungJeMonat 300000 = 100000 := by
+    rueckforderungJeMonat 300000 false none = 100000 ∧
+    -- mit Nebeneinkünften 150000 ist die Kürzung um 50000 höher: 150000 sind hereinzubringen
+    rueckforderungJeMonat 300000 true (some 150000) = 150000 := by
   decide
 
 /-! ## Einstellung, Verhandlung und Erkenntnis (§§ 118, 125a, 126 BDG) -/

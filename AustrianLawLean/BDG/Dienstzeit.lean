@@ -96,8 +96,9 @@ Abgefragt: `ris.py judikatur "BDG 1979 §49" --gericht Vwgh --text` (176 Treffer
   Verhinderung. Anlehnung an die Fristberechnung des AVG ist nicht ausdrücklich geregelt. **Issue-Kandidat.**
 * Beim Ausgleich 1 : 1,5 wird bei ungeraden Minuten aufgerundet; das Gesetz sagt nichts zur Rundung. **Issue-Kandidat.**
 * Mitteilungsfrist (Abs 6) und Ausgleichsfrist (Abs 8) enden mit dem letzten Tag des jeweiligen Kalendermonats.
-* Die Beschränkung „nach Möglichkeit“ im selben Quartal (Abs 2) und die Reihenfolge Nachtzeit (Abs 2, 7) sind Verwaltungsermessen und nicht
-  modelliert.
+* Die Beschränkung „nach Möglichkeit“ im selben Quartal (Abs 2) ist Verwaltungsermessen. Die Reihenfolge, Mehrdienstleistungen außerhalb der
+  Nachtzeit vor denen in der Nachtzeit auszugleichen (Abs 2 Satz 2), ist ein Gebot, aber nicht modelliert (die Minuten sind nicht nach Tageszeit unterteilt).
+* Fristen enden nach dem Modell auch an Samstagen, Sonntagen und Feiertagen; die Verschiebung nach § 33 Abs 2 AVG wird nicht angewendet.
 
 ## Nicht modelliert
 
@@ -314,12 +315,13 @@ theorem gleichhaltung_alle_vier (g : Gleichhaltung) :
   unfold anerkennung
   simp
 
-/-- Beispiele: Gemeldet am letzten Tag der Frist, einen Tag danach, mit zwei Tagen Verhinderung. -/
+/-- Beispiele: Erbracht am Mittwoch, 2. Dezember 2026; gemeldet am letzten Tag der Frist (9. Dezember), einen Tag danach, mit
+    zwei Tagen Verhinderung (bis 11. Dezember). -/
 example :
-    let g : Gleichhaltung := ⟨true, true, true, ⟨2026, 12, 1⟩, some ⟨2026, 12, 8⟩, 0⟩
+    let g : Gleichhaltung := ⟨true, true, true, ⟨2026, 12, 2⟩, some ⟨2026, 12, 9⟩, 0⟩
     anerkennung true g = .angeordnet ∧ anerkennung false g = .gleichgehalten ∧
-    anerkennung false { g with gemeldet := some ⟨2026, 12, 9⟩ } = .nichtAnerkannt ∧
-    anerkennung false { g with gemeldet := some ⟨2026, 12, 10⟩, verhinderungTage := 2 } = .gleichgehalten ∧
+    anerkennung false { g with gemeldet := some ⟨2026, 12, 10⟩ } = .nichtAnerkannt ∧
+    anerkennung false { g with gemeldet := some ⟨2026, 12, 11⟩, verhinderungTage := 2 } = .gleichgehalten ∧
     anerkennung false { g with gemeldet := none } = .nichtAnerkannt ∧
     anerkennung false { g with schadensabwehr := false } = .nichtAnerkannt := by
   decide

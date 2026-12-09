@@ -251,7 +251,8 @@ def geheimhaltung (t : Tatsache) (_dienstverhaeltnisBeendet : Bool) : Geheimhalt
       && !t.gruende.isEmpty && t.erforderlichUndVerhaeltnismaessig then .geheimzuhalten
   else .keinGebotNachParagraph46
 
-/-- Befund: Die Beendigung des Dienstverhältnisses ändert die Pflicht nicht (§ 46 Abs 2). -/
+/-- Befund (ausgewiesen: Das Modell wertet den Parameter nicht aus, der Satz folgt aus der Definition; er hält die Aussage
+    des § 46 Abs 2 fest): Die Beendigung des Dienstverhältnisses ändert die Pflicht nicht. -/
 theorem beendigung_aendert_nichts (t : Tatsache) :
     geheimhaltung t true = geheimhaltung t false := rfl
 

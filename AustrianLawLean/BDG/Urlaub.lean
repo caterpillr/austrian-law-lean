@@ -71,6 +71,11 @@ Abgefragt: `ris.py judikatur "BDG 1979 §65" --gericht Vwgh --text` (20 Treffer,
 
 * Verfall des Urlaubs (§ 69), Urlaubsverbrauch und Verfall im Einzelnen, Erkrankung während des Urlaubs, Sonderurlaub (§ 74), Pflegefreistellung,
   Ausmaß nach § 72 (Beamte im Schuldienst), verlängerter Dienstplan (§ 65 Abs 4).
+* Die Mittelung des Beschäftigungsausmaßes über das Kalenderjahr bei Änderungen (§ 66 Abs 2: `prozent` ist das schon gemittelte Ausmaß), der
+  Beginn der Aliquotierung (Abs 3 Satz 2: ab Verfügung oder Antritt; `abzugstage` sind schon so gezählt), die Unterscheidung der Zeiten nach Abs 3 Z 1
+  bis 3 und das Zusammentreffen beider Kürzungen (Abs 1 und Abs 3 nacheinander: die Reihenfolge der Rundung ist offen, **Issue-Kandidat**).
+* Beim Eintrittsjahr (§ 65 Abs 3) setzt `eintrittsjahrAusmassNachAusbildung` voraus, dass das Ausbildungsverhältnis dem Dienstverhältnis unmittelbar
+  voranging; `ende` ist das Ende des Eintrittsjahres und `verbraucht` höchstens das errechnete Ausmaß (sonst gibt die Natürlichsubtraktion 0).
 * Urlaubsentschädigung, Urlaubsersatzleistung und Unionsrecht (siehe oben; AP 133).
 
 Keine Rechtsauskunft. Siehe README.
@@ -132,8 +137,9 @@ theorem aufrunden_hoechstens_knapp_mehr (a b : Nat) (hb : 0 < b) : aufrunden a b
 
 /-! ## Eintrittsjahr (§ 65 Abs 2 und 3 BDG) -/
 
-/-- Anzahl der begonnenen Monate des Dienstverhältnisses im Eintrittsjahr (Beginn und Ende im selben Kalenderjahr). -/
-def begonneneMonate (beginn ende : Datum) : Nat := ende.monat + 1 - beginn.monat
+/-- Anzahl der begonnenen Kalendermonate von `beginn` bis `ende` einschließlich (auch über den Jahreswechsel, etwa bei einem
+    Ausbildungsbeginn im Vorjahr nach Abs 3). Ist `ende` vor `beginn`, ist das Ergebnis 0. -/
+def begonneneMonate (beginn ende : Datum) : Nat := (ende.jahr * 12 + ende.monat + 1) - (beginn.jahr * 12 + beginn.monat)
 
 /-- Hat das Dienstverhältnis im Eintrittsjahr ununterbrochen sechs Monate gedauert? Der Tag, der dem Ablauf von sechs Monaten
     entspricht, ist der Vortag von `beginn + 6 Monate`. -/
@@ -157,13 +163,16 @@ theorem sechs_monate_voller_urlaub (voll : Nat) (b e : Datum) (h : sechsMonateGe
 
 /-- Beispiele: Beginn 15. Mai 2026 (sechs Monate laufen bis 14. November: voll), Beginn 1. Juli 2026 (sechs Monate bis 31. Dezember: voll),
     Beginn 2. Juli 2026 (sechs Monate wären erst am 1. Jänner 2027 voll: sechs begonnene Monate, also 6/12), Beginn 1. Dezember 2026
-    (ein Zwölftel, aufgerundet), Beginn im Ausbildungsverhältnis am 1. März mit 40 verbrauchten Stunden. -/
+    (ein Zwölftel, aufgerundet), Beginn im Ausbildungsverhältnis am 1. März mit 40 verbrauchten Stunden; Ausbildungsbeginn im Vorjahr
+    (1. Dezember 2025, vier begonnene Monate bis 31. März 2026, aber noch keine sechs Monate). -/
 example :
     eintrittsjahrAusmass 200 ⟨2026, 5, 15⟩ ⟨2026, 12, 31⟩ = 200 ∧
     eintrittsjahrAusmass 200 ⟨2026, 7, 1⟩ ⟨2026, 12, 31⟩ = 200 ∧
     eintrittsjahrAusmass 200 ⟨2026, 7, 2⟩ ⟨2026, 12, 31⟩ = 100 ∧
     eintrittsjahrAusmass 200 ⟨2026, 12, 1⟩ ⟨2026, 12, 31⟩ = 17 ∧
-    eintrittsjahrAusmassNachAusbildung 200 ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ 40 = 160 := by
+    eintrittsjahrAusmassNachAusbildung 200 ⟨2026, 3, 1⟩ ⟨2026, 12, 31⟩ 40 = 160 ∧
+    begonneneMonate ⟨2025, 12, 1⟩ ⟨2026, 3, 31⟩ = 4 ∧
+    eintrittsjahrAusmassNachAusbildung 120 ⟨2025, 12, 1⟩ ⟨2026, 3, 31⟩ 0 = 40 := by
   decide
 
 /-! ## Beschäftigungsausmaß und Aliquotierung (§ 66 BDG) -/

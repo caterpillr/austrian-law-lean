@@ -7,7 +7,7 @@ import AustrianLawLean.BDG.Urlaub
 import AustrianLawLean.BDG.Disziplinar
 
 /-!
-# Fall: Ein Jahr im Bundesdienst, vom ersten Urlaub bis zum Verweis
+# Fall: Ein Jahr im Bundesdienst, vom Urlaub im Eintrittsjahr bis zur Verjährung
 
 **Fiktiver Fall.** Alle Personen, Dienststellen und Zahlen sind erfunden; es gibt keinen Bezug zu einem wirklichen Fall.
 
@@ -25,7 +25,7 @@ Vollzeit, Dienstort Graz. Ihr Monatsbezug beträgt 3 200 Euro. Sie fragt sich:
 5. An einem Mittwoch im Februar 2027 arbeitet sie drei Stunden länger, ohne dass es ihr jemand angeordnet hat. Wird das als Mehrdienstleistung anerkannt, wenn sie es
    am 10. Tag meldet? Und wenn eine angeordnete Mehrdienstleistung am Quartalsende nicht ausgeglichen ist?
 6. Sie wird disziplinär belangt. Welche Strafen gibt es bei 3 200 Euro, und ist eine Verfügung am 16. Juli 2027 noch zulässig, wenn die Dienstbehörde am 15. Jänner 2027
-   Kenntnis erlangt hat?
+   Kenntnis erlangt und bis dahin nicht Anzeige erstattet hat?
 7. Ihr Abteilungsleiter ist am 1. Juni 1962 geboren: Wann ist sein letzter Diensttag, und wann der eines Kollegen, der am 2. Juni 1962 geboren ist?
 
 ## Was der Fall zeigt
@@ -44,7 +44,7 @@ Vollzeit, Dienstort Graz. Ihr Monatsbezug beträgt 3 200 Euro. Sie fragt sich:
 * **Mehrdienstleistung:** Eine nicht angeordnete Mehrdienstleistung wird nur anerkannt, wenn alle vier Voraussetzungen des § 49 Abs 1 Satz 2 BDG vorliegen, auch die Meldung binnen einer Woche;
   bei Meldung am zehnten Tag ist das nicht der Fall (`mdl_nicht_anerkannt`). Die nicht ausgeglichene angeordnete Werktagsmehrdienstleistung wird mit Quartalsende zur Überstunde
   (`mdl_wird_ueberstunde`).
-* **Strafen und Verjährung:** Bei 3 200 Euro ist bis 3 200 Euro Geldbuße, darüber bis 16 000 Euro Geldstrafe, mehr gibt es nicht (`strafen_bei_3200`); die Verfügung am 16. Juli 2027 ist nach sechs Monaten ab
+* **Strafen und Verjährung (ohne Anzeige binnen der Frist):** Bei 3 200 Euro ist bis 3 200 Euro Geldbuße, darüber bis 16 000 Euro Geldstrafe, mehr gibt es nicht (`strafen_bei_3200`); die Verfügung am 16. Juli 2027 ist nach sechs Monaten ab
   Kenntnis am 15. Jänner 2027 verspätet (`verfuegung_verspaetet`).
 * **Letzter Diensttag (Lesart):** Wer am 1. Juni 1962 geboren ist, scheidet mit Ablauf des 31. Mai 2027 aus, wer am 2. Juni 1962 geboren ist, erst mit Ablauf des 30. Juni 2027
   (`ruhestand_erster_und_zweiter`). Das folgt der Konvention, dass das Lebensjahr mit Ablauf des Vortags des Geburtstags vollendet ist.

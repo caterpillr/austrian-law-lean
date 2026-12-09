@@ -16,7 +16,8 @@ namespace AustrianLawLean.Fragen.Dienstrecht
 
 open BDG.Dienstpflichten in
 /-- **Frage:** Ich bin Bundesbeamter in Vollzeit und gebe am Abend gegen Honorar Nachhilfe. Habe ich das zu melden?
-    **Antwort:** Ja, eine erwerbsmäßige Nebenbeschäftigung ist der Dienstbehörde unverzüglich zu melden (§ 56 Abs 3 BDG); eine Genehmigung
+    **Antwort:** Ja, wenn die Nachhilfe erwerbsmäßig ist, also nicht nur einmal oder gelegentlich ohne Einnahmeabsicht erfolgt (die Frage nimmt das an):
+    Eine erwerbsmäßige Nebenbeschäftigung ist der Dienstbehörde unverzüglich zu melden (§ 56 Abs 3 BDG); eine Genehmigung
     brauche ich nur, wenn meine Wochendienstzeit herabgesetzt ist, ich Teilzeit nach MSchG oder VKG habe oder im Karenzurlaub bin (Abs 4).
     Sie darf den Dienst nicht behindern, keine Befangenheit vermuten lassen und keine wesentlichen dienstlichen Interessen gefährden
     (Abs 2); sonst hat sie die Dienstbehörde mit schriftlicher Weisung zu untersagen (Abs 6). -/
@@ -68,9 +69,10 @@ theorem frage_urlaub_43 :
 /-! ## Dienstrecht: Disziplinarverfahren -/
 
 open BDG.Disziplinar in
-/-- **Frage:** Mein Dienststellenleiter hat am 15. Jänner 2027 von einem Vorfall erfahren und am 16. Juli 2027 eine Disziplinarverfügung erlassen. Kann ich noch
-    bestraft werden? **Antwort:** Nein, die Disziplinarverfügung ist nach § 94 Abs 1 Z 1 BDG nur binnen sechs Monaten ab Kenntnis zulässig; die Frist
-    endete am 15. Juli 2027 (ohne Hemmung). Am 15. Juli 2027 wäre die Verfügung noch rechtzeitig gewesen. -/
+/-- **Frage:** Meine Dienstbehörde hat am 15. Jänner 2027 von einem Vorfall erfahren und erst am 16. Juli 2027 eine Disziplinarverfügung erlassen; eine Anzeige an die
+    Bundesdisziplinarbehörde gab es bis dahin nicht. Kann ich noch bestraft werden? **Antwort:** Nein, nach § 94 Abs 1 Z 1 BDG darf die Dienstbehörde nur binnen
+    sechs Monaten ab ihrer Kenntnis eine Disziplinarverfügung erlassen (oder Anzeige erstatten); die Frist endete am 15. Juli 2027 (ohne Hemmung). Am 15. Juli 2027
+    wäre die Verfügung noch rechtzeitig gewesen. Wäre in der Frist Anzeige erstattet worden, hätte das Disziplinarverfahren weitergeführt werden können (Z 2 und 3). -/
 theorem frage_disziplinarverfuegung_sechs_monate :
     pruefeVerjaehrung
       { kenntnis := ⟨2027, 1, 15⟩, ende := ⟨2027, 1, 10⟩, weg := .disziplinarverfuegung, verfuegungOderAnzeige := some ⟨2027, 7, 16⟩,

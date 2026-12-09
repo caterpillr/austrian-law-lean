@@ -83,13 +83,18 @@ Abgefragt: `ris.py judikatur "BDG 1979 §10" --gericht Vwgh --text` (229 Treffer
   Fall unzulässig (`anlass_macht_unzulaessig`).
 * **Beweislast bei Abs 5 nicht für alle sechs Anlässe (`beweislast_nur_ab_nebenbeschaeftigung`):** Die
   Beweislastumkehr des Abs 7 nennt nur Z 4 bis 6 und das Auskunftsverlangen (§ 5a); bei Telearbeit,
-  Kinderteilzeit und Pflegeteilzeit (Z 1 bis 3) sieht der Wortlaut des Abs 7 sie nicht vor.
+  Kinderteilzeit und Pflegeteilzeit (Z 1 bis 3) sieht der Wortlaut des Abs 7 sie nicht vor. Der Satz selbst
+  ist ausgewiesen: Er entfaltet die Tabelle `dienstgeberTraegtBeweislast`, die den Wortlaut des Abs 7 abbildet.
 * **Definitivstellung (`definitiv_ohne_antrag_nie`, `definitiv_nach_sechs_jahren`, `disziplinarverfahren_hemmt`):**
   Sie tritt nur auf Antrag ein, nach sechs Jahren provisorischem Dienstverhältnis einschließlich eingerechneter
   Zeiten, und nicht während eines Disziplinarverfahrens und bis zu drei Monate danach.
 
 **Annahmen:** Zeiten sind ganze Tage; Fristen laufen wie nach § 32 Abs 2 AVG (Ende am Tag mit gleicher Zahl, am
-letzten Tag des Monats, wenn der Tag fehlt; kein Verschieben auf Werktage). Der Tag der Kündigung ist der Tag der
+letzten Tag des Monats, wenn der Tag fehlt; kein Verschieben auf Werktage nach § 33 Abs 2 AVG). Die Probezeit (sechs Monate
+ab Dienstbeginn) und der zweite Jahrestag rechnen mit `Datum.plusMonate` und seiner Klemmregel: Beginnt das Dienstverhältnis
+am 29., 30. oder 31. eines Monats, kann das Ende der Probezeit oder des zweiten Dienstjahres nach anderer Lesart einen
+Tag später liegen (Beginn 31. August 2026: Probezeit nach dem Modell bis 27. Februar 2027, nach der Lesart, dass die Frist
+am letzten Tag des Monats endet, bis 28. Februar 2027); der Fall ist nicht entschieden. Der Tag der Kündigung ist der Tag der
 Zustellung. Bei Beamten, für die die Probezeit nicht gilt (Abs 3 Satz 2), nimmt das Modell die Kündigungsfrist
 von zwei Kalendermonaten an (die zweite Stufe), den Wortlaut „nach Ablauf der Probezeit“ als erfüllt gelesen.
 Das ist eine Lesart ohne Rechtsprechungsfund.
@@ -268,9 +273,9 @@ def inProbezeit (beginn kuendigung : Datum) (keineProbezeit : Bool) : Bool :=
 def staffel (inProbezeit vorZweitemJahrestag : Bool) : Nat :=
   if inProbezeit then 1 else if vorZweitemJahrestag then 2 else 3
 
-/-- Die Staffel wird nie kürzer, wenn weder die Probezeit noch die Zeit vor dem zweiten Jahrestag
-    verlassen wurde, das heißt: Gilt `p2 = true` nur, wenn `p1 = true` und `q2 = true` nur, wenn `q1 = true`,
-    dann ist `staffel p1 q1 ≤ staffel p2 q2`. -/
+/-- Die Staffel wird nie kürzer, je später gekündigt wird: Wer später noch in der Probezeit ist (`p2`), war es
+    auch früher (`p1`), und wer später noch vor dem zweiten Jahrestag ist (`q2`), war es auch früher (`q1`);
+    dann ist `staffel p1 q1 ≤ staffel p2 q2` (die Frist beim späteren Termin ist mindestens so lang). -/
 theorem staffel_mono (p1 p2 q1 q2 : Bool) (hp : p2 = true → p1 = true) (hq : q2 = true → q1 = true) :
     staffel p1 q1 ≤ staffel p2 q2 := by
   cases p1 <;> cases p2 <;> cases q1 <;> cases q2 <;> simp_all [staffel]
@@ -288,7 +293,7 @@ def kuendigungsende (kuendigung : Datum) (n : Nat) : Datum :=
   let d := plusMonate kuendigung n
   ⟨d.jahr, d.monat, tageImMonat d.jahr d.monat⟩
 
-/-- Befund: Der Endtermin ist ein Monatsletzter. -/
+/-- Befund (ausgewiesen: Das folgt aus der Definition von `kuendigungsende`): Der Endtermin ist ein Monatsletzter. -/
 theorem kuendigungsende_ist_monatsletzter (k : Datum) (n : Nat) :
     (kuendigungsende k n).tag = tageImMonat (kuendigungsende k n).jahr (kuendigungsende k n).monat := by
   rfl

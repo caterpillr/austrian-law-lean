@@ -89,7 +89,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §38" --gericht Vwgh --text` (676 Treffer
 * **Dienstbereiche (`dienstbereich_ohne_interessenpruefung`):** Bei Dienstbereichen, in denen turnusmäßig versetzt wird (§ 41 Abs 1), fällt die
   Prüfung des Interesses und des Ortsverbots weg.
 * **Überstellung (`ueberstellung_von_amts_wegen_nur_gleich_oder_hoeher`):** Von Amts wegen darf nur in die gleiche oder eine höhere Gruppe (kleinere
-  Ziffer) überstellt werden.
+  Ziffer) überstellt werden (Schranke des § 38 Abs 10; Abs 9 verlangt von Amts wegen zusätzlich ein wichtiges dienstliches
+  Interesse, das das Modell nicht prüft). Der Satz entfaltet nur die Definition `ueberstellung`: **ausgewiesen.**
 * **Verwendungsänderung (`abberufung_gleichwertig_keine_versetzung`, `abberufung_ohne_zuweisung_ist_versetzung`):** Eine Abberufung ist einer
   Versetzung gleichzuhalten, wenn die neue Verwendung nicht gleichwertig ist, die Beförderungsaussichten verschlechtert oder keine
   neue Verwendung (rechtzeitig) zugewiesen wird. Die Ausnahmen des Abs 4 gelten nur in ihrem engen Rahmen.
@@ -107,7 +108,9 @@ Abgefragt: `ris.py judikatur "BDG 1979 §38" --gericht Vwgh --text` (676 Treffer
 ## Nicht modelliert
 
 * § 39 (Dienstzuteilung), § 38 Abs 7 Satz 1 und 3 (Bescheidform, Besetzungssperre), Abs 8 (Übersiedlungsfrist), Abs 9 (Überstellung auf
-  Antrag) und § 8 Abs 2 (Zustimmung) im Einzelnen, § 41 Abs 2 bis 4 sowie die Mitwirkung der Personalvertretung.
+  Antrag und das wichtige dienstliche Interesse bei der Überstellung von Amts wegen) und § 8 Abs 2 (Zustimmung) im Einzelnen, § 41 Abs 2 bis 4 sowie die Mitwirkung der Personalvertretung.
+* Die Wirkung des § 41 Abs 1 auf § 38 Abs 6 und 7 (Rechtsfolgen und Form der Versetzung) und auf § 40 Abs 2: Das Modell lässt bei
+  Dienstbereichen nur die Prüfung des Interesses und des Ortsverbots (§ 38 Abs 2 bis 4) entfallen.
 * Gehaltsrechtliche Folgen von Versetzung und Verwendungsänderung (Verwendungszulage, Abzug nach § 40 GehG, AP 133).
 * Die Auswahl des „schonendsten Mittels“ (siehe oben) und der Rechtsschutz (Beschwerde, Feststellungsantrag).
 
@@ -278,19 +281,22 @@ def Verwendungsgruppe.ziffer : Verwendungsgruppe → Nat
 
 /-- Ergebnis der Prüfung einer Überstellung. -/
 inductive Ueberstellung where
-  /-- Von Amts wegen zulässig: in die gleiche oder eine höhere Gruppe (kleinere oder gleiche Ziffer). -/
-  | vonAmtsWegenZulaessig
+  /-- Die Gruppenschranke des Abs 10 ist eingehalten: in die gleiche oder eine höhere Gruppe (kleinere oder gleiche Ziffer).
+      Das ist nur die Schranke; von Amts wegen verlangt Abs 9 außerdem ein wichtiges dienstliches Interesse (nicht modelliert). -/
+  | gruppenschrankeEingehalten
   /-- Nicht von Amts wegen: nur mit Zustimmung (§ 8 Abs 2 BDG, VwGH Ra 2023/12/0097) oder auf Antrag. -/
   | nurMitZustimmungOderAntrag
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 10 BDG: Überstellung von Amts wegen von der Gruppe `aktuell` in die Gruppe `neu`. -/
+/-- § 38 Abs 10 BDG: Gruppenschranke der Überstellung von Amts wegen von der Gruppe `aktuell` in die Gruppe `neu`
+    (Abs 9 verlangt zusätzlich ein wichtiges dienstliches Interesse, das hier nicht geprüft wird). -/
 def ueberstellung (aktuell neu : Verwendungsgruppe) : Ueberstellung :=
-  if neu.ziffer ≤ aktuell.ziffer then .vonAmtsWegenZulaessig else .nurMitZustimmungOderAntrag
+  if neu.ziffer ≤ aktuell.ziffer then .gruppenschrankeEingehalten else .nurMitZustimmungOderAntrag
 
-/-- Befund: Von Amts wegen darf nur in die gleiche oder eine höhere Gruppe überstellt werden. -/
+/-- Befund: Von Amts wegen darf nur in die gleiche oder eine höhere Gruppe überstellt werden (Schranke des Abs 10; ausgewiesen:
+    entfaltet `ueberstellung`). -/
 theorem ueberstellung_von_amts_wegen_nur_gleich_oder_hoeher (a n : Verwendungsgruppe) :
-    ueberstellung a n = .vonAmtsWegenZulaessig ↔ n.ziffer ≤ a.ziffer := by
+    ueberstellung a n = .gruppenschrankeEingehalten ↔ n.ziffer ≤ a.ziffer := by
   unfold ueberstellung
   split <;> simp_all
 
@@ -301,7 +307,7 @@ theorem ueberstellung_abwaerts_nur_mit_zustimmung (a n : Verwendungsgruppe) (h :
   split <;> first | rfl | (exfalso; omega)
 
 example :
-    ueberstellung .gehobener .hoeherer = .vonAmtsWegenZulaessig ∧ ueberstellung .gehobener .gehobener = .vonAmtsWegenZulaessig ∧
+    ueberstellung .gehobener .hoeherer = .gruppenschrankeEingehalten ∧ ueberstellung .gehobener .gehobener = .gruppenschrankeEingehalten ∧
     ueberstellung .gehobener .fachdienst = .nurMitZustimmungOderAntrag := by
   decide
 

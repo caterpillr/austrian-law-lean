@@ -57,7 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "BDG 1979 §20" --gericht Vwgh --text` (73 Treffer, die ersten zehn gelesen).
 * **VwGH Ro 2019/12/0008 (ECLI:AT:VWGH:2021:RO2019120008.J03):** Der Gerichtshof bezeichnet den „maßgeblichen“ Einfluss des
-  § 20 BDG als Voraussetzung der Ersatzpflicht und gibt die Materialien wieder (AB 1610 BlgNR 24. GP): „[b]loße
+  § 20 BDG als Voraussetzung der Konventionalstrafe der Wartefrist (im Rechtssatz „Schadenersatzpflicht“; Vergleich mit dem NÖ LBedG 2006, das nur „Einfluss“ verlangt) und gibt die Materialien wieder
+  (AB 1610 BlgNR 24. GP): „[b]loße
   Beratungs- und Informationstätigkeiten im Rahmen der dienstlichen Aufgaben - wie sie etwa auch in § 43 Abs. 3 BDG 1979 als
   allgemeine Dienstpflicht normiert sind - … keinen maßgeblichen Einfluss“. Ob Einfluss „maßgeblich“ war, ist Wertung
   (Parameter `massgeblicherEinfluss`).
@@ -69,8 +70,8 @@ Abgefragt: `ris.py judikatur "BDG 1979 §20" --gericht Vwgh --text` (73 Treffer,
 
 ## Befunde
 
-* **Ausbildungskosten schmelzen linear ab (`ersatz_mono`, `ersatz_null_nach_48_monaten`):** Mit jedem vollendeten Monat nach
-  der Ausbildung sinkt der Ersatz um ein Achtundvierzigstel der Kosten; nach 48 Monaten ist er null, bei Piloten nach 96
+* **Ausbildungskosten schmelzen ab (`ersatz_mono`, `ersatz_null_nach_48_monaten`):** Das Modell rechnet eine gerade Abschreibung:
+  Mit jedem vollendeten Monat nach der Ausbildung sinkt der Ersatz um ein Achtundvierzigstel der Kosten (abgerundet); nach 48 Monaten ist er null, bei Piloten nach 96
   (`ersatz_pilot_nach_48_monaten`). Er ist nie höher als die Kosten (`ersatz_le_kosten`).
 * **Kein Ersatz bei Tod oder Landesverwaltungsgericht (`kein_ersatz_bei_tod`):** Die Ersatzpflicht trifft nur die Auflösungsgründe Z 1
   bis 5 des Abs 1 (Z 1, 2, 3, 3a, 4, 4a, 5), nicht Z 6 und Z 7.
@@ -102,6 +103,9 @@ nicht geprüft). Die Höchstbeitragsgrundlage und der Referenzbetrag des GehG si
 * Ob die Tätigkeit „geeignet ist, das Vertrauen der Allgemeinheit in die sachliche Wahrnehmung ihrer oder seiner vormals dienstlichen Aufgaben zu beeinträchtigen“ und ob das Fortkommen „unbillig
   erschwert“ wird (Wertungen, Parameter).
 * Die Anrechnung der Zeiten als Vertragsbediensteter (Abs 6) und die Zuständigkeit.
+* Die schriftliche und nachweisliche Unterrichtung über das Verbot und seine Ausnahmen (Abs 3c): Das Modell prüft das Verbot
+  unabhängig davon, ob sie erfolgt ist. Karenzurlaube, die bei der Abschmelzung der Ausbildungskosten nicht zählen (Abs 7:
+  alle außer der Karenz nach MSchG und VKG): Die vollendeten Monate sind Parameter und schon bereinigt gedacht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -205,7 +209,7 @@ theorem ersatz_le_kosten (g : Aufloesungsgrund) (k : Option Kuendigungsgrund) (k
       · exact restbetrag_le _ _ _ (by split <;> decide)
 
 /-- Befund: Je länger das Dienstverhältnis nach der Ausbildung dauert, desto weniger ist zu ersetzen: Der Ersatz
-    sinkt nie, wenn die vollendeten Monate steigen. -/
+    steigt nie, wenn die vollendeten Monate steigen (gerade Abschreibung, abgerundet). -/
 theorem ersatz_mono (g : Aufloesungsgrund) (k : Option Kuendigungsgrund) (kosten ref m1 m2 : Nat) (p : Bool)
     (h : m1 ≤ m2) :
     ausbildungskostenErsatz g k kosten ref m2 p ≤ ausbildungskostenErsatz g k kosten ref m1 p := by
@@ -305,7 +309,8 @@ structure Wartefrist where
   fortkommenUnbillig : Bool
   /-- Der Dienstgeber hat schuldhaft Anlass zum Austritt gegeben (Abs 3b Z 3). -/
   anlassZumAustritt : Bool
-  /-- Kündigungsgrund, wenn der Dienstgeber das provisorische Dienstverhältnis gekündigt hat (Abs 3b Z 4). -/
+  /-- Kündigungsgrund, wenn der Dienstgeber das provisorische Dienstverhältnis gekündigt hat (Abs 3b Z 4);
+      `none` heißt: Der Dienstgeber hat nicht gekündigt (die Auflösung beruht auf anderem, etwa Austritt oder Entlassung). -/
   kuendigungDurchDienstgeber : Option Kuendigungsgrund
 
 /-- Liegt der Tag der Tätigkeit in den sechs Monaten nach der Auflösung: nach der Auflösung und spätestens an dem
@@ -339,15 +344,16 @@ theorem kleiner_bezug_ausgenommen (hbg : Nat) (w : Wartefrist) (h : w.monatsbezu
   repeat' split
   all_goals first | (simp; done) | (simp_all; omega)
 
-/-- Beispiel (alle Ausgänge): Auflösung am 31. 3. 2027, Tätigkeit am 15. 6. 2027 (in den sechs Monaten bis 30. 9. 2027),
+/-- Beispiel (alle Ausgänge): Auflösung am 31. 8. 2026, Tätigkeit am 15. 11. 2026 (in den sechs Monaten bis 28. 2. 2027,
+    dem Tag, den die Klemmregel für den 31. 2. ergibt),
     bei einem Rechtsträger ohne Kontrolle des Rechnungshofs mit maßgeblichem Einfluss. Bei einem Monatsbezug von
     6 000 Euro (600 000 Cent; Schwelle 20 mal 231 Euro gleich 4 620 Euro) sind 18 000 Euro Konventionalstrafe fällig; bei
-    4 000 Euro ist der Beamte ausgenommen; am 1. 10. 2027 ist die Frist vorbei. -/
+    4 000 Euro ist der Beamte ausgenommen; am 1. 3. 2027 ist die Frist vorbei. -/
 example :
-    let w : Wartefrist := ⟨⟨2027, 3, 31⟩, ⟨2027, 6, 15⟩, false, true, true, 600000, false, false, none⟩
+    let w : Wartefrist := ⟨⟨2026, 8, 31⟩, ⟨2026, 11, 15⟩, false, true, true, 600000, false, false, none⟩
     pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 w = .verbotenMitStrafe 1800000 ∧
     pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with monatsbezug := 400000 } = .ausgenommen .geringerMonatsbezug ∧
-    pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with taetigkeitAm := ⟨2027, 10, 1⟩ } = .nichtErfasst ∧
+    pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with taetigkeitAm := ⟨2027, 3, 1⟩ } = .nichtErfasst ∧
     pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with fortkommenUnbillig := true } = .ausgenommen .fortkommenErschwert ∧
     pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with anlassZumAustritt := true } = .ausgenommen .anlassZumAustritt ∧
     pruefeFolgetaetigkeit ASVG.Beitragsgrundlage.hbgTag2026 { w with kuendigungDurchDienstgeber := some .bedarfsmangel } = .ausgenommen .kuendigungOhneVorwurf ∧
