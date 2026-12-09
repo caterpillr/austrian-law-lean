@@ -31792,11 +31792,14 @@
       "art": "§",
       "nummer": "91",
       "dokumentnummer": "NOR40058590",
+      "historisch": [
+        "NOR40048559"
+      ],
+      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt",
       "dateien": [
         "AustrianLawLean/PG1965/Ruhegenuss.lean",
         "AustrianLawLean/Faelle/Beamtengehalt.lean"
-      ],
-      "notiz": "Abs 3: Zahl der Beitragsmonate 2004 bis 2027 statt 480; Abs 5 und 6 (Beitragssatz) nur genannt"
+      ]
     },
     {
       "kurz": "PG 1965",
