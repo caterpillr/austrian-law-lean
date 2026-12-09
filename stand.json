@@ -15410,6 +15410,8 @@
       "dokumentnummer": "NOR40112708",
       "dateien": [
         "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/EPG/Pflichten.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean",
         "AustrianLawLean/Faelle/Namensrecht.lean",
         "AustrianLawLean/Fragen/Namensrecht.lean"
       ]
@@ -39072,6 +39074,298 @@
         "AustrianLawLean/KDDG/Strafen.lean"
       ],
       "notiz": "Inkrafttreten 17. Februar 2024, gleichzeitig Außerkrafttreten des KoPl-G (Abs 1)"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40199481",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean"
+      ],
+      "notiz": "Wesen der eingetragenen Partnerschaft (nur zwei Personen)"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40192576",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "Partnerschaftsfähigkeit (volljährig und entscheidungsfähig)"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40270619",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "Begründungshindernisse; Fassung seit 1. 8. 2025, die Fassung davor (NOR40199482) für vor dem 1. 8. 2025 begründete Partnerschaften (§ 45 Abs 5 Z 2)",
+      "historisch": [
+        "NOR40199482"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40112707",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "Form der Begründung"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40168273",
+      "dateien": [
+        "AustrianLawLean/EPG/Pflichten.lean"
+      ],
+      "notiz": "nur Abs 2 und Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40112710",
+      "dateien": [
+        "AustrianLawLean/EPG/Pflichten.lean"
+      ],
+      "notiz": "nur Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40112712",
+      "dateien": [
+        "AustrianLawLean/EPG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40112713",
+      "dateien": [
+        "AustrianLawLean/EPG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40192577",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40192578",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40192579",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "Abs 1, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40112717",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40112718",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40270620",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ],
+      "notiz": "Nichtigkeit; Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3, die es seit 1. 8. 2025 nicht mehr gibt"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40112721",
+      "dateien": [
+        "AustrianLawLean/EPG/Unterhalt.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40112722",
+      "dateien": [
+        "AustrianLawLean/EPG/Unterhalt.lean"
+      ],
+      "notiz": "Abs 1, 2 Satz 1 und Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40112723",
+      "dateien": [
+        "AustrianLawLean/EPG/Unterhalt.lean"
+      ],
+      "notiz": "Abs 1, 3 und 5 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40112724",
+      "dateien": [
+        "AustrianLawLean/EPG/Unterhalt.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40112725",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40112726",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40112735",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40112738",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40112739",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40112743",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40270621",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "nur Abs 5 zitiert (Inkrafttreten des EPaRÄG 2025)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12017731",
+      "dateien": [
+        "AustrianLawLean/EPG/Begruendung.lean"
+      ],
+      "notiz": "Grade der Verwandtschaft (nur Satz 1 zitiert)"
     }
   ],
   "judikatur": [
@@ -46371,6 +46665,16 @@
         "AustrianLawLean/KDDG/Strafen.lean"
       ],
       "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EPG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean",
+        "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
+      ],
+      "notiz": "RS0133880 wörtlich zitiert (Untreue als möglicher Auflösungsgrund; Spannung zum Wortlaut des Abs 1 Satz 2). Ohne Treffer abgefragt: EPG §§ 4, 5, 8, 9, 11, 12, 14, 16, 19, 20, 21, 24, 25, 38; zu § 8 nur RS0129043 (aufgehobener Abs 4, nicht verwendet)"
     }
   ],
   "abdeckung": [

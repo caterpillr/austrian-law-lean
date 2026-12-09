@@ -1091,3 +1091,11 @@ import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
 import AustrianLawLean.NISG.Registrierung
 import AustrianLawLean.NISG.Strafen
+import AustrianLawLean.EPG.Aufloesung
+import AustrianLawLean.EPG.Aufteilung
+import AustrianLawLean.EPG.Begruendung
+import AustrianLawLean.EPG.Nichtigkeit
+import AustrianLawLean.EPG.Pflichten
+import AustrianLawLean.EPG.Unterhalt
+import AustrianLawLean.Faelle.EingetragenePartnerschaft
+import AustrianLawLean.Fragen.EingetragenePartnerschaft

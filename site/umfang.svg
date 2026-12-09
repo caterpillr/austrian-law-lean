@@ -1130,7 +1130,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="244.9" y="613.5" width="8.8" height="9.1" fill="var(--zelle)"><title>COFAG-Neuordnungs- und Abwicklungsgesetz (28 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="622.7" width="8.8" height="9.1" fill="var(--zelle)"><title>Übereinkommen der Konvention über die polizeiliche Zusammenarbeit in S (28 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="631.8" width="8.8" height="9.1" fill="var(--zelle)"><title>Verteilernetzentwicklungsplanverordnung (28 Dokumente)</title></rect>
-<rect class="m" x="6.0" y="69.0" width="46.9" height="84.5" fill="#70ae79"><title>ABGB: 246 von 1380 Dokumenten im Modell (18%); Allgemeines bürgerliches Gesetzbuch</title></rect>
+<rect class="m" x="6.0" y="69.0" width="46.9" height="84.5" fill="#70ae78"><title>ABGB: 247 von 1380 Dokumenten im Modell (18%); Allgemeines bürgerliches Gesetzbuch</title></rect>
 <rect class="m" x="6.0" y="153.5" width="46.9" height="68.6" fill="#8cc391"><title>ASVG: 45 von 1121 Dokumenten im Modell (4%); Allgemeines Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="222.2" width="46.9" height="47.4" fill="#90c795"><title>UGB: 21 von 774 Dokumenten im Modell (3%); Unternehmensgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="269.5" width="46.9" height="38.9" fill="#8ec593"><title>ZPO: 21 von 636 Dokumenten im Modell (3%); Zivilprozessordnung</title></rect>
@@ -1167,7 +1167,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="487.1" y="69.0" width="22.5" height="25.0" fill="#89c18e"><title>UG: 10 von 196 Dokumenten im Modell (5%); Universitätsgesetz 2002</title></rect>
 <rect class="m" x="531.9" y="69.0" width="22.2" height="25.0" fill="#87c08d"><title>UrhG: 11 von 193 Dokumenten im Modell (6%); Urheberrechtsgesetz</title></rect>
 <rect class="m" x="576.1" y="69.0" width="22.0" height="25.0" fill="#88c18e"><title>BörseG: 10 von 192 Dokumenten im Modell (5%); Börsegesetz 2018</title></rect>
-<rect class="m" x="598.1" y="69.0" width="21.9" height="25.0" fill="#82bc88"><title>ElWG: 15 von 191 Dokumenten im Modell (8%); Elektrizitätswirtschaftsgesetz</title></rect>
+<rect class="m" x="598.1" y="69.0" width="21.9" height="25.0" fill="#7fb985"><title>ElWG: 18 von 191 Dokumenten im Modell (9%); Elektrizitätswirtschaftsgesetz</title></rect>
 <rect class="m" x="663.7" y="69.0" width="21.6" height="25.0" fill="#6eac76"><title>EStG 1988: 37 von 188 Dokumenten im Modell (20%); Einkommensteuergesetz 1988</title></rect>
 <rect class="m" x="685.3" y="69.0" width="21.5" height="25.0" fill="#7fba86"><title>AMG: 17 von 187 Dokumenten im Modell (9%); Arzneimittelgesetz</title></rect>
 <rect class="m" x="82.8" y="94.0" width="24.4" height="21.9" fill="#7db884"><title>KFG 1967: 19 von 186 Dokumenten im Modell (10%); Kraftfahrgesetz 1967</title></rect>
@@ -1273,7 +1273,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="173.7" y="186.6" width="11.8" height="11.7" fill="#66a770"><title>AVRAG: 12 von 48 Dokumenten im Modell (25%); Arbeitsvertragsrechts-Anpassungsgesetz</title></rect>
 <rect class="m" x="185.5" y="186.6" width="11.8" height="11.7" fill="#79b580"><title>TNRSG: 6 von 48 Dokumenten im Modell (12%); Tabak- und Nichtraucherinnen- bzw. Nichtraucherschutzgesetz</title></rect>
 <rect class="m" x="220.8" y="186.6" width="11.8" height="11.7" fill="#5b9e66"><title>BStMG 2002: 17 von 48 Dokumenten im Modell (35%); Bundesstraßen-Mautgesetz 2002</title></rect>
-<rect class="m" x="303.3" y="186.6" width="11.8" height="11.7" fill="#93c897"><title>EPG: 1 von 48 Dokumenten im Modell (2%); Eingetragene Partnerschaft-Gesetz</title></rect>
+<rect class="m" x="303.3" y="186.6" width="11.8" height="11.7" fill="#499156"><title>EPG: 26 von 48 Dokumenten im Modell (54%); Eingetragene Partnerschaft-Gesetz</title></rect>
 <rect class="m" x="455.2" y="186.6" width="11.5" height="11.7" fill="#69a972"><title>PSG: 11 von 47 Dokumenten im Modell (23%); Privatstiftungsgesetz</title></rect>
 <rect class="m" x="605.2" y="186.6" width="11.3" height="11.7" fill="#85be8b"><title>MaklerG: 3 von 46 Dokumenten im Modell (7%); Maklergesetz</title></rect>
 <rect class="m" x="616.4" y="186.6" width="11.3" height="11.7" fill="#7cb783"><title>ZustG: 5 von 46 Dokumenten im Modell (11%); Zustellgesetz</title></rect>
@@ -2430,6 +2430,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 374 von 269 513 Dokumenten (1.25%) in 510 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 403 von 269 513 Dokumenten (1.26%) in 510 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
