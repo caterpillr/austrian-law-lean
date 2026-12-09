@@ -107,6 +107,9 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   verspäteten Rechnungslegung“), sagen aber nichts zur Bezugsgröße der 10 vH. Sie beschreiben den Überschuss als
   Unterschied zwischen den „geleisteten Vorauszahlungen“ und der Abrechnung; das stützt die Annahme, entscheidet die
   Frage aber nicht.
+  Abgefragt (Issue #61, Stand 9. 12. 2026): Justiz-Volltextsuche (Heizkostenabrechnung, Guthaben, Zinsen, Überschuß,
+  Vorauszahlungen, HeizKG, Verzinsung) und Normsuche HeizKG §21: keine Entscheidung zur Bezugsgröße; einziger
+  Treffer ist RS0107091 (Abs 5, 6). Parallelregeln in MRG und WEG und einzelne Entscheidungstexte wurden nicht gesucht.
 * Gleichgestellte Personen (§ 24b) und Übergangsrecht (§ 29).
 
 Keine Rechtsauskunft. Siehe README.
@@ -232,6 +235,16 @@ theorem fristen_und_zinsen_beispiele :
     verzinsung 1100 10000 false = true ∧ verzinsung 1000 10000 false = false ∧
     verzinsung 1100 10000 true = false ∧ zinssatz 350 = 950 ∧
     nachzahlungBis ⟨2027, 6, 30⟩ = ⟨2027, 8, 30⟩ := by
+  decide
+
+/-- Beispiel aus Issue #61 mit beiden Bezugsgrößen nebeneinander. Vorauszahlungen 1700, Abrechnungssumme 1469,
+    Überschuss 231: Bezug auf die Vorauszahlungen (13,6 vH) und auf die Abrechnungssumme (15,7 vH) ergeben beide
+    Zinsen. Anders bei Vorauszahlungen 1000, Abrechnung 905, Überschuss 95: Bezug auf die Vorauszahlungen (9,5 vH)
+    keine Zinsen, Bezug auf die Abrechnungssumme (10,5 vH) Zinsen. Die Bezugsgröße kann also entscheiden;
+    das Modell nimmt die Vorauszahlungen an (keine Entscheidung gefunden). -/
+theorem bezugsgroesse_beispiele :
+    verzinsung 231 1700 false = true ∧ verzinsung 231 1469 false = true ∧
+    verzinsung 95 1000 false = false ∧ verzinsung 95 905 false = true := by
   decide
 
 /-! ## Berichtigung (§ 22 Abs 3) -/
