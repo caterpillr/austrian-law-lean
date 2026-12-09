@@ -126,7 +126,22 @@ Netzanschlusses“ verlangt, stützt die Lesart nach den
 Materialien, entscheidet sie nicht. Zu
 § 101 (Spitzenkappung, gleiche Formel „neue als auch wesentlich geänderte Netzzugänge“) steht dort: „Nicht
 umfasst sind rein administrative Änderungen ohne Auswirkung auf den Umfang oder die technischen Parameter
-des Netzzugangs.“ (S 33; für § 76 nicht ausdrücklich gesagt). (2) Die netzwirksame Leistung wird
+des Netzzugangs.“ (S 33; für § 76 nicht ausdrücklich gesagt).
+Issue #60, teilweise (Stand 9. 12. 2026): Übergangsbestimmungen des ElWG im RIS gelesen. § 188 Abs 6: „Die übrigen
+Bestimmungen unmittelbar anwendbaren Bundesrechts dieses Bundesgesetzes treten mit dem der Kundmachung folgenden
+Tag in Kraft.“ (NOR40281513; § 76 steht nicht in § 188 Abs 2 bis 5, gilt also ab 24. Dezember 2025; die Pflicht
+selbst beginnt nach § 76 Abs 1 erst „ab dem 1. Juni 2026“). § 189 (NOR40274105) hat keine Übergangsbestimmung zu
+§ 76; § 189 Abs 17 betrifft nur die §§ 65 bis 72: „Die aufgrund des ElWOG 2010 vor Inkrafttreten der §§ 65 bis 72
+errichteten gemeinschaftlichen Erzeugungsanlagen und Energiegemeinschaften sind ohne Zutun der teilnehmenden
+Netzbenutzer in die Regelungen der oben genannten Bestimmungen überzuführen.“ Wo der Gesetzgeber Altanlagen
+ausnehmen wollte, hat er einen Anknüpfungspunkt genannt (§ 188 Abs 1 letzter Satz: „sofern die Inbetriebnahme oder
+der der Baubehörde angezeigte Baubeginn […] vor der Kundmachung dieses Bundesgesetzes erfolgt ist“); in § 76 Abs 1
+fehlt er (Umkehrschluss, Lehrmeinung, keine Entscheidung). Die Frage, ob Errichtung, Anschluss oder Inbetriebnahme
+den Zeitpunkt bestimmt, entscheidet das Gesetz damit nicht. Nach dem Wortlaut („Betreiber von neuen und
+wesentlich geänderten Stromerzeugungsanlagen“) ist eine vor dem 1. Juni 2026 bestehende Anlage nicht „neu“, kann
+aber durch eine wesentliche Änderung erfasst werden; das Modell zeigt das an `bestandsanlage_erweiterung`. Abgefragt: `ris.py judikatur "ElWG §76"` (Vwgh, Justiz), OGD-Volltextsuche
+Vwgh und Bvwg („Steuerbarkeit“, „Stromerzeugungsanlage Netzanschluss“): keine Treffer; ElWOG 2010 § 111
+(Fassung 1. 12. 2025) enthält keine Vorgängerregel zur Steuerbarkeit. (2) Die netzwirksame Leistung wird
 mit der Leistung der Anlage gleichgesetzt (`Photovoltaik.leistung` in Watt). (3) „Große Unternehmen“
 und „kleine und mittlere Unternehmen“ sind Parameter (`Mitglied`).
 
@@ -353,6 +368,17 @@ example : steuerbarkeitPflicht 5000 true (monat 2026 7) = true ∧
     steuerbarkeitPflicht 5000 true (monat 2026 5) = false ∧
     steuerbarkeitPflicht 3679 true (monat 2026 7) = false ∧
     steuerbarkeitPflicht 5000 false (monat 2026 7) = false := by decide
+
+/-- Issue #60: Bestandsanlage mit 2,5 kW, angeschlossen vor dem 1. Juni 2026, wird im Juli 2026 auf 5 kW
+    erweitert (im Modell als wesentliche Änderung mit der gesamten Leistung nach der Änderung gerechnet;
+    ob nur die Erweiterung zählt, ist nicht entschieden). Je nach `zeitpunkt` sagt das Modell: Erweiterung im Juli 2026 (Anschluss der Änderung): Pflicht;
+    Zeitpunkt der ursprünglichen Errichtung (etwa 2020): keine Pflicht; bleibt die Anlage unverändert: keine Pflicht;
+    eine Erweiterung bloß auf 3,5 kW bleibt unter der Grenze. -/
+theorem bestandsanlage_erweiterung :
+    steuerbarkeitPflicht 5000 true (monat 2026 7) = true ∧
+    steuerbarkeitPflicht 5000 true (monat 2020 3) = false ∧
+    steuerbarkeitPflicht 5000 false (monat 2026 7) = false ∧
+    steuerbarkeitPflicht 3500 true (monat 2026 7) = false := by decide
 
 /-- Fristen der Ansteuerbarkeit: 30 kW Juni 2028, 12 kW Juni 2029, 3 kW Jänner 2030, 800 W keine. -/
 example : ansteuerbarkeitBis 30000 = some (monat 2028 6) ∧
