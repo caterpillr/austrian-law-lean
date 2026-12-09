@@ -144,9 +144,35 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   steht nach § 108 Abs 3 ASVG in der Fassung ab 1. Jänner 2027 (`NOR40279633`) nur die Formel (231 Euro mal
   Aufwertungszahl 2027, plus 5 Euro, auf volle Euro gerundet; `ASVG.Beitragsgrundlage.hbg2027Euro`); die
   Aufwertungszahl 2027 ist am 7. Dezember 2026 in keiner Kundmachung im RIS (die Verordnung für 2027 fehlt),
-  deshalb bleibt 2027 hier `none`, nie hochgerechnet (Issue #114). Welches Jahr
+  deshalb bleibt 2027 hier `none`, nie hochgerechnet (Issue #114, teilweise). Welches Jahr
   maßgeblich ist, sagt das Gesetz nicht (es spricht vom Entgelt des letzten Monats des Arbeitsverhältnisses); der
   Prüfer nimmt das Jahr des Abschlusses (Annahme, `Hinweis.entgeltLetzterMonat`).
+  **Stand der Fundstellen zu Issue #114 (9. 12. 2026, im RIS und auf parlament.gv.at gelesen, keine bindende
+  Entscheidung der Streitfrage):** Eine Entscheidung des OGH, bei der Abschluss und Ende in verschiedenen Jahren
+  liegen und die ausdrücklich ein Jahr als maßgeblich nennt, wurde nicht gefunden. Die gelesenen Entscheidungen
+  rechnen mit dem Jahr des letzten Monats: OGH 9 ObA 154/09a, 11. 5. 2010 (ECLI:AT:OGH0002:2010:009OBA00154,
+  `JJT_20100511_OGH0002_009OBA00154_09A0000_000`): Das Entgelt liege „deutlich unter dem für November 2007, dem
+  letzten Beschäftigungsmonat des Beklagten bei der Klägerin, geltenden Siebzehnfachen der Höchstbeitragsgrundlage
+  nach den §§ 45, 108 ASVG iVm Art I § 1 Z 2 der Kundmachung BGBl II 2006/532“ (die Beschäftigung begann im
+  August 2007, Abschluss und Ende liegen im selben Jahr). OGH 9 ObA 159/11i, 29. 5. 2012
+  (`JJT_20120529_OGH0002_009OBA00159_11I0000_000`): Vertrag vom 8. 9. 2009, die Grenze nennt der OGH „im Jahr
+  2010: 2.329 EUR [… Kundmachung BGBl II 2009/450]“ (das Ende des Arbeitsverhältnisses nennt der Text nicht).
+  Ausdrücklich auf die Beendigung stellt nur ein Berufungsgericht ab: OLG Wien 8 Ra 15/09y, 15. 5. 2009
+  (ECLI:AT:OLG0009:2009:0080RA00015; Dienstvertrag vom 18. 1. 2007, Auflösung im Frühjahr 2008): Das Erstgericht
+  habe „den im Jahre 2008 – und damit bei der Beendigung des Dienstverhältnisses - geltenden Grenzbetrag […] mit
+  einem Betrag von EUR 2.227,-- ermittelt“ (131 Euro mal 17, BGBl II 2007/359), „zutreffend und von den Parteien
+  nicht bestritten“. Mit dem Jahr der Beendigung rechnet, ohne es zu begründen, auch OLG Graz 6 Ra 55/24s,
+  16. 1. 2025 (ECLI:AT:OLG0639:2025:0060RA00055; Arbeitsvertrag vom 1. 1. 2019, Ende 31. 8. 2023): „für das
+  Kalenderjahr 2023 ein Grenzwert von EUR 3.900,00“. Beide sind
+  Entscheidungen der zweiten Instanz und binden nicht. Die Materialien sagen zum Jahr nichts: ErläutRV 903 d. B.
+  XXV. GP (ARÄG 2015, BGBl. I Nr. 152/2015), Besonderer Teil zu Z 4 (§ 2c AVRAG), S. 2 von 8: „Bei der Ermittlung
+  der Entgeltgrenze ist weiterhin von dem ‚für den letzten Monat des Arbeitsverhältnisses gebührenden Entgelts‘
+  auszugehen“; die Grenze betrage „damit für das Jahr 2016 € 3.240“ (20 mal 162 Euro;
+  eine Aussage zum Stichtag der Höchstbeitragsgrundlage ist das nicht). Der Ausschussbericht 1215 d. B. XXII. GP
+  (2005, Einführung der Entgeltgrenze) nennt keine Höchstbeitragsgrundlage eines Jahres. Das Modell bleibt
+  deshalb bei der Annahme (Abschlussjahr), obwohl die gelesenen Entscheidungen eher für das Jahr der Beendigung
+  sprechen (eigene Würdigung); danach würde ein Abschluss 2025 mit Ende 2027 mit der Höchstbeitragsgrundlage 2027
+  (nicht prüfbar, siehe oben) geprüft.
 
 ## Rechtsprechung (OGH-Rechtssätze, im RIS gelesen)
 
