@@ -881,7 +881,7 @@ echte Rechtsfragen). Pipeline wie bisher: Sonnet-Paket, `post.sh`, Commit, Revie
 **Der Ring ist an jedem Paket abbrechbar:** jedes Paket steht für sich; die Reihenfolge ist die Priorität.
 
 - **AP 131 — Aufräumen und Zahlen (klein, zuerst):** Lokale `\Z…`-Makros im Bericht in `tools/paper_zahlen.py`
-  überführen, `Praxisfaelle` in `KEINE_GESETZE` eintragen, die Einleitung von `site/steuern.md` und die Zahl
+  überführen, `Praxisfaelle` in die Liste KEINE_GESETZE eintragen, die Einleitung von `site/steuern.md` und die Zahl
   „88 von 225“ in `site/befunde.md` auf den Stand bringen, `ris.py stand` und die Aufwertungsverordnung 2027
   prüfen (#114). Kein neues Recht.
 - **AP 132 — Öffentlicher Dienst I: Dienstrecht (BDG 1979):** Dienstpflichten, Nebenbeschäftigung, Disziplinarrecht,
