@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "B-KUVG §56" --gericht Justiz` (3 Treffer; beim Vw
 * **Kinder zahlen keinen Zusatzbeitrag (`kinder_nie_zusatzbeitrag`):** § 20b Abs 3 Z 1 nimmt Kinder, Stiefkinder, Enkel und Pflegekinder aus. Die Ehegattin oder der Ehegatte zahlt 3,4 %, wenn weder Kindererziehung noch Pflegegeld ab Stufe 3 vorliegt (`ehegatte_zahlt_ohne_befreiung`, `befreiung_erziehung_oder_pflegegeld`).
 * **Der Zusatzbeitrag wächst mit dem Bezug, aber nicht über die Höchstbeitragsgrundlage hinaus (`zusatzbeitrag_monoton`, `zusatzbeitrag_ueber_hoechstgrundlage_gleich`).**
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Die Beispiele rechnen Zahlen vor.
+
 **Annahmen und Lesarten:**
 * Die Ausbildungsvoraussetzungen des § 56 Abs 3 Z 1 samt Studienförderungsbedingung (Familienbeihilfe oder ernsthaftes, zielstrebiges Studium) sind ein einziger Parameter (`ausbildungAnerkannt`).
 * „Längstens für die Dauer von 24 Monaten“ (Abs 3 letzter Satz) liest das Modell so: Die Angehörigeneigenschaft Erwerbsloser besteht, solange weniger als 24 Monate seit dem Zeitpunkt nach Z 2 vergangen sind (`monateSeit`).
@@ -157,12 +159,12 @@ def anspruch (s : Sachverhalt) : Ergebnis :=
     | .elternNachAbs8 =>
         if s.hausgemeinschaft && s.ueberwiegendErhalten then .angehoeriger else .keinAngehoeriger .voraussetzungFehlt
 
-/-- Befund (OGH RS0086022 in Verbindung mit § 56 Abs 1): Wer anderweitig krankenversichert ist (und im Inland lebt), hat keinen Anspruch als Angehöriger, gleich in welchem Verhältnis. -/
+/-- Befund (ausgewiesen: entfaltet die Definition; OGH RS0086022 in Verbindung mit § 56 Abs 1): Wer anderweitig krankenversichert ist (und im Inland lebt), hat keinen Anspruch als Angehöriger, gleich in welchem Verhältnis. -/
 theorem eigener_schutz_geht_vor (s : Sachverhalt) (h1 : s.aufenthaltInland = true) (h2 : s.eigenerKrankenschutz = true) :
     anspruch s = .keinAngehoeriger .eigenerKrankenschutz := by
   simp [anspruch, h1, h2]
 
-/-- Befund: Wer als Kind das 18. Lebensjahr vollendet hat, gilt in der Ausbildung nur bis zur Vollendung des 27. Lebensjahres als Angehöriger: Mit 27 Jahren und ohne anderen Grund
+/-- Befund (ausgewiesen: entfaltet die Definition): Wer als Kind das 18. Lebensjahr vollendet hat, gilt in der Ausbildung nur bis zur Vollendung des 27. Lebensjahres als Angehöriger: Mit 27 Jahren und ohne anderen Grund
     (nicht erwerbsunfähig, nicht erwerbslos, kein EU-Programm) ist die Angehörigeneigenschaft weg. -/
 theorem ausbildung_endet_mit_27 (s : Sachverhalt) (hv : s.verhaeltnis = .kind) (ha : 27 ≤ s.alter) (hi : s.aufenthaltInland = true)
     (hk : s.eigenerKrankenschutz = false) (he : s.erwerbsunfaehig = false) (hl : s.erwerbslos = false) :
@@ -174,7 +176,7 @@ theorem ausbildung_endet_mit_27 (s : Sachverhalt) (hv : s.verhaeltnis = .kind) (
     simp [h1, h2, he, hl]
   simp [anspruch, hv, hi, hk, this]
 
-/-- Befund: Ein Kind unter 18 Jahren mit Aufenthalt im Inland und ohne eigenen Krankenschutz hat stets Anspruch (Nicht-Leerheit der Altersregel). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Ein Kind unter 18 Jahren mit Aufenthalt im Inland und ohne eigenen Krankenschutz hat stets Anspruch (Nicht-Leerheit der Altersregel). -/
 theorem kind_unter_18 (s : Sachverhalt) (hv : s.verhaeltnis = .kind) (ha : s.alter < 18) (hi : s.aufenthaltInland = true)
     (hk : s.eigenerKrankenschutz = false) : anspruch s = .angehoeriger := by
   have : kindAltersregel s = true := by simp [kindAltersregel, ha]
@@ -188,7 +190,7 @@ def zusatzbeitragPflichtig (v : Verhaeltnis) (erziehung : Bool) (pflegegeldStufe
 /-- § 20b Abs 1: Der Zusatzbeitrag in Cent, 3,4 % der Beitragsgrundlage des Versicherten (Bezug je Beitragszeitraum, gedeckelt nach § 19 Abs 6), kaufmännisch gerundet (Lesart). -/
 def zusatzbeitrag (hbgTag bezug : Nat) : Nat := rundeKaufm (beitragsgrundlage hbgTag beitragszeitraumTage bezug * 3400) 100000
 
-/-- Befund: Für Kinder, Stiefkinder, Enkel und Pflegekinder ist nie ein Zusatzbeitrag einzuheben (§ 20b Abs 3 Z 1). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Für Kinder, Stiefkinder, Enkel und Pflegekinder ist nie ein Zusatzbeitrag einzuheben (§ 20b Abs 3 Z 1). -/
 theorem kinder_nie_zusatzbeitrag (v : Verhaeltnis) (h : v = .kind ∨ v = .stiefkindOderEnkel ∨ v = .pflegekind) (e : Bool) (st : Nat) :
     zusatzbeitragPflichtig v e st = false := by
   rcases h with h | h | h <;> simp [zusatzbeitragPflichtig, h]
@@ -197,7 +199,7 @@ theorem kinder_nie_zusatzbeitrag (v : Verhaeltnis) (h : v = .kind ∨ v = .stief
 theorem ehegatte_zahlt_ohne_befreiung : zusatzbeitragPflichtig .ehegatte false 0 = true ∧ zusatzbeitragPflichtig .ehegatte false 2 = true := by
   decide
 
-/-- Befund: Kindererziehung oder Pflegegeld ab Stufe 3 befreien auch den Ehegatten und die Eltern. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Kindererziehung oder Pflegegeld ab Stufe 3 befreien auch den Ehegatten und die Eltern. -/
 theorem befreiung_erziehung_oder_pflegegeld (v : Verhaeltnis) :
     zusatzbeitragPflichtig v true 0 = false ∧ zusatzbeitragPflichtig v false 3 = false := by
   cases v <;> simp [zusatzbeitragPflichtig]

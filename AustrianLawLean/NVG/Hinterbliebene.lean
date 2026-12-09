@@ -53,11 +53,13 @@ Abgefragt: `ris.py judikatur` zu `"NVG §62"`, `"NVG §65"`, `"NVG §67"` und `"
 * **Kinderzuschuss: 10 % der Pension, mindestens 431,86 € je Kind (`kinderzuschuss_mindestens`):** Der feste Mindestbetrag greift bei jeder Pension unter 4 318,60 € (im Gesetzesstand von 2020), also auch bei der Mindestpension von 2 955,17 € (`kinderzuschuss_greift_bei_mindestpension`).
 * **Bei Tod durch Dienstunfall kommen 360 Versorgungsmonate dazu (`massgebend_nie_weniger`).**
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `verhaeltnis_summe` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * **Erhöhung bei Dienstunfall:** „Einschließlich der Versorgungsmonate, die aus dem Grund des Dienstunfalles im Steigerungsbetrag bereits berücksichtigt wurden“ liest das Modell so, dass die Erhöhung insgesamt 360 Monate beträgt: Zur Pension kommen 360 minus die bereits berücksichtigten Monate mal Steigerungsbetrag (Lesart).
 * **Reihenfolge Kürzung und Mindestbetrag:** erst verhältnismäßige Kürzung auf 80 %, danach der Mindestbetrag für Z 1 (Lesart zu „Dabei … jedenfalls mindestens“).
 * **Rundung:** Prozentsätze (60 %, 50 %, 15 %, 30 %, 10 %, 80 %) und die verhältnismäßige Kürzung auf Cent abgerundet; das Viereinhalbfache kaufmännisch gerundet (Lesart). Das Gesetz nennt keine Rundung, außer § 25 für angepasste feste Beträge.
-* **Grenze in Abs 3:** Besteht keine Witwe/kein Witwer, entfällt die Obergrenze durch deren Pension; der Unterhaltsanspruch bleibt Grenze.
+* **Grenze in Abs 3:** Besteht keine Witwe/kein Witwer, entfällt die Obergrenze durch deren Pension; der Unterhaltsanspruch bleibt Grenze. Als „gebührende Witwenpension“ nimmt das Modell die 60-%-Pension der Witwe vor Kürzung auf 80 % und vor dem Mindestbetrag (Lesart).
 * **Ehedauer in Kalendermonaten, Voraussetzungen als Wahrheitswerte** (Scheidungsurteil mit Ausspruch nach § 61 Abs 3 EheG, 40. Lebensjahr, Erwerbsunfähigkeit, Waisenpension für ein Kind aus der Ehe).
 
 ## Nicht modelliert
@@ -65,6 +67,8 @@ Abgefragt: `ris.py judikatur` zu `"NVG §62"`, `"NVG §65"`, `"NVG §67"` und `"
 * Anspruch auf Witwen(Witwer)pension (§ 60: Ausschlussgründe bei Eheschließung nach 65, spätere Ehe, Rente aus früherer Ehe), Wiederverehelichung und Abfertigung (§ 63), Abfindung (§ 66), Ruhen und Erlöschen.
 * Aufteilung eines Bestattungskostenbeitrags bei mehreren Kostentragenden im Verhältnis der Aufwendungen (§ 67 Abs 1 Satz 2) und die „fehlenden“ Kosten; Kinder nach § 64 Abs 2 und 3 (Hausgemeinschaft, Ausbildung bis 27) und Kinderzuschuss über 18 hinaus auf Antrag.
 * Anpassung der laufenden Pensionen nach § 23 und die tatsächlichen Anpassungsfaktoren.
+* § 62 Abs 2 Satz 2 (§ 52 Abs 4 und 5 entsprechend).
+
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -91,7 +95,7 @@ def kinderzuschussMindestBasis : Nat := 43186
 def massgebend (b : Betraege) (p : Nat) (todDurchDienstunfall : Bool) (bereits : Nat) : Nat :=
   if todDurchDienstunfall then p + b.steigerung * (360 - bereits) else p
 
-/-- Befund: Die maßgebende Pension ist nie niedriger als die Pension des Verstorbenen. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die maßgebende Pension ist nie niedriger als die Pension des Verstorbenen. -/
 theorem massgebend_nie_weniger (b : Betraege) (p : Nat) (d : Bool) (bereits : Nat) : p ≤ massgebend b p d bereits := by
   unfold massgebend
   split <;> omega
@@ -171,13 +175,13 @@ def witwenpensionen (m : Nat) (witwe : Bool) (frueher : Option Frueher) (mindest
       | none => 0
       | some f => if f.abs6 then max kf mindest else kf }
 
-/-- Befund: Die Witwe oder der Witwer allein erhält 60 % der maßgebenden Pension, wenn dieser Betrag den Mindestbetrag erreicht. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Witwe oder der Witwer allein erhält 60 % der maßgebenden Pension, wenn dieser Betrag den Mindestbetrag erreicht. -/
 theorem witwe_sechzig_prozent (m mindest : Nat) (h : mindest ≤ m * 60 / 100) :
     (witwenpensionen m true none mindest).witwe = m * 60 / 100 := by
   simp only [witwenpensionen, verhaeltnis, ↓reduceIte]
   split <;> omega
 
-/-- Befund: Der Mindestbetrag der Witwe oder des Witwers gilt auch nach der Kürzung: Die Pension nach Z 1 liegt nie unter dem Mindestbetrag. -/
+/-- Befund (ausgewiesen: entfaltet die Definition; der Vorrang vor der Kürzung ist Lesart): Der Mindestbetrag der Witwe oder des Witwers gilt auch nach der Kürzung: Die Pension nach Z 1 liegt nie unter dem Mindestbetrag. -/
 theorem mindestbetrag_nach_kuerzung (m : Nat) (frueher : Option Frueher) (mindest : Nat) :
     mindest ≤ (witwenpensionen m true frueher mindest).witwe := by
   simp only [witwenpensionen, ↓reduceIte]
@@ -196,7 +200,7 @@ theorem frueher_ohne_abs6_hoechstens_unterhalt (m : Nat) (witwe : Bool) (unterha
 def waisenpension (m : Nat) (doppelt : Bool) (mindest : Nat) : Nat :=
   max (if doppelt then m * 30 / 100 else m * 15 / 100) mindest
 
-/-- Befund: Die Waisenpension erreicht stets den Mindestbetrag. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Waisenpension erreicht stets den Mindestbetrag. -/
 theorem waisenpension_mindestens_mindestbetrag (m : Nat) (d : Bool) (mindest : Nat) : mindest ≤ waisenpension m d mindest := by
   unfold waisenpension
   exact Nat.le_max_right _ _
@@ -255,7 +259,7 @@ inductive Empfaenger where
 def restEmpfaenger (witwe kinder : Bool) : Empfaenger :=
   if witwe then .witwe else if kinder then .kinder else .anstalt
 
-/-- Befund: Die Witwe geht den Kindern vor, die Anstalt kommt zuletzt. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Witwe geht den Kindern vor, die Anstalt kommt zuletzt. -/
 theorem rest_empfaenger_reihenfolge :
     restEmpfaenger true true = .witwe ∧ restEmpfaenger false true = .kinder ∧ restEmpfaenger false false = .anstalt := by
   decide
@@ -263,7 +267,7 @@ theorem rest_empfaenger_reihenfolge :
 /-- § 68: der Kinderzuschuss je Kind in Cent: 10 % der Pension `p`, mindestens der (angepasste) Mindestbetrag `mindest`. -/
 def kinderzuschuss (p mindest : Nat) : Nat := max (p * 10 / 100) mindest
 
-/-- Befund: Der Kinderzuschuss je Kind beträgt mindestens den Mindestbetrag und mindestens 10 % der Pension. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Kinderzuschuss je Kind beträgt mindestens den Mindestbetrag und mindestens 10 % der Pension. -/
 theorem kinderzuschuss_mindestens (p mindest : Nat) : mindest ≤ kinderzuschuss p mindest ∧ p * 10 / 100 ≤ kinderzuschuss p mindest := by
   unfold kinderzuschuss
   exact ⟨Nat.le_max_right _ _, Nat.le_max_left _ _⟩

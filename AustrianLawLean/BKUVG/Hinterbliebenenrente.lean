@@ -41,6 +41,8 @@ Abgefragt: `ris.py judikatur "B-KUVG §111"`, `"B-KUVG §112"`, `"B-KUVG §115"`
 * **Höchstausmaß (`kuerzung_innerhalb_hoechstausmass`, `kuerzung_nie_mehr`):** Alle Hinterbliebenenrenten zusammen höchstens 80 v. H. der Bemessungsgrundlage; sonst verhältnismäßig gekürzt. Die Kürzung erhöht keine einzelne Rente.
 * **Teilersatz der Bestattungskosten (`bestattung_teilersatz`):** in der Höhe der Bemessungsgrundlage an den, der die Kosten getragen hat; ein Überschuss geht an bezugsberechtigte Angehörige oder verbleibt der Anstalt.
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `kuerzung_nie_mehr`, `kuerzung_innerhalb_hoechstausmass`, `wiederaufleben_nicht_frueher` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * Rundung: Die gekürzte Einzelrente wird auf Cent abgerundet (Lesart); der Wortlaut „verhältnismäßig“ sagt nichts zur Rundung. Dadurch kann die Summe der gekürzten Renten um wenige Cent unter dem Höchstausmaß bleiben.
 * Das Höchstausmaß nach Satz 1 (Versehrtenrente samt Zusatzrente) wird nur geprüft, wenn ein Versehrtenrentenbezug vorlag (`versehrtenrente`); es gilt dann als zusätzliche Grenze neben 80 v. H.
@@ -87,7 +89,7 @@ def witwenrente (bgl : Nat) (h : Hinterbliebener) (alter : Nat) (mdeHaelfte laen
 /-- § 112 Abs 3: die Abfertigung bei Wiederverheiratung, das 35-fache der Rente nach Abs 1 (nicht der erhöhten Rente). -/
 def abfertigung (bgl : Nat) : Nat := 35 * witwenrenteBasis bgl
 
-/-- Befund: Die Witwen(Witwer)rente beträgt 20 oder 40 v. H. der Bemessungsgrundlage. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Witwen(Witwer)rente beträgt 20 oder 40 v. H. der Bemessungsgrundlage. -/
 theorem witwenrente_zwanzig_oder_vierzig (bgl : Nat) (h : Hinterbliebener) (alter : Nat) (a b : Bool) :
     witwenrente bgl h alter a b = bgl * 20 / 100 ∨ witwenrente bgl h alter a b = bgl * 40 / 100 := by
   unfold witwenrente witwenrenteBasis
@@ -98,14 +100,14 @@ theorem witwe_fuenf_jahre_frueher :
     erhoeht .witwe 62 false false = true ∧ erhoeht .witwer 62 false false = false ∧ erhoeht .witwer 65 false false = true := by
   decide
 
-/-- Befund: Die Erhöhung wegen Minderung der Erwerbsfähigkeit gilt nur, wenn diese länger als drei Monate bestand: Ohne diese Dauer bleibt es bei 20 v. H. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Erhöhung wegen Minderung der Erwerbsfähigkeit gilt nur, wenn diese länger als drei Monate bestand: Ohne diese Dauer bleibt es bei 20 v. H. -/
 theorem erhoehung_braucht_drei_monate (bgl alter : Nat) (h : Hinterbliebener) (h' : alter < altersgrenze h) :
     witwenrente bgl h alter true false = witwenrenteBasis bgl := by
   have : erhoeht h alter true false = false := by
     simp [erhoeht]; omega
   simp [witwenrente, this]
 
-/-- Befund: Die erhöhte Rente ist nie niedriger als die Grundrente. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die erhöhte Rente ist nie niedriger als die Grundrente. -/
 theorem erhoeht_nie_weniger (bgl : Nat) (h : Hinterbliebener) (alter : Nat) (a b : Bool) :
     witwenrenteBasis bgl ≤ witwenrente bgl h alter a b := by
   unfold witwenrente witwenrenteBasis
@@ -149,7 +151,7 @@ theorem wiederaufleben_nicht_frueher (erloschen aufloesung : Datum) :
 def waisenrente (bgl : Nat) (doppeltVerwaist : Bool) : Nat :=
   if doppeltVerwaist then bgl * 30 / 100 else bgl * 20 / 100
 
-/-- Befund: Die Waisenrente beträgt für das einfach verwaiste Kind 20 v. H., für das doppelt verwaiste 30 v. H.; die doppelte Waise bekommt nie weniger. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Waisenrente beträgt für das einfach verwaiste Kind 20 v. H., für das doppelt verwaiste 30 v. H.; die doppelte Waise bekommt nie weniger. -/
 theorem waisenrente_einfach_doppelt (bgl : Nat) :
     waisenrente bgl false = bgl * 20 / 100 ∧ waisenrente bgl true = bgl * 30 / 100 ∧ waisenrente bgl false ≤ waisenrente bgl true := by
   unfold waisenrente
@@ -180,26 +182,24 @@ theorem kuerzung_nie_mehr (hoechst summe rente : Nat) : gekuerzt hoechst summe r
 /-- Befund: Innerhalb des Höchstausmaßes bleibt jede Rente unverändert; übersteigt die Summe das Höchstausmaß, ist die Summe der gekürzten Renten (zwei Renten `a` und `b`) nie höher als das Höchstausmaß. -/
 theorem kuerzung_innerhalb_hoechstausmass (hoechst a b : Nat) :
     (a + b ≤ hoechst → gekuerzt hoechst (a + b) a = a ∧ gekuerzt hoechst (a + b) b = b) ∧
-    gekuerzt hoechst (a + b) a + gekuerzt hoechst (a + b) b ≤ max hoechst (a + b) := by
+    (hoechst < a + b → gekuerzt hoechst (a + b) a + gekuerzt hoechst (a + b) b ≤ hoechst) := by
   constructor
   · intro h
     simp [gekuerzt, h]
-  · unfold gekuerzt
-    by_cases h : a + b ≤ hoechst
-    · simp only [h, ite_true]
+  · intro hlt'
+    have h : ¬ (a + b ≤ hoechst) := by omega
+    unfold gekuerzt
+    simp only [h, ite_false]
+    have hlt : 0 < a + b := by omega
+    have h1 : (a + b) * (a * hoechst / (a + b)) ≤ a * hoechst := Nat.mul_div_le _ _
+    have h2 : (a + b) * (b * hoechst / (a + b)) ≤ b * hoechst := Nat.mul_div_le _ _
+    have h5 : (a + b) * hoechst = a * hoechst + b * hoechst := Nat.add_mul _ _ _
+    generalize a * hoechst / (a + b) = x at *
+    generalize b * hoechst / (a + b) = y at *
+    have h3 : (a + b) * (x + y) ≤ (a + b) * hoechst := by
+      rw [Nat.mul_add]
       omega
-    · simp only [h, ite_false]
-      have hlt : 0 < a + b := by omega
-      have h1 : (a + b) * (a * hoechst / (a + b)) ≤ a * hoechst := Nat.mul_div_le _ _
-      have h2 : (a + b) * (b * hoechst / (a + b)) ≤ b * hoechst := Nat.mul_div_le _ _
-      have h5 : (a + b) * hoechst = a * hoechst + b * hoechst := Nat.add_mul _ _ _
-      generalize a * hoechst / (a + b) = x at *
-      generalize b * hoechst / (a + b) = y at *
-      have h3 : (a + b) * (x + y) ≤ (a + b) * hoechst := by
-        rw [Nat.mul_add]
-        omega
-      have h4 := Nat.le_of_mul_le_mul_left h3 hlt
-      omega
+    exact Nat.le_of_mul_le_mul_left h3 hlt
 
 /-- § 111 Abs 2: der Teilersatz der Bestattungskosten in Cent: in der Höhe der Bemessungsgrundlage. -/
 def teilersatzBestattung (bgl : Nat) : Nat := bgl

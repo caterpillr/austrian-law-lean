@@ -28,7 +28,7 @@ ausschließlich dienstlich tätig. Er fragt sich:
 Cornelius ist Notar. Seine Beitragsgrundlage in der Notarversorgung beträgt in einem Monat nur 1 000 Euro (Urlaub, Substitutionen).
 
 6. Wie hoch ist sein Beitrag, wenn der Beitragssatz 14 % beträgt?
-7. Er hat 280 anrechenbare Versorgungsmonate und eine durchschnittliche Beitragsgrundlage von 5 000 Euro, sein Amt erlischt, er wird am 15. September 2027 67 Jahre alt (804 Monate). Wie hoch ist seine vorzeitige Alterspension nach den beiden Fassungen des § 57 NVG?
+7. Er hat 280 anrechenbare Versorgungsmonate und eine durchschnittliche Beitragsgrundlage von 5 000 Euro, sein Amt erlischt am 15. September 2027, er wird am selben Tag 67 Jahre alt (804 Monate). Wie hoch ist seine vorzeitige Alterspension nach den beiden Fassungen des § 57 NVG?
 8. Seine Kollegin Doris erreicht ihren Versorgungsfall am 1. September 2027. Welches Regelpensionsalter gilt?
 
 ## Was der Fall zeigt
@@ -36,14 +36,14 @@ Cornelius ist Notar. Seine Beitragsgrundlage in der Notarversorgung beträgt in 
 * **Beitrag (Teil 1):** Der allgemeine Beitrag beträgt 7,635 % von 4 000 Euro, das sind 305,40 Euro; Anton trägt 164,00 Euro (4,1 %), der Dienstgeber 141,40 Euro (3,535 %); die Beitragsgrundlage liegt unter der Höchstbeitragsgrundlage von 6 930 Euro
   (`beitrag_anton`).
 * **Dienstunfall (Teil 2):** Ein Unfall in den eigenen Wohnräumen ist ein Dienstunfall, wenn die objektivierte Handlungstendenz ausschließlich dienstlich war (OGH RS0133633, im Modell `wohnung_handlungstendenz`); beim privaten Mittagessen ist es keiner (`sturz_im_homeoffice`).
-* **Rente (Teil 3):** 60 v. H. gelten als Schwerversehrtheit (ab 50 v. H.): Teilrente 1 200 Euro (60 v. H. der Vollrente von 2 000 Euro), Zusatzrente 240 Euro (20 % für unter 70 v. H.) und Kinderzuschuss je Kind 76,31 Euro (die Obergrenze, 10 % von 1 440 Euro wären 144 Euro),
+* **Rente (Teil 3):** 60 v. H. gelten als Schwerversehrtheit (ab 50 v. H.): Teilrente 1 200 Euro (60 v. H. der Vollrente von 2 000 Euro), Zusatzrente 240 Euro (20 % für unter 70 v. H.) und Kinderzuschuss je Kind 76,31 Euro (Lesart: Obergrenze je Kind; die 10 % von 1 440 Euro wären 144 Euro, 10 % von 1 440 Euro wären 144 Euro),
   zusammen 15 262 Cent für zwei Kinder (`rente_anton`). Die Rente liegt über 25 v. H. der Vollrente: Eine Abfindung ist nur auf Antrag und bei gewährleisteter wirtschaftlicher Sicherung möglich, die Zustimmung allein genügt nicht (`abfindung_anton`).
 * **Frist (Teil 4):** Die 42 Monate nach der Inanspruchnahme enden nach der Lesart der Monatsrechnung mit dem 10. Juli 2030; am 11. Juli 2030 ist der Anspruch verfallen (`kostenerstattung_frist`).
 * **Hinterbliebene (Teil 5):** Die Witwenrente beträgt mit 62 Jahren 40 v. H. der Bemessungsgrundlage (1 200 Euro), die Waisenrente je Kind 20 v. H. (600 Euro); zusammen 2 400 Euro, genau das Höchstausmaß von 80 v. H. (2 400 Euro), daher keine Kürzung. Ein Witwer hätte mit 62 Jahren noch keine
   erhöhte Rente (`hinterbliebene_anna`). Der Teilersatz der Bestattungskosten beträgt 3 000 Euro und geht an Anna, einen Überschuss gibt es nicht (`bestattung_anna`).
 * **Notarbeitrag (Teil 6):** Der Mindestbeitrag von 297,43 Euro erhöht sich bei 14 % für vier volle Prozentpunkte über 10 % um 4 mal 29,73 Euro auf 416,35 Euro; die 14 % von 1 000 Euro wären nur 140 Euro (`notarbeitrag`).
-* **Alterspension (Teil 7):** Der Stichtag ist der 1. Oktober 2027 (nächster Monatserster, `stichtag_cornelius`). Die bemessene Pension (Grundbetrag, 280 Steigerungsmonate, Zusatzpension von 16 % des Durchschnitts) beträgt 2 699,54 Euro, nach dem Abschlag von 14,40 % 2 310,81 Euro. Nach der Fassung bis 2026 gebührt der Mindestbetrag von 2 955,17 Euro, nach der
-  Fassung ab 2027 wegen weniger als 300 Versorgungsmonaten nur 80 % davon, 2 364,13 Euro (`alterspension_cornelius`). Welche Fassung für seinen Stichtag gilt, sagt das Gesetz nicht (§ 115 NVG regelt nur das Inkrafttreten).
+* **Alterspension (Teil 7):** Der Stichtag ist der 1. Oktober 2027 (der erste Tag des Monats nach dem Erlöschen des Amts, § 43 Abs 2 Satz 2 NVG; Lesart, `stichtag_cornelius`). Die bemessene Pension (Grundbetrag, 280 Steigerungsmonate, Zusatzpension von 16 % des Durchschnitts) beträgt 2 699,54 Euro, nach dem Abschlag von 14,40 % 2 310,81 Euro. Nach der Fassung bis 2026 gebührt der Mindestbetrag von 2 955,17 Euro, nach der
+  Fassung ab 2027 wegen weniger als 300 Versorgungsmonaten nur 80 % davon, 2 364,13 Euro (`alterspension_cornelius`). Für seinen Stichtag nach dem 1. Jänner 2027 gilt die Fassung ab 2027; offen bleibt nur die Geltung für Stichtage vor 2027 (§ 115 NVG nennt nur das Inkrafttreten).
 * **Lücke (Teil 8):** Das Wort „nach dem 1. September 2027“ und das Wort „vor dem 1. September 2027“ lassen den 1. September 2027 selbst aus: Für Doris gibt es nach dem Wortlaut kein Regelpensionsalter (`regelalter_doris`).
 
 ## Verwendete Normen

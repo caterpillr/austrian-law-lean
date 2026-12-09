@@ -46,18 +46,24 @@ Zu den Angehörigen (§ 56, andere Datei dieses Pakets) gibt es Rechtssätze. Da
   nach § 2 Abs 1 Z 5 von der Krankenversicherung ausgenommen, bleibt aber unfallversichert, denn § 3 kennt keine Geringfügigkeitsausnahme (`unfallausnahmen_ohne_beitragsgrundlage`).
 * **Wer die Grenze nur durch Kurzarbeit oder Teilmonat nicht überschreitet, ist nicht geringfügig (`kurzarbeit_nicht_geringfuegig`):** § 2 Abs 3.
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `geringfuegig_antiton` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * Die Ausnahmegründe werden als Liste geführt, nicht als einer: Treffen mehrere zu, nennt das Modell alle (der Wortlaut ordnet sie nicht).
 * Von den rund 40 Versichertengruppen des § 1 Abs 1 sind nur drei modelliert: Beamte (Z 1), Ruhe- und Versorgungsbezieher (Z 7 lit a) und Vertragsbedienstete (Z 17). Alle übrigen
   Gruppen liefern `nichtModelliert`.
-* Bei Z 17 genügt dem Modell das Jahr der Begründung (Bund: ab 1999, übrige Dienstgeber: ab 2001); die gleichartige landesgesetzliche Regelung setzt es als gegeben voraus.
+* Bei Z 17 genügt dem Modell das Jahr der Begründung (Bund: ab 1999, übrige Dienstgeber: ab 2001); die gleichartige landesgesetzliche Regelung setzt es als gegeben voraus. Die weiteren Tatbestände der Z 17
+  sind nicht modelliert: lit a sublit bb (öffentlich-rechtliches Dienstverhältnis des Bundes, auf das nach § 136b Abs 4 BDG 1979 die für Vertragsbedienstete geltenden sozialversicherungsrechtlichen Vorschriften anzuwenden sind),
+  lit b sublit bb (gleichartige landesgesetzliche Regelung) und sublit cc (Landesvertragslehrpersonen nach LVG und LLVG, Dienstverhältnis nach 2000 begründet). `nichtErfasst` heißt für einen Vertragsbediensteten also
+  nur: nicht nach sublit aa erfasst, und nicht: insgesamt nicht nach Z 17 versichert.
 * Die Gleichwertigkeit des Krankenfürsorge- oder Unfallfürsorgeanspruchs (§ 2 Abs 1 Z 2, § 3 Z 2) ist ein Parameter; die Liste der Krankenfürsorgeeinrichtungen und die Entscheidung des
   Bundesministeriums sind nicht modelliert.
 * Der Grenzwert nach § 5 Abs 2 ASVG ist ein Parameter in Cent (Beispiele: `ASVG.Pflichtversicherung.grenze2026`, 551,10 Euro).
 
 ## Nicht modelliert
 
-* Alle anderen Gruppen des § 1 Abs 1 (Z 2 bis 6, 8 bis 16, 18 bis 39), Abs 2 bis 6, § 2 Abs 1 Z 4, 6, 7, Abs 2 (Wiener Lehrer), § 3 Z 1, 4, 6, § 4 (Einbeziehung im Verordnungsweg).
+* Alle anderen Gruppen des § 1 Abs 1 (Z 2 bis 6, 8 bis 16, 18 bis 39), Abs 2 bis 6, § 2 Abs 1 Z 4, 6, 7, Abs 2 (Wiener Lehrer), § 3 Z 1, 4, 6, § 4 (Einbeziehung im Verordnungsweg); Z 17 lit a sublit bb, lit b sublit bb und cc (siehe Annahmen).
+* Der Satz in § 2 Abs 1 Z 2, dass die Gleichwertigkeit als gegeben anzunehmen ist, wenn die Leistungsansprüche auf einer landesgesetzlichen Regelung über Krankenfürsorge beruhen (ebenso § 3 Z 2 für die Unfallfürsorge): Das Modell nimmt die Gleichwertigkeit als Parameter.
 * Beginn, Ende und Unterbrechung der Versicherung (§§ 5 bis 7), Formalversicherung (§ 8), Meldungen (§§ 11 bis 16).
 * Zuständigkeit gegenüber anderen Trägern (ASVG, GSVG), Mehrfachversicherung.
 
@@ -142,7 +148,7 @@ inductive Ergebnis (α : Type) where
   | pflichtversichert
   /-- Die Person ist nach § 1 Abs 1 erfasst, aber mindestens ein Ausnahmegrund trifft zu (alle zutreffenden). -/
   | ausgenommen (gruende : List α)
-  /-- Die Voraussetzungen des § 1 Abs 1 für die modellierte Gruppe sind nicht erfüllt. -/
+  /-- Die Voraussetzungen des § 1 Abs 1 für die modellierte Gruppe sind nicht erfüllt (bei Vertragsbediensteten: nicht nach Z 17 lit a sublit aa beziehungsweise lit b sublit aa; die übrigen Sublit sind nicht modelliert). -/
   | nichtErfasst
   /-- Die Gruppe gehört nicht zu den modellierten. -/
   | nichtModelliert
@@ -203,13 +209,13 @@ theorem kv_pflichtversichert_iff (grenze : Nat) (p : Person) (hg : p.gruppe ≠ 
   simp only [hg, he]
   cases h : kvAusnahmen grenze p <;> simp
 
-/-- Befund: Der Ausnahmegrund der Geringfügigkeit wirkt nur in der Krankenversicherung. Die Liste der Ausnahmen der Unfallversicherung hängt von der
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Ausnahmegrund der Geringfügigkeit wirkt nur in der Krankenversicherung. Die Liste der Ausnahmen der Unfallversicherung hängt von der
     Beitragsgrundlage nicht ab (§ 3 kennt keine Geringfügigkeitsausnahme). -/
 theorem unfallausnahmen_ohne_beitragsgrundlage (p : Person) (b : Nat) :
     uvAusnahmen { p with beitragsgrundlage := b } = uvAusnahmen p := by
   rfl
 
-/-- Befund: Ein Ruhe- oder Versorgungsbezieher mit Wohnsitz im Inland ist von der Unfallversicherung ausgenommen (§ 3 Z 3) und deshalb nie
+/-- Befund (ausgewiesen: entfaltet die Definition): Ein Ruhe- oder Versorgungsbezieher mit Wohnsitz im Inland ist von der Unfallversicherung ausgenommen (§ 3 Z 3) und deshalb nie
     pflichtversichert in der Unfallversicherung. -/
 theorem ruhegenuss_nicht_unfallversichert (p : Person) (hg : p.gruppe = .ruhegenussbezieher) (hw : p.wohnsitzInland = true) :
     UvAusnahme.geldleistungArtZ7 ∈ uvAusnahmen p ∧ unfallversicherung p ≠ .pflichtversichert := by
@@ -230,7 +236,7 @@ theorem geringfuegig_antiton (grenze : Nat) (p : Person) (b : Nat) (h : b ≤ p.
   obtain ⟨⟨hgr, hb⟩, hk⟩ := hg
   exact ⟨⟨hgr, by omega⟩, hk⟩
 
-/-- Befund: Wer die Grenze nur wegen Kurzarbeit oder wegen eines Teilmonats nicht überschreitet, ist nicht geringfügig beschäftigt (§ 2 Abs 3). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Wer die Grenze nur wegen Kurzarbeit oder wegen eines Teilmonats nicht überschreitet, ist nicht geringfügig beschäftigt (§ 2 Abs 3). -/
 theorem kurzarbeit_nicht_geringfuegig (grenze : Nat) (p : Person) (h : p.kurzarbeitOderTeilmonat = true) :
     geringfuegig grenze p = false := by
   simp [geringfuegig, h]

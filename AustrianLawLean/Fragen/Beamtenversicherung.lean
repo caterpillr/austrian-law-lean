@@ -35,7 +35,7 @@ theorem frage_kostenerstattung_42_monate :
 open BKUVG.Versehrtenrente in
 /-- **Frage:** Ich bin nach einem Dienstunfall auch nach drei Monaten noch um 40 v. H. in der Erwerbsfähigkeit gemindert, meine Bemessungsgrundlage beträgt 3 000 Euro. Bekomme ich auch eine Zusatzrente und einen Kinderzuschuss für meine zwei Kinder?
     **Antwort:** Nein, ich bekomme nur die Teilrente: 40 v. H. der Vollrente von 2 000 Euro (zwei Drittel der Bemessungsgrundlage), das sind 800 Euro (§ 103 Abs 2 B-KUVG). Zusatzrente (§ 104) und Kinderzuschuss (§ 105) gebühren nur Schwerversehrten, also ab einer Rente von 50 v. H.
-    Bei 60 v. H. wären es 1 200 Euro Teilrente, 240 Euro Zusatzrente (20 %) und für die zwei Kinder 152,62 Euro (je Kind höchstens 76,31 Euro); bei einer Minderung unter 20 v. H. (bei Berufskrankheiten nach § 92 Abs 3 unter 50 v. H.) gibt es gar keine Rente. -/
+    Bei 60 v. H. wären es 1 200 Euro Teilrente, 240 Euro Zusatzrente (20 %) und für die zwei Kinder 152,62 Euro (Lesart: je Kind höchstens 76,31 Euro; der Wortlaut lässt auch eine Obergrenze für alle Kinder zusammen zu); bei einer Minderung unter 20 v. H. (bei Berufskrankheiten nach § 92 Abs 3 unter 50 v. H.) gibt es gar keine Rente. -/
 theorem frage_zusatzrente :
     berechne 300000 40 2 = { versehrtenrente := 80000, zusatzrente := 0, kinderzuschuesse := 0 } ∧
     berechne 300000 60 2 = { versehrtenrente := 120000, zusatzrente := 24000, kinderzuschuesse := 15262 } ∧
@@ -56,7 +56,7 @@ open NVG.Pension in
 /-- **Frage:** Ich bin Notar, habe 280 anrechenbare Versorgungsmonate und eine durchschnittliche Beitragsgrundlage von 5 000 Euro, bin 67 Jahre alt, mein Amt ist erloschen, der Stichtag ist der 1. Oktober 2027. Erhalte ich meine vorzeitige Alterspension weiterhin
     mindestens in der Höhe von 2 955,17 Euro, dem Mindestbetrag der Berufsunfähigkeitspension?
     **Antwort:** Nein, nach der Fassung des § 57 NVG ab 1. Jänner 2027 (BGBl. I Nr. 50/2026) gebührt bei 240 bis 299 Versorgungsmonaten nur 80 % des Mindestbetrags, das sind 2 364,13 Euro (Zahlen des Gesetzestextes von 2020, ohne Anpassungsfaktoren). Nach der Fassung bis
-    31. Dezember 2026 wäre es der volle Mindestbetrag von 2 955,17 Euro gewesen. Welche Fassung für meinen Stichtag gilt, sagt das Gesetz nicht; § 115 NVG regelt nur das Inkrafttreten. Ab 360 Versorgungsmonaten ändert sich nichts. Mit 67 Jahren wird die Pension außerdem um 14,40 %
+    31. Dezember 2026 wäre es der volle Mindestbetrag von 2 955,17 Euro gewesen. Für meinen Stichtag am 1. Oktober 2027 gilt die neue Fassung; offen bleibt nur, ob sie auch für Stichtage vor 2027 gilt (§ 115 NVG nennt nur das Inkrafttreten), die alte Fassung steht deshalb zum Vergleich. Ab 360 Versorgungsmonaten ändert sich nichts. Mit 67 Jahren wird die Pension außerdem um 14,40 %
     gekürzt (36 Monate vor dem Regelpensionsalter von 70 Jahren, § 58 NVG): Die bemessene Pension von 2 699,54 Euro sinkt auf 2 310,81 Euro und liegt damit unter beiden Untergrenzen, deshalb gilt die Untergrenze. -/
 theorem frage_alterspension_2027 :
     alterspensionBetrag .bis2026 .vorzeitigeAlter (betraege []) 280 0 500000 804 = 295517 ∧

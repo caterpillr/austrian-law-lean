@@ -41,6 +41,8 @@ ausnahmslos das Notarversorgungsgesetz 1972 (RIS-Angabe „NVG 1972 §10“, „
 * **Solidaritätsbeitrag höchstens 2,3 % und nie unter den Mindestbetrag (`solidaritaet_hoechstens_2_3`, `solidaritaet_laesst_mindestbetrag`):** Pensionssonderzahlungen sind ausgenommen (`solidaritaet_sonderzahlung_null`).
 * **Eine Beitragspflicht gilt für den ganzen Kalendermonat (`beitragsmonate_ein_monat`):** Beginn und Ende im selben Monat ergeben einen vollen Beitragsmonat; es gibt keine tageweise Aufteilung.
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `fortschreiben_nie_weniger`, `solidaritaet_laesst_mindestbetrag` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * **Rundung:** Der Beitrag aus Prozentsatz mal Beitragsgrundlage wird kaufmännisch auf Cent gerundet (Lesart; für den Beitrag sagt das Gesetz nichts zur Rundung). Für angepasste feste Beträge ordnet § 25 „auf Cent zu runden“ an; die Rundungsregel (kaufmännisch) ist Lesart.
 * **Fortschreibung:** Jedes Jahr wird der am 31. Dezember geltende Betrag mit dem Faktor des Jahres vervielfacht und gerundet; die Faktoren stehen als Liste (älteste zuerst) in Tausendsteln (Annahme aus § 23 Abs 8, drei Dezimalen).
@@ -72,7 +74,7 @@ def zuschlagJeProzentpunkt : Nat := 2973
 def fortschreiben (basis : Nat) (faktoren : List Nat) : Nat :=
   faktoren.foldl (fun b f => rundeKaufm (b * f) 1000) basis
 
-/-- Befund: Ohne Faktoren bleibt der feste Betrag der Betrag des Gesetzes (Stand 2020). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Ohne Faktoren bleibt der feste Betrag der Betrag des Gesetzes (Stand 2020). -/
 theorem fortschreiben_leer (basis : Nat) : fortschreiben basis [] = basis := rfl
 
 /-- Befund: Mit Faktoren von mindestens 1,000 sinkt kein fester Betrag: Der angepasste Betrag ist nie kleiner als der Ausgangsbetrag. -/
@@ -100,7 +102,7 @@ def mindestbeitrag (satzBp : Nat) (faktoren : List Nat) : Nat :=
 def beitrag (satzBp grundlage : Nat) (faktoren : List Nat) : Nat :=
   max (rundeKaufm (satzBp * grundlage) 10000) (mindestbeitrag satzBp faktoren)
 
-/-- Befund: Der Beitrag ist nie niedriger als der Mindestbeitrag. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Beitrag ist nie niedriger als der Mindestbeitrag. -/
 theorem beitrag_mindestens_mindestbeitrag (satzBp grundlage : Nat) (faktoren : List Nat) :
     mindestbeitrag satzBp faktoren ≤ beitrag satzBp grundlage faktoren := by
   unfold beitrag
@@ -125,7 +127,7 @@ theorem mindestbeitrag_ab_11_prozent :
 def beitragsmonate (von bis : Nat × Nat) : Nat :=
   if von.1 * 12 + von.2 ≤ bis.1 * 12 + bis.2 then (bis.1 * 12 + bis.2) - (von.1 * 12 + von.2) + 1 else 0
 
-/-- Befund: Beginnt und endet die Pflicht im selben Kalendermonat, ist genau ein voller Beitragsmonat zu zahlen. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Beginnt und endet die Pflicht im selben Kalendermonat, ist genau ein voller Beitragsmonat zu zahlen. -/
 theorem beitragsmonate_ein_monat (j m : Nat) : beitragsmonate (j, m) (j, m) = 1 := by
   simp [beitragsmonate]
 
@@ -137,8 +139,9 @@ def fremdleistungMinderung (anerkannt gegenleistung aufwand : Nat) (ueberUnterne
   else if 3 * gegenleistung < 4 * aufwand then min aufwand anerkannt
   else anerkannt * 75 / 100
 
-/-- Befund: Bei Leistungen über ein Unternehmen nach § 5 Abs 3 beträgt die Minderung nie weniger als 75 % des anerkannten Betrags und nie mehr als dieser Betrag selbst, wenn der Aufwand die Gegenleistung nicht
-    überschreitet (der Erbringer also nicht über der Gegenleistung liegt). -/
+/-- Befund: Bei Leistungen über ein Unternehmen nach § 5 Abs 3 beträgt die Minderung nie weniger als 75 % des anerkannten Betrags und nie mehr als dieser Betrag selbst, wenn der als Betriebsausgabe
+    anerkannte Betrag die gezahlte Gegenleistung nicht übersteigt (Annahme `anerkannt ≤ gegenleistung`; ohne sie kann die Minderung unter 75 % des anerkannten Betrags liegen, weil das Modell den
+    nachgewiesenen Aufwand als absoluten Betrag nimmt). -/
 theorem fremdleistung_zwischen_75_und_100 (anerkannt gegenleistung aufwand : Nat) (h : anerkannt ≤ gegenleistung) :
     anerkannt * 75 / 100 ≤ fremdleistungMinderung anerkannt gegenleistung aufwand true ∧
     fremdleistungMinderung anerkannt gegenleistung aufwand true ≤ anerkannt := by
@@ -147,6 +150,11 @@ theorem fremdleistung_zwischen_75_und_100 (anerkannt gegenleistung aufwand : Nat
   split
   · omega
   · omega
+
+/-- Gegenbeispiel zur Annahme `anerkannt ≤ gegenleistung`: Ist der anerkannte Betrag (1 000) höher als die Gegenleistung (500) und der Aufwand 400, dann liegt die Minderung (400) unter 75 % des
+    anerkannten Betrags (750). -/
+theorem fremdleistung_ohne_annahme_unter_75 : fremdleistungMinderung 1000 500 400 true < 1000 * 75 / 100 := by
+  decide
 
 /-- § 12: der einbehaltene Solidaritätsbeitrag in Cent: `satzBp` der von der Hauptversammlung festgesetzte Satz (Hundertstel Prozent, höchstens 2,30 %), `leistung` die zustehende Pension (Cent),
     `mindest` der geltende Mindestbetrag der Berufsunfähigkeitspension; bei Pensionssonderzahlungen entfällt er. -/
@@ -177,7 +185,7 @@ theorem solidaritaet_laesst_mindestbetrag (satzBp leistung mindest : Nat) (s : B
   · have := Nat.min_le_right (leistung * min satzBp 230 / 10000) (leistung - mindest)
     omega
 
-/-- Befund: Von Pensionssonderzahlungen wird nichts einbehalten. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Von Pensionssonderzahlungen wird nichts einbehalten. -/
 theorem solidaritaet_sonderzahlung_null (satzBp leistung mindest : Nat) :
     solidaritaet satzBp leistung mindest true = 0 := by
   simp [solidaritaet]

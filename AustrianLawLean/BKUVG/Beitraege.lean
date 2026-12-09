@@ -47,6 +47,8 @@ Abgefragt: `ris.py judikatur` zu `"B-KUVG §19"`, `"§20"`, `"§20b"`, `"§21"` 
 * **Sonderzahlungen werden bis zum Doppelten der Jänner-Höchstbeitragsgrundlage berücksichtigt (`sonderzahlung_gedeckelt`).**
 * **Der Betrag der Selbstversicherung 2026 folgt aus 2025 und der Aufwertungszahl (`selbstversicherung_2026_nachgerechnet`).**
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `beitrag_monoton`, `ueber_hoechstgrundlage_gleich`, `gerundete_teile_nahe_gesamt` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * Rundung auf Cent: Das Modell rundet kaufmännisch (halbe Cent nach oben). Der Wortlaut des § 22 Abs 6 sagt nur „auf Cent zu runden“ (Lesart). Der Gesamtbeitrag (nicht gesetzlich gerundet) wird in `beitrag` ebenso gerundet.
 * Die Höchstbeitragsgrundlage je Kalendertag ist ein Parameter (23 100 Cent für 2026 aus `ASVG.Beitragsgrundlage.hbgTag2026`); das Modell prüft, dass 30 Tage 6 930 Euro ergeben (Anmerkung zu § 19).
@@ -85,7 +87,7 @@ theorem hoechstgrundlage_2026 :
     `tage` Tagen Beitragspflicht (30 bei einem vollen Kalendermonat) ist das der Bezug `bezug` (Cent), höchstens `hbgTag * tage`. -/
 def beitragsgrundlage (hbgTag tage bezug : Nat) : Nat := min bezug (hbgTag * tage)
 
-/-- Befund: Die gekappte Beitragsgrundlage überschreitet die Höchstbeitragsgrundlage nie. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die gekappte Beitragsgrundlage überschreitet die Höchstbeitragsgrundlage nie. -/
 theorem beitragsgrundlage_hoechstens (hbgTag tage bezug : Nat) : beitragsgrundlage hbgTag tage bezug ≤ hbgTag * tage := by
   unfold beitragsgrundlage
   omega
@@ -156,7 +158,7 @@ theorem gerundete_teile_nahe_gesamt (a : Beitragsart) (bgl : Nat) :
     beitrag a bgl ≤ (anteile a false bgl).versicherter + (anteile a false bgl).dienstgeber + 1 := by
   cases a <;> simp [anteile, beitrag, rundeKaufm, satzGesamt, satzVersicherter, satzDienstgeber] <;> omega
 
-/-- Befund: Beim Waisenversorgungsgenuss trägt der Versicherte nichts (§ 22 Abs 1 zweiter Halbsatz). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Beim Waisenversorgungsgenuss trägt der Versicherte nichts (§ 22 Abs 1 zweiter Halbsatz). -/
 theorem waise_dienstgeber_traegt_alles (bgl : Nat) :
     (anteile .allgemein true bgl).versicherter = 0 ∧ (anteile .allgemein true bgl).dienstgeber = beitrag .allgemein bgl := by
   simp [anteile]
@@ -187,7 +189,7 @@ def zusatzbeitragRuhebezug (bgl : Nat) : Nat := rundeKaufm (bgl * 1900) 100000
     Höchstbeitragsgrundlage (je Beitragszeitraum, `hbgJaenner`) berücksichtigt. -/
 def sonderzahlungsGrundlage (hbgJaenner summe : Nat) : Nat := min summe (2 * hbgJaenner)
 
-/-- Befund: Die berücksichtigte Sonderzahlung ist nie größer als das Doppelte der Jänner-Höchstbeitragsgrundlage (`sonderzahlung_gedeckelt`). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die berücksichtigte Sonderzahlung ist nie größer als das Doppelte der Jänner-Höchstbeitragsgrundlage (`sonderzahlung_gedeckelt`). -/
 theorem sonderzahlung_gedeckelt (hbgJaenner summe : Nat) : sonderzahlungsGrundlage hbgJaenner summe ≤ 2 * hbgJaenner := by
   unfold sonderzahlungsGrundlage
   omega

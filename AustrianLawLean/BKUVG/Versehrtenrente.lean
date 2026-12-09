@@ -33,9 +33,11 @@ Abgefragt: `ris.py judikatur "B-KUVG §101"`, `"B-KUVG §103"`, `"B-KUVG §95"`,
 * **Zusatzrente und Kinderzuschuss gibt es nur für Schwerversehrte (`ohne_schwerversehrtheit_kein_zusatz`):** Unter 50 v. H. gibt es beides nicht.
 * **Eine Rente mit 25 v. H. kann mit Zustimmung abgefunden werden, eine höhere nur auf Antrag und bei gesicherter Verwendung (`abfindung_bis_25`, `abfindung_ueber_25`).**
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `teilrente_monoton`, `rente_plus_zusatz_hoechstens_bemessungsgrundlage`, `gesamt_hoechstens_bemessungsgrundlage` und die Beispiele.
+
 **Annahmen und Lesarten:**
 * Rundung: Das Modell rundet die Vollrente (zwei Drittel der Bemessungsgrundlage) auf Cent ab, ebenso die Teilrente, die Zusatzrente und den Kinderzuschuss je Kind (jede Stufe einzeln); der Wortlaut sagt nichts zur Rundung (Lesart).
-* **Kinderzuschuss je Kind (Lesart):** § 105 Abs 1 sagt „für jedes Kind“ 10 v. H. und „darf den Betrag von 76,31 € nicht übersteigen“. Das Modell liest die Obergrenze je Kind. Ob der Betrag von 76,31 € angepasst wird, wurde nicht geprüft. **Issue-Kandidat.**
+* **Kinderzuschuss je Kind (Lesart):** § 105 Abs 1 sagt „für jedes Kind“ 10 v. H. und „darf den Betrag von 76,31 € nicht übersteigen“. Der Wortlaut lässt offen, ob die Obergrenze für jedes Kind oder für alle Kinderzuschüsse zusammen gilt; das Modell liest sie je Kind (Lesart, auch in Frage und Fall so ausgewiesen). Der Betrag steht nicht in der Anpassungsverordnung BGBl. II Nr. 263/2025 und § 105 ist unverändert; eine Anpassung des Betrags ist im RIS nicht zu finden. **Issue-Kandidat.**
 * Die Kürzung nach dem letzten Satz („Die Rente und die Kinderzuschüsse dürfen zusammen die Bemessungsgrundlage nicht übersteigen“) trifft im Modell die Kinderzuschüsse insgesamt, nicht die Rente (Lesart).
 * Der Hundertsatz des § 104 richtet sich im Modell nach der Minderung der Erwerbsfähigkeit der einen Rente (nicht nach der Summe mehrerer Renten).
 * Die Bemessungsgrundlage (§ 93) ist Eingabe in Cent je Monat; der Grad der Minderung der Erwerbsfähigkeit in ganzen Hundertsteln (v. H., höchstens 100).
@@ -131,7 +133,7 @@ theorem gesamt_hoechstens_bemessungsgrundlage (bgl mde kinder : Nat) : (berechne
   simp only at *
   omega
 
-/-- Befund: Unter 50 v. H. Minderung gibt es weder Zusatzrente noch Kinderzuschuss. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Unter 50 v. H. Minderung gibt es weder Zusatzrente noch Kinderzuschuss. -/
 theorem ohne_schwerversehrtheit_kein_zusatz (bgl mde kinder : Nat) (h : mde < 50) :
     (berechne bgl mde kinder).zusatzrente = 0 ∧ (berechne bgl mde kinder).kinderzuschuesse = 0 := by
   have h1 : ¬ 50 ≤ mde := by omega
@@ -139,7 +141,7 @@ theorem ohne_schwerversehrtheit_kein_zusatz (bgl mde kinder : Nat) (h : mde < 50
   have h3 : ¬ 50 ≤ min mde 100 := by omega
   simp [berechne, zusatzrente, kinderzuschussGesamt, kinderzuschussJeKind, schwerversehrt, h2, h3]
 
-/-- Befund: Der Kinderzuschuss je Kind übersteigt 76,31 € (7 631 Cent) nie. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Kinderzuschuss je Kind übersteigt 76,31 € (7 631 Cent) nie. -/
 theorem kinderzuschuss_gedeckelt (mde rente zusatz : Nat) : kinderzuschussJeKind mde rente zusatz ≤ 7631 := by
   unfold kinderzuschussJeKind
   split <;> omega
@@ -196,12 +198,12 @@ def abfindung (mde : Nat) (zustimmung antrag sicherung : Bool) : Abfindung :=
   if mde ≤ 25 then (if zustimmung then .mitZustimmungAbs1 else .ausgeschlossen)
   else if antrag && sicherung then .aufAntragAbs2 else .ausgeschlossen
 
-/-- Befund: Bis 25 v. H. genügt die Zustimmung des Versehrten, Antrag und Sicherung sind nicht nötig. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Bis 25 v. H. genügt die Zustimmung des Versehrten, Antrag und Sicherung sind nicht nötig. -/
 theorem abfindung_bis_25 (mde : Nat) (h : mde ≤ 25) (antrag sicherung : Bool) :
     abfindung mde true antrag sicherung = .mitZustimmungAbs1 := by
   simp [abfindung, h]
 
-/-- Befund: Über 25 v. H. genügt die Zustimmung allein nicht: ohne Antrag oder ohne gewährleistete Sicherung ist eine Abfindung ausgeschlossen. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Über 25 v. H. genügt die Zustimmung allein nicht: ohne Antrag oder ohne gewährleistete Sicherung ist eine Abfindung ausgeschlossen. -/
 theorem abfindung_ueber_25 (mde : Nat) (h : 25 < mde) (zustimmung : Bool) :
     abfindung mde zustimmung false true = .ausgeschlossen ∧ abfindung mde zustimmung true false = .ausgeschlossen ∧
     abfindung mde zustimmung true true = .aufAntragAbs2 := by

@@ -32,6 +32,8 @@ Abgefragt: `ris.py judikatur "B-KUVG §90" --gericht Justiz` (42 Treffer, die er
 * **Der Arztweg braucht die Bekanntgabe (`arztweg_ohne_bekanntgabe`):** Ohne Bekanntgabe des Arztbesuchs vor Antritt des Weges ist der Weg zum Arzt kein Dienstunfall nach Abs 2 Z 2 (für die Rückkehr gilt dasselbe, Teil der Wertung des Aufrufers).
 * **Unterbrechung durch Eigenwirtschaftliches (`eigenwirtschaftlich_ohne_geringfuegigkeit_offen`):** Wer den Weg oder die Arbeit nicht nur geringfügig für eigene Zwecke unterbricht, bekommt `offen`; der Rechtssatz nennt nur, wann der Schutz „noch nicht“ entfällt.
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Die Beispiele rechnen Zahlen vor.
+
 **Annahmen und Lesarten:**
 * Ob ein örtlicher, zeitlicher und ursächlicher Zusammenhang besteht (Abs 1), ist Wertung des Aufrufers (`zusammenhang`); das Modell prüft keine Tatsachen.
 * Telearbeit nach Abs 1a wird in der Wohnung nach der Handlungstendenz beurteilt (Rechtssatz RS0133633 betrifft die Zeit vor oder neben Abs 1a; das Modell verbindet beides als Lesart).
@@ -104,19 +106,19 @@ def beurteilung (u : Unfall) : Beurteilung :=
 theorem verbotswidrig_aendert_nichts (u : Unfall) (b : Bool) : beurteilung { u with verbotswidrig := b } = beurteilung u := by
   rfl
 
-/-- Befund: Bei einem Unfall in den eigenen Wohnräumen entscheidet allein die Handlungstendenz (OGH RS0133633): Dienstunfall genau dann, wenn sie ausschließlich dienstlich war. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Bei einem Unfall in den eigenen Wohnräumen entscheidet allein die Handlungstendenz (OGH RS0133633): Dienstunfall genau dann, wenn sie ausschließlich dienstlich war. -/
 theorem wohnung_handlungstendenz (u : Unfall) (h : u.inWohnung = true) :
     beurteilung u = .dienstunfall .wohnungDienstlich ↔ u.handlungstendenzDienstlich = true := by
   unfold beurteilung
   simp [h]
 
-/-- Befund: Der Weg zum Arzt ohne Bekanntgabe des Arztbesuchs ist, wenn weder Abs 1 noch Abs 2 Z 1 vorliegt, kein Dienstunfall (§ 90 Abs 2 Z 2). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Weg zum Arzt ohne Bekanntgabe des Arztbesuchs ist, wenn weder Abs 1 noch Abs 2 Z 1 vorliegt, kein Dienstunfall (§ 90 Abs 2 Z 2). -/
 theorem arztweg_ohne_bekanntgabe (u : Unfall) (h1 : u.zusammenhang = false) (h2 : u.wegZurOderVonDienststaette = false) (h3 : u.inWohnung = false)
     (h4 : u.eigenwirtschaftlichUnterbrochen = false) (h5 : u.wegZuArzt = true) (h6 : u.arztbesuchBekanntgegeben = false) :
     beurteilung u = .keinDienstunfall := by
   simp [beurteilung, h1, h2, h3, h4, h5, h6]
 
-/-- Befund: Eine nicht geringfügige eigenwirtschaftliche Unterbrechung (außerhalb der Wohnung) lässt das Modell offen. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Eine nicht geringfügige eigenwirtschaftliche Unterbrechung (außerhalb der Wohnung) lässt das Modell offen. -/
 theorem eigenwirtschaftlich_ohne_geringfuegigkeit_offen (u : Unfall) (h1 : u.inWohnung = false) (h2 : u.eigenwirtschaftlichUnterbrochen = true)
     (h3 : u.geringfuegigMitInneremZusammenhang = false) : beurteilung u = .offen := by
   simp [beurteilung, h1, h2, h3]

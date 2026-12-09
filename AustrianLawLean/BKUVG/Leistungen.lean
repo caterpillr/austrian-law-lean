@@ -42,6 +42,8 @@ Abgefragt: `ris.py judikatur "B-KUVG §43"`, `"B-KUVG §55"`, `"B-KUVG §63"`, `
 * **Die Verfallsfrist für Kostenerstattung ist mit 42 Monaten länger als die der Sachleistung (`kostenerstattung_laenger_als_sachleistung`).**
 * **Das Krankengeld der Vertragsbediensteten rechnet mit sieben Sechsteln (`tagesgrundlage_siebentel_sechstel`):** Ein Dreißigstel der um ein Sechstel erhöhten Beitragsgrundlage ergibt 7/180 der monatlichen Beitragsgrundlage; die Tagesrate folgt `ASVG.Krankengeld.tagessatz` (50 % bis zum 42. Tag, danach 60 %).
 
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Die Beispiele rechnen Zahlen vor.
+
 **Annahmen und Lesarten:**
 * **Fristenden (Lesart):** § 43 sagt „binnen zwei Jahren“, „binnen 42 Monaten“ und „nach Ablauf eines Jahres“. Das Modell nimmt als letzten Tag der Frist den Tag, der nach der Zahl dem Tag des Ereignisses entspricht, mit Klemmregel am Monatsende
   (`Datum.plusMonate`). Das B-KUVG ordnet weder § 902 ABGB noch §§ 32, 33 AVG für diese Frist an; eine Entscheidung dazu wurde nicht gefunden. Für die Frist des § 63 Abs 4 („innerhalb eines Monates nach erfolgter Vorschreibung“) und für die sechs Wochen des § 55 Abs 1a gilt dasselbe.
@@ -170,12 +172,12 @@ theorem zulaessig_iff (beitrag kosten : Nat) : zulaessig beitrag kosten = true �
 def behandlungsbeitragNachZahlung (beitrag : Nat) (vorschreibung zahlung : Datum) : Nat :=
   if Datum.le zahlung (Datum.plusMonate vorschreibung 1) then beitrag else beitrag + rundeKaufm (beitrag * 10) 100
 
-/-- Befund: Der Behandlungsbeitrag nach verspäteter Zahlung ist nie niedriger als der vorgeschriebene. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Der Behandlungsbeitrag nach verspäteter Zahlung ist nie niedriger als der vorgeschriebene. -/
 theorem verspaetet_nie_weniger (beitrag : Nat) (v z : Datum) : beitrag ≤ behandlungsbeitragNachZahlung beitrag v z := by
   unfold behandlungsbeitragNachZahlung
   split <;> omega
 
-/-- Befund: Bei Zahlung nach Ablauf der Monatsfrist ist der Betrag um ein Zehntel (kaufmännisch gerundet) höher, bei rechtzeitiger Zahlung unverändert. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Bei Zahlung nach Ablauf der Monatsfrist ist der Betrag um ein Zehntel (kaufmännisch gerundet) höher, bei rechtzeitiger Zahlung unverändert. -/
 theorem verspaetet_zehn_prozent (beitrag : Nat) (v z : Datum) (h : Datum.le z (Datum.plusMonate v 1) = false) :
     behandlungsbeitragNachZahlung beitrag v z = beitrag + rundeKaufm (beitrag * 10) 100 := by
   simp [behandlungsbeitragNachZahlung, h]

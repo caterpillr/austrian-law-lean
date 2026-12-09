@@ -50,12 +50,14 @@ Abgefragt: `ris.py judikatur` zu `"NVG §52"`, `"NVG §55"`, `"NVG §56"`, `"NVG
 ## Befunde
 
 * **Das Wort „nach dem 1. September 2027“ lässt den 1. September 2027 selbst offen (`regelalter_stichtag_1_9_2027`):** § 55 Abs 1 regelt Stichtage „nach“ und „vor“ dem 1. September 2027; ein Stichtag genau an diesem Tag fällt in keinen der beiden Sätze. Da ein Stichtag ein Monatserster sein muss (§ 43 Abs 2), ist das nicht nur theoretisch. Das Modell sagt dazu `luecke` und rechnet nichts.
-* **Die Berufsunfähigkeitspension unter 65 wird nach dem Wortlaut weniger gekürzt als die mit 65 (`kuerzung_springt_mit_65`):** Unter 65 Jahren ist die Kürzung auf 14,40 % begrenzt (§ 58 Abs 2 und 3), mit genau 65 Jahren beträgt sie bei Regelpensionsalter 70 schon 24,00 % (60 Monate mal 0,40 %). Das Modell gibt den Wortlaut wieder; ob das gewollt ist, wurde nicht geprüft. **Issue-Kandidat.**
+* **Die Berufsunfähigkeitspension unter 65 wird nach dem Wortlaut weniger gekürzt als die mit 65 (`kuerzung_springt_mit_65`):** Für Stichtage nach dem 1. September 2027 (Regelpensionsalter 70) ist die Kürzung unter 65 Jahren auf 14,40 % begrenzt (§ 58 Abs 2 und 3), mit genau 65 Jahren beträgt sie schon 24,00 % (60 Monate mal 0,40 %). Das Modell gibt den Wortlaut wieder; ob das gewollt ist, wurde nicht geprüft (Wertungsfrage des Gesetzes, keine Auslegungsfrage: kein Issue).
 * **Die neue Fassung des § 57 ab 2027 drückt die Alterspension bei kurzer Versicherungszeit auf 90 %, 80 % oder 70 % des Mindestbetrags (`fassung2027_nie_mehr`):** Nach altem Recht galt der volle Mindestbetrag. Bei mindestens 360 Versorgungsmonaten ändert sich nichts (`ab_360_monaten_gleich`).
 * **Der Mindestbetrag schützt die Berufsunfähigkeitspension vor dem Abschlag (`bu_pension_mindestens_mindestbetrag`):** Kürzungen nach § 58 senken die Pension nie unter den Mindestbetrag (§ 58 Abs 3 letzter Halbsatz).
 * **Die Zusatzpension wächst mit dem Durchschnitt und bleibt unter der ungekürzten Zusatzpension (`zusatzpension_monoton`, `zusatzpension_hoechstens_ungekuerzt`):** Stufen von 100 %, 55 %, 45 % und 30 %.
 * **Die Kürzung beträgt höchstens 24 % (`kuerzung_hoechstens_24`)** und unter 65 Jahren höchstens 14,40 % bei der Berufsunfähigkeitspension (`kuerzung_bu_unter_65`).
 * **Stichtag ist der Monatserste (`stichtag_ist_monatserster`).**
+
+Als „ausgewiesen“ gekennzeichnete Befunde entfalten nur die Definition (`decide` oder Umformung der Definition); sie sind keine zusätzliche Aussage über das Gesetz. Mehr als die Definition zeigen: `zusatzpension_monoton`, `fassung2027_nie_mehr` und die Beispiele.
 
 **Annahmen und Lesarten:**
 * **Geltung der Fassungen:** § 115 regelt nur das Inkrafttreten der neuen Fassung am 1. Jänner 2027, nicht, ob sie auch für Pensionen mit früherem Stichtag gilt. Das Modell schreibt die Fassung als Eingabe vor (`Fassung`) und entscheidet nicht darüber.
@@ -63,13 +65,13 @@ Abgefragt: `ris.py judikatur` zu `"NVG §52"`, `"NVG §55"`, `"NVG §56"`, `"NVG
 * **Reihenfolge Abschlag und Mindestbetrag:** Der Abschlag trifft die nach § 52 Abs 1 bis 4 bemessene Pension; danach gilt der Mindestbetrag als Untergrenze (Lesart aus § 58 Abs 3 letzter Halbsatz).
 * **Alterspension ab 2027 mit mindestens 360 Monaten:** Nach Abs 1 gebührt die Berufsunfähigkeitspension samt Mindestbetrag nach § 52 Abs 6; Abs 2 stuft nur für unter 360 Monate ab (Lesart).
 * **Regelpensionsalter:** Nur für Stichtage nach dem 1. September 2027 (70 Jahre) berechnet; für frühere Stichtage nennt § 55 Abs 1 ein Alter von 65 Jahren oder (bei Vollendung 2015 bis 2022) eine Staffel von 67 Jahren und fünf Monaten bis 69 Jahren und elf Monaten, die nicht modelliert ist.
-* **Alter in vollen Kalendermonaten:** Die Zahl der vollendeten Kalendermonate des Alters zum Stichtag ist Eingabe (840 = 70 Jahre, 780 = 65 Jahre).
+* **Alter in vollen Kalendermonaten:** Die Zahl der vollendeten Kalendermonate des Alters zum Stichtag ist Eingabe (840 = 70 Jahre, 780 = 65 Jahre). **Zahl der Abschlagsmonate (Lesart):** Das Modell kürzt um 0,40 % je Monat zwischen dem Alter beim Stichtag und 840 vollendeten Monaten (840 minus Alter in Monaten). § 58 Abs 1 spricht von „jeden … Kalendermonat“ zwischen Stichtag und Vollendung des Regelpensionsalters; wer an einem Tag nach dem Monatsersten Geburtstag hat (etwa am 15. des Monats), hat beim Stichtag am nächsten Monatsersten einen vollendeten Monat weniger als ganze Kalendermonate bis zum Geburtstag: Das Modell zählt dann einen Monat mehr (ein Beispiel: Geburtstag 15. 9. 1960, Stichtag 1. 10. 2027: 804 vollendete Monate, also 36 Abschlagsmonate; die Kalendermonate Oktober 2027 bis August 2030 sind 35). Das Gesetz regelt es nicht.
 * **Dienstunfall:** Der Grad der Gesundheitsschädigung (v. H.) ist Eingabe; ohne Dienstunfall ist er 0.
 
 ## Nicht modelliert
 
 * Begrenzung der Erhöhung nach Abs 4 (doppelte Zahl der Kalendermonate bis zum 70. Lebensjahr, mindestens die Hälfte), Ausschlussfrist des Abs 5 (sechs Monate), Durchrechnungszeitraum im Einzelnen (30 Kalenderjahre, Überweisungsbeträge).
-* Berufsunfähigkeitsgeld (§§ 53, 54), vorübergehende Berufsunfähigkeit, Eintritt des Versorgungsfalles (§ 43 Abs 1) und Stichtagsregeln des Abs 3 (Antrag nach 65).
+* Berufsunfähigkeitsgeld (§§ 53, 54), vorübergehende Berufsunfähigkeit, Eintritt des Versorgungsfalles (§ 43 Abs 1) und Stichtagsregeln des Abs 3 (Antrag nach 65). Die Funktion `stichtag` rechnet nur die Rundung auf den Monatsersten; welcher Zeitpunkt ihr übergeben wird (Eintritt des Versorgungsfalles nach Satz 1, bei noch nicht erloschenem Amt oder nicht gestrichenem Notariatskandidaten das Erlöschen oder die Streichung nach Satz 2), entscheidet der Aufrufer.
 * Regelpensionsalter bei Stichtagen bis 1. September 2027 (Staffel); die Anpassung der Pensionen im Zeitablauf (§ 23).
 
 Keine Rechtsauskunft. Siehe README.
@@ -172,19 +174,19 @@ def kuerzungBp (art : Pensionsart) (alterMonate : Nat) : Nat :=
   if art = .berufsunfaehigkeit ∧ alterMonate < 780 then min (40 * (840 - alterMonate)) 1440
   else min (40 * (840 - alterMonate)) 2400
 
-/-- Befund: Die Kürzung beträgt nie mehr als 24,00 %. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Kürzung beträgt nie mehr als 24,00 %. -/
 theorem kuerzung_hoechstens_24 (art : Pensionsart) (a : Nat) : kuerzungBp art a ≤ 2400 := by
   unfold kuerzungBp
   split <;> omega
 
-/-- Befund: Bei der Berufsunfähigkeitspension vor Vollendung des 65. Lebensjahres beträgt die Kürzung nie mehr als 14,40 %. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Bei der Berufsunfähigkeitspension vor Vollendung des 65. Lebensjahres beträgt die Kürzung nie mehr als 14,40 %. -/
 theorem kuerzung_bu_unter_65 (a : Nat) (h : a < 780) : kuerzungBp .berufsunfaehigkeit a ≤ 1440 := by
   unfold kuerzungBp
   have : (Pensionsart.berufsunfaehigkeit = .berufsunfaehigkeit ∧ a < 780) := ⟨rfl, h⟩
   simp only [this, and_self, ↓reduceIte]
   omega
 
-/-- Befund: Mit Vollendung des Regelpensionsalters entfällt die Kürzung. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Mit Vollendung des Regelpensionsalters entfällt die Kürzung. -/
 theorem keine_kuerzung_ab_70 (art : Pensionsart) (a : Nat) (h : 840 ≤ a) : kuerzungBp art a = 0 := by
   unfold kuerzungBp
   split <;> omega
@@ -225,7 +227,7 @@ inductive Ergebnis where
 def buPensionBetrag (b : Betraege) (monate gs avg alterMonate : Nat) : Nat :=
   max (nachAbschlag (bemessen b monate gs avg) (kuerzungBp .berufsunfaehigkeit alterMonate)) b.mindest
 
-/-- Befund: Die Berufsunfähigkeitspension erreicht nach Abschlag stets den Mindestbetrag (§ 52 Abs 6 bleibt nach § 58 Abs 3 unberührt). -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Die Berufsunfähigkeitspension erreicht nach Abschlag stets den Mindestbetrag (§ 52 Abs 6 bleibt nach § 58 Abs 3 unberührt). -/
 theorem bu_pension_mindestens_mindestbetrag (b : Betraege) (monate gs avg a : Nat) :
     b.mindest ≤ buPensionBetrag b monate gs avg a := by
   unfold buPensionBetrag
@@ -269,7 +271,7 @@ theorem fassung2027_nie_mehr (art : Pensionsart) (b : Betraege) (monate gs avg a
   repeat' split
   all_goals omega
 
-/-- Befund: Ab 360 anrechenbaren Versorgungsmonaten gilt in beiden Fassungen dasselbe Ergebnis. -/
+/-- Befund (ausgewiesen: entfaltet die Definition): Ab 360 anrechenbaren Versorgungsmonaten gilt in beiden Fassungen dasselbe Ergebnis. -/
 theorem ab_360_monaten_gleich (art : Pensionsart) (b : Betraege) (monate gs avg a : Nat) (h : 360 ≤ monate) :
     alterspensionBetrag .ab2027 art b monate gs avg a = alterspensionBetrag .bis2026 art b monate gs avg a := by
   simp [alterspensionBetrag, untergrenze, h]
@@ -298,7 +300,8 @@ def anspruch (alterMonate : Nat) (amtErloschen : Bool) (stichtag : Datum) : Ansp
     else .keinAnspruchAlter
   | _ => .nichtModelliert
 
-/-- § 43 Abs 2 Satz 1: der Stichtag zum Eintritt des Versorgungsfalles: der Tag selbst, wenn er ein Monatserster ist, sonst der folgende Monatserste. -/
+/-- § 43 Abs 2 Satz 1: der Stichtag zum Eintritt des Versorgungsfalles: der Tag selbst, wenn er ein Monatserster ist, sonst der folgende Monatserste. Dieselbe Rechnung gilt nach Satz 2 für den Zeitpunkt des Erlöschens
+    des Amtes oder der Streichung aus dem Verzeichnis der Notariatskandidaten, wenn der Versorgungsfall des Alters oder der dauernden Berufsunfähigkeit früher eingetreten ist (der Aufrufer übergibt dann diesen Zeitpunkt). -/
 def stichtag (eintritt : Datum) : Datum :=
   if eintritt.tag = 1 then eintritt
   else if eintritt.monat = 12 then ⟨eintritt.jahr + 1, 1, 1⟩ else ⟨eintritt.jahr, eintritt.monat + 1, 1⟩
