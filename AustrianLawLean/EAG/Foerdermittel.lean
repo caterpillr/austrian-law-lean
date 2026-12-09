@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
 durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 72 (`NOR40259306`, in Kraft seit 1. Jänner 2026), § 72a (`NOR40259307`, seit
 1. Jänner 2026), § 73 (`NOR40259295`, seit 1. Jänner 2024). Erneuerbaren-Förderpauschale-Verordnung 2025 (BGBl. II Nr. 416/2024,
-Gesetzesnummer 20012807): § 1 (`NOR40267586`, in Kraft seit 1. Jänner 2025, für die Kalenderjahre 2025 bis 2027). Für diese
+Gesetzesnummer 20012807): § 1 (`NOR40267586`, in Kraft seit 1. Jänner 2025, für die Kalenderjahre 2025 bis 2027). Elektrizitätswirtschaftsgesetz (ElWG, BGBl. I Nr. 91/2025, Gesetzesnummer 20013066; Verweisungen, siehe „Nicht modelliert“): § 106 (`NOR40274022`), § 188 (`NOR40281513`), § 189 (`NOR40274105`), alle in der Fassung vom 7. Dezember 2026; für § 189 liefert eine Abfrage mit `--datum 2027-01-01` dieselbe Dokumentnummer. Für diese
 Bestimmungen ist im RIS keine spätere Fassung kundgemacht (Abfrage der Liste mit `--datum 2027-01-01` und `--datum 2030-01-01`:
 dieselben Dokumentnummern); für die Zeit ab 2028 ist die Pauschale noch nicht festgesetzt.
 
@@ -98,7 +98,7 @@ rechnet nur die Pauschale selbst und die Deckelung der Summe.
 * Der Verweis auf die Netzebene und den Begriff „Zählpunkt“ im ElWOG 2010 (§ 63 Z 7 ElWOG 2010): Das ElWOG 2010 ist nach dem RIS nur noch
   für wenige Bestimmungen bis 30. Dezember 2026 gültig (Abfrage `ris.py gesetz` am 9. 12. 2026, § 188 Abs 1 ElWG; § 63 gehört nicht dazu), das EAG verweist aber weiter darauf. Die Verweisung ist im ElWG geregelt: § 189 Abs 11 ElWG (BGBl. I Nr. 91/2025):
   „Wird in anderen Bundesgesetzen auf das ElWOG 2010 oder auf eine spezifische Bestimmung des ElWOG 2010, an deren Stelle mit dem Inkrafttreten dieses Bundesgesetzes eine neue Bestimmung wirksam wird, verwiesen, so ist dieser Verweis als ein Verweis auf dieses Bundesgesetz bzw. auf die entsprechende neue Bestimmung zu verstehen.“ Das trifft die Verweise des EAG (§ 72a Abs 4, § 73, § 82 Abs 2) ohne Änderung des EAG. Für die Netzebene ist die neue Bestimmung § 106 Abs 1 ElWG: „7. Netzebene 7: Niederspannung (1 kV und darunter).“, wie bisher in § 63 Z 7 ElWOG 2010; die Netzebenen 1 bis 7 des EAG
-  sind also die des § 106 ElWG (Wortlaut der Ebenen 3 und 4 leicht geändert, für das Modell ohne Folge). Lesart (keine Entscheidung): Das Modell rechnet mit den Netzebenen 1 bis 7 als gegeben und prüft nicht, ob jede einzelne Verweisung im EAG eine „neue Bestimmung an deren Stelle“ im Sinn des Abs 11 hat.
+  sind also die des § 106 ElWG (Wortlaut der Ebenen 3 und 4 leicht geändert, für das Modell ohne Folge). Lesart (keine Entscheidung): Das Modell rechnet mit den Netzebenen 1 bis 7 als gegeben und prüft nicht, ob jede einzelne Verweisung im EAG eine „an deren Stelle … eine neue Bestimmung“ im Sinn des Abs 11 hat.
 
 Keine Rechtsauskunft. Siehe README.
 -/

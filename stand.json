@@ -12007,7 +12007,38 @@
       "dateien": [
         "AustrianLawLean/ElWG/Lieferung.lean",
         "AustrianLawLean/ElWG/Eigenerzeugung.lean",
-        "AustrianLawLean/Faelle/Stromvertrag.lean"
+        "AustrianLawLean/Faelle/Stromvertrag.lean",
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40274022",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40281513",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ]
+    },
+    {
+      "kurz": "ElWG",
+      "gesetzesnummer": "20013066",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40274105",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
       ]
     },
     {

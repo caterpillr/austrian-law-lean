@@ -40,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "GelVerkG 1996 §14" --gericht Vwgh --text` (0 Treffer) und `ris.py judikatur "GelverkG §14" --gericht Vwgh --text` (17 Treffer, die ersten zehn gelesen: Entscheidungen der Jahre 1995 und 1996 zu § 14 Abs 1
-Z 6 in der damaligen Fassung, also zur Betriebsordnung, nicht zu den Tarifen). Keine Rechtsprechung zur geltenden Fassung des § 14 Abs 1a bis 4. Zu Abs 1 (Verordnungsermächtigung, frühere Fassung) hat der OGH Bedenken gegen die Verfassungsmäßigkeit geäußert
+Z 6 in der damaligen Fassung, also zur Betriebsordnung, nicht zu den Tarifen). Keine Rechtsprechung des VwGH zur geltenden Fassung des § 14 Abs 1a bis 4 (zur Rechtsprechung des VfGH siehe unten). Zu Abs 1 (Verordnungsermächtigung, frühere Fassung) hat der OGH Bedenken gegen die Verfassungsmäßigkeit geäußert
 (Review 9. 12. 2026, `ris.py judikatur "GelverkG §14" --gericht Justiz --text`, 2 Treffer): **OGH RS0113440** (4 Ob 57/00m): „Bedenken gegen die Verfassungsmäßigkeit der Verordnungsermächtigung in § 14 Abs 1 GelVerkG wegen
 Verstoßes gegen den Grundsatz der Erwerbsausübungsfreiheit.“ und **RS0115199** (4 Ob 86/01b): „Der Oberste Gerichtshof hat gegen die Verfassungsmäßigkeit des § 14 Abs 1 GelVerkG 1996 bedenken.“ Beide sagen nichts zu Abs 1b oder
 zum Preisnachlassverbot des Abs 4; das Modell übernimmt daraus nichts.
@@ -76,7 +76,7 @@ und Zeittarife sind Parameter. Die Zahlen der Beispiele sind erfunden.
   nicht verordnet, kommt subsidiär die Regelung des Mindestentgeltes nach §14 Abs1b GelverkG zur Anwendung.“), der Ausschussbericht 548 der Beilagen XXVII. GP („Falls Mindestentgelte nicht festgelegt werden, soll es eine gesetzlich bestimmte
   Untergrenze für das zu vereinbarende Entgelt geben.“; ebenso im allgemeinen Teil: „Für den Fall, dass für ein Tarifgebiet keine Mindestentgelte festgelegt werden, wird eine gesetzliche Untergrenze festgelegt.“) und die Erläuterungen zur Regierungsvorlage 473 der
   Beilagen XXVII. GP („Nur für den Fall, dass kein Mindestentgelt festgelegt wird, soll dieses die Summe aus in der Tarifverordnung allenfalls festgelegtem Grundentgelt und eventuellen Zuschlägen nicht unterschreiten dürfen“; der dort genannte feste Betrag von 5 Euro steht im Gesetz nicht).
-  Eine Entscheidung zu einer Verordnung ohne Mindest- und Höchstentgelt gibt es nicht.
+  Der VfGH gibt dieselbe Aussage auch in den Entscheidungsgründen von G 100/2025 (Rz 62) als Rechtslage wieder. Eine Entscheidung zu einer Verordnung ohne Mindest- und Höchstentgelt gibt es nicht.
 * **Abs 1a Z 8:** „über dem einstündigen Zeittarif“ heißt: strikt größer; eine Pauschale in Höhe des Zeittarifs genügt nicht.
 * **Abs 1c:** Die Untergrenze gilt nur, wenn die Verordnung Mindestentgelte festlegt; das Mindestentgelt des Abs 1b Satz 2 (Grundentgelt plus Zuschläge) gilt nach dem Wortlaut nur für die Fahrten des Abs 1b.
 
@@ -85,7 +85,7 @@ und Zeittarife sind Parameter. Die Zahlen der Beispiele sind erfunden.
 * **Acht Ausnahmen, eine zahlenmäßige (`pauschale_muss_ueber_zeittarif_liegen`):** Von den Ausnahmen des Abs 1a hängt nur die Pauschalfahrt an einer Zahl: Sie ist nur ausgenommen, wenn der Fahrpreis strikt über dem einstündigen Zeittarif liegt.
 * **Preisband (`ohne_mindestentgelt_gilt_grundentgelt_plus_zuschlaege`, Definitionssatz, ausgewiesen):** Setzt die Verordnung kein Mindestentgelt fest, darf ein über einen Kommunikationsdienst bestellter Fahrpreis nie unter Grundentgelt plus
   Zuschlägen liegen (Lesart zum Wortlaut, siehe oben).
-* **Preisnachlass (`preisnachlass_beispiele`, `rabatt_abs1b_nur_im_preisband`):** Bei ausgenommenen Fahrten (Abs 1a) ist das Preisnachlassverbot nicht anzuwenden, bei gebundenen Fahrten gilt es; bei vereinbartem Fahrpreis nach Abs 1b gilt es nach der Lesart
+* **Preisnachlass (`preisnachlass_beispiele`, `rabatt_abs1b_nur_im_preisband` ausgewiesen, `rabatt_abs1b_beispiel`):** Bei ausgenommenen Fahrten (Abs 1a) ist das Preisnachlassverbot nicht anzuwenden, bei gebundenen Fahrten gilt es; bei vereinbartem Fahrpreis nach Abs 1b gilt es nach der Lesart
   zu VfGH G 100/2025 nicht, der Preis bleibt aber im Preisband (ein Nachlass unter das Mindestentgelt ist unzulässig).
 * **Geteilte Fahrt (`geteilte_fahrt_beispiele`):** Auch beim herabgesetzten Fahrpreis für eine geteilte Fahrt darf der Preis je Fahrgast ein in der Verordnung festgelegtes Mindestentgelt nicht unterschreiten.
 * **Mindesttarif des Omnibus-Mietwagens (`mindesttarif_gdw_hoechstens_25_prozent_unter_hoechsttarif`):** Der Mindesttarif darf nicht mehr als 25 Prozent unter dem Höchsttarif liegen; das ist genau `75 · Höchsttarif ≤ 100 · Mindesttarif` und gilt mit Mindesttarif nicht über Höchsttarif.
@@ -264,14 +264,20 @@ theorem ohne_mindestentgelt_gilt_grundentgelt_plus_zuschlaege (b : Preisband) (h
   · simp [hp] at hz
   · omega
 
-/-- Befund (Lesart zu VfGH G 100/2025, siehe Dateikopf): Bei einer nach Abs 1b bestellten Fahrt mit vereinbartem Fahrpreis gilt das Rabattverbot des Abs 4 Satz 4 nicht, ein Preisnachlass ist aber nur innerhalb des Preisbands
-zulässig: Ein zulässiger Fahrpreis nach Abzug des Nachlasses liegt nie unter dem Mindestentgelt. Beispiel (Grundentgelt 4,00 Euro, Zuschläge 1,50 Euro, kein Mindest- und Höchstentgelt): Von 6,00 Euro sind 10 vH (60 Cent) Nachlass
-mit 5,40 Euro zu wenig (unter 5,50 Euro), 50 Cent Nachlass mit 5,50 Euro genügen gerade. -/
+/-- (Definitionssatz, ausgewiesen: entfaltet `Preisband.pruefe` und `Preisband.untergrenze`; er beweist nicht, dass das Rabattverbot nicht gilt, das steht in `preisnachlass` und im Beispiel unten.) Befund (Lesart zu VfGH G 100/2025, siehe Dateikopf): Bei einer nach Abs 1b
+bestellten Fahrt mit vereinbartem Fahrpreis gilt das Rabattverbot des Abs 4 Satz 4 nicht, ein Preisnachlass ist aber nur innerhalb des Preisbands zulässig: Ein zulässiger Fahrpreis nach Abzug des Nachlasses liegt nie unter dem Mindestentgelt und nie über einem
+festgelegten Höchstentgelt. Beispiel (Grundentgelt 4,00 Euro, Zuschläge 1,50 Euro, kein Mindest- und Höchstentgelt): Von 6,00 Euro sind 10 vH (60 Cent) Nachlass mit 5,40 Euro zu wenig (unter 5,50 Euro), 50 Cent Nachlass mit 5,50 Euro genügen gerade.
+Ein Nachlass über den Fahrpreis hinaus ergibt wegen der Subtraktion in `Nat` den Preis 0; der ist nur zulässig, wenn das Mindestentgelt 0 ist. -/
 theorem rabatt_abs1b_nur_im_preisband (b : Preisband) (vereinbart nachlass : Nat) (h : b.pruefe (vereinbart - nachlass) = .zulaessig) :
-    b.untergrenze ≤ vereinbart - nachlass := by
+    b.untergrenze ≤ vereinbart - nachlass ∧ ∀ hoechst, b.hoechstentgelt = some hoechst → vereinbart - nachlass ≤ hoechst := by
+  unfold Preisband.pruefe at h
   by_cases hlt : vereinbart - nachlass < b.untergrenze
-  · simp [Preisband.pruefe, hlt] at h
-  · omega
+  · simp [hlt] at h
+  · refine ⟨by omega, ?_⟩
+    intro hoechst hh
+    by_cases hh2 : hoechst < vereinbart - nachlass
+    · simp [hlt, hh, hh2] at h
+    · omega
 
 /-- Beispiel zu `rabatt_abs1b_nur_im_preisband`: Bei vereinbartem Fahrpreis nach Abs 1b ist das Rabattverbot nicht anzuwenden, der Preis unter dem Mindestentgelt aber unzulässig. -/
 theorem rabatt_abs1b_beispiel :
