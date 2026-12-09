@@ -75,9 +75,74 @@ Rechtsprechung zu § 13 Abs 5 Satz 2 und zu seinem Verhältnis zu §§ 14, 15 ge
   des öffentlichen Auftraggebers, wobei freilich das Umgehungsverbot zu beachten ist.“ Die Erläuterungen
   zu §§ 14 und 15 sagen zur Losregel selbst nichts zu einem Zusammenspiel mit § 13 Abs 5 Satz 2.
 Ergebnis: Satz 2 gilt nach den Materialien „für jede Form von Aufteilung“, ist also kein bloßer Teil der
-Losregeln der §§ 14, 15 (Issue 30). Ob die Aufteilung eines Lieferauftrags in gleichartige Lose, deren
-kumulierter Wert nach § 15 Abs 3 ohnehin zusammengerechnet wird, daneben noch eine eigene Prüfung
-verlangt, und wann „objektive Gründe“ vorliegen, ist aus den Materialien nicht zu entnehmen.
+Losregeln der §§ 14, 15 (Issue 30).
+
+**Issue #30, Rechtsprechung zur Vorgängerbestimmung (Stand 9. 12. 2026):** Zu § 13 Abs 5 BVergG 2018 selbst
+fand die Abfrage (VwGH, BVwG, LVwG; Suchworte „Splitting“, „Umgehung“, „Lose“, „Auftragswert“) keine
+Entscheidung. Der VwGH hat aber das Verhältnis des Aufteilungsverbots zu den Losregeln zu § 13 Abs 4 BVergG
+2006 entschieden, dessen Satz 1 („Die Wahl der angewandten Berechnungsmethode darf nicht den Zweck
+verfolgen, die Anwendung der Vorschriften dieses Bundesgesetzes zu umgehen.“, `NOR40092256`) wörtlich mit § 13
+Abs 5 Satz 1 BVergG 2018 übereinstimmt; Satz 2 des Abs 5 gibt es in der Fassung 2006 nicht.
+* **Ro 2014/04/0071 (VwGH, 20.4.2016, Erkenntnis; Rechtssätze JWR_2014040071_20160420J01
+  bis J03; Entscheidungstext JWT_2014040071_20160420J00):** Abschnitt
+  5.7: „Es trifft zu, dass der öffentliche Auftraggeber selbst entscheiden kann, ob er ein Vergabevorhaben,
+  das in der Erbringung gleichartiger Leistungen in einem sachlichen und zeitlichen Zusammenhang besteht,
+  nun in einem (an einen einzigen Bieter) oder getrennt in Form von Losen (an verschiedene Bieter) vergeben
+  will. Nicht zulässig ist es aber - wie § 13 Abs. 4 BVergG 2006 normiert - ohne sachliche Rechtfertigung
+  ein Vergabevorhaben aufzuteilen, nicht nur um die Anwendung der Bestimmungen des BVergG 2006 an sich zu
+  umgehen, sondern auch um in den Genuss von Sonderverfahren mit vereinfachten Regeln zu kommen“. Abschnitt
+  5.6.3: Der Auftraggeber sei verpflichtet, „die Kostenschätzung ex ante unter Einbeziehung aller zu dem
+  Vorhaben gehöriger Leistungen vorzunehmen, und diesem Ergebnis entsprechend die Wahl des Vergabeverfahrens
+  auszurichten“. Rechtssatz J03: Ob ein einheitliches Vorhaben vorliegt, ist nach einer „in wirtschaftlicher
+  und technischer Hinsicht“ funktionellen Betrachtung zu beurteilen (örtlicher Zusammenhang, gemeinsamer
+  Zweck, gemeinsame Planung, gleiche Fachgebiete, wirtschaftlicher Zusammenhang), mit Verweis auf EuGH
+  C-574/10, Kommission/Deutschland, Rn 36 ff (so zitiert vom VwGH; der Urteilstext selbst wurde hier nicht
+  nachgelesen). Sachverhalt: Direktvergaben von Bauaufträgen (Grenze damals 100 000 Euro, § 41 Abs 2
+  BVergG 2006); aufgehoben wegen eines Feststellungsmangels (Abschnitt 5.8).
+* **2007/04/0188 (VwGH, 8.10.2010, Erkenntnis; Rechtssatz Nr. 2 JWR_2007040188_20101008X02;
+  Entscheidungstext JWT_2007040188_20101008X00; VwSlg 17976 A/2010):** Rechtssatz: „Das Verbot der Aufteilung gilt für jede
+  Form von Aufteilung, die nicht durch objektive Gründe gerechtfertigt werden kann.“ und „darüber hinaus
+  darf durch ein unzulässiges „Splitting“ auch im Unterschwellenbereich nicht eine Umgehung der Vorschriften
+  bewirkt werden (Wahl von Sonderverfahren mit vereinfachten Regeln wie insbesondere die Direktvergabe)“.
+  Entscheidungstext Abschnitt 3.7: „Es ist nämlich grundsätzlich zwischen der Aufteilung von
+  Vergabevorhaben bei der Berechnung des geschätzten Auftragswertes (nach § 13 Abs. 4 BVergG 2006) und der
+  getrennten Vergabe von Dienstleistungen in Form von Losen (nach § 16 Abs. 4 BVergG 2006) zu unterscheiden.“
+  Bei der losweisen Vergabe sei „den geschätzten Gesamtwert aller dieser Lose anzusetzen“, und es sei zu
+  berücksichtigen, „dass bei der losweisen Vergabe durch das BVergG 2006 bereits entsprechende Erleichterungen
+  normiert sind, wonach bei Zutreffen der dortigen Voraussetzungen gewisse Lose auch im Wege der
+  Direktvergabe vergeben werden können (§ 16 Abs. 6 BVergG 2006)“. Abschnitt 3.6:
+  Als sachliche Rechtfertigung waren „ausschließlich in der Person der zum Zuge gekommenen Bieter liegende
+  Gründe“ angeführt worden; auch das Argument, die Kosten eines weiteren Vergabeverfahrens stünden in
+  einem Missverhältnis zum Auftragswert, trug die Rechtfertigung nicht. Davor: „ist das Erfordernis der
+  sachlichen Rechtfertigung der Aufteilung eines Vergabevorhabens streng zu prüfen“. Sachverhalt: Die Leistungen eines aufgelösten
+  Architektenvertrags wurden auf drei Aufträge aufgeteilt und getrennt vergeben.
+Ergebnis für Linz (Beispiel: 150 000 Euro in zwei Lose zu je 75 000 Euro): Losregeln und Aufteilungsverbot
+gelten nebeneinander. Die Losregeln (§ 15 Abs 3 bis 5) rechnen die Lose zusammen und geben den Kleinlosen
+ihre eigene Erleichterung; das Aufteilungsverbot verlangt darüber hinaus, dass die Aufteilung des Vorhabens
+(statt einer einheitlichen Vergabe) sachlich gerechtfertigt ist, andernfalls zählt für die Wahl des Verfahrens
+das ganze Vorhaben. Nicht entschieden und nicht modelliert bleibt, ob eine bestimmte Teilung (etwa Linz) ein
+zulässiges Los oder eine unzulässige Aufteilung ist; das Modell nimmt es als Parameter
+(`verfahrenswertAufgeteilt`). Übertragung auf § 13 Abs 5 BVergG 2018 und auf Lieferaufträge (die
+Entscheidungen betreffen Bau und Dienstleistungen nach BVergG 2006): Lesart, gestützt auf den gleichen Wortlaut
+des Satzes 1 und die Materialien 2018, die den Satz des VwGH wörtlich wiederholen.
+
+## Spannungen
+
+### Der Wortlaut des § 13 Abs 5 Satz 2 BVergG 2018 nennt nur den Oberschwellenbereich, die Rechtsprechung zur Vorgängerbestimmung auch Direktvergaben
+**Art:** Novelle
+
+**Wortlaut:** § 13 Abs 5 Satz 2 BVergG 2018: „Sofern nicht sachliche Gründe vorliegen, darf ein Auftrag nicht
+so unterteilt werden, dass er nicht den Vorschriften dieses Bundesgesetzes für den Oberschwellenbereich
+unterliegt.“ (`NOR40206714`)
+
+**Rechtsprechung:** VwGH 2007/04/0188, 8.10.2010 (zu § 13 Abs 4 BVergG 2006): „darüber hinaus darf durch ein
+unzulässiges „Splitting“ auch im Unterschwellenbereich nicht eine Umgehung der Vorschriften bewirkt werden
+(Wahl von Sonderverfahren mit vereinfachten Regeln wie insbesondere die Direktvergabe)“.
+
+**Modell:** `verfahrenswertAufgeteilt` folgt der Rechtsprechung (Gesamtwert für die Wahl des Verfahrens bei
+unzulässiger Aufteilung, auch im Unterschwellenbereich); Satz 1 des Abs 5 trägt dies mit gleichem Wortlaut wie
+§ 13 Abs 4 BVergG 2006. Ob die Rechtsprechung nach 2018 so fortgilt, ist nicht durch eine Entscheidung zum
+BVergG 2018 belegt. Der Unterschied am Beispiel Linz: `linz_aufteilung`.
 
 ## Befunde
 
@@ -116,9 +181,12 @@ gibt der Aufrufer vor.
   (Rahmenvereinbarungen und weitere Sonderregeln).
 * § 13 Abs 5 Satz 2 (Teilung nur mit sachlichem Grund, wenn dadurch der Oberschwellenbereich
   vermieden würde): Das Modell prüft keinen „sachlichen Grund“, weil §§ 14, 15 darauf nicht abstellen.
-  Nach den ErläutRV (siehe „Rechtsprechung“) gilt das Splittingverbot „für jede Form von Aufteilung“,
-  die nicht durch objektive Gründe gerechtfertigt werden kann; die Ergebnisse des Modells zu Losen gelten
-  daher nur, wenn die Teilung sachlich gerechtfertigt ist. Wann das der Fall ist, ist nicht modelliert.
+  Nach den ErläutRV und dem VwGH (siehe „Rechtsprechung“) gilt das Splittingverbot „für jede Form von
+  Aufteilung“, die nicht durch objektive Gründe gerechtfertigt werden kann; die Ergebnisse von
+  `loseBereich` gelten daher nur, wenn die Teilung sachlich gerechtfertigt ist. `verfahrenswertAufgeteilt`
+  nimmt die Rechtfertigung als Parameter (`none`: nicht bekannt). Wann sie vorliegt, ist nicht modelliert;
+  der VwGH nennt nur Gründe, die sie nicht tragen (Gründe in der Person der Bieter, Kosten eines weiteren
+  Verfahrens).
 * § 8 (Abgrenzung der Leistungsarten): ob ein gemischter Auftrag Bau, Lieferung oder Dienstleistung ist,
   gibt der Aufrufer als `Leistung` vor.
 
@@ -257,6 +325,26 @@ def loseBereich (s : Schwellen) (art : Leistung) (anhangIII : Bool) (lose : List
     im Unterschwellenbereich gilt als geschätzter Auftragswert der Wert des einzelnen Loses. -/
 def verfahrenswertLos (los : Nat) : Nat := los
 
+/-- § 13 Abs 5 neben §§ 14, 15 (Issue #30; VwGH Ro 2014/04/0071 und 2007/04/0188 zur Vorgängerbestimmung):
+    Der Wert, der für die Wahl des Verfahrens zählt, wenn ein Vorhaben mit dem Gesamtwert `gesamt` in
+    Teile (Wert `los`) aufgeteilt wird. `sachlichGerechtfertigt`: `some true` (Aufteilung sachlich
+    gerechtfertigt): der Wert des einzelnen Loses (`verfahrenswertLos`); `some false` (nicht gerechtfertigt):
+    der Gesamtwert des Vorhabens; `none`: das weiß das Modell nicht, daher kein Wert. -/
+def verfahrenswertAufgeteilt (sachlichGerechtfertigt : Option Bool) (los gesamt : Nat) : Option Nat :=
+  match sachlichGerechtfertigt with
+  | some true => some (verfahrenswertLos los)
+  | some false => some gesamt
+  | none => none
+
+/-- Befund (nur unter der Annahme, dass Teil höchstens so viel wert ist wie das Vorhaben): Eine
+    ungerechtfertigte Aufteilung bringt für die Wahl des Verfahrens nie einen niedrigeren Wert als eine
+    gerechtfertigte; unbekannte Rechtfertigung liefert keinen Wert. -/
+theorem aufteilung_ungerechtfertigt_nie_niedriger (los gesamt : Nat) (h : los ≤ gesamt) :
+    ∃ a b, verfahrenswertAufgeteilt (some true) los gesamt = some a ∧
+      verfahrenswertAufgeteilt (some false) los gesamt = some b ∧ a ≤ b ∧
+      verfahrenswertAufgeteilt none los gesamt = none :=
+  ⟨los, gesamt, rfl, rfl, h, rfl⟩
+
 private theorem le_sum_of_mem (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ l.sum := by
   induction l with
   | nil => simp at h
@@ -318,6 +406,17 @@ example :
     loseBereich schwellen2026 .dienstleistung true [75000, 75000] 75000 0 = none ∧
     verfahrenswertLos 75000 = 75000 ∧
     geschaetzterWert [100000] 50000 0 0 = 150000 := by
+  decide
+
+/-- Beispiel (Issue #30): Teilung von 150 000 Euro in zwei Lose zu je 75 000 Euro. Gerechtfertigt: Wert
+    des Loses 75 000 Euro, unter der Schwelle von 216 000 Euro, Unterschwellenbereich. Nicht gerechtfertigt:
+    150 000 Euro, ebenfalls unter der Schwelle (der Oberschwellenbereich ist hier nicht berührt), aber für
+    die Wahl des Verfahrens zählt das ganze Vorhaben. Unbekannt: kein Wert. -/
+example :
+    verfahrenswertAufgeteilt (some true) 75000 150000 = some 75000 ∧
+    verfahrenswertAufgeteilt (some false) 75000 150000 = some 150000 ∧
+    verfahrenswertAufgeteilt none 75000 150000 = none ∧
+    bereich schwellen2026 .lieferung false 150000 = .unter := by
   decide
 
 end AustrianLawLean.BVergG.Schwellenwerte

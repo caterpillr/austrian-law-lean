@@ -58,7 +58,12 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
   werden, weil die Baugrenze bei 200 000 Euro liegt (`linz_vergabe`). Nach den ErläutRV 69 BlgNR
   XXVI. GP zu § 13 gilt das Splittingverbot des Abs 5 Satz 2 „für jede Form von Aufteilung, die nicht
   durch objektive Gründe gerechtfertigt werden kann“; ob Linz für die Teilung in zwei Lose einen solchen
-  Grund hat, ist nicht modelliert, das Ergebnis gilt nur bei sachlich gerechtfertigter Teilung.
+  Grund hat, ist nicht modelliert, das Ergebnis gilt nur bei sachlich gerechtfertigter Teilung. Der VwGH
+  hat zur Vorgängerbestimmung (§ 13 Abs 4 BVergG 2006) entschieden, dass Losregeln und Aufteilungsverbot
+  nebeneinander gelten und die Aufteilung auch im Unterschwellenbereich nicht dazu dienen darf, eine
+  Direktvergabe zu erreichen (VwGH 2007/04/0188, 8.10.2010; Ro 2014/04/0071, 20.4.2016; Wortlaut im Kopf von
+  `AustrianLawLean.BVergG.Schwellenwerte`). Ohne sachliche Rechtfertigung zählte für die Wahl des Verfahrens
+  der Gesamtwert von 150 000 Euro: keine Direktvergabe (`linz_aufteilung`).
 * **Zuschlag:** Wählt die Stadt ein Verfahren mit Mitteilung der Zuschlagsentscheidung (etwa weil
   keine Direktvergabe möglich ist), darf sie auf dem Postweg erst nach 15 Tagen, elektronisch nach
   10 Tagen zuschlagen, sonst ist der Zuschlag absolut nichtig (§ 144 Abs 1); bei einem Abruf aus einer
@@ -175,6 +180,20 @@ theorem linz_vergabe :
       150000 = some .ober ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .bau 180000 = .direktvergabe ∧
     Direktvergabe.form Schwellenwerte.schwellen2026 .bau 1500000 = .mitBekanntmachung := by
+  decide
+
+/-- Teil 4a (Issue #30): Teilung der 150 000 Euro in zwei Lose zu je 75 000 Euro und das Aufteilungsverbot
+    des § 13 Abs 5. Ist die Aufteilung sachlich gerechtfertigt, zählt der Wert des Loses (75 000 Euro):
+    Direktvergabe. Ist sie es nicht (VwGH zu § 13 Abs 4 BVergG 2006: auch im Unterschwellenbereich keine
+    Aufteilung, um in den Genuss einer Direktvergabe zu kommen), zählt der Gesamtwert von 150 000 Euro: keine
+    Direktvergabe. Ob Linz einen sachlichen Grund hat, ist offen (`none`): kein Verfahrenswert. -/
+theorem linz_aufteilung :
+    (Schwellenwerte.verfahrenswertAufgeteilt (some true) 75000 150000).map
+        (Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung) = some .direktvergabe ∧
+    (Schwellenwerte.verfahrenswertAufgeteilt (some false) 75000 150000).map
+        (Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung) = some .keineDirektvergabe ∧
+    (Schwellenwerte.verfahrenswertAufgeteilt none 75000 150000).map
+        (Direktvergabe.form Schwellenwerte.schwellen2026 .lieferung) = none := by
   decide
 
 /-- Teil 5: Hat Linz ein Verfahren mit Mitteilung der Zuschlagsentscheidung gewählt (nicht Direktvergabe):
