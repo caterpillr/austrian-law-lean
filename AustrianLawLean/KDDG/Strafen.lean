@@ -123,7 +123,7 @@ theorem tage_nichtbefolgung_beispiel :
     tageDerNichtbefolgung ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = 30 := by
   decide +kernel
 
-/-- Das Zwangsgeld wächst mit jedem Tag der Nichtbefolgung (Hilfssatz zu Abs 2: „für jeden Tag“). -/
+/-- Das Zwangsgeld sinkt mit jedem weiteren Tag der Nichtbefolgung nie (schwach monoton; Hilfssatz zu Abs 2: „für jeden Tag“). -/
 theorem zwangsgeld_monoton (u t d d' : Nat) (h : d ≤ d') :
     zwangsgeldHoechstens u t d ≤ zwangsgeldHoechstens u t d' := by
   unfold zwangsgeldHoechstens

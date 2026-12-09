@@ -51,7 +51,8 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh` und `--gericht Vfgh` (je 0 T
   als 10 Millionen Euro erst ab einem Umsatz über 500 Millionen Euro, für wichtige Einrichtungen sind 1,4 % höher als 7 Millionen Euro ebenfalls erst über 500 Millionen Euro. Das Gesetz sagt „je nachdem, welcher
   Betrag höher ist“; der Umsatz ist der des **Unternehmens, dem die Einrichtung angehört** (Konzern), nicht nur der Einrichtung.
 * **Der Rahmen ist ein Höchstbetrag („bis zu“), keine Strafe (`hoechststrafe_wesentlich_800_mio`):** Die Strafe im Einzelfall bemisst sich nach § 44 Abs 6 mit den Umständen des § 39 Abs 7 (nicht modelliert).
-* **Die Fälle des Abs 4 haben einen festen Rahmen unabhängig von der Einstufung (`abs4_unabhaengig_von_einstufung`):** 50 000 Euro, im Wiederholungsfall 100 000 Euro (`abs4_wiederholung_doppelt`).
+* **Die Fälle des Abs 4 haben einen festen Rahmen unabhängig von der Einstufung und vom Umsatz (`abs4_unabhaengig_von_einstufung`, `abs4_fester_rahmen`):** 50 000 Euro, im Wiederholungsfall 100 000 Euro (`abs4_wiederholung_doppelt`).
+  Ausnahmen sind nur die Stelle der öffentlichen Verwaltung (Feststellungsbescheid statt Strafe) und die DSGVO-Sperre.
   Eine nicht fristgerechte Registrierung ist nur bei Verspätung (`NISG.Registrierung.pruefeFrist`) tatbestandsmäßig (`registrierung_verspaetet_ist_tat`); Schuld (§ 5 VStG) steht auf einem anderen Blatt.
 * **Stellen der öffentlichen Verwaltung werden nicht nach § 45 gestraft (`oeffentliche_verwaltung_keine_geldstrafe`):** Nach § 46 Abs 2 ergeht ein Feststellungsbescheid mit Frist; bleibt der rechtmäßige Zustand aus, wird
   die Nichteinhaltung veröffentlicht. Das Modell gibt dafür einen eigenen Ausgang (`feststellungsbescheid`), keinen Betrag.
@@ -59,7 +60,7 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh` und `--gericht Vfgh` (je 0 T
 * **Nicht erfasste Einrichtungen haben im § 45 Abs 1 keinen Rahmen (`nicht_erfasst_kein_rahmen_abs1`):** Abs 2 und 3 nennen nur wesentliche und wichtige Einrichtungen; das Modell sagt dann `keinRahmen`, nicht „null“.
 
 **Annahmen und Lesarten (Issue-Kandidaten, keine Rechtsprechung):**
-* **Rundung:** Der Prozentsatz wird in Cent auf ganze Cent abgerundet (`umsatzCent * 2 / 100`, `umsatzCent * 14 / 1000`); „bis zu“ lässt beide Rundungen zu, der Unterschied beträgt weniger als einen Cent.
+* **Rundung:** Der Prozentsatz wird in Cent auf ganze Cent abgerundet (`umsatzCent * 2 / 100`, `umsatzCent * 14 / 1000`); Strafen lauten auf ganze Cent; „bis zu“ ist dann genau die abgerundete Zahl (nachgerechnet: 500 Millionen Euro und 51 Cent Umsatz geben 10 000 000,01 Euro, bei 49 Cent 10 000 000,00 Euro).
 * **Wiederholungsfall (Abs 4):** Das Gesetz definiert ihn nicht; das Modell nimmt ihn als Parameter (`wiederholung`).
 * **Reihenfolge von § 44 Abs 7 und § 46 Abs 2:** Beide führen zu keiner Geldstrafe nach § 45; das Modell nennt bei einer Stelle der öffentlichen Verwaltung den Ausgang des § 46 und prüft die DSGVO-Sperre danach.
 * **Z 3 des Abs 1** („nicht nur aufgrund einer Selbstdeklaration gemäß § 33 Abs. 1 bekanntgeworden ist“) ist ein Tatbestandsmerkmal: Ist der Umstand nur durch die Selbstdeklaration bekannt, ist der Tatbestand nicht erfüllt (`tatbestandNichtErfuellt`).
@@ -162,11 +163,11 @@ def rahmenAbs1 (e : Einstufung) (weltumsatzCent : Nat) : Option Nat :=
 /-- § 45 Abs 4: 50 000 Euro, im Wiederholungsfall 100 000 Euro (in Cent), unabhängig von der Einstufung. -/
 def rahmenAbs4 (wiederholung : Bool) : Nat := if wiederholung then euro 100000 else euro 50000
 
-/-- Im Wiederholungsfall verdoppelt sich der Höchstbetrag genau (Abs 4). -/
+/-- Im Wiederholungsfall verdoppelt sich der Höchstbetrag genau (Abs 4) (ausgewiesen: entfaltet nur die Definition). -/
 theorem abs4_wiederholung_doppelt : rahmenAbs4 true = 2 * rahmenAbs4 false := by
   decide
 
-/-- Die Beträge des Abs 4 in Cent (50 000 und 100 000 Euro); die Funktion hat keinen Parameter für die Einstufung. -/
+/-- Die Beträge des Abs 4 in Cent (50 000 und 100 000 Euro); die Funktion hat keinen Parameter für die Einstufung (ausgewiesen: entfaltet nur die Definition). -/
 theorem abs4_unabhaengig_von_einstufung (w : Bool) : rahmenAbs4 w = if w then 10000000 else 5000000 := by
   cases w <;> decide
 
@@ -206,7 +207,7 @@ theorem wesentlich_nicht_milder (u : Nat) :
   unfold euro
   omega
 
-/-- Nicht erfasste Einrichtungen haben im Abs 1 keinen Rahmen. -/
+/-- Nicht erfasste Einrichtungen haben im Abs 1 keinen Rahmen (ausgewiesen: entfaltet nur die Definition). -/
 theorem nicht_erfasst_kein_rahmen_abs1 (u : Nat) : rahmenAbs1 .nichtErfasst u = none := rfl
 
 /-! ## Ausgang eines Strafverfahrens -/
@@ -259,7 +260,7 @@ def ausgang (s : Sachverhalt) : Ausgang :=
         | none => .keinRahmen
     | .abs4 _ => .hoechstens (rahmenAbs4 s.wiederholung)
 
-/-- Eine Stelle der öffentlichen Verwaltung, die als wesentliche oder wichtige Einrichtung gilt, wird nie nach § 45 gestraft (§ 46 Abs 2). -/
+/-- Eine Stelle der öffentlichen Verwaltung, die als wesentliche oder wichtige Einrichtung gilt, wird nie nach § 45 gestraft (§ 46 Abs 2) (ausgewiesen: entfaltet nur die Definition). -/
 theorem oeffentliche_verwaltung_keine_geldstrafe (s : Sachverhalt) (ho : s.oeffentlicheVerwaltung = true)
     (he : s.einstufung ≠ .nichtErfasst) : ausgang s = .feststellungsbescheid := by
   unfold ausgang
@@ -267,14 +268,14 @@ theorem oeffentliche_verwaltung_keine_geldstrafe (s : Sachverhalt) (ho : s.oeffe
     cases h : s.einstufung <;> simp_all
   simp [ho, this]
 
-/-- Hat die Datenschutzbehörde schon eine Geldbuße verhängt, gibt es nach dem NISG keine Geldstrafe (§ 44 Abs 7), sofern keine öffentliche Verwaltung vorliegt. -/
+/-- Hat die Datenschutzbehörde schon eine Geldbuße verhängt, gibt es nach dem NISG keine Geldstrafe (§ 44 Abs 7), sofern keine öffentliche Verwaltung vorliegt (ausgewiesen: entfaltet nur die Definition). -/
 theorem dsgvo_busse_sperrt_geldstrafe (s : Sachverhalt) (ho : s.oeffentlicheVerwaltung = false)
     (hd : s.dsgvoBusseFuerDasselbeVerhalten = true) : ausgang s = .gesperrtDurchDsgvo := by
   simp [ausgang, ho, hd]
 
-/-- Eine Tat nach Abs 4 hat bei einer wesentlichen Einrichtung (ohne öffentliche Verwaltung, ohne DSGVO-Sperre) den festen Rahmen. -/
-theorem abs4_fester_rahmen (t : Tat4) (u : Nat) (w : Bool) :
-    ausgang ⟨.wesentlich, false, .abs4 t, u, w, false, false⟩ = .hoechstens (rahmenAbs4 w) := by
+/-- Eine Tat nach Abs 4 hat (ohne öffentliche Verwaltung und ohne DSGVO-Sperre) denselben festen Rahmen bei jeder Einstufung und bei jedem Umsatz (ausgewiesen: entfaltet nur die Definition). -/
+theorem abs4_fester_rahmen (e : Einstufung) (t : Tat4) (u : Nat) (w : Bool) :
+    ausgang ⟨e, false, .abs4 t, u, w, false, false⟩ = .hoechstens (rahmenAbs4 w) := by
   simp [ausgang]
 
 /-- Beispiel: Wesentliche Einrichtung (Konzernumsatz 800 Millionen Euro) meldet einen erheblichen Vorfall nicht (Abs 1 Z 4): Höchstbetrag 16 Millionen Euro. -/
@@ -295,7 +296,7 @@ def registrierungVerspaetet (frist vorgenommen : Datum) : Bool :=
   | .rechtzeitig => false
   | .verspaetet _ => true
 
-/-- Die Registrierung ist genau dann verspätet, wenn sie nach dem letzten Tag der Frist erfolgt. -/
+/-- Die Registrierung ist genau dann verspätet, wenn sie nach dem letzten Tag der Frist erfolgt (ausgewiesen: entfaltet nur die Definition). -/
 theorem registrierung_verspaetet_ist_tat (frist vorgenommen : Datum) :
     registrierungVerspaetet frist vorgenommen = true ↔ Datum.le vorgenommen frist = false := by
   unfold registrierungVerspaetet pruefeFrist
@@ -308,10 +309,11 @@ theorem registrierung_verspaetet_ist_tat (frist vorgenommen : Datum) :
 def juristischePersonStrafbar (fuehrungspersonHandelt mangelndeUeberwachung : Bool) : Bool :=
   fuehrungspersonHandelt || mangelndeUeberwachung
 
-/-- § 44 Abs 5: Der Verantwortliche nach § 9 VStG wird nicht bestraft, wenn für denselben Verstoß bereits gegen die juristische Person eine Verwaltungsstrafe verhängt wird. -/
+/-- § 44 Abs 5: Der Verantwortliche nach § 9 VStG wird nicht bestraft, wenn für denselben Verstoß bereits gegen die juristische Person eine Verwaltungsstrafe verhängt wird. `true` heißt
+    nur: Abs 5 schließt die Bestrafung nicht aus; ob der Verantwortliche nach § 9 VStG strafbar ist, regelt dieses Modul nicht. -/
 def verantwortlicherBestraft (strafeGegenJuristischePersonVerhaengt : Bool) : Bool := !strafeGegenJuristischePersonVerhaengt
 
-/-- Ist die juristische Person bestraft, bleibt der Verantwortliche straffrei (Abs 5). -/
+/-- Ist die juristische Person bestraft, bleibt der Verantwortliche straffrei (Abs 5) (ausgewiesen: entfaltet nur die Definition). -/
 theorem verantwortlicher_straffrei_wenn_juristische_person_bestraft :
     verantwortlicherBestraft true = false := rfl
 
@@ -320,7 +322,7 @@ theorem verantwortlicher_straffrei_wenn_juristische_person_bestraft :
 /-- § 44 Abs 1: Der Jahresbericht der Bezirksverwaltungsbehörde über eingeleitete Verfahren ist bis zum 31. März des Folgejahres zu übermitteln. -/
 def jahresberichtBis (berichtsjahr : Nat) : Datum := ⟨berichtsjahr + 1, 3, 31⟩
 
-/-- Beispiel: Der Bericht über das Jahr 2027 ist bis 31. März 2028 zu übermitteln. -/
+/-- Beispiel: Der Bericht über das Jahr 2027 ist bis 31. März 2028 zu übermitteln (ausgewiesen: entfaltet nur die Definition). -/
 theorem jahresbericht_2027 : jahresberichtBis 2027 = ⟨2028, 3, 31⟩ := rfl
 
 end AustrianLawLean.NISG.Strafen

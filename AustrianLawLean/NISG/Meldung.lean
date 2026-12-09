@@ -96,7 +96,7 @@ def Zeitpunkt.plusStunden (z : Zeitpunkt) (h : Nat) : Zeitpunkt :=
 def erheblich (schwerwiegendeBetriebsstoerungOderVerlust andereErheblichBeeintraechtigt : Bool) : Bool :=
   schwerwiegendeBetriebsstoerungOderVerlust || andereErheblichBeeintraechtigt
 
-/-- Beispiel (Abs 1): Eine schwerwiegende Betriebsstörung genügt, ein Schaden für andere genügt, nichts von beidem ist nicht erheblich. -/
+/-- Beispiel (Abs 1): Eine schwerwiegende Betriebsstörung genügt, ein Schaden für andere genügt, nichts von beidem ist nicht erheblich (ausgewiesen: entfaltet nur die Definition). -/
 theorem erheblich_kann_genuegt :
     erheblich true false = true ∧ erheblich false true = true ∧ erheblich false false = false := by
   decide
@@ -164,16 +164,16 @@ theorem vertrauensdienst_meldung_24_stunden :
       ∧ pruefeSchritt v .meldung (Zeitpunkt.um ⟨2027, 3, 2⟩ 12 0) = .verspaetet 120 := by
   decide +kernel
 
-/-- Die Meldung ist nie vor der Frühwarnung fällig (bei Vertrauensdiensteanbietern gleichzeitig): Für jeden Vorfall ist die Frist der Meldung mindestens so lang wie die der Frühwarnung. -/
+/-- Die Meldung ist nie vor der Frühwarnung fällig (bei Vertrauensdiensteanbietern gleichzeitig): Für jeden Vorfall ist die Frist der Meldung mindestens so lang wie die der Frühwarnung (ausgewiesen: entfaltet nur die Definition). -/
 theorem meldung_nie_vor_fruehwarnung (v : Vorfall) : fristStunden v .fruehwarnung ≤ fristStunden v .meldung := by
   by_cases h : v.vertrauensdienstBetroffen = true <;> simp [fristStunden, h]
 
-/-- Ein Vertrauensdiensteanbieter hat nie mehr Zeit als jede andere Einrichtung: Die Meldefrist mit Auswirkung auf Vertrauensdienste ist höchstens die allgemeine Frist (24 gegen 72 Stunden). -/
+/-- Ein Vertrauensdiensteanbieter hat nie mehr Zeit als jede andere Einrichtung: Die Meldefrist mit Auswirkung auf Vertrauensdienste ist höchstens die allgemeine Frist (24 gegen 72 Stunden) (ausgewiesen: entfaltet nur die Definition). -/
 theorem vertrauensdienst_nie_laenger (v : Vorfall) :
     fristStunden { v with vertrauensdienstBetroffen := true } .meldung ≤ fristStunden { v with vertrauensdienstBetroffen := false } .meldung := by
   simp [fristStunden]
 
-/-- Die Frist ist genau dann eingehalten, wenn der Zeitpunkt nicht nach dem spätesten Zeitpunkt liegt (Hilfssatz). -/
+/-- Die Frist ist genau dann eingehalten, wenn der Zeitpunkt nicht nach dem spätesten Zeitpunkt liegt (Hilfssatz) (ausgewiesen: entfaltet nur die Definition). -/
 theorem rechtzeitig_iff (v : Vorfall) (s : Schritt) (z : Zeitpunkt) :
     pruefeSchritt v s z = .rechtzeitig ↔ z.minuten ≤ v.kenntnis.minuten + fristStunden v s * 60 := by
   unfold pruefeSchritt
@@ -229,8 +229,7 @@ theorem abschluss_klemmregel :
     (berichtsfristen ⟨2027, 1, 31⟩ (some ⟨2027, 2, 10⟩)).abschlussbericht = some ⟨2027, 2, 28⟩ := by
   decide
 
-/-- Ein Fortschrittsbericht ist nie nötig, wenn der Vorfall zum Fälligkeitstag beendet ist, und der Abschlussbericht ist immer so spät wie die Beendigung der Behandlung erlaubt:
-    nie vor dem Fälligkeitstag der Meldung plus ein Monat (Hilfssatz zu Z 4 und 5). -/
+/-- Ein Fortschrittsbericht ist nie nötig, wenn der Vorfall zum Fälligkeitstag beendet ist (Hilfssatz zu Z 5; ausgewiesen: entfaltet die Definition). -/
 theorem kein_fortschrittsbericht_wenn_beendet (meldung ende : Datum) (h : Datum.le ende (Datum.plusMonate meldung 1) = true) :
     (berichtsfristen meldung (some ende)).fortschrittsbericht = none := by
   simp [berichtsfristen, h]

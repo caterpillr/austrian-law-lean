@@ -38,7 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Wer darf einen E-ID registrieren lassen (`staatsbuerger_ab_14_amtswegig`, `staatsbuerger_unter_14_nein`):** Staatsbürger ab dem vollendeten 14. Lebensjahr: von Amts wegen im Rahmen der Beantragung eines Reisedokuments
-  (ohne Reisepass nach § 4a Passgesetz), sonst auf Verlangen. Der ausdrückliche Widerspruch verhindert nur die amtswegige Registrierung, nicht die Registrierung auf Verlangen (`widerspruch_nur_amtswegig`).
+  (ohne Reisepass nach § 4a Passgesetz), sonst auf Verlangen. Für Staatsbürger unter 14 ist die amtswegige Registrierung ausgeschlossen (Wortlaut); ob sie die Registrierung wenigstens verlangen können,
+  sagt Abs 1 Satz 2 („sie“) nicht ausdrücklich, anders als Abs 2 für Fremde („und das 14. Lebensjahr vollendet haben“): Das Modell verneint es (`zuJung`, **Lesart**, siehe Annahmen). Der ausdrückliche Widerspruch verhindert nur die amtswegige Registrierung, nicht die Registrierung auf Verlangen (`widerspruch_nur_amtswegig`).
 * **Fremde nur auf Verlangen, mit Inlandsbezug und Mindestalter (`fremde_nur_auf_verlangen`):** Es gibt für Fremde keine amtswegige Registrierung (Abs 2 Satz 1 nennt nur die Landespolizeidirektion, Abs 1 Satz 1 nur Staatsbürger);
   ein Schutzverfahren sperrt, bis Status oder Aufenthaltsrecht erteilt sind (`fremde_schutzverfahren_offen`).
 * **Das Zertifikat ist bei Fremden ohne Hauptwohnsitz höchstens drei Jahre gültig (`zertifikatBis`):** Für alle anderen sagt das Gesetz keine Höchstdauer.
@@ -48,6 +49,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Das Gesetz gilt zeitlich gestaffelt (`eidMassgeblichAb`):** Der E-ID ersetzt die Bürgerkarte erst für Vorgänge ab 5. Dezember 2023 (VwGH Ra 2023/02/0023); davor gilt die Rechtslage der Bürgerkarte.
 
 **Annahmen und Lesarten (Issue-Kandidaten):**
+* **Staatsbürger unter 14 auf Verlangen (Abs 1 Satz 2):** Das Modell bezieht „sie“ auf die Staatsbürger ab dem vollendeten 14. Lebensjahr aus Satz 1 und gibt `zuJung` auch für das Verlangen. Der Wortlaut nennt die Grenze
+  in Satz 2 nicht; für Fremde steht sie in Abs 2 ausdrücklich. Keine Rechtsprechung; Verordnung nach Abs 6 nicht abgefragt.
 * **„Ab dem vollendeten 14. Lebensjahr“ (Abs 1, Abs 2):** Das Modell lässt das Alter am Geburtstag selbst beginnen (`Grundlagen.Datum.vollendetAmAnfang`, Konvention des VwGH für Dauerzustände wie das Alter, 95/08/0240).
   Für die Strafmündigkeit nimmt die Rechtsprechung dagegen den Tag nach dem Geburtstag (OGH RS0103987); für das E-GovG gibt es dazu keine Rechtsprechung, es ist eine **Lesart** (siehe `Grundlagen.Lebensalter`).
 * **Höchstens drei Jahre ab der Registrierung (Abs 2):** Das Modell setzt das Ende auf den Tag, der drei Jahre nach dem Tag der Registrierung liegt (`Grundlagen.Datum.plusJahre`), also § 902 Abs 2 ABGB sinngemäß; angeordnet ist das nicht.
@@ -89,7 +92,7 @@ inductive Ausgang where
   | aufVerlangen
   /-- Nicht zulässig: Identität nicht eindeutig festgestellt (Abs 4 Satz 1). -/
   | identitaetNichtFestgestellt
-  /-- Nicht zulässig: Staatsbürger oder Fremder noch nicht im vollendeten 14. Lebensjahr. -/
+  /-- Nicht zulässig: Staatsbürger oder Fremder noch nicht im vollendeten 14. Lebensjahr (bei Staatsbürgern für die amtswegige Registrierung nach dem Wortlaut, für das Verlangen Lesart, siehe Kopf). -/
   | zuJung
   /-- Nicht zulässig: Fremder ohne ausreichenden Bezug zum Inland (Abs 2 Satz 3). -/
   | keinInlandsbezug
@@ -131,18 +134,18 @@ def registrierung (a : Antrag) : Ausgang :=
   else if a.schutzverfahrenOffen then .schutzverfahrenOffen
   else .aufVerlangen
 
-/-- Ohne eindeutig festgestellte Identität kommt keine Registrierung zustande. -/
+/-- Ohne eindeutig festgestellte Identität kommt keine Registrierung zustande (ausgewiesen: entfaltet nur die Definition). -/
 theorem ohne_identitaet_nie (a : Antrag) (h : a.identitaetFestgestellt = false) :
     registrierung a = .identitaetNichtFestgestellt := by
   simp [registrierung, h]
 
-/-- Fremde werden nie von Amts wegen registriert. -/
+/-- Fremde werden nie von Amts wegen registriert (ausgewiesen: entfaltet nur die Definition). -/
 theorem fremde_nur_auf_verlangen (a : Antrag) (h : a.staatsbuerger = false) : registrierung a ≠ .vonAmtsWegen := by
   unfold registrierung
   by_cases h1 : a.identitaetFestgestellt = true <;> by_cases h2 : mindestalter a = true <;>
     by_cases h3 : a.inlandsbezug = true <;> by_cases h4 : a.schutzverfahrenOffen = true <;> simp [h, h1, h2, h3, h4]
 
-/-- Ein Widerspruch verhindert nur die amtswegige Registrierung: Der Staatsbürger kann sie dennoch verlangen. -/
+/-- Ein Widerspruch verhindert nur die amtswegige Registrierung: Der Staatsbürger kann sie dennoch verlangen (ausgewiesen: entfaltet nur die Definition). -/
 theorem widerspruch_nur_amtswegig (a : Antrag) (hs : a.staatsbuerger = true) (hi : a.identitaetFestgestellt = true)
     (hm : mindestalter a = true) (hw : a.widerspruch = true) : registrierung a = .aufVerlangen := by
   simp [registrierung, hs, hi, hm, hw]
@@ -152,7 +155,7 @@ theorem staatsbuerger_ab_14_amtswegig :
     registrierung ⟨true, ⟨2013, 3, 3⟩, ⟨2027, 3, 3⟩, true, false, true, false, false⟩ = .vonAmtsWegen := by
   decide
 
-/-- Dieselbe Person einen Tag vor dem 14. Geburtstag: zu jung. -/
+/-- Dieselbe Person einen Tag vor dem 14. Geburtstag: zu jung (für die amtswegige Registrierung nach dem Wortlaut; auch das Verlangen verneint das Modell, Lesart). -/
 theorem staatsbuerger_unter_14_nein :
     registrierung ⟨true, ⟨2013, 3, 3⟩, ⟨2027, 3, 2⟩, true, false, true, false, false⟩ = .zuJung := by
   decide

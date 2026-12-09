@@ -184,7 +184,7 @@ theorem bpk_nur_im_eigenen_bereich :
     bpkSpeicherungZulaessig (.staatlich 1) (.staatlich 1) = true ∧ bpkSpeicherungZulaessig (.staatlich 1) (.staatlich 2) = false := by
   decide
 
-/-- Ein privater Verantwortlicher darf das bPK eines anderen privaten Verantwortlichen nicht speichern (§ 14 Abs 2). -/
+/-- Ein privater Verantwortlicher darf das bPK eines anderen privaten Verantwortlichen nicht speichern (§ 14 Abs 2) (ausgewiesen: entfaltet nur die Definition). -/
 theorem fremdes_privates_bpk_unzulaessig (a b : Nat) (h : a ≠ b) :
     bpkSpeicherungZulaessig (.privat a) (.privat b) = false := by
   simp [bpkSpeicherungZulaessig, h]
@@ -229,11 +229,11 @@ def strafe22 (t : Tat) (absicht privatVerantwortlicher strengereStrafe : Bool) :
 theorem strafe22_hoechstbetrag : strafe22 .z2FremdesBpk false false false = .hoechstens 2000000 := by
   decide
 
-/-- Droht eine andere Bestimmung strengere Strafe an, tritt § 22 zurück (Subsidiarität). -/
+/-- Droht eine andere Bestimmung strengere Strafe an, tritt § 22 zurück (Subsidiarität) (ausgewiesen: entfaltet nur die Definition). -/
 theorem strafe22_subsidiaer (t : Tat) (a p : Bool) : strafe22 t a p true = .verdraengt := by
   simp [strafe22]
 
-/-- Z 1 ohne Ermittlungsabsicht ist nicht erfüllt. -/
+/-- Z 1 ohne Ermittlungsabsicht ist nicht erfüllt (ausgewiesen: entfaltet nur die Definition). -/
 theorem strafe22_z1_ohne_absicht (p s : Bool) (hs : s = false) : strafe22 .z1Verschaffen false p s = .tatbestandNichtErfuellt := by
   simp [strafe22, hs]
 

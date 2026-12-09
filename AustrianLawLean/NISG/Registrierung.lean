@@ -49,11 +49,14 @@ Zur Fristberechnung steht im NISG nichts; für Fristen nach Monaten und Wochen s
 
 ## Befunde
 
-* **Das Gesetz tritt am 1. Oktober 2026 in Kraft (`inkrafttreten_ist_1_10_2026`):** Kundmachung am 24. Dezember 2025 (die Verfassungsbestimmung des § 51 gilt im RIS ab diesem
-  Tag), nach neun Monaten (Ablauf des 24. September 2026) mit dem nächstfolgenden Monatsersten, also dem 1. Oktober 2026 (`ris.py gesetz` listet alle anderen Paragraphen ab diesem Tag).
+* **Das Gesetz tritt am 1. Oktober 2026 in Kraft (`inkrafttreten_ist_1_10_2026`):** Kundmachung (Ausgabe des BGBl. I Nr. 94/2025) am 23. Dezember 2025 (laut Kopfzeile des
+  Bundesgesetzblatts; die Verfassungsbestimmung des § 51 gilt im RIS ab dem Tag danach, dem 24. Dezember 2025), nach neun Monaten (Ablauf des 23. September 2026) mit dem nächstfolgenden
+  Monatsersten, also dem 1. Oktober 2026 (`ris.py gesetz` listet alle anderen Paragraphen ab diesem Tag). Der Tag der Ausgabe ändert das Ergebnis nicht: Mit dem 24. Dezember 2025 als
+  Ausgangstag ergäbe sich derselbe Monatserste.
 * **Wer schon vor Inkrafttreten erfasst war, registriert sich bis zum Ablauf des 1. Jänner 2027, sicherheitshalber bis zum Ablauf des 31. Dezember 2026
   (`registrierung_bestand`):** Das Gesetz sagt „innerhalb von drei Monaten ab Inkrafttreten“; ob der Tag des Inkrafttretens mitzählt, sagt es nicht (**Lesart**, siehe Annahmen). Der
-  1. Jänner 2027 ist ein Feiertag; eine Verschiebung des Fristendes auf den nächsten Werktag ordnet das NISG nicht an.
+  1. Jänner 2027 ist ein Feiertag (Freitag), der 2. und 3. Jänner sind Wochenende; eine Verschiebung des Fristendes auf den nächsten Werktag (Montag, 4. Jänner 2027, wie nach § 32 Abs 2 AVG oder § 903 ABGB)
+  ordnet das NISG nicht an, das Modell rechnet sie nicht (offene Frage, Issue-Kandidat).
 * **Wer erst später wesentlich oder wichtig wird, hat drei Monate ab diesem Tag (`registrierung_spaeter`):** Das ist eine eigene Frist je Einrichtung, nicht der Termin des Inkrafttretens.
 * **Änderungen: zwei Wochen oder drei Monate je nach Angabe (`aenderung_name_zwei_wochen`, `aenderung_hauptniederlassung_drei_monate`):** Name, Anschrift, Sektor, Mitgliedstaaten und IP-Adressbereiche
   (Z 1 bis 5) sind binnen zwei Wochen mitzuteilen, Hauptniederlassung und Schwellenwerte (Z 6 und 7) binnen drei Monaten.
@@ -94,8 +97,8 @@ def ersterNachMonaten (kundmachung : Datum) (monate : Nat) : Datum :=
   let ablauf := Datum.plusMonate kundmachung monate
   if ablauf.monat = 12 then ⟨ablauf.jahr + 1, 1, 1⟩ else ⟨ablauf.jahr, ablauf.monat + 1, 1⟩
 
-/-- Kundmachung des NISG 2026 (BGBl. I Nr. 94/2025): 24. Dezember 2025 (im RIS gilt die Verfassungsbestimmung § 51 ab diesem Tag). -/
-def kundmachungNisg2026 : Datum := ⟨2025, 12, 24⟩
+/-- Kundmachung des NISG 2026 (BGBl. I Nr. 94/2025): Ausgabe am 23. Dezember 2025 (Kopfzeile des Bundesgesetzblatts; im RIS gilt die Verfassungsbestimmung § 51 ab dem Tag danach, dem 24. Dezember 2025). -/
+def kundmachungNisg2026 : Datum := ⟨2025, 12, 23⟩
 
 /-- Inkrafttreten der §§ 2 bis 45 des NISG 2026 nach § 51 Abs 2: neun Monate nach der Kundmachung, mit dem nächstfolgenden Monatsersten. -/
 def inkrafttretenNisg2026 : Datum := ersterNachMonaten kundmachungNisg2026 9
@@ -203,7 +206,7 @@ theorem aenderung_hauptniederlassung_drei_monate :
 /-- § 33 Abs 1: Letzter Tag der Selbstdeklaration, zwölf Monate nach Eintritt der Registrierungspflicht (Lesart: Frist nach Monaten wie oben). -/
 def selbstdeklarationBis (pflichtbeginn : Datum) : Datum := Datum.plusMonate pflichtbeginn 12
 
-/-- Die Selbstdeklaration ist nie vor der Registrierungsfrist fällig (zwölf Monate gegen drei, Beispiel am Inkrafttreten): Die Registrierung ist früher zu erledigen. -/
+/-- Beispiel: Für Einrichtungen, die schon am Inkrafttreten erfasst sind, endet die Registrierungsfrist (drei Monate) vor der Frist der Selbstdeklaration (zwölf Monate): Die Registrierung ist früher zu erledigen. -/
 theorem selbstdeklaration_nach_registrierung :
     Datum.lt (registrierungBis inkrafttretenNisg2026) (selbstdeklarationBis inkrafttretenNisg2026) = true := by
   decide
@@ -275,7 +278,7 @@ theorem rechtzeitig_iff (frist vorgenommen : Datum) :
   unfold pruefeFrist
   split <;> simp_all
 
-/-- Beispiel: Die Registrierung eines Bestandsunternehmens am 1. Jänner 2027 ist (nach der Lesart des Ablaufs am 1. Jänner) rechtzeitig, am 4. Jänner 2027 um drei Tage verspätet. -/
+/-- Beispiel: Die Registrierung eines Bestandsunternehmens am 1. Jänner 2027 ist (nach der Lesart des Ablaufs am 1. Jänner) rechtzeitig, am 4. Jänner 2027 um drei Tage verspätet (ohne Verschiebung auf den Werktag, siehe Befunde). -/
 theorem registrierung_pruefung :
     pruefeFrist (registrierungBis inkrafttretenNisg2026) ⟨2027, 1, 1⟩ = .rechtzeitig
       ∧ pruefeFrist (registrierungBis inkrafttretenNisg2026) ⟨2027, 1, 4⟩ = .verspaetet 3 := by

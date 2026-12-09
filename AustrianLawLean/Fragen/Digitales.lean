@@ -61,9 +61,9 @@ theorem frage_zustellung_widerspruch :
 /-! ## Plattformen -/
 
 open KDDG.Strafen in
-/-- **Frage:** Ein Anbieter einer Online-Plattform (Weltumsatz 2 Milliarden Euro) hat keine Kontaktstelle nach Art 11 der Verordnung (EU) 2022/2065 benannt. Kann die KommAustria dafür eine Geldstrafe von 20 Millionen Euro (1 % des Umsatzes) verhängen?
-    **Antwort:** Nein, der Höchstbetrag ist sogar höher: Der Rahmen von 1 % gilt nur für unrichtige Informationen, unterlassene Antworten und nicht geduldete Nachprüfungen (§ 6 Abs 1 Z 1 KDD-G); die fehlende Kontaktstelle (§ 5 Abs 1 Z 5) ist ein „anderer Fall“ mit bis zu 6 % des weltweiten Jahresumsatzes, hier bis zu
-    120 Millionen Euro. Das ist wieder nur der Höchstbetrag; die Bemessung folgt § 6 Abs 4 (nicht modelliert). Das KoPl-G gilt nicht mehr (seit 17. Februar 2024). -/
+/-- **Frage:** Ein Anbieter einer Online-Plattform (Weltumsatz 2 Milliarden Euro) hat keine Kontaktstelle nach Art 11 der Verordnung (EU) 2022/2065 benannt. Ist die Höchststrafe dafür 20 Millionen Euro (1 % des Umsatzes)?
+    **Antwort:** Nein, der Höchstbetrag ist höher: Der Rahmen von 1 % gilt nur für unrichtige Informationen, unterlassene Antworten und nicht geduldete Nachprüfungen (§ 6 Abs 1 Z 1 KDD-G); die fehlende Kontaktstelle (§ 5 Abs 1 Z 5) ist ein „anderer Fall“ mit bis zu 6 % des weltweiten Jahresumsatzes, hier bis zu
+    120 Millionen Euro. Eine Geldstrafe von 20 Millionen Euro liegt damit im Rahmen, ist aber nicht der Höchstbetrag. Das ist wieder nur der Höchstbetrag; die Bemessung folgt § 6 Abs 4 (nicht modelliert). Das KoPl-G gilt nicht mehr (seit 17. Februar 2024). -/
 theorem frage_plattform_kontaktstelle :
     hoechststrafe .sonstigerVerstoss (NISG.Einstufung.euro 2000000000) = NISG.Einstufung.euro 120000000 ∧
     hoechststrafe .unrichtigeInformation (NISG.Einstufung.euro 2000000000) = NISG.Einstufung.euro 20000000 ∧

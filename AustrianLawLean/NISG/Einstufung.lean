@@ -57,19 +57,25 @@ Abgefragt: `ris.py judikatur "NISG" --gericht Vwgh`, `"NISG §34"`, `"NISG 2026 
 * **Vertrauensdiensteanbieter fallen immer hinein (`vertrauensdiensteanbieter_nie_nicht_erfasst`):** Auch die Ausnahme des § 24 Abs 6 (Verwaltung, Hochschulen,
   Gerichte, Gesetzgebung, Nationalbank) gilt für sie nicht.
 * **Mehr Mitarbeiter ändern die Einstufung nie nach unten (`einstufung_monoton_in_mitarbeitern`), aber nur unter einer Annahme über die Anlage 1:** Ist ein Anbieter
-  öffentlicher Kommunikationsnetze oder -dienste der Anlage 1 zugeordnet, steigt die Einstufung mit der Mitarbeiterzahl nie. Ordnete man ihn der Anlage 1 nicht zu
-  (die Anlagen stehen im RIS-Text nur als PDF, das Modell kennt sie nicht), wäre ein mittleres Unternehmen nach Abs 1 Z 2 wesentlich, ein großes aber nur wichtig
-  (`kommunikation_ohne_anlage1_springt`).
+  öffentlicher Kommunikationsnetze oder -dienste der Anlage 1 zugeordnet, sinkt die Einstufung mit der Mitarbeiterzahl nie. Ordnete man ihn der Anlage 1 nicht zu
+  (das Modell kennt die Anlagen nicht), wäre ein mittleres Unternehmen nach Abs 1 Z 2 wesentlich, ein großes aber nur wichtig (`kommunikation_ohne_anlage1_springt`).
+  **Die Annahme trifft zu:** Die Anlage 1 (im RIS nur als PDF dokumentiert, `I_94_2025__Anlage_1.pdf`, Sektor 8, Digitale Infrastruktur) nennt Anbieter öffentlicher
+  elektronischer Kommunikationsnetze und Anbieter von Kommunikationsdiensten, soweit deren Dienste öffentlich zugänglich sind, ebenso Vertrauensdiensteanbieter und Anbieter von
+  Rechenzentrumsdiensten. Ein großes Unternehmen dieser Art ist daher nach Abs 1 Z 3 wesentlich, ein mittleres nach Abs 1 Z 2, ein kleines nach Abs 2 Z 3 lit a wichtig: ein
+  Sprung von „mittel“ auf „groß“ nach unten kommt im Gesetz nicht vor. Wer das Modell für einen Kommunikationsanbieter verwendet, muss deshalb `sektor := .anlage1` setzen.
 * **Der Sitz entscheidet nicht allein (`dns_mit_hauptniederlassung_anderswo`):** Ein DNS-Diensteanbieter mit Niederlassung, aber ohne Hauptniederlassung in Österreich,
   unterliegt dem Hauptstück nur, wenn er in der Union keinen Vertreter bestellt hat.
 
 **Annahmen und Lesarten:**
 * Die Sektoren und Teilsektoren der Anlagen 1 und 2 sind im RIS-Text nur als PDF dokumentiert. Das Modell kennt deshalb nur die
-  Zuordnung als Parameter (`Sektor`). § 2 NISG 2026 nennt 18 Sektoren, ohne zu sagen, welche zur Anlage 1 und welche zur Anlage 2 gehören.
+  Zuordnung als Parameter (`Sektor`). § 2 NISG 2026 nennt 18 Sektoren, ohne zu sagen, welche zur Anlage 1 und welche zur Anlage 2 gehören; die Anlage 1 trägt die Überschrift Sektoren
+  mit hoher Kritikalität (PDF, nachgelesen: Kommunikationsanbieter, Vertrauensdiensteanbieter und Rechenzentrumsdienste stehen in ihr).
 * Zahl der Mitarbeiter, Jahresumsatz und Jahresbilanzsumme sind die Werte der Einrichtung einschließlich zugerechneter Partner- und verbundener Unternehmen
   (§ 25 Abs 1 und 4: Empfehlung 2003/361/EG); die Zurechnung selbst ist nicht modelliert. Beträge in Cent (Euro mal 100).
 * Die Wortlaute „zumindest 250 Mitarbeiter“ und „zumindest 50 Mitarbeiter“ gelten als „mindestens“, „über 50 Millionen“ und „über zehn Millionen“ als „mehr als“
   (strikte Ungleichungen); der Verbindungsstrich zwischen Umsatz und Bilanzsumme ist ein „und“.
+* **§ 28 Abs 2 Z 2 lit b** verlangt nach dem Wortlaut keinen Dienst in Österreich (es genügt, dass kein Vertreter in Österreich oder einem anderen Mitgliedstaat bestellt ist); erst § 28 Abs 4
+  spricht von Diensten innerhalb Österreichs. Das Modell folgt dem Wortlaut (`geltung`): Ein solcher Anbieter ohne Vertreter in der Union unterliegt dem Hauptstück, auch wenn er keinen Dienst in Österreich erbringt.
 * Die Ausnahme des § 24 Abs 6 steht als ein Parameter (`ausnahmeAbs6`); ob eine Einrichtung unter eine der aufgezählten Gruppen fällt, ist eine Wertung des Aufrufers.
   Ebenso steht als Parameter, ob die Einrichtung kritisch im Sinne der Richtlinie (EU) 2022/2557 ermittelt wurde und ob eine Bundes- oder Landeseinrichtung der
   Verwaltung vorliegt (§ 24 Abs 3 bis 5).
@@ -171,7 +177,8 @@ structure Einrichtung where
   bundesverwaltung : Bool
   /-- Als kritische Einrichtung nach der Richtlinie (EU) 2022/2557 ermittelt (§ 24 Abs 1 Z 1 lit f). -/
   kritischeEinrichtung : Bool
-  /-- Anbieter öffentlicher elektronischer Kommunikationsnetze oder öffentlich zugänglicher elektronischer Kommunikationsdienste (§ 24 Abs 1 Z 2, Abs 2 Z 3 lit a). -/
+  /-- Anbieter öffentlicher elektronischer Kommunikationsnetze oder öffentlich zugänglicher elektronischer Kommunikationsdienste (§ 24 Abs 1 Z 2, Abs 2 Z 3 lit a). Solche Anbieter
+      stehen in der Anlage 1 (Sektor 8); wer das Feld setzt, setzt auch `sektor := .anlage1`, sonst wird ein großes Unternehmen nur als wichtig eingestuft (`kommunikation_ohne_anlage1_springt`). -/
   kommunikationsanbieter : Bool
   /-- Vertrauensdiensteanbieter (§ 24 Abs 2 Z 3 lit b; die qualifizierten sind wesentlich). -/
   vertrauensdiensteanbieter : Bool
@@ -386,7 +393,7 @@ theorem vertrauensdiensteanbieter_nie_nicht_erfasst (e : Einrichtung) (h : e.ver
   split <;> simp
 
 /-- Ist die Ausnahme des § 24 Abs 6 wirksam, ist die Einrichtung nicht erfasst, auch wenn sie nach den Absätzen 1 und 2 sonst wesentlich wäre (etwa eine Hochschule der
-    Art der Anlage 1 mit mehr als 250 Mitarbeitern). -/
+    Art der Anlage 1 mit mehr als 250 Mitarbeitern) (ausgewiesen: entfaltet nur die Definition). -/
 theorem ausnahme_abs6_geht_vor (e : Einrichtung) (h : ausnahmeWirksam e = true) : einstufung e = .nichtErfasst := by
   simp [einstufung, einstufungBei, h]
 
@@ -426,7 +433,7 @@ theorem einstufung_monoton_in_mitarbeitern (e : Einrichtung) (m : Nat) (h : e.gr
 
 /-- Ohne die Annahme über die Anlage 1 gilt die Monotonie nicht: Ein Kommunikationsanbieter ohne Zuordnung zur Anlage 1 ist als mittleres Unternehmen wesentlich
     (§ 24 Abs 1 Z 2), als großes Unternehmen nur wichtig (Abs 2 Z 3 lit a). Das ist eine Folge des Wortlauts, wenn die Anlage 1 den Kommunikationssektor nicht erfasst; die
-    Anlage ist dem Modell nicht bekannt. -/
+    Anlage ist dem Modell nicht bekannt. Tatsächlich nennt die Anlage 1 diese Anbieter; der Satz zeigt nur, warum die Zuordnung `sektor := .anlage1` nötig ist. -/
 theorem kommunikation_ohne_anlage1_springt :
     let mittel : Einrichtung := { Einrichtung.nur ⟨100, 0, 0⟩ .keiner with kommunikationsanbieter := true }
     let gross : Einrichtung := { Einrichtung.nur ⟨300, 0, 0⟩ .keiner with kommunikationsanbieter := true }

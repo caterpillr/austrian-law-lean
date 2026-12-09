@@ -99,11 +99,11 @@ def aufsichtZulaessig (e : Einstufung) (verdacht : Bool) (m : Aufsicht) : Bool :
   | .wichtig => verdacht && m != .adHocPruefung
   | .nichtErfasst => false
 
-/-- Ohne Verdacht ist bei wichtigen Einrichtungen keine Aufsichtsmaßnahme zulässig. -/
+/-- Ohne Verdacht ist bei wichtigen Einrichtungen keine Aufsichtsmaßnahme zulässig (ausgewiesen: entfaltet nur die Definition). -/
 theorem wichtig_nur_bei_verdacht (m : Aufsicht) : aufsichtZulaessig .wichtig false m = false := by
   simp [aufsichtZulaessig]
 
-/-- Die Ad-hoc-Prüfung (Abs 1 Z 5) ist bei wichtigen Einrichtungen auch bei Verdacht nicht zulässig. -/
+/-- Die Ad-hoc-Prüfung (Abs 1 Z 5) ist bei wichtigen Einrichtungen auch bei Verdacht nicht zulässig (ausgewiesen: entfaltet nur die Definition). -/
 theorem wichtig_keine_adhoc_pruefung : aufsichtZulaessig .wichtig true .adHocPruefung = false := by
   decide
 
@@ -165,31 +165,31 @@ def durchsetzungZulaessig (l : Lage) (d : Durchsetzung) : Bool :=
   | .zertifizierungAussetzen => wesentlich && !l.oeffentlicheVerwaltung && l.bescheidErgangen && l.bescheidNichtBefolgt
   | .leitungsaufgabenUntersagen => wesentlich && !l.oeffentlicheVerwaltung && l.bescheidErgangen && l.bescheidNichtBefolgt
 
-/-- Ein Bescheid nach Abs 2 setzt eine ergangene und nicht befolgte Aufforderung voraus. -/
+/-- Ein Bescheid nach Abs 2 setzt eine ergangene und nicht befolgte Aufforderung voraus (ausgewiesen: entfaltet nur die Definition). -/
 theorem bescheid_setzt_nichtbefolgung_voraus (l : Lage) (h : durchsetzungZulaessig l .bescheidUmsetzung = true) :
     l.aufforderungErgangen = true ∧ l.aufforderungNichtBefolgt = true := by
   simp only [durchsetzungZulaessig, Bool.and_eq_true] at h
   exact ⟨h.1.2, h.2⟩
 
-/-- Die Abs-4-Maßnahmen setzen einen ergangenen und nicht befolgten Bescheid voraus. -/
+/-- Die Abs-4-Maßnahmen setzen einen ergangenen und nicht befolgten Bescheid voraus (ausgewiesen: entfaltet nur die Definition). -/
 theorem abs4_setzt_bescheid_voraus (l : Lage) (d : Durchsetzung)
     (hd : d = .zertifizierungAussetzen ∨ d = .leitungsaufgabenUntersagen) (h : durchsetzungZulaessig l d = true) :
     l.bescheidErgangen = true ∧ l.bescheidNichtBefolgt = true := by
   rcases hd with rfl | rfl <;> simp only [durchsetzungZulaessig, Bool.and_eq_true] at h <;> exact ⟨h.1.2, h.2⟩
 
-/-- Die Abs-4-Maßnahmen treffen nur wesentliche Einrichtungen. -/
+/-- Die Abs-4-Maßnahmen treffen nur wesentliche Einrichtungen (ausgewiesen: entfaltet nur die Definition). -/
 theorem abs4_nur_wesentlich (l : Lage) (d : Durchsetzung)
     (hd : d = .zertifizierungAussetzen ∨ d = .leitungsaufgabenUntersagen) (h : durchsetzungZulaessig l d = true) :
     l.einstufung = .wesentlich := by
   rcases hd with rfl | rfl <;> simp only [durchsetzungZulaessig, Bool.and_eq_true] at h <;>
     (have h1 := h.1.1.1; revert h1; cases l.einstufung <;> simp)
 
-/-- Abs 6: Die Abs-4-Maßnahmen gelten nie für Behörden und sonstige Stellen der öffentlichen Verwaltung. -/
+/-- Abs 6: Die Abs-4-Maßnahmen gelten nie für Behörden und sonstige Stellen der öffentlichen Verwaltung (ausgewiesen: entfaltet nur die Definition). -/
 theorem abs4_nie_oeffentliche_verwaltung (l : Lage) (d : Durchsetzung) (hd : d = .zertifizierungAussetzen ∨ d = .leitungsaufgabenUntersagen)
     (ho : l.oeffentlicheVerwaltung = true) : durchsetzungZulaessig l d = false := by
   rcases hd with rfl | rfl <;> simp [durchsetzungZulaessig, ho]
 
-/-- Der Überwachungsbeauftragte (Abs 3 Z 2) kommt nur gegenüber wesentlichen Einrichtungen in Betracht. -/
+/-- Der Überwachungsbeauftragte (Abs 3 Z 2) kommt nur gegenüber wesentlichen Einrichtungen in Betracht (ausgewiesen: entfaltet nur die Definition). -/
 theorem ueberwachungsbeauftragter_nur_wesentlich (l : Lage) (h : durchsetzungZulaessig l .ueberwachungsbeauftragter = true) :
     l.einstufung = .wesentlich := by
   simp only [durchsetzungZulaessig, Bool.and_eq_true] at h
@@ -227,11 +227,11 @@ structure Verstoss where
 def immerSchwer (v : Verstoss) : Bool :=
   v.wiederholt || v.vorfallNichtGemeldetOderBehoben || v.mangelNichtBehoben || v.pruefungBehindert || v.falscheInformation
 
-/-- Wiederholte Verstöße sind immer schwer (lit a). -/
+/-- Wiederholte Verstöße sind immer schwer (lit a) (ausgewiesen: entfaltet nur die Definition). -/
 theorem wiederholt_ist_schwer (v : Verstoss) (h : v.wiederholt = true) : immerSchwer v = true := by
   simp [immerSchwer, h]
 
-/-- Auch ein einmaliger Verstoß ist schwer, wenn ein Vorfall nicht gemeldet wurde (lit b). -/
+/-- Auch ein einmaliger Verstoß ist schwer, wenn ein Vorfall nicht gemeldet wurde (lit b) (ausgewiesen: entfaltet nur die Definition). -/
 theorem unterlassene_meldung_ist_schwer :
     immerSchwer ⟨false, true, false, false, false⟩ = true := by
   decide
