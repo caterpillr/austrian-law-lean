@@ -29124,6 +29124,19 @@
       "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft; am 9. 12. 2026 keine Verordnung für 2027 im RIS, das Modell antwortet für 2027 mit geltenderWertNichtGelesen (Grundbetrag des Gesetzes bleibt)."
     },
     {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40011445",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Art. VIII Übergangsbestimmungen zur 19. Novelle, Fassung 1.1.2015 bis 30.6.2021 (aufgehoben durch LGBl. Nr. 51/2021); Abs 2 als Beispiel eines Ausführungsgesetzes zitiert (Stichtag 1.1.2003, Issue #174)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
       "kurz": "Vbg. NatSchG",
       "gesetzesnummer": "20000466",
       "art": "§",
@@ -41224,6 +41237,29 @@
         "AustrianLawLean/LAG/Kuendigung.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40268877",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40220757",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Fassung 23.10.2019 bis 31.12.2019; nur Abs 17 Z 2 zitiert (Übergang Abfertigung alt, Issue #174); LAG 1984 durch LAG 2021 abgelöst",
+      "ausser_kraft": "2019-12-31"
     }
   ],
   "judikatur": [
