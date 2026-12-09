@@ -39662,7 +39662,8 @@
       "nummer": "9",
       "dokumentnummer": "LNO40000238",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean",
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
       ],
       "land": "Niederösterreich",
       "notiz": "Wahlalter und Wahlperiode (geltend seit 1. 1. 2015)"
@@ -39714,6 +39715,18 @@
       ],
       "land": "Niederösterreich",
       "notiz": "Auflösung des Landtages, Neuwahlfristen (geltend seit 30. 12. 2017)"
+    },
+    {
+      "kurz": "NÖ LV 1979",
+      "gesetzesnummer": "20000038",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "LNO40026479",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Aufloesung.lean"
+      ],
+      "land": "Niederösterreich",
+      "notiz": "Ausschreibung der regulären Wahl, Obergrenze Ablauf des fünften Jahres (geltend seit 30. 12. 2017)"
     },
     {
       "kurz": "NÖ LV 1979",

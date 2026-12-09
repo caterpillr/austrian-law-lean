@@ -57,6 +57,15 @@ Keine Entscheidung zu den Auflösungsregeln abgefragt oder zitiert; die Auflösu
 
 ## Befunde
 
+* **Niederösterreich: Obergrenze fünftes Jahr der Gesetzgebungsperiode (Issue #171 gelöst aus dem Wortlaut):** Art 10 Abs 2 NÖ LV nennt die Obergrenze im selben Satz wie
+  die Vier-Monats-Frist; sie gilt also **auch im Fall der Auflösung** und ist keine Regel nur für die reguläre Wahl. Art 9 (`LNO40000238`): „(1) Der Landtag wird für die Dauer von fünf Jahren gewählt.
+  (2) Die Gesetzgebungsperiode beginnt mit dem ersten Zusammentreten des Landtages und endet mit dem ersten Zusammentreten des neugewählten Landtages.“ Art 10 Abs 1
+  Satz 3 erklärt Art 9 Abs 2 für die Auflösung für sinngemäß anwendbar: Die Periode des aufgelösten Landtages endet also erst mit der ersten Sitzung des neuen. Begonnen hat
+  sie nach Art 9 Abs 2 mit der ersten Sitzung des aufgelösten Landtages; ihr fünftes Jahr läuft fünf Jahre danach ab. Wird spät in der Periode aufgelöst, schneidet die Obergrenze die Vier-Monats-Frist ab: Die Wahl muss an beiden
+  Grenzen gewahrt sein (`wahltagUrteilNoe`, `noe_obergrenze_schneidet_ab`). Die Parallelnorm Art 11 (`LNO40026479`) sagt für die reguläre Wahl: „frühestens acht Wochen vor
+  und spätestens am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode“. Eine Entscheidung dazu und die Wahltermine der Praxis wurden im RIS nicht gefunden (VfGH-Abfrage
+  zu NÖ Landesverfassung Art 10: 0 Treffer, 9. 12. 2026); die Lesart folgt dem Wortlaut. Der Ablauf des fünften Jahres wird nach § 902 Abs 2 ABGB gerechnet (60 Monate nach dem Tag der ersten Sitzung, Klemmregel; Lesart, wie die übrigen Fristen dieses
+  Moduls).
 * **Wer „Landesverfassungsgesetz“ sagt, braucht Art 99 Abs 2 B-VG:** Oberösterreich verlangt für die Selbstauflösung ein
   Landesverfassungsgesetz, also Anwesenheit der Hälfte und zwei Drittel der abgegebenen Stimmen (`aufloesung_ooe_braucht_art_99`). Tirol
   verlangt ausdrücklich zwei Drittel der abgegebenen Stimmen im Text des Art 28; das Burgenland verlangt ein einfaches „Gesetz“ mit
@@ -86,7 +95,7 @@ sind ebenfalls Eingabewerte; die Wartefrist „am n-ten Tag“ wird als Einbring
 
 ## Nicht modelliert
 
-* Werktage (Feiertage), die Obergrenze in Niederösterreich (spätestens am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode),
+* Werktage (Feiertage), die Obergrenze in Niederösterreich nur in `wahltagUrteilNoe` (in `wahltagUrteil` nicht; dort fehlt der Beginn der Periode),
   die Vorberatung im Ausschuss (Kärnten, Art 14 Abs 2 Satz 2), der Antrag der Bundesregierung und die Zustimmung des Bundesrates nach
   Art 100 Abs 1 B-VG (siehe `BVG.Bundesrat`), die Einberufung des neuen Landtages (vier Wochen nach der Wahl, Art 100 Abs 2 B-VG), die
   Fortdauer der Gesetzgebungsperiode bis zum Zusammentritt des neuen Landtages, die Beschlussfähigkeit nach der Geschäftsordnung.
@@ -284,8 +293,8 @@ def ausschreibungUrteil (l : Land) (g : Grund) (aufloesung ausschreibung : Datum
 
 /-- Frist für den Wahltag: Bei Frist ab Auflösung wird ab `aufloesung` gerechnet, bei Frist ab Ausschreibung ab `ausschreibung`
     (Monate mit Klemmregel, Wochen als 7 Tage; Lesart nach § 902 Abs 2 ABGB, der Bezugstag zählt nicht mit; siehe Kopf). Niederösterreich: Die Obergrenze
-    „spätestens jedoch am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode“ (Art 10 Abs 2) ist nicht modelliert, `gewahrt` heißt dort nur
-    „innerhalb der vier Monate“. -/
+    „spätestens jedoch am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode“ (Art 10 Abs 2) braucht den Beginn der Periode und steht in `wahltagUrteilNoe`;
+    `gewahrt` heißt hier nur „innerhalb der vier Monate“. -/
 def wahltagUrteil (l : Land) (aufloesung ausschreibung wahltag : Datum) : Fristurteil :=
   match (regel l).wert with
   | none => .nichtImVerfassungstext
@@ -305,6 +314,27 @@ def wahltagUrteil (l : Land) (aufloesung ausschreibung wahltag : Datum) : Fristu
       match ab b with
       | none => .nichtPruefbar
       | some d => if Datum.le wahltag (Datum.plusTage d (7 * n)) then .gewahrt else .verfehlt
+
+/-- Niederösterreich, Art 10 Abs 2 NÖ LV: Die Wahl muss „innerhalb von vier Monaten ab dem Tag der Auflösung des Landtages, spätestens jedoch am Tag des Ablaufs des
+    fünften Jahres der Gesetzgebungsperiode“ stattfinden. `beginnPeriode` ist der Tag des ersten Zusammentretens des aufgelösten Landtages (Art 9 Abs 2); das fünfte Jahr
+    läuft 60 Monate danach ab (Lesart nach § 902 Abs 2 ABGB, Klemmregel). `gewahrt` verlangt beide Grenzen; jede verfehlte Grenze ergibt `verfehlt`.
+    Die Ausschreibungsfrist von drei Wochen bleibt in `ausschreibungUrteil`. -/
+def wahltagUrteilNoe (beginnPeriode aufloesung ausschreibung wahltag : Datum) : Fristurteil :=
+  match wahltagUrteil .niederoesterreich aufloesung ausschreibung wahltag with
+  | .gewahrt => if Datum.le wahltag (Datum.plusMonate beginnPeriode 60) then .gewahrt else .verfehlt
+  | u => u
+
+/-- Die Obergrenze schneidet die Vier-Monats-Frist ab: Was nach dem Ablauf des fünften Jahres liegt, ist nie gewahrt, auch wenn die vier Monate noch laufen. -/
+theorem noe_obergrenze_schneidet_ab (b a s w : Datum) (h : Datum.le w (Datum.plusMonate b 60) = false) :
+    wahltagUrteilNoe b a s w ≠ .gewahrt := by
+  unfold wahltagUrteilNoe
+  split <;> simp_all
+
+/-- Die Obergrenze verschärft nur: Wer nach `wahltagUrteilNoe` gewahrt ist, ist auch nach `wahltagUrteil` (vier Monate) gewahrt. -/
+theorem noe_obergrenze_nur_strenger (b a s w : Datum) (h : wahltagUrteilNoe b a s w = .gewahrt) :
+    wahltagUrteil .niederoesterreich a s w = .gewahrt := by
+  unfold wahltagUrteilNoe at h
+  split at h <;> simp_all
 
 /-! ## Sätze -/
 
@@ -378,6 +408,16 @@ example : wahltagUrteil .niederoesterreich ⟨2027, 1, 31⟩ ⟨2027, 2, 21⟩ �
 /-- Steiermark: zehn Wochen ab der Ausschreibung (Ausschreibung am 22. 3. 2027, Wahl spätestens am 31. 5. 2027). -/
 example : wahltagUrteil .steiermark ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ ⟨2027, 5, 31⟩ = .gewahrt ∧
     wahltagUrteil .steiermark ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ ⟨2027, 6, 1⟩ = .verfehlt := by decide +kernel
+
+/-- Niederösterreich, Obergrenze (Beispieldaten, angenommen): Der Landtag trat am 24. 3. 2023 erstmals zusammen (fünftes Jahr läuft am 24. 3. 2028 ab), Auflösung am 1. 2. 2028. Die vier Monate reichen bis
+    1. 6. 2028; die Wahl am 24. 3. 2028 ist gewahrt, am 25. 3. 2028 verfehlt, obwohl `wahltagUrteil` sie noch gewahrt nennt. -/
+example : wahltagUrteilNoe ⟨2023, 3, 24⟩ ⟨2028, 2, 1⟩ ⟨2028, 2, 20⟩ ⟨2028, 3, 24⟩ = .gewahrt ∧
+    wahltagUrteilNoe ⟨2023, 3, 24⟩ ⟨2028, 2, 1⟩ ⟨2028, 2, 20⟩ ⟨2028, 3, 25⟩ = .verfehlt ∧
+    wahltagUrteil .niederoesterreich ⟨2028, 2, 1⟩ ⟨2028, 2, 20⟩ ⟨2028, 3, 25⟩ = .gewahrt := by decide +kernel
+
+/-- Niederösterreich, frühe Auflösung: Obergrenze fern, die Vier-Monats-Frist entscheidet (Auflösung 31. 1. 2025, Wahl am 31. 5. gewahrt, am 1. 6. verfehlt). -/
+example : wahltagUrteilNoe ⟨2023, 3, 24⟩ ⟨2025, 1, 31⟩ ⟨2025, 2, 21⟩ ⟨2025, 5, 31⟩ = .gewahrt ∧
+    wahltagUrteilNoe ⟨2023, 3, 24⟩ ⟨2025, 1, 31⟩ ⟨2025, 2, 21⟩ ⟨2025, 6, 1⟩ = .verfehlt := by decide +kernel
 
 /-- Kärnten sagt „binnen drei Monaten“, ohne Bezugstag: nicht prüfbar. Burgenland: „frühestmöglich“. Salzburg: keine Frist. -/
 example : wahltagUrteil .kaernten ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ ⟨2027, 5, 31⟩ = .nichtPruefbar ∧
