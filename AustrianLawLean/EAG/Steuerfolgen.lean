@@ -116,13 +116,13 @@ theorem befreite_kwh_hoechstens_12500 (n : Bool) (e a k : Nat) : befreiteKWh k (
     · simp [h, hk, befreiteKWh]
   · simp [h, befreiteKWh]
 
-/-- Bei einer Anlage mit mehr als 35 kWp Engpassleistung gibt es keine Befreiung. -/
+/-- Bei einer Anlage mit mehr als 35 kWp Engpassleistung gibt es keine Befreiung. (ausgewiesen: entfaltet die Definition) -/
 theorem groessere_anlage_nicht_befreit (n : Bool) (e a k : Nat) (h : 35000 < e) : einspeisung n e a k = .nein := by
   unfold einspeisung
   have : decide (e ≤ 35000) = false := by simp; omega
   simp [this]
 
-/-- Bis zu 12 500 kWh und kleine Anlage einer natürlichen Person: ganz befreit. -/
+/-- Bis zu 12 500 kWh und kleine Anlage einer natürlichen Person: ganz befreit. (ausgewiesen: entfaltet die Definition) -/
 theorem einspeisung_voll_befreit (e a k : Nat) (he : e ≤ 35000) (ha : a ≤ 25000) (hk : k ≤ 12500) :
     einspeisung true e a k = .voll := by
   unfold einspeisung
@@ -248,7 +248,7 @@ theorem verlaengerung_nur_mit_vertrag_vor_maerz_2025 (l : Leistung) (hv : l.vert
   · simp [satz, h1, hb]
   · simp [satz, h2]
 
-/-- Ein Antrag auf Investitionszuschuss bis Ende 2023 schließt den Nullsatz aus, außer die Anlage ging vor 2024 in Betrieb (Abs 63). -/
+/-- Ein Antrag auf Investitionszuschuss bis Ende 2023 schließt den Nullsatz aus, außer die Anlage ging vor 2024 in Betrieb (Abs 63). (ausgewiesen: entfaltet die Definition) -/
 theorem antrag_schliesst_nullsatz_aus (l : Leistung) (ha : l.zuschussAntragBis2023 = true) (hv : l.vor2024InBetrieb = false) :
     voraussetzungen l = false := by
   simp [voraussetzungen, ha, hv]

@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen
 
 open EAG.Gemeinschaft AustrianLawLean.ElWG.Eigenerzeugung in
 /-- **Frage:** Unsere Erneuerbare-Energie-Gemeinschaft ist ein Verein ohne Gewinnzweck mit einer Familie, der Gemeinde und einem Großunternehmen als Mitglied. Ist das nach § 79 Abs 2 EAG zulässig?
-    **Antwort:** Nein, ein Großunternehmen kann im Modell nie Mitglied oder Gesellschafter sein: Die Prüfung ergibt „unzulässiges Mitglied“. Ein kleines oder mittleres Unternehmen, dessen Teilnahme nicht die Haupttätigkeit ist, wäre zulässig (§ 79 Abs 2 Satz 1 und 5 EAG, mit dem Verweis auf die Mitgliedergruppen des ElWG). -/
+    **Antwort:** Nein, ein Großunternehmen kann im Modell nie Mitglied oder Gesellschafter sein: Die Prüfung ergibt „unzulässiges Mitglied“. Ein kleines oder mittleres Unternehmen, dessen Teilnahme nicht die Haupttätigkeit ist, wäre zulässig (§ 79 Abs 2 Satz 1 und 5 EAG; die Mitgliedergruppen stehen im Wortlaut des § 79 Abs 2, das Modell verwendet dafür die Prüfung im Modul ElWG.Eigenerzeugung). -/
 theorem frage_grossunternehmen_mitglied :
     pruefe { mitglieder := [.natuerlichePerson, .gemeinde, .grossunternehmen], form := .verein, hauptzweckGewinn := false,
              formSchliesstGewinnAus := true, satzungHaeltFest := false } = .unzulaessigesMitglied ∧
@@ -50,7 +50,7 @@ theorem frage_nullsteuersatz_2026 :
 
 open EAG.Herkunftsnachweis in
 /-- **Frage:** Mein Herkunftsnachweis betrifft Strom, den meine Anlage am 10. März 2025 erzeugt hat. Kann ich ihn am 10. März 2026 noch verwenden?
-    **Antwort:** Nein, im Modell endet die Gültigkeit zwölf Monate nach der Erzeugung (§ 83 EAG): am 9. März 2026 war er noch gültig, am 10. März 2026 nicht mehr. -/
+    **Antwort:** Nein, im Modell endet die Gültigkeit zwölf Monate nach der Erzeugung (§ 83 Abs 2 EAG): am 9. März 2026 war er noch gültig, am 10. März 2026 nicht mehr. Das ist eine Lesart (der Erzeugungstag zählt mit); nach der Fristenregel des § 902 Abs 2 ABGB wäre der 10. März 2026 noch der letzte Tag, der Wortlaut sagt es nicht. -/
 theorem frage_herkunftsnachweis_gueltig :
     gueltigAm ⟨2025, 3, 10⟩ ⟨2026, 3, 9⟩ = true ∧ gueltigAm ⟨2025, 3, 10⟩ ⟨2026, 3, 10⟩ = false := by
   decide

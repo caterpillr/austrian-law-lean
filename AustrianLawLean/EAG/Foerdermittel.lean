@@ -147,7 +147,7 @@ def pauschaleCent (jahr : Nat) (ne : Netzebene) : Option Nat :=
 theorem pauschale_unter_basis (ne : Netzebene) : verordnungCent ne < berechnungsbasisCent ne := by
   cases ne <;> decide
 
-/-- Für 2028 und später (und vor 2025) gibt es keine Pauschale nach der Verordnung. -/
+/-- Für 2028 und später (und vor 2025) gibt es keine Pauschale nach der Verordnung. (ausgewiesen: entfaltet die Definition) -/
 theorem pauschale_ab_2028_offen (ne : Netzebene) : pauschaleCent 2028 ne = none ∧ pauschaleCent 2024 ne = none := by
   simp [pauschaleCent]
 
@@ -182,7 +182,7 @@ theorem teiljahr_zwoelftel :
 def zuEntrichtenCent (befreit gedeckelt : Bool) (kostenCent : Nat) : Nat :=
   if befreit then 0 else if gedeckelt then min kostenCent 7500 else kostenCent
 
-/-- Wer befreit ist, zahlt nichts. -/
+/-- Wer befreit ist, zahlt nichts. (ausgewiesen: entfaltet die Definition) -/
 theorem befreit_zahlt_nichts (g : Bool) (k : Nat) : zuEntrichtenCent true g k = 0 := by
   simp [zuEntrichtenCent]
 
@@ -217,7 +217,7 @@ theorem verteilung_summe (k : Nat) :
   simp only [verteilung]
   omega
 
-/-- Der Haushalt zahlt im gedeckelten Fall genau seinen Anteil der Verteilung. -/
+/-- Der Haushalt zahlt im gedeckelten Fall genau seinen Anteil der Verteilung. (ausgewiesen: entfaltet die Definition) -/
 theorem verteilung_gedeckelt_zahlt_hoechstens_75 (k : Nat) : zuEntrichtenCent false true k = (verteilung k).haushalt := by
   simp [zuEntrichtenCent, verteilung]
 

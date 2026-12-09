@@ -64,7 +64,8 @@ gelesen) und ist Parameter. (3) „Werktag“ definiert der Gesetzestext nicht; 
 welche Tage Werktage sind (Samstage und Feiertage sind im Verwaltungsrecht üblicherweise keine, hier Parameter). Der zehnte Werktag „nach
 der öffentlichen Bekanntgabe“ ist der zehnte Werktag, der nach dem Bekanntgabetag liegt (der Bekanntgabetag zählt nicht). (4) Das
 Ende der Monatsfrist des § 34 Abs 1 (ab Veröffentlichung des Zuschlags) liegt am Tag desselben Datums im Zielmonat (Klemmregel am
-Monatsende, `Grundlagen.Datum.plusMonate`; Modellannahme, das Gesetz sagt es nicht; keine Verschiebung wegen eines Sonn- oder Feiertags).
+Monatsende, `Grundlagen.Datum.plusMonate`; das folgt § 902 Abs 2 ABGB (NOR12018626) für eine nach Monaten bestimmte Frist, deren Lauf mit der
+Veröffentlichung beginnt, falls das EAG nichts anderes festsetzt; das EAG selbst sagt es nicht; keine Verschiebung wegen eines Sonn- oder Feiertags).
 Die Verlängerung „um bis zu“ ist ein Parameter: der Aufrufer gibt die gewährten Monate an.
 
 ## Nicht modelliert
@@ -122,7 +123,7 @@ theorem klein_poenale_nur_gebotsmenge (w : Nat) (g : Erloeschen) (e z e' z' : Na
   have h1 : grossesGebot w = false := by simp [grossesGebot]; omega
   cases g <;> simp [poenaleCent, h1]
 
-/-- Über 100 kW: Bei fehlender Zweitsicherheit ist die Pönale die Erstsicherheit. -/
+/-- Über 100 kW: Bei fehlender Zweitsicherheit ist die Pönale die Erstsicherheit. (ausgewiesen: entfaltet die Definition) -/
 theorem gross_poenale_bei_zweitsicherheit_klein (w : Nat) (e z : Nat) (h : 100000 < w) :
     poenaleCent w .zweitsicherheit e z = e := by
   have h1 : grossesGebot w = true := by simp [grossesGebot, h]

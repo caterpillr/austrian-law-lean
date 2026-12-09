@@ -16,7 +16,7 @@ Der Verein „Sonnenstrom Hinterbach“ (ohne Gewinnzweck, die Satzung hält das
 40 Haushalte, die Gemeinde und eine Bäckerei (kleines Unternehmen, die Teilnahme ist nicht ihre Haupttätigkeit). Ein Möbelhandel mit 600
 Beschäftigten (Großunternehmen) möchte ebenfalls beitreten. Die Gemeinschaft betreibt eine Photovoltaikanlage mit 80 kWp auf dem Dach der Turnhalle. Im Jahr 2026 hat
 sie 85 000 kWh erzeugt, die Mitglieder haben davon 60 000 kWh selbst verbraucht oder zugeordnet bekommen, und 30 000 kWh hat die Gemeinschaft
-vermarktet und eingespeist. Für einen Monat ist der anzulegende Wert 10 Cent je kWh (1 000 Hundertstel Cent), der Referenzmarktwert im Monat Mai 7 Cent
+vermarktet und eingespeist. Der anzulegende Wert beträgt 10 Cent je kWh (1 000 Hundertstel Cent), der Referenzmarktwert im Monat Mai 7 Cent
 (700 Hundertstel Cent), im Monat Juli 11,5 Cent (1 150 Hundertstel Cent). Die erzeugte Energie vom 20. Juni 2026 wird mit einem Herkunftsnachweis
 bestätigt. Ein Mitglied, Herr Berger (Haushalt, kein Befreiungsgrund), zahlt Erneuerbaren-Förderpauschale und Förderbeitrag von insgesamt 79,02 Euro im Jahr 2026
 bei einem Haushalts-Nettoeinkommen unter dem Richtsatz. Frau Weber (Mitglied) hat am 12. Februar 2026 Module für eine 6-kWp-Anlage auf ihrem Wohnhaus um
@@ -40,8 +40,9 @@ Marktprämie im Mai und im Juli? Wie lange gilt der Herkunftsnachweis? Was zahlt
 * **Frau Weber: 20 Prozent Umsatzsteuer, Einspeisung steuerfrei (`weber_steuer`):** Die Lieferung am 12. Februar 2026 liegt nach dem Zeitraum des Nullsteuersatzes
   (§ 28 Abs 62 UStG): Steuer 20 Prozent von 6 000 Euro, also 1 200 Euro. Die Einkünfte aus der Einspeisung von 4 500 kWh sind nach § 3 Abs 1 Z 39 EStG
   befreit (natürliche Person, 6 kWp, bis 12 500 kWh).
-* **Eine fehlende Registrierung ist ohne Mahnung straflos (`ohne_mahnung_keine_strafe`):** Hätte der Verein die Registrierung in der
-  Herkunftsnachweisdatenbank unterlassen, wäre das nach § 98 Abs 3 Z 2 EAG ohne vorangegangene Mahnung der Regulierungsbehörde nicht strafbar.
+* **Eine fehlende Registrierung ist ohne Mahnung nach § 98 nicht strafbar (`ohne_mahnung_keine_strafe`):** Hätte der Verein die Registrierung in der
+  Herkunftsnachweisdatenbank unterlassen, wäre das nach § 98 Abs 3 Z 2 EAG ohne vorangegangene Mahnung der Regulierungsbehörde nicht strafbar; die Pflicht
+  zur Registrierung (§ 81 Abs 2 EAG) bestünde trotzdem, andere Strafbestimmungen sind nicht geprüft.
 
 ## Verwendete Normen
 
@@ -52,7 +53,7 @@ EStG 1988 § 3 (`NOR40275479`); UStG 1994 § 28 (`NOR40279898`).
 ## Nicht modelliert
 
 * Die Beitrittsverfahren, die Satzung im Einzelnen und die Zuordnung der Mitglieder zu den Zählpunkten; die Messdaten der Viertelstunden.
-* Die Bemessung der Marktprämie je Monat (Mengen je Viertelstunde, negative Stunden, Ausgleich bis 31. März des Folgejahres).
+* Die Bemessung der Marktprämie je Monat (Mengen je Viertelstunde, negative Stunden); die Akontierung mit Ausgleich bis 31. März des Folgejahres gibt es nur bei Biomasse und Biogas.
 * Die Sonderfälle des Mehrfachbezugs der Förderung, Netzentgelte und Abgaben der Gemeinschaft, Ertragsteuern des Vereins.
 * Die Einkommensteuer von Frau Weber im Übrigen: der Überschuss, die Zuordnung der Anlage; die Umsatzsteuer der Gemeinschaft selbst.
 
@@ -112,7 +113,7 @@ theorem weber_steuer :
     Steuerfolgen.einspeisung true 6000 6000 4500 = .voll := by
   decide
 
-/-- Hätte der Verein die Registrierung in der Herkunftsnachweisdatenbank unterlassen, wäre das ohne Mahnung straflos. -/
+/-- Hätte der Verein die Registrierung in der Herkunftsnachweisdatenbank unterlassen, wäre das ohne Mahnung nach § 98 nicht strafbar. -/
 theorem ohne_mahnung_keine_strafe :
     Strafen.folge (.registrierung false) false = .keineStrafe := by
   decide

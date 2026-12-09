@@ -99,9 +99,10 @@ Abgefragt: `ris.py judikatur "EAG §11"` (Justiz, Verwaltungsgerichtshof, Bundes
   null (§ 11 Abs 5); sie zahlen nichts zurück. Große Anlagen (ab 20 MW beziehungsweise 5 MW) zahlen erst, wenn der Referenzwert den
   anzulegenden Wert um mehr als 40 Prozent übersteigt, und dann 66 Prozent des über dieser Schwelle liegenden Teils (Lesart, siehe
   unten; `beispiel_ergebnis`).
-* **Zwischen null und 40 Prozent Überschreitung sagt § 11 für große Anlagen nichts (`keineRegelBeiNegativ`):** Abs 5 betrifft nur
-  die kleinen Anlagen, Abs 6 beginnt erst bei mehr als 40 Prozent. Das Modell gibt dort `Ergebnis.keineRegelBeiNegativ` aus und
-  setzt weder null noch einen negativen Betrag ein (`grosse_anlage_band`).
+* **Zwischen null und 40 Prozent Überschreitung regelt § 11 für große Anlagen die Folge nicht ausdrücklich (`keineRegelBeiNegativ`):** Abs 1
+  bestimmt die Marktprämie als Differenz, Abs 5 setzt einen negativen Wert nur bei den kleinen Anlagen mit null fest, Abs 6 beginnt erst bei
+  mehr als 40 Prozent. Ob bei großen Anlagen in diesem Band der negative Wert stehen bleibt oder nichts geschuldet ist, sagt der Wortlaut nicht;
+  das Modell gibt dort `Ergebnis.keineRegelBeiNegativ` aus und setzt weder null noch einen negativen Betrag ein (`grosse_anlage_band`).
 * **Mehr anzulegender Wert gibt nie weniger Auszahlung (`auszahlung_mono_aw`):** Bei gleichem Referenzwert zahlt die Auszahlung
   (Betrag je kWh) mit einem höheren anzulegenden Wert nie weniger; die Rückvergütung großer Anlagen zählt in dieser Aussage nicht als
   Auszahlung.
@@ -139,10 +140,15 @@ des Zuwachses an; der Aufrufer gibt in `Vorhaben.pvNeu` den maßgeblichen Wert a
   EAG-Marktprämienverordnung, BGBl. II Nr. 369/2022 in der Fassung BGBl. II Nr. 13/2026, § 17a EAG lässt für 2026 die Fassung BGBl. II
   Nr. 77/2024 gelten; keine Zahl daraus modelliert), der Wechsel nach dem Ökostromgesetz (§ 54), die Akontierung im Einzelnen (§ 14
   Abs 2 Satz 1) und die Allgemeinen Förderbedingungen (§ 17).
-* Revitalisierung und Erweiterung bei Wasserkraft im Einzelnen (die Z 38 verlangt neben der Leistungserhöhung, dass mindestens zwei
-  wesentliche Anlagenteile weiter verwendet werden, und kennt die Alternative Regelarbeitsvermögen); die Ausschlüsse der Z 1 lit aa
-  und bb sind nur als Wahrheitswert enthalten; die Vorschriften der Z 6 und 7 (Anlagen nach Ablauf der Förderdauer) und der Absätze 3, 4,
+* Revitalisierte Wasserkraftanlagen (§ 10 Abs 1 Z 1 lit b: bis 1 MW und über 1 MW „für maximal die ersten zusätzlichen 25 MW“) sind in
+  `Vorhaben` und `foerderfaehig` nicht enthalten, nur die Schwelle der Revitalisierung (`schwelle_1mw`); ebenso Revitalisierung und Erweiterung bei
+  Wasserkraft im Einzelnen (die Z 38 verlangt neben der Leistungserhöhung, dass mindestens zwei wesentliche Anlagenteile weiter verwendet
+  werden, und kennt die Alternative Regelarbeitsvermögen); der Ausschluss für Pumpstrom und die Ausschlüsse der Z 1 lit aa und bb sind nur
+  als gemeinsamer Wahrheitswert (Parameter ausgeschlossen) enthalten; die Vorschriften der Z 6 und 7 (Anlagen nach Ablauf der Förderdauer) und der Absätze 3, 4,
   5 und 7 des § 10.
+* Die Verweise auf das ElWOG 2010 in § 10 Abs 2 („§ 17 Abs. 2 ElWOG 2010“, „§ 7 Abs. 1 Z 31 ElWOG 2010“): Das ElWOG 2010 ist nach dem RIS nur
+  noch für wenige Bestimmungen bis 30. Dezember 2026 gültig, das EAG verweist weiter darauf (siehe `ElWG`); die Technikvoraussetzung ist nur ein Wahrheitswert.
+* Abweichende Bestimmungen zur Dauer der Förderung („Sofern nicht anders bestimmt“, § 16): Das Modell rechnet immer mit 20 Jahren.
 * Das Verfahren der Regulierungsbehörde (Veröffentlichung der Referenzwerte), die ENTSO-Daten und die Ersatzpreise bei Ausfall der
   Day-Ahead-Marktkopplung (§ 12 Abs 1, § 13 Abs 1 und 2).
 * Die Aussetzung der Marktprämie bei negativen Preisen nach Abs 1 im Verhältnis zur Umsatzsteuer und zum Einspeisetarif der Netzbetreiber.
@@ -191,13 +197,13 @@ def referenz (t : Technologie) (gemeinsameAusschreibung : Bool) : Referenz :=
   | .windkraft | .wasserkraft =>
       if gemeinsameAusschreibung then .referenzmarktpreisMonat else .referenzmarktwertMonat
 
-/-- Biomasse und Biogas rechnen mit dem Referenzmarktpreis des Kalenderjahres. -/
+/-- Biomasse und Biogas rechnen mit dem Referenzmarktpreis des Kalenderjahres. (ausgewiesen: entfaltet die Definition) -/
 theorem referenz_biomasse_jahr (g : Bool) :
     referenz .biomasse g = .referenzmarktpreisJahr ∧ referenz .biogas g = .referenzmarktpreisJahr := by
   simp [referenz]
 
 /-- Photovoltaik rechnet immer mit dem Referenzmarktwert des Monats, auch wenn der Aufrufer „gemeinsame Ausschreibung“ angibt
-    (§ 11 Abs 3a nennt nur Wind- und Wasserkraft). -/
+    (§ 11 Abs 3a nennt nur Wind- und Wasserkraft). (ausgewiesen: entfaltet die Definition) -/
 theorem referenz_pv_monat (g : Bool) : referenz .photovoltaik g = .referenzmarktwertMonat := by
   simp [referenz]
 
@@ -270,7 +276,7 @@ theorem biomasse_hoechstens_5mw (w : Nat) (a : Bool) (t b : Bool) (x : Nat)
   split at h <;> simp at h
   omega
 
-/-- Von einer Wasserkraftanlage sind nie mehr als die ersten 25 MW förderfähig. -/
+/-- Von einer neu errichteten oder erweiterten Wasserkraftanlage (§ 10 Abs 1 Z 1 lit a) sind nie mehr als die ersten 25 MW förderfähig. -/
 theorem wasser_hoechstens_25mw (w : Nat) (a : Bool) (t b : Bool) (x : Nat)
     (h : foerderfaehig (.wasserkraft w a) t b = .bis x) : x ≤ 25000000 := by
   unfold foerderfaehig at h
@@ -408,11 +414,11 @@ theorem beispiel_mittel :
 /-! ## Auszahlung und Dauer (§§ 14, 16) -/
 
 /-- § 14 Abs 2 Satz 2: Der Ausgleich der Akontierung für ein Kalenderjahr erfolgt bis zum Ende des ersten Quartals des Folgejahres, also
-    spätestens am 31. März des Folgejahres. -/
+    spätestens am 31. März des Folgejahres. Die Akontierung gibt es nur für Anlagen auf Basis von Biomasse und Biogas (Abs 2 Satz 1). -/
 def ausgleichBis (kalenderjahr : Nat) : Datum := ⟨kalenderjahr + 1, 3, 31⟩
 
 /-- § 16: Letzter Tag der Förderung bei einer Dauer von 20 Jahren ab dem Nachweis der Inbetriebnahme (Modellannahme: Das Ende ist der
-    Tag vor dem Jahrestag). -/
+    Tag vor dem Jahrestag; „sofern nicht anders bestimmt“ ist nicht modelliert). -/
 def foerderende (nachweisInbetriebnahme : Datum) : Datum := (nachweisInbetriebnahme.plusJahre 20).vortag
 
 /-! ## Negative Preise (§ 15) -/

@@ -37,7 +37,8 @@ EAG; alles folgt dem Wortlaut.
   Mahnung, Anforderung der Herkunftsnachweise, jährliche Meldung der Zählerstände, Preistransparenz bei der Fernwärme) bis zu 10 000 Euro.
   Das ist jeweils die Obergrenze; die Strafbemessung nennt § 98 nicht.
 * **Die Registrierung ist nur nach vorangegangener Mahnung strafbar (`registrierung_ohne_mahnung_straflos`):** Wer sich nicht registriert hat, wird
-  erst bestraft, nachdem die Regulierungsbehörde gemahnt hat; die Pflicht selbst besteht davor schon (`Herkunftsnachweis.registrierung`).
+  nach § 98 Abs 3 Z 2 erst bestraft, nachdem die Regulierungsbehörde gemahnt hat; die Pflicht selbst besteht davor schon (§ 81 Abs 2 und § 82,
+  Letzteres im Modell `Herkunftsnachweis.registrierung`). „Straflos“ im Satznamen heißt: keine Strafe nach § 98; andere Strafbestimmungen sind nicht geprüft.
 * **Eine strengere Strafe nach anderen Vorschriften geht vor (`strengere_strafe_geht_vor`):** § 98 gilt in jedem Absatz nur, „sofern die Tat nach
   anderen Verwaltungsstrafbestimmungen nicht mit strengerer Strafe bedroht ist“; das Modell gibt dann `Folge.andereVorschriftGeht` aus und keine Zahl.
 
@@ -109,7 +110,7 @@ theorem hoechststrafe_hoechstens_75000_euro (v : Verstoss) : hoechststrafeCent v
 theorem abgabenpflicht_am_hoechsten (v : Verstoss) : hoechststrafeCent v ≤ hoechststrafeCent .abgabenpflicht := by
   cases v <;> simp [hoechststrafeCent]
 
-/-- Die Registrierung ist ohne vorangegangene Mahnung nie strafbar (§ 98 Abs 3 Z 2). -/
+/-- Die Registrierung ist ohne vorangegangene Mahnung nach § 98 Abs 3 Z 2 nie strafbar (andere Strafbestimmungen sind nicht geprüft). (ausgewiesen: entfaltet die Definition) -/
 theorem registrierung_ohne_mahnung_straflos : folge (.registrierung false) false = .keineStrafe := by
   simp [folge]
 

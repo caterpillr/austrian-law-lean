@@ -60,12 +60,19 @@ Herkunftsnachweisen; alles folgt dem Wortlaut.
 
 **Annahmen:** (1) Die Erzeugung einer Energieeinheit hat einen Tag (Erzeugungstag); „zwölf Monate ab der Erzeugung“ endet mit dem Tag, der
 dem Jahrestag vorangeht: Der Nachweis gilt noch am Tag vor dem Tag, der dem Erzeugungstag zwölf Monate später entspricht (Monatsrechnung
-mit Klemmregel, `Grundlagen.Datum.plusMonate`; Modellannahme, das Gesetz sagt nur „zwölf Monate ab der Erzeugung“). Für „18 Monate nach
-der Erzeugung“ gilt dieselbe Rechnung (`verfallSpaetestens`). (2) Ob ein entwerteter Nachweis nach Ablauf der zwölf Monate noch
+mit Klemmregel, `Grundlagen.Datum.plusMonate`; Modellannahme, das Gesetz sagt nur „zwölf Monate ab der Erzeugung“). **Lesart, Gegenlesart:**
+Nach § 902 Abs 2 ABGB (NOR12018626) endet eine nach Monaten oder Jahren bestimmte Frist an dem Tag, der nach seiner Zahl dem Tag des Ereignisses
+entspricht, mit dem der Lauf beginnt; der Nachweis würde dann noch am Tag der zwölf Monate später gelten (so rechnet `Ausschreibung.fristende`
+für § 34 EAG und `EAVG.Vorlage` für die zehn Jahre des Energieausweises). Das Modell lässt den Nachweis einen Tag früher enden, weil er „ab der
+Erzeugung“ gilt und der Erzeugungstag mitzählt (Dauer, nicht Ereignisfrist); die Rechnung weicht also um einen Tag von der Gegenlesart ab. Für „18 Monate nach
+der Erzeugung“ gilt dieselbe Rechnung (`verfallSpaetestens`: Der Status ist am Tag 18 Monate später spätestens zu setzen; das ist in beiden Lesarten derselbe Tag). (2) Ob ein entwerteter Nachweis nach Ablauf der zwölf Monate noch
 entwertet bleibt, ist nicht geregelt; das Modell lässt `entwertet` vorgehen. (3) Eine Anlage zur Erzeugung von Strom hat die
-Engpassleistung in Watt, kleiner als 800 Watt für „weniger als 0,8 kW“. (4) Die Registrierungspflicht gilt, wenn die Anlage Energie für
+Engpassleistung in Watt, kleiner als 800 Watt für „weniger als 0,8 kW“ (§ 82 Abs 2 Satz 2 und § 6 Abs 1 Z 78 ElWG sprechen von der Leistung „in Summe
+… pro Anlage eines Netzbenutzers“; bei mehreren Stromerzeugungseinheiten gibt der Aufrufer die Summe an). (4) Die Registrierungspflicht gilt, wenn die Anlage Energie für
 die Eigenversorgung erzeugt oder die Energie nicht oder nur teilweise einspeist; wer alles einspeist und nichts selbst verbraucht, ist in
-Abs 1 nicht genannt (`keinEigenverbrauchKeineRegistrierung`).
+§ 82 Abs 1 nicht genannt (`nichtVonParagraph82Erfasst`). Das Modell sagt damit nicht, dass er sich nicht registrieren muss: § 81 Abs 2 EAG verlangt
+die Registrierung aller ans öffentliche Netz angeschlossenen Anlagen („bis zur Inbetriebnahme“), und § 98 Abs 3 Z 2 EAG straft die
+Unterlassung der Registrierung „gemäß § 81 und § 82“ (nicht modelliert; § 82 Abs 1 Satz 2 erklärt § 81 Abs 2 für sinngemäß anwendbar).
 
 ## Nicht modelliert
 
@@ -76,6 +83,8 @@ Abs 1 nicht genannt (`keinEigenverbrauchKeineRegistrierung`).
 * Die Frage, ob die Messung der Eigenversorgung einer Anlage bis 100 kW ohne intelligentes Messgerät zulässig ist (Abs 2 nennt nur „mehr als 100
   kW“).
 * Der Anwendungsbereich auf erneuerbares Gas (§ 82 Abs 3).
+* Die Verweise auf das ElWOG 2010 (§ 82 Abs 2: „mit einem intelligenten Messgerät gemäß § 7 Abs. 1 Z 31 ElWOG 2010“): Das ElWOG 2010 ist nach dem RIS
+  nur noch für wenige Bestimmungen bis 30. Dezember 2026 gültig; das EAG verweist weiter darauf (siehe `ElWG`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -159,19 +168,21 @@ theorem gueltigkeit_endet_nicht_wieder (e h1 h2 : Datum) (he : e.gueltig = true)
 inductive Registrierung where
   /-- Die Anlage ist in der Herkunftsnachweisdatenbank zu registrieren. -/
   | pflichtig
-  /-- Die Anlage erzeugt keine Energie für die Eigenversorgung und speist alles ein: Abs 1 nennt sie nicht. -/
-  | keinEigenverbrauchKeineRegistrierung
+  /-- Die Anlage erzeugt keine Energie für die Eigenversorgung und speist alles ein: § 82 Abs 1 nennt sie nicht. Das heißt nicht, dass
+      sie nicht zu registrieren wäre: für ans öffentliche Netz angeschlossene Anlagen gilt § 81 Abs 2 EAG (nicht modelliert). -/
+  | nichtVonParagraph82Erfasst
   /-- Kleinsterzeugungsanlage nach Abs 2 Satz 2 (Strom, Engpassleistung unter 0,8 kW). -/
   | ausgenommenKleinsterzeugung
   /-- Notstromaggregat (Abs 2 Satz 2). -/
   | ausgenommenNotstrom
   deriving DecidableEq, Repr
 
-/-- § 82 Abs 1 und 2: Registrierungspflicht einer Anlage zur Erzeugung von Energie aus erneuerbaren Quellen. `eigenversorgung`: erzeugt
+/-- § 82 Abs 1 und 2: Registrierungspflicht einer Anlage zur Erzeugung von Energie aus erneuerbaren Quellen (nur der Teil nach § 82; die
+    allgemeine Registrierung ans Netz angeschlossener Anlagen nach § 81 Abs 2 ist nicht modelliert). `eigenversorgung`: erzeugt
     Energie für die Eigenversorgung; `vollEingespeist`: die erzeugte Energie wird vollständig in das öffentliche Netz eingespeist.
     `istStrom`: Anlage zur Erzeugung von Strom (die Ausnahme für Kleinsterzeugungsanlagen gilt nur für Strom). -/
 def registrierung (eigenversorgung vollEingespeist istStrom : Bool) (engpassW : Nat) (notstrom : Bool) : Registrierung :=
-  if !(eigenversorgung || !vollEingespeist) then .keinEigenverbrauchKeineRegistrierung
+  if !(eigenversorgung || !vollEingespeist) then .nichtVonParagraph82Erfasst
   else if notstrom then .ausgenommenNotstrom
   else if istStrom && decide (engpassW < 800) then .ausgenommenKleinsterzeugung
   else .pflichtig
@@ -197,7 +208,7 @@ theorem grenze_kleinsterzeugung_800w :
 /-- § 83 Abs 7: Wer eine Förderung nach dem 2. oder 3. Teil in Anspruch nimmt, darf die Nachweise nur für Kunden im Inland verwenden. -/
 def verwendungZulaessig (gefoerdert kundeImInland : Bool) : Bool := !gefoerdert || kundeImInland
 
-/-- Gefördert und Kunde im Ausland: nicht zulässig; ohne Förderung ist die Verwendung im Ausland von § 83 Abs 7 nicht erfasst. -/
+/-- Gefördert und Kunde im Ausland: nicht zulässig; ohne Förderung ist die Verwendung im Ausland von § 83 Abs 7 nicht erfasst. (ausgewiesen: entfaltet die Definition) -/
 theorem verwendung_gefoerdert (k : Bool) : verwendungZulaessig true k = k ∧ verwendungZulaessig false k = true := by
   cases k <;> decide
 
@@ -226,7 +237,7 @@ example : endeGueltigkeit ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ ∧ gueltigAm �
 
 /-- Registrierung: jeder Ausgang. -/
 example : registrierung true false true 5000 false = .pflichtig ∧
-    registrierung false true true 5000 false = .keinEigenverbrauchKeineRegistrierung ∧
+    registrierung false true true 5000 false = .nichtVonParagraph82Erfasst ∧
     registrierung false false true 5000 false = .pflichtig ∧
     registrierung true false true 700 false = .ausgenommenKleinsterzeugung ∧
     registrierung true false false 700 false = .pflichtig ∧

@@ -58,12 +58,12 @@ modelliert).
 * **Der Speicherzuschuss braucht mindestens 0,5 kWh je kW peak (`speicher_untergrenze`):** Eine 10-kW-peak-Anlage braucht mindestens
   5 kWh Speicher, damit der Speicher zuschussfähig ist, und zuschussfähig sind höchstens 50 kWh je Anlage
   (`speicher_hoechstens_50kwh`).
-* **Der Zuschuss ist nie mehr als 30 Prozent des Investitionsvolumens (`zuschuss_hoechstens_30_prozent`):** Gedeckelt ist der
+* **Im Modell ist der Zuschuss nie mehr als 30 Prozent des Investitionsvolumens (`zuschuss_hoechstens_30_prozent`):** Gedeckelt ist der
   Zuschuss nach Abs 7 auf 30 Prozent der unmittelbaren Investitionskosten ohne Grundstück; der Abschlag nach Abs 8 verringert ihn
-  weiter (`abschlag_mindert`).
+  weiter (`abschlag_mindert`). Der Zuschlag für innovative Photovoltaikanlagen nach Abs 12 (Zuschuss dann bis 45 Prozent) ist nicht modelliert.
 * **Die Reihenfolge von Deckel und Abschlag zählt (`reihenfolge_bedeutet_unterschied`, Lesart):** Wird zuerst auf 30 Prozent
   gedeckelt und dann der Abschlag von 25 Prozent abgezogen (so folgt es dem Aufbau des § 56: Abs 7 bestimmt die Höhe samt Deckel,
-  Abs 8 verringert „den Investitionszuschuss“), ergibt sich weniger als bei umgekehrter Reihenfolge (`abschlagVorDeckel_nie_kleiner`).
+  Abs 8 verringert „den Investitionszuschuss“), ergibt sich nie mehr, im Beispiel weniger als bei umgekehrter Reihenfolge (`abschlagVorDeckel_nie_kleiner`, `reihenfolge_bedeutet_unterschied`).
   Beispiel: Satzbetrag 10 000 Cent, Investition 20 000 Cent: Deckel 6 000, dann Abschlag 4 500 Cent; umgekehrt 6 000 Cent.
 * **Gesamtdauer der Frist zur Inbetriebnahme (`frist_wie_ausschreibung`):** Wie bei der Ausschreibung (§ 34 EAG, siehe
   `Ausschreibung.gesamtfrist_hoechstens_24_monate`) höchstens 24 Monate ab Abschluss des Fördervertrags.
@@ -169,7 +169,8 @@ def zuschussCent (satzbetragCent investitionCent : Nat) (f : Flaeche) : Nat :=
 def abschlagVorDeckel (satzbetragCent investitionCent : Nat) (f : Flaeche) : Nat :=
   min (satzbetragCent * (100 - abschlagProzent f) / 100) (3 * investitionCent / 10)
 
-/-- Der Zuschuss ist nie mehr als 30 Prozent der Investitionskosten (Abs 7). -/
+/-- Der Zuschuss ist im Modell nie mehr als 30 Prozent der Investitionskosten (Abs 7; der Zuschlag für innovative Photovoltaikanlagen nach
+    Abs 12 mit bis zu 45 Prozent ist nicht modelliert). -/
 theorem zuschuss_hoechstens_30_prozent (s i : Nat) (f : Flaeche) : 10 * zuschussCent s i f ≤ 3 * i := by
   unfold zuschussCent
   have hk : (100 - abschlagProzent f) ≤ 100 := by omega
@@ -253,7 +254,7 @@ theorem vorgereiht_total (a b : Antrag) (h : a ≠ b) : vorgereiht a b = true �
   omega
 
 /-- Ein Antrag mit einem Förderbedarf genau in Höhe des höchstzulässigen Fördersatzes wird nicht ausgeschieden (§ 56 Abs 6 Satz 5:
-    „übersteigt“). -/
+    „übersteigt“). (ausgewiesen: entfaltet die Definition) -/
 theorem gleich_hoechstsatz_nicht_ausgeschieden (h : Nat) (e : Nat) : ausgeschieden h ⟨h, e⟩ = false := by
   simp [ausgeschieden]
 
