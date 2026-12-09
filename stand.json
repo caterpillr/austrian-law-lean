@@ -367,6 +367,8 @@
       "dokumentnummer": "NOR12018626",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
@@ -385,6 +387,7 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
@@ -1416,7 +1419,9 @@
       "dokumentnummer": "NOR40237864",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
       ]
     },
     {
@@ -1433,7 +1438,10 @@
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -1444,7 +1452,10 @@
       "dokumentnummer": "NOR40237872",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -1454,9 +1465,15 @@
       "nummer": "12",
       "dokumentnummer": "NOR40279640",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "historisch": [
+        "NOR40237873"
       ]
     },
     {
@@ -1478,7 +1495,8 @@
       "dokumentnummer": "NOR40018129",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -1503,7 +1521,8 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -1516,7 +1535,8 @@
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/KSchG/Geltungsbereich.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
       ]
     },
     {
@@ -1603,7 +1623,9 @@
       "nummer": "28",
       "dokumentnummer": "NOR40237889",
       "dateien": [
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -1614,7 +1636,9 @@
       "dokumentnummer": "NOR40279642",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/VGG/Frist.lean"
       ]
     },
     {
@@ -19086,7 +19110,8 @@
       "nummer": "24",
       "dokumentnummer": "NOR40280807",
       "dateien": [
-        "AustrianLawLean/KFG/Lenkerauskunft.lean"
+        "AustrianLawLean/KFG/Lenkerauskunft.lean",
+        "AustrianLawLean/LFG/Strafen.lean"
       ],
       "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
     },
@@ -19806,7 +19831,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40237862",
       "dateien": [
-        "AustrianLawLean/KSchG/GemischterZweck.lean"
+        "AustrianLawLean/KSchG/GemischterZweck.lean",
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
       ],
       "notiz": "nur Abs 1 erwähnt (Verweis auf § 1 KSchG)"
     },
@@ -35115,6 +35141,762 @@
       "dateien": [
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12159870",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24f",
+      "dokumentnummer": "NOR40280129",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean",
+        "AustrianLawLean/LFG/Haftung.lean",
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24g",
+      "dokumentnummer": "NOR40236146",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24j",
+      "dokumentnummer": "NOR40280183",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean",
+        "AustrianLawLean/LFG/Gebiete.lean",
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean",
+        "AustrianLawLean/LFG/Registrierung.lean",
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ],
+      "bekannt": [
+        "NOR40280187"
+      ],
+      "notiz": "Abs 8 hat ab 31.3.2027 einen zweiten Satz (NOR40280187, BGBl. I Nr. 80/2026, § 173 Abs 49); beide Fassungen modelliert (LFG.Registrierung)"
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24k",
+      "dokumentnummer": "NOR40236150",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24l",
+      "dokumentnummer": "NOR40236151",
+      "dateien": [
+        "AustrianLawLean/LFG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "24m",
+      "dokumentnummer": "NOR40280184",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40078306",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40078307",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40078308",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40151639",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40078310",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40078311",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40078313",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40078319",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40236212",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40078324",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40280178",
+      "dateien": [
+        "AustrianLawLean/LFG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40280179",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean"
+      ]
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40280181",
+      "dateien": [
+        "AustrianLawLean/LFG/Gebiete.lean",
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean",
+        "AustrianLawLean/LFG/Registrierung.lean"
+      ],
+      "notiz": "nur Abs 49 und die Inkrafttretensdaten (1.10.2026, 31.3.2027) zitiert"
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40211423",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40268452",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40244713",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ]
+    },
+    {
+      "kurz": "LVR 2014",
+      "gesetzesnummer": "20008992",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40268453",
+      "dateien": [
+        "AustrianLawLean/LFG/Luftverkehrsregeln.lean"
+      ],
+      "notiz": "Z 7 verweist auf § 24f Abs 6 LFG, der seit 1.10.2026 aufgehoben ist (siehe offen)"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12063099",
+      "dateien": [
+        "AustrianLawLean/LFG/Strafen.lean"
+      ],
+      "notiz": "nur Abs 1 (Verfall) zitiert"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40279638",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ],
+      "notiz": "Abs 1 bis 3; ab 2026-10-01 (Abs 2 Z 5 mit „Reparierbarkeit“); Altfassung NOR40237867",
+      "historisch": [
+        "NOR40237867"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40237868",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ],
+      "notiz": "Aktualisierungspflicht"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40237870",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ],
+      "notiz": "Anwendungsbereich 2. Abschnitt"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40279641",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Abs 1a und 2 Satz 2 ab 2026-10-01; Altfassung NOR40237874",
+      "historisch": [
+        "NOR40237874"
+      ]
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40237875",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Preisminderung nach Wertverhältnis"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40237876",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "notiz": "Vertragsauflösung beim Warenkauf"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40237877",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ],
+      "notiz": "Anwendungsbereich 3. Abschnitt"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40237879",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Gewährleistungsfrist digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40237880",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Vermutung und Beweislast digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40237881",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Rechte aus der Gewährleistung digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40237883",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Preisminderung digitale Leistungen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40237885",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Pflichten des Unternehmers bei Vertragsauflösung"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40237887",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ],
+      "notiz": "Rückzahlung binnen 14 Tagen"
+    },
+    {
+      "kurz": "VGG",
+      "gesetzesnummer": "20011654",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40237888",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ],
+      "notiz": "Änderung der digitalen Leistung"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40237226",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean",
+        "AustrianLawLean/Fragen/Gewaehrleistung.lean"
+      ],
+      "notiz": "Vertragliche Garantien"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR40279534",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Reparaturverpflichtung des Herstellers; ab 2026-10-01; im PLAN als „Garantie“ genannt, es ist die Reparaturpflicht"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "9c",
+      "dokumentnummer": "NOR40279535",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ],
+      "notiz": "Reparaturverpflichtung des Bevollmächtigten, Importeurs und Vertreibers; ab 2026-10-01"
+    },
+    {
+      "kurz": "KSchG",
+      "gesetzesnummer": "10002462",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40280301",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ],
+      "notiz": "Abs 45: §§ 9b bis 9d ab 2026-10-01"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "933b",
+      "dokumentnummer": "NOR40237221",
+      "dateien": [
+        "AustrianLawLean/VGG/Rueckgriff.lean",
+        "AustrianLawLean/Faelle/Gewaehrleistung.lean"
+      ],
+      "notiz": "Rückgriff des Übergebers"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40138542",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Langtitel, Geltungsbereich (RL 2002/91/EG, 2010/31/EU, 2024/1275)"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40138530",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Ziele"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278043",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Geschäfte und Ausnahmen; ab 2026-07-01 mit Verlängerung des Bestandvertrags; Altfassung NOR40138531",
+      "historisch": [
+        "NOR40138531"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40278044",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Angaben in Inseraten; ab 2026-07-01 drei Kennzahlen; Altfassung NOR40138532",
+      "historisch": [
+        "NOR40138532"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278045",
+      "dateien": [
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Vorlage und Aushändigung; ab 2026-07-01; Altfassung NOR40138533",
+      "historisch": [
+        "NOR40138533"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40138534",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Ausnahmen für bestimmte Gebäude"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40138535",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Folge unterlassener Vorlage"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40138536",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Abweichung der Kennzahlen"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40138537",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Kostenersatz; Abreden"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278046",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Verwaltungsübertretungen; ab 2026-07-01; Altfassung NOR40138538",
+      "historisch": [
+        "NOR40138538"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40138539",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean"
+      ],
+      "notiz": "Verweisungen, Übergangsbestimmungen"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40278049",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean",
+        "AustrianLawLean/EAVG/Anzeige.lean",
+        "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Stichtag 2026-07-01 für Anzeige und Geschäfte"
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40278047",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Inkrafttreten; Altfassung NOR40138540",
+      "historisch": [
+        "NOR40138540"
+      ]
+    },
+    {
+      "kurz": "EAVG 2012",
+      "gesetzesnummer": "20007799",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40278048",
+      "dateien": [
+        "AustrianLawLean/EAVG/Uebergang.lean"
+      ],
+      "notiz": "Vollziehung; Altfassung NOR40138541",
+      "historisch": [
+        "NOR40138541"
+      ]
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40260603",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean"
+      ],
+      "notiz": "Inkrafttreten 2024-02-29"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260597",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Ziel und Anwendungsbereich"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260598",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Fernwaerme.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Begriffe Z 1 bis 14"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40260599",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Verbot.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Verbot fossiler Energieträger bei Neubau; Abs 2 Ausnahmen"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260600",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean",
+        "AustrianLawLean/Faelle/Energieausweis.lean"
+      ],
+      "notiz": "Übergangs- und Sonderfälle"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40260601",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Weitere Ausnahmen"
+    },
+    {
+      "kurz": "EWG",
+      "gesetzesnummer": "20012541",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40260602",
+      "dateien": [
+        "AustrianLawLean/EWG/Begriffe.lean",
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "Anwendungszeitpunkt"
     }
   ],
   "judikatur": [
@@ -35322,7 +36104,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
-        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
+        "AustrianLawLean/Pruefungen/OnlineShopAGB.lean",
+        "AustrianLawLean/VGG/Zwingend.lean"
       ],
       "gesichtet": []
     },
@@ -41442,6 +42225,172 @@
       "dateien": [
         "AustrianLawLean/UmwG/Umwandlung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LFG §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LFG §164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LFG/Versicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Mangel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Frist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Behelfe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VGG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Digital.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KSchG §9a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Garantie.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §933b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VGG/Rueckgriff.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anwendung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Anzeige.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Vorlage.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Rechtsfolge.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAVG 2012 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean"
+      ],
+      "notiz": "keine Treffer im RIS (Justiz und VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EWG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EWG/Verbot.lean"
+      ],
+      "notiz": "keine Treffer (auch nicht VwGH)"
     }
   ],
   "abdeckung": [
