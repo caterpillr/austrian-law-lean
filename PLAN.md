@@ -924,6 +924,47 @@ rund 250 neue Bestimmungen und etwa ebenso viele Fragen und Fälle. **Zurückges
 offenen Rechtsfragen aus Ring 11, #118), bis Harald sie wieder freigibt. Eine erste Tranche AP 131 bis AP 135
 wäre ein sinnvolles Stück, wenn der Tokenvorrat knapp bleibt.
 
+### Ring 13 — Verbraucher, Energie und Gebäude, Parteien, Arzneimittel, Vollzug (Entwurf, seit 9. 12. 2026)
+
+Stand: **Entwurf.** Haralds Auftrag vom 9. 12. 2026: nach Ring 12 den nächsten Ring planen und ebenso abarbeiten. Lücken-Check am
+9. 12. 2026: Es fehlen als Gesetzesmodul unter anderem VGG, EAVG, EWG, EAG, PartG, AMG, ApothekenG, StVG, GelverkG, KflG,
+B-KUVG, RAO, NO, WTBG, NISG, E-GovG (`PRG` und Pauschalreise sind vorhanden). Die Recherche ist seit 9. 12. 2026 wieder freigegeben
+(Harald: der Ring „ruhig länger“); AGENTS.md 4.7 (Websuche zuerst, keine privaten Daten) bleibt. Pipeline und Regeln wie Ring 12
+(`ring12-gemeinsam.txt`-Auftrag: Rechenregel, Fassung, Fragen, Fall, Review). Drei Pakete parallel, danach je ein Review.
+
+- **AP 147 — Quelle A: RIS-Abgleich:** `python3 tools/ris.py stand` meldete am 9. 12. 2026 120 offene Punkte (neue oder geänderte
+  Fassungen und Rechtsprechung seit 7. 12. 2026). Abarbeiten wie AP 106 bis 110: Änderungstests in `Aenderungen.lean`, betroffene
+  Module nachziehen, `stand.json` speichern; die Aufwertungsverordnung 2027 prüfen (#114).
+- **AP 148 — Issues zu offenen Rechtsfragen (Sammelpaket):** Aus den Reviews von AP 128b, 129a, 132 bis 140 die echten Rechtsfragen
+  (nicht Lesarten der Modellierung) als Issues anlegen: je Frage zuerst Websuche nach AGENTS.md 4.7, dann Issue ohne private Daten,
+  mit Fundstelle und Modul. Danach die Liste in PLAN und `reviews/` verweisen lassen (Issue-Nummern eintragen).
+- **AP 149 — Verbrauchergewährleistung und Garantie (VGG, KSchG):** Gewährleistungsfrist (zwei Jahre, Beweislastumkehr ein Jahr),
+  Verbesserung oder Austausch, Preisminderung und Wandlung, Garantie, Updatepflicht bei digitalen Produkten; Anschluss `KSchG/`,
+  `FAGG/`, `ABGB/` (Gewährleistung).
+- **AP 150 — Gebäude und Energie I (EAVG 2012, Erneuerbare-Wärme-Gesetz EWG, HeizKG vorhanden):** Pflicht zum Energieausweis bei
+  Verkauf und Vermietung, Gültigkeit zehn Jahre, Kennzahlen und Strafen, Verbot fossiler Heizungen im Neubau; Anschluss `HeizKG/`,
+  `MRG/`, `WEG/`, `MaklerG/`.
+- **AP 151 — Gebäude und Energie II (Erneuerbaren-Ausbau-Gesetz EAG):** Energiegemeinschaften, Marktprämie und Einspeisetarife
+  (Zahlen nur aus Verordnungen im Wortlaut), Netzzugang; Anschluss `ElWG/`, `UStG/` (Photovoltaik), `EStG/`.
+- **AP 152 — Parteien und Politikfinanzierung (PartG 2012, Unvereinbarkeits- und Bezügebegrenzungsrecht):** Spendengrenzen,
+  Wahlkampfkostenobergrenze, Parteienförderung als Rechenregel mit Fassung, Rechenschaftsbericht, Strafen; Anschluss `NRWO/`,
+  `BVG/`.
+- **AP 153 — Arzneimittel und Apotheken (AMG, ApothekenG, Rezeptpflicht):** Rezeptpflicht, Abgabe, Apothekenbetriebsberechtigung
+  (Entfernung, Bedarfsprüfung), Rezeptgebühr (ASVG vorhanden); Anschluss `SMG/`, `ÄrzteG/`.
+- **AP 154 — Strafvollzug (StVG, BewHG):** Strafvollzug und bedingte Entlassung (Fristen: zwei Drittel, Hälfte), Haft- und Vollzugsformen,
+  Fußfessel; Anschluss `StGB/`, `StPO/`, `TilgG/`, `JGG/`.
+- **AP 155 — Gelegenheitsverkehr (GelverkG, KflG):** Taxi, Mietwagen und Fahrdienste (Berufszugang, Tarife nach Landesverordnung als
+  Tabelle), Kraftfahrlinien; Anschluss `GewO/`, `KFG/`, `VStG/`.
+- **AP 156 — Sozialversicherung der Beamten und Notare (B-KUVG, NVG):** Leistungsrecht, Selbstbehalte, Beiträge als Rechenregel;
+  Anschluss `ASVG/`, `GSVG/`, `BDG/`, `PG1965/`.
+- **AP 157 — Rechtsberufe (RAO, NO, WTBG):** Berufspflichten, Verschwiegenheit, Honorarrecht, Haftpflichtversicherung (Mindestsummen).
+- **AP 158 — Digitales Recht (NISG, E-GovG, KoPl-G):** Netz- und Informationssicherheit (Meldefristen), elektronische Identität (ID
+  Austria), Beschwerdestelle; Anschluss `DSG/`, `ECG/`, `TKG/`.
+- **AP 159 — Abschluss Ring 13:** Fälle und Fragen quer, Zahlen und Karte (`tools/umfang_karte.py`), Befunde; Bericht v1.3 nur auf
+  Haralds Wunsch.
+
+Reihenfolge: AP 147 und AP 148 zuerst (pflegen das Vorhandene, billig), dann nach Alltagsnähe 149, 150, 151, 153, 152, 155, 154, 156, 157, 158.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
