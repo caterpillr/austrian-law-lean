@@ -72,6 +72,17 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
 * **OGH RS0058444:** „Die Frage, ob der Unfall unmittelbar durch eine außergewöhnliche
   Betriebsgefahr ausgelöst wurde, kann immer nur an Hand der Umstände des einzelnen Falles gelöst
   werden.“ Daher ist sie im Modell ein Parameter.
+* **OGH 7 Ob 132/18i** vom 31. 10. 2018, RS0132380 (JJR_20181031_OGH0002_0070OB00132_18I0000_001,
+  ECLI:AT:OGH0002:2018:0070OB00132.18I.1031.000; Entscheidung JJT_20181031_OGH0002_0070OB00132_18I0000_000),
+  **zur CMR, nicht zum EKHG** (Analogie): „Bei Schadensteilung gemäß Art 17 Abs 5 CMR wird nicht die
+  Haftungshöchstsumme geteilt, sondern geprüft, ob der Haftungsanteil des Frachtführers bei Verlust oder
+  Beschädigung die Haftungshöchstgrenzen des Art 23 Abs 3 bzw Art 25 Abs 2 CMR überschreitet.“ Im Text:
+  „Erst anschließend wird dann geprüft, ob der so berechnete Haftungsanteil des Frachtführers […] die
+  Haftungshöchstgrenzen […] überschreitet.“ Das entspricht der Reihenfolge von `ersatzKapital`; ob sie
+  auf § 15 EKHG übertragbar ist, hat der OGH dort nicht gesagt.
+* **OGH 8 Ob 13/77** vom 16. 2. 1977 (RS0038808, JJT_19770216_OGH0002_0080OB00013_7700000_000): Bei
+  Schadensteilung 1 : 2 (§ 7 Abs 1 EKHG) fügte der OGH dem Feststellungsausspruch die Haftung „im Rahmen
+  der Haftungshöchstbeträge des EKHG“ hinzu. Die Entscheidung nennt keine Rechenreihenfolge.
 * **OGH RS0109832** (Auszug): „bei Ansprüchen nach dem EKHG muss der Geschädigte nachweisen, dass die
   Schädigung beim Betrieb des Fahrzeuges erfolgte.“
 
@@ -99,8 +110,18 @@ Abgefragt: `ris.py judikatur "EKHG §9" --gericht Justiz` (OGH, 191 Treffer).
 Ereignis unabwendbar ist, Sorgfalt beachtet wurde und eine außergewöhnliche Betriebsgefahr
 vorliegt, sind Parameter (unbestimmte Begriffe, Einzelfall, RS0058444). (3) Für die Höhe wird zuerst
 das Mitverschulden berücksichtigt und dann der Höchstbetrag angewendet (`ersatzKapital`); die
-Reihenfolge ist im Gesetz nicht geregelt (**Annahme, offen**, kein Rechtsprechungsbeleg gefunden;
-GitHub-Issue-Entwurf in `paket/tmp-review-ap26-ap27/issues.md`). (4) Die Verringerung nach § 15 Abs 3 und
+Reihenfolge ist im Gesetz nicht geregelt (**Annahme, offen**; kein OGH-Beleg zu § 15 EKHG gefunden).
+Issue #12, teilweise: Der OGH hat die Reihenfolge für das EKHG nicht ausdrücklich entschieden. Für die
+Parallele CMR Art 17 Abs 5 und Art 23 Abs 3 hat er sie entschieden: erst Schadensteilung, dann
+Höchstgrenze (OGH 7 Ob 132/18i, RS0132380, siehe unten; **Analogie**, nicht EKHG). Die Praxis der
+Feststellungsurteile zum EKHG (Quote, „im Rahmen der Haftungshöchstbeträge“) ist damit vereinbar, sie
+entscheidet die Frage aber nicht. Abgefragt (Issue #12, Stand 9. 12. 2026): OGD-API Justiz, Volltext
+„Haftungshöchstbetrag Mitverschulden“, „Höchstbetrag Verschuldensteilung EKHG“, „Haftungshöchstgrenze
+Verschuldensteilung“, „Quotenvorrecht EKHG“ und Verwandtes (rund 25 Treffer, die einschlägigen gelesen:
+2 Ob 23/91, 8 Ob 13/77, 2 Ob 35/09z, 2 Ob 69/84, 2 Ob 150/00y, 2 Ob 97/07i, 8 Ob 50/87, 2 Ob 260/04f);
+Luftfahrtgesetz §§ 148 bis 153 (Höchstbeträge, § 152 Abs 2 Verhältniskürzung bei mehreren Geschädigten,
+keine Regel zur Reihenfolge mit Mitverschulden); Materialien zur EKHG-Novelle 2022 (Anhebung der
+Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die Verringerung nach § 15 Abs 3 und
 § 16 Abs 2 rundet jeden Ersatz ab.
 
 ## Nicht modelliert
@@ -397,6 +418,16 @@ example :
     ersatzKapital 500000000 (some (0, 1)) = 213000000 ∧
     ersatzKapital 500000000 (some (1, 2)) = 213000000 ∧
     ersatzKapital 500000000 (some (3, 4)) = 125000000 := by
+  decide
+
+/-- Issue #12: Die Reihenfolge ändert das Ergebnis. Bei 5 000 000 Euro Schaden und einem Viertel
+    Eigenverschulden (Ersatz drei Viertel) gibt „erst Mitverschulden, dann Höchstbetrag“ (Modell,
+    Analogie CMR, OGH 7 Ob 132/18i) 2 130 000 Euro; „erst Höchstbetrag, dann Mitverschulden“ gäbe nur
+    1 597 500 Euro. Liegt der Schaden unter dem Höchstbetrag, stimmen beide überein. -/
+example :
+    kapitalBegrenzt (ersatz 500000000 (some (1, 4))) = 213000000 ∧
+    ersatz (kapitalBegrenzt 500000000) (some (1, 4)) = 159750000 ∧
+    kapitalBegrenzt (ersatz 100000000 (some (1, 4))) = ersatz (kapitalBegrenzt 100000000) (some (1, 4)) := by
   decide
 
 end AustrianLawLean.EKHG.Haftung
