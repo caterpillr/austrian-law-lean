@@ -61,8 +61,9 @@ als Art 26 Abs 1 B-VG, beantwortet der Wortlaut des Art 95 Abs 2 B-VG („nicht 
   dann „nicht im Verfassungstext“ (`Wahlrechtsurteil.nichtImVerfassungstext`) und rät nicht.
 * **Art 95 Abs 2 B-VG begrenzt die Länder nach oben (`aktiv_hoechstens_16`, `passiv_hoechstens_18`):** Kein Land darf das aktive
   Wahlalter über 16 und das passive über 18 anheben. Die Tabelle erfüllt das (`tabelle_erfuellt_art_95`). Die zweite Hälfte des Absatzes
-  („nicht weiter ziehen als die bundesgesetzlichen Bestimmungen“) betrifft das Wahlalter der Nationalrats-Wahlordnung für die
-  Wählbarkeit und ist nicht modelliert (die NRWO ist hier nur zum Wahlrecht und zu Art 26 B-VG gelesen).
+  („nicht weiter ziehen als die bundesgesetzlichen Bestimmungen“) betrifft die Wählbarkeit nach der Nationalrats-Wahlordnung: § 41 Abs 1 NRWO
+  verlangt ebenfalls 18 Jahre am Tag der Wahl, das Alter ist also in beiden Hälften dasselbe; die übrigen Bedingungen der Wählbarkeit (Ausschluss nach
+  Verurteilung, Staatsbürgerschaft) sind nicht modelliert.
 * **Wer nach Art 26 B-VG nationalratswahlberechtigt ist, ist es auch bei jedem Landtag, wo das Wahlalter im Verfassungstext steht
   (`nationalrat_dann_landtag`):** Das folgt aus der Obergrenze 16 und der Monotonie der Geburtstage.
 * **Zählung des Alters:** Alle Landesverfassungen sagen „am Wahltag“ beziehungsweise „spätestens am Tag der Wahl“ vollendet. Das Modell

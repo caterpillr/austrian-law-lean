@@ -66,7 +66,8 @@ Wortlaut der Quoren (ausgewählt; die Zahl in Klammern ist die Zahl, die das Mod
   Art 35 Abs 3: „In der Volksabstimmung entscheidet die Mehrheit der abgegebenen Stimmen.“ Die Steiermark sagt in Art 72 Abs 7 nur:
   „Gesetzesbeschlüsse, die durch die Volksabstimmung abgelehnt wurden, dürfen nicht kundgemacht werden.“ ohne zu sagen, wann ein
   Gesetzesbeschluss abgelehnt ist.
-* **Volksbefragung:** Niederösterreich Art 47a Abs 2: „[…] wenn sie 1. von mindestens 25.000 der zum Landtag wahlberechtigten
+* **Volksbefragung:** Niederösterreich Art 47a Abs 1: „[…] kann die Landesregierung über Gegenstände ihres Wirkungsbereiches eine Volksbefragung
+  abhalten.“ Abs 2: „[…] wenn sie 1. von mindestens 25.000 der zum Landtag wahlberechtigten
   Landesbürger oder 2. von mindestens 50 Gemeinden des Landes Niederösterreich oder 3. vom Landtag […] verlangt wird.“ Steiermark Art 74
   Abs 2: „[…] 1. von mindestens 17.000 der für die Wahl zum Landtag Stimmberechtigten, 2. vom Landtag, 3. von mindestens einem Drittel
   der Mitglieder des Landtages, 4. von der Landesregierung, 5. von mindestens 50 der Gemeinden […].“ Kärnten Art 43 Abs 2: „[…] 1. der
@@ -75,7 +76,8 @@ Wortlaut der Quoren (ausgewählt; die Zahl in Klammern ist die Zahl, die das Mod
   Wahlberechtigte oder wenigstens 40 Gemeinden […] dies verlangen.“ Vorarlberg Art 58 Abs 2: „[…] a) von wenigstens 5.000
   Stimmberechtigten oder b) von wenigstens zehn Gemeinden […] verlangt oder c) vom Landtag oder d) von der Landesregierung
   beschlossen wird.“ Burgenland Art 67 Abs 2: „[…] wenn dies mindestens 6 000 zum Landtag wahlberechtigte Bürgerinnen und Bürger
-  verlangen.“ Salzburg Art 29 Abs 3: „Eine Volksbefragung nach Art. 5 ist auch durchzuführen, wenn es wenigstens ein Drittel der
+  verlangen.“ (Abs 1: „Die Landesregierung kann […] eine Volksbefragung anordnen.“ Ebenso Kärnten Art 43 Abs 1: „kann die Landesregierung eine Volksbefragung anordnen“; Tirol Art 60
+  Abs 1: „Die Landesregierung kann […] eine Volksbefragung im gesamten Landesgebiet durchführen.“) Salzburg Art 29 Abs 3: „Eine Volksbefragung nach Art. 5 ist auch durchzuführen, wenn es wenigstens ein Drittel der
   Mitglieder des Landtages verlangt.“
 * **Weitere Wege zur Volksabstimmung:** Niederösterreich Art 27 Abs 1: „[…] wenn dies von 1. der Mehrheit der Mitglieder des Landtages
   oder 2. mindestens 25.000 der zum Landtag wahlberechtigten Landesbürger oder 3. mindestens 50 Gemeinden […] innerhalb von sechs Wochen
@@ -116,20 +118,28 @@ Quoren der Landesverfassungen gelesen, daher keine zitiert.
   keine Regel im Verfassungstext.
 * **Wien und Tirol im Grenzfall:** Bei genau der Hälfte Beteiligung kann ein Gesetzesbeschluss in Wien abgelehnt werden, in Tirol nicht
   (`wien_tirol_grenzfall`). Das ist der Unterschied zwischen „wenigstens der Hälfte“ und „mehr als 50 v.H.“.
-* **Das Verlangen der Volksabstimmung ist fast überall an eine Frist gebunden:** sechs Wochen (Niederösterreich, Steiermark, Tirol), acht
-  Wochen (Vorarlberg). Das Modell prüft das Quorum, nicht die Frist (`verlangensfrist`).
+* **Wo ein Verlangen der Volksabstimmung möglich ist, ist es in vier von sechs Ländern befristet:** sechs Wochen (Niederösterreich, Steiermark, Tirol),
+  acht Wochen (Vorarlberg). Das Burgenland (12 000 Stimmberechtigte) und Salzburg (Mehrheit der Mitglieder des Landtages) nennen keine Frist; Kärnten,
+  Oberösterreich und Wien kennen nur den Beschluss des Landtages. Das Modell prüft das Quorum, nicht die Frist (`verlangensfrist`).
 
 **Annahmen:** (1) `Lage.wahlberechtigte` ist die Zahl, die der Verfassungstext des Landes als Bezugsgröße nennt (Wien und Oberösterreich:
 bei der letzten Landtagswahl; Niederösterreich: aktuell Wahlberechtigte); wie sie festgestellt wird, ist nicht modelliert. (2) Bei einer
 Mehrheitsabstimmung ohne Antwort für den Gleichstand liefert das Modell `gleichstandNichtGeregelt`; die Landesverfassung sagt dazu nichts.
-(3) „Mehrheit der Mitglieder des Landtages“ ist mehr als die Hälfte der Mitglieder.
+(3) „Mehrheit der Mitglieder des Landtages“ ist mehr als die Hälfte der Mitglieder. (4) „Mehrheit der abgegebenen Stimmen“ (Burgenland Art 33 Abs 1, Vorarlberg
+Art 35 Abs 3) und „Mehrheit der Abstimmenden“ (Wien § 131c Abs 3), jeweils ohne „gültigen“, zählt nur gültige Stimmen (`Ergebnis.dafuer`, `Ergebnis.dagegen`); ob ungültige Stimmen „abgegeben“ sind, sagt der Text nicht. (5) Die
+Landesregierung als Weg zur Volksbefragung steht in `volksbefragung` überall, wo der Text sie nennt (Burgenland, Kärnten, Niederösterreich, Steiermark, Tirol, Vorarlberg); in
+Oberösterreich, Salzburg und Wien nennt der Verfassungstext die Landesregierung als Weg zur Volksbefragung nicht (Volltextsuche nach „Befragung“ in den Verfassungstexten
+dieser drei Länder, Review AP 160 a).
 
 ## Nicht modelliert
 
 * Die Zulässigkeit (Gesetzentwurfsform, Ausschlüsse nach Gegenstand, Wartefristen nach Inkrafttreten, Dringlicherklärung), die Fristen für
   das Verlangen und für die zweite Stufe, der Einleitungsantrag im Burgenland (2 000), die Landesgesetze zu den Volksrechten und die
   Volksrechtegesetze, Volksbegehren in den Gemeinden (Wien § 112a Abs 3 WStV), die Teilvolksbefragung in Tirol (25 % in einem Landesteil),
-  Volksabstimmungen über Verfassungsgesetze als Pflicht (Vorarlberg Art 35 Abs 2), Teilnahme von Auslandsösterreichern und Unionsbürgern.
+  Volksabstimmungen über Verfassungsgesetze als Pflicht (Vorarlberg Art 35 Abs 2; Salzburg Art 23 Abs 2: Gesamtänderung der Landesverfassung immer,
+  Teiländerung auf Verlangen eines Drittels der Mitglieder des Landtages, ein weiterer Weg zur Volksabstimmung nur für Verfassungsänderungen), die
+  Gemeindeinitiative und das Initiativrecht in der Steiermark (Art 71, 73 Stmk. L-VG: Initiativen an die Landesregierung oder den Landtag, keine
+  Volksbegehren), Teilnahme von Auslandsösterreichern und Unionsbürgern.
 * Die Zahl der Wahlberechtigten selbst (Wählerevidenz); Wahlberechtigte sind hier ein Zahleneingabewert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -158,7 +168,7 @@ inductive Weg where
   | landtagsmehrheit
   /-- Ein Bruchteil `zaehler/nenner` der Mitglieder des Landtages (zum Beispiel ein Drittel). -/
   | landtagsbruchteil (zaehler nenner : Nat)
-  /-- Die Landesregierung beschließt. -/
+  /-- Die Landesregierung beschließt (ordnet an, führt durch), ohne dass jemand es verlangt. -/
   | landesregierung
   deriving DecidableEq, Repr
 
@@ -242,15 +252,17 @@ def volksabstimmung : Land → Zelle (List Weg)
   | .vorarlberg => zelle (some [.personen 10000, .gemeinden 10 false, .landtagsmehrheit, .landtag]) "Art 35 Abs 1 Vlbg. LV" "LVB40000019" 1999 2 26
   | .wien => zelle (some [.landtag]) "§ 131c Abs 1 WStV" "LWI40005780" 2014 1 1
 
-/-- Wege zur Volksbefragung auf Landesebene. Oberösterreich (nur als zweite Stufe) und Wien (nur Gemeinde, § 112a Abs 3 WStV): `none`. -/
+/-- Wege zur Volksbefragung auf Landesebene (die Landesregierung zählt als Weg, wo der Text sie ausdrücklich nennt: Burgenland Art 67 Abs 1 und
+    Kärnten Art 43 Abs 1 „kann […] anordnen“, Niederösterreich Art 47a Abs 1 „kann […] abhalten“, Tirol Art 60 Abs 1 „kann […] durchführen“, Vorarlberg Art 58 Abs 2 lit d und Steiermark Art 74 Abs 2 Z 4
+    „beschlossen“). Oberösterreich (nur als zweite Stufe) und Wien (nur Gemeinde, § 112a Abs 3 WStV): `none`. -/
 def volksbefragung : Land → Zelle (List Weg)
-  | .burgenland => zelle (some [.personen 6000]) "Art 67 Abs 2 Bgld. L-VG" "LBG40005506" 2005 7 26
-  | .kaernten => zelle (some [.landtag, .landtagsbruchteil 1 3, .personen 7500]) "Art 43 Abs 2 K-LVG" "LKT40011479" 2017 6 30
-  | .niederoesterreich => zelle (some [.personen 25000, .gemeinden 50 false, .landtag]) "Art 47a Abs 2 NÖ LV 1979" "LNO40029424" 2018 8 1
+  | .burgenland => zelle (some [.personen 6000, .landesregierung]) "Art 67 Abs 1, 2 Bgld. L-VG" "LBG40005506" 2005 7 26
+  | .kaernten => zelle (some [.landtag, .landtagsbruchteil 1 3, .personen 7500, .landesregierung]) "Art 43 Abs 1, 2 K-LVG" "LKT40011479" 2017 6 30
+  | .niederoesterreich => zelle (some [.personen 25000, .gemeinden 50 false, .landtag, .landesregierung]) "Art 47a Abs 1, 2 NÖ LV 1979" "LNO40029424" 2018 8 1
   | .oberoesterreich => zelle none "Art 59 Abs 5, 6 Oö. L-VG (nur als zweite Stufe)" "LOO40016970" 2015 10 23
   | .salzburg => zelle (some [.landtagsbruchteil 1 3]) "Art 29 Abs 3 Sbg. L-VG 1999 (Näheres Landesgesetz, Art 5 Abs 1)" "LSB12014080" 1999 4 27
   | .steiermark => zelle (some [.personen 17000, .landtag, .landtagsbruchteil 1 3, .landesregierung, .gemeinden 50 false]) "Art 74 Abs 2 Stmk. L-VG 2010" "LST40017343" 2015 1 1
-  | .tirol => zelle (some [.landtag, .personen 7500, .gemeinden 40 false]) "Art 60 Abs 2 Tiroler Landesordnung 1989" "LTI40052229" 2025 5 10
+  | .tirol => zelle (some [.landtag, .personen 7500, .gemeinden 40 false, .landesregierung]) "Art 60 Abs 1, 2 Tiroler Landesordnung 1989" "LTI40052229" 2025 5 10
   | .vorarlberg => zelle (some [.personen 5000, .gemeinden 10 false, .landtag, .landesregierung]) "Art 58 Abs 2 Vlbg. LV" "LVB40000066" 2009 6 26
   | .wien => zelle none "Landesebene nicht in der WStV (§ 112a Abs 3 gilt für die Gemeinde)" "LWI40005741" 2014 1 1
 
@@ -280,7 +292,8 @@ def begehrenBrauchtAbstimmung : Land → Zelle Bool
   | .vorarlberg => zelle (some false) "Art 33 Vlbg. LV" "LVB40000059" 2012 1 20
   | .wien => zelle (some false) "§ 131b WStV" "LWI40005779" 2014 1 1
 
-/-- Prüfung des Verlangens eines Volksbegehrens. -/
+/-- Prüfung des Verlangens eines Volksbegehrens (nur das Quorum; in Salzburg braucht das Volksbegehren zusätzlich eine angenommene Volksabstimmung,
+    bevor es dem Landtag vorgelegt wird, `begehrenBrauchtAbstimmung`). -/
 def volksbegehrenUrteil (l : Land) (s : Lage) : Verlangensurteil := pruefe (volksbegehren l) s
 
 /-- Prüfung des Verlangens einer Volksabstimmung. -/
@@ -357,7 +370,8 @@ structure Ergebnis where
 
 /-- Wie der Verfassungstext das Ergebnis bestimmt. -/
 inductive Abstimmungsregel where
-  /-- Die Mehrheit der abgegebenen gültigen Stimmen entscheidet (Kärnten, Niederösterreich, Oberösterreich, Salzburg, Vorarlberg). -/
+  /-- Die Mehrheit der abgegebenen (gültigen) Stimmen entscheidet (Kärnten, Niederösterreich, Oberösterreich, Salzburg: „gültigen“; Vorarlberg sagt nur „abgegebenen
+      Stimmen“, das Modell zählt auch dort die gültigen: Annahme 4). -/
   | mehrheitEntscheidet
   /-- Der Gesetzesbeschluss ist nur angenommen, wenn die Mehrheit dafür stimmt (Burgenland). -/
   | zustimmungNoetig

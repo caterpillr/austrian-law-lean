@@ -74,7 +74,11 @@ Keine Entscheidung zu den Auflösungsregeln abgefragt oder zitiert; die Auflösu
   Tag der Auflösung“ und „längstens binnen zehn Wochen ab dem Tag der Ausschreibung“. Das Modell rechnet die letzte Frist im Sinn des
   § 902 Abs 2 ABGB (die Frist endet an dem Tag, der dem Ereignistag nach Benennung oder Zahl entspricht, bei Monaten mit Klemmregel):
   Ausschreibung spätestens 21 Tage, Wahl spätestens vier Monate (Niederösterreich, Vorarlberg) oder 70 Tage (Steiermark) nach dem
-  Bezugstag. Das ist eine Lesart und ausgewiesen: Ob § 902 ABGB für Fristen der Landesverfassung gilt, sagt der Text nicht.
+  Bezugstag. Das ist eine Lesart und ausgewiesen: Ob § 902 ABGB für Fristen der Landesverfassung gilt, sagt der Text nicht. Zweifel bei „ab dem Tag der
+  Auflösung“ und „ab dem Tag der Ausschreibung“: Das Modell rechnet den Bezugstag nicht mit (die Frist endet am Tag gleicher Benennung, zum Beispiel
+  31. 1. plus vier Monate gleich 31. 5.); wird der Bezugstag eingerechnet (vergleiche VwGH 95/08/0240 zu Fristen bei Dauerzuständen, siehe `Grundlagen.Lebensalter`; ob das für
+  Fristen der Landesverfassung gilt, ist offen), endet die Frist einen Tag früher (30. 5.). Das Modell nennt eine Wahl am letzten Tag nach der
+  längeren Lesart `gewahrt`.
 
 **Annahmen:** Der „Tag der Auflösung“ ist ein Eingabewert (der Tag, an dem die Auflösung wirksam wird); wann das ist (Beschluss, Kundmachung des
 Gesetzes im Burgenland und in Oberösterreich), ist nicht modelliert. Der „Tag der Einbringung“ und der „Tag des Einlangens“ des Antrages
@@ -279,7 +283,9 @@ def ausschreibungUrteil (l : Land) (g : Grund) (aufloesung ausschreibung : Datum
   | some w => if Datum.le ausschreibung (Datum.plusTage aufloesung (7 * w)) then .gewahrt else .verfehlt
 
 /-- Frist für den Wahltag: Bei Frist ab Auflösung wird ab `aufloesung` gerechnet, bei Frist ab Ausschreibung ab `ausschreibung`
-    (Monate mit Klemmregel, Wochen als 7 Tage; Lesart nach § 902 Abs 2 ABGB). -/
+    (Monate mit Klemmregel, Wochen als 7 Tage; Lesart nach § 902 Abs 2 ABGB, der Bezugstag zählt nicht mit; siehe Kopf). Niederösterreich: Die Obergrenze
+    „spätestens jedoch am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode“ (Art 10 Abs 2) ist nicht modelliert, `gewahrt` heißt dort nur
+    „innerhalb der vier Monate“. -/
 def wahltagUrteil (l : Land) (aufloesung ausschreibung wahltag : Datum) : Fristurteil :=
   match (regel l).wert with
   | none => .nichtImVerfassungstext

@@ -1,11 +1,12 @@
 import AustrianLawLean.Landesverfassung.Organe
+import AustrianLawLean.Landesverfassung.Wahlrecht
 
 /-!
 # Wien: Gemeinderat als Landtag, Bürgermeister als Landeshauptmann, Untersuchungsantrag (Art 108 B-VG, §§ 8, 13, 113, 114, 129c WStV)
 
 Fassung: RIS, Landesrecht Wien in der geltenden Fassung am 9. Dezember 2026, CC BY 4.0. Wiener Stadtverfassung (WStV, Gesetzesnummer
 20000308): § 8 `LWI40016234`, § 13 `LWI40005607`, § 59a `LWI40014967`, § 113 `LWI40005749`, § 114 `LWI40005750`, § 129c
-`LWI40014972`, § 132 `LWI40005781`. Art 108 B-VG `NOR40045817` (nur verwiesen, der Wortlaut steht in `Organe`).
+`LWI40014972`, § 129d `LWI40014973`, § 132 `LWI40005781`. Art 108 B-VG `NOR40045817` (nur verwiesen, der Wortlaut steht in `Organe`).
 
 * **§ 8 WStV:** „Zur Besorgung der Aufgaben der Gemeinde sind als Organe berufen: 1. Der Gemeinderat, 2. der Stadtsenat, 3. der
   Bürgermeister, 4. die amtsführenden Stadträte, 5. die Gemeinderatsausschüsse, 6. die Kommissionen des Gemeinderates, 7. die
@@ -28,6 +29,10 @@ Fassung: RIS, Landesrecht Wien in der geltenden Fassung am 9. Dezember 2026, CC 
 * **§ 129c Abs 3 Satz 1 WStV:** „Sobald ein Antrag gemäß Abs. 2 eingebracht wurde bzw. ein Untersuchungsausschuss eingesetzt und die
   Behandlung seines Berichtes durch den Landtag noch nicht beendet ist, ist ein Antrag auf Einsetzung weiterer Untersuchungsausschüsse
   unzulässig.“
+* **§ 129d Abs 1 Satz 1, 2 und 6 WStV:** „Über die Zulässigkeit eines Antrages auf Einsetzung eines Untersuchungsausschusses entscheidet der Präsident des
+  Landtages. Kommt der Präsident zu dem Ergebnis, dass der Antrag auf Einsetzung eines Untersuchungsausschusses zur Gänze zulässig ist, ist er mit der
+  Einladung zur Landtagssitzung, spätestens jedoch bis zu 4 Tage vor der Sitzung, zu versenden. […] Der Untersuchungsausschuss ist in der Folge gemäß § 129e
+  einzusetzen.“ (Abs 3 Satz 6: ebenso, „entsprechend der Entscheidung des Präsidenten“, wenn der Antrag zumindest teilweise zulässig ist.)
 * **§ 59a Abs 2 Satz 1 WStV** (Untersuchungskommission des Gemeinderates, gleichlautend): „Ein Antrag auf Einsetzung einer
   Untersuchungskommission muss von mindestens 25 Mitgliedern des Gemeinderates eingebracht werden und hat eine genaue Darlegung des
   behaupteten Missstandes zu enthalten.“
@@ -47,14 +52,17 @@ nicht weiter gelesen; die Zuordnung steht im Wortlaut des Art 108 B-VG und des �
   WStV), der Stadtsenat die Landesregierung, der Bürgermeister der Landeshauptmann. Die Wahlperiode (fünf Jahre, § 13 Abs 1 WStV) ist
   zugleich die Gesetzgebungsperiode (§ 113 Abs 2).
 * **Ein Untersuchungsantrag braucht 25 Unterstützer, jeder darf aber nur zwei Anträge unterstützen (`hoechstzahl_antraege`):** Wer
-  `n` Mitglieder des Landtages hinter sich hat, kann in einer Gesetzgebungsperiode höchstens `2 * n / 25` Anträge stellen; denn jeder
-  Antrag braucht 25 Unterstützungen, und es gibt höchstens `2 * n`. Das ist eine Obergrenze nach dem Wortlaut (jede Unterstützung eines
-  Antrags, der eingesetzt wird, zählt; zurückgezogene und erfolglose zählen nicht mit), keine Aussage darüber, dass sie erreichbar ist: Die
-  gleichzeitige Unzulässigkeit weiterer Anträge (Abs 3) verhindert, dass Anträge nebeneinander laufen.
+  `n` Mitglieder des Landtages hinter sich hat, kann in einer Gesetzgebungsperiode höchstens `2 * n / 25` Anträge durchbringen, auf Grund derer ein
+  Untersuchungsausschuss (oder eine Untersuchungskommission) eingesetzt wird; denn jeder solche Antrag braucht 25 Unterstützungen, und es gibt
+  höchstens `2 * n`. Anträge, die nicht zur Einsetzung führen, und zurückgezogene Unterstützungen zählen nach § 129c Abs 2 Satz 4 nicht mit; wie viele
+  solche Anträge es geben darf, begrenzt der Wortlaut nicht (nur nacheinander, Abs 3). Die Zahl ist eine Obergrenze, keine Aussage darüber, dass sie
+  erreichbar ist.
 * **Das Untersuchungsrecht des Gemeinderates (Untersuchungskommission, § 59a) und des Landtages (Untersuchungsausschuss, § 129c) teilt
   sich einen Vorrat an Unterstützungen:** Beide Absätze zählen die Anträge des jeweils anderen mit.
 
-**Annahmen:** (1) Die Zahl der Unterstützer ist die Zahl der Mitglieder des Landtages, die den Antrag einbringen. (2) Wer in dieser
+**Annahmen:** (1) Die Zahl der Unterstützer ist die Zahl der Mitglieder des Landtages, die den Antrag einbringen. Über die Einsetzung entscheidet der Landtag nicht:
+Ist der Antrag zulässig (Entscheidung des Präsidenten, § 129d Abs 1 und 3), „ist“ der Untersuchungsausschuss einzusetzen (Debatte, aber kein Beschluss); das ist
+ein Minderheitsrecht nach dem Wortlaut, nicht nur eine Lesart (Review AP 160 a). (2) Wer in dieser
 Gesetzgebungsperiode schon zwei zählende Anträge unterstützt hat, kann keinen weiteren unterstützen; das Modell zieht sie von der Zahl der
 Unterstützer ab. (3) „Anhängig“ ist ein Verfahren, solange ein Antrag eingebracht, die Einsetzung nicht entschieden oder die Behandlung des
 Berichts nicht beendet ist (Abs 3 Satz 1); das Modell nimmt das als Parameter.
@@ -75,7 +83,8 @@ namespace AustrianLawLean.Landesverfassung.Wien
 open Tabelle
 open Organe
 
-/-- Die fünf Organe der Gemeinde Wien, die zugleich Landesorgane sind (§ 8 WStV, Art 108 B-VG). -/
+/-- Die fünf Organe der Gemeinde Wien, die zugleich Landesorgane sind (Art 108 B-VG, § 114 Abs 1 WStV; Gemeinderat, Stadtsenat, Bürgermeister und Magistrat
+    stehen auch in § 8 WStV, der Magistratsdirektor nur dort, wo Art 108 B-VG und § 114 Abs 1 ihn nennen). -/
 inductive Gemeindeorgan where
   /-- Der Gemeinderat (§ 8 Z 1). -/
   | gemeinderat
@@ -139,6 +148,9 @@ theorem landtag_ist_gemeinderat :
 /-- Die Wahlperiode (Jahre) des Gemeinderates, zugleich die Gesetzgebungsperiode des Landtages (§ 13 Abs 1, § 113 Abs 2 WStV). -/
 def wahlperiodeJahre : Nat := 5
 
+/-- Die Zahl ist dieselbe wie in der Tabelle `Wahlrecht.wahlperiode` (keine zweite, abweichende Quelle). -/
+theorem wahlperiode_wie_tabelle : (Wahlrecht.wahlperiode .wien).wert = some wahlperiodeJahre := rfl
+
 /-! ## Untersuchungsantrag (§ 129c WStV) -/
 
 /-- Mindestzahl der Mitglieder des Landtages, die einen Antrag auf Einsetzung eines Untersuchungsausschusses einbringen
@@ -173,12 +185,13 @@ def antragsurteil (a : Antrag) : Antragsurteil :=
   else if a.unterstuetzer - a.davonSchonZweimal < mindestUnterstuetzer then .zuWenigeUnterstuetzer
   else .zahlGenuegt
 
-/-- Höchstzahl der Anträge, die `n` Mitglieder des Landtages in einer Gesetzgebungsperiode stellen können: Jeder Antrag braucht 25
-    Unterstützungen, und jedes Mitglied hat höchstens zwei (Obergrenze nach dem Wortlaut von § 129c Abs 2). -/
+/-- Höchstzahl der Anträge, die zur Einsetzung führen (nur solche zählen, § 129c Abs 2 Satz 4) und die `n` Mitglieder des Landtages in einer
+    Gesetzgebungsperiode tragen können: Jeder Antrag braucht 25 Unterstützungen, und jedes Mitglied hat höchstens zwei (Obergrenze nach dem Wortlaut
+    von § 129c Abs 2). Über die Zahl erfolgloser Anträge sagt die Zahl nichts. -/
 def hoechstzahlAntraege (n : Nat) : Nat := 2 * n / mindestUnterstuetzer
 
-/-- Obergrenze: Braucht jeder Antrag mindestens 25 Unterstützungen und ist die Zahl aller Unterstützungen höchstens `2 * n`, so gibt es
-    höchstens `2 * n / 25` Anträge. -/
+/-- Obergrenze: Braucht jeder zählende Antrag mindestens 25 Unterstützungen und ist die Zahl aller zählenden Unterstützungen höchstens `2 * n`, so gibt es
+    höchstens `2 * n / 25` zählende Anträge. -/
 theorem hoechstzahl_antraege (us : List Nat) (hmin : ∀ u ∈ us, mindestUnterstuetzer ≤ u) (n : Nat) (hsum : us.sum ≤ 2 * n) :
     us.length ≤ hoechstzahlAntraege n := by
   have hm : mindestUnterstuetzer = 25 := rfl
@@ -202,11 +215,11 @@ theorem keine_antraege_unter_25 (n : Nat) (h : n < 13) : hoechstzahlAntraege n =
   unfold hoechstzahlAntraege mindestUnterstuetzer
   omega
 
-/-- Beispiel: Ein Klub mit 34 Mitgliedern des Landtages kann höchstens zwei Anträge in einer Gesetzgebungsperiode einbringen
+/-- Beispiel: Ein Klub mit 34 Mitgliedern des Landtages kann höchstens zwei zur Einsetzung führende Anträge in einer Gesetzgebungsperiode tragen
     (68 Unterstützungen, je Antrag 25). -/
 example : hoechstzahlAntraege 34 = 2 := by decide
 
-/-- Beispiel: Alle 100 Mitglieder könnten höchstens acht Anträge tragen. -/
+/-- Beispiel: Alle 100 Mitglieder könnten höchstens acht zählende Anträge tragen. -/
 example : hoechstzahlAntraege 100 = 8 := by decide
 
 /-- Alle drei Ausgänge des Antragsurteils kommen vor (Nicht-Leerheit). -/

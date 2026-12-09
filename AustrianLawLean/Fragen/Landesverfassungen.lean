@@ -15,13 +15,13 @@ namespace AustrianLawLean.Fragen.Landesverfassungen
 /-! ## Wahlalter -/
 
 open Landesverfassung.Wahlrecht in
-/-- **Frage:** Meine Tochter wird am 20. April 2027 sechzehn, und an diesem Tag ist die Landtagswahl in Oberösterreich. Darf sie wählen, und darf sie kandidieren?
+/-- **Frage:** Meine Tochter wird am Sonntag, dem 25. April 2027, sechzehn, und an diesem Tag ist die Landtagswahl in Oberösterreich. Darf sie wählen, und darf sie kandidieren?
     **Antwort:** Ja, wählen darf sie, kandidieren nicht: Art 16 Abs 2 Oö. L-VG verlangt, dass sie „spätestens am Tag der Wahl das 16. Lebensjahr vollenden“; das Modell lässt das Lebensjahr mit dem Beginn des Geburtstags vollendet sein (eine Lesart nach § 903 ABGB, ausgewiesen), am Tag davor wäre sie noch nicht wahlberechtigt. Wählbar sind nach Art 16 Abs 3 erst Landesbürger, die spätestens am Tag der Wahl das 18. Lebensjahr vollenden. Für Wien, Niederösterreich und Kärnten steht das Wahlalter nicht im Verfassungstext der Landesverfassung, dort entscheidet die Wahlordnung (nicht gelesen). -/
 theorem frage_wahlalter_ooe :
-    aktivesWahlrecht .oberoesterreich ⟨2011, 4, 20⟩ ⟨2027, 4, 20⟩ = .ja ∧
-    aktivesWahlrecht .oberoesterreich ⟨2011, 4, 20⟩ ⟨2027, 4, 19⟩ = .nein ∧
-    passivesWahlrecht .oberoesterreich ⟨2011, 4, 20⟩ ⟨2027, 4, 20⟩ = .nein ∧
-    aktivesWahlrecht .wien ⟨2011, 4, 20⟩ ⟨2027, 4, 20⟩ = .nichtImVerfassungstext := by
+    aktivesWahlrecht .oberoesterreich ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩ = .ja ∧
+    aktivesWahlrecht .oberoesterreich ⟨2011, 4, 25⟩ ⟨2027, 4, 24⟩ = .nein ∧
+    passivesWahlrecht .oberoesterreich ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩ = .nein ∧
+    aktivesWahlrecht .wien ⟨2011, 4, 25⟩ ⟨2027, 4, 25⟩ = .nichtImVerfassungstext := by
   decide
 
 /-! ## Volksbegehren -/
@@ -39,25 +39,26 @@ theorem frage_volksbegehren_wien :
 
 open Landesverfassung.Untersuchung in
 /-- **Frage:** Der Landtag von Niederösterreich hat 56 Mitglieder. Können 18 Abgeordnete einen Untersuchungsausschuss gegen den Willen der Mehrheit einsetzen lassen?
-    **Antwort:** Nein, Art 33 Abs 1 NÖ LV 1979 verlangt den Antrag „eines Drittels der Mitglieder des Landtages“; ein Drittel von 56 sind 18⅔, also müssen es 19 Abgeordnete sein (das Modell rechnet `Mitglieder ≤ 3 * Antragsteller`, ohne Rundung). In Salzburg und Kärnten genügt ein Viertel (neun von 36 Mitgliedern), in Wien 25 von 100, in Tirol gibt es dagegen nur den Beschluss des Landtages mit mindestens zehn Zustimmenden. -/
+    **Antwort:** Nein, Art 33 Abs 1 NÖ LV 1979 verlangt den Antrag „eines Drittels der Mitglieder des Landtages“; ein Drittel von 56 sind 18⅔, also müssen es 19 Abgeordnete sein (das Modell rechnet `Mitglieder ≤ 3 * Antragsteller`, ohne Rundung). In Salzburg, Kärnten und im Burgenland (Art 46 Abs 1a Bgld. L-VG) genügt ein Viertel (neun von 36 Mitgliedern), in Wien 25 von 100; in Tirol verlangt Art 23 Abs 8 für den Beschluss des Landtages die Zustimmung von mindestens zehn Abgeordneten (das Modell liest das nicht als Minderheitsrecht; ob es eines ist, ist offen). -/
 theorem frage_untersuchung_noe :
     urteilMitTabelle .niederoesterreich { unterstuetzer := 18 } = .nichtErreicht ∧
     urteilMitTabelle .niederoesterreich { unterstuetzer := 19 } = .erreichtDurch (.bruchteil 1 3) ∧
     urteilMitTabelle .salzburg { unterstuetzer := 9 } = .erreichtDurch (.bruchteil 1 4) ∧
+    urteilMitTabelle .burgenland { unterstuetzer := 9 } = .erreichtDurch (.bruchteil 1 4) ∧
     urteilMitTabelle .tirol { unterstuetzer := 12 } = .nichtErreicht := by
   decide
 
 /-! ## Auflösung des Landtages -/
 
 open Landesverfassung.Aufloesung in
-/-- **Frage:** Im Tiroler Landtag (36 Mitglieder) ist am 1. März 2027 ein Antrag auf Auflösung eingelangt. Kann der Landtag die Auflösung schon am 7. März 2027 mit 24 Stimmen gegen 12 beschließen?
-    **Antwort:** Nein, nicht schon am 7. März: Art 28 Abs 1 der Tiroler Landesordnung lässt den Beschluss „frühestens am siebenten Tag nach dem Einlangen“ zu, das Modell liest das als 8. März 2027 (Einlangen plus sieben Tage, eine Lesart). Die Mehrheit wäre aber da: 24 gegen 12 sind genau zwei Drittel der abgegebenen Stimmen. Löst sich der Landtag am 8. März 2027 auf, ist die Wahl binnen drei Wochen, spätestens am 29. März 2027, auszuschreiben; für den Wahltag nennt Tirol keine Frist. -/
+/-- **Frage:** Im Tiroler Landtag (36 Mitglieder) ist am Dienstag, dem 2. März 2027, ein Antrag auf Auflösung eingelangt. Kann der Landtag die Auflösung schon am Montag, dem 8. März 2027, mit 24 Stimmen gegen 12 beschließen?
+    **Antwort:** Nein, nicht schon am 8. März: Art 28 Abs 1 der Tiroler Landesordnung lässt den Beschluss „frühestens am siebenten Tag nach dem Einlangen“ zu, das Modell liest das als 9. März 2027 (Einlangen plus sieben Tage, eine Lesart). Die Mehrheit wäre aber da: 24 gegen 12 sind genau zwei Drittel der abgegebenen Stimmen. Löst sich der Landtag am 9. März 2027 auf, ist die Wahl binnen drei Wochen, spätestens am 30. März 2027, auszuschreiben; für den Wahltag nennt Tirol keine Frist. -/
 theorem frage_aufloesung_tirol :
-    wartefristUrteil .tirol ⟨2027, 3, 1⟩ ⟨2027, 3, 7⟩ = .verfehlt ∧
-    wartefristUrteil .tirol ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .gewahrt ∧
+    wartefristUrteil .tirol ⟨2027, 3, 2⟩ ⟨2027, 3, 8⟩ = .verfehlt ∧
+    wartefristUrteil .tirol ⟨2027, 3, 2⟩ ⟨2027, 3, 9⟩ = .gewahrt ∧
     aufloesungsquorum .tirol ⟨36, 36, 24, 12⟩ = .erfuellt ∧
-    ausschreibungUrteil .tirol .selbstaufloesung ⟨2027, 3, 8⟩ ⟨2027, 3, 29⟩ = .gewahrt ∧
-    ausschreibungUrteil .tirol .selbstaufloesung ⟨2027, 3, 8⟩ ⟨2027, 3, 30⟩ = .verfehlt := by
+    ausschreibungUrteil .tirol .selbstaufloesung ⟨2027, 3, 9⟩ ⟨2027, 3, 30⟩ = .gewahrt ∧
+    ausschreibungUrteil .tirol .selbstaufloesung ⟨2027, 3, 9⟩ ⟨2027, 3, 31⟩ = .verfehlt := by
   decide +kernel
 
 /-! ## Wien -/

@@ -40,7 +40,7 @@ Art 15 `LVB40000050`, Art 41 `LVB40000023`; Wien § 10 `LWI40005604`, § 34 `LWI
 * **Salzburg, Art 13 Abs 1:** „Der Landtag besteht aus 36 Mitgliedern.“ **Art 34 Abs 1 Satz 2:** „Die Landesregierung besteht aus dem
   Landeshauptmann, zwei Landeshauptmann-Stellvertretern und vier Landesräten.“ **Art 35 Abs 2 Satz 2:** „Die Wahl der Landesregierung
   erfolgt für jedes ihrer Mitglieder in einem eigenen Wahlgang.“
-* **Steiermark, Art 10 Abs 1:** „Der Landtag besteht aus 48 Mitgliedern (Abgeordneten)“. **Art 36 Abs 2 Satz 4:** „Die Gesamtanzahl der
+* **Steiermark, Art 10 Abs 1:** „Der Landtag besteht aus 48 Mitgliedern (Abgeordneten)“. **Art 36 Abs 2 Satz 3:** „Die Gesamtanzahl der
   Mitglieder der Landesregierung muss mindestens sechs und darf höchstens acht betragen.“ **Art 37 Abs 2 Satz 1:** „Die gesamte
   Landesregierung wird vom Landtag in einem Wahlgang gewählt.“
 * **Tirol, Art 16 Abs 1:** „Der Landtag besteht aus 36 Abgeordneten.“ **Art 44 Abs 4:** „Die Landesregierung besteht aus dem
@@ -74,14 +74,16 @@ Rechtssatznummer (RS-Nummer) wie die der ordentlichen Gerichte; angegeben sind G
 
 ## Befunde
 
-* **Die Länder bestimmen Zahl und Wahl der Landesregierung selbst (`regierung_min_le_max`):** Der Rahmen reicht von fünf
-  Mitgliedern (Burgenland, zugleich die Untergrenze in Kärnten und Tirol) bis höchstens acht (Tirol, Steiermark); Wien hat 9 bis
-  15 Stadträte; Niederösterreich und Oberösterreich haben fest neun Mitglieder. Jede Spanne ist in sich geordnet (Mindestzahl höchstens Höchstzahl).
+* **Die Länder bestimmen Zahl und Wahl der Landesregierung selbst (`regierung_min_le_max`):** In den acht Ländern außer Wien reicht der Rahmen
+  von fünf Mitgliedern (Burgenland fest fünf, zugleich die Untergrenze in Kärnten und Tirol) bis neun (Niederösterreich und Oberösterreich fest
+  neun; sonst höchstens sieben in Kärnten und Salzburg, höchstens acht in Tirol und Steiermark); Wien hat 9 bis 15 Stadträte (ohne den Bürgermeister).
+  Jede Spanne ist in sich geordnet (Mindestzahl höchstens Höchstzahl).
 * **Nur Wien hat 100 Mitglieder im Landtag (`wien_hat_den_groessten_landtag`):** Alle anderen Landtage haben 36, 48 oder 56 Mitglieder.
   Der Wiener Landtag ist der Gemeinderat (`Wien.alsLandesorgan`), also dasselbe Gremium.
 * **Drei Länder wählen die Landesregierung (zumindest zum Teil) nach Verhältniswahlrecht (`proporz_nur_wien_noe_ooe`):** Wien (Anspruch
-  der Wahlparteien nach Stärke im Stadtsenat), Niederösterreich und Oberösterreich (die übrigen Mitglieder nach Verhältniswahlrecht, der
-  Landeshauptmann mit Mehrheit). Die anderen sechs Länder wählen in einem, in drei oder in so vielen Wahlgängen, wie die
+  der Wahlparteien nach Stärke im Stadtsenat), Oberösterreich (der Landeshauptmann mit einfacher Stimmenmehrheit, die übrigen Mitglieder nach
+  Verhältniswahlrecht) und Niederösterreich (Landeshauptmann und die beiden Landeshauptmann-Stellvertreter in eigenen Wahlgängen mit einfacher
+  Mehrheit, nur die Landesräte nach den Grundsätzen des Verhältniswahlrechtes, Art 35 Abs 4 bis 6). Die anderen sechs Länder wählen in einem, in drei oder in so vielen Wahlgängen, wie die
   Landesregierung Mitglieder hat (`Wahlmodus`). „Proporz“ ist hier definiert als: Der Wortlaut nennt Verhältniswahlrecht oder Anspruch
   nach Stärke; der Begriff steht nicht in den Landesverfassungen. Ob die Verhältniswahl wirklich zur Zusammensetzung nach Parteistärke
   führt, rechnet das Modell nicht (Wahlzahl nach Art 43 Oö. L-VG, § 96 Wiener Gemeindewahlordnung 1996: nicht gelesen).
@@ -200,7 +202,8 @@ def groessenurteil (g : Groesse) (n : Nat) : Groessenurteil :=
 
 /-- Wie die Landesregierung gewählt wird (nach dem Wortlaut). -/
 inductive Wahlmodus where
-  /-- Die Mitglieder (bis auf den Landeshauptmann) werden nach dem Verhältniswahlrecht gewählt (Niederösterreich, Oberösterreich). -/
+  /-- Die Mitglieder der Landesregierung werden zumindest zum Teil nach dem Verhältniswahlrecht gewählt: in Oberösterreich alle außer dem Landeshauptmann
+      (Art 43 Abs 1, 2), in Niederösterreich nur die Landesräte (Landeshauptmann und Stellvertreter mit einfacher Mehrheit, Art 35 Abs 4 bis 6). -/
   | verhaeltniswahlrecht
   /-- Die Wahlparteien haben nach ihrer Stärke Anspruch auf Vertretung im Stadtsenat (Wien, § 34 Abs 1 WStV). -/
   | anspruchNachStaerke
@@ -256,7 +259,7 @@ theorem proporz_nur_wien_noe_ooe (l : Land) :
 /-- Die Höchstzahl der Landesregierung liegt in jedem Land unter der Zahl der Mitglieder des Landtages (Größenordnung; die Mitglieder der
     Landesregierung müssen nach Art 101 Abs 2 B-VG nur zum Landtag wählbar sein, nicht ihm angehören). -/
 theorem regierung_kleiner_als_landtag (l : Land) (g : Groesse) (h : (regierungGroesse l).wert = some g) :
-    ∃ m, (landtagsmitglieder l).wert = some m ∧ g.max ≤ m := by
+    ∃ m, (landtagsmitglieder l).wert = some m ∧ g.max < m := by
   cases l <;> simp [regierungGroesse, landtagsmitglieder, zelle] at h ⊢ <;> subst h <;> decide
 
 /-- Beispiel: Oberösterreich, sieben Mitglieder wären zu wenige (die feste Zahl ist neun). -/

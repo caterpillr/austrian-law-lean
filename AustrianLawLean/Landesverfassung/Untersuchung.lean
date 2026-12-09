@@ -6,12 +6,17 @@ import AustrianLawLean.Landesverfassung.Wien
 Fassung: RIS, Landesrecht in der geltenden Fassung am 9. Dezember 2026, CC BY 4.0. Eine künftige Fassung (ab 1. 1. 2027 oder später) dieser
 Bestimmungen gibt es am Stichtag nicht. Dokumentnummern: Wien § 129c `LWI40014972` (Untersuchungsausschuss) und § 59a `LWI40014967`
 (Untersuchungskommission des Gemeinderates); Oberösterreich Art 35a `LOO12009767`; Niederösterreich Art 33 `LNO40025597`; Tirol Art 23 `LTI40037472`;
-Steiermark Art 24 `LST40020247`; Salzburg Art 28 `LSB40029494`; Kärnten Art 69 `LKT40019465`; Vorarlberg Art 66 `LVB40000071`. Im Burgenland steht im
-Landes-Verfassungsgesetz (Gesetzesnummer 10000141) keine Bestimmung zum Untersuchungsausschuss (Suche nach „Untersuchung“ ohne Treffer).
+Steiermark Art 24 `LST40020247`; Salzburg Art 28 `LSB40029494`; Kärnten Art 69 `LKT40019465`; Vorarlberg Art 66 `LVB40000071`; Burgenland Art 46
+`LBG40016830` (Abs 1a seit 9. 7. 2015). Eine frühere Fassung dieses Moduls hatte das Burgenland als „nicht geregelt“ geführt; das war falsch (die Suche
+hatte Art 46 nicht gefunden, der Titel lautet „Entschließungen und Einsetzung von Untersuchungsausschüssen“). Für die Länder Kärnten, Tirol, Vorarlberg
+und Burgenland ist der Text des ganzen Verfassungsgesetzes im RIS nach „Untersuchung“ durchsucht (Review AP 160 b).
 
 **Wortlaut:**
 * **Wien § 129c Abs 2:** „Ein Antrag auf Einsetzung eines Untersuchungsausschusses muss von mindestens 25 Mitgliedern des Landtages
   eingebracht werden und hat eine genaue Darlegung des behaupteten Missstandes zu enthalten.“ (Der Landtag hat 100 Mitglieder, siehe `Organe`.)
+* **Burgenland Art 46 Abs 1a:** „Untersuchungsausschüsse können durch Beschluss des Landtages oder auf Verlangen von mindestens einem Viertel der
+  Mitglieder des Landtages in Angelegenheiten des selbständigen Wirkungsbereiches des Landes eingesetzt werden.“ (Abs 1: Der Landtag ist befugt, „Untersuchungsausschüsse einzusetzen“; Abs 3: das
+  Nähere regelt die Geschäftsordnung des Landtages.)
 * **Oberösterreich Art 35a Abs 1 und 2:** „Der Landtag kann zur Prüfung behaupteter Mißstände in der Verwaltung des Landes von Fall zu Fall
   durch Beschluß eine Untersuchungskommission einsetzen. […] Besitzt eine Partei im Landtag mindestens die Hälfte der Mandate, ist eine
   Untersuchungskommission auch dann einzusetzen, wenn ein Antrag auf Einsetzung einer Untersuchungskommission von mindestens einem Drittel
@@ -42,10 +47,11 @@ Keine Entscheidung abgefragt und keine zitiert. Das Minderheitsrecht beruht hier
 
 ## Befunde
 
-* **Ein Minderheitsrecht auf Einsetzung steht in sieben Landesverfassungen (`minderheitsrecht_laender`):** Wien, Oberösterreich (nur wenn
-  eine Partei die Hälfte der Mandate hat), Niederösterreich, Salzburg, Steiermark, Kärnten und Vorarlberg. Tirol kennt nur den
-  Beschluss des Landtages, für den zehn Zustimmende nötig sind; das Burgenland hat im Verfassungstext keine Regelung.
-* **Die Schwelle ist verschieden hoch (`bruchteil_ist_minderheit`):** ein Viertel der Mitglieder (Salzburg, Kärnten), ein Drittel
+* **Ein Minderheitsrecht auf Einsetzung steht in acht Landesverfassungen (`minderheitsrecht_laender`):** Wien, Oberösterreich (nur wenn
+  eine Partei die Hälfte der Mandate hat), Niederösterreich, Salzburg, Steiermark, Kärnten, Vorarlberg und das Burgenland (Art 46 Abs 1a, ein
+  Viertel). Tirol nennt nur den Beschluss des Landtages, für den zehn Zustimmende nötig sind; ob das schon ein Minderheitsrecht ist, ist offen
+  (siehe Annahme 2): Das Modell liest es nicht so, die Parlamentsdirektion zählt es seit 1998 dazu.
+* **Die Schwelle ist verschieden hoch (`bruchteil_ist_minderheit`):** ein Viertel der Mitglieder (Salzburg, Kärnten, Burgenland), ein Drittel
   (Niederösterreich, Steiermark, Oberösterreich bedingt), 25 von 100 Mitgliedern in Wien (genau ein Viertel, `wien_ein_viertel`). Jede
   Schwelle liegt unter der Hälfte der Mitglieder: Das ist ein Minderheitsrecht und braucht keine Mehrheit.
 * **Drei Länder geben auch einer Partei ein Recht:** Salzburg (jede Landtagspartei einmal je Gesetzgebungsperiode), Kärnten (jeder Klub
@@ -56,10 +62,15 @@ Keine Entscheidung abgefragt und keine zitiert. Das Minderheitsrecht beruht hier
 * **Mindestzahl ohne Rundung (`bruchteil_iff_mindestzahl`):** Ein Drittel von 56 sind 18⅔ Mitglieder, also genügen 19, nicht 18
   (`ein_drittel_noe`). Das Modell rechnet `z * Mitglieder ≤ n * Unterstützer`; die aufgerundete Mindestzahl ist gleichbedeutend.
 
-**Annahmen:** (1) Der Wiener Wortlaut regelt, wie viele Abgeordnete den Antrag einbringen müssen; wie der Landtag über den Antrag
-entscheidet, steht in den hier nicht gelesenen Folgebestimmungen. Das Modell liest die 25 Unterstützer als Minderheitsrecht (Lesart). (2)
+**Annahmen:** (1) Der Wiener Wortlaut regelt, wie viele Abgeordnete den Antrag einbringen müssen; über die Einsetzung entscheidet der Landtag
+nicht: Ist der Antrag zulässig (Entscheidung des Präsidenten), „ist“ der Untersuchungsausschuss „in der Folge gemäß § 129e einzusetzen“ (§ 129d Abs 1 Satz 6, Abs 3
+Satz 6 WStV, `LWI40014973`; siehe `Wien`). Die 25 Unterstützer sind also ein Minderheitsrecht nach dem Wortlaut (Review AP 160 a). (2)
 Tirols Beschluss braucht mindestens zehn zustimmende Abgeordnete; das Modell liest das als Mindestzustimmung zu einem Mehrheitsbeschluss,
-nicht als Verlangensrecht (Lesart: Es kann auch anders gelesen werden). (3) Für Oberösterreich ist die Untersuchungskommission des
+nicht als Verlangensrecht (Lesart: Es kann auch anders gelesen werden). Dagegen spricht: § 1 Abs 1 und 3 des Tiroler Untersuchungsausschüsse-Gesetzes
+(`LTI40055421`) verlangt für den Antrag zehn Unterschriften, bringt ihn „unverändert zur Abstimmung“ und sagt: „Ein Beschluss über die Einsetzung eines
+Untersuchungsausschusses bedarf der Zustimmung von mindestens zehn Abgeordneten“; die Parlamentsdirektion (Fachdossier zu den Untersuchungsausschüssen in den
+Bundesländern auf parlament.gv.at, Tabelle 2: Tirol 10 Abgeordnete; Tabelle 3: 2019 ein Ausschuss per Minderheitsrecht) führt Tirol als Minderheitsrecht seit 1998. Das ist eine
+Sekundärquelle; Rechtsprechung dazu gibt es nicht. Offen als Issue (Review AP 160 b). (3) Für Oberösterreich ist die Untersuchungskommission des
 Art 35a gemeint, die den Untersuchungsausschüssen der anderen Länder entspricht.
 
 ## Nicht modelliert
@@ -68,7 +79,7 @@ Art 35a gemeint, die den Untersuchungsausschüssen der anderen Länder entsprich
   Tätigkeit (Vorarlberg: 15 Monate), die Sperre bei laufendem Ausschuss (Wien § 129c Abs 3, Salzburg Art 28 Abs 5, Kärnten Art 69 Abs 1,
   Vorarlberg Art 66 Abs 3: nur ein Untersuchungsausschuss zur gleichen Zeit; Steiermark Art 24 Abs 1: wer einen Antrag unterstützt hat, darf bis
   zum Ende dieses Ausschusses keinen weiteren unterstützen), die Zurückweisung durch den Präsidenten (Kärnten Art 69 Abs 3).
-* Das Burgenland (nicht geregelt) und die Geschäftsordnungen der Landtage.
+* Die Geschäftsordnungen der Landtage und die Landesgesetze zum Verfahren (Burgenland: Verfahrensordnung als Anlage zur Geschäftsordnung; Kärnten, Tirol: eigene Gesetze).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -136,9 +147,9 @@ def istMinderheitsrecht : Weg → Bool
   | .beschlussMitMindestzustimmung _ => false
   | _ => true
 
-/-- Die Wege zum Untersuchungsausschuss in den neun Ländern (`none`: im Verfassungstext nicht geregelt). -/
+/-- Die Wege zum Untersuchungsausschuss in den neun Ländern (`none`: im Verfassungstext nicht geregelt; derzeit kein Land). -/
 def einsetzung : Land → Zelle (List Weg)
-  | .burgenland => zelle none "keine Bestimmung im Bgld. L-VG gefunden (Gesetzesnummer 10000141)" "10000141" 2026 12 9
+  | .burgenland => zelle (some [.beschluss, .bruchteil 1 4]) "Art 46 Abs 1a Bgld. L-VG" "LBG40016830" 2015 7 9
   | .kaernten => zelle (some [.bruchteil 1 4, .klubEinmalAlleMitglieder]) "Art 69 Abs 1 K-LVG" "LKT40019465" 2024 3 8
   | .niederoesterreich => zelle (some [.beschluss, .bruchteil 1 3]) "Art 33 Abs 1 NÖ LV 1979" "LNO40025597" 2018 3 22
   | .oberoesterreich => zelle (some [.beschluss, .bruchteilNurBeiParteiMitHaelfte 1 3]) "Art 35a Abs 1, 2 Oö. L-VG (Untersuchungskommission)" "LOO12009767" 2000 1 1
@@ -150,7 +161,7 @@ def einsetzung : Land → Zelle (List Weg)
 
 /-- Das Ergebnis der Prüfung: drei Ausgänge. -/
 inductive Einsetzungsurteil where
-  /-- Das Land regelt den Untersuchungsausschuss nicht im Verfassungstext. -/
+  /-- Das Land regelt den Untersuchungsausschuss nicht im Verfassungstext (am Stichtag trifft das auf kein Land zu, die Zelle kann aber `none` sein). -/
   | nichtGeregelt
   /-- Kein Weg ist erfüllt. -/
   | nichtErreicht
@@ -200,10 +211,10 @@ theorem bruchteil_ist_minderheit (l : Land) (ws : List Weg) (hl : (einsetzung l)
     (h : Weg.bruchteil z n ∈ ws ∨ Weg.bruchteilNurBeiParteiMitHaelfte z n ∈ ws) : 2 * z < n := by
   cases l <;> simp [einsetzung, zelle] at hl <;> subst hl <;> simp at h <;> omega
 
-/-- Ein Minderheitsrecht (ein Weg der Tabelle, der keine Beschlussmehrheit verlangt) gibt es in sieben Ländern; nicht in Tirol und im
-    Burgenland. -/
+/-- Ein Minderheitsrecht (ein Weg der Tabelle, der keine Beschlussmehrheit verlangt) gibt es in acht Ländern; nicht in Tirol, wo das Modell den
+    Wortlaut als Mindestzustimmung zu einem Beschluss liest (Lesart, siehe Kopf, Annahme 2). -/
 theorem minderheitsrecht_laender (l : Land) :
-    (∃ ws, (einsetzung l).wert = some ws ∧ ∃ w ∈ ws, istMinderheitsrecht w = true) ↔ l ≠ .burgenland ∧ l ≠ .tirol := by
+    (∃ ws, (einsetzung l).wert = some ws ∧ ∃ w ∈ ws, istMinderheitsrecht w = true) ↔ l ≠ .tirol := by
   cases l <;> simp [einsetzung, zelle, istMinderheitsrecht]
 
 /-- Mehr Unterstützer lassen ein erreichtes Minderheitsrecht nach Zahl oder Bruchteil erreicht bleiben. -/
@@ -252,12 +263,26 @@ example : urteilMitTabelle .oberoesterreich { unterstuetzer := 19, parteiHatHael
 example : urteilMitTabelle .wien { unterstuetzer := 25 } = .erreichtDurch (.abgeordnete 25) := by decide
 example : urteilMitTabelle .wien { unterstuetzer := 24 } = .nichtErreicht := by decide
 
-/-- Burgenland: im Verfassungstext nicht geregelt. -/
-example : urteilMitTabelle .burgenland { unterstuetzer := 36 } = .nichtGeregelt := by decide
+/-- Burgenland (36 Mitglieder, Art 46 Abs 1a): Ein Viertel sind neun; neun Abgeordnete verlangen den Untersuchungsausschuss, acht nicht. -/
+example : urteilMitTabelle .burgenland { unterstuetzer := 9 } = .erreichtDurch (.bruchteil 1 4) := by decide
+example : urteilMitTabelle .burgenland { unterstuetzer := 8 } = .nichtErreicht := by decide
 
-/-- Alle drei Ausgänge des Urteils kommen vor (Nicht-Leerheit). -/
-theorem einsetzungsurteil_drei_ausgaenge :
-    (∃ l s, urteil l s = .nichtGeregelt) ∧ (∃ l s, urteil l s = .nichtErreicht) ∧ (∃ l s w, urteil l s = .erreichtDurch w) :=
-  ⟨⟨.burgenland, {}, by decide⟩, ⟨.wien, {}, by decide⟩, ⟨.wien, { mitglieder := 100, unterstuetzer := 25 }, .abgeordnete 25, by decide⟩⟩
+/-- Kein Land ist am Stichtag „nicht geregelt“: Jede der neun Zellen hat Wege (Nachprüfung der früheren Fehlannahme für das Burgenland). -/
+theorem einsetzung_in_jedem_land_geregelt (l : Land) : (einsetzung l).geregelt = true := by
+  cases l <;> rfl
+
+/-- Der Ausgang `nichtGeregelt` kommt am Stichtag nicht vor; die beiden anderen Ausgänge kommen vor (Nicht-Leerheit). -/
+theorem einsetzungsurteil_ausgaenge :
+    (∀ l s, urteil l s ≠ .nichtGeregelt) ∧ (∃ l s, urteil l s = .nichtErreicht) ∧ (∃ l s w, urteil l s = .erreichtDurch w) := by
+  refine ⟨?_, ⟨.wien, {}, by decide⟩, ⟨.wien, { mitglieder := 100, unterstuetzer := 25 }, .abgeordnete 25, by decide⟩⟩
+  intro l s
+  unfold urteil
+  have hg := einsetzung_in_jedem_land_geregelt l
+  unfold Zelle.geregelt at hg
+  cases hw : (einsetzung l).wert with
+  | none => simp [hw] at hg
+  | some ws =>
+    simp only []
+    cases ws.find? (fun w => erreicht w s) <;> simp
 
 end AustrianLawLean.Landesverfassung.Untersuchung

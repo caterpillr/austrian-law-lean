@@ -1181,7 +1181,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="610.4" y="94.0" width="19.5" height="21.9" fill="#85be8b"><title>RAO: 10 von 149 Dokumenten im Modell (7%); Rechtsanwaltsordnung</title></rect>
 <rect class="m" x="649.3" y="94.0" width="19.3" height="21.9" fill="#80ba86"><title>GBG 1955: 13 von 147 Dokumenten im Modell (9%); Allgemeines Grundbuchsgesetz 1955</title></rect>
 <rect class="m" x="668.6" y="94.0" width="19.1" height="21.9" fill="#8cc391"><title>KAKuG: 6 von 146 Dokumenten im Modell (4%); Krankenanstalten- und Kuranstaltengesetz</title></rect>
-<rect class="m" x="82.8" y="179.1" width="19.5" height="20.7" fill="#89c18e"><title>NRWO: 7 von 141 Dokumenten im Modell (5%); Nationalrats-Wahlordnung 1992</title></rect>
+<rect class="m" x="82.8" y="179.1" width="19.5" height="20.7" fill="#87c08d"><title>NRWO: 8 von 141 Dokumenten im Modell (6%); Nationalrats-Wahlordnung 1992</title></rect>
 <rect class="m" x="82.8" y="199.8" width="19.5" height="20.6" fill="#90c694"><title>VfGG 1953: 4 von 140 Dokumenten im Modell (3%); Verfassungsgerichtshofgesetz 1953</title></rect>
 <rect class="m" x="82.8" y="220.4" width="19.5" height="20.6" fill="#85be8b"><title>ZollR-DG: 9 von 140 Dokumenten im Modell (6%); Zollrechts-Durchführungsgesetz</title></rect>
 <rect class="m" x="82.8" y="241.0" width="19.5" height="20.1" fill="#93c897"><title>SPG: 3 von 137 Dokumenten im Modell (2%); Sicherheitspolizeigesetz</title></rect>
@@ -1647,7 +1647,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="956.9" y="144.2" width="23.5" height="19.7" fill="#9bcf9f"><title>Bgld. JagdG 2017: 1 von 172 Dokumenten im Modell (1%); Burgenländisches Jagdgesetz 2017</title></rect>
 <rect class="m" x="980.4" y="88.9" width="19.3" height="19.1" fill="#92c897"><title>Bgld. NG 1990: 3 von 136 Dokumenten im Modell (2%); Burgenländisches Naturschutz- und Landschaftspflegegesetz</title></rect>
 <rect class="m" x="980.4" y="208.8" width="19.3" height="15.8" fill="#99cd9d"><title>Burgenländisches Landwirtschaftskammergesetz: 1 von 113 Dokumenten im Modell (1%); Burgenländisches Landwirtschaftskammergesetz</title></rect>
-<rect class="m" x="999.7" y="122.8" width="16.1" height="16.8" fill="#82bb88"><title>Bgld. L-VG: 8 von 100 Dokumenten im Modell (8%); Landes-Verfassungsgesetz</title></rect>
+<rect class="m" x="999.7" y="122.8" width="16.1" height="16.8" fill="#80ba86"><title>Bgld. L-VG: 9 von 100 Dokumenten im Modell (9%); Landes-Verfassungsgesetz</title></rect>
 <rect class="m" x="999.7" y="170.9" width="16.1" height="14.1" fill="#7eb985"><title>Bgld. RPG 2019: 8 von 84 Dokumenten im Modell (10%); Burgenländisches Raumplanungsgesetz 2019</title></rect>
 <rect class="m" x="1015.7" y="69.0" width="13.5" height="15.8" fill="#91c795"><title>Bgld. AWG 1993: 2 von 79 Dokumenten im Modell (3%); Bgld. Abfallwirtschaftsgesetz 1993</title></rect>
 <rect class="m" x="1172.4" y="69.0" width="10.8" height="11.8" fill="#8bc390"><title>Bgld. BauG 1997: 2 von 47 Dokumenten im Modell (4%); Burgenländisches Baugesetz 1997</title></rect>
@@ -2118,6 +2118,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1055.0" y="362.4" width="12.2" height="12.3" fill="#7cb783"><title>Tiroler TourismusG 2006: 6 von 55 Dokumenten im Modell (11%); Tourismusgesetz 2006, Tiroler</title></rect>
 <rect class="m" x="1106.8" y="335.3" width="9.9" height="9.1" fill="#74b17c"><title>TJG: 5 von 33 Dokumenten im Modell (15%); Jugendgesetz, Tiroler</title></rect>
 <rect class="m" x="1076.9" y="344.5" width="9.2" height="9.2" fill="#73b07b"><title>Tir. VAAG: 5 von 31 Dokumenten im Modell (16%); Verkehrsaufschließungs- und Ausgleichsabgabengesetz, Tiroler</title></rect>
+<rect class="m" x="1094.1" y="360.5" width="7.2" height="7.5" fill="#89c18e"><title>Tir. Untersuchungsausschüsse-Gesetz: 1 von 20 Dokumenten im Modell (5%); Untersuchungsausschüsse, Gesetz</title></rect>
 <rect class="m" x="1123.6" y="360.5" width="7.0" height="7.0" fill="#63a46d"><title>Tir. ParkabgabeG 2006: 5 von 18 Dokumenten im Modell (28%); Parkabgabegesetz 2006, Tiroler</title></rect>
 <rect class="m" x="1101.4" y="416.5" width="6.7" height="6.5" fill="#52985e"><title>Tir. AufenthaltsabgabeG 2003: 7 von 16 Dokumenten im Modell (44%); Aufenthaltsabgabegesetz 2003, Tiroler</title></rect>
 <rect class="m" x="1187.5" y="367.5" width="6.5" height="6.3" fill="#3f894d"><title>TFLAG: 10 von 15 Dokumenten im Modell (67%); Freizeitwohnsitz- und Leerstandsabgabegesetz, Tiroler</title></rect>
@@ -2394,7 +2395,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1123.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Geschäftsordnung für den Umwelt- und Naturschutzbeirat (29 Dokumente)</title></rect>
 <rect class="k" x="1132.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Landschaftsschutzgebiet Donaustadt (29 Dokumente)</title></rect>
 <rect class="k" x="1141.8" y="598.2" width="9.0" height="8.9" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG zwischen dem Bund und den Ländern übe (29 Dokumente)</title></rect>
-<rect class="m" x="1096.2" y="470.6" width="27.1" height="22.5" fill="#88c08d"><title>WStV: 12 von 220 Dokumenten im Modell (5%); Wiener Stadtverfassung</title></rect>
+<rect class="m" x="1096.2" y="470.6" width="27.1" height="22.5" fill="#87bf8c"><title>WStV: 13 von 220 Dokumenten im Modell (6%); Wiener Stadtverfassung</title></rect>
 <rect class="m" x="1148.3" y="470.6" width="24.1" height="22.5" fill="#8dc492"><title>BO für Wien: 7 von 196 Dokumenten im Modell (4%); Bauordnung für Wien</title></rect>
 <rect class="m" x="1139.1" y="493.1" width="20.2" height="18.7" fill="#9ace9e"><title>Wr. KAG 1987: 1 von 136 Dokumenten im Modell (1%); Wiener Krankenanstaltengesetz 1987</title></rect>
 <rect class="m" x="1148.2" y="511.8" width="16.1" height="17.2" fill="#98cd9c"><title>Wiener Landwirtschaftskammergesetz: 1 von 100 Dokumenten im Modell (1%); Wiener Landwirtschaftskammergesetz</title></rect>
@@ -2430,6 +2431,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 494 von 269 513 Dokumenten (1.30%) in 519 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 498 von 269 513 Dokumenten (1.30%) in 520 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

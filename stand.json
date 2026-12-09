@@ -1117,6 +1117,16 @@
       ]
     },
     {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40254279",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
+      ]
+    },
+    {
       "kurz": "Inflationsanpassungsverordnung 2027",
       "gesetzesnummer": "20013291",
       "art": "§",
@@ -39467,6 +39477,18 @@
       "notiz": "Größe von Landtag und Landesregierung, Wahlmodus; Wahlalter und Wahlperiode (geltend seit 9. 7. 2020)"
     },
     {
+      "kurz": "Bgld. L-VG",
+      "gesetzesnummer": "10000141",
+      "art": "Art",
+      "nummer": "46",
+      "dokumentnummer": "LBG40016830",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Untersuchungsausschuss: Beschluss oder Verlangen eines Viertels (Abs 1a; geltend seit 9. 7. 2015)"
+    },
+    {
       "kurz": "K-LVG",
       "gesetzesnummer": "10000208",
       "art": "Art",
@@ -40168,6 +40190,18 @@
       "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 10. 5. 2025)"
     },
     {
+      "kurz": "Tir. Untersuchungsausschüsse-Gesetz",
+      "gesetzesnummer": "10000303",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40055421",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)"
+    },
+    {
       "kurz": "Vlbg. LV",
       "gesetzesnummer": "20000001",
       "art": "Art",
@@ -40414,6 +40448,18 @@
       ],
       "land": "Wien",
       "notiz": "Doppelrolle der Wiener Organe, Untersuchungsantrag; Untersuchungsausschuss (geltend seit 4. 12. 2021)"
+    },
+    {
+      "kurz": "WStV",
+      "gesetzesnummer": "20000308",
+      "art": "§",
+      "nummer": "129d",
+      "dokumentnummer": "LWI40014973",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Wien.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Untersuchungsantrag: Entscheidung des Präsidenten über die Zulässigkeit, Einsetzung ohne Beschluss (geltend seit 4. 12. 2021)"
     },
     {
       "kurz": "WStV",
