@@ -32,8 +32,8 @@ Abgefragt: `ris.py judikatur "LAG 2021 §20"` (Justiz): 0 Treffer; ebenso zu § 
   Annahme 1). Wer am 31. 1. 2027 endet, muss bis zum 28. 2. 2027 geräumt haben (Klemmregel); am 1. 3. 2027 ist die Frist abgelaufen.
 * **Tod ohne gemeinsamen Haushalt ist nicht geregelt (`raeumung_tod`):** § 21 Abs 2 Satz 2 nennt nur Hinterbliebene, die im gemeinsamen Haushalt lebten. Für andere Hinterbliebene sagt das
   Gesetz in diesem Satz nichts; das Modell liefert dann `nichtGeregelt` und nicht „keine Frist“.
-* **Ein Aufschub von höchstens drei Monaten, nur bei Gefahr der Obdachlosigkeit (`aufschub_grenzen`):** Der Wortlaut „höchstens“ ist die Obergrenze; ob und wie lange das Exekutionsgericht aufschiebt, ist
-  nicht modelliert (Ermessen im Rahmen der Obergrenze).
+* **Ein Aufschub von höchstens drei Monaten, nur bei Gefahr der Obdachlosigkeit (`aufschub_grenzen`):** Der Wortlaut „höchstens“ ist die Obergrenze; § 21 Abs 3 sagt, das Exekutionsgericht „hat“ den Aufschub „zu bewilligen“, wenn die
+  Gefahr der Obdachlosigkeit besteht (kein „kann“). Wie lange (bis zur Obergrenze) und ob die Gefahr vorliegt, ist nicht modelliert; nur die Grenze wird geprüft. Das „kann“ steht in Abs 4 (weiterer Aufschub für Hinterbliebene).
 * **Kranke und Frauen in der Schutzfrist (`zwangsraeumung_grenzen`):** Zwangsvollstreckung erst mit ärztlichem Zeugnis, dass sie die Wohnung ohne Gefährdung verlassen können.
 * **Vereinbarungen im Schutzzeitraum nur vor Gericht (`vereinbarung_55_grenzen`):** § 55 verlangt vor Gericht und nach Rechtsbelehrung; für Vereinbarungen außerhalb des Schutzzeitraums sagt § 55 nichts.
 * **Keller und Ställe (`ort_grenzen`):** § 20 Abs 1 verbietet dort Wohnungen; ein anderer Ort ist damit nicht schon erlaubt, es gelten Gesundheit, Würde und baupolizeiliche Vorschriften.
@@ -48,7 +48,7 @@ Abgefragt: `ris.py judikatur "LAG 2021 §20"` (Justiz): 0 Treffer; ebenso zu § 
 ## Nicht modelliert
 
 * Die Anforderungen an die Wohnung im Einzelnen (§ 20 Abs 1 Satz 1 und 3 bis Abs 3: Gesundheit, Würde, Einrichtung, Beleuchtung und Beheizung, Familienwohnungen), das Verfahren nach § 20 Abs 4 (Land- und Forstwirtschaftsinspektion,
-  Bezirksverwaltungsbehörde), weiterer Aufschub für Hinterbliebene tödlich Verunglückter (§ 21 Abs 4, Ermessen), Wirtschaftsgebäude (§ 21 Abs 6), Mietrecht und die Anwendung des Mietrechtsgesetzes, die Verrechnung der Wohnung
+  Bezirksverwaltungsbehörde), weiterer Aufschub für Hinterbliebene tödlich Verunglückter (§ 21 Abs 4, dort „kann“), Wirtschaftsgebäude (§ 21 Abs 6), Mietrecht und die Anwendung des Mietrechtsgesetzes, die Verrechnung der Wohnung
   als Naturalentlohnung und die Rechtsfolge einer Vereinbarung außerhalb von § 55 im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -128,8 +128,8 @@ theorem eigener_haushalt_nie_kuerzer :
   simp [raeumungsfrist] at h1 h2
   omega
 
-/-- § 21 Abs 3 LAG: Kann das Exekutionsgericht einen Aufschub der zwangsweisen Räumung von `monate` Monaten bewilligen? Nur bei Gefahr der Obdachlosigkeit, höchstens drei Monate. Ob es
-    bewilligt, ist nicht modelliert; das Ergebnis sagt nur, ob die Grenze eingehalten ist. -/
+/-- § 21 Abs 3 LAG: Kann das Exekutionsgericht einen Aufschub der zwangsweisen Räumung von `monate` Monaten bewilligen? Nur bei Gefahr der Obdachlosigkeit, höchstens drei Monate. Bei Gefahr der
+    Obdachlosigkeit „hat“ das Gericht nach dem Wortlaut „zu bewilligen“ (zwingend, die Dauer bis zur Obergrenze ist nicht modelliert); das Ergebnis sagt nur, ob die Grenze eingehalten ist. -/
 def aufschubInnerhalbDerGrenze (gefahrObdachlosigkeit : Bool) (monate : Nat) : Bool := gefahrObdachlosigkeit && decide (monate ≤ 3)
 
 /-- Befund (§ 21 Abs 3, beidseitig): drei Monate bei Gefahr innerhalb der Grenze, vier nicht, ohne Gefahr kein Aufschub nach dieser Bestimmung. -/

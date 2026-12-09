@@ -55,7 +55,8 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 * **Wochenendruhe (`wochenendruhe_grenzen`):** 36 Stunden, beginnend spätestens Samstag um 18 Uhr, mit dem Sonntag darin; wer erst
   Samstag um 18.01 Uhr beginnt, verfehlt sie.
 * **Schichtbetrieb (`schicht_grenzen`):** Einzelne Wochenruhen dürfen auf 24 Stunden sinken, aber nur, wenn die Ruhezeiten von vier
-  Wochen im Durchschnitt 36 Stunden ergeben.
+  Wochen im Durchschnitt 36 Stunden ergeben. Eine Ruhe unter 24 Stunden lässt das Modell den ganzen Plan verwerfen (Lesart von Abs 5 Satz 3: „nur Ruhezeiten von mindestens 24 Stunden“ zählen; ob sie nur nicht
+  mitzählt, sagt der Wortlaut nicht).
 
 ## Annahmen
 
@@ -148,7 +149,8 @@ def schichtRuheOk (wochenruhen : List Nat) : Bool :=
   decide (wochenruhen.length = 4) && wochenruhen.all (fun r => decide (24 ≤ r)) && decide (144 ≤ (wochenruhen.foldl (· + ·) 0))
 
 /-- Befund (§ 163 Abs 5, beidseitig): Vier Wochenruhen zu 36 Stunden genügen, auch 24, 24, 48, 48 (Durchschnitt genau 36); 24, 24, 48,
-    47 (143 Stunden) nicht, und eine Ruhe zu 23 Stunden zählt nicht (auch wenn der Durchschnitt stimmt: 23, 49, 36, 36). -/
+    47 (143 Stunden) nicht. Ein Plan mit einer Ruhe unter 24 Stunden wird als Ganzes abgelehnt, auch wenn der Durchschnitt stimmt (23, 49, 36, 36): Lesart von Abs 5 Satz 3 „nur Ruhezeiten von mindestens
+    24 Stunden“ dürfen „herangezogen werden“; das Gesetz sagt nicht, ob die zu kurze Ruhe dann nur nicht mitzählt (sodass Abs 5 Satz 2 mit drei Wochen nicht erfüllt wäre) oder ob sie schlechthin unzulässig ist. -/
 theorem schicht_grenzen :
     schichtRuheOk [36, 36, 36, 36] = true ∧ schichtRuheOk [24, 24, 48, 48] = true ∧
     schichtRuheOk [24, 24, 48, 47] = false ∧ schichtRuheOk [23, 49, 36, 36] = false ∧
@@ -162,7 +164,7 @@ def feiertagsruheGewaehrt (dauerStunden : Nat) : Bool := decide (24 ≤ dauerStu
 theorem feiertagsruhe_grenze : feiertagsruheGewaehrt 24 = true ∧ feiertagsruheGewaehrt 23 = false := by decide
 
 /-- § 163 Abs 7 LAG: Ist der Tag ein Feiertag im Sinne des LAG? Dieselben dreizehn Tage wie § 7 Abs 2 ARG (Wortlaut beider Normen
-    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. -/
+    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. `false` heißt nur: nicht in der Liste des Abs 7; ein „sonstiger Feiertag“ eines Landes nach Abs 8 Satz 2 und 3 ist damit nicht erfasst (Landesrecht, nicht modelliert). -/
 def istFeiertag (d : Datum) : Bool := ARG.Feiertage.istFeiertag d
 
 /-- Befund (§ 163 Abs 7, Definitionsgleichung der Delegation, kein eigener Befund): Das LAG und das ARG kennen im Jahr dieselben Feiertage. -/

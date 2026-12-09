@@ -43,11 +43,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "LAG 2021 §107"` (Justiz): 0 Treffer; ebenso `"LAG 2021 §109"`. Zum Vorgänger (LAG 1984) gibt es Rechtssätze:
+Abgefragt: `ris.py judikatur "LAG 2021 §107"` (Justiz): 0 Treffer; ebenso `"LAG 2021 §109"`. Zum Vorgängerrecht gibt es einen Rechtssatz:
 * **OGH RS0066136** (`ECLI:AT:OGH0002:1981:RS0066136`, 4 Ob 36/81, zu „LAG § 34 Abs 2“): „Bei den dem Dienstnehmer auf Grund dieser Bestimmungen zustehenden
-  Ansprüchen auf das bis zur ordnungsgemäßen Kündigung zustehende Entgelt, handelt es sich um pauschalierte Schadenersatzansprüche.“ Das betrifft die dem § 110 Abs 1
-  und 2 LAG 2021 wortgleiche Vorgängerbestimmung (LAG 1984); die Übertragung auf § 110 ist eine Analogie und hier nicht modelliert (Entschädigung selbst nicht
-  gerechnet).
+  Ansprüchen auf das bis zur ordnungsgemäßen Kündigung zustehende Entgelt, handelt es sich um pauschalierte Schadenersatzansprüche.“ Die Entscheidung stammt von 1981, also **vor dem LAG 1984**; sie
+  betrifft das damals geltende (frühere) Landarbeitsgesetz, dessen § 34 Abs 2 nicht der § 35 Abs 2 des LAG 1984 und schon gar nicht § 110 LAG 2021 ist. Ob die frühere Bestimmung dem § 110 Abs 1 und 2 LAG 2021
+  inhaltlich entspricht, ist nicht geprüft (Wortvergleich nicht möglich); die Übertragung auf § 110 wäre eine Analogie und ist hier nicht modelliert (Entschädigung selbst nicht gerechnet).
 
 ## Befunde
 

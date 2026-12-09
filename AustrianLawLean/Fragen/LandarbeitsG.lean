@@ -39,7 +39,7 @@ theorem frage_urlaub_nach_25_jahren :
 
 /-- **Frage:** Ich arbeite seit zwölf Jahren in einem Forstbetrieb und bekomme am 20. November 2026 die Kündigung des Betriebs. Endet mein Arbeitsverhältnis erst am 31. März 2027?
     **Antwort:** Ja. Nach zwölf vollendeten Arbeitsjahren beträgt die Frist drei Monate (§ 107 Abs 2 LAG); sie endet am 20. Februar 2027, und die Arbeitgeberin kann nur zum Ende eines Kalendervierteljahres kündigen,
-    also zum 31. März 2027 (Lesart der Fristberechnung). Nur bei weniger als zwei vollendeten Arbeitsjahren genügen sechs Wochen: Dann wäre bei Zugang bis 19. November 2026 der 31. Dezember 2026 der Termin gewesen. -/
+    also zum 31. März 2027 (Lesart der Fristberechnung). Ein Kollektivvertrag kann nach den Regeln des § 107 abweichen (nicht modelliert). Nur bei weniger als zwei vollendeten Arbeitsjahren genügen sechs Wochen: Dann wäre bei Zugang bis 19. November 2026 der 31. Dezember 2026 der Termin gewesen. -/
 theorem frage_kuendigung_zwoelf_jahre :
     LAG.Kuendigung.agFrist 12 = .monate 3 ∧
     LAG.Kuendigung.fruehesterTermin ⟨2026, 11, 20⟩ (.monate 3) .kalendervierteljahr = ⟨2027, 3, 31⟩ ∧
@@ -50,7 +50,7 @@ theorem frage_kuendigung_zwoelf_jahre :
 
 /-- **Frage:** Ich wohne mit meiner Familie in einer Dienstwohnung des Betriebs, mein Arbeitsverhältnis endet am 31. März 2027. Muss ich die Wohnung schon nach einem Monat räumen?
     **Antwort:** Nein. Wer einen eigenen Haushalt führt, hat drei Monate nach Beendigung Zeit (§ 21 Abs 2 LAG), hier bis zum 30. Juni 2027; nur wer keinen eigenen Haushalt führt, muss binnen einem Monat räumen
-    (bis zum 30. April 2027). Bei Gefahr der Obdachlosigkeit kann das Exekutionsgericht eine zwangsweise Räumung zusätzlich um höchstens drei Monate aufschieben (Abs 3); das ist nicht modelliert. -/
+    (bis zum 30. April 2027). Droht Obdachlosigkeit, hat das Exekutionsgericht einen Aufschub der zwangsweisen Räumung von höchstens drei Monaten zu bewilligen (Abs 3); das ist nicht modelliert. -/
 theorem frage_dienstwohnung_raeumung :
     LAG.Dienstwohnung.raeumungsfrist false true false = .binnenMonaten 3 ∧
     LAG.Dienstwohnung.raeumungEnde ⟨2027, 3, 31⟩ (.binnenMonaten 3) = some ⟨2027, 6, 30⟩ ∧

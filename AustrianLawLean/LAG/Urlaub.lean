@@ -52,9 +52,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LAG" --gericht Justiz --text` (20 Treffer) und `"LAG 2021 §98"`, `"LAG 2021 §105"` (je 0 Treffer). Keine Entscheidung zu den §§ 98 ff LAG 2021. Der OGH
-hat zum Vorgänger „LAG §65b“ und „§68“ entschieden (RS0063938, `ECLI:AT:OGH0002:1982:RS0063938`): „Auch das neue UrlG bindet die Übertragung von
+hat 1982 zu „LAG §65b“ und „§68“ des damals geltenden (früheren) Landarbeitsgesetzes entschieden (RS0063938, `ECLI:AT:OGH0002:1982:RS0063938`): „Auch das neue UrlG bindet die Übertragung von
 Ansprüchen auf Urlaub oder Resturlaub an keine besonderen Voraussetzungen, also auch nicht an eine Geltendmachung des Urlaubsanspruches durch den
-Arbeitnehmer.“ Das betrifft das UrlG und die Vorgängerbestimmungen des LAG 1984 (nicht dessen §§ 98 ff); eine Übertragung auf § 100 Abs 7 LAG 2021 wäre
+Arbeitnehmer.“ Das betrifft das UrlG und Vorgängerbestimmungen vor dem LAG 1984 (die Paragrafen sind weder die §§ 98 ff LAG 2021 noch die Bestimmungen des LAG 1984 gleicher Nummer); eine Übertragung auf § 100 Abs 7 LAG 2021 wäre
 eine Analogie und ist nicht modelliert. Das Modul `AngG.Arbeitsvertrag` führt die Spannung des unionsrechtlich gesicherten Urlaubs (OGH RS0134421) für
 § 4 Abs 5 UrlG; ob sie für § 100 Abs 7 LAG gilt, ist offen (Issue-Kandidat); das Modell rechnet die Frist nach dem Wortlaut.
 
@@ -88,7 +88,7 @@ eine Analogie und ist nicht modelliert. Das Modul `AngG.Arbeitsvertrag` führt d
 
 ## Nicht modelliert
 
-* Umstellung auf das Kalenderjahr durch Kollektivvertrag oder Betriebsvereinbarung (§ 98 Abs 4), zusätzlicher Urlaub für begünstigte Behinderte (§ 98 Abs 5), der
+* Umstellung auf das Kalenderjahr durch Kollektivvertrag oder Betriebsvereinbarung (§ 98 Abs 4), zusätzlicher Urlaub für begünstigte Behinderte (§ 98 Abs 5 Satz 1) und die Aufrechterhaltung von Ansprüchen, die „nach den Ausführungsgesetzen zum Landarbeitsgesetz 1984 […] bis zum Ablauf des 31. Dezember 2019 gegolten haben“ (Satz 2: `ausmass` ist nur das gesetzliche Ausmaß, ein höherer Anspruch nach altem Landesrecht kann daneben bestehen), der
   Antritt nach Vereinbarung und Rücksichtnahme (§ 100 Abs 1), der Selbstantritt mit Betriebsrat (§ 100 Abs 6, im Modul `UrlG.Anspruch` für § 4 Abs 4 UrlG), das
   Verbot der Urlaubsvereinbarung bei bekannter Verhinderung (§ 100 Abs 4), Teilzeit, der Mindesturlaub nach der Richtlinie 2003/88/EG, Aufzeichnungen (§ 104).
 

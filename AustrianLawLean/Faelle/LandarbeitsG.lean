@@ -13,8 +13,8 @@ import AustrianLawLean.LAG.Urlaubsersatz
 
 Jonas arbeitet seit dem 1. März 2014 als Forstfacharbeiter auf einem Gutsbetrieb im Waldviertel (Land- und Forstwirtschaft, LAG 2021). Er verdient 3 000 Euro im Monat, das
 Jahresentgelt einschließlich Naturalbezügen beträgt 36 000 Euro, die Normalarbeitszeit 40 Stunden in der Woche. Er wohnt mit seiner Familie, also mit eigenem Haushalt,
-in einer Dienstwohnung des Betriebs. Am 20. November 2026 geht ihm die Kündigung des Betriebs zu. Aus dem Urlaubsjahr 2025/26 (Arbeitsjahr vom 1. März 2025 bis 28. Februar 2026) hat er 6 Werktage Urlaub offen, aus
-dem Jahr davor noch 10. Das laufende Arbeitsjahr hat am 1. März 2026 begonnen; Urlaub hat er darin nicht verbraucht. Das Urlaubsentgelt beträgt 120 Euro je Werktag.
+in einer Dienstwohnung des Betriebs. Am 20. November 2026 geht ihm die Kündigung des Betriebs zu. Sein Urlaubsjahr ist das Arbeitsjahr (1. März bis 28. Februar). Aus dem Urlaubsjahr 2026/27 (1. März 2026 bis 28. Februar 2027) hat er noch alle 30 Werktage offen, aus dem Jahr 2025/26 noch 6
+und aus dem Jahr 2024/25 noch 10. Das neue Arbeitsjahr 2027/28 hat am 1. März 2027 begonnen; Urlaub hat er darin nicht verbraucht. Das Urlaubsentgelt beträgt 120 Euro je Werktag.
 
 Wann endet das Arbeitsverhältnis? Wie viel Freizeit steht Jonas in der Kündigungsfrist zu? Bis wann muss er die Wohnung räumen? Hat er Anspruch auf Abfertigung, und wie hoch ist sie,
 wann ist sie fällig? Was bekommt er für den offenen Urlaub, und was wäre, wenn er selbst gekündigt hätte?
@@ -26,11 +26,12 @@ Das Landarbeitsgesetz 2021 ist ein unmittelbar anwendbares Bundesgesetz (Begrün
   Kalendervierteljahres: der 31. März 2027 (Lesart der Fristberechnung, siehe `LAG.Kuendigung`).
 * **Freizeit (`jonas_freizeit`):** Auf Verlangen ein Fünftel der Normalarbeitszeit: acht Stunden (480 Minuten) in der Woche (§ 108 Abs 1); wenn er die Freizeit nicht verlangt, kein Anspruch.
 * **Wohnung (`jonas_wohnung`):** Mit eigenem Haushalt drei Monate nach Beendigung, bis zum 30. Juni 2027 (§ 21 Abs 2; Klemmregel am 31. März); ohne eigenen Haushalt wäre es ein Monat, der 30. April 2027.
-* **Abfertigung (`jonas_abfertigung`):** Beginn vor 2020 und kein Übertritt: Abfertigung alt (§ 111 Abs 1). 13 volle Arbeitsjahre am 31. März 2027 sind 52 % des Jahresentgelts, also 18 720 Euro (1 872 000 Cent). Davon sind
+* **Abfertigung (`jonas_abfertigung`):** Beginn vor 2020 und kein Übertritt: Abfertigung alt (§ 111 Abs 1; Lesart, dass „bis zum Ablauf des 31. Dezember 2019 … anwendbar war“ den Beginn bis dahin meint). 13 volle Arbeitsjahre am 31. März 2027 sind 52 % des Jahresentgelts, also 18 720 Euro (1 872 000 Cent). Davon sind
   30 % des Jahresentgelts, 10 800 Euro, sofort fällig, der Rest von 7 920 Euro in fünf Raten zu 1 584 Euro, die erste am 1. Juni 2027 (Abs 6; Lesart „drittfolgender Monat“).
-* **Urlaubsersatz (`jonas_urlaub`):** Für das laufende Arbeitsjahr (31 Tage von 365) aliquot 30 mal 31/365 Werktage, 305,75 Euro bei 120 Euro Tagessatz (Abs 1, abgerundet); aus dem Jahr 2025/26
-  sind die 6 Werktage noch nicht verjährt, aus dem Jahr davor (Ende 29. 2. 2024, Frist bis 28. 2. 2026) schon (§ 105 Abs 3 mit § 100 Abs 7).
-* **Selbstkündigung (`variante_selbstkuendigung`):** Wer selbst kündigt, hat nach § 111 Abs 5 keinen Anspruch auf Abfertigung, es sei denn, ein Fall des Abs 7 liegt vor.
+* **Urlaubsersatz (`jonas_urlaub`):** Für das laufende Arbeitsjahr 2027/28 (31 Tage von 365) aliquot 30 mal 31/365 Werktage, 305,75 Euro bei 120 Euro Tagessatz (Abs 1, abgerundet). Aus den Vorjahren zählen die 30 Werktage
+  aus 2026/27 und die 6 aus 2025/26 (Frist bis 28. 2. 2028), insgesamt 36 Werktage (4 320 Euro); die 10 aus 2024/25 sind am 31. 3. 2027 verjährt (Ende 28. 2. 2025, Frist bis 28. 2. 2027; § 105 Abs 3 mit § 100 Abs 7,
+  Lesart der Fristberechnung nach § 902 ABGB). Am 28. 2. 2027 wären es noch 46.
+* **Selbstkündigung (`variante_selbstkuendigung`):** Wer selbst kündigt, hat nach § 111 Abs 5 keinen Anspruch auf Abfertigung, es sei denn, ein Fall des Abs 7 (oder des § 111a Abs 2, nicht modelliert) liegt vor.
 * **Vereinbarung im Schutzzeitraum (`variante_vereinbarung`):** Eine neue Vereinbarung über die Dienstwohnung während des Kündigungsschutzes geht nur vor Gericht nach Rechtsbelehrung (§ 55).
 
 ## Verwendete Normen
@@ -87,12 +88,14 @@ theorem jonas_abfertigung :
     Abfertigung.anspruch .kuendigungArbeitgeber false false false = .gebuehrt := by
   decide +kernel
 
-/-- Teil 5: Urlaubsersatz für das laufende Arbeitsjahr (30 Werktage, 31 von 365 Tagen, nichts verbraucht, Tagessatz 12 000 Cent): 30 575 Cent; Vorjahre: nur 2025/26 zählt (6 Werktage), 2023/24 ist verjährt. -/
+/-- Teil 5: Urlaubsersatz für das laufende Arbeitsjahr (30 Werktage, 31 von 365 Tagen, nichts verbraucht, Tagessatz 12 000 Cent): 30 575 Cent; Vorjahre: 2026/27 (30) und 2025/26 (6) zählen, 2024/25 (10) ist verjährt: 36 Werktage,
+    432 000 Cent; am 28. 2. 2027 (letzter Tag der Frist) wären es 46. -/
 theorem jonas_urlaub :
     Urlaub.ausmass 156 = 30 ∧
     Urlaubsersatz.ersatzCent .kuendigungArbeitgeber ⟨30, 31, 365, 0⟩ 12000 = 30575 ∧
-    Urlaubsersatz.vorjahreWerktage [(⟨2026, 2, 28⟩, 6), (⟨2024, 2, 29⟩, 10)] ⟨2027, 3, 31⟩ 0 = 6 ∧
-    Urlaubsersatz.vorjahreWerktage [(⟨2026, 2, 28⟩, 6), (⟨2024, 2, 29⟩, 10)] ⟨2026, 2, 28⟩ 0 = 16 := by
+    Urlaubsersatz.vorjahreWerktage [(⟨2027, 2, 28⟩, 30), (⟨2026, 2, 28⟩, 6), (⟨2025, 2, 28⟩, 10)] ⟨2027, 3, 31⟩ 0 = 36 ∧
+    36 * 12000 = 432000 ∧
+    Urlaubsersatz.vorjahreWerktage [(⟨2027, 2, 28⟩, 30), (⟨2026, 2, 28⟩, 6), (⟨2025, 2, 28⟩, 10)] ⟨2027, 2, 28⟩ 0 = 46 := by
   decide +kernel
 
 /-- Variante: Hätte Jonas selbst gekündigt, gebührt keine Abfertigung (ohne Fall des Abs 7); mit einem Fall (etwa Berufsunfähigkeit festgestellt) bleibt der Anspruch. -/

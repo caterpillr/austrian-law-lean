@@ -26,8 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2021. Die Rechtsprechung zu § 10 UrlG (RS0133974, RS0134421; siehe
-`UrlG.Ersatzleistung`) betrifft das UrlG; ob sie für § 105 LAG gilt, ist offen (Analogie, nicht modelliert). Der Rechtssatz RS0063938 (OGH, 4 Ob 72/82) nennt
-„§ 68 Abs 2 LAG“ (LAG 1984) neben § 9 Abs 2 UrlG als Urlaubsentschädigung der Erben; sie betrifft die Vorgängerbestimmung, nicht § 105.
+`UrlG.Ersatzleistung`) betrifft das UrlG; ob sie für § 105 LAG gilt, ist offen (Analogie, nicht modelliert). Der Rechtssatz RS0063938 (OGH, 4 Ob 72/82, 1982) nennt
+„§ 68 Abs 2 LAG“ neben § 9 Abs 2 UrlG als Urlaubsentschädigung der Erben; das ist das vor dem LAG 1984 geltende (frühere) Landarbeitsgesetz (der § 68 des LAG 1984 regelt etwas anderes: Anrechnungsbestimmungen), nicht § 105 LAG 2021.
 
 ## Befunde
 

@@ -35,7 +35,9 @@ für § 10 AZG die Rechtsprechung zum Überstundenzuschlag und zum Freizeitausgl
   90 Minuten je Überstunde (`freizeitausgleich_laenger`).
 * **100 Prozent statt 50 (`nachtarbeit_100`):** Für Arbeit in der Nachtruhezeit, an Sonntagen und an freien Tagen gebührt ein Zuschlag von
   100 Prozent „abweichend von Abs. 2“. Das Modell liest das als Ersatz, nicht als Zuschlag auf den Überstundenzuschlag (Lesart); eine
-  Überstunde am Sonntag kostet danach das Doppelte des Stundenlohns, nicht das Zweieinhalbfache.
+  Überstunde am Sonntag kostet danach das Doppelte des Stundenlohns, nicht das Zweieinhalbfache. **Gegenindiz im Gesetz:** Abs 4 Satz 3 sagt, bei einer kollektivvertraglichen Abweichung für die Nachtruhezeit
+  müsse „ein Überstundenzuschlag nach Abs. 2 unberührt bleiben“; das spricht dafür, dass nach dem Gesetz neben den 100 % in der Nachtruhezeit ein Überstundenzuschlag nach Abs 2 gedacht sein könnte (oder nur, dass
+  der KV ihn nicht kürzen darf). Offen, Issue-Kandidat; das Modell nimmt die Ersatz-Lesart.
 * **Mehr Prozent, mehr Entgelt (`entgelt_monoton_in_prozent`):** Der Mindestbetrag wächst mit dem Zuschlagssatz.
 * **Feiertagsarbeit (`feiertagsarbeit_doppelt`):** Wer an einem Feiertag arbeitet, erhält das regelmäßige Entgelt plus das Entgelt für die
   Arbeit, bei gleichem Betrag das Doppelte.
@@ -108,7 +110,8 @@ example :
     ueberstundenAbgeltung 1200 2 false = Abgeltung.geld 3600 ∧ ueberstundenAbgeltung 1200 2 true = Abgeltung.freizeit 180 := by decide
 
 /-- Befund (§ 166 Abs 2, beidseitig, Rechenbeispiele mit exaktem Ergebnis): Bei 1 200 Cent Stundenlohn sind es für eine Überstunde mindestens
-    1 800 Cent; bei 1 233 Cent bestimmt die Rundung das Ergebnis: 1 849,5 wird zu 1 850 aufgerundet, 1 232 Cent ergeben genau 1 848. -/
+    1 800 Cent; bei 1 233 Cent bestimmt die Rundung das Ergebnis: 1 849,5 wird zu 1 850 aufgerundet, 1 232 Cent ergeben genau 1 848. Der Betrag wird **einmal auf der Summe** aufgerundet (Annahme 2): zwei Überstunden zu 1 233 Cent
+    ergeben 3 699 Cent, nicht 2 mal 1 850 = 3 700 (Rundung je Stunde); das Gesetz sagt nichts zur Rundung. -/
 theorem ueberstunde_rechenbeispiele :
     mindestentgeltCent 1200 1 50 = 1800 ∧ mindestentgeltCent 1233 1 50 = 1850 ∧ mindestentgeltCent 1232 1 50 = 1848 ∧
     mindestentgeltCent 1233 2 50 = 3699 := by decide

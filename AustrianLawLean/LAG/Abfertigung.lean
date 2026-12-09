@@ -7,10 +7,13 @@ import AustrianLawLean.AngG.AbfertigungAlt
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0.
 * § 111 (`NOR40232730`): in der Fassung vom 1. Jänner 2027 gleich.
 * § 96 (`NOR40232715`, Übertritt): in der Fassung vom 1. Jänner 2027 gleich.
-* **§ 95 (zwei Fassungen):** bis 31. Dezember 2027 `NOR40232714`, ab 1. Jänner 2028 `NOR40280860` (BGBl. I Nr. 88/2026). Die Fassung ab 2028 ergänzt Abs 1 Z 4 lit a um die
-  Einmalprämie in eine Lebensversicherung und fügt Abs 5 an (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`).
+* **§ 95 (zwei Fassungen):** bis 31. Dezember 2027 `NOR40232714`, ab 1. Jänner 2028 `NOR40280860` (BGBl. I Nr. 88/2026, Inkrafttreten nach § 430 Abs 23 LAG, ohne eigene Übergangsbestimmung). Die Fassung ab 2028 ergänzt Abs 1 Z 4 lit a um die
+  Einmalprämie in eine Lebensversicherung, **verlangt für die Pensionszusatzversicherung zusätzlich, dass sie „im Verfügungszeitpunkt bereits“ abgeschlossen ist** (Voraussetzung, nicht modelliert), und fügt Abs 5 an
+  (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`); welcher Zeitpunkt (Beendigung oder Verfügung) für die Fassung maßgeblich ist, sagt § 430 Abs 23 nicht, `fassungAm` nimmt den `stichtag` als gegeben.
+* § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist nicht modelliert (siehe „Nicht modelliert“).
 
-Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); es gibt keine Landes-Ausführungsgesetze zu modellieren.
+Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`). § 111 Abs 1 verweist allerdings für den Anwendungsbereich auf die „Ausführungsbestimmung zu § 31 des Landarbeitsgesetzes 1984“, also auf das
+frühere Landesrecht (Annahme 1); dieses selbst ist nicht modelliert.
 
 Zitate:
 * **§ 111 Abs 1 LAG:** „Die Abs. 2 bis 9 sind auf Arbeitsverhältnisse anzuwenden, auf die bis zum Ablauf des 31. Dezember 2019 die jeweilige Ausführungsbestimmung zu § 31 des
@@ -30,7 +33,8 @@ Zitate:
 * **§ 95 Abs 2 Satz 2 LAG (beide Fassungen):** „Im Falle eines innerhalb der Verfügungsfrist eingeleiteten arbeitsgerichtlichen Verfahrens über abfertigungsrelevante Umstände (etwa
   Entgeltansprüche oder die Art der Beendigung des Arbeitsverhältnisses) kann die Arbeitnehmerin bzw. der Arbeitnehmer entweder innerhalb der Frist nach dem ersten Satz oder innerhalb
   von sechs Monaten nach dem Eintritt der Rechtskraft des Gerichtsurteils verfügen.“
-* **§ 95 Abs 1 Z 4 lit a LAG (nur ab 1. 1. 2028, Zusatz):** „oder als Einmalprämie in eine nachweislich abgeschlossene Lebensversicherung“
+* **§ 95 Abs 1 Z 4 lit a LAG (bis 31. 12. 2027):** „Einmalprämie für eine von der bzw. vom Anwartschaftsberechtigten nachweislich abgeschlossene Pensionszusatzversicherung“
+* **§ 95 Abs 1 Z 4 lit a LAG (ab 1. 1. 2028):** „Einmalprämie für eine von der bzw. vom Anwartschaftsberechtigten im Verfügungszeitpunkt bereits nachweislich abgeschlossene Pensionszusatzversicherung (§ 108b EStG 1988) oder als Einmalprämie in eine nachweislich abgeschlossene Lebensversicherung“
 * **§ 95 Abs 5 LAG (nur ab 1. 1. 2028, Satz 1):** „Die bzw. der Anwartschaftsberechtigte hat bei Beendigung des Arbeitsverhältnisses, ausgenommen in den in § 93 Abs. 2 genannten Fällen, einen
   Rechtsanspruch auf die kostenfreie Übertragung ihrer bzw. seiner gesamten Abfertigungsanwartschaft oder von Teilen der Abfertigungsanwartschaft in ein Standardprodukt zur Übertragung von
   Vorsorgeansprüchen (§ 12b PKG) einer Pensionskasse; vor der Übertragung sind alle Pflichten gemäß § 19c PKG zu erfüllen.“
@@ -51,13 +55,16 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 * **Staffel in Prozent des Jahresentgelts (`prozent_staffel`):** nach 3 vollen Arbeitsjahren 12 %, 100 % nach 25 (12 + 22 mal 4), dann gleich bis zum 40.; die Stufe ab dem 40. Arbeitsjahr ist als
   Lesart gelesen (Annahme 2).
 * **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
-  „erhalten“ bleiben (hier: Z 5 entfällt nach Abs 8, wenn der gemeinsame Haushalt mit dem Kind aufgehoben wurde).
+  „erhalten“ bleiben, aber nur dort, wo die Arbeitnehmerin bzw. der Arbeitnehmer das Arbeitsverhältnis auflösen (Schlusssatz des Abs 7: Selbstkündigung, vorzeitiger Austritt). Bei verschuldeter Entlassung hilft Abs 7 nicht (Lesart).
+  Eine weitere Ausnahme steht in § 111a Abs 2 (Auflösung durch die Arbeitnehmerseite, ausgenommen vorzeitiger Austritt ohne wichtigen Grund, um bei einer anderen Arbeitgeberin bzw. einem anderen Arbeitgeber eine
+  Teilpension nach § 4a APG zu beziehen); sie ist nicht modelliert und müsste in `abs7Fall` eingehen.
+  Z 5 entfällt nach Abs 8, wenn der gemeinsame Haushalt mit dem Kind aufgehoben wurde.
 * **Tod (`anspruch_ausgaenge`):** Nach Abs 10 gebührt die Abfertigung nur den gesetzlichen Erben, zu deren Erhaltung die Arbeitnehmerin bzw. der Arbeitnehmer verpflichtet war, und zwar „nach Maßgabe der
   Abs. 3 und 4“ (ohne Halbierung, anders als bei § 23 Abs 6 AngG).
 * **30 Prozent sofort, der Rest in fünf Raten (`faellig_plus_raten`):** Die Raten ergeben zusammen den Rest; der Cent-Rest fällt in die letzte Rate.
 * **Verfügungsfrist (§ 95 Abs 2, `verfuegungsfrist_grenzen`):** Sechs Monate nach Beendigung; wird in der Frist ein arbeitsgerichtliches Verfahren eingeleitet, verlängert sie sich auf sechs Monate nach
   Rechtskraft, wenn das später endet.
-* **Fassungen von § 95 (`fassung_2028_mehr`):** Die Fassung ab 1. 1. 2028 kennt zwei Verfügungen mehr (Lebensversicherung, Standardprodukt); alles, was bis 2027 möglich ist, bleibt möglich.
+* **Fassungen von § 95 (`fassung_2028_mehr`):** Die Fassung ab 1. 1. 2028 kennt zwei Verfügungen mehr (Lebensversicherung, Standardprodukt); jede der hier modellierten Arten der Verfügung, die bis 2027 möglich ist, bleibt der Art nach möglich. Die Voraussetzung „im Verfügungszeitpunkt bereits nachweislich abgeschlossen“ für die Pensionszusatzversicherung ab 2028 ist **nicht** modelliert: wer die Versicherung erst nach der Verfügung abschließt, kann nach 2028 nicht mehr so verfügen, bis 2027 schon. Das Modell sagt nur „der Art nach möglich“.
 
 ## Annahmen und Lesarten
 
@@ -70,7 +77,7 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 
 ## Nicht modelliert
 
-* Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
+* § 111a (Abfertigung bei Teilpension), Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
   Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
   Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
 
@@ -153,21 +160,24 @@ inductive Anspruch where
   | nurUnterhaltsberechtigteErben
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 5, 7, 8 und 10 LAG: Gebührt die Abfertigung? Bei den drei Beendigungen des Abs 5 bleibt der Anspruch nach Abs 7 erhalten, wenn ein Fall des Abs 7 vorliegt (`abs7Fall`, Voraussetzungen
-    Eingabe) und nicht Abs 8 (gemeinsamer Haushalt mit dem Kind aufgehoben, `haushaltAufgehoben`) den Fall der Z 5 ausschließt (`abs7Z5`). Dass die Mindestdauer von drei vollen Arbeitsjahren
-    vorliegt, ist hier vorausgesetzt (`prozent`). -/
+/-- § 111 Abs 5, 7, 8 und 10 LAG: Gebührt die Abfertigung? Abs 7 sagt, der Anspruch „bleibt erhalten, wenn“ die Arbeitnehmerin bzw. der Arbeitnehmer „das Arbeitsverhältnis auflösen“ (Abs 7, Schlusssatz); damit kann er nur
+    bei **Selbstkündigung** und **vorzeitigem Austritt ohne wichtigen Grund** erhalten bleiben (Lesart: eine Entlassung ist keine Auflösung durch die Arbeitnehmerseite). Bei verschuldeter Entlassung
+    gebührt nichts, auch wenn die Voraussetzungen eines Abs-7-Falls (z. B. Pension) vorliegen. Eingabe: `abs7Fall` (Voraussetzungen Eingabe), `abs7Z5` und `haushaltAufgehoben` (Abs 8: gemeinsamer Haushalt mit dem Kind
+    aufgehoben, schließt Z 5 aus). Dass die Mindestdauer von drei vollen Arbeitsjahren vorliegt, ist hier vorausgesetzt (`prozent`). -/
 def anspruch (b : Beendigung) (abs7Fall abs7Z5 haushaltAufgehoben : Bool) : Anspruch :=
   match b with
   | .tod => .nurUnterhaltsberechtigteErben
-  | .selbstkuendigung | .unberechtigterAustritt | .verschuldeteEntlassung =>
+  | .selbstkuendigung | .unberechtigterAustritt =>
     if abs7Fall && !(abs7Z5 && haushaltAufgehoben) then .gebuehrt else .gebuehrtNicht
+  | .verschuldeteEntlassung => .gebuehrtNicht
   | _ => .gebuehrt
 
-/-- Befund (§ 111 Abs 5, 7, 8, 10, alle Ausgänge): Selbstkündigung ohne Abs-7-Fall: nein; mit einem Fall (Z 1 bis 4): ja; Z 5 mit aufgehobenem Haushalt: nein, ohne: ja; Arbeitgeberkündigung: ja; Tod: nur Erben mit Unterhaltspflicht. -/
+/-- Befund (§ 111 Abs 5, 7, 8, 10, alle Ausgänge): Selbstkündigung ohne Abs-7-Fall: nein; mit einem Fall (Z 1 bis 4): ja; Z 5 mit aufgehobenem Haushalt: nein, ohne: ja; verschuldete Entlassung: nie, auch mit Abs-7-Fall (Abs 7 betrifft nur Auflösung durch die Arbeitnehmerseite); Arbeitgeberkündigung: ja; Tod: nur Erben mit Unterhaltspflicht. -/
 theorem anspruch_ausgaenge :
     anspruch .selbstkuendigung false false false = .gebuehrtNicht ∧ anspruch .selbstkuendigung true false false = .gebuehrt ∧
     anspruch .selbstkuendigung true true true = .gebuehrtNicht ∧ anspruch .selbstkuendigung true true false = .gebuehrt ∧
-    anspruch .verschuldeteEntlassung false false false = .gebuehrtNicht ∧ anspruch .kuendigungArbeitgeber false false false = .gebuehrt ∧
+    anspruch .verschuldeteEntlassung false false false = .gebuehrtNicht ∧ anspruch .verschuldeteEntlassung true false false = .gebuehrtNicht ∧
+    anspruch .unberechtigterAustritt true false false = .gebuehrt ∧ anspruch .kuendigungArbeitgeber false false false = .gebuehrt ∧
     anspruch .tod false false false = .nurUnterhaltsberechtigteErben := by decide
 
 /-- Befund (§ 111 Abs 5): Ohne Abs-7-Fall gebührt nur bei den drei Ausschluss-Beendigungen nichts; bei allen anderen außer Tod immer. -/
@@ -248,7 +258,8 @@ theorem verfuegung_grenzen :
     verfuegungMoeglich .bis2027 false .standardprodukt = false ∧ verfuegungMoeglich .ab2028 false .standardprodukt = true ∧
     verfuegungMoeglich .bis2027 false .auszahlung = true ∧ verfuegungMoeglich .ab2028 true .auszahlung = false := by decide
 
-/-- Befund (§ 95, Vergleich der Fassungen): Was bis 2027 möglich ist, bleibt ab 2028 möglich, und es kommen Verfügungen dazu (`lebensversicherung`, `standardprodukt`). -/
+/-- Befund (§ 95, Vergleich der Fassungen): Jede Art der Verfügung, die bis 2027 möglich ist, ist der Art nach auch ab 2028 möglich (die zusätzliche Voraussetzung „im Verfügungszeitpunkt bereits“ ist nicht modelliert), und es
+    kommen Verfügungen dazu (`lebensversicherung`, `standardprodukt`). -/
 theorem fassung_2028_mehr (a : Bool) (v : Verfuegung) :
     (verfuegungMoeglich .bis2027 a v = true → verfuegungMoeglich .ab2028 a v = true) ∧
     verfuegungMoeglich .ab2028 false .lebensversicherung = true ∧ verfuegungMoeglich .bis2027 false .lebensversicherung = false := by

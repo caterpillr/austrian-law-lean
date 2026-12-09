@@ -7,8 +7,11 @@ gleich; eine kundgemachte künftige Fassung gibt es nicht (abgefragt mit `--datu
 
 ## Rechtsnatur des LAG: kein Grundsatzgesetz
 
-Das LAG 2021 (BGBl. I Nr. 78/2021) ist ein Bundesgesetz, dessen Bestimmungen unmittelbar anwendbar sind; es gibt in ihm
-keine Grundsatzbestimmungen und keine Landes-Ausführungsgesetze, die zu modellieren wären. Belege im RIS:
+Das LAG 2021 (BGBl. I Nr. 78/2021) ist ein Bundesgesetz, dessen Bestimmungen unmittelbar anwendbar sind; es enthält
+keine Grundsatzbestimmungen, und für die hier modellierten Paragraphen gibt es keine Landes-Ausführungsgesetze, die zu modellieren wären.
+Das heißt nicht, dass das LAG nirgends auf Landesrecht verweist (Volltextsuche über alle 437 Bestimmungen am 9. 12. 2026, Suchbegriffe „Grundsatz“, „Ausführungsgesetz“, „Ausführungsbestimmung“, „Landesgesetz“):
+„Grundsatz“ steht nur in § 141 (anderer Zusammenhang); die Ausführungsgesetze zum Landarbeitsgesetz 1984 nennt § 163 Abs 8 Satz 2 (sonstige Feiertage bleiben im jeweiligen Bundesland aufrecht), die Ausführungsbestimmung zu § 31
+des Landarbeitsgesetzes 1984 nennt § 111 Abs 1 (Abfertigung alt) und § 147 Abs 2 verpflichtet „die Landesgesetzgebung“ zu einer Auskunftspflicht gegenüber der Gleichbehandlungsanwaltschaft. Belege im RIS:
 * **Art 11 Abs 1 Z 9 B-VG** (`NOR40261486`): „Bundessache ist die Gesetzgebung, Landessache die Vollziehung in folgenden
   Angelegenheiten: […] 9. Arbeiterrecht sowie Arbeiter- und Angestelltenschutz, soweit es sich um land- und forstwirtschaftliche
   Arbeiter und Angestellte handelt.“
@@ -20,7 +23,7 @@ keine Grundsatzbestimmungen und keine Landes-Ausführungsgesetze, die zu modelli
   folgender Rechtsvorschriften außer Kraft, soweit sie seit 1. Jänner 2020 als Bundesrecht weitergelten: 1. Burgenländische
   Landarbeitsordnung 1977 […]“ (alle neun Landarbeitsordnungen). § 429 LAG (`NOR40233048`): „[…] 2. soweit sie dem Land zukommt, die Landesregierung.“
 * Vor dem 1. Jänner 2020 lag die Gesetzgebung nach Art 12 Abs 1 Z 6 B-VG alter Fassung beim Bund nur in den Grundsätzen; OGH
-  RS0133121 (siehe unten) nennt diese Fassung ausdrücklich.
+  RS0133121 (siehe unten) bezieht sich auf Art 12 Abs 1 Z 6 B-VG (in der damaligen Fassung).
 
 Was bleibt, ist Landesrecht an den Rändern (die „sonstigen Feiertage“ der Ausführungsgesetze zum LAG 1984 nach § 163 Abs 8 und die
 Vollziehung durch die Landesregierung); beides ist nicht modelliert (siehe „Nicht modelliert“).
@@ -216,7 +219,8 @@ theorem keine_ueberstunden_in_den_grenzen (g : Grundlage) (tn wn : Nat) (w : Woc
   cases g <;> simp [ueberstunden, h0] <;> omega
 
 /-- Befund (§ 153 Abs 6 Satz 2): Bei Arbeitsbereitschaft nach Kollektivvertrag gibt es nach dem Wortlaut („§ 159 ist nicht
-    anzuwenden“) keine Überstunden, auch nicht mit 60 Stunden in der Woche (Definitionsgleichung, kein eigener Befund). -/
+    anzuwenden“) keine Überstunden, auch nicht mit 60 Stunden in der Woche (Lesart des Wortlauts: kein Überstundenbegriff statt nur keine Überstunden nach den Grenzen des § 159; Definitionsgleichung, kein eigener
+    Befund). Die Höchstgrenzen des § 160 gelten weiter (`hoechstgrenzenVerstoesse`). -/
 theorem arbeitsbereitschaft_keine_ueberstunden (tn wn : Nat) (w : Woche) :
     ueberstunden .arbeitsbereitschaft tn wn w = 0 := rfl
 
@@ -230,13 +234,13 @@ def spitzeWochenNormalarbeitszeitZulaessig (wn : Nat) : Bool := decide (wn ≤ 4
     `wochen` sind die wöchentlichen Normalarbeitszeiten des Jahres. -/
 def jahresdurchschnittEingehalten (wochen : List Nat) : Bool := decide (stundenSumme wochen ≤ 40 * wochen.length)
 
-/-- Befund (§ 155 Abs 1, beidseitig): 43 Stunden sind in der Arbeitsspitze zulässig, 44 nicht; im Jahresdurchschnitt: 20 Wochen zu
-    43 Stunden und 20 Wochen zu 37 Stunden halten ihn genau ein (1600 Stunden, Durchschnitt 40); eine Stunde mehr in einer einzigen
-    Woche (1601 Stunden) hält ihn nicht mehr ein. -/
+/-- Befund (§ 155 Abs 1, beidseitig): 43 Stunden sind in der Arbeitsspitze zulässig, 44 nicht; im Jahresdurchschnitt (ein Jahr gelesen als 52 Wochen, Lesart): 26 Wochen zu
+    43 Stunden und 26 Wochen zu 37 Stunden halten ihn genau ein (2 080 Stunden, Durchschnitt 40); eine Stunde mehr in einer einzigen
+    Woche (2 081 Stunden) hält ihn nicht mehr ein. -/
 theorem arbeitsspitzen_grenzen :
     spitzeWochenNormalarbeitszeitZulaessig 43 = true ∧ spitzeWochenNormalarbeitszeitZulaessig 44 = false ∧
-    jahresdurchschnittEingehalten (List.replicate 20 43 ++ List.replicate 20 37) = true ∧
-    jahresdurchschnittEingehalten (List.replicate 20 43 ++ List.replicate 19 37 ++ [38]) = false := by decide
+    jahresdurchschnittEingehalten (List.replicate 26 43 ++ List.replicate 26 37) = true ∧
+    jahresdurchschnittEingehalten (List.replicate 26 43 ++ List.replicate 25 37 ++ [38]) = false := by decide
 
 /-- Welche Höchstgrenze nach § 160 gilt: die Regel (11 und 52 Stunden), die Arbeitsspitze oder Gleitzeit nach § 156 Abs 4 Satz 2
     (12 und 60, Abs 1 und 2) oder die Arbeitsbereitschaft nach § 153 Abs 6 (12 und 60, Abs 4). -/
