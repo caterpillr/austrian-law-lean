@@ -163,6 +163,17 @@ Law as Code in Österreich:
 - [Catala](https://github.com/catalalang/catala): Programmiersprache für Gesetze, u. a. im französischen Steuer- und Sozialrecht
 - [lexifina/global-law, `lean-proofs`](https://github.com/lexifina/global-law/tree/main/lean-proofs): Lean-4-Modell für
   Gesetzesänderungen über die Zeit, mit Beweisen zu toten Verweisen
+- [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (USA): geltendes Bundesrecht und 27 Bundesstaaten in
+  Lean 4, Struktur, Verweise, Fehler in fünf Familien und typisierte Regeln; dazu der Beitrag
+  [Logical errors in US law](https://lexifina.com/blog/logical-errors-in-us-law)
+- [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (Kanada): alle Bundesgesetze und
+  Verordnungen, englisch und französisch, Verweise mit Beweis geprüft, Präzision der übrigen Prüfungen an Stichproben
+  gemessen, ein Gesetzentwurf vor dem Beschluss geprüft
+- [dg996/dvns-law](https://github.com/dg996/dvns-law) (Italien): staatliches Recht seit 1861 und Regionalrecht,
+  1 658 Verweise auf Aufgehobenes und Textfehler, jeder als Satz in Lean
+  ([Projektseite](https://dovevannoinostrisoldi.com/studi/dvns-law))
+
+Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](https://dev.harald.schil.ly/austrian-law-lean/verwandte.html).
 
 ## Mitmachen
 

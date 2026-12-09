@@ -1014,7 +1014,48 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Struktur und Verweise eines ganzen Rechtssystems, wir den Inhalt ausgewählter Bestimmungen; übertragbar sind
   Arbeitsweisen (Präzision an Stichproben messen, Abdeckung je Paragraph beweisen, Entwürfe vor dem Beschluss prüfen,
   Art des Befunds) und eine eigene Verweisprüfung über das RIS. Offen: Verlinkung im technischen Bericht (nächste
-  Fassung); aus den Punkten der Seite Arbeitspakete machen, nur auf Haralds Freigabe.
+  Fassung). Haralds Entscheidung zu den vier blinden Flecken der Seite (9. 12. 2026): Punkte 1, 3 und 4 als
+  die folgenden drei TODOs, Punkt 2 zurückgestellt (letzter Punkt dieser Liste).
+- **TODO (Haralds Freigabe 9. 12. 2026, noch ohne AP-Nummer): Zitierte Bestimmungen gegen das RIS prüfen.** Die
+  Lean-Dateien zitieren über 4 000 verschiedene Bestimmungen; `stand.json` verfolgt nur Fassungen mit
+  Dokumentnummer, ob jede zitierte Bestimmung am Stichtag existiert und gilt, prüft nichts. Werkzeug (eigenes Skript
+  oder Unterbefehl von `tools/ris.py`): alle Fundstellen („§ 5 Abs 1 Z 3 EPG“, „Art. 7 B-VG“) aus `AustrianLawLean/`,
+  `site/*.md` und `site/steuern.json` sammeln, Kürzel auf die Gesetzesnummer abbilden, im RIS zum Stichtag nachsehen:
+  Paragraph oder Artikel vorhanden und in Kraft, Absatz und Ziffer im Text vorhanden. Ausgabe als Liste, Fehlalarme
+  (Kürzel mehrdeutig, Altfassung bewusst zitiert) mit Begründung markiert; danach in `verify/` einhängen. Zweiter
+  Schritt: dieselbe Prüfung auf die Verweise **im Gesetzestext** der modellierten Paragraphen anwenden; was ins Leere
+  geht (wie § 19 Abs 2 Z 4 EPG auf die gestrichene Z 3), ist ein Kandidat und wird erst nach einem Blick ins
+  Übergangsrecht ein Befund (beim EPG trifft der Verweis für Partnerschaften vor dem 1. 8. 2025 sein Ziel, § 45
+  Abs 5 Z 2; Review AP 162). Vorbild: Verweisprüfung in Kanada und
+  Italien (`site/verwandte.md`), hier aber nur für das, was wir ohnehin zitieren.
+- **TODO (Haralds Freigabe 9. 12. 2026, Vorgehen noch offen): Eigene Fehlerquote messen.** Die Reviews finden Fehler,
+  aber niemand weiß, wie viele sie übersehen. Vorschlag zum Vorgehen, von Harald noch nicht entschieden:
+  1. Grundgesamtheit zuerst die Fragen (`AustrianLawLean/Fragen/`): Jede hat eine Frage, eine Antwort und Quellen und
+     ist klar abgegrenzt. Später Befunde und Fälle.
+  2. Ein Skript zieht mit festem Startwert eine nach Ring geschichtete Stichprobe (etwa 40 Fragen) und legt die Liste
+     in `reviews/` ab; die Ziehung ist damit nachvollziehbar und wird nicht nachträglich geändert.
+  3. Ein Prüfer, der die Fragen nicht geschrieben hat, bekommt je Frage nur die Frage und den RIS-Text (samt den
+     zitierten Entscheidungen), nicht Antwort und Modul, und antwortet selbst. Erst dann wird verglichen.
+  4. Jede Abweichung klärt der Hauptagent am Text: Fehler im Modell, Fehler des Prüfers oder offene Lesart. Fehler im
+     Modell werden wie Review-Funde behoben.
+  5. Ergebnis „x von 40 richtig“ mit Konfidenzintervall auf der Seite veröffentlichen, je Ring wiederholen und die
+     Quoten über die Zeit vergleichen.
+  Vorbild: Kanadas Präzisionsmessung an Stichproben mit veröffentlichten Urteilen.
+- **TODO (Haralds Freigabe 9. 12. 2026, noch ohne AP-Nummer): Grenzen beidseitig absichern.** Erweiterung der Tests:
+  Zu jeder Schwelle, jedem Betrag und jeder Frist im Modell steht ein Satz für den Wert, der noch passt, und ein
+  verneinter Satz für den Nachbarwert, der nicht mehr passt (etwa: bei einer Frist von 14 Tagen am 14. Tag
+  rechtzeitig, am 15. nicht; genau an einer Betragsgrenze befreit, einen Cent darüber nicht). Dann fällt jede Verschiebung der Grenze um eins, jeder falsche
+  Vergleich (kleiner statt kleiner-gleich) und jeder falsche Betrag beim Bauen auf. Wo ein Betrag in eine Formel
+  eingeht statt in eine Schwelle, sichert ein Rechenbeispiel mit exaktem Ergebnis ihn ab. Schritte: (1) Regel in
+  `PAKET.md` aufnehmen, damit neue Pakete das von Anfang an tun, und in den Review-Skill (der prüft Randfälle schon,
+  verlangt aber keinen Satz für beide Seiten); (2) bestehende Module nachrüsten, Ring für Ring, beginnend mit
+  Steuern und Sozialversicherung (viele Beträge und Grenzen); (3) später messen, ob es reicht: ein Skript ändert je
+  Modul eine Zahl oder einen Vergleich nach dem anderen und baut; wo der Bau trotzdem gelingt, fehlt ein Test
+  (Mutationstest, Vorbild: die Bautests der USA in `site/verwandte.md`).
+- **Zurückgestellt (Harald, 9. 12. 2026): Unabhängige Nachrechnung.** Ein zweiter Agent rechnet eine Bestimmung nur
+  aus dem Wortlaut nach, ohne das Modul zu sehen, beide Fassungen werden an vielen Eingaben verglichen (Vorbild:
+  getrennte Erzeuger, Prüfer und Richter in Kanada). Zu aufwändig für jetzt; später als ausdrücklicher Review-Prozess
+  nachholen, wenn mehr Token verfügbar sind.
 - Bestehende ältere Module nachrüsten (`BVG/Kompetenz`, `NRWO/Wahlrecht`), EStG-Progressionsvorbehalt
   (VwGH Ra 2024/15/0009), weitere Prüfungsfälle (`Faelle/`) und Dokumentenprüfungen (`Pruefungen/`),
   sowie fortlaufende Aufarbeitung neuer BGBl.-Kundmachungen über `tools/ris.py aenderungen` samt
