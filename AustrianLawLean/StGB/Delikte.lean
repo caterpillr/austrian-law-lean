@@ -68,10 +68,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 `StGB/Koerperverletzung` vertieft §§ 83 bis 88 (zusätzlich § 84 Abs 3, §§ 85 bis 87, Fassungen vor 2020).
 Wo beide dasselbe regeln, geben sie dieselbe Strafdrohung (`stimmt_mit_delikte`). Sie gehen verschieden
-aus: (1) bei leichter Fahrlässigkeit, schwerer Körperverletzung und einem Grund des § 88 Abs 2 (Angehöriger,
-Gesundheitsberuf, höchstens 14 Tage bei „an sich schwerer“ Verletzung) gibt `strafrahmenKv` stets bis
-6 Monate (§ 88 Abs 4 Satz 1), das vertiefte Modul lässt offen, ob Abs 2 auch Abs 4 erfasst
-(`unterschied_zu_delikte`); (2) schwere Dauerfolgen, Todesfolge, Absicht und § 84 Abs 3 kennt `strafrahmenKv`
+aus: (1) bei leichter Fahrlässigkeit und schwerer Körperverletzung gibt `strafrahmenKv` stets bis
+6 Monate (§ 88 Abs 4 Satz 1). Das stimmt bei Angehörigen (Z 1) und Gesundheitsberuf (Z 3) mit den
+Materialien überein (Bericht des Justizausschusses 929 BlgNR XXV. GP, Zu Z 12; Issue #95); nur bei
+höchstens 14 Tagen Dauer einer „an sich schweren“ Verletzung (Z 2) lässt das vertiefte Modul offen, ob
+Abs 2 auch Abs 4 erfasst (`unterschied_zu_delikte`); (2) schwere Dauerfolgen, Todesfolge, Absicht und § 84 Abs 3 kennt `strafrahmenKv`
 nicht (bei Dauerfolge gäbe es dort bis 5 statt bis 10 Jahre). Für diese Fälle `beurteile` verwenden.
 
 ## Befunde
@@ -166,9 +167,10 @@ def istSchwereKv (k : Koerperverletzung) : Bool :=
   24 < k.gesundheitsschaedigungTage || k.anSichSchwer
 
 /-- Strafdrohung einer Körperverletzung nach §§ 83, 84, 88 StGB. Bei leichter Fahrlässigkeit, schwerer
-    Körperverletzung und einem Grund des § 88 Abs 2 gibt sie bis 6 Monate (§ 88 Abs 4 Satz 1); ob
-    § 88 Abs 2 auch Abs 4 erfasst, ist offen und in `StGB.Koerperverletzung.beurteile` als
-    `offenAbs2Abs4` abgebildet. -/
+    Körperverletzung gibt sie bis 6 Monate (§ 88 Abs 4 Satz 1), auch bei einem Grund des § 88 Abs 2 Z 1
+    oder 3 (Materialien: Bericht des Justizausschusses 929 BlgNR XXV. GP, Zu Z 12). Nur ob Abs 2 Z 2 bei
+    einer „an sich schweren“ Verletzung von höchstens 14 Tagen auch Abs 4 ausschließt, ist offen und in
+    `StGB.Koerperverletzung.beurteile` als `offenAbs2Abs4` abgebildet. -/
 def strafrahmenKv (k : Koerperverletzung) : Strafdrohung :=
   match k.schuld with
   | .verletzungsvorsatz =>
