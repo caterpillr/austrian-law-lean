@@ -880,7 +880,7 @@ Praxisfall nur wo Rechtsprechung mit Zahlen vorliegt, 3 bis 5 Fragen, ein Fall, 
 echte Rechtsfragen). Pipeline wie bisher: Sonnet-Paket, `post.sh`, Commit, Review-Agent, Gate, Push; Pakete seriell.
 **Der Ring ist an jedem Paket abbrechbar:** jedes Paket steht für sich; die Reihenfolge ist die Priorität.
 
-- **AP 131 — Aufräumen und Zahlen (klein, zuerst):** Lokale `\Z…`-Makros im Bericht in `tools/paper_zahlen.py`
+- ~~**AP 131 — Aufräumen und Zahlen (klein, zuerst):**~~ Teilweise erledigt (9. 12. 2026): Zahlen und Lückenliste der Steuerseite nachgeführt (`site/steuern.md`, `site/befunde.md`). Bericht-Makros und die Liste KEINE_GESETZE bleiben bis zu einem Bericht v1.3 (ein Eingriff in `tools/paper_zahlen.py` bricht den Zahlenabgleich des veröffentlichten Berichts). `ris.py stand` meldet 120 offene Punkte (nicht abgearbeitet). Ursprünglicher Auftrag: Lokale `\Z…`-Makros im Bericht in `tools/paper_zahlen.py`
   überführen, `Praxisfaelle` in die Liste KEINE_GESETZE eintragen, die Einleitung von `site/steuern.md` und die Zahl
   „88 von 225“ in `site/befunde.md` auf den Stand bringen, `ris.py stand` und die Aufwertungsverordnung 2027
   prüfen (#114). Kein neues Recht.
