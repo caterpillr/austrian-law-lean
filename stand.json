@@ -40857,6 +40857,373 @@
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Abs 2 (Inkrafttreten 1.6.2019, sieben Monate für Ausführungsgesetze)"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR40261486",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "Art 11 Abs 1 Z 9 B-VG: Gesetzgebung Bund, Vollziehung Land; zitiert für die Rechtsnatur des LAG"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR40211944",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "Art 12 B-VG: kennt für das LAG keine Grundsatzgesetzgebung mehr; zitiert für die Rechtsnatur des LAG"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40232639",
+      "dateien": [
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40232640",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40232642",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40232643",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40232644",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40232645",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40255854",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40232674",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40232714",
+      "bekannt": [
+        "NOR40280860"
+      ],
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Verfügung über die Abfertigung neu, Fassung bis 31.12.2027; Abs 2 (Verfügungsfrist) zitiert"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40232715",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Übertritt in die betriebliche Mitarbeitervorsorge, nur als Verweis genannt"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40232717",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40232718",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40232719",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40232720",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40232721",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40232722",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40247602",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Urlaubsersatz.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40232725",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40273796",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40232727",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40232728",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40232729",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40232730",
+      "dateien": [
+        "AustrianLawLean/Faelle/LandarbeitsG.lean",
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40232772",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40232774",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40232778",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40232779",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40232780",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40232781",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40232782",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40232785",
+      "dateien": [
+        "AustrianLawLean/LAG/Ueberstundenentgelt.lean"
+      ]
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "429",
+      "dokumentnummer": "NOR40233048",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "Vollziehung: Bund und Land (Nr 2: soweit sie dem Land zukommt, die Landesregierung); zitiert für die Rechtsnatur"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "430",
+      "dokumentnummer": "NOR40280861",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
     }
   ],
   "judikatur": [
@@ -48206,6 +48573,88 @@
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "143 Treffer, die ersten zehn Entscheidungstexte ohne Rechtssatz, nicht ausgewertet; zur Wohngemeinschaft kein Rechtssatz gefunden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art12 Abs1 Z6 (LAG 1984)",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "OGH RS0133121 (9ObA115/19f): Arbeitszeit- und Überstundenregelungen des LAG 1984 als „Angestelltenschutz“ nach Art 12 Abs 1 Z 6 B-VG (Fassung vor BGBl I 2019/14); Abfrage `ris.py judikatur \"LAG\" --gericht Justiz --text` 20 Treffer, alle LAG 1984 oder Landarbeitsordnungen; zum LAG 2021 keine Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §153 bis §160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021; VwGH-Treffer nur zum Geltungsbereich (§ 4), nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §98 bis §105",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Urlaub.lean",
+        "AustrianLawLean/LAG/Urlaubsersatz.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021; RS0063938 (OGH 4Ob72/82, UrlG und LAG 1984 §§ 65b, 68) zitiert, Vorgängerrecht, nicht übertragen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 1984 §34 Abs 2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Kuendigung.lean"
+      ],
+      "notiz": "RS0066136 (OGH 4Ob36/81): Entgelt bis zur ordnungsgemäßen Kündigung als pauschalierter Schadenersatz; Vorgänger von § 110 LAG 2021; § 107 und § 109: 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 1984 §31 Abs 1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "RS0028953 (OGH 9ObA309/89): Lehrzeit bei Abfertigung zu berücksichtigen; Vorgängerrecht, nicht modelliert; § 111: 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Dienstwohnung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Ueberstundenentgelt.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021 (Abfrage über \"LAG\" ohne passenden Rechtssatz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §161 bis §163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LAG 2021 §23 bis §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LAG/Entgeltfortzahlung.lean"
+      ],
+      "notiz": "0 Treffer zu LAG 2021"
     }
   ],
   "abdeckung": [

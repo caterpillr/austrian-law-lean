@@ -1,0 +1,72 @@
+import AustrianLawLean.LAG.Arbeitszeit
+import AustrianLawLean.LAG.Urlaub
+import AustrianLawLean.LAG.Kuendigung
+import AustrianLawLean.LAG.Abfertigung
+import AustrianLawLean.LAG.Dienstwohnung
+
+/-!
+# Fragen: Landarbeitsgesetz (Land- und Forstwirtschaft)
+
+Beispielfragen an die Module von AP 163 (`LAG/`). Die Antworten gelten im Modell (siehe Dateikopf der Module); das LAG 2021 ist ein unmittelbar anwendbares Bundesgesetz. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.LandarbeitsG
+
+open AustrianLawLean.Grundlagen
+
+/-! ## Arbeitszeit -/
+
+/-- **Frage:** Ich arbeite auf einem Gutsbetrieb in der Landwirtschaft. Darf mich der Betrieb ohne besondere Vereinbarung an einem Tag zehn Stunden normal arbeiten lassen, wenn ich in der Woche
+    insgesamt 40 Stunden arbeite?
+    **Antwort:** Nein. Nach dem LAG beträgt die tägliche Normalarbeitszeit grundsätzlich höchstens neun Stunden (§ 153 Abs 3); zehn Stunden gehen nur auf einer besonderen Grundlage, etwa einem Kollektivvertrag oder
+    einer Einarbeitung (so das Modell). Neun Stunden bei 40 Wochenstunden sind zulässig. -/
+theorem frage_zehn_stunden_ohne_grundlage :
+    LAG.Arbeitszeit.normalarbeitszeitZulaessig .regel 10 40 = false ∧
+    LAG.Arbeitszeit.normalarbeitszeitZulaessig .regel 9 40 = true ∧
+    LAG.Arbeitszeit.normalarbeitszeitZulaessig .kollektivvertragZehn 10 40 = true := by
+  decide
+
+/-! ## Urlaub -/
+
+/-- **Frage:** Ich arbeite seit genau 25 Jahren im selben Landwirtschaftsbetrieb. Habe ich 36 Werktage Urlaub?
+    **Antwort:** Ja. Das Urlaubsausmaß beträgt 30 Werktage und erhöht sich nach Vollendung des 25. Jahres auf 36 (§ 98 Abs 1 LAG). Das ist nach 300 Monaten Dienstzeit der Fall; nach 24 Jahren und
+    11 Monaten (299 Monate) sind es noch 30. Auch Vordienstzeiten bei anderen können die Schwelle früher erreichen (§ 99 Abs 2 und 3, Lesart des Modells). -/
+theorem frage_urlaub_nach_25_jahren :
+    LAG.Urlaub.ausmass 300 = 36 ∧ LAG.Urlaub.ausmass 299 = 30 := by
+  decide
+
+/-! ## Kündigung -/
+
+/-- **Frage:** Ich arbeite seit zwölf Jahren in einem Forstbetrieb und bekomme am 20. November 2026 die Kündigung des Betriebs. Endet mein Arbeitsverhältnis erst am 31. März 2027?
+    **Antwort:** Ja. Nach zwölf vollendeten Arbeitsjahren beträgt die Frist drei Monate (§ 107 Abs 2 LAG); sie endet am 20. Februar 2027, und die Arbeitgeberin kann nur zum Ende eines Kalendervierteljahres kündigen,
+    also zum 31. März 2027 (Lesart der Fristberechnung). Nur bei weniger als zwei vollendeten Arbeitsjahren genügen sechs Wochen: Dann wäre bei Zugang bis 19. November 2026 der 31. Dezember 2026 der Termin gewesen. -/
+theorem frage_kuendigung_zwoelf_jahre :
+    LAG.Kuendigung.agFrist 12 = .monate 3 ∧
+    LAG.Kuendigung.fruehesterTermin ⟨2026, 11, 20⟩ (.monate 3) .kalendervierteljahr = ⟨2027, 3, 31⟩ ∧
+    LAG.Kuendigung.fruehesterTermin ⟨2026, 11, 19⟩ (.wochen 6) .kalendervierteljahr = ⟨2026, 12, 31⟩ := by
+  decide +kernel
+
+/-! ## Dienstwohnung -/
+
+/-- **Frage:** Ich wohne mit meiner Familie in einer Dienstwohnung des Betriebs, mein Arbeitsverhältnis endet am 31. März 2027. Muss ich die Wohnung schon nach einem Monat räumen?
+    **Antwort:** Nein. Wer einen eigenen Haushalt führt, hat drei Monate nach Beendigung Zeit (§ 21 Abs 2 LAG), hier bis zum 30. Juni 2027; nur wer keinen eigenen Haushalt führt, muss binnen einem Monat räumen
+    (bis zum 30. April 2027). Bei Gefahr der Obdachlosigkeit kann das Exekutionsgericht eine zwangsweise Räumung zusätzlich um höchstens drei Monate aufschieben (Abs 3); das ist nicht modelliert. -/
+theorem frage_dienstwohnung_raeumung :
+    LAG.Dienstwohnung.raeumungsfrist false true false = .binnenMonaten 3 ∧
+    LAG.Dienstwohnung.raeumungEnde ⟨2027, 3, 31⟩ (.binnenMonaten 3) = some ⟨2027, 6, 30⟩ ∧
+    LAG.Dienstwohnung.raeumungEnde ⟨2027, 3, 31⟩ (.binnenMonaten 1) = some ⟨2027, 4, 30⟩ := by
+  decide +kernel
+
+/-! ## Abfertigung -/
+
+/-- **Frage:** Mein Arbeitsverhältnis in der Landwirtschaft hat im Jänner 2021 begonnen. Habe ich nach 13 Jahren bei Kündigung durch den Betrieb Anspruch auf Abfertigung nach § 111 LAG (52 Prozent des Jahresentgelts)?
+    **Antwort:** Nein. § 111 LAG (Abfertigung alt) gilt nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. Dezember 2019 unter das frühere Recht fielen, solange kein Übertritt nach § 96 erfolgt ist (so die Lesart
+    des Modells; Ausnahmen in Abs 2). Wer 2021 beginnt, hat die Abfertigung neu (betriebliche Mitarbeitervorsorge, §§ 93 ff LAG) und kann nach der Beendigung über sie verfügen (§ 95). Für ein Arbeitsverhältnis seit
+    2014 wären es nach 13 vollen Arbeitsjahren 52 Prozent. -/
+theorem frage_abfertigung_beginn_2021 :
+    LAG.Abfertigung.system ⟨2021, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    LAG.Abfertigung.system ⟨2014, 3, 1⟩ false false = .abfertigungAlt ∧
+    LAG.Abfertigung.prozent 13 = 52 := by
+  decide
+
+end AustrianLawLean.Fragen.LandarbeitsG

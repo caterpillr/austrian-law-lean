@@ -1,0 +1,115 @@
+import AustrianLawLean.UrlG.Ersatzleistung
+import AustrianLawLean.LAG.Urlaub
+
+/-!
+# Landarbeitsgesetz 2021: Ersatzleistung für Urlaub bei Beendigung (§ 105 LAG)
+
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG) § 105 (`NOR40247602`), CC BY 4.0. Die Fassung vom 1. Jänner 2027
+ist gleich; eine kundgemachte künftige Fassung gibt es nicht. Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`).
+
+Zitate:
+* **§ 105 Abs 1 LAG:** „Der Arbeitnehmerin bzw. dem Arbeitnehmer gebührt für das Urlaubsjahr, in dem das Arbeitsverhältnis endet, zum Zeitpunkt der
+  Beendigung des Arbeitsverhältnisses eine Ersatzleistung als Abgeltung für den der Dauer der Dienstzeit in diesem Urlaubsjahr im Verhältnis zum
+  gesamten Urlaubsjahr entsprechenden Urlaub. Bereits verbrauchter Jahresurlaub ist auf das aliquote Urlaubsausmaß anzurechnen. Urlaubsentgelt für
+  einen über das aliquote Ausmaß hinaus verbrauchten Jahresurlaub ist nicht rückzuerstatten, außer bei Beendigung des Arbeitsverhältnisses durch 1.
+  unberechtigten vorzeitigen Austritt oder 2. verschuldete Entlassung. Der Erstattungsbetrag hat dem für den zu viel verbrauchten Urlaub zum
+  Zeitpunkt des Urlaubsverbrauchs erhaltenen Urlaubsentgelt zu entsprechen.“
+* **§ 105 Abs 2 LAG:** „Abweichend von Abs. 1 gebührt im Fall eines unberechtigten vorzeitigen Austritts keine Ersatzleistung für die fünfte und sechste
+  Woche des Anspruchs auf Urlaub aus dem laufenden Urlaubsjahr.“
+* **§ 105 Abs 3 LAG:** „Für nicht verbrauchten Urlaub aus vorangegangenen Urlaubsjahren gebührt anstelle des noch ausständigen Urlaubsentgelts eine
+  Ersatzleistung in vollem Ausmaß des noch ausständigen Urlaubsentgelts, soweit der Urlaubsanspruch noch nicht verjährt ist.“
+* **§ 105 Abs 5 LAG:** „Bei Tod der Arbeitnehmerin bzw. des Arbeitnehmers gebührt die Ersatzleistung im Sinne der Abs. 1, 3 und 4 den gesetzlichen
+  Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser gesetzlich verpflichtet war.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2021. Die Rechtsprechung zu § 10 UrlG (RS0133974, RS0134421; siehe
+`UrlG.Ersatzleistung`) betrifft das UrlG; ob sie für § 105 LAG gilt, ist offen (Analogie, nicht modelliert). Der Rechtssatz RS0063938 (OGH, 4 Ob 72/82) nennt
+„§ 68 Abs 2 LAG“ (LAG 1984) neben § 9 Abs 2 UrlG als Urlaubsentschädigung der Erben; sie betrifft die Vorgängerbestimmung, nicht § 105.
+
+## Befunde
+
+* **Wortlaut wie § 10 UrlG (`laufendes_jahr_wie_urlg`):** Abs 1 bis 3 stimmen mit § 10 Abs 1 bis 3 UrlG überein; das Modell rechnet daher mit
+  `UrlG.Ersatzleistung` (Bruch, einmal abgerundet; Abs 2 gelesen als Aliquotierung von höchstens 24 Werktagen, Lesart des UrlG-Moduls).
+* **Erben nur mit Unterhaltspflicht (`erben_nur_unterhaltsberechtigte`):** Anders als § 10 Abs 5 UrlG („den Erben“) gebührt die Ersatzleistung nach § 105 Abs 5 nur
+  den gesetzlichen Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser gesetzlich verpflichtet war. Ob die Ersatzleistung sonst in den Nachlass
+  fällt, sagt § 105 nicht (`ErbeRecht.nichtGeregelt`).
+* **Vorjahre nach dem LAG-Fristablauf (`vorjahre_grenzen`):** Der Anspruch aus einem Vorjahr zählt nur, wenn er am Tag der Beendigung noch nicht nach § 100 Abs 7
+  LAG verjährt ist (`LAG.Urlaub.verjaehrt`, Datumsrechnung mit Karenzverlängerung).
+
+## Annahmen und Lesarten
+
+1. Die Aliquotierung geschieht wie in `UrlG.Ersatzleistung` nach Tagen; das Urlaubsentgelt je Werktag ist Parameter.
+2. Zeitpunkt der Verjährungsprüfung ist der Beendigungstag; die Verjährung der Ersatzleistung selbst ist nicht modelliert.
+3. „Gesetzlich verpflichtet“ ist als Eingabe `unterhaltspflichtigGewesen` gegeben; wer das ist (§§ 231 ff ABGB), prüft das Modell nicht.
+
+## Nicht modelliert
+
+* Teilzeit nach den §§ 44, 45 oder 51 LAG (Abs 4), die unionsrechtliche Hinweispflicht und der Mindesturlaub nach Art 7 der Richtlinie 2003/88/EG (siehe
+  `AngG.Arbeitsvertrag`), die Verjährung der Ersatzleistung selbst, die Rechtsnachfolge bei mehreren Erben und die Frage, ob nicht unterhaltsberechtigte
+  Erben anderes bekommen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.LAG.Urlaubsersatz
+
+open AustrianLawLean.Grundlagen
+open UrlG.Ersatzleistung
+
+/-- § 105 Abs 1 und 2 LAG: Ersatzleistung für das laufende Urlaubsjahr in Cent; Wortlaut wie § 10 Abs 1 und 2 UrlG. -/
+def ersatzCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat := UrlG.Ersatzleistung.ersatzCent b u tagessatz
+
+/-- § 105 Abs 1 Satz 3 und 4 LAG: Rückzahlung in Cent, nur bei unberechtigtem Austritt und verschuldeter Entlassung. -/
+def rueckzahlungCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat :=
+  UrlG.Ersatzleistung.rueckzahlungCent b u tagessatz
+
+/-- Befund (§ 105 Abs 1, 2): Dieselbe Rechnung wie im UrlG-Modell (Delegation, keine eigene Regel): Ausmaß 30, 182 von 365 Tagen, 10 Werktage
+    verbraucht, Tagessatz 100 Euro: 495,89 Euro bei Kündigung durch die Arbeitnehmerin bzw. den Arbeitnehmer, 196,71 Euro beim unberechtigten Austritt. -/
+theorem laufendes_jahr_wie_urlg :
+    ersatzCent .kuendigungArbeitnehmer ⟨30, 182, 365, 10⟩ 10000 = 49589 ∧
+    ersatzCent .unberechtigterAustritt ⟨30, 182, 365, 10⟩ 10000 = 19671 ∧
+    ersatzCent .kuendigungArbeitnehmer ⟨30, 182, 365, 10⟩ 10000 =
+      UrlG.Ersatzleistung.ersatzCent .kuendigungArbeitnehmer ⟨30, 182, 365, 10⟩ 10000 := by decide
+
+/-- Befund (§ 105 Abs 1, 2): Beim unberechtigten Austritt nie mehr als bei jeder anderen Beendigung (Satz des UrlG-Moduls, übertragen). -/
+theorem austritt_nie_mehr (b : Beendigung) (u : Urlaubsjahr) :
+    ersatzZaehler .unberechtigterAustritt u ≤ ersatzZaehler b u := UrlG.Ersatzleistung.austritt_nie_mehr b u
+
+/-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind. Je Rest: Ende des Urlaubsjahres und offene
+    Werktage. `karenzMonate` verlängert die Frist (Lesart, `LAG.Urlaub.verjaehrt`). -/
+def vorjahreWerktage (reste : List (Datum × Nat)) (beendigung : Datum) (karenzMonate : Nat) : Nat :=
+  (reste.filter (fun r => !LAG.Urlaub.verjaehrt r.1 beendigung karenzMonate)).foldr (fun r acc => r.2 + acc) 0
+
+/-- Befund (§ 105 Abs 3, beidseitig): Urlaubsjahr 2026 (8 Werktage offen) und 2024 (12 offen); bei Beendigung am 31. 12. 2028 zählt 2026 (Frist
+    läuft bis einschließlich 31. 12. 2028), 2024 nicht (Frist bis 31. 12. 2026); am 1. 1. 2029 zählt auch 2026 nicht mehr; mit zwölf Monaten Karenz zählt 2026 weiter. -/
+theorem vorjahre_grenzen :
+    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2028, 12, 31⟩ 0 = 8 ∧
+    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 0 = 0 ∧
+    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 12 = 8 ∧
+    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2026, 12, 30⟩ 0 = 20 := by decide
+
+/-- Wem gebührt die Ersatzleistung bei Tod nach § 105 Abs 5 LAG? -/
+inductive ErbeRecht where
+  /-- Gesetzlicher Erbe, zu dessen Erhaltung die Erblasserin bzw. der Erblasser gesetzlich verpflichtet war: gebührt nach Abs 5. -/
+  | gebuehrt
+  /-- Anderer Erbe oder nicht unterhaltsberechtigt: Abs 5 gibt ihm keinen Anspruch; ob andere Bestimmungen (Nachlass) etwas geben, sagt § 105 nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 105 Abs 5 LAG: Ersatzleistung bei Tod. Nur für gesetzliche Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser verpflichtet war. -/
+def erbeRecht (gesetzlicherErbe unterhaltspflichtigGewesen : Bool) : ErbeRecht :=
+  if gesetzlicherErbe && unterhaltspflichtigGewesen then .gebuehrt else .nichtGeregelt
+
+/-- Befund (§ 105 Abs 5, alle vier Fälle): Nur die Kombination „gesetzlicher Erbe“ und „Unterhaltspflicht“ gibt einen Anspruch nach Abs 5. -/
+theorem erben_nur_unterhaltsberechtigte :
+    erbeRecht true true = .gebuehrt ∧ erbeRecht true false = .nichtGeregelt ∧
+    erbeRecht false true = .nichtGeregelt ∧ erbeRecht false false = .nichtGeregelt := by decide
+
+/-- Befund (§ 105 Abs 5 gegen § 10 Abs 5 UrlG): Wo das UrlG „den Erben“ nennt, ist das LAG enger: Aus `erbeRecht = gebuehrt` folgt beides. -/
+theorem erbeRecht_gebuehrt_iff (e u : Bool) : erbeRecht e u = .gebuehrt ↔ e = true ∧ u = true := by
+  cases e <;> cases u <;> simp [erbeRecht]
+
+end AustrianLawLean.LAG.Urlaubsersatz

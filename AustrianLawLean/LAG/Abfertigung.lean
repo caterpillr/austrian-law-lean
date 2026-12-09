@@ -1,0 +1,276 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.AngG.AbfertigungAlt
+
+/-!
+# Landarbeitsgesetz 2021: Abfertigung alt (§ 111) und Verfügung über die Abfertigung neu (§ 95 in zwei Fassungen)
+
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0.
+* § 111 (`NOR40232730`): in der Fassung vom 1. Jänner 2027 gleich.
+* § 96 (`NOR40232715`, Übertritt): in der Fassung vom 1. Jänner 2027 gleich.
+* **§ 95 (zwei Fassungen):** bis 31. Dezember 2027 `NOR40232714`, ab 1. Jänner 2028 `NOR40280860` (BGBl. I Nr. 88/2026). Die Fassung ab 2028 ergänzt Abs 1 Z 4 lit a um die
+  Einmalprämie in eine Lebensversicherung und fügt Abs 5 an (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`).
+
+Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); es gibt keine Landes-Ausführungsgesetze zu modellieren.
+
+Zitate:
+* **§ 111 Abs 1 LAG:** „Die Abs. 2 bis 9 sind auf Arbeitsverhältnisse anzuwenden, auf die bis zum Ablauf des 31. Dezember 2019 die jeweilige Ausführungsbestimmung zu § 31 des
+  Landarbeitsgesetzes 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist.“
+* **§ 111 Abs 3 LAG:** „War die Arbeitnehmerin bzw. der Arbeitnehmer durch eine bestimmte Zeit ununterbrochen bei derselben Arbeitgeberin bzw. demselben Arbeitgeber oder in demselben Betrieb
+  beschäftigt, so gebührt ihr bzw. ihm bei Auflösung des Arbeitsverhältnisses eine Abfertigung. Das Mindestausmaß der Abfertigung beträgt nach drei vollen Arbeitsjahren 12% des Jahresentgelts
+  und erhöht sich für jedes weitere volle Arbeitsjahr um 4% bis zum vollen 25. Arbeitsjahr. Vom vollen 40. Arbeitsjahr an erhöht sich die Abfertigung für jedes weitere volle Arbeitsjahr um 3%.“
+* **§ 111 Abs 5 LAG:** „Der Anspruch auf Abfertigung besteht nicht, wenn Arbeitnehmerinnen und Arbeitnehmer ohne wichtigen Grund vorzeitig austreten, wenn sie ein Verschulden an der
+  vorzeitigen Entlassung trifft oder wenn sie selbst kündigen.“
+* **§ 111 Abs 6 LAG:** „Die Abfertigung wird, soweit sie den Betrag von 30% des Jahresentgelts nicht übersteigt, mit der Auflösung des Arbeitsverhältnisses fällig. Der darüber hinausgehende
+  Restbetrag kann, beginnend mit dem drittfolgenden Monat, in fünf gleichen Teilbeträgen am Ersten jedes Monats gezahlt werden.“
+* **§ 111 Abs 7 LAG (Eingang):** „Der Anspruch auf Abfertigung bleibt erhalten, wenn“
+* **§ 111 Abs 10 LAG:** „Wird das Arbeitsverhältnis durch den Tod der Arbeitnehmerin bzw. des Arbeitnehmers aufgelöst, so gebührt dessen gesetzlichen Erben, zu deren Erhaltung die
+  Arbeitnehmerin bzw. der Arbeitnehmer im Zeitpunkt des Todes gesetzlich verpflichtet war, eine Abfertigung nach Maßgabe der Abs. 3 und 4.“
+* **§ 95 Abs 2 Satz 1 LAG (beide Fassungen):** „Gibt die bzw. der Anwartschaftsberechtigte die Erklärung über die Verwendung des Abfertigungsbetrages nicht binnen sechs Monaten nach Beendigung
+  des Arbeitsverhältnisses oder nach den sich aus § 93 Abs. 4 Z 1 oder 3 ergebenden Zeitpunkten ab, ist der Abfertigungsbetrag weiter zu veranlagen.“
+* **§ 95 Abs 2 Satz 2 LAG (beide Fassungen):** „Im Falle eines innerhalb der Verfügungsfrist eingeleiteten arbeitsgerichtlichen Verfahrens über abfertigungsrelevante Umstände (etwa
+  Entgeltansprüche oder die Art der Beendigung des Arbeitsverhältnisses) kann die Arbeitnehmerin bzw. der Arbeitnehmer entweder innerhalb der Frist nach dem ersten Satz oder innerhalb
+  von sechs Monaten nach dem Eintritt der Rechtskraft des Gerichtsurteils verfügen.“
+* **§ 95 Abs 1 Z 4 lit a LAG (nur ab 1. 1. 2028, Zusatz):** „oder als Einmalprämie in eine nachweislich abgeschlossene Lebensversicherung“
+* **§ 95 Abs 5 LAG (nur ab 1. 1. 2028, Satz 1):** „Die bzw. der Anwartschaftsberechtigte hat bei Beendigung des Arbeitsverhältnisses, ausgenommen in den in § 93 Abs. 2 genannten Fällen, einen
+  Rechtsanspruch auf die kostenfreie Übertragung ihrer bzw. seiner gesamten Abfertigungsanwartschaft oder von Teilen der Abfertigungsanwartschaft in ein Standardprodukt zur Übertragung von
+  Vorsorgeansprüchen (§ 12b PKG) einer Pensionskasse; vor der Übertragung sind alle Pflichten gemäß § 19c PKG zu erfüllen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgänger (LAG 1984) gibt es einen Rechtssatz:
+* **OGH RS0028953** (`ECLI:AT:OGH0002:1989:RS0028953`, 9 ObA 309/89, Norm „LAG §31 Abs1“): „Bei Bemessung der Abfertigung eines in der Landwirtschaft oder Forstwirtschaft beschäftigten
+  Arbeitnehmers ist auch die Lehrzeit zu berücksichtigen.“ Das betrifft die Vorgängerbestimmung; ob und wie die Lehrzeit bei § 111 Abs 3 LAG 2021 zählt, ist hier nicht modelliert
+  (Analogie; die vollen Arbeitsjahre sind Eingabe).
+
+## Befunde
+
+* **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. 12. 2019 unter das alte Recht fielen, solange kein Übertritt nach § 96 erfolgt ist
+  (Lesart: Beginn bis 31. 12. 2019; Annahme 1). Wer erst 2020 beginnt (ohne Wiedereinstellungsfälle des Abs 2), fällt in die betriebliche Mitarbeitervorsorge (§§ 93 ff).
+* **Staffel in Prozent des Jahresentgelts (`prozent_staffel`):** nach 3 vollen Arbeitsjahren 12 %, 100 % nach 25 (12 + 22 mal 4), dann gleich bis zum 40.; die Stufe ab dem 40. Arbeitsjahr ist als
+  Lesart gelesen (Annahme 2).
+* **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
+  „erhalten“ bleiben (hier: Z 5 entfällt nach Abs 8, wenn der gemeinsame Haushalt mit dem Kind aufgehoben wurde).
+* **Tod (`anspruch_ausgaenge`):** Nach Abs 10 gebührt die Abfertigung nur den gesetzlichen Erben, zu deren Erhaltung die Arbeitnehmerin bzw. der Arbeitnehmer verpflichtet war, und zwar „nach Maßgabe der
+  Abs. 3 und 4“ (ohne Halbierung, anders als bei § 23 Abs 6 AngG).
+* **30 Prozent sofort, der Rest in fünf Raten (`faellig_plus_raten`):** Die Raten ergeben zusammen den Rest; der Cent-Rest fällt in die letzte Rate.
+* **Verfügungsfrist (§ 95 Abs 2, `verfuegungsfrist_grenzen`):** Sechs Monate nach Beendigung; wird in der Frist ein arbeitsgerichtliches Verfahren eingeleitet, verlängert sie sich auf sechs Monate nach
+  Rechtskraft, wenn das später endet.
+* **Fassungen von § 95 (`fassung_2028_mehr`):** Die Fassung ab 1. 1. 2028 kennt zwei Verfügungen mehr (Lebensversicherung, Standardprodukt); alles, was bis 2027 möglich ist, bleibt möglich.
+
+## Annahmen und Lesarten
+
+1. **Altes System („anwendbar war“):** gelesen als Beginn des Arbeitsverhältnisses bis zum 31. 12. 2019. Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
+2. **40. Arbeitsjahr:** „Vom vollen 40. Arbeitsjahr an erhöht sich die Abfertigung für jedes weitere volle Arbeitsjahr um 3%“ wird so gelesen, dass das 40. Arbeitsjahr die Ausgangsstufe ist
+   (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue-Kandidat).
+3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
+4. Der erste Tag der Raten ist der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Lesart: „drittfolgend“ = Monat der Auflösung plus drei).
+5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`).
+
+## Nicht modelliert
+
+* Teilzeit und geringfügige Beschäftigung (Abs 9), das Jahresentgelt im Einzelnen (Abs 4), die einzelnen Fälle des Abs 7 und ihre Voraussetzungen, die Anrechnung von Lehrzeiten und Vordienstzeiten,
+  Kollektivvertragsregeln, der Übertritt in die betriebliche Mitarbeitervorsorge (§ 96) und die Beitragszahlung (§§ 93, 94), die Voraussetzungen des § 93 Abs 2 und 4 (hier Parameter), die
+  Zeitpunkte nach § 93 Abs 4 Z 1 oder 3 und die Einzelheiten der Verfügungen (Pensionszusatzversicherung, Pensionskasse, Pflichten nach § 19c PKG).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.LAG.Abfertigung
+
+open AustrianLawLean.Grundlagen
+
+/-! ### § 111: Abfertigung alt -/
+
+/-- Welches Abfertigungssystem für ein Arbeitsverhältnis gilt (§ 111 Abs 1 und 2, § 96). -/
+inductive System where
+  /-- § 111 Abs 3 bis 10 LAG (Abfertigung alt). -/
+  | abfertigungAlt
+  /-- Betriebliche Mitarbeitervorsorge nach §§ 93 ff LAG (Abfertigung neu), nicht modelliert. -/
+  | mitarbeitervorsorge
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 1, 2 und § 96: Abfertigung alt gilt für Arbeitsverhältnisse mit Beginn bis 31. 12. 2019 ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). -/
+def system (beginn : Datum) (uebertritt abs2Fall : Bool) : System :=
+  if (Datum.le beginn ⟨2019, 12, 31⟩ && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
+
+/-- Befund (§ 111 Abs 1, beidseitig): Beginn am 31. 12. 2019 alt, am 1. 1. 2020 neu; Übertritt nach § 96 führt in die Mitarbeitervorsorge; Abs 2 holt ein Verhältnis ab 2020 zurück ins alte System. -/
+theorem system_grenzen :
+    system ⟨2019, 12, 31⟩ false false = .abfertigungAlt ∧ system ⟨2020, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    system ⟨2010, 5, 1⟩ true false = .mitarbeitervorsorge ∧ system ⟨2020, 1, 1⟩ false true = .abfertigungAlt := by decide
+
+/-- § 111 Abs 3 LAG: Mindestausmaß der Abfertigung in Prozent des Jahresentgelts nach `j` vollen Arbeitsjahren: 0 unter drei Jahren, 12 % nach drei, plus 4 Punkte je weiterem Jahr
+    bis zum 25. (100 %), dann 100 bis zum 40., danach 3 Punkte je weiterem Jahr (Annahme 2). -/
+def prozent (j : Nat) : Nat :=
+  if j < 3 then 0
+  else if j ≤ 25 then 12 + 4 * (j - 3)
+  else if j ≤ 40 then 100
+  else 100 + 3 * (j - 40)
+
+/-- Befund (§ 111 Abs 3, beidseitig an jeder Stufe): 2 Jahre 0 %, 3 Jahre 12 %, 4 Jahre 16 %, 24 Jahre 96 %, 25 Jahre 100 %, 26 und 40 Jahre 100 %, 41 Jahre 103 %. -/
+theorem prozent_staffel :
+    prozent 2 = 0 ∧ prozent 3 = 12 ∧ prozent 4 = 16 ∧ prozent 24 = 96 ∧ prozent 25 = 100 ∧ prozent 26 = 100 ∧ prozent 40 = 100 ∧ prozent 41 = 103 := by decide
+
+/-- Befund (§ 111 Abs 3): Mehr volle Arbeitsjahre geben nie weniger Prozent. -/
+theorem prozent_monoton (a b : Nat) (h : a ≤ b) : prozent a ≤ prozent b := by
+  unfold prozent
+  by_cases h1 : a < 3 <;> by_cases h2 : a ≤ 25 <;> by_cases h3 : a ≤ 40 <;> by_cases g1 : b < 3 <;> by_cases g2 : b ≤ 25 <;> by_cases g3 : b ≤ 40 <;>
+    simp [h1, h2, h3, g1, g2, g3] <;> omega
+
+/-- § 111 Abs 3 LAG: Mindestabfertigung in Cent: Prozentsatz des Jahresentgelts, aufgerundet (Annahme 3). -/
+def abfertigungCent (jahresentgeltCent j : Nat) : Nat := (jahresentgeltCent * prozent j + 99) / 100
+
+/-- Befund (§ 111 Abs 3, Rechenbeispiel): Jahresentgelt 30 000 Euro (3 000 000 Cent), 10 volle Arbeitsjahre: 12 + 28 = 40 %, also 12 000 Euro (1 200 000 Cent); 25 Jahre: das volle Jahresentgelt. -/
+theorem abfertigung_beispiele :
+    abfertigungCent 3000000 10 = 1200000 ∧ abfertigungCent 3000000 25 = 3000000 ∧ abfertigungCent 3000000 2 = 0 := by decide
+
+/-- Befund (§ 111 Abs 3): Aufrundung heißt nie weniger als der Prozentsatz: 100 mal der Abfertigung ist mindestens Jahresentgelt mal Prozent. -/
+theorem abfertigung_mindestens (je j : Nat) : je * prozent j ≤ 100 * abfertigungCent je j := by
+  unfold abfertigungCent
+  omega
+
+/-- Beendigungsarten, an die § 111 anknüpft. -/
+inductive Beendigung where
+  | kuendigungArbeitgeber | einvernehmlich | zeitablauf | entlassungOhneVerschulden | begruendeterAustritt
+  /-- Selbstkündigung durch die Arbeitnehmerin bzw. den Arbeitnehmer (Abs 5). -/
+  | selbstkuendigung
+  /-- Vorzeitiger Austritt ohne wichtigen Grund (Abs 5). -/
+  | unberechtigterAustritt
+  /-- Entlassung mit Verschulden (Abs 5). -/
+  | verschuldeteEntlassung
+  /-- Tod der Arbeitnehmerin bzw. des Arbeitnehmers (Abs 10). -/
+  | tod
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Frage, ob eine Abfertigung gebührt. -/
+inductive Anspruch where
+  /-- Die Abfertigung gebührt. -/
+  | gebuehrt
+  /-- Sie gebührt nicht (Abs 5 ohne Fall des Abs 7). -/
+  | gebuehrtNicht
+  /-- Sie gebührt nur gesetzlichen Erben, zu deren Erhaltung die Arbeitnehmerin bzw. der Arbeitnehmer verpflichtet war (Abs 10). -/
+  | nurUnterhaltsberechtigteErben
+  deriving DecidableEq, Repr
+
+/-- § 111 Abs 5, 7, 8 und 10 LAG: Gebührt die Abfertigung? Bei den drei Beendigungen des Abs 5 bleibt der Anspruch nach Abs 7 erhalten, wenn ein Fall des Abs 7 vorliegt (`abs7Fall`, Voraussetzungen
+    Eingabe) und nicht Abs 8 (gemeinsamer Haushalt mit dem Kind aufgehoben, `haushaltAufgehoben`) den Fall der Z 5 ausschließt (`abs7Z5`). Dass die Mindestdauer von drei vollen Arbeitsjahren
+    vorliegt, ist hier vorausgesetzt (`prozent`). -/
+def anspruch (b : Beendigung) (abs7Fall abs7Z5 haushaltAufgehoben : Bool) : Anspruch :=
+  match b with
+  | .tod => .nurUnterhaltsberechtigteErben
+  | .selbstkuendigung | .unberechtigterAustritt | .verschuldeteEntlassung =>
+    if abs7Fall && !(abs7Z5 && haushaltAufgehoben) then .gebuehrt else .gebuehrtNicht
+  | _ => .gebuehrt
+
+/-- Befund (§ 111 Abs 5, 7, 8, 10, alle Ausgänge): Selbstkündigung ohne Abs-7-Fall: nein; mit einem Fall (Z 1 bis 4): ja; Z 5 mit aufgehobenem Haushalt: nein, ohne: ja; Arbeitgeberkündigung: ja; Tod: nur Erben mit Unterhaltspflicht. -/
+theorem anspruch_ausgaenge :
+    anspruch .selbstkuendigung false false false = .gebuehrtNicht ∧ anspruch .selbstkuendigung true false false = .gebuehrt ∧
+    anspruch .selbstkuendigung true true true = .gebuehrtNicht ∧ anspruch .selbstkuendigung true true false = .gebuehrt ∧
+    anspruch .verschuldeteEntlassung false false false = .gebuehrtNicht ∧ anspruch .kuendigungArbeitgeber false false false = .gebuehrt ∧
+    anspruch .tod false false false = .nurUnterhaltsberechtigteErben := by decide
+
+/-- Befund (§ 111 Abs 5): Ohne Abs-7-Fall gebührt nur bei den drei Ausschluss-Beendigungen nichts; bei allen anderen außer Tod immer. -/
+theorem anspruch_ohne_abs7 (b : Beendigung) (h : b ≠ .tod) :
+    anspruch b false false false = .gebuehrtNicht ↔ (b = .selbstkuendigung ∨ b = .unberechtigterAustritt ∨ b = .verschuldeteEntlassung) := by
+  cases b <;> simp_all [anspruch]
+
+/-- § 111 Abs 6 LAG: Der sofort fällige Teil in Cent: soweit die Abfertigung 30 % des Jahresentgelts nicht übersteigt, mit der Auflösung (hier: höchstens diese 30 %, abgerundet). -/
+def sofortFaellig (gesamtCent jahresentgeltCent : Nat) : Nat := min gesamtCent (jahresentgeltCent * 30 / 100)
+
+/-- Der Rest, der in fünf gleichen Teilbeträgen gezahlt werden kann. -/
+def restCent (gesamtCent jahresentgeltCent : Nat) : Nat := gesamtCent - sofortFaellig gesamtCent jahresentgeltCent
+
+/-- Die fünf Teilbeträge des Rests in Cent: je ein Fünftel (abgerundet), der Cent-Rest in der letzten Rate. -/
+def raten (rest : Nat) : List Nat := [rest / 5, rest / 5, rest / 5, rest / 5, rest - 4 * (rest / 5)]
+
+/-- Befund (§ 111 Abs 6): Sofort plus Rest ergeben die ganze Abfertigung, und die fünf Raten ergeben den Rest. -/
+theorem faellig_plus_raten (gesamt je : Nat) :
+    sofortFaellig gesamt je + restCent gesamt je = gesamt ∧ (raten (restCent gesamt je)).foldl (· + ·) 0 = restCent gesamt je := by
+  unfold restCent sofortFaellig raten
+  simp only [List.foldl]
+  omega
+
+/-- Befund (§ 111 Abs 6, beidseitig an der Grenze von 30 Prozent): Jahresentgelt 30 000 Euro, 30 % sind 9 000 Euro (900 000 Cent). Abfertigung genau 900 000: alles sofort, kein Rest;
+    900 001: 900 000 sofort und ein Cent Rest, der als einzige Rate in der letzten steht; 1 200 000: 900 000 sofort, 300 000 in fünf Raten zu 60 000. -/
+theorem faellig_grenzen :
+    sofortFaellig 900000 3000000 = 900000 ∧ restCent 900000 3000000 = 0 ∧
+    sofortFaellig 900001 3000000 = 900000 ∧ raten (restCent 900001 3000000) = [0, 0, 0, 0, 1] ∧
+    raten (restCent 1200000 3000000) = [60000, 60000, 60000, 60000, 60000] := by decide
+
+/-- § 111 Abs 6 LAG: Erste mögliche Rate: der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Annahme 4). -/
+def ersteRate (aufloesung : Datum) : Datum := (⟨aufloesung.jahr, aufloesung.monat, 1⟩ : Datum).plusMonate 3
+
+/-- Befund (§ 111 Abs 6): Auflösung am 15. 11. 2026: erste Rate am 1. 2. 2027; Auflösung am 31. 12. 2026: 1. 3. 2027. -/
+theorem erste_rate_beispiele : ersteRate ⟨2026, 11, 15⟩ = ⟨2027, 2, 1⟩ ∧ ersteRate ⟨2026, 12, 31⟩ = ⟨2027, 3, 1⟩ := by decide +kernel
+
+/-! ### § 95: Verfügung über die Abfertigung neu in zwei Fassungen -/
+
+/-- Fassung des § 95 LAG: bis 31. 12. 2027 (`NOR40232714`) oder ab 1. 1. 2028 (`NOR40280860`, BGBl. I Nr. 88/2026). -/
+inductive Fassung where
+  | bis2027 | ab2028
+  deriving DecidableEq, Repr
+
+/-- Die Fassung, die am `stichtag` gilt (Lesart: ab 1. 1. 2028 die neue). -/
+def fassungAm (stichtag : Datum) : Fassung := if Datum.le ⟨2028, 1, 1⟩ stichtag then .ab2028 else .bis2027
+
+/-- Befund (Fassungsgrenze): 31. 12. 2027 gilt die alte, 1. 1. 2028 die neue Fassung. -/
+theorem fassung_grenze : fassungAm ⟨2027, 12, 31⟩ = .bis2027 ∧ fassungAm ⟨2028, 1, 1⟩ = .ab2028 := by decide
+
+/-- Verfügungen nach § 95 Abs 1 und (ab 2028) Abs 5. -/
+inductive Verfuegung where
+  /-- Abs 1 Z 1: Auszahlung als Kapitalbetrag. -/
+  | auszahlung
+  /-- Abs 1 Z 2: weiter in der BV-Kasse veranlagen. -/
+  | weiterveranlagen
+  /-- Abs 1 Z 3: Übertragung in die BV-Kasse der neuen Arbeitgeberin bzw. des neuen Arbeitgebers oder in die Selbständigenvorsorge. -/
+  | uebertragungBvKasse
+  /-- Abs 1 Z 4 lit a: Versicherungsunternehmen (betriebliche Kollektivversicherung oder Pensionszusatzversicherung nach § 108b EStG 1988). -/
+  | versicherungPensionszusatz
+  /-- Abs 1 Z 4 lit a, nur ab 2028: Einmalprämie in eine nachweislich abgeschlossene Lebensversicherung. -/
+  | lebensversicherung
+  /-- Abs 1 Z 4 lit b: Pensionskasse oder Einrichtung der zusätzlichen Pensionsversicherung nach § 479 ASVG. -/
+  | pensionskasse
+  /-- Abs 5, nur ab 2028: kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse. -/
+  | standardprodukt
+  deriving DecidableEq, Repr
+
+/-- § 95 LAG: Ist die Verfügung in der Fassung zulässig? `ausnahme93Abs2` sind die Fälle des § 93 Abs 2, in denen es keine Verfügung nach Abs 1 und 5 gibt (Voraussetzungen Eingabe). -/
+def verfuegungMoeglich (f : Fassung) (ausnahme93Abs2 : Bool) (v : Verfuegung) : Bool :=
+  !ausnahme93Abs2 &&
+    match v with
+    | .auszahlung | .weiterveranlagen | .uebertragungBvKasse | .versicherungPensionszusatz | .pensionskasse => true
+    | .lebensversicherung | .standardprodukt => decide (f = .ab2028)
+
+/-- Befund (§ 95, beidseitig): Lebensversicherung und Standardprodukt gehen erst ab 2028; Auszahlung geht in beiden Fassungen; in den Fällen des § 93 Abs 2 gibt es keine Verfügung. -/
+theorem verfuegung_grenzen :
+    verfuegungMoeglich .bis2027 false .lebensversicherung = false ∧ verfuegungMoeglich .ab2028 false .lebensversicherung = true ∧
+    verfuegungMoeglich .bis2027 false .standardprodukt = false ∧ verfuegungMoeglich .ab2028 false .standardprodukt = true ∧
+    verfuegungMoeglich .bis2027 false .auszahlung = true ∧ verfuegungMoeglich .ab2028 true .auszahlung = false := by decide
+
+/-- Befund (§ 95, Vergleich der Fassungen): Was bis 2027 möglich ist, bleibt ab 2028 möglich, und es kommen Verfügungen dazu (`lebensversicherung`, `standardprodukt`). -/
+theorem fassung_2028_mehr (a : Bool) (v : Verfuegung) :
+    (verfuegungMoeglich .bis2027 a v = true → verfuegungMoeglich .ab2028 a v = true) ∧
+    verfuegungMoeglich .ab2028 false .lebensversicherung = true ∧ verfuegungMoeglich .bis2027 false .lebensversicherung = false := by
+  refine ⟨?_, by decide, by decide⟩
+  cases a <;> cases v <;> simp [verfuegungMoeglich]
+
+/-- Spätestes Ende der Verfügungsfrist nach § 95 Abs 2: sechs Monate nach Beendigung; mit arbeitsgerichtlichem Verfahren (`rechtskraft`) auch sechs Monate nach Rechtskraft, wenn das später ist
+    (Annahme 5). -/
+def verfuegungsfristEnde (beendigung : Datum) (rechtskraft : Option Datum) : Datum :=
+  match rechtskraft with
+  | none => beendigung.plusMonate 6
+  | some rk => if Datum.le (beendigung.plusMonate 6) (rk.plusMonate 6) then rk.plusMonate 6 else beendigung.plusMonate 6
+
+/-- Ist die Verfügungsfrist am `stichtag` abgelaufen, sodass weiter zu veranlagen ist (wenn keine Erklärung abgegeben wurde)? -/
+def weiterZuVeranlagen (beendigung : Datum) (rechtskraft : Option Datum) (stichtag : Datum) : Bool :=
+  Datum.lt (verfuegungsfristEnde beendigung rechtskraft) stichtag
+
+/-- Befund (§ 95 Abs 2, beidseitig): Beendigung 31. 1. 2027: am 31. 7. 2027 noch offen, am 1. 8. 2027 weiter zu veranlagen; mit Verfahren und Rechtskraft am 31. 3. 2028 bleibt es bis 30. 9. 2028 offen,
+    am 1. 10. 2028 nicht mehr; ein früher Rechtskrafttermin (15. 1. 2027, sechs Monate danach vor dem 31. 7. 2027) verlängert nichts. -/
+theorem verfuegungsfrist_grenzen :
+    weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 7, 31⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ none ⟨2027, 8, 1⟩ = true ∧
+    weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 9, 30⟩ = false ∧ weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2028, 3, 31⟩) ⟨2028, 10, 1⟩ = true ∧
+    weiterZuVeranlagen ⟨2027, 1, 31⟩ (some ⟨2027, 1, 15⟩) ⟨2027, 8, 1⟩ = true := by decide +kernel
+
+end AustrianLawLean.LAG.Abfertigung

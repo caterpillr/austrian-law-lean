@@ -12,7 +12,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="6.0" y="446.3" width="46.9" height="31.0" fill="var(--zelle)"><title>Geschäftsordnung für die Gerichte I. und II. Instanz (506 Dokumente)</title></rect>
 <rect class="k" x="6.0" y="477.3" width="46.9" height="30.9" fill="var(--zelle)"><title>Assoziierungsabkommen zwischen EU, EURATOM, Mitgliedstaaten und Moldau (505 Dokumente)</title></rect>
 <rect class="k" x="6.0" y="538.9" width="46.9" height="28.8" fill="var(--zelle)"><title>Assoziierungsabkommen zwischen EU, EURATOM, Mitgliedstaaten und Georgi (471 Dokumente)</title></rect>
-<rect class="k" x="6.0" y="595.6" width="46.9" height="26.8" fill="var(--zelle)"><title>Landarbeitsgesetz 2021 (437 Dokumente)</title></rect>
 <rect class="k" x="6.0" y="671.3" width="46.9" height="24.4" fill="var(--zelle)"><title>Abkommen über eine umfassende und verstärkte Partnerschaft zwischen de (398 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="69.0" width="30.0" height="37.3" fill="var(--zelle)"><title>Eisenbahngesetz 1957 (389 Dokumente)</title></rect>
 <rect class="k" x="52.9" y="178.4" width="30.0" height="34.4" fill="var(--zelle)"><title>Vertrag über die Arbeitsweise der Europäischen Union (359 Dokumente)</title></rect>
@@ -1140,6 +1139,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="414.6" width="46.9" height="31.7" fill="#85be8b"><title>BDG 1979: 34 von 517 Dokumenten im Modell (7%); Beamten-Dienstrechtsgesetz 1979</title></rect>
 <rect class="m" x="6.0" y="508.2" width="46.9" height="30.7" fill="#95ca99"><title>GSVG: 8 von 501 Dokumenten im Modell (2%); Gewerbliches Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="567.7" width="46.9" height="27.9" fill="#80bb87"><title>StGB: 39 von 456 Dokumenten im Modell (9%); Strafgesetzbuch</title></rect>
+<rect class="m" x="6.0" y="595.6" width="46.9" height="26.8" fill="#83bc89"><title>LAG 2021: 33 von 437 Dokumenten im Modell (8%); Landarbeitsgesetz 2021</title></rect>
 <rect class="m" x="6.0" y="622.4" width="46.9" height="24.5" fill="#94ca98"><title>BVergG 2018: 7 von 400 Dokumenten im Modell (2%); Bundesvergabegesetz 2018</title></rect>
 <rect class="m" x="6.0" y="646.9" width="46.9" height="24.4" fill="#85be8b"><title>IO: 26 von 399 Dokumenten im Modell (7%); Insolvenzordnung</title></rect>
 <rect class="m" x="6.0" y="695.7" width="46.9" height="24.3" fill="#84bd8a"><title>BAO: 27 von 397 Dokumenten im Modell (7%); Bundesabgabenordnung</title></rect>
@@ -1158,7 +1158,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="52.9" y="623.0" width="30.0" height="24.7" fill="#90c795"><title>VersVG: 7 von 258 Dokumenten im Modell (3%); Versicherungsvertragsgesetz</title></rect>
 <rect class="m" x="52.9" y="696.3" width="30.0" height="23.7" fill="#89c18f"><title>WTBG 2017: 12 von 247 Dokumenten im Modell (5%); Wirtschaftstreuhandberufsgesetz 2017</title></rect>
 <rect class="m" x="138.1" y="69.0" width="26.8" height="25.0" fill="#7db884"><title>StVG: 24 von 233 Dokumenten im Modell (10%); Strafvollzugsgesetz</title></rect>
-<rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#76b27d"><title>B-VG: 32 von 223 Dokumenten im Modell (14%); Bundes-Verfassungsgesetz</title></rect>
+<rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#74b17c"><title>B-VG: 34 von 223 Dokumenten im Modell (15%); Bundes-Verfassungsgesetz</title></rect>
 <rect class="m" x="243.3" y="69.0" width="25.4" height="25.0" fill="#7eb884"><title>LFG: 22 von 221 Dokumenten im Modell (10%); Luftfahrtgesetz</title></rect>
 <rect class="m" x="293.9" y="69.0" width="25.2" height="25.0" fill="#89c18e"><title>WRG: 11 von 219 Dokumenten im Modell (5%); Wasserrechtsgesetz 1959</title></rect>
 <rect class="m" x="319.1" y="69.0" width="25.2" height="25.0" fill="#9dd0a0"><title>InvFG 2011: 1 von 219 Dokumenten im Modell (0%); Investmentfondsgesetz 2011</title></rect>
@@ -1408,6 +1408,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <text x="9.0" y="424.6" font-size="10" font-weight="700" pointer-events="none">BDG 19…</text>
 <text x="9.0" y="518.2" font-size="10" font-weight="700" pointer-events="none">GSVG</text>
 <text x="9.0" y="577.7" font-size="10" font-weight="700" pointer-events="none">StGB</text>
+<text x="9.0" y="605.6" font-size="10" font-weight="700" pointer-events="none">LAG 20…</text>
 <text x="9.0" y="632.4" font-size="10" font-weight="700" pointer-events="none">BVergG…</text>
 <text x="9.0" y="656.9" font-size="10" font-weight="700" pointer-events="none">IO</text>
 <text x="9.0" y="705.7" font-size="10" font-weight="700" pointer-events="none">BAO</text>
@@ -2441,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 523 von 269 513 Dokumenten (1.31%) in 530 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 558 von 269 513 Dokumenten (1.32%) in 531 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
