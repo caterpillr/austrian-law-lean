@@ -9408,9 +9408,43 @@
       "nummer": "5",
       "dokumentnummer": "NOR12010626",
       "dateien": [
-        "AustrianLawLean/WaffG/Waffenverbot.lean"
+        "AustrianLawLean/WaffG/Waffenverbot.lean",
+        "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12010622",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Verwaltungsrechts, durch Gesetz festgesetzt); Issue #181"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12010625",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Wochenfrist); Issue #181"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40232557",
+      "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean"
+      ],
+      "notiz": "Erklärung der Republik Österreich (Ausschluss nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181"
     },
     {
       "kurz": "WaffG",
