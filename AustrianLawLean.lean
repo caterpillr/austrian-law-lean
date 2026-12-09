@@ -828,3 +828,13 @@ import AustrianLawLean.Abgaben.Lebenslage
 import AustrianLawLean.Faelle.Abgabenjahr
 import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Pruefungen.Abgabenliste
+import AustrianLawLean.BDG.Aufloesung
+import AustrianLawLean.BDG.Dienstpflichten
+import AustrianLawLean.BDG.Dienstzeit
+import AustrianLawLean.BDG.Disziplinar
+import AustrianLawLean.BDG.Ernennung
+import AustrianLawLean.BDG.Ruhestand
+import AustrianLawLean.BDG.Urlaub
+import AustrianLawLean.BDG.Verwendung
+import AustrianLawLean.Faelle.Dienstrecht
+import AustrianLawLean.Fragen.Dienstrecht

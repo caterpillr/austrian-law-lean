@@ -30486,6 +30486,381 @@
         "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
       ],
       "land": "Salzburg"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40185488",
+      "dateien": [
+        "AustrianLawLean/BDG/Ernennung.lean"
+      ],
+      "notiz": "Abs 1: allgemeine Ernennungserfordernisse"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40250333",
+      "dateien": [
+        "AustrianLawLean/BDG/Ernennung.lean",
+        "AustrianLawLean/Faelle/Dienstrecht.lean"
+      ],
+      "notiz": "Abs 2 bis 7: Kündigung des provisorischen Dienstverhältnisses, Probezeit, Anlässe, Beweislast"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40265542",
+      "dateien": [
+        "AustrianLawLean/BDG/Ernennung.lean"
+      ],
+      "notiz": "Definitivstellung"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40185489",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ],
+      "notiz": "Übertritt in den Ruhestand mit 65, Aufschub"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40220666",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ],
+      "notiz": "Versetzung in den Ruhestand wegen Dienstunfähigkeit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40229996",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ],
+      "notiz": "Schwerarbeitspension (Erklärung)"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40269716",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ],
+      "notiz": "Korridorpension (Erklärung)"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40265544",
+      "dateien": [
+        "AustrianLawLean/BDG/Aufloesung.lean"
+      ],
+      "notiz": "Auflösung des Dienstverhältnisses, Ausbildungskostenersatz, Wartefrist, Konventionalstrafe"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40030909",
+      "dateien": [
+        "AustrianLawLean/BDG/Aufloesung.lean"
+      ],
+      "notiz": "Austritt"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40265547",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ],
+      "notiz": "Abs 2: Interessenkonflikte"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12116757",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ],
+      "notiz": "Abs 1 bis 3: Weisungen"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40270940",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ],
+      "notiz": "Geheimhaltung, Abs 1 bis 4 und 6"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40185493",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ],
+      "notiz": "Befangenheit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40274165",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ],
+      "notiz": "Nebenbeschäftigung, Abs 1 bis 6"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40145312",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwendung.lean"
+      ],
+      "notiz": "Versetzung, Abs 1 bis 7 und 10"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12107856",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwendung.lean"
+      ],
+      "notiz": "Verwendungsänderung"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40139286",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwendung.lean"
+      ],
+      "notiz": "Abs 1: Dienstbereiche mit turnusmäßiger Versetzung"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40274164",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ],
+      "notiz": "Abs 2: regelmäßige Wochendienstzeit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40145313",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ],
+      "notiz": "Höchstgrenzen der Dienstzeit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "48b",
+      "dokumentnummer": "NOR12112452",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ],
+      "notiz": "Ruhepausen"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40250341",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ],
+      "notiz": "Mehrdienstleistung, Überstunden"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12112458",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ],
+      "notiz": "Abs 3: Rufbereitschaft keine Dienstzeit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40030922",
+      "dateien": [
+        "AustrianLawLean/BDG/Urlaub.lean"
+      ],
+      "notiz": "Anspruch auf Erholungsurlaub"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40145314",
+      "dateien": [
+        "AustrianLawLean/BDG/Urlaub.lean"
+      ],
+      "notiz": "Ausmaß des Erholungsurlaubs"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40265551",
+      "dateien": [
+        "AustrianLawLean/BDG/Urlaub.lean"
+      ],
+      "notiz": "Änderung des Urlaubsausmaßes"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40215894",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Abs 1: Dienstpflichtverletzungen"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40250363",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarstrafen"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40103588",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Strafbemessung, Abs 2 mehrere Verletzungen"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40250364",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Verjährung"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40230014",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Suspendierung, Abs 1, 2, 4, 5"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40185497",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Einstellung des Disziplinarverfahrens"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "125a",
+      "dokumentnummer": "NOR40215913",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Abs 1: Verhandlung in Abwesenheit"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40215915",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Abs 3: Zustellung der Ausfertigung"
+    },
+    {
+      "kurz": "BDG 1979",
+      "gesetzesnummer": "10008470",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40133734",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ],
+      "notiz": "Disziplinarstrafen gegen Beamte des Ruhestandes"
     }
   ],
   "judikatur": [
@@ -35760,6 +36135,94 @@
       "gericht": "Lvwg",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Anliegerleistungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Ernennung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Ruhestand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Aufloesung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Verwendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §56",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Dienstpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BDG 1979 §94",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BDG/Disziplinar.lean"
       ]
     }
   ],
