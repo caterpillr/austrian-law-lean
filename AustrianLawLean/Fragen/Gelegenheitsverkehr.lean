@@ -34,6 +34,17 @@ theorem frage_app_preis :
     ({ grundentgelt := 400, zuschlaege := 150, mindestentgelt := none, hoechstentgelt := none } : Preisband).pruefe 550 = .zulaessig := by
   decide
 
+open GelverkG.Tarif in
+/-- **Frage:** Ich nehme Aufträge über eine App an; Fahrpreis sowie Abfahrts- und Zielort sind vereinbart. Darf ich Vereinsmitgliedern auf eine solche Fahrt einen Rabatt geben? **Antwort:** Nach dem Wortlaut des § 14 Abs 4 Satz 4 GelverkG
+    sind Preisnachlässe nur bei Fahrten unzulässig, die einer Verordnung nach Abs 1 unterliegen. Der VfGH beschreibt (G 100/2025) verbindliche Tarife, Fixpreise und das Rabattverbot als nur mehr für Fahrten festgeschrieben, bei denen das sachlich
+    begründet ist; bei der Bestellung über einen Kommunikationsdienst genüge ein Preisband. Das Modell liest daraus, dass das Rabattverbot für die vereinbarte App-Fahrt nicht gilt (Lesart, keine Entscheidung zu dieser Frage). Der Preis nach dem Nachlass muss aber im
+    Preisband der Verordnung bleiben: Bei Grundentgelt 4,00 Euro und Zuschlägen 1,50 Euro ohne festgelegtes Mindestentgelt wären von 6,00 Euro nach 60 Cent Nachlass 5,40 Euro zu wenig, nach 50 Cent Nachlass 5,50 Euro gerade zulässig. -/
+theorem frage_app_rabatt :
+    preisnachlass (tarifbindung { Fahrt.gewoehnlich with perKommunikationsdienst := true, fahrpreisUndOrteVereinbart := true }) = .nichtVerbotenAbs1b ∧
+    ({ grundentgelt := 400, zuschlaege := 150, mindestentgelt := none, hoechstentgelt := none } : Preisband).pruefe (600 - 60) = .unterMindestentgelt ∧
+    ({ grundentgelt := 400, zuschlaege := 150, mindestentgelt := none, hoechstentgelt := none } : Preisband).pruefe (600 - 50) = .zulaessig := by
+  decide
+
 /-! ## Omnibus und Taxi: Lenker -/
 
 open GelverkG.Lenker in

@@ -58,7 +58,10 @@ zu Z 39 und zum Nullsteuersatz; die Aussagen folgen dem Wortlaut.
 **Annahmen:** (1) Leistungen in Watt peak (kWp mal 1 000). (2) **Lesart (keine Rechtsprechung, Issue-Kandidat):** Z 39 nennt keinen Zeitraum
 für die 12 500 kWh; das Modell rechnet je Veranlagungsjahr (das folgt aus § 124b Z 397 und 424 EStG, die die Z 39 „bei der Veranlagung“
 erstmalig anwenden) und je Person; ob die 12 500 kWh je Anlage, je Person oder je Jahr gelten und ob bei Überschreitung die Einkünfte aus
-den ersten 12 500 kWh befreit bleiben (so das Modell) oder die Befreiung ganz entfällt, sagt der Wortlaut nicht. (3) Bei § 28 Abs 62 gibt der
+den ersten 12 500 kWh befreit bleiben (so das Modell) oder die Befreiung ganz entfällt, sagt der Wortlaut nicht. Lesart, gestützt auf einen Erlass (keine Rechtsprechung, der Erlass bindet die Gerichte nicht): Der Erlass des BMF vom 30. Juli 2025, GZ 2025-0.461.257 (PV-Erlass, BMF-AV Nr. 106/2025, im BMF-Findok im Volltext gelesen), sagt in Rz 15: „Bei Überschreiten der 12.500 kWh kommt eine
+anteilige Befreiung zur Anwendung (im Sinne eines Freibetrages).“ und „Der Freibetrag bezieht sich auf den einzelnen Steuerpflichtigen. Steht eine Anlage im wirtschaftlichen Eigentum von mehreren Personen, steht der Freibetrag somit mehrmals zu.“ und „Ist andererseits ein Steuerpflichtiger an mehreren Anlagen
+beteiligt, steht ihm der Freibetrag nur einmal zu.“ Rz 14 nennt die Befreiung „ab der Veranlagung 2022“ (ab der Veranlagung 2023 mit 35 kWp Engpassleistung und 25 kWp Anschlussleistung). Das stimmt mit dem Modell überein (je Person, die ersten 12 500 kWh bleiben befreit); „je Veranlagungsjahr“ folgt aus der Veranlagung, der Erlass
+sagt es nicht wörtlich. Ob die Gerichte dem Erlass folgen, ist offen (keine Entscheidung gefunden). (3) Bei § 28 Abs 62 gibt der
 Aufrufer an, ob die Lieferung oder Installation an den Betreiber erfolgt, das Gebäude zu einer der drei begünstigten Gruppen gehört und wo
 die Anlage steht; der Begriff „Betreiber“ und die Frage, wer das Gebäude „nutzt“, sind nicht modelliert. (4) Der Steuersatz der Leistung, wenn
 Abs 62 nicht greift, ist § 10 Abs 1 UStG, 20 Prozent (`UStG.Steuersatz.Satz.normal`); Ermäßigungen nach § 10 Abs 2 und 3 sind nicht

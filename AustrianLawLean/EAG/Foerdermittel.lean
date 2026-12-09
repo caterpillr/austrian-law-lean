@@ -96,8 +96,9 @@ rechnet nur die Pauschale selbst und die Deckelung der Summe.
 * Die Ausnahmen für Netzreserve und Pumpspeicherkraftwerke (§ 73 Abs 1), die Ausnahmen und Ermäßigungen für Wasserstoffanlagen
   (Abs 1a), die Schließungen nach dem Epidemiegesetz (Abs 6) und die Festsetzung der Pauschale (Abs 7, 8).
 * Der Verweis auf die Netzebene und den Begriff „Zählpunkt“ im ElWOG 2010 (§ 63 Z 7 ElWOG 2010): Das ElWOG 2010 ist nach dem RIS nur noch
-  für wenige Bestimmungen bis 30. Dezember 2026 gültig (Abfrage `ris.py gesetz` am 9. 12. 2026), das EAG verweist aber weiter darauf (siehe
-  `ElWG`).
+  für wenige Bestimmungen bis 30. Dezember 2026 gültig (Abfrage `ris.py gesetz` am 9. 12. 2026, § 188 Abs 1 ElWG; § 63 gehört nicht dazu), das EAG verweist aber weiter darauf. Die Verweisung ist im ElWG geregelt: § 189 Abs 11 ElWG (BGBl. I Nr. 91/2025):
+  „Wird in anderen Bundesgesetzen auf das ElWOG 2010 oder auf eine spezifische Bestimmung des ElWOG 2010, an deren Stelle mit dem Inkrafttreten dieses Bundesgesetzes eine neue Bestimmung wirksam wird, verwiesen, so ist dieser Verweis als ein Verweis auf dieses Bundesgesetz bzw. auf die entsprechende neue Bestimmung zu verstehen.“ Das trifft die Verweise des EAG (§ 72a Abs 4, § 73, § 82 Abs 2) ohne Änderung des EAG. Für die Netzebene ist die neue Bestimmung § 106 Abs 1 ElWG: „7. Netzebene 7: Niederspannung (1 kV und darunter).“, wie bisher in § 63 Z 7 ElWOG 2010; die Netzebenen 1 bis 7 des EAG
+  sind also die des § 106 ElWG (Wortlaut der Ebenen 3 und 4 leicht geändert, für das Modell ohne Folge). Lesart (keine Entscheidung): Das Modell rechnet mit den Netzebenen 1 bis 7 als gegeben und prüft nicht, ob jede einzelne Verweisung im EAG eine „neue Bestimmung an deren Stelle“ im Sinn des Abs 11 hat.
 
 Keine Rechtsauskunft. Siehe README.
 -/

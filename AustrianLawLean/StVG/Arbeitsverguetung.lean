@@ -65,7 +65,14 @@ Rechtssätze betreffen Nebenfragen und sind nicht modelliert.
 
 * **Gesetz und Verordnung:** Das Modell rechnet mit den Beträgen des § 52 Abs 1 in der Fassung vom 9. Dezember 2026 (7,79 bis 11,68 Euro, in Kraft seit 1. Juli 2026). Die Verordnung
   BGBl. II Nr. 340/2025 nennt für 2026 höhere Beträge (8,15 bis 12,22 Euro) und steht im RIS als geltend (Fassung vom 9. Dezember 2026). Wie sich Gesetz und Verordnung seit dem 1. Juli 2026 zueinander verhalten,
-  entscheiden Wortlaut und die im RIS gefundene Rechtsprechung nicht; das Modell wählt den Gesetzeswortlaut. Das ist ein offener Punkt (siehe die Übergabe) und keine entschiedene Frage.
+  entscheiden Wortlaut und die im RIS gefundene Rechtsprechung nicht; das Modell wählt den Gesetzeswortlaut. Lesart, gestützt auf die Materialien, keine Entscheidung: Die Novelle des § 52 ist das Budgetmaßnahmengesetz 2026,
+  BGBl. I Nr. 43/2026 (Art 6; kundgemacht am 30. Juni 2026; Regierungsvorlage 504 der Beilagen XXVIII. GP, Ausschussbericht 521; Inkrafttreten nach § 181 Abs 34 StVG am 1. Juli 2026). Die Erläuterungen der Regierungsvorlage
+  (Zu Art 6 Z 1 bis 6, § 52 Abs 1 und 2) sagen: „In Anbetracht der aktuellen Budgetsituation sollen daher die für das Jahr 2025 mit Verordnung des Bundesministers für Justiz, BGBl. II Nr. 397/2024, festgelegten Beträge
+  als gesetzliche Basisbeträge in § 52 Abs. 1 StVG verankert werden.“ Das Ziel der Wirkungsfolgenabschätzung heißt „Rücknahme der überproportionalen Erhöhung der Arbeitsvergütung für Strafgefangene im Vorjahr“, und die
+  finanziellen Auswirkungen rechnen für 2026 mit einer Kürzung um die Hälfte der Mehrkosten „aufgrund der nunmehrigen Verankerung der für das Jahr 2025 festgelegten Beträge als gesetzliche Basisbeträge in § 52 Abs. 1 StVG
+  mit 1.7.2026“. Die Materialien wollen also die Beträge der Verordnung 2026 nicht mehr gelten lassen; sie sagen aber nicht, dass die Verordnung formell aufgehoben oder verdrängt sei (im RIS steht sie weiter als geltend,
+  eine Aufhebung wurde nicht gefunden). Das Modell ändert sich deshalb nicht: Es rechnet seit jeher mit dem Wortlaut des § 52 Abs 1 (7,79 bis 11,68 Euro); der höchste Satz für § 32 Abs 2 ist 11,68 Euro, das Vierfache
+  46,72 Euro. Eine Entscheidung zum Verhältnis von Gesetz und Verordnung gibt es nicht.
 * **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `behalt_hoechstens_ein_viertel`, `behalt_mono_im_minimum`,
   `verguetung_mono`, `verordnung_erforderlich_mono` und die Beispiele.
 * **Rundung:** Das Gesetz regelt die Rundung auf den Cent nicht. Das Modell rundet den Stundenlohn für Minuten ab (`verguetungCent`), den Kostenbeitrag ab (75 vH, Rest beim Strafgefangenen) und teilt

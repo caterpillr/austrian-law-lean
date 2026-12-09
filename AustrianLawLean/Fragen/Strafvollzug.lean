@@ -56,8 +56,8 @@ open AustrianLawLean.StVG.Arbeitsverguetung in
 /-- **Frage:** Ich arbeite in der Justizanstalt im Monat 160 Stunden (9 600 Minuten) in leichter Hilfsarbeit. Bleibt mir von der Arbeitsvergütung nur ein Viertel? **Antwort:** Ja, höchstens: Von der Vergütung
     (7,79 Euro je Stunde nach § 52 Abs 1 StVG in der Fassung seit 1. Juli 2026, das sind 1 246,40 Euro) werden 75 vH als Vollzugskostenbeitrag abgezogen (§ 32 Abs 2 StVG, 934,80 Euro), von dem Rest geht noch der
     Anteil am Arbeitslosenversicherungsbeitrag ab (hier mit null angenommen); den Rest bekomme ich je zur Hälfte als Hausgeld (155,80 Euro, damit kann ich einkaufen) und als Rücklage (155,80 Euro, die
-    bekomme ich bei der Entlassung; § 54 Abs 1 StVG). Die Verordnung BGBl. II Nr. 340/2025 nennt für 2026 höhere Stundensätze (8,15 Euro für leichte Hilfsarbeiten); wie sich Gesetz und Verordnung zueinander verhalten,
-    ist offen (siehe Dateikopf von `StVG.Arbeitsverguetung`). -/
+    bekomme ich bei der Entlassung; § 54 Abs 1 StVG). Die Verordnung BGBl. II Nr. 340/2025 nennt für 2026 höhere Stundensätze (8,15 Euro für leichte Hilfsarbeiten); die Materialien zur Novelle BGBl. I Nr. 43/2026
+    wollen diese Beträge nicht mehr gelten lassen, entschieden ist das Verhältnis von Gesetz und Verordnung aber nicht: Lesart (siehe Dateikopf von `StVG.Arbeitsverguetung`). -/
 theorem frage_arbeitsverguetung_viertel :
     verguetungCent .leichteHilfsarbeit 9600 = 124640 ∧ (abrechnung 124640 0).kostenbeitrag = 93480 ∧
     (abrechnung 124640 0).hausgeld = 15580 ∧ (abrechnung 124640 0).ruecklage = 15580 := by

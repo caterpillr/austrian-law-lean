@@ -147,7 +147,7 @@ des Zuwachses an; der Aufrufer gibt in `Vorhaben.pvNeu` den maßgeblichen Wert a
   als gemeinsamer Wahrheitswert (Parameter ausgeschlossen) enthalten; die Vorschriften der Z 6 und 7 (Anlagen nach Ablauf der Förderdauer) und der Absätze 3, 4,
   5 und 7 des § 10.
 * Die Verweise auf das ElWOG 2010 in § 10 Abs 2 („§ 17 Abs. 2 ElWOG 2010“, „§ 7 Abs. 1 Z 31 ElWOG 2010“): Das ElWOG 2010 ist nach dem RIS nur
-  noch für wenige Bestimmungen bis 30. Dezember 2026 gültig, das EAG verweist weiter darauf (siehe `ElWG`); die Technikvoraussetzung ist nur ein Wahrheitswert.
+  noch für wenige Bestimmungen bis 30. Dezember 2026 gültig, das EAG verweist weiter darauf; § 189 Abs 11 ElWG ordnet solche Verweise der entsprechenden neuen Bestimmung zu (z. B. „intelligentes Messgerät“: § 6 Abs 1 Z 73 ElWG; Wortlaut im Modul Foerdermittel); die Technikvoraussetzung ist nur ein Wahrheitswert.
 * Abweichende Bestimmungen zur Dauer der Förderung („Sofern nicht anders bestimmt“, § 16): Das Modell rechnet immer mit 20 Jahren.
 * Das Verfahren der Regulierungsbehörde (Veröffentlichung der Referenzwerte), die ENTSO-Daten und die Ersatzpreise bei Ausfall der
   Day-Ahead-Marktkopplung (§ 12 Abs 1, § 13 Abs 1 und 2).

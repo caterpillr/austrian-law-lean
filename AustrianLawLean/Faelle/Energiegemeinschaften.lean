@@ -39,7 +39,7 @@ Marktprämie im Mai und im Juli? Wie lange gilt der Herkunftsnachweis? Was zahlt
   Netzebene 7 (§ 72a Abs 1 und 4 EAG).
 * **Frau Weber: 20 Prozent Umsatzsteuer, Einspeisung steuerfrei (`weber_steuer`):** Die Lieferung am 12. Februar 2026 liegt nach dem Zeitraum des Nullsteuersatzes
   (§ 28 Abs 62 UStG): Steuer 20 Prozent von 6 000 Euro, also 1 200 Euro. Die Einkünfte aus der Einspeisung von 4 500 kWh sind nach § 3 Abs 1 Z 39 EStG
-  befreit (natürliche Person, 6 kWp, bis 12 500 kWh).
+  befreit (natürliche Person, 6 kWp, bis 12 500 kWh); über 12 500 kWh bliebe nach dem PV-Erlass des BMF (ein Erlass, der die Gerichte nicht bindet) ein Freibetrag, siehe `EAG.Steuerfolgen`.
 * **Eine fehlende Registrierung ist ohne Mahnung nach § 98 nicht strafbar (`ohne_mahnung_keine_strafe`):** Hätte der Verein die Registrierung in der
   Herkunftsnachweisdatenbank unterlassen, wäre das nach § 98 Abs 3 Z 2 EAG ohne vorangegangene Mahnung der Regulierungsbehörde nicht strafbar; die Pflicht
   zur Registrierung (§ 81 Abs 2 EAG) bestünde trotzdem, andere Strafbestimmungen sind nicht geprüft.

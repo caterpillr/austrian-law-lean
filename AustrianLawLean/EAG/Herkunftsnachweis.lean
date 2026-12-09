@@ -84,7 +84,7 @@ Unterlassung der Registrierung „gemäß § 81 und § 82“ (nicht modelliert; 
   kW“).
 * Der Anwendungsbereich auf erneuerbares Gas (§ 82 Abs 3).
 * Die Verweise auf das ElWOG 2010 (§ 82 Abs 2: „mit einem intelligenten Messgerät gemäß § 7 Abs. 1 Z 31 ElWOG 2010“): Das ElWOG 2010 ist nach dem RIS
-  nur noch für wenige Bestimmungen bis 30. Dezember 2026 gültig; das EAG verweist weiter darauf (siehe `ElWG`).
+  nur noch für wenige Bestimmungen bis 30. Dezember 2026 gültig; das EAG verweist weiter darauf, und § 189 Abs 11 ElWG ordnet solche Verweise der entsprechenden neuen Bestimmung zu (hier „intelligentes Messgerät“: § 6 Abs 1 Z 73 ElWG; Wortlaut im Modul Foerdermittel).
 
 Keine Rechtsauskunft. Siehe README.
 -/
