@@ -16,16 +16,16 @@ Der Fall ist frei erfunden (fiktiv); Personen, Firmen und Zahlen sind angenommen
 
 Maria führt als Einzelunternehmerin eine Bäckerei mit zwei Filialen. Die Filiale „Süd“ ist ein Teilbetrieb mit eigener Bilanz: Buchwert 400 000 Euro, gemeiner Wert 1 000 000 Euro. Sie will ihn mit Einbringungsstichtag
 31. Dezember 2025 und Vertrag vom 15. September 2026 in die neue „Süd Backwaren GmbH“ einbringen und dafür neue Anteile erhalten. Zum Teilbetrieb gehört das Gebäude der Filiale: Grundstückswert 400 000 Euro, gemeiner
-Wert 1 000 000 Euro. Die Anmeldung zum Firmenbuch langt am 30. September 2026 ein. Hätte sie zusätzlich 300 000 Euro bar verlangt, wäre die Einbringung nicht steuerneutral.
+Wert 1 000 000 Euro. Die Anmeldung zum Firmenbuch langt am 30. September 2026 ein. Hätte sie zusätzlich 300 000 Euro bar verlangt (der Gesamtnennbetrag der neuen Anteile beträgt 1 000 000 Euro; eine Zuzahlung ist nur zur Rundung und nur bis zehn Prozent zulässig), wäre die Einbringung im Modell nicht steuerneutral.
 
 Marias Bruder Paul will mit ihr die zweite Filiale in eine offene Gesellschaft (Zusammenschluss) bringen. Marias Schwester Anna hält 95 000 von 100 000 Anteilen an der „Mühle Anna GmbH“ und will deren Unternehmen auf sich
-übertragen (Umwandlung); der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG beträgt 1 500 000 Euro. Für die übrigen 5 % ist eine Barabfindung von 200 000 Euro zu zahlen; der Beschluss ist vom 1. Jänner 2026,
+übertragen (Umwandlung); angenommen, das Besteuerungsrecht Österreichs an den Anteilen entsteht erst durch die Umwandlung (Voraussetzung der Sondersteuer), beträgt der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG, die erst bei einer späteren Realisierung der Anteile anfällt, 1 500 000 Euro. Für die übrigen 5 % ist eine Barabfindung von 200 000 Euro zu zahlen; der Beschluss ist vom 1. Jänner 2026,
 die Eintragung gilt am 11. Februar 2026 als bekannt gemacht, der Basiszinssatz beträgt 3 %.
 
 Die Familiengesellschaft „Mehl Holding AG“ wird aufgespalten; ein Gesellschafter hat Anteile mit einem Buchwert von 1 000 000 Euro, die im Wertverhältnis 3 : 1 auf zwei neue Gesellschaften verteilt werden. Bei einer nicht
 verhältniswahrenden Spaltung will ein Gesellschafter einem anderen 300 000 Euro zuzahlen, der Anteile im Wert von 900 000 Euro empfängt.
 
-Bleibt die Einbringung steuerneutral, bei welcher Anmeldung wäre sie es nicht mehr, was kostet die Grunderwerbsteuer, wie viel Sondersteuer fällt für Annas Umwandlung an und was ist die Zuzahlung?
+Bleibt die Einbringung steuerneutral, bei welcher Anmeldung wäre sie es nicht mehr, was kostet die Grunderwerbsteuer, wie hoch ist die Sondersteuer für Annas Umwandlung (bei späterer Realisierung der Anteile) und was ist die Zuzahlung?
 
 ## Was der Fall zeigt
 
@@ -37,7 +37,7 @@ Bleibt die Einbringung steuerneutral, bei welcher Anmeldung wäre sie es nicht m
 * **Grunderwerbsteuer (`maria_grunderwerbsteuer`):** Ohne Immobiliengesellschaft 0,5 % vom Grundstückswert: 2 000 Euro; wäre die „Süd Backwaren GmbH“ eine Immobiliengesellschaft mit nicht nahestehenden Gesellschaftern, wären es 3,5 % vom gemeinen
   Wert: 35 000 Euro (§ 4 Abs 4, § 7 Abs 1 Z 2 lit c GrEStG).
 * **Zusammenschluss (`paul_zusammenschluss`):** Ein Teilbetrieb gegen Gesellschafterrechte ist anwendbar; ein Kapitalanteil allein nicht (§ 23 Abs 2), neben dem Teilbetrieb aber ja (VwGH Ra 2025/13/0080).
-* **Umwandlung (`anna_umwandlung`):** 95 000 von 100 000 Anteilen sind mehr als neun Zehntel (§ 2 Abs 1 UmwG). Die Sondersteuer beträgt bei Stichtag 31. Dezember 2027 345 000 Euro, ab 1. Jänner 2028 350 000 Euro; die Zinsen der Barabfindung
+* **Umwandlung (`anna_umwandlung`):** 95 000 von 100 000 Anteilen sind mehr als neun Zehntel (§ 2 Abs 1 UmwG). Die Sondersteuer (unter der genannten Annahme) beträgt bei Stichtag 31. Dezember 2027 345 000 Euro, ab 1. Jänner 2028 350 000 Euro; die Zinsen der Barabfindung
   für die ersten 100 Tage betragen 2 739,72 Euro (§ 2 Abs 2 Z 3 UmwG).
 * **Spaltung (`holding_spaltung`):** Der Buchwert der alten Anteile wird auf die neuen Anteile im Wertverhältnis verteilt: 750 000 und 250 000 Euro. Die Zuzahlung von 300 000 Euro bei 900 000 Euro empfangenen Anteilen ist nicht wesentlich, aber Veräußerungsentgelt
   (§ 37 Abs 4 UmgrStG).

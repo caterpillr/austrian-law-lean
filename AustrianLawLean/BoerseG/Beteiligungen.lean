@@ -8,6 +8,7 @@ Eine zum 1. 1. 2027 oder später kundgemachte andere Fassung dieser Paragraphen 
 
 Zitate:
 * **§ 130 Abs 1 Satz 1 BörseG 2018:** „wenn als Folge dieses Erwerbs oder dieser Veräußerung der Anteil an den Stimmrechten 4 vH, 5 vH, 10 vH, 15 vH, 20 vH, 25 vH, 30 vH, 35 vH, 40 vH, 45 vH, 50 vH, 75 vH und 90 vH erreicht, übersteigt oder unterschreitet“
+* **§ 130 Abs 1 Satz 2 BörseG 2018:** „Dies gilt auch für die Anteilsschwelle, die ein solcher Emittent gemäß § 27 Abs. 1 Z 1 ÜbG, in seiner Satzung vorgesehen hat.“
 * **§ 130 Abs 1 Satz 4 BörseG 2018:** „Die Frist von zwei Handelstagen wird berechnet ab dem Tag, der auf den Tag folgt, an dem die Person 1. von dem Erwerb oder der Veräußerung oder der Möglichkeit der Ausübung der Stimmrechte Kenntnis erhält oder an dem sie unter den gegebenen Umständen davon hätte Kenntnis erhalten müssen“
 * **§ 130 Abs 1 Satz 5 BörseG 2018:** „Die Emittenten können in ihrer Satzung zusätzlich noch eine Anteilsschwelle von 3 vH als relevante Schwelle festsetzen.“
 * **§ 130 Abs 2 Satz 1 BörseG 2018:** „auch wenn die Ausübung dieser Stimmrechte ausgesetzt ist“
@@ -36,7 +37,7 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §130" --gericht Vwgh` (11 Treffer, d
 * **Frist zwei Handelstage (`meldefristEnde`):** Die Frist beginnt mit dem Tag nach der Kenntnis (oder dem Tag, an dem die Person hätte Kenntnis erlangen müssen). **Lesart:** Handelstage sind hier Montag bis Freitag ohne die mitgegebenen Feiertage (`ESAEG.Erstattung.plusArbeitstage`); den Handelskalender der Börse kennt das Modell nicht. Dieselbe Frist gilt für die Veröffentlichung durch den Emittenten (§ 135 Abs 2 und 3, `veroeffentlichungEnde`).
 * **Eigene Aktien (`eigeneAktienSchwelle`):** Der Emittent veröffentlicht den Anteil eigener Aktien, wenn er 5 vH oder 10 vH erreicht, über- oder unterschreitet (§ 135 Abs 3); Rechenweise wie bei § 130.
 * **Ruhen der Stimmrechte (`ruhen`, `ruhen_ist_differenz`):** Bei Verletzung der Meldepflicht ruhen die Stimmrechte im Ausmaß der Differenz zwischen neuem und zuletzt gemeldetem Stimmrechtsanteil. Das Modell rechnet die Differenz in Stimmrechten (nur nach oben; geht der Anteil zurück, ruhen null) und gibt einen ehrlichen Ergebnistyp (`Ruhen.kein` oder `Ruhen.ruhen n`).
-  Wird die Meldung binnen zwei Handelstagen nachgeholt und erreichen der Gesamtanteil 15 vH und die nicht gemeldeten Stimmrechte 3 vH nicht, tritt die Rechtsfolge nicht ein (Abs 2); beide Grenzen sind „nicht erreicht“, also streng kleiner (`ruhen_nachgeholt_unter_grenzen`).
+  Wird die Meldung binnen zwei Handelstagen nachgeholt und erreichen der Gesamtanteil 15 vH und die nicht gemeldeten Stimmrechte 3 vH nicht, tritt die Rechtsfolge nicht ein (Abs 2); beide Grenzen sind „nicht erreicht“, also streng kleiner (`ruhen_nachgeholt_unter_grenzen`). **Lesart:** „wenn der Gesamtanteil des Meldepflichtigen am Emittenten 15 vH und die Anzahl der nicht gemeldeten Stimmrechte 3 vH nicht erreicht“ ist hier so gelesen, dass keine der beiden Grenzen erreicht sein darf; der Wortlaut ließe auch zu, dass die Rechtsfolge nur bei Erreichen beider eintritt.
   Nach sechs Monaten ab Erfüllung der Meldepflicht können die Stimmrechte wieder ausgeübt werden (`wiederAusuebbarAb`; **Lesart:** ab dem Tag nach dem Ende der Sechsmonatsfrist, Klemmregel am Monatsende).
 * **Ausgewiesen:** `schwellenBeruehrt_symmetrisch`, `ruhen_ist_differenz` und `ruhen_nachgeholt_unter_grenzen` entfalten Definitionen; `beteiligungen_beispiele` sind Rechenbeispiele.
 
@@ -44,6 +45,7 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §130" --gericht Vwgh` (11 Treffer, d
 
 ## Nicht modelliert
 
+* Die zusätzliche Schwelle, die ein Emittent nach § 27 Abs 1 Z 1 ÜbG in der Satzung vorsehen kann (Herabsetzen des Schwellenwerts nach § 22 Abs 2 ÜbG); § 130 Abs 1 Satz 2 erklärt auch sie zur Meldeschwelle. `schwellen` kennt nur die dreizehn Schwellen des Satzes 1 und die Satzungsschwelle von 3 vH.
 * Die Zurechnung von Stimmrechten (§ 133), die Verfahrensvorschriften und Ausnahmen (§ 130 Abs 3 bis 5: Abrechnung und Abwicklung, Verwahrstellen, Market Maker, Handelsbuch bis 5 vH, Stabilisierung), die Mitteilung im Konzern (Abs 6) und die Gleichstellung der Erstzulassung (Abs 7).
 * Der Inhalt der Mitteilung (§ 134), die Veröffentlichung der Gesamtzahl der Stimmrechte am Monatsende (§ 135 Abs 1), die Gleichwertigkeit der Informationen (§ 136), die Rechte der Aktiengattungen (§§ 138, 139).
 * Rechtsfolgen jenseits des Ruhens: Strafen (§ 141 ff., siehe `BoerseG.Strafen`), Übernahmerecht.
@@ -108,7 +110,7 @@ def meldepflichtig (satzung3 : Bool) (aktienVorher aktienNachher : Nat) (vorher 
 /-- Letzter Tag der Frist von zwei Handelstagen (§ 130 Abs 1, § 135 Abs 2): zwei Arbeitstage nach dem Tag der Kenntnis (Lesart: Mo bis Fr ohne die mitgegebenen Feiertage; Handelskalender der Börse nicht modelliert). -/
 def meldefristEnde (feiertage : List Datum) (kenntnis : Datum) : Datum := plusArbeitstage feiertage 2 kenntnis
 
-/-- Frist der Veröffentlichung durch den Emittenten: dieselbe Rechnung (§ 135 Abs 2 und 3). -/
+/-- Frist der Veröffentlichung durch den Emittenten: dieselbe Rechnung, zwei Handelstage ab dem Tag des Erhalts der Mitteilung (§ 135 Abs 2) beziehungsweise ab dem Tag des Erwerbs oder der Veräußerung eigener Aktien (Abs 3). -/
 def veroeffentlichungEnde (feiertage : List Datum) (erhalten : Datum) : Datum := plusArbeitstage feiertage 2 erhalten
 
 /-- Berührt der Anteil eigener Aktien die Schwelle 5 vH oder 10 vH (§ 135 Abs 3)? Stimmrechte in ganzen Aktien. -/

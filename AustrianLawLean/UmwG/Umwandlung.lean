@@ -38,7 +38,7 @@ Abgefragt: `ris.py judikatur "UmwG §2"` (Justiz, Volltext): 14 Treffer. Kein Re
   Neue Gesellschafter dürfen höchstens ein Zehntel der Anteilsrechte erhalten (`personengesellschaft_hoechstens_ein_zehntel_neu`).
 
 **Annahmen:** Anteile sind Stück oder Cent des Nennkapitals; maßgebend ist ihr Verhältnis zum gesamten Nennkapital. Der Zinssatz wird in Basispunkten (1/100 Prozentpunkt) geführt, der Basiszinssatz ist Eingabe. „Jährlich“ wird mit
-365 Tagen gerechnet (Lesart) und die Zinsen auf ganze Cent abgerundet. Der Beginn der Verjährungsfrist von drei Jahren ist im Gesetz nicht bestimmt, die Verjährung ist daher nicht modelliert.
+365 Tagen gerechnet (Lesart; Schaltjahre und der wechselnde „jeweils geltende“ Basiszinssatz sind nicht abgebildet: ein einziger Satz für den ganzen Zeitraum); der Fälligkeitstag wird mitgezählt (Tage = Fälligkeit minus Beschlusstag; Lesart von „bis zur Fälligkeit“), und die Zinsen auf ganze Cent abgerundet. Der Beginn der Verjährungsfrist von drei Jahren ist im Gesetz nicht bestimmt, die Verjährung ist daher nicht modelliert.
 
 ## Nicht modelliert
 

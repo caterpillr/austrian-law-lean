@@ -44,10 +44,10 @@ Muss Karl melden, welche Stimmrechte ruhen und was ist die Strafobergrenze? Ist 
   Die Haftung des Prospektkontrollors nach § 22 Abs 1 Z 3 entfällt ab 2027.
 * **Einstufung (`kundeneinstufung`):** Die Holz GmbH erfüllt zwei von drei Eigenschaften (Bilanzsumme ab 20 Millionen Euro, Eigenmittel ab 2 Millionen Euro), nicht den Nettoumsatz (40 Millionen Euro); sie ist professionelle Kundin kraft Gesetzes (§ 66 Abs 2 Z 2 WAG 2018) und,
   wenn sie das höhere Schutzniveau nach Abs 4 vereinbart, nicht. Johanna erfüllt auf Antrag zwei der Kriterien (zwölf Geschäfte je Quartal, über 500 000 Euro Portfolio) und wird professionelle Kundin (§ 67 Abs 2); bei einem Portfolio von genau 500 000 Euro wäre es nur ein Kriterium. Als professionelle Kundin ist sie qualifizierte Anlegerin im Sinn des KMG (§ 1 Abs 1 Z 6).
-* **Beratung, Kosten, Aufzeichnung (`beratung_kosten_aufzeichnung`):** Die Gesamtkosten von Johannas Beratung sind 805 Euro (ohne die 90 Euro Zahlungen Dritter, Lesart); die nächste Kosteninformation ist spätestens am 9. Dezember 2027 fällig (§ 48 Abs 1 Z 3). Die Erklärung zur Geeignetheit gilt bei Anlageberatung von Privatkunden (§ 60 Abs 2), bei der Holz GmbH als professioneller Kundin entfällt die Analyse einer Umschichtung (§ 56 Abs 4),
+* **Beratung, Kosten, Aufzeichnung (`beratung_kosten_aufzeichnung`):** Die Gesamtkosten von Johannas Beratung sind 805 Euro ohne die 90 Euro Zahlungen Dritter und 895 Euro mit ihnen (der Wortlaut des § 48 Abs 1 Z 3 entscheidet das nicht ausdrücklich, das Modell rechnet beide); die nächste Kosteninformation ist spätestens am 9. Dezember 2027 fällig (§ 48 Abs 1 Z 3). Die Erklärung zur Geeignetheit gilt bei Anlageberatung von Privatkunden (§ 60 Abs 2), bei der Holz GmbH als professioneller Kundin entfällt die Analyse einer Umschichtung (§ 56 Abs 4),
   außer sie erklärt, die Ausnahme nicht zu wollen. Die Aufzeichnung vom 9. Dezember 2026 ist bis 9. Dezember 2031 aufzubewahren (§ 33 Abs 9, Lesart zum Fristbeginn); 25 vH der Kundengelder im Konzern überschreiten die Grenze von 20 vH (§ 40 Abs 8), 20 vH wären erlaubt.
-* **Beteiligungspublizität und Strafen (`karl_beteiligung`):** Das Erreichen von 10 vH ist eine Meldeschwelle (§ 130 Abs 1 BörseG 2018). Unterlassen: Es ruhen 5 000 Stimmrechte (Differenz zum letzten gemeldeten Anteil, § 137 Abs 1), auch bei Nachholen in zwei Handelstagen, weil die nicht gemeldeten Stimmrechte 3 vH erreichen (Abs 2).
-  Die Strafobergrenze für den Verantwortlichen nach § 141 ist die höhere von zwei Millionen Euro und dem Zweifachen des Nutzens: 3 Millionen Euro (§ 141: „höher“ ausdrücklich).
+* **Beteiligungspublizität und Strafen (`karl_beteiligung`):** Das Erreichen von 10 vH ist eine Meldeschwelle (§ 130 Abs 1 BörseG 2018). Unterlassen: Es ruhen 5 000 Stimmrechte (Differenz zum letzten gemeldeten Anteil, § 137 Abs 1), auch bei Nachholen in zwei Handelstagen, weil die nicht gemeldeten Stimmrechte 3 vH erreichen (Abs 2; Lesart, siehe `BoerseG.Beteiligungen`).
+  Die Strafobergrenze für Karl nach § 141 ist die höhere von zwei Millionen Euro und dem Zweifachen des Nutzens: 3 Millionen Euro (§ 141: „höher“ ausdrücklich).
 * **Versicherungsaufsicht (`versicherung_grossrisiko_mindestkapital`):** Die Holz GmbH überschreitet bei einem Risiko des Zweigs Z 8 die Obergrenzen für Bilanzsumme (6,6 Millionen Euro) und Nettoumsatz (13,6 Millionen Euro): Großrisiko (§ 5 Z 34 lit c VAG 2016).
   Der Versicherer mit Risiken der Zweige 10 bis 15 hat eine absolute Untergrenze von 4 Millionen Euro (§ 193 Abs 2 Z 1): 3 Millionen Euro errechnet gelten nicht, 3,9 Millionen Euro Eigenmittel decken die 4 Millionen Euro nicht.
 
@@ -107,10 +107,11 @@ theorem kundeneinstufung :
     qualifizierterAnleger .professionellAufAntrag false false = true := by
   decide
 
-/-- Teil 4 (Beratung, Kosten, Aufzeichnung): Gesamtkosten 80 500 Cent (805 Euro); die nächste Kosteninformation ist spätestens am 9. Dezember 2027 fällig; die Geeignetheitserklärung ist bei Anlageberatung gegenüber Privatkunden abzugeben; die Analyse der Umschichtung entfällt
+/-- Teil 4 (Beratung, Kosten, Aufzeichnung): Gesamtkosten 80 500 Cent (805 Euro), mit Zahlungen Dritter 89 500 Cent (895 Euro); die nächste Kosteninformation ist spätestens am 9. Dezember 2027 fällig; die Geeignetheitserklärung ist bei Anlageberatung gegenüber Privatkunden abzugeben; die Analyse der Umschichtung entfällt
     bei der professionellen Holz GmbH ohne Erklärung, mit Erklärung nicht; die Aufzeichnung ist bis 9. Dezember 2031 aufzubewahren; 25 Millionen Euro von 100 Millionen Euro im Konzern überschreiten 20 vH, 20 Millionen Euro nicht. -/
 theorem beratung_kosten_aufzeichnung :
     AustrianLawLean.WAG.Kosten.gesamtkosten ⟨12000, 3500, 25000, 40000, 9000⟩ = 80500 ∧
+    AustrianLawLean.WAG.Kosten.gesamtkostenMitDritten ⟨12000, 3500, 25000, 40000, 9000⟩ = 89500 ∧
     AustrianLawLean.WAG.Kosten.spaetestensNaechsteKosteninfo ⟨2026, 12, 9⟩ = ⟨2027, 12, 9⟩ ∧
     AustrianLawLean.WAG.Kosten.erklaerungPflicht .anlageberatung true = true ∧
     AustrianLawLean.WAG.Beratung.umschichtungAnalysePflicht true .professionellKraftGesetz false = false ∧
@@ -123,7 +124,7 @@ theorem beratung_kosten_aufzeichnung :
 
 set_option maxRecDepth 8192 in
 /-- Teil 5 (Karl): Das Erreichen von 10 vH (9 990 → 10 000 von 100 000 Stimmrechten) berührt genau die Schwelle 10; unterlassen, ruhen 5 000 Stimmrechte, auch bei Nachholen binnen zwei Handelstagen (3 vH der nicht gemeldeten Stimmrechte erreicht).
-    Die Obergrenze der Geldstrafe für den Verantwortlichen nach § 141 BörseG ist bei 1,5 Millionen Euro Nutzen das Zweifache, drei Millionen Euro (3 000 000 Euro gleich 300 000 000 Cent), und zwar in beiden Lesarten. -/
+    Die Obergrenze der Geldstrafe für Karl nach § 141 BörseG ist bei 1,5 Millionen Euro Nutzen das Zweifache, drei Millionen Euro (3 000 000 Euro gleich 300 000 000 Cent), und zwar in beiden Lesarten. -/
 theorem karl_beteiligung :
     AustrianLawLean.BoerseG.Beteiligungen.schwellenAktien false 9990 10000 100000 = [10] ∧
     AustrianLawLean.BoerseG.Beteiligungen.ruhen 10000 5000 100000 false = .ruhen 5000 ∧

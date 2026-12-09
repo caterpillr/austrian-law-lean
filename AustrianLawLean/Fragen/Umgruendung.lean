@@ -13,9 +13,9 @@ Beispielfragen an die Module von AP 144 (Umgründungssteuergesetz und Umwandlung
 namespace AustrianLawLean.Fragen.Umgruendung
 
 open AustrianLawLean.UmgrStG.Einbringung in
-/-- **Frage:** Ich bringe meinen Teilbetrieb (Buchwert 400 000 Euro, gemeiner Wert 1 000 000 Euro) in eine neue GmbH ein und bekomme neben den neuen Anteilen 300 000 Euro bar. Bleibt die Einbringung
-    steuerneutral? **Antwort:** Nein, neben den Anteilen ist nur eine Zuzahlung bis zu zehn Prozent des Gesamtnennbetrags der neuen Anteile zulässig (§ 19 Abs 2 Z 3 UmgrStG); hier sind es 300 000 Euro bei einem Nennbetrag
-    von 1 000 000 Euro. Die Einbringung ist dann „missglückt“, die stillen Reserven von 600 000 Euro werden aufgedeckt (Annahme im Modell: Nennbetrag 1 000 000 Euro). -/
+/-- **Frage:** Ich bringe meinen Teilbetrieb (Buchwert 400 000 Euro, gemeiner Wert 1 000 000 Euro) in eine neue GmbH ein und bekomme neben den neuen Anteilen 300 000 Euro bar; der Gesamtnennbetrag der neuen Anteile beträgt 1 000 000 Euro. Bleibt die Einbringung
+    steuerneutral? **Antwort:** Nein, neben den Anteilen ist nur eine Zuzahlung zur Rundung auf volle Beteiligungsprozentsätze und nur bis zu zehn Prozent des Gesamtnennbetrags der neuen Anteile zulässig (§ 19 Abs 2 Z 3 UmgrStG); hier sind es 300 000 Euro,
+    also dreißig Prozent. Die Einbringung ist dann im Modell „missglückt“ (Lesart: die ganze Einbringung, nicht nur der Mehrbetrag), die stillen Reserven von 600 000 Euro werden aufgedeckt. -/
 theorem frage_barzahlung_neben_anteilen :
     pruefe ⟨.betriebOderTeilbetrieb true, true, true, 100000000, 100000000, .neueAnteileMitRundungszuzahlung 30000000 100000000, .gilt⟩ =
       .missglueckt .gegenleistungUnzulaessig ∧
@@ -31,8 +31,8 @@ theorem frage_verschmelzung_frist :
   decide
 
 open AustrianLawLean.UmgrStG.Umwandlung in
-/-- **Frage:** Ich wandle meine GmbH in ein Unternehmen um; der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG beträgt 1 500 000 Euro. Kostet das mit Umwandlungsstichtag 1. Jänner 2028
-    mehr als mit Stichtag 31. Dezember 2027? **Antwort:** Ja, nach der Fassung ab 1. Jänner 2028 (Anl. 1 Z 42: Stichtag nach dem 31. Dezember 2027) sind es 23 % bis 1 000 000 Euro und 24 % darüber, zusammen 350 000 Euro;
+/-- **Frage:** Ich wandle meine GmbH in ein Unternehmen um; das Besteuerungsrecht Österreichs an den Anteilen entsteht erst durch die Umwandlung, ich bin die natürliche Person als Rechtsnachfolgerin, und der Unterschiedsbetrag für die Sondersteuer des § 9 Abs 1 Z 3 UmgrStG beträgt 1 500 000 Euro. Wird die Steuer bei der späteren Realisierung der Anteile mit Umwandlungsstichtag 1. Jänner 2028
+    höher als mit Stichtag 31. Dezember 2027? **Antwort:** Ja, nach der Fassung ab 1. Jänner 2028 (3. Teil Z 42 UmgrStG: Stichtag nach dem 31. Dezember 2027) sind es 23 % bis 1 000 000 Euro und 24 % darüber, zusammen 350 000 Euro;
     bis 31. Dezember 2027 sind es 23 %, also 345 000 Euro. Der Unterschied beträgt 5 000 Euro. -/
 theorem frage_sondersteuer_stichtag :
     massgeblich ⟨2027, 12, 31⟩ 150000000 = 34500000 ∧ massgeblich ⟨2028, 1, 1⟩ 150000000 = 35000000 := by

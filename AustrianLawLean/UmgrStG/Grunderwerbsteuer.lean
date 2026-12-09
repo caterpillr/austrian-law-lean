@@ -1,4 +1,5 @@
 import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.GrEStG.Anteile
 
 /-!
 # Grunderwerbsteuer bei Umgründungen (§ 6 Abs 5 und § 22 Abs 5 UmgrStG; § 4 Abs 4 und § 7 Abs 1 Z 2 lit c GrEStG)
@@ -37,7 +38,9 @@ Abgefragt: `ris.py judikatur "UmgrStG §22 Abs5"` und `"GrEStG 1987 §4 Abs4"` (
   (Angehörige), gilt auch bei einer Immobiliengesellschaft das halbe Prozent vom Grundstückswert.
 * **Die Verweisung gibt keine eigene Steuer (`umgruendung_regelsatz_verweis`):** Der Satz von 3,5 % ist der Normaltarif des § 7 Abs 1 Z 3 GrEStG (`AustrianLawLean.GrEStG.Steuer.regelSteuer`).
 
-**Annahmen:** Beträge sind ganze Cent. Ob eine Immobiliengesellschaft vorliegt (Schwerpunkt der Gesellschaft, § 4 Abs 4 Satz 3 und 4: überwiegend nicht betrieblich genutzte Grundstücke oder überwiegend Einkünfte aus Grundstücken),
+**Annahmen:** Beträge sind ganze Cent. Die Regel für die Immobiliengesellschaft ist neu: Am 1. Juni 2025 galt nach § 7 Abs 1 Z 2 lit c GrEStG bei Umgründungen noch immer 0,5 Prozent, am 15. Dezember 2025 gilt der Wortlaut dieses Moduls (§ 4 Abs 4 in der Fassung BGBl. I Nr. 97/2025, nach § 18 Abs 2x mit dem der Kundmachung folgenden Tag in Kraft). Das Modell gilt nur für Erwerbsvorgänge nach der Änderung;
+für frühere gilt das halbe Prozent vom Grundstückswert (VwGH Ro 2020/16/0049); der Zeitpunkt wird hier nicht geprüft. `AustrianLawLean.GrEStG.Anteile` rechnet dieselbe Regel für Vorgänge nach § 1 Abs 3 GrEStG (Anteilsvereinigung);
+dass beide Module für gleiche Eingaben gleich rechnen, zeigt `gleich_wie_anteile`. Ob eine Immobiliengesellschaft vorliegt (Schwerpunkt der Gesellschaft, § 4 Abs 4 Satz 3 und 4: überwiegend nicht betrieblich genutzte Grundstücke oder überwiegend Einkünfte aus Grundstücken),
 und ob alle Gesellschafter zum Personenkreis zählen, sind Eingaben.
 
 ## Nicht modelliert
@@ -109,6 +112,13 @@ theorem immobiliengesellschaft_nie_billiger (g w : Nat) (n : Bool) (h : g ≤ w)
   unfold steuer grundlage GrEStG.Steuer.regelSteuer
   simp
   omega
+
+/-- Querverbindung: Die Steuer dieses Moduls ist die des Moduls `GrEStG.Anteile` (Vorgänge nach § 1 Abs 3), wenn die Immobiliengesellschaft dort nach den beiden Kriterien des Gesetzes bestimmt wird: derselbe Satz, dieselbe Bemessungsgrundlage. -/
+theorem gleich_wie_anteile (gs gw : Nat) (g : GrEStG.Anteile.Gesellschaft) (n : Bool) :
+    steuer ⟨gs, gw, GrEStG.Anteile.immobiliengesellschaft g, n⟩ = GrEStG.Anteile.steuer ⟨gs, gw, g, n⟩ := by
+  unfold steuer grundlage GrEStG.Steuer.regelSteuer GrEStG.Anteile.steuer GrEStG.Anteile.bemessung GrEStG.Anteile.satzPromille
+    GrEStG.Anteile.vomGemeinenWert
+  cases GrEStG.Anteile.immobiliengesellschaft g <;> cases n <;> simp
 
 /-- Beispiel: Alle Fälle auf einem Erwerb mit 400 000 Euro Grundstückswert und 1 000 000 Euro gemeinem Wert: Ohne Immobiliengesellschaft 2 000 Euro, mit nahestehenden Gesellschaftern 2 000 Euro, mit Immobiliengesellschaft 35 000 Euro. -/
 theorem beispiel_grunderwerbsteuer :

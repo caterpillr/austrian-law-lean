@@ -17,7 +17,7 @@ Am Dienstag, 5. Jänner 2027, erwirbt sie 60 % der Anteile an der „Tälerbräu
 langt am 5. Jänner 2027 bei der Bundeswettbewerbsbehörde ein, die Pauschalgebühr wird am Freitag, 8. Jänner 2027, entrichtet. Am Mittwoch, 20. Jänner 2027, begehrt die Alpenbräu die Verlängerung der Antragsfrist auf sechs Wochen.
 Am Montag, 1. Februar 2027, übernimmt die Alpenbräu die Brauerei schon tatsächlich und stellt den Betrieb um. Ihr Gesamtumsatz im Vorjahr betrug 280 Millionen Euro.
 
-Ist der Erwerb ein anmeldebedürftiger Zusammenschluss? Wie lange gilt das Durchführungsverbot? Wie hoch kann die Geldbuße für die vorzeitige Übernahme höchstens sein? Und wie wäre es, wenn das Zielunternehmen kleiner wäre, oder die
+Ist der Erwerb ein anmeldebedürftiger Zusammenschluss? Wie lange gilt das Durchführungsverbot? Wie hoch kann die Geldbuße für die vorzeitige Übernahme höchstens sein (bei einer Entscheidung im Jahr 2027)? Und wie wäre es, wenn das Zielunternehmen kleiner wäre, oder die
 Amtsparteien die Prüfung beantragen?
 
 ## Was der Fall zeigt
@@ -29,7 +29,7 @@ Amtsparteien die Prüfung beantragen?
 * **Frist (`pruefungsfrist_fall`):** Die Frist von vier Wochen beginnt erst mit der Vergebührung am 8. Jänner (nicht mit dem Einlangen am 5. Jänner) und endet am Freitag, 5. Februar 2027; auf das Begehren am 20. Jänner verlängert sie sich auf sechs Wochen, bis
   Freitag, 19. Februar 2027.
 * **Durchführungsverbot (`durchfuehrung_fall`):** Am 1. Februar 2027 war die Durchführung verboten (Frist läuft). Frei ist sie erst am 20. Februar 2027 (Samstag; erster Tag nach Fristende), wenn kein Prüfungsantrag gestellt wird.
-* **Geldbuße (`geldbusse_fall`):** Der Verstoß gegen das Durchführungsverbot ist nach § 29 Abs 1 Z 1 lit a KartG mit höchstens 10 % des Gesamtumsatzes des vorausgegangenen Geschäftsjahrs bedroht: 28 Millionen Euro. Der Rahmen gilt auch bei bloßer
+* **Geldbuße (`geldbusse_fall`):** Der Verstoß gegen das Durchführungsverbot ist nach § 29 Abs 1 Z 1 lit a KartG mit höchstens 10 % des Gesamtumsatzes des vorausgegangenen Geschäftsjahrs bedroht: 28 Millionen Euro, wenn das Kartellgericht noch 2027 entscheidet (maßgeblich ist das Geschäftsjahr vor der Entscheidung, OGH RS0134925; entscheidet es später, zählt der Umsatz des davor liegenden Jahres). Der Rahmen gilt auch bei bloßer
   Fahrlässigkeit; ohne Verschulden gibt es keine Geldbuße. Falsche Angaben in der Anmeldung selbst wären nur mit 1 % bedroht, 2,8 Millionen Euro.
 * **Wenn die Amtsparteien die Prüfung beantragen (`pruefung_fall`):** Verstärkt der Zusammenschluss die marktbeherrschende Stellung und greift kein Rechtfertigungsgrund des § 12 Abs 2, ist er zu untersagen; mit Auflagen (etwa Verkauf einer Braustätte) wird er nicht
   untersagt, aber die Durchführung ist nur mit den Auflagen erlaubt.

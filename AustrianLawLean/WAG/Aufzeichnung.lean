@@ -25,8 +25,8 @@ Abgefragt: `ris.py judikatur "WAG 2018 §33"` und `"WAG 2018 §40"` beim OGH (`J
   Eine Verordnung mit höchstens fünf Jahren ordnet keine „längere“ Frist an; dann bleibt es bei fünf Jahren.
 * **Beginn und Ende der Frist (`aufbewahrenBis`):** Das Gesetz sagt nicht, ab wann die fünf Jahre laufen. **Lesart:** ab dem Tag der Speicherung; das Ende rechnet `plusJahre` mit Klemmregel (29. Februar zu 28. Februar). Das Modell nennt den Tag, bis zu dem aufzubewahren ist (einschließlich).
 * **Mitteilung über die Aufzeichnung (`mitteilungFaellig`):** Die Mitteilung genügt einmal vor Erbringung der Dienstleistung, „zumindest aber“ einmal pro Jahr. **Lesart:** Eine neue Mitteilung ist spätestens ein Jahr nach der letzten fällig; ob „einmal pro Jahr“ das Kalenderjahr meint, sagt das Gesetz nicht.
-* **Telefonische Dienstleistung ohne vorherige Information (`telefon_ohne_information_verboten`):** Der Wortlaut nimmt die Annahme, Übermittlung und Ausführung von Kundenaufträgen aus; ohne vorherige Information des Kunden ist das telefonische Erbringen dieser Dienstleistungen nicht gestattet (Abs 6).
-  Für andere telefonische Dienstleistungen sagt Abs 6 nichts.
+* **Telefonische Dienstleistung ohne vorherige Information (`telefon_ohne_information_verboten`):** Abs 6 betrifft nur die Annahme, Übermittlung und Ausführung von Kundenaufträgen; ohne vorherige Information des Kunden über die Aufzeichnung ist das telefonische Erbringen dieser Dienstleistungen nicht gestattet.
+  Für andere telefonische Dienstleistungen sagt Abs 6 nichts. Hat der Rechtsträger vorab informiert, steht Abs 6 nicht entgegen (`Telefonie.keinVerbotNachAbs6`); das ist keine Aussage, dass die Dienstleistung sonst erlaubt wäre (ehrlicher Ergebnistyp).
 * **Kundengelder im Konzern (`konzernGrenze`, `konzern_grenze_genau_20_vH`):** Bei einem Kreditinstitut oder Geldmarktfonds derselben Unternehmensgruppe dürfen höchstens 20 vH aller Kundengelder des Rechtsträgers liegen (§ 40 Abs 8). Genau 20 vH ist noch erlaubt, mehr als 20 vH nicht („nicht übersteigen“). Die Überschreitung ist nach Abs 9 nur zulässig, wenn der Rechtsträger die Unverhältnismäßigkeit der Anforderungen nachweisen kann; das Modell gibt dafür einen eigenen Ausgang (`Konzerngrenze.ueberschrittenNachweisNoetig`).
 * **Ausgewiesen:** `aufbewahrung_zwischen_fuenf_und_sieben`, `telefon_ohne_information_verboten` und `konzern_grenze_genau_20_vH` entfalten die Definitionen; `aufzeichnung_beispiele` sind Rechenbeispiele.
 
@@ -69,8 +69,17 @@ def mitteilungFaellig (letzteMitteilung : Option Datum) (heute : Datum) : Bool :
   | none => true
   | some d => le (plusJahre d 1) heute
 
-/-- Darf der Rechtsträger telefonisch Wertpapierdienstleistungen zur Annahme, Übermittlung oder Ausführung von Kundenaufträgen erbringen? Nicht, wenn er die Kunden nicht im Voraus über die Aufzeichnung informiert hat (§ 33 Abs 6). -/
-def telefonischErlaubt (kundenVorabInformiert : Bool) : Bool := kundenVorabInformiert
+/-- Ergebnis der Prüfung des § 33 Abs 6: verboten oder nur „Abs 6 steht nicht entgegen“ (keine Aussage über andere Voraussetzungen). -/
+inductive Telefonie where
+  /-- Abs 6: Der Rechtsträger hat die Kunden nicht im Voraus über die Aufzeichnung informiert; telefonische Annahme, Übermittlung und Ausführung von Kundenaufträgen ist ihm nicht gestattet. -/
+  | verbotenNachAbs6
+  /-- Abs 6 steht nicht entgegen (die Kunden wurden vorab informiert); andere Anforderungen sind nicht geprüft. -/
+  | keinVerbotNachAbs6
+  deriving DecidableEq, Repr
+
+/-- Telefonische Wertpapierdienstleistungen zur Annahme, Übermittlung oder Ausführung von Kundenaufträgen nach § 33 Abs 6: verboten, wenn der Rechtsträger die Kunden nicht im Voraus über die Aufzeichnung informiert hat. -/
+def telefonie (kundenVorabInformiert : Bool) : Telefonie :=
+  if kundenVorabInformiert then .keinVerbotNachAbs6 else .verbotenNachAbs6
 
 /-- Ergebnis der Prüfung der Konzerngrenze nach § 40 Abs 8 und 9. -/
 inductive Konzerngrenze where
@@ -108,7 +117,7 @@ theorem verordnung_ueber_sieben (n : Nat) (h : 7 < n) : aufbewahrung (some n) = 
   simp [h1, h2]
 
 /-- Ohne vorherige Information der Kunden ist die telefonische Dienstleistung nicht gestattet; ausgewiesen. -/
-theorem telefon_ohne_information_verboten : telefonischErlaubt false = false := rfl
+theorem telefon_ohne_information_verboten : telefonie false = .verbotenNachAbs6 ∧ telefonie true = .keinVerbotNachAbs6 := ⟨rfl, rfl⟩
 
 /-- Genau 20 vH aller Kundengelder im Konzern sind noch erlaubt, ein Cent mehr nicht („nicht übersteigen“); ausgewiesen. -/
 theorem konzern_grenze_genau_20_vH :

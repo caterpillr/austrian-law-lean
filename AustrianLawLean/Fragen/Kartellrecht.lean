@@ -17,7 +17,7 @@ namespace AustrianLawLean.Fragen.Kartellrecht
 
 open KartG.Kartellverbot in
 /-- **Frage:** Zwei Bäckereien in einer Kleinstadt (zusammen nur 9 % Marktanteil) vereinbaren einen einheitlichen Brotpreis. Ist das ein erlaubtes Bagatellkartell? Und wenn sie nur gemeinsam Mehl einkaufen?
-    **Antwort:** Nein, beim Brotpreis nicht: Wer die Verkaufspreise festsetzt, kann nie ein Bagatellkartell sein, auch bei geringem Marktanteil (§ 2 Abs 2 Z 1 KartG), und eine solche Vereinbarung ist verboten und nichtig (§ 1 Abs 1 und 3 KartG).
+    **Antwort:** Nein, beim Brotpreis nicht: Wer die Verkaufspreise festsetzt, kann nie ein Bagatellkartell sein, auch bei geringem Marktanteil (§ 2 Abs 2 Z 1 KartG), und eine solche Vereinbarung ist verboten und nichtig, sofern keine Freistellung nach § 2 Abs 1 KartG vorliegt (alle vier Voraussetzungen; im Beispiel nicht) (§ 1 Abs 1 und 3 KartG).
     Ja, beim gemeinsamen Einkauf, wenn er den Wettbewerb beschränkt und sie zusammen höchstens 10 % Marktanteil haben: Dann ist er vom Verbot ausgenommen (Modell: Beschränkung des Wettbewerbs und Marktanteile gegeben, Spürbarkeit eine Eingabe). -/
 theorem frage_baeckerei_bagatell :
     beurteile { form := .vereinbarung, beschraenkung := true, beziehung := .horizontal, anteile := [40, 50],

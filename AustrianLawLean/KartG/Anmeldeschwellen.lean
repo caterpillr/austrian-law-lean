@@ -77,6 +77,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §9" --gericht Justiz --text` (sieben R
   Gegenleistung (`abs4_monoton_gegenleistung`).
 * Die Ausnahme des Abs 2 braucht genau ein Unternehmen über 5 Millionen Euro im Inland; haben zwei mehr, gilt die Anmeldepflicht (soweit die
   Schwellen des Abs 1 erreicht sind, `ausnahme_beispiele`).
+* **Ausgewiesen:** `abs4_nur_ohne_abs1` und `ohne_zusammenschluss_keine_pflicht` entfalten die Reihenfolge in `anmeldepflicht`; die Aussage, dass Abs 4 nur ohne Abs 1 gilt, steht im Wortlaut. Inhalt haben die Schwellen und der Faktor
+  (`schwellen_beispiele`, `ausnahme_beispiele`, `medien_faktor_beispiel`, `medien_z3_nicht_vervielfacht`) und die Monotonie `abs4_monoton_gegenleistung`.
 
 ## Nicht modelliert
 

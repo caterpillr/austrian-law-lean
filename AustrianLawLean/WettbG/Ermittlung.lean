@@ -33,6 +33,8 @@ Zitate:
   Abs. 3 vorsätzlich oder fahrlässig keine, unrichtige, irreführende, unvollständige oder nicht fristgerechte Auskünfte erteilt haben. Der Höchstbetrag der Geldstrafe beträgt
   0,5% des im vorausgegangenen Geschäftsjahr erzielten Gesamtumsatzes bei Verstößen im Rahmen von Auskunftsverlangen im Sinne des Abs. 2 sowie 1% des im vorausgegangenen
   Geschäftsjahr erzielten Gesamtumsatzes bei Verstößen gegen Bescheide im Sinne des Abs. 3.“
+* **§ 11a Abs 5 WettbG (Satz 3):** „Ebenso mit einer Geldstrafe von höchstens 1% des im vorausgegangenen Geschäftsjahr erzielten Gesamtumsatzes zu bestrafen sind Unternehmer und
+  Unternehmervereinigungen, die nicht gemäß Abs. 2 dafür Sorge tragen, dass ihre Vertreter im Sinne des Abs. 2 einem Ladungsbescheid nach § 19 AVG in Verfahren nach diesem Bundesgesetz nachkommen.“
 * **§ 11a Abs 6 WettbG:** „Gegen Bescheide der Bundeswettbewerbsbehörde nach Abs. 3 bis 5 ist das Rechtsmittel der Beschwerde an das Bundesverwaltungsgericht zulässig.“
 * **§ 12 Abs 1 WettbG:** „Das Kartellgericht hat, wenn dies zur Erlangung von Informationen aus geschäftlichen Unterlagen erforderlich ist, auf Antrag der
   Bundeswettbewerbsbehörde bei Vorliegen des begründeten Verdachts einer Zuwiderhandlung gegen §§ 1, 5 oder 17 KartG 2005, Art. 101 oder 102 AEUV eine Hausdurchsuchung
@@ -69,7 +71,7 @@ Abgefragt: `ris.py judikatur "WettbG §12"` (zehn von 30), `"WettbG §11a"` (sie
   gerechnet (Jahresumsatz durch Zahl der Tage, abgerundet; Lesart).
 * Geldstrafen nach Abs 5: höchstens 0,5 % des Gesamtumsatzes bei unrichtigen oder irreführenden Angaben in einer Auskunft nach Abs 2, 1 % bei Verstößen gegen einen Bescheid nach Abs 3 oder bei Nichtsorge für das Erscheinen auf Ladung.
   0,5 % sind `umsatz / 200`, abgerundet.
-* Zustellung der Hausdurchsuchung nach § 12 Abs 3: „sogleich oder doch innerhalb von 24 Stunden“: höchstens 24 Stunden nach Beginn. Die Frist zur Bezeichnung von Unterlagen (Abs 6) ist mindestens zwei Wochen, also 14 Tage.
+* Zustellung der Hausdurchsuchung nach § 12 Abs 3: „sogleich oder doch innerhalb von 24 Stunden“: höchstens 24 Stunden nach Beginn (Lesart; der Wortlaut sagt nicht, ab wann die 24 Stunden laufen). Die Frist zur Bezeichnung von Unterlagen (Abs 6) ist mindestens zwei Wochen, also 14 Tage.
 * Hausdurchsuchung: Das Kartellgericht ordnet an, wenn Antrag der Behörde, begründeter Verdacht einer Zuwiderhandlung gegen § 1, 5 oder 17 KartG oder Art 101 oder 102 AEUV und Erforderlichkeit zur Erlangung von Informationen
   aus geschäftlichen Unterlagen vorliegen (Wortlaut „hat … anzuordnen“, kein Ermessen).
 
@@ -79,9 +81,12 @@ Abgefragt: `ris.py judikatur "WettbG §12"` (zehn von 30), `"WettbG §11a"` (sie
 * Für die Hausdurchsuchung braucht die Behörde immer das Kartellgericht, für das Auskunftsverlangen nie (`entscheidet_beispiele`).
 * Die Höchststrafen sind gestaffelt: 0,5 % bei falscher Auskunft, 1 % bei Verstoß gegen den Bescheid (`geldstrafe_beispiele`).
 * Der Verdacht einer Zuwiderhandlung nach § 6 (Vergeltung) oder wegen anderer Verstöße trägt keine Hausdurchsuchung nach § 12 Abs 1 (`hausdurchsuchung_beispiele`).
+* **Ausgewiesen:** `hausdurchsuchung_braucht_verdacht` entfaltet die Konjunktion in `hausdurchsuchungAnzuordnen`; `entscheidet_beispiele` und `rechtsmittel_beispiele` geben die Zuordnungstabellen wieder; `bescheid_nie_milder` ist die Ungleichung `u/200 ≤ u/100`.
 
 ## Nicht modelliert
 
+* Die Hausdurchsuchung auf Grund einer Nachprüfungsentscheidung der Europäischen Kommission (§ 12 Abs 2: das Kartellgericht prüft nur Echtheit und Verhältnismäßigkeit), das vorgeschaltete Auskunftsverlangen bei Branchenuntersuchungen
+  (§ 11a Abs 8).
 * Die Befugnisse nach § 2 im Einzelnen (Branchenuntersuchung, Monitoring, Amtshilfe, informelle Einschätzung), die Zusammenarbeit (§ 10), das Verwertungsverbot (§ 11 Abs 1), Rechte des Betroffenen bei der Durchsuchung (Abs 4 und 5),
   die Verhängung von Geldstrafen gegen Einzelpersonen, die Auskunftsverweigerung wegen strafgerichtlicher Verfolgung (§ 11a Abs 2), die Vollstreckung im Einzelnen (VVG), die Amtshilfe (§ 14), die Wahrung der Grundrechte (§ 13).
 

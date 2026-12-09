@@ -65,6 +65,7 @@ Beteiligte, nicht aber das Gemeinschaftsunternehmen, besteht dieses doch noch ni
 * Ein Zusammenschluss entsteht nie zwischen Konzernunternehmen (`konzern_kein_zusammenschluss`).
 * Ein Unternehmen allein macht keinen Medienzusammenschluss nach Abs 1, wohl aber, wenn an einem weiteren Beteiligten Medienunternehmen zu
   25 % beteiligt sind (Abs 3, `medien_beispiele`).
+* **Ausgewiesen:** `konzern_kein_zusammenschluss` entfaltet die erste Zeile von `tatbestaende` (das Konzernprivileg steht davor); Inhalt haben die Schwellen und Beispiele (`anteilserwerb_beispiele`, `tatbestaende_beispiele`, `medien_beispiele`).
 
 ## Nicht modelliert
 

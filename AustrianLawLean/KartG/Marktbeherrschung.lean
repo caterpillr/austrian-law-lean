@@ -73,6 +73,9 @@ Abgefragt: `ris.py judikatur "KartG 2005 §4" --gericht Justiz --text` (zehn Rec
   wenn er beides schuldig bleibt (`unter_einstand_beweislast`).
 * Ohne Marktbeherrschung gibt es nie ein Missbrauchsverbot nach § 5 (`ohne_beherrschung_kein_missbrauch`), aber § 4a erweitert den
   Kreis auf Unternehmer mit relativer Marktmacht.
+* **Ausgewiesen:** `keine_vermutung_nicht_erwiesen`, `beweislast_nicht_erwiesen`, `gegenbeweis_widerlegt`, `relative_marktmacht_genuegt` und `ohne_beherrschung_kein_missbrauch` entfalten die Fallunterscheidung in `beurteile`
+  und `missbrauchVerboten`; `unter_einstand_beweislast` und `missbrauch_beispiele` sind Rechenbeispiele. Inhalt haben die Schwellen (`vermutung_30_prozent`, `vermutung_beispiele`, `vermutung_gesamtheit_beispiele`).
+  `vermutungGesamtheit n summe` setzt voraus, dass `n` die Zahl der Unternehmer der Gesamtheit ist (mindestens zwei); mit `n = 0` ist sie trivial wahr.
 
 ## Nicht modelliert
 

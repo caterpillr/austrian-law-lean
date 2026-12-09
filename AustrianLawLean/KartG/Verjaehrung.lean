@@ -45,6 +45,9 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
 * Jede Unterbrechung schiebt das Ende hinaus (`unterbrechung_beispiele`), aber nie über zehn Jahre nach der Beendigung (`nie_ueber_zehn_jahre`).
 * Wird die Rechtsverletzung vier Jahre nach Beendigung durch ein Auskunftsverlangen unterbrochen, hat die Behörde wieder fünf Jahre, bis höchstens zehn Jahre nach Beendigung
   (`unterbrechung_beispiele`).
+* Offen ist, ob die Dauer eines Gerichtsverfahrens die Zehnjahresgrenze hinausschieben kann: Abs 1 stellt den Satz über das Gericht hinter den Satz über die zehn Jahre, Abs 2 sagt für die Hemmung ausdrücklich „jedenfalls zehn Jahre“.
+  `nie_ueber_zehn_jahre` gilt im Modell auch bei Gerichtsdauer; das ist die Lesart des Moduls (siehe Modellannahmen), keine Aussage des Gesetzes.
+* **Ausgewiesen:** `nie_ueber_zehn_jahre` entfaltet `min` in `verjaehrungsEnde`; `verjaehrungsEnde_monoton` ist Monotonie derselben Definition. Gehalt haben nur die Beispiele.
 * Die Hemmung wegen eines Verfahrens einer anderen Wettbewerbsbehörde verlängert die Frist nur bis zum Ende der zehn Jahre (`hemmung_beispiele`).
 
 ## Nicht modelliert
@@ -84,7 +87,8 @@ inductive Antrag where
 def pruefe (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) (antragAm : Tag) : Antrag :=
   if antragAm ≤ verjaehrungsEnde ende unterbrechungen nichtEingerechnetTage then .rechtzeitig else .verjaehrt
 
-/-- Die absolute Grenze: Ein Antrag nach Ablauf von zehn Jahren seit der Beendigung der Rechtsverletzung ist immer verjährt, was auch unterbrochen oder gehemmt wurde. -/
+/-- Die absolute Grenze: Ein Antrag nach Ablauf von zehn Jahren seit der Beendigung der Rechtsverletzung ist immer verjährt, was auch unterbrochen oder gehemmt wurde
+    (für die Hemmung nach Abs 2 sagt das der Wortlaut; für die Dauer eines Gerichtsverfahrens nach Abs 1 ist es die Lesart dieses Moduls). Ausgewiesen: entfaltet `min`. -/
 theorem nie_ueber_zehn_jahre (ende : Tag) (us : List Tag) (n antragAm : Tag) (h : (plusJahre (Datum.ofTag ende) 10).toTag < antragAm) :
     pruefe ende us n antragAm = .verjaehrt := by
   have h2 := Nat.min_le_right (fristEnde5 ende us + n) (plusJahre (Datum.ofTag ende) 10).toTag

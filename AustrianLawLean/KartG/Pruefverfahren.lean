@@ -76,6 +76,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 * Die Frist des § 11 Abs 1 beginnt nach § 10a Abs 2 WettbG erst mit ordnungsgemäßer Vergebührung, frühestens mit Einlangen (`WettbG.Anmeldegebuehr.fristbeginn`). Die
   Verlängerungsereignisse (Begehren des Anmelders, Empfehlung der KommAustria, Mitteilung über das Gremium) wirken nur, wenn sie **innerhalb** der ersten vierwöchigen
   Frist liegen. Treffen mehrere zusammen, gilt die längste Frist (Lesart; Wortlaut: „verlängert sich auf“ je Ereignis).
+  Ein Begehren vor dem Fristbeginn (etwa mit der Anmeldung, vor der Vergebührung) verlängert im Modell nichts (`inGrundfrist`: nicht vor dem Fristbeginn); ob es wirkt, sagt der Wortlaut („innerhalb der vierwöchigen Frist“) nicht ausdrücklich.
+  Das Modell rechnet dann mit der kürzeren Frist und erlaubt die Durchführung früher, als wenn das Begehren wirkte (offen).
 * § 14: Die Entscheidungsfrist läuft ab dem Einlangen des ersten Prüfungsantrags; fünf Monate werden kalendermäßig gerechnet (derselbe Tag im Zielmonat, sonst der letzte Tag
   des Monats); das Begehren und die Mitteilung wirken nur innerhalb der Fünfmonatsfrist. „Untersagen darf“ das Kartellgericht bis einschließlich zum Endtag.
 * § 12: Die Voraussetzungen der Untersagung (marktbeherrschende Stellung, erhebliche Behinderung, bei Medienzusammenschlüssen Medienvielfalt) und die Rechtfertigungsgründe sind
@@ -90,12 +92,16 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 * Die vierwöchige Frist läuft nicht vor der Vergebührung (`pruefungsfrist_beispiele`); mit dem Begehren des Anmelders wird aus vier Wochen sechs, nur wenn das Begehren innerhalb
   der vier Wochen kommt (`verlaengerung_nur_in_frist`).
 * Die Frist wird nie kürzer, wenn ein Verlängerungsereignis dazukommt (`frist_nie_kuerzer`).
-* Der Zusammenschluss darf in der Zeit zwischen Anmeldung und Fristablauf nicht durchgeführt werden (`durchfuehrung_beispiele`); ein Verstoß ist als Geldbuße bis 10 % des
-  Vorjahresumsatzes bedroht (siehe `KartG.Geldbusse`).
+* Der Zusammenschluss darf in der Zeit zwischen Anmeldung und Fristablauf nicht durchgeführt werden (`durchfuehrung_beispiele`); ein Verstoß ist als Geldbuße bis 10 % des Gesamtumsatzes bedroht
+  (siehe `KartG.Geldbusse`; maßgeblich ist nach OGH RS0134925 das Geschäftsjahr vor der Entscheidung, nicht vor dem Verstoß).
+* **Ausgewiesen:** `verlaengerung_nur_in_frist`, `frist_nie_kuerzer`, `medienvielfalt_nur_z2`, `zurueckweisung_genau_wenn`, `untersagt_verboten` und `durchfuehrung_mit_auflagen` entfalten `pruefungsfristWochen`, `untersagungsgrund`, `entscheide`
+  und `durchfuehrung`; Inhalt haben die Fristbeispiele (`pruefungsfrist_beispiele`, `verlaengerung_medien_beispiele`, `entscheidungsfrist_beispiele`) und die Beispiele zum Durchführungsverbot.
 * Auflagen ändern das Ergebnis von `Entscheidung.untersagung` zu `Entscheidung.nichtUntersagtMitAuflagen`, aber die Durchführung ist dann nur mit den Auflagen erlaubt (`durchfuehrung_mit_auflagen`).
 
 ## Nicht modelliert
 
+* Ein Prüfungsantrag, der am letzten Tag zur Post gegeben wird und erst danach einlangt (RS0121876, `antragRechtzeitig` ist darauf ausgelegt): `durchfuehrung` nimmt `antragGestellt` und `antragsfristEnde` als gegeben, der Aufrufer muss
+  einen solchen Antrag also selbst berücksichtigen.
 * Die Äußerung Dritter im Prüfungsverfahren (§ 11 Abs 3), die Bekanntmachung (§ 10 Abs 3), der Verzicht auf Prüfungsantrag im Einzelnen, Rekursverfahren, Gebühren (§ 54), das
   Verfahren vor dem Gremium für Mediendienste, Uhrzeiten und Einlangen nach Amtsschluss, Feiertage außerhalb 2026 und 2027, einstweilige Verfügungen (§ 48).
 

@@ -48,7 +48,7 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
 * **Die Zwei-Millionen-Grenze ist eine „weniger als“-Grenze (`z3_genau_zwei_millionen`):** Bei genau zwei Millionen Euro gilt die Ausnahme nicht; die Einnahmen aus prospektfreien Angeboten der letzten zwölf Monate
   zählen mit (`z3_zaehlt_letzte_zwoelf_monate`). Die Fünf-Millionen-Grenze über sieben Jahre (§ 3 Abs 3) schaltet nur die Ausnahme der Z 3 ab, nicht die der Z 2, 4 und 5 (`z3_sieben_jahre`, `sieben_jahre_nur_z3`).
 * **Die Grenzen sind je Ziffer monoton (`z3_mono`, `z5_mono`):** Weniger Gesamtgegenwert oder weniger Angesprochene machen die Ausnahme nie unanwendbar.
-* **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist ein vereinfachter Prospekt zu erstellen, darüber gilt die Verordnung
+* **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist ein vereinfachter Prospekt zu erstellen (ohne Prüfung der Befreiungen der Verordnung, siehe Nicht modelliert), darüber gilt die Verordnung
   (EU) 2017/1129, die das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
 * **Ausgewiesen:** `befreit_gdw_befreiung` entfaltet `prospektpflicht` für Veranlagungen; die `example`-Sätze sind Rechenbeispiele.
 
@@ -62,6 +62,8 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
 * Der Begriff des öffentlichen Angebots (§ 1 Abs 1 Z 1), die Begriffe Veranlagung und Wertpapier (Z 3, 4) und ihre Abgrenzung; ob ein Angebot gesondert zählt (§ 3 Abs 2: jede Weiterveräußerung ist ein gesondertes Angebot).
 * Die Ausnahmen für Fondsanteile (§ 3 Abs 1 Z 1 bis 1c) sind nur als Schalter `fondsanteil` abgebildet; die Voraussetzungen der Z 1a bis 1c (ImmoInvFG, Delegierte Verordnung (EU) Nr. 694/2014, ELTIF) prüft das Modell nicht.
 * Die Prospektbefreiungen der Verordnung (EU) 2017/1129 selbst (Art. 1 Abs 4, Art. 3); sie stehen nicht im RIS-Bundesrecht, `prospektVO` heißt: maßgebend ist die Verordnung.
+  Offen ist, ob solche Befreiungen (zum Beispiel Angebote nur an qualifizierte Anleger oder an weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 beseitigen; `prospektAnlageD` rechnet sie bei Wertpapieren zwischen zwei und zwölf Millionen Euro nicht ein
+  (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro). Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
 * Inhalt und Sprache des Prospekts (§ 5 Abs 1, 2, 4, 5), Werbung (§ 4), Verbraucherrücktritt und Haftung (siehe `KMG.Prospektverfahren`).
 
 Keine Rechtsauskunft. Siehe README.

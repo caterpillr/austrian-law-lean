@@ -31,7 +31,8 @@ Abgefragt: `ris.py judikatur "UmgrStG §44"` und `"UmgrStG §39"` (Vwgh, Volltex
 
 * **Umgründungsplan nur vor dem ersten Beschluss (`plan_nur_rechtzeitig`):** Der Plan wirkt nur, wenn alle Beteiligten ihn beschließen, er spätestens am Tag der ersten Beschlussfassung gefasst ist und alle Verträge auf ihn verweisen.
   Ein Plan am Tag danach wirkt nicht.
-* **Anzeige binnen der Umgründungsfrist (`anzeige_ergebnis_fristende`):** Die Anzeige über FinanzOnline wahrt die Frist am Tag des Fristendes, nicht am Tag danach; ohne inländische Steuernummer kann sie unterbleiben.
+* **Anzeige binnen der Umgründungsfrist (`anzeige_ergebnis_fristende`):** Die Anzeige über FinanzOnline wahrt die Frist am Tag des Fristendes, nicht am Tag danach; ohne inländische Steuernummer kann nur von der *elektronischen* Form abgesehen werden
+  (§ 43 Abs 1 Satz 3: „von einer Anzeige in elektronischer Form abgesehen“); dass die Anzeige dann überhaupt entfällt, sagt das Gesetz nicht (und die Meldung nach § 13 bleibt, Satz 2).
 * **Missbrauch versagt die Anwendung ganz (`missbrauch_versagt_alles`):** Dient die Umgründung der Umgehung oder Minderung einer Abgabenpflicht (§ 22 BAO), ist das Gesetz nicht anzuwenden; es folgt die Besteuerung wie bei
   einem Tausch oder einer Veräußerung (nicht modelliert).
 
@@ -100,21 +101,21 @@ inductive Anzeige where
   | rechtzeitig
   /-- Die Anzeige ist nach dem Ende der Frist erfolgt. -/
   | verspaetet
-  /-- Keine inländische Steuernummer: Die elektronische Anzeige kann unterbleiben. -/
-  | entfaelltOhneSteuernummer
+  /-- Keine inländische Steuernummer: Von der Anzeige in elektronischer Form kann abgesehen werden (§ 43 Abs 1 Satz 3); ob und wie dann anders anzuzeigen ist, regelt die Bestimmung nicht, und die Frist wird hier nicht geprüft. -/
+  | elektronischEntfaelltOhneSteuernummer
   deriving DecidableEq, Repr
 
 /-- § 43 Abs 1: Die Anzeige binnen der Umgründungsfrist; `fristEnde`: das Ende der Frist (§ 108 BAO); `hatSteuernummer`: Übertragender oder Übernehmender hat im Zeitpunkt des Beschlusses oder der Unterfertigung eine inländische Steuernummer. -/
 def anzeigeErgebnis (fristEnde : AVG.Fristen.Tag) (anzeige : Datum) (hatSteuernummer : Bool) : Anzeige :=
-  if hatSteuernummer = false then .entfaelltOhneSteuernummer
+  if hatSteuernummer = false then .elektronischEntfaelltOhneSteuernummer
   else if anzeige.toTag ≤ fristEnde then .rechtzeitig
   else .verspaetet
 
-/-- Befund (§ 43 Abs 1): Bei Stichtag 31. Dezember 2025 endet die Frist am 30. September 2026; die Anzeige an diesem Tag ist rechtzeitig, einen Tag später verspätet; ohne Steuernummer entfällt sie. -/
+/-- Befund (§ 43 Abs 1): Bei Stichtag 31. Dezember 2025 endet die Frist am 30. September 2026; die Anzeige an diesem Tag ist rechtzeitig, einen Tag später verspätet; ohne Steuernummer entfällt nur die elektronische Anzeige. -/
 theorem anzeige_ergebnis_fristende :
     anzeigeErgebnis (Einbringung.fristEnde AVG.Fristen.kalender2026 ⟨2025, 12, 31⟩) ⟨2026, 9, 30⟩ true = .rechtzeitig ∧
     anzeigeErgebnis (Einbringung.fristEnde AVG.Fristen.kalender2026 ⟨2025, 12, 31⟩) ⟨2026, 10, 1⟩ true = .verspaetet ∧
-    anzeigeErgebnis (Einbringung.fristEnde AVG.Fristen.kalender2026 ⟨2025, 12, 31⟩) ⟨2026, 10, 1⟩ false = .entfaelltOhneSteuernummer := by
+    anzeigeErgebnis (Einbringung.fristEnde AVG.Fristen.kalender2026 ⟨2025, 12, 31⟩) ⟨2026, 10, 1⟩ false = .elektronischEntfaelltOhneSteuernummer := by
   decide
 
 /-! ## Missbrauch (§ 44) -/

@@ -64,8 +64,8 @@ Abgefragt: `ris.py judikatur "UmgrStG §9" --gericht Vwgh --text` (14 Treffer, d
 
 * **Der Sondersteuersatz ändert sich 2028 nur oberhalb von einer Million Euro (`fassung2028_gleich_bis_grenze`, `fassung2028_hoeher_darueber`):** Ab Stichtag nach dem 31. Dezember 2027 gilt
   für den Unterschiedsbetrag (nur bei natürlichen Personen als Rechtsnachfolger und nur, wenn das Besteuerungsrecht an den Anteilen entsteht) 23 Prozent bis
-  1 000 000 Euro und 24 Prozent auf den Rest (`massgeblich`). Bis 1 000 000 Euro Unterschiedsbetrag ändert sich nichts gegenüber der Fassung bis 31. Dezember 2027; darüber ist die Steuer im Modell um ein
-  Prozent des übersteigenden Betrags höher (`fassung2028_hoeher_darueber`, Beispiel 1,5 Millionen Euro: 345 000 gegen 350 000 Euro).
+  1 000 000 Euro und 24 Prozent auf den Rest (`massgeblich`). Bis 1 000 000 Euro Unterschiedsbetrag ändert sich nichts gegenüber der Fassung bis 31. Dezember 2027; darüber ist die Steuer im Modell um etwa ein
+  Prozent des übersteigenden Betrags höher (mindestens ein Prozent, abgerundet: `fassung2028_hoeher_ueber_grenze`; `fassung2028_hoeher_darueber` beweist nur „nie niedriger“; Beispiel 1,5 Millionen Euro: 345 000 gegen 350 000 Euro).
 * **Gleiche Staffel wie die Körperschaftsteuer ab 2028 (`fassung2028_wie_koest`):** Die Staffel 23 Prozent bis 1 000 000 Euro, 24 Prozent darüber ist zahlengleich mit
   `KStG.Koerperschaftsteuer.steuerJahr` für 2028.
 * **Die Umwandlung ohne Betrieb fällt nur dann unter das UmgrStG, wenn der Hauptgesellschafter eine Körperschaft ist (`voraussetzung`):** Eine verschmelzende Umwandlung auf eine natürliche Person
@@ -190,7 +190,8 @@ theorem fassung2028_gleich_bis_grenze (u : Nat) (h : u ≤ grenze) : fassung2028
   rw [h1, h2]
   omega
 
-/-- Befund: Darüber ist die Steuer nach der neuen Fassung nie niedriger als nach der Fassung für Stichtage ab 2024 (23 Prozent des Ganzen). -/
+/-- Befund: Die Steuer nach der neuen Fassung ist nie niedriger als nach der Fassung für Stichtage ab 2024 (23 Prozent des Ganzen); bis zur Grenze ist sie gleich, darüber höher
+    (`fassung2028_hoeher_ueber_grenze`). -/
 theorem fassung2028_hoeher_darueber (u : Nat) : u * 23 / 100 ≤ fassung2028 u := by
   unfold fassung2028 grenze
   by_cases h : u ≤ 100000000
@@ -201,6 +202,15 @@ theorem fassung2028_hoeher_darueber (u : Nat) : u * 23 / 100 ≤ fassung2028 u :
   · have h1 : min u 100000000 = 100000000 := by omega
     rw [h1]
     omega
+
+/-- Befund: Liegt der Unterschiedsbetrag mindestens einen Euro (100 Cent) über der Grenze, ist die Steuer nach der neuen Fassung um mindestens ein Prozent des übersteigenden Betrags (abgerundet)
+    höher als 23 Prozent des Ganzen, und strikt höher. -/
+theorem fassung2028_hoeher_ueber_grenze (u : Nat) (h : grenze + 100 ≤ u) :
+    u * 23 / 100 + (u - grenze) / 100 ≤ fassung2028 u ∧ u * 23 / 100 < fassung2028 u := by
+  unfold fassung2028 grenze at *
+  have h1 : min u 100000000 = 100000000 := by omega
+  rw [h1]
+  omega
 
 /-- Befund: Die Staffel ab 2028 ist zahlengleich mit `KStG.Koerperschaftsteuer.steuerJahr` für 2028 (23 Prozent bis zur Grenze, 24 Prozent darüber). -/
 theorem fassung2028_wie_koest (u : Nat) :

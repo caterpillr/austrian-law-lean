@@ -59,6 +59,7 @@ Kronzeugenregelung ist im Gesetz ohne Beträge: Wie hoch die Ermäßigung ist, s
 * Wer andere zur Teilnahme gezwungen hat (Z 4), bekommt weder Erlass noch Ermäßigung (`zwang_schliesst_aus`).
 * Auch wer von der Geldbuße verschont bleibt, ist nicht unbehelligt: Gegen ihn stellt die Behörde einen Feststellungsantrag nach § 28 Abs 1a KartG, sobald sie gegen einen anderen Teilnehmer eine Geldbuße beantragt
   (`feststellungsantrag_beispiele`); ein berechtigtes Interesse an der Feststellung liegt dann nach § 28 Abs 1a Z 1 vor.
+* **Ausgewiesen:** `erlass_nur_moeglich`, `zweiter_nur_ermaessigung` und `zwang_schliesst_aus` entfalten die Verzweigung in `bonus`; sie geben den Wortlaut des § 11b wieder (Z 1 bis 4, Abs 2), mehr nicht.
 
 ## Nicht modelliert
 

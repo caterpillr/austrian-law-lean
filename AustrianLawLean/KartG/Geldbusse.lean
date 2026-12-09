@@ -81,6 +81,8 @@ nicht zu § 35 KartG im Besonderen).
 * Die Höchstbeträge der beiden Rahmen unterscheiden sich um den Faktor 10: 10 % beim Kartellverbot, Missbrauch und Durchführungsverbot, 1 % bei unrichtiger Anmeldung und Behinderung der
   Hausdurchsuchung (`rahmen_zehnfach`).
 * Ein Verstoß gegen das Durchführungsverbot (§ 17) wird wie ein Kartell mit bis zu 10 % bedroht, die falsche Angabe in der Anmeldung nur mit 1 % (`rahmen_beispiele`).
+* Der Rahmen hängt vom Gesamtumsatz des Geschäftsjahrs vor der Entscheidung ab, nicht vor dem Verstoß (`massgeblichesGeschaeftsjahr`, OGH RS0134925): Wer 2027 vollzieht und 2029 verurteilt wird, hat den Umsatz von 2028 als Grundlage.
+* **Ausgewiesen:** `ohne_verschulden_unzulaessig` entfaltet die erste Zeile von `pruefe`; `rahmen_beispiele` und `geldbusse_beispiele` sind Beispiele. Inhalt haben `rahmen_zehnfach`, `hoechstbetrag_monoton` und `kleinere_buss_im_rahmen`.
 * Erschwerungs- und Milderungsgründe heben einander im Gesetz nicht auf: Beide können vorliegen (`gruende_nebeneinander`); wie sie gewichtet werden, ist Ermessen (RS0122743).
 * Ein Unternehmer mit 50 Millionen Euro Konzernumsatz kann bei einem Kartellverstoß mit bis zu 5 Millionen Euro bestraft werden, bei unrichtiger Anmeldung mit bis zu 500 000 Euro
   (`geldbusse_beispiele`).

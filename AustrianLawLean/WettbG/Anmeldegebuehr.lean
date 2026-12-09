@@ -38,6 +38,7 @@ gibt es Rechtssätze, die hier nicht modelliert werden.
 * Das Zahlen der Gebühr entscheidet über den Beginn einer Frist, die Amtsparteien vier Wochen Zeit gibt: Wer zu spät zahlt, schiebt den Fristbeginn und damit
   die Durchführungsfreigabe hinaus (`fristbeginn_nie_vor_einlangen`, `fristbeginn_monoton`).
 * Ohne Vergebührung beginnt die Frist nie (`ohne_vergebuehrung_kein_beginn`).
+* **Ausgewiesen:** `fristbeginn_nie_vor_einlangen`, `fristbeginn_monoton` und `ohne_vergebuehrung_kein_beginn` entfalten `fristbeginn` (`max` und `Option.map`); der Wortlaut „erst … frühestens“ ist dasselbe. Gehalt haben der Betrag und die Beispiele.
 
 ## Nicht modelliert
 

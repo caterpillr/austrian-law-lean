@@ -25,7 +25,7 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §141"`, `"§154"`, `"§155"` und `"�
 
 * **Ausdrücklich „höher“ nur in § 141 (`hoeherAusdruecklich`, `hoeherAusdruecklich_ohne_lesart`):** § 141 sagt „je nachdem welcher Betrag höher ist“; dort gilt die höhere Obergrenze nach dem Wortlaut (zwei Millionen Euro oder das Zweifache des Nutzens, was höher ist). Bei § 142 Abs 3, § 154 Abs 1, § 155 Abs 1 und § 156 Abs 3 steht nur „oder“. Wie beim WAG rechnet das Modell dort beide Lesarten (`Lesart.hoeherer`, `Lesart.niedrigerer`), und die engere Lesart ist nie höher als die weitere (`lesarten_niedrigerer_hoechstens_hoeherer`).
   **Lesart:** Welche gilt, sagt das Gesetz nicht; die weite Lesart folgt dem „höher“ des § 141 und dem Zweck der Richtlinie.
-* **Natürliche und juristische Personen (`rahmen`):** § 141 und § 154, § 155 für den Verantwortlichen nennen feste Beträge und ein Vielfaches des Nutzens (`festCent`, `nutzenFaktor`). Die juristische Person trifft für § 141 der Rahmen des § 142 Abs 3 (zehn Millionen Euro, 5 vH des Gesamtnettoumsatzes, Zweifaches des Nutzens) und für Marktmissbrauch der gestaffelte Rahmen des § 156 Abs 3
+* **Natürliche und juristische Personen (`rahmen`):** § 141, § 154 und § 155 für natürliche Personen nennen feste Beträge und ein Vielfaches des Nutzens (`festCent`, `nutzenFaktor`). Die juristische Person trifft für § 141 der Rahmen des § 142 Abs 3 (zehn Millionen Euro, 5 vH des Gesamtnettoumsatzes, Zweifaches des Nutzens) und für Marktmissbrauch der gestaffelte Rahmen des § 156 Abs 3
   (Art 14 und 15: 15 Millionen Euro, 15 vH; Art 16: 2,5 Millionen Euro, 2 vH; Art 17: nur 2 vH und Nutzen; Art 18 und 19: 0,8 vH und Nutzen; Art 20: eine Million Euro, 0,8 vH). Die Staffel wird als `Rahmen` mit Promille des Umsatzes abgebildet (`umsatzPromille`: 150, 20, 8, 50).
 * **Lücke bei § 155 Z 6 bis 8 (`rahmen_luecke_z6bis8`):** Gegen natürliche Personen gilt bis 60 000 Euro; § 156 Abs 3 nennt für die juristische Person nur Verstöße gegen Art 14 bis 20 MAR. Für Art 21a MAR (Z 6 bis 8) liefert das Modell `none`; die Verantwortlichkeit des Verantwortlichen nach § 9 VStG bleibt.
 * **Zwei oder drei Alternativen ohne Nutzen (`alternativen`):** Ist der Nutzen nicht bezifferbar, fällt die Alternative „Vielfaches des Nutzens“ weg; ist weder Betrag noch Umsatz vorhanden (zum Beispiel Art 17 ohne Nutzen und ohne Umsatzangabe), ist die Höchstgrenze nicht berechenbar (`none`).
@@ -38,7 +38,7 @@ Abgefragt: `ris.py judikatur "BörseG 2018 §141"`, `"§154"`, `"§155"` und `"�
 ## Nicht modelliert
 
 * Der Tatbestand selbst (Verstöße nach Art 14, 15, 16, 17, 18, 19, 20, 21a MAR, § 124 ff. BörseG), der Versuch (§ 154 Abs 2), die Strafbemessung (§ 144), die Bekanntmachung der Strafen (§ 145), die Zusammenarbeit (§ 146) und die Zuständigkeit (§ 149).
-* Die Herabsetzung der umsatzbezogenen Strafe bei Unverhältnismäßigkeit und die Sondergrenzen für kleine und mittlere Unternehmen (§ 156 Abs 3a), die Ersatzfreiheitsstrafe und die gerichtliche Strafbarkeit (Insiderhandel nach dem StGB).
+* Die Anhebung der Obergrenze, wenn die umsatzbezogene Geldstrafe unverhältnismäßig niedrig wäre (§ 156 Abs 3a: bei Art 17 MAR bis 2,5 Millionen Euro, bei einem KMU bis eine Million Euro; bei Art 18 und 19 MAR bis eine Million Euro, bei einem KMU bis 400 000 Euro), und damit auch die Sondergrenzen für kleine und mittlere Unternehmen; `hoechstbetrag` rechnet für Art 17 bis 19 nur die Alternativen des Abs 3. Ferner die Ersatzfreiheitsstrafe und die gerichtliche Strafbarkeit (Insiderhandel nach dem StGB).
 * Die Verfolgungsverjährung (es gilt § 31 VStG; eine besondere Frist wie in § 102 Abs 2 WAG enthalten die gelesenen Bestimmungen nicht).
 
 Keine Rechtsauskunft. Siehe README.
@@ -68,7 +68,7 @@ inductive Verstoss where
 
 /-- Wer wird bestraft? -/
 inductive Taeter where
-  /-- Natürliche Person (Verantwortlicher): § 141, § 154, § 155. -/
+  /-- Natürliche Person: § 141, § 154, § 155. -/
   | natuerlich
   /-- Juristische Person: § 142 Abs 3 (für § 141), § 156 Abs 3 (für Marktmissbrauch). -/
   | juristisch

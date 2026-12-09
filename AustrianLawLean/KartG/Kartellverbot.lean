@@ -53,6 +53,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §2" --gericht Justiz --text` (sechs Re
 * § 2 Abs 2 Z 1 nennt zwei Fälle: Stehen die Unternehmer im Wettbewerb, zählen ihre Anteile **zusammen** höchstens 10 %; stehen sie
   nicht im Wettbewerb, darf **jeder** höchstens 15 % haben. Gemischte Fälle (Unternehmer teils im Wettbewerb, teils nicht) regelt
   der Wortlaut nicht; das Modell lässt nur eines von beiden zu (`Beziehung`).
+* `Vereinbarung.anteile` muss alle beteiligten Unternehmer enthalten (ein Kartell hat mindestens zwei). Das Modell prüft das nicht: Eine leere Liste ergibt
+  `bagatellAnteile = true` (die Summe 0 und „jeder“ über der leeren Menge sind trivial erfüllt) und damit `ausgenommen`; fehlende Angaben dürfen nicht als Bagatellkartell gelesen werden.
 * Die Kernbeschränkungen, die das Bagatellkartell ausschließen (Verkaufspreise, Erzeugung oder Absatz, Marktaufteilung), sind drei
   Schalter. Nach dem Wortlaut müssen sie „bezweckt“ sein; eine bloß bewirkte Beschränkung dieser Art schließt das Bagatellkartell
   nicht aus.
@@ -70,6 +72,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §2" --gericht Justiz --text` (sechs Re
 * Das Bagatellkartell geht der Freistellung vor: Wer die Schwelle einhält, braucht die vier Voraussetzungen des § 2 Abs 1 nicht
   (`bagatell_geht_vor`).
 * Nichtig sind verbotene Vereinbarungen und Beschlüsse, aber nicht abgestimmte Verhaltensweisen (`nichtig_nur_vereinbarung_beschluss`).
+* **Ausgewiesen:** `kernbeschraenkung_nie_bagatell`, `bagatell_geht_vor`, `nichtig_nur_vereinbarung_beschluss`, `verboten_vereinbarung_nichtig` und `freistellung_braucht_alle` entfalten die Reihenfolge der Prüfung in `beurteile` und `nichtig` und die Definition von `Freistellung.alle`; sie sind keine Aussagen über das Gesetz, die der Wortlaut nicht schon macht. Inhalt haben die Grenzen (`bagatell_grenzen`) und die Monotonie in den Teilnehmern.
 
 ## Nicht modelliert
 
@@ -140,7 +143,8 @@ structure Vereinbarung where
   beschraenkung : Bool
   /-- Wettbewerber oder nicht (§ 2 Abs 2 Z 1). -/
   beziehung : Beziehung
-  /-- Marktanteile der beteiligten Unternehmer am relevanten Markt in Promille, einer je Unternehmer. -/
+  /-- Marktanteile der beteiligten Unternehmer am relevanten Markt in Promille, einer je Unternehmer; alle Beteiligten, mindestens zwei (eine leere Liste ist
+      nicht „kein Anteil“, sondern fehlende Eingabe, und ergäbe fälschlich ein Bagatellkartell). -/
   anteile : List Nat
   /-- Bezweckte Kernbeschränkungen (§ 2 Abs 2 Z 1 am Ende). -/
   kern : Kernbeschraenkung := {}
