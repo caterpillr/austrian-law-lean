@@ -47,6 +47,17 @@ modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung ange
 Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweise für Agenten in
 [AGENTS.md](AGENTS.md).
 
+## Wie weit ist das Projekt?
+
+Die Karte zeigt alle geltenden Rechtsvorschriften des RIS, je Gesetz ein Kasten, die Fläche ist die Zahl der Dokumente
+(meist Paragraphen). **Grün sind die Gesetze, aus denen das Projekt Bestimmungen formalisiert hat.** Sie zeigt den
+Umfang, nicht die Qualität. Auf der Webseite gibt es sie [interaktiv](https://dev.harald.schil.ly/austrian-law-lean/karte.html)
+(Hover, Klick, Zoom, Suche).
+
+[![Karte aller geltenden RIS-Dokumente je Gesetz, grün die formalisierten Gesetze](site/umfang.svg)](https://dev.harald.schil.ly/austrian-law-lean/karte.html)
+
+Erzeugt mit `tools/ris_umfang.py` (Zählung im RIS) und `tools/umfang_karte.py` (Zeichnung).
+
 ## Inhalt
 
 Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen gegliedert:

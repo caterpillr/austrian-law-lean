@@ -246,6 +246,11 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    will und die Dateien getrennt sind (dann jeder mit `BEGRENZT_MAX=5G` und nur eigene Module bauen).
    Reviews kommen gesammelt, wenn die Breite steht (Abschnitt 4 oben), neue Pakete gelten bis dahin als
    ungeprüft.
+11a. **Karte „Wie weit ist das Projekt?“** (seit 9. 12. 2026): `site/umfang.json` ist die Zählung der geltenden RIS-Dokumente je
+   Gesetz (`python3 tools/ris_umfang.py zaehlen`, rund 2700 Abfragen, 15 bis 30 Minuten, dann `aggregieren`; nur gelegentlich
+   erneuern, etwa zu jedem Release). Die Zeichnung (`site/umfang.svg` für das README, die interaktive Seite
+   `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
+   `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, beide deutsch, LaTeX (KOMA `scrartcl`, Libertinus),
    Fußnotenzitate; Autoren Harald Schilly und Claude (Opus), Claude schreibt, Harald gibt die Richtung:
    * der technische Bericht über die Bibliothek in `paper/` (Anwendung: Mietvertrags-Check). Alle Zahlen

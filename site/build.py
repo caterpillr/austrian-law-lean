@@ -65,6 +65,7 @@ SEITEN = [
     # (Quelle, Ausgabe, Navigation)
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
+    ("site/karte.md", "karte.html", "Karte"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),

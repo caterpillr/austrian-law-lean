@@ -106,6 +106,14 @@ Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der ne
 - [Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1. Dezember 2026](https://github.com/haraldschilly/austrian-law-lean/releases/download/vignette-neueste/vergessene-uebergangsregel.pdf)
 - [Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)
 
+## Wie weit ist das Projekt?
+
+Auf der [Karte](karte.html) ist jedes geltende Gesetz des Bundes und der Länder ein Kasten (Fläche = Zahl der Dokumente im
+RIS). Grün sind die Gesetze, aus denen das Projekt Bestimmungen formalisiert hat. Die Karte ist interaktiv und zeigt
+den Umfang, nicht die Qualität.
+
+[![Karte aller geltenden RIS-Dokumente je Gesetz](umfang.svg)](karte.html)
+
 ## Was bisher erfasst ist
 
 Aktuell umfasst das Projekt <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Die vollständige, laufend
