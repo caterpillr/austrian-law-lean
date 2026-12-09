@@ -16137,6 +16137,17 @@
       ]
     },
     {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40273563",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tatbestand.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (Fristen nach dem 3. Abschnitt der BAO; Issue #41)"
+    },
+    {
       "kurz": "EStG 1988",
       "gesetzesnummer": "10004570",
       "art": "§",
