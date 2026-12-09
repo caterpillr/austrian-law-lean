@@ -66,4 +66,13 @@ theorem frage_geschlechtseintrag :
     erledigung (some true) false = .aenderungDurchfuehren := by
   decide
 
+open PStG.Eheschliessung in
+/-- **Frage:** Bei der Begründung unserer eingetragenen Partnerschaft hat der Beamte unsere Erklärungen schon protokolliert, wir haben aber noch nicht unterschrieben. Besteht die Partnerschaft schon?
+    **Antwort:** Nein, im Modell nicht: Nach § 25 Abs 1 PStG gilt sie erst mit den Unterschriften unter der Niederschrift als begründet; der VfGH (G 18/2013, zum Vorgänger § 47a PStG) sieht die Rechtswirkung an der
+    Unterfertigung der Niederschrift. Mit allen Unterschriften (beide Partnerschaftswerber, Beamter) ist sie begründet. -/
+theorem frage_partnerschaft_unterschrift :
+    begruendet ⟨true, false, false, false, false, false⟩ = false ∧
+    begruendet ⟨true, true, true, false, false, true⟩ = true := by
+  decide
+
 end AustrianLawLean.Fragen.Personenstand

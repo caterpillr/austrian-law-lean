@@ -41548,6 +41548,17 @@
       "notiz": "Verwaltungsübertretungen; Geldstrafe bis 218 Euro"
     },
     {
+      "kurz": "PStG 2013",
+      "gesetzesnummer": "20008228",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40189615",
+      "dateien": [
+        "AustrianLawLean/PStG/Eheschliessung.lean"
+      ],
+      "notiz": "§ 25 Abs 1: eingetragene Partnerschaft gilt mit den Unterschriften unter der Niederschrift als begründet (VfGH G 18/2013 zu § 47a PStG alt); Issue #183"
+    },
+    {
       "kurz": "PStG-DV 2013",
       "gesetzesnummer": "20008627",
       "art": "§",
