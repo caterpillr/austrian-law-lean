@@ -17186,6 +17186,17 @@
       "notiz": "Abs 1 bis 4 teils zitiert"
     },
     {
+      "kurz": "AsylG 2005",
+      "gesetzesnummer": "20004240",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40278146",
+      "dateien": [
+        "AustrianLawLean/AsylG/Schutzstatus.lean"
+      ],
+      "notiz": "Abs 32 bis 36 (Übergangsrecht Novelle 2026) zitiert"
+    },
+    {
       "kurz": "OTPG",
       "gesetzesnummer": "20008119",
       "art": "§",
