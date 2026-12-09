@@ -124,6 +124,12 @@ Modell nimmt es als Hintergrund und prüft nur die Fristen und das Kündigungsre
   Ausgangswerts (AW2) minus Ausgangswert · Monate / Mindestvertragsdauer (AW3), bei AW2 < AW3 „keine AZ“.
   Eine Entscheidung eines
   Gerichts dazu gibt es weiter nicht (`ris.py judikatur "TKG 2021 §135"`, Justiz: 0 Treffer).
+  Abgefragt (Issue #59, Stand 9. 12. 2026): RIS-Volltextsuche (OGD-API, Applikationen Justiz, Vwgh, Lvwg, Bvwg) mit
+  „Abschlagszahlung“, „Endgerät“, „Mindestvertragsdauer“, „TKG 2021 §135“ (Norm-Feld): Justiz, Vwgh und Lvwg 0
+  einschlägige Treffer; beim Bvwg nur eine Entscheidung zum TKG 2003 (W219 2164791-1, 26. 11. 2019, § 25d), nicht zu
+  Abs 13. Websuchen („OGH § 135 Abs 13 TKG 2021 Abschlagszahlung“, „RTR Schlichtung Abschlagszahlung nach diesem
+  Wert“, „EuGH Art 105 Abs 6 RL 2018/1972 zeitanteiliger Wert“) ergaben keine Entscheidung zu Abs 13 oder Art 105
+  Abs 6. Die Streitschlichtungsberichte der RTR waren nicht abrufbar. Beide Lesarten stehen als Beispiel `abschlag_zwei_lesarten_monat_sieben`.
 * **Obergrenze und Gerät (`abschlag_hoechstens_restentgelte`, `abschlag_ohne_endgeraet`):** Der Abschlag
   überschreitet nie die restlichen Monatsentgelte bis zum Ende der Mindestvertragsdauer, und ohne
   behaltenes Endgerät gibt es keinen (Abs 12 und 13).
@@ -416,6 +422,17 @@ theorem abschlag_sinkt_nach_monat_sechs (d : Dienst) (b : Bool) (g : Endgeraet) 
 theorem abschlag_sprung_nach_monat_sechs :
     abschlag .sonstiger true ⟨80000, 0⟩ 24 6 5000 = 36000 ∧
     abschlag .sonstiger true ⟨80000, 0⟩ 24 7 5000 = 51000 := by
+  decide
+
+/-- Beide Lesarten von „nach diesem Wert“ im siebenten Monat eines 24-Monats-Vertrags mit Endgerät (Kaufpreis
+    800 Euro, Ausgangswert 720 Euro, 50 Euro Monatsentgelt): Das Modell (Ausgangswert minus anteilige
+    Abschreibung) ergibt 510 Euro; die Lesart der RTR (50 % des Ausgangswerts minus anteilige Abschreibung,
+    hier von Hand gerechnet, nicht als Deklaration) ergäbe 360 − 210 = 150 Euro. Die Restentgelte (17 mal 50
+    Euro = 850 Euro) begrenzen in beiden Fällen nicht. Entschieden ist die Frage nicht. -/
+theorem abschlag_zwei_lesarten_monat_sieben :
+    abschlag .sonstiger true ⟨80000, 0⟩ 24 7 5000 = 51000 ∧
+    ausgangswert ⟨80000, 0⟩ / 2 - ausgangswert ⟨80000, 0⟩ * 7 / 24 = 15000 ∧
+    5000 * (24 - 7) = 85000 := by
   decide
 
 /-- Kündigung nach Änderung: nur bei nicht ausschließlich begünstigenden, nicht rein administrativen
