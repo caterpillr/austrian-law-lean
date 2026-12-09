@@ -5248,8 +5248,13 @@
       "nummer": "179",
       "dokumentnummer": "NOR40146791",
       "dateien": [
+        "AustrianLawLean/ABGB/AdoptionEnde.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12017895"
+      ],
+      "notiz": "Altfassung NOR12017895 (Fassung vom 1. 1. 2012, bis 2013-01-31, vor dem KindNamRÄG 2013) als Normgeschichte in ABGB/AdoptionEnde.lean zitiert (Issue #92); im RIS nur mit --datum 2013-01-31 abrufbar."
     },
     {
       "kurz": "ABGB",
@@ -39436,18 +39441,6 @@
         "AustrianLawLean/EPG/Begruendung.lean"
       ],
       "notiz": "Grade der Verwandtschaft (nur Satz 1 zitiert)"
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "179",
-      "dokumentnummer": "NOR12017895",
-      "dateien": [
-        "AustrianLawLean/ABGB/AdoptionEnde.lean"
-      ],
-      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar",
-      "ausser_kraft": "2013-01-31"
     },
     {
       "kurz": "ABGB",
