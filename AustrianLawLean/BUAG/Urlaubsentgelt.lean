@@ -50,7 +50,7 @@ kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 
 ## Nicht modelliert
 
-* Teilzeit (§ 21a Abs 4: Stundenlohn mal vereinbarte Stunden durch regelmäßige Wochenstunden der übrigen Arbeitnehmer), fallweise Beschäftigte (Abs 4a), Akkord (Abs 5, 6), Zuschläge für die Zeiten, die die Kasse selbst zu leisten hat (Abs 7), überlassene Arbeitnehmer (Abs 9).
+* Lehrlinge (§ 21a Abs 3 Satz 2, Verordnung § 1 Abs 3: für sie ist der Stundenlohn ohne den Zuschlag von 20 % zugrunde zu legen; das Modell rechnet immer mit dem um 20 % erhöhten Stundenlohn und gilt daher nicht für Lehrlinge), Teilzeit (§ 21a Abs 4: Stundenlohn mal vereinbarte Stunden durch regelmäßige Wochenstunden der übrigen Arbeitnehmer), fallweise Beschäftigte (Abs 4a), Akkord (Abs 5, 6), Zuschläge für die Zeiten, die die Kasse selbst zu leisten hat (Abs 7), überlassene Arbeitnehmer (Abs 9).
 * Die Zuschläge für Schichturlaub, Winterfeiertage und Abfertigung (Verordnung §§ 3a, 4, 5), die Nebenleistungen (§ 3 der Verordnung), die Anwartschaft für den Zusatzurlaub, die Auszahlung (§ 8 Abs 5 bis 8: besonderes Konto, Zinsen), der Anspruchsverlust nach § 4a (acht Zuschlagszeiträume).
 * Die Höhe des Urlaubsentgelts bei einer Lohnerhöhung in der Anwartschaftsperiode (§ 8 Abs 1 Satz 3), Auszahlungstermin der Ersatzleistung (§ 9 Abs 5: der 10. des Folgemonats), das Teilabfindungsrecht (§ 10 Abs 1a), die Höhe der Abfindung selbst (im Ausmaß der Anwartschaften, hier nur der Anspruch).
 
@@ -82,7 +82,7 @@ theorem runde_mono (d : Nat) {x y : Nat} (h : x ≤ y) : runde x d ≤ runde y d
 def stundenfaktor (wochenstundenKV : Nat) : Nat :=
   if wochenstundenKV = 39 then 11550 else if wochenstundenKV < 39 then 11400 else 11850
 
-/-- § 21a Abs 2 Satz 3, Abs 3, Abs 8, Verordnung § 1: Der Urlaubszuschlag in Cent für vollWochen volle Anwartschaftswochen und teilArbeitstage einzelne Arbeitstage (je ein Fünftel des Wochenzuschlags) bei einem kollektivvertraglichen Stundenlohn von stundenlohnCent Cent:
+/-- § 21a Abs 2 Satz 3, Abs 3, Abs 8, Verordnung § 1: Der Urlaubszuschlag in Cent für vollWochen volle Anwartschaftswochen und teilArbeitstage einzelne Arbeitstage (je ein Fünftel des Wochenzuschlags) bei einem kollektivvertraglichen Stundenlohn von stundenlohnCent Cent (nicht für Lehrlinge, siehe „Nicht modelliert“):
     Stundenlohn mal 1,2 mal Faktor durch 1 000 mal (5 Wochen plus Tage) durch 5, einmal kaufmännisch gerundet. -/
 def zuschlagCent (stundenlohnCent wochenstundenKV vollWochen teilArbeitstage : Nat) : Nat :=
   runde (stundenlohnCent * 12 * stundenfaktor wochenstundenKV * (5 * vollWochen + teilArbeitstage)) 50000

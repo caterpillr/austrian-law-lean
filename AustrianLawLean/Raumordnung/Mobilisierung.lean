@@ -31,8 +31,9 @@ Zitate (Wortlaut RIS):
 ## Rechtsprechung
 
 * **VwGH Ro 2025/13/0042 (26. 2. 2026), Rechtssatz 4 (`ECLI:AT:VWGH:2026:RO2025130042.J04`), zu § 29 und § 77b ROG 2009 (Salzburg):** „Der Infrastruktur-Bereitstellungsbeitrag bezieht sich hingegen auf (nach der neuen Rechtslage an sich nicht mehr vorgesehene) unverbaute Baulandgrundstücke, die keiner Baulandbefristung unterliegen. Die nach der neuen Rechtslage befristeten baulandgewidmeten Flächen unterliegen im Zeitraum dieser Frist keiner Abgabe, unabhängig davon, ob in diesem Zeitraum bereits eine Bebauung konkret geplant ist.“ Das ist die Regel hinter `Grund.befristet`.
-* **VwGH Ro 2026/13/0007 (25. 6. 2026), Rechtssatz 1 (`ECLI:AT:VWGH:2026:RO2026130007.J01`; gleichlautend VwGH Ro 2025/13/0024 vom 17. 12. 2025, Rechtssatz 2):** „Da der Infrastruktur-Bereitstellungsbeitrag bereits ab einem Flächenausmaß von 501 m² anfällt (§ 77b Abs. 5 ROG 2009), ist anzunehmen, dass der Gesetzgeber davon ausgeht, dass bereits eine Fläche von 501 m² (grundsätzlich und im Allgemeinen) ausreicht, neben dem (tatsächlich) bebauten Teil des Grundstückes die zugehörigen Erschließungs-, Stellplatz- und Hausgartenflächen (odgl) abzudecken.“ Das erklärt die Stufe „bis 500 m² keine Abgabe“ (`sbgJahresbetragEuro`).
-* **VwGH Ro 2026/13/0007, Rechtssatz 2 (`ECLI:AT:VWGH:2026:RO2026130007.J02`):** „Mit der Regelung des § 77b ROG 2009 soll Druck auf die Eigentümer von Baulandgrundstücken ausgeübt werden, auch tatsächlich eine Bebauung vorzunehmen.“
+* **VwGH Ro 2026/13/0007 (25. 6. 2026), Rechtssatz 1 (`ECLI:AT:VWGH:2026:RO2026130007.J01`; gleichlautend VwGH Ro 2025/13/0024 vom 17. 12. 2025, Rechtssatz 2):** „Da der Infrastruktur-Bereitstellungsbeitrag bereits ab einem Flächenausmaß von 501 m² anfällt (§ 77b Abs. 5 ROG 2009), ist anzunehmen, dass der Gesetzgeber davon ausgeht, dass bereits eine Fläche von 501 m² (grundsätzlich und im Allgemeinen) ausreicht, neben dem (tatsächlich) bebauten Teil des Grundstückes die zugehörigen Erschließungs-, Stellplatz- und Hausgartenflächen (odgl) abzudecken.“ Das Modell rechnet mit der Fläche als Eingabe (`Sbg.flaeche`: bei teilbebauten Grundstücken die unverbaute Teilfläche ohne die Zugehörflächen); die Stufe „bis 500 m² keine Abgabe“ steht im Wortlaut des Abs 5 (`sbgJahresbetragEuro`). Der Rechtssatz selbst behandelt nur die Zugehörflächen (Erschließung, Stellplätze, Hausgärten).
+* **VwGH Ro 2026/13/0007, Rechtssatz 2 (`ECLI:AT:VWGH:2026:RO2026130007.J02`):** „Mit der Regelung des § 77b ROG 2009 soll Druck auf die Eigentümer von Baulandgrundstücken ausgeübt werden, auch tatsächlich eine Bebauung vorzunehmen.“ (Zweck der Regelung, Quelle, keine Rechenregel des Modells.)
+* **VwGH Ro 2025/13/0042, Rechtssatz 5 (`ECLI:AT:VWGH:2026:RO2025130042.J05`; ebenso Ro 2026/13/0007, Rechtssatz 3):** „Voraussetzung für die Beitragspflicht (§ 77b ROG 2009) ist der Umstand, dass die Fläche zum Zeitpunkt des Entstehens der Abgabepflicht zur selbständigen Bebauung geeignet ist.“ Das Modell prüft die Eignung nicht; sie ist Voraussetzung der Eingabe (Annahme 5).
 * **VwGH Ro 2025/13/0037 (26. 2. 2026), Rechtssatz 2 (`ECLI:AT:VWGH:2026:RO2025130037.J02`):** „Voraussetzung für die Berücksichtigung eines Eigenbedarfs im Rahmen des Infrastruktur-Bereitstellungsbeitrags ist demnach das Vorliegen eines aktuell (im zu beurteilenden Zeitraum, § 77b Abs. 4 Z 2 ROG 2009) nicht in jeder Hinsicht befriedigten Wohnbedürfnisses, welches durch die Verwendung der unverbauten Liegenschaft den aktuell bestehenden tatsächlichen Verhältnissen besser angepasst befriedigt werden kann.“ Deshalb ist der Eigenbedarf im Modell eine **Eingabe** (`eigenbedarf`), keine Rechnung.
 * Zu § 24a Burgenländisches Raumplanungsgesetz und § 36 Steiermärkisches Raumordnungsgesetz wurde keine Rechtsprechung abgefragt (Lücke).
 
@@ -46,12 +47,12 @@ Zitate (Wortlaut RIS):
 * **Burgenland: Wer unter 45 ist, zahlt für Grundstücke bis 2.300 m² (bei den Kategorien Z 4, 5, 7 bis 10.000 m²) nicht (`bgld_ausnahme_z9`);** ab 1.601 m² ist der Satz 2,5 % (`bgld_promille_tabelle`).
 * **Steiermark: In der Land- und Forstwirtschaft entsteht die Abgabe, wird aber erst bei Verkauf oder Rohbau fällig (`stmk_landwirtschaft_nicht_faellig`):** `Ergebnis.nochNichtFaellig` trägt den Betrag, den die Gemeinde nach Abs 7 jährlich mitteilen muss.
 
-**Annahmen:** (1) Flächen in ganzen Quadratmetern, Beträge in ganzen Cent, abgerundet (der Wortlaut sagt nichts zur Rundung). (2) Salzburg: Der Jahresbetrag wird für die Monate ohne Bebauungsbeginn im Kalenderjahr anteilig gerechnet (Betrag mal Monate durch zwölf, abgerundet); der Wortlaut nennt die Monate als Bemessungsgrundlage, aber keine Formel: Lesart. Die Stufe „je weitere angefangene 700 m²“ ist `1 + ⌈(Fläche − 1000) / 700⌉` Stufen (Probe an den Tabellengrenzen in `sbg_tarif_tabelle`). (3) Die Eingabe `monateSeitWidmung` ist in Salzburg die Zeit seit der Ausweisung ohne die nach Abs 2 Z 1 bis 4 nicht einzurechnenden Zeiten, im Burgenland die Zeit seit der Festlegung der aktuellen Widmung; „mehr als fünf Jahre“ heißt mehr als 60 volle Monate. (4) Die Verordnungsbeträge fehlen: In Salzburg sind die Beträge des Abs 5 nach Abs 5a durch Verordnung anzupassen, wenn sich der Verbraucherpreisindex um mehr als 5 % ändert; eine solche Verordnung wurde im RIS nicht gefunden, die Beträge sind die des Gesetzestexts. Im Burgenland ist der Quadratmeterpreis (Eingabe `preisCent`) in der Verordnung nach § 24b Abs 5 festgelegt; diese Verordnung wurde im RIS nicht gefunden. (5) Steiermark: Dass die Bebauungsfrist fruchtlos abgelaufen ist und die Gemeinde die Abgabe (und nicht die Rückwidmung) festgelegt hat, sind Eingaben (siehe `Raumordnung.Befristung`).
+**Annahmen:** (1) Flächen in ganzen Quadratmetern, Beträge in ganzen Cent, abgerundet (der Wortlaut sagt nichts zur Rundung). (2) Salzburg: Der Jahresbetrag wird für die Monate ohne Bebauungsbeginn im Kalenderjahr anteilig gerechnet (Betrag mal Monate durch zwölf, abgerundet); der Wortlaut nennt die Monate als Bemessungsgrundlage, aber keine Formel: Lesart. Die Stufe „je weitere angefangene 700 m²“ ist `1 + ⌈(Fläche − 1000) / 700⌉` Stufen (Probe an den Tabellengrenzen in `sbg_tarif_tabelle`). (3) Die Eingabe `monateSeitWidmung` ist in Salzburg die Zeit seit der Ausweisung ohne die nach Abs 2 Z 1 bis 4 nicht einzurechnenden Zeiten, im Burgenland die Zeit seit der Festlegung der aktuellen Widmung; „mehr als fünf Jahre“ heißt mehr als 60 volle Monate. (4) Die Verordnungsbeträge fehlen: In Salzburg sind die Beträge des Abs 5 nach Abs 5a durch Verordnung anzupassen, wenn sich der Verbraucherpreisindex um mehr als 5 % ändert; eine solche Verordnung wurde im RIS nicht gefunden, die Beträge sind die des Gesetzestexts. Im Burgenland ist der Quadratmeterpreis (Eingabe `preisCent`) in der Verordnung nach § 24b Abs 5 festgelegt; diese Verordnung wurde im RIS nicht gefunden. (5) Salzburg: Die Beitragspflicht setzt voraus, dass die Fläche zur selbständigen Bebauung geeignet ist (VwGH Ro 2025/13/0042, Rechtssatz 5; Ro 2026/13/0007, Rechtssatz 3); bei einem teilbebauten Grundstück ist nur die unverbaute Teilfläche ohne die Zugehörflächen Gegenstand (Ro 2026/13/0007, Rechtssatz 1 und 4). Beides ist Sache der Eingabe: `Sbg.flaeche` ist die unverbaute, selbständig bebaubare Fläche, und `monateUnbebaut` null, wenn nichts mehr abgabepflichtig ist; das Modell prüft es nicht. (6) Burgenland, Z 9: Das Modell liest die Grenze von 2.300 beziehungsweise 10.000 m² als Größe des Baulandgrundstücks; ab 2.301 m² entfällt die Ausnahme für das ganze Grundstück. Der Wortlaut „bei einem Baulandgrundstück bis zu einem Flächenausmaß von“ ließe sich auch als Freibetrag für die ersten 2.300 m² lesen (Lesart; Issue-Kandidat). (7) Steiermark, Abs 6: Das Modell bezieht die Bedingungen (eigenbewirtschaftete oder an die Hoflage angrenzende Fläche, keine eigene Anregung der Baulandausweisung) auf die ganze Fälligkeitsregel (lit. a und b); im Wortlaut stehen sie nach lit. b. (8) Steiermark: Dass die Bebauungsfrist fruchtlos abgelaufen ist und die Gemeinde die Abgabe (und nicht die Rückwidmung) festgelegt hat, sind Eingaben (siehe `Raumordnung.Befristung`).
 
 ## Nicht modelliert
 
-* Salzburg: der Eigenbedarf (§ 5 Z 2, Eingabe), die Fünfzehnjahresfrist für den Abzug, die Ausnahmen nach Abs 2 Z 3 und 4 (Vereinbarung, fehlender Bebauungsplan; hier in der Eingabe `monateSeitWidmung`), Abgabenerklärung bis 15. Mai, Abs 6a; der Planungskostenbeitrag nach § 77a (eine andere Abgabe, bei Neuausweisung).
-* Burgenland: die Ausnahme Z 10 (Erweiterungsfläche gewerblicher Betriebe), Z 9 lit. b (eigene Kinder und Enkel), die Zusammenfassung benachbarter Grundstücke zu einer Einheit (Abs 13, 14), persönliche Ausnahmen und Härtefälle (Abs 7), die Änderung der Prozentsätze durch Verordnung (Abs 7), das Verfahren (Informationsschreiben, vier Wochen) und die Nachforderung nach Abs 9.
+* Salzburg: die Widmungskategorien (§ 30 Abs 1 Z 1 bis 5 und 9: nur dafür gibt es die Abgabe; Eingabe), die selbständige Bebaubarkeit und die Zugehörflächen (Annahme 5), der Eigenbedarf (§ 5 Z 2, Eingabe), die Fünfzehnjahresfrist für den Abzug (der Abzug gilt nur „in den ersten 15 Jahren der Widmung des Grundstücks als Bauland, und zwar ab 1. Jänner 2018“: Eingabe), die Ausnahmen nach Abs 2 Z 3 und 4 (Vereinbarung, fehlender Bebauungsplan; hier in der Eingabe `monateSeitWidmung`), Abgabenerklärung bis 15. Mai, Abs 6a; der Planungskostenbeitrag nach § 77a (eine andere Abgabe, bei Neuausweisung).
+* Burgenland: die Widmungskategorien (§ 33 Abs 3 Z 1 bis 9: Eingabe), die Ausnahme Z 10 (Erweiterungsfläche gewerblicher Betriebe), Z 9 lit. b (eigene Kinder und Enkel), die Zusammenfassung benachbarter Grundstücke zu einer Einheit (Abs 13, 14), persönliche Ausnahmen und Härtefälle (Abs 7), die Änderung der Prozentsätze durch Verordnung (Abs 7), das Verfahren (Informationsschreiben, vier Wochen) und die Nachforderung nach Abs 9.
 * Steiermark: Grundeinlöse (§ 36 Abs 5), Übergang der Abgabepflicht beim Verkauf (Abs 8), die Verwendung der Erträge (Abs 9).
 * Niederösterreich, Oberösterreich, Tirol, Vorarlberg, Kärnten, Wien: in den gelesenen Bestimmungen keine solche Abgabe; weitere Gesetze (Abgabengesetze der Länder, Grundsteuer) wurden nicht durchsucht.
 
@@ -145,13 +146,13 @@ def bgldPreis (verordnungCent : Nat) (statistikCent : Option Nat) : Nat :=
 structure Sbg where
   /-- Tarif der Gemeinde. -/
   tarif : Tarif
-  /-- Fläche des Baulandgrundstücks in m². -/
+  /-- Fläche des Baulandgrundstücks in m² (bei teilbebauten Grundstücken die unverbaute, selbständig bebaubare Teilfläche ohne Zugehörflächen; Eingabe, siehe Annahme 5 im Dateikopf). -/
   flaeche : Nat
   /-- Abzuziehende Fläche für den Eigenbedarf (§ 77b Abs 4; Eingabe, 0: kein Eigenbedarf). -/
   eigenbedarf : Nat
   /-- Volle Monate seit der Ausweisung als Bauland, ohne die nach Abs 2 Z 1 bis 4 nicht einzurechnenden Zeiten. -/
   monateSeitWidmung : Nat
-  /-- Volle Monate des Kalenderjahres, in denen mit einer widmungsgemäßen Bebauung noch nicht begonnen war (höchstens 12). -/
+  /-- Volle Monate des Kalenderjahres, in denen mit einer widmungsgemäßen Bebauung noch nicht begonnen war, ohne die Monate, in denen die Abgabepflicht nach Abs 2 Z 1 bis 4 entfällt (Bausperre, Kennzeichnung, Vereinbarung, fehlender Bebauungsplan; Eingabe, höchstens 12). -/
   monateUnbebaut : Nat
   /-- Befristete Baulandwidmung. -/
   befristet : Bool
@@ -247,12 +248,12 @@ def berechne : Fall → Ergebnis
   | .burgenland b => bgld b
   | .steiermark s => stmk s
 
-/-- Befund: Nur Salzburg, das Burgenland und die Steiermark haben eine Abgabe für unbebautes Bauland (in den gelesenen Bestimmungen). -/
+/-- Befund: Nur Salzburg, das Burgenland und die Steiermark haben eine Abgabe für unbebautes Bauland (in den gelesenen Bestimmungen). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem nur_drei_laender (land : Bundesland) :
     (abgabeVon land).isSome = true ↔ (land = .salzburg ∨ land = .burgenland ∨ land = .steiermark) := by
   cases land <;> decide
 
-/-- Befund: Die Tabelle des § 77b Abs 5 an den Stufengrenzen (Euro je Jahr). -/
+/-- Befund: Die Tabelle des § 77b Abs 5 an den Stufengrenzen (Euro je Jahr). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem sbg_tarif_tabelle :
     sbgJahresbetragEuro .t1 500 = 0 ∧ sbgJahresbetragEuro .t1 501 = 1400 ∧ sbgJahresbetragEuro .t1 1000 = 1400 ∧
     sbgJahresbetragEuro .t1 1001 = 2800 ∧ sbgJahresbetragEuro .t1 1700 = 2800 ∧
@@ -286,6 +287,7 @@ theorem sbg_monoton (t : Tarif) {f g : Nat} (h : f ≤ g) :
 theorem sbg_unter_grenze (t : Tarif) (f : Nat) (h : f ≤ 500) : sbgJahresbetragEuro t f = 0 := by
   simp [sbgJahresbetragEuro, h]
 
+/-- Befund: Ab 501 m² beträgt der Salzburger Jahresbetrag in jedem Tarif mindestens 860 Euro (der niedrigste Tarif 4 mit 860 Euro für die erste Stufe). -/
 theorem sbg_mindestbetrag (t : Tarif) (f : Nat) (h : 501 ≤ f) : 860 ≤ sbgJahresbetragEuro t f := by
   have hu : 860 ≤ stufeEuro t := by cases t <;> decide
   unfold sbgJahresbetragEuro
@@ -310,7 +312,7 @@ theorem befreit_nie_abgabe (s : Sbg) (b : Bgld) (hs : s.befreit = true) (hb : b.
     sbg s = .keinGegenstand .befreit ∧ bgld b = .keinGegenstand .befreit := by
   simp [sbg, bgld, hs, hb]
 
-/-- Befund: Burgenland, Tabelle des Abs 6 an den Grenzen (Promille). -/
+/-- Befund: Burgenland, Tabelle des Abs 6 an den Grenzen (Promille). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem bgld_promille_tabelle :
     bgldPromille 800 = 5 ∧ bgldPromille 801 = 10 ∧ bgldPromille 1000 = 10 ∧ bgldPromille 1001 = 15 ∧
     bgldPromille 1200 = 15 ∧ bgldPromille 1201 = 18 ∧ bgldPromille 1400 = 18 ∧ bgldPromille 1401 = 20 ∧
@@ -343,7 +345,7 @@ theorem stmk_landwirtschaft_nicht_faellig (s : Stmk) (h1 : s.fristAbgelaufen = t
       stmk { s with landwirtschaft := false } = .betrag (stmkJahresbetrag s.preisCent s.flaeche) := by
   simp [stmk, h1, h2, h3, h4]
 
-/-- Befund: Die Steiermärkische Abgabe ist 2 % des Grundstückswertes: bei 1.000 m² zu 200 Euro je m² (20.000 Cent) sind es 4.000 Euro im Jahr (400.000 Cent). -/
+/-- Befund: Die Steiermärkische Abgabe ist 2 % des Grundstückswertes: bei 1.000 m² zu 200 Euro je m² (20.000 Cent) sind es 4.000 Euro im Jahr (400.000 Cent). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem stmk_zwei_prozent : stmkJahresbetrag 20000 1000 = 400000 := by decide
 
 /-- Beispiele für alle Ausgänge von `sbg` (Nicht-Leerheit): Tarif 3, 1.500 m² Bauland, 70 Monate seit der Widmung, 12 Monate unbebaut: Jahresbetrag 2.240 Euro; ein Eigenbedarf von 600 m² lässt 900 m² (1.120 Euro); 6 Monate anteilig 1.120 Euro. -/

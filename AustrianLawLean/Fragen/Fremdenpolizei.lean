@@ -69,8 +69,8 @@ theorem frage_schubhaft_sechs_monate :
 open FPG.Abschiebung in
 open AustrianLawLean.BFAVG.Privatleben in
 /-- **Frage:** Das Bundesamt hat festgestellt, dass meine Rückkehrentscheidung nur vorübergehend unzulässig ist (§ 9 Abs 3 BFA-VG), und mir eine Karte für Geduldete ausgestellt. Mache ich mich strafbar, wenn ich weiter in Österreich bleibe?
-    **Antwort:** Nein, solange Sie geduldet sind, liegt keine Verwaltungsübertretung nach § 120 Abs 1a FPG vor (§ 120 Abs 5 Z 2 FPG), obwohl der Aufenthalt nach § 31 Abs 1a Z 3 FPG nicht rechtmäßig ist und Ihre Ausreiseverpflichtung nach § 46a Abs 1 FPG unberührt bleibt. Die Duldung endet mit dem Wegfall der Gründe; die Karte gilt ein Jahr ab dem Ausstellungsdatum
-    (§ 46a Abs 5 FPG). Bei Ausstellung am 9. Dezember 2026 ist der letzte Tag der 8. Dezember 2027. -/
+    **Antwort:** Nein, solange Sie geduldet sind, liegt keine Verwaltungsübertretung nach § 120 Abs 1a FPG vor (§ 120 Abs 5 Z 2 FPG), obwohl der Aufenthalt nach § 31 Abs 1a Z 3 FPG nicht rechtmäßig ist und Ihre Ausreiseverpflichtung nach § 46a Abs 1 FPG unberührt bleibt. Die Duldung nach Z 4 besteht, solange die Rückkehrentscheidung vorübergehend unzulässig ist (§ 46a Abs 1 Z 4 FPG); ausdrücklich „mit Wegfall der Hinderungsgründe“ endet nach Abs 2 nur die Duldung nach Z 3. Die Karte gilt ein Jahr ab dem Ausstellungsdatum
+    (§ 46a Abs 5 FPG) und wird bei weiterem Vorliegen der Voraussetzungen auf Antrag verlängert. Bei Ausstellung am 9. Dezember 2026 ist der letzte Tag der 8. Dezember 2027. -/
 theorem frage_duldung_straffrei :
     ausspruch ⟨true, false, false, false⟩ = .unzulaessigVorUebergehend ∧
     duldungGrundAbs1Z4 ⟨true, false, false, false⟩ = true ∧

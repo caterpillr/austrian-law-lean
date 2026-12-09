@@ -37,7 +37,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (die ersten 
 * **Abs 3 und 4 gelten für Volljährige.** Abs 2 Z 2 nennt „einen Fremden, der das 18. Lebensjahr vollendet hat“ und „kein Fall der Abs. 3 und 4“; Abs 4 weicht „von Abs. 2 Z 2 und Abs. 3“ ab, nicht von Z 1. Das Modell lässt deshalb für mündige Minderjährige stets drei Monate gelten (Lesart; Abs 5 bleibt vorbehalten).
 * **Antragsteller (Abs 5).** Bis zum Eintritt der Durchsetzbarkeit höchstens zehn Monate. Danach zählt die bis dahin vollzogene Dauer auf die Dauer nach Abs 2 oder 4: Das Modell rechnet das als Gesamtgrenze ab dem Beginn der Schubhaft (`hoechstEnde`: Endet die Durchsetzbarkeit vor den zehn Monaten, gilt das spätere von Durchsetzbarkeit und Regeldauer, sonst die zehn Monate). Die neuerliche Anordnung nach dem
   Zeitpunkt (Abs 5 Satz 2 zweiter Fall) rechnet `restTage` mit der Zahl der Tage der Regeldauer ab dem ersten Beginn (Monate in Tage über den Kalender, Lesart).
-* **Verdoppelung (§ 77 Abs 4 Satz 2).** „Für die in der Unterkunft verbrachte Zeit gilt § 80 mit der Maßgabe, dass die Dauer der Zulässigkeit verdoppelt wird“: Das Modell verdoppelt die Zahl der Monate der Regeldauer (`unterkunftMonate`). Ob die Verdoppelung auch auf die zehn Monate nach Abs 5 wirkt und wie sich Unterkunftszeit und Schubhaftzeit zueinander verhalten, sagt der Wortlaut nicht (Lesart, siehe `offen`).
+* **Verdoppelung (§ 77 Abs 4 Satz 2).** „Für die in der Unterkunft verbrachte Zeit gilt § 80 mit der Maßgabe, dass die Dauer der Zulässigkeit verdoppelt wird“: Das Modell verdoppelt die Zahl der Monate der Regeldauer (`unterkunftMonate`). Ob die Verdoppelung auch auf die zehn Monate nach Abs 5 wirkt und wie sich Unterkunftszeit und Schubhaftzeit zueinander verhalten, sagt der Wortlaut nicht (Lesart, siehe Nicht modelliert).
 * **Die Überprüfungen alle vier Wochen (Abs 6)** liegen in `BFAVG.Schubhaftkontrolle` (§ 22a Abs 4 BFA-VG); hier steht nur die 21-Tage-Grenze des § 81 Abs 1 Z 3.
 
 ## Befunde
@@ -51,7 +51,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §80" --gericht Vwgh --text` (die ersten 
 
 ## Nicht modelliert
 
-* Die Asyl- und Migrationsmanagementverordnung und die Grenzrückführungsverordnung (Höchstdauern nach Unionsrecht), Abs 5a bis 5c (Anrechnung der Festnahme, der Haft im Asylverfahren an der Grenze), Abs 7 (Mitteilung), die Gründe des Abs 4 Z 1 bis 4 im Einzelnen (Parameter `abs4`), Abs 6 (amtswegige Überprüfung), die Aufhebung des gelinderen Mittels (§ 81 Abs 4), die Haftbescheinigung (§ 81 Abs 3), die tatsächliche Verhältnismäßigkeit der Anhaltung im Einzelfall.
+* Die Wirkung der Verdoppelung nach § 77 Abs 4 Satz 2 auf die zehn Monate des Abs 5 und das Zusammenspiel von Unterkunftszeit und Schubhaftzeit (Anrechnung; `unterkunftMonate` bildet nur die verdoppelte Regeldauer ab), die Asyl- und Migrationsmanagementverordnung und die Grenzrückführungsverordnung (Höchstdauern nach Unionsrecht), Abs 5a bis 5c (Anrechnung der Festnahme, der Haft im Asylverfahren an der Grenze), Abs 7 (Mitteilung), die Gründe des Abs 4 Z 1 bis 4 im Einzelnen (Parameter `abs4`), Abs 6 (amtswegige Überprüfung), die Aufhebung des gelinderen Mittels (§ 81 Abs 4), die Haftbescheinigung (§ 81 Abs 3), die tatsächliche Verhältnismäßigkeit der Anhaltung im Einzelfall.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,6 +158,7 @@ theorem rest_beispiel : restTage ⟨2026, 1, 1⟩ 6 100 = 81 := by decide
 /-- Für die in der Unterkunft verbrachte Zeit ist die Dauer der Zulässigkeit verdoppelt (Lesart: die Monate der Regeldauer verdoppelt). -/
 def unterkunftMonate (f : Fall) : Nat := 2 * regelMonate f
 
+/-- (ausgewiesen: entfaltet die Definition.) -/
 theorem unterkunft_doppelt (f : Fall) : unterkunftMonate f = 2 * regelMonate f := rfl
 
 theorem unterkunft_volljaehrig : unterkunftMonate (gewoehnlich ⟨2026, 1, 1⟩) = 12 := by decide

@@ -32,7 +32,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py judikatur "FPG 2005 §31" --gericht Vwgh --text` (je die ersten zehn Rechtssätze).
 * **VwGH Ra 2025/17/0070 (ECLI:AT:VWGH:2026:RA2025170070.L01, Stammrechtssatz):** „Die Rechtmäßigkeit ihres Aufenthalts (vgl. auch § 31 Abs. 1 Z 4 FrPolG 2005) bewirkte aber - über die Fälle des § 60 Abs. 3 FrPolG 2005 hinaus - die Gegenstandslosigkeit der bekämpften Rückkehrentscheidung sowie der damit im
-  Zusammenhang stehenden Aussprüche.“ Das Modell trägt das als dritten Fall von `gegenstandslos` ein, beschränkt auf den entschiedenen Fall (rechtmäßiger Aufenthalt als Asylwerber).
+  Zusammenhang stehenden Aussprüche.“ Der Rechtssatz betrifft die Rechtslage vor dem 12. Juni 2026 (Zulassung zum Asylverfahren nach § 13 AsylG 2005, den es im geltenden AsylG nicht mehr gibt); das Modell übernimmt ihn nicht (siehe Spannungen).
 * **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01):** Zur Interessenabwägung siehe `BFAVG.Privatleben`: „[…] hat eine Rückkehrentscheidung zu unterbleiben; zugleich ist in einem solchen Fall auszusprechen, ob die Erlassung einer Rückkehrentscheidung nur vorübergehend oder auf Dauer unzulässig ist.“
 
 ## Modellannahmen (Lesart)
@@ -43,7 +43,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py 
 * **Abs 6 und Abs 7 beziehen sich auf Abs 1.** Beide Bestimmungen sprechen von der Rückkehrentscheidung „gemäß Abs. 1“; das Modell wendet sie deshalb nur an, wenn Abs 1 der einzige erfüllte Tatbestand ist (`nurAbs1`).
 * **§ 9 Abs 5 und 6 BFA-VG beziehen sich auf § 52 Abs 4.** Das Modell wendet sie an, wenn Abs 4 der einzige erfüllte Tatbestand ist (`nurAbs4`); bei anderen Tatbeständen schützt nur die Abwägung nach § 9 Abs 1 und 3 BFA-VG.
 * **Sechs Wochen (Abs 1 Z 2).** „Binnen sechs Wochen ab Ausreise“ rechnet das Modell als höchstens 42 Tage nach dem Ausreisetag (`sechsWochenEnde`, Tag der Ausreise nicht mitgezählt); eine Verschiebung nach § 33 Abs 2 AVG nimmt es nicht vor, weil es sich um eine Frist für das Handeln der Behörde, nicht für eine Partei handelt (Lesart).
-* **Gegenstandslosigkeit** (§ 60 Abs 3): Zuerkennung internationalen Schutzes oder Erteilung eines Titels nach dem 7. Hauptstück des AsylG; der dritte Fall folgt der Rechtsprechung (siehe oben).
+* **Gegenstandslosigkeit** (§ 60 Abs 3): Zuerkennung internationalen Schutzes oder Erteilung eines Titels nach dem 7. Hauptstück des AsylG, nur diese zwei Fälle. Ein Aufenthaltsrecht als Antragsteller macht die Rückkehrentscheidung nach dem geltenden Wortlaut nicht gegenstandslos, sondern schiebt ihre Durchsetzbarkeit auf (§ 59 Abs 4 FPG; § 12 Abs 1 AsylG geht von einer „aufrechten und rechtskräftigen aufenthaltsbeendenden Maßnahme“ aus, die neben dem Recht auf Verbleib besteht und deren Bestand dessen Aufhebung ermöglicht), siehe `FPG.Ausreisefrist.beginn`.
 
 ## Befunde
 
@@ -51,7 +51,18 @@ Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py 
 * **Auch bei neuem Sachverhalt keine zweite Rückkehrentscheidung (`bestehende_verhindert_neue`):** Besteht eine aufrechte rechtskräftige Rückkehrentscheidung, unterbleibt die neuerliche, mit oder ohne Einreiseverbot (§ 59 Abs 3).
 * **Unzulässigkeit nach § 9 BFA-VG ist immer ein Hindernis (`unzulaessig_verhindert`),** vorübergehend oder auf Dauer; sie unterscheiden sich in der Folge (Duldung oder Titel), nicht im Ergebnis `unterbleibt`.
 * **Wer einen Titel eines anderen Mitgliedstaats hat, wird nicht sofort ausgewiesen (`titel_anderer_ms_zuerst_ausreise`):** Erst wenn die Ausreiseverpflichtung verletzt ist oder die sofortige Ausreise erforderlich ist, ergeht die Rückkehrentscheidung (§ 52 Abs 6).
-* **Gegenstandslos wird sie mit Schutz oder Titel (`gegenstandslos_bei_schutz`).**
+* **Gegenstandslos wird sie mit Schutz oder Titel (`gegenstandslos_bei_schutz`), nicht schon mit einem Aufenthaltsrecht als Antragsteller (`antragsteller_nicht_gegenstandslos`);** dort ruht nur die Durchsetzbarkeit (§ 59 Abs 4 FPG).
+
+## Spannungen
+
+### Rechtssatz zur Gegenstandslosigkeit bei Zulassung zum Asylverfahren stammt aus der Fassung vor dem 12. Juni 2026
+**Art:** Novelle
+
+**Wortlaut:** § 59 Abs 4 FPG: „Die Durchsetzbarkeit einer gegen einen Antragsteller (Art. 3 Z 13 der Verfahrensverordnung) bestehenden, aufrechten und rechtskräftigen Rückkehrentscheidung ist aufgeschoben, solange diesem das Recht auf Verbleib (Art. 10 und 68 der Verfahrensverordnung sowie § 12 AsylG 2005) zukommt.“ (`NOR40278248`); § 60 Abs 3 FPG nennt nur Schutz und Titel nach dem 7. Hauptstück (`NOR40278249`).
+
+**Rechtsprechung:** VwGH Ra 2025/17/0070, 10. März 2026 (ECLI:AT:VWGH:2026:RA2025170070.L01, Stammrechtssatz): „Die Rechtmäßigkeit ihres Aufenthalts (vgl. auch § 31 Abs. 1 Z 4 FrPolG 2005) bewirkte aber - über die Fälle des § 60 Abs. 3 FrPolG 2005 hinaus - die Gegenstandslosigkeit der bekämpften Rückkehrentscheidung sowie der damit im Zusammenhang stehenden Aussprüche.“ Der Rechtssatz knüpft an die Zulassung zum Asylverfahren nach § 13 Abs 1 AsylG 2005 an; diese Bestimmung kennt das geltende AsylG nicht mehr (`ris.py "Asylgesetz 2005" § 13`: nichts gefunden).
+
+**Modell:** Das Modell folgt dem geltenden Wortlaut: `gegenstandslos` kennt nur Schutz und Titel; für den Antragsteller mit Recht auf Verbleib ruht die Durchsetzbarkeit (`antragsteller_nicht_gegenstandslos`, `FPG.Ausreisefrist.beginn`). Ob der VwGH den Rechtssatz auf die neue Rechtslage überträgt, ist offen; eine Entscheidung zur Fassung ab 12. Juni 2026 wurde nicht gefunden.
 
 ## Nicht modelliert
 
@@ -268,16 +279,20 @@ theorem verletzte_ausreise_hebt_auf (s : Sachverhalt) (hv : s.ausreiseverpflicht
 
 /-! ## Gegenstandslosigkeit (§ 60 Abs 3) -/
 
-/-- § 60 Abs 3 und VwGH Ra 2025/17/0070: Die Rückkehrentscheidung wird gegenstandslos mit der Zuerkennung internationalen Schutzes, der Erteilung eines Titels nach dem 7. Hauptstück des AsylG, oder (Rechtsprechung)
-    wenn ein rechtmäßiger Aufenthalt als Asylwerber entsteht. -/
-def gegenstandslos (schutzZuerkannt titelAsylG7 asylwerberRechtmaessig : Bool) : Bool :=
-  schutzZuerkannt || titelAsylG7 || asylwerberRechtmaessig
+/-- § 60 Abs 3: Die Rückkehrentscheidung wird gegenstandslos mit der Zuerkennung internationalen Schutzes oder der Erteilung eines Titels nach dem 7. Hauptstück des AsylG; mehr Fälle kennt der Wortlaut nicht
+    (zum Antragsteller siehe Spannungen). -/
+def gegenstandslos (schutzZuerkannt titelAsylG7 : Bool) : Bool :=
+  schutzZuerkannt || titelAsylG7
 
-/-- Mit der Zuerkennung internationalen Schutzes wird die Rückkehrentscheidung gegenstandslos. -/
-theorem gegenstandslos_bei_schutz (t a : Bool) : gegenstandslos true t a = true := by
+/-- (ausgewiesen: entfaltet die Definition.) Mit der Zuerkennung internationalen Schutzes wird die Rückkehrentscheidung gegenstandslos. -/
+theorem gegenstandslos_bei_schutz (t : Bool) : gegenstandslos true t = true := by
   simp [gegenstandslos]
 
-/-- Anschluss `FPG.Aufenthalt` (Z 4): Das Aufenthaltsrecht nach dem AsylG begründet nach § 31 Abs 1 Z 4 einen rechtmäßigen Aufenthalt, den dritten Fall von `gegenstandslos`. -/
+/-- (ausgewiesen: entfaltet die Definition.) Ohne Schutz und ohne Titel nach dem 7. Hauptstück wird die Rückkehrentscheidung nicht gegenstandslos, auch nicht durch ein Aufenthaltsrecht als Antragsteller;
+    dort ruht nur die Durchsetzbarkeit (§ 59 Abs 4 FPG). -/
+theorem antragsteller_nicht_gegenstandslos : gegenstandslos false false = false := rfl
+
+/-- Anschluss `FPG.Aufenthalt` (Z 4): Das Aufenthaltsrecht nach dem AsylG begründet nach § 31 Abs 1 Z 4 einen rechtmäßigen Aufenthalt; die Rückkehrentscheidung bleibt nach dem Wortlaut bestehen (§ 59 Abs 4 FPG, siehe Spannungen). -/
 theorem asylwerber_rechtmaessig (l : FPG.Aufenthalt.Lage) (h : l.asylAufenthaltsrecht = true) : FPG.Aufenthalt.rechtmaessig l = true := by
   simp [FPG.Aufenthalt.rechtmaessig, h]
 

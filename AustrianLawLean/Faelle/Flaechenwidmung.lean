@@ -7,20 +7,19 @@ import AustrianLawLean.Raumordnung.Mobilisierung
 # Fall: Darf ich auf meinem Grundstück bauen, und was kostet das Warten?
 
 **Fiktiver Fall.** Alle Personen, Gemeinden, Grundstücke und Zahlen sind erfunden; es gibt keinen Bezug zu einem wirklichen Fall.
-Der Fall spielt in einer fiktiven Gemeinde des Salzburger Flachgaus (Tarif 3 nach § 77b Abs 5 Salzburger Raumordnungsgesetz 2009). Stichtag ist der
+Der Fall spielt in einer fiktiven, nicht an die Stadt Salzburg angrenzenden Gemeinde des Salzburger Flachgaus (Tarif 3 nach § 77b Abs 5 Salzburger Raumordnungsgesetz 2009). Stichtag ist der
 9. Dezember 2026. Die Fristen sind nach den Regeln der Module gerechnet (siehe die Dateiköpfe von `Raumordnung.Befristung` und `Raumordnung.Vorbehalt`;
 das Fristende ist eine Lesart).
 
 ## Sachverhalt
 
-**Teil A (Darf ich bauen?).** Anna besitzt ein unbebautes Grundstück mit 1.500 m². Der Flächenwidmungsplan der Gemeinde weist es seit 2009 unbefristet als Bauland aus; es ist weder Aufschließungsgebiet noch Vorbehaltsfläche, und es gibt keine Bausperre. Anna will ein freistehendes Gartenhaus
+**Teil A (Darf ich bauen?).** Anna besitzt ein unbebautes Grundstück mit 1.500 m². Der Flächenwidmungsplan der Gemeinde weist es seit 2015 unbefristet als Bauland aus; es ist weder Aufschließungsgebiet noch Vorbehaltsfläche, und es gibt keine Bausperre. Anna will ein freistehendes Gartenhaus
 mit 10 m² Grundfläche, 2,50 m Höhe und einer längsten Seite von 3 m errichten (zunächst), später eines mit 5 m längster Seite. Fragen:
 
 1. Steht die Widmung dem Vorhaben entgegen, und welches Verfahren verlangt das Baupolizeirecht für das kleinere Gartenhaus? Und für das größere?
 2. Was wäre, wenn das Grundstück als Grünland gewidmet wäre und das Vorhaben nicht zu dieser Widmung passt?
 
-**Teil B (Was kostet das Warten?).** Anna lässt das Grundstück unbebaut. Sie kann für 600 m² einen Eigenbedarf geltend machen (Eingabe: Das Gesetz bestimmt den Eigenbedarf durch Wohnbedürfnisse, die der Fall als gegeben annimmt). Die Fläche ist seit dem 1. Jänner 2018 mehr als fünf Jahre als Bauland ausgewiesen
-(für 2026: 108 Monate, ohne Ausnahmezeiten), und das ganze Jahr 2026 ist unbebaut. Fragen:
+**Teil B (Was kostet das Warten?).** Anna lässt das Grundstück unbebaut. Sie kann für 600 m² einen Eigenbedarf geltend machen (Eingabe: Das Gesetz bestimmt den Eigenbedarf durch Wohnbedürfnisse, die der Fall als gegeben annimmt). Die Fläche ist seit 2015 als Bauland ausgewiesen; die Abgabe zählt erst ab dem 1. Jänner 2018 (für 2026: 108 Monate, ohne Ausnahmezeiten, also mehr als fünf Jahre), und das ganze Jahr 2026 ist unbebaut. Der Abzug des Eigenbedarfs gilt nur in den ersten 15 Jahren der Widmung (§ 77b Abs 4); 2026 liegt die Widmung von 2015 erst elf Jahre zurück, der Abzug ist daher möglich (das Modell prüft die Frist nicht). Fragen:
 
 3. Wie hoch ist der Infrastruktur-Bereitstellungsbeitrag für 2026 mit dem Eigenbedarf, und wie hoch ohne?
 4. Gilt dasselbe für ein befristetes Grundstück?

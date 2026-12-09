@@ -40,11 +40,11 @@ Zu § 4 Abs 1a und § 6 wurde keine Rechtsprechung gefunden (Abfrage zu § 4 erg
 
 * Ein volles Jahr (52 Wochen) gibt das Vollausmaß, nie mehr (`ausmass_hoechstens_vollausmass`), jede weitere Woche nie weniger Urlaub (`ausmass_monoton`); mit weniger als 52 Wochen ist es proportional und kaufmännisch gerundet (`beispiel_ausmass`: 26 Wochen ergeben 15 Werktage, 13 Wochen 8 Werktage, 1 Woche 1 Werktag).
 * Der Schichturlaub steigt in Schritten zu je acht Wochen, bei 52 Wochen sind es sechs Arbeitstage (`schichturlaub_je_acht_wochen`).
-* Der Urlaub nach BUAG verfällt am 31. März des drittfolgenden Jahres, der Urlaub nach UrlG verjährt nach 24 Monaten ab Ende des Urlaubsjahres: Urlaub aus 2026 ist nach UrlG ab 1. Jänner 2029 nach Ablauf von 24 Monaten verjährt (Parameter: 25 Monate vergangen), nach BUAG noch bis 31. März 2029 verbrauchbar (`buag_laenger_als_urlg`).
+* Der Urlaub nach BUAG verfällt am 31. März des drittfolgenden Jahres, der Urlaub nach UrlG verjährt nach 24 Monaten ab Ende des Urlaubsjahres: Urlaub aus 2026 ist nach UrlG ab 1. Jänner 2029 nach Ablauf von 24 Monaten verjährt (im Beispiel der Parameter 25: der 25. Monat nach dem Ende des Urlaubsjahres ist angelaufen, `UrlG.Anspruch.verjaehrt` zählt „mehr als 24“), nach BUAG noch bis 31. März 2029 verbrauchbar (`buag_laenger_als_urlg`).
 
 ## Nicht modelliert
 
-* Die Verlängerung des Verfalls bei Karenz (§ 7 Abs 6 Satz 2), die Verbrauchsvereinbarung (§ 7 Abs 2 bis 4: Einvernehmen, Antritt nach sechs Wochen), Erkrankung im Urlaub (Abs 3), die Aufzeichnungen (Abs 7), § 4a (Verlust bei Zuschlagsrückständen, acht Zuschlagszeiträume), § 4 Abs 3 und 4 (Anrechnung von Zeiten wie Zivildienst für die Bemessung der Urlaubsdauer), § 5 (Beschäftigungszeiten).
+* § 6 Abs 2 (Anwartschaftswoche auch bei anderer Verteilung der Normalarbeitszeit auf weniger oder mehr als fünf Arbeitstage: das Modell zählt Wochen und Arbeitstage als gegeben), die Verlängerung des Verfalls bei Karenz (§ 7 Abs 6 Satz 2), die Verbrauchsvereinbarung (§ 7 Abs 2 bis 4: Einvernehmen, Antritt nach sechs Wochen), Erkrankung im Urlaub (Abs 3), die Aufzeichnungen (Abs 7), § 4a (Verlust bei Zuschlagsrückständen, acht Zuschlagszeiträume), § 4 Abs 3 und 4 (Anrechnung von Zeiten wie Zivildienst für die Bemessung der Urlaubsdauer), § 5 (Beschäftigungszeiten).
 * Der Zusatzurlaub für Schichtarbeit im Einzelnen (Dreischicht und Zweischicht über neun Stunden; welche Betriebe nach § 2 Abs 1a erfasst sind); das Modell nimmt die Wochen Schichtarbeit als gegeben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,7 +134,7 @@ def verfallstag (entstehungsjahr : Nat) : Datum := ⟨entstehungsjahr + 3, 3, 31
 def verfallen (entstehungsjahr : Nat) (verbraucht : Bool) (heute : Nat) : Bool :=
   !verbraucht && decide ((verfallstag entstehungsjahr).toTag < heute)
 
-/-- Befund (§ 7 Abs 6): Wer den Urlaub rechtzeitig verbraucht hat, hat nie einen verfallenen Anspruch. -/
+/-- Befund (§ 7 Abs 6): Wer den Urlaub rechtzeitig verbraucht hat, hat nie einen verfallenen Anspruch. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verbraucht_nie_verfallen (j h : Nat) : verfallen j true h = false := by
   simp [verfallen]
 
@@ -144,7 +144,7 @@ theorem beispiel_verbrauch :
     verfallen 2026 false (tagNr 2029 3 31) = false ∧ verfallen 2026 false (tagNr 2029 4 1) = true ∧ verfallen 2026 true (tagNr 2029 4 1) = false := by
   decide
 
-/-- Befund (Vergleich mit UrlG): Urlaub aus 2026 ist nach dem UrlG mit Ablauf von 24 Monaten ab Ende des Urlaubsjahres verjährt (am 15. Jänner 2029 sind 25 Monate vergangen: verjährt), nach dem BUAG am 15. Jänner 2029 noch nicht verfallen (Verfall erst nach dem 31. März 2029). -/
+/-- Befund (Vergleich mit UrlG): Urlaub aus 2026 ist nach dem UrlG mit Ablauf von 24 Monaten ab Ende des Urlaubsjahres verjährt (am 15. Jänner 2029 ist der 25. Monat nach Ende des Urlaubsjahres angelaufen: verjährt), nach dem BUAG am 15. Jänner 2029 noch nicht verfallen (Verfall erst nach dem 31. März 2029). -/
 theorem buag_laenger_als_urlg :
     UrlG.Anspruch.verjaehrt 25 0 = true ∧ verfallen 2026 false (tagNr 2029 1 15) = false := by
   decide

@@ -37,6 +37,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §31" --gericht Vwgh --text` (die ersten 
   nach § 31 Abs. 1 Z 3 FrPolG 2005 zur Unrechtmäßigkeit ihres Aufenthalts […]“. Das Modell trägt das als `schengenTitel` mit `unerlaubteErwerbstaetigkeit` ein.
 * **VwGH Ra 2022/21/0173 (ECLI:AT:VWGH:2024:RA2022210173.L01):** „Eine gegen den Fremden bestehende rechtskräftige Rückkehrentscheidung wird nicht schon aufgrund seiner Duldung nach § 46a FrPolG 2005
   unwirksam, weil sie gemäß § 31 Abs. 1a Z 3 FrPolG 2005 keinen rechtmäßigen Aufenthalt vermittelt.“ Das Modell: Die Duldung allein ergibt keinen rechtmäßigen Aufenthalt (`geduldet_allein_nicht_rechtmaessig`).
+* **VwGH Ra 2020/22/0256 (ECLI:AT:VWGH:2021:RA2020220256.L01, Stammrechtssatz):** „Eine Anmeldebescheinigung iSd. § 53 NAG 2005 hat nur deklarativen Charakter.“ Das Modell überträgt das als Analogie auf `nagBerechtigt`: Maßgeblich ist, dass das Aufenthaltsrecht nach dem NAG besteht, nicht dass eine Bescheinigung vorliegt; der Rechtssatz sagt das für § 31 FPG nicht ausdrücklich (Lesart).
 
 ## Modellannahmen (Lesart)
 

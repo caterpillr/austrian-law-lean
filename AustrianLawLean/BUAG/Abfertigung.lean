@@ -69,7 +69,7 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 
 * § 13a Abs 1a (Alterspension nach Überbrückungsgeld), Abs 5 (Teilzeit nach MSchG oder VKG), Abs 3 im Einzelnen (Karenz nach VKG: nur als Parameter); die Fristen des Austritts nach Abs 2 (Schutzfrist, acht Wochen, drei Monate vor Ende der Karenz) sind in `Austritt` nur als Ergebnis (fristgerecht oder nicht) abgebildet.
 * § 13b Abs 3 (zeitgerechte Wiederaufnahme: nur als Fallgruppe in `Wiedereinstellung`), Abs 4 (Beschäftigungszeiten bei anderen Arbeitgebern in Unterbrechungen), Abs 5 (Meldung), Abs 6 (Konzern), Abs 7 (Personalbereitstellung, Mischbetriebe), Abs 8 (Refundierung an den Arbeitgeber, Bemessung).
-* § 13c Abs 1 (Anrechnung der nachfolgenden Zeiten, acht Zuschlagszeiträume), Abs 3 (Kalenderwoche als Beschäftigungswoche), Abs 7.
+* § 13c Abs 1 (Anrechnung der nachfolgenden Zeiten, acht Zuschlagszeiträume), Abs 3 (Kalenderwoche als Beschäftigungswoche), Abs 6 Satz 2 bis 4 (nach der Lehrzeit muss die Wartezeit des § 13b erfüllt werden, Vorzeiten beim selben Arbeitgeber, § 13e Abs 2 sinngemäß), Abs 7.
 * § 13d Abs 2 Satz 2 und 3 (überwiegende Einstufung, Lohnerhöhung, vereinbarter Stundenlohn), Abs 3, 3a und 3b (Stundenzahl bei Teilzeit, Teilpension), Abs 4 Satz 2 und 3 (kollektivvertragliche Regelung der Sonderzahlungen).
 * § 13e Abs 3 (Insolvenz des Arbeitgebers), § 13g Satz 2 und 3 (Verlust der Zeiten nach dem Verfall), § 13f (Zahlung), die Verwaltung der Auszahlung durch die Kasse.
 
@@ -211,11 +211,11 @@ def wartezeit (w : Wartelage) : Wartezeit :=
   else if 92 ≤ w.wochenImZeitraum && decide (w.laengsteUnterbrechung ≤ 22) && (w.arbeitsverhaeltnisAmEnde || ausnahmeAbsatz2 w.gekuendigtInLetzten22) then .durchZ2
   else .nichtErfuellt
 
-/-- Befund (§ 13b Abs 1): 156 ununterbrochene Wochen genügen; 155 nicht. -/
+/-- Befund (§ 13b Abs 1): 156 ununterbrochene Wochen genügen (155 zeigt `beispiele_wartezeit`, dort nur zusammen mit den übrigen Voraussetzungen von Z 2). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem wartezeit_z1 (w : Wartelage) (h : 156 ≤ w.ununterbrochenWochen) : wartezeit w = .durchZ1 := by
   simp [wartezeit, h]
 
-/-- Befund (§ 13b Abs 1 Z 2): Eine Unterbrechung über 22 Wochen schadet Z 2 (bei weniger als 156 ununterbrochenen Wochen). -/
+/-- Befund (§ 13b Abs 1 Z 2): Eine Unterbrechung über 22 Wochen schadet Z 2 (bei weniger als 156 ununterbrochenen Wochen). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem lange_unterbrechung_schadet (w : Wartelage) (h1 : w.ununterbrochenWochen < 156) (h2 : 22 < w.laengsteUnterbrechung) :
     wartezeit w = .nichtErfuellt := by
   unfold wartezeit
@@ -295,7 +295,7 @@ theorem beendigung_beispiele :
     beruecksichtigt ⟨.andere, false, false⟩ [] = true := by
   decide
 
-/-- Befund (§ 13c Abs 4): Bei einer Auflösung, die keine der vier schädlichen Arten ist, zählen die Zeiten immer. -/
+/-- Befund (§ 13c Abs 4): Bei einer Auflösung, die keine der vier schädlichen Arten ist, zählen die Zeiten immer. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem andere_immer_beruecksichtigt (b : Beendigungsfall) (as : List Anlass) (h : b.art = .andere) : beruecksichtigt b as = true := by
   simp [beruecksichtigt, schaedlich, h]
 
@@ -406,7 +406,7 @@ theorem eltern_hoechstens_drei_monatsentgelte (g : Geschlecht) (k : Bool) (a : A
     exact Nat.min_le_right _ _
   · cases h
 
-/-- Befund (§ 13a Abs 4): Ein Vater, der erst nach Aufhebung des gemeinsamen Haushalts austritt, hat keinen Anspruch. -/
+/-- Befund (§ 13a Abs 4): Ein Vater, der erst nach Aufhebung des gemeinsamen Haushalts austritt, hat keinen Anspruch. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem vater_nach_haushaltsaufloesung_nichts (k : Bool) (w me : Nat) : elternAbfertigung .mann k .nachHaushaltsaufloesung w me = .keiner := by
   simp [elternAbfertigung]
 
@@ -432,10 +432,10 @@ def schwelle (wochen : Nat) : Nat :=
   else if 156 ≤ wochen then 156
   else 0
 
-/-- § 13e Abs 2: Die Überhangszeiten, die über die für den abgegoltenen Anspruch erforderlichen Wochen hinausgehen. -/
+/-- § 13e Abs 2: Die Überhangszeiten, die über die für den abgegoltenen Anspruch erforderlichen Wochen hinausgehen. Gedacht für einen abgegoltenen Anspruch, also `156 ≤ wochen`; darunter gab es keinen Anspruch und § 13e greift nicht (das Ergebnis `wochen` ist dort bedeutungslos). -/
 def ueberhang (wochen : Nat) : Nat := wochen - schwelle wochen
 
-/-- § 13e Abs 1 und 2: Die für einen neuen Anspruch anrechenbaren Wochen nach Auszahlung eines Anspruchs aus `alt` Wochen, wenn danach `neu` Wochen zurückgelegt wurden: nur `neu` (die abgegoltenen Zeiten dürfen nicht mehr zugerechnet werden), mit dem Überhang nur, wenn sich der neue Anspruch auf mindestens 260 neuen Wochen gründet. -/
+/-- § 13e Abs 1 und 2: Die für einen neuen Anspruch anrechenbaren Wochen nach Auszahlung eines Anspruchs aus `alt` Wochen, wenn danach `neu` Wochen zurückgelegt wurden: nur `neu` (die abgegoltenen Zeiten dürfen nicht mehr zugerechnet werden), mit dem Überhang nur, wenn sich der neue Anspruch auf mindestens 260 neuen Wochen gründet. Nur für `156 ≤ alt` gedacht (ein abgegoltener Anspruch); wurde nichts abgegolten, gilt § 13e nicht und alle Wochen zählen. -/
 def neueWochen (alt neu : Nat) : Nat := if 260 ≤ neu then ueberhang alt + neu else neu
 
 /-- Befund (§ 13e Abs 2): Der Überhang ist höchstens die Zahl der Wochen. -/
@@ -443,18 +443,18 @@ theorem ueberhang_le (w : Nat) : ueberhang w ≤ w := by
   unfold ueberhang
   omega
 
-/-- Befund (§ 13e Abs 1): Unter 260 neuen Wochen zählt kein Überhang. -/
-theorem neue_wochen_ohne_260 (alt neu : Nat) (h : neu < 260) : neueWochen alt neu = neu := by
+/-- Befund (§ 13e Abs 1): Nach Abgeltung eines Anspruchs (`156 ≤ alt`) zählt unter 260 neuen Wochen kein Überhang. -/
+theorem neue_wochen_ohne_260 (alt neu : Nat) (_hab : 156 ≤ alt) (h : neu < 260) : neueWochen alt neu = neu := by
   unfold neueWochen
   have : ¬ 260 ≤ neu := by omega
   simp [this]
 
-/-- Befund (§ 13e Abs 2): Ab 260 neuen Wochen zählt der Überhang dazu. -/
-theorem neue_wochen_mit_260 (alt neu : Nat) (h : 260 ≤ neu) : neueWochen alt neu = ueberhang alt + neu := by
+/-- Befund (§ 13e Abs 2): Nach Abgeltung eines Anspruchs (`156 ≤ alt`) zählt ab 260 neuen Wochen der Überhang dazu. -/
+theorem neue_wochen_mit_260 (alt neu : Nat) (_hab : 156 ≤ alt) (h : 260 ≤ neu) : neueWochen alt neu = ueberhang alt + neu := by
   simp [neueWochen, h]
 
-/-- Beispiel (§ 13e Abs 2): Ausgezahlt nach 800 Wochen (Stufe 780): Überhang 20 Wochen; nach 259 neuen Wochen zählen 259, nach 260 neuen Wochen 280. -/
-theorem beispiel_ueberhang : ueberhang 800 = 20 ∧ neueWochen 800 259 = 259 ∧ neueWochen 800 260 = 280 ∧ ueberhang 155 = 155 := by
+/-- Beispiel (§ 13e Abs 2): Ausgezahlt nach 800 Wochen (Stufe 780): Überhang 20 Wochen; nach 259 neuen Wochen zählen 259, nach 260 neuen Wochen 280; bei genau 156 abgegoltenen Wochen gibt es keinen Überhang. -/
+theorem beispiel_ueberhang : ueberhang 800 = 20 ∧ neueWochen 800 259 = 259 ∧ neueWochen 800 260 = 280 ∧ ueberhang 156 = 0 := by
   decide
 
 /-! ## Fristen: § 13c Abs 8 und § 13g -/
@@ -481,12 +481,12 @@ theorem feiertag_nie_frueher (k : Kalender) (b : Datum) (j : Nat) : fristendeWor
   unfold fristendeMitFeiertag
   exact AustrianLawLean.ABGB.VerjaehrungHemmung.endeMitFeiertag_nie_frueher k _
 
-/-- Befund (§ 13g): Wer innerhalb der Frist wieder in einem BUAG-Arbeitsverhältnis steht, verliert den Anspruch nicht. -/
+/-- Befund (§ 13g): Wer innerhalb der Frist wieder in einem BUAG-Arbeitsverhältnis steht, verliert den Anspruch nicht. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem neue_beschaeftigung_verhindert_verfall (k : Kalender) (f : Datum) (t heute : Tag) (h : t ≤ fristendeMitFeiertag k f 3) :
     abfertigungVerfallen k f (some t) heute = false := by
   simp [abfertigungVerfallen, h]
 
-/-- Befund (§ 13g): Innerhalb der Frist ist der Anspruch nie verfallen. -/
+/-- Befund (§ 13g): Innerhalb der Frist ist der Anspruch nie verfallen. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem innerhalb_frist_nicht_verfallen (k : Kalender) (f : Datum) (n : Option Tag) (heute : Tag) (h : heute ≤ fristendeMitFeiertag k f 3) :
     abfertigungVerfallen k f n heute = false := by
   have : ¬ fristendeMitFeiertag k f 3 < heute := Nat.not_lt.mpr h
@@ -529,7 +529,7 @@ def pruefe (l : Lage) (w : Wartelage) (b : Beendigungsfall) (wochen : Nat) : Erg
   else if !beruecksichtigt b (anlaesse l) then .keinAnspruch .beendigungsart
   else .anspruch (monatsentgelte wochen) (anlaesse l)
 
-/-- Befund (§ 13a Abs 1): Ohne Anlass kein Anspruch. -/
+/-- Befund (§ 13a Abs 1): Ohne Anlass kein Anspruch. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ohne_anlass_kein_anspruch (l : Lage) (w : Wartelage) (b : Beendigungsfall) (n : Nat) (h : anlaesse l = []) :
     pruefe l w b n = .keinAnspruch .keinAnlass := by
   simp [pruefe, h]

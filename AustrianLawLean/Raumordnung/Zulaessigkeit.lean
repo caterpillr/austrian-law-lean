@@ -43,10 +43,12 @@ Zitate (Wortlaut RIS):
 
 * **Außer in Wien steht die Widmung der Baubewilligung unmittelbar entgegen (`widerspruch_gruenland_wohnhaus`, `widerspruch_nie_verfahren`):** Passt das Vorhaben nicht zur Widmung (ein Wohnhaus auf Grünland), ist der Antrag in Niederösterreich, Oberösterreich, Salzburg, Steiermark, Tirol, Kärnten und im Burgenland nach dem Wortlaut zu prüfen und abzuweisen beziehungsweise zu versagen; Vorarlberg verbietet in § 22 Abs 1 Raumplanungsgesetz einen widersprechenden Bescheid. Das Modell gibt dann kein Verfahren der Bauordnung mehr aus.
 * **Wien: Der Flächenwidmungsplan wirkt nicht unmittelbar (`wien_nie_verfahren`).** Die Bauordnung für Wien sagt, die Flächenwidmungspläne begründeten „unmittelbar weder Rechte noch Verpflichtungen“; für das Bauvorhaben maßgebend ist der Bebauungsplan (§ 10 Abs 2). Das Modell antwortet für Wien `Pruefung.nichtUnmittelbar` und gibt keine Zulässigkeit aus.
-* **Aufschließungsgebiet, Vorbehaltsfläche, Bausperre: Nur wenige Länder sind gelesen (`aufschliessung_noe_sbg`, `bausperre_nur_noe`):** Eine nicht freigegebene Aufschließungszone steht der Baubewilligung in Niederösterreich (§ 20 Abs 1 Z 1 NÖ BO) und Salzburg (§ 37 Abs 5 ROG) entgegen, ein Vorhaben gegen den Vorbehaltszweck in Niederösterreich und Tirol (§ 52 Abs 2), die Bausperre in Niederösterreich (§ 20 Abs 1 Z 3). In den übrigen Ländern ist die Wirkung nicht gelesen: Das Modell antwortet `Pruefung.nichtModelliert`, nicht „zulässig“ (`kennzeichnung_ohne_wirkung_nie_zulaessig`).
+* **Aufschließungsgebiet, Vorbehaltsfläche, Bausperre: Nur wenige Länder sind gelesen (`aufschliessung_noe_sbg`, `bausperre_nur_noe`):** Eine nicht freigegebene Aufschließungszone steht der Baubewilligung in Niederösterreich (§ 20 Abs 1 Z 1 NÖ BO) und Salzburg (§ 37 Abs 5 ROG) entgegen, ein Vorhaben gegen den Vorbehaltszweck in Tirol (§ 52 Abs 2) und, nach einer Lesart des Wortlauts „Erklärung zur Vorbehaltsfläche“, in Niederösterreich (§ 20 Abs 1 Z 1), die Bausperre in Niederösterreich (§ 20 Abs 1 Z 3). In den übrigen Ländern ist die Wirkung für das Modell nicht gelesen: Das Modell antwortet `Pruefung.nichtModelliert`, nicht „zulässig“ (`kennzeichnung_ohne_wirkung_nie_zulaessig`). In Vorarlberg bedürfen Vorhaben, die der Vorbehaltsfläche widersprechen, der Genehmigung des Gemeindevorstands (§ 20 Abs 3 Raumplanungsgesetz, im Modell nicht abgebildet, daher `nichtModelliert`); in Salzburg bedürfen Veränderungen von Vorbehaltsflächen der Bewilligung der Gemeinde (§ 41 Abs 3 ROG 2009).
 * **Auch bei bestandener Widmungsprüfung ist noch nichts bewilligt (`antwort_verfahren_nur_ohne_widerspruch`):** Die Antwort `Antwort.verfahren` heißt nur: Die Widmung steht nach diesem Modell nicht entgegen; ob die Bauordnung eine Bewilligung, Anzeige oder Mitteilung verlangt, sagt `Bauordnung.verfahren`, und die übrigen Voraussetzungen (Bebauungsplan, Abstände, Bauplatz, Nachbarn) prüft das Modell nicht.
 
-**Annahmen:** (1) Ob das Vorhaben zur Widmungsart passt (`Sachverhalt.vorhabenPasst`), ist ein unbestimmter Rechtsbegriff und Eingabe (Tirol § 35 Abs 4: nach Art, Verwendungszweck und Verkehrsauswirkungen), ebenso ob ein Aufschließungsgebiet freigegeben, ob die Fläche Vorbehaltsfläche und ob eine Bausperre verordnet ist. (2) Die Widmungsart des Grundstücks wird für `Bauordnung.verfahren` in `Lage.widmung` übernommen (`zuWidmung`: Bauland, Grünland; sonst `Widmung.sonstige`). (3) Der „Weg“ (`weg`) beschreibt nur, wo der Wortlaut den Widerspruch zum Plan behandelt; er ändert das Ergebnis nicht. Die Ausnahmen (Salzburg §§ 40 Abs 4, 46, 47 ROG, Tirol § 1 Abs 3 lit. d TBO, Wien Abweichungen) sind nicht modelliert.
+* **Ist die Widmungsart im Land nicht genannt, antwortet das Modell offen, nicht mit einem Verbot (`widmung_unbekannt_offen`):** `Plan.arten` listet nur die Hauptwidmungen des Wortlauts; Unterarten wie die Salzburger Sonderfläche (Kategorie des Baulandes, § 30 ROG 2009) kennt das Modell nicht als eigene Art.
+
+**Annahmen:** (1) Ob das Vorhaben zur Widmungsart passt (`Sachverhalt.vorhabenPasst`), ist ein unbestimmter Rechtsbegriff und Eingabe (Tirol § 35 Abs 4: nach Art, Verwendungszweck und Verkehrsauswirkungen), ebenso ob ein Aufschließungsgebiet freigegeben, ob die Fläche Vorbehaltsfläche und ob eine Bausperre verordnet ist. Ein Wohnhaus „passt“ nicht zum Grünland, außer es dient einem land- oder forstwirtschaftlichen Betrieb (Oberösterreich § 30 Abs 5 Oö. ROG 1994, `LOO40021975`: „Im Grünland dürfen nur Bauwerke und Anlagen errichtet werden, die nötig sind, um dieses bestimmungsgemäß zu nutzen.“). (2) Die Widmungsart des Grundstücks wird für `Bauordnung.verfahren` in `Lage.widmung` übernommen (`zuWidmung`: Bauland, Grünland; sonst `Widmung.sonstige`). (3) Der „Weg“ (`weg`) beschreibt nur, wo der Wortlaut den Widerspruch zum Plan behandelt; er ändert das Ergebnis nicht. Die Ausnahmen (Salzburg §§ 40 Abs 4, 46, 47 ROG, Tirol § 1 Abs 3 lit. d TBO, Wien Abweichungen) sind nicht modelliert.
 
 ## Nicht modelliert
 
@@ -67,11 +69,11 @@ structure Sachverhalt where
   art : Art
   /-- Das Vorhaben passt zur Widmungsart (unbestimmter Rechtsbegriff, Eingabe). -/
   vorhabenPasst : Bool
-  /-- Das Grundstück liegt in einem Aufschließungsgebiet oder einer Aufschließungszone, die nicht freigegeben ist. -/
+  /-- Das Grundstück liegt in einem Aufschließungsgebiet oder einer Aufschließungszone, die nicht freigegeben ist. In Niederösterreich steht die Zone nur entgegen, „sofern das Vorhaben nicht der Erfüllung einer Freigabebedingung dient“ (§ 20 Abs 1 Z 1 NÖ BO): Dient das Vorhaben der Freigabebedingung, ist hier `false` einzusetzen (Eingabe). -/
   aufschliessungNichtFreigegeben : Bool
   /-- Das Grundstück ist als Vorbehaltsfläche gewidmet beziehungsweise gekennzeichnet. -/
   vorbehaltsflaeche : Bool
-  /-- Das Vorhaben dient dem Vorbehaltszweck. -/
+  /-- Das Vorhaben dient dem Vorbehaltszweck (Eingabe). In Niederösterreich sagt § 20 Abs 1 Z 1 NÖ BO nur „seine Erklärung zur Vorbehaltsfläche“; dass ein Vorhaben im Sinn des Vorbehaltszwecks nicht entgegensteht, ist Lesart (nach § 22 Abs 1, 3 NÖ ROG 2014). -/
   dientVorbehaltszweck : Bool
   /-- Für das Gebiet gilt eine Bausperre. -/
   bausperre : Bool
@@ -83,7 +85,7 @@ inductive Pruefung
   | keinWiderspruch
   /-- Das Vorhaben widerspricht der Widmungsart (Antrag abzuweisen beziehungsweise Bewilligung zu versagen). -/
   | widerspruch
-  /-- Das Land kennt die Widmungsart nicht (zum Beispiel Bauerwartungsfläche außerhalb Vorarlbergs). -/
+  /-- Das Land nennt die Widmungsart im gelesenen Wortlaut nicht (zum Beispiel Bauerwartungsfläche außerhalb Vorarlbergs, Sondergebiet in Salzburg, wo die Sonderfläche eine Kategorie des Baulandes ist): das Modell weiß es nicht (`Antwort.offen`), es verbietet nichts. -/
   | widmungUnbekannt
   /-- Das Grundstück liegt in einem nicht freigegebenen Aufschließungsgebiet. -/
   | aufschliessungsgebiet
@@ -99,7 +101,7 @@ inductive Pruefung
 
 /-- Wo der Wortlaut des Landes den Widerspruch zum Flächenwidmungsplan behandelt. -/
 inductive Weg
-  /-- Abweisung ohne weiteres Verfahren, wenn schon aus dem Antrag ersichtlich (Oberösterreich § 30 Abs 6, Tirol § 34 Abs 3). -/
+  /-- Abweisung, wenn der Widerspruch schon aus dem Antrag ersichtlich ist: Oberösterreich § 30 Abs 6 „ohne Durchführung einer Bauverhandlung“, Tirol § 34 Abs 3 „ohne weiteres Verfahren“. -/
   | abweisungOhneVerfahren
   /-- Bewilligung zu versagen (Salzburg § 9 Abs 1 Baupolizeigesetz, § 45 Abs 1 ROG). -/
   | versagung
@@ -128,7 +130,7 @@ def weg : Bundesland → Weg
 /-- Länder, in denen eine nicht freigegebene Aufschließungszone der Baubewilligung entgegensteht (Niederösterreich § 20 Abs 1 Z 1 NÖ BO, Salzburg § 37 Abs 5 ROG). -/
 def aufschliessungSperrtIn : List Bundesland := [.niederoesterreich, .salzburg]
 
-/-- Länder, in denen ein Vorhaben gegen den Vorbehaltszweck der Baubewilligung entgegensteht (Niederösterreich § 20 Abs 1 Z 1 NÖ BO, Tirol § 52 Abs 2 TROG). -/
+/-- Länder, in denen ein Vorhaben gegen den Vorbehaltszweck der Baubewilligung entgegensteht (Tirol § 52 Abs 2 TROG nach dem Wortlaut; Niederösterreich § 20 Abs 1 Z 1 NÖ BO: Wortlaut „Erklärung zur Vorbehaltsfläche“, die Beschränkung auf Vorhaben gegen den Vorbehaltszweck ist Lesart). -/
 def vorbehaltSperrtIn : List Bundesland := [.niederoesterreich, .tirol]
 
 /-- Länder, in denen eine Bausperre der Baubewilligung entgegensteht (Niederösterreich § 20 Abs 1 Z 3 NÖ BO). -/
@@ -157,7 +159,7 @@ def zuWidmung : Art → Widmung
 inductive Antwort
   /-- Die Widmung (oder ihre Kennzeichnung) verbietet das Vorhaben. -/
   | verboten (grund : Pruefung)
-  /-- Das Modell weiß es nicht (Wien: nur Bebauungsplan; oder Kennzeichnung nicht gelesen). -/
+  /-- Das Modell weiß es nicht (Wien: nur Bebauungsplan; Kennzeichnung nicht gelesen; Widmungsart im Wortlaut des Landes nicht genannt). -/
   | offen (grund : Pruefung)
   /-- Die Widmung steht nicht entgegen; die Bauordnung verlangt dieses Verfahren. -/
   | verfahren (v : Verfahren)
@@ -174,6 +176,7 @@ def antwort (land : Bundesland) (s : Sachverhalt) (v : Vorhaben) (l : Lage) : An
      | none => .verfahrenUnbekannt)
   | .nichtUnmittelbar => .offen .nichtUnmittelbar
   | .nichtModelliert => .offen .nichtModelliert
+  | .widmungUnbekannt => .offen .widmungUnbekannt
   | p => .verboten p
 
 /-- Befund: Ein Verfahren der Bauordnung wird nur ausgegeben, wenn die Widmung nach dem Modell nicht entgegensteht. -/
@@ -194,7 +197,7 @@ theorem widerspruch_nie_verfahren (land : Bundesland) (s : Sachverhalt) (v : Vor
     antwort land s v l = .verboten .widerspruch := by
   simp [antwort, pruefe, hw, hk, hp]
 
-/-- Befund: Die Antwort `verboten` kommt nur zustande, wenn die Prüfung die Widmung, die Aufschließung, den Vorbehalt oder die Bausperre als Grund nennt (nie `keinWiderspruch`). -/
+/-- Befund: Die Antwort `verboten` kommt nur zustande, wenn die Prüfung den Widerspruch zur Widmung, die Aufschließung, den Vorbehalt oder die Bausperre als Grund nennt (nie `keinWiderspruch`, nie eine nicht gelesene Wirkung). -/
 theorem verboten_nie_keinWiderspruch (land : Bundesland) (s : Sachverhalt) (v : Vorhaben) (l : Lage)
     (g : Pruefung) (h : antwort land s v l = .verboten g) : g ≠ .keinWiderspruch := by
   unfold antwort at h
@@ -203,6 +206,12 @@ theorem verboten_nie_keinWiderspruch (land : Bundesland) (s : Sachverhalt) (v : 
     | (split at h <;> cases h)
     | (injection h with h1; subst h1; decide)
     | (cases h)
+
+/-- Befund: Nennt der Wortlaut des Landes die Widmungsart nicht (`kennt land s.art = false`), ist die Antwort außer in Wien `offen`, nie ein Verbot und nie ein Verfahren. -/
+theorem widmung_unbekannt_offen (land : Bundesland) (s : Sachverhalt) (v : Vorhaben) (l : Lage)
+    (hw : land ≠ .wien) (hk : kennt land s.art = false) :
+    antwort land s v l = .offen .widmungUnbekannt := by
+  simp [antwort, pruefe, hw, hk]
 
 /-- Befund: Eine Kennzeichnung, deren Wirkung das Modell nicht gelesen hat, führt nie zu „zulässig“: Ein nicht freigegebenes Aufschließungsgebiet ergibt in den Ländern außerhalb von Niederösterreich und Salzburg (und ohne Widerspruch zur Widmungsart) `Pruefung.nichtModelliert`. -/
 theorem kennzeichnung_ohne_wirkung_nie_zulaessig (land : Bundesland) (s : Sachverhalt)
@@ -233,13 +242,13 @@ def wohnhausAufGruenland : Sachverhalt := ⟨.gruenland, false, false, false, fa
 /-- Ein Wohnhaus im Bauland (Widmung passt), ohne weitere Kennzeichnung. -/
 def wohnhausImBauland : Sachverhalt := ⟨.bauland, true, false, false, false, false⟩
 
-/-- Befund: Ein Wohnhaus, das zur Grünlandwidmung nicht passt, ist in jedem Land außer Wien verboten; in Wien antwortet das Modell nicht. -/
+/-- Befund: Ein Wohnhaus, das zur Grünlandwidmung nicht passt (Annahme `vorhabenPasst = false`: kein Wohnhaus eines land- oder forstwirtschaftlichen Betriebs), ist in jedem Land außer Wien verboten; in Wien antwortet das Modell nicht. -/
 theorem widerspruch_gruenland_wohnhaus (land : Bundesland) (v : Vorhaben) (l : Lage) :
     antwort land wohnhausAufGruenland v l =
       (if land = .wien then .offen .nichtUnmittelbar else .verboten .widerspruch) := by
   cases land <;> simp [antwort, pruefe, wohnhausAufGruenland, kennt, Plan.arten]
 
-/-- Beispiele (Nicht-Leerheit): Jeder Ausgang von `Antwort` wird erreicht. Das Gartenhaus mit 10 m² im Bauland ist in Salzburg frei (`Verfahren.frei`), in Vorarlberg anzeigepflichtig; das Wohnhaus auf Grünland ist in Salzburg verboten, in Wien offen; im nicht freigegebenen Aufschließungsgebiet in Niederösterreich verboten, in Kärnten offen; eine Bauerwartungsfläche gibt es in Salzburg nicht. -/
+/-- Beispiele (Nicht-Leerheit): Jeder Ausgang von `Antwort` wird erreicht. Das Gartenhaus mit 10 m² im Bauland ist in Salzburg frei (`Verfahren.frei`), in Vorarlberg anzeigepflichtig; das Wohnhaus auf Grünland ist in Salzburg verboten, in Wien offen; im nicht freigegebenen Aufschließungsgebiet in Niederösterreich verboten, in Kärnten offen; eine Bauerwartungsfläche nennt Salzburg nicht: offen. -/
 example :
     antwort .salzburg wohnhausImBauland (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten =
       .verfahren .frei ∧
@@ -254,7 +263,7 @@ example :
     antwort .kaernten ⟨.bauland, true, true, false, false, false⟩
       (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .offen .nichtModelliert ∧
     antwort .salzburg ⟨.bauerwartung, true, false, false, false, false⟩
-      (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .verboten .widmungUnbekannt ∧
+      (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .offen .widmungUnbekannt ∧
     antwort .tirol ⟨.bauland, true, false, true, false, false⟩
       (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .verboten .vorbehaltsflaeche ∧
     antwort .niederoesterreich ⟨.bauland, true, false, false, false, true⟩

@@ -18,10 +18,9 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Bauen
 /-! ## Widmung und Bauen -/
 
 open AustrianLawLean.Raumordnung.Zulaessigkeit in
-/-- **Frage:** Mein Grundstück in Oberösterreich ist als Grünland gewidmet. Darf ich dort ein Wohnhaus errichten?
-    **Antwort:** Nein, die Widmung Grünland passt nicht zu einem Wohnhaus; das Modell antwortet mit Verbot
-    (`Pruefung.widerspruch`), nicht mit einem Bewilligungsverfahren. In Oberösterreich ist ein Antrag, der schon dem Inhalt nach
-    der Widmung widerspricht, ohne weiteres Verfahren abzuweisen (§ 30 Abs 6 Oö. Bauordnung 1994, siehe Dateikopf `Raumordnung.Zulaessigkeit`). Der Weg zum Bauland
+/-- **Frage:** Mein Grundstück in Oberösterreich ist als Grünland gewidmet. Darf ich dort ein Wohnhaus errichten (das nicht zu einem land- oder forstwirtschaftlichen Betrieb gehört)?
+    **Antwort:** Nein, die Widmung Grünland passt nicht zu einem solchen Wohnhaus (im Grünland dürfen nur Bauwerke errichtet werden, die nötig sind, es bestimmungsgemäß zu nutzen, § 30 Abs 5 Oö. ROG 1994); das Modell antwortet mit Verbot
+    (`Pruefung.widerspruch`), nicht mit einem Bewilligungsverfahren. In Oberösterreich ist ein Antrag, bei dem sich schon aus dem Antrag oder dem Bauplan der Widerspruch zum Flächenwidmungsplan ergibt, ohne Durchführung einer Bauverhandlung abzuweisen (§ 30 Abs 6 Oö. Bauordnung 1994, siehe Dateikopf `Raumordnung.Zulaessigkeit`). Der Weg zum Bauland
     führt über eine Änderung des Flächenwidmungsplanes durch die Gemeinde, nicht über den Bauantrag. -/
 theorem frage_gruenland_wohnhaus :
     antwort .oberoesterreich wohnhausAufGruenland (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten =
@@ -55,7 +54,7 @@ theorem frage_tirol_schweigen :
 /-! ## Abgaben für unbebautes Bauland -/
 
 open AustrianLawLean.Raumordnung.Mobilisierung in
-/-- **Frage:** Mein unbebautes Baulandgrundstück in einer Gemeinde des Salzburger Flachgaus hat 480 m² und ist seit zehn Jahren (120 Monaten) als Bauland gewidmet, nicht befristet.
+/-- **Frage:** Mein unbebautes Baulandgrundstück in einer sonstigen Gemeinde des Salzburger Flachgaus (Tarif 3) hat 480 m² und ist seit zehn Jahren (120 Monaten) als Bauland gewidmet, nicht befristet.
     Muss ich für 2026 den Infrastruktur-Bereitstellungsbeitrag zahlen? **Antwort:** Nein, bis 500 m² (nach Abzug eines Eigenbedarfs) fällt in Salzburg keine Abgabe an (§ 77b Abs 5 Salzburger Raumordnungsgesetz 2009).
     Bei 501 m² im Tarif 3 wären es 1.120 Euro im Jahr (112.000 Cent): Die Stufe ab 501 m² ist der erste Betrag der Tabelle. -/
 theorem frage_sbg_480_m2 :

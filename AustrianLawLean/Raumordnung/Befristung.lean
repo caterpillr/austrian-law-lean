@@ -38,11 +38,11 @@ Zitate (Wortlaut RIS):
 ## Befunde
 
 * **Die Länder liegen weit auseinander (`hoechstdauer_noe_sbg`, `dauer_zulaessig_beispiele`):** Niederösterreich lässt eine Befristung bis zu sieben Jahren zu, Vorarlberg verlangt sieben, Salzburg zehn, das Burgenland fünf bis zehn, die Steiermark fünf, Kärnten mindestens zehn. Mit der Verlängerung kann Salzburg bis fünfzehn Jahre erreichen (10 + 5), Niederösterreich bis zehn (7 + 3).
-* **Nur Salzburg verpflichtet die Gemeinde zur Befristung (`pflicht_muss_nur_salzburg`):** In Niederösterreich, Vorarlberg, dem Burgenland und der Steiermark genügt eine privatwirtschaftliche Maßnahme (Vertrag) statt der Befristung (Pflicht `alternativ`); in Kärnten und Wien darf die Gemeinde befristen (`kann`). Salzburgs Pflicht gilt ohne Kennzeichnung als Aufschließungsgebiet (§ 29 Abs 2).
-* **Die Folge des Fristablaufs ist verschieden (`folge_tabelle`):** In Niederösterreich und Salzburg tritt die Folgewidmung kraft Plan ein; im Burgenland muss die Gemeinde binnen eines Jahres umwidmen (sofern das den Zielen des Gesetzes nicht widerspricht); in Kärnten darf sie neu widmen; in der Steiermark gibt es nach der Festlegung entweder die Raumordnungsabgabe (siehe `Raumordnung.Mobilisierung`) oder die entschädigungslose Rückwidmung in Freiland; Vorarlberg legt die Befristung zunächst nur ersichtlich fest und nennt als Folgewidmung die Bauerwartungsfläche.
-* **Eine rechtzeitig begonnene Bebauung beendet die Befristung folgenlos (`stand_bebaut_rechtzeitig`);** eine Verlängerung gibt es nur in Niederösterreich (höchstens drei Jahre) und Salzburg (bis zu fünf), und der Antrag muss bis sechs Monate vor Fristende gestellt werden (`verlaengerung_nie_ueber_hoechstmass`, `verlaengerung_beispiele`).
+* **Nur Salzburg verpflichtet die Gemeinde zur Befristung, ohne dass ein Vertrag sie ersetzen kann (`pflicht_muss_nur_salzburg`):** In Niederösterreich, dem Burgenland und der Steiermark genügt eine privatwirtschaftliche Maßnahme (Vertrag) statt der Befristung, in Vorarlberg entfällt die Pflicht, wenn eine Vereinbarung nach § 38a Abs 2 lit. a besteht (Pflicht `alternativ`; Vorarlberg: sonst zwingend, wenn die Fläche geeignet ist); in Kärnten und Wien darf die Gemeinde befristen (`kann`). Salzburgs Pflicht gilt ohne Kennzeichnung als Aufschließungsgebiet (§ 29 Abs 2).
+* **Die Folge des Fristablaufs ist verschieden (`folge_tabelle`):** In Niederösterreich und Salzburg tritt die Folgewidmung kraft Plan ein; im Burgenland muss die Gemeinde binnen eines Jahres umwidmen (sofern das den Zielen des Gesetzes nicht widerspricht); in Kärnten darf sie neu widmen; in der Steiermark gibt es nach der Festlegung entweder die Raumordnungsabgabe (siehe `Raumordnung.Mobilisierung`) oder die entschädigungslose Rückwidmung in Freiland; Vorarlberg legt die Befristung zunächst nur ersichtlich fest, die Folgewidmung ist nach dem Wortlaut nicht näher bestimmt; die Bauerwartungsfläche darf nur als Folgewidmung festgelegt werden (§ 17 Abs 1), und das Modell nimmt sie als vorgesehene Folgewidmung an (Lesart).
+* **Eine rechtzeitig begonnene Bebauung beendet die Befristung folgenlos (`stand_bebaut_rechtzeitig`);** eine Verlängerung gibt es nur in Niederösterreich (höchstens drei Jahre) und Salzburg (bis zu fünf), der Antrag muss bis sechs Monate vor Fristende gestellt werden, und der Baubeginn muss aus nicht vom Grundeigentümer zu vertretenden Gründen unmöglich gewesen sein (`verlaengerung_nie_ueber_hoechstmass`, `verlaengerung_beispiele`; das Modell prüft die Gründe nicht, sie sind Sache der Gemeinde).
 
-**Annahmen:** (1) Die Dauer ist in ganzen Jahren; Beginn ist der Tag, den der Wortlaut nennt (Beschluss des Gemeinderates in Niederösterreich, Rechtswirksamkeit in Salzburg, Rechtskraft in der Steiermark, Rechtswirksamkeit der Änderung in Kärnten): Der Zeitpunkt ist Eingabe. (2) **Fristende (Lesart):** In Niederösterreich sagt das Gesetz, die Frist „beginnt dabei mit dem Tag des Beschlusses“, der Beginntag zählt also mit (`Zaehlung.tagZaehltMit`: Ende am Tag vor dem Jahrestag). Für die übrigen Länder nennt der Wortlaut den Beginn „ab“ einem Ereignis; das Modell rechnet das Ende am Jahrestag (`Zaehlung.tagZaehltNicht`); das Gesetz ordnet keine Fristenberechnung an, es ist eine Lesart (siehe `fristEnde`). (3) „Bis sechs Monate vor Fristende“ liest `verlaengerung` als: Antragstag plus sechs Monate (mit Klemmregel) nicht nach dem Fristende. (4) Eine Bebauung gilt als begonnen, wenn der Beginn nicht nach dem Fristende liegt; was „keine der Widmung entsprechende Bebauung begonnen“ heißt, ist Eingabe (Kärnten § 35 Abs 3: Bewilligung rechtskräftig und tatsächlicher Beginn). (5) Die Zahl der Jahre gilt für den Regelfall; Ausnahmen (Salzburg § 29 Abs 4: bis zu fünf Jahre bei Handelsgroßbetrieben, Beherbergungsgroßbetrieben und Sonderflächen) sind nicht modelliert.
+**Annahmen:** (1) Die Dauer ist in ganzen Jahren; Beginn ist der Tag, den der Wortlaut nennt (Beschluss des Gemeinderates in Niederösterreich, Rechtswirksamkeit in Salzburg, Rechtskraft in der Steiermark, Rechtswirksamkeit der Änderung in Kärnten): Der Zeitpunkt ist Eingabe. (2) **Fristende (Lesart):** In Niederösterreich sagt das Gesetz, die Frist „beginnt dabei mit dem Tag des Beschlusses“, der Beginntag zählt also mit (`Zaehlung.tagZaehltMit`: Ende am Tag vor dem Jahrestag). Für die übrigen Länder nennt der Wortlaut den Beginn „ab“ einem Ereignis; das Modell rechnet das Ende am Jahrestag (`Zaehlung.tagZaehltNicht`); das Gesetz ordnet keine Fristenberechnung an, es ist eine Lesart (siehe `fristEnde`). (3) „Bis sechs Monate vor Fristende“ liest `verlaengerung` als: Antragstag plus sechs Monate (mit Klemmregel) nicht nach dem Fristende. (4) Eine Bebauung gilt als begonnen, wenn der Beginn nicht nach dem Fristende liegt; was „keine der Widmung entsprechende Bebauung begonnen“ heißt, ist Eingabe (Kärnten § 35 Abs 3: Bewilligung rechtskräftig und tatsächlicher Beginn). (5) Die Verlängerung (`verlaengerung`) prüft nur die Zeitgrenzen (zulässige Ausgangsdauer, Höchstmaß, Antragsfrist); dass der rechtzeitige Baubeginn aus nicht vom Grundeigentümer zu vertretenden Gründen nicht möglich war (Niederösterreich: „nicht möglich oder unzumutbar“, Salzburg: „unmöglich“), und der Beschluss der Gemeinde sind nicht Teil des Modells. (6) Die Zahl der Jahre gilt für den Regelfall; Ausnahmen (Salzburg § 29 Abs 4: bis zu fünf Jahre bei Handelsgroßbetrieben, Beherbergungsgroßbetrieben und Sonderflächen) sind nicht modelliert.
 
 ## Nicht modelliert
 
@@ -93,7 +93,7 @@ inductive Pflicht
 inductive Folge
   /-- Die Folgewidmung tritt mit Ablauf der Frist ein (Niederösterreich § 17 Abs 2, Salzburg § 29 Abs 2). -/
   | folgewidmungTritt
-  /-- Befristung und Folgewidmung sind vorerst nur ersichtlich zu machen; Folgewidmung ist die Bauerwartungsfläche (Vorarlberg § 12 Abs 5, § 17 Abs 1). -/
+  /-- Befristung und Folgewidmung sind vorerst nur ersichtlich zu machen; als Folgewidmung kommt die Bauerwartungsfläche in Betracht, die nur als Folgewidmung festgelegt werden darf (Vorarlberg § 12 Abs 5, § 17 Abs 1; Lesart: das Gesetz nennt die Folgewidmung nicht ausdrücklich). -/
   | nurErsichtlich
   /-- Die Gemeinde darf eine neue Widmung festlegen (Kärnten § 35 Abs 2). -/
   | neueWidmungDarf
@@ -139,10 +139,13 @@ def regel : Bundesland → Option Regel
   | .oberoesterreich => none
   | .tirol => none
 
-/-- Das letzte Tag einer Frist von `jahre` Jahren ab `beginn` (Lesart, siehe `Zaehlung`): mit `tagZaehltMit` der Tag vor dem Jahrestag, mit `tagZaehltNicht` der Jahrestag (mit Klemmregel für den 29. Februar). -/
+/-- Der letzte Tag einer Frist von `jahre` Jahren ab `beginn` (Lesart, siehe `Zaehlung`): mit `tagZaehltMit` der Tag vor dem Jahrestag, mit `tagZaehltNicht` der Jahrestag (mit Klemmregel für den 29. Februar). Beginnt die Frist am 29. Februar und fehlt dieser Tag im Zieljahr, ist bei `tagZaehltMit` der Tag vor dem fehlenden Jahrestag der 28. Februar (nicht der 27.). -/
 def fristEnde (z : Zaehlung) (beginn : Datum) (jahre : Nat) : Datum :=
   match z with
-  | .tagZaehltMit => (beginn.plusJahre jahre).vortag
+  | .tagZaehltMit =>
+    (if beginn.monat = 2 ∧ beginn.tag = 29 ∧ (beginn.plusJahre jahre).tag = 28 then
+      beginn.plusJahre jahre
+    else (beginn.plusJahre jahre).vortag)
   | .tagZaehltNicht => beginn.plusJahre jahre
 
 /-- Der Stand einer Befristung. -/
@@ -175,17 +178,19 @@ def stand (land : Bundesland) (beginn heute : Datum) (jahre : Nat) (bebauungsbeg
 
 /-- Ergebnis eines Antrags auf Verlängerung der Frist. -/
 inductive Verlaengerung
-  /-- Die Verlängerung ist möglich; neues Fristende. -/
+  /-- Die Zeitgrenzen des Gesetzes sind eingehalten (Höchstmaß, Antrag bis sechs Monate vor Fristende); neues Fristende. Ob die Gründe vorliegen (der rechtzeitige Baubeginn war aus nicht vom Grundeigentümer zu vertretenden Gründen nicht möglich beziehungsweise unmöglich) und ob die Gemeinde die Verlängerung beschließt, prüft das Modell nicht. -/
   | gewaehrbar (neuesEnde : Datum)
   /-- Die beantragte Verlängerung ist länger als das Gesetz zulässt. -/
   | zuLang
+  /-- Die Ausgangsdauer ist nach dem Gesetz des Landes nicht zulässig; eine Verlängerung setzt eine zulässige Frist voraus. -/
+  | dauerUnzulaessig
   /-- Der Antrag ist später als sechs Monate vor Fristende gestellt. -/
   | zuSpaet
   /-- Das Land sieht im gelesenen Wortlaut keine Verlängerung vor. -/
   | keineRegelGelesen
   deriving DecidableEq, Repr
 
-/-- Verlängerung (Niederösterreich § 17 Abs 2: um höchstens drei Jahre; Salzburg § 29 Abs 3: um bis zu fünf Jahre): einmalig, auf Anregung, bis sechs Monate vor Fristende. Die Gemeinde entscheidet; hier steht, ob das Gesetz die Verlängerung zulässt. -/
+/-- Verlängerung (Niederösterreich § 17 Abs 2: um höchstens drei Jahre; Salzburg § 29 Abs 3: um bis zu fünf Jahre): einmalig, auf Anregung, bis sechs Monate vor Fristende, und nur, wenn der rechtzeitige Baubeginn aus nicht vom Grundeigentümer zu vertretenden Gründen nicht möglich war. Die Gemeinde entscheidet; hier steht nur, ob die Zeitgrenzen des Gesetzes (Ausgangsdauer zulässig, Höchstmaß, Antragsfrist) eingehalten sind; die Gründe sind Eingabe der Gemeinde und nicht geprüft. -/
 def verlaengerung (land : Bundesland) (beginn : Datum) (jahre zusatz : Nat) (antrag : Datum) :
     Option Verlaengerung :=
   match regel land with
@@ -194,12 +199,13 @@ def verlaengerung (land : Bundesland) (beginn : Datum) (jahre zusatz : Nat) (ant
     match r.verlaengerung with
     | none => some .keineRegelGelesen
     | some m =>
-      if m < zusatz then some .zuLang
+      if r.dauer.zulaessig jahre = false then some .dauerUnzulaessig
+      else if m < zusatz then some .zuLang
       else if Datum.le (antrag.plusMonate 6) (fristEnde r.zaehlung beginn jahre) then
         some (.gewaehrbar (fristEnde r.zaehlung beginn (jahre + zusatz)))
       else some .zuSpaet
 
-/-- Befund: Die höchste Dauer einer Befristung: Niederösterreich sieben Jahre, mit Verlängerung zehn; Salzburg zehn, mit Verlängerung fünfzehn. -/
+/-- Befund: Die höchste Dauer einer Befristung: Niederösterreich sieben Jahre, mit Verlängerung zehn; Salzburg zehn, mit Verlängerung fünfzehn (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem hoechstdauer_noe_sbg :
     (∀ j, ((regel .niederoesterreich).map (fun r => r.dauer.zulaessig j) = some true) → j ≤ 7) ∧
     (∀ j, ((regel .salzburg).map (fun r => r.dauer.zulaessig j) = some true) → j = 10) ∧
@@ -213,7 +219,7 @@ theorem hoechstdauer_noe_sbg :
     simp [regel, Dauer.zulaessig] at h
     exact h
 
-/-- Befund: Zulässig sind in Niederösterreich 1 bis 7 Jahre, in Salzburg nur 10, in Vorarlberg nur 7, in der Steiermark nur 5, im Burgenland 5 bis 10, in Kärnten mindestens 10 Jahre. -/
+/-- Befund: Zulässig sind in Niederösterreich 1 bis 7 Jahre, in Salzburg nur 10, in Vorarlberg nur 7, in der Steiermark nur 5, im Burgenland 5 bis 10, in Kärnten mindestens 10 Jahre (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem dauer_zulaessig_beispiele :
     (regel .niederoesterreich).map (·.dauer.zulaessig 7) = some true ∧
     (regel .niederoesterreich).map (·.dauer.zulaessig 8) = some false ∧
@@ -230,12 +236,12 @@ theorem dauer_zulaessig_beispiele :
     (regel .kaernten).map (·.dauer.zulaessig 25) = some true := by
   decide
 
-/-- Befund: Die Pflicht zur Befristung trifft nur Salzburg; Oberösterreich und Tirol haben (in den gelesenen Bestimmungen) keine Regel. -/
+/-- Befund: Die Pflicht zur Befristung ohne Vertragsalternative trifft nur Salzburg; Oberösterreich und Tirol haben (in den gelesenen Bestimmungen) keine Regel (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem pflicht_muss_nur_salzburg (land : Bundesland) :
     (regel land).map (·.pflicht) = some .muss ↔ land = .salzburg := by
   cases land <;> decide
 
-/-- Befund: Die Folge des Fristablaufs je Land. -/
+/-- Befund: Die Folge des Fristablaufs je Land (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem folge_tabelle :
     (regel .niederoesterreich).map (·.folge) = some .folgewidmungTritt ∧
     (regel .salzburg).map (·.folge) = some .folgewidmungTritt ∧
@@ -247,7 +253,7 @@ theorem folge_tabelle :
     regel .oberoesterreich = none ∧ regel .tirol = none := by
   decide
 
-/-- Befund: Eine Verlängerung sieht der gelesene Wortlaut nur in Niederösterreich und Salzburg vor. -/
+/-- Befund: Eine Verlängerung sieht der gelesene Wortlaut nur in Niederösterreich und Salzburg vor (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem verlaengerung_nur_noe_sbg (land : Bundesland) :
     ((regel land).bind (·.verlaengerung)).isSome = true ↔
       (land = .niederoesterreich ∨ land = .salzburg) := by
@@ -283,10 +289,11 @@ theorem abgelaufen_nur_nach_fristende (land : Bundesland) (beginn heute : Datum)
           · simp [hz, hd, hle] at h
       · simpa using hle
 
-/-- Befund: Eine Verlängerung ist nie länger als das Höchstmaß des Gesetzes und nur möglich, wenn der Antrag bis sechs Monate vor dem Fristende gestellt ist (Lesart des Modells). -/
+/-- Befund: Eine Verlängerung ist nie länger als das Höchstmaß des Gesetzes, setzt eine zulässige Ausgangsdauer voraus und ist nur möglich, wenn der Antrag bis sechs Monate vor dem Fristende gestellt ist (Lesart des Modells). -/
 theorem verlaengerung_nie_ueber_hoechstmass (land : Bundesland) (beginn antrag e : Datum) (jahre zusatz : Nat)
     (h : verlaengerung land beginn jahre zusatz antrag = some (.gewaehrbar e)) :
     ∃ r m, regel land = some r ∧ r.verlaengerung = some m ∧ zusatz ≤ m ∧
+      r.dauer.zulaessig jahre = true ∧
       Datum.le (antrag.plusMonate 6) (fristEnde r.zaehlung beginn jahre) = true := by
   unfold verlaengerung at h
   cases hr : regel land with
@@ -297,21 +304,24 @@ theorem verlaengerung_nie_ueber_hoechstmass (land : Bundesland) (beginn antrag e
     | none => simp [hv] at h
     | some m =>
       simp only [hv] at h
-      refine ⟨r, m, rfl, hv, ?_, ?_⟩
-      · by_cases hlt : zusatz ≤ m
-        · exact hlt
-        · have : m < zusatz := by omega
-          simp [this] at h
-      · by_cases h1 : m < zusatz
-        · simp [h1] at h
+      by_cases h0 : r.dauer.zulaessig jahre = false
+      · simp [h0] at h
+      · have h0' : r.dauer.zulaessig jahre = true := by
+          cases hz : r.dauer.zulaessig jahre
+          · exact absurd hz h0
+          · rfl
+        by_cases h1 : m < zusatz
+        · simp [h0, h1] at h
         · by_cases h2 : Datum.le (antrag.plusMonate 6) (fristEnde r.zaehlung beginn jahre) = true
-          · exact h2
-          · simp [h1, h2] at h
+          · exact ⟨r, m, rfl, hv, by omega, h0', h2⟩
+          · simp [h0, h1, h2] at h
 
-/-- Beispiel: Erstwidmung als Bauland mit Gemeinderatsbeschluss am 15. 3. 2021: In Niederösterreich endet eine siebenjährige Frist am 14. 3. 2028 (der Beschlusstag zählt mit), in Salzburg eine zehnjährige am 15. 3. 2031 (Lesart: Jahrestag). -/
+/-- Beispiel: Erstwidmung als Bauland mit Gemeinderatsbeschluss am 15. 3. 2021: In Niederösterreich endet eine siebenjährige Frist am 14. 3. 2028 (der Beschlusstag zählt mit), in Salzburg eine zehnjährige am 15. 3. 2031 (Lesart: Jahrestag). Beginnt die Frist am 29. 2. 2020, endet eine siebenjährige (Tag zählt mit) am 28. 2. 2027, eine achtjährige am 28. 2. 2028 (Tag vor dem 29. 2. 2028). -/
 example :
     fristEnde .tagZaehltMit ⟨2021, 3, 15⟩ 7 = ⟨2028, 3, 14⟩ ∧
-    fristEnde .tagZaehltNicht ⟨2021, 3, 15⟩ 10 = ⟨2031, 3, 15⟩ := by
+    fristEnde .tagZaehltNicht ⟨2021, 3, 15⟩ 10 = ⟨2031, 3, 15⟩ ∧
+    fristEnde .tagZaehltMit ⟨2020, 2, 29⟩ 7 = ⟨2027, 2, 28⟩ ∧
+    fristEnde .tagZaehltMit ⟨2020, 2, 29⟩ 8 = ⟨2028, 2, 28⟩ := by
   decide
 
 /-- Beispiele für alle Ausgänge von `stand` (Nicht-Leerheit): Salzburg, Rechtswirksamkeit 15. 3. 2021, zehn Jahre, Fristende 15. 3. 2031: am 1. 12. 2026 läuft die Frist; mit Bebauungsbeginn am 1. 6. 2025 ist die Befristung ohne Folge; am 16. 3. 2031 ohne Bebauung ist sie abgelaufen (Folgewidmung); sieben Jahre sind in Salzburg unzulässig; Oberösterreich hat keine Regel. -/
@@ -327,7 +337,7 @@ theorem stand_beispiele :
     stand .oberoesterreich ⟨2021, 3, 15⟩ ⟨2031, 3, 16⟩ 8 none = none := by
   decide
 
-/-- Beispiele für alle Ausgänge von `verlaengerung` (Nicht-Leerheit): Salzburg, Frist 10 Jahre ab 15. 3. 2021: Ein Antrag am 15. 9. 2030 (genau sechs Monate vor dem Fristende 15. 3. 2031) ist rechtzeitig, die Frist endet dann am 15. 3. 2036; am 16. 9. 2030 ist er zu spät; sechs Jahre sind zu lang; das Burgenland sieht keine Verlängerung vor (im gelesenen Wortlaut); Oberösterreich hat keine Regel. In Niederösterreich (7 Jahre ab 15. 3. 2021, Ende 14. 3. 2028) sind drei Jahre möglich, vier zu lang. -/
+/-- Beispiele für alle Ausgänge von `verlaengerung` (Nicht-Leerheit): Salzburg, Frist 10 Jahre ab 15. 3. 2021: Ein Antrag am 15. 9. 2030 (genau sechs Monate vor dem Fristende 15. 3. 2031) ist rechtzeitig, die Frist endet dann am 15. 3. 2036; am 16. 9. 2030 ist er zu spät; sechs Jahre sind zu lang; das Burgenland sieht keine Verlängerung vor (im gelesenen Wortlaut); Oberösterreich hat keine Regel. In Niederösterreich (7 Jahre ab 15. 3. 2021, Ende 14. 3. 2028) sind drei Jahre möglich, vier zu lang; war schon die Ausgangsdauer (neun Jahre) unzulässig, gibt es keine Verlängerung. -/
 theorem verlaengerung_beispiele :
     verlaengerung .salzburg ⟨2021, 3, 15⟩ 10 5 ⟨2030, 9, 15⟩ = some (.gewaehrbar ⟨2036, 3, 15⟩) ∧
     verlaengerung .salzburg ⟨2021, 3, 15⟩ 10 5 ⟨2030, 9, 16⟩ = some .zuSpaet ∧
@@ -335,7 +345,8 @@ theorem verlaengerung_beispiele :
     verlaengerung .burgenland ⟨2021, 3, 15⟩ 10 1 ⟨2030, 9, 15⟩ = some .keineRegelGelesen ∧
     verlaengerung .oberoesterreich ⟨2021, 3, 15⟩ 10 1 ⟨2030, 9, 15⟩ = none ∧
     verlaengerung .niederoesterreich ⟨2021, 3, 15⟩ 7 3 ⟨2027, 9, 14⟩ = some (.gewaehrbar ⟨2031, 3, 14⟩) ∧
-    verlaengerung .niederoesterreich ⟨2021, 3, 15⟩ 7 4 ⟨2027, 9, 14⟩ = some .zuLang := by
+    verlaengerung .niederoesterreich ⟨2021, 3, 15⟩ 7 4 ⟨2027, 9, 14⟩ = some .zuLang ∧
+    verlaengerung .niederoesterreich ⟨2021, 3, 15⟩ 9 3 ⟨2027, 9, 14⟩ = some .dauerUnzulaessig := by
   decide
 
 end AustrianLawLean.Raumordnung.Befristung

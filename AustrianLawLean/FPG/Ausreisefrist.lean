@@ -42,7 +42,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §55" --gericht Vwgh --text` und `ris.py 
 * **Eine Frist ist nie kürzer als 14 Tage, wenn sie eingeräumt wird (`frist_mindestens_14`),** und mit Gefährdung oder Fluchtgefahr wird sie nicht eingeräumt (`gefaehrdung_keine_frist`, `fluchtgefahr_keine_frist`): Unverzügliche Ausreise statt Frist.
 * **Mit Einreiseverbot nach § 53 Abs 2 oder 3 gibt es keine Frist (`einreiseverbot_keine_frist`);** ebenso bei Aberkennung der aufschiebenden Wirkung wegen Fluchtgefahr (`aberkennung_keine_frist`).
 * **Das Ende liegt nie vor dem 14. Tag (`ausreiseRoh_vierzehn_tage`, `verschoben_nie_frueher`),** und der Aufschub verschiebt den Beginn, nie nach vorne (`beginn_nie_vor_durchsetzbarkeit`).
-* **Widerruf bei Gefährdung oder Fluchtgefahr (`widerruf_bei_gefaehrdung`).**
+* **Widerruf bei Gefährdung oder Fluchtgefahr (`widerruf_bei_gefaehrdung`, `widerruf_bei_fluchtgefahr`).**
 
 ## Nicht modelliert
 
@@ -150,7 +150,12 @@ theorem frist_mindestens_14 (s : Sachverhalt) (n : Nat) (h : frist s = .tage n) 
 /-- Abs 5 (Widerruf): Mit Mandatsbescheid zu widerrufen, wenn bestimmte Tatsachen die Annahme rechtfertigen, dass der Aufenthalt die öffentliche Ordnung oder Sicherheit gefährdet oder Fluchtgefahr besteht. -/
 def widerrufen (gefaehrdung fluchtgefahr : Bool) : Bool := gefaehrdung || fluchtgefahr
 
+/-- (ausgewiesen: entfaltet die Definition.) Gefährdung allein genügt für den Widerruf. -/
 theorem widerruf_bei_gefaehrdung (f : Bool) : widerrufen true f = true := by
+  simp [widerrufen]
+
+/-- (ausgewiesen: entfaltet die Definition.) Auch Fluchtgefahr allein genügt für den Widerruf. -/
+theorem widerruf_bei_fluchtgefahr (g : Bool) : widerrufen g true = true := by
   simp [widerrufen]
 
 /-! ## Das Ende der Frist -/

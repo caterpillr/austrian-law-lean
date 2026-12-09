@@ -94,16 +94,16 @@ def geltung (privatrechtlich : Bool) (ausnahme : Option Ausnahme) (b : Betrieb) 
       | .nurEigenbedarf => .betriebNichtErfasst
       | .sonstiger => .betriebNichtErfasst
 
-/-- Befund (§ 1 Abs 2): Eine Ausnahme geht der Betriebsart vor: Wer eine Ausnahme erfüllt, fällt in keinem Betrieb unter das BUAG (bei privatrechtlichem Vertrag). -/
+/-- Befund (§ 1 Abs 2): Eine Ausnahme geht der Betriebsart vor: Wer eine Ausnahme erfüllt, fällt in keinem Betrieb unter das BUAG (bei privatrechtlichem Vertrag). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ausnahme_geht_vor (a : Ausnahme) (b : Betrieb) : geltung true (some a) b = .ausgenommen a := by
   simp [geltung]
 
-/-- Befund (§ 3 Abs 4): Wer für die Bauabteilung eines Mischbetriebs aufgenommen wurde, bleibt auch bei Beschäftigung in einer anderen Abteilung erfasst; ebenso im Mischbetrieb ohne Trennung. -/
+/-- Befund (§ 3 Abs 4): Wer für die Bauabteilung eines Mischbetriebs aufgenommen wurde, bleibt auch bei Beschäftigung in einer anderen Abteilung erfasst; ebenso im Mischbetrieb ohne Trennung. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem mischbetrieb_aufnahme_bleibt :
     geltung true none (.mischbetriebMitAbteilungen false true) = .gilt ∧ geltung true none (.mischbetriebOhneTrennung false true) = .gilt := by
   decide
 
-/-- Befund (§ 3 Abs 1 Satz 2): Wenn die Tätigkeiten nach § 2 ausschließlich für den eigenen Betrieb vorgenommen werden, gilt das BUAG nie (Parameter ohne Ausnahme). -/
+/-- Befund (§ 3 Abs 1 Satz 2): Wenn die Tätigkeiten nach § 2 ausschließlich für den eigenen Betrieb vorgenommen werden, gilt das BUAG nie (Parameter ohne Ausnahme). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem eigenbedarf_nie (p : Bool) (a : Option Ausnahme) (h : p = true) (ha : a = none) : geltung p a .nurEigenbedarf = .betriebNichtErfasst := by
   subst h ha
   rfl

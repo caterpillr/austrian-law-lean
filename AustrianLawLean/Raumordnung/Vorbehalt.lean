@@ -41,7 +41,7 @@ Zu diesen Bestimmungen wurde keine Rechtsprechung gefunden: `ris.py judikatur` m
 
 * **Wie lange ein Eigentümer warten muss, ist verschieden (`einloesungsRegel`, `wartefrist_tabelle`):** Vorarlberg: sofort, Tirol und Salzburg: nach drei Jahren, Kärnten: nach vier, Oberösterreich: nach sechs. In Niederösterreich und im Burgenland gibt es kein Einlösungsverlangen im gelesenen Wortlaut; dort muss der Begünstigte innerhalb von fünf Jahren erwerben oder die Enteignung beantragen (`ablaufRegel`).
 * **Das Schweigen der Gemeinde wirkt je nach Land verschieden (`schweigen_folge`):** In Tirol gilt nach einem Jahr ohne Vereinbarung und ohne Aufhebung die Zustimmung der Gemeinde zur Einlösung als gegeben (`Folge.zustimmungGilt`). In Vorarlberg entfällt die Widmung (`widmungEntfaellt`); in Oberösterreich ist sie nach zwei Jahren durch Änderung des Flächenwidmungsplanes aufzuheben (`aufhebungPflicht`); in Kärnten muss die Gemeinde binnen eines Jahres erwerben oder aufheben (`mussErwerbenOderAufheben`); in Salzburg ist das Einlösungsverfahren durchzuführen (`verfahrenDurchzufuehren`). Nur Tirol macht aus dem Schweigen eine Einlösung (`nur_tirol_zustimmungGilt`).
-* **Der Vorbehalt kann von selbst enden (`ablaufRegel`):** Niederösterreich und Burgenland nach fünf Jahren ohne Erwerb und ohne Enteignungsantrag (Löschung auf Antrag des Eigentümers; eine Wiederausweisung ist dann unzulässig), Vorarlberg nach 20 Jahren (Löschung auf Antrag binnen eines Jahres), Salzburg nach fünf Jahren (zehn beim förderbaren Wohnbau), einmal verlängerbar um bis zu drei Jahre; dort ist die Löschung „vorzunehmen“, also von Amts wegen (`ablauf_beispiele`).
+* **Der Vorbehalt kann durch Zeitablauf enden oder zu löschen sein (`ablaufRegel`):** Niederösterreich und Burgenland nach fünf Jahren ohne Erwerb und ohne Enteignungsantrag (Löschung auf Antrag des Eigentümers; eine Wiederausweisung ist dann unzulässig), Vorarlberg nach 20 Jahren (Löschung auf Antrag binnen eines Jahres), Salzburg nach fünf Jahren (zehn beim förderbaren Wohnbau bei unbefristeten Widmungen, § 42 Abs 4), einmal verlängerbar um bis zu drei Jahre; dort ist die Löschung „vorzunehmen“, also von Amts wegen (`ablauf_beispiele`). In Niederösterreich, im Burgenland und in Vorarlberg „endet“ der Vorbehalt also nicht von selbst: Er bleibt, bis er auf Antrag gelöscht wird.
 * **In Oberösterreich, Tirol und Kärnten gibt es keine Ablauffrist des Vorbehalts im gelesenen Wortlaut;** der Eigentümer ist auf das Einlösungsverlangen angewiesen (`keine_ablauffrist`).
 
 **Annahmen:** (1) Die Fristen sind in ganzen Jahren; „nach Ablauf von drei Jahren“ liest das Modell als: Antrag erst nach dem Jahrestag (`Datum.lt (inkraft.plusJahre 3) antrag`); bei Wartefrist 0 (Vorarlberg) ab Inkrafttreten. „Innerhalb eines Jahres“ ab Einlangen: das Ende ist der Jahrestag (Klemmregel für den 29. Februar); das Gesetz ordnet keine Fristenberechnung an, es ist eine Lesart. (2) Die Zeiten, in denen die Gemeinde reagiert (Vereinbarung, Aufhebung), sind Eingabe (`Reaktion`); ob eine Vereinbarung gültig ist, prüft das Modell nicht. (3) Für Salzburg gilt § 41 Abs 4 sinngemäß auch für den Vorbehalt für den Wohnbau (§ 42 Abs 4); die Einlösung beantragt der Eigentümer bei der Landesregierung, nicht bei der Gemeinde (Modell: gleich). (4) `ablaufStand` rechnet den Fristbeginn mit der Kennzeichnung (Salzburg), der Rechtswirksamkeit des Flächenwidmungsplanes (Niederösterreich, Burgenland) beziehungsweise der Widmung (Vorarlberg); der Zeitpunkt ist Eingabe.
@@ -147,7 +147,7 @@ inductive Loeschung
 structure Ablauf where
   /-- Frist in Jahren. -/
   jahre : Nat
-  /-- Frist in Jahren beim förderbaren Wohnbau (Salzburg § 42 Abs 4: zehn Jahre). -/
+  /-- Frist in Jahren beim förderbaren Wohnbau (Salzburg § 42 Abs 4: „bei unbefristeten Widmungen“ zehn Jahre; für befristete Widmungen gilt auch beim Wohnbau die Frist `jahre`, das Modell unterscheidet das nicht: Eingabe `wohnbau` nur setzen, wenn die Widmung unbefristet ist). -/
   wohnbauJahre : Nat
   /-- Art der Löschung. -/
   loeschung : Loeschung
@@ -177,7 +177,7 @@ inductive AStand
   | verlaengerungUnzulaessig
   deriving DecidableEq, Repr
 
-/-- Der Stand des Vorbehalts am Tag `heute`: Beginn der Frist, `wohnbau` (Salzburg: Vorbehalt für förderbaren Wohnbau), `erworben` (Erwerb, Enteignungsantrag oder anhängiges Einlösungsverfahren), `verlaengert` (Jahre der Verlängerung, 0: keine). `none`: im gelesenen Wortlaut keine Ablauffrist. -/
+/-- Der Stand des Vorbehalts am Tag `heute`: Beginn der Frist, `wohnbau` (Salzburg: Vorbehalt für förderbaren Wohnbau bei unbefristeter Widmung), `erworben` (Erwerb, Enteignungsantrag oder anhängiges Einlösungsverfahren), `verlaengert` (Jahre der Verlängerung, 0: keine). `none`: im gelesenen Wortlaut keine Ablauffrist. -/
 def ablaufStand (land : Bundesland) (wohnbau : Bool) (beginn heute : Datum) (erworben : Bool)
     (verlaengert : Nat) : Option AStand :=
   match ablaufRegel land with
@@ -194,7 +194,7 @@ def ablaufStand (land : Bundesland) (wohnbau : Bool) (beginn heute : Datum) (erw
         | .aufAntrag => some .loeschbarAufAntrag
         | .vonAmtswegen => some .zuLoeschen
 
-/-- Befund: Wartefrist des Eigentümers bis zum Einlösungsverlangen je Land (Vorarlberg 0, Tirol und Salzburg 3, Kärnten 4, Oberösterreich 6 Jahre); Niederösterreich und Burgenland haben kein Einlösungsverlangen im gelesenen Wortlaut. -/
+/-- Befund: Wartefrist des Eigentümers bis zum Einlösungsverlangen je Land (Vorarlberg 0, Tirol und Salzburg 3, Kärnten 4, Oberösterreich 6 Jahre); Niederösterreich und Burgenland haben kein Einlösungsverlangen im gelesenen Wortlaut. (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem wartefrist_tabelle :
     (einloesungsRegel .vorarlberg).map (·.wartejahre) = some 0 ∧
     (einloesungsRegel .tirol).map (·.wartejahre) = some 3 ∧
@@ -205,12 +205,12 @@ theorem wartefrist_tabelle :
     einloesungsRegel .burgenland = none := by
   decide
 
-/-- Befund: Nur in Tirol macht das Schweigen der Gemeinde aus dem Einlösungsverlangen eine Einlösung (`Folge.zustimmungGilt`). -/
+/-- Befund: Nur in Tirol macht das Schweigen der Gemeinde aus dem Einlösungsverlangen eine Einlösung (`Folge.zustimmungGilt`). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem nur_tirol_zustimmungGilt (land : Bundesland) :
     (einloesungsRegel land).map (·.folge) = some .zustimmungGilt ↔ land = .tirol := by
   cases land <;> decide
 
-/-- Befund: Die Folge des Schweigens je Land. -/
+/-- Befund: Die Folge des Schweigens je Land. (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem schweigen_folge :
     (einloesungsRegel .tirol).map (·.folge) = some .zustimmungGilt ∧
     (einloesungsRegel .vorarlberg).map (·.folge) = some .widmungEntfaellt ∧
@@ -219,12 +219,12 @@ theorem schweigen_folge :
     (einloesungsRegel .salzburg).map (·.folge) = some .verfahrenDurchzufuehren := by
   decide
 
-/-- Befund: In Oberösterreich, Tirol und Kärnten endet der Vorbehalt im gelesenen Wortlaut nicht durch Zeitablauf. -/
+/-- Befund: In Oberösterreich, Tirol und Kärnten endet der Vorbehalt im gelesenen Wortlaut nicht durch Zeitablauf. (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem keine_ablauffrist :
     ablaufRegel .oberoesterreich = none ∧ ablaufRegel .tirol = none ∧ ablaufRegel .kaernten = none := by
   decide
 
-/-- Befund: Nur Salzburg lässt den Vorbehalt einmal verlängern (um bis zu drei Jahre). -/
+/-- Befund: Nur Salzburg lässt den Vorbehalt einmal verlängern (um bis zu drei Jahre). (Definitionssatz, ausgewiesen: wertet die Tabelle aus, die Aussage steckt im Wortlaut und in der Tabelle.) -/
 theorem verlaengerung_nur_salzburg (land : Bundesland) :
     ((ablaufRegel land).bind (·.verlaengerung)).isSome = true ↔ land = .salzburg := by
   cases land <;> decide

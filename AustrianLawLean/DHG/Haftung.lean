@@ -218,17 +218,17 @@ def zulaessig : Ergebnis → Nat → Option Bool
 
 /-! ### Sätze zu § 2 -/
 
-/-- Befund (§ 2 Abs 3): Bei einer entschuldbaren Fehlleistung haftet der Dienstnehmer nie, wo das DHG gilt. -/
+/-- Befund (§ 2 Abs 3): Bei einer entschuldbaren Fehlleistung haftet der Dienstnehmer nie, wo das DHG gilt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem entschuldbar_keine_haftung (s : Sachverhalt) (hg : (geltung s.person s.organInVollziehung s.beiDienstleistung).gilt = true)
     (h : s.grad = .entschuldbareFehlleistung) : pruefe s = .keineHaftung := by
   simp [pruefe, hg, h, folge]
 
-/-- Befund (§ 1 Abs 2): Wer als Organ in Vollziehung der Gesetze gehandelt hat, ist nie nach dem DHG zu beurteilen; das Ergebnis ist `ausserhalbDHG`, nicht „keine Haftung“. -/
+/-- Befund (§ 1 Abs 2): Wer als Organ in Vollziehung der Gesetze gehandelt hat, ist nie nach dem DHG zu beurteilen; das Ergebnis ist `ausserhalbDHG`, nicht „keine Haftung“. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem organ_nie_dhg (s : Sachverhalt) (h : s.organInVollziehung = true) :
     pruefe s = .ausserhalbDHG .organhaftung := by
   simp [pruefe, geltung, h, Geltung.gilt]
 
-/-- Befund: Außerhalb des Anwendungsbereichs sagt das DHG über einen Betrag nichts (`none`), weder „zulässig“ noch „unzulässig“. -/
+/-- Befund: Außerhalb des Anwendungsbereichs sagt das DHG über einen Betrag nichts (`none`), weder „zulässig“ noch „unzulässig“. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem ausserhalb_sagt_nichts (g : Geltung) (z : Nat) : zulaessig (.ausserhalbDHG g) z = none := rfl
 
 /-- Befund (§ 2 Abs 1): Die Untergrenze der Mäßigung steigt mit dem Grad des Verschuldens nie ab: wer schwerer verschuldet hat, kann nicht auf weniger als ein weniger
@@ -258,10 +258,13 @@ theorem zuerkannt_nie_ueber_anspruch (s : Sachverhalt) (z : Nat) (h : zulaessig 
     · omega
   · simp [hg, zulaessig] at h
 
-/-- Befund (§ 2 Abs 1 Halbsatz 2): Nur beim minderen Grad ist ein ganzer Erlass zulässig: beim minderen Grad ist 0 zulässig, beim groben Grad nie (wenn überhaupt ein Anspruch besteht). -/
+/-- Befund (§ 2 Abs 1 Halbsatz 2): Ein ganzer Erlass trotz Haftung ist nur beim minderen Grad zulässig: beim minderen Grad ist 0 zulässig, beim groben Grad und beim Vorsatz (Lesart) nie (wenn überhaupt ein Anspruch besteht);
+    bei entschuldbarer Fehlleistung gibt es keine Haftung, die erlassen werden müsste (`entschuldbar_keine_haftung`). -/
 theorem erlass_nur_bei_minderem_grad (a : Nat) (ha : 0 < a) :
-    zulaessig (.erlassOderMaessigung a) 0 = some true ∧ zulaessig (.nurMaessigung a) 0 = some false := by
-  simp [zulaessig, Nat.pos_iff_ne_zero.mp ha]
+    zulaessig (.erlassOderMaessigung a) 0 = some true ∧ zulaessig (.nurMaessigung a) 0 = some false ∧ zulaessig (.volleHaftung a) 0 = some false := by
+  have h0 : a ≠ 0 := Nat.pos_iff_ne_zero.mp ha
+  have h0' : ¬ 0 = a := fun h => h0 h.symm
+  simp [zulaessig, h0, h0']
 
 /-! ### Beispiele (Nicht-Leerheit: jeder Ausgang von `pruefe` wird erreicht) -/
 
@@ -325,7 +328,7 @@ def abdingungWirkung : Abdingung → Wirkung
   | .einzelvertragVorSchaden => .unwirksam
   | .vergleichNachSchaden => .vonParagraph5NichtErfasst
 
-/-- Befund (§ 5): Nur der Kollektivvertrag beschränkt die Rechte aus §§ 2 bis 4 zulässig. -/
+/-- Befund (§ 5): Nur der Kollektivvertrag beschränkt die Rechte aus §§ 2 bis 4 zulässig. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem nur_kollektivvertrag_beschraenkt (a : Abdingung) (h : abdingungWirkung a = .zulaessig) : a = .kollektivvertrag := by
   cases a <;> simp [abdingungWirkung] at h ⊢
 

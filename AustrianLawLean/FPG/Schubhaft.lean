@@ -51,7 +51,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §76" --gericht Vwgh --text` (die ersten 
 
 ## Nicht modelliert
 
-* Der Katalog des Abs 3 Z 1 bis 9 im Einzelnen, Abs 2a (Verhältnismäßigkeit und strafrechtliches Fehlverhalten), Abs 5 (Umwandlung in Schubhaft zur Sicherung der Abschiebung), Abs 6 (Antrag auf internationalen Schutz in Schubhaft), die Art 44 der Asyl- und Migrationsmanagementverordnung, die Bescheidform (Abs 4 Satz 1), die Hinterlegung der finanziellen Sicherheit (§ 77 Abs 3 Z 3, 7),
+* Der Katalog des Abs 3 Z 1 bis 9 im Einzelnen, Abs 2 Satz 2 (liegt schon eine aufrechte rechtskräftige Rückkehrentscheidung vor, § 59 Abs 3, steht das der Anwendung der Z 1 nicht entgegen; das Modell kennt keinen Parameter dafür, die Z 1 bleibt anwendbar), Abs 2a (Verhältnismäßigkeit und strafrechtliches Fehlverhalten), Abs 5 (Umwandlung in Schubhaft zur Sicherung der Abschiebung), Abs 6 (Antrag auf internationalen Schutz in Schubhaft), die Art 44 der Asyl- und Migrationsmanagementverordnung, die Bescheidform (Abs 4 Satz 1), die Hinterlegung der finanziellen Sicherheit (§ 77 Abs 3 Z 3, 7),
   die Befehls- und Zwangsgewalt (§ 77 Abs 5 Satz 1), die Haftbedingungen und die Anhaltung in der Unterkunft; die Höchstdauer siehe `FPG.SchubhaftDauer`, die gerichtliche Kontrolle `BFAVG.Schubhaftkontrolle`.
 
 Keine Rechtsauskunft. Siehe README.

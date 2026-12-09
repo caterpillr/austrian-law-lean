@@ -42,7 +42,7 @@ Zahlen: keine; kein Praxisfall.
 * Ein Streit des Arbeitnehmers gegen die Urlaubs- und Abfertigungskasse über Urlaubsentgelt oder Abfertigung ist Arbeitsrechtssache nach Z 5, das Verfahren der Zuschlagsvorschreibung nach § 25 BUAG nicht (`buak_streit_arbeitsrechtssache`, `zuschlagsverfahren_keine_arbeitsrechtssache`);
   der Streit des Arbeitgebers mit der Kasse um Zuschläge liegt also im Verwaltungsverfahren (Bezirksverwaltungsbehörde, nicht modelliert).
 * Für Ansprüche gegen die Kasse ist nur der Sprengel der Kasse oder der Wohnsitz des Klägers zuständig, nicht der Arbeitsort (`kasse_nur_sitz_oder_wohnsitz`); bei Ansprüchen gegen den Arbeitgeber gibt es fünf Anknüpfungen (Wohnsitz des Arbeitnehmers, Unternehmenssitz, Arbeitsort,
-  Zahlungsort, allgemeiner Gerichtsstand) und der Kläger wählt (`arbeitgeber_vier_wahlgerichtsstaende`).
+  Zahlungsort, allgemeiner Gerichtsstand) und der Kläger wählt (`arbeitgeber_fuenf_wahlgerichtsstaende`).
 
 ## Nicht modelliert
 
@@ -137,38 +137,38 @@ def zustaendig (e : Einordnung) (a : Anknuepfung) (g : Nat) : Option Bool :=
 
 /-! ### Sätze -/
 
-/-- Befund (Z 1): Ein Streit zwischen Dienstgeber und Dienstnehmer im Zusammenhang mit dem Arbeitsverhältnis (etwa um Ersatz nach dem DHG) ist Arbeitsrechtssache nach Z 1, wenn er bürgerlich ist. -/
+/-- Befund (Z 1): Ein Streit zwischen Dienstgeber und Dienstnehmer im Zusammenhang mit dem Arbeitsverhältnis (etwa um Ersatz nach dem DHG) ist Arbeitsrechtssache nach Z 1, wenn er bürgerlich ist. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem dhg_streit_arbeitsrechtssache (s : Streit) (h1 : s.klaeger = .arbeitgeber) (h2 : s.beklagter = .arbeitnehmer) (h3 : s.imZusammenhang = true) (h4 : s.buergerlicheRechtsstreitigkeit = true) :
     einordnung s = .arbeitsrechtssache 1 := by
   simp [einordnung, h1, h2, h3, h4]
 
-/-- Befund (Z 5): Ein Streit des Arbeitnehmers gegen die Urlaubs- und Abfertigungskasse um BUAG-Ansprüche (Urlaubsentgelt, Abfertigung) ist Arbeitsrechtssache nach Z 5, nicht aber das Zuschlagsverfahren nach § 25 BUAG. -/
+/-- Befund (Z 5): Ein Streit des Arbeitnehmers gegen die Urlaubs- und Abfertigungskasse um BUAG-Ansprüche (Urlaubsentgelt, Abfertigung) ist Arbeitsrechtssache nach Z 5, nicht aber das Zuschlagsverfahren nach § 25 BUAG. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem buak_streit_arbeitsrechtssache (s : Streit) (h1 : s.klaeger = .arbeitnehmer) (h2 : s.beklagter = .urlaubskasse) (h3 : s.imZusammenhang = true) (h4 : s.buergerlicheRechtsstreitigkeit = true)
     (h5 : s.zuschlagsverfahrenParagraph25 = false) : einordnung s = .arbeitsrechtssache 5 := by
   simp [einordnung, h1, h2, h3, h4, h5]
 
-/-- Befund (Z 5 Ausnahme): Das Verfahren nach § 25 BUAG ist nie Arbeitsrechtssache nach Z 5. -/
+/-- Befund (Z 5 Ausnahme): Das Verfahren nach § 25 BUAG ist nie Arbeitsrechtssache nach Z 5. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem zuschlagsverfahren_keine_arbeitsrechtssache (s : Streit) (h1 : s.beklagter = .urlaubskasse ∨ s.klaeger = .urlaubskasse) (h4 : s.buergerlicheRechtsstreitigkeit = true)
     (h5 : s.zuschlagsverfahrenParagraph25 = true) : einordnung s = .ausgenommenZuschlagsverfahren := by
   rcases h1 with h1 | h1 <;> simp [einordnung, h1, h4, h5]
 
-/-- Befund (RS0086019): Was nicht bürgerlich ist, ist nie Arbeitsrechtssache. -/
+/-- Befund (RS0086019): Was nicht bürgerlich ist, ist nie Arbeitsrechtssache. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem oeffentlich_keine_arbeitsrechtssache (s : Streit) (h : s.buergerlicheRechtsstreitigkeit = false) : einordnung s = .keineBuergerlicheRechtsstreitigkeit := by
   simp [einordnung, h]
 
-/-- Befund (§ 4 Abs 1 Z 3 „nur“): Bei Ansprüchen gegen die Kasse (Z 5) ist der Arbeitsort kein Gerichtsstand: Ist der Sprengel nicht der der Kasse und nicht der Wohnsitz des Klägers, ist das Gericht unzuständig, auch wenn es das Gericht des Arbeitsortes ist. -/
+/-- Befund (§ 4 Abs 1 Z 3 „nur“): Bei Ansprüchen gegen die Kasse (Z 5) ist der Arbeitsort kein Gerichtsstand: Ist der Sprengel nicht der der Kasse und nicht der Wohnsitz des Klägers, ist das Gericht unzuständig, auch wenn es das Gericht des Arbeitsortes ist. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem kasse_nur_sitz_oder_wohnsitz (a : Anknuepfung) (g : Nat) (hk : g ≠ a.sitzKasse) (hw : g ≠ a.wohnsitzKlaeger) :
     zustaendig (.arbeitsrechtssache 5) a g = some false := by
   simp [zustaendig, hk, hw]
 
-/-- Befund (§ 4 Abs 1 Z 1): Bei Ansprüchen aus dem Arbeitsverhältnis (Z 1) sind der Wohnsitz des Arbeitnehmers, der Unternehmenssitz, der Arbeitsort, der Zahlungsort und der allgemeine Gerichtsstand zuständig; keine dieser Anknüpfungen schließt eine andere aus. -/
-theorem arbeitgeber_vier_wahlgerichtsstaende (a : Anknuepfung) :
+/-- Befund (§ 4 Abs 1 Z 1): Bei Ansprüchen aus dem Arbeitsverhältnis (Z 1) sind der Wohnsitz des Arbeitnehmers, der Unternehmenssitz, der Arbeitsort, der Zahlungsort und der allgemeine Gerichtsstand zuständig; keine dieser Anknüpfungen schließt eine andere aus. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+theorem arbeitgeber_fuenf_wahlgerichtsstaende (a : Anknuepfung) :
     zustaendig (.arbeitsrechtssache 1) a a.wohnsitzArbeitnehmer = some true ∧ zustaendig (.arbeitsrechtssache 1) a a.unternehmenssitz = some true ∧
     zustaendig (.arbeitsrechtssache 1) a a.arbeitsort = some true ∧ zustaendig (.arbeitsrechtssache 1) a a.zahlungsort = some true ∧
     zustaendig (.arbeitsrechtssache 1) a a.allgemeinerGerichtsstand = some true := by
   simp [zustaendig]
 
-/-- Befund: Außerhalb der modellierten Ziffern sagt das Modell nichts (`none`). -/
+/-- Befund: Außerhalb der modellierten Ziffern sagt das Modell nichts (`none`). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem nichtModelliert_keine_aussage (a : Anknuepfung) (g : Nat) : zustaendig .nichtModelliert a g = none := rfl
 
 /-- Beispiele (Nicht-Leerheit): Ein Arbeiter wohnt im Sprengel 1, das Unternehmen hat seinen Sitz im Sprengel 2, gearbeitet wird im Sprengel 3, das Entgelt wird im Sprengel 2 gezahlt, der allgemeine Gerichtsstand des Beklagten ist 2;

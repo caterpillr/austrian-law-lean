@@ -152,17 +152,17 @@ def rueckgriff (r : Regress) : Anspruch :=
 
 /-! ### Sätze zu § 4 -/
 
-/-- Befund (§ 4 Abs 2, RS0038121): Wer nichts geleistet hat, hat keinen Rückgriff, wo das DHG gilt. -/
+/-- Befund (§ 4 Abs 2, RS0038121): Wer nichts geleistet hat, hat keinen Rückgriff, wo das DHG gilt. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem rueckgriff_nur_nach_leistung (r : Regress) (hg : r.geltung.gilt = true) (h : r.geleistetCent = 0) :
     rueckgriff r = .keiner .nochNichtGeleistet := by
   simp [rueckgriff, hg, h]
 
-/-- Befund (§ 4 Abs 2, RS0054917): Ohne Einverständnis und ohne rechtskräftiges Urteil gibt es keinen Rückgriff, auch wenn der Dienstgeber geleistet hat. -/
+/-- Befund (§ 4 Abs 2, RS0054917): Ohne Einverständnis und ohne rechtskräftiges Urteil gibt es keinen Rückgriff, auch wenn der Dienstgeber geleistet hat. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem rueckgriff_nur_bei_einverstaendnis_oder_urteil (r : Regress) (hg : r.geltung.gilt = true) (h0 : r.geleistetCent ≠ 0)
     (hz : r.zahlungsgrund = .ohneEinverstaendnisOderUrteil) : rueckgriff r = .keiner .ohneEinverstaendnisOderUrteil := by
   simp [rueckgriff, hg, h0, hz, Zahlungsgrund.eroeffnet]
 
-/-- Befund (§ 4 Abs 3): Bei entschuldbarer Fehlleistung hat der Dienstgeber nie einen Rückgriff, wenn das DHG gilt (ob aus dem einen oder anderen Grund). -/
+/-- Befund (§ 4 Abs 3): Bei entschuldbarer Fehlleistung hat der Dienstgeber nie einen Rückgriff, wenn das DHG gilt (ob aus dem einen oder anderen Grund). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem rueckgriff_entschuldbar_nie (r : Regress) (hg : r.geltung.gilt = true) (h : r.grad = .entschuldbareFehlleistung) :
     ∃ g, rueckgriff r = .keiner g := by
   by_cases h0 : r.geleistetCent = 0
@@ -182,17 +182,21 @@ theorem rueckgriff_hoechstens_summe (r : Regress) (u o : Nat) (h : rueckgriff r 
       · simp [hg, h0, hz] at h
   · simp [hg] at h
 
-/-- Befund (§ 4 Abs 2, RS0038121): Beim minderen Grad ist ein ganzer Erlass des Rückgriffs zulässig (0 liegt in den Grenzen), beim groben Grad nicht, beim Vorsatz auch nicht. -/
+/-- Befund (§ 4 Abs 2): Beim minderen Grad ist ein ganzer Erlass des Rückgriffs zulässig (0 liegt in den Grenzen), beim groben Grad nicht, beim Vorsatz (Lesart) auch nicht. -/
 theorem rueckgriff_erlass_nur_bei_minderem_grad (r : Regress) (hg : r.geltung.gilt = true) (h0 : r.geleistetCent ≠ 0)
     (hz : r.zahlungsgrund.eroeffnet = true) :
     (r.grad = .mindererGrad → (rueckgriff r).zulaessig 0 = some true) ∧
-    (r.grad = .groberGrad → (rueckgriff r).zulaessig 0 = some false) := by
+    (r.grad = .groberGrad → (rueckgriff r).zulaessig 0 = some false) ∧
+    (r.grad = .vorsatz → (rueckgriff r).zulaessig 0 = some false) := by
   have hpos : 0 < r.summe := by unfold Regress.summe; omega
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · intro h
     simp [rueckgriff, hg, h0, hz, h, Anspruch.zulaessig, untergrenze]
   · intro h
     simp [rueckgriff, hg, h0, hz, h, Anspruch.zulaessig, untergrenze, hpos]
+  · intro h
+    have hne : ¬ r.summe = 0 := by omega
+    simp [rueckgriff, hg, h0, hz, h, Anspruch.zulaessig, untergrenze, hne]
 
 /-! ## § 3: Vergütung durch den Dienstgeber -/
 
@@ -217,7 +221,7 @@ structure Verguetung where
 def Verguetung.summe (v : Verguetung) : Nat := v.geleistetCent + v.kostenCent
 
 /-- § 3 Abs 2 und 3: Was der Dienstnehmer vom Dienstgeber verlangen kann. Entschuldbare Fehlleistung (Abs 3): zur Gänze, wenn der Dienstgeber hätte gehaftet haben können (die Billigkeit nennt Abs 3
-    nicht). Minderer Grad (Abs 2): zum Teil oder zur Gänze, bei Billigkeit. Grober Grad (Abs 2): nur zum Teil, also höchstens die Summe weniger ein Cent (Lesart des „zum Teil“). Vorsatz: kein Versehen (Lesart),
+    nicht). Minderer Grad (Abs 2): zum Teil oder zur Gänze, bei Billigkeit; „zum Teil“ heißt mindestens ein Cent (es gibt keinen „Erlass“ des Verlangens, anders als beim Rückgriff). Grober Grad (Abs 2): nur zum Teil, also mindestens ein Cent und höchstens die Summe weniger ein Cent (Lesart des „zum Teil“). Vorsatz: kein Versehen (Lesart),
     kein Anspruch. -/
 def verguetung (v : Verguetung) : Anspruch :=
   if !v.geltung.gilt then .ausserhalbDHG v.geltung
@@ -225,14 +229,14 @@ def verguetung (v : Verguetung) : Anspruch :=
   else if !v.dienstgeberHaetteGehaftet then .keiner .dienstgeberHaetteNichtGehaftet
   else match v.grad with
     | .entschuldbareFehlleistung => .zwischen v.summe v.summe
-    | .mindererGrad => if v.billig then .zwischen 0 v.summe else .keiner .nichtBillig
-    | .groberGrad => if v.billig then .zwischen 0 (v.summe - 1) else .keiner .nichtBillig
+    | .mindererGrad => if v.billig then .zwischen (min 1 v.summe) v.summe else .keiner .nichtBillig
+    | .groberGrad => if v.billig then .zwischen (min 1 (v.summe - 1)) (v.summe - 1) else .keiner .nichtBillig
     | .vorsatz => .keiner .vorsatzKeinVersehen
 
 /-! ### Sätze zu § 3 -/
 
 /-- Befund (§ 3 Abs 3): Bei entschuldbarer Fehlleistung kann der Dienstnehmer die Gänze verlangen (wenn der Dienstgeber hätte haften können und der Zahlungsgrund trägt) und nur diese: genau die Summe
-    ist zulässig, nichts darunter. -/
+    ist zulässig, nichts darunter. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verguetung_entschuldbar_gaenze (v : Verguetung) (hg : v.geltung.gilt = true) (hz : v.zahlungsgrund.eroeffnet = true)
     (hd : v.dienstgeberHaetteGehaftet = true) (h : v.grad = .entschuldbareFehlleistung) :
     verguetung v = .zwischen v.summe v.summe := by
@@ -274,7 +278,7 @@ theorem verguetung_hoechstens_summe (v : Verguetung) (u o : Nat) (h : verguetung
 def nachStreitverkuendung (anspruchCent : Nat) (verkuendet : Bool) (befreitUm : Nat) : Nat :=
   if verkuendet then anspruchCent else anspruchCent - befreitUm
 
-/-- Befund (RS0035598): Wurde der Streit verkündet, gibt es keine Kürzung. -/
+/-- Befund (RS0035598): Wurde der Streit verkündet, gibt es keine Kürzung. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem verkuendet_keine_kuerzung (a b : Nat) : nachStreitverkuendung a true b = a := by
   simp [nachStreitverkuendung]
 
@@ -303,14 +307,14 @@ theorem beispiele_rueckgriff :
   decide
 
 /-- Beispiel (Vergütung durch den Dienstgeber): Der Dienstnehmer hat dem Dritten 5 000 Euro samt 600 Euro Kosten im Einverständnis mit dem Dienstgeber ersetzt (560 000 Cent). Entschuldbare Fehlleistung: die ganze Summe;
-    minderer Grad bei Billigkeit: 0 bis 560 000; grober Grad bei Billigkeit: 0 bis 559 999 (nie die Gänze); ohne Billigkeit: kein Anspruch; wenn der Dienstgeber nicht hätte haften können: kein Anspruch; Vorsatz: kein Anspruch. -/
+    minderer Grad bei Billigkeit: 1 bis 560 000; grober Grad bei Billigkeit: 1 bis 559 999 (nie die Gänze); ohne Billigkeit: kein Anspruch; wenn der Dienstgeber nicht hätte haften können: kein Anspruch; Vorsatz: kein Anspruch. -/
 theorem beispiele_verguetung :
     let v : Verguetung :=
       { geltung := .unmittelbar, grad := .mindererGrad, zahlungsgrund := .einverstaendnis, geleistetCent := 500000, kostenCent := 60000,
         dienstgeberHaetteGehaftet := true, billig := true }
     verguetung { v with grad := .entschuldbareFehlleistung } = .zwischen 560000 560000 ∧
-    verguetung v = .zwischen 0 560000 ∧
-    verguetung { v with grad := .groberGrad } = .zwischen 0 559999 ∧
+    verguetung v = .zwischen 1 560000 ∧
+    verguetung { v with grad := .groberGrad } = .zwischen 1 559999 ∧
     verguetung { v with billig := false } = .keiner .nichtBillig ∧
     verguetung { v with dienstgeberHaetteGehaftet := false } = .keiner .dienstgeberHaetteNichtGehaftet ∧
     verguetung { v with grad := .vorsatz } = .keiner .vorsatzKeinVersehen ∧

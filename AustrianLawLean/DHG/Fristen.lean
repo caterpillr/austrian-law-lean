@@ -54,11 +54,12 @@ Kein Praxisfall: Die Rechtssätze zu §§ 6 und 7 nennen keine Zahlen, die eine 
   `rechtzeitigWortlaut` ohne; die Klage wird für die Verschiebung als Handlung am Fristende behandelt. Der Samstag gilt nach § 903 Satz 3 nicht als freier Tag. Der Kalender (Beispiel `AVG.Fristen.kalender2026`, nur 2026 und 2027) ist Parameter.
 * **Beginn:** Für den Schadenersatzanspruch nach § 2: der spätere Tag aus Schadenseintritt und objektiver Kenntnis von Schaden und Schädiger (RS0055081, RS0055119, RS0055011); für Vergütung und Rückgriff nach §§ 3 und 4: nicht vor der Ersatzleistung an den Dritten (RS0038121), und nicht
   vor der Kenntnis (RS0055011, Analogie). `erhebbarAb` bildet das ab.
+* **Entschuldbare Fehlleistung:** § 6 spricht von Ansprüchen, die auf einem minderen Grad des Versehens beruhen, nennt in der Klammer aber ausdrücklich „§ 3 Abs. 2 bis 4“, also auch Abs 3 (Vergütung des Dienstnehmers bei entschuldbarer Fehlleistung). Das Modell lässt die Frist darum auch für diesen Fall laufen (`unterliegtFrist`); Rechtsprechung dazu wurde nicht gefunden. Schadenersatz und Rückgriff des Dienstgebers gibt es bei entschuldbarer Fehlleistung ohnehin nicht (§ 2 Abs 3, § 4 Abs 3).
 * **Anerkenntnis:** Ein Anerkenntnis unterbricht den Lauf der Frist (RS0034575 im Sinn des § 1497 ABGB): Ein Anerkenntnis binnen der Frist lässt eine neue sechsmonatige Frist ab dem Anerkenntnis beginnen; ein Anerkenntnis nach Fristablauf ändert nichts.
 
 ## Befunde
 
-* Die Frist gilt nur für den minderen Grad des Versehens; bei grobem Versehen und Vorsatz gilt sie nicht, dort sind die allgemeinen Verjährungsfristen maßgebend (`ausgang_nur_bei_mindererGrad`).
+* Die Frist gilt für den minderen Grad des Versehens und (Lesart, siehe oben) für die Vergütung nach § 3 Abs 3 bei entschuldbarer Fehlleistung; bei grobem Versehen und Vorsatz gilt sie nicht, dort sind die allgemeinen Verjährungsfristen maßgebend (`ausgang_grob_und_vorsatz_ohne_paragraph6`, `beispiel_entschuldbar_frist`).
 * Eine Klage am letzten Tag ist rechtzeitig, eine Klage einen Tag später nicht (`beispiel_frist`); ein Fristende an einem Sonntag verschiebt sich auf den Montag, wenn man § 903 Satz 3 ABGB analog anwendet (`beispiel_sonntag`), nach dem bloßen Wortlaut nicht.
 * Wer wortlautgetreu rechtzeitig klagt, ist auch bei Verschiebung rechtzeitig, nie umgekehrt (`wortlaut_rechtzeitig_dann_mitFeiertag`, `mitFeiertag_nicht_umgekehrt`).
 * Ist der Anspruch erloschen, kann der Dienstgeber auch nicht mehr aufrechnen (`erloschen_keine_aufrechnung`, RS0055092).
@@ -107,8 +108,9 @@ def rechtzeitigWortlaut (erhebbar : Datum) (klage : Tag) : Bool := decide (klage
 def rechtzeitigMitFeiertag (k : Kalender) (erhebbar : Datum) (klage : Tag) : Bool :=
   decide (klage ≤ endeMitFeiertag k (fristende erhebbar))
 
-/-- Ob die Frist des § 6 überhaupt gilt: nur für einen Anspruch, der auf einem minderen Grad des Versehens beruht. -/
-def unterliegtFrist (g : Grad) : Bool := g == .mindererGrad
+/-- Ob die Frist des § 6 überhaupt gilt: für einen Anspruch, der auf einem minderen Grad des Versehens beruht, und (Lesart) für die Vergütung bei entschuldbarer Fehlleistung, die § 6 mit „§ 3 Abs. 2 bis 4“ ausdrücklich nennt;
+    nicht bei grobem Versehen und Vorsatz. -/
+def unterliegtFrist (g : Grad) : Bool := g == .mindererGrad || g == .entschuldbareFehlleistung
 
 /-- Ausgang der Prüfung nach § 6. -/
 inductive Ausgang where
@@ -116,7 +118,7 @@ inductive Ausgang where
   | erloschen
   /-- Der Anspruch besteht nach § 6 weiter (rechtzeitig geltend gemacht oder die Frist läuft noch). -/
   | bestehtNachParagraph6
-  /-- § 6 gilt nicht (grobes Versehen, Vorsatz, entschuldbare Fehlleistung); es gelten andere Fristen. -/
+  /-- § 6 gilt nicht (grobes Versehen, Vorsatz); es gelten andere Fristen. -/
   | keinParagraph6
   deriving DecidableEq, Repr
 
@@ -136,10 +138,10 @@ def ausgang (k : Kalender) (g : Grad) (erhebbar : Datum) (anerkenntnis : Option 
 
 /-! ### Sätze zu § 6 -/
 
-/-- Befund (§ 6): Die Frist gilt nur beim minderen Grad des Versehens; bei jedem anderen Grad ist der Ausgang `keinParagraph6`. -/
-theorem ausgang_nur_bei_mindererGrad (k : Kalender) (g : Grad) (e : Datum) (a : Option Datum) (kl : Option Tag) (h : Tag)
-    (hg : g ≠ .mindererGrad) : ausgang k g e a kl h = .keinParagraph6 := by
-  cases g <;> simp_all [ausgang, unterliegtFrist]
+/-- Befund (§ 6): Bei grobem Versehen und bei Vorsatz ist der Ausgang immer `keinParagraph6`: die Frist des § 6 gilt dort nicht. (Definitionssatz, ausgewiesen: wertet `unterliegtFrist` aus, die Aussage steckt im Wortlaut „minderen Grad des Versehens“.) -/
+theorem ausgang_grob_und_vorsatz_ohne_paragraph6 (k : Kalender) (g : Grad) (e : Datum) (a : Option Datum) (kl : Option Tag) (h : Tag)
+    (hg : g = .groberGrad ∨ g = .vorsatz) : ausgang k g e a kl h = .keinParagraph6 := by
+  rcases hg with rfl | rfl <;> simp [ausgang, unterliegtFrist]
 
 /-- Befund (§ 6, § 903 Satz 3 ABGB): Wer nach dem bloßen Wortlaut rechtzeitig klagt, ist auch mit der Verschiebung rechtzeitig. -/
 theorem wortlaut_rechtzeitig_dann_mitFeiertag (k : Kalender) (e : Datum) (klage : Tag) (h : rechtzeitigWortlaut e klage = true) :
@@ -166,7 +168,7 @@ def aufrechenbarNachParagraph6 (a : Ausgang) : Aufrechenbar :=
   | .erloschen => .nein
   | _ => .ja
 
-/-- Befund (RS0055092): Erloschen heißt nicht aufrechenbar. -/
+/-- Befund (RS0055092): Erloschen heißt nicht aufrechenbar. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem erloschen_keine_aufrechnung : aufrechenbarNachParagraph6 .erloschen = .nein := rfl
 
 /-- Beispiele: Der Anspruch ist am 15. Jänner 2027 (Freitag) erhebbar, minderer Grad; Fristende 15. Juli 2027 (Donnerstag). Klage am 15. Juli: besteht; am 16. Juli: erloschen; ohne Klage am 20. Juli: erloschen, am 15. Juli: besteht.
@@ -181,6 +183,12 @@ theorem beispiel_frist :
     ausgang kalender2026 .groberGrad e none none (tagNr 2027 7 20) = .keinParagraph6 ∧
     ausgang kalender2026 .mindererGrad e (some ⟨2027, 6, 1⟩) none (tagNr 2027 12 1) = .bestehtNachParagraph6 ∧
     ausgang kalender2026 .mindererGrad e (some ⟨2027, 7, 16⟩) none (tagNr 2027 12 1) = .erloschen := by
+  decide
+
+/-- Beispiel (Lesart zu § 3 Abs 3): Die Vergütung des Dienstnehmers bei entschuldbarer Fehlleistung ist am 15. Jänner 2027 erhebbar; die Frist läuft bis 15. Juli 2027: ohne Klage am 15. Juli besteht der Anspruch, am 16. Juli ist er erloschen. -/
+theorem beispiel_entschuldbar_frist :
+    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 15) = .bestehtNachParagraph6 ∧
+    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (tagNr 2027 7 16) = .erloschen := by
   decide
 
 /-- Beispiel (Klemmregel und Verschiebung): Der Anspruch ist am 31. August 2026 erhebbar; sechs Monate später gibt es den 31. Februar nicht, das Ende ist der 28. Februar 2027 (Sonntag). Wortlaut: Klage am 1. März 2027 (Montag) verspätet;
@@ -228,17 +236,17 @@ def aufrechnung (k : Kalender) (anspruchErloschen dienstverhaeltnisAufrecht rech
         (if widerspruchsende k zugang < heute then .zulaessig else .frist14TageLaeuft)
     | none => if widerspruchsende k zugang < heute then .zulaessig else .frist14TageLaeuft
 
-/-- Befund (§ 7 Abs 1): Ein rechtzeitiger Widerspruch macht die Aufrechnung während des Dienstverhältnisses (ohne rechtskräftiges Urteil) unzulässig, unabhängig vom Heute. -/
+/-- Befund (§ 7 Abs 1): Ein rechtzeitiger Widerspruch macht die Aufrechnung während des Dienstverhältnisses (ohne rechtskräftiges Urteil) unzulässig, unabhängig vom Heute. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem widerspruch_rechtzeitig_unzulaessig (k : Kalender) (z w h : Tag) (hw : w ≤ widerspruchsende k z) :
     aufrechnung k false true false z (some w) h = .unzulaessigWegenWiderspruch := by
   simp [aufrechnung, hw]
 
-/-- Befund (RS0055092): Ist der Anspruch erloschen, ist die Aufrechnung nie zulässig, was immer der Dienstnehmer tut. -/
+/-- Befund (RS0055092): Ist der Anspruch erloschen, ist die Aufrechnung nie zulässig, was immer der Dienstnehmer tut. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem erloschen_nie_zulaessig (k : Kalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) :
     aufrechnung k true d u z w h = .anspruchErloschen := by
   simp [aufrechnung]
 
-/-- Befund (§ 7 Abs 2, RS0055187): Bei rechtskräftigem Urteil oder nach Beendigung des Dienstverhältnisses beschränkt § 7 nicht (wenn der Anspruch nicht erloschen ist). -/
+/-- Befund (§ 7 Abs 2, RS0055187): Bei rechtskräftigem Urteil oder nach Beendigung des Dienstverhältnisses beschränkt § 7 nicht (wenn der Anspruch nicht erloschen ist). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem urteil_oder_ende_nicht_beschraenkt (k : Kalender) (d u : Bool) (z : Tag) (w : Option Tag) (h : Tag) (hd : d = false ∨ u = true) :
     aufrechnung k false d u z w h = .nichtDurchParagraph7Beschraenkt := by
   rcases hd with hd | hu
