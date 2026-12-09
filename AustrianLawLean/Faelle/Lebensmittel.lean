@@ -41,8 +41,8 @@ Fragen zum Fall:
 * **Fristen (Frage 4):** Die Anordnung an Ort und Stelle gilt als aufgehoben, wenn nicht binnen zwei Wochen ein Bescheid ergeht; nach der Zählung des Modells (Lesart, Annahme 1 in `LMSVG.Massnahmen`) ist das der Montag, 21. Dezember 2026; der Beschlagnahmebescheid muss
   binnen vier Wochen ergehen, also bis Montag, 18. Jänner 2027 (`fristen_massnahme_und_beschlagnahme`). Beide Fristen enden an einem Werktag, die offene Frage der Verschiebung nach § 33 Abs 2 AVG spielt hier keine Rolle.
 * **Verantwortlichkeit (Frage 5):** Ohne nachweisliche Zustimmung und Anordnungsbefugnis ist der Prokurist kein gültiger Beauftragter; verantwortlich ist das Vertretungsorgan (§ 93 LMSVG, § 9 VStG; `verantwortlich_geschaeftsfuehrer`).
-* **Strafrahmen und Verschulden (Frage 6):** Rahmen null bis 35 000 Euro im Erstfall, bis 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall zu vermuten, im Wiederholungsfall muss die Behörde sie nach der Lesart „konkreter Fall“ nachweisen, nach der Lesart
-  „höchste Androhung“ schon im Erstfall nicht (VStG § 5 Abs 1a; `LMSVG.Verfolgung`, Spannung 2; `rahmen_und_vermutung`).
+* **Strafrahmen und Verschulden (Frage 6):** Rahmen null bis 35 000 Euro im Erstfall, bis 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall zu vermuten, im Wiederholungsfall muss die Behörde sie nach der Lesart „konkreter Fall“ nachweisen; diese Lesart hat der VwGH für
+  den Erstfall bestätigt (Ra 2022/10/0087), die Gegenprobe „höchste Androhung“ (Vermutung schon im Erstfall nicht) hat er verneint (VStG § 5 Abs 1a; `LMSVG.Verfolgung`, Spannung 2; `rahmen_und_vermutung`).
 * **Verfolgung (Frage 7):** Erste Verfolgungshandlung bis Dienstag, 7. Dezember 2027, wenn § 90 Abs 7 wie VStG § 31 Abs 1 beginnt (Lesart; `verfolgung_jahresfrist`).
 * **Entschädigung (Frage 8):** Der Einstandswert von 120 Euro übersteigt 150 Euro nicht; keine Entschädigung (`keine_entschaedigung`).
 
@@ -102,7 +102,8 @@ theorem verantwortlich_geschaeftsfuehrer :
   decide
 
 /-- Frage 6: Rahmen 0 bis 35 000 Euro im Erstfall (Tat 7. 12. 2026, Entscheidung 1. 5. 2027, Recht gleich), 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall ohne weiteres anzunehmen (Ungehorsamsdelikt), im Wiederholungsfall muss
-    die Behörde sie nach der Lesart „konkreter Fall“ nachweisen; nach der Lesart „höchste Androhung“ gilt die Vermutung schon im Erstfall nicht (Spannung 2, offen). -/
+    die Behörde sie nach der Lesart „konkreter Fall“ nachweisen; nach der Gegenprobe „höchste Androhung“ gilt die Vermutung schon im Erstfall nicht; diese Lesart hat der VwGH für den Erstfall verneint
+    (Ra 2022/10/0087, Spannung 2). -/
 theorem rahmen_und_vermutung :
     Strafrahmen.anwendbar ⟨2026, 12, 7⟩ ⟨2027, 5, 1⟩ .abs1Lebensmittel false false false = some (.rechtDerTatzeit ⟨0, 3_500_000⟩) ∧
     Strafrahmen.anwendbar ⟨2026, 12, 7⟩ ⟨2027, 5, 1⟩ .abs1Lebensmittel false false true = some (.rechtDerTatzeit ⟨0, 7_000_000⟩) ∧
