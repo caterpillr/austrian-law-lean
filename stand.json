@@ -37444,6 +37444,437 @@
         "AustrianLawLean/GelverkG/Betriebsordnung.lean"
       ],
       "notiz": "Strafbestimmung (Verweis auf § 15 GelverkG)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40281182",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Anordnung des Vollzugs, Strafantritt und Aufschub (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40114277",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Aufschub bei gemeinnützigen Leistungen"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40093801",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Vollzugskostenbeitrag, Abs 2 bis 4 zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40278453",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Höhe der Arbeitsvergütung, Fassung seit 1.7.2026 (7,79 bis 11,68 Euro); Verordnung BGBl. II Nr. 340/2025 nennt für 2026 höhere Beträge, offen",
+      "historisch": [
+        "NOR40203097"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40243571",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Hausgeld und Rücklage; Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40124610",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Verwendung von Hausgeld und Rücklage; nur Abs 2 (Informationspflicht) modelliert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12037123",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 als Verweisungsziel des § 99a"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40281218",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Unterbrechung der Freiheitsstrafe (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR40281219",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "Ausgang (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40281233",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Gelockerter Vollzug (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "133a",
+      "dokumentnummer": "NOR40281235",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Vorläufiges Absehen vom Strafvollzug bei Aufenthaltsverbot (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40269740",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Entlassungsvollzug, Beginn"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40269741",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Entlassungsvollzug, maßgebliche Entlassung"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40145183",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ],
+      "notiz": "Ausgang im Entlassungsvollzug"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40269742",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Zeitpunkt der Entlassung"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40124611",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entlassungshilfe; nur Abs 3 (Zuschuss bei geringen Beträgen) zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40250228",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entscheidung über die bedingte Entlassung (von Amts wegen, Wirksamkeit)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40281239",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Vollzug von Strafen bis 18 Monate, allgemeine Vorschrift (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40281240",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ],
+      "notiz": "Besonderheiten: Entlassungsvorbereitung bei Strafen über drei Monate (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40269745",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ],
+      "notiz": "Entlassung; nur Abs 3 (Zuschuss für Strafen über drei Monate) zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156a",
+      "dokumentnummer": "NOR12037158",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Anrechnung der Vorhaft im Vollzug"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156b",
+      "dokumentnummer": "NOR40281241",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Elektronisch überwachter Hausarrest, Kostenersatz (Fassung seit 1.11.2026)"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156c",
+      "dokumentnummer": "NOR40269747",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Voraussetzungen und Widerruf des Hausarrests"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "156d",
+      "dokumentnummer": "NOR40269748",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ],
+      "notiz": "Entscheidung über den Hausarrest; nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12029580",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ],
+      "notiz": "Anrechnung der Vorhaft"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40269732",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Bedingte Entlassung; Abs 2 mit 1.1.2026 aufgehoben (BGBl. I Nr. 25/2025), nur noch die Hälfte",
+      "historisch": [
+        "NOR40177252"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40250134",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Probezeit bei bedingter Entlassung, nur Abs 1"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40105130",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Weisungen und Anordnung der Bewährungshilfe"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40105132",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Bewährungshilfe; Abs 3 (Jahresprüfung) modelliert"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12028127",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Hauptamtliche Bewährungshelfer (kein Abkürzungsfeld im RIS, kurz ist der Kurztitel)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40202587",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Ehrenamtliche Bewährungshelfer, Abs 2 und 4 zitiert"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40145202",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Auswahl, nur Abs 3 (Betreuungsschlüssel)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12039015",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean"
+      ],
+      "notiz": "Pflichten des Bewährungshelfers, nur Abs 2 (Berichte)"
+    },
+    {
+      "kurz": "Bewährungshilfegesetz",
+      "gesetzesnummer": "10002137",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12039016",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ],
+      "notiz": "Wechsel in der Person des Bewährungshelfers, nur Abs 1"
+    },
+    {
+      "kurz": "Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest",
+      "gesetzesnummer": "20006885",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40121496",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 279/2010, § 3 Z 3 (Beschäftigung)"
+    },
+    {
+      "kurz": "Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest",
+      "gesetzesnummer": "20006885",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40121498",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean",
+        "AustrianLawLean/Faelle/Strafvollzug.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 279/2010, § 5 Abs 1 (22 Euro je angefangenem Kalendertag)"
+    },
+    {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274976",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Verordnung BGBl. II Nr. 340/2025, in Kraft seit 1.1.2026: 8,15 bis 12,22 Euro; nur als Wortlaut zitiert, das Modell rechnet mit § 52 Abs 1 StVG"
     }
   ],
   "judikatur": [
@@ -44372,6 +44803,119 @@
         "AustrianLawLean/KflG/Konzession.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §148",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §52",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean",
+        "AustrianLawLean/StVG/Strafzeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §133a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §126",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §144",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsformen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §147",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Ausgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §156c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVG §156b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVG/Hausarrest.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BewHG/Anordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BewHG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BewHG/Bewaehrungshelfer.lean"
+      ]
     }
   ],
   "abdeckung": [

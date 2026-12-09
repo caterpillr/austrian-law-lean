@@ -27,7 +27,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="52.9" y="696.3" width="30.0" height="23.7" fill="var(--zelle)"><title>Wirtschaftstreuhandberufsgesetz 2017 (247 Dokumente)</title></rect>
 <rect class="k" x="82.8" y="69.0" width="27.9" height="25.0" fill="var(--zelle)"><title>Allgemeine Bergpolizeiverordnung (243 Dokumente)</title></rect>
 <rect class="k" x="110.7" y="69.0" width="27.3" height="25.0" fill="var(--zelle)"><title>Wasserstraßen-Verkehrsordnung (238 Dokumente)</title></rect>
-<rect class="k" x="138.1" y="69.0" width="26.8" height="25.0" fill="var(--zelle)"><title>Strafvollzugsgesetz (233 Dokumente)</title></rect>
 <rect class="k" x="164.8" y="69.0" width="26.8" height="25.0" fill="var(--zelle)"><title>Justizielle Zusammenarbeit in Strafsachen mit den Mitgliedstaaten der  (233 Dokumente)</title></rect>
 <rect class="k" x="191.6" y="69.0" width="26.1" height="25.0" fill="var(--zelle)"><title>Abkommen zur Gründung einer Assoziation EG - Chile (227 Dokumente)</title></rect>
 <rect class="k" x="268.6" y="69.0" width="25.3" height="25.0" fill="var(--zelle)"><title>Lehrpläne für Berufsschulen (Lehrplan 2016) (220 Dokumente)</title></rect>
@@ -380,7 +379,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="306.3" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Konsularvertrag zwischen der Republik Österreich und dem Vereinigten K (49 Dokumente)</title></rect>
 <rect class="k" x="318.2" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Verteilungsgesetz Polen (49 Dokumente)</title></rect>
 <rect class="k" x="330.0" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Eisenbahn-Enteignungsentschädigungsgesetz (49 Dokumente)</title></rect>
-<rect class="k" x="341.8" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Bewährungshilfegesetz (49 Dokumente)</title></rect>
 <rect class="k" x="353.6" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Berner Übereinkunft (Pariser Fassung) (49 Dokumente)</title></rect>
 <rect class="k" x="365.4" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Konvention über die Rechtsstellung der Flüchtlinge (49 Dokumente)</title></rect>
 <rect class="k" x="377.3" y="174.7" width="11.8" height="11.9" fill="var(--zelle)"><title>Militärstrafgesetz (49 Dokumente)</title></rect>
@@ -1148,7 +1146,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="382.1" width="46.9" height="32.5" fill="#9ace9d"><title>BSVG: 4 von 531 Dokumenten im Modell (1%); Bauern-Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="414.6" width="46.9" height="31.7" fill="#85be8b"><title>BDG 1979: 34 von 517 Dokumenten im Modell (7%); Beamten-Dienstrechtsgesetz 1979</title></rect>
 <rect class="m" x="6.0" y="508.2" width="46.9" height="30.7" fill="#95ca99"><title>GSVG: 8 von 501 Dokumenten im Modell (2%); Gewerbliches Sozialversicherungsgesetz</title></rect>
-<rect class="m" x="6.0" y="567.7" width="46.9" height="27.9" fill="#83bc89"><title>StGB: 34 von 456 Dokumenten im Modell (7%); Strafgesetzbuch</title></rect>
+<rect class="m" x="6.0" y="567.7" width="46.9" height="27.9" fill="#80bb87"><title>StGB: 39 von 456 Dokumenten im Modell (9%); Strafgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="622.4" width="46.9" height="24.5" fill="#94ca98"><title>BVergG 2018: 7 von 400 Dokumenten im Modell (2%); Bundesvergabegesetz 2018</title></rect>
 <rect class="m" x="6.0" y="646.9" width="46.9" height="24.4" fill="#85be8b"><title>IO: 26 von 399 Dokumenten im Modell (7%); Insolvenzordnung</title></rect>
 <rect class="m" x="6.0" y="695.7" width="46.9" height="24.3" fill="#84bd8a"><title>BAO: 27 von 397 Dokumenten im Modell (7%); Bundesabgabenordnung</title></rect>
@@ -1163,6 +1161,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="52.9" y="571.0" width="30.0" height="26.4" fill="#93c897"><title>BWG: 6 von 276 Dokumenten im Modell (2%); Bankwesengesetz</title></rect>
 <rect class="m" x="52.9" y="597.4" width="30.0" height="25.6" fill="#8bc290"><title>AußStrG: 12 von 267 Dokumenten im Modell (4%); Außerstreitgesetz</title></rect>
 <rect class="m" x="52.9" y="623.0" width="30.0" height="24.7" fill="#90c795"><title>VersVG: 7 von 258 Dokumenten im Modell (3%); Versicherungsvertragsgesetz</title></rect>
+<rect class="m" x="138.1" y="69.0" width="26.8" height="25.0" fill="#7db884"><title>StVG: 24 von 233 Dokumenten im Modell (10%); Strafvollzugsgesetz</title></rect>
 <rect class="m" x="217.6" y="69.0" width="25.6" height="25.0" fill="#79b580"><title>B-VG: 28 von 223 Dokumenten im Modell (13%); Bundes-Verfassungsgesetz</title></rect>
 <rect class="m" x="243.3" y="69.0" width="25.4" height="25.0" fill="#7eb884"><title>LFG: 22 von 221 Dokumenten im Modell (10%); Luftfahrtgesetz</title></rect>
 <rect class="m" x="293.9" y="69.0" width="25.2" height="25.0" fill="#89c18e"><title>WRG: 11 von 219 Dokumenten im Modell (5%); Wasserrechtsgesetz 1959</title></rect>
@@ -1268,6 +1267,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="210.3" y="174.7" width="12.1" height="11.9" fill="#63a46d"><title>TabStG 2022: 14 von 50 Dokumenten im Modell (28%); Tabaksteuergesetz 2022</title></rect>
 <rect class="m" x="222.4" y="174.7" width="12.1" height="11.9" fill="#7ab581"><title>ARG: 6 von 50 Dokumenten im Modell (12%); Arbeitsruhegesetz</title></rect>
 <rect class="m" x="270.6" y="174.7" width="12.1" height="11.9" fill="#86bf8c"><title>VKrG 2026: 3 von 50 Dokumenten im Modell (6%); Verbraucherkreditgesetz 2026</title></rect>
+<rect class="m" x="341.8" y="174.7" width="11.8" height="11.9" fill="#7db884"><title>Bewährungshilfegesetz: 5 von 49 Dokumenten im Modell (10%); Bewährungshilfegesetz</title></rect>
 <rect class="m" x="507.3" y="174.7" width="11.8" height="11.9" fill="#79b581"><title>APG: 6 von 49 Dokumenten im Modell (12%); Allgemeines Pensionsgesetz</title></rect>
 <rect class="m" x="660.4" y="174.7" width="11.6" height="11.9" fill="#5fa16a"><title>UVG: 15 von 48 Dokumenten im Modell (31%); Unterhaltsvorschußgesetz 1985</title></rect>
 <rect class="m" x="672.0" y="174.7" width="11.6" height="11.9" fill="#93c897"><title>TabMG 1996: 1 von 48 Dokumenten im Modell (2%); Tabakmonopolgesetz 1996</title></rect>
@@ -1375,6 +1375,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="550.3" y="472.7" width="5.0" height="5.1" fill="#7bb782"><title>Verordnung zur Umsetzung des DiStG 2020: 1 von 9 Dokumenten im Modell (11%); Nähere Regelung der Umsetzung des Digitalsteuergesetzes 2020</title></rect>
 <rect class="m" x="692.5" y="477.8" width="4.7" height="4.8" fill="#4d9459"><title>WerbeAbgG 2000: 4 von 8 Dokumenten im Modell (50%); Werbeabgabegesetz 2000</title></rect>
 <rect class="m" x="469.3" y="511.1" width="4.8" height="4.7" fill="#428c50"><title>PunzGebV: 5 von 8 Dokumenten im Modell (62%); Punzierungsgebührenverordnung</title></rect>
+<rect class="m" x="578.6" y="482.6" width="4.7" height="4.8" fill="#66a770"><title>Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest: 2 von 8 Dokumenten im Modell (25%); Vollzug von Strafen und der Untersuchungshaft durch elektronisch überwachten Hausarrest</title></rect>
 <rect class="m" x="588.1" y="482.6" width="4.7" height="4.8" fill="#66a770"><title>BUAG-Zuschlagsverordnung: 2 von 8 Dokumenten im Modell (25%); BUAG-Zuschlagsverordnung</title></rect>
 <rect class="m" x="649.8" y="482.6" width="4.7" height="4.8" fill="#4d9459"><title>PartFörG: 4 von 8 Dokumenten im Modell (50%); Parteien-Förderungsgesetz 2012</title></rect>
 <rect class="m" x="592.9" y="487.4" width="4.7" height="4.8" fill="#307e40"><title>KryptowährungsVO: 7 von 8 Dokumenten im Modell (88%); Kryptowährungsverordnung</title></rect>
@@ -1393,6 +1394,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="551.9" y="600.1" width="2.9" height="2.9" fill="#3f894d"><title>Abgabe von Zuwendungen: 2 von 3 Dokumenten im Modell (67%); Abgabe von Zuwendungen</title></rect>
 <rect class="m" x="587.1" y="579.7" width="2.9" height="2.9" fill="#5da067"><title>Verordnung Einhebungsvergütung AK-Umlage: 1 von 3 Dokumenten im Modell (33%); Höhe der Vergütung für die Einhebung der Arbeiterkammerumlage</title></rect>
 <rect class="m" x="572.5" y="670.3" width="2.9" height="2.9" fill="#5da067"><title>Erneuerbaren-Förderpauschale-Verordnung 2025: 1 von 3 Dokumenten im Modell (33%); Erneuerbaren-Förderpauschale-Verordnung 2025</title></rect>
+<rect class="m" x="585.2" y="588.6" width="3.2" height="2.7" fill="#5da067"><title>Höhe der Arbeitsvergütung der Strafgefangenen: 1 von 3 Dokumenten im Modell (33%); Höhe der Arbeitsvergütung der Strafgefangenen</title></rect>
 <rect class="m" x="666.9" y="683.3" width="2.3" height="2.4" fill="#4d9459"><title>Richtwerte 1.4.2023: 1 von 2 Dokumenten im Modell (50%); Richtwerte nach dem Richtwertgesetz ab 1.4.2023</title></rect>
 <rect class="m" x="673.9" y="717.6" width="2.3" height="2.4" fill="#4d9459"><title>Feststellung der Ausgleichstaxe 2026: 1 von 2 Dokumenten im Modell (50%); Feststellung der Ausgleichstaxe nach dem Behinderteneinstellungsgesetz für das Kalenderjahr 2026</title></rect>
 <text x="9.0" y="79.0" font-size="10" font-weight="700" pointer-events="none">ABGB</text>
@@ -2427,6 +2429,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 232 von 269 513 Dokumenten (1.20%) in 498 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 269 von 269 513 Dokumenten (1.21%) in 502 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

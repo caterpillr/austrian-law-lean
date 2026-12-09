@@ -1045,3 +1045,13 @@ import AustrianLawLean.GelverkG.Strafen
 import AustrianLawLean.GelverkG.Tarif
 import AustrianLawLean.KflG.Betrieb
 import AustrianLawLean.KflG.Konzession
+import AustrianLawLean.BewHG.Anordnung
+import AustrianLawLean.BewHG.Bewaehrungshelfer
+import AustrianLawLean.Faelle.Strafvollzug
+import AustrianLawLean.Fragen.Strafvollzug
+import AustrianLawLean.StVG.Arbeitsverguetung
+import AustrianLawLean.StVG.Ausgang
+import AustrianLawLean.StVG.BedingteEntlassung
+import AustrianLawLean.StVG.Hausarrest
+import AustrianLawLean.StVG.Strafzeit
+import AustrianLawLean.StVG.Vollzugsformen
