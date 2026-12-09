@@ -87,6 +87,21 @@ als Werktage gelten.“; § 26 Abs 2 enthält diesen Zusatz nicht (Gegenschluss,
 Dagegen rechnet das BVwG in W218 2289675-1 (17. 7. 2024, Zustellung ohne Nachweis, Übergabe Freitag
 15. Dezember 2023) „unter Ausklammerung des Wochenendes“ mit dem 20. Dezember 2023, also ohne Samstag. Die
 Frage bleibt offen; `zustellungOhneNachweis` nimmt den Werktagsbegriff als Parameter.
+Issue #5, teilweise (Stand 9. 12. 2026), nur Wegweiser, keine bindende Entscheidung: (a) Die Wendung
+„wobei Samstage nicht als Werktage gelten“ in § 35 Abs 6 ZustG stammt aus BGBl. I Nr. 40/2017
+(Art 2 Z 13, in Kraft ab 13. 4. 2017, RIS NOR40192234; vorher stand dort „am ersten Werktag“ ohne diesen
+Zusatz); § 26 Abs 2 blieb dabei unverändert („am dritten Werktag“, so schon in § 26 idF BGBl. I Nr. 10/2004,
+NOR40050292). Der Gesetzgeber hat den Ausschluss also dort ausdrücklich geschrieben, wo er ihn wollte
+(Gegenschluss, kein Beleg). (b) Die ErläutRV 252 BlgNR XXII. GP (zu BGBl. I Nr. 10/2004) stellen die
+Neufassung des § 26 gegenüber der alten Fassung und sagen zum Samstag nichts. (c) VwGH: im RIS findet sich
+kein Rechtssatz, der den Samstag bei § 26 Abs 2 behandelt (Volltextabfrage, Suchwort „Samstag“ mit
+Norm „ZustG“: nur 2012/11/0106 und 2006/01/0537, beide ohne Aussage dazu; VwGH 2007/16/0207 und
+2007/16/0175 betreffen nur die Vermutung). (d) Verwaltungsgerichte, nicht bindend: BVwG W207 2344205-1
+(1. 9. 2026, Übergabe Mittwoch 4. 3. 2026, ohne Zustellnachweis) nimmt „am 09.03.2026“ (Montag), also
+ohne den Samstag 7. 3.; ebenso BVwG W218 2289675-1 (oben). LVwG Wien VGW-031/068/4238/2024 (4. 10. 2024)
+rechnet bei Übergabe am Donnerstag 27. 4. 2023 mit Freitag 28. 4. als erstem und Mittwoch 3. 5. 2023 als
+drittem Werktag (1. 5. Feiertag) und begründet den Ausschluss des Samstags mit „gemäß § 35
+Abs. 6 Zustellgesetz“, was nach dem Wortlaut nur für § 35 gilt (Analogie des Gerichts).
 (2) Der Tag, an dem das hinterlegte Dokument behoben werden könnte, ist im
 Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier Tag des Kalenders ist
 (Annahme). (3) Liegt die Rückkehr nach dem Ende der Abholfrist, wird im Modell nicht zugestellt;
@@ -263,6 +278,22 @@ example :
     zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 12 22) = .zugestellt (tagNr 2026 12 28) ∧
     zustellungOhneNachweis (werktagMoSa kalender2026) (tagNr 2026 4 1) = .zugestellt (tagNr 2026 4 4) ∧
     zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) := by
+  decide
+
+/-- Gegenlesart zu `werktagMoSa` (Issue #5, offen): Samstag zählt nicht als Werktag, wie es die Verwaltungsgerichte
+    (BVwG W207 2344205-1, W218 2289675-1; nicht bindend) rechnen. Übergabe Freitag 11. Dezember 2026: Montag 14.,
+    Dienstag 15., Mittwoch 16. Dezember (statt Dienstag 15.); Übergabe Mittwoch 4. März 2026: Montag 9. März
+    (statt Samstag 7. März). Beide Lesarten gehen an Tagen ohne Samstag im Lauf gleich aus (Montag 2. November
+    2026 gilt beidemal am Donnerstag 5. November). -/
+example :
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 12 11) =
+      .zugestellt (tagNr 2026 12 16) ∧
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 12 11) = .zugestellt (tagNr 2026 12 15) ∧
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 3 4) =
+      .zugestellt (tagNr 2026 3 9) ∧
+    zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 3 4) = .zugestellt (tagNr 2026 3 7) ∧
+    zustellungOhneNachweis (fun t => werktagMoSa {} t && decide (wtNr t ≠ 5)) (tagNr 2026 11 2) =
+      zustellungOhneNachweis (werktagMoSa {}) (tagNr 2026 11 2) := by
   decide
 
 /-! ## Zustellung mit Zustellnachweis, zu eigenen Handen (§§ 21, 22 ZustG) -/

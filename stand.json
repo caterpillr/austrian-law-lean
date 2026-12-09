@@ -7970,6 +7970,9 @@
       "dokumentnummer": "NOR40096041",
       "dateien": [
         "AustrianLawLean/ZustG/Zustellung.lean"
+      ],
+      "historisch": [
+        "NOR40050292"
       ]
     },
     {
@@ -7981,7 +7984,10 @@
       "dateien": [
         "AustrianLawLean/ZustG/Zustellung.lean"
       ],
-      "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)"
+      "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)",
+      "historisch": [
+        "NOR40192234"
+      ]
     },
     {
       "kurz": "VwGVG",
