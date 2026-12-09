@@ -50065,6 +50065,14 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MRG §16 Abs7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
     }
   ],
   "abdeckung": [

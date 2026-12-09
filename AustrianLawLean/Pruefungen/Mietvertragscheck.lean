@@ -154,6 +154,15 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   Interesse der Mieterin; für den Abschlag, der die Mieterin belastet, gilt das nicht ohne Weiteres. Läse man
   den Abschlag schon bei der bloßen Vereinbarung einer Befristung, wäre der Höchstzins im Beispiel 475,65
   statt 634,20 Euro. Der Bericht zeigt beide Zahlen.
+  Issue #107, teilweise: Zweck des Abschlags nach OGH 5Ob29/11t vom 29. 3. 2011 (`JJT_20110329_OGH0002_0050OB00029_11T0000_000`,
+  Entscheidungstext; der Gesetzgeber habe den Abschlag nach AB 1268 BlgNR XVIII. GP 12 damit begründet, dass): „ein befristetes Mietrecht für den Mieter von
+  geringerem Wert ist, weil er erhöhte Aufwendungen für den Wohnungswechsel hat; beim Vermieter steht aber den
+  verringerten Mietzinseinnahmen der Wert einer erhöhten Verfügbarkeit gegenüber“. Das stützt die Lesart (ein
+  Vertrag, der nach § 29 Abs 3 lit a MRG als unbefristet gilt, gibt der Vermieterin keine erhöhte Verfügbarkeit),
+  entscheidet die Frage aber nicht: Keine Entscheidung behandelt den Abschlag bei nicht durchsetzbarer
+  Befristung (Volltextsuche „Befristungsabschlag“ in Justiz, 33 Entscheidungen, bis 5Ob46/26i vom 30. 7. 2026
+  durchgesehen; dort nur Fristen und der Abschlag bei wirksamer Kettenbefristung). RS0131441 (5Ob18/17h) und
+  RS0119038 (5Ob72/04f) betreffen § 46c MRG und die Vertragsverlängerung, nicht die Wirksamkeit der Befristung.
 * **Fristen bei nicht durchsetzbarer Befristung:** Anders als beim Abschlag gilt die Verlängerung der Frist
   des § 16 Abs 8 MRG auch dann (OGH 5Ob211/22y, RS0134476; die ältere Linie, bei nicht durchsetzbarer Befristung gebe es keine Verlängerung, ist aufgegeben; RS0126514 gilt nur noch für den Beginn mit dem Abschluss).
   Die zehnjährige Verjährung („in diesem Fall“) wird als Lesart mitgezogen.
