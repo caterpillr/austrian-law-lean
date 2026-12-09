@@ -52,6 +52,7 @@ Abgefragt: `ris.py judikatur "BewHG"`, `"BewHG §2"`, `"BewHG §12"`, `"BewHG §
 * **Erklärung des Dienststellenleiters:** Dass die Barauslagen im Durchschnitt um mindestens ein Drittel höher sind, setzt das Gesetz „nach der Erklärung des Dienststellenleiters“ voraus; das Modell
   prüft nur die Rechnung (`erhoehungVoraussetzung`) und nimmt die Erklärung als gegeben (`entschaedigungCent` mit Parameter `erhoeht`).
 * **Schöffenfähigkeit:** Ob jemand fähig ist, das Amt eines Geschworenen oder Schöffen auszuüben, ist Parameter (die Voraussetzungen stehen im Geschworenen- und Schöffengesetz 1990, hier nicht modelliert).
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `erhoehung_mono` und die Beispiele.
 * **Voraussichtliche Verhinderung:** Die Prognose („voraussichtlich“) ist Parameter in Tagen.
 
 ## Nicht modelliert
@@ -150,52 +151,52 @@ def sechsWochenTage : Nat := 42
 /-- § 22 Abs 1 Z 2 BewHG: Ein Wechsel ist nötig, wenn die voraussichtliche Verhinderung sechs Wochen übersteigt (`verhindertTage`: voraussichtliche Dauer in Tagen). -/
 def wechselNoetig (verhindertTage : Nat) : Bool := decide (sechsWochenTage < verhindertTage)
 
-/-- Unter 21 Jahren ist niemand zulässig, auch nicht aus besonderen Gründen. -/
+/-- Unter 21 Jahren ist niemand zulässig, auch nicht aus besonderen Gründen. (ausgewiesen: entfaltet die Definition) -/
 theorem alter_unter_21_nie (j : Nat) (h : j < 21) (b : Bool) : altersZulaessig j b = false := by
   unfold altersZulaessig altersstufe
   simp [h]
 
-/-- Ab 24 Jahren braucht es keine besonderen Gründe. -/
+/-- Ab 24 Jahren braucht es keine besonderen Gründe. (ausgewiesen: entfaltet die Definition) -/
 theorem ab_24_nie_ausnahme (j : Nat) (h : 24 ≤ j) (b : Bool) : altersZulaessig j b = true := by
   unfold altersZulaessig altersstufe
   have h1 : ¬ j < 21 := by omega
   have h2 : ¬ j < 24 := by omega
   simp [h1, h2]
 
-/-- Zwischen 21 und 23 Jahren entscheiden allein die besonderen Gründe. -/
+/-- Zwischen 21 und 23 Jahren entscheiden allein die besonderen Gründe. (ausgewiesen: entfaltet die Definition) -/
 theorem alter_21_bis_23_nur_mit_gruenden (j : Nat) (h1 : 21 ≤ j) (h2 : j < 24) (b : Bool) : altersZulaessig j b = b := by
   unfold altersZulaessig altersstufe
   have h3 : ¬ j < 21 := by omega
   simp [h3, h2]
 
-/-- Wer zu Aufgaben der Sicherheits- oder Kriminalpolizei verwendet wird, wird nie aufgenommen, wenn das Alter stimmt. -/
+/-- Wer zu Aufgaben der Sicherheits- oder Kriminalpolizei verwendet wird, wird nie aufgenommen, wenn das Alter stimmt. (ausgewiesen: entfaltet die Definition) -/
 theorem polizei_nie (j : Nat) (b f o a : Bool) (h : altersZulaessig j b = true) : aufnahme j b true f o a = .ausgeschlossen .polizei := by
   unfold aufnahme
   simp [h]
 
-/-- Wer zu jung ist, wird nie aufgenommen, was immer sonst zutrifft. -/
+/-- Wer zu jung ist, wird nie aufgenommen, was immer sonst zutrifft. (ausgewiesen: entfaltet die Definition) -/
 theorem zu_jung_nie_aufgenommen (j : Nat) (b p f o a : Bool) (h : altersZulaessig j b = false) : aufnahme j b p f o a = .ausgeschlossen .alter := by
   unfold aufnahme
   simp [h]
 
-/-- „Möglich“ gilt nur, wenn alle Voraussetzungen vorliegen. -/
+/-- „Möglich“ gilt nur, wenn alle Voraussetzungen vorliegen. (ausgewiesen: entfaltet die Definition) -/
 theorem moeglich_nur_bei_allen_voraussetzungen (j : Nat) (b p f o a : Bool) (h : aufnahme j b p f o a = .moeglich) :
     altersZulaessig j b = true ∧ p = false ∧ f = true ∧ (o = true ∨ a = true) := by
   unfold aufnahme at h
   generalize altersZulaessig j b = z at h ⊢
   cases z <;> cases p <;> cases f <;> cases o <;> cases a <;> simp at h ⊢
 
-/-- Die Entschädigung wächst nie mit weniger Schützlingen. -/
+/-- Die Entschädigung wächst nie mit weniger Schützlingen. (ausgewiesen: entfaltet die Definition) -/
 theorem entschaedigung_mono (n m : Nat) (h : n ≤ m) (e : Bool) : entschaedigungCent n e ≤ entschaedigungCent m e := by
   unfold entschaedigungCent
   exact Nat.mul_le_mul_right _ h
 
-/-- Die Erhöhung beträgt höchstens ein Drittel der Grundentschädigung. -/
+/-- Die Erhöhung beträgt höchstens ein Drittel der Grundentschädigung. (ausgewiesen: entfaltet die Definition) -/
 theorem entschaedigung_hoechstens_ein_drittel_mehr :
     entschaedigungJeSchuetzlingCent true ≤ entschaedigungJeSchuetzlingCent false + entschaedigungJeSchuetzlingCent false / 3 := by
   decide
 
-/-- Die Erhöhung ist nie niedriger als die Grundentschädigung. -/
+/-- Die Erhöhung ist nie niedriger als die Grundentschädigung. (ausgewiesen: entfaltet die Definition) -/
 theorem entschaedigung_erhoeht_nie_weniger (n : Nat) : entschaedigungCent n false ≤ entschaedigungCent n true := by
   unfold entschaedigungCent entschaedigungJeSchuetzlingCent
   simp only [Bool.false_eq_true, ↓reduceIte]
@@ -207,14 +208,14 @@ theorem erhoehung_mono (a b : Nat) (h : a ≤ b) (ha : erhoehungVoraussetzung a 
   simp at *
   omega
 
-/-- Hauptamtlicher Sollwert: bei mehr Schützlingen nie leichter eingehalten. -/
+/-- Hauptamtlicher Sollwert: bei mehr Schützlingen nie leichter eingehalten. (ausgewiesen: entfaltet die Definition) -/
 theorem betreuung_hauptamtlich_nur_bei_ueberschreitung (s v : Nat) (h : betreuungHauptamtlich s v = .ueberSollwert) : 35 * v < s := by
   unfold betreuungHauptamtlich at h
   split at h
   · simp at h
   · omega
 
-/-- Wechsel nur bei Verhinderung über sechs Wochen. -/
+/-- Wechsel nur bei Verhinderung über sechs Wochen. (ausgewiesen: entfaltet die Definition) -/
 theorem wechsel_noetig_nur_ueber_sechs_wochen (t : Nat) (h : wechselNoetig t = true) : 42 < t := by
   unfold wechselNoetig sechsWochenTage at h
   simpa using h

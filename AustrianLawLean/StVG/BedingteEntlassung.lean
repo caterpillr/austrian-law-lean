@@ -71,11 +71,15 @@ Eine Entscheidung dazu, ob die Vorhaft für die „mindestens drei Monate“ zä
 
 ## Annahmen (Lesart)
 
-* **Hälfte und zwei Drittel** werden an den Tagen der Strafzeit gemessen und ohne Rundung verglichen (`haelfteErreicht`: `Strafzeit ≤ 2 · verbüßt`; `zweiDrittelErreicht`:
+* **Hälfte und zwei Drittel** werden an den Tagen der zu verbüßenden Strafzeit gemessen und ohne Rundung verglichen (`haelfteErreicht`: `Strafzeit ≤ 2 · verbüßt`; `zweiDrittelErreicht`:
   `2 · Strafzeit ≤ 3 · verbüßt`). Ob eine Strafe von 18 Monaten nach der Zahl der Tage oder nach Monaten halbiert wird, sagt das Gesetz nicht.
+* **Teilbedingte Strafe:** § 46 Abs 1 StGB rechnet die Hälfte von „des nicht bedingt nachgesehenen Teils“. Das Modell rechnet deshalb von `Vollzug.zuVerbuessen` (Strafzeit abzüglich des Felds `nachgesehen`),
+  nicht von der verhängten Strafzeit (Beispiel `teilbedingte_strafe_beispiel`). Die drei Monate und die fünfzehn Jahre zählen vom Antritt.
 * **Drei Monate** sind die Tage von `plusMonate antritt 3` (Klemmregel); die Vorhaft zählt als verbüßt (§ 156a StVG, § 38 StGB). Beides ist Lesart ohne Rechtsprechungsfund.
 * **Nicht eingerechnete Zeit** (§ 99 Abs 4 StVG) steht im Feld `nichtEingerechnet` des Vollzugs und zählt nicht als verbüßt.
 * **Prognose, Weisungen, Probezeit:** Parameter beziehungsweise nicht modelliert (§ 46 Abs 1 und 4 StGB).
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `verbuesst_mono`, `stufe_mono`,
+  `zweiDrittel_impl_haelfte`, `uebersteigt_mono`, `zuschuss_viertel_mono` und die Beispiele.
 * **Vierteljahr** in § 152 Abs 1 Satz 3: drei Monate mit der Klemmregel (`plusMonate`); das Gesetz regelt die Berechnung nicht.
 
 ## Nicht modelliert
@@ -117,8 +121,8 @@ inductive Stufe where
 
 /-- Die Stufe am Tag `t` (§ 46 Abs 1 StGB, § 152 Abs 1 StVG); die Vorhaft zählt als verbüßt, nicht eingerechnete Zeit nicht (Lesart, siehe oben). -/
 def stufe (v : Vollzug) (t : Tag) : Stufe :=
-  if haelfteErreicht v.gesamtTage (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t) then
-    if zweiDrittelErreicht v.gesamtTage (v.verbuesst t) then .zweiDrittel else .haelfte
+  if haelfteErreicht v.zuVerbuessen (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t) then
+    if zweiDrittelErreicht v.zuVerbuessen (v.verbuesst t) then .zweiDrittel else .haelfte
   else .nochNicht
 
 /-- Ergebnis der Prüfung der bedingten Entlassung aus einer zeitlichen Freiheitsstrafe. -/
@@ -154,13 +158,13 @@ def entscheidungspflichtNach15Jahren (v : Vollzug) (t : Tag) : Bool := decide (f
 /-- § 152 Abs 1 Satz 3 Z 1 StVG: Die Hälfte der zeitlichen Freiheitsstrafe wird innerhalb des nächsten Vierteljahres erreicht, aber noch nicht heute (Lesart,
     siehe oben). -/
 def vonAmtsWegenHaelfte (v : Vollzug) (t : Tag) : Bool :=
-  haelfteErreicht v.gesamtTage (v.verbuesst (Datum.toTag (plusMonate (Datum.ofTag t) 3)))
-    && !haelfteErreicht v.gesamtTage (v.verbuesst t)
+  haelfteErreicht v.zuVerbuessen (v.verbuesst (Datum.toTag (plusMonate (Datum.ofTag t) 3)))
+    && !haelfteErreicht v.zuVerbuessen (v.verbuesst t)
 
 /-- § 152 Abs 1 Satz 3 Z 2 StVG: Zwei Drittel der zeitlichen Freiheitsstrafe werden innerhalb des nächsten Vierteljahres erreicht, aber noch nicht heute. -/
 def vonAmtsWegenZweiDrittel (v : Vollzug) (t : Tag) : Bool :=
-  zweiDrittelErreicht v.gesamtTage (v.verbuesst (Datum.toTag (plusMonate (Datum.ofTag t) 3)))
-    && !zweiDrittelErreicht v.gesamtTage (v.verbuesst t)
+  zweiDrittelErreicht v.zuVerbuessen (v.verbuesst (Datum.toTag (plusMonate (Datum.ofTag t) 3)))
+    && !zweiDrittelErreicht v.zuVerbuessen (v.verbuesst t)
 
 /-- § 152 Abs 1 Satz 3 StVG: Über die bedingte Entlassung ist von Amts wegen zu entscheiden. -/
 def vonAmtsWegen (v : Vollzug) (t : Tag) : Bool := vonAmtsWegenHaelfte v t || vonAmtsWegenZweiDrittel v t
@@ -188,9 +192,9 @@ inductive Absehen where
     rechtlichen oder tatsächlichen Hindernisse (Z 3); `listendelikt`: Verurteilung wegen eines der in Abs 2 genannten Delikte; `schwereVerlangtVollzug`: ausnahmsweiser Bedarf des
     weiteren Vollzugs (Wertung, Parameter). -/
 def absehen (v : Vollzug) (t : Tag) (verbot ausreiseBereit hindernisfrei listendelikt schwereVerlangtVollzug : Bool) : Absehen :=
-  if !(haelfteErreicht v.gesamtTage (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t)) then .zeitNichtErreicht
+  if !(haelfteErreicht v.zuVerbuessen (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t)) then .zeitNichtErreicht
   else if !(verbot && ausreiseBereit && hindernisfrei) then .voraussetzungFehlt
-  else if listendelikt && !zweiDrittelErreicht v.gesamtTage (v.verbuesst t) && schwereVerlangtVollzug then .ausgeschlossenWegenSchwereDerTat
+  else if listendelikt && !zweiDrittelErreicht v.zuVerbuessen (v.verbuesst t) && schwereVerlangtVollzug then .ausgeschlossenWegenSchwereDerTat
   else .vorlaeufigAbzusehen
 
 /-- § 156 Abs 3 StVG: Der Zuschuss darf höchstens so viele Viertel des Betrages nach § 150 Abs 3 betragen: 0 bei Strafzeit bis zu drei Monaten, 1 über drei, 2 über sechs, 3 über
@@ -201,10 +205,22 @@ def zuschussViertel (s : Strafzeit) : Nat :=
 /-- § 156 Abs 3 StVG: Höchstbetrag des Zuschusses in Cent bei dem Betrag `betrag150` (Cent) nach § 150 Abs 3 (Hälfte des unpfändbaren Freibetrags, Parameter), abgerundet. -/
 def zuschussHoechstCent (betrag150 : Nat) (s : Strafzeit) : Nat := betrag150 * zuschussViertel s / 4
 
-/-- Mehr verbüßte Tage machen die bedingte Entlassung nie weniger möglich: Die Stufe sinkt nicht, wenn `t` wächst (Monotonie, soweit die Vorhaft gleich bleibt). -/
+/-- Mit dem Tag `t` wächst die Zahl der verbüßten Tage (Monotonie, soweit die Vorhaft gleich bleibt); `stufe_mono` folgt daraus. -/
 theorem verbuesst_mono (v : Vollzug) {a b : Nat} (h : a ≤ b) : v.verbuesst a ≤ v.verbuesst b := by
   unfold Vollzug.verbuesst
   omega
+
+/-- Mehr verbüßte Tage machen die bedingte Entlassung nie weniger möglich: Ist die zeitliche Voraussetzung am Tag `a` erfüllt (Stufe nicht „noch nicht“), dann auch an jedem späteren Tag `b`. -/
+theorem stufe_mono (v : Vollzug) {a b : Tag} (h : a ≤ b) (ha : stufe v a ≠ .nochNicht) : stufe v b ≠ .nochNicht := by
+  have hv : v.verbuesst a ≤ v.verbuesst b := verbuesst_mono v h
+  unfold stufe at *
+  by_cases h1 : (haelfteErreicht v.zuVerbuessen (v.verbuesst a) && decide (dreiMonateTage v.antritt ≤ v.verbuesst a)) = true
+  · have h2 : (haelfteErreicht v.zuVerbuessen (v.verbuesst b) && decide (dreiMonateTage v.antritt ≤ v.verbuesst b)) = true := by
+      simp only [Bool.and_eq_true, haelfteErreicht, decide_eq_true_eq] at h1 ⊢
+      omega
+    simp only [h2, ↓reduceIte]
+    split <;> simp
+  · simp [h1] at ha
 
 /-- Zwei Drittel sind immer auch die Hälfte. -/
 theorem zweiDrittel_impl_haelfte (g v : Nat) (h : zweiDrittelErreicht g v = true) : haelfteErreicht g v = true := by
@@ -213,48 +229,48 @@ theorem zweiDrittel_impl_haelfte (g v : Nat) (h : zweiDrittelErreicht g v = true
   simp at h ⊢
   omega
 
-/-- Die Stufe „zwei Drittel“ gibt es nur nach der Hälfte (und nach drei Monaten): Aus `stufe = zweiDrittel` folgt die Hälfte und die Dreimonatsgrenze. -/
+/-- Die Stufe „zwei Drittel“ gibt es nur nach der Hälfte (und nach drei Monaten): Aus `stufe = zweiDrittel` folgt die Hälfte und die Dreimonatsgrenze. (ausgewiesen: entfaltet die Definition) -/
 theorem zweiDrittel_nur_nach_haelfte (v : Vollzug) (t : Tag) (h : stufe v t = .zweiDrittel) :
-    haelfteErreicht v.gesamtTage (v.verbuesst t) = true ∧ dreiMonateTage v.antritt ≤ v.verbuesst t := by
+    haelfteErreicht v.zuVerbuessen (v.verbuesst t) = true ∧ dreiMonateTage v.antritt ≤ v.verbuesst t := by
   unfold stufe at h
-  by_cases h1 : (haelfteErreicht v.gesamtTage (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t)) = true
+  by_cases h1 : (haelfteErreicht v.zuVerbuessen (v.verbuesst t) && decide (dreiMonateTage v.antritt ≤ v.verbuesst t)) = true
   · simp at h1
     exact h1
   · simp [h1] at h
 
-/-- Ohne die erreichte Zeit gibt es nie eine bedingte Entlassung. -/
+/-- Ohne die erreichte Zeit gibt es nie eine bedingte Entlassung. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_zeit_nie_entlassen (v : Vollzug) (t : Tag) (p : Bool) (h : stufe v t = .nochNicht) :
     pruefe v t p = .zeitNichtErreicht := by
   unfold pruefe
   rw [h]
 
-/-- Ohne günstige Prognose nie bedingt nachzusehen, auch wenn die Zeit erreicht ist. -/
+/-- Ohne günstige Prognose nie bedingt nachzusehen, auch wenn die Zeit erreicht ist. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_prognose_nie_entlassen (v : Vollzug) (t : Tag) : pruefe v t false ≠ .bedingtNachzusehen := by
   unfold pruefe
   cases stufe v t <;> simp
 
-/-- Sobald die Zeit erreicht ist, entscheidet allein die Prognose (Nicht-Leerheit beider Ausgänge, siehe `bedingte_entlassung_beispiele`). -/
+/-- Sobald die Zeit erreicht ist, entscheidet allein die Prognose (Nicht-Leerheit beider Ausgänge, siehe `bedingte_entlassung_beispiele`). (ausgewiesen: entfaltet die Definition) -/
 theorem prognose_entscheidet (v : Vollzug) (t : Tag) (h : stufe v t ≠ .nochNicht) :
     pruefe v t true = .bedingtNachzusehen ∧ pruefe v t false = .prognoseNichtGuenstig := by
   unfold pruefe
   cases hs : stufe v t <;> simp_all
 
-/-- § 46 Abs 6 StGB: Vor fünfzehn Jahren nie eine bedingte Entlassung aus lebenslanger Freiheitsstrafe, auch bei günstiger Prognose. -/
+/-- § 46 Abs 6 StGB: Vor fünfzehn Jahren nie eine bedingte Entlassung aus lebenslanger Freiheitsstrafe, auch bei günstiger Prognose. (ausgewiesen: entfaltet die Definition) -/
 theorem lebenslang_nie_vor_15_jahren (v : Vollzug) (t : Tag) (p : Bool) (h : v.verbuesst t < fuenfzehnJahreTage v.antritt) :
     pruefeLebenslang v t p = .zeitNichtErreicht := by
   unfold pruefeLebenslang
   simp
   omega
 
-/-- § 46 Abs 5 Satz 2 StGB: Wer fünfzehn Jahre verbüßt hat, dessen bedingte Entlassung ist zu entscheiden. -/
+/-- § 46 Abs 5 Satz 2 StGB: Wer fünfzehn Jahre verbüßt hat, dessen bedingte Entlassung ist zu entscheiden. (ausgewiesen: entfaltet die Definition) -/
 theorem nach_15_jahren_entscheiden (v : Vollzug) (t : Tag) (h : fuenfzehnJahreTage v.antritt ≤ v.verbuesst t) :
     entscheidungspflichtNach15Jahren v t = true := by
   unfold entscheidungspflichtNach15Jahren
   simpa using h
 
-/-- § 152 Abs 1 Satz 3 StVG: Von Amts wegen wird nur entschieden, solange die Hälfte (beziehungsweise zwei Drittel) noch nicht erreicht ist (Lesart). -/
+/-- § 152 Abs 1 Satz 3 StVG: Von Amts wegen wird nur entschieden, solange die Hälfte (beziehungsweise zwei Drittel) noch nicht erreicht ist (Lesart). (ausgewiesen: entfaltet die Definition) -/
 theorem von_amts_wegen_nur_wenn_noch_nicht_erreicht (v : Vollzug) (t : Tag) (h : vonAmtsWegen v t = true) :
-    haelfteErreicht v.gesamtTage (v.verbuesst t) = false ∨ zweiDrittelErreicht v.gesamtTage (v.verbuesst t) = false := by
+    haelfteErreicht v.zuVerbuessen (v.verbuesst t) = false ∨ zweiDrittelErreicht v.zuVerbuessen (v.verbuesst t) = false := by
   unfold vonAmtsWegen vonAmtsWegenHaelfte vonAmtsWegenZweiDrittel at h
   simp at h
   rcases h with ⟨_, h⟩ | ⟨_, h⟩
@@ -331,6 +347,16 @@ theorem zuschuss_beispiele :
     zuschussViertel { monate := 3 } = 0 ∧ zuschussViertel { monate := 3, tage := 1 } = 1 ∧ zuschussViertel { monate := 4 } = 1 ∧
     zuschussViertel { monate := 7 } = 2 ∧ zuschussViertel { monate := 10 } = 3 ∧
     zuschussHoechstCent 60000 { monate := 4 } = 15000 := by
+  decide
+
+/-- Beispiel (teilbedingte Strafe, § 43a StGB): 18 Monate (547 Tage), davon 365 Tage bedingt nachgesehen; zu verbüßen sind 182 Tage. Die Hälfte des nicht bedingt nachgesehenen Teils (91 Tage) ist am
+    5. April 2027 erreicht (die drei Monate, 90 Tage, schon am 4. April), nicht erst nach der Hälfte der verhängten Strafe (274 Tage; da wäre der Strafrest längst verbüßt). Zwei Drittel von 182 Tagen
+    sind 122 Tage: ab dem 6. Mai 2027. -/
+theorem teilbedingte_strafe_beispiel :
+    let v : Vollzug := { antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 18 }, nachgesehen := 365 }
+    v.gesamtTage = 547 ∧ v.zuVerbuessen = 182 ∧
+    stufe v (tagNr 2027 4 4) = .nochNicht ∧ stufe v (tagNr 2027 4 5) = .haelfte ∧ stufe v (tagNr 2027 5 5) = .haelfte ∧
+    stufe v (tagNr 2027 5 6) = .zweiDrittel := by
   decide
 
 end AustrianLawLean.StVG.BedingteEntlassung

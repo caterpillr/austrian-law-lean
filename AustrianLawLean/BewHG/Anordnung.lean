@@ -39,8 +39,9 @@ Abgefragt: `ris.py judikatur "StGB §50"`, `"StGB §52"`, `"StGB §48"` und `"Be
 * **RS0131914 (OGH 11Os154/17g, 30.1.2018, zu § 50 Abs 2 Z 2a StGB):** „Anordnung der Bewährungshilfe aus Anlass der bedingten Entlassung aus dem unbedingten Teil einer teilbedingten
   Freiheitstrafe (die bereits zur Bewährungshilfe im Erkenntnisverfahren führte) ist nicht überflüssig, bliebe doch sonst nicht nur der Bruch der Bewährungsaufsicht in Bezug auf den Vollzug des
   Strafrests folgenlos, sondern wäre auch die in den Fällen des § 50 Abs 2 Z 1 bis Z 3 StGB nach § 52 Abs 3 letzter Satz StGB normierte verpflichtende Überprüfung der weiteren Notwendigkeit der
-  Bewährungshilfe jedenfalls nach Ablauf eines Jahres seit der Entlassung mangels Anordnung derselben aus Anlass der bedingten Entlassung nicht wirksam statuiert.“ Der OGH liest „Z 1 bis 3“ des
-  § 52 Abs 3 hier als Verweis auf die Fälle Z 1, 2, 2a und 3 (so das Modell, `jahrespruefung`; ob Z 2a eingeschlossen ist, sagt der Rechtssatz nicht ausdrücklich).
+  Bewährungshilfe jedenfalls nach Ablauf eines Jahres seit der Entlassung mangels Anordnung derselben aus Anlass der bedingten Entlassung nicht wirksam statuiert.“ Der Rechtssatz
+  (Norm: § 50 Abs 2 Z 2a) hält die Überprüfung nach § 52 Abs 3 für einen Fall der Z 2a für bedeutsam; dass „Z 1 bis 3“ ausdrücklich auch die Z 2a einschließt, sagt er nicht. Das Modell liest „Z 1 bis 3“
+  als Zahlenbereich einschließlich Z 2a (Lesart, `jahrespruefung`).
 * **RS0131740 (OGH 15Os133/17y, 24.10.2017, zu § 48 Abs 1 StGB):** „Nach § 48 Abs 1 dritter Satz zweiter Fall StGB kommt es nicht auf die Reststrafe an, und es ist im Falle einer teilbedingten
   Strafnachsicht (§ 43a Abs 3 und 4 StGB) nicht erforderlich, dass der unbedingte Strafteil, aus dem entlassen wird, die Grenze von einem Jahr übersteigt. Es genügt, wenn die Summe von bedingtem
   und unbedingtem Strafteil jenseits dieser Grenze liegt, um im Falle einer bedingten Entlassung aus dem unbedingten Strafteil eine Probezeit von fünf Jahren aussprechen zu müssen.“ Das Modell
@@ -67,8 +68,11 @@ Nicht modelliert: RS0091885 (OGH 9Os141/86: Strafrest unter einem Jahr, Probezei
 ## Annahmen (Lesart)
 
 * **Fristende:** Das Gesetz sagt nicht, wie „sechs Monate“ und „Ablauf eines Jahres seit der Entlassung“ zu zählen sind. Das Modell rechnet mit der Monats- und Jahresregel des § 32 Abs 2 AVG (`plusMonate`,
-  `plusJahre`, Klemmung auf den letzten Tag des Zielmonats) und nennt den ersten Tag nach der Frist; das ist eine Lesart und keine gesetzliche Anordnung. Das Ende einer Frist, die auf einen Samstag, Sonntag oder
-  Feiertag fällt, wird nicht verschoben.
+  `plusJahre`, Klemmung auf den letzten Tag des Zielmonats) und nennt den Tag, der dem Ausgangstag nach Monats- oder Jahreszahl entspricht: als Fälligkeitstag des Berichts (`ersterBericht`) und als frühesten
+  Tag der Entscheidung (`jahrespruefungTag`); ob dieser Tag noch zur Frist gehört (§ 32 Abs 2 AVG: Fristende) oder erst der Folgetag zählt („nach Ablauf“), sagt das Gesetz nicht. Das ist eine Lesart und keine
+  gesetzliche Anordnung; das Ende einer Frist, die auf einen Samstag, Sonntag oder Feiertag fällt, wird nicht verschoben. Für die Mindestdauer nach § 50 Abs 3 Satz 2 („für das erste Jahr“, „für die ersten drei Jahre
+  nach der Entlassung“) zählt der Entlassungstag als erster Tag; `mindestEnde` ist der erste Tag ohne Anordnung (Lesart).
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `stets_geht_vor` (Zusammentreffen, Lesart) und die Beispiele.
 * **Urteile des Gerichts:** Ob eine Anordnung notwendig oder zweckmäßig ist, ob sie wegen günstiger Entwicklung entbehrlich ist und ob eine Behandlung notwendig ist, sind Wertungen des Gerichts; sie sind
   Parameter.
 * **Entlassungstag und Probezeit:** Das Modell setzt den Beginn der Probezeit mit der Entlassung gleich; der Beginn der Probezeit nach § 49 StGB ist nicht modelliert.
@@ -153,7 +157,7 @@ def anordnung (e : Entlassung) (entbehrlich notwendig : Bool) : Folge :=
   | .nachErmessen => if notwendig then .anzuordnen else .nichtAnzuordnen
 
 /-- § 50 Abs 3 Satz 2 StGB: Das Ende der Mindestdauer, wenn das Gesetz eine vorschreibt: bei lebenslanger Strafe der erste Tag nach den ersten drei Jahren, bei einer Strafe über fünf Jahre nach
-    dem ersten Jahr; jeweils ab der Entlassung. Sonst keine Mindestdauer. -/
+    dem ersten Jahr; jeweils ab der Entlassung (der Entlassungstag zählt als erster Tag; Lesart). Sonst keine Mindestdauer. -/
 def mindestEnde (e : Entlassung) (entlassung : Datum) : Option Tag :=
   if e.istLebenslang then some (Datum.toTag (plusJahre entlassung 3))
   else if e.ueberFuenfJahre then some (Datum.toTag (plusJahre entlassung 1))
@@ -179,10 +183,11 @@ def pruefeDauer (e : Entlassung) (entlassung : Datum) (gerichtEnde probezeitEnde
 /-- § 52 Abs 3 Satz 2 StGB: Die Jahresprüfung gilt „in den Fällen des § 50 Abs. 2 Z 1 bis 3“, also bei Z 1, 2, 2a und 3 (Lesart zu Z 2a, siehe Rechtsprechung). -/
 def jahrespruefung (e : Entlassung) : Bool := e.vorZweiDrittel || e.tatVor21 || e.sexualdelikt || e.ueberFuenfJahre
 
-/-- § 52 Abs 3 Satz 2 StGB: Der erste Tag nach Ablauf eines Jahres seit der Entlassung (Lesart der Jahresrechnung): ab dann ist zu entscheiden. -/
+/-- § 52 Abs 3 Satz 2 StGB: Der Tag, der dem Entlassungstag nach der Jahreszahl entspricht (`plusJahre`, Klemmung; Lesart): ab dann ist „nach Ablauf eines Jahres seit der Entlassung“ zu entscheiden. Ob erst der
+    Folgetag zählt, sagt das Gesetz nicht. -/
 def jahrespruefungTag (entlassung : Datum) : Tag := Datum.toTag (plusJahre entlassung 1)
 
-/-- § 20 Abs 2 Z 3 BewHG: Der erste Tag nach sechs Monaten seit der Anordnung: der Bericht ist spätestens zu dieser Zeit fällig (Lesart der Monatsrechnung). -/
+/-- § 20 Abs 2 Z 3 BewHG: Der Tag, der dem Tag der Anordnung nach der Monatszahl sechs entspricht (`plusMonate`, Klemmung; Lesart): „sechs Monate nach Anordnung“ ist der Bericht fällig. -/
 def ersterBericht (anordnung : Datum) : Tag := Datum.toTag (plusMonate anordnung 6)
 
 /-- Die Regel des § 48 Abs 1 StGB über die Probezeit bei bedingter Entlassung. -/
@@ -213,13 +218,13 @@ def ProbezeitRegel.obergrenze : ProbezeitRegel → Nat
   | .fest j => j
   | .rahmen _ b => b
 
-/-- Bei Z 2a, 3 und 4 ist die Anordnung stets verbindlich, ein Absehen gibt es nicht. -/
+/-- Bei Z 2a, 3 und 4 ist die Anordnung stets verbindlich, ein Absehen gibt es nicht (ausgewiesen: entfaltet die Definition). -/
 theorem stets_bei_z2a_z3_z4 (e : Entlassung) (h : e.istLebenslang = true ∨ e.ueberFuenfJahre = true ∨ e.sexualdelikt = true) :
     pflicht e = .stets := by
   unfold pflicht
   rcases h with h | h | h <;> simp [h]
 
-/-- Ein Absehen ist nur möglich, wenn keine der Ziffern 2a, 3 und 4 zutrifft und Z 1 oder Z 2 vorliegt. -/
+/-- Ein Absehen ist nur möglich, wenn keine der Ziffern 2a, 3 und 4 zutrifft und Z 1 oder Z 2 vorliegt (ausgewiesen: entfaltet die Definition). -/
 theorem absehen_nur_bei_z1_z2 (e : Entlassung) (h : pflicht e = .stetsAusserEntbehrlich) :
     e.istLebenslang = false ∧ e.ueberFuenfJahre = false ∧ e.sexualdelikt = false ∧ (e.vorZweiDrittel = true ∨ e.tatVor21 = true) := by
   unfold pflicht at h
@@ -237,31 +242,31 @@ theorem absehen_nur_bei_z1_z2 (e : Entlassung) (h : pflicht e = .stetsAusserEntb
 theorem stets_geht_vor (e : Entlassung) (_hz : e.vorZweiDrittel = true) (h : e.ueberFuenfJahre = true) : pflicht e = .stets :=
   stets_bei_z2a_z3_z4 e (Or.inr (Or.inl h))
 
-/-- Bei `Pflicht.stets` ist Bewährungshilfe immer anzuordnen, ganz gleich, was das Gericht über Entbehrlichkeit oder Zweckmäßigkeit annimmt. -/
+/-- Bei `Pflicht.stets` ist Bewährungshilfe immer anzuordnen, ganz gleich, was das Gericht über Entbehrlichkeit oder Zweckmäßigkeit annimmt (ausgewiesen: entfaltet die Definition). -/
 theorem stets_ordnet_immer_an (e : Entlassung) (h : pflicht e = .stets) (b n : Bool) : anordnung e b n = .anzuordnen := by
   unfold anordnung
   rw [h]
 
-/-- Ohne zutreffende Ziffer entscheidet die Wertung nach Abs 1: Hält das Gericht die Anordnung nicht für notwendig oder zweckmäßig, wird keine angeordnet. -/
+/-- Ohne zutreffende Ziffer entscheidet die Wertung nach Abs 1: Hält das Gericht die Anordnung nicht für notwendig oder zweckmäßig, wird keine angeordnet (ausgewiesen: entfaltet die Definition). -/
 theorem ermessen_ohne_notwendigkeit_keine_anordnung (e : Entlassung) (h : pflicht e = .nachErmessen) (b : Bool) :
     anordnung e b false = .nichtAnzuordnen := by
   unfold anordnung
   rw [h]
   simp
 
-/-- Bei Z 1 und 2 ist die Anordnung nur dann nicht zu treffen, wenn das Gericht sie für entbehrlich hält. -/
+/-- Bei Z 1 und 2 ist die Anordnung nur dann nicht zu treffen, wenn das Gericht sie für entbehrlich hält (ausgewiesen: entfaltet die Definition). -/
 theorem absehen_nur_wenn_entbehrlich (e : Entlassung) (h : pflicht e = .stetsAusserEntbehrlich) (n : Bool) :
     anordnung e false n = .anzuordnen := by
   unfold anordnung
   rw [h]
   simp
 
-/-- Die Anordnung wirkt nie über das Ende der Probezeit hinaus. -/
+/-- Die Anordnung wirkt nie über das Ende der Probezeit hinaus (ausgewiesen: entfaltet die Definition). -/
 theorem wirksam_nie_ueber_probezeit (g p : Tag) : wirksamBis g p ≤ p := by
   unfold wirksamBis
   exact Nat.min_le_right g p
 
-/-- Eine zulässige Dauer reicht nie über die Probezeit und nie über die gerichtliche Bestimmung hinaus. -/
+/-- Eine zulässige Dauer reicht nie über die Probezeit und nie über die gerichtliche Bestimmung hinaus (ausgewiesen: entfaltet die Definition). -/
 theorem zulaessig_nie_ueber_grenzen (e : Entlassung) (d : Datum) (g p b : Tag) (h : pruefeDauer e d g p = .zulaessig b) :
     b ≤ p ∧ b ≤ g := by
   unfold pruefeDauer at h
@@ -277,7 +282,7 @@ theorem zulaessig_nie_ueber_grenzen (e : Entlassung) (d : Datum) (g p b : Tag) (
     subst h
     exact ⟨h1, h2⟩
 
-/-- Zu kurz ist die Anordnung nur dort, wo das Gesetz eine Mindestdauer vorschreibt, und dann wirkt sie tatsächlich kürzer als diese. -/
+/-- Zu kurz ist die Anordnung nur dort, wo das Gesetz eine Mindestdauer vorschreibt, und dann wirkt sie tatsächlich kürzer als diese (ausgewiesen: entfaltet die Definition). -/
 theorem zu_kurz_unter_mindestdauer (e : Entlassung) (d : Datum) (g p m : Tag) (h : pruefeDauer e d g p = .zuKurz m) :
     mindestEnde e d = some m ∧ wirksamBis g p < m := by
   unfold pruefeDauer at h
@@ -291,13 +296,13 @@ theorem zu_kurz_unter_mindestdauer (e : Entlassung) (d : Datum) (g p m : Tag) (h
     · simp at h
   · simp at h
 
-/-- Ohne Mindestdauer ist jede Dauer zulässig (bis zur Grenze nach Abs 3). -/
+/-- Ohne Mindestdauer ist jede Dauer zulässig (bis zur Grenze nach Abs 3; ausgewiesen: entfaltet die Definition). -/
 theorem ohne_mindestdauer_zulaessig (e : Entlassung) (d : Datum) (g p : Tag) (h : mindestEnde e d = none) :
     pruefeDauer e d g p = .zulaessig (wirksamBis g p) := by
   unfold pruefeDauer
   rw [h]
 
-/-- Bei lebenslanger Strafe gibt es keine Jahresprüfung nach § 52 Abs 3, solange nicht zugleich Z 1 bis 3 zutrifft. -/
+/-- Bei lebenslanger Strafe gibt es keine Jahresprüfung nach § 52 Abs 3, solange nicht zugleich Z 1 bis 3 zutrifft (ausgewiesen: entfaltet die Definition). -/
 theorem keine_jahrespruefung_bei_lebenslang (e : Entlassung) (hl : e.istLebenslang = true) (h1 : e.vorZweiDrittel = false)
     (h2 : e.tatVor21 = false) (h2a : e.sexualdelikt = false) : jahrespruefung e = false := by
   unfold jahrespruefung
@@ -307,10 +312,10 @@ theorem keine_jahrespruefung_bei_lebenslang (e : Entlassung) (hl : e.istLebensla
     split at hl <;> simp_all
   simp [h1, h2, h2a, h3]
 
-/-- Bei einer lebenslangen Strafe beträgt die Probezeit zehn Jahre. -/
+/-- Bei einer lebenslangen Strafe beträgt die Probezeit zehn Jahre (ausgewiesen: entfaltet die Definition). -/
 theorem probezeit_lebenslang_zehn (r : Strafzeit) (s b : Bool) : probezeit .lebenslang r s b = .fest 10 := rfl
 
-/-- Die Probezeit beträgt nie weniger als ein Jahr. -/
+/-- Die Probezeit beträgt nie weniger als ein Jahr (ausgewiesen: entfaltet die Definition). -/
 theorem probezeit_mindestens_ein_jahr (st : Strafe) (r : Strafzeit) (s b : Bool) : 1 ≤ (probezeit st r s b).untergrenze := by
   unfold probezeit
   cases st with
@@ -319,7 +324,7 @@ theorem probezeit_mindestens_ein_jahr (st : Strafe) (r : Strafzeit) (s b : Bool)
     repeat' split
     all_goals simp_all [ProbezeitRegel.untergrenze]
 
-/-- Die Probezeit beträgt nie mehr als zehn Jahre. -/
+/-- Die Probezeit beträgt nie mehr als zehn Jahre (ausgewiesen: entfaltet die Definition). -/
 theorem probezeit_hoechstens_zehn (st : Strafe) (r : Strafzeit) (s b : Bool) : (probezeit st r s b).obergrenze ≤ 10 := by
   unfold probezeit
   cases st with
@@ -328,7 +333,7 @@ theorem probezeit_hoechstens_zehn (st : Strafe) (r : Strafzeit) (s b : Bool) : (
     repeat' split
     all_goals simp_all [ProbezeitRegel.obergrenze]
 
-/-- Die Untergrenze liegt nie über der Obergrenze. -/
+/-- Die Untergrenze liegt nie über der Obergrenze (ausgewiesen: entfaltet die Definition). -/
 theorem probezeit_rahmen_geordnet (st : Strafe) (r : Strafzeit) (s b : Bool) :
     (probezeit st r s b).untergrenze ≤ (probezeit st r s b).obergrenze := by
   unfold probezeit

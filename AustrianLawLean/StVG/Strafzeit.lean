@@ -78,6 +78,7 @@ das Modell von Belang:
   (Lesart; das Gesetz sagt nichts zur Rundung).
 * **Kalender:** Feiertage liefert `AVG.Fristen.kalender2026` (Beispielkalender 2026 und 2027, nicht aus dem Feiertagsruhegesetz
   geprüft). Ob an einem gesetzlichen Feiertag „Amtsstunden abgehalten werden“, entscheidet die Anstalt; das Modell nimmt an: nein.
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `mehr_vorhaft_nie_spaeter`, `rueckwaerts_amtstag` und die Beispiele.
 * **Vorhaft:** `vorhaft` ist die nach § 38 StGB anzurechnende Zeit in Tagen und gilt als verbüßt; Unterbrechungen und nicht
   eingerechnete Zeiten stehen in `nichtEingerechnet` (§ 99 Abs 4 StVG).
 
@@ -97,7 +98,8 @@ namespace AustrianLawLean.StVG.Strafzeit
 
 open AustrianLawLean.AVG.Fristen
 
-/-- Die Dauer einer zeitlichen Freiheitsstrafe: ganze Monate und Tage (so wird sie ausgesprochen). -/
+/-- Die Dauer einer zeitlichen Freiheitsstrafe: ganze Monate und Tage (so wird sie ausgesprochen). Das Modell nimmt `tage ≤ 30` an (Lesart): Mehr Tage gehören in die Monate; `uebersteigt`
+    und `gemeinnuetzigZulaessig` vergleichen nur die Monate und prüfen `tage` bloß gegen 0. -/
 structure Strafzeit where
   /-- Ganze Monate. -/
   monate : Nat
@@ -115,7 +117,8 @@ structure Vollzug where
   vorhaft : Nat := 0
   /-- Zeit in Tagen, die nach § 99 Abs 4 StVG nicht in die Strafzeit eingerechnet wird (außerhalb der Strafhaft verbracht). -/
   nichtEingerechnet : Nat := 0
-  /-- Bedingt oder unbedingt nachgesehener oder nachgelassener Teil der Strafzeit in Tagen (§ 148 Abs 1 StVG). -/
+  /-- Bedingt oder unbedingt nachgesehener oder nachgelassener Teil der Strafzeit in Tagen (§ 148 Abs 1 StVG), etwa der bedingt nachgesehene Teil einer teilbedingten Strafe (§ 43a StGB). Die Hälfte
+      und die zwei Drittel nach § 46 Abs 1 StGB und § 152 StVG und die voraussichtlich noch zu verbüßende Strafzeit (§ 99, § 99a) rechnen vom Rest (`zuVerbuessen`), nicht von der verhängten Strafzeit (Lesart). -/
   nachgesehen : Nat := 0
   deriving DecidableEq, Repr
 
@@ -138,11 +141,11 @@ def Vollzug.gesamtTage (v : Vollzug) : Nat := v.strafzeit.gesamtTage v.antritt
 def Vollzug.verbuesst (v : Vollzug) (t : Tag) : Nat :=
   (t - Datum.toTag v.antritt) - v.nichtEingerechnet + v.vorhaft
 
-/-- Die noch zu verbüßende Zeit in Tagen zu Beginn des Tages `t` (bis auf null). -/
-def Vollzug.rest (v : Vollzug) (t : Tag) : Nat := v.gesamtTage - v.verbuesst t
-
 /-- § 148 Abs 1 StVG: Die zu verbüßende Strafzeit in Tagen abzüglich des nachgesehenen oder nachgelassenen Teils. -/
 def Vollzug.zuVerbuessen (v : Vollzug) : Nat := v.gesamtTage - v.nachgesehen
+
+/-- Die noch zu verbüßende Zeit in Tagen zu Beginn des Tages `t` (bis auf null): die zu verbüßende Strafzeit abzüglich der verbüßten Tage. -/
+def Vollzug.rest (v : Vollzug) (t : Tag) : Nat := v.zuVerbuessen - v.verbuesst t
 
 /-- § 148 Abs 1 StVG: Der erste Tag, an dem die zu verbüßende Strafzeit (abzüglich des nachgesehenen Teils) unter Einrechnung der
     Vorhaft verbüßt ist. -/
@@ -185,13 +188,13 @@ def gemeinnuetzigZulaessig (s : Strafzeit) : Bool := decide (s.monate < 9)
 /-- § 3a Abs 2 Satz 2 StVG: Letzter Tag für das Einvernehmen mit einer Einrichtung (ein Monat ab der Mitteilung der Bereitschaft, Lesart). -/
 def einvernehmenFristEnde (mitteilung : Datum) : Tag := Datum.toTag (plusMonate mitteilung 1)
 
-/-- Am Tag `endeTag` ist die zu verbüßende Strafzeit verbüßt (§ 148 Abs 1 StVG), sofern die Vorhaft nicht größer ist als sie. -/
+/-- Am Tag `endeTag` ist die zu verbüßende Strafzeit verbüßt (§ 148 Abs 1 StVG), sofern die Vorhaft nicht größer ist als sie. (ausgewiesen: entfaltet die Definition) -/
 theorem endeTag_erreicht (v : Vollzug) (h : v.vorhaft ≤ v.zuVerbuessen) :
     v.zuVerbuessen ≤ v.verbuesst v.endeTag := by
   unfold Vollzug.verbuesst Vollzug.endeTag
   omega
 
-/-- Einen Tag vorher ist sie noch nicht verbüßt, solange die Vorhaft kleiner ist als die zu verbüßende Zeit. -/
+/-- Einen Tag vorher ist sie noch nicht verbüßt, solange die Vorhaft kleiner ist als die zu verbüßende Zeit. (ausgewiesen: entfaltet die Definition) -/
 theorem endeTag_erster_tag (v : Vollzug) (h : v.vorhaft < v.zuVerbuessen) :
     v.verbuesst (v.endeTag - 1) < v.zuVerbuessen := by
   unfold Vollzug.verbuesst Vollzug.endeTag at *
@@ -219,7 +222,7 @@ theorem rueckwaerts_le (n t : Nat) : rueckwaerts n t ≤ t := by
     · exact Nat.le_trans (ih _) (Nat.sub_le _ _)
     · exact Nat.le_refl _
 
-/-- § 148 Abs 2 StVG: Der Entlassungstag liegt nie nach dem Ende der Strafzeit. -/
+/-- § 148 Abs 2 StVG: Der Entlassungstag liegt nie nach dem Ende der Strafzeit. (ausgewiesen: entfaltet die Definition) -/
 theorem entlassungstag_nie_nach_dem_ende (t : Tag) : entlassungstag t ≤ t := rueckwaerts_le 14 t
 
 /-- Der Rückwärtsschritt endet bei einem Tag mit Amtsstunden oder nach vierzehn Tagen: Hilfssatz zu `rueckwaerts_amtstag`. -/
@@ -273,10 +276,10 @@ theorem endeTag_erreicht_beispiel :
         ({ antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 6 }, vorhaft := 20 } : Vollzug).endeTag :=
   endeTag_erreicht _ (by decide)
 
-/-- Gemeinnützige Leistungen (§ 3a StVG): vier Stunden je Tag der Ersatzfreiheitsstrafe. -/
+/-- Gemeinnützige Leistungen (§ 3a StVG): vier Stunden je Tag der Ersatzfreiheitsstrafe. (ausgewiesen: entfaltet die Definition) -/
 theorem gemeinnuetzig_vier_stunden_je_tag (tage : Nat) : gemeinnuetzigeStunden tage = 4 * tage := rfl
 
-/-- Bei Freiheitsstrafen von neun Monaten oder länger sind gemeinnützige Leistungen nie zulässig (§ 3a Abs 1 Satz 7). -/
+/-- Bei Freiheitsstrafen von neun Monaten oder länger sind gemeinnützige Leistungen nie zulässig (§ 3a Abs 1 Satz 7). (ausgewiesen: entfaltet die Definition) -/
 theorem gemeinnuetzig_ab_neun_monaten_nie (s : Strafzeit) (h : 9 ≤ s.monate) : gemeinnuetzigZulaessig s = false := by
   unfold gemeinnuetzigZulaessig
   simp
@@ -290,7 +293,7 @@ theorem gemeinnuetzig_beispiele :
     antrittsfristEnde ⟨2027, 1, 29⟩ = tagNr 2027 2 28 := by
   decide
 
-/-- Die Wochenzahl wächst nie mit weniger Stunden: Mehr Stunden brauchen nie weniger Wochen. -/
+/-- Die Wochenzahl wächst nie mit weniger Stunden: Mehr Stunden brauchen nie weniger Wochen. (ausgewiesen: entfaltet die Definition) -/
 theorem hoechstWochen_mono {a b : Nat} (h : a ≤ b) : hoechstWochen a ≤ hoechstWochen b := by
   unfold hoechstWochen
   omega

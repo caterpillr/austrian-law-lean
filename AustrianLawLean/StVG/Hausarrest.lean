@@ -56,8 +56,9 @@ Der Kostenbetrag steht nur im Wortlaut der Verordnung: 22 Euro je angefangenem K
 
 ## Befunde
 
-* **Zwei Grenzen (`bewilligung_hoechstens_24_monate`, `liste_hoechstens_12_monate`):** Bewilligt wird der Hausarrest nie bei einer Strafzeit über 24 Monate und bei den Delikten der Liste in
-  § 156c Abs 1 Z 1 nie über zwölf Monate.
+* **Zwei Grenzen (`bewilligung_hoechstens_24_monate`, `liste_hoechstens_12_monate`):** Bewilligt wird der Hausarrest nie, wenn die zu verbüßende oder noch zu verbüßende (voraussichtliche) Strafzeit
+  24 Monate übersteigt, und bei den Delikten der Liste in § 156c Abs 1 Z 1 nie über zwölf Monate. Die verhängte Strafe darf länger sein, wenn der Rest nach der voraussichtlichen bedingten Entlassung die
+  Grenze nicht übersteigt (sinngemäß § 145 Abs 2; das Modell nimmt die voraussichtliche Strafzeit als Parameter).
 * **Sexual- und Terrordelikte (`sexualliste_nie_vor_46`):** Bei Verurteilung nach der Liste des Abs 1a kommt der Hausarrest nie in Betracht, bevor die zeitlichen Voraussetzungen des § 46 Abs 1 StGB
   erfüllt sind (Hälfte, mindestens drei Monate, `StVG.BedingteEntlassung`), und danach nur bei besonderen Gründen der Gewähr.
 * **Kostenersatz (`kostenersatz_hoechstens`, `kostenersatz_entfaellt_bei_gefaehrdung`):** Der Kostenersatz beträgt höchstens 22 Euro je angefangenem Kalendertag (2 200 Cent); er entfällt
@@ -71,11 +72,13 @@ Der Kostenbetrag steht nur im Wortlaut der Verordnung: 22 Euro je angefangenem K
 * **Strafzeit der Grenze:** „die zu verbüßende oder noch zu verbüßende Strafzeit“: Parameter ist die Strafzeit, die im Hausarrest zu verbüßen ist (Monate und Tage); „nach sinngemäßer Anwendung
   des § 145 Abs 2 voraussichtlich nicht übersteigen wird“ rechnet das Modell nicht, der Antragsteller gibt die voraussichtliche Strafzeit an.
 * **Liste der Delikte:** `Delikt.kurzeListe` sind die Delikte der Liste in Z 1 (§§ 75, 76, 87, 143 Abs 2 StGB), die nicht in Abs 1a stehen; `Delikt.listeAbs1a` die Delikte, die in beiden
-  Listen stehen (§ 107b Abs 3a Z 3, §§ 201, 202, 205, 205a, 206, 207, 207a, 207b, 278b bis 278g StGB); `Delikt.andere52a` sind die sonstigen im § 52a Abs 1 StGB genannten Delikte (deren
-  Wortlaut hier nicht abgeglichen ist, das Modell nimmt die Einteilung als gegeben). Aus Z 1 ergibt sich: Die zwölf Monate gelten für die Liste der Z 1, also für `kurzeListe` und `listeAbs1a`.
+  Listen stehen (§ 107b Abs 3a Z 3, §§ 201, 202, 205, 205a, 206, 207, 207a, 207b, 278b bis 278g StGB); `Delikt.andere52a` sind die sonstigen im § 52a Abs 1 StGB genannten Delikte (sexuelle Integrität und Selbstbestimmung sowie
+  Delikte gegen Leib und Leben oder die Freiheit, die aus sexuellem Motiv begangen wurden; der Wortlaut des § 52a ist hier nicht abgeglichen, das Modell nimmt die Einteilung als gegeben);
+  `Delikt.kurzeListe52a` ist der Fall der Liste der Z 1 (§§ 75, 76, 87, 143 Abs 2 StGB) mit sexuellem Motiv: zwölf Monate und zusätzlich die Gewähr nach Abs 1a Satz 2. Aus Z 1 ergibt sich: Die zwölf Monate gelten für die Liste der Z 1, also für `kurzeListe` und `listeAbs1a`.
 * **Kalendertage** (VO § 5 Abs 1): Das Modell zählt jeden Kalendertag, an dem Strafzeit im Hausarrest verbüßt wird (Aufnahme- und Entlassungstag mit); die Zahl ist Parameter.
 * **Verzug:** ‚länger als einen Monat in Verzug‘ (§ 156c Abs 2 Z 3 StVG): nach Fälligkeit (Fünfter des Folgemonats) ein Monat mit der Klemmregel (`plusMonate`), der Verzug beginnt am Tag nach Ablauf (Lesart; das Gesetz
   regelt das nicht).
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `kostenersatz_mono` und die Beispiele.
 * **Wertungen** (geeignete Unterkunft und Beschäftigung, Einkommen, Versicherungsschutz, Einwilligung, Prognose „nicht missbrauchen“) sind Parameter; die Reihenfolge der Prüfung ist
   Darstellungswahl.
 
@@ -99,8 +102,10 @@ open AustrianLawLean.StVG.Strafzeit
 inductive Delikt where
   /-- Keine der genannten Listen. -/
   | allgemein
-  /-- In der Liste der Z 1 (§§ 75, 76, 87, 143 Abs 2 StGB), aber nicht in der Liste des Abs 1a. -/
+  /-- In der Liste der Z 1 (§§ 75, 76, 87, 143 Abs 2 StGB), aber nicht in der Liste des Abs 1a und ohne sexuelles Motiv. -/
   | kurzeListe
+  /-- Wie `kurzeListe`, aber aus sexuellem Motiv begangen: zugleich eine im § 52a Abs 1 Z 2 StGB genannte Handlung (Abs 1a Satz 2: Gewähr aus besonderen Gründen). -/
+  | kurzeListe52a
   /-- In beiden Listen (§ 107b Abs 3a Z 3, §§ 201, 202, 205, 205a, 206, 207, 207a, 207b, 278b bis 278g StGB). -/
   | listeAbs1a
   /-- Eine andere im § 52a Abs 1 StGB genannte strafbare Handlung (Abs 1a Satz 2). -/
@@ -109,7 +114,7 @@ inductive Delikt where
 
 /-- § 156c Abs 1 Z 1 StVG: Die Grenze der Strafzeit in Monaten: zwölf bei den Delikten der Liste der Z 1, sonst 24. -/
 def grenzeMonate : Delikt → Nat
-  | .kurzeListe | .listeAbs1a => 12
+  | .kurzeListe | .kurzeListe52a | .listeAbs1a => 12
   | .allgemein | .andere52a => 24
 
 /-- Ein Antrag auf Vollzug im elektronisch überwachten Hausarrest; alle Wertungen sind Parameter, kein Feld hat eine Voreinstellung. -/
@@ -176,7 +181,7 @@ def pruefe (a : Antrag) : Bewilligung :=
   else if !a.einwilligung then .nichtZuBewilligen .einwilligung
   else if !a.keinMissbrauch then .nichtZuBewilligen .missbrauch
   else if a.delikt == .listeAbs1a && !a.zeitlich46 then .nichtZuBewilligen .zeitlich46
-  else if (a.delikt == .listeAbs1a || a.delikt == .andere52a) && !a.gewaehr then .nichtZuBewilligen .gewaehr
+  else if (a.delikt == .listeAbs1a || a.delikt == .andere52a || a.delikt == .kurzeListe52a) && !a.gewaehr then .nichtZuBewilligen .gewaehr
   else .zuBewilligen
 
 /-- § 156b Abs 3 und § 5 Abs 1 der Verordnung: Die Kosten je angefangenem Kalendertag in Cent (22 Euro). -/
@@ -199,7 +204,7 @@ def verzugWiderruf (faellig : Datum) (heute : Tag) : Bool := decide (Datum.toTag
 /-- § 156c Abs 2 Z 2 StVG: Widerruf bei schwerwiegendem Verstoß oder bei Verstoß trotz förmlicher Mahnung (jeweils Wertungen als Parameter). -/
 def verstossWiderruf (schwerwiegend trotzMahnung : Bool) : Bool := schwerwiegend || trotzMahnung
 
-/-- § 156c Abs 1 Z 1 StVG: Bewilligt wird der Hausarrest nie bei einer Strafzeit über 24 Monaten. -/
+/-- § 156c Abs 1 Z 1 StVG: Bewilligt wird der Hausarrest nie bei einer (zu verbüßenden oder voraussichtlich noch zu verbüßenden) Strafzeit über 24 Monaten (ausgewiesen: entfaltet die Definition). -/
 theorem bewilligung_hoechstens_24_monate (a : Antrag) (h : pruefe a = .zuBewilligen) : a.strafzeit.uebersteigt 24 = false := by
   unfold pruefe at h
   split at h
@@ -210,36 +215,36 @@ theorem bewilligung_hoechstens_24_monate (a : Antrag) (h : pruefe a = .zuBewilli
     simp at h1 ⊢
     omega
 
-/-- § 156c Abs 1 Z 1 StVG: Bei den Delikten der Liste (`kurzeListe`, `listeAbs1a`) nie bei mehr als zwölf Monaten. -/
-theorem liste_hoechstens_12_monate (a : Antrag) (hd : a.delikt = .kurzeListe ∨ a.delikt = .listeAbs1a) (h : pruefe a = .zuBewilligen) :
+/-- § 156c Abs 1 Z 1 StVG: Bei den Delikten der Liste (`kurzeListe`, `kurzeListe52a`, `listeAbs1a`) nie bei mehr als zwölf Monaten (ausgewiesen: entfaltet die Definition). -/
+theorem liste_hoechstens_12_monate (a : Antrag) (hd : a.delikt = .kurzeListe ∨ a.delikt = .listeAbs1a ∨ a.delikt = .kurzeListe52a) (h : pruefe a = .zuBewilligen) :
     a.strafzeit.uebersteigt 12 = false := by
   unfold pruefe at h
   split at h
   · simp at h
   · have h1 : ¬ (a.strafzeit.uebersteigt (grenzeMonate a.delikt) = true) := by assumption
-    have h2 : grenzeMonate a.delikt = 12 := by rcases hd with hd | hd <;> simp [hd, grenzeMonate]
+    have h2 : grenzeMonate a.delikt = 12 := by rcases hd with hd | hd | hd <;> simp [hd, grenzeMonate]
     rw [h2] at h1
     simpa using h1
 
-/-- § 156c Abs 1a StVG: Bei der Liste des Abs 1a nie vor den zeitlichen Voraussetzungen des § 46 Abs 1 StGB und nie ohne Gewähr aus besonderen Gründen. -/
+/-- § 156c Abs 1a StVG: Bei der Liste des Abs 1a nie vor den zeitlichen Voraussetzungen des § 46 Abs 1 StGB und nie ohne Gewähr aus besonderen Gründen (ausgewiesen: entfaltet die Definition). -/
 theorem sexualliste_nie_vor_46 (a : Antrag) (hd : a.delikt = .listeAbs1a) (h : pruefe a = .zuBewilligen) : a.zeitlich46 = true ∧ a.gewaehr = true := by
   unfold pruefe at h
   rw [hd] at h
   repeat' split at h
   all_goals simp_all
 
-/-- § 156c Abs 1 Z 2 bis 4 StVG: Fehlt eine dieser Voraussetzungen, wird der Hausarrest nie bewilligt (Beispiel: keine Unterkunft). -/
+/-- § 156c Abs 1 Z 2 bis 4 StVG: Fehlt eine dieser Voraussetzungen, wird der Hausarrest nie bewilligt (Beispiel: keine Unterkunft; ausgewiesen: entfaltet die Definition). -/
 theorem ohne_unterkunft_nie_bewilligt (a : Antrag) (h : a.unterkunft = false) : pruefe a ≠ .zuBewilligen := by
   unfold pruefe
   repeat' split
   all_goals simp_all
 
-/-- § 156b Abs 3 und § 5 Abs 1 der Verordnung: Der Kostenersatz beträgt höchstens 22 Euro je angefangenem Kalendertag. -/
+/-- § 156b Abs 3 und § 5 Abs 1 der Verordnung: Der Kostenersatz beträgt höchstens 22 Euro je angefangenem Kalendertag (ausgewiesen: entfaltet die Definition). -/
 theorem kostenersatz_hoechstens (tage v : Nat) : kostenersatzCent tage v ≤ 2200 * tage := by
   unfold kostenersatzCent kostenCent kostenJeTagCent
   omega
 
-/-- § 156b Abs 3 Satz 2 StVG: Reicht das Einkommen nicht über den notwendigen Unterhalt hinaus, ist nichts zu ersetzen. -/
+/-- § 156b Abs 3 Satz 2 StVG: Reicht das Einkommen nicht über den notwendigen Unterhalt hinaus, ist nichts zu ersetzen (ausgewiesen: entfaltet die Definition). -/
 theorem kostenersatz_entfaellt_bei_gefaehrdung (tage : Nat) : kostenersatzCent tage 0 = 0 := by
   unfold kostenersatzCent
   simp
@@ -255,7 +260,7 @@ def antragBeispiel : Antrag :=
     versicherung := true, einwilligung := true, keinMissbrauch := true, zeitlich46 := false, gewaehr := false }
 
 /-- Beispiele zu `pruefe`: jeder Ausgang kommt vor (bewilligt; Strafzeit zu lang bei 24 Monaten und einem Tag; bei der Liste schon bei 12 Monaten und einem Tag; ohne Unterkunft; Missbrauchsprognose;
-    Liste des Abs 1a ohne § 46 und ohne Gewähr). -/
+    Liste des Abs 1a ohne § 46 und ohne Gewähr; Liste der Z 1 mit sexuellem Motiv: Gewähr nötig und weiter zwölf Monate). -/
 theorem pruefe_beispiele :
     pruefe antragBeispiel = .zuBewilligen ∧
     pruefe { antragBeispiel with strafzeit := { monate := 24 } } = .zuBewilligen ∧
@@ -267,7 +272,10 @@ theorem pruefe_beispiele :
     pruefe { antragBeispiel with delikt := .listeAbs1a } = .nichtZuBewilligen .zeitlich46 ∧
     pruefe { antragBeispiel with delikt := .listeAbs1a, zeitlich46 := true } = .nichtZuBewilligen .gewaehr ∧
     pruefe { antragBeispiel with delikt := .listeAbs1a, zeitlich46 := true, gewaehr := true } = .zuBewilligen ∧
-    pruefe { antragBeispiel with delikt := .andere52a } = .nichtZuBewilligen .gewaehr := by
+    pruefe { antragBeispiel with delikt := .andere52a } = .nichtZuBewilligen .gewaehr ∧
+    pruefe { antragBeispiel with delikt := .kurzeListe52a } = .nichtZuBewilligen .gewaehr ∧
+    pruefe { antragBeispiel with delikt := .kurzeListe52a, gewaehr := true } = .zuBewilligen ∧
+    pruefe { antragBeispiel with delikt := .kurzeListe52a, gewaehr := true, strafzeit := { monate := 12, tage := 1 } } = .nichtZuBewilligen .strafzeit := by
   decide
 
 /-- Nicht-Leerheit der Sätze: Die Voraussetzungen von `bewilligung_hoechstens_24_monate` und `liste_hoechstens_12_monate` werden vom Beispiel erfüllt. -/

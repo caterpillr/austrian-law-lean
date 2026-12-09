@@ -21,6 +21,7 @@ Zitate:
   versuchen werde, oder wenn der dringende Verdacht besteht, daß er aufs neue eine gerichtlich strafbare Handlung begangen habe oder begehen werde.“
 * **§ 99 Abs 4 StVG:** „Die Zeit der Unterbrechung ist in die Strafzeit einzurechnen. Wird jedoch die Unterbrechung widerrufen oder tritt der Verurteilte die Strafe nicht rechtzeitig wieder an,
   so ist die außerhalb der Strafhaft verbrachte Zeit in die Strafzeit nicht einzurechnen.“
+* **§ 99a Abs 2 StVG:** „§ 99 Abs. 1 zweiter und dritter Satz sowie Abs. 2 bis 4 gilt dem Sinne nach.“ Der dritte Satz des § 99 Abs 1 verlangt gesicherte Unterkunft und gesicherten Unterhalt auch für den Ausgang.
 * **§ 99a Abs 1 StVG:** „Einem im Sinne des § 99 Abs. 1 nicht besonders gefährlichen Strafgefangenen ist auf sein Ansuchen höchstens zweimal im Vierteljahr zu gestatten, die Anstalt in der
   Dauer von höchstens zwölf Stunden am Tag zu verlassen, wenn die voraussichtlich noch zu verbüßende Strafzeit drei Jahre nicht übersteigt, der Strafgefangene den Ausgang zu einem der im § 93
   Abs. 2 genannten Zwecke benötigt und wenn nach seiner Person, seinem Vorleben und seiner Aufführung während der Anhaltung zu erwarten ist, dass er den Ausgang nicht missbrauchen werde. Soweit
@@ -63,6 +64,9 @@ Die unbestimmten Begriffe („besonders gefährlich“, „nicht missbrauchen we
 * **Restzeit** „voraussichtlich noch zu verbüßende Strafzeit drei Jahre nicht übersteigt“: Das Modell vergleicht die Restzeit in Tagen (`Vollzug.rest`, Strafzeit ohne bedingte Entlassung) mit den Tagen
   bis `plusJahre` (Klemmregel). Das Gesetz sagt nicht, ob die voraussichtliche bedingte Entlassung die Restzeit verkürzt; das Modell nimmt die Strafzeit ohne bedingte Entlassung (Lesart).
 * **Stunden und Tage:** Dauer in ganzen Stunden beziehungsweise Tagen; „höchstens zweimal im Vierteljahr“ zählt die Zahl der bereits bewilligten Ausgänge im laufenden Vierteljahr als Parameter.
+* **Inland:** Die Anlässe der Z 1 (lit a bis c) setzen voraus, dass die Unterbrechung benötigt wird, um „im Inland“ tätig zu werden; das Modell hat dafür keinen Parameter (`Anlass` gilt nur für Zwecke im Inland).
+  § 99 Abs 1 Satz 2 (die Unterbrechung zur Überführung nach Z 3 „kann auch mehrmals aufeinanderfolgend gewährt werden“) ist nicht modelliert: `hoechstdauerTage` gilt je Unterbrechung.
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `widerruf_verschiebt_strafende` und die Beispiele.
 * **Wertungen** („nicht besonders gefährlich“, „Zweck des § 93 Abs 2“, ‚kein Missbrauch zu erwarten‘, ‚Unterkunft und Unterhalt gesichert‘) sind Parameter; die Reihenfolge der Prüfung ist
   Darstellungswahl.
 
@@ -146,13 +150,15 @@ def unterbrechung (v : Vollzug) (t : Tag) (anlass : Anlass) (gefaehrlich : Bool)
   else if !unterkunftGesichert then .unterkunftOderUnterhaltFehlt
   else .zuGewaehren
 
-/-- § 99a Abs 1 StVG: Ausgang. `bisherImVierteljahr`: schon bewilligte Ausgänge im Vierteljahr; `stunden`: beantragte Dauer; `reisebewegungen`: nach dem Zweck unter Bedachtnahme auf Reisebewegungen
-    ist eine längere Abwesenheit (bis 48 Stunden) notwendig; `zweck`: Zweck im Sinn des § 93 Abs 2; `keinMissbrauch`: zu erwarten ist, dass er den Ausgang nicht missbrauchen wird. -/
-def ausgang (v : Vollzug) (t : Tag) (gefaehrlich : Bool) (bisherImVierteljahr stunden : Nat) (reisebewegungen zweck keinMissbrauch : Bool) : Ergebnis :=
+/-- § 99a Abs 1 und 2 StVG: Ausgang. `bisherImVierteljahr`: schon bewilligte Ausgänge im Vierteljahr; `stunden`: beantragte Dauer; `reisebewegungen`: nach dem Zweck unter Bedachtnahme auf Reisebewegungen
+    ist eine längere Abwesenheit (bis 48 Stunden) notwendig; `unterkunftGesichert`: Unterkunft und Unterhalt für die Zeit des Ausgangs gesichert (§ 99 Abs 1 dritter Satz, nach § 99a Abs 2 dem Sinne nach);
+    `zweck`: Zweck im Sinn des § 93 Abs 2; `keinMissbrauch`: zu erwarten ist, dass er den Ausgang nicht missbrauchen wird. -/
+def ausgang (v : Vollzug) (t : Tag) (gefaehrlich : Bool) (bisherImVierteljahr stunden : Nat) (reisebewegungen unterkunftGesichert zweck keinMissbrauch : Bool) : Ergebnis :=
   if gefaehrlich then .besondersGefaehrlich
   else if restUebersteigtJahre v t 3 then .restzeitZuLang
   else if 2 ≤ bisherImVierteljahr then .haeufigkeitErschoepft
   else if hoechstStunden reisebewegungen < stunden then .dauerZuLang
+  else if !unterkunftGesichert then .unterkunftOderUnterhaltFehlt
   else if !(zweck && keinMissbrauch) then .missbrauchOderZweckFehlt
   else .zuGewaehren
 
@@ -173,7 +179,7 @@ def nichtEingerechnetZuwachs (tageAusserhalb : Nat) (widerrufenOderVerspaetet : 
 def nachUnterbrechung (v : Vollzug) (tageAusserhalb : Nat) (widerrufenOderVerspaetet : Bool) : Vollzug :=
   { v with nichtEingerechnet := v.nichtEingerechnet + nichtEingerechnetZuwachs tageAusserhalb widerrufenOderVerspaetet }
 
-/-- § 99 Abs 1 StVG: Jede bewilligte Unterbrechung ist höchstens vierzehn Tage lang (`zuGewaehren` nur bei Dauer bis zur Höchstdauer des Anlasses). -/
+/-- § 99 Abs 1 StVG: Jede bewilligte Unterbrechung ist höchstens vierzehn Tage lang (`zuGewaehren` nur bei Dauer bis zur Höchstdauer des Anlasses). (ausgewiesen: entfaltet die Definition) -/
 theorem unterbrechung_hoechstens_vierzehn_tage (v : Vollzug) (t : Tag) (a : Anlass) (g : Bool) (tage : Nat) (u : Bool)
     (h : unterbrechung v t a g tage u = .zuGewaehren) : tage ≤ hoechstdauerTage a ∧ hoechstdauerTage a ≤ 14 := by
   unfold unterbrechung at h
@@ -187,13 +193,13 @@ theorem unterbrechung_hoechstens_vierzehn_tage (v : Vollzug) (t : Tag) (a : Anla
       · simp at h
       · omega
 
-/-- Die Dauer ist bei Anlässen außer der Überführung höchstens acht Tage. -/
+/-- Die Dauer ist bei Anlässen außer der Überführung höchstens acht Tage. (ausgewiesen: entfaltet die Definition) -/
 theorem unterbrechung_acht_tage_ausser_ueberfuehrung (v : Vollzug) (t : Tag) (a : Anlass) (g : Bool) (tage : Nat) (u : Bool)
     (ha : a ≠ .ueberfuehrung) (h : unterbrechung v t a g tage u = .zuGewaehren) : tage ≤ 8 := by
   have := (unterbrechung_hoechstens_vierzehn_tage v t a g tage u h).1
   cases a <;> simp_all [hoechstdauerTage]
 
-/-- Anlässe der Z 1 und Z 2 setzen eine Grenze der Restzeit, Z 3 nicht. -/
+/-- Anlässe der Z 1 und Z 2 setzen eine Grenze der Restzeit, Z 3 nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem unterbrechung_restzeit_grenzen :
     restzeitGrenzeJahre .begraebnis = some 3 ∧ restzeitGrenzeJahre .wirtschaftsbetrieb = some 1 ∧ restzeitGrenzeJahre .ueberfuehrung = none := by
   decide
@@ -208,8 +214,8 @@ theorem hoechstStunden_grenze (r : Bool) (s : Nat) (hd : ¬ hoechstStunden r < s
     simp at hd
     exact ⟨hd, fun h => by simp at h⟩
 
-/-- § 99a Abs 1 StVG: Ein bewilligter Ausgang dauert höchstens 48 Stunden (und höchstens zwölf, wenn keine Reisebewegungen notwendig sind). -/
-theorem ausgang_hoechstens_48_stunden (v : Vollzug) (t : Tag) (g : Bool) (b s : Nat) (r z m : Bool) (h : ausgang v t g b s r z m = .zuGewaehren) :
+/-- § 99a Abs 1 StVG: Ein bewilligter Ausgang dauert höchstens 48 Stunden (und höchstens zwölf, wenn keine Reisebewegungen notwendig sind). (ausgewiesen: entfaltet die Definition) -/
+theorem ausgang_hoechstens_48_stunden (v : Vollzug) (t : Tag) (g : Bool) (b s : Nat) (r u z m : Bool) (h : ausgang v t g b s r u z m = .zuGewaehren) :
     s ≤ 48 ∧ (r = false → s ≤ 12) := by
   unfold ausgang at h
   split at h
@@ -222,11 +228,20 @@ theorem ausgang_hoechstens_48_stunden (v : Vollzug) (t : Tag) (g : Bool) (b s : 
         · simp at h
         · split at h
           · simp at h
-          · exact hoechstStunden_grenze r s (by assumption)
+          · split at h
+            · simp at h
+            · exact hoechstStunden_grenze r s (by assumption)
 
-/-- § 99a Abs 1 StVG: Bei erwarteter Missbrauchsgefahr oder fehlendem Zweck gibt es nie einen Ausgang. -/
-theorem ausgang_nie_bei_missbrauch (v : Vollzug) (t : Tag) (g : Bool) (b s : Nat) (r z : Bool) :
-    ausgang v t g b s r z false ≠ .zuGewaehren := by
+/-- § 99a Abs 2 StVG mit § 99 Abs 1 dritter Satz: Ohne gesicherte Unterkunft und gesicherten Unterhalt gibt es nie einen Ausgang (ausgewiesen: entfaltet die Definition). -/
+theorem ausgang_nie_ohne_unterkunft (v : Vollzug) (t : Tag) (g : Bool) (b s : Nat) (r z m : Bool) :
+    ausgang v t g b s r false z m ≠ .zuGewaehren := by
+  unfold ausgang
+  repeat' split
+  all_goals simp_all
+
+/-- § 99a Abs 1 StVG: Bei erwarteter Missbrauchsgefahr gibt es nie einen Ausgang (ausgewiesen: entfaltet die Definition). -/
+theorem ausgang_nie_bei_missbrauch (v : Vollzug) (t : Tag) (g : Bool) (b s : Nat) (r u z : Bool) :
+    ausgang v t g b s r u z false ≠ .zuGewaehren := by
   unfold ausgang
   repeat' split
   all_goals simp_all
@@ -238,7 +253,7 @@ theorem widerruf_verschiebt_strafende (v : Vollzug) (d : Nat) :
   simp [nachUnterbrechung, nichtEingerechnetZuwachs, Vollzug.endeTag, Vollzug.zuVerbuessen, Vollzug.gesamtTage]
   ac_rfl
 
-/-- Ein Antrag wird nie mit beiden Antworten „zu gewähren“ und „besonders gefährlich“ beantwortet: Wer besonders gefährlich ist, bekommt nie eine Unterbrechung. -/
+/-- Ein Antrag wird nie mit beiden Antworten „zu gewähren“ und „besonders gefährlich“ beantwortet: Wer besonders gefährlich ist, bekommt nie eine Unterbrechung. (ausgewiesen: entfaltet die Definition) -/
 theorem gefaehrlich_nie_unterbrechung (v : Vollzug) (t : Tag) (a : Anlass) (tage : Nat) (u : Bool) :
     unterbrechung v t a true tage u = .besondersGefaehrlich := by
   simp [unterbrechung]
@@ -259,17 +274,18 @@ theorem unterbrechung_beispiele :
   decide
 
 /-- Beispiele zum Ausgang nach § 99a: zwölf Stunden gehen, 13 nicht; mit Reisebewegungen bis 48 Stunden; der dritte Ausgang im Vierteljahr nicht; bei einer Restzeit von mehr als drei Jahren
-    (Strafe von fünf Jahren am Antrittstag) nicht; ohne Zweck oder bei Missbrauchsprognose nicht. -/
+    (Strafe von fünf Jahren am Antrittstag) nicht; ohne gesicherte Unterkunft und gesicherten Unterhalt nicht (§ 99a Abs 2 mit § 99 Abs 1 dritter Satz); ohne Zweck oder bei Missbrauchsprognose nicht. -/
 theorem ausgang_beispiele :
     let v : Vollzug := { antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 18 } }
     let w : Vollzug := { antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 60 } }
-    ausgang v (tagNr 2027 10 5) false 0 12 false true true = .zuGewaehren ∧
-    ausgang v (tagNr 2027 10 5) false 0 13 false true true = .dauerZuLang ∧
-    ausgang v (tagNr 2027 10 5) false 0 48 true true true = .zuGewaehren ∧
-    ausgang v (tagNr 2027 10 5) false 2 12 false true true = .haeufigkeitErschoepft ∧
-    ausgang w (tagNr 2027 1 4) false 0 12 false true true = .restzeitZuLang ∧
-    ausgang v (tagNr 2027 10 5) false 0 12 false false true = .missbrauchOderZweckFehlt ∧
-    ausgang v (tagNr 2027 10 5) true 0 12 false true true = .besondersGefaehrlich := by
+    ausgang v (tagNr 2027 10 5) false 0 12 false true true true = .zuGewaehren ∧
+    ausgang v (tagNr 2027 10 5) false 0 13 false true true true = .dauerZuLang ∧
+    ausgang v (tagNr 2027 10 5) false 0 48 true true true true = .zuGewaehren ∧
+    ausgang v (tagNr 2027 10 5) false 2 12 false true true true = .haeufigkeitErschoepft ∧
+    ausgang w (tagNr 2027 1 4) false 0 12 false true true true = .restzeitZuLang ∧
+    ausgang v (tagNr 2027 10 5) false 0 12 false false true true = .unterkunftOderUnterhaltFehlt ∧
+    ausgang v (tagNr 2027 10 5) false 0 12 false true false true = .missbrauchOderZweckFehlt ∧
+    ausgang v (tagNr 2027 10 5) true 0 12 false true true true = .besondersGefaehrlich := by
   decide
 
 /-- Beispiele zum Ausgang im Entlassungsvollzug (§ 147): drei Tage gehen (die Reisebewegungen kommen hinzu), vier Tage nicht; ohne gesicherte Unterkunft nicht; im Ausland nicht. -/

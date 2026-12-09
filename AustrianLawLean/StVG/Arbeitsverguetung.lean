@@ -66,6 +66,8 @@ Rechtssätze betreffen Nebenfragen und sind nicht modelliert.
 * **Gesetz und Verordnung:** Das Modell rechnet mit den Beträgen des § 52 Abs 1 in der Fassung vom 9. Dezember 2026 (7,79 bis 11,68 Euro, in Kraft seit 1. Juli 2026). Die Verordnung
   BGBl. II Nr. 340/2025 nennt für 2026 höhere Beträge (8,15 bis 12,22 Euro) und steht im RIS als geltend (Fassung vom 9. Dezember 2026). Wie sich Gesetz und Verordnung seit dem 1. Juli 2026 zueinander verhalten,
   entscheiden Wortlaut und die im RIS gefundene Rechtsprechung nicht; das Modell wählt den Gesetzeswortlaut. Das ist ein offener Punkt (siehe die Übergabe) und keine entschiedene Frage.
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `behalt_hoechstens_ein_viertel`, `behalt_mono_im_minimum`,
+  `verguetung_mono`, `verordnung_erforderlich_mono` und die Beispiele.
 * **Rundung:** Das Gesetz regelt die Rundung auf den Cent nicht. Das Modell rundet den Stundenlohn für Minuten ab (`verguetungCent`), den Kostenbeitrag ab (75 vH, Rest beim Strafgefangenen) und teilt
   den Rest in Hausgeld (abgerundet) und Rücklage (der Rest).
 * **Versicherungsanteil:** Der Anteil am Arbeitslosenversicherungsbeitrag ist der Parameter `alvCent` von `abrechnung`; dieser Beitrag und seine Höhe sind nicht Gegenstand des Moduls (Arbeitslosenversicherungsrecht).
@@ -178,20 +180,20 @@ def informationPflicht (s : Strafzeit) : Bool := s.uebersteigt 12
     auf `neu`, wenn `779 · neu ≥ 799 · alt` (ohne Rundung der Erhöhung; Lesart). -/
 def verordnungErforderlich (alt neu : Nat) : Bool := decide (799 * alt ≤ 779 * neu)
 
-/-- Der Satz der höheren Stufe ist nie niedriger: je höher die Stufe, desto höher der Stundensatz. -/
+/-- Der Satz der höheren Stufe ist nie niedriger: je höher die Stufe, desto höher der Stundensatz (ausgewiesen: Wertetabelle). -/
 theorem satz_monoton (a b : Stufe) (h : a.rang ≤ b.rang) : stundensatzCent a ≤ stundensatzCent b := by
   cases a <;> cases b <;> simp_all [Stufe.rang, stundensatzCent]
 
-/-- Der Satz der Verordnung 2026 liegt für jede Stufe über dem Satz des Gesetzes (Wortlautvergleich, keine Aussage über die Geltung). -/
+/-- Der Satz der Verordnung 2026 liegt für jede Stufe über dem Satz des Gesetzes (Wortlautvergleich, keine Aussage über die Geltung; ausgewiesen: Wertetabelle). -/
 theorem verordnung_hoeher_als_gesetz (s : Stufe) : stundensatzCent s < verordnungssatz2026Cent s := by
   cases s <;> decide
 
-/-- § 52 Abs 4 StVG: Von den Therapiezeiten zählen höchstens fünf Stunden je Woche mit. -/
+/-- § 52 Abs 4 StVG: Von den Therapiezeiten zählen höchstens fünf Stunden je Woche mit (ausgewiesen: entfaltet die Definition). -/
 theorem therapie_hoechstens_fuenf_stunden (g t : Nat) : angerechneteMinuten g t ≤ g + 300 := by
   unfold angerechneteMinuten
   omega
 
-/-- Therapiezeiten bis zu fünf Stunden zählen voll: Bis 300 Minuten steigt die angerechnete Zeit mit den Minuten, darüber nicht mehr. -/
+/-- Therapiezeiten über fünf Stunden (300 Minuten) zählen nicht mehr: die angerechnete Zeit ist dann die gearbeitete Zeit plus 300 Minuten (ausgewiesen: entfaltet die Definition). -/
 theorem therapie_ueber_fuenf_stunden_zaehlt_nicht (g t : Nat) (h : 300 ≤ t) : angerechneteMinuten g t = g + 300 := by
   unfold angerechneteMinuten
   omega
@@ -201,30 +203,37 @@ theorem verguetung_mono (s : Stufe) {a b : Nat} (h : a ≤ b) : verguetungCent s
   unfold verguetungCent
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
-/-- Der Kostenbeitrag ohne Arbeit beträgt 4 672 Cent je Tag (das Vierfache von 11,68 Euro). -/
+/-- Der Kostenbeitrag ohne Arbeit beträgt 4 672 Cent je Tag (das Vierfache von 11,68 Euro; ausgewiesen: Rechnung der Definition). -/
 theorem kostenbeitrag_ohne_arbeit_je_tag : kostenbeitragOhneArbeitJeTagCent = 4672 := by decide
 
-/-- § 54 Abs 1 StVG: Kostenbeitrag, Versicherungsanteil, Hausgeld und Rücklage ergeben genau die Arbeitsvergütung. -/
+/-- § 54 Abs 1 StVG: Kostenbeitrag, Versicherungsanteil, Hausgeld und Rücklage ergeben genau die Arbeitsvergütung (ausgewiesen: entfaltet die Definition). -/
 theorem abrechnung_summe (v a : Nat) :
     (abrechnung v a).kostenbeitrag + (abrechnung v a).alv + (abrechnung v a).hausgeld + (abrechnung v a).ruecklage = v := by
   unfold abrechnung kostenbeitragCent
   simp only
   omega
 
-/-- § 32 Abs 2 und § 54 Abs 1 StVG: Hausgeld und Rücklage zusammen betragen höchstens ein Viertel der Arbeitsvergütung, aufgerundet auf den Cent (bei Versicherungsanteil 0 genau dieser Wert, sonst weniger). -/
-theorem behalt_hoechstens_ein_viertel (v a : Nat) : (abrechnung v a).hausgeld + (abrechnung v a).ruecklage ≤ v / 4 + 1 := by
+/-- § 32 Abs 2 und § 54 Abs 1 StVG: Hausgeld und Rücklage zusammen betragen höchstens ein Viertel der Arbeitsvergütung, aufgerundet auf den Cent (bei Versicherungsanteil 0 genau dieser Wert,
+    `behalt_ohne_alv_ein_viertel_aufgerundet`, sonst weniger). -/
+theorem behalt_hoechstens_ein_viertel (v a : Nat) : (abrechnung v a).hausgeld + (abrechnung v a).ruecklage ≤ (v + 3) / 4 := by
   unfold abrechnung kostenbeitragCent
   simp only
   omega
 
-/-- Hausgeld und Rücklage unterscheiden sich um höchstens einen Cent (je zur Hälfte). -/
+/-- Ohne Versicherungsanteil sind Hausgeld und Rücklage zusammen genau ein Viertel der Arbeitsvergütung, aufgerundet auf den Cent (der Kostenbeitrag wird abgerundet). -/
+theorem behalt_ohne_alv_ein_viertel_aufgerundet (v : Nat) : (abrechnung v 0).hausgeld + (abrechnung v 0).ruecklage = (v + 3) / 4 := by
+  unfold abrechnung kostenbeitragCent
+  simp only
+  omega
+
+/-- Hausgeld und Rücklage unterscheiden sich um höchstens einen Cent (je zur Hälfte; ausgewiesen: entfaltet die Definition). -/
 theorem hausgeld_ruecklage_je_zur_haelfte (v a : Nat) :
     (abrechnung v a).hausgeld ≤ (abrechnung v a).ruecklage ∧ (abrechnung v a).ruecklage ≤ (abrechnung v a).hausgeld + 1 := by
   unfold abrechnung
   simp only
   omega
 
-/-- § 32 Abs 4 StVG: Ohne Verschulden an der fehlenden Arbeit entfällt der Kostenbeitrag ohne Arbeit. -/
+/-- § 32 Abs 4 StVG: Ohne Verschulden an der fehlenden Arbeit entfällt der Kostenbeitrag ohne Arbeit (ausgewiesen: entfaltet die Definition). -/
 theorem ohne_verschulden_kein_kostenbeitrag (tage : Nat) (e : Bool) : kostenbeitragOhneArbeit tage true e = 0 := by
   simp [kostenbeitragOhneArbeit]
 

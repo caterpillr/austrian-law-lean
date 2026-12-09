@@ -54,11 +54,11 @@ Die übrigen Rechtssätze zu §§ 126, 145 und 153 betreffen Amtshaftung, die le
   des Abs 2 sind davon unabhängig.
 * **Grenze der Ausgänge (`ausgaenge_im_monat_bis_vier`):** Im gelockerten Vollzug höchstens vier Ausgänge im Monat nach Abs 2 Z 4 (ausgewiesen: Definitionssatz).
 * **Beginn des Entlassungsvollzugs (`beginn_monate_zulaessig`, `massgebend_nie_nach_strafende`):** Der Beginn liegt drei bis 24 Monate vor der voraussichtlichen Entlassung; die
-  Abhängigkeit vom Strafmaß ist im Gesetz nicht festgelegt und bleibt Parameter. Rechnet der Anstaltsleiter mit bedingter Entlassung, zählt deren Zeitpunkt, der nie nach dem Strafende liegt.
+  Abhängigkeit vom Strafmaß ist im Gesetz nicht festgelegt und bleibt Parameter. Rechnet der Anstaltsleiter mit bedingter Entlassung, zählt deren Zeitpunkt; `massgebend_nie_nach_strafende` setzt voraus, dass dieser vor dem Strafende liegt (ausgewiesen: Definitionssatz).
 * **Lockerungen bleiben (`entzug_wegen_ablehnung_unzulaessig`):** Die Ablehnung der bedingten Entlassung allein entzieht keine im Entlassungsvollzug gewährte Lockerung; für einen Entzug
   aus anderem Grund (Missbrauch) sagt § 145 Abs 3 nichts, das Modell antwortet dort „nicht geregelt“ und nicht „zulässig“.
-* **Kurze Strafen (`vorbereitung_ab_drei_monaten`):** Bei Strafzeiten bis 18 Monate gelten die Vorschriften über Vollzugsplan, Entlassungsvorbereitung und Ausgänge im Entlassungsvollzug
-  dem Sinne nach; ein Vollzugsplan nach § 135 Abs 1 bis 3 und die Entlassungsvorbereitung (§ 154) verlangen aber mehr als drei Monate Strafzeit.
+* **Kurze Strafen (`vorbereitung_ab_drei_monaten`, `kurzstrafe`):** Bei Strafzeiten bis 18 Monate gelten die §§ 131 bis 133b und 147 bis 152b dem Sinne nach (§ 153 Abs 1); ein Vollzugsplan
+  (§ 135 Abs 1 bis 3, § 153 Abs 2) und die Entlassungsvorbereitung (§ 154) verlangen mehr als drei Monate Strafzeit.
 
 ## Annahmen (Lesart)
 
@@ -66,6 +66,7 @@ Die übrigen Rechtssätze zu §§ 126, 145 und 153 betreffen Amtshaftung, die le
   Wie das Gesetz die Zahl n („drei bis 24 Monate“) aus dem Ausmaß der Strafe ableitet, sagt es nicht; das Modell nimmt n als Parameter und verlangt nur 3 ≤ n ≤ 24.
 * **Voraussetzungen des § 126 Abs 1:** Das Vorhandensein der Einrichtungen, ihre beste Nutzung und die Prognose („zu erwarten ist, daß die Strafgefangenen die Lockerungen nicht mißbrauchen werden“)
   sind Parameter. Die Reihenfolge der Prüfung im Modell ist eine Darstellungswahl, keine Anordnung des Gesetzes.
+* **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen die Beispiele.
 * **Strafzeit** in `Strafzeit.Strafzeit` (Monate und Tage); „achtzehn Monate nicht übersteigt“ und „drei Monate übersteigt“ sind `uebersteigt`.
 
 ## Nicht modelliert
@@ -186,19 +187,19 @@ def vorbereitungPflicht (s : Strafzeit) : Bool := s.uebersteigt 3
 /-- § 153 Abs 1 StVG: Die Strafzeit übersteigt 18 Monate nicht: Die Vorschriften der §§ 131 bis 133b und 147 bis 152b gelten dem Sinne nach. -/
 def kurzstrafe (s : Strafzeit) : Bool := !s.uebersteigt 18
 
-/-- § 126 Abs 1 StVG: Eine lebenslange Freiheitsstrafe ist nicht zeitlich; die Prüfung gibt „nicht anwendbar“ und nie „gelockert anzuhalten“. -/
+/-- § 126 Abs 1 StVG: Eine lebenslange Freiheitsstrafe ist nicht zeitlich; die Prüfung gibt „nicht anwendbar“ und nie „gelockert anzuhalten“. (ausgewiesen: entfaltet die Definition) -/
 theorem lebenslang_nie_gelockert (e b m : Bool) : pruefeGelockert false e b m = .nichtAnwendbar := by
   simp [pruefeGelockert]
 
-/-- § 126 Abs 1 StVG: „Gelockert anzuhalten“ nur, wenn alle drei Bedingungen erfüllt sind (und die Strafe zeitlich ist). -/
+/-- § 126 Abs 1 StVG: „Gelockert anzuhalten“ nur, wenn alle drei Bedingungen erfüllt sind (und die Strafe zeitlich ist). (ausgewiesen: entfaltet die Definition) -/
 theorem gelockert_nur_bei_allen_bedingungen (z e b m : Bool) (h : pruefeGelockert z e b m = .gelockertAnzuhalten) :
     z = true ∧ e = true ∧ b = true ∧ m = true := by
   cases z <;> cases e <;> cases b <;> cases m <;> simp_all [pruefeGelockert]
 
-/-- § 126 Abs 3 StVG: Ohne Zustimmung wird der Freigang nie angeordnet. -/
+/-- § 126 Abs 3 StVG: Ohne Zustimmung wird der Freigang nie angeordnet. (ausgewiesen: entfaltet die Definition) -/
 theorem freigang_ohne_zustimmung_nie : lockerungAnordenbar .freigang false = false := rfl
 
-/-- Die anderen Lockerungen des § 126 Abs 2 hängen nicht von einer Zustimmung ab. -/
+/-- Die anderen Lockerungen des § 126 Abs 2 hängen nicht von einer Zustimmung ab. (ausgewiesen: entfaltet die Definition) -/
 theorem andere_lockerungen_ohne_zustimmung (l : Lockerung) (h : l ≠ .freigang) : lockerungAnordenbar l false = true := by
   cases l <;> simp_all [lockerungAnordenbar]
 
@@ -208,19 +209,19 @@ theorem ausgaenge_im_monat_bis_vier (n : Nat) : ausgaengeImMonatZulaessig n = tr
   simp
 
 /-- § 145 Abs 1 StVG: Der Entlassungsvollzug beginnt nie weniger als drei und nie mehr als 24 Monate vor der Entlassung: Ein Beginn mit weniger als drei oder mehr als 24 Monaten ist kein
-    zulässiger Parameter. -/
+    zulässiger Parameter. (ausgewiesen: entfaltet die Definition) -/
 theorem beginn_monate_zulaessig (n : Nat) : beginnMonateZulaessig n = true ↔ 3 ≤ n ∧ n ≤ 24 := by
   unfold beginnMonateZulaessig
   simp
 
-/-- § 145 Abs 2 StVG: Rechnet der Anstaltsleiter mit bedingter Entlassung vor dem Strafende, ist der maßgebende Zeitpunkt nie nach dem Strafende. -/
+/-- § 145 Abs 2 StVG: Rechnet der Anstaltsleiter mit bedingter Entlassung vor dem Strafende, ist der maßgebende Zeitpunkt nie nach dem Strafende. (ausgewiesen: entfaltet die Definition) -/
 theorem massgebend_nie_nach_strafende (b strafende : Tag) (h : b ≤ strafende) :
     massgebendeEntlassung (some b) strafende ≤ strafende := h
 
-/-- § 145 Abs 3 StVG: Die Ablehnung der bedingten Entlassung allein entzieht keine Lockerung. -/
+/-- § 145 Abs 3 StVG: Die Ablehnung der bedingten Entlassung allein entzieht keine Lockerung. (ausgewiesen: entfaltet die Definition) -/
 theorem entzug_wegen_ablehnung_unzulaessig : entzugWegen .nurBedingteEntlassungAbgelehnt = .unzulaessig := rfl
 
-/-- Für einen Entzug aus anderem Grund beantwortet § 145 Abs 3 die Frage nicht (kein „zulässig“). -/
+/-- Für einen Entzug aus anderem Grund beantwortet § 145 Abs 3 die Frage nicht (kein „zulässig“). (ausgewiesen: entfaltet die Definition) -/
 theorem anderer_entzug_nicht_beantwortet : entzugWegen .andererGrund = .nichtDurchDieseNormBeantwortet := rfl
 
 /-- Die Entlassungsvorbereitung (§ 154) ist erst ab mehr als drei Monaten Pflicht: Bei drei Monaten genau nicht, bei drei Monaten und einem Tag schon. -/

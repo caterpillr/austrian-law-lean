@@ -27,9 +27,11 @@ theorem frage_kurze_strafe_bedingte_entlassung :
 /-! ## Hausarrest: Höchstdauer -/
 
 open AustrianLawLean.StVG.Strafzeit AustrianLawLean.StVG.Hausarrest in
-/-- **Frage:** Ich bin wegen Betrugs zu 24 Monaten und einem Tag Freiheitsstrafe verurteilt, habe Wohnung, Arbeit, Einkommen und Versicherung, die Mitbewohner stimmen zu. Kann ich den Strafvollzug im elektronisch
-    überwachten Hausarrest beantragen? **Antwort:** Nein, die zu verbüßende Strafzeit darf 24 Monate nicht übersteigen (§ 156c Abs 1 Z 1 StVG); bei 24 Monaten wäre er zu bewilligen. Bei Verurteilungen nach den
-    Listen der Z 1 (etwa §§ 75, 76 StGB) liegt die Grenze bei zwölf Monaten. Die Strafzeit des Antrags ist die im Hausarrest zu verbüßende; ob ein Teil vorher in der Anstalt verbüßt wird, rechnet das Modell nicht. -/
+/-- **Frage:** Ich habe wegen Betrugs eine Freiheitsstrafe zu verbüßen, bei der ich auch bei einer erwarteten bedingten Entlassung noch 24 Monate und einen Tag zu verbüßen hätte; ich habe Wohnung, Arbeit, Einkommen und
+    Versicherung, die Mitbewohner stimmen zu. Kann ich den Strafvollzug im elektronisch überwachten Hausarrest beantragen? **Antwort:** Nein, die zu verbüßende oder noch zu verbüßende Strafzeit darf 24 Monate
+    nicht übersteigen (§ 156c Abs 1 Z 1 StVG); bei 24 Monaten wäre er zu bewilligen. Eine längere verhängte Strafe schadet nicht, wenn der Rest nach der voraussichtlichen bedingten Entlassung die Grenze nicht übersteigt
+    (§ 156c Abs 1 Z 1 mit § 145 Abs 2 StVG sinngemäß); das rechnet das Modell nicht, es nimmt die voraussichtlich zu verbüßende Strafzeit als gegeben. Bei Verurteilungen nach den Listen der Z 1 (etwa §§ 75, 76 StGB)
+    liegt die Grenze bei zwölf Monaten. -/
 theorem frage_hausarrest_24_monate :
     pruefe { antragBeispiel with strafzeit := { monate := 24, tage := 1 } } = .nichtZuBewilligen .strafzeit ∧
     pruefe { antragBeispiel with strafzeit := { monate := 24 } } = .zuBewilligen := by
@@ -64,7 +66,7 @@ theorem frage_arbeitsverguetung_viertel :
 /-! ## Bewährungshilfe: Anordnung -/
 
 open AustrianLawLean.StVG.Strafzeit AustrianLawLean.BewHG.Anordnung in
-/-- **Frage:** Ich werde nach vier von sechs Jahren Freiheitsstrafe (zwei Drittel sind noch nicht erreicht) bedingt entlassen; das Gericht hält mich für unbedenklich. Kann es von der Bewährungshilfe absehen?
+/-- **Frage:** Ich werde nach drei von sechs Jahren Freiheitsstrafe (zwei Drittel sind noch nicht erreicht) bedingt entlassen; das Gericht hält mich für unbedenklich. Kann es von der Bewährungshilfe absehen?
     **Antwort:** Nein, bei einer mehr als fünfjährigen Freiheitsstrafe ist Bewährungshilfe stets anzuordnen (§ 50 Abs 2 Z 3 StGB), zumindest für das erste Jahr nach der Entlassung (Abs 3); ein Absehen kennt das Gesetz nur
     in den Fällen der Z 1 bis 2 (Entlassung vor zwei Dritteln, Tat vor dem 21. Lebensjahr), und selbst dort nur, wenn das Gericht annimmt, dass ich auch ohne Anordnung keine weiteren strafbaren Handlungen begehe. Wer
     gleichzeitig Z 1 und Z 3 erfüllt, fällt im Modell unter die strengere Regel (Lesart). -/
