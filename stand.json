@@ -41559,6 +41559,17 @@
       "notiz": "PStG-DV 2013 § 2 Abs 2: Vorlagefrist für die Vornamenserklärung (eine Woche); Abweichung zu § 13 Abs 3 PStG (40 Tage) in den Befunden des Dateikopfs"
     },
     {
+      "kurz": "PStG-DV 2013",
+      "gesetzesnummer": "20008627",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40213372",
+      "dateien": [
+        "AustrianLawLean/PStG/Vornamen.lean"
+      ],
+      "notiz": "PStG-DV 2013 Eingang (Promulgationsklausel): „Auf Grund des Personenstandsgesetzes 2013“; Issue #182"
+    },
+    {
       "kurz": "SchOG",
       "gesetzesnummer": "10009265",
       "art": "§",
