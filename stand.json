@@ -19206,7 +19206,8 @@
       "dokumentnummer": "NOR40280807",
       "dateien": [
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
-        "AustrianLawLean/LFG/Strafen.lean"
+        "AustrianLawLean/LFG/Strafen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
       ],
       "notiz": "nur als Begründung der Annahme zitiert (AVG gilt im Verwaltungsstrafverfahren)"
     },
@@ -50064,6 +50065,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AVG §33 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Massnahmen.lean"
       ]
     }
   ],
