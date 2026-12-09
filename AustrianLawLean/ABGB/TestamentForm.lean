@@ -87,6 +87,30 @@ Abfrage `ris.py judikatur "ABGB §579" --gericht Justiz` und `"ABGB §578"` am 4
   Testament nicht insgesamt ungültig, wenn drei fähige Zeugen mitgewirkt haben; das Modell ist hier
   **strenger** (siehe „Annahmen“). Für die absolute Unfähigkeit nach § 587 (zum Beispiel ein
   unmündiger Zeuge) wurde kein Rechtssatz zu überzähligen Zeugen gefunden.
+  **Issue #31, teilweise (Stand 9. 12. 2026):** Eine Entscheidung zu einem vierten, **absolut** unfähigen
+  Zeugen (§ 587) fand die Volltextsuche in den Entscheidungstexten des OGH nicht (Suchworte
+  Testamentszeugen, Zeugnisunfähigkeit, überzählig, vierter, unmündig, blind, gehörlos, Minderjährige, Sprache).
+  Gefunden wurde nur:
+  * **OGH 1 Ob 705/79 vom 17.10.1979** (SZ 52/148, `JJT_19791017_OGH0002_0010OB00705_7900000_000`,
+    zu § 579, § 591 aF, § 594 aF): „Das fremdhändige Testament (§ 579 ABGB) erfordert zu seiner Gültigkeit die
+    Zuziehung von drei fähigen Zeugen. Gewisse Personen erkennt das Gesetz als absolut zeugnisunfähig
+    (§ 591 ABGB), so Personen unter 18 Jahren, Sinnlose, Blinde, Taube und Stumme.“ Das Testament hatte
+    vier Zeugen, zwei galten dem Erstgericht als unfähig (relativ, wegen eines bedachten Vereins); die
+    Entscheidung beantwortet die Frage nach dem überzähligen Zeugen nicht. Der Wortlaut „drei fähigen
+    Zeugen“ nennt nur die Mindestzahl; ob ein weiterer unfähiger Zeuge schadet, sagt er nicht.
+  * **OGH 2 Ob 251/12v vom 25.4.2013** (`JJT_20130425_OGH0002_0020OB00251_12V0000_000`, mündliches Testament,
+    § 594 aF): „Zu der hier entscheidungswesentlichen Spezialfrage, ob von drei in diesem Sinne fähigen
+    Testamentszeugen auch dann auszugehen ist, wenn ein Erblasser vier Personen als Erben einsetzt [...],
+    besteht dagegen keine oberstgerichtliche Judikatur.“ Den Entscheidungen der RS0012507-Kette liegen nach dem OGH
+    „nicht vergleichbare Sachverhalte“ zugrunde; er entscheidet für vier zugleich unbestimmt eingesetzte Erben gegen die Gültigkeit; das
+    betrifft die relative Unfähigkeit und das mündliche Testament, nicht § 587.
+  * **ErläutRV 688 BlgNR XXV. GP** (zu § 588): „Der letzte Satz des bisherigen § 594 zur Sanierung der
+    Befangenheit eines Zeugen ist entbehrlich, weil er Selbstverständliches regelt; er kann daher entfallen.“
+    Zu § 587 äußern sich die Materialien nur zur Altersgrenze und zum Zweck des Zeugen („den Beweis sichern“),
+    nicht zu überzähligen Zeugen.
+  Die Frage bleibt offen; das Modell folgt der strengen Lesart. Eine Gegenlesart (eigene Überlegung, kein
+  Beleg): § 587 sagt, unfähige Personen „können nicht Zeugen“ sein, § 579 verlangt „drei“ Zeugen, also zählt
+  ein unfähiger Dritter nicht mit und schadet nicht.
 
 ## Befunde
 
@@ -112,7 +136,8 @@ ordnet die Prüfpunkte nicht. „Drei Zeugen“ heißt im Modell: mindestens dre
 also ungültig. Das ist bei einem nach § 588 relativ unfähigen Zeugen mit RS0012507 und 2 Ob 84/20x
 nicht vereinbar (dort bleibt die Zuwendung gültig, wenn „noch andere Zeugen in ausreichender Zahl
 beigezogen wurden“, und nur die Zuwendung an den Bedachten ist ungültig); für den absolut unfähigen
-vierten Zeugen (§ 587) ist die strenge Modellannahme weder belegt noch widerlegt (Issue 31). Das Modell
+vierten Zeugen (§ 587) ist die strenge Modellannahme weder belegt noch widerlegt (Issue 31, teilweise;
+Fundstellen im Abschnitt „Rechtsprechung“; Beispiele `vierter_zeuge_unmuendig_strenge_lesart`). Das Modell
 kennt keine Ungültigkeit einer einzelnen Zuwendung, `formgueltig` gilt immer für das ganze Testament. „Drei Monate
 nach Wegfall der Gefahr“ sind ganze Monate; mit dem dritten Monat ist das Nottestament verfallen.
 
@@ -446,6 +471,15 @@ theorem dritter_zeuge_unfaehig_macht_ungueltig :
     pruefeFremdhaendig
       { zeugen := [{ alter := 30 }, { alter := 45 }, { alter := 52, bedachtOderNahestehend := true }] }
       = .mangel .zeugeUnfaehig := by
+  decide
+
+/-- Issue #31 (offen, Lesart des Modells): Ein vierter, absolut unfähiger Zeuge (unmündig, § 587) macht das
+    fremdhändige Testament im Modell formungültig (`.zeugeUnfaehig`); mit vier fähigen Zeugen ist es
+    formgültig. Ob der OGH bei einem überzähligen unfähigen Zeugen anders entscheidet, ist nicht
+    entschieden (siehe „Rechtsprechung“, Issue #31). Beide Ausgänge werden erreicht. -/
+theorem vierter_zeuge_unmuendig_strenge_lesart :
+    pruefeFremdhaendig { zeugen := dreiZeugen ++ [{ alter := 12 }] } = .mangel .zeugeUnfaehig ∧
+    pruefeFremdhaendig { zeugen := dreiZeugen ++ [{ alter := 40 }] } = .formgueltig := by
   decide
 
 /-- Beispiel: Nur zwei Zeugen (statt drei) genügen für das ordentliche fremdhändige Testament nicht,
