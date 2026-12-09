@@ -92,6 +92,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "EAG §11"` (Justiz, Verwaltungsgerichtshof, Bundesverwaltungsgericht), `"EAG §10"` (Verwaltungsgerichtshof),
 `"EAG §79"` (Verfassungsgerichtshof): kein Treffer. Keine Rechtsprechung zur Marktprämie; alles folgt dem Wortlaut.
 
+Issue #150, teilweise (Normgeschichte und Materialien zu Abs 6, gelesen an den Quellen; keine bindende Quelle, die „übersteigenden Teil“ erklärt):
+Die Zahlen 40 % und 66 % standen schon in der Regierungsvorlage (733 d.B. XXVII. GP, Gesetzestext, Seite 13 von 96,
+https://www.parlament.gv.at/dokument/XXVII/I/733/fname_933183.pdf): „(6) Windkraftanlagen mit einer Engpassleistung ab 20 MW,
+Wasserkraftanlagen mit einer Engpassleistung ab 20 MW und Photovoltaikanlagen mit einer Engpassleistung ab 1 MW haben, sofern der
+Referenzmarktwert den anzulegenden Wert um mehr als 40% übersteigt, 66% des übersteigenden Teils der EAG-Förderabwicklungsstelle
+rückzuvergüten.“ Der Abänderungsantrag im Nationalrat (Stenographisches Protokoll 115. Sitzung, 7. Juli 2021, Seite 80,
+https://www.parlament.gv.at/dokument/XXVII/NRSITZ/115/fnameorig_1032818.html) änderte in Abs 6 nur die Photovoltaik-Grenze: „30. In § 11
+Abs. 6 wird die Wortfolge „Photovoltaikanlagen mit einer Engpassleistung ab 1 MW“ durch die Wortfolge „Photovoltaikanlagen mit einer
+Engpassleistung ab 5 MW“ ersetzt.“ Eine Begründung zu „übersteigenden Teil“ oder ein Rechenbeispiel steht dort nicht. Die Fassung
+vom 1. 1. 2022 (`NOR40242315`) hatte Abs 6 mit „Referenzmarktwert“ allein; „bzw. der Referenzmarktpreis“ kam später dazu (Fassung ab
+2023, `NOR40249497`); der Zahlenteil blieb. Nicht gefunden: eine Verordnung, ein Erlass, Rechtsprechung (Volltextsuche Bundesrecht, Justiz,
+Verwaltungsgerichtshof, Verfassungsgerichtshof, Bundesverwaltungsgericht: keine Treffer) oder eine Fundstelle der Fördervertrags-Bedingungen,
+die die Rechnung vorgibt. Art 19d Verordnung (EU) 2019/943 idF (EU) 2024/1747 (zweiseitige Differenzverträge) nennt keine Zahlen. Die
+Frage bleibt Lesart; die Gegenlesart steht als `ergebnisGanzeDifferenz`.
+
 ## Befunde
 
 * **Die Marktprämie ist nach unten begrenzt, aber nur für kleine Anlagen (`klein_nie_rueckverguetung`):** Für Windkraft und
@@ -335,6 +350,15 @@ def ergebnis (t : Technologie) (engpassW : Nat) (aw rmw : Int) : Ergebnis :=
   else if 140 * aw < 100 * rmw then .rueckverguetung (66 * (100 * rmw - 140 * aw)).toNat
   else .keineRegelBeiNegativ
 
+/-- Gegenlesart zu `ergebnis` (Issue #150): § 11 Abs 6 Satz 1 „66% des übersteigenden Teils“ als 66 Prozent der ganzen Differenz zwischen
+    Referenzwert und anzulegendem Wert. Die Voraussetzung („um mehr als 40%“) und alle anderen Zweige sind wie in `ergebnis`; nur der
+    Zähler der Rückvergütung ist `66 * (100 * rmw - 100 * aw)`. Keine Rechtsprechung entscheidet, welche Lesart gilt. -/
+def ergebnisGanzeDifferenz (t : Technologie) (engpassW : Nat) (aw rmw : Int) : Ergebnis :=
+  if rmw ≤ aw then .praemie (aw - rmw).toNat
+  else if !gross t engpassW then .nullGesetzt
+  else if 140 * aw < 100 * rmw then .rueckverguetung (66 * (100 * rmw - 100 * aw)).toNat
+  else .keineRegelBeiNegativ
+
 /-- Der Betrag je kWh, der ausgezahlt wird (0, wenn keine Marktprämie anfällt). -/
 def auszahlung : Ergebnis → Nat
   | .praemie x => x
@@ -467,6 +491,22 @@ theorem beispiel_ergebnis :
     ergebnis .photovoltaik 1000000 800 1200 = .nullGesetzt ∧
     ergebnis .photovoltaik 6000000 800 1200 = .rueckverguetung 528000 ∧
     ergebnis .photovoltaik 6000000 800 1000 = .keineRegelBeiNegativ := by
+  decide
+
+/-- Issue #150, der Unterschied der Lesarten am Beispiel: anzulegender Wert 8 Cent (800), Referenzwert 12 Cent (1200), große Photovoltaikanlage.
+    Teil über der Schwelle 11,2 Cent: 0,8 Cent, davon 66 Prozent 0,528 Cent (`ergebnis`, Zähler 528 000); ganze Differenz 4 Cent, davon
+    66 Prozent 2,64 Cent (`ergebnisGanzeDifferenz`, Zähler 2 640 000). Bei Referenzwert 11,2 Cent (genau 40 Prozent darüber, 1120) und darunter
+    ist keine Rückvergütung fällig, bei 11,3 Cent (1130) fällt sie in beiden Lesarten an (nur die Höhe unterscheidet sich: 0,066 gegenüber
+    2,178 Cent). Kleine Anlagen und Prämienfälle rechnen in beiden gleich. -/
+theorem lesarten_unterscheiden_sich :
+    ergebnis .photovoltaik 6000000 800 1200 = .rueckverguetung 528000 ∧
+    ergebnisGanzeDifferenz .photovoltaik 6000000 800 1200 = .rueckverguetung 2640000 ∧
+    ergebnis .photovoltaik 6000000 800 1120 = .keineRegelBeiNegativ ∧
+    ergebnisGanzeDifferenz .photovoltaik 6000000 800 1120 = .keineRegelBeiNegativ ∧
+    ergebnis .photovoltaik 6000000 800 1130 = .rueckverguetung 66000 ∧
+    ergebnisGanzeDifferenz .photovoltaik 6000000 800 1130 = .rueckverguetung 2178000 ∧
+    ergebnis .photovoltaik 1000000 800 1200 = ergebnisGanzeDifferenz .photovoltaik 1000000 800 1200 ∧
+    ergebnis .photovoltaik 1000000 800 600 = ergebnisGanzeDifferenz .photovoltaik 1000000 800 600 := by
   decide
 
 /-- Ein Beispiel, das die Annahmen von `grosse_anlage_band` erfüllt: 6 MW Photovoltaik, anzulegender Wert 800, Referenzwert 1000
