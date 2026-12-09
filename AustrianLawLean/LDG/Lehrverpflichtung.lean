@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Landeslehrer-Dien
 **Zwei Fassungen:** § 43 Abs 2a wird mit 1. September 2027 aufgehoben („Anm.: Abs. 2a aufgehoben durch Art. 4 Z 5, BGBl. I Nr. 22/2026“; § 123 Abs 105 Z 2). Das Modul kennt beide
 (`LDG.Lehrverpflichtung.Fassung`).
 
-Zum Rechtsrahmen (Art 14 Abs 2 B-VG, unmittelbar anwendbares Bundesgesetz, Vollziehung durch die Länder) siehe `LDG.Ernennung`.
+Zum Rechtsrahmen (Art 14 Abs 2 B-VG: Gesetzgebung Bund, Vollziehung Länder; weit überwiegend unmittelbar anwendbar, einzelne Grundsatzbestimmungen) siehe `LDG.Ernennung`.
 
 Zitate:
 * **§ 43 Abs 1 LDG (Jahresnorm):** „Für eine Landeslehrperson, deren 43. Geburtstag vor dem 1. März des betreffenden Schuljahres liegt, gilt eine Jahresnorm von 1 736 Jahresstunden, für jüngere
@@ -61,7 +61,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer, die ersten zehn gelesen) und `"LDG 1984 §45"` (10 Treffer, alle gelesen).
+Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer, die ersten zehn gelesen) `"LDG 1984 §44"` (10 Treffer, alle gelesen; Rechtssätze zur Studienermäßigung und zum Feststellungsinteresse, ohne Zahlen, nicht modelliert) und `"LDG 1984 §45"` (10 Treffer, alle gelesen); `"LDG 1984 §46"` ergibt 0 Treffer.
 * **VwGH Ro 2015/12/0002 (ECLI:AT:VWGH:2017:RO2015120002.J02):** „Für die Einordnung der Landeslehrer in eine der in § 43 Abs. 1 Z 1 LDG 1984 genannten Kategorien ist jene Schule maßgeblich, an der sie als
   Lehrkraft tätig sind, auch wenn ihre Stammschule einer anderen Kategorie zuzuordnen wäre“. Der Lehrertyp (`LDG.Lehrverpflichtung.Lehrertyp`) ist deshalb der der Schule der Verwendung.
 * **VwGH 2006/12/0085 (ECLI:AT:VWGH:2006:2006120085.X01):** „Nach Auffassung des Verwaltungsgerichtshofes hat die Herabsetzung der Lehrverpflichtung gemäß § 45 LDG 1984 durch die Erlassung eines rechtsgestaltenden
@@ -72,9 +72,9 @@ Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer,
 ## Befunde
 
 * **Jahresnorm (`jahresnorm_grenze`):** 1 736 Jahresstunden für die, deren 43. Geburtstag vor dem 1. März des Schuljahres liegt; wer am 28. 2. 1984 geboren ist (43. Geburtstag am 28. 2. 2027), hat im
-  Schuljahr 2026/27 1 736, wer am 1. 3. 1984 geboren ist 1 776.
+  Schuljahr 2026/27 1 736, wer am 1. 3. 1984 geboren ist 1 776; wer am 29. 2. 1984 geboren ist, hat den 43. Geburtstag nach der Klemmregel am 28. 2. 2027 und damit 1 736 (Lesart, siehe unten).
 * **Rahmen passt immer (`rahmen_passt_in_jahresnorm`, `sonstige_mindestens_201`):** Für jeden Lehrertyp und jede Unterrichtsverpflichtung innerhalb des Rahmens bleiben für Z 3 mindestens 201 Jahresstunden, so
-  viel, wie Abs 3 Z 1 bis 4 festlegt (100 + 66 + 20 + 15); der Rest ist für die besonderen Tätigkeiten nach Z 5 vorzusehen.
+  viel, wie Abs 3 Z 1 bis 4 festlegt (100 + 66 + 20 + 15; wörtlich für jede Landeslehrperson gerechnet, auch ohne Klassenvorstand, Lesart); der Rest ist für die besonderen Tätigkeiten nach Z 5 vorzusehen.
 * **Zwei Fassungen (`abs2a_fassungen`):** Bis 31. 8. 2027 kann an einer allgemeinbildenden Pflichtschule mit weniger als 15 Klassen für höchstens zwei Landeslehrpersonen die Untergrenze für die
   Verwaltungsunterstützung der Schulleitung unterschritten werden; ab 1. 9. 2027 nicht mehr (dann nur noch „in besonders berücksichtigungswürdigen Fällen“).
 * **Herabsetzung aus gesundheitlichen Gründen (`herabsetzung44_grenzen`):** Höchstens die Hälfte, mindestens 360 Jahresstunden Unterricht, höchstens 24 Monate; Z 2 höchstens 60 Monate, Z 3 höchstens 120 Monate,
@@ -86,9 +86,11 @@ Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer,
 
 **Annahmen und Lesarten:**
 * „Vor dem 1. März des betreffenden Schuljahres“ ist der 1. März im Kalenderjahr nach dem Schuljahresbeginn (Schuljahr 2026/27: 1. März 2027). Die Auslegung folgt dem Wortlaut; eine Entscheidung dazu wurde nicht gefunden.
-  Fällt der 43. Geburtstag auf den 29. Februar (nur über die Klemmregel), gilt nach `Grundlagen.Datum.geburtstag` der 28. Februar. **Issue-Kandidat.**
+  Für die am 29. Februar Geborenen (der 43. Geburtstag liegt nur über die Klemmregel im Februar, `Grundlagen.Datum.geburtstag`: 28. Februar) wäre bei der Lesart „1. März“ die Jahresnorm im Schuljahr 2026/27 1 776 statt 1 736; das Modell entscheidet nicht (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
 * „Bei Lehrern für einzelne Unterrichtsgegenstände gilt abweichend von Z 1 und 2 jeweils ausschließlich das in Z 1 und 2 genannte Höchstausmaß von 792 bzw. 660 Jahresstunden“: Das Modell nimmt wörtlich 792 für Z 1 (auch an Mittelschulen, an denen das Höchstausmaß sonst 756 ist);
   der Wortlaut nennt kein anderes Höchstausmaß. **Lesart.**
+* Abs 3 Z 2 („für die Erfüllung der Aufgaben eines Klassenvorstandes und für die Klassenführung 66 Jahresstunden“) nennt keine Bedingung; das Modell rechnet die 66 Stunden wörtlich für jede Landeslehrperson in `festeSonstige`
+  (Summe 201), auch wenn sie weder Klassenvorstand ist noch eine Klasse führt. Ob die 66 Stunden dann entfallen (Summe 135), ist nicht entschieden; `pruefeEinteilung` meldet ein Unterschreiten der 201 Stunden deshalb als `sonstigeReichenNicht`. **Lesart, Issue-Kandidat.**
 * Z 2 ist fünf Sechstel von Z 1 (ganzzahlig abgerundet; für die Werte 720, 756 und 792 exakt, `vorbereitung_exakt`). Die Aliquotierung bei nicht ganzjähriger Verwendung (Abs 1) rechnet das Modul nicht (Rundung nicht geregelt).
 * Ob die Unterschreitung nach Abs 2a bei einer Landeslehrperson, die schon im Vorjahr unterstützt hat, neu zu entscheiden ist, regelt der Text nicht; das Modul prüft nur die Voraussetzungen (Fassung, Klassenzahl, höchstens zwei Personen, Ressourcen).
 * Die Grenzen von höchstens zwei, fünf und zehn Jahren (§ 44 Abs 4) und von insgesamt mehr als zehn Jahren (§ 45 Abs 3) rechnen in vollen Monaten (24, 60, 120; bei § 45 Abs 3: mehr als 120).
@@ -102,6 +104,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer,
   mehrtägige Schulveranstaltungen (Abs 3), die Anrechnung ganztägiger Schulformen (Abs 5) und die Zustimmungserfordernisse (Abs 6 und 7).
 * Der Ersatz bei einer Herabsetzung nach § 44 Abs 1 Z 3 (Abs 6: Aktivitätsaufwand und 50 % Zuschlag), die Minderung der Bezüge (§ 44 Abs 5, Gehaltsgesetz), die Herabsetzung aus Anlass einer Pflegeteilzeit (§ 46a),
   Karenz, Freistellung (siehe `LDG.Freistellung`) und die Änderung des Ausmaßes (§ 48).
+* § 43 Abs 4 (Unterricht in nicht lehrbefähigten Gegenständen, Vertretungsstunden, Freigegenstände, unverbindliche Übungen, Förderunterricht), § 44 Abs 2 (Herabsetzung nach Abs 1 Z 2 oder 3 nur bei Bedachtnahme auf die Erfordernisse des Unterrichts
+  und wenn die Tätigkeit nicht neben den lehramtlichen Pflichten ausgeübt werden kann) und die Wirkung der Herabsetzung auf die Jahresnorm im Einzelnen (§ 48): Ermessen und Wertung, kein Parameter im Modul.
 * Die Berufsschullehrer (§ 52 mit eigener Jahresnorm: `LDG.Berufsschule`), die Abgeltung von Mehrdienst (`LDG.Mehrdienst`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -120,11 +124,12 @@ open BDG.Ruhestand
 def jahresnorm (geb : Datum) (schuljahr : Nat) : Nat :=
   if lt (geburtstag geb 43) ⟨schuljahr + 1, 3, 1⟩ then 1736 else 1776
 
-/-- Grenzen der Altersstaffel: Geburt 28. 2. 1984 (43. Geburtstag 28. 2. 2027) hat im Schuljahr 2026/27 1 736, Geburt 1. 3. 1984 hat 1 776; im Schuljahr 2027/28 gilt für Geburt 29. 2. 1984 (43. Geburtstag
-    nach Klemmregel 28. 2. 2028) 1 736 und für Geburt 1. 3. 1984 ebenfalls 1 736 (43. Geburtstag 1. 3. 2027 vor dem 1. 3. 2028). -/
+/-- Grenzen der Altersstaffel (Schuljahr 2026/27, Stichtag 1. 3. 2027): Geburt 28. 2. 1984 (43. Geburtstag 28. 2. 2027) hat 1 736, Geburt 1. 3. 1984 (43. Geburtstag 1. 3. 2027, nicht vor dem 1. 3. 2027) hat 1 776.
+    Geburt 29. 2. 1984: 2027 ist kein Schaltjahr, der 43. Geburtstag ist nach der Klemmregel der 28. 2. 2027, also 1 736 (Lesart; fiele er auf den 1. 3. 2027, wären es 1 776). Im Schuljahr 2027/28 (Stichtag 1. 3. 2028)
+    liegt der 43. Geburtstag der Geburt 1. 3. 1984 (1. 3. 2027) davor: 1 736. -/
 theorem jahresnorm_grenze :
     jahresnorm ⟨1984, 2, 28⟩ 2026 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2026 = 1776 ∧
-    jahresnorm ⟨1984, 2, 29⟩ 2027 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2027 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2028 = 1736 ∧
+    jahresnorm ⟨1984, 2, 29⟩ 2026 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2027 = 1736 ∧
     jahresnorm ⟨1985, 3, 1⟩ 2027 = 1776 := by
   decide
 
@@ -170,7 +175,7 @@ theorem rahmen_passt_in_jahresnorm (t : Lehrertyp) :
     (unterrichtsrahmen t).2 + vorbereitung (unterrichtsrahmen t).2 ≤ 1736 := by
   cases t <;> decide
 
-/-- Abs 3 Z 1 bis 4: Die festgelegten Jahresstunden der sonstigen Tätigkeiten: 100 (sonstige lehramtliche Pflichten) + 66 (Klassenvorstand oder Klassenführung) + 20 (Vertretung) + 15 (Fortbildung). -/
+/-- Abs 3 Z 1 bis 4: Die festgelegten Jahresstunden der sonstigen Tätigkeiten: 100 (sonstige lehramtliche Pflichten) + 66 (Klassenvorstand oder Klassenführung) + 20 (Vertretung) + 15 (Fortbildung). Wörtlich für jede Landeslehrperson gerechnet (Lesart: Z 2 nennt keine Bedingung). -/
 def festeSonstige : Nat := 100 + 66 + 20 + 15
 
 /-- Z 3: die Jahresstunden für sonstige Tätigkeiten: Jahresnorm weniger Unterricht (Z 1) und Vor- und Nachbereitung (Z 2); fehlt es an Stunden, 0 (die Prüfung `LDG.Lehrverpflichtung.pruefeEinteilung` meldet es). -/

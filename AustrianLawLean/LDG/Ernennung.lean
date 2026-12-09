@@ -9,8 +9,10 @@ Fassungen vom 2. Jänner 2027, 2. September 2027 und 2. September 2029 gleich (m
 
 **Wo das LDG steht:** Art 14 Abs 2 B-VG: „Bundessache ist die Gesetzgebung, Landessache die Vollziehung in den Angelegenheiten des Dienstrechtes und des
 Personalvertretungsrechtes der Lehrer für öffentliche Pflichtschulen, soweit im Abs. 4 lit. a nicht anderes bestimmt ist.“ (`NOR40197291`). Das LDG ist
-also ein **unmittelbar anwendbares Bundesgesetz**, kein Grundsatzgesetz: Grundsatzgesetzgebung des Bundes gibt es in Art 14 Abs 3 B-VG für die äußere
-Organisation der Schulen, nicht für das Dienstrecht. Den Ländern bleibt die Behördenzuständigkeit (Art 14 Abs 4 lit a B-VG; § 2 LDG verweist darauf) und,
+also im Kern ein **unmittelbar anwendbares Bundesgesetz**; einzelne Bestimmungen sind aber ausdrücklich als „(Grundsatzbestimmung)“ gekennzeichnet und binden nur
+die Landesgesetzgebung: § 39 Abs 2 (Naturalwohnungen), § 109 Abs 2 und 3 (Krankenfürsorgeeinrichtungen) und § 110 Abs 2 und 3 (Unfallfürsorgeeinrichtungen); abgefragt mit
+`ris.py "LDG 1984" § 39`, `§ 109`, `§ 110` (Fassung 9. 12. 2026). Alle in den Modulen modellierten Bestimmungen (§§ 1, 4, 9, 10, 12, 13c, 14, 17, 18, 43 bis 46, 50 bis 53, 57 bis 59, 70, 72)
+tragen diese Kennzeichnung nicht; ob sie sonst Grundsatzcharakter haben, wurde nicht geprüft. Den Ländern bleibt die Behördenzuständigkeit (Art 14 Abs 4 lit a B-VG; § 2 LDG verweist darauf) und,
 wo das Bundesgesetz ermächtigt, die Ausführung einzelner Bestimmungen. Landes-Ausführungsgesetze werden nicht modelliert.
 
 Zitate:
@@ -99,7 +101,7 @@ Abgefragt: `ris.py judikatur "LDG 1984 §9" --gericht Vwgh --text` (18 Treffer, 
   an einem 31., kann das Ende der Probezeit mit der Klemmregel um einen Tag früher fallen (Randfall, nicht entschieden). Die Dienstjahre rechnen ebenso.
 * **Höchstausmaß der Einrechnung (Abs 3):** „im Fall der Z 2 und 3 bis zum Höchstausmaß von zwei Jahren“ lässt zwei Lesarten zu: zwei Jahre je Ziffer (`LDG.Ernennung.eingerechneteMonate`) oder zwei Jahre für Z 2 und Z 3 zusammen
   (`LDG.Ernennung.eingerechneteMonateGemeinsam`). Das Modell entscheidet nicht; `einrechnung_lesarten` zeigt den Unterschied. **Issue-Kandidat.**
-* „Bis zu drei Monate nach dessen rechtskräftigem Abschluß“ (Abs 5) rechnet das Modell einschließlich des Tages, der drei Monate nach der Rechtskraft dieselbe Zahl trägt (`Grundlagen.Datum.plusMonate`); eine Verschiebung nach § 33 Abs 2 AVG wird nicht angewendet, weil das LDG sie hier nicht anordnet.
+* „Bis zu drei Monate nach dessen rechtskräftigem Abschluß“ (Abs 5) rechnet das Modell einschließlich des Tages, der drei Monate nach der Rechtskraft dieselbe Zahl trägt (`Grundlagen.Datum.plusMonate`); eine Verschiebung nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) wird nicht angewendet; ob § 33 AVG für diese Frist gilt, ist offen (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
 * Kündigungsgründe sind „insbesondere“ vier; `LDG.Ernennung.Kuendigungsgrund.sonstiger` steht für jeden anderen Grund. Ob er trägt, ist Wertung.
 * Die besonderen Ernennungserfordernisse der Anlage 1 sind ein Parameter (`besondereErfordernisse`).
 

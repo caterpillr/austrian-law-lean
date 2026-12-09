@@ -30,7 +30,7 @@ theorem frage_kuendigung_probezeit :
 open LDG.Lehrverpflichtung in
 /-- **Frage:** Ich bin am 1. März 1984 geboren. Gilt für mich im Schuljahr 2026/27 die Jahresnorm von 1 736 Stunden? **Antwort:** Nein, in der Lesart des Modells gilt die niedrigere Jahresnorm
     (1 736 Stunden) nur, wenn der 43. Geburtstag vor dem 1. März des Folgejahres liegt (§ 43 Abs 1 LDG); mein 43. Geburtstag ist der 1. März 2027, nicht davor, daher 1 776 Stunden.
-    Wer am 28. Februar 1984 geboren ist, hat 1 736 (`jahresnorm`). Der Wortlaut „1. März des Schuljahres“ lässt auch die Lesart zu, dass der 1. März 2026 gemeint ist; das ist ein Issue-Kandidat. -/
+    Wer am 28. Februar 1984 geboren ist, hat 1 736 (`jahresnorm`). Dass mit „1. März des betreffenden Schuljahres“ der 1. März im Kalenderjahr des Schuljahresbeginns (2026) gemeint ist, ist nicht ausgeschlossen (dann wäre der Stichtag früher); das Modell entscheidet nicht (Lesart, Issue-Kandidat). -/
 theorem frage_jahresnorm :
     jahresnorm ⟨1984, 3, 1⟩ 2026 = 1776 ∧ jahresnorm ⟨1984, 2, 28⟩ 2026 = 1736 := by
   decide
@@ -38,7 +38,7 @@ theorem frage_jahresnorm :
 /-! ## Landeslehrer: Vergütung für Mehrdienstleistung -/
 
 open LDG.Mehrdienst in
-/-- **Frage:** Mein Gehalt beträgt 3 000,00 € monatlich, dazu kommen Zulagen von 100,00 €. Bekomme ich für eine Mehrdienstleistungsstunde 40,30 €? **Antwort:** Ja, die Vergütung für eine Unterrichtsstunde
+/-- **Frage:** Mein Gehalt beträgt 3 000,00 € monatlich, dazu kommt eine der in § 50 Abs 5 LDG genannten Zulagen (etwa eine Dienstzulage) von 100,00 €. Beträgt die besondere Vergütung für eine Mehrdienstleistungsstunde 40,30 €? **Antwort:** Ja, wenn ein Anspruch besteht: die Vergütung für eine Unterrichtsstunde
     beträgt 1,30 vH der Bemessungsgrundlage aus Gehalt und Zulagen (§ 50 Abs 5 LDG): 1,30 vH von 3 100,00 € sind 40,30 €. Ob sie überhaupt gebührt, hängt davon ab, dass die Grenze überschritten ist (§ 50 Abs 1 bis 4,
     `anspruch`); wenn der Bruch nicht aufgeht, rundet das Modell auf ganze Cent ab (Lesart). -/
 theorem frage_verguetung_stunde :
@@ -49,7 +49,7 @@ theorem frage_verguetung_stunde :
 
 open LDG.Freistellung in
 /-- **Frage:** Ich bin seit 1. September 2021 Landeslehrerin und beantrage am 1. September 2026 ein Sabbatical mit dreijähriger Rahmenzeit und Freistellung im zweiten Jahr. Ist das zulässig? **Antwort:** Ja, bei zwei-
-    und dreijähriger Rahmenzeit ist die Freistellung ab dem zweiten Schuljahr möglich, und der Antrag setzt ein Dienstverhältnis von mindestens fünf Jahren voraus (§ 58d LDG), das am 1. September 2026 erreicht ist.
+    und dreijähriger Rahmenzeit ist die Freistellung ab dem zweiten Schuljahr möglich, und der Antrag setzt ein Dienstverhältnis von mindestens fünf Jahren voraus (§ 58d LDG), das am 1. September 2026 (Tag gleicher Benennung, Lesart des Modells) erreicht ist.
     Am 31. August 2026 hätte ich noch keine fünf Jahre. -/
 theorem frage_sabbatical :
     sabbatical 3 2 ⟨2021, 9, 1⟩ ⟨2026, 9, 1⟩ = .zulaessig ∧ sabbatical 3 2 ⟨2021, 9, 1⟩ ⟨2026, 8, 31⟩ = .dienstverhaeltnisZuKurz := by
@@ -58,7 +58,7 @@ theorem frage_sabbatical :
 /-! ## Landeslehrer: Disziplinarstrafen -/
 
 open LDG.Disziplinar in
-/-- **Frage:** Mein Monatsbezug beträgt 3 200,00 €. Kann gegen mich im Jahr 2027 eine Geldbuße von 3 500,00 € verhängt werden? **Antwort:** Nein, die Geldbuße geht höchstens bis zu einem Monatsbezug (3 200,00 €);
+/-- **Frage:** Mein Monatsbezug beträgt 3 200,00 €. Kann gegen mich wegen einer Dienstpflichtverletzung im Jahr 2026 im Jahr 2027 eine Geldbuße von 3 500,00 € verhängt werden? **Antwort:** Nein, die Geldbuße geht höchstens bis zu einem Monatsbezug (3 200,00 €);
     darüber bis zu fünf Monatsbezügen (16 000,00 €) ist es eine Geldstrafe (§ 70 Abs 1 Z 2 und 3 LDG, seit 1. Jänner 2025). Bis 31. Dezember 2024 lag zwischen einem halben und einem ganzen Monatsbezug
     eine Lücke; sie gibt es nicht mehr. -/
 theorem frage_geldbusse :

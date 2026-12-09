@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Landeslehrer-Dien
 § 57 (`NOR40031365`), § 58 (`NOR40212429`), § 58c (`NOR40160320`), § 58d (`NOR40229821`), § 59 (`NOR40249591`). Alle fünf lauten in den Fassungen vom 2. Jänner 2027,
 2. September 2027 und 2. September 2029 gleich (mit `--datum` geprüft); eine kundgemachte künftige Fassung gibt es nicht.
 
-Zum Rechtsrahmen (Art 14 Abs 2 B-VG, unmittelbar anwendbares Bundesgesetz, Vollziehung durch die Länder) siehe `LDG.Ernennung`.
+Zum Rechtsrahmen (Art 14 Abs 2 B-VG: Gesetzgebung Bund, Vollziehung Länder; weit überwiegend unmittelbar anwendbar, einzelne Grundsatzbestimmungen) siehe `LDG.Ernennung`.
 
 Zitate:
 * **§ 57 Abs 1, 3 und 4 LDG:** „Dem Landeslehrer kann auf sein Ansuchen aus wichtigen persönlichen oder familiären Gründen, zur Fortbildung oder aus einem sonstigen besonderen Anlaß ein Sonderurlaub gewährt
@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer, die ersten zehn gelesen) und `"LDG 1984 §59"` (0 Treffer).
+Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer, die ersten zehn gelesen) `"LDG 1984 §57"` (5 Treffer, alle gelesen: Sonderurlaub ist eine Ermessensentscheidung, die Einstiegsvoraussetzung „wichtiger Grund“ ist striktrechtlich auszulegen, VwGH 2005/12/0239; ohne Zahlen, deshalb Parameter `zwingendeErfordernisse`) und `"LDG 1984 §59"` (0 Treffer).
 * **VwGH 2008/12/0171 (ECLI:AT:VWGH:2009:2008120171.X01, Stammrechtssatz):** „Eine Ermessensentscheidung gemäß § 58 Abs. 1 LDG 1984 besteht in einer Abwägung der für bzw. gegen die Gewährung des Karenzurlaubes
   sprechenden dienstlichen bzw. privaten Interessen. Dabei sind im Bescheid die für bzw. gegen die Gewährung des Karenzurlaubes sprechenden Interessen darzustellen und sodann gegeneinander abzuwägen, wobei in Ansehung
   der Gewichtung dieser Interessen ein Ermessensspielraum der Behörde besteht“. Das Modell nimmt deshalb die Gewährung des Karenzurlaubs nach Abs 1 nicht als Ergebnis, sondern prüft nur die zahlenmäßigen Grenzen (`LDG.Freistellung.karenzEnde`).
@@ -68,8 +68,10 @@ Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer,
   Monatsletzte dieses Tages. **Lesart.** Bruchteile von Monaten bei früheren Karenzurlauben rechnet das Modell nicht.
 * § 58d Abs 1 Z 2: Das Dienstverhältnis muss am Tag des Antrags (Lesart) seit fünf Jahren bestehen (Tag gleicher Benennung, `Grundlagen.Datum.plusJahre`).
 * § 59: „Den sechsunddreißigsten Teil seiner Jahresstunden“ wird mit Abs 9 (volle Unterrichtsstunden) abgerundet; für 720, 756, 792 geht es auf. Die Anrechnung der Verwaltungstätigkeit (Abs 7) und die Umrechnung bei Änderung des Stundenausmaßes (Abs 8) sind nicht modelliert.
+* § 58c Abs 1a: „mindestens einen Monat und höchstens drei Monate“ rechnet das Modell in ganzen Monaten (`dauerMonate`); wie Teilmonate oder Dauern über Monatsgrenzen zu zählen sind, regelt der Text nicht. „Grundsätzlich nur einmal“:
+  das Modell kennt keine weiteren Ausnahmen als die Erhöhung des Pflegebedarfs um eine Pflegegeldstufe (einmalig). **Lesart.**
 * § 58c Abs 3: Der Antrag ist rechtzeitig, wenn der Tag gleicher Benennung zwei Monate nach der Antragstellung nicht nach dem Wirksamkeitsbeginn liegt (wie bei `LDG.Lehrverpflichtung.antragRechtzeitig`).
-* § 58c Abs 4: Zwei Wochen nach dem Wegfall: 14 Tage nach dem Tag des Wegfalls, ohne Verschiebung nach § 33 AVG. **Lesart.**
+* § 58c Abs 4: Zwei Wochen nach dem Wegfall: 14 Tage nach dem Tag des Wegfalls, ohne Verschiebung nach § 33 Abs 2 AVG (ob er gilt, ist offen). **Lesart.**
 
 ## Nicht modelliert
 

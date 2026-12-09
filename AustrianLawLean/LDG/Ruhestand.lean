@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Landeslehrer-Dien
 Alle fünf lauten in den Fassungen vom 2. Jänner 2027, 2. September 2027 und 2. September 2029 gleich (§ 12, § 13c, § 17 mit `--datum` geprüft); eine kundgemachte künftige Fassung gibt es nicht.
 Eine Altersgrenze („Übertritt in den Ruhestand“ mit 65) kennt die RIS-Liste der geltenden Bestimmungen des LDG nicht (kein § 13); sie wird nicht modelliert.
 
-Zum Rechtsrahmen (Art 14 Abs 2 B-VG, unmittelbar anwendbares Bundesgesetz, Vollziehung durch die Länder) siehe `LDG.Ernennung`.
+Zum Rechtsrahmen (Art 14 Abs 2 B-VG: Gesetzgebung Bund, Vollziehung Länder; weit überwiegend unmittelbar anwendbar, einzelne Grundsatzbestimmungen) siehe `LDG.Ernennung`.
 
 Zitate:
 * **§ 12 Abs 1 LDG:** „Der Landeslehrer ist von Amts wegen oder auf seinen Antrag in den Ruhestand zu versetzen, wenn er dauernd dienstunfähig ist.“
@@ -46,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "LDG 1984 §12" --gericht Vwgh --text` (117 Treffer, die ersten zehn gelesen).
+Abgefragt: `ris.py judikatur "LDG 1984 §12" --gericht Vwgh --text` (117 Treffer, die ersten zehn gelesen); `"LDG 1984 §14"` (2 Treffer, alle gelesen): VwGH 86/12/0040: „Es besteht kein Rechtsanspruch des wegen Dienstunfähigkeit (§ 12 Abs 1 Landeslehrer-DienstrechtsG) in den Ruhestand versetzten Landeslehrers, durch Ernennung wieder in den Dienststand aufgenommen zu werden“ (Rechtslage 1986; das Modul prüft nur die Grenzen des Abs 2 und 3); `"LDG 1984 §17"` ergibt 0 Treffer.
 * **VwGH Ra 2016/12/0116 (ECLI:AT:VWGH:2017:RA2016120116.L01):** „Es folgt aus dem unzweideutigen Wortlaut der Bestimmung des § 12 Abs. 6 LDG 1984, dass eine rückwirkende Ruhestandsversetzung mit einem
   Wirksamkeitsbeginn vor der Rechtskraft des angefochtenen Bescheids nicht möglich ist.“ Das Modell kennt deshalb nur den Monatsletzten des Monats der Rechtskraft (`LDG.Ruhestand.versetzung`).
 * **VwGH Ra 2016/12/0079 (ECLI:AT:VWGH:2017:RA2016120079.L02):** „Die maßgebliche Grenze für eine "dauernde" Dienstunfähigkeit liegt bei zwei Jahren“. Das Modell setzt die Grenze bei einer Prognose von
@@ -77,7 +77,7 @@ Abgefragt: `ris.py judikatur "LDG 1984 §12" --gericht Vwgh --text` (117 Treffer
 * Dienstunfähigkeit ist durch zwei Angaben des Aufrufers dargestellt (Prognose in Monaten, zumutbarer gleichwertiger Arbeitsplatz). Die Dienstbehörde kann das Ergebnis nicht durch eine Zuweisung auf Zeit abwenden
   (das kennt § 14 Abs 5 BDG, nicht § 12 LDG).
 * „Noch nicht vollendet“ (§ 14 Abs 2) nach der Konvention des Repositories (`Grundlagen.Lebensalter`): am Geburtstag ist das Lebensjahr vollendet.
-* „Zwei Wochen nach Rechtskraft“ (§ 14 Abs 3): vierzehn Tage nach dem Tag der Rechtskraft (`Grundlagen.Datum.plusTage`); die Frist wird nicht nach § 33 AVG verschoben, weil das LDG dazu schweigt: **Lesart.**
+* „Zwei Wochen nach Rechtskraft“ (§ 14 Abs 3): vierzehn Tage nach dem Tag der Rechtskraft (`Grundlagen.Datum.plusTage`); die Frist wird nicht nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) verschoben; ob § 33 AVG hier gilt, ist offen (keine Entscheidung gefunden): **Lesart, Issue-Kandidat.**
 
 ## Nicht modelliert
 

@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Landeslehrer-Dien
 § 70 (`NOR40265447`, in Kraft seit 1. Jänner 2025; davor `NOR40172304`), § 72 (`NOR40265448`, in Kraft seit 1. Jänner 2025; davor `NOR40160322`), § 123 Abs 99 (`NOR40277183`).
 § 70 und § 72 lauten in den Fassungen vom 2. Jänner 2027, 2. September 2027 und 2. September 2029 gleich (mit `--datum` geprüft); eine kundgemachte künftige Fassung gibt es nicht.
 
-Zum Rechtsrahmen (Art 14 Abs 2 B-VG, unmittelbar anwendbares Bundesgesetz, Vollziehung durch die Länder) siehe `LDG.Ernennung`; die zur Durchführung des Disziplinarverfahrens berufene Behörde bestimmt der Landesgesetzgeber
+Zum Rechtsrahmen (Art 14 Abs 2 B-VG: Gesetzgebung Bund, Vollziehung Länder; weit überwiegend unmittelbar anwendbar, einzelne Grundsatzbestimmungen) siehe `LDG.Ernennung`; die zur Durchführung des Disziplinarverfahrens berufene Behörde bestimmt der Landesgesetzgeber
 (Art 14 Abs 4 lit a B-VG; § 72 Abs 1 spricht deshalb von der „landesgesetzlich hierzu berufenen Behörde“). Der Wortlaut der neuen Fassung von § 70 Abs 1 und § 72 Abs 1 folgt dem BDG (§ 92 Abs 1, § 94 Abs 1):
 Das Modul verwendet deshalb die Rechnung von `BDG.Disziplinar` und weist die Gleichheit aus (`ab_2025_wie_bdg`, `geldleistung_neu_wie_bdg`).
 
@@ -30,7 +30,8 @@ Zitate:
 * **§ 72 Abs 2 Einleitung LDG:** „Der Lauf der in Abs. 1 und 1a genannten Fristen wird - sofern der der Dienstpflichtverletzung zugrundeliegende Sachverhalt Gegenstand der Anzeige oder eines der folgenden Verfahren ist -
   gehemmt 1. für die Dauer eines Verfahrens vor dem Verfassungs- oder Verwaltungsgerichtshof, 2. für die Dauer eines Strafverfahrens nach der StPO“.
 * **§ 123 Abs 99 LDG:** „Auf Dienstpflichtverletzungen, die bis zum Ablauf des 31. Dezember 2024 begangen werden, ist weiterhin § 70 Abs. 2 in der bis dahin geltenden Fassung anzuwenden. Auf Dienstpflichtverletzungen, die
-  der zur Durchführung des Disziplinarverfahrens berufenen Behörde bis zum Ablauf des 31. Dezember 2024 zur Kenntnis gelangen, ist weiterhin § 72 in der bis dahin geltenden Fassung anzuwenden.“
+  der zur Durchführung des Disziplinarverfahrens berufenen Behörde bis zum Ablauf des 31. Dezember 2024 zur Kenntnis gelangen, ist weiterhin § 72 in der bis dahin geltenden Fassung anzuwenden. Auf Disziplinarverfahren,
+  die von der landesgesetzlich zur Durchführung des Disziplinarverfahrens berufenen Behörde bis zum Ablauf des 31. Dezember 2024 eingeleitet werden, ist weiterhin § 86 Abs. 2 in der bis dahin geltenden Fassung anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. (Das Zitat der Fassung bis 31. 12. 2024 stammt aus `ris.py … --datum 2024-12-31`; `zitate.py` prüft die frühere NOR nicht, weil sie hier nur im Fließtext steht.)
 
@@ -42,8 +43,9 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
 * **VwGH Ra 2024/09/0028 (ECLI:AT:VWGH:2024:RA2024090028.L03):** „Das Verfolgungs- und Bestrafungshindernis der Verjährung ist von Amts wegen wahrzunehmen“. Das Modell prüft deshalb die Verjährung bei jeder Strafentscheidung.
 * **VwGH Ra 2024/09/0028 (ECLI:AT:VWGH:2024:RA2024090028.L02):** „Wie der VwGH bereits zur insoweit vergleichbaren Bestimmung des § 94 Abs. 1 Z 1 BDG 1979 festgehalten hat, reicht in Ansehung des auf eine bestimmte Bezugsperson
   abgestimmten Tatbestandsmerkmals "gegen ihn" die Zustellung des Einleitungsbeschlusses innerhalb der sechsmonatigen Frist an den Disziplinaranwalt oder an die Dienstbehörde nicht aus, um den Eintritt der
-  Verfolgungsverjährung gegenüber den einer Dienstpflichtverletzung beschuldigten Beamten zu verhindern“. Das stützt die Übernahme der Rechnung des BDG; die Rechtssätze beziehen sich auf die Fassung bis 31. 12. 2024
-  (Abs 1 Z 1 und 2 alt), der Wortlaut der Z 1 ist aber in der neuen Fassung erhalten.
+  Verfolgungsverjährung gegenüber den einer Dienstpflichtverletzung beschuldigten Beamten zu verhindern“. Die Rechtssätze beziehen sich auf die Fassung bis 31. 12. 2024 (Abs 1 Z 1 alt: Disziplinarverfügung erlassen **oder Disziplinarverfahren eingeleitet** innerhalb von sechs Monaten). In der neuen Fassung steht
+  die Einleitung in Z 2 (ein Jahr), Z 1 nennt Disziplinarverfügung und Anzeige; das Merkmal „gegen sie“ steht im Einleitungssatz aller drei Ziffern. Dass der Rechtssatz für die Einleitung nach Z 2 neu gilt, ist eine
+  Übertragung auf die geänderte Fassung (Lesart); das Modell übernimmt die Rechnung des BDG, in dem § 94 Abs 1 gleich gebaut ist.
 * **VwGH Ra 2020/09/0051 (ECLI:AT:VWGH:2020:RA2020090051.L03):** „Während nach § 32 Abs. 1 StGB Grundlage für die Bemessung der Strafe die Schuld des Täters ist, ist nach § 71 Abs. 1 LDG 1984 das Maß für die Höhe der
   (Disziplinar-)Strafe die Schwere der Dienstpflichtverletzung.“ Die Strafbemessung ist Wertung und nicht modelliert; das Modul prüft nur den Rahmen (`LDG.Disziplinar.geldleistung`).
 * **VwGH Ra 2022/09/0043 (ECLI:AT:VWGH:2022:RA2022090043.L06):** „Auf eine allfällig bereits mögliche Ruhestandsversetzung des Beamten ist im Disziplinarverfahren nicht Rücksicht zu nehmen“. Ruhestand siehe `LDG.Ruhestand`.
@@ -65,7 +67,7 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
 * Die Fassung für den Monatsbezug nach Abs 2 richtet sich nach dem Tag der Dienstpflichtverletzung (Abs 99 Satz 1: „begangen“), die für die Verjährung nach dem Tag der Kenntnis (Satz 2: „zur Kenntnis gelangen“). Das Modell folgt dem Wortlaut.
   Bei Dauer- oder Fortsetzungsdelikten („bis zum Ablauf des 31. Dezember 2024 begangen“) kann das zweifelhaft sein; nicht modelliert. **Lesart.**
 * Die Hemmung (Abs 2, 2a, 3) ist als Anzahl gehemmter Tage Angabe des Aufrufers (nicht überlappend), wie im BDG.
-* Die Rechnung der Fristen (Tag gleicher Benennung, `Grundlagen.Datum.plusMonate`, `plusJahre`) ist die des BDG-Moduls; Fristverlängerungen nach AVG werden nicht angewendet, weil das LDG sie nicht anordnet.
+* Die Rechnung der Fristen (Tag gleicher Benennung, `Grundlagen.Datum.plusMonate`, `plusJahre`) ist die des BDG-Moduls. Eine Verschiebung des Fristendes nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) wird nicht angewendet; ob § 33 AVG für diese materiellrechtlichen Verjährungsfristen gilt, wurde nicht geprüft und ist offen (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
 
 ## Nicht modelliert
 

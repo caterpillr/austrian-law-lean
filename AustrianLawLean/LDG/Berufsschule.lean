@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Landeslehrer-Dien
 Fassungen vom 2. Jänner 2027, 2. September 2027 und 2. September 2029 gleich. **Zwei Fassungen:** Der letzte Satz des § 52 Abs 3 (Minderung der Lehrverpflichtung um bis zu ein Viertel für bestimmte
 Tätigkeiten) steht nur bis 31. August 2029 im Gesetz (`LDG.Berufsschule.Fassung`); die Fassung vom 2. Jänner 2027 und vom 2. September 2027 ist die vom 9. Dezember 2026.
 
-Zum Rechtsrahmen (Art 14 Abs 2 B-VG, unmittelbar anwendbares Bundesgesetz, Vollziehung durch die Länder) siehe `LDG.Ernennung`.
+Zum Rechtsrahmen (Art 14 Abs 2 B-VG: Gesetzgebung Bund, Vollziehung Länder; weit überwiegend unmittelbar anwendbar, einzelne Grundsatzbestimmungen) siehe `LDG.Ernennung`.
 
 Zitate:
 * **§ 52 Abs 1 LDG:** „Die Lehrverpflichtung der Lehrer an Berufsschulen – mit Ausnahme der Religionslehrer (§ 53 Abs. 1) – beträgt 1. für den Unterricht in Gegenständen der Fachgruppe I
@@ -74,11 +74,14 @@ Abgefragt: `ris.py judikatur "LDG 1984 §52" --gericht Vwgh --text` (11 Treffer,
   Fachgruppe; die Gesamtminderung ist höchstens vier. Ob die „eine Wochenstunde“ je Anspruchsberechtigung oder insgesamt gemeint ist, sagt der Text nicht. **Lesart, Issue-Kandidat.**
 * „Für je 28 Schüler“ (Abs 10): Das Modell zählt volle Gruppen (Abrundung); der Text sagt nicht, ob angefangene Gruppen zählen. **Lesart, Issue-Kandidat.** Die Schülerzahlen der Werkstätten- und Laboratoriumsschüler werden getrennt geführt.
 * „eine weitere, ab 46 Abzugsstunden […] bis zu drei weitere Landeslehrpersonen“ (Abs 11 Satz 3): Das Modell nimmt als höchste Zahl weiterer Personen 1 bei 30 bis 45 Abzugsstunden und 3 ab 46, jeweils zusätzlich zur Stellvertretung. **Lesart.**
+* Abs 18 (Mischverwendung) verlangt eine Umrechnung im Verhältnis der Lehrverpflichtungen; das Modell prüft das ohne Rundung mit ganzzahligen Hundertstel-Wochenstunden (`erfuellt`). Die Schwelle 12,66 ergibt sich aus dieser Auflösung der Eingabe
+  (exakt 12,6522 …); der Text nennt keine Rundung. **Lesart.**
 * Der Stichtag der Schülerzahl (Abs 12) ist der 31. Dezember vor dem Schuljahresbeginn (Kalenderjahr des Schuljahresbeginns minus 1).
 * Abs 17: Eine Wochenstunde für den Monat, in dem die Schulveranstaltung endet; die Berechnung in Monaten (nicht in Tagen).
 
 ## Nicht modelliert
 
+* § 52 Abs 19 (Unterricht in nicht lehrbefähigten Gegenständen nach § 43 Abs 4) und § 53 Abs 3 sind nicht abgebildet; Abs 2 (aufgehoben durch BGBl. I Nr. 123/1998) und Abs 16 (aufgehoben durch BGBl. I Nr. 52/2009) sind aufgehoben.
 * Die Verteilung der Minderungen bei mehreren Lehrern mit Kustodiat (Abs 5), bei gemeinsam benutzten EDV-Anlagen (Abs 7), die gleichmäßige Beschäftigung und die Jahresstunden (Abs 8), Praxisschullehrer (Abs 9, § 53 Abs 3),
   die Freistellung (Abs 3a, 13), Schülerheime (Abs 14), die Geltung für ernannte Leitung (Abs 15) und die Vergütung nach § 61 GehG (Abs 20), Mehrdienst.
 * Das Ermessen der Organe (Viertel-Minderung: Ob und in welchem Ausmaß, ist Parameter).

@@ -14,7 +14,7 @@ gibt es für dieses Modul nicht; die Rechtssätze im Dateikopf der Module sind W
 
 ## Sachverhalt
 
-Mira (geboren 15. Februar 1984) wird am 1. September 2026 Landeslehrerin im öffentlich-rechtlichen Dienstverhältnis an einer Mittelschule. Ihr Gehalt beträgt 3 000 Euro, dazu Zulagen von 100 Euro.
+Mira (geboren 15. Februar 1984) wird am 1. September 2026 Landeslehrerin im öffentlich-rechtlichen Dienstverhältnis an einer Mittelschule. Ihr Gehalt beträgt 3 000 Euro, dazu kommt eine der in § 50 Abs 5 LDG genannten Zulagen von 100 Euro.
 Ihr Kollege Jonas ist am 1. März 1984 geboren. Beide haben keine Vordienstzeit im Landesdienst. Sie fragen sich:
 
 1. Welche Jahresnorm gilt für Mira und für Jonas im Schuljahr 2026/27, und in welchem Rahmen liegt die Unterrichtsverpflichtung an einer Mittelschule?
@@ -32,7 +32,7 @@ Ihr Kollege Jonas ist am 1. März 1984 geboren. Beide haben keine Vordienstzeit 
   Unterricht, bei 756 sind 630 Stunden Vorbereitung, bei 720 sind es 600 (`rahmen_mittelschule`).
 * **Mehrdienst:** Bei 800 Stunden und einer Grenze von 756 hat Mira Anspruch für 44 Stunden (kein schulzeitrechtlicher Grund, `mehrdienst_mira`); eine Stunde kostet 40,30 Euro (`verguetung_stunde`).
 * **Kündigung:** Zustellung am 15. 1. 2027 liegt in der Probezeit, die Frist beträgt einen Monat, das Dienstverhältnis endet mit Ablauf des 28. 2. 2027 (`kuendigung_mira`).
-* **Sabbatical:** Zulässig; einen Tag früher wäre es nicht möglich gewesen (`sabbatical_jonas`).
+* **Sabbatical:** Zulässig (fünf Jahre am Tag gleicher Benennung, Lesart); einen Tag früher wäre es nicht möglich gewesen (`sabbatical_jonas`).
 * **Mischverwendung:** 12,66 Wochenstunden in der Fachgruppe III genügen, 12,65 nicht (`mischverwendung_berufsschule`).
 * **Ruhestand:** Die Versetzung wirkt mit Ablauf des 31. 3. 2027; bei Suspendierung tritt sie nicht ein (`versetzung_aelterer_kollege`).
 * **Strafen und Verjährung:** Bei 3 200 Euro ist bis 3 200 Euro Geldbuße, darüber bis 16 000 Euro Geldstrafe (`strafen_mira`); die Disziplinarverfügung am 16. 7. 2027 ist nach sechs Monaten ab der Kenntnis am
