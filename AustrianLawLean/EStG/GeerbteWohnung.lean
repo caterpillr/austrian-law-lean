@@ -45,9 +45,7 @@ Abgefragt: `ris.py judikatur "EStG 1988 §30 Abs2 Z1" --gericht Vwgh` (20 Treffe
 Treffer, 50 gezeigt). **Keine Rechtssätze des VwGH zur Frage, ob die Besitzzeit oder die
 Hauptwohnsitzzeit des Erblassers dem Erben zugerechnet wird.** Die gefundenen Rechtssätze betreffen die Größe
 des Grundstücks (Ro 2025/13/0024: „üblicherweise als Bauplatz erforderlich“, bis zu 1.000 m²; Ro 2022/15/0020)
-und andere Fragen. Auch die Einkommensteuerrichtlinien (EStR 2000) konnten im Original nicht gelesen werden
-(RIS bietet sie nicht an, Findok und Lexis nur über Skripte); sie sind deshalb weder zitiert noch ausgewertet,
-Literaturstellen nur als Hinweis.
+und andere Fragen. Die Einkommensteuerrichtlinien (EStR 2000) sind unten aus Findok im Original zitiert (Erlass, bindet kein Gericht).
 * **BFG RV/7105679/2015 vom 22. 8. 2017** (Mietkauf; Revision zugelassen, Ausgang beim VwGH nicht geprüft):
   Das BFG verlangt für lit b wirtschaftliches Eigentum während der fünf Jahre. Zur Rolle des Rechtsvorgängers
   sagt es obiter: „In § 30 Abs. 1 EStG wird einerseits der Grundtatbestand geregelt und andererseits
@@ -67,14 +65,31 @@ Literaturstellen nur als Hinweis.
 * **Websuche (6. 12. 2026) zur Zurechnung der Erblasserzeit:** Auch in Entscheidungen des BFG (Findok) zu § 30
   Abs 2 Z 1 EStG, die nach „Erblasser“ und „Rechtsvorgänger“ durchsucht wurden (Mietkauf-Fälle, lit b: Eine
   Anschaffung ist nicht erforderlich), fand sich keine Entscheidung, die über die Zurechnung entscheidet.
-* **EStR 2000 Rz 6642, nur mittelbar gelesen (Issue 100, offen):** Das BFG gibt in seiner Entscheidung
-  RV/5102182/2015 (Findok, `e4fc203e-8141-40b1-a2bd-bdba16fe73e8/119392.pdf`, PDF
-  https://findok.bmf.gv.at/findok/iwg/119/119392/119392.1.pdf, Beschwerde abgewiesen aus anderem
-  Grund) einen Satz des Finanzamts wieder: „Hat der Veräußerer das Eigenheim oder die Eigentumswohnung geerbt
-  oder geschenkt erhalten, zählen die Hauptwohnsitzzeiten des Steuerpflichtigen vor dem Eigentumserwerb mit (vgl.
-  EStR 2000 Rz 6642).“ Das betrifft die eigene Wohnzeit des Erben vor dem Erbfall (lit b), nicht die Besitz- oder
-  Wohnzeit des Erblassers; zu dieser sagt die wiedergegebene Randzahl nichts. Der Erlass wurde im Original
-  weiterhin nicht gelesen, er bindet kein Gericht.
+* **EStR 2000 (Erlass des BMF, bindet kein Gericht), Issue 100, teilweise:** Im Original gelesen (Findok,
+  EStR 2000, Richtlinie des BMF vom 6. 5. 2021, GZ 2021-0.103.726; Abschnitt 22.4.3.1.4 und 22.4.3.1.7, Abruf
+  9. 12. 2026). Der Erlass nimmt zur Frage Stellung und folgt **Lesart B (`Lesart.nurErbe`), sogar enger**:
+  * **Rz 6639:** „Da eine Anschaffung jedenfalls einen entgeltlichen Erwerb (siehe Rz 6623 ) erfordert, ergibt
+    sich aus der Bezugnahme auf die Anschaffung auch, dass der 1. Tatbestand niemals bei einem unentgeltlichen
+    Erwerb zur Anwendung kommen kann.“ Und: „Wurde das Eigenheim (die Eigentumswohnung) teilweise angeschafft
+    bzw. hergestellt und teilweise unentgeltlich erworben, kann der 1. Tatbestand nur anteilig in Bezug auf den
+    angeschafften bzw. hergestellten Teil zur Anwendung kommen.“ Abs 1 Satz 3 wird dort nicht erwähnt.
+  * **Rz 6644:** „Das Hauptwohnsitzerfordernis muss für Veräußerungen ab 1.4.2012 vom Veräußerer selbst erfüllt
+    worden sein. Die Hauptwohnsitzbefreiung ist damit nicht im Erb- oder Schenkungsweg übertragbar. Der 2.
+    Tatbestand kann jedoch beim Rechtsnachfolger anwendbar sein, wenn er die Fünfjahresfrist unter Einrechnung
+    der Zeiträume vor einem unentgeltlichen Erwerb (siehe Rz 6642 ) erfüllt.“ Beispiel dort: „K erbt die
+    Eigentumswohnung der Eltern, aus der K bereits seit über fünf Jahren ausgezogen ist, und veräußert diese.
+    Die Veräußerung ist nicht befreit. Wäre K innerhalb der letzten 10 Jahre mindestens fünf Jahre selbst
+    Hauptwohnsitzer in dieser Wohnung (zB weil noch minderjährig), wäre die Befreiung anwendbar.“
+  * **Rz 6642 (Fassung 2021):** zählt für lit b nur die eigene Hauptwohnsitznutzung des Veräußerers vor dem
+    Eigentumserwerb (mit Verweis auf VwGH 24. 1. 2018, Ra 2017/13/0005); von einer Wohn- oder Besitzzeit des
+    Erblassers ist nirgends die Rede.
+  Folge für das Modell: Nach dem Erlass zählt die Erblasserzeit nicht (das ist Lesart B), und die lit a kommt
+  beim Erben gar nicht zur Anwendung; der Erbe kann nur nach lit b (fünf Jahre eigener Hauptwohnsitz) befreit
+  sein. Das Modell lässt in Lesart B die lit a beim Erben noch zu (24 Monate seit dem Erbfall genügen); es
+  befreit also auch bei 24 bis 59 Monaten eigener Wohnzeit, wo der Erlass nicht befreit. Das ist hier
+  festgehalten, aber nicht übernommen: Ein Erlass bindet die Gerichte nicht, und weder VwGH noch BFG haben die
+  Frage entschieden (Abfragen Vwgh und Bfg „Hauptwohnsitzbefreiung Erblasser“ am 9. 12. 2026: keine
+  Treffer). Das Issue bleibt deshalb offen.
 
 ## Befunde
 
@@ -86,7 +101,7 @@ Literaturstellen nur als Hinweis.
   Satz über Erbfälle in Z 1. Zwei Lesarten sind möglich: (A) Abs 1 Satz 3 verlegt die „Anschaffung“ in lit a
   auf den Erblasser; seine Besitzzeit zählt zu den zwei Jahren. (B) Nur der Hauptwohnsitz des Erben zählt; die
   zwei Jahre laufen ab seinem Erwerb. Der Erbe, der nach dem Erbfall zwölf Monate einzog und dann verkaufte,
-  ist nach A befreit (lit a), nach B nicht (lit b braucht fünf Jahre). Entscheidung dazu: keine gefunden.
+  ist nach A befreit (lit a), nach B nicht (lit b braucht fünf Jahre). Entscheidung dazu: keine gefunden; die Finanzverwaltung folgt B (EStR 2000 Rz 6639 und 6644, Erlass, nicht bindend; siehe Rechtsprechung).
 * **Lesart A befreit mindestens so viele wie B (`lesart_b_impliziert_a`):** Wer nach B befreit ist, ist es auch nach A.
 * **Mit B stimmt das Modell mit `EStG/Immobilienertragsteuer` überein (`lesart_b_wie_immobilienertragsteuer`).**
 * **Aufgabe des Hauptwohnsitzes (`neues_recht_verlangt_aufgabe`):** Nach dem Wortlaut seit 1. 4. 2012 muss der
