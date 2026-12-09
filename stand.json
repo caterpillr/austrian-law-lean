@@ -7885,7 +7885,8 @@
       "dokumentnummer": "NOR12063019",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
     {
@@ -7897,7 +7898,8 @@
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
     {

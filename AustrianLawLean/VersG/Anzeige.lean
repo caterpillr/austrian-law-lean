@@ -63,6 +63,26 @@ Alle Zitate sind aus dem RIS gelesen.
   gesagt ist es für diesen Fall (Fernschreiben), nicht allgemein. Zum Fristende an einem Samstag, Sonntag oder
   Feiertag (§ 33 Abs 2 AVG) wurde keine Entscheidung gefunden. § 32 Abs 1 AVG regelt nur nach Tagen
   bestimmte Fristen, keine Stundenfristen.
+  **Issue #105, teilweise: Berechnung der 48 Stunden.** Wortlaut § 33 AVG (`NOR40254631`): „(1) Beginn und Lauf
+  einer Frist werden durch Samstage, Sonntage oder gesetzliche Feiertage nicht behindert. (2) Fällt das Ende
+  einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, so ist der nächste
+  Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen.“ § 33 Abs 2 spricht vom
+  „Ende einer Frist“; die Anzeigefrist des § 2 VersG ist rückwärts vom Beginn der Versammlung gerechnet, ein
+  „letzter Tag der Frist“ im Sinn des Abs 2 ist dort nicht ohne Weiteres gegeben (eigene Lesart, keine
+  Entscheidung). Eine Entscheidung des VwGH, VfGH oder eines Landesverwaltungsgerichts, die die 48 Stunden des
+  § 2 Abs 1 VersG nach den §§ 32, 33 AVG berechnet oder eine Stundenfrist oder Rückwärtsfrist des AVG behandelt,
+  wurde nicht gefunden (RIS-Abfragen am 9. 12. 2026: Judikatur VwGH und VfGH mit den Suchworten „Stundenfrist“,
+  „Rückwärtsfrist“, „Fristenberechnung Stunden“; Normabfrage VwGH „AVG §33“ mit 523 Treffern, deren Rechtssätze
+  zu Abs 2 nur Tagesfristen und Fristen nach Wochen oder Monaten betreffen, etwa VwGH 23. 10. 2020, Ra 2020/02/0206,
+  `JWR_2020020206_20201023L01`: Einspruchsfrist, die an einem Feiertag geendet hätte, endet „gemäß § 33 Abs. 2 AVG am
+  nächsten Tag“; LVwG-Entscheidungen zur Anzeige nach § 2 VersG, etwa LVwG Wien 8. 1. 2026, VGW-103/100/17101/2025,
+  nennen die Frist nur im Gesetzeswortlaut). **Materialien** (binden Gerichte nicht): Initiativantrag 2063/A XXV. GP,
+  S. 3, „Zu Z 1 (§ 2 Abs. 1)“ (von parlament.gv.at gelesen): „Die Verlängerung der Frist findet seinen Grund
+  darin, dass die Behörde zum einen für die Prüfung der Anzeige und zum anderen für vorbereitende, organisatorische
+  Maßnahmen im eigenen Bereich ausreichend Zeit benötigt.“ Zur Berechnung (Wochenende, Feiertag, Erreichbarkeit der
+  Behörde) steht dort nichts; der Zweck (Vorbereitungszeit der Behörde) spräche eher für durchlaufende Stunden, das ist
+  eine Schlussfolgerung aus den Materialien, keine Aussage von ihnen. Ebenso der Ausschussbericht 1610 BlgNR XXV. GP.
+  Das Modell rechnet deshalb durchlaufend in Minuten (`issue105_samstag_11_uhr_zu_spaet`).
 * **Veranstalter und Strafbarkeit.** VwGH 8. 4. 2024, Ro 2024/01/0001 (Rechtssätze 2, 3, 5 und 6;
   `JWR_2024010001_20240408J02`, `J03`, `J05`, `J06`; Stammrechtssätze aus VwGH 22. 3. 2018, Ra 2017/01/0359):
   „Veranstalter einer Versammlung im Sinne des VersG ist eine natürliche oder juristische Person, die die
@@ -180,7 +200,7 @@ der Untersagung.
 **Annahmen:** (1) Zeitpunkte sind Minuten seit einem beliebigen Bezugspunkt. Das Gesetz sagt „Stunden“; die Minute ist die
 Genauigkeit des Modells. § 32 Abs 1 AVG (nach Tagen bestimmte Fristen) passt nicht auf eine Stundenfrist; ob § 33
 Abs 2 AVG (Fristende an Samstag, Sonntag oder Feiertag) auf die rückwärts gerechnete Anzeigefrist angewendet
-wird, ist offen (keine Entscheidung gefunden), das Modell wendet es nicht an. (2) Ob eine Anzeige die Angaben
+wird, ist offen (keine Entscheidung gefunden, Issue #105, teilweise), das Modell wendet es nicht an. (2) Ob eine Anzeige die Angaben
 enthält und ob eine Spontanversammlung vorliegt, ist Eingabe. (3) § 4 wird so gelesen, dass die Bedingung
 („zur Zeit der ausgeschriebenen Wahlen und nicht unter freiem Himmel“) für beide Arten von Versammlungen
 gilt; der Wortlaut lässt auch eine engere Lesart zu. Dazu wurde keine Rechtsprechung abgefragt.
@@ -532,6 +552,18 @@ theorem anzeige_beispiele :
     ordnungsgemaess false anzeigeZuSpaet = false ∧
     ordnungsgemaess false anzeigeOhneZweck = false ∧
     ordnungsgemaess true anzeige50Stunden = false := by
+  decide
+
+/-- Issue #105: Versammlung Montag 10:00 Uhr, Anzeige langt Samstag 11:00 Uhr ein (Samstag 0:00 Uhr als
+    Bezugspunkt; 47 Stunden vorher). Das Modell rechnet durchlaufend in Minuten und erklärt sie für zu spät;
+    langt sie Samstag 10:00 Uhr ein (genau 48 Stunden), ist sie rechtzeitig. Ob § 33 Abs 2 AVG die Frist
+    verschiebt, ist offen (keine Entscheidung gefunden; das Modell wendet ihn nicht an). -/
+theorem issue105_samstag_11_uhr_zu_spaet :
+    let montag10Uhr := 2 * 1440 + 10 * 60
+    let a : Anzeige := { anzeige50Stunden with einlangen := 11 * 60, beginn := montag10Uhr }
+    let b : Anzeige := { a with einlangen := 10 * 60 }
+    rechtzeitig false a = false ∧ ordnungsgemaess false a = false ∧
+    rechtzeitig false b = true ∧ ordnungsgemaess false b = true := by
   decide
 
 /-- Alle vier Ausgänge von `pflicht` werden erreicht. -/
