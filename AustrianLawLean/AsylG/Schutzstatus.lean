@@ -111,12 +111,24 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §8" --gericht Vwgh` (865 Treffer, die 
 
 **Kennzeichnung:** Die Verordnung nennt nur eine **Mindestdauer** („mindestens drei Jahre“). Die genauen
 36 Monate stützen sich auf die ErläutRV und auf § 3 Abs 1 Satz 3 AsylG („um weitere drei Jahre“), nicht auf die
-Verordnung allein. **Übergangsrecht (nicht modelliert):** § 75 Abs 33 bis 36 AsylG (BGBl. I Nr. 39/2026) knüpft an
+Verordnung allein. **Übergangsrecht (teilweise, `ersttitel`):** § 75 Abs 32 bis 36 AsylG (BGBl. I Nr. 39/2026) knüpft an
 den Stichtag 12. Juni 2026 an (die Statusverordnung gilt nach ihrem Art 42 ab 1. Juli 2026): Wem am Stichtag der
 Asylstatus zukommt, dem gilt die Flüchtlingseigenschaft als zuerkannt (Abs 33); eine an diesem Tag befristete
 Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1 gilt „unbefristet weiter“, alte Karten nach § 51a gelten als
 Aufenthaltstitel nach Art 24 (Abs 34); bei Verlängerungsanträgen zählt der bisherige rechtmäßige Aufenthalt mit
-(Abs 36). Das Modell rechnet nur Titel, die nach dem neuen Schema erteilt werden.
+(Abs 36). Das Modell rechnet Titel nach dem neuen Schema (Antrag ab dem Stichtag) und ordnet Altfälle ein:
+`ersttitel` liefert für den Asylberechtigten mit am Stichtag befristeter Aufenthaltsberechtigung
+`unbefristetWeiter` (Abs 34 Satz 1), sonst für Altfälle `offen` (Abs 32, 35, 36 nennen keine Dauer). **Abs 32:**
+Verfahren mit Antrag vor dem 12. 6. 2026 sind „nach der Rechtslage vor Inkrafttreten“ zu Ende zu führen; ein Status,
+der erst nach dem Stichtag zuerkannt wird, folgt also nicht automatisch dem neuen Schema, es kommt auf den Tag
+des Antrags an (Parameter `antragAm`). Wortlaut Abs 34 Satz 1 (RIS, `NOR40278146`): „Eine zum 12. Juni 2026
+befristete Aufenthaltsberechtigung gemäß § 3 Abs. 4 erster Satz in der Fassung vor Inkrafttreten des
+Bundesgesetzes BGBl. I Nr. 39/2026 gilt ab diesem Stichtag unbefristet weiter.“ Praxis (nicht bindend): BVwG
+24. 8. 2026, W182 2335874-1 (ECLI:AT:BVWG:2026:W182.2335874.1.00, `BVWGT_20260824_W182_2335874_1_00`) wendet
+Abs 34 so an: Eltern mit am Stichtag befristeter Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1 gilt sie
+„unbefristet weiter“. Höchstgerichtliche Rechtsprechung zu § 75 Abs 33 bis 36 wurde bis 9. 12. 2026 nicht
+gefunden (VwGH-Volltextsuche „Statusverordnung“ „Art. 24“ seit 12. 6. 2026: 0 Treffer; BVwG: Entscheidungen
+zitieren die Absätze, ohne sie auszulegen). Issue #44: Übergangsrecht abgebildet, soweit der Wortlaut reicht.
 
 ## Befunde
 
@@ -211,6 +223,64 @@ theorem subsidiaer_nach_zwei_verlaengerungen :
 /-- Befund: Jede Verlängerung verlängert die Gesamtdauer (nie weniger als 36 Monate). -/
 theorem gesamt_waechst (erst n : Nat) : gesamtMonate erst n + 36 ≤ gesamtMonate erst (n + 1) := by
   cases n <;> simp [gesamtMonate] <;> omega
+
+/-! ## Übergangsrecht: Stichtag 12. Juni 2026 (§ 75 Abs 32 bis 36 AsylG) -/
+
+/-- Der Stichtag 12. Juni 2026 des Übergangsrechts (§ 75 Abs 32 bis 36 AsylG, BGBl. I Nr. 39/2026), als Datum
+    in der Form `JJJJMMTT`. -/
+def stichtag : Nat := 20260612
+
+/-- Dauer des ersten Titels im Übergangsrecht. `monate n`: nach dem neuen Schema (`gueltigkeitMonate`).
+    `unbefristetWeiter`: § 75 Abs 34 Satz 1. `offen`: der Wortlaut der Übergangsbestimmungen bestimmt die
+    Dauer nicht (das Modell weiß es nicht; kein „erlaubt“ und keine Zahl erfunden). -/
+inductive Ersttitel where
+  | monate (n : Nat)
+  | unbefristetWeiter
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Erster Titel im Übergangsrecht. `antragAm` ist der Tag des verfahrenseinleitenden Antrags (`JJJJMMTT`),
+    `statusAmStichtag`: dem Fremden kommt der Status am 12. Juni 2026 zu (§ 75 Abs 33), `befristetAmStichtag`:
+    er hat an diesem Tag eine befristete Aufenthaltsberechtigung.
+
+    * Asylberechtigter mit am Stichtag befristeter Aufenthaltsberechtigung: „gilt ab diesem Stichtag
+      unbefristet weiter“ (§ 75 Abs 34 Satz 1) → `unbefristetWeiter`.
+    * Asylberechtigter mit schon unbefristeter Berechtigung und subsidiär Schutzberechtigter am Stichtag:
+      Abs 34 Satz 1 betrifft nur die befristete Berechtigung nach altem § 3 Abs 4 Satz 1; für subsidiär
+      Schutzberechtigte gilt Abs 35 und 36 (Antrag frühestens drei Monate vor Ablauf, Verlängerungsantrag,
+      bisheriger rechtmäßiger Aufenthalt zu berücksichtigen) ohne bezifferte Dauer → `offen`.
+    * Status am Stichtag noch nicht zuerkannt, Antrag vor dem Stichtag: nach der Rechtslage vor BGBl. I Nr. 39/2026
+      zu Ende zu führen (§ 75 Abs 32); was das für die Dauer des Titels heißt, sagt Abs 32 nicht → `offen`.
+    * Antrag ab dem Stichtag: neues Schema, `gueltigkeitMonate s 0`. -/
+def ersttitel (s : Status) (antragAm : Nat) (statusAmStichtag befristetAmStichtag : Bool) : Ersttitel :=
+  if statusAmStichtag then
+    match s with
+    | .asyl => if befristetAmStichtag then .unbefristetWeiter else .offen
+    | .subsidiaer => .offen
+  else if antragAm < stichtag then .offen
+  else match gueltigkeitMonate s 0 with
+    | some n => .monate n
+    | none => .offen
+
+/-- Befund (Übergangsrecht, Issue #44): Wer nach dem Stichtag den Antrag stellt (Zuerkennung etwa im
+    Dezember 2026), bekommt das neue Schema: 36 Monate bei Asyl, 12 beim subsidiären Schutz. Wer am
+    Stichtag Asylberechtigter mit befristeter Aufenthaltsberechtigung war, bleibt unbefristet; wer vor
+    dem Stichtag den Antrag stellte und am Stichtag noch keinen Status hat, für den ist die Dauer offen. -/
+example :
+    ersttitel .asyl 20260901 false false = .monate 36 ∧
+    ersttitel .subsidiaer 20260901 false false = .monate 12 ∧
+    ersttitel .asyl 20211201 true true = .unbefristetWeiter ∧
+    ersttitel .asyl 20211201 true false = .offen ∧
+    ersttitel .subsidiaer 20240101 true true = .offen ∧
+    ersttitel .asyl 20260101 false false = .offen ∧
+    ersttitel .asyl 20260612 false false = .monate 36 := by
+  decide
+
+/-- Befund: Beim Antrag ab dem Stichtag ohne bestehenden Status gilt das neue Schema. -/
+theorem antrag_nach_stichtag_neues_schema (s : Status) (a : Nat) (h : stichtag ≤ a) :
+    ersttitel s a false false = (match gueltigkeitMonate s 0 with | some n => .monate n | none => .offen) := by
+  have : ¬ a < stichtag := by omega
+  simp [ersttitel, this]
 
 /-! ## Entscheidung über den Antrag: Asyl vor subsidiärem Schutz (§ 8 Abs 1 bis 3) -/
 

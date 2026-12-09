@@ -15,7 +15,7 @@ vor BGBl. I Nr. 39/2026) wurde im Dezember 2024 unbefristet. Heute ist der 5. De
 ihr Titel jetzt gilt, wann sie Staatsbürgerin werden kann und ob ihr Mann Samir, der im Herbst 2026 einreiste und
 einen Antrag auf internationalen Schutz stellt, dasselbe bekommt und für wie lange.
 
-Ihr Bruder Karim hat nur den Status des subsidiär Schutzberechtigten (zuerkannt im Oktober 2026, also nach dem 12. Juni 2026). Gegen ihn
+Ihr Bruder Karim hat nur den Status des subsidiär Schutzberechtigten (zuerkannt im Oktober 2026; Annahme: Sein Antrag wurde erst nach dem 12. Juni 2026 gestellt, sonst wäre nach § 75 Abs 32 AsylG die alte Rechtslage zu Ende zu führen). Gegen ihn
 wurde Anklage wegen einer Vorsatztat erhoben. Droht ihm der Entzug, und wie ist das Verfahren?
 
 Bojana, eine Nachbarin, wurde im Asylverfahren zweimal abgelehnt und lebt seit sechs Jahren (72 Monate)
@@ -30,7 +30,7 @@ Das AsylG ist seit 12. Juni 2026 weitgehend ein Durchführungsgesetz zur EU-Stat
 Voraussetzungen des Schutzes sind Parameter. Geregelt sind im AsylG die Dauer der Titel, die Entzugs- und
 Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
 
-* **Amiras Altfall (Übergangsrecht, nicht modelliert):** Der Stichtag ist der 12. Juni 2026 (§ 75 Abs 33 bis 36
+* **Amiras Altfall (Übergangsrecht, `ersttitel`):** Der Stichtag ist der 12. Juni 2026 (§ 75 Abs 33 bis 36
   AsylG, BGBl. I Nr. 39/2026; die Statusverordnung gilt nach ihrem Art 42 ab 1. Juli 2026). Amira war an diesem
   Tag Asylberechtigte: Ihr gilt die Flüchtlingseigenschaft nach Art 3 Z 1 der Statusverordnung als zuerkannt (§ 75
   Abs 33 Satz 1); ein Entzug nach Art 14 oder 19 bleibt möglich (Satz 3). Weil ihre Aufenthaltsberechtigung
@@ -38,8 +38,8 @@ Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
   Aufenthaltsberechtigung […] gilt ab diesem Stichtag unbefristet weiter“) für sie nicht einmal nötig. Ihre Karte
   für Asylberechtigte nach altem § 51a gilt als Aufenthaltstitel nach Art 24 der Statusverordnung (Abs 34 Satz 2);
   auf Antrag bekommt sie gegen Rückgabe einen neuen Titel (Satz 3, gilt als Verlängerungsantrag, Satz 4). Die
-  Erläuterungen (ErläutRV 444 BlgNR XXVIII. GP, zu § 75 Abs 33 und 34) sagen dasselbe. Das Modell rechnet nur das
-  neue Schema, nicht diesen Übergang.
+  Erläuterungen (ErläutRV 444 BlgNR XXVIII. GP, zu § 75 Abs 33 und 34) sagen dasselbe. Das Modell ordnet den Übergang mit
+  `ersttitel` ein (`amira_uebergang`) und rechnet im Übrigen das neue Schema.
 * **Titelkette (neues Recht):** Der Titel nach Asyl wird zuerst für drei Jahre erteilt, bei der ersten
   Verlängerung um drei Jahre, dann jeweils um fünf Jahre verlängert (§ 3 Abs 1 AsylG; Art 24 Abs 4 UAbs 1 der
   Verordnung sagt dazu „mindestens drei Jahre“, die 36 Monate beruhen auf § 3 Abs 1 AsylG und der ErläutRV): Für
@@ -92,11 +92,24 @@ open AsylG Schutzstatus Aufenthaltsberechtigung Familienverfahren
 /-- Teil 1: Titelkette nach neuem Recht. Samirs Asyltitel (falls er Asyl bekommt): 36 Monate, bei der ersten
     Verlängerung 36, dann je 60; insgesamt 72 Monate nach der ersten Verlängerung und mit der nächsten
     Verlängerung 132 Monate. Karims subsidiärer Titel: 12 Monate, dann 36, dann 60. Amiras unbefristeter
-    Altfall (§ 75 Abs 33 und 34 AsylG) ist nicht modelliert. -/
+    Altfall (§ 75 Abs 33 und 34 AsylG) steht in `amira_uebergang`. -/
 theorem samir_und_karim_titel :
     gueltigkeitMonate .asyl 0 = some 36 ∧ gueltigkeitMonate .asyl 1 = some 36 ∧ gesamtMonate 36 1 = 72 ∧ gesamtMonate 36 2 = 132 ∧
     gueltigkeitMonate .subsidiaer 0 = some 12 ∧ gueltigkeitMonate .subsidiaer 1 = some 36 ∧
     gueltigkeitMonate .subsidiaer 2 = some 60 ∧ gesamtMonate 12 1 = 48 := by
+  decide
+
+/-- Teil 1b: Übergangsrecht (§ 75 Abs 33 und 34 AsylG). Amira war am 12. Juni 2026 Asylberechtigte; ihren Antrag
+    setzt das Beispiel bei der Ankunft im Dezember 2019 an (Annahme; für den Altfall ohne Bedeutung). Hätte sie am Stichtag noch eine befristete Aufenthaltsberechtigung gehabt, gälte sie
+    „unbefristet weiter“; war sie schon unbefristet, regelt Abs 34 Satz 1 nichts (`offen`). Karim und Samir
+    (Antrag nach dem Stichtag, noch ohne Status) bekommen das neue Schema (12 bzw. 36 Monate); hätte Karim den
+    Antrag vor dem Stichtag gestellt, wäre die Dauer nach dem Wortlaut offen. -/
+theorem amira_uebergang :
+    ersttitel .asyl 20191201 true true = .unbefristetWeiter ∧
+    ersttitel .asyl 20191201 true false = .offen ∧
+    ersttitel .asyl 20261001 false false = .monate 36 ∧
+    ersttitel .subsidiaer 20261001 false false = .monate 12 ∧
+    ersttitel .subsidiaer 20260401 false false = .offen := by
   decide
 
 /-- Teil 2: Für Asylberechtigte verlangt § 11a Abs 7 StbG zehn Jahre rechtmäßigen Aufenthalt, ohne
