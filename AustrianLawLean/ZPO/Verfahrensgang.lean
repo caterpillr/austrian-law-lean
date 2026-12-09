@@ -86,8 +86,19 @@ ebenso für einstweilige Verfügungen im Zusammenhang damit: Ausnahmen „nur vo
 den Gerichtshöfen erster Instanz (§ 52 Satz 2 EO), nicht also auch vor dem Obersten Gerichtshof“, und
 Rechtsmittel „unterliegen auch der absoluten Anwaltspflicht“ (RS0119921). Die Entscheidung betrifft
 Ehescheidungssachen; dass dasselbe für die übrigen wertunabhängigen Bezirksgerichtssachen des § 49 Abs 2
-JN (etwa Besitzstörung) gilt, ist eine **Analogie** aus demselben Text des Abs 2 (keine Entscheidung
-gefunden). RS0120327 (OGH): Eine Rechtssache, die in die Zuständigkeit des Landesgerichts fällt, ist
+JN (etwa Besitzstörung) gilt, ist eine **Analogie** aus demselben Text des Abs 2 (Issue #21, teilweise:
+keine Entscheidung zu § 27 Abs 2 ZPO gefunden; **OGH 18. 9. 2009, 6 Ob 146/09b**
+(`ECLI:AT:OGH0002:2009:0060OB00146.09B.0918.000`, `JJT_20090918_OGH0002_0060OB00146_09B0000_000`) betrifft
+aber eine Besitzstörungssache: Den „von einem Rechtsanwalt nicht unterfertigten Rekurs“ der
+Klägerin wies der OGH nach erfolglosem Verbesserungsauftrag zurück: „Gemäß § 520 Abs 1 letzter Halbsatz ZPO
+müssen schriftliche Rekurse mit der Unterschrift eines Rechtsanwalts versehen sein.“ Der Fall war ein
+Rekurs gegen die Abweisung eines Delegierungsantrags nach § 31 JN, für den das Gericht die Formvorschriften
+des zu delegierenden Verfahrens anwendet (RS0043970); § 27 Abs 2 ZPO wird nicht genannt. Das stützt die
+Analogie für den Rechtsmittelweg in Besitzstörungssachen über § 520 Abs 1 ZPO, entscheidet die Frage
+nach Abs 2 aber nicht ausdrücklich.) Abgefragt (Issue #21, Stand 9. 12. 2026): Justiz, Norm ZPO § 27 (46
+Rechtssätze durchgesehen, darunter RS0111573, RS0109486, RS0129753), Volltext Besitzstörung mit
+Anwaltspflicht, Rekurs, Berufung, Unterschrift; keine Entscheidung zu anderen Sachen des § 49 Abs 2 JN
+(Ehescheidung ausgenommen). RS0120327 (OGH): Eine Rechtssache, die in die Zuständigkeit des Landesgerichts fällt, ist
 nicht befreit, wenn sie fälschlich vor dem Bezirksgericht verhandelt wird.
 
 Abfrage `ris.py judikatur "ZPO §501" --gericht Justiz` (für § 244, 248, 464 nicht gesondert
