@@ -1004,3 +1004,13 @@ import AustrianLawLean.EWG.Fernwaerme
 import AustrianLawLean.EWG.Verbot
 import AustrianLawLean.Faelle.Energieausweis
 import AustrianLawLean.Fragen.Energieausweis
+import AustrianLawLean.EAG.Ausschreibung
+import AustrianLawLean.EAG.Foerdermittel
+import AustrianLawLean.EAG.Gemeinschaft
+import AustrianLawLean.EAG.Herkunftsnachweis
+import AustrianLawLean.EAG.Investitionszuschuss
+import AustrianLawLean.EAG.Marktpraemie
+import AustrianLawLean.EAG.Steuerfolgen
+import AustrianLawLean.EAG.Strafen
+import AustrianLawLean.Faelle.Energiegemeinschaften
+import AustrianLawLean.Fragen.Energiegemeinschaften

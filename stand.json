@@ -1,7 +1,7 @@
 {
   "hinweis": "Abgleich mit dem RIS: python3 tools/ris.py stand [--speichern]. Siehe PLAN.md, Abschnitt Aktualität.",
-  "stand": "2026-12-07",
-  "geprueft": "2026-12-07",
+  "stand": "2026-12-09",
+  "geprueft": "2026-12-09",
   "offen": [],
   "normen": [
     {
@@ -6497,6 +6497,7 @@
       "dokumentnummer": "NOR40280839",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
@@ -12168,7 +12169,9 @@
       "nummer": "79",
       "dokumentnummer": "NOR40242346",
       "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean",
         "AustrianLawLean/ElWG/Eigenerzeugung.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
         "AustrianLawLean/Faelle/Stromvertrag.lean"
       ],
       "notiz": "nur Abs 2 zitiert (über § 66 Abs 1 ElWG)"
@@ -36141,6 +36144,281 @@
         "AustrianLawLean/IGL/Grenzwerte.lean"
       ],
       "notiz": "Abs 13: Begriff der Toleranzmarge (Stützung der Toleranzmarge beim NO2-Jahresmittelwert)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40242352",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean",
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40236661",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Marktprämie: Grundsätzliches"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40249496",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40249497",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Berechnung der Marktprämie, Rückvergütung bei großen Anlagen (Abs 6 Lesart)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40242316",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Referenzmarktpreis"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40236665",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Referenzmarktwert"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40242317",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Auszahlung der Marktprämie"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40236667",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Aussetzung bei negativen Preisen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40236668",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "Beginn, Dauer und Beendigung der Förderung"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40242320",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Sicherheitsleistung"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40236679",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Erlöschen von Zuschlägen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40236680",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Pönalen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40247593",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "Frist zur Inbetriebnahme von Photovoltaikanlagen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40259284",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40259306",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "NOR40259307",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Kostendeckelung für Haushalte (75 Euro), Verteilung (Abs 4 Lesart); in Kraft seit 2026-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40259295",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40236734",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40249534",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Eigenversorgung, Registrierung, Grenze 0,8 kW"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40236737",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40236752",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Strafbestimmungen"
+    },
+    {
+      "kurz": "Erneuerbaren-Förderpauschale-Verordnung 2025",
+      "gesetzesnummer": "20012807",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40267586",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "BGBl. II Nr. 416/2024, Pauschalen je Netzebene für 2025 bis 2027"
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40275479",
+      "dateien": [
+        "AustrianLawLean/EAG/Steuerfolgen.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Befreiung der Einspeisung aus Photovoltaik bis 12 500 kWh (Z 39)"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004873",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40279898",
+      "dateien": [
+        "AustrianLawLean/EAG/Steuerfolgen.lean",
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+      ],
+      "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
     }
   ],
   "judikatur": [
@@ -36248,10 +36526,7 @@
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ],
-      "gesichtet": [
-        "JJR_19960514_OGH0002_0050OB02085_96W0000_001@2026-12-07",
-        "JJR_19730607_OGH0002_0060OB00092_7300000_001@2026-12-07"
-      ]
+      "gesichtet": []
     },
     {
       "norm": "KSchG §6 Abs2 Z4",
@@ -36526,9 +36801,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19961029_OGH0002_0050OB02306_96W0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ABGB §833",
       "gericht": "Justiz",
       "dateien": [
@@ -36537,9 +36810,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19750916_OGH0002_0030OB00184_7500000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ABGB §523",
       "gericht": "Justiz",
       "dateien": [
@@ -36647,16 +36918,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JWR_2023150056_20260902L01@2026-12-07",
-        "JWR_2023150056_20260902L02@2026-12-07",
-        "JWR_2023150056_20260902L03@2026-12-07",
-        "JWR_2023150056_20260902L04@2026-12-07",
-        "JWR_2023150056_20260902L05@2026-12-07",
-        "JWR_2023150056_20260902L06@2026-12-07",
-        "JWR_2023150056_20260902L07@2026-12-07",
-        "JWR_2023150056_20260902L08@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "UStG 1994 §12",
       "gericht": "Vwgh",
       "dateien": [
@@ -36767,10 +37029,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_20180126_OGH0002_0080OB00152_17M0000_002@2026-12-07",
-        "JJR_20150527_OGH0002_0080OB00040_15P0000_002@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ABGB §179",
       "gericht": "Justiz",
       "dateien": [
@@ -36787,9 +37046,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19920322_OGH0002_0050OB00105_9000000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "KBGG §5b",
       "gericht": "Justiz",
       "dateien": [
@@ -36895,13 +37152,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_20070918_OGH0002_0050OB00105_07P0000_001@2026-12-07",
-        "JJR_20100325_OGH0002_0050OB00228_09D0000_001@2026-12-07",
-        "JJR_19971125_OGH0002_0050OB02382_96X0000_001@2026-12-07",
-        "JJR_19981013_OGH0002_0050OB00261_98P0000_002@2026-12-07",
-        "JJR_20031111_OGH0002_0050OB00263_03T0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "WEG 2002 §24",
       "gericht": "Justiz",
       "dateien": [
@@ -36966,13 +37217,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_20040629_OGH0002_0050OB00149_04D0000_001@2026-12-07",
-        "JJR_19981124_OGH0002_0050OB00304_98M0000_001@2026-12-07",
-        "JJR_19960514_OGH0002_0050OB02085_96W0000_001@2026-12-07",
-        "JJR_19730607_OGH0002_0060OB00092_7300000_001@2026-12-07",
-        "JJR_20080924_OGH0002_0070OB00181_08F0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "MRG §16",
       "gericht": "Justiz",
       "dateien": [
@@ -37003,9 +37248,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19730607_OGH0002_0060OB00092_7300000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "MRG §30",
       "gericht": "Justiz",
       "dateien": [
@@ -37545,9 +37788,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19990610_OGH0002_0060OB00077_99P0000_003@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "EO §382b",
       "gericht": "Justiz",
       "dateien": [
@@ -37614,9 +37855,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19940919_OGH0002_0040OB00100_9400000_002@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "UrhG §78",
       "gericht": "Justiz",
       "dateien": [
@@ -37712,10 +37951,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19900425_OGH0002_0070OB00018_9000000_001@2026-12-07",
-        "JJR_19870212_OGH0002_0070OB00006_8700000_002@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "VersVG §6",
       "gericht": "Justiz",
       "dateien": [
@@ -38133,9 +38369,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19930702_OGH0002_0010OB00525_9300000_002@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "KSchG §3",
       "gericht": "Justiz",
       "dateien": [
@@ -38144,12 +38378,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_20081119_OGH0002_0030OB00180_08D0000_001@2026-12-07",
-        "JJR_20070320_OGH0002_0040OB00227_06W0000_004@2026-12-07",
-        "JJR_20010322_OGH0002_0040OB00028_01Y0000_004@2026-12-07",
-        "JJR_19930702_OGH0002_0010OB00525_9300000_002@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "KSchG §6",
       "gericht": "Justiz",
       "dateien": [
@@ -39274,12 +39503,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19880126_OGH0002_010OBS00003_8800000_001@2026-12-07",
-        "JJR_19880127_OGH0002_009OBS00032_8700000_002@2026-12-07",
-        "JJR_19880127_OGH0002_009OBS00032_8700000_003@2026-12-07",
-        "JJR_19880127_OGH0002_009OBS00032_8700000_005@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ASVG §175",
       "gericht": "Justiz",
       "dateien": [
@@ -39295,9 +39519,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_20121025_OGH0002_0020OB00214_11A0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ASVG §333",
       "gericht": "Justiz",
       "dateien": [
@@ -40027,9 +40249,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19840131_OGH0002_0050OB00001_8400000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "MRG §21",
       "gericht": "Justiz",
       "dateien": [
@@ -40038,13 +40258,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19830413_OGH0002_0010OB00581_8300000_004@2026-12-07",
-        "JJR_19830413_OGH0002_0010OB00581_8300000_003@2026-12-07",
-        "JJR_20010322_OGH0002_0040OB00028_01Y0000_004@2026-12-07",
-        "JJR_19810623_OGH0002_0050OB00538_8100000_004@2026-12-07",
-        "JJR_20121025_OGH0002_0020OB00214_11A0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "ABGB §879",
       "gericht": "Justiz",
       "dateien": [
@@ -40062,9 +40276,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JFR_20261007_26G00192_01@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "B-VG Art140",
       "gericht": "Vfgh",
       "dateien": [
@@ -40104,9 +40316,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JFR_20260921_26V00010_01@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "B-VG Art139",
       "gericht": "Vfgh",
       "dateien": [
@@ -40162,9 +40372,7 @@
       ]
     },
     {
-      "gesichtet": [
-        "JJR_19960514_OGH0002_0050OB02085_96W0000_001@2026-12-07"
-      ],
+      "gesichtet": [],
       "norm": "MRG §29 Abs1 Z3",
       "gericht": "Justiz",
       "dateien": [
@@ -42712,6 +42920,87 @@
         "AustrianLawLean/EWG/Verbot.lean"
       ],
       "notiz": "keine Treffer (auch nicht VwGH)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Justiz, Vwgh, Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §73",
+      "gericht": "Justiz, Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Justiz, Vwgh, Vfgh, Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §83",
+      "gericht": "Justiz, Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §82)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §56",
+      "gericht": "Justiz, Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Justiz, Vwgh, Bvwg",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §98",
+      "gericht": "Justiz, Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Steuerfolgen.lean"
+      ],
+      "notiz": "196 Treffer, die ersten 50 durchsucht: keine Entscheidung zu Photovoltaik oder Einspeisung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "UStG 1994 §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Steuerfolgen.lean"
+      ],
+      "notiz": "24 Treffer, alle durchsucht: keine Entscheidung zu Photovoltaik"
     }
   ],
   "abdeckung": [
