@@ -864,6 +864,66 @@ Regeln für jedes Paket in Ring 11 (zusätzlich zu PAKET.md):
   wenn die Module das tragen.
 - **AP 130 — Technischer Bericht aktualisieren (Version 1.2):** *Text und Review erledigt (`reviews/2026-12-08-paper-bericht-v1.2.md`), Tag `bericht-v1.2` und aiXiv-Upload stehen aus (Haralds Freigabe; offene Fragen an ihn: Parteinamen der EuGH-Leitentscheidungen in den Fußnoten, Modellangaben im Abschnitt KI).* Haralds Hinweis vom 7. 12. 2026 („Technical paper sollte eventuell aktualisiert werden“). Der Bericht (`paper/oesterreichisches-recht-in-lean4.tex`, Tag `bericht-v1.1` vom 6. 12. 2026) kennt noch nicht: die Praxisfälle (AP 111, AGENTS 4.12), die Übersicht „Steuern und Abgaben“ mit Ring 11 (AP 112 bis 129), die Lesarten als Mittel gegen verdeckte Wertungen (AP 105, Vignette `vignette-v1.0`), die Verweise der Webseite auf die API (`verify/ApiIndex.lean`, `verify/check_links.sh`) und die neuen Zahlen. Vorgehen: nach Ring 11 `tools/paper_zahlen.py --axiome --issues` laufen lassen, `paper/zahlen.tex` erneuern, Abschnitte ergänzen, Review (`reviews/2026-12-08-paper-bericht-v1.2.md`) vor dem Tag `bericht-v1.2`; Upload auf aiXiv erst nach Haralds Freigabe, die Uploads macht Harald später (Entscheidung 7. 12. 2026). Reihenfolge: nach AP 129.
 
+### Ring 12 — Öffentlicher Dienst, Gesundheit, Fremdenrecht, Umwelt, Kapitalmarkt (Entwurf, seit 9. 12. 2026)
+
+Stand: **Entwurf, nichts begonnen.** Haralds Auftrag vom 9. 12. 2026: eine nächste Runde der Formalisierung planen.
+Ausgangslage: Ring 1 bis 11 sind erledigt (AP 1 bis AP 130), das RIS ist bis 7. 12. 2026 abgeglichen. Auswahl nach
+den Regeln des Langfrist-Plans: zuerst, was viele Menschen rechnen oder fragen, und was am Vorhandenen anschließt;
+je Gesetz 10 bis 30 Bestimmungen, nicht das ganze Gesetz. Lücken-Check am 9. 12. 2026 (Verzeichnis `AustrianLawLean/`):
+Es fehlen als eigene Gesetzesmodule unter anderem BDG, GehG, VBG, PG 1965, ÄrzteG, KAKuG, GuKG, UbG, HeimAufG,
+FPG, BFA-VG, WRG, ForstG, AWG, UVP-G, BWG, WAG, KMG, VAG, KartG, WettbG, DHG, BUAG, LFG, UmgrStG, UmwG.
+Die Paragraphenlisten sind Kandidaten, maßgeblich ist das RIS (Prüfung am Anfang jedes Pakets mit
+`tools/ris.py gesetz`, `bestimmung`, `aenderungen`).
+
+Regeln: PAKET.md und die Regeln von Ring 11 (Rechenregel statt nur Satz, Fassungsstichtag, Landesrecht als Tabelle,
+Praxisfall nur wo Rechtsprechung mit Zahlen vorliegt, 3 bis 5 Fragen, ein Fall, Befund, Review, Push, Issues nur für
+echte Rechtsfragen). Pipeline wie bisher: Sonnet-Paket, `post.sh`, Commit, Review-Agent, Gate, Push; Pakete seriell.
+**Der Ring ist an jedem Paket abbrechbar:** jedes Paket steht für sich; die Reihenfolge ist die Priorität.
+
+- **AP 131 — Aufräumen und Zahlen (klein, zuerst):** Lokale `\Z…`-Makros im Bericht in `tools/paper_zahlen.py`
+  überführen, `Praxisfaelle` in `KEINE_GESETZE` eintragen, die Einleitung von `site/steuern.md` und die Zahl
+  „88 von 225“ in `site/befunde.md` auf den Stand bringen, `ris.py stand` und die Aufwertungsverordnung 2027
+  prüfen (#114). Kein neues Recht.
+- **AP 132 — Öffentlicher Dienst I: Dienstrecht (BDG 1979):** Dienstpflichten, Nebenbeschäftigung, Disziplinarrecht,
+  Versetzung, Ruhestand (Auswahl). Anschluss: `AngG/`, `AVG/`, `AHG/`, `ArbVG/`.
+- **AP 133 — Öffentlicher Dienst II: Gehalt und Pension (GehG, VBG, PG 1965):** Rechenregel für Gehalt (Gehaltsstufen,
+  Vorrückung) und Ruhegenuss, Pensionskonto-Anschluss (APG vorhanden), Fassungen 2026 und 2027 (Gehaltsabschlüsse nur
+  nach Kundmachung). Anschluss: `APG/`, `ASVG/`.
+- **AP 134 — Patientenrechte und Ärzte (ÄrzteG 1998, KAKuG, GuKG):** Aufklärung, Dokumentation, Verschwiegenheit,
+  Berufsberechtigung; Anschluss: `PatVG/`, `DSG/`, `ABGB/` (Behandlungsvertrag).
+- **AP 135 — Unterbringung und Heimaufenthalt (UbG, HeimAufG):** Voraussetzungen, Fristen der gerichtlichen Kontrolle,
+  Rechte der Betroffenen; Anschluss: Erwachsenenschutz im ABGB, `AussStrG/`.
+- **AP 136 — Fremdenpolizei (FPG, BFA-VG):** Aufenthaltsbeendigung, Einreiseverbot, Schubhaft und Fristen, Rückkehr;
+  Anschluss: `NAG/`, `AsylG/`, `AuslBG/`, `VwGVG/`.
+- **AP 137 — Raumordnung und Flächenwidmung (Länder):** Tabelle je Land (Widmungskategorien, Vorbehaltsflächen,
+  Befristung von Bauland, Aufschließung); Anschluss: Bauordnungen, `GemeindeAbg/Aufschliessung`, Fall zur Frage
+  „Darf ich auf meinem Grundstück bauen?“.
+- **AP 138 — Dienstnehmerhaftung und Bauarbeiter (DHG, BUAG, ASGG-Fristen):** Mäßigungsrecht, Regress, Urlaubs- und
+  Abfertigungskasse; Anschluss: `AngG/`, `ARG/`, `UrlG/`, `AHG/`.
+- **AP 139 — Wasser, Wald, Natur (WRG 1959, ForstG 1975, Landes-Naturschutz als Tabelle):** Wasserrechtliche
+  Bewilligung, Waldbegriff, Rodung, Betretungsrecht; Anschluss: `Jagd`, `Fischerei`, `Bauordnung`.
+- **AP 140 — Abfall und Umweltverfahren (AWG 2002, UVP-G, IG-L):** Abfallhierarchie, Schwellenwerte der UVP-Pflicht
+  als Rechenregel, Fahrverbote nach IG-L; Anschluss: `ALSAG/`, `VStG/`.
+- **AP 141 — Banken und Einlagen (BWG, ESAEG, FM-GwG):** Einlagensicherung (100 000 Euro), Sorgfaltspflichten
+  gegen Geldwäsche, Girokonto-Rechte (VZKG vorhanden); Anschluss: `ZaDiG/`, `VKrG/`, `WiEReG/`.
+- **AP 142 — Kapitalmarkt und Versicherungsaufsicht (WAG 2018, KMG 2019, BörseG, VAG 2016):** Prospektschwellen,
+  Anlegerschutz, Informationspflichten; Anschluss: `EStG/Wertpapiere`, `InvFG/`, `VersVG/`.
+- **AP 143 — Wettbewerbsrecht (KartG 2005, WettbG):** Zusammenschlusskontrolle mit Schwellenwerten als Rechenregel,
+  Bußgeldrahmen; Anschluss: `UWG/`, `UGB/`.
+- **AP 144 — Umgründungen (UmgrStG, UmwG):** Verschmelzung, Umwandlung, Einbringung als Rechenregel mit Buchwerten;
+  Anschluss: `KStG/`, `EStG/`, `GrEStG/` (Ring 11 hat die Lücke gelassen), `GmbHG/`, `AktG/`.
+- **AP 145 — Luftfahrt und Drohnen (LFG, Drohnen-Verordnung):** Registrierung, Betriebskategorien, Gewichts- und
+  Abstandsgrenzen, Versicherung; kleines Alltagsgebiet, das das Projekt noch nicht kennt.
+- **AP 146 — Abschluss Ring 12:** Fälle und Fragen quer, `site/` und README-Zahlen, Bericht-Zahlen (`paper_zahlen.py`);
+  ein neuer Bericht (v1.3) nur auf Haralds Wunsch.
+
+**Reihenfolge und Umfang:** AP 131 zuerst (billig, räumt Bekanntes auf). Dann nach Alltagsnähe: AP 132 und 133
+(viele Menschen sind im öffentlichen Dienst), 134 und 135, 137, 138, 136; danach Umwelt (139, 140), Geld und Markt
+(141 bis 144), AP 145 zuletzt. Aufwand je Paket wie in Ring 11 (ein Sonnet-Lauf plus ein Review); 16 Pakete ergeben
+rund 250 neue Bestimmungen und etwa ebenso viele Fragen und Fälle. **Zurückgestellt:** Recherche (Issues zu
+offenen Rechtsfragen aus Ring 11, #118), bis Harald sie wieder freigibt. Eine erste Tranche AP 131 bis AP 135
+wäre ein sinnvolles Stück, wenn der Tokenvorrat knapp bleibt.
+
 ### Empfohlene Reihenfolge
 
 Abwechselnd Menschen und Firmen, beginnend mit dem, was die meisten Menschen am meisten Geld kostet:
@@ -893,7 +953,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Rechtsprechung über alle Seiten). Noch nicht kundgemacht: Verordnung „Aufwertung und Anpassung 2027“
   (dann AP 106 nachziehen, #114). Neues Gesetz WiEReG 2027 ab 10. 7. 2027 (Modul `WiEReG/Eigentuemer.lean`
   gilt nur bis 9. 7. 2027).
-- Als Nächstes: Ring 11 (AP 114 bis AP 129, Steuern und Abgaben: die Lücken der Seite „Steuern und Abgaben“ schließen), AP 114 bis AP 129 sind erledigt und reviewt (Abschluss Ring 11; im Review AP 129a nach dem Wortlaut eingetragen für Vermögensteuer, Gewerbesteuer, Sonderabgabe von Erdöl, Straßenverkehrsbeitrag, Straßenbenützungsabgabe und Sicherheitsabgabe, offen bleibt die Erbschafts- und Schenkungssteuer), AP 130 (technischer Bericht v1.2) ist geschrieben und reviewt, das Tag `bericht-v1.2` wartet auf Haralds Freigabe. AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` ist als `vignette-v1.0` getaggt (aiXiv-Upload später durch Harald). AP 104 und AP 111 sind erledigt und reviewt.
+- Als Nächstes: Ring 12 (Entwurf, AP 131 bis AP 146, nichts begonnen; Haralds Freigabe fehlt). Davor: Ring 11 (AP 114 bis AP 129, Steuern und Abgaben: die Lücken der Seite „Steuern und Abgaben“ schließen), AP 114 bis AP 129 sind erledigt und reviewt (Abschluss Ring 11; im Review AP 129a nach dem Wortlaut eingetragen für Vermögensteuer, Gewerbesteuer, Sonderabgabe von Erdöl, Straßenverkehrsbeitrag, Straßenbenützungsabgabe und Sicherheitsabgabe, offen bleibt die Erbschafts- und Schenkungssteuer), AP 130 (technischer Bericht v1.2) ist erledigt und veröffentlicht (Tag `bericht-v1.2`); alle drei Papers liegen seit 9. 12. 2026 bei aiXiv (2612.02726 bis 2612.02728). AP 104, 105, 111 und 112 sind erledigt und reviewt; das Paper `paper/vignette` ist als `vignette-v1.0` getaggt und bei aiXiv hochgeladen. AP 104 und AP 111 sind erledigt und reviewt.
 
 ### Querschnitt (laufend)
 
