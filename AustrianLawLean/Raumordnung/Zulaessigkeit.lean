@@ -38,6 +38,7 @@ Zitate (Wortlaut RIS):
 ## Rechtsprechung
 
 * **VwGH Ra 2022/05/0140 (16. 9. 2022), Rechtssatz 3 (`ECLI:AT:VWGH:2022:RA2022050140.L03`), zu § 30 Abs 6 Z 1 Oö. BauO 1994:** „Nach seinem eindeutigen Wortlaut verlangt § 30 Abs. 6 Z 1 OÖ BauO 1994, dass ein Bauvorhaben (unter anderem) auf seine Konformität mit den zwingenden Bestimmungen des Flächenwidmungsplanes hin zu prüfen ist.“ Das bestätigt den Wortlaut (Quelle, kein Rechtsprechungssatz des Modells). Abfrage: `ris.py judikatur "Oö. BauO 1994 §30" --gericht Vwgh --text` (71 Treffer, die ersten zehn gelesen). Zu den übrigen acht Ländern wurde keine Rechtsprechung abgefragt (Lücke).
+* **Abgefragt (Issue #134, Stand 9. 12. 2026), ohne einschlägigen Fund:** VwGH „Vorbehaltsfläche“ (6 Rechtssätze, keiner zu § 20 NÖ BO 2014 oder § 22 NÖ ROG 2014: Tirol, Vorarlberg, Oö. Abgabenrecht), „Vorbehaltsfläche Kindergarten“ und „Vorbehaltswidmung“ (0 Treffer); VwGH zu `BauO NÖ 2014 §20` (Ra 2024/05/0076, Ra 2021/05/0174, Ra 2021/05/0073, Ra 2019/05/0232: Natur- und Grundwasserprüfung, Parteistellung in der Vorprüfung, Werbeanlage, nicht zur Vorbehaltsfläche), `ROG NÖ 1976 §20` (Enteignung, Entschädigung, Verkehrsfläche) und `BauO NÖ 1996 §20` (50 Treffer, kein „Vorbehalt“); VfGH „Vorbehaltsfläche“ (11 Treffer, keiner zu Niederösterreich); LVwG Niederösterreich „Vorbehaltsfläche Baubewilligung“ (die 34 durchgesehenen Entscheidungen 2024 bis 2026 zitieren nur den Wortlaut des § 20 Abs 1 Z 1, keine bewilligt oder versagt ein Vorhaben auf einer Vorbehaltsfläche). Frühere Fassungen (NÖ BO 1996 § 20, NÖ ROG 1976 §§ 19, 20) sind in der OGD-Landesrecht-Schnittstelle nicht abrufbar; die Materialien liegen auf noe-landtag.gv.at (nicht erreichbar). Die Frage, ob in Niederösterreich jedes Vorhaben auf einer Vorbehaltsfläche oder nur eines gegen den Vorbehaltszweck der Bewilligung entgegensteht, bleibt offen; das Modell folgt weiter der Lesart über § 22 Abs 3 NÖ ROG 2014 (Wortlaut: soweit sie nicht dem Vorbehaltszweck widerspricht). Das Modell kennt nur `Sachverhalt.dientVorbehaltszweck`; ein Vorhaben, das dem Zweck weder dient noch widerspricht (Gartenhaus auf der Kindergartenfläche), müsste der Anwender selbst einordnen.
 
 ## Befunde
 
@@ -272,6 +273,16 @@ example :
       .verfahren .anzeige ∧
     antwort .salzburg wohnhausImBauland (.carport (qm 20) 250) Lage.hausgarten =
       .verfahrenUnbekannt := by
+  decide
+
+/-- Issue #134 (Niederösterreich, Vorbehaltsfläche): Beide Lesarten am selben Grundstück (Bauland, Vorbehaltsfläche, Gartenhaus mit 10 m²). Gilt das Gartenhaus als dem Vorbehaltszweck widersprechend (`dientVorbehaltszweck = false`, Lesart: jedes Vorhaben, das nicht dient), steht § 20 Abs 1 Z 1 NÖ BO entgegen; gilt es als nicht widersprechend (`true`, Lesart über § 22 Abs 3 NÖ ROG 2014), bleibt nur das Verfahren der Bauordnung. Zum Vergleich: in Kärnten (Wirkung nicht gelesen) antwortet das Modell offen. -/
+example :
+    antwort .niederoesterreich ⟨.bauland, true, false, true, false, false⟩
+      (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .verboten .vorbehaltsflaeche ∧
+    antwort .niederoesterreich ⟨.bauland, true, false, true, true, false⟩
+      (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten ≠ .verboten .vorbehaltsflaeche ∧
+    antwort .kaernten ⟨.bauland, true, false, true, false, false⟩
+      (.gartenhaus (qm 10) 250 300 true) Lage.hausgarten = .offen .nichtModelliert := by
   decide
 
 end AustrianLawLean.Raumordnung.Zulaessigkeit
