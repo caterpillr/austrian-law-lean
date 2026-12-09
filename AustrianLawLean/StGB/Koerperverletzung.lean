@@ -169,9 +169,28 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   „zumindest fahrlässig im Sinne des § 7 Abs 2 StGB verschuldet werden“ (Bestätigung von § 7 Abs 2; im
   Modell steckt das in den Parametern `dauerfolge` und `tod`: sie bedeuten „herbeigeführt und
   zurechenbar“).
-* **Verbrechen und erfolgsqualifizierte Delikte:** Ob §§ 85, 86 (Grunddelikt vorsätzlich, Folge nach § 7
+* **Verbrechen und erfolgsqualifizierte Delikte (Issue #96, teilweise: für § 85 beiläufig belegt, nicht
+  ausdrücklich entschieden):** Ob §§ 85, 86 (Grunddelikt vorsätzlich, Folge nach § 7
   Abs 2 wenigstens fahrlässig) „vorsätzliche Handlungen“ im Sinn des § 17 Abs 1 und damit Verbrechen
-  sind, entscheidet kein abgefragter Rechtssatz ausdrücklich (beiläufig für § 84 Abs 4 und § 87 Abs 2, siehe
+  sind, entscheidet kein abgefragter Rechtssatz ausdrücklich. Für § 85 gibt es aber Entscheidungstexte, in
+  denen der OGH selbst von einem „Verbrechen“ spricht: OGH 12 Os 81/19g vom 12. 8. 2019
+  (`ECLI:AT:OGH0002:2019:0120OS00081.19G.0812.000`, `JJT_20190812_OGH0002_0120OS00081_19G0000_000`) in der
+  Antwort auf eine Subsumtionsrüge: Angesichts dessen, dass der Angeklagte „lediglich eines auf einer
+  Verletzungshandlung (US 2 f) beruhenden Verbrechens der Körperverletzung mit schweren Dauerfolgen schuldig
+  erkannt wurde“, mache die Rüge nicht deutlich, „weshalb diesem – neben § 85 Abs 2 StGB – zusätzlich ein weiteres Verbrechen nach
+  § 85 Abs 1 Z 2 StGB angelastet worden sein soll“ (so auch der Rubrum-Satz mit „Verbrechens der
+  Körperverletzung mit schweren Dauerfolgen nach § 85 Abs 2 (iVm Abs 1 Z 3) StGB“ in OGH 12 Os 118/25g vom 12. 11. 2025,
+  `ECLI:AT:OGH0002:2025:0120OS00118.25G.1112.000`). OGH 14 Os 137/20h vom 23. 3. 2021
+  (`ECLI:AT:OGH0002:2021:0140OS00137.20H.0323.000`) betrifft den Fall dieses Modells (Misshandlungsvorsatz,
+  Dauerfolge nur fahrlässig, Schädigung des Gehörs nach einem Stoß): Der Schuldspruch lautete auf
+  „Verbrechens der Körperverletzung mit schweren Dauerfolgen nach § 85 Abs 1 Z 1 (erneut zu ergänzen:
+  dritter Fall) StGB“; der OGH verwarf die Nichtigkeitsbeschwerde, ohne die Einteilung zu beanstanden (die
+  Wiedergabe des Schuldspruchs ist keine eigene Aussage des OGH). Die Einordnung ist damit nicht Gegenstand
+  der Entscheidung, sondern die stillschweigende Grundlage. Ein Rechtssatz, der § 17 Abs 1 auf
+  erfolgsqualifizierte Delikte anwendet, wurde nicht gefunden (RS0089253 sagt nur: „Bei den
+  erfolgsqualifizierten Delikten enthält die vorsätzliche Grundtat als selbständig strafbares Vorsatzdelikt
+  stets einen Verstoß gegen die gebotene Vorsicht im Hinblick auf die Vermeidung des Erfolges.“; der Schluss
+  auf § 17 ist Analogie). Beiläufig belegt ist auch § 84 Abs 4 und § 87 Abs 2, siehe
   Befunde, und für § 86: OGH RS0092154: „Handelt der Täter mit (zumindest bedingtem) Tötungsvorsatz, so kommt
   ausschließlich ein vorsätzliches Tötungsdelikt, nicht aber das Verbrechen nach §§ 83, 86 StGB oder jenes
   nach § 87 Abs 2 StGB in Betracht.“);
@@ -197,7 +216,9 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   Abs 2 fahrlässig) vorsätzliche Handlungen im Sinn des § 17 Abs 1 sind. Belegt ist das nur beiläufig für
   § 84 Abs 4 („ein Verbrechen nach § 84 Abs 4 StGB“, OGH RS0132358) und § 87 Abs 2 („nach § 87 Abs 2
   erster Qualifikationsfall StGB qualifizierten Verbrechen“, OGH RS0092634) und § 86 („das Verbrechen nach
-  §§ 83, 86 StGB“, OGH RS0092154); für § 85 wurde kein Rechtssatz und keine Erläuterung gefunden (Annahme).
+  §§ 83, 86 StGB“, OGH RS0092154); für § 85 spricht der OGH in Entscheidungstexten beiläufig vom „Verbrechen
+  der Körperverletzung mit schweren Dauerfolgen“ (12 Os 81/19g, 14 Os 137/20h; Issue #96), ein Rechtssatz
+  oder eine Erläuterung dazu wurde nicht gefunden (Annahme bleibt).
 * **Absicht hebt das Mindestmaß (`absicht_hebt_mindestmass`):** Dieselbe schwere Verletzung (30 Tage)
   ist bei Verletzungsvorsatz 6 Monate bis 5 Jahre (§ 84 Abs 4), bei Absicht 1 bis 10 Jahre (§ 87 Abs 1).
 * **Seit 2020 mehr Schutz für Beamte und Gesundheitsberufe (`alte_fassung_milder`):** Die absichtliche
@@ -455,7 +476,8 @@ def beurteile (f : Fassung) (t : Tat) : Ergebnis :=
 
 /-- Ist die Grundtat vorsätzlich (für die Einteilung nach § 17 Abs 1)? Bei den erfolgsqualifizierten
     §§ 84 Abs 4, 85, 86, 87 ist das Grunddelikt vorsätzlich; das ist eine Modellannahme (§ 7 Abs 2:
-    die schwere Folge genügt fahrlässig). Nur § 88 ist durchwegs fahrlässig. -/
+    die schwere Folge genügt fahrlässig). Nur § 88 ist durchwegs fahrlässig. Für § 85 spricht der OGH
+    beiläufig vom „Verbrechen“ (12 Os 81/19g, 14 Os 137/20h; Issue #96, teilweise), ein Rechtssatz fehlt. -/
 def vorsaetzlicheGrundtat : Norm → Bool
   | .n88Abs1 | .n88Abs2Straflos | .n88Abs3 | .n88Abs4Satz1 | .n88Abs4Satz2
   | .n88Abs4GroessereZahl => false
@@ -682,6 +704,13 @@ theorem art_ueberblick :
     (Norm.n86Abs2).art = .verbrechen ∧ (Norm.n87Abs1).art = .verbrechen ∧
     (Norm.n87Abs1a).art = .verbrechen ∧ (Norm.n87Abs2Tod).art = .verbrechen ∧
     (Norm.n88Abs4GroessereZahl).art = .vergehen := by
+  decide
+
+/-- Fall des Issues #96: Faustschlag mit Misshandlungsvorsatz, fahrlässig schwere Dauerfolge (Verlust des
+    Sehvermögens): § 85 Abs 1 (6 Monate bis 5 Jahre), nach der Modellannahme ein Verbrechen; mit bloß
+    fahrlässiger Grundtat (§ 88) wäre es ein Vergehen. -/
+example : (Norm.n85Abs1).art = .verbrechen ∧ rahmen .n85Abs1 = .freiheitsstrafeMonate 6 60 ∧
+    (Norm.n88Abs1).art = .vergehen := by
   decide
 
 /-- Befund: Die fahrlässige Körperverletzung (§ 88) ist nie ein Verbrechen, auch nicht bei Strafdrohung
