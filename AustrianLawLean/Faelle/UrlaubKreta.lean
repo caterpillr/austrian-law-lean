@@ -80,7 +80,7 @@ PRG § 2 (`NOR40192807`), § 8 (`NOR40192813`), § 10 (`NOR40192815`), § 11 (`N
 
 * Die Wirkung der Kündigung des Versicherers vom 22. März auf Annas
   eigene Kündigung (Teil 7 prüft nur deren Frist nach § 96 Abs 2); ob die Meldung den Lärm tatsächlich
-  verkürzt hätte (Annahme: Parameter `vermeidbareTage`); eine Entscheidung des OGH dazu gibt es im RIS nicht.
+  verkürzt hätte (Annahme: Parameter vermeidbareTage); eine Entscheidung des OGH dazu gibt es im RIS nicht.
 * Ob die Umstände am Reiseziel (Ausbuchung) „unvermeidbare und außergewöhnliche Umstände“ nach § 10
   Abs 2 PRG sind; hier angenommen: nein.
 * § 9 PRG (Rechte bei Preiserhöhung über 8 Prozent), die Höhe des Ersatzes der entgangenen Urlaubsfreude
