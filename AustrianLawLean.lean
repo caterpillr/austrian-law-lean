@@ -1108,3 +1108,6 @@ import AustrianLawLean.Landesverfassung.Untersuchung
 import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
+import AustrianLawLean.Faelle.WMGZeitreihe
+import AustrianLawLean.Fragen.WMGZeitreihe
+import AustrianLawLean.WMG.Zeitreihe

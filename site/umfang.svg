@@ -1363,7 +1363,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="416.2" y="653.0" width="5.7" height="5.6" fill="#418b4f"><title>KfzStG 1992: 7 von 11 Dokumenten im Modell (64%); Kraftfahrzeugsteuergesetz 1992</title></rect>
 <rect class="m" x="416.2" y="669.7" width="5.7" height="5.6" fill="#5a9d65"><title>NeuFöG: 4 von 11 Dokumenten im Modell (36%); Neugründungs-Förderungsgesetz</title></rect>
 <rect class="m" x="427.5" y="446.4" width="5.7" height="5.6" fill="#70ae78"><title>WFBG 2018: 2 von 11 Dokumenten im Modell (18%); Wohnbauförderungsbeitragsgesetz 2018</title></rect>
-<rect class="m" x="427.5" y="496.6" width="5.7" height="5.6" fill="#51975d"><title>SH-GG: 5 von 11 Dokumenten im Modell (45%); Sozialhilfe-Grundsatzgesetz</title></rect>
+<rect class="m" x="427.5" y="496.6" width="5.7" height="5.6" fill="#499156"><title>SH-GG: 6 von 11 Dokumenten im Modell (55%); Sozialhilfe-Grundsatzgesetz</title></rect>
 <rect class="m" x="427.5" y="602.7" width="5.7" height="5.6" fill="#64a56e"><title>KDD-G: 3 von 11 Dokumenten im Modell (27%); Koordinator-für-digitale-Dienste-Gesetz</title></rect>
 <rect class="m" x="607.0" y="446.4" width="5.3" height="5.5" fill="#358245"><title>Feuerschutzsteuergesetz 1952: 8 von 10 Dokumenten im Modell (80%); Feuerschutzsteuergesetz 1952</title></rect>
 <rect class="m" x="649.0" y="446.4" width="5.3" height="5.5" fill="#3c874b"><title>ElAbgG: 7 von 10 Dokumenten im Modell (70%); Elektrizitätsabgabegesetz</title></rect>
@@ -2402,7 +2402,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1096.2" y="528.9" width="15.6" height="14.0" fill="#91c795"><title>Wr. AWG: 2 von 79 Dokumenten im Modell (3%); Wiener Abfallwirtschaftsgesetz</title></rect>
 <rect class="m" x="1126.9" y="528.9" width="15.0" height="14.0" fill="#97cb9a"><title>Wiener Fischereigesetz: 1 von 76 Dokumenten im Modell (1%); Wiener Fischereigesetz</title></rect>
 <rect class="m" x="1155.6" y="528.9" width="13.3" height="14.0" fill="#86bf8c"><title>Wr. GarageG 2008: 4 von 67 Dokumenten im Modell (6%); Wiener Garagengesetz 2008</title></rect>
-<rect class="m" x="1170.6" y="542.9" width="11.7" height="13.3" fill="#7cb783"><title>WMG: 6 von 56 Dokumenten im Modell (11%); Wiener Mindestsicherungsgesetz (WMG)</title></rect>
+<rect class="m" x="1170.6" y="542.9" width="11.7" height="13.3" fill="#79b580"><title>WMG: 7 von 56 Dokumenten im Modell (12%); Wiener Mindestsicherungsgesetz (WMG)</title></rect>
 <rect class="m" x="1096.2" y="568.1" width="11.2" height="10.4" fill="#8ac18f"><title>Wr. WVG: 2 von 42 Dokumenten im Modell (5%); Wasserversorgungsgesetz</title></rect>
 <rect class="m" x="1155.8" y="588.8" width="9.8" height="9.3" fill="#86bf8c"><title>Wr. KanalräumungsG: 2 von 33 Dokumenten im Modell (6%); Kanalräumungs- und Kanalgebührengesetz</title></rect>
 <rect class="m" x="1105.8" y="598.2" width="9.0" height="8.9" fill="#6cab75"><title>Wr. GebrauchsabgabeG 1966: 6 von 29 Dokumenten im Modell (21%); Gebrauchsabgabegesetz 1966</title></rect>
@@ -2422,15 +2422,25 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1145.8" y="656.8" width="5.4" height="5.2" fill="#569b61"><title>HAG: 4 von 10 Dokumenten im Modell (40%); Hundeabgabegesetz</title></rect>
 <rect class="m" x="1181.5" y="667.0" width="4.2" height="4.7" fill="#478f54"><title>Wiener Verwaltungsabgabengesetz 1985: 4 von 7 Dokumenten im Modell (57%); Wiener Verwaltungsabgabengesetz 1985</title></rect>
 <rect class="m" x="1185.7" y="667.0" width="4.2" height="4.7" fill="#76b27d"><title>Wr GlücksspielautomatenabgabeG: 1 von 7 Dokumenten im Modell (14%); Wiener Glücksspielautomatenabgabegesetz</title></rect>
-<rect class="m" x="1190.0" y="684.4" width="4.0" height="4.1" fill="#4d9459"><title>WMG-VO 2026: 3 von 6 Dokumenten im Modell (50%); Mindestsicherung in Wien (WMG-VO 2026)</title></rect>
+<rect class="m" x="1149.2" y="698.0" width="4.4" height="4.4" fill="#62a46c"><title>WMG-VO 2017: 2 von 7 Dokumenten im Modell (29%); Bedarfsorientierte Mindestsicherhung in Wien (WMG-VO 2017)</title></rect>
+<rect class="m" x="1149.2" y="702.4" width="4.4" height="4.4" fill="#62a46c"><title>WMG-VO 2018: 2 von 7 Dokumenten im Modell (29%); Bedarfsorientierten Mindestsicherung in Wien 2018 (WMG-VO 2018)</title></rect>
+<rect class="m" x="1153.6" y="676.0" width="4.5" height="4.3" fill="#62a46c"><title>WMG-VO 2024: 2 von 7 Dokumenten im Modell (29%); Mindestsicherung in Wien (WMG-VO 2024)</title></rect>
+<rect class="m" x="1158.1" y="676.0" width="4.5" height="4.3" fill="#62a46c"><title>WMG-VO 2025: 2 von 7 Dokumenten im Modell (29%); Mindestsicherung in Wien (WMG-VO 2025)</title></rect>
+<rect class="m" x="1157.7" y="704.2" width="4.2" height="4.0" fill="#4d9459"><title>WMG-VO: 3 von 6 Dokumenten im Modell (50%); Mindestsicherung in Wien (WMG-VO)</title></rect>
+<rect class="m" x="1157.7" y="712.1" width="4.2" height="4.0" fill="#5da067"><title>WMG-VO 2020: 2 von 6 Dokumenten im Modell (33%); Mindestsicherung in Wien (WMG-VO 2020)</title></rect>
+<rect class="m" x="1161.9" y="684.4" width="4.0" height="4.1" fill="#5da067"><title>WMG-VO 2021: 2 von 6 Dokumenten im Modell (33%); Mindestsicherung in Wien (WMG-VO 2021)</title></rect>
+<rect class="m" x="1166.0" y="684.4" width="4.0" height="4.1" fill="#5da067"><title>WMG-VO 2022: 2 von 6 Dokumenten im Modell (33%); Mindestsicherung in Wien (WMG-VO 2022)</title></rect>
+<rect class="m" x="1170.0" y="684.4" width="4.0" height="4.1" fill="#5da067"><title>WMG-VO 2023: 2 von 6 Dokumenten im Modell (33%); Mindestsicherung in Wien (WMG-VO 2023)</title></rect>
+<rect class="m" x="1190.0" y="684.4" width="4.0" height="4.1" fill="#3f894d"><title>WMG-VO 2026: 4 von 6 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2026)</title></rect>
 <rect class="m" x="1183.5" y="692.5" width="3.5" height="4.0" fill="#6dac76"><title>W-ANOP: 1 von 5 Dokumenten im Modell (20%); Tatbestände für Anonymverfügungen nach dem Parkometergesetz (W-ANOP)</title></rect>
 <rect class="m" x="1176.1" y="709.6" width="3.2" height="3.5" fill="#66a770"><title>Wr. GarageG-DV 2008: 1 von 4 Dokumenten im Modell (25%); Durchführung des Wiener Garagengesetzes 2008</title></rect>
 <rect class="m" x="1176.1" y="716.5" width="3.2" height="3.5" fill="#4d9459"><title>Wr. Kostenbeitragsverordnung: 2 von 4 Dokumenten im Modell (50%); Kostenbeitragsverordnung</title></rect>
 <rect class="m" x="1179.3" y="702.7" width="3.5" height="3.2" fill="#66a770"><title>Wr. Anliegerbeitrag-Einheitssatz: 1 von 4 Dokumenten im Modell (25%); Einheitssatz des Anliegerbeitrages bei erstmaligem Anbau an eine Straße (Verkehrsfläche)</title></rect>
 <rect class="m" x="1179.3" y="705.9" width="2.9" height="2.8" fill="#5da067"><title>Wr BA-VLT-ZuschlagsabgabenG: 1 von 3 Dokumenten im Modell (33%); Wiener Bundesautomaten- und VLT-Zuschlagsabgabengesetz</title></rect>
 <rect class="m" x="1182.2" y="717.2" width="2.9" height="2.8" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Dokumenten im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
+<rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 498 von 269 513 Dokumenten (1.30%) in 520 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 522 von 269 513 Dokumenten (1.31%) in 530 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

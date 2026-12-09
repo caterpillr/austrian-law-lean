@@ -5679,9 +5679,15 @@
         "AustrianLawLean/Faelle/Unterhaltsvorschuss.lean",
         "AustrianLawLean/NAG/Voraussetzungen.lean",
         "AustrianLawLean/StbG/Lebensunterhalt.lean",
-        "AustrianLawLean/UVG/Hoehe.lean"
+        "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "zitiert: § 293 Abs 1 lit a sublit bb, Abs 1 lit c (Halbwaisen, für § 6 UVG) und Abs 2 (Richtsatz) samt Anmerkung zum Richtsatz 2026"
+      "notiz": "zitiert: § 293 Abs 1 lit a sublit bb, Abs 1 lit c (Halbwaisen, für § 6 UVG) und Abs 2 (Richtsatz) samt Anmerkung zum Richtsatz 2026",
+      "historisch": [
+        "NOR40190821",
+        "NOR40216121",
+        "NOR40248135"
+      ]
     },
     {
       "kurz": "IO",
@@ -11264,10 +11270,17 @@
       "nummer": "5",
       "dokumentnummer": "NOR40269821",
       "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/SHGG/Hoechstsaetze.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)"
+      "notiz": "Abs 2 Z 3 laut Anmerkung durch VfGH aufgehoben (BGBl. I Nr. 108/2019)",
+      "historisch": [
+        "NOR40214604",
+        "NOR40244678",
+        "NOR40260607"
+      ]
     },
     {
       "kurz": "SH-GG",
@@ -11289,9 +11302,10 @@
       "nummer": "4",
       "dokumentnummer": "LWI40012397",
       "dateien": [
-        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Anrechnung.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/WMG/Mindeststandards.lean"
       ]
     },
     {
@@ -11302,8 +11316,10 @@
       "nummer": "8",
       "dokumentnummer": "LWI40017903",
       "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7)"
     },
@@ -11364,8 +11380,10 @@
       "nummer": "Art. 1 § 1",
       "dokumentnummer": "LWI40017914",
       "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "Verordnung Mindestsicherung in Wien (WMG-VO 2026); Abs 1, 5, 12, 13 zitiert"
     },
@@ -40517,6 +40535,308 @@
         "AustrianLawLean/Landesverfassung/Organe.lean"
       ],
       "notiz": "Abs 3: Zusammensetzung der Landesregierung"
+    },
+    {
+      "kurz": "WMG-VO 2017",
+      "land": "Wien",
+      "gesetzesnummer": "20000546",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40011861",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017"
+    },
+    {
+      "kurz": "WMG-VO 2017",
+      "land": "Wien",
+      "gesetzesnummer": "20000546",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40011867",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf der Verordnung: Kundmachung 10.10.2017, in Kraft 1.1.2017"
+    },
+    {
+      "kurz": "WMG-VO 2018",
+      "land": "Wien",
+      "gesetzesnummer": "20000553",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40012350",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "LGBl. Nr. 3/2018, gilt nur für Sachverhalte im Jänner 2018 (danach WMG-VO LGBl. Nr. 4/2018); Abs 1 bis 4"
+    },
+    {
+      "kurz": "WMG-VO 2018",
+      "land": "Wien",
+      "gesetzesnummer": "20000553",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40012351",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: Kundmachung 6.2.2018, in Kraft 1.1.2018"
+    },
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40012357",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12"
+    },
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "Art. 2",
+      "dokumentnummer": "LWI40012361",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018"
+    },
+    {
+      "kurz": "WMG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000554",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40012358",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: Kundmachung 6.2.2018, in Kraft 1.2.2018"
+    },
+    {
+      "kurz": "WMG-VO 2019",
+      "land": "Wien",
+      "gesetzesnummer": "20000576",
+      "art": "§",
+      "nummer": "Art. 1",
+      "dokumentnummer": "LWI40013291",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)"
+    },
+    {
+      "kurz": "WMG-VO 2019",
+      "land": "Wien",
+      "gesetzesnummer": "20000576",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40013293",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 5/2019, Kundmachung 5.2.2019, in Kraft 1.1.2019"
+    },
+    {
+      "kurz": "WMG-VO 2020",
+      "land": "Wien",
+      "gesetzesnummer": "20000591",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016040",
+      "historisch": [
+        "LWI40013784"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)"
+    },
+    {
+      "kurz": "WMG-VO 2020",
+      "land": "Wien",
+      "gesetzesnummer": "20000591",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40013789",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 67/2019, Kundmachung 18.12.2019, in Kraft 1.1.2020"
+    },
+    {
+      "kurz": "WMG-VO 2021",
+      "land": "Wien",
+      "gesetzesnummer": "20000625",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016041",
+      "historisch": [
+        "LWI40014900"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2021; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40014900)"
+    },
+    {
+      "kurz": "WMG-VO 2021",
+      "land": "Wien",
+      "gesetzesnummer": "20000625",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40014504",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 8/2021, Kundmachung 2.2.2021, in Kraft 1.1.2021"
+    },
+    {
+      "kurz": "WMG-VO 2022",
+      "land": "Wien",
+      "gesetzesnummer": "20000652",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016042",
+      "historisch": [
+        "LWI40015156"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)"
+    },
+    {
+      "kurz": "WMG-VO 2022",
+      "land": "Wien",
+      "gesetzesnummer": "20000652",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40015161",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 81/2021, Kundmachung 22.12.2021, in Kraft 1.1.2022"
+    },
+    {
+      "kurz": "WMG-VO 2023",
+      "land": "Wien",
+      "gesetzesnummer": "20000670",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40015733",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)"
+    },
+    {
+      "kurz": "WMG-VO 2023",
+      "land": "Wien",
+      "gesetzesnummer": "20000670",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40015738",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 63/2022, Kundmachung 20.12.2022, in Kraft 1.1.2023"
+    },
+    {
+      "kurz": "WMG-VO 2024",
+      "land": "Wien",
+      "gesetzesnummer": "20000693",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40016858",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)"
+    },
+    {
+      "kurz": "WMG-VO 2024",
+      "land": "Wien",
+      "gesetzesnummer": "20000693",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40016625",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 48/2023, Kundmachung 29.12.2023, in Kraft 1.1.2024"
+    },
+    {
+      "kurz": "WMG-VO 2025",
+      "land": "Wien",
+      "gesetzesnummer": "20000717",
+      "art": "§",
+      "nummer": "Art. 1 § 1",
+      "dokumentnummer": "LWI40017212",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Mindeststandards 2025"
+    },
+    {
+      "kurz": "WMG-VO 2025",
+      "land": "Wien",
+      "gesetzesnummer": "20000717",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40017218",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 56/2024, Kundmachung 24.12.2024, in Kraft 1.1.2025"
+    },
+    {
+      "kurz": "WMG-VO 2026",
+      "land": "Wien",
+      "gesetzesnummer": "20000740",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40017919",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Kopf: LGBl. Nr. 72/2025, Kundmachung 28.12.2025, in Kraft 1.1.2026"
+    },
+    {
+      "kurz": "WMG",
+      "land": "Wien",
+      "gesetzesnummer": "20000246",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017902",
+      "historisch": [
+        "LWI40016849"
+      ],
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Faelle/WMGZeitreihe.lean"
+      ],
+      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung vom 1.6.2025 (LWI40016849) für das Jahr 2025"
+    },
+    {
+      "kurz": "SH-GG",
+      "gesetzesnummer": "20010649",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40269823",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "Abs 2 (Inkrafttreten 1.6.2019, sieben Monate für Ausführungsgesetze)"
     }
   ],
   "judikatur": [
@@ -43752,12 +44072,13 @@
       "norm": "Sozialhilfe-GrundsatzG §5",
       "gericht": "Vfgh",
       "dateien": [
-        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
         "AustrianLawLean/SHGG/Anrechnung.lean",
         "AustrianLawLean/SHGG/Bezugsberechtigung.lean",
-        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/SHGG/Hoechstsaetze.lean",
+        "AustrianLawLean/Sozialhilfe.lean",
         "AustrianLawLean/WMG/Anrechnung.lean",
-        "AustrianLawLean/Sozialhilfe.lean"
+        "AustrianLawLean/WMG/Mindeststandards.lean",
+        "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
       "notiz": "5 Rechtssätze (G 164/2019, G 270/2022, G 134/2025, G 76/2025, G 158/2025); die Abfragen unter 'SH-GG', 'SHG-G' und dem ausgeschriebenen Titel waren leer"
     },
@@ -47856,6 +48177,15 @@
         "AustrianLawLean/Landesverfassung/Wien.lean"
       ],
       "notiz": "6 Treffer, nur die Normenlisten gelesen (Verordnungen des Magistrats und Stadtsenats, Verwaltungsverfahren in Wien); keine Entscheidung zur Doppelrolle der Organe, keine zitiert."
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §7",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Zeitreihe.lean"
+      ],
+      "notiz": "143 Treffer, die ersten zehn Entscheidungstexte ohne Rechtssatz, nicht ausgewertet; zur Wohngemeinschaft kein Rechtssatz gefunden"
     }
   ],
   "abdeckung": [
