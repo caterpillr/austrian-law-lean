@@ -40896,9 +40896,21 @@
       "nummer": "12",
       "dokumentnummer": "NOR40211944",
       "dateien": [
-        "AustrianLawLean/LAG/Arbeitszeit.lean"
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ],
       "notiz": "Art 12 B-VG: kennt für das LAG keine Grundsatzgesetzgebung mehr; zitiert für die Rechtsnatur des LAG"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR40152500",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Art 16 Abs 4 B-VG: Übergang der Zuständigkeit auf den Bund, Maßnahme des Bundes tritt mit der des Landes außer Kraft"
     },
     {
       "kurz": "LAG 2021",
@@ -50064,6 +50076,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art15 Abs6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     }
   ],
