@@ -74,6 +74,12 @@ Abgefragt: `ris.py judikatur "GehG §13a" --gericht Vwgh --text` (481 Treffer, d
   Rückersatzpflicht besteht. Das Modell trennt entsprechend Betrag (`Uebergenuss.betrag`) und Rückforderbarkeit (`rueckforderung`).
 * Zu den Rechenregeln (Sonderzahlung, Kinderzuschuss, Rundung) wurde keine Entscheidung gefunden; der Rechtssatz VwGH Ra 2021/09/0235 (L11) nennt
   nur die Bezugsbestandteile nach § 3 Abs 1 und die Fälle des Entfalls nach § 12c.
+* **VwGH Ra 2023/12/0095** (22. Oktober 2026, ECLI:AT:VWGH:2026:RA2023120095.L08 und .L04, §§ 3, 13a, 22 GehG), L08:
+  „Das Nichteinbehalten des Pensionsbeitrages hat auf den Rechtsgrund der empfangenen Bezüge keinerlei Einfluss.“
+  L04: „Beim Pensionsbeitrag handelt es sich nicht um einen Bestandteil der Bezüge (§ 3 GehG)“. Das passt zum
+  Modell, das nur die Bezugsbestandteile nach § 3 Abs 1 kennt; der Pensionsbeitrag nach § 22 und seine
+  Bemessungsgrundlage (PG 1965 § 4) sind nicht modelliert, und ein unterbliebener Abzug erzeugt im Modell
+  keinen Übergenuss.
 
 ## Befunde
 

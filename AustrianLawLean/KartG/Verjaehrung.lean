@@ -37,7 +37,8 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
   beginnen. Eine Unterbrechung nach Ablauf der Frist lässt die verjährte Rechtsverletzung nicht wieder aufleben (Lesart).
 * Die Dauer eines Gerichtsverfahrens (Abs 1 letzter Satz) und die Hemmung nach Abs 2 (Verfahren einer anderen Wettbewerbsbehörde oder der Kommission) sind als Zahl von Tagen Eingabe; sie
   verlängern das Ende der fünfjährigen Frist. Die absolute Grenze von zehn Jahren nach der Beendigung gilt „jedenfalls“ und deckelt das Ergebnis, auch bei der Dauer eines Gerichtsverfahrens
-  (Lesart; im Abs 1 steht der Satz über das Gericht nach dem Satz über die zehn Jahre).
+  (Lesart; im Abs 1 steht der Satz über das Gericht nach dem Satz über die zehn Jahre). **Die Gegenlesart** („zehn Jahre plus Gerichtsdauer“, `verjaehrungsEndeGerichtLesart`) ist
+  ebenfalls vertretbar, siehe Befunde; welche gilt, ist nicht entschieden.
 * Der Antrag ist rechtzeitig, wenn der Tag der Antragstellung nicht nach dem Ende der Frist liegt.
 
 ## Befunde
@@ -45,8 +46,16 @@ Abgefragt: `ris.py judikatur "KartG 2005 §33" --gericht Justiz --text` (ein Rec
 * Jede Unterbrechung schiebt das Ende hinaus (`unterbrechung_beispiele`), aber nie über zehn Jahre nach der Beendigung (`nie_ueber_zehn_jahre`).
 * Wird die Rechtsverletzung vier Jahre nach Beendigung durch ein Auskunftsverlangen unterbrochen, hat die Behörde wieder fünf Jahre, bis höchstens zehn Jahre nach Beendigung
   (`unterbrechung_beispiele`).
-* Offen ist, ob die Dauer eines Gerichtsverfahrens die Zehnjahresgrenze hinausschieben kann: Abs 1 stellt den Satz über das Gericht hinter den Satz über die zehn Jahre, Abs 2 sagt für die Hemmung ausdrücklich „jedenfalls zehn Jahre“.
-  `nie_ueber_zehn_jahre` gilt im Modell auch bei Gerichtsdauer; das ist die Lesart des Moduls (siehe Modellannahmen), keine Aussage des Gesetzes.
+* **Offen (Lesart, gestützt auf Materialien und Unionsrecht, keine Entscheidung): Schiebt die Dauer eines Gerichtsverfahrens die Zehnjahresgrenze hinaus?** Der Wortlaut des Abs 1 („sie endet jedoch jedenfalls zehn Jahre ab Beendigung der Rechtsverletzung.
+  Die Dauer eines Verfahrens vor einem Gericht wird in die Frist nicht eingerechnet.“) bleibt mehrdeutig: Der Satz über das Gericht steht hinter dem Satz über die zehn Jahre, und „in die Frist“ kann die
+  Fünfjahresfrist oder die Frist samt Zehnjahresgrenze meinen; Abs 2 sagt für die Hemmung dagegen ausdrücklich „jedenfalls zehn Jahre“. Die Materialien sprechen eher für die Gegenlesart: Die Erläuterungen
+  zum Ministerialentwurf 230/ME XXV. GP (zu Z 3, § 33; nicht die Regierungsvorlage) sagen, die Regelung ergänze die Unterbrechung „durch eine absolute Verjährungsfrist von in der Regel zehn Jahren (Art. 25 Abs. 5 zweiter Satz)
+  und die Anordnung, dass die Verfolgungsverjährung während eines anhängigen Gerichtsverfahrens ruht“ und „bildet diese europarechtliche Bestimmung auch für das nationale Verfahrensrecht ab“; „Wesentlich ist auch, dass
+  die Dauer eines Zwischenverfahrens vor einem Gericht nicht in die Frist eingerechnet werden soll.“ („Deshalb soll weder ein Verfahren vor dem Bundesverwaltungsgericht oder den Gerichtshöfen öffentlichen Rechts noch ein
+  Verfahren vor dem Kartell- oder Kartellobergericht in die Verjährungszeit eingerechnet werden.“) Art 25 Abs 5 der Verordnung (EG) Nr. 1/2003, die § 33 nachbildet, lässt die absolute Frist sich um den Zeitraum des Ruhens
+  verlängern (Wortlaut hier nur über den Ministerialentwurf bekannt, nicht am Amtsblatt geprüft). Weder der Ministerialentwurf noch die Regierungsvorlage zum KaWeRÄG 2017 (1522 der Beilagen XXV. GP) sagen ausdrücklich, dass sich
+  die absolute Zehnjahresfrist um die Gerichtsdauer verlängert; Materialien binden die Gerichte nicht. Das Modell hält deshalb an `min` fest: `nie_ueber_zehn_jahre` gilt im Modell auch bei Gerichtsdauer; das ist die Lesart des Moduls
+  (siehe Modellannahmen), keine Aussage des Gesetzes. Die Gegenlesart rechnet `verjaehrungsEndeGerichtLesart` (zehn Jahre plus Gerichtsdauer; `gerichtslesarten_beispiel`).
 * **Ausgewiesen:** `nie_ueber_zehn_jahre` entfaltet `min` in `verjaehrungsEnde`; `verjaehrungsEnde_monoton` ist Monotonie derselben Definition. Gehalt haben nur die Beispiele.
 * Die Hemmung wegen eines Verfahrens einer anderen Wettbewerbsbehörde verlängert die Frist nur bis zum Ende der zehn Jahre (`hemmung_beispiele`).
 
@@ -74,6 +83,12 @@ def fristEnde5 (beginn : Tag) : List Tag → Tag
     oder die gehemmt sind (Abs 2), höchstens aber der Tag zehn Jahre nach Beendigung der Rechtsverletzung. -/
 def verjaehrungsEnde (ende : Tag) (unterbrechungen : List Tag) (nichtEingerechnetTage : Nat) : Tag :=
   min (fristEnde5 ende unterbrechungen + nichtEingerechnetTage) (plusJahre (Datum.ofTag ende) 10).toTag
+
+/-- Gegenlesart zu § 33 Abs 1 letzter Satz: Die Dauer eines Gerichtsverfahrens (`gerichtTage`) schiebt auch die absolute Zehnjahresgrenze hinaus (so die Materialien zum Ministerialentwurf 230/ME XXV. GP
+    und Art 25 Abs 5 der Verordnung (EG) Nr. 1/2003; **Lesart**, keine Entscheidung); die Hemmung nach Abs 2 (`hemmungTage`) verlängert nur die Fünfjahresfrist und bleibt an „jedenfalls zehn Jahre“ gebunden
+    (ohne die Gerichtsdauer). -/
+def verjaehrungsEndeGerichtLesart (ende : Tag) (unterbrechungen : List Tag) (gerichtTage hemmungTage : Nat) : Tag :=
+  min (fristEnde5 ende unterbrechungen + gerichtTage + hemmungTage) ((plusJahre (Datum.ofTag ende) 10).toTag + gerichtTage)
 
 /-- Das Ergebnis der Prüfung der Verjährung. -/
 inductive Antrag where
@@ -121,5 +136,23 @@ theorem hemmung_beispiele :
     verjaehrungsEnde (tagNr 2020 3 1) [] 400 = tagNr 2026 4 5 ∧
     verjaehrungsEnde (tagNr 2020 3 1) [] 3000 = tagNr 2030 3 1 := by
   decide
+
+/-- Beide Lesarten zur Gerichtsdauer (Ende der Rechtsverletzung 1. März 2020, keine Hemmung nach Abs 2): Bei 3 000 Tagen Gerichtsverfahren endet die Frist nach der Lesart des Moduls (`min`) am 1. März 2030; nach der
+    Gegenlesart liegt die Zehnjahresgrenze um die Gerichtsdauer später, die Frist endet dann am 18. Mai 2033 (1. März 2025 plus 3 000 Tage). Bei 400 Tagen kommen beide auf den 5. April 2026. -/
+theorem gerichtslesarten_beispiel :
+    verjaehrungsEnde (tagNr 2020 3 1) [] 3000 = tagNr 2030 3 1 ∧
+    verjaehrungsEndeGerichtLesart (tagNr 2020 3 1) [] 3000 0 = tagNr 2025 3 1 + 3000 ∧
+    verjaehrungsEnde (tagNr 2020 3 1) [] 400 = tagNr 2026 4 5 ∧
+    verjaehrungsEndeGerichtLesart (tagNr 2020 3 1) [] 400 0 = tagNr 2026 4 5 := by
+  decide
+
+/-- Die Gegenlesart liegt nie vor der Lesart des Moduls (ohne Hemmung nach Abs 2): Wer die Gerichtsdauer auch hinter die Zehnjahresgrenze schiebt, kommt auf ein Ende, das nicht früher liegt. -/
+theorem gerichtslesart_nie_frueher (ende : Tag) (us : List Tag) (n : Nat) :
+    verjaehrungsEnde ende us n ≤ verjaehrungsEndeGerichtLesart ende us n 0 := by
+  unfold verjaehrungsEnde verjaehrungsEndeGerichtLesart
+  have h1 := Nat.min_le_left (fristEnde5 ende us + n) (plusJahre (Datum.ofTag ende) 10).toTag
+  have h2 := Nat.min_le_right (fristEnde5 ende us + n) (plusJahre (Datum.ofTag ende) 10).toTag
+  apply Nat.le_min.2
+  constructor <;> omega
 
 end AustrianLawLean.KartG.Verjaehrung

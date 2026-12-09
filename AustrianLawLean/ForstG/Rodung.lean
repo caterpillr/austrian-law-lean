@@ -34,6 +34,12 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §17" --gericht Vwgh --text` (847 Tref
   Interessenabwägung sei nicht dem Gesetz entsprechend vorgenommen worden, weshalb diese Fläche ihre Waldeigenschaft in gesetzwidriger Weise verloren habe“. Das betrifft die Parteistellung, nicht die Rechenregel; es zeigt, dass die Abwägung nach Abs 3 gerichtlich überprüfbar ist.
 * **Ebenda, Rechtssatz L03:** „Waldnachbarn der von der Rodungsbewilligung umfassten Grundstücke kommt nur eine eingeschränkte Parteistellung zu, die die Geltendmachung von Einwendungen hinsichtlich der Abwägung des öffentlichen Interesses an der
   Walderhaltung mit jenem an einer anderen Verwendung der zur Rodung beantragten Fläche nicht beinhaltet.“ Nicht modelliert (Verfahren).
+* **Ebenda, Rechtssätze L04 und L06:** „Der Eigentümer der zur Rodung beantragten Grundfläche kann durch einen
+  Rodungsbewilligungsbescheid in seinem Recht verletzt werden, dass die beantragte Rodungsbewilligung nicht
+  gesetzwidrig erteilt werde“, und: Beruht die Bewilligung „auf einer dem Forstgesetz widersprechenden, weil auf
+  einer unzutreffenden Grundlage beruhenden Interessenabwägung“, ist der Eigentümer in seinen Rechten verletzt (wie
+  L05, Parteistellung, nicht modelliert). L01 (Bezugnahme im Spruch auf Pläne und Schriftstücke, § 59 AVG) und
+  L03 betreffen Bescheidform und Verfahren, nicht die Voraussetzungen der Rodung.
 
 ## Modellannahmen
 

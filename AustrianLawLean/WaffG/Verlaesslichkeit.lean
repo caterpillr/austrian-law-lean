@@ -75,6 +75,13 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   wenn die Zugriffsmöglichkeit nur relativ kurze Zeit bestand, und es sei weder entscheidend, ob ein
   Zugriff tatsächlich erfolgte, noch ob die Waffe geladen war. Im Modell ein Fall von `prognoseGut :=
   false` (Abs 1 Z 2).
+* **VwGH Ra 2026/03/0050** (9. November 2026, ECLI:AT:VWGH:2026:RA2026030050.L01 und .L02, § 8 Abs 1 Z 2, § 16b),
+  L01: „abhängig von objektiven Momenten zu prüfen, ob die im Einzelfall gewählte Verwahrungsart als sorgfältig
+  bezeichnet werden kann“; L02 (Stammrechtssatz Ra 2014/03/0038): Aus § 8 Abs 1 Z 2 WaffG 1996 und der 2. WaffV
+  1998 lasse sich „grundsätzlich kein generelles Erfordernis dafür ableiten“, bei einer allein bewohnten Wohnung
+  neben dem Versperren „die Waffe noch durch ein zusätzliches ein- bzw aufbruchsicheres Behältnis zu sichern“.
+  Das Modell nimmt die Sorgfalt der Verwahrung als Eingabe (`prognoseGut`); die Rechtssätze bestätigen, dass
+  sie nach objektiven Umständen beurteilt wird, und sind nicht weiter modelliert.
 
 * **VwGH 2000/20/0396** (19. 2. 2004, Waffenpass, ECLI:AT:VWGH:2004:2000200396.X01 bis .X03): Der
   Beschwerdeführer „wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1

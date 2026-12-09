@@ -57,6 +57,15 @@ Abfrage: `ris.py judikatur "WaffG §12" --gericht Vwgh` (die ersten zehn Treffer
 * **VwGH Ro 2026/03/0016** (ECLI:AT:VWGH:2026:RO2026030016.J01): Ein Waffenverbot nach § 12 Abs 1 ist
   „aufgrund des gesetzlichen Ausschlusses der aufschiebenden Wirkung einer Beschwerde nach § 12 Abs. 3
   WaffG ungeachtet einer noch fehlenden Rechtskraft sofort zu vollziehen“.
+* **VwGH Ra 2026/03/0044** (27. Oktober 2026, ECLI:AT:VWGH:2026:RA2026030044.L02 und .L03, § 12 Abs 3 und 4),
+  L02: „Ebenfalls mit diesem Zeitpunkt [der Rechtskraft des Waffenverbots] gelten die in § 12 Abs 2 Z 2 WaffG
+  1996 angeführten Urkunden, also iW Waffenpass und Waffenbesitzkarte, entzogen.“ Und: „in diesem Zeitpunkt
+  (Rechtskraft des Waffenverbots) [läuft] die in § 12 Abs 4 letzter Satz WaffG 1996 normierte Frist für die
+  Antragstellung auf Entschädigung“; L03: Es könne nicht gesagt werden, „dass die in § 12 Abs 4 WaffG 1996
+  normierte Jahresfrist für die Einbringung eines Entschädigungsantrages angesichts der verfassungsrechtlichen
+  Eigentumsgarantie in Art 5 StGG und Art 1 des ersten Zusatzprotokolls zur MRK zu kurz bemessen wäre“. Das
+  bestätigt das Modell: Der Entschädigungsantrag ist ab Rechtskraft binnen einem Jahr zu stellen
+  (`entschaedigung_ein_jahr`), der Verfall tritt mit der Rechtskraft ein.
 
 ## Befunde
 

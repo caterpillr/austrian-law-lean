@@ -128,6 +128,7 @@ wurde, ist Eingabe (`preisgesetzVerordnung`); die Verordnungen der Monate gelten
 
 ## Nicht modelliert
 
+* Die Befristung der Grundlage: § 20 Abs 1 Preisgesetz 1992 (`NOR40276770`): „§ 5aa in der Fassung des Bundesgesetzes BGBl. I Nr. 13/2026 tritt am der Kundmachung folgenden Tag in Kraft und mit 30. Dezember 2026 außer Kraft.“ Das RIS zeigt § 5aa bis 30. Dezember 2026 (`NOR40276771`). § 64 MinStG und die Verordnung für Dezember laufen dagegen bis Ablauf des 31. Dezember 2026 (§ 63 Abs 11 MinStG, § 3 der Verordnung). Das Modell setzt für den 31. Dezember 2026 den Satz der Verordnung (467 und 382 Euro, Eingabe `preisgesetzVerordnung`): § 64 Abs 1 verlangt, dass die Bundesregierung die Verordnung „erlassen hat“, und § 3 der Verordnung hält sie „weiterhin“ für Steuerschuld vor dem 1. Jänner 2027 anwendbar. Ob die Verordnung am 31. Dezember 2026 ohne die Ermächtigung des § 5aa gilt, ist nicht entschieden (Lesart, keine Rechtsprechung).
 * Die Zuordnung zu den Unterpositionen der Kombinierten Nomenklatur (Z 1 bis 8 hängen daran): Das Modell nimmt die Ware
   (`Ware`) als gegeben. Z 2 (Benzin der Unterpositionen 2710 12 51 und 59) steht als eigene Ware ohne Deutung; die Z 9 (andere
   Mineralöle: derselbe Satz wie die am nächsten stehenden) ist nicht modelliert, weil „am nächsten stehen“ eine Wertung ist.

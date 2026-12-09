@@ -139,6 +139,11 @@ Die Ausnahme hängt an drei Parametern: politisch, aktueller Anlass (95/02/0291)
 vornherein nur in einem ganz geringfügigen Maß“ (`geringfuegig`); wo die Grenze verläuft, sagt keine
 Entscheidung allgemein.
 
+Rechtssätze zu § 99 Abs 1 lit b StVO (Ra 2026/02/0231, 10. November 2026, ECLI:AT:VWGH:2026:RA2026020231.L01 bis
+.L07, Verweigerung der Atemluftuntersuchung nach § 5 Abs 2 Z 1) betreffen nicht die Bewilligungspflicht nach den
+§§ 82 und 86, die dieses Modul abbildet; die Verweigerung der Untersuchung ist nicht modelliert (siehe
+`StVO/Alkohol.lean`, „Nicht modelliert“).
+
 ## Befunde
 
 * **Eine einzelne Person mit Flugblättern ist keine Versammlung, braucht aber unter Umständen eine

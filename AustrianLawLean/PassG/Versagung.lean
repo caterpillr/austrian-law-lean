@@ -86,6 +86,17 @@ Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
   er beantragt, zur Festlegung seiner Identität nicht zweifelsfrei zu erbringen, ist ihm die
   Ausstellung des Reisepasses mit den beantragten Eintragungen gemäß § 14 Abs. 1 Z 1 PassG zu
   versagen“ (dort für akademische Grade).
+* **VwGH Ra 2026/01/0124** (5. November 2026, ECLI:AT:VWGH:2026:RA2026010124.L08, § 10a Abs 1 und § 15
+  Abs 3), im Wortlaut: „Dieselben Erwägungen gelten für die in § 15 Abs. 3 PassG 1992 geregelte
+  (bescheidmäßig auszusprechende) Entziehung eines nicht zur Entwertung vorgelegten Reisepasses, dessen
+  Gültigkeit nicht länger als fünf Jahre abgelaufen ist. Demnach unterliegen lediglich Reisepässe,
+  deren Gültigkeitsdauer länger als fünf Jahre abgelaufen ist, nicht der Entziehung.“ Und
+  (ECLI:AT:VWGH:2026:RA2026010124.L09): „Länger als fünf Jahre abgelaufene Reisepässe stellen keine
+  gültigen Reisedokumente mehr dar und sind nicht mehr zur Entwertung vorzulegen, zu entziehen oder
+  deren Wiedererlangung nach Verlust zu melden“. **Modelländerung:** Der Entziehungsgrund des Abs 3
+  (`Entziehungsfakten.nichtZurEntwertungVorgelegt`) gilt nur noch bis zum fünften Jahrestag des Ablaufs, wie Abs 1
+  (Theorem `abs3_nach_fuenf_jahren_nicht_mehr`); vorher entzog das Modell auch länger abgelaufene
+  Pässe. Die Vorlagepflicht (§ 10a Abs 1) war schon so modelliert.
 * **Modellannahme:** Den Rechtssätzen entnimmt das Modell nur, dass die Gründe Z 3 bis 5 eine
   tragfähige Prognose aus konkreten Tatsachen brauchen (Parameter `prognoseTragfaehig`). Dass das
   auch für Inländer gilt, folgt aus dem Wortlaut „Tatsachen die Annahme rechtfertigen“, die
@@ -296,7 +307,7 @@ def entziehungReisepass (d : Dokument) (f : Entziehungsfakten) (stichtag : Datum
   (f.nachtraeglicherVersagungsgrund && hoechstensFuenfJahreAbgelaufen d stichtag)
   || f.identitaetNichtMehr || f.eintragungUnrichtig || f.lichtbildMangelhaft || f.unbrauchbar
   || ((d.art == Art.dienstpass || d.art == Art.diplomatenpass) && f.ausstellungsvoraussetzungWeggefallen)
-  || f.nichtZurEntwertungVorgelegt
+  || (f.nichtZurEntwertungVorgelegt && hoechstensFuenfJahreAbgelaufen d stichtag)
 
 /-- § 15 mit § 19 Abs 2: Für Personalausweise gelten die Regeln der Reisepässe, aber
     „Entziehungsverfahren auf gültige Personalausweise beschränkt sind“. -/
@@ -331,6 +342,18 @@ theorem abs1_nach_fuenf_jahren_nicht_mehr :
     entziehungsgrund d nur1 ⟨2025, 3, 1⟩ = true ∧
     entziehungsgrund d nur1 ⟨2025, 3, 2⟩ = false ∧
     entziehungsgrund d { unbrauchbar := true } ⟨2025, 3, 2⟩ = true := by
+  decide
+
+/-- Befund (VwGH Ra 2026/01/0124, L08): Auch die Entziehung nach Abs 3 geht nur bis zum fünften Jahrestag
+    des Ablaufs; ein nicht vorgelegter Reisepass, der länger als fünf Jahre abgelaufen ist, wird nicht
+    entzogen. Beispiel: Ablauf 1. 3. 2020; am 1. 3. 2025 noch Abs 3, am 2. 3. 2025 nicht mehr; ein
+    noch gültiger, nicht vorgelegter Pass wird entzogen. -/
+theorem abs3_nach_fuenf_jahren_nicht_mehr :
+    let d : Dokument := { art := .gewoehnlicherReisepass, ablauf := ⟨2020, 3, 1⟩ }
+    let nur3 : Entziehungsfakten := { nichtZurEntwertungVorgelegt := true }
+    entziehungsgrund d nur3 ⟨2025, 3, 1⟩ = true ∧
+    entziehungsgrund d nur3 ⟨2025, 3, 2⟩ = false ∧
+    entziehungsgrund { d with ablauf := ⟨2030, 3, 1⟩ } nur3 ⟨2026, 12, 5⟩ = true := by
   decide
 
 /-- Beispiel: Ein abgelaufener Personalausweis wird nicht mehr entzogen, ein gültiger schon. -/

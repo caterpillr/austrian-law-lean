@@ -59,6 +59,11 @@ Abfrage `ris.py judikatur "BVergG 2018 §46" --gericht Vwgh` (2 Treffer). Nur wa
   betrifft die Fassung vor 1. März 2026 (er zitiert § 47 Abs 8 alt); die aufgezählten Vorschriften in
   § 46 Abs 1 und § 47 Abs 1 nennen seit der Neufassung auch § 26 und § 27 (Anwendung des Rechtssatzes
   auf die geltende Fassung ist daher **nicht** gedeckt). Im Modell nicht abgebildet.
+* **Ra 2023/04/0060 (VwGH, 6.11.2026, Rechtssatz 2, ECLI:AT:VWGH:2026:RA2023040060.L02):** „Eine Direktvergabe kann ein
+  "Vergabeverfahren ohne vorherige Bekanntmachung" sein und deren Rechtswidrigkeit im Rahmen eines Feststellungsbegehren
+  nach § 28 Abs. 1 Z 2 WVRG 2020 geltend gemacht werden.“ Die Überschreitung der Schwelle des § 151 Abs. 6 allein
+  erfülle diesen Tatbestand nicht, wenn der Auftraggeber ein Verfahren ohne vorherige Bekanntmachung hätte
+  durchführen dürfen. Rechtsschutz, im Modell nicht abgebildet.
 
 ## Befunde
 

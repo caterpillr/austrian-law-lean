@@ -242,6 +242,8 @@ im Modell die Summe aus Erhaltung und Betrieb sowie Verzinsung und Tilgung (`jah
 
 ## Nicht modelliert
 
+* Die Befristung des FAG 2024: § 33 Abs 1 Z 1 FAG 2024 (`NOR40258562`): „Es treten außer Kraft: 1. dieses Bundesgesetz mit Ausnahme des Abs. 2 dieses Paragrafen und des § 32 Abs. 2 mit Ablauf des 31. Dezember 2028;“. Die zitierten §§ 9, 10, 15, 16 und 17 gelten
+  bis dahin (RIS: Fassung bis 31. Dezember 2028); danach hängt die Ertragshoheit am Nachfolgegesetz (Abs 2: bis zu einer gesetzlichen Neuregelung werden die zuletzt geltenden Bestimmungen vorläufig weiter angewandt). Das Modell hat dafür keinen Stichtag.
 * Die Unterformen Z 2 lit c, Z 4 lit a bis c des § 6 Abs 1 F-VG (Abgaben von demselben Besteuerungsgegenstand,
   gemeinschaftliche Landesabgaben, Zuschläge der Gemeinden zu Landesabgaben); § 7 Abs 3 und 4 F-VG (Bundesvorbehalt,
   Vorbehalt der Regelung zur Verhinderung von Doppelbesteuerung), § 8 Abs 2 (Land behält, teilt oder überlässt) und

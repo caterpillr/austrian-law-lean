@@ -39,6 +39,13 @@ Abgefragt: `ris.py judikatur "EStG 1988 §4 Abs3" --gericht Vwgh` (127 Treffer, 
 * **VwGH Ra 2024/15/0013** (Rechtssatz, 29. Jänner 2025, Stammrechtssatz): „Betriebseinnahme aber ist
   ein solcher Geldeingang, der dem Steuerpflichtigen im Rahmen seines Betriebes zufließt und durch
   den Betrieb (eine betriebliche Leistung) veranlaßt ist“. Das Modell nimmt die Einnahmen als gegeben.
+* **VwGH Ro 2026/15/0016** (Rechtssätze, 11. November 2026, ECLI:AT:VWGH:2026:RO2026150016.J01 bis .J04 und .J08;
+  Norm § 4 Abs 2 und 2 Z 2, Körperschaftsteuer-Gruppe): J02: „Kann ein Fehler nur auf Grund der bereits
+  eingetretenen Verjährung nicht mehr steuerwirksam berichtigt werden, so kann gemäß § 4 Abs. 2 Z 2 EStG
+  1988 zur Erreichung des richtigen Totalgewinnes von Amts wegen oder auf Antrag eine Fehlerberichtigung
+  durch Ansatz von Zu- oder Abschlägen vorgenommen werden.“ Das betrifft die Bilanzberichtigung nach § 4
+  Abs 2 (Steuerbilanz, Fehlerjahr, Zu- und Abschläge), nicht die Einnahmen-Ausgaben-Rechnung nach Abs 3;
+  das Modell hat dafür keinen Baustein (siehe „Nicht modelliert“).
 
 ## Befunde
 
@@ -57,7 +64,8 @@ Abgefragt: `ris.py judikatur "EStG 1988 §4 Abs3" --gericht Vwgh` (127 Treffer, 
 
 ## Nicht modelliert
 
-* Die Gewinnermittlung im Einzelnen (§ 19 Zufluss und Abfluss, Absetzung für Abnutzung, Anlagenkartei
+* Die Bilanzberichtigung nach § 4 Abs 2 (Fehlerjahr, Zu- und Abschläge bei Verjährung, Gruppenfeststellung) und
+  die Gewinnermittlung im Einzelnen (§ 19 Zufluss und Abfluss, Absetzung für Abnutzung, Anlagenkartei
   § 7 Abs 3, Wareneingangsbuch), Betriebsausgaben-Verbote (§ 20) und Sonderfälle in § 4 Abs 3 (Grundstücke,
   Edelmetalle, Abs 3a).
 * Der investitionsbedingte Gewinnfreibetrag über 33 000 Euro (§ 10 Abs 1 Z 4 ff) und die Beträge über 33 000

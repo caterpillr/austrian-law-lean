@@ -13,7 +13,7 @@ Drohnenvorschriften wurden keine Entscheidungen mit durchgerechneten Beträgen g
 ## Sachverhalt
 
 Lena hält privat eine Drohne mit 1 800 Gramm höchstzulässiger Startmasse (Kamera an Bord). Sie hat sich am 15. März 2025 als Betreiberin registrieren lassen (sie war damals 31 Jahre alt, die Polizzennummer
-hat sie angegeben) und eine Haftpflichtversicherung über 500 000 Sonderziehungsrechte abgeschlossen. Am Samstag, dem 10. Oktober 2026, fliegt sie in 60 Metern Höhe innerhalb der Kontrollzone eines Flughafens; die
+hat sie angegeben) und eine Haftpflichtversicherung über 750 000 Sonderziehungsrechte abgeschlossen. Am Samstag, dem 10. Oktober 2026, fliegt sie in 60 Metern Höhe innerhalb der Kontrollzone eines Flughafens; die
 Zustimmung der Flugverkehrskontrollstelle hat sie nicht eingeholt. Die Drohne stürzt ab, verletzt einen Fußgänger und beschädigt ein geparktes Auto. Der Fußgänger hat die Absperrung eines Fotografen ignoriert
 (Mitverschulden ein Viertel). Der Personenschaden beträgt 3 000 000 Cent (30 000 Euro), der Sachschaden 840 000 Cent (8 400 Euro). Ein Euro-Kurs für das Sonderziehungsrecht steht nicht im Gesetz: Der Fall nimmt
 125 000 Cent je 1 000 Sonderziehungsrechte an. Der Fußgänger erfährt am Dienstag, dem 13. Oktober 2026, von Schaden und Halterin. Die Behörde fordert Lena am 2. November 2026 zur Rechtfertigung auf und erlässt am
@@ -24,12 +24,12 @@ Zustimmung der Flugverkehrskontrollstelle hat sie nicht eingeholt. Die Drohne st
 * **Zustimmung (`lena_zustimmung`):** Bei 1 800 Gramm greift die Ausnahme für Drohnen unter 250 Gramm nicht; im Flug in der Kontrollzone braucht Lena die Zustimmung der Flugverkehrskontrollstelle (§ 18 Abs 6 Luftverkehrsregeln 2014).
   Hat sie sie nicht, fehlt eine Erlaubnis. Wäre sie in einem schon vor der Kontrollzone bestehenden, ausgewiesenen und genehmigten Modellflugplatz geflogen (Z 2), wäre die Zustimmung entbehrlich gewesen.
 * **Registrierung und Versicherung (`lena_registrierung`):** Die Registrierung vom 15. März 2025 gilt bis 15. März 2028 (§ 24j Abs 5), der Flug liegt in der Frist. Der Betrieb ist versicherungspflichtig, die Mindestsumme ist der
-  Höchstbetrag von 500 000 SZR (§ 164 Abs 1 mit § 151 Abs 2), Lenas Versicherung reicht, wenn die Drohne als Luftfahrtgerät unter 20 kg gilt (so rechnet das Modell); gälte sie als Luftfahrzeug, wären es
-  750 000 SZR (§ 151 Abs 1) und die Versicherung wäre zu niedrig; das Gesetz sagt nicht ausdrücklich, was für Drohnen gilt.
-* **Haftung (`lena_haftung`):** Der Höchstbetrag von 500 000 SZR sind bei 125 000 Cent je 1 000 SZR 62 500 000 Cent. Ersatz für den Fußgänger 2 250 000 Cent (drei Viertel von 3 000 000 Cent, § 161 LFG), für das Auto 840 000 Cent,
+  Höchstbetrag von 750 000 SZR (§ 164 Abs 1 mit § 151 Abs 1): Die Drohne ist ein Luftfahrzeug, weil § 22 Abs 1 Z 2 LFG unbemannte Luftfahrzeuge aus dem „Luftfahrtgerät“ ausnimmt; es gilt die Staffel nach der
+  Abflugmasse (unter 500 kg: 750 000 SZR), nicht die 500 000 SZR des Abs 2 für leichtes Luftfahrtgerät (zB Fesselballone). Lenas Versicherung über 750 000 SZR reicht gerade; eine Versicherung über nur 500 000 SZR wäre zu niedrig.
+* **Haftung (`lena_haftung`):** Der Höchstbetrag von 750 000 SZR sind bei 125 000 Cent je 1 000 SZR 93 750 000 Cent. Ersatz für den Fußgänger 2 250 000 Cent (drei Viertel von 3 000 000 Cent, § 161 LFG), für das Auto 840 000 Cent,
   alles unter dem Höchstbetrag. Der Versicherer haftet für die Summe, ein Rest bei Lena bleibt nicht.
-* **Höchstbetrag trifft (`lena_haftung_hoechstbetrag`):** Hätte der Fußgänger einen Ersatzanspruch von 80 000 000 Cent (nach Abzug seines Mitverschuldens; § 161 sagt nicht, ob das Mitverschulden vor oder nach dem Höchstbetrag abgezogen wird, das Modell zieht es vorher ab: das wäre ein Schaden von rund 106,7 Millionen Cent), würde der Höchstbetrag die Summe der Ersätze auf 62 500 000 Cent begrenzen; die Personenschäden nützen den vom
-  Sachschaden frei gelassenen Teil des Drittels (61 660 000 Cent), die Sachschäden 840 000 Cent (§ 151 Abs 3).
+* **Höchstbetrag trifft (`lena_haftung_hoechstbetrag`):** Hätte der Fußgänger einen Ersatzanspruch von 100 000 000 Cent (nach Abzug seines Mitverschuldens; § 161 sagt nicht, ob das Mitverschulden vor oder nach dem Höchstbetrag abgezogen wird, das Modell zieht es vorher ab: das wäre ein Schaden von rund 133,3 Millionen Cent), würde der Höchstbetrag die Summe der Ersätze auf 93 750 000 Cent begrenzen; die Personenschäden nützen den vom
+  Sachschaden frei gelassenen Teil des Drittels (92 910 000 Cent), die Sachschäden 840 000 Cent (§ 151 Abs 3).
 * **Anzeige (`lena_anzeige`):** Kenntnis am 13. Oktober 2026 (Dienstag), Frist drei Monate bis Mittwoch, 13. Jänner 2027 (§ 155). Anzeige am 13. Jänner ist rechtzeitig, am 14. Jänner wäre der Anspruch nach dem LFG verloren,
   es sei denn, die Anzeige unterblieb aus einem Grund, den der Fußgänger nicht zu vertreten hat.
 * **Strafe (`lena_strafe`):** Geldstrafe bis 22 000 Euro, ohne Mindeststrafe, ohne Freiheitsstrafe (keine erschwerenden Umstände); 1 500 Euro liegen im Rahmen, 25 000 nicht (§ 169 Abs 1). Die Drohne gehört Lena und ist Gegenstand
@@ -58,8 +58,8 @@ namespace AustrianLawLean.Faelle.Drohnen
 
 open AustrianLawLean.AVG.Fristen (tagNr kalender2026)
 
-/-- Lenas Drohne: Luftfahrtgerät, 1 800 Gramm höchstzulässige Abflugmasse und Gewicht. -/
-def lenasDrohne : LFG.Haftung.Geraet := ⟨.luftfahrtgeraet, 1800, 1800⟩
+/-- Lenas Drohne: unbemanntes Luftfahrzeug (kein Luftfahrtgerät, § 22 Abs 1 Z 2 LFG), 1 800 Gramm höchstzulässige Abflugmasse und Gewicht. -/
+def lenasDrohne : LFG.Haftung.Geraet := ⟨.luftfahrzeug, 1800, 1800⟩
 
 /-- Der angenommene Kurs: 125 000 Cent je 1 000 SZR (erfunden). -/
 def kurs : LFG.Haftung.Kurs := ⟨125000⟩
@@ -78,32 +78,32 @@ theorem lena_zustimmung :
   decide
 
 /-- **Frage:** War Lena am Flugtag noch registriert, ist sie versicherungspflichtig und reicht ihre Versicherung? **Antwort:** Ja, die Registrierung vom 15. März 2025 gilt bis 15. März 2028 (der Flug liegt davor), der Betrieb
-    ist versicherungspflichtig (Registrierung nötig) und die Mindestsumme, 500 000 SZR, deckt den Höchstbetrag für ein Luftfahrtgerät unter 20 kg; Lenas Versicherung lautet auf genau diese Summe. -/
+    ist versicherungspflichtig (Registrierung nötig) und die Mindestsumme, 750 000 SZR, deckt den Höchstbetrag für ein Luftfahrzeug unter 500 kg (Staffel des § 151 Abs 1; eine Drohne ist kein Luftfahrtgerät); Lenas Versicherung lautet auf genau diese Summe. -/
 theorem lena_registrierung :
     LFG.Registrierung.registrierungEnde ⟨2025, 3, 15⟩ = ⟨2028, 3, 15⟩ ∧
     LFG.Registrierung.registrierungGueltig ⟨2025, 3, 15⟩ ⟨2026, 10, 10⟩ = true ∧
     LFG.Registrierung.voraussetzung 31 true = .erfuellt ∧
     LFG.Versicherung.versicherungspflicht (.unionsrechtlich .speziell true) = true ∧
-    LFG.Versicherung.mindestsumme .sonstiger lenasDrohne = .mindestens 500000 ∧
-    LFG.Haftung.hoechstbetragSZR lenasDrohne = 500000 := by
+    LFG.Versicherung.mindestsumme .sonstiger lenasDrohne = .mindestens 750000 ∧
+    LFG.Haftung.hoechstbetragSZR lenasDrohne = 750000 := by
   decide
 
-/-- **Frage:** Wie viel ersetzt Lena (oder ihre Versicherung) dem Fußgänger und dem Autohalter, und bleibt etwas bei ihr hängen? **Antwort:** Der Höchstbetrag sind 62 500 000 Cent. Der Fußgänger bekommt wegen des
+/-- **Frage:** Wie viel ersetzt Lena (oder ihre Versicherung) dem Fußgänger und dem Autohalter, und bleibt etwas bei ihr hängen? **Antwort:** Der Höchstbetrag sind 93 750 000 Cent. Der Fußgänger bekommt wegen des
     Mitverschuldens von einem Viertel 2 250 000 Cent, der Autohalter 840 000 Cent, zusammen 3 090 000 Cent, weit unter dem Höchstbetrag. Der Versicherer zahlt alles, bei Lena bleibt nichts. -/
 theorem lena_haftung :
-    LFG.Haftung.inCent kurs (LFG.Haftung.hoechstbetragSZR lenasDrohne) = 62500000 ∧
+    LFG.Haftung.inCent kurs (LFG.Haftung.hoechstbetragSZR lenasDrohne) = 93750000 ∧
     LFG.Haftung.ersatzMitMitverschulden 3000000 (some (1, 4)) = 2250000 ∧
-    LFG.Haftung.verteilung 62500000 2250000 840000 = (2250000, 840000) ∧
+    LFG.Haftung.verteilung 93750000 2250000 840000 = (2250000, 840000) ∧
     LFG.Versicherung.versichererHaftet (2250000 + 840000)
-      (LFG.Haftung.inCent kurs 500000) = 3090000 ∧
-    LFG.Versicherung.restHalter (2250000 + 840000) (LFG.Haftung.inCent kurs 500000) = 0 := by
+      (LFG.Haftung.inCent kurs 750000) = 3090000 ∧
+    LFG.Versicherung.restHalter (2250000 + 840000) (LFG.Haftung.inCent kurs 750000) = 0 := by
   decide
 
-/-- **Frage:** Wäre der Höchstbetrag erreicht, wenn der Ersatzanspruch des Fußgängers nach Abzug des Mitverschuldens 80 000 000 Cent betrüge (Schaden rund 106,7 Millionen Cent)? **Antwort:** Ja, die Summe der Ersätze beträgt nur den Höchstbetrag von 62 500 000 Cent; für die Personenschäden
-    bleiben 61 660 000 Cent (das Drittel für Sachschäden ist nur zu 840 000 Cent ausgeschöpft), für die Sachschäden 840 000 Cent (§ 151 Abs 3 LFG). -/
+/-- **Frage:** Wäre der Höchstbetrag erreicht, wenn der Ersatzanspruch des Fußgängers nach Abzug des Mitverschuldens 100 000 000 Cent betrüge (Schaden rund 133,3 Millionen Cent)? **Antwort:** Ja, die Summe der Ersätze beträgt nur den Höchstbetrag von 93 750 000 Cent; für die Personenschäden
+    bleiben 92 910 000 Cent (das Drittel für Sachschäden ist nur zu 840 000 Cent ausgeschöpft), für die Sachschäden 840 000 Cent (§ 151 Abs 3 LFG). -/
 theorem lena_haftung_hoechstbetrag :
-    LFG.Haftung.verteilung 62500000 80000000 840000 = (61660000, 840000) ∧
-    (LFG.Haftung.verteilung 62500000 80000000 840000).1 + (LFG.Haftung.verteilung 62500000 80000000 840000).2 = 62500000 := by
+    LFG.Haftung.verteilung 93750000 100000000 840000 = (92910000, 840000) ∧
+    (LFG.Haftung.verteilung 93750000 100000000 840000).1 + (LFG.Haftung.verteilung 93750000 100000000 840000).2 = 93750000 := by
   decide
 
 /-- **Frage:** Bis wann muss der Fußgänger den Unfall Lena anzeigen? **Antwort:** Bis Mittwoch, 13. Jänner 2027 (drei Monate ab Kenntnis am 13. Oktober 2026, § 155 LFG). Eine Anzeige am 14. Jänner wäre zu spät und der

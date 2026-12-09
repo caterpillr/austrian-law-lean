@@ -16,6 +16,7 @@ import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WiEReG.Eigentuemer
+import AustrianLawLean.LandesAbg.Sonderabgaben
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -613,6 +614,26 @@ theorem test_wiereg_viertel_2027 :
     WiEReG.Eigentuemer.mindestensViertel 2501 10000 = true ∧
     WiEReG.Eigentuemer.mehrAlsViertel 2499 10000 = false ∧
     WiEReG.Eigentuemer.mindestensViertel 2499 10000 = false := by
+  decide
+
+-- AP 147b
+/-! ## K-MBAG § 3 Abs 2 Z 3 (Einnahmengrenze der Gewerbsmäßigkeit, ab 1. Jänner 2027)
+
+Bis 31. 12. 2026 (`LKT40010567`): „die jährlichen Einnahmen 5.000 Euro und die jährlichen Betriebsstunden 70 Betriebsstunden übersteigen“.
+Ab 1. 1. 2027 (`LKT40021124`): „die jährlichen Einnahmen 7.000 Euro und die jährlichen Betriebsstunden 70 Betriebsstunden übersteigen“.
+Bis 31. 12. 2026 gilt als Mindestbetrag die Verordnung LGBl. Nr. 93/2024 mit 6.540 Euro.
+-/
+
+/-- Änderungstest AP 147b (K-MBAG § 3 Abs 2 Z 3, `LKT40010567` vs. `LKT40021124`): Einnahmen von 6.800 Euro und 71 Betriebsstunden begründen bis 31. 12. 2026
+    nach dem Gesetzestext (5.000 Euro) und nach der Verordnung (6.540 Euro) eine ausschließlich gewerbsmäßige Verwendung, ab 1. 1. 2027 nicht mehr (7.000 Euro);
+    genau 7.000 Euro und genau 70 Betriebsstunden genügen nie („übersteigen“). -/
+theorem test_motorboot_gewerbe_2027 :
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag true true 6800 71 = true ∧
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 6800 71 = true ∧
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 6800 71 = false ∧
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7000 71 = false ∧
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7001 71 = true ∧
+    LandesAbg.Sonderabgaben.gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7001 70 = false := by
   decide
 
 end AustrianLawLean.Aenderungen

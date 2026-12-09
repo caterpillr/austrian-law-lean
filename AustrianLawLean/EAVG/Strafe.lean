@@ -47,11 +47,16 @@ Strafbestimmungen des EAVG.
   Der Verkäufer oder Bestandgeber bleibt strafbar, gleich was der Makler getan hat.
 * **Ein Makler ist nicht Täter nach Abs 2 (`makler_nicht_taeter_nach_abs_2`):** Abs 2 nennt nur Verkäufer und Bestandgeber
   (Vorlage und Aushändigung sind deren Pflichten).
-* **Die Fassung 2026 lässt die gerichtlich strafbare Handlung als Verdrängungsgrund weg
-  (`gerichtlich_strafbar_nur_alte_fassung`):** Die Stammfassung nahm Taten aus, die den Tatbestand einer gerichtlich strafbaren
-  Handlung erfüllen; die Fassung 2026 nennt nur noch die Tat, die „nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht“ ist. Ob das Verhältnis zu
-  gerichtlich strafbaren Handlungen sich geändert hat oder aus anderen Regeln folgt (Verbot der Doppelbestrafung), sagt das Gesetz nicht;
-  das Modell gibt für die Fassung 2026 deshalb `offenGerichtlichStrafbar` zurück, nicht „strafbar“.
+* **Eine gerichtlich strafbare Tat ist in beiden Fassungen keine Verwaltungsübertretung nach § 9
+  (`gerichtlich_strafbar_beide_fassungen`):** Die Stammfassung nahm Taten aus, die den Tatbestand einer gerichtlich strafbaren
+  Handlung erfüllen; die Fassung 2026 nennt nur noch die Tat, die „nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht“ ist.
+  Das Ergebnis ändert sich dadurch nicht: § 22 Abs 1 VStG (`NOR40147707`, Fassung 9. 12. 2026) lautet „Soweit die Verwaltungsvorschriften nicht
+  anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte
+  fallenden strafbaren Handlung bildet.“ Die Fassung 2026 bestimmt nichts anderes. Die Erläuterungen zur Regierungsvorlage 476 der Beilagen
+  XXVIII. GP (zu Z 5 und 6) sagen es ausdrücklich: „Es ist daher nicht mehr erforderlich, die Subsidiarität einer verwaltungsbehördlichen
+  Strafbarkeit in den Verwaltungsvorschriften eigens anzuordnen. Die entsprechende Wortfolge in § 9 Abs. 1 und 2 kann daher entfallen.“ Das Modell
+  lässt die gerichtlich strafbare Tat deshalb auch in der Fassung 2026 hinter die gerichtliche Strafbarkeit zurücktreten (die Stützung durch die
+  Erläuterungen ist nur eine Bestätigung; der Wortlaut des § 22 Abs 1 VStG trägt das Ergebnis allein; eine Entscheidung zu § 9 EAVG gibt es nicht).
 * **Der Text spricht auch nach der Novelle von „den beiden Werten“:** § 9 Abs 1 Satz 2 stammt aus der Zeit, als § 3 zwei Angaben
   verlangte (Heizwärmebedarf und Gesamtenergieeffizienz-Faktor); seit 1. Juli 2026 sind es Heizwärmebedarf, Endenergiebedarf
   und Gesamtenergieeffizienzklasse. Das Modell nimmt als Entschuldigungsgrund auch dann die Aufforderung, alle nach § 3
@@ -99,7 +104,8 @@ inductive Taeter where
   | immobilienmakler
   deriving DecidableEq, Repr
 
-/-- Ob die Tat nach anderen Vorschriften schwerer bedroht ist (Subsidiaritätsklausel des § 9). -/
+/-- Ob die Tat nach anderen Vorschriften schwerer bedroht oder gerichtlich strafbar ist (Subsidiarität des § 9; für die gerichtlich strafbare Tat
+    in der Fassung 2026 nach § 22 Abs 1 VStG). -/
 inductive Konkurrenz where
   /-- Keine andere Strafbestimmung greift. -/
   | keine
@@ -132,27 +138,23 @@ inductive Strafbarkeit where
   | keinTaeterDerNorm
   /-- Der Verstoß des Maklers ist entschuldigt (Abs 1 Satz 2). -/
   | entschuldigt
-  /-- Die Tat ist nach der Stammfassung wegen einer gerichtlich strafbaren Handlung nicht nach § 9 zu bestrafen. -/
+  /-- Die Tat ist wegen einer gerichtlich strafbaren Handlung nicht nach § 9 zu bestrafen: in der Stammfassung nach deren Wortlaut, in der Fassung 2026
+      nach § 22 Abs 1 VStG. -/
   | zuruecktrittGerichtlichStrafbar
-  /-- Fassung 2026 und gerichtlich strafbare Handlung: Der Wortlaut nennt sie als Verdrängungsgrund nicht mehr; ob § 9 daneben
-      anwendbar bleibt (Doppelbestrafung), sagt das Gesetz nicht. Das Modell entscheidet nicht. -/
-  | offenGerichtlichStrafbar
   /-- Die Tat ist nach anderen Verwaltungsstrafbestimmungen mit strengerer Strafe bedroht: Diese geht vor. -/
   | zuruecktrittStrengereVerwaltungsstrafe
   /-- Verwaltungsübertretung, Geldstrafe bis zum angegebenen Betrag in Cent. -/
   | strafbar (bisCent : Nat)
   deriving DecidableEq, Repr
 
-/-- Strafbarkeit einer Übertretung nach § 9 EAVG (Stammfassung oder Fassung 2026). -/
-def strafbarkeit (f : Fassung) (u : Uebertretung) (t : Taeter) (k : Konkurrenz) (m : Maklerhandeln) : Strafbarkeit :=
+/-- Strafbarkeit einer Übertretung nach § 9 EAVG (Stammfassung oder Fassung 2026). Die gerichtlich strafbare Tat tritt in beiden Fassungen zurück
+    (Stammfassung: Wortlaut; Fassung 2026: § 22 Abs 1 VStG). -/
+def strafbarkeit (_f : Fassung) (u : Uebertretung) (t : Taeter) (k : Konkurrenz) (m : Maklerhandeln) : Strafbarkeit :=
   if t = .immobilienmakler && u ≠ .anzeigeOhneAngaben then .keinTaeterDerNorm
   else if t = .immobilienmakler && maklerEntschuldigt m then .entschuldigt
   else match k with
     | .strengereVerwaltungsstrafe => .zuruecktrittStrengereVerwaltungsstrafe
-    | .gerichtlichStrafbar =>
-      match f with
-      | .alt2012 => .zuruecktrittGerichtlichStrafbar
-      | .neu2026 => .offenGerichtlichStrafbar
+    | .gerichtlichStrafbar => .zuruecktrittGerichtlichStrafbar
     | .keine => .strafbar hoechstgeldstrafeCent
 
 /-- Die Übertretung, die ein Ergebnis der Anzeigeprüfung (`Anzeige.anzeigePruefung`) begründet. -/
@@ -195,13 +197,13 @@ theorem makler_nicht_taeter_nach_abs_2 (f : Fassung) (u : Uebertretung) (hu : u 
     (k : Konkurrenz) (m : Maklerhandeln) : strafbarkeit f u .immobilienmakler k m = .keinTaeterDerNorm := by
   simp [strafbarkeit, hu]
 
-/-- Befund: Nach der Stammfassung tritt § 9 hinter eine gerichtlich strafbare Handlung zurück; nach der Fassung 2026 nennt der
-    Wortlaut das nicht mehr, das Modell sagt dann weder „strafbar“ noch „tritt zurück“ (`offenGerichtlichStrafbar`); bei
-    strengerer Verwaltungsstrafe tritt § 9 in beiden Fassungen zurück. -/
-theorem gerichtlich_strafbar_nur_alte_fassung (u : Uebertretung) :
+/-- Befund: Eine gerichtlich strafbare Tat ist in beiden Fassungen keine Verwaltungsübertretung nach § 9: Nach der Stammfassung steht das im Wortlaut,
+    nach der Fassung 2026 folgt es aus § 22 Abs 1 VStG („Soweit die Verwaltungsvorschriften nicht anderes bestimmen …“; die Fassung 2026
+    bestimmt nichts anderes). Bei strengerer Verwaltungsstrafe tritt § 9 ebenfalls in beiden Fassungen zurück (Wortlaut). -/
+theorem gerichtlich_strafbar_beide_fassungen (u : Uebertretung) :
     strafbarkeit .alt2012 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {}
       = .zuruecktrittGerichtlichStrafbar ∧
-    strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {} = .offenGerichtlichStrafbar ∧
+    strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .gerichtlichStrafbar {} = .zuruecktrittGerichtlichStrafbar ∧
     strafbarkeit .alt2012 u .verkaeuferOderBestandgeber .strengereVerwaltungsstrafe {}
       = .zuruecktrittStrengereVerwaltungsstrafe ∧
     strafbarkeit .neu2026 u .verkaeuferOderBestandgeber .strengereVerwaltungsstrafe {}

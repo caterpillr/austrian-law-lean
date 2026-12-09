@@ -20133,7 +20133,8 @@
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean"
       ],
-      "notiz": "Verordnung seit Ablauf des 30. November 2025 außer Kraft (BGBl. II Nr. 225/2025 § 6 Abs 3); Fassung vom 1. 6. 2025, nur als Vergleich zitiert (Abs 2 und 3)"
+      "notiz": "Verordnung seit Ablauf des 30. November 2025 außer Kraft (BGBl. II Nr. 225/2025 § 6 Abs 3); Fassung vom 1. 6. 2025, nur als Vergleich zitiert (Abs 2 und 3); Abgleich 9. 12. 2026: im RIS nur noch bis 30. 11. 2025 abrufbar, das Modul kennt das",
+      "ausser_kraft": "2025-11-30"
     },
     {
       "kurz": "B-VG",
@@ -20209,7 +20210,8 @@
       "dateien": [
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
-      "notiz": "Z 1 bis 3 im Auszug"
+      "notiz": "Z 1 bis 3 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
     },
     {
       "kurz": "FAG 2024",
@@ -20220,10 +20222,11 @@
       "dateien": [
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
-      "notiz": "Abs 1 Auszug und Abs 2 Satz 2; Fassung bis 31.12.2027, ab 1.1.2028 NOR40279943 (Abgeltungsbetrag nach § 39 Abs 2 lit b FLAG, für das Modul ohne Belang)",
+      "notiz": "Abs 1 Auszug und Abs 2 Satz 2; Fassung bis 31.12.2027, ab 1.1.2028 NOR40279943 (Abgeltungsbetrag nach § 39 Abs 2 lit b FLAG, für das Modul ohne Belang); FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
       "bekannt": [
         "NOR40279943"
-      ]
+      ],
+      "befristet": "2028-12-31"
     },
     {
       "kurz": "FAG 2024",
@@ -20236,7 +20239,8 @@
         "AustrianLawLean/GSpG/Landesabgaben.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
-      "notiz": "Abs 1 und 2 zitiert"
+      "notiz": "Abs 1 und 2 zitiert; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
     },
     {
       "kurz": "FAG 2024",
@@ -20248,7 +20252,8 @@
         "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
-      "notiz": "Abs 1 und 2 im Auszug"
+      "notiz": "Abs 1 und 2 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
     },
     {
       "kurz": "FAG 2024",
@@ -20262,7 +20267,8 @@
         "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
-      "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug"
+      "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
+      "befristet": "2028-12-31"
     },
     {
       "kurz": "BAO",
@@ -20438,10 +20444,11 @@
         "AustrianLawLean/Faelle/Tankfuellung.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "Fassung vom 1.12.2026 bis 31.12.2026; § 64 tritt mit Ablauf des 31.12.2026 außer Kraft (§ 63 Abs 11)",
+      "notiz": "Fassung vom 1.12.2026 bis 31.12.2026; § 64 tritt mit Ablauf des 31.12.2026 außer Kraft (§ 63 Abs 11); Abgleich 9. 12. 2026: Befristung bekannt, Modell hat die Monatssätze bis Dezember 2026 und den Grundsatz ab 1. 1. 2027",
       "historisch": [
         "NOR40280881"
-      ]
+      ],
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "NEHG 2022",
@@ -20646,7 +20653,19 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "Voraussetzung der Verordnungen nach § 64 MinStG"
+      "notiz": "Voraussetzung der Verordnungen nach § 64 MinStG; § 5aa tritt mit 30. 12. 2026 außer Kraft (§ 20 Abs 1), also einen Tag vor § 64 MinStG; im Kopf von MinStG.Steuersaetze als Lesart vermerkt",
+      "befristet": "2026-12-30"
+    },
+    {
+      "kurz": "Preisgesetz 1992",
+      "gesetzesnummer": "10007215",
+      "art": "Art. 2 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR40276770",
+      "dateien": [
+        "AustrianLawLean/MinStG/Steuersaetze.lean"
+      ],
+      "notiz": "Schlussbestimmungen; Abs 1: § 5aa (BGBl. I Nr. 13/2026) tritt mit 30. 12. 2026 außer Kraft, im Kopf als nicht modelliert vermerkt"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung",
@@ -20657,7 +20676,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "April 2026, BGBl. II Nr. 81/2026"
+      "notiz": "April 2026, BGBl. II Nr. 81/2026; Monatsverordnung, im RIS bis 30. 04. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-04-30"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung August 2026",
@@ -20668,7 +20688,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 229/2026"
+      "notiz": "BGBl. II Nr. 229/2026; Monatsverordnung, im RIS bis 31. 08. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-08-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
@@ -20680,7 +20701,8 @@
         "AustrianLawLean/Faelle/Tankfuellung.lean",
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 334/2026"
+      "notiz": "BGBl. II Nr. 334/2026; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Dezember 2026",
@@ -20691,7 +20713,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "Schlussbestimmung: gilt weiter für Steuerschuld vor dem 1.1.2027"
+      "notiz": "Schlussbestimmung: gilt weiter für Steuerschuld vor dem 1.1.2027; Verordnung für Dezember 2026, tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 3), Modell nimmt Dezember 2026 und ab Jänner 2027 den Grundsatz",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Juli 2026",
@@ -20702,7 +20725,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 159/2026"
+      "notiz": "BGBl. II Nr. 159/2026; Monatsverordnung, im RIS bis 31. 07. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-07-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Juni 2026",
@@ -20713,7 +20737,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 129/2026"
+      "notiz": "BGBl. II Nr. 129/2026; Monatsverordnung, im RIS bis 30. 06. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-06-30"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Mai 2026",
@@ -20724,7 +20749,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 110/2026"
+      "notiz": "BGBl. II Nr. 110/2026; Monatsverordnung, im RIS bis 31. 05. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-05-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung November 2026",
@@ -20735,7 +20761,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 316/2026"
+      "notiz": "BGBl. II Nr. 316/2026; Monatsverordnung, im RIS bis 30. 11. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-11-30"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung Oktober 2026",
@@ -20746,7 +20773,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 289/2026"
+      "notiz": "BGBl. II Nr. 289/2026; Monatsverordnung, im RIS bis 31. 10. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-10-31"
     },
     {
       "kurz": "Treibstoffpreisabfederungsverordnung September 2026",
@@ -20757,7 +20785,8 @@
       "dateien": [
         "AustrianLawLean/MinStG/Steuersaetze.lean"
       ],
-      "notiz": "BGBl. II Nr. 262/2026"
+      "notiz": "BGBl. II Nr. 262/2026; Monatsverordnung, im RIS bis 30. 09. 2026 abgerufen (Abgleich 9. 12. 2026); Modell nimmt den Monat nach der Steuerschuld (abfederung)",
+      "ausser_kraft": "2026-09-30"
     },
     {
       "kurz": "UStG 1994",
@@ -20862,7 +20891,8 @@
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
-      "notiz": "Voraussetzungen des Zuschusses (Profile H0, HA, HF, natürliche Person)"
+      "notiz": "Voraussetzungen des Zuschusses (Profile H0, HA, HF, natürliche Person); Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "ausser_kraft": "2025-12-31"
     },
     {
       "kurz": "SKZG",
@@ -20873,7 +20903,8 @@
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
-      "notiz": "Haushaltsprofile"
+      "notiz": "Haushaltsprofile; Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "ausser_kraft": "2025-12-31"
     },
     {
       "kurz": "SKZG",
@@ -20884,8 +20915,9 @@
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean"
       ],
-      "notiz": "Außerkrafttreten mit Ablauf 31.12.2025; Verweis in § 7 Abs 11 ElAbgG bleibt statisch gelesen",
-      "befristet": "2025-12-31"
+      "notiz": "Außerkrafttreten mit Ablauf 31.12.2025; Verweis in § 7 Abs 11 ElAbgG bleibt statisch gelesen; Abgleich 9. 12. 2026: ganzes SKZG mit Ablauf des 31. 12. 2025 außer Kraft, Modul kennt es (Fassung vom 1. 12. 2025)",
+      "befristet": "2025-12-31",
+      "ausser_kraft": "2025-12-31"
     },
     {
       "kurz": "ErdgasAbgG",
@@ -21111,7 +21143,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Beitragspflichtige Unternehmen (Erzeuger über 1 MW)"
+      "notiz": "Beitragspflichtige Unternehmen (Erzeuger über 1 MW); EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21122,7 +21155,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Bemessung: Überschusserlöse"
+      "notiz": "Bemessung: Überschusserlöse; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21133,7 +21167,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Absetzbetrag, Obergrenze"
+      "notiz": "Absetzbetrag, Obergrenze; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21144,7 +21179,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Beitragssatz, Zeiträume (EZ 3 bis 7, 95 Prozent)"
+      "notiz": "Beitragssatz, Zeiträume (EZ 3 bis 7, 95 Prozent); EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21155,7 +21191,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Abzugsfähigkeit als Betriebsausgabe"
+      "notiz": "Abzugsfähigkeit als Betriebsausgabe; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21166,7 +21203,8 @@
       "dateien": [
         "AustrianLawLean/EKBSG/Beitrag.lean"
       ],
-      "notiz": "Verfahren, Erklärung"
+      "notiz": "Verfahren, Erklärung; EKBSG tritt mit Ablauf des 31. 3. 2030 außer Kraft (§ 12), Modul kennt es",
+      "befristet": "2030-03-31"
     },
     {
       "kurz": "EKBSG",
@@ -21189,7 +21227,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Beitragspflichtige Unternehmen (fossile Energieträger)"
+      "notiz": "Beitragspflichtige Unternehmen (fossile Energieträger); EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -21200,7 +21239,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Bemessung: Durchschnitt der Gewinne, Schwelle"
+      "notiz": "Bemessung: Durchschnitt der Gewinne, Schwelle; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -21211,7 +21251,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Absetzbetrag"
+      "notiz": "Absetzbetrag; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -21222,7 +21263,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Beitragssatz 50 Prozent"
+      "notiz": "Beitragssatz 50 Prozent; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -21233,7 +21275,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Nicht abzugsfähig"
+      "notiz": "Nicht abzugsfähig; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -21244,7 +21287,8 @@
       "dateien": [
         "AustrianLawLean/EKBFG/Beitrag.lean"
       ],
-      "notiz": "Verfahren, Erklärung"
+      "notiz": "Verfahren, Erklärung; EKBFG tritt mit Ablauf des 31. 12. 2029 außer Kraft (§ 9), Modul kennt es",
+      "befristet": "2029-12-31"
     },
     {
       "kurz": "EKBFG",
@@ -22608,14 +22652,14 @@
     },
     {
       "kurz": "UStG 1994",
-      "gesetzesnummer": "10004873",
+      "gesetzesnummer": "10004929",
       "art": "Art",
       "nummer": "6",
       "dokumentnummer": "NOR40263812",
       "dateien": [
         "AustrianLawLean/Einfuhr/Befreiungen.lean"
       ],
-      "notiz": "Anhang (Binnenmarkt) Art. 6 Abs 3: Einfuhr vor innergemeinschaftlicher Lieferung"
+      "notiz": "Anhang (Binnenmarkt) Art. 6 Abs 3: Einfuhr vor innergemeinschaftlicher Lieferung; der Anhang ist im RIS ein eigenes Gesetz (Gesetzesnummer 10004929), Abgleich 9. 12. 2026: gilt unverändert, die Meldung „gilt heute nicht mehr“ kam von der falschen Gesetzesnummer 10004873"
     },
     {
       "kurz": "PakStG",
@@ -22970,7 +23014,8 @@
       "bekannt": [
         "NOR40280102"
       ],
-      "notiz": "Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027)"
+      "notiz": "Beitragsgutschrift; bis 31.12.2026 (befristet bis 31.12.2027); Abgleich 9. 12. 2026: § 27f tritt mit Ablauf des 31. 12. 2027 außer Kraft, beide Fassungen (2026, ab 2027 NOR40280102) im Modul",
+      "befristet": "2027-12-31"
     },
     {
       "kurz": "GSVG",
@@ -23036,7 +23081,8 @@
       "dateien": [
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
-      "notiz": "Beträge nach dem GSVG 2026"
+      "notiz": "Beträge nach dem GSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -23047,7 +23093,8 @@
       "dateien": [
         "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ],
-      "notiz": "Hundertsätze zur Ermittlung des Versicherungswerts 2026 (BSVG)"
+      "notiz": "Hundertsätze zur Ermittlung des Versicherungswerts 2026 (BSVG); Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -23058,7 +23105,8 @@
       "dateien": [
         "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ],
-      "notiz": "feste Beträge des BSVG 2026"
+      "notiz": "feste Beträge des BSVG 2026; Verordnung gilt für 2026 und tritt mit Ablauf des 31. 12. 2026 außer Kraft; die Aufwertung und Anpassung 2027 ist am 9. 12. 2026 nicht kundgemacht (Modul: Aufwertungszahl 2027 als Parameter)",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "BSVG",
@@ -23127,7 +23175,8 @@
       "dateien": [
         "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
       ],
-      "notiz": "Staffel des Dienstnehmeranteils; tritt mit Ablauf des 31.12.2026 außer Kraft"
+      "notiz": "Staffel des Dienstnehmeranteils; tritt mit Ablauf des 31.12.2026 außer Kraft; Abgleich 9. 12. 2026: § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, Übergang nach § 11 Abs 6 im Modul",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "AMPFG",
@@ -23940,7 +23989,10 @@
       "dateien": [
         "AustrianLawLean/EStG/Abzugsteuer.lean"
       ],
-      "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert"
+      "notiz": "Veranlagung beschränkt Steuerpflichtiger, Abs 1 (Auszug); Fassung für 2027 ändert Beträge, nicht modelliert; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40280838) fügt in Abs 1 Z 2 lit b einen Spiegelstrich zum Aktivitätsfreibetrag (§ 105a) hinzu; lit b ist nicht modelliert, im Kopf vermerkt",
+      "bekannt": [
+        "NOR40280838"
+      ]
     },
     {
       "kurz": "DBA-Entlastungsverordnung",
@@ -23998,7 +24050,10 @@
       "dateien": [
         "AustrianLawLean/FLAG/BeitragLandwirtschaft.lean"
       ],
-      "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe"
+      "notiz": "Abs 2 lit d und Abs 3: Beiträge von land- und forstwirtschaftlichen Betrieben, ausschließliche Bundesabgabe; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2028 (NOR40279688) ändert nur Abs 2 lit b (Einkommensteuer-Zuweisung), Abs 2 lit d und Abs 3 gleich",
+      "bekannt": [
+        "NOR40279688"
+      ]
     },
     {
       "kurz": "VfGG 1953",
@@ -24372,8 +24427,11 @@
         "AustrianLawLean/Fragen/Bundesgebuehren.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026",
+      "notiz": "Abs 10 und 11: Verwaltungskostenbeitrag, Fassung bis 31. 12. 2026; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40274640) ändert nur den Verweis in Abs 11 lit b (§ 86 Abs 1); beide Fassungen im Modul",
       "historisch": [
+        "NOR40274640"
+      ],
+      "bekannt": [
         "NOR40274640"
       ]
     },
@@ -24387,7 +24445,10 @@
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026)"
+      "notiz": "Abs 2: Mängelbehebung, als zurückgenommen (bis 31. 12. 2026); Abgleich 9. 12. 2026: ab 1. 1. 2027 NOR40274628 (Anbringen neu geregelt, Mängelbehebung in § 86 Abs 1); Modul modelliert nur die Mängelbehebung",
+      "bekannt": [
+        "NOR40274628"
+      ]
     },
     {
       "kurz": "BAO",
@@ -24398,7 +24459,10 @@
       "dateien": [
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean"
       ],
-      "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027)"
+      "notiz": "Abs 1: Mängelbehebung (ab 1. 1. 2027); Abgleich 9. 12. 2026: bis 31. 12. 2026 gilt die alte Fassung NOR12043859 (mündliche Anbringen), Mängelbehebung steht bis dahin in § 85 Abs 2",
+      "bekannt": [
+        "NOR12043859"
+      ]
     },
     {
       "kurz": "FSchStG 1952",
@@ -24433,8 +24497,11 @@
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Steuerberechnung (bis 2026)",
+      "notiz": "Steuerberechnung (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273402) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
       "historisch": [
+        "NOR40273402"
+      ],
+      "bekannt": [
         "NOR40273402"
       ]
     },
@@ -24460,8 +24527,11 @@
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Steuerschuldner und Weiterverrechnung bis 4 vH (bis 2026)",
+      "notiz": "Steuerschuldner und Weiterverrechnung bis 4 vH (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273403) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
       "historisch": [
+        "NOR40273403"
+      ],
+      "bekannt": [
         "NOR40273403"
       ]
     },
@@ -24475,8 +24545,11 @@
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Erstattung (bis 2026)",
+      "notiz": "Erstattung (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273405) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
       "historisch": [
+        "NOR40273405"
+      ],
+      "bekannt": [
         "NOR40273405"
       ]
     },
@@ -24490,8 +24563,11 @@
         "AustrianLawLean/FSchStG/Steuer.lean"
       ],
       "befristet": "2026-12-31",
-      "notiz": "Inkrafttreten (bis 2026)",
+      "notiz": "Inkrafttreten (bis 2026); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40273418) im Modul (FSchStG.Steuer, Fassungen 2026 und 2027)",
       "historisch": [
+        "NOR40273418"
+      ],
+      "bekannt": [
         "NOR40273418"
       ]
     },
@@ -26784,13 +26860,13 @@
       "kurz": "Wr. GebrauchsabgabeG 1966",
       "gesetzesnummer": "20000131",
       "art": "Anl.",
-      "nummer": "I",
+      "nummer": "1",
       "dokumentnummer": "LWI40018020",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Gebrauchsabgabe.lean"
       ],
       "land": "Wien",
-      "notiz": "Anlage I (RIS-Anhang, PDF) Z 1 bis 22: Z 17 Sonnenschutz, Z 20 Wetterschutz und Vordächer, Z 22 Lampen oder Scheinwerfer; ohne Tarifpost"
+      "notiz": "Anlage I (RIS-Bezeichnung seit der Fassung ab 1. 3. 2026: „Anl. 1“, RIS-Anhang, PDF) Z 1 bis 22: Z 17 Sonnenschutz, Z 20 Wetterschutz und Vordächer, Z 22 Lampen oder Scheinwerfer; ohne Tarifpost. Am 9. 12. 2026 mit Nummer 1 abgeglichen: gleiche Dokumentnummer, gilt seit 1. 3. 2026."
     },
     {
       "kurz": "Wr. GebrauchsabgabeG 1966",
@@ -27936,7 +28012,11 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "notiz": "§ 3 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021124 (LGBl. Nr. 40/2026): nur Abs 2 Z 3 ändert sich (Einnahmengrenze 5.000 auf 7.000 Euro), im Modell als gewerbeEinnahmenGrenze beider Fassungen abgebildet, Änderungstest AP 147b.",
+      "bekannt": [
+        "LKT40021124"
+      ]
     },
     {
       "kurz": "K-MBAG",
@@ -27949,6 +28029,10 @@
       ],
       "land": "Kärnten",
       "historisch": [
+        "LKT40021125"
+      ],
+      "notiz": "§ 6 bis 31. 12. 2026; ab 1. 1. 2027 LKT40021125 (LGBl. Nr. 40/2026): 2,46 Euro und 3,74 Euro je kW, Index VPI 2020; im Modell beide Fassungen (motorboot) mit RIS-Text 9. 12. 2026 abgeglichen.",
+      "bekannt": [
         "LKT40021125"
       ]
     },
@@ -28016,7 +28100,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28027,7 +28113,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28038,7 +28126,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28049,7 +28139,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28060,7 +28152,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28071,7 +28165,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG",
@@ -28082,7 +28178,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2026-12-31",
+      "notiz": "K-ZWAG tritt mit Ablauf des 31. 12. 2026 außer Kraft (§ 12 Abs 4 K-ZWAG 2027); Folgegesetz K-ZWAG 2027 (Gesetzesnummer 20001047) ab 1. 1. 2027, im Modell als Fassung.ab2027 abgebildet (Höchstsätze 24, 47, 83, 130 Euro mit RIS-Text vom 1. 1. 2027 abgeglichen)."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28093,7 +28191,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28104,7 +28204,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28115,7 +28217,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28126,7 +28230,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28137,7 +28243,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28148,7 +28256,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28159,7 +28269,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28170,7 +28282,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZWAG 2027",
@@ -28181,7 +28295,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Kärntner Zweitwohnungsabgabegesetz 2027, kundgemacht (LGBl. Nr. 40/2026), gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Modell: Fassung.ab2027."
     },
     {
       "kurz": "K-ZwaHV",
@@ -28522,7 +28638,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "befristet": "2026-12-31",
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
     },
     {
       "kurz": "Sbg. ZWAG-Höchstbeträge 2025",
@@ -28533,7 +28651,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "befristet": "2026-12-31",
+      "notiz": "Verordnung LGBl. Nr. 88/2024 tritt mit Ablauf des 31. 12. 2026 außer Kraft (aufgehoben durch LGBl. Nr. 114/2026); Folgeverordnung Gesetzesnummer 20001618 (LSB40032063, LSB40032064) ab 1. 1. 2027, Beträge 441 bis 2.756 Euro mit RIS-Text abgeglichen, im Modell sbg2027."
     },
     {
       "kurz": "Sbg. ZWAG-Höchstbeträge 2027",
@@ -28544,7 +28664,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Verordnung LGBl. Nr. 114/2026, gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Beträge im Modell (sbg2027) mit RIS-Text abgeglichen."
     },
     {
       "kurz": "Sbg. ZWAG-Höchstbeträge 2027",
@@ -28555,7 +28677,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
-      "land": "Salzburg"
+      "land": "Salzburg",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Verordnung LGBl. Nr. 114/2026, gilt ab 1. 1. 2027; das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen. Beträge im Modell (sbg2027) mit RIS-Text abgeglichen."
     },
     {
       "kurz": "StKSAG",
@@ -28907,7 +29031,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Naturabgaben.lean"
       ],
-      "land": "Tirol"
+      "land": "Tirol",
+      "befristet": "2026-12-31",
+      "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft; am 9. 12. 2026 keine Verordnung für 2027 im RIS, das Modell antwortet für 2027 mit geltenderWertNichtGelesen (Grundbetrag des Gesetzes bleibt)."
     },
     {
       "kurz": "Vbg. NatSchG",
@@ -29046,13 +29172,17 @@
       "gesetzesnummer": "20000128",
       "art": "§",
       "nummer": "3",
-      "dokumentnummer": "LWI40002456",
+      "dokumentnummer": "LWI40018001",
       "dateien": [
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ],
       "land": "Wien",
       "historisch": [
-        "LWI40018001"
+        "LWI40002456"
+      ],
+      "notiz": "§ 3 seit 1. 3. 2026 LWI40018001 (12,5 vH, bis auf 6 vH ermäßigbar; LGBl. Nr. 3/2026); das Modell (sportSatz) bildet beide Fassungen ab, RIS-Text am 9. 12. 2026 abgeglichen.",
+      "bekannt": [
+        "LWI40002456"
       ]
     },
     {
@@ -29284,7 +29414,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "befristet": "2026-12-31",
+      "notiz": "Jagdkartenabgabenverordnung 2026, LGBl. Nr. 84/2025; Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029786, LGBl. Nr. 78/2026, Jagdkarte 79,90 Euro); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
     },
     {
       "kurz": "Burgenländische Jagdkartenabgabenverordnung 2026",
@@ -29295,7 +29427,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "befristet": "2026-12-31",
+      "notiz": "Jagdkartenabgabenverordnung 2026 (Jagdjahr 2026); Folge: Verordnung 2027 (Gesetzesnummer 20001601, LBG40029787); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
     },
     {
       "kurz": "Burgenländische Fischereikartenabgabenverordnung 2026",
@@ -29306,7 +29440,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "befristet": "2026-12-31",
+      "notiz": "Fischereikartenabgabenverordnung 2026, LGBl. Nr. 85/2025; Folge: Verordnung 2027 (Gesetzesnummer 20001602, LBG40029816, LGBl. Nr. 80/2026, 26,10 Euro); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
     },
     {
       "kurz": "Burgenländische Fischereikartenabgabenverordnung 2026",
@@ -29317,7 +29453,9 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "befristet": "2026-12-31",
+      "notiz": "Fischereikartenabgabenverordnung 2026 (Kalenderjahr 2026); Folge: Verordnung 2027 (Gesetzesnummer 20001602, LBG40029817); Beträge 2027 im Modell mit RIS-Text vom 1. 1. 2027 abgeglichen (jagdkartenabgabe und fischkartenabgabe, jahr 2027)."
     },
     {
       "kurz": "Landes- und Gemeindeverwaltungsabgabengesetz",
@@ -29416,7 +29554,12 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Umlagen.lean"
       ],
-      "land": "Kärnten"
+      "land": "Kärnten",
+      "befristet": "2028-12-31",
+      "notiz": "§ 1 Abs 3 (Verminderung 2025 bis 2028) tritt mit Ablauf des 31. 12. 2028 außer Kraft; ab 1. 1. 2029 LKT40020083 nur Abs 1 und 2 (7,0 vH); im Modell landesumlageSatz kaernten 2029 = 700 (RIS-Text abgeglichen).",
+      "bekannt": [
+        "LKT40020083"
+      ]
     },
     {
       "kurz": "Landesverwaltungsabgabenverordnung 2026",
@@ -29665,13 +29808,17 @@
       "gesetzesnummer": "20000622",
       "art": "§",
       "nummer": "1",
-      "dokumentnummer": "LST40009688",
+      "dokumentnummer": "LST40036618",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
       "land": "Steiermark",
       "historisch": [
-        "LST40036618"
+        "LST40009688"
+      ],
+      "notiz": "§ 1 JKAG seit 1. 9. 2026 LST40036618 (38,40 Euro, LGBl. Nr. 84/2026), nach § 5 Abs 7 erstmals für das Jagdjahr ab 1. 4. 2027; das Modell trennt (stmk_jagdkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen.",
+      "bekannt": [
+        "LST40009688"
       ]
     },
     {
@@ -29767,13 +29914,17 @@
       "gesetzesnummer": "20000870",
       "art": "§",
       "nummer": "9",
-      "dokumentnummer": "LST40035343",
+      "dokumentnummer": "LST40036621",
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
       "land": "Steiermark",
       "historisch": [
-        "LST40036621"
+        "LST40035343"
+      ],
+      "notiz": "§ 9 Stmk. FischG 2000 seit 1. 9. 2026 LST40036621 (40,50 Euro, LGBl. Nr. 84/2026), nach § 30 Abs 9 erstmals für das Kalenderjahr 2027; das Modell trennt (stmk_fischerkarte_erst_ab_2027), RIS-Text am 9. 12. 2026 abgeglichen.",
+      "bekannt": [
+        "LST40035343"
       ]
     },
     {
@@ -30148,6 +30299,23 @@
       "dokumentnummer": "NOR40258535",
       "dateien": [
         "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "befristet": "2028-12-31",
+      "notiz": "FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)"
+    },
+    {
+      "kurz": "FAG 2024",
+      "gesetzesnummer": "20012472",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40258562",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean",
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
+      "notiz": "Außerkrafttreten des FAG 2024 mit Ablauf des 31. 12. 2028 (Abs 1 Z 1); ab 1. 1. 2029 gilt nur noch Abs 2 (vorläufige Weitergeltung, NOR40258563); im Kopf von Grundlagen.Abgabenarten und LandesAbg.Umlagen als nicht modelliert vermerkt",
+      "bekannt": [
+        "NOR40258563"
       ]
     },
     {
@@ -32759,7 +32927,12 @@
       "dateien": [
         "AustrianLawLean/Raumordnung/Zulaessigkeit.lean"
       ],
-      "land": "Vorarlberg"
+      "land": "Vorarlberg",
+      "befristet": "2028-12-30",
+      "notiz": "§ 22 bis 30. 12. 2028; ab 31. 12. 2028 LVB40044473 ohne Abs 2a (Windmessanlagen); das Modell verwendet nur Abs 1 und 3, unverändert in beiden Fassungen.",
+      "bekannt": [
+        "LVB40044473"
+      ]
     },
     {
       "kurz": "BO für Wien",
@@ -33101,6 +33274,10 @@
       "dokumentnummer": "NOR40279872",
       "dateien": [
         "AustrianLawLean/DHG/Arbeitsgericht.lean"
+      ],
+      "notiz": "Sozialrechtssachen, nicht modelliert; geltende Fassung NOR40119934 (ab 1. 8. 2010), neue Fassung ab 1. 1. 2027 NOR40279872 (Abgleich 9. 12. 2026)",
+      "bekannt": [
+        "NOR40119934"
       ]
     },
     {
@@ -34043,8 +34220,11 @@
       "dateien": [
         "AustrianLawLean/WAG/Kundeneinstufung.lean"
       ],
-      "notiz": "Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung",
+      "notiz": "Begriff qualifizierter Anleger (Z 6); bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276837) im Modul",
       "historisch": [
+        "NOR40276837"
+      ],
+      "bekannt": [
         "NOR40276837"
       ]
     },
@@ -34058,8 +34238,11 @@
         "AustrianLawLean/KMG/Prospektpflicht.lean",
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt)",
+      "notiz": "Öffentliches Angebot nur mit Prospekt, spätestens einen Bankarbeitstag davor; Ausnahmen Abs 3; bis 31.12.2026 (kontrollierter Prospekt); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276838) im Modul",
       "historisch": [
+        "NOR40276838"
+      ],
+      "bekannt": [
         "NOR40276838"
       ]
     },
@@ -34094,8 +34277,11 @@
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist)",
+      "notiz": "Prospektverfahren, Frist; bis 31.12.2026 geltende Fassung (keine gesetzliche Frist); Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276842) im Modul",
       "historisch": [
+        "NOR40276842"
+      ],
+      "bekannt": [
         "NOR40276842"
       ]
     },
@@ -34108,8 +34294,11 @@
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Nachtrag: Frist; bis 31.12.2026 geltende Fassung",
+      "notiz": "Nachtrag: Frist; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276843) im Modul",
       "historisch": [
+        "NOR40276843"
+      ],
+      "bekannt": [
         "NOR40276843"
       ]
     },
@@ -34122,8 +34311,11 @@
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung",
+      "notiz": "Gültigkeit des Prospekts; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276844) im Modul",
       "historisch": [
+        "NOR40276844"
+      ],
+      "bekannt": [
         "NOR40276844"
       ]
     },
@@ -34136,8 +34328,11 @@
       "dateien": [
         "AustrianLawLean/KMG/Prospektpflicht.lean"
       ],
-      "notiz": "Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung",
+      "notiz": "Veranlagungen ab zwölf Millionen Euro: Prospekt nach der Prospektverordnung; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276848) im Modul",
       "historisch": [
+        "NOR40276848"
+      ],
+      "bekannt": [
         "NOR40276848"
       ]
     },
@@ -34161,8 +34356,11 @@
       "dateien": [
         "AustrianLawLean/KMG/Prospektverfahren.lean"
       ],
-      "notiz": "Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung",
+      "notiz": "Prospektkontrollor/Abschlussprüfer; bis 31.12.2026 geltende Fassung; Abgleich 9. 12. 2026: Fassung ab 1. 1. 2027 (NOR40276854) im Modul",
       "historisch": [
+        "NOR40276854"
+      ],
+      "bekannt": [
         "NOR40276854"
       ]
     },
@@ -35907,6 +36105,31 @@
         "AustrianLawLean/EWG/Verbot.lean"
       ],
       "notiz": "Anwendungszeitpunkt"
+    },
+    {
+      "kurz": "LFG",
+      "gesetzesnummer": "10011306",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40280126",
+      "historisch": [
+        "NOR40236142"
+      ],
+      "dateien": [
+        "AustrianLawLean/LFG/Haftung.lean"
+      ],
+      "notiz": "Luftfahrtgerät: Z 2 nimmt unbemannte Luftfahrzeuge aus (beide Fassungen: NOR40236142 mit Verweis auf § 24f und § 24g, NOR40280126 ohne); Drohne ist Luftfahrzeug, Staffel des § 151 Abs 1"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40147707",
+      "dateien": [
+        "AustrianLawLean/EAVG/Strafe.lean"
+      ],
+      "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
     }
   ],
   "judikatur": [
@@ -36413,7 +36636,16 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023150056_20260902L01@2026-12-07",
+        "JWR_2023150056_20260902L02@2026-12-07",
+        "JWR_2023150056_20260902L03@2026-12-07",
+        "JWR_2023150056_20260902L04@2026-12-07",
+        "JWR_2023150056_20260902L05@2026-12-07",
+        "JWR_2023150056_20260902L06@2026-12-07",
+        "JWR_2023150056_20260902L07@2026-12-07",
+        "JWR_2023150056_20260902L08@2026-12-07"
+      ],
       "norm": "UStG 1994 §12",
       "gericht": "Vwgh",
       "dateien": [
@@ -36478,7 +36710,13 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026150016_20261111J01@2026-12-09",
+        "JWR_2026150016_20261111J02@2026-12-09",
+        "JWR_2026150016_20261111J03@2026-12-09",
+        "JWR_2026150016_20261111J04@2026-12-09",
+        "JWR_2026150016_20261111J06@2026-12-09"
+      ],
       "norm": "EStG 1988 §4",
       "gericht": "Vwgh",
       "dateien": [
@@ -36538,7 +36776,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19920322_OGH0002_0050OB00105_9000000_001@2026-12-07"
+      ],
       "norm": "KBGG §5b",
       "gericht": "Justiz",
       "dateien": [
@@ -36973,7 +37213,13 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2025010014_20261105L01@2026-12-09",
+        "JWR_2025010014_20261105L02@2026-12-09",
+        "JWR_2025010014_20261105L03@2026-12-09",
+        "JWR_2025010014_20261105L04@2026-12-09",
+        "JWR_2025010294_20261027L02@2026-12-09"
+      ],
       "norm": "StbG 1985 §10",
       "gericht": "Vwgh",
       "dateien": [
@@ -37062,7 +37308,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2025010014_20261105L10@2026-12-09"
+      ],
       "norm": "AVG §33",
       "gericht": "Vwgh",
       "dateien": [
@@ -37304,7 +37552,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026030044_20261027L02@2026-12-09",
+        "JWR_2026030044_20261027L03@2026-12-09"
+      ],
       "norm": "WaffG §12",
       "gericht": "Vwgh",
       "dateien": [
@@ -37525,7 +37776,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023040060_20261106L01@2026-12-09"
+      ],
       "norm": "BVergG 2018 §46",
       "gericht": "Vwgh",
       "dateien": [
@@ -37605,7 +37858,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2024120070_20261022L06@2026-12-09"
+      ],
       "norm": "EStG 1988 §16",
       "gericht": "Vwgh",
       "dateien": [
@@ -37758,7 +38013,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026030050_20261109L01@2026-12-09",
+        "JWR_2026030050_20261109L02@2026-12-09"
+      ],
       "norm": "WaffG §8",
       "gericht": "Vwgh",
       "dateien": [
@@ -38132,7 +38390,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026010124_20261105L07@2026-12-09",
+        "JWR_2026010124_20261105L08@2026-12-09"
+      ],
       "norm": "PassG §15",
       "gericht": "Vwgh",
       "dateien": [
@@ -38592,7 +38853,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026090010_20261012J04@2026-12-09"
+      ],
       "norm": "IFG §6",
       "gericht": "Vwgh",
       "dateien": [
@@ -38601,7 +38864,12 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026090007_20261109F01@2026-12-09",
+        "JWR_2026090007_20261109F02@2026-12-09",
+        "JWR_2026090007_20261109F03@2026-12-09",
+        "JWR_2026090007_20261109F06@2026-12-09"
+      ],
       "norm": "IFG §11",
       "gericht": "Vwgh",
       "dateien": [
@@ -38750,7 +39018,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026200329_20261112L02@2026-12-09"
+      ],
       "norm": "AsylG 2005 §8",
       "gericht": "Vwgh",
       "dateien": [
@@ -39720,7 +39990,15 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026020231_20261110L01@2026-12-09",
+        "JWR_2026020231_20261110L02@2026-12-09",
+        "JWR_2026020231_20261110L03@2026-12-09",
+        "JWR_2026020231_20261110L04@2026-12-09",
+        "JWR_2026020231_20261110L05@2026-12-09",
+        "JWR_2026020231_20261110L06@2026-12-09",
+        "JWR_2026020231_20261110L07@2026-12-09"
+      ],
       "norm": "StVO 1960 §99",
       "gericht": "Vwgh",
       "dateien": [
@@ -39815,7 +40093,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20260921_26V00010_01@2026-12-07"
+      ],
       "norm": "B-VG Art139",
       "gericht": "Vfgh",
       "dateien": [
@@ -39871,7 +40151,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19960514_OGH0002_0050OB02085_96W0000_001@2026-12-07"
+      ],
       "norm": "MRG §29 Abs1 Z3",
       "gericht": "Justiz",
       "dateien": [
@@ -40653,7 +40935,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026040025_20261106F01@2026-12-09"
+      ],
       "norm": "VwGG §24a",
       "gericht": "Vwgh",
       "dateien": [
@@ -41257,7 +41541,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026090067_20261021L02@2026-12-09"
+      ],
       "norm": "BDG 1979 §92",
       "gericht": "Vwgh",
       "dateien": [
@@ -41361,7 +41647,11 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023120095_20261022L03@2026-12-09",
+        "JWR_2026120034_20261117L01@2026-12-09",
+        "JWR_2026120034_20261117L02@2026-12-09"
+      ],
       "norm": "GehG 1956 §13a",
       "gericht": "Vwgh",
       "dateien": [
@@ -41369,7 +41659,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023120095_20261022L06@2026-12-09"
+      ],
       "norm": "GehG 1956 §3",
       "gericht": "Vwgh",
       "dateien": [
@@ -41733,7 +42025,13 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2025100059_20261006L01@2026-12-09",
+        "JWR_2025100059_20261006L03@2026-12-09",
+        "JWR_2025100059_20261006L04@2026-12-09",
+        "JWR_2025100059_20261006L05@2026-12-09",
+        "JWR_2025100059_20261006L06@2026-12-09"
+      ],
       "norm": "ForstG §17",
       "gericht": "Vwgh",
       "dateien": [
@@ -41757,7 +42055,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2024030016_20261111J03@2026-12-09"
+      ],
       "norm": "UVPG §3",
       "gericht": "Vwgh",
       "dateien": [

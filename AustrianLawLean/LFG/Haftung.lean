@@ -94,13 +94,18 @@ Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
   (zugunsten des Halters, höchstens um einen Cent je Geschädigtem) und `inCent` den Umrechnungsbetrag auf ganze Cent ab.
 * **Gewicht und MTOM.** Abs 2 spricht vom „Gewicht“, Abs 1 von der höchstzulässigen Abflugmasse. Das Modell führt beide Größen
   getrennt (`gewichtGramm`, `mtomGramm`); Abs 2 entscheidet nach dem Gewicht, die Staffel des Abs 1 nach der MTOM.
-* **Drohne als Luftfahrtgerät.** Ob eine Drohne ein Luftfahrzeug oder ein „selbständig im Fluge verwendbares Luftfahrtgerät“ ist,
-  gibt das Gesetz nicht vor; die Wahl ist ein Parameter (`Art`). § 24f Abs 1 LFG (`NOR40280129`) beschreibt unbemannte Luftfahrzeuge als
-  Fahrzeuge, „die selbständig im Fluge verwendet werden können“; § 11 Abs 1 LFG (`NOR40236136`) verweist für unbemannte Luftfahrzeuge auf
-  §§ 24f und 24g, und § 24f Abs 4 und § 24j Abs 3 wenden „die für Luftfahrzeuge geltenden Bestimmungen“ der §§ 146 bis 168 an. **Das ändert
-  das Ergebnis:** Als Luftfahrtgerät unter 20 kg gilt Abs 2 (500 000 SZR), als Luftfahrzeug die Staffel des Abs 1 (750 000 SZR bei weniger als
-  500 kg MTOM). Die Beispiele und Fragen dieses Pakets rechnen mit „Luftfahrtgerät“ (**Lesart**, Kandidat für ein Issue); `hoechstbetrag_beispiele`
-  zeigt beide Werte.
+* **Drohne ist Luftfahrzeug, nicht Luftfahrtgerät.** § 22 Abs 1 Z 2 LFG (`NOR40280126`, Fassung 9. 12. 2026) nennt als Luftfahrtgerät „ein Gerät,
+  das selbständig im Fluge verwendet werden kann, ohne Luftfahrzeug (§ 11) oder unbemanntes Luftfahrzeug zu sein (zB Fesselballone)“; die Fassung
+  davor (`NOR40236142`, bis zur Novelle BGBl. I Nr. 80/2026) sagt „ohne Luftfahrzeug (§ 11) oder unbemanntes Luftfahrzeug (§ 24f und § 24g) zu sein“.
+  In beiden Fassungen ist ein unbemanntes Luftfahrzeug ausdrücklich **kein** Luftfahrtgerät. § 11 Abs 1 Satz 2 LFG (`NOR40236136`) („Für
+  unbemannte Luftfahrzeuge sind die Begriffsbestimmungen gemäß den §§ 24f und 24g anzuwenden.“) rechnet sie zu den Luftfahrzeugen, und § 24f Abs 4
+  und § 24j Abs 3 wenden „die für Luftfahrzeuge geltenden Bestimmungen“ der §§ 146 bis 168 an. Die Erläuterungen zum Ministerialentwurf 119/ME
+  XXVIII. GP (Z 17, § 22 Abs 1) bestätigen die Abgrenzung: „Da in der Definition des ‚Luftfahrtgerät‘ die in der Z 2 enthaltene Abgrenzung zu
+  unbemannten Luftfahrzeugen nicht nur die nationalen UAV Kl. 1 und Kl. 2, sondern auch die UAV im unionsrechtlichen Sinn umfasst, sollen die
+  Verweise auf die nationalen UAV entfallen.“ **Folge:** Eine Drohne haftet nach der Staffel des Abs 1 (750 000 SZR bei weniger als 500 kg
+  MTOM); die 500 000 SZR des Abs 2 gelten nicht für Drohnen, sondern für Hängegleiter, Paragleiter, Fallschirme und selbständig im Fluge
+  verwendbares Luftfahrtgerät unter 20 kg (zB Fesselballone). Das Modell führt dafür `Art.luftfahrzeug` (Drohne) und `Art.luftfahrtgeraet`
+  (Fesselballon und Ähnliches); es gibt keine Entscheidung dazu (Auslegung aus dem Wortlaut des § 22 und den Verweisen der §§ 24f, 24j).
 * **Anzeigefrist.** § 155 LFG nennt drei Monate ab Kenntnis, aber keine Rechenregel. Das Modell nimmt § 902 Abs 2 ABGB (Ende am
   gleich bezifferten Tag des dritten Monats, fehlt er, am letzten Tag des Monats). Eine Verschiebung bei Sonntag oder Feiertag
   (§ 903 ABGB) ist **nicht modelliert**; die Beispiele meiden solche Tage.
@@ -108,8 +113,11 @@ Bundesverwaltungsgericht Entscheidungstexte, aber keine Rechtssätze.
 ## Befunde
 
 * `staffel_monoton`: Je schwerer die höchstzulässige Abflugmasse, desto höher der Höchstbetrag des Abs 1.
-* `kleine_drohne_unter_staffel`: Für Luftfahrtgerät unter 20 kg gilt Abs 2 mit 500 000 SZR; die Staffel des Abs 1 würde dafür
-  750 000 SZR geben. Die leichteste Staffelstufe ist also höher als die Grenze für leichte Geräte.
+* `kleine_drohne_unter_staffel`: Für Luftfahrtgerät unter 20 kg (zB einen Fesselballon, **keine** Drohne, siehe Annahme „Drohne ist Luftfahrzeug“)
+  gilt Abs 2 mit 500 000 SZR; die Staffel des Abs 1 würde dafür 750 000 SZR geben. Die leichteste Staffelstufe ist also höher als die Grenze für
+  leichte Geräte.
+* `drohne_haftet_nach_staffel`: Eine Drohne ist Luftfahrzeug; auch eine Drohne unter 20 kg haftet nach der Staffel des Abs 1 mit 750 000 SZR (unter
+  500 kg MTOM), nicht mit den 500 000 SZR des Abs 2.
 * `verteilung_summe`: Sach- und Personenschäden zusammen werden nie über den Höchstbetrag ersetzt, und ein Höchstbetrag, den die
   eine Schadenart nicht ausschöpft, geht an die andere (`verteilung_summe`, `person_nutzt_freien_sachanteil`).
 * `zwei_geschaedigte_summe_hoechstens`: Die verhältnismäßige Kürzung nach § 152 Abs 2 lässt die Summe nie über den Höchstbetrag
@@ -185,11 +193,12 @@ theorem unbefugter_benutzer_haftet_statt_halter :
 
 /-! ## § 151: Höchstbeträge in SZR -/
 
-/-- Die Art des Geräts für § 151 (Parameter, siehe Annahmen). -/
+/-- Die Art des Geräts für § 151 (siehe Annahmen). -/
 inductive Art where
-  /-- Luftfahrzeug (Abs 1). -/
+  /-- Luftfahrzeug (Abs 1), auch ein unbemanntes Luftfahrzeug (Drohne): § 22 Abs 1 Z 2 LFG nimmt unbemannte Luftfahrzeuge aus dem Luftfahrtgerät aus. -/
   | luftfahrzeug
-  /-- Selbständig im Fluge verwendbares Luftfahrtgerät (Abs 1; bei einem Gewicht unter 20 kg Abs 2). -/
+  /-- Selbständig im Fluge verwendbares Luftfahrtgerät, das weder Luftfahrzeug noch unbemanntes Luftfahrzeug ist, zB ein Fesselballon (Abs 1; bei
+      einem Gewicht unter 20 kg Abs 2). -/
   | luftfahrtgeraet
   /-- Hängegleiter, Paragleiter oder Fallschirm (Abs 2). -/
   | gleiter
@@ -259,17 +268,24 @@ theorem staffel_monoton (a b : Nat) (h : a ≤ b) : staffel a ≤ staffel b := b
   have hb := staffel_untere_schranken b
   omega
 
-/-- Befund: Ein Luftfahrtgerät unter 20 kg Gewicht haftet nach Abs 2 mit 500 000 SZR; die Staffel des Abs 1 gäbe für jede Abflugmasse
-    unter 500 kg 750 000 SZR (Abs 2 ist die engere Grenze). -/
+/-- Befund: Ein Luftfahrtgerät (zB ein Fesselballon, keine Drohne) unter 20 kg Gewicht haftet nach Abs 2 mit 500 000 SZR; die Staffel des Abs 1
+    gäbe für jede Abflugmasse unter 500 kg 750 000 SZR (Abs 2 ist die engere Grenze). Der Name ist historisch: Drohnen sind Luftfahrzeuge
+    (`drohne_haftet_nach_staffel`). -/
 theorem kleine_drohne_unter_staffel (g : Geraet) (h : g.art = .luftfahrtgeraet) (hg : g.gewichtGramm < kleinGrenzeGramm)
     (hm : g.mtomGramm < 500000) : hoechstbetragSZR g = 500000 ∧ staffel g.mtomGramm = 750000 := by
   refine ⟨?_, ?_⟩
   · simp [hoechstbetragSZR, h, hg, kleinBetragSZR]
   · simp [staffel, hm]
 
-/-- Beispiele: 900 g Luftfahrtgerät (MTOM 1 kg): 500 000 SZR; 25 kg Luftfahrtgerät (MTOM 30 kg): 750 000 SZR (Staffel, Stufe 1); ein
-    Luftfahrzeug mit MTOM 600 kg: 1 500 000 SZR; ein Paragleiter: 500 000 SZR; MTOM 500 000 kg: 700 000 000 SZR. Dieselbe 3-kg-Drohne wäre als
-    Luftfahrzeug (statt Luftfahrtgerät) mit 750 000 SZR belastet; Luftfahrtgerät mit genau 20 kg: Staffel (750 000 SZR), mit 19,999 kg: 500 000 SZR. -/
+/-- Befund: Eine Drohne ist ein Luftfahrzeug (§ 22 Abs 1 Z 2 LFG); auch eine Drohne unter 20 kg haftet nach der Staffel des Abs 1, bei weniger
+    als 500 kg Abflugmasse also mit 750 000 SZR, nicht mit den 500 000 SZR des Abs 2 (die gelten für Gleiter und leichtes Luftfahrtgerät). -/
+theorem drohne_haftet_nach_staffel (mtom gewicht : Nat) (hm : mtom < 500000) (_hg : gewicht < kleinGrenzeGramm) :
+    hoechstbetragSZR ⟨.luftfahrzeug, mtom, gewicht⟩ = 750000 ∧ hoechstbetragSZR ⟨.luftfahrzeug, mtom, gewicht⟩ ≠ kleinBetragSZR := by
+  simp [hoechstbetragSZR, staffel, hm, kleinBetragSZR]
+
+/-- Beispiele: 900 g Luftfahrtgerät (MTOM 1 kg, zB ein kleiner Fesselballon): 500 000 SZR; 25 kg Luftfahrtgerät (MTOM 30 kg): 750 000 SZR (Staffel,
+    Stufe 1); ein Luftfahrzeug mit MTOM 600 kg: 1 500 000 SZR; ein Paragleiter: 500 000 SZR; MTOM 500 000 kg: 700 000 000 SZR. Eine 3-kg-Drohne ist
+    Luftfahrzeug und mit 750 000 SZR belastet (nicht mit 500 000 SZR); Luftfahrtgerät mit genau 20 kg: Staffel (750 000 SZR), mit 19,999 kg: 500 000 SZR. -/
 theorem hoechstbetrag_beispiele :
     hoechstbetragSZR ⟨.luftfahrtgeraet, 1000, 900⟩ = 500000 ∧
     hoechstbetragSZR ⟨.luftfahrtgeraet, 30000, 25000⟩ = 750000 ∧

@@ -4,7 +4,7 @@ import AustrianLawLean.Einfuhr.Einfuhrumsatzsteuer
 # Steuerbefreiungen der Einfuhr: Reisefreimengen, Kleinsendungen (historisch), Rückwaren, Sonderregelung, Binnenmarkt (§ 6 Abs 4 bis 6 UStG 1994, Art. 6 Abs 3 Anhang)
 
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (unverändert in der Fassung vom 1. Juni 2028), CC BY 4.0. Umsatzsteuergesetz 1994 (UStG 1994, BGBl. Nr. 663/1994,
-Gesetzesnummer 10004873) § 6 (`NOR40273856`; bis 30. Juni 2021 `NOR40240451`, mit der Kleinsendungsbefreiung der Z 9), Anhang (Binnenmarkt) Art. 6 (`NOR40263812`).
+Gesetzesnummer 10004873) § 6 (`NOR40273856`; bis 30. Juni 2021 `NOR40240451`, mit der Kleinsendungsbefreiung der Z 9), Anhang (Binnenmarkt; im RIS ein eigenes Gesetz, Gesetzesnummer 10004929) Art. 6 (`NOR40263812`).
 § 5 UStG regelt die Bemessungsgrundlage der Einfuhr (`Einfuhr.Einfuhrumsatzsteuer`), die Befreiungen der Einfuhr stehen in § 6 Abs 4 bis 6.
 
 Zitate:

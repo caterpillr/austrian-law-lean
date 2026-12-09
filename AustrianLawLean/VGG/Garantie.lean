@@ -72,11 +72,17 @@ Rechtsprechung vor (Bestimmungen seit 1. Oktober 2026).
   EU-Anforderungen an die Reparierbarkeit gelten und der Hersteller sie noch sicherstellen muss (`beispiele_reparaturpflicht`).
 * **Wer haftet, wenn der Hersteller nicht in der EU sitzt?** Der Bevollmächtigte, sonst der Importeur, sonst der Vertreiber
   (`kette_bevollmaechtigter_vor_importeur`); ein Hersteller in der EU bleibt selbst verpflichtet.
-* **Der Ablauf der Gewährleistungsfrist ist im Modell nur der Maßstab für „außerhalb der Gewährleistungspflicht“ (Lesart).**
-  § 9b Abs 3 Z 2 sagt „außerhalb der Gewährleistungspflicht des Verkäufers“, nicht „nach Ablauf der Frist“: Ein Defekt, der
-  schon im 18. Monat auftritt, aber nicht bei Übergabe vorlag (Verschleiß, Bedienungsfehler), liegt auch innerhalb der
-  Frist außerhalb der Gewährleistung. Die Hilfsfunktion `ausserhalbGewaehrleistung` kennt nur den zeitlichen Fall, die
-  Pflicht selbst (`reparaturpflicht`) nimmt den Wahrheitswert als Eingabe.
+* **„Außerhalb der Gewährleistungspflicht“ heißt: Frist abgelaufen oder kein bei Übergabe vorliegender Mangel (`ausserhalbGewaehrleistung`,
+  `verschleiss_im_18_monat`):** § 9b Abs 3 Z 2 sagt „außerhalb der Gewährleistungspflicht des Verkäufers“, nicht „nach Ablauf der Frist“. Die Erläuterungen
+  zur Regierungsvorlage 530 der Beilagen XXVIII. GP (WaRUG, zu § 9b Abs 3; Fassung der Regierungsvorlage, das Gesetz wurde danach geändert, BGBl. I Nr. 60/2026)
+  stellen es klar: „Von der Reparaturverpflichtung des Herstellers nach § 9b Abs. 1 erfasst sind also sowohl jene Fälle, in denen die Gewährleistungsfrist bereits abgelaufen
+  ist, als auch jene Fälle, in denen der Mangel bei Übergabe noch nicht vorgelegen ist, sondern beispielsweise vom Verbraucher selbst verursacht wurde. Soweit der Verkäufer
+  gewährleistungspflichtig ist, besteht demnach keine Reparaturverpflichtung des Herstellers.“ Dazu: „Freilich werden sich der gewährleistungsrechtliche „Mangel“ und der für die
+  Reparaturpflicht relevante „Defekt“ häufig überlappen.“ Der Wortlaut trägt das (Verschleiß und Eigenverursachung sind kein Übergabemangel, der Verkäufer ist dafür nicht
+  gewährleistungspflichtig). Folge: Ein Defekt im 18. Monat nach Übergabe, der kein bei Übergabe vorliegender Mangel ist (Verschleiß, selbst verursacht), liegt außerhalb der Gewährleistung; die
+  Reparaturpflicht des Herstellers besteht dann, die Gewährleistung des Verkäufers bleibt vorrangig, soweit ein Übergabemangel vorliegt. Ob ein Mangel bei Übergabe vorlag, ist Eingabe
+  (Beweislast und Vermutung: § 11 VGG). Offen bleibt, ob eine Reparatur beim Händler, die die Frist nach § 10 Abs 2a VGG verlängert, darauf wirkt (nicht Gegenstand
+  der Materialien); das Modell rechnet mit der Frist ohne Verlängerung, wie sie der Aufrufer angibt.
 * **Ausgewiesen:** `garantie_bleibt_verbindlich` (`rfl`), `fehlende_angaben_haftung`,
   `reparaturpflicht_nicht_innerhalb_gewaehrleistung` und `kette_bevollmaechtigter_vor_importeur` entfalten nur `folge`,
   `reparaturpflicht` und `verpflichteter`; `werbung_schlaegt_schlechtere_karte` hat Gehalt (untere Schranken für die Dauer).
@@ -87,9 +93,8 @@ Rechtsprechung vor (Bestimmungen seit 1. Oktober 2026).
   nur die Dauer in Monaten (Lesart, nicht durch Rechtsprechung belegt).
 * **Beginn der Garantiezeit:** Der Zeitraum der Herstellergarantie läuft im Modell ab der Übergabe (das Gesetz sagt nur „für
   einen bestimmten Zeitraum“).
-* **Außerhalb der Gewährleistung (§ 9b Abs 3 Z 2):** Das Modell nimmt den Ablauf der Gewährleistungsfrist als Eingabe
-  (Hilfsfunktion `ausserhalbGewaehrleistung`); ein Defekt, der innerhalb der Frist eintritt, aber nicht unter die Gewährleistung
-  fällt (etwa Bedienungsfehler), bleibt ein eigener Eingabewert (Lesart).
+* **Außerhalb der Gewährleistung (§ 9b Abs 3 Z 2):** Das Modell rechnet die Hilfsfunktion `ausserhalbGewaehrleistung` aus dem Ablauf der Gewährleistungsfrist und der Eingabe,
+  ob der Mangel bei Übergabe vorlag; ein Defekt innerhalb der Frist, der kein Übergabemangel ist (Verschleiß, Bedienungsfehler), liegt außerhalb (Erläuterungen zur RV, siehe Befunde).
 * **Anhang II der Richtlinie (EU) 2024/1799:** Welche Waren unter einen Rechtsakt mit Reparierbarkeitsanforderungen fallen, ist
   Eingabe; der Anhang selbst steht nicht im RIS-Text des Gesetzes.
 
@@ -229,10 +234,13 @@ def reparaturpflicht (l : Reparaturlage) : Reparaturpflicht :=
   else if !l.defektAusserhalbGewaehrleistung then .keinePflicht .innerhalbGewaehrleistung
   else .vertragsschlussPflicht
 
-/-- Hilfe für § 9b Abs 3 Z 2: Der Defekt tritt außerhalb der Gewährleistungsfrist ein, wenn er nach deren Ende hervorkommt
-    (Lesart; Fristenrechnung wie bei `VGG.Frist.innerhalbFrist`). -/
-def ausserhalbGewaehrleistung (uebergabe : Grundlagen.Datum) (monate : Nat) (hervorgekommen : Grundlagen.Datum) : Bool :=
-  !Frist.innerhalbFrist uebergabe monate hervorgekommen
+/-- Hilfe für § 9b Abs 3 Z 2: Der Defekt liegt außerhalb der Gewährleistungspflicht des Verkäufers, wenn er nach dem Ende der Gewährleistungsfrist hervorkommt (Fristenrechnung wie bei
+    `VGG.Frist.innerhalbFrist`) **oder** wenn kein Mangel vorliegt, der bei Übergabe vorlag (`mangelBeiUebergabe = false`: Verschleiß, vom Verbraucher verursacht). Die Erläuterungen zur Regierungsvorlage 530 der
+    Beilagen XXVIII. GP nennen beide Fälle: „sowohl jene Fälle, in denen die Gewährleistungsfrist bereits abgelaufen ist, als auch jene Fälle, in denen der Mangel bei Übergabe noch nicht
+    vorgelegen ist, sondern beispielsweise vom Verbraucher selbst verursacht wurde“. -/
+def ausserhalbGewaehrleistung (uebergabe : Grundlagen.Datum) (monate : Nat) (hervorgekommen : Grundlagen.Datum)
+    (mangelBeiUebergabe : Bool) : Bool :=
+  !Frist.innerhalbFrist uebergabe monate hervorgekommen || !mangelBeiUebergabe
 
 /-- § 9b Abs 6: Der Hersteller darf die Reparatur nicht allein deshalb ablehnen, weil eine frühere Reparatur von anderen
     vorgenommen wurde; zulässig ist die Ablehnung nur aus einem anderen Grund. -/
@@ -290,8 +298,26 @@ theorem reparaturpflicht_nicht_innerhalb_gewaehrleistung (l : Reparaturlage)
     bis 20. November 2028) liegt ein am 21. November 2028 hervorgekommener Defekt außerhalb der Gewährleistung, einer am
     20. November 2028 nicht. -/
 theorem ausserhalb_gewaehrleistung_nach_fristende :
-    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 11, 21⟩ = true ∧
-    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 11, 20⟩ = false := by
+    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 11, 21⟩ true = true ∧
+    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 11, 20⟩ true = false := by
+  decide
+
+/-- Befund (§ 9b Abs 3 Z 2 mit den Erläuterungen zur RV): Ein Defekt im 18. Monat nach Übergabe (Übergabe 20. November 2026, Frist 24 Monate: bis 20. November 2028; Hervorkommen am
+    20. Mai 2028), der kein bei Übergabe vorliegender Mangel ist (Verschleiß, selbst verursacht), liegt außerhalb der Gewährleistung: Die Reparaturpflicht des Herstellers besteht (bei den
+    übrigen Voraussetzungen). Liegt ein Übergabemangel vor, bleibt die Gewährleistung des Verkäufers und es besteht keine Reparaturpflicht des Herstellers. -/
+theorem verschleiss_im_18_monat :
+    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 5, 20⟩ false = true ∧
+    ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 5, 20⟩ true = false ∧
+    reparaturpflicht
+      { verbraucherVerlangt := true, rechtsaktMitReparierbarkeit := true, reparierbarkeitNochSicherzustellen := true,
+        reparaturMoeglich := true, vonVerbraucherErworben := true,
+        defektAusserhalbGewaehrleistung := ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 5, 20⟩ false } =
+      .vertragsschlussPflicht ∧
+    reparaturpflicht
+      { verbraucherVerlangt := true, rechtsaktMitReparierbarkeit := true, reparierbarkeitNochSicherzustellen := true,
+        reparaturMoeglich := true, vonVerbraucherErworben := true,
+        defektAusserhalbGewaehrleistung := ausserhalbGewaehrleistung ⟨2026, 11, 20⟩ 24 ⟨2028, 5, 20⟩ true } =
+      .keinePflicht .innerhalbGewaehrleistung := by
   decide
 
 /-- Befund (§ 9c): Die Kette hat eine feste Reihenfolge; hat der Hersteller keinen Sitz in der EU, aber einen

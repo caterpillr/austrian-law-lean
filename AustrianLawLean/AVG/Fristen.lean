@@ -44,6 +44,11 @@ Abfrage: `ris.py judikatur "AVG §33" --gericht Vwgh` (522 Treffer, die ersten z
   (ECLI:AT:VWGH:2026:FR2025200024.F03, dort zur Entscheidungsfrist des Verwaltungsgerichts). Dass das
   auch für die Beschwerdefrist gilt, ist die Anwendung dieses Satzes auf § 7 Abs 4 VwGVG, nicht sein
   Wortlaut.
+* **VwGH Ra 2025/01/0014** (5. November 2026, ECLI:AT:VWGH:2026:RA2025010014.L19, Stammrechtssatz 98/01/0485,
+  § 33 Abs 4 AVG, § 20 Abs 1 StbG 1985), im Wortlaut: „Der Nachweis muß binnen zwei Jahren erbracht werden.“
+  „Es handelt sich um eine materiell-rechtliche Frist, diese kann daher nicht erstreckt werden.“ Das ist ein
+  Beispiel für die Einordnung, die im Modell der Aufrufer trifft (verfahrensrechtlich oder
+  materiell-rechtlich); Fristverlängerung und Staatsbürgerschaftsfrist sind nicht modelliert.
 
 ## Befunde
 

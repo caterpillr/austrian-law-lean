@@ -20,7 +20,7 @@ Kärnten Motorbootabgabe (Betrag im Gesetz, LGBl. Nr. 40/2026) und Niederösterr
 | Burgenland | Kulturförderungsbeitrag (Modul `BgldKFBG.Kulturfoerderungsbeitrag`, hier nur verglichen) | – |
 | Wien | Sportförderungsbeitrag, Wiener Sportförderungsbeitragsgesetz 2012 §§ 1 bis 5 | `LWI40002454`, `LWI40002455`, `LWI40018001` (bis 28. 2. 2026 `LWI40002456`), `LWI40002457`, `LWI40002458` |
 | Wien | Umweltabgabe auf Wasser, Abwasser und Müll, Umweltabgabengesetz §§ 1 bis 11 | `LWI40002597`, `LWI40002598`, `LWI40002599`, `LWI40002600`, `LWI40002602`, `LWI40002605`, `LWI40002607` |
-| Kärnten | Motorbootabgabe, K-MBAG 1992 §§ 1, 3, 6; Verordnung LGBl. Nr. 93/2024 (Landesgesetzblatt-Suche, `LGBLA_KA_20241211_93`) | `LKT40009760`, `LKT40010567`, `LKT40010568` (bis 31. 12. 2026), `LKT40021125` (ab 1. 1. 2027), `LKT40019993` |
+| Kärnten | Motorbootabgabe, K-MBAG 1992 §§ 1, 3, 6; Verordnung LGBl. Nr. 93/2024 (Landesgesetzblatt-Suche, `LGBLA_KA_20241211_93`) | `LKT40009760`, `LKT40010567` (§ 3 bis 31. 12. 2026), `LKT40021124` (§ 3 ab 1. 1. 2027), `LKT40010568` (§ 6 bis 31. 12. 2026), `LKT40021125` (§ 6 ab 1. 1. 2027), `LKT40019993` |
 | Niederösterreich | Seuchenvorsorgeabgabe, NÖ Seuchenvorsorgeabgabegesetz §§ 1 bis 5; Kundmachung LGBl. Nr. 53/2026 | `LNO40004029`, `LNO40021092`, `LNO40063387`, `LNO40004033` |
 | Steiermark | Kurabgabe, Kurabgabegesetz 1980 §§ 1 bis 4; Landes-Kurabgabeverordnung 2024 | `LST40010270`, `LST40022624`, `LST40010272`, `LST40010273`, `LST40033238` |
 | Steiermark | Bauabgabe, Stmk. Baugesetz § 15; Verordnung LGBl. Nr. 23/2025 | `LST40031259`, `LST40034248` |
@@ -35,7 +35,7 @@ Kärnten Motorbootabgabe (Betrag im Gesetz, LGBl. Nr. 40/2026) und Niederösterr
 | Salzburg, Landes-Rundfunkabgabe | Standorte im Land Salzburg | je Monat Radio 1,60 Euro, Fernsehen 4,70 Euro, ermäßigtes Programmentgelt 3,30 Euro, Kombi 4,70 Euro (§ 2) | wer nach dem Rundfunkgebührengesetz abgabepflichtig ist (§ 3) | Anknüpfung an ein Gesetz, das für den ORF-Beitrag nicht gilt; Anwendung nicht geprüft |
 | Wien, Sportförderungsbeitrag | gegen Entgelt zugängliche Sportveranstaltungen in Wien | 12,5 vH des Entgelts, bis auf 6 vH ermäßigbar (seit 1. 3. 2026; vorher 10 vH und 5 vH) | Unternehmer der Veranstaltung (§ 4) | Schulveranstaltungen, Jugenderziehung, Heer und Kirchen, mildtätige Zwecke (§ 2) |
 | Wien, Umweltabgabe | Wasser aus öffentlichen Wasserversorgungsanlagen, Abwasser in den Kanal, Müll | Verordnung der Landesregierung, Gesamtertrag höchstens 120 % des Aufwands (§ 4); **keine Verordnung im RIS gefunden** | Wasserabnehmer bzw. Grundsteuerschuldner (§§ 6, 11) | Anrechnung von Gebühren (§ 5), Herabsetzung nicht eingeleiteten Abwassers (§ 10) |
-| Kärnten, Motorbootabgabe | zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb auf öffentlichen Gewässern | je Monat 1,25 Euro (nur E-Antrieb) oder 1,90 Euro je kW (Gesetz bis 31. 12. 2026), geltend seit 1. 1. 2025 1,64 Euro und 2,49 Euro je kW (Verordnung LGBl. Nr. 93/2024); ab 1. 1. 2027 2,46 Euro und 3,74 Euro je kW (Gesetz) | im gelesenen Wortlaut nicht untersucht | Gebietskörperschaften, Feuerwehr, Rettung, unter 1 kW, E-Antrieb unter 4,4 kW u. a. (§ 3) |
+| Kärnten, Motorbootabgabe | zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb auf öffentlichen Gewässern | je Monat 1,25 Euro (nur E-Antrieb) oder 1,90 Euro je kW (Gesetz bis 31. 12. 2026), geltend seit 1. 1. 2025 1,64 Euro und 2,49 Euro je kW (Verordnung LGBl. Nr. 93/2024); ab 1. 1. 2027 2,46 Euro und 3,74 Euro je kW (Gesetz) | im gelesenen Wortlaut nicht untersucht | Gebietskörperschaften, Feuerwehr, Rettung, unter 1 kW, E-Antrieb unter 4,4 kW, ausschließlich gewerbsmäßige Verwendung (jährliche Einnahmen über 5.000 Euro, geltend 6.540 Euro nach der Verordnung, ab 1. 1. 2027 über 7.000 Euro, und über 70 Betriebsstunden) u. a. (§ 3) |
 | Niederösterreich, Seuchenvorsorgeabgabe | zugeteiltes Restmüllbehältervolumen eines Grundstücks im Pflichtbereich | 15,00 Euro für angefangene 3.500 Liter, 4,40 Euro je weitere angefangene 1.000 Liter (Gesetz und 2026); ab 1. 1. 2027 16,90 Euro und 5,00 Euro (Kundmachung) | Grundstückseigentümer (§ 5) | – |
 | Steiermark, Kurabgabe | Übernachtung im Kurort | höchstens 1 Euro (Gesetz); Verordnung je Kurort 0,40 bis 1,00 Euro | der Kurgast (§ 2) | Hauptwohnsitz im Kurort, Kinder bis zur Vollendung des 15. Lebensjahres, Aufenthalt über ein Jahr u. a. (§ 2 Abs 2) |
 | Steiermark, Bauabgabe | Baubewilligung | Einheitssatz mal Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte): 11,40 Euro je m² (Gesetz), 13,04 Euro (Verordnung LGBl. Nr. 23/2025) | Bauwerber (§ 15 Abs 1) | Wiedererrichtung, Nebengebäude (Abs 8); landwirtschaftliche Betriebsobjekte nur 25 % (Abs 7) |
@@ -48,6 +48,7 @@ Zitate (Wortlaut RIS):
 * **Wien, Sportförderungsbeitragsgesetz § 3 (`LWI40018001`):** „Der Sportförderungsbeitrag beträgt 12,5 vH des Entgeltes für die Teilnahme an der Sportveranstaltung“; § 4 Abs 1 (`LWI40002457`): „Steuerpflichtig ist der Unternehmer bzw. die Unternehmerin der Sportveranstaltung.“
 * **Wien, Umweltabgabengesetz § 4 (`LWI40002600`):** „Die Umweltabgaben sind durch Verordnungen der Landesregierung festzusetzen.“ § 6 Abs 1 (`LWI40002602`): „Die Abgabe ist vom Wasserabnehmer (§ 7 Wasserversorgungsgesetz 1960) zu entrichten.“
 * **Kärnten, K-MBAG § 6 Abs 1 lit b (`LKT40010568`):** „für nicht unter lit. a fallende Motorfahrzeuge 1,90 Euro pro kW Antriebsleistung“. Verordnung LGBl. Nr. 93/2024 § 1: „b) für nicht unter lit. a fallende Motorfahrzeuge 2,49 Euro pro kW Antriebsleistung“, „1,64 Euro“ für E-Antrieb, „Der Mindestbetrag gemäß § 3 Abs. 2 Z 3 K-MBAG ist 6.540 Euro“, in Kraft ab 1. Jänner 2025.
+* **Kärnten, K-MBAG § 3 Abs 2 Z 3:** bis 31. 12. 2026 (`LKT40010567`): „die jährlichen Einnahmen 5.000 Euro und die jährlichen Betriebsstunden 70 Betriebsstunden übersteigen“; ab 1. 1. 2027 (`LKT40021124`): „die jährlichen Einnahmen 7.000 Euro und die jährlichen Betriebsstunden 70 Betriebsstunden übersteigen“. Die übrigen Absätze von § 3 sind in beiden Fassungen wörtlich gleich.
 * **Niederösterreich, § 3 (`LNO40021092`):** „Für das für ein Grundstück im Pflichtbereich (§ 3 NÖ AWG 1992) zugeteilte oder für ein Grundstück auf Grund eines Ansuchens vereinbarte jährliche Restmüllbehältervolumen ist eine Seuchenvorsorgeabgabe zu entrichten.“ § 5 (`LNO40004033`): „Zur Entrichtung der Seuchenvorsorgeabgabe ist der Eigentümer des Grundstückes (§ 3) verpflichtet.“
 * **Steiermark, Kurabgabegesetz 1980, § 3 Abs 1 (`LST40010272`):** „Die Kurabgabe darf den Höchstbetrag von 1 Euro für die Übernachtung nicht überschreiten.“
 * **Steiermark, Baugesetz § 15 (`LST40031259`):** „Die Bauabgabe errechnet sich aus dem Produkt von Einheitssatz je Quadratmeter und der Bruttogeschoßfläche.“ „Dabei sind Erdgeschosse zur Gänze, die übrigen Geschosse (Tiefgaragengeschosse, Keller, Obergeschosse, Dachgeschosse u. dgl.) zur Hälfte zu berechnen.“
@@ -84,7 +85,7 @@ die Verringerung auf 25 % für Betriebsobjekte (Abs 7) und die Entfall-Fälle (A
 
 * Die Anrechnung von Gebühren und die Herabsetzung bei der Wiener Umweltabgabe, die Abgaben auf Abwasser und Müll im Einzelnen (Satz, Menge, Pauschalen).
 * Die Deckelung der Unternehmer (100 ORF-Beiträge), die Aufteilung nach Arbeitslöhnen, die Vergütung der ORF-Beitrags Service GmbH (Kärnten 2,2 vH, Tirol 2,2 v. H., Salzburg 3,25 %).
-* Die weiteren Ausnahmen der Motorbootabgabe, der Mindestbetrag (§ 3 Abs 2 Z 3 K-MBAG, nach der Verordnung LGBl. Nr. 93/2024 6.540 Euro), die Frist zur Geltendmachung der Gewerbsmäßigkeit.
+* Die weiteren Ausnahmen der Motorbootabgabe (modelliert ist nur die Einnahmengrenze der Gewerbsmäßigkeit, `gewerbsmaessigAnzunehmen`; als geltender Wert 2026 der Mindestbetrag der Verordnung LGBl. Nr. 93/2024 von 6.540 Euro), die Frist zur Geltendmachung der Gewerbsmäßigkeit.
 * Die Frist und Fälligkeit der Seuchenvorsorgeabgabe, die Aufteilung auf Miteigentümer (VwGH Ra 2022/13/0106).
 * Die Kurorte und Kurordnungen, die Ermäßigung bei Sozialversicherungsträgern (20 %), die Einhebung durch die Unterkunftgeber.
 * Salzburg: Die Landes-Rundfunkabgabe ist als Gesetzestext ausgewiesen (`salzburg_rundfunk_gesetz`), ob sie angewendet wird, ist offen.
@@ -180,6 +181,21 @@ def motorboot (f : Fassung) (s : Stufe) (elektro : Bool) (kwZehntel : Nat) : Mot
     | .geltend, .stichtag2026 => .cent (if elektro then 164 else kwZehntel * 249 / 10)
     | _, .ab2027 => .cent (if elektro then 246 else kwZehntel * 374 / 10)
 
+/-- Kärnten, § 3 Abs 2 Z 3 K-MBAG: Grenze der jährlichen Einnahmen in Euro, die für eine ausschließlich gewerbsmäßige Verwendung **überstiegen**
+    werden muss. Grundbetrag: Gesetz, 5.000 Euro bis 31. 12. 2026, 7.000 Euro ab 1. 1. 2027. Geltender Wert: bis 31. 12. 2026 der Mindestbetrag
+    der Verordnung LGBl. Nr. 93/2024 (6.540 Euro, ab 1. 1. 2025), ab 1. 1. 2027 der Betrag des Gesetzes (Lesart: keine spätere Verordnung gefunden, wie beim Monatsbetrag je kW). -/
+def gewerbeEinnahmenGrenze : Fassung → Stufe → Nat
+  | .stichtag2026, .grundbetrag => 5000
+  | .stichtag2026, .geltend => 6540
+  | .ab2027, _ => 7000
+
+/-- Kärnten, § 3 Abs 2 K-MBAG: Eine ausschließlich gewerbsmäßige Verwendung (Ausnahme nach Abs 1 Z 5) ist „nur dann anzunehmen“, wenn sie im Rahmen eines
+    Konzessionsbetriebes erfolgt (Z 1), mit der Absicht auf Dauer und nachhaltige Einnahmen (Z 2) und die jährlichen Einnahmen die Grenze
+    `gewerbeEinnahmenGrenze` und die jährlichen Betriebsstunden 70 **übersteigen** (Z 3). Konzession und Absicht sind Eingaben; das ist die notwendige Bedingung,
+    die Aufzeichnung und der Nachweis (Abs 3) sind nicht modelliert. -/
+def gewerbsmaessigAnzunehmen (f : Fassung) (s : Stufe) (konzessionsbetrieb absicht : Bool) (einnahmenEuro betriebsstunden : Nat) : Bool :=
+  konzessionsbetrieb && absicht && decide (gewerbeEinnahmenGrenze f s < einnahmenEuro) && decide (70 < betriebsstunden)
+
 /-! ## Niederösterreich: Seuchenvorsorgeabgabe -/
 
 /-- Die Seuchenvorsorgeabgabe je Jahr in Cent bei einem jährlichen Restmüllbehältervolumen von `liter` Litern.
@@ -256,6 +272,15 @@ theorem motorboot_drei_werte :
 theorem motorboot_befreiung :
     motorboot .stichtag2026 .grundbetrag false 9 = .befreit ∧ motorboot .stichtag2026 .grundbetrag false 10 = .cent 190 ∧
     motorboot .stichtag2026 .grundbetrag true 43 = .befreit ∧ motorboot .stichtag2026 .grundbetrag true 44 = .cent 125 := by decide
+
+/-- Kärnten: Die Einnahmengrenze der Gewerbsmäßigkeit (Grundbetrag) steigt am 1. 1. 2027 von 5.000 auf 7.000 Euro, der geltende Wert 2026 ist 6.540 Euro (Verordnung);
+    die Grenze und 70 Betriebsstunden müssen überstiegen werden. -/
+theorem motorboot_gewerbe_grenze :
+    gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag true true 5000 71 = false ∧ gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag true true 5001 71 = true ∧
+    gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 6540 71 = false ∧ gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 6541 71 = true ∧
+    gewerbsmaessigAnzunehmen .ab2027 .grundbetrag true true 5001 71 = false ∧ gewerbsmaessigAnzunehmen .ab2027 .grundbetrag true true 7000 71 = false ∧
+    gewerbsmaessigAnzunehmen .ab2027 .grundbetrag true true 7001 71 = true ∧ gewerbsmaessigAnzunehmen .ab2027 .geltend true true 7001 70 = false ∧
+    gewerbsmaessigAnzunehmen .ab2027 .grundbetrag false true 9000 100 = false := by decide
 
 /-- Niederösterreich: bis 3.500 Liter 15,00 Euro, 3.501 Liter 19,40 Euro (eine angefangene weitere 1.000), 4.500 Liter 19,40 Euro, 4.501 Liter 23,80 Euro; ab 2027 16,90 Euro und 5,00 Euro. -/
 theorem noe_seuche_stufen :

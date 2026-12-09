@@ -23,7 +23,7 @@ Abgefragt: `ris.py judikatur "WAG 2018 §94"` und `"WAG 2018 §95"` beim OGH (`J
 ## Befunde
 
 * **„oder“ ohne „höher“ (`hoechstbetrag`, `lesarten_niedrigerer_hoechstens_hoeherer`):** § 94 und § 95 Abs 1 und 2 (natürliche Personen) sowie § 96 Abs 3 (juristische Personen) nennen die Obergrenzen mit „oder“: 5 Millionen Euro, das Zweifache des Nutzens (soweit bezifferbar) und bei juristischen Personen 10 vH des Gesamtumsatzes. Anders als § 141 BörseG (der den höheren Betrag ausdrücklich nennt, siehe `BoerseG.Strafen`)
-  sagt das WAG nicht, welche Obergrenze gilt. Das Modell rechnet daher beide Lesarten (`Lesart.hoeherer`: Strafe bis zur höchsten der genannten Obergrenzen; `Lesart.niedrigerer`: Strafe bis zur niedrigsten); die Strafe ist in der engeren Lesart nie höher als in der weiteren. **Lesart:** Welche gilt, entscheidet das Gesetz nicht; die weite Lesart folgt dem Zweck der Richtlinie, das Gesetz sagt es nicht.
+  sagt das WAG nicht, welche Obergrenze gilt. Das Modell rechnet daher beide Lesarten (`Lesart.hoeherer`: Strafe bis zur höchsten der genannten Obergrenzen; `Lesart.niedrigerer`: Strafe bis zur niedrigsten); die Strafe ist in der engeren Lesart nie höher als in der weiteren. **Lesart, gestützt auf Unionsrecht, keine Entscheidung:** Welche gilt, sagt das WAG nicht; die weite Lesart (`Lesart.hoeherer`) ist die richtlinienkonforme. Art 70 Abs 6 lit h der Richtlinie 2014/65/EU (MiFID II; EU-Amtsblatt, Wortlaut gelesen) verlangt „maximale Geldbußen in mindestens zweifacher Höhe des aus dem Verstoß gezogenen Nutzens, soweit sich dieser beziffern lässt, auch wenn dieser Betrag über die unter den Buchstaben f und g genannten Maximalbeträge hinausgeht.“ Eine Obergrenze, die bei einem Nutzen über 2,5 Millionen Euro bei den 5 Millionen Euro endet (`Lesart.niedrigerer`), erfüllt das nicht. Die Erläuterungen zur Regierungsvorlage 1661 der Beilagen XXV. GP sagen zu §§ 94 bis 96 nur: „Setzt Art. 70 MiFID II um.“ Der Unionsrechtswortlaut allein bindet die Auslegung nicht und ersetzt keine Entscheidung; eine Entscheidung des VwGH oder des BVwG dazu wurde nicht gefunden. Die enge Lesart bleibt als Vergleich im Modell.
 * **Juristische Person nur für § 94 und § 95 Abs 1 und 2 (`juristische_person_nur_kernverstoesse`):** § 96 Abs 1 und 2 verweisen nur auf § 94 und § 95 Abs 1 und 2. Für die anderen Verstöße (Abs 3 bis 8, feste Beträge) kennt das Modell keine Geldstrafe gegen die juristische Person und gibt `none` zurück. Das heißt nicht, dass es keine Verantwortlichkeit gibt: Der Verantwortliche (§ 9 VStG) wird nach § 95 bestraft.
 * **Feste Beträge (`rahmen`):** § 95 Abs 3 bis 8: 60 000, 20 000 (Jahresabschluss, Ausscheiden aus der Sicherungseinrichtung, Abs 4 Z 1 und 2), 100 000 (Rechnungslegung und Verordnungen, Abs 4 Z 3 und 4, § 95 Abs 5), 20 000 (Abs 6), 60 000 (Abs 7) und 50 000 Euro (Abs 8).
   Z 5 des Abs 4 ist aufgehoben (Anmerkung im RIS-Text); das Modell bildet sie nicht ab.
@@ -101,7 +101,7 @@ inductive Taeter where
   | juristisch
   deriving DecidableEq, Repr
 
-/-- Welche der mit „oder“ verbundenen Obergrenzen gilt? **Lesart:** das Gesetz sagt es nicht. -/
+/-- Welche der mit „oder“ verbundenen Obergrenzen gilt? **Lesart:** das Gesetz sagt es nicht; die höhere ist die richtlinienkonforme (Art 70 Abs 6 lit h MiFID II, siehe Befunde; keine Entscheidung). -/
 inductive Lesart where
   /-- Die höchste der genannten Obergrenzen. -/
   | hoeherer

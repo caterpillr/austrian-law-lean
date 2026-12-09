@@ -73,7 +73,12 @@ Entscheidung vor.
 Vertragserklärung meinen). Liegt der Ausweis am Tag der Vorlage noch im zehnten Jahr, am Tag der Vertragserklärung aber
 darüber, gibt das Modell `offen` (`Offen.alterZwischenVorlageUndErklaerung`). Die Frist von 14 Tagen rechnet nach § 902 Abs 1 ABGB
 (Tag des Vertragsabschlusses nicht mitgezählt) und verschiebt ein Fristende auf Sonntag oder Feiertag nach § 903 Satz 3
-ABGB (die Aushändigung ist eine „Leistung“); ein Samstag verschiebt nicht. Die Feiertage liefert der Aufrufer. Der
+ABGB (die Aushändigung ist eine „Leistung“); ein Samstag verschiebt nicht. Die Aushändigungspflicht des § 4 Abs 1 ist eine Leistung des
+Verkäufers an den Käufer, § 903 Satz 3 ABGB gilt dafür unmittelbar. Für die Verwaltungsübertretung des § 9 Abs 2 Z 2 EAVG (Aushändigung
+unterlassen) ist die Verschiebung **Lesart**: Nach OGH RS0117587 (1 Ob 9/03k; 10 ObS 90/20p; 10 ObS 184/21p; ECLI:AT:OGH0002:2003:RS0117587) ist „der
+Ablauf einer materiell-rechtlichen Frist des Verwaltungsrechts […] an sich in analoger Anwendung der §§ 902f ABGB zu ermitteln, soweit es an
+spezifischen verwaltungsrechtlichen Regeln mangelt“; eine Entscheidung speziell zur Strafbarkeit nach § 9 Abs 2 Z 2 gibt es nicht. Die Feiertage
+liefert der Aufrufer. Der
 „Vertragsabschluss“ ist der Tag, an dem der Vertrag zustande kommt.
 
 ## Nicht modelliert

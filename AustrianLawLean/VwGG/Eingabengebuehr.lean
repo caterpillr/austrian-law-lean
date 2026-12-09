@@ -64,6 +64,11 @@ Abfrage `ris.py judikatur "VwGG §24a" --gericht Vwgh --anzahl 20 --text` (39 Tr
   24a Z 6 VwGG das Finanzamt Österreich zuständig.“
 * **VwGH Ra 2018/11/0082, 9. 7. 2020** (`ECLI:AT:VWGH:2020:RA2018110082.L11`): „Im Hinblick auf die Gebührenbefreiung nach § 23
   BEinstG kommt ein Ersatz der Eingabengebühr (vor dem Verfahren vor dem VwGH) nicht in Betracht.“
+* **VwGH Fr 2026/04/0025, 6. 11. 2026** (`ECLI:AT:VWGH:2026:FR2026040025.F01`, miterledigt Fr 2026/04/0026 bis 0028),
+  Rechtssatz: „Die jeweils für die einzelnen Fristsetzungsanträge zu entrichtende Gebühr nach § 24a VwGG war
+  hingegen allen Antragstellern zuzusprechen“ (der Aufwandersatz nach § 53 Abs 2 nur der Erstantragstellerin). Das
+  bestätigt Ra 2021/17/0026 oben und die Zählung je Antrag (`gesamtgebuehr`): Getrennte Anträge lösen je eine Gebühr
+  aus, ein gemeinsamer nur eine.
 * Zur Wirkung der Verfahrenshilfe auf die Gebührenschuld ergeht die Rechtsprechung des VfGH zu § 64 Abs 3 ZPO
   (`AustrianLawLean.VfGG.Eingabengebuehr`); für den VwGH ist im RIS nicht ausdrücklich entschieden, ob eine nach der
   Überreichung beantragte Befreiung zurückwirkt. Das Modell überträgt § 64 Abs 3 ZPO (Lesart 3).

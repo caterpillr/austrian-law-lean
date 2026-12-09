@@ -83,6 +83,14 @@ Abgefragt: `ris.py judikatur "IFG §11"` beim VwGH (8 Rechtssätze), `"IFG §6"`
 * **VwGH Ra 2025/03/0009** (ECLI:AT:VWGH:2026:RA2025030009.L10): Das Verwaltungsgericht hat die
   betroffenen Unterlagen anzufordern, wenn sie nicht im Verwaltungsakt enthalten sind (nicht
   modelliert).
+* **VwGH Fr 2026/09/0007** (9. November 2026, ECLI:AT:VWGH:2026:FR2026090007.F01 bis .F03 und .F06, § 11 Abs 2 IFG),
+  F02: „Gemäß § 11 Abs. 2 IFG hat das VwG binnen zwei Monaten zu entscheiden; die Behörde hat dem VwG die
+  Beschwerde unter Anschluss der Akten des Verwaltungsverfahrens unverzüglich vorzulegen.“ F03: „Ein auf einem
+  rechtlich nicht zugelassenen Weg eingebrachtes Anbringen gilt als nicht eingebracht“ (E-Mail ist beim BVwG kein
+  zulässiger Weg). F06: Legt die Behörde nicht unverzüglich auf zulässigem Weg vor, hat die Partei die Möglichkeit
+  zur Vorlage der Beschwerde „mit der Rechtsfolge, dass die Entscheidungsfrist zu laufen beginnt“. Das Modell hat
+  die Zwei-Monats-Frist des Verwaltungsgerichts nur gegenüber Privaten (§ 14 Abs 8); Vorlage und Beginn der Frist
+  nach § 11 Abs 2 sind nicht modelliert (siehe „Nicht modelliert“).
 
 ## Befunde
 

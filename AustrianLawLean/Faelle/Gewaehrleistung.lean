@@ -146,16 +146,16 @@ theorem garantiekarte :
     (Rechtsakt mit Reparierbarkeitsanforderungen, vom Hersteller noch sicherzustellen) besteht die Pflicht des Herstellers zum
     Reparaturvertrag; hätte der Ausfall am 18. November 2029 stattgefunden, noch nicht. -/
 theorem reparatur_nach_frist :
-    Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2030, 2, 1⟩ = true ∧
+    Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2030, 2, 1⟩ true = true ∧
     Garantie.reparaturpflicht
       { verbraucherVerlangt := true, rechtsaktMitReparierbarkeit := true, reparierbarkeitNochSicherzustellen := true,
         reparaturMoeglich := true, vonVerbraucherErworben := true,
-        defektAusserhalbGewaehrleistung := Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2030, 2, 1⟩ } =
+        defektAusserhalbGewaehrleistung := Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2030, 2, 1⟩ true } =
       .vertragsschlussPflicht ∧
     Garantie.reparaturpflicht
       { verbraucherVerlangt := true, rechtsaktMitReparierbarkeit := true, reparierbarkeitNochSicherzustellen := true,
         reparaturMoeglich := true, vonVerbraucherErworben := true,
-        defektAusserhalbGewaehrleistung := Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2029, 11, 18⟩ } =
+        defektAusserhalbGewaehrleistung := Garantie.ausserhalbGewaehrleistung uebergabe 36 ⟨2029, 11, 18⟩ true } =
       .keinePflicht .innerhalbGewaehrleistung := by
   decide
 

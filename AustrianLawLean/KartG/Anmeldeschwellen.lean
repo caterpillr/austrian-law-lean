@@ -63,7 +63,11 @@ Abgefragt: `ris.py judikatur "KartG 2005 §9" --gericht Justiz --text` (sieben R
   `Zusammenschluss.klassifiziere`.
 * § 9 Abs 4 gilt für Zusammenschlüsse, „auf die Abs. 1 nicht anwendbar ist“. Das Modell liest das so, dass auch ein nach Abs 2 von Abs 1
   ausgenommener Zusammenschluss darunter fällt (Lesart; der Wortlaut „Ausgenommen von Abs. 1 sind“ spricht dafür, entschieden ist es im Modell
-  nicht). Der Wert der Gegenleistung steht in Cent in der Eingabe. Auch der Wert 200 Millionen Euro genau genügt nicht („mehr als“).
+  nicht). **Beleg (Leitlinie, keine Entscheidung):** Der Leitfaden Transaktionswert-Schwellen für die Anmeldepflicht von Zusammenschlussvorhaben (§ 35 Abs. 1a GWB und § 9 Abs. 4 KartG), Jänner 2022
+  (Bundeskartellamt und Bundeswettbewerbsbehörde), sagt in Rz 7: „Die Schwellen des § 35 Abs. 1a GWB und des § 9 Abs. 4 KartG sind subsidiär zu den umsatzbasierten Kriterien des § 35 Abs. 1 GWB und
+  § 9 Abs. 1 bis 3 KartG anzuwenden. An der Anwendungspraxis der letztgenannten Kriterien ändern die Schwellen des § 35 Abs. 1a GWB und des § 9 Abs. 4 KartG nichts.“ Der Leitfaden bindet weder die Gerichte noch den
+  Bundeskartellanwalt (Fußnote 1: „In Österreich kann er auch die Amtspartei Bundeskartellanwalt nicht binden.“); er stützt nur die Modellannahme, dass Abs 4 hinter Abs 1 bis 3 zurücktritt und sonst greift. (Ein Hinweis vom August 2025 im
+  Leitfaden betrifft die deutsche Schwelle nach dem Beschluss des Bundesgerichtshofs vom 17. 6. 2025, KVR 77/22.) Der Wert der Gegenleistung steht in Cent in der Eingabe. Auch der Wert 200 Millionen Euro genau genügt nicht („mehr als“).
 * Dass ein Zusammenschluss im Sinn des § 7 vorliegt, ist die erste Eingabe von `anmeldepflicht`.
 
 ## Befunde

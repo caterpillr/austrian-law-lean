@@ -305,7 +305,7 @@ def fassung(gesetzesnummer: str, art: str, nummer: str, datum: str, land: str | 
         "Gesetzesnummer": gesetzesnummer,
         "Abschnitt.Von": nummer,
         "Abschnitt.Bis": nummer,
-        "Abschnitt.Typ": "Paragraph" if "§" in art else "Artikel",
+        "Abschnitt.Typ": "Paragraph" if "§" in art else "Anlage" if art.lower().startswith("anl") else "Artikel",
         "Fassung.FassungVom": datum,
     })
     gesucht = norm_nummer(f"{art} {nummer}")
@@ -351,10 +351,13 @@ def stand(pfad: str, speichern: bool) -> int:
         meldungen = []
         land = n.get("land")
         key = (land, n["gesetzesnummer"])
-        if key in gesetz_cache:
+        # `gilt_ab` in stand.json: die Norm ist kundgemacht, gilt aber erst ab diesem Tag (Jahreswechsel-Verordnungen);
+        # bis dahin wird ihre Fassung an diesem Tag abgefragt statt „gilt heute nicht mehr“ zu melden.
+        pruef_tag = max(heute.isoformat(), n.get("gilt_ab", ""))
+        if key in gesetz_cache and pruef_tag == heute.isoformat():
             f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
         else:
-            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], heute.isoformat(), land)
+            f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], pruef_tag, land)
         if f_ is None:
             # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
             if not (n.get("ausser_kraft") and n["ausser_kraft"] < heute.isoformat()):

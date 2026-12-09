@@ -88,6 +88,15 @@ Zu § 10 und § 28 VGG kein Rechtssatz.
   einer Zahl von Monaten (`12 < monate`); beide stimmen überein, wenn dort angefangene Monate eingesetzt werden (genau ein
   Jahr = 12, ein Tag mehr = 13). Mit ganzen Monaten (Zulassung 31. Jänner 2026, Vertrag 15. Februar 2027: 12 ganze Monate)
   fiele dort ein Vertrag heraus, den dieses Modul zulässt (`#eval` im Review `reviews/2026-12-09-ap149.md`).
+* **Ein Jahr einmal, unabhängig von Zeitpunkt und Teil (Lesart, gestützt auf die Materialien; keine Entscheidung):** § 10 Abs 2a („so verlängert sich die
+  Gewährleistungsfrist einmal um ein Jahr“) lässt die Frage offen, was bei mehreren Mängeln oder bei einer Verbesserung eines Teils der Ware gilt. Die Erläuterungen
+  zur Regierungsvorlage 530 der Beilagen XXVIII. GP (WaRUG, zu Z 2, § 10 Abs 2a VGG; die Erläuterungen gehören zur Regierungsvorlage, das Gesetz wurde danach
+  geändert, BGBl. I Nr. 60/2026) sagen: „Kommen zeitlich versetzt mehrere Mängel hervor, die jeweils durch Verbesserung beseitigt werden, so kommt es nach § 10 Abs. 2a nur zu
+  einer einmaligen Verlängerung um ein Jahr. Unabhängig vom Zeitpunkt der Verbesserung wird die Gewährleistungsfrist demnach durch § 10 Abs. 2a auf insgesamt drei Jahre
+  verlängert.“ und „Die Verlängerung der Gewährleistungsfrist ist nicht auf den verbesserten Teil der Ware eingeschränkt.“ Das Modell (`fristMonate`: höchstens 12 Monate
+  zusätzlich, einerlei wie viele Verbesserungen; `frist_nach_reparatur`, `display_beweislast` im Fall) stimmt damit überein. Die Unterbrechung der Verjährung durch Anerkennung des
+  Mangels (§ 1497 ABGB) bleibt daneben bestehen (nicht modelliert). Offen laut den Materialien: ob die Verlängerung nur eintritt, wenn der Verbraucher auch den Austausch hätte wählen
+  können („lässt diese Richtlinie offen“).
 * **Gewährleistungsfrist bei verkürzter Gebrauchtware:** Die Verlängerung nach Abs 2a addiert sich zu den 12 Monaten
   (Wortlaut: „verlängert sich die Gewährleistungsfrist“; nicht durch Rechtsprechung belegt).
 

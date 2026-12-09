@@ -40,12 +40,13 @@ theorem frage_kontrollzone_249_gramm :
 /-! ## Haftung und Versicherung -/
 
 /-- **Frage:** Meine Drohne wiegt drei Kilogramm. Ist meine Haftung für einen Unfall nach dem Luftfahrtgesetz mit 500 000 Sonderziehungsrechten (SZR) begrenzt, und muss meine Haftpflichtversicherung mindestens über diese Summe lauten, wenn ich die Drohne als
-    Privatperson halte? **Antwort:** Ja, wenn die Drohne als „selbständig im Fluge verwendbares Luftfahrtgerät“ gilt (so rechnet das Modell): Ein solches Gerät unter 20 Kilogramm Gewicht haftet nach § 151 Abs 2 LFG je Unfall bis zu 500 000 SZR, und die Haftpflichtversicherung ist mindestens über die in § 151 vorgesehenen Beträge abzuschließen (§ 164 Abs 1 LFG); bei einer
-    Drohne im Sinn des Unionsrechts gilt das über § 24j Abs 3 LFG, außer sie fliegt in der „offenen“ Kategorie und muss nicht registriert werden. Gilt die Drohne dagegen als Luftfahrzeug, greift die Staffel nach der höchstzulässigen Abflugmasse (§ 151 Abs 1): bei weniger als 500 Kilogramm 750 000 SZR; das Gesetz sagt nicht ausdrücklich, was für Drohnen gilt. Wie viel Euro ein SZR sind, sagt das Gesetz nicht (es kommt auf den Umrechnungszeitpunkt an); andere Anspruchsgrundlagen sind hier nicht gerechnet. -/
+    Privatperson halte? **Antwort:** Nein, die Grenze liegt bei 750 000 SZR. Eine Drohne ist ein Luftfahrzeug: § 22 Abs 1 Z 2 LFG nimmt unbemannte Luftfahrzeuge ausdrücklich aus dem „Luftfahrtgerät“ aus, und die §§ 24f Abs 4 und 24j Abs 3 LFG wenden die Haftungs- und Versicherungsbestimmungen für
+    Luftfahrzeuge (§§ 146 bis 168) auf sie an (bei Unionsrecht außer in der „offenen“ Kategorie ohne Registrierungspflicht). Es gilt daher die Staffel des § 151 Abs 1 LFG nach der höchstzulässigen Abflugmasse: bei weniger als 500 Kilogramm 750 000 SZR je Unfall, nicht die 500 000 SZR des Abs 2 (die gelten für Hängegleiter, Paragleiter, Fallschirme und
+    selbständig im Fluge verwendbares Luftfahrtgerät unter 20 Kilogramm, zB Fesselballone). Die Haftpflichtversicherung ist mindestens über die in § 151 vorgesehenen Beträge abzuschließen (§ 164 Abs 1 LFG), hier also über 750 000 SZR. Das ist die Auslegung aus dem Wortlaut; eine Entscheidung dazu gibt es nicht. Wie viel Euro ein SZR sind, sagt das Gesetz nicht (es kommt auf den Umrechnungszeitpunkt an); andere Anspruchsgrundlagen sind hier nicht gerechnet. -/
 theorem frage_haftung_drei_kilo :
-    LFG.Haftung.hoechstbetragSZR ⟨.luftfahrtgeraet, 3000, 3000⟩ = 500000 ∧
-    LFG.Versicherung.mindestsumme .sonstiger ⟨.luftfahrtgeraet, 3000, 3000⟩ = .mindestens 500000 ∧
-    LFG.Haftung.hoechstbetragSZR ⟨.luftfahrzeug, 3000, 3000⟩ = 750000 := by
+    LFG.Haftung.hoechstbetragSZR ⟨.luftfahrzeug, 3000, 3000⟩ = 750000 ∧
+    LFG.Versicherung.mindestsumme .sonstiger ⟨.luftfahrzeug, 3000, 3000⟩ = .mindestens 750000 ∧
+    LFG.Haftung.hoechstbetragSZR ⟨.luftfahrtgeraet, 3000, 3000⟩ = 500000 := by
   decide
 
 /-! ## Strafe -/

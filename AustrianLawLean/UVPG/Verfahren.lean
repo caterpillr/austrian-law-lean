@@ -21,6 +21,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **VwGH Ra 2024/04/0428, 27. 4. 2026, Rechtssatz `L04`** (UVPG 2000 § 3 Abs 7): „Eine rechtskräftige Feststellung nach § 3 Abs. 7 UVP-G 2000 erzeugt Bindung für alle relevanten Verfahren (vgl. das hg. Erkenntnis vom 17. Mai 2001, Zl. 99/07/0064).“ Das Modell gibt die Bindung nicht wieder (Wirkung der Rechtskraft); es rechnet nur die Frist der Feststellung.
 * **VwGH Ra 2026/07/0013, 17. 9. 2026, Rechtssatz `L02`** (UVPG 2000 § 3 Abs 7, Feststellungsverfahren): „Das UVP-Feststellungsverfahren wäre seines Sinnes weitgehend entkleidet, wenn die rechtskräftig getroffene Feststellung in nachfolgenden Verfahren keine Bedeutung hätte (VwGH 15.4.2025, Ra 2025/04/0013 bis 0025).“
+* **VwGH Ro 2024/03/0016, 11. 11. 2026, Rechtssatz `J02`** (UVPG 2000 § 3 Abs 3, § 17 Abs 6): „Die Fristen nach
+  § 17 Abs. 6 UVP-G 2000 erfüllen demnach insbesondere den Zweck solcher in den Materiengesetzen vorgesehenen
+  Befristungen.“ (Fristen für die Fertigstellung des Vorhabens in der UVP-Genehmigung.) Das Modell rechnet nur
+  die Verfahrensfristen (§ 3 Abs 6 und 7, § 7, § 9); die Fristen nach § 17 Abs 6 sind nicht modelliert.
 
 ## Befunde
 

@@ -66,6 +66,17 @@ Abfrage: `ris.py judikatur "UStG 1994 §12" --gericht Vwgh` (599 Treffer, die er
 * VwGH 22.4.2026, Ra 2023/15/0099, ECLI:AT:VWGH:2026:RA2023150099.L02: „Eine solche, nur aufgrund der
   Rechnung geschuldete Umsatzsteuer, berechtigt nicht zum Vorsteuerabzug“ (zu § 11 Abs 12 und § 12).
   Im Modell: `steuerTatsaechlichGeschuldet = false`.
+* VwGH 2. 9. 2026, Ra 2023/15/0056, Rechtssätze L01 bis L05, L07, L09 und L10 (ECLI:AT:VWGH:2026:RA2023150056.L01 usw.;
+  Normen: KStG § 8 Abs 2, § 12 Abs 2 Z 2 lit a), Stammrechtssatz L01: „wird eine mit der Vermietung in
+  Zusammenhang stehende Vorleistung vom Vermieter zur Gänze für verdeckte Ausschüttungen iSd § 8 Abs. 2
+  KStG 1988 bezogen und tritt damit der Vorsteuerausschluss des § 12 Abs. 2 Z 2 lit. a UStG 1994 ein“;
+  L03: „Kommt es zum Vorsteuerausschluss gemäß § 12 Abs. 2 Z 2 lit. a UStG 1994, unterliegt die
+  Vermietungstätigkeit nicht der Umsatzsteuer“; L02: im Allgemeinen sei „ein Renditesatz in der
+  Bandbreite von 3 bis 5 %“ zu erzielen (Renditemiete). **Anwendung** (nicht im Rechtssatz): Das Modell
+  übernimmt den Ausschluss der Z 2 lit a als Eingabe (`Bezug.ausgabenNichtAbzugsfaehig`); ob bei der
+  Überlassung von Wohnimmobilien an Gesellschafter eine verdeckte Ausschüttung vorliegt (Fremdüblichkeit
+  der Miete, Renditemiete, repräsentatives Wohngebäude), ist nicht modelliert. Die Rechtssätze
+  bestätigen das Modell nicht und widersprechen ihm nicht.
 
 ## Befunde
 

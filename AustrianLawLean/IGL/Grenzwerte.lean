@@ -9,6 +9,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzg
 Zitate:
 * **§ 3 Abs 1 IG-L:** „Im gesamten Bundesgebiet gelten die unter Bedachtnahme auf die einschlägigen wissenschaftlichen Erkenntnisse in den Anlagen 1 und 2 festgelegten Immissionsgrenzwerte zum dauerhaften Schutz der menschlichen Gesundheit.“ **Abs 2:** „Für die Luftschadstoffe Schwefeldioxid und Stickstoffdioxid gelten im gesamten Bundesgebiet die in Anlage 4 festgelegten Alarmwerte.“
 * **Anlage 1a (Auszug):** „Als Immissionsgrenzwert der Konzentration zum dauerhaften Schutz der menschlichen Gesundheit in ganz Österreich gelten die Werte in nachfolgender Tabelle“ (µg/m³; Kohlenstoffmonoxid mg/m³): Schwefeldioxid HMW 200, TMW 120; Kohlenstoffmonoxid MW8 10; Stickstoffdioxid HMW 200, JMW 30; PM 10 TMW 50, JMW 40; Blei in PM 10 JMW 0,5; Benzol JMW 5. Fußnote *** zu PM 10 TMW: „Pro Kalenderjahr ist die folgende Zahl von Überschreitungen zulässig: ab Inkrafttreten des Gesetzes bis 2004: 35; von 2005 bis 2009: 30; ab 2010: 25.“ **Anlage 1b:** „Als Immissionsgrenzwert der Konzentration von PM 2,5 gilt der Wert von 25 […] als Mittelwert während eines Kalenderjahres (Jahresmittelwert).“ (Einheit µg/m³)
+* **Anlage 1a Fußnote **) (Stickstoffdioxid JMW, RIS `NOR40192316`, Fassung unverändert seit 26. 4. 2017):** „Der Immissionsgrenzwert von 30 µg/m 3 ist ab 1. Jänner 2012 einzuhalten. […] Die Toleranzmarge von 5 µg/m 3 gilt gleich bleibend ab 1. Jänner 2010. Im Jahr 2012 ist eine Evaluierung der Wirkung der Toleranzmarge für die Jahre 2010 und 2011 durchzuführen. Auf Grundlage dieser Evaluierung hat der Bundesminister für Land- und Forstwirtschaft, Umwelt und Wasserwirtschaft im Einvernehmen mit dem Bundesminister für Wirtschaft, Familie und Jugend gegebenenfalls den Entfall der Toleranzmarge mit Verordnung anzuordnen.“ Eine Verordnung zum Entfall steht nicht im RIS (Titelsuche ergebnislos). Behörden rechnen mit 35 µg/m³ (Stadt Wien, Luftgütebericht: „Der Wert setzt sich aus dem Grenzwert von 30 µg/m 3 und einer Toleranzmarge von 5 µg/m 3 zusammen. […] Das ist bisher nicht erfolgt, der Grenzwert beträgt daher 35 µg/m 3 .“; Sekundärquelle). Ein nicht kundgemachter Entwurf einer Neufassung (IG-L 2027) soll die Marge nach der Recherche zum Issue abschaffen; das ist nicht Rechtslage und nicht abgebildet.
 * **Anlage 4:** „Als Alarmwerte gelten nachfolgende Werte: Schwefeldioxid: 500 […] als gleitender Dreistundenmittelwert gemessen. Stickstoffdioxid: 400 […] als gleitender Dreistundenmittelwert gemessen.“ (Einheit µg/m³)
 * **Anlage 6 lit a:** „Eine Überschreitung eines Immissionsgrenzwerts eines bestimmten Luftschadstoffes liegt unter Berücksichtigung der festgelegten Überschreitungsmöglichkeiten und Toleranzmargen dann vor, wenn bei einem Immissionsgrenzwert auch nur ein Messwert oder ein errechneter Wert numerisch größer als der Immissionsgrenzwert ist. Ein Messwert ist dann größer als der Immissionsgrenzwert, wenn die letzte Stelle des Immissionsgrenzwerts um die Ziffer „1“ überschritten wird; sind die Messwerte um eine Stelle genauer angegeben, ist der Immissionsgrenzwert überschritten, wenn diese Stelle größer/gleich der Ziffer „5“ ist.“
 * **Anlage 6 lit c (Auszug):** „Mindestanzahl der gültigen Halbstundenmittelwerte (HMW) bzw. Tagesmittelwerte (TMW) zur Berechnung von Kennwerten: Kennwert Mindestanzahl der HMW Dreistundenmittelwert (MW3) 4 Achtstundenmittelwert (MW8) 12 Tagesmittelwert (TMW) 40 … Kennwert Mindestanzahl der TMW Jahresmittelwert (JMW) 90% […] während des Jahres“ (mit Fußnote 1: „Um systematische Einflüsse (Tagesgang) zu vermeiden, sind in diesem Fall mehr als 75% der HMW des Tages erforderlich.“, bezogen auf den Tagesmittelwert).
@@ -27,11 +28,11 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "IG-L §3" --gericht Vwgh --text`, `.
 * **Jahresmittel braucht 90 % der Tagesmittelwerte (`jmw_datenverfuegbarkeit`):** In einem Jahr mit 365 Tagen sind 329 gültige Tagesmittelwerte nötig (90 % sind 328,5; auf ganze Tage aufgerundet), im Schaltjahr 330 (90 % von 366 sind 329,4).
 * **Alarm endet erst, wenn alle Messstellen unter dem Alarmwert sind (`alarmende_alle_messstellen`).**
 
-**Annahmen:** (1) Die Messwerte sind Eingaben in der Einheit der letzten Stelle des Grenzwerts (bei Blei Zehntel µg/m³, sonst ganze Einheiten); ein um eine Stelle genauerer Messwert ist in einem Zehntel dieser Einheit angegeben. (2) Die Anlage 6 lit a gilt nach ihrem Wortlaut für Immissionsgrenzwerte; für Alarmwerte wird sie sinngemäß angewendet (Annahme; § 7 Abs 2 sagt dasselbe für den AEI). (3) Ob ein Messwert gültig ist und ob eine Messstelle nach § 5 betrieben wird, ist Eingabe. (4) Der Schaltjahrbezug des Jahresmittels folgt `Grundlagen.Datum.schaltjahr`.
+**Annahmen:** (1) Die Messwerte sind Eingaben in der Einheit der letzten Stelle des Grenzwerts (bei Blei Zehntel µg/m³, sonst ganze Einheiten); ein um eine Stelle genauerer Messwert ist in einem Zehntel dieser Einheit angegeben. (2) Die Anlage 6 lit a gilt nach ihrem Wortlaut für Immissionsgrenzwerte; für Alarmwerte wird sie sinngemäß angewendet (Annahme; § 7 Abs 2 sagt dasselbe für den AEI). (3) Ob ein Messwert gültig ist und ob eine Messstelle nach § 5 betrieben wird, ist Eingabe. (4) Der Schaltjahrbezug des Jahresmittels folgt `Grundlagen.Datum.schaltjahr`. (5) **Toleranzmarge Stickstoffdioxid:** Der Grenzwert des Jahresmittelwerts bleibt 30 µg/m³; für die Überschreitung zählt nach Anlage 6 lit a („unter Berücksichtigung der festgelegten Überschreitungsmöglichkeiten und Toleranzmargen“) und der Fußnote **) die Toleranzmarge von 5 µg/m³, die „gleich bleibend ab 1. Jänner 2010“ gilt und mangels Entfalls-Verordnung weitergilt: Überschritten ist der Wert also erst ab 36 µg/m³ (`Grenzwert.toleranzmarge`, `Grenzwert.ueberschreitungsschwelle`, `no2_toleranzmarge`). Ob § 16 Abs 1 („um mehr als 10 […] gemäß Anlage 1a“) auf 30 oder 35 aufbaut, ist nicht entschieden; `IGL.Fahrverbot` rechnet mit dem Grenzwert 30 (**Lesart**, keine Entscheidung).
 
 ## Nicht modelliert
 
-* Die Anlage 2 (weitere Immissionsgrenzwerte), die Anlagen 5, 5a bis 5c (Zielwerte), 7 und 8 (AEI), der Schwefeldioxid-Sonderfall der Fußnote *) (drei Halbstundenmittelwerte pro Tag bis 350 µg/m³, höchstens 48 im Kalenderjahr), die Toleranzmarge der Fußnote **) für Stickstoffdioxid (Wortlaut: 5 µg/m³ „gleich bleibend ab 1. Jänner 2010“, Entfall nur „gegebenenfalls … mit Verordnung“ nach einer Evaluierung 2012; eine Entfalls-Verordnung wurde im RIS nicht gefunden; das Modell rechnet ohne Toleranzmarge mit 30 µg/m³), die Grenzwerte für Arsen, Kadmium, Nickel und Benzo(a)pyren (Anlage 1a, ng/m³), Kennwerte wie Winter- und Perzentilwerte, die Verordnungsermächtigung des § 3 Abs 5, das Messkonzept (§ 4) und die Messstellen (§ 5).
+* Die Anlage 2 (weitere Immissionsgrenzwerte), die Anlagen 5, 5a bis 5c (Zielwerte), 7 und 8 (AEI), der Schwefeldioxid-Sonderfall der Fußnote *) (drei Halbstundenmittelwerte pro Tag bis 350 µg/m³, höchstens 48 im Kalenderjahr), die Grenzwerte für Arsen, Kadmium, Nickel und Benzo(a)pyren (Anlage 1a, ng/m³), Kennwerte wie Winter- und Perzentilwerte, die Verordnungsermächtigung des § 3 Abs 5, das Messkonzept (§ 4) und die Messstellen (§ 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -50,7 +51,7 @@ inductive Grenzwert where
   | coMw8
   /-- Stickstoffdioxid, Halbstundenmittelwert (200 µg/m³). -/
   | no2Hmw
-  /-- Stickstoffdioxid, Jahresmittelwert (30 µg/m³). -/
+  /-- Stickstoffdioxid, Jahresmittelwert (30 µg/m³, dazu Toleranzmarge 5 µg/m³: überschritten erst ab mehr als 35 µg/m³). -/
   | no2Jmw
   /-- PM 10, Tagesmittelwert (50 µg/m³, mit zulässigen Überschreitungen). -/
   | pm10Tmw
@@ -77,6 +78,16 @@ def Grenzwert.wert : Grenzwert → Nat
   | .bleiJmw => 5
   | .benzolJmw => 5
 
+/-- Die Toleranzmarge, die zum Grenzwert hinzukommt (Anlage 1a Fußnote **): für den Stickstoffdioxid-Jahresmittelwert 5 µg/m³ (gleich bleibend ab 1. Jänner 2010; die in der
+    Fußnote vorgesehene Verordnung zum Entfall ist nicht ergangen), sonst 0. -/
+def Grenzwert.toleranzmarge : Grenzwert → Nat
+  | .no2Jmw => 5
+  | _ => 0
+
+/-- Der Wert, ab dem eine Überschreitung vorliegt: Grenzwert plus Toleranzmarge (Anlage 6 lit a: „unter Berücksichtigung der … Toleranzmargen“); die Überschreitung
+    verlangt einen Messwert darüber (siehe `ueberschreitet`). -/
+def Grenzwert.ueberschreitungsschwelle (gw : Grenzwert) : Nat := gw.wert + gw.toleranzmarge
+
 /-- Wie genau der Messwert angegeben ist: in der Einheit der letzten Stelle des Grenzwerts oder um eine Stelle genauer (Zehntel dieser Einheit). -/
 inductive Genauigkeit where
   | gleich
@@ -88,9 +99,9 @@ def ueberschreitet (g : Nat) (messwert : Nat) : Genauigkeit → Bool
   | .gleich => decide (g < messwert)
   | .eineStelleMehr => decide (10 * g + 5 ≤ messwert)
 
-/-- Überschreitet der Messwert den Grenzwert nach Anlage 6 lit a? -/
+/-- Überschreitet der Messwert den Grenzwert nach Anlage 6 lit a, unter Berücksichtigung der Toleranzmarge (Stickstoffdioxid-Jahresmittelwert: ab mehr als 35 µg/m³)? -/
 def Grenzwert.ueberschritten (gw : Grenzwert) (messwert : Nat) (gen : Genauigkeit) : Bool :=
-  ueberschreitet gw.wert messwert gen
+  ueberschreitet gw.ueberschreitungsschwelle messwert gen
 
 /-- Anlage 1a Fußnote ***: Zulässige Überschreitungen des PM-10-Tagesmittelwerts je Kalenderjahr: bis 2004: 35, 2005 bis 2009: 30, ab 2010: 25. -/
 def pm10ZulaessigeTage (jahr : Nat) : Nat :=
@@ -131,8 +142,17 @@ def alarmEnde (ueberschrittenJeMessstelle : List Bool) : Bool := ueberschrittenJ
 
 /-- Genau der Grenzwert ist keine Überschreitung; ein Zähler darüber schon (ganze Einheit). -/
 theorem gleich_ist_keine_ueberschreitung (gw : Grenzwert) :
-    gw.ueberschritten gw.wert .gleich = false ∧ gw.ueberschritten (gw.wert + 1) .gleich = true := by
+    gw.ueberschritten gw.ueberschreitungsschwelle .gleich = false ∧ gw.ueberschritten (gw.ueberschreitungsschwelle + 1) .gleich = true := by
   cases gw <;> decide
+
+/-- Toleranzmarge beim Stickstoffdioxid-Jahresmittelwert (Anlage 1a Fußnote **): Der Grenzwert bleibt 30 µg/m³, überschritten ist er erst ab 36 µg/m³; 35 µg/m³ genau
+    (30 plus Marge 5) sind keine Überschreitung. Die anderen Grenzwerte haben keine Marge (PM 10 Tagesmittelwert: 51 überschreitet, 50 nicht). -/
+theorem no2_toleranzmarge :
+    Grenzwert.no2Jmw.wert = 30 ∧ Grenzwert.no2Jmw.toleranzmarge = 5 ∧
+    Grenzwert.no2Jmw.ueberschritten 30 .gleich = false ∧ Grenzwert.no2Jmw.ueberschritten 35 .gleich = false ∧
+    Grenzwert.no2Jmw.ueberschritten 36 .gleich = true ∧
+    Grenzwert.pm10Tmw.ueberschritten 50 .gleich = false ∧ Grenzwert.pm10Tmw.ueberschritten 51 .gleich = true := by
+  decide
 
 /-- Bei einer Stelle mehr: 50,4 überschreitet den PM-10-Tagesmittelwert nicht, 50,5 schon (in Zehnteln: 504 und 505); ebenso Blei: 0,50 nicht, 0,55 schon (in Hundertsteln: 50 und 55). -/
 theorem halbe_stelle :

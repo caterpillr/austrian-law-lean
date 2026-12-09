@@ -123,6 +123,7 @@ nach dem Gesetz das ganze Einkommen des Jahres, nicht die einzelne Einkunft, und
 
 ## Nicht modelliert
 
+* § 102 Abs 1 Z 2 lit b EStG (Veranlagung lohnsteuerpflichtiger Einkünfte nach § 70 Abs 2 Z 1): Ab 1. Jänner 2027 (`NOR40280838`) kommt ein vierter Spiegelstrich dazu („ein Aktivitätsfreibetrag nach § 105a berücksichtigt wurde, aber die Voraussetzungen nicht vorlagen oder ein nicht zustehender Betrag berücksichtigt wurde“); die Beträge der lit b sind im Modell nicht abgebildet, die Änderung berührt nur diese Ziffer.
 * Die Abgrenzung der Tatbestände des § 99 Abs 1 (insbesondere „ausgeübt oder verwertet“, § 28 Abs 1 Z 3, Beratung, Gestellung), Z 6 (Immobilien
   bestimmter Gebilde), die Verordnung zur Gegenseitigkeit (§ 99 Abs 1a), die zugelassene juristische Person für Urheberrechte (§ 99 Abs 3),
   Doppelbesteuerungsabkommen, die DBA-Entlastungsverordnung und die Entlastung an der Quelle, die Rückerstattung und die Befreiung nach § 99a

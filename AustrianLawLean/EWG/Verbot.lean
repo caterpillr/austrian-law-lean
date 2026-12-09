@@ -66,7 +66,15 @@ Abgefragt: `ris.py judikatur "EWG §3"`, `"EWG 2024 §3"` (Justiz und Verwaltung
 
 **Annahmen:** Die Ausnahmen nach Abs 2 lit a und b gelten für alle drei genannten Gruppen (so ist der Satz gegliedert: Die lit a
 und b stehen hinter der Aufzählung „dezentrale Anlagen …, zentrale Anlagen … sowie Anschlüsse …“ und nehmen auf Zulassung,
-Rechtsgeschäft und Verfahren Bezug). Der zweite Satz des Abs 1 (Anschluss an nicht qualitätsgesicherte Fernwärme) gilt wie der erste
+Rechtsgeschäft und Verfahren Bezug). **Lesart,
+gestützt auf die Erläuterungen zur Regierungsvorlage 2268 der Beilagen XXVII. GP, keine Entscheidung:** Die Erläuterungen nennen § 3 Abs 2
+insgesamt eine Übergangsbestimmung: „§ 3 Abs. 2 beinhaltet zudem Übergangsbestimmungen für bereits laufende Geschäftsfälle und Verfahren,
+die nach den bisher geltenden gesetzlichen Bestimmungen zu behandeln sind.“ und am Schluss „§ 3 Abs. 2 beinhaltet Übergangsbestimmungen für im
+Zeitpunkt der Kundmachung laufende Geschäftsfälle und anhängige Verfahren, die nach den bisher geltenden gesetzlichen Bestimmungen zu behandeln
+sind; § 3 Abs. 3 bezeichnet Anlagen, die vom Gebot des § 3 Abs. 1 ausgenommen sind.“ Das stützt die Annahme für alle drei Gruppen. Offen
+bleibt, ob „Rechtsgeschäft über den Erwerb der Anlage“ (lit a) auf einen Fernwärmeanschluss passt (Wortlautfrage; die Materialien sagen
+nicht, dass der Fernwärmeanschluss selbst keine Folgen auslöse); das Modell behandelt den Abschluss des Anschlussvertrags wie den Erwerb
+(`abs2Gruppe`, `uebergangsgrund`). Der zweite Satz des Abs 1 (Anschluss an nicht qualitätsgesicherte Fernwärme) gilt wie der erste
 für neue Baulichkeiten (Überschrift des Paragraphen: „Wärmebereitstellung für neue Baulichkeiten“). Die Eignung für gasförmige fossile
 Brennstoffe trifft nach dem Wortlaut auch eine zentrale Anlage, die daneben fossile Brennstoffe anderer Art verwenden kann;
 fossiles Flüssiggas (Z 7) zählt nicht zu den „gasförmigen fossilen Brennstoffen“ (Z 8). Als Tag des Inkrafttretens gilt der 29. Februar
@@ -167,7 +175,7 @@ def verbotsgrund : Wesen → Option Verbotsgrund
 
 /-- Gehört die Anlage zu den Gruppen, für die § 3 Abs 2 eine Übergangsausnahme vorsieht: dezentrale, für fossile Brennstoffe
     geeignete Anlagen; zentrale, für gasförmige fossile Brennstoffe geeignete Anlagen; Anschlüsse an nicht qualitätsgesicherte
-    Fernwärme? -/
+    Fernwärme? (Alle drei Gruppen: Lesart, gestützt auf die Erläuterungen zur RV 2268 d.B. XXVII. GP; Restzweifel bei Fernwärmeanschlüssen, siehe Annahmen.) -/
 def abs2Gruppe : Wesen → Bool
   | .brennstoffAnlage .dezentral l => kannFossilBetreiben l
   | .brennstoffAnlage .zentral l => l.any (fun e => decide (e = .gasfoermigFossil))
@@ -175,7 +183,8 @@ def abs2Gruppe : Wesen → Bool
   | .fernwaermeAnschluss _ => false
 
 /-- Ob Lit a oder b greift: Lit a: keine Zulassung erforderlich und das Erwerbsgeschäft vor dem Inkrafttreten (29. 2. 2024)
-    abgeschlossen; lit b: vor dem Inkrafttreten Zulassung beantragt. -/
+    abgeschlossen; lit b: vor dem Inkrafttreten Zulassung beantragt. Bei einem Fernwärmeanschluss ist „Erwerb der Anlage“ der Abschluss des Anschlussvertrags
+    (Lesart, siehe Annahmen). -/
 def uebergangsgrund (u : Uebergang) : Option Uebergangsgrund :=
   if u.keineZulassungErforderlich &&
      (match u.erwerbAbgeschlossenAm with | some d => Datum.lt d inkrafttreten | none => false)
