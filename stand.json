@@ -41224,6 +41224,42 @@
         "AustrianLawLean/LAG/Kuendigung.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
+    },
+    {
+      "kurz": "VBO 1995",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40000984",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Wochenfrist endet mit Ablauf eines Samstags (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "W-BedG",
+      "gesetzesnummer": "20000547",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LWI40012009",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Ablauf einer Woche ab Zugang (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40015981",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 1: Wortlaut wie § 33 VBG (Issue #125)"
     }
   ],
   "judikatur": [
