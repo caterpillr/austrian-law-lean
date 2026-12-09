@@ -73,7 +73,10 @@ der Scheidung; es wird hier nicht modelliert. Eine Rechtsprechung, die die Vorau
   Abs 2 gilt aber immer.
 
 **Annahmen:** Zeiten sind ganze Monate; „seit drei (sechs) Jahren“ heißt im Modell mindestens 36
-(72) Monate, „seit mindestens einem halben Jahr“ mindestens 6 Monate. Ob eine Eheverfehlung schwer, die
+(72) Monate, „seit mindestens einem halben Jahr“ mindestens 6 Monate. Bei den Fristen des § 57 zählen die
+**verstrichenen Monate ohne den Tag gleicher Benennung** (Frist ab Kenntnis am 10. 1.: am 10. 7. sind es 5, am
+11. 7. sind es 6; Fristende nach § 902 Abs 2 ABGB); „binnen sechs Monaten“ heißt `< 6`, „zehn Jahre verstrichen“
+`< 120` (Review AP 162: mit `≤ 6` wären bei vollendeten Monaten bis zu 29 Tage zu viel zugelassen worden). Ob eine Eheverfehlung schwer, die
 Zerrüttung verschuldet, die Wiederherstellung zu erwarten oder die Scheidung für den Beklagten härter
 ist (Abwägung nach Abs 2 Satz 2), sind Wertungen und daher Parameter.
 
@@ -225,12 +228,13 @@ example :
 def verschuldensgrund (schuldhafteZerruettung klaegerSittlichGerechtfertigt : Bool) : Bool :=
   schuldhafteZerruettung && klaegerSittlichGerechtfertigt
 
-/-- § 57 EheG: Ist die Verschuldensklage noch zulässig? `monateMitGemeinschaftSeitKenntnis`: Monate
-    seit Kenntnis des Scheidungsgrundes, in denen die häusliche Gemeinschaft bestand (die Frist läuft
-    nach Abs 1 Satz 3 nicht, solange sie aufgehoben ist); `monateSeitEintritt`: Monate seit Eintritt
-    des Scheidungsgrundes (Abs 2: nach zehn Jahren nicht mehr zulässig). -/
+/-- § 57 EheG: Ist die Verschuldensklage noch zulässig? `monateMitGemeinschaftSeitKenntnis`: verstrichene
+    Monate seit Kenntnis des Scheidungsgrundes, in denen die häusliche Gemeinschaft bestand (die Frist läuft
+    nach Abs 1 Satz 3 nicht, solange sie aufgehoben ist), **ohne den Tag gleicher Benennung** (Kenntnis am
+    10. 1.: am 10. 7. sind es 5, am 11. 7. sind es 6; die Grenze ist `< 6`); `monateSeitEintritt`: ebenso die seit
+    Eintritt des Scheidungsgrundes verstrichenen Monate (Abs 2: nach zehn Jahren nicht mehr zulässig, `< 120`). -/
 def verschuldensklageZulaessig (monateMitGemeinschaftSeitKenntnis monateSeitEintritt : Nat) : Bool :=
-  decide (monateMitGemeinschaftSeitKenntnis ≤ 6) && decide (monateSeitEintritt < 120)
+  decide (monateMitGemeinschaftSeitKenntnis < 6) && decide (monateSeitEintritt < 120)
 
 /-- Befund (§ 57 Abs 2): Nach zehn Jahren ist die Verschuldensklage nie zulässig. -/
 theorem verschuldensklage_nach_zehn_jahren_nie (m n : Nat) (h : 120 ≤ n) :
@@ -239,9 +243,11 @@ theorem verschuldensklage_nach_zehn_jahren_nie (m n : Nat) (h : 120 ≤ n) :
   omega
 
 /-- Beispiel: Bei aufgehobener häuslicher Gemeinschaft zählen die Monate nicht; die Frist ist
-    erloschen nach sieben Monaten mit Gemeinschaft oder nach zehn Jahren. -/
+    erloschen, sobald sechs Monate mit Gemeinschaft verstrichen sind (fünf noch nicht), oder nach zehn Jahren. -/
 example :
     verschuldensklageZulaessig 0 60 = true ∧
+    verschuldensklageZulaessig 5 60 = true ∧
+    verschuldensklageZulaessig 6 60 = false ∧
     verschuldensklageZulaessig 7 60 = false ∧
     verschuldensklageZulaessig 3 120 = false ∧
     verschuldensgrund true true = true ∧ verschuldensgrund true false = false := by

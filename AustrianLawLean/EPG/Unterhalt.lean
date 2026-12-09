@@ -82,7 +82,7 @@ das EPG übertragen.
   angemessene Unterhalt abzüglich der zurechenbaren Einkünfte; gefährdet die Zahlung den eigenen angemessenen
   Unterhalt des Verpflichteten, wird er auf den Billigkeitsbetrag begrenzt, und er ist ganz befreit, wenn der
   Berechtigte aus dem Stamm seines Vermögens leben kann (`befreit_bei_vermoegensstamm`). Mehr eigene Einkünfte
-  senken den Betrag nie.
+  erhöhen den Betrag nie (er sinkt oder bleibt gleich).
 * **Der Erbe haftet nach Billigkeit, aber ohne § 20 Abs 2 (`nach_tod_verpflichteter`):** Außer der Beitragspflicht
   nach § 20 Abs 3 (sie erlischt) geht jede Unterhaltspflicht auf den Erben über; der Berechtigte muss sich die
   Herabsetzung auf den Billigkeitsbetrag gefallen lassen (`erbe_hoechstens_rente`).
@@ -94,7 +94,8 @@ das EPG übertragen.
 **Annahmen:** (1) Geld in Cent. (2) Zurechenbare Einkünfte, angemessener Unterhalt, Lebensbedarf, Billigkeitsbetrag
 und die Gefährdung des eigenen angemessenen Unterhalts sind Wertungen und daher Parameter; das Gesetz gibt keine
 Formel. (3) Der Fehlbetrag ist `angemessen - zurechenbar` (mit Klemmung bei 0); „soweit … nicht ausreichen“ heißt
-im Modell die Differenz. (4) Die Schuldlage ergibt sich aus dem Schuldausspruch (`EPG.Aufloesung.Schuldausspruch`).
+im Modell die Differenz. (4) Die Schuldlage ergibt sich aus dem Schuldausspruch nach § 17 (`EPG.Aufloesung.Schuldausspruch`); die
+Zuordnung (wer Kläger, wer Berechtigter ist) ist nicht modelliert, `Schuldlage` wird als Parameter gegeben.
 
 ## Nicht modelliert
 
@@ -212,7 +213,8 @@ def begrenzt (fehlbetrag : Nat) (gefaehrdet : Bool) (billig : Nat) : Nat :=
     ihm zumutbaren Erwerbstätigkeit; `gefaehrdet`: die Zahlung gefährdet den eigenen angemessenen Unterhalt des
     Verpflichteten; `billig`: der Betrag, der der Billigkeit entspricht; `ausStamm`: der Berechtigte kann den
     Unterhalt aus dem Stamm seines Vermögens bestreiten (Abs 2 Satz 3: dann ist der Verpflichtete bei
-    Gefährdung ganz befreit). -/
+    Gefährdung ganz befreit; für den Unterhalt nach Abs 4 gilt nach dessen letztem Satz nur Abs 2 Satz 1 und 2,
+    dort ist `ausStamm := false` zu setzen). -/
 def unterhaltsbetrag (angemessen zurechenbar : Nat) (gefaehrdet : Bool) (billig : Nat) (ausStamm : Bool) :
     Nat :=
   if gefaehrdet && ausStamm then 0 else begrenzt (angemessen - zurechenbar) gefaehrdet billig
@@ -223,7 +225,8 @@ theorem betrag_hoechstens_fehlbetrag (a z : Nat) (g : Bool) (b : Nat) (s : Bool)
   unfold unterhaltsbetrag begrenzt
   cases g <;> cases s <;> simp <;> omega
 
-/-- Befund: Mehr zurechenbare Einkünfte des Berechtigten senken den Unterhalt nie. -/
+/-- Befund: Mehr zurechenbare Einkünfte des Berechtigten erhöhen den Unterhalt nie (er sinkt oder bleibt gleich;
+    schwach monoton fallend in den Einkünften). -/
 theorem betrag_monoton_in_einkuenften (a z z' : Nat) (g : Bool) (b : Nat) (s : Bool) (h : z ≤ z') :
     unterhaltsbetrag a z' g b s ≤ unterhaltsbetrag a z g b s := by
   unfold unterhaltsbetrag begrenzt
@@ -319,7 +322,7 @@ example :
 def summeBisTod (rente volleMonateVorTod : Nat) : Nat := rente * (volleMonateVorTod + 1)
 
 /-- Befund (§ 22 Abs 3): Der Sterbemonat zählt voll: Die Summe ist um genau eine ganze Monatsrente höher als
-    für die vollen Monate vor dem Tod. -/
+    für die vollen Monate vor dem Tod (ausgewiesen: entfaltet `summeBisTod`). -/
 theorem summe_bis_tod (rente m : Nat) : summeBisTod rente m = rente * m + rente := by
   simp [summeBisTod, Nat.mul_add]
 

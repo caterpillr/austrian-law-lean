@@ -88,7 +88,9 @@ begründet) sind Parameter.
 
 **Wortlaut:** § 19 Abs 2 Z 4 EPG „sie den Verboten des § 5 Abs. 1 Z 3 zuwider zwischen Verwandten begründet
 worden ist“ (`NOR40270620`). § 5 Abs 1 hat seit 1. August 2025 nur noch die Ziffern 1 und 2 (`NOR40270619`);
-die Verwandtenverbote stehen in Z 2, Z 3 gibt es nicht.
+die Verwandtenverbote stehen in Z 2, Z 3 gibt es nicht. Für Partnerschaften, die vor dem 1. August 2025 begründet
+wurden, bleibt die Fassung vor dem EPaRÄG 2025 mit ihrer Z 3 anzuwenden (§ 45 Abs 5 Z 2, `NOR40270621`); der Verweis
+geht daher nur bei Partnerschaften ins Leere, die seit 1. August 2025 begründet wurden.
 
 **Materialien:** Nicht nachgelesen (ErläutRV zum EPaRÄG 2025, BGBl. I Nr. 46/2025). § 45 Abs 5 Z 1 nennt für
 die Novelle nur § 5 Abs 1 und § 19 Abs 3, nicht § 19 Abs 2.

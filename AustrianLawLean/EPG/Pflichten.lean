@@ -65,7 +65,10 @@ hier nicht verwendet wird; zu §§ 9, 11, 12 keine Treffer.
 
 **Annahmen:** (1) Geld in Cent. (2) Die Verjährung nach § 11 Abs 3 endet nach **Lesart** am Tag, der dem letzten
 Tag des Monats der Leistung sechs Jahre später entspricht (Frist nach Jahren wie § 902 Abs 2 ABGB); das EPG
-ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
+ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Randfall: Eine Leistung im Februar 2022 hat das
+Monatsende am 28. 2. 2022; das Modell endet die Frist am 28. 2. 2028, obwohl der Februar 2028 bis zum 29. dauert
+(`verjaehrungsEnde`, Klemmung nur bei fehlendem Tag); ob das Ende der letzte Tag des Monats ist, sagt das Gesetz
+nicht. (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
 Gründe, Unzumutbarkeit des Zusammenlebens, Rechtsmissbrauch und Unvermögen sind Wertungen und daher Parameter.
 
 ## Nicht modelliert

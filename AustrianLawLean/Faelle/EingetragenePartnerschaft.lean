@@ -17,7 +17,7 @@ Lena Berger (31) und Mira Huber (29) sind nicht verwandt, ledig und entscheidung
 begründen sie vor der zuständigen Behörde eine eingetragene Partnerschaft; beide sind persönlich und gleichzeitig
 anwesend, das Protokoll wird unterschrieben, eine Bedingung gibt es nicht. Lena zieht in Miras Wohnung, die Mira
 von ihrer Tante geerbt hat. Am 5. September 2027 verschenkt Mira ohne Lenas Zustimmung ein Sparbuch mit 8 000 Euro,
-das beide für gemeinsame Anschaffungen angespart hatten. Seit 1. Dezember 2027 hat Mira eine Beziehung zu einer
+das beide für gemeinsame Anschaffungen angespart hatten. Seit 1. Dezember 2027 hat Mira ein Verhältnis (Geschlechtsverkehr) mit einer
 anderen Frau; Lena erfährt das am 10. Jänner 2028. Die häusliche Gemeinschaft besteht weiter. Lena klagt am
 3. Juli 2028 auf Auflösung wegen Verschuldens; Miras Verhalten wird als schwere Verfehlung gewertet, Lena hat selbst
 keine Verfehlung begangen. Das Urteil wird am 15. Jänner 2029 rechtskräftig, Mira wird allein für schuldig erklärt.

@@ -67,7 +67,9 @@ Begründung der eingetragenen Partnerschaft ist im RIS nicht verzeichnet.
 **Annahmen:** (1) Das Alter ist in vollendeten Jahren gegeben. (2) Der Grad der Seitenlinie ist nach § 41 ABGB
 gezählt und gegeben (Geschwister: zweiter Grad, Onkel und Nichte: dritter Grad, Cousins: vierter Grad).
 (3) Ob eine Adoption noch besteht (§ 5 Abs 1 Z 2 letzter Satzteil), steht in `Adoption`: ein beendetes
-Adoptionsverhältnis gilt als `Adoption.keine`.
+Adoptionsverhältnis gilt als `Adoption.keine`. (4) „Verwandten bis zum vierten Grad der Seitenlinie“ im Adoptionssatz
+liest das Modell als Verwandte **des Adoptivkindes** (**Lesart**; der Wortlaut sagt nicht, wessen Verwandte gemeint
+sind, Rechtsprechung dazu wurde nicht gefunden).
 
 ## Nicht modelliert
 

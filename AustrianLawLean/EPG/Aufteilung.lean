@@ -66,8 +66,9 @@ nach Rechtsprechung zu klären).
 * **Zwei Jahre zurück (`verringerung_nach_zwei_jahren_nicht`):** Eine Verringerung des Vermögens wird nur
   einbezogen, wenn sie höchstens zwei Jahre vor der Klage (oder der Aufhebung der Lebensgemeinschaft) liegt, ohne
   Zustimmung geschah und der bisherigen Gestaltung widerspricht. Das Modell rechnet hier mit Kalenderdaten; das
-  Modell des § 91 Abs 1 EheG (`EheG.Aufteilung.verringerungEinzubeziehen`) rechnet mit ganzen Monaten und lässt
-  24 Monate und 26 Tage noch zu (`unterschied_zum_monatsmodell`).
+  Modell des § 91 Abs 1 EheG (`EheG.Aufteilung.verringerungEinzubeziehen`) rechnet mit verstrichenen Monaten ohne den
+  Tag gleicher Benennung und stimmt damit mit den Kalenderdaten überein (`monatsmodell_wie_kalenderdaten`; früher
+  rechnete es mit `≤ 24` und ließ 24 Monate und 26 Tage noch zu, behoben im Review AP 162).
 * **Ausgleichszahlung (`ausgleich_erhaelt_masse`):** Die Zahlung nach § 37 ändert die Summe der Werte nicht; bei
   gleichen Zuteilungen und halber Quote ist nichts zu zahlen. Das Modell übernimmt `EheG.Aufteilung.ausgleichszahlungAnB`.
 
@@ -187,13 +188,15 @@ theorem verringerung_beispiele :
     verringerungEinzubeziehen ⟨2025, 1, 1⟩ ⟨2026, 4, 5⟩ false false = false := by
   decide
 
-/-- Befund (Unterschied zum Monatsmodell des EheG): Eine Verringerung am 10. März 2024 und eine Klage am
-    5. April 2026 liegen 24 volle Monate (und 26 Tage) auseinander; das Monatsmodell des § 91 EheG lässt 24 Monate zu
-    (`true`), die Rechnung mit Kalenderdaten nicht (`false`). Wer das Monatsmodell mit vollen Monaten füttert,
-    nimmt Fälle auf, die der Wortlaut „frühestens zwei Jahre vor“ ausschließt. -/
-theorem unterschied_zum_monatsmodell :
-    EheG.Aufteilung.verringerungEinzubeziehen 24 false true = true ∧
-    verringerungEinzubeziehen ⟨2024, 3, 10⟩ ⟨2026, 4, 5⟩ false true = false := by
+/-- Befund (Vergleich mit dem Monatsmodell des EheG): Eine Verringerung am 10. März 2024 und eine Klage am
+    5. April 2026 liegen 24 Monate (und 26 Tage) auseinander, am 5. April 2024 und am 5. April 2026 genau zwei Jahre
+    (23 verstrichene Monate, der Tag gleicher Benennung zählt nicht mit). Das Monatsmodell des § 91 EheG
+    (`< 24`) und die Rechnung mit Kalenderdaten kommen in beiden Fällen zum selben Ergebnis. -/
+theorem monatsmodell_wie_kalenderdaten :
+    EheG.Aufteilung.verringerungEinzubeziehen 24 false true = false ∧
+    verringerungEinzubeziehen ⟨2024, 3, 10⟩ ⟨2026, 4, 5⟩ false true = false ∧
+    EheG.Aufteilung.verringerungEinzubeziehen 23 false true = true ∧
+    verringerungEinzubeziehen ⟨2024, 4, 5⟩ ⟨2026, 4, 5⟩ false true = true := by
   decide
 
 /-- § 37 Abs 1 EPG: Die Ausgleichszahlung in Cent, die A an B zu zahlen hat (negativ: B zahlt an A), wenn A

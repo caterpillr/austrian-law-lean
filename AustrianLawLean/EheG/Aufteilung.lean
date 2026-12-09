@@ -65,8 +65,13 @@ Aufteilungsquote ist ein Parameter (Ausdruck der Billigkeit nach § 83 Abs 1), k
   zu zahlen (`keine_zahlung_bei_gleichheit`).
 
 **Annahmen:** (1) Geld in Cent. (2) Der Wert der Aufteilungsmasse ist gegeben; die Bewertung ist nicht
-modelliert. (3) „Binnen einem Jahr“ heißt im Modell höchstens 12 Monate nach Rechtskraft; „frühestens
-zwei Jahre vor“ heißt höchstens 24 Monate vor Klage bzw. vor Aufhebung der Lebensgemeinschaft.
+modelliert. (3) Fristen in Monaten zählen **verstrichene Monate, ohne den Tag gleicher Benennung**
+(Fristende nach § 902 Abs 2 ABGB: Eine Frist von einem Jahr ab Rechtskraft am 15. 3. 2027 endet mit Ablauf des
+15. 3. 2028). Am 15. 3. 2028 sind seit dem 15. 3. 2027 erst 11 Monate verstrichen, am 16. 3. 2028 sind es 12.
+„Binnen einem Jahr“ heißt daher `monate < 12`, „frühestens zwei Jahre vor“ `monate < 24`. Wer mit
+vollendeten Monaten rechnet (Datumsdifferenz, am 15. 3. 2028 gleich 12), liegt am Tag gleicher Benennung um eins
+zu hoch; gerechnet mit „vollen Monaten“ und `≤` wären bis zu 29 Tage zu viel zugelassen worden (Review AP 162).
+Mit Kalenderdaten rechnet `EPG.Aufteilung`.
 (4) Die Quote in Prozent wählt der Aufrufer (Billigkeit, § 83); ganze Prozent genügen für das Modell.
 
 ## Nicht modelliert
@@ -202,19 +207,23 @@ theorem keine_zahlung_bei_gleichheit (x : Int) : ausgleichszahlungAnB x x 50 = 0
 example : ausgleichszahlungAnB 30000000 10000000 50 = 10000000 := by decide
 
 /-- § 91 Abs 1 EheG: Wird eine Verringerung (etwa Verschwendung, Verschenken) in die Aufteilung
-    einbezogen? Sie muss frühestens zwei Jahre (24 Monate) vor Klage (oder vor Aufhebung der
-    Lebensgemeinschaft) erfolgt sein, ohne Zustimmung des anderen, und der bisherigen Gestaltung der
-    Lebensverhältnisse widersprechen (Wertung, Parameter). -/
+    einbezogen? Sie muss frühestens zwei Jahre vor Klage (oder vor Aufhebung der Lebensgemeinschaft)
+    erfolgt sein, ohne Zustimmung des anderen, und der bisherigen Gestaltung der Lebensverhältnisse
+    widersprechen (Wertung, Parameter). `monateVorKlage`: die zwischen Verringerung und Klage (bzw.
+    Aufhebung) verstrichenen Monate, **ohne den Tag gleicher Benennung** (Verringerung am 5. 4. 2024, Klage am
+    5. 4. 2026: 23 Monate; am 6. 4. 2026: 24); die Grenze ist `< 24`. -/
 def verringerungEinzubeziehen (monateVorKlage : Nat) (zugestimmt widerspricht : Bool) : Bool :=
-  decide (monateVorKlage ≤ 24) && !zugestimmt && widerspricht
+  decide (monateVorKlage < 24) && !zugestimmt && widerspricht
 
-/-- § 95 EheG: Der Anspruch bleibt nur bestehen, wenn er binnen einem Jahr (12 Monaten) nach
-    Rechtskraft durch Vertrag oder Vergleich anerkannt oder gerichtlich geltend gemacht wird. -/
+/-- § 95 EheG: Der Anspruch bleibt nur bestehen, wenn er binnen einem Jahr nach Rechtskraft durch Vertrag
+    oder Vergleich anerkannt oder gerichtlich geltend gemacht wird. `monateSeitRechtskraft`: die seit der
+    Rechtskraft verstrichenen Monate, **ohne den Tag gleicher Benennung** (Rechtskraft am 15. 3. 2027: am
+    15. 3. 2028 sind es 11, am 16. 3. 2028 sind es 12); die Grenze ist `< 12`. -/
 def anspruchBleibt (monateSeitRechtskraft : Nat) (anerkanntOderGeltendGemacht : Bool) : Bool :=
-  decide (monateSeitRechtskraft ≤ 12) && anerkanntOderGeltendGemacht
+  decide (monateSeitRechtskraft < 12) && anerkanntOderGeltendGemacht
 
-/-- Befund: Nach Ablauf des Jahres bleibt der Anspruch nie bestehen. -/
-theorem aufteilung_nach_einem_jahr_erloschen (m : Nat) (h : 12 < m) (b : Bool) :
+/-- Befund: Nach Ablauf des Jahres (zwölf verstrichene Monate) bleibt der Anspruch nie bestehen. -/
+theorem aufteilung_nach_einem_jahr_erloschen (m : Nat) (h : 12 ≤ m) (b : Bool) :
     anspruchBleibt m b = false := by
   simp [anspruchBleibt]
   omega
@@ -224,6 +233,13 @@ example :
     verringerungEinzubeziehen 30 false true = false ∧
     verringerungEinzubeziehen 10 true true = false ∧
     anspruchBleibt 11 true = true ∧ anspruchBleibt 11 false = false ∧ anspruchBleibt 13 true = false := by
+  decide
+
+/-- Grenzfälle der Monatszählung: 23 verstrichene Monate (am Tag gleicher Benennung zwei Jahre später) sind noch
+    zulässig, 24 nicht mehr; ebenso 11 und 12 bei der Jahresfrist. -/
+example :
+    verringerungEinzubeziehen 23 false true = true ∧ verringerungEinzubeziehen 24 false true = false ∧
+    anspruchBleibt 11 true = true ∧ anspruchBleibt 12 true = false := by
   decide
 
 end AustrianLawLean.EheG.Aufteilung
