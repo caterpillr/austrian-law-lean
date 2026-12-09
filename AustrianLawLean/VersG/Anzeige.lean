@@ -110,6 +110,13 @@ Alle Zitate sind aus dem RIS gelesen.
   verneinte, dass das Unterlassen der Anzeige durch den Versammlungszweck gerechtfertigt war („im Sinne der zitierten
   Rechtsprechung zu Spontanversammlungen“), und stellte nicht fest, dass eine Spontanversammlung vorlag. Eine Entscheidung, die
   eine unterlassene Anzeige einer echten Spontanversammlung für straflos erklärt, wurde nicht gefunden.
+  **VfGH 20. 9. 2012, B1436/2010** (Rechtssatz `JFR_20120920_10B01436_01`, Entscheidungstext `JFT_20120920_10B01436_00`, Abschnitt 1.3.1):
+  Bei einer „nicht angemeldeten "Spontanversammlung"“ gegen einen Ball in der Hofburg unterfalle diese „dem Schutzbereich der
+  Versammlungsfreiheit“; ihre Auflösung sah der VfGH als nicht zu beanstanden an, weil die Behörde „in nachvollziehbarer Weise“
+  eine „Gefährdung der öffentlichen Sicherheit“ annahm. Die Entscheidung stützt die Auflösung also auf die Gefährdung, nicht auf die
+  fehlende Anzeige, und sagt zur Strafbarkeit nach § 19 nichts. Eine Verletzung der Versammlungsfreiheit durch Bestrafung der
+  unterlassenen Anzeige einer Spontanversammlung hat der VfGH in den gefundenen Entscheidungen (VfGH-Volltextsuche
+  „Spontanversammlung“, VwGH ebenso, Stand 9. 12. 2026) nicht ausgesprochen. Issue #104, teilweise: Die Strafbarkeit bleibt offen.
 * **Ausnahme für Kultus (§ 5).** LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025 (Entscheidungstext; Landesverwaltungsgericht,
   bindet den VfGH und VwGH nicht): Eine angezeigte Gebetswache vor einem Ambulatorium ist eine Versammlung, aber
   keine „in der hergebrachten Art“ stattfindende Kultusversammlung; „Allerdings sind Versammlungen oder Aufzüge
