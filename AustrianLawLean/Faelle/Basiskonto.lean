@@ -29,8 +29,9 @@ Kündigung? Und wann darf der Kontowechsel frühestens wirken?
   (§ 23 Abs 5 VZKG, `dragana_basiskonto`).
 * **Entgelt:** 150 Euro liegen über den 80 Euro des Gesetzestextes (§ 26 Abs 1 VZKG); 80 Euro
   wären zulässig, für schutzbedürftige Verbraucher aber nur 40 Euro (`dragana_entgelt`). Die
-  Beträge des Gesetzestextes sind nach § 26 Abs 3 VZKG kraft Gesetzes alle zwei Jahre mit dem VPI 2015 zu
-  valorisieren; die heutigen Grenzen sind daher höher und im Modell nicht festgestellt (siehe
+  Beträge des Gesetzestextes ändern sich nach § 26 Abs 3 VZKG ab 1. 1. 2019 alle zwei Jahre mit dem VPI 2015;
+  eine Kundmachung der neuen Beträge ist im Bundesgesetzblatt nicht auffindbar, die heutigen Grenzen sind daher
+  im Modell nicht festgestellt (Issue #57, teilweise; siehe
   `VZKG/Basiskonto.lean`). Das Beispiel wählt 150 Euro, damit es auch bei einer Valorisierung von rund einem
   Drittel zu viel bliebe.
 * **Kündigung:** Mehr als 24 Monate ohne Zahlungsvorgang ist ein Kündigungsgrund (§ 27 Abs 2 Z 2); die
@@ -57,8 +58,8 @@ VZKG § 23 (`NOR40266413`), § 24 (`NOR40189950`), § 25 (`NOR40181601`), § 26 
 * Ob Draganas Konto bei der Bank A tatsächlich die Dienste nicht mehr ermöglicht, ist Annahme des
   Sachverhalts (Parameter). Der Pfändungsschutz auf Konten nach der EO und die Schuldenregulierung nach
   der IO (siehe `EO/Existenzminimum.lean` und `IO/Schuldenregulierung.lean`) sind nicht verbunden.
-* Ob jemand zu den schutzbedürftigen Verbrauchern zählt (Verordnung nach § 26 Abs 2, hier nicht
-  verfügbar), die Valorisierung der Beträge, Beschwerde bei der FMA, Schadenersatz (§ 21), Informationen
+* Ob jemand zu den schutzbedürftigen Verbrauchern zählt (Verordnung nach § 26 Abs 2: BGBl. II
+  Nr. 255/2016, im Modell `Basiskonto.Schutzgruppen`; hier nicht angewandt), die Valorisierung der Beträge, Beschwerde bei der FMA, Schadenersatz (§ 21), Informationen
   und Begründung nach §§ 24 Abs 3, 27 Abs 4.
 
 Keine Rechtsauskunft. Siehe README.
