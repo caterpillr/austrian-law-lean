@@ -35634,6 +35634,9 @@
       "art": "§",
       "nummer": "171",
       "dokumentnummer": "NOR40280179",
+      "historisch": [
+        "NOR12157754"
+      ],
       "dateien": [
         "AustrianLawLean/LFG/Gebiete.lean"
       ]
