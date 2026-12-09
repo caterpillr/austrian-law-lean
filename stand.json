@@ -36511,6 +36511,10 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40279744",
+      "historisch": [
+        "NOR40215550",
+        "NOR40245730"
+      ],
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean",
         "AustrianLawLean/PartG/Valorisierung.lean",
@@ -36651,6 +36655,10 @@
       "art": "§",
       "nummer": "14",
       "dokumentnummer": "NOR40245754",
+      "historisch": [
+        "NOR40213794",
+        "NOR40215557"
+      ],
       "dateien": [
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
