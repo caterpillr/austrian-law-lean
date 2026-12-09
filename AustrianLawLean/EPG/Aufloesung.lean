@@ -38,6 +38,8 @@ Zitate:
 * **§ 15 Abs 3 EPG:** „Ist die häusliche Gemeinschaft der eingetragenen Partner seit drei Jahren aufgehoben, so
   kann jeder Teil wegen tiefgreifender unheilbarer Zerrüttung der eingetragenen Partnerschaft deren Auflösung
   mit Klage begehren. Dem Begehren ist jedenfalls stattzugeben.“
+* **§ 15 Abs 4 Satz 1 EPG:** „In den Fällen des Abs. 2 darf die eingetragene Partnerschaft nicht aufgelöst werden,
+  wenn das Auflösungsbegehren sittlich nicht gerechtfertigt ist.“
 * **§ 15 Abs 5 EPG:** „Ist die Lebensgemeinschaft der eingetragenen Partner seit mindestens einem halben Jahr
   aufgehoben, gestehen beide die unheilbare Zerrüttung des partnerschaftlichen Verhältnisses zu und besteht
   zwischen ihnen Einvernehmen über die Auflösung der eingetragenen Partnerschaft, so können sie die Auflösung
@@ -68,6 +70,23 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Materialien
+
+**ErläutRV 485 BlgNR XXIV. GP (Regierungsvorlage zum EPG), zu § 15 EPG** (www.parlament.gv.at, Dokument fnameorig_172332.html),
+gelesen am 9. Dezember 2026, zu Abs 3: „Nach Abs. 3 soll jeder Teil wegen tiefgreifender unheilbarer Zerrüttung der
+Lebensgemeinschaft deren Auflösung begehren können, wenn die häusliche Gemeinschaft seit drei Jahren aufgehoben ist.
+Um sowohl den Forderungen jener Interessenvertretungen, die ein liberales Auflösungsrecht befürworten, als auch jenen
+Stimmen, die dem Element der Dauer mehr Gewicht beimessen wollen, entgegenzukommen, wird vorgeschlagen, dass einem
+solchen Begehren anders als im Eherecht bereits nach dreijähriger Auflösung der häuslichen Gemeinschaft jedenfalls
+stattzugeben ist. § 55 Abs. 3 EheG soll also nicht übernommen werden.“ Zu Abs 4 sagen die Materialien nur: „Abs. 4
+sieht im Sinne des Gleichheitsgrundsatzes ein Korrektiv vor.“ Der Wortlaut des Abs 4 Satz 1 beschränkt die
+Härteklausel auf „die Fälle des Abs. 2“. § 43 Abs 1 EPG (`NOR40233249`, „Sinngemäß anwendbares Bundesrecht“) nennt § 55 EheG
+nicht (Z 27 erfasst nur „die gemeinsamen Kinder betreffenden ehe- und kindschaftsrechtlichen Bestimmungen“; § 55a EheG
+kommt nur in einer Aufzählung von Verfahren vor). Issue #168 gelöst: Wortlaut und Materialien
+entscheiden die Frage gleichlautend; Rechtsprechung des OGH zu § 15 Abs 3 EPG gibt es im RIS nicht (Abfragen:
+Norm „EPG § 15“, Volltext „eingetragene Partnerschaft“ mit „Zerrüttung“ bzw. „drei Jahren“; einziger Treffer
+RS0133880 zu Abs 1).
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "EPG §15"` (Justiz), ebenso zu §§ 14 und 16 (keine Treffer). **OGH RS0133880**
@@ -87,7 +106,10 @@ gleichlautenden Fristen des § 57 EheG wurde nicht auf das EPG übertragen.
   „jedenfalls“ stattzugeben. Das EheG gibt erst nach sechs Jahren („jedenfalls“, § 55 Abs 3 EheG) und kennt
   dazwischen die Abweisung bei erwarteter Wiederherstellung und die Härteklausel. Im Modell zeigt das
   `anders_als_eheg`: Nach vierzig Monaten weist das EheG-Modell das Begehren bei erwarteter Wiederherstellung
-  ab, das EPG-Modell gibt statt. Der Wortlaut des § 15 Abs 3 EPG kennt keine Abweisungsgründe.
+  ab, das EPG-Modell gibt statt. Der Wortlaut des § 15 Abs 3 EPG kennt keine Abweisungsgründe; die Härteklausel des Abs 4 gilt nur für „die Fälle des Abs. 2“,
+  und die Materialien (ErläutRV 485 BlgNR XXIV. GP, siehe Materialien) sagen ausdrücklich, dass § 55 Abs. 3 EheG „nicht übernommen“ werden soll und
+  dem Begehren „anders als im Eherecht bereits nach dreijähriger Auflösung der häuslichen Gemeinschaft jedenfalls
+  stattzugeben ist“ (Issue #168 gelöst; Rechtsprechung zu Abs 3 gibt es nicht).
 * **Einvernehmen wie bei der Ehe, ohne Kinderteil (`einvernehmlich_iff`, `aufloesung_iff_eheg_ohne_kinder`):**
   Die einvernehmliche Auflösung braucht ein halbes Jahr aufgehobene Lebensgemeinschaft, Zugeständnis und
   Einvernehmen und die schriftliche Vereinbarung über Unterhalt und vermögensrechtliche Ansprüche. Im
