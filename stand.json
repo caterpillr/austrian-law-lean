@@ -33445,7 +33445,10 @@
       "dateien": [
         "AustrianLawLean/WRG/Bewilligung.lean"
       ],
-      "notiz": "Fassung seit 1.10.1997: Erlöschen bei Unterbrechung über drei Jahre (lit g), Wiederaufnahmefrist mindestens ein Jahr"
+      "notiz": "Fassung seit 1.10.1997: Erlöschen bei Unterbrechung über drei Jahre (lit g), Wiederaufnahmefrist mindestens ein Jahr; Altfassung NOR12130564 (Stand 1. 1. 1991, Abs 2 wortgleich) im Kopf von WRG/Bewilligung.lean zitiert (Issue #137).",
+      "historisch": [
+        "NOR12130564"
+      ]
     },
     {
       "kurz": "WRG",
