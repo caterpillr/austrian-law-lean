@@ -108,6 +108,23 @@ Alle Zitate sind aus dem RIS gelesen.
   Argument des Gerichtshofes“ in 92/02/0204. VwGH 7. 9. 1988, 88/18/0097 (`JWR_1988180097_19880907X01`): Die
   Kundgebung einer internationalen Organisation „mittels Aufstellung eines Tisches“ ist nach § 82 Abs 1
   bewilligungspflichtig und erfüllt ohne Bewilligung „das Tatbild des § 99 Abs 3 lit d StVO“.
+* **Verkauf auf der Fahrbahn und eine Untergerichts-Anwendung (Issue #106, teilweise).** VfGH 16. 6. 1988, B11/87
+  (VfSlg 11733/1988, Rechtssatz `JFR_10119384_87B00011_01`): Verwaltungsstrafe nach § 82 Abs 1 iVm § 99 Abs 3
+  lit d StVO, „weil der Beschwerdeführer in zwei Fällen Zeitungen auf der Fahrbahn verkauft hatte, ohne im Besitz
+  einer entsprechenden behördlichen Bewilligung zu sein; keine Verletzung des Eigentumsrechts und der
+  Meinungsäußerungsfreiheit“; Leitsatz: „§82 Abs1 unbedenklich im Hinblick auf Art10 Abs2 MRK“. Das betrifft
+  den Verkauf auf der Fahrbahn, nicht eine Meinungskundgebung ohne Hilfsmittel auf dem Gehsteig; zu Schild,
+  Plakat oder Transparent sagt es nichts. Das Verwaltungsgericht Wien (VGW-031/079/10773/2022, 9. 11. 2023,
+  `ECLI:AT:LVWGWI:2023:VGW.031.079.10773.2022`, `LVWGT_WI_20231109_VGW_031_079_10773_2022_00`; kein Höchstgericht,
+  nicht bindend) verneinte die Ausnahme für das Verteilen von Impf-Flugblättern auf dem Gehsteig durch den
+  Beschwerdeführer „zusammen mit zumindest drei gleichgesinnten Begleitpersonen“: Es sei „von vornherein zu
+  befürchten“ gewesen, „dass Passanten aufgrund der Verteilaktion länger im betreffenden Gehsteigbereich an der
+  Kreuzung verweilen und damit den dortigen Fußgängerverkehr behindern würden“. Es gibt 92/02/0204 so wieder,
+  dass die Ausnahme das Verteilen „durch eine einzelne Person auf einem sehr breiten Gehsteig“ betrifft. Das
+  zeigt nur, wie ein Gericht die Beeinträchtigung (`geringfuegig`) beurteilt, nicht, dass die Ausnahme auf
+  Schilder oder Mahnwachen reicht. Gesucht ohne Treffer zu Schild, Plakat, Transparent, Mahnwache einer einzelnen
+  Person (VwGH, VfGH, LVwG; auch LVwG-S-2090/001-2024, NÖ, 15. 7. 2025: Informationsstand zweier Personen, keine
+  Frage der Ausnahme).
 * **Informationsstand ohne Versammlung.** VfGH 7. 10. 1985, B99/84 (VfSlg 10608/1985, Rechtssatz
   `JFR_10148993_84B00099_01`): „Aufstellung eines Informationsstandes für die Dauer von zwei Tagen - keine
   Versammlung iS des VersammlungsG 1953“.

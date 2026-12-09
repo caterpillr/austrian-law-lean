@@ -50065,6 +50065,14 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Valorisierung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §82",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+      ]
     }
   ],
   "abdeckung": [
