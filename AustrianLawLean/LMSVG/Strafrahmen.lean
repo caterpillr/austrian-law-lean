@@ -4,9 +4,13 @@ import AustrianLawLean.Grundlagen.Datum
 # Strafrahmen der Verwaltungsstrafen im Lebensmittelrecht (§ 90 LMSVG)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Lebensmittelsicherheits- und Verbraucherschutzgesetz (LMSVG,
-Gesetzesnummer 20004546): § 90 (`NOR40279514`, ab 1. September 2026). Frühere Fassungen, die das Modul braucht: `NOR40259021` (1. 1. 2024 bis 31. 8. 2026) und `NOR40240893` (1. 1. 2022 bis 31. 12. 2023), beide mit dem Strafrahmen von heute (zwischen den Fassungen
-ändern sich nur Verweise in Abs 3 Z 2 und Abs 4 Z 5); `NOR40192363` (bis 31. 12. 2021) und `NOR40153561` (7. 8. 2013 bis Februar 2020), beide mit Mindeststrafen. Vor dem 7. 8. 2013 galt eine andere Fassung
-(`NOR40122351`, Höchstbeträge 20 000 und 40 000 Euro); sie ist **nicht** modelliert.
+Gesetzesnummer 20004546): § 90 (`NOR40279514`, ab 1. September 2026, BGBl. I Nr. 75/2026). Alle Fassungen von § 90 im RIS (gelesen, Beträge und Mindeststrafe verglichen):
+`NOR40279514` (ab 1. 9. 2026), `NOR40259021` (1. 1. 2024 bis 31. 8. 2026), `NOR40240893` (1. 1. 2022 bis 31. 12. 2023, BGBl. I Nr. 256/2021), alle drei mit dem Strafrahmen von heute
+(zwischen ihnen ändern sich nur Verweise in Abs 3 Z 2, Abs 4 Z 1 und Abs 4 Z 5); `NOR40192363` (25. 4. 2017 bis 31. 12. 2021, BGBl. I Nr. 51/2017), `NOR40175754` (1. 1. 2016 bis 24. 4. 2017), `NOR40163943`
+(12. 8. 2014 bis 31. 12. 2015) und `NOR40153561` (7. 8. 2013 bis 11. 8. 2014, BGBl. I Nr. 171/2013), alle vier mit demselben Rahmen (50 000 und 100 000 Euro, Mindeststrafe 700 und 4000 Euro, Abs 5 und 6 wie heute). Vor dem 7. 8. 2013 galt
+eine andere Fassung (`NOR40122351`, Höchstbeträge 20 000 und 40 000 Euro); sie ist **nicht** modelliert. § 95 Abs 20 LMSVG (`NOR40279515`): „Auf strafbare Handlungen, die vor dem Inkrafttreten der § 81 Abs. 3 und § 90 Abs. 1 bis 4 in der Fassung
+des Bundesgesetzes BGBl. I Nr. 171/2013 begangen worden sind, sind die gerichtlichen Strafbestimmungen und die Verwaltungsstrafbestimmungen in der Fassung des Bundesgesetzes BGBl. I Nr. 80/2013 anzuwenden“ (das ist die Fassung vor dem 7. 8. 2013; sie
+ist hier nicht modelliert). Zur Änderung am 1. 1. 2022 steht in § 95 keine Übergangsbestimmung (Volltextsuche nach „§ 90“ in § 95: nur Abs 20, 36 und 40).
 Eine kundgemachte Fassung ab 1. Jänner 2027 gibt es nicht (Abfrage mit `--datum 2027-01-02`: dieselbe Dokumentnummer).
 Zu VStG § 1 Abs 2 (`NOR40147705`) siehe `Befunde`; zur Verjährung und Zuständigkeit `LMSVG/Verfolgung.lean`.
 
@@ -34,12 +38,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Treffer, die ersten zehn gelesen).
+Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Treffer, mit Text; die Rechtssätze zu Verschulden, Tatort, Spruch gelesen, alle 35 Texte nach „Wiederholung“, „Mindeststrafe“,
+„günstiger“ durchsucht: keine Aussage zum Wiederholungsfall, zur Mindeststrafe oder zur Günstigkeit bei § 90 LMSVG) und `ris.py judikatur "VStG §5 Abs1a" --gericht Vwgh`.
 * **VwGH Ra 2018/10/0085 (28. 5. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2018100085.L01`): „§ 90 Abs. 1 LMSVG 2006 enthält weder eine Bestimmung über das
   Verschulden, noch gehört zum Tatbestand des Inverkehrbringens von Lebensmitteln, die für den menschlichen Verzehr ungeeignet sind, der Eintritt eines
   Schadens oder einer Gefahr; es handelt sich somit um ein so genanntes Ungehorsamsdelikt. Eine Fahrlässigkeit des Bestraften wäre somit (nur) dann
   nicht anzunehmen, hätte er glaubhaft gemacht, dass ihn an der Verletzung der Verwaltungsvorschrift kein Verschulden trifft“. Das Modell stellt das als
   Typ dar: Ob Verschulden vorliegt, ist nicht berechnet; das Ergebnis `Fahrlaessigkeit.ohneWeiteresAnzunehmen` ist der Ausgangspunkt (siehe `LMSVG/Verfolgung.lean`).
+* **VwGH Ra 2019/03/0009 (21. 5. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030009.L04`) zu VStG § 1 Abs 2: „Rechtsänderungen nach abgeschlossener Tat berühren - bei Fehlen besonderer gegenteiliger Übergangsbestimmungen - eine bereits
+  eingetretene Strafbarkeit nicht und haben, wenn Taten der gleichen Art auch weiterhin strafbar bleiben, nach § 1 Abs. 2 VStG nur hinsichtlich der Strafe zur Folge, dass bis zur Fällung der verwaltungsbehördlichen Entscheidung iSd § 1 Abs. 2 leg. cit. ein für den Täter
+  günstigeres Recht zur Anwendung zu kommen hat. Im Zuge des verwaltungsgerichtlichen Verfahrens eingetretene Änderungen der Rechtslage sind im Bereich des Verwaltungsstrafrechts aber nicht erheblich“. Das Modell liest „Zeit der Entscheidung“ danach als den Tag der
+  verwaltungsbehördlichen Entscheidung (Annahme 6); der Rechtssatz betrifft VStG § 5 in der Fassung BGBl. I Nr. 57/2018 und sagt nichts zu § 90 LMSVG.
 * **VwGH Ra 2022/10/0087 (29. 7. 2022), Rechtssatz** (`ECLI:AT:VWGH:2022:RA2022100087.L01`) zu § 5 Abs 1a VStG: Ein Verschulden soll nach den
   Gesetzesmaterialien nicht anzunehmen sein, wenn der Verantwortliche nachweist, dass er eine qualitätsgesicherte Organisation eingerichtet und geführt
   hat; der VwGH hält dazu fest, dass es „eine authentische Interpretation der maßgeblichen Norm im Wege bloß von Gesetzesmaterialien nicht gibt“. Das
@@ -56,10 +65,11 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
 * **Die Mindeststrafe braucht drei Dinge zugleich (`mindeststrafe_dreifach`):** Vorsatz in Kenntnis der Rechtswidrigkeit, nicht unbedeutende Folgen und
   einen Tatbestand des Abs 1 Z 1, 2 oder Abs 2 Z 1; fehlt eines, gilt keine Mindeststrafe.
 * **Altes Recht ist nie günstiger (`neuesRecht_immer_guenstiger`):** Für Taten ab dem 7. 8. 2013 vor dem 1. 1. 2022, über die erst ab 2022 entschieden wird,
-  ist der Rahmen von 2022 in jedem Tatbestand günstiger (niedrigerer Höchstbetrag, keine Mindeststrafe); nach VStG § 1 Abs 2 gilt er (ausgewiesen als
-  Lesart der „Gesamtauswirkung“, Annahme 3).
-* **Abs 6 hat keine Ersatzfreiheitsstrafe (`ersatzfreiheitsstrafe_abs6`):** Abs 1 bis 5 nennen „bis zu sechs Wochen“; Abs 6 schweigt dazu. Das Modell ordnet
-  keine Zahl zu (VStG § 16 Abs 2 wurde nicht gelesen).
+  ist der Rahmen von 2022 bei Abs 1 bis 4 günstiger (niedrigerer Höchstbetrag, keine Mindeststrafe), bei Abs 5 und 6 gleich (dort hat sich nichts geändert, es gilt das Recht der Tatzeit); nach
+  VStG § 1 Abs 2 gilt bei Abs 1 bis 4 der Rahmen von 2022 (ausgewiesen als Lesart der „Gesamtauswirkung“, Annahme 3, und der „Zeit der Entscheidung“, Annahme 6).
+* **Abs 6 nennt keine Ersatzfreiheitsstrafe (`ersatzfreiheitsstrafe_abs6`):** Abs 1 bis 5 nennen „bis zu sechs Wochen“; Abs 6 schweigt dazu. VStG § 16 Abs 2 (`NOR12063098`, gelesen): „Die Ersatzfreiheitsstrafe darf das Höchstmaß
+  der für die Verwaltungsübertretung angedrohten Freiheitsstrafe und, wenn keine Freiheitsstrafe angedroht und nicht anderes bestimmt ist, zwei Wochen nicht übersteigen. Eine Ersatzfreiheitsstrafe von mehr als sechs Wochen ist nicht zulässig.“ Für Abs 6
+  folgt daraus nach dem Wortlaut die Grenze von zwei Wochen (Lesart: Abs 6 „bestimmt nichts anderes“; `ersatzfreiheitsstrafeMaxWochenNachVStG`). `ersatzfreiheitsstrafeMaxWochen` bleibt bei „in § 90 nicht angeordnet“.
 * **Eine gerichtliche Strafe verdrängt die Verwaltungsstrafe (`gericht_verdraengt`):** Ist die Tat gerichtlich strafbar oder unterliegt sie einer strengeren
   Strafe nach anderen Vorschriften, ist nach § 90 nicht zu bestrafen.
 
@@ -68,9 +78,9 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
 ### Spannung 1: Wiederholungsfall und Fahrlässigkeitsvermutung
 
 **Art:** Lücke.
-**Wortlaut:** „im Wiederholungsfall bis zu 70 000 Euro“ (Abs 1 bis 4); das LMSVG sagt nicht, was ein Wiederholungsfall ist. VStG § 5 Abs 1a (die vom VwGH
-in Ra 2022/10/0087 erwähnte Bestimmung) wurde für dieses Modul nicht gelesen.
-**Rechtsprechung:** Dazu wurde kein Rechtssatz gefunden.
+**Wortlaut:** „im Wiederholungsfall bis zu 70 000 Euro“ (Abs 1 bis 4); das LMSVG sagt nicht, was ein Wiederholungsfall ist. VStG § 5 Abs 1a („Abs. 1 zweiter Satz gilt nicht, wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist“)
+ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei Lesarten von „bedroht“).
+**Rechtsprechung:** Zum Wiederholungsfall in § 90 LMSVG wurde kein Rechtssatz gefunden.
 **Modell:** `wiederholung` ist ein Parameter (Annahme 2).
 
 ## Annahmen
@@ -78,13 +88,14 @@ in Ra 2022/10/0087 erwähnte Bestimmung) wurde für dieses Modul nicht gelesen.
 (1) Beträge in Cent als `Nat`. (2) „Im Wiederholungsfall“ ist ein Parameter; das LMSVG definiert ihn nicht. (3) Günstigkeit „in der Gesamtauswirkung“ heißt im
 Modell: Der neue Rahmen hat weder höheren Höchst- noch höheren Mindestbetrag (Dominanz); Fälle, in denen ein Rahmen niedrigeren Höchst-, aber höheren
 Mindestbetrag hat, bleiben `nichtVergleichbar` (Lesart; keine Rechtsprechung gelesen). (4) Die Geldstrafe in Euro kann beliebig im Rahmen liegen; wie sie
-zu bemessen ist (VStG § 19), ist nicht modelliert. (5) Fassungsstichtag für die Entscheidung: 9. 12. 2026; was später in Kraft tritt, ist nicht kundgemacht.
+zu bemessen ist (VStG § 19), ist nicht modelliert. (5) Fassungsstichtag für die Entscheidung: 9. 12. 2026; was später in Kraft tritt, ist nicht kundgemacht. (6) „Zur Zeit der Entscheidung“ (VStG § 1 Abs 2) ist der Tag der verwaltungsbehördlichen Entscheidung (Lesart nach VwGH Ra 2019/03/0009, der Rechtssatz
+betrifft § 5 VStG); Änderungen während des Verfahrens vor dem Verwaltungsgericht rechnet das Modell nicht ein.
 
 ## Nicht modelliert
 
 * Die Tatbestände selbst (Abs 1 bis 6 im Einzelnen; Verweise auf §§ 8, 9, 10, 17, 21, 22, 36 Abs 7, 38, 47, 52, 58, 59, 73, 74 und auf Verordnungen).
 * Strafbemessung (VStG § 19), Ersatzfreiheitsstrafe nach VStG § 16, Geldstrafe in Raten, Strafverfügung und Anonymverfügung (`VStG/Strafverfahren.lean`).
-* Die Fassung vor dem 7. 8. 2013 (Höchstbeträge 20 000 und 40 000 Euro).
+* Die Fassung vor dem 7. 8. 2013 (Höchstbeträge 20 000 und 40 000 Euro; § 95 Abs 20 ordnet sie für Taten vor dem 7. 8. 2013 an).
 * Das Strafrecht der Gerichte (§§ 81 bis 87: `LMSVG/Gerichtlich.lean`, soweit modelliert).
 
 Keine Rechtsauskunft. Siehe README.
@@ -169,6 +180,11 @@ def Rahmen.enthaelt (r : Rahmen) (cent : Nat) : Bool := decide (r.von ≤ cent) 
 def ersatzfreiheitsstrafeMaxWochen : Tatbestand → Option Nat
   | .abs6 => none
   | _ => some 6
+
+/-- Höchstmaß der Ersatzfreiheitsstrafe in Wochen mit VStG § 16 Abs 2: Wo § 90 „bis zu sechs Wochen“ nennt, sechs; sonst, weil keine Freiheitsstrafe angedroht und nichts anderes bestimmt ist, zwei Wochen
+    (Lesart für Abs 6: Der Absatz „bestimmt nichts anderes“). -/
+def ersatzfreiheitsstrafeMaxWochenNachVStG (t : Tatbestand) : Nat :=
+  (ersatzfreiheitsstrafeMaxWochen t).getD 2
 
 /-- Ergebnis der Konkurrenzprüfung. -/
 inductive Zustaendigkeit where
@@ -264,10 +280,11 @@ theorem abs5_abs6_unveraendert (w : Bool) :
     hoechststrafeCent .bis2021 .abs6 w = hoechststrafeCent .ab2022 .abs6 w := by
   cases w <;> decide
 
-/-- Befund: Abs 6 nennt keine Ersatzfreiheitsstrafe, die anderen Absätze sechs Wochen. -/
+/-- Befund: Abs 6 nennt keine Ersatzfreiheitsstrafe, die anderen Absätze sechs Wochen; mit VStG § 16 Abs 2 (Lesart) gelten für Abs 6 zwei Wochen. -/
 theorem ersatzfreiheitsstrafe_abs6 :
     ersatzfreiheitsstrafeMaxWochen .abs6 = none ∧ ersatzfreiheitsstrafeMaxWochen .abs1Lebensmittel = some 6 ∧
-    ersatzfreiheitsstrafeMaxWochen .abs5 = some 6 := by
+    ersatzfreiheitsstrafeMaxWochen .abs5 = some 6 ∧
+    ersatzfreiheitsstrafeMaxWochenNachVStG .abs6 = 2 ∧ ersatzfreiheitsstrafeMaxWochenNachVStG .abs4 = 6 := by
   decide
 
 /-- Befund: Gerichtlich strafbare Taten und Taten mit strengerer Strafe nach anderen Vorschriften werden nicht nach § 90 bestraft. -/

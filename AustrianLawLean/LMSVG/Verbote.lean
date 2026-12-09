@@ -55,8 +55,8 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §5" --gericht Vwgh` (22 Tref
   „auf eine schwer wiegende (etwa durch Verunreinigung oder durch chemische Zersetzungsprozesse verursachte) Beeinträchtigung des Lebensmittels mit Blick auf dessen beabsichtigten
   Verwendungszweck“ ab. Ob eine solche Beeinträchtigung vorliegt, ist im Modell ein Parameter (`Lebensmittel.ungeeignet`).
 * **VwGH Ra 2017/10/0013 (25. 5. 2018), Rechtssatz** (`ECLI:AT:VWGH:2018:RA2017100013.L02`) zu § 5 Abs 1 Z 2: Der bloße Vorwurf des Inverkehrbringens wertgeminderter Lebensmittel genüge nicht, „weil dieses
-  Verhalten nur dann strafbar ist, wenn der Umstand der Wertminderung nicht deutlich und allgemein verständlich kenntlich gemacht wird“ (das Fehlen der Kenntlichmachung ist
-  Teil des Tatbestands: `Lebensmittel.umstandKenntlich`).
+  Verhalten nur dann strafbar ist, wenn der Umstand der Wertminderung nicht deutlich und allgemein verständlich kenntlich gemacht wird“. Das Modell liest das so, dass das Fehlen der Kenntlichmachung
+  Teil des Tatbestands ist (`Lebensmittel.umstandKenntlich`); der Rechtssatz betrifft die Wertminderung; für die Verfälschung nennt der Wortlaut der Z 2 dieselbe Bedingung („verfälscht oder wertgemindert sind, ohne dass dieser Umstand […] kenntlich gemacht ist“).
 * **OGH RS0121630** (4 Ob 171/06k, 19. 12. 2006, `ECLI:AT:OGH0002:2006:RS0121630`, zu § 9 Abs 1 lit b LMG 1975, im RIS auch bei § 5 Abs 3 LMSVG
   geführt): „Es ist schon das Erwecken des Eindrucks verboten, ein Lebensmittel habe Eigenschaften, die Krankheiten vorbeugen, behandeln oder
   heilen.“ Das deckt sich mit dem Wortlaut von Abs 3 („den Eindruck dieser Eigenschaften entstehen zu lassen“) und ist deshalb keine eigene Aussage

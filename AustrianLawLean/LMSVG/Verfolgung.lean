@@ -5,8 +5,8 @@ import AustrianLawLean.LMSVG.Strafrahmen
 # Verfolgung von Verwaltungsübertretungen im Lebensmittelrecht (§ 90 Abs 7 und 9, §§ 92, 93 LMSVG, Anknüpfung an das VStG)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. LMSVG (Gesetzesnummer 20004546): § 90 (`NOR40279514`, ab 1. 9. 2026), § 92 (`NOR40074189`),
-§ 93 (`NOR40074190`). VStG (Abfrage `ris.py "Verwaltungsstrafgesetz 1991"`): § 5 (`NOR40205627`), § 9 (`NOR40095483`),
-§ 27 (`NOR40205631`), § 31 (`NOR40205633`). § 90 Abs 7 und 9 und §§ 92 und 93 stehen unverändert seit 2006 (Abfrage `--datum 2013-12-31`: Abs 7 gleich).
+§ 93 (`NOR40074190`). VStG (Abfrage `ris.py "Verwaltungsstrafgesetz 1991"`): § 5 (`NOR40205627`, mit Abs 1a ab 1. 1. 2019, BGBl. I Nr. 57/2018; davor `NOR12063087` ohne Abs 1a), § 9 (`NOR40095483`),
+§ 17 (`NOR12063099`), § 27 (`NOR40205631`), § 31 (`NOR40205633`). § 90 Abs 7 und 9 und §§ 92 und 93 stehen unverändert seit 2006 (Abfrage `--datum 2013-12-31`: Abs 7 gleich; § 92 `NOR40074189` gilt seit 21. 1. 2006).
 Eine kundgemachte Fassung ab 1. Jänner 2027 gibt es nicht.
 
 Zitate:
@@ -27,6 +27,8 @@ Zitate:
   Eintritt eines Schadens oder einer Gefahr nicht gehört und der Täter nicht glaubhaft macht, daß ihn an der Verletzung der Verwaltungsvorschrift kein Verschulden
   trifft.“
 * **VStG § 5 Abs 1a:** „Abs. 1 zweiter Satz gilt nicht, wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist.“
+* **VStG § 17 Abs 1:** „Sofern die Verwaltungsvorschriften nicht anderes bestimmen, dürfen nur Gegenstände für verfallen erklärt werden, die im Eigentum des Täters oder eines Mitschuldigen stehen oder ihnen vom Verfügungsberechtigten überlassen worden sind, obwohl dieser hätte erkennen
+  müssen, daß die Überlassung des Gegenstandes der Begehung einer mit Verfall bedrohten Verwaltungsübertretung dienen werde.“
 * **VStG § 9 Abs 1:** „Für die Einhaltung der Verwaltungsvorschriften durch juristische Personen oder eingetragene Personengesellschaften ist, sofern die
   Verwaltungsvorschriften nicht anderes bestimmen und soweit nicht verantwortliche Beauftragte (Abs. 2) bestellt sind, strafrechtlich verantwortlich, wer zur
   Vertretung nach außen berufen ist.“
@@ -52,7 +54,12 @@ zehn gelesen).
   Ort anzusehen, wo das Lebensmittel in Verkehr gebracht wurde. Im Fall der Lieferung durch einen Erzeugungsbetrieb wird die Verwaltungsübertretung am Sitz dieses
   Betriebes in dem Augenblick begangen, in dem die Ware expediert wird. Korrespondierend zum Tatzeitpunkt ist Tatort der Ort, von dem aus das Lebensmittel
   ausgeliefert wird“ (Modell: `tatErzeugungsbetrieb`; der Rechtssatz betrifft § 90 Abs 3 Z 1 LMSVG in Verbindung mit Art 8 Abs 1 VO (EG) Nr. 1924/2006, das Modell
-  überträgt ihn nicht auf andere Tatbestände, Annahme 4).
+  überträgt ihn nicht auf andere Tatbestände, Annahme 4). Zum Inverkehrbringen allgemein sagt dasselbe der Stammrechtssatz **VwGH Ra 2017/10/0169 (24. 10. 2018)** (`ECLI:AT:VWGH:2018:RA2017100169.L01`, GRS wie Ra 2017/10/0198 RS 1; dort § 90 Abs 3 Z 1 und
+  Ra 2017/10/0198 zu § 5 Abs 2 Z 1, § 90 Abs 1 Z 1): „Im Fall der Lieferung durch einen Erzeugungs- oder Handelsbetrieb wird die Verwaltungsübertretung am Sitz dieses Betriebes in dem Augenblick begangen, in dem die Ware expediert wird“; Inverkehrbringen sei ein Begehungsdelikt.
+* **VwGH Ra 2019/03/0068 (13. 8. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030068.L04`): „§ 5 Abs. 1a VStG stellt nach dem klaren Wortlaut keine auf das Ausmaß des Verschuldens bezogene Rechtsnorm dar, sondern bezieht sich auf die Anwendbarkeit der gesetzlichen
+  Verschuldensvermutung iSd § 5 Abs. 1 zweiter Satz VStG.“ Das entspricht dem Modell (`vermutungGilt` entscheidet nur, ob die Vermutung gilt); zur Frage, welcher Rahmen „bedroht“ ist, sagt der Rechtssatz nichts.
+* **VwGH Ra 2019/03/0009 (21. 5. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030009.L04`): Weil die Rechtsänderung in § 5 VStG (BGBl. I Nr. 57/2018) „keine Änderung hinsichtlich der Strafe bewirkt“, unterliege sie „auch nicht dem Günstigkeitsprinzip des § 1 Abs. 2 VStG“; „Rechtsänderungen nach
+  abgeschlossener Tat berühren - bei Fehlen besonderer gegenteiliger Übergangsbestimmungen - eine bereits eingetretene Strafbarkeit nicht“. Das Modell wendet Abs 1a deshalb nur auf Taten ab 1. 1. 2019 an (`abs1aGiltAm`, Annahme 1).
 * **VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100121.L02`): „Das LMSVG 2006 enthält keine Rechtsgrundlage für die Verfallserklärung von
   Gegenständen. Zwar wird in mehreren Bestimmungen auf den Verfall von Waren bzw. Geldbeträgen Bezug genommen (vgl. §§ 36 und 86 LMSVG 2006) und in § 92 legcit die
   Verwertung von "für verfallen erklärten Waren" geregelt, somit die Möglichkeit der Verfallserklärung vorausgesetzt, doch ist dem LMSVG 2006 aktuell entgegen diesen
@@ -65,7 +72,8 @@ zehn gelesen).
 
 * **Die Fahrlässigkeitsvermutung hängt vom Rahmen ab (`vermutung_hoechstrahmen`):** Nach VStG § 5 Abs 1a gilt die Vermutung nicht, wenn eine Geldstrafe „von über 50 000 Euro“
   angedroht ist. Das LMSVG droht für Abs 1 bis 4 bis 2021 im Erstfall 50 000, im Wiederholungsfall 100 000 Euro an; seit 2022 35 000 und 70 000 Euro; für Abs 5 höchstens
-  20 000, für Abs 6 höchstens 40 000 Euro. Ob der Wiederholungsfall zählt, wenn er nicht vorliegt, ist offen (Spannung 2).
+  20 000, für Abs 6 höchstens 40 000 Euro. Ob der Wiederholungsfall zählt, wenn er nicht vorliegt, ist offen (Spannung 2). Abs 1a gilt für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018); für frühere Taten gibt es die Ausnahme nicht, die Vermutung galt dann bei jedem Rahmen
+  (`abs1aGiltAm`, `vermutungGiltAm`).
 * **Die Jahresfrist des § 90 Abs 7 gleicht der des VStG (`abs7_gleich_vstg`):** § 31 Abs 1 VStG hat dieselbe Frist von einem Jahr; Abs 7 ändert für Abs 1 bis 4 nichts, Abs 5
   und 6 sind von Abs 7 nicht erfasst (Wortlaut), es gilt allein das VStG.
 * **Die Frist beginnt bei Auslieferung (`frist_ab_expedition`):** Für den Erzeugungsbetrieb ist die Tat am Tag der Expedition abgeschlossen (VwGH Ra 2017/10/0147); die Jahresfrist
@@ -80,11 +88,13 @@ zehn gelesen).
 ### Spannung 1: Verfall im Verwaltungsstrafverfahren
 
 **Art:** Widerspruch zwischen Wortlaut (setzt Verfall voraus) und Rechtsprechung (keine Rechtsgrundlage).
-**Wortlaut:** § 92 Abs 1 und 3 („für verfallen erklärten Waren“, „Erlös der Verwertung“); § 36 Abs 10 und § 86 Abs 1 nennen den Verfall ebenfalls; § 90 Abs 8 verweist für das
+**Wortlaut:** § 92 Abs 1 und 3 („für verfallen erklärten Waren“, „Erlös der Verwertung“); § 36 Abs 10 („auf den Verfall der betreffenden Ware erkannt worden ist“) und § 86 Abs 1 (der dort genannte Verfall ist der nach § 20 Abs 3 StGB) nennen den Verfall ebenfalls; § 90 Abs 8 verweist für das
 Verwaltungsstrafverfahren auf §§ 83 und 85 (Einziehung, Urteilsveröffentlichung).
-**Rechtsprechung:** VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz `ECLI:AT:VWGH:2019:RA2017100121.L02`: keine ausdrückliche Grundlage für die Verfallserklärung. Ob sich daran seither
-etwas geändert hat, wurde nicht abgefragt (Abfrage `"LMSVG §92"`: nur dieser Treffer).
-**Modell:** `verfallErklaerbar` gibt beide Lesarten aus, `LesartVerfall.wortlaut` (ja) und `LesartVerfall.vwgh` (nein); das Modell entscheidet nicht.
+**Rechtsprechung:** VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz `ECLI:AT:VWGH:2019:RA2017100121.L02`: „keine ausdrückliche Grundlage für eine Verfallserklärung“. Der Rechtssatz sagt nicht, die Verfallserklärung sei unzulässig; er schließt
+daraus nur, dass die Gegenstände mangels Grundlage „nicht vom Verfall bedroht“ sind und deshalb keine Parteistellung der Revisionswerberin begründen. Er betrifft das Verwaltungsstrafverfahren (zitiert VStG § 17 Abs 1: „Sofern die Verwaltungsvorschriften nicht anderes bestimmen […]“); zum Verfall von
+Geldbeträgen nach § 20 Abs 3 StGB, auf den § 86 Abs 1 verweist (gerichtliches Verfahren), sagt er nichts. Ob sich seither etwas geändert hat: § 92 (`NOR40074189`) und § 86 (`NOR40163942`) stehen seit dem 27. 2. 2019 unverändert, § 36 Abs 10 und § 90 Abs 8 haben in der Fassung vom 27. 2. 2019
+denselben Wortlaut wie heute; die Abfrage `"LMSVG §92" --gericht Vwgh` ergibt nur diese Entscheidung (zwei Rechtssätze, L02 und L03).
+**Modell:** `verfallErklaerbar` gibt beide Lesarten aus, `LesartVerfall.wortlaut` (die Verfallserklärung wird vorausgesetzt: `true`) und `LesartVerfall.vwgh` (keine *ausdrückliche* Grundlage: `false` heißt hier „Grundlage fehlt“, nicht „unzulässig“); das Modell entscheidet nicht.
 
 ### Spannung 2: „bedroht“ in VStG § 5 Abs 1a
 
@@ -96,8 +106,9 @@ etwas geändert hat, wurde nicht abgefragt (Abfrage `"LMSVG §92"`: nur dieser T
 
 ## Annahmen
 
-(1) Die Fassung von VStG § 5 Abs 1a und § 31 Abs 1 am 9. 12. 2026 gilt; für Taten vor Inkrafttreten (§ 5 Abs 1a seit BGBl. I Nr. 57/2018) ist das nicht geprüft. (2) „Binnen
-Jahresfrist“ in Abs 7 beginnt wie in VStG § 31 Abs 1 (Lesart; Abs 7 nennt keinen Beginn). (3) Die Verjährung des VStG (drei Jahre, § 31 Abs 2) gilt daneben (`VStG/Verjaehrung.lean`).
+(1) Die Fassung von VStG § 5 Abs 1a und § 31 Abs 1 am 9. 12. 2026 gilt; Abs 1a gilt erst für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018; VwGH Ra 2019/03/0009: keine Rückwirkung über das Günstigkeitsprinzip), davor nicht (`abs1aGiltAm`). (2) „Binnen
+Jahresfrist“ in Abs 7 beginnt wie in VStG § 31 Abs 1 (Lesart; Abs 7 nennt keinen Beginn). Die Fristberechnung ist ohne Verschiebung bei Samstag, Sonntag oder Feiertag gerechnet (`kalender = none`); der VwGH wendet § 33 Abs 2 AVG auf die Fristen des § 31 VStG an (Ra 2021/17/0092, Entscheidungstext,
+siehe `VStG/Verjaehrung.lean`), für § 90 Abs 7 ist das nicht ausdrücklich entschieden (Lesart: Abs 7 gilt wie § 31 Abs 1, mit Verschiebung `pruefe (some k)`). In den Beispielen endet die Frist an einem Werktag, die Verschiebung ändert sie nicht. (3) Die Verjährung des VStG (drei Jahre, § 31 Abs 2) gilt daneben (`VStG/Verjaehrung.lean`).
 (4) Der Rechtssatz zum Tatort betrifft einen Tatbestand von Abs 3. (5) Beträge in Cent.
 
 ## Nicht modelliert
@@ -133,6 +144,15 @@ def drohtUeber50000 (l : Lesart) (f : Fassung) (t : Tatbestand) (wiederholung : 
 def vermutungGilt (l : Lesart) (f : Fassung) (t : Tatbestand) (wiederholung schadenOderGefahrImTatbestand : Bool) : Bool :=
   !schadenOderGefahrImTatbestand && !drohtUeber50000 l f t wiederholung
 
+/-- Ab wann gilt VStG § 5 Abs 1a? Für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018); für frühere Taten gilt die Ausnahme nicht, auch nicht über das Günstigkeitsprinzip (VwGH Ra 2019/03/0009). -/
+def abs1aGiltAm (tatTag : Datum) : Bool := !AustrianLawLean.Grundlagen.Datum.lt tatTag ⟨2019, 1, 1⟩
+
+/-- Die Vermutung des VStG § 5 Abs 1 zweiter Satz für eine Tat am Tag `tatTag`: Vor dem 1. 1. 2019 gibt es Abs 1a nicht, die Vermutung gilt dann bei jedem Rahmen (sofern der Tatbestand
+    keinen Schaden und keine Gefahr verlangt); ab dem 1. 1. 2019 wie `vermutungGilt`. Vor dem 7. 8. 2013 ist die Fassung des § 90 nicht modelliert: `none`. -/
+def vermutungGiltAm (l : Lesart) (tatTag : Datum) (t : Tatbestand) (wiederholung schadenOderGefahrImTatbestand : Bool) : Option Bool :=
+  (fassungAm tatTag).map fun f =>
+    if abs1aGiltAm tatTag then vermutungGilt l f t wiederholung schadenOderGefahrImTatbestand else !schadenOderGefahrImTatbestand
+
 /-- Das Ergebnis der Verschuldensprüfung nach VStG § 5 Abs 1. -/
 inductive Fahrlaessigkeit where
   /-- Fahrlässigkeit ist ohne weiteres anzunehmen. -/
@@ -149,9 +169,9 @@ def fahrlaessigkeit (vermutet glaubhaftKeinVerschulden : Bool) : Fahrlaessigkeit
   else if glaubhaftKeinVerschulden then .nichtAnzunehmen
   else .ohneWeiteresAnzunehmen
 
-/-- Befund: Mit dem Rahmen seit 2022 gilt die Vermutung im Erstfall von Abs 1 bis 4 (35 000 Euro), im Wiederholungsfall (70 000 Euro) nur nach der Lesart „konkreter Fall“ nicht;
-    nach der Lesart „höchste Androhung“ gilt sie bei Abs 1 bis 4 nie, bei Abs 5 und 6 immer. Bis 2021 war es im Erstfall (genau 50 000 Euro, nicht „über“) die Vermutung, im Wiederholungsfall
-    (100 000) nicht. -/
+/-- Befund: Mit dem Rahmen seit 2022 gilt die Vermutung im Erstfall von Abs 1 bis 4 (35 000 Euro); im Wiederholungsfall (70 000 Euro) gilt sie nach der Lesart „konkreter Fall“ nicht,
+    nach der Lesart „höchste Androhung“ gilt sie bei Abs 1 bis 4 nie, bei Abs 5 und 6 immer. Mit dem Rahmen bis 2021 gilt sie im Erstfall (genau 50 000 Euro, nicht „über“), im Wiederholungsfall
+    (100 000) nicht; das gilt aber nur für Taten ab dem 1. 1. 2019, denn davor gab es Abs 1a nicht (`vermutungGiltAm`, Befund `vermutung_vor_2019`). -/
 theorem vermutung_hoechstrahmen :
     vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel false false = true ∧
     vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel true false = false ∧
@@ -161,6 +181,16 @@ theorem vermutung_hoechstrahmen :
     vermutungGilt .hoechsteAndrohung .ab2022 .abs5 true false = true ∧
     vermutungGilt .hoechsteAndrohung .ab2022 .abs6 true false = true ∧
     vermutungGilt .konkreterFall .ab2022 .abs3 false true = false := by
+  decide
+
+/-- Befund: Vor dem 1. 1. 2019 (BGBl. I Nr. 57/2018) gilt die Vermutung auch im Wiederholungsfall, wenn der Tatbestand keinen Schaden und keine Gefahr verlangt; ab 2019 mit dem Rahmen bis 2021 nicht.
+    Vor dem 7. 8. 2013 ist die Fassung des § 90 nicht modelliert (`none`). -/
+theorem vermutung_vor_2019 :
+    vermutungGiltAm .konkreterFall ⟨2018, 12, 31⟩ .abs1Lebensmittel true false = some true ∧
+    vermutungGiltAm .konkreterFall ⟨2019, 1, 1⟩ .abs1Lebensmittel true false = some false ∧
+    vermutungGiltAm .konkreterFall ⟨2019, 1, 1⟩ .abs1Lebensmittel false false = some true ∧
+    vermutungGiltAm .konkreterFall ⟨2018, 12, 31⟩ .abs3 false true = some false ∧
+    vermutungGiltAm .konkreterFall ⟨2013, 8, 6⟩ .abs1Lebensmittel false false = none := by
   decide
 
 /-- Beispiel: Wer ein ungeeignetes Lebensmittel in Verkehr bringt (Abs 1 Z 1, Ungehorsamsdelikt, Erstfall, ab 2022), ohne glaubhaft zu machen, dass ihn kein Verschulden trifft: Fahrlässigkeit ist anzunehmen;
@@ -179,7 +209,7 @@ def abs7Gilt : Tatbestand → Bool
   | .abs6 => false
   | _ => true
 
-/-- § 90 Abs 7: Letzter Tag der Jahresfrist (ohne Verschiebung, Lesart Annahme 2). -/
+/-- § 90 Abs 7: Letzter Tag der Jahresfrist, ohne Verschiebung bei Samstag, Sonntag oder Feiertag (Lesart, Annahme 2; mit Verschiebung wäre es `verfolgungsfristEnde (some k) t`). -/
 def abs7FristEnde (t : Tat) : Tag := (plusJahre t.beginn 1).toTag
 
 /-- Befund (ausgewiesen: Vergleich der Definitionen): Für Abs 1 bis 4 endet die Frist des Abs 7 am selben Tag wie die des VStG § 31 Abs 1, und Abs 5 und 6 sind von Abs 7 nicht erfasst. -/
@@ -291,13 +321,13 @@ theorem beauftragter_alle_vier :
 
 /-- Die zwei Lesarten zur Verfallserklärung. -/
 inductive LesartVerfall where
-  /-- Wortlaut von §§ 36, 86, 92: Die Verfallserklärung wird vorausgesetzt. -/
+  /-- Wortlaut von §§ 36 Abs 10, 86 Abs 1, 92: Die Verfallserklärung wird vorausgesetzt. -/
   | wortlaut
-  /-- VwGH Ra 2017/10/0121: Keine ausdrückliche Grundlage. -/
+  /-- VwGH Ra 2017/10/0121 (Rechtssatz L02): keine ausdrückliche Grundlage für eine Verfallserklärung im Verwaltungsstrafverfahren; „keine Grundlage“ heißt nicht „unzulässig“. -/
   | vwgh
   deriving DecidableEq, Repr
 
-/-- Ob eine Verfallserklärung nach den Lesarten zulässig ist. -/
+/-- Ob es nach der Lesart eine Grundlage für eine Verfallserklärung gibt (`true`: wird vorausgesetzt; `false`: keine ausdrückliche Grundlage, nicht „unzulässig“). -/
 def verfallErklaerbar : LesartVerfall → Bool
   | .wortlaut => true
   | .vwgh => false

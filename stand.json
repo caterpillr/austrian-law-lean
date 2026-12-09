@@ -19193,6 +19193,9 @@
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "historisch": [
+        "NOR12063087"
       ]
     },
     {
@@ -35704,9 +35707,21 @@
       "nummer": "17",
       "dokumentnummer": "NOR12063099",
       "dateien": [
-        "AustrianLawLean/LFG/Strafen.lean"
+        "AustrianLawLean/LFG/Strafen.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
       ],
       "notiz": "nur Abs 1 (Verfall) zitiert"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12063098",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ],
+      "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
     },
     {
       "kurz": "VGG",
@@ -42117,6 +42132,11 @@
       ],
       "bekannt": [
         "NOR40279512"
+      ],
+      "historisch": [
+        "NOR40192360",
+        "NOR40176712",
+        "NOR40122315"
       ]
     },
     {
@@ -42130,6 +42150,10 @@
       ],
       "bekannt": [
         "NOR40279513"
+      ],
+      "historisch": [
+        "NOR40176714",
+        "NOR40163938"
       ]
     },
     {
@@ -42143,6 +42167,11 @@
       ],
       "bekannt": [
         "NOR40279499"
+      ],
+      "historisch": [
+        "NOR40240884",
+        "NOR40176715",
+        "NOR40122319"
       ]
     },
     {
@@ -42174,6 +42203,17 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Gerichtlich.lean"
       ]
+    },
+    {
+      "kurz": "LMSVG",
+      "gesetzesnummer": "20004546",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40074180",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+      ],
+      "notiz": "gelesen, nicht modelliert (nur als Name in § 87 und Annahme 5)"
     },
     {
       "kurz": "LMSVG",
@@ -42224,7 +42264,9 @@
         "NOR40240893",
         "NOR40192363",
         "NOR40153561",
-        "NOR40122351"
+        "NOR40122351",
+        "NOR40175754",
+        "NOR40163943"
       ]
     },
     {

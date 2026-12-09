@@ -27,7 +27,8 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §10"` (`--gericht Vwgh` und 
 ## Befunde
 
 * **Die Pflicht ist zweistufig (`pflicht_stufen`):** Jeder Lebensmittelunternehmer muss seinen Betrieb entweder zur Eintragung melden oder die Zulassung beantragen; die Zulassung ist nur zu beantragen, wenn ein Rechtsakt der
-  Union, eine Verordnung nach § 6 oder ein Beschluss nach Art 14 Abs 3 VO (EG) Nr. 852/2004 sie vorschreibt. Gilt der Betrieb schon als zugelassen (Abs 2), entfällt auch die Meldung.
+  Union, eine Verordnung nach § 6 oder ein Beschluss nach Art 14 Abs 3 VO (EG) Nr. 852/2004 sie vorschreibt. Gilt der Betrieb schon als zugelassen (Abs 2), entfällt die Pflicht zur Beantragung; ob er dann noch zur Eintragung zu melden ist, sagt Abs 2 nicht (Annahme 3), das Modell gibt dafür
+  `giltAlsZugelassen` aus und entscheidet es nicht.
 * **Eine Verletzung ist eine Verwaltungsübertretung (`verstoss_rahmen`):** § 90 Abs 4 Z 1 droht bis 35 000 Euro an (70 000 im Wiederholungsfall; bis 2021 50 000 und 100 000 Euro).
 
 ## Annahmen
@@ -73,7 +74,7 @@ def pflicht (b : Betrieb) : Pflicht :=
   else if b.zulassungVorgeschrieben || b.zulassungDurchVerordnungNachAbs8 then .zulassungBeantragen
   else .zurEintragungMelden
 
-/-- Befund: Jede der drei Pflichten kommt vor; ein Altbetrieb mit Kontrollnummer, für den eine Zulassung vorgeschrieben ist, gilt als zugelassen; ohne Zulassungsvorschrift bleibt es bei der Eintragung. -/
+/-- Befund: Jede der drei Pflichten kommt vor; ein Altbetrieb mit Kontrollnummer, für den eine Zulassung vorgeschrieben ist, gilt als zugelassen (die Pflicht zur Beantragung entfällt; zur Eintragung sagt Abs 2 nichts); ohne Zulassungsvorschrift bleibt es bei der Eintragung. -/
 theorem pflicht_stufen :
     pflicht ⟨true, false, false⟩ = .zulassungBeantragen ∧ pflicht ⟨false, false, true⟩ = .zulassungBeantragen ∧
     pflicht ⟨false, false, false⟩ = .zurEintragungMelden ∧ pflicht ⟨true, true, false⟩ = .giltAlsZugelassen ∧

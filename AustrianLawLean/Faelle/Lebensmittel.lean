@@ -38,11 +38,12 @@ Fragen zum Fall:
   (`etikett_und_verdorben`).
 * **Probe (Frage 2):** Beim Hersteller wird die teilbare Probe in zwei Teile geteilt (eine amtliche Probe, eine Gegenprobe, § 36 Abs 4); wurde keine zurückgelassen, ist das Recht auf Gegengutachten verletzt (`probe_ohne_gegenprobe`).
 * **Aufforderung (Frage 3):** Vor dem Bescheid über das Verbot des Inverkehrbringens (§ 39 Abs 1 Z 1) darf nicht zur Abstellung aufgefordert werden (`keine_aufforderung_vor_verbot`).
-* **Fristen (Frage 4):** Die Anordnung an Ort und Stelle gilt als aufgehoben, wenn nicht binnen zwei Wochen, also bis Montag, 21. Dezember 2026, ein Bescheid ergeht; der Beschlagnahmebescheid muss binnen vier Wochen, also bis Montag, 18. Jänner 2027, ergehen
-  (`fristen_massnahme_und_beschlagnahme`).
+* **Fristen (Frage 4):** Die Anordnung an Ort und Stelle gilt als aufgehoben, wenn nicht binnen zwei Wochen ein Bescheid ergeht; nach der Zählung des Modells (Lesart, Annahme 1 in `LMSVG.Massnahmen`) ist das der Montag, 21. Dezember 2026; der Beschlagnahmebescheid muss
+  binnen vier Wochen ergehen, also bis Montag, 18. Jänner 2027 (`fristen_massnahme_und_beschlagnahme`). Beide Fristen enden an einem Werktag, die offene Frage der Verschiebung nach § 33 Abs 2 AVG spielt hier keine Rolle.
 * **Verantwortlichkeit (Frage 5):** Ohne nachweisliche Zustimmung und Anordnungsbefugnis ist der Prokurist kein gültiger Beauftragter; verantwortlich ist das Vertretungsorgan (§ 93 LMSVG, § 9 VStG; `verantwortlich_geschaeftsfuehrer`).
-* **Strafrahmen und Verschulden (Frage 6):** Rahmen null bis 35 000 Euro im Erstfall, bis 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall zu vermuten (`rahmen_und_vermutung`).
-* **Verfolgung (Frage 7):** Erste Verfolgungshandlung bis Dienstag, 7. Dezember 2027 (`verfolgung_jahresfrist`).
+* **Strafrahmen und Verschulden (Frage 6):** Rahmen null bis 35 000 Euro im Erstfall, bis 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall zu vermuten, im Wiederholungsfall muss die Behörde sie nach der Lesart „konkreter Fall“ nachweisen, nach der Lesart
+  „höchste Androhung“ schon im Erstfall nicht (VStG § 5 Abs 1a; `LMSVG.Verfolgung`, Spannung 2; `rahmen_und_vermutung`).
+* **Verfolgung (Frage 7):** Erste Verfolgungshandlung bis Dienstag, 7. Dezember 2027, wenn § 90 Abs 7 wie VStG § 31 Abs 1 beginnt (Lesart; `verfolgung_jahresfrist`).
 * **Entschädigung (Frage 8):** Der Einstandswert von 120 Euro übersteigt 150 Euro nicht; keine Entschädigung (`keine_entschaedigung`).
 
 ## Verwendete Normen
@@ -78,8 +79,8 @@ theorem etikett_und_verdorben :
 /-- Frage 2: Beim Hersteller wird in zwei Teile geteilt; ohne zurückgelassene Gegenprobe ist das Recht auf Gegengutachten verletzt. -/
 theorem probe_ohne_gegenprobe :
     Probenahme.teilung ⟨true, true, true, false⟩ = .zweiTeile ∧
-    Probenahme.rechtAufGegengutachtenVerletzt (Probenahme.teilung ⟨true, true, true, false⟩) 0 = true ∧
-    Probenahme.rechtAufGegengutachtenVerletzt (Probenahme.teilung ⟨true, true, true, false⟩) 1 = false := by
+    Probenahme.rechtAufGegengutachtenVerletzt (Probenahme.teilung ⟨true, true, true, false⟩) 0 = some true ∧
+    Probenahme.rechtAufGegengutachtenVerletzt (Probenahme.teilung ⟨true, true, true, false⟩) 1 = some false := by
   decide
 
 /-- Frage 3: Keine Aufforderung vor dem Verbot des Inverkehrbringens (Z 1), wohl aber vor der Anpassung der Kennzeichnung (Z 11). -/
@@ -101,12 +102,14 @@ theorem verantwortlich_geschaeftsfuehrer :
   decide
 
 /-- Frage 6: Rahmen 0 bis 35 000 Euro im Erstfall (Tat 7. 12. 2026, Entscheidung 1. 5. 2027, Recht gleich), 70 000 Euro im Wiederholungsfall; die Fahrlässigkeit ist im Erstfall ohne weiteres anzunehmen (Ungehorsamsdelikt), im Wiederholungsfall muss
-    die Behörde sie nach der Lesart „konkreter Fall“ nachweisen. -/
+    die Behörde sie nach der Lesart „konkreter Fall“ nachweisen; nach der Lesart „höchste Androhung“ gilt die Vermutung schon im Erstfall nicht (Spannung 2, offen). -/
 theorem rahmen_und_vermutung :
     Strafrahmen.anwendbar ⟨2026, 12, 7⟩ ⟨2027, 5, 1⟩ .abs1Lebensmittel false false false = some (.rechtDerTatzeit ⟨0, 3_500_000⟩) ∧
     Strafrahmen.anwendbar ⟨2026, 12, 7⟩ ⟨2027, 5, 1⟩ .abs1Lebensmittel false false true = some (.rechtDerTatzeit ⟨0, 7_000_000⟩) ∧
     Verfolgung.fahrlaessigkeit (Verfolgung.vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel false false) false = .ohneWeiteresAnzunehmen ∧
-    Verfolgung.fahrlaessigkeit (Verfolgung.vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel true false) false = .behoerdeMussNachweisen := by
+    Verfolgung.fahrlaessigkeit (Verfolgung.vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel true false) false = .behoerdeMussNachweisen ∧
+    Verfolgung.vermutungGiltAm .konkreterFall ⟨2026, 12, 7⟩ .abs1Lebensmittel false false = some true ∧
+    Verfolgung.vermutungGiltAm .hoechsteAndrohung ⟨2026, 12, 7⟩ .abs1Lebensmittel false false = some false := by
   decide
 
 /-- Frage 7: Die Tat ist am 7. 12. 2026 abgeschlossen; die Jahresfrist endet am 7. 12. 2027 (Dienstag): Die Strafverfügung am 7. 12. 2027 ist rechtzeitig, am 8. 12. 2027 nicht. -/

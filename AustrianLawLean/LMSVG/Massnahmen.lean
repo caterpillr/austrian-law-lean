@@ -54,8 +54,9 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §39" --gericht Vwgh` (fünf 
 
 ## Annahmen
 
-(1) Fristen sind Lesarten: Die Frist beginnt am Tag nach der Anordnung beziehungsweise Beschlagnahme und endet mit dem Ablauf des Tages gleicher Benennung (zwei Wochen = 14 Tage, vier Wochen = 28 Tage); eine Verschiebung bei Wochenende
-oder Feiertag (§ 33 Abs 2 AVG) wird nicht angenommen, weil das Gesetz sie nicht ausdrücklich anordnet (keine Rechtsprechung gefunden). „Binnen […] erlassen“ heißt: Der Bescheid ist am letzten Tag der Frist oder davor erlassen (Tag
+(1) Fristen sind Lesarten: Die Frist beginnt am Tag nach der Anordnung beziehungsweise Beschlagnahme und endet mit dem Ablauf des Tages gleicher Benennung (zwei Wochen = 14 Tage, vier Wochen = 28 Tage); das Modell rechnet ohne Verschiebung bei Samstag, Sonntag
+oder Feiertag. Ob § 33 Abs 2 AVG auf diese behördlichen Fristen anzuwenden ist, ist offen (im RIS zu § 39 und § 41 LMSVG kein Rechtssatz gefunden, siehe Rechtsprechung); fiele das Fristende auf einen solchen Tag, könnte der Bescheid nach der anderen Lesart einen Tag oder mehr später ergehen. In den Beispielen (Fall) endet
+die Frist an einem Montag. „Binnen […] erlassen“ heißt: Der Bescheid ist am letzten Tag der Frist oder davor erlassen (Tag
 der Erlassung, nicht Zustellung; Lesart). (2) Die zwei Tage in § 38 Abs 1 Z 6 beginnen mit dem Vorliegen der Ergebnisse (Lesart; das Gesetz nennt keinen Beginn). (3) Ob Gefahr im Verzug vorliegt, ob die Maßnahme
 verhältnismäßig ist und ob Gesundheitsschädlichkeit vorliegt, sind Parameter. (4) Fällt die Tat in die Zuständigkeit der Gerichte, ist „gerichtlich strafbar“ ein Parameter.
 

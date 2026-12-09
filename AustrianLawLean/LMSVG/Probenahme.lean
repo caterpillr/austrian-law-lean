@@ -45,7 +45,9 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §36" --gericht Vwgh` (vier T
 (1) Beträge in Cent als `Nat`; der Wert der Probe ist der Einstandspreis der Ware. (2) Probenahme beim Hersteller und nicht teilbare Probe: Abs 3 geht vor, weil Abs 4 nur „abweichend von Abs. 2“ gilt und
 Abs 2 selbst nur für teilbare Proben gilt (Lesart; keine Rechtsprechung gefunden). Probenahme zum alleinigen Zweck des Abs 5 geht allen anderen vor; Abs 5 verweist auf Abs 3 und 4 „sinngemäß“, die Zahl der
 Gegenproben ist dann nicht festgelegt. (3) Ob das Fehlen der Gegenprobe das Gutachten unverwertbar macht, steht im Rechtssatz nicht ausdrücklich; das Modell sagt nur, dass das Recht auf Gegengutachten verletzt wird.
-(4) Die Entschädigung wird nur dem Grunde nach modelliert; § 36 Abs 10 nennt keine Berechnung.
+(4) Die Entschädigung wird nur dem Grunde nach modelliert; § 36 Abs 10 nennt keine Berechnung. (5) Der Entfall der Entschädigung bei „Verfall der betreffenden Ware“ (Abs 10 Satz 2) setzt voraus, dass auf Verfall erkannt wurde; ob das im
+Verwaltungsstrafverfahren möglich ist, ist umstritten (VwGH Ra 2017/10/0121, `LMSVG/Verfolgung.lean`, Spannung 1); das Modell nimmt die Eingabe `bestraftVerurteiltOderVerfall` als gegeben. (6) Die Zahl der zurückgelassenen Gegenproben ist Eingabe; ob Gegenproben ordnungsgemäß verpackt und
+versiegelt wurden (Abs 2 Satz 1), prüft das Modell nicht.
 
 ## Nicht modelliert
 
@@ -111,23 +113,25 @@ theorem teilung_faelle :
   decide
 
 /-- Das Recht des Unternehmens auf Gegengutachten ist verletzt, wenn eine Gegenprobe nach § 36 vorgesehen war, aber keine zurückgelassen wurde (VwGH Ra 2019/10/0001). Wo das Gesetz keine feste
-    Zahl nennt, ist nur die Probe aus gleichen Einheiten ohne zurückgelassene Einheit eine Verletzung; für den Laborfall nach Abs 5 trifft das Modell keine Aussage (`false` heißt hier
-    „nicht festgestellt“). -/
-def rechtAufGegengutachtenVerletzt (t : Teilung) (zurueckgelassen : Nat) : Bool :=
-  match t.gegenproben with
-  | some n => decide (zurueckgelassen < n)
-  | none => decide (zurueckgelassen = 0) && decide (t = .ungeteiltMitGegenprobenAusEinheiten)
+    Zahl nennt, ist nur die Probe aus gleichen Einheiten ohne zurückgelassene Einheit eine Verletzung; für den Laborfall nach Abs 5 trifft das Modell keine Aussage: `none`, nicht `some false`. -/
+def rechtAufGegengutachtenVerletzt (t : Teilung) (zurueckgelassen : Nat) : Option Bool :=
+  match t with
+  | .eineProbeHomogenisatImLabor => none
+  | .ungeteiltMitGegenprobenAusEinheiten => some (decide (zurueckgelassen = 0))
+  | .dreiTeile => some (decide (zurueckgelassen < 2))
+  | .zweiTeile => some (decide (zurueckgelassen < 1))
+  | .ungeteiltOhneGegenprobe => some false
 
 /-- Befund: Bei Dreiteilung fehlt eine Gegenprobe oder fehlen beide: verletzt; beide zurückgelassen: nicht; bei Zweiteilung genügt eine; bei der Probe aus gleichen Einheiten ist keine
-    zurückgelassene Einheit eine Verletzung, im Labor-Fall bleibt offen (keine Aussage). -/
+    zurückgelassene Einheit eine Verletzung, im Labor-Fall bleibt offen (`none`: keine Aussage). -/
 theorem gegenprobe_fehlt :
-    rechtAufGegengutachtenVerletzt .dreiTeile 0 = true ∧ rechtAufGegengutachtenVerletzt .dreiTeile 1 = true ∧
-    rechtAufGegengutachtenVerletzt .dreiTeile 2 = false ∧ rechtAufGegengutachtenVerletzt .zweiTeile 1 = false ∧
-    rechtAufGegengutachtenVerletzt .zweiTeile 0 = true ∧
-    rechtAufGegengutachtenVerletzt .ungeteiltMitGegenprobenAusEinheiten 0 = true ∧
-    rechtAufGegengutachtenVerletzt .ungeteiltMitGegenprobenAusEinheiten 3 = false ∧
-    rechtAufGegengutachtenVerletzt .ungeteiltOhneGegenprobe 0 = false ∧
-    rechtAufGegengutachtenVerletzt .eineProbeHomogenisatImLabor 0 = false := by
+    rechtAufGegengutachtenVerletzt .dreiTeile 0 = some true ∧ rechtAufGegengutachtenVerletzt .dreiTeile 1 = some true ∧
+    rechtAufGegengutachtenVerletzt .dreiTeile 2 = some false ∧ rechtAufGegengutachtenVerletzt .zweiTeile 1 = some false ∧
+    rechtAufGegengutachtenVerletzt .zweiTeile 0 = some true ∧
+    rechtAufGegengutachtenVerletzt .ungeteiltMitGegenprobenAusEinheiten 0 = some true ∧
+    rechtAufGegengutachtenVerletzt .ungeteiltMitGegenprobenAusEinheiten 3 = some false ∧
+    rechtAufGegengutachtenVerletzt .ungeteiltOhneGegenprobe 0 = some false ∧
+    rechtAufGegengutachtenVerletzt .eineProbeHomogenisatImLabor 0 = none := by
   decide
 
 /-- Wovon die Entschädigung abhängt. -/

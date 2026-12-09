@@ -40,8 +40,8 @@ open AustrianLawLean.LMSVG.Verfolgung in
 open AustrianLawLean.VStG.Verjaehrung (pruefe Ausgang) in
 open AustrianLawLean.AVG.Fristen (tagNr) in
 /-- **Frage:** Mein Betrieb hat am Mittwoch, 9. Dezember 2026, Ware mit einer unzulässigen nährwertbezogenen Angabe auf der Verpackung ausgeliefert (§ 90 Abs 3 Z 1 LMSVG). Darf die Behörde mir am Freitag, 10. Dezember 2027, noch eine
-    Strafverfügung ausstellen? **Antwort:** Nein. Die Tat ist mit der Auslieferung abgeschlossen (VwGH Ra 2017/10/0147), die Jahresfrist des § 90 Abs 7 LMSVG (gleich lang wie die des § 31 Abs 1 VStG) endet am Donnerstag, 9. Dezember 2027; am 10. Dezember 2027
-    ist die Verfolgung verjährt. Eine Strafverfügung am 9. Dezember 2027 wäre noch rechtzeitig. -/
+    Strafverfügung ausstellen? **Antwort:** Nein. Die Tat ist mit der Auslieferung abgeschlossen (VwGH Ra 2017/10/0147), die Jahresfrist des § 90 Abs 7 LMSVG endet, wenn sie wie die des § 31 Abs 1 VStG beginnt und berechnet wird (Lesart des Modells: Abs 7 nennt keinen Beginn), am Donnerstag, 9. Dezember 2027; am 10. Dezember 2027
+    ist die Verfolgung dann verjährt. Eine Strafverfügung am 9. Dezember 2027 wäre noch rechtzeitig. Weil der letzte Tag ein Werktag ist, kommt es auf die Verschiebung nach § 33 Abs 2 AVG nicht an. -/
 theorem frage_strafverfuegung_nach_einem_jahr :
     pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 10] (tagNr 2028 2 1) = Ausgang.verfolgungsverjaehrt ∧
     pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 9] (tagNr 2028 2 1) = Ausgang.nichtVerjaehrt := by
@@ -53,7 +53,7 @@ open AustrianLawLean.LMSVG.Probenahme in
 /-- **Frage:** Bei der Kontrolle in meinem Geschäft wurde eine teilbare Probe von meinem Joghurt genommen, aber keine Gegenprobe bei mir zurückgelassen. Hat das Folgen für mich? **Antwort:** Ja, die Probe war zu teilen (drei Teile: ein
     amtlicher, zwei Gegenproben, § 36 Abs 2 LMSVG); wird keine Gegenprobe zurückgelassen, ist das Recht des Unternehmens auf ein Gegengutachten verletzt (VwGH Ra 2019/10/0001). Ob das amtliche Gutachten dadurch unverwertbar wird, sagt das Modell nicht. -/
 theorem frage_gegenprobe_fehlt :
-    teilung ⟨false, true, true, false⟩ = .dreiTeile ∧ rechtAufGegengutachtenVerletzt (teilung ⟨false, true, true, false⟩) 0 = true := by
+    teilung ⟨false, true, true, false⟩ = .dreiTeile ∧ rechtAufGegengutachtenVerletzt (teilung ⟨false, true, true, false⟩) 0 = some true := by
   decide
 
 open AustrianLawLean.LMSVG.Probenahme in

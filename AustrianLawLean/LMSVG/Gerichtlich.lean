@@ -44,8 +44,8 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §81" --gericht Justiz`, `"LM
 beide aus Ra 2017/10/0121). Es gibt damit **keinen Rechtssatz**, auf den sich das Modul stützt; die Sätze unten folgen allein dem Wortlaut.
 * **VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100121.L02`) zu §§ 36, 86 und 92: „Zwar wird in mehreren Bestimmungen auf den Verfall von Waren bzw.
   Geldbeträgen Bezug genommen (vgl. §§ 36 und 86 LMSVG 2006) […], somit die Möglichkeit der Verfallserklärung vorausgesetzt, doch ist dem LMSVG 2006 aktuell entgegen diesen Hinweisen
-  keine ausdrückliche Grundlage für eine Verfallserklärung zu entnehmen.“ Betrifft den Verfall von Geldbeträgen in § 86 Abs 1; das Modell lässt ihn als Parameter offen (siehe
-  `LMSVG/Verfolgung.lean`, Spannung 1).
+  keine ausdrückliche Grundlage für eine Verfallserklärung zu entnehmen.“ Der Rechtssatz betrifft das Verwaltungsstrafverfahren (Revision gegen eine Entscheidung eines Verwaltungsgerichts); § 86 Abs 1 spricht dagegen vom Verfall „gemäß § 20 Abs. 3 StGB“, also von dem im gerichtlichen
+  Strafverfahren, und dazu sagt der Rechtssatz nichts. Das Modell lässt den Verfall von Geldbeträgen als Parameter offen (siehe `LMSVG/Verfolgung.lean`, Spannung 1).
 
 ## Befunde
 
@@ -65,11 +65,11 @@ beide aus Ra 2017/10/0121). Es gibt damit **keinen Rechtssatz**, auf den sich da
 
 (1) Strafdrohungen in Monaten (Freiheitsstrafe) und Tagessätzen (Geldstrafe); die Höhe des Tagessatzes (StGB) ist nicht modelliert. (2) Fahrlässig begangene Tat mit Ansteckungsgefahr: Rahmen des § 82 Abs 1
 (Lesart aus dem Aufbau; keine Rechtsprechung gefunden). (3) „Schon zweimal verurteilt“ heißt mindestens zwei Verurteilungen (Lesart; keine Rechtsprechung gefunden). (4) Ob ein Verhalten
-gesundheitsschädlich ist, ist Parameter (siehe `LMSVG/Verbote.lean`). (5) § 84 (Untersagung der Gewerbeausübung) ist nicht gelesen im Einzelnen; er kommt nur als Name in § 87 vor.
+gesundheitsschädlich ist, ist Parameter (siehe `LMSVG/Verbote.lean`). (5) § 84 (Untersagung der Gewerbeausübung: im Strafurteil, bei zwei einschlägigen Vorverurteilungen und Befürchtung, für ein bis fünf Jahre, `NOR40074180`) wurde gelesen, aber nicht modelliert; er kommt hier nur als Name in § 87 vor.
 
 ## Nicht modelliert
 
-* § 84 (Untersagung der Gewerbeausübung), die Verfahrensbestimmungen der StPO (§§ 443 bis 446), die Verwertung des Erlöses nach § 83 Abs 4, die Haftung nach § 86 Abs 2 (Verfahren).
+* § 84 (Untersagung der Gewerbeausübung; gelesen, nicht modelliert), die Verfahrensbestimmungen der StPO (§§ 443 bis 446), die Verwertung des Erlöses nach § 83 Abs 4, die Haftung nach § 86 Abs 2 (Verfahren).
 * Die Strafzumessung (StGB), Strafregister, Diversion, Verbandsverantwortlichkeit (VbVG).
 * Den Verfall von Geldbeträgen nach § 20 StGB (Parameter).
 

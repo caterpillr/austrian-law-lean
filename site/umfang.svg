@@ -1196,7 +1196,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="102.4" y="251.9" width="17.7" height="18.8" fill="#74b17c"><title>NVG: 18 von 116 Dokumenten im Modell (16%); Notarversorgungsgesetz</title></rect>
 <rect class="m" x="102.4" y="307.6" width="17.7" height="18.3" fill="#6ead76"><title>EAG: 22 von 113 Dokumenten im Modell (19%); Erneuerbaren-Ausbau-Gesetz</title></rect>
 <rect class="m" x="102.4" y="344.0" width="17.7" height="18.0" fill="#8dc492"><title>ZDG: 4 von 111 Dokumenten im Modell (4%); Zivildienstgesetz 1986</title></rect>
-<rect class="m" x="102.4" y="433.2" width="17.7" height="17.6" fill="#71af79"><title>LMSVG: 19 von 109 Dokumenten im Modell (17%); Lebensmittelsicherheits- und Verbraucherschutzgesetz</title></rect>
+<rect class="m" x="102.4" y="433.2" width="17.7" height="17.6" fill="#6fae78"><title>LMSVG: 20 von 109 Dokumenten im Modell (18%); Lebensmittelsicherheits- und Verbraucherschutzgesetz</title></rect>
 <rect class="m" x="102.4" y="450.9" width="17.7" height="17.5" fill="#85be8b"><title>AVG: 7 von 108 Dokumenten im Modell (6%); Allgemeines Verwaltungsverfahrensgesetz 1991</title></rect>
 <rect class="m" x="102.4" y="468.4" width="17.7" height="17.5" fill="#7db884"><title>GuKG: 11 von 108 Dokumenten im Modell (10%); Gesundheits- und Krankenpflegegesetz</title></rect>
 <rect class="m" x="102.4" y="537.7" width="17.7" height="17.0" fill="#94c998"><title>AKG: 2 von 105 Dokumenten im Modell (2%); Arbeiterkammergesetz 1992</title></rect>
@@ -1212,7 +1212,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="613.3" y="115.9" width="15.7" height="16.6" fill="#7ab581"><title>NAG: 11 von 91 Dokumenten im Modell (12%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
 <rect class="m" x="675.8" y="115.9" width="15.6" height="16.6" fill="#7bb782"><title>MinBestG: 10 von 90 Dokumenten im Modell (11%); Mindestbesteuerungsgesetz</title></rect>
 <rect class="m" x="691.4" y="115.9" width="15.4" height="16.6" fill="#8ec593"><title>VwGG: 3 von 89 Dokumenten im Modell (3%); Verwaltungsgerichtshofgesetz 1985</title></rect>
-<rect class="m" x="120.1" y="132.5" width="16.5" height="15.5" fill="#72af7a"><title>VStG: 15 von 89 Dokumenten im Modell (17%); Verwaltungsstrafgesetz 1991</title></rect>
+<rect class="m" x="120.1" y="132.5" width="16.5" height="15.5" fill="#70ae78"><title>VStG: 16 von 89 Dokumenten im Modell (18%); Verwaltungsstrafgesetz 1991</title></rect>
 <rect class="m" x="153.0" y="132.5" width="16.3" height="15.5" fill="#77b37e"><title>StudFG: 12 von 88 Dokumenten im Modell (14%); Studienförderungsgesetz 1992</title></rect>
 <rect class="m" x="436.9" y="132.5" width="15.4" height="15.5" fill="#7ab581"><title>WGG: 10 von 83 Dokumenten im Modell (12%); Wohnungsgemeinnützigkeitsgesetz</title></rect>
 <rect class="m" x="467.7" y="132.5" width="15.2" height="15.5" fill="#67a871"><title>WaffG: 20 von 82 Dokumenten im Modell (24%); Waffengesetz 1996</title></rect>
@@ -2442,6 +2442,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 652 von 269 513 Dokumenten (1.36%) in 535 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 654 von 269 513 Dokumenten (1.36%) in 535 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>
