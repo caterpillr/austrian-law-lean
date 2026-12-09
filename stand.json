@@ -41224,6 +41224,17 @@
         "AustrianLawLean/LAG/Kuendigung.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
+    },
+    {
+      "kurz": "Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter",
+      "gesetzesnummer": "10002940",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094890",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 (Verjährung), nur als Wortlautparallele zu § 160 Abs 1 NO zitiert (Issue #160)"
     }
   ],
   "judikatur": [
