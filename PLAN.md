@@ -1046,9 +1046,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   verneinter Satz für den Nachbarwert, der nicht mehr passt (etwa: bei einer Frist von 14 Tagen am 14. Tag
   rechtzeitig, am 15. nicht; genau an einer Betragsgrenze befreit, einen Cent darüber nicht). Dann fällt jede Verschiebung der Grenze um eins, jeder falsche
   Vergleich (kleiner statt kleiner-gleich) und jeder falsche Betrag beim Bauen auf. Wo ein Betrag in eine Formel
-  eingeht statt in eine Schwelle, sichert ein Rechenbeispiel mit exaktem Ergebnis ihn ab. Schritte: (1) Regel in
-  `PAKET.md` aufnehmen, damit neue Pakete das von Anfang an tun, und in den Review-Skill (der prüft Randfälle schon,
-  verlangt aber keinen Satz für beide Seiten); (2) bestehende Module nachrüsten, Ring für Ring, beginnend mit
+  eingeht statt in eine Schwelle, sichert ein Rechenbeispiel mit exaktem Ergebnis ihn ab. Schritte: (1) erledigt
+  am 9. 12. 2026: Regel in `PAKET.md` (Punkt 3) und im Review-Skill (fehlende Gegenseite ist ein Fund der
+  Klasse 4); gilt für alle Pakete ab jetzt; (2) bestehende Module nachrüsten, Ring für Ring, beginnend mit
   Steuern und Sozialversicherung (viele Beträge und Grenzen); (3) später messen, ob es reicht: ein Skript ändert je
   Modul eine Zahl oder einen Vergleich nach dem anderen und baut; wo der Bau trotzdem gelingt, fehlt ein Test
   (Mutationstest, Vorbild: die Bautests der USA in `site/verwandte.md`).

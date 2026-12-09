@@ -45,6 +45,7 @@ Prüfe für jede zu auditierende Datei die Definitionen (`def`, `structure`, `in
    * „nicht mehr als X“ / „bis zu X“ → `≤`; „mehr als X“ / „über X“ → `<`.
    * „ab Vollendung des X. Lebensjahres“ → `X ≤ alter`; „unter X“ → `alter < X`.
    * Prüfe Randfälle direkt am Übergangspunkt (`x = grenze`, `x = grenze - 1`, `x = grenze + 1`).
+   * Prüfe, ob jede Schwelle, Frist und Altersgrenze **beidseitig abgesichert** ist (PAKET.md, Punkt 3): ein Satz für den letzten Wert, der noch passt, und einer für den ersten, der nicht mehr passt. Jeder Betrag in einer Formel braucht ein Rechenbeispiel, in dem er das Ergebnis bestimmt. Fehlt das, ist es ein Fund der Klasse 4 (kleinere Unschärfe), samt den fehlenden Sätzen als Vorschlag.
 3. **Ganzzahl-Arithmetik, Rundung und `Nat`-Fallen:**
    * `Nat`-Division `/` rundet immer **ab** (`⌊a / b⌋`). Aber in einer Subtraktion **`hoch - a / b`** wird der *Abzug* abgerundet — das Ergebnis wird damit **aufgerundet** (`⌈…⌉`)! Prüfe alle Einschleif- und Pauschalsatz-Formeln mit einem nicht aufgehenden Zahlenwert (z. B. `erloes = 101`).
    * `Nat`-Subtraktion klemmt bei `0` (`a - b = 0` für `a < b`); Division durch `0` ergibt `0`. Prüfe, ob dadurch ein Ergebnis stillschweigend auf `0` fällt oder eine Ungleichung trivial wird.

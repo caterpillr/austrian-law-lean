@@ -54,6 +54,20 @@ die Fragen.
      (`example` oder benannter Satz), damit der Satz nicht leer gilt.
    * Jede Entscheidungsfunktion (Bool, Aufzählung, `Option`) erreicht in Beispielen jeden ihrer
      wesentlichen Ausgänge, mindestens `true` und `false` bzw. jeden Konstruktor.
+   * **Grenzen beidseitig absichern (seit 9. 12. 2026):** Zu jeder Schwelle, Frist und Altersgrenze im
+     Modell gibt es einen Satz für den letzten Wert, der noch passt, und einen für den ersten, der nicht
+     mehr passt, beide genau an der Grenze. Dann fällt eine um eins verschobene Grenze und ein falscher
+     Vergleich (`<` statt `≤`) beim Bauen auf. Nachbarwert ist die kleinste Einheit des Modells: ein
+     Cent, ein Tag, ein Monat, der Tag vor dem Geburtstag.
+     ```lean
+     /-- § 7 Abs 1: Frist von 14 Tagen, am 14. Tag noch rechtzeitig, am 15. nicht mehr. -/
+     theorem frist_grenze : rechtzeitig 14 = true ∧ rechtzeitig 15 = false := by decide
+     ```
+     Geht ein Betrag oder Satz nicht in eine Schwelle, sondern in eine Formel ein, sichert ihn ein
+     Rechenbeispiel mit exaktem Ergebnis ab, bei dem der Wert das Ergebnis tatsächlich bestimmt (nicht
+     durch eine Deckelung, ein Minimum oder eine Rundung verdeckt). Beispiele in Fragen und Fällen zählen
+     nur, wenn sie genau auf der Grenze liegen. Hintergrund: `site/verwandte.md`, „Was wir übersehen“,
+     Punkt 4.
 4. **Fragen (Pflicht):** eine Datei `AustrianLawLean/Fragen/<Thema>.lean` mit 3 bis 6
    Alltagsfragen. Aufbau:
    ```lean
