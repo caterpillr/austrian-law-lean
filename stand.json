@@ -36419,6 +36419,571 @@
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
       "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279744",
+      "dateien": [
+        "AustrianLawLean/PartG/Spenden.lean",
+        "AustrianLawLean/PartG/Valorisierung.lean",
+        "AustrianLawLean/PartG/Wahlwerbung.lean"
+      ],
+      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40245731",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Parteienförderung, Rahmen je Wahlberechtigtem (Verfassungsbestimmung)"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40270451",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/Valorisierung.lean",
+        "AustrianLawLean/PartG/Wahlwerbung.lean"
+      ],
+      "notiz": "Wahlwerbung: Höchstbetrag, Bericht"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40245739",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean"
+      ],
+      "notiz": "Wahlwerbungsbericht der gesetzlichen beruflichen Vertretungen"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40245733",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean"
+      ],
+      "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40269640",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/Spenden.lean",
+        "AustrianLawLean/PartG/Valorisierung.lean"
+      ],
+      "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245735",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/Valorisierung.lean"
+      ],
+      "notiz": "Sponsoring und Inserate, Ausweis"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40245738",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean"
+      ],
+      "notiz": "Kontrolle der Berichte, Nachfrist, Veröffentlichung"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40245741",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean"
+      ],
+      "notiz": "Personenkomitees"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40245752",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean",
+        "AustrianLawLean/PartG/Wahlwerbung.lean"
+      ],
+      "notiz": "Geldbußen, Staffel bei Überschreitung der Wahlwerbungsgrenze, Kürzung der Förderung (Abs 5)"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40245757",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean"
+      ],
+      "notiz": "Verwaltungsstrafen und Verfall bei Spenden (Parteien-Transparenz-Senat)"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40245758",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean"
+      ],
+      "notiz": "Verjährung der Verwaltungsstrafen (§ 31 VStG)"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40245754",
+      "dateien": [
+        "AustrianLawLean/PartG/Valorisierung.lean"
+      ],
+      "notiz": "Valorisierung der Beträge"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40245759",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean"
+      ],
+      "notiz": "Übergangsbestimmung Geldbußen (1. 1. 2023)"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40140622",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Fördermittel des Bundes: Grundbetrag, Stimmenverteilung, Kleinparteien"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40140623",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Fördermittel für die Wahl zum Europäischen Parlament"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40140624",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Begehren, Fristen, erste Berücksichtigung"
+    },
+    {
+      "kurz": "PartFörG",
+      "gesetzesnummer": "20007891",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40279755",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Valorisierung; Aussetzung 2026 bis 2028",
+      "historisch": [
+        "NOR40269629"
+      ]
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40196829",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Einkommensmeldung, Kategorien"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12010552",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Meldefristen, Einstellen der Tätigkeit"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40231908",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Kategorien der Einkünfte (ganze Euro)"
+    },
+    {
+      "kurz": "Unv-Transparenz-G",
+      "gesetzesnummer": "10000756",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40231909",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "Beschlussfrist, Auftragsverbot"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40256794",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Zulassungspflicht, Gründe, Apothekenherstellung (Abs 2, Abs 12); keine zweite Fassung bis 1. 6. 2028"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "10c",
+      "dokumentnummer": "NOR40153261",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Parallelimport: Genehmigung (Abs 1), Meldung bei zentraler Zulassung (Abs 4), Anzeige (Abs 5)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40256809",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Entscheidungsfrist sieben Monate, Parallelimport 45 Tage (Lesart zur Fristrechnung)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40256813",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Gültigkeit fünf Jahre, Verlängerungsantrag neun Monate vor Ablauf (Lesart: Jahrestag, Rückrechnung)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40256815",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "Erlöschen mangels Inverkehrbringen (Lesart zu registrierten homöopathischen Arzneispezialitäten)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "50a",
+      "dokumentnummer": "NOR40256824",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Werbung nur für Arzneispezialitäten mit Status"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40071254",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Werbeverbote an Laien (rezeptpflichtig, Name, homöopathisch), Impfkampagne"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40259212",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Abgabe durch Hersteller, Depositeure und Großhändler (Abs 1 Z 1 bis 4)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40256829",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Abgabe an Verbraucher: Apotheken, Drogisten, Selbstbedienung, Fernabsatz (Abs 8, 9)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40256830",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "Anzeige des Fernabsatzes durch öffentliche Apotheken"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40256854",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 7 500 Euro, Wiederholung 14 000 Euro (Auswahl der Tatbestände)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40259699",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 25 000 Euro, Wiederholung 50 000 Euro, Verfall (Auswahl der Tatbestände)"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94k",
+      "dokumentnummer": "NOR40259210",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "94l",
+      "dokumentnummer": "NOR40259211",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer"
+    },
+    {
+      "kurz": "AMG",
+      "gesetzesnummer": "10010441",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40271157",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "nur Abs 23: Inkrafttreten und Außerkrafttreten der §§ 94k und 94l mit 31. 12. 2027, Weiteranwendung auf bis dahin entstandene Ansprüche"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264004",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Rezeptpflicht; Abs 5 Apothekenvorbehalt"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40258991",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Inhalt des Rezepts: nur als Parameter (formgerecht) und in Nicht modelliert"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40258992",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Gültigkeit zwölf Monate, erste Abgabe einen Monat, fünf Wiederholungen, Wiederholungsverbot, Notfallabgabe (Lesart: Jahrestag)"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40256732",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Verwaltungsstrafe bis 3 600 Euro, Verfall"
+    },
+    {
+      "kurz": "RezeptPG",
+      "gesetzesnummer": "10010351",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40256734",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "Suchtgift: Gesetz nicht anwendbar"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40260751",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean"
+      ],
+      "notiz": "Konzessionserfordernis (Abs 1)"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40260752",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Bedarfsprüfung: Hausapotheke, 500 m, 5 500 Personen, 4 Straßenkilometer, Ausnahmen Abs 6, 6a"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40260755",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Betriebspflicht, Anzeige der Stilllegung zwei Monate vorher (Lesart: Rückrechnung)"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40180740",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "Funktion ärztlicher Hausapotheken; nur Abs 3 (sechs Straßenkilometer) als Parameter"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40180741",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40076139",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Befugnis: Verabreichung, Ort mit Apotheke, Umkreis von vier Straßenkilometern"
+    },
+    {
+      "kurz": "ApoG",
+      "gesetzesnummer": "10010169",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40260775",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean",
+        "AustrianLawLean/Faelle/Arzneimittel.lean"
+      ],
+      "notiz": "Strafbestimmungen: 10 000, 5 000, 3 500 Euro, jeweils doppelt im Wiederholungsfall"
     }
   ],
   "judikatur": [
@@ -43001,6 +43566,215 @@
         "AustrianLawLean/EAG/Steuerfolgen.lean"
       ],
       "notiz": "24 Treffer, alle durchsucht: keine Entscheidung zu Photovoltaik"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Spenden.lean",
+        "AustrianLawLean/PartG/Meldung.lean"
+      ],
+      "notiz": "18 Treffer, zehn gelesen: Ro 2021/03/0002 (Parteienförderung keine Spende; Verbot trifft die Partei) und Ro 2023/03/0029; alle zur Fassung vor BGBl. I Nr. 125/2022; Vfgh kein Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Meldung.lean"
+      ],
+      "notiz": "7 Treffer gelesen (Rechenschaftspflicht, Gliederungen, Geldbußen alter Fassung); keiner zu den Fristen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Sanktionen.lean",
+        "AustrianLawLean/PartG/Wahlwerbung.lean"
+      ],
+      "notiz": "zwei Treffer (Ro 2023/03/0029), beide Fassung vor 2023 (damals § 10 Abs 6 und 7); keiner zur Staffel in Abs 4; Bvwg und Vfgh kein Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "Ro 2021/03/0002: Parteienförderung nach § 3 ist keine Spende; Vfgh kein Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Wahlwerbung.lean"
+      ],
+      "notiz": "kein Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartG 2012 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Valorisierung.lean"
+      ],
+      "notiz": "kein Treffer (Vwgh und Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PartFörG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Foerderung.lean"
+      ],
+      "notiz": "kein Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Unv-Transparenz-G §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PartG/Unvereinbarkeit.lean"
+      ],
+      "notiz": "kein Treffer (Vfgh und Vwgh; ebenso § 3 und § 6)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "2 Treffer; VwGH 2008/04/0104 (ECLI:AT:VWGH:2011:2008040104.X02) zur zentralen Zulassung wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §10c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "2 Treffer, keine zur Fristrechnung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Zulassung.lean"
+      ],
+      "notiz": "9 Treffer, alle zur früheren Fassung (Versagungsgründe), nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Werbung.lean"
+      ],
+      "notiz": "1 Treffer, nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Abgabe.lean"
+      ],
+      "notiz": "5 Treffer zur Abgrenzungsverordnung 1995; VwGH 99/10/0127 als Beispiel genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Strafen.lean"
+      ],
+      "notiz": "28 Treffer, 10 gesichtet, keiner mit Zahlen zum Rahmen verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMG §94k",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Bevorratung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RezeptPG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RezeptPG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AMG/Rezeptpflicht.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Konzession.lean"
+      ],
+      "notiz": "1007 Treffer, 10 gesichtet; VwGH Ra 2024/10/0145 (ECLI:AT:VWGH:2026:RA2024100145.L01) zu Abs 2 Z 3, Abs 4 und 5 wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean"
+      ],
+      "notiz": "3 Treffer; VwGH 2009/10/0251 (ECLI:AT:VWGH:2010:2009100251.X01) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "7 Treffer; VwGH Ro 2019/10/0003 (ECLI:AT:VWGH:2019:RO2019100003.J02) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Hausapotheke.lean"
+      ],
+      "notiz": "363 Treffer, 10 gesichtet; VwGH Ra 2019/10/0196 (L04) und Ra 2022/10/0168 (L01) wörtlich zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ApG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ApothekenG/Betrieb.lean"
+      ],
+      "notiz": "6 Treffer; VwGH 84/08/0117 (ECLI:AT:VWGH:1986:1984080117.X02) wörtlich zitiert"
     }
   ],
   "abdeckung": [
