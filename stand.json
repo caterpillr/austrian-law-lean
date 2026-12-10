@@ -44419,6 +44419,19 @@
       "ausser_kraft": "2021-06-30"
     },
     {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LNO40041369",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 9.5.2019 bis 30.6.2021; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, „3 % des Jahresentgeltes“, Issue #175)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
       "kurz": "LAG 1984",
       "gesetzesnummer": "10008554",
       "art": "§",
@@ -44428,6 +44441,18 @@
         "AustrianLawLean/LAG/Abfertigung.lean"
       ],
       "notiz": "Grundsatzbestimmung, Fassung 23.10.2019 bis 31.12.2019; nur Abs 17 Z 2 zitiert (Übergang Abfertigung alt, Issue #174); LAG 1984 durch LAG 2021 abgelöst",
+      "ausser_kraft": "2019-12-31"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40212567",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Fassung 16.1.2019 bis 31.12.2019; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, Normgeschichte zu § 111 Abs 3 LAG 2021, Issue #175)",
       "ausser_kraft": "2019-12-31"
     }
   ],

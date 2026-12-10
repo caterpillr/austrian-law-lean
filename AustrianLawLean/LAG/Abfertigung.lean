@@ -74,7 +74,13 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 
 1. **Altes System („anwendbar war“):** gelesen als vertraglich vereinbarter Beginn des Arbeitsverhältnisses vor dem Stichtag des Landesausführungsgesetzes zu § 285 Abs 17 LAG 1984 (Issue #174 gelöst, Quellen im Kopf; der Stichtag ist Parameter, NÖ: 1. 1. 2003; die Stichtage der übrigen Länder sind hier nicht geprüft). Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
 2. **40. Arbeitsjahr:** „Vom vollen 40. Arbeitsjahr an erhöht sich die Abfertigung für jedes weitere volle Arbeitsjahr um 3%“ wird so gelesen, dass das 40. Arbeitsjahr die Ausgangsstufe ist
-   (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue-Kandidat).
+   (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue #175).
+   **Issue #175, teilweise (Normgeschichte):** Der Satz steht mit „Dienstjahr“ schon in § 31 Abs 1 LAG 1984 (`NOR40212567`, Fassung
+   bis 31. 12. 2019): „Vom vollen 40. Dienstjahr an erhöht sich die Abfertigung für jedes weitere volle Dienstjahr um 3 vH.“ Das
+   Ausführungsgesetz in NÖ (§ 30 Abs 1 NÖ Landarbeitsordnung 1973, `LNO40041369`, bis 30. 6. 2021) nennt die Bezugsgröße: „um 3 % des
+   Jahresentgeltes“; das stützt, dass die 3 Prozentpunkte des Jahresentgelts sind (wie im Modell), entscheidet aber nicht, ob
+   schon das 40. Jahr sie bringt. Rechtsprechung zur 40-Jahres-Stufe fand sich auch zum Vorgängerrecht nicht (RIS Justiz, Norm
+   „LAG §31“ und Volltext „40. Dienstjahr“).
 3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
 4. Der erste Tag der Raten ist der Erste des drittfolgenden Monats nach dem Monat der Auflösung (Lesart: „drittfolgend“ = Monat der Auflösung plus drei).
 5. Das Ende der Verfügungsfrist folgt der Lesart des § 902 Abs 2 ABGB (Tag gleicher Benennung, `Datum.plusMonate`).
