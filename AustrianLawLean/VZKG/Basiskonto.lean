@@ -7,7 +7,10 @@ Fassung: RIS, geltende Fassung am 5. Dezember 2026 (Gesetzesnummer `20009550`, K
 VZKG). § 2 (`NOR40200918`), § 23 (`NOR40266413`), § 24 (`NOR40189950`), § 25 (`NOR40181601`),
 § 26 (`NOR40181602`), § 27 (`NOR40200922`), § 32 (`NOR40200923`); KSchG § 1 (`NOR12041200`) für
 § 27 Abs 2 Z 7. Eine künftige Fassung gibt es nicht (Abfrage mit `--datum 2028-01-01` liefert für
-§ 26 und § 32 dieselben Dokumentnummern).
+§ 26 und § 32 dieselben Dokumentnummern). § 26 hat in allen Fassungen seit dem Inkrafttreten (Abfragen
+mit `--datum 2019-06-01`, `2025-06-01`, `2026-12-09`) denselben Wortlaut; die Valorisierung steht
+unverändert im Gesetz (`NOR40181602`). Verordnung nach § 26 Abs 2: BGBl. II Nr. 255/2016 (Festlegung von Gruppen sozial oder wirtschaftlich besonders schutzbedürftiger Verbraucher; eine amtliche Abkürzung führt das RIS nicht),
+Gesetzesnummer `20009635` (Kopf `NOR40186754`, § 1 `NOR40186751`, § 2 `NOR40186752`, § 3 `NOR40186753`).
 
 Zitate:
 * **§ 23 Abs 1 VZKG:** „Jeder Verbraucher mit rechtmäßigem Aufenthalt in der Europäischen Union hat
@@ -49,6 +52,11 @@ Zitate:
   des Verbraucherpreisindex 2015 oder des an seine Stelle tretenden Index gegenüber der für August 2016
   verlautbarten Indexzahl geändert hat. Die neuen Beträge sind kaufmännisch auf ganze Cent zu runden und
   vom Bundesminister für Arbeit, Soziales und Konsumentenschutz im Bundesgesetzblatt kundzumachen.“
+* **§ 1 der Verordnung BGBl. II Nr. 255/2016, Einleitung:** „Folgende Verbraucher sind sozial oder
+  wirtschaftlich besonders bedürftig im Sinne des § 26 Abs. 2 VZKG:“ (Z 1 bis 13: Bezieher von
+  Mindestsicherung, Ausgleichszulage, Arbeitslosengeld oder Notstandshilfe bis zum Richtsatz, Schuldenregulierung,
+  Studienbeihilfe, Lehrlinge, Rundfunkgebührenbefreite, Fernsprechentgeltzuschuss, Obdachlose, Asylwerber,
+  Geduldete, entsprechende Personen in anderen Mitgliedstaaten.)
 * **§ 27 Abs 2 VZKG:** „Das Kreditinstitut darf einen Rahmenvertrag über ein Zahlungskonto mit
   grundlegenden Funktionen nur dann einseitig kündigen, wenn mindestens eine der folgenden Bedingungen
   erfüllt ist: 1. der Verbraucher hat das Zahlungskonto absichtlich für nicht rechtmäßige Zwecke
@@ -104,6 +112,15 @@ bestätigt den Wortlaut von § 24 Abs 1 Z 1 („und er die in § 25 Abs. 1 genan
 kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nutzbarkeit als Parameter
 (`Lage.kontoErlaubtAlleDienste`). Zu § 27 liefert die Abfrage (`VZKG §27`, Justiz) keinen Treffer.
 
+Zu § 26 (Issue #57, teilweise): OGH 9 Ob 76/18v, 24. 1. 2019 (`JJT_20190124_OGH0002_0090OB00076_18V0000_000`)
+und OLG Wien 129 R 21/18h, 19. 4. 2018 (`JJT_20180419_OLG0009_12900R00021_18H0000_000`, Rechtssatz
+`JJR_20180419_OLG0009_12900R00021_18H0000_001`) behandeln Basiskonto-Klauseln gegen die Obergrenze des
+§ 26 Abs 1. Der OGH rechnet mit dem im Vertrag vereinbarten „jährliches Pauschalentgelt von 80 EUR“
+(Sachverhalt aus 2018, also vor der ersten Änderung nach Abs 3 mit 1. 1. 2019); einen valorisierten
+Betrag nennt keine Entscheidung. Volltextsuche in `Justiz`, `Vfgh`, `Vwgh`, `Lvwg` (Suchworte „Basiskonto“,
+„VZKG 26“, „Zahlungskonto grundlegenden Funktionen Entgelt“) und `Bvwg` (Treffer ohne Bezug zu § 26 Abs 3):
+kein Betrag nach Abs 3.
+
 ## Befunde
 
 * **Gesperrtes Altkonto ist kein Ablehnungsgrund (`gesperrtes_konto_kein_ablehnungsgrund`):** Wer
@@ -120,20 +137,38 @@ kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nut
 
 **Annahmen:** Fristen in Geschäftstagen und Monaten sind ganze Zahlen; die Zahl der Geschäftstage
 liefert der Aufrufer. Die Beträge sind Parameter (`Obergrenzen`); die Vorgabe `gesetzlich` enthält
-**nur die Beträge des Gesetzestextes (80 und 40 Euro)**. Ob und wie § 26 Abs 3 valorisiert wurde, ist
-hier nicht festgestellt: Die Kundmachungen im Bundesgesetzblatt sind über die RIS-Abfrage nicht
-auffindbar gewesen (Suche in `BgblAuth`, keine Treffer; am 5. 12. 2026 wurden die Titel aller Bundesgesetzblätter
-vom 1. 1. 2018 bis 5. 12. 2026 nach „Konto“, „Zahlungs“, „Entgelt“ und „VZKG“ durchsucht: mit „Verbraucherzahlungskonto“ nur BGBl. I Nr. 72/2018, Aufhebung
-des § 4a durch den VfGH, und BGBl. II Nr. 60/2018, Verbraucherzahlungskonto-Diensteverordnung, keine
-Kundmachung der Beträge nach § 26 Abs 3), und hochgerechnet wird nicht. Der Gesetzestext sieht Änderungen mit
-1. Jänner 2019 und dann alle zwei Jahre vor (2021, 2023, 2025), nach dem VPI 2015 für August des Vorjahres im
-Vergleich zu August 2016; die Beträge sind „kaufmännisch auf ganze Cent zu runden und […] im
-Bundesgesetzblatt kundzumachen“. Die
-Verordnung nach § 26 Abs 2 (Gruppen schutzbedürftiger Verbraucher) liegt ebenfalls nicht vor; ob
-jemand schutzbedürftig ist, ist ein Parameter.
+**nur die Beträge des Gesetzestextes (80 und 40 Euro)**.
+
+**Issue #57, teilweise (Stand 9. 12. 2026): Valorisierung nach § 26 Abs 3.** Der Wortlaut von § 26 Abs 3 ist
+in allen Fassungen gleich und nicht an eine Verordnung geknüpft: Die Beträge „ändern sich erstmals mit 1.
+Jänner 2019 und dann im Abstand von zwei Jahren“ nach dem VPI 2015 (August des Vorjahres gegenüber August 2016),
+„kaufmännisch auf ganze Cent zu runden“ und „vom Bundesminister […] im Bundesgesetzblatt kundzumachen“.
+Die Erläuterungen zur Regierungsvorlage (1059 BlgNR XXV. GP, Zu § 26 Abs 3,
+https://www.parlament.gv.at/dokument/XXV/I/1059/fnameorig_517408.html) begründen den VPI 2015 und sagen: „Die gemäß Abs. 3
+geänderten Obergrenzen sind nicht nur für ab dem Zeitpunkt der Änderung neu abgeschlossene Rahmenverträge […]
+relevant“; sie sprechen von einer „Änderung“ der Obergrenzen, nicht von einer Verordnung. Eine Kundmachung der neuen Beträge ist im
+Bundesgesetzblatt nicht auffindbar: Abfragen der Applikation `BgblAuth` (Suchworte „VZKG“,
+„Verbraucherzahlungskontogesetz“, „Entgeltobergrenze“, „Basiskonto“, „Zahlungskonto grundlegenden“,
+„schutzbedürftige Verbraucher Zahlungskonto“) liefern zu § 26 nur BGBl. I Nr. 35/2016 (Stammfassung), BGBl. I
+Nr. 72/2018 (Aufhebung des § 4a durch den VfGH), BGBl. II Nr. 60/2018 (Verbraucherzahlungskonto-Diensteverordnung),
+BGBl. II Nr. 255/2016 (Verordnung nach § 26 Abs 2) und Gesetze, die das VZKG nur am Rande ändern oder nennen (Bundesfinanzgesetze,
+ZaDiG 2018, FM-GwG, Sanktionengesetz 2024, VKrG 2026); keine Kundmachung der Beträge nach Abs 3. Ob die Änderung
+kraft Gesetzes eintritt oder erst mit der Kundmachung, ist ohne Rechtsprechung nicht entschieden; das Modell
+rechnet daher **keine** Beträge hoch. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
+Parameter). Sekundärquellen nennen Beträge für 2026 und schreiben sie der Finanzmarktaufsicht zu; sie sind nicht an einer
+amtlichen Quelle geprüft (die Seite der Finanzmarktaufsicht war aus dieser Sitzung nicht erreichbar) und stehen
+deshalb weder hier noch im Modell. Was helfen würde: die FMA-Verlautbarung
+selbst oder eine Entscheidung, die einen valorisierten Betrag nennt.
+
+**Verordnung nach § 26 Abs 2 (Korrektur):** Sie liegt vor, nämlich BGBl. II Nr. 255/2016 (in Kraft seit
+18. 9. 2016, bis 9. 12. 2026 unverändert). `Schutzgruppen.schutzbeduerftig` bildet ihre 13 Gruppen als Bool-Parameter ab; die
+Voraussetzungen der einzelnen Gruppen (etwa Richtsatz nach § 293 ASVG) prüft das Modell nicht.
 
 ## Nicht modelliert
 
+* Die Voraussetzungen der Gruppen in § 1 der Verordnung (BGBl. II Nr. 255/2016; Höhe der Pension oder Lehrlingsentschädigung gegenüber dem
+  Richtsatz, Dauer des Schuldenregulierungsverfahrens usw.), Rückwirkung der Grenzen auf bestehende Verträge
+  (Erläuterungen zu § 26 Abs 3: Anpassung nur nach ZaDiG und Zivilrecht).
 * § 22 (Nichtdiskriminierung), § 23 Abs 3 (kein Kopplungszwang), Abs 6 und 7 (Identitätsnachweis,
   Geldwäsche- und Sanktionspflichten), § 24 Abs 2 und 3 (ehrenwörtliche Erklärung, Begründung der
   Ablehnung und Rechtsbehelfe), § 25 Abs 1 bis 4 und 6 (Leistungsumfang, Kreditkarten-Ausnahme).
@@ -309,6 +344,86 @@ example :
 /-- Befund: Mit den Beträgen des Gesetzestextes ist die Obergrenze für Schutzbedürftige die Hälfte. -/
 theorem gesetzlich_schutzbeduerftig_haelfte :
     2 * gesetzlich.schutzbeduerftigCent = gesetzlich.normalCent := by decide
+
+/-- § 26 Abs 3 Satz 2: Der neue Betrag ist der alte Betrag mal Indexzahl des Augusts des Vorjahres durch
+    Indexzahl August 2016 („in dem Ausmaß, in dem sich die […] Indexzahl […] geändert hat“), kaufmännisch
+    auf ganze Cent gerundet (Halbe nach oben). Die Indexzahlen sind Parameter, das Modell kennt den VPI nicht;
+    es rechnet damit keine tatsächlichen Beträge aus (Issue #57). `indexAlt = 0` ergibt 0 und ist
+    nicht sinnvoll. -/
+def valorisiere (betragCent indexNeu indexAlt : Nat) : Nat :=
+  (betragCent * indexNeu * 2 + indexAlt) / (2 * indexAlt)
+
+/-- § 26 Abs 3: Die Beträge beider Absätze ändern sich im selben Verhältnis. -/
+def valorisiert (g : Obergrenzen) (indexNeu indexAlt : Nat) : Obergrenzen :=
+  { normalCent := valorisiere g.normalCent indexNeu indexAlt
+    schutzbeduerftigCent := valorisiere g.schutzbeduerftigCent indexNeu indexAlt }
+
+/-- Beispiel mit erfundenen Indexzahlen (nicht der VPI): 104 gegen 100 ergibt 83,20 und 41,60 Euro, gleiche
+    Indexzahlen lassen 80 und 40 Euro. Rundung an der Grenze: 101 Cent mal 3/2 sind 151,5, also 152; 100 Cent
+    mal 3/2 sind genau 150; 101 Cent mal 149/100 sind 150,49, also 150. -/
+example :
+    valorisiert gesetzlich 104 100 = { normalCent := 8320, schutzbeduerftigCent := 4160 } ∧
+    valorisiert gesetzlich 100 100 = gesetzlich ∧
+    valorisiere 101 3 2 = 152 ∧ valorisiere 100 3 2 = 150 ∧ valorisiere 101 149 100 = 150 := by
+  decide
+
+/-- Befund (§ 26 Abs 3): Bleibt der Index gegenüber August 2016 gleich (und ist er nicht 0), ändert sich
+    kein Betrag. -/
+theorem valorisiere_gleich (b a : Nat) (h : 0 < a) : valorisiere b a a = b := by
+  unfold valorisiere
+  apply Nat.div_eq_of_lt_le
+  · calc b * (2 * a) = b * a * 2 := by rw [Nat.mul_comm 2 a, Nat.mul_assoc]
+      _ ≤ b * a * 2 + a := Nat.le_add_right _ _
+  · calc b * a * 2 + a < b * a * 2 + 2 * a := by omega
+      _ = (b + 1) * (2 * a) := by
+        rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm 2 a, ← Nat.mul_assoc, Nat.mul_comm b a, Nat.mul_assoc]
+
+/-- § 1 Z 1 bis 13 der Verordnung BGBl. II Nr. 255/2016: die Gruppen besonders schutzbedürftiger Verbraucher nach
+    § 26 Abs 2 VZKG. Jedes Feld heißt, dass der Verbraucher zu dieser Gruppe gehört (die Voraussetzungen
+    der Gruppe stellt der Aufrufer fest). -/
+structure Schutzgruppen where
+  /-- Z 1: Leistung nach den Sozialhilfe- oder Mindestsicherungsgesetzen der Länder. -/
+  mindestsicherung : Bool := false
+  /-- Z 2: Pension mit Anspruch auf Ausgleichszulage (§ 292 ASVG). -/
+  ausgleichszulage : Bool := false
+  /-- Z 3: Pension höchstens in Höhe des Richtsatzes (§ 293 ASVG). -/
+  pensionBisRichtsatz : Bool := false
+  /-- Z 4: Arbeitslosengeld oder Notstandshilfe höchstens in Höhe des Richtsatzes. -/
+  arbeitslosBisRichtsatz : Bool := false
+  /-- Z 5: Schuldenregulierungsverfahren eröffnet, bis zum Ende der Zahlungsfrist oder des
+      Abschöpfungsverfahrens. -/
+  schuldenregulierung : Bool := false
+  /-- Z 6: Studierende mit Studienbeihilfe nach dem StudFG. -/
+  studienbeihilfe : Bool := false
+  /-- Z 7: Lehrlinge mit Lehrlingsentschädigung höchstens in Höhe des Richtsatzes. -/
+  lehrling : Bool := false
+  /-- Z 8: von der Rundfunkgebühr befreit (§ 3 Abs 5 RGG). -/
+  rundfunkbefreit : Bool := false
+  /-- Z 9: Zuschussleistung zum Fernsprechentgelt (FeZG). -/
+  fernsprechzuschuss : Bool := false
+  /-- Z 10: obdachlos im Sinne des § 1 Abs 9 MeldeG. -/
+  obdachlos : Bool := false
+  /-- Z 11: Asylwerber im Sinne des § 2 Abs 1 Z 14 AsylG 2005. -/
+  asylwerber : Bool := false
+  /-- Z 12: Fremde, deren Aufenthalt nach § 46a FPG geduldet ist. -/
+  geduldet : Bool := false
+  /-- Z 13: entsprechender Status oder entsprechende Leistung in einem anderen Mitgliedstaat. -/
+  andererMitgliedstaat : Bool := false
+  deriving DecidableEq, Repr
+
+/-- § 1 der Verordnung BGBl. II Nr. 255/2016: Der Verbraucher gehört zu mindestens einer der 13 Gruppen. Das Ergebnis `false` heißt nur,
+    dass keine Gruppe angegeben ist; die Grenze ist dann die allgemeine nach § 26 Abs 1. -/
+def Schutzgruppen.schutzbeduerftig (s : Schutzgruppen) : Bool :=
+  s.mindestsicherung || s.ausgleichszulage || s.pensionBisRichtsatz || s.arbeitslosBisRichtsatz ||
+    s.schuldenregulierung || s.studienbeihilfe || s.lehrling || s.rundfunkbefreit ||
+    s.fernsprechzuschuss || s.obdachlos || s.asylwerber || s.geduldet || s.andererMitgliedstaat
+
+/-- Beispiel: Eine Person mit Ausgleichszulage hat die Grenze für Schutzbedürftige (4000 Cent), eine ohne
+    Gruppe die allgemeine (8000 Cent), jeweils nach den Beträgen des Gesetzestextes. -/
+example :
+    grenze gesetzlich ({ ausgleichszulage := true } : Schutzgruppen).schutzbeduerftig = 4000 ∧
+    grenze gesetzlich ({} : Schutzgruppen).schutzbeduerftig = 8000 := by
+  decide
 
 /-- Befund: Ist die Grenze für Schutzbedürftige nicht höher als die allgemeine (im Gesetz: 40 gegen
     80 Euro), dann ist ein für Schutzbedürftige zulässiges Entgelt auch für alle anderen zulässig. -/

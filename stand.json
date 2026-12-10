@@ -44800,6 +44800,50 @@
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Aufnahme von Patienten (Ausführungsgesetz, Issue #128)."
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40186754",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Kopf der VZKG-V (BGBl. II Nr. 255/2016), Verordnung nach § 26 Abs 2 VZKG; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186751",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "Gruppen besonders schutzbedürftiger Verbraucher (Z 1 bis 13), Schutzgruppen; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40186752",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "VZKG-V § 2; Issue #57"
+    },
+    {
+      "kurz": "SchutzbedürftigeV (BGBl. II 255/2016)",
+      "gesetzesnummer": "20009635",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40186753",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean"
+      ],
+      "notiz": "VZKG-V § 3 (Inkrafttreten); Issue #57"
     }
   ],
   "judikatur": [
