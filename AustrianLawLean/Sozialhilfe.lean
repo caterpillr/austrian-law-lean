@@ -62,8 +62,27 @@ Dateiköpfe der Module.
   entschieden ist, ob die heutigen Z 2a (Personen nach § 8 Abs 3 Z 1 bis 3 WMG: dauerhaft arbeitsunfähig,
   Regelpensionsalter) und Z 5 (unter 25 in Ausbildung) mit je 75 % wegen § 2 Abs 4 SH-GG (Sonderbedarf bei Alter
   oder Behinderung) oder aus einem anderen Grund außerhalb des Anwendungsbereichs liegen; das Erkenntnis behandelt
-  § 2 Abs 4 nur in der Beschreibung des Anwendungsbereichs (2.3.4). Eine spätere VfGH-Entscheidung zu Z 2a oder Z 5
-  wurde nicht gefunden (`ris.py judikatur "Sozialhilfe-GrundsatzG §5"` und `"… §2"`, Vfgh).
+  § 2 Abs 4 nur in der Beschreibung des Anwendungsbereichs (2.3.4: „§2 Abs4 SH-GG stellt hiezu klar, welche
+  Bedarfsbereiche nicht dem SH-GG unterfallen (etwa der Sonderbedarf bei Alter, Schwangerschaft, Krankheit, Pflege
+  oder Behinderung; vgl dazu Erläut zur RV des Sozialhilfe-Grundsatzgesetzes 514 BlgNR 26. GP, 3).“). Eine
+  spätere VfGH-Entscheidung zu Z 2a oder Z 5 wurde nicht gefunden (`ris.py judikatur "Sozialhilfe-GrundsatzG §5"`
+  und `"… §2"`, Vfgh).
+  *Issue #45, teilweise:* Z 2a ist keine Lücke des Modells, sondern die Antwort des Wiener Landesgesetzgebers auf
+  G 270/2022: Die Novelle LGBl. Nr. 34/2023 (kundgemacht am 5. 12. 2023, in Kraft seit 1. 1. 2024; RIS
+  LWI40016392) setzte Z 2 von 75 % auf 70 % herab und fügte Z 2a (75 %) für Personen nach § 8 Abs 3 Z 1 bis 3
+  WMG im Paar ein. Die Materialien (nur der Begutachtungsentwurf Beilage Nr. 24/2023,
+  www.wien.gv.at/ma08/hist-gesetzesentwurf/2023/beilage-24-23.pdf, Erläuterungen zu Z 3, nicht die
+  Landtagsbeilage und kein bindender Text) begründen Z 2a mit § 2 Abs 4 SH-GG: „Zielgruppe der Dauerleistung nach
+  § 8 Abs. 3 WMG sind Menschen mit Behinderungen, alte und dauerhaft arbeitsunfähige Personen. Für eine
+  Überschreitung der Höchstwerte des SH-GG bzw. für eine finanzielle Besserstellung dieser Bezugsberechtigten
+  besteht somit ein Gestaltungsspielraum“. Das ist die Auffassung des Landesgesetzgebers (Materialien), keine
+  Entscheidung eines Gerichts. Für Z 5 (unter 25, in Ausbildung, 75 %) enthalten diese Erläuterungen nichts; die
+  Ziffer blieb von der Novelle unberührt. Abgefragt (Stand 10. 12. 2026): VfGH seit 2023 (Norm Sozialhilfe-
+  GrundsatzG § 5: nur G 76/2025 u. a. und G 158/2025 vom 17. 3. 2026 sowie G 134/2025 vom 5. 3. 2026, alle zum
+  Steiermärkischen Sozialunterstützungsgesetz und zur Einkommensanrechnung nach § 7 Abs 1 SH-GG; sie wiederholen,
+  dass der Gestaltungsspielraum der Landesgesetzgeber durch das Grundsatzgesetz begrenzt ist, äußern sich aber
+  weder zu § 2 Abs 4 noch zu Wien); Volltextsuche VfGH und LVwG seit 4/2023 zu Mindeststandard, Höchstsatz und
+  Sozialhilfe-Grundsatzgesetz ohne Treffer zu Z 2a oder Z 5. Offen bleibt, ob der VfGH Z 2a und Z 5 hält.
 
 ## Nicht modelliert
 
@@ -175,6 +194,20 @@ theorem wien_75_ueber_grundsatzhoechstsatz :
     SHGG.Hoechstsaetze.promilleErwachsene 2 / 2 < WMG.Mindeststandards.Konstellation.paarDauerhaft.promille ∧
     SHGG.Hoechstsaetze.promilleErwachsene 2 / 2
       < WMG.Mindeststandards.Konstellation.unter25GemeinschaftAusbildung.promille := by
+  decide
+
+/-- Beispiel zu Issue #45 (Wien 2026, Paar im Dauerbezug nach § 8 Abs 3 WMG): Nach Z 2a (75 %) beträgt der
+    Mindeststandard je Person 922,42 Euro. Läge der Höchstsatz von 70 % (§ 5 Abs 2 Z 2 lit a SH-GG, hier
+    gerechnet wie in Z 2: Promille vom Wert nach Z 1) auch für sie, wären es 860,92 Euro, also je Person
+    61,50 Euro und für das Paar 123,00 Euro im Monat weniger. Welche Regel für Z 2a gilt, entscheidet das Modell
+    nicht (nur die Zahlen beider Lesarten). Das Paar ohne die Voraussetzungen des Abs 3 liegt dagegen in beiden
+    Lesarten bei 860,92 Euro. -/
+example :
+    WMG.Mindeststandards.vo2026 .paarDauerhaft = 92242 ∧
+    WMG.Mindeststandards.rund WMG.Mindeststandards.wertZ1
+      (SHGG.Hoechstsaetze.promilleErwachsene 2 / 2) = 86092 ∧
+    2 * (WMG.Mindeststandards.vo2026 .paarDauerhaft - 86092) = 12300 ∧
+    WMG.Mindeststandards.vo2026 .paar = 86092 := by
   decide
 
 end AustrianLawLean.Sozialhilfe

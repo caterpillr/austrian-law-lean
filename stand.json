@@ -11372,12 +11372,14 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean",
-        "AustrianLawLean/WMG/Zeitreihe.lean"
+        "AustrianLawLean/WMG/Zeitreihe.lean",
+        "AustrianLawLean/Sozialhilfe.lean"
       ],
       "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018)",
       "historisch": [
         "LWI40004560",
         "LWI40012415",
+        "LWI40016392",
         "LWI40016850"
       ]
     },
