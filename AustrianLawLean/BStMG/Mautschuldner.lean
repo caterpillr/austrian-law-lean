@@ -63,7 +63,15 @@ alle gelesen), `"BStMG 2002 §20 Abs5"` (15 Treffer) und `"BStMG 2002 §19"` (20
 Zustellung und Zahlung), `"BStMG 2002 §19"` beim VfGH (0 Treffer). Eine Websuche nach Entscheidungen zu
 Autovermietern als Zulassungsbesitzer fand keine; **keine Rechtsprechung** zur Frage, ob der Autovermieter
 als Zulassungsbesitzer Mautschuldner ist oder ob seine Zahlung der Ersatzmaut den Mieter straflos
-macht. Wortlaut zu § 23 (VwGH 2005/06/0387, 28. November 2006):
+macht (Issue #102, teilweise: nur Materialien, siehe unten; Volltextsuche am 9. Dezember 2026 in Vwgh und Lvwg mit
+„Mietfahrzeug Ersatzmaut“, „Vermieter BStMG Zulassungsbesitzer“, „BStMG überlassen Miete“, „BStMG Mietwagen“,
+„BStMG Leasing Zulassungsbesitzer“: kein einschlägiger Treffer; der einzige Lvwg-Treffer, LVwG-1-123/R15-2015,
+13. August 2015, erwähnt den Vermieter nur als Auskunftsquelle des Lenkers). VwGH 2005/06/0371, 26. Jänner 2006
+(`ECLI:AT:VWGH:2006:2005060371.X01`, `JWR_2005060371_20060126X01`) bestätigt nur den Wortlaut von § 19 Abs 4: Dass
+nur der Zulassungsbesitzer schriftlich zur Zahlung aufgefordert wurde, „entspricht dem § 19 BStMG (insbesondere dem
+Abs. 4 dieses Paragraphen)“; zur Vermietung sagt er nichts. VwGH 2005/06/0387 betrifft eine GmbH als Zulassungsbesitzerin
+eines Lkw, die Entscheidung nennt keine Vermietung (Volltext `JWT_2005060387_20061128X00` gelesen).
+Wortlaut zu § 23 (VwGH 2005/06/0387, 28. November 2006):
 * `ECLI:AT:VWGH:2006:2005060387.X04`: „Nach dem letzten Halbsatz des § 23 Abs. 2 BStMG 2002 besteht
   keine Bindung (im Sinne einer Vorfrage gemäß § 38 AVG) an das gegen einen Lenker ergangene
   (rechtskräftige) Straferkenntnis, vielmehr ist gegen den Zulassungsbesitzer ein neuerliches
@@ -74,6 +82,25 @@ macht. Wortlaut zu § 23 (VwGH 2005/06/0387, 28. November 2006):
 * `.X06`: Der VwGH „hegt, ebenso wie der VfGH im in der vorliegenden Beschwerdesache ergangenen
   Ablehnungsbeschluss vom 29. November 2005, B 814/05, keine Bedenken gegen die Verfassungsmäßigkeit des
   § 23 Abs. 2 BStMG 2002“.
+
+## Materialien (nicht bindend; Issue #102, teilweise)
+
+Erläuterungen zur Regierungsvorlage 1139 der Beilagen XXI. GP (BStMG 2002), gelesen auf parlament.gv.at
+(`https://www.parlament.gv.at/dokument/XXI/I/1139/fnameorig_000495.html`). Sie entscheiden die Frage nicht, ob die
+gewerbliche Vermietung ein „Überlassen“ ist; eine Vermietung nennen sie nicht ausdrücklich.
+* Zu § 23: „In materieller Hinsicht setzt die Haftung voraus, dass der Zulassungsbesitzer das Fahrzeug dem Lenker
+  direkt oder indirekt überlassen hat. Dieses Kriterium soll ausschließen, dass der Zulassungsbesitzer auch in
+  Fällen haftet, in denen er – wie beispielsweise bei Diebstahl oder unbefugter Inbetriebnahme des Fahrzeuges – mit
+  der Mautprellerei nichts zu tun hat.“ Der Gesetzgeber begründet die Haftung damit, dass der Zulassungsbesitzer
+  „aus dem Delikt regelmäßig den wirtschaftlichen Vorteil zieht“, und es sei ihm zumutbar, „sich beim Lenker zu
+  regressieren“; es könne „neben eigenem Verschulden auch andere zureichende Gründe geben, Personen für das Verhalten
+  Dritter einstehen zu lassen“. Das Überlassen ist damit die gewollte Weitergabe, nicht der
+  Diebstahl (**Lesart aus Materialien**; die Vermietung als Überlassen bleibt Anwendung).
+* Zu § 20: „Im Unterschied zur Haftung für die Mautschuld betrifft die Strafdrohung nur den Lenker.“ Zu § 19:
+  Die Aufforderung ergehe schriftlich an den Zulassungsbesitzer, weil „in dieser Konstellation allerdings der Lenker
+  unbekannt ist“; die „fristgerechte Begleichung“ der Ersatzmaut mache „die Tat straflos“. Dass die Zahlung des
+  Zulassungsbesitzers die Tat des unbekannten Lenkers straflos macht, ist damit der Zweck der Regelung (stützt
+  `ersatzmaut_zahler`); den Fall des Vermieters, der den Mieter kennt, behandeln die Materialien nicht.
 
 ## Befunde
 
