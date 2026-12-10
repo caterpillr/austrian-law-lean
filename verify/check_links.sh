@@ -13,5 +13,5 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env lean --run verify/ApiIndex.lean > "$tmp/api-index.tsv"
-$PY site/build.py "$tmp/site" --api-index "$tmp/api-index.tsv" > /dev/null
+$PY site/build.py --check-only --api-index "$tmp/api-index.tsv" > /dev/null
 echo "OK: alle Verweise auf die API sind auflösbar ($(grep -c . "$tmp/api-index.tsv") Einträge im Index)"
