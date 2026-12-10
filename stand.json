@@ -8278,8 +8278,20 @@
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40174282",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
     },
     {
       "kurz": "ASVG",
@@ -42966,7 +42978,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR12016212",
       "dateien": [
-        "AustrianLawLean/BezugeG/Anfall.lean"
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ]
     },
     {
