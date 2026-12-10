@@ -62,8 +62,8 @@ Rundung des § 18 Abs 4 ist damit keine Rechtsprechung gefunden.
   auch bei Bruchteilen eines Cents (2024, Stufe 1: 191,975 Euro werden 192,00 Euro, `rundung_2024_stufe1`).
 * **Die Stufenfolge bleibt in jedem künftigen Jahr erhalten (`treppe_anpassen`, `treppe_jahre`):** Liegen
   die Beträge mindestens 10 Cent auseinander und ist kein Anpassungsfaktor kleiner als 1, zahlt nach
-  beliebig vielen Anpassungen jede höhere Stufe weiterhin mehr, und kein Betrag sinkt
-  (`anpassen_sinkt_nicht`). Ein höherer Faktor gibt nie einen niedrigeren Betrag (`anpassen_mono_faktor`).
+  beliebig vielen Anpassungen jede höhere Stufe weiterhin mehr. Ein Betrag auf volle 10 Cent (das sind alle
+  Beträge des Modells) sinkt bei einer Anpassung mit einem Faktor ab 1 nicht (`anpassen_sinkt_nicht`). Ein höherer Faktor gibt nie einen niedrigeren Betrag (`anpassen_mono_faktor`).
 * **2027 nach der Rechnung des § 5 Abs 2 (`betraege2027_nach_regel`):** Mit dem für 2027 festgesetzten
   Faktor 1,034 ergeben sich 213,20; 393,20; 612,70; 918,70; 1 247,90; 1 742,70 und 2 290,10 Euro. Das ist
   eine Rechnung (**Anwendung** von § 5 Abs 2), keine Feststellung: Die Verordnung nach § 5 Abs 3 für 2027

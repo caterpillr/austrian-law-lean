@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. BPGG § 4 (`NOR40168007`), § 4a
 (`NOR40019285`); Einstufungsverordnung zum Bundespflegegeldgesetz (EinstV) § 1 (`NOR40248558`, in Kraft
-seit 1. Jänner 2023), § 2 (`NOR40103104`); Kinder-Einstufungsverordnung zum Bundespflegegeldgesetz § 1
-(`NOR40186511`).
+seit 1. Jänner 2023), § 2 (`NOR40103104`); Kinder-Einstufungsverordnung zum Bundespflegegeldgesetz (Kinder-EinstV) § 1
+(`NOR40186511`), § 8 (`NOR40186518`).
 
 Zitate:
 * **§ 4 Abs 3 Satz 1 und 3 BPGG:** „Bei der Beurteilung des Pflegebedarfes von Kindern und Jugendlichen
@@ -50,6 +50,11 @@ Zitate:
 * **§ 1 Abs 1 Kinder-Einstufungsverordnung:** „Diese Verordnung ist für die Beurteilung des Pflegebedarfs im
   Sinne des § 4 Abs. 1 des Bundespflegegeldgesetzes (BPGG), BGBl. Nr. 110/1993, von Kindern und
   Jugendlichen bis zum vollendeten 15. Lebensjahr anzuwenden.“
+* **§ 8 Kinder-EinstV:** „Bei der Festsetzung des Pflegebedarfes sind für schwerst behinderte Kinder und
+  Jugendliche unter den Voraussetzungen des § 4 Abs. 3 und 4 BPGG zusätzlich folgende auf einen Monat
+  bezogene fixe Zeitwerte als Erschwerniszuschlag zu berücksichtigen: 1. bis zum vollendeten 7. Lebensjahr
+  50 Stunden 2. ab dem vollendeten 7. Lebensjahr bis zum vollendeten 15. Lebensjahr 75 Stunden.“ Für Kinder
+  bis 15 ist das die maßgebliche Bestimmung (§ 1 Abs 1 Kinder-EinstV); § 1 Abs 5 EinstV nennt dieselben Werte.
 * **§ 4a Abs 1 bis 3 BPGG:** „(1) Bei Personen, die das 14. Lebensjahr vollendet haben und auf Grund einer
   Querschnittlähmung, einer beidseitigen Beinamputation, einer genetischen Muskeldystrophie, einer
   Encephalitis disseminata oder einer infantilen Cerebralparese zur eigenständigen Lebensführung
@@ -92,7 +97,7 @@ OGH, Abfragen `ris.py judikatur "BPGG §4a" --gericht Justiz` (13 Treffer, zehn 
   Beurteilung ein höheres Pflegegeld zu leisten ist“; nach den Materialien ist „eine Addition der bei dieser
   funktionellen Beurteilung ermittelten Stundenwerte mit den der Mindesteinstufung zugrunde liegenden
   Zeitwerten nicht zulässig“. Rechtsprechungssatz `keine_addition`: Es gilt die höhere der beiden Stufen,
-  nicht die Summe.
+  nicht die Summe; der Satz vergleicht mit einer Gegenprobe (`additionGegenprobe`), die addiert.
 * **RS0113004** (OGH, 10 ObS 121/99p, zuletzt 10 ObS 45/26d vom 30. Juni 2026,
   ECLI:AT:OGH0002:1999:RS0113004; Normen unter anderem BPGG § 4a Abs 4 bis 6): „Bei Kindern vor der
   Vollendung des dritten Lebensjahres - sowohl nach den Bestimmungen des BPGG wie auch nach denen des
@@ -108,10 +113,12 @@ OGH, Abfragen `ris.py judikatur "BPGG §4a" --gericht Justiz` (13 Treffer, zehn 
   `hilfeMinuten` (fixe zehn Stunden, unabhängig vom tatsächlichen Aufwand).
 * Für die Wertungen des § 4a: **RS0115589** (kein überwiegendes Angewiesensein, wenn der Rollstuhl nur
   außerhalb des Hauses oder für größere Entfernungen nötig ist), **RS0114271** („Die Aufzählung der
-  Diagnosen in § 4a Abs 1 BPGG ist grundsätzlich analogiefähig.“), **RS0126397** und **RS0107432** (deutlicher
-  Ausfall der oberen Extremitäten, wenn ein selbständiger Transfer in und aus dem Rollstuhl nicht mehr
-  möglich ist; RS0107432 betrifft § 8 Z 3 EinstV alter Fassung, die Übertragung auf § 4a Abs 3 BPGG steht in
-  RS0126397). Das Modell entscheidet diese Wertungen nicht (`Mindestbefund.rollstuhl`,
+  Diagnosen in § 4a Abs 1 BPGG ist grundsätzlich analogiefähig.“), **RS0107432** (zu § 8 Z 3 EinstV alter Fassung: ein
+  deutlicher Ausfall der oberen Extremitäten ist anzunehmen, „wenn dem Betroffenen ein selbständiger Transfer
+  in und aus dem Rollstuhl nicht mehr möglich ist“) und **RS0126397** (zu § 4a Abs 3 BPGG, nur die
+  Gegenrichtung: ein deutlicher Ausfall „liegt jedenfalls dann nicht vor, wenn dem Betroffenen der
+  selbständige Transfer in und aus dem Rollstuhl im Regelfall möglich ist und er nur beim gelegentlichen
+  Auftreten von Spasmen fremder Hilfe beim Transfer bedarf“). Das Modell entscheidet diese Wertungen nicht (`Mindestbefund.rollstuhl`,
   `Mindestbefund.obereExtremitaeten`).
 
 ## Spannungen
@@ -134,12 +141,14 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
 
 ## Befunde
 
-* **Hilfe allein reicht nie für Pflegegeld (`nur_hilfe_keine_stufe`):** Die fünf Hilfsverrichtungen zählen
+* **Hilfe allein reicht nach § 4 nie für Pflegegeld (`nur_hilfe_keine_stufe`):** Die fünf Hilfsverrichtungen zählen
   je zehn Stunden, zusammen höchstens 50 Stunden (`hilfe_hoechstens_50`, genau die Obergrenze des § 4 Abs 7
   Z 3). Stufe 1 verlangt mehr als 65 Stunden; wer bei allen fünf Verrichtungen Hilfe braucht, bekommt
   Pflegegeld erst ab mehr als 15 Stunden Betreuung im Monat: 15 Stunden reichen nicht, 15 Stunden und
   eine Minute schon (`hilfe_und_betreuung_grenze`). Gilt für Erwachsene (EinstV; für Kinder gilt die
-  Kinder-Einstufungsverordnung).
+  Kinder-Einstufungsverordnung) und nur ohne Erschwerniszuschlag und ohne Mindesteinstufung: Mit bejahter
+  schwerer Verhaltensstörung geben 50 Stunden Hilfe und 45 Stunden Zuschlag Stufe 1, eine blinde Person hat
+  ohne jede Betreuung Stufe 4 (`hilfe_mit_zuschlag_oder_mindeststufe`).
 * **Der Zuschlag hängt am Alter (`zuschlag_alter_grenzen`):** 50 Stunden bis zum siebenten Geburtstag, 75
   Stunden bis zum fünfzehnten, ab dann 45 Stunden, je unter anderen Voraussetzungen. Er hebt die Stufe nie
   ab (`zuschlag_senkt_nie`). Bei einer schweren Verhaltensstörung (Wertung bejaht) wird aus 80 Stunden
@@ -149,11 +158,15 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
   der Zuschlag von 45 Stunden nur Stufe 3 (145 Stunden), ohne Verhaltensstörung Stufe 2. Annahme: Der
   Grundbedarf bleibt gleich; tatsächlich endet mit 15 auch der Abzug des natürlichen Pflegebedarfs nach
   der Kinder-Einstufungsverordnung, der Grundbedarf kann also steigen.
-* **Höchste Stufe statt Summe (`keine_addition`, RS0113680):** Bei einer blinden Person mit 150 oder 170
-  Stunden Pflegebedarf bleibt es bei Stufe 4; die Stunden werden nicht zur Mindesteinstufung
-  hinzugezählt. Ergibt § 4 mehr, gilt das (`hoehere_einstufung_gebuehrt`, § 4a Abs 7). Allgemein liegt die
-  Einstufung nie unter § 4 und nie unter der Mindeststufe (`nie_unter_paragraph4_und_mindeststufe`), und
-  ohne Befund nach § 4a ist sie genau die Stufe des Moduls `Pflegegeld` (`ohne_befund_wie_paragraph4`).
+* **Höchste Stufe statt Summe (`keine_addition`, RS0113680):** Eine blinde Person mit 150 Stunden
+  Pflegebedarf und außergewöhnlichem Pflegeaufwand bekommt Stufe 4. Würde man die 150 Stunden zu den
+  mehr als 160 Stunden der Stufe 4 addieren (`additionGegenprobe`, nicht Recht), wären es über 180
+  Stunden mit außergewöhnlichem Aufwand, also Stufe 5. Ergibt § 4 selbst mehr, gilt das
+  (`hoehere_einstufung_gebuehrt`, § 4a Abs 7). Allgemein liegt die Einstufung bei voraussichtlich
+  sechsmonatigem Pflegebedarf nie unter § 4 (mit Zuschlag) und nie unter der Mindeststufe
+  (`nie_unter_paragraph4_und_mindeststufe`; ohne die sechs Monate gibt es nach Annahme 5 keine Stufe,
+  `ohne_sechs_monate_keine_stufe`), und ohne Befund nach § 4a ist sie genau die Stufe nach § 4 mit
+  Erschwerniszuschlag, berechnet mit `Pflegegeld.stufe` (`ohne_befund_wie_paragraph4`).
 * **Wer blind ist, ist auch hochgradig sehbehindert (`blind_dann_sehbehindert`):** Jede der vier
   Blindheitsgrenzen liegt unter der entsprechenden Grenze der Sehbehinderung; die beiden Begriffe sind
   stimmig gestuft.
@@ -249,9 +262,9 @@ theorem hilfe_und_betreuung_grenze :
     stufe { minutenMonat := stunden 15 + 1 + hilfeMinuten alleHilfe } = .s1 := by
   decide
 
-/-! ## Erschwerniszuschlag (§ 4 Abs 3 bis 6 BPGG, § 1 Abs 5 und 6 EinstV) -/
+/-! ## Erschwerniszuschlag (§ 4 Abs 3 bis 6 BPGG, § 8 Kinder-EinstV, § 1 Abs 6 EinstV) -/
 
-/-- § 1 Abs 5 und 6 EinstV: der Erschwerniszuschlag in Stunden je Monat nach dem Alter in vollendeten
+/-- § 8 Kinder-EinstV (bis zum 15. Geburtstag; gleich § 1 Abs 5 EinstV) und § 1 Abs 6 EinstV: der Erschwerniszuschlag in Stunden je Monat nach dem Alter in vollendeten
     Lebensjahren: bis zum vollendeten 7. Lebensjahr 50, ab dem vollendeten 7. bis zum vollendeten 15.
     Lebensjahr 75, ab dem vollendeten 15. Lebensjahr 45. Ob er greift, sagt `zuschlagGreift`. -/
 def zuschlagStunden (alter : Nat) : Nat :=
@@ -279,7 +292,7 @@ structure Mindestbefund where
   rollstuhl : Wertung
   /-- § 4a Abs 2: Stuhl- oder Harninkontinenz bzw. Blasen- oder Mastdarmlähmung. -/
   inkontinenz : Bool
-  /-- § 4a Abs 3: deutlicher Ausfall von Funktionen der oberen Extremitäten (RS0126397). Wertung; zählt nur
+  /-- § 4a Abs 3: deutlicher Ausfall von Funktionen der oberen Extremitäten (RS0107432 zu § 8 Z 3 EinstV alter Fassung, RS0126397 für die Gegenrichtung). Wertung; zählt nur
       zusammen mit Abs 1. -/
   obereExtremitaeten : Wertung := .offen
   /-- § 4a Abs 4 und 5: Visus am besseren Auge mit optimaler Korrektur. -/
@@ -323,7 +336,7 @@ def zuschlagGreift (f : Fall) (offenAls : Bool) : Bool :=
   if f.alter < 15 then decide (2 ≤ f.funktionseinschraenkungen)
   else mitVoreinstellung offenAls f.verhaltensstoerung
 
-/-- Der Pflegebedarf mit Erschwerniszuschlag, wenn `zuschlag` gilt (§ 1 Abs 5 und 6 EinstV: „zusätzlich“). -/
+/-- Der Pflegebedarf mit Erschwerniszuschlag, wenn `zuschlag` gilt (§ 8 Kinder-EinstV, § 1 Abs 6 EinstV: „zusätzlich“). -/
 def mitZuschlag (f : Fall) (zuschlag : Bool) : Pflegebedarf :=
   if zuschlag then { f.bedarf with minutenMonat := f.bedarf.minutenMonat + stunden (zuschlagStunden f.alter) }
   else f.bedarf
@@ -486,12 +499,24 @@ def blinderBefund : Mindestbefund := { keinBefund with visus := ⟨1, 60⟩ }
 /-- Taubblind: blind wie `blinderBefund`, dazu ohne verbale und akustische Kommunikation. -/
 def taubblinderBefund : Mindestbefund := { blinderBefund with taub := true }
 
+/-- **Gegenprobe, nicht Recht** (RS0113680 verbietet sie): Die Stundenwerte nach § 4 werden zu einem
+    Zeitwert der Mindeststufe addiert, hier dem kleinsten, der die Stufe trägt (Stufe 3: 120 Stunden und
+    eine Minute, Stufe 4: 160 Stunden und eine Minute, Stufe 5: 180 Stunden und eine Minute). -/
+def additionGegenprobe (p : Pflegebedarf) (mindeststufe : Nat) : Stufe :=
+  let zeitwert := match mindeststufe with
+    | 3 => stunden 120 + 1 | 4 => stunden 160 + 1 | 5 => stunden 180 + 1 | _ => 0
+  stufe { p with minutenMonat := p.minutenMonat + zeitwert }
+
 /-- Rechtsprechungssatz (RS0113680): keine Addition. Eine blinde Person mit 150 Stunden (nach § 4 Stufe 3)
-    oder 170 Stunden (nach § 4 Stufe 4) bekommt Stufe 4; die Stunden kommen nicht zur Mindesteinstufung
-    hinzu. -/
+    und außergewöhnlichem Pflegeaufwand bekommt Stufe 4, die höhere der beiden Stufen. Die verbotene
+    Addition ergäbe Stufe 5. Ohne außergewöhnlichen Aufwand ergeben beide Rechnungen Stufe 4 (der Fall
+    trennt die Lesarten nicht). -/
 theorem keine_addition :
+    einstufen (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true }
+      blinderBefund) = .fest .s4 ∧
+    additionGegenprobe { minutenMonat := stunden 150, ausserordentlicherAufwand := true } 4 = .s5 ∧
     einstufen (erwachsen { minutenMonat := stunden 150 } blinderBefund) = .fest .s4 ∧
-    einstufen (erwachsen { minutenMonat := stunden 170 } blinderBefund) = .fest .s4 := by
+    additionGegenprobe { minutenMonat := stunden 150 } 4 = .s4 := by
   decide
 
 /-- Befund (§ 4a Abs 7): Ergibt § 4 eine höhere Stufe, gebührt sie: blind, aber 190 Stunden mit
@@ -502,12 +527,18 @@ theorem hoehere_einstufung_gebuehrt :
     einstufen (erwachsen { minutenMonat := stunden 70 } taubblinderBefund) = .fest .s5 := by
   decide
 
-/-- Befund: Die Grenzen der Sehbehinderung und der Blindheit ohne Gesichtsfeldeinschränkung auf beiden
-    Seiten: Visus 0,05 ist hochgradig sehbehindert, 0,051 nicht; 0,02 ist blind, 0,021 nicht. -/
+/-- Befund: Alle acht Grenzen der Sehleistung (§ 4a Abs 4 und 5, Lesart Dezimalzahl) auf beiden Seiten,
+    Nachbarwert ein Tausendstel: hochgradig sehbehindert bis 0,05; 0,1; 0,3; 1,0, blind bis 0,02; 0,03; 0,06;
+    0,1 (ohne Einschränkung, Quadrantenanopsie, Hemianopsie, röhrenförmig). -/
 theorem visus_grenzen :
-    sehbehindert ⟨5, 100⟩ .ohneEinschraenkung = true ∧ sehbehindert ⟨51, 1000⟩ .ohneEinschraenkung = false ∧
-    blind ⟨2, 100⟩ .ohneEinschraenkung = true ∧ blind ⟨21, 1000⟩ .ohneEinschraenkung = false ∧
-    sehbehindert ⟨3, 10⟩ .hemianopsie = true ∧ sehbehindert ⟨301, 1000⟩ .hemianopsie = false := by
+    sehbehindert ⟨50, 1000⟩ .ohneEinschraenkung = true ∧ sehbehindert ⟨51, 1000⟩ .ohneEinschraenkung = false ∧
+    sehbehindert ⟨100, 1000⟩ .quadrantenanopsie = true ∧ sehbehindert ⟨101, 1000⟩ .quadrantenanopsie = false ∧
+    sehbehindert ⟨300, 1000⟩ .hemianopsie = true ∧ sehbehindert ⟨301, 1000⟩ .hemianopsie = false ∧
+    sehbehindert ⟨1000, 1000⟩ .roehrenfoermig = true ∧ sehbehindert ⟨1001, 1000⟩ .roehrenfoermig = false ∧
+    blind ⟨20, 1000⟩ .ohneEinschraenkung = true ∧ blind ⟨21, 1000⟩ .ohneEinschraenkung = false ∧
+    blind ⟨30, 1000⟩ .quadrantenanopsie = true ∧ blind ⟨31, 1000⟩ .quadrantenanopsie = false ∧
+    blind ⟨60, 1000⟩ .hemianopsie = true ∧ blind ⟨61, 1000⟩ .hemianopsie = false ∧
+    blind ⟨100, 1000⟩ .roehrenfoermig = true ∧ blind ⟨101, 1000⟩ .roehrenfoermig = false := by
   decide
 
 /-- Befund: Wer nach § 4a Abs 5 blind ist, ist auch nach Abs 4 hochgradig sehbehindert, für jeden Visus und
@@ -656,6 +687,27 @@ theorem offen_beispiele :
 theorem ohne_sechs_monate_keine_stufe :
     einstufen (erwachsen { minutenMonat := stunden 70, dauertSechsMonate := false } blinderBefund)
       = .fest .keine := by
+  decide
+
+/-- Befund: „Hilfe allein“ gilt nur nach § 4 ohne Zuschlag und ohne Mindesteinstufung. Mit 50 Stunden Hilfe
+    und sonst nichts: ohne Befund und ohne Verhaltensstörung keine Stufe; mit bejahter schwerer
+    Verhaltensstörung (45 Stunden Zuschlag, zusammen 95 Stunden) Stufe 1; blind Stufe 4; mit offener
+    Verhaltensstörung keine Stufe bis Stufe 1. -/
+theorem hilfe_mit_zuschlag_oder_mindeststufe :
+    einstufen (erwachsen { minutenMonat := hilfeMinuten alleHilfe } keinBefund) = .fest .keine ∧
+    einstufen { erwachsen { minutenMonat := hilfeMinuten alleHilfe } keinBefund with
+      verhaltensstoerung := .ja } = .fest .s1 ∧
+    einstufen (erwachsen { minutenMonat := hilfeMinuten alleHilfe } blinderBefund) = .fest .s4 ∧
+    einstufen { erwachsen { minutenMonat := hilfeMinuten alleHilfe } keinBefund with
+      verhaltensstoerung := .offen } = .offen .keine .s1 := by
+  decide
+
+/-- Rechenbeispiele mit exaktem Ergebnis: Der Zuschlag fügt genau 50 Stunden (5 Jahre), 75 Stunden (14
+    Jahre) und 45 Stunden (80 Jahre) zum Grundbedarf hinzu. -/
+theorem zuschlag_minuten_genau :
+    (mitZuschlag (kindFall 2) true).minutenMonat = stunden 90 ∧
+    (mitZuschlag (jugendFall 14 .nein) true).minutenMonat = stunden 175 ∧
+    (mitZuschlag (demenzFall .ja) true).minutenMonat = stunden 125 := by
   decide
 
 end AustrianLawLean.BPGG.Einstufung
