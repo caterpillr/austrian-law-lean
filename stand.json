@@ -52599,6 +52599,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "VStG §5 Abs1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "LMSVG §81",
       "gericht": "Justiz",
       "dateien": [

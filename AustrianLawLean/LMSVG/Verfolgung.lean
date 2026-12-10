@@ -57,7 +57,8 @@ zehn gelesen).
   überträgt ihn nicht auf andere Tatbestände, Annahme 4). Zum Inverkehrbringen allgemein sagt dasselbe der Stammrechtssatz **VwGH Ra 2017/10/0169 (24. 10. 2018)** (`ECLI:AT:VWGH:2018:RA2017100169.L01`, GRS wie Ra 2017/10/0198 RS 1; dort § 90 Abs 3 Z 1 und
   Ra 2017/10/0198 zu § 5 Abs 2 Z 1, § 90 Abs 1 Z 1): „Im Fall der Lieferung durch einen Erzeugungs- oder Handelsbetrieb wird die Verwaltungsübertretung am Sitz dieses Betriebes in dem Augenblick begangen, in dem die Ware expediert wird“; Inverkehrbringen sei ein Begehungsdelikt.
 * **VwGH Ra 2019/03/0068 (13. 8. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030068.L04`): „§ 5 Abs. 1a VStG stellt nach dem klaren Wortlaut keine auf das Ausmaß des Verschuldens bezogene Rechtsnorm dar, sondern bezieht sich auf die Anwendbarkeit der gesetzlichen
-  Verschuldensvermutung iSd § 5 Abs. 1 zweiter Satz VStG.“ Das entspricht dem Modell (`vermutungGilt` entscheidet nur, ob die Vermutung gilt); zur Frage, welcher Rahmen „bedroht“ ist, sagt der Rechtssatz nichts.
+  Verschuldensvermutung iSd § 5 Abs. 1 zweiter Satz VStG.“ Das entspricht dem Modell (`vermutungGilt` entscheidet nur, ob die Vermutung gilt); zur Frage, welcher Rahmen „bedroht“ ist, sagt der Rechtssatz nichts (das entscheidet VwGH Ra 2022/10/0087, nächster Eintrag).
+* **VwGH Ra 2022/10/0087 (29. 7. 2022), Beschluss** (`ECLI:AT:VWGH:2022:RA2022100087.L00`, RIS `JWT_2022100087_20220729L00`, Rz 17 und 18; Issue #246 gelöst): § 5 Abs 1a VStG ordne „lediglich für Fälle, in denen ‚die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist‘“, an, dass die Vermutung nicht gilt; dem Revisionswerber wurde „stets eine gemäß § 90 Abs. 1 LMSVG mit ‚Geldstrafe bis zu 50 000 Euro‘ zu ahndende Verwaltungsübertretung angelastet, lag doch der in dieser Norm (auch) angesprochene ‚Wiederholungsfall‘ unbestritten nicht vor“; „Ein Anwendungsfall des § 5 Abs. 1a VStG war somit von vornherein nicht gegeben“. Der Wiederholungsrahmen von 100 000 Euro (Fassung bis 2021) macht den Erstfall also nicht zu einer mit über 50 000 Euro bedrohten Übertretung: Es zählt der Rahmen des Falls (`Lesart.konkreterFall`). Was im Wiederholungsfall selbst gilt, spricht der Beschluss nicht ausdrücklich aus; dass dann der höhere Rahmen zählt, folgt aus seiner Begründung.
 * **VwGH Ra 2019/03/0009 (21. 5. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030009.L04`): Weil die Rechtsänderung in § 5 VStG (BGBl. I Nr. 57/2018) „keine Änderung hinsichtlich der Strafe bewirkt“, unterliege sie „auch nicht dem Günstigkeitsprinzip des § 1 Abs. 2 VStG“; „Rechtsänderungen nach
   abgeschlossener Tat berühren - bei Fehlen besonderer gegenteiliger Übergangsbestimmungen - eine bereits eingetretene Strafbarkeit nicht“. Das Modell wendet Abs 1a deshalb nur auf Taten ab 1. 1. 2019 an (`abs1aGiltAm`, Annahme 1).
 * **VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2017100121.L02`): „Das LMSVG 2006 enthält keine Rechtsgrundlage für die Verfallserklärung von
@@ -73,7 +74,7 @@ zehn gelesen).
 
 * **Die Fahrlässigkeitsvermutung hängt vom Rahmen ab (`vermutung_hoechstrahmen`):** Nach VStG § 5 Abs 1a gilt die Vermutung nicht, wenn eine Geldstrafe „von über 50 000 Euro“
   angedroht ist. Das LMSVG droht für Abs 1 bis 4 bis 2021 im Erstfall 50 000, im Wiederholungsfall 100 000 Euro an; seit 2022 35 000 und 70 000 Euro; für Abs 5 höchstens
-  20 000, für Abs 6 höchstens 40 000 Euro. Ob der Wiederholungsfall zählt, wenn er nicht vorliegt, ist offen (Spannung 2). Abs 1a gilt für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018); für frühere Taten gibt es die Ausnahme nicht, die Vermutung galt dann bei jedem Rahmen
+  20 000, für Abs 6 höchstens 40 000 Euro. Der Wiederholungsfall zählt nicht, wenn er nicht vorliegt (VwGH Ra 2022/10/0087, Rz 17 f; Spannung 2, Issue #246 gelöst); das Modell rechnet mit `Lesart.konkreterFall`. Abs 1a gilt für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018); für frühere Taten gibt es die Ausnahme nicht, die Vermutung galt dann bei jedem Rahmen
   (`abs1aGiltAm`, `vermutungGiltAm`).
 * **Die Jahresfrist des § 90 Abs 7 gleicht der des VStG (`abs7_gleich_vstg`):** § 31 Abs 1 VStG hat dieselbe Frist von einem Jahr; Abs 7 ändert für Abs 1 bis 4 nichts, Abs 5
   und 6 sind von Abs 7 nicht erfasst (Wortlaut), es gilt allein das VStG.
@@ -101,13 +102,16 @@ denselben Wortlaut wie heute; die Abfrage `"LMSVG §92" --gericht Vwgh` ergibt n
 
 **Stand der Recherche (Issue #243, teilweise):** Der Entscheidungstext (Rn 7 und 9) zeigt, dass die Aussage die Parteistellung eines Dritten nach § 17 VStG betrifft und die Frage, ob eine Verfallserklärung gegen den Beschuldigten zulässig wäre, nur über das Wort „verfallsbedroht“ mittelbar berührt. Zwei Befunde an der Quelle: (a) § 92 LMSVG hat denselben Wortlaut wie § 75 Lebensmittelgesetz 1975 (`NOR40016910`, Fassung 31. 12. 2005: „Vor Verwertung der für verfallen erklärten Waren […]“); das LMG 1975 sah dort eine Einziehung in § 65 (`NOR40043080`) und ihre sinngemäße Anwendung im Verwaltungsstrafverfahren in § 74 Abs 8 vor, das LMSVG in § 83 und § 90 Abs 8. Der Beschluss geht auf diese sinngemäße Anwendung nicht ein; ob die Einziehung nach § 83 Abs 1 im Verwaltungsstrafverfahren als Verfall im Sinn des § 17 VStG trägt, ist daher nicht entschieden (Lesart, keine Rechtsprechung). (b) Eine zweite Entscheidung zur Frage fand das RIS nicht (VwGH und Lvwg, Suchworte Verfall und LMSVG, Einziehung und LMSVG: keine weitere einschlägige Entscheidung; die Regierungsvorlage XXII. GP, 797 d.B., enthält als Gesetzestext § 90 Abs 8 und § 92 wie heute, Erläuterungen dort nicht gelesen). Die Frage bleibt offen.
 
-### Spannung 2: „bedroht“ in VStG § 5 Abs 1a
+### Spannung 2: „bedroht“ in VStG § 5 Abs 1a meint den Rahmen des Falls
 
-**Art:** Lücke.
+**Art:** Höchstgericht.
 **Wortlaut:** „wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist“ (VStG § 5 Abs 1a). Das LMSVG nennt im selben Satz zwei Höchstbeträge
 (Erstfall und Wiederholungsfall).
-**Rechtsprechung:** Dazu wurde kein Rechtssatz gefunden; VwGH Ra 2022/10/0087 (Rechtssatz `ECLI:AT:VWGH:2022:RA2022100087.L01`) zitiert Abs 1a, äußert sich aber nur zu den Materialien.
-**Modell:** Zwei Lesarten (`Lesart.konkreterFall`: der Rahmen, der im Fall gilt; `Lesart.hoechsteAndrohung`: der höchste angedrohte Betrag überhaupt); das Modell entscheidet nicht.
+**Rechtsprechung (Issue #246 gelöst):** VwGH Ra 2022/10/0087, 29. 7. 2022, Beschluss, Rz 17 und 18 (`ECLI:AT:VWGH:2022:RA2022100087.L00`): Dem Revisionswerber wurde „stets eine gemäß § 90 Abs. 1 LMSVG mit ‚Geldstrafe bis zu 50 000 Euro‘ zu ahndende Verwaltungsübertretung angelastet, lag doch der in dieser Norm (auch) angesprochene ‚Wiederholungsfall‘ unbestritten nicht vor. Ein Anwendungsfall des § 5 Abs. 1a VStG war somit von vornherein nicht gegeben“. Der Rechtssatz `ECLI:AT:VWGH:2022:RA2022100087.L01` derselben Entscheidung betrifft nur die Materialien.
+
+**Materialien:** ErläutRV 193 BlgNR 26. GP, zu Art 3 Z 1 (§ 5 Abs 1a): Die Vermutung soll nicht gelten, „wenn eine (einzelne) Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist. Ist eine Verwaltungsübertretung (als solche) mit einer Geldstrafe von über 50 000 Euro bedroht, erreicht eine entsprechende Tat eine Gravität, bei der ein Verschulden nicht ohne weiteres anzunehmen ist.“ Das passt zur Lesart nach dem Fall, entscheidet aber für sich nicht.
+
+**Modell:** Das Modell folgt dem VwGH: Es zählt der Rahmen, der im Fall gilt (`Lesart.konkreterFall`), im Erstfall der Erstfallrahmen, im Wiederholungsfall (wenn er vorliegt) der Wiederholungsrahmen. `Lesart.hoechsteAndrohung` (der höchste angedrohte Betrag überhaupt) bleibt nur als Gegenprobe im Modell und ist für den Erstfall vom VwGH verneint (`vwgh_erstfall_konkreter_rahmen`). Für den Wiederholungsfall selbst gibt es keinen ausdrücklichen Ausspruch; dort folgt der Wiederholungsrahmen aus der Begründung des Beschlusses.
 
 ## Annahmen
 
@@ -132,11 +136,11 @@ open AustrianLawLean.AVG.Fristen AustrianLawLean.VStG.Verjaehrung AustrianLawLea
 
 /-! ## Fahrlässigkeit (VStG § 5 Abs 1 und 1a, VwGH Ra 2018/10/0085) -/
 
-/-- Die zwei Lesarten von „bedroht“ in VStG § 5 Abs 1a (Spannung 2). -/
+/-- Die zwei Lesarten von „bedroht“ in VStG § 5 Abs 1a (Spannung 2). Maßgeblich ist `konkreterFall` (VwGH Ra 2022/10/0087, Rz 17 f); `hoechsteAndrohung` ist für den Erstfall vom VwGH verneint und bleibt nur als Gegenprobe. -/
 inductive Lesart where
-  /-- Es zählt der Rahmen, der im Fall gilt (Erstfall oder Wiederholungsfall). -/
+  /-- Es zählt der Rahmen, der im Fall gilt (Erstfall oder Wiederholungsfall); so der VwGH (Ra 2022/10/0087, Rz 17 f). -/
   | konkreterFall
-  /-- Es zählt der höchste angedrohte Betrag überhaupt (also der Wiederholungsfall). -/
+  /-- Es zählt der höchste angedrohte Betrag überhaupt (also der Wiederholungsfall); für den Erstfall vom VwGH verneint (Ra 2022/10/0087, Rz 17 f), nur Gegenprobe. -/
   | hoechsteAndrohung
   deriving DecidableEq, Repr
 
@@ -174,8 +178,8 @@ def fahrlaessigkeit (vermutet glaubhaftKeinVerschulden : Bool) : Fahrlaessigkeit
   else if glaubhaftKeinVerschulden then .nichtAnzunehmen
   else .ohneWeiteresAnzunehmen
 
-/-- Befund: Mit dem Rahmen seit 2022 gilt die Vermutung im Erstfall von Abs 1 bis 4 (35 000 Euro); im Wiederholungsfall (70 000 Euro) gilt sie nach der Lesart „konkreter Fall“ nicht,
-    nach der Lesart „höchste Androhung“ gilt sie bei Abs 1 bis 4 nie, bei Abs 5 und 6 immer. Mit dem Rahmen bis 2021 gilt sie im Erstfall (genau 50 000 Euro, nicht „über“), im Wiederholungsfall
+/-- Befund: Mit dem Rahmen seit 2022 gilt die Vermutung im Erstfall von Abs 1 bis 4 (35 000 Euro); im Wiederholungsfall (70 000 Euro) gilt sie nach der Lesart „konkreter Fall“ (der des VwGH, Ra 2022/10/0087) nicht,
+    nach der Gegenprobe „höchste Androhung“ (vom VwGH für den Erstfall verneint) gilt sie bei Abs 1 bis 4 nie, bei Abs 5 und 6 immer. Mit dem Rahmen bis 2021 gilt sie im Erstfall (genau 50 000 Euro, nicht „über“), im Wiederholungsfall
     (100 000) nicht; das gilt aber nur für Taten ab dem 1. 1. 2019, denn davor gab es Abs 1a nicht (`vermutungGiltAm`, Befund `vermutung_vor_2019`). -/
 theorem vermutung_hoechstrahmen :
     vermutungGilt .konkreterFall .ab2022 .abs1Lebensmittel false false = true ∧
@@ -186,6 +190,16 @@ theorem vermutung_hoechstrahmen :
     vermutungGilt .hoechsteAndrohung .ab2022 .abs5 true false = true ∧
     vermutungGilt .hoechsteAndrohung .ab2022 .abs6 true false = true ∧
     vermutungGilt .konkreterFall .ab2022 .abs3 false true = false := by
+  decide
+
+/-- Rechtsprechungssatz (VwGH Ra 2022/10/0087, 29. 7. 2022, Rz 17 f, Issue #246): Im Erstfall (Rahmen bis 2021: 50 000 Euro, im Wiederholungsfall 100 000 Euro; Abs 1 Z 1, Ungehorsamsdelikt) war „ein Anwendungsfall des § 5 Abs. 1a VStG“ nicht gegeben, die Vermutung gilt;
+    mit dem Wiederholungsrahmen als Maßstab (`Lesart.hoechsteAndrohung`) wäre sie ausgeschlossen. Gegenseite: Im Wiederholungsfall (vom Beschluss nicht ausdrücklich entschieden) gilt sie mit `konkreterFall` nicht; der Erstfallrahmen von genau 50 000 Euro erreicht „über 50 000“ nicht. -/
+theorem vwgh_erstfall_konkreter_rahmen :
+    vermutungGilt .konkreterFall .bis2021 .abs1Lebensmittel false false = true ∧
+    vermutungGilt .hoechsteAndrohung .bis2021 .abs1Lebensmittel false false = false ∧
+    vermutungGilt .konkreterFall .bis2021 .abs1Lebensmittel true false = false ∧
+    drohtUeber50000 .konkreterFall .bis2021 .abs1Lebensmittel false = false ∧
+    drohtUeber50000 .konkreterFall .bis2021 .abs1Lebensmittel true = true := by
   decide
 
 /-- Befund: Vor dem 1. 1. 2019 (BGBl. I Nr. 57/2018) gilt die Vermutung auch im Wiederholungsfall, wenn der Tatbestand keinen Schaden und keine Gefahr verlangt; ab 2019 mit dem Rahmen bis 2021 nicht.
