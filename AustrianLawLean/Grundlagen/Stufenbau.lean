@@ -730,7 +730,8 @@ def zustaendigkeitGehtAufBundUeber (d : Devolution) (bundesFristBestimmt fristVe
   | .ausfuehrungsgesetz => bundesFristBestimmt && fristVersaeumt
   | .staatsvertrag => fristVersaeumt
 
-/-- Ohne bundesgesetzliche Frist gibt es bei Grundsatzgesetzgebung keinen Übergang (Art 15 Abs 6 Satz 2 und 3 B-VG). -/
+/-- Ohne bundesgesetzliche Frist gibt es bei Grundsatzgesetzgebung keinen Übergang (Art 15 Abs 6 Satz 2 und 3 B-VG).
+    Ausgewiesen: entfaltet die Definition von `zustaendigkeitGehtAufBundUeber`, keine neue Rechtsaussage. -/
 theorem ohne_frist_kein_uebergang (v : Bool) :
     zustaendigkeitGehtAufBundUeber .ausfuehrungsgesetz false v = false := by
   simp [zustaendigkeitGehtAufBundUeber]
@@ -754,7 +755,8 @@ def bundLandDerogation (ausnahme : Option Devolution) (a b : Stufe) : Bool :=
   derogationsbefugt a b || (ausnahme.isSome && a == .landesgesetz && b == .bundesgesetz)
 
 /-- Mit und ohne Ausnahme: Ohne Ausnahme keine Derogation zwischen Bund und Land (wie `bund_land_keine_derogation`), mit
-    Ausnahme kann das Landesgesetz das Bundesgesetz beenden, nie umgekehrt. -/
+    Ausnahme kann das Landesgesetz das Bundesgesetz beenden, nie umgekehrt. Ausgewiesen: entfaltet die Definition von
+    `bundLandDerogation`. -/
 theorem bund_land_mit_ausnahme (d : Devolution) :
     bundLandDerogation none .landesgesetz .bundesgesetz = false ∧
     bundLandDerogation none .bundesgesetz .landesgesetz = false ∧
@@ -815,7 +817,8 @@ inductive Massstab where
 def massstab (grundsaetzeAufgestellt widerspricht : Bool) : Massstab :=
   if grundsaetzeAufgestellt then (if widerspricht then .grundsatzwidrig else .grundsatzkonform) else .landFrei
 
-/-- Ohne Grundsätze ist das Land frei, mit Grundsätzen entscheidet allein der Widerspruch (beide Seiten, alle drei Ausgänge). -/
+/-- Ohne Grundsätze ist das Land frei, mit Grundsätzen entscheidet allein der Widerspruch (beide Seiten, alle drei Ausgänge).
+    Ausgewiesen: entfaltet die Definition von `massstab`. -/
 theorem massstab_ausgaenge :
     massstab false true = .landFrei ∧ massstab false false = .landFrei ∧
     massstab true false = .grundsatzkonform ∧ massstab true true = .grundsatzwidrig := by

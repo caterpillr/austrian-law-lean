@@ -65,7 +65,7 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
   ob das AVG auf diese Frist der Behörde anzuwenden ist, wurde nicht geprüft (Annahme).
 * **Eingabe `monate` (§ 27 Abs 1 lit g):** die Monate, in denen die zur Wasserbenutzung nötigen Vorrichtungen weggefallen, zerstört oder (wesentliche Teile) betriebsunfähig sind (Rechtssatz L03); wer eine betriebsfähige Anlage bloß nicht benutzt, erfüllt
   lit g nicht (dafür § 27 Abs 3: Fristsetzung zur Wiederaufnahme, `wiederaufnahmefristZulaessig`).
-* **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ meint die Gesamtdauer der Erlöschensfrist (VwGH 87/07/0079, Entscheidungstext, siehe oben; Issue #137 gelöst). `verlaengerteFrist` begrenzt die geltende Frist deshalb auf 60 Monate (`hoechstfristMonate`);
+* **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ meint die Gesamtdauer der Erlöschensfrist (VwGH 87/07/0079, Entscheidungstext, siehe oben; Issue #137 gelöst, mit Vorbehalt: eine einzelne Entscheidung von 1988 zur Fassung vor 1988, die im RIS nicht konsolidiert ist (älteste Fassung dort Stand 1. 1. 1991, wortgleich); eine spätere Bestätigung wurde nicht gefunden). `verlaengerteFrist` begrenzt die geltende Frist deshalb auf 60 Monate (`hoechstfristMonate`);
   die Behörde entscheidet im Einzelfall, wie weit sie verlängert (Eingabe `gewuenscht`, Ermessen und die außerordentliche oder wirtschaftliche Schwierigkeiten sind nicht modelliert). Bleibt die Verlängerung aus, gilt die Frist von 36 Monaten.
 
 ## Befunde

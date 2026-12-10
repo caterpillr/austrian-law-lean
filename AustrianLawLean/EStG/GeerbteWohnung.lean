@@ -101,7 +101,7 @@ und andere Fragen. Die Einkommensteuerrichtlinien (EStR 2000) sind unten aus Fin
   Satz über Erbfälle in Z 1. Zwei Lesarten sind möglich: (A) Abs 1 Satz 3 verlegt die „Anschaffung“ in lit a
   auf den Erblasser; seine Besitzzeit zählt zu den zwei Jahren. (B) Nur der Hauptwohnsitz des Erben zählt; die
   zwei Jahre laufen ab seinem Erwerb. Der Erbe, der nach dem Erbfall zwölf Monate einzog und dann verkaufte,
-  ist nach A befreit (lit a), nach B nicht (lit b braucht fünf Jahre). Entscheidung dazu: keine gefunden; die Finanzverwaltung folgt B (EStR 2000 Rz 6639 und 6644, Erlass, nicht bindend; siehe Rechtsprechung).
+  ist nach A befreit (lit a), nach B nicht (lit b braucht fünf Jahre). Entscheidung dazu: keine gefunden; die Finanzverwaltung ist enger als B: nach Rz 6639 der EStR 2000 greift lit a beim Erben nie, auch nicht mit eigener Wohnzeit (Rz 6639 und 6644, Erlass, nicht bindend; siehe Rechtsprechung).
 * **Lesart A befreit mindestens so viele wie B (`lesart_b_impliziert_a`):** Wer nach B befreit ist, ist es auch nach A.
 * **Mit B stimmt das Modell mit `EStG/Immobilienertragsteuer` überein (`lesart_b_wie_immobilienertragsteuer`).**
 * **Aufgabe des Hauptwohnsitzes (`neues_recht_verlangt_aufgabe`):** Nach dem Wortlaut seit 1. 4. 2012 muss der

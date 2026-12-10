@@ -42615,7 +42615,11 @@
         "AustrianLawLean/Faelle/Lebensmittel.lean",
         "AustrianLawLean/Fragen/Lebensmittel.lean",
         "AustrianLawLean/LMSVG/Strafrahmen.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12063083"
+      ],
+      "notiz": "Altfassung NOR12063083 (Fassung 1. 6. 2012, „zur Zeit der Fällung des Bescheides in erster Instanz“) in LMSVG/Strafrahmen.lean als Vorher-Vergleich zitiert."
     },
     {
       "kurz": "VStG",

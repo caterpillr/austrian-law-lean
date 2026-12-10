@@ -95,7 +95,11 @@ gewerbliche Vermietung ein „Überlassen“ ist; eine Vermietung nennen sie nic
   „aus dem Delikt regelmäßig den wirtschaftlichen Vorteil zieht“, und es sei ihm zumutbar, „sich beim Lenker zu
   regressieren“; es könne „neben eigenem Verschulden auch andere zureichende Gründe geben, Personen für das Verhalten
   Dritter einstehen zu lassen“. Das Überlassen ist damit die gewollte Weitergabe, nicht der
-  Diebstahl (**Lesart aus Materialien**; die Vermietung als Überlassen bleibt Anwendung).
+  Diebstahl (**Lesart aus Materialien**; die Vermietung als Überlassen bleibt Anwendung). Das Kriterium betrifft die Haftung für Geldstrafen und
+  Verfahrenskosten; für die Mautschuld selbst heißt es in den Erläuterungen: „In solchen Fällen hält es der Entwurf
+  zwar für gerechtfertigt, dem Zulassungsbesitzer eine Haftung für die Mautschuld selbst aufzuerlegen; eine Haftung
+  für Geldstrafen und für die Kosten des Strafverfahrens ginge hingegen zu weit.“ Ob der Zulassungsbesitzer ohne
+  Überlassen für die Mautschuld haftet, ist hier nicht modelliert (Issue-Kandidat).
 * Zu § 20: „Im Unterschied zur Haftung für die Mautschuld betrifft die Strafdrohung nur den Lenker.“ Zu § 19:
   Die Aufforderung ergehe schriftlich an den Zulassungsbesitzer, weil „in dieser Konstellation allerdings der Lenker
   unbekannt ist“; die „fristgerechte Begleichung“ der Ersatzmaut mache „die Tat straflos“. Dass die Zahlung des
