@@ -65,11 +65,13 @@ Fassung steht er in Z 3 und Z 2 betrifft den zu Unrecht ausgestellten Titel. Das
 ist eine Lesart (der Wortlaut des Grundes ist gleich geblieben).
 
 **Nachtrag zu Issue #386 (Materialien und Parallelnorm, keine Entscheidung zur heutigen Z 3):**
-* **Fassung 2010** (`NOR12051701`): „Außer in den in den §§ 12 bis 14 angeführten Fällen ist die Vollstreckung unter gleichzeitiger
-  Aufhebung aller bis dahin vollzogenen Vollstreckungsakte auf Antrag oder von Amts wegen einzustellen […] 2. wenn die Vollstreckung auf
-  Sachen oder Forderungen geführt wird, die nach den geltenden Vorschriften der Vollstreckung überhaupt oder einer abgesonderten
-  Vollstreckung entzogen sind;“. Die Textgegenüberstellung der Regierungsvorlage (1534 BlgNR XXVII. GP, Art. 15, S. 83 f.) stellt diese
-  Z 2 der neuen Z 3 gegenüber; die neue Z 3 übernimmt den Wortlaut und fügt „oder die vernichtet wurden“ an.
+* **Fassung bis 19. Juli 2022** (Fassung vom 1. 1. 2022, `NOR40218055`; die Fassung vom 1. 6. 2010, `NOR12051701`, hat in Z 2 und in der
+  Folge denselben Wortlaut, nur der Einleitungssatz beginnt dort mit „Außer in den in den §§ 12 bis 14“ und Z 5 nennt das „Finanzamt“):
+  „Neben den in den §§ 12 bis 14 angeführten Fällen ist die Vollstreckung unter gleichzeitiger Aufhebung aller bis dahin vollzogenen
+  Vollstreckungsakte auf Antrag oder von Amts wegen einzustellen […] 2. wenn die Vollstreckung auf Sachen oder Forderungen geführt wird,
+  die nach den geltenden Vorschriften der Vollstreckung überhaupt oder einer abgesonderten Vollstreckung entzogen sind;“. Die
+  Textgegenüberstellung der Regierungsvorlage (1534 BlgNR XXVII. GP, Art. 15, S. 83 f., „Geltende Fassung“) stellt diese Z 2 der neuen
+  Z 3 gegenüber; die neue Z 3 übernimmt den Wortlaut und fügt „oder die vernichtet wurden“ an.
 * **Die Folge ist für diesen Grund gleich geblieben:** Damals erfolgte jede Einstellung nach § 16 Abs 1 „unter gleichzeitiger
   Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“, heute gilt das nach § 16 Abs 2 für „Z 2, 3, 4 und 7“, also auch für Z 3 (`z3_folge_wie_vor_2022`). Bei Z 6 hat
   sich die Folge dagegen geändert (siehe `AbgEO.Gebuehren`, Spannung).
@@ -275,7 +277,7 @@ theorem entzogen_fuehrt_zur_einstellung :
     einstellungsgrund Gegenstand.sonstiger.pfaendbarkeit = none := by
   decide
 
-/-- § 16 Abs 1 AbgEO in der Fassung vor BGBl. I Nr. 108/2022 (`NOR12051701`): Jede Einstellung nach § 16 erfolgte „unter gleichzeitiger
+/-- § 16 Abs 1 AbgEO in der Fassung vor BGBl. I Nr. 108/2022 (`NOR40218055`, Fassung bis 19. Juli 2022): Jede Einstellung nach § 16 erfolgte „unter gleichzeitiger
     Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“, gleich aus welchem Grund. -/
 def folgeVor2022 : Einstellung.Folge := .alleVollstreckungsakte
 

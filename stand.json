@@ -44034,9 +44034,10 @@
         "AustrianLawLean/AbgEO/Sachen.lean"
       ],
       "historisch": [
-        "NOR12051701"
+        "NOR12051701",
+        "NOR40218055"
       ],
-      "notiz": "Altfassung NOR12051701 (Stand 1. 6. 2010, Z 2 gleich Sachen entzogen, heute Z 3) in AbgEO/Einstellung.lean und AbgEO/Sachen.lean zur Einordnung der Rechtssätze zitiert."
+      "notiz": "Altfassungen in AbgEO/Einstellung.lean und AbgEO/Sachen.lean zur Einordnung der Rechtssätze zitiert: NOR40218055 (Fassung bis 19. 7. 2022, Z 2 gleich Sachen entzogen, heute Z 3; Einstellung unter Aufhebung aller Vollstreckungsakte, Issue #386) und NOR12051701 (Stand 1. 6. 2010, gleicher Wortlaut von Z 2)."
     },
     {
       "kurz": "AbgEO",
@@ -44385,6 +44386,32 @@
         "NOR40274635"
       ],
       "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40274642",
+      "gilt_ab": "2027-01-01",
+      "notiz": "Neu durch BGBl. I Nr. 97/2025 (Art. 13 Z 14), gilt ab 2027-01-01; vorher gibt es im RIS keinen § 99 BAO. Nur Abs 3 und Abs 4 Satz 1 zitiert: Abs 3 ist das Ziel des Verweises in § 227 Abs 4 lit a und § 228, Abs 4 enthält die Zustellregel des bisherigen § 98 Abs 2 (Issue #388). Das Feld gilt_ab lässt ris.py stand die Fassung vom 1. 1. 2027 prüfen.",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "228",
+      "dokumentnummer": "NOR40145079",
+      "bekannt": [
+        "NOR40274687"
+      ],
+      "notiz": "Nur Satz 2 und nur der Klammerausdruck „(§ 98 Abs. 2)“, ab 2027-01-01 (NOR40274687, BGBl. I Nr. 97/2025, Art. 13 Z 22) „(§ 99 Abs. 3)“: gleicher Verweisfehler wie in § 227 Abs 4 lit a, in AbgEO/Vollstreckbarkeit.lean in der Spannung erwähnt (Issue #388).",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
@@ -54175,7 +54202,8 @@
       "norm": "AbgEO §16",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/AbgEO/Gebuehren.lean"
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/AbgEO/Sachen.lean"
       ],
       "gesichtet": []
     },

@@ -48,12 +48,13 @@ AbgEO ausdrücklich behandelt. „Keine Rechtsprechung gefunden“ heißt hier n
   Regelung des Abs. 1, wann eine Exekutionshandlung am Wochenende, an einem Feiertag oder zur Nachtzeit durchgeführt werden kann.“
 * **Rechtsprechung zur Parallelnorm:** `ris.py judikatur "EO §30" --gericht Justiz` liefert zwei Rechtssätze, keiner zu Uhrzeit oder
   Werktag (RS0000687: „Der 8. Dezember 1954 war kein gesetzlicher Feiertag.“; RS0110840 betrifft Übersetzungen ausländischer Titel). Die
-  Volltextsuche der Justiz nach „22 bis 6 Uhr“ (vier Treffer, alle zu Lärm nach § 364 ABGB) und „Werktagen zur Tageszeit“ (null Treffer)
-  ergab nichts Einschlägiges (Abfragen am 10. Dezember 2026).
+  Volltextsuche der Justiz nach dem Wortlaut in Anführungszeichen („22 bis 6 Uhr“: ein Treffer, zu Lärm nach § 364 ABGB; „Werktagen zur
+  Tageszeit“: null Treffer; `ris.py judikatur --suchworte`) ergab nichts Einschlägiges (Abfragen am 10. Dezember 2026).
 * **Ergebnis:** § 9 ist der EO nachgebildet; Rechtsprechung zur EO-Parallele kann die Fragen künftig klären. Zur Frage „Werktag“ in Z 2
-  stützen die Materialien zur EO die Lesart des Modells: Die Sperrzeit ist „am Wochenende, an einem Feiertag oder zur Nachtzeit“, ein
-  „Werktag zur Tageszeit“ also die Zeit außerhalb davon (der Samstag gehört zum Wochenende). Ob 22:00 Uhr und 6:00 Uhr selbst dazugehören,
-  sagen weder Gesetz noch Materialien.
+  sagen die Materialien zur EO nichts ausdrücklich; sie beschreiben die Sperrzeit des Abs 2 als „am Wochenende, an einem Feiertag oder
+  zur Nachtzeit“ (Wochenende ohne nähere Bestimmung). Das ist mit der Lesart des Modells vereinbar (ein „Werktag zur Tageszeit“ ist die
+  Zeit außerhalb davon, der Samstag gehört nicht dazu), beweist sie aber nicht (Schluss aus der Beschreibung der Sperrzeit). Ob 22:00 Uhr
+  und 6:00 Uhr selbst dazugehören, sagen weder Gesetz noch Materialien.
 
 ## Befunde
 
@@ -77,8 +78,8 @@ AbgEO ausdrücklich behandelt. „Keine Rechtsprechung gefunden“ heißt hier n
 * **Feiertage:** Ein „gesetzlicher Feiertag“ ist ein Tag der Liste des Kalenders, der nicht in `keineFeiertage` steht (Karfreitag
   und 24. Dezember sind es nicht). Welche Tage das sind, liefert der Aufrufer.
 * **„Werktag“ in Z 2:** Das Modell nimmt als Werktag des früheren Versuchs jeden Tag außerhalb der Sperrzeit (kein Samstag,
-  Sonntag, Feiertag); Z 2 verlangt „zur Tageszeit“, die Zeit außerhalb von 22 bis 6 Uhr (Lesart, gestützt durch die Materialien zur
-  Parallelnorm § 30 Abs 2 EO, siehe „Herkunft des § 9“).
+  Sonntag, Feiertag); Z 2 verlangt „zur Tageszeit“, die Zeit außerhalb von 22 bis 6 Uhr (Lesart; mit den Materialien zur
+  Parallelnorm § 30 Abs 2 EO vereinbar, aber von ihnen nicht ausdrücklich gesagt, siehe „Herkunft des § 9“).
 * **Beschwerdefrist:** Die Rechnung folgt § 108 BAO (Beginn nicht mitgerechnet; Ende verschoben). Ob für die Einbringung der
   Postlauf nach § 108 Abs 4 BAO zählt oder das Einlangen maßgeblich ist, ist ein Parameter (`einlangenMassgeblich`; VwGH
   Ro 2024/16/0009 zu § 108 Abs 4 BAO im Modul `BAO.Fristen`).

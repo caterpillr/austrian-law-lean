@@ -44,13 +44,13 @@ Zitate:
   Verständigung (Buchungsmitteilung, Lastschriftanzeige) zugesendet wurde, die ihn über Art, Höhe und Zeitpunkt der
   Zahlungsverpflichtung unterrichtet oder der Abgabepflichtige auf elektronischem Wege (§ 98 Abs. 2) davon in Kenntnis gesetzt
   wurde, dass auf dem Abgabenkonto Buchungen erfolgt sind;“ Fassung ab 1. Jänner 2027 (`NOR40274686`) gleich, nur „auf
-  elektronischem Wege (§ 99 Abs. 3)“. § 228 Satz 2 BAO verweist ab 2027 ebenso auf „(§ 99 Abs. 3)“ (BGBl. I Nr. 97/2025, Art. 13
-  Z 22).
+  elektronischem Wege (§ 99 Abs. 3)“. § 228 Satz 2 BAO verweist ab 2027 ebenso auf „(§ 99 Abs. 3)“ (`NOR40274687`, bis 31. Dezember
+  2026 „(§ 98 Abs. 2)“, `NOR40145079`; BGBl. I Nr. 97/2025, Art. 13 Z 22).
 * **§ 98 Abs 2 Satz 1 BAO** (Fassung bis 31. Dezember 2026, `NOR40269939`; Abs 2 entfällt ab 1. Jänner 2027): „Elektronisch
   zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind.“
-* **§ 99 Abs 3 und Abs 4 Satz 1 BAO** in der Fassung BGBl. I Nr. 97/2025, Art. 13 Z 14 (ab 1. Jänner 2027; der RIS-Text mit
-  `--datum 2027-01-01` ist gleich): „(3) Zustellungen im Zusammenhang mit der Erstattung von Vorsteuerbeträgen in einem anderen
-  Mitgliedstaat gemäß § 21 Abs. 11 UStG 1994 haben unabhängig vom Vorliegen einer Zustimmung elektronisch zu erfolgen. Sollte im
+* **§ 99 Abs 3 und Abs 4 Satz 1 BAO** in der Fassung BGBl. I Nr. 97/2025, Art. 13 Z 14 (ab 1. Jänner 2027, `NOR40274642`; im RIS
+  steht der Paragraf erst ab diesem Tag, Abfragen mit `--datum 2025-01-01` und `2026-12-31` finden nichts): „(3) Zustellungen im
+  Zusammenhang mit der Erstattung von Vorsteuerbeträgen in einem anderen Mitgliedstaat gemäß § 21 Abs. 11 UStG 1994 haben unabhängig vom Vorliegen einer Zustimmung elektronisch zu erfolgen. Sollte im
   Zeitpunkt der Entscheidung die Teilnahme des Empfängers an FinanzOnline nicht gegeben sein, ist die Entscheidung physisch
   zuzustellen. (4) Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich
   des Empfängers gelangt sind.“
