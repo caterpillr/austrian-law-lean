@@ -44313,6 +44313,17 @@
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],
       "notiz": "Abs 1a (Deckel 30 %) und Abs 2 (höhere Deckel bei Zuschlag), nur zitiert (Issue #152)"
+    },
+    {
+      "kurz": "Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter",
+      "gesetzesnummer": "10002940",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40094890",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 3 (Verjährung), nur als Wortlautparallele zu § 160 Abs 1 NO zitiert (Issue #160)"
     }
   ],
   "judikatur": [
