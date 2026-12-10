@@ -33694,7 +33694,9 @@
       "notiz": "Fassung seit 31.7.2026: Fließgewässeruferschutzbereich (Donau, Inn, Salzach 200 m, sonst 50 m)",
       "land": "Oberösterreich",
       "historisch": [
-        "LOO40002248"
+        "LOO40002248",
+        "LOO40015160",
+        "LOO40019958"
       ]
     },
     {
@@ -35721,7 +35723,8 @@
         "AustrianLawLean/LFG/Gebiete.lean"
       ],
       "historisch": [
-        "NOR12157754"
+        "NOR12157754",
+        "NOR40074827"
       ]
     },
     {

@@ -50,7 +50,7 @@ Gesellschafterbeschlüsse, nicht die Mehrheit).
   Zur Rückrechnung einer Frist, deren letzter Tag auf einen Samstag, Sonn- oder Feiertag fällt, sagt der OGH, es bedürfe „keiner Auseinandersetzung mit der im
   bürgerlichen Recht strittigen Frage, was bei der Fristrückrechnung zu gelten habe, wenn der letzte Tag der Frist auf einen Samstag, Sonn- oder gesetzlichen
   Feiertag […] fällt“ (verwiesen wird auf Binder in Schwimann, ABGB² § 903 Rz 12, und Reischauer in Rummel, ABGB³ § 902 Rz 8). Das war im Verwaltungsrecht
-  (§ 6 Abs 3 AufG) nach der VwGH-Rechtsprechung zu lösen; für das Privatrecht ist die Frage damit als strittig bezeugt, nicht entschieden.
+  (§ 6 Abs 3 AufG) nach der VwGH-Rechtsprechung zu lösen; für das Privatrecht ist die Frage damit als strittig bezeugt, nicht entschieden. (Die Aussage „strittig“ steht im Entscheidungstext, nicht in den Rechtssätzen RS0117587 und RS0117588; diese beiden sind nur die Fundstelle der Entscheidung im RIS.)
 * **Issue #146 (teilweise):** Eine Entscheidung zur Verschiebung des Fristendes der Neun-Monats-Frist des § 220 Abs 3 AktG auf den nächsten Werktag (§ 903 Satz 3 ABGB:
   „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,
   vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“, `NOR12018627`) fand sich nicht (Abfragen: `ris.py judikatur "ABGB §903"`, `"AktG §220"`, Volltextsuchen

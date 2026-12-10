@@ -55,7 +55,7 @@ prüft Weisungen eines Fluglotsen, nicht die Organe des öffentlichen Sicherheit
   kommenden militärischen Dienststellen und den Organen des öffentlichen Sicherheitsdienstes, die Durchführung von Flügen zu verbieten.“ Die Wendung „in für die militärische Nutzung
   reservierten Lufträumen“ kann sich nach der Wortstellung nur auf die Dienststellen oder auf beide Gruppen beziehen (kein Komma vor „und“). Das Modell bezieht sie nur auf die militärischen
   Dienststellen; die Organe des öffentlichen Sicherheitsdienstes dürfen danach überall verbieten (**Lesart**, keine Rechtsprechung gefunden).
-  **Issue #147, teilweise (Materialien, keine Rechtsprechung):** Die Fassung bis 30. Juni 2008 (`NOR12157754`, Fassung 2007-06-01) lautete: „…, in Ausnahmebereichen (§ 121) den in Betracht kommenden
+  **Issue #147, teilweise (Materialien, keine Rechtsprechung):** Die Fassung bis 30. Juni 2008 (Fassung vom 1. 6. 2007, `NOR40074827`; die ältere Fassung 1. 9. 1997 bis 23. 2. 2006, `NOR12157754`, hat denselben Wortlaut dieser Stelle mit Komma) lautete: „…, in Ausnahmebereichen (§ 121) den in Betracht kommenden
   militärischen Dienststellen, und den Organen des öffentlichen Sicherheitsdienstes, die Durchführung von Flügen zu verbieten.“ Dort stand ein Komma vor „und“, der Sicherheitsdienst war also nicht
   auf Ausnahmebereiche beschränkt. BGBl. I Nr. 83/2008 (Inkrafttreten 1. Juli 2008) ersetzte nur die Wortfolge bis einschließlich „militärischen Dienststellen,“ (Regierungsvorlage 537 der
   Beilagen XXIII. GP, Gesetzestext Z 75); das Komma entfiel dabei. Die Erläuterungen zu Z 70, 72, 75 und 76 (§ 171 Abs 1 und 4) sagen nur: „Diese Bestimmungen (insbesondere die Zitierungen)

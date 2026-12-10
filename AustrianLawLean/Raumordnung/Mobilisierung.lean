@@ -68,9 +68,9 @@ Grundstücks ansetzen. (b) Abs 2 Z 10 (derselben Bestimmung) spricht ausdrückli
 einem Flächenausmaß des Grundstücks“ der bestehenden Betriebsanlage aus; dort ist die Grenze erkennbar ein Freibetrag, mit derselben Wendung „bis zu einem Flächenausmaß“ wie in Z 9.
 Die Parallele ist ein Wortlautindiz, kein Beleg für Z 9, da Z 10 den Freibetrag mit „nicht umfasste“ zusätzlich sagt. (c) Abs 7 vierter Satz lässt Ausnahmen durch Verordnung für „konkrete
 Teile des Baulands“ zu. Gegen den Freibetrag spricht weiterhin: „Der Abgabenanspruch entsteht nicht … bei einem Baulandgrundstück bis zu einem Flächenausmaß von“ knüpft am Grundstück an
-(Abs 12: Grundstücke sind Teile einer Katastralgemeinde mit eigener Nummer), und lit. a und b sprechen von „einem Baulandgrundstück“ pro Person. Rechtsprechung: Die Volltextsuche
+(Abs 12: Grundstücke sind Teile einer Katastralgemeinde mit eigener Nummer), und lit. a und b sprechen von „einem Baulandgrundstück“ pro Person. Abs 12 Satz 2 sagt zusätzlich: „Baulandgrundstücke sind Grundstücke oder Teile davon (Widmungsflächen)“. Danach kann sich die Grenze auf die Widmungsfläche als Teil eines Grundstücks beziehen; auch das entscheidet nicht zwischen Schwelle und Freibetrag (Lesart). Rechtsprechung: Die Volltextsuche
 „Baulandmobilisierungsabgabe“ in Lvwg (2 Treffer), Vwgh und Vfgh (je 0) und `ris.py judikatur "RPG 2019 §24a"` ergaben nur LVwG Burgenland E 303/16/2026.021/004 vom 21. 9. 2026
-(`LVWGT_BU_20260921_E_303_16_2026_021_004_00`, ein Grundstück mit 1633,99 m², Beschwerde abgewiesen; Z 9 kommt nicht vor, die Entscheidung betrifft verfassungsrechtliche
+(`LVWGT_BU_20260921_E_303_16_2026_021_004_00`, ein Grundstück mit 1633,99 m², Beschwerde abgewiesen; Z 9 wird nur wegen des 45. Lebensjahrs erwähnt, die Flächengrenze von 2 300 m² nicht angewandt; die Entscheidung betrifft verfassungsrechtliche
 Bedenken); der zweite Treffer (E 006/15/2026.001/006) ist eine wasserrechtliche Entscheidung ohne Bezug. Die Regierungsvorlage im Landtag Burgenland war nicht erreichbar (Host
 nicht freigegeben). Das Modell bleibt bei der Schwelle.
 
