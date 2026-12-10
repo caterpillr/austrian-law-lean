@@ -38101,6 +38101,17 @@
       "notiz": "Verordnung BGBl. II Nr. 340/2025, in Kraft seit 1.1.2026: 8,15 bis 12,22 Euro; nur als Wortlaut zitiert, das Modell rechnet mit § 52 Abs 1 StVG"
     },
     {
+      "kurz": "Höhe der Arbeitsvergütung der Strafgefangenen",
+      "gesetzesnummer": "20013082",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40274978",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitsverguetung.lean"
+      ],
+      "notiz": "Promulgationsklausel (Grundlage § 52 Abs 1 und 2 StVG idF BGBl. I Nr. 31/2025), nur zitiert (Issue #164)"
+    },
+    {
       "kurz": "BKUVG",
       "gesetzesnummer": "10008215",
       "art": "§",
