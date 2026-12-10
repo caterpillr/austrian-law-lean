@@ -19,7 +19,9 @@ open BPGG.Pflegegeld BPGG.Einstufung in
     **Antwort:** Nein. Die Einstufungsverordnung rechnet für jede dieser fünf Hilfsverrichtungen fix zehn
     Stunden im Monat (§ 2 Abs 3 EinstV), zusammen 50 Stunden; Stufe 1 verlangt mehr als 65 Stunden (§ 4
     Abs 2 BPGG). Erst wenn mehr als 15 Stunden Betreuung im Monat dazukommen (etwa beim Anziehen), reicht es
-    für Stufe 1. Annahme: Die Begutachtung stellt keine Betreuung fest. -/
+    für Stufe 1. Annahmen: Die Begutachtung stellt keine Betreuung fest, und es gibt weder einen
+    Erschwerniszuschlag (etwa bei Demenz) noch eine Mindesteinstufung (etwa bei Blindheit); mit diesen kann
+    es anders ausgehen. -/
 theorem frage_nur_hilfe :
     stufe { minutenMonat := hilfeMinuten alleHilfe } = .keine ∧
     stufe { minutenMonat := stunden 15 + 1 + hilfeMinuten alleHilfe } = .s1 := by
@@ -41,9 +43,9 @@ open BPGG.Pflegegeld BPGG.Einstufung in
 /-- **Frage:** Unsere Tochter hat zwei schwere, voneinander unabhängige Funktionseinschränkungen und wird
     bald 15. Ihr Pflegebedarf ohne Zuschlag bleibt bei 100 Stunden im Monat. Kann das Pflegegeld mit dem
     15. Geburtstag sinken?
-    **Antwort:** Ja, im Modell. Bis zum 15. Geburtstag zählen 75 Stunden Erschwerniszuschlag (§ 1 Abs 5
-    EinstV), zusammen 175 Stunden, Stufe 4. Ab dann gibt es nur noch den Zuschlag von 45 Stunden, und nur bei
-    einer schweren Verhaltensstörung (§ 1 Abs 6 EinstV): Stufe 3, ohne sie Stufe 2. Annahme: Der Grundbedarf
+    **Antwort:** Ja, im Modell. Bis zum 15. Geburtstag zählen 75 Stunden Erschwerniszuschlag (§ 8
+    Kinder-EinstV), zusammen 175 Stunden, Stufe 4. Ab dann gibt es nur noch den Zuschlag von 45 Stunden, und
+    nur bei einer schweren Verhaltensstörung (§ 1 Abs 6 EinstV): Stufe 3, ohne sie Stufe 2. Annahme: Der Grundbedarf
     bleibt gleich; mit 15 endet aber auch der Abzug des natürlichen Pflegebedarfs nach der
     Kinder-Einstufungsverordnung, der Grundbedarf kann also steigen. -/
 theorem frage_fuenfzehnter_geburtstag :
@@ -52,13 +54,17 @@ theorem frage_fuenfzehnter_geburtstag :
   decide
 
 open BPGG.Pflegegeld BPGG.Einstufung in
-/-- **Frage:** Ich bin blind (Visus 1/60) und habe dazu nach dem Gutachten 150 Stunden Pflegebedarf im Monat.
-    Werden die 150 Stunden zur Mindesteinstufung für Blinde (Stufe 4) dazugezählt?
+/-- **Frage:** Ich bin blind (Visus 1/60). Das Gutachten stellt 150 Stunden Pflegebedarf im Monat und einen
+    außergewöhnlichen Pflegeaufwand fest. Werden die 150 Stunden zur Mindesteinstufung für Blinde (Stufe 4)
+    dazugezählt, sodass ich über 180 Stunden und damit auf Stufe 5 komme?
     **Antwort:** Nein. Blinde Personen haben mindestens Stufe 4 (§ 4a Abs 5 BPGG). Ergibt die Beurteilung nach
     § 4 eine höhere Stufe, gebührt diese (§ 4a Abs 7); eine Addition der Stunden zur Mindesteinstufung ist
-    nach dem OGH nicht zulässig (RS0113680). 150 Stunden ergeben nach § 4 Stufe 3, es bleibt also bei Stufe 4. -/
+    nach dem OGH nicht zulässig (RS0113680). 150 Stunden ergeben nach § 4 Stufe 3 (Stufe 5 verlangt mehr als
+    180 Stunden), es bleibt also bei Stufe 4; die verbotene Addition hätte Stufe 5 ergeben. -/
 theorem frage_blind_keine_addition :
-    einstufen (erwachsen { minutenMonat := stunden 150 } blinderBefund) = .fest .s4 := by
+    einstufen (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true }
+      blinderBefund) = .fest .s4 ∧
+    additionGegenprobe { minutenMonat := stunden 150, ausserordentlicherAufwand := true } 4 = .s5 := by
   decide
 
 open BPGG.Pflegegeld BPGG.Einstufung in
