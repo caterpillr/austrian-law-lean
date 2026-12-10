@@ -57,6 +57,51 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Unionsrecht: Verordnung (EU) 2021/782 (CELEX 32021R0782, ABl. L 172 vom 17. 5. 2021, S. 1), **am Wortlaut aus
+CELLAR geprüft, 10. Dezember 2026** (deutsche Fassung; Abruf `publications.europa.eu/resource/celex/32021R0782` mit
+`Accept: application/xhtml+xml`, ohne die EUR-Lex-Webseite). Wörtlich gelesen und mit dem EisbBFG abgeglichen:
+* **Art 2 Abs 6 Buchst. a:** „Vorbehaltlich des Absatzes 8 können die Mitgliedstaaten die folgenden Dienste von der
+  Anwendung dieser Verordnung ausnehmen“, nämlich „Schienenpersonenverkehrsdienste des Stadtverkehrs, Vorortverkehrs
+  und Regionalverkehrs“.
+* **Art 2 Abs 8:** „Gemäß Absatz 6 Buchstabe a gewährte Ausnahmen gelten nicht in Bezug auf die Artikel 5, 11, 13, 14,
+  21, 22, 27 und 28.“ (UAbs 1); „Wenn diese Ausnahmen Schienenpersonenverkehrsdienste des Regionalverkehrs betreffen,
+  gelten sie außerdem nicht in Bezug auf Artikel 6 und 12, Artikel 18 Absatz 3 und Kapitel V.“ (UAbs 2); „Ungeachtet
+  des Unterabsatzes 2 des vorliegenden Absatzes können Schienenpersonenverkehrsdiensten des Regionalverkehrs gewährte
+  Ausnahmen von der Anwendung des Artikels 12 Absatz 1 und des Artikels 18 Absatz 3 bis zum 7. Juni 2028 gelten.“
+  (UAbs 3). **Abgleich:** § 2 Abs 1 Z 1 bis 7 deckt sich mit UAbs 1 bis auf Art 23: Die VO nennt in UAbs 1 nur Art 21 und
+  22, § 2 Abs 1 Z 5 „Art. 21 bis 23“; Österreich lässt Art 23 (Hilfeleistung an Bahnhöfen und im Zug) auch im
+  Stadtverkehr gelten, das geht über die Mindestliste hinaus und ist zulässig, weil Art 2 Abs 6 nur ein „können“ ist.
+  Dass § 2 Abs 2 Art 12 nur für den Vorortverkehr ausnimmt und Art 18 Abs 3 und Kapitel V nicht ausnimmt, entspricht
+  UAbs 2; von der Übergangsfrist des UAbs 3 (bis 7. Juni 2028) macht das EisbBFG keinen Gebrauch.
+* **Art 2 Abs 5:** „Bis zum 7. Juni 2030 können Mitgliedstaaten festlegen, dass Artikel 10 nicht zur Anwendung kommt,
+  wenn es für einen Infrastrukturbetreiber nicht technisch durchführbar ist, Echtzeitdaten im Sinne von Artikel 10
+  Absatz 1 an Eisenbahnunternehmen, Fahrkartenverkäufern, Reiseveranstaltern oder Bahnhofsbetreibern weiterzugeben.“ Das
+  entspricht § 2 Abs 3 Satz 1 und dem Stichtag in § 33 Abs 6 EisbBFG; die Ausnahme betrifft nur die Weitergabe der
+  Echtzeitdaten nach Art 10 Abs 1, nicht Art 10 Abs 2 (Mindestreiseinformationen).
+* **Art 17:** „Vorbehaltlich der Bestimmungen dieses Kapitels ist die Haftung der Eisenbahnunternehmen für
+  Verspätungen, verpasste Anschlüsse und Zugausfälle in Anhang I Titel IV Kapitel II geregelt.“ Dieses Kapitel ist
+  Art 32 CIV; sein Abs 1 Satz 2 lautet: „Der Schadensersatz umfasst die dem Reisenden im Zusammenhang mit der
+  Übernachtung und mit der Benachrichtigung der ihn erwartenden Personen entstandenen angemessenen Kosten.“ Abs 3:
+  „Ob und inwieweit der Beförderer für andere als die in Absatz 1 vorgesehenen Schäden Ersatz zu leisten hat, richtet
+  sich nach Landesrecht.“ **Ein Euro-Höchstbetrag steht weder in Art 17 noch in Art 32 CIV;** die 65 Euro für Taxi und
+  die 100 Euro für Übernachtung kommen allein aus § 2 Abs 2 Satz 2 EisbBFG. Ein Taxi nennt Art 32 Abs 1 CIV nicht.
+* **Art 18 Abs 3 UAbs 2:** Werden dem Fahrgast die Weiterreiseoptionen „nicht binnen 100 Minuten nach der
+  planmäßigen Abfahrtszeit des verspäteten oder ausgefallenen Verkehrsdienstes oder des verpassten Anschlusses
+  mitgeteilt“, ist er berechtigt, einen Vertrag „mit anderen Anbietern öffentlicher Verkehrsdienste mit der
+  Eisenbahn, dem Reisebus oder dem Bus“ zu schließen; das Eisenbahnunternehmen „erstattet dem Fahrgast die dadurch
+  entstandenen notwendigen, angemessenen und zumutbaren Kosten“. Ein Euro-Betrag steht dort nicht; ein Taxi wird bei
+  den genannten Anbietern nicht genannt. UAbs 3: „Dieser Absatz berührt nicht die nationale Rechts- und Verwaltungsvorschriften,
+  die Fahrgästen günstigere Bedingungen für die Weiterreise mit geänderter Streckenführung gewähren.“
+* **Art 19:** Abs 1: Die Mindestentschädigung beträgt „25 % des Preises der Fahrkarte bei einer Verspätung von 60 bis
+  119 Minuten“ und „50 % des Preises der Fahrkarte ab einer Verspätung von 120 Minuten“. Abs 10 UAbs 2: „Streiks des
+  Personals des Eisenbahnunternehmens, Handlungen oder Unterlassungen eines anderen Unternehmens, das dieselbe
+  Eisenbahninfrastruktur nutzt, und Handlungen oder Unterlassungen der Infrastrukturbetreiber und Bahnhofsbetreiber
+  fallen nicht unter die Ausnahme nach Unterabsatz 1 Buchstabe c.“ (Art 19 Abs 1 bis 4 und 7 bis 9 gelten im Vorort-
+  und Regionalverkehr nach § 2 Abs 2 Satz 1 EisbBFG nicht; Abs 10 wird nicht ausgenommen.)
+* **Art 20 Abs 2 Buchst. b:** „In Fällen, in denen ein solcher Aufenthalt aufgrund der in Artikel 19 Absatz 10
+  genannten Umstände erforderlich wird, kann das Eisenbahnunternehmen die Dauer der Unterbringung auf höchstens drei
+  Nächte begrenzen.“ Auch hier steht kein Euro-Höchstbetrag.
+
 ## Rechtsprechung
 
 Abgefragt am 10. Dezember 2026 (`ris.py judikatur`): Die Norm `EisbBFG` und die Suchworte `EisbBFG` und
@@ -64,9 +109,10 @@ Abgefragt am 10. Dezember 2026 (`ris.py judikatur`): Die Norm `EisbBFG` und die 
 EisbBFG liegt damit keine Entscheidung eines Höchstgerichts vor; das Modell gibt den Gesetzeswortlaut wieder.
 Beim BVwG gibt es Entscheidungstexte zu § 4 EisbBFG und zu § 78a EisbG (siehe `EisbBFG.Entschaedigung` und
 `EisbBFG.Schlichtung`); sie binden nicht und tragen keinen Satz dieses Moduls. Eine Vorlage des BVwG an den EuGH
-(W282 2315826-1, 16. 10. 2025) betrifft den Begriff der „Verspätung“ nach Art 3 Z 17 VO (EU) 2021/782; die
-VO selbst konnte hier nicht im Wortlaut gelesen werden (EUR-Lex lieferte nichts), die Angaben zur VO stammen
-nur aus dem Wortlaut des EisbBFG.
+(W282 2315826-1, 16. 10. 2025) betrifft den Begriff der „Verspätung“ nach Art 3 Z 17 VO (EU) 2021/782. Dessen
+Wortlaut (CELLAR, 10. Dezember 2026): „‚Verspätung‘ die Zeitdifferenz zwischen der planmäßigen Ankunftszeit des
+Fahrgasts gemäß dem veröffentlichten Fahrplan und dem Zeitpunkt seiner tatsächlichen oder erwarteten Ankunft am
+Zielbahnhof“; was der EuGH daraus macht, steht noch aus.
 
 ## Befunde
 
@@ -97,7 +143,9 @@ benützen, besteht kein Ersatzanspruch für Taxi oder Übernachtung (`some 0`); 
 nicht. Satz 3 hebt nach dem Wortlaut nur die Höchstbeträge auf („auch jene Kosten …, die … die Höchstbeträge
 … übersteigen“), nicht die Pflicht zur vorrangigen Benützung von Alternativen; auch Personen mit
 eingeschränkter Mobilität müssen daher zeigen, dass die Taxibenützung oder Übernachtung erforderlich war.
-(4) **Ehrliche Ergebnistypen:** Im Stadtverkehr gilt Art 17 der VO nicht (§ 2 Abs 1 nennt ihn nicht unter den
+(4) **Ehrliche Ergebnistypen; Herkunft der Deckel:** Die Höchstbeträge von 65 und 100 Euro stehen nicht in der VO (siehe
+Art 17 und Art 32 CIV im Kopf), sondern allein in § 2 Abs 2 Satz 2; ob eine solche Teilausnahme „insofern“ von Art 17
+von der Option des Art 2 Abs 6 gedeckt ist, sagt der Wortlaut der VO nicht ausdrücklich (nicht beurteilt). Im Stadtverkehr gilt Art 17 der VO nicht (§ 2 Abs 1 nennt ihn nicht unter den
 weitergeltenden Bestimmungen), im Fernverkehr regelt § 2 Abs 2 nichts; `erstattbareZusatzkostenCent`
 liefert dort `none` („nicht geregelt“), nicht „voller Ersatz“. (5) **Anwendungsvorrang:** Die Abschnitte der
 §§ 6 und 10 gelten nur, „soweit nicht die Bestimmungen der Verordnung (EU) 2021/782 anzuwenden sind“; das
@@ -115,8 +163,10 @@ Definitionen und zeigen die Zuordnung zum Wortlaut; die Grenzsätze (`taxi_decke
   Schienenersatzverkehr im Einzelnen.
 * Die materiellen Tatbestände der Verordnung (EU) 2021/782 selbst, insbesondere die Fahrpreisentschädigung
   bei Verspätung (Art 19) mit ihren Zeit- und Prozentschwellen, die Erstattung und Weiterreise (Art 18) und die
-  Hilfeleistung (Art 20): Das Paket gibt davon nur wieder, was § 2 EisbBFG ausnimmt oder begrenzt; die
-  Staffel der Verordnung wurde nicht gegen deren Wortlaut geprüft (EUR-Lex nicht abrufbar).
+  Hilfeleistung (Art 20): Das Paket gibt davon nur wieder, was § 2 EisbBFG ausnimmt oder begrenzt. Die Staffel
+  (Art 19 Abs 1: 25 % bei 60 bis 119 Minuten, 50 % ab 120 Minuten), die 100 Minuten und die Kosten in Art 18
+  Abs 3 UAbs 2, die drei Nächte in Art 20 Abs 2 Buchst. b und die Ausschlüsse in Art 19 Abs 10 sind am Wortlaut
+  aus CELLAR geprüft (Kopf, 10. Dezember 2026), aber nicht modelliert.
 * Die Überprüfung durch die Schienen-Control GmbH nach § 2 Abs 3 Satz 2 und 3 EisbBFG und die
   Ausweisung des Vorort- und Regionalverkehrs mit der Zuggattungsbezeichnung (§ 2 Abs 4 EisbBFG); die
   Verkehrsart (`Verkehrsart`) ist ein Parameter nach dem Hauptzweck des Verkehrs (§ 2 Abs 5).
@@ -155,14 +205,17 @@ def istHauptOderVernetzt : Streckenart → Bool
 
 /-- Ausgewählte Bestimmungen der VO (EU) 2021/782 zur Prüfung gegen § 2 Abs 1 und 2 EisbBFG. -/
 inductive EuBestimmung where
-  /-- Art. 5, 11, 13, 14, 21–23, 27, 28 (auch im Stadtverkehr anwendbar, § 2 Abs 1). -/
+  /-- Art. 5, 11, 13, 14, 21–23, 27, 28 (auch im Stadtverkehr anwendbar, § 2 Abs 1; Art 2 Abs 8 UAbs 1 VO nennt
+      Art 23 nicht, das EisbBFG lässt ihn darüber hinaus weitergelten). -/
   | stadtverkehrKern
   /-- Art. 12 Durchgangsfahrkarten (§ 2 Abs 2 Satz 1: im Stadt- und Vorortverkehr ausgenommen). -/
   | art12Durchgangsfahrkarte
   /-- Art. 18 Abs 5, 19 Abs 1–4/7–9, 20 Abs 4, 29 Abs 1–2 (§ 2 Abs 2 Satz 1: im Stadt-, Vorort- und
       Regionalverkehr ausgenommen). -/
   | vorortRegionalAusgenommen
-  /-- Art. 17 Verspätungshaftung mit § 2 Abs 2 Satz 2–3-Deckelung im Vorort- und Regionalverkehr. -/
+  /-- Art. 17 Verspätungshaftung (verweist auf Anhang I Titel IV Kapitel II, Art 32 CIV: „angemessene Kosten“,
+      kein Euro-Betrag, am Wortlaut aus CELLAR geprüft) mit der Deckelung nach § 2 Abs 2 Satz 2–3 im Vorort- und
+      Regionalverkehr; die 65 und 100 Euro stammen aus dem EisbBFG, nicht aus der VO. -/
   | art17Haftung
   /-- Sonstige Bestimmungen der VO (EU) 2021/782 auf Haupt- und vernetzten Nebenbahnen (außerhalb
       Stadtverkehr voll anwendbar). -/

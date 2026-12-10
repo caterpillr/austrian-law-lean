@@ -79,8 +79,14 @@ Abgefragt am 10. Dezember 2026 (`ris.py judikatur`):
   obliege es, sie nach dem Maßstab des Art 17 der VO 1371/2007 zu prüfen und gegebenenfalls ganz oder teilweise
   für unwirksam zu erklären. Beide Rechtssätze betreffen die Fassung 2010 und die VO (EG) 1371/2007, die
   durch die VO (EU) 2021/782 ersetzt ist; ob und wie weit sie für die geltende Fassung des § 22a EisbG und die
-  neue VO gelten, ist eine Übertragung (Analogie) und hier nicht geprüft (EUR-Lex nicht abrufbar). Das Modell
-  bildet § 22a nicht ab (nur Zitat).
+  neue VO gelten, ist eine Übertragung (Analogie). Die neue VO wurde am 10. Dezember 2026 im Wortlaut aus CELLAR
+  gelesen (CELEX 32021R0782): Art 19 Abs 10 UAbs 1 nennt jetzt ausdrücklich Umstände, bei denen Eisenbahnunternehmen
+  „nicht zur Zahlung einer Entschädigung verpflichtet“ sind, darunter „außerhalb des Eisenbahnbetriebs liegende,
+  außergewöhnliche Umstände wie extreme Witterungsbedingungen, große Naturkatastrophen oder schwere Krisen im Bereich
+  der öffentlichen Gesundheit“ (bei Verschulden des Fahrgasts oder Verhalten eines Dritten ebenso), und UAbs 2 nimmt
+  „Streiks des Personals des Eisenbahnunternehmens“ von der Drittverhaltens-Ausnahme aus. Ob Rechtssatz X01 neben
+  diesem Wortlaut trägt, ist nicht geprüft; die VO (EG) 1371/2007 wurde hier nicht gelesen. Das Modell bildet
+  § 22a nicht ab (nur Zitat).
 * **VwGH und Justiz zu `EisbBFG`:** kein Treffer; **zu § 78a EisbG:** beim VwGH und bei der Justiz kein
   Treffer. Beim BVwG (kein Höchstgericht, bindet nicht) zu § 78a EisbG zwei Entscheidungstexte, darunter die
   Vorlage W282 2315826-1 (16. 10. 2025) an den EuGH zum Begriff der „Verspätung“ (Art 3 Z 17 VO (EU) 2021/782)
@@ -114,7 +120,10 @@ anwendbar ist, ist nicht modelliert. (2) Unzumutbare Belästigung, schwerwiegend
 der Fristverlängerung auf drei Monate sind Parameter. (3) **Lesart:** § 20 Abs 8 Satz 1 sagt, der Fahrgast
 „hat die Beschwerde innerhalb von drei Monaten nach dem Vorfall einzubringen“, nennt aber keine Rechtsfolge
 und nicht ausdrücklich den Empfänger; das Modell versteht ihn als Beschwerde beim Unternehmen und behandelt
-die Versäumung als Grund, die apf-Beschwerde nicht zuzulassen (`beschwerdefristVersaeumt`). § 6 Abs 2 PFAG
+die Versäumung als Grund, die apf-Beschwerde nicht zuzulassen (`beschwerdefristVersaeumt`). Art 28 Abs 2 VO
+(CELLAR, 10. Dezember 2026) stützt das: Fahrgäste können die Beschwerde „bei jedem Eisenbahnunternehmen oder
+Bahnhofsbetreiber“ einreichen, und sie „muss innerhalb von drei Monaten nach dem Vorfall, auf den sich die
+Beschwerde bezieht, eingereicht werden“; eine Rechtsfolge der Versäumung nennt auch die VO nicht. § 6 Abs 2 PFAG
 nennt als Ablehnungsgrund nur, dass die Befassung des Unternehmens mehr als ein Jahr zurückliegt (nicht
 modelliert). (4) **Lesart:** § 78a Abs 4 EisbG: Keine Einigung und Fristablauf ohne endgültige Antwort sind
 Alternativen („oder“); das Modell lässt die apf-Beschwerde zu, sobald eine von beiden vorliegt. (5)

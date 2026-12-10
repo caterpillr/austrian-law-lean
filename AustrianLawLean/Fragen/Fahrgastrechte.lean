@@ -23,7 +23,9 @@ open AustrianLawLean.EisbBFG.Geltung in
     Taxibenützung mit 65 Euro (6 500 Cent; für Übernachtung mit 100 Euro). Nur für Personen mit
     Behinderung oder eingeschränkter Mobilität (PRM) sind nach § 2 Abs 2 Satz 3 auch notwendige
     höhere Kosten voll zu ersetzen (`EisbBFG.Geltung.taxi_deckel_grenze`,
-    `EisbBFG.Geltung.prm_ohne_kostendeckel`). -/
+    `EisbBFG.Geltung.prm_ohne_kostendeckel`). Die 65 und 100 Euro stehen nur im EisbBFG: Art 17 VO (EU) 2021/782
+    verweist auf Art 32 CIV, der „angemessene Kosten“ nennt und keinen Euro-Betrag (am Wortlaut aus CELLAR
+    geprüft, 10. Dezember 2026). -/
 theorem frage_taxi_deckel_prm :
     erstattbareZusatzkostenCent .regionalverkehr false true .taxi 12000 = some 6500 ∧
     erstattbareZusatzkostenCent .regionalverkehr true true .taxi 12000 = some 12000 := by
@@ -41,7 +43,8 @@ open AustrianLawLean.EisbBFG.Entschaedigung in
     werden; hat jedoch das Eisenbahnunternehmen die Nichtausnützung zu vertreten, ist gemäß § 9 Abs 4
     EisbBFG der gesamte Betrag gebührenfrei und auch unter 4 Euro vollständig auszubezahlen
     (`EisbBFG.Entschaedigung.unternehmen_schuldet_auch_unter_400_cent`,
-    `EisbBFG.Entschaedigung.reservierung_storno_frist_grenze`). -/
+    `EisbBFG.Entschaedigung.reservierung_storno_frist_grenze`). Die 4 Euro sind die nationale Grenze des § 9
+    Abs 3; die VO kennt für Entschädigungen eine eigene, höchstens 4 Euro „pro Fahrkarte“ (Art 19 Abs 8). -/
 theorem frage_erstattung_unter_vier_euro_und_reservierung :
     erstattungAuszahlungCent 350 true true = 350 ∧
     erstattungAuszahlungCent 350 false true = 0 ∧

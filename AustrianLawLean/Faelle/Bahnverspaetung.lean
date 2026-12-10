@@ -33,8 +33,11 @@ technischer Undurchführbarkeit noch zurückhalten darf.
   VO (EU) 2021/782 (Durchgangsfahrkarten), im Vorortverkehr nicht; die Zeitfahrkarten-Entschädigung (§ 3 EisbBFG)
   gilt in beiden, im Stadtverkehr nicht (`teil1_geltung_und_kostendeckel`). Miriams erforderliche Taxikosten werden nach
   § 2 Abs 2 Satz 2 bei 65 Euro (6 500 Cent) gedeckelt, Katrins notwendige Kosten als Person mit eingeschränkter
-  Mobilität nach Satz 3 in Höhe von 85 Euro (8 500 Cent) ersetzt. Die technische Ausnahme für Echtzeitdaten endet
-  mit Ablauf des 7. Juni 2030; sie betrifft das Infrastrukturunternehmen, nicht Miriams Ansprüche.
+  Mobilität nach Satz 3 in Höhe von 85 Euro (8 500 Cent) ersetzt. Die 65 Euro stammen aus dem EisbBFG, nicht aus der
+  VO: Art 17 VO (EU) 2021/782 verweist auf Art 32 CIV, der „angemessene Kosten“ nennt und keinen Euro-Betrag (am
+  Wortlaut aus CELLAR geprüft, 10. Dezember 2026). Die technische Ausnahme für Echtzeitdaten endet mit Ablauf des
+  7. Juni 2030 (Art 2 Abs 5 VO: „Bis zum 7. Juni 2030“); sie betrifft das Infrastrukturunternehmen, nicht Miriams
+  Ansprüche.
 * **Jahreskarte gegen Fünfmonatskarte und 50-Cent-Rundung:** Bei Miriams Jahreskarte (96 000 Cent /
   12 = 8 000 Cent im Monat; 10 % = 800 Cent) beträgt der gesetzliche Mindestbetrag für zwei verfehlte Monate
   1 600 Cent; das Unternehmen zahlt ihn am Ende der Geltungsdauer unaufgefordert (§ 4 Abs 1 Z 3 bis 5; höhere Beträge
@@ -42,7 +45,8 @@ technischer Undurchführbarkeit noch zurückhalten darf.
   700 Cent). Bei der Fünfmonatskarte (15 000 Cent / 5 = 3 000 Cent im Monat; 10 % = 300 Cent) fällt nur ein Monat an:
   300 Cent liegen unter 4 Euro, es wird nichts unaufgefordert gezahlt, und das Unternehmen kann den Betrag nach
   § 5 iVm § 9 Abs 3 Satz 2 von der Auszahlung ausschließen; lägen beide Monate in der Geltungsdauer, ergäben sich
-  600 Cent (`teil2_zeitkarte_rundung_und_frist`). Die Jahresfrist endet nach der Lesart des Modells am 31. Dezember
+  600 Cent (`teil2_zeitkarte_rundung_und_frist`); die 4 Euro sind die nationale Grenze des § 9 Abs 3, nicht die der
+  VO (Art 19 Abs 8: höchstens 4 EUR „pro Fahrkarte“, im Regionalverkehr nach § 2 Abs 2 EisbBFG nicht anwendbar). Die Jahresfrist endet nach der Lesart des Modells am 31. Dezember
   2027, nach der Gegenlesart einen Tag später.
 * **Sitzplatzreservierung unter 4 Euro und Ausweisnachweis:** Da das Unternehmen den Ausfall zu
   vertreten hat, entfallen sowohl die 4-Euro-Grenze als auch jede Stornogebühr (§ 9 Abs 4 EisbBFG).

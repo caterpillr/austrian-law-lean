@@ -68,6 +68,23 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Unionsrecht (Vergleich, kein Teil der Rechnung): Verordnung (EU) 2021/782 (CELEX 32021R0782), **am Wortlaut aus
+CELLAR geprüft, 10. Dezember 2026** (Abruf wie im Kopf von `EisbBFG.Geltung`). Die Bagatellgrenze dieses Moduls ist
+die nationale aus § 9 Abs 3 Satz 2 EisbBFG („unter vier Euro pro Person“, dort für die Erstattung des Fahrpreises,
+über § 5 Satz 3 sinngemäß auch für Zeitfahrkarten von ein bis fünf Monaten), **nicht** die der VO. Die VO regelt sie
+in Art 19 Abs 8 Satz 2 und 3: „Die Eisenbahnunternehmen dürfen Mindestbeträge festlegen, unterhalb deren keine
+Entschädigungszahlungen vorgenommen werden. Dieser Mindestbetrag darf höchstens 4 EUR pro Fahrkarte betragen.“ Das
+ist eine Möglichkeit des Unternehmens („dürfen“), eine Obergrenze für dessen Mindestbetrag (nicht eine feste
+Schwelle) und bezogen auf die Fahrkarte; „Fahrkarte“ bestimmt Art 3 Nr 7 als „einen in beliebiger Form vorliegenden,
+gültigen Nachweis über den Abschluss eines Beförderungsvertrags“, eine „Zeitfahrkarte“ Art 3 Nr 19 als „eine für
+eine unbegrenzte Anzahl von Fahrten gültige Fahrkarte“. Von einer Summe aller Ansprüche einer Fahrt, einem
+Anspruchsgegner, einer Einreichung oder einem Zeitkartenmonat sagt der Wortlaut nichts. Art 19 Abs 8 gilt im
+Vorort- und Regionalverkehr nach § 2 Abs 2 Satz 1 EisbBFG nicht (dort gilt die nationale Grenze), im Fernverkehr
+unmittelbar. Für Zeitfahrkarten sagt Art 19 Abs 2 nur: „Wenn diesen Fahrgästen während der
+Gültigkeitsdauer ihrer Zeitfahrkarte wiederholt Verspätungen oder Zugausfälle widerfahren, haben sie Anspruch auf
+eine angemessene Entschädigung gemäß den Entschädigungsbedingungen des Eisenbahnunternehmens.“ (Näheres in
+Annahme 6.)
+
 ## Rechtsprechung
 
 Abgefragt am 10. Dezember 2026 (`ris.py judikatur`): Zu `EisbBFG` gibt es beim VwGH, bei der Justiz und beim
@@ -123,6 +140,11 @@ Monate in der Geltungsdauer.
 (6) **Unter vier Euro:** § 9 Abs 3 Satz 2 sagt „können … ausgeschlossen werden“; ob und für welche Summe das
 Unternehmen die Grenze anwendet, ist Parameter (`bagatellGrenzeAngewandt`, `minBetragAusgeschlossen`); „unter
 vier Euro pro Person“ wird auf die Gesamtsumme der Entschädigung bezogen, nicht auf den einzelnen Monat (Lesart).
+Der Wortlaut des § 9 Abs 3 trägt „pro Person“, das Modell rechnet je Zeitfahrkarte (`Zeitkarte`); das fällt
+auseinander, wenn eine Person mehrere Zeitfahrkarten hat (nicht modelliert). Der Wortlaut des Art 19 Abs 8 VO („pro
+Fahrkarte“, siehe Kopf) stützt die Rechnung je Zeitfahrkarte und nicht je Monat, entscheidet die Frage für § 9 Abs 3
+aber nicht, weil die VO dort nicht gilt; ob die Grenze bei mehreren Verspätungen derselben Fahrkarte (Art 19 Abs 2)
+auf die Summe oder je Verspätung zu beziehen ist, sagt der Wortlaut nicht.
 (7) **Jahresfrist (Lesart):** § 4 Abs 4 und § 9 Abs 7 sagen, die Frist „beginnt mit dem auf den Ablauf der
 Geltungsdauer … folgenden Tag“, rechnen das Ende aber nicht selbst aus. Das Modell lässt sie am Tag gleicher
 Zahl wie das Geltungsende ein Jahr später enden (31. 12. 2026 → 31. 12. 2027, Fristbeginn 1. 1. 2027 zählt mit,
@@ -205,8 +227,9 @@ def monatsEntschaedigungCent (z : Zeitkarte) : Nat :=
 /-- §§ 4, 5 EisbBFG: Mindestbetrag der Gesamtentschädigung (das Unternehmen kann im Vorhinein höhere Beträge
     bekanntgeben) und Art der Auszahlung: `true` = unaufgeforderte Auszahlung (ab sechs Monaten); `false` =
     auf Antrag nach Ende der Geltungsdauer (ein bis fünf Monate), dann mit dem Ausschluss unter 400 Cent
-    (§ 5 Satz 3 iVm § 9 Abs 3 Satz 2), wenn das Unternehmen ihn anwendet; `0` heißt dann „Auszahlung
-    ausgeschlossen“, nicht „kein Anspruch“. -/
+    (§ 5 Satz 3 iVm § 9 Abs 3 Satz 2, die nationale Grenze, nicht Art 19 Abs 8 VO), wenn das Unternehmen ihn
+    anwendet; `0` heißt dann „Auszahlung ausgeschlossen“, nicht „kein Anspruch“. Die 400 Cent werden mit der
+    Gesamtsumme über alle verfehlten Monate der Zeitfahrkarte verglichen, nicht je Monat (Annahme 6). -/
 def zeitkartenEntschaedigung (z : Zeitkarte) (bagatellGrenzeAngewandt : Bool) : Bool × Nat :=
   let roh := z.verfehlteMonate * monatsEntschaedigungCent z
   if z.laufzeitMonate ≥ 6 then (true, roh)   -- true = unaufgeforderte Auszahlung (§ 4 Abs 1 Z 3, Abs 5)
