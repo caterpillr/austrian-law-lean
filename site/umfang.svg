@@ -84,7 +84,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="102.4" y="520.7" width="17.7" height="17.0" fill="var(--zelle)"><title>Schutz der Opfer bewaffneter Konflikte (Protokoll I) (105 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="571.4" width="17.7" height="16.7" fill="var(--zelle)"><title>Wechselgesetz 1955 (103 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="588.0" width="17.7" height="16.7" fill="var(--zelle)"><title>Patentanwaltsgesetz (103 Dokumente)</title></rect>
-<rect class="k" x="102.4" y="604.7" width="17.7" height="16.7" fill="var(--zelle)"><title>Abgabenexekutionsordnung (103 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="621.4" width="17.7" height="16.7" fill="var(--zelle)"><title>Betriebsrats-Wahlordnung 1974 (103 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="638.1" width="17.7" height="16.5" fill="var(--zelle)"><title>Übereinkommen der Vereinten Nationen über Verträge über den internatio (102 Dokumente)</title></rect>
 <rect class="k" x="102.4" y="654.6" width="17.7" height="16.5" fill="var(--zelle)"><title>Prüfungsordnung Kollegs und Sonderformen für Berufstätige an BMHS (102 Dokumente)</title></rect>
@@ -1133,7 +1132,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="595.6" width="46.9" height="26.8" fill="#83bc89"><title>LAG 2021: 33 von 437 Dokumenten im Modell (8%); Landarbeitsgesetz 2021</title></rect>
 <rect class="m" x="6.0" y="622.4" width="46.9" height="24.5" fill="#94ca98"><title>BVergG 2018: 7 von 400 Dokumenten im Modell (2%); Bundesvergabegesetz 2018</title></rect>
 <rect class="m" x="6.0" y="646.9" width="46.9" height="24.4" fill="#85be8b"><title>IO: 26 von 399 Dokumenten im Modell (7%); Insolvenzordnung</title></rect>
-<rect class="m" x="6.0" y="695.7" width="46.9" height="24.3" fill="#84bd8a"><title>BAO: 27 von 397 Dokumenten im Modell (7%); Bundesabgabenordnung</title></rect>
+<rect class="m" x="6.0" y="695.7" width="46.9" height="24.3" fill="#83bc89"><title>BAO: 30 von 397 Dokumenten im Modell (8%); Bundesabgabenordnung</title></rect>
 <rect class="m" x="52.9" y="106.3" width="30.0" height="36.4" fill="#9ace9d"><title>VAG: 3 von 380 Dokumenten im Modell (1%); Versicherungsaufsichtsgesetz 2016</title></rect>
 <rect class="m" x="52.9" y="142.7" width="30.0" height="35.7" fill="#86bf8c"><title>BKUVG: 23 von 373 Dokumenten im Modell (6%); Beamten-Kranken- und Unfallversicherungsgesetz</title></rect>
 <rect class="m" x="52.9" y="212.8" width="30.0" height="34.3" fill="#92c897"><title>GewO 1994: 8 von 358 Dokumenten im Modell (2%); Gewerbeordnung 1994</title></rect>
@@ -1199,6 +1198,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="102.4" y="468.4" width="17.7" height="17.5" fill="#7db884"><title>GuKG: 11 von 108 Dokumenten im Modell (10%); Gesundheits- und Krankenpflegegesetz</title></rect>
 <rect class="m" x="102.4" y="537.7" width="17.7" height="17.0" fill="#94c998"><title>AKG: 2 von 105 Dokumenten im Modell (2%); Arbeiterkammergesetz 1992</title></rect>
 <rect class="m" x="102.4" y="554.7" width="17.7" height="16.7" fill="#84bd8a"><title>BezügeG: 7 von 103 Dokumenten im Modell (7%); Bezügegesetz</title></rect>
+<rect class="m" x="102.4" y="604.7" width="17.7" height="16.7" fill="#5b9e66"><title>AbgEO: 36 von 103 Dokumenten im Modell (35%); Abgabenexekutionsordnung</title></rect>
 <rect class="m" x="188.7" y="115.9" width="16.9" height="16.6" fill="#98cd9c"><title>ORF-G: 1 von 98 Dokumenten im Modell (1%); ORF-Gesetz</title></rect>
 <rect class="m" x="239.2" y="115.9" width="16.8" height="16.6" fill="#71af79"><title>AlkStG 2022: 17 von 97 Dokumenten im Modell (18%); Alkoholsteuergesetz 2022</title></rect>
 <rect class="m" x="272.7" y="115.9" width="16.6" height="16.6" fill="#81bb87"><title>GenG: 8 von 96 Dokumenten im Modell (8%); Genossenschaftsgesetz</title></rect>
@@ -2443,6 +2443,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 747 von 269 513 Dokumenten (1.39%) in 541 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 3 786 von 269 513 Dokumenten (1.40%) in 542 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 23 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

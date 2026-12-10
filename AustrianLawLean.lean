@@ -1186,3 +1186,15 @@ import AustrianLawLean.GOGNR.Fristen
 import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Ordnungsruf
+import AustrianLawLean.AbgEO.Einstellung
+import AustrianLawLean.AbgEO.Forderungen
+import AustrianLawLean.AbgEO.Freibetrag
+import AustrianLawLean.AbgEO.Gebuehren
+import AustrianLawLean.AbgEO.Rechtsmittel
+import AustrianLawLean.AbgEO.Sachen
+import AustrianLawLean.AbgEO.Verkauf
+import AustrianLawLean.AbgEO.Vollstreckbarkeit
+import AustrianLawLean.AbgEO.Vollzug
+import AustrianLawLean.AbgEO.Zusammentreffen
+import AustrianLawLean.Faelle.Abgabenexekution
+import AustrianLawLean.Fragen.Abgabenexekution

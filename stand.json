@@ -43304,6 +43304,406 @@
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean"
       ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218043",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40218044",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40218045",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218046",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40246270",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40124333",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40246258",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40246259",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40246260",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40246262",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean",
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40246263",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40246264",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40246265",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40246266",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40218063",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40072312",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40218066",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40218071",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12042277",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40218077",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40218080",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40218081",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40218083",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40246267",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40218085",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40218086",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40218087",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40218089",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40072316",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40218091",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40218092",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40218093",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40218096",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean",
+        "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40218097",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40218098",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40246269",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40246311",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "229",
+      "dokumentnummer": "NOR40145080",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "230",
+      "dokumentnummer": "NOR40246313",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -51596,6 +51996,158 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BezugeG/Ruhebezug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §227",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §230",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §6a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Einstellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Verkauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §65",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §59",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Freibetrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AbgEO §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
       ]
     }
   ],
