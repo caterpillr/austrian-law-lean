@@ -14,6 +14,7 @@ hierher. Eine Übersicht in einer Zeile je Projekt:
 - Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan), die Verfassung mit allen Änderungen.
 - Österreich: [Offenes Recht](https://offenesrecht.at/), Plattform mit Bereich „Law as Code“.
 - Weitere: [Catala](https://github.com/catalalang/catala), [lexifina/global-law](https://github.com/lexifina/global-law).
+- EU und deutschsprachig: [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean) (EU-Recht), dazu deutsches Recht und weitere Länder, siehe [Weitere Projekte in Lean](#weitere-projekte-in-lean).
 
 Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
 [Offenes Recht](#offenes-recht-osterreich), weiter unten.
@@ -286,3 +287,27 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   [Grants4Companies (arXiv 2406.15293)](https://arxiv.org/html/2406.15293v1), der aus formalisierten Bedingungen von
   Förderungen die passenden für ein Unternehmen ermittelt (Common Lisp und Scryer Prolog, kein Lean), und ein
   [digitaler Zwilling des oö. Tourismusabgabe-Gesetzes der JKU Linz (CEUR-WS, PDF)](https://ceur-ws.org/Vol-4064/SEMDEV-paper5.pdf).
+
+## Weitere Projekte in Lean
+
+Stand 10. 12. 2026, nur nach Beschreibung und README der Repositorien, nicht im Code gelesen. Die Sammlung stammt zum
+Teil aus der README von eu-law-lean.
+
+- [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean): EU-Recht in Lean 4, Vorschriften als Definitionen,
+  Rechtsfolgen als geprüfte Sätze, Zitate gegen den amtlichen Text aus CELLAR geprüft. Arbeitet nach demselben Muster
+  wie dieses Projekt; vom selben Beitragenden wie unsere PRs zu UIG, AbgEO und Fahrgastrechten.
+- [lexifina/awesome-formal-law](https://github.com/lexifina/awesome-formal-law): Verzeichnis von Projekten, die Recht
+  maschinenprüfbar formalisieren, mit Entwurf gemeinsamer Standards.
+- Deutschland: [lukaskawerau/lean4germanlaw](https://github.com/lukaskawerau/lean4germanlaw), BGB-Normpakete mit
+  Quellbindung und Gegenproben; [KarstenKreh/gesetz-lean](https://github.com/KarstenKreh/gesetz-lean), Normen als
+  Definitionen, Rechtsfolgen als geprüfte Sätze.
+- [MaCeeeee/konflikt-lesarten](https://github.com/MaCeeeee/konflikt-lesarten): AI Act Art. 26 Abs. 6 und DSGVO
+  Art. 17 Abs. 1, Lesarten und ihre Kollision.
+- Kroatien: [DorianSternVukotic/hr-tax-formal](https://github.com/DorianSternVukotic/hr-tax-formal), Verordnungen
+  gegen Gesetz, Verfassung und EU-Recht geprüft.
+- Weitere Rechtsordnungen:
+  [Niederlande](https://github.com/degrootruben/lean-dutch-law) (alle geltenden Regelungen, Verweise vom Kernel geprüft),
+  [Schweiz](https://github.com/swissspidy/lean-ch-law),
+  [Schweden](https://github.com/GustavFredrikson/lean-swedish-law),
+  [Polen](https://github.com/tajo48/lean-pl-konstytucja) (Verfassung),
+  [Spanien](https://github.com/alektebel/boe2lean).
