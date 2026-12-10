@@ -52525,6 +52525,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "VStG §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "LMSVG §81",
       "gericht": "Justiz",
       "dateien": [

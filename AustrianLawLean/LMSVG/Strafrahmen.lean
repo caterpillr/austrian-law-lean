@@ -69,7 +69,7 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
   VStG § 1 Abs 2 gilt bei Abs 1 bis 4 der Rahmen von 2022 (ausgewiesen als Lesart der „Gesamtauswirkung“, Annahme 3, und der „Zeit der Entscheidung“, Annahme 6).
 * **Abs 6 nennt keine Ersatzfreiheitsstrafe (`ersatzfreiheitsstrafe_abs6`):** Abs 1 bis 5 nennen „bis zu sechs Wochen“; Abs 6 schweigt dazu. VStG § 16 Abs 2 (`NOR12063098`, gelesen): „Die Ersatzfreiheitsstrafe darf das Höchstmaß
   der für die Verwaltungsübertretung angedrohten Freiheitsstrafe und, wenn keine Freiheitsstrafe angedroht und nicht anderes bestimmt ist, zwei Wochen nicht übersteigen. Eine Ersatzfreiheitsstrafe von mehr als sechs Wochen ist nicht zulässig.“ Für Abs 6
-  folgt daraus nach dem Wortlaut die Grenze von zwei Wochen (Lesart: Abs 6 „bestimmt nichts anderes“; `ersatzfreiheitsstrafeMaxWochenNachVStG`). `ersatzfreiheitsstrafeMaxWochen` bleibt bei „in § 90 nicht angeordnet“.
+  folgt daraus nach dem Wortlaut die Grenze von zwei Wochen (`ersatzfreiheitsstrafeMaxWochenNachVStG`). Issue #245 gelöst: Abs 6 droht nur Geldstrafe an („mit Geldstrafe bis zu 20 000 Euro, im Wiederholungsfall mit Geldstrafe bis zu 40 000 Euro zu bestrafen“), also keine Freiheitsstrafe, und weder Abs 6 noch ein anderer Absatz von § 90 (Abs 7: Verfolgungsverjährung, Abs 8: §§ 83 und 85, Abs 9: Zuständigkeit; gelesen in `NOR40279514`) bestimmt eine Ersatzfreiheitsstrafe oder etwas anderes; der Wortlaut des § 16 Abs 2 VStG entscheidet die Frage. Rechtsprechung dazu wurde nicht gefunden (`ris.py judikatur "VStG §16" --gericht Vwgh`: 259 Treffer, die zehn jüngsten betreffen GSpG-Strafen, Bemessung und Gesamtstrafe, nicht die Zwei-Wochen-Grenze). `ersatzfreiheitsstrafeMaxWochen` bleibt bei „in § 90 nicht angeordnet“.
 * **Eine gerichtliche Strafe verdrängt die Verwaltungsstrafe (`gericht_verdraengt`):** Ist die Tat gerichtlich strafbar oder unterliegt sie einer strengeren
   Strafe nach anderen Vorschriften, ist nach § 90 nicht zu bestrafen.
 
@@ -182,7 +182,7 @@ def ersatzfreiheitsstrafeMaxWochen : Tatbestand → Option Nat
   | _ => some 6
 
 /-- Höchstmaß der Ersatzfreiheitsstrafe in Wochen mit VStG § 16 Abs 2: Wo § 90 „bis zu sechs Wochen“ nennt, sechs; sonst, weil keine Freiheitsstrafe angedroht und nichts anderes bestimmt ist, zwei Wochen
-    (Lesart für Abs 6: Der Absatz „bestimmt nichts anderes“). -/
+    (Abs 6 und die übrigen Absätze des § 90 bestimmen nichts anderes; nach dem Wortlaut, Issue #245, keine Rechtsprechung gefunden). -/
 def ersatzfreiheitsstrafeMaxWochenNachVStG (t : Tatbestand) : Nat :=
   (ersatzfreiheitsstrafeMaxWochen t).getD 2
 
@@ -286,6 +286,11 @@ theorem ersatzfreiheitsstrafe_abs6 :
     ersatzfreiheitsstrafeMaxWochen .abs5 = some 6 ∧
     ersatzfreiheitsstrafeMaxWochenNachVStG .abs6 = 2 ∧ ersatzfreiheitsstrafeMaxWochenNachVStG .abs4 = 6 := by
   decide
+
+/-- Befund (Issue #245): Die Zwei-Wochen-Grenze des VStG § 16 Abs 2 trifft in § 90 genau Abs 6; jeder andere Tatbestand hat sechs Wochen, und nie ist mehr als sechs Wochen zulässig. -/
+theorem ersatzfreiheitsstrafe_zwei_wochen_nur_abs6 (t : Tatbestand) :
+    (ersatzfreiheitsstrafeMaxWochenNachVStG t = 2 ↔ t = .abs6) ∧ ersatzfreiheitsstrafeMaxWochenNachVStG t ≤ 6 := by
+  cases t <;> decide
 
 /-- Befund: Gerichtlich strafbare Taten und Taten mit strengerer Strafe nach anderen Vorschriften werden nicht nach § 90 bestraft. -/
 theorem gericht_verdraengt :
