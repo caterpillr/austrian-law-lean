@@ -60,8 +60,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "UIG §3" --gericht Vwgh` (vier Treffer, alle gelesen) sowie `ris.py judikatur "UIG §8" --gericht Vwgh`
-und `"UIG §6" --gericht Vwgh`.
+Abgefragt: `ris.py judikatur "UIG §2" --gericht Vwgh --anzahl 50` (65 Treffer, erste 50 gelesen),
+`"UIG §3" --gericht Vwgh` (vier Treffer, alle gelesen), `"UIG §3 Abs3" --gericht Vwgh` (0 Treffer),
+`--suchworte "UIG börsennotiert" --gericht Vwgh` (0 Treffer), `"32003L0004 Umweltinformationen-RL Art2 Z2" --gericht Vwgh` (ein Treffer) sowie `"UIG §8" --gericht Vwgh` und `"UIG §6" --gericht Vwgh`.
 * **VwGH Ra 2022/07/0216** (ECLI:AT:VWGH:2023:RA2022070216.L01), Rechtssatz: Nach § 3 Abs 1 UIG sind
   organisatorisch sowohl bundes- als auch landesgesetzlich eingerichtete Behörden und staatliche
   Stellen informationspflichtig, funktionell jedoch nur, soweit sich die angefragten
@@ -77,59 +78,93 @@ und `"UIG §6" --gericht Vwgh`.
   Vorhaben. Dass auch Stellungnahmen von Ministerien dazu unter die RL 2003/4/EG fallen, leitet der
   Rechtssatz aus der Rechtsprechung des EuGH ab (14. 2. 2012, Flachglas Torgau, C-204/09): Die Entscheidung
   setze voraus, dass Stellungnahmen im Gesetzgebungsverfahren „(zumindest abstrakt)“ Umweltinformationen sein
-  können. Das Modell kennt dafür nur die Kategorie `z3Massnahmen` (`politiken_z3_erfasst`), keine
-  eigene Art „Stellungnahme“.
+  können. Das Modell kennt dafür die Kategorie `z3Massnahmen` (`politiken_z3_erfasst`) sowie
+  `VerwaltungsaktAnfrage.stellungnahmeOderPolitik`.
 * **VwGH Ro 2017/07/0026** (ECLI:AT:VWGH:2018:RO2017070026.J15), Rechtssatz: § 3 Abs 1 Z 1 UIG geht bei
   den Verwaltungsbehörden und den sonstigen Organen der Verwaltung von einem funktionellen Organbegriff
   aus, der an die Betrauung mit einer Aufgabe der Bundesverwaltung anknüpft; erfasst sind auch ausgegliederte
   Rechtsträger oder Private, denen Hoheitsgewalt übertragen ist (Beliehene), und in Dienst genommene
   Private. Das Modell nimmt Z 1 als Parameter (`behoerdeOderAufsichtsorgan`).
-* **VwGH 99/04/0042** (ECLI:AT:VWGH:1999:1999040042.X02), Rechtssatz, zu § 2 UIG 1993 vor der Novelle
-  BGBl. I Nr. 6/2005 (die RL 2003/4/EG umsetzt, vgl. VwGH 2006/07/0083, ECLI:AT:VWGH:2008:2006070083.X01):
-  Die Angaben, ob eine Tätigkeit gewerbsmäßig im Sinn des § 1 Abs 2 GewO 1994 ist und ob für die Anlage eine
-  Betriebsanlagengenehmigung nach §§ 74 f GewO 1994 erteilt wurde, sind für sich keine Umweltdaten; ob dem
-  Bescheid Informationen zu entnehmen sind, die es sind, hängt von seinem Inhalt ab (konkrete Vorkehrungen
-  zum Schutz des Grundwassers oder vor Lärm). Das Modell verallgemeinert das zu bloß abstrakten
-  Rechtsfragen (`bloss_formale_rechtsfrage_keine_umweltinfo`); das ist eine Lesart (Analogie), nicht der
-  Wortlaut des Rechtssatzes. Ob der Rechtssatz unter dem heutigen § 2 (Z 3: auch Verwaltungsakte und
-  Tätigkeiten) im selben Umfang gilt, ist nicht entschieden.
+* **VwGH 99/04/0042** (ECLI:AT:VWGH:1999:1999040042.X02) **fortgeführt unter dem geltenden § 2 UIG**
+  durch **VwGH Ra 2019/04/0120** (12. 11. 2021, ECLI:AT:VWGH:2021:RA2019040120.L06, .L07, .L08),
+  **VwGH Ra 2022/04/0089** (3. 9. 2024, ECLI:AT:VWGH:2024:RA2022040089.L06, .L07, .L11) und
+  **VwGH Ra 2023/10/0032** (27. 3. 2025, ECLI:AT:VWGH:2025:RA2023100032.L05): Der Rechtssatz aus 99/04/0042
+  (damals noch zu § 2 UIG 1993 vor der Novelle BGBl. I Nr. 6/2005) trägt auch unter dem heutigen § 2 UIG:
+  Die bloße Angabe, ob für eine gewerbsmäßige Anlage eine Betriebsanlagengenehmigung nach §§ 74 f GewO 1994
+  erteilt wurde, entbehrt für sich allein des in § 2 UIG geforderten Umweltbezugs (Ra 2019/04/0120 L06,
+  Ra 2023/10/0032 L05); dasselbe gilt für die bloße Existenz eines behördlichen Auftrags (Ra 2022/04/0089 L11),
+  die Anzahl von Verwaltungsstrafverfahren (Ra 2019/04/0120 L08), UVP-Anerkennungsbescheide nach § 19 Abs 7
+  UVP-G 2000 (VwGH Ro 2017/07/0004, ECLI:AT:VWGH:2017:RO2017070004.J02) sowie pauschale Listen verhängter
+  Tierhalteverbote ohne konkreten Umweltbezug (VwGH Ro 2024/02/0003, ECLI:AT:VWGH:2025:RO2024020003.J04).
+  Dagegen enthalten Betriebsanlagengenehmigungsbescheide nach §§ 77 oder 81 GewO 1994 regelmäßig
+  Emissionsfeststellungen und damit Umweltinformationen (Ra 2019/04/0120 L07 mit Stammrechtssatz 2000/04/0064),
+  ebenso Stellungnahmen und Bescheide mit zumindest wahrscheinlicher Auswirkung auf Umweltgüter
+  (VwGH Ro 2023/02/0016, ECLI:AT:VWGH:2025:RO2023020016.J04 und .J05; Ra 2022/04/0089 L07: keine
+  Geringfügigkeitsschwelle; L06: bloß rein hypothetische Auswirkungen genügen nicht). Die Verallgemeinerung
+  auf sonstige bloß formale Rechtsfragen bleibt eine Analogie und wird in `bewertungVerwaltungsakt`
+  ehrlich als `UmweltinfoEinordnung.offen` ausgewiesen (`formale_rechtsfrage_jenseits_judikatur_offen`).
 
 ## Befunde
 
+* **Fortgeltung von VwGH 99/04/0042 unter § 2 UIG heute (`existenz_vs_inhalt_genehmigung`,
+  `rein_hypothetisch_keine_umweltinfo`, `formale_rechtsfrage_jenseits_judikatur_offen`):** Die bloße
+  Existenzfrage nach einer Betriebsanlagengenehmigung (§§ 74 f GewO 1994) oder einem behördlichen Auftrag
+  ist auch nach BGBl. I Nr. 6/2005 keine Umweltinformation (VwGH Ra 2019/04/0120 L06, Ra 2022/04/0089 L11,
+  Ra 2023/10/0032 L05), während die inhaltlichen Feststellungen eines solchen Bescheids zu Emissionen oder
+  Umweltschutzauflagen unter § 2 UIG fallen (Ra 2019/04/0120 L07). Rein hypothetische Umweltauswirkungen
+  genügen nicht (Ra 2022/04/0089 L06); sonstige bloß formale Rechtsfragen jenseits der entschiedenen
+  Fallgruppen bleiben im Modell `UmweltinfoEinordnung.offen`.
 * **Börsennotierte unter UIG pflichtig, unter IFG ausgenommen (`boersennotiert_unter_uig_trotz_ifg_ausnahme`):**
   Nach § 13 Abs 3 IFG sind börsennotierte Gesellschaften und abhängige Unternehmungen vom IFG stets
   ausgenommen (`IFG.Pflicht.boersennotiert_nie_informationspflichtig`). § 3 Abs 1 Z 4 UIG kennt im
   Wortlaut keine Börsenausnahme: Übt ein privates Unternehmen unter Kontrolle einer Stelle nach Z 1 bis 3
   öffentliche Aufgaben oder Dienstleistungen im Zusammenhang mit der Umwelt aus (Bundessache), ist es
-  nach UIG informationspflichtig. Eine Entscheidung zur Börsennotierung im UIG fand sich im RIS nicht
-  (Abfrage `UIG §3`, VwGH).
-* **50 % gegen über 50 % Kapitalanteil (`fuenfzig_prozent_ifg_vs_uig`):** Die Rechnungshof-Schwelle
-  des Art 22a Abs 3 Z 1 B-VG und § 14 Abs 1 Z 1 IFG greift schon bei mindestens 50 vH Beteiligung; die
-  Eigentumsvermutung des § 3 Abs 3 Z 1 UIG verlangt die „Mehrheit“ (ab 51 vH bei ganzen Prozentpunkten).
-  Bei genau 50 vH greift also die Vermutung nicht; dass dann keine Kontrolle vorliegt, folgt daraus nicht:
-  Aufsicht, Stimmrechts- oder Organmehrheit oder sonstiger beherrschender Einfluss (§ 3 Abs 2) bleiben möglich
-  (`kapitalmehrheit_grenze`). Beide Schwellen prüfen verschiedene Dinge: das IFG die Beteiligung an einer
-  Unternehmung unter Rechnungshofkontrolle, das UIG die Vermutung eines beherrschenden Einflusses.
+  nach UIG informationspflichtig, sofern die Vermutung des § 3 Abs 3 nicht widerlegt ist. Eine Entscheidung
+  zur Börsennotierung oder zu Beteiligungsketten im UIG fand sich im RIS nicht (Abfragen `UIG §3`,
+  `UIG §3 Abs3`, `UIG börsennotiert`, VwGH).
+* **Beteiligungsketten (§ 3 Abs 3 UIG „mittelbar“) gegen Art 22a Abs 3 Z 3 B-VG (`beteiligungskette_ifg_vs_uig`,
+  `durchgerechnet_impliziert_mehrheitskette`, `beteiligungskette_durchgerechnet_grenze`,
+  `beteiligungskette_mehrheitskette_grenze`):** Bei einer
+  zweistufigen Beteiligungskette (z. B. 60 vH an der Holding, 60 vH der Holding an der Tochter:
+  durchgerechnet 36 vH) greift das IFG über Art 22a Abs 3 Z 3 B-VG („Unternehmung jeder weiteren Stufe“).
+  Im UIG lässt der Wortlaut „mittelbar“ in § 3 Abs 3 zwei Lesarten zu: Nach der Mehrheitsketten-Lesart
+  begründet jede Stufe über 50 vH die Vermutung, nach der durchgerechneten Anteils-Lesart erst ein
+  Produkt über 50 vH (`5000 < p1 * p2`, genau ab 71 × 71 = 5041 gegen 70 × 71 = 4970). Wo beide Lesarten
+  auseinandergehen, liefert `pruefeBeteiligungskette` ehrlich `KettenErgebnis.offen`.
+* **50 % gegen über 50 % Kapitalanteil (`fuenfzig_prozent_ifg_vs_uig`, `stimmrechtsmehrheit_grenze`):** Die
+  Rechnungshof-Schwelle des Art 22a Abs 3 Z 1 B-VG und § 14 Abs 1 Z 1 IFG greift schon bei mindestens 50 vH
+  Beteiligung; die Eigentums- und Stimmrechtsvermutung des § 3 Abs 3 Z 1 und 2 UIG verlangt die „Mehrheit“
+  (ab 51 vH bei ganzen Prozentpunkten). Bei genau 50 vH greift also die Vermutung nicht; dass dann keine
+  Kontrolle vorliegt, folgt daraus nicht: Aufsicht, Organmehrheit oder sonstiger beherrschender Einfluss
+  (§ 3 Abs 2) bleiben möglich (`kapitalmehrheit_grenze`). Beide Schwellen prüfen verschiedene Dinge: das IFG
+  die Beteiligung an einer Unternehmung unter Rechnungshofkontrolle, das UIG die Vermutung eines
+  beherrschenden Einflusses.
 * **Organisatorisch Landesbehörde, funktionell UIG (`landesorgan_mit_bundeskompetenz_pflichtig`):**
   Auch ein landesgesetzlich eingerichtetes Organ fällt unter § 3 Abs 1 UIG, sobald die begehrte
   Umweltinformation eine Angelegenheit der Bundesgesetzgebung betrifft (VwGH Ra 2022/07/0216).
 
 **Sätze, die nur eine Definition entfalten:** `ohne_bundeskompetenz_nicht_uig`,
-`landesorgan_mit_bundeskompetenz_pflichtig`, `bloss_formale_rechtsfrage_keine_umweltinfo` und
-`politiken_z3_erfasst` zeigen, dass `istUmweltinformation` und `informationspflichtig` so gebaut sind, wie
-Wortlaut und Rechtssätze es vorgeben (Felder wie `landesorgan` oder `boersennotiertOderAbhaengig` haben
-absichtlich keine Wirkung); sie beweisen keine neue Folgerung. Der Vergleich mit dem IFG
-(`boersennotiert_unter_uig_trotz_ifg_ausnahme`, `fuenfzig_prozent_ifg_vs_uig`) stützt sich auf die
-IFG-Seite (`IFG.Pflicht.Privat.informationspflichtig`) und ist dort nicht trivial.
+`landesorgan_mit_bundeskompetenz_pflichtig`, `bloss_formale_rechtsfrage_keine_umweltinfo`,
+`politiken_z3_erfasst`, `rein_hypothetisch_keine_umweltinfo` und
+`formale_rechtsfrage_jenseits_judikatur_offen` zeigen, dass `istUmweltinformation`,
+`bewertungVerwaltungsakt` und `informationspflichtig` so gebaut sind, wie Wortlaut und Rechtssätze es
+vorgeben (Felder wie `landesorgan` oder `boersennotiertOderAbhaengig` haben absichtlich keine Wirkung);
+sie beweisen keine neue Folgerung. Der Vergleich mit dem IFG
+(`boersennotiert_unter_uig_trotz_ifg_ausnahme`, `fuenfzig_prozent_ifg_vs_uig`,
+`beteiligungskette_ifg_vs_uig`) stützt sich auf die IFG-Seite (`IFG.Pflicht.Privat.informationspflichtig`)
+und ist dort nicht trivial.
 
 **Annahmen:** (1) Kapital- und Stimmrechtsanteile sind in ganzen Prozentpunkten (`Nat`), die Mehrheit
 des Abs 3 Z 1 bis 3 bedeutet streng mehr als 50 % bzw. streng mehr als die Hälfte der Organmitglieder.
 (2) Ob eine Angelegenheit in Gesetzgebung Bundessache fällt (Art 10 ff B-VG), ob eine Umweltaufgabe
-vorliegt und ob die Vermutung des § 3 Abs 3 widerlegt ist, sind Parameter. (3) Der Anteil oder die
-Mehrheit liegt bei einer Stelle nach Abs 1 Z 1 bis 3 (Einleitungssatz des Abs 3); das Modell fragt nicht, bei
-welcher. (4) `informationspflichtig = false` heißt: nach den Parametern nicht nachgewiesen, nicht: sicher
-nicht pflichtig: Kontrolle nach Abs 2 Z 2 kann auch ohne die Vermutung vorliegen
-(`sonstBeherrschenderEinfluss`).
+vorliegt und ob die Vermutung des § 3 Abs 3 (etwa wegen aktienrechtlicher Unabhängigkeit des Vorstands
+bei börsennotierten Gesellschaften) widerlegt ist, sind Parameter. (3) Der Anteil oder die Mehrheit liegt
+bei einer Stelle nach Abs 1 Z 1 bis 3 (Einleitungssatz des Abs 3); das Modell fragt nicht, bei welcher.
+(4) `informationspflichtig = false` heißt: nach den Parametern nicht nachgewiesen, nicht: sicher nicht
+pflichtig: Kontrolle nach Abs 2 Z 2 kann auch ohne die Vermutung vorliegen (`sonstBeherrschenderEinfluss`).
+(5) Bei zweistufigen Beteiligungsketten (`pruefeBeteiligungskette`) sind die beiden Lesarten
+(`KettenLesart.mehrheitskette` und `KettenLesart.durchgerechneterAnteil`) Auslegungsalternativen mangels
+Rechtsprechung zu „mittelbar“ in § 3 Abs 3 UIG.
 
 ## Nicht modelliert
 
@@ -138,6 +173,8 @@ nicht pflichtig: Kontrolle nach Abs 2 Z 2 kann auch ohne die Vermutung vorliegen
 * Wann genau eine Aufgabe „im Zusammenhang mit der Umwelt“ eine „öffentliche Aufgabe“ oder
   „öffentliche Dienstleistung“ darstellt (EuGH-Rechtsprechung zu Art 2 Z 2 Umweltinformations-RL).
 * Der funktionelle Organbegriff des § 3 Abs 1 Z 1 (Beliehene, in Dienst genommene Private; VwGH Ro 2017/07/0026).
+* Drei- und mehrstufige Beteiligungsketten sowie gesellschaftsrechtliche Detailfragen der Widerlegung der
+  Vermutung des § 3 Abs 3 bei börsennotierten Aktiengesellschaften (Weisungsfreiheit nach § 70 AktG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -336,6 +373,204 @@ example :
     informationspflichtig (.juristischePersonOeffentlich false) true = false ∧
     informationspflichtig (.privat { umweltOeffentlicheAufgabe := false, unterAufsicht := true }) true = false ∧
     informationspflichtig (.privat { umweltOeffentlicheAufgabe := true, unterAufsicht := true }) true = true := by
+  decide
+
+/-! ## Vertiefung § 2 UIG: Fortgeltung von VwGH 99/04/0042 unter dem heutigen § 2 Z 3 -/
+
+/-- Fallgruppen von Anfragen zu Verwaltungsakten, Bescheiden und Stellungnahmen nach § 2 UIG in der
+    Rechtsprechung des VwGH seit BGBl. I Nr. 6/2005 (Ra 2019/04/0120, Ra 2022/04/0089, Ra 2023/10/0032,
+    Ro 2017/07/0004, Ro 2023/02/0016, Ro 2024/02/0003). -/
+inductive VerwaltungsaktAnfrage where
+  /-- Bloße Frage, ob eine Betriebsanlagengenehmigung nach §§ 74 f GewO 1994 vorliegt oder ob eine Tätigkeit
+      gewerbsmäßig ist (VwGH 99/04/0042; fortgeführt unter dem geltenden § 2 UIG in Ra 2019/04/0120 L06 und
+      Ra 2023/10/0032 L05). -/
+  | nurExistenzBetriebsanlagengenehmigung
+  /-- Bloße Frage, ob ein behördlicher Auftrag vorliegt, ohne Bezug auf dessen Umweltinhalt
+      (VwGH Ra 2022/04/0089 L11). -/
+  | nurExistenzBehoerdlicherAuftrag
+  /-- Anzahl eingeleiteter oder erledigter Verwaltungsstrafverfahren bzw. verhängter Verwaltungsstrafen
+      (VwGH Ra 2019/04/0120 L08). -/
+  | anzahlVerwaltungsstrafverfahren
+  /-- Anerkennungsbescheid einer Umweltorganisation nach § 19 Abs 7 UVP-G 2000 (bloße Formalparteistellung,
+      VwGH Ro 2017/07/0004 J02). -/
+  | uvpAnerkennungsbescheid
+  /-- Pauschale Liste verhängter Tierhalteverbote nach § 39 TSchG ohne konkreten Umweltbezug
+      (VwGH Ro 2024/02/0003 J04). -/
+  | pauschaleTierhalteverbote
+  /-- Inhaltliche Feststellungen eines Genehmigungsbescheids (etwa nach §§ 77 oder 81 GewO 1994 zu Emissionen
+      oder Umweltschutzauflagen; VwGH 99/04/0042, Ra 2019/04/0120 L07). -/
+  | bescheidInhaltMitUmweltbezug (auswirkungNichtNurHypothetisch : Bool)
+  /-- Stellungnahmen (auch von Ministerien oder Beteiligten) oder Politiken nach § 2 Z 3 UIG
+      (VwGH Ra 2019/07/0021 L01, Ro 2023/02/0016 J04 und J05; Ra 2022/04/0089 L06 für hypothetische Grenze). -/
+  | stellungnahmeOderPolitik (auswirkungNichtNurHypothetisch : Bool)
+  /-- Sonstige bloß formale Rechtsfrage außerhalb der ausdrücklich entschiedenen VwGH-Fallgruppen (Analogie). -/
+  | sonstigeFormaleRechtsfrage
+  deriving DecidableEq, Repr
+
+/-- Ehrlicher Ergebnistyp für die Einordnung nach § 2 UIG: unterscheidet entschiedene Fälle von einer bloßen
+    Analogie (`offen`). -/
+inductive UmweltinfoEinordnung where
+  /-- Umweltinformation nach § 2 UIG liegt vor. -/
+  | umweltinformation
+  /-- Keine Umweltinformation nach § 2 UIG (nach der Rechtsprechung des VwGH). -/
+  | keineUmweltinformation
+  /-- Jenseits der ausdrücklich entschiedenen Fallgruppen bleibt die Verallgemeinerung auf formale
+      Rechtsfragen eine Analogie (`offen`). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 2 UIG mit VwGH Ra 2019/04/0120, Ra 2022/04/0089, Ra 2023/10/0032, Ro 2017/07/0004, Ro 2023/02/0016 und
+    Ro 2024/02/0003: Einordnung von Anfragen zu Verwaltungsakten und Stellungnahmen. Fehlt die materielle Form
+    (§ 2 Eingangssatz), liegt nie eine Umweltinformation vor. -/
+def bewertungVerwaltungsakt (materielleForm : Bool) (a : VerwaltungsaktAnfrage) : UmweltinfoEinordnung :=
+  if !materielleForm then .keineUmweltinformation
+  else match a with
+    | .nurExistenzBetriebsanlagengenehmigung => .keineUmweltinformation
+    | .nurExistenzBehoerdlicherAuftrag => .keineUmweltinformation
+    | .anzahlVerwaltungsstrafverfahren => .keineUmweltinformation
+    | .uvpAnerkennungsbescheid => .keineUmweltinformation
+    | .pauschaleTierhalteverbote => .keineUmweltinformation
+    | .bescheidInhaltMitUmweltbezug ausw => if ausw then .umweltinformation else .keineUmweltinformation
+    | .stellungnahmeOderPolitik ausw => if ausw then .umweltinformation else .keineUmweltinformation
+    | .sonstigeFormaleRechtsfrage => .offen
+
+/-- Rechtsprechungssatz (VwGH Ra 2019/04/0120 L06 und L07, Ra 2023/10/0032 L05, Ra 2022/04/0089 L11):
+    Unter dem heutigen § 2 UIG (nach BGBl. I Nr. 6/2005) gilt die Linie aus 99/04/0042 weiter: Die bloße Frage
+    nach der Existenz einer Betriebsanlagengenehmigung oder eines behördlichen Auftrags ist keine
+    Umweltinformation; die inhaltlichen Feststellungen des Genehmigungsbescheids (Emissionen, Auflagen) sind es
+    dagegen. -/
+theorem existenz_vs_inhalt_genehmigung :
+    bewertungVerwaltungsakt true .nurExistenzBetriebsanlagengenehmigung = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true .nurExistenzBehoerdlicherAuftrag = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true (.bescheidInhaltMitUmweltbezug true) = .umweltinformation := by
+  decide
+
+/-- Definitionssatz zu VwGH Ra 2022/04/0089 L06: Wirken sich Maßnahmen oder Faktoren nur rein hypothetisch auf
+    Umweltbestandteile aus, liegt keine Umweltinformation vor. -/
+theorem rein_hypothetisch_keine_umweltinfo (m : Bool) :
+    bewertungVerwaltungsakt m (.bescheidInhaltMitUmweltbezug false) = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt m (.stellungnahmeOderPolitik false) = .keineUmweltinformation := by
+  cases m <;> decide
+
+/-- Definitionssatz (Analogiegrenze): Jenseits der entschiedenen VwGH-Fallgruppen liefert `bewertungVerwaltungsakt`
+    für sonstige bloß formale Rechtsfragen in materieller Form ehrlich `offen` statt `keineUmweltinformation`. -/
+theorem formale_rechtsfrage_jenseits_judikatur_offen :
+    bewertungVerwaltungsakt true .sonstigeFormaleRechtsfrage = .offen := by
+  decide
+
+/-! ## Vertiefung § 3 Abs 1 Z 4 und Abs 3 UIG: Stimmrechte, Beteiligungsketten und Börsennotierung -/
+
+/-- § 3 Abs 3 Z 2 UIG: Beidseitige Grenzabsicherung der Stimmrechtsmehrheit: 50 vH begründet die Vermutung
+    nicht, 51 vH begründet sie. -/
+theorem stimmrechtsmehrheit_grenze :
+    let basis : PrivatStelle := { umweltOeffentlicheAufgabe := true }
+    beherrschenderEinflussVermutet { basis with stimmrechtAnteilVH := 50 } = false ∧
+    beherrschenderEinflussVermutet { basis with stimmrechtAnteilVH := 51 } = true := by
+  decide
+
+/-- Lesarten für „mittelbar“ in § 3 Abs 3 Z 1 UIG bei einer zweistufigen Beteiligungskette (öffentliche Stelle
+    hält `stufe1VH` vH an einer Holding, diese hält `stufe2VH` vH an der Tochtergesellschaft). Mangels
+    VwGH-Rechtsprechung zu Beteiligungsketten im UIG bleiben beide Lesarten nebeneinander. -/
+inductive KettenLesart where
+  /-- Gesellschaftsrechtliche Mehrheitskette: Beherrschender Einfluss wird vermutet, wenn auf jeder Stufe eine
+      Mehrheit (streng über 50 vH) besteht. -/
+  | mehrheitskette
+  /-- Durchgerechneter Kapitalanteil: Vermutung nur, wenn das Produkt der Anteile streng über 50 vH liegt
+      (`5000 < stufe1VH * stufe2VH`, ganzzahlige Kreuzmultiplikation ohne Rundungsfehler). -/
+  | durchgerechneterAnteil
+  deriving DecidableEq, Repr
+
+/-- Vermutung nach § 3 Abs 3 Z 1 UIG in einer zweistufigen Beteiligungskette unter der gewählten `KettenLesart`
+    (Anteile jeweils in ganzen Prozentpunkten, gedeckelt auf höchstens 100 vH als Voraussetzung des Aufrufers). -/
+def vermutungBeteiligungskette (l : KettenLesart) (stufe1VH stufe2VH : Nat) : Bool :=
+  match l with
+  | .mehrheitskette => decide (50 < stufe1VH ∧ 50 < stufe2VH)
+  | .durchgerechneterAnteil => decide (5000 < stufe1VH * stufe2VH)
+
+/-- Ehrliches Ergebnis der Kettenprüfung nach § 3 Abs 3 Z 1 UIG über beide Lesarten. -/
+inductive KettenErgebnis where
+  /-- Nach beiden Lesarten greift die Vermutung (sofern nicht widerlegt). -/
+  | vermutet
+  /-- Nach keiner der beiden Lesarten greift die Vermutung (Kontrolle nach § 3 Abs 2 bleibt möglich). -/
+  | nichtVermutet
+  /-- Die beiden Lesarten von „mittelbar“ in § 3 Abs 3 UIG widersprechen einander (etwa 60 vH × 60 vH = 36 vH). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Prüfung einer zweistufigen Beteiligungskette ohne Vorentscheidung zwischen den beiden Lesarten. -/
+def pruefeBeteiligungskette (stufe1VH stufe2VH : Nat) : KettenErgebnis :=
+  let m := vermutungBeteiligungskette .mehrheitskette stufe1VH stufe2VH
+  let d := vermutungBeteiligungskette .durchgerechneterAnteil stufe1VH stufe2VH
+  if m && d then .vermutet
+  else if !m && !d then .nichtVermutet
+  else .offen
+
+/-- Befund (§ 3 Abs 3 Z 1 UIG): Bei Anteilen bis 100 vH ist die durchgerechnete Lesart nie weiter als die
+    Mehrheitsketten-Lesart: Liegt `stufe1VH * stufe2VH` über 5000, überschreitet jede der beiden Stufen
+    notwendig 50 vH. -/
+theorem durchgerechnet_impliziert_mehrheitskette (s1 s2 : Nat) (h1 : s1 ≤ 100) (h2 : s2 ≤ 100)
+    (hd : vermutungBeteiligungskette .durchgerechneterAnteil s1 s2 = true) :
+    vermutungBeteiligungskette .mehrheitskette s1 s2 = true := by
+  have hprod : 5000 < s1 * s2 := of_decide_eq_true hd
+  have hs1 : 50 < s1 := match Nat.lt_or_ge 50 s1 with
+    | .inl h => h
+    | .inr h =>
+      have : s1 * s2 ≤ 50 * 100 := Nat.mul_le_mul h h2
+      by omega
+  have hs2 : 50 < s2 := match Nat.lt_or_ge 50 s2 with
+    | .inl h => h
+    | .inr h =>
+      have : s1 * s2 ≤ 100 * 50 := Nat.mul_le_mul h1 h
+      by omega
+  exact decide_eq_true ⟨hs1, hs2⟩
+
+/-- Beidseitige Grenzabsicherung der durchgerechneten Kettenlesart: 70 vH × 71 vH = 49,70 vH (4970 ≤ 5000)
+    reicht nicht, 71 vH × 71 vH = 50,41 vH (5041 > 5000) begründet die Vermutung nach beiden Lesarten. -/
+theorem beteiligungskette_durchgerechnet_grenze :
+    vermutungBeteiligungskette .durchgerechneterAnteil 70 71 = false ∧
+    vermutungBeteiligungskette .durchgerechneterAnteil 71 71 = true ∧
+    pruefeBeteiligungskette 70 71 = .offen ∧
+    pruefeBeteiligungskette 71 71 = .vermutet := by
+  decide
+
+/-- Beidseitige Grenzabsicherung der Mehrheitsketten-Lesart: 50 vH auf einer Stufe genügt nicht, 51 vH auf
+    beiden Stufen löst die Mehrheitsketten-Lesart aus (während die durchgerechnete Lesart 26,01 vH verneint,
+    sodass `pruefeBeteiligungskette` offen bleibt). -/
+theorem beteiligungskette_mehrheitskette_grenze :
+    vermutungBeteiligungskette .mehrheitskette 50 60 = false ∧
+    vermutungBeteiligungskette .mehrheitskette 51 51 = true ∧
+    pruefeBeteiligungskette 50 60 = .nichtVermutet ∧
+    pruefeBeteiligungskette 51 51 = .offen := by
+  decide
+
+/-- Befund (§ 3 Abs 3 UIG vs. Art 22a Abs 3 Z 3 B-VG / § 13 Abs 3 IFG): Bei einer nicht börsennotierten
+    Enkelgesellschaft (60 vH × 60 vH = 36 vH) greift das IFG über Art 22a Abs 3 Z 3 B-VG (`weitereStufe`),
+    während im UIG die beiden Lesarten von „mittelbar“ auseinandergehen (`offen`); bei einer börsennotierten
+    Tochter einer 60-vH-Holding schließt § 13 Abs 3 IFG das IFG aus, das UIG kennt diese Ausnahme nicht. -/
+theorem beteiligungskette_ifg_vs_uig :
+    let ifgEnkel : AustrianLawLean.IFG.Pflicht.Privat :=
+      { stiftungFondsAnstalt := false, rechnungshofKontrolle := true, weitereStufe := true }
+    let ifgEnkelBoerse : AustrianLawLean.IFG.Pflicht.Privat :=
+      { ifgEnkel with boersennotiertOderAbhaengig := true }
+    vermutungBeteiligungskette .mehrheitskette 60 60 = true ∧
+    vermutungBeteiligungskette .durchgerechneterAnteil 60 60 = false ∧
+    pruefeBeteiligungskette 60 60 = .offen ∧
+    AustrianLawLean.IFG.Pflicht.Privat.informationspflichtig ifgEnkel = true ∧
+    AustrianLawLean.IFG.Pflicht.Privat.informationspflichtig ifgEnkelBoerse = false := by
+  decide
+
+/-- Nicht-Leerheit der Vertiefungsfunktionen: alle Ausgänge von `bewertungVerwaltungsakt` und
+    `pruefeBeteiligungskette` sowie alle Fallgruppen von `VerwaltungsaktAnfrage` werden erreicht. -/
+example :
+    bewertungVerwaltungsakt false (.bescheidInhaltMitUmweltbezug true) = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true .anzahlVerwaltungsstrafverfahren = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true .uvpAnerkennungsbescheid = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true .pauschaleTierhalteverbote = .keineUmweltinformation ∧
+    bewertungVerwaltungsakt true (.stellungnahmeOderPolitik true) = .umweltinformation ∧
+    bewertungVerwaltungsakt true .sonstigeFormaleRechtsfrage = .offen ∧
+    pruefeBeteiligungskette 80 70 = .vermutet ∧
+    pruefeBeteiligungskette 60 60 = .offen ∧
+    pruefeBeteiligungskette 40 60 = .nichtVermutet := by
   decide
 
 end AustrianLawLean.UIG.Begriff

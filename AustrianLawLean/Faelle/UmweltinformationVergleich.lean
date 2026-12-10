@@ -59,17 +59,18 @@ Rechtsschutz im Verweigerungsfall?
 ## Verwendete Normen
 
 RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
-UIG §§ 1–9a (`NOR40062552`, `NOR40062553`, `NOR40062554`, `NOR40062555`, `NOR40173087`, `NOR40209172`,
-`NOR40062558`, `NOR40173089`, `NOR40062561`, `NOR40209173`); B-VG Art 22a (`NOR40260260`), Art 131 (`NOR40260257`); IFG §§ 1, 8, 11, 13, 14, 16 (`NOR40260535`, `NOR40260542`, `NOR40260545`, `NOR40260547`,
-`NOR40260548`, `NOR40260550`); AVG §§ 32, 33 (`NOR12063019`, `NOR40254631`).
+UIG §§ 1–9a, 16 (`NOR40062552`, `NOR40062553`, `NOR40062554`, `NOR40062555`, `NOR40173087`, `NOR40209172`,
+`NOR40062558`, `NOR40173089`, `NOR40062561`, `NOR40209173`, `NOR40062565`); B-VG Art 22a (`NOR40260260`),
+Art 131 (`NOR40260257`); IFG §§ 1, 8, 11, 12, 13, 14, 16 (`NOR40260535`, `NOR40260542`, `NOR40260545`,
+`NOR40260546`, `NOR40260547`, `NOR40260548`, `NOR40260550`); AVG §§ 32, 33 (`NOR12063019`, `NOR40254631`).
 
 ## Nicht modelliert
 
-* Die Abwägung nach § 6 Abs 4 UIG bei nicht unter § 4 Abs 2 fallenden Umweltinformationen sowie die
-  Ausscheidung abtrennbarer geheimer Teile.
+* Die konkrete Gewichtung der Einzelfallabwägung nach § 6 Abs 4 UIG sowie die neun Landes-UIG.
 * Die behördliche Zuständigkeit innerhalb des Bundeslandes (§ 8 Abs 3) über den gesetzlichen
-  Verweis auf Aufsichts- bzw. Bezirksverwaltungsbehörde hinaus, und der Fristlauf nach der Weiterleitung.
-* Die Fristrechnung selbst ist Lesart (siehe `UIG/Zugang.lean`, `UIG/Verfahren.lean`).
+  Verweis auf Aufsichts- bzw. Bezirksverwaltungsbehörde hinaus.
+* Die Fristrechnung der faktischen Phase (§ 5 Abs 6) und des Fristlaufs nach Weiterleitung (§ 8 Abs 3) sind
+  als offene Lesarten nebeneinandergestellt (siehe `UIG/Zugang.lean`, `UIG/Verfahren.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -152,6 +153,29 @@ theorem teil4_rechtsschutz :
       (tagNr 2026 6 1) = false ∧
     IFG.Verfahren.privatAntragZulaessig kalender2026 (tagNr 2026 6 1) false
       (tagNr 2026 6 2) = true := by
+  decide
+
+/-- Teil 5 (Vertiefung): Bei einem von vornherein trennbaren Geschäftsgeheimnis ergeht nach § 5 Abs 3 UIG
+    Teilmitteilung statt Vollablehnung (VwGH Ra 2018/07/0346 L01); nach Weiterleitung vom 18. Mai 2026 an die
+    Bezirksverwaltungsbehörde bleibt die Säumnis am 10. Juli 2026 offen und greift ab 21. Juli 2026 sicher;
+    ein Kostenersatz ohne im RIS gefundene Verordnung bleibt offen; und beim reinen Bauvertrag ohne
+    Umweltbezug bei der 50-vH-GmbH sperrt das UIG das IFG nach § 16 IFG nicht. -/
+theorem teil5_vertiefung :
+    let geheim : Abs2 :=
+      { z4Geschaeftsgeheimnis :=
+          { geschuetzt := true, rueckschlussMoeglich := true, nichtGeringfuegigerNachteil := true } }
+    let bauvertrag : Gegenstand := { kategorie := none }
+    entscheideMitAussonderung (.privat energieAg)
+      { gegenstand := { kategorie := some .z3Massnahmen }, schranken := { abs2 := geheim } }
+      { nurTeilBetroffen := true, vonVornhereinTrennbar := true } = .teilmitteilung ∧
+    pruefeSaeumnisNachWeiterleitung kalender2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ false (tagNr 2026 7 10)
+      = .offenWeiterleitungFrist ∧
+    pruefeSaeumnisNachWeiterleitung kalender2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ false (tagNr 2026 7 21)
+      = .saeumig ∧
+    pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := 1000 }
+      = .offenOhneVerordnung ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := bauvertrag, uigStelle := .privat wasserGmbH50 }
+      = .ifgAnwendbar := by
   decide
 
 end AustrianLawLean.Faelle.UmweltinformationVergleich
