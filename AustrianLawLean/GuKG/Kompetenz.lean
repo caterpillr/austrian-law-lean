@@ -113,7 +113,9 @@ Zu den Kompetenzen (§§ 13, 14 und 16) liegt dem Paket keine Rechtsprechung vor
 
 **Annahmen:** (1) „Mehr als einjährig“ heißt mehr als zwölf Monate. (2) Lesart zu § 35 Abs 2: Die Berechnungsbasis der 15 v.H. ist das
 gesamte Pflegepersonal der Einrichtung einschließlich der überlassenen Kräfte (der Wortlaut „des Pflegepersonals“ sagt es nicht
-ausdrücklich); es gibt keine Rechtsprechung dazu. (3) Die Einstufung einer Maßnahme (Kern, medizinische Diagnostik und Therapie,
+ausdrücklich); es gibt keine Rechtsprechung dazu. Issue #127, teilweise: Der Ausschussbericht 959 BlgNR 22. GP nennt
+die Grenze „je Einrichtung“ und „auch“ je „Organisationseinheiten bzw. Suborganisationseinheiten“ (siehe Spannungen); zur Frage, ob die überlassenen
+Kräfte im Nenner stehen, sagen Wortlaut und Materialien nichts. Das Modell rechnet nur auf Ebene der Einrichtung. (3) Die Einstufung einer Maßnahme (Kern, medizinische Diagnostik und Therapie,
 multiprofessionell) und ob sie „vom Berufsbild erfasst“ ist, sind Wertungen (Parameter). (4) Z 1 und Z 2 des § 27 Abs 2 werden als
 gemeinsame Voraussetzung gelesen („und“). (5) Lesart zu § 15 Abs 1 Satz 2: Der Wortlaut sagt nur, dass für standardisierte diagnostische
 Maßnahmen „eine generelle ärztliche Anordnung erfolgen“ kann; dass für jede andere medizinische Maßnahme (Therapie, nicht standardisierte
@@ -138,6 +140,17 @@ gibt es keine Entscheidung.
 **Rechtsprechung:** VwGH Ra 2023/11/0117, 13. 6. 2024, Rn 58 (zur Fassung vor 2024, Diagnostik): „generelle Delegationen“ eines Arztes gelten „nicht als ärztliche Anordnung gemäß § 15 GuKG“.
 
 **Modell:** Folgt dem Wortlaut und dem VwGH: Eine generelle Anordnung genügt nur für standardisierte Diagnostik (`generelle_anordnung_nur_fuer_standardisierte_diagnostik`); eine SOP, die den Einzelfall nicht erfasst, ist als `Anordnung.generell` eingeordnet. Eine SOP, die der Arzt für den einzelnen Patienten in Kraft setzt, ist als `Anordnung.einzelfall` zu modellieren (Wertung).
+
+### Höchstanteil von 15 v.H. überlassenem Pflegepersonal: Die Materialien erstrecken ihn auch auf Organisationseinheiten, der Wortlaut nennt nur „des Pflegepersonals“
+**Art:** Materialien
+
+**Wortlaut:** § 35 Abs 2 Z 1 GuKG: „nicht mehr als 15 v.H. des Pflegepersonals durch Arbeitskräfteüberlassung einsetzen“ (`NOR40185031`)
+
+**Materialien:** Ausschussbericht 959 BlgNR 22. GP (Gesundheitsausschuss, 25. 5. 2005; gelesen: parlament.gv.at/dokument/XXII/I/959/fnameorig_042881.html). Zum Abänderungsantrag: „Aus fachlicher Sicht wird eine Herabsetzung des in der Regierungsvorlage vorgesehenen Höchstanteils von einem Drittel an überlassenem Pflegepersonal je Einrichtung unter Bedachtnahme auf die Gewährleistung der Pflegequalität und Pflegekontinuität auf 15 % für erforderlich erachtet.“ Im Besonderen Teil: „Unter Bedachtnahme auf die Pflegequalität und -kontinuität geht der Gesundheitsausschuss allerdings davon aus, dass der für den Personaleinsatz im Wege der Arbeitskräfteüberlassung normierte Höchstanteil von 15 Prozent des Pflegepersonals sich nicht nur auf eine Einrichtung insgesamt, sondern auch auf deren einzelne Organisationseinheiten bzw. Suborganisationseinheiten erstreckt.“ Davor steht: „Aus verfassungsrechtlicher Sicht sind zwar organisationsrechtliche Regelungen in einem Bundesgesetz nicht möglich.“
+
+**Rechtsprechung:** keine gefunden (`ris.py judikatur "GuKG §35"`: Justiz kein Treffer; VwGH zwei Rechtssätze, Ra 2018/12/0042 und 2009/09/0004, die § 35 in anderem Zusammenhang nennen, Besoldung und Ausländerbeschäftigung).
+
+**Modell:** `ueberlassungsquoteOk` rechnet nur auf Ebene der Einrichtung, bezogen auf das gesamte Pflegepersonal. Die Lesart der Materialien (zusätzlich je Organisationseinheit) ist nicht modelliert; sie wäre die Anwendung derselben Funktion auf jede Organisationseinheit. Die Materialien binden nicht wie der Wortlaut; ob Gerichte ihnen folgen, ist offen.
 
 ## Nicht modelliert
 
